@@ -116,6 +116,25 @@
             :else (recur input)))))))
 
 (rs/install! (rs/project-classpath))
+
+;; ── user.clj: the first user.clj (then user.vs) on the classpath loads into the session before the first
+;; input is answered, as stock clj loads user.clj when a REPL starts. Its own printing prints; an error in
+;; it is reported and the session still starts ──────────────────────────────────────────────────────────
+
+(defn- load-user-file! []
+  (let [roots (rs/project-classpath)]
+    (loop [names ["user.clj" "user.vs"]]
+      (when (seq names)
+        (let [text (some (fn [r] (let [t (vs.core/rt-try-any (fn [] (slurp (str r "/" (first names)))))]
+                                   (when (string? t) t)))
+                         roots)]
+          (if (string? text)
+            (let [[s2 results] (rs/eval-input @session "main" text io/write! nil true)]
+              (reset! session s2)
+              (doseq [r results] (when (:error r) (io/write! (str (:error r) "\n")))))
+            (recur (rest names))))))))
+
+(load-user-file!)
 (mark! (str "ready:" (or (replay!) 0)))
 (case (io/mode)
   :raw (raw-loop)

@@ -11,8 +11,16 @@
 #     none, the artifact counts: it reads the source and prints the number of its top-level forms;
 #   * the preopened directory (--dir) is the only directory the artifact can reach, so the source's own directory is
 #     preopened at `/` and the path is its basename.
-#   An extra program argument would be read AS THE PATH (no *command-line-args* is bound), so it is refused (rc 2)
-#   rather than dropped.
+#   An extra argument TO THE ARTIFACT would be read AS THE PATH, so the artifact's invocations are composed
+#   exactly as above and nothing is ever appended to them.
+#
+# PROGRAM ARGUMENTS
+#   A compiled program's own run is a different invocation from the artifact's: `vs run <file.vs> [args…]`,
+#   `vs <file.vs> [args…]`, `vs eval <file.vs> [args…]` and `vs -e '<form>' -- [args…]` append the arguments
+#   after the linked module's path in run_program's wasmtime line, and the runtime binds them — the module's
+#   WASI argv after its own name — to *command-line-args*, a list of strings. Tokens after the file are the
+#   program's verbatim (dash-led ones included); `--` also ends the shell's own reading, so an argument that
+#   spells a shell flag reaches the program after it. `vs count` runs no program and still refuses them.
 #
 # THE CLI (bin/vs loads bin/valuescript.js, which spawns `vs-wasm-leg --cli "$@"` and relays its exit code):
 #   vs run <file.vs>                      compile, link and run the program; program output only — RUN CONTRACT below
@@ -40,6 +48,17 @@
 #   vs -h | --help | -? · vs -V | --version
 #   -q / --quiet is accepted in front of any verb and after run, eval, count, compile and -e; it changes nothing.
 #   Any other verb or option exits 2, named (`unknown verb '<v>'` / `unknown option '<o>'`).
+#
+# THE CLJ GRAMMAR
+#   The stock clj command line is a front layer over the same machinery (cli_clj / clj_main): clj-opts
+#   (-S*, -P, -A, -J), then exactly one exec-opt (-M / -X / -T / absent), then clojure.main's opts — init
+#   forms (-e) and files (-i) in order, then one main-opt (a script, `-` for a script on stdin, -r) and the
+#   program's arguments. Bare `vs`, `vs -M` with no main-opt and `vs -M -r` / `vs --repl` start the REPL
+#   (vs/repl/vs-repl). `-Sdescribe` prints the shell's own describe EDN and boots nothing. Spellings whose
+#   semantics belong to the deps resolver or the TeaVM sister (-Sdeps, -Spath, -X, -T, -m, --report, …) are
+#   parsed, then refused BY NAME with their parity row — never silently swallowed. A clj-shaped run exits
+#   by the measured clj table (the program's code relayed; an uncaught throw 1; usage 2; the shell's
+#   compile-stage and environment codes fold to 1) where the native verbs keep the table below.
 #   run / eval / -e: an uncaught `throw`, or a baked member's trip, is reported as a compiled program's is —
 #   `RUN-TRIP form <k> throw <value>` / `RUN-TRIP form <k> <name>` on stderr, exit 1.
 #
@@ -338,7 +357,7 @@
 #          run / eval / -e: the linked program's exit code, or the compile's when it links nothing (75, 77, 134)
 #   1      `vs test`: a file failed or walled, or no file matched · compile: an output or scratch file could not be
 #          written or moved
-#   2      usage · unknown verb or option · a second program argument · no such file
+#   2      usage · unknown verb or option · no such file
 #   3      artifact absent · --compile-core with no core to link over
 #   4      wasmtime absent
 #   65     compile / run / eval / -e: the artifact completed (rc 0) but wrote no `<stem>.wasm`
@@ -504,8 +523,9 @@ version() { sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$VSROOT/package.json" |
 usage() {
   cat <<'EOF'
 usage:
-  vs run <file.vs>                      compile and link the program through valuescript.wasm, then run it
-                                        (as `vs test` runs a file; the working directory preopened at /)
+  vs run <file.vs> [args…]              compile and link the program through valuescript.wasm, then run it
+                                        (as `vs test` runs a file; the working directory preopened at /);
+                                        the args are the program's own, bound to *command-line-args*
   vs <file.vs>                          the same
   vs eval <file.vs>                     run the program (as vs run), then print its last value
   vs -e | --eval '<form>' [-q]          eval an inline form
@@ -548,6 +568,17 @@ usage:
   vs src find|refs|callers|overview|history …   search, references, call sites, namespaces, versions
   vs src! <file> <name> [path…] -- <src> | --remove   replace or remove; also assoc-in, dissoc, update-in,
                                         --eval, rename!, insert!, undo! (vs src --help: all sixteen)
+  vs                                    start the REPL (the engine under vs/repl/); so do `vs -M -r` and `vs --repl`
+  vs -Sdescribe                         print the shell's describe EDN — versions, config files, cache dirs,
+                                        the artifact, the sister's load state — without booting anything
+  vs -M [-e '<form>' | -i <file.vs>]… [<file.vs> | -] [args…]
+                                        the clj grammar over the same machinery: the init forms and files
+                                        run in order (an -e form's last value prints, as `vs -e` prints),
+                                        then the script — or a script read from stdin for `-` — with its
+                                        args bound to *command-line-args*. With no script, -e forms run
+                                        and the shell exits; with neither, the REPL starts. Spellings the
+                                        deps resolver or the TeaVM sister own (-Sdeps, -Spath, -X, -T, -m,
+                                        --report, -J…) are refused by name, never silently swallowed
   vs -h | --help | -?                   this text
   vs -V | --version                     the version
 Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb or option exits 2.
@@ -2119,25 +2150,37 @@ exec_leg() {
 # ── the CLI ──────────────────────────────────────────────────────────────────
 unknown_option() { die "unknown option '$1' (see \`vs --help\`)" 2; }
 
-# split_file_args <args…> -> sets FILE, and dies on flags / a second positional.
+# split_file_args <mode> <args…> -> sets FILE and PROG_ARGS: the program's own arguments — every token
+# after the file, and everything after `--` (PROGRAM ARGUMENTS in the header: they ride after the linked
+# module's path in run_program's invocation and the runtime binds them to *command-line-args*). The builder
+# artifact's own protocol is untouched: compose_argv still puts ITS source path last. `count` runs no
+# program, so it keeps the refusal.
 FILE=""
+PROG_ARGS=()
 split_file_args() {
   local mode="$1"; shift
-  FILE=""
-  local a
+  FILE=""; PROG_ARGS=()
+  local a dd=0
   for a in "$@"; do
+    if [ -n "$FILE" ]; then
+      case "$a" in
+        -q|--quiet) ;;                          # preamble flag: nothing to suppress here
+        --)         ;;                          # the separator is consumed, never an argument
+        *)          PROG_ARGS+=("$a") ;;
+      esac
+      continue
+    fi
+    if [ "$dd" = 1 ]; then FILE="$a"; continue; fi
     case "$a" in
+      --)         dd=1 ;;
       -q|--quiet) ;;                          # preamble flag: nothing to suppress here
       -*)         unknown_option "$a" ;;
-      *)
-        if [ -n "$FILE" ]; then
-          # the artifact reads its last argument as the source path, so a trailing argument would be
-          # run as the program: refused instead of running the wrong file
-          die "\`vs $mode\` takes one program file and no program arguments" 2
-        fi
-        FILE="$a" ;;
+      *)          FILE="$a" ;;
     esac
   done
+  if [ "$mode" = count ] && [ ${#PROG_ARGS[@]} -gt 0 ]; then
+    die "\`vs count\` takes one program file and no program arguments" 2
+  fi
 }
 
 cli_file_verb() {   # <mode> <args…>
@@ -2371,7 +2414,7 @@ run_program() {
   else
     cp "$file" "$src" || die "run: cannot copy $file into $RUN_TMP" 1
   fi
-  export VS_SOURCE_DIR="$(cd "$(dirname "$file")" && pwd)"   # foreign_dirs: the program's own directory, not the copy's
+  export VS_SOURCE_DIR="${VS_SOURCE_DIR:-$(cd "$(dirname "$file")" && pwd)}"   # foreign_dirs: the program's own directory, not the copy's (a composed program — the clj layer's init+script staging — names its script's directory first)
   # the compile never reads the program's stdin
   compile_here "$src" < /dev/null > "$RUN_TMP/compile.out" 2> "$RUN_TMP/compile.err"; rc=$?
   if [ "$rc" != 0 ] || [ ! -f "$RUN_TMP/$stem.wasm" ]; then
@@ -2383,7 +2426,7 @@ run_program() {
   grep -h '^IMAGE-REFUSED ' "$RUN_TMP/compile.err" "$RUN_TMP/link.err" 2>/dev/null | sort -u >&2   # THE IMAGE refused: named, the .wasm ran
   # stderr streams as the program writes it and is kept: a trap's frames are read again through the map (THE SOURCE MAP)
   local rsa=() w; while IFS= read -r w; do rsa+=("$w"); done < <(repl_source_args "$file"; inline_flags run)
-  "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 ${rsa[@]+"${rsa[@]}"} --dir "$PWD::/" "$RUN_TMP/$stem.wasm" \
+  "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 ${rsa[@]+"${rsa[@]}"} --dir "$PWD::/" "$RUN_TMP/$stem.wasm" ${PROG_ARGS[@]+"${PROG_ARGS[@]}"} \
     2> >(tee "$RUN_TMP/run.err" >&2)
   rc=$?
   wait $! 2>/dev/null
@@ -2406,34 +2449,25 @@ trap_frames() {
   return 0
 }
 
-cli_eval_form() {   # <form> [-q]
+cli_eval_form() {   # <form> [-q] [-- args…] — program arguments after `--` bind *command-line-args* for the form, as a script's do (PROGRAM ARGUMENTS)
   [ $# -ge 1 ] || die "-e needs a form (\`vs -e '(+ 1 2)'\`)" 2
   local form="$1"; shift
-  local a
+  PROG_ARGS=()
+  local a dd=0
   for a in "$@"; do
-    case "$a" in -q|--quiet) ;; -*) unknown_option "$a" ;; *) die "-e takes one form and no program arguments" 2 ;; esac
+    if [ "$dd" = 1 ]; then PROG_ARGS+=("$a"); continue; fi
+    case "$a" in --) dd=1 ;; -q|--quiet) ;; -*) unknown_option "$a" ;; *) die "-e takes one form and no program arguments (program arguments follow \`--\`)" 2 ;; esac
   done
   check_env
-  local t; t="$(mktemp -d)"
+  local t rc; t="$(mktemp -d)"
   printf '%s\n' "$form" > "$t/e.vs"
   # `eval` (EVAL CONTRACT) prints the LAST value unconditionally, `nil`
   # included, as its final stdout line. `vs -e` is bb-style — a non-nil value
   # prints, nil does not (`vs -q -e '(println (+ 1 2))'` prints `3`) — so the
-  # one render line is dropped when it is `nil`. A final `print` with no
-  # trailing newline glues to the render line and cannot be split.
-  local out rc
-  out="$(run_program "$t/e.vs" eval)"; rc=$?
+  # one render line is dropped when it is `nil` (run_eval_file_bb). A final
+  # `print` with no trailing newline glues to the render line and cannot be split.
+  run_eval_file_bb "$t/e.vs"; rc=$?
   rm -rf "$t"
-  if [ "$rc" = 0 ]; then
-    case "$out" in
-      nil)     ;;
-      *$'\n'nil) printf '%s\n' "${out%$'\n'nil}" ;;
-      '')      ;;
-      *)       printf '%s\n' "$out" ;;
-    esac
-  else
-    [ -z "$out" ] || printf '%s\n' "$out"
-  fi
   exit "$rc"
 }
 
@@ -3317,8 +3351,196 @@ cli_mesh() {   # <file.vs> [--host wasmtime|node] [--workers N] [-- args…]
   exit $?
 }
 
+# ── THE CLJ GRAMMAR (docs: the parity spec's rows P1/P3/P6/P7/P20–P30) ──────────────────────────────────
+# The stock clj command line as a FRONT LAYER over the shell's own machinery: clj-opts (-S*, -P, -A, -J),
+# then exactly one exec-opt (-M / -X / -T / absent), then clojure.main's opts. VS-native verbs keep their
+# grammar untouched — cli_entry routes here only the shapes the native arms do not own (a leading clj-opt
+# or exec-opt spelling, a main-opt spelling, `--`, a bare `-`, and no arguments at all).
+# Spellings whose semantics live with the deps resolver or the TeaVM sister are parsed, then REFUSED BY
+# NAME with their parity row (clj_refuse): the spec's one forbidden outcome is a parsed option that
+# silently no-ops. Clj-shaped runs exit by cohost's measured table, not the vs table (clj_map_rc, P6).
+
+clj_refuse() {   # <spelling> <row> <why>
+  die "'$1' is not answered by the vs shell — parity row $2: $3" 2
+}
+
+clj_map_rc() {   # a vs-table exit code -> cohost's measured table for a clj-shaped run: the program's own
+                 # code and an uncaught throw (1) relay; usage stays 2; INT/TERM stays 143; the shell's
+                 # environment and compile-stage codes (3, 4, 65, 66, 75, 77, 134) fold to 1
+  case "$1" in
+    0|1|2|143)           printf '%s' "$1" ;;
+    3|4|65|66|75|77|134) printf '1' ;;
+    *)                   printf '%s' "$1" ;;
+  esac
+}
+
+edn_str() { local s="$1"; s="${s//\\/\\\\}"; s="${s//\"/\\\"}"; printf '"%s"' "$s"; }
+
+describe_edn() {   # P7: the shell's describe — stock's key shape first (:version, :config-files,
+                   # :config-user, :config-project, :install-dir, :cache-dir), then the vs runtime's own
+                   # facts. Printable without booting anything: it answers with the artifact absent.
+  local cfg_user="${XDG_CONFIG_HOME:-$HOME/.config}/clojure/deps.edn"
+  local art=false; [ -f "$ARTIFACT" ] && art=true
+  local wm=absent; command -v "$WASMTIME" >/dev/null 2>&1 && wm="$(command -v "$WASMTIME")"
+  printf '{:version %s\n' "$(edn_str "$(version)")"
+  printf ' :config-files [%s %s %s]\n' "$(edn_str "$VSROOT/deps.edn")" "$(edn_str "$cfg_user")" "$(edn_str "$PWD/deps.edn")"
+  printf ' :config-user %s\n :config-project %s\n' "$(edn_str "$cfg_user")" "$(edn_str "$PWD/deps.edn")"
+  printf ' :install-dir %s\n :cache-dir %s\n' "$(edn_str "$VSROOT")" "$(edn_str "$(compile_cache_root)")"
+  printf ' :artifact %s\n :artifact-present %s\n :core %s\n :wasmtime %s\n' \
+    "$(edn_str "$ARTIFACT")" "$art" "$(edn_str "$CORE")" "$(edn_str "$wm")"
+  printf ' :sister :unloaded\n :repl %s}\n' "$(edn_str "$VSROOT/repl/vs-repl")"
+}
+
+launch_repl() {   # P1/P23: the REPL engine is vs/repl/vs-repl (its pipe mode is stock's stdin REPL shape)
+  [ -x "$VSROOT/repl/vs-repl" ] || die "the REPL launcher is absent: $VSROOT/repl/vs-repl" 1
+  exec "$VSROOT/repl/vs-repl"
+}
+
+run_eval_file_bb() {   # <file> — the native eval path's run of an already-written file, with -e's
+                       # bb-style nil-drop applied to its final line; the run's exit code
+  local out rc
+  out="$(run_program "$1" eval)"; rc=$?
+  if [ "$rc" = 0 ]; then
+    case "$out" in
+      nil)        ;;
+      *$'\n'nil)  printf '%s\n' "${out%$'\n'nil}" ;;
+      '')         ;;
+      *)          printf '%s\n' "$out" ;;
+    esac
+  else
+    [ -z "$out" ] || printf '%s\n' "$out"
+  fi
+  return "$rc"
+}
+
+cli_clj() {   # the clj grammar: clj-opts, one exec-opt, then clojure.main's opts (clj_main)
+  local verbose=0
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      -Sdescribe)  describe_edn; exit 0 ;;
+      -Sverbose)   verbose=1; shift ;;
+      -Sdeps)      [ $# -ge 2 ] || die "-Sdeps needs an EDN string" 2
+                   clj_refuse "-Sdeps" "P8" "deps data feeds dependency resolution, which the vs shell does not perform — the resolver family owns it" ;;
+      -Sdeps-file) clj_refuse "-Sdeps-file" "P18" "not a stock clj option (a deps.clj extra); stock's route is -Sdeps with the file's contents" ;;
+      -Shelp)      clj_refuse "-Shelp" "P19" "not a stock clj option (a deps.clj extra)" ;;
+      -Spom)       clj_refuse "-Spom" "P15" "removed from stock clj; its successor is -X:deps mvn-pom" ;;
+      -Spath)      clj_refuse "-Spath" "P12" "the classpath print needs dependency resolution, which the vs shell does not perform — the resolver family owns it" ;;
+      -Stree)      clj_refuse "-Stree" "P10" "the dependency tree needs dependency resolution, which the vs shell does not perform — the resolver family owns it" ;;
+      -Sthreads)   [ $# -ge 2 ] || die "-Sthreads needs a count" 2
+                   clj_refuse "-Sthreads" "P13" "a download setting for dependency resolution, which the vs shell does not perform — the resolver family owns it" ;;
+      -Sforce)     clj_refuse "-Sforce" "P14" "forces dependency resolution, which the vs shell does not perform — the resolver family owns it" ;;
+      -Srepro)     clj_refuse "-Srepro" "P16" "a resolution setting (the user-level deps.edn is skipped), meaningless where the shell performs no resolution" ;;
+      -Strace)     clj_refuse "-Strace" "P17" "traces dependency resolution, which the vs shell does not perform — the resolver family owns it" ;;
+      -Scp)        clj_refuse "-Scp" "P11" "by design: vs computes no classpath in the clj sense — composition is namespace-driven" ;;
+      -S*)         unknown_option "$1" ;;
+      -J*)         clj_refuse "$1" "P25" "a JVM option: no JVM stands in vs's path, and vs refuses it by name rather than swallowing it silently" ;;
+      -P)          clj_refuse "-P" "P26" "prepare is dependency resolution, which the vs shell does not perform — the resolver family owns it" ;;
+      -A*)         clj_refuse "$1" "P34" "aliases are inputs to the deps basis; the vs shell performs no resolution — the resolver family owns it" ;;
+      *)           break ;;
+    esac
+  done
+  [ "$verbose" = 1 ] && describe_edn >&2
+  case "${1:-}" in
+    -X*)  clj_refuse "$1" "P31" "an exec function from a clj lib runs through the sister — the execution family owns it (Phase 3)" ;;
+    -T*)  clj_refuse "$1" "P33" "tool mode is a delegation to an external clojure in stock's world; inside the vs embedding there is no external -T" ;;
+    -M*)  [ "$1" = "-M" ] || clj_refuse "$1" "P34" "aliases on -M are inputs to the deps basis; the vs shell performs no resolution — the resolver family owns it"
+          shift ;;
+  esac
+  clj_main "$@"
+}
+
+clj_main() {   # clojure.main's opts: init-opts (-e, -i, --report) in order, then ONE main-opt
+               # (a script path, `-` for stdin, -r, -m), then the program's arguments verbatim
+  local inits=() main="" mainkind="" pargs=() t="" rc=0
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      -e|--eval)   [ $# -ge 2 ] || die "-e needs a form" 2; inits+=("e:$2"); shift 2 ;;
+      -i|--init)   [ $# -ge 2 ] || die "-i needs a file" 2; inits+=("f:$2"); shift 2 ;;
+      --report)    [ $# -ge 2 ] || die "--report needs a target (a file path, stderr or none)" 2
+                   clj_refuse "--report" "P24" "the report mechanism is cohost's main/exec surface, not the vs shell's; the option is refused, never swallowed" ;;
+      -m|--main)   [ $# -ge 2 ] || die "-m needs a namespace name" 2
+                   clj_refuse "-m $2" "P22" "a main namespace is clj code and runs through the sister — the execution family owns it (Phase 3)" ;;
+      -r|--repl)   shift
+                   [ $# -eq 0 ] || die "program arguments after -r cannot be bound: a REPL session's *command-line-args* has no channel from the shell (the engine's argv is fixed by vs/repl/engine.py) — refused rather than dropped" 2
+                   [ ${#inits[@]} -eq 0 ] || die "-e/-i inits before -r cannot be honored: a REPL session cannot inherit one-shot init state in this build — refused rather than silently dropped (run them as a script, or load them at the prompt)" 2
+                   launch_repl ;;
+      -h|--help|-\?) usage; exit 0 ;;
+      --)          shift
+                   if [ $# -gt 0 ]; then mainkind=script; main="$1"; shift; pargs=("$@"); fi
+                   break ;;
+      -)           mainkind=stdin; shift; pargs=("$@"); break ;;
+      -*)          unknown_option "$1" ;;
+      *)           mainkind=script; main="$1"; shift; pargs=("$@"); break ;;
+    esac
+  done
+
+  if [ -z "$mainkind" ]; then
+    # no main-opt: stock runs the inits, then a REPL. The vs REPL cannot inherit one-shot init state, so
+    # the one case the shell answers whole is P20's: pure -e inits, run as ONE program through the native
+    # eval path (its print semantics), then exit. Anything with an -i init refuses by name.
+    [ ${#inits[@]} -eq 0 ] && launch_repl
+    local it forms=()
+    for it in "${inits[@]}"; do
+      case "$it" in
+        e:*) forms+=("${it#e:}") ;;
+        f:*) die "-i ${it#f:} with no main-opt would continue into a REPL in stock clj; a vs REPL session cannot inherit init state in this build — refused rather than silently dropped (give the inits a script to run with)" 2 ;;
+      esac
+    done
+    t="$(mktemp -d "${TMPDIR:-/tmp}/vs-clj-e.XXXXXX")" || die "no scratch directory" 1
+    printf '%s\n' "${forms[@]}" > "$t/e.vs"
+    PROG_ARGS=()
+    run_eval_file_bb "$t/e.vs"; rc=$?
+    rm -rf "$t"
+    exit "$(clj_map_rc "$rc")"
+  fi
+
+  # a script or stdin main-opt: stage the program (the stdin capture, or the file itself), compose any
+  # inits in front of it, run once through run_program with the program's arguments bound (P28)
+  if [ "$mainkind" = stdin ]; then
+    t="$(mktemp -d "${TMPDIR:-/tmp}/vs-clj.XXXXXX")" || die "no scratch directory" 1
+    cat > "$t/stdin.vs"
+    main="$t/stdin.vs"
+    VS_SOURCE_DIR="$PWD"; export VS_SOURCE_DIR
+  else
+    case "$main" in
+      *.clj|*.cljc) clj_refuse "$main" "P27" "a .clj script is the sister's code — .clj execution from vs is the execution family's row (Phase 3); a .vs script runs today" ;;
+      *.vs)         [ -f "$main" ] || die "no such program file: $main" 2 ;;
+      *)            die "no such program file: $main — a clj-shaped invocation takes a .vs file" 2 ;;
+    esac
+  fi
+  PROG_ARGS=("${pargs[@]}")
+  if [ ${#inits[@]} -eq 0 ]; then
+    ( run_program "$main" ); rc=$?
+  else
+    [ -n "$t" ] || t="$(mktemp -d "${TMPDIR:-/tmp}/vs-clj.XXXXXX")" || die "no scratch directory" 1
+    : > "$t/prog.vs"
+    local it seg r found
+    for it in "${inits[@]}"; do
+      case "$it" in
+        e:*) printf '%s\n' "${it#e:}" > "$t/seg.vs"
+             eval_source "$t/seg.vs" >> "$t/prog.vs" || die "the -e segment could not be staged" 1 ;;
+        f:*) seg="${it#f:}"
+             case "$seg" in *.clj|*.cljc) die "-i $seg: a .clj init file is the sister's code (parity row P27) — refused rather than misread as vs source" 2 ;; esac
+             if [ -f "$seg" ]; then
+               cat "$seg" >> "$t/prog.vs"
+             else
+               found=""
+               while IFS= read -r r; do [ -f "$r/$seg" ] && { found="$r/$seg"; break; }; done < <(lib_roots)
+               [ -n "$found" ] || die "-i: no such file or resource: $seg" 2
+               cat "$found" >> "$t/prog.vs"
+             fi ;;
+      esac
+    done
+    cat "$main" >> "$t/prog.vs"
+    if [ "$mainkind" = script ]; then VS_SOURCE_DIR="$(cd "$(dirname "$main")" && pwd)"; export VS_SOURCE_DIR; fi
+    ( run_program "$t/prog.vs" ); rc=$?
+  fi
+  [ -n "$t" ] && rm -rf "$t"
+  exit "$(clj_map_rc "$rc")"
+}
+
 cli_entry() {
-  [ $# -gt 0 ] || { usage >&2; exit 2; }
+  [ $# -gt 0 ] || launch_repl
   local verb="$1"
   case "$verb" in
     -h|--help|-\?)  usage; exit 0 ;;
@@ -3334,6 +3556,7 @@ cli_entry() {
     edit)           shift; cli_edit "$@" ;;
     inspect)        shift; cli_inspect "$@" ;;
     src|src!)       shift; cli_src "$verb" "$@" ;;
+    -S*|-M|-M:*|-X|-X:*|-T|-T:*|-A|-A:*|-P|-J*|-m|--main|-i|--init|-r|--repl|--report|-|--) cli_clj "$@" ;;
     -*)             unknown_option "$verb" ;;
     *.vs)           cli_file_verb run "$@" ;;
     *)              die "unknown verb '$verb' (see \`vs --help\`)" 2 ;;
@@ -3483,9 +3706,21 @@ self_test() {
   got="$("$0" --print-argv compile "$t/p.vs" | tail -4 | tr '\n' ' ')"
   [ "$got" = "compile link $(basename "$ARTIFACT") p.vs " ] && ok "--print-argv compile shape (links against the artifact)" || no "--print-argv compile: [$got]"
 
-  # 6. the arity wall
-  "$0" --cli run "$t/p.vs" extra >/dev/null 2>&1; [ $? = 2 ] \
-    && ok "trailing argument walls (rc 2)" || no "trailing argument did not wall"
+  # 6. program arguments (PROGRAM ARGUMENTS in the header): a trailing argument is the program's own,
+  # bound to *command-line-args* — never the source path (the builder's protocol is a different invocation)
+  printf '(println *command-line-args*)\n' > "$t/args.vs"
+  got="$("$0" --cli run "$t/args.vs" one -x 2>/dev/null)"
+  [ "$got" = '("one" "-x")' ] \
+    && ok "trailing arguments reach the program as *command-line-args*" || no "trailing arguments: [$got]"
+
+  # 6b. the clj grammar (THE CLJ GRAMMAR in the header): describe prints and boots nothing; spellings the
+  # resolver or the sister own refuse by name (rc 2); -M -e is the native eval path
+  got="$("$0" --cli -Sdescribe 2>/dev/null | head -1)"
+  case "$got" in '{:version '*) ok "-Sdescribe prints the describe EDN" ;; *) no "-Sdescribe: [$got]" ;; esac
+  "$0" --cli -Spath >/dev/null 2>&1; [ $? = 2 ] && ok "-Spath refuses by name (rc 2)" || no "-Spath did not refuse"
+  "$0" --cli -X foo/bar >/dev/null 2>&1; [ $? = 2 ] && ok "-X refuses by name (rc 2)" || no "-X did not refuse"
+  got="$("$0" --cli -M -e '(+ 1 2)' 2>/dev/null)"
+  [ "$got" = 3 ] && ok "-M -e runs the native eval path" || no "-M -e: [$got]"
 
   # 7. what is missing is named, not guessed
   VALUESCRIPT_PATH=/nonexistent/valuescript.wasm "$0" --cli run "$t/p.vs" >/dev/null 2>&1; [ $? = 3 ] \
