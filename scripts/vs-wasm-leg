@@ -3630,8 +3630,9 @@ self_test() {
   find "$rt" -mindepth 1 -maxdepth 1 -name 'vs-run.*' | grep -q . \
     && no "run left its scratch directory in TMPDIR: [$(ls -A "$rt" | tr '\n' ' ')]" || ok "run: the scratch directories are removed"
 
-  # 3. an unknown option exits 2, named
-  out="$("$0" --cli run "$t/p.vs" --no-such-option 2>&1 >/dev/null)"; rc=$?
+  # 3. an unknown option exits 2, named — before the program file, where the shell is still parsing;
+  # after the file every token is the program's (PROGRAM ARGUMENTS), as after clojure.main's script path
+  out="$("$0" --cli run --no-such-option "$t/p.vs" 2>&1 >/dev/null)"; rc=$?
   [ "$rc" = 2 ] && printf '%s' "$out" | grep -q "unknown option '--no-such-option'" \
     && ok "unknown option -> rc 2" || no "unknown option: rc=$rc [$out]"
 
