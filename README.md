@@ -46,3 +46,12 @@ vs/
 | exports | `memory`, `_start` |
 | the suite | `files=91 pass=91 fail=0 walled=0` |
 | JavaScript under `src/vs` | 0 files, 0 bridges |
+
+## Dependencies
+
+ValueScript develops against two sibling repositories, consumed as git deps at public release pins:
+
+| | |
+|---|---|
+| [SeniorCareMarket/eve](https://github.com/SeniorCareMarket/eve) | Eve — the slab, STM and host substrate VS builds on. Pin: `4a921298168080c2af9f57fcfcdee2db570dec4c` |
+| [johnmn3/cohost.cljc](https://github.com/johnmn3/cohost.cljc) | cohost — the multi-runtime host layer (stock Clojure on clj* hosts). Pin: `3300201819b8ee1d5b2e77ea2e41d30880dcffcf` |
