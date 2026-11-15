@@ -1,0 +1,15 @@
+vs-record 1
+name vs.wasm.encode/import-sym
+source src/vs/wasm/encode.vs
+span sha256:dc389bb532aa632c376af17cea966ac99db7c9e364e1735d0b8c8f44b94c48a7 152
+module fn fn.wasm sha256:a97e94f3b0884c04675edb1438cc6cb79b25946a586b8e291298ecd1675c5a08 931 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
+leaf fn 1 "vs.form-runtime/formNth"
+leaf fn 2 "vs.core/rt-kwblk?"
+leaf fn 3 "vs.core/rt-kw-text"
+leaf fn 4 "\x02:as"
+leaf fn 5 "values-equal"
+inline vs.wasm.encode/fidx
+inline vs.wasm.encode/fnth
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

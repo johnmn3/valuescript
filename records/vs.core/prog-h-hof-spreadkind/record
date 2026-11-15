@@ -1,0 +1,32 @@
+vs-record 1
+name vs.core/prog-h-hof-spreadkind
+source src/vs/core.vs
+span sha256:bacd2297e8133ee8ebd971c68987c30b3a889754dd29a73d06af3d2c0c0eb947 545
+module fn fn.wasm sha256:b890d4671caf62f5c4e424c4e1a3f6707ea2929de783cfbba10f61b44bbee6d9 2768 kind=1
+leaf fn 0 "vs.core/rt-clo-name"
+leaf fn 1 "vs.core/rt-raw?"
+leaf fn 2 "vs.core/rt-str?"
+leaf fn 3 "vs.core/prog-h-hof-foldname?"
+leaf fn 4 "assoc"
+leaf fn 5 "values-equal"
+leaf fn 6 "assoc!"
+leaf fn 7 "merge-with"
+leaf fn 8 "max-key"
+leaf fn 9 "min-key"
+leaf fn 10 "="
+leaf fn 11 "<"
+leaf fn 12 ">"
+leaf fn 13 "<="
+leaf fn 14 ">="
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "vs.core/num-le"
+leaf fn 18 "vs.core/num-ge"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 "=="
+leaf fn 21 "not="
+leaf fn 22 "vs.core/num-not-equals"
+leaf fn 23 "vs.core/prog-h-hof-spreadkind2"
+inline vs.core/prog-h-hof-numcmp?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

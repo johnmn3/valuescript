@@ -1,0 +1,29 @@
+vs-record 1
+name vs.wasm.encode/walk
+source src/vs/wasm/encode.vs
+span sha256:5673ac2cf2e11b972f04bf93478540abccd2b9baf41a8283b1815c41e01ecb85 1484
+module fn fn.wasm sha256:fe30873030b29c18db53f490c94c5a2e8d2f46d05c9a8aea4bdeab3368459f30 3234 kind=1
+leaf fn 0 "vs.compiler-utils/dsl-form?"
+leaf fn 1 "vs.compiler-utils/form-count"
+leaf fn 2 "vs.form-runtime/formNth"
+leaf fn 3 "symbol?"
+leaf fn 4 "\x01wasm\x00global-get"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x01wasm\x00global-set"
+leaf fn 7 "nth"
+leaf fn 8 "conj"
+leaf fn 9 "\x01wasm\x00throw"
+leaf fn 10 "\x01wasm\x00call-indirect"
+leaf fn 11 "count"
+leaf fn 12 "vs.wasm.encode/walk"
+leaf fn 13 "vs.compiler-utils/vec-form?"
+leaf fn 14 "greater-than"
+leaf fn 15 "vs.core/rt-kwblk?"
+leaf fn 16 "vs.core/rt-kw-text"
+leaf fn 17 "\x02:catch"
+inline vs.wasm.encode/fnth
+inline vs.wasm.encode/fnth-or
+inline vs.wasm.encode/has?
+inline vs.wasm.encode/kwv
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

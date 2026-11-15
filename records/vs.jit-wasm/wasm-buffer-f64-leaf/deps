@@ -1,0 +1,12 @@
+-
+<
+=
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-nth
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w9e-none?
+vs.jit-wasm/w9e-tri-or
+vs.jit-wasm/w9e-wasm-buffer-f64-prefix
+vs.jit-wasm/w9e-wasm-buffer-f64-tail
+vs.macros/defn-core

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.wasm.backend/d-w6k-emit-operand-to-scratch
+source src/vs/wasm/backend.vs
+span sha256:10d909611c9d161fa0dbe5ce7d9fc3797d1395d3fd7f4fa90f47c78aa167f285 205
+module fn fn.wasm sha256:b0f497f7b44ce10a03258e7cc1d8fa81a20e86f0fade501caf588826d1b75557 582 kind=1
+leaf fn 0 "\x01wasm\x00set!"
+leaf fn 1 "vs.compiler-utils/form-nth"
+leaf fn 2 "vs.jit-wasm/w6k-scratch"
+leaf fn 3 "l"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.wasm.backend/d-host-operand-c"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
+inline vs.wasm.backend/d-host-operand
+inline vs.wasm.backend/w6k-s
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

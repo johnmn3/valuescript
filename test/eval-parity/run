@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# vs/test/eval-parity/run — `vs -e` and `vs eval` against the answers the builder's boot interpreter gave (p664).
+#
+# Until p664's follow-up, `vs eval <file>` and `vs -e '<form>'` ran the builder's own `eval` verb — the boot interpreter
+# (interpreter.wat), a dozen call heads, `unreachable` on every other — and printed the last value through its
+# printer ($rend). bank.tsv is that interpreter's answer to every case of cases.txt, banked before the move onto the
+# compiled path; the move keeps every answer that is not a trap byte for byte, or names why not in divergences.tsv.
+#
+#   cases.txt        `=== <name>` then the case's source, up to the next `===` line (a file of the source, not a .vs:
+#                    `vs test` never picks a case up)
+#   bank.tsv         one row per case and mode, tab-separated: name · mode · rc · stdout · stderr. mode `eval` is
+#                    `vs eval <name>.vs`, mode `e` is `vs -e '<the source>'`, each run in the cases' directory with
+#                    stdin closed. stdout is escaped (\\ \n \t \r); stderr is its report lines — RUN-TRIP, `X`, `V … 0`,
+#                    `L 0`, `vs:` — escaped the same way, with an `X` row's page count read as `_` (a receipt of the
+#                    slab, not of the answer); `<trap>` when the run trapped (its backtrace is addresses, not an answer)
+#   divergences.tsv  the rows whose answer is no longer the bank's: name · mode · rc · stdout · stderr (the NEW answer,
+#                    pinned exactly as bank.tsv pins the old) · the reason. Absent: every difference is a DIFF
+#
+#   run --bank <out.tsv>   answer every case with this tree's `vs` and write the rows
+#   run [--check <bank>]   answer every case and compare with <bank> (default bank.tsv): a row is SAME (the bank's
+#                          answer), LISTED (divergences.tsv's answer for it) or DIFF (neither). One line per row that
+#                          is not SAME, then `EVAL-PARITY: rows=<n> same=<s> listed=<l> diff=<d> -> PASS|FAIL`; exit 0
+#                          only when diff = 0
+#
+# Needs wasmtime on PATH and vs/bin/vs (node). Run it in the background: measured on a 4-core box (2026-10-04), the
+# boot interpreter's bank took 2:49 and the compiled path's check 4:17.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)/bin/vs"
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+mkdir -p "$T/cases" "$T/tmp"
+
+mode=check; bank="$HERE/bank.tsv"; out=""
+case "${1:-}" in
+  --bank)  [ $# -eq 2 ] || { echo "usage: run --bank <out.tsv>" >&2; exit 2; }; mode=bank; out="$2" ;;
+  --check) [ $# -eq 2 ] || { echo "usage: run --check <bank.tsv>" >&2; exit 2; }; bank="$2" ;;
+  '')      ;;
+  *)       echo "usage: run [--bank <out.tsv> | --check <bank.tsv>]" >&2; exit 2 ;;
+esac
+
+# the cases, one file each; the names in corpus order
+awk -v d="$T/cases" '/^=== /{ f = d "/" $2 ".vs"; print $2 > (d "/order"); printf "" > f; next } { print >> f }' "$HERE/cases.txt"
+
+# esc <file> — the file's bytes as one field: \ \n \t \r escaped, a final newline kept as \n
+esc() {
+  local nl=""
+  [ -s "$1" ] && [ "$(tail -c1 "$1" | wc -l)" = 1 ] && nl='\n'
+  LC_ALL=C awk 'BEGIN { ORS = "" } { gsub(/\\/, "\\\\"); gsub(/\t/, "\\t"); gsub(/\r/, "\\r"); if (NR > 1) print "\\n"; print }' "$1"
+  printf '%s' "$nl"
+}
+# report <err> <rc> — the stderr field: `<trap>`, or the report lines (an X row's pages read as `_`), escaped
+report() {
+  if [ "$2" = 134 ] || grep -q 'wasm trap' "$1"; then printf '<trap>'; return; fi
+  grep -E '^(RUN-TRIP |X [0-9]+ |V [0-9]+ 0 |L 0 |vs: )' "$1" | sed -E 's/^X ([0-9]+) 0 [0-9]+ /X \1 0 _ /' > "$1.r"
+  esc "$1.r"
+}
+# answer <name> — this tree's rows for one case, both modes
+answer() {
+  local n="$1" rc
+  (cd "$T/cases" && TMPDIR="$T/tmp" "$VS" eval "$n.vs" < /dev/null > "$T/o" 2> "$T/e"); rc=$?
+  printf '%s\teval\t%s\t%s\t%s\n' "$n" "$rc" "$(esc "$T/o")" "$(report "$T/e" "$rc")"
+  (cd "$T/cases" && TMPDIR="$T/tmp" "$VS" -e "$(cat "$n.vs")" < /dev/null > "$T/o" 2> "$T/e"); rc=$?
+  printf '%s\te\t%s\t%s\t%s\n' "$n" "$rc" "$(esc "$T/o")" "$(report "$T/e" "$rc")"
+}
+
+if [ "$mode" = bank ]; then
+  : > "$out"
+  while IFS= read -r n; do answer "$n" >> "$out"; done < "$T/cases/order"
+  echo "EVAL-PARITY: banked $(wc -l < "$out") rows ($(wc -l < "$T/cases/order") cases, eval and -e) -> $out"
+  exit 0
+fi
+
+[ -f "$bank" ] || { echo "run: no bank at $bank" >&2; exit 2; }
+div="$HERE/divergences.tsv"
+same=0; listed=0; diff=0; rows=0
+while IFS= read -r n; do
+  while IFS= read -r row; do
+    rows=$((rows + 1))
+    key="$(printf '%s' "$row" | cut -f1,2)"
+    got="$(printf '%s' "$row" | cut -f3-5)"
+    want="$(awk -F'\t' -v k="$key" '($1 "\t" $2) == k { print $3 "\t" $4 "\t" $5; exit }' "$bank")"
+    if [ "$got" = "$want" ]; then same=$((same + 1)); continue; fi
+    alt=""; why=""
+    if [ -f "$div" ]; then
+      alt="$(awk -F'\t' -v k="$key" '($1 "\t" $2) == k { print $3 "\t" $4 "\t" $5; exit }' "$div")"
+      why="$(awk -F'\t' -v k="$key" '($1 "\t" $2) == k { print $6; exit }' "$div")"
+    fi
+    if [ -n "$alt" ] && [ "$got" = "$alt" ]; then
+      listed=$((listed + 1)); printf '  LISTED %s — %s\n' "$(printf '%s' "$key" | tr '\t' ' ')" "$why"
+    else
+      diff=$((diff + 1))
+      printf '  DIFF   %s: got [%s] bank [%s]%s\n' "$(printf '%s' "$key" | tr '\t' ' ')" \
+        "$(printf '%s' "$got" | tr '\t' '|' | cut -c1-160)" "$(printf '%s' "$want" | tr '\t' '|' | cut -c1-160)" \
+        "${alt:+ listed [$(printf '%s' "$alt" | tr '\t' '|' | cut -c1-160)]}"
+    fi
+  done < <(answer "$n")
+done < "$T/cases/order"
+echo "EVAL-PARITY: rows=$rows same=$same listed=$listed diff=$diff -> $([ "$diff" = 0 ] && echo PASS || echo FAIL)"
+[ "$diff" = 0 ]

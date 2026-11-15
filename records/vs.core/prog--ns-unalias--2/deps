@@ -1,0 +1,5 @@
+vs.core/prog-h-ns-assoc-in!
+vs.core/prog-h-ns-of
+vs.core/rt-map-dissoc
+vs.core/rt-nil
+vs.macros/defn-core

@@ -1,0 +1,15 @@
++
+<
+vs.form-runtime/formCount
+vs.macros/-acc-into
+vs.macros/-acc1
+vs.macros/-acc2
+vs.macros/-core-sym
+vs.macros/-fnth
+vs.macros/-form-conj2
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-vec0
+vs.macros/defn-core

@@ -1,0 +1,43 @@
+vs-record 1
+name vs.wasm.backend/d-w9-emit-witprim-pred
+source src/vs/wasm/backend.vs
+span sha256:d7aa36b8b16b3b5f5da2641e6e1c33132671bb628e8d4c7214906c8b445b28df 1328
+module fn fn.wasm sha256:0ce6e2e99ae0d0d17743abf8a52840557520cf9aa4db40080dc029bb83dd7aac 3100 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w9-wit-consts"
+leaf fn 2 "vs.compiler-utils/form-count"
+leaf fn 3 "\x01wasm\x00bit-and"
+leaf fn 4 "\x01wasm\x00="
+leaf fn 5 "\x01wasm\x00i32-load"
+leaf fn 6 "vs.wasm.backend/d-host-operand-c"
+leaf fn 7 "\x02:offset"
+leaf fn 8 "vs.compiler-utils/dsl-list4"
+leaf fn 9 "vs.compiler-utils/dsl-list3"
+leaf fn 10 "greater-or-equal"
+leaf fn 11 "less-than"
+leaf fn 12 "values-equal"
+leaf fn 13 "\x01wasm\x00bit-xor"
+leaf fn 14 "\x01wasm\x00bit-or"
+leaf fn 15 "vs.jit-wasm/uni-flag"
+leaf fn 16 "vs.jit-wasm/boxbool-fi"
+leaf fn 17 "vs.jit-wasm/wext-fi-box-bool"
+leaf fn 18 "\x01wasm\x00if"
+leaf fn 19 "\x02:-"
+leaf fn 20 "\x02:i32"
+leaf fn 21 "\x01wasm\x00>=u"
+leaf fn 22 "\x01wasm\x00*"
+leaf fn 23 "\x01wasm\x00memory-size"
+leaf fn 24 "vs.compiler-utils/dsl-list1"
+leaf fn 25 "vs.compiler-utils/dsl-list6"
+leaf fn 26 "vs.wasm.backend/callee"
+leaf fn 27 "vs.compiler-utils/dsl-list*"
+leaf fn 28 "vs.wasm.backend/host-type"
+leaf fn 29 "lookup-value"
+leaf fn 30 "vs.compiler-utils/pair"
+inline vs.wasm.backend/call-fi
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-host-operand
+inline vs.wasm.backend/int-form
+inline vs.wasm.backend/slab-end
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

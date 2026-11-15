@@ -1,0 +1,14 @@
+vs-record 1
+name vs.macros/fn-form?
+source src/vs/macros.vs
+span sha256:15021dd1b42ddd02b58f4d57282a76d931221b848714b80cfe0bf3c9d2f86169 223
+module fn fn.wasm sha256:de639d9cb3b488a0b292b572d24594a36144657f78895ddffd546862dd54f30f 1854 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "fn"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "fn*"
+leaf fn 5 "partial"
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

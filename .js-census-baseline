@@ -1,0 +1,18 @@
+# js-census RATCHET baseline — shrink-only; lowered in the same commit as the shrink.
+# Rows: the five RATCHET categories (generated lang-src parent-src other tooling) and the two
+# interop rows (js-refs = js/ occurrences in vs/src/vs/**/*.vs · host-lines = *_host.vs lines).
+# NOTE (2026-10-03): --check is now a plain policy check against vs/.js-allowlist; this file is a historical record.
+# other 0 -> 174 (2026-10-03): the terminal layer's Node and browser hosts, vs/term/hosts/{node,browser} — JS by
+# necessity, operator-authorized ("Decision: authorize the JS hosts"); vs/term/SCOPE-DECISIONS.md, decision 3.
+# js-refs 3999 -> 3988 (2026-10-03, claude/vs-up1-harness fb84a2629 + 13a7f5802): vs.core's own raises throw
+# their message instead of a host TypeError / RangeError construction (11 sites).
+# js-refs 3988 -> 1466 (2026-10-03, merge of claude/vs-repl): the retired Node-bound nREPL (vs/src/vs/nrepl/*,
+# deleted per decision (a) in ba91dce91) replaced by VS-only bencode/server with zero js/ refs (cc4ae10a,
+# 658ee57e); wasm-DSL module-form files excluded from the count.
+generated 0
+tooling 9343
+lang-src 108
+parent-src 685
+other 174
+js-refs 1466
+host-lines 0

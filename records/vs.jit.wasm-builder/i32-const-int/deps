@@ -1,0 +1,9 @@
+<
+=
+>=
+bit-and
+bit-or
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-xor
+vs.macros/and-core
+vs.macros/defn-core

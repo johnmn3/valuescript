@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""vs-repl — the VS REPL on a terminal: the engine (vs/repl/repl.vs) under wasmtime, kept alive across C-c.
+
+    vs-repl [--wasmtime PATH] [--env NAME=VALUE]... [--engine repl.wasm|repl.vs]
+    printf '(def x 1)\\n(inc x)\\n' | vs-repl        # a pipe: plain wasmtime, results on stdout
+
+On a terminal it keeps the terminal layer's host contract (raw input mode, the byte pump, resize and C-c in-band —
+vs/term/hosts/wasmtime/vs-term, loaded as a module) and adds the REPL's one host duty (vs/repl/REPL-DECISIONS.md
+ruling 2): it relays the engine's stdout, reading the engine's marks (vs/repl/engine.py), and
+
+  * C-c while the engine is BUSY (an evaluation is running) kills the engine and rebuilds the session: a fresh
+    engine replays the journal of completed inputs, output suppressed, and the host reports the inputs and the time;
+  * C-c while the engine is idle goes to the line editor (it clears the line), as vs-term delivers it;
+  * an engine that dies on its own (a wasm trap: nothing inside wasm can catch it) is rebuilt the same way;
+  * the engine exiting 0 (C-d, :quit) ends vs-repl.
+
+The engine is announced VS_TERM=raw-relay (the host relays stdout to the terminal), VS_REPL_HOST=1 (write the
+marks), VS_REPL_JOURNAL, VS_REPL_HISTORY (default ~/.vs_repl_history), PWD (deps.edn) and VS_REPL_PATH (extra
+source roots, ':'-separated). Python 3 standard library only; POSIX.
+"""
+import errno
+import os
+import select
+import signal
+import subprocess
+import sys
+import termios
+import time
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import engine  # noqa: E402
+
+vt = engine.vt
+
+
+def usage(msg=None):
+    if msg:
+        sys.stderr.write("vs-repl: %s\n" % msg)
+    sys.stderr.write("usage: vs-repl [--wasmtime PATH] [--env NAME=VALUE]... [--engine repl.wasm|repl.vs]\n")
+    sys.exit(2)
+
+
+def parse_args(argv):
+    opts = {"wasmtime": os.environ.get("WASMTIME", "wasmtime"), "env": [], "engine": os.environ.get("VS_REPL_ENGINE")}
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in ("-h", "--help"):
+            sys.stdout.write(__doc__)
+            sys.exit(0)
+        if a in ("--wasmtime", "--env", "--engine"):
+            if i + 1 >= len(argv):
+                usage("%s needs a value" % a)
+            if a == "--env":
+                if "=" not in argv[i + 1]:
+                    usage("--env takes NAME=VALUE")
+                opts["env"].append(argv[i + 1])
+            else:
+                opts[a[2:]] = argv[i + 1]
+            i += 2
+            continue
+        usage("unknown argument %s" % a)
+    return opts
+
+
+class Session:
+    """one engine process at a time, its stdin queue and stdout marks"""
+
+    def __init__(self, wasmtime, wasm, env, work, tty_out):
+        self.wasmtime, self.wasm, self.env, self.work, self.tty_out = wasmtime, wasm, env, work, tty_out
+        self.child = None
+        self.busy = False
+        self.ready = False
+        self.rebuild_t0 = None          # set while a rebuild has not reported ready
+        self.early_deaths = 0           # engines that died before ready, in a row
+
+    def start(self, replay):
+        rows, cols = vt.winsize(self.tty_out)
+        env = dict(self.env, VS_TERM="raw-relay", COLUMNS=str(cols), LINES=str(rows))
+        cmd = engine.command(self.wasmtime, self.wasm, env,
+                             replay=self.work.journal if replay and os.path.exists(self.work.journal) else None)
+        self.child = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                      close_fds=True)
+        for f in (self.child.stdin, self.child.stdout, self.child.stderr):
+            os.set_blocking(f.fileno(), False)
+        self.marks = engine.Marks()
+        self.err = engine.Stderr()
+        self.busy = False
+        self.ready = False
+
+    def kill(self):
+        if self.child is not None and self.child.poll() is None:
+            self.child.kill()
+        if self.child is not None:
+            self.child.wait()
+            try:
+                self.child.stdin.close()
+            except OSError:
+                pass
+
+    def drain(self):
+        """the engine's stdout so far, written to the terminal; marks update the state"""
+        while True:
+            try:
+                data = os.read(self.child.stdout.fileno(), 65536)
+            except BlockingIOError:
+                return True
+            except OSError:
+                return False
+            if not data:
+                return False
+            self.feed(data)
+
+    def drain_err(self):
+        """the engine's stderr: its own lines go to the terminal; wasmtime's report of a trap is kept for the
+        rebuild notice (one line — the backtrace is not the user's)"""
+        while True:
+            try:
+                data = os.read(self.child.stderr.fileno(), 65536)
+            except (BlockingIOError, OSError):
+                return
+            if not data:
+                return
+            out = self.err.feed(data)
+            if out:
+                write_all(self.tty_out, out)
+
+    def feed(self, data):
+        for kind, x in self.marks.feed(data):
+            if kind == "data":
+                write_all(self.tty_out, x)
+            elif x == "busy":
+                self.busy = True
+            elif x == "idle":
+                self.busy = False
+            elif x.startswith("ready:"):
+                self.ready = True
+                self.early_deaths = 0
+                if self.rebuild_t0 is not None:
+                    ms = (time.monotonic() - self.rebuild_t0) * 1000
+                    n = x[len("ready:"):]
+                    write_all(self.tty_out, b"\x1b[2m;; session rebuilt (%s input%s replayed, %d ms)\x1b[0m\n"
+                              % (n.encode(), b"" if n == "1" else b"s", ms))
+                    self.rebuild_t0 = None
+
+    def rebuild(self, why):
+        self.kill()
+        self.drain_err()
+        trap = self.err.trap()
+        if trap:
+            why += b": " + trap.encode()
+        write_all(self.tty_out, b"\x1b[0m\x1b[?2004l\n\x1b[2m;; %s \xe2\x80\x94 rebuilding the session\x1b[0m\n" % why)
+        self.rebuild_t0 = time.monotonic()
+        self.start(replay=True)
+
+
+def write_all(fd, data):
+    view = memoryview(data)
+    while view:
+        try:
+            n = os.write(fd, view)
+            view = view[n:]
+        except BlockingIOError:
+            select.select([], [fd], [], 1)
+        except InterruptedError:
+            continue
+
+
+def run(opts, tty_in, tty_out, work):
+    wasm = engine.program("repl", opts["engine"])
+    env = engine.guest_env(journal=work.journal, extra=opts["env"])
+    env.setdefault("VS_REPL_HISTORY", os.path.expanduser("~/.vs_repl_history"))
+    saved = termios.tcgetattr(tty_in)
+    sig_r, sig_w = os.pipe()
+    os.set_blocking(sig_w, False)
+    os.set_blocking(sig_r, False)
+    pending_signals = []
+
+    def on_signal(signum, _frame):
+        pending_signals.append(signum)
+        try:
+            os.write(sig_w, b"s")
+        except OSError:
+            pass
+
+    def restore():
+        try:
+            termios.tcsetattr(tty_in, termios.TCSAFLUSH, saved)
+            os.write(tty_out, b"\x1b[?2004l")
+        except OSError:
+            pass
+
+    s = Session(opts["wasmtime"], wasm, env, work, tty_out)
+    try:
+        termios.tcsetattr(tty_in, termios.TCSAFLUSH, vt.raw_attrs(saved))
+        s.start(replay=False)
+        pump = vt.Pump(s.child, tty_in, tty_out)
+        for sg in (signal.SIGWINCH, signal.SIGINT, signal.SIGTERM, signal.SIGHUP, signal.SIGTSTP, signal.SIGCONT,
+                   signal.SIGCHLD, signal.SIGQUIT):
+            signal.signal(sg, on_signal)
+
+        def interrupt(rest=b""):
+            s.rebuild(b"interrupted")
+            pump.out.clear()
+            pump.events = []
+            pump.tail = b""
+            pump.in_paste = False
+            if rest:
+                pump.out += rest
+                pump.note_forwarded(rest)
+
+        while True:
+            for sg in pending_signals[:]:
+                pending_signals.remove(sg)
+                if sg == signal.SIGWINCH:
+                    pump.resize()
+                elif sg in (signal.SIGINT, signal.SIGQUIT):
+                    if s.busy:
+                        interrupt()
+                    else:
+                        pump.event(b"\x03")
+                elif sg in (signal.SIGTERM, signal.SIGHUP):
+                    s.kill()
+                    restore()
+                    return 128 + sg
+                elif sg == signal.SIGTSTP:
+                    restore()
+                    signal.signal(signal.SIGTSTP, signal.SIG_DFL)
+                    os.kill(os.getpid(), signal.SIGTSTP)
+                    signal.signal(signal.SIGTSTP, on_signal)
+                    termios.tcsetattr(tty_in, termios.TCSAFLUSH, vt.raw_attrs(saved))
+                    pump.resize()
+                elif sg == signal.SIGCONT:
+                    termios.tcsetattr(tty_in, termios.TCSAFLUSH, vt.raw_attrs(saved))
+                    pump.resize()
+            rc = s.child.poll()
+            if rc is not None:
+                s.drain()
+                s.drain_err()
+                if rc == 0:
+                    return 0
+                if not s.ready:
+                    s.early_deaths += 1
+                    if s.early_deaths >= 2:
+                        write_all(tty_out, b"\n;; the engine could not start (exit %d)\n" % rc)
+                        return rc if rc > 0 else 128 - rc
+                s.rebuild(b"the engine stopped (exit %d)" % rc)
+                pump.out.clear()
+                continue
+            if pump.deferred_since is not None and time.monotonic() - pump.deferred_since > vt.DEFER_LIMIT:
+                pump.flush_events(force=True)
+            child_in, child_out, child_err = s.child.stdin, s.child.stdout.fileno(), s.child.stderr.fileno()
+            rlist = [sig_r, child_out, child_err] + ([tty_in] if pump.stdin_open else [])
+            wlist = [child_in.fileno()] if pump.out and not child_in.closed else []
+            timeout = vt.DEFER_LIMIT if pump.deferred_since is not None else 0.5
+            try:
+                r, w, _ = select.select(rlist, wlist, [], timeout)
+            except InterruptedError:
+                continue
+            if sig_r in r:
+                try:
+                    os.read(sig_r, 64)
+                except BlockingIOError:
+                    pass
+            if child_out in r:
+                s.drain()
+            if child_err in r:
+                s.drain_err()
+            if tty_in in r:
+                try:
+                    data = os.read(tty_in, 4096)
+                except OSError as e:
+                    data = b"" if e.errno == errno.EIO else None
+                if not data:
+                    pump.stdin_open = False
+                    pump.out.clear()
+                    child_in.close()
+                elif s.busy and b"\x03" in data:
+                    interrupt(data[data.rindex(b"\x03") + 1:])
+                    continue
+                else:
+                    pump.out += data
+                    pump.note_forwarded(data)
+                    pump.flush_events()
+            if not child_in.closed and pump.out and child_in.fileno() in w:
+                try:
+                    n = os.write(child_in.fileno(), pump.out)
+                    del pump.out[:n]
+                except BlockingIOError:
+                    pass
+                except BrokenPipeError:
+                    pump.out.clear()
+    finally:
+        restore()
+        s.kill()
+
+
+def main():
+    opts = parse_args(sys.argv[1:])
+    if not (os.isatty(0) and os.isatty(1)):
+        # a pipe: no editor, no marks, no rebuilds — the engine reads complete forms from lines (vs-term's rule)
+        wasm = engine.program("repl", opts["engine"])
+        cmd = engine.command(opts["wasmtime"], wasm, engine.guest_env(extra=opts["env"]))
+        try:
+            os.execvp(cmd[0], cmd)
+        except OSError as e:
+            sys.stderr.write("vs-repl: cannot run %s: %s\n" % (cmd[0], e))
+            sys.exit(127)
+    work = engine.Workdir()
+    try:
+        sys.exit(run(opts, 0, 1, work))
+    except FileNotFoundError as e:
+        sys.stderr.write("vs-repl: cannot run %s\n" % e)
+        sys.exit(127)
+    finally:
+        work.close()
+
+
+if __name__ == "__main__":
+    main()

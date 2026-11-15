@@ -1,0 +1,8 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/k7_tag_flags
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:9d04ab41bc1100c1a33e948073561f10310e76d6e49ee4146bc5dd6a234254c5 69
+module kbody k1.body sha256:f4b1f661ceb71cf12649ce54f2c4b1323de59eb498ee2dd944c6377a6505f51e 10 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.wasm.encode/mem-type
+source src/vs/wasm/encode.vs
+span sha256:7741bb1a565a8530ee6bde2784322f19b8edd6aeb45a76cb445ecaaeecf0c541 155
+module fn fn.wasm sha256:304dae793decdb8712e1d6c35f92e30a52998418b28956c2fbd9ec6fd2abe1c9 1075 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "\x02:f64"
+leaf fn 2 "\x02:i64"
+leaf fn 3 "\x02:f32"
+leaf fn 4 "\x02:i32"
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

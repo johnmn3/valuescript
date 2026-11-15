@@ -1,0 +1,44 @@
+L04 MF1 round 3 — KERNEL REBUILD CHANGE LIST (rule 22), written BEFORE the one rebuild starts (TZ=America/New_York date: see kbuild.start).
+Root cause (the round-2b audit's B1 B2 B3, one): a hold was not tied to the lifetime of what REACHES the value. Ruling: every hold is a COUNT; a
+let local and a closure capture of the same value are two holds; a closure capture lives with the closure (unit for a temporary, the ledger for a
+stored one); a root store holds every adopted-page value reachable from the root. Everything kernel.wasm must carry (nothing else rides in it):
+ eve.vs     delete eve_region_hold + global HOLD_DEDUPE (the dedupe-by-region-base hold: B1's producer); eve_region_bind is the one hold.
+            comments: the hold-list paragraph, _hold_push's live-header words (N1).                          [export count 669 -> 668]
+ retire.vs  rt_lg_region (the adopted-region hold, exists) is called at every REACH of the ledger's walkers: rt_lg_value (after the depth
+            guard, before the plain-scalar early return), rt_lg_hnode, rt_lg_vnode, rt_lg_sidx — one count per reach, released by the same walk;
+            the root-only calls in retire_hold_begin / rt_lg_release are removed (the walkers' reach covers the roots)             [B3]
+            new rt_lg_clo + the 'clo ' arm in rt_lg_value: a closure is counted (rt_lg_visit) and descended into on its 0->1 / ->0 transition,
+            its capture slots reached as values                                                                                      [B2]
+ alloc.vs   comments only (the hold-count paragraph names the new owners; region_foreign_p's comment indent: N4).
+Not kernel (ride the same chain, no rebuild): closures.vs cap_store -> eve_region_bind (its import; the mirror closures.wat), the emitter's
+  recur release order (jit_wasm.vs w5-emit-recur, wasm/backend.vs d-emit-recur: M-1) and `(* x)` (w5-num-call?), transform.py, the harnesses.
+Consumers that test it (frozen before the build): vs/test-xfail/retirement-epochs/{probe_capture,probe_child,frame_exec}.py (red-first, 81bbd01d3),
+  kernel_direct.py (hold clauses restated for exact counts: H1/H2/H6/H8; bind, mf1, window, bindrace, m8, pinwindow pintoken pinfail pinrace),
+  persistence-tiers/{kernel_direct_cid,cross_row,port_direct_pin,accvec_tick,hold_cost}.py.
+
+======================================================================================================================================
+BUILD 2 (rule 22: a NAMED PRODUCER DEFECT of this unit's own change, found by its own red-first pin before landing; charged below)
+Written BEFORE build 2 starts. Build 1 (7:37 min, 08:52:44-09:00:21 ET, kernel 209,653 B sha 880fec72...) carried the change list above; its
+walkers HELD at reach and RELEASED at reach, resolving a stored root's children through rt_slot_off, which answers -1 for a child whose page
+was EVICTED (a page that is not resident has nothing of this slab's to reclaim: right for the retire scan). probe_child.py P3 / P3c
+(release clauses) FAILED on build 1 [held 1, taken 1, released 0 after retire_hold_end]: a value stored while its page was resident,
+released after the policy evicted it, was never released — a region pinned forever by every swap of such a store (the 64 + 4 bound is lost).
+The same resolver also made a value stored just AFTER its page was evicted unreachable (never held while still intact). Both are one defect.
+Everything build 2 carries (nothing else):
+ eve.vs    + eve_slot_resolve_held(slot) and _pt_find_any(lo, hi): eve_slot_resolve / _pt_find that also accept an EVICTED region
+             (PT_EVICTED_MAGIC, CID intact) — the ledger's resolver. [exports 668 -> 669]
+ retire.vs + rt_lg_slot_off / rt_lg_child_off (the ledger's resolver, through eve_slot_resolve_held), used by every ledger walker (rt_lg_value,
+             _hnode, _vnode, _kv); the retire scan keeps rt_slot_off.
+           + the region hold is tied to the LEDGER ENTRY, not the reach: a block of an adopted page is counted whatever it is (rt_lg_value's top:
+             visit, region +/-1 on the transition), node blocks (hnode / vnode / sidx) take the region after their visit's transition,
+             closures through rt_lg_clo (rt_lg_enter: the visit may already have been taken). A release of a block the ledger never counted
+             therefore changes nothing (P3d), and a shared child is held until the last root lets go (P3c).
+ Not kernel and already in the tree: closures.vs, the emitter, harnesses. kernel.wasm is rebuilt from the sources as committed with this list.
+Charge (M-3 style, named): build 2 = a producer defect of this unit, ~8 min (build 1 took 7:37); not a foreseeable tweak of the coordinator's ruling,
+but foreseeable by this unit (the resolver was in the file I edited): charged to this unit, not the merge protocol.
+
+======================================================================================================================================
+BUILD 3 (the merge's, mandated by the brief: "Merge origin/`bg-integration` before every push (kernel rebuilt from merged sources, mirrors regenerated, never a side picked)")
+Written BEFORE build 3 starts. origin/`bg-integration` moved to dc0ab76db: L09's eve.vs edit (ThreadUnsafe_EVE_SEALS, eve_seal_count, eve_child_image,
+_seal_count_bump) auto-merged with this unit's eve.vs; kernel.wasm (207,868 B) and program-runtime.wat conflicted. Build 3 carries NO edit of this unit's: it is the merged
+kernel sources (this unit's round-3 kernel + L09's) built once. Mirrors regenerated from the gate's DSL text after it (boot, program-runtime, closures).

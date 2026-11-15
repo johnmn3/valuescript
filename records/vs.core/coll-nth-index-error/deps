@@ -1,0 +1,5 @@
+vs.core/__vs-strConcat
+vs.core/prog-h-throwable
+vs.core/rt-jstype
+vs.core/rt-nil?
+vs.macros/defn-core

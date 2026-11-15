@@ -1,0 +1,12 @@
+=
+form-nth
+nil?
+not
+reader-symbol?
+scope-form-count
+vs.analyzer-scope/ns-qual-name
+vs.analyzer-scope/nsc-new
+vs.analyzer-scope/nsc-register!
+vs.analyzer-scope/nsc-registered
+vs.analyzer-scope/quoted-form
+vs.macros/defn-core

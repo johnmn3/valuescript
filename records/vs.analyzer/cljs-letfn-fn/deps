@@ -1,0 +1,7 @@
+form-nth
+vs.analyzer/__vs-jsConcat
+vs.analyzer/accumulator-2
+vs.analyzer/form-slice
+vs.analyzer/make-list
+vs.analyzer/reader-symbol
+vs.macros/defn-core

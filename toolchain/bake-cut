@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# bake-cut <out.wasm> [<unused>] — THE LINK STEP'S TEMPLATE BUILDER (U4.4 (i): byform-link runs it every link; the cut step is
+# retired): the kernel ports assembled from their records, then bake/assemble in one process. Was the cut baker; the
+# text below this line describes the pipeline as it was, the template half of which remains (run by the artifact on the tree's inputs; the flags of record:
+# --host-trap-stubs --own-memory --named-traps --closures-clo-remove --slab-io-map-arms --slab-io-map-remove --gap-throws). The cut
+# is the link's template: the frozen pair it carries — a committed input — spells every name the corpus's way, so its
+# core-name roster is the corpus's own.
+#
+# The pipeline: the six kernel modules from their wasm-DSL ports (src/vs/kernel/wasm/{boot,slab_io,vars,program_runtime,
+# closures}.vs, the editable sources — VS-DSL phase 2): program_runtime.vs's generated NODE section checked
+# against kernel_collections.vs's table (wat-port.vs `generated`), each port's WAT written by toolchain/dsl-emit (vs-to-wat
+# through transpile's fragment seam, one window of defns per process) and assembled by wabt 1.0.39
+# (`wat2wasm --enable-threads --enable-exceptions`, the modules the JS bake's wabt API makes) — byte for byte the
+# modules the hand-written WATs they were ported from assemble to (scripts/dsl-port-gate); bake.vs `bodies` (every
+# body of the cut rewritten) and `emit` (the named traps, the symbol table, the data, the module and its names) — two
+# processes, the slab has room for one of each (the census `bodies` ran first was deleted in U4.4 (i) A2, D9-18: no byte
+# of the cut depended on it, measured); sha256.vs over the cut and the nine inputs the manifest names, one
+# process each; bake.vs `seal` (<out stem>.symtab and the manifest). Paths are relative to vs/, the programs' root.
+# Needs on PATH: wasmtime, wat2wasm (npm wabt 1.0.39) and the Node that runs vs/bin/vs.
+#
+# KERNEL_KEYSTREAM=1 makes the cut the K1 build (L14 C7): the variable is forwarded to dsl-emit explicitly
+# (below), so the five port modules are emitted with --keystream — the runtime leg, program_runtime above
+# all, lowers its plain data-memory accesses to ks.vs shim calls and each module carries the `ks_lowered`
+# export. With the kernel leg built the same way (scripts/kernel-rebuild, the same variable) a landing bake
+# encrypts program-written data at rest, not only kernel-written data. SYMMETRIC DEFAULT (2026-10-28):
+# the variable defaults to 1 when unset, here as on every other leg, and the effective value is forwarded
+# to dsl-emit explicitly in both modes — no leg re-derives it. An explicit KERNEL_KEYSTREAM=0 makes the
+# dsl-emit invocations byte-for-byte the ones before the flag existed, and so is the cut.
+#
+# TWO LEGS, TWO FLAGS (2026-10-28): the flag forwarded here keys this cut's port modules only. The kernel
+# (kernel.wasm) is a committed input this script consumes as it stands; its mode was decided by
+# scripts/kernel-rebuild's own reading of the variable, and nothing forwarded here can lower it. "Built
+# the same way" above is an assumption to verify, not a fact to inherit: census the kernel's `ks_lowered`
+# export before trusting a K1 claim — the mixed pair of 2026-10-28 paired this leg's K1 port modules with
+# a plaintext kernel under a provenance that recorded only the cut's flag.
+set -euo pipefail
+[ $# = 2 ] || { echo "usage: bake-cut <out.wasm> <manifest.json> (paths relative to vs/)" >&2; exit 2; }
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+out="$1" man="$2"
+case "$out" in /*|*..*) echo "bake-cut: $out must be a path inside vs/, relative" >&2; exit 2 ;; esac
+case "$man" in /*|*..*) echo "bake-cut: $man must be a path inside vs/, relative" >&2; exit 2 ;; esac
+work=.work/bake-cut
+KERNEL_KEYSTREAM=${KERNEL_KEYSTREAM:-1}
+KSFWD=(KERNEL_KEYSTREAM=$KERNEL_KEYSTREAM)
+mkdir -p "$VS/$work/wat" "$VS/$(dirname "$out")" "$VS/$(dirname "$man")"
+run() { wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$VS::/" "$@"; }
+# THE TIMED STAGES (Act 4 U4.2): every step line is ET-stamped with the seconds since the previous one and since the start
+t0=$(date +%s); ts=$t0
+step() { local now; now=$(date +%s); echo "bake-cut: $1 (+$((now - ts))s, total $((now - t0))s, $(TZ=America/New_York date '+%I:%M:%S %p ET'))" >&2; ts=$now; }
+
+step "the six kernel modules from their DSL ports"
+step "KERNEL_KEYSTREAM=$KERNEL_KEYSTREAM — $([ "$KERNEL_KEYSTREAM" = "1" ] && echo "the port modules are emitted with --keystream (the K1 cut)" || echo "the port modules are emitted plaintext (explicit K0)")"
+# THE RUNTIME'S CENSUS (Act 5 U5.1 flip-trap lane, 2026-10-30): runtime.wasm is a committed input bake.vs reads into
+# this cut (load-inputs) and its bodies run in the pair; a K1 cut over a plaintext runtime.wasm is the mixed pair again
+# — MEASURED: its raw payload stores made ks_enable_flip_test trap or hang in 10 of 10 runs. Its mode is
+# scripts/kernel-module-build's (KERNEL_KEYSTREAM, default 1); the K1 build carries the `ks_lowered` export, whose name
+# appears in no plaintext build (a byte grep, the launcher's practice for a module's names).
+if [ "$KERNEL_KEYSTREAM" = 1 ] && ! grep -aq ks_lowered "$VS/src/vs/kernel/wasm/runtime.wasm"; then
+  echo "bake-cut: KERNEL_KEYSTREAM=1 over a plaintext runtime.wasm (no ks_lowered export) — rebuild it first: bash scripts/kernel-module-build runtime" >&2
+  exit 1
+fi
+"$VS/bin/vs" compile "$VS/src/vs/kernel/wasm/wat-port.vs" -o "$VS/$work/wat-port.wasm" > "$VS/$work/compile-wat-port.log" 2>&1 \
+  || { cat "$VS/$work/compile-wat-port.log" >&2; exit 1; }
+# THE FOLD (U4.4-S1, plan (B), D4-22): a port whose defns are records — one with a records/vs.kernel.wasm.<port>
+# directory (U4.4-S2: vars, slab-io, closures, boot, program-runtime as each reads its gates) — is assembled from them by
+# toolchain/kernel-assemble (the bodies vs.wasm.encode wrote and the context record's text, in wabt 1.0.39's layout: byte
+# for byte the module dsl-emit + wat2wasm make, MEASURED per port), not emitted. The records are K1: an explicit
+# KERNEL_KEYSTREAM=0 bake emits every port as before.
+"$VS/bin/vs" compile "$VS/toolchain/kernel-assemble.vs" -o "$VS/$work/kernel-assemble.wasm" > "$VS/$work/compile-kernel-assemble.log" 2>&1 \
+  || { cat "$VS/$work/compile-kernel-assemble.log" >&2; exit 1; }
+run "$VS/$work/wat-port.wasm" generated src/vs/kernel/wasm/program_runtime.vs > "$VS/$work/generated.log" 2>&1 \
+  || { cat "$VS/$work/generated.log" >&2; echo "bake-cut: program_runtime.vs's generated NODE section is not current" >&2; exit 1; }
+for w in boot slab-io vars program-runtime closures; do
+  if [ -d "$VS/records/vs.kernel.wasm.$w" ] && [ "$KERNEL_KEYSTREAM" = "1" ]; then
+    step "$w: from its records (kernel-assemble k1 records:records/vs.kernel.wasm.$w)"
+    run "$VS/$work/kernel-assemble.wasm" k1 records:records/vs.kernel.wasm.$w "$work/wat/$w.wasm" > "$VS/$work/assemble-$w.log" 2>&1 \
+      || { cat "$VS/$work/assemble-$w.log" >&2; echo "bake-cut: no $w module from its records" >&2; exit 1; }
+    step "$w: $(grep -h '^KERNEL-ASSEMBLE: ' "$VS/$work/assemble-$w.log" | tail -1)"
+    continue
+  fi
+  step "dsl-emit $w: start"
+  env "${KSFWD[@]}" bash "$VS/toolchain/dsl-emit" "$work/wat-port.wasm" "src/vs/kernel/wasm/${w//-/_}.vs" "$work/wat/$w.wat" "$work/emit/$w" \
+    > "$VS/$work/emit-$w.log" 2>&1 || { cat "$VS/$work/emit-$w.log" >&2; echo "bake-cut: no WAT from ${w//-/_}.vs" >&2; exit 1; }
+  grep -h '^dsl-emit: ' "$VS/$work/emit-$w.log" >&2 || true
+  step "dsl-emit $w: done — $(grep -h '^windows=' "$VS/$work/emit-$w.log" | tail -1)"
+  wat2wasm --enable-threads --enable-exceptions "$VS/$work/wat/$w.wat" -o "$VS/$work/wat/$w.wasm"
+done
+step "the kernel modules assembled"
+step "the serving table (D6-107: the records' member set, toolchain/serving-table.py)"
+python3 -I "$VS/toolchain/serving-table.py" "$VS" "$VS/$work/serving.tsv" > "$VS/$work/serving-table.log" 2>&1 \
+  || { cat "$VS/$work/serving-table.log" >&2; exit 1; }
+grep '^SERVING-TABLE: ' "$VS/$work/serving-table.log" >&2
+# THE TEMPLATE (U4.4 (i), D9-19 / D9-23): the kernel modules above, then bake/assemble in ONE process (bodies + emit on
+# one context; the module and its .names written to <out.wasm>). No sha256s, no seal, no manifest: the template is an
+# intermediate of the one link that asked for it (byform-link builds one every link, seals its sidecar with its own
+# symtab tool and records its sha). The two-process bodies/emit path, the cut's sha256s and its seal were deleted with
+# the retired cut step (operator, 2026-11-02 17:16 EST: "Delete all (Recommended)").
+step "compiling bake.vs"
+"$VS/bin/vs" compile "$VS/toolchain/bake.vs" -o "$VS/$work/bake.wasm" > "$VS/$work/compile-bake.log" 2>&1 \
+  || { cat "$VS/$work/compile-bake.log" >&2; exit 1; }
+step "the template (bake/assemble, one process)"
+run "$VS/$work/bake.wasm" assemble "$work/wat" "$out" > "$VS/$work/assemble.log" 2>&1 || { cat "$VS/$work/assemble.log" >&2; exit 1; }
+grep '^BAKE assemble: ' "$VS/$work/assemble.log" >&2
+step "assembled"
+echo "BAKE-ASSEMBLE: $out $(wc -c < "$VS/$out") B · ${out%.wasm}.names"

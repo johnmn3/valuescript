@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit.runtime-abi/wmulti-max-slot
+source src/vs/jit/runtime_abi.vs
+span sha256:53301fd5cde65854eedabe07534dff208fad2d2907dbcea3d77ecaff9eacb2d7 889
+module fn fn.wasm sha256:745dbb273c3991ea9d8e8e4988ed20a1c3b4e3f8eee6a8cf849819675c0b95cc 1393 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "params"
+leaf fn 4 "vs.jit-wasm/-wuni-param-env-compute"
+leaf fn 5 "vs.jit-wasm/-vempty"
+leaf fn 6 "vs.jit-wasm/w5-collect-pairs"
+leaf fn 7 "vs.jit-wasm/-vcount"
+leaf fn 8 "vs.jit-wasm/-vnth"
+inline vs.jit.runtime-abi/arity-count
+inline vs.jit.runtime-abi/arity-nth
+inline vs.jit.runtime-abi/ir-body
+inline vs.jit.runtime-abi/param-count
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

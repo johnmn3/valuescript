@@ -1,0 +1,22 @@
+vs-record 1
+name vs.jit-wasm/-w39-body-pairs
+source src/vs/jit_wasm.vs
+span sha256:4882a64b5a5bab9015c4f78c444e199227a910866747a4969b0b13e95a3b3057 237
+module fn fn.wasm sha256:61459a20b286be7083cc90736f91bb223115e15565482797cf9617fc56b8196b 2123 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "body"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 6 "vs.jit-wasm/frame-create"
+leaf fn 7 "vs.jit-wasm/-ACCB-TK"
+leaf fn 8 "vs.jit-wasm/w5-collect-pairs"
+leaf fn 9 "vs.jit-wasm/w5-check-declared"
+leaf fn 10 "vs.jit-wasm/w5-guard-pairs"
+leaf fn 11 "vs.jit-wasm/-w39-memo-put"
+inline vs.jit-wasm/-vempty
+inline vs.jit-wasm/-w39-memo-get
+inline vs.jit-wasm/ir-body
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

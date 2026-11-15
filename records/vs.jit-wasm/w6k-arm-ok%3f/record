@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w6k-arm-ok?
+source src/vs/jit_wasm.vs
+span sha256:659ac1fa2a2754ec2b3b8fdff0375e154e706ebfa98d13d263ceb013f74bdce9 70
+module fn fn.wasm sha256:1d9792d863e8e9222962949f5d976ded52151701a2e902e28f7db5407c3c6ace 512 kind=1
+leaf fn 0 "vs.jit-wasm/uni-flag"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "greater-or-equal"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,1 @@
+(module (func atomic.fence))

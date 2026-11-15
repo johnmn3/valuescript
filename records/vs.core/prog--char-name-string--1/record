@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/prog--char-name-string--1
+source src/vs/core.vs
+span sha256:56cc886bf0d6a04782a46fd0e3b3a2701fa8ed1110d277c701c713a0a6a0eefe 205
+module fn fn.wasm sha256:93c2ea380521fbab707236d1c5c09e11db49268e33620621b8af658cf153af7d 1043 kind=1
+leaf fn 0 "\x04\x0a"
+leaf fn 1 "values-equal"
+leaf fn 2 "newline"
+leaf fn 3 "\x04\x09"
+leaf fn 4 "tab"
+leaf fn 5 "\x04 "
+leaf fn 6 "space"
+leaf fn 7 "\x04\x08"
+leaf fn 8 "backspace"
+leaf fn 9 "\x04\x0c"
+leaf fn 10 "formfeed"
+leaf fn 11 "\x04\x0d"
+leaf fn 12 "return"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

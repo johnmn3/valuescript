@@ -1,0 +1,14 @@
+vs.core/-c2-get3
+vs.core/prog--swap!--2
+vs.core/prog-h-dot-method
+vs.core/prog-h-map-or0
+vs.core/prog-h-ptab-of
+vs.core/rt-atom-new
+vs.core/rt-map0
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-passoc
+vs.core/rt-ptab-put!
+vs.core/rt-var-find
+vs.core/rt-var-set!
+vs.macros/defn-core

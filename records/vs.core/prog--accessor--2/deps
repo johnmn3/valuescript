@@ -1,0 +1,8 @@
+=
+vs.core/-c2-get3
+vs.core/prog--some
+vs.core/prog-h-struct-keys
+vs.core/prog-h-throwable
+vs.core/rt-nil
+vs.core/rt-truthy?
+vs.macros/defn-core

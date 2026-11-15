@@ -1,0 +1,7 @@
+=
+vs.jit.wasm-numtype/emit-call-typed
+vs.jit.wasm-numtype/emit-if-typed
+vs.jit.wasm-numtype/emit-literal
+vs.jit.wasm-numtype/node-tag
+vs.macros/cond-core
+vs.macros/defn-core

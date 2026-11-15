@@ -1,0 +1,11 @@
+=
+vs.jit.wasm-builder/f64-ge
+vs.jit.wasm-builder/f64-gt
+vs.jit.wasm-builder/f64-le
+vs.jit.wasm-builder/f64-lt
+vs.jit.wasm-builder/i32-ge-s
+vs.jit.wasm-builder/i32-gt-s
+vs.jit.wasm-builder/i32-le-s
+vs.jit.wasm-builder/i32-lt-s
+vs.macros/cond-core
+vs.macros/defn-core

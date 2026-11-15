@@ -1,0 +1,9 @@
+not
+vs.core/prog-h-pm-user
+vs.core/rt-dyn
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-truthy?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

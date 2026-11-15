@@ -1,0 +1,42 @@
+vs-record 1
+name vs.analyzer/vs-classify-tuple-param
+source src/vs/analyzer.vs
+span sha256:8f051daef47a22de3c0fdf5b21aeb446b6e26fd4c7ed90388efeac7b192fd1e2 981
+module fn fn.wasm sha256:f50eeaec4212ca1538dc8a4956e041fb696442be4bb5a397700b6aa81eb37216 2789 kind=1
+module clo-4a590bd8c7fe2aa3 clo-4a590bd8c7fe2aa3.wasm sha256:81119b8dc2ca931cb2f0baef02db4d08916ba0d2b8fb96f546523d824d557ecc 1047 kind=1 cid=clo-4a590bd8c7fe2aa3 capc=0 argc=1
+module clo-19c9837b6a4cd4db clo-19c9837b6a4cd4db.wasm sha256:e1683e424a417d9f6438bbecbf7c619ac2b327d4dc81e22bdb30b52235bfdb9c 351 kind=1 cid=clo-19c9837b6a4cd4db capc=0 argc=1
+leaf fn 0 "vs.analyzer/wit-type-or-bare"
+leaf fn 1 "void"
+leaf fn 2 "vs.analyzer/accumulator-1"
+leaf fn 3 "vs.analyzer/wit-kind"
+leaf fn 4 "prim"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/wit-name"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "tuple"
+leaf fn 9 "vs.analyzer/wit-items"
+leaf fn 10 "clo-4a590bd8c7fe2aa3"
+leaf fn 11 "vs.analyzer/accumulator-every?"
+leaf fn 12 "form-count"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "js-nth"
+leaf fn 15 "f64"
+leaf fn 16 "lfield"
+leaf fn 17 "vs.analyzer/accumulator-5"
+leaf fn 18 "vs.analyzer/accumulator-push"
+leaf fn 19 "tuple-prim"
+leaf fn 20 "clo-19c9837b6a4cd4db"
+leaf fn 21 "vs.analyzer/accumulator-map"
+leaf fn 22 "layout"
+leaf fn 23 "vs.analyzer/accumulator-4"
+leaf fn 24 "vs.analyzer/accumulator-3"
+leaf fn 25 "other"
+leaf clo-4a590bd8c7fe2aa3 0 "vs.analyzer/wit-kind"
+leaf clo-4a590bd8c7fe2aa3 1 "prim"
+leaf clo-4a590bd8c7fe2aa3 2 "values-equal"
+leaf clo-4a590bd8c7fe2aa3 3 "vs.analyzer/wit-name"
+leaf clo-19c9837b6a4cd4db 0 "vs.analyzer/wit-name"
+inline vs.analyzer/vs-is-wit-primitive
+inline vs.analyzer/vs-prim-size
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

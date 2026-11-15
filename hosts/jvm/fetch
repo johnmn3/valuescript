@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# fetch — the native half of the JVM host: wasmtime 45.0.1's C API release (the version the toolchain pins) unpacked
+# once into vs/.work/jvm-host/ (gitignored), the shared library vs.host.wasmtime loads. vs/hosts/eve-mmap/build fetches
+# the same release for the C host. Until the library ships as a Clojars artifact with its per-platform natives, this
+# is how a checkout gets it. Prints the library's path. Needs curl and tar (xz).
+set -euo pipefail
+VS="$(cd "$(dirname "$0")/../.." && pwd)"
+OUT="$VS/.work/jvm-host"
+VER=45.0.1
+case "$(uname -s)-$(uname -m)" in
+  Linux-x86_64) PLAT=x86_64-linux; LIB=libwasmtime.so ;;
+  Linux-aarch64) PLAT=aarch64-linux; LIB=libwasmtime.so ;;
+  Darwin-x86_64) PLAT=x86_64-macos; LIB=libwasmtime.dylib ;;
+  Darwin-arm64) PLAT=aarch64-macos; LIB=libwasmtime.dylib ;;
+  *) echo "fetch: no wasmtime C API release for $(uname -s)-$(uname -m)" >&2; exit 1 ;;
+esac
+API="$OUT/wasmtime-v$VER-$PLAT-c-api"
+if [ ! -f "$API/lib/$LIB" ]; then
+  mkdir -p "$OUT"
+  curl -sSfL -o "$OUT/c-api.tar.xz" \
+    "https://github.com/bytecodealliance/wasmtime/releases/download/v$VER/wasmtime-v$VER-$PLAT-c-api.tar.xz"
+  tar -xf "$OUT/c-api.tar.xz" -C "$OUT"
+  rm -f "$OUT/c-api.tar.xz"
+fi
+echo "$API/lib/$LIB"

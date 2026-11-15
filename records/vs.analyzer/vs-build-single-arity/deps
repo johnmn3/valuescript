@@ -1,0 +1,8 @@
+nil?
+vs.analyzer/accumulator-from-args
+vs.analyzer/arity-shape-fixed-count
+vs.analyzer/arity-shape-rest-param
+vs.analyzer/expand-with-shape
+vs.analyzer/host-js-obj
+vs.analyzer/single-arity-shape
+vs.macros/defn-core

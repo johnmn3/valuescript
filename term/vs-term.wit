@@ -1,0 +1,78 @@
+/// vs:term — the terminal a VS guest edits on.
+///
+/// The split: the GUEST owns every edit (the line editor is vs.term.lineedit, compiled into the program's wasm);
+/// the HOST owns the device — raw mode, the byte pump, the size, the interrupt — and nothing else. A line is edited
+/// once, in the guest.
+///
+/// This file is the clean interface, written for the day an embedder serves it as a named import group
+/// ("Host capabilities: named import groups"; the "teach wasmtime new abilities" work). TODAY no
+/// host imports it: under the stock `wasmtime run` CLI the only channel is WASI preview1, so every function below
+/// is carried by the BYTE-PUMP ENCODING named in its comment — four program-runtime arms
+/// (vs/src/vs/kernel/wasm/program-runtime.wat, TERMINAL ARMS) over imports every VS artifact already has.
+/// vs.term.io is the guest-side binding of that encoding; a future binding of this interface replaces vs.term.io
+/// alone — vs.term.lineedit never touches the host.
+///
+///   interface function      preview1 encoding (what every host does today)
+///   ──────────────────      ────────────────────────────────────────────────────────────────────────────
+///   get-mode                env VS_TERM=raw (the host's announcement) + fd_filestat_get filetype of fd 0/1
+///                           (2 = character device) — (System/getenv "VS_TERM"), (wasi/fd-filetype fd)
+///   get-size                env LINES / COLUMNS at spawn; afterwards the last `resize` event
+///   read-events             fd_read on fd 0 — (wasi/fd-read 0 max); events ride the byte stream IN-BAND:
+///                             input      the bytes themselves
+///                             resize     ESC [ 8 ; <rows> ; <cols> t   (the xterm size report)
+///                             interrupt  the byte 0x03                  (raw mode: no SIGINT exists)
+///                             end        a read of 0 bytes (nil)
+///   ready                   poll_oneoff, fd_read on fd 0 + a monotonic clock — (wasi/fd-ready? 0 ms)
+///   write                   one fd_write on fd 1 — `print` (program-runtime rt-write)
+///
+/// The host's side of the contract is the same in both forms: when it reports mode `raw`, the terminal is in raw
+/// INPUT mode (no echo, no canonical line discipline, no signal keys, no flow control, 8-bit) with output
+/// post-processing KEPT (ONLCR: "\n" renders as "\r\n"); it never edits, echoes or buffers a line; it inserts an
+/// event only at a key boundary (never inside an escape sequence or a bracketed paste the terminal is sending);
+/// and it restores the terminal when the guest ends, whatever ends it.
+package vs:term@0.1.0;
+
+interface terminal {
+    record size {
+        rows: u16,
+        columns: u16,
+    }
+
+    /// Who keeps the line discipline.
+    enum mode {
+        /// The host keeps the contract above and pumps bytes: the guest runs its line editor.
+        raw,
+        /// A terminal the host left in its own (cooked) line mode: the guest reads lines, may print a prompt,
+        /// writes no escape sequence. (The terminal's own line editing is the only editing.)
+        cooked,
+        /// Not a terminal (a pipe, a file): lines, no prompt, no escape sequence.
+        plain,
+    }
+
+    variant event {
+        /// Input bytes, unchanged: keys, escape sequences, pasted text.
+        input(list<u8>),
+        /// The terminal's new size.
+        resize(size),
+        /// An interrupt: the user's C-c in raw mode, or a signal the host received. The guest's provisional
+        /// meaning: cancel the line being edited, keep the session (vs/term/SCOPE-DECISIONS.md, decision 4).
+        interrupt,
+        /// The input is closed.
+        end,
+    }
+
+    get-mode: func() -> mode;
+    get-size: func() -> size;
+    /// Blocks until at least one event is ready; answers every event ready now, in order, at most `max-bytes`
+    /// bytes of input.
+    read-events: func(max-bytes: u32) -> list<event>;
+    /// True when read-events would not block within `timeout-ms` (0: answer at once) — a busy guest's
+    /// cooperative interrupt check.
+    ready: func(timeout-ms: u32) -> bool;
+    /// Writes the bytes whole, in one write.
+    write: func(bytes: list<u8>);
+}
+
+world vs-term-guest {
+    import terminal;
+}

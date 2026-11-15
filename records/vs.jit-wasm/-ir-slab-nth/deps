@@ -1,0 +1,11 @@
++
+<
+=
+>=
+bit-or
+vs.jit-wasm/-ir-slab-list?
+vs.jit-wasm/-ir-slab-unbox-form
+vs.jit-wasm/frame-count
+vs.jit-wasm/frame-slot-offset
+vs.macros/and-core
+vs.macros/defn-core

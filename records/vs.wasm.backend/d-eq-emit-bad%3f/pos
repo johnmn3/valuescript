@@ -1,0 +1,11 @@
+== fn
+vs-pos 1 relative
+341 2 2 11 2 36 vs.wasm.backend/d-host-operand
+358 2 2 3 3 100
+360 2 3 5 3 99
+365 2 3 32 3 60
+379 2 3 61 3 98
+386 2 3 87 3 97 vs.wasm.backend/slab-end
+831 2 3 61 3 98
+838 2 3 5 3 99
+845 0 0 0 0 0

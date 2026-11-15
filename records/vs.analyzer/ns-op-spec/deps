@@ -1,0 +1,17 @@
++
+>
+>=
+form-count
+form-list?
+form-nth
+form-vector?
+nil?
+reader-symbol-name
+reader-symbol?
+str
+vs.analyzer-scope/ns-qual-name
+vs.analyzer/ns-op-lib
+vs.analyzer/ns-op-throw
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

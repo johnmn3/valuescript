@@ -1,0 +1,49 @@
+vs-record 1
+name vs.jit-wasm/wclo-capture-module-for
+source src/vs/jit_wasm.vs
+span sha256:b8aeb367571090472131d9af069673e0a4987548101a6bb96e0daa0205b42e17 2372
+module fn fn.wasm sha256:1b9714ad07cbf8fd915e6dd96830386776addde9e5b28cd8b20d0de7bb8bbf6a 4750 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "body"
+leaf fn 3 "params"
+leaf fn 4 "vs.jit-wasm/ir-count"
+leaf fn 5 "args"
+leaf fn 6 "values-equal"
+leaf fn 7 "variadic"
+leaf fn 8 "vs.jit-wasm/emit-gap"
+leaf fn 9 "slot"
+leaf fn 10 "vs.jit-wasm/mb-clo-init"
+leaf fn 11 "vs.jit-wasm/mb-set-arity-type"
+leaf fn 12 "vs.jit.wasm-builder/header"
+leaf fn 13 "vs.jit-wasm/w5-vec-fill"
+leaf fn 14 "vs.jit-wasm/-vconj"
+leaf fn 15 "vs.jit.wasm-builder/type-section-many"
+leaf fn 16 "vs.jit.wasm-builder/func-section-many"
+leaf fn 17 "vs.jit.wasm-builder/table-section"
+leaf fn 18 "vs.jit.wasm-builder/export-func-at"
+leaf fn 19 "vs.jit.wasm-builder/elem-section"
+leaf fn 20 "vs.jit.wasm-builder/code-section-begin"
+leaf fn 21 "vs.jit-wasm/mb-fn-begin"
+leaf fn 22 "vs.jit-wasm/w5-env-empty"
+leaf fn 23 "vs.jit-wasm/w5-env-put"
+leaf fn 24 "vs.jit.wasm-builder/func-body-begin"
+leaf fn 25 "vs.jit-wasm/w5-emit-as"
+leaf fn 26 "vs.jit.wasm-builder/func-body-end"
+leaf fn 27 "vs.jit.wasm-builder/i32-const"
+leaf fn 28 "vs.jit.wasm-builder/wasm-buffer-call-indirect"
+leaf fn 29 "vs.jit.wasm-builder/code-section-end"
+leaf fn 30 "\x02:emitted"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-call-fn
+inline vs.jit-wasm/ir-params-nil?
+inline vs.jit-wasm/ir-variadic?
+inline vs.jit-wasm/param-count
+inline vs.jit-wasm/wclo-capture-dense?
+inline vs.jit-wasm/wclo-dense-env
+inline vs.jit-wasm/wclo-emit-fn-body
+inline vs.jit-wasm/wclo-uniform-functypes
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

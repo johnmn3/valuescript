@@ -1,0 +1,7 @@
+=
+count
+vs.analyzer/cljs-dots
+vs.analyzer/cljs-path-form
+vs.analyzer/make-literal-node
+vs.analyzer/vs-analyze
+vs.macros/defn-core

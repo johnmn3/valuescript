@@ -1,0 +1,16 @@
+<
+>=
+conj
+count
+inc
+nth
+reader-symbol-name
+reader-symbol-ns
+str
+vs.macros/defn-core
+vs.wasm.encode/csig
+vs.wasm.encode/fimp
+vs.wasm.encode/fnth
+vs.wasm.encode/qual
+vs.wasm.encode/strv
+vs.wasm.encode/vidx

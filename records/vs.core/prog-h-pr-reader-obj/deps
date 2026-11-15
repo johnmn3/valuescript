@@ -1,0 +1,7 @@
+=
+vs.core/-c2-get3
+vs.core/rt-nil
+vs.core/rt-scat
+vs.core/rt-truthy?
+vs.core/vs-pr-str
+vs.macros/defn-core

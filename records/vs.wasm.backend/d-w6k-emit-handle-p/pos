@@ -1,0 +1,7 @@
+== fn
+vs-pos 1 relative
+348 2 2 3 2 49
+353 2 2 27 2 37 vs.wasm.backend/w6k-s
+400 2 2 38 2 48 vs.wasm.backend/slab-end
+845 2 2 3 2 49
+852 0 0 0 0 0

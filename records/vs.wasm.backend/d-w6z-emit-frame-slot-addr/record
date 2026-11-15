@@ -1,0 +1,25 @@
+vs-record 1
+name vs.wasm.backend/d-w6z-emit-frame-slot-addr
+source src/vs/wasm/backend.vs
+span sha256:15a39acf5f89ef919fa77e465c8067ada3f3ad97e7dff2dd59f4cf7451548665 760
+module fn fn.wasm sha256:043fedbc0109af3c4a44e66aa50de910dd513dd227ea1d07e9d0b9328abd0789 1621 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.wasm.backend/unbox-int-form"
+leaf fn 4 "\x01wasm\x00if"
+leaf fn 5 "\x02:-"
+leaf fn 6 "\x02:i32"
+leaf fn 7 "\x01wasm\x00="
+leaf fn 8 "\x01wasm\x00i32-load"
+leaf fn 9 "vs.compiler-utils/dsl-list2"
+leaf fn 10 "vs.compiler-utils/dsl-list3"
+leaf fn 11 "\x02:offset"
+leaf fn 12 "vs.compiler-utils/dsl-list4"
+leaf fn 13 "vs.compiler-utils/dsl-list6"
+leaf fn 14 "values-equal"
+leaf fn 15 "\x01wasm\x00+"
+leaf fn 16 "\x01wasm\x00shl"
+inline vs.wasm.backend/d-w6-emit-host-operand-unboxed
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

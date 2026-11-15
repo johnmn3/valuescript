@@ -1,0 +1,11 @@
+vs.core/prog--first
+vs.core/prog--merge--2
+vs.core/prog--next
+vs.core/prog-h-throwable
+vs.core/rt-map0
+vs.core/rt-map?
+vs.core/rt-nil?
+vs.core/rt-passoc
+vs.core/rt-scat
+vs.core/vs-pr-str
+vs.macros/defn-core

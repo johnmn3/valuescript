@@ -1,0 +1,74 @@
+wasm-facts 1
+bytes 500
+section 0 1 8 10 76
+section 1 2 76 82 246
+section 2 3 246 248 250
+section 3 7 250 252 262
+section 4 10 262 268 500
+type 0 6000017f
+type 1 60017f017f
+type 2 60017c017f
+type 3 60027f7f017f
+type 4 60037f7f7f017f
+type 5 60047f7f7f7f017f
+type 6 60057f7f7f7f7f017f
+type 7 60067f7f7f7f7f7f017f
+type 8 60077f7f7f7f7f7f7f017f
+import 0 env memory memory 3 1 32768
+import 1 r bi func 1
+import 2 r bf func 2
+import 3 h c0 func 3
+import 4 h c1 func 4
+import 5 h c2 func 5
+import 6 h g func 3
+import 7 h n0 func 1
+import 8 h n1 func 3
+import 9 h n2 func 4
+import 10 u d0 func 1
+import 11 u d1 func 3
+import 12 u d2 func 4
+import 13 u d3 func 5
+import 14 u d4 func 6
+import 15 u tr func 1
+import 16 u d5 func 7
+import 17 u d6 func 8
+import 18 k vc func 0
+import 19 k vj func 3
+import 20 u m1 func 3
+import 21 u mp func 4
+func 0 import 1 1
+func 1 import 2 1
+func 2 import 3 2
+func 3 import 4 3
+func 4 import 5 4
+func 5 import 3 2
+func 6 import 1 1
+func 7 import 3 2
+func 8 import 4 3
+func 9 import 1 1
+func 10 import 3 2
+func 11 import 4 3
+func 12 import 5 4
+func 13 import 6 5
+func 14 import 1 1
+func 15 import 7 6
+func 16 import 8 7
+func 17 import 0 0
+func 18 import 3 2
+func 19 import 3 2
+func 20 import 4 3
+func 21 def 0 0 269 274 500 281
+export 0 $entry 0 21 253 262
+start none
+global-funcs
+elem-funcs
+walk 21 ok 10:12 10:12 10:11 10:9 10:10 10:10 10:11 10:11 10:11 10:11 10:10
+graph-bad
+discount shadowed 0 tramps 0 bucketed 0
+root 21 export $entry
+reach 9 21
+reach 10 21
+reach 11 21
+reach 12 21
+reach 21 -
+reached 5 of 22

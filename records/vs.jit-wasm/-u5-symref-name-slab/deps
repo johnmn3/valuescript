@@ -1,0 +1,5 @@
+nil?
+vs.jit-wasm/-ir-slab-get
+vs.jit-wasm/-u5-strget
+vs.jit-wasm/-u5-symref?
+vs.macros/defn-core

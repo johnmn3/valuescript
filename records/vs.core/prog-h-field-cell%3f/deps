@@ -1,0 +1,5 @@
+not
+vs.core/-volatile?
+vs.core/rt-atom-meta-get
+vs.core/rt-nil?
+vs.macros/defn-core

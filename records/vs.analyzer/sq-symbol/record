@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/sq-symbol
+source src/vs/analyzer.vs
+span sha256:62ffb64c8f7e29bb38f57713e8ba7f8a59c5f82fb3e0776963b22dab80a724c1 835
+module fn fn.wasm sha256:13ccf2f62a24f47601180951bfd6e2611da133eb0d658703baf52764eabac74d 3626 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "vs.analyzer/sq-special?"
+leaf fn 3 "greater-than"
+leaf fn 4 "#"
+leaf fn 5 "vs.analyzer/sq-gensym"
+leaf fn 6 "%"
+leaf fn 7 "vs.analyzer-scope/sc-lookup"
+leaf fn 8 "vs.analyzer-scope/bind-scope"
+leaf fn 9 "local"
+leaf fn 10 "values-equal"
+leaf fn 11 "."
+leaf fn 12 "subs"
+leaf fn 13 "vs.analyzer-scope/nsc-name"
+leaf fn 14 "vs."
+leaf fn 15 "vs.analyzer/cljs-lowering?"
+leaf fn 16 "vs.analyzer-scope/class-name-for"
+leaf fn 17 "vs.analyzer/sq-qualify"
+leaf fn 18 "str"
+inline vs.analyzer/java-class-symbol
+inline vs.analyzer/scope-local
+inline vs.analyzer/sq-dotted?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

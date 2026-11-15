@@ -1,0 +1,14 @@
++
+>=
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-acc-into
+vs.macros/-acc1
+vs.macros/-fnth
+vs.macros/-list4
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-val-eq
+vs.macros/case-alts
+vs.macros/case-eq
+vs.macros/defn-core

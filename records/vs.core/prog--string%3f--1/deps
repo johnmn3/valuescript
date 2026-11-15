@@ -1,0 +1,5 @@
+vs.core/rt-kw?
+vs.core/rt-raw?
+vs.core/rt-str?
+vs.core/rt-sym?
+vs.macros/defn-core

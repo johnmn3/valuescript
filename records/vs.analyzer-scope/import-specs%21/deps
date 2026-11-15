@@ -1,0 +1,8 @@
+<
+form-nth
+inc
+scope-form-count
+vs.analyzer-scope/import-spec!
+vs.analyzer-scope/nsc-add-def!
+vs.macros/defn-core
+vs.macros/when-core

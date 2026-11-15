@@ -1,0 +1,36 @@
+vs-record 1
+name vs.core/prog-h-fmt-decfloat
+source src/vs/core.vs
+span sha256:e8add2e6bc484b3717b39c0770a393f23146964d584191f9dd400c1a0ad70e8b 2535
+module fn fn.wasm sha256:66787d65f9047652a1cb34c5658cdf9e928a1fc80bb366cf018f6993a4522eec 7672 kind=1
+leaf fn 0 "-"
+leaf fn 1 "values-equal"
+leaf fn 2 "("
+leaf fn 3 "vs.core/prog-h-fmt-zero-dig"
+leaf fn 4 "vs.core/prog-h-fmt-tiny-digits"
+leaf fn 5 "vs.core/prog-h-fmt-short-digits"
+leaf fn 6 "vs.core/rt-seqat"
+leaf fn 7 "vs.core/prog-h-fmt-round"
+leaf fn 8 "vs.core/rt-strlen"
+leaf fn 9 "vs.core/rt-ssub"
+leaf fn 10 "."
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 "vs.core/prog-h-fmt-zeros"
+leaf fn 13 "vs.core/prog--bit-and--2"
+leaf fn 14 "+00"
+leaf fn 15 "+"
+leaf fn 16 "0"
+leaf fn 17 "vs.core/rt-str1"
+leaf fn 18 "vs.core/prog-h-fmt-magnitude"
+leaf fn 19 "E"
+leaf fn 20 "e"
+leaf fn 21 "vs.core/prog-h-fmt-fill-dec"
+leaf fn 22 "greater-or-equal"
+inline vs.core/prog-h-fmt-adjw
+inline vs.core/prog-h-fmt-digits
+inline vs.core/prog-h-fmt-exp-str
+inline vs.core/prog-h-fmt-fill-sci
+inline vs.core/prog-h-fmt-has?
+inline vs.core/prog-h-fmt-sp
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

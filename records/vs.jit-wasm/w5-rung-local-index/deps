@@ -1,0 +1,5 @@
+vs.jit-wasm/ir-local-slot
+vs.jit-wasm/local-windex
+vs.jit-wasm/w5-guard-alias
+vs.jit-wasm/w5-guard-param?
+vs.macros/defn-core

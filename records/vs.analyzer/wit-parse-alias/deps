@@ -1,0 +1,10 @@
+vs.analyzer/accumulator-3
+vs.analyzer/wit-expect
+vs.analyzer/wit-match
+vs.analyzer/wit-parse-node
+vs.analyzer/wit-parse-pos
+vs.analyzer/wit-parse-result
+vs.analyzer/wit-parse-type
+vs.analyzer/wit-token
+vs.analyzer/wit-token-text
+vs.macros/defn-core

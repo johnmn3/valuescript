@@ -1,0 +1,4 @@
+vs.jit-wasm/w6k-scratch
+vs.jit.wasm-builder/i32-load
+vs.jit.wasm-builder/local-get
+vs.macros/defn-core

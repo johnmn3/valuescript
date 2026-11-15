@@ -1,0 +1,15 @@
++
+<
+form-nth
+nil?
+subs
+vs.analyzer/accumulator-3
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/wm-count
+vs.analyzer/wm-cursor
+vs.analyzer/wm-first
+vs.analyzer/wm-leb
+vs.analyzer/wm-section
+vs.macros/defn-core
+vs.reader/cursor-peek-byte

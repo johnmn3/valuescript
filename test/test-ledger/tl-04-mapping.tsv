@@ -1,0 +1,37 @@
+# tl-04-mapping.tsv -- L16 C8 (TL-04): the 32 deftests of VSv1 test/vs/auto_transducify_test.vs @ 1b37d45e (the plan counted 33: its grep
+# included the `:refer [deftest ...]` line) and the VSv2 deftest that carries each contract. Columns: v1-deftest, kind (ported-here | l06-test),
+# target file (under vs/, resolved in vs/test first, then vs/test-xf*/), target deftest, note. Checked by vs/scripts/check-tl04-mapping.
+# ported-here rows: bodies verbatim in tl_04e_auto_transducify_port_test.vs (red-first in vs/test-xf*/tests-and-ledgers/ until green on a
+# builder carrying the auto-* macros). l06-test rows: an L06 test whose assertions are the VSv1 deftest's own.
+auto-thread-last-basic	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-thread-last-basic	verbatim VSv1 body
+auto-thread-last-empty	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-thread-last-empty	verbatim VSv1 body
+auto-thread-last-all-transducible	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-thread-last-all-transducible	verbatim VSv1 body
+auto-thread-last-no-transducible	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-thread-last-no-transducible	verbatim VSv1 body
+auto-thread-last-mixed	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-thread-last-mixed	verbatim VSv1 body
+auto-thread-last-stateful-transducers	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-thread-last-stateful-transducers	verbatim VSv1 body
+auto-thread-last-mapcat	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-thread-last-mapcat	verbatim VSv1 body
+auto-thread-last-dedupe-distinct	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-thread-last-dedupe-distinct	verbatim VSv1 body
+auto-thread-first-basic	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-thread-first-basic	verbatim VSv1 body
+auto-walk-transforms-thread-last	l06-test	vs/test/vs/auto-parallel/auto-walk-rewrites-test.vs	auto-walk-rewrites-threading-forms	GAP-AP-05; identical assertion (625)
+auto-walk-preserves-non-pipeline	l06-test	vs/test/vs/auto-parallel/auto-walk-rewrites-test.vs	auto-walk-rewrites-threading-forms	GAP-AP-05; identical assertion (43)
+auto-walk-nested-lets	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-walk-nested-lets	verbatim VSv1 body
+auto-defn-basic	l06-test	vs/test/vs/auto-parallel/auto-defn-transducifies-test.vs	auto-defn-transducifies-body	GAP-AP-06; identical assertions (sum-odd-squares 0/2/4/6)
+par-thread-last-basic	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	par-thread-last-basic	verbatim VSv1 body
+par-thread-last-larger	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	par-thread-last-larger	verbatim VSv1 body
+par-thread-last-with-reduce	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	par-thread-last-with-reduce	verbatim VSv1 body
+xf-thread-last-basic	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	xf-thread-last-basic	verbatim VSv1 body
+xf-thread-last-equivalence	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	xf-thread-last-equivalence	verbatim VSv1 body
+large-pipeline-correctness	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	large-pipeline-correctness	verbatim VSv1 body
+auto-ns-defn-threading	l06-test	vs/test/vs/auto-parallel/auto-ns-rewrite-test.vs	auto-ns-whole-namespace-rewrite	GAP-AP-07; identical assertion (my-sum 25)
+auto-ns-defn-nested-chains	l06-test	vs/test/vs/auto-parallel/auto-ns-rewrite-test.vs	auto-ns-whole-namespace-rewrite	GAP-AP-07; identical assertion (my-transform 25)
+auto-ns-def-value	l06-test	vs/test/vs/auto-parallel/auto-ns-rewrite-test.vs	auto-ns-whole-namespace-rewrite	GAP-AP-07; identical assertion (my-val 30)
+auto-ns-for-rewrite	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-ns-for-rewrite	verbatim VSv1 body
+auto-ns-doseq-rewrite	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-ns-doseq-rewrite	verbatim VSv1 body
+auto-ns-let-bindings	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-ns-let-bindings	verbatim VSv1 body
+auto-ns-fn-inside-defn	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-ns-fn-inside-defn	verbatim VSv1 body
+auto-ns-multiple-defns	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-ns-multiple-defns	verbatim VSv1 body
+auto-ns-dotimes-parallel	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-ns-dotimes-parallel	verbatim VSv1 body
+auto-ns-dotimes-nested	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-ns-dotimes-nested	verbatim VSv1 body
+auto-ns-loop-as-dotimes	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-ns-loop-as-dotimes	verbatim VSv1 body
+auto-ns-dotimes-large	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-ns-dotimes-large	verbatim VSv1 body
+auto-ns-dotimes-with-let	ported-here	vs/test/vs/tl_04e_auto_transducify_port_test.vs	auto-ns-dotimes-with-let	verbatim VSv1 body

@@ -1,0 +1,26 @@
+vs-record 1
+name vs.wasm.encode/decls
+source src/vs/wasm/encode.vs
+span sha256:f5d887a4fbec9c1d2bfa90d50a47774d5ac15b8ac3374e974687d1c1aed23ecc 403
+module fn fn.wasm sha256:4ab05dfee8e801e433ec8e05a2dabe70fa641858400ef49e3b7ad0e70837371e 1694 kind=1
+leaf fn 0 "\x01wasm\x00type"
+leaf fn 1 "vs.wasm.encode/items-of"
+leaf fn 2 "count"
+leaf fn 3 "nth"
+leaf fn 4 "vs.compiler-utils/form-count"
+leaf fn 5 "vs.form-runtime/formNth"
+leaf fn 6 "vs.core/rt-kwblk?"
+leaf fn 7 "vs.core/rt-kw-text"
+leaf fn 8 "\x02:-"
+leaf fn 9 "values-equal"
+leaf fn 10 "\x02:i32"
+leaf fn 11 "identity"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/rt-supersede"
+leaf fn 14 "\x02:none"
+inline vs.wasm.encode/fidx
+inline vs.wasm.encode/fnth
+inline vs.wasm.encode/kwv
+inline vs.wasm.encode/vec-of
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

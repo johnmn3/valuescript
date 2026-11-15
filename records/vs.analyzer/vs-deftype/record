@@ -1,0 +1,36 @@
+vs-record 1
+name vs.analyzer/vs-deftype
+source src/vs/analyzer.vs
+span sha256:2cc3952b7c661eb0b4958712dfce3aaa8f8539b8e9aa11994504a12f2d48790d 3870
+module fn fn.wasm sha256:8ef64dc1488077887d397ee282d399f9e240782da1b53b002281ded2ff6638cf 4550 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "--vs-field/"
+leaf fn 3 "str"
+leaf fn 4 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 5 "--vs-new-arity/"
+leaf fn 6 "/"
+leaf fn 7 "--vs-record/"
+leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.analyzer/native-mutable-fields"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "--vs-nativemut/"
+leaf fn 14 "vs.analyzer/cljs-lowering?"
+leaf fn 15 "vs.analyzer/cljs-type-form?"
+leaf fn 16 "vs.analyzer/cljs-mutable-fields"
+leaf fn 17 "vs.analyzer/cljs-deftype-form"
+leaf fn 18 "vs.analyzer/vs-analyze"
+leaf fn 19 "vs.analyzer/java-type-part"
+leaf fn 20 "--vs-java"
+leaf fn 21 "vs.analyzer-scope/nsc-name"
+leaf fn 22 "vs.analyzer/reader-accum-push"
+leaf fn 23 "vs.analyzer/leg-fields-add!"
+leaf fn 24 "vs.analyzer/java-deftype-form"
+leaf fn 25 "vs.analyzer/native-field-hints"
+leaf fn 26 "vs.macros/expand-deftype-leg-kh"
+inline vs.analyzer/deftype-kind
+inline vs.analyzer/leg-field-names
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

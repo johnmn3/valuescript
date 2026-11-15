@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# run — the test-ledger runner: every tl-* test from
+# docs/test-plans/test-ledger-test-plan.md, in one invocation.
+#
+#   vs/test/test-ledger/run [test-id ...]
+#
+# With no args runs everything: the script tests (tl-01a … tl-12b) plus the
+# .vs ledger tests via `vs test 'tl_'`. With args, runs only the named tests
+# (e.g. `run tl-05a tl-07a`).
+#
+# Verdicts: PASS | FAIL | BLOCKED | ERROR. BLOCKED is only tl-08a's perf judgement on a loaded box. The suite exit
+# code is 0 only when every non-blocked test passes.
+set -u
+# shellcheck disable=SC1091
+. "$(dirname "$0")/lib.sh"
+
+# script tests in plan order
+scripts=(tl-01a tl-02a tl-03c tl-03d tl-03e tl-03f tl-03g tl-04f tl-05a tl-05b tl-05c tl-06a
+         tl-07a tl-07b tl-07c tl-08a tl-09a tl-10a tl-11a tl-12a tl-12b tl-12c)
+# .vs tests: file prefix → test id → expected vs-test verdict
+# (WALLED here means BLOCKED-by-tl-01a/tl-02a, the ledger's honest state)
+vs_tests=(tl_01b:tl-01b:PASS tl_01c:tl-01c:PASS tl_01d:tl-01d:PASS
+          tl_02b:tl-02b:PASS tl_02c:tl-02c:PASS tl_02d:tl-02d:PASS
+          tl_03a:tl-03a:PASS tl_03b:tl-03b:PASS
+          tl_04a:tl-04a:PASS tl_04b:tl-04b:PASS tl_04c:tl-04c:PASS
+          tl_04d:tl-04d:PASS)
+# (tl_01e, tl_04e and crypto_kat_test / crypto_aead_kat_test / crypto_kat_million_a_test are red by design and live in
+# vs/test-xf*/tests-and-ledgers/ — never in the discovered suite; check-tl04-mapping and the red-first runs report them)
+
+want=("$@")
+wanted() { [ ${#want[@]} -eq 0 ] && return 0; for w in "${want[@]}"; do [ "$w" = "$1" ] && return 0; done; return 1; }
+
+pass=0; fail=0; blocked=0; error=0
+report() { # <id> <verdict> <msg>
+  printf 'TL-RESULT: %s %s %s\n' "$1" "$2" "$3"
+  case "$2" in PASS) pass=$((pass+1));; FAIL) fail=$((fail+1));;
+    BLOCKED) blocked=$((blocked+1));; *) error=$((error+1));; esac
+}
+
+for t in "${scripts[@]}"; do
+  wanted "$t" || continue
+  script="$(ls "$TL_LEDGER_DIR" | grep "^$t-.*\.sh$" | head -1)"   # the .sh (tl-08a-results.txt also starts with tl-08a-)
+  line="$(nice -n 10 "$TL_LEDGER_DIR/$script" 2>&1 | grep '^TL-RESULT:' | tail -1)"
+  id="$(printf '%s' "$line" | awk '{print $2}')"
+  verdict="$(printf '%s' "$line" | awk '{print $3}')"
+  msg="$(printf '%s' "$line" | cut -d' ' -f4-)"
+  [ -n "$id" ] || { report "$t" ERROR "no TL-RESULT line"; continue; }
+  report "$id" "$verdict" "$msg"
+done
+
+# .vs tests, one `vs test` per file (keeps per-file verdicts unambiguous)
+for spec in "${vs_tests[@]}"; do
+  prefix="${spec%%:*}"; rest="${spec#*:}"; tid="${rest%%:*}"; expect="${rest##*:}"
+  wanted "$tid" || continue
+  out="$(cd "$REPO_ROOT" && nice -n 10 "$VS_DIR/bin/vs" test "$prefix" 2>&1)"
+  summary="$(printf '%s' "$out" | grep 'VS-TEST:' | tail -1)"
+  if [ "$expect" = "PASS" ]; then
+    # vs test prints per-file lines only for non-PASS without -v; judge by the summary
+    if printf '%s' "$summary" | grep -q 'files=1 pass=1 fail=0 walled=0'; then
+      report "$tid" PASS "$summary"
+    else
+      report "$tid" FAIL "expected PASS, got: $summary"
+    fi
+  else
+    line="$(printf '%s' "$out" | grep '^  WALLED' | grep "$prefix" | head -1)"
+    if [ -n "$line" ]; then
+      case "$prefix" in tl_01*) blocker="pending-tl-01a";; *) blocker="pending-tl-02a";; esac
+      report "$tid" BLOCKED "$(printf '%s' "$line" | sed 's/^ *//') (blocked: $blocker)"
+    else
+      report "$tid" FAIL "expected WALLED, got: $summary"
+    fi
+  fi
+done
+
+echo "TL-SUMMARY: pass=$pass fail=$fail blocked=$blocked error=$error"
+[ "$fail" = "0" ] && [ "$error" = "0" ]

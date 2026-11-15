@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/vs-sig-text
+source src/vs/analyzer.vs
+span sha256:95bde9fa6ea25aa02aca5e6212e112593ed2b16e730e804582ebcda562f2ec09 169
+module fn fn.wasm sha256:484601943c854efabdf0fd0f0e4e5b9d8b9b55e8734628933dfd2bc738eb2f75 1586 kind=1
+leaf fn 0 "["
+leaf fn 1 "form-count"
+leaf fn 2 ""
+leaf fn 3 "values-equal"
+leaf fn 4 "js-nth"
+leaf fn 5 "str"
+leaf fn 6 " "
+leaf fn 7 "-> "
+leaf fn 8 "none"
+leaf fn 9 "]"
+inline vs.analyzer/vs-join-names
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+# check-symbol-fence — no tool learns a symbol fact by parsing the export, `name` or custom sections of the shipped
+# artifact, a cut or a generation: tools read the sealed symbol table (valuescript.symtab, read by vs.toolchain.symtab,
+# and by a caller outside the toolchain through the symtab tool, vs/toolchain/symtab.vs: rows · stats · flags · verify).
+# The fence flags every file under vs/scripts/ and scripts/
+# (and every `.vs` file of the toolchain, vs/toolchain and vs/src/vs/toolchain, by the readers' `.vs` names) that uses
+# one of the readers of those sections and is not on the allowlist below, where each entry carries its reason.
+# Input objects — the frozen pair, the kernel's own modules, per-window record modules — are outside the fence; so is
+# the `memory` export, which is the ABI. A listed file that no longer exists fails too, so the list stays true; an
+# entry that matches no pattern today is reported, not failed.
+# Exit 0 OK · 1 FAILED.
+import os, subprocess, sys
+PATTERNS = ['func_exports(', 'func_names(', 'vs_calls(', '.exports', '.customs', '-j Export', '-j Custom', '-j name',
+            'wasm-tools print', 'WebAssembly.Module.exports(']
+# The toolchain's `.vs` tools (vs/toolchain, and vs/src/vs/toolchain where `vs compile` finds their libraries) spell the
+# readers in `.vs` (vs.toolchain.wasm: every accessor of the Export section, the name section and the custom sections):
+# the fence reaches their `.vs` files with those names too.
+VS_PATTERNS = ['func-exports', 'func-names', 'vs-calls', 'export-name', 'export-kind', 'export-index', '/export ',
+               '(:exports', '(:customs']
+VS_SCOPE = ['vs/toolchain/**', 'vs/src/vs/toolchain/**']
+ALLOW = {
+    'vs/toolchain/attach-names.vs':                         'debug-copy tool (vs compile --debug): it writes the copy\'s `name` section, '
+                                                            'refusing a module that already carries one',
+    'vs/scripts/check-abi':                                 'the ABI check: the export and custom sections hold memory, _start and nothing else',
+    'vs/scripts/the-link/wasmlite.py':                      'the reader definitions: a module\'s sections, for the Python checks that read them',
+    'vs/src/vs/toolchain/wasm.vs':                          'the reader definitions: vs.toolchain.wasm, the module reader in .vs',
+    'vs/src/vs/toolchain/manifest.vs':                      'the manifest writer\'s ABI check: exports are memory and _start, no custom section',
+    'vs/src/vs/toolchain/bake.vs':                          'the bake: it reads the frozen pair and the WAT objects it assembles',
+    'vs/toolchain/vs1-freeze.vs':                           'the freeze: it rewrites the frozen pair\'s Export section and reads its manifest — '
+                                                            'vs1_node.wasm, an input object, never the shipped artifact, a cut or a generation',
+    'vs/toolchain/vs1-freeze-check.vs':                     'the freeze\'s check: it reads the frozen pair\'s and the re-frozen pair\'s Export '
+                                                            'sections (vs.toolchain.wasm) — vs1_node.wasm, an input object, never the shipped '
+                                                            'artifact, a cut or a generation',
+    'vs/scripts/the-link/mint-check.py':                    'the mint\'s check (vs/toolchain/mint): it reads the previous and the minted pair\'s '
+                                                            'Export sections (wasmlite.py) — vs1_node.wasm, an input object; the generation it '
+                                                            'reads only by its code bodies and its .names file, never a section of it',
+    'vs/scripts/check-symbol-fence':                        'the fence: names its own patterns',
+    'vs/toolchain/fixtures/linktools/repo-deleted/vs/src/vs/analyzer.vs':
+                                                            'not a read: a fixture, a copy of the corpus analyzer.vs; `export-name` is its local',
+    'vs/toolchain/fixtures/linktools/repo-tree/vs/src/vs/analyzer.vs':
+                                                            'not a read: a fixture, a copy of the corpus analyzer.vs',
+    'vs/toolchain/fixtures/linktools/repo-tree/vs/src/vs/jit/wasm_builder.vs':
+                                                            'not a read: a fixture, a copy of the corpus wasm_builder.vs',
+    'vs/src/vs/toolchain/code.vs':                          'record-module reader: the objdump comparison names of a record module',
+    'vs/toolchain/dropdel.vs':                              'record-module reader: a record module\'s `$entry`; the link\'s `_start` (the ABI)',
+    'vs/src/vs/toolchain/validate.vs':                      'the validator: every section of a module it is given, export names for duplicates only',
+    'vs/src/vs/toolchain/callgraph.vs':                     'the reader definitions: roots by export, trampolines by name',
+    'vs/src/vs/toolchain/facts.vs':                         'the reader definitions: the text form prints exports, names, vs-calls',
+    'vs/src/vs/toolchain/sourcemap.vs':                     'the source map\'s reader (vs/docs/sourcemap.md): a program\'s `sourceMappingURL` '
+                                                            'section and a record module\'s `vs.pos` section hold source positions, never a '
+                                                            'symbol fact',
+    'vs/toolchain/attach-sourcemap.vs':                     'the source map\'s writer (vs compile): refuses a program that already carries a '
+                                                            '`sourceMappingURL` section; its positions are the record modules\' `vs.pos` '
+                                                            'sections (input objects), its function names the link\'s names file',
+    'vs/toolchain/dwarf.vs':                                'the DWARF derivation (vs dwarf): refuses a module that already carries '
+                                                            '`.debug_info`; its rows are the program\'s `sourceMappingURL` section, read '
+                                                            'through vs.toolchain.sourcemap — source positions, never a symbol fact',
+}
+
+def main():
+    root = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True, cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip()
+    args = ['git', '-C', root, 'grep', '-l', '--untracked', '-F'] + [x for p in PATTERNS for x in ('-e', p)] + ['--', 'vs/scripts/**', 'scripts/**']
+    hits = set(subprocess.run(args, capture_output=True, text=True).stdout.split())
+    vs_args = ['git', '-C', root, 'grep', '-l', '--untracked', '-F'] + [x for p in VS_PATTERNS for x in ('-e', p)] + ['--'] + VS_SCOPE
+    hits |= {h for h in subprocess.run(vs_args, capture_output=True, text=True).stdout.split() if h.endswith('.vs')}
+    out = sorted(h for h in hits if h not in ALLOW)
+    gone = sorted(f for f in ALLOW if not os.path.exists(os.path.join(root, f)))
+    quiet = sorted(f for f in ALLOW if f not in hits and f not in gone)
+    print(f'SYMBOL-FENCE: {len(hits)} files use a reader of the export / name / custom sections · allowlisted {len(hits) - len(out)} · '
+          f'outside the list {len(out)} · listed but gone {len(gone)} -> {"FAILED" if out or gone else "OK"}')
+    for f in out: print(f'  OUTSIDE THE LIST: {f} — a tool reads the shipped surfaces; read the sealed table (vs.toolchain.symtab, '
+                        f'or the symtab tool\'s rows / stats / flags) instead, or allowlist it with its reason')
+    for f in gone: print(f'  LISTED BUT GONE: {f} — remove its allowlist entry')
+    for f in quiet: print(f'  (allowlisted, matches no pattern today: {f})')
+    return 1 if out or gone else 0
+
+if __name__ == '__main__':
+    sys.exit(main())

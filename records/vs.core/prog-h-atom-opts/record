@@ -1,0 +1,50 @@
+vs-record 1
+name vs.core/prog-h-atom-opts
+source src/vs/core.vs
+span sha256:0b45980dda123b29b69a2ab29a8f3d6f550b5989ca40044c47b4b949046daf96 1128
+module fn fn.wasm sha256:b7fde910434595deb750181398486a66d12fa8f526b2c127af4582956f3e5f6e 3291 kind=1
+leaf fn 0 "vs.core/rt-vcount"
+leaf fn 1 "vs.core/prog--even?"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "java.lang.IllegalArgumentException"
+leaf fn 5 "No value supplied for key: "
+leaf fn 6 "vs.core/prog--str--2"
+leaf fn 7 "vs.core/prog-h-throwable"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "vs.core/rt-map-assoc"
+leaf fn 11 "identity"
+leaf fn 12 "\x02:meta"
+leaf fn 13 "vs.core/-c2-get3"
+leaf fn 14 "\x02:validator"
+leaf fn 15 "vs.core/rt-truthy?"
+leaf fn 16 "vs.core/rt-map?"
+leaf fn 17 "vs.core/rt-set?"
+leaf fn 18 "java.lang.ClassCastException"
+leaf fn 19 "class "
+leaf fn 20 "vs.core/prog-h-class-name"
+leaf fn 21 "vs.core/rt-scat"
+leaf fn 22 " cannot be cast to class clojure.lang.IPersistentMap"
+leaf fn 23 "vs.core/rt-atom-new"
+leaf fn 24 "vs.core/rt-map0"
+leaf fn 25 "meta"
+leaf fn 26 "vs.core/rt-passoc"
+leaf fn 27 "validator"
+leaf fn 28 "vs.core/rt-atom-meta-set!"
+leaf fn 29 "vs.core/rt-atom-meta-get"
+leaf fn 30 "vs.core/rt-nil?"
+leaf fn 31 "vs.core/rt-clo-name"
+leaf fn 32 "vs.core/rt-raw?"
+leaf fn 33 "vs.core/rt-str?"
+leaf fn 34 "vs.core/prog-h-state-a2-name"
+leaf fn 35 "vs.core/prog-h-state-pure-name?"
+leaf fn 36 "vs.core/rt-atom-mark!"
+leaf fn 37 "vs.core/rt-call1"
+leaf fn 38 "java.lang.IllegalStateException"
+leaf fn 39 "Validator rejected reference state"
+inline vs.core/prog-h-sr-kvmap
+inline vs.core/prog-h-sr-nokv
+inline vs.core/prog-h-state-validate
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

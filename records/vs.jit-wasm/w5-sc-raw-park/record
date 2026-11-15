@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-sc-raw-park
+source src/vs/jit_wasm.vs
+span sha256:9a6eaf9125dac4c2b9ca2a02ca9acdbf4772af7ccf8c778b33730b09903a0a55 209
+module fn fn.wasm sha256:61d46cdc1dc32091f88403d465cad6c491207e0b7d4d47332dc7315a87f9873a 972 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "values-equal"
+inline vs.jit-wasm/w5-sc-park
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

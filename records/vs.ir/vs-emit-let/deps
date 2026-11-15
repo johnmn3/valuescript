@@ -1,0 +1,4 @@
+vs.ir/ir-let-create
+vs.ir/vs-emit-bindings
+vs.ir/vs-emit-ir-inner
+vs.macros/defn-core

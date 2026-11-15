@@ -1,0 +1,17 @@
+*
++
+-
+<
+<=
+=
+>=
+count
+inc
+str
+vs.core/rt-str-byte-at
+vs.jit.wasm-builder/wasm-buffer-pow2
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core
+vs.wasm.encode/refuse!

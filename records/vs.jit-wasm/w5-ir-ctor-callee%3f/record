@@ -1,0 +1,31 @@
+vs-record 1
+name vs.jit-wasm/w5-ir-ctor-callee?
+source src/vs/jit_wasm.vs
+span sha256:a27dd154a0dd140b5469ddce00f6e068d320fe1aa4cb6be6b91e990246ff8ce3 721
+module fn fn.wasm sha256:1a2145e8fe76fe7cede5b99b56a11485d28956fdc9623db919e4ebcdae23416e 2983 kind=1
+leaf fn 0 "ir-throw-create"
+leaf fn 1 "values-equal"
+leaf fn 2 "ir-js-await-create"
+leaf fn 3 "ir-do-create"
+leaf fn 4 "ir-recur-create"
+leaf fn 5 "ir-vector-create"
+leaf fn 6 "ir-set-create"
+leaf fn 7 "ir-local-create"
+leaf fn 8 "ir-symbol-ref-create"
+leaf fn 9 "ir-var-ref-create"
+leaf fn 10 "ir-if-create"
+leaf fn 11 "ir-set-bang-create"
+leaf fn 12 "ir-call-create"
+leaf fn 13 "ir-map-create"
+leaf fn 14 "ir-let-create"
+leaf fn 15 "ir-letfn-create"
+leaf fn 16 "ir-js-star-create"
+leaf fn 17 "ir-ns-create"
+leaf fn 18 "ir-new-create"
+leaf fn 19 "ir-interop-create"
+leaf fn 20 "ir-def-create"
+leaf fn 21 "ir-try-create"
+leaf fn 22 "ir-loop-create"
+leaf fn 23 "ir-catch-create"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,5 @@
+vs.compiler-utils/dsl-list*
+vs.compiler-utils/dsl-list0
+vs.compiler-utils/dsl-list4
+vs.macros/defn-core
+vs.wasm.encode/write-kernel-fn-mx!

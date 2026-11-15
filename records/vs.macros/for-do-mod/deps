@@ -1,0 +1,15 @@
++
+<
+vs.form-runtime/formCount
+vs.macros/-core-sym
+vs.macros/-fnth
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-list4
+vs.macros/-sym
+vs.macros/-throw-err
+vs.macros/-vec2
+vs.macros/defn-core
+vs.macros/for-emit-bind
+vs.macros/kw-name-is?
+vs.macros/tmp-sym

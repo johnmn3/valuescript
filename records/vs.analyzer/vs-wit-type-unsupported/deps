@@ -1,0 +1,9 @@
+=
+not
+str
+vs.analyzer/wit-kind
+vs.analyzer/wit-name
+vs.analyzer/wit-primitive?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

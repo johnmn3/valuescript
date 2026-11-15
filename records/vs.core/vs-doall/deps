@@ -1,0 +1,13 @@
+get
+js/Array.of
+js/Object
+nil?
+vs.core/cons-rest
+vs.core/host-doall
+vs.core/js-typeof
+vs.core/node-seq
+vs.core/prog-h-var-field-miss!
+vs.core/rt-var?
+vs.core/strict-equal?
+vs.core/vs-first
+vs.macros/defn-core

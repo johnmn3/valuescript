@@ -1,0 +1,12 @@
+vs-record 1
+name vs.wasm.backend/d-bi
+source src/vs/wasm/backend.vs
+span sha256:259e4882fd29f490ba0c83e875f1cca2419bafd29771353483934398a6219156 103
+module fn fn.wasm sha256:2ee1c0ef53902efe4aa9def90dae73b164e2d5cdd8184140236d98ff0f436673 474 kind=1
+leaf fn 0 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 1 "vs.compiler-utils/dsl-list1"
+leaf fn 2 "vs.wasm.backend/callee"
+leaf fn 3 "vs.compiler-utils/dsl-list*"
+inline vs.wasm.backend/call-fi
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

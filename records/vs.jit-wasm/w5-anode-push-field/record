@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-anode-push-field
+source src/vs/jit_wasm.vs
+span sha256:c3d68dce00d691aa4aa2fa9d7f9b49abfb764eadd4b1587aa6e71b4198068bb7 77
+module fn fn.wasm sha256:04c1350f4890587bd6eb054301d8afd52160e4f14be9fdaee530fc7c3e03368b 387 kind=1
+leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
+inline vs.jit-wasm/w6-emit-host-operand
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

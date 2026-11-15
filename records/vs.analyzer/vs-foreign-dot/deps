@@ -1,0 +1,17 @@
+form-nth
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+substring-from
+vs.analyzer-scope/nsc-resolve-alias
+vs.analyzer/accumulator-1
+vs.analyzer/accumulator-concat
+vs.analyzer/make-list
+vs.analyzer/scope-local
+vs.analyzer/vs-foreign-mod
+vs.analyzer/vs-form-tail
+vs.macros/and-core
+vs.macros/defn-core
+vs.reader-host/sym

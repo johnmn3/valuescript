@@ -1,0 +1,5 @@
++
+str
+vs.analyzer-scope/nsc-add-def!
+vs.analyzer-scope/nsc-defs-has?
+vs.macros/defn-core

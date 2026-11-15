@@ -1,0 +1,12 @@
++
+vs.core/deref
+vs.core/reset!
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-seqat
+vs.core/rt-vconj
+vs.core/task-clear!
+vs.core/task-run!
+vs.core/task-run-micro!
+vs.core/task-timers
+vs.macros/defn-core

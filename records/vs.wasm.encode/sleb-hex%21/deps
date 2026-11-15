@@ -1,0 +1,14 @@
++
+-
+<
+=
+>
+bit-or
+bit-shift-left
+count
+inc
+not
+vs.macros/cond-core
+vs.macros/defn-core
+vs.wasm.encode/b!
+vs.wasm.encode/hex-bit

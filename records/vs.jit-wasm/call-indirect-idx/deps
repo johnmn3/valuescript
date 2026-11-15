@@ -1,0 +1,7 @@
+=
+>=
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-type-key
+vs.jit.wasm-builder/wasm-buffer-map-get-or
+vs.jit.wasm-builder/wasm-buffer-set-has
+vs.macros/defn-core

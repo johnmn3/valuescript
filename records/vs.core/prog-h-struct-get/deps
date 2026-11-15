@@ -1,0 +1,8 @@
+<
+=
+vs.core/prog-h-struct-key
+vs.core/prog-h-struct-type
+vs.core/rt-nil?
+vs.core/rt-struct-get
+vs.core/rt-struct-index
+vs.macros/defn-core

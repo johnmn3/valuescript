@@ -1,0 +1,8 @@
+=
+get
+js-string?
+ref-instance?
+vs.ir/__vs-irFnGetMeta
+vs.ir/__vs-irFnTypeId
+vs.ir/host-type-of
+vs.macros/defn-core

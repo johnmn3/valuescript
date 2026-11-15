@@ -1,0 +1,812 @@
+(ns vs.interop
+  "vs.interop — the Java-interop runtime of UP1 packet A6 (the clinj model: WINE, not an emulator).
+
+   ValueScript runs JVM-Clojure source unmodified by reimplementing the JDK API surface Clojure programs
+   call, never the JVM. The contract every shim and the compiler's interop lowering share is
+   test/up1-conformance/A6-CONTRACT.md; in short:
+
+     a Java class      a NAMESPACE named by its fully-qualified class name, in one source file
+                       (java.io.File -> vs/src/java/io/File.vs)
+     a static member   a var of that namespace: File/separator -> java.io.File/separator,
+                       (Long/parseLong s) -> (java.lang.Long/parseLong s)
+     a constructor     the var `-new` of that namespace: (File. p) -> (java.io.File/-new p)
+     an instance       a map {:vs-type \"<fqcn>\" …fields}; a deftype / defrecord instance's
+                       \"<ns>/<T>\" key reads as the class <ns>.<T>
+     a method          a fn registered here under its Java name, receiver first:
+                       (.getPath f) -> (vs.interop/invoke f \"getPath\")
+     a Class           the value {:vs-type \"java.lang.Class\" :name \"<fqcn>\"} (class-for)
+     a Throwable       an instance whose :message is its message, so ex-message reads it
+                       {:vs-type \"java.lang.NumberFormatException\" :message \"…\" :cause nil} — the shape the
+                       runtime's own raises and ex-info's ExceptionInfo carry too (UP1 A3, the exception model)
+
+   This file is the runtime those lower to; it is a library, compiled in front of a program that uses it
+   (vs/scripts/vs-wasm-leg's prelude), so editing it needs no bake." {:vs/lang true})
+
+;; ── the class registry ───────────────────────────────────────────────────────────────────────────────
+;; fqcn -> {:super \"<fqcn>\"|nil :interfaces [\"<fqcn>\" …] :methods {\"<javaName>\" (fn [this & args] …)}}
+;; A shim class file fills it at load (its top-level register-class! runs before the program's forms);
+;; `builtin` below holds the classes ValueScript's own values belong to, so class-of / instance-of? answer
+;; for them with no shim file loaded.
+;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
+;; var not yet defined and not declared is an error at the form). These names are used
+;; before their defs below; the migration census reads zero uncovered forward references.
+(declare
+  throw!)
+
+(def registry (atom {}))
+
+;; the dispatch caches (atoms, slab-resident, one value for every thread): a class's linearization
+;; and a (class, method) pair's fn — a miss is cached too — each computed once; register-class! empties both, the
+;; only place a class's supers or methods change
+(def -chains (atom {}))
+(def -methods (atom {}))
+(def -object-ids (atom 0))
+
+(def builtin-text
+  "the built-in classes, one a line: <class> <superclass or -> <interface,… or -> [i: an interface]; a name's prefix
+   L. is clojure.lang., J. java.lang., U. java.util., C. java.util.concurrent., R. java.util.regex., I. java.io.
+   (texts read once on the first lookup: cheaper to compile in front of every program than the map they read as;
+   several, each under 4 KB — MEASURED: a string literal of 4,100 bytes faults the linked program, 4,000 runs)"
+  ["J.Object - -
+J.Class J.Object I.Serializable
+J.Throwable J.Object I.Serializable
+J.Exception J.Throwable -
+J.Error J.Throwable -
+J.RuntimeException J.Exception -
+L.ExceptionInfo J.RuntimeException L.IExceptionInfo
+J.Number J.Object I.Serializable
+J.Long J.Number J.Comparable
+J.Double J.Number J.Comparable
+J.Boolean J.Object I.Serializable,J.Comparable
+J.String J.Object I.Serializable,J.Comparable,J.CharSequence
+L.Keyword J.Object L.IFn,J.Comparable,L.Named,I.Serializable,L.IHashEq
+L.Symbol L.AFn L.IObj,J.Comparable,L.Named,I.Serializable,L.IHashEq
+L.AFn J.Object L.IFn
+L.AFunction L.AFn L.IObj,U.Comparator,L.Fn,I.Serializable
+L.Obj J.Object L.IObj,I.Serializable
+L.ASeq L.Obj L.ISeq,L.Sequential,U.List,I.Serializable,L.IHashEq
+L.APersistentVector L.AFn L.IPersistentVector,J.Iterable,U.List,U.RandomAccess,J.Comparable,I.Serializable,L.IHashEq
+L.PersistentVector L.APersistentVector L.IObj,L.IEditableCollection,L.IReduce,L.IKVReduce
+L.APersistentMap L.AFn L.IPersistentMap,U.Map,J.Iterable,I.Serializable,L.MapEquivalence,L.IHashEq
+L.PersistentArrayMap L.APersistentMap L.IObj,L.IEditableCollection,L.IMapIterable,L.IKVReduce
+L.PersistentHashMap L.APersistentMap L.IEditableCollection,L.IObj,L.IMapIterable,L.IKVReduce
+L.PersistentTreeMap L.APersistentMap L.IObj,L.Reversible,L.Sorted,L.IKVReduce
+L.APersistentSet L.AFn L.IPersistentSet,U.Collection,U.Set,I.Serializable,L.IHashEq
+L.PersistentHashSet L.APersistentSet L.IObj,L.IEditableCollection"
+  "L.PersistentTreeSet L.APersistentSet L.IObj,L.Reversible,L.Sorted
+L.PersistentList L.ASeq L.IPersistentList,L.IReduce,U.List,L.Counted
+L.PersistentList$EmptyList L.Obj L.IPersistentList,U.List,L.ISeq,L.Counted,L.IHashEq
+L.LazySeq L.Obj L.ISeq,L.Sequential,U.List,L.IPending,L.IHashEq
+L.Cons L.ASeq I.Serializable
+L.AReference J.Object L.IReference
+L.ARef L.AReference L.IRef
+L.Atom L.ARef L.IAtom2
+L.Volatile J.Object L.IDeref
+L.Delay J.Object L.IDeref,L.IPending
+L.BigInt J.Number L.IHashEq
+L.Ratio J.Number J.Comparable,L.IHashEq
+java.math.BigDecimal J.Number J.Comparable
+R.Pattern J.Object I.Serializable
+L.IFn - C.Callable,J.Runnable i
+L.IObj - L.IMeta i
+L.IMeta - - i
+L.Fn - - i
+L.Named - - i
+L.IHashEq - - i
+L.Seqable - - i
+L.IPersistentCollection - L.Seqable i
+L.ISeq - L.IPersistentCollection i
+L.Sequential - - i
+L.Counted - - i
+L.ILookup - - i
+L.Associative - L.IPersistentCollection,L.ILookup i
+L.IPersistentStack - L.IPersistentCollection i
+L.Reversible - - i
+L.Indexed - L.Counted i
+L.IPersistentVector - L.Associative,L.Sequential,L.IPersistentStack,L.Reversible,L.Indexed i
+L.IPersistentMap - J.Iterable,L.Associative,L.Counted i
+L.IPersistentSet - L.IPersistentCollection,L.Counted i
+L.IPersistentList - L.Sequential,L.IPersistentStack i
+L.IEditableCollection - - i
+L.IReduceInit - - i
+L.IReduce - L.IReduceInit i
+L.IKVReduce - - i
+L.IMapIterable - - i
+L.MapEquivalence - - i
+L.Sorted - - i
+L.IPending - - i
+L.IDeref - - i
+L.IRef - L.IDeref i
+L.IReference - L.IMeta i
+L.IAtom - - i
+L.IAtom2 - L.IAtom i
+L.IExceptionInfo - - i
+J.Comparable - - i
+J.CharSequence - - i"
+  "J.Iterable - - i
+J.Runnable - - i
+I.Serializable - - i
+C.Callable - - i
+U.Comparator - - i
+U.RandomAccess - - i
+U.Collection - J.Iterable i
+U.List - U.Collection i
+U.Set - U.Collection i
+U.Map - - i
+J.IllegalArgumentException J.RuntimeException -
+J.NumberFormatException J.IllegalArgumentException -
+J.IllegalStateException J.RuntimeException -
+J.UnsupportedOperationException J.RuntimeException -
+J.IndexOutOfBoundsException J.RuntimeException -
+J.ArrayIndexOutOfBoundsException J.IndexOutOfBoundsException -
+J.StringIndexOutOfBoundsException J.IndexOutOfBoundsException -
+J.ArithmeticException J.RuntimeException -
+J.ClassCastException J.RuntimeException -
+J.NullPointerException J.RuntimeException -
+J.NegativeArraySizeException J.RuntimeException -
+J.ArrayStoreException J.RuntimeException -
+J.SecurityException J.RuntimeException -
+J.InterruptedException J.Exception -
+J.CloneNotSupportedException J.Exception -
+J.ReflectiveOperationException J.Exception -
+J.ClassNotFoundException J.ReflectiveOperationException -
+J.NoSuchFieldException J.ReflectiveOperationException -
+J.NoSuchMethodException J.ReflectiveOperationException -
+J.AssertionError J.Error -
+J.VirtualMachineError J.Error -
+J.StackOverflowError J.VirtualMachineError -
+J.OutOfMemoryError J.VirtualMachineError -
+L.ArityException J.IllegalArgumentException -
+L.LispReader$ReaderException J.RuntimeException -
+L.EdnReader$ReaderException J.RuntimeException -
+L.Compiler$CompilerException J.RuntimeException L.IExceptionInfo
+L.Settable - - i
+L.Var L.ARef L.IFn,L.IRef,L.Settable,I.Serializable
+L.Var$Unbound L.AFn -
+L.Var$TBox J.Object -
+L.Namespace L.AReference I.Serializable
+L.Ref L.ARef L.IFn,J.Comparable,L.IRef
+L.Agent L.ARef -
+J.LinkageError J.Error -
+J.IncompatibleClassChangeError J.LinkageError -
+J.IllegalAccessError J.IncompatibleClassChangeError -"])
+
+(defn -class-name [a]
+  (cond (clojure.string/starts-with? a "L.") (str "clojure.lang." (subs a 2))
+        (clojure.string/starts-with? a "J.") (str "java.lang." (subs a 2))
+        (clojure.string/starts-with? a "U.") (str "java.util." (subs a 2))
+        (clojure.string/starts-with? a "C.") (str "java.util.concurrent." (subs a 2))
+        (clojure.string/starts-with? a "R.") (str "java.util.regex." (subs a 2))
+        (clojure.string/starts-with? a "I.") (str "java.io." (subs a 2))
+        :else a))
+
+(defn -read-builtin
+  "builtin-text as the table: fqcn -> {:super :interfaces [:interface]}; java.lang.Object's :ctor — (Object.), a
+   fresh object, equal to no other (Clojure's sentinel idiom)"
+  []
+  (loop [ls (mapcat clojure.string/split-lines builtin-text) m {}]
+    (if (empty? ls)
+      (assoc-in m ["java.lang.Object" :ctor] (fn [] {:vs-type "java.lang.Object" :id (swap! -object-ids inc)}))
+      (let [fs (clojure.string/split (first ls) #" ")
+            sup (nth fs 1)
+            ifs (nth fs 2)
+            info {:super (if (= sup "-") nil (-class-name sup))
+                  :interfaces (if (= ifs "-") [] (mapv -class-name (clojure.string/split ifs #",")))}]
+        (recur (rest ls)
+               (assoc m (-class-name (first fs)) (if (> (count fs) 3) (assoc info :interface true) info)))))))
+
+(def -builtin (atom nil))
+(defn builtin
+  "the built-in classes' table (builtin-text, read on first use): the classes ValueScript's values belong to and the
+   Throwable classes of java.lang / clojure.lang, so catch, instance? and construct know them with no shim loaded"
+  []
+  (let [t (deref -builtin)]
+    (if (nil? t) (reset! -builtin (-read-builtin)) t)))
+
+(defn class-info
+  "the registered info of class `fqcn` — the registry's entry over the built-in one — or nil"
+  [fqcn]
+  (let [b (get (builtin) fqcn)
+        r (get (deref registry) fqcn)]
+    (cond (nil? r) b
+          (nil? b) r
+          :else (merge b r))))
+
+(defn register-class!
+  "declares class `fqcn` (info: {:super :interfaces :methods}); a second call merges into the first — its :methods
+   into the methods already there, its :interfaces beside the ones already declared (a class file may add methods to
+   another class: java/net/URI.vs registers java.io.File's toURI). Returns the Class."
+  [fqcn info]
+  (swap! registry
+         (fn [reg]
+           (let [old (get reg fqcn)]
+             (assoc reg fqcn
+                    (if (nil? old)
+                      info
+                      (assoc (merge old info)
+                             :methods (merge (get old :methods) (get info :methods))
+                             :interfaces (vec (distinct (concat (get old :interfaces) (get info :interfaces))))))))))
+  (reset! -chains {})
+  (reset! -methods {})
+  {:vs-type "java.lang.Class" :name fqcn})
+
+;; ── Class values ─────────────────────────────────────────────────────────────────────────────────────
+(defn class-for
+  "the Class value of `fqcn`: what a class symbol (String, java.io.File, an imported File) evaluates to"
+  [fqcn]
+  {:vs-type "java.lang.Class" :name fqcn})
+
+(defn class?*
+  "is `x` a Class value: class-for's plain map, which is also what a deftype's type object is (vs.core/prog-h-type-object
+   interns it and `T` is bound to it, L11 C13). instance-of?, bases, supers, cast and class? read it here."
+  [x]
+  (and (map? x) (= (get x :vs-type) "java.lang.Class")))
+
+(defn type-key->class-name
+  "a :vs-type key as a class name: \"java.io/File\" -> \"java.io.File\" (a deftype's <ns>/<T>), an fqcn as itself"
+  [k]
+  (let [i (clojure.string/last-index-of k "/")]
+    (if (nil? i) k (str (subs k 0 i) "." (subs k (+ i 1))))))
+
+(defn -typed-host?
+  "is x a typed value vs.core marks no map? — a deftype instance, an ExceptionInfo (program-runtime $typed_kind 2)"
+  [x]
+  (< 1 (vs.core/rt-typed-kind x)))
+
+(defn class-name-of
+  "the fully-qualified class name of `x`'s class, nil for nil"
+  [x]
+  (cond
+    (nil? x) nil
+    (and (vs.core/-atom? x) (= (vs.core/rt-atom-meta-get x "kind") "array"))
+    "[Ljava.lang.Object;"  ; an eventually-linear array (L09 C11): an atom of kind "array" (core.vs prog-h-ea?; spelled over rows every builder has) -- first: the arms below read an atom's value
+    (vs.core/rt-var? x) "clojure.lang.Var"  ; a var, a namespace (UP1 A5 values; UP1 D1)
+    (vs.core/rt-ns? x) "clojure.lang.Namespace"
+    (-typed-host? x) (type-key->class-name (get x :vs-type))  ; an ExceptionInfo, a deftype instance (UP1 finish 13)
+    (map? x)
+    (let [t (get x :vs-type)]
+      (cond
+        (= t "clojure.core/Delay") "clojure.lang.Delay"  ; vs.core's delay is a record-style map
+        (string? t) (type-key->class-name t)  ; an ex-info too: {:vs-type "clojure.lang.ExceptionInfo" …} (UP1 A3)
+        (sorted? x) "clojure.lang.PersistentTreeMap"
+        (vs.core/rt-array-map? x) "clojure.lang.PersistentArrayMap"  ; insertion-ordered (UP1 finish unit 11)
+        :else "clojure.lang.PersistentHashMap"))
+    (boolean? x) "java.lang.Boolean"
+    (= (type x) "bigint") "clojure.lang.BigInt"  ; `type` is core's here: vs.* is outside the Java lowering
+    (vs.core/rt-ratio? x) "clojure.lang.Ratio"  ; the exact numbers (UP1 A2)
+    (vs.core/rt-bigdec? x) "java.math.BigDecimal"
+    ;; a Long or a Double by the value's CLASS (UP1 A2 slice 2, program-runtime.wat $nkind): 1.0 is a Double, an
+    ;; integral FLOAT64 the emitter's arithmetic boxed a Long
+    (number? x)
+    (if (= (vs.core/rt-nkind x) 1) "java.lang.Double" "java.lang.Long")
+    (keyword? x) "clojure.lang.Keyword"
+    (symbol? x) "clojure.lang.Symbol"
+    (char? x) "java.lang.Character"
+    (string? x) "java.lang.String"
+    (< 0 (vs.core/rt-arr-kind x)) (vs.core/prog-h-arr-class x)  ; a Java array (UP1 finish unit 7)
+    (vs.core/rt-map-entry? x) "clojure.lang.MapEntry"  ; UP1 finish unit 12
+    (vector? x) "clojure.lang.PersistentVector"
+    (set? x)
+    (if (sorted? x)
+      "clojure.lang.PersistentTreeSet"
+      "clojure.lang.PersistentHashSet")
+    (vs.core/rt-cons? x) "clojure.lang.Cons"  ; what cons makes onto a collection (UP1 finish)
+    (list? x)
+    (if (empty? x)
+      "clojure.lang.PersistentList$EmptyList"
+      "clojure.lang.PersistentList")
+    (vs.core/prog-h-lzclass x) (vs.core/prog-h-lzclass x)  ; a specialized seq class, carried by the value (UP1 seq-class unit)
+    (seq? x) "clojure.lang.LazySeq"
+    (fn? x) "clojure.lang.AFunction"
+    (vs.core/rt-regex? x) "java.util.regex.Pattern"
+    (vs.core/prog-h-ref? x) "clojure.lang.Ref"  ; a ref, an agent: atom blocks of a kind (UP1 C6)
+    (vs.core/prog-h-agent? x) "clojure.lang.Agent"
+    (vs.core/-atom? x) "clojure.lang.Atom"
+    (vs.core/-volatile? x) "clojure.lang.Volatile"
+    ;; a fixed-layout deftype instance (L11 C12): one block of the kernel's struct genus, no typed map — its class is its
+    ;; type's, the key core.vs prog-h-vs-type reads back from the shape registry. Last, so no other value pays for the test
+    (and (vs.core/prog-h-struct? x) (string? (vs.core/prog-h-vs-type x)))
+    (type-key->class-name (vs.core/prog-h-vs-type x)) :else
+    "java.lang.Object"))
+
+(defn class-of
+  "the Class of `x` — `(class x)`; nil for nil"
+  [x]
+  (let [q (vs.core/prog-h-vs-type x)]
+    (if (and (string? q) (clojure.string/includes? q "/")
+             (or (< 0 (vs.core/rt-typed-kind x)) (vs.core/prog-h-struct? x)))
+      ;; a deftype instance (map or fixed-layout representation) or a record (kind 1): its Class is the type
+      ;; object, the one interned Class value the type's name holds, so (= (class (T. 1)) T) and identical? hold
+      ;; (L11 C13), for a defrecord's R as on the JVM ((class (R. 1 2)) is R)
+      (vs.core/prog-h-type-object q)
+      (let [n (class-name-of x)]
+        (if (nil? n) nil (class-for n))))))
+
+;; ── the compiler's targets (A6-CONTRACT.md §5): `type`, `Class/forName` ──────────────────────────────────────────
+(defn type-of
+  "`(type x)`: x's :type metadata, else its Class"
+  [x]
+  (or (get (meta x) :type) (class-of x)))
+
+(defn known-class?
+  "is `fqcn` a class this runtime knows: a built-in one or a registered one"
+  [fqcn]
+  (not (nil? (class-info fqcn))))
+
+(defn for-name
+  "`(Class/forName name)`: the Class of a known class (built-in or registered), else java.lang.ClassNotFoundException; a nil name is the JVM's NullPointerException"
+  [nm]
+  (if (nil? nm)
+    (throw! "java.lang.NullPointerException" "")
+    (if (and (string? nm) (known-class? nm))
+      (class-for nm)
+      (throw! "java.lang.ClassNotFoundException" (str nm)))))
+
+;; ── the hierarchy ────────────────────────────────────────────────────────────────────────────────────
+(defn direct-supers
+  "the superclass and interfaces `fqcn` declares, superclass first; [\"java.lang.Object\"] for an undeclared class"
+  [fqcn]
+  (let [info (class-info fqcn)]
+    (cond
+      (nil? info) (if (= fqcn "java.lang.Object") [] ["java.lang.Object"])
+      (nil? (get info :super)) (vec (get info :interfaces))
+      :else (vec (cons (get info :super) (get info :interfaces))))))
+
+(defn linearize*
+  "`fqcn` then every class it extends or implements, each once — breadth first, so the superclass chain is
+   searched before the interfaces it implements"
+  [fqcn]
+  (loop [queue [fqcn] seen #{} out []]
+    (if (empty? queue)
+      out
+      (let [c (first queue)]
+        (if (contains? seen c)
+          (recur (vec (rest queue)) seen out)
+          (recur (vec (concat (rest queue) (direct-supers c))) (conj seen c) (conj out c)))))))
+
+(defn linearize
+  "linearize*, computed once per class (the -chains cache)"
+  [fqcn]
+  (let [hit (get (deref -chains) fqcn)]
+    (if (nil? hit)
+      (let [lin (linearize* fqcn)]
+        (swap! -chains assoc fqcn lin)
+        lin)
+      hit)))
+
+(defn supers-of
+  "every class `fqcn` extends or implements, transitively (not itself)"
+  [fqcn]
+  (vec (rest (linearize fqcn))))
+
+(defn subclass?
+  "is class `child` (an fqcn) `parent` (an fqcn) or one of its subclasses / implementors"
+  [parent child]
+  (if (= parent child)
+    true
+    (loop [cs (linearize child)]
+      (cond (empty? cs) false
+            (= (first cs) parent) true
+            :else (recur (rest cs))))))
+
+;; the catch dispatch's view of the registry (UP1 A3): core.vs `prog-h-catch?` asks it whether a thrown throwable's
+;; class is a clause's class or a subclass, past vs.core's own table of the JDK's throwables — the classes the shims
+;; register (java.io.IOException's family …) — under a var-registry key no program spells
+(vs.core/rt-var-set! " vs-catch-isa" subclass?)
+;; protocol dispatch's view of it (UP1 finish unit 5): core.vs prog-h-proto-supers asks for a value's supertypes past
+;; vs.core's own tables — a deftype's, a defrecord's or a reify's declared interfaces and their ancestors
+(vs.core/rt-var-set! " vs-supers" (fn [x] (let [c (class-name-of x)] (if (nil? c) [] (supers-of c)))))
+
+(defn instance-of?
+  "`(instance? c x)`: is `x` an instance of class `c` (a Class value or an fqcn string). nil is no instance."
+  [c x]
+  (let [want (if (class?* c) (get c :name) c)
+        have (class-name-of x)]
+    (if (nil? have) false (subclass? want have))))
+
+(defn bases
+  "`(bases c)`: the Classes c directly extends or implements, superclass first; nil for none or a non-Class"
+  [c]
+  (if (class?* c)
+    (let [ds (direct-supers (get c :name))]
+      (if (empty? ds) nil (seq (map class-for ds))))
+    nil))
+
+(defn supers
+  "`(supers c)`: the set of every Class c extends or implements, transitively; nil for none or a non-Class"
+  [c]
+  (if (class?* c)
+    (let [ss (supers-of (get c :name))]
+      (if (empty? ss) nil (set (map class-for ss))))
+    nil))
+
+(defn cast
+  "`(cast c x)`: x when nil or an instance of class c, else java.lang.ClassCastException"
+  [c x]
+  (if (or (nil? x) (instance-of? c x))
+    x
+    (throw! "java.lang.ClassCastException"
+            (str "Cannot cast " (class-name-of x) " to " (if (class?* c) (get c :name) c)))))
+
+;; ── exceptions ───────────────────────────────────────────────────────────────────────────────────────
+(defn throwable
+  "an instance of the Throwable class `fqcn` with message `msg` and cause `cause` (nil for none)"
+  ([fqcn msg] (throwable fqcn msg nil))
+  ([fqcn msg cause] {:vs-type fqcn :message msg :cause cause}))
+
+(defn throw!
+  "throws an instance of the Throwable class `fqcn` with message `msg`"
+  ([fqcn msg] (throw (throwable fqcn msg nil)))
+  ([fqcn msg cause] (throw (throwable fqcn msg cause))))
+
+;; ── instances and dispatch ───────────────────────────────────────────────────────────────────────────
+(defn new-object
+  "an instance of class `fqcn` holding `fields` (a map of keyword -> value)"
+  [fqcn fields]
+  (assoc fields :vs-type fqcn))
+
+(defn construct*
+  "`(C. arg…)` / `(new C arg…)` of the class `fqcn`, the args as one collection: its registered :ctor applied to them
+   (a multi-arity fn: one arity per Java overload); with none, a Throwable class takes Throwable's constructors —
+   () · (message) · (cause) · (message cause), a cause's message being its toString; else
+   java.lang.IllegalArgumentException. The form to apply: `(apply construct …)` is unreliable on this builder (below)."
+  [fqcn args]
+  (let [ctor (get (class-info fqcn) :ctor)
+        n    (count args)]
+    (cond
+      (not (nil? ctor)) (apply ctor args)
+      (subclass? "java.lang.Throwable" fqcn)
+        (cond
+          (= n 0) (throwable fqcn nil nil)
+          (and (= n 1) (string? (first args))) (throwable fqcn (first args) nil)
+          (and (= n 1) (nil? (first args))) (throwable fqcn nil nil)
+          (= n 1) (let [c (first args)]
+                    (throwable fqcn (str (class-name-of c) (if (nil? (get c :message)) "" (str ": " (get c :message)))) c))
+          :else (throwable fqcn (first args) (second args)))
+      :else
+        (throw! "java.lang.IllegalArgumentException"
+                (str "No matching ctor found for class " fqcn " taking " n " args")))))
+
+;; `construct` and `invoke` take their Java arguments POSITIONALLY, with a fixed arity for 0-4 of them (the lowering's
+;; call shape: `(C. a b)` -> `(vs.interop/construct "C" a b)`) and a variadic one from 5: a fixed arity spares the rest
+;; seq, and on BASE's builder a direct call of a variadic fn with no rest argument in an `if` / `when` / `cond` test threw
+;; an arity error (fixed with this lowering's bake: program-runtime.wat $sv_fix_test). The variadic arity requires one
+;; argument MORE than the widest fixed one: MEASURED, when a fixed and a variadic arity require the same count, a call
+;; of that count takes the variadic one. MEASURED too: a multi-arity fn with a variadic arity is reliable only when
+;; CALLED DIRECTLY — as a value (`apply`, a local, `(identity f)`) its arities are mis-dispatched — so a computed
+;; argument list goes to `construct*` / `invoke*`, never `(apply construct …)`.
+(defn construct
+  ([fqcn] (construct* fqcn []))
+  ([fqcn a] (construct* fqcn [a]))
+  ([fqcn a b] (construct* fqcn [a b]))
+  ([fqcn a b c] (construct* fqcn [a b c]))
+  ([fqcn a b c d] (construct* fqcn [a b c d]))
+  ([fqcn a b c d e & more] (construct* fqcn (into [a b c d e] more))))
+
+(defn find-method*
+  "the fn registered for Java method `mname` on `fqcn` or the nearest class it extends or implements, or nil"
+  [fqcn mname]
+  (loop [cs (linearize fqcn)]
+    (if (empty? cs)
+      nil
+      (let [f (get (get (class-info (first cs)) :methods) mname)]
+        (if (nil? f) (recur (rest cs)) f)))))
+
+(defn -find-method-k
+  "find-method with its cache key `k` (\"<fqcn>#<mname>\") already made by the caller"
+  [k fqcn mname]
+  (let [c (deref -methods)]
+    (if (contains? c k)
+      (get c k)
+      (let [f (find-method* fqcn mname)]
+        (swap! -methods assoc k f)
+        f))))
+
+(defn find-method
+  "find-method*, computed once per (class, method) — a miss too (the -methods cache)"
+  [fqcn mname]
+  (-find-method-k (str fqcn "#" mname) fqcn mname))
+
+(defn -java-hash
+  "hashCode as the JDK answers it for a value no class file registers one for: String's s[0]*31^(n-1) + … over UTF-16
+   code units, Long's for an int-sized integer, Boolean's 1231 / 1237; else ValueScript's hash"
+  [x]
+  (cond
+    (boolean? x) (if x 1231 1237)                       ; asked first: `string?` answers true for a boolean (class-name-of)
+    (or (keyword? x) (symbol? x)) (hash x)
+    (string? x) (reduce (fn [h cp]
+                          (if (> cp 65535)
+                            (let [v (- cp 65536)
+                                  h (bit-or (+ (* 31 h) (+ 55296 (quot v 1024))) 0)]
+                              (bit-or (+ (* 31 h) (+ 56320 (rem v 1024))) 0))
+                            (bit-or (+ (* 31 h) cp) 0)))
+                        0
+                        (map int x))
+    (and (integer? x) (< -2147483649 x 2147483648)) (if (neg? x) (- -1 x) x)
+    :else (hash x)))
+
+(defn -hex
+  "Integer.toHexString of an int"
+  [n]
+  (loop [n (if (neg? n) (+ n 4294967296) n) acc ""]
+    (let [q (quot n 16) d (- n (* q 16)) acc (str (subs "0123456789abcdef" d (+ d 1)) acc)]
+      (if (= q 0) acc (recur q acc)))))
+
+(defn -java-to-string
+  "toString as the JDK answers it for a value no class file registers one for: a scalar or a collection its str (a
+   Clojure collection's toString is its printed form); a Throwable `<class>: <message>` (ExceptionInfo's data after
+   it); anything else `<class>@<hex hash>`"
+  [x]
+  (let [cn (class-name-of x)]
+    (cond
+      (or (string? x) (number? x) (boolean? x) (keyword? x) (symbol? x)) (str x)
+      (and (map? x) (not (string? (get x :vs-type))) (not (= cn "clojure.lang.ExceptionInfo"))) (str x)
+      (or (vector? x) (set? x) (seq? x)) (str x)
+      (subclass? "java.lang.Throwable" cn)
+        (let [m (get x :message)]
+          (str cn (if (nil? m) "" (str ": " m))
+               (if (= cn "clojure.lang.ExceptionInfo") (str " " (pr-str (get x :data))) "")))
+      :else (str cn "@" (-hex (-java-hash x))))))
+
+(defn object-method
+  "java.lang.Object's own methods, the last resort of `invoke`: getClass · equals · hashCode · toString, as the JDK
+   answers them for a value no loaded class file registers them for (the launcher loads no file for them once one is
+   loaded: vs/scripts/vs-wasm-leg java_libs); nil when `mname` is none of them"
+  [obj mname args]
+  (cond
+    (= mname "getClass") (fn [this] (class-of this))
+    (= mname "equals") (fn [this o] (= this o))
+    (= mname "hashCode") (fn [this] (-java-hash this))
+    (= mname "toString") (fn [this] (-java-to-string this))
+    ;; java.lang.Throwable's readers, for a throwable whose own class file is not loaded (vs.core raises the JDK's
+    ;; exceptions by name: format's java.util.IllegalFormatConversionException …). MEASURED before (UP1 finish, the b10
+    ;; builder): (try (format "%tF" "x") (catch Exception e (.getMessage e))) threw "No matching field found:
+    ;; getMessage for class java.util.IllegalFormatConversionException" (c4350)
+    (and (vs.core/prog-h-throwable? obj) (or (= mname "getMessage") (= mname "getLocalizedMessage"))) (fn [this] (ex-message this))
+    (and (vs.core/prog-h-throwable? obj) (= mname "getCause")) (fn [this] (ex-cause this))
+    :else nil))
+
+;; no method `mname` of class `cn` takes `args`: Clojure's reflector — a no-arg member it finds no method for is read
+;; as a field (Reflector.invokeNoArgInstanceMember), any other count is noMethodReport's
+(defn -no-method! [mname cn args]
+  (if (= 0 (count args))
+    (throw! "java.lang.IllegalArgumentException" (str "No matching field found: " mname " for class " cn))
+    (throw! "java.lang.IllegalArgumentException"
+            (str "No matching method " mname " found taking " (count args) " args for class " cn))))
+
+;; A registered method called with a count none of its arities takes is Clojure's "no matching method" — never the fn
+;; value's ArityException (L15 C5: MEASURED before, `(.toUpperCase "abc" 1 2)` threw ArityException "Wrong number of
+;; args (3) passed to a fn", and the REPL's `(.substring "abc")` the same; Clojure answers IllegalArgumentException
+;; "No matching method toUpperCase found taking 2 args for class java.lang.String" / "No matching field found:
+;; substring …"). A fn value carries no arity table, so the first call of each (class, method, count) runs under a
+;; try: the method's own entry refusing the count is the reflective refusal. The runtime's ArityException carries no
+;; count field — its one contract is the kernel's text (program_runtime.vs arity_throw: "Wrong number of args (<n>)
+;; passed to a fn", n past twenty spelled "> 20") — so the refusal is that class with exactly that text for the
+;; receiver plus the arguments. A count once taken runs without the try: -arity-ok is keyed by the (class#method) key
+;; find-method already made for the call, then the count — no key is built per call beyond it.
+(def -arity-ok (atom {}))
+(defn -call-method [f obj mname cn args k]
+  (let [n (count args)]
+    (if (get (get (deref -arity-ok) k) n)
+      (apply f obj args)
+      (let [r (try [true (apply f obj args)]
+                   (catch :default e
+                     (if (and (= "clojure.lang.ArityException" (get e :vs-type))
+                              (= (ex-message e) (str "Wrong number of args (" (if (> (inc n) 20) "> 20" (inc n))
+                                                     ") passed to a fn")))
+                       [false nil]
+                       (throw e))))]
+        (if (nth r 0)
+          (do (swap! -arity-ok assoc-in [k n] true) (nth r 1))
+          (-no-method! mname cn args))))))
+
+;; a no-arg member no method answers, read as a FIELD of a defrecord or deftype instance (its :vs-type "<ns>/<Name>"; a
+;; JDK class's shim instance, "java.io.File", keeps its state private, as the JDK does): Clojure's reflector reads the
+;; public field (Reflector.invokeNoArgInstanceMember), and a record's or deftype's fields are public — `(.params m)`
+;; of reitit.trie's Match record reads its params from any namespace (MEASURED before: "No matching field found:
+;; params for class reitit.trie.Match" outside reitit.trie, whose own field reads the analyzer keeps). A field
+;; `my-field` is spelled my_field in Java; both spellings are read. :vs-no-field when there is none.
+(defn -instance-field [obj mname]
+  (let [t (get obj :vs-type)]
+    (if (and (string? t) (clojure.string/includes? t "/"))
+      (let [v (get obj (keyword mname) :vs-no-field)]
+        (if (= v :vs-no-field) (get obj (keyword (clojure.string/replace mname "_" "-")) :vs-no-field) v))
+      :vs-no-field)))
+
+(defn invoke*
+  "`(.mname obj arg…)`, the args as one collection: calls the method `mname` of obj's class (or the nearest class it
+   extends or implements) with obj and the args — a no-arg member no method answers is a record's or deftype's field.
+   nil -> java.lang.NullPointerException; no such method -> java.lang.IllegalArgumentException, as Clojure's
+   reflector raises."
+  [obj mname args]
+  (if (nil? obj)
+    (throw! "java.lang.NullPointerException"
+            (str "Cannot invoke \"" mname "()\" because the receiver is null"))
+    (let [cn (class-name-of obj)
+          k  (str cn "#" mname)
+          f  (or (-find-method-k k cn mname) (object-method obj mname args))]
+      (if (nil? f)
+        ;; a protocol method of obj's type (UP1 host-surface, c6252): on the JVM a deftype's protocol methods
+        ;; are its class's methods, so the reflective call finds the impl the protocol call dispatches to.
+        ;; vs.core records every extension in its dot-method index and answers through the " vs-dot-method"
+        ;; hook; it is consulted on a registry miss, ahead of the field read, as the reflector tries a
+        ;; method before a field.
+        (let [h  (vs.core/rt-var-find " vs-dot-method")
+              pf (if (nil? h) nil (h obj mname))]
+          (if (nil? pf)
+            (let [fv (if (= 0 (count args)) (-instance-field obj mname) :vs-no-field)]
+              (if (= fv :vs-no-field) (-no-method! mname cn args) fv))
+            (-call-method pf obj mname cn args k)))
+        (-call-method f obj mname cn args k)))))
+
+;; the method dispatch, for vs.core's own reads of a shim instance (UP1 C1): core.vs `format`'s %t reads a
+;; java.util.Calendar through its methods (getTimeInMillis, get, getTimeZone) — under a var-registry key no program
+;; spells, as the catch dispatch's " vs-catch-isa" above
+(vs.core/rt-var-set! " vs-invoke" invoke*)
+
+(defn invoke
+  "`(.mname obj arg…)` — the compiler's lowering of a method call (the arities: `construct`'s note above)"
+  ([obj mname] (invoke* obj mname []))
+  ([obj mname a] (invoke* obj mname [a]))
+  ([obj mname a b] (invoke* obj mname [a b]))
+  ([obj mname a b c] (invoke* obj mname [a b c]))
+  ([obj mname a b c d] (invoke* obj mname [a b c d]))
+  ([obj mname a b c d e & more] (invoke* obj mname (into [a b c d e] more))))
+
+;; ── str of a Java object: the analyzer's java-core-name routes `str` here in a namespace that names a class (an import,
+;; a constructor call, a deftype / defrecord / reify with a Java block) — vs/src/vs/analyzer.vs ─────────────────────────
+(defn -own-method
+  "the fn registered for method `mname` on class `cn` or a class it extends or implements — never java.lang.Object's"
+  [cn mname]
+  (loop [cs (linearize cn)]
+    (if (empty? cs)
+      nil
+      (let [c (first cs)
+            f (if (= c "java.lang.Object") nil (get (get (class-info c) :methods) mname))]
+        (if (nil? f) (recur (rest cs)) f)))))
+
+;; core.vs's `nth` rows (prog--nth--2 / prog--nth--3) of a deftype / record instance: Clojure's RT.nth on a clojure.lang.Indexed is
+;; its .nth(i) / .nth(i, notFound). The fn the instance's class registers for `nth`, only when the class is an Indexed
+;; (a class that registers an nth for another interface keeps nth's refusal), else nil — read by core.vs's
+;; prog-h-nth-method under a var-registry key no program spells. -own-method is the registry's own "has this method"
+;; (it never answers java.lang.Object's), the one `str` / `hash` read a registered toString / hashCode through.
+(defn -nth-method [x]
+  (let [cn (class-name-of x)]
+    (if (subclass? "clojure.lang.Indexed" cn) (-own-method cn "nth") nil)))
+(vs.core/rt-var-set! " vs-nth-method" -nth-method)
+
+(defn -object?
+  "does x's class answer `str` / `hash` (its own toString / hashCode)? a typed map — a Java object, a deftype / defrecord
+   / reify instance — or a fixed-layout deftype instance, one struct block (L11 C12; every native deftype since L20
+   HOT-2, which made `(str (->Foo \"hi\"))` print the instance map and `hash` answer the block's own hash)"
+  [x]
+  (or (-typed-host? x) (and (map? x) (string? (get x :vs-type))) (vs.core/prog-h-struct? x)))
+
+(defn -str1
+  "x as `str` reads it: a typed map — a Java object, a deftype / defrecord / reify instance — whose class registers a
+   toString is that string, a Throwable its JDK toString; any other value itself"
+  [x]
+  (if (-object? x)
+    (let [cn (class-name-of x)
+          f  (-own-method cn "toString")]
+      (cond (not (nil? f)) (f x)
+            (subclass? "java.lang.Throwable" cn) (-java-to-string x)
+            :else x))
+    x))
+
+(defn java-str
+  "`str` where the analyzer routes it: core str of the arguments, each read through -str1"
+  [& xs]
+  (apply str (map -str1 xs)))
+
+(defn java-hash
+  "`hash` where the analyzer routes it: a typed map whose class registers hashCode answers it — Clojure's hash of an
+   object that is no IHashEq is its hashCode; any other value core hash"
+  [x]
+  (if (-object? x)
+    (let [f (-own-method (class-name-of x) "hashCode")]
+      (if (nil? f) (hash x) (f x)))
+    (hash x)))
+
+;; ── the compiler's targets that read a Java object ─────────────────────────────────────────────────────────────────
+(defn line-seq
+  "`(line-seq rdr)`: the lines of a java.io.BufferedReader (its readLine until nil), a lazy seq — of a stream
+  (*in*, a with-in-str reader: vs.core's STREAMS) its lines read as read-line reads them"
+  [rdr]
+  (if (vs.core/rt-stream? rdr)
+    (vs.core/prog-h-stream-lines rdr)
+    (let [line (invoke rdr "readLine")]
+      (if (nil? line) nil (cons line (lazy-seq (line-seq rdr)))))))
+
+;; slurp / spit of a source that is not a path string, or with options (analyzer.vs java-io-form): clojure.java.io's
+;; -slurp / -spit, which clojure/java/io.vs installs here when it loads (register-io!). vs.interop names no namespace it
+;; does not carry — MEASURED: a call to an unbound name outside `vs.` links the whole by-name dispatcher (+350 KB) —
+;; and the launcher loads clojure/java/io.vs beside any Java spelling of a program that slurps or spits.
+(def -io (atom nil))
+(defn register-io! [slurp-fn spit-fn] (reset! -io [slurp-fn spit-fn]) nil)
+(defn -slurp
+  "`(slurp f & opts)` past the WASI arm: clojure.java.io's, `opts` a map or nil"
+  ([f] (-slurp f nil))
+  ([f opts]
+   (let [io @-io]
+     (cond io (let [g (nth io 0)] (g f opts))
+           (string? f) (slurp f)
+           :else (throw! "java.lang.IllegalArgumentException" (str "Cannot open <" (pr-str f) "> as a Reader."))))))
+(defn -spit
+  "`(spit f content & opts)` past the WASI arm: clojure.java.io's, `opts` a map or nil"
+  ([f content] (-spit f content nil))
+  ([f content opts]
+   (let [io @-io]
+     (cond io (let [g (nth io 1)] (g f content opts))
+           (string? f) (spit f content)
+           :else (throw! "java.lang.IllegalArgumentException" (str "Cannot open <" (pr-str f) "> as a Writer."))))))
+
+;; ── the printer's view of a Java object (UP1 D5) ───────────────────────────────────────────────────────────────────
+;; core.vs's printer prints an instant and a Throwable itself; any other map with a :vs-type it hands here, under
+;; var-registry keys no program spells (as " vs-catch-isa" above), installed at this namespace's load. MEASURED before
+;; (BASE 68844936c): every Java object printed its own state map — (pr-str (java.net.URI. "http://e.com")) was the
+;; URI's map, its :vs-type, :user-info nil, …; a Class its :vs-type and :name. (No `:vs-type "<class>"` spelling in a
+;; comment here: the launcher's java_classes reads that spelling in every file it composes as a class the program
+;; makes live — the UP1 final collation measured this comment's loading java/net/URI.vs into every program that
+;; carries vs.interop and names a method a URI shim registers: the launcher self-test's cross-class registration.)
+(defn -print-object
+  "how `pr` prints x, a map with a :vs-type that core's printer does not print itself: a Class its name (Clojure's
+   print-method for Class); a java.util.UUID #uuid \"…\"; an object of any other class a shim registers by its fqcn
+   #object[<class> 0x<hash> \"<toString>\"] (Clojure's print-method for Object). nil leaves x a map: a deftype /
+   reify instance (its :vs-type is <ns>/<T>; a defrecord instance core prints itself, #<ns>.<T>{…}, before asking
+   here), a value of no registered class, and a java.util collection or map (Clojure prints those as its own
+   collections, which a shim's state map is not)"
+  [x]
+  (let [t (get x :vs-type)
+        cn (class-name-of x)]
+    (cond
+      (= cn "java.lang.Class") (get x :name)
+      (not (= t cn)) nil
+      (nil? (get (deref registry) cn)) nil
+      (or (subclass? "java.util.Collection" cn) (subclass? "java.util.Map" cn)) nil
+      (= cn "java.util.UUID") (str "#uuid " (pr-str (str (invoke x "toString"))))
+      :else (let [f (-own-method cn "toString")]
+              (str "#object[" cn " 0x" (-hex (-java-hash x)) " "
+                   (pr-str (if (nil? f) (-java-to-string x) (str (f x)))) "]")))))
+(vs.core/rt-var-set! " vs-print-object" -print-object)
+;; and core.vs's printer of every non-instant object, which reaches this hook: a program carrying vs.interop can hold a
+;; Java object, a Class or a Throwable of a shim's class (core.vs prog-h-pr-object0) — installed here, at this
+;; namespace's load, as core.vs names it (" vs-pr-object", one of prog-h-pr-install!'s four sites). The call was skipped
+;; while the baked core predated the row (UP1 8dc20d209 after bake ae40f68d3; a call of a row the linked core does not
+;; serve trips the program at load); the by-form landings carry it (valuescript.names, valuescript.symtab,
+;; toolchain/core-set.tsv). MEASURED before (2026-10-25, fin_u10_packets_test): (pr-str (class "")) printed the Class's
+;; state map — its two entries, the class's name under them, as the paragraph above spells it — with no hook installed
+;; until a catch ran, where Clojure prints the name alone, "java.lang.String".
+(vs.core/prog-h-pr-install!)
+;; core.vs's `str` rows render a map with a :vs-type through this (prog-h-str1): -str1's reading — a registered
+;; toString, a Throwable's JDK toString — in any namespace, whatever the order its forms were analyzed in (the
+;; analyzer routes a namespace's `str` to java-str only after it has met a constructor call)
+(vs.core/rt-var-set! " vs-str-object" -str1)
+
+;; print-method's writers (core.vs THE PRINT MULTIMETHODS): its :default method writes through the writer's `write`
+;; (" vs-pm-write"), and the printer runs a program's method over a fresh java.io.StringWriter and reads back what it
+;; wrote (" vs-pm-writer": [writer text-fn]). The StringWriter is the shim's when the program carries
+;; java/io/StringWriter.vs; else this one, of the shim's own state shape ({:st (atom {:parts [...]})}), registered here
+;; at the first print that needs it — by then every namespace the program requires has loaded, so no shim can land on it.
+(defn -pm-append [this s] (swap! (get this :st) (fn [m] {:parts (conj (get m :parts) s)})) nil)
+(defn -pm-write
+  ([this x]
+   (cond (string? x) (-pm-append this x)
+         (number? x) (-pm-append this (str (char x)))
+         (nil? x) (throw! "java.lang.NullPointerException" "Cannot invoke \"String.length()\" because \"str\" is null")
+         :else (-pm-append this (apply str x))))
+  ([this x off len] (-pm-append this (subs (apply str (seq x)) off (+ off len)))))
+(def -pm-writer-class
+  {:super "java.lang.Object" :interfaces []
+   :methods {"-writeStr" -pm-append
+             "write"     -pm-write
+             "append"    (fn [this x] (-pm-append this (if (number? x) (str (char x)) (str x))) this)
+             "toString"  (fn [this] (apply str (get (deref (get this :st)) :parts)))
+             "flush"     (fn [this] nil)
+             "close"     (fn [this] nil)}})
+(defn -pm-writer []
+  (if (nil? (class-info "java.io.StringWriter")) (register-class! "java.io.StringWriter" -pm-writer-class))
+  [(new-object "java.io.StringWriter" {:st (atom {:parts []})})
+   (fn [w] (str (invoke w "toString")))])
+(vs.core/rt-var-set! " vs-pm-writer" -pm-writer)
+(vs.core/rt-var-set! " vs-pm-write" (fn [w s] (invoke w "write" s)))

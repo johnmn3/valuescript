@@ -1,0 +1,11 @@
+vs-record 1
+name vs.reader/vs-skip-whitespace
+source src/vs/reader.vs
+span sha256:72d9351717a3035ad726546ea3817b78a15d0c1b2c4effd4d3a3c12611cb4bb6 528
+module fn fn.wasm sha256:699dfb5428dd1eae8814638aede2592f673d037d388719af4e9dff9bc9dd08be 1681 kind=1
+leaf fn 0 "vs.reader/cursor-peek-byte"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.reader/cursor-advance-byte"
+leaf fn 3 "less-than"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

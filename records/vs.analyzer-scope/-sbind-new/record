@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer-scope/-sbind-new
+source src/vs/analyzer_scope.vs
+span sha256:142838566247c99c2ff6ce65ff05d71b66747106b9329657a1b83a6d96d1a1bf 237
+module fn fn.wasm sha256:0c98bb7f7c380e5c56a01b159ac395f74ed6a553185ce5f8b0661f3f289d1cd7 956 kind=1
+leaf fn 0 "vs.analyzer-scope/-SBIND-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.analyzer-scope/frame-create"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

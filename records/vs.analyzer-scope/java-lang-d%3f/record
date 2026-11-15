@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer-scope/java-lang-d?
+source src/vs/analyzer_scope.vs
+span sha256:fe7d95a9732bcf5fbd274e4b95c57ec7392dbac69514077515a137de7fa5ef04 696
+module fn fn.wasm sha256:7d201be38df4a2932bf2deb6d26501d51b2fe7033693587c7487bfeb5cd38aa7 3042 kind=1
+leaf fn 0 "AbstractMethodError"
+leaf fn 1 "values-equal"
+leaf fn 2 "AssertionError"
+leaf fn 3 "BootstrapMethodError"
+leaf fn 4 "ClassCircularityError"
+leaf fn 5 "ClassFormatError"
+leaf fn 6 "Error"
+leaf fn 7 "ExceptionInInitializerError"
+leaf fn 8 "IllegalAccessError"
+leaf fn 9 "IncompatibleClassChangeError"
+leaf fn 10 "InstantiationError"
+leaf fn 11 "InternalError"
+leaf fn 12 "LinkageError"
+leaf fn 13 "NoClassDefFoundError"
+leaf fn 14 "NoSuchFieldError"
+leaf fn 15 "NoSuchMethodError"
+leaf fn 16 "OutOfMemoryError"
+leaf fn 17 "StackOverflowError"
+leaf fn 18 "ThreadDeath"
+leaf fn 19 "UnknownError"
+leaf fn 20 "UnsatisfiedLinkError"
+leaf fn 21 "UnsupportedClassVersionError"
+leaf fn 22 "VerifyError"
+leaf fn 23 "VirtualMachineError"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

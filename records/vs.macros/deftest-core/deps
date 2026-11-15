@@ -1,0 +1,9 @@
+reader-symbol?
+vs.macros/-acc-into
+vs.macros/-acc1
+vs.macros/-form-into
+vs.macros/-list3
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-vec2
+vs.macros/defn-core

@@ -1,0 +1,14 @@
++
+<
+vs.core/prog-h-core-names
+vs.core/rt-map0
+vs.core/rt-mksym2
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-passoc
+vs.core/rt-seqat
+vs.core/rt-var-find
+vs.core/rt-var-named
+vs.core/rt-var-set!
+vs.core/rt-vcount
+vs.macros/defn-core

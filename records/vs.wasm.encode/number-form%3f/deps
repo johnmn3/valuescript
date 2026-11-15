@@ -1,0 +1,9 @@
+js-string?
+map?
+nil?
+not
+symbol?
+vs.compiler-utils/dsl-form?
+vs.compiler-utils/vec-form?
+vs.macros/defn-core
+vs.macros/or-core

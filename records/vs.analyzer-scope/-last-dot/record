@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer-scope/-last-dot
+source src/vs/analyzer_scope.vs
+span sha256:64b45ad7f9db0af9321355519773324d881a2fec9d322002fb322315faa432dc 150
+module fn fn.wasm sha256:65081a5487dd7747f1014f2ddaf4a04e3839fc037bd71b367fb713eb77fcd4bd 719 kind=1
+leaf fn 0 "subs"
+leaf fn 1 "."
+leaf fn 2 "values-equal"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

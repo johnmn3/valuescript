@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+# check-core-roster — L09 C17's gate line: "each roster row resolves to a member in the corpus".
+#
+# The roster (vs/src/vs/core_vars.vs `core-var-table`, header cell 508) makes the analyzer answer "this bare name is a core var";
+# the link then has to find a MEMBER for it. A row whose member is outside the corpus (the bare `map-file!` / `delete-prop!` rows,
+# whose defs live in vs.mmap / vs.cljs) reads as resolvable and binds to nothing. This reads, from the SOURCES the artifact is
+# built from (no builder needed, so it runs on the tip tree, which gate 12 cannot: gate 12 reads the COMMITTED builder), which
+# rows have a server it can name EXACTLY:
+#   (1) a core.vs member: a top-level `(defn|def|defmacro <name>` or a `prog--<name>--<n|&>` row;
+#   (2) a program-runtime export `prog:<name>` / `prog:<name>/<n>` in kernel/wasm/program_runtime.vs ({:export …});
+#   (3) the name as a quoted string in macros.vs, intern.vs, kernel/wasm/program_runtime.vs or kernel/wasm/ground.json (the macro
+#       tables, the intern band, the bake's ground rows), or an analyzer rewrite arm `(= <var> "<name>") "vs.core/<target>"`
+#       (analyzer.vs / analyzer_scope.vs: `inc` -> vs.core/num-inc).
+# Every other row is served by something a string search cannot tell from a mention (a dynamic-var table, a class table, an
+# alias, a stub) or by nothing; each is DECLARED in vs/.core-roster-unserved with the verdict of CALLING it once in a bare program
+# (a probe, dated, in the file's header): `no-member` = the call is a RUN-TRIP (no corpus member; the :require-wasm helpers, truth_,
+# js->clj, clj->js, use-fixtures as of 2026-10-14) or `resolves` (the call reaches a row; the name is served by a table the
+# static layers do not read). A row neither served nor declared fails; a declared row the static layers now serve fails as STALE
+# (the list only shrinks), the way vs/.unresolved-callees stands for the callees a builder binds to a stub. `no-member` rows are
+# the open defects of this gate, counted in its last line; the work to retire one (write its member, or remove the row so a call is
+# a compile-time "Unable to resolve symbol" instead of a run-time RUN-TRIP) belongs to the work that owns the name.
+#
+#   check-core-roster        Exit 0 OK · 1 FAILED
+import os, re, sys
+H = os.path.dirname(os.path.abspath(__file__))
+VS = os.path.normpath(os.path.join(H, '..'))
+SRC = os.path.join(VS, 'src', 'vs')
+
+def read(rel, base=SRC):
+    with open(os.path.join(base, rel), encoding='utf-8') as f:
+        return f.read()
+
+cv = read('core_vars.vs')
+i = cv.index('(def core-var-table')
+j = cv.index('])', i)
+rows = re.findall(r'^\s*"((?:[^"\\]|\\.)*)"\s*$', cv[i:j], re.M)
+dups = sorted({r for r in rows if rows.count(r) > 1})
+
+core = read('core.vs')
+members = set(re.findall(r'^\((?:defn-?|def|defmacro|defonce)\s+(?:\^\S+\s+)?([^\s\[\(\)]+)', core, re.M))
+for m in list(members):
+    k = re.match(r'prog--(.+)--(?:\d+|&)$', m)
+    if k:
+        members.add(k.group(1))
+
+exports = set()
+# the port's own export attributes (D10-39: the hand-WAT mirror is deleted; MEASURED before, the mirror's 674 `prog:`
+# exports and the port's 674 `{:export "prog:…"}` were the same set)
+for e in re.findall(r':export "prog:([^"]+)"', read('kernel/wasm/program_runtime.vs')):
+    exports.add(e)
+    exports.add(re.sub(r'/\d+$', '', e))
+
+analyzer = read('analyzer.vs') + read('analyzer_scope.vs')
+# program_runtime.vs carries the ground table as its `ground-rows` data def (A-RECORDS; ground.json deleted by (A)(ii))
+others = ''.join(read(f) for f in ['macros.vs', 'intern.vs', 'kernel/wasm/program_runtime.vs'])
+
+def arm(r):
+    return (re.search(r'\(= \S+ "' + re.escape(r) + r'"\)\s+"vs\.core/', analyzer) is not None) or ('"' + r + '"') in others
+
+declared = {}
+dpath = os.path.join(VS, '.core-roster-unserved')
+if os.path.exists(dpath):
+    for ln in open(dpath, encoding='utf-8'):
+        if ln.strip() and not ln.startswith('#'):
+            f = ln.rstrip('\n').split('\t')
+            declared[f[0]] = f[1:] if len(f) > 1 else []
+
+by_core = by_export = by_arm = 0
+unserved = []
+for r in rows:
+    if r in members:
+        by_core += 1
+    elif r in exports:
+        by_export += 1
+    elif arm(r):
+        by_arm += 1
+    else:
+        unserved.append(r)
+
+new = [r for r in unserved if r not in declared]
+stale = [r for r in declared if r not in unserved]
+bad_verdict = [r for r, v in declared.items() if not v or v[0] not in ('no-member', 'resolves')]
+no_member = [r for r in unserved if r in declared and declared[r] and declared[r][0] == 'no-member']
+print('CORE-ROSTER: rows=%d unique=%d dups=%s core-member=%d runtime-export=%d arm=%d unserved=%d declared=%d (no-member %d, resolves %d) new=%d stale=%d'
+      % (len(rows), len(set(rows)), dups, by_core, by_export, by_arm, len(unserved), len(declared), len(no_member),
+         len([r for r in unserved if r in declared]) - len(no_member), len(new), len(stale)))
+for r in new:
+    print('  UNSERVED (not declared)  %s' % r)
+for r in stale:
+    print('  STALE (declared, now served or not a roster row)  %s' % r)
+for r in bad_verdict:
+    print('  BAD VERDICT (want no-member or resolves)  %s' % r)
+ok = not new and not stale and not dups and not bad_verdict
+print('CORE-ROSTER -> %s (%d rows have no corpus member: declared in vs/.core-roster-unserved)' % ('OK' if ok else 'FAILED', len(no_member)))
+sys.exit(0 if ok else 1)

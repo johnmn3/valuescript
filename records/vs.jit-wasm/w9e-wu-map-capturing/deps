@@ -1,0 +1,13 @@
+=
+not
+vs.jit-wasm/-wsrn
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-nth
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w7i-is-el?
+vs.jit-wasm/w7i-pure-cap?
+vs.jit-wasm/w7i-refs-slot?
+vs.jit-wasm/w9e-none?
+vs.jit-wasm/w9e-wu-map-obj
+vs.macros/defn-core

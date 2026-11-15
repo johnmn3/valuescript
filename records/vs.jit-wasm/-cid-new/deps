@@ -1,0 +1,3 @@
+vs.jit-wasm/frame-create
+vs.jit-wasm/frame-set-slot-int
+vs.macros/defn-core

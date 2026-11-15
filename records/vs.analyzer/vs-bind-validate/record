@@ -1,0 +1,50 @@
+vs-record 1
+name vs.analyzer/vs-bind-validate
+source src/vs/analyzer.vs
+span sha256:f79b95362dcdded9e4bc12c78478c8fe86dec8b47ca7983aa2c8003ea87bc676 1855
+module fn fn.wasm sha256:9a94aed1f52f6f4fbf9242412b5f3ec8e5fde4c0f10e4708d457e5bf77fbaa3d 6461 kind=1
+leaf fn 0 "vs.analyzer-scope/nsmod-ns"
+leaf fn 1 "vs.analyzer-scope/nsmod-alias"
+leaf fn 2 "vs.analyzer-scope/nsmod-bind"
+leaf fn 3 "vs.analyzer/vs-bind-map-entries"
+leaf fn 4 "form-count"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/bind-entry-key"
+leaf fn 8 "."
+leaf fn 9 "str"
+leaf fn 10 "vs.analyzer/vs-form-to-string"
+leaf fn 11 "subs"
+leaf fn 12 "values-equal"
+leaf fn 13 "vs.analyzer/bind-entry-sig"
+leaf fn 14 "vs.analyzer/vs-bind-sig-types"
+leaf fn 15 ":require-wasm "
+leaf fn 16 " \xe2\x80\x94 :bind "
+leaf fn 17 ": the key names alias "
+leaf fn 18 ", this module's alias is "
+leaf fn 19 "vs.reader/reader-error!"
+leaf fn 20 ": "
+leaf fn 21 "vs.analyzer-scope/nsmod-from"
+leaf fn 22 " has no function export \""
+leaf fn 23 "\" (its functions: "
+leaf fn 24 "vs.analyzer/reader-accum-push"
+leaf fn 25 ""
+leaf fn 26 " "
+leaf fn 27 ")"
+leaf fn 28 "vs.core/rt-scat"
+leaf fn 29 "vs.analyzer/vs-bind-check-types"
+leaf fn 30 "identity"
+leaf fn 31 " declares "
+leaf fn 32 "vs.analyzer/vs-sig-text"
+leaf fn 33 "; the module's "
+leaf fn 34 " is "
+leaf fn 35 "vs.analyzer/accumulator-push"
+inline vs.analyzer/vs-compile-error!
+inline vs.analyzer/vs-join-names
+inline vs.analyzer/vs-str-index
+inline vs.analyzer/vs-sym-text
+inline vs.analyzer/vs-types-eq?
+inline vs.analyzer/wm-export-names
+inline vs.analyzer/wm-sig
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

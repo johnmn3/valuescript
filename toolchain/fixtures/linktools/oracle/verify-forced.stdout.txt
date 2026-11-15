@@ -1,0 +1,3 @@
+DROPDEL-VERIFY: 6 dropped · rows naming them 0 · stubs 6/6 · reachable 1 (0 shadowed arms discounted over 0 trampolines, 0 bucketed; 7314 of 9938 functions reachable from 3761 roots) -> FAILED
+  vs.analyzer-scope/nsmod-wit is reachable: 6909:vs.analyzer-scope/nsmod-wit <- 7403:vs.analyzer/vs-synthesize-wit-bindings [member row vs.analyzer/vs-synthesize-wit-bindings]
+rc=3

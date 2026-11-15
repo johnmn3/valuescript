@@ -1,0 +1,15 @@
+=
+form-list?
+form-map?
+form-vector?
+vs.ir/__vs-irLitFalse
+vs.ir/__vs-irLitInt
+vs.ir/__vs-irLitTrue
+vs.ir/__vs-irQuoteFromEncoded
+vs.ir/__vs-isInt
+vs.ir/__vs-metaStrNode
+vs.ir/__vs-toJsForm
+vs.ir/vs-encode-quoted-form
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

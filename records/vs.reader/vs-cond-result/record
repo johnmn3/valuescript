@@ -1,0 +1,27 @@
+vs-record 1
+name vs.reader/vs-cond-result
+source src/vs/reader.vs
+span sha256:eb0af2be7a4817bff24e462069b4f255278611558717ba985090fd9e3e26d919 670
+module fn fn.wasm sha256:e4f267dc3d4cfd2fb0cc094c8d9c68db52a6e0acf7d0f87a62dca9a4bcd2f358 1256 kind=1
+leaf fn 0 "vs.reader/rc-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.reader/make-list"
+leaf fn 4 "form-count"
+leaf fn 5 "values-equal"
+leaf fn 6 "read-cond requires an even number of forms."
+leaf fn 7 "vs.reader/reader-error!"
+leaf fn 8 "throw"
+leaf fn 9 "java.lang.RuntimeException"
+leaf fn 10 "Conditional read not allowed"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "throw-error"
+leaf fn 13 "preserve"
+leaf fn 14 "vs.reader/reader-accum-new"
+leaf fn 15 "--rc"
+leaf fn 16 "vs.reader"
+leaf fn 17 "vs.reader/reader-symbol"
+leaf fn 18 "vs.reader/reader-accum-push"
+leaf fn 19 "vs.reader/vs-cond-select"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

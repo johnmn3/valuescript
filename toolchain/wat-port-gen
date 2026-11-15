@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# wat-port-gen <name>… — convert kernel WATs to their wasm-DSL ports (VS-DSL phase 2): src/vs/kernel/wasm/<name>.wat
+# becomes src/vs/kernel/wasm/<name>.vs, `-` written `_` in the file name (the ns→path resolver's rule; the ns keeps
+# the `-`: vs.kernel.wasm.<name>). One window of fields per process (toolchain/wat-port-gen.vs: the faithful ingest
+# vs.wasm.parse/wat->vs-raw, the WAT's comments carried beside the forms), WAT_PORT_JOBS at a time (default 4), in
+# windows of WAT_PORT_BUDGET bytes of field text (default 65536); program-runtime's NODE type-descriptor family comes
+# from vs.kernel.wasm.node-shapes over kernel_collections.vs, never from its WAT. Overwrites the port; the gate is
+# scripts/dsl-port-gate. Work files in vs/.work/wat-port-gen (WAT_PORT_WORK). Needs wasmtime on PATH.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+work="${WAT_PORT_WORK:-.work/wat-port-gen}"
+budget="${WAT_PORT_BUDGET:-65536}"
+jobs="${WAT_PORT_JOBS:-4}"
+[ $# -gt 0 ] || { echo "usage: wat-port-gen <name>… (boot slab-io vars program-runtime interpreter closures)" >&2; exit 2; }
+mkdir -p "$VS/$work"
+WT=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$VS::/" "$VS/$work/wat-port-gen.wasm")
+
+"$VS/bin/vs" compile "$VS/toolchain/wat-port-gen.vs" -o "$VS/$work/wat-port-gen.wasm" > "$VS/$work/compile.log" 2>&1 \
+  || { echo "WAT-PORT-GEN: FATAL compiling toolchain/wat-port-gen.vs" >&2; tail -5 "$VS/$work/compile.log" >&2; exit 1; }
+
+fail=0
+for w in "$@"; do
+  in="src/vs/kernel/wasm/$w.wat" out="src/vs/kernel/wasm/${w//-/_}.vs" d="$work/$w" extra=""
+  [ "$w" = program-runtime ] && extra=node-shapes
+  [ -f "$VS/$in" ] || { echo "WAT-PORT-GEN $w: no $in"; fail=1; continue; }
+  rm -rf "${VS:?}/$d"; mkdir -p "$VS/$d"; t0=$(date +%s)
+  "${WT[@]}" plan "$in" "$budget" > "$VS/$d/plan" 2> "$VS/$d/plan.err" || { echo "WAT-PORT-GEN $w: plan failed"; fail=1; continue; }
+  grep '^W ' "$VS/$d/plan" | awk '{printf "%06d %s %s\n", NR, $2, $3}' > "$VS/$d/windows"
+  "${WT[@]}" head "$in" "$d/head" "vs.kernel.wasm.$w" "$w" > "$VS/$d/head.log" 2>&1 || { echo "WAT-PORT-GEN $w: head failed"; fail=1; continue; }
+  VS="$VS" in="$in" d="$d" extra="$extra" work="$work" xargs -P "$jobs" -L 1 bash -c '
+    k="$0"; s="$1"; c="$2"
+    wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$VS::/" \
+      "$VS/$work/wat-port-gen.wasm" fields "$in" "$d/w$k" "$s" "$c" $extra > "$VS/$d/w$k.log" 2>&1 \
+      || echo "fields $s $c" > "$VS/$d/FAILED.w$k"' < "$VS/$d/windows"
+  if ls "$VS/$d"/FAILED.* > /dev/null 2>&1; then
+    f="$(ls "$VS/$d"/FAILED.* | head -1)"
+    echo "WAT-PORT-GEN $w: FAIL $(cat "$f") — $(grep -m1 -E 'RUN-TRIP|trap|Error' "${f/FAILED./}.log" | cut -c1-300)"; fail=1; continue
+  fi
+  { cat "$VS/$d/head"
+    for k in $(awk '{print $1}' "$VS/$d/windows"); do printf '\n'; cat "$VS/$d/w$k"; done
+    printf '\n'; } > "$VS/$out"
+  echo "WAT-PORT-GEN $w: wrote $out ($(wc -c < "$VS/$out") B, $(wc -l < "$VS/$d/windows") windows, $(( $(date +%s) - t0 )) s)"
+done
+exit $fail

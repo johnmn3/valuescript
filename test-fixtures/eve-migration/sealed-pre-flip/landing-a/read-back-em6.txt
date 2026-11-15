@@ -1,0 +1,74 @@
+;; read_back.py over this fixture with the reader and writer (eve.net.codec): main's landed builder 4fdc2474 and the
+;; tree at ba3f88ea, 2026-10-19 11:42 PM ET. The three broker FAILs differ only where landing A's writer imaged the
+;; strings ":repo/created" / ":ref/created" as the kernel's keyword form (a STR leaf whose payload leads with ':', A8): read
+;; with those as strings they are equal (EM6 report §1). The disk domain: vs-eve-host adopts a slab only under the image
+;; that wrote it (vs/hosts/eve-mmap/vs-eve-host.c slab_adopt_or_format) — landing A's builder reads it (read-back-landing-a.txt).
+READ-BACK: builder 4fdc2474bca8c2c8
+  PASS network-atom g1:empty-map (3 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:one-entry (4 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:three-entries (4 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:str-keys-40 (15 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:str-keys-300 (72 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:int-keys (8 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:string-values (14 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:empty-vec (5 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:vec-3 (6 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:vec-40 (7 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:vec-of-strings (14 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:vec-of-kinds (9 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:vec-of-doubles (6 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:empty-list (5 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:list-3 (8 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:empty-set (5 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:set-3 (6 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:set-40 (18 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:set-of-strings (10 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom g1:nested (23 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom shape:1 (8 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom shape:2 (9 blocks)
+    PASS write over it, read by a fresh reader
+  PASS network-atom shape:3 (8 blocks)
+    PASS write over it, read by a fresh reader
+READ-BACK: network-atom 23/23
+WRITE-OVER: network-atom 23/23
+  PASS broker-state user:alice (12 blocks)
+    PASS write over it, read by a fresh reader
+  PASS broker-state user:bob (12 blocks)
+    PASS write over it, read by a fresh reader
+  PASS broker-state org:acme (20 blocks)
+    PASS write over it, read by a fresh reader
+  FAIL broker-state repo:alice/demo (52 blocks): DIFF got {"meta" {"public" true, "name" "demo", "owner" "alice", "created" 1760000000000, "default_branch" "main", "description" "Canonical demo repo for the script-broker SPA."}, "refs" {"refs/tags/v0.1" {"type" "tag", "target" "00000000aaaaaaaabbbbbbbbccccccccdddddddd"}, "refs/heads/develop" {"type" "commit", "target" "abcdef0123456789abcdef0123456789abcdef01"}, "refs/heads/main" {"type" "commit", "target" "0123456789abcdef0123456789abcdef01234567"}}, "pulls" {}, "members" {"bob" {"since" 1792457324783, "role" "write"}, "alice" {"since" 1760000000000, "role" "owner"}}, "readme" "# alice/demo\n\nCanonical demo repo for the script-broker read-path SPA.\n\nThis README is a Phase 04b dev-only string under `.readme` so the\nrepo-home view has content to render while the `:objects` HAMT and\nreal blob-walking arrive in a later phase.\n\n## Branches\n\n- `main` — default\n- `develop` — in progress", "timeline" [{"event_id" "e_732f6bcca7c34cfe", "type" :repo/created, "ts" 1760000000000, "actor" "alice", "payload" {"public" true, "default_branch" "main"}} {"event_id" "e_82ec7edb8eaf9bce", "type" :ref/created, "ts" 1760000001000, "actor" "alice", "payload" {"ref" "refs/heads/main"}}], "settings" {"pulls_enabled" true, "issues_enabled" true, "default_branch" "main"}, "issues" {}, "comments" {}, "webhooks" {}, "objects" {}}
+  FAIL broker-state repo:alice/secret (34 blocks): DIFF got {"meta" {"public" false, "name" "secret", "owner" "alice", "created" 1760000000000, "default_branch" "main", "description" "Private repo; anonymous viewers should 404."}, "refs" {"refs/heads/main" {"type" "commit", "target" "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef"}}, "pulls" {}, "members" {"alice" {"since" 1760000000000, "role" "owner"}}, "timeline" [{"event_id" "e_800416dde6f05002", "type" :repo/created, "ts" 1760000000000, "actor" "alice", "payload" {"public" false, "default_branch" "main"}}], "settings" {"pulls_enabled" true, "issues_enabled" true, "default_branch" "main"}, "issues" {}, "comments" {}, "webhooks" {}, "objects" {}}
+  FAIL broker-state repo:acme/api (34 blocks): DIFF got {"meta" {"public" true, "name" "api", "owner" "acme", "created" 1760000000000, "default_branch" "trunk", "description" "Acme public API."}, "refs" {"refs/heads/trunk" {"type" "commit", "target" "1111111122222222333333334444444455555555"}}, "pulls" {}, "members" {"acme" {"since" 1760000000000, "role" "owner"}}, "timeline" [{"event_id" "e_fd9befa0f609cb9f", "type" :repo/created, "ts" 1760000000000, "actor" "acme", "payload" {"public" true, "default_branch" "trunk"}}], "settings" {"pulls_enabled" true, "issues_enabled" true, "default_branch" "trunk"}, "issues" {}, "comments" {}, "webhooks" {}, "objects" {}}
+  PASS broker-state system:script-broker:index (34 blocks)
+    PASS write over it, read by a fresh reader
+READ-BACK: broker-state 4/7
+WRITE-OVER: broker-state 4/7
+  FAIL disk-domain the runtime atom: vs-eve-host: --cache-path /tmp/claude-0/seal/rb-disk-4p_jc67j/slab holds the slab of another program (image.id 863069 3963f4bd8655abfb
+, this one 895347 7871e495c0d7b17f
+)vs-eve-host: --cache-path /tmp/claude-0/seal/rb-disk-4p_jc67j/slab: Invalid argument
+
+READ-BACK: disk-domain 0/1
+READ-BACK: FAIL
+rc=1

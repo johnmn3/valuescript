@@ -1,0 +1,7 @@
+analyzer-string?
+nil?
+vs.macros/-defined?
+vs.macros/-js-fn?
+vs.macros/-nil-or-bool?
+vs.macros/-num?
+vs.macros/defn-core

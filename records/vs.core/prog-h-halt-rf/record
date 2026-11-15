@@ -1,0 +1,33 @@
+vs-record 1
+name vs.core/prog-h-halt-rf
+source src/vs/core.vs
+span sha256:9c9ae08c1b8d17d6fdbf36e66cfaf8c8b1441ff317464e74f0f62abbd852bb52 863
+module fn fn.wasm sha256:c3fce92930f35b8fde901e759e6970507eb9910b9df7ed57848dccb7bcd75fbf 432 kind=1
+module clo-25cce24db9d1fb49 clo-25cce24db9d1fb49.wasm sha256:309e472cb9c8995f3d7dc1832e80c20dde490a9ed32bde20b3e8cf1fd9df957f 1443 kind=1 cid=clo-25cce24db9d1fb49 capc=3 argc=1
+leaf fn 0 "clo-25cce24db9d1fb49"
+leaf fn 1 "vs.core/rt-vfn"
+leaf clo-25cce24db9d1fb49 0 "vs.core/prog-h-count-any"
+leaf clo-25cce24db9d1fb49 1 "values-equal"
+leaf clo-25cce24db9d1fb49 2 "vs.core/rt-call0"
+leaf clo-25cce24db9d1fb49 3 "vs.core/prog--first"
+leaf clo-25cce24db9d1fb49 4 "vs.core/rt-map?"
+leaf clo-25cce24db9d1fb49 5 "\x02:clojure.core/halt"
+leaf clo-25cce24db9d1fb49 6 "vs.core/prog--contains?--2"
+leaf clo-25cce24db9d1fb49 7 "vs.core/rt-nil"
+leaf clo-25cce24db9d1fb49 8 "vs.core/-c2-get3"
+leaf clo-25cce24db9d1fb49 9 "vs.core/rt-call1"
+leaf clo-25cce24db9d1fb49 10 "vs.core/prog--next"
+leaf clo-25cce24db9d1fb49 11 "vs.core/rt-truthy?"
+leaf clo-25cce24db9d1fb49 12 "vs.core/rt-map0"
+leaf clo-25cce24db9d1fb49 13 "vs.core/rt-nil?"
+leaf clo-25cce24db9d1fb49 14 "vs.core/rt-call2"
+leaf clo-25cce24db9d1fb49 15 "vs.core/rt-passoc"
+leaf clo-25cce24db9d1fb49 16 "\x02:vs-type"
+leaf clo-25cce24db9d1fb49 17 "clojure.lang.Reduced"
+leaf clo-25cce24db9d1fb49 18 "\x02:val"
+inline vs.core/prog--reduced--1
+inline vs.core/prog-h-rf-a
+inline vs.core/prog-h-rf-b
+inline vs.core/prog-h-rf-n
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

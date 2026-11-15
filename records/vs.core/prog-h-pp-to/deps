@@ -1,0 +1,8 @@
+vs.core/prog--with-bindings*--2
+vs.core/rt-map0
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-passoc
+vs.core/rt-var-named
+vs.core/rt-write
+vs.macros/defn-core

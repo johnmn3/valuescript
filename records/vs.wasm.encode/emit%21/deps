@@ -1,0 +1,13 @@
+nil?
+not
+nth
+slurp
+spit
+vs.core/rt-drop-own
+vs.macros/defn-core
+vs.macros/when-not-core
+vs.reader/read-string
+vs.wasm.encode/__vs-kernel-rowname
+vs.wasm.encode/fnth
+vs.wasm.encode/onedefn
+vs.wasm.encode/qual

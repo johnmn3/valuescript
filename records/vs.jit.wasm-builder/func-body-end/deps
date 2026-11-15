@@ -1,0 +1,8 @@
+-
+>
+nth
+vs.core/rt-drop-own
+vs.jit.wasm-builder/wasm-buffer-byte
+vs.jit.wasm-builder/wasm-buffer-length
+vs.jit.wasm-builder/wasm-buffer-patch-byte
+vs.macros/defn-core

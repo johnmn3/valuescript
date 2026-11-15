@@ -1,0 +1,14 @@
+=
+not
+vs.analyzer/accumulator-1
+vs.analyzer/accumulator-2
+vs.analyzer/accumulator-3
+vs.analyzer/vs-is-wit-primitive
+vs.analyzer/wit-error-node
+vs.analyzer/wit-kind
+vs.analyzer/wit-name
+vs.analyzer/wit-ok
+vs.analyzer/wit-type-or-bare
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

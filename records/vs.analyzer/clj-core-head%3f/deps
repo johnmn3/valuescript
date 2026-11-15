@@ -1,0 +1,13 @@
+=
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/core-sync-name?
+vs.analyzer/lookup-macro
+vs.analyzer/mx-core-ns?
+vs.analyzer/special-form-name?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

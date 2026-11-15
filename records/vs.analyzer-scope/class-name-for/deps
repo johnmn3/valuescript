@@ -1,0 +1,7 @@
+vs.analyzer-scope/bare-class-name
+vs.analyzer-scope/dotted-class-name?
+vs.analyzer-scope/java-implicit-import
+vs.analyzer-scope/nsc-import-get
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

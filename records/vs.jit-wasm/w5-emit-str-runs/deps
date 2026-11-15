@@ -1,0 +1,13 @@
++
+-
+<
+>
+vs.core/rt-drop-own
+vs.jit-wasm/emit-gap
+vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/w5-emit-str-run
+vs.jit-wasm/w5-str-run-fi
+vs.jit-wasm/w6-mt-host
+vs.jit-wasm/wasm-intern-str
+vs.macros/defn-core
+vs.macros/when-core

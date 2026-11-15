@@ -1,0 +1,8 @@
+vs.core/prog--find-keyword--2
+vs.core/prog--name--1
+vs.core/prog--namespace--1
+vs.core/rt-kw-find
+vs.core/rt-kw?
+vs.core/rt-scat
+vs.core/rt-sym?
+vs.macros/defn-core

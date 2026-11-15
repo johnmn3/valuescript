@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/vs-foreign-rename
+source src/vs/analyzer.vs
+span sha256:6d033609265d3a721cb62d8975b554711a713ce6c5afd234fb2db79f7494c2d5 349
+module fn fn.wasm sha256:6d6e30fcc1fca5cd80ebf7f5123640f0d467f56ab2c40a307b1c35e9154db89f 915 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/accumulator-push"
+leaf fn 4 "wasm$"
+leaf fn 5 "str"
+leaf fn 6 "vs.analyzer/reader-symbol"
+leaf fn 7 "vs.analyzer/make-list"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

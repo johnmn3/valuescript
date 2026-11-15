@@ -1,0 +1,31 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-literal
+source src/vs/jit_wasm.vs
+span sha256:57eadd922ef57318c0dd12d2332a6e6b56054629a1c15e359790e69af2667c78 5077
+module fn fn.wasm sha256:10fbabbe21a8c12311adf00238d994cf90fa01118e053f57552cd4ac53d7200b 4921 kind=1
+leaf fn 0 "kind"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "value"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "less-or-equal"
+leaf fn 6 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 7 "vs.jit.wasm-builder/f64-const"
+leaf fn 8 "vs.jit-wasm/uni-flag"
+leaf fn 9 "vs.jit.wasm-builder/i32-const"
+leaf fn 10 "vs.jit-wasm/boolbox-abi"
+leaf fn 11 "vs.jit-wasm/boxnil-fi"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 13 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 14 "vs.jit-wasm/w6-mt-host"
+leaf fn 15 "vs.jit-wasm/boxbool-fi"
+leaf fn 16 "vs.jit-wasm/lit-float"
+leaf fn 17 "vs.jit-wasm/-w1istr"
+leaf fn 18 "vs.jit-wasm/emit-gap"
+leaf fn 19 "vs.ir/vs-lookup-string"
+leaf fn 20 "greater-than"
+inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/ir-lit-kind
+inline vs.jit-wasm/w1-emit-interned
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

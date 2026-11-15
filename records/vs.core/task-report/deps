@@ -1,0 +1,8 @@
+vs.core/-c2-get3
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-scat
+vs.core/rt-str?
+vs.core/rt-write
+vs.core/vs-pr-str
+vs.macros/defn-core

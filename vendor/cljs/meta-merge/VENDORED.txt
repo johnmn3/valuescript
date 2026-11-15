@@ -1,0 +1,5 @@
+meta-merge 1.0.0 — vendored unmodified for the CLJSJ proofs (docs/cljs-compat/design.md §7.1): reitit-core's one
+dependency (reitit.impl requires meta-merge.core)
+
+source: https://repo.clojars.org/meta-merge/meta-merge/1.0.0/ (the release jar, sha256 d7fee2e3e3d706e0e54562e72aa3712108d70186a12cbc090e10680582eb02c7; only its .cljc file is kept, byte for byte)
+license: Eclipse Public License 1.0

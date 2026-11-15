@@ -1,0 +1,6 @@
+c adapter conformance — 2026-10-25T05:03:36+00:00 — box: htch-runtime — gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+interposer built
+pattern built
+warmup: stdio initialized before reset
+{"adapter":"c-counting-allocator","language":"c","adapter_quality":"exact","alloc_bytes":4096000,"alloc_count":1000,"live_bytes":4096000,"conformance":{"pattern":"1000 x malloc(4096), then free 250","predicted_bytes":4096000,"reported_bytes":4096000,"error_pct":0.0000,"tolerance_pct":0.1,"live1":4096000,"live1_error_pct":0.0000,"live2_after_free250":3072000,"live2_predicted":3072000,"live2_error_pct":0.0000,"count_error":0,"count_tolerance":2,"verdict":"pass"},"notes":["LD_PRELOAD interposition counts requested sizes, not rounded block sizes","realloc counts growth only; the pattern avoids realloc"]}
+exit=0

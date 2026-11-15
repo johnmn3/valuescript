@@ -1,0 +1,40 @@
+vs-record 1
+name vs.wasm.backend/unbox-int-form
+source src/vs/wasm/backend.vs
+span sha256:4396bad4d24dc723f8c8a934ca68dc99a804beb0e030187e906d9360f29df5ac 1006
+module fn fn.wasm sha256:83e03a26a9d82914917640c954b2234d60032c2d0f12baa9e83a35134136ce56 1768 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "\x01wasm\x00i32-load"
+leaf fn 3 "\x01wasm\x00+"
+leaf fn 4 "vs.compiler-utils/dsl-list3"
+leaf fn 5 "vs.compiler-utils/dsl-list2"
+leaf fn 6 "l"
+leaf fn 7 "str"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "\x01wasm\x00if"
+leaf fn 10 "\x02:-"
+leaf fn 11 "\x02:i32"
+leaf fn 12 "\x01wasm\x00>=u"
+leaf fn 13 "\x01wasm\x00local-tee"
+leaf fn 14 "\x01wasm\x00*"
+leaf fn 15 "\x01wasm\x00memory-size"
+leaf fn 16 "vs.compiler-utils/dsl-list1"
+leaf fn 17 "greater-or-equal"
+leaf fn 18 "less-than"
+leaf fn 19 "values-equal"
+leaf fn 20 "\x01wasm\x00bit-xor"
+leaf fn 21 "\x01wasm\x00="
+leaf fn 22 "\x02:offset"
+leaf fn 23 "vs.compiler-utils/dsl-list4"
+leaf fn 24 "\x01wasm\x00f64-load"
+leaf fn 25 "\x01wasm\x00i32-wrap-i64"
+leaf fn 26 "\x01wasm\x00i64-trunc-sat-f64-s"
+leaf fn 27 "\x01wasm\x00i32-trunc-f64-s"
+leaf fn 28 "vs.compiler-utils/dsl-list6"
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/f64-toint32-form
+inline vs.wasm.backend/lsym
+inline vs.wasm.backend/slab-end
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

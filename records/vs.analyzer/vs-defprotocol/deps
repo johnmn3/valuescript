@@ -1,0 +1,9 @@
+js-nth
+not
+reader-symbol-name
+reader-symbol?
+str
+vs.analyzer-scope/nsc-name
+vs.analyzer/vs-analyze
+vs.macros/defn-core
+vs.macros/expand-defprotocol-leg

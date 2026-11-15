@@ -1,0 +1,5 @@
+== fn
+vs-pos 1 relative
+332 2 1 39 1 49 vs.wasm.encode/st-mb
+345 2 1 18 1 52
+354 0 0 0 0 0

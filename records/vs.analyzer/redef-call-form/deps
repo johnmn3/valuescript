@@ -1,0 +1,8 @@
+vs.analyzer/__vs-jsConcat
+vs.analyzer/accumulator-1
+vs.analyzer/accumulator-2
+vs.analyzer/form-slice
+vs.analyzer/make-list
+vs.analyzer/reader-symbol
+vs.macros/defn-core
+vs.reader-host/sym

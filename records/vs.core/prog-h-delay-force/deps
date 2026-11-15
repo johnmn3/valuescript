@@ -1,0 +1,10 @@
+=
+vs.core/-c2-get3
+vs.core/rt-atom-peek
+vs.core/rt-atom-write!
+vs.core/rt-nil
+vs.core/rt-rethrow
+vs.core/rt-seqat
+vs.core/rt-thrown?
+vs.core/rt-try0
+vs.macros/defn-core

@@ -1,0 +1,50 @@
+vs-record 1
+name vs.core/prog-h-xf-stepfn
+source src/vs/core.vs
+span sha256:30de16ff80a2158b7115bcfc71770f10734129b2e3772d6caf1a1d8d94e4aa4a 1783
+module fn fn.wasm sha256:b66b5894118c982450185223211c3faea8bf48ece38181f4dcd28fc20fdb3d56 780 kind=1
+module clo-5c9c5f73dec9a5e7 clo-5c9c5f73dec9a5e7.wasm sha256:96c01095d63d403a0da9c839173ab672a1030271a593322bfec114403cca9472 3176 kind=1 cid=clo-5c9c5f73dec9a5e7 capc=4 argc=1
+leaf fn 0 "vs.core/rt-xf-kind"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/rt-xf-arg"
+leaf fn 3 "vs.core/rt-accnew"
+leaf fn 4 "vs.core/rt-accpush"
+leaf fn 5 "vs.core/rt-seqn"
+leaf fn 6 "identity"
+leaf fn 7 "vs.core/prog-h-hof-xfprep"
+leaf fn 8 "clo-5c9c5f73dec9a5e7"
+leaf fn 9 "vs.core/rt-vfn"
+leaf clo-5c9c5f73dec9a5e7 0 "vs.core/prog-h-rf-n"
+leaf clo-5c9c5f73dec9a5e7 1 "values-equal"
+leaf clo-5c9c5f73dec9a5e7 2 "vs.core/rt-call0"
+leaf clo-5c9c5f73dec9a5e7 3 "vs.core/rt-accnew"
+leaf clo-5c9c5f73dec9a5e7 4 "vs.core/prog-h-hof-xfdone"
+leaf clo-5c9c5f73dec9a5e7 5 "vs.core/prog-h-rf-a"
+leaf clo-5c9c5f73dec9a5e7 6 "vs.core/prog-h-xf-fold"
+leaf clo-5c9c5f73dec9a5e7 7 "vs.core/rt-map?"
+leaf clo-5c9c5f73dec9a5e7 8 "vs.core/rt-sorted?"
+leaf clo-5c9c5f73dec9a5e7 9 "vs.core/rt-count"
+leaf clo-5c9c5f73dec9a5e7 10 "\x02:vs-type"
+leaf clo-5c9c5f73dec9a5e7 11 "vs.core/rt-nil"
+leaf clo-5c9c5f73dec9a5e7 12 "vs.core/-c2-get3"
+leaf clo-5c9c5f73dec9a5e7 13 "clojure.lang.Reduced"
+leaf clo-5c9c5f73dec9a5e7 14 "\x02:val"
+leaf clo-5c9c5f73dec9a5e7 15 "vs.core/rt-call1"
+leaf clo-5c9c5f73dec9a5e7 16 "vs.core/rt-seqat"
+leaf clo-5c9c5f73dec9a5e7 17 "vs.core/rt-map0"
+leaf clo-5c9c5f73dec9a5e7 18 "vs.core/rt-passoc"
+leaf clo-5c9c5f73dec9a5e7 19 "vs.core/prog-h-rf-b"
+leaf clo-5c9c5f73dec9a5e7 20 "vs.core/prog-h-hof-xfpush"
+leaf clo-5c9c5f73dec9a5e7 21 "vs.core/rt-acc-set"
+leaf clo-5c9c5f73dec9a5e7 22 "vs.core/prog--next"
+leaf clo-5c9c5f73dec9a5e7 23 "vs.core/rt-nil?"
+leaf clo-5c9c5f73dec9a5e7 24 "vs.core/prog--first"
+leaf clo-5c9c5f73dec9a5e7 25 "vs.core/rt-accpush"
+leaf clo-5c9c5f73dec9a5e7 26 "vs.core/prog-h-hof-xfpush-t"
+leaf clo-5c9c5f73dec9a5e7 27 "vs.core/prog-h-xf-fold-t"
+inline vs.core/prog--reduced--1
+inline vs.core/prog--unreduced--1
+inline vs.core/prog-h-hof-stages
+inline vs.core/prog-h-reduced?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

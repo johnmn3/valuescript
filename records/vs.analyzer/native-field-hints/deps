@@ -1,0 +1,13 @@
++
+<
+form-count
+form-nth
+reader-symbol?
+vs.analyzer-scope/meta-get
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol-meta
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

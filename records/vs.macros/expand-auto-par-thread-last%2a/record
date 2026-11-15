@@ -1,0 +1,21 @@
+vs-record 1
+name vs.macros/expand-auto-par-thread-last*
+source src/vs/macros.vs
+span sha256:f93e45ac13c0adb96b0f56176dbe99f0909c405533ff018801cf981b33c206e8 143
+module fn fn.wasm sha256:977d2d7df5566d8b25b1d0be0d81d4892c283865e937f17cd83e8d5aab67b74e 1294 kind=1
+leaf fn 0 "auto-par>>"
+leaf fn 1 "auto>>"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/formCount"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeList"
+inline vs.macros/-acc-into
+inline vs.macros/-acc2
+inline vs.macros/-make-list
+inline vs.macros/-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

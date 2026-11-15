@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+328 2 -7 5 -3 14
+332 2 -9 36 -9 53 vs.analyzer/wit-types
+336 2 -9 3 -3 15
+338 2 -9 15 -9 54
+343 2 -9 19 -9 31
+348 2 -8 11 -8 36 vs.analyzer/accumulator-count
+349 2 -9 3 -3 15
+367 0 0 0 0 0

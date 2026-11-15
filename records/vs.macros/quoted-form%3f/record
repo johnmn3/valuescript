@@ -1,0 +1,14 @@
+vs-record 1
+name vs.macros/quoted-form?
+source src/vs/macros.vs
+span sha256:eb4f389e54a4f7f743b590066f5894eb3747666a8f9f48738087245258bbc659 147
+module fn fn.wasm sha256:8ba38bc2e778eb1c34776a4b74b2aa2f5b11149aac226ea294248d5d4513f214 1454 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "quote"
+inline vs.macros/-val-eq
+inline vs.macros/sym-named?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

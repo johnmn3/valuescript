@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/uni-eq-off
+source src/vs/jit_wasm.vs
+span sha256:655b0e82981c77f080502803cfe3ac77c4e4546d19b0a9152b4587556993fb5e 42
+module fn fn.wasm sha256:200cd332096461f6a70c6aa6f1f676a2b70b4a0cc9aeea29c7bff36afddade47 365 kind=1
+leaf fn 0 "="
+leaf fn 1 "vs.jit-wasm/wasm-intern-str"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

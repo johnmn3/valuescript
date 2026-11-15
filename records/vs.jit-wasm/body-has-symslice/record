@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/body-has-symslice
+source src/vs/jit_wasm.vs
+span sha256:6538ffa1584d58b63e4705399a9caa6601dbb646546dbb7dbc60b5b90cc6ebd2 50
+module fn fn.wasm sha256:06448cf60e367281e7bfa0679156fcd616c541c3cbb1dc75b08ac61fa1766f37 398 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w8-walk"
+inline vs.jit-wasm/w8-body
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

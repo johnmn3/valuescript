@@ -1,0 +1,8 @@
+nil?
+not
+vs.analyzer-scope/sc-child
+vs.analyzer-scope/sc-set-fn!
+vs.analyzer-scope/sc-set-next-slot!
+vs.core/rt-drop-own
+vs.macros/defn-core
+vs.macros/when-core

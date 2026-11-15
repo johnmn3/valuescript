@@ -1,0 +1,21 @@
+;; vs/deps.edn — the VS tree's dependency manifest.
+;;
+;; Why this file exists: a project that depends on VS by
+;; {:local/root "<path>/vs"} needs a manifest there, and tools.deps requires a :local/root target
+;; to carry its own manifest. This file is that manifest; without it
+;; the VS coordinate does not resolve at all.
+;;
+;; What a dependent project consumes from VS is the toolchain
+;; and the .vs sources — consumed through the vs binary
+;; and the source tree, NOT as a Clojure classpath library. This tree
+;; has no Clojure library surface: its .clj files are the language's
+;; own tests and benches, run by its own tooling (bb / the vs test
+;; harness), never loaded off a consumer's classpath.
+;;
+;; :paths is therefore honestly empty: the coordinate resolves, and
+;; it contributes no Clojure paths. Declaring a path here (src, test)
+;; would put the language's own test/bench sources on consumers'
+;; classpaths, which is a surface VS does not offer. On split day
+;; this file travels with the VS repo unchanged, and the private
+;; repo's {:local/root} becomes its dep checkout of VS.
+{:paths []}

@@ -1,0 +1,3 @@
+nil?
+vs.macros/defn-core
+vs.wasm.encode/vt-byte

@@ -1,0 +1,13 @@
++
+<
+form-count
+form-nth
+vs.analyzer/__vs-internId
+vs.analyzer/form-vec
+vs.analyzer/make-call-node
+vs.analyzer/make-var-node
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/vs-analyze
+vs.analyzer/vs-analyze-child
+vs.macros/defn-core

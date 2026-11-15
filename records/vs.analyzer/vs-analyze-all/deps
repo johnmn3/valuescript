@@ -1,0 +1,14 @@
++
+-
+<
+deref
+polymorphic-count
+polymorphic-nth
+reset!
+vs.analyzer/form-vec
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/rtail
+vs.analyzer/vs-analyze
+vs.analyzer/vs-stmt
+vs.macros/defn-core

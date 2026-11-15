@@ -1,0 +1,22 @@
+vs-record 1
+name vs.jit-wasm/w6-emit-uni-mcN
+source src/vs/jit_wasm.vs
+span sha256:8edcb4fc58c6b38ac0660d3f0eeb60fc2ac48fe099b945e806c876cc3301fba1 766
+module fn fn.wasm sha256:60056bf3684a2e689ef97144a1d182ec36bd60d0a267c3002bd817b5b02ac29e 907 kind=1
+leaf fn 0 "target"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 3 "vs.jit-wasm/uni-mcn-gname-off"
+leaf fn 4 "vs.jit.wasm-builder/i32-const"
+leaf fn 5 "vs.jit-wasm/uni-mcn-elempos"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 7 "vs.jit-wasm/uni-mcn-ncaps"
+leaf fn 8 "vs.jit-wasm/uni-mcn-cap-node"
+leaf fn 9 "vs.jit-wasm/uni-mcn-fi"
+inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/w6-emit-host-operand
+inline vs.jit-wasm/w6-mt-host
+inline vs.jit-wasm/wu-fi-vc
+inline vs.jit-wasm/wu-fi-vj
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,8 @@
+<
+=
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-nth
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w9-el?
+vs.macros/defn-core

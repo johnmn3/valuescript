@@ -1,0 +1,11 @@
++
+<
+form-count
+form-nth
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/mx-sym-named?
+vs.macros/and-core
+vs.macros/defn-core

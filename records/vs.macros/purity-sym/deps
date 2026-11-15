@@ -1,0 +1,12 @@
+nil?
+reader-symbol-name
+vs.macros/-cache-get
+vs.macros/-cache-has?
+vs.macros/-impure-builtin?
+vs.macros/-in-arr?
+vs.macros/-pure-builtin?
+vs.macros/-truthy?
+vs.macros/and-core
+vs.macros/bare-name
+vs.macros/defn-core
+vs.macros/js-interop-sym?

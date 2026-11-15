@@ -1,0 +1,17 @@
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-acc-into
+vs.macros/-acc2
+vs.macros/-fnth
+vs.macros/-list3
+vs.macros/-list4
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-tail-of
+vs.macros/-throw-err
+vs.macros/defn-cond-body
+vs.macros/defn-core
+vs.macros/defn-name-meta
+vs.macros/defn-strip-doc-meta
+vs.macros/defn-strip-trail-meta
+vs.macros/one-or-do

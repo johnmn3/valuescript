@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/partition-drop
+source src/vs/core.vs
+span sha256:e43d68728ed6faf9e774be3f22d9528d4bc7a80f3a195ba820e23300f6e0b3dd 215
+module fn fn.wasm sha256:8e1826c344accdfd9f9b3ee973cd1d042fe6c43c4ac733e03570a921aaccfa3b 1537 kind=1
+leaf fn 0 "vs.core/cons-rest"
+leaf fn 1 "vs.core/vs-seq"
+leaf fn 2 "vs.core/rt-var?"
+leaf fn 3 "next"
+leaf fn 4 "vs.core/prog-h-var-field-miss!"
+leaf fn 5 "\x02:next"
+leaf fn 6 "get"
+leaf fn 7 "vs.core/js-typeof"
+leaf fn 8 "function"
+leaf fn 9 "vs.core/strict-equal?"
+leaf fn 10 "vs.core/iter-seq"
+leaf fn 11 "vs.core/coll-node?"
+inline vs.core/node-seq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

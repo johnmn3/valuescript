@@ -1,0 +1,13 @@
+vs-record 1
+name vs.compiler-utils/form-repeat
+source src/vs/compiler_utils.vs
+span sha256:c984e97e825375f05ee90ed140ae0f9bd71c0dea7b3b1975320ba9564ebcab88 144
+module fn fn.wasm sha256:067695027d335cf9a8e4fc1d17c9d24617aeb2b0d4c464ff990cce930c02e685 582 kind=1
+leaf fn 0 "vs.kernel-collections/reader_accum_new"
+leaf fn 1 "vs.kernel-collections/reader_accum_push"
+leaf fn 2 "vs.form-runtime/makeList"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-list
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

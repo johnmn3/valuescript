@@ -1,0 +1,8 @@
+vs.core/num-cast
+vs.core/num-long3?
+vs.core/num-range
+vs.core/num-zero?
+vs.core/prog-h-coll-range
+vs.core/prog-h-range-long
+vs.core/rt-num
+vs.macros/defn-core

@@ -1,0 +1,33 @@
+vs-record 1
+name vs.core/prog-h-ws-advance
+source src/vs/core.vs
+span sha256:5c4dbef352cf4abc1db41920f5b8ead3f553a0a11f93fcf4e748c538fbc73514 338
+module fn fn.wasm sha256:985683233e3a8715b8063b8b01090836ca54d8a0a658d02781e6b802351f6302 2280 kind=1
+leaf fn 0 "vs.core/rt-vcount"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "vs.core/rt-map?"
+leaf fn 3 "vs.core/rt-sorted?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/-c2-get3"
+leaf fn 7 "java.util.concurrent.FutureTask"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.core/-atom?"
+leaf fn 10 "kind"
+leaf fn 11 "vs.core/rt-atom-meta-get"
+leaf fn 12 "future"
+leaf fn 13 "clojure.core/Delay"
+leaf fn 14 "\x02:vs-future"
+leaf fn 15 "vs.core/rt-truthy?"
+leaf fn 16 "vs.core/prog-h-vfuture-await-one"
+leaf fn 17 "vs.core/prog-h-mesh-active?"
+leaf fn 18 "vs.core/rt-map0"
+leaf fn 19 "java.lang.IllegalStateException"
+leaf fn 20 "vs.core/rt-passoc"
+leaf fn 21 "\x02:message"
+leaf fn 22 "wait-any/wait-all: no member can make progress on this leg"
+leaf fn 23 "throw-error"
+inline vs.core/prog-h-future?
+inline vs.core/prog-h-ws-stuck
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,8 @@
+str
+vs.core/prog--type--1
+vs.core/prog-h-throwable
+vs.core/rt-bigint?
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-num?
+vs.macros/defn-core

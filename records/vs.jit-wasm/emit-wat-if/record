@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/emit-wat-if
+source src/vs/jit_wasm.vs
+span sha256:b91adb9fc14c217543af5760a78b18827b0b7bb9e61efbc389d8f501c2ed7374 285
+module fn fn.wasm sha256:19c9d46a0e8ab07bd70e73b52a851c425da14ea429e3b49ecdbd59ee263cf9ec 608 kind=1
+leaf fn 0 "test"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/emit-ir-node"
+leaf fn 3 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 4 "then"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 6 "else"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 8 "\x02:emitted"
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,43 @@
+vs-record 1
+name vs.analyzer/vs-synth-dispatch
+source src/vs/analyzer.vs
+span sha256:e5fc43208e8b2418018751e92fbd1973bc3951176a527af6e3bd5364b45bc530 2130
+module fn fn.wasm sha256:1152193f3a0f428af4acad78641042710c3906afd35824d37fa583ceb58700d5 3147 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.analyzer/wit-kind"
+leaf fn 2 "primitive-only"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/vs-synth-primitive-fn"
+leaf fn 5 "string-to-string"
+leaf fn 6 "vs.analyzer/vs-synth-string-fn"
+leaf fn 7 "list-to-primitive"
+leaf fn 8 "vs.analyzer/wit-item-type"
+leaf fn 9 "vs.analyzer/vs-synth-list-in-fn"
+leaf fn 10 "primitive-to-list"
+leaf fn 11 "vs.analyzer/vs-synth-list-out-fn"
+leaf fn 12 "option-prim"
+leaf fn 13 "vs.analyzer/vs-synth-option-prim-fn"
+leaf fn 14 "option-string"
+leaf fn 15 "vs.analyzer/vs-synth-option-string-fn"
+leaf fn 16 "option-canon"
+leaf fn 17 "vs.analyzer/vs-synth-option-canon-fn"
+leaf fn 18 "result-prim"
+leaf fn 19 "vs.analyzer/vs-synth-result-prim-fn"
+leaf fn 20 "result-canon"
+leaf fn 21 "vs.analyzer/vs-synth-result-canon-fn"
+leaf fn 22 "result-string"
+leaf fn 23 "vs.analyzer/vs-synth-result-string-fn"
+leaf fn 24 "kw-prim"
+leaf fn 25 "vs.analyzer/vs-synth-kw-prim-fn"
+leaf fn 26 "tuple-prim"
+leaf fn 27 "vs.analyzer/vs-synth-tuple-prim-fn"
+leaf fn 28 "tuple-canon"
+leaf fn 29 "vs.analyzer/vs-synth-tuple-canon-fn"
+leaf fn 30 "record-prim"
+leaf fn 31 "vs.analyzer/vs-synth-record-prim-fn"
+leaf fn 32 "variant-result"
+leaf fn 33 "vs.analyzer/vs-synth-variant-result-fn"
+leaf fn 34 "variant-canon"
+leaf fn 35 "vs.analyzer/vs-synth-variant-canon-fn"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

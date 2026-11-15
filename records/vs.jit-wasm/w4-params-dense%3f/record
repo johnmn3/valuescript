@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/w4-params-dense?
+source src/vs/jit_wasm.vs
+span sha256:640c97082609476627d7096a59c7bd39ff11aed159d4fe765ab0dfb1b41305c7 171
+module fn fn.wasm sha256:ce5f0e630ba20eaae7b362f25ca2471ff7e506caf2cd90b5be833fdad9c425f9 871 kind=1
+leaf fn 0 "params"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "slot"
+leaf fn 4 "values-equal"
+inline vs.jit-wasm/param-count
+inline vs.jit-wasm/param-slot
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

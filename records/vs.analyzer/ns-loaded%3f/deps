@@ -1,0 +1,8 @@
+=
+nil?
+not
+string-starts-with?
+vs.analyzer-scope/carried-publics
+vs.analyzer-scope/nsc-registered
+vs.macros/defn-core
+vs.macros/or-core

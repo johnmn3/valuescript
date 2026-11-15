@@ -1,0 +1,25 @@
+vs-record 1
+name vs.macros/readFusionFlags
+source src/vs/macros.vs
+span sha256:debb577ded0206fd073a342a34ff062d27eb26e1f3247b39191d334eeb6b2833 864
+module fn fn.wasm sha256:3308ae942adae2511ddf91455e0987f8122189bd7bd56b16f68c9744bc5b56a2 4193 kind=1
+leaf fn 0 "seq-rest"
+leaf fn 1 "vs.macros/-obj"
+leaf fn 2 "vs.macros/-defined?"
+leaf fn 3 "fn?"
+leaf fn 4 "vs.form-runtime/isNumberForm"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "_meta"
+leaf fn 7 "aget"
+leaf fn 8 ""
+leaf fn 9 "vs.macros/flag-from-map"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "less-than"
+leaf fn 13 "vs.macros/-fnth"
+leaf fn 14 "vs.reader-host/symMeta"
+inline vs.macros/-js-get
+inline vs.macros/-js-obj?
+inline vs.macros/-truthy?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

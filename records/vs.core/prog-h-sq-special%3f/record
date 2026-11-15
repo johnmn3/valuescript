@@ -1,0 +1,36 @@
+vs-record 1
+name vs.core/prog-h-sq-special?
+source src/vs/core.vs
+span sha256:6f9048745fab046ab69fe3c6894981350cc351181104ac37eef1bef62c9feefa 685
+module fn fn.wasm sha256:7e4e6d58e40eb0b1e0435966f1162ab751a0bba99de4a241963b36a1643f8a8c 3137 kind=1
+leaf fn 0 "vs.core/prog--namespace--1"
+leaf fn 1 "vs.core/prog--name--1"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "def"
+leaf fn 4 "values-equal"
+leaf fn 5 "loop*"
+leaf fn 6 "recur"
+leaf fn 7 "if"
+leaf fn 8 "case*"
+leaf fn 9 "let*"
+leaf fn 10 "letfn*"
+leaf fn 11 "do"
+leaf fn 12 "fn*"
+leaf fn 13 "quote"
+leaf fn 14 "var"
+leaf fn 15 "."
+leaf fn 16 "set!"
+leaf fn 17 "deftype*"
+leaf fn 18 "reify*"
+leaf fn 19 "try"
+leaf fn 20 "throw"
+leaf fn 21 "monitor-enter"
+leaf fn 22 "monitor-exit"
+leaf fn 23 "catch"
+leaf fn 24 "finally"
+leaf fn 25 "new"
+leaf fn 26 "&"
+leaf fn 27 "clojure.core"
+leaf fn 28 "import*"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

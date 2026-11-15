@@ -1,0 +1,4 @@
+vs.compiler-utils/dsl-list5
+vs.jit-wasm/w6-valtype
+vs.macros/defn-core
+vs.wasm.backend/vt-kw

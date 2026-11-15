@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit-wasm/w7i-sole-param-slot
+source src/vs/jit_wasm.vs
+span sha256:7fdf87e89a17b2811dcf48af3391b5f0e17af9e7678e1c63284efdec8a1e0861 201
+module fn fn.wasm sha256:79a9d5ed4651218102f4bd6fc8ff246bf653f77d15314096cdc4386a6054cab2 723 kind=1
+leaf fn 0 "params"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "slot"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

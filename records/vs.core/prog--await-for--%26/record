@@ -1,0 +1,19 @@
+vs-record 1
+name vs.core/prog--await-for--&
+source src/vs/core.vs
+span sha256:4d015cf0c39922f08a21b29eafa19eec09a68195ab554fa6af7fbcd873fb6831 60
+module fn fn.wasm sha256:3fde285677f0adb0c96eb2ed35802b5bd1fd86310b3e505901dbb61719fabbce 822 kind=1
+leaf fn 0 "vs.core/rt-txn"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "java.lang.IllegalStateException"
+leaf fn 3 "await in transaction"
+leaf fn 4 "vs.core/prog-h-throwable"
+leaf fn 5 "throw-error"
+leaf fn 6 "*agent*"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/rt-dyn"
+leaf fn 9 "java.lang.Exception"
+leaf fn 10 "Can't await in agent action"
+inline vs.core/prog-h-await-check
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

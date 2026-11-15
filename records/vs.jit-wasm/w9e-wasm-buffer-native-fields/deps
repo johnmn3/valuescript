@@ -1,0 +1,15 @@
+<
+>=
+inc
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-nth
+vs.jit-wasm/w7i-node-ref
+vs.jit-wasm/w7i-node-ref-count
+vs.jit-wasm/w7i-seq-ref
+vs.jit-wasm/w7i-seq-ref-count
+vs.jit-wasm/w9e-none?
+vs.jit-wasm/w9e-tri-or
+vs.jit-wasm/w9e-wasm-buffer-native-walk
+vs.macros/defn-core
+vs.macros/or-core

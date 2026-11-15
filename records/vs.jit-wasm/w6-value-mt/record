@@ -1,0 +1,27 @@
+vs-record 1
+name vs.jit-wasm/w6-value-mt
+source src/vs/jit_wasm.vs
+span sha256:f9cafc896e9e98aca338a5731e7d0578df0abecc3a006f9f272c9abb40243bae 664
+module fn fn.wasm sha256:89d9fa05babfe1133e05b31e9a7afcf3cc62177f6fa1242513279dcf6099ebcc 2133 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "body"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "catches"
+leaf fn 4 "vs.jit-wasm/ir-count"
+leaf fn 5 "greater-than"
+leaf fn 6 "expr"
+leaf fn 7 "forms"
+leaf fn 8 "bindSlot"
+leaf fn 9 "vs.jit-wasm/w5-value-mt"
+leaf fn 10 "vs.jit-wasm/w5-env-put"
+leaf fn 11 "vs.jit-wasm/w6-value-mt"
+leaf fn 12 "vs.jit-wasm/w6-no-throw?"
+inline vs.jit-wasm/catch-body
+inline vs.jit-wasm/catch-count
+inline vs.jit-wasm/catch-nth
+inline vs.jit-wasm/ir-catch-bind-slot
+inline vs.jit-wasm/ir-try-body
+inline vs.jit-wasm/try-catches
+inline vs.jit-wasm/w6-tail-throw-expr
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

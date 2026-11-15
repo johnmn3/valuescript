@@ -1,0 +1,19 @@
+vs-record 1
+name vs.core/prog-h-hof-lzmap2
+source src/vs/core.vs
+span sha256:1551833861c51bbf12022163592a9bf501981581c4edf1811eae59b6216a8ea5 330
+module fn fn.wasm sha256:667b75d213425224153d5a4dd3f8043f285b3d4a96b623fe3620fafc6b3be7bd 431 kind=1
+module clo-2f3d0a3f6710f1c9 clo-2f3d0a3f6710f1c9.wasm sha256:9911b63cf406c42227c88a0307947e7f7b519dbb5d317fc952f3b72c0a32224f 999 kind=1 cid=clo-2f3d0a3f6710f1c9 capc=3 argc=0
+leaf fn 0 "clo-2f3d0a3f6710f1c9"
+leaf fn 1 "vs.core/lazy-seq*"
+leaf clo-2f3d0a3f6710f1c9 0 "vs.core/prog--seq"
+leaf clo-2f3d0a3f6710f1c9 1 "vs.core/rt-nil?"
+leaf clo-2f3d0a3f6710f1c9 2 "vs.core/rt-nil"
+leaf clo-2f3d0a3f6710f1c9 3 "vs.core/prog--first"
+leaf clo-2f3d0a3f6710f1c9 4 "vs.core/rt-call2"
+leaf clo-2f3d0a3f6710f1c9 5 "vs.core/prog--rest"
+leaf clo-2f3d0a3f6710f1c9 6 "vs.core/prog-h-hof-lzmap2"
+leaf clo-2f3d0a3f6710f1c9 7 "vs.core/frame-create"
+inline vs.core/lazy-cell
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

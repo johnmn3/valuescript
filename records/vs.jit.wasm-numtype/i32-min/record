@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit.wasm-numtype/i32-min
+source src/vs/jit/wasm_numtype.vs
+span sha256:575c24c8132c53978c6030c7e68b2b02f315858e5510c7b8df071c7b16a3f225 29
+module fn fn.wasm sha256:eff870c2a5ff0ed3c5a77bc2dd1b6de3fb810064ade873a700929bde776c3cdc 319 kind=1
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

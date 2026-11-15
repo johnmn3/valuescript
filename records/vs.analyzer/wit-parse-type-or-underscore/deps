@@ -1,0 +1,5 @@
++
+vs.analyzer/wit-at?
+vs.analyzer/wit-parse-result
+vs.analyzer/wit-parse-type
+vs.macros/defn-core

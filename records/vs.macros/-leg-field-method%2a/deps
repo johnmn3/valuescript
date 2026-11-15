@@ -1,0 +1,13 @@
++
+<
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-acc-push
+vs.macros/-acc1
+vs.macros/-fnth
+vs.macros/-leg-field-arity-l
+vs.macros/-list-cons
+vs.macros/-make-list
+vs.macros/-tail-of
+vs.macros/defn-core

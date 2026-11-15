@@ -1,0 +1,11 @@
+vs.form-runtime/formCount
+vs.macros/-core-sym
+vs.macros/-form-conj3
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-sym
+vs.macros/-val-eq
+vs.macros/-vec1
+vs.macros/compose-xfs
+vs.macros/defn-core
+vs.macros/m-auto-par-chunk-size-get

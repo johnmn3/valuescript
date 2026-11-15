@@ -1,0 +1,14 @@
+=
+js/kr.runtime_deref
+vs.core/prog-h-delay-force
+vs.core/prog-h-future-failed?
+vs.core/prog-h-throwable
+vs.core/prog-h-vfuture-deref-slot
+vs.core/prog-h-vfuture-force
+vs.core/prog-h-vfuture-read
+vs.core/prog-h-vfuture-slot
+vs.core/prog-h-vfuture-status
+vs.core/prog-h-vfuture?
+vs.core/rt-nil?
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,13 @@
+<
+>
+deref
+polymorphic-count
+polymorphic-nth
+reset!
+vs.analyzer/make-if-node
+vs.analyzer/make-literal-node
+vs.analyzer/ns-op-throw
+vs.analyzer/rtail
+vs.analyzer/vs-analyze
+vs.analyzer/vs-child-opts
+vs.macros/defn-core

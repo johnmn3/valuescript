@@ -1,0 +1,4 @@
+*
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-nth
+vs.macros/defn-core

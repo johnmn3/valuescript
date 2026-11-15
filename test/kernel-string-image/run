@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# vs/test/kernel-string-image/run — A STRING CHILD IMAGES BY ITS BYTES (sim-fixes-3 F13, the kernel half). The kernel
+# keys a collection by its content SHA, sealed from each child's 32-byte image (eve.vs slot_store); a
+# STRING_LEAF child images as SHA-256 of its flat value block (FORMAT.md §2.6; v2/P8: [type-CID:16][xxh3_128]), so a string a program builds and the interned
+# literal of the same bytes seal a vector alike, and tkr makes them one map key. strimage.wat drives kernel.wasm itself
+# — no builder, no program link: wasmtime preloads mem.wat as `env` (the shared memory the kernel imports) and the
+# kernel as `kernel`.
+#
+#   run [<kernel.wasm>]   every check against the tree's kernel.wasm, or the given one
+#   run --self-test [<kernel.wasm>]  the negative control, on the SAME kernel (A0's ruling 2026-10-23: the ExtCID v3
+#                         format change left no older kernel the harness can load): strimage.wasm's `plant` entry reads
+#                         each content check's first image through a copy with byte 0 flipped (mapget: a fresh [ab]
+#                         whose own SHA is flipped; the kat tails through the same flip), so every content check must
+#                         read the defect and every control must not, or the checks prove nothing
+#
+# Needs wasmtime 45 and wat2wasm (wabt 1.0.39) on PATH. One line per check, then
+# `KERNEL-STRING-IMAGE: <passed>/<checks> -> PASS|FAIL` (`KERNEL-STRING-IMAGE-SELF-TEST: …` under --self-test);
+# exit 0 only when every check holds. The `info` line is printed, not judged: a map whose VALUE is the string seals
+# alike over either leaf once the map seal folds values by their image (sim-fixes-3 F13b; judged in
+# vs/test/kernel-map-values), apart before it.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+W=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y)
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+
+for m in mem strimage; do
+  wat2wasm --enable-threads "$HERE/$m.wat" -o "$T/$m.wasm" || { echo "FATAL: wat2wasm $m.wat"; exit 2; }
+done
+mode=after
+entry=()
+K="$VS/src/vs/kernel/wasm/kernel.wasm"
+if [ "${1:-}" = --self-test ]; then
+  mode=before
+  entry=(--invoke plant)
+  shift
+fi
+if [ $# -gt 0 ]; then
+  K="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+fi
+
+(cd "$T" && "${W[@]}" "${entry[@]}" --preload env=mem.wasm --preload "kernel=$K" strimage.wasm > out.txt 2> err.txt); rc=$?
+if [ "$rc" -ne 0 ]; then
+  echo "FATAL: the harness exited rc $rc over $K: $(head -c 300 "$T/err.txt" | tr '\n' ' ')"; exit 1
+fi
+declare -A got
+while read -r name rest; do got[$name]="$rest"; done < "$T/out.txt"
+
+pass=0; total=0
+# check <name> <want after> <want before> <what>: the line's first word against the want; `!x` = anything but x
+check() {
+  local want="$2" g="${got[$1]:-<missing>}" ok=0
+  [ "$mode" = before ] && want="$3"
+  case "$want" in
+    !*) [ "${g%% *}" != "${want#!}" ] && [ "$g" != "<missing>" ] && ok=1 ;;
+    *)  [ "${g%% *}" = "$want" ] && ok=1 ;;
+  esac
+  total=$((total+1))
+  if [ "$ok" = 1 ]; then pass=$((pass+1)); echo "  ok    $4  [$1 $g; want $want]"
+  else echo "  FAIL  $4  [$1 $g; want $want]"; fi
+}
+
+if [ "$mode" = before ]; then
+  echo "kernel-string-image --self-test ($K, the plant: each content check's first image read flipped — every content check must read the defect):"
+else
+  echo "kernel-string-image ($K):"
+fi
+read -r oa ob <<< "${got[offsets]:-0 0}"
+total=$((total+1))
+if [ "$oa" != "$ob" ] && [ "$oa" != 0 ]; then pass=$((pass+1)); echo "  ok    the interned \"ab\" and the fresh one are two leaves  [offsets $oa $ob]"
+else echo "  FAIL  the two \"ab\" leaves must sit apart, or nothing below is shown  [offsets ${got[offsets]:-<missing>}]"; fi
+check image  EQUAL DIFFER "the fresh leaf's image is the interned leaf's"
+check vec    EQUAL DIFFER "[\"ab\"] seals alike over either leaf"
+check nested EQUAL DIFFER "[[\"ab\"]] seals alike (tier 1 over the vector)"
+check tkr    EQUAL DIFFER "tkr makes the two vectors one key"
+check mapget HIT   MISS   "a map keyed by tkr of one vector reads with the other's"
+check len0   EQUAL DIFFER "the empty string, interned or fresh"
+check len1   EQUAL DIFFER "1 byte (xxh3 1..3)"
+check len20  EQUAL DIFFER "20 bytes (xxh3 17..128)"
+check len200 EQUAL DIFFER "200 bytes (xxh3 129..240)"
+check len300 EQUAL DIFFER "300 bytes (xxh3's long path)"
+check ctl-ac  DIFFER DIFFER "control: [\"ab\"] and [\"ac\"] seal apart"
+check ctl-one EQUAL  EQUAL  "control: one leaf twice seals alike"
+# the known answers (FORMAT.md §2.6, §2.4 J): a string's image is SHA-256 of its flat value block
+# [STRING_LEAF_CID:16][byte count:4][0:4][bytes], computed apart from the kernel — eve's v3 codec, the other sealer
+# ((eve.net.codec/band-of "abc"), eve's src/eve/net/codec.cljc), and Python's hashlib over the same block agree:
+#   "abc"  329d9c9b9a999897aaaaaaaaaaaaaaaa 03000000 00000000 616263  ->  01f26db3…c867027f
+#   ""     329d9c9b9a999897aaaaaaaaaaaaaaaa 00000000 00000000          ->  7d81883e…bce45eae
+# (the v2/P8 image was [type-CID:16][xxh3_128 of the payload:16]: the rows' old wants 06b05ab6… / 99aa06d3…, EVIDENCE.md:56)
+KAT_ABC=01f26db365aefc25990e884853245777d4b6a188d2d8f794e7950c9cc867027f
+KAT_0=7d81883eb503218516bb49d7482860fcc29e645e0c64a96f03045e74bce45eae
+check kat-abc $KAT_ABC "!$KAT_ABC" "the image of \"abc\" is SHA-256 of its flat value block (eve's v3 codec)"
+check kat-0   $KAT_0   "!$KAT_0"   "the image of \"\" is SHA-256 of its flat value block (eve's v3 codec)"
+check guard  REF   REF    "a leaf whose length runs past memory keeps the reference image, no trap"
+echo "  info  a map whose VALUE is the string, {\"ac\" \"ab\"} by either leaf: ${got[mapval]:-<missing>} (not judged)"
+
+if [ "$mode" = before ]; then
+  if [ "$pass" = "$total" ]; then echo "KERNEL-STRING-IMAGE-SELF-TEST: $pass/$total -> PASS"; exit 0; fi
+  echo "KERNEL-STRING-IMAGE-SELF-TEST: $pass/$total -> FAIL"; exit 1
+fi
+if [ "$pass" = "$total" ]; then echo "KERNEL-STRING-IMAGE: $pass/$total -> PASS"; exit 0; fi
+echo "KERNEL-STRING-IMAGE: $pass/$total -> FAIL"; exit 1

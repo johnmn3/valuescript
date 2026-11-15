@@ -1,0 +1,25 @@
+vs-record 1
+name vs.jit-wasm/w5-fn-cx-positions
+source src/vs/jit_wasm.vs
+span sha256:5fa8d5816de43806ee81ba7106cb01ac305ea94843f3c2171d7fb017b87f68e4 195
+module fn fn.wasm sha256:23a4214623269397fdb70eb2f0a532974d191d9ed9cbd5d30efa2317b98743af 3831 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "count"
+leaf fn 4 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 5 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 6 "vs.jit-wasm/frame-create"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "vs.jit-wasm/emit-gap"
+leaf fn 9 "nth"
+leaf fn 10 "vs.jit-wasm/w5-env-get"
+leaf fn 11 "vs.jit-wasm/-acc-append"
+leaf fn 12 "conj"
+inline vs.jit-wasm/-vconj
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vempty
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/w5-hold-mt?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

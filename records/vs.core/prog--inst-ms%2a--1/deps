@@ -1,0 +1,12 @@
+vs.core/-c2-get3
+vs.core/inst-protocol
+vs.core/prog-h-inst-class
+vs.core/prog-h-inst-impl
+vs.core/prog-h-inst?
+vs.core/prog-h-proto-key
+vs.core/prog-h-throwable
+vs.core/rt-call1
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.macros/defn-core

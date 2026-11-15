@@ -1,0 +1,15 @@
+not
+vs.core/prog-h-atom-meta-assoc!
+vs.core/prog-h-iref-check
+vs.core/prog-h-state-pure?
+vs.core/prog-h-state-take
+vs.core/prog-h-throwable
+vs.core/prog-h-var-set-validator
+vs.core/rt-atom-peek
+vs.core/rt-call1
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-truthy?
+vs.core/rt-var?
+vs.macros/defn-core
+vs.macros/when-core

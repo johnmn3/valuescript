@@ -1,0 +1,12 @@
++
+<
+form-count
+form-nth
+reader-symbol-name
+str
+vs.analyzer/accumulator-push
+vs.analyzer/make-list
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-symbol
+vs.macros/defn-core
+vs.macros/when-core

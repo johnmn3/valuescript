@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/prog-h-fmt-ex-sub?
+source src/vs/core.vs
+span sha256:f3002d35859f1c560baf170ba1849b80fd86c8a20bb87f4f5afa282e8928250d 752
+module fn fn.wasm sha256:d757f0daf02bcdbbb7dfd3fbb244d76aa3b34ee91201d03c5cf80723429f068a 2067 kind=1
+leaf fn 0 "java.util.IllegalFormatConversionException"
+leaf fn 1 "values-equal"
+leaf fn 2 "java.util.UnknownFormatConversionException"
+leaf fn 3 "java.util.MissingFormatArgumentException"
+leaf fn 4 "java.util.FormatFlagsConversionMismatchException"
+leaf fn 5 "java.util.IllegalFormatPrecisionException"
+leaf fn 6 "java.util.IllegalFormatWidthException"
+leaf fn 7 "java.util.IllegalFormatFlagsException"
+leaf fn 8 "java.util.MissingFormatWidthException"
+leaf fn 9 "java.util.DuplicateFormatFlagsException"
+leaf fn 10 "java.util.UnknownFormatFlagsException"
+leaf fn 11 "java.util.IllegalFormatCodePointException"
+leaf fn 12 "java.util.IllegalFormatArgumentIndexException"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

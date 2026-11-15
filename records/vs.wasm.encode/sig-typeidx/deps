@@ -1,0 +1,14 @@
+<=
+=
+not
+pr-str
+str
+vs.compiler-utils/form-count
+vs.compiler-utils/form-every?
+vs.compiler-utils/form-nth
+vs.jit.runtime-abi/wuni-arity-typeidx
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/when-core
+vs.wasm.encode/refuse!

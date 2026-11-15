@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# vs/test/eve-kernel/run-values [--jvm] [<kernel.wasm>] — KE-2's scalar check (lanes/KE2-value-layer.md C2, C4): every case
+# of ke2/values.cases (two values a line: every number kind of VS's two models, strings at every UTF-8 width, chars,
+# keywords and symbols with and without a namespace, nil, booleans; `intern` rows for C4) answered three ways —
+# eve's side of the kernel (each value built by eve-core in kernel.wasm; `=` by its entry point, `hash` by the value
+# layer's), the language's own `=` / `hash` (one program on the shipped CLI, a user namespace, then a {:vs/lang true}
+# one) and Clojure on the JVM (ke2/values.expected). kernel_values.py says how.
+#
+#   --jvm   first re-derives ke2/values.expected on the JVM (needs `clojure`; Clojure alone, no eve)
+#
+# kernel.wasm defaults to the committed src/vs/kernel/wasm/kernel.wasm. Needs python3 with `wasmtime`. Exits 0 only when
+# every case answers as the JVM in every graded column — the kernel's `hash` included, which has no entry point before
+# KE-2's value layer (C1 / C2) lands.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+K="$VS/src/vs/kernel/wasm/kernel.wasm"
+for a in "$@"; do
+  case "$a" in
+    --jvm) clojure -M "$HERE/jvm_values.clj" < "$HERE/ke2/values.cases" 2>/dev/null | grep -v '^Picked up' \
+             > "$HERE/ke2/values.expected" || exit 1 ;;
+    *) K="$a" ;;
+  esac
+done
+python3 "$HERE/kernel_values.py" "$K" "$HERE/ke2/values.cases" "$HERE/ke2/values.expected" --vs "$VS/bin/vs"

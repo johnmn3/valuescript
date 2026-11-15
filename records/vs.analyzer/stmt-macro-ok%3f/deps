@@ -1,0 +1,6 @@
+vs.analyzer/local-head?
+vs.analyzer/lookup-macro
+vs.analyzer/ns-macro-get
+vs.analyzer/ns-refer-macro
+vs.macros/builtin-macro-form?
+vs.macros/defn-core

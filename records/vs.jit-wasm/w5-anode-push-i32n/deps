@@ -1,0 +1,5 @@
++
+vs.jit-wasm/fn-ctor-fi
+vs.jit-wasm/w6-emit-host-operand-c
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core

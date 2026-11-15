@@ -1,0 +1,37 @@
+READ-BACK: builder 60ae551bdc3e3eb1
+  PASS network-atom g1:empty-map (3 blocks)
+  PASS network-atom g1:one-entry (4 blocks)
+  PASS network-atom g1:three-entries (4 blocks)
+  PASS network-atom g1:str-keys-40 (15 blocks)
+  PASS network-atom g1:str-keys-300 (72 blocks)
+  PASS network-atom g1:int-keys (8 blocks)
+  PASS network-atom g1:string-values (14 blocks)
+  PASS network-atom g1:empty-vec (5 blocks)
+  PASS network-atom g1:vec-3 (6 blocks)
+  PASS network-atom g1:vec-40 (7 blocks)
+  FAIL network-atom g1:vec-of-strings (14 blocks): TRAP rc 1 RUN-TRIP form 453 throw {:vs-type "java.lang.IllegalStateException", :message "block 50d3231230d42312b0d4231230d5231210d6231290d6231210d72312f0d72312 is not resident: the block t
+  FAIL network-atom g1:vec-of-kinds (9 blocks): TRAP rc 1 RUN-TRIP form 453 throw {:vs-type "java.lang.IllegalStateException", :message "block 903e1412703f1412f03f14127040141250411412d04114125042141230431412 is not resident: the block t
+  PASS network-atom g1:vec-of-doubles (6 blocks)
+  PASS network-atom g1:empty-list (5 blocks)
+  PASS network-atom g1:list-3 (8 blocks)
+  PASS network-atom g1:empty-set (5 blocks)
+  PASS network-atom g1:set-3 (6 blocks)
+  PASS network-atom g1:set-40 (18 blocks)
+  PASS network-atom g1:set-of-strings (10 blocks)
+  FAIL network-atom g1:nested (23 blocks): TRAP rc 1 RUN-TRIP form 453 throw {:vs-type "java.lang.IllegalStateException", :message "block f0ce3212d0cf321250d03212d0d03212b0d1321230d23212b0d2321290d33212 is not resident: the block t
+  FAIL network-atom shape:1 (8 blocks): TRAP rc 1 RUN-TRIP form 453 throw {:vs-type "java.lang.IllegalStateException", :message "block 303bbd11103cbd11903cbd11103dbd11f03dbd11703ebd11f03ebd11d03fbd11 is not resident: the block t
+  FAIL network-atom shape:2 (9 blocks): TRAP rc 1 RUN-TRIP form 453 throw {:vs-type "java.lang.IllegalStateException", :message "block f03ebd11d03fbd115040bd11d040bd11b041bd113042bd11b042bd119043bd11 is not resident: the block t
+  FAIL network-atom shape:3 (8 blocks): TRAP rc 1 RUN-TRIP form 453 throw {:vs-type "java.lang.IllegalStateException", :message "block 103bbd11f03bbd11703cbd11f03cbd11d03dbd11503ebd11d03ebd11b03fbd11 is not resident: the block t
+READ-BACK: network-atom 17/23
+  PASS broker-state user:alice (12 blocks)
+  PASS broker-state user:bob (12 blocks)
+  FAIL broker-state org:acme (20 blocks): TRAP rc 1 RUN-TRIP form 453 throw {:vs-type "java.lang.IllegalStateException", :message "block f005f30bd006f30b5007f30bd007f30bb008f30b3009f30bb009f30b900af30b is not resident: the block t
+  FAIL broker-state repo:alice/demo (52 blocks): TRAP rc 1 RUN-TRIP form 453 throw {:vs-type "java.lang.IllegalStateException", :message "block 9041090d7042090df042090d7043090d5044090dd044090d5045090d3046090d is not resident: the block t
+  FAIL broker-state repo:alice/secret (34 blocks): TRAP rc 1 RUN-TRIP form 453 throw {:vs-type "java.lang.IllegalStateException", :message "block 90395a0c703a5a0cf03a5a0c703b5a0c503c5a0cd03c5a0c503d5a0c303e5a0c is not resident: the block t
+  FAIL broker-state repo:acme/api (34 blocks): TRAP rc 1 RUN-TRIP form 453 throw {:vs-type "java.lang.IllegalStateException", :message "block 101d7a0cf01d7a0c701e7a0cf01e7a0cd01f7a0c50207a0cd0207a0cb0217a0c is not resident: the block t
+  FAIL broker-state system:script-broker:index (34 blocks): TRAP rc 1 RUN-TRIP form 453 throw {:vs-type "java.lang.IllegalStateException", :message "block b081fb0b9082fb0b1083fb0b9083fb0b7084fb0bf084fb0b7085fb0b5086fb0b is not resident: the block t
+READ-BACK: broker-state 2/7
+  PASS disk-domain the runtime atom
+READ-BACK: disk-domain 1/1
+READ-BACK: FAIL
+rc=1

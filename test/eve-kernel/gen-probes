@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""gen-probes (tooling, not product code) — writes, for each thunk case set (KE-1), the namespace
+vs/test-kernels/codec/cljc/eve_kernel_test/<set>.cljc from <set>.cases: each case's expression a thunk of `cases`,
+(run i) case i's value. The JVM (jvm_codec.clj run eve-kernel-test.<set>) and the codec test kernel (toolchain/eve-kernel
+--set codec compiles every one of them into it) run the same thunks — test code beside eve's, never eve's own.
+   gen-probes [--check]   (--check: exit 1 when a committed file differs)"""
+import os, sys
+here = os.path.dirname(os.path.abspath(__file__))
+outdir = os.path.join(here, "../../test-kernels/codec/cljc/eve_kernel_test")
+# set -> (what its cases exercise, its ns form's requires, the helpers before its cases)
+SETS = {
+    "lazy": ("lazy seqs: Clojure's sequence fns over lazy and infinite seqs", "",
+             "(defn- evens-from [n] (lazy-seq (cons n (evens-from (+ n 2)))))\n\n"),
+    "numbers": ("the number rows eve's resident code calls (KE-0 §10.1.4): not=, int and the unchecked casts, min / max, "
+                "double, parse-long, the variadic + * bit-or, int?, compare", "", ""),
+    "preds": ("the predicates eve's resident code calls (KE-0 §10.1.4): nil? some? boolean? fn? map? list? empty? every? "
+              "some reduced? uuid? a Pattern's instance?, boolean", "", ""),
+    "strings": ("the string arities eve's resident code calls (KE-0 §10.1.4): str past three args, subs, char, "
+                "clojure.string/replace, str and pr-str of collections", "\n  (:require [clojure.string])", ""),
+    "arrays": ("the arrays eve's resident code calls (KE-0 §10.1.4): byte-array, aset, aget, alength", "", ""),
+    "colls": ("the collection fns eve's resident code calls (KE-0 §10.1.4): concat, keep-indexed, the map / filter "
+              "transducers into into, sort with a comparator, sort-by, doall, dorun, keyword-args destructuring, reduce "
+              "without init, rseq, vals, sequential?, contains?", "", ""),
+    "throwables": ("the host exceptions eve's resident code raises (KE-0 §10.1.4's throwable row: a JDK class's raise, "
+                   "case's no-match, assert) and an ex-info", "", ""),
+}
+def src(name, what, req, helpers):
+    cases = [l.rstrip("\n") for l in open(os.path.join(here, name + ".cases"), encoding="utf-8") if l.strip()]
+    body = "\n".join("   (fn [] " + c + ")" for c in cases)
+    return f""";; GENERATED from vs/test/eve-kernel/{name}.cases by vs/test/eve-kernel/gen-probes — do not edit: edit the cases.
+(ns eve-kernel-test.{name}
+  "KE-1's {name} cases — test code, not eve's ({what}): each case of vs/test/eve-kernel/{name}.cases a thunk here, so
+   that the same thunk runs on the JVM and, compiled into the codec test kernel by toolchain/eve-kernel (`--set codec`),
+   inside it — where eve.net.codec/encode images what it answers. (run i) is case i's value."{req})
+
+{helpers}(def cases
+  [
+{body}
+   ])
+
+(defn run [i] ((nth cases i)))
+""", len(cases)
+bad = 0
+for name, (what, req, helpers) in SETS.items():
+    text, n = src(name, what, req, helpers)
+    out = os.path.join(outdir, name + ".cljc")
+    if "--check" in sys.argv:
+        same = os.path.exists(out) and open(out, encoding="utf-8").read() == text
+        print("PROBE", name, "FRESH" if same else "STALE"); bad |= not same
+    else:
+        open(out, "w", encoding="utf-8").write(text)
+        print("PROBE wrote", os.path.relpath(out, os.path.join(here, "../..")), n, "cases")
+sys.exit(1 if bad else 0)

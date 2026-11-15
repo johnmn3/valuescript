@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/win_q1
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:d2dfcb4ccc5f04994fc6d8e0dfab7e44aec8fe8299326c3a8ab7d820d4b54915 130
+module kbody k1.body sha256:fe3b22608a977bc9b26f9892dd3a48b5ffbb6e2f7f441c38bbafa3c68975e445 14 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-win-q1"
+layout kernel
+minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

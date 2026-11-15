@@ -1,0 +1,3 @@
+vs.macros/defn-core
+vs.reader/make-reader
+vs.reader/vs-read-form

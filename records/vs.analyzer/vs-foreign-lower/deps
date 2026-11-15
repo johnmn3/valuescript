@@ -1,0 +1,9 @@
+form-list?
+form-map?
+form-vector?
+vs.analyzer/make-vector
+vs.analyzer/reader-map
+vs.analyzer/vs-foreign-lower-items
+vs.analyzer/vs-foreign-lower-list
+vs.macros/cond-core
+vs.macros/defn-core

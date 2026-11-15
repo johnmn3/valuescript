@@ -1,0 +1,8 @@
+=
+vs.jit-wasm/-acc-handle?
+vs.jit-wasm/w13-env-from-vec
+vs.jit-wasm/w13-project
+vs.jit.wasm-numtype/infer-type
+vs.jit.wasm-numtype/machine-type
+vs.macros/cond-core
+vs.macros/defn-core

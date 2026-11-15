@@ -1,0 +1,28 @@
+== fn
+vs-pos 1 relative
+343 2 2 3 5 14
+354 2 3 9 3 30
+356 2 3 14 3 29 vs.jit-wasm/-vcount
+500 2 -10 41 -10 69 vs.jit-wasm/w5-counter-operand?
+593 2 -10 14 -10 40 vs.jit-wasm/w5-fold-safe-int-lit?
+694 2 3 14 3 29 vs.jit-wasm/-vcount
+862 2 3 9 3 30
+893 2 3 5 5 13
+895 2 4 26 4 41 vs.jit-wasm/-vnth
+1039 2 -11 5 -10 71 or
+1233 2 4 26 4 41 vs.jit-wasm/-vnth
+1843 2 4 19 4 44 vs.jit-wasm/-vnth
+2703 2 4 16 4 50
+2712 2 4 11 4 103 and
+2798 2 4 78 4 93 vs.jit-wasm/-vnth
+3746 2 4 71 4 96 vs.jit-wasm/-vnth
+4606 2 4 59 4 97
+4613 2 4 56 4 101
+4622 2 4 51 4 102
+4703 2 4 11 4 103 and
+4787 2 4 7 4 125
+4798 2 4 116 4 123
+4810 2 4 7 4 125
+4822 2 3 5 5 13
+4832 2 2 3 5 14
+4833 0 0 0 0 0

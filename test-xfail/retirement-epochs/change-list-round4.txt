@@ -1,0 +1,29 @@
+L04 MF1 round 4 — KERNEL REBUILD CHANGE LIST (rule 22), written BEFORE the one rebuild starts. Base: merged tip 95dec0db9, kernel.wasm 211,458 B
+sha256 8c6bedb4f0a4fae7412da15d5d86257bc1e21fafeb25ee4e2962ea9dbb1710bf (the round-3 kernel merged with L16's gcm splice and L09's seal counter).
+Root (the round-3 audit, coordination/audits/L04-mf1-round3.md): a hold is owned by whatever REACHES the value. Two places the round-3 build did not honour it.
+Everything kernel.wasm must carry (nothing else rides in it):
+ eve.vs     MF-1  eve_region_bind / eve_region_unbind DESCEND a program closure ('clo ' @+0, capture count @+16, captures from +24): each capture in an
+                  adopted page is one hold (a count, pushed on the thread's list), a capture that is a closure is descended in turn (HOLD_CLO_DEPTH 64);
+                  the unbind walks the captures in REVERSE of the bind's order. New: _hold_clo_capc, _hold_bind_at, _hold_unbind_region, _hold_unbind_at;
+                  globals HOLD_CLO_DEPTH / HOLD_TK_CLO / HOLD_CLO_HDR. The return value is the number of holds taken / released (was 1/0: truthiness kept).
+            N5   two comments moved to the code's column (_pt_find_any, eve_slot_resolve_held).
+            N10  the TOCTOU between eve_slot_resolve_held and the ledger's region_hold_add is NAMED in eve_slot_resolve_held's comment (a leaked hold, never a
+                 use-after-free); not closed: a close needs a CLAIMED bit in the hold word (an alloc.vs protocol change on every hold), not a cheap CAS.
+ retire.vs  MF-3  new export retire_hold_rebuild() -> n: under the ledger mutex, walks every live ledger entry (count > 0, key & 3 == 0, block in an adopted
+                  page) and re-takes that region's hold once per entry; tolerant of no ledger / DEGRADED / a mutex timeout. Called by program_runtime.vs
+                  pm_hold_reset right after eve_hold_reset (eve.vs cannot call it: retire imports eve — check-import-dag). exports 671 -> 672.
+            N9   the ledger's capacity paragraph states the measured spend (56 x 65,500 = 3,668,000 entries; one entry per DISTINCT adopted-page block + the
+                 nodes: 0.23-0.33 entries a key) and that a DEGRADED ledger leaves a later store unprotected; the per-leaf spend is not bounded (named).
+ alloc.vs   (no change)
+Not kernel (ride the same unit, no rebuild): program_runtime.vs (pg_hold_bind / pg_hold_release's prefilter lets a closure block through to the kernel;
+  pm_hold_reset calls retire_hold_rebuild; import added) and its mirror program-runtime.wat (dsl-port-gate); wasm-threads/transform.py (MF-2: the worker
+  task unit through the program rows prog:vs.core/rt-unit-begin / rt-unit-end); docs; the test pins.
+Consumers that test it (frozen before the build; each red on the merged tip, pins fb187915b): vs/test-xfail/retirement-epochs/{probe_capture (P4 P4b P4c P4d),
+  probe_child (N7 / MF-3 asserted), frame_exec (E6 E7, N3), probe_rand (30 seeds), kernel_direct (bind, hold, ...)}, persistence-tiers/{kernel_direct_cid,
+  cross_row,port_direct_pin,accvec_tick}.py, binding_holds_emit.py, hmark_emit.py.
+Fast-path check before the build (not a build): the transpile of the two windows holding the edited functions (kcheck: fns 276+60 and 1195+60 of the
+  driver compiled from these sources) emitted every new function (_hold_clo_capc, _hold_bind_at, _hold_unbind_region, _hold_unbind_at, retire_hold_rebuild).
+
+MEASURED AFTER THE BUILD (appended; the list above is unchanged): ONE build, 13:59:08-14:05:48 ET (6:40 min), 1,391 bodies, 35 windows, kernel.wasm 212,040 B sha256
+a17aa7049c8587eb51bf7a1489891b77f4279e57b5df427711fe73a06f042ef7; the merged tip's 676 function exports -> 677 (+retire_hold_rebuild; the "671 -> 672" above counted from round 3's figure).
+The kernel .vs sources were not edited after the build started (mtimes: eve.vs 13:55:36, retire.vs 13:56:04, program_runtime.vs 13:56:32, kernel.vs 13:47:57; start 13:59:08 ET).

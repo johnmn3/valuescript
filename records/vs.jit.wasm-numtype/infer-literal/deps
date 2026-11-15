@@ -1,0 +1,6 @@
+=
+vs.jit.wasm-numtype/in-i32-range?
+vs.jit.wasm-numtype/lit-type
+vs.jit.wasm-numtype/lit-value
+vs.macros/cond-core
+vs.macros/defn-core

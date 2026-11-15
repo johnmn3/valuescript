@@ -1,0 +1,10 @@
++
+<
+=
+vs.core/prog-h-place-swap!
+vs.core/prog-h-taps-place
+vs.core/rt-seqat
+vs.core/rt-vconj
+vs.core/rt-vcount
+vs.core/rt-vec0
+vs.macros/defn-core

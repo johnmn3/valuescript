@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/vs-wit-binding
+source src/vs/analyzer.vs
+span sha256:af40f151b6e43e8d7e6cf6f68d9bfb2bb2e01862e3d1c932623e10c9e67b1d0e 1134
+module fn fn.wasm sha256:860e5ccb82281a38abbb31368a069d9d12411ce0dce7910a51ca906723c150a5 1978 kind=1
+leaf fn 0 "vs.analyzer/wit-name"
+leaf fn 1 "js-nth"
+leaf fn 2 "form-count"
+leaf fn 3 "cabi_post_"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/wit-params"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "a"
+leaf fn 8 "vs.analyzer/reader-symbol"
+leaf fn 9 "vs.analyzer/accumulator-push"
+leaf fn 10 "defn"
+leaf fn 11 "wasm$"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "call-export"
+leaf fn 14 "vs.wasm.cabi"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "wasm$$ops"
+leaf fn 17 "quote"
+leaf fn 18 "vs.analyzer/accumulator-2"
+leaf fn 19 "vs.analyzer/make-list"
+leaf fn 20 "vs.analyzer/vs-wit-core-fn"
+leaf fn 21 "vs.analyzer/accumulator-4"
+leaf fn 22 "vs.analyzer/accumulator-concat"
+leaf fn 23 "do"
+leaf fn 24 "wasm$$init!"
+leaf fn 25 "vs.analyzer/accumulator-1"
+leaf fn 26 "vs.analyzer/accumulator-3"
+inline vs.analyzer/vs-foreign-body
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

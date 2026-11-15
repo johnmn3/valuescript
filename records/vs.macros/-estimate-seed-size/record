@@ -1,0 +1,26 @@
+vs-record 1
+name vs.macros/-estimate-seed-size
+source src/vs/macros.vs
+span sha256:7ec459bfdafb4b724749cba07e63fc56b5701338bf4e6574e76809cb98adc64f 959
+module fn fn.wasm sha256:e4a0f444f22fb644047ca0b3a20285f7105736c3af40c4c48b07f536d84118fd 6205 kind=1
+leaf fn 0 "vs.form-runtime/isVector"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.reader-host/isSet"
+leaf fn 3 "vs.form-runtime/isList"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "vs.macros/-last-segment"
+leaf fn 6 "range"
+leaf fn 7 "vs.macros/-strict-eq"
+leaf fn 8 "vs.form-runtime/isNumberForm"
+leaf fn 9 "repeat"
+leaf fn 10 "repeatedly"
+leaf fn 11 "take"
+leaf fn 12 "vec"
+leaf fn 13 "set"
+leaf fn 14 "vs.macros/-estimate-seed-size"
+leaf fn 15 "vector"
+leaf fn 16 "list"
+inline vs.macros/-num?
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,17 @@
+>
+analyzer-string?
+not
+reader-symbol?
+vs.form-runtime/formCount
+vs.macros/-acc-into
+vs.macros/-acc2
+vs.macros/-fnth
+vs.macros/-list2
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-tail-of
+vs.macros/-val-eq
+vs.macros/-vec1
+vs.macros/and-core
+vs.macros/defn-core
+vs.reader-host/sym

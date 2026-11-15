@@ -1,0 +1,13 @@
+=
+vs.core/prog--name--1
+vs.core/prog-h-cast-error
+vs.core/prog-h-has-root?
+vs.core/prog-h-ns-intern!
+vs.core/prog-h-unbound
+vs.core/prog-h-var-root!
+vs.core/rt-ns-name
+vs.core/rt-scat
+vs.core/rt-sym?
+vs.core/rt-var-named
+vs.core/rt-var-root!
+vs.macros/defn-core

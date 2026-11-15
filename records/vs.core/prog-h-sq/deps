@@ -1,0 +1,14 @@
+=
+vs.core/prog--dissoc--2
+vs.core/prog--meta--1
+vs.core/prog--vector?--1
+vs.core/prog-h-l3
+vs.core/prog-h-sq-c
+vs.core/prog-h-sq0
+vs.core/rt-count
+vs.core/rt-klist?
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-sym?
+vs.macros/defn-core

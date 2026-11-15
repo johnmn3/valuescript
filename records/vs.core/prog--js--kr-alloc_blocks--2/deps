@@ -1,0 +1,5 @@
+vs.core/prog-h-kstat-vec
+vs.core/rt-alloc-blocks
+vs.core/rt-kstat-at
+vs.core/rt-kstat-free
+vs.macros/defn-core

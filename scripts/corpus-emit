@@ -1,0 +1,401 @@
+#!/usr/bin/env python3
+# corpus-emit — the emit stage's measurement: does each corpus file emit WHOLE in ONE compile process?
+#
+# For every file of the corpus (vs.toolchain.corpus `files`: the thirteen files the builder is compiled from) one wasmtime
+# process runs the builder's compile verb over the whole file — read -> analyze -> IR -> emit, every top-level form —
+# and the file's row says how that process ended:
+#   WHOLE  rc 0, the four stage receipts, one `V` row per form read, none of them a gap
+#   GAPS   the walk completed but k forms gapped (`V <form> 0 <pages> <name>`): each named — its index, the form it is,
+#          the name its trip carried
+#   WALL   the process died in emit at the slab's end. The slab is the module's one memory, 32,768 pages (2 GiB; its
+#          offsets are signed i32, so the ceiling cannot rise). Named: the form it died in, the pages the form before
+#          it left, the trap
+#   DIED   the process died another way, or before emit: the stage it reached, the trap (its frames read through the
+#          builder's .names), the form
+#   X      a trip thrown in analyze or IR (`X <stage> 0 <pages> <name>`, rc 75)
+#   TIME   the process ran past --timeout
+# Only WHOLE counts toward corpus-emit.
+#
+# Postures (--posture):
+#   pair   `compile pair <file>` (the default) — THE LINK's posture (the pair-compile the link consumes):
+#          the link posture's stage 4 (a multi-arity def split per arity, a letfn hoisted, captures boxed, UNI over a
+#          fn def) and the record stream; every form is walked, gapped or not
+#   plain  `compile <file>` — the bare self-compile verb (boot.wat `compile <file>`): stage 4 with no link posture.
+#          No product path runs it (`vs compile` and the chain always add `link` or `pair`), and its verdicts are not
+#          the linked modules': without the link posture's IR rewrite a `recur` is a one-slot node whose arguments the
+#          emitter reads at the IRCall slot, so a loop's back-edge emits as a bare `br` (MEASURED: wasm-objdump of
+#          `(loop [i 0] (if (>= i n) i (recur (+ i 1))))`), and a fn def has only the def framer
+#
+# --window N reads the WINDOWED emit instead: forms [S, S+N) per process (`compile [pair] wS:N`), the verdict the union
+# of the windows' rows; the row says `windows=<k>xN`, so it is never read as a one-process emit. Every window runs
+# stages 1-3 over the whole file. A window that dies is reported as the file's verdict, never halved.
+#
+# Output: one row per file, then the metric line
+#   CORPUS-EMIT: posture=<p> [windows=N] artifact=<name> sha=<16 hex> corpus-emit=<n>/<N> forms=<emitted>/<read> …
+# and under --out <dir> (default: a fresh directory under $TMPDIR, printed) each process's stdout and stderr and each
+# file's form table <stem>.forms.tsv: index, line, head, name, module bytes, pages after the form, the form's page
+# delta, the name a gapped form's trip carried.
+#
+# Usage: corpus-emit [--posture pair|plain] [--window N] [-j N] [--timeout S] [--out DIR] [file …]
+#   file: a corpus path under vs/src/vs as the roster spells it (jit_wasm.vs, jit/runtime_abi.vs); default all thirteen.
+# Environment: VALUESCRIPT_PATH (the builder; default vs/src/vs/kernel/wasm/valuescript.wasm), WASMTIME_BIN.
+# Exit: 0 every file measured WHOLE · 1 any other verdict · 2 usage or environment. No JavaScript.
+import argparse, concurrent.futures, datetime, hashlib, os, re, shutil, subprocess, sys, tempfile, time
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(VS, 'src', 'vs')
+CORPUS_VS = os.path.join(SRC, 'toolchain', 'corpus.vs')
+ARTIFACT = os.path.abspath(os.environ.get('VALUESCRIPT_PATH') or os.path.join(SRC, 'kernel', 'wasm', 'valuescript.wasm'))
+WASMTIME = os.environ.get('WASMTIME_BIN', 'wasmtime')
+RUN = ['run', '-W', 'threads=y', '-W', 'shared-memory=y', '-W', 'exceptions=y', '-W', 'max-wasm-stack=67108864']
+CEILING = 32768                      # the slab's pages: 2 GiB
+WALL_MARGIN = 2048                   # a death within 128 MB of the ceiling is the wall (the heaviest forms take more)
+
+V_RE = re.compile(r'^V (\d+) (\d+) (\d+)(?: (.*))?$')
+X_RE = re.compile(r'^X (\d+) 0 (\d+)(?: (.*))?$')
+P_RE = re.compile(r'^P (\d+) (\d+) (\d+) (\d+)')
+FN_RE = re.compile(r'<wasm function (\d+)>')
+
+
+def now_et():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %I:%M:%S %p ET')
+    except Exception:
+        return datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')
+
+
+def roster():
+    """[(namespace, path under vs/src/vs)] — vs.toolchain.corpus `files`, in its order"""
+    text = open(CORPUS_VS, encoding='utf-8').read()
+    rows = re.findall(r'\["([\w.\-]+)" "vs/src/vs/([^"]+\.vs)"\]', text)
+    if not rows:
+        sys.exit('corpus-emit: no `files` rows in %s' % CORPUS_VS)
+    return rows
+
+
+# ── the forms of a source ───────────────────────────────────────────────────────────────────────────────────────
+DELIM = set(' \t\r\n,()[]{};"')
+SKIP = set(' \t\r\n,#\'`~@^')
+
+
+def top_forms(s):
+    """[(offset, line)] of every top-level form: the reader's boundaries — strings across lines, `;` comments, `\\`
+    escapes and character literals, nesting (vs-wasm-leg's form_starts, which cuts the windowed compile's windows)"""
+    out, d, i, n, line = [], 0, 0, len(s), 1
+    while i < n:
+        c = s[i]
+        if c == '\n':
+            line += 1; i += 1; continue
+        if c == ';':
+            j = s.find('\n', i); i = n if j < 0 else j; continue
+        if c == '"':
+            if d == 0: out.append((i, line))
+            i += 1
+            while i < n and s[i] != '"':
+                if s[i] == '\\': i += 1
+                if i < n and s[i] == '\n': line += 1
+                i += 1
+            i += 1; continue
+        if c == '\\':
+            if d == 0: out.append((i, line))
+            if i + 1 < n and s[i + 1] == '\n': line += 1
+            i += 2; continue
+        if c in '([{':
+            if d == 0: out.append((i, line))
+            d += 1; i += 1; continue
+        if c in ')]}':
+            d -= 1; i += 1; continue
+        if d == 0 and c not in SKIP:
+            out.append((i, line))
+            while i + 1 < n and s[i + 1] not in DELIM: i += 1
+        i += 1
+    return out
+
+
+def head_and_name(s, o):
+    """the head token of the list form at o and the token after it (metadata skipped): `defn` `emit-node`"""
+    n = len(s)
+    if s[o] != '(':
+        return '-', s[o:o + 24].split('\n')[0]
+
+    def ws(i):
+        while i < n:
+            if s[i] in ' \t\r\n,': i += 1
+            elif s[i] == ';':
+                j = s.find('\n', i); i = n if j < 0 else j
+            else: break
+        return i
+
+    def tok(i):
+        j = i
+        while j < n and s[j] not in DELIM: j += 1
+        return s[i:j], j
+
+    def balanced(i):                      # past the {…} / […] / (…) opening at i
+        d = 0
+        while i < n:
+            c = s[i]
+            if c == '"':
+                i += 1
+                while i < n and s[i] != '"':
+                    if s[i] == '\\': i += 1
+                    i += 1
+            elif c in '([{': d += 1
+            elif c in ')]}':
+                d -= 1
+                if d == 0: return i + 1
+            i += 1
+        return n
+
+    i = ws(o + 1); head, i = tok(i); i = ws(i)
+    while i < n and s[i] == '^':
+        i += 1
+        i = balanced(i) if i < n and s[i] in '([{' else tok(i)[1]
+        i = ws(i)
+    name = tok(i)[0] if i < n and s[i] not in '([{"' else '-'
+    return head or '-', name or '-'
+
+
+# ── one process ─────────────────────────────────────────────────────────────────────────────────────────────────
+NAMES = {}
+
+
+def load_names():
+    p = os.path.splitext(ARTIFACT)[0] + '.names'
+    if os.path.isfile(p):
+        for l in open(p, encoding='utf-8', errors='replace'):
+            k, _, v = l.rstrip('\n').partition('\t')
+            if k.isdigit(): NAMES[int(k)] = v
+
+
+def symbolize(t):
+    return FN_RE.sub(lambda m: NAMES.get(int(m.group(1)), m.group(0)), t)
+
+
+def trap_of(err):
+    """wasmtime's own lines (not the compile's V / W / X / P / N rows): the trap and its first frames, symbolized"""
+    lines = [l for l in err.splitlines() if not re.match(r'^[VWXPNL] ', l) and not l.startswith('LINK-')]
+    trap = next((l.strip() for l in lines if 'wasm trap' in l or 'trap:' in l), '')
+    frames = [symbolize(l.strip()) for l in lines if re.match(r'^\s*\d+: +0x[0-9a-f]+ - ', l)]
+    if not trap:
+        trap = next((l.strip() for l in lines if l.strip().startswith('Error') or 'error' in l.lower()), '')
+    return trap, frames
+
+
+def run_compile(posture, wd, stem, window, timeout):
+    """one compile process over <wd>/<stem>.vs (window: (start, count) or None) -> a dict of what it printed. A window
+    runs in a directory of its own (<wd>/run.w<start>, removed after): the windows of one file run at once, and each
+    writes its modules m<k>.wasm where it runs — in one shared directory they overwrote each other's and one window's
+    cleanup removed the files another was listing (MEASURED: FileNotFoundError on core.vs, --window 64 -j 4)"""
+    rd = wd
+    if window:
+        rd = os.path.join(wd, 'run.w%d' % window[0]); os.makedirs(rd, exist_ok=True)
+        shutil.copyfile(os.path.join(wd, stem + '.vs'), os.path.join(rd, stem + '.vs'))
+    argv = [WASMTIME, *RUN, '--dir', rd + '::/', ARTIFACT, 'compile']
+    if posture == 'pair': argv.append('pair')
+    if window: argv.append('w%d:%d' % window)
+    argv.append(stem + '.vs')
+    tag = '' if not window else '.w%d' % window[0]
+    t0 = time.time()
+    try:
+        with open(os.path.join(wd, 'out%s.txt' % tag), 'wb') as fo, open(os.path.join(wd, 'err%s.txt' % tag), 'wb') as fe:
+            rc = subprocess.run(argv, cwd=rd, stdout=fo, stderr=fe, timeout=timeout).returncode
+        timed_out = False
+    except subprocess.TimeoutExpired:
+        rc, timed_out = 124, True
+    wall = time.time() - t0
+    out = open(os.path.join(wd, 'out%s.txt' % tag), encoding='utf-8', errors='replace').read()
+    err = open(os.path.join(wd, 'err%s.txt' % tag), encoding='utf-8', errors='replace').read()
+    receipts = [int(l) for l in out.splitlines() if l.strip().isdigit()]
+    vrows, xrow, prow = {}, None, None
+    for l in err.splitlines():
+        m = V_RE.match(l)
+        if m:
+            vrows[int(m.group(1))] = (int(m.group(2)), int(m.group(3)), m.group(4) or '')
+            continue
+        m = X_RE.match(l)
+        if m: xrow = (int(m.group(1)), int(m.group(2)), m.group(3) or ''); continue
+        m = P_RE.match(l)
+        if m: prow = tuple(int(g) for g in m.groups())
+    trap, frames = trap_of(err) if rc != 0 else ('', [])
+    # modules the pair posture wrote: their bytes are the run's output, the counts are its receipt — drop the files
+    if rd != wd:
+        shutil.rmtree(rd, ignore_errors=True)
+    else:
+        for f in os.listdir(wd):
+            if re.match(r'^m\d+\.wasm$', f): os.unlink(os.path.join(wd, f))
+    return dict(argv=argv, rc=rc, timed_out=timed_out, wall=wall, receipts=receipts, vrows=vrows, xrow=xrow,
+                prow=prow, trap=trap, frames=frames)
+
+
+def verdict(r, nforms, start=0):
+    """the verdict of one process over forms [start, nforms) -> (verdict, detail dict)"""
+    rc, rcp, vrows = r['rc'], r['receipts'], r['vrows']
+    gaps = sorted(i for i, v in vrows.items() if v[0] == 0)
+    if r['timed_out']:
+        return 'TIME', dict(stage=len(rcp) + 1)
+    if r['xrow'] is not None:
+        return 'X', dict(stage=r['xrow'][0], pages=r['xrow'][1], name=r['xrow'][2])
+    if rc == 0 and len(rcp) >= 4:
+        missing = [i for i in range(start, nforms) if i not in vrows]
+        if missing:
+            return 'DIED', dict(stage=4, form=missing[0], why='rc 0 with %d forms unreported' % len(missing))
+        return ('GAPS' if gaps else 'WHOLE'), dict(gaps=gaps)
+    stage = len(rcp) + 1                  # the stage the process was in when it died
+    if stage == 4:
+        done = sorted(vrows)
+        form = (done[-1] + 1) if done else start
+        before = vrows[done[-1]][1] if done else None
+        wall = rc == 70 or (before is not None and before >= CEILING - WALL_MARGIN)
+        return ('WALL' if wall else 'DIED'), dict(stage=4, form=form, pages_before=before, gaps=gaps)
+    return 'DIED', dict(stage=stage)
+
+
+def describe_form(forms, src, i):
+    if i is None or i >= len(forms): return '-'
+    o, line = forms[i]
+    head, name = head_and_name(src, o)
+    return '%d (%s %s, line %d)' % (i, head, name, line)
+
+
+def measure(path, posture, window, outdir, timeout, pool):
+    """one corpus file -> its row (a dict)"""
+    stem = os.path.splitext(os.path.basename(path))[0]
+    wd = os.path.join(outdir, path.replace('/', '__')[:-3])
+    shutil.rmtree(wd, ignore_errors=True); os.makedirs(wd)
+    shutil.copyfile(os.path.join(SRC, path), os.path.join(wd, stem + '.vs'))
+    src = open(os.path.join(SRC, path), encoding='utf-8', errors='replace').read()
+    forms = top_forms(src)
+    t0 = time.time()
+    runs = []
+    if not window:
+        runs.append((0, run_compile(posture, wd, stem, None, timeout)))
+    else:
+        first = run_compile(posture, wd, stem, (0, window), timeout)
+        runs.append((0, first))
+        nf = first['receipts'][0] if first['receipts'] else len(forms)
+        starts = list(range(window, nf, window))
+        for s, r in zip(starts, pool.map(lambda s: run_compile(posture, wd, stem, (s, window), timeout), starts)):
+            runs.append((s, r))
+    wall = time.time() - t0
+    # the file's verdict: the one process's, or the first window that is not WHOLE / GAPS (in form order)
+    nread = next((r['receipts'][0] for _, r in runs if r['receipts']), None)
+    vrows = {}
+    for _, r in runs: vrows.update(r['vrows'])
+    v, det, bad = 'WHOLE', {}, None
+    for s, r in runs:
+        end = nread if nread is not None else len(forms)
+        if window: end = min(end, s + window)
+        rv, rd = verdict(r, end, s)
+        if rv not in ('WHOLE', 'GAPS'):
+            v, det, bad = rv, rd, r
+            break
+    gaps = sorted(i for i, x in vrows.items() if x[0] == 0)
+    if v == 'WHOLE' and gaps: v = 'GAPS'
+    if v == 'WHOLE' and nread is not None and len(vrows) != nread:
+        v, det = 'DIED', dict(stage=4, form=next(i for i in range(nread) if i not in vrows), why='forms unreported')
+    # the form table: index · line · head · name · bytes · pages · delta · why
+    rows, prev = [], None
+    for i in range(max([len(forms)] + [k + 1 for k in vrows])):
+        o, line = forms[i] if i < len(forms) else (None, 0)
+        head, name = head_and_name(src, o) if o is not None else ('?', '?')
+        b, p, why = vrows.get(i, (None, None, ''))
+        delta = (p - prev) if (p is not None and prev is not None) else ''
+        if p is not None: prev = p
+        rows.append((i, line, head, name, '' if b is None else b, '' if p is None else p, delta, why))
+    with open(os.path.join(outdir, '%s.forms.tsv' % path.replace('/', '__')[:-3]), 'w') as f:
+        f.write('form\tline\thead\tname\tbytes\tpages\tdelta\ttrip\n')
+        for row in rows: f.write('\t'.join(str(x) for x in row) + '\n')
+    emitted = sum(1 for x in vrows.values() if x[0] > 0)
+    peak = max([x[1] for x in vrows.values()] or [0])
+    deltas = sorted(((row[6], row[0]) for row in rows if row[6] != ''), reverse=True)[:3]
+    return dict(path=path, verdict=v, det=det, bad=bad, nread=nread, nforms=len(forms), emitted=emitted, gaps=gaps,
+                vrows=vrows, peak=peak, heavy=deltas, wall=wall, runs=len(runs), forms=forms, src=src,
+                receipts=runs[0][1]['receipts'], prow=runs[0][1]['prow'])
+
+
+def row_text(r, window):
+    p, v, det = r['path'], r['verdict'], r['det']
+    head = '  %-20s %7d B  %-5s' % (p, os.path.getsize(os.path.join(SRC, p)), v)
+    forms = 'forms=%s/%s' % (r['emitted'], r['nread'] if r['nread'] is not None else '?')
+    parts = [forms, 'peak=%d' % r['peak'], 'wall=%ds' % round(r['wall'])]
+    if window: parts.append('windows=%dx%d' % (r['runs'], window))
+    if r['heavy']:
+        parts.append('heaviest=' + ','.join('%s:+%d' % (describe_form(r['forms'], r['src'], i).split(' ', 1)[1].split(',')[0].strip('('), d)
+                                            for d, i in r['heavy']))
+    lines = [head + ' ' + ' '.join(parts)]
+    if r['gaps']:
+        for i in r['gaps'][:40]:
+            lines.append('      gap   form %s trip=%s' % (describe_form(r['forms'], r['src'], i), r['vrows'][i][2] or '?'))
+        if len(r['gaps']) > 40: lines.append('      … %d gaps in all' % len(r['gaps']))
+    if v in ('WALL', 'DIED', 'TIME'):
+        st = det.get('stage')
+        what = {1: 'read', 2: 'analyze', 3: 'ir', 4: 'emit'}.get(st, '?')
+        msg = '      %s in %s' % ({'WALL': 'died at the slab wall', 'DIED': 'died', 'TIME': 'timed out'}[v], what)
+        if st == 4 and 'form' in det:
+            msg += ' at form %s' % describe_form(r['forms'], r['src'], det['form'])
+            if det.get('pages_before') is not None:
+                msg += '; the form before it left %d of %d pages' % (det['pages_before'], CEILING)
+        if det.get('why'): msg += ' (%s)' % det['why']
+        lines.append(msg)
+        b = r['bad']
+        if b is not None:
+            lines.append('      rc=%d trap: %s' % (b['rc'], b['trap'] or '-'))
+            for fr in b['frames'][:8]: lines.append('        ' + fr)
+    if v == 'X':
+        lines.append('      trip thrown in %s: %s (pages %d)' % ({2: 'analyze', 3: 'ir'}.get(det['stage'], '?'), det['name'], det['pages']))
+    return '\n'.join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser(description='per-file one-process emit over the corpus', add_help=True)
+    ap.add_argument('--posture', choices=['pair', 'plain'], default='pair')
+    ap.add_argument('--window', type=int, default=0)
+    ap.add_argument('-j', type=int, default=2)
+    ap.add_argument('--timeout', type=int, default=1800)
+    ap.add_argument('--out', default='')
+    ap.add_argument('files', nargs='*')
+    a = ap.parse_args()
+    if not os.path.isfile(ARTIFACT): print('corpus-emit: no builder at %s' % ARTIFACT, file=sys.stderr); return 2
+    if not shutil.which(WASMTIME): print('corpus-emit: wasmtime absent (%s)' % WASMTIME, file=sys.stderr); return 2
+    paths = [p for _, p in roster()]
+    if a.files:
+        bad = [f for f in a.files if f not in paths]
+        if bad: print('corpus-emit: not corpus files: %s (the roster: %s)' % (' '.join(bad), ' '.join(paths)), file=sys.stderr); return 2
+        paths = [p for p in paths if p in a.files]
+    outdir = os.path.abspath(a.out) if a.out else tempfile.mkdtemp(prefix='corpus-emit.')
+    os.makedirs(outdir, exist_ok=True)
+    load_names()
+    sha = hashlib.sha256(open(ARTIFACT, 'rb').read()).hexdigest()
+    print('corpus-emit: posture=%s%s artifact=%s sha=%s files=%d out=%s (%s)' % (
+        a.posture, ' windows=%d' % a.window if a.window else '', os.path.relpath(ARTIFACT, VS), sha[:16], len(paths),
+        outdir, now_et()), flush=True)
+    t0 = time.time()
+    rows = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.j)) as wpool, \
+         concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.j)) as fpool:
+        futs = {fpool.submit(measure, p, a.posture, a.window, outdir, a.timeout, wpool): p for p in paths}
+        for f in concurrent.futures.as_completed(futs):
+            r = f.result(); rows[r['path']] = r
+            print(row_text(r, a.window), flush=True)
+    whole = [p for p in paths if rows[p]['verdict'] == 'WHOLE']
+    count = lambda v: sum(1 for p in paths if rows[p]['verdict'] == v)
+    emitted = sum(rows[p]['emitted'] for p in paths)
+    read = sum(rows[p]['nread'] or 0 for p in paths)
+    with open(os.path.join(outdir, 'rows.tsv'), 'w') as f:
+        f.write('file\tverdict\temitted\tread\tgaps\tpeak\twall_s\n')
+        for p in paths:
+            r = rows[p]
+            f.write('%s\t%s\t%d\t%s\t%d\t%d\t%d\n' % (p, r['verdict'], r['emitted'], r['nread'], len(r['gaps']), r['peak'], round(r['wall'])))
+    line = 'CORPUS-EMIT: posture=%s%s artifact=%s sha=%s corpus-emit=%d/%d forms=%d/%d whole=%d gaps=%d wall=%d died=%d x=%d time=%d%s (%s, %ds)' % (
+        a.posture, ' windows=%d' % a.window if a.window else '', os.path.basename(ARTIFACT), sha[:16], len(whole), len(paths),
+        emitted, read, len(whole), count('GAPS'), count('WALL'), count('DIED'), count('X'), count('TIME'),
+        '' if len(paths) == len(roster()) else ' subset', now_et(), round(time.time() - t0))
+    print(line)
+    with open(os.path.join(outdir, 'metric.txt'), 'w') as f: f.write(line + '\n')
+    return 0 if len(whole) == len(paths) else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

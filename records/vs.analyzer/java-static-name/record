@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/java-static-name
+source src/vs/analyzer.vs
+span sha256:b0ab91396d6854119b9df1bd28cedbad0dfa8c76cf816bde1bdae9604212368a 483
+module fn fn.wasm sha256:6682dcd04d7609e7941ee8c00ef6f1b8f566f5b2c7c32cd8453aeeed88fa504e 1745 kind=1
+leaf fn 0 "/"
+leaf fn 1 "vs.analyzer-scope/nsc-name"
+leaf fn 2 "vs."
+leaf fn 3 "vs.analyzer/cljs-lowering?"
+leaf fn 4 "vs.analyzer-scope/java-arm?"
+leaf fn 5 "vs.analyzer-scope/nsc-import-get"
+leaf fn 6 "vs.analyzer-scope/java-implicit-import"
+leaf fn 7 "java.lang.Class"
+leaf fn 8 "values-equal"
+leaf fn 9 "forName"
+leaf fn 10 "vs.interop/for-name"
+inline vs.analyzer/java-lowering?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

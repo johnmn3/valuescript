@@ -1,0 +1,34 @@
+vs-record 1
+name vs.core/task-loop!
+source src/vs/core.vs
+span sha256:1425317a78e3d6e53bea1b5f7aabd513056192d87c52ae3fa8523fb41dbe048a 650
+module fn fn.wasm sha256:033db40d8389be84c24a007d43281481f776e66c5b03a1ebaa4c0051ba74a421 2643 kind=1
+leaf fn 0 "vs.core/task-run-micro!"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-call0"
+leaf fn 3 "vs.core/rt-truthy?"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/task-earliest"
+leaf fn 6 " vs-task-host"
+leaf fn 7 "vs.core/rt-var-find"
+leaf fn 8 "vs.core/rt-atom-new"
+leaf fn 9 "vs.core/rt-var-put-absent!"
+leaf fn 10 "vs.core/deref"
+leaf fn 11 "\x02:pending?"
+leaf fn 12 "vs.core/-c2-get3"
+leaf fn 13 "\x02:wait"
+leaf fn 14 "vs.core/rt-call1"
+leaf fn 15 "System/currentTimeMillis"
+leaf fn 16 " vs-task-timers"
+leaf fn 17 "vs.core/rt-vec0"
+leaf fn 18 "vs.core/rt-seqat"
+leaf fn 19 "vs.core/task-fire!"
+leaf fn 20 " vs-task-sleep"
+leaf fn 21 "Thread/sleep"
+inline vs.core/task-host-pending?
+inline vs.core/task-host-wait!
+inline vs.core/task-now
+inline vs.core/task-sleep!
+inline vs.core/task-timers
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

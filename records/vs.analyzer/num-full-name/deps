@@ -1,0 +1,7 @@
+string-starts-with?
+substring-from
+vs.analyzer/num-name
+vs.analyzer/num-ns?
+vs.analyzer/num-predicate-name
+vs.macros/cond-core
+vs.macros/defn-core

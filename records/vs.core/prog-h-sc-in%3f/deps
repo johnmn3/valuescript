@@ -1,0 +1,5 @@
+vs.core/prog-h-sc-key
+vs.core/rt-call2
+vs.core/rt-sorted-compare
+vs.core/rt-truthy?
+vs.macros/defn-core

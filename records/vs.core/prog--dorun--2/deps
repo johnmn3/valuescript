@@ -1,0 +1,6 @@
+vs.core/prog--seq
+vs.core/prog-h-lzdrop
+vs.core/rt-idx
+vs.core/rt-lazy?
+vs.core/rt-nil
+vs.macros/defn-core

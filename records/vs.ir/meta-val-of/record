@@ -1,0 +1,18 @@
+vs-record 1
+name vs.ir/meta-val-of
+source src/vs/ir.vs
+span sha256:5c6371e5525a4a59ce8018ab811b574b02fa7cdbd603f85ae6443749b9ec16ff 49
+module fn fn.wasm sha256:07699b8b5b806446261e2837b0691816fadc181a3c570c20af36c606603e201c 1272 kind=1
+leaf fn 0 "v"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.ir/__vs-irLitTrue"
+leaf fn 3 "vs.ir/__vs-irLitFalse"
+leaf fn 4 "vs.ir/__vs-isInt"
+leaf fn 5 "vs.ir/__vs-irLitInt"
+leaf fn 6 "vs.ir/__vs-toJsForm"
+leaf fn 7 "vs.ir/vs-encode-quoted-form"
+leaf fn 8 "vs.ir/__vs-irQuoteFromEncoded"
+leaf fn 9 "vs.ir/__vs-metaStrNode"
+inline vs.ir/vs-emit-meta-val
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

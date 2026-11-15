@@ -1,0 +1,42 @@
+vs-record 1
+name vs.jit-wasm/w5-ah-locals
+source src/vs/jit_wasm.vs
+span sha256:fef73b702d254b470c877ad8242fa72c5723b33382d7c0ff1f157b21c9dcab1e 1108
+module fn fn.wasm sha256:277fcae435a402e0dd23064bd8e63197ec511965f52ed68020485da1b8388826 6819 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.jit-wasm/w5-ah-cand-kind?"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 8 "vs.jit-wasm/frame-create"
+leaf fn 9 "vs.jit-wasm/-ACCB-TK"
+leaf fn 10 "vs.jit-wasm/w5-env-get"
+leaf fn 11 "greater-than"
+leaf fn 12 "vs.jit-wasm/numbox-scratch"
+leaf fn 13 "vs.jit-wasm/w5-ah-numeric-callee?"
+leaf fn 14 "fn"
+leaf fn 15 "vs.jit-wasm/-wsrn"
+leaf fn 16 "vs.jit-wasm/w7i-tail-after-slash"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.jit-wasm/w5-guard-count"
+leaf fn 19 "vs.jit-wasm/w5-hold-scalar-node?"
+leaf fn 20 "vs.jit-wasm/-acc-append"
+leaf fn 21 "conj"
+leaf fn 22 "count"
+inline vs.jit-wasm/-vconj
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vempty
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-ah-base
+inline vs.jit-wasm/w5-ah-cand?
+inline vs.jit-wasm/w5-ah-depth
+inline vs.jit-wasm/w5-ah-k
+inline vs.jit-wasm/w5-ah-noreturn-callee?
+inline vs.jit-wasm/w5-hold-fi
+inline vs.jit-wasm/w5-sc-k
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,7 @@
+vs.analyzer/opt-def-name
+vs.analyzer/opt-struct-path
+vs.analyzer/rt-loc-link
+vs.analyzer/set-property
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core

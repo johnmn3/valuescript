@@ -1,0 +1,14 @@
++
+<
+not
+vs.form-runtime/formCount
+vs.macros/-even?
+vs.macros/-form-conj2
+vs.macros/-list3
+vs.macros/-make-vector
+vs.macros/-throw-err
+vs.macros/-vec2
+vs.macros/cond-thread-step
+vs.macros/defn-core
+vs.macros/tmp-sym
+vs.reader-host/sym

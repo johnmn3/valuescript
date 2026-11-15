@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# lazy-speed <new-pair-dir> <previous-pair-dir> <work-dir> [runs] — lazy-seq REALIZATION, timed the way THE SPEED GATE
+# (toolchain/speed-gate) times its probe: toolchain/lazy-probe.vs compiled once by each pair (vs-wasm-leg --tool, the
+# content-keyed tool cache), each module run under the gate's wasmtime words over inputs of 10^4, 10^5 and 10^6 bytes
+# (n = the input's byte count), date +%s.%N around each run, RUNS rounds (default 3), new and previous alternating within
+# every size. G1 Y5 (D1-2 item 5: "put lazy-seq realization in the speed gate. If it measures slower, bring the number to
+# the coordinator"). Every run's line must carry the closed-form checksums (a = n(n-1)/2, b = n(n+1)/2, c = floor(n/2)),
+# else exit 3 (unmeasured is never a number). Prints one line a run, then per size:
+#   LAZY-SPEED n=<n>: new <sha16> <s> s · previous <sha16> <s> s · ratio <new/previous> (fastest of RUNS each)
+# It reports; it decides nothing (no tolerance, no STOP): a ratio above 1 is a number for the coordinator.
+set -uo pipefail
+[ $# -ge 3 ] || { echo "usage: lazy-speed <new-pair-dir> <previous-pair-dir> <work-dir> [runs]" >&2; exit 2; }
+NEW="$(cd "$1" && pwd)"; PREV="$(cd "$2" && pwd)"; W="$(mkdir -p "$3/lazy-speed" && cd "$3/lazy-speed" && pwd)"
+RUNS=${4:-3}
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+WASMTIME=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+SIZES="10000 100000 1000000"
+sha16() { sha256sum < "$1" | cut -c1-16; }
+secs() { awk -v a="$1" -v b="$2" 'BEGIN{printf "%.3f", b-a}'; }
+for n in $SIZES; do
+  yes 'vs speed probe: the same 1,000,000 bytes on every landing' | head -c $n > "$W/in-$n"
+done
+compile() {   # compile <pair-dir> <who>
+  local t0 c rc; t0=$(date +%s.%N)
+  c=$(VALUESCRIPT_PATH="$1/valuescript.wasm" VALUESCRIPT_CORE_PATH="$1/valuescript-core.wasm" \
+        bash "$VS/scripts/vs-wasm-leg" --tool lazy-probe 2> "$W/compile-$2.log" | tail -1); rc=$?
+  { [ $rc = 0 ] && [ -s "$c" ] && cp "$c" "$W/probe-$2.wasm"; } || { echo "LAZY-SPEED: UNMEASURED — the $2 pair cannot compile the probe (rc=$rc, $W/compile-$2.log)"; exit 3; }
+  echo "compile by $2 ($(sha16 "$1/valuescript.wasm")): $(secs $t0 $(date +%s.%N)) s, probe $(sha16 "$W/probe-$2.wasm")"
+}
+compile "$NEW" new
+compile "$PREV" previous
+declare -A best
+for i in $(seq 1 "$RUNS"); do
+  for n in $SIZES; do
+    want="lazy-probe n=$n a=$(( n * (n - 1) / 2 )) b=$(( n * (n + 1) / 2 )) c=$(( n / 2 ))"
+    for who in new previous; do
+      t0=$(date +%s.%N)
+      out=$("${WASMTIME[@]}" --dir "$W"::/ "$W/probe-$who.wasm" "in-$n" 2> "$W/run-$who-$n.err" | tail -1)
+      t=$(secs $t0 $(date +%s.%N))
+      [ "$out" = "$want" ] || { echo "LAZY-SPEED: UNMEASURED — run $i n=$n by the $who pair printed '$out', not '$want' ($W/run-$who-$n.err)"; exit 3; }
+      echo "run $i n=$n $who: $t s"
+      k="$who-$n"; best[$k]=$(awk -v a="${best[$k]:-}" -v b=$t 'BEGIN{print (a=="" || b<a) ? b : a}')
+    done
+  done
+done
+for n in $SIZES; do
+  echo "LAZY-SPEED n=$n: new $(sha16 "$NEW/valuescript.wasm") ${best[new-$n]} s · previous $(sha16 "$PREV/valuescript.wasm") ${best[previous-$n]} s · ratio $(awk -v a="${best[new-$n]}" -v b="${best[previous-$n]}" 'BEGIN{printf "%.2f", a/b}') (fastest of $RUNS each)"
+done

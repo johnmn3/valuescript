@@ -1,0 +1,3 @@
+vs.jit-wasm/call-arg
+vs.macros/defn-core
+vs.wasm.backend/d-w6k-emit-int-off

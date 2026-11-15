@@ -1,0 +1,11 @@
++
+<
+vs.core/prog-h-doc-chunk
+vs.core/prog-h-doc-chunks
+vs.core/prog-h-doc-rec
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-str-find
+vs.core/rt-strlen
+vs.macros/defn-core

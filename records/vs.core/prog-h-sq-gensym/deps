@@ -1,0 +1,14 @@
+-
+vs.core/-c2-get3
+vs.core/prog-h-str1
+vs.core/rt-atom-peek
+vs.core/rt-atom-write!
+vs.core/rt-gensym-next
+vs.core/rt-mksym2
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-passoc
+vs.core/rt-scat
+vs.core/rt-ssub
+vs.core/rt-strlen
+vs.macros/defn-core

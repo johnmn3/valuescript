@@ -1,0 +1,10 @@
+=
+vs.jit-wasm/emit-gap
+vs.jit-wasm/ir-call-fn
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/wclo-apply-module-for
+vs.jit-wasm/wclo-capture-module-for
+vs.jit-wasm/wclo-letfn-module-for
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

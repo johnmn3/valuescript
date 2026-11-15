@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+# check-mesh-hooks — the mesh hooks stay CALLS (L05 M1). transform.py rewires, by name, the serial placeholders core.vs
+# and thread.vs define (transform.py HOOKS, PRIM_HOOKS) to its thread primitives. THE INLINER (program_runtime.vs,
+# "THE INLINER") copies the body of a small defn into every same-namespace def root compiled AFTER it, so a placeholder
+# defined before a caller reaches that caller as its constant and no rewire can find it (MEASURED 2026-10-13: core.vs's
+# prog-h-vfuture-slot-poll inlined as -1 into prog-h-vfuture-deref-slot; `@` of a mesh future spun until out of memory).
+# A `declare` does not help: only the definition order does (the L05 audit's probe). So, per file:
+#   every hook the file defines is defined AFTER every top-level form that names it (the `declare` aside);
+#   every caller transform.py's HOOK_CALLERS names in this file exists and names its hook;
+#   every hook HOOKS / PRIM_HOOKS names for this namespace is defined in it;
+#   a name transform.py rewires by name without listing it in HOOKS (a HOOK_CALLERS key, prog--available-processors--0) is
+#   held to the same definition-order rule (L06 round 3, N4b);
+#   no `prog-h-*` helper row is named as a fn VALUE (L06 round 3, N-nil2): such a row has no public name, and used as a value
+#   it is a nil fn through a link (MEASURED 2026-10-14 on chain15's gen2: `(mapv prog-h-future-join [1 2])` NullPointerException).
+#   A value use is an occurrence of the symbol whose previous non-blank character is not `(` and which is no defn/declare name.
+# Prints `CHECK-MESH-HOOKS: <file> hooks=<n> callers=<k> -> OK|FAILED` per file; exit 0 OK, 1 a rule failed, 2 usage.
+# python3 only; reads transform.py's tables and corpus-emit's top-level form reader.
+import importlib.machinery, importlib.util, os, re, sys
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def load(name, path):
+    loader = importlib.machinery.SourceFileLoader(name, path)
+    spec = importlib.util.spec_from_loader(name, loader)
+    mod = importlib.util.module_from_spec(spec)
+    loader.exec_module(mod)
+    return mod
+
+
+if len(sys.argv) > 1:
+    print('usage: check-mesh-hooks', file=sys.stderr)
+    sys.exit(2)
+T = load('transform', os.path.join(VS, 'wasm-threads', 'transform.py'))
+CE = load('corpus_emit', os.path.join(VS, 'scripts', 'corpus-emit'))
+FILES = {'vs.core': 'src/vs/core.vs', 'vs.thread': 'src/vs/thread.vs'}
+SYM = r'(?<![\w\-?!*<>=/.+&%$]){}(?![\w\-?!*<>=/.+&%$])'
+
+
+def strip(text):
+    """the form's code: `;` comments and string literals blanked (a docstring naming a hook is no call)"""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if c == ';':
+            j = text.find('\n', i)
+            i = n if j < 0 else j
+            continue
+        if c == '"':
+            j = i + 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == '\\' else 1
+            out.append('""')
+            i = j + 1
+            continue
+        if c == '\\':
+            out.append(text[i:i + 2])
+            i += 2
+            continue
+        out.append(c)
+        i += 1
+    return ''.join(out)
+
+
+bad = 0
+for ns, rel in FILES.items():
+    src = open(os.path.join(VS, rel)).read()
+    starts = [o for o, _ in CE.top_forms(src)] + [len(src)]
+    forms = [(starts[k], strip(src[starts[k]:starts[k + 1]])) for k in range(len(starts) - 1)]
+    line = lambda off: src.count('\n', 0, off) + 1
+    hooks = [h.split('/', 1)[1] for h in list(T.HOOKS) + list(T.PRIM_HOOKS) + list(T.HOOK_CALLERS) if h.startswith(ns + '/')]
+    hooks = list(dict.fromkeys(hooks))
+    errs = []
+    defidx = {}
+    for h in hooks:
+        d = [k for k, (_, f) in enumerate(forms) if re.match(r'\(defn-?\s+' + re.escape(h) + r'[\s\[(]', f)]
+        if not d:
+            errs.append(f'{h}: no defn in {rel} (transform.py rewires it)')
+            continue
+        defidx[h] = d[0]
+        pat = re.compile(SYM.format(re.escape(h)))
+        for k, (off, f) in enumerate(forms):
+            if k == d[0] or f.startswith('(declare'):
+                continue
+            if k > d[0] and pat.search(f):
+                head = f.split(None, 2)[1] if len(f.split(None, 2)) > 1 else '?'
+                errs.append(f'{h} (defined at line {line(forms[d[0]][0])}) is named by `{head}` at line {line(off)}, '
+                            f'AFTER its definition: THE INLINER copies it there; define the hook after every caller')
+    # THE LEAVES (B-11): a leaf hook (transform.py LEAF_OF's value, `<hook>*`) is named by its public hook's form and by no
+    # other form of the file — a second caller compiled after the leaf would carry the leaf's constant (THE INLINER), and
+    # that caller's copy no rewire can reach. The public hook's own body must be exactly that one call.
+    for hq, lq in T.LEAF_OF.items():
+        if not hq.startswith(ns + '/'):
+            continue
+        h, l = hq.split('/', 1)[1], lq.split('/', 1)[1]
+        if l not in defidx or h not in defidx:
+            continue
+        pat = re.compile(SYM.format(re.escape(l)))
+        for k, (off, f) in enumerate(forms):
+            if k == defidx[l] or f.startswith('(declare'):
+                continue
+            if pat.search(f) and k != defidx[h]:
+                head = f.split(None, 2)[1] if len(f.split(None, 2)) > 1 else '?'
+                errs.append(f'{l} (a leaf) is named by `{head}` at line {line(off)}: only its public hook {h} may call a leaf')
+        hf = forms[defidx[h]][1]
+        if not re.search(r'\(' + re.escape(l) + r'[\s)]', hf):
+            errs.append(f'{h} (defined at line {line(forms[defidx[h]][0])}) does not call its leaf {l}: a public hook\'s body is one call to its leaf')
+        if defidx[l] < defidx[h]:
+            errs.append(f'{l} (line {line(forms[defidx[l]][0])}) is defined BEFORE its public hook {h} (line {line(forms[defidx[h]][0])}): THE INLINER would fold the leaf into the hook')
+    ncallers = 0
+    for hq, callers in T.HOOK_CALLERS.items():
+        if not hq.startswith(ns + '/'):
+            continue
+        h = hq.split('/', 1)[1]
+        for cq in callers:
+            c = cq.split('/', 1)[1]
+            cf = [f for _, f in forms if re.match(r'\(defn-?\s+' + re.escape(c) + r'[\s\[(]', f)]
+            if not cf:
+                errs.append(f'HOOK_CALLERS names {cq}, which {rel} does not define')
+                continue
+            ncallers += 1
+            if not re.search(SYM.format(re.escape(h)), cf[0]):
+                errs.append(f'HOOK_CALLERS names {cq} as a caller of {h}, but its body does not name {h}')
+    # no prog-h-* helper row as a fn value
+    nvalue = 0
+    for off, f in forms:
+        if f.startswith('(declare'):
+            continue
+        for m in re.finditer(r'(?<![\w\-?!*<>=/.+&%$])prog-h-[\w\-?!*<>=+&%$]*', f):
+            before = f[:m.start()].rstrip()
+            if before.endswith('(') or re.search(r'\((defn-?|defmacro|def)$', before):
+                continue
+            nvalue += 1
+            errs.append(f'{m.group(0)} is named as a fn VALUE at line {line(off) + f[:m.start()].count(chr(10))}: a prog-h-* row '
+                        f'(no public name) used as a value is a nil fn through a link; CALL it (in a lambda if it must be passed)')
+    for e in errs:
+        print(f'  {rel}: {e}')
+    bad += len(errs)
+    print(f'CHECK-MESH-HOOKS: {rel} hooks={len(hooks)} callers={ncallers} values={nvalue} -> {"FAILED" if errs else "OK"}')
+sys.exit(1 if bad else 0)

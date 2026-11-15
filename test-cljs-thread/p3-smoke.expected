@@ -1,0 +1,11 @@
+future-str hello
+future-kw :done
+future-vec [1 [2 3] {:a "x"}]
+in-basic 3
+in-conveyed 42
+in-kw :kw
+in-vec [1 [2 3] {:a "x"}]
+in-yield :early
+in-err boom
+watch-log [[0 1] [1 2]]
+state {:counter 2}

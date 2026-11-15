@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog-h-vfuture-catch
+source src/vs/core.vs
+span sha256:fadf86e222deedc3cae40d7cb47a125cdc53d1dbd3a037947587b4198bba7208 212
+module fn fn.wasm sha256:f9f64264f8d5e0812142984fae8bbcb934c8294d67e6ec0f515eda82325f80f7 439 kind=1
+module clo-e64c2aff99976aa1 clo-e64c2aff99976aa1.wasm sha256:e6ad670eafc47cc7947ead55ac61d529159dc6f8ce7cb26a6deb966753bbf990 457 kind=1 cid=clo-e64c2aff99976aa1 capc=2 argc=0
+module clo-56e5786cd3e60bf1 clo-56e5786cd3e60bf1.wasm sha256:2570d04ea6b2dd5b60f2322817a5abdc679e7467cb2e82b96014a3212e8abdc8 358 kind=1 cid=clo-56e5786cd3e60bf1 capc=1 argc=0
+module clo-7f2406bd17595785 clo-7f2406bd17595785.wasm sha256:5ab89eb571a94cefe7964e47eae4a548341758cc085397882a0a8166cf80d651 349 kind=1 cid=clo-7f2406bd17595785 capc=1 argc=1
+leaf fn 0 "clo-e64c2aff99976aa1"
+leaf fn 1 "vs.core/prog--thread-future"
+leaf clo-e64c2aff99976aa1 0 "clo-56e5786cd3e60bf1"
+leaf clo-e64c2aff99976aa1 1 "clo-7f2406bd17595785"
+leaf clo-e64c2aff99976aa1 2 "try-runtime"
+leaf clo-56e5786cd3e60bf1 0 "vs.core/prog-h-future-deref"
+leaf clo-7f2406bd17595785 0 "vs.core/rt-call1"
+layout none
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

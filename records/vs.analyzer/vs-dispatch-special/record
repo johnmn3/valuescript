@@ -1,0 +1,86 @@
+vs-record 1
+name vs.analyzer/vs-dispatch-special
+source src/vs/analyzer.vs
+span sha256:2df51658c8d5e9dcb48f1d5997a16f4299f13642185a6dc6b719a4a2ab777842 1656
+module fn fn.wasm sha256:8568c077c443c79797088509a688e29367d08eebd3bc6751f28a5bf0e5f1b242 6386 kind=1
+leaf fn 0 "def"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/vs-def"
+leaf fn 3 "fn"
+leaf fn 4 "vs.analyzer/vs-fn"
+leaf fn 5 "fn*"
+leaf fn 6 "vs.analyzer/fn*-bad-params?"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "fn params must be Symbols"
+leaf fn 9 "vs.analyzer/ns-op-throw"
+leaf fn 10 "vs.analyzer/vs-analyze"
+leaf fn 11 "let"
+leaf fn 12 "vs.analyzer/cljs-lowering?"
+leaf fn 13 "vs.analyzer/cljs-let-defs?"
+leaf fn 14 "vs.analyzer/cljs-let-defs-form"
+leaf fn 15 "vs.analyzer/vs-let-core"
+leaf fn 16 "let*"
+leaf fn 17 "vs.analyzer/vs-let*"
+leaf fn 18 "if"
+leaf fn 19 "vs.analyzer/vs-if"
+leaf fn 20 "do"
+leaf fn 21 "js-length"
+leaf fn 22 "vs.analyzer/vs-analyze-stmts"
+leaf fn 23 "loop"
+leaf fn 24 "vs.analyzer/vs-loop"
+leaf fn 25 "loop*"
+leaf fn 26 "recur"
+leaf fn 27 "vs.analyzer/vs-recur"
+leaf fn 28 "quote"
+leaf fn 29 "js-nth"
+leaf fn 30 "vs.analyzer/quote-meta-wrap"
+leaf fn 31 "vs.analyzer/sq-normalize"
+leaf fn 32 "vs.analyzer/auto-kw-normalize"
+leaf fn 33 "vs.analyzer/vs-analyze-literal"
+leaf fn 34 "throw"
+leaf fn 35 "vs.analyzer/vs-child-opts"
+leaf fn 36 "try"
+leaf fn 37 "vs.analyzer/try-refusal"
+leaf fn 38 "vs.analyzer/vs-try-core"
+leaf fn 39 "new"
+leaf fn 40 "vs.analyzer/vs-new"
+leaf fn 41 "set!"
+leaf fn 42 "vs.analyzer/cljs-set-form"
+leaf fn 43 "vs.analyzer/native-cell-set-form"
+leaf fn 44 "vs.analyzer/vs-set-host!"
+leaf fn 45 "ns"
+leaf fn 46 "vs.analyzer/vs-ns"
+leaf fn 47 "var"
+leaf fn 48 "vs.analyzer/vs-var"
+leaf fn 49 "js*"
+leaf fn 50 "vs.analyzer/analyze-tail"
+leaf fn 51 "vs.analyzer/form-vec"
+leaf fn 52 "js-await"
+leaf fn 53 "letfn"
+leaf fn 54 "vs.analyzer/letfn-specs-valid"
+leaf fn 55 "vs.analyzer/cljs-letfn-form"
+leaf fn 56 "vs.analyzer/vs-letfn-core"
+leaf fn 57 "defprotocol"
+leaf fn 58 "vs.analyzer-scope/nsc-name"
+leaf fn 59 "/"
+leaf fn 60 "str"
+leaf fn 61 "vs.macros/expand-defprotocol-leg"
+leaf fn 62 "deftype"
+leaf fn 63 "vs.analyzer/vs-deftype"
+leaf fn 64 "extend-type"
+leaf fn 65 "vs.analyzer/vs-extend-type"
+leaf fn 66 "vs.analyzer/vs-unported-throw"
+inline vs.analyzer/vs-defprotocol
+inline vs.analyzer/vs-do
+inline vs.analyzer/vs-fn*
+inline vs.analyzer/vs-js*
+inline vs.analyzer/vs-js-await
+inline vs.analyzer/vs-let
+inline vs.analyzer/vs-letfn
+inline vs.analyzer/vs-loop*
+inline vs.analyzer/vs-quote
+inline vs.analyzer/vs-set!
+inline vs.analyzer/vs-throw
+inline vs.analyzer/vs-try
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

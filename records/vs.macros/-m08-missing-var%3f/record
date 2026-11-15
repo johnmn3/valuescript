@@ -1,0 +1,25 @@
+vs-record 1
+name vs.macros/-m08-missing-var?
+source src/vs/macros.vs
+span sha256:6f1536fefe1c5ea602b7c3252872c76169c583d661d3cc1255f167a4f18731ba 571
+module fn fn.wasm sha256:3bd641d9630275190e9a0390931d279e2fe3437d422096432cbe47a2aefb4f13 6753 kind=1
+leaf fn 0 "decimal?"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "denominator"
+leaf fn 3 "numerator"
+leaf fn 4 "ratio?"
+leaf fn 5 "rationalize"
+leaf fn 6 "bigint"
+leaf fn 7 "bigdec"
+leaf fn 8 "short"
+leaf fn 9 "byte"
+leaf fn 10 "line-seq"
+leaf fn 11 "slurp"
+leaf fn 12 "spit"
+leaf fn 13 "sleep"
+leaf fn 14 "Thread/sleep"
+leaf fn 15 "file-seq"
+leaf fn 16 "resource"
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

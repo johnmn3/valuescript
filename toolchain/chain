@@ -1,0 +1,596 @@
+#!/usr/bin/env bash
+# chain <work-dir> <stage>... — THE LINK's process plumbing, every logic step a compiled .vs tool run by wasmtime.
+#
+# RETIRED AS A PRODUCING PATH (2026-10-22): the gen-1/2/3 generation ceremony the
+# stages below describe — and its NO BAKE shortcuts (relink / regen2 / rewin) — are
+# not how the shipped pair is built and prove nothing about a landing. The pair is
+# produced by-form from the checked-in records tree (vs/docs/build.md; the lane
+# procedure in the root AGENTS.md / CLAUDE.md): lanes work per-form in a resident
+# session, collation is merges only, and the coordinator runs the one collective
+# by-form build over the merged tree. A chain run or a whole-tree re-mint is never a
+# lane's unilateral call. What lives in this file now is the link's process plumbing
+# plus the retired stages, kept so a pre-flip landing can be re-proved from its own
+# commit. The stage descriptions below are that record, not procedure.
+#
+# Stages, in order (`all` runs the six); `link<N>` resumes gen<N> at its link when the windows finished but the link
+# was cut off (the harness's background time cap) — nothing is recompiled:
+#   cut      the six tools compiled into <work>/tools; the template cut from the tree (bake-cut: the .vs baker);
+#            jit_wasm.vs and core.vs cut in halves; gen-0, the pair's record stream (vs1_node.records) linked over the
+#            cut and smoked — the compiler of generation 1
+#   gen1     gen-0 over the corpus        ┐ each: the windows (`compile pair`, one process each, four batches at a
+#   gen2     gen-1 over the corpus        │ time), a dead window rerun at half width once, then the link step: merge2,
+#   gen3     gen-2 over the corpus        ┘ drophc, dropdel, `pairlink`, the seal, dropdel --verify, VALID, the smoke
+#   land     gen-3 as valuescript.{wasm,symtab,names} + its manifest, the core derived from it (the module index
+#            valuescript-core.modules from gen-3 and vs/toolchain/core-set.tsv by core-modules, then `core drop <its drop
+#            rows>`, held to its walk's `E` receipt: no coarse fallback) + its seal and manifest, both sealed sidecars
+#            verified — in <work>/land, never in the tree (nine landed files)
+#   compare  every landed file against the committed one in vs/src/vs/kernel/wasm (cmp)
+#            (a landing's commit also edits vs/.unresolved-callees — gate 12 reads it against the committed builder and goes STALE
+#            at the first landed builder that carries vs.core/struct-get-arm: vs/toolchain/README.md, "Landing and the declared list")
+#
+# NO BAKE — a builder for a change that is not a landing, from a previous chain's gen-2 windows (after `cut`):
+#   relink   PREV_CHAIN's gen-2 windows linked over this cut — a kernel or program-runtime change (the corpus unchanged):
+#            no gen1, no gen2. A window's modules differ from a fresh compile's only in the compile-time slab addresses
+#            of their constants (MEASURED, atom-domain Unit F: 281 of 2,111 module files, every difference an i32.const
+#            operand), which the link reconciles: a relinked builder's suite read the full gen-2's, file by file but one
+#            FAIL -> PASS (atom-domain Units C + D)
+#   regen2   relink, then every window of each corpus file changed since PREV_COMMIT (the working tree's file against
+#            that commit's) recompiled by the relinked builder, and the link again — a corpus change. A change to a
+#            function another file INLINES (cross-namespace inlining) is not seen in that file's reused windows: the
+#            suite on the result is the check. (The old rule that a change to the compiler's own logic
+#            "takes the full chain" is retired with the ceremony — banner above.)
+#   rewin    relink, then only the windows WINDOWS names ("<tag>:<start> ...") recompiled by the relinked builder, and the
+#            link again — a corpus change that sits in a few windows of one file: the window holding the changed forms
+#            and that file's later windows (a changed line count moves every later form's lines). The same caveat as
+#            regen2's; a window is found by its tag's band (MAP_WHOLE), its directory must exist in PREV_CHAIN's
+#   Inputs: PREV_CHAIN (a chain dir holding gen2/windows), PREV_COMMIT (regen2: the commit PREV_CHAIN compiled),
+#           WINDOWS (rewin).
+# gen<N>w1 / gen<N>w2 / gen<N>fin — gen<N> as three stages (batches 1-4, batches 5-8, the trip check + repair + link), each
+# under a harness's 2-hour task bound (gen<N> deletes its directory and resumes nothing)
+#
+# This file is process plumbing: it runs processes, fans windows out, enforces timeouts,
+# reruns dead windows, moves files and greps logs. Every decision the chain makes is a tool's, one invocation each:
+# merge2 (the stream: the windows' records in the order given, an invalid module zeroed), drophc (the members DROP_HC
+# drops), dropdel (the drop list) and dropdel --verify (the drop verdict), symtab (the seal and its verification),
+# manifest (the manifests' bytes and the member digests), sha256 — each vs/toolchain/<name>.vs — and the link itself,
+# the template's own `pairlink` verb. WASI has no process spawning, so the fan-out, the timeouts and the repair loop
+# are this file's; nothing else is.
+#
+# gen-1 is the one generation gen-0 compiles, and gen-0's code is the generation the pair was minted from
+# (vs/toolchain/mint): its records, linked over the cut as THE LINK linked them into that generation. Every generation
+# links over the cut, whose members are the pair's.
+#
+# merge2's out dir (the contract shared with P6-4): before every merge this driver removes and re-creates
+# <gen>/stream; merge2 only ever sees an empty existing directory and writes all.rec + m<k>.wasm into it.
+#
+# Inputs (environment): CHAIN_SOURCE_COMMIT (the commit the corpus is compiled from; default HEAD — the corpus in the
+# working tree must equal it), CHAIN_REPLACED_REV (the commit whose valuescript.manifest.json the landing replaces;
+# default HEAD). Revisions are resolved here, once, to full shas and handed to the tools as argv. The kept members'
+# source digests are the frozen pair's own (vs1_node.manifest.json `sourceDigests`, the one the cut was baked from).
+#
+# Logs: <work>/chain.log (one line a step, ET times); each step's own log under <work>/logs/. A step is held to its
+# success line, never to its exit code alone; a failure writes `FATAL <step>: <why>` to chain.log and exits 1. Each
+# stage ends `STAGE <name> DONE`. Needs on PATH: wasmtime, wat2wasm (npm wabt 1.0.39), the Node that runs vs/bin/vs.
+# RETIRED — DO NOT RUN (docs pass 4, 2026-10-24). Every stage this file implements is
+# the retired generation ceremony; the dispatch is closed so the machinery cannot be
+# run by mistake, and the refusal below fires before any work happens (including when
+# the file is sourced). The pair is produced by-form (U4.4 (i): no cut step):
+# records.py linkstream for the stream, toolchain/byform-link for the link and
+# toolchain/byform-land for the land (vs/docs/build.md). The body below is kept as
+# the ceremony's record and as the text the import-dag check reads; the maintained
+# copies of the link/land steps live in byform-link / byform-land.
+echo "chain: RETIRED — its stages are the retired generation ceremony, not a producing path." >&2
+echo "chain: the pair is produced by-form: records.py linkstream -> toolchain/byform-link (it builds its template from records) -> toolchain/byform-land (vs/docs/procedure.md §3)." >&2
+exit 2
+set -uo pipefail
+[ $# -ge 2 ] || { sed -n '/^#/!q; 2,$p' "$0" >&2; exit 2; }
+VS="$(cd "$(dirname "$0")/.." && pwd)"; REPO="$(cd "$VS/.." && pwd)"
+THE_LINK=$VS/scripts/the-link; COMMITTED=$VS/src/vs/kernel/wasm
+mkdir -p "$1"; WORK="$(cd "$1" && pwd)"; shift
+LOGS=$WORK/logs; TOOLS=$WORK/tools; mkdir -p $LOGS $TOOLS
+WASMTIME=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+CHAIN_LOG=$WORK/chain.log
+now() { TZ=America/New_York date '+%I:%M:%S %p ET'; }
+say() { echo "$* ($(now))" >> $CHAIN_LOG; }
+fatal() { say "FATAL $*"; echo "chain: FATAL $*" >&2; exit 1; }
+
+# ── the K1 build (L14 C7, operator ruling 2026-10-13; defect F9) ─────────────────────────────────
+# CORRECTION, 2026-10-28: the paragraph below calls the variable "the one setting that keys every
+# leg". That held inside this chain only because the export at the end of it ran before both legs in
+# one process, so both inherited it. The legs are separate programs: scripts/kernel-rebuild's reading
+# decides the kernel binary's mode, and this file's (bake-cut's) reading decides the cut's port
+# modules; neither implies the other. Run as separate invocations with the flag set on the cut leg
+# alone, they produced the mixed pair of 2026-10-28 (K1 port modules over a plaintext kernel, its
+# provenance recording only the cut's flag). This chain is retired; the governing text is
+# vs/docs/procedure.md, "The kernel's build mode".
+# The pair this chain lands is the KEYSTREAM build. KERNEL_KEYSTREAM=1 is the one setting that keys
+# every leg that reads it: bake-cut forwards it to dsl-emit, whose port modules (program_runtime
+# above all) lower their plain data-memory accesses to the ks.vs shims and carry the ks_lowered
+# export; scripts/kernel-rebuild takes the same variable for the kernel leg. Without it the cut is a
+# plaintext build — boot-init's enc-policy! still reads the environ and turns the header flag on,
+# but no lowered write path exists to consume the flag, so a mapped slab's pages sit in their
+# backing files as plaintext in BOTH the default (network ⇒ ON) and the explicit VS_SLAB_ENCRYPT=1
+# postures (F9, reproduced at 8efb602739: eve_mmap_tiers.py c7 reads 10/12, the needle present in
+# the default and on page files, while the boot flag itself reads enabled:1 under the eve host).
+# The per-boot posture stays the runtime switch's business (header slot KS_ENABLED_OFF: policy off
+# ⇒ the shims are raw passthrough), so the K1 pair is the only build that can honour the ruling
+# "encryption ON by default for network atoms" at all. An explicit KERNEL_KEYSTREAM=0 in the
+# environment still mints a plaintext pair, deliberately.
+export KERNEL_KEYSTREAM=${KERNEL_KEYSTREAM:-1}
+echo "chain: KERNEL_KEYSTREAM=$KERNEL_KEYSTREAM (cut leg — every leg defaults to 1 when unset; the kernel leg is kernel-rebuild's own reading)"
+
+# ── tools: vs/toolchain/<name>.vs compiled once into <work>/tools; run with `/` preopened (absolute paths) ─────────
+tool() {   # name -> the compiled tool's path
+  local wasm=$TOOLS/$1.wasm
+  if [ ! -s $wasm ]; then
+    "$VS/bin/vs" compile "$VS/toolchain/$1.vs" -o $wasm > $LOGS/compile-$1.log 2>&1 && [ -s $wasm ] || fatal "compile $1.vs (logs/compile-$1.log)"
+  fi
+  echo $wasm
+}
+run() { local wasm; wasm=$(tool $1) || exit 1; shift; "${WASMTIME[@]}" --dir /::/ $wasm "$@"; }
+sha() {   # the sha256 of a file, by the sha256 tool
+  local digest; digest=$(run sha256 "$1" 2> $LOGS/sha256.err | grep -xE '[0-9a-f]{64}') || fatal "sha256 $1 ($(tail -c 200 $LOGS/sha256.err))"; echo $digest
+}
+
+# ── the window map: batch tag source width start end (end - = to the file's end) — four batches run at a time ─────
+MAP_HALVES=(
+  "1 r reader.vs 64 0 -" "1 i ir.vs 64 0 -" "1 s analyzer_scope.vs 64 0 -" "1 t jit/wasm_numtype.vs 64 0 -" "1 w jit/wasm_builder.vs 64 0 -"
+  "2 m1 macros.vs 64 0 189" "2 m2 macros.vs 32 190 252" "2 m3 macros.vs 64 253 -" "2 ca @co_a.vs 64 0 -"
+  "3 n1 analyzer.vs 32 0 95" "3 n2 analyzer.vs 16 96 111" "3 n3 analyzer.vs 4 112 127" "3 n4 analyzer.vs 32 128 185" "3 n5 analyzer.vs 64 186 -"
+  "4 u jit/runtime_abi.vs 64 0 -" "4 jb1 @jw_b.vs 4 0 3" "4 cb @co_b.vs 64 0 -"
+  "5 ja1 @jw_a.vs 32 0 259" "5 ja2 @jw_a.vs 8 260 291"
+  "6 ja3 @jw_a.vs 32 292 369" "6 ja4 @jw_a.vs 2 370 -" "6 jb2 @jw_b.vs 2 4 23"
+  "7 jb3 @jw_b.vs 32 24 130" "7 jb4 @jw_b.vs 8 131 146" "7 jb5 @jw_b.vs 2 147 154" "7 jb6 @jw_b.vs 8 155 161"
+  "8 jb7 @jw_b.vs 32 162 -" "8 cu compiler_utils.vs 64 0 -" "8 be wasm/backend.vs 32 0 -" "8 en wasm/encode.vs 64 0 -"
+)
+MAP_WHOLE=(
+  "1 r reader.vs 64 0 -" "1 i ir.vs 64 0 -" "1 s analyzer_scope.vs 64 0 -" "1 t jit/wasm_numtype.vs 64 0 -" "1 w jit/wasm_builder.vs 64 0 -"
+  "2 m1 macros.vs 64 0 189" "2 m2 macros.vs 32 190 252" "2 m3 macros.vs 64 253 -" "2 ca core.vs 64 0 906"
+  "3 n1 analyzer.vs 32 0 95" "3 n2 analyzer.vs 16 96 111" "3 n3 analyzer.vs 4 112 127" "3 n4 analyzer.vs 32 128 185" "3 n5 analyzer.vs 64 186 -"
+  "4 u jit/runtime_abi.vs 64 0 -" "4 jb1 jit_wasm.vs 4 463 466" "4 cb core.vs 64 907 -"
+  "5 ja1 jit_wasm.vs 32 0 259" "5 ja2 jit_wasm.vs 8 260 291"
+  "6 ja3 jit_wasm.vs 32 292 369" "6 ja4 jit_wasm.vs 2 370 462" "6 jb2 jit_wasm.vs 2 467 486"
+  "7 jb3 jit_wasm.vs 32 487 593" "7 jb4 jit_wasm.vs 8 594 609" "7 jb5 jit_wasm.vs 2 610 617" "7 jb6 jit_wasm.vs 8 618 624"
+  "8 jb7 jit_wasm.vs 32 625 -" "8 cu compiler_utils.vs 64 0 -" "8 be wasm/backend.vs 32 0 -" "8 en wasm/encode.vs 64 0 -"
+)
+# the merge order: the corpus order (reader ir analyzer_scope macros analyzer core wasm_numtype wasm_builder jit_wasm
+# runtime_abi compiler_utils backend encode), each tag's windows by start
+ORDER="r i s m1 m2 m3 n1 n2 n3 n4 n5 ca cb t w ja1 ja2 ja3 ja4 jb1 jb2 jb3 jb4 jb5 jb6 jb7 u cu be en"
+
+# A compile BY gen-1 frames through the byte emitter. The rule came in when gen-1 was the VSv1 pair's compile of the
+# corpus, which predated fixes vs.wasm.backend, vs.wasm.encode and vs.compiler-utils rely on (the first flip, branch
+# claude/dsl-backend-flip f69d3cc7, MEASURED gen-1 framing reader.vs w0:64 through the backend writing 62 of its 63
+# modules unlike its byte emitter). gen-0 is a fixed-point generation's code, so the rule now only keeps the A/B: a
+# compile BY gen-1 — its windows, its smoke, its minis — frames through the byte emitter (VS_UNI_FRAME=bytes, runtime_abi.vs
+# wuni-module-for), and gen-2 and gen-3 frame through the backend: gen-3 == gen-2 is then the backend and the byte
+# emitter writing the same bytes over the whole corpus.
+uni_env() { [ "$(basename "$1")" = gen1.wasm ] && echo "--env VS_UNI_FRAME=bytes"; }
+
+source_of() {   # a window's source: the corpus itself, jit_wasm.vs and core.vs by their halves
+  case "$1" in @*) echo $WORK/halves/${1#@} ;; *) echo $VS/src/vs/$1 ;; esac
+}
+
+# ── the window cache: a window's outputs (m*.wasm + p.rec) are a pure function of its builder artifact's bytes,
+# its source's bytes and its coordinates — the fixed-point discipline is the standing proof of compile
+# determinism — so they memoize under a content key, the compile cache's discipline (vs/scripts/vs-wasm-leg)
+# at the chain's own door. The root is durable (never /tmp, never the work dir: generation() wipes the work dir
+# by design): a hit restores the window's files with no wasmtime boot; a changed input of any kind changes the
+# key and cannot be served stale. Only a completed window (rc 0, a p.rec) is ever stored, so a dead window is
+# never cached as done. Disable with VS_CHAIN_WINDOW_CACHE=0; relocate with VS_CHAIN_WINDOW_CACHE_DIR. ──
+WINDOW_CACHE="${VS_CHAIN_WINDOW_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/chain-windows}"
+window_key() {   # artifact file stem start width -> the window's content key on stdout
+  { sha256sum < "$1"; sha256sum < "$2"
+    printf '%s %s %s frame=%s wbytes=%s wslice=%s wjobs=%s\n' "$3" "$4" "$5" "$(uni_env "$1")" \
+      "${VS_COMPILE_WINDOW_BYTES:-}" "${VS_COMPILE_WINDOW_SLICE:-}" "${VS_COMPILE_JOBS:-}"
+  } | sha256sum | cut -d' ' -f1
+}
+window_cache_trim() {   # root: keep the newest 1024 entries once past 1280 (a generation is a few hundred)
+  local n; n=$(ls -1 "$1" 2>/dev/null | grep -cv '^\.')
+  [ "$n" -gt 1280 ] || return 0
+  ls -1t "$1" 2>/dev/null | grep -v '^\.' | tail -n +1025 | while IFS= read -r e; do
+    [ -n "$e" ] && rm -rf "$1/$e"
+  done
+}
+
+window() {   # artifact tag-dir stem file start width -> the window's dir; its line in <tag-dir>/windows.log
+  local artifact=$1 tag_dir=$2 stem=$3 file=$4 start=$5 width=$6; local dir=$tag_dir/run-$stem-w$start:$width
+  rm -rf $dir; mkdir -p $dir; cp $file $dir/$stem.vs; local began=$(date +%s)
+  local key="" entry=""
+  if [ "${VS_CHAIN_WINDOW_CACHE:-1}" != 0 ]; then
+    key=$(window_key "$artifact" "$file" "$stem" "$start" "$width"); entry="$WINDOW_CACHE/$key"
+    if [ -f "$entry/p.rec" ]; then
+      local f; for f in "$entry"/m*.wasm "$entry/p.rec" "$entry/out.txt" "$entry/err.txt"; do
+        [ -f "$f" ] && cp -f "$f" $dir/
+      done
+      if [ -f $dir/p.rec ]; then
+        touch "$entry" 2>/dev/null
+        local modules=$(ls $dir/m*.wasm 2>/dev/null | wc -l)
+        echo "$stem w$start:$width pair rc=0 wall=$(( $(date +%s) - began ))s cached modules=$modules gaps=$(grep -cE '^V [0-9]+ 0 ' $dir/err.txt) rec=yes" >> $tag_dir/windows.log
+        LAST_MODULES=$modules; LAST_RC=0; LAST_ROOTS=$(sed -n 3p $dir/out.txt 2>/dev/null)
+        return
+      fi
+    fi
+  fi
+  ( cd $dir && timeout 900 "${WASMTIME[@]}" $(uni_env $artifact) --dir "$dir::/" $artifact compile pair w$start:$width $stem.vs > out.txt 2> err.txt ); local rc=$?
+  local modules=$(ls $dir/m*.wasm 2>/dev/null | wc -l)
+  echo "$stem w$start:$width pair rc=$rc wall=$(( $(date +%s) - began ))s modules=$modules gaps=$(grep -cE '^V [0-9]+ 0 ' $dir/err.txt) rec=$([ -f $dir/p.rec ] && echo yes || echo NO)" >> $tag_dir/windows.log
+  LAST_MODULES=$modules; LAST_RC=$rc; LAST_ROOTS=$(sed -n 3p $dir/out.txt 2>/dev/null)
+  if [ -n "$key" ] && [ $rc = 0 ] && [ -f $dir/p.rec ]; then
+    mkdir -p "$WINDOW_CACHE" 2>/dev/null
+    local tmp="$WINDOW_CACHE/.tmp.$key.$$" f; rm -rf "$tmp"; mkdir -p "$tmp"
+    for f in $dir/m*.wasm $dir/p.rec $dir/out.txt $dir/err.txt; do
+      [ -f "$f" ] && cp -f "$f" "$tmp/"
+    done
+    if [ -f "$tmp/p.rec" ]; then mv -f "$tmp" "$entry" 2>/dev/null || rm -rf "$tmp"; else rm -rf "$tmp"; fi
+    window_cache_trim "$WINDOW_CACHE"
+  fi
+}
+
+tag_windows() {   # artifact gen-dir "batch tag source width start end": the tag's windows, until a clean empty window past the file's roots, or the end
+  local artifact=$1 gen_dir=$2 tag source width start end; read -r _ tag source width start end <<< "$3"
+  local tag_dir=$gen_dir/windows/$tag stem=$(basename ${source#@} .vs) file=$(source_of $source); mkdir -p $tag_dir; : > $tag_dir/windows.log
+  local at=$start w
+  while :; do
+    # a band's last window ends at the band's end (P2.6, D-P26-3): a window running past it emitted the next band's
+    # first forms a second time, and in three places (m2|m3 253, ja4|jb1 463, jb6|jb7 625) that copy sat beside its
+    # original in the stream, where pairlink's dedup (its own run's records never candidates) cannot see it as one
+    w=$width; [ "$end" != - ] && [ $(( at + width - 1 )) -gt $end ] && w=$(( end - at + 1 ))
+    window $artifact $tag_dir $stem $file $at $w
+    # an empty window ends an open band only at the file's end — its receipt's line 3, the file's IR roots (every
+    # window IRs the whole file): a language namespace's declare is a root with no module (boot.vs $e4_emit), and
+    # core.vs's 291 consecutive declare roots fill ca w64, w128 and w192 with none, where the old stop (any clean
+    # empty window) ended band ca at w64 (MEASURED over MAP_WHOLE, Branch A declare fix, 2026-10-19)
+    [ $LAST_RC = 0 ] && [ $LAST_MODULES = 0 ] && [ $at -ge "${LAST_ROOTS:-0}" ] && break
+    at=$(( at + width )); [ "$end" != - ] && [ $at -gt $end ] && break; [ $at -gt 4000 ] && break
+  done
+}
+
+repair() {   # artifact gen-dir: every dead window (no p.rec) rerun once at half its width over its own forms
+  local artifact=$1 gen_dir=$2 repaired=0
+  for tag_dir in $gen_dir/windows/*/; do
+    for dir in $tag_dir/run-*; do
+      [ -f $dir/p.rec ] && continue
+      local name=$(basename $dir); local stem=${name#run-}; stem=${stem%-w*}; local span=${name##*-w}; local start=${span%%:*} width=${span##*:}
+      local half=$(( width / 2 )); [ $half -lt 1 ] && half=1; cp $dir/$stem.vs $tag_dir/.repair-src.vs; rm -rf $dir
+      local at=$start; while [ $at -lt $(( start + width )) ]; do window $artifact $tag_dir $stem $tag_dir/.repair-src.vs $at $half; at=$(( at + half )); done
+      echo "repair $(basename $tag_dir) $stem w$start:$width -> width $half" >> $gen_dir/repair.log; repaired=$((repaired+1))
+    done
+  done
+  echo $repaired
+}
+
+completed_windows() {   # gen-dir: every completed window dir, in the merge order
+  local gen_dir=$1
+  for tag in $ORDER; do
+    for dir in $(ls -d $gen_dir/windows/$tag/run-*-w*:* 2>/dev/null | awk -F'-w' '{split($NF,a,":"); print a[1] "\t" $0}' | sort -n -k1,1 | cut -f2); do
+      [ -f $dir/p.rec ] && echo $dir
+    done
+  done
+}
+
+seal() {   # module: <stem>.symtab — the module's own `symtab -` table, sealed by the symtab tool
+  local module=$1 dir; dir=$(dirname $1); ( cd $dir && "${WASMTIME[@]}" --dir "$dir::/" $module symtab - > ${module%.wasm}.img ) || return 1
+  run symtab seal $module ${module%.wasm}.img $(sha $module)
+}
+verify_seal() {   # module sidecar: the sidecar is the module's own table, sealed for it
+  local module=$1 dir; dir=$(dirname $1); ( cd $dir && "${WASMTIME[@]}" --dir "$dir::/" $module symtab - > ${module%.wasm}.vimg ) || return 1
+  run symtab verify $module $2 ${module%.wasm}.vimg $(sha $module)
+}
+
+SMOKE='(ns smoke.core)\n(defn f [x] (+ x 1))\n(defn g [s] (str s "!"))\n(defn h [s] (if (.startsWith s "-") (.charCodeAt s 1) (.indexOf s "i")))\n(println (f 41) (g "hi") (h "-7") (h "hi"))\n'
+
+smoke() {   # generation log: a link over the generation's table compiles, runs and prints `42 hi! 55 1`
+  local gen=$1 log=$2 dir=$WORK/smoke-$(basename $1 .wasm); rm -rf $dir; mkdir -p $dir; printf "$SMOKE" > $dir/p.vs
+  ( cd $dir && timeout 300 "${WASMTIME[@]}" $(uni_env $gen) --dir "$dir::/" --dir "$WORK::/vs1" $gen compile link $(basename $gen) p.vs > o.txt 2> e.txt ); local rc=$?
+  [ $rc = 0 ] && [ -s $dir/p.wasm ] || { echo "SMOKE FAILED: compile rc=$rc $(grep -m1 -E '^X 4 0 ' $dir/e.txt)" >> $log; return 1; }
+  ( cd $dir && timeout 120 "${WASMTIME[@]}" --dir "$dir::/" p.wasm > ro.txt 2> re.txt ); rc=$?
+  echo "smoke run rc=$rc stdout=[$(tr '\n' ' ' < $dir/ro.txt | cut -c1-120)]" >> $log
+  [ $rc = 0 ] && [ "$(cat $dir/ro.txt)" = "42 hi! 55 1" ] || { echo "SMOKE FAILED" >> $log; return 1; }
+}
+
+link() {   # gen-dir N: merge2 -> drophc -> link_stream
+  local gen_dir=$1 N=$2 stream=$1/stream log=$LOGS/gen$2-link.log; : > $log
+  local windows=($(completed_windows $gen_dir)); [ ${#windows[@]} -gt 0 ] || fatal "gen$N: no completed window"
+  rm -rf $stream; mkdir -p $stream                         # merge2's out dir: empty and existing (the shared contract)
+  run merge2 $stream "${windows[@]}" >> $log 2>&1 || fatal "gen$N merge2 rc=$? (logs/gen$N-link.log)"
+  [ -s $stream/all.rec ] || fatal "gen$N merge2: no all.rec"
+  local records=$(ls $stream/m*.wasm | wc -l) nonempty=$(find $stream -name 'm*.wasm' -size +0 | wc -l)
+  [ $nonempty -gt 0 ] || fatal "gen$N merge2: all $records modules are empty — nothing to link"
+  say "gen$N merge2: ${#windows[@]} windows -> $records modules, $nonempty non-empty"
+  run drophc $stream >> $log 2>&1; grep -qE ': scanned [0-9]+ non-empty modules, dropped' $log || fatal "gen$N drophc (logs/gen$N-link.log)"
+  say "gen$N drophc: $(grep -E ': scanned' $log | tail -1 | sed 's/.*: scanned/scanned/')"
+  link_stream $gen_dir $N
+}
+
+link_stream() {   # gen-dir N: over <gen-dir>/stream (merged, drophc'd): (dropdel -> pairlink -> seal -> dropdel --verify) ×≤3 -> gen<N>.{wasm,symtab,names,rec}
+  local gen_dir=$1 N=$2 stream=$1/stream log=$LOGS/gen$2-link.log
+  rm -f $stream/dropdel-keep.txt
+  for round in 1 2 3; do
+    rm -f $stream/dropdel.txt $stream/all.wasm $stream/all.symtab $stream/all.names
+    run dropdel $WORK/cut3.wasm $stream $REPO >> $log 2>&1 && [ -f $stream/dropdel.txt ] || fatal "gen$N dropdel round $round (logs/gen$N-link.log)"
+    local began=$(date +%s)
+    ( cd $stream && timeout 900 "${WASMTIME[@]}" --dir "$stream::/" --dir "$WORK::/vs1" $WORK/cut3.wasm pairlink cut3.wasm drop dropdel.txt all.rec > out.txt 2> err.txt ); local rc=$?
+    echo "pairlink rc=$rc wall=$(( $(date +%s) - began ))s $(grep -E '^(L|D|Z) ' $stream/err.txt | tr '\n' ' ')" >> $log
+    { [ $rc = 0 ] && [ -s $stream/all.wasm ]; } || fatal "gen$N pairlink rc=$rc (logs/gen$N-link.log)"
+    seal $stream/all.wasm >> $log 2>&1; grep -q '^SYMTAB-SEAL: ' $log && [ -s $stream/all.symtab ] || fatal "gen$N seal (logs/gen$N-link.log)"
+    # the digests the proof checks the drop list's template and the link's seal against, each hashed in a process of
+    # its own (`sha`), as `seal` hands `symtab seal` its own: hashing both inside the proof exceeds its slab on gen-1
+    local digests; digests="$(sha $WORK/cut3.wasm) $(sha $stream/all.wasm)" && [ ${#digests} = 129 ] || fatal "gen$N digests for dropdel --verify"
+    run dropdel --verify $WORK/cut3.wasm $stream/all.wasm $stream $digests >> $log 2>&1; local verdict=$?
+    say "gen$N link round $round: pairlink $(grep -E '^L ' $stream/err.txt | head -1) · drop $(grep -cvE '^#' $stream/dropdel.txt) · verify rc=$verdict"
+    [ $verdict = 0 ] && break
+    [ $verdict = 3 ] && [ $round -lt 3 ] || fatal "gen$N dropdel verify rc=$verdict round $round (logs/gen$N-link.log)"
+  done
+  for x in wasm symtab names rec; do cp $stream/all.$x $WORK/gen$N.$x || fatal "gen$N: no all.$x"; done
+  timeout 600 wasmtime compile -W threads=y -W shared-memory=y -W exceptions=y -o $WORK/gen$N.cwasm $WORK/gen$N.wasm > $LOGS/gen$N-valid.log 2>&1 \
+    || fatal "gen$N INVALID (logs/gen$N-valid.log)"; rm -f $WORK/gen$N.cwasm
+  say "gen$N VALID: $(stat -c %s $WORK/gen$N.wasm) B sha $(sha256sum < $WORK/gen$N.wasm | cut -c1-16)"
+  # post-silent-link: the call sites the generation binds to a name-throwing stub (a callee no module defines — a
+  # misspelling such as vs.cf.kv/-page for page, or a retired host primitive newly called), against the declared list
+  # (vs/.unresolved-callees). Reported with the names; a name outside the list is FATAL only under CHAIN_UNRESOLVED=strict
+  # — the list was measured on the committed builder, and a generation that carries this corpus change may legitimately
+  # differ (delete a name it reads STALE, declare a new one only with its class and reason).
+  run unresolved $WORK/gen$N.wasm $WORK/gen$N.names $VS/.unresolved-callees > $LOGS/gen$N-unresolved.log 2>&1; local urc=$?
+  say "gen$N unresolved callees rc=$urc: $(tail -1 $LOGS/gen$N-unresolved.log)"
+  [ $urc = 0 ] || [ "${CHAIN_UNRESOLVED:-warn}" != strict ] || fatal "gen$N unresolved callees outside vs/.unresolved-callees (logs/gen$N-unresolved.log)"
+}
+
+generation() {   # N: the windows over the previous generation (gen-0 for gen-1), the repair, the link, the checks
+  local N=$1 gen_dir=$WORK/gen$1; local artifact=$WORK/gen$(( N - 1 )).wasm
+  local entries; if [ $N -ge 2 ]; then entries=("${MAP_WHOLE[@]}"); else entries=("${MAP_HALVES[@]}"); fi
+  [ -s $artifact ] || fatal "gen$N: no $(basename $artifact)"
+  rm -rf $gen_dir; mkdir -p $gen_dir; local began=$(date +%s)
+  for wave in "1 2 3 4" "5 6 7 8"; do
+    for batch in $wave; do
+      ( for entry in "${entries[@]}"; do [ "${entry%% *}" = $batch ] && tag_windows $artifact $gen_dir "$entry"; done ) &
+    done
+    wait
+  done
+  say "gen$N windows: $(cat $gen_dir/windows/*/windows.log | wc -l) in $(( $(date +%s) - began ))s, dead $(grep -h 'rec=NO' $gen_dir/windows/*/windows.log | wc -l)"
+  # EM1 EVM-9: a window whose compile met a NAMED TRIP inside a frame — a member reaching a declared unresolved callee's
+  # stub (boot.vs $e4_trip: `X 4 0 <pages> <name>`, exit 75) — fails the generation, named; a rerun at half width would
+  # meet the same trip. Before, the frame bundle read that trip as the frame's gap and the chain read CLEAN
+  local tripped; tripped=$(grep -l -E '^X 4 0 ' $gen_dir/windows/*/run-*/err.txt 2>/dev/null | head -3)
+  [ -z "$tripped" ] || fatal "gen$N: a member reached a stub — $(for f in $tripped; do echo "$(basename $(dirname $f)): $(grep -m1 -E '^X 4 0 ' $f | cut -c1-160)"; done | tr '\n' ';')"
+  local repaired; repaired=$(repair $artifact $gen_dir); [ "$repaired" = 0 ] || say "gen$N repair: $repaired dead windows rerun at half width"
+  local dead=$(for dir in $gen_dir/windows/*/run-*; do [ -f $dir/p.rec ] || echo $dir; done)
+  [ -z "$dead" ] || fatal "gen$N: windows still dead after the repair: $(echo $dead | tr ' ' '\n' | sed 's|.*/||' | tr '\n' ' ')"
+  link_and_check $N
+}
+
+link_and_check() {   # N: the link over gen<N>'s completed windows, then the generation's checks (smoke / fixed point / minis).
+  # Also the `link<N>` stage: a resume after the windows finished but the link was cut off (a harness time cap) — the
+  # windows are read as they are (completed_windows), nothing is rerun. The windows must be complete: `generation`
+  # has already refused a dead window; a resume over a partial window set is a wrong link, so the stage refuses too.
+  local N=$1 gen_dir=$WORK/gen$1
+  local dead=$(for dir in $gen_dir/windows/*/run-*; do [ -f $dir/p.rec ] || echo $dir; done)
+  [ -z "$dead" ] || fatal "gen$N: dead windows, no link: $(echo $dead | tr ' ' '\n' | sed 's|.*/||' | tr '\n' ' ')"
+  link $gen_dir $N
+  case $N in
+    1|2) smoke $WORK/gen$N.wasm $LOGS/gen$N-link.log || fatal "gen$N smoke (logs/gen$N-link.log)"; say "gen$N smoke: 42 hi! 55 1" ;;
+    3) for x in wasm symtab names; do cmp -s $WORK/gen2.$x $WORK/gen3.$x || fatal "gen3.$x != gen2.$x — no fixed point"; done
+       say "FIXED POINT: gen3 == gen2 ($(stat -c %s $WORK/gen3.wasm) B, sha $(sha256sum < $WORK/gen3.wasm | cut -c1-16)) — .wasm, .symtab, .names" ;;
+  esac
+  if [ $N = 1 ]; then
+    for mini in nlet lcall lp cnd rest str; do
+      local dir=$WORK/mini/$mini; rm -rf $dir; mkdir -p $dir; cp $THE_LINK/mini/$mini.vs $dir/
+      ( cd $dir && timeout 300 "${WASMTIME[@]}" $(uni_env $WORK/gen1.wasm) --dir "$dir::/" $WORK/gen1.wasm compile pair $mini.vs > out.txt 2> err.txt ) || fatal "gen1 mini $mini does not pair"
+    done
+    say "gen1 minis: 6 pair"
+  fi
+}
+
+# ── the stages ──────────────────────────────────────────────────────────────────────────────────────────────────
+ns_form() {   # file: its own (ns …) form, one line — a second half opens with it, attr-map and all
+  # post-double-emit: the halves opened with a bare `(ns vs.jit-wasm)` / `(ns vs.core)`. Since L10 (77c37a358) the
+  # analyzer keys the language model on the ns form's `{:vs/lang true}`, not the name, so gen-1 compiled every second-half
+  # form as USER code: a var-metadata module per defn (vs.core/prog-h-def-meta!, user-def-meta?) — 2x the modules, cb
+  # 1,585 -> 3,052, jb7 291 -> 582, and gen-2's pairlink died 83 on THE LINK's tables — and user numerics
+  # (vs.core/num-equals for values-equal). The cut (the frozen pair) keys on the name, so gen-1 itself was unaffected.
+  # MEASURED with this header (chain14's gen1.wasm over its own corpus, the second-half tags rerun, the first-half windows
+  # kept): every second-half tag back to gen-1's count (cb 1,585, jb1..jb7 4/20/137/16/8/8/291), merge2 5,886 modules,
+  # pairlink rc=0 (L 4735175 6176 5 7506), dropdel --verify OK, VALID, smoke `42 hi! 55 1`.
+  local form; form=$(grep -m1 -x '(ns [^()";]*)' "$1") || fatal "$(basename $1): no one-line (ns …) form to open its second half with"
+  case "$form" in *":vs/lang true"*) ;; *) fatal "$(basename $1): its ns form carries no {:vs/lang true} — a half would compile as user code" ;; esac
+  echo "$form"
+}
+
+stage_cut() {
+  # vs.toolchain.bytes is bake.vs's byte layer copied for manifest/seal (the whole of bake in their closure fills the
+  # 2 GiB slab, exit 120): the copy must be the section byte for byte
+  local toolchain=$VS/src/vs/toolchain
+  cmp -s <(sed -n '/^;; ── bytes /,$p' $toolchain/bytes.vs) <(sed -n '/^;; ── bytes /,/^;; ── wasm modules/p' $toolchain/bake.vs | sed '$d' | sed '$d') \
+    || fatal "vs.toolchain.bytes is not bake.vs's byte layer (copy bake.vs's ';; ── bytes' section through jget into bytes.vs)"
+  for name in sha256 symtab manifest drophc merge2 dropdel; do tool $name > /dev/null; done
+  say "tools: $(cd $TOOLS && ls *.wasm | tr '\n' ' ')"
+  local began=$(date +%s)
+  ( cd $VS && bash toolchain/bake-cut .work/chain-cut/cut3.wasm .work/chain-cut/cut3.manifest.json ) > $LOGS/bake-cut.log 2>&1 || fatal "bake-cut (logs/bake-cut.log)"
+  grep -q '^BAKE-CUT: ' $LOGS/bake-cut.log || fatal "bake-cut: no BAKE-CUT line"
+  for x in wasm symtab names manifest.json; do cp $VS/.work/chain-cut/cut3.$x $WORK/cut3.$x || fatal "no cut3.$x"; done
+  verify_seal $WORK/cut3.wasm $WORK/cut3.symtab > $LOGS/cut-verify.log 2>&1 || fatal "cut3 sidecar (logs/cut-verify.log)"
+  say "cut: $(stat -c %s $WORK/cut3.wasm) B sha $(sha256sum < $WORK/cut3.wasm | cut -c1-16) in $(( $(date +%s) - began ))s · $(grep -h 'SYMTAB-VERIFY' $LOGS/cut-verify.log)"
+  local jit_wasm=$VS/src/vs/jit_wasm.vs line; line=$(grep -n "^(defn w5-emit-call-meta " $jit_wasm | cut -d: -f1); [ -n "$line" ] || fatal "the jit_wasm.vs split line"
+  mkdir -p $WORK/halves; head -n $(( line - 1 )) $jit_wasm > $WORK/halves/jw_a.vs
+  { ns_form $jit_wasm; echo ";; second half of jit_wasm.vs for the pair compile under gen-1 (the whole file's stage 2 exceeds the 2 GiB slab); same ns, records by name"; tail -n +$line $jit_wasm; } > $WORK/halves/jw_b.vs
+  cmp -s <(cat $WORK/halves/jw_a.vs; tail -n +3 $WORK/halves/jw_b.vs) $jit_wasm || fatal "the halves do not rejoin to jit_wasm.vs"
+  # core.vs the same way, at its family COLL header (UP1 final collation: MEASURED, the merged core.vs — 1,848 forms,
+  # 754,087 B — read and scoped by the frozen pair before a gen-1 window's first form put the slab at 29,665 of its
+  # 32,768 pages, where BASE's 1,256-form file started at 11,825; two windows still died at half width, FATAL gen1)
+  local core=$VS/src/vs/core.vs cline; cline=$(grep -n -m1 "^;; ── program-runtime family COLL (" $core | cut -d: -f1); [ -n "$cline" ] || fatal "the core.vs split line"
+  head -n $(( cline - 1 )) $core > $WORK/halves/co_a.vs
+  { ns_form $core; echo ";; second half of core.vs for the pair compile under gen-1 (the whole file's read passes the 2 GiB slab); same ns, records by name"; tail -n +$cline $core; } > $WORK/halves/co_b.vs
+  cmp -s <(cat $WORK/halves/co_a.vs; tail -n +3 $WORK/halves/co_b.vs) $core || fatal "the halves do not rejoin to core.vs"
+  say "halves: split at line $line; core.vs at line $cline"
+  # gen-0, the compiler that compiles generation 1: the pair's record stream (vs1_node.records — the member functions of
+  # the generation the pair was minted from, vs/toolchain/mint) linked over the cut, as THE LINK linked them into that
+  # generation; held to the smoke every generation is
+  local gen0=$WORK/gen0; rm -rf $gen0; mkdir -p $gen0/stream
+  run mint unpack $COMMITTED/vs1_node.records $gen0/stream > $LOGS/gen0-unpack.log 2>&1 && grep -q '^MINT-UNPACK: ' $LOGS/gen0-unpack.log \
+    || fatal "gen0: unpack vs1_node.records (logs/gen0-unpack.log)"
+  say "gen0 records: $(grep '^MINT-UNPACK: ' $LOGS/gen0-unpack.log | sed 's/^MINT-UNPACK: //')"
+  : > $LOGS/gen0-link.log; link_stream $gen0 0
+  smoke $WORK/gen0.wasm $LOGS/gen0-link.log || fatal "gen0 smoke (logs/gen0-link.log)"; say "gen0 smoke: 42 hi! 55 1"
+}
+
+# a shallow clone cannot fetch a short sha: name the full one (`git fetch` takes only a full sha or a ref)
+rev() { git -C $REPO cat-file -e "$1^{commit}" 2>/dev/null || fatal "$1 is not in this clone (fetch it by its FULL sha: git fetch --depth=1 origin <40-hex sha>)"; git -C $REPO rev-parse "$1^{commit}"; }
+CORPUS="vs/src/vs/reader.vs vs/src/vs/ir.vs vs/src/vs/analyzer_scope.vs vs/src/vs/macros.vs vs/src/vs/analyzer.vs vs/src/vs/core.vs vs/src/vs/jit/wasm_numtype.vs vs/src/vs/jit/wasm_builder.vs vs/src/vs/jit_wasm.vs vs/src/vs/jit/runtime_abi.vs vs/src/vs/compiler_utils.vs vs/src/vs/wasm/backend.vs vs/src/vs/wasm/encode.vs"
+
+tree_at() {   # commit dir: the corpus at the commit, and each file's member digests beside it
+  local commit=$1 tree=$2; rm -rf $tree
+  for file in $CORPUS; do
+    mkdir -p $tree/$(dirname $file)
+    if git -C $REPO show "$commit:$file" > $tree/$file 2> /dev/null; then
+      run manifest members $tree/$file $tree/$file.members >> $LOGS/members.log 2>&1 && [ -f $tree/$file.members ] || fatal "members $file at $commit"
+    else rm -f $tree/$file; fi
+  done
+}
+
+stage_land() {
+  local land=$WORK/land; rm -rf $land; mkdir -p $land; for x in wasm symtab names; do cp $WORK/gen3.$x $land/valuescript.$x || fatal "no gen3.$x"; done
+  local source_commit replaced pair_manifest=$COMMITTED/vs1_node.manifest.json
+  source_commit=$(rev ${CHAIN_SOURCE_COMMIT:-HEAD}) && replaced=$(rev ${CHAIN_REPLACED_REV:-HEAD}) || exit 1
+  git -C $REPO show $replaced:vs/src/vs/kernel/wasm/valuescript.manifest.json > $land/replaced.manifest.json || fatal "no manifest at $replaced"
+  say "land: source $source_commit · replacing the manifest of $replaced"
+  tree_at $source_commit $land/source-tree
+  : > $land/digests
+  echo "$pair_manifest $(sha $pair_manifest)" >> $land/digests
+  for f in $land/valuescript.wasm $land/valuescript.symtab $land/valuescript.names $WORK/cut3.wasm $WORK/gen1.wasm $WORK/gen2.wasm $WORK/gen3.wasm; do echo "$f $(sha $f)" >> $land/digests; done
+  for f in $CORPUS; do echo "$REPO/$f $(sha $REPO/$f)" >> $land/digests; [ -f $land/source-tree/$f ] && echo "$land/source-tree/$f $(sha $land/source-tree/$f)" >> $land/digests; done
+  run manifest builder --artifact $land/valuescript.wasm --template $WORK/cut3.wasm --template-manifest $land/replaced.manifest.json \
+    --gen1 $WORK/gen1.wasm --gen2 $WORK/gen2.wasm --gen3 $WORK/gen3.wasm --stream $WORK/gen3/stream --source-commit $source_commit \
+    --pair-manifest $pair_manifest --repo $REPO --source-tree $land/source-tree --digests $land/digests \
+    --out $land/valuescript.manifest.json > $LOGS/land-manifest.log 2>&1
+  grep -q '^wrote ' $LOGS/land-manifest.log || fatal "builder manifest (logs/land-manifest.log)"
+  say "land: $(grep '^wrote ' $LOGS/land-manifest.log | sed "s|$land/||")"
+  local core=$land/core; mkdir -p $core; cp $land/valuescript.wasm $land/valuescript.names $land/valuescript.manifest.json $core/
+  # THE CORE'S MODULES (the core enactment): the module index from the builder and the roster (core-modules), and the core
+  # the builder's runtime less every module's functions (`core drop`)
+  run core-modules $land/valuescript.wasm $VS/toolchain/core-set.tsv $core/valuescript-core.modules > $LOGS/land-core-modules.log 2>&1
+  grep -q '^CORE-MODULES: ' $LOGS/land-core-modules.log && [ -s $core/valuescript-core.modules ] || fatal "core-modules (logs/land-core-modules.log)"
+  say "land: $(grep '^CORE-MODULES: ' $LOGS/land-core-modules.log | sed "s| -> .*||")"
+  awk -F'\t' '$1 == "drop" { print $3 "\t" $4 }' $core/valuescript-core.modules > $core/core.drop
+  ( cd $core && timeout 300 "${WASMTIME[@]}" --dir "$core::/" valuescript.wasm core drop core.drop valuescript.wasm > core.out 2> core.err ) || fatal "the core verb (land/core/core.err)"
+  [ -s $core/valuescript-core.wasm ] || fatal "the core verb wrote no valuescript-core.wasm"
+  # held to its walk's receipt (boot.wat $lk_elide): `E <arms> <bytes> 0 0` — a 1 in the last two fields is a coarse
+  # fallback the walk took (the mint rule off: every closure-chain arm kept, the compiler's namespaces behind them; or
+  # every funcref entry a root), and the core it wrote is not the minimal one (vs/scripts/check-core-minimal)
+  awk '$1 == "E" && NF == 5 && $4 == 0 && $5 == 0 { ok = 1 } END { exit !ok }' $core/core.err \
+    || fatal "the core verb's walk took a coarse fallback: $(grep '^E ' $core/core.err | tail -1) (land/core/core.err)"
+  say "land: the core's walk $(grep '^E ' $core/core.err | tail -1) (no coarse fallback)"
+  seal $core/valuescript-core.wasm > $LOGS/land-core-seal.log 2>&1; grep -q '^SYMTAB-SEAL: ' $LOGS/land-core-seal.log || fatal "core seal (logs/land-core-seal.log)"
+  : > $core/digests
+  for f in valuescript-core.wasm valuescript.wasm valuescript-core.symtab valuescript-core.names valuescript-core.modules; do echo "$core/$f $(sha $core/$f)" >> $core/digests; done
+  run manifest core --core $core/valuescript-core.wasm --builder $core/valuescript.wasm --digests $core/digests \
+    --out $core/valuescript-core.manifest.json > $LOGS/land-core-manifest.log 2>&1
+  grep -q '^wrote ' $LOGS/land-core-manifest.log || fatal "core manifest (logs/land-core-manifest.log)"
+  for x in wasm symtab names manifest.json modules; do cp $core/valuescript-core.$x $land/; done
+  say "land: core $(grep '^wrote ' $LOGS/land-core-manifest.log | sed "s|$core/||")"
+  for module in valuescript valuescript-core; do
+    verify_seal $land/$module.wasm $land/$module.symtab > $LOGS/land-verify-$module.log 2>&1 || fatal "$module sidecar (logs/land-verify-$module.log)"
+    say "land: $(grep -h 'SYMTAB-VERIFY' $LOGS/land-verify-$module.log)"
+  done
+}
+
+stage_compare() {
+  local differs=0 file
+  for file in valuescript.wasm valuescript.symtab valuescript.names valuescript.manifest.json valuescript-core.wasm valuescript-core.symtab valuescript-core.names valuescript-core.manifest.json valuescript-core.modules; do
+    if cmp -s $WORK/land/$file $COMMITTED/$file; then say "compare: $file identical ($(stat -c %s $COMMITTED/$file) B)"
+    else say "compare: $file DIFFERS ($(cmp $WORK/land/$file $COMMITTED/$file 2>&1 | head -1))"; differs=1; fi
+  done
+  [ $differs = 0 ] && say "REPRODUCED: the landing is byte-identical to the committed artifacts" || fatal "the landing differs from the committed artifacts"
+}
+
+
+# ── a generation in three stages (gen<N>w1, gen<N>w2, gen<N>fin) ──
+gen_wave() {   # N wave(1|2): the windows of batches 1-4 (wave 1, a fresh directory) or 5-8 (wave 2)
+  local N=$1 wave=$2 gen_dir=$WORK/gen$1; local artifact=$WORK/gen$(( N - 1 )).wasm
+  local entries; if [ $N -ge 2 ]; then entries=("${MAP_WHOLE[@]}"); else entries=("${MAP_HALVES[@]}"); fi
+  [ -s $artifact ] || fatal "gen$N: no $(basename $artifact)"
+  local batches="1 2 3 4"; if [ $wave = 1 ]; then rm -rf $gen_dir; mkdir -p $gen_dir; else batches="5 6 7 8"; fi
+  local began=$(date +%s)
+  for batch in $batches; do
+    ( for entry in "${entries[@]}"; do [ "${entry%% *}" = $batch ] && tag_windows $artifact $gen_dir "$entry"; done ) &
+  done
+  wait
+  say "gen$N wave $wave: $(cat $gen_dir/windows/*/windows.log | wc -l) windows so far in $(( $(date +%s) - began ))s"
+}
+gen_finish() {   # N: generation()'s tail — the named-trip check, the repair, the dead check, the link and its checks
+  local N=$1 gen_dir=$WORK/gen$1; local artifact=$WORK/gen$(( N - 1 )).wasm
+  say "gen$N windows: $(cat $gen_dir/windows/*/windows.log | wc -l), dead $(grep -h 'rec=NO' $gen_dir/windows/*/windows.log | wc -l)"
+  local tripped; tripped=$(grep -l -E '^X 4 0 ' $gen_dir/windows/*/run-*/err.txt 2>/dev/null | head -3)
+  [ -z "$tripped" ] || fatal "gen$N: a member reached a stub — $(for f in $tripped; do echo "$(basename $(dirname $f)): $(grep -m1 -E '^X 4 0 ' $f | cut -c1-160)"; done | tr '\n' ';')"
+  local repaired; repaired=$(repair $artifact $gen_dir); [ "$repaired" = 0 ] || say "gen$N repair: $repaired dead windows rerun at half width"
+  local dead=$(for dir in $gen_dir/windows/*/run-*; do [ -f $dir/p.rec ] || echo $dir; done)
+  [ -z "$dead" ] || fatal "gen$N: windows still dead after the repair: $(echo $dead | tr ' ' '\n' | sed 's|.*/||' | tr '\n' ' ')"
+  link_and_check $N
+}
+
+# ── no bake: relink and regen2 (the header's NO BAKE) ──
+stage_relink() {
+  [ -n "${PREV_CHAIN:-}" ] && [ -d "$PREV_CHAIN/gen2/windows" ] || fatal "relink: PREV_CHAIN=<a chain dir holding gen2/windows> is required"
+  [ -s $WORK/gen0.wasm ] || fatal "relink: no cut here (run the cut stage first)"
+  rm -rf $WORK/gen2; mkdir -p $WORK/gen2; cp -a "$PREV_CHAIN/gen2/windows" $WORK/gen2/
+  say "relink: $(ls -d $WORK/gen2/windows/*/run-* | wc -l) windows from $PREV_CHAIN"
+  link_and_check 2
+}
+stage_regen2() {
+  [ -n "${PREV_COMMIT:-}" ] || fatal "regen2: PREV_COMMIT=<the commit PREV_CHAIN compiled> is required"
+  stage_relink
+  cp $WORK/gen2.wasm $WORK/relink.wasm; cp $WORK/gen2.symtab $WORK/relink.symtab 2>/dev/null; cp $WORK/gen2.names $WORK/relink.names 2>/dev/null
+  local changed; changed=$(git -C "$VS" diff --name-only --relative "$PREV_COMMIT" -- src/vs | sed 's|^src/vs/||')
+  local entry tag source n=0; local -a redo=()
+  for entry in "${MAP_WHOLE[@]}"; do
+    read -r _ tag source _ <<< "$entry"
+    if echo "$changed" | grep -qx "$source"; then redo+=("$entry"); rm -rf $WORK/gen2/windows/$tag; n=$((n+1)); fi
+  done
+  say "regen2: changed since $PREV_COMMIT: $(echo $changed | tr '\n' ' ') -> $n tags recompiled by relink.wasm"
+  [ $n -gt 0 ] || { say "regen2: no corpus file changed — the relink is the builder"; return; }
+  local began=$(date +%s)
+  for batch in 1 2 3 4 5 6 7 8; do
+    ( for entry in "${redo[@]}"; do [ "${entry%% *}" = $batch ] && tag_windows $WORK/relink.wasm $WORK/gen2 "$entry"; done ) &
+    [ $(( batch % 4 )) = 0 ] && wait
+  done
+  wait
+  say "regen2: $(for e in "${redo[@]}"; do read -r _ t _ <<< "$e"; cat $WORK/gen2/windows/$t/windows.log; done | wc -l) windows in $(( $(date +%s) - began ))s"
+  local repaired; repaired=$(repair $WORK/relink.wasm $WORK/gen2); [ "$repaired" = 0 ] || say "regen2 repair: $repaired dead windows rerun at half width"
+  local dead=$(for dir in $WORK/gen2/windows/*/run-*; do [ -f $dir/p.rec ] || echo $dir; done)
+  [ -z "$dead" ] || fatal "regen2: windows still dead after the repair: $(echo $dead | tr ' ' '\n' | sed 's|.*/||' | tr '\n' ' ')"
+  link_and_check 2
+}
+stage_rewin() {
+  [ -n "${WINDOWS:-}" ] || fatal "rewin: WINDOWS=\"<tag>:<start> ...\" is required"
+  stage_relink
+  cp $WORK/gen2.wasm $WORK/relink.wasm; cp $WORK/gen2.symtab $WORK/relink.symtab 2>/dev/null; cp $WORK/gen2.names $WORK/relink.names 2>/dev/null
+  local spec tag start e entry source width end w stem dir began=$(date +%s); local -a dirs=()
+  for spec in $WINDOWS; do
+    tag=${spec%%:*}; start=${spec##*:}; entry=""
+    for e in "${MAP_WHOLE[@]}"; do [ "$(echo $e | cut -d' ' -f2)" = "$tag" ] && entry=$e; done
+    [ -n "$entry" ] || fatal "rewin: no tag $tag in MAP_WHOLE"
+    read -r _ _ source width _ end <<< "$entry"
+    w=$width; [ "$end" != - ] && [ $(( start + width - 1 )) -gt $end ] && w=$(( end - start + 1 ))
+    stem=$(basename ${source#@} .vs); dir=$WORK/gen2/windows/$tag/run-$stem-w$start:$w
+    [ -d $dir ] || fatal "rewin: $tag has no window w$start:$w in $PREV_CHAIN"
+    dirs+=($dir)
+    ( window $WORK/relink.wasm $WORK/gen2/windows/$tag $stem $(source_of $source) $start $w ) &
+  done
+  wait
+  for dir in "${dirs[@]}"; do [ -f $dir/p.rec ] || fatal "rewin: $(basename $dir) dead (its err.txt)"; done
+  say "rewin: ${#dirs[@]} windows ($WINDOWS) in $(( $(date +%s) - began ))s"
+  link_and_check 2
+}
+
+[ "$1" = all ] && set -- cut gen1 gen2 gen3 land compare
+for stage in "$@"; do
+  say "STAGE $stage start"
+  case $stage in
+    cut) stage_cut ;; gen1) generation 1 ;; gen2) generation 2 ;; gen3) generation 3 ;; land) stage_land ;; compare) stage_compare ;;
+    link1) link_and_check 1 ;; link2) link_and_check 2 ;; link3) link_and_check 3 ;;
+    gen1w1) gen_wave 1 1 ;; gen1w2) gen_wave 1 2 ;; gen1fin) gen_finish 1 ;;
+    gen2w1) gen_wave 2 1 ;; gen2w2) gen_wave 2 2 ;; gen2fin) gen_finish 2 ;;
+    gen3w1) gen_wave 3 1 ;; gen3w2) gen_wave 3 2 ;; gen3fin) gen_finish 3 ;;
+    relink) stage_relink ;; regen2) stage_regen2 ;; rewin) stage_rewin ;;
+    *) fatal "unknown stage $stage" ;;
+  esac
+  say "STAGE $stage DONE"
+done

@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/prog-h-record-from-map
+source src/vs/core.vs
+span sha256:f1f747e119b044f92c00a208d12f1dc6740b824ffd4a627d6902195efe756727 587
+module fn fn.wasm sha256:0ccbb1f43b62d2957a695748dc06f15a4982bdb9c2622a04665c4c3c992e7e98 3415 kind=1
+leaf fn 0 "vs.core/rt-vcount"
+leaf fn 1 "vs.core/rt-map0"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "vs.core/rt-passoc"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/-c2-get3"
+leaf fn 7 "vs.core/prog--seq"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/rt-typed"
+leaf fn 10 "vs.core/prog--first"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.core/vector-nth2"
+leaf fn 13 "js-array?"
+leaf fn 14 "vs.core/coll-nth-total"
+leaf fn 15 "vs.core/lazy-nth"
+leaf fn 16 "vs.core/prog--next"
+leaf fn 17 "vs.core/prog--contains?--2"
+inline vs.core/-c2-nth2
+layout value collection
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

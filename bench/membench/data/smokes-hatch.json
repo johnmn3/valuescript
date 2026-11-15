@@ -1,0 +1,7 @@
+{
+ "box": "hatch",
+ "capable": false,
+ "diagnosis": "BenchExec: 'was not able to use cgroups' \u2014 no delegated cgroup controllers on this box; see smokes evidence.",
+ "recorded_at_utc": "2026-10-25T04:59:47.013027+00:00",
+ "smokes": {}
+}

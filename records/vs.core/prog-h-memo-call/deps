@@ -1,0 +1,10 @@
+vs.core/-c2-get3
+vs.core/prog--apply--2
+vs.core/rt-acc?
+vs.core/rt-accvec
+vs.core/rt-atom-peek
+vs.core/rt-atom-write!
+vs.core/rt-map-has?
+vs.core/rt-nil
+vs.core/rt-passoc
+vs.macros/defn-core

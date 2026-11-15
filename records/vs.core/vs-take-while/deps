@@ -1,0 +1,5 @@
+vs.core/async-iterable?
+vs.core/take-while-async
+vs.core/vs-_asIFn
+vs.core/vs-take-while-lazy
+vs.macros/defn-core

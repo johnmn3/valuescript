@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/-u41-declare-root?
+source src/vs/jit_wasm.vs
+span sha256:f5653fa63a5fff4eec2f87424a9ca718c99f1a113e52afacd632757c77bd001b 453
+module fn fn.wasm sha256:52c442510991b7d0c8ebb6c258d3fe2cdf1c44c4daceac7b532748e291afa43f 1618 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "forms"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "init"
+leaf fn 5 "kind"
+inline vs.jit-wasm/-u41-no-init?
+inline vs.jit-wasm/def-init
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

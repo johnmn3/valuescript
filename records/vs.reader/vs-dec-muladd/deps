@@ -1,0 +1,13 @@
+*
++
+-
+/
+>
+bit-or
+count
+str
+subs
+vs.macros/defn-core
+vs.macros/or-core
+vs.reader/vs-dec-table
+vs.reader/vs-parse-radix

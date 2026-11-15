@@ -1,0 +1,49 @@
+(ns seq-alloc-test
+  (:require [clojure.test :refer [deftest is testing]]))
+
+;; PARKED — F29 (found, defect sweep 2 collation; FIXES.md F29, FIXES-sf3-f22.md D1 §10.8): a seq read of a small
+;; collection allocates on every call, and a compiled program frees no value (vs/docs/architecture.md §Memory), so a
+;; loop that reads `(first coll)` grows the memory without bound. MEASURED on the collated branch's final landing (fixed
+;; point f5d58c34, 4:15 PM ET), memory pages per 20,000 calls (64 KiB a page): `(seq v)` +1,280 (~4.1 KB a call),
+;; `(rest v)` +912, `(first {:a 1})` +6,192 (~20 KB), `(first l)` +128, `(first v)` +32 (~105 B) — against `(nth v 0)`
+;; and `(count v)` +0. The same `(first v)` growth on the committed builder (4737f9f7). Which builder allocates each
+;; value was not traced in the sweep (it is not program-runtime's $cv_first CLO block: memoizing that, b6159a4a, left
+;; these numbers unchanged). Red until a fix: rename to `seq_alloc_test.vs` with it, so the suite stays F = W = 0 until
+;; then (the F18b precedent, FIXES.md).
+;;   (js/kr.memory_pages) — the linear memory's size in 64 KB pages
+
+(defn pages [] (js/kr.memory_pages))
+(def v [1 2 3])
+(def l (list 1 2 3))
+(def m {:a 1})
+
+;; each read in its own defn, called directly in a loop (no fn value: a call through a value is its own cost)
+(defn r0 [] (first v))
+(defn g0 [n] (dotimes [_ 1000] (r0)) (let [p0 (pages)] (dotimes [_ n] (r0)) (- (pages) p0)))
+(defn r1 [] (first l))
+(defn g1 [n] (dotimes [_ 1000] (r1)) (let [p0 (pages)] (dotimes [_ n] (r1)) (- (pages) p0)))
+(defn r2 [] (first m))
+(defn g2 [n] (dotimes [_ 1000] (r2)) (let [p0 (pages)] (dotimes [_ n] (r2)) (- (pages) p0)))
+(defn r3 [] (seq v))
+(defn g3 [n] (dotimes [_ 1000] (r3)) (let [p0 (pages)] (dotimes [_ n] (r3)) (- (pages) p0)))
+(defn r4 [] (rest v))
+(defn g4 [n] (dotimes [_ 1000] (r4)) (let [p0 (pages)] (dotimes [_ n] (r4)) (- (pages) p0)))
+(defn r5 [] (nth v 0))
+(defn g5 [n] (dotimes [_ 1000] (r5)) (let [p0 (pages)] (dotimes [_ n] (r5)) (- (pages) p0)))
+(defn r6 [] (count v))
+(defn g6 [n] (dotimes [_ 1000] (r6)) (let [p0 (pages)] (dotimes [_ n] (r6)) (- (pages) p0)))
+
+;; measured at load time; the deftest only reads the numbers. `(count v)` is no control: its cost depends on the frame
+;; that calls it (MEASURED: +0 pages per 20,000 calls from a top-level println, +16 from a deftest body or a def's init)
+(def grown {:first-v (g0 20000) :first-l (g1 20000) :first-m (g2 20000) :seq-v (g3 20000) :rest-v (g4 20000)
+            :nth-v (g5 20000) :count-v (g6 20000)})
+
+(deftest a-seq-read-of-a-small-collection-allocates-nothing-per-call
+  (testing "20,000 calls each grow the memory by fewer than 4 pages (~13 B a call)"
+    (is (< (:first-v grown) 4))
+    (is (< (:first-l grown) 4))
+    (is (< (:first-m grown) 4))
+    (is (< (:seq-v grown) 4))
+    (is (< (:rest-v grown) 4)))
+  (testing "the control, which holds today: the harness allocates nothing itself"
+    (is (< (:nth-v grown) 4))))

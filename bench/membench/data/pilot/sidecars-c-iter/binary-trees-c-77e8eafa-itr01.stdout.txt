@@ -1,0 +1,27 @@
+env LD_PRELOAD=./count_alloc_notable.so ./binarytrees_iter 21 10
+
+
+--------------------------------------------------------------------------------
+
+
+iter 1 total check: 613766494
+MBITER i=1 wall_ns=16138293992 live_bytes=880 alloc_bytes=9820268000 allocations=613766495
+iter 2 total check: 613766494
+MBITER i=2 wall_ns=14507612032 live_bytes=5040 alloc_bytes=19640531904 allocations=1227532989
+iter 3 total check: 613766494
+MBITER i=3 wall_ns=15589583963 live_bytes=5040 alloc_bytes=29460795808 allocations=1841299483
+iter 4 total check: 613766494
+MBITER i=4 wall_ns=15008744699 live_bytes=5040 alloc_bytes=39281059712 allocations=2455065977
+iter 5 total check: 613766494
+MBITER i=5 wall_ns=16185446644 live_bytes=5040 alloc_bytes=49101323616 allocations=3068832471
+iter 6 total check: 613766494
+MBITER i=6 wall_ns=18272290699 live_bytes=5040 alloc_bytes=58921587520 allocations=3682598965
+iter 7 total check: 613766494
+MBITER i=7 wall_ns=18959501123 live_bytes=5040 alloc_bytes=68741851424 allocations=4296365459
+iter 8 total check: 613766494
+MBITER i=8 wall_ns=18842753785 live_bytes=5040 alloc_bytes=78562115328 allocations=4910131953
+iter 9 total check: 613766494
+MBITER i=9 wall_ns=18784405566 live_bytes=5040 alloc_bytes=88382379232 allocations=5523898447
+iter 10 total check: 613766494
+MBITER i=10 wall_ns=18757293041 live_bytes=5040 alloc_bytes=98202643136 allocations=6137664941
+MBLB bytes_allocated=98202643136 allocations=6137664941 live_after_settle_bytes=5040

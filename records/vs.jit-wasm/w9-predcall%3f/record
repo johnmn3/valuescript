@@ -1,0 +1,31 @@
+vs-record 1
+name vs.jit-wasm/w9-predcall?
+source src/vs/jit_wasm.vs
+span sha256:5d62e85fb242de853b2ad4d626484cffb7c7e1f8a44d7318d68d9f9a2ea10b8f 1830
+module fn fn.wasm sha256:2dbe2cfb8f0d1277d2de9b8dd83e6770e48f2fdd4e6d8a15307f125dbc8c2922 7400 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "args"
+leaf fn 6 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 7 "params"
+leaf fn 8 "slot"
+leaf fn 9 "body"
+leaf fn 10 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 11 "="
+leaf fn 12 "kind"
+leaf fn 13 "target"
+leaf fn 14 "nameId"
+leaf fn 15 "vs.ir/vs-lookup-string"
+leaf fn 16 "vs.jit-wasm/w7i-refs-slot?"
+leaf fn 17 "vs.jit-wasm/w9-pure-cap?"
+inline vs.jit-wasm/-u5-strget
+inline vs.jit-wasm/-wsrn
+inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-type-key
+inline vs.jit-wasm/w9-el?
+inline vs.jit-wasm/w9-sole-param-slot
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

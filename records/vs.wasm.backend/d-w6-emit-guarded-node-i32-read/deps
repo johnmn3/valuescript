@@ -1,0 +1,6 @@
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/dsl-list6
+vs.macros/defn-core
+vs.wasm.backend/d-host-operand
+vs.wasm.backend/ld32
+vs.wasm.backend/slab-guard-form

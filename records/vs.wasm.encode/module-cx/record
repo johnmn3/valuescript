@@ -1,0 +1,35 @@
+vs-record 1
+name vs.wasm.encode/module-cx
+source src/vs/wasm/encode.vs
+span sha256:c1cfd193efe046b711d5dff53261e16751727bf95b7462e479cc463e8b486672 719
+module fn fn.wasm sha256:219dd9639eca9373b58321f937073ed6aa0bb2f22181bc25667b3e67bbd95caa 4321 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "\x01wasm\x00global"
+leaf fn 3 "vs.wasm.encode/items-of"
+leaf fn 4 "vs.compiler-utils/form-count"
+leaf fn 5 "vs.form-runtime/formNth"
+leaf fn 6 "values-equal"
+leaf fn 7 "kernel-onedefn: "
+leaf fn 8 "name"
+leaf fn 9 " not in the context"
+leaf fn 10 "str"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/rt-kwblk?"
+leaf fn 13 "vs.core/rt-kw-text"
+leaf fn 14 "\x02:-"
+leaf fn 15 "\x02:i32"
+leaf fn 16 "vs.compiler-utils/dsl-list2"
+leaf fn 17 "conj"
+leaf fn 18 "vs.core/rt-supersede"
+leaf fn 19 "vs.compiler-utils/acc"
+leaf fn 20 "vs.compiler-utils/acc+"
+leaf fn 21 "vs.compiler-utils/acc-list"
+leaf fn 22 "identity"
+leaf fn 23 "vs.compiler-utils/acc-vec"
+inline vs.wasm.encode/global-type
+inline vs.wasm.encode/item
+inline vs.wasm.encode/lst
+inline vs.wasm.encode/vform
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

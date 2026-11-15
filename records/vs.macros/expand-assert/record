@@ -1,0 +1,38 @@
+vs-record 1
+name vs.macros/expand-assert
+source src/vs/macros.vs
+span sha256:62fcb6c1281c167e75bdbe1bcff47427fe253d5d112f57313e971b76598608fe 603
+module fn fn.wasm sha256:6d5de40a98be48c27a65e430c8efa451ecc6e949d756fbebb281512016e955d3 5369 kind=1
+leaf fn 0 "pr-str"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "quote"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 10 "when"
+leaf fn 11 "*assert*"
+leaf fn 12 "throw"
+leaf fn 13 "prog-h-throwable"
+leaf fn 14 "vs.core"
+leaf fn 15 "vs.macros/-strict-eq"
+leaf fn 16 ""
+leaf fn 17 "str"
+leaf fn 18 "Assert failed: "
+leaf fn 19 "vs.form-runtime/makeVector"
+leaf fn 20 "\x0a"
+leaf fn 21 "vs.macros/-form-into"
+leaf fn 22 "java.lang.AssertionError"
+leaf fn 23 "vs.macros/-if-not2"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/-truthy?
+inline vs.macros/-vec2
+inline vs.macros/-vec3
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

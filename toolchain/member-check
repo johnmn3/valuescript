@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# member-check <work-dir> <member.vs>... [-- <program.vs> [<args>...]] — compiler-namespace sources run as MEMBERS of a
+# builder, without a chain. A namespace the builder carries runs on the builder's own core functions, not on the ones a
+# linked program gets (vs/docs/compiler-members.md), so a function that passes as program code can trip as a member;
+# this is the check that reads the member side.
+#
+#   1. each member source is compiled by the builder in windows of forms (`compile pair w<S>:<C>`, one process each,
+#      MEMBER_CHECK_WIDTH forms, default 32 — the chain's window), each window its own directory;
+#   2. the windows' records are merged in the order given (toolchain/merge2.vs), drophc'd (toolchain/drophc.vs: a
+#      member whose module calls an interop leg is dropped, which a namespace the template has no copy of cannot
+#      survive — the run stops on a drop), and linked over the builder itself (`pairlink <builder> <stream>`, the
+#      generation link: the builder's rows, plus a member row for each new def) into <work-dir>/link/all.wasm — a
+#      builder that carries the members (its sealed table beside it, toolchain/symtab.vs);
+#   3. with `-- <program.vs>`, the program is compiled and linked over that builder (`compile link`: a name of a member
+#      namespace links to the member, as any program that names the compiler's namespaces does) and run, its
+#      stdout and stderr passed through, once with <args> (they arrive as *command-line-args*); the exit code is the
+#      run's.
+#
+# The builder is VALUESCRIPT_PATH, default the committed vs/src/vs/kernel/wasm/valuescript.wasm. The linked builder can
+# stand in for it (VALUESCRIPT_PATH=<work-dir>/link/all.wasm): toolchain/dsl-backend-parity then runs the backend as
+# members. Receipts on stderr, one line a step: `MEMBER-CHECK pair <file> windows=<n> modules=<m>` · `… merge2 …` ·
+# `… drophc …` · `… pairlink …` · `… link …`; a failed step prints `MEMBER-CHECK: FATAL <step>: <why>` and exits 1.
+# MEMBER_CHECK_ALLOW_DROP="<member> <member>…" lets a run proceed when drophc drops exactly those members (default: any
+# drop stops the run). A namespace the builder already carries keeps its own copy of a dropped member (the template's whole
+# member stays), so the drop is benign there: a member that calls an interop leg on the UNCHANGED source drops whatever the
+# change under test is (vs.jit-wasm/symref-const-i32 and its siblings read `.has` / `.get` off the builder's host maps). The
+# names dropped are read from the merged stream, never assumed, and every one must be named.
+# Needs wasmtime 45.0.1, python3 and the Node that runs vs/bin/vs.
+set -uo pipefail
+[ $# -ge 2 ] || { sed -n '2,/^set -uo/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//' >&2; exit 2; }
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$1"; W="$(cd "$1" && pwd)"; shift
+members=(); while [ $# -gt 0 ] && [ "$1" != -- ]; do members+=("$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"); shift; done
+[ "${1:-}" = -- ] && shift
+program="${1:-}"; [ -n "$program" ] && { program="$(cd "$(dirname "$program")" && pwd)/$(basename "$program")"; shift; }
+B="${VALUESCRIPT_PATH:-$VS/src/vs/kernel/wasm/valuescript.wasm}"; B="$(cd "$(dirname "$B")" && pwd)/$(basename "$B")"
+BD="$(dirname "$B")"; BN="$(basename "$B")"
+WIDTH="${MEMBER_CHECK_WIDTH:-32}"
+WT=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+fatal() { echo "MEMBER-CHECK: FATAL $*" >&2; exit 1; }
+say() { echo "MEMBER-CHECK $*" >&2; }
+
+tool() {   # name -> its compiled path under <work-dir>/tools (compiled once)
+  local wasm=$W/tools/$1.wasm; mkdir -p $W/tools
+  if [ ! -s $wasm ]; then
+    "$VS/bin/vs" compile "$VS/toolchain/$1.vs" -o $wasm > $W/tools/$1.log 2>&1 && [ -s $wasm ] || fatal "compile $1.vs ($W/tools/$1.log)"
+  fi
+  echo $wasm
+}
+
+if [ ${#members[@]} -gt 0 ]; then
+  rm -rf $W/win $W/stream $W/link; mkdir -p $W/win $W/stream $W/link
+  wins=()
+  for f in "${members[@]}"; do
+    [ -f "$f" ] || fatal "no member source $f"
+    stem=$(basename "$f" .vs); at=0; n=0; mods=0
+    while :; do
+      d=$W/win/$stem-w$at; mkdir -p $d; cp "$f" $d/$stem.vs
+      ( cd $d && timeout 900 "${WT[@]}" --dir "$d::/" "$B" compile pair w$at:$WIDTH $stem.vs > out.txt 2> err.txt ); rc=$?
+      [ -f $d/p.rec ] || fatal "pair $stem w$at:$WIDTH rc=$rc: $(grep -m1 -E '^(V [0-9]+ 0|X )' $d/err.txt || tail -c 200 $d/err.txt)"
+      grep -q -E '^V [0-9]+ 0 ' $d/err.txt && fatal "pair $stem w$at:$WIDTH: a form gapped: $(grep -m1 -E '^V [0-9]+ 0 ' $d/err.txt)"
+      k=$(ls $d/m*.wasm 2>/dev/null | wc -l); n=$((n + 1))
+      [ $rc = 0 ] && [ $k = 0 ] && { rm -rf $d; break; }
+      wins+=($d); mods=$((mods + k)); at=$((at + WIDTH))
+    done
+    say "pair $(basename "$f") windows=$((n - 1)) modules=$mods"
+  done
+  "${WT[@]}" --dir /::/ "$(tool merge2)" $W/stream "${wins[@]}" > $W/merge2.log 2>&1 || fatal "merge2 ($W/merge2.log)"
+  say "merge2 $(tail -1 $W/merge2.log)"
+  "${WT[@]}" --dir /::/ "$(tool drophc)" $W/stream > $W/drophc.log 2>&1 || fatal "drophc ($W/drophc.log)"
+  if grep -q -E 'scanned [0-9]+ non-empty modules, dropped 0 ' $W/drophc.log; then
+    say "drophc $(grep -m1 -o 'scanned.*' $W/drophc.log)"
+  else
+    [ -n "${MEMBER_CHECK_ALLOW_DROP:-}" ] \
+      || fatal "drophc dropped a member (an interop call in a member): $(grep -m1 scanned $W/drophc.log)"
+    # the members drophc zeroed (a closure record `clo-…` goes with its owner), read from the stream
+    python3 - $W/stream > $W/dropped.txt <<'PY'
+import os, sys
+d = sys.argv[1]
+b = open(d + '/all.rec', 'rb').read()
+def leb(p):
+    r = s = 0
+    while True:
+        c = b[p]; p += 1; r |= (c & 0x7f) << s; s += 7
+        if not c & 0x80: return r, p
+p = k = 0
+while p < len(b):
+    t, p = leb(p)
+    if t == 0: continue
+    if t == 1:
+        f, p = leb(p); kd, p = leb(p); nl, p = leb(p); nm = b[p:p + nl].decode('latin1'); p += nl
+        lc, p = leb(p)
+        for _ in range(lc):
+            a, p = leb(p); l, p = leb(p); p += l
+        ml, p = leb(p)
+        fn = d + '/m%d.wasm' % k
+        if not nm.startswith('clo-') and (not os.path.exists(fn) or os.path.getsize(fn) < 1): print(nm)
+        k += 1
+    elif t == 2:
+        c, p = leb(p)
+        for _ in range(c):
+            l, p = leb(p); p += l; _, p = leb(p); _, p = leb(p)
+    else: sys.exit('bad tag')
+PY
+    [ -s $W/dropped.txt ] || fatal "drophc dropped a member but the stream names none ($W/drophc.log)"
+    while read -r m; do
+      case " $MEMBER_CHECK_ALLOW_DROP " in *" $m "*) ;; *) fatal "drophc dropped $m, which MEMBER_CHECK_ALLOW_DROP does not name";; esac
+    done < $W/dropped.txt
+    say "drophc $(grep -m1 -o 'scanned.*' $W/drophc.log) — allowed (MEMBER_CHECK_ALLOW_DROP): $(tr '\n' ' ' < $W/dropped.txt)"
+  fi
+  ( cd $W/stream && timeout 900 "${WT[@]}" --dir "$W/stream::/" --dir "$BD::/vs1" "$B" pairlink $BN all.rec > out.txt 2> err.txt ); rc=$?
+  [ $rc = 0 ] && [ -s $W/stream/all.wasm ] || fatal "pairlink rc=$rc ($W/stream/err.txt)"
+  say "pairlink $(grep -E '^(L|R) ' $W/stream/err.txt | tr '\n' ' ')"
+  for x in wasm names; do cp $W/stream/all.$x $W/link/all.$x; done
+  ( cd $W/link && "${WT[@]}" --dir "$W/link::/" all.wasm symtab - > all.img ) && \
+    "${WT[@]}" --dir /::/ "$(tool symtab)" seal $W/link/all.wasm $W/link/all.img "$(sha256sum < $W/link/all.wasm | cut -c1-64)" > $W/link/seal.log 2>&1 \
+    || fatal "seal ($W/link/seal.log)"
+fi
+
+if [ -n "$program" ]; then
+  L=$W/link; [ -s $L/all.wasm ] || fatal "no linked builder in $L (give the member sources)"
+  rm -rf $W/prog; mkdir -p $W/prog; stem=$(basename "$program" .vs); cp "$program" $W/prog/$stem.vs
+  ( cd $W/prog && timeout 900 "${WT[@]}" --dir "$W/prog::/" --dir "$L::/vs1" $L/all.wasm compile link all.wasm $stem.vs > out.txt 2> err.txt ); rc=$?
+  [ $rc = 0 ] && [ -s $W/prog/$stem.wasm ] || fatal "link $stem rc=$rc: $(grep -m1 -E '^(V [0-9]+ 0|X |L )' $W/prog/err.txt || tail -c 200 $W/prog/err.txt)"
+  say "link $(grep -E '^L ' $W/prog/err.txt)"
+  ( cd $W/prog && "${WT[@]}" --dir "$W/prog::/" $stem.wasm "$@" )
+fi

@@ -1,0 +1,15 @@
+-
+<
+<=
+=
+>=
+char
+str
+vs.macros/cond-core
+vs.macros/defn-core
+vs.reader/cursor-advance-byte
+vs.reader/cursor-pos
+vs.reader/cursor-slice
+vs.reader/reader-error!
+vs.reader/vs-read-octal-escape
+vs.reader/vs-read-string-unicode

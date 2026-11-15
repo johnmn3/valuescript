@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit-wasm/w8-seq
+source src/vs/jit_wasm.vs
+span sha256:9591942f620cd410632f008a0b754881321b39f1c2282d143c0a2cde5c68ca1f 248
+module fn fn.wasm sha256:24bf5c938084052801bdf5a568d6fbb6b0278a8a39aca8e88126eb848290936f 1499 kind=1
+leaf fn 0 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/w8-walk"
+inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/w8j-number?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

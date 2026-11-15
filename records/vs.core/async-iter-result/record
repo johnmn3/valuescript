@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/async-iter-result
+source src/vs/core.vs
+span sha256:eadd5b4154f4f9e43f7abf596024cc92b0355aa60be48cb7e06aeb431eca630f 318
+module fn fn.wasm sha256:ea68da511774d1122953cb0759b1f9d8a6b0593980c5f3f7691b466fcdbe18d6 408 kind=1
+leaf fn 0 "vs.core/rt-map0"
+leaf fn 1 "\x02:done"
+leaf fn 2 "vs.core/rt-passoc"
+leaf fn 3 "\x02:value"
+layout none
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

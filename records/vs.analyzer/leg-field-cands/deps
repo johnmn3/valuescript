@@ -1,0 +1,16 @@
++
+-
+<
+=
+deref
+form-count
+form-nth
+nil?
+not
+vs.analyzer/leg-fields
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

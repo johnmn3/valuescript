@@ -1,0 +1,6 @@
+<
+vs.core/-atom?
+vs.core/-volatile?
+vs.core/rt-arr-kind
+vs.core/rt-fn?
+vs.macros/defn-core

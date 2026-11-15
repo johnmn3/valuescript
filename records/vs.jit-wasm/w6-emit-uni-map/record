@@ -1,0 +1,29 @@
+vs-record 1
+name vs.jit-wasm/w6-emit-uni-map
+source src/vs/jit_wasm.vs
+span sha256:d08020ed245918f278a4ad1a92f150b94d3cbe8ffaf2279fa77f80801644486b 2379
+module fn fn.wasm sha256:e7b1e634fd219881bd61690863d26c88a105b81c0555b358e0d64b36463f235f 1588 kind=1
+leaf fn 0 "vs.jit-wasm/uni-map-kind"
+leaf fn 1 "target"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/uni-map-g-off"
+leaf fn 6 "vs.jit.wasm-builder/i32-const"
+leaf fn 7 "vs.jit-wasm/uni-map-cap"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 9 "vs.jit-wasm/uni-map-self-slot"
+leaf fn 10 "vs.jit-wasm/uni-self-name-off"
+leaf fn 11 "less-than"
+leaf fn 12 "greater-or-equal"
+leaf fn 13 "vs.jit-wasm/uni-self-slot"
+leaf fn 14 "vs.jit-wasm/emit-gap"
+leaf fn 15 "vs.jit-wasm/uni-map-field-off"
+inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/w6-emit-host-operand
+inline vs.jit-wasm/w6-mt-host
+inline vs.jit-wasm/wu-fi-map1
+inline vs.jit-wasm/wu-fi-mapcap
+inline vs.jit-wasm/wu-fi-mapprop
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

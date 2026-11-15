@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# check-procedure-current [--quiet] — is this checkout building by MAIN's current procedure?
+#
+# Main's procedure governs ("The work build & merge procedure"): a branch cut from an older main, or one
+# that has not merged main since, carries older build docs and tools — and an agent reading them follows a retired
+# flow. MEASURED, 2026-10-25: a work unit branch 530 commits behind main ran the retired chain ceremony for a day (its
+# vs/toolchain/chain still ran; main's was a closed stub, its by-form tools absent from the branch), and nothing on the
+# branch said so. This check makes that state visible and refusable.
+#
+# The rule: the newest commit on origin/main that touched a PROCEDURE file must be an ancestor of HEAD. Ancestry, not
+# content — a branch's own additions to those files (a new tool, a doc edit) never trip it; only a procedure change on
+# main that this branch has not merged does. The procedure files: vs/docs/procedure.md (the one copy of the procedure),
+# the price ledger vs/toolchain/prices.tsv, root CLAUDE.md and root AGENTS.md (they point at it and carry the agents'
+# other build rules), vs/docs/build.md, and the build tools under vs/toolchain (bake-cut, byform-*, price-guard,
+# mint-records, records.py, chain, README.md).
+#
+# Exit 0 CURRENT · 3 STALE (prints the files and main's commits to merge) · 0 with UNKNOWN when origin/main cannot be
+# read (offline: a warning, never a block). Callers: the session-start hook (prints it at every session start)
+# and vs/toolchain/byform-link / byform-land (refuse to build on STALE unless VS_PROCEDURE_STALE_OK=1 —
+# set it only to build a historical commit on purpose).
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"; REPO="$(cd "$VS/.." && pwd)"
+quiet=0; [ "${1:-}" = --quiet ] && quiet=1
+FILES=(vs/docs/procedure.md vs/toolchain/prices.tsv CLAUDE.md AGENTS.md vs/docs/build.md
+       vs/toolchain/bake-cut vs/toolchain/byform-link vs/toolchain/byform-land
+       vs/toolchain/price-guard vs/toolchain/mint-records vs/toolchain/records.py vs/toolchain/chain vs/toolchain/README.md)
+cd "$REPO" || exit 0
+timeout 30 git fetch -q origin main 2>/dev/null
+if ! git rev-parse -q --verify origin/main > /dev/null; then
+  echo "PROCEDURE UNKNOWN: origin/main cannot be read (offline?) — main's procedure governs; check it before building"; exit 0
+fi
+last=$(git log -1 --format=%H origin/main -- "${FILES[@]}" 2>/dev/null)
+[ -n "$last" ] || { echo "PROCEDURE UNKNOWN: no procedure commit found on origin/main"; exit 0; }
+is_anc() { git merge-base --is-ancestor "$last" HEAD 2>/dev/null; }
+if ! is_anc && [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+  timeout 60 git fetch -q --deepen=800 origin main "$(git rev-parse --abbrev-ref HEAD)" 2>/dev/null   # a shallow clone hides the ancestry
+fi
+if is_anc; then
+  [ $quiet = 1 ] || echo "PROCEDURE CURRENT: main's last procedure change ($(git log -1 --format='%h %ad' --date=short "$last")) is merged"
+  exit 0
+fi
+mb=$(git merge-base HEAD origin/main 2>/dev/null)
+echo "PROCEDURE STALE: main changed the build procedure in commits this branch has not merged — merge origin/main first."
+echo "  main's procedure governs (vs/docs/procedure.md)."
+if [ -n "$mb" ]; then
+  echo "  behind origin/main by $(git rev-list --count "$mb..origin/main") commits; procedure commits not merged:"
+  git log --format='    %h %ad %s' --date=short "$mb..origin/main" -- "${FILES[@]}" | cut -c1-140 | head -15
+  echo "  files: $(git diff --name-only "$mb" origin/main -- "${FILES[@]}" | tr '\n' ' ')"
+else
+  echo "  (no merge base found: the clone may be too shallow — git fetch --deepen=2000 origin main)"
+fi
+exit 3

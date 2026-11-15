@@ -1,0 +1,5 @@
++
+vs.core/rt-seqat
+vs.core/rt-strlen
+vs.core/rt-vec-in?
+vs.macros/defn-core

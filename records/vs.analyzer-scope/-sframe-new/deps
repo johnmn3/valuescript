@@ -1,0 +1,5 @@
+vs.analyzer-scope/-SFRAME-TK
+vs.analyzer-scope/frame-create
+vs.analyzer-scope/frame-set-slot-int
+vs.analyzer-scope/frame-set-slot-offset
+vs.macros/defn-core

@@ -1,0 +1,8 @@
+;; vs test's fixture list (scripts/vs-wasm-leg, TEST CONTRACT): a file of this directory named on a line below is an
+;; input of `vs src`'s tests (src_cmd_test, src_eval_test, src_registry_test, cst_compiled_test, vsfmt_compiled_test,
+;; test/src-cli/run) and of formatted/*.fmt's byte-for-byte parity, not a test, so `vs test` does not discover it.
+;; app.vs calls js/Date.now, which no wasm leg resolves; helpers.vs requires test.app, whose file is not at its ns path.
+;; weird.vs is a fixture too but compiles and runs clean — a standing compile check (analyzer.vs cites its
+;; destructure-all trap) — so it stays discovered.
+app.vs
+helpers.vs

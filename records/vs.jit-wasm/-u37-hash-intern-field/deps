@@ -1,0 +1,4 @@
+bit-or
+vs.jit-wasm/-u37-hash-name
+vs.jit-wasm/ir-get
+vs.macros/defn-core

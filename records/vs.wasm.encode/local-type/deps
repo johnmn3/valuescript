@@ -1,0 +1,8 @@
+<
+str
+vs.compiler-utils/form-count
+vs.compiler-utils/form-nth
+vs.macros/defn-core
+vs.wasm.encode/local-index
+vs.wasm.encode/refuse!
+vs.wasm.encode/st-lt

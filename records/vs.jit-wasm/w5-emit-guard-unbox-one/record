@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-guard-unbox-one
+source src/vs/jit_wasm.vs
+span sha256:b13fc10fcd3da9c364f8594d45579da08a48478e28a2fccaad600723ed3dc4b3 474
+module fn fn.wasm sha256:893e23897fe91f976f05b780ed52bcb736dd2896a9dad8f3c905eb192f155368 781 kind=1
+leaf fn 0 "vs.jit.wasm-builder/local-get"
+leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 2 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 3 "vs.jit.wasm-builder/if-result"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 6 "vs.jit.wasm-builder/i32-load"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 8 "vs.jit.wasm-builder/local-set"
+inline vs.jit-wasm/w5-op
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

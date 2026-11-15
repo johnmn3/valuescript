@@ -1,0 +1,6 @@
+vs.core/prog-h-throwable
+vs.core/rt-call2
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-var-find
+vs.macros/defn-core

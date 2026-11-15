@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/map-key
+source src/vs/jit_wasm.vs
+span sha256:52857f8c0fd90bb96d958704df315ab114bde70256b067548adba2217d67ac63 55
+module fn fn.wasm sha256:70c67250aba0680491e1964a819c01e5b6b381abe2f527414a06d664e3431cb9 462 kind=1
+leaf fn 0 "keys"
+leaf fn 1 "vs.jit-wasm/ir-get"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

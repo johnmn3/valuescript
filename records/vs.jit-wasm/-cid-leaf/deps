@@ -1,0 +1,14 @@
+*
++
+-
+<
+>
+bit-and
+bit-or
+unsigned-bit-shift-right
+vs.jit-wasm/-cid-byte
+vs.jit-wasm/-cid-i32
+vs.jit-wasm/frame-count
+vs.jit-wasm/frame-slot-int
+vs.macros/defn-core
+vs.macros/when-core

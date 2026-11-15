@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+# check-dsl-one-definition — the VS wasm DSL's surface is defined once, and both directions of the round trip agree on
+# it. The DSL is parsed by vs.wasm.transpile (src/vs/wasm/transpile.vs: parse-body-form's dispatch, and the op tables
+# it consults first — vs.wasm.types' numeric-unary-ops / numeric-binary-ops, the SIMD tables) and emitted back as WAT
+# by its `emit` methods; vs.wasm.parse (src/vs/wasm/parse.vs) lifts WAT into the same forms. Read from the source
+# text, a plain pass/fail check:
+#
+#   1 DISPATCH-ONCE  every head of parse-body-form's case is listed once
+#   2 TABLE-OR-HAND  no head is both a table row (vs.wasm.types, v128-bit-ops) and a hand-dispatched case — an op has
+#                    one parser
+#   3 EMIT-ONCE      every `{:op :k …}` node a parser builds has exactly one `(defmethod emit :k …)` (a module
+#                    section's node, MODULE_OPS, is printed by the module printer instead), and no emit method is
+#                    defined twice
+#   4 KNOWN          every hand-dispatched `wasm/<name>` head's bare name is in known-w-bare-names (the set the
+#                    module macro restores the `wasm/` prefix by, after wat->vs strips it)
+#   5 REVERSE        every `wasm/<name>` head parse.vs builds is one the transpiler parses (a dispatched head, a table
+#                    row, a module-level head, a SIMD shape op, or a head INGEST_ONLY names with the reason)
+#
+#   scripts/check-dsl-one-definition              # the check (exit 0 OK · 1 FAILED)
+#   scripts/check-dsl-one-definition --self-test  # each rule read red on a mutated copy of the sources
+import os, re, shutil, sys, tempfile
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FILES = {'transpile': 'src/vs/wasm/transpile.vs', 'types': 'src/vs/wasm/types.vs', 'parse': 'src/vs/wasm/parse.vs'}
+# module-level forms parse-module / parse-fn take (not body forms); `data` and `start` are the hardened reader's
+# (vs/docs/sourcemap.md), each node printed by its own emit method
+MODULE_HEADS = {'module', 'import', 'export', 'type', 'struct-type', 'array-type', 'table', 'elem', 'memory', 'global',
+                'defn', 'defn-', 'tag', 'data', 'start'}
+# the module sections' nodes (parse-module's), printed by the module printer rather than an `emit` method
+MODULE_OPS = {'import', 'import-memory', 'export', 'type-decl', 'struct-type', 'array-type', 'table', 'elem', 'memory',
+              'global', 'tag'}
+# heads parse.vs builds that the transpiler does not parse, each with why
+INGEST_ONLY = {
+    'clang-runtime': "wat->vs's Level-1 fold marker for clang's runtime boilerplate (vs-to-wat cannot re-expand it; "
+                     "wat->vs-lowered skips the fold)",
+    'case': "wat->vs's structural uplift of a br_table dispatch (a C switch) — the lifted reading only; the faithful "
+            "reader (wat->vs-raw) builds wasm/br-table, which the transpiler parses",
+}
+SIMD = re.compile(r'^(i8x16|i16x8|i32x4|i64x2|f32x4|f64x2|v128)-')
+
+def strip_comments(s):
+    """the source with every `;` comment removed — one scan over the whole text, so a string (a docstring) that spans
+    lines keeps its `;` characters and its closing quote; a char literal (`\\;`, `\\"`) is kept as it is"""
+    out, i, n, ins = [], 0, len(s), False
+    while i < n:
+        c = s[i]
+        if ins:
+            out.append(c)
+            if c == '\\' and i + 1 < n: out.append(s[i + 1]); i += 1
+            elif c == '"': ins = False
+        elif c == '"': ins = True; out.append(c)
+        elif c == ';':
+            while i < n and s[i] != '\n': i += 1
+            continue
+        elif c == '\\' and i + 1 < n: out.append(s[i:i + 2]); i += 1
+        else: out.append(c)
+        i += 1
+    return ''.join(out)
+
+def no_strings(s):
+    return re.sub(r'"(?:\\.|[^"\\])*"', '""', s)
+
+def block_after(src, start_re):
+    """the text of the balanced form that starts at the first match of start_re"""
+    m = re.search(start_re, src)
+    if not m: return None
+    i, depth, ins = m.start(), 0, False
+    for j in range(i, len(src)):
+        c = src[j]
+        if ins:
+            if c == '\\': continue
+            if c == '"': ins = False
+            continue
+        if c == '"': ins = True
+        elif c in '([{': depth += 1
+        elif c in ')]}':
+            depth -= 1
+            if depth == 0: return src[i:j + 1]
+    return src[i:]
+
+def analyse(root):
+    rd = lambda k: strip_comments(open(os.path.join(root, FILES[k])).read())
+    tp, ty, ps = rd('transpile'), rd('types'), rd('parse')
+    fails = []
+    # 1 the hand dispatch
+    case = block_after(tp, r'\(case head\b')
+    if case is None: return {}, [('DISPATCH-ONCE', 'parse-body-form has no `(case head` dispatch')]
+    rows = re.findall(r'^\s+(wasm/[^\s()\[\]{}]+|[a-z][^\s()\[\]{}]*)\s+\((parse-[^\s()]+)', case, re.M)
+    heads = [h for h, _ in rows]
+    seen = set()
+    for h in heads:
+        if h in seen: fails.append(('DISPATCH-ONCE', f'parse-body-form dispatches {h} more than once'))
+        seen.add(h)
+    hand = {h for h in heads if h.startswith('wasm/')}
+    # 2 the tables
+    tables = set()
+    for name in ('numeric-unary-ops', 'numeric-binary-ops'):
+        b = block_after(ty, r'\(def\s+' + re.escape(name) + r'\b')
+        if b: tables |= set(re.findall(r'(wasm/[^\s()\[\]{}"]+)\s+\[', no_strings(b)))
+    b = block_after(tp, r'\(def\s+\^:private\s+v128-bit-ops\b')
+    if b: tables |= set(re.findall(r'(wasm/[^\s()\[\]{}"]+)\s+\{', no_strings(b)))
+    for h in sorted(hand & tables):
+        fails.append(('TABLE-OR-HAND', f'{h} is a table row and a hand-dispatched case'))
+    # 3 emit methods
+    emits = re.findall(r'\(defmethod\s+emit\s+:([^\s()]+)', tp)
+    eseen = set()
+    for e in emits:
+        if e in eseen: fails.append(('EMIT-ONCE', f'emit :{e} is defined more than once'))
+        eseen.add(e)
+    built = set(re.findall(r'\{:op\s+:([a-z0-9!?<>=*+_-]+)', no_strings(tp)))
+    for k in sorted(built - eseen):
+        if k in MODULE_OPS: continue   # a module section's node: the module printer prints it, not an emit method
+        fails.append(('EMIT-ONCE', f'a parser builds {{:op :{k}}} and no `(defmethod emit :{k}` emits it'))
+    # 4 known bare names
+    kb = block_after(tp, r'\(def\s+\^:private\s+known-w-bare-names\b')
+    known = set(re.findall(r'"([^"]+)"', kb)) if kb else set()
+    if not known: fails.append(('KNOWN', 'no known-w-bare-names set'))
+    for h in sorted(hand):
+        if h[5:] not in known: fails.append(('KNOWN', f'{h} is dispatched and {h[5:]!r} is not in known-w-bare-names'))
+    # 5 the reverse direction
+    accepted = hand | tables | {'wasm/' + m for m in MODULE_HEADS}
+    built_ps = set(re.findall(r"'?(wasm/[A-Za-z0-9!?<>=*+_-]+)", no_strings(ps)))
+    for h in sorted(built_ps):
+        nm = h[5:]
+        if h in accepted or SIMD.match(nm) or nm in INGEST_ONLY: continue
+        fails.append(('REVERSE', f'parse.vs builds {h}, which the transpiler does not parse'))
+    return {'hand': len(hand), 'tables': len(tables), 'emits': len(eseen), 'parse-heads': len(built_ps)}, fails
+
+def report(root):
+    st, fails = analyse(root)
+    tags = sorted({t for t, _ in fails})
+    print(f'DSL-ONE-DEFINITION: dispatched heads={st.get("hand", 0)} table rows={st.get("tables", 0)} '
+          f'emit methods={st.get("emits", 0)} heads parse.vs builds={st.get("parse-heads", 0)} -> '
+          f'{"FAILED (" + " ".join(tags) + ")" if fails else "OK"}')
+    for t, x in fails[:60]: print(f'  {t}: {x}')
+    return 0 if not fails else 1
+
+def self_test():
+    ok = report(VS) == 0
+    def mutate(rel, fn):
+        d = tempfile.mkdtemp()
+        for k, p in FILES.items():
+            os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True)
+            shutil.copy(os.path.join(VS, p), os.path.join(d, p))
+        p = os.path.join(d, rel)
+        text = open(p).read()
+        open(p, 'w').write(fn(text))
+        return d
+    controls = [
+        ('a head dispatched twice', 'DISPATCH-ONCE', FILES['transpile'],
+         lambda s: s.replace('        wasm/set!       (parse-set! form ctx)\n',
+                             '        wasm/set!       (parse-set! form ctx)\n        wasm/set!       (parse-set! form ctx)\n', 1)),
+        ('a table op also hand-dispatched', 'TABLE-OR-HAND', FILES['transpile'],
+         lambda s: s.replace('        wasm/set!       (parse-set! form ctx)\n',
+                             '        wasm/set!       (parse-set! form ctx)\n        wasm/f64-max    (parse-binop form ctx)\n', 1)),
+        ('a node with no emit method', 'EMIT-ONCE', FILES['transpile'],
+         lambda s: s.replace('(defmethod emit :set-all [node ctx]', '(defn- emit-set-all-gone [node ctx]', 1)),
+        ('a dispatched head missing from known-w-bare-names', 'KNOWN', FILES['transpile'],
+         lambda s: s.replace('"set!" "set-all!"', '"set!"', 1)),
+        ('parse.vs building a head nothing parses', 'REVERSE', FILES['parse'],
+         lambda s: s.replace("(apply list 'wasm/set-all!", "(apply list 'wasm/set-every!", 1)),
+    ]
+    for name, tag, rel, fn in controls:
+        d = mutate(rel, fn)
+        try:
+            _, fails = analyse(d)
+        finally:
+            shutil.rmtree(d)
+        hit = any(t == tag for t, _ in fails)
+        print(f'SELF-TEST {"PASS" if hit else "FAIL"}: {name} — must read {tag}: {"red" if hit else "GREEN"}')
+        ok = ok and hit
+    print(f'check-dsl-one-definition --self-test: {"PASS" if ok else "FAIL"}')
+    return 0 if ok else 1
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a == ['--self-test']: sys.exit(self_test())
+    if a: print('usage: check-dsl-one-definition [--self-test]', file=sys.stderr); sys.exit(2)
+    sys.exit(report(VS))

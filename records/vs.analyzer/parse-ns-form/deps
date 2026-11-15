@@ -1,0 +1,4 @@
+nil?
+vs.analyzer-scope/parse-ns-form
+vs.analyzer/host-throw-error
+vs.macros/defn-core

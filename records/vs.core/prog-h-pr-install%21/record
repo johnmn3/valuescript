@@ -1,0 +1,39 @@
+vs-record 1
+name vs.core/prog-h-pr-install!
+source src/vs/core.vs
+span sha256:1c6243e513d68133a84702c269135d59b9a8733cc2b300d92aa906582109a5f6 498
+module fn fn.wasm sha256:79a753d1c0fc61cd31ee551562aa9565b6578d3ad92a9c34d80706d3e4abf250 716 kind=1
+module clo-b62cb3b71f8c0d4e clo-b62cb3b71f8c0d4e.wasm sha256:32aab1da90efe6c95bd2b5a32715f44da49ad4d8643702082365d59efa941ab7 355 kind=1 cid=clo-b62cb3b71f8c0d4e capc=0 argc=1
+module clo-5273dffe4b2b3584 clo-5273dffe4b2b3584.wasm sha256:d89ff7d642c7dc7137b71b8397fd7902d27e14b0ed0ab2406c333702f6948fca 968 kind=1 cid=clo-5273dffe4b2b3584 capc=0 argc=1
+module clo-e670864565fae023 clo-e670864565fae023.wasm sha256:ffe7b8ed52efe7cdd461a257e79c9f4c1467cefaf36c8d5ad30d16088506cf06 401 kind=1 cid=clo-e670864565fae023 capc=0 argc=2
+leaf fn 0 " vs-pr-object"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "clo-b62cb3b71f8c0d4e"
+leaf fn 4 "vs.core/rt-var-set!"
+leaf fn 5 " vs-str-throwable"
+leaf fn 6 "clo-5273dffe4b2b3584"
+leaf fn 7 " vs-rec-parts"
+leaf fn 8 "clo-e670864565fae023"
+leaf fn 9 "vs.core/rt-nil"
+leaf clo-b62cb3b71f8c0d4e 0 "vs.core/prog-h-pr-object"
+leaf clo-5273dffe4b2b3584 0 "java.lang.Throwable"
+leaf clo-5273dffe4b2b3584 1 "vs.core/prog-h-catch?"
+leaf clo-5273dffe4b2b3584 2 "\x02:vs-type"
+leaf clo-5273dffe4b2b3584 3 "vs.core/rt-nil"
+leaf clo-5273dffe4b2b3584 4 "vs.core/-c2-get3"
+leaf clo-5273dffe4b2b3584 5 "\x02:message"
+leaf clo-5273dffe4b2b3584 6 "vs.core/rt-nil?"
+leaf clo-5273dffe4b2b3584 7 ": "
+leaf clo-5273dffe4b2b3584 8 "vs.core/rt-scat"
+leaf clo-5273dffe4b2b3584 9 "vs.core/rt-str1"
+leaf clo-5273dffe4b2b3584 10 "clojure.lang.ExceptionInfo"
+leaf clo-5273dffe4b2b3584 11 "values-equal"
+leaf clo-5273dffe4b2b3584 12 " "
+leaf clo-5273dffe4b2b3584 13 "\x02:data"
+leaf clo-5273dffe4b2b3584 14 "vs.core/vs-pr-str"
+leaf clo-e670864565fae023 0 "vs.core/prog-h-rec-class"
+leaf clo-e670864565fae023 1 "vs.core/prog-h-rec-entries"
+inline vs.core/prog-h-throwable-str
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

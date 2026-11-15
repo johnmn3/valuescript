@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""gen-poseidon2-consts — generate src/vs/kernel/wasm/poseidon2_consts.vs, the VALUES of the kernel's crypto constants
+page: the BN254 Fr field constants (P, R^2 mod P, one, -P^-1 mod 2^32) and the 80 TaceoLabs Poseidon2 t=3 (x^5)
+round constants, extracted mechanically — never retyped — from the vendored Noir crate:
+
+    aegis/noir/vendor/poseidon2/src/bn254/consts.nr :: x5_3_config()
+        first_full_rc   [4][3]   the 4 opening full rounds, 3 state words each
+        partial_rc      [56]     the 56 partial rounds (state word 0 only)
+        second_full_rc  [4][3]   the 4 closing full rounds
+
+Every 256-bit value is written as four 64-bit limbs, LEAST significant first, each the hex text of one
+(wasm/i64-const "0x...") — so limb k lands at byte 8k of the value's 32-byte little-endian memory image (the field's
+boundary encoding). The file's header names the source path and the source's sha256; every round constant carries the
+source's own hex literal as a comment, so the table can be audited against consts.nr by eye. poseidon2.vs builds the
+constants-page init (crypto_consts_write) from this table at kernel-build time.
+
+    vs/scripts/gen-poseidon2-consts                 write src/vs/kernel/wasm/poseidon2_consts.vs
+    vs/scripts/gen-poseidon2-consts --check         regenerate in memory and compare (exit 1 on drift)
+    vs/scripts/gen-poseidon2-consts --src <file>    read consts.nr from <file> (default: the parent repo's vendor tree)
+
+Exit 0 OK · 1 drift (--check) or a malformed source · 2 usage. Tooling only (Python 3, no dependencies).
+"""
+
+import hashlib
+import os
+import re
+import sys
+
+P = 0x30644E72E131A029B85045B68181585D2833E84879B9709143E1F593F0000001   # BN254 scalar field (Fr)
+R = 1 << 256                                                              # 8 x 32-bit limbs
+N32_EXPECTED = 0xEFFFFFFF                                                 # field_bn254.vs CONST_N32
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(VS)
+SRC_REL = "aegis/noir/vendor/poseidon2/src/bn254/consts.nr"
+OUT_REL = "src/vs/kernel/wasm/poseidon2_consts.vs"
+CONFIG_FN = "x5_3_config"
+
+
+def fail(msg):
+    print("gen-poseidon2-consts: " + msg, file=sys.stderr)
+    sys.exit(1)
+
+
+def strip_comments(text):
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def matching(text, i, open_ch, close_ch):
+    """Index just past the bracket matching text[i] == open_ch."""
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == open_ch:
+            depth += 1
+        elif text[j] == close_ch:
+            depth -= 1
+            if depth == 0:
+                return j + 1
+    fail("unbalanced %s%s from offset %d" % (open_ch, close_ch, i))
+
+
+def config_body(text):
+    m = re.search(r"\bfn\s+" + CONFIG_FN + r"\s*\(\s*\)", text)
+    if not m:
+        fail("no fn %s() in the source" % CONFIG_FN)
+    i = text.index("{", m.end())
+    return text[i:matching(text, i, "{", "}")]
+
+
+def field_array(body, name):
+    m = re.search(r"\b" + name + r"\s*:\s*\[", body)
+    if not m:
+        fail("%s(): no field %s" % (CONFIG_FN, name))
+    i = m.end() - 1
+    return body[i:matching(body, i, "[", "]")]
+
+
+def parse_array(s):
+    """A Noir array literal of hex/decimal integers (nested) -> nested lists of (value, source-literal)."""
+    tokens = re.findall(r"\[|\]|0x[0-9a-fA-F]+|[0-9]+", s)
+    pos = 0
+
+    def parse():
+        nonlocal pos
+        tok = tokens[pos]
+        pos += 1
+        if tok == "[":
+            out = []
+            while tokens[pos] != "]":
+                out.append(parse())
+            pos += 1
+            return out
+        if tok == "]":
+            fail("unexpected ] in an array literal")
+        return (int(tok, 0), tok.lower())
+
+    v = parse()
+    if pos != len(tokens):
+        fail("trailing tokens after an array literal")
+    return v
+
+
+def limbs(v):
+    return ['"0x%016x"' % ((v >> (64 * k)) & 0xFFFFFFFFFFFFFFFF) for k in range(4)]
+
+
+def fe_vec(v):
+    return "[" + " ".join(limbs(v)) + "]"
+
+
+def check_value(v, what):
+    if not (0 <= v < P):
+        fail("%s is not a canonical field element (>= P)" % what)
+
+
+def rows(arr, n_rows, n_cols, name):
+    if len(arr) != n_rows or any((not isinstance(r, list)) or len(r) != n_cols for r in arr):
+        fail("%s(): %s is not [%d][%d]" % (CONFIG_FN, name, n_rows, n_cols))
+    flat = []
+    for r, row in enumerate(arr):
+        for i, (v, lit) in enumerate(row):
+            check_value(v, "%s[%d][%d]" % (name, r, i))
+            flat.append((v, lit, "[%d][%d]" % (r, i)))
+    return flat
+
+
+def flat(arr, n, name):
+    if len(arr) != n or any(isinstance(x, list) for x in arr):
+        fail("%s(): %s is not [%d]" % (CONFIG_FN, name, n))
+    out = []
+    for k, (v, lit) in enumerate(arr):
+        check_value(v, "%s[%d]" % (name, k))
+        out.append((v, lit, "[%d]" % k))
+    return out
+
+
+def table(name, entries):
+    """(def <name> [<value> …]) with one value per line, each followed by its index and source literal."""
+    lines = ["(def %s" % name]
+    last = len(entries) - 1
+    for k, (v, lit, where) in enumerate(entries):
+        lead = "  [" if k == 0 else "   "
+        tail = "])" if k == last else "  "
+        lines.append("%s%s%s   ;; %-7s %s" % (lead, fe_vec(v), tail, where, lit))
+    return "\n".join(lines)
+
+
+def generate(src_path):
+    with open(src_path, "rb") as f:
+        raw = f.read()
+    digest = hashlib.sha256(raw).hexdigest()
+    body = config_body(strip_comments(raw.decode("utf-8")))
+    first = rows(parse_array(field_array(body, "first_full_rc")), 4, 3, "first_full_rc")
+    part = flat(parse_array(field_array(body, "partial_rc")), 56, "partial_rc")
+    second = rows(parse_array(field_array(body, "second_full_rc")), 4, 3, "second_full_rc")
+
+    r2 = (R * R) % P
+    n32 = (-pow(P, -1, 1 << 32)) % (1 << 32)
+    if n32 != N32_EXPECTED:
+        fail("-P^-1 mod 2^32 = %#x, not the field_bn254.vs CONST_N32 %#x" % (n32, N32_EXPECTED))
+
+    out = []
+    out.append(";; poseidon2_consts.vs — GENERATED by vs/scripts/gen-poseidon2-consts. Do not edit by hand: regenerate.")
+    out.append(";;")
+    out.append(";; The VALUES of the kernel's crypto constants page (design: docs/vs-crypto-libs/kernel-wasm-crypto-plan.md")
+    out.append(";; §KW1): the BN254 Fr field constants field_bn254.vs computes with, and the 80 TaceoLabs Poseidon2 t=3 (x^5)")
+    out.append(";; round constants, byte-for-byte from")
+    out.append(";;")
+    out.append(";;   source   %s :: %s()" % (SRC_REL, CONFIG_FN))
+    out.append(";;   sha256   %s" % digest)
+    out.append(";;")
+    out.append(";; Every 256-bit value is a vector of four 64-bit limbs, LEAST significant first, each the hex text of one")
+    out.append(";; (wasm/i64-const \"0x…\"): limb k is byte 8k of the value's 32-byte little-endian image, the field's boundary")
+    out.append(";; encoding. Every value is canonical (< P); each round constant's comment is its [round][word] (or [round])")
+    out.append(";; index and the source's own hex literal. P, R^2 and -P^-1 mod 2^32 are not in the source: the generator")
+    out.append(";; computes them from P and checks N32 against field_bn254.vs.")
+    out.append(";;")
+    out.append(";; Consumer: poseidon2.vs builds the constants-page init `crypto_consts_write` from these at kernel-build time")
+    out.append(";; (four (wasm/i64-store … (wasm/i64-const \"0x…\") :memory data) per value); the init stores the round")
+    out.append(";; constants canonical and converts them to Montgomery form in place. Data only — no forms, no host state.")
+    out.append(";;")
+    out.append(";;   regenerate:  vs/scripts/gen-poseidon2-consts          verify:  vs/scripts/gen-poseidon2-consts --check")
+    out.append("")
+    out.append("(ns vs.kernel.wasm.poseidon2_consts)")
+    out.append("")
+    out.append(";; ── BN254 Fr field constants (field_bn254.vs CONST_P / CONST_R2 / CONST_ONE / CONST_N32) ──")
+    out.append("")
+    out.append(";; P = 0x%064x" % P)
+    out.append("(def field-p %s)" % fe_vec(P))
+    out.append(";; R^2 mod P, R = 2^256 (the to-Montgomery multiplier)")
+    out.append("(def field-r2 %s)" % fe_vec(r2))
+    out.append(";; 1 (canonical; the from-Montgomery multiplier)")
+    out.append("(def field-one %s)" % fe_vec(1))
+    out.append(";; -P^-1 mod 2^32 (one 32-bit limb: the low half of an i64 written with wasm/i64-store32)")
+    out.append('(def field-n32 "0x%08x")' % n32)
+    out.append("")
+    out.append(";; ── Poseidon2 t=3 round constants, canonical, in permutation (= memory) order ──")
+    out.append("")
+    out.append(";; first_full_rc [4][3], row-major: round r, state word i at index 3r+i (poseidon2.vs PS_RC_FIRST)")
+    out.append(table("first-full-rc", first))
+    out.append("")
+    out.append(";; partial_rc [56]: round r's constant, added to state word 0 (poseidon2.vs PS_RC_PART)")
+    out.append(table("partial-rc", part))
+    out.append("")
+    out.append(";; second_full_rc [4][3], row-major: round r, state word i at index 3r+i (poseidon2.vs PS_RC_SECOND)")
+    out.append(table("second-full-rc", second))
+    out.append("")
+    return "\n".join(out), digest, (len(first), len(part), len(second))
+
+
+def main(argv):
+    check = False
+    src = os.path.join(REPO, SRC_REL)
+    args = list(argv)
+    while args:
+        a = args.pop(0)
+        if a == "--check":
+            check = True
+        elif a == "--src":
+            if not args:
+                print("gen-poseidon2-consts: --src needs a file", file=sys.stderr)
+                return 2
+            src = args.pop(0)
+        elif a in ("-h", "--help"):
+            print(__doc__)
+            return 0
+        else:
+            print("usage: gen-poseidon2-consts [--check] [--src <consts.nr>]", file=sys.stderr)
+            return 2
+    if not os.path.isfile(src):
+        fail("no source %s (the vendored Noir crate lives in the parent repository; pass --src)" % src)
+    text, digest, counts = generate(src)
+    out = os.path.join(VS, OUT_REL)
+    summary = "%s() sha256 %s… — %d + %d + %d round constants" % (CONFIG_FN, digest[:16], *counts)
+    if check:
+        try:
+            with open(out, "r", encoding="utf-8") as f:
+                have = f.read()
+        except FileNotFoundError:
+            have = None
+        if have == text:
+            print("gen-poseidon2-consts: OK %s matches %s" % (OUT_REL, summary))
+            return 0
+        print("gen-poseidon2-consts: DRIFT %s does not match a fresh generation from %s" % (OUT_REL, summary))
+        return 1
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(text)
+    print("gen-poseidon2-consts: wrote %s from %s" % (OUT_REL, summary))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

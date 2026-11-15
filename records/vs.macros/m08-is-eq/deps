@@ -1,0 +1,10 @@
+vs.macros/-fnth
+vs.macros/-list3
+vs.macros/-list6
+vs.macros/-sym
+vs.macros/-truthy?
+vs.macros/-vec4
+vs.macros/defn-core
+vs.macros/m-gensym
+vs.macros/m08-pr-str
+vs.macros/m08-report

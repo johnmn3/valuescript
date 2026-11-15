@@ -1,0 +1,3 @@
+  FAIL    vs/fail_test.vs  (1 passed, 1 failed)
+VS-TEST: files=3 pass=2 fail=1 walled=0
+rc=1

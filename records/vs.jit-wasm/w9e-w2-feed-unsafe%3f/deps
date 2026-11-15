@@ -1,0 +1,11 @@
+=
+nil?
+not
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-nth
+vs.jit-wasm/w9e-w2-args-of
+vs.jit-wasm/w9e-w2-int-lit?
+vs.jit-wasm/w9e-w2-local?
+vs.jit-wasm/w9e-w2-op-tail
+vs.macros/defn-core
+vs.macros/or-core

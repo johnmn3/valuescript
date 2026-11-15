@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/native-field-place?
+source src/vs/analyzer.vs
+span sha256:e2e5450699cf5d38911ba76db420e22f65e40a115e326dd34fb5a7ac77b0e4f1 395
+module fn fn.wasm sha256:85ac6d358a33e6d46c7480e72d2ab892ac2225a6791202851f2af519604b7b06 1634 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 ".-"
+leaf fn 4 "--vs-field/"
+leaf fn 5 "substring-from"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

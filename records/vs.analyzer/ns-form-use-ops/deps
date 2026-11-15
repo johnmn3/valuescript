@@ -1,0 +1,17 @@
++
+<
+=
+>
+>=
+conj
+form-count
+form-list?
+form-nth
+form-vector?
+nil?
+reader-keyword?
+vs.analyzer-scope/spec-opt
+vs.analyzer/ns-use-op-form
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

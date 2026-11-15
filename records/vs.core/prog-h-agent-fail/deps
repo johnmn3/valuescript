@@ -1,0 +1,8 @@
+=
+vs.core/prog-h-atom-meta-assoc!
+vs.core/prog-h-pr-install!
+vs.core/rt-atom-meta-get
+vs.core/rt-call2
+vs.core/rt-nil?
+vs.core/rt-try0
+vs.macros/defn-core

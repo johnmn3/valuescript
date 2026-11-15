@@ -1,0 +1,10 @@
+<
+inc
+vs.jit-wasm/-vconj
+vs.jit-wasm/-vcount
+vs.jit-wasm/-vnth
+vs.jit-wasm/w4-body-local-bytes
+vs.jit-wasm/w5-collect-pairs
+vs.jit-wasm/w6-valtype
+vs.jit-wasm/wext-root-env
+vs.macros/defn-core

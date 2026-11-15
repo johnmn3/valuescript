@@ -1,0 +1,42 @@
+vs-record 1
+name vs.analyzer/core-dyn-kind
+source src/vs/analyzer.vs
+span sha256:87cc840f3e5fe3927deeb85d6c0aba037a1ddf2e5a107559d117e350aefbae96 1126
+module fn fn.wasm sha256:bb8e2d6711ff05845bd7ff9608c7d15c7061947b825b71ce2451deee111a02d0 4156 kind=1
+leaf fn 0 "*print-length*"
+leaf fn 1 "values-equal"
+leaf fn 2 "*print-level*"
+leaf fn 3 "*print-meta*"
+leaf fn 4 "*print-readably*"
+leaf fn 5 "*print-dup*"
+leaf fn 6 "*print-namespace-maps*"
+leaf fn 7 "*flush-on-newline*"
+leaf fn 8 "*assert*"
+leaf fn 9 "*read-eval*"
+leaf fn 10 "*compile-files*"
+leaf fn 11 "*compile-path*"
+leaf fn 12 "*allow-unresolved-vars*"
+leaf fn 13 "*verbose-defrecords*"
+leaf fn 14 "*use-context-classloader*"
+leaf fn 15 "*suppress-read*"
+leaf fn 16 "*math-context*"
+leaf fn 17 "*data-readers*"
+leaf fn 18 "*default-data-reader-fn*"
+leaf fn 19 "*unchecked-math*"
+leaf fn 20 "*warn-on-reflection*"
+leaf fn 21 "*agent*"
+leaf fn 22 "*file*"
+leaf fn 23 "*source-path*"
+leaf fn 24 "*ns*"
+leaf fn 25 "*repl*"
+leaf fn 26 "*out*"
+leaf fn 27 "*err*"
+leaf fn 28 "*in*"
+leaf fn 29 "*loaded-libs*"
+leaf fn 30 "*1"
+leaf fn 31 "*2"
+leaf fn 32 "*3"
+leaf fn 33 "*e"
+leaf fn 34 "*clojure-version*"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

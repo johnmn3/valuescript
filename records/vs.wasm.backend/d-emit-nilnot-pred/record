@@ -1,0 +1,51 @@
+vs-record 1
+name vs.wasm.backend/d-emit-nilnot-pred
+source src/vs/wasm/backend.vs
+span sha256:40daeb2fd55ed8f7355cb4a635775a72380923a9e76830bb7ec295a0cac1a783 986
+module fn fn.wasm sha256:347e66b835af920b76afe6d804d86e31c78ae9ec4bf0312ece4b195d1a929ca5 1889 kind=1
+module clo-379b0f20ba68f03a clo-379b0f20ba68f03a.wasm sha256:3546585d2c37e0a5f8861e7b738081f52e48850e695d8e0625866937636f15b7 528 kind=1 cid=clo-379b0f20ba68f03a capc=1 argc=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "l"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "identity"
+leaf fn 6 "clo-379b0f20ba68f03a"
+leaf fn 7 "\x01wasm\x00bit-or"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "vs.jit-wasm/boxbool-fi"
+leaf fn 10 "\x01wasm\x00if"
+leaf fn 11 "\x02:-"
+leaf fn 12 "\x02:i32"
+leaf fn 13 "\x01wasm\x00zero?"
+leaf fn 14 "\x01wasm\x00local-tee"
+leaf fn 15 "vs.wasm.backend/d-host-operand-c"
+leaf fn 16 "vs.compiler-utils/dsl-list2"
+leaf fn 17 "\x01wasm\x00>=u"
+leaf fn 18 "\x01wasm\x00*"
+leaf fn 19 "\x01wasm\x00memory-size"
+leaf fn 20 "vs.compiler-utils/dsl-list1"
+leaf fn 21 "greater-or-equal"
+leaf fn 22 "less-than"
+leaf fn 23 "values-equal"
+leaf fn 24 "\x01wasm\x00bit-xor"
+leaf fn 25 "vs.compiler-utils/dsl-list6"
+leaf fn 26 "vs.wasm.backend/callee"
+leaf fn 27 "vs.compiler-utils/dsl-list*"
+leaf fn 28 "vs.wasm.backend/host-type"
+leaf fn 29 "lookup-value"
+leaf fn 30 "vs.compiler-utils/pair"
+leaf clo-379b0f20ba68f03a 0 "\x01wasm\x00bit-and"
+leaf clo-379b0f20ba68f03a 1 "\x01wasm\x00="
+leaf clo-379b0f20ba68f03a 2 "\x01wasm\x00i32-load"
+leaf clo-379b0f20ba68f03a 3 "vs.compiler-utils/dsl-list2"
+leaf clo-379b0f20ba68f03a 4 "vs.compiler-utils/dsl-list3"
+leaf clo-379b0f20ba68f03a 5 "\x02:offset"
+leaf clo-379b0f20ba68f03a 6 "vs.compiler-utils/dsl-list4"
+inline vs.wasm.backend/call-fi
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-host-operand
+inline vs.wasm.backend/lsym
+inline vs.wasm.backend/slab-end
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

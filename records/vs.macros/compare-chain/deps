@@ -1,0 +1,9 @@
+vs.macros/-cmp-and
+vs.macros/-cmp-inline?
+vs.macros/-fnth
+vs.macros/-list3
+vs.macros/-sym
+vs.macros/-vec2
+vs.macros/compare-clauses
+vs.macros/defn-core
+vs.macros/tmp-sym

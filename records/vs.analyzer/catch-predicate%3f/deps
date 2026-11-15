@@ -1,0 +1,13 @@
+=
+form-list?
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer-scope/nsc-resolve
+vs.analyzer/core-var?
+vs.analyzer/scope-local
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

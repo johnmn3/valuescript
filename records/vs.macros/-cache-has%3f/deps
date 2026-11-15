@@ -1,0 +1,4 @@
+aget
+vs.macros/-defined?
+vs.macros/-truthy?
+vs.macros/defn-core

@@ -1,0 +1,4 @@
+vs.core/prog--vec--1
+vs.core/rt-alloc-free-blocks
+vs.core/rt-vcount
+vs.macros/defn-core

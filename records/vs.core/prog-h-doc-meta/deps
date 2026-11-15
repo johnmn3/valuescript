@@ -1,0 +1,8 @@
+=
+vs.core/prog-h-doc-find
+vs.core/prog-h-misc-read1
+vs.core/rt-nil?
+vs.core/rt-passoc
+vs.core/rt-scat
+vs.core/rt-seqat
+vs.macros/defn-core

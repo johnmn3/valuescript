@@ -1,0 +1,15 @@
++
+<
+=
+vs.core/prog--mapv
+vs.core/prog--nth--2
+vs.core/prog--thread-pmap-chunks--2
+vs.core/prog--vec--1
+vs.core/prog--vector--1
+vs.core/prog-h-hof-cat
+vs.core/prog-h-par-slices
+vs.core/rt-accnew
+vs.core/rt-accvec
+vs.core/rt-vcount
+vs.core/rt-vec0
+vs.macros/defn-core

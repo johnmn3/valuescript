@@ -1,0 +1,4 @@
+vs.core/prog-h-arr-default
+vs.core/prog-h-coll-mkarr
+vs.core/rt-arr-kind!
+vs.macros/defn-core

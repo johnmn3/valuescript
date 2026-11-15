@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer-scope/register-refers
+source src/vs/analyzer_scope.vs
+span sha256:d76f65c5f0beae8531dd6fdff921ee5f1257f726d8dee1a1ed5dd448e6f82221 643
+module fn fn.wasm sha256:62581cbf406de2eab564698154e6ecfbfe6c2ca7078aebce8fc4834d9661549d 1306 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer-scope/nsc-registered"
+leaf fn 2 "vs.analyzer-scope/nsc-private?"
+leaf fn 3 " does not exist"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer-scope/sc-throw!"
+leaf fn 6 "/"
+leaf fn 7 "vs.analyzer-scope/nsc-add-refer!"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

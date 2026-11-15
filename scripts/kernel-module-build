@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# kernel-module-build <name>… — build a standalone kernel wasm module from its wasm-DSL wrapper:
+# src/vs/kernel/wasm/<name>_module.vs (ns vs.kernel.wasm.<name>_module, whose `module-form` is a (wasm/module …)
+# spliced from the kernel source's `body`) -> <name>.wasm beside it. The wrapper today: field_bn254 (the BN254
+# field, kept as src/vs/kernel/wasm/field_bn254.wasm; check-linktools validates it). The Pike-VM regex module is
+# deleted (L10 C15): every regex row is program_runtime.vs's java.util.regex port.
+#
+# A one-shot driver per module — `(spit <out> (vs.wasm.transpile/vs-to-wat <ns>/module-form))` — is compiled by the
+# artifact with the wrapper's namespace compiled in front of it, run under wasmtime with vs/ preopened as `/`, and
+# its WAT assembled by wabt 1.0.39 (`wat2wasm --enable-threads --enable-exceptions --enable-multi-memory`: the wrappers
+# name their memory in loads and stores, as the retired Node builder's wabt features allowed). The
+# modules are small enough for one process (kernel.wasm is not: scripts/kernel-rebuild runs it in fragments).
+# Replaces the Node scripts build_field.mjs / build_regex.mjs, which drove the retired JS CLI.
+#
+#   scripts/kernel-module-build field_bn254          # writes src/vs/kernel/wasm/field_bn254.wasm
+#   scripts/kernel-module-build --check field_bn254  # builds into the work dir and cmp's against the committed module
+#   scripts/kernel-module-build --out <dir> poseidon2  # writes <dir>/poseidon2.wasm, the tree untouched (the aegis
+#                                                      # parity gates build their modules this way: test/aegis/helpers)
+#
+# THE CUT'S INPUT, K1 (Act 5 U5.1 flip-trap lane, 2026-10-30): `runtime` (runtime.wasm, from runtime_module.vs) is
+# not a standalone module — bake.vs `load-inputs` reads it into every cut beside kernel.wasm, and its bodies run in
+# the shipped pair. So it is built the way the pair's other legs are: KERNEL_KEYSTREAM=1 (the SYMMETRIC DEFAULT of
+# every leg — kernel-rebuild, bake-cut, byform-link, dsl-emit; an unset variable reads 1) passes transpile's
+# `{:keystream? true}`, its plain data-memory loads / stores / copies / fills lower to the ks.vs shims its
+# module-form imports, and it carries the `ks_lowered` export (bake-cut refuses a K1 cut over a runtime.wasm without
+# it). KERNEL_KEYSTREAM=0 builds it plaintext, deliberately. Every other module named here is a standalone module no
+# cut reads (field_bn254, poseidon2, aead: the aegis parity gates and test suites instantiate them), and stays
+# plaintext under either value. MEASURED before this leg existed: the committed runtime.wasm was the plaintext
+# build in a K1 pair — `runtime_box_i32`'s raw payload store under the keystream made ks_enable_flip_test trap or
+# hang in 10 of 10 runs (a box minted after the enable read back as value XOR keystream).
+#
+# Work files in vs/.work/kernel-module-build. Needs on PATH: wasmtime, wat2wasm (npm wabt 1.0.39). Exit 0 OK ·
+# 1 a build failed or --check differs · 2 usage.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+KERNEL_KEYSTREAM=${KERNEL_KEYSTREAM:-1}
+work="$VS/.work/kernel-module-build"
+check=0
+outdir=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --check) check=1; shift ;;
+    --out) [ $# -ge 2 ] || { echo "kernel-module-build: --out needs a directory" >&2; exit 2; }
+           outdir="$2"; shift 2 ;;
+    *) break ;;
+  esac
+done
+[ $# -gt 0 ] || { echo "usage: kernel-module-build [--check | --out <dir>] <name>… (field_bn254 poseidon2)" >&2; exit 2; }
+command -v wat2wasm > /dev/null || { echo "kernel-module-build: wat2wasm not on PATH (npm wabt 1.0.39)" >&2; exit 2; }
+mkdir -p "$work"
+fail=0
+for m in "$@"; do
+  src="src/vs/kernel/wasm/${m}_module.vs"
+  [ -f "$VS/$src" ] || { echo "KERNEL-MODULE $m: no $src" >&2; fail=1; continue; }
+  d="$work/$m"; rm -rf "$d"; mkdir -p "$d"
+  # the cut's input lowers under the leg's flag; a standalone module is plaintext (header: THE CUT'S INPUT, K1)
+  opts=""
+  if [ "$m" = runtime ] && [ "$KERNEL_KEYSTREAM" = 1 ]; then opts=" {:keystream? true}"; fi
+  echo "KERNEL-MODULE $m: $([ -n "$opts" ] && echo "K1 (KERNEL_KEYSTREAM=1: the cut's input, lowered to the ks.vs shims)" || echo "plaintext")" >&2
+  cat > "$d/driver.vs" <<EOF
+(ns kernel-module-build-$m
+  (:require [vs.wasm.transpile :as tp]
+            [vs.kernel.wasm.${m}_module :as km]))
+(let [out (first *command-line-args*)
+      wat (tp/vs-to-wat km/module-form$opts)]
+  (spit out wat)
+  (println "wrote" out (count wat) "bytes"))
+EOF
+  if ! "$VS/bin/vs" compile "$d/driver.vs" -o "$d/driver.wasm" > "$d/compile.log" 2>&1; then
+    echo "KERNEL-MODULE $m: FAILED compiling the driver: $(grep -m1 -E 'X |V |error|FATAL' "$d/compile.log" | cut -c1-200)"; fail=1; continue
+  fi
+  rel="${d#"$VS"/}"
+  if ! wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$VS::/" \
+       "$d/driver.wasm" "$rel/$m.wat" > "$d/run.log" 2>&1; then
+    echo "KERNEL-MODULE $m: FAILED writing the WAT: $(grep -m1 -E 'RUN-TRIP|trap|Error' "$d/run.log" | cut -c1-200)"; fail=1; continue
+  fi
+  if ! wat2wasm --enable-threads --enable-exceptions --enable-multi-memory "$d/$m.wat" -o "$d/$m.wasm" 2> "$d/wabt.log"; then
+    echo "KERNEL-MODULE $m: wabt refused the WAT: $(head -c 300 "$d/wabt.log")"; fail=1; continue
+  fi
+  out="$VS/src/vs/kernel/wasm/$m.wasm"
+  if [ -n "$outdir" ]; then
+    mkdir -p "$outdir" && cp "$d/$m.wasm" "$outdir/$m.wasm" || { echo "KERNEL-MODULE $m: cannot write $outdir/$m.wasm"; fail=1; continue; }
+    echo "KERNEL-MODULE $m: wrote $outdir/$m.wasm ($(wc -c < "$outdir/$m.wasm") B)"; continue
+  fi
+  if [ "$check" = 1 ]; then
+    if [ -f "$out" ] && cmp -s "$d/$m.wasm" "$out"; then echo "KERNEL-MODULE $m: IDENTICAL $(wc -c < "$out") B"
+    else echo "KERNEL-MODULE $m: DIFFERS built=$(wc -c < "$d/$m.wasm") B committed=$( [ -f "$out" ] && wc -c < "$out" || echo none)"; fail=1; fi
+  else
+    cp "$d/$m.wasm" "$out"; echo "KERNEL-MODULE $m: wrote src/vs/kernel/wasm/$m.wasm ($(wc -c < "$out") B)"
+  fi
+done
+exit $fail

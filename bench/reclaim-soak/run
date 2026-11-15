@@ -1,0 +1,74 @@
+#!/bin/bash
+# run — one reclaim soak: a shape program (bench/reclaim-soak/<shape>.vs, which requires soak_lib) run by a builder,
+# its SOAK lines summarized as per-round slopes (vs/docs/reclaim/PROCEDURES.md §Soak patterns).
+#
+#   bench/reclaim-soak/run [-b <builder.wasm>] [-D NAME=VALUE]... <shape.vs> [<log>]
+#
+#   -b   the builder (default: the committed src/vs/kernel/wasm/valuescript.wasm). A soak of a KERNEL change runs on a
+#        builder cut from that kernel (vs/toolchain/chain <dir> cut gen1 with the kernel in place: <dir>/gen1.wasm).
+#   -D   rewrites the shape's `(def NAME …)` to `(def NAME VALUE)` before the run — the size knob of a shape (K, W, N).
+#
+# Prints the raw SOAK lines to <log> (default: a temp file) and one SUMMARY line:
+#   SUMMARY <shape> rounds <r0>-><r1> bytes/round <b> blocks/round <n> reclaimed/round <u> ovf+<o> refused+<f>
+#           dq-drop+<d> jb-ovf+<x> jr-ovf+<y> verdict FLAT|GROWS
+# The slope is taken from the SECOND SOAK line (the first round batch warms caches: the small-int boxes, the interned
+# names, the keyword table) to the last. FLAT: under 64 B a round — an allocator census reading is exact, but a round
+# that tips a page's state or a deferred-queue job can move it by a block or two.
+set -u
+VS=$(cd "$(dirname "$0")/../.." && pwd)
+B=$VS/src/vs/kernel/wasm/valuescript.wasm
+defs=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -b) B=$2; shift 2 ;;
+    -D) defs+=("$2"); shift 2 ;;
+    *) break ;;
+  esac
+done
+SHAPE=${1:?usage: run [-b builder] [-D NAME=VALUE]... <shape.vs> [log]}
+LOG=${2:-$(mktemp)}
+T=$(mktemp -d)
+cp "$(dirname "$0")/soak_lib.vs" "$T/"
+cp "$SHAPE" "$T/"
+f="$T/$(basename "$SHAPE")"
+for d in "${defs[@]}"; do
+  n=${d%%=*}; v=${d#*=}
+  sed -i -E "s/^\(def $n [^)]*\)/(def $n $v)/" "$f"
+done
+( cd "$T" && VALUESCRIPT_PATH="$B" "$VS/bin/vs" run "$(basename "$f")" ) > "$LOG" 2>&1
+rc=$?
+python3 - "$LOG" "$rc" "${defs[*]:-}" <<'EOF'
+import sys
+log, rc, defs = sys.argv[1], sys.argv[2], sys.argv[3]
+rows = []
+for line in open(log, errors="replace"):
+    t = line.split()
+    if not t or t[0] != "SOAK": continue
+    d = {"shape": t[1], "round": int(t[2])}
+    i = 3
+    while i < len(t):
+        k = t[i]; i += 1
+        vals = []
+        while i < len(t) and (t[i].lstrip("-").isdigit()):
+            vals.append(int(t[i])); i += 1
+        d[k] = vals if len(vals) != 1 else vals[0]
+    rows.append(d)
+tail = [l.rstrip() for l in open(log, errors="replace") if not l.startswith("SOAK")][-4:]
+if len(rows) < 3:
+    print("SUMMARY", "?", "too few SOAK lines (%d), rc %s" % (len(rows), rc)); print("\n".join(tail)); sys.exit(1)
+a, b = rows[1], rows[-1]
+n = b["round"] - a["round"]
+def dl(k, j=None):
+    x, y = a[k], b[k]
+    if j is not None: x, y = x[j], y[j]
+    return y - x
+bpr = dl("bytes") / n
+verdict = "FLAT" if bpr < 64 else "GROWS"
+print("SUMMARY %s%s rounds %d->%d bytes/round %.0f blocks/round %.1f reclaimed/round %.0f visits/round %.0f ovf+%d refused+%d dq-drop+%d dq-len %d jb-ovf+%d jr-ovf+%d pages %d->%d verdict %s rc %s" % (
+    a["shape"], (" [" + defs + "]") if defs else "", a["round"], b["round"], bpr, dl("blocks") / n, dl("reclaimed") / n,
+    dl("visits") / n, dl("ovf"), dl("refused"), dl("dq", 3), b["dq"][0], dl("jb", 2), dl("jr", 2), a["pages"], b["pages"], verdict, rc))
+pc = [ (b["per-class"][c] - a["per-class"][c]) for c in range(15) ]
+print("  per-class blocks/round:", " ".join("%d:%.1f" % (c, pc[c] / n) for c in range(15) if pc[c]), " c15 alloc/retired B/round: %.0f %.0f" % (dl("c15", 0) / n, dl("c15", 1) / n))
+if rc != "0": print("\n".join(tail))
+EOF
+rm -rf "$T"

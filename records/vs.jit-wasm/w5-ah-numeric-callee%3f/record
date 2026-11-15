@@ -1,0 +1,30 @@
+vs-record 1
+name vs.jit-wasm/w5-ah-numeric-callee?
+source src/vs/jit_wasm.vs
+span sha256:1b255abe13dd7fe281d461b375eac42d6a84a299d1fb7f9d1d9ce9545c1a9f56 165
+module fn fn.wasm sha256:ffcf18238c96a7c8380223881c1f00c3b6634a7fcb9a290c01aa4df82ea6eab5 2161 kind=1
+leaf fn 0 "vs.jit-wasm/-u5-core-name"
+leaf fn 1 "+"
+leaf fn 2 "values-equal"
+leaf fn 3 "-"
+leaf fn 4 "*"
+leaf fn 5 "<"
+leaf fn 6 ">"
+leaf fn 7 "<="
+leaf fn 8 ">="
+leaf fn 9 "bit-and"
+leaf fn 10 "bit-or"
+leaf fn 11 "bit-xor"
+leaf fn 12 "bit-shift-left"
+leaf fn 13 "bit-shift-right"
+leaf fn 14 "unsigned-bit-shift-right"
+leaf fn 15 "shift-left-i32"
+leaf fn 16 "inc"
+leaf fn 17 "dec"
+leaf fn 18 "/"
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/w5-arith?
+inline vs.jit-wasm/w5-bitwise?
+inline vs.jit-wasm/w5-compare?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,5 @@
+-
+bit-or
+bit-shift-left
+unsigned-bit-shift-right
+vs.macros/defn-core

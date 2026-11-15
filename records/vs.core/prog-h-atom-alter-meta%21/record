@@ -1,0 +1,24 @@
+vs-record 1
+name vs.core/prog-h-atom-alter-meta!
+source src/vs/core.vs
+span sha256:1817c0f2c68f874ac37928612e83de15cef0e0cbfebbbf4f503798a1dbb1fea9 255
+module fn fn.wasm sha256:0a3fda3772eddc909a0a6bf9294152a6284df90bb54d8e054fbea8594d40515e 512 kind=1
+module clo-c350ef1bd7eda228 clo-c350ef1bd7eda228.wasm sha256:834dde353c664d38bcd5d103acaf6f8425e5eff1eb42f6e458377fe85ae429da 903 kind=1 cid=clo-c350ef1bd7eda228 capc=0 argc=3
+leaf fn 0 "clo-c350ef1bd7eda228"
+leaf fn 1 "vs.core/prog-h-atom-meta-swap!"
+leaf fn 2 "meta"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/rt-hm-get3"
+leaf clo-c350ef1bd7eda228 0 "meta"
+leaf clo-c350ef1bd7eda228 1 "vs.core/rt-nil"
+leaf clo-c350ef1bd7eda228 2 "vs.core/rt-hm-get3"
+leaf clo-c350ef1bd7eda228 3 "vs.core/rt-var?"
+leaf clo-c350ef1bd7eda228 4 "vs.core/rt-var-get"
+leaf clo-c350ef1bd7eda228 5 "vs.core/rt-lazy?"
+leaf clo-c350ef1bd7eda228 6 "vs.core/prog--cons"
+leaf clo-c350ef1bd7eda228 7 "vs.core/prog-h-hof-lzapply"
+leaf clo-c350ef1bd7eda228 8 "vs.core/prog-h-hof-apply-eager"
+leaf clo-c350ef1bd7eda228 9 "vs.core/rt-passoc"
+inline vs.core/prog-h-hof-apply
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

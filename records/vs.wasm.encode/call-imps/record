@@ -1,0 +1,27 @@
+vs-record 1
+name vs.wasm.encode/call-imps
+source src/vs/wasm/encode.vs
+span sha256:86762d9d3832165b1166c259287f2780f28c7d478aee7d9b432a0824a171336b 563
+module fn fn.wasm sha256:b8a43c21bdde7e74783268edb4cb23ec51e03c7f4b9aa7545ca61d5807aec492 1867 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.wasm.encode/csig"
+leaf fn 4 "vs.form-runtime/formNth"
+leaf fn 5 "vs.wasm.encode/fimp"
+leaf fn 6 "identity"
+leaf fn 7 "I func "
+leaf fn 8 " "
+leaf fn 9 ""
+leaf fn 10 "str"
+leaf fn 11 "conj"
+leaf fn 12 "k"
+leaf fn 13 "/"
+leaf fn 14 "name"
+leaf fn 15 "I func k "
+inline vs.wasm.encode/fnth
+inline vs.wasm.encode/qual
+inline vs.wasm.encode/strv
+inline vs.wasm.encode/vidx
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

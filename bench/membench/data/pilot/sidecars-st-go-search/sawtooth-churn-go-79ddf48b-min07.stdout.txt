@@ -1,0 +1,8 @@
+./sawtooth_go
+
+
+--------------------------------------------------------------------------------
+
+
+round 0 retained 37572 words 440268 checksum cf4aa5d7
+round 1 retained 37330 words 433774 checksum 0006005b

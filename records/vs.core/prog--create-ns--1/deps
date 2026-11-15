@@ -1,0 +1,3 @@
+vs.core/prog-h-ns-create!
+vs.core/prog-h-ns-sym
+vs.macros/defn-core

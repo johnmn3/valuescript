@@ -1,0 +1,4 @@
+reader-symbol-name
+reader-symbol?
+vs.analyzer-scope/sc-to-str
+vs.macros/defn-core

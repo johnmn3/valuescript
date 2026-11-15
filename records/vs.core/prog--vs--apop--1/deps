@@ -1,0 +1,7 @@
+vs.core/rt-acc-empty?
+vs.core/rt-acc-pop!
+vs.core/rt-acc?
+vs.core/rt-nil
+vs.core/rt-store!
+vs.core/rt-trap
+vs.macros/defn-core

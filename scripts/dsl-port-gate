@@ -1,0 +1,68 @@
+#!/bin/bash
+# dsl-port-gate <module>… — the VS-DSL port gate: a kernel module's DSL port, forward-transpiled by vs.wasm.transpile
+# (toolchain/dsl-emit, the build's own emit — bake-cut:82-86) must assemble under bake-cut's wabt invocation, and the
+# assembled module must export every name the port declares (`{:export "…"}`). D10-39 (operator, 2026-11-03 03:36 EST:
+# "mirrors after retarget"): the gate no longer compares with a committed hand WAT — the eight mirrors were no build's
+# input (muse's census, act6 SIGNALS 03:31) and are deleted; the emitted WAT is the check's object.
+#
+#   scripts/dsl-port-gate [<module>…]      # default: boot slab-io vars program-runtime closures
+#
+# Per module (port: src/vs/kernel/wasm/<module>.vs, `-` written `_`):
+# 1. program-runtime only: the port's generated NODE section is what vs.kernel.wasm.node-shapes makes of
+#    src/vs/kernel_collections.vs's table today (`wat-port generated`: CURRENT, else the gate fails — STALE);
+# 2. the port's DSL → WAT by toolchain/dsl-emit: one window of defns per process (src/vs/kernel/wasm/wat-port.vs `fns`),
+#    DSL_PORT_JOBS at a time (default 4), windows of DSL_PORT_BUDGET bytes of defn text (default 65536); `preamble` and
+#    `exports` over the windows' runtime-op union; stitched `(module <preamble> <window>… <exports>)`;
+# 3. the emit assembled with bake-cut's own wabt invocation (`wat2wasm --enable-threads --enable-exceptions`) under the
+#    build's keystream setting (dsl-emit's default, KERNEL_KEYSTREAM=1 — what bake-cut assembles);
+# 4. the module's export names ⊇ the port's declared `{:export "…"}` names.
+#
+# Prints `DSL-PORT <module> EMITTED <bytes> B sha256=<h> exports=<n> declared=<k> …` or a refusal per module, then
+# `DSL-PORT: <emitted>/<total> emitted`; exits 0 only when every module is EMITTED. The emitted WAT stays at
+# <work>/<module>/dsl.wat for the checks that read a module's text (check-import-dag). Work files in vs/.work/dsl-port-gate
+# (DSL_PORT_WORK). Needs on PATH: wasmtime, wat2wasm (npm wabt 1.0.39), the Node that runs vs/bin/vs.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+work="${DSL_PORT_WORK:-.work/dsl-port-gate}"
+budget="${DSL_PORT_BUDGET:-65536}"
+jobs="${DSL_PORT_JOBS:-4}"
+mods=("$@")
+[ ${#mods[@]} -gt 0 ] || mods=(boot slab-io vars program-runtime closures)
+command -v wat2wasm > /dev/null || { echo "dsl-port-gate: wat2wasm not on PATH (npm wabt 1.0.39)"; exit 2; }
+mkdir -p "$VS/$work"
+WT=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$VS::/" "$VS/$work/wat-port.wasm")
+
+t0=$(date +%s)
+"$VS/bin/vs" compile "$VS/src/vs/kernel/wasm/wat-port.vs" -o "$VS/$work/wat-port.wasm" > "$VS/$work/compile.log" 2>&1 \
+  || { echo "dsl-port-gate: FATAL compiling src/vs/kernel/wasm/wat-port.vs"; tail -5 "$VS/$work/compile.log"; exit 1; }
+echo "dsl-port-gate: driver compiled in $(( $(date +%s) - t0 )) s ($(wc -c < "$VS/$work/wat-port.wasm") B)"
+
+pass=0 total=0
+for m in "${mods[@]}"; do
+  total=$((total + 1)); t0=$(date +%s)
+  port="src/vs/kernel/wasm/${m//-/_}.vs" d="$work/$m"
+  [ -f "$VS/$port" ] || { echo "DSL-PORT $m NO-PORT $port"; continue; }
+  gen=""
+  if [ "$m" = program-runtime ]; then
+    if ! gen="$("${WT[@]}" generated "$port" 2>&1 | grep -m1 -oE 'GENERATED .*(CURRENT|STALE|NONE)[^"]*')" || ! echo "$gen" | grep -q CURRENT; then
+      echo "DSL-PORT $m GENERATED-SECTION-NOT-CURRENT ${gen:-(no verdict)}"; continue
+    fi
+    gen=" generated=CURRENT"
+  fi
+  r="$(DSL_EMIT_BUDGET="$budget" DSL_EMIT_JOBS="$jobs" bash "$VS/toolchain/dsl-emit" "$work/wat-port.wasm" "$port" "$d/dsl.wat" "$d")" \
+    || { echo "DSL-PORT $m TRANSPILE-FAILED $r"; continue; }
+  if ! wat2wasm --enable-threads --enable-exceptions "$VS/$d/dsl.wat" -o "$VS/$d/dsl.wasm" 2> "$VS/$d/wabt-dsl.log"; then
+    echo "DSL-PORT $m DSL-WAT-REJECTED $(head -c 300 "$VS/$d/wabt-dsl.log")"; continue
+  fi
+  wasm-objdump -x -j Export "$VS/$d/dsl.wasm" > "$VS/$d/exports.txt" 2>/dev/null
+  grep -oE -- '-> "[^"]+"' "$VS/$d/exports.txt" | sed 's/^-> "//; s/"$//' | sort -u > "$VS/$d/exports.names"
+  grep -oE ':export "[^"]+"' "$VS/$port" | sed 's/^:export "//; s/"$//' | sort -u > "$VS/$d/declared.names"
+  miss="$(comm -23 "$VS/$d/declared.names" "$VS/$d/exports.names")"
+  if [ -n "$miss" ]; then
+    echo "DSL-PORT $m EXPORTS-MISSING $(printf '%s\n' "$miss" | wc -l): $(printf '%s ' $miss | head -c 300)"; continue
+  fi
+  pass=$((pass + 1))
+  echo "DSL-PORT $m EMITTED $(wc -c < "$VS/$d/dsl.wasm") B sha256=$(sha256sum < "$VS/$d/dsl.wasm" | cut -d' ' -f1) exports=$(wc -l < "$VS/$d/exports.names") declared=$(wc -l < "$VS/$d/declared.names") port=$(wc -c < "$VS/$port")B $r$gen secs=$(( $(date +%s) - t0 ))"
+done
+echo "DSL-PORT: $pass/$total emitted"
+[ "$pass" = "$total" ]

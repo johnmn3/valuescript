@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/-u37-form-block?
+source src/vs/jit_wasm.vs
+span sha256:49ae482ac5c79cd75c5408a4d52576085a81eaafb5f610a38ad2ce33daf00ade 322
+module fn fn.wasm sha256:fe53dfc4c09835c259ae571e7eac844bbee3dd4ec99f0fabfc53e6195d9fe7f5 1015 kind=1
+leaf fn 0 "values-equal"
+inline vs.jit-wasm/-ir-slab-type-key
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

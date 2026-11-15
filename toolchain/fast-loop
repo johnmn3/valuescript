@@ -1,0 +1,278 @@
+#!/usr/bin/env bash
+# fast-loop <dev-image.wasm> [<work-dir>] — THE FAST LOOP's receipt (procedure.md §1; model-migration FAST PATH step 5):
+# edit one form → THE SESSION compiles it → the C embedder loads it into the RUNNING dev image (ABI per-record path,
+# vs/docs/dynamic-link-abi.md §3/§4: the record's row from vr-row-alloc, recorded by vr-row-record, its Var published) →
+# a call answers the new body. No mint, no cut, no link.
+#
+# The dev image is the `:redef` link of the tree's records (BYFORM_LINK_POLICY=redef byform-link; its .symtab beside it).
+# The session runs as `session exec lazy` — exec: THE INLINER off and the fn modules' invoke.d0-d3; lazy: the
+# loaded-record registry names each definition's record (boot.vs $rec_add → program-runtime `rowname`) — under
+# vs/term/hosts/c/vs-embed `--exec-load abi` (built by vs/term/hosts/c/build when absent).
+#
+# Four gating cases and three pending ones (the last, the KERNEL-FILE edit: U4.4b, a vars.vs defn through THE SESSION's
+# kernel arm and the embedder's kernel row — `kecall`), each from its own source file (the shipped text is read and must still be there): a compiler form,
+# analyzer.vs `vs-prim-size` (its call to `=` resolves through the image's dispatcher); a leg-needing compiler form,
+# analyzer.vs `lu-mentions?` (D7-45: the fast loop's leg-needing compiler form since Lane D's deletion removed `mx-gcd`,
+# d39652bfe4 — the mx-eval family; Act 7's ce61c4af41, carried here by U4.4 (i) B3): the walk's numeric leg (`+ i 1` in
+# the recur), a SELF-call by name and by-name SIBLING calls (`lu-x?` / `lu-coll?`, both declared first: THE SESSION
+# resolves only what it compiled); and a leg-needing core form, core.vs
+# `prog-h-coll-pathlast?`; and an image caller reaching a redefined core form (core.vs `prog-h-resolve-in`, reached through
+# the image's own `prog-h-ns-resolve`). A fifth gating case, `defmacro` (U2.5 layer 2, boot.vs THE MACRO LOAD, D5-76):
+# a defmacro edit takes effect on the NEXT FORM of its own request — the request's defmacro is run (ses_defmacro_p →
+# ses_exec, its fn published through its Var) before the use's stage 2, so the use expands through the loaded fn
+# (analyzer.vs mx-expand → mx-loaded-fn, layer 1). The use answers "<expansion> <ran>": <ran> is true only when the
+# macro's body ran in the image (its swap! of a runtime atom; mx-eval's expansion leaves it 0 — Lane D's gate2-same
+# "2 0"), the atom reset per request. Without layer 2 in the pair an edit answers the old body or "… false": BAD.
+# Each edit is ONE request: the edited defn and a call of it. One line per edit:
+#   T-EDIT <case> <n> compile <ms> load <ms> total <ms> answer <a> want <w> OK|BAD
+# (compile: THE SESSION's own D row for the request; load: the embedder's Q row; total: wall clock around the request and
+# its `stat` fence), then `FAST-LOOP: <right>/<edits> right · T-edit max <ms> · <n> under 1000 ms -> GREEN|RED`; exit 0
+# only on GREEN. Rows and the session's stderr stay in <work-dir> (default vs/.work/fast-loop, emptied first).
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; VS="$REPO/vs"
+IMG="$(cd "$(dirname "${1:?usage: fast-loop <dev-image.wasm> [<work-dir>]}")" && pwd)/$(basename "$1")"
+[ -s "$IMG" ] || { echo "fast-loop: no dev image $IMG" >&2; exit 2; }
+[ -s "${IMG%.wasm}.symtab" ] || { echo "fast-loop: no ${IMG%.wasm}.symtab beside the dev image" >&2; exit 2; }
+W="${2:-$VS/.work/fast-loop}"; mkdir -p "$W"; W="$(cd "$W" && pwd)"
+EMBED="$VS/term/hosts/c/vs-embed"
+[ -x "$EMBED" ] || bash "$VS/term/hosts/c/build" >&2 || { echo "fast-loop: vs-embed did not build" >&2; exit 2; }
+SES="$W/ses"; rm -rf "$SES"; mkdir -p "$SES"; : > "$W/rows"; : > "$W/err"
+et() { TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET'; }
+# the shipped text of a defn, by its first line in its file (the receipt edits that text, so it must still be there)
+shipped() { local f="$VS/src/vs/$1" pat="$2"
+  grep -qF -- "$pat" "$f" || { echo "fast-loop: $1 no longer holds: $pat" >&2; exit 3; }; }
+shipped analyzer.vs '(defn vs-prim-size [prim-name]'
+shipped analyzer.vs '  (if (= prim-name "f64") 8 4))'
+shipped analyzer.vs '(defn lu-mentions? [f x]'
+shipped analyzer.vs '      (let [n (form-count f)] (loop [i 0] (if (< i n) (if (lu-mentions? (form-nth f i) x) true (recur (+ i 1))) false)))'
+shipped core.vs '(defn prog-h-coll-pathlast? [sn i] (>= (+ i 1) (if (< sn 0) (- sn) sn)))'
+shipped reader.vs '(defn vs-octal-digit? [b] (and (>= b 48) (<= b 55)))'
+shipped kernel/wasm/vars.vs '                (wasm/defn vr-find-str [s]'
+IMGSHA=$(sha256sum < "$IMG" | cut -c1-16)
+echo "fast-loop: $(et) · dev image $IMGSHA · tree $(git -C "$REPO" rev-parse --short=9 HEAD)"
+# the compiled image is cached per IMAGE (its digest in the name): vs-embed reads a --cwasm file as it stands, so one name for
+# every image ran the previous image's code under the new one's symtab — MEASURED (Act 3 Lane E, 2026-10-31): a63ab7aa run
+# after df07a33b in one work dir read `X … load types incompatible` on every load, 0/17 (102 trap/X rows)
+coproc EMB { exec "$EMBED" --exec-load abi --cwasm "$W/dev-$IMGSHA.cwasm" --dir "$SES::/" "$IMG" session exec lazy session.vs 2>>"$W/err"; }
+i=1 ANS=- DUS=0 QUS=0
+send() { local n; n=$(printf '%s' "$3" | wc -c); printf '%s %d %d\n%s' "$1" "$2" "$n" "$3" >&"${EMB[1]}"; }
+# one request, then a `stat` fence (its S row: every row of the request is out); the answer is the request's R row text
+req() { local id=$i l; ANS=-; DUS=0; QUS=0; send eval $id "$1"; send stat $((id + 1)) ''
+  while IFS= read -r l <&"${EMB[0]}"; do echo "$l" >> "$W/rows"
+    case "$l" in
+      "R $id "*) ANS="${l#* * * * * * * }";;
+      "E $id "*) ANS="E:${l#* * * * * * * }";;
+      "D $id "*" -") DUS=$(echo "$l" | cut -d' ' -f6);;
+      "Q $id "*) QUS=$(echo "$l" | cut -d' ' -f4);;
+      "S $((id + 1)) "*) break;;
+    esac
+  done; i=$((id + 2)); }
+nok=0 n=0 mx=0 under=0
+# case <name> <ns> <declares> <original defn> <call> <want for the original> then pairs of (edited defn, want). <declares>:
+# the sibling definitions the form names that THE SESSION has not compiled (it resolves only what it compiled; the image's
+# own member answers the call by name at run time) — `(declare …)`, sent once with the in-ns, or empty
+run_case() { local name=$1 ns=$2 decl=$3 orig=$4 call=$5 want0=$6; shift 6
+  req "(in-ns '$ns)"; [ -n "$decl" ] && req "$decl"
+  req "$orig"$'\n'"$call"; echo "WARM $name answer $ANS want $want0"
+  local k=1 t0 t1 ms
+  while [ $# -ge 2 ]; do
+    t0=$(date +%s%N); req "$1"$'\n'"$call"; t1=$(date +%s%N); ms=$(( (t1 - t0) / 1000000 ))
+    n=$((n + 1)); [ "$ANS" = "$2" ] && { nok=$((nok + 1)); v=OK; } || v=BAD
+    [ $ms -lt 1000 ] && under=$((under + 1)); [ $ms -gt $mx ] && mx=$ms
+    echo "T-EDIT $name $k compile $((DUS / 1000)) load $((QUS / 1000)) total $ms answer $ANS want $2 $v"
+    k=$((k + 1)); shift 2
+  done; }
+P='(defn vs-prim-size [prim-name] (if (= prim-name "f64") 8 '
+run_case vs-prim-size vs.analyzer '' "${P}4))" '(str (vs-prim-size "x"))' 4 \
+  "${P}1))" 1 "${P}2))" 2 "${P}3))" 3 "${P}6))" 6 "${P}7))" 7 "${P}4))" 4
+# lu-mentions? walks a READER form (a slab form from the core read-string): its elements are read one at a time and the
+# self-call visits nested forms, so the case's call reads a small form and asks for a symbol it holds; the sibling arms
+# answer the head and the collection test. The five edits alternate the walk's stride and the sibling arm and restore —
+# each edit's answer is determinate on the same call: stride 2 skips the odd element (b sits at index 1 of "(+ b x)"),
+# the "z" sibling arm matches no element, the true-arm flip makes the walk answer false everywhere.
+# the case's form is built IN SESSION with the reader's mint vocabulary (the reader's own member spellings, vs.reader/sym-of
+# and vs.reader/form-list-of over the core-vocab accumulator reader-accum-new/push — MEASURED: form-list? answers true on it
+# and the walk reads it): a 3-element list form (+ b x), b at index 1, so stride 2 skips it and the answer flips.
+F='(vs.reader/form-list-of (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/sym-of "+" nil)) (vs.reader/sym-of "b" nil)) (vs.reader/sym-of "x" nil)))'
+# the defn's exact shipped text, split for the edits: LB..LM holds the head + the sibling arm, LT1/LT2 are the stride tails;
+# LBZ is the head with the sibling arm's argument pinned to "z" (matches no element of the case's form)
+LB='(defn lu-mentions? [f x] (cond (reader-symbol? f) (lu-x? f '
+LBZ='(defn lu-mentions? [f x] (cond (reader-symbol? f) (lu-x? f "z"'
+LM=') (or (form-list? f) (lu-coll? f)) (let [n (form-count f)] (loop [i 0] (if (< i n) (if (lu-mentions? (form-nth f i) x) true (recur (+ i '
+LT1='1))) false))) :else false))'
+LT2='2))) false))) :else false))'
+run_case lu-mentions? vs.analyzer '(declare lu-x? lu-coll?)' "${LB}x${LM}${LT1}" "(str (lu-mentions? ${F} \"b\"))" true \
+  "${LB}x${LM}${LT2}" false "${LB}x${LM}${LT1}" true "${LBZ}${LM}${LT1}" false "${LB}x${LM}${LT1}" true
+C='(defn prog-h-coll-pathlast? [sn i] (>= (+ i '; D=') (if (< sn 0) (- sn) sn)))'
+run_case pathlast vs.core '' "${C}1${D}" '(str (prog-h-coll-pathlast? 5 3))' false \
+  "${C}2${D}" true "${C}1${D}" false "${C}3${D}" true "${C}1${D}" false
+# PENDING cases: a measured red whose producer is a kernel source and rides a cut — printed, never in the verdict;
+# `PENDING-NOW-GREEN` says the cut carrying its fix has landed and the case moves into run_case
+pending() { local name=$1 ns=$2 call=$3 want=$4 why=$5; req "(in-ns '$ns)"; req "$call"
+  [ "$ANS" = "$want" ] && echo "PENDING-NOW-GREEN $name answer $ANS want $want" || echo "PENDING-RED $name answer $ANS want $want — $why"; }
+# FIRST reach of an image member: before the resolve-in case installs prog-h-resolve-in (a redefinition of an installed
+# name joins at once, ses_redef); its pending sentinel is replaced by the next case's first definition
+pending lazy-image-reach vs.core '(declare prog-h-ns-resolve)'$'\n''(defn prog-h-resolve-in [nm sym] :redefined)'$'\n''(str (prog-h-ns-resolve (quote user) nil (quote inc)))' ':redefined' \
+  "a redefinition only the IMAGE calls stays pending under session exec lazy (installed only when the session reaches it: boot.vs ses_inc / ses_redef treat only session-installed names as installed), so image callers keep the old body — the session, a kernel source: (A)'s cut"
+# an image caller reaching a redefined core form (Lane C's red (ii), 2026-10-31: it was the session's compile, not the
+# route — the real prog-h-resolve-in names 17 siblings the session never compiled, so it came back `E … Unable to resolve
+# symbol` and nothing was redefined; declared, it loads, and the image's own prog-h-ns-resolve reaches it through its
+# Var-routed site): a sentinel body, then the shipped body again, both reached through the image's caller
+RI="$(python3 -I - "$VS/src/vs/core.vs" <<'PY'
+import re, sys
+L = open(sys.argv[1], encoding='utf-8').read().split('\n')
+i = next(k for k, l in enumerate(L) if l.startswith('(defn prog-h-resolve-in [nm sym]')); d = 0; out = []
+while True:
+    c = re.sub(r'"(\\.|[^"\\])*"', '""', L[i].split(';;')[0]); d += c.count('(') - c.count(')'); out.append(L[i]); i += 1
+    if d <= 0: break
+print('\n'.join(out))
+PY
+)"
+RID='(declare -c2-get3 prog--contains?--2 prog--name--1 prog--namespace--1 prog-h-core-name? prog-h-default-imports prog-h-ns-get prog-h-ns-known? prog-h-ns-own rt-cs-split rt-mksym2 rt-nil rt-nil? rt-ns-name rt-seqat rt-str? rt-var-named prog-h-ns-resolve)'
+# the call has two forms: the session's own call of the form first (under `lazy` a definition installs only when the
+# session reaches it — §1 step 3's "a call of it"), then the image's caller, whose answer is the request's
+run_case resolve-in vs.core "$RID" "$RI" '(str (prog-h-resolve-in "user" (quote inc)))'$'\n''(str (prog-h-ns-resolve (quote user) nil (quote inc)))' "#'clojure.core/inc" \
+  '(defn prog-h-resolve-in [nm sym] :redefined)' ':redefined' "$RI" "#'clojure.core/inc"
+# THE READER / SCANNER (D9-48 (b)): one form of reader.vs, edited in place; the scanner's octal-digit test, asked directly
+O='(defn vs-octal-digit? [b] (and (>= b 48) (<= b '
+run_case reader-octal vs.reader '' "${O}55)))" '(str (vs-octal-digit? 56))' false \
+  "${O}56)))" true "${O}55)))" false
+# 2-ARG STR (D9-52): a collection operand beside another, rendered as 1-arg str renders it (program-runtime $st -> $st1).
+# MEASURED before (build16's dev image, session probe): (str [1] 5), (str 5 [1]), (str (vector 1) 5) each trapped in $st
+# (`unreachable`) where (str [1]) answered "[1]"; the multi-arity case below died on it
+SV='(defn fl-sv [x] '
+run_case str-vector user '' "${SV}[x])" '(str (fl-sv 1) 5 (fl-sv 2))' '[1]5[2]' \
+  "${SV}[x x])" '[1 1]5[2 2]' "${SV}[x])" '[1]5[2]'
+# THE ARMS (D9-48): a multi-arity defn's Var holds every arm, through an edit of one of them. MEASURED before (main's
+# :redef image b2ddf22c8ca7006c): the last-published arm held the Var, so (fl-mm 1) entered the 3-param arm's invoke.d1
+# and trapped on its capture guard — the image died, as every defmacro (its stamp arity + its own) did after it
+MM='(defn fl-mm ([a] [:one a]) ([a b c] [:three '
+run_case multi-arity user '' "${MM}a b c]))" '(str (fl-mm 1) (fl-mm 1 2 3))' '[:one 1][:three 1 2 3]' \
+  "${MM}c b a]))" '[:one 1][:three 3 2 1]' "${MM}a b c]))" '[:one 1][:three 1 2 3]'
+# THE SESSION'S VALUE DEF (D9-58): a value def's record publishes itself (program-runtime $defsetwrap / rt-def-set!).
+# MEASURED before (D9-57, build17's :redef image and main's): `(def fl-v [1 2])` then `fl-v` -> #object[fn]; `@` / `reset!`
+# / `swap!` on a def'd atom threw ClassCastException; the defmacro case below (its macro reads fl-cnt) hung
+run_case value-def user '' '(def fl-vv [1 2])' '(str fl-vv)' '[1 2]' '(def fl-vv [3])' '[3]' '(def fl-vv [1 2])' '[1 2]'
+VA='(defn fl-vb [] (reset! fl-va 3) (swap! fl-va '
+run_case value-atom user '(def fl-va (atom 1))' "${VA}inc) (str @fl-va))" '(fl-vb)' '4' \
+  "${VA}+ 9) (str @fl-va))" '12' "${VA}inc) (str @fl-va))" '4'
+# THE MACRO LOAD (U2.5 layer 2, D5-76): a defmacro edit takes effect on the next form of its own request. The counter is a
+# runtime atom the macro's body bumps at expansion; the use reads it, resets it and answers "<expansion> <ran>"
+M='(defmacro fl-m [x] (swap! fl-cnt inc) (list '; MU='(let [r (fl-m 1) n @fl-cnt] (reset! fl-cnt 0) (str r " " (pos? n)))'
+run_case defmacro user '(def fl-cnt (atom 0))' "${M}(quote inc) x))" "$MU" '2 true' \
+  "${M}(quote dec) x))" '0 true' "${M}(quote +) x 41))" '42 true' "${M}(quote *) x 10))" '10 true' "${M}(quote inc) x))" '2 true'
+gated_rows=$(wc -l < "$W/rows")   # the verdict's traps are the gating cases' only
+pending var-apply user '(str (apply (resolve (quote inc)) [5]))' 6 \
+  "Lane C red (i): a core Var's root holds no fn in the dev image ((fn? @(resolve 'inc)) false); applying it traps; the shipped linked program answers 6 — program-runtime / the link, a kernel source: (A)'s cut"
+# PENDING kernel-file edit (model-migration U4.4b items 3-5, D4-89's end gate): vars.vs `vr-find-str`, its shipped text
+# behind an early `(wasm/when (wasm/= s 0) (wasm/return 7))`, edited IN THE SESSION — THE SESSION's kernel arm
+# (toolchain/kernel-onedefn.vs `emit!`: the builder's encoder, the one-defn module written into the session's preopen,
+# record k named for the publication) — loaded by the embedder's kernel row (`kecall`: kload — row R, tbl 4R+0 at the
+# defn's own type, vr-row-record(k, R) — then a call through tbl[4R+0]) and answering 7. ONE request; its T-EDIT columns
+# are kecall's D row (eval · load · call µs). The arm is warmed once (vs.toolchain.bytes and the arm's namespace, every
+# form but the tool's), against the port's kernel-context record. A defn the image's kernel calls reaches through THE
+# KERNEL CELL's prologue only on A-LINK (i)'s `:redef` image; that end gate (10 edits, the image's caller reaching each)
+# is D4-89's, run on (i)'s dev image.
+kpending() { local id payload why="$1" l ans=- trap=- dd=-
+  cp "$VS/records/vs.kernel.wasm.vars/module-form/context" "$SES/vars.context"
+  python3 -I - "$VS" "$W/kwarm" "$W/kedit" <<'PY'
+import sys, re, os
+vs, warm, edit = sys.argv[1:4]
+def forms(path):
+    src = open(path, encoding='utf-8').read(); out = []; d = 0; i = 0; n = len(src); st = None
+    while i < n:
+        c = src[i]
+        if c == ';':
+            while i < n and src[i] != '\n': i += 1
+            continue
+        if c == '"':
+            i += 1
+            while i < n and src[i] != '"': i += 2 if src[i] == '\\' else 1
+            i += 1; continue
+        if c == '\\': i += 2; continue
+        if c in '([{':
+            if d == 0: st = i
+            d += 1
+        elif c in ')]}':
+            d -= 1
+            if d == 0: out.append(src[st:i + 1])
+        i += 1
+    return out
+# D9-59: the arm is the corpus member vs.wasm.encode/emit! (D6-71: encode.vs onedefn / emit! with their own od-* byte layer),
+# in the image — no session compile of bytes.vs or kernel-onedefn.vs's forms; the warm-up reaches the member's value once
+open(warm + '.1', 'w', encoding='utf-8').write("(in-ns 'user)")
+open(warm + '.2', 'w', encoding='utf-8').write('(str (fn? vs.wasm.encode/emit!))')
+L = open(vs + '/src/vs/kernel/wasm/vars.vs', encoding='utf-8').read().split('\n')
+i = next(k for k, l in enumerate(L) if l.strip().startswith('(wasm/defn vr-find-str [s]')); d = 0; t = []
+while True:
+    c = re.sub(r'"(\\.|[^"\\])*"', '""', L[i].split(';;')[0]); d += c.count('(') - c.count(')'); t.append(L[i].strip()); i += 1
+    if d <= 0: break
+t.insert(1, '(wasm/when (wasm/= s 0) (wasm/return 7))')
+lit = '"' + '\n'.join(t).replace('\\', '\\\\').replace('"', '\\"') + '"'
+open(edit, 'w', encoding='utf-8').write('k7.wasm 1048583 1 0\n(vs.wasm.encode/emit! ["vs.kernel.wasm.vars" "/vars.context" '
+                                        + lit + ' "/k7.wasm" true 1048583])')
+PY
+  req "$(cat "$W/kwarm.1")"; req "$(cat "$W/kwarm.2")"
+  id=$i; payload="$(cat "$W/kedit")"; local t0 t1 ms; t0=$(date +%s%N); send kecall $id "$payload"
+  while IFS= read -r l <&"${EMB[0]}"; do echo "$l" >> "$W/rows"
+    case "$l" in
+      "R $id "*" kernel") ans=$(echo "$l" | cut -d' ' -f5);;
+      "L $id "*ran-trapped*|"X $id "*|"E $id "*) [ "$trap" = - ] && trap="${l:0:220}";;
+      "D $id "*kecall) dd="$l"; break;;
+    esac
+  done; i=$((id + 1)); t1=$(date +%s%N); ms=$(( (t1 - t0) / 1000000 ))
+  echo "T-EDIT kernel-file-edit 1 total $ms answer $ans want 7 $([ "$ans" = 7 ] && echo OK || echo BAD)"
+  [ "$ans" = 7 ] && echo "PENDING-NOW-GREEN kernel-file-edit answer $ans want 7 · $dd" \
+    || echo "PENDING-RED kernel-file-edit answer $ans want 7 · first trap: $trap — $why"; }
+kpending "THE SESSION's kernel arm needs, in the image: the arm itself as a corpus member (code THE SESSION compiles cannot
+  call an image member with four or more arguments — u.d4-u.d8 are the frozen pair's call-by-name dispatchers; the encoder
+  takes six — and holds its own keyword literals, not the image's; STATUS U4.4b item 3); the loader resolves a kernel
+  callee by the image's row of its name (A-LINK (i): kernel members named, g:/t: exported); the publication names its
+  record through program-runtime __vs-kernel-rowname ((A)'s list); an image caller reaches the new body only through THE
+  KERNEL CELL's prologue (A-LINK (i))"
+# THE SESSION'S CLOSURES (Act 3 U2.4 Lane E, 2026-10-31; m7.req): a closure literal the session compiled threw its content
+# cid at the link chain's wall (MEASURED on probe a63ab7aa: `ran-trapped … text=clo-3ef319f67bfac53d row=6269`), a lifted
+# capturing closure's row had no capture entry, and a try body's zero-parameter thunk ran at load (`text=P`). Fixed by
+# f2f838f70 (backend.vs d-emit-mkclo / uni-module / invoke-defns, encode.vs invoke-bodies!, runtime_abi.vs invoke-bodies:
+# corpus records; vs-embed.c load_on: the embedder): read 11/11 on probe df07a33ba272cf49. Green on the dev image the next
+# landing's records link
+pending session-closure user '(defn fl-h8 [] (fn [x] x))'$'\n''(str ((fl-h8) 5))' 5 \
+  "a closure the session compiled, returned by a defn and called (the mint's cid: the row the loader published) — corpus records f2f838f70, the next landing's dev image"
+pending session-closure-arg user '(defn fl-h9 [g] (g 5))'$'\n''(str (fl-h9 (fn [x] (* x 3))))' 15 \
+  "a closure literal passed as a fn argument — corpus records f2f838f70, the next landing's dev image"
+pending session-closure-capture user '(str (let [y 2 f (fn [x] (* x y))] (f 5)))' 10 \
+  "a capturing closure: its row's invoke.d1 pushes the capture (invoke-bodies) — corpus records f2f838f70, the next landing's dev image"
+pending session-try-thunk user '(str (try (throw (ex-info "b" {})) (catch :default e 2)))' 2 \
+  "a try body's zero-parameter thunk is held at load (the stream's kind 1), then caught — f2f838f70 (vs-embed.c + corpus records)"
+# D0-32 (2026-10-31): a loaded record's by-name call with four to eight args. Its u.d4-u.d8 import is (a0 … an-1, name);
+# with no `:redef` member it kept the template's binding — the name-first u.f4-u.f6 (the name read from a0: `text=a`) or
+# none at 7 and 8 (`LEG!u.d7`, `LEG!u.d8`). Fixed by boot.vs $lk_dredef's members at n 4 … 8 (claude/mm-fnval-arity)
+pending by-name-4 user '(str (str "a" "b" "c" "d"))' abcd \
+  "u.d4 bound to the name-first u.f4 in the dev image (MEASURED d5b8d09f: thrown text=a) — boot.vs \$lk_dredef / \$st_succ, a kernel source: the train's cut"
+pending by-name-8 user '(str (count (hash-map :a 1 :b 2 :c 3 :d 4)))' 4 \
+  "u.d8 unbound in the dev image (MEASURED d5b8d09f: LEG!u.d8) — boot.vs \$lk_dredef / \$st_succ, a kernel source: the train's cut"
+pending session-fn-4 user '(defn fl-f4 [a b c d] [a b c d])'$'\n''(str (fl-f4 1 2 3 4))' '[1 2 3 4]' \
+  "a session fn of 4-8 params: its row's invoke.d1 is the PACKED entry (Lane F, records 7d3b45dc2: MEASURED 4:held row=… on 8521e148); the call needs boot.vs \$lk_dredef's packed Var route and program_runtime's publication kept by def.set (Lane F's frozen list): the next cut"
+pending session-fn-9 user '(defn fl-f9 [a b c d e f g h i] (+ a b c d e f g h i))'$'\n''(str (fl-f9 1 2 3 4 5 6 7 8 9))' 45 \
+  "past 8 params a fn is six + rest (a 7-param \$entry, the call u.d7): the packed row as at 4-8 — Lane F's frozen list, the next cut"
+pending session-fn-value-4 user '(defn fl-g4 [a b c d] (* a b c d))'$'\n''(str (let [g fl-g4] (g 1 2 3 4)))' 24 \
+  "a session fn used as a value: make-fn-value answered the by-name value, gated out of \$calln's packed road (text=P, the 4-arg arity error) — program_runtime f614 / f1019 / lr_publish, Lane F's frozen list, the next cut"
+# U2.4 R5 (vs/test/vs/session_ns_load_test.vs is the same check as a suite file, read through `::k`): a top-level ns /
+# in-ns marks the namespace its load is in through vs.core/prog-h-ns-load!, a five-arg call of an image member by name;
+# the mark is read back with prog-h-load-ns (read-string, the Clojure reading, is a by-name call the session does not
+# serve yet: `text=vs.core/num-read-string`)
+R5WHY="U2.4 R5: under :redef boot.vs st_succ rebinds a loaded record's u.d0-u.d3 only, so prog-h-ns-load!'s u.d5 keeps the template's name-first u.f5, which reads the callee's name from the first argument and throws it (text=<the ns>) — boot.vs THE LINK, a kernel source: Lane F's cut (bedf48493, Act 0's 37bac1d1d u.d4-u.d8 members)"
+pending ns-load-mark user '(ns fast-loop-r5 (:require [clojure.string :as s]))'$'\n''(str (vs.core/prog-h-load-ns))' fast-loop-r5 "$R5WHY"
+pending in-ns-load-mark user "(in-ns 'fast-loop-r5b)"$'\n''(str (vs.core/prog-h-load-ns))' fast-loop-r5b "$R5WHY"
+# U2.4, the renamed / core-carried names (vs/test/vs/session_renamed_names_test.vs is the same check as a suite file): a
+# call under a QUALIFIED name whose body is a core.vs arity member (vs.core/prog--<ns>--<name>--<n|&>)
+RNWHY="U2.4: program-runtime \$fn_fi took step (0b) — the core.vs member under the mangled name — for a BARE name only, so a qualified one the link resolves there (\$st_resolve: every name) threw itself: text=vs.core/num-read-string, text=vs.core/char-subs, text=clojure.set/union — program_runtime.vs, a kernel source: the next cut's fn_fi entry"
+pending renamed-read-string user '(str (read-string "12"))' 12 "$RNWHY"
+pending renamed-subs user '(subs "abc" 1)' bc "$RNWHY"
+pending renamed-add-3 user '(str (+ 1 2 3))' 6 "$RNWHY"
+pending core-carried-union user '(str (count (clojure.set/union #{1 2} #{3})))' 3 "$RNWHY"
+send quit $i ''; while IFS= read -r l <&"${EMB[0]}"; do echo "$l" >> "$W/rows"; done
+traps=$(head -n "$gated_rows" "$W/rows" | grep -cE '^L .*ran-trapped|^X ')
+v=RED; [ $nok = $n ] && [ $under = $n ] && [ "$traps" = 0 ] && v=GREEN
+echo "FAST-LOOP: $nok/$n right · T-edit max $mx ms · $under under 1000 ms · $traps traps/X rows -> $v ($(et))"
+[ $v = GREEN ]

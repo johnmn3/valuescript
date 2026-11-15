@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/lazy-seq*
+source src/vs/core.vs
+span sha256:3bc56867d24db4412ddc65f26a6ef94a6a38d69418aa7376e86d874235833a80 224
+module fn fn.wasm sha256:c83f6ffa9b5c3bb806468fc8d5f5699935fd1f3581c82fc02061e4f1cfc64d97 783 kind=1
+module clo-7cd0002bffcf147e clo-7cd0002bffcf147e.wasm sha256:911a1eadc8830c23df0f1df74d45713692abbef7039a95dc5a1264cb8066788e 349 kind=1 cid=clo-7cd0002bffcf147e capc=1 argc=0
+leaf fn 0 "vs.core/frame-create"
+leaf fn 1 "vs.core/rt-atom-new"
+leaf fn 2 "identity"
+leaf fn 3 "clo-7cd0002bffcf147e"
+leaf clo-7cd0002bffcf147e 0 "vs.core/lazy-force"
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

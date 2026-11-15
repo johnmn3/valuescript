@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# vs/test/kernel-set-image/run — A SET IMAGES APART FROM THE MAP WITH THE SAME ENTRIES (sim-fixes-3 F13c). A program set
+# is a kernel MAP root carrying KNC_FLAG_SET (+325 bit 0, outside the root's sealed payload), each member stored as an
+# entry, so its own SHA is the map's; slot_store's image — what every parent folds and tkr keys by — must
+# carry the flag, or `#{1}` and `{1 1}` are one key. setimage.wat drives kernel.wasm itself — no builder, no program
+# link: wasmtime preloads mem.wat as `env` (the shared memory the kernel imports) and the kernel as `kernel`.
+#
+#   run [<kernel.wasm>]   every check against the tree's kernel.wasm, or the given one
+#   run --self-test [<kernel.wasm>]  the negative control, on the SAME kernel (A0's ruling 2026-10-23: the ExtCID v3
+#                         format change left no older kernel the harness can load): setimage.wasm's `plant` entry builds
+#                         every set WITHOUT KNC_FLAG_SET (F13c's defect: a set image that does not carry the flag), so
+#                         every content check must read the defect — `image EQUAL`, `tkrget HIT`, `fkr BAD`, … the
+#                         `want before` column — and every control must not
+#
+# Needs wasmtime 45 and wat2wasm (wabt 1.0.39) on PATH. One line per check, then
+# `KERNEL-SET-IMAGE: <passed>/<checks> -> PASS|FAIL` (`KERNEL-SET-IMAGE-SELF-TEST: …` under --self-test); exit 0 only
+# when every check holds.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+W=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y)
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+
+for m in mem setimage; do
+  wat2wasm --enable-threads "$HERE/$m.wat" -o "$T/$m.wasm" || { echo "FATAL: wat2wasm $m.wat"; exit 2; }
+done
+mode=after
+entry=()
+K="$VS/src/vs/kernel/wasm/kernel.wasm"
+if [ "${1:-}" = --self-test ]; then
+  mode=before
+  entry=(--invoke plant)
+  shift
+fi
+if [ $# -gt 0 ]; then
+  K="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+fi
+
+(cd "$T" && "${W[@]}" "${entry[@]}" --preload env=mem.wasm --preload "kernel=$K" setimage.wasm > out.txt 2> err.txt); rc=$?
+if [ "$rc" -ne 0 ]; then
+  echo "FATAL: the harness exited rc $rc over $K: $(head -c 300 "$T/err.txt" | tr '\n' ' ')"; exit 1
+fi
+declare -A got
+while read -r name rest; do got[$name]="$rest"; done < "$T/out.txt"
+
+pass=0; total=0
+# check <name> <want after> <want before> <what>: the line's first word against the want
+check() {
+  local want="$2" g="${got[$1]:-<missing>}"
+  [ "$mode" = before ] && want="$3"
+  total=$((total+1))
+  if [ "${g%% *}" = "$want" ]; then pass=$((pass+1)); echo "  ok    $4  [$1 $g; want $want]"
+  else echo "  FAIL  $4  [$1 $g; want $want]"; fi
+}
+
+if [ "$mode" = before ]; then
+  echo "kernel-set-image --self-test ($K, the plant: every set built without its flag — every content check must read the defect):"
+else
+  echo "kernel-set-image ($K):"
+fi
+check image    DIFFER EQUAL  "#{1.5} and {1.5 1.5} image apart"
+check empty    DIFFER EQUAL  "#{} and {} image apart"
+check tkr      DIFFER EQUAL  "tkr makes them two keys"
+check tkrget   MISS   HIT    "a map keyed by tkr of #{1.5} misses with tkr of {1.5 1.5}"
+check vec      DIFFER EQUAL  "[#{1.5}] and [{1.5 1.5}] seal apart (a vector slot folds the image)"
+check mapval   DIFFER EQUAL  "{\"k\" #{1.5}} and {\"k\" {1.5 1.5}} seal apart (a map value folds the image, F13b)"
+check member   DIFFER EQUAL  "#{#{1.5}} and #{{1.5 1.5}} seal apart (a member is keyed by tkr)"
+check fkr      OK     BAD    "tkr's registry decodes the set's key to a set and the map's to a map"
+check ctl-sets EQUAL  EQUAL  "control: two #{1.5} built apart image alike (a set key meets an equal set)"
+check ctl-maps EQUAL  EQUAL  "control: two {1.5 1.5} built apart image alike"
+check ctl-get  HIT    HIT    "control: a map keyed by tkr of #{1.5} reads with tkr of another #{1.5}"
+check ctl-sort EQUAL  EQUAL  "control: only bit 0 counts — a set with SORTED and a key class images as the set"
+check ctl-flag EQUAL  EQUAL  "control: a map with 0x80 (eve's SLABOBJECT), SORTED and a key class images as the map"
+check ctl-diff DIFFER DIFFER "control: #{1.5} and #{2.5} image apart"
+check own      EQUAL  EQUAL  "control: the set root's own SHA is the map root's (the seal is unchanged)"
+check guard    EQUAL  EQUAL  "a 288-B block shaped as a sealed map root keeps its plain image (+325 is not its byte)"
+
+if [ "$mode" = before ]; then
+  if [ "$pass" = "$total" ]; then echo "KERNEL-SET-IMAGE-SELF-TEST: $pass/$total -> PASS"; exit 0; fi
+  echo "KERNEL-SET-IMAGE-SELF-TEST: $pass/$total -> FAIL"; exit 1
+fi
+if [ "$pass" = "$total" ]; then echo "KERNEL-SET-IMAGE: $pass/$total -> PASS"; exit 0; fi
+echo "KERNEL-SET-IMAGE: $pass/$total -> FAIL"; exit 1

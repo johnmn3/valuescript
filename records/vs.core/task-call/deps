@@ -1,0 +1,9 @@
+=
+vs.core/rt-call0
+vs.core/rt-call1
+vs.core/rt-call2
+vs.core/rt-call3
+vs.core/rt-calln
+vs.core/rt-seqat
+vs.core/rt-vcount
+vs.macros/defn-core

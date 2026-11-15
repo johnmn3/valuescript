@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer-scope/sc-set-fn!
+source src/vs/analyzer_scope.vs
+span sha256:26a6ddcdcab63e699d4dc6e633329b413c02a886c4ea227a819a5649b49a97f5 74
+module fn fn.wasm sha256:c6480a85b5dd35acffbeeb3c1c30ae24b1d937ad1eaf83d221af3ec19d6c31ee 673 kind=1
+leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 1 "sc: not a Scope (no SFRAME)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+inline vs.analyzer-scope/-sf
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

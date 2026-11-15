@@ -1,0 +1,32 @@
+vs-record 1
+name vs.core/prog--underive--2
+source src/vs/core.vs
+span sha256:d403c33f0e7252aea93e5f6f3127e9c1a0b64473f96f0cdbd3f38128e445c07c 175
+module fn fn.wasm sha256:5001bdcd0aa232126aee1a598245e03f83d43d46c4e433dcfa25496d321bfef4 1628 kind=1
+module clo-11f6291faba5a25c clo-11f6291faba5a25c.wasm sha256:825d96033cb546023c17f185812a8996ab254b28909cd6b6599ec34d225e5a3a 360 kind=1 cid=clo-11f6291faba5a25c capc=0 argc=3
+leaf fn 0 " vs-hierarchy-atom"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-map0"
+leaf fn 4 "\x02:parents"
+leaf fn 5 "vs.core/rt-passoc"
+leaf fn 6 "\x02:descendants"
+leaf fn 7 "\x02:ancestors"
+leaf fn 8 "vs.core/rt-atom-new"
+leaf fn 9 "vs.core/rt-var-put-absent!"
+leaf fn 10 "clo-11f6291faba5a25c"
+leaf fn 11 "vs.core/rt-known-swap-fn?"
+leaf fn 12 "vs.core/rt-clo-name"
+leaf fn 13 "vs.core/rt-raw?"
+leaf fn 14 "vs.core/rt-str?"
+leaf fn 15 "update"
+leaf fn 16 "values-equal"
+leaf fn 17 "update-in"
+leaf fn 18 "vs.core/prog-h-state-commit-loop!"
+leaf fn 19 "vs.core/prog-h-state-swap-loop!"
+leaf fn 20 "vs.core/rt-nil"
+leaf clo-11f6291faba5a25c 0 "vs.core/prog--underive--3"
+inline vs.core/prog--swap!--4
+inline vs.core/prog-h-hier-atom
+layout value
+minter 3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49 cutoff=0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

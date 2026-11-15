@@ -1,0 +1,8 @@
+;; vs/.dropdel-declared — the DECLARED drops of toolchain/dropdel.vs (the link's drop list). A name here is blocked ONLY by the two
+;; name guards (a corpus token, a stream leaf / record name spelled like it), and none of those spellings calls or references the
+;; member: the two guards waive for the name and for nothing else (callers, other names, start/element/global-init, dropdel-keep.txt,
+;; the fixpoint and `--verify` all apply; a call that did resolve to it would read as a new unresolved callee at gate 12).
+;; Format: the name first on its line, then `# CLASS reason`. A name that is not a source-absent orphan of the template reads
+;; DECLARED-STALE in the link log — delete it then (the list only shrinks).
+;; CLASSES: LOCAL-TOKEN — the corpus token is a binding / parameter name and the stream's same-spelled leaf is data (a string / field name).
+vs.core/init   # LOCAL-TOKEN `init` is the reduce/fold accumulator-seed parameter in core.vs, jit_wasm.vs, runtime_abi.vs, backend.vs ... (200+ sites), and the stream's `init` leaf is the IR node field name (10 records: vs.ir/emit-binding-init, vs-emit-def, vs.jit-wasm/def-init, ir-node-field, w8-walk ...), never a call of the pair's old `vs.core/init` (the host's tier init: its defn was deleted from core.vs by L14 C13, 4c9b8c40a); MEASURED on c26's gen3 stream: forced drop -> --verify 593/593 OK, VALID, unresolved CLEAN, compile link smoke `42 hi! 55 1`

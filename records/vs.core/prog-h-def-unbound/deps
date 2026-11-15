@@ -1,0 +1,4 @@
+vs.core/prog-h-unbound
+vs.core/rt-var-root
+vs.core/rt-var-row?
+vs.macros/defn-core

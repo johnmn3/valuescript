@@ -1,0 +1,11 @@
+not
+vs.core/prog--seq
+vs.core/prog-h-cpr-coll?
+vs.core/prog-h-print-text-seq?
+vs.core/rt-char?
+vs.core/rt-map-keys
+vs.core/rt-map-vals
+vs.core/rt-map?
+vs.core/rt-set?
+vs.core/rt-str?
+vs.macros/defn-core

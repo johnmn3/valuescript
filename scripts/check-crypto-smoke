@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# check-crypto-smoke — the ExtCID v3 / aegis crypto invariants hold: eve's crypto invariant smoke
+# set (eve.runner.bb-main's smoke-tests — the claims evaluator's refusals, CLSAG ring signatures,
+# RSA blind-ballot vectors, hash-to-curve, HPKE, Merkle openings, region lockboxes, the keyring,
+# and the net crypto rows) passes on babashka (eve/bb.edn's test:bb-smoke). A forged claim
+# accepted, a ring signature verifying for a non-signer, a removed member reading a region, or a
+# Merkle opening that does not bind its value must never land. The set is seeded and deterministic
+# (counter-stream randomness, published vectors) and runs in well under a minute on bb.
+#
+#   scripts/check-crypto-smoke    run eve's bb smoke from this tree (needs bb on PATH)
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT/eve"
+if ! command -v bb >/dev/null 2>&1; then
+  echo "check-crypto-smoke FAILED: bb (babashka) is not on PATH" >&2
+  exit 1
+fi
+bb test:bb-smoke

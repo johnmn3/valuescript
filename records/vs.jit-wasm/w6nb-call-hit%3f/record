@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w6nb-call-hit?
+source src/vs/jit_wasm.vs
+span sha256:6fd766994d103c6950225714076beb87ddb10b18b896f58b6827119c602cfadc 346
+module fn fn.wasm sha256:eb492926159894b2ab5eab290f1a273c7d74f73dd430694dc908f91fb361f92c 1412 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "vs.jit-wasm/symref-name"
+leaf fn 6 "vs.jit-wasm/w6-bool-op-name?"
+leaf fn 7 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 8 ""
+leaf fn 9 "vs.jit-wasm/w7i-tail-after-slash"
+inline vs.jit-wasm/-wcnm
+inline vs.jit-wasm/ir-type-key
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

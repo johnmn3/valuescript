@@ -1,0 +1,149 @@
+# Architecture
+
+ValueScript is a Clojure dialect whose compiler is written in ValueScript and compiled by itself to WebAssembly. The
+whole language — reader, analyzer, IR, macros, the wasm emitter, the standard library, the runtime — is one WASI
+module, `valuescript.wasm`. It needs nothing but `wasmtime` and the 20 WASI functions it imports.
+
+## The pieces
+
+| piece | where | what it is |
+|---|---|---|
+| **the corpus** | `src/vs/{reader,ir,analyzer_scope,macros,analyzer,core,jit_wasm,compiler_utils}.vs`, `src/vs/jit/{wasm_numtype,wasm_builder,runtime_abi}.vs`, `src/vs/wasm/{backend,encode}.vs` | the compiler and `vs.core`, in ValueScript; the thirteen files the builder is compiled from (the UNI frame frames through the IR → DSL backend, `wasm/backend.vs`, and writes its module with `wasm/encode.vs`; both are compiler members, built with `compiler_utils.vs`: `docs/compiler-members.md`) |
+| **the kernel** | `src/vs/kernel/wasm/*.vs` (the wasm-DSL ports `bake-cut` assembles; the `*.wat` beside them are their mirrors), `kernel.wasm`, `runtime.wasm` | the runtime under every program: the slab allocator, collections, atoms, strings, the interner, the boot sequence, the program runtime's WASI arms, the boot interpreter, closures. Six hand-written WAT modules (`boot`, `slab-io`, `vars`, `program-runtime`, `interpreter`, `closures`) and two modules built from the kernel's `.vs` sources |
+| **the frozen pair** | `src/vs/kernel/wasm/vs1_node.wasm` + `vs1_node.manifest.json` + `vs1_node.records` | a committed input: the template cut takes its kept member bodies from the module (the previous pair's, its orphans' exports dropped); a landing that must move it re-derives it in its by-form build (`docs/build.md` §The frozen pair; `toolchain/mint`, which minted it, is retired with the ceremony) |
+| **the template cut** | baked by `toolchain/bake-cut` | the kernel WAT and the frozen pair joined into one module with its symbol table: the template every link starts from |
+| **the builder** | `valuescript.wasm` | the by-form build of the corpus: the corpus compiled per form into the checked-in records tree, the records linked over the cut |
+| **the core** | `valuescript-core.wasm` | the builder's runtime with no compiler in it, written from the builder by its own `core` verb; the template a compiled program is linked over |
+| **the toolchain** | `toolchain/*.vs`, `src/vs/toolchain/*.vs`, `toolchain/chain`, `toolchain/bake-cut` | the build's logic as `.vs` programs the builder compiles and wasmtime runs: the baker, the stream merge, the drop rules, the link verifier, the seal, the manifests, sha256; the link's steps are driven by `toolchain/byform-link` and `toolchain/byform-land` (`toolchain/chain`, the retired generation chain, is a closed stub) |
+| **the launcher** | `scripts/vs-wasm-leg`, `bin/vs` | the CLI: bash that composes `wasmtime run … valuescript.wasm <verb> …`; `bin/vs` only spawns it |
+
+The modules the bake joins import from one another in layers — the memory ← `kernel.wasm` ← `runtime.wasm` ← the kernel
+WATs ← the corpus ← `boot.wat`, the driver — and no kernel WAT imports from the corpus: `closures.wat` applies the
+closure chains through its dispatch table, and `program-runtime.wat` reaches `core.vs` members as values by name;
+`docs/import-dag.md` has the measured edges and `scripts/check-import-dag` holds them.
+
+## How a program is compiled
+
+`vs compile p.vs` runs four stages inside the builder — **read** (source to forms), **analyze** (macroexpansion,
+scope, resolution), **ir**, **emit** (one wasm module per top-level form) — and then **links**:
+
+1. `valuescript.wasm compile pair w0:<all> p.vs` writes the record stream: each form's emitted module and the record
+   that names what the module imports.
+2. `valuescript-core.wasm pairlink valuescript-core.wasm program p.rec` links the records over the core. Every import
+   a form makes is resolved from the core's own symbol table — a member, a closure, an override, a runtime leg — or
+   becomes a named trap stub. The link copies the template's functions, types, tags, globals and data, appends the
+   program's functions, and keeps only what the program's roots reach.
+
+The output exports `memory` and `_start`; `_start` runs the core's boot, interns the program's leaves, and runs each
+top-level form in order. A program that names a compiler namespace links over the builder instead of the core.
+
+A source that names `clojure.test` is compiled behind its prelude (`kernel/wasm/vs1_clojure_test.vs`); a source that
+requires a library under `src/vs/` (say `vs.file`) is compiled behind that library's source.
+
+## How the builder is built: the by-form build and THE LINK
+
+The builder is made by compiling the corpus per form and linking the records over the template cut: a resident
+session compiles each form on its own and writes the definition's record into the checked-in records tree
+(`vs/records/`); `records.py linkstream` lays the records out as the link stream, and the link step
+(`toolchain/byform-link`) is deterministic: `merge2` orders the records in corpus order; `drophc` keeps the
+template's body for members whose record would call a host leg; `dropdel` drops template members whose defining
+form no longer exists; `pairlink` links; the result is sealed and `dropdel --verify` proves no dropped member is
+reachable. A rebuild from the same records tree reproduces the builder byte for byte — that reproduction is the
+by-form build's check; there is no generation ceremony and no fixed-point comparison (the pre-flip gen-0→gen-3
+chain is retired, and `toolchain/chain` is a closed stub). `toolchain/byform-land` lands the builder as
+`valuescript.wasm`, and `valuescript.wasm core valuescript.wasm` writes the core from it.
+
+`vs/toolchain/chain` runs all of it; `docs/build.md` has the commands.
+
+## Memory: the slab
+
+All values live in linear memory — one shared memory, defined in the module (never imported), at least 268 pages and at
+most 32,768 (2 GiB; slab offsets are signed i32, so the ceiling cannot rise). The slab is paged and every block is
+content-addressed: maps and sets are HAMTs, vectors are RRB tries, lists and lazy sequences are slab blocks, strings
+are `STRING_LEAF` blocks interned by content. A symbol is a string leaf led by `0x01`. Nothing a program computes lives
+outside the slab. Allocation pages are owned: an instance with its allocator id set claims pages stamped with
+that id and serves its own blocks from them with plain (non-atomic) bitmap operations — foreign frees arrive
+through a per-page return queue — and a thread's first pages in a class are sub-pages of one region
+(64 KB, graduating 256 KB, then 1 MB) whose unclaimed siblings stay adoptable by the other threads.
+
+A compile keeps what it reads for the run: it runs in the run's scope, which holds a block once (RUN-KEPT) and never
+lets go. It frees only what its own scoped forms toss — the shipped builder is minted scoped (model-migration Act 1).
+A large source compiles in windows (`VS_COMPILE_WINDOW_BYTES`, default 320 KiB), each a fresh process.
+
+**The model is eve's, and its reclamation mechanism is THE TALLY** ([`memory-model.md`](memory-model.md), read it
+first). Inside the runtime domain the writer keeps holder counts on every write:
+
+- an atom's slot holds the new value before the CAS publishes it, and a won CAS advances the epoch once and drops the
+  version it replaced;
+- a block whose count reaches zero is only queued, under the epoch, on the zero queue; the flush frees it once no
+  pinned reader can reach it, and only if its count is still zero;
+- a lost CAS frees what it allocated that no holder took;
+- a free reclaims the descriptor (a bitmap bit, a class-15 descriptor) and forgets the blob (its bytes stay, never
+  zeroed).
+
+VSv1's `collectRetireOffsets` walk is the history the model came from. What survives of it is the frame-local
+positional diff (`retire.vs`): a frame's own last-use frees, only of blocks no holder counts, and its census. No
+reachability scan, visit budget, journal reclaim or collector is part of it.
+
+A compiled program frees through the tally (`kernel/wasm/tally.vs`), in three ways:
+
+- **A scope's toss.** Every fn body and loop iteration of the compiled frame opens a scope and closes it with its value
+  (L24). A let opens none, nor does a form the analyzer proves allocates nothing. The close keeps the value into the
+  parent and frees every block the scope's log noted that no holder took.
+- **An atom's committed write** (`swap!`, `reset!`, a won `compare-and-set!`). It drops the version it replaced, and
+  its gated flush frees what has reached zero two epochs behind the oldest pinned reader. A lost CAS releases its
+  candidate into the innermost scope, which frees it at its toss unless a holder took it.
+- **A frame's own last use.** The analyzer's `rt-drop-own` / `rt-supersede` run the positional diff in mode 2, which
+  frees at once only a block no holder counts (`retire.vs`).
+
+A block whose count reaches zero is queued, never freed by the drop that zeroed it. The flush frees it only if its
+count is still zero, and only then drops its children.
+
+What runs while no scope is open — a compile's own bookkeeping, a program's top level, a REPL — is the run's scope. It
+keeps what it reads by holding it once (RUN-KEPT) and never lets go.
+
+What is allocated at once must fit under the 2 GiB ceiling. Running out prints `out of memory: no memory left in the
+slab, building <what>` on stderr before the trap.
+
+A running program reads these banks itself with `vs.memstat` (`src/vs/memstat.vs`): the regions claimed, each size
+class's live blocks and pages, class 15, the epoch counters, the allocator's counters, and per-class alloc/free laps.
+`bench/memcost/` prices single operations with it.
+
+## Host capabilities
+
+The module's only outward edges are its imports, and the shipped artifacts import exactly the 20 functions of
+`wasi_snapshot_preview1` (measured 2026-10-14 by `check-imports`; 19 on 2026-10-13, `wasm-objdump -x -j Import` on the builder, the core and a linked
+program): arguments, environment, preopened files and the six file-system calls (`path_*`, `fd_readdir`),
+stdout/stderr, the clock, `poll_oneoff`, `proc_exit` and `random_get` (the page-CID boot salt, L14 unit 3, 989fbb97e). Any further host capability is either a **named import group**
+satisfied by an embedder for its target, with a `.vs` fallback that fails loudly where the group is absent — never
+computation hidden behind a host call — or, where a frame can carry it, an op of the **`vs.host` bridge**.
+Arithmetic, strings, regexes, UTF-8, collections and dispatch are all ValueScript or WAT inside the module.
+
+**The `vs.host` bridge** (`src/vs/host.vs`; the same protocol as the `vs.dom` page bridge, whose reader it shares).
+A program's network, storage and timer calls are frames on its stdout — `ESC _ vshost SP <json [rid, family, verb,
+arg …]> ESC \` — and answers and events return on its stdin as JSON lines (`{"t":"ans","r":rid,"v":…}`, `{"t":"http",
+…}`). No import is added and the builder is unchanged, so the same program runs under the stock `wasmtime` CLI, Node,
+a Cloudflare Worker or Durable Object and the browser page. A host announces itself with the WASI environment
+`VS_HOST=<name>` and `VS_HOST_OPS=<family,…>` (`net`, `http`, `fetch`, `kv`, `sql`, `timer`, `do`); with no host
+nothing is served and every request fails loudly (`no host serves op family :fetch`).
+
+**The hosts**, and what language each is in (2026-10-12: "We have a wasmtime host. And we have a node host.
+For node, we can use JS. For wastime, we don't want to pay the rust build/confusion cost." and "we need a JS wrapper for
+the Worker and DO hosts … That's part of the port."):
+
+| host | language | where | serves |
+|---|---|---|---|
+| wasmtime | Python over the stock CLI (the published `wasmtime` package where more is needed) | `term/hosts/wasmtime/vs-term` (`--bridge`), `repl/vs-nrepl` | `net`, `fetch`, `timer` |
+| Node | JavaScript | `term/hosts/node/vs-serve-node.mjs` (+ `worker.mjs`), `vs-term-node.mjs`, `wasm-threads/mesh.mjs` | `http`, `fetch`, `timer` |
+| browser | JavaScript | `term/hosts/browser/` (`dom.js` the page bridge) | the `vs.dom` ops, `fetch` |
+| Cloudflare Worker / Durable Object | JavaScript (JSPI: `fd_read` and `poll_oneoff` are suspending imports, `_start` is a promising export) | `hosts/cloudflare/{wasi,worker,do}.mjs`, built by `scripts/build-cf-worker` | `http`, `fetch`, `timer`, `kv`, `do`, and in an object `sql` |
+
+No host is written in Rust. A wrapper decides nothing a program means: it supplies the imports, moves bytes and makes
+the platform call an op names; what a request means, how a handler answers it and what a response is are `.vs`
+(`src/vs/http/server.vs`). Its acceptance drivers are `test-hosts/`.
+
+## What is not here
+
+There is no JavaScript runtime and no JavaScript compiler: `bin/vs` is a spawn-and-relay shim and loads nothing from
+`src/vs`. `scripts/check-wasm-ratchet` keeps it that way (no JavaScript file under `src/vs`, no registered bridge),
+and `scripts/check-js` admits JavaScript elsewhere in the tree only under the directories its one plain rule names.

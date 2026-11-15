@@ -1,0 +1,4 @@
+vs.compiler-utils/dsl-list1
+vs.jit-wasm/wh-fi-box-i32
+vs.macros/defn-core
+vs.wasm.backend/call-fi

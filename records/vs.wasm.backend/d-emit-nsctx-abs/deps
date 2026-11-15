@@ -1,0 +1,8 @@
+vs.compiler-utils/dsl-list1
+vs.jit-wasm/call-arg
+vs.jit-wasm/uni-nsctx-abs-off
+vs.jit-wasm/wu-fi-d1
+vs.macros/defn-core
+vs.wasm.backend/d-host-operand
+vs.wasm.backend/dcall-form
+vs.wasm.backend/unbox-int-form

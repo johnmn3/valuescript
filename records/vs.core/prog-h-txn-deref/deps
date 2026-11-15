@@ -1,0 +1,4 @@
+js/kr.runtime_deref
+vs.core/prog-h-ref?
+vs.core/prog-h-txn-val
+vs.macros/defn-core

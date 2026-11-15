@@ -1,0 +1,15 @@
+=
+vs.core/prog--str--2
+vs.core/prog-h-not-stack
+vs.core/prog-h-throwable
+vs.core/rt-jstype
+vs.core/rt-klist?
+vs.core/rt-list0
+vs.core/rt-meta-carry
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-seq-from
+vs.core/rt-seqkind
+vs.core/rt-seqn
+vs.core/rt-vpop
+vs.macros/defn-core

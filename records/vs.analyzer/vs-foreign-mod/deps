@@ -1,0 +1,5 @@
+nil?
+vs.analyzer-scope/nsc-wasm-modules
+vs.analyzer-scope/nsc-wit-modules
+vs.analyzer/vs-foreign-find
+vs.macros/defn-core

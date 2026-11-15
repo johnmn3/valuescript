@@ -1,0 +1,34 @@
+vs-record 1
+name vs.jit.wasm-numtype/emit-if-typed
+source src/vs/jit/wasm_numtype.vs
+span sha256:439cece982286bb67b2b4eac875212ad4272f6334a5394a3a3dba4af9ffbd3f6 777
+module fn fn.wasm sha256:c15fcce47a3169a8867e1f39c10b7afc5bcd628cc420130fa0f5f9fb9686759b 2349 kind=1
+leaf fn 0 "vs.jit.wasm-numtype/infer-if"
+leaf fn 1 "\x02:mixed"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:float64"
+leaf fn 4 "nth"
+leaf fn 5 "\x02:literal"
+leaf fn 6 "vs.jit.wasm-numtype/emit-literal"
+leaf fn 7 "\x02:call"
+leaf fn 8 "vs.jit.wasm-numtype/emit-call-typed"
+leaf fn 9 "\x02:if"
+leaf fn 10 "vs.jit.wasm-numtype/emit-if-typed"
+leaf fn 11 "\x02:unknown"
+leaf fn 12 "\x02:int32"
+leaf fn 13 "vs.jit.wasm-builder/f64-const"
+leaf fn 14 "vs.jit.wasm-builder/f64-ne"
+leaf fn 15 "vs.jit.wasm-builder/if-result-f64"
+leaf fn 16 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 17 "vs.jit.wasm-numtype/emit-node"
+leaf fn 18 "vs.jit.wasm-builder/f64-convert-i32-s"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit.wasm-numtype/emit-as
+inline vs.jit.wasm-numtype/emit-node
+inline vs.jit.wasm-numtype/if-else
+inline vs.jit.wasm-numtype/if-test
+inline vs.jit.wasm-numtype/if-then
+inline vs.jit.wasm-numtype/machine-type
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

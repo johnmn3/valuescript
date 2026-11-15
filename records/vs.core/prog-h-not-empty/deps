@@ -1,0 +1,4 @@
+vs.core/prog--seq
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.macros/defn-core

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-lzpartvec
+source src/vs/core.vs
+span sha256:af6dddf613d2904139aa41d7433faba1ccb074ac4c4fcb2b4ab6d0009de55a8c 221
+module fn fn.wasm sha256:8753222e01dc89c40a6ab897d668067f13b677a3a055d529fa09470068732320 433 kind=1
+module clo-9867e077950953ea clo-9867e077950953ea.wasm sha256:6c76b22b1a84b4a77c981f54b20b5f1011ab7b03604a0faaca8c63ac353f8aac 1104 kind=1 cid=clo-9867e077950953ea capc=4 argc=0
+leaf fn 0 "clo-9867e077950953ea"
+leaf fn 1 "vs.core/lazy-seq*"
+leaf clo-9867e077950953ea 0 "vs.core/rt-vslice"
+leaf clo-9867e077950953ea 1 "vs.core/rt-seq-from"
+leaf clo-9867e077950953ea 2 "vs.core/prog-h-lzpartvec"
+leaf clo-9867e077950953ea 3 "vs.core/frame-create"
+leaf clo-9867e077950953ea 4 "vs.core/rt-nil"
+inline vs.core/lazy-cell
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

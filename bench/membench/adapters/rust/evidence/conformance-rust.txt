@@ -1,0 +1,5 @@
+rust adapter conformance — 2026-10-25T05:21:16+00:00 — box: htch-runtime — rustc 1.99.1 (58cf8f9c3 2026-10-13)
+   Compiling membench-rust-adapter v0.1.0 (/home/hatch/workspace/wt/membench-adapters/vs/bench/membench/adapters/rust)
+    Finished `release` profile [optimized] target(s) in 0.91s
+{"adapter":"rust-counting-globalalloc","language":"rust","adapter_quality":"exact","alloc_bytes":16000000,"alloc_count":1,"live_bytes":16000000,"conformance":{"pattern":"A: Vec<[u64;2]> x 1,000,000 (with_capacity); B: 100,000 Box<[u64;2]> in a pre-sized Vec","predicted_bytes":16000000,"reported_bytes":16000000,"error_pct":0.0000,"tolerance_pct":1.0,"pattern_b":{"predicted_live":2400000,"live":2400000,"alloc_bytes":2400000,"error_pct":0.0000,"count_delta":100001,"count_error":0},"verdict":"pass"}
+exit=0

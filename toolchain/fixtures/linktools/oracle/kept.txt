@@ -1,0 +1,5 @@
+4 3 1 clo-b851fb5db20cd247 fx.core/adder
+8 7 1 fx.core/twice fx.core/twice
+9 8 2 fx.core/table fx.core/table
+KEPT 3 of 10
+rc=0

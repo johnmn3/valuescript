@@ -1,0 +1,6 @@
+nil?
+str
+vs.analyzer-scope/nsmod-ns
+vs.analyzer/rt-slurp
+vs.analyzer/vs-compile-error!
+vs.macros/defn-core

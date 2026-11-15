@@ -1,0 +1,8 @@
+reader-symbol-name
+reader-symbol?
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-fnth
+vs.macros/-val-eq
+vs.macros/and-core
+vs.macros/defn-core

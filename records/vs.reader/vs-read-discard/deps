@@ -1,0 +1,5 @@
+vs.macros/defn-core
+vs.reader/cursor-advance-byte
+vs.reader/skip-sentinel
+vs.reader/skip-sentinel?
+vs.reader/vs-read-form

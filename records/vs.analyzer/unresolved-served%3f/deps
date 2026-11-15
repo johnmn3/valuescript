@@ -1,0 +1,9 @@
+=
+nil?
+not
+string-starts-with?
+vs.analyzer-scope/nsc-import-get
+vs.jit-wasm/w5-intrinsic-callee?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

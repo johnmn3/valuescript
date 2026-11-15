@@ -1,0 +1,52 @@
+vs-record 1
+name vs.wasm.backend/d-emit-jstypeof
+source src/vs/wasm/backend.vs
+span sha256:688ae1f21ab7dfc6ce0ddb74eefc25e583b1535bf98e01be61b50ebceaa584ad 1036
+module fn fn.wasm sha256:137986b7374d19fa67807780a03e46df785da0402c31e351deffa2b76c116f04 1869 kind=1
+module clo-08f63e87d79ec210 clo-08f63e87d79ec210.wasm sha256:7b2c3db50abe6ad62febb4512bf72922f07778c2366159788707a8d8f150e40a 1081 kind=1 cid=clo-08f63e87d79ec210 capc=3 argc=1
+leaf fn 0 "identity"
+leaf fn 1 "vs.wasm.backend/d-host-operand-c"
+leaf fn 2 "vs.compiler-utils/dsl-list1"
+leaf fn 3 "vs.jit-wasm/-wcoff"
+leaf fn 4 "vs.jit-wasm/wu-fi-d1"
+leaf fn 5 "vs.compiler-utils/form-conj"
+leaf fn 6 "vs.wasm.backend/callee"
+leaf fn 7 "vs.compiler-utils/dsl-list*"
+leaf fn 8 "clo-08f63e87d79ec210"
+leaf fn 9 "\x01wasm\x00if"
+leaf fn 10 "\x02:-"
+leaf fn 11 "\x02:i32"
+leaf fn 12 "\x01wasm\x00bit-or"
+leaf fn 13 "\x01wasm\x00zero?"
+leaf fn 14 "vs.compiler-utils/dsl-list2"
+leaf fn 15 "\x01wasm\x00>=u"
+leaf fn 16 "\x01wasm\x00*"
+leaf fn 17 "\x01wasm\x00memory-size"
+leaf fn 18 "greater-or-equal"
+leaf fn 19 "less-than"
+leaf fn 20 "values-equal"
+leaf fn 21 "\x01wasm\x00bit-xor"
+leaf fn 22 "vs.compiler-utils/dsl-list3"
+leaf fn 23 "number"
+leaf fn 24 "vs.jit-wasm/wasm-intern-str"
+leaf fn 25 "string"
+leaf fn 26 "boolean"
+leaf fn 27 "object"
+leaf fn 28 "vs.compiler-utils/dsl-list6"
+leaf fn 29 "vs.wasm.backend/host-type"
+leaf fn 30 "lookup-value"
+leaf fn 31 "vs.compiler-utils/pair"
+leaf clo-08f63e87d79ec210 0 "\x01wasm\x00="
+leaf clo-08f63e87d79ec210 1 "\x01wasm\x00i32-load"
+leaf clo-08f63e87d79ec210 2 "vs.wasm.backend/d-host-operand-c"
+leaf clo-08f63e87d79ec210 3 "vs.compiler-utils/dsl-list2"
+leaf clo-08f63e87d79ec210 4 "greater-or-equal"
+leaf clo-08f63e87d79ec210 5 "less-than"
+leaf clo-08f63e87d79ec210 6 "values-equal"
+leaf clo-08f63e87d79ec210 7 "\x01wasm\x00bit-xor"
+leaf clo-08f63e87d79ec210 8 "vs.compiler-utils/dsl-list3"
+inline vs.wasm.backend/d-emit-jstype-host-leg
+inline vs.wasm.backend/d-eq-emit-bad?
+inline vs.wasm.backend/d-eq-emit-word-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

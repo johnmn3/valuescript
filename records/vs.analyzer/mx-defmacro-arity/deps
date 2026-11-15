@@ -1,0 +1,9 @@
+form-count
+form-nth
+vs.analyzer/accumulator-1
+vs.analyzer/accumulator-2
+vs.analyzer/make-list
+vs.analyzer/make-vector
+vs.analyzer/mx-acc-onto
+vs.macros/defn-core
+vs.reader-host/sym

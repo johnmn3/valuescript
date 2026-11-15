@@ -1,0 +1,11 @@
+vs.jit-wasm/body-uses-self-slot
+vs.jit-wasm/ir-body
+vs.jit-wasm/ir-self-slot
+vs.jit-wasm/w5-demote-env
+vs.jit-wasm/w5-env-put
+vs.jit-wasm/w5-guard-install
+vs.jit-wasm/w5-rung-env
+vs.jit-wasm/w5-uni-sentinel
+vs.jit-wasm/w6-mt-host
+vs.jit-wasm/whost-param-env
+vs.macros/defn-core

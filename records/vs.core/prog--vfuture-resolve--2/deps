@@ -1,0 +1,9 @@
+=
+vs.core/prog-h-future-check
+vs.core/prog-h-vfuture-settle!
+vs.core/prog-h-vfuture-slot
+vs.core/prog-h-vfuture-slot-resolve
+vs.core/prog-h-vfuture-status
+vs.core/prog-h-vfuture?
+vs.core/rt-nil?
+vs.macros/defn-core

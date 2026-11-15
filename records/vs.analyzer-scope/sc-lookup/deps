@@ -1,0 +1,14 @@
+=
+nil?
+not
+vs.analyzer-scope/-map-get-off
+vs.analyzer-scope/-sbind-tag-local
+vs.analyzer-scope/-sf
+vs.analyzer-scope/bind-scope
+vs.analyzer-scope/bind-slot
+vs.analyzer-scope/frame-slot-int
+vs.analyzer-scope/frame-slot-offset
+vs.analyzer-scope/sc-closed-over-add!
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core

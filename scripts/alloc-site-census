@@ -1,0 +1,483 @@
+#!/usr/bin/env python3
+# alloc-site-census — where the kernel allocates, per file, and which allocations are call-local staging.
+#
+# Reads the kernel sources (vs/src/vs/kernel/wasm/*.vs, or the same paths at a git revision) with a small s-expression
+# reader (strings, `;` comments and `\c` character literals skipped) and reports:
+#   1. per file: the brief's grep count (lines matching `\((alloc_block|...)\b`, comments included — the number the
+#      linear-shapes survey's method produces), the allocation SITES in code (calls to the eight allocators below, any
+#      namespace prefix — `(alloc/alloc_block`, `(kernel/alloc_block`, `(kernel/struct_alloc` are sites the bare grep
+#      misses), and how many of them are CALL-LOCAL;
+#   2. the top builders by call-site count: kernel defns that reach one of the eight allocators (depth = call hops to
+#      it), with how many sites call them and the allocations and call-local allocations in their own bodies;
+#   3. with --fn NAME[,NAME...]: every allocation in those defns' bodies, line by line, with its binding and its free.
+#
+# The eight allocators (the survey's list, vs/docs/linear-shapes-survey.md §0 on claude/linear-runs-fable):
+#   alloc_block alloc_sized km_alloc_sized tl_alloc alloc_run32 rt_alloc_manual struct_alloc sarr_create
+# A wrapper's own call counts too (alloc_sized's body calls alloc_block; both are sites), as in the survey's grep.
+#
+# CALL-LOCAL (the heuristic). A site is call-local when its result is bound to a local — `(wasm/set! x A)`,
+# `(wasm/local-tee x A)`, or a `wasm/let` binding `x [:- T] A` — and the same `wasm/defn` passes that local to a FREER
+# in the freed argument's position. The freers are derived, not listed: `free_block_off` frees its argument 0, and a
+# defn frees its argument k when its body passes parameter k to a freer's freed position (fixpoint over the whole
+# kernel; e.g. free_sized, leaf_of_stg, km_mk_leaf, intern_free_class6, nt_free). The "returned" sub-count is the
+# call-local sites whose local is also returned by the defn (`(wasm/return x)` or a tail position).
+# What the heuristic misses (stated, not hidden): (1) it is flow-insensitive — a local freed on one exit and returned
+# or stored on another counts as call-local (the "returned" sub-count shows where to look), and a local re-bound
+# between the allocation and the free is matched by name; (2) aliases are not followed (`(wasm/set! y x)` then a free
+# of `y`); (3) a block passed inline (`(f (alloc_block 3))`) or handed to a callee that frees it under a non-parameter
+# path is never call-local; (4) a block freed in ANOTHER function — the caller, a later call, the tally's scope close
+# (`tl_free_private`, the flush) — is not call-local by definition: the scope record, the log chunk, the todo chunks
+# are allocated in one defn and freed in another; (5) names resolve by their bare name across files (a defn defined in
+# two files is merged; the count is printed); (6) code generated at compile time (emitted WAT, macros) is not seen —
+# this is a census of the kernel's source text.
+#
+#   python3 -I vs/scripts/alloc-site-census                       # the working tree's kernel
+#   python3 -I vs/scripts/alloc-site-census --rev origin/main     # the same paths at a git revision (before/after)
+#   python3 -I vs/scripts/alloc-site-census --fn mklit,scat       # the sites inside named defns, by line
+#   python3 -I vs/scripts/alloc-site-census --top 40              # a longer builder table (default 30)
+import os, re, subprocess, sys
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(VS)
+KDIR = 'vs/src/vs/kernel/wasm'
+ALLOC8 = ('alloc_block', 'alloc_sized', 'km_alloc_sized', 'tl_alloc', 'alloc_run32', 'rt_alloc_manual',
+          'struct_alloc', 'sarr_create')
+BRIEF_GREP = re.compile(r'\((' + '|'.join(ALLOC8) + r')\b')
+DEFN = ('wasm/defn', 'wasm/defn-')
+BINDERS = ('wasm/set!', 'wasm/local-tee', 'wasm/local-set')
+LETS = ('wasm/let',)
+
+
+class Node:
+    __slots__ = ('kind', 'kids', 'line', 'text', 'parent')
+
+    def __init__(self, kind, line, text=None):
+        self.kind, self.line, self.text, self.kids, self.parent = kind, line, text, [], None
+
+    def head(self):
+        if self.kind == 'list' and self.kids and self.kids[0].kind == 'sym':
+            return self.kids[0].text
+        return None
+
+
+ALIAS = {}                                   # `(wasm/import kernel/X [...] :as Y)`: Y -> X
+
+
+def bare(name):
+    if name in ALIAS:
+        return ALIAS[name]
+    return name.rsplit('/', 1)[-1] if name and '/' in name and not name.startswith('wasm/') else name
+
+
+def note_aliases(root):
+    for nd in walk(root):
+        if nd.head() == 'wasm/import' and len(nd.kids) > 1 and nd.kids[1].kind == 'sym':
+            ks = nd.kids
+            for i in range(2, len(ks) - 1):
+                if ks[i].kind == 'sym' and ks[i].text == ':as' and ks[i + 1].kind == 'sym':
+                    ALIAS[ks[i + 1].text] = bare(ks[1].text)
+
+
+def read(src):
+    """The whole file as a list of top-level nodes; atoms keep their text, lists/vectors/maps their children."""
+    root = Node('root', 1)
+    stack, i, n, line = [root], 0, len(src), 1
+    closers = {')': 'list', ']': 'vec', '}': 'map'}
+    while i < n:
+        c = src[i]
+        if c == '\n':
+            line += 1; i += 1
+        elif c in ' \t\r,':
+            i += 1
+        elif c == ';':
+            while i < n and src[i] != '\n':
+                i += 1
+        elif c == '"':
+            j = i + 1
+            while j < n and src[j] != '"':
+                if src[j] == '\\':
+                    j += 1
+                elif src[j] == '\n':
+                    line += 1
+                j += 1
+            nd = Node('str', line); nd.parent = stack[-1]; stack[-1].kids.append(nd); i = j + 1
+        elif c == '\\':
+            j = i + 2
+            while j < n and (src[j].isalnum() or src[j] in '-_'):
+                j += 1
+            nd = Node('char', line, src[i:j]); nd.parent = stack[-1]; stack[-1].kids.append(nd); i = j
+        elif c in '([{':
+            nd = Node({'(': 'list', '[': 'vec', '{': 'map'}[c], line); nd.parent = stack[-1]
+            stack[-1].kids.append(nd); stack.append(nd); i += 1
+        elif c in ')]}':
+            if len(stack) == 1:
+                raise SyntaxError('unbalanced %s at line %d' % (c, line))
+            if stack[-1].kind != closers[c]:
+                raise SyntaxError('mismatched %s at line %d (open %s from line %d)'
+                                  % (c, line, stack[-1].kind, stack[-1].line))
+            stack.pop(); i += 1
+        elif c in "'`@~^#":
+            i += 1                              # reader prefixes: the following form stands for itself here
+        else:
+            j = i
+            while j < n and src[j] not in ' \t\r\n,;()[]{}"':
+                j += 1
+            nd = Node('sym', line, src[i:j]); nd.parent = stack[-1]; stack[-1].kids.append(nd); i = j
+    if len(stack) != 1:
+        raise SyntaxError('unclosed %s from line %d' % (stack[-1].kind, stack[-1].line))
+    return root
+
+
+def walk(node):
+    yield node
+    for k in node.kids:
+        yield from walk(k)
+
+
+def defns(root):
+    """(name, params, body-forms, node) for every wasm/defn at any depth."""
+    out = []
+    for nd in walk(root):
+        if nd.head() in DEFN:
+            ks = nd.kids[1:]
+            if not ks or ks[0].kind != 'sym':
+                continue
+            name, rest = ks[0].text, ks[1:]
+            while rest and rest[0].kind in ('map', 'str'):
+                rest = rest[1:]
+            params = []
+            if rest and rest[0].kind == 'vec':
+                ps = rest[0].kids; k = 0
+                while k < len(ps):
+                    if ps[k].kind == 'sym' and ps[k].text != ':-':
+                        params.append(ps[k].text)
+                    if k + 1 < len(ps) and ps[k + 1].kind == 'sym' and ps[k + 1].text == ':-':
+                        k += 3
+                    else:
+                        k += 1
+                rest = rest[1:]
+            out.append((name, params, rest, nd))
+    return out
+
+
+def calls(body):
+    for form in body:
+        for nd in walk(form):
+            h = nd.head()
+            if h and not h.startswith('wasm/'):
+                yield nd
+
+
+def binding_of(site):
+    """The local an allocation's result is bound to, or None."""
+    p = site.parent
+    if p is None:
+        return None
+    h = p.head()
+    if h in BINDERS and len(p.kids) >= 3 and p.kids[2] is site and p.kids[1].kind == 'sym':
+        return p.kids[1].text
+    if p.kind == 'vec' and p.parent is not None and p.parent.head() in LETS and p.parent.kids[1] is p:
+        vs, k = p.kids, 0
+        while k < len(vs):
+            name = vs[k].text if vs[k].kind == 'sym' else None
+            if k + 2 < len(vs) and vs[k + 1].kind == 'sym' and vs[k + 1].text == ':-':
+                init, k = (vs[k + 3] if k + 3 < len(vs) else None), k + 4
+            else:
+                init, k = (vs[k + 1] if k + 1 < len(vs) else None), k + 2
+            if init is site:
+                return name
+    return None
+
+
+def tail_nodes(form):
+    """The nodes whose value a form yields: symbols and calls in tail position."""
+    h = form.head()
+    if h in LETS + ('wasm/do', 'wasm/block') and len(form.kids) > 1:
+        return tail_nodes(form.kids[-1])
+    if h == 'wasm/if' and len(form.kids) >= 3:
+        out = []
+        for k in form.kids[2:4]:
+            out += tail_nodes(k)
+        return out
+    if form.kind == 'sym' or (h and not h.startswith('wasm/')):
+        return [form]
+    return []
+
+
+def tails(form):
+    return {t.text for t in tail_nodes(form) if t.kind == 'sym'}
+
+
+SENTINEL_TESTS = ('wasm/<', 'wasm/<s', 'wasm/<=', 'wasm/<=s', 'wasm/<u', 'wasm/=', 'wasm/zero?', 'wasm/eqz')
+
+
+def sentinel_exit(ret, name):
+    """A `(wasm/return x)` under a `wasm/when`/`wasm/if` whose test compares x itself (`(wasm/< x 0)` and the like):
+    the allocation-failure exit, which hands back the sentinel, not a block."""
+    p = ret.parent
+    while p is not None:
+        if p.head() in ('wasm/when', 'wasm/if') and len(p.kids) > 1:
+            t = p.kids[1]
+            if t.head() in SENTINEL_TESTS and any(k.kind == 'sym' and k.text == name for k in t.kids[1:]):
+                return True
+        p = p.parent
+    return False
+
+
+def returned(body, name):
+    if body and name in tails(body[-1]):
+        return True
+    for form in body:
+        for nd in walk(form):
+            if (nd.head() == 'wasm/return' and len(nd.kids) == 2 and nd.kids[1].kind == 'sym'
+                    and nd.kids[1].text == name and not sentinel_exit(nd, name)):
+                return True
+    return False
+
+
+def load(rev):
+    files = {}
+    if rev:
+        names = subprocess.run(['git', '-C', REPO, 'ls-tree', '--name-only', rev, KDIR + '/'], check=True,
+                               capture_output=True, text=True).stdout.split()
+        for p in sorted(names):
+            if p.endswith('.vs'):
+                files[os.path.basename(p)] = subprocess.run(['git', '-C', REPO, 'show', '%s:%s' % (rev, p)],
+                                                            check=True, capture_output=True, text=True).stdout
+    else:
+        d = os.path.join(REPO, KDIR)
+        for f in sorted(os.listdir(d)):
+            if f.endswith('.vs'):
+                with open(os.path.join(d, f), encoding='utf-8') as fh:
+                    files[f] = fh.read()
+    return files
+
+
+def main(argv):
+    rev, fns, top = None, [], 30
+    k = 0
+    while k < len(argv):
+        a = argv[k]
+        if a == '--rev':
+            rev = argv[k + 1]; k += 2
+        elif a == '--fn':
+            fns += [x for x in argv[k + 1].split(',') if x]; k += 2
+        elif a == '--top':
+            top = int(argv[k + 1]); k += 2
+        else:
+            print('usage: alloc-site-census [--rev REV] [--fn NAME[,NAME...]] [--top N]', file=sys.stderr)
+            return 2
+    files = load(rev)
+    roots = {f: read(src) for f, src in files.items()}
+    for root in roots.values():
+        note_aliases(root)
+    D = {}                                   # bare name -> list of (file, params, body, node)
+    for f, root in roots.items():
+        for name, params, body, nd in defns(root):
+            D.setdefault(name, []).append((f, params, body, nd))
+
+    # the freers, by fixpoint from free_block_off's argument 0
+    freers = {'free_block_off': {0}}
+    changed = True
+    while changed:
+        changed = False
+        for name, defs in D.items():
+            for (_f, params, body, _nd) in defs:
+                for c in calls(body):
+                    for j in freers.get(bare(c.head()), ()):
+                        if 1 + j < len(c.kids) and c.kids[1 + j].kind == 'sym' and c.kids[1 + j].text in params:
+                            pk = params.index(c.kids[1 + j].text)
+                            if pk not in freers.setdefault(name, set()):
+                                freers[name].add(pk); changed = True
+
+    def freed_in(body, local):
+        for c in calls(body):
+            for j in freers.get(bare(c.head()), ()):
+                if 1 + j < len(c.kids) and c.kids[1 + j].kind == 'sym' and c.kids[1 + j].text == local:
+                    return c
+        return None
+
+    # the fresh-block wrappers: defns that hand back a block from one of the eight or from another wrapper, by
+    # fixpoint (km_alloc_sized's kin outside the eight: val-alloc-sized, intern_alloc_class6, string_create,
+    # leaf_of_buf, mklit, the key mints ...). A call to one, bound to a local and freed in the caller, is staging too.
+    def yields(body):
+        out = tail_nodes(body[-1]) if body else []
+        for form in body:
+            for nd in walk(form):
+                if nd.head() == 'wasm/return' and len(nd.kids) == 2:
+                    v = nd.kids[1]
+                    if v.kind == 'sym' and sentinel_exit(nd, v.text):
+                        continue
+                    out += tail_nodes(v)
+        return out
+
+    wrappers = set()
+    changed = True
+    while changed:
+        changed = False
+        for name, defs in D.items():
+            if name in wrappers or name in ALLOC8:
+                continue
+            for (_f, _params, body, _nd) in defs:
+                bound = set()
+                for c in calls(body):
+                    b = bare(c.head())
+                    if (b in ALLOC8 or b in wrappers) and b != name:
+                        loc = binding_of(c)
+                        if loc:
+                            bound.add(loc)
+                fresh = False
+                for t in yields(body):
+                    if t.kind == 'list' and bare(t.head()) != name and (bare(t.head()) in ALLOC8
+                                                                       or bare(t.head()) in wrappers):
+                        fresh = True
+                    elif t.kind == 'sym' and t.text in bound and not freed_in(body, t.text):
+                        fresh = True
+                if fresh:
+                    wrappers.add(name); changed = True
+                    break
+
+    # every site, classified: the eight (comparable with the survey's grep) and the wrappers' calls
+    per_file, per_def = {}, {}
+    for name, defs in D.items():
+        for (f, params, body, nd) in defs:
+            rows = []
+            for c in calls(body):
+                b = bare(c.head())
+                kind = 'eight' if b in ALLOC8 else ('wrap' if b in wrappers and b != name else None)
+                if kind:
+                    local = binding_of(c)
+                    fr = freed_in(body, local) if local else None
+                    rows.append((c, local, fr, bool(fr) and returned(body, local), kind))
+            per_def[(name, f)] = rows
+            e = [r for r in rows if r[4] == 'eight']
+            w = [r for r in rows if r[4] == 'wrap']
+            pf = per_file.setdefault(f, [0, 0, 0, 0, 0, 0, 0])
+            pf[0] += 1
+            pf[1] += len(e)
+            pf[2] += sum(1 for r in e if r[2] is not None)
+            pf[3] += sum(1 for r in rows if r[3])
+            pf[4] += sum(1 for r in e if not r[1])
+            pf[5] += len(w)
+            pf[6] += sum(1 for r in w if r[2] is not None)
+
+    if fns:
+        for want in fns:
+            hits = [(key, rows) for key, rows in per_def.items() if key[0] == want]
+            if not hits:
+                print('%s: no wasm/defn of that name under %s%s' % (want, KDIR, ' at ' + rev if rev else ''))
+            for (name, f), rows in sorted(hits, key=lambda kv: kv[0][1]):
+                nd = [d for d in D[name] if d[0] == f][0][3]
+                e = [r for r in rows if r[4] == 'eight']
+                print('%s  %s:%d  the eight: %d (call-local %d) · wrapper calls: %d (call-local %d)%s' % (
+                    name, f, nd.line, len(e), sum(1 for r in e if r[2]), len(rows) - len(e),
+                    sum(1 for r in rows if r[2] and r[4] == 'wrap'), ' · itself a wrapper' if name in wrappers else ''))
+                for (c, local, fr, ret, kind) in rows:
+                    arg = ' '.join(x.text if x.kind == 'sym' else '(…)' for x in c.kids[1:3])
+                    how = ('freed :%d by %s%s' % (fr.line, bare(fr.head()), ', also returned' if ret else '')
+                           if fr else ('bound to %s, not freed here' % local if local else 'not bound to a local'))
+                    print('  :%-6d %-5s %-18s %-12s -> %-8s %s' % (c.line, kind, bare(c.head()), arg, local or '-', how))
+        return 0
+
+    where = ('git %s' % rev) if rev else 'working tree'
+    print('ALLOC-SITE-CENSUS  %s/*.vs @ %s  (%d files, %d wasm/defn)' % (KDIR, where, len(files),
+                                                                       sum(len(v) for v in D.values())))
+    print('freers derived from free_block_off (%d): %s' % (
+        len(freers), ' '.join(sorted(n for n in freers if n != 'free_block_off'))))
+    print()
+    print()
+    print('%-22s %6s %6s %6s %10s %8s %8s %7s' % ('file', 'defns', 'grep', 'sites', 'call-local', 'returned',
+                                                  'unbound', 'w-local'))
+    tot = [0] * 7
+    rowsf, quiet = [], 0
+    for f, src in files.items():
+        g = sum(1 for ln in src.splitlines() if BRIEF_GREP.search(ln))
+        pf = per_file.get(f, [0, 0, 0, 0, 0, 0, 0])
+        rowsf.append((pf[1], g, f, pf))
+    for (s, g, f, pf) in sorted(rowsf, key=lambda r: (-r[0], -r[1], -r[3][5], r[2])):
+        vals = (pf[0], g, s, pf[2], pf[3], pf[4], pf[6])
+        for i, v in enumerate(vals):
+            tot[i] += v
+        if s == 0 and g == 0 and pf[6] == 0:
+            quiet += 1
+            continue
+        print('%-22s %6d %6d %6d %10d %8d %8d %7d' % (f, *vals))
+    print('%-22s %6d %6d %6d %10d %8d %8d %7d' % ('TOTAL (%d files)' % len(files), *tot))
+    print('  (%d files with no site, no grep hit and no call-local wrapper call are not listed; their defns are in'
+          ' TOTAL)' % quiet)
+    print('  grep = the brief\'s command per file (lines, comments included); sites = calls in code to the eight, any ns')
+    print('  prefix; call-local = bound to a local and freed by a freer in the same defn; returned = call-local sites')
+    print('  (both kinds) whose local is also returned other than at its own failure test (look there first);')
+    print('  unbound = a site whose result is not bound to a local (returned, stored or passed inline);')
+    print('  w-local = a call to a defn that may hand back a fresh block (derived: %d of them), its result bound to a'
+          % len(wrappers))
+    print('  local and freed in the same defn — staging made through a callee (a key mint freed at once, a scratch')
+    print('  from val-alloc-sized, ...); the free is the evidence the block was fresh.')
+
+    # builders: defns that reach an allocator, ranked by call sites
+    callees = {}
+    for name, defs in D.items():
+        s = set()
+        for (_f, _p, body, _nd) in defs:
+            for c in calls(body):
+                s.add(bare(c.head()))
+        callees[name] = s
+    depth = {a: 0 for a in ALLOC8}
+    changed = True
+    while changed:
+        changed = False
+        for name, cs in callees.items():
+            ds = [depth[c] for c in cs if c in depth and c != name]
+            if ds and (name not in depth or depth[name] > 1 + min(ds)):
+                if name in ALLOC8:
+                    continue
+                depth[name] = 1 + min(ds); changed = True
+    sites = {}
+    for f, root in roots.items():
+        for nd in walk(root):
+            h = nd.head()
+            if h and not h.startswith('wasm/'):
+                b = bare(h)
+                if b in depth:
+                    sites[b] = sites.get(b, 0) + 1
+    print()
+    print('top builders by call-site count (depth = call hops to one of the eight; eight = sites of the eight in its')
+    print('body; local = call-local allocations in its body, either kind: staging made and freed per call)')
+    print('  %-26s %-28s %6s %5s %5s %5s' % ('builder', 'defined', 'sites', 'depth', 'eight', 'local'))
+    ranked = sorted((n for n in depth if n in D), key=lambda n: (-sites.get(n, 0), n))[:top]
+    for n in ranked:
+        f, _p, _b, nd = D[n][0]
+        own = sum(1 for d in D[n] for r in per_def[(n, d[0])] if r[4] == 'eight')
+        loc = sum(1 for d in D[n] for r in per_def[(n, d[0])] if r[2])
+        print('  %-26s %-28s %6d %5d %5d %5d' % (n + (' (x%d)' % len(D[n]) if len(D[n]) > 1 else ''),
+                                                 '%s:%d' % (f, nd.line), sites.get(n, 0), depth[n], own, loc))
+    # the staging population: defns whose own body makes and frees a block per call
+    def alloc_calls(n):
+        k = 0
+        for (_f, _p, body, _nd) in D[n]:
+            for c in calls(body):
+                b = bare(c.head())
+                if b in ALLOC8 or (b in depth and b != n):
+                    k += 1
+        return k
+    staging = [n for n in D if any(r[2] for d in D[n] for r in per_def[(n, d[0])])]
+    print()
+    print('call-local staging builders: defns whose own body makes and frees >= 1 block per call (%d), by call sites;'
+          % len(staging))
+    print('alloc-calls = call sites in the body to the eight or to any builder: a count of source sites, not of blocks')
+    print('per call — a branch may skip one, a loop repeat one, a builder allocate only on some paths)')
+    print('  %-26s %-28s %6s %5s %5s %11s' % ('defn', 'defined', 'sites', 'eight', 'local', 'alloc-calls'))
+    for n in sorted(staging, key=lambda n: (-sites.get(n, 0), n))[:top]:
+        f, _p, _b, nd = D[n][0]
+        own = sum(1 for d in D[n] for r in per_def[(n, d[0])] if r[4] == 'eight')
+        loc = sum(1 for d in D[n] for r in per_def[(n, d[0])] if r[2])
+        print('  %-26s %-28s %6d %5d %5d %11d' % (n + (' (x%d)' % len(D[n]) if len(D[n]) > 1 else ''),
+                                                  '%s:%d' % (f, nd.line), sites.get(n, 0), own, loc, alloc_calls(n)))
+    multi = sorted(n for n, d in D.items() if len(d) > 1)
+    print()
+    print('names defined in more than one file (merged by bare name): %d — %s' % (len(multi), ' '.join(multi)))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

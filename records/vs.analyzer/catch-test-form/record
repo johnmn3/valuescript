@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/catch-test-form
+source src/vs/analyzer.vs
+span sha256:c002c03222188c05f5d6fc0bd81b34f9d6532d97e1b789e00ad0d5f809a29ed8 461
+module fn fn.wasm sha256:7e75b68ad6c69573ce6e494cc06b879cbcdd45c5f86712f356d7eae601c9fe71 2174 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/catch-class-name"
+leaf fn 3 "vs.analyzer/try-default-catch?"
+leaf fn 4 "prog-h-catch?"
+leaf fn 5 "vs.core"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/catch-predicate?"
+leaf fn 11 "Unable to resolve classname: "
+leaf fn 12 "null"
+leaf fn 13 "/"
+leaf fn 14 "str"
+leaf fn 15 ":"
+leaf fn 16 "name"
+leaf fn 17 "vs.reader/reader-error!"
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/try-show
+inline vs.analyzer/vs-compile-error!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

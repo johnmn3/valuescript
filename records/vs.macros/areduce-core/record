@@ -1,0 +1,34 @@
+vs-record 1
+name vs.macros/areduce-core
+source src/vs/macros.vs
+span sha256:dfec7390d3c1be894b6c2ca3eb2e56a4fadd85322cce826327b8125138e3da81 418
+module fn fn.wasm sha256:76f217eaea13ebea243f0b6bb9601c482a1d160eca421f4709f8c375dc911257 4881 kind=1
+leaf fn 0 "areduce_a__"
+leaf fn 1 "str"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "areduce_l__"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "let"
+leaf fn 6 "alength"
+leaf fn 7 "clojure.core"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.form-runtime/isList"
+leaf fn 12 "vs.form-runtime/formCount"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "vs.form-runtime/makeVector"
+leaf fn 15 "loop"
+leaf fn 16 "if"
+leaf fn 17 "<"
+leaf fn 18 "recur"
+leaf fn 19 "inc"
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec4
+inline vs.macros/tmp-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,32 @@
+vs-record 1
+name vs.core/prog-h-hof-lzmapn
+source src/vs/core.vs
+span sha256:f67ba3adea57526a80cc70cb7e0606ca314f6fa879d670e4f9c7c3c343b8e26b 501
+module fn fn.wasm sha256:dda8ca093bd71f24cd70d924d206698b7a7ef403cb421a57ef9a792a59ccc5d9 429 kind=1
+module clo-fbd4b9d3237811f1 clo-fbd4b9d3237811f1.wasm sha256:4679660f7044d17bc4aaffc154ea1f4caca3e4c91379a651303e93ba98eeeacc 1708 kind=1 cid=clo-fbd4b9d3237811f1 capc=2 argc=0
+leaf fn 0 "clo-fbd4b9d3237811f1"
+leaf fn 1 "vs.core/lazy-seq*"
+leaf clo-fbd4b9d3237811f1 0 "vs.core/rt-vcount"
+leaf clo-fbd4b9d3237811f1 1 "vs.core/rt-accnew"
+leaf clo-fbd4b9d3237811f1 2 "vs.core/rt-vec0"
+leaf clo-fbd4b9d3237811f1 3 "vs.core/rt-seqat"
+leaf clo-fbd4b9d3237811f1 4 "vs.core/prog--seq"
+leaf clo-fbd4b9d3237811f1 5 "vs.core/rt-nil?"
+leaf clo-fbd4b9d3237811f1 6 "vs.core/rt-nil"
+leaf clo-fbd4b9d3237811f1 7 "vs.core/prog--first"
+leaf clo-fbd4b9d3237811f1 8 "vs.core/rt-accpush"
+leaf clo-fbd4b9d3237811f1 9 "vs.core/prog--rest"
+leaf clo-fbd4b9d3237811f1 10 "vs.core/rt-vconj"
+leaf clo-fbd4b9d3237811f1 11 "vs.core/rt-seq-from"
+leaf clo-fbd4b9d3237811f1 12 "vs.core/rt-var?"
+leaf clo-fbd4b9d3237811f1 13 "vs.core/rt-var-get"
+leaf clo-fbd4b9d3237811f1 14 "vs.core/rt-lazy?"
+leaf clo-fbd4b9d3237811f1 15 "vs.core/prog--cons"
+leaf clo-fbd4b9d3237811f1 16 "vs.core/prog-h-hof-lzapply"
+leaf clo-fbd4b9d3237811f1 17 "vs.core/prog-h-hof-apply-eager"
+leaf clo-fbd4b9d3237811f1 18 "vs.core/prog-h-hof-lzmapn"
+leaf clo-fbd4b9d3237811f1 19 "vs.core/frame-create"
+inline vs.core/lazy-cell
+inline vs.core/prog-h-hof-apply
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

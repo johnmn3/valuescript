@@ -1,0 +1,15 @@
++
+<
+=
+vs.core/prog-h-core-macro-names
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-accvec
+vs.core/rt-nil?
+vs.core/rt-roster
+vs.core/rt-seqat
+vs.core/rt-str-find
+vs.core/rt-var-find
+vs.core/rt-var-set!
+vs.core/rt-vcount
+vs.macros/defn-core

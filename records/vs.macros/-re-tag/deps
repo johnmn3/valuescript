@@ -1,0 +1,9 @@
+form-map?
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-as-accum
+vs.macros/-make-list
+vs.macros/-make-vector
+vs.macros/defn-core
+vs.reader-host/makeMap
+vs.reader-host/makeSet

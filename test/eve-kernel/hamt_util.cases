@@ -1,0 +1,39 @@
+popcount32 0
+popcount32 1
+popcount32 255
+popcount32 -1
+popcount32 2147483647
+popcount32 2147483648
+popcount32 4294967295
+popcount32 -2147483648
+popcount32 12345
+mask-hash 12345 0
+bitpos 12345 0
+mask-hash 12345 5
+bitpos 12345 5
+mask-hash -1 30
+bitpos -1 30
+mask-hash 2147483648 25
+bitpos 2147483648 25
+mask-hash -123456789 10
+bitpos -123456789 10
+mask-hash 4294967295 30
+bitpos 4294967295 30
+mask-hash -5 30
+bitpos -5 30
+has-bit? 255 4
+has-bit? 256 4
+has-bit? -1 1
+has-bit? 0 1
+has-bit? 2147483648 2147483648
+node-bit 0 0 12345 5
+node-bit 0 0 -5 30
+node-bit 16 0 -5 30
+node-bit 0 2 -1 30
+node-bit 4 0 -1 30
+node-bit 0 0 -1 25
+get-index 255 16
+get-index 255 1
+get-index -1 1073741824
+get-index 305419896 256
+get-index 4294967295 2147483648

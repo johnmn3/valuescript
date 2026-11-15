@@ -1,0 +1,11 @@
+vs-record 1
+name vs.ir/map-form
+source src/vs/ir.vs
+span sha256:721760af20adb8be62dfc71d20239c7a4c3b0c6a45e3571be435b68995424fed 170
+module fn fn.wasm sha256:e7520e974e67a3472a291afce0eb71409f8e03dbe88d50a3457fca1232a99005 707 kind=1
+leaf fn 0 "vs.ir/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.ir/reader-accum-push"
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

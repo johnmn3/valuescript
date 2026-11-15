@@ -1,0 +1,4 @@
+vs.core/prog-h-thread-providers
+vs.core/rt-passoc
+vs.core/rt-var-set!
+vs.macros/defn-core

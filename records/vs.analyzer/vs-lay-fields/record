@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/vs-lay-fields
+source src/vs/analyzer.vs
+span sha256:cc29005f6f6d59eddb5a208dad25a59fec0cb76cedda74a2cafe69f84f15300c 925
+module fn fn.wasm sha256:a770512e91e0127f052cbc4145366b130992cebb37d6c50d26a1c510de8df225 2836 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "vs.analyzer/vs-kw-text"
+leaf fn 5 "vs.analyzer/vs-lay-size"
+leaf fn 6 "align"
+leaf fn 7 "vs.analyzer/vs-opt-get"
+leaf fn 8 "offset"
+leaf fn 9 "values-equal"
+leaf fn 10 "deflayout "
+leaf fn 11 " \xe2\x80\x94 field :"
+leaf fn 12 " has type :"
+leaf fn 13 " (supported: :u8 :s8 :u16 :s16 :u32 :s32 :i32 :f32 :f64 :bool :ptr)"
+leaf fn 14 "str"
+leaf fn 15 "vs.reader/reader-error!"
+leaf fn 16 "vs.analyzer/accumulator-5"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/vs-compile-error!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

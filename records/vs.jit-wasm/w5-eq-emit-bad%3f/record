@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/w5-eq-emit-bad?
+source src/vs/jit_wasm.vs
+span sha256:56570968838859de3c8c484a36a2c964b6bcb8dbd1dd694c9befdaee8eb7307b 439
+module fn fn.wasm sha256:2254264404ba4b5067519445b026145175d952bf3c0e03e9fb013083437a8791 637 kind=1
+leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 1 "vs.jit.wasm-builder/i32-eqz"
+leaf fn 2 "vs.jit.wasm-builder/memory-size"
+leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 4 "vs.jit.wasm-builder/i32-mul"
+leaf fn 5 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 6 "vs.jit.wasm-builder/i32-or"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

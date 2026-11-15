@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit-wasm/fn-recur-feed-unsafe
+source src/vs/jit_wasm.vs
+span sha256:fad9271e8392adf86fd1431f7ba3e9cfd11d93ae9a8c878ebadd035ccea7204d 133
+module fn fn.wasm sha256:c09a6c5530af1b34a12bfb85c1d5f5dcc8f5aa79e6212cc653acf358ba5bade3 781 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/w9e-w2-recur-scan"
+inline vs.jit-wasm/w9e-none?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

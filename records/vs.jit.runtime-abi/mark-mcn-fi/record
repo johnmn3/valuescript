@@ -1,0 +1,8 @@
+vs-record 1
+name vs.jit.runtime-abi/mark-mcn-fi
+source src/vs/jit/runtime_abi.vs
+span sha256:794d4faa3bad648da192ed97c9fe56ee54a60039fc1ec3adb0a72441b7a9668e 98
+module fn fn.wasm sha256:ce64c6f91bb88d97f58bc2cf14a1d990c793105258636779e1c82900aa3a58d0 617 kind=1
+leaf fn 0 "_wbSlab"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

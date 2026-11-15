@@ -1,0 +1,134 @@
+wasm-facts 1
+bytes 1468
+section 0 1 8 10 40
+section 1 2 40 42 127
+section 2 3 127 129 143
+section 3 4 143 145 150
+section 4 13 150 152 155
+section 5 6 155 157 207
+section 6 7 207 209 252
+section 7 8 252 254 255
+section 8 9 255 257 308
+section 9 12 308 310 311
+section 10 10 311 314 1100
+section 11 11 1100 1102 1115
+section 12 0 1115 1117 1127
+section 13 0 1127 1129 1160
+section 14 0 1160 1162 1173
+section 15 0 1173 1176 1468
+custom 13 1138 1160 vs-calls
+custom 14 1167 1173 note
+custom 15 1181 1468 name
+type 0 60017f017f
+type 1 60027f7f017f
+type 2 600000
+type 3 60017f027f7f
+type 4 60017f00
+type 5 6000027f69
+import 0 env dispatch func 1
+import 1 env hash func 0
+import 2 env tbl table 70 0 2 -
+import 3 env memory memory 3 1 4
+import 4 env g global 7f 0
+import 5 env gm global 7f 1
+import 6 env oops tag 0 4
+func 0 import 1 2
+func 1 import 0 1
+func 2 def 2 0 315 316 322 317
+func 3 def 0 1 322 323 330 324
+func 4 def 0 1 330 331 337 332
+func 5 def 0 1 337 338 344 339
+func 6 def 0 1 344 345 354 346
+func 7 def 0 1 354 355 359 356
+func 8 def 0 1 359 360 366 361
+func 9 def 0 1 366 367 392 368
+func 10 def 0 1 392 394 817 405
+func 11 def 1 2 817 819 951 820
+func 12 def 1 2 951 952 1059 955
+func 13 def 1 2 1059 1060 1070 1061
+func 14 def 2 0 1070 1071 1100 1072
+export 0 a 0 4 210 214
+export 1 a-again 0 4 214 224
+export 2 mem 2 0 224 230
+export 3 g0 3 2 230 235
+export 4 t 1 1 235 239
+export 5 e 4 1 239 243
+export 6 _start 0 14 243 252
+start 2
+global 0 158 163 7f0141050b
+global 1 163 168 7000d2040b
+global 2 168 173 7f0023000b
+global 3 173 182 7e004280ccbbbc5e0b
+global 4 182 190 7d00430000c03f0b
+global 5 190 202 7c004400000000000002c00b
+global 6 202 207 7000d0700b
+global-funcs 4
+elem-funcs 4 5 6 5 3 6 4 9 5
+name 0 dispatch
+name 1 hash
+name 2 init
+name 3 leaf
+name 4 a
+name 5 b
+name 6 c
+name 7 restnew
+name 8 unused
+name 9 simd
+name 10 ops
+name 11 CALL/utility.call-by-name-0
+name 12 CALL/utility.call-by-name-1
+name 13 CALL/utility.call-by-name-2
+name 14 main
+vs-call 0 0 2 5 1139 1146 a/b
+vs-call 1 1 0 12 1146 1160 c/dispatch
+walk 2 ok
+walk 3 ok
+walk 4 ok 10:3
+walk 5 ok 12:4
+walk 6 ok
+walk 7 ok
+walk 8 ok 10:5
+walk 9 bad
+walk 10 ok d2:4 10:4 d2:4
+walk 11 ok 10:4 10:5 10:8 10:8 10:6 10:8 10:7 10:4 10:0
+walk 12 ok 10:1 10:4 10:8 10:3 10:5 10:6 10:0
+walk 13 ok 10:0 10:3
+walk 14 ok 10:11 10:12 10:13 10:10
+tramp 11 linear groups 1 arms 9 live 6 shadowed 3 tail 944 pre
+arm 11 0 0 const 100 ret 4 10:4
+arm 11 0 1 global 0 ret 5 10:5
+arm 11 0 2 const 100 ret 8 10:8
+arm 11 0 3 const 200 throw -
+arm 11 0 4 const 200 ret 8 10:8
+arm 11 0 5 const 300 remap 100
+arm 11 0 6 const 100 ret 6 10:6
+arm 11 0 7 global 0 ret 8 10:8
+arm 11 0 8 const -5 ret 4 10:7 10:4
+graph 11 10:4 10:5 10:6 10:7 10:4 10:0
+tramp 13 linear groups 1 arms 0 live 0 shadowed 0 tail 1061 pre
+graph 13 10:0 10:3
+graph-bad 9
+discount shadowed 3 tramps 2 bucketed 0
+root 4 export a
+root 14 export _start
+root 2 start
+root 5 element-segment
+root 6 element-segment
+root 3 element-segment
+root 9 element-segment
+reach 0 11
+reach 1 12
+reach 2 -
+reach 3 -
+reach 4 -
+reach 5 -
+reach 6 -
+reach 7 11
+reach 8 12
+reach 9 -
+reach 10 14
+reach 11 14
+reach 12 14
+reach 13 14
+reach 14 -
+reached 15 of 15

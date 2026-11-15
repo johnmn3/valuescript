@@ -1,0 +1,21 @@
+vs-record 1
+name vs.reader/vs-read-reader-conditional
+source src/vs/reader.vs
+span sha256:db041bd3f9b209476860896465cfeb6752edcfd8c20209f4fb08d1287e79a5ba 409
+module fn fn.wasm sha256:48c64163097d97ab5a38d95466a1643088b4234f5386f0388649a8b807195fef 1014 kind=1
+leaf fn 0 "vs.reader/cursor-advance-byte"
+leaf fn 1 "vs.reader/vs-cond-read-splice"
+leaf fn 2 "vs.reader/vs-skip-whitespace"
+leaf fn 3 "vs.reader/vs-cond-require-paren"
+leaf fn 4 "vs.reader/rc-mode"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "throw"
+leaf fn 8 "values-equal"
+leaf fn 9 "preserve"
+leaf fn 10 ")"
+leaf fn 11 "vs.reader/vs-read-until"
+leaf fn 12 "vs.reader/vs-cond-result"
+leaf fn 13 "vs.reader/vs-cond-read-select"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

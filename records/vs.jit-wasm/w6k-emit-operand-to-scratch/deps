@@ -1,0 +1,4 @@
+vs.jit-wasm/w6-emit-host-operand
+vs.jit-wasm/w6k-scratch
+vs.jit.wasm-builder/local-set
+vs.macros/defn-core

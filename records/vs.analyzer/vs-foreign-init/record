@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/vs-foreign-init
+source src/vs/analyzer.vs
+span sha256:a81f44b9da7b62f9e539f4201ab9bfc6c1caa3df79b1486654a26f3a6d4503de 939
+module fn fn.wasm sha256:49df0d2d5fc87e9041877ac1c95e3da4473f0cf7b4f7d2486f1486fe0a5dced7 1931 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "_initialize"
+leaf fn 3 "values-equal"
+leaf fn 4 "wasm$$inited"
+leaf fn 5 "vs.analyzer/reader-symbol"
+leaf fn 6 "def"
+leaf fn 7 "atom"
+leaf fn 8 "vs.analyzer/accumulator-2"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/accumulator-3"
+leaf fn 11 "vs.analyzer/accumulator-push"
+leaf fn 12 "defn"
+leaf fn 13 "wasm$$init!"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf fn 16 "when-not"
+leaf fn 17 "deref"
+leaf fn 18 "reset!"
+leaf fn 19 "/"
+leaf fn 20 "str"
+leaf fn 21 "wasm:"
+leaf fn 22 "vs.reader-host/sym"
+leaf fn 23 "vs.analyzer/accumulator-1"
+leaf fn 24 "vs.analyzer/accumulator-4"
+inline vs.analyzer/vs-foreign-leaf
+inline vs.analyzer/wm-export-of
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

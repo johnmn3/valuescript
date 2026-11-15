@@ -1,0 +1,4 @@
+vs.jit-wasm/w6-error-tag-bit
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-or
+vs.macros/defn-core

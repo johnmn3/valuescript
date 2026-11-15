@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# check-fixtures — the reader's parity gate (vs/toolchain/README.md, "The fixtures"): compiles wasm-facts.vs with the
+# artifact (vs/bin/vs compile), runs it over every fixture in vs/toolchain/fixtures under wasmtime, and compares each
+# output with the fixture's expected facts byte for byte (cmp). One line per fixture, then
+#   CHECK-FIXTURES: fixtures=<n> identical=<k> -> OK | FAILED
+# Exit 0 OK · 1 FAILED. The tree is never written: the tool's source and the fixtures are staged in a scratch directory,
+# the one directory the tool is granted (its output goes where its input is). Each run is bounded by
+# CHECK_FIXTURES_TIMEOUT seconds (default 600). bash + the artifact + wasmtime.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/.." && pwd)"
+FX="$HERE/fixtures"
+TMO="${CHECK_FIXTURES_TIMEOUT:-600}"
+W="$(mktemp -d "${TMPDIR:-/tmp}/check-fixtures.XXXXXX")"
+trap 'rm -rf "$W"' EXIT
+
+cp "$HERE/wasm-facts.vs" "$W/"
+if ! timeout "$TMO" "$VS/bin/vs" compile "$W/wasm-facts.vs" > "$W/compile.log" 2>&1 || [ ! -s "$W/wasm-facts.wasm" ]; then
+  echo "CHECK-FIXTURES: wasm-facts.vs did not compile"; tail -5 "$W/compile.log"; exit 1
+fi
+echo "check-fixtures: wasm-facts.wasm $(wc -c < "$W/wasm-facts.wasm") B ($(grep -E '^LINK-TEMPLATE' "$W/compile.log"))"
+cp "$FX"/*.wasm "$FX"/*.tramps "$W/"
+
+n=0; same=0
+run() {  # run <fixture> <expected facts> [trampolines]
+  local f="$1" want="$2" out="${2%.facts}.out" t0 rc
+  n=$((n + 1)); t0=$(date +%s)
+  (cd "$W" && timeout "$TMO" wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \
+     --dir "$W::/" wasm-facts.wasm "$f" "$out" ${3:+"$3"} > "$W/$out.log" 2>&1); rc=$?
+  if [ "$rc" = 0 ] && cmp -s "$W/$out" "$FX/$want"; then
+    same=$((same + 1)); echo "  identical  $want  ($(( $(date +%s) - t0 )) s)"
+  else
+    echo "  DIFFERENT  $want  (rc $rc, $(( $(date +%s) - t0 )) s): $(tail -1 "$W/$out.log")"
+    [ -f "$W/$out" ] && diff "$FX/$want" "$W/$out" | head -6 | sed 's/^/      /'
+  fi
+}
+for f in "$FX"/*.wasm; do b="$(basename "$f")"; run "$b" "${b%.wasm}.facts"; done
+for t in "$FX"/*.tramps; do b="$(basename "$t")"; run "${b%.tramps}.wasm" "${b%.tramps}.tramps.facts" "$b"; done
+echo "CHECK-FIXTURES: fixtures=$n identical=$same -> $([ "$n" -gt 0 ] && [ "$same" = "$n" ] && echo OK || echo FAILED)"
+[ "$n" -gt 0 ] && [ "$same" = "$n" ]

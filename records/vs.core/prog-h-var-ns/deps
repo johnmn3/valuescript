@@ -1,0 +1,6 @@
+vs.core/prog-h-var-local?
+vs.core/prog-h-var-split
+vs.core/rt-nil
+vs.core/rt-ns-of
+vs.core/rt-seqat
+vs.macros/defn-core

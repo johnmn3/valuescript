@@ -1,0 +1,3 @@
+char
+vs.macros/defn-core
+vs.reader/vs-read-unicode-code

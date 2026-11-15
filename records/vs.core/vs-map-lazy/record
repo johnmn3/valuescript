@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/vs-map-lazy
+source src/vs/core.vs
+span sha256:68bf330ee11ddee1865cc467dd7ebbf00da32a460c0f241dce1ac69bc9d45647 1213
+module fn fn.wasm sha256:cb4d11b826995a0b8cfbfa38d4ebba067982b19db8e3884ca69abf2f984fe5d9 459 kind=1
+module clo-485d1841a4878b13 clo-485d1841a4878b13.wasm sha256:126551df2696acf4d0767c3e9184760af4fa78e82bc2814d6de4c2decb7ca442 1466 kind=1 cid=clo-485d1841a4878b13 capc=2 argc=0
+leaf fn 0 "clo-485d1841a4878b13"
+leaf fn 1 "vs.core/vs-lazy-seq"
+leaf clo-485d1841a4878b13 0 "vs.core/vs-seq"
+leaf clo-485d1841a4878b13 1 "vs.core/rt-var?"
+leaf clo-485d1841a4878b13 2 "next"
+leaf clo-485d1841a4878b13 3 "vs.core/prog-h-var-field-miss!"
+leaf clo-485d1841a4878b13 4 "\x02:next"
+leaf clo-485d1841a4878b13 5 "get"
+leaf clo-485d1841a4878b13 6 "vs.core/js-typeof"
+leaf clo-485d1841a4878b13 7 "function"
+leaf clo-485d1841a4878b13 8 "vs.core/strict-equal?"
+leaf clo-485d1841a4878b13 9 "vs.core/iter-seq"
+leaf clo-485d1841a4878b13 10 "vs.core/coll-node?"
+leaf clo-485d1841a4878b13 11 "vs.core/vs-first"
+leaf clo-485d1841a4878b13 12 "vs.core/cons-rest"
+leaf clo-485d1841a4878b13 13 "vs.core/vs-map-lazy"
+leaf clo-485d1841a4878b13 14 "vs.core/cons-cell"
+inline vs.core/node-seq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

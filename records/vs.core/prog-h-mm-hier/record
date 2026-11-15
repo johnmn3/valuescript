@@ -1,0 +1,22 @@
+vs-record 1
+name vs.core/prog-h-mm-hier
+source src/vs/core.vs
+span sha256:21063be734f4758a9b30cb8a7f633f749274cefe721c410ae7f40dd82d8280f7 140
+module fn fn.wasm sha256:5126a158e3ef28452198437c5ddf6292b62e71e6fb65e4083ee8218be0440053 987 kind=1
+leaf fn 0 "vs.core/prog--nth--2"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 " vs-hierarchy-atom"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-map0"
+leaf fn 5 "\x02:parents"
+leaf fn 6 "vs.core/rt-passoc"
+leaf fn 7 "\x02:descendants"
+leaf fn 8 "\x02:ancestors"
+leaf fn 9 "vs.core/rt-atom-new"
+leaf fn 10 "vs.core/rt-var-put-absent!"
+leaf fn 11 "vs.core/deref"
+leaf fn 12 "vs.core/rt-var?"
+leaf fn 13 "vs.core/rt-var-get"
+inline vs.core/prog-h-hier-global
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

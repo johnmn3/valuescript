@@ -1,0 +1,7 @@
++
+bit-and
+bit-or
+unsigned-bit-shift-right
+vs.core/rt-drop-own
+vs.jit.wasm-builder/wasm-buffer-patch-byte
+vs.macros/defn-core

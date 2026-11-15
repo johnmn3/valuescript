@@ -1,0 +1,12 @@
+not
+vs.form-runtime/formCount
+vs.form-runtime/isVector
+vs.macros/-core-sym
+vs.macros/-fnth
+vs.macros/-list2
+vs.macros/-throw-err
+vs.macros/-val-eq
+vs.macros/-vec2
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-let-core

@@ -1,0 +1,79 @@
+# tl-06a kernel-whitebox-supersession-audit — VSv1 test/kernel_* (@1b37d45e, 73 files)
+# → VSv2 disposition. Machine-readable: vs1_file \t verdict \t target \t note
+# verdict ∈ {superseded-by, retired-by-ruling, uncovered}
+# "uncovered" names the follow-up (test to write or ruling to seek).
+# Generated 2026-10-11 by the test-ledger implementing work.
+vs1_file	verdict	target	note
+kernel_pool_test.mjs	superseded-by	vs/test/vs/retire_oracle_*.vs (8 files)	pool replaced by epoch/retire design; reclamation covered more rigorously (no-use-after-free, high-water, positional-diff)
+kernel_pool_concurrency_test.mjs	superseded-by	vs/test/vs/retire_oracle_*.vs + vs/test/vs/thread_smoke_test.vs	pool concurrency → epoch/retire + thread smoke
+kernel_pool_future_test.mjs	superseded-by	vs/test/vs/future_primitives_test.vs + vs/test/vs/vfuture_resolve_test.vs	future substrate behavior
+kernel_pool_green_test.mjs	superseded-by	vs/test/vs/parallel_futures_test.vs	green-thread pool → parallel futures
+kernel_pool_pmap_bench.mjs	uncovered	—	bench, not a correctness test; follow-up: decide whether VSv2 wants a pmap bench (correctness covered by parallel_futures_test.vs)
+kernel_pool_pmap_test.mjs	superseded-by	vs/test/vs/parallel_futures_test.vs + vs/test/vs/cross_worker_protocol_test.vs	pmap behavior
+kernel_pool_promotion_test.mjs	superseded-by	vs/test/vs/retire_oracle_highwater_test.vs	page promotion → high-water reclamation
+kernel_pool_rewrite_test.mjs	superseded-by	vs/test/vs/retire_oracle_*.vs	pool rewrite → epoch/retire
+kernel_arity_bench.mjs	uncovered	—	bench, not a correctness test; follow-up: decide whether VSv2 wants an arity bench (UP1 covers arity behavior)
+kernel_coalesc_alloc_test.mjs	superseded-by	vs/test/vs/retire_size_class_test.vs + vs/test/vs/retire_size_class_line_test.vs	coalescing → size-class allocators
+kernel_orphan_adoption_test.mjs	superseded-by	vs/test/vs/retire_oracle_*.vs	page ownership/adoption → epoch retirement
+kernel_thread_alloc_test.mjs	superseded-by	vs/test/vs/retire_oracle_*.vs + vs/test/vs/thread_smoke_test.vs	thread allocator → epoch/retire + threads
+kernel_thread_allocator_test.mjs	superseded-by	vs/test/vs/retire_oracle_*.vs	ThreadAllocator → epoch/retire
+kernel_wasm_alloc_test.mjs	superseded-by	vs/test/vs/retire_oracle_*.vs	wasm-side allocation → epoch/retire
+kernel_return_queue_test.mjs	superseded-by	vs/test/vs/retire_oracle_*.vs	return queues → retire lists
+kernel_invariant_b_test.mjs	superseded-by	vs/test/vs/retire_oracle_*.vs	allocator invariants → retire oracles
+kernel_wbt_test.mjs	superseded-by	vs/test/vs/retire_oracle_*.vs	allocator white-box → retire oracles
+kernel_plan_21_2_kernel_wbt_test.mjs	superseded-by	vs/test/vs/retire_oracle_*.vs	plan 21.2 kernel white-box → retire oracles
+kernel_plan_21_2_user_level_test.mjs	superseded-by	test/up1-conformance (4,834-row corpus)	user-level behavior → UP1
+kernel_hamt_stress_test.js	superseded-by	test/up1-conformance + vs/test/vs/map_key_values_test.vs	HAMT behavior under load → UP1 associative rows + map tests
+kernel_hamt_extcid_layout_test.mjs	uncovered	—	ExtCID layout is now 256-B v2 (single slab slot); no VSv2 layout test pins it; follow-up: write an extcid-layout test or rule the layout internal
+kernel_vec_stress_test.js	superseded-by	test/up1-conformance + vs/test/vs/slab_vec_builder_test.vs	vector behavior under load → UP1 + slab vec builder
+kernel_vec_extcid_layout_test.mjs	uncovered	—	same as kernel_hamt_extcid_layout_test.mjs
+kernel_list_extcid_layout_test.mjs	uncovered	—	same as kernel_hamt_extcid_layout_test.mjs
+kernel_rb_extcid_layout_test.mjs	uncovered	—	same as kernel_hamt_extcid_layout_test.mjs
+kernel_rb_test.js	superseded-by	vs/test/vs/sorted_test.vs	red-black → sorted maps/sets
+kernel_set_test.js	superseded-by	vs/test/vs/set_map_distinct_test.vs + test/up1-conformance	set behavior
+kernel_list_test.js	superseded-by	test/up1-conformance	list behavior
+kernel_dissoc_test.js	superseded-by	vs/test/vs/retire_dissoc_scale_test.vs	dissoc at scale
+kernel_collections_persist_test.js	superseded-by	test/up1-conformance	persistence semantics → UP1
+kernel_collection_deftype_wrap_test.mjs	superseded-by	vs/test/vs/records_protocols_test.vs	collection deftype wrapping → records/protocols
+kernel_deftype_d4_test.mjs	superseded-by	vs/test/vs/records_protocols_test.vs + vs/test/vs/fin_u5_records_test.vs	d4 constructor+compile → records tests
+kernel_deftype_d4c_test.mjs	superseded-by	vs/test/vs/records_protocols_test.vs + vs/test/vs/fin_u5_records_test.vs	d4c → records tests
+kernel_deftype_d4d_test.mjs	superseded-by	vs/test/vs/records_protocols_test.vs + vs/test/vs/fin_u5_records_test.vs	d4d → records tests
+kernel_deftype_constructor_test.mjs	superseded-by	vs/test/vs/records_protocols_test.vs	deftype constructors → records tests
+kernel_deftype_compile_test.mjs	superseded-by	vs/test/vs/records_protocols_test.vs + vs/test/vs/compiler_bugs_test.vs	deftype compilation → records + compiler tests
+kernel_defprotocol_test.mjs	superseded-by	vs/test/vs/records_protocols_test.vs	protocols → records/protocols
+kernel_extend_type_test.mjs	superseded-by	vs/test/vs/records_protocols_test.vs	extend-type → records/protocols
+kernel_method_cache_test.mjs	superseded-by	vs/test/vs/kernel_value_dispatch_test.vs	method cache → value dispatch
+kernel_method_dispatch_test.mjs	superseded-by	vs/test/vs/kernel_value_dispatch_test.vs	method dispatch → value dispatch
+kernel_dispatch_test.js	superseded-by	vs/test/vs/kernel_value_dispatch_test.vs	dispatch → value dispatch
+kernel_dispatch_refs_test.js	superseded-by	vs/test/vs/kernel_value_dispatch_test.vs	dispatch refs → value dispatch
+kernel_introspection_test.mjs	superseded-by	vs/test/vs/records_protocols_test.vs + vs/test/vs/fin_u5_records_test.vs	methods-of/fields-of/extends?/freeze-type! are compile-time-emitted in vs/src/vs/kernel/wasm/compile.vs; behavior → records tests
+kernel_seal_content_mask_test.mjs	uncovered	—	seal_block exists in VSv2 (kernel/wasm/eve.vs) with zero tests; follow-up: write seal tests or rule the seal path out of scope
+kernel_atom_test.js	superseded-by	vs/test/vs/atom_transfer_test.vs	atom behavior
+kernel_atom_contention_test.js	superseded-by	vs/test/vs/atom_transfer_test.vs + vs/test/vs/cross_worker_protocol_test.vs	atom contention → transfer + worker protocol
+kernel_block_ref_test.js	superseded-by	vs/test/vs/slab_vec_builder_test.vs + vs/test/vs/retire_oracle_*.vs	WAT blockRef (byte offset in $data) → slab addressing + retire oracles
+kernel_eval_collection_ops_test.mjs	superseded-by	test/up1-conformance	eval collection ops → UP1
+kernel_eval_lazy_seqs_test.mjs	superseded-by	test/up1-conformance + vs/test/vs/pkt_a4_lazy_test.vs	lazy seqs → UP1 + A4 packet
+kernel_eval_list_runtime_test.mjs	superseded-by	test/up1-conformance	list runtime → UP1
+kernel_eval_multi_arity_self_recursion_test.mjs	superseded-by	test/up1-conformance	multi-arity recursion → UP1
+kernel_eval_mutual_recursion_test.mjs	superseded-by	test/up1-conformance	mutual recursion → UP1
+kernel_eval_nil_equality_test.mjs	superseded-by	test/up1-conformance	nil equality → UP1
+kernel_eval_recursion_frame_test.mjs	superseded-by	test/up1-conformance	recursion frames (white-box) → UP1 behavior
+kernel_eval_source_direct_test.mjs	superseded-by	vs/test/eval-parity (run --check)	eval_source direct → eval-parity guard
+kernel_eval_source_test.mjs	superseded-by	vs/test/eval-parity (run --check)	eval_source → eval-parity guard
+kernel_eve_bootstrap_test.mjs	superseded-by	vs/test/vs/eve_smoke_test.vs	eve bootstrap → eve smoke
+kernel_compile_test.mjs	superseded-by	test/up1-conformance + vs/test/vs/collate_*_test.vs	compiler → UP1 + collation tests
+kernel_compile_hardening_test.mjs	superseded-by	vs/test/vs/compiler_bugs_test.vs	compile hardening → compiler bugs
+kernel_ir_wasm_test.mjs	superseded-by	vs/test/vs/ir_node_accessor_test.vs + vs/test/vs/wasm/*_test.vs	IR→wasm → IR accessor + wasm phase tests
+kernel_reader_test.mjs	superseded-by	vs/test/vs/fin_u4_reader_test.vs + vs/test/vs/pkt_d5_reader_literals_test.vs	reader → reader packets
+kernel_reader_comments_test.mjs	superseded-by	vs/test/vs/fin_u4_reader_test.vs	reader comments → reader tests
+kernel_source_pipeline_test.js	superseded-by	vs/test/eval-parity (run --check) + test/up1-conformance	read→compile→run pipeline → eval-parity + UP1
+kernel_sha256_test.js	superseded-by	vs/test/vs/tl_03a_digest_known_answer_test.vs + vs/test/vs/tl_03b_digest_deterministic_test.vs	SHA-256 KATs → new tl-03a/b (FIPS 180-4 vectors via vs.ir/ir-sha-hex)
+kernel_xxhash_long_test.js	uncovered	—	xxhash ships in the kernel (digest_module.vs) with zero tests; follow-up: write xxhash known-answer tests (cf. tl-03a pattern) or rule it out
+kernel_core_wasm_test.mjs	superseded-by	test/up1-conformance + vs/test/vs/minimal_core_test.vs	core wasm smoke → UP1 + minimal core
+kernel_core_parallel_test.mjs	superseded-by	vs/test/vs/parallel_futures_test.vs + vs/test/vs/cross_worker_protocol_test.vs	core parallel → futures + worker protocol
+kernel_parallel_validation_test.js	superseded-by	vs/test/vs/cross_worker_protocol_test.vs	parallel validation → worker protocol
+kernel_wasm_test.js	superseded-by	test/up1-conformance	wasm runtime smoke → UP1
+kernel_wasm_runtime_test.js	superseded-by	vs/test/vs/runtime_features_test.vs	wasm runtime → runtime features
+kernel_wasm_slab_test.js	superseded-by	vs/test/vs/slab_vec_builder_test.vs	wasm slab → slab vec builder
+kernel_sorted_prelude_test.mjs	superseded-by	vs/test/vs/sorted_test.vs	sorted prelude → sorted
+kernel_sorted_primitives_test.mjs	superseded-by	vs/test/vs/sorted_test.vs	sorted primitives → sorted

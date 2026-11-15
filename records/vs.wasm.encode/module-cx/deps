@@ -1,0 +1,12 @@
+<
+conj
+count
+inc
+nth
+vs.compiler-utils/dsl-list2
+vs.core/rt-supersede
+vs.macros/defn-core
+vs.wasm.encode/global-type
+vs.wasm.encode/item
+vs.wasm.encode/lst
+vs.wasm.encode/vform

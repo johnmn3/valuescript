@@ -1,0 +1,14 @@
+vs.core/prog-h-tr-check
+vs.core/prog-h-tr-done
+vs.core/prog-h-tr-spent?
+vs.core/rt-acc?
+vs.core/rt-accvec
+vs.core/rt-arr-kind!
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-persisted?
+vs.core/rt-root-meta
+vs.core/rt-root-with-meta
+vs.core/rt-transient-persist
+vs.core/rt-transient?
+vs.macros/defn-core

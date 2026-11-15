@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/wit-parse-variant
+source src/vs/analyzer.vs
+span sha256:f4092495de4574dd418389d8cc4a61b03e53de7e258c95d9ce1a0adcf60906fc 1006
+module fn fn.wasm sha256:a1fb1bbf64d22019cef31aaf8b28c254fd31471cda86c881d2102123803a97d7 4328 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "ident"
+leaf fn 2 "vs.analyzer/wit-expect"
+leaf fn 3 "punct"
+leaf fn 4 "{"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "values-equal"
+leaf fn 7 "}"
+leaf fn 8 "eof"
+leaf fn 9 "variant"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "("
+leaf fn 12 "vs.analyzer/wit-parse-type"
+leaf fn 13 ")"
+leaf fn 14 ","
+leaf fn 15 "case"
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/wit-at?
+inline vs.analyzer/wit-match
+inline vs.analyzer/wit-parse-node
+inline vs.analyzer/wit-parse-pos
+inline vs.analyzer/wit-parse-result
+inline vs.analyzer/wit-token
+inline vs.analyzer/wit-token-text
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

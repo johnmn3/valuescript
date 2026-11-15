@@ -1,0 +1,17 @@
+-
+>
+vs.core/-c2-get3
+vs.core/prog--name--1
+vs.core/prog--namespace--1
+vs.core/prog-h-default-imports
+vs.core/prog-h-sq-gensym
+vs.core/prog-h-sq-resolve
+vs.core/rt-mksym2
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-ssub
+vs.core/rt-str-byte?
+vs.core/rt-strlen
+vs.macros/cond-core
+vs.macros/defn-core

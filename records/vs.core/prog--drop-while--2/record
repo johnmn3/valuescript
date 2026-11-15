@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/prog--drop-while--2
+source src/vs/core.vs
+span sha256:151cf2f47a4f09908571e65ae68a299a51925a9fef34d12c3a8245af4fdcb782 150
+module fn fn.wasm sha256:b1610733d76dcae6f736693cff201bd21501c5c2e213bbcd03955f2618f89bc1 920 kind=1
+module clo-17a7d0a938582a47 clo-17a7d0a938582a47.wasm sha256:377478ee22a6de361f0b8b474bb1c26626c2efaae62a6f61b147ba01d8b65c54 738 kind=1 cid=clo-17a7d0a938582a47 capc=2 argc=0
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/rt-sorted?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/-c2-get3"
+leaf fn 5 "vs.thread/AsyncIterable"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/prog-h-drop-while-async-wasm"
+leaf fn 8 "clo-17a7d0a938582a47"
+leaf fn 9 "vs.core/lazy-seq*"
+leaf clo-17a7d0a938582a47 0 "vs.core/prog--seq"
+leaf clo-17a7d0a938582a47 1 "vs.core/rt-nil?"
+leaf clo-17a7d0a938582a47 2 "vs.core/prog--first"
+leaf clo-17a7d0a938582a47 3 "vs.core/rt-call1"
+leaf clo-17a7d0a938582a47 4 "vs.core/rt-truthy?"
+leaf clo-17a7d0a938582a47 5 "vs.core/prog--rest"
+inline vs.core/prog-h-async-iterable?
+inline vs.core/prog-h-lzdropwhilestep
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

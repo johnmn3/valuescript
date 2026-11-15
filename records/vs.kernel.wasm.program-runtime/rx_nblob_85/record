@@ -1,0 +1,8 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/rx_nblob_85
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:32197862656824794397d1a1539af9c94b392688f3b4db608a3050f34354e109 12691
+module kbody k1.body sha256:54d7abadac160d9406f1d6c64880b79a1224d1211f9bf87c412984042707c881 3012 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

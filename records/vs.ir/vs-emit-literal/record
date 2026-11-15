@@ -1,0 +1,33 @@
+vs-record 1
+name vs.ir/vs-emit-literal
+source src/vs/ir.vs
+span sha256:89beaf20aa27ad3c9493cedd51d27e97c45a367946861daa81fd118b271f0333 900
+module fn fn.wasm sha256:1229c210f3db29880e393b6476734fd57f5bff6a049a201138343adb77e4d989 1996 kind=1
+leaf fn 0 "vs.ir/__vs-litKind"
+leaf fn 1 "null"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.ir/__vs-irLitNull"
+leaf fn 4 "true"
+leaf fn 5 "vs.ir/__vs-irLitTrue"
+leaf fn 6 "false"
+leaf fn 7 "vs.ir/__vs-irLitFalse"
+leaf fn 8 "bigint"
+leaf fn 9 "vs.ir/__vs-irLitBigint"
+leaf fn 10 "float"
+leaf fn 11 "vs.ir/__vs-irLitFloat"
+leaf fn 12 "int"
+leaf fn 13 "vs.ir/__vs-irLitInt"
+leaf fn 14 "wide-int"
+leaf fn 15 "vs.ir/__vs-irLitEmpty"
+leaf fn 16 "string"
+leaf fn 17 "vs.ir/__vs-irLitString"
+leaf fn 18 "kw"
+leaf fn 19 "vs.ir/__vs-irLitKw"
+leaf fn 20 "char"
+leaf fn 21 "vs.core/rt-irlitchar"
+leaf fn 22 "regex"
+leaf fn 23 "vs.ir/__vs-irLitRegex"
+leaf fn 24 "empty"
+leaf fn 25 "vs.ir/__vs-irLitOther"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

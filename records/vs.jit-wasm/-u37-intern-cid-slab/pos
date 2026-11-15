@@ -1,0 +1,26 @@
+== fn
+vs-pos 1 relative
+323 2 -46 7 -46 24
+327 2 -39 28 -39 67 vs.jit-wasm/-u37-hash-handle-field
+348 2 -38 28 -38 68 vs.jit-wasm/-u37-hash-i32-field
+416 2 -49 7 -49 24
+421 2 -38 28 -38 68 vs.jit-wasm/-u37-hash-i32-field
+452 2 -36 25 -34 69
+464 2 -38 28 -38 68 vs.jit-wasm/-u37-hash-i32-field
+466 2 -36 7 -36 24
+471 2 -38 28 -38 68 vs.jit-wasm/-u37-hash-i32-field
+472 2 -46 34 -46 53
+477 2 -45 28 -45 69 vs.jit-wasm/-u37-hash-intern-field
+484 2 -38 28 -38 68 vs.jit-wasm/-u37-hash-i32-field
+486 2 -44 28 -44 64
+491 2 -43 28 -43 64
+492 2 -38 28 -38 68 vs.jit-wasm/-u37-hash-i32-field
+536 2 -57 38 -57 58
+548 2 -38 28 -38 68 vs.jit-wasm/-u37-hash-i32-field
+570 2 -56 32 -56 60 vs.jit-wasm/-u37-lit-intern-kind?
+576 2 -38 28 -38 68 vs.jit-wasm/-u37-hash-i32-field
+686 2 -37 28 -37 68 vs.jit-wasm/-u37-hash-i32-field
+695 2 2 20 2 68
+702 2 2 3 2 69
+709 2 -46 7 -46 24
+713 0 0 0 0 0

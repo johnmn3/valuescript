@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit.wasm-builder/wasm-buffer-slot
+source src/vs/jit/wasm_builder.vs
+span sha256:9ada2c1488a9afc5b751f5107b93a6219c2f2578f5d9213a7db13d47d1b6e644 200
+module fn fn.wasm sha256:5487d583dbdd8aee17c8a033641b08b8bd86d21bd09bbe34ee4ed5decd8f5b11 693 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wbuf-slot-names"
+leaf fn 1 "lookup-value"
+leaf fn 2 "nth"
+leaf fn 3 "values-equal"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

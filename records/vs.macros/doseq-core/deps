@@ -1,0 +1,8 @@
+not
+vs.form-runtime/isVector
+vs.macros/-list3
+vs.macros/-sym
+vs.macros/-throw-err
+vs.macros/build-for-loops
+vs.macros/defn-core
+vs.macros/one-or-do

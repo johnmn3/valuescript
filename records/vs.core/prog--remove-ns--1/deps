@@ -1,0 +1,12 @@
+=
+vs.core/-c2-get3
+vs.core/prog-h-ns-db-swap!
+vs.core/prog-h-ns-known?
+vs.core/prog-h-ns-sym
+vs.core/prog-h-throwable
+vs.core/rt-map-dissoc
+vs.core/rt-map0
+vs.core/rt-nil
+vs.core/rt-ns-of
+vs.core/rt-passoc
+vs.macros/defn-core

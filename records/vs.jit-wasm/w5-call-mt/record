@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w5-call-mt
+source src/vs/jit_wasm.vs
+span sha256:4775325bab78dfd1e6f21726a35ae5fb49cfab1f7cc7ff1b82185cf7925e7889 759
+module fn fn.wasm sha256:4802dda0c7980c36de599f4ed97ab5306f8838bcbfbe11576fc9e43651a32fdc 801 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "slot"
+leaf fn 4 "vs.jit-wasm/w5-env-get"
+leaf fn 5 "vs.jit-wasm/-u5-core-name"
+leaf fn 6 "vs.jit-wasm/-wcnm"
+leaf fn 7 "vs.jit-wasm/w5-call-mt-num"
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/call-self-slot
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

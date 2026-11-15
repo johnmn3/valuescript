@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer-scope/nsc-excluded?
+source src/vs/analyzer_scope.vs
+span sha256:142fb1ea9023747966770d2c842d87f5549e2ae69a8ca28745f7d3675fc13ccf 72
+module fn fn.wasm sha256:3b5e0387fb68de3bc99f98ba1cd3b3a59525e753cd690eb7feccfecde59fe98e 398 kind=1
+leaf fn 0 "--vs-exclude/"
+leaf fn 1 "str"
+leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

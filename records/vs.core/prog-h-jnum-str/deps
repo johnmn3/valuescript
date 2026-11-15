@@ -1,0 +1,10 @@
+-
+<
+vs.core/num-float?
+vs.core/prog-h-jdouble-big
+vs.core/prog-h-jdouble-small
+vs.core/rt-nan?
+vs.core/rt-num?
+vs.core/rt-scat
+vs.core/rt-str1
+vs.macros/defn-core

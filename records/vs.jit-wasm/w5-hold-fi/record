@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-hold-fi
+source src/vs/jit_wasm.vs
+span sha256:d25c8e07ae7618b143db71394130b51dea6db25c397002bac0f1c2cb4500a42b 93
+module fn fn.wasm sha256:77a5d36a048124043c7b1872087e3f173c45f4995db747f564f684ba29dd639d 500 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+inline vs.jit-wasm/w5-hold-key
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

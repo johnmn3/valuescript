@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w5-mul-rt-n
+source src/vs/jit_wasm.vs
+span sha256:f5584f7d53800132530dc73271255da2447629396621fadab76155f700855704 279
+module fn fn.wasm sha256:e488989bd2d858672abcb66eb294bf792f88e2562deea07d6ae1fe4442343652 1258 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "kind"
+leaf fn 4 "value"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "less-or-equal"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/w5-fold-safe-int-lit?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

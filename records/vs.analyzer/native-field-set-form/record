@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/native-field-set-form
+source src/vs/analyzer.vs
+span sha256:472ebb9fe3d29c18ff23caebfcd72e03e83f41afc528ae8fc1286cdd2ca8f612 823
+module fn fn.wasm sha256:d54edadcf0a697d8b543816e042b54f4cae8ee95c0def0a7e14dd60bc9703227 1063 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "substring-from"
+leaf fn 2 "o__"
+leaf fn 3 "vs.analyzer/reader-symbol"
+leaf fn 4 "v__"
+leaf fn 5 "let"
+leaf fn 6 "vs.analyzer/accumulator-4"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "if"
+leaf fn 9 "prog-h-fieldable?"
+leaf fn 10 "vs.core"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.analyzer/accumulator-2"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "prog-h-field-set!"
+leaf fn 15 "vs.analyzer/accumulator-5"
+leaf fn 16 "prog-h-set-prop!"
+leaf fn 17 "vs.analyzer/accumulator-3"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

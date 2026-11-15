@@ -1,0 +1,7 @@
+vs.core/prog-h-promise-atom
+vs.core/prog-h-promise-deliver
+vs.core/rt-nil
+vs.core/rt-seqat
+vs.core/rt-seqkind
+vs.core/rt-vfn
+vs.macros/defn-core

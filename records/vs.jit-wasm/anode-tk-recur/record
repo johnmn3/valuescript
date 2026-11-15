@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/anode-tk-recur
+source src/vs/jit_wasm.vs
+span sha256:0fc1f83cfab42f66a9bde7fe46fada3faf429f0a4c393b63c1daa8f77c2e3ba4 67
+module fn fn.wasm sha256:65cd4c3661af706a632ab24459dad839515f50e002c1051c557f77120961a7bd 333 kind=1
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

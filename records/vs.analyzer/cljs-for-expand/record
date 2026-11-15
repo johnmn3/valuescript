@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/cljs-for-expand
+source src/vs/analyzer.vs
+span sha256:82aa458825c92438f1a6990679c3f862f42f20711643f68fd4868990b159351b 558
+module fn fn.wasm sha256:504327ba48e97095f8f2eed3a5b526a88d7f465cd327ce17a837f8595645560c 1861 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "vs.analyzer/reader-accum-push"
+leaf fn 3 "vs.analyzer/make-vector"
+leaf fn 4 "js-nth"
+leaf fn 5 "mapcat*"
+leaf fn 6 "vs.cljs.seq"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "fn"
+leaf fn 9 "vs.analyzer/reader-symbol"
+leaf fn 10 "vs.analyzer/cljs-for-expand"
+leaf fn 11 "vs.analyzer/cljs-for-wrap"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "while"
+leaf fn 14 "values-equal"
+leaf fn 15 "take-while*"
+leaf fn 16 "vs.analyzer/cljs-for-pred"
+inline vs.analyzer/accumulator-1
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/cljs-for-coll
+inline vs.analyzer/cljs-seq-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

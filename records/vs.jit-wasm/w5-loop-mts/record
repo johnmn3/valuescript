@@ -1,0 +1,38 @@
+vs-record 1
+name vs.jit-wasm/w5-loop-mts
+source src/vs/jit_wasm.vs
+span sha256:02e3fb84c7f92b055d0c137ec868ca6c3754cf6622cf7c97a30396b4ec41822b 791
+module fn fn.wasm sha256:1ad983103a6ccfcf9a26c891dcbefc2b5ce0624ed46daadedcb87147f7a7d015 4915 kind=1
+leaf fn 0 "bindings"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 6 "vs.jit-wasm/frame-create"
+leaf fn 7 "vs.jit-wasm/-ACCB-TK"
+leaf fn 8 "vs.jit-wasm/w5-init-mt"
+leaf fn 9 "slot"
+leaf fn 10 "vs.jit-wasm/w5-env-put"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.jit-wasm/-acc-append"
+leaf fn 13 "conj"
+leaf fn 14 "vs.jit-wasm/-v2"
+leaf fn 15 "greater-or-equal"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "nth"
+leaf fn 18 "body"
+leaf fn 19 "vs.jit-wasm/w5-vec-fill"
+leaf fn 20 "vs.jit-wasm/w5-collect-recur-feeds"
+leaf fn 21 "vs.jit-wasm/w5-loop-join"
+leaf fn 22 "vs.jit-wasm/w5-loop-env"
+leaf fn 23 "vs.jit-wasm/w5-same-types?"
+inline vs.jit-wasm/-vconj
+inline vs.jit-wasm/-vempty
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/ir-bind-slot
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/nbinds
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

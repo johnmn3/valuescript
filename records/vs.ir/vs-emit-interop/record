@@ -1,0 +1,13 @@
+vs-record 1
+name vs.ir/vs-emit-interop
+source src/vs/ir.vs
+span sha256:d9c56bc277de40865bf0259955bcb69c6559e71e3e0d3069b41303a0f023c612 241
+module fn fn.wasm sha256:dc013f340c2da4e9bd27b2a7058ed4ecc16d680feef857cb91d45422f5e3a144 749 kind=1
+leaf fn 0 "target"
+leaf fn 1 "vs.ir/vs-emit-ir-inner"
+leaf fn 2 "method"
+leaf fn 3 "vs.ir/intern-method"
+leaf fn 4 "args"
+leaf fn 5 "vs.ir/vs-emit-children"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

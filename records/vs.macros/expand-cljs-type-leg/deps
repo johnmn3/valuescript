@@ -1,0 +1,6 @@
+vs.macros/-java-methods-map
+vs.macros/-leg-field-impls*
+vs.macros/-leg-field-names
+vs.macros/-list3
+vs.macros/defn-core
+vs.reader-host/sym

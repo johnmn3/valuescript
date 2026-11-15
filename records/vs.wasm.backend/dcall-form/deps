@@ -1,0 +1,3 @@
+vs.compiler-utils/form-conj
+vs.macros/defn-core
+vs.wasm.backend/call-fi

@@ -1,0 +1,5 @@
+=
+vs.analyzer/cljs-letfn-form
+vs.analyzer/vs-analyze
+vs.analyzer/vs-letfn-hoistable
+vs.macros/defn-core

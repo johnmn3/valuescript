@@ -1,0 +1,29 @@
+vs-record 1
+name vs.wasm.encode/local-type
+source src/vs/wasm/encode.vs
+span sha256:281f243aa78e8a4cc43e25c26ac7b43fe7e10df8aa0df4668266c9cde0df7cb5 206
+module fn fn.wasm sha256:4bdf3f5887c2f5e72f588ff3f91395800ec403a4a62a249c6c66b27bfd220dca 1394 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.compiler-utils/form-index-of"
+leaf fn 2 "local "
+leaf fn 3 "str"
+leaf fn 4 "vs.wasm.backend/gap-mode"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.wasm.backend/gap-why?"
+leaf fn 9 "UNI-GAP vs.wasm.encode:"
+leaf fn 10 "println"
+leaf fn 11 "vs.jit-wasm/emit-gap"
+leaf fn 12 "\x02:encode"
+leaf fn 13 "vs.wasm.encode: "
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.compiler-utils/form-count"
+leaf fn 17 " past the frame's "
+leaf fn 18 " locals"
+inline vs.wasm.encode/local-index
+inline vs.wasm.encode/refuse!
+inline vs.wasm.encode/st-lt
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

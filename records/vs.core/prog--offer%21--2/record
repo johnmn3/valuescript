@@ -1,0 +1,46 @@
+vs-record 1
+name vs.core/prog--offer!--2
+source src/vs/core.vs
+span sha256:b274643de1fb3d12174b0f5dd6add70571042ca67e1932cbb2d4fbeccdbc8224 470
+module fn fn.wasm sha256:d1cebd58b2e6015aa33610eb7756efc82db7ff779dd47ca17148c04dcbd03046 1356 kind=1
+module clo-375c09620f9a5429 clo-375c09620f9a5429.wasm sha256:dbaa1dadd3491a605de346c645b096c4328f3937001e6670ac4b79a06dd7e140 832 kind=1 cid=clo-375c09620f9a5429 capc=0 argc=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "vs.thread/Stream"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-map0"
+leaf fn 7 "java.lang.ClassCastException"
+leaf fn 8 "vs.core/rt-passoc"
+leaf fn 9 "\x02:message"
+leaf fn 10 "not a stream"
+leaf fn 11 "throw-error"
+leaf fn 12 "\x02:state"
+leaf fn 13 "clo-375c09620f9a5429"
+leaf fn 14 "vs.core/prog-h-state-swap-loop!"
+leaf fn 15 "vs.core/rt-seqat"
+leaf fn 16 "\x02:closed"
+leaf fn 17 "vs.core/rt-truthy?"
+leaf fn 18 "\x02:takers"
+leaf fn 19 "vs.core/rt-vcount"
+leaf fn 20 "vs.core/prog--vfuture-resolve--2"
+leaf clo-375c09620f9a5429 0 "\x02:takers"
+leaf clo-375c09620f9a5429 1 "vs.core/rt-nil"
+leaf clo-375c09620f9a5429 2 "vs.core/-c2-get3"
+leaf clo-375c09620f9a5429 3 "\x02:closed"
+leaf clo-375c09620f9a5429 4 "vs.core/rt-truthy?"
+leaf clo-375c09620f9a5429 5 "vs.core/rt-vcount"
+leaf clo-375c09620f9a5429 6 "values-equal"
+leaf clo-375c09620f9a5429 7 "vs.core/rt-vslice"
+leaf clo-375c09620f9a5429 8 "\x02:putters"
+leaf clo-375c09620f9a5429 9 "vs.core/rt-map0"
+leaf clo-375c09620f9a5429 10 "vs.core/rt-passoc"
+inline vs.core/prog--swap-vals!--2
+inline vs.core/prog-h-stream-cell
+inline vs.core/prog-h-stream-check
+inline vs.core/prog-h-stream-closed?
+inline vs.core/prog-h-stream-pop-taker
+inline vs.core/prog-h-stream-takers
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

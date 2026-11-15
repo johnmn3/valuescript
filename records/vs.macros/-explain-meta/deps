@@ -1,0 +1,16 @@
+>
+nil?
+str
+vs.form-runtime/formCount
+vs.macros/-auto-par-refusal
+vs.macros/-fnth
+vs.macros/-form-has-sym?
+vs.macros/-form-head-name
+vs.macros/-gate-fires?
+vs.macros/-tail-of
+vs.macros/-val-eq
+vs.macros/-vec2
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/path-thread
+vs.macros/transducify-auto-par

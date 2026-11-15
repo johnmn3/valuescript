@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/-body-has-reduce-slab
+source src/vs/jit_wasm.vs
+span sha256:697ce5ff2101f0377eea61ba8c96e3722422a45d038b0705720ad0bec066fcf6 54
+module fn fn.wasm sha256:d84d4ed263a0785b54cbeb8fd9a9d07815afb2dbd9159d863163b4b6377c9d57 394 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w9-walk"
+inline vs.jit-wasm/w9-body
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

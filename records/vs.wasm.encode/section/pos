@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+345 2 1 35 1 87
+347 2 1 36 1 52 vs.wasm.encode/od-byte-str
+382 2 1 35 1 87
+384 2 0 76 0 95
+393 2 0 55 0 68
+400 2 1 35 1 87
+406 2 1 29 1 88 vs.wasm.encode/bcat
+823 0 0 0 0 0

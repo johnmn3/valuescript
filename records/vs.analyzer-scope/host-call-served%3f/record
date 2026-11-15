@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer-scope/host-call-served?
+source src/vs/analyzer_scope.vs
+span sha256:203c785c0e85a8edc960811d9f6560e73694057f57d9d92399392a424242d09e 301
+module fn fn.wasm sha256:5b62ac2134adc0127821e60ffd2f3bd762aae06e6337468a8a2ac06827c3a2c3 2025 kind=1
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 "toLowerCase"
+leaf fn 3 "charCodeAt"
+leaf fn 4 "indexOf"
+leaf fn 5 "nth"
+leaf fn 6 "get"
+leaf fn 7 "includes"
+leaf fn 8 "substring"
+leaf fn 9 "startsWith"
+leaf fn 10 "slice"
+leaf fn 11 "charAt"
+leaf fn 12 "endsWith"
+leaf fn 13 "lastIndexOf"
+leaf fn 14 "replace"
+leaf fn 15 "push"
+leaf fn 16 "pop"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,5 @@
+vs.jit.wasm-numtype/fold-safe-int?
+vs.jit.wasm-numtype/lit-value
+vs.jit.wasm-numtype/literal-int-node?
+vs.macros/and-core
+vs.macros/defn-core

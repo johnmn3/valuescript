@@ -1,0 +1,52 @@
+vs-record 1
+name vs.core/make-async-iterator
+source src/vs/core.vs
+span sha256:a3b02ad529dcaa17ec0cc81337543630d87e96f41ff19e58ee641b2fecb1e40b 1101
+module fn fn.wasm sha256:47d68d74c81f5d41a020925a2465b7ef2b9f1363d9287f2b90a16541ae49c75d 728 kind=1
+module clo-f629c0dbd3924da0 clo-f629c0dbd3924da0.wasm sha256:a10d56bfc101e4936444f825f9843e9517e42524cc17b865e5be832256a10606 1039 kind=1 cid=clo-f629c0dbd3924da0 capc=3 argc=0
+module clo-0a27298892d2d9cd clo-0a27298892d2d9cd.wasm sha256:0de66289f5c6373d3331f6c325508ecd63dbea6e4618b1dc6a3219ae7cd0529a 351 kind=1 cid=clo-0a27298892d2d9cd capc=1 argc=1
+module clo-1918816795bac7f3 clo-1918816795bac7f3.wasm sha256:b37f77263614fff00de683e40de95a38b4a7e3f6290ce73e32c4e67bb2fde2e7 465 kind=1 cid=clo-1918816795bac7f3 capc=1 argc=1
+module clo-8465e779126696a3 clo-8465e779126696a3.wasm sha256:ed1eb77a11778f3868c6a6db62afe7ddd1a3e8388c6d28d278790bd808049017 594 kind=1 cid=clo-8465e779126696a3 capc=1 argc=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-atom-new"
+leaf fn 2 "identity"
+leaf fn 3 "clo-f629c0dbd3924da0"
+leaf fn 4 "vs.core/rt-map0"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "vs.thread/AsyncIterable"
+leaf fn 7 "vs.core/rt-passoc"
+leaf fn 8 "\x02:next"
+leaf fn 9 "vs.core/rt-atom-peek"
+leaf fn 10 "\x02:d"
+leaf fn 11 "vs.core/rt-atom-write!"
+leaf clo-f629c0dbd3924da0 0 "vs.core/rt-atom-peek"
+leaf clo-f629c0dbd3924da0 1 "\x02:d"
+leaf clo-f629c0dbd3924da0 2 "vs.core/rt-nil"
+leaf clo-f629c0dbd3924da0 3 "vs.core/-c2-get3"
+leaf clo-f629c0dbd3924da0 4 "vs.core/strict-equal?"
+leaf clo-f629c0dbd3924da0 5 "vs.core/prog-h-vfuture-new"
+leaf clo-f629c0dbd3924da0 6 "vs.core/prog-h-vfuture-settle!"
+leaf clo-f629c0dbd3924da0 7 "vs.core/prog-h-vfuture?"
+leaf clo-f629c0dbd3924da0 8 "clo-0a27298892d2d9cd"
+leaf clo-f629c0dbd3924da0 9 "vs.core/prog-h-vfuture-then"
+leaf clo-f629c0dbd3924da0 10 "clo-1918816795bac7f3"
+leaf clo-f629c0dbd3924da0 11 "vs.core/prog-h-vfuture-catch"
+leaf clo-f629c0dbd3924da0 12 "clo-8465e779126696a3"
+leaf clo-1918816795bac7f3 0 "vs.core/rt-atom-peek"
+leaf clo-1918816795bac7f3 1 "\x02:d"
+leaf clo-1918816795bac7f3 2 "vs.core/rt-passoc"
+leaf clo-1918816795bac7f3 3 "vs.core/rt-atom-write!"
+leaf clo-1918816795bac7f3 4 "throw-error"
+leaf clo-8465e779126696a3 0 "\x02:done"
+leaf clo-8465e779126696a3 1 "vs.core/rt-nil"
+leaf clo-8465e779126696a3 2 "vs.core/-c2-get3"
+leaf clo-8465e779126696a3 3 "vs.core/strict-equal?"
+leaf clo-8465e779126696a3 4 "\x02:value"
+leaf clo-8465e779126696a3 5 "vs.core/rt-atom-peek"
+inline vs.core/async-st-get
+inline vs.core/async-st-put!
+inline vs.core/prog-h-aiter
+inline vs.core/prog-h-aiter-end
+inline vs.core/prog-h-vfuture-resolve
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

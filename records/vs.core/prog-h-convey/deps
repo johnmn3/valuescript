@@ -1,0 +1,4 @@
+vs.core/prog--empty?--1
+vs.core/prog--with-bindings*--2
+vs.core/prog-h-state-bsnap
+vs.macros/defn-core

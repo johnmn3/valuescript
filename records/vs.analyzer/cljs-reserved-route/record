@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/cljs-reserved-route
+source src/vs/analyzer.vs
+span sha256:b3ecf400a2f271441c965d17d3e897cb463b2e05caddf597cf83e2e2ec809fdb 263
+module fn fn.wasm sha256:ed555eef6029aab4dde1112596c733fbe07e3a1721cf4290d06e149b13bd84f7 3529 kind=1
+leaf fn 0 "vs.analyzer/cljs-dialect"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "vs."
+leaf fn 5 "subs"
+leaf fn 6 "/"
+leaf fn 7 "values-equal"
+leaf fn 8 "greater-than"
+leaf fn 9 "syntax-quote"
+leaf fn 10 "vs.analyzer/reserved-name-message"
+leaf fn 11 "--cljs"
+leaf fn 12 "str"
+inline vs.analyzer/cljs-lowering?
+inline vs.analyzer/cljs-reserved-in?
+inline vs.analyzer/cljs-slash-at
+layout value collection
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

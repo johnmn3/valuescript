@@ -1,0 +1,9 @@
+--- [C] fx-mesh-ok-row (expect pass) ...
+[PASS] fx-mesh-ok-row (1.0s)
+    C6 detail
+
+--- [C] fx-mesh-x-row (expect fail) ...
+[XFAIL] fx-mesh-x-row (1.0s)
+    C7 detail
+
+all results as expected on host wasmtime.

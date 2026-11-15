@@ -1,0 +1,4 @@
+vs.compiler-utils/dsl-list3
+vs.macros/defn-core
+vs.wasm.backend/d-w6k-emit-lo
+vs.wasm.backend/w6k-s

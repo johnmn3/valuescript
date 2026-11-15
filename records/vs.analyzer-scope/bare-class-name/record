@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer-scope/bare-class-name
+source src/vs/analyzer_scope.vs
+span sha256:e357fa1e435e473aa14172c70435f567bde4a9c6ed1f63e494e2446861305588 595
+module fn fn.wasm sha256:9b7775992a801f1bc5ede715d617901ce2538b37db2716ceb7b6912fd45fcd52 1841 kind=1
+leaf fn 0 "StringWriter"
+leaf fn 1 "values-equal"
+leaf fn 2 "java.io.StringWriter"
+leaf fn 3 "StringReader"
+leaf fn 4 "java.io.StringReader"
+leaf fn 5 "PushbackReader"
+leaf fn 6 "java.io.PushbackReader"
+leaf fn 7 "InputStream"
+leaf fn 8 "java.io.InputStream"
+leaf fn 9 "HashMap"
+leaf fn 10 "java.util.HashMap"
+leaf fn 11 "Map"
+leaf fn 12 "java.util.Map"
+leaf fn 13 "Pattern"
+leaf fn 14 "java.util.regex.Pattern"
+leaf fn 15 "URLEncoder"
+leaf fn 16 "java.net.URLEncoder"
+leaf fn 17 "URLDecoder"
+leaf fn 18 "java.net.URLDecoder"
+leaf fn 19 "Charset"
+leaf fn 20 "java.nio.charset.Charset"
+leaf fn 21 "MapEntry"
+leaf fn 22 "clojure.lang.MapEntry"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.ir/vs-emit-js-star
+source src/vs/ir.vs
+span sha256:127a251ed47208ea16a01e76abd391fa86f0a47f67edd37209ebe6ec8ad4914f 161
+module fn fn.wasm sha256:0e738962bc94c21e891f4364a67dcc949c53988c63778a3f696bd823648c0660 578 kind=1
+leaf fn 0 "template"
+leaf fn 1 "vs.ir/__vs-irJsStarTemplate"
+leaf fn 2 "args"
+leaf fn 3 "vs.ir/vs-emit-children"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

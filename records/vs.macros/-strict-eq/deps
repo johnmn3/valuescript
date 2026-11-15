@@ -1,0 +1,5 @@
+js/Math.abs
+js/Number.isFinite
+js/Number.isNaN
+js/Object.is
+vs.macros/defn-core

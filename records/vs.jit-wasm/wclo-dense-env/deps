@@ -1,0 +1,6 @@
+<
+inc
+vs.jit-wasm/mb-fn-begin
+vs.jit-wasm/w5-env-empty
+vs.jit-wasm/w5-env-put
+vs.macros/defn-core

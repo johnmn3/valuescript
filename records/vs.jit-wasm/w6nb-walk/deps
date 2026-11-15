@@ -1,0 +1,10 @@
+=
+vs.jit-wasm/-ir-args
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-lit-kind
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w6nb-call-hit?
+vs.jit-wasm/w6nb-seq
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

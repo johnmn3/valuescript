@@ -1,0 +1,10 @@
+// math.wit — the interface of math.wasm (math.wat), the W7 (:require-wit) fixture.
+// One function per binding shape: primitive-only (add, scale), option-prim (positive), result-prim (safe-div).
+package vs:math@0.1.0;
+
+interface arith {
+  add: func(a: s32, b: s32) -> s32;
+  scale: func(x: f64, k: f64) -> f64;
+  positive: func(x: s32) -> option<s32>;
+  safe-div: func(a: s32, b: s32) -> result<s32, s32>;
+}

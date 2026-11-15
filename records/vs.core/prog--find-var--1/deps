@@ -1,0 +1,10 @@
+vs.core/prog--name--1
+vs.core/prog--namespace--1
+vs.core/prog-h-cast-error
+vs.core/prog-h-ns-known?
+vs.core/prog-h-ns-own
+vs.core/prog-h-throwable
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-sym?
+vs.macros/defn-core

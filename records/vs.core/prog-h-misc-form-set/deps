@@ -1,0 +1,10 @@
++
+vs.core/prog--conj
+vs.core/prog--contains?--2
+vs.core/prog-h-dup-key
+vs.core/prog-h-misc-form-val
+vs.core/rt-fnth
+vs.core/rt-form-in?
+vs.core/rt-setof
+vs.core/rt-vec0
+vs.macros/defn-core

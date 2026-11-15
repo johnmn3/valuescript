@@ -1,0 +1,17 @@
+vs-record 1
+name vs.compiler-utils/vec-form
+source src/vs/compiler_utils.vs
+span sha256:ef31729c426d61a3848322ca4e45a67f39d2a925c85d2b4a0f3136d474d8ae3c 214
+module fn fn.wasm sha256:2a02b3a32a7fd7a7f57b91a97992b3b199c2b95d8f05421ce3b5f149bd080c1c 711 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.kernel-collections/reader_accum_new"
+leaf fn 2 "vs.form-runtime/formNth"
+leaf fn 3 "vs.kernel-collections/reader_accum_push"
+leaf fn 4 "vs.form-runtime/makeVector"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-vec
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

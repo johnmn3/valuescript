@@ -1,0 +1,23 @@
+node binary-trees.js 21
+
+
+--------------------------------------------------------------------------------
+
+
+
+<--- Last few GCs --->
+
+[2158156:0x3c926000]     1266 ms: Scavenge (interleaved) 262.5 (265.8) -> 262.5 (266.6) MB, pooled: 0 MB, 3.99 / 0.00 ms  (average mu = 0.175, current mu = 0.142) allocation failure; 
+[2158156:0x3c926000]     1394 ms: Mark-Compact (reduce) 263.7 (266.8) -> 263.7 (265.8) MB, pooled: 0 MB, 104.78 / 0.00 ms  (+ 0.0 ms in 19 steps since start of marking, biggest step 0.0 ms, walltime since start of marking 107 ms) (average mu = 0.193, curr
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0xf1f241 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 2: 0x13563a0 v8::Utils::ReportOOMFailure(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [node]
+ 3: 0x135648f v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [node]
+ 4: 0x15eef55  [node]
+ 5: 0x15eef82  [node]
+ 6: 0x15ef27a v8::internal::Heap::RecomputeLimits(v8::internal::GarbageCollector, v8::base::TimeTicks) [node]
+ 7: 0x15ff79a  [node]
+ 8: 0x1603b40  [node]
+ 9: 0x2096b71  [node]

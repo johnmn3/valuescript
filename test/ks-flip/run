@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# vs/test/ks-flip/run [<kernel.wasm>] — ks_enable over LIVE data, kernel-direct (U5.1, 2026-10-30): ks_flip_direct.py
+# drives kernel.wasm alone (python `wasmtime`, one shared memory): an atom committed three times, a block's CAS-published
+# word, an i64 word and a 64-entry map are written, ks_enable migrates the slab, and every value must read back
+# identical through atom.vs and the ks_atomic_* ops, writes under the keystream must land, and ks_disable must leave the
+# plaintext identical. kernel.wasm defaults to the committed src/vs/kernel/wasm/kernel.wasm. Exits 0 only when no check
+# fails (a kernel without the i64 ops SKIPs those checks, named).
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+K="${1:-$VS/src/vs/kernel/wasm/kernel.wasm}"
+exec python3 "$HERE/ks_flip_direct.py" "$K"

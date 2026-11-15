@@ -1,0 +1,5 @@
+vs.core/prog--string?--1
+vs.core/prog-h-assert-fail
+vs.core/prog-h-fmt-lower
+vs.core/prog-h-uuid-of
+vs.macros/defn-core

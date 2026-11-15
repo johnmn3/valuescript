@@ -1,0 +1,34 @@
+vs-record 1
+name vs.core/drop-async
+source src/vs/core.vs
+span sha256:cf2f14a0cf7217107bdaeb451a195e05b53a9308e7e227ba4532b28b4d81d839 283
+module fn fn.wasm sha256:7664a37c789ebaf3f38cca1ffe4328e3d8c7bcd2e7822184fac26bba54deaec5 1514 kind=1
+module clo-987fac22c854e8f4 clo-987fac22c854e8f4.wasm sha256:179a4a428dfa1fb5f524f031f2b3de11a48151678ef44e27e0e02b6396c83e68 354 kind=1 cid=clo-987fac22c854e8f4 capc=1 argc=0
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/rt-sorted?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/-c2-get3"
+leaf fn 5 "vs.thread/AsyncIterable"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/prog-h-drop-async-wasm"
+leaf fn 8 "vs.core/prog--seq"
+leaf fn 9 "vs.core/prog-h-aiter-seq"
+leaf fn 10 "vs.core/rt-map0"
+leaf fn 11 "\x02:it"
+leaf fn 12 "vs.core/rt-passoc"
+leaf fn 13 "vs.core/rt-atom-new"
+leaf fn 14 "identity"
+leaf fn 15 "vs.core/rt-atom-peek"
+leaf fn 16 "\x02:n"
+leaf fn 17 "vs.core/rt-atom-write!"
+leaf fn 18 "\x02:i"
+leaf fn 19 "clo-987fac22c854e8f4"
+leaf fn 20 "vs.core/make-async-iterator"
+leaf clo-987fac22c854e8f4 0 "vs.core/drop-async-step"
+inline vs.core/async-iter-source
+inline vs.core/async-st
+inline vs.core/async-st-put!
+inline vs.core/prog-h-async-iterable?
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

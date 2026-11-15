@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/cljs-js-symbol
+source src/vs/analyzer.vs
+span sha256:293a73e3a192b2d1747af10e43b48613df36ae53f20e3f7e6eb7412d49dbe49f 194
+module fn fn.wasm sha256:d823f1cb98b8c3eee4a9f32820b114bfd967a01cb949036377e9e0a10d4fdc1a 1683 kind=1
+leaf fn 0 "undefined"
+leaf fn 1 "values-equal"
+leaf fn 2 "subs"
+leaf fn 3 "conj"
+leaf fn 4 "."
+leaf fn 5 "count"
+leaf fn 6 "global"
+leaf fn 7 "vs.cljs"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "nth"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "get-prop"
+leaf fn 14 "vs.analyzer/vs-analyze"
+inline vs.analyzer/cljs-dots
+inline vs.analyzer/cljs-path-form
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,7 @@
+=
+vs.jit-wasm/w5-env-put
+vs.jit-wasm/w5-num-node?
+vs.jit-wasm/w5-nummark
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

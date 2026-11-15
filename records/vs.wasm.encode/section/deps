@@ -1,0 +1,5 @@
+count
+vs.macros/defn-core
+vs.wasm.encode/bcat
+vs.wasm.encode/od-byte-str
+vs.wasm.encode/od-uleb

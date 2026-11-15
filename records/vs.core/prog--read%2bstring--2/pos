@@ -1,0 +1,11 @@
+== fn
+vs-pos 1 relative
+341 2 2 23 2 103
+343 2 2 44 2 71 vs.core/prog-h-read-opts-eof
+455 2 2 39 2 72
+536 2 2 73 2 102
+544 2 2 93 2 101
+551 2 2 73 2 102
+558 2 2 23 2 103
+565 2 2 3 2 104 vs.core/prog-h-read+string
+614 0 0 0 0 0

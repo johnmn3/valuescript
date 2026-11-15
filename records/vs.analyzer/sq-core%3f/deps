@@ -1,0 +1,8 @@
+nil?
+not
+vs.analyzer/core-var?
+vs.analyzer/lookup-macro
+vs.analyzer/special-form-name?
+vs.analyzer/sq-core-macro?
+vs.macros/defn-core
+vs.macros/or-core

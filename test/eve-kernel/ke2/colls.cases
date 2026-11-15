@@ -1,0 +1,120 @@
+; KE-2 C6 / C7 — collections, two values a line (run-colls; kernel_values.py reads the subset and the generators:
+; #map/<k> N and #set/<k> N — key i :k<i> (kw), "k<i>" (str), i (num), [i] (coll), a map's value i; the -rev form is
+; the same collection built in reverse insertion order; #gen/vec N, #gen/list N — 0 ... N-1).
+; maps: 0, 1, 8, 32, 33, 1,000 entries; string, keyword, number and collection keys; two insertion orders
+{} {}
+#map/kw 1 #map/kw-rev 1
+#map/kw 8 #map/kw-rev 8
+#map/kw 32 #map/kw-rev 32
+#map/kw 33 #map/kw-rev 33
+#map/kw 1000 #map/kw-rev 1000
+#map/str 1 #map/str-rev 1
+#map/str 8 #map/str-rev 8
+#map/str 32 #map/str-rev 32
+#map/str 33 #map/str-rev 33
+#map/str 1000 #map/str-rev 1000
+#map/num 1 #map/num-rev 1
+#map/num 8 #map/num-rev 8
+#map/num 32 #map/num-rev 32
+#map/num 33 #map/num-rev 33
+#map/num 1000 #map/num-rev 1000
+#map/coll 1 #map/coll-rev 1
+#map/coll 8 #map/coll-rev 8
+#map/coll 32 #map/coll-rev 32
+#map/coll 33 #map/coll-rev 33
+#map/coll 1000 #map/coll-rev 1000
+; maps that differ: a value, a key, a size, a key's kind
+{:a 1} {:a 2}
+{:a 1} {:b 1}
+{:a 1 :b 2} {:a 1}
+{"a" 1} {:a 1}
+{1 :x} {1.0 :x}
+#map/kw 33 #map/str 33
+#map/num 32 #map/num 33
+; sets: the same shapes
+#{} #{}
+#set/kw 1 #set/kw-rev 1
+#set/kw 8 #set/kw-rev 8
+#set/kw 32 #set/kw-rev 32
+#set/kw 33 #set/kw-rev 33
+#set/kw 1000 #set/kw-rev 1000
+#set/str 1 #set/str-rev 1
+#set/str 8 #set/str-rev 8
+#set/str 32 #set/str-rev 32
+#set/str 33 #set/str-rev 33
+#set/str 1000 #set/str-rev 1000
+#set/num 1 #set/num-rev 1
+#set/num 8 #set/num-rev 8
+#set/num 32 #set/num-rev 32
+#set/num 33 #set/num-rev 33
+#set/num 1000 #set/num-rev 1000
+#set/coll 1 #set/coll-rev 1
+#set/coll 8 #set/coll-rev 8
+#set/coll 32 #set/coll-rev 32
+#set/coll 33 #set/coll-rev 33
+#set/coll 1000 #set/coll-rev 1000
+#{:a} #{:b}
+#{1 2} #{1}
+#{1} #{1.0}
+#set/kw 33 #set/kw 32
+; keys colliding at the root — Clojure's trie (hasheq): "Aa" "BB" collide in full, "AaAa" "AaBB" "BBAa" "BBBB" too;
+; "k8" "k17" "k19" "k23" share hasheq's low 5 bits — eve's trie (portable-hash-bytes over encode-key, measured on
+; the JVM with eve's own functions): "k13" "k29" "k61" "k142", :k96 :k98 :k119 :k135, 40 103 191 227 share its root index 0
+{"Aa" 1 "BB" 2} {"BB" 2 "Aa" 1}
+{"Aa" 1} {"BB" 1}
+{"Aa" 1 "BB" 2} {"Aa" 2 "BB" 1}
+#{"Aa" "BB" "AaAa" "AaBB" "BBAa" "BBBB"} #{"BBBB" "BBAa" "AaBB" "AaAa" "BB" "Aa"}
+#{"Aa" "AaAa"} #{"BB" "AaAa"}
+{"k8" 1 "k17" 2 "k19" 3 "k23" 4} {"k23" 4 "k19" 3 "k17" 2 "k8" 1}
+{"k13" 1 "k29" 2 "k61" 3 "k142" 4} {"k142" 4 "k61" 3 "k29" 2 "k13" 1}
+{"k13" 1 "k29" 2 "k61" 3 "k142" 4} {"k142" 4 "k61" 3 "k29" 2 "k13" 0}
+{:k96 1 :k98 2 :k119 3 :k135 4} {:k135 4 :k119 3 :k98 2 :k96 1}
+#{40 103 191 227} #{227 191 103 40}
+#{40 103 191 227} #{227 191 103 41}
+; vectors and lists: equal, and a list against a vector of the same elements (C7), both ways
+[] []
+() ()
+[] ()
+() []
+#gen/vec 1 #gen/vec 1
+#gen/list 1 #gen/list 1
+#gen/list 1 #gen/vec 1
+#gen/vec 1 #gen/list 1
+#gen/vec 32 #gen/vec 32
+#gen/list 32 #gen/list 32
+#gen/list 32 #gen/vec 32
+#gen/vec 32 #gen/list 32
+#gen/vec 33 #gen/vec 33
+#gen/list 33 #gen/list 33
+#gen/list 33 #gen/vec 33
+#gen/vec 33 #gen/list 33
+#gen/vec 1000 #gen/vec 1000
+#gen/list 1000 #gen/list 1000
+#gen/list 1000 #gen/vec 1000
+#gen/vec 1000 #gen/list 1000
+(1 2 3) [1 2 3]
+[1 2 3] (1 2 3)
+[1 2] [1 2 3]
+[1 2 3] [1 2 4]
+(1 2 3) [1 2 4]
+[1] [1.0]
+["a" :b c] ("a" :b c)
+[nil] [false]
+; nested values; collections as keys and members
+[[1 2] {:a #{3}}] [[1 2] {:a #{3}}]
+[[1 2] {:a #{3}}] [(1 2) {:a #{3}}]
+{:a [1 (2 3)]} {:a (1 [2 3])}
+{[1 2] :a} {(1 2) :a}
+#{[1 2]} #{(1 2)}
+{{:a 1} :m} {{:a 1} :m}
+#{#{1} #{2}} #{#{2} #{1}}
+{:a {:b {:c [1 2 3]}}} {:a {:b {:c [1 2 3]}}}
+{:a {:b {:c [1 2 3]}}} {:a {:b {:c [1 2 4]}}}
+; across kinds
+{1 1} #{1}
+[] {}
+{} #{}
+[] #{}
+nil []
+nil {}
+[[]] [()]

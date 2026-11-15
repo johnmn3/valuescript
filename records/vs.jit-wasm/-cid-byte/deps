@@ -1,0 +1,9 @@
+*
++
+bit-and
+bit-shift-left
+bit-xor
+unsigned-bit-shift-right
+vs.jit-wasm/frame-set-slot-int
+vs.jit-wasm/frame-slot-int
+vs.macros/defn-core

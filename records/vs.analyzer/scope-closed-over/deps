@@ -1,0 +1,7 @@
++
+<
+vs.analyzer-scope/sc-closed-over-at
+vs.analyzer-scope/sc-closed-over-count
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.macros/defn-core

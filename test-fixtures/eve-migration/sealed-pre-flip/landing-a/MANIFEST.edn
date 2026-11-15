@@ -1,0 +1,6 @@
+{:sealed-at-commit "3659ca0362fa12788e7800e5f0e5491f340d75d8"
+ :builder {:path "vs/src/vs/kernel/wasm/valuescript.wasm" :sha256 "60ae551bdc3e3eb10080a979135c7451acac983296663c78a242aa395a9135f7" :bytes 6269858}
+ :kernel {:sha256 "4fed0e0c37f39123df545bc107ec20965860c43784e41cb71f579b1dca5fcc7e"}
+ :sealer "vs/test-fixtures/eve-migration/sealed-pre-flip/seal.py"
+ :kinds {:network-atom "network-atom/atoms.edn" :broker-state "broker-state/atoms.edn" :disk-domain "disk-domain/pages.edn + value.edn"}
+ :disk-domain-files {:non-zero 45 :zero 2004}}

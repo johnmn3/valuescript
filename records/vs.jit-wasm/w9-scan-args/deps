@@ -1,0 +1,7 @@
+>=
+inc
+vs.jit-wasm/ir-nth
+vs.jit-wasm/w7i-refs-slot?
+vs.jit-wasm/w9-el?
+vs.jit-wasm/w9-pure-cap?
+vs.macros/defn-core

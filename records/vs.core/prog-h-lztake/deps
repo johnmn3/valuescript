@@ -1,0 +1,15 @@
++
+-
+>=
+vs.core/prog-h-cat
+vs.core/prog-h-takedrop
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-cell-first
+vs.core/rt-cell-rest
+vs.core/rt-cell?
+vs.core/rt-lzv
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-seq-from
+vs.macros/defn-core

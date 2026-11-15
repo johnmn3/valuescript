@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/try-refusal
+source src/vs/analyzer.vs
+span sha256:e9a74ad131af536b0a20f62bbca022c8240b150cfe2615c379270c49b4402ef5 1176
+module fn fn.wasm sha256:0e2ff0fc1b00c518aae433473b1517bd91c5948b8dfb0f11c0c290061116172c 5787 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "greater-than"
+leaf fn 3 "catch"
+leaf fn 4 "values-equal"
+leaf fn 5 "finally"
+leaf fn 6 "finally clause must be last in try expression"
+leaf fn 7 "vs.analyzer/try-default-catch?"
+leaf fn 8 "vs.analyzer/catch-class-name"
+leaf fn 9 "vs.analyzer/catch-predicate?"
+leaf fn 10 "Unable to resolve classname: "
+leaf fn 11 "null"
+leaf fn 12 "/"
+leaf fn 13 "str"
+leaf fn 14 ":"
+leaf fn 15 "name"
+leaf fn 16 "Bad binding form, expected symbol, got: "
+leaf fn 17 "Can't bind qualified name:"
+leaf fn 18 "Only catch or finally clause can follow catch in try expression"
+inline vs.analyzer/try-op
+inline vs.analyzer/try-show
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

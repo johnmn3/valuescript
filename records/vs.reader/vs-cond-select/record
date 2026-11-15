@@ -1,0 +1,14 @@
+vs-record 1
+name vs.reader/vs-cond-select
+source src/vs/reader.vs
+span sha256:0bdb7d8479b4ae03c896a9864c64a8f05992239d6d64f14368ab491cc80deed1 360
+module fn fn.wasm sha256:9617ad80063c4c44396e38684f7d4cb2fb531469c149e63a0536b305d9be8b4f 1264 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "name"
+leaf fn 3 "vs.reader/rc-feature?"
+leaf fn 4 "vs.reader/splice-wrap"
+leaf fn 5 "vs.reader/vs-cond-select"
+leaf fn 6 "vs.reader/skip-sentinel"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

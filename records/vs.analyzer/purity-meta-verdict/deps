@@ -1,0 +1,6 @@
+reader-symbol-name
+vs.analyzer/map-set
+vs.analyzer/reader-symbol-meta
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

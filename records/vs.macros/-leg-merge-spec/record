@@ -1,0 +1,17 @@
+vs-record 1
+name vs.macros/-leg-merge-spec
+source src/vs/macros.vs
+span sha256:d4943b87e0a7a12bfbc2ea6abb8235727654087d77e12754fc3901b8bf7af9e8 108
+module fn fn.wasm sha256:3df499c436a3039c87a3f63fca5bb7df3740e73aebf3d61625dbd9b1cf1ec5b1 1010 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.kernel-collections/reader_accum_new"
+leaf fn 2 "vs.kernel-collections/reader_accum_push"
+leaf fn 3 "vs.macros/-leg-arities-onto"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.form-runtime/makeList"
+inline vs.macros/-acc1
+inline vs.macros/-make-list
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

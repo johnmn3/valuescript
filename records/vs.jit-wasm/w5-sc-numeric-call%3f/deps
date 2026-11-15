@@ -1,0 +1,5 @@
+vs.jit-wasm/w5-ah-numeric-callee?
+vs.jit-wasm/w5-rung-num-op?
+vs.jit-wasm/w5-rung-op
+vs.macros/defn-core
+vs.macros/or-core

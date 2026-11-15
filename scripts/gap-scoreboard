@@ -1,0 +1,473 @@
+#!/usr/bin/env bash
+# gap-scoreboard -- L17 C9: the port-gap-closure scoreboard (master plan section 1), re-measured from TEST RESULTS, not from reports.
+# bash + awk only (CLAUDE.md rules 4a/16: no JavaScript).
+#
+#   vs/scripts/gap-scoreboard [--from SUITE.log] [--mesh MESH.log] [--xfail-from XFAIL.log] [--label TEXT] [--tsv | --open] [--expect N]
+#                             [--ledger FILE] [--root VSROOT] [--audit-dir DIR] [--lanes-dir DIR] [--lane-map FILE]
+#   vs/scripts/gap-scoreboard --self-test
+#
+# WHAT IT READS (and nothing else)
+#   1. THE UNIVERSE (the 232): every gap of docs/port-gap-analysis/audit-json/audit_<stem>.json (220), its audit verdict being the
+#      re-check's corrected_verdict (recheck_<stem>.json) when one is given, else the auditor's -- first word only ("partial (the live
+#      body ...)" is partial) -- plus the twelve gaps the audit missed (docs/port-gap-analysis/hosts.md section 5): the rows of every
+#      lane doc's "## 0." table whose id is HOST-<n> or RE-14, verdict = that row's third column, first word. A gap's id is the first
+#      whitespace-delimited token of the JSON id ("ALLOC-01 (plan P1, ...)" is ALLOC-01). A gap's lane is lane-map: stem -> lane, with
+#      a "<stem>:<id>" row overriding (JIT-01/02 are L01's, the rest of that file L12's); a host row's lane is its lane doc's.
+#   2. THE HEADERED FILES: `check-suite-hygiene --list` (the one discovery: every *_test.vs / *-test.vs ... under vs/test and
+#      vs/test-xfail, every progs/*.vs, carrying the L16 C2 line ";; gaps: <ids> . constraints: L<NN>/C<n> ...").
+#      An id shared by two subsystems (persistence G7 and host-interop G7) resolves by the header's constraint lanes (L14/ vs L15/):
+#      exactly one candidate lane named -> that gap; none or several -> every candidate (WARN-listed, so a red file blocks both and a
+#      green one is never trusted to close either alone).
+#   3. THE VERDICTS OF EACH FILE
+#      vs/test/**    --from SUITE.log, the `vs test` output: a `FAIL`/`WALLED(...)`/`PASS` row names the file relative to vs/test/.
+#                    A log of reds only (a run without -v prints every verdict but PASS) leaves unlisted files PASS ONLY when the log's
+#                    `VS-TEST: files=N` equals the number of .vs/.cljs files the tree discovers under vs/test; else NOT-RUN (WARN).
+#                    A log with PASS rows: a file it never names is NOT-RUN.
+#      progs/*.vs    --mesh MESH.log, the `run.py` output: `[PASS|XPASS|XFAIL|FAIL|CRASH|TIMEOUT|INVALID] <row>`. A prog's rows are the
+#                    rows of wasm-threads/tests/run.py that name it: a table row's first-line quoted strings, or the quoted strings of
+#                    a `@test("<row>", ...)` function body (comments and docstrings skipped), keeping those that are a progs/ file name.
+#                    PASS/XPASS -> PASS, XFAIL -> XFAIL, other -> FAIL; any FAIL -> FAIL, else any row missing from the log or no row
+#                    -> NOT-RUN, else any XFAIL -> XFAIL, else PASS.
+#      test-xfail/** XFAIL (red by design on the landed builder, never shipped). A path listed in --ledger (TAB-separated:
+#                    path relative to vs/, citation; default docs/port-gap-closure/coordination/in-source-ledger.tsv, `--ledger none` = no
+#                    ledger) is IN-SOURCE: its lane's ledger records it green over a member link / a scratch
+#                    gen-1. The same applies to a progs row whose state is XFAIL. --xfail-from LOG (a `VS_TEST_DIR=test-xfail vs test -v`
+#                    run over the LANDED builder; its paths are relative to test-xfail/): a PASS row there makes the file IN-SOURCE too
+#                    (green on the landed builder, still waiting for its move to vs/test: closed in source, not yet shipped). A ledger row for a path that is not XFAIL is ignored.
+#   THE VERDICT OF A GAP (master plan section 1 vocabulary)
+#      by ruling             the audit verdict is by-ruling (the audit JSON), whatever any file says;
+#      closed and shipped    at least one file names it and every file naming it is PASS (none under test-xfail);
+#      closed in source      at least one file names it, every file is PASS or IN-SOURCE, at least one IN-SOURCE;
+#      closed, untested      the audit says closed and no header names the gap (the plan's definition (a) needs a test);
+#      open                  anything else: the audit verdict stands (an audit closed-in-source-not-shipped gap that no passing file
+#                            names stays in that row). Gaps no header names are listed ("no header names"), never padded or dropped.
+#   THE SUM: the table's landing column is rows of the universe; if the universe is not --expect N (232) rows the script says so and
+#   exits 1. Header ids that are in no universe row are listed, not counted.
+#
+# OUTPUT (default): the table (audit column | landing column), the per-lane rows, the unpinned ids, the sum line.
+#   --tsv   one row per gap: id, lane, audit verdict, verdict, files (path=STATE ...) -- the machine form the self-test pins
+#   --keep DIR  also leave the intermediate tables (universe.tsv, files.tsv, prog2rows.tsv, mesh.tsv, gaps.tsv ...) in DIR
+#   --open  the open list (C11): every gap that is neither closed and shipped nor by ruling -- open, closed in source, closed-untested --
+#           with its failing command, as markdown rows (rows + shipped + by ruling = the universe)
+# THE DEFAULT RUN (no --from): re-measures first -- `vs test --jobs 3` (the full suite; ~minutes, alone on the box) and
+#   `python3 vs/wasm-threads/tests/run.py --no-perf --host wasmtime` (the mesh harness) -- into a scratch directory, then reads them.
+#   --from / --mesh read logs already produced instead; the landing's own logs are what the coordinator re-feeds after each landing.
+# EXIT: 0 = the sum holds; 1 = the sum does not; 2 = usage / environment. --self-test: the fixture under
+#   vs/scripts/gap-scoreboard-fixture/ (7 test files in 3 areas, an audit JSON pair, a lane doc, a ledger, both logs) must map to
+#   expected.tsv and expected-table.txt exactly, and a wrong --expect must exit 1.
+set -uo pipefail
+export LC_ALL=C
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/.." && pwd)"
+TOP="$(git -C "$VS" rev-parse --show-toplevel 2>/dev/null || (cd "$VS/.." && pwd))"
+
+die() { echo "gap-scoreboard: $*" >&2; exit 2; }
+
+SUITE=""; MESH=""; LABEL=""; MODE="table"; EXPECT=232; LEDGER=""; ROOT="$VS"
+AUDIT="$TOP/docs/port-gap-analysis/audit-json"; LANES="$TOP/docs/port-gap-closure/lanes"; LANEMAP=""
+SELFTEST=0; KEEP=""; XLOG=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --from) SUITE="${2:?--from needs a file}"; shift 2 ;;
+    --mesh) MESH="${2:?--mesh needs a file}"; shift 2 ;;
+    --xfail-from) XLOG="${2:?--xfail-from needs a file}"; shift 2 ;;
+    --label) LABEL="${2:?--label needs text}"; shift 2 ;;
+    --expect) EXPECT="${2:?--expect needs a number}"; shift 2 ;;
+    --ledger) LEDGER="${2:?--ledger needs a file}"; shift 2 ;;
+    --root) ROOT="${2:?--root needs a directory}"; shift 2 ;;
+    --audit-dir) AUDIT="${2:?}"; shift 2 ;;
+    --lanes-dir) LANES="${2:?}"; shift 2 ;;
+    --lane-map) LANEMAP="${2:?}"; shift 2 ;;
+    --keep) KEEP="${2:?--keep needs a directory}"; shift 2 ;;
+    --tsv) MODE=tsv; shift ;;
+    --open) MODE=open; shift ;;
+    --self-test) SELFTEST=1; shift ;;
+    -h|--help) sed -n '2,60p' "$0"; exit 0 ;;
+    *) die "unknown argument: $1 (see the header of this script)" ;;
+  esac
+done
+
+T="$(mktemp -d)"; trap '[ -z "$KEEP" ] || { mkdir -p "$KEEP" && cp -R "$T"/. "$KEEP"/; }; rm -rf "$T"' EXIT
+
+# the default lane map: audit file stem -> lane (the plan's section 3 roster), and per-gap overrides
+default_lane_map() {
+  printf '%s\t%s\n' allocator L03 async-futures L13 atoms-refs-watches L07 auto-parallel-transducers L06 collections-seqs L08 \
+    core-library-census L09 eve-tiers-persistence-network L14 host-interop-tooling L15 jit-backend-semantics L12 \
+    numerics-strings-regex-printing L10 reader-analyzer-macros L11 retirement-epochs L04 tests-and-ledgers L16 threads-workers L05
+  printf '%s\t%s\n' jit-backend-semantics:JIT-01 L01 jit-backend-semantics:JIT-02 L01
+}
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# the universe: key TAB lane TAB id TAB audit-verdict   (key = lane:id)
+build_universe() {
+  local lm="$T/lanemap.tsv" a stem r
+  if [ -n "$LANEMAP" ]; then cp "$LANEMAP" "$lm" || die "cannot read $LANEMAP"; else default_lane_map > "$lm"; fi
+  : > "$T/universe.tsv"
+  [ -d "$AUDIT" ] || die "no audit JSON directory at $AUDIT"
+  for a in "$AUDIT"/audit_*.json; do
+    [ -f "$a" ] || die "no audit_*.json under $AUDIT"
+    stem="${a##*/audit_}"; stem="${stem%.json}"; r="$AUDIT/recheck_$stem.json"
+    # the re-check's corrected verdict per id (id TAB corrected-or-auditor verdict, first word)
+    if [ -f "$r" ]; then
+      awk '
+        function first(s,   t) { split(s, t, /[ "(]/); return t[1] }
+        function flush() { if (id != "") print id "\t" (cor != "" ? cor : aud); id = ""; aud = ""; cor = "" }
+        /^ "verdicts": \[/ { inv = 1; next }
+        inv && /^ \],?$/ { flush(); inv = 0 }
+        inv && /^   "id": "/ { flush(); s = $0; sub(/^   "id": "/, "", s); id = first(s); next }
+        inv && /^   "auditor_verdict": "/ { s = $0; sub(/^   "auditor_verdict": "/, "", s); aud = first(s); next }
+        inv && /^   "corrected_verdict": "/ { s = $0; sub(/^   "corrected_verdict": "/, "", s); cor = first(s); next }
+        END { flush() }' "$r" > "$T/rc.tsv"
+    else : > "$T/rc.tsv"; fi
+    awk -v stem="$stem" -v lm="$lm" -v rc="$T/rc.tsv" '
+      function first(s,   t) { split(s, t, /[ "(]/); return t[1] }
+      BEGIN { while ((getline ln < lm) > 0) { split(ln, f, "\t"); lane[f[1]] = f[2] }
+              while ((getline ln < rc) > 0) { split(ln, f, "\t"); cor[f[1]] = f[2] } }
+      function flush(   l, v) {
+        if (id == "") return
+        l = (stem ":" id in lane) ? lane[stem ":" id] : lane[stem]
+        if (l == "") { print "gap-scoreboard: no lane for " stem " " id " (lane map)" > "/dev/stderr"; bad = 1 }
+        v = (id in cor && cor[id] != "") ? cor[id] : aud
+        print l ":" id "\t" l "\t" id "\t" v; id = ""; aud = ""
+      }
+      /^ "gaps": \[/ { ing = 1; next }
+      ing && /^ \],?$/ { flush(); ing = 0 }
+      ing && /^   "id": "/ { flush(); s = $0; sub(/^   "id": "/, "", s); id = first(s); next }
+      ing && /^   "verdict": "/ { s = $0; sub(/^   "verdict": "/, "", s); aud = first(s); next }
+      END { flush(); exit bad }' "$a" >> "$T/universe.tsv" || die "lane map incomplete for $a"
+  done
+  # the twelve the audit missed: HOST-<n> and RE-14 from the lane docs' "## 0." tables
+  local d lane
+  for d in "$LANES"/L*.md; do
+    [ -f "$d" ] || continue
+    lane="$(basename "$d")"; lane="${lane%%-*}"
+    awk -v lane="$lane" '
+      /^## 0\./ { s = 1; next }
+      /^## / { s = 0 }
+      s && /^\|/ {
+        n = split($0, c, "|"); id = c[2]; gsub(/^ +| +$/, "", id); split(id, t, " "); id = t[1]
+        if (id ~ /^(HOST-[0-9]+|RE-14)$/) { v = c[4]; gsub(/^ +/, "", v); split(v, w, /[ (]/); print lane ":" id "\t" lane "\t" id "\t" w[1] }
+      }' "$d" >> "$T/universe.tsv"
+  done
+  local dup; dup="$(cut -f1 "$T/universe.tsv" | sort | uniq -d | head -n 5 | tr '\n' ' ')"
+  [ -z "$dup" ] || die "the universe repeats a gap (lane:id): $dup"
+}
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# the file states: path TAB STATE TAB ids TAB constraints TAB detail
+suite_states() {  # <suite log or ""> -> suite.tsv (path VERDICT detail) and suite.meta (summary line; haspass; files=N)
+  : > "$T/suite.tsv"; : > "$T/suite.meta"
+  [ -n "$SUITE" ] || return 0
+  [ -f "$SUITE" ] || die "no suite log at $SUITE"
+  awk '
+    /^[ \t]*PASS[ \t]/ { sub(/^[ \t]*PASS[ \t]+/, ""); p = $1; print p "\tPASS\t"; haspass = 1; next }
+    /^[ \t]*FAIL[ \t]/ { l = $0; sub(/^[ \t]*FAIL[ \t]+/, "", l); p = l; sub(/[ \t].*$/, "", p); d = l; sub(/^[^ \t]+[ \t]*/, "", d); print p "\tFAIL\t" substr(d, 1, 110); next }
+    /^[ \t]*WALLED\(/ { l = $0; sub(/^[ \t]*/, "", l); p = l; sub(/^.*[ \t]/, "", p); d = l; sub(/[ \t]+[^ \t]+$/, "", d); print p "\tWALLED\t" substr(d, 1, 110); next }
+    /^VS-TEST: files=/ { sm = $0 }
+    END { print "SUMMARY\t" sm > "/dev/stderr"; print "HASPASS\t" (haspass ? 1 : 0) > "/dev/stderr" }' "$SUITE" > "$T/suite.tsv" 2> "$T/suite.meta"
+}
+mesh_states() {  # -> mesh.tsv (row VERDICT) and prog2rows.tsv (prog TAB row)
+  : > "$T/mesh.tsv"; : > "$T/prog2rows.tsv"; : > "$T/mesh.meta"
+  local py
+  ls "$ROOT/wasm-threads/tests/progs" 2>/dev/null | sed -n 's/\.vs$//p' > "$T/progs.txt"
+  : > "$T/p2r.raw"
+  for py in "$ROOT"/wasm-threads/tests/*.py; do   # run.py and the harnesses it registers (async_futures.py): one row per program
+    [ -f "$py" ] || continue
+    awk -v progs="$T/progs.txt" '
+      BEGIN { while ((getline ln < progs) > 0) isprog[ln] = 1 }
+      function strings(s, row,   m) {
+        while (match(s, /"[A-Za-z0-9_]+"/)) { m = substr(s, RSTART + 1, RLENGTH - 2); if (m in isprog) print m "\t" row; s = substr(s, RSTART + RLENGTH) }
+      }
+      {
+        line = $0
+        n = gsub(/"""/, "\"\"\"", line)           # a docstring delimiter: toggle, and never read inside one
+        if (indoc) { if (n % 2 == 1) indoc = 0; next }
+        if (n % 2 == 1) { indoc = 1; next }
+        if (line ~ /^[ \t]*#/) next
+        if (line ~ /^(@test|test)\("/) {            # a registered row: the decorator or the call form; its body runs on while indented
+          s = line; sub(/^(@test|test)\("/, "", s); cur = s; sub(/".*$/, "", cur); rest = s; sub(/^[^"]*"/, "", rest)
+          strings(rest, cur); mode = "fn"; seendef = 0; next
+        }
+        if (line ~ /^[ \t]+\("[A-Za-z0-9_.-]+", /) { s = line; sub(/^[ \t]+\("/, "", s); nm = s; sub(/".*$/, "", nm); rest = s; sub(/^[^"]*"/, "", rest); strings(rest, nm); mode = ""; next }
+        if (mode == "fn" && line ~ /^def /) { if (seendef) mode = ""; else { seendef = 1; next } }   # its own def; the next def is not its body
+        if (mode == "fn" && line ~ /^[^ \t]/) { mode = ""; next }
+        if (mode == "fn") strings(line, cur)
+      }' "$py" >> "$T/p2r.raw"
+  done
+  sort -u "$T/p2r.raw" > "$T/prog2rows.tsv"
+  [ -n "$MESH" ] || return 0
+  [ -f "$MESH" ] || die "no mesh log at $MESH"
+  awk '/^\[[A-Z]+\] [^ ]+ \(/ { v = $1; gsub(/\[|\]/, "", v); print $2 "\t" v }
+       /^all results as expected on host|UNEXPECTED result\(s\) on host/ { fin = 1 }
+       END { print "FINAL\t" (fin ? 1 : 0) > "/dev/stderr" }' "$MESH" > "$T/mesh.tsv" 2> "$T/mesh.meta"
+}
+
+build_files() {
+  local ledger="$LEDGER"
+  if [ -z "$ledger" ] && [ -f "$TOP/docs/port-gap-closure/coordination/in-source-ledger.tsv" ]; then ledger="$TOP/docs/port-gap-closure/coordination/in-source-ledger.tsv"; fi
+  [ "$ledger" != none ] || ledger=""
+  [ -z "$ledger" ] || [ -f "$ledger" ] || die "no ledger at $ledger"
+  if [ -n "$ledger" ]; then grep -v '^#' "$ledger" | cut -f1 | sed '/^$/d' | sort -u > "$T/ledger.txt"; else : > "$T/ledger.txt"; fi
+  bash "$HERE/check-suite-hygiene" --list "$ROOT" > "$T/headers.tsv" || die "check-suite-hygiene --list failed over $ROOT"
+  local ndisc; ndisc="$(cd "$ROOT" 2>/dev/null && find test -type f \( -name '*.vs' -o -name '*.cljs' \) 2>/dev/null | wc -l)"
+  local nfiles haspass
+  nfiles="$(sed -n 's/^SUMMARY\t.*VS-TEST: files=\([0-9]*\).*/\1/p' "$T/suite.meta" | head -n 1)"
+  haspass="$(sed -n 's/^HASPASS\t//p' "$T/suite.meta" | head -n 1)"
+  printf '%s\t%s\t%s\n' "${nfiles:-}" "${haspass:-0}" "$ndisc" > "$T/suite.counts"
+  : > "$T/xlog.tsv"
+  if [ -n "$XLOG" ]; then
+    [ -f "$XLOG" ] || die "no --xfail-from log at $XLOG"
+    awk '/^[ \t]*PASS[ \t]/ { sub(/^[ \t]*PASS[ \t]+/, ""); print $1 "\tPASS" }' "$XLOG" > "$T/xlog.tsv"
+  fi
+  awk -F'\t' -v suite="$T/suite.tsv" -v mesh="$T/mesh.tsv" -v p2r="$T/prog2rows.tsv" -v led="$T/ledger.txt" \
+      -v nfiles="${nfiles:-}" -v haspass="${haspass:-0}" -v ndisc="$ndisc" -v havesuite="$([ -n "$SUITE" ] && echo 1 || echo 0)" \
+      -v havemesh="$([ -n "$MESH" ] && echo 1 || echo 0)" -v xlog="$T/xlog.tsv" '
+    BEGIN {
+      while ((getline ln < xlog) > 0) { split(ln, f, "\t"); xv[f[1]] = f[2] }
+      while ((getline ln < suite) > 0) { split(ln, f, "\t"); sv[f[1]] = f[2]; sd[f[1]] = f[3] }
+      while ((getline ln < mesh) > 0) { split(ln, f, "\t"); mv[f[1]] = f[2] }
+      while ((getline ln < p2r) > 0) { split(ln, f, "\t"); pr[f[1]] = pr[f[1]] " " f[2] }
+      while ((getline ln < led) > 0) inled[ln] = 1
+      unlisted_pass = (havesuite && !haspass && nfiles != "" && nfiles + 0 == ndisc + 0)
+    }
+    {
+      path = $1; st = ""; det = ""
+      if (path ~ /^test\//) {
+        rel = substr(path, 6)
+        if (rel in sv) { st = sv[rel]; det = sd[rel] } else if (unlisted_pass) st = "PASS"; else st = "NOT-RUN"
+      } else if (path ~ /^test-xfail\//) {
+        rel = substr(path, 12)                      # the --xfail-from log names a file relative to test-xfail/
+        st = ((path in inled) || xv[rel] == "PASS") ? "IN-SOURCE" : "XFAIL"
+      } else if (path ~ /^wasm-threads\/tests\/progs\//) {
+        p = path; sub(/^.*\//, "", p); sub(/\.vs$/, "", p)
+        nrows = split(pr[p], rows, " "); bad = 0; miss = (nrows == 0 || !havemesh); xf = 0; det = ""
+        for (i = 1; i <= nrows; i++) {
+          r = rows[i]; det = det (det == "" ? "" : ",") r
+          if (!(r in mv)) { miss = 1; continue }
+          v = mv[r]
+          if (v == "PASS" || v == "XPASS") continue
+          if (v == "XFAIL") { xf = 1; continue }
+          bad = 1
+        }
+        if (bad) st = "FAIL"; else if (miss) st = "NOT-RUN"; else if (xf) st = (path in inled) ? "IN-SOURCE" : "XFAIL"; else st = "PASS"
+      } else st = "NOT-RUN"
+      print path "\t" st "\t" $2 "\t" $3 "\t" det
+    }' "$T/headers.tsv" > "$T/files.tsv"
+  # ledger rows that match no headed test-xfail / progs file (they close nothing; named, not dropped)
+  awk -F'\t' -v led="$T/ledger.txt" 'BEGIN { while ((getline ln < led) > 0) want[ln] = 1 } $2 == "XFAIL" || $2 == "IN-SOURCE" { seen[$1] = 1 }
+    END { for (p in want) if (!(p in seen)) print p }' "$T/files.tsv" | sort > "$T/orphan.txt"
+}
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# resolve the header ids against the universe and decide each gap: gaps.tsv = id lane audit verdict why ; extras.txt
+decide() {
+  awk -F'\t' -v uni="$T/universe.tsv" -v exw="$T/warn.txt" -v exo="$T/outside.txt" '
+    BEGIN {
+      while ((getline ln < uni) > 0) { split(ln, f, "\t"); n++; key[n] = f[1]; lane[n] = f[2]; id[n] = f[3]; aud[n] = f[4]
+                                       byid[f[3]] = byid[f[3]] " " n }
+    }
+    {
+      path = $1; st = $2; ids = $3; cons = $4
+      nl = 0; cl = ""; s = cons
+      while (match(s, /L[0-9][0-9]\//)) { l = substr(s, RSTART, 3); if (index(cl, l) == 0) cl = cl " " l; s = substr(s, RSTART + RLENGTH) }
+      m = split(ids, tok, " ")
+      for (i = 1; i <= m; i++) {
+        g = tok[i]; if (g == "none") continue
+        if (!(g in byid)) { if (!(g in outs)) { outs[g] = 1; out_n++; outl = outl (outl == "" ? "" : " ") g }; continue }
+        k = split(byid[g], cand, " ")
+        pick = 0; npick = 0
+        if (k == 1) { pick = cand[1]; npick = 1 }
+        else {
+          for (j = 1; j <= k; j++) if (index(cl, " " lane[cand[j]]) > 0 || index(cl, lane[cand[j]] "/") > 0) { pick = cand[j]; npick++ }
+          if (npick != 1) { warn = warn (warn == "" ? "" : " ") path ":" g; npick = 0 }
+        }
+        for (j = 1; j <= k; j++) {
+          c = cand[j]
+          if (npick == 1 && c != pick) continue
+          files[c] = files[c] " " path "=" st
+          nf[c]++; if (st == "PASS") np[c]++; else if (st == "IN-SOURCE") ni[c]++
+        }
+      }
+    }
+    END {
+      for (c = 1; c <= n; c++) {
+        v = aud[c]; why = ""
+        if (nf[c] == 0) why = "no header names it"
+        else { why = files[c]; sub(/^ /, "", why) }       # files.tsv is path-sorted, so the list is too
+        if (v == "by-ruling") verdict = "by ruling"
+        else if (nf[c] > 0 && np[c] == nf[c]) verdict = "closed and shipped"
+        else if (nf[c] > 0 && np[c] + ni[c] == nf[c] && ni[c] > 0) verdict = "closed in source"
+        else if (v == "closed" && nf[c] == 0) verdict = "closed, untested"
+        else verdict = "open"
+        if (nf[c] == 0 && v == "by-ruling") why = "-"
+        print id[c] "\t" lane[c] "\t" v "\t" verdict "\t" why
+      }
+      print warn > exw; print outl > exo; print out_n + 0 >> exo
+    }' "$T/files.tsv" > "$T/gaps.tsv"
+}
+
+# ---------------------------------------------------------------------------------------------------------------------------
+render_table() {  # gaps.tsv -> the table, lane rows, unpinned ids, sum line
+  local sumline
+  awk -F'\t' -v label="${LABEL:-landing}" -v expect="$EXPECT" -v suitemeta="$T/suite.meta" -v meshfile="$T/mesh.tsv" \
+      -v havemesh="$([ -n "$MESH" ] && echo 1 || echo 0)" -v warnf="$T/warn.txt" -v outf="$T/outside.txt" -v counts="$T/suite.counts" -v meshmeta="$T/mesh.meta" -v orphanf="$T/orphan.txt" '
+    function row(name, a, b) { printf "| %s | %s | %s |\n", name, a, b }
+    { n++; id[n] = $1; lane[n] = $2; au[n] = $3; vd[n] = $4; why[n] = $5; cnt[$1]++; lanes[$2] = 1 }
+    END {
+      sm = ""; while ((getline ln < suitemeta) > 0) if (ln ~ /^SUMMARY\t/) { sm = ln; sub(/^SUMMARY\t/, "", sm); sub(/^VS-TEST: /, "", sm) }
+      if (sm == "") sm = "none"
+      mr = 0; while ((getline ln < meshfile) > 0) mr++
+      mfin = 1; while ((getline ln < meshmeta) > 0) if (ln ~ /^FINAL\t0/) mfin = 0
+      printf "GAP-SCOREBOARD %s: %d gaps; suite log %s; mesh log %s\n\n", label, n, sm, (havemesh ? mr " rows" : "none")
+      for (i = 1; i <= n; i++) {
+        a = au[i]; AUD[a]++
+        v = vd[i]
+        if (v == "closed and shipped") L["shipped"]++
+        else if (v == "closed in source") L["source"]++
+        else if (v == "by ruling") L["ruling"]++
+        else if (v == "closed, untested") L["untested"]++
+        else if (a == "closed-in-source-not-shipped") L["cis"]++
+        else if (a == "partial") L["partial"]++
+        else if (a == "test-only") L["testonly"]++
+        else if (a == "wrong") L["wrong"]++
+        else if (a == "unaddressed") L["unaddressed"]++
+        else if (a == "closed") L["closedreg"]++
+        else L["other:" a]++
+      }
+      printf "| verdict | audit | %s |\n|---|---|---|\n", label
+      row("closed and shipped", AUD["closed"] + 0, L["shipped"] + 0)
+      row("closed, no test names it (audit verdict)", 0, L["untested"] + 0)
+      row("closed in source, not shipped", AUD["closed-in-source-not-shipped"] + 0, L["source"] + L["cis"])
+      row("partial", AUD["partial"] + 0, L["partial"] + 0)
+      row("test-only", AUD["test-only"] + 0, L["testonly"] + 0)
+      row("wrong", AUD["wrong"] + 0, L["wrong"] + 0)
+      row("unaddressed", AUD["unaddressed"] + 0, L["unaddressed"] + 0)
+      row("by ruling", AUD["by-ruling"] + 0, L["ruling"] + 0)
+      if (L["closedreg"] > 0) row("closed per the audit, a test naming it is not green", 0, L["closedreg"])
+      for (k in L) if (k ~ /^other:/) row("audit verdict " substr(k, 7), 0, L[k])
+      row("**total**", "**" n "**", "**" n "**")
+      printf "\n| lane | gaps | closed and shipped | closed in source | by ruling | closed, untested | open |\n|---|---|---|---|---|---|---|\n"
+      m = 0; for (l in lanes) ln_[++m] = l
+      for (q = 2; q <= m; q++) { x = ln_[q]; r = q - 1; while (r >= 1 && ln_[r] > x) { ln_[r + 1] = ln_[r]; r-- } ln_[r + 1] = x }
+      for (q = 1; q <= m; q++) {
+        l = ln_[q]; g = s_ = c_ = r_ = u_ = o_ = 0
+        for (i = 1; i <= n; i++) if (lane[i] == l) { g++; v = vd[i]
+          if (v == "closed and shipped") s_++; else if (v == "closed in source") c_++; else if (v == "by ruling") r_++
+          else if (v == "closed, untested") u_++; else o_++ }
+        printf "| %s | %d | %d | %d | %d | %d | %d |\n", l, g, s_, c_, r_, u_, o_
+        TG += g; TS += s_; TC += c_; TR += r_; TU += u_; TO += o_
+      }
+      printf "| **all** | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** |\n", TG, TS, TC, TR, TU, TO
+      nh = 0; hl = ""
+      for (i = 1; i <= n; i++) if (why[i] == "no header names it" || (why[i] == "-" )) { nh++; hl = hl " " id[i] (cnt[id[i]] > 1 ? "(" lane[i] ")" : "") }
+      printf "\nno header names (%d):%s\n", nh, hl
+      ol = ""; on = 0; while ((getline ln < outf) > 0) { on++; if (on == 1) ol = ln; else oc = ln }
+      printf "header ids outside the universe (%d):%s\n", oc + 0, (ol == "" ? "" : " " ol)
+      wl = ""; while ((getline ln < warnf) > 0) { wl = ln; break }
+      if (wl != "") { nw = split(wl, ww, " "); printf "WARN ambiguous header ids, counted against every candidate gap (%d): %s\n", nw, wl }
+      cn = ""; while ((getline ln < counts) > 0) cn = ln
+      split(cn, cc, "\t")
+      if (cc[1] != "" && cc[2] == 0 && cc[1] + 0 != cc[3] + 0) printf "WARN the log says files=%s but the tree discovers %s under vs/test: files the log does not name are NOT-RUN\n", cc[1], cc[3]
+      no = 0; ol2 = ""; while ((getline ln < orphanf) > 0) { no++; ol2 = ol2 " " ln }
+      if (no > 0) printf "WARN ledger rows matching no headed test-xfail/progs file in the XFAIL state (%d), closing nothing:%s\n", no, ol2
+      if (havemesh && !mfin) printf "WARN the mesh log has no final line (the run is incomplete): the rows it has not reached are NOT-RUN\n"
+      st = (n == expect) ? "SUM OK" : "SUM MISMATCH"
+      printf "ROWS: %d of %d expected: %s\n", n, expect, st
+      exit (n == expect ? 0 : 1)
+    }' "$T/gaps.tsv"
+}
+
+render_open() {  # the open list as markdown rows: gap | lane | audit verdict | why it is not closed and shipped | the failing command
+  awk -F'\t' -v files="$T/files.tsv" '
+    BEGIN { while ((getline ln < files) > 0) { split(ln, f, "\t"); det[f[1]] = f[5] } }
+    function base(p,   b) { b = p; sub(/^.*\//, "", b); sub(/\.(vs|cljs|clj|cljc)$/, "", b); return b }
+    function dir2(p,   d) { d = p; sub(/^test-xfail\//, "", d); sub(/\/.*$/, "", d); return d }
+    function add(set, key, val) { if (index(" " set[key] " ", " " val " ") == 0) set[key] = set[key] (set[key] == "" ? "" : " ") val }
+    $4 != "closed and shipped" && $4 != "by ruling" {   # open, closed in source (waits for its move), closed-untested (needs its test)
+      delete cnt; delete nm; delete xd; delete tp; delete pr; nstates = ""; fr = ""
+      if ($5 == "no header names it") { printf "| %s | %s | %s | no test names it | none: write the pinning test (lane %s section 0) |\n", $1, $2, $3, $2; next }
+      m = split($5, fl, " ")
+      for (i = 1; i <= m; i++) { split(fl[i], pe, "="); p = pe[1]; st = pe[2]
+        if (st == "PASS") continue
+        cnt[st]++; if (cnt[st] == 1) nstates = nstates " " st
+        if (p ~ /^test\//) { add(tp, "v", base(p)); if (st == "FAIL" || st == "WALLED") { d = det[p]; if (length(d) > 70) d = substr(d, 1, 70) "..."; fr = fr (fr == "" ? "" : "; ") base(p) " (" d ")" } }
+        else if (p ~ /^test-xfail\//) add(xd, dir2(p), base(p))
+        else { r = det[p]; gsub(/,/, " ", r); if (r == "") add(pr, "none", base(p)); else add(pr, "rows", r) }
+      }
+      reason = ""; n = split(nstates, ns, " "); for (i = 1; i <= n; i++) reason = reason (reason == "" ? "" : ", ") cnt[ns[i]] " " ns[i]
+      if (fr != "") reason = reason ": " fr
+      c = ""
+      if (tp["v"] != "") { pat = tp["v"]; gsub(/ /, "\\|", pat); c = c (c == "" ? "" : "; ") "`vs test -v \047" pat "\047`" }
+      for (d in xd) { pat = xd[d]; gsub(/ /, "\\|", pat); c = c (c == "" ? "" : "; ") "`VS_TEST_DIR=test-xfail/" d " vs test -v \047" pat "\047`" }
+      if (pr["rows"] != "") c = c (c == "" ? "" : "; ") "`python3 wasm-threads/tests/run.py --host wasmtime --only " pr["rows"] "`"
+      if (pr["none"] != "") c = c (c == "" ? "" : "; ") "no run.py row names prog " pr["none"]
+      printf "| %s | %s | %s | %s | %s |\n", $1, $2, $3, reason, c
+    }' "$T/gaps.tsv"
+}
+
+# ---------------------------------------------------------------------------------------------------------------------------
+measure_default() {  # no --from: re-measure first (documented; never run by --self-test)
+  command -v vs >/dev/null 2>&1 || die "the default run needs the installed vs on PATH (or pass --from SUITE.log)"
+  mkdir -p "$T/run"
+  echo "gap-scoreboard: re-measuring: vs test --jobs 3 (the full suite)" >&2
+  ( cd "$ROOT" && vs test --jobs 3 ) > "$T/run/suite.log" 2>&1 || true
+  SUITE="$T/run/suite.log"
+  if [ -z "$MESH" ] && [ -f "$ROOT/wasm-threads/tests/run.py" ]; then
+    echo "gap-scoreboard: re-measuring: run.py --no-perf --host wasmtime (the mesh harness)" >&2
+    python3 "$ROOT/wasm-threads/tests/run.py" --no-perf --host wasmtime > "$T/run/mesh.log" 2>&1 || true
+    MESH="$T/run/mesh.log"
+  fi
+}
+
+run_all() {
+  build_universe
+  suite_states
+  mesh_states
+  build_files
+  decide
+}
+
+# ---------------------------------------------------------------------------------------------------------------------------
+if [ "$SELFTEST" = 1 ]; then
+  FX="$HERE/gap-scoreboard-fixture"; bad=0
+  [ -d "$FX" ] || die "no fixture at $FX"
+  me="$HERE/gap-scoreboard"
+  common=(--root "$FX/vs" --audit-dir "$FX/audit-json" --lanes-dir "$FX/lanes" --lane-map "$FX/lane-map.tsv" --ledger "$FX/ledger.tsv"
+          --from "$FX/suite-log.txt" --mesh "$FX/mesh-log.txt" --label fixture --expect 14)
+  if bash "$me" "${common[@]}" --tsv > "$T/got.tsv" 2> "$T/got.err" && diff -u "$FX/expected.tsv" "$T/got.tsv" > "$T/diff.tsv"; then
+    echo "gap-scoreboard self-test: the fixture's 14 gaps map to the expected verdicts (closed and shipped, closed in source, open, by ruling, untested, mesh PASS/XFAIL, the shared id by constraint lane) (ok)"
+  else echo "gap-scoreboard self-test: the --tsv rows differ from expected.tsv:" >&2; cat "$T/got.err" "$T/diff.tsv" 2>/dev/null | head -n 40 >&2; bad=1; fi
+  if bash "$me" "${common[@]}" > "$T/got.txt" 2>> "$T/got.err" && diff -u "$FX/expected-table.txt" "$T/got.txt" > "$T/diff.txt"; then
+    echo "gap-scoreboard self-test: the table, the lane rows and the sum line equal expected-table.txt (ok)"
+  else echo "gap-scoreboard self-test: the table differs from expected-table.txt:" >&2; head -n 40 "$T/diff.txt" >&2; bad=1; fi
+  wrong=("${common[@]}"); wrong[${#wrong[@]}-1]=15
+  if bash "$me" "${wrong[@]}" > "$T/w.txt" 2>&1; then echo "gap-scoreboard self-test: a wrong --expect was NOT refused" >&2; bad=1
+  elif grep -q 'ROWS: 14 of 15 expected: SUM MISMATCH' "$T/w.txt"; then echo "gap-scoreboard self-test: a universe that is not --expect rows exits 1 naming the sum (ok)"
+  else echo "gap-scoreboard self-test: a wrong --expect exited non-zero without the sum line" >&2; bad=1; fi
+  # without the mesh log every prog is NOT-RUN and without the ledger the xfail file stays open: nothing is closed by absence
+  if bash "$me" --root "$FX/vs" --audit-dir "$FX/audit-json" --lanes-dir "$FX/lanes" --lane-map "$FX/lane-map.tsv" \
+        --from "$FX/suite-log.txt" --ledger none --label fixture --expect 14 --tsv > "$T/n.tsv" 2>&1 \
+     && grep -q '^FX-09	L99	partial	open	wasm-threads/tests/progs/mesh_ok.vs=NOT-RUN$' "$T/n.tsv" \
+     && grep -q '^FX-02	L99	partial	open	test-xfail/lane/xfail_test.vs=XFAIL$' "$T/n.tsv"; then
+    echo "gap-scoreboard self-test: with no mesh log a prog is NOT-RUN and with no ledger an xfail file is XFAIL: neither closes its gap (ok)"
+  else echo "gap-scoreboard self-test: absence of the mesh log / ledger closed a gap or the rows are wrong" >&2; head -n 20 "$T/n.tsv" >&2; bad=1; fi
+  # a test-xfail file the landed builder runs green (--xfail-from) is IN-SOURCE without a ledger row; one it runs red stays XFAIL
+  printf '  PASS    lane/unlisted_test.vs  (2 passed, 0 failed)\n  FAIL    lane/xfail_test.vs  (1 passed, 1 failed)\nVS-TEST: files=2 pass=1 fail=1 walled=0\n' > "$T/x.log"
+  if bash "$me" --root "$FX/vs" --audit-dir "$FX/audit-json" --lanes-dir "$FX/lanes" --lane-map "$FX/lane-map.tsv" \
+        --from "$FX/suite-log.txt" --ledger none --xfail-from "$T/x.log" --label fixture --expect 14 --tsv > "$T/x.tsv" 2>&1 \
+     && grep -q '^FX-06	L99	test-only	closed in source	test-xfail/lane/unlisted_test.vs=IN-SOURCE$' "$T/x.tsv" \
+     && grep -q '^FX-02	L99	partial	open	test-xfail/lane/xfail_test.vs=XFAIL$' "$T/x.tsv"; then
+    echo "gap-scoreboard self-test: --xfail-from: a test-xfail file green on the landed builder is IN-SOURCE, a red one stays XFAIL (ok)"
+  else echo "gap-scoreboard self-test: --xfail-from rows are wrong" >&2; head -n 20 "$T/x.tsv" >&2; bad=1; fi
+  [ "$bad" = 0 ] && echo "GAP-SCOREBOARD SELF-TEST: OK" || echo "GAP-SCOREBOARD SELF-TEST: FAIL" >&2
+  exit "$bad"
+fi
+
+[ -d "$ROOT" ] || die "no vs root at $ROOT"
+[ -n "$SUITE" ] || measure_default
+run_all
+case "$MODE" in
+  tsv)   cat "$T/gaps.tsv"; n="$(wc -l < "$T/gaps.tsv")"; [ "$n" -eq "$EXPECT" ] ;;
+  open)  render_open ;;
+  table) render_table ;;
+esac

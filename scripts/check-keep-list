@@ -1,0 +1,406 @@
+#!/usr/bin/env bash
+# check-keep-list — the thread-id setter keys gate (L02 C5, C6, C7).
+#
+# Every name the link writes is a key built byte by byte in boot.vs: (wasm/set! V (lk_alloc L n)) followed by
+# i64/i32-store16/i32-store8 stores into V. This gate decodes EVERY such site in boot.vs and fails on:
+#   1. a key that is not exactly one of the eleven expected names (the alloc_set_current_threaddi_ and
+#      vec_transient_set_current_threadid misspellings are this class): the four thread-id setters, rq_drain,
+#      alloc_release_thread_pages, and the keystream surface ks_sync / ks_enable / ks_enabled / ks_disable (L14 C7,
+#      L05 C12), and the main thread's release tally_thread_release (U5.2: kept, and found once by `link`'s
+#      program driver, which calls it before proc_exit; never exported). A key shorter than its last i64 store is zero-extended by that store (ks_sync: 7 bytes, one i64
+#      store); lk_alloc hands out 8-byte-aligned blocks, so the zero byte past the key lies inside its block and is
+#      not part of the key — a nonzero byte there, or a store past the block, is the key's own defect;
+#   2. a length that disagrees with the decoded bytes: the lk_alloc length, the st_find length of a find site,
+#      the o_bytes length of an emit site, the lk_exp_sz length in the export-section size;
+#   3. a missing site: lk_host_roots must hold all eleven keys once (the keep-list, shared by the core link and
+#      the pair link: C6); link (the program link's export writer) must hold, for each of the four setters, for
+#      ks_sync (the mesh transform's worker-adopt hook; exported when the template carries it) and for the
+#      worker-exit release hook alloc_release_thread_pages (L03 C19; exported when its row is carried), one find
+#      site (st_find) and one emit site (o_bytes) (C7 as superseded by ABI I1, C9): the core is a SHIPPED artifact
+#      and exports exactly `memory` and `_start` (vs/docs/abi.md I1; the manifest writer's `core` verb refused a
+#      core exporting 6 — chain9 on 38c38e0f6, 2026-10-13), so lk_core_sections holds no such site;
+#   4. an exported key (the four setters, ks_sync, alloc_release_thread_pages) with no lk_exp_sz term in a
+#      writer's export-section size, or a term whose length is not its key's.
+# The sites are classified by what follows them: st_find -> find (root, in lk_host_roots), o_bytes -> emit.
+#
+# Kernel exports: every expected name must also be an export of the kernel module — read from the kernel's SOURCES,
+# the source of truth kernel-rebuild splices, never from the binary: kernel.vs's `body` splice list names the child
+# modules (`<alias>/body`, aliases from its :require); a `(wasm/defn NAME …)` of a spliced module exports under
+# NAME, or under the string of its `{:export "wire-name"}`, unless it is `wasm/defn-` or says `{:export false}`
+# (vs.wasm.transpile resolve-fn-export?). Each expected name must be defined exactly once, as an export. Distinct
+# defns are distinct functions of the module and a defn is never an import, so no function-index fact is needed
+# from the binary. The sources are src/vs/kernel/wasm/ unless a directory is given; --no-sources skips the check.
+#
+# check-keep-list --exports <module.wasm> [--threaded]   the C7 gate line for a LANDED core, a gen-1 core or a
+#   linked threaded program, read from the module's SEALED SYMBOL TABLE (<stem>.symtab beside it, vs/docs/abi.md),
+#   through the symtab tool (vs/toolchain/symtab.vs `rows`, compiled once a run with vs/bin/vs): a module with no
+#   sealed sidecar, or one sealed for other bytes, is refused. A setter is a table row (any kind) whose key's last
+#   segment (after `/`, `.` or `--`) is its name; every setter present under its exact name (a misspelled neighbour
+#   fails), each with a function index, distinct, none an import's (the module's import count). Without
+#   --threaded a table with no setter rows passes with a note (a link whose template carries no setter rows
+#   has none); with --threaded the four are required, and rq_drain is not (kept, not exported); alloc_release_thread_pages
+#   is exported by a program link whose row is carried (L03 C19) but is not required here (a link without the row exports none).
+#
+# check-keep-list --self-test   plants (boot.vs bytes, lengths, a missing site; a kernel source that drops, privatizes
+#   or misspells a setter; symbol-table rows that misspell, share an index, hit an import, or lack a setter) must
+#   each read FAIL and the live sources must read OK. Needs no wasm.
+#
+# Exit 0 OK · 1 violation (each printed) · 2 usage/error (a module with no sealed table is refused with 2).
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+BOOT="$VS/src/vs/kernel/wasm/boot.vs"
+KSRC="$VS/src/vs/kernel/wasm"
+MODE=keys; MODULE=""; THREADED=0
+usage() { echo "usage: check-keep-list [<kernel source dir> | --no-sources | --exports <module.wasm> [--threaded] | --self-test]" >&2; exit 2; }
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --no-sources|--no-wasm) KSRC="" ;;
+    --exports) MODE=exports; shift; [ $# -gt 0 ] || usage; MODULE="$1" ;;
+    --threaded) THREADED=1 ;;
+    --self-test) MODE=selftest ;;
+    -*) usage ;;
+    *) KSRC="$1" ;;
+  esac
+  shift
+done
+
+python3 -I - "$VS" "$BOOT" "$KSRC" "$MODE" "$THREADED" "$MODULE" << 'PYEOF'
+import os, re, subprocess, sys, tempfile, shutil, hashlib
+
+vs_dir, boot_path, ksrc, mode, threaded, module = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5] == "1", sys.argv[6]
+
+# name -> length. The four setters, ks_sync and the worker-exit release hook alloc_release_thread_pages are exported by a
+# program link (ks_sync only when its template carries it, the hook only when its row is carried); rq_drain and the
+# keystream's explicit-override surface are kept only.
+SETTERS = {"vec_set_current_thread_id": 25, "vec_transient_set_current_thread_id": 35,
+           "sarr_set_current_thread_id": 26, "alloc_set_current_thread_id": 27}
+LINK_EXPORTS = dict(SETTERS, ks_sync=7, alloc_release_thread_pages=26)
+KEPT = {"rq_drain": 8, "alloc_release_thread_pages": 26, "ks_enable": 9, "ks_enabled": 10, "ks_disable": 10,
+        "tally_thread_release": 20}
+EXPECTED = dict(LINK_EXPORTS); EXPECTED.update(KEPT)
+WRITERS = ("lk_host_roots", "lk_core_sections", "link")
+
+# ── the link's key sites in boot.vs ───────────────────────────────────────────────────────────────────────────────
+STORE = re.compile(r'^\s*\((wasm/i64-store|wasm/i32-store16|wasm/i32-store8) ([A-Za-z_]+) (.*?)(?: :offset (\d+))?\)\s*(?:;;.*)?$')
+ALLOC = re.compile(r'^\s*\(wasm/set! ([A-Za-z_]+) \(lk_alloc L (\d+)\)\)')
+
+def store_bytes(op, rest):
+    if op == "wasm/i64-store":
+        m = re.search(r'\(wasm/i64-const "0x([0-9a-f]+)"\)', rest)
+        return bytes.fromhex(m.group(1).zfill(16))[::-1] if m else b""
+    m = re.search(r'0x([0-9a-f]+)', rest)
+    if not m: return b""
+    return bytes.fromhex(m.group(1).zfill(4 if op == "wasm/i32-store16" else 2))[::-1]
+
+def key_sites(lines):
+    """-> [(defn, line no, key, alloc len, kind, follow len)] for the link's key writers"""
+    defn_of, cur = [], None
+    for ln in lines:
+        m = re.match(r'^\s*\(wasm/defn-? ([A-Za-z_0-9]+)', ln)
+        if m: cur = m.group(1)
+        defn_of.append(cur)
+    sites = []
+    for i, ln in enumerate(lines):
+        m = ALLOC.match(ln)
+        if not m: continue
+        var, n = m.group(1), int(m.group(2))
+        buf, j = {}, i + 1
+        while j < len(lines):
+            s = STORE.match(lines[j])
+            if not s or s.group(2) != var: break
+            off = int(s.group(4) or 0)
+            for k, b in enumerate(store_bytes(s.group(1), s.group(3))): buf[off + k] = b
+            j += 1
+        if not buf: continue
+        raw = bytes(buf.get(k, 0) for k in range(max(buf) + 1))
+        # a key shorter than its last i64 store (ks_sync: 7 bytes) is zero-extended by it: lk_alloc rounds every block
+        # up to 8 bytes, so the zero pad lies inside the block and is no part of the key
+        if n < len(raw) <= (n + 7) // 8 * 8 and not any(raw[n:]): raw = raw[:n]
+        key = raw.decode("ascii", "replace")
+        # what follows: st_find L var <len> ... (find / keep-list root) or o_bytes L var <len> (emit)
+        nxt, kind, flen = " ".join(lines[j:j + 2]), "?", None
+        mf = re.search(r'st_find L %s (\d+) ' % re.escape(var), nxt)
+        mo = re.search(r'o_bytes L %s (\d+)\)' % re.escape(var), nxt)
+        if mf: kind, flen = "find", int(mf.group(1))
+        elif mo: kind, flen = "emit", int(mo.group(1))
+        # only the link's key writers: other defns build unrelated strings the same way
+        if defn_of[i] in WRITERS and kind != "?":
+            sites.append((defn_of[i], i + 1, key, n, kind, flen))
+    return sites
+
+def check_boot(lines):
+    """-> (fails, sites)"""
+    sites = key_sites(lines)
+    fails = []
+    for (d, ln, key, n, kind, flen) in sites:
+        where = "%s (boot.vs:%d)" % (d, ln)
+        if key not in EXPECTED:
+            fails.append("%s: misspelled/unknown key %r (decoded %d bytes, lk_alloc %d)" % (where, key, len(key), n)); continue
+        if len(key) != n: fails.append("%s: key %r decodes to %d bytes but lk_alloc is %d" % (where, key, len(key), n))
+        if flen != len(key): fails.append("%s: key %r is %d bytes but its %s length is %d" % (where, key, len(key), kind, flen))
+    roots = [k for (d, ln, k, n, kd, fl) in sites if d == "lk_host_roots"]
+    if not roots: fails.append("lk_host_roots has no key sites (renamed? the gate reads that defn)")
+    for nm in EXPECTED:
+        if roots.count(nm) != 1: fails.append("lk_host_roots: key %r occurs %d times (want 1: the keep-list is shared by both links)" % (nm, roots.count(nm)))
+    for d in ("link",):
+        for nm in LINK_EXPORTS:
+            for kd in ("find", "emit"):
+                c = [k for (dd, ln, k, n, k2, fl) in sites if dd == d and k == nm and k2 == kd]
+                if len(c) != 1: fails.append("%s: exported key %r has %d %s site(s) (want 1)" % (d, nm, len(c), kd))
+    # the export-section size arithmetic carries one lk_exp_sz term per program-link export, with that key's length
+    text = "\n".join(lines)
+    for d in ("link",):
+        m = re.search(r'\(wasm/defn-? %s\b(.*?)(?=\n     \(wasm/defn)' % d, text, re.S)
+        body = m.group(1) if m else ""
+        terms = sorted(int(x) for x in re.findall(r'lk_exp_sz (\d+) ', body))
+        if terms != sorted(LINK_EXPORTS.values()):
+            fails.append("%s: export-section size terms lk_exp_sz %s != the exported keys' lengths %s" % (d, terms, sorted(LINK_EXPORTS.values())))
+    return fails, sites
+
+# ── the kernel's exports, from its sources ────────────────────────────────────────────────────────────────────────
+DEFN = re.compile(r'\(wasm/defn(-?)[ \t]+([^\s\[\]\{\}\(\)]+)[ \t\r\n]*(\{[^}]*\})?')
+
+def read_sources(kdir):
+    """-> ({file name: text}, [(file name, var)]): kernel.vs and every module it splices, and the splice list — each
+    `<alias>/<var>` of kernel.vs's module-body, the alias a :require'd namespace's file"""
+    kp = os.path.join(kdir, "kernel.vs")
+    if not os.path.exists(kp): raise ValueError("no kernel.vs in %s" % kdir)
+    texts = {"kernel.vs": open(kp).read()}
+    code = "\n".join(l.split(";;")[0] for l in texts["kernel.vs"].split("\n"))
+    alias = {m.group(2): m.group(1) for m in re.finditer(r'\[vs\.kernel\.wasm\.([A-Za-z0-9_\-]+)\s+:as\s+([A-Za-z0-9_\-]+)\]', code)}
+    splices = []
+    for a, v in re.findall(r'(?<![A-Za-z0-9_\-])([A-Za-z0-9_\-]+)/([A-Za-z0-9_\-]*body)\b', code):
+        if a not in alias: continue
+        ns = alias[a]
+        for cand in (ns + ".vs", ns.replace("-", "_") + ".vs"):
+            if os.path.exists(os.path.join(kdir, cand)):
+                texts.setdefault(cand, open(os.path.join(kdir, cand)).read())
+                if (cand, v) not in splices: splices.append((cand, v))
+                break
+        else:
+            raise ValueError("kernel.vs splices %s/%s but no %s.vs (or %s.vs) is in %s" % (a, v, ns, ns.replace("-", "_"), kdir))
+    if not splices: raise ValueError("kernel.vs splices no module (`<alias>/body`): the gate reads that list")
+    return texts, splices
+
+TOPDEF = re.compile(r'^\(def-?[ \t]+(?:\^\S+[ \t]+)*([^\s\(\)\[\]\{\}]+)', re.M)
+
+def splice_region(text, var):
+    """the text of top-level `(def var …)` and, transitively, of every other top-level def of the file its code
+    names (kernel-body = body + lifecycle-globals + lifecycle) — comments dropped"""
+    marks = [(m.start(), m.group(1)) for m in TOPDEF.finditer(text)]
+    forms = {}
+    for i, (st, nm) in enumerate(marks):
+        en = marks[i + 1][0] if i + 1 < len(marks) else len(text)
+        forms[nm] = text[st:en]
+    if var not in forms: raise ValueError("no top-level (def %s …) to splice" % var)
+    out, todo, seen = [], [var], set()
+    while todo:
+        nm = todo.pop()
+        if nm in seen: continue
+        seen.add(nm)
+        code = "\n".join(re.sub(r';.*$', '', l) for l in forms[nm].split("\n"))
+        out.append(code)
+        for other in forms:
+            if other not in seen and re.search(r'(?<![\w\-/.])%s(?![\w\-/.])' % re.escape(other), code): todo.append(other)
+    return "\n".join(out)
+
+def kernel_exports(texts, splices):
+    """-> {wire name: [(file, line, defn name)]} over the spliced modules' forms"""
+    out = {}
+    for f, var in splices:
+        try: t = splice_region(texts[f], var)
+        except ValueError as e: raise ValueError("%s: %s" % (f, e))
+        for m in DEFN.finditer(t):
+            if m.group(1) == "-": continue                                    # wasm/defn- is never exported
+            opts, name = m.group(3) or "", m.group(2)
+            if re.search(r':export\s+false\b', opts): continue
+            sm = re.search(r':export\s+"([^"]*)"', opts)
+            out.setdefault(sm.group(1) if sm else name, []).append((f, t.count("\n", 0, m.start()) + 1, name))
+    return out
+
+def check_kernel(src):
+    ex, fails = kernel_exports(*src), []
+    for nm in EXPECTED:
+        d = ex.get(nm, [])
+        if not d: fails.append("key %r is not an export of the kernel sources (no public (wasm/defn %s …) in a module kernel.vs splices)" % (nm, nm))
+        elif len(d) > 1: fails.append("key %r is defined %d times in the kernel sources: %s" % (nm, len(d), ", ".join("%s:%d" % (f, l) for f, l, _ in d)))
+    return fails
+
+# ── a module's sealed symbol table, through the symtab tool ───────────────────────────────────────────────────────
+WT = ["wasmtime", "run", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W", "max-wasm-stack=67108864"]
+
+class Refused(Exception): pass
+
+def symtab_rows(module):
+    """-> ([row tuples], import count) from <stem>.symtab beside the module, sealed for exactly these bytes"""
+    if not os.path.exists(module): raise Refused("%s: no such module" % module)
+    side = (module[:-5] if module.endswith(".wasm") else module) + ".symtab"
+    if not os.path.exists(side): raise Refused("%s: no sealed symbol table (%s) beside the module" % (module, os.path.basename(side)))
+    sha = hashlib.sha256(open(module, "rb").read()).hexdigest()
+    tmp = tempfile.mkdtemp(prefix="check-keep-list.")
+    try:
+        tool = os.path.join(tmp, "symtab.wasm")
+        c = subprocess.run([os.path.join(vs_dir, "bin", "vs"), "compile", os.path.join(vs_dir, "toolchain", "symtab.vs"), "-o", tool],
+                           capture_output=True, text=True, timeout=300)
+        if c.returncode != 0 or not os.path.exists(tool):
+            raise Refused("vs compile toolchain/symtab.vs exited %d: %s" % (c.returncode, (c.stdout + c.stderr)[-300:]))
+        def run(*a):
+            p = subprocess.run(WT + ["--dir", "/::/", tool] + list(a), capture_output=True, timeout=120)
+            return p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr.decode("utf-8", "replace")
+        rc, out, err = run("flags", os.path.abspath(side), sha)
+        if rc != 0: raise Refused("%s: %s" % (os.path.basename(side), (out + err).strip()[-300:]))
+        rc, out, err = run("rows", os.path.abspath(side))
+        if rc != 0: raise Refused("symtab rows %s: %s" % (os.path.basename(side), (out + err).strip()[-300:]))
+    finally:
+        shutil.rmtree(tmp, True)
+    rows = [tuple(l.split("\t")) for l in out.split("\n") if l.strip()]
+    imp = subprocess.run(["wasm-objdump", "-x", "-j", "Import", module], capture_output=True, text=True)
+    if imp.returncode != 0: raise Refused("wasm-objdump failed on %s: %s" % (module, imp.stderr.strip()[-200:]))
+    return rows, len(re.findall(r'- func\[\d+\] ', imp.stdout))
+
+def judge_exports(rows, nimp, threaded):
+    """-> (fails, ok message) for the C7 line over a table's rows (kind key n funcidx typeidx params sig flags extra)"""
+    fails, got = [], {}
+    for r in rows:
+        if len(r) < 4: fails.append("malformed row %r" % (r,)); continue
+        key = r[1]; tail = re.split(r'/|\.|--', key)[-1]
+        if "set_current_thread" in tail:
+            got.setdefault(tail, set()).add(int(r[3]) if re.fullmatch(r'-?\d+', r[3]) else None)
+    for nm in got:
+        if nm not in SETTERS: fails.append("row key %r is not a setter name (misspelled?)" % nm)
+    if not any(n in got for n in SETTERS) and not threaded and not fails:
+        return [], "OK (no setter row in the sealed table: the module's template carried no setter rows)"
+    for nm in SETTERS:
+        if nm not in got: fails.append("setter %r has no row" % nm)
+    for nm in SETTERS:
+        idx = got.get(nm, set())
+        if len(idx) > 1: fails.append("setter %r has rows with %d different function indices: %s" % (nm, len(idx), sorted(i for i in idx if i is not None)))
+        for i in idx:
+            if i is None or i < 0: fails.append("setter %r row has no function index" % nm)
+            elif i < nimp: fails.append("setter %r is function %d, an IMPORT (func imports: %d)" % (nm, i, nimp))
+    flat = [i for nm in SETTERS for i in sorted(got.get(nm, ())) if i is not None and i >= 0]
+    if len(set(flat)) != len(flat): fails.append("setter rows share a function index: %s" % sorted(flat))
+    return fails, "OK (%d setter rows, distinct, none an import; indices %s)" % (len(flat), sorted(flat))
+
+# ── the self-test ─────────────────────────────────────────────────────────────────────────────────────────────────
+def self_test():
+    lines = open(boot_path).read().split("\n")
+    texts, splices = read_sources(ksrc or os.path.dirname(boot_path))
+    res, bad = [], 0
+    def expect(label, fails, want_fail):
+        nonlocal bad
+        got = bool(fails)
+        ok = got == want_fail
+        res.append((label, "FAIL" if got else "OK", ok))
+        if not ok: bad += 1
+    f, sites = check_boot(lines)
+    expect("baseline boot.vs", f, False)
+    expect("baseline kernel sources", check_kernel((texts, splices)), False)
+    # boot.vs plants
+    ln = next(s for s in sites if s[0] == "link" and s[2] == "alloc_set_current_thread_id" and s[4] == "emit")[1] - 1
+    m = list(lines); del m[ln + 1]
+    expect("boot: a key's first store dropped (truncated key)", check_boot(m)[0], True)
+    m = list(lines); m[ln] = re.sub(r'lk_alloc L \d+', 'lk_alloc L 28', m[ln])
+    expect("boot: lk_alloc length 28 for a 27-byte key", check_boot(m)[0], True)
+    m = list(lines); del m[ln]
+    expect("boot: a setter's emit site missing", check_boot(m)[0], True)
+    k = next(s for s in sites if s[0] == "lk_host_roots" and s[2] == "rq_drain")[1] - 1
+    m = list(lines); del m[k]
+    expect("boot: the rq_drain keep-list root missing", check_boot(m)[0], True)
+    # the keystream surface (L14 C7 / L05 C12)
+    def site(d, nm, kd): return next(s for s in sites if s[0] == d and s[2] == nm and s[4] == kd)[1] - 1
+    for nm in ("ks_sync", "ks_enable", "ks_enabled", "ks_disable"):
+        m = list(lines); del m[site("lk_host_roots", nm, "find")]
+        expect("boot: the %s keep-list root missing" % nm, check_boot(m)[0], True)
+    k = site("lk_host_roots", "ks_sync", "find")
+    m = list(lines); m[k + 1] = m[k + 1].replace("0x00636e79735f736b", "0x01636e79735f736b")
+    expect("boot: ks_sync's zero pad byte nonzero (an 8-byte key in a 7-byte alloc)", check_boot(m)[0], True)
+    m = list(lines); m[k + 1] = m[k + 1].replace("0x00636e79735f736b", "0x00636e79735f736a")
+    expect("boot: ks_sync misspelled (ks_sjnc)", check_boot(m)[0], True)
+    k = site("lk_host_roots", "ks_disable", "find")
+    m = list(lines); m[k + 2] = m[k + 2].replace("0x656c", "0x656d")
+    expect("boot: ks_disable misspelled (ks_disabm)", check_boot(m)[0], True)
+    k = site("link", "ks_sync", "emit")
+    m = list(lines); del m[k]
+    expect("boot: ks_sync's emit site missing in link", check_boot(m)[0], True)
+    k = site("link", "ks_sync", "find")
+    m = list(lines); del m[k]
+    expect("boot: ks_sync's find site missing in link", check_boot(m)[0], True)
+    sz = next(i for i, l in enumerate(lines) if "(lk_exp_sz 7 ksy)" in l)
+    m = list(lines); m[sz] = m[sz].replace("(lk_exp_sz 7 ksy)", "0")
+    expect("boot: ks_sync's lk_exp_sz term dropped from link's export-section size", check_boot(m)[0], True)
+    m = list(lines); m[sz] = m[sz].replace("(lk_exp_sz 7 ksy)", "(lk_exp_sz 8 ksy)")
+    expect("boot: ks_sync's lk_exp_sz term with another key's length", check_boot(m)[0], True)
+    # the worker-exit release hook (L03 C19): a program link exports it when its row is carried
+    m = list(lines); del m[site("lk_host_roots", "alloc_release_thread_pages", "find")]
+    expect("boot: the alloc_release_thread_pages keep-list root missing", check_boot(m)[0], True)
+    k = site("link", "alloc_release_thread_pages", "emit")
+    m = list(lines); del m[k]
+    expect("boot: alloc_release_thread_pages' emit site missing in link", check_boot(m)[0], True)
+    k = site("link", "alloc_release_thread_pages", "find")
+    m = list(lines); del m[k]
+    expect("boot: alloc_release_thread_pages' find site missing in link", check_boot(m)[0], True)
+    sz = next(i for i, l in enumerate(lines) if "(lk_exp_sz 26 srel)" in l)
+    m = list(lines); m[sz] = m[sz].replace("(lk_exp_sz 26 srel)", "0")
+    expect("boot: alloc_release_thread_pages' lk_exp_sz term dropped from link's export-section size", check_boot(m)[0], True)
+    m = list(lines); m[sz] = m[sz].replace("(lk_exp_sz 26 srel)", "(lk_exp_sz 27 srel)")
+    expect("boot: alloc_release_thread_pages' lk_exp_sz term with another key's length", check_boot(m)[0], True)
+    # kernel-source plants
+    for label, a, old, new in (("a setter's defn misspelled (alloc_set_current_threaddi_)", "alloc.vs", "(wasm/defn alloc_set_current_thread_id", "(wasm/defn alloc_set_current_threaddi_"),
+                               ("a setter's defn made private", "alloc.vs", "(wasm/defn alloc_set_current_thread_id", "(wasm/defn- alloc_set_current_thread_id"),
+                               ("a kept name {:export false}", "alloc.vs", "(wasm/defn rq_drain [page]", "(wasm/defn rq_drain {:export false} [page]"),
+                               ("a setter exported under another name", "alloc.vs", "(wasm/defn alloc_release_thread_pages", "(wasm/defn alloc_release_thread_pages {:export \"alloc-release\"}"),
+                               ("ks_sync's defn made private", "ks.vs", "(wasm/defn ks_sync {:export true", "(wasm/defn- ks_sync {:export true"),
+                               ("ks_enable exported under another name", "ks.vs", "(wasm/defn ks_enable {:export true", "(wasm/defn ks_enable {:export \"ks-enable\""),
+                               ("ks_disable misspelled (ks_disabel)", "ks.vs", "(wasm/defn ks_disable {:export true", "(wasm/defn ks_disabel {:export true")):
+        t = dict(texts)
+        if a not in t or old not in t[a]: res.append(("source plant %s: pattern absent" % label, "?", False)); bad += 1; continue
+        t[a] = t[a].replace(old, new, 1)
+        expect("kernel: " + label, check_kernel((t, splices)), True)
+    # the splice list loses sarr: its setter is no longer a kernel export
+    expect("kernel: sarr.vs no longer spliced (sarr_set_current_thread_id gone)", check_kernel((texts, [x for x in splices if x[0] != "sarr.vs"])), True)
+    # symbol-table row plants (kind key n funcidx typeidx params sig flags extra)
+    def rows(names, base=100): return [("member", "k/" + nm, "255", str(base + i), "0", "0", "plain", "0", "0") for i, nm in enumerate(names)]
+    good = rows(list(SETTERS))
+    expect("rows: four setters, distinct, past the imports", judge_exports(good, 19, True)[0], False)
+    expect("rows: no setter rows, not threaded", judge_exports([], 19, False)[0], False)
+    expect("rows: no setter rows, --threaded", judge_exports([], 19, True)[0], True)
+    r = list(good); r[1] = ("member", "k/vec_transient_set_current_threadid") + r[1][2:]
+    expect("rows: vec_transient_set_current_threadid (misspelled)", judge_exports(r, 19, True)[0], True)
+    r = list(good); r[2] = r[2][:3] + (good[0][3],) + r[2][4:]
+    expect("rows: two setters share a function index", judge_exports(r, 19, True)[0], True)
+    expect("rows: a setter is an import's index", judge_exports(rows(list(SETTERS), 17), 19, True)[0], True)
+    r = list(good); r[0] = r[0][:3] + ("-1",) + r[0][4:]
+    expect("rows: a setter row with no function", judge_exports(r, 19, True)[0], True)
+    expect("rows: three setters, --threaded", judge_exports(good[:3], 19, True)[0], True)
+    expect("rows: a lone misspelled setter, not threaded", judge_exports(rows(["alloc_set_current_threaddi_"]), 19, False)[0], True)
+    for label, st, ok in res: print("  plant %-62s -> %s%s" % (label, st, "" if ok else "   <-- NOT AS EXPECTED"))
+    if bad:
+        print("check-keep-list --self-test: FAIL (%d of %d did not read as planted)" % (bad, len(res))); sys.exit(1)
+    print("check-keep-list --self-test: PASS (%d checks: the live sources read OK, every plant reads FAIL)" % len(res)); sys.exit(0)
+
+def main():
+    if mode == "selftest": self_test()
+    if mode == "exports":
+        try: rows, nimp = symtab_rows(module)
+        except Refused as e:
+            print("check-keep-list --exports: REFUSED\n  %s" % e); sys.exit(2)
+        fails, msg = judge_exports(rows, nimp, threaded)
+        if fails:
+            print("check-keep-list --exports: FAIL")
+            for f in fails: print("  " + f)
+            sys.exit(1)
+        print("check-keep-list --exports: %s [read from %s: %d rows, %d func imports]" % (msg, os.path.basename(module)[:-5] + ".symtab" if module.endswith(".wasm") else module, len(rows), nimp))
+        sys.exit(0)
+    fails, sites = check_boot(open(boot_path).read().split("\n"))
+    if ksrc:
+        try: fails += check_kernel(read_sources(ksrc))
+        except ValueError as e: print("check-keep-list: FAIL\n  %s" % e); sys.exit(1)
+    if fails:
+        print("check-keep-list: FAIL")
+        for f in fails: print("  " + f)
+        sys.exit(1)
+    print("check-keep-list: OK (%d key sites decoded across %s; %d names, lengths and sizes verified%s)" % (
+        len(sites), "/".join(sorted({s[0] for s in sites})), len(EXPECTED), "; all exported by the kernel sources (" + "/".join(ksrc.rstrip("/").split("/")[-2:]) + "/*.vs, kernel.vs splice list)" if ksrc else ""))
+main()
+PYEOF

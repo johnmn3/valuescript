@@ -1,0 +1,12 @@
++
+<
+form-count
+form-list?
+form-map?
+form-nth
+form-vector?
+vs.analyzer/auto-kw?
+vs.analyzer/form-set?
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

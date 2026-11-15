@@ -1,0 +1,8 @@
+=
+not
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer/cljs-lowering?
+vs.analyzer/text-chars-ns?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

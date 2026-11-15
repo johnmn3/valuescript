@@ -1,0 +1,41 @@
+vs-record 1
+name vs.analyzer/vs-variant-lower-chain
+source src/vs/analyzer.vs
+span sha256:3a9c47bf61e0fc2b13ab2dfd1e62a16307e4fd5bc65d3d26b37eaf6fa91d04b6 2454
+module fn fn.wasm sha256:054117e178c5dd5f8b5bda6fd733492c0aff9fbdbf70822889f5e354b12464bc 2211 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.analyzer/wit-cases"
+leaf fn 2 "form-count"
+leaf fn 3 "throw"
+leaf fn 4 "js/Error."
+leaf fn 5 "variant "
+leaf fn 6 "vs.analyzer/wit-name"
+leaf fn 7 ": invalid tag"
+leaf fn 8 "str"
+leaf fn 9 "vs.analyzer/accumulator-2"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.analyzer/wit-payload"
+leaf fn 12 "vs.analyzer/wit-kind"
+leaf fn 13 "wasm-memory-write-s32"
+leaf fn 14 "vs.analyzer/accumulator-4"
+leaf fn 15 "void"
+leaf fn 16 "values-equal"
+leaf fn 17 "prim"
+leaf fn 18 "vs.analyzer/vs-prim-write-fn"
+leaf fn 19 "vs.analyzer/accumulator-3"
+leaf fn 20 "do"
+leaf fn 21 "+"
+leaf fn 22 "_sL"
+leaf fn 23 "_"
+leaf fn 24 "if"
+leaf fn 25 ">"
+leaf fn 26 "/:"
+leaf fn 27 ": string payload exceeds "
+leaf fn 28 "-byte scratch budget"
+leaf fn 29 "let"
+leaf fn 30 "wasm-memory-encode-utf8"
+leaf fn 31 "="
+leaf fn 32 ":"
+inline vs.analyzer/vs-kw
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

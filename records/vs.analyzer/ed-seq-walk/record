@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/ed-seq-walk
+source src/vs/analyzer.vs
+span sha256:0bf221bf17c2d10cfb60b0176d421af57c3ab23265496492e5e643864febc65f 1676
+module fn fn.wasm sha256:4d5569b8ade49450701ef7b7b58c5c5ecd8ebbf584a136326887f569d39aa53e 2555 kind=1
+leaf fn 0 "vec__"
+leaf fn 1 "str"
+leaf fn 2 "vs.analyzer/reader-symbol"
+leaf fn 3 "seq__"
+leaf fn 4 "js-length"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/accumulator-1"
+leaf fn 7 "seq"
+leaf fn 8 "clojure.core"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/__vs-jsConcat"
+leaf fn 12 "js-nth"
+leaf fn 13 "&"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.analyzer/ed-go"
+leaf fn 16 "name"
+leaf fn 17 "as"
+leaf fn 18 "first__"
+leaf fn 19 "first"
+leaf fn 20 "next"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

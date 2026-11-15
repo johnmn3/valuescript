@@ -1,0 +1,5 @@
+nil?
+vs.jit-wasm/w7i-rd-pre-self
+vs.jit-wasm/w7i-rd-pre-slot
+vs.jit-wasm/w7i-wu-reduce
+vs.macros/defn-core

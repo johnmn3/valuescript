@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# check-unresolved-callees [<module.wasm> [<allow-file>]] — gate 12 of gate-battery: the landed builder's call sites bound
+# to a name-throwing stub are exactly the DECLARED ones (vs/.unresolved-callees: each name with its class and reason).
+#
+# THE LINK binds a direct call of a leaf `<ns>/<name>` that resolves nowhere — no program def, no override, no ground row,
+# no member, no alias — to the shared adapter `DIRECT/throw-<n>` (boot.vs $lk_dres, its last arm), so a misspelling such as
+# `vs.cf.kv/-page` for `page` shipped and tripped `RUN-TRIP form <k> <name>` only when the call RAN. A PROGRAM link now
+# NAMES such a leaf on stderr (boot.vs lk_unres_row: the kernel prints, the link goes on; the launcher's policy refuses it
+# under VS_UNRESOLVED=strict, vs-wasm-leg link_err_policy); a PAIR link (the chain's generations) keeps serving later windows, so the
+# shipped builder and every generation carry some, and this measures them: a name NOT on the list fails (a callee no
+# module defines — a misspelling, or a retired host primitive newly called), a listed name no site is bound to any more
+# fails as STALE (the list only shrinks). The tool is vs/toolchain/unresolved.vs — the module's bytes and its names file
+# alone, compiled by the shipped builder and run by wasmtime; its header has the reading, scripts/vs-wasm-leg the contract.
+# Prints the tool's rows and `UNRESOLVED-CALLEES: sites=<s> names=<n> allowed=<a> stale=<t> -> CLEAN|…`; exit 0 only CLEAN.
+#
+# LANDING COUPLING: the list is read against the COMMITTED builder, so this gate reads STALE the moment a landed builder
+# carries vs.core/struct-get-arm (the TREE line) and fails on any NEW stub name a landed generation introduces — the
+# landing / integration commit edits vs/.unresolved-callees in the same change (its header; vs/docs/build.md "Landing a new
+# artifact"; vs/toolchain/README.md "Landing and the declared list").
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VSDIR="$(cd "$HERE/.." && pwd)"
+M="$(cd "$(dirname "${1:-$VSDIR/src/vs/kernel/wasm/valuescript.wasm}")" && pwd)/$(basename "${1:-$VSDIR/src/vs/kernel/wasm/valuescript.wasm}")"
+ALLOW="$(cd "$(dirname "${2:-$VSDIR/.unresolved-callees}")" && pwd)/$(basename "${2:-$VSDIR/.unresolved-callees}")"
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+"$VSDIR/bin/vs" compile "$VSDIR/toolchain/unresolved.vs" -o "$T/unresolved.wasm" > "$T/compile.log" 2>&1 \
+  && [ -s "$T/unresolved.wasm" ] || { echo "check-unresolved-callees: FATAL compiling toolchain/unresolved.vs"; tail -5 "$T/compile.log"; exit 1; }
+wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /::/ "$T/unresolved.wasm" \
+  "$M" "${M%.wasm}.names" "$ALLOW"

@@ -1,0 +1,18 @@
+vs-record 1
+name vs.wasm.encode/vt
+source src/vs/wasm/encode.vs
+span sha256:0475390a44f4ad5b532c3fb8348e981acb4720979f11fad1175f813478b662d0 157
+module fn fn.wasm sha256:aa83e2ddeec32a932954d5d79cd5736c634aef099a5030cd14e076c58343e227 991 kind=1
+leaf fn 0 "vs.core/rt-kwblk?"
+leaf fn 1 "vs.core/rt-kw-text"
+leaf fn 2 "\x02:i32"
+leaf fn 3 "values-equal"
+leaf fn 4 "\x02:i64"
+leaf fn 5 "\x02:f32"
+leaf fn 6 "\x02:f64"
+leaf fn 7 "kernel-onedefn: value type "
+leaf fn 8 "str"
+leaf fn 9 "throw-error"
+inline vs.wasm.encode/kwv
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

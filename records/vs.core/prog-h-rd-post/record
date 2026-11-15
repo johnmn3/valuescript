@@ -1,0 +1,62 @@
+vs-record 1
+name vs.core/prog-h-rd-post
+source src/vs/core.vs
+span sha256:abbf8a2b91090d1db12786db4bc534ef17fa7cd1593258fea376741486602920 937
+module fn fn.wasm sha256:ea91406ea152a66cb6c2d7667ce5328a3edb85e396bf80e9c55bc802a1c10af9 5801 kind=1
+leaf fn 0 "vs.core/rt-klist?"
+leaf fn 1 "vs.core/prog--first"
+leaf fn 2 "vs.core/rt-sym?"
+leaf fn 3 "vs.core/prog--name--1"
+leaf fn 4 "syntax-quote"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/prog--namespace--1"
+leaf fn 7 "clojure.core"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "vs.core/prog-h-rd-post"
+leaf fn 10 "vs.core/rt-map0"
+leaf fn 11 "vs.core/rt-volatile-new"
+leaf fn 12 "vs.core/prog-h-sq"
+leaf fn 13 "--rc"
+leaf fn 14 "vs.reader"
+leaf fn 15 "vs.core/prog-h-rc-of"
+leaf fn 16 "--tagged"
+leaf fn 17 "vs.core/prog-h-rd-tagged"
+leaf fn 18 "prog-h-record-lit"
+leaf fn 19 "vs.core"
+leaf fn 20 "vs.core/prog-h-record-lit"
+leaf fn 21 "vs.core/rt-accnew"
+leaf fn 22 "vs.core/prog--seq"
+leaf fn 23 "vs.core/rt-nil?"
+leaf fn 24 "vs.core/rt-accpush"
+leaf fn 25 "vs.core/prog--next"
+leaf fn 26 "vs.core/rt-acclist"
+leaf fn 27 "vs.core/prog-h-rd-keep-meta"
+leaf fn 28 "vs.core/prog-h-pred-uvec?"
+leaf fn 29 "vs.core/rt-accvec"
+leaf fn 30 "vs.core/rt-map?"
+leaf fn 31 "vs.core/rt-sorted?"
+leaf fn 32 "vs.core/rt-set?"
+leaf fn 33 "\x02:vs-type"
+leaf fn 34 "vs.core/rt-nil"
+leaf fn 35 "vs.core/-c2-get3"
+leaf fn 36 "vs.core/rt-raw?"
+leaf fn 37 "vs.core/rt-str?"
+leaf fn 38 "vs.core/rt-kw?"
+leaf fn 39 "/"
+leaf fn 40 "vs.core/rt-str-find"
+leaf fn 41 "clojure.core/Delay"
+leaf fn 42 " vs-record "
+leaf fn 43 "vs.core/rt-scat"
+leaf fn 44 "vs.core/rt-var-find"
+leaf fn 45 "vs.core/rt-vec0"
+leaf fn 46 "vs.core/rt-setof"
+leaf fn 47 "vs.core/prog--conj"
+leaf fn 48 "vs.core/prog-h-rd-post-map"
+inline vs.core/prog--vector?--1
+inline vs.core/prog-h-host-obj?
+inline vs.core/prog-h-rd-head?
+inline vs.core/prog-h-rd-post-seq
+inline vs.core/prog-h-rd-post-set
+inline vs.core/prog-h-rec-fields
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

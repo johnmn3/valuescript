@@ -1,0 +1,14 @@
+<
+inc
+vs.jit-wasm/ir-set-count
+vs.jit-wasm/set-item
+vs.jit-wasm/uni-set-off
+vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/w6-emit-host-operand
+vs.jit-wasm/w6-mt-host
+vs.jit-wasm/wu-fi-d1
+vs.jit-wasm/wu-fi-vc
+vs.jit-wasm/wu-fi-vj
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core
+vs.macros/when-core

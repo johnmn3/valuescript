@@ -1,0 +1,30 @@
+vs-record 1
+name vs.core/prog-h-default-imports
+source src/vs/core.vs
+span sha256:41923c0f2b93cf157c1bf763a72da68d2a31ea743602682c6bc25381c5f070c1 2256
+module fn fn.wasm sha256:b8e69b5e90dcea428ad9ecc330e5982d03935beed57d23038e5f9bd4aa7de022 2992 kind=1
+leaf fn 0 " vs-default-imports"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "Boolean Byte Character Class ClassLoader clojure.lang.Compiler Double Enum Float InheritableThreadLocal Integer Long Math Number Object Package Process ProcessBuilder Runtime RuntimePermission SecurityManager Short StackTraceElement StrictMath String StringBuffer StringBuilder System Thread ThreadGroup ThreadLocal Throwable Void Appendable CharSequence Cloneable Comparable Iterable Readable Runnable java.util.concurrent.Callable java.math.BigInteger java.math.BigDecimal ArithmeticException ArrayIndexOutOfBoundsException ArrayStoreException ClassCastException ClassNotFoundException CloneNotSupportedException EnumConstantNotPresentException Exception IllegalAccessException IllegalArgumentException IllegalMonitorStateException IllegalStateException IllegalThreadStateException IndexOutOfBoundsException InstantiationException InterruptedException NegativeArraySizeException NoSuchFieldException NoSuchMethodException NullPointerException NumberFormatException RuntimeException SecurityException StringIndexOutOfBoundsException TypeNotPresentException UnsupportedOperationException AbstractMethodError AssertionError ClassCircularityError ClassFormatError Error ExceptionInInitializerError IllegalAccessError IncompatibleClassChangeError InstantiationError InternalError LinkageError NoClassDefFoundError NoSuchFieldError NoSuchMethodError OutOfMemoryError StackOverflowError ThreadDeath UnknownError UnsatisfiedLinkError UnsupportedClassVersionError VerifyError VirtualMachineError Thread$UncaughtExceptionHandler Thread$State Deprecated Override SuppressWarnings"
+leaf fn 4 " "
+leaf fn 5 "vs.core/rt-cs-split"
+leaf fn 6 "vs.core/rt-vcount"
+leaf fn 7 "vs.core/rt-map0"
+leaf fn 8 "vs.core/rt-seqat"
+leaf fn 9 "."
+leaf fn 10 "vs.core/rt-str-find-last"
+leaf fn 11 "vs.core/rt-strlen"
+leaf fn 12 "vs.core/rt-ssub"
+leaf fn 13 "java.lang."
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 "vs.core/rt-nil"
+leaf fn 16 "vs.core/rt-mksym2"
+leaf fn 17 "\x02:vs-type"
+leaf fn 18 "java.lang.Class"
+leaf fn 19 "\x02:name"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "vs.core/rt-passoc"
+leaf fn 22 "vs.core/rt-var-set!"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.macros/-last-segment
+source src/vs/macros.vs
+span sha256:fd76b8e65fd634af3da1b50e430bbd8e1d5a9ab4ce76fd2145ac17a544568260 92
+module fn fn.wasm sha256:d1ab5fe3cedf2b7a35c95e31b875aa35c17224519c6fc5801dbb6d20712e3efd 509 kind=1
+leaf fn 0 "lastIndexOf"
+leaf fn 1 "/"
+leaf fn 2 "slice"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

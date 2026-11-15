@@ -1,0 +1,5 @@
+records 10 10
+name diffs 0 []
+leaf-list diffs 1 [(5, 'fx.core/greet')]
+code diffs (leaf immediates masked) 5 [(2, 'fx.core/big'), (4, 'clo-b851fb5db20cd247'), (5, 'fx.core/greet'), (8, 'fx.core/twice'), (9, 'fx.core/table')]
+rc=0

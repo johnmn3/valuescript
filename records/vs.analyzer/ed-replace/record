@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/ed-replace
+source src/vs/analyzer.vs
+span sha256:799a63edeb2522db6cedfb67a4ddc123890ada9c17e9cf7933d56e9f419040a9 1424
+module fn fn.wasm sha256:f2b2ab80f95873346a4272b8d9389ff98880eedc55ae97270aab322bd66a4d65 2520 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "form-count"
+leaf fn 5 "get"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer/accumulator-4"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "let*"
+leaf fn 11 "vs.analyzer/reader-symbol"
+leaf fn 12 "vs.analyzer/accumulator-2"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "if"
+leaf fn 15 "nil?"
+leaf fn 16 "vs.analyzer/accumulator-3"
+leaf fn 17 "vs.analyzer/accumulator-1"
+leaf fn 18 "vs.analyzer/__vs-jsConcat"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

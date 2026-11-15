@@ -1,0 +1,5 @@
+vs.core/prog-h-agent-send
+vs.core/rt-seqat
+vs.core/rt-vcount
+vs.core/rt-vslice
+vs.macros/defn-core

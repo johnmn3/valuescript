@@ -1,0 +1,22 @@
+== fn
+vs-pos 1 relative
+345 2 2 11 2 19 vs.analyzer-scope/-nx
+419 2 2 3 8 9
+421 2 3 15 3 35 vs.analyzer-scope/-truthy-str?
+741 2 3 11 3 46
+751 2 2 3 8 9
+753 2 4 5 5 157
+830 2 4 50 4 73
+902 2 4 32 5 156 vs.analyzer-scope/-list-append-off
+904 2 5 90 5 102 vs.analyzer-scope/-nsmod-new
+927 2 5 77 5 119 vs.analyzer-scope/-nsmod-mid!
+1351 2 5 63 5 133 vs.analyzer-scope/-nsmod-head!
+1748 2 5 50 5 155 vs.analyzer-scope/-nsmod-tail
+2543 2 4 32 5 156 vs.analyzer-scope/-list-append-off
+3422 2 4 5 5 157
+3445 2 2 3 8 9
+3530 2 6 13 6 39 vs.analyzer-scope/nsc-add-alias!
+3798 2 2 3 8 9
+3801 2 7 5 7 37
+3814 2 2 3 8 9
+3826 0 0 0 0 0

@@ -1,0 +1,10 @@
+=
+type-byte
+vs.core/coll-lazy?
+vs.core/coll-node?
+vs.core/coll-nth-total
+vs.core/nth-carrier
+vs.core/nth-list
+vs.core/vector-nth-arm
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,15 @@
++
+<
+deref
+form-count
+form-nth
+nil?
+reset!
+vs.analyzer/accumulator-4
+vs.analyzer/leg-fields
+vs.analyzer/make-list
+vs.analyzer/mx-acc-from
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.macros/-leg-layout
+vs.macros/defn-core

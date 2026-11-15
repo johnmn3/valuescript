@@ -1,0 +1,5 @@
+vs.core/prog--try-runtime
+vs.core/rt-nil
+vs.macros/defn-core
+vs.reader/read-string-all
+vs.reader/set-read-mode!

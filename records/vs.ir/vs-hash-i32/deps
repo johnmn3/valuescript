@@ -1,0 +1,5 @@
+bit-and
+unsigned-bit-shift-right
+vs.ir/ir-hashbuf-u8
+vs.macros/defn-core
+vs.macros/or-core

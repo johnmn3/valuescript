@@ -1,0 +1,5 @@
+<
+vs.jit-wasm/call-self-slot
+vs.jit-wasm/w5-emit-call
+vs.jit-wasm/w5-emit-self-call
+vs.macros/defn-core

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/redef-call-form
+source src/vs/analyzer.vs
+span sha256:b39e4c4e320c91def5912e02163717095dc184799915dd4ff8e43d285d59f686 326
+module fn fn.wasm sha256:9a76cad2c7b259c142803cbbe0bc61a5020a9d456f2be43061a9a985f9afb719 616 kind=1
+leaf fn 0 "var-get"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "var"
+leaf fn 4 "vs.analyzer/reader-symbol"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "vs.analyzer/accumulator-1"
+leaf fn 8 "vs.analyzer/form-slice"
+leaf fn 9 "vs.analyzer/__vs-jsConcat"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

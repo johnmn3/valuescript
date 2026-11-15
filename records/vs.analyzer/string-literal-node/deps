@@ -1,0 +1,6 @@
+>
+count
+vs.analyzer/long-str-chunk
+vs.analyzer/long-string-node
+vs.analyzer/make-literal-node
+vs.macros/defn-core

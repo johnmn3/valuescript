@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# bake_tag_probe/run — L14 follow-up unit 0: does the bake's own module reader (vs.toolchain.bake/read-module, the
+# input contract every module of the cut passes through: bake-cut -> bake.vs bodies/emit) accept
+#   (1) a boot-side module that IMPORTS an exception tag (the ruling's "kernel exports the tag; boot/program-runtime
+#       import it"),
+#   (2) a kernel-side module that DEFINES (and exports) a tag of the boot's $gap shape and throws it,
+#   (3) a boot-side module that declares its own tag (today's shape: boot.vs / vars.vs / program_runtime.vs)?
+# and does its body walk (vs.toolchain.wasm reduce-sites, the walk every rewrite-body goes through) carry `throw`?
+# Run from anywhere; needs wat2wasm, wasmtime and the Node that runs vs/bin/vs on PATH. Prints READ-MODULE / WALK lines.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"; VS="$(cd "$HERE/../../.." && pwd)"
+W="${1:-$(mktemp -d)}"; mkdir -p "$W"
+for f in boot_tagimp kernel_tag boot_tagdecl; do wat2wasm --enable-threads --enable-exceptions "$HERE/$f.wat" -o "$W/$f.wasm"; done
+cp "$HERE/probe.prog" "$W/probe.vs"   # .prog: not a test file the suite would discover
+"$VS/bin/vs" compile "$W/probe.vs" -o "$W/probe.wasm" > "$W/compile.log" 2>&1 || { tail -5 "$W/compile.log"; exit 1; }
+( cd "$W" && wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$W::/" probe.wasm )

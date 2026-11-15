@@ -1,0 +1,15 @@
+vs-record 1
+name vs.macros/-cmp-name?
+source src/vs/macros.vs
+span sha256:5625b956fbd3044374a67f8c4d46386ce291a295c255a4125958de2f82a2862d 223
+module fn fn.wasm sha256:4bc010a6048e07b1f2aa84102422bf677e619c118dea00501f1f7dc75c909b5f 2728 kind=1
+leaf fn 0 "<"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "<="
+leaf fn 3 ">"
+leaf fn 4 ">="
+leaf fn 5 "="
+leaf fn 6 "not="
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,34 @@
+vs-record 1
+name vs.jit.runtime-abi/wretclo-module-for
+source src/vs/jit/runtime_abi.vs
+span sha256:202ef5b1e37b85d30be9de326f2d7f9934afe6f0c80f9a53c23d162545a97162 2151
+module fn fn.wasm sha256:0e3bbe9a571d809595a669641773752454b5d8edfdedcba2716687d78bb0f466 2372 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/emit-gap"
+leaf fn 4 "vs.jit-wasm/closed-count"
+leaf fn 5 "params"
+leaf fn 6 "vs.jit-wasm/ir-count"
+leaf fn 7 "greater-than"
+leaf fn 8 "vs.jit-wasm/closed-at"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "vs.jit-wasm/w4-params-dense?"
+leaf fn 11 "vs.jit.wasm-builder/header"
+leaf fn 12 "vs.jit-wasm/w5-vec-fill"
+leaf fn 13 "vs.jit.wasm-builder/type-section-many"
+leaf fn 14 "vs.jit.wasm-builder/func-section-many"
+leaf fn 15 "vs.jit.wasm-builder/export-clo-entry"
+leaf fn 16 "vs.jit.wasm-builder/code-section-begin"
+leaf fn 17 "vs.jit.wasm-builder/func-body-begin"
+leaf fn 18 "vs.jit-wasm/wretclo-cap-env"
+leaf fn 19 "vs.jit-wasm/w6-mt-host"
+leaf fn 20 "vs.jit-wasm/w5-emit-as"
+leaf fn 21 "vs.jit.wasm-builder/func-body-end"
+leaf fn 22 "vs.jit.wasm-builder/local-get"
+leaf fn 23 "vs.jit.wasm-builder/code-section-end"
+leaf fn 24 "\x02:emitted"
+inline vs.jit.runtime-abi/ir-body
+inline vs.jit.runtime-abi/param-count
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

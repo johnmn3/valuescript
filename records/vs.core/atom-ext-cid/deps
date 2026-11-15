@@ -1,0 +1,16 @@
++
+<
+js/kr.runtime_box_i32
+unsigned-bit-shift-right
+vs.core/-atom?
+vs.core/prog-h-throwable
+vs.core/rt-byte
+vs.core/rt-extcid-core
+vs.core/rt-extcid-f-active
+vs.core/rt-extcid-flags-off
+vs.core/rt-extcid-inner-off
+vs.core/rt-extcid-version
+vs.core/rt-extcid-version-off
+vs.core/rt-strleaf
+vs.core/rt-strput
+vs.macros/defn-core

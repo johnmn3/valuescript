@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-hold
+source src/vs/jit_wasm.vs
+span sha256:ebcaa87b9b42c152d4d9198289eb113a14f91ec510c798f885c3b4b08ebf22f2 141
+module fn fn.wasm sha256:6d0cfe85639a961cde3f439eb5c2c80e34a77b89ae212d37dd0c87888f9baea0 548 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-call"
+inline vs.jit-wasm/w5-hold-fi
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

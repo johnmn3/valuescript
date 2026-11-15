@@ -1,0 +1,96 @@
+; KE-2 C2 / C4 — scalars, two values a line (run-values; kernel_values.py reads the subset). The number kinds of VS's two
+; models, strings at every UTF-8 width, chars, keywords and symbols with and without a namespace, nil and booleans.
+; integers: a raw scalar, its boundary (65535 / 65536: VS's raw-scalar band), int32's edges, past int32, past 2^53, a long's edges
+0 0
+1 1
+1 2
+-1 -1
+65535 65535
+65536 65536
+2147483647 2147483647
+2147483648 2147483648
+-2147483648 -2147483648
+-2147483649 -2147483649
+9007199254740993 9007199254740993
+9007199254740993 9007199254740992
+9223372036854775807 9223372036854775807
+-9223372036854775808 -9223372036854775808
+; doubles: integral and not, signed zero, NaN, the infinities, a subnormal, the extremes
+1.0 1.0
+1.5 1.5
+0.1 0.1
+0.0 -0.0
+-0.0 -0.0
+##NaN ##NaN
+##Inf ##Inf
+##-Inf ##Inf
+4.9E-324 4.9E-324
+1.7976931348623157E308 1.7976931348623157E308
+2147483648.0 2147483648.0
+; across the categories (Numbers.equal: one category, one value)
+1 1.0
+0 0.0
+2147483648 2147483648.0
+1 1N
+1N 1N
+9223372036854775808N 9223372036854775808N
+-9223372036854775809N -9223372036854775809N
+1/2 1/2
+2/4 1/2
+1/2 0.5
+1/3 2/6
+1.5M 1.5M
+1.50M 1.5M
+1M 1
+1M 1N
+0.0M 0M
+1.5M 1.5
+; strings at every UTF-8 width: 1 (ASCII), 2 (é), 3 (€, 中), 4 (😀: a surrogate pair in a JVM string)
+"" ""
+"a" "a"
+"a" "b"
+"ab" "abc"
+"hello world" "hello world"
+"é" "é"
+"é" "e"
+"€" "€"
+"中文" "中文"
+"😀" "😀"
+"a😀b" "a😀b"
+"é€😀" "é€😀"
+; chars
+\a \a
+\a \b
+\é \é
+\€ \€
+\a "a"
+\newline \newline
+; keywords and symbols, with and without a namespace
+:a :a
+:a :b
+:ns/a :ns/a
+:ns/a :a
+:ns/a :other/a
+:é :é
+a a
+a b
+ns/a ns/a
+ns/a a
+a :a
+:a "a"
+a "a"
+; nil and booleans
+nil nil
+nil false
+true true
+false false
+true false
+nil ""
+0 nil
+0 false
+1 "1"
+; C4 — a name made twice is one value
+intern :a
+intern :ns/a
+intern a
+intern ns/a

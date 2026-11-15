@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""gen-regex-names — generate the rx_n section of program_runtime.vs: the Unicode character-name
+table that \\N{name} looks up (JDK 21 Character.codePointOf's map).
+
+Usage:
+  gen-regex-names <workdir> [--fetch] [--out <file>]   write the DSL text (default: stdout); --fetch downloads
+                                                        UnicodeData.txt + NameAliases.txt (Unicode 15.0.0) into <workdir>
+  gen-regex-names <workdir> --check                     exit 1 unless the generated region of
+                                                        vs/src/vs/kernel/wasm/program_runtime.vs is current
+
+The JDK's map (verified entry-for-entry against a full probe of OpenJDK 21's Character.codePointOf
+over every candidate name in the UCD): every FORMAL name (UnicodeData field 1, excluding <label>
+lines and First/Last range lines — Hangul-syllable and CJK-ideograph names are derived by the JVM
+for getName but are NOT in this map, so \\N refuses them, as the JVM does), plus one name for each
+<label> codepoint (the controls and kin), taken by the JDK's own construction:
+  1. field 10 (the Unicode 1.0 name), where it is not itself a formal name of another codepoint;
+  2. else the figment alias, where one exists (U+0080 PADDING CHARACTER, U+0081 HIGH OCTET PRESET,
+     U+0099 SINGLE GRAPHIC CHARACTER INTRODUCER);
+  3. else — field 10 was shadowed by a formal name — the abbreviation alias (the one instance:
+     U+0007, whose field 10 "BELL" is U+1F514's formal name, resolves as BEL).
+Control and other abbreviation aliases are NOT in the map (U+0084 INDEX resolves nothing), and
+correction/alternate aliases are not either. 34,887 entries.
+
+Encoding (the rx_uniblob mechanism: i64 stores of constants into an arena buffer, no data segment):
+  dict    — every word of frequency >= 2 in first-use order as varint length + bytes;
+  entries — the names in byte order, word-front-coded in blocks of 128: per entry a varint count of
+            words shared with the previous name, then per remaining word a varint item (0 = end of
+            name, 1 = a literal word follows as varint length + bytes, w + 2 = dict word w);
+  index   — per block, varints: the block's entries offset and its cps offset;
+  cps     — one varint per entry, the entry's codepoint.
+The lookup ($rx_nfind) walks the index linearly (273 blocks), then the block's entries, decoding
+names in place — nothing but the blob itself is materialised.
+"""
+import sys, os
+from collections import Counter
+
+UCD = '15.0.0'
+BASE = f'https://www.unicode.org/Public/{UCD}/ucd'
+PIECE = 160          # stores per blob piece (the DSL port's ingest limit, as rx_u2blob)
+BLOCK = 128          # entries per front-coding block
+
+
+def fetch(work):
+    os.makedirs(work, exist_ok=True)
+    for f in ('UnicodeData.txt', 'NameAliases.txt'):
+        p = os.path.join(work, f)
+        if not os.path.exists(p):
+            os.system(f"curl -sS -f -o {p} {BASE}/{f}")
+
+
+def name_map(work):
+    formal, field10, lines_cp = {}, {}, {}
+    for line in open(os.path.join(work, 'UnicodeData.txt'), encoding='utf-8'):
+        f = line.rstrip('\n').split(';')
+        cp = int(f[0], 16)
+        if f[1].endswith(', First>') or f[1].endswith(', Last>'):
+            continue
+        if not f[1].startswith('<'):
+            formal[f[1]] = cp
+        else:
+            lines_cp[cp] = True
+        if len(f) > 10 and f[10]:
+            field10[cp] = f[10]
+    figment, abbrev = {}, {}
+    for line in open(os.path.join(work, 'NameAliases.txt'), encoding='utf-8'):
+        s = line.strip()
+        if not s or s.startswith('#'):
+            continue
+        p = s.split(';')
+        if p[2] == 'figment':
+            figment[int(p[0], 16)] = p[1]
+        elif p[2] == 'abbreviation':
+            abbrev.setdefault(int(p[0], 16), p[1])
+    names = dict(formal)
+    for cp in lines_cp:
+        n = None
+        if field10.get(cp) and field10[cp] not in formal:
+            n = field10[cp]                       # rule 1: the Unicode 1.0 name
+        elif cp in figment:
+            n = figment[cp]                       # rule 2: a figment alias
+        elif cp in field10 and cp in abbrev:
+            n = abbrev[cp]                        # rule 3: field 10 shadowed — the abbreviation (BEL)
+        if n is not None:
+            names[n] = cp
+    return names
+
+
+def varint(n):
+    out = bytearray()
+    while True:
+        b = n & 0x7f
+        n >>= 7
+        if n:
+            out.append(b | 0x80)
+        else:
+            out.append(b)
+            return bytes(out)
+
+
+def encode(names):
+    items = sorted(names.items())           # names are pure ASCII: str order is byte order
+    assert len(items) == 34887, len(items)
+    assert max(len(n.split(' ')) for n, _ in items) <= 16
+    freq = Counter()
+    for n, _ in items:
+        freq.update(n.split(' '))
+    # most frequent first (ties alphabetical): the words a name uses most get the one-byte ids
+    dict_words = sorted((w for w, f in freq.items() if f >= 2), key=lambda w: (-freq[w], w))
+    dict_id = {w: i for i, w in enumerate(dict_words)}
+    blob = bytearray()
+    for w in dict_words:
+        b = w.encode()
+        blob += varint(len(b)) + b
+    entries_off = len(blob)
+    entries, cps, index = bytearray(), bytearray(), bytearray()
+    for bi in range(0, len(items), BLOCK):
+        index += varint(len(entries)) + varint(len(cps))
+        prev = []
+        for n, cp in items[bi:bi + BLOCK]:
+            ws = n.split(' ')
+            sh = 0
+            while sh < len(prev) and sh < len(ws) and prev[sh] == ws[sh]:
+                sh += 1
+            e = bytearray(varint(sh))
+            for w in ws[sh:]:
+                if w in dict_id:
+                    e += varint(dict_id[w] + 2)
+                else:
+                    b = w.encode()
+                    e += varint(1) + varint(len(b)) + b
+            e += varint(0)
+            entries += e
+            cps += varint(cp)
+            prev = ws
+    blob += entries
+    index_off = len(blob)
+    blob += index
+    cps_off = len(blob)
+    blob += cps
+    st = dict(total=len(blob), ndict=len(dict_words), dict_bytes=entries_off,
+              entries_off=entries_off, entries_bytes=len(entries), nentries=len(items),
+              index_off=index_off, index_bytes=len(index), nblocks=(len(items) + BLOCK - 1) // BLOCK,
+              cps_off=cps_off, cps_bytes=len(cps))
+    return bytes(blob), st
+
+
+def signed64(chunk):
+    v = int.from_bytes(chunk.ljust(8, b'\0'), 'little')
+    return v - (1 << 64) if v >= (1 << 63) else v
+
+
+def emit(blob, st):
+    out = []
+    out.append('     ;; BEGIN GENERATED rx_n (vs/scripts/gen-regex-names)')
+    out.append('     ;; the third Unicode blob — GENERATED by vs/scripts/gen-regex-names from the Unicode 15.0 UCD: the')
+    out.append('     ;; character-name table of JDK 21 Character.codePointOf (34,887 names: every formal name and the control')
+    out.append('     ;; characters\' names; no derived Hangul or CJK names, as on the JVM), materialised once per compile that')
+    out.append('     ;; uses \\N ($rx_nametab) and searched in place ($rx_nfind):')
+    out.append(f'     ;;   dict    at      0, {st["dict_bytes"]:>6,} bytes, {st["ndict"]:,} words (a name\'s words of frequency >= 2; rarer words ride as literals)')
+    out.append(f'     ;;   entries at {st["entries_off"]:>6,}, {st["entries_bytes"]:>6,} bytes, {st["nentries"]:,} entries (names in order, word-front-coded in blocks of 128)')
+    out.append(f'     ;;   index   at {st["index_off"]:>6,}, {st["index_bytes"]:>6,} bytes, {st["nblocks"]:>5} blocks (each block\'s entries and cps offsets)')
+    out.append(f'     ;;   cps     at {st["cps_off"]:>6,}, {st["cps_bytes"]:>6,} bytes, {st["nentries"]:,} code points (a varint each, in entry order)')
+    out.append('     (wasm/defn- rx_nconst [k]')
+    out.append(f'       (wasm/when (wasm/= k 0) (wasm/return {st["total"]}))')
+    out.append(f'       (wasm/when (wasm/= k 1) (wasm/return {st["ndict"]}))   ;; dict words')
+    out.append(f'       (wasm/when (wasm/= k 2) (wasm/return {st["entries_off"]}))   ;; entries offset')
+    out.append(f'       (wasm/when (wasm/= k 3) (wasm/return {st["nentries"]}))   ;; entries')
+    out.append(f'       (wasm/when (wasm/= k 4) (wasm/return {st["index_off"]}))   ;; index offset')
+    out.append(f'       (wasm/when (wasm/= k 5) (wasm/return {st["nblocks"]}))   ;; blocks')
+    out.append(f'       (wasm/when (wasm/= k 6) (wasm/return {st["cps_off"]}))   ;; cps offset')
+    out.append('       0)')
+    stores = (len(blob) + 7) // 8
+    pieces = (stores + PIECE - 1) // PIECE
+    out.append('     (wasm/defn- rx_nblob {:return :none} [d]')
+    out.append(f'       ;; in {pieces} pieces of at most {PIECE} stores, each a field the DSL port\'s ingest takes whole')
+    for i in range(1, pieces + 1):
+        out.append(f'       (rx_nblob_{i} d)' + (')' if i == pieces else ''))
+    for p in range(pieces):
+        out.append(f'     (wasm/defn- rx_nblob_{p + 1} {{:return :none}} [d]')
+        ks = [p * PIECE + s for s in range(PIECE) if p * PIECE + s < stores]
+        for k in ks:
+            chunk = blob[k * 8:(k + 1) * 8]
+            tail = ')' if k == ks[-1] else ''
+            out.append(f'       (wasm/i64-store d (wasm/i64-const "{signed64(chunk)}") :offset {k * 8}){tail}')
+    out.append('     ;; END GENERATED rx_n')
+    return '\n'.join(out) + '\n'
+
+
+def main():
+    argv = sys.argv[1:]
+    out = None
+    if '--out' in argv:
+        i = argv.index('--out')
+        out = argv[i + 1]
+        del argv[i:i + 2]
+    args = [a for a in argv if not a.startswith('--')]
+    flags = {a for a in argv if a.startswith('--')}
+    if len(args) != 1:
+        print('usage: gen-regex-names <workdir> [--fetch] [--out <file>] | <workdir> --check', file=sys.stderr)
+        return 2
+    work = args[0]
+    if '--fetch' in flags:
+        fetch(work)
+    names = name_map(work)
+    for probe, want in (('SNOWMAN', 0x2603), ('BEL', 7), ('BELL', 0x1F514), ('NULL', 0),
+                        ('LINE FEED (LF)', 10), ('BACKSPACE', 8), ('LATIN SMALL LETTER A', 0x61)):
+        assert names.get(probe) == want, (probe, names.get(probe))
+    assert 'HANGUL SYLLABLE GA' not in names and 'CJK UNIFIED IDEOGRAPH-4E00' not in names
+    assert 'ALERT' not in names and 'INDEX' not in names and 'CSI' not in names
+    blob, st = encode(names)
+    text = emit(blob, st)
+    if '--check' in flags:
+        src = open('vs/src/vs/kernel/wasm/program_runtime.vs', encoding='utf-8').read()
+        b = src.index('     ;; BEGIN GENERATED rx_n')
+        e = src.index('     ;; END GENERATED rx_n') + len('     ;; END GENERATED rx_n')
+        cur = src[b:e] + '\n'
+        if cur != text:
+            print('gen-regex-names: program_runtime.vs rx_n region is STALE', file=sys.stderr)
+            return 1
+        print('gen-regex-names: rx_n region is current')
+        return 0
+    if out:
+        open(out, 'w', encoding='utf-8').write(text)
+    else:
+        sys.stdout.write(text)
+    print(f'gen-regex-names: {st["total"]:,} blob bytes, {st["nentries"]:,} names'
+          + (f' -> {out}' if out else ''), file=sys.stderr)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

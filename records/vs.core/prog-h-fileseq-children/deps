@@ -1,0 +1,15 @@
++
+<=
+=
+>=
+mmap/i32
+mmap/i64
+vs.core/prog-h-fileseq-join
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-blob-off
+vs.core/rt-num?
+vs.core/rt-ssub
+vs.core/rt-strlen
+vs.macros/defn-core
+wasi/path-readdir

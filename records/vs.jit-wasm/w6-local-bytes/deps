@@ -1,0 +1,12 @@
+<
+<=
+=
+>
+inc
+vs.jit-wasm/-vconj
+vs.jit-wasm/-vcount
+vs.jit-wasm/-vnth
+vs.jit-wasm/w5-env-empty
+vs.jit-wasm/w5-pairs-get
+vs.jit-wasm/w6-collect-pairs
+vs.macros/defn-core

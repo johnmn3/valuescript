@@ -1,0 +1,10 @@
+=
+vs.jit-wasm/ir-call-argc
+vs.jit-wasm/w5-call-mt-uni
+vs.jit-wasm/w5-host-frame?
+vs.jit-wasm/w5-uni-env?
+vs.jit-wasm/w6-mt-host
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

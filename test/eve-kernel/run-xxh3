@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# vs/test/eve-kernel/run-xxh3 [--build] [--jvm] [<test-kernel.wasm>] — the eve.net.xxh3 THREE-WAY check (core down, Phase 1):
+# eve's XXH3-128 compiled INTO a test kernel, the kernel's own xxh3_128 and the reference C xxHash (python `xxhash`, if
+# installed), each against eve's answer on the JVM (xxh3.expected). kernel_xxh3.py says how.
+#
+#   --build   first regenerates the test set (toolchain/eve-kernel --set xxh3) and builds the test kernel: the shipped
+#             kernel's sources collated with it (vs/test-kernels/xxh3/vs/eve_kernel_test/collator.vs) by scripts/kernel-rebuild
+#             (KERNEL_COLLATOR, VS_LIB_ROOTS) — about as long as a kernel rebuild — into vs/.work/eve-kernel/xxh3-kernel/
+#   --jvm     first re-derives xxh3.expected on the JVM (needs `clojure`)
+#
+# The test kernel defaults to vs/.work/eve-kernel/xxh3-kernel/kernel.wasm. Needs python3 with `wasmtime`. Exits 0 only
+# when every column matches every case. Never shipped: the kernel has its own XXH3-128.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+OUT="$VS/.work/eve-kernel/xxh3-kernel"
+K="$OUT/kernel.wasm"
+for a in "$@"; do
+  case "$a" in
+    --build)
+      bash "$VS/toolchain/eve-kernel" --set xxh3 || exit 1
+      # a fresh work dir: kernel-rebuild resumes from the fragments a kept KERNEL_REBUILD_DIR holds (run-codec, MEASURED)
+      rm -rf "$OUT/work"; mkdir -p "$OUT"
+      KERNEL_COLLATOR=vs.eve-kernel-test.collator VS_LIB_ROOTS="$VS/test-kernels/xxh3" KERNEL_REBUILD_DIR="$OUT/work" \
+        bash "$VS/scripts/kernel-rebuild" "$OUT/kernel.wat" || exit 1
+      wat2wasm --enable-threads --enable-exceptions --enable-multi-memory "$OUT/kernel.wat" -o "$OUT/kernel.wasm" || exit 1 ;;
+    --jvm) (cd "$VS/../eve" && clojure -Sdeps '{:paths ["src"]}' -M "$HERE/jvm_xxh3.clj" < "$HERE/xxh3.cases" 2>/dev/null \
+              | grep -v '^Picked up' > "$HERE/xxh3.expected") || exit 1 ;;
+    *) K="$a" ;;
+  esac
+done
+python3 "$HERE/kernel_xxh3.py" "$K" "$HERE/xxh3.cases" "$HERE/xxh3.expected"

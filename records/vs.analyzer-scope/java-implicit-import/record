@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer-scope/java-implicit-import
+source src/vs/analyzer_scope.vs
+span sha256:815a9442f3e5f7db017c874775ac1e57bfb6dcfc9ead0e91f711f2e301ed2a3f 340
+module fn fn.wasm sha256:2ae52e49c4b3c1f0a89ad916732339bc9190005a3ad89b24353cdfa44bd811a5 1851 kind=1
+leaf fn 0 "vs.analyzer-scope/char-code-at-0"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "less-or-equal"
+leaf fn 3 "BigInteger"
+leaf fn 4 "values-equal"
+leaf fn 5 "java.math.BigInteger"
+leaf fn 6 "BigDecimal"
+leaf fn 7 "java.math.BigDecimal"
+leaf fn 8 "Callable"
+leaf fn 9 "java.util.concurrent.Callable"
+leaf fn 10 "vs.analyzer-scope/java-lang-a?"
+leaf fn 11 "vs.analyzer-scope/java-lang-b?"
+leaf fn 12 "vs.analyzer-scope/java-lang-c?"
+leaf fn 13 "vs.analyzer-scope/java-lang-d?"
+leaf fn 14 "java.lang."
+leaf fn 15 "str"
+inline vs.analyzer-scope/upper-initial?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

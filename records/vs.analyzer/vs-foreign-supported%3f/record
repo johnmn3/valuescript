@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/vs-foreign-supported?
+source src/vs/analyzer.vs
+span sha256:ef1cad952021b1dd2d53e0363777938ec1f269edcc424015893b1b1bbe484c09 583
+module fn fn.wasm sha256:14958960ebe9b845c346f197a7a7ddf784239d2da8e30ec72a5d4902ba240eff 3586 kind=1
+leaf fn 0 "wasm-"
+leaf fn 1 "wasm-call"
+leaf fn 2 "values-equal"
+leaf fn 3 "wasm-memory-of"
+leaf fn 4 "wasm-get-instance"
+leaf fn 5 "wasm-get-instance-with-memory"
+leaf fn 6 "wasm-memory-read-s32"
+leaf fn 7 "28"
+leaf fn 8 "wasm-memory-read-u32"
+leaf fn 9 "wasm-memory-read-f32"
+leaf fn 10 "2a"
+leaf fn 11 "wasm-memory-read-f64"
+leaf fn 12 "2b"
+leaf fn 13 "wasm-memory-write-s32"
+leaf fn 14 "36"
+leaf fn 15 "wasm-memory-write-u32"
+leaf fn 16 "wasm-memory-write-f32"
+leaf fn 17 "38"
+leaf fn 18 "wasm-memory-write-f64"
+leaf fn 19 "39"
+leaf fn 20 "vs.analyzer/form-set?"
+leaf fn 21 "form-count"
+leaf fn 22 "js-nth"
+leaf fn 23 "vs.analyzer/vs-foreign-supported?"
+inline vs.analyzer/vs-mem-op
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

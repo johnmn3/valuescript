@@ -1,0 +1,36 @@
+vs-record 1
+name vs.wasm.backend/base-imports
+source src/vs/wasm/backend.vs
+span sha256:88a5eda7b83c361bc1a3fe0c3c17af2aaf1a9dc534470b4a9f1433b944385a65 507
+module fn fn.wasm sha256:b32667138e8bd1da6c1c86f482f68aab588abdf5811e016f7f3a8cdeae4d8521 1030 kind=1
+leaf fn 0 "vs.compiler-utils/acc"
+leaf fn 1 "r"
+leaf fn 2 "bi"
+leaf fn 3 "vs.compiler-utils/dsl-list3"
+leaf fn 4 "vs.compiler-utils/acc+"
+leaf fn 5 "bf"
+leaf fn 6 "h"
+leaf fn 7 "c0"
+leaf fn 8 "c1"
+leaf fn 9 "c2"
+leaf fn 10 "g"
+leaf fn 11 "n0"
+leaf fn 12 "n1"
+leaf fn 13 "n2"
+leaf fn 14 "u"
+leaf fn 15 "d0"
+leaf fn 16 "d1"
+leaf fn 17 "d2"
+leaf fn 18 "d3"
+leaf fn 19 "d4"
+leaf fn 20 "tr"
+leaf fn 21 "d5"
+leaf fn 22 "d6"
+leaf fn 23 "k"
+leaf fn 24 "vc"
+leaf fn 25 "vj"
+leaf fn 26 "m1"
+leaf fn 27 "mp"
+inline vs.wasm.backend/imp+
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

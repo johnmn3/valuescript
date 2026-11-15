@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-nummark-env
+source src/vs/jit_wasm.vs
+span sha256:e3e13a0332d8553142923ac716ba7e4cca2123eabafe5db00f0958416c2301e9 155
+module fn fn.wasm sha256:3ee706989a639b35eae6f1825b53405aa29ca08fcabef89f7f0b3453aa42d6a3 789 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/w5-num-node?"
+leaf fn 2 "vs.jit-wasm/w5-env-put"
+inline vs.jit-wasm/w5-nummark
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

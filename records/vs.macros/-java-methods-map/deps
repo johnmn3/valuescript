@@ -1,0 +1,15 @@
++
+<
+reader-symbol-name
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-acc-into
+vs.macros/-acc-push
+vs.macros/-acc0
+vs.macros/-acc1
+vs.macros/-fnth
+vs.macros/-make-list
+vs.macros/-make-map
+vs.macros/-sym
+vs.macros/-tail-of
+vs.macros/defn-core

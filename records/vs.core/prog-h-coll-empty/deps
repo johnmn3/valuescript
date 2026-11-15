@@ -1,0 +1,17 @@
+vs.core/-c2-get3
+vs.core/prog-h-pred-seq?
+vs.core/prog-h-pred-vec?
+vs.core/rt-list0
+vs.core/rt-map0
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-set?
+vs.core/rt-setof
+vs.core/rt-sorted-by
+vs.core/rt-sorted-cmp
+vs.core/rt-sorted-map0
+vs.core/rt-sorted-set0
+vs.core/rt-sorted?
+vs.core/rt-vec0
+vs.macros/defn-core

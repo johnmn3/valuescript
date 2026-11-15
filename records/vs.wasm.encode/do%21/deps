@@ -1,0 +1,13 @@
+-
+<
+inc
+not
+vs.compiler-utils/form-count
+vs.compiler-utils/form-nth
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core
+vs.wasm.encode/b!
+vs.wasm.encode/enc!
+vs.wasm.encode/fall-through-type
+vs.wasm.encode/void?

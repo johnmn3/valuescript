@@ -1,0 +1,10 @@
+=
+vs.core/prog--bit-and--2
+vs.core/prog-h-has-root?
+vs.core/prog-h-unbound?
+vs.core/rt-fn?
+vs.core/rt-nil?
+vs.core/rt-var-flags
+vs.core/rt-var-root
+vs.core/rt-var-row?
+vs.macros/defn-core

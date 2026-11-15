@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-scanread-callee?
+source src/vs/jit_wasm.vs
+span sha256:2e2367147a17cab4ecf0b3a6bc1b1d1766ac9adfba3a0db6e561827982d0ccd2 120
+module fn fn.wasm sha256:b87c6861428ae820dc8783882dcdfcc053f5d0c38db54b1a69fb3cb1329ce9a1 607 kind=1
+leaf fn 0 "ns-defs-has?"
+leaf fn 1 "values-equal"
+leaf fn 2 "ns-resolve-alias"
+leaf fn 3 "ns-resolve-refer"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

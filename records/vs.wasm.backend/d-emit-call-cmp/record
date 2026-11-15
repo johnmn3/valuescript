@@ -1,0 +1,64 @@
+vs-record 1
+name vs.wasm.backend/d-emit-call-cmp
+source src/vs/wasm/backend.vs
+span sha256:1836cc23ab98979ccd572e8071b681ae3dbee31bb3899fb32168b7097ff8f0e4 3569
+module fn fn.wasm sha256:3c8a610023ae002cdda821d29970c12f8a8432114d618c7a17cbb1f761fc4244 7302 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/w5-compare?"
+leaf fn 3 "vs.jit-wasm/w5-value-mt"
+leaf fn 4 "vs.jit-wasm/uni-flag"
+leaf fn 5 "vs.jit-wasm/host-call-abi"
+leaf fn 6 "vs.wasm.backend/host-type"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.wasm.backend/host-type-f64"
+leaf fn 9 "vs.wasm.backend/d-emit-num-f64"
+leaf fn 10 "<"
+leaf fn 11 "\x01wasm\x00<"
+leaf fn 12 ">"
+leaf fn 13 "\x01wasm\x00>"
+leaf fn 14 "<="
+leaf fn 15 "\x01wasm\x00<="
+leaf fn 16 "\x01wasm\x00>="
+leaf fn 17 "vs.compiler-utils/dsl-list3"
+leaf fn 18 "vs.compiler-utils/pair"
+leaf fn 19 "vs.jit-wasm/w5-rung-type?"
+leaf fn 20 "vs.wasm.backend/d-emit-rung"
+leaf fn 21 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 22 "vs.compiler-utils/pair-form"
+leaf fn 23 "vs.jit-wasm/w5-rung-test?"
+leaf fn 24 "vs.jit-wasm/w5-rung-op"
+leaf fn 25 "vs.wasm.backend/d-rung-cmp"
+leaf fn 26 "vs.wasm.backend/d-rung-pred"
+leaf fn 27 "="
+leaf fn 28 "not="
+leaf fn 29 "vs.jit-wasm/host-abi"
+leaf fn 30 "vs.jit-wasm/w5-typename-eq?"
+leaf fn 31 "vs.wasm.backend/d-emit-typename-eq"
+leaf fn 32 "\x01wasm\x00="
+leaf fn 33 "\x01wasm\x00not="
+leaf fn 34 "not"
+leaf fn 35 "vs.jit-wasm/w5-num-node?"
+leaf fn 36 "\x01wasm\x00do"
+leaf fn 37 "\x01wasm\x00drop"
+leaf fn 38 "vs.compiler-utils/dsl-list2"
+leaf fn 39 "\x01wasm\x00zero?"
+leaf fn 40 "vs.jit-wasm/boolbox-abi"
+leaf fn 41 "vs.jit-wasm/numbox-scratch"
+leaf fn 42 "greater-or-equal"
+leaf fn 43 "vs.wasm.backend/d-emit-nilnot-pred"
+leaf fn 44 "vs.jit-wasm/boxbool-fi"
+leaf fn 45 "vs.jit-wasm/wext-fi-truthy"
+leaf fn 46 "vs.wasm.backend/d-host-operand-c"
+leaf fn 47 "vs.compiler-utils/dsl-list1"
+leaf fn 48 "vs.wasm.backend/callee"
+leaf fn 49 "vs.compiler-utils/dsl-list*"
+leaf fn 50 "vs.wasm.backend/d-emit-call-pred"
+inline vs.wasm.backend/call-fi
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-emit-as
+inline vs.wasm.backend/d-emit-compare
+inline vs.wasm.backend/d-host-operand
+inline vs.wasm.backend/d-rung-test
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

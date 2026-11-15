@@ -1,0 +1,12 @@
++
+-
+=
+>
+nil?
+vs.core/__vs-strConcat
+vs.core/carrier-head
+vs.core/carrier-rest
+vs.core/coll-node-first
+vs.core/coll-node?
+vs.core/vs-pr-str
+vs.macros/defn-core

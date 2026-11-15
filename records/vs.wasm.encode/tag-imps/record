@@ -1,0 +1,30 @@
+vs-record 1
+name vs.wasm.encode/tag-imps
+source src/vs/wasm/encode.vs
+span sha256:96486f4e39cbf3c133232e712f44e696c4f3dc0d9b2f18458da8a00558a48a81 462
+module fn fn.wasm sha256:60ea11fb312cda7f49f35da2412bbd9e39cbc27ee28d29f5496d91eddb6fefa6 1771 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "t"
+leaf fn 3 "vs.wasm.encode/name-bytes"
+leaf fn 4 "/"
+leaf fn 5 "name"
+leaf fn 6 "str"
+leaf fn 7 "vs.wasm.encode/od-byte-state"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "second"
+leaf fn 11 "aget"
+leaf fn 12 "values-equal"
+leaf fn 13 "vs.wasm.encode/od-uleb"
+leaf fn 14 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 15 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 16 "identity"
+leaf fn 17 "I tag t "
+leaf fn 18 "conj"
+inline vs.wasm.encode/bcat
+inline vs.wasm.encode/od-byte-str
+inline vs.wasm.encode/qual
+inline vs.wasm.encode/vidx
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

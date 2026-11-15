@@ -1,0 +1,9 @@
+form-nth
+make-quote-node
+nil?
+vs.analyzer/auto-kw-normalize
+vs.analyzer/quote-meta-wrap
+vs.analyzer/sq-normalize
+vs.analyzer/vs-analyze
+vs.analyzer/vs-analyze-literal
+vs.macros/defn-core

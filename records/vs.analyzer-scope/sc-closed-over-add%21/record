@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer-scope/sc-closed-over-add!
+source src/vs/analyzer_scope.vs
+span sha256:d55c6d4ad6055c984c4b47c02d639b935127da60fe44804bc6314d3a32523f0f 139
+module fn fn.wasm sha256:1474051650a91afb6638a46d8d965c5838cbd9021eebbf5aa18690ca4deec07f 722 kind=1
+leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 1 "sc: not a Scope (no SFRAME)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "vs.analyzer-scope/-slotset-add"
+inline vs.analyzer-scope/-sf
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

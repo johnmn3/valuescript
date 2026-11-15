@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/prog-h-promise-cell
+source src/vs/core.vs
+span sha256:5d141f0324a98ffcfc5ece32e733a4492943aa0556078ee26be34f35fd92cc33 173
+module fn fn.wasm sha256:a481112f4eabeb602351338c1e37593a1b38bec3508898ebf02851d8dc0a6ef1 760 kind=1
+leaf fn 0 "vs.core/rt-vfn?"
+leaf fn 1 "vs.core/rt-clo?"
+leaf fn 2 "vs.core/prog-h-promise-cap"
+leaf fn 3 "vs.core/rt-nil"
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

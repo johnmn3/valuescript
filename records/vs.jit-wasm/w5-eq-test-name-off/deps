@@ -1,0 +1,6 @@
+=
+vs.jit-wasm/-wcnm
+vs.jit-wasm/-wcoff
+vs.jit-wasm/uni-eq-off
+vs.jit-wasm/uni-neq-off
+vs.macros/defn-core

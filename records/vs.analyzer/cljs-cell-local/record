@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/cljs-cell-local
+source src/vs/analyzer.vs
+span sha256:10d752faa071ef8d7ff58ccf378e54a11e3206269dfc5b6e57be55fb2821d98d 115
+module fn fn.wasm sha256:8eba9c9eabc4d46b3a9ac1f2605fb2881545435d195e263bfb98eed849fd53ad 1124 kind=1
+leaf fn 0 "vs.analyzer-scope/sc-lookup"
+leaf fn 1 "vs.analyzer-scope/bind-scope"
+leaf fn 2 "local"
+leaf fn 3 "values-equal"
+leaf fn 4 "--vs-cell"
+leaf fn 5 "str"
+inline vs.analyzer/scope-local
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

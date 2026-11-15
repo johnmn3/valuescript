@@ -1,0 +1,57 @@
+vs-record 1
+name vs.macros/-leg-kind-form
+source src/vs/macros.vs
+span sha256:db319e8d6243c7c1312af45b204c62b610e7e25f49f39747c36ba99c43e11747 1446
+module fn fn.wasm sha256:bcad176d134b532933f251b756ff69ffb88f170ca1197bbf41f690752b9fbd4d 3930 kind=1
+leaf fn 0 "string?"
+leaf fn 1 "string"
+leaf fn 2 "number?"
+leaf fn 3 "number"
+leaf fn 4 "boolean?"
+leaf fn 5 "boolean"
+leaf fn 6 "nil?"
+leaf fn 7 "nil"
+leaf fn 8 "fn?"
+leaf fn 9 "function"
+leaf fn 10 "keyword?"
+leaf fn 11 "keyword"
+leaf fn 12 "vector?"
+leaf fn 13 "vector"
+leaf fn 14 "symbol?"
+leaf fn 15 "symbol"
+leaf fn 16 "set?"
+leaf fn 17 "set"
+leaf fn 18 "list?"
+leaf fn 19 "list"
+leaf fn 20 "seq?"
+leaf fn 21 "seq"
+leaf fn 22 "cond"
+leaf fn 23 "vs.reader-host/sym"
+leaf fn 24 "vs.kernel-collections/reader_accum_new"
+leaf fn 25 "vs.kernel-collections/reader_accum_push"
+leaf fn 26 "prog-h-vs-type"
+leaf fn 27 "vs.core"
+leaf fn 28 "vs.form-runtime/isVector"
+leaf fn 29 "vs.form-runtime/isList"
+leaf fn 30 "vs.form-runtime/formCount"
+leaf fn 31 "vs.macros/-fnth"
+leaf fn 32 "vs.form-runtime/makeList"
+leaf fn 33 "map?"
+leaf fn 34 "clojure.core"
+leaf fn 35 "map"
+leaf fn 36 "count"
+leaf fn 37 "nth"
+leaf fn 38 "rt-regex?"
+leaf fn 39 "regexp"
+leaf fn 40 "else"
+leaf fn 41 "vs.reader-host/keyword"
+leaf fn 42 "object"
+inline vs.macros/-acc-push
+inline vs.macros/-acc1
+inline vs.macros/-core-sym
+inline vs.macros/-kw
+inline vs.macros/-list2
+inline vs.macros/-make-list
+inline vs.macros/-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

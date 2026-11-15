@@ -1,0 +1,8 @@
+=
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer-scope/nsc-resolve
+vs.analyzer/core-var?
+vs.analyzer/local-head?
+vs.macros/defn-core

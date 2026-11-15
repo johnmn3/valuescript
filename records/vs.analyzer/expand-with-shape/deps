@@ -1,0 +1,17 @@
++
+<
+js-length
+js-nth
+nil?
+vs.analyzer/accumulator-push
+vs.analyzer/arity-shape-body
+vs.analyzer/arity-shape-fixed-count
+vs.analyzer/arity-shape-param-names
+vs.analyzer/arity-shape-rest-param
+vs.analyzer/form-slice
+vs.analyzer/make-list
+vs.analyzer/reader-accum-new
+vs.analyzer/template-bindings-new
+vs.analyzer/template-bindings-put
+vs.analyzer/vs-expand-template
+vs.macros/defn-core

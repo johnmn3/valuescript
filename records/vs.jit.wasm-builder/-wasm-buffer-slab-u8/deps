@@ -1,0 +1,13 @@
+*
++
+<
+bit-and
+bit-shift-right
+inc
+vs.jit.wasm-builder/-WBU8-TK
+vs.jit.wasm-builder/-wasm-buffer-slab-chunk-at
+vs.jit.wasm-builder/frame-create
+vs.jit.wasm-builder/frame-set-slot-int
+vs.jit.wasm-builder/frame-slot-int
+vs.macros/defn-core
+vs.macros/when-core

@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer-scope/parse-refer-clojure
+source src/vs/analyzer_scope.vs
+span sha256:8b845be917d414cf83792541b1261302439ae5bd401d2888914a4474da07a275 753
+module fn fn.wasm sha256:ec7576928350fbc965b1f246c12d8986a1d1d3a648c718411cc1ce69ac93fa54 1655 kind=1
+leaf fn 0 "exclude"
+leaf fn 1 "vs.analyzer-scope/spec-opt"
+leaf fn 2 "scope-form-count"
+leaf fn 3 "--vs-exclude/"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer-scope/sc-to-str"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 8 "only"
+leaf fn 9 "--vs-only-restricted"
+leaf fn 10 "--vs-only/"
+inline vs.analyzer-scope/sym-or-str
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,4 @@
+vs.jit-wasm/emit-ir-node-at
+vs.jit-wasm/rt-pos-enter
+vs.jit-wasm/rt-pos-leave
+vs.macros/defn-core

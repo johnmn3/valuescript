@@ -1,0 +1,10 @@
+vs.core/deref
+vs.core/prog--contains?--2
+vs.core/prog--first
+vs.core/prog--next
+vs.core/prog--seq
+vs.core/prog--vals--1
+vs.core/prog-h-proto-find
+vs.core/prog-h-proto-key
+vs.core/rt-nil?
+vs.macros/defn-core

@@ -1,0 +1,18 @@
+vs-record 1
+name vs.wasm.backend/d-tail-release
+source src/vs/wasm/backend.vs
+span sha256:43436af5442977e8314de4263644fa7bbb9ceac79147b8ced63284cdb490ebed 550
+module fn fn.wasm sha256:92266845206eed706227318b832f75779bdcc29a84e7e53deea0a339843ed1c2 851 kind=1
+leaf fn 0 "vs.jit-wasm/w5-hold-fi"
+leaf fn 1 "vs.jit-wasm/w5-hold-loop-id"
+leaf fn 2 "vs.jit-wasm/-vempty"
+leaf fn 3 "vs.jit-wasm/w5-hold-marks"
+leaf fn 4 "vs.wasm.backend/d-rel-all"
+leaf fn 5 "vs.compiler-utils/form-nth"
+leaf fn 6 "vs.jit-wasm/w5-sc-on?"
+leaf fn 7 "vs.jit-wasm/w5-sc-depth"
+leaf fn 8 "vs.jit-wasm/w5-sc-loop-base"
+leaf fn 9 "vs.wasm.backend/d-sc-close-all"
+inline vs.wasm.backend/cx-mb
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

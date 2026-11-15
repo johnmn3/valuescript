@@ -1,0 +1,9 @@
+>=
+vs.core/prog-h-hof-xfdone
+vs.core/prog-h-hof-xfpush
+vs.core/prog-h-lzstep
+vs.core/rt-cell-first
+vs.core/rt-cell-rest
+vs.core/rt-hof-len
+vs.core/rt-nil?
+vs.macros/defn-core

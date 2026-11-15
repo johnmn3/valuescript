@@ -1,0 +1,37 @@
+vs-record 1
+name vs.reader/vs-read-number
+source src/vs/reader.vs
+span sha256:d27984894c551bdfc63ac45883e41f4480ec271109f6fe935749b8f18c465cde 4704
+module fn fn.wasm sha256:8ec6f41488152aec8db4ff0da310fbee283d08080a75dba575307895d38922e3 5402 kind=1
+leaf fn 0 "vs.reader/cursor-peek-byte"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.reader/cursor-advance"
+leaf fn 3 ""
+leaf fn 4 "str"
+leaf fn 5 "vs.reader/cursor-advance-byte"
+leaf fn 6 "vs.reader/vs-scan-hexdigits"
+leaf fn 7 "vs.reader/vs-parse-radix"
+leaf fn 8 "-"
+leaf fn 9 "vs.reader/vs-radix-token"
+leaf fn 10 "vs.reader/cursor-pos"
+leaf fn 11 "greater-or-equal"
+leaf fn 12 "less-or-equal"
+leaf fn 13 "vs.reader/cursor-slice"
+leaf fn 14 "count"
+leaf fn 15 "subs"
+leaf fn 16 "vs.reader/vs-all-digits?"
+leaf fn 17 "vs.reader/vs-scan-radix-digits"
+leaf fn 18 "vs.reader/vs-number-finish"
+leaf fn 19 "0"
+leaf fn 20 "8"
+leaf fn 21 "9"
+leaf fn 22 "Invalid number: "
+leaf fn 23 "vs.reader/reader-error!"
+leaf fn 24 "vs.reader/decimal-to-double"
+leaf fn 25 "vs.core/rt-int-token"
+inline vs.reader/vs-octal-digits?
+inline vs.reader/vs-octal-token?
+inline vs.reader/vs-read-number-radix
+inline vs.reader/vs-scan-digits
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

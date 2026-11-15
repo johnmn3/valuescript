@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/vs-classify-option-param
+source src/vs/analyzer.vs
+span sha256:059b59a4a8d5dcf6e0b145f90380dd784545fde3a52530ab49aa1fe290770c47 377
+module fn fn.wasm sha256:db79ab67cc40fe9bd2df6431e7974721ad550ee812741f9e9b770f8957d622f2 2343 kind=1
+leaf fn 0 "vs.analyzer/wit-type-or-bare"
+leaf fn 1 "void"
+leaf fn 2 "vs.analyzer/accumulator-1"
+leaf fn 3 "vs.analyzer/wit-kind"
+leaf fn 4 "prim"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/wit-name"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "option"
+leaf fn 9 "vs.analyzer/wit-inner"
+leaf fn 10 "option-prim"
+leaf fn 11 "other"
+inline vs.analyzer/vs-is-wit-primitive
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

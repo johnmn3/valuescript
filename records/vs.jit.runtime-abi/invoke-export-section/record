@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit.runtime-abi/invoke-export-section
+source src/vs/jit/runtime_abi.vs
+span sha256:930280950d97404a67a8d2eaada9b6ea590c7fe5242e3d47b7d76354ab1cea8a 1021
+module fn fn.wasm sha256:68675ecfeb4afad9c83473fda0e60020642b0dcc423cb4db4391474d72eb064f 971 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 2 "\x02:ok"
+leaf fn 3 "vs.jit.wasm-builder/export-func-at"
+layout value
+minter 0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

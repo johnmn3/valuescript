@@ -1,0 +1,13 @@
+nil?
+reader-keyword?
+reader-symbol-name
+reader-symbol?
+str
+vs.macros/-core-sym
+vs.macros/-defmulti-def
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-list4
+vs.macros/-sym
+vs.macros/-vec3
+vs.macros/defn-core

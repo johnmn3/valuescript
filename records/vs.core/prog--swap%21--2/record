@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/prog--swap!--2
+source src/vs/core.vs
+span sha256:f4adf362f442800c5159f3862cd120586d4c2aea796dccadc7589432c183ed48 180
+module fn fn.wasm sha256:1c36e4d4fb7521e00fbdaff29fdbf0f13066b9cb213a3d75caa3ac8c1037108e 600 kind=1
+leaf fn 0 "vs.core/rt-known-swap-fn?"
+leaf fn 1 "vs.core/rt-nil"
+leaf fn 2 "vs.core/prog-h-state-commit-loop!"
+leaf fn 3 "vs.core/prog-h-state-swap-loop!"
+inline vs.core/prog-h-state-known?
+layout value
+minter 3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49 cutoff=0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,6 @@
+vs.core/rt-call3
+vs.core/rt-nil?
+vs.core/rt-var-find
+vs.core/rt-vconj
+vs.core/rt-vec0
+vs.macros/defn-core

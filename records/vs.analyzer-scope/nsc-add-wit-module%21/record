@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer-scope/nsc-add-wit-module!
+source src/vs/analyzer_scope.vs
+span sha256:50fafe7458bc54b55b8a50f523b34a91442951dbcb25a1aad1c3ccf864398a38 171
+module fn fn.wasm sha256:f764dfeeb99840437207f3711293a8df657f8fe038ef4e84f924f31862e7a789 938 kind=1
+leaf fn 0 "vs.analyzer-scope/-NSMOD-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.analyzer-scope/frame-create"
+leaf fn 3 "vs.analyzer-scope/nsc-wit-module-add!"
+inline vs.analyzer-scope/-nsmod-mid!
+inline vs.analyzer-scope/-nsmod-new
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,12 @@
+=
+apply
+nil?
+not
+type-byte
+vs.core/array-map-conj-rest
+vs.core/as-host-array
+vs.core/conj-fallback
+vs.core/conj-slab-arm
+vs.core/hash-map-conj-rest
+vs.macros/and-core
+vs.macros/defn-core

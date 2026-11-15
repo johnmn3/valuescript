@@ -1,0 +1,9 @@
+vs.core/-c2-get3
+vs.core/prog-h-var-state
+vs.core/prog-h-vw!
+vs.core/rt-map0
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-passoc
+vs.core/rt-var-root
+vs.macros/defn-core

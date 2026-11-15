@@ -1,0 +1,8 @@
+vs.core/-c2-get3
+vs.core/deref
+vs.core/rt-call0
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-truthy?
+vs.core/task-host
+vs.macros/defn-core

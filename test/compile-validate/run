@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# vs/test/compile-validate/run — `vs compile` VALIDATES EVERY MODULE IT WRITES, BY DEFAULT (L12 round 7).
+#
+# The ruling of 2026-10-14 (verbatim): "Validation on by default — I ruled on Oct 6 that compile-time increases of
+# 10-35% are the honest cost of new features and the stale perf gates get re-baselined, and 14-19% sits inside that."
+# Before: `vs compile` exited 0 on a module the engine refuses unless it was asked for `--validate` (or
+# VS_COMPILE_VALIDATE=1); an emitter defect that wrote an invalid module was a run-time `WebAssembly translation error`,
+# found by the first program that loaded it. After: the check runs on every compile; a module that does not validate is
+# a compile error — rc 66, stderr `vs: compile: the linked module does not validate: function[<n>] <name>: <reason>`, the
+# module left in place for the post-mortem — and VS_COMPILE_VALIDATE=0 is the switch that turns it off.
+#
+#   run        every case, against the builder `vs` uses (VALUESCRIPT_PATH, else the tree's committed one)
+#
+# Why a wasmtime stand-in: the committed builder's emitter writes no invalid module for any program the work has on file
+# (the closure shapes that did are gaps, rc 77, since round 5), so the invalid module is supplied by the engine's side:
+# WASMTIME_BIN names a wrapper that runs every wasmtime verb for real EXCEPT `compile` of one of the test's own outputs
+# (a.wasm … d.wasm), which it answers the way wasmtime answers an invalid function body (the text validate_module reads); the
+# launcher's own tool compiles (the source-map attacher, cached in ~/.cache/vs-tools) validate too and see the real
+# engine. Cases:
+#   (a) hello.vs, the engine refusing the module, DEFAULT -> rc 66, the function and reason named, the module left in place
+#       [red before: rc 0]
+#   (b) the same under VS_COMPILE_VALIDATE=0 -> rc 0 (the opt-out)
+#   (c) hello.vs, the real engine, DEFAULT -> rc 0, the module is valid and prints `hi` (the check never refuses a good module)
+#   (d) `--validate` still accepted (rc 66 on the refusing engine)
+# One line per case, then `COMPILE-VALIDATE: <passed>/<cases> -> PASS|FAIL`; exit 0 only when all hold. Needs wasmtime 45.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)/bin/vs"
+REAL="$(command -v wasmtime)" || { echo "compile-validate: no wasmtime on PATH" >&2; exit 4; }
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+pass=0; total=0
+ok() { pass=$((pass+1)); total=$((total+1)); echo "  ok    $*"; }
+no() { total=$((total+1)); echo "  FAIL  $*"; }
+
+cat > "$T/wasmtime-refuses" <<EOS
+#!/usr/bin/env bash
+# every verb is wasmtime's own, except \`compile\` of one of the test's own outputs (a.wasm … d.wasm): the engine refusing a function
+# body (the launcher's own tool compiles — the source-map attacher in ~/.cache/vs-tools — validate through the same
+# check and must see the real engine)
+if [ "\${1:-}" = compile ] && case "\$(basename "\${!#}")" in [a-d].wasm) true ;; *) false ;; esac; then
+  printf 'Error: failed to compile: wasm[0]::function[7]::hello\n\nCaused by:\n    0: WebAssembly translation error\n    1: Invalid input WebAssembly code at offset 4242: type mismatch: expected f64 but got i32\n' >&2
+  exit 1
+fi
+exec "$REAL" "\$@"
+EOS
+chmod +x "$T/wasmtime-refuses"
+cat > "$T/hello.vs" <<'EOS'
+(println "hi")
+EOS
+cd "$T" || exit 2
+echo "compile-validate (builder: ${VALUESCRIPT_PATH:-the committed builder in the tree}):"
+
+# (a) the refusing engine, default
+rm -f a.wasm
+WASMTIME_BIN="$T/wasmtime-refuses" timeout 180 "$VS" compile hello.vs -o a.wasm > a.out 2> a.err; rc=$?
+if [ "$rc" = 66 ] && grep -q 'does not validate: function\[7\]' a.err && grep -q 'type mismatch: expected f64 but got i32' a.err && [ -s a.wasm ]; then
+  ok "(a) the engine refuses the module, default -> rc 66, module left in place: $(grep -m1 'does not validate' a.err | cut -c1-150)"
+else no "(a) the engine refuses the module, default -> rc $rc (want 66): $(tr '\n' '|' < a.err | cut -c1-200)"; fi
+
+# (b) the opt-out
+rm -f b.wasm
+VS_COMPILE_VALIDATE=0 WASMTIME_BIN="$T/wasmtime-refuses" timeout 180 "$VS" compile hello.vs -o b.wasm > b.out 2> b.err; rc=$?
+if [ "$rc" = 0 ] && [ -s b.wasm ]; then ok "(b) VS_COMPILE_VALIDATE=0 -> rc 0, module written"; else no "(b) VS_COMPILE_VALIDATE=0 -> rc $rc (want 0): $(tr '\n' '|' < b.err | cut -c1-200)"; fi
+
+# (c) the real engine, default: the good module passes and runs
+rm -f c.wasm
+timeout 180 "$VS" compile hello.vs -o c.wasm > c.out 2> c.err; rc=$?
+out="$("$REAL" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 c.wasm 2>&1)"
+if [ "$rc" = 0 ] && [ "$out" = hi ]; then ok "(c) the real engine, default -> rc 0, the module prints hi"; else no "(c) the real engine, default -> rc $rc, run printed '$out'"; fi
+
+# (d) --validate is still accepted
+rm -f d.wasm
+WASMTIME_BIN="$T/wasmtime-refuses" timeout 180 "$VS" compile hello.vs -o d.wasm --validate > d.out 2> d.err; rc=$?
+if [ "$rc" = 66 ]; then ok "(d) --validate on the refusing engine -> rc 66"; else no "(d) --validate on the refusing engine -> rc $rc (want 66)"; fi
+
+if [ "$pass" = "$total" ]; then echo "COMPILE-VALIDATE: $pass/$total -> PASS"; exit 0; else echo "COMPILE-VALIDATE: $pass/$total -> FAIL"; exit 1; fi

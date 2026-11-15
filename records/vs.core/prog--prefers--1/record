@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/prog--prefers--1
+source src/vs/core.vs
+span sha256:ae722847b093de2ee5d2da019b4c894e53a7b36e4e18448ffbf07a92dd2e3ae3 82
+module fn fn.wasm sha256:5efb74d89d9dfa2e9c43f5e08572508f40f58192dfa9d4869d27cb816c41c719 753 kind=1
+leaf fn 0 "vs.core/rt-mfn?"
+leaf fn 1 "java.lang.ClassCastException"
+leaf fn 2 "class "
+leaf fn 3 "vs.core/prog-h-class-name"
+leaf fn 4 "vs.core/rt-scat"
+leaf fn 5 " cannot be cast to class clojure.lang.MultiFn"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "throw-error"
+leaf fn 8 "vs.core/rt-mfn-methods"
+leaf fn 9 "vs.core/deref"
+leaf fn 10 "vs.core/prog--nth--2"
+inline vs.core/prog-h-mfn-check
+inline vs.core/prog-h-mm-st
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

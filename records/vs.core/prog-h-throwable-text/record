@@ -1,0 +1,30 @@
+vs-record 1
+name vs.core/prog-h-throwable-text
+source src/vs/core.vs
+span sha256:6ebc1802e528aa925eb2c0c21290c03051d16d07dd31dc390de71d9d0b7c0da6 590
+module fn fn.wasm sha256:5d85700e2505cd3ba24f6775f27d746db8e6629734f164dfa2492f3752325244 1325 kind=1
+leaf fn 0 "vs.core/prog--Throwable->map--1"
+leaf fn 1 "\x02:via"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "\x02:data"
+leaf fn 5 "#error {\x0a :cause "
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/vs-pr-str"
+leaf fn 8 "vs.core/rt-scat"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "\x0a :data "
+leaf fn 11 "\x0a :via\x0a ["
+leaf fn 12 "vs.core/rt-vec-in?"
+leaf fn 13 "\x0a  "
+leaf fn 14 "vs.core/rt-seqat"
+leaf fn 15 "{:type "
+leaf fn 16 "\x02:type"
+leaf fn 17 "\x0a   :message "
+leaf fn 18 "\x02:message"
+leaf fn 19 "\x0a   :data "
+leaf fn 20 "}"
+leaf fn 21 "]\x0a :trace\x0a []}"
+inline vs.core/prog-h-via-text
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

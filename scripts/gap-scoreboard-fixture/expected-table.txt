@@ -1,0 +1,24 @@
+GAP-SCOREBOARD fixture: 14 gaps; suite log files=3 pass=2 fail=1 walled=0; mesh log 2 rows
+
+| verdict | audit | fixture |
+|---|---|---|
+| closed and shipped | 1 | 3 |
+| closed, no test names it (audit verdict) | 0 | 1 |
+| closed in source, not shipped | 0 | 1 |
+| partial | 5 | 3 |
+| test-only | 1 | 1 |
+| wrong | 1 | 1 |
+| unaddressed | 5 | 3 |
+| by ruling | 1 | 1 |
+| **total** | **14** | **14** |
+
+| lane | gaps | closed and shipped | closed in source | by ruling | closed, untested | open |
+|---|---|---|---|---|---|---|
+| L97 | 2 | 0 | 0 | 0 | 0 | 2 |
+| L98 | 1 | 1 | 0 | 0 | 0 | 0 |
+| L99 | 11 | 2 | 1 | 1 | 1 | 6 |
+| **all** | **14** | **3** | **1** | **1** | **1** | **8** |
+
+no header names (6): FX-04 FX-07 FX-08 C-1(L99) HOST-01 RE-14
+header ids outside the universe (0):
+ROWS: 14 of 14 expected: SUM OK

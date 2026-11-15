@@ -1,0 +1,4 @@
+# template f14cb5b395a8f55785b5bba397beba27c4957275be609836eb0b88a193f59e98 2228432
+# retyped vs.macros/m-auto-par-min-size-set
+6992	vs.macros/-finite-num?
+7000	vs.macros/m-auto-par-min-size-set

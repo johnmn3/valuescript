@@ -1,0 +1,4 @@
+vs.jit-wasm/w6-emit-host-operand
+vs.jit-wasm/wu-fi-tr
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core

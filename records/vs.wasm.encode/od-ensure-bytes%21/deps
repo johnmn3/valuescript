@@ -1,0 +1,6 @@
+deref
+nil?
+vs.macros/defn-core
+vs.macros/when-core
+vs.wasm.encode/od-byte-state
+vs.wasm.encode/od-init-bytes!

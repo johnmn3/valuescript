@@ -1,0 +1,36 @@
+vs-record 1
+name vs.core/prog-h-type-claim!
+source src/vs/core.vs
+span sha256:e46f9be396d7e84e0277f9a7ae9a4bd4b60ff83858639baee0b8e5dd827bb5aa 648
+module fn fn.wasm sha256:2775e7018917df5c47924d31ac91c4ac6b28b9a76ec1be9c3bac891b7daa2d1e 1518 kind=1
+module clo-46944d1ba6221a2a clo-46944d1ba6221a2a.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-46944d1ba6221a2a capc=2 argc=1
+leaf fn 0 "vs.core/rt-type-word"
+leaf fn 1 "identity"
+leaf fn 2 " vs-type-words"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-map0"
+leaf fn 6 "vs.core/rt-passoc"
+leaf fn 7 "vs.core/rt-atom-new"
+leaf fn 8 "vs.core/rt-var-set!"
+leaf fn 9 "vs.core/rt-atom-peek"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/-c2-get3"
+leaf fn 12 "clo-46944d1ba6221a2a"
+leaf fn 13 "vs.core/rt-known-swap-fn?"
+leaf fn 14 "vs.core/prog-h-state-commit-loop!"
+leaf fn 15 "vs.core/prog-h-state-swap-loop!"
+leaf fn 16 "values-equal"
+leaf fn 17 "deftype "
+leaf fn 18 "vs.core/rt-scat"
+leaf fn 19 " and "
+leaf fn 20 " have the same type-id and name hash; rename one"
+leaf fn 21 "\x02:vs-type"
+leaf fn 22 "java.lang.IllegalArgumentException"
+leaf fn 23 "\x02:message"
+leaf fn 24 "throw-error"
+leaf clo-46944d1ba6221a2a 0 "vs.core/rt-passoc"
+inline vs.core/prog--swap!--2
+inline vs.core/prog-h-throwable
+layout value
+minter 3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49 cutoff=0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

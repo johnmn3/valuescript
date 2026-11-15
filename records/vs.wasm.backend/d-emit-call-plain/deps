@@ -1,0 +1,5 @@
+<
+vs.jit-wasm/call-self-slot
+vs.macros/defn-core
+vs.wasm.backend/d-emit-call
+vs.wasm.backend/d-emit-self-call

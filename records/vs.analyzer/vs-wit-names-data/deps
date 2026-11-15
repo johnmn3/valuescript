@@ -1,0 +1,11 @@
++
+<
+form-count
+form-nth
+str
+vs.analyzer/accumulator-push
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/vs-kw
+vs.macros/defn-core
+vs.macros/when-core

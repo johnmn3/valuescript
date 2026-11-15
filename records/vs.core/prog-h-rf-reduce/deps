@@ -1,0 +1,10 @@
+vs.core/prog--first
+vs.core/prog--next
+vs.core/prog--reduce--3
+vs.core/prog--seq
+vs.core/prog--unreduced--1
+vs.core/prog-h-reduced?
+vs.core/rt-call2
+vs.core/rt-lazy?
+vs.core/rt-nil?
+vs.macros/defn-core

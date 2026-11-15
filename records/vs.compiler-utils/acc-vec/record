@@ -1,0 +1,8 @@
+vs-record 1
+name vs.compiler-utils/acc-vec
+source src/vs/compiler_utils.vs
+span sha256:7be237cf84ffdd6ef969d244a53ae4a265ae99d89c2f6af66031f903d1afaf29 95
+module fn fn.wasm sha256:9deb1e5c55405fdbf7e2414c266b037e0a6b504f796be473abcdeaf79f269b95 357 kind=1
+leaf fn 0 "vs.form-runtime/makeVector"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

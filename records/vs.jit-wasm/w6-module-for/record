@@ -1,0 +1,31 @@
+vs-record 1
+name vs.jit-wasm/w6-module-for
+source src/vs/jit_wasm.vs
+span sha256:162f7ce4236fe3ac4d422b81baf3717e9874456899c7a191476b2ccf5ede7497 1241
+module fn fn.wasm sha256:d1c04fe6591b09921350328d1defbe2f6b3c87c89fe002140e366768948ce25a 2690 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit.wasm-builder/header"
+leaf fn 2 "vs.jit.wasm-builder/type-section-void"
+leaf fn 3 "vs.jit.wasm-builder/func-section-one"
+leaf fn 4 "vs.jit.wasm-builder/export-section-entry"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 6 "vs.jit-wasm/wasm-buffer-length"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-fixed5"
+leaf fn 8 "vs.jit-wasm/w5-emit-local-decls"
+leaf fn 9 "vs.jit.wasm-builder/code-end"
+leaf fn 10 "\x02:emitted"
+leaf fn 11 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 14 "vs.jit-wasm/frame-create"
+leaf fn 15 "vs.jit-wasm/-ACCB-TK"
+leaf fn 16 "vs.jit-wasm/w6-value-mt"
+leaf fn 17 "vs.jit-wasm/emit-gap"
+leaf fn 18 "vs.jit-wasm/w6-local-bytes"
+leaf fn 19 "vs.jit-wasm/w6-emit-try-value-i32"
+inline vs.jit-wasm/w5-code-begin
+inline vs.jit-wasm/w5-env-empty
+inline vs.jit-wasm/w6-emit-try-value
+inline vs.jit-wasm/w6-unreachable
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

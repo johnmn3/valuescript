@@ -1,0 +1,8 @@
+=
+reader-symbol-name
+str
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-sym
+vs.macros/defn-core
+vs.reader-host/sym

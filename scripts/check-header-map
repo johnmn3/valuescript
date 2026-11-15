@@ -1,0 +1,516 @@
+#!/usr/bin/env bash
+# check-header-map — the slab-header registry gate (L02, master plan §2 rule 4, sub-plan C1/C4).
+#
+# Reads vs/src/vs/kernel/wasm/header-map.vs (one row per region-0 cell: name, offset, width,
+# kind, owner, note) and every kernel .vs source beside it, and fails on:
+#
+#   R1  overlap     two rows of kind cell/lock/scratch/band whose byte extents intersect;
+#   R2  def         a row whose (wasm/global NAME n) def is missing or whose n != the row's offset
+#                   (not required for rows noted LITERAL: / EXTERNAL: / RESERVED:; a def that does
+#                   exist must still match; an EXTERNAL: row names a file whose `(def NAME n)` must
+#                   exist with the row's offset);
+#   R3  lock roster a *_LOCK global (n < 65536) with no row of kind lock;
+#   R4  referenced  a row nothing references: a global-get of its name (or, for a LITERAL: row, a
+#                   literal access inside its extent) — unless its note starts RESERVED: <owner>;
+#   R5  address use a (wasm/global-get NAME) used as a memory address — directly, through wasm/+ or
+#                   wasm/- on its first operand, or through a let/set!-bound local — where NAME is a
+#                   plain-int def < 65536 with no gated row;
+#   R6  literal     a LITERAL region-0 access with no row (see the rule below), or one whose bytes
+#                   run past its row's extent;
+#   R7  dead global a (wasm/global NAME n), 64 <= n < 65536, that nothing references, has no row
+#                   and is named like a header cell (suffix _ROOT _SLOT _LOCK _READY _CELL _CTR _EN
+#                   _FLAG _PENDING _COUNTER _STATE) — a dead header global aliases whatever cell is
+#                   later registered at its address (the plan's PAGE_CID_SEED_OFF trap);
+#   R8  retired     a name registered with kind retired (a cell that was deleted) that is defined or
+#                   referenced again;
+#   R9  rows        a bad kind, a duplicate name, or an unparsable registry;
+#   R11 other memory a gated row whose cell is addressed only in ANOTHER memory (a module's second memory —
+#                   core.vs's `scratch`), never in the slab: the registry is the slab's region 0, so such a
+#                   row registers a cell the slab does not have (model-migration D8: CORE_HAMT_OUT_VLEN 660).
+#   R12 run-scoped  a lock row whose note does not carry RUN-SCOPED: (a lock held when its run was killed stays
+#                   held in an adopted file-backed slab, and the next run spins on it without bound —
+#                   model-migration D1), or a RUN-SCOPED: row that is retired, not 4-aligned or not a multiple
+#                   of 4 wide (vs-eve-host clears it a 32-bit word at a time).
+#
+# LITERAL REGION-0 ACCESS (R6), precisely. A memory operation is any of
+#   wasm/{i32,i64,f32,f64}-{load,store} (+ 8 16 32, -s -u), wasm/atomic-{load,store,rmw-*,wait,notify},
+#   wasm/memory-{fill,copy}.
+# Its address operand is the first operand after any bare type keyword (:i32 :i64) and after
+# `:offset K` / `:memory X` / `:align K` option pairs; for memory-copy the second operand too. The
+# operand is reduced by descending the FIRST operand of wasm/+ and wasm/-, summing the integer-literal
+# addends of wasm/+; if the leaf is an integer literal A the access is LITERAL and its effective
+# address is E = A + addends + K (K = the op's `:offset`, 0 if none). It is a region-0 access when
+# 0 <= E < 65536 (HEADER_SIZE). Every such access must lie inside one gated row; when the addends
+# are all literal the access width (i32 4, i64 8, 8-bit 1, 16-bit 2, 32-bit 4; fill/copy: start only)
+# must also end inside that row. A pointer-local base (`(wasm/i32-load stg :offset 4016)`) is a
+# struct-field access, not region 0, and is ignored. The same descent through a let/set!-bound
+# local (one hop, within one defn) feeds R5. Applies to every *.vs in the kernel dir but
+# header-map.vs. THE MEMORY an access names is consulted: `:memory M` (memory-copy: `:dst-memory M` for
+# its first address, `:src-memory M` for its second) where M is the alias of a memory the same file
+# imports under any name but env/memory (core.vs: `(wasm/import env/scratch :memory … :as scratch)`) is
+# an access of that other memory — not region 0, outside R5/R6, and the evidence R11 reads. No option,
+# `data`, or any alias not so declared names the slab (an unknown name is never let off).
+#
+# Row markers (the note's first word):
+#   LITERAL:   cell reached only by integer literals (a module with no wasm/global; program_runtime.vs)
+#   EXTERNAL:  cell whose def is outside the kernel sources: `EXTERNAL: <path under vs/> ...`
+#   RESERVED:  <owner> — assigned, not yet declared; allowed (listed in the OK line); --strict fails it
+# and, anywhere in the note:
+#   RUN-SCOPED: the cell belongs to a run, not to the slab: vs-eve-host writes 0 to it when it adopts a slab (R12)
+#
+# Modes:
+#   check-header-map                 run the gate: rc 0 OK, rc 1 a violation (each printed), rc 2 error
+#   check-header-map --strict        also fail on RESERVED rows that have no def yet (the landing run)
+#   check-header-map --self-test     run the gate on a registry with a PLANTED OVERLAP (SELFTEST_PLANTED
+#                                    over PAGE_TABLE_ROOT_OFF); exits 1 when the gate reports it naming both
+#                                    rows — the plan §4 done bar ("exits 1 on the planted overlap"), so
+#                                    rc 1 IS the passing outcome here — and exits 0 when it does not
+#                                    (the gate is broken). The verdict line says which.
+#   check-header-map --self-test-ok  the same plus planted source defects (a literal store at an
+#                                    unregistered cell, a resurrected PAGE_CID_SEED_OFF, a dead header
+#                                    global, a row for a scratch-memory cell — R11, a lock row not marked
+#                                    RUN-SCOPED — R12) and one planted
+#                                    access the gate must NOT report (the same literal store made with
+#                                    `:memory scratch`), with the conventional exit code: rc 0 only if
+#                                    every plant read as it must, rc 1 if any did not.
+#   check-header-map --run-scoped    print the run-scoped cells, one `NAME OFFSET WIDTH` line each, sorted by
+#                                    offset: every lock row and every row marked RUN-SCOPED: — rc 1 (and no
+#                                    list) on an R12 red
+#   check-header-map --run-scoped-c  the same list as the C header vs-eve-host.c includes (RUN_SCOPED_CELLS);
+#                                    vs/hosts/eve-mmap/build writes it, so the host's list is never kept by hand
+#
+# bash + python3 (no JS). Exit 0 OK · 1 violation · 2 usage/error.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+REG="$VS/src/vs/kernel/wasm/header-map.vs"
+KDIR="$VS/src/vs/kernel/wasm"
+MODE=run
+STRICT=0
+for a in "$@"; do
+  case "$a" in
+    --self-test) MODE=selftest ;;
+    --self-test-ok) MODE=selftestok ;;
+    --strict) STRICT=1 ;;
+    --run-scoped) MODE=runscoped ;;
+    --run-scoped-c) MODE=runscopedc ;;
+    *) echo "usage: check-header-map [--strict | --self-test | --self-test-ok | --run-scoped | --run-scoped-c]" >&2; exit 2 ;;
+  esac
+done
+
+python3 -I - "$REG" "$KDIR" "$VS" "$MODE" "$STRICT" << 'PYEOF'
+import re, sys, os, tempfile
+
+reg_path, kdir, vsroot, mode, strict = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5] == "1"
+HEADER_SIZE = 65536
+GATED = {"cell", "lock", "scratch", "band"}
+KINDS = GATED | {"retired"}
+MARKERS = ("LITERAL:", "EXTERNAL:", "RESERVED:")
+DEAD_SUFFIX = ("_ROOT", "_SLOT", "_LOCK", "_READY", "_CELL", "_CTR", "_EN", "_FLAG", "_PENDING",
+               "_COUNTER", "_STATE")
+
+# ---- s-expression reader (comments and strings handled; each list remembers its line) ----------
+class Node(list):
+    line = 0
+
+TOK = re.compile(r';[^\n]*|"(?:[^"\\]|\\.)*"|[()\[\]{}]|[^\s()\[\]{}";]+')
+
+def parse(text):
+    stack, line, pos = [Node()], 1, 0
+    for m in TOK.finditer(text):
+        line += text.count("\n", pos, m.start()); pos = m.start()
+        t = m.group(0)
+        if t[0] == ";":
+            continue
+        if t in "([{":
+            n = Node(); n.line = line; stack.append(n)
+        elif t in ")]}":
+            if len(stack) > 1:
+                n = stack.pop(); stack[-1].append(n)
+        else:
+            stack[-1].append(t)
+    while len(stack) > 1:
+        n = stack.pop(); stack[-1].append(n)
+    return stack[0]
+
+def toint(x):
+    if not isinstance(x, str): return None
+    try: return int(x, 0)
+    except ValueError: return None
+
+# ---- memory operations ---------------------------------------------------------------------------
+LOAD = re.compile(r"^wasm/(i32|i64|f32|f64)-(load|store)(8|16|32)?(-[su])?$")
+def memop(head):
+    """-> (kind, width or None) for a memory-op head, else None."""
+    if head is None: return None
+    m = LOAD.match(head)
+    if m:
+        w = {"i32": 4, "f32": 4, "i64": 8, "f64": 8}[m.group(1)]
+        if m.group(3): w = int(m.group(3)) // 8
+        return ("mem", w)
+    if head.startswith("wasm/atomic-"):
+        return ("atomic", None)        # width from the type keyword
+    if head in ("wasm/memory-fill", "wasm/memory-copy"):
+        return ("bulk", None)
+    return None
+
+OPT_PAIRS = (":offset", ":memory", ":align", ":dst-memory", ":src-memory")
+def operands(node):
+    """-> (operands, offset K, type keyword) of an op node: bare :i32/:i64 skipped, :offset/:memory/:align/
+    :dst-memory/:src-memory pairs consumed."""
+    ops, off, ty, i = [], 0, None, 1
+    while i < len(node):
+        c = node[i]
+        if isinstance(c, str) and c.startswith(":"):
+            if c in OPT_PAIRS:
+                if c == ":offset": off = toint(node[i + 1]) if i + 1 < len(node) else 0
+                i += 2; continue
+            if c in (":i32", ":i64"): ty = c
+            i += 1; continue
+        ops.append(c); i += 1
+    return ops, (off or 0), ty
+
+def memopts(node):
+    """-> {":memory" / ":dst-memory" / ":src-memory": the memory name} of an op node"""
+    out, i = {}, 1
+    while i < len(node):
+        c = node[i]
+        if c in (":memory", ":dst-memory", ":src-memory") and i + 1 < len(node) and isinstance(node[i + 1], str):
+            out[c] = node[i + 1]; i += 2; continue
+        i += 1
+    return out
+
+def other_memories(tops):
+    """the aliases of the memories a file imports under any name but env/memory: `(wasm/import env/scratch :memory 1
+    16 :shared :as scratch)` -> {"scratch"} (core.vs's second memory). Every other memory name is the slab's."""
+    out = set()
+    def walk(n):
+        if not isinstance(n, list) or not n: return
+        if (n[0] == "wasm/import" and len(n) >= 2 and isinstance(n[1], str) and n[1] != "env/memory"
+                and ":memory" in n and ":as" in n):
+            i = n.index(":as")
+            if i + 1 < len(n) and isinstance(n[i + 1], str): out.add(n[i + 1])
+        for c in n: walk(c)
+    for t in tops: walk(t)
+    return out
+
+def descend(expr):
+    """first-operand descent through wasm/+ and wasm/-: -> (leaf, addend or None if any addend is not literal)"""
+    add = 0
+    while isinstance(expr, list) and expr and expr[0] in ("wasm/+", "wasm/-"):
+        ops, _, _ = operands(expr)
+        if len(ops) < 2: break
+        if expr[0] == "wasm/+" and add is not None:
+            vals = [toint(o) for o in ops[1:]]
+            add = add + sum(vals) if all(v is not None for v in vals) else None
+        else:
+            add = None
+        expr = ops[0]
+    return expr, add
+
+def gget(x):
+    return x[1] if isinstance(x, list) and len(x) >= 2 and x[0] == "wasm/global-get" and isinstance(x[1], str) else None
+
+# ---- scanning one source ----------------------------------------------------------------------
+class Scan:
+    def __init__(self):
+        self.defs = {}            # name -> (value, file, line)   plain-int defs < 65536
+        self.uses = set()         # every global-get name
+        self.addr = []            # (name, addend|None, K, width, file, line)   global used as address
+        self.lits = []            # (E|base, exact?, width, file, line, op)     literal region-0 accesses
+        self.other = []           # (name, memory, file, line)   a global used directly as an address of ANOTHER memory
+        self.valuse = set()       # names with a global-get anywhere but a memory op's address operand
+
+def scan_source(text, fname, sc):
+    tops = parse(text)
+    others = other_memories(tops)   # this file's non-slab memory aliases: an access naming one is not region 0
+    def width_of(kind, w, ty, node):
+        if kind == "atomic": return 8 if ty == ":i64" else 4
+        if kind == "bulk":
+            ops, _, _ = operands(node)
+            n = toint(ops[2]) if len(ops) > 2 else None
+            return n
+        return w
+    def visit_defn(defn):
+        alias = {}                # local -> set of (global, addend)
+        def bind(v, val):
+            leaf, add = descend(val)
+            g = gget(leaf)
+            if g: alias.setdefault(v, set()).add((g, add))
+        def collect(n):
+            if not isinstance(n, list) or not n: return
+            h = n[0] if isinstance(n[0], str) else None
+            if h == "wasm/let" and len(n) >= 2 and isinstance(n[1], list):
+                el, i = n[1], 0
+                while i < len(el):
+                    if not isinstance(el[i], str): i += 1; continue
+                    if i + 3 < len(el) and el[i + 1] == ":-": bind(el[i], el[i + 3]); i += 4
+                    elif i + 1 < len(el): bind(el[i], el[i + 1]); i += 2
+                    else: i += 1
+            if h == "wasm/set!" and len(n) >= 3 and isinstance(n[1], str): bind(n[1], n[2])
+            for c in n: collect(c)
+        collect(defn)
+        at_addr = set()           # id() of the global-get nodes that ARE a memory op's address leaf
+        def walk(n):
+            if not isinstance(n, list) or not n: return
+            h = n[0] if isinstance(n[0], str) else None
+            if h == "wasm/global-get" and len(n) >= 2 and isinstance(n[1], str):
+                sc.uses.add(n[1])
+                if id(n) not in at_addr: sc.valuse.add(n[1])
+            mo = memop(h)
+            if mo:
+                ops, K, ty = operands(n)
+                mem = memopts(n)
+                kind, w = mo
+                w = width_of(kind, w, ty, n)
+                addrs = []        # (operand, the memory it addresses: None = the op's default, the slab)
+                if ops:
+                    addrs.append((ops[0], mem.get(":dst-memory", mem.get(":memory")) if h == "wasm/memory-copy" else mem.get(":memory")))
+                if h == "wasm/memory-copy" and len(ops) > 1:
+                    addrs.append((ops[1], mem.get(":src-memory", mem.get(":memory"))))
+                for (a, m) in addrs:
+                    leaf, add = descend(a)
+                    if m is not None and m in others:      # another memory's address: never region 0 (R11's evidence)
+                        g = gget(leaf)
+                        if g: sc.other.append((g, m, fname, n.line)); at_addr.add(id(leaf))
+                        continue
+                    base = toint(leaf) if isinstance(leaf, str) else None
+                    if base is not None:
+                        e = base + (add or 0) + K
+                        if 0 <= (e if add is not None else base) < HEADER_SIZE:
+                            sc.lits.append((e if add is not None else base, add is not None, w, fname, n.line, h))
+                    else:
+                        g = gget(leaf)
+                        if g: sc.addr.append((g, add, K, w, fname, n.line)); at_addr.add(id(leaf))
+                        elif isinstance(leaf, str) and leaf in alias:
+                            for (g2, add2) in alias[leaf]:
+                                tot = None if (add is None or add2 is None) else add + add2
+                                sc.addr.append((g2, tot, K, w, fname, n.line))
+            for c in n: walk(c)
+        walk(defn)
+    def top(n):
+        if not isinstance(n, list) or not n: return
+        h = n[0] if isinstance(n[0], str) else None
+        if h == "wasm/global" and len(n) >= 3 and isinstance(n[1], str):
+            v = toint(n[2])
+            if v is not None and v < HEADER_SIZE: sc.defs.setdefault(n[1], (v, fname, n.line))
+        if h in ("wasm/defn", "wasm/defn-"):
+            visit_defn(n); return
+        for c in n: top(c)
+    for t in tops: top(t)
+
+# ---- the registry -------------------------------------------------------------------------------
+ROW = re.compile(r'\s*\["([A-Za-z_0-9]+)"\s+(\d+)\s+(\d+)\s+"([a-z]+)"\s+"([^"]*)"\s+"([^"]*)"\s*\]')
+def parse_rows(path_or_text, is_text=False):
+    text = path_or_text if is_text else open(path_or_text).read()
+    rows = []
+    for ln, line in enumerate(text.split("\n"), 1):
+        m = ROW.match(line)
+        if m:
+            rows.append({"name": m.group(1), "off": int(m.group(2)), "w": int(m.group(3)), "kind": m.group(4),
+                         "owner": m.group(5), "note": m.group(6), "line": ln})
+    return rows
+
+def sources(kdir, extra):
+    out = []
+    for fn in sorted(os.listdir(kdir)):
+        if fn.endswith(".vs") and fn != "header-map.vs":
+            out.append((fn, open(os.path.join(kdir, fn)).read()))
+    return out + list(extra)
+
+def check(reg_text, kdir, extra=(), strict_reserved=False):
+    fails, notes = [], []
+    rows = parse_rows(reg_text, True)
+    if not rows: return ["R9 no rows parsed from the registry"], notes
+    by = {}
+    for r in rows:
+        if r["kind"] not in KINDS: fails.append("R9 row %s: bad kind %r" % (r["name"], r["kind"]))
+        if r["name"] in by: fails.append("R9 duplicate row %s" % r["name"])
+        by[r["name"]] = r
+    gated = [r for r in rows if r["kind"] in GATED]
+    retired = {r["name"] for r in rows if r["kind"] == "retired"}
+    # R1
+    for i in range(len(gated)):
+        for j in range(i + 1, len(gated)):
+            a, b = gated[i], gated[j]
+            if a["off"] < b["off"] + b["w"] and b["off"] < a["off"] + a["w"]:
+                fails.append("R1 OVERLAP: %s [%d..%d) (%s) vs %s [%d..%d) (%s)" % (
+                    a["name"], a["off"], a["off"] + a["w"], a["kind"], b["name"], b["off"], b["off"] + b["w"], b["kind"]))
+    sc = Scan()
+    for fname, text in sources(kdir, extra): scan_source(text, fname, sc)
+    defs = sc.defs
+    # R2
+    for r in rows:
+        if r["kind"] == "retired": continue
+        mk = r["note"].split(" ")[0] if r["note"].startswith(MARKERS) else ""
+        if r["name"] in defs:
+            if defs[r["name"]][0] != r["off"]:
+                fails.append("R2 row %s: def is %d (%s:%d), row says %d" % (r["name"], defs[r["name"]][0], defs[r["name"]][1], defs[r["name"]][2], r["off"]))
+        elif mk == "":
+            fails.append("R2 row %s: no (wasm/global %s n) def" % (r["name"], r["name"]))
+        elif mk == "RESERVED:" and strict_reserved:
+            fails.append("R2 --strict: RESERVED row %s (%d) has no def yet (%s)" % (r["name"], r["off"], r["note"][:60]))
+        elif mk == "EXTERNAL:":
+            m = re.match(r"EXTERNAL:\s+(\S+)", r["note"])
+            p = os.path.join(vsroot, m.group(1)) if m else None
+            ok = False
+            if p and os.path.isfile(p):
+                for mm in re.finditer(r"\(def\s+%s\s+(\d+)\)" % re.escape(r["name"]), open(p).read()):
+                    ok = ok or int(mm.group(1)) == r["off"]
+            if not ok: fails.append("R2 EXTERNAL row %s: no (def %s %d) in %s" % (r["name"], r["name"], r["off"], m.group(1) if m else "?"))
+    reserved = [r["name"] for r in rows if r["note"].startswith("RESERVED:") and r["name"] not in defs]
+    if reserved: notes.append("%d RESERVED row(s) without a def yet: %s" % (len(reserved), " ".join(reserved)))
+    # R3
+    for name, (v, f, ln) in sorted(defs.items()):
+        if name.endswith("_LOCK") and v >= 0 and (name not in by or by[name]["kind"] != "lock"):
+            fails.append("R3 lock roster: %s (%d, %s:%d) has no lock row" % (name, v, f, ln))
+    # R4
+    lit_hit = lambda r: any(r["off"] <= e < r["off"] + r["w"] for (e, _x, _w, _f, _l, _o) in sc.lits)
+    addr_hit = lambda r: any(g == r["name"] for (g, _a, _k, _w, _f, _l) in sc.addr)
+    for r in rows:
+        if r["kind"] == "retired": continue
+        mk = r["note"].split(" ")[0] if r["note"].startswith(MARKERS) else ""
+        if mk == "RESERVED:" or mk == "EXTERNAL:": continue
+        if mk == "LITERAL:":
+            if not lit_hit(r) and r["name"] not in sc.uses:
+                fails.append("R4 unreferenced LITERAL row %s (%d): no literal access inside [%d..%d)" % (r["name"], r["off"], r["off"], r["off"] + r["w"]))
+        elif r["name"] not in sc.uses:
+            fails.append("R4 unreferenced row %s (%d): no global-get of it" % (r["name"], r["off"]))
+    # R5: a global used as an address needs a gated row; the access must stay in the row
+    for (g, add, K, w, f, ln) in sc.addr:
+        if g in retired: continue
+        if g in defs and (g not in by or by[g]["kind"] not in GATED):
+            fails.append("R5 unregistered region-0 address use: %s (%d) at %s:%d" % (g, defs[g][0], f, ln))
+        elif g in by and by[g]["kind"] in GATED and g in defs and add is not None and w:
+            r = by[g]; e = defs[g][0] + add + K
+            if not (r["off"] <= e and e + w <= r["off"] + r["w"]):
+                fails.append("R5 access past its row: %s+%d [%d..%d) leaves %s [%d..%d) at %s:%d" % (
+                    g, add + K, e, e + w, g, r["off"], r["off"] + r["w"], f, ln))
+    # R6
+    seen = set()
+    for (e, exact, w, f, ln, op) in sc.lits:
+        row = next((r for r in gated if r["off"] <= e < r["off"] + r["w"]), None)
+        if row is None:
+            key = (f, ln, e)
+            if key not in seen:
+                seen.add(key)
+                fails.append("R6 unregistered literal region-0 access: %s at %d (%s:%d)" % (op, e, f, ln))
+        elif exact and w and e + w > row["off"] + row["w"]:
+            fails.append("R6 literal access past its row: %s [%d..%d) leaves %s [%d..%d) (%s:%d)" % (
+                op, e, e + w, row["name"], row["off"], row["off"] + row["w"], f, ln))
+    # R7 / R8
+    for name, (v, f, ln) in sorted(defs.items()):
+        if name in retired:
+            fails.append("R8 retired cell %s (%d) is defined again at %s:%d" % (name, v, f, ln))
+        elif 64 <= v < HEADER_SIZE and name not in by and name not in sc.uses and name.endswith(DEAD_SUFFIX):
+            fails.append("R7 dead header global %s (%d) at %s:%d: no use, no row — delete it or register it" % (name, v, f, ln))
+    for name in sorted(retired & sc.uses):
+        fails.append("R8 retired cell %s is referenced" % name)
+    # R11: a row whose cell is another memory's — addressed by name only with a non-slab `:memory`, never as a slab
+    # address and never as a value (a value may reach a slab access the scan does not follow, so it is never judged)
+    slab_named = {g for (g, _a, _k, _w, _f, _l) in sc.addr}
+    for r in gated:
+        oth = [(m, f, ln) for (g, m, f, ln) in sc.other if g == r["name"]]
+        if not oth or r["name"] in slab_named or r["name"] in sc.valuse or lit_hit(r): continue
+        m, f, ln = oth[0]
+        fails.append("R11 row %s (%d) is a cell of memory `%s` (%s:%d), not of the slab: no slab access names it, and "
+                     "the registry is the slab's region 0 — delete the row" % (r["name"], r["off"], m, f, ln))
+    fails.extend(r12(rows))
+    return fails, notes
+
+RUN_SCOPED = "RUN-SCOPED:"
+def r12(rows):
+    """R12: every lock row is RUN-SCOPED (D1); a RUN-SCOPED row is live, 4-aligned and a multiple of 4 wide"""
+    out = []
+    for r in rows:
+        rs = RUN_SCOPED in r["note"]
+        if r["kind"] == "lock" and not rs:
+            out.append("R12 lock row %s (%d) is not RUN-SCOPED: a lock held when its run was killed stays held in an "
+                       "adopted file-backed slab and the next run spins on it (model-migration D1) — mark its note "
+                       "RUN-SCOPED:" % (r["name"], r["off"]))
+        if rs and (r["kind"] == "retired" or r["off"] % 4 or r["w"] % 4 or r["w"] == 0):
+            out.append("R12 RUN-SCOPED row %s [%d..%d) (%s) is retired, not 4-aligned or not a multiple of 4 wide: "
+                       "vs-eve-host clears a run-scoped cell a 32-bit word at a time" % (
+                           r["name"], r["off"], r["off"] + r["w"], r["kind"]))
+    return out
+
+def run_scoped(rows):
+    """the cells vs-eve-host writes 0 to when it adopts a slab: every lock row and every RUN-SCOPED row, by offset"""
+    return sorted((r for r in rows if r["kind"] != "retired" and (r["kind"] == "lock" or RUN_SCOPED in r["note"])),
+                  key=lambda r: r["off"])
+
+reg_text = open(reg_path).read()
+
+if mode in ("runscoped", "runscopedc"):
+    rows = parse_rows(reg_text, True)
+    bad = r12(rows)
+    if not rows or bad:
+        for x in bad or ["R9 no rows parsed from the registry"]: print("check-header-map: " + x, file=sys.stderr)
+        sys.exit(1)
+    cells = run_scoped(rows)
+    if mode == "runscoped":
+        for r in cells: print("%s %d %d" % (r["name"], r["off"], r["w"]))
+        sys.exit(0)
+    print("// run_scoped_cells.h — GENERATED by vs/scripts/check-header-map --run-scoped-c from")
+    print("// vs/src/vs/kernel/wasm/header-map.vs (vs/hosts/eve-mmap/build writes it). Do not edit; do not commit.")
+    print("// The region-0 cells that belong to a run, not to the slab: every lock row and every row marked RUN-SCOPED.")
+    print("// vs-eve-host writes 0 to each when it adopts a file-backed slab, before _start (model-migration D1).")
+    print("static const uint32_t RUN_SCOPED_CELLS[][2] = {   // {offset, width in bytes}")
+    for r in cells: print("  {%du, %du},   // %s (%s, %s)" % (r["off"], r["w"], r["name"], r["kind"], r["owner"]))
+    print("};")
+    sys.exit(0)
+
+if mode in ("selftest", "selftestok"):
+    planted = reg_text + '    ["SELFTEST_PLANTED" 150 4 "cell" "selftest" "overlaps PAGE_TABLE_ROOT_OFF"]\n'
+    fails, _ = check(planted, kdir)
+    hit = [x for x in fails if "SELFTEST_PLANTED" in x and "PAGE_TABLE_ROOT_OFF" in x]
+    if mode == "selftest":
+        if hit:
+            print("check-header-map --self-test: CAUGHT (planted overlap reported; exit 1 is the passing outcome)")
+            print("  " + hit[0]); sys.exit(1)
+        print("check-header-map --self-test: NOT CAUGHT (the gate is broken; exit 0 is the FAILING outcome)")
+        for x in fails[:5]: print("  " + x)
+        sys.exit(0)
+    SCRATCH = "(wasm/import env/scratch :memory 1 16 :shared :as scratch) "   # a second memory, as core.vs imports it
+    # (label, registry, extra sources, the violation's line, reported?) — the last plant is the one the gate must NOT
+    # report: the same unregistered literal store as the second, made in another memory
+    plants = [
+        ("overlap", planted, (), lambda x: "SELFTEST_PLANTED" in x and "PAGE_TABLE_ROOT_OFF" in x, True),
+        ("literal store at an unregistered cell", reg_text,
+         [("<planted>", "(def b '[(wasm/defn planted_lit [] (wasm/i32-store 708 7))])")], lambda x: x.startswith("R6") and "708" in x, True),
+        ("resurrected PAGE_CID_SEED_OFF", reg_text,
+         [("<planted>", "(def b '[(wasm/global PAGE_CID_SEED_OFF 632)])")], lambda x: x.startswith("R8") and "PAGE_CID_SEED_OFF" in x, True),
+        ("dead header global", reg_text,
+         [("<planted>", "(def b '[(wasm/global PLANTED_DEAD_ROOT 706)])")], lambda x: x.startswith("R7") and "PLANTED_DEAD_ROOT" in x, True),
+        ("row for another memory's cell (R11)", reg_text + '    ["SELFTEST_OTHER_CELL" 708 4 "cell" "selftest" "a scratch-memory cell"]\n',
+         [("<planted>", "(def b '[" + SCRATCH + "(wasm/global SELFTEST_OTHER_CELL 708) (wasm/defn planted_oc [] "
+                        "(wasm/i32-store (wasm/global-get SELFTEST_OTHER_CELL) 7 :memory scratch))])")],
+         lambda x: x.startswith("R11") and "SELFTEST_OTHER_CELL" in x, True),
+        ("lock row that is not RUN-SCOPED (R12)", reg_text + '    ["SELFTEST_LOCK" 708 4 "lock" "selftest" "a spinlock"]\n',
+         [("<planted>", "(def b '[(wasm/global SELFTEST_LOCK 708) (wasm/defn planted_lk [] "
+                        "(wasm/atomic-store :i32 (wasm/global-get SELFTEST_LOCK) 0))])")],
+         lambda x: x.startswith("R12") and "SELFTEST_LOCK" in x, True),
+        ("another memory's literal store is not region 0", reg_text,
+         [("<planted>", "(def b '[" + SCRATCH + "(wasm/defn planted_other [] (wasm/i32-store 708 7 :memory scratch))])")],
+         lambda x: x.startswith("R6") and "708" in x, False),
+    ]
+    bad = 0
+    for (label, rt, extra, pred, want) in plants:
+        fl, _ = check(rt, kdir, extra)
+        ok = any(pred(x) for x in fl) == want
+        print("  planted %-48s %s" % (label, ("caught" if ok else "NOT CAUGHT") if want else ("not reported" if ok else "REPORTED")))
+        bad += 0 if ok else 1
+    base, _ = check(reg_text, kdir)
+    if base:
+        print("  baseline is not clean (%d violation(s)); first: %s" % (len(base), base[0])); bad += 1
+    print("check-header-map --self-test-ok: %s" % ("OK (%d planted defects caught, 1 other-memory access let pass, baseline clean)"
+          % (sum(1 for p in plants if p[4])) if not bad else "FAIL (%d problem(s))" % bad))
+    sys.exit(1 if bad else 0)
+
+fails, notes = check(reg_text, kdir, (), strict)
+if fails:
+    print("check-header-map: FAIL")
+    for x in fails: print("  " + x)
+    sys.exit(1)
+rows = parse_rows(reg_text, True)
+print("check-header-map: OK (%d rows, 0 overlaps, 0 unregistered, 0 dead%s)" % (len(rows), "; " + "; ".join(notes) if notes else ""))
+PYEOF

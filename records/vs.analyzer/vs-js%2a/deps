@@ -1,0 +1,5 @@
+form-nth
+make-js-star-node
+vs.analyzer/analyze-tail
+vs.analyzer/form-vec
+vs.macros/defn-core

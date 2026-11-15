@@ -1,0 +1,12 @@
++
+<
+=
+vs.core/prog-h-cs-acc-str
+vs.core/prog-h-cs-case-cp
+vs.core/prog-h-cs-char-at
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-char-code
+vs.core/rt-char-of-code
+vs.core/rt-strlen
+vs.macros/defn-core

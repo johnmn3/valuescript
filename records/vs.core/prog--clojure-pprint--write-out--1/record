@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog--clojure-pprint--write-out--1
+source src/vs/core.vs
+span sha256:eb98c72e9f7aff03db12f6ceb5198176ca58d8cea89840d3faa420487b42a5d8 91
+module fn fn.wasm sha256:d4ef496df8cb7e6095bf9b330f3a4401e46e1525ab7cbdcb0c03c6cb31a989de 412 kind=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/prog-h-pp-text"
+leaf fn 2 "vs.core/prog-h-pp-to"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/symref-const-machine-type
+source src/vs/jit_wasm.vs
+span sha256:22b460bddcade0be60cbc8d54b7fabfeada3af34d7e410a879addb4c5971b7dc 135
+module fn fn.wasm sha256:fb344c6c70581278a341eb0a5c14f8a6ee9c7291457e9d5d85856be7a3487d47 600 kind=1
+leaf fn 0 "_constEnv"
+leaf fn 1 "contains?"
+layout value
+minter c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

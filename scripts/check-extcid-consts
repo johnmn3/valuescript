@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+# check-extcid-consts — the ExtCID v3 layout is defined once (docs/extcid-v3-format.md §2.4 A).
+#
+#   scripts/check-extcid-consts              both rules over the working tree; exit 0 and one OK line, or FAIL lines
+#   scripts/check-extcid-consts --self-test  each rule fires on a planted defect in a scratch copy
+#
+# Rule 1 — one value. Every global src/vs/kernel/wasm/extcid.vs defines keeps that value everywhere: a same-named
+#   global or def anywhere under src/vs (a .vs `(wasm/global N v)` / `(def N v)`, a .wat `(global $N … (i32.const v))`)
+#   with another value fails; so does a same-named copy, even an equal one, in a module kernel.vs splices (those modules
+#   share extcid.vs's globals — a copy there is a second definition, never needed). An equal copy is admitted only in a
+#   module assembled apart (the DSL-ported boot / slab_io / vars / program_runtime / closures and their .wat mirrors).
+# Rule 2 — no new layout literal. In each kernel .vs file but extcid.vs, the count of each literal 256 257 261 265 80 112
+#   160 192 224 in code (a `;` starts a comment, as in Clojure) must not exceed its count in the same file at the census
+#   commit (BASE below: the start of the v3 landing — 108 (file, literal) pairs, 761 occurrences, measured 2026-10-23).
+#   Rule 2 needs BASE in the checkout's history; a checkout without it (a shallow or exported tree) reports rule 2 as
+#   skipped and still runs rule 1. A slot stride or an ExtCID offset written as a number is a defect: use
+#   extcid.vs's name. A new file's baseline is zero.
+# Bash + awk + git, on purpose. Rules are only ever made stricter.
+set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="${CHECK_EXTCID_ROOT:-$HERE/..}"
+cd "$ROOT" || exit 2
+BASE=19c07cc4c669c1bb11fd35ad02f876487b7ded1d
+LITS="256 257 261 265 80 112 160 192 224"
+K=src/vs/kernel/wasm
+X=$K/extcid.vs
+
+if [ "${1:-}" = "--self-test" ]; then
+  t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
+  mkdir -p "$t/$K" "$t/scripts"
+  cp "$X" "$K/kernel.vs" "$K/hamt.vs" "$t/$K/"
+  cp "$K/boot.vs" "$t/$K/"
+  ( cd "$t" && git init -q && git config user.email t@t && git config user.name t \
+      && git add -A && git commit -qm base )
+  # plant: a second value for EXTCID_CORE (apart), an equal copy inside a spliced module, one extra literal in hamt.vs
+  printf '\n(wasm/global EXTCID_CORE 256)\n' >> "$t/$K/boot.vs"
+  printf '\n(def planted [(wasm/global EXTCID_OWN 256) (wasm/i32.const 112)])\n' >> "$t/$K/hamt.vs"
+  out=$(CHECK_EXTCID_ROOT="$t" CHECK_EXTCID_BASE="$(git -C "$t" rev-parse HEAD)" bash "$HERE/check-extcid-consts" 2>&1)
+  n=$(printf '%s\n' "$out" | grep -c '^check-extcid-consts FAIL')
+  if [ "$n" -ge 3 ]; then echo "check-extcid-consts self-test OK: $n defects caught on planted hits"; exit 0
+  else echo "check-extcid-consts self-test FAIL: only $n of 3 planted defects caught"; printf '%s\n' "$out"; exit 1; fi
+fi
+BASE="${CHECK_EXTCID_BASE:-$BASE}"
+[ -f "$X" ] || { echo "check-extcid-consts FAIL: $X is missing (the layout's one source)"; exit 1; }
+fail=0
+
+# ── rule 1 ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+# the modules kernel.vs splices (vs.kernel.wasm.<ns> → <ns with - as _>.vs)
+spliced=$(grep -oE '\[vs\.kernel\.wasm\.[a-z0-9_-]+ ' "$K/kernel.vs" | sed 's/^\[vs\.kernel\.wasm\.//; s/ $//; s/-/_/g; s/$/.vs/')
+n_globals=0
+while read -r name val; do
+  n_globals=$((n_globals + 1))
+  # every definition of <name> under src/vs but extcid.vs: "<path>:<line>:<value>"
+  hits=$(grep -rnE --include='*.vs' --include='*.wat' \
+           -e "\((wasm/global|def) +$name +[^ )]+" -e "\(global +\\\$$name\b" src/vs 2>/dev/null | grep -v "^$X:" || true)
+  [ -z "$hits" ] && continue
+  while IFS= read -r h; do
+    f=${h%%:*}; v=$(printf '%s' "$h" | grep -oE "(wasm/global|def) +$name +[^ )]+" | awk '{print $3}')
+    [ -z "$v" ] && v=$(printf '%s' "$h" | grep -oE 'i32\.const +-?[0-9xa-fA-F]+' | awk '{print $2}')
+    base=$(basename "$f")
+    if printf '%s\n' "$spliced" | grep -qx "$base" && [ "${f%/*}" = "$K" ]; then
+      echo "check-extcid-consts FAIL: $name is defined again in $f (a module kernel.vs splices shares extcid.vs's global; delete the copy)"
+      echo "    $h"; fail=1
+    elif [ "$v" != "$val" ]; then
+      echo "check-extcid-consts FAIL: $name = ${v:-?} in $f, but extcid.vs says $val (a second value)"
+      echo "    $h"; fail=1
+    fi
+  done <<< "$hits"
+done < <(grep -oE '^\s*\(wasm/global [A-Z_0-9]+ +-?[0-9xa-fA-F]+\)' "$X" | sed 's/^\s*(wasm\/global //; s/)$//')
+
+# ── rule 2 ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+count() {   # stdin: a .vs file → "<literal> <code occurrences>" for each literal in LITS
+  sed 's/;.*$//' | awk -v lits="$LITS" '
+    BEGIN { n = split(lits, L, " ") }
+    { line = $0
+      while (match(line, /[0-9]+/)) {
+        tok = substr(line, RSTART, RLENGTH); pre = (RSTART > 1) ? substr(line, RSTART - 1, 1) : " "
+        post = substr(line, RSTART + RLENGTH, 1)
+        if (pre !~ /[A-Za-z0-9_]/ && post !~ /[A-Za-z0-9_]/) c[tok]++
+        line = substr(line, RSTART + RLENGTH) } }
+    END { for (i = 1; i <= n; i++) print L[i], c[L[i]] + 0 }'
+}
+n_files=0
+# A module vs/toolchain/eve-kernel GENERATES from eve's sources is out of rule 2's domain: its numbers are eve's own
+# (XXH3's byte masks, secret size and offsets — 255 256 192 80 160), never an ExtCID stride or offset, and no name of
+# extcid.vs can stand in for them; it is held byte for byte to eve's source by `eve-kernel --check` instead. Only a file
+# that carries the generator's header AND is a module eve-kernel's set table writes is taken out — a hand-written
+# module cannot claim it.
+generated_eve() {
+  head -1 "$1" | grep -q '^;; GENERATED by vs/toolchain/eve-kernel' \
+    && grep -qF " ${1#vs/}\"" toolchain/eve-kernel
+}
+n_gen=0
+rule2=1
+git cat-file -e "$BASE^{commit}" 2>/dev/null || rule2=0
+for f in "$K"/*.vs; do
+  [ "$rule2" = 1 ] || break
+  [ "$f" = "$X" ] && continue
+  if generated_eve "$f"; then n_gen=$((n_gen + 1)); continue; fi
+  n_files=$((n_files + 1))
+  now=$(count < "$f")
+  was=$(git show "$BASE:./$f" 2>/dev/null | count)
+  [ -z "$was" ] && was=$(printf '%s\n' $LITS | sed 's/$/ 0/')
+  bad=$(join <(printf '%s\n' "$now" | sort) <(printf '%s\n' "$was" | sort) | awk '$2 > $3 { printf "%s: %s now, %s at the census commit; ", $1, $2, $3 }')
+  if [ -n "$bad" ]; then
+    echo "check-extcid-consts FAIL: $f — layout literal(s) above the census baseline: ${bad%; } (use extcid.vs's names)"
+    fail=1
+  fi
+done
+
+if [ "$fail" = 0 ]; then
+  echo "check-extcid-consts OK: $n_globals extcid.vs globals, none defined again with another value or inside a spliced module; layout literals in $n_files kernel .vs files $( [ "$rule2" = 1 ] && echo "within the ${BASE:0:9} baseline" || echo "not checked: ${BASE:0:9} is not in this checkout's history") ($n_gen generated from eve's sources, held by eve-kernel --check)"
+fi
+exit $fail

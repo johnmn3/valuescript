@@ -1,0 +1,43 @@
+vs-record 1
+name vs.analyzer/vs-wit-type-data
+source src/vs/analyzer.vs
+span sha256:7abef49ff4fe055a500db696c7ab40ba3084efa7afb78e3242d1604f4e7a117e 972
+module fn fn.wasm sha256:4a93c954912f6f836cda87f57d2bb07507fb4fa79ca9d8cafaf12fe6ec86f4eb 2970 kind=1
+leaf fn 0 "vs.analyzer/wit-kind"
+leaf fn 1 "prim"
+leaf fn 2 "values-equal"
+leaf fn 3 ":"
+leaf fn 4 "vs.analyzer/wit-name"
+leaf fn 5 "str"
+leaf fn 6 "list"
+leaf fn 7 ":list"
+leaf fn 8 "vs.analyzer/wit-inner"
+leaf fn 9 "vs.analyzer/vs-wit-type-data"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "option"
+leaf fn 13 ":option"
+leaf fn 14 "result"
+leaf fn 15 ":result"
+leaf fn 16 "vs.analyzer/wit-ok"
+leaf fn 17 "vs.analyzer/wit-error-type"
+leaf fn 18 "vs.analyzer/accumulator-3"
+leaf fn 19 "tuple"
+leaf fn 20 ":tuple"
+leaf fn 21 "vs.analyzer/wit-items"
+leaf fn 22 "form-count"
+leaf fn 23 "vs.analyzer/reader-accum-new"
+leaf fn 24 "js-nth"
+leaf fn 25 "vs.analyzer/accumulator-push"
+leaf fn 26 "ref"
+leaf fn 27 "vs.analyzer/wit-type-def"
+leaf fn 28 "vs.analyzer/vs-wit-named-data"
+leaf fn 29 ":require-wit "
+leaf fn 30 " \xe2\x80\x94 the type "
+leaf fn 31 "<\xe2\x80\xa6> is not a WIT type the Canonical ABI here lowers"
+leaf fn 32 "vs.reader/reader-error!"
+inline vs.analyzer/vs-compile-error!
+inline vs.analyzer/vs-kw
+inline vs.analyzer/vs-wit-types-data
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

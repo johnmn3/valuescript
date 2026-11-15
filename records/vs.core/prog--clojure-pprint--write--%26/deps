@@ -1,0 +1,7 @@
+vs.core/prog--seq
+vs.core/prog-h-assoc-pairs
+vs.core/prog-h-pp-write
+vs.core/rt-seqat
+vs.core/rt-vcount
+vs.core/rt-vslice
+vs.macros/defn-core

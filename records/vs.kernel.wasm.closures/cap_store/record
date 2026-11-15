@@ -1,0 +1,8 @@
+vs-record 1
+name vs.kernel.wasm.closures/cap_store
+source src/vs/kernel/wasm/closures.vs
+span sha256:fc991ec10e9e229d013861f4c38cd8a2a3e379cbfe1375e5300b298d98af7a46 160
+module kbody k1.body sha256:9bdb24810b89072d2483fac667dbaeb1d526750102b0ad479a574ea65b5cfd4e 22 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39

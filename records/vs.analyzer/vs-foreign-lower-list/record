@@ -1,0 +1,40 @@
+vs-record 1
+name vs.analyzer/vs-foreign-lower-list
+source src/vs/analyzer.vs
+span sha256:10064aefb178476c5871d8990df84b6ac815d0e82d01eb6f20ebe0d6be5ccd5e 893
+module fn fn.wasm sha256:21ee16e0bcedc915e5109b3ca12895599d83cad21e5911bf2cb7e29d1fbb115d 4353 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "wasm-memory-read-s32"
+leaf fn 3 "values-equal"
+leaf fn 4 "28"
+leaf fn 5 "wasm-memory-read-u32"
+leaf fn 6 "wasm-memory-read-f32"
+leaf fn 7 "2a"
+leaf fn 8 "wasm-memory-read-f64"
+leaf fn 9 "2b"
+leaf fn 10 "wasm-memory-write-s32"
+leaf fn 11 "36"
+leaf fn 12 "wasm-memory-write-u32"
+leaf fn 13 "wasm-memory-write-f32"
+leaf fn 14 "38"
+leaf fn 15 "wasm-memory-write-f64"
+leaf fn 16 "39"
+leaf fn 17 "vs.analyzer/reader-accum-new"
+leaf fn 18 "vs.analyzer/vs-foreign-lower"
+leaf fn 19 "vs.analyzer/reader-accum-push"
+leaf fn 20 "vs.analyzer/make-list"
+leaf fn 21 "wasm-call"
+leaf fn 22 "wasm:"
+leaf fn 23 "str"
+leaf fn 24 "vs.reader-host/sym"
+leaf fn 25 "vs.analyzer/accumulator-1"
+leaf fn 26 "vs.analyzer/accumulator-concat"
+leaf fn 27 "wasm-memory-of"
+leaf fn 28 "wasm-get-instance"
+leaf fn 29 "wasm-get-instance-with-memory"
+leaf fn 30 "@"
+inline vs.analyzer/vs-foreign-lower-items
+inline vs.analyzer/vs-mem-op
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

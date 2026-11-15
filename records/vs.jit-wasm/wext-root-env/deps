@@ -1,0 +1,5 @@
+vs.jit-wasm/w5-demote-env
+vs.jit-wasm/w5-env-empty
+vs.jit-wasm/w5-env-put
+vs.jit-wasm/w5-host-frame-key
+vs.macros/defn-core

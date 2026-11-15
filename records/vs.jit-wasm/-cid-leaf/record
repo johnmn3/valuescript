@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/-cid-leaf
+source src/vs/jit_wasm.vs
+span sha256:d9f33f8352e98da3db1b9e01b9a2e0dfb64dd272d28f2e8f5875d0ab1fb2f637 663
+module fn fn.wasm sha256:cf90f3e4b5ab2c31d0f45eba311ce265b4f08aa1044ce527e4df42d262abfca7 1261 kind=1
+leaf fn 0 "vs.jit-wasm/-cid-byte"
+inline vs.jit-wasm/-cid-i32
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

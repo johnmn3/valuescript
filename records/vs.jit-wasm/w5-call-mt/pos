@@ -1,0 +1,21 @@
+== fn
+vs-pos 1 relative
+341 2 2 12 2 33 vs.jit-wasm/call-self-slot
+357 2 -24 7 -24 48 and
+430 2 -24 49 -24 86
+485 2 -37 7 -37 115 and
+497 2 -24 49 -24 86
+501 2 -24 7 -24 48 and
+502 2 2 12 2 33 vs.jit-wasm/call-self-slot
+570 2 2 3 13 45
+572 2 3 9 3 17
+606 2 3 5 13 44
+608 2 10 7 10 26
+619 2 3 5 13 44
+620 2 11 18 11 39 vs.jit-wasm/call-core-name
+629 2 -30 34 -30 52 vs.jit-wasm/w5-getvar-fi
+631 2 11 43 11 55
+640 2 -30 34 -30 52 vs.jit-wasm/w5-getvar-fi
+642 2 13 9 13 42
+657 2 3 5 13 44
+658 0 0 0 0 0

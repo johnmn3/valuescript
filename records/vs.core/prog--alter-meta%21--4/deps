@@ -1,0 +1,8 @@
+vs.core/-atom?
+vs.core/prog--reset-meta!--2
+vs.core/prog-h-atom-alter-meta!
+vs.core/prog-h-ref-meta
+vs.core/prog-h-var-meta-swap!
+vs.core/rt-call3
+vs.core/rt-var?
+vs.macros/defn-core

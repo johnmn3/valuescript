@@ -1,0 +1,18 @@
+vs-record 1
+name vs.reader/vs-read-tag-token
+source src/vs/reader.vs
+span sha256:1207ae443ef696f27556c6c2084a600e3f14ecc544439aea4f13dc7687119fcc 532
+module fn fn.wasm sha256:2802b67b8e80757ac7282f84c15bb9674cba08365317e54ba7b50b5533295578 2652 kind=1
+leaf fn 0 "vs.reader/cursor-pos"
+leaf fn 1 "vs.reader/cursor-peek-byte"
+leaf fn 2 "less-than"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.reader/cursor-advance-byte"
+leaf fn 5 "Unexpected character: '"
+leaf fn 6 "vs.reader/cursor-peek"
+leaf fn 7 "'"
+leaf fn 8 "str"
+leaf fn 9 "vs.reader/reader-error!"
+leaf fn 10 "vs.reader/cursor-slice"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

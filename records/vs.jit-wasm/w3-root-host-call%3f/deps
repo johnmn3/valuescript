@@ -1,0 +1,8 @@
+=
+not
+vs.jit-wasm/call-core-name
+vs.jit-wasm/ir-call-argc
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w3-call-intrinsic?
+vs.macros/and-core
+vs.macros/defn-core

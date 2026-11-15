@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/async-iter-yield
+source src/vs/core.vs
+span sha256:68837f6ae5e12f4181c38596828420ce9753ee9096f0b37ea0e33ab583c7a4a8 117
+module fn fn.wasm sha256:186f93cc38b219d3da3e7db2eec3be2c8922343e796c83eb30117a5878f21e57 668 kind=1
+module clo-9f760ee7a0b542bd clo-9f760ee7a0b542bd.wasm sha256:e7eb1ca2cccbcc6ad93fe129527d0fa42cb24369e2d97d02bb15bd79ea2b8833 424 kind=1 cid=clo-9f760ee7a0b542bd capc=0 argc=1
+leaf fn 0 "vs.core/prog-h-vfuture?"
+leaf fn 1 "vs.core/rt-nil"
+leaf fn 2 "vs.core/prog-h-vfuture-new"
+leaf fn 3 "vs.core/prog-h-vfuture-settle!"
+leaf fn 4 "clo-9f760ee7a0b542bd"
+leaf fn 5 "vs.core/prog-h-vfuture-then"
+leaf clo-9f760ee7a0b542bd 0 "vs.core/rt-map0"
+leaf clo-9f760ee7a0b542bd 1 "\x02:done"
+leaf clo-9f760ee7a0b542bd 2 "vs.core/rt-passoc"
+leaf clo-9f760ee7a0b542bd 3 "\x02:value"
+inline vs.core/async-iter-result
+inline vs.core/prog-h-vfuture-resolve
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

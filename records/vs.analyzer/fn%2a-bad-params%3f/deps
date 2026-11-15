@@ -1,0 +1,11 @@
++
+<
+>
+>=
+form-count
+form-list?
+form-nth
+form-vector?
+reader-symbol?
+vs.analyzer/fn*-params-bad?
+vs.macros/defn-core

@@ -1,0 +1,9 @@
++
+<
+bit-and
+bit-shift-right
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-accvec
+vs.core/rt-kstat-at
+vs.macros/defn-core

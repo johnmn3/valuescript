@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/prog--extend--&
+source src/vs/core.vs
+span sha256:90ccf05b423f441fdddc8390011759003d68ef4d5fae4d53ba98a89bc9a7a986 322
+module fn fn.wasm sha256:92b5f4e73d769b681be940015e0ffec3b8a8b25729e5ef90bd23439d37436a5b 754 kind=1
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "vs.core/prog-h-type-key"
+leaf fn 2 "vs.core/rt-vcount"
+leaf fn 3 "vs.core/prog-h-proto-type!"
+leaf fn 4 "vs.core/prog-h-extend-methods"
+leaf fn 5 "vs.core/rt-nil"
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

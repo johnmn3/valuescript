@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit.wasm-builder/i32-eqz
+source src/vs/jit/wasm_builder.vs
+span sha256:aef6d609985cea07146e5a287aaddabbec7c90ae363def25c12bbe32f155336b 55
+module fn fn.wasm sha256:7759f049136142a8de7e21616f319feb32a549f12a07183601825adb018d5b3a 418 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "\x02:ok"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,11 @@
+== fn
+vs-pos 1 relative
+341 2 2 11 2 40 vs.jit-wasm/-w39-memo-get
+1164 2 2 3 3 82
+1166 2 3 9 3 17
+1303 2 3 5 3 81
+1305 2 3 18 3 78
+1317 2 3 47 3 77 vs.jit-wasm/-wext-param-env-compute
+1641 2 3 18 3 78
+1648 2 3 5 3 81
+1652 0 0 0 0 0

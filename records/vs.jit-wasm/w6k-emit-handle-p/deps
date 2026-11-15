@@ -1,0 +1,7 @@
+vs.jit-wasm/w6k-scratch
+vs.jit.wasm-builder/i32-const-int
+vs.jit.wasm-builder/i32-ge-u
+vs.jit.wasm-builder/i32-mul
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/memory-size
+vs.macros/defn-core

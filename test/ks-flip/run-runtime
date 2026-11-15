@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# vs/test/ks-flip/run-runtime [<kernel.wasm> [<runtime.wasm>]] — runtime.wasm's ops across ks_enable / ks_disable,
+# kernel-direct (Act 5 U5.1 flip-trap lane, 2026-10-30): ks_runtime_direct.py instantiates runtime.wasm over the
+# kernel's shared memory exactly as the cut binds it (each import the kernel export of its name) and checks that the
+# runtime's writes and reads agree with the kernel's keyed readers in both postures. Each module defaults to the
+# committed one under src/vs/kernel/wasm/. Prints `KS-RUNTIME-DIRECT: <p> passed, <f> failed`; exits 0 only when no
+# check fails. On the plaintext runtime.wasm (the build before its K1 leg) the checks marked [K0 FAILS] fail on every run.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+K="${1:-$VS/src/vs/kernel/wasm/kernel.wasm}"
+R="${2:-$VS/src/vs/kernel/wasm/runtime.wasm}"
+exec python3 "$HERE/ks_runtime_direct.py" "$K" "$R"

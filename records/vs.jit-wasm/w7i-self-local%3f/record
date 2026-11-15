@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w7i-self-local?
+source src/vs/jit_wasm.vs
+span sha256:fd15e7b74b06b37df9c9fad675885f71a6c2b44dd76f34a69fc3fffaec43ce65 96
+module fn fn.wasm sha256:fad751445d7bcdf01a1adcd39ec2c651c0641e9679dbefb4b2a81ff022111e77 551 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

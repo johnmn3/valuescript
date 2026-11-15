@@ -1,0 +1,5 @@
+str
+vs.analyzer/vs-compile-error!
+vs.analyzer/vs-join-names
+vs.analyzer/wm-export-names
+vs.macros/defn-core

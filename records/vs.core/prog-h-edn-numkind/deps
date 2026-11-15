@@ -1,0 +1,14 @@
+*
++
+<
+<=
+=
+>
+>=
+not
+vs.core/prog-h-edn-digval
+vs.core/prog-h-edn-run
+vs.core/prog-h-edn-tb
+vs.core/rt-strlen
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,12 @@
++
+>=
+form-count
+form-nth
+nil?
+reader-keyword?
+str
+vs.analyzer-scope/nsc-register!
+vs.analyzer-scope/quoted-form
+vs.analyzer/ns-op-spec
+vs.analyzer/ns-op-throw
+vs.macros/defn-core

@@ -1,0 +1,5 @@
+vs.core/num-double
+vs.core/num-float?
+vs.core/num-int?
+vs.core/rt-num?
+vs.macros/defn-core

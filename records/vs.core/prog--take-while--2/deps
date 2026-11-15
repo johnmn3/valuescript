@@ -1,0 +1,4 @@
+vs.core/prog-h-async-iterable?
+vs.core/prog-h-lztakewhile
+vs.core/prog-h-take-while-async-wasm
+vs.macros/defn-core

@@ -1,0 +1,10 @@
+vs.core/prog-h-cpr
+vs.core/prog-h-cpr-coll?
+vs.core/prog-h-pr1
+vs.core/prog-h-print-text?
+vs.core/rt-char?
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-str1
+vs.core/rt-str?
+vs.macros/defn-core

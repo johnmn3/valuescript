@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/f1198
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:76ec130327bd7a739fc470cef99916cf265aa1724972e9c44c16338f3c6300d1 78
+module kbody k1.body sha256:0990e99482d5109317a714ea34fbff60d8c5b5224eab4def1099edb66c38e057 6 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-rethrow"
+layout kernel
+minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

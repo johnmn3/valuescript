@@ -1,0 +1,6 @@
+vs.core/frame-slot-int
+vs.core/prog-h-seq-count
+vs.core/rt-cell?
+vs.core/rt-items
+vs.core/rt-lix
+vs.macros/defn-core

@@ -1,0 +1,28 @@
+vs-record 1
+name vs.wasm.encode/vt-bytes
+source src/vs/wasm/encode.vs
+span sha256:3e8d13be24a78033ef5beb49f19c6a0e26399046a711b072919ff61ae8a05d51 118
+module fn fn.wasm sha256:6e63f797e3c89e1190f2b252d3f5a4a1db7de7f3a5511275837676fcaf3d2f1a 1355 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "vs.core/rt-kwblk?"
+leaf fn 3 "vs.core/rt-kw-text"
+leaf fn 4 "\x02:i32"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x02:i64"
+leaf fn 7 "\x02:f32"
+leaf fn 8 "\x02:f64"
+leaf fn 9 "kernel-onedefn: value type "
+leaf fn 10 "str"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.wasm.encode/od-byte-state"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "second"
+leaf fn 16 "aget"
+leaf fn 17 "conj"
+leaf fn 18 "vs.core/rt-supersede"
+inline vs.wasm.encode/od-byte-str
+inline vs.wasm.encode/vt
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

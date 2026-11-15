@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/prog-h-clf-run
+source src/vs/core.vs
+span sha256:e41b836929effdec85bc5c5660708f0b319d40e29776b98f2b9e50938f9b4bb8 1247
+module fn fn.wasm sha256:e4346d2c48c6443fa1dbe962e9c93ec53833debe1099484275d1a6adcc9eed17 2787 kind=1
+leaf fn 0 "~"
+leaf fn 1 "vs.core/rt-str-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "greater-than"
+leaf fn 4 "vs.core/rt-ssub"
+leaf fn 5 "vs.core/rt-scat"
+leaf fn 6 "vs.core/prog-h-clf-dir"
+leaf fn 7 "vs.core/rt-seqat"
+leaf fn 8 "("
+leaf fn 9 "values-equal"
+leaf fn 10 "["
+leaf fn 11 "{"
+leaf fn 12 "<"
+leaf fn 13 "vs.core/prog-h-clf-group"
+leaf fn 14 "vs.core/prog-h-clf-1"
+leaf fn 15 "\x0a"
+leaf fn 16 "vs.core/rt-strlen-gt?"
+leaf fn 17 "vs.core/rt-str-byte?"
+leaf fn 18 "identity"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

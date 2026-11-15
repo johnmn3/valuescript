@@ -1,0 +1,9 @@
+vs.core/prog-h-class-name
+vs.core/prog-h-throwable
+vs.core/rt-cons?
+vs.core/rt-lazy?
+vs.core/rt-nil
+vs.core/rt-raw?
+vs.core/rt-scat
+vs.core/rt-seqview?
+vs.macros/defn-core

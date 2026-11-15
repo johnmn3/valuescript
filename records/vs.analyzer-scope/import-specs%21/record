@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer-scope/import-specs!
+source src/vs/analyzer_scope.vs
+span sha256:9e3cd7bbf21a561b901779eea23ab43c1ac820c723ef99a616c81a07177333eb 238
+module fn fn.wasm sha256:9325b8f328fe820ae1fd51995dabf614dc4971c0413c1fd2104c202a847158eb 778 kind=1
+leaf fn 0 "scope-form-count"
+leaf fn 1 "--vs-java"
+leaf fn 2 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer-scope/import-spec!"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,29 @@
+vs-record 1
+name vs.jit-wasm/w7i-wu-mcn
+source src/vs/jit_wasm.vs
+span sha256:d6b477f8b84692174fecbcfb5c206294910dcc3f7c2913c00658a434589f0d2b 1498
+module fn fn.wasm sha256:b4cb5a5fc1d66bb82df9a6c2c55e7522e56c17c74582e40f937c6dfd06417b18 3328 kind=1
+leaf fn 0 "kind"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/-w6noff"
+leaf fn 4 "map"
+leaf fn 5 "vs.jit-wasm/wasm-intern-str"
+leaf fn 6 "vs.jit-wasm/-ir-node-block?"
+leaf fn 7 "args"
+leaf fn 8 "vs.jit-wasm/-ir-slab-get"
+leaf fn 9 "vs.jit-wasm/ir-count"
+leaf fn 10 "params"
+leaf fn 11 "slot"
+leaf fn 12 "body"
+leaf fn 13 "fn"
+leaf fn 14 "vs.jit-wasm/-wsrn"
+leaf fn 15 ""
+leaf fn 16 "vs.jit-wasm/w7i-scan-elempos"
+leaf fn 17 "vs.jit-wasm/w7i-scan-caps"
+inline vs.jit-wasm/-ir-args
+inline vs.jit-wasm/ir-interop-kind
+inline vs.jit-wasm/w7i-method-is?
+inline vs.jit-wasm/w7i-sole-param-slot
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

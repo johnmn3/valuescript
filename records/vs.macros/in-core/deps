@@ -1,0 +1,10 @@
+not
+vs.form-runtime/formCount
+vs.macros/-list3
+vs.macros/-sym
+vs.macros/-throw-err
+vs.macros/-truthy?
+vs.macros/-val-eq
+vs.macros/-vec0
+vs.macros/defn-core
+vs.macros/one-or-do

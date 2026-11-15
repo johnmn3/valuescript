@@ -1,0 +1,11 @@
++
+<
+form-nth
+form-vector?
+scope-form-count
+str
+vs.analyzer-scope/nsc-add-def!
+vs.analyzer-scope/spec-opt
+vs.analyzer-scope/sym-or-str
+vs.macros/defn-core
+vs.macros/when-core

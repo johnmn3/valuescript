@@ -1,0 +1,3 @@
+vs.core/lazy-realize
+vs.core/lazy-seq?
+vs.macros/defn-core

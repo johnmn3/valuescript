@@ -1,0 +1,9 @@
+vs.analyzer-scope/-list-append-off
+vs.analyzer-scope/-nsmod-head!
+vs.analyzer-scope/-nsmod-mid!
+vs.analyzer-scope/-nsmod-new
+vs.analyzer-scope/-nsmod-tail
+vs.analyzer-scope/-nx
+vs.analyzer-scope/frame-set-slot-offset
+vs.analyzer-scope/frame-slot-offset
+vs.macros/defn-core

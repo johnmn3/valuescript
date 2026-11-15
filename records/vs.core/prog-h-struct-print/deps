@@ -1,0 +1,4 @@
+vs.core/prog-h-struct-map
+vs.core/rt-nil?
+vs.core/vs-pr-str
+vs.macros/defn-core

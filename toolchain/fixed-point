@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""fixed-point — THE FIXED-POINT CHECK (model-migration Act 3 [G3]; scope §15.3 / §15.4 step 7): the compiler compiled by
+itself reproduces its own records, and a rebuild from the same tree reproduces the pair byte for byte. A BACKGROUND
+VERIFICATION, read when someone needs the answer — never a lane step and never a landing step (vs/docs/procedure.md §4,
+"Independent checks of a landing").
+
+  fixed-point run <records-root> <builder.wasm> <work-dir> [--link <cut-work>]
+      1. copies <records-root> to <work-dir>/tree and mints the universe into it with <builder.wasm>, serial,
+         --into-existing (mint-records; price: the `mint-universe` row of prices.tsv). records.py's write path marks
+         each definition: an unchanged output gains `cutoff=<builder>`, a changed output with its span and stamped
+         dependencies unchanged gains `diverged=<old minter>` (records.py, THE PROVENANCE RULE);
+      2. compares <records-root> with <work-dir>/tree (the `compare` leg below);
+      3. with --link: `records.py linkstream` over <work-dir>/tree, then `byform-link <cut-work> <stream>` over the same
+         cut, and the linked builder's sha256 against the installed vs/src/vs/kernel/wasm/valuescript.wasm (the rebuild
+         leg: procedure.md §4's "a rebuild from the same records tree reproduces the pair byte for byte").
+  fixed-point compare <tree-a> <tree-b>
+      per definition: its modules' output digests (the record's `module` lines) and its record's non-provenance lines
+      (records.py record_digest). Prints
+        FIXED-POINT-DISAGREE <name>: <a's producer> vs <b's producer> [modules differ|record lines differ] [diverged]
+        FIXED-POINT-ONLY <a|b> <name>
+        FIXED-POINT: defs <n> · equal <e> · disagree <d> · only-a <x> · only-b <y> (<b's producer> vs <a's producer>)
+      exit 0 when d = x = y = 0 (a fixed point), else 1.
+A producer is a record's minter as its `minter` line names it (records.py); `unknown` when it has none.
+"""
+import hashlib, importlib.util, os, shutil, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.dont_write_bytecode = True
+_s = importlib.util.spec_from_file_location('records', os.path.join(HERE, 'records.py'))
+R = importlib.util.module_from_spec(_s); _s.loader.exec_module(R)
+
+
+def defs(root):
+    out = {}
+    for _, _, d in R.all_defs(root):
+        raw = open(os.path.join(d, 'record'), 'rb').read()
+        r = R.read_record(d)
+        m = R.parse_minter(raw, full=True) or ('unknown', [], [])
+        out[r['name']] = dict(digest=R.record_digest(raw), mods=[(x['role'], x['digest']) for x in r['mods']], minter=m)
+    return out
+
+
+def short(x): return x[:16]
+
+
+def compare(a, b):
+    A, B = defs(a), defs(b)
+    equal = 0; dis = []
+    for n in sorted(set(A) & set(B)):
+        x, y = A[n], B[n]
+        if x['digest'] == y['digest']: equal += 1; continue
+        why = 'modules differ' if x['mods'] != y['mods'] else 'record lines differ'
+        dis.append((n, x['minter'], y['minter'], why))
+    oa = sorted(set(A) - set(B)); ob = sorted(set(B) - set(A))
+    for n, mx, my, why in dis:
+        div = ' diverged' if my[2] else ''
+        print(f'FIXED-POINT-DISAGREE {n}: {short(mx[0])} vs {short(my[0])} — {why}{div}')
+    for n in oa: print(f'FIXED-POINT-ONLY a {n}')
+    for n in ob: print(f'FIXED-POINT-ONLY b {n}')
+    pa = sorted({v['minter'][0] for v in A.values()}); pb = sorted({v['minter'][0] for v in B.values()})
+    print(f'FIXED-POINT: defs {len(set(A) | set(B))} · equal {equal} · disagree {len(dis)} · only-a {len(oa)} · '
+          f'only-b {len(ob)} ({",".join(map(short, pb))} vs {",".join(map(short, pa))})')
+    return 0 if not (dis or oa or ob) else 1
+
+
+def sha_file(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for c in iter(lambda: f.read(1 << 20), b''): h.update(c)
+    return h.hexdigest()
+
+
+def run(root, builder, work, cut=None):
+    tree = os.path.join(work, 'tree')
+    if os.path.exists(tree): shutil.rmtree(tree)
+    shutil.copytree(root, tree)
+    rc = subprocess.call([sys.executable, os.path.join(HERE, 'mint-records'), os.path.join(work, 'mint'), tree,
+                          '--builder', builder, '--into-existing', '--serial', 'universe'])
+    print(f'FIXED-POINT-MINT: mint-records exit {rc} (its own check reads the provenance rule: a divergence is red there too)')
+    res = compare(root, tree)
+    # a failed mint leaves the copy (in part) as it was, so the compare above may read equal: it is not a fixed point.
+    # MEASURED before (Act 3, 4:37 PM, the landed 0dd5c7c2 trapping on 5 of 13 files): `equal 6001 · disagree 0`, exit 0
+    if rc != 0:
+        print(f'FIXED-POINT: NOT A FIXED POINT — the mint failed (exit {rc}); the compare above is not a verdict')
+        res = res or 1
+    if cut:
+        stream = os.path.join(work, 'stream')
+        subprocess.check_call([sys.executable, os.path.join(HERE, 'records.py'), 'linkstream', tree, stream])
+        subprocess.check_call(['bash', os.path.join(HERE, 'byform-link'), cut, stream])
+        got = sha_file(os.path.join(cut, 'byform.wasm'))
+        want = sha_file(os.path.join(REPO, 'vs', 'src', 'vs', 'kernel', 'wasm', 'valuescript.wasm'))
+        same = got == want
+        print(f'FIXED-POINT-REBUILD: byform.wasm {short(got)} · installed {short(want)} -> '
+              f'{"IDENTICAL" if same else "DIFFERENT"}')
+        res = res or (0 if same else 1)
+    return res
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if len(a) == 3 and a[0] == 'compare': sys.exit(compare(a[1], a[2]))
+    if len(a) >= 4 and a[0] == 'run':
+        cut = a[5] if len(a) == 6 and a[4] == '--link' else None
+        sys.exit(run(a[1], os.path.abspath(a[2]), os.path.abspath(a[3]), cut))
+    print(__doc__); sys.exit(2)

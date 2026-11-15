@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer-scope/nsc-add-git-dep!
+source src/vs/analyzer_scope.vs
+span sha256:5b79a406ec688ab264e0b471ea497c02595bee3043ef5406d26160e1ae58f27d 185
+module fn fn.wasm sha256:cc6d8bad9a80ed990a52260f0182b2cb5a0d709cafb726fe560ab37d88e706e6 1418 kind=1
+leaf fn 0 "vs.analyzer-scope/-NSMOD-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.analyzer-scope/frame-create"
+leaf fn 3 "vs.analyzer-scope/nsc-git-dep-add!"
+inline vs.analyzer-scope/-git-pin
+inline vs.analyzer-scope/-nsmod-mid!
+inline vs.analyzer-scope/-nsmod-new
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,24 @@
+== fn
+vs-pos 1 relative
+345 2 2 11 2 42
+354 2 -2 35 -2 42
+356 2 3 11 3 34 vs.macros/-group-par-prefix
+413 2 -4 28 -4 47 vs.macros/arr-push
+718 2 -2 19 -2 27
+738 2 -3 13 -2 55
+746 2 -2 19 -2 27
+747 2 3 11 3 34 vs.macros/-group-par-prefix
+801 2 -2 35 -2 42
+803 2 4 9 4 22 vs.macros/-val-eq
+1040 2 -7 11 -7 18
+1097 2 4 9 4 22 vs.macros/-val-eq
+1184 2 -2 43 -2 50 vs.macros/-vec0
+1191 2 6 33 6 46
+1202 2 6 16 6 47
+1209 2 6 7 7 45
+1211 2 -46 3 -29 72 vs.macros/-vec0
+1312 2 -9 3 -1 32
+1449 2 -46 3 -29 72 vs.macros/-vec0
+2388 2 7 9 7 44
+2398 2 -2 43 -2 50 vs.macros/-vec0
+2399 0 0 0 0 0

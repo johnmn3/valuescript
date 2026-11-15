@@ -1,0 +1,6 @@
+vs.compiler-utils/pair
+vs.jit-wasm/ir-vec-count
+vs.jit-wasm/vec-item
+vs.macros/defn-core
+vs.wasm.backend/conj-all
+vs.wasm.backend/host-type

@@ -1,0 +1,26 @@
+vs-record 1
+name vs.wasm.backend/packed-body
+source src/vs/wasm/backend.vs
+span sha256:24965454046e817d7dc4fa38fe427be39eb836b57b9a673fefb621c480a4b4e8 1071
+module fn fn.wasm sha256:014c1c4a63a1f406d8993062c8e01076121710d853b0daf7146fe74892f46f31 1132 kind=1
+leaf fn 0 "\x01wasm\x00="
+leaf fn 1 "\x01wasm\x00i32-load"
+leaf fn 2 "l"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.compiler-utils/dsl-list2"
+leaf fn 6 "vs.wasm.backend/int-form"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
+leaf fn 8 "vs.compiler-utils/acc"
+leaf fn 9 "vs.compiler-utils/acc+"
+leaf fn 10 "\x02:offset"
+leaf fn 11 "vs.compiler-utils/acc-list"
+leaf fn 12 "\x01entry"
+leaf fn 13 "\x01wasm\x00if"
+leaf fn 14 "\x01wasm\x00bit-and"
+leaf fn 15 "\x01wasm\x00unreachable"
+leaf fn 16 "vs.compiler-utils/dsl-list1"
+inline vs.wasm.backend/lsym
+inline vs.wasm.backend/packed-arg
+layout value
+minter c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

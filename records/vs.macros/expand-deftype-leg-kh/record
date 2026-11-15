@@ -1,0 +1,11 @@
+vs-record 1
+name vs.macros/expand-deftype-leg-kh
+source src/vs/macros.vs
+span sha256:05597f1e81050c6db856e88e579a4db010f031580628538d5c5ce180e835afe7 172
+module fn fn.wasm sha256:2d186e2db9b36dc80003120f3fa97f142b7217b933c15521ac798b679b782ad7 480 kind=1
+leaf fn 0 "prog-h-field-cell"
+leaf fn 1 "vs.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.macros/expand-deftype-leg-kh*"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

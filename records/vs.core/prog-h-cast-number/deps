@@ -1,0 +1,3 @@
+vs.core/num-cast
+vs.core/rt-nil?
+vs.macros/defn-core

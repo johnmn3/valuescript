@@ -1,0 +1,16 @@
+=
+vs.jit.wasm-builder/f64-const
+vs.jit.wasm-builder/f64-ne
+vs.jit.wasm-builder/if-result-f64
+vs.jit.wasm-builder/if-result-i32
+vs.jit.wasm-builder/wasm-buffer-else
+vs.jit.wasm-builder/wasm-buffer-end
+vs.jit.wasm-numtype/emit-as
+vs.jit.wasm-numtype/emit-node
+vs.jit.wasm-numtype/if-else
+vs.jit.wasm-numtype/if-test
+vs.jit.wasm-numtype/if-then
+vs.jit.wasm-numtype/infer-if
+vs.jit.wasm-numtype/machine-type
+vs.macros/cond-core
+vs.macros/defn-core

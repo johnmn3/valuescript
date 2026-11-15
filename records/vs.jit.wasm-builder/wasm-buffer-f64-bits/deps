@@ -1,0 +1,17 @@
+*
++
+-
+/
+<
+<=
+>=
+bit-or
+bit-shift-left
+dec
+inc
+not
+vs.jit.wasm-builder/wasm-buffer-pow2
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

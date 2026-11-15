@@ -1,0 +1,13 @@
+<
+=
+>=
+vs.jit-wasm/arity-typeidx
+vs.jit-wasm/call-indirect-idx
+vs.jit-wasm/ir-call-argc
+vs.jit-wasm/uni-flag
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.wasm.backend/cx-mb
+vs.wasm.backend/d-emit-uni-call
+vs.wasm.backend/gap!

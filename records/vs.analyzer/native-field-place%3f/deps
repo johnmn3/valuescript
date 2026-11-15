@@ -1,0 +1,14 @@
+=
+form-count
+form-list?
+form-nth
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+str
+string-starts-with?
+substring-from
+vs.analyzer-scope/nsc-defs-has?
+vs.macros/and-core
+vs.macros/defn-core

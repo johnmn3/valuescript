@@ -1,0 +1,7 @@
+=
+vs.analyzer/accumulator-3
+vs.analyzer/core-dyn-ns-form
+vs.analyzer/core-dyn-root-form
+vs.analyzer/make-list
+vs.macros/defn-core
+vs.reader-host/sym

@@ -1,0 +1,6 @@
+<
+inc
+vs.jit-wasm/-vconj
+vs.jit-wasm/letfn-fn
+vs.jit-wasm/param-count
+vs.macros/defn-core

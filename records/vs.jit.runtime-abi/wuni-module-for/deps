@@ -1,0 +1,7 @@
+println
+vs.jit.runtime-abi/uni-frame-bytes?
+vs.jit.runtime-abi/wuni-module-for-bytes
+vs.macros/defn-core
+vs.wasm.backend/gap-why?
+vs.wasm.backend/uni-module
+vs.wasm.encode/write-uni-module!

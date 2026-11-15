@@ -1,0 +1,10 @@
+vs.form-runtime/formCount
+vs.macros/-acc-into
+vs.macros/-acc1
+vs.macros/-auto-walk-range
+vs.macros/-fnth
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-val-eq
+vs.macros/auto-walk-form
+vs.macros/defn-core

@@ -1,0 +1,7 @@
+vs.core/rt-acc-cat
+vs.core/rt-accnew
+vs.core/rt-klist?
+vs.core/rt-kroot?
+vs.core/rt-nil
+vs.core/rt-seq-from-raw
+vs.macros/defn-core

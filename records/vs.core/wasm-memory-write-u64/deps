@@ -1,0 +1,5 @@
++
+mmap/i64!
+vs.core/wasm-mem-base
+vs.core/wasm-mem-bits64
+vs.macros/defn-core

@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/lu-use
+source src/vs/analyzer.vs
+span sha256:ed43585da6d484ce0ce1b8743a5a2f84e5858906d5626de1a1ce95169d598ede 1270
+module fn fn.wasm sha256:a15dcbd810a5024aa0cca55e231286c252723403683b7bbac45f631506950d37 9288 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/form-set?"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/lu-use"
+leaf fn 5 "greater-than"
+leaf fn 6 "quote"
+leaf fn 7 "recur"
+leaf fn 8 "vs.analyzer/lu-use-recur"
+leaf fn 9 "vs.analyzer-scope/sc-lookup"
+leaf fn 10 "vs.analyzer/lu-read-fn?"
+leaf fn 11 "vs.analyzer/lu-eager?"
+leaf fn 12 "vs.analyzer/lu-use-eager"
+leaf fn 13 "vs.analyzer/lu-binder?"
+leaf fn 14 "vs.analyzer/lu-use-binder"
+leaf fn 15 "syntax-quote"
+leaf fn 16 "vs.analyzer/lu-mentions?"
+leaf fn 17 "vs.analyzer/lu-macro?"
+leaf fn 18 "vs.analyzer/lu-use-call"
+inline vs.analyzer/local-head?
+inline vs.analyzer/lu-coll?
+inline vs.analyzer/lu-max
+inline vs.analyzer/lu-use-from
+inline vs.analyzer/lu-x?
+inline vs.analyzer/special-form-name?
+layout value collection
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

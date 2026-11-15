@@ -1,0 +1,73 @@
+vs-record 1
+name vs.wasm.backend/d-rung-mmap
+source src/vs/wasm/backend.vs
+span sha256:fc1a7b17da4cf1a08990ac032a84eb859fa2cb2e6aecf23387a971240a015fd0 1422
+module fn fn.wasm sha256:09806b1a02fd824f86c0a09f03c7ee5f611a03964d681a94662e2aa42e2418d0 3811 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x01wasm\x00i32-wrap-i64"
+leaf fn 3 "vs.wasm.backend/d-emit-rung"
+leaf fn 4 "vs.compiler-utils/dsl-list2"
+leaf fn 5 "vs.compiler-utils/acc"
+leaf fn 6 "vs.compiler-utils/acc+"
+leaf fn 7 "vs.compiler-utils/acc-list"
+leaf fn 8 "vs.wasm.backend/d-mmap-op"
+leaf fn 9 "vs.compiler-utils/form-nth"
+leaf fn 10 "vs.jit-wasm/w5-mmap-scratch"
+leaf fn 11 "l"
+leaf fn 12 "str"
+leaf fn 13 "vs.reader-host/sym"
+leaf fn 14 "vs.jit-wasm/-wcoff"
+leaf fn 15 "vs.wasm.backend/gap-mode"
+leaf fn 16 "lookup-value"
+leaf fn 17 "deref"
+leaf fn 18 "vs.wasm.backend/gap-why-mode"
+leaf fn 19 "VS_UNI_FRAME"
+leaf fn 20 "System/getenv"
+leaf fn 21 "why"
+leaf fn 22 "reset!"
+leaf fn 23 "UNI-GAP"
+leaf fn 24 "w5-emit-rung-mmap: the callee leaf"
+leaf fn 25 "println"
+leaf fn 26 "vs.jit-wasm/emit-gap"
+leaf fn 27 "\x02:dsl-gap"
+leaf fn 28 "vs.core/rt-kvmap-own"
+leaf fn 29 "throw-error"
+leaf fn 30 "\x01wasm\x00do"
+leaf fn 31 "\x01wasm\x00set!"
+leaf fn 32 "vs.wasm.backend/host-type"
+leaf fn 33 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 34 "vs.compiler-utils/pair-form"
+leaf fn 35 "vs.compiler-utils/dsl-list3"
+leaf fn 36 "\x01wasm\x00if"
+leaf fn 37 "\x02:-"
+leaf fn 38 "\x02:i64"
+leaf fn 39 "vs.wasm.backend/d-mmap-addr-test"
+leaf fn 40 "\x02:i32"
+leaf fn 41 "\x01wasm\x00<u"
+leaf fn 42 "greater-or-equal"
+leaf fn 43 "less-than"
+leaf fn 44 "\x01wasm\x00bit-xor"
+leaf fn 45 "\x01wasm\x00i32-load"
+leaf fn 46 "\x02:offset"
+leaf fn 47 "vs.compiler-utils/dsl-list4"
+leaf fn 48 "vs.compiler-utils/dsl-list6"
+leaf fn 49 "vs.compiler-utils/dsl-list1"
+leaf fn 50 "vs.wasm.backend/d-mmap-vals-boxed"
+leaf fn 51 "vs.compiler-utils/form-concat"
+leaf fn 52 "vs.jit-wasm/wu-fi-d1"
+leaf fn 53 "vs.jit-wasm/wu-fi-d2"
+leaf fn 54 "vs.jit-wasm/wu-fi-d3"
+leaf fn 55 "vs.compiler-utils/form-conj"
+leaf fn 56 "vs.wasm.backend/callee"
+leaf fn 57 "vs.compiler-utils/dsl-list*"
+leaf fn 58 "vs.wasm.backend/d-lng-of"
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-mmap-addr
+inline vs.wasm.backend/d-mmap-dfi
+inline vs.wasm.backend/d-mmap-vals-raw
+inline vs.wasm.backend/dcall-form
+inline vs.wasm.backend/gap!
+inline vs.wasm.backend/lsym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

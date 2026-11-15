@@ -1,0 +1,6 @@
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-var-find
+vs.core/rt-var-set!
+vs.core/task-loop!
+vs.macros/defn-core

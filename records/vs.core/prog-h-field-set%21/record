@@ -1,0 +1,41 @@
+vs-record 1
+name vs.core/prog-h-field-set!
+source src/vs/core.vs
+span sha256:bb47145703824bbdfaf3cbf183c337947e62d29994b380657b28fa9414f05432 320
+module fn fn.wasm sha256:79fed44162551b28c8e2c15c85a4399df5f45016a723414154196d5b0b51fdff 3280 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/__vs-amContains"
+leaf fn 2 "vs.core/__vs-amGetArm"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/hash-map-get-arm"
+leaf fn 5 "vs.core/struct-get-arm"
+leaf fn 6 "vs.core/-volatile?"
+leaf fn 7 "vs-field-cell"
+leaf fn 8 "vs.core/rt-atom-meta-get"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "vs.core/rt-epoch-pin"
+leaf fn 11 "vs.core/prog-h-state-aset-fn"
+leaf fn 12 "vs.core/rt-try2"
+leaf fn 13 "vs.core/rt-epoch-unpin"
+leaf fn 14 "vs.core/rt-thrown?"
+leaf fn 15 "vs.core/rt-rethrow"
+leaf fn 16 "vs.core/rt-atom-peek"
+leaf fn 17 "vs.core/rt-atom-mark!"
+leaf fn 18 "vs.core/prog-h-vs-type"
+leaf fn 19 "Cannot set! immutable field "
+leaf fn 20 "vs.core/prog-h-str1"
+leaf fn 21 "vs.core/rt-scat"
+leaf fn 22 " of "
+leaf fn 23 "vs.core/rt-map0"
+leaf fn 24 "\x02:vs-type"
+leaf fn 25 "java.lang.IllegalArgumentException"
+leaf fn 26 "vs.core/rt-passoc"
+leaf fn 27 "\x02:message"
+leaf fn 28 "throw-error"
+inline vs.core/prog--reset!--2
+inline vs.core/prog--str--4
+inline vs.core/prog-h-field-cell?
+inline vs.core/prog-h-raw-get
+inline vs.core/prog-h-throwable
+layout value collection
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

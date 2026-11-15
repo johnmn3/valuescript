@@ -1,0 +1,9 @@
+<
+>=
+aget
+alength
+nil?
+vs.core/__vs-listSeqArm
+vs.core/coll-nth-oob
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,11 @@
+== fn
+vs-pos 1 relative
+341 2 2 11 2 35 vs.core/prog-h-lzcall
+403 2 2 3 3 71
+405 2 3 9 3 30 vs.core/prog-h-lzemit?
+934 2 3 5 3 70
+936 2 3 31 3 67
+938 2 3 45 3 66 vs.core/prog-h-lzval
+1140 2 3 31 3 67
+1147 2 3 5 3 70
+1151 0 0 0 0 0

@@ -1,0 +1,44 @@
+vs-record 1
+name vs.analyzer/vs-wit-parse
+source src/vs/analyzer.vs
+span sha256:2c083fdb4f8809db08a987d4f8a80731aae03da20bc0d0e3c66fa90cddf7967b 1358
+module fn fn.wasm sha256:51662feaa771ee3270f2a570553d89b4af5f85ae83db78e7d016fdd1d453b2f8 7308 kind=1
+leaf fn 0 "<wit>"
+leaf fn 1 "vs.analyzer/vs-wit-tokenize"
+leaf fn 2 "js-nth"
+leaf fn 3 "ident"
+leaf fn 4 "values-equal"
+leaf fn 5 "package"
+leaf fn 6 "vs.analyzer/wit-parse-package-ref"
+leaf fn 7 "punct"
+leaf fn 8 ";"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "eof"
+leaf fn 12 "ast"
+leaf fn 13 "interface"
+leaf fn 14 "vs.analyzer/wit-parse-interface"
+leaf fn 15 "use"
+leaf fn 16 "world"
+leaf fn 17 "{"
+leaf fn 18 "vs.analyzer/wit-expect"
+leaf fn 19 "vs.analyzer/wit-skip-balanced"
+leaf fn 20 "unexpected \""
+leaf fn 21 "\""
+leaf fn 22 "str"
+leaf fn 23 "WIT parse error at "
+leaf fn 24 ":"
+leaf fn 25 ": "
+leaf fn 26 "vs.reader/reader-error!"
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/wit-at?
+inline vs.analyzer/wit-error
+inline vs.analyzer/wit-file-name
+inline vs.analyzer/wit-match
+inline vs.analyzer/wit-parse-node
+inline vs.analyzer/wit-parse-pos
+inline vs.analyzer/wit-parse-result
+inline vs.analyzer/wit-token
+inline vs.analyzer/wit-token-text
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

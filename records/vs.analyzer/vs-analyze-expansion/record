@@ -1,0 +1,36 @@
+vs-record 1
+name vs.analyzer/vs-analyze-expansion
+source src/vs/analyzer.vs
+span sha256:de7d992c524b19043737111a31ed8297f002528b7dca3a6a685debcb84c7ac2b 855
+module fn fn.wasm sha256:35575755559d2ad16aaae06c9f93bdaaacc72a06f823e2168dfd0916b066e5a6 2860 kind=1
+leaf fn 0 "declare"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer-scope/nsc-lang?"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.analyzer-scope/nsc-name"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/cljs-spelled"
+leaf fn 7 "vs.analyzer/ns-add-def"
+leaf fn 8 "/"
+leaf fn 9 "str"
+leaf fn 10 "vs.analyzer/__vs-internId"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/form-vec"
+leaf fn 13 "vs.analyzer/def-meta-kind"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "vs.analyzer/def-meta-form"
+leaf fn 17 "defn"
+leaf fn 18 "reset!"
+leaf fn 19 "defmulti"
+leaf fn 20 "vs.analyzer/defmulti-meta-form"
+leaf fn 21 "defn-"
+leaf fn 22 "vs.analyzer/defn-meta-form"
+leaf fn 23 "vs.analyzer-scope/nsc-mark-private!"
+leaf fn 24 "vs.analyzer/apply-macro"
+leaf fn 25 "vs.analyzer/rt-loc-macro"
+leaf fn 26 "vs.analyzer/vs-analyze"
+inline vs.analyzer/user-def-meta?
+inline vs.analyzer/vs-declare-lang
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

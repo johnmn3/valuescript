@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/auto-walk-skip-head?
+source src/vs/analyzer.vs
+span sha256:4e2c543f2ff72c3a4b954c3c8f283457bc45100fb96a37dd177b7a6488254a93 243
+module fn fn.wasm sha256:2e94bf503c3bcd8217ff3248f950e11f161540f89261d5f87773ddbb9017c187 1577 kind=1
+leaf fn 0 "ns"
+leaf fn 1 "values-equal"
+leaf fn 2 "in-ns"
+leaf fn 3 "require"
+leaf fn 4 "use"
+leaf fn 5 "refer"
+leaf fn 6 "alias"
+leaf fn 7 "refer-clojure"
+leaf fn 8 "import"
+leaf fn 9 "defmacro"
+leaf fn 10 "quote"
+leaf fn 11 "syntax-quote"
+leaf fn 12 "no-fuse"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

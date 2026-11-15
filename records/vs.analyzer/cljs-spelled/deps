@@ -1,0 +1,6 @@
+str
+vs.analyzer-scope/nsc-name
+vs.analyzer/cljs-lowering?
+vs.analyzer/cljs-reserved-in?
+vs.macros/and-core
+vs.macros/defn-core

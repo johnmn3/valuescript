@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# vs/test/eve-kernel/run-codec [--build] [--jvm] [<test-kernel.wasm>] — the eve.net.codec/encode check (core down, Phase 2;
+# KE-1): eve's codec compiled INTO a test kernel, each case's value built in the kernel and encoded there, its root key and
+# block count — or the message of the ex-info it throws — against eve's answer on the JVM (<set>.expected), one case set
+# a kind. kernel_codec.py says how.
+#
+#   --build   first regenerates the thunk probes (gen-probes) and the test set (toolchain/eve-kernel --set codec) and
+#             builds the test kernel: the shipped
+#             kernel's sources collated with it (vs/test-kernels/codec/vs/eve_kernel_test/codec_collator.vs) by scripts/kernel-rebuild
+#             (KERNEL_COLLATOR, VS_LIB_ROOTS) — about as long as a kernel rebuild — into vs/.work/eve-kernel/codec-kernel/
+#   --jvm     first re-derives every <set>.expected on the JVM (needs `clojure`)
+#
+# The test kernel defaults to vs/.work/eve-kernel/codec-kernel/kernel.wasm. Needs python3 with `wasmtime`. Exits 0 only
+# when every case matches.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+OUT="$VS/.work/eve-kernel/codec-kernel"
+K="$OUT/kernel.wasm"
+for a in "$@"; do
+  case "$a" in
+    --build)
+      python3 "$HERE/gen-probes" || exit 1
+      bash "$VS/toolchain/eve-kernel" --set codec || exit 1
+      # a fresh work dir: kernel-rebuild resumes from the fragments a kept KERNEL_REBUILD_DIR holds, and this one's would
+      # be the previous build's (MEASURED: a second --build answered the old kernel, byte for byte)
+      rm -rf "$OUT/work"; mkdir -p "$OUT"
+      KERNEL_COLLATOR=vs.eve-kernel-test.codec-collator VS_LIB_ROOTS="$VS/test-kernels/codec" KERNEL_REBUILD_DIR="$OUT/work" \
+        bash "$VS/scripts/kernel-rebuild" "$OUT/kernel.wat" || exit 1
+      wat2wasm --enable-threads --enable-exceptions --enable-multi-memory "$OUT/kernel.wat" -o "$OUT/kernel.wasm" || exit 1 ;;
+    --jvm) (cd "$VS/../eve" && clojure -M "$HERE/jvm_codec.clj" < "$HERE/codec.cases" 2>/dev/null \
+              | grep -v '^Picked up' > "$HERE/codec.expected") || exit 1
+           for set in doubles longs numkeys sets lists throws; do
+             (cd "$VS/../eve" && clojure -M "$HERE/jvm_codec.clj" messages < "$HERE/$set.cases" 2>/dev/null \
+                | grep -v '^Picked up' > "$HERE/$set.expected") || exit 1
+           done
+           for set in lazy numbers preds strings arrays colls throwables; do
+             (cd "$VS/../eve" && clojure -Sdeps '{:aliases {:ke1 {:extra-paths ["../vs/test-kernels/codec/cljc"]}}}' -M:ke1 \
+                "$HERE/jvm_codec.clj" run "eve-kernel-test.$set" < "$HERE/$set.cases" 2>/dev/null \
+                | grep -v '^Picked up\|^WARNING' > "$HERE/$set.expected") || exit 1
+           done ;;
+    *) K="$a" ;;
+  esac
+done
+# the case sets: Phase 2's, then KE-1's — one a kind eve-core trapped on (doubles, longs past int32, number keys, sets,
+# lists, the throw path, lazy seqs)
+bad=0
+for set in codec doubles longs numkeys sets lists throws; do
+  python3 "$HERE/kernel_codec.py" "$K" "$HERE/$set.cases" "$HERE/$set.expected" "$VS/test/vs/fixtures/vsv2-blocks.edn" || bad=1
+done
+# the thunk sets: case i's value is the probe's (eve-kernel-test.<set>/run i), compiled into the same test kernel — the lazy
+# set, and the sets of the names KE-0 measured the resident code calling (ARCHITECTURE §10.1.4)
+for set in lazy numbers preds strings arrays colls throwables; do
+  python3 "$HERE/kernel_codec.py" "$K" "$HERE/$set.cases" "$HERE/$set.expected" --run "eve_kernel_test_${set}__run" || bad=1
+done
+exit $bad

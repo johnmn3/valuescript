@@ -1,0 +1,16 @@
++
+<
+vs.core/prog--try-runtime
+vs.core/prog-h-redef-set
+vs.core/prog-h-var-check
+vs.core/rt-call0
+vs.core/rt-count
+vs.core/rt-drop-own
+vs.core/rt-map-keys
+vs.core/rt-map-vals
+vs.core/rt-nil
+vs.core/rt-seqat
+vs.core/rt-var-root
+vs.core/rt-vconj
+vs.core/rt-vec0
+vs.macros/defn-core

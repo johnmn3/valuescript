@@ -1,0 +1,11 @@
+vs-record 1
+name vs.reader/vs-skip-to-eol
+source src/vs/reader.vs
+span sha256:6885a8843bcfc8ab72fd713624aa5474f9db4ae5a92483c32f6d6cc4bfe363b1 177
+module fn fn.wasm sha256:2850b941fb40c1a2cdcf8178a6fad423637c11214ced5fcfd23174c5abe285ac 860 kind=1
+leaf fn 0 "vs.reader/cursor-peek-byte"
+leaf fn 1 "less-than"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.reader/cursor-advance-byte"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

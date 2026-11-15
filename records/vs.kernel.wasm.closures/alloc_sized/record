@@ -1,0 +1,8 @@
+vs-record 1
+name vs.kernel.wasm.closures/alloc_sized
+source src/vs/kernel/wasm/closures.vs
+span sha256:38a2ca7c616518da2c2d822eaf380472c09fb0ebc18817fe15da8149f1c3e146 385
+module kbody k1.body sha256:9ad058270c32a5f025ad1903caff2e3f7d48eb81f854158069d73c2a193e0f6a 50 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39

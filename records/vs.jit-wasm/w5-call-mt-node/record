@@ -1,0 +1,38 @@
+vs-record 1
+name vs.jit-wasm/w5-call-mt-node
+source src/vs/jit_wasm.vs
+span sha256:1707d66ef73c5bf4f1acfade0699582f55db148813e64fb10bc4fec2eb6048b1 3400
+module fn fn.wasm sha256:09a6970e681f40787809b6337b4909e7f63d84172043a7ac0f101d1135a755f7 4227 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "form-count"
+leaf fn 5 "js-length"
+leaf fn 6 "polymorphic-count"
+leaf fn 7 "scope-form-count"
+leaf fn 8 "ir-type-key"
+leaf fn 9 "get-type-name"
+leaf fn 10 "ir-lit-int"
+leaf fn 11 "ir-lit-kind"
+leaf fn 12 "ir-if-test"
+leaf fn 13 "ir-if-then"
+leaf fn 14 "ir-if-else"
+leaf fn 15 "ir-call-fn"
+leaf fn 16 "ir-set-bang-target"
+leaf fn 17 "ir-set-bang-val"
+leaf fn 18 "ir-body"
+leaf fn 19 "vs.jit-wasm/w6-mt-host"
+leaf fn 20 "ir-call-argc"
+leaf fn 21 "param-count"
+leaf fn 22 "call-arg"
+leaf fn 23 "node-word"
+leaf fn 24 "vs.jit-wasm/w5-env-get"
+leaf fn 25 "vs.jit-wasm/w5-host-frame?"
+leaf fn 26 "node-word-ref"
+leaf fn 27 "param-slot"
+leaf fn 28 "vs.jit-wasm/w5-call-mt-uni"
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-uni-env?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

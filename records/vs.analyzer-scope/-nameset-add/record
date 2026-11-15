@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer-scope/-nameset-add
+source src/vs/analyzer_scope.vs
+span sha256:ed27b902d477e6f92782410aa6714f6074cde6c32102288d3732448cd843ca69 1249
+module fn fn.wasm sha256:a934f45b8bc2c9b92aa8668068bbf870c0fdffcdcb9768c0319d1c14e3184c1f 5075 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer-scope/-FORM-SET-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.analyzer-scope/frame-create"
+leaf fn 4 "vs.analyzer-scope/-name-hash"
+leaf fn 5 "vs.analyzer-scope/-nameset-add"
+inline vs.analyzer-scope/-nameset-new
+inline vs.analyzer-scope/-nameset-probe
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

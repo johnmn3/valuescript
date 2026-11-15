@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit.wasm-numtype/coerce
+source src/vs/jit/wasm_numtype.vs
+span sha256:8dfee1b24856d6832ad79fbd15cc946edf164e7788bf71f2d3262196b829c394 182
+module fn fn.wasm sha256:78604bb15cce415b79f0a2631140e1a2bd7d1aaa3b9e7870a8d39a1b2c07d189 714 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "\x02:ok"
+leaf fn 2 "\x02:int32"
+leaf fn 3 "\x02:float64"
+leaf fn 4 "vs.jit.wasm-builder/f64-convert-i32-s"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

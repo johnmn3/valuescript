@@ -1,0 +1,42 @@
+vs-record 1
+name vs.analyzer/vs-synth-variant-canon-fn
+source src/vs/analyzer.vs
+span sha256:124e445824bbc9f3be00eb1dcddab2f22b6551e19cc5b7b3e53333df33155993 3714
+module fn fn.wasm sha256:ae84ad328015ab41afcbb2ad0fe32a35422bc8fa250ef6212fa540982fdc7b81 2715 kind=1
+leaf fn 0 "vs.analyzer/wit-params"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "a"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/accumulator-push"
+leaf fn 6 "_inst"
+leaf fn 7 "_mem"
+leaf fn 8 "vs.analyzer/wit-param-specs"
+leaf fn 9 "wasm-memory-of"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "js-nth"
+leaf fn 12 "vs.analyzer/wit-kind"
+leaf fn 13 "prim"
+leaf fn 14 "values-equal"
+leaf fn 15 "variant"
+leaf fn 16 "_p"
+leaf fn 17 "_tag"
+leaf fn 18 "nth"
+leaf fn 19 "vs.analyzer/accumulator-3"
+leaf fn 20 "vs.analyzer/vs-variant-lower-chain"
+leaf fn 21 "_w"
+leaf fn 22 "vs.analyzer/vs-variant-payload-max"
+leaf fn 23 "vs.analyzer/wit-result-spec"
+leaf fn 24 "_outPtr"
+leaf fn 25 "_"
+leaf fn 26 "wasm-call"
+leaf fn 27 "vs.analyzer/wit-name"
+leaf fn 28 "vs.analyzer/__vs-jsConcat"
+leaf fn 29 "_disc"
+leaf fn 30 "wasm-memory-read-s32"
+leaf fn 31 "vs.analyzer/vs-variant-lift-chain"
+leaf fn 32 "let"
+leaf fn 33 "defn"
+leaf fn 34 "vs.analyzer/accumulator-4"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

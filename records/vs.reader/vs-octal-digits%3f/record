@@ -1,0 +1,12 @@
+vs-record 1
+name vs.reader/vs-octal-digits?
+source src/vs/reader.vs
+span sha256:ba9fb8bbe20e363caf77ec2391f33afa180576141bb48122a53a6c64f60fd848 212
+module fn fn.wasm sha256:283d2792f7ff109617fcee6a3c5ea3aa1cd519c9911d3eaba6fb0dc9cbdce013 784 kind=1
+leaf fn 0 "count"
+leaf fn 1 "subs"
+leaf fn 2 "8"
+leaf fn 3 "values-equal"
+leaf fn 4 "9"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

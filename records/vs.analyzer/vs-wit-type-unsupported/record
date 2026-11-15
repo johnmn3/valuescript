@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/vs-wit-type-unsupported
+source src/vs/analyzer.vs
+span sha256:e6596cd7304f2049d736c75c949d61fa9d68fb629057402835fe63c547dec056 589
+module fn fn.wasm sha256:ac22f48002a0c932d525ce83b2263fc9ef7ea90d79e1743fbeaf8169b36f54ec 2214 kind=1
+leaf fn 0 "vs.analyzer/wit-kind"
+leaf fn 1 "prim"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/wit-name"
+leaf fn 4 "string"
+leaf fn 5 "string (follow-up)"
+leaf fn 6 "list"
+leaf fn 7 "list<T> (follow-up)"
+leaf fn 8 "option"
+leaf fn 9 "option<T> (follow-up)"
+leaf fn 10 "result"
+leaf fn 11 "result<T, E> (follow-up)"
+leaf fn 12 "tuple"
+leaf fn 13 "tuple (follow-up)"
+leaf fn 14 "ref"
+leaf fn 15 "user-defined type \""
+leaf fn 16 "\" (follow-up)"
+leaf fn 17 "str"
+leaf fn 18 "unsupported type kind \""
+leaf fn 19 "\""
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

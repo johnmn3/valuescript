@@ -1,0 +1,4 @@
+vs.analyzer-scope/sc-child
+vs.analyzer-scope/sc-set-loop!
+vs.core/rt-drop-own
+vs.macros/defn-core

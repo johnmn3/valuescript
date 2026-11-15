@@ -1,0 +1,24 @@
+vs-record 1
+name vs.jit-wasm/w9-map-capturing?
+source src/vs/jit_wasm.vs
+span sha256:7514899b238a81ce4beaf2a118687810d467fe70d719af6690788fee8f845ca6 692
+module fn fn.wasm sha256:e7c4fda6567222b8b722bc40b11ce46cf08b79a3455765768077dfe6fbc23005 3523 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "fn"
+leaf fn 6 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 7 ""
+leaf fn 8 "args"
+leaf fn 9 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 10 "slot"
+leaf fn 11 "vs.jit-wasm/w7i-refs-slot?"
+leaf fn 12 "vs.jit-wasm/w9-pure-cap?"
+inline vs.jit-wasm/-wsrn
+inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-type-key
+inline vs.jit-wasm/w9-el?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

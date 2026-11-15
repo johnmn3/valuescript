@@ -1,0 +1,17 @@
+*
++
+<=
+>
+>=
+bit-or
+inc
+vs.jit.wasm-builder/-wasm-buffer-absent?
+vs.jit.wasm-builder/-wasm-buffer-map-new
+vs.jit.wasm-builder/frame-count
+vs.jit.wasm-builder/frame-set-slot-int
+vs.jit.wasm-builder/frame-set-slot-offset
+vs.jit.wasm-builder/frame-slot-int
+vs.jit.wasm-builder/frame-slot-offset
+vs.jit.wasm-builder/wasm-buffer-map-find
+vs.macros/defn-core
+vs.macros/when-core

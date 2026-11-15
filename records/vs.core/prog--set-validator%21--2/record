@@ -1,0 +1,29 @@
+vs-record 1
+name vs.core/prog--set-validator!--2
+source src/vs/core.vs
+span sha256:9f7cc58c20b39e90479cda258ea664525ee4fbfafd7ff3d7c06322d1a00e4151 443
+module fn fn.wasm sha256:a5d8136b2a88674c046badaa35ba748a8310c9b01467413d9a73b831413ff0e5 1675 kind=1
+leaf fn 0 "vs.core/rt-var?"
+leaf fn 1 "vs.core/prog-h-var-set-validator"
+leaf fn 2 "vs.core/prog-h-iref-check"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-clo-name"
+leaf fn 5 "vs.core/rt-raw?"
+leaf fn 6 "vs.core/rt-str?"
+leaf fn 7 "vs.core/prog-h-state-a2-name"
+leaf fn 8 "vs.core/prog-h-state-pure-name?"
+leaf fn 9 "vs.core/rt-atom-peek"
+leaf fn 10 "vs.core/rt-atom-mark!"
+leaf fn 11 "vs.core/rt-call1"
+leaf fn 12 "vs.core/rt-truthy?"
+leaf fn 13 "java.lang.IllegalStateException"
+leaf fn 14 "Validator rejected reference state"
+leaf fn 15 "vs.core/prog-h-throwable"
+leaf fn 16 "throw-error"
+leaf fn 17 "validator"
+leaf fn 18 "vs.core/prog-h-atom-meta-assoc!"
+leaf fn 19 "vs.core/rt-nil"
+inline vs.core/prog-h-state-pure?
+inline vs.core/prog-h-state-take
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,17 @@
+<
+=
+>
+vs.jit-wasm/-ir-args
+vs.jit-wasm/-wsrn
+vs.jit-wasm/closed-count
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-nth
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w9-interop-method
+vs.jit-wasm/w9-map-capturing?
+vs.jit-wasm/w9-map-plain-kind
+vs.jit-wasm/w9-map-selfrec?
+vs.jit-wasm/w9-sole-param-slot
+vs.macros/cond-core
+vs.macros/defn-core

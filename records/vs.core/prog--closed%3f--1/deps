@@ -1,0 +1,5 @@
+vs.core/prog-h-stream-cell
+vs.core/prog-h-stream-closed?
+vs.core/prog-h-stream?
+vs.core/rt-atom-peek
+vs.macros/defn-core

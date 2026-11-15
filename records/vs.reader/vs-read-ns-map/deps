@@ -1,0 +1,17 @@
++
+<
+=
+form-count
+form-nth
+not
+vs.macros/defn-core
+vs.reader/__vs-makeMap
+vs.reader/cursor-advance-byte
+vs.reader/cursor-peek-byte
+vs.reader/ns-map-key
+vs.reader/reader-accum-new
+vs.reader/reader-accum-push
+vs.reader/reader-error!
+vs.reader/vs-read-map
+vs.reader/vs-read-ns-map-name
+vs.reader/vs-skip-whitespace

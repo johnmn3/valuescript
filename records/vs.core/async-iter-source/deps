@@ -1,0 +1,4 @@
+vs.core/prog--seq
+vs.core/prog-h-aiter-seq
+vs.core/prog-h-async-iterable?
+vs.macros/defn-core

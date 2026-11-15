@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/prog-h-lzinterpose
+source src/vs/core.vs
+span sha256:949c9aaa83ac3c24918ec7e4ca472e2ad1d1ba47db57b7aacb5b8a067c88c2f9 276
+module fn fn.wasm sha256:69f6468c676d8947d5862c41285f728fe2ccb06a8f27a34f3ef118f096e6dc25 431 kind=1
+module clo-8d2c17d03dd9a92d clo-8d2c17d03dd9a92d.wasm sha256:92f4b5fc6c2d95b997a8560cf5f8f8ba3d4477d2ae3e3ecc1dd11661da703f20 1178 kind=1 cid=clo-8d2c17d03dd9a92d capc=3 argc=0
+leaf fn 0 "clo-8d2c17d03dd9a92d"
+leaf fn 1 "vs.core/lazy-seq*"
+leaf clo-8d2c17d03dd9a92d 0 "vs.core/prog--seq"
+leaf clo-8d2c17d03dd9a92d 1 "vs.core/rt-nil?"
+leaf clo-8d2c17d03dd9a92d 2 "vs.core/rt-nil"
+leaf clo-8d2c17d03dd9a92d 3 "vs.core/prog--first"
+leaf clo-8d2c17d03dd9a92d 4 "vs.core/prog--rest"
+leaf clo-8d2c17d03dd9a92d 5 "vs.core/prog-h-lzinterpose"
+leaf clo-8d2c17d03dd9a92d 6 "vs.core/frame-create"
+inline vs.core/lazy-cell
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

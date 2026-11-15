@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog-h-state-tail
+source src/vs/core.vs
+span sha256:8dbf320d98d3835b6cef8e15ea42a6c86d4c5403bb1356eaf83b98c3b2304044 930
+module fn fn.wasm sha256:63182099eb31a46e3221af4e06888c965a4a8973794864d251a1487585edf8b3 1118 kind=1
+leaf fn 0 "watches"
+leaf fn 1 "vs.core/rt-atom-meta-get"
+leaf fn 2 "vs.core/rt-map?"
+leaf fn 3 "vs.core/prog-h-state-notify-fn"
+leaf fn 4 "vs.core/rt-try3"
+leaf fn 5 "vs.core/rt-thrown?"
+leaf fn 6 "vs.core/rt-epoch-unpin"
+leaf fn 7 "vs.core/rt-rethrow"
+leaf fn 8 "vs.core/rt-atom-peek"
+leaf fn 9 "vs.core/rt-atom-mark!"
+layout value
+minter 3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49 cutoff=0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,9 @@
+-
+<
+=
+deref
+form-count
+form-nth
+nil?
+vs.analyzer/mx-table
+vs.macros/defn-core

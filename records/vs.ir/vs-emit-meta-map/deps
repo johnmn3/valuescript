@@ -1,0 +1,8 @@
+=
+vs.ir/__vs-metaEntries
+vs.ir/ir-map-create
+vs.ir/ir-refs-vec
+vs.ir/map-form
+vs.ir/meta-key-of
+vs.ir/meta-val-of
+vs.macros/defn-core

@@ -1,0 +1,16 @@
+== fn
+vs-pos 1 relative
+327 2 2 3 2 47
+329 2 -37 5 -37 14 vs.jit-wasm/w5-op
+343 2 2 20 2 37 vs.jit-wasm/call-arg
+359 2 -37 5 -37 14 vs.jit-wasm/w5-op
+373 2 2 20 2 37 vs.jit-wasm/call-arg
+386 2 2 3 2 47
+400 0 0 0 0 0
+401 2 3 19 3 28
+494 2 -7 75 -7 109
+500 2 -16 13 -16 57
+593 2 -9 13 -9 28 vs.jit-wasm/w5-op
+603 2 -7 75 -7 109
+604 2 3 3 3 61 vs.jit-wasm/w5-op
+619 0 0 0 0 0

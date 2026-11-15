@@ -1,0 +1,4 @@
+vs.core/prog-h-var-check
+vs.core/prog-h-var-swap!
+vs.core/rt-nil
+vs.macros/defn-core

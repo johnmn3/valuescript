@@ -1,0 +1,6 @@
+<
+vs.core/prog-h-place-swap!
+vs.core/prog-h-tap-index
+vs.core/prog-h-taps-place
+vs.core/rt-vconj
+vs.macros/defn-core

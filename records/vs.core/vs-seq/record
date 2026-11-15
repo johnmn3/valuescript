@@ -1,0 +1,32 @@
+vs-record 1
+name vs.core/vs-seq
+source src/vs/core.vs
+span sha256:32d489e79429415c885f38a8539893dff98bca253be2f8231561d004f577ab4e 6356
+module fn fn.wasm sha256:b252aa41cf7c8be9e119b74c8c62e70dbf752531f1b605ec13531adbbab18c73 5072 kind=1
+leaf fn 0 "vs.core/coll-node?"
+leaf fn 1 "vs.core/coll-lazy?"
+leaf fn 2 "vs.core/host-lazy-realize"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/vector-count"
+leaf fn 5 "vs.core/vector-nth-arm"
+leaf fn 6 "vs.core/cons-cell"
+leaf fn 7 "vs.core/__vs-hmKeysArm"
+leaf fn 8 "alength"
+leaf fn 9 "aget"
+leaf fn 10 "vs.core/-c2-get3"
+leaf fn 11 "vs.core/-c2-vector2"
+leaf fn 12 "vs.core/am-seq-arm"
+leaf fn 13 "vs.core/__vs-listSeqArm"
+leaf fn 14 "vs.core/__vs-setSeqArm"
+leaf fn 15 "vs.core/js-typeof"
+leaf fn 16 "number"
+leaf fn 17 "string"
+leaf fn 18 "boolean"
+leaf fn 19 "object"
+leaf fn 20 "vs.core/strict-equal?"
+leaf fn 21 "js/Array.from"
+leaf fn 22 "js/Array.isArray"
+leaf fn 23 "vs.core/js-array-seq-arm"
+leaf fn 24 "vs.core/seq-chain"
+layout value collection
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

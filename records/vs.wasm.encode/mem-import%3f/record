@@ -1,0 +1,15 @@
+vs-record 1
+name vs.wasm.encode/mem-import?
+source src/vs/wasm/encode.vs
+span sha256:01a470aa64f5c176936bcd7afe7bb1755783f3bbea1f1f5eee58517c7fa6076e 47
+module fn fn.wasm sha256:4fbb65877ff8762943b60dc5b6a09f6f2a073c4010c9087c4ca254f107156ef2 919 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
+leaf fn 1 "vs.form-runtime/formNth"
+leaf fn 2 "vs.core/rt-kwblk?"
+leaf fn 3 "vs.core/rt-kw-text"
+leaf fn 4 "\x02:memory"
+leaf fn 5 "values-equal"
+leaf fn 6 "greater-or-equal"
+inline vs.wasm.encode/fidx
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

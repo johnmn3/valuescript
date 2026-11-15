@@ -1,0 +1,71 @@
+vs-record 1
+name vs.wasm.backend/d-w6-emit-interop
+source src/vs/wasm/backend.vs
+span sha256:da7d4ade1704f7900c691ebb094873450e3c8828d3d4ae2b9d8039f674be7d9b 2265
+module fn fn.wasm sha256:21333c7ebe442ebe278ba504ed5384c760ea2d68e345f398d76834a40cc4f9cb 5829 kind=1
+module clo-cf9718647b2e6ff6 clo-cf9718647b2e6ff6.wasm sha256:9521a92119e8ce84ccc3d6f7c5bfa69afb057d15cb1249a01baf2973da2c8b60 426 kind=1 cid=clo-cf9718647b2e6ff6 capc=3 argc=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/uni-flag"
+leaf fn 2 "vs.jit-wasm/host-abi"
+leaf fn 3 "vs.wasm.backend/gap-mode"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.wasm.backend/gap-why-mode"
+leaf fn 8 "VS_UNI_FRAME"
+leaf fn 9 "System/getenv"
+leaf fn 10 "why"
+leaf fn 11 "reset!"
+leaf fn 12 "UNI-GAP"
+leaf fn 13 "w6-emit-interop: not a host-ABI frame (the current frame gaps)"
+leaf fn 14 "println"
+leaf fn 15 "vs.jit-wasm/emit-gap"
+leaf fn 16 "\x02:dsl-gap"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
+leaf fn 19 "vs.jit-wasm/uni-map-kind"
+leaf fn 20 "greater-or-equal"
+leaf fn 21 "vs.wasm.backend/d-w6-emit-uni-map"
+leaf fn 22 "vs.jit-wasm/uni-reduce-kind"
+leaf fn 23 "vs.wasm.backend/d-w6-emit-uni-reduce"
+leaf fn 24 "vs.jit-wasm/uni-mcn-kind"
+leaf fn 25 "vs.wasm.backend/d-w6-emit-uni-mcN"
+leaf fn 26 "vs.jit-wasm/wcall-fi"
+leaf fn 27 "vs.jit-wasm/w6-fn-call-method?"
+leaf fn 28 "vs.wasm.backend/d-w6-emit-fn-call-method"
+leaf fn 29 "vs.jit-wasm/-w6noff"
+leaf fn 30 "w6-emit-interop: an un-internable name (the current frame gaps)"
+leaf fn 31 "vs.jit-wasm/ir-interop-kind"
+leaf fn 32 "vs.jit-wasm/interop-target-is-runtime"
+leaf fn 33 "vs.jit-wasm/interop-argc"
+leaf fn 34 "w6-emit-interop: a runtime-target method past 4 args (the current frame gaps)"
+leaf fn 35 "clo-cf9718647b2e6ff6"
+leaf fn 36 "vs.compiler-utils/form-range"
+leaf fn 37 "vs.jit-wasm/wu-fi-d0"
+leaf fn 38 "vs.jit-wasm/wu-fi-d1"
+leaf fn 39 "vs.jit-wasm/wu-fi-d2"
+leaf fn 40 "vs.jit-wasm/wu-fi-d3"
+leaf fn 41 "vs.jit-wasm/wu-fi-d4"
+leaf fn 42 "vs.compiler-utils/form-conj"
+leaf fn 43 "vs.wasm.backend/callee"
+leaf fn 44 "vs.compiler-utils/dsl-list*"
+leaf fn 45 "vs.wasm.backend/host-type"
+leaf fn 46 "vs.compiler-utils/pair"
+leaf fn 47 "vs.jit-wasm/wh-fi-ig"
+leaf fn 48 "vs.jit-wasm/ir-interop-target"
+leaf fn 49 "vs.wasm.backend/d-host-operand-c"
+leaf fn 50 "vs.compiler-utils/dsl-list2"
+leaf fn 51 "vs.wasm.backend/d-w6-emit-wide-method-call"
+leaf fn 52 "vs.jit-wasm/wh-fi-ic0"
+leaf fn 53 "vs.jit-wasm/wh-fi-ic1"
+leaf fn 54 "vs.jit-wasm/wh-fi-ic2"
+leaf fn 55 "vs.compiler-utils/form-concat"
+leaf clo-cf9718647b2e6ff6 0 "vs.jit-wasm/interop-arg"
+leaf clo-cf9718647b2e6ff6 1 "vs.wasm.backend/d-host-operand-c"
+inline vs.wasm.backend/call-fi
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-host-operand
+inline vs.wasm.backend/dcall-form
+inline vs.wasm.backend/gap!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

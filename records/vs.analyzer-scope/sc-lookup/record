@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer-scope/sc-lookup
+source src/vs/analyzer_scope.vs
+span sha256:6456fc5ed43fe8a97475072cd656c5780cca9155d69581757d81f9247cc63de8 507
+module fn fn.wasm sha256:dd3fbad88a41bedcdf0a34a2125bf279fdee1751755d4e3f00f468615ae96a36 3727 kind=1
+leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 1 "sc: not a Scope (no SFRAME)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "values-equal"
+leaf fn 5 "identity"
+leaf fn 6 "vs.analyzer-scope/-SBIND-TK"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.analyzer-scope/frame-create"
+leaf fn 9 "local"
+leaf fn 10 "vs.analyzer-scope/sc-lookup"
+leaf fn 11 "vs.analyzer-scope/-slotset-add"
+inline vs.analyzer-scope/-map-get-off
+inline vs.analyzer-scope/-sbind-tag-local
+inline vs.analyzer-scope/-sf
+inline vs.analyzer-scope/bind-scope
+inline vs.analyzer-scope/bind-slot
+inline vs.analyzer-scope/sc-closed-over-add!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,13 @@
++
+>
+string-concat-3
+subs
+vs.analyzer-scope/-last-dot
+vs.analyzer/__vs-internId
+vs.analyzer/form-vec
+vs.analyzer/make-call-node
+vs.analyzer/make-var-node
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/vs-analyze
+vs.macros/defn-core

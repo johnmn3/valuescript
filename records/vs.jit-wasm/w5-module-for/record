@@ -1,0 +1,27 @@
+vs-record 1
+name vs.jit-wasm/w5-module-for
+source src/vs/jit_wasm.vs
+span sha256:509adbd2bd0c6097bd3a14725e0a5e87b6998258bf3dc5d62254b5ac9dd0e026 457
+module fn fn.wasm sha256:48fcbbb715e9b7430d02f86f1cb2220f68009247ddd554947357bea3c8e7f027 1541 kind=1
+leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 3 "vs.jit-wasm/frame-create"
+leaf fn 4 "vs.jit-wasm/-ACCB-TK"
+leaf fn 5 "vs.jit-wasm/w5-value-mt"
+leaf fn 6 "vs.jit-wasm/w5-local-bytes"
+leaf fn 7 "vs.jit.wasm-builder/header"
+leaf fn 8 "vs.jit.wasm-builder/type-section-void"
+leaf fn 9 "vs.jit.wasm-builder/func-section-one"
+leaf fn 10 "vs.jit.wasm-builder/export-section-entry"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 12 "vs.jit-wasm/wasm-buffer-length"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-fixed5"
+leaf fn 14 "vs.jit-wasm/w5-emit-local-decls"
+leaf fn 15 "vs.jit-wasm/emit-ir-node"
+leaf fn 16 "vs.jit.wasm-builder/code-end"
+leaf fn 17 "\x02:emitted"
+inline vs.jit-wasm/w5-code-begin
+inline vs.jit-wasm/w5-form-result-byte
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

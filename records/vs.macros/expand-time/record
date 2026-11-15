@@ -1,0 +1,22 @@
+vs-record 1
+name vs.macros/expand-time
+source src/vs/macros.vs
+span sha256:5b0b04e65ac9f95a68184525d3e28e7a68798700ef0e13e5573790733b11b1ea 152
+module fn fn.wasm sha256:0f5a6d8c43b855b5bb9a119ab719de0d59e545ebd17029a31722961b2f4756d5 1843 kind=1
+leaf fn 0 "time*"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "fn*"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.macros/-fnth"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.form-runtime/makeList"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-sym
+inline vs.macros/-vec0
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

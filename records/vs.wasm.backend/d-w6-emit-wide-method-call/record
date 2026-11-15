@@ -1,0 +1,55 @@
+vs-record 1
+name vs.wasm.backend/d-w6-emit-wide-method-call
+source src/vs/wasm/backend.vs
+span sha256:51f8bbb8ad92c27b2dd55cd1abf9a46575ce78bb5a4f3f03ee8b6e2d137d1589 1537
+module fn fn.wasm sha256:5c35037411d6ba97d019b3410a940f39154df9559bacb532358b6e2aeca293ba 3317 kind=1
+module clo-8db74c0e04ff004c clo-8db74c0e04ff004c.wasm sha256:9521a92119e8ce84ccc3d6f7c5bfa69afb057d15cb1249a01baf2973da2c8b60 426 kind=1 cid=clo-8db74c0e04ff004c capc=3 argc=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/uni-flag"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/wu-fi-d5"
+leaf fn 4 "vs.jit-wasm/wu-fi-d6"
+leaf fn 5 "less-or-equal"
+leaf fn 6 "vs.jit-wasm/w5-wide-fi-d"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "vs.jit-wasm/host-call-abi"
+leaf fn 9 "vs.jit-wasm/wext-d-funcidx"
+leaf fn 10 "vs.wasm.backend/gap-mode"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.wasm.backend/gap-why-mode"
+leaf fn 14 "VS_UNI_FRAME"
+leaf fn 15 "System/getenv"
+leaf fn 16 "why"
+leaf fn 17 "reset!"
+leaf fn 18 "UNI-GAP"
+leaf fn 19 "w6-emit-wide-method-call: a method call past the frame's call-direct slots (the current frame gaps)"
+leaf fn 20 "println"
+leaf fn 21 "vs.jit-wasm/emit-gap"
+leaf fn 22 "\x02:dsl-gap"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "throw-error"
+leaf fn 25 "vs.jit-wasm/ir-interop-target"
+leaf fn 26 "vs.wasm.backend/d-host-operand-c"
+leaf fn 27 "vs.compiler-utils/dsl-list2"
+leaf fn 28 "clo-8db74c0e04ff004c"
+leaf fn 29 "vs.compiler-utils/form-range"
+leaf fn 30 "vs.compiler-utils/form-concat"
+leaf fn 31 "vs.core/-host-method-call-3"
+leaf fn 32 "vs.core/-host-method-call-4"
+leaf fn 33 "vs.core/-host-method-call-5"
+leaf fn 34 "vs.core/-host-method-call-6"
+leaf fn 35 "vs.jit-wasm/wasm-intern-str"
+leaf fn 36 "vs.compiler-utils/form-conj"
+leaf fn 37 "vs.wasm.backend/callee"
+leaf fn 38 "vs.compiler-utils/dsl-list*"
+leaf fn 39 "vs.wasm.backend/host-type"
+leaf fn 40 "vs.compiler-utils/pair"
+leaf clo-8db74c0e04ff004c 0 "vs.jit-wasm/interop-arg"
+leaf clo-8db74c0e04ff004c 1 "vs.wasm.backend/d-host-operand-c"
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-host-operand
+inline vs.wasm.backend/dcall-form
+inline vs.wasm.backend/gap!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

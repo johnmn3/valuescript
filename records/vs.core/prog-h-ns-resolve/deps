@@ -1,0 +1,8 @@
+vs.core/prog--contains?--2
+vs.core/prog-h-cast-error
+vs.core/prog-h-ns-of
+vs.core/prog-h-resolve-in
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-sym?
+vs.macros/defn-core

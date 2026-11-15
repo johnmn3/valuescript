@@ -1,0 +1,9 @@
+form-nth
+reader-symbol-name
+vs.analyzer/__vs-jsConcat
+vs.analyzer/form-slice
+vs.analyzer/make-list
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
+vs.macros/defn-core

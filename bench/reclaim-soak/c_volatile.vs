@@ -1,0 +1,7 @@
+;; c_volatile — a volatile holding a K-entry map, vswap! assoc (volatiles write without a retire, by design)
+(ns c-volatile (:require [soak-lib :as s]))
+(def K 200) (def W 50)
+(def v (volatile! (zipmap (range K) (range K))))
+(defn round [r] (dotimes [i W] (vswap! v assoc (mod (+ (* r W) i) K) [r i])))
+(s/soak "c_volatile" 200 20 round)
+(println "count" (count @v))

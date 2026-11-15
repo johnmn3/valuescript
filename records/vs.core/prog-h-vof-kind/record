@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/prog-h-vof-kind
+source src/vs/core.vs
+span sha256:6f1140a8ac4e3ee2c8bd2dd990baeedfdd338587c6f8af06f782e20331063cdd 284
+module fn fn.wasm sha256:8d558908fc8af3e4424bf97274ceae4cde96f14677b05b8d9f5281d6592bebe9 1448 kind=1
+leaf fn 0 "\x02:byte"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x02:short"
+leaf fn 3 "\x02:int"
+leaf fn 4 "\x02:long"
+leaf fn 5 "\x02:float"
+leaf fn 6 "\x02:double"
+leaf fn 7 "\x02:char"
+leaf fn 8 "\x02:boolean"
+leaf fn 9 "Unrecognized type "
+leaf fn 10 "vs.core/vs-pr-str"
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 "vs.core/rt-map0"
+leaf fn 13 "\x02:vs-type"
+leaf fn 14 "java.lang.IllegalArgumentException"
+leaf fn 15 "vs.core/rt-passoc"
+leaf fn 16 "\x02:message"
+leaf fn 17 "throw-error"
+inline vs.core/prog-h-throwable
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

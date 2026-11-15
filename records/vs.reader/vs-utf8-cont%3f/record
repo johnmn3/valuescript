@@ -1,0 +1,10 @@
+vs-record 1
+name vs.reader/vs-utf8-cont?
+source src/vs/reader.vs
+span sha256:24e3f649b467bebf7eb99d607b552e6fa99eb30b7713b943323657c546f782fe 181
+module fn fn.wasm sha256:7157d616850891045fa271f1891c5c842c8a523c9f06b96fcdf3ae4bd8986d56 809 kind=1
+leaf fn 0 "vs.reader/cursor-peek-byte"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "less-or-equal"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

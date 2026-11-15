@@ -1,0 +1,39 @@
+vs-record 1
+name vs.analyzer-scope/java-lang-c?
+source src/vs/analyzer_scope.vs
+span sha256:736210646e8f81caf2eda06f6d3fd603107de760352c4128078e5c37062d81ac 1099
+module fn fn.wasm sha256:55713cd76c4cd95735a501b3b0dec969f685f4f26489cec8875b5d715e38f06f 4173 kind=1
+leaf fn 0 "ArithmeticException"
+leaf fn 1 "values-equal"
+leaf fn 2 "ArrayIndexOutOfBoundsException"
+leaf fn 3 "ArrayStoreException"
+leaf fn 4 "ClassCastException"
+leaf fn 5 "ClassNotFoundException"
+leaf fn 6 "CloneNotSupportedException"
+leaf fn 7 "EnumConstantNotPresentException"
+leaf fn 8 "Exception"
+leaf fn 9 "IllegalAccessException"
+leaf fn 10 "IllegalArgumentException"
+leaf fn 11 "IllegalCallerException"
+leaf fn 12 "IllegalMonitorStateException"
+leaf fn 13 "IllegalStateException"
+leaf fn 14 "IllegalThreadStateException"
+leaf fn 15 "IndexOutOfBoundsException"
+leaf fn 16 "InstantiationException"
+leaf fn 17 "InterruptedException"
+leaf fn 18 "LayerInstantiationException"
+leaf fn 19 "MatchException"
+leaf fn 20 "NegativeArraySizeException"
+leaf fn 21 "NoSuchFieldException"
+leaf fn 22 "NoSuchMethodException"
+leaf fn 23 "NullPointerException"
+leaf fn 24 "NumberFormatException"
+leaf fn 25 "ReflectiveOperationException"
+leaf fn 26 "RuntimeException"
+leaf fn 27 "SecurityException"
+leaf fn 28 "StringIndexOutOfBoundsException"
+leaf fn 29 "TypeNotPresentException"
+leaf fn 30 "UnsupportedOperationException"
+leaf fn 31 "WrongThreadException"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

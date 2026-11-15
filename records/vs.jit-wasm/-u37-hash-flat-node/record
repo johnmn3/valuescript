@@ -1,0 +1,49 @@
+vs-record 1
+name vs.jit-wasm/-u37-hash-flat-node
+source src/vs/jit_wasm.vs
+span sha256:1dbc1c0a2158b208dca8ffcd0a01ee1f4184e21860315149031d49729b535a2f 5602
+module fn fn.wasm sha256:f58b71d1cebc78e0f0c3761b7129446998c7746b51c98186e24822db15daad6f 9244 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-cid-byte"
+leaf fn 2 "keys"
+leaf fn 3 "vs.jit-wasm/-u37-hash-ref-field"
+leaf fn 4 "vals"
+leaf fn 5 "items"
+leaf fn 6 "form"
+leaf fn 7 "target"
+leaf fn 8 "val"
+leaf fn 9 "nameId"
+leaf fn 10 "vs.jit-wasm/ir-get"
+leaf fn 11 "vs.jit-wasm/-u37-hash-name"
+leaf fn 12 "bindSlot"
+leaf fn 13 "body"
+leaf fn 14 "template"
+leaf fn 15 "args"
+leaf fn 16 "kind"
+leaf fn 17 "value"
+leaf fn 18 "valueHi"
+leaf fn 19 "slot"
+leaf fn 20 "fn"
+leaf fn 21 "init"
+leaf fn 22 "meta"
+leaf fn 23 "params"
+leaf fn 24 "vs.jit-wasm/ir-node-field"
+leaf fn 25 "selfSlot"
+leaf fn 26 "variadic"
+leaf fn 27 "bindings"
+leaf fn 28 "test"
+leaf fn 29 "then"
+leaf fn 30 "else"
+leaf fn 31 "forms"
+leaf fn 32 "budget"
+leaf fn 33 "expr"
+leaf fn 34 "catches"
+leaf fn 35 "finally"
+leaf fn 36 "classId"
+inline vs.jit-wasm/-ir-slab-type-key
+inline vs.jit-wasm/-u37-hash-handle-field
+inline vs.jit-wasm/-u37-hash-i32-field
+inline vs.jit-wasm/-u37-hash-intern-field
+inline vs.jit-wasm/-u37-lit-intern-kind?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

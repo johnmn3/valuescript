@@ -1,0 +1,23 @@
+vs-record 1
+name vs.core/thread-shutdown
+source src/vs/core.vs
+span sha256:16e96146d578c2a672b33622a4da7f135b27bfbb42a0bcdd4b5d8152d389cbc9 180
+module fn fn.wasm sha256:74f7cf9e5744a06e685e705eb0a3baabf27ed19772716dc1ea84f22c342841d4 1002 kind=1
+module clo-86755e2df8783d70 clo-86755e2df8783d70.wasm sha256:544e9e9e10d49a2312219819196629e76e6f426b7440d1eca70205b0737913cf 343 kind=1 cid=clo-86755e2df8783d70 capc=0 argc=1
+module clo-66d4407855536914 clo-66d4407855536914.wasm sha256:81d28f63a80c1dc8e8da625c6cd11e70c66a3a8cf4567675cb2579bd8d210048 329 kind=1 cid=clo-66d4407855536914 capc=0 argc=1
+leaf fn 0 "vs.thread/pool-config"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 " vs-pool-config"
+leaf fn 5 "vs.core/rt-atom-new"
+leaf fn 6 "vs.core/rt-var-put-absent!"
+leaf fn 7 "clo-86755e2df8783d70"
+leaf fn 8 "vs.core/prog-h-place-swap!"
+leaf fn 9 " vs-pool-closed"
+leaf fn 10 "clo-66d4407855536914"
+leaf clo-86755e2df8783d70 0 "vs.core/rt-nil"
+inline vs.core/prog-h-place
+inline vs.core/prog-h-pool-config-place
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

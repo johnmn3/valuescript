@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/prog-h-txn-val
+source src/vs/core.vs
+span sha256:44f461e84e04f8771e13640370ab18aaafe230c783d58a59e1e6267e387139df 143
+module fn fn.wasm sha256:e821ddd5c442cc326c1c466d4b79ee9fecc536f5c2f2b60fe5c8458fbfb970e0 784 kind=1
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "vs.core/rt-seqn"
+leaf fn 2 "vs.core/rt-ident?"
+leaf fn 3 "vs.core/rt-atom-peek"
+inline vs.core/prog-h-txn-at
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

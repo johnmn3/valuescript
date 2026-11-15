@@ -1,0 +1,5 @@
+vs.analyzer-scope/nsc-name
+vs.analyzer/accumulator-2
+vs.analyzer/make-list
+vs.macros/defn-core
+vs.reader-host/sym

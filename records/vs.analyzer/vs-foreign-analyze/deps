@@ -1,0 +1,11 @@
++
+<
+form-count
+form-nth
+vs.analyzer-scope/nsc-new
+vs.analyzer-scope/nsmod-ns
+vs.analyzer-scope/nsmod-set-bound!
+vs.analyzer/accumulator-push
+vs.analyzer/vs-analyze
+vs.macros/defn-core
+vs.macros/when-core

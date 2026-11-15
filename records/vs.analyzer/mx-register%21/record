@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/mx-register!
+source src/vs/analyzer.vs
+span sha256:934709bee363aa69711fcfe986b7da4927373017cf794103959b382a010a0c20 373
+module fn fn.wasm sha256:e658afaa78ccc0027df3023f9f28c275959bbec8ce5da34036e3066919d1a92f 2654 kind=1
+leaf fn 0 "/"
+leaf fn 1 "syntax-quote"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/mx-special-macro?"
+leaf fn 4 "lookup-value"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.analyzer/mx-table"
+leaf fn 7 "deref"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "identity"
+leaf fn 13 "vs.analyzer/make-list"
+inline vs.analyzer/mx-acc-from
+inline vs.analyzer/mx-args2
+inline vs.analyzer/special-form-name?
+inline vs.analyzer/str-last-slash
+layout value collection
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

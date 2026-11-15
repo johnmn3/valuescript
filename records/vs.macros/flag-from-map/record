@@ -1,0 +1,30 @@
+vs-record 1
+name vs.macros/flag-from-map
+source src/vs/macros.vs
+span sha256:cd87f0e4be7c34e694b72ccb05940303dd7161073aa4b9e8ca6a369a5c42226e 1051
+module fn fn.wasm sha256:796c72b713692be6d07d80c1a66b19839038da815825c3a93e11f7467a0a4538 4256 kind=1
+leaf fn 0 "vs.macros/-strict-eq"
+leaf fn 1 ""
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "name"
+leaf fn 5 "pure"
+leaf fn 6 "impure"
+leaf fn 7 "fuse"
+leaf fn 8 "sequential"
+leaf fn 9 "no-fuse"
+leaf fn 10 "associative"
+leaf fn 11 "vs.macros/-vec6"
+leaf fn 12 "aset"
+leaf fn 13 "vs.macros/-defined?"
+leaf fn 14 "fn?"
+leaf fn 15 "vs.form-runtime/isNumberForm"
+leaf fn 16 "aget"
+inline vs.macros/-fusion-flag-names
+inline vs.macros/-in-arr?
+inline vs.macros/-js-get
+inline vs.macros/-js-obj?
+inline vs.macros/-obj-set
+inline vs.macros/-truthy?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

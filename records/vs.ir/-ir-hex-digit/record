@@ -1,0 +1,24 @@
+vs-record 1
+name vs.ir/-ir-hex-digit
+source src/vs/ir.vs
+span sha256:ea82c9488aebc1e2b98ab2a0b05eda04bfb5bb17cf7004c3f8fee3b0b8c2a019 244
+module fn fn.wasm sha256:5428856cd54bf60adb9d76eae775a28697dec98ca4a496fe8632da4b0c436c70 1893 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "0"
+leaf fn 2 "1"
+leaf fn 3 "2"
+leaf fn 4 "3"
+leaf fn 5 "4"
+leaf fn 6 "5"
+leaf fn 7 "6"
+leaf fn 8 "7"
+leaf fn 9 "8"
+leaf fn 10 "9"
+leaf fn 11 "a"
+leaf fn 12 "b"
+leaf fn 13 "c"
+leaf fn 14 "d"
+leaf fn 15 "e"
+leaf fn 16 "f"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

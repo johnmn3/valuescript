@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# check — the fixtures' own check; ValueScript is not involved. Needs wat2wasm (wabt 1.0.39) and wasmtime (45.0.1).
+#   1. counter.wat, math.wat, imports.wat and wide.wat assemble to the committed counter.wasm, math.wasm, imports.wasm
+#      and wide.wasm, byte
+#      for byte (imports.wasm is the refusal fixture: a module that imports a function, which no program can merge);
+#   2. every export answers its expected value, observed through check.wat — a driver module that imports both
+#      fixtures by name, linked by wasmtime itself (`--preload counter=counter.wasm --preload math=math.wasm`).
+# One PASS / FAIL row per check; exit 0 only when every row passes, 2 when a tool is missing.
+set -uo pipefail
+cd "$(dirname "$0")"
+command -v wat2wasm > /dev/null || { echo "check: wat2wasm not on PATH (npm wabt 1.0.39)" >&2; exit 2; }
+command -v wasmtime > /dev/null || { echo "check: wasmtime not on PATH" >&2; exit 2; }
+t="$(mktemp -d)"; trap 'rm -rf "$t"' EXIT
+fail=0
+for m in counter math imports wide; do
+  if ! wat2wasm "$m.wat" -o "$t/$m.wasm"; then
+    echo "FAIL  $m.wat does not assemble"; fail=1
+  elif cmp -s "$t/$m.wasm" "$m.wasm"; then
+    echo "PASS  $m.wat assembles to the committed $m.wasm"
+  else
+    echo "FAIL  $m.wat assembles to bytes other than the committed $m.wasm"; fail=1
+  fi
+done
+wat2wasm --enable-multi-memory check.wat -o "$t/check.wasm" || { echo "FAIL  check.wat does not assemble"; exit 1; }
+while read -r ex want; do
+  got="$(wasmtime run -W multi-memory=y --preload counter=counter.wasm --preload math=math.wasm \
+         --invoke "$ex" "$t/check.wasm" 2> /dev/null)"
+  if [ "$got" = "$want" ]; then echo "PASS  $ex = $want"; else echo "FAIL  $ex: got [$got] want [$want]"; fail=1; fi
+done << 'EOF'
+inc-inc 7
+inc-reset-count 0
+inc-count 3
+state-addr 16
+state-magic 1381256771
+state-count 7
+state-last 2
+add-3-4 7
+scale-2.5-4 10
+positive-9-disc 1
+positive-9-value 9
+positive-neg3-disc 0
+safe-div-7-2-disc 0
+safe-div-7-2-value 3
+safe-div-7-0-disc 1
+safe-div-7-0-value -1
+EOF
+# wide.wasm: no driver — wasmtime prints an i64 or f32 answer itself
+while read -r ex want args; do
+  got="$(wasmtime run --invoke "$ex" wide.wasm $args 2> /dev/null)"
+  if [ "$got" = "$want" ]; then echo "PASS  wide $ex $args = $want"; else echo "FAIL  wide $ex $args: got [$got] want [$want]"; fail=1; fi
+done << 'EOF'
+big 3000000000
+huge 9007199254740993
+max64 9223372036854775807
+id64 9007199254740993 9007199254740993
+add64 9000000000 3000000000 6000000000
+neg64 -9007199254740993 9007199254740993
+half32 1.25 2.5
+EOF
+exit "$fail"

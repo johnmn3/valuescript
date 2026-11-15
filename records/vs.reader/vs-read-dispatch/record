@@ -1,0 +1,29 @@
+vs-record 1
+name vs.reader/vs-read-dispatch
+source src/vs/reader.vs
+span sha256:10c923b0bd11cba440330eefed41bafdc13559684e8b38460cf9cf298c0fac0f 2115
+module fn fn.wasm sha256:14a529342fdb22a2b42ed3090c0640fbbe80a7f6b007f0e3b3ad8673721a1c2c 2651 kind=1
+leaf fn 0 "vs.reader/cursor-advance-byte"
+leaf fn 1 "vs.reader/cursor-at-end?"
+leaf fn 2 "vs.reader/eof-error-after-hash!"
+leaf fn 3 "vs.reader/cursor-peek-byte"
+leaf fn 4 "values-equal"
+leaf fn 5 "}"
+leaf fn 6 "vs.reader/vs-read-until"
+leaf fn 7 "vs.reader/__vs-makeSet"
+leaf fn 8 "vs.reader/vs-read-anon-fn"
+leaf fn 9 "vs.reader/vs-read-form"
+leaf fn 10 "vs.reader/__vs-varQuote"
+leaf fn 11 "vs.reader/vs-read-discard"
+leaf fn 12 "vs.reader/vs-read-reader-conditional"
+leaf fn 13 "vs.reader/vs-read-regex"
+leaf fn 14 "vs.reader/vs-read-symbolic"
+leaf fn 15 "vs.reader/vs-read-meta"
+leaf fn 16 "vs.reader/vs-read-shebang"
+leaf fn 17 "vs.reader/vs-read-ns-map"
+leaf fn 18 "#= is not supported (no read-time eval)"
+leaf fn 19 "vs.reader/reader-error!"
+leaf fn 20 "Unreadable form"
+leaf fn 21 "vs.reader/vs-read-tagged"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

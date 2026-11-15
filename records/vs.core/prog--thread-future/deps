@@ -1,0 +1,11 @@
+<
+vs.core/prog-h-convey
+vs.core/prog-h-mesh-active?
+vs.core/prog-h-mesh-init-active?
+vs.core/prog-h-mesh-spawn
+vs.core/prog-h-pool-closed?
+vs.core/prog-h-throwable
+vs.core/prog-h-vfuture-force
+vs.core/prog-h-vfuture-from-slot
+vs.core/prog-h-vfuture-new
+vs.macros/defn-core

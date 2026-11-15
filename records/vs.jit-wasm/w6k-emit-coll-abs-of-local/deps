@@ -1,0 +1,5 @@
+vs.jit-wasm/w6k-emit-coll-abs-scratch
+vs.jit-wasm/w6k-scratch
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/local-set
+vs.macros/defn-core

@@ -1,0 +1,7 @@
+nil?
+not
+vs.analyzer-scope/nsc-excluded?
+vs.analyzer/head-never-shadowed?
+vs.analyzer/special-form-name?
+vs.macros/and-core
+vs.macros/defn-core

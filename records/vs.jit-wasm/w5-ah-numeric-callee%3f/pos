@@ -1,0 +1,17 @@
+== fn
+vs-pos 1 relative
+327 2 2 12 2 33 vs.jit-wasm/call-core-name
+336 2 2 3 3 96
+338 2 3 9 3 23 vs.jit-wasm/w5-arith?
+560 2 3 5 3 95 or
+649 2 3 24 3 40 vs.jit-wasm/w5-compare?
+975 2 3 5 3 95 or
+1064 2 3 41 3 57 vs.jit-wasm/w5-bitwise?
+1702 2 3 5 3 95 or
+1791 2 3 58 3 70
+1805 2 3 5 3 95 or
+1894 2 3 71 3 83
+1908 2 3 5 3 95 or
+1997 2 3 84 3 94
+2011 2 3 5 3 95 or
+2016 0 0 0 0 0

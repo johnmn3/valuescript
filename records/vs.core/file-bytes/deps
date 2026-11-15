@@ -1,0 +1,16 @@
++
+<
+=
+mmap/u8
+vs.core/prog--str--1
+vs.core/prog--str--2
+vs.core/prog--str--4
+vs.core/prog-h-throwable
+vs.core/rt-acc-sized
+vs.core/rt-accpush
+vs.core/rt-arr-kind!
+vs.core/rt-blob-off
+vs.core/rt-num?
+vs.core/rt-strlen
+vs.macros/defn-core
+wasi/path-read

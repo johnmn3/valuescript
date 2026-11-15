@@ -1,0 +1,8 @@
+not
+vs.macros/-defined?
+vs.macros/-list3
+vs.macros/-list4
+vs.macros/-sym
+vs.macros/-throw-err
+vs.macros/-truthy?
+vs.macros/defn-core

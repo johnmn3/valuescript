@@ -1,0 +1,12 @@
+>
+vs.core/lazy-seq*
+vs.core/prog-h-async-iterable?
+vs.core/prog-h-count-num
+vs.core/prog-h-drop-async-wasm
+vs.core/prog-h-idrop-count
+vs.core/prog-h-lzcount
+vs.core/prog-h-lzdropstep
+vs.core/rt-kvec?
+vs.core/rt-num?
+vs.core/rt-vecform?
+vs.macros/defn-core

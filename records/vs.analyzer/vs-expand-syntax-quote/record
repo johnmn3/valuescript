@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/vs-expand-syntax-quote
+source src/vs/analyzer.vs
+span sha256:c49891d5c458b9af0c74619da66d51ede8bdd04ebd3ca644b49dcb6a247f50d0 1594
+module fn fn.wasm sha256:eee1059d8d057553a86b5e7ec78e00e6e0c71d9cc0c9308b466e1607f445c537 4229 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "unquote"
+leaf fn 4 "vs.analyzer/template-bindings-has?"
+leaf fn 5 "vs.analyzer/template-bindings-get"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "unquote-splicing"
+leaf fn 8 "js-array?"
+leaf fn 9 "vs.analyzer/accumulator-push-all"
+leaf fn 10 "vs.analyzer/accumulator-push"
+leaf fn 11 "vs.analyzer/vs-expand-syntax-quote"
+leaf fn 12 "_type"
+leaf fn 13 "vs.analyzer/set-property"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

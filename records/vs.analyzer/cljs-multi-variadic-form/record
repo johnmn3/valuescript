@@ -1,0 +1,41 @@
+vs-record 1
+name vs.analyzer/cljs-multi-variadic-form
+source src/vs/analyzer.vs
+span sha256:515132cc0779be58a166a4303035018efa4d90ab27279ce8e278605e3e816ded 2946
+module fn fn.wasm sha256:06b1d7a524e224ef3e618cd6a515d174e643d8d94900d1aea4911007148977ac 4554 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "args--vs-ar"
+leaf fn 2 "vs.analyzer/reader-symbol"
+leaf fn 3 "n--vs-ar"
+leaf fn 4 "throw"
+leaf fn 5 "ex-info"
+leaf fn 6 "cljs.core"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "str"
+leaf fn 9 ") passed to "
+leaf fn 10 "fn"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "Wrong number of args ("
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "hash-map"
+leaf fn 16 "form-count"
+leaf fn 17 "vs.analyzer/cljs-params-variadic?"
+leaf fn 18 "if"
+leaf fn 19 ">="
+leaf fn 20 "&"
+leaf fn 21 "values-equal"
+leaf fn 22 "vs.analyzer/cljs-arity-loop"
+leaf fn 23 "="
+leaf fn 24 "let*"
+leaf fn 25 "count"
+leaf fn 26 "vs.analyzer/make-vector"
+inline vs.analyzer/accumulator-1
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/accumulator-4
+inline vs.analyzer/cljs-core-sym
+inline vs.analyzer/cljs-required-count
+inline vs.analyzer/form-slice
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

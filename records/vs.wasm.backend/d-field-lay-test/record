@@ -1,0 +1,16 @@
+vs-record 1
+name vs.wasm.backend/d-field-lay-test
+source src/vs/wasm/backend.vs
+span sha256:a74e388ebf37ccddc43eb160f7132e53a9d9c65157deaf41af3965a7cfddc31e 254
+module fn fn.wasm sha256:03215659c0bffad4312400dc148b291fc8e98b25bbfc4ec2b1d5dea782418723 591 kind=1
+leaf fn 0 "\x01wasm\x00="
+leaf fn 1 "\x01wasm\x00i32-load"
+leaf fn 2 "\x02:offset"
+leaf fn 3 "vs.compiler-utils/dsl-list4"
+leaf fn 4 "vs.wasm.backend/host-type"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 7 "vs.compiler-utils/pair-form"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

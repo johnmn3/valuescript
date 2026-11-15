@@ -1,0 +1,7 @@
+=
+vs.core/prog-h-misc-form-val
+vs.core/rt-fc
+vs.core/rt-fnth
+vs.core/rt-nil
+vs.macros/defn-core
+vs.reader/read-string-all

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer-scope/-slotset-add
+source src/vs/analyzer_scope.vs
+span sha256:35233333926c0fc7649199955a01619f9cd8d7f51015c7899a9c942ae32b8135 329
+module fn fn.wasm sha256:0da7e2fdc87a7fc3cdc449a51ff5c2da304140fadd06add62a4fe9c5799af356 1933 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer-scope/-FORM-SET-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.analyzer-scope/frame-create"
+inline vs.analyzer-scope/-slotset-has?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

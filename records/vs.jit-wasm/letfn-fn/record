@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/letfn-fn
+source src/vs/jit_wasm.vs
+span sha256:58a800b0673f7802faad8f281a5ffdedd7e30c714c827d8c6f75982050de4f70 72
+module fn fn.wasm sha256:114bfb85e8a17a02a081a0cb6f00d84ea559097051b79060ce38bbc19b60e0ef 439 kind=1
+leaf fn 0 "bindings"
+leaf fn 1 "vs.jit-wasm/ir-get"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

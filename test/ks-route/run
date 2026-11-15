@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# vs/test/ks-route/run [<kernel.wasm>] [<vars.wasm> [<program-runtime.wasm> [<runtime.wasm>]]] — P0 D2 (model-migration Phase 0, [G1], 2026-10-30): the class-(d)
+# atomic words of eve_core.vs and the vars.vs identity cache (lazy.vs's rows retired with its node, P0) read right across ks_enable / ks_disable and when
+# born under the keystream, kernel-direct (ks_route_direct.py: python `wasmtime`, one shared memory, fuel-bounded where a
+# call can spin). kernel.wasm defaults to the committed src/vs/kernel/wasm/kernel.wasm. <vars.wasm> is the cut leg's vars
+# module — the K1 emit of src/vs/kernel/wasm/vars.vs, assembled:
+#   KERNEL_KEYSTREAM=1 bash toolchain/dsl-emit <wat-port.wasm> src/vs/kernel/wasm/vars.vs <out.wat> <work-dir>
+#   wat2wasm --enable-threads --enable-exceptions <out.wat> -o <vars.wasm>
+# Without it the V- rows do not run. The V- rows link vars' program/* imports to the REAL program-runtime — the K1 emit of
+# src/vs/kernel/wasm/program_runtime.vs, assembled (<program-runtime.wasm>; default program-runtime-k1.wasm beside
+# <vars.wasm>) — and its runtime/* to runtime.wasm (default the committed one); without that module their link check
+# fails, naming it. Exits 0 only when no check fails.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+K="${1:-$VS/src/vs/kernel/wasm/kernel.wasm}"
+exec python3 -I "$HERE/ks_route_direct.py" "$K" ${2:+"$2"} ${3:+"$3"} ${4:+"$4"}

@@ -1,0 +1,7 @@
+-
+vs.core/prog-h-fmt-digits
+vs.core/prog-h-fmt-rep
+vs.core/prog-h-fmt-sp
+vs.core/rt-scat
+vs.core/rt-strlen
+vs.macros/defn-core

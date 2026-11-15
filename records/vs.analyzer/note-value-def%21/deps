@@ -1,0 +1,11 @@
+>
+form-count
+form-nth
+not
+str
+string-starts-with?
+vs.analyzer-scope/nsc-add-def!
+vs.analyzer-scope/nsc-name
+vs.analyzer/purity-fn-form?
+vs.macros/and-core
+vs.macros/defn-core

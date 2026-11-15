@@ -1,0 +1,6 @@
++
+vs.core/prog--bit-shift-left--2
+vs.core/prog--bit-shift-right--2
+vs.core/prog--bit-xor--2
+vs.core/prog-h-fmt-i32
+vs.macros/defn-core

@@ -1,0 +1,15 @@
++
+<
+not
+vs.jit-wasm/numbox-scratch
+vs.jit-wasm/refslot-nilnorm
+vs.jit-wasm/w5-anode-push-field
+vs.jit-wasm/w6-emit-host-operand
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-load
+vs.jit.wasm-builder/i32-mul
+vs.jit.wasm-builder/i32-ne
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/local-tee
+vs.macros/defn-core
+vs.macros/or-core

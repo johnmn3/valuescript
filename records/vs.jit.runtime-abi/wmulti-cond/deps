@@ -1,0 +1,13 @@
+<
+=
+inc
+vs.jit-wasm/body-has-paramcall
+vs.jit.runtime-abi/arity-count
+vs.jit.runtime-abi/arity-nth
+vs.jit.runtime-abi/body-has-mapcap?
+vs.jit.runtime-abi/body-has-mcn?
+vs.jit.runtime-abi/body-has-nilbool?
+vs.jit.runtime-abi/body-has-predcall?
+vs.jit.runtime-abi/body-has-reduce?
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,34 @@
+== fn
+vs-pos 1 relative
+391 2 2 30 2 51 vs.analyzer/vs-str-index
+407 2 -7 7 -2 13
+411 2 2 30 2 51 vs.analyzer/vs-str-index
+446 2 -5 37 -5 47
+449 2 2 30 2 51 vs.analyzer/vs-str-index
+461 2 -3 42 -3 61
+467 2 -3 26 -3 67
+469 2 -5 22 -5 48 and
+472 2 -3 26 -3 67
+473 2 -3 35 -3 66
+485 2 -3 26 -3 67
+499 2 -3 42 -3 61
+501 2 -3 18 -3 25
+504 2 -3 42 -3 61
+531 2 2 30 2 51 vs.analyzer/vs-str-index
+540 2 -6 17 -6 50
+547 2 2 30 2 51 vs.analyzer/vs-str-index
+554 2 -5 18 -4 103 or
+579 2 2 30 2 51 vs.analyzer/vs-str-index
+610 2 -6 9 -3 69
+614 2 -7 11 -7 18
+620 2 2 30 2 51 vs.analyzer/vs-str-index
+632 2 -18 34 -18 61 vs.analyzer/wm-cursor
+639 2 2 30 2 51 vs.analyzer/vs-str-index
+644 2 2 27 2 54
+648 2 2 23 2 71
+653 2 2 58 2 70
+667 2 2 23 2 71
+668 2 2 72 2 90
+682 2 2 3 2 91
+689 2 -5 49 -5 74 and
+693 0 0 0 0 0

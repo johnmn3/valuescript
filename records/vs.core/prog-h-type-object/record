@@ -1,0 +1,45 @@
+vs-record 1
+name vs.core/prog-h-type-object
+source src/vs/core.vs
+span sha256:868f2b03cf4e9a0fdb73af5216395abecdd83da63a42d762bff4530b42a88fc5 490
+module fn fn.wasm sha256:d7c0320b64b668a8c03de9f928020d4a02833083ed9e994cf7d9b46ea79129b9 1524 kind=1
+module clo-923ab03c7d6f6bd6 clo-923ab03c7d6f6bd6.wasm sha256:7d542065114f5c0b57ab53afd3d13242ae747ff6c56bbbaf01cafcd57c67abb8 787 kind=1 cid=clo-923ab03c7d6f6bd6 capc=1 argc=1
+leaf fn 0 " vs-type-objects"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-map0"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.Class"
+leaf fn 6 "vs.core/rt-passoc"
+leaf fn 7 "\x02:name"
+leaf fn 8 "/"
+leaf fn 9 "vs.core/rt-str-find"
+leaf fn 10 "vs.core/rt-ssub"
+leaf fn 11 "."
+leaf fn 12 "vs.core/rt-scat"
+leaf fn 13 "vs.core/rt-strlen"
+leaf fn 14 "vs.core/rt-atom-new"
+leaf fn 15 "vs.core/rt-var-set!"
+leaf fn 16 "vs.core/rt-atom-peek"
+leaf fn 17 "vs.core/rt-nil"
+leaf fn 18 "vs.core/-c2-get3"
+leaf fn 19 "clo-923ab03c7d6f6bd6"
+leaf fn 20 "vs.core/rt-known-swap-fn?"
+leaf fn 21 "vs.core/prog-h-state-commit-loop!"
+leaf fn 22 "vs.core/prog-h-state-swap-loop!"
+leaf clo-923ab03c7d6f6bd6 0 "vs.core/rt-map0"
+leaf clo-923ab03c7d6f6bd6 1 "\x02:vs-type"
+leaf clo-923ab03c7d6f6bd6 2 "java.lang.Class"
+leaf clo-923ab03c7d6f6bd6 3 "vs.core/rt-passoc"
+leaf clo-923ab03c7d6f6bd6 4 "\x02:name"
+leaf clo-923ab03c7d6f6bd6 5 "/"
+leaf clo-923ab03c7d6f6bd6 6 "vs.core/rt-str-find"
+leaf clo-923ab03c7d6f6bd6 7 "vs.core/rt-nil?"
+leaf clo-923ab03c7d6f6bd6 8 "vs.core/rt-ssub"
+leaf clo-923ab03c7d6f6bd6 9 "."
+leaf clo-923ab03c7d6f6bd6 10 "vs.core/rt-scat"
+leaf clo-923ab03c7d6f6bd6 11 "vs.core/rt-strlen"
+inline vs.core/prog--swap!--2
+inline vs.core/prog-h-make-type-object
+layout value
+minter 3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49 cutoff=0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

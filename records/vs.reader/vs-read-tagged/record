@@ -1,0 +1,41 @@
+vs-record 1
+name vs.reader/vs-read-tagged
+source src/vs/reader.vs
+span sha256:ecba80b0151aa57913b248086fc90178fbb8f4e18cbc5e981f653d184ed27a1f 1507
+module fn fn.wasm sha256:3a57b6a8b03745c1c897866f0971412fe187025bd0137f5f3382c4c9cc6814d8 3243 kind=1
+leaf fn 0 "vs.reader/vs-read-tag-token"
+leaf fn 1 "vs.reader/rc-suppress"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "--tagged"
+leaf fn 5 "vs.reader"
+leaf fn 6 "vs.reader/reader-symbol"
+leaf fn 7 "vs.reader/vs-read-form"
+leaf fn 8 "vs.reader/reader-accum-new"
+leaf fn 9 "vs.reader/reader-accum-push"
+leaf fn 10 "vs.reader/make-list"
+leaf fn 11 "count"
+leaf fn 12 "subs"
+leaf fn 13 "."
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.reader/cursor-peek-byte"
+leaf fn 16 "prog-h-record-lit"
+leaf fn 17 "vs.core"
+leaf fn 18 "quote"
+leaf fn 19 "vs.reader/rc-mode"
+leaf fn 20 "inst"
+leaf fn 21 "js"
+leaf fn 22 "vs/dialect"
+leaf fn 23 "vs.reader/rc-dialect"
+leaf fn 24 "cljs"
+leaf fn 25 "js-literal"
+leaf fn 26 "vs.cljs"
+leaf fn 27 "clj"
+leaf fn 28 "reset!"
+leaf fn 29 "--vs-dialect"
+leaf fn 30 "vs.reader/vs-read-inst"
+leaf fn 31 "vs.reader/vs-apply-tag"
+inline vs.reader/vs-tag-dotted?
+inline vs.reader/vs-tag-form
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

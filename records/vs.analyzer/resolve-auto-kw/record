@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/resolve-auto-kw
+source src/vs/analyzer.vs
+span sha256:4c85ce18ffd4ffa532c81d81b5df04735fb1c476d4ec61b78a9b3d1794ac93cc 435
+module fn fn.wasm sha256:e7adf74e91bb24b1c242da2de65dba2f211b97db643da4fcd3d44c17ad3e6bf1 1560 kind=1
+leaf fn 0 "vs.reader/keyword-ns"
+leaf fn 1 ":"
+leaf fn 2 "substring-from"
+leaf fn 3 ""
+leaf fn 4 "values-equal"
+leaf fn 5 "name"
+leaf fn 6 "user"
+leaf fn 7 "vs.analyzer-scope/nsc-name"
+leaf fn 8 "vs.reader-host/keyword"
+leaf fn 9 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 10 "Invalid token: ::"
+leaf fn 11 "/"
+leaf fn 12 "str"
+leaf fn 13 "vs.analyzer/vs-compile-error!"
+inline vs.analyzer/auto-kw?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

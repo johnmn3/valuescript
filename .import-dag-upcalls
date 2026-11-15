@@ -1,0 +1,5 @@
+# check-import-dag's kept upward imports — a plain allowlist (vs/docs/import-dag.md, "The upward imports"). One line per
+# upward import the tree keeps: `<module> <namespace>.<name>  <why it cannot be ported>`. An upward import not listed
+# fails (UPWARD), a listed one the tree no longer makes fails (STALE), a line without its reason fails (KEPT).
+# None is kept: closures.wat applies the invoke.d0-d3 chains through its dispatch table (call_indirect, §C5) and
+# program-runtime.wat reaches core.vs's get / nth as member values by name (clo-value-invoke3) — docs/import-dag.md.

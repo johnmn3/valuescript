@@ -1,0 +1,31 @@
+vs-record 1
+name vs.macros/with-redefs-core
+source src/vs/macros.vs
+span sha256:eae3e2d26ab77ad0e11600378640cdfb759015db3eb44761da6f31968b5eb06a 494
+module fn fn.wasm sha256:138b863e2687079206fe782ba5f76a5a40b1d993db9c2e0c8cd88a3ca4712bb8 3689 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.kernel-collections/reader_accum_new"
+leaf fn 2 "vs.form-runtime/isVector"
+leaf fn 3 "vs.form-runtime/isList"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
+leaf fn 6 "vs.form-runtime/makeVector"
+leaf fn 7 "var"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 10 "vs.macros/-form-conj2"
+leaf fn 11 "with-redefs-fn"
+leaf fn 12 "hash-map"
+leaf fn 13 "clojure.core"
+leaf fn 14 "fn"
+inline vs.macros/-acc-into
+inline vs.macros/-acc1
+inline vs.macros/-acc2
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/-vec0
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

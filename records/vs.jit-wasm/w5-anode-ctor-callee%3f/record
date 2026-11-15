@@ -1,0 +1,43 @@
+vs-record 1
+name vs.jit-wasm/w5-anode-ctor-callee?
+source src/vs/jit_wasm.vs
+span sha256:5c2cfd26287127fe53061d531347343bb20051c08cfc6d2caa9562b549c040ad 7602
+module fn fn.wasm sha256:4a981f2312f0f62d93acf17363308bb55d2035fd611c3be6a7e2b47d2f698895 4461 kind=1
+leaf fn 0 "make-if-node"
+leaf fn 1 "values-equal"
+leaf fn 2 "make-set-bang-node"
+leaf fn 3 "make-literal-node"
+leaf fn 4 "make-interop-prop-node"
+leaf fn 5 "make-js-var-node"
+leaf fn 6 "make-var-node"
+leaf fn 7 "make-var-ref-node"
+leaf fn 8 "make-local-node"
+leaf fn 9 "make-do-node"
+leaf fn 10 "make-throw-node"
+leaf fn 11 "make-js-await-node"
+leaf fn 12 "make-quote-node"
+leaf fn 13 "make-catch-node"
+leaf fn 14 "make-recur-node"
+leaf fn 15 "make-vector-node"
+leaf fn 16 "make-set-node"
+leaf fn 17 "make-call-node"
+leaf fn 18 "make-interop-node"
+leaf fn 19 "make-map-node"
+leaf fn 20 "make-new-node"
+leaf fn 21 "make-def-node"
+leaf fn 22 "make-binding-node"
+leaf fn 23 "make-param-node"
+leaf fn 24 "make-param-rest-node"
+leaf fn 25 "make-let-node"
+leaf fn 26 "make-loop-node"
+leaf fn 27 "make-fn-multi-node"
+leaf fn 28 "make-fn-arity-node"
+leaf fn 29 "make-slot-name-node"
+leaf fn 30 "make-fn-node"
+leaf fn 31 "make-letfn-node"
+leaf fn 32 "make-try-node"
+leaf fn 33 "make-js-star-node"
+leaf fn 34 "make-interop-prop-symbol-node"
+leaf fn 35 "make-interop-method-symbol-node"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

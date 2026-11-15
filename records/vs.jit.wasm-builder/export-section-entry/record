@@ -1,0 +1,8 @@
+vs-record 1
+name vs.jit.wasm-builder/export-section-entry
+source src/vs/jit/wasm_builder.vs
+span sha256:1c0dc0e8a17154ffbf0afdcb577cf9acd17576d70e6028a298429600254dda7a 119
+module fn fn.wasm sha256:d87f72b33abe967a5ca22ecd66506c8f9fbda7fd7f69f301dc891f0aca6a5e1e 447 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-bytes"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

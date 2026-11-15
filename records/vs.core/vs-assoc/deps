@@ -1,0 +1,11 @@
+=
+alength
+apply
+nil?
+type-byte
+vs.core/-c2-assoc3
+vs.core/am-assoc-arm
+vs.core/array-map-assoc-rest
+vs.core/assoc-fallback
+vs.core/assoc-slab-arm
+vs.macros/defn-core

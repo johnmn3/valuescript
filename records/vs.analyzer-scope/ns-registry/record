@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer-scope/ns-registry
+source src/vs/analyzer_scope.vs
+span sha256:a00034729e72b61b40bc0a15c00a15c4e1ce7d67dbeaa6788d773d3e502fb0a7 26
+module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+leaf value 0 "atom"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

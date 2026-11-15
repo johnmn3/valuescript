@@ -1,0 +1,64 @@
+vs-record 1
+name vs.analyzer/cljs-special-form
+source src/vs/analyzer.vs
+span sha256:d3b62a7c32626dba3ef348b2763b67c1a211d587adbc288b99a77855e5f804cf 4154
+module fn fn.wasm sha256:02523414a783089d42d05468f4e98500adc08d2d97f1075f1a7381ba70afdcb5 17660 kind=1
+leaf fn 0 "defmacro"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer-scope/sc-lookup"
+leaf fn 3 "vs.analyzer-scope/bind-scope"
+leaf fn 4 "local"
+leaf fn 5 "if"
+leaf fn 6 "vs.analyzer/reader-symbol"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "="
+leaf fn 11 "not="
+leaf fn 12 "form-count"
+leaf fn 13 "equiv*"
+leaf fn 14 "not-equiv*"
+leaf fn 15 "vs.cljs"
+leaf fn 16 "vs.reader-host/sym"
+leaf fn 17 "js-nth"
+leaf fn 18 "for"
+leaf fn 19 "vs.analyzer/cljs-for-groups"
+leaf fn 20 "vs.analyzer/cljs-for-expand"
+leaf fn 21 "satisfies?"
+leaf fn 22 "implements?"
+leaf fn 23 "vs.analyzer/cljs-host-block?"
+leaf fn 24 "core-satisfies?"
+leaf fn 25 "vs.analyzer/cljs-protocol-name"
+leaf fn 26 "--vs-sat?"
+leaf fn 27 "str"
+leaf fn 28 "exists?"
+leaf fn 29 "js"
+leaf fn 30 "exists-path?"
+leaf fn 31 "subs"
+leaf fn 32 "conj"
+leaf fn 33 "."
+leaf fn 34 "count"
+leaf fn 35 "nth"
+leaf fn 36 "vs.analyzer/make-vector"
+leaf fn 37 "vs.analyzer/cljs-goog-global?"
+leaf fn 38 "substring-from"
+leaf fn 39 "some?"
+leaf fn 40 "new"
+leaf fn 41 "greater-than"
+leaf fn 42 "construct"
+leaf fn 43 "global"
+leaf fn 44 "get-prop"
+leaf fn 45 "js/"
+leaf fn 46 "--vs-new"
+leaf fn 47 "vs.analyzer-scope/nsc-defs-has?"
+inline vs.analyzer/__vs-jsConcat
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/cljs-dots
+inline vs.analyzer/cljs-path-form
+inline vs.analyzer/cljs-strings-vector
+inline vs.analyzer/cljs-sym
+inline vs.analyzer/form-slice
+inline vs.analyzer/scope-local
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

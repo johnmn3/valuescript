@@ -1,0 +1,5 @@
++
+vs.core/rt-char-code
+vs.core/rt-ssub
+vs.core/rt-strlen-gt?
+vs.macros/defn-core

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.core/prog-h-promise-deliver
+source src/vs/core.vs
+span sha256:fcbd57db7d396865249dcba7d8717a5c571956dc8eccd860450ed7a3a11b684b 268
+module fn fn.wasm sha256:d754a4ccfc114267c0d186f516c6c2232a4d0b62fc86f972306b82344bbe4d20 1155 kind=1
+leaf fn 0 "vs.core/rt-atom-peek"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-epoch-pin"
+leaf fn 4 "vs.core/prog-h-state-cas-fn"
+leaf fn 5 "vs.core/rt-try3"
+leaf fn 6 "vs.core/rt-epoch-unpin"
+leaf fn 7 "vs.core/rt-thrown?"
+leaf fn 8 "vs.core/rt-rethrow"
+leaf fn 9 "java.lang.IllegalStateException"
+leaf fn 10 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.core/rt-nil"
+inline vs.core/prog--compare-and-set!--3
+inline vs.core/prog-h-state-cap-exhausted
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

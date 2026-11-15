@@ -1,0 +1,22 @@
+/home/john/.local/bin/wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 sawtooth-churn.wasm --
+
+
+--------------------------------------------------------------------------------
+
+
+Error: failed to run main module `sawtooth-churn.wasm`
+
+Caused by:
+    0: failed to invoke command default
+    1: error while executing at wasm backtrace:
+    0:  0x1d819 - <unknown>!<wasm function 950>
+    1:  0x1e39c - <unknown>!<wasm function 967>
+    2:  0x2af08 - <unknown>!<wasm function 2099>
+    3:  0x237bd - <unknown>!<wasm function 1516>
+    4:  0x26d9e - <unknown>!<wasm function 1716>
+    5:  0x26daa - <unknown>!<wasm function 1717>
+    6:  0x8aad2 - <unknown>!<wasm function 8002>
+    7:  0x8b95a - <unknown>!<wasm function 8019>
+    8:  0x8fb98 - <unknown>!<wasm function 8028>
+    2: wasm trap: wasm `unreachable` instruction executed
+

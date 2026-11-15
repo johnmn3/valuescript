@@ -1,0 +1,10 @@
+vs.core/prog-h-invalid-state
+vs.core/prog-h-var-state
+vs.core/prog-h-vw!
+vs.core/rt-call1
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-passoc
+vs.core/rt-truthy?
+vs.core/rt-var-root
+vs.macros/defn-core

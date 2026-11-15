@@ -1,0 +1,19 @@
+vs-record 1
+name vs.core/prog--flatten--1
+source src/vs/core.vs
+span sha256:8969fa9fbffbe6561758d2af6f40c62b125fe3e880b6b2f515642b78dbbed5e3 202
+module fn fn.wasm sha256:32c91655081be530adca72ec3c7fbd968ea5ca48fe073900cf5f032fadc27ad9 553 kind=1
+module clo-b76f9168657f3f13 clo-b76f9168657f3f13.wasm sha256:6376537faa837a48ba8080f68b84e02b2541476df04d8d00e4ba85b57164dc55 465 kind=1 cid=clo-b76f9168657f3f13 capc=0 argc=1
+module clo-ff114970d3caf497 clo-ff114970d3caf497.wasm sha256:ae1935fd6c0d7dbc94c3b2c8a677703051925bdcaeb1e8aa306af5c6cdf9e7b4 359 kind=1 cid=clo-ff114970d3caf497 capc=0 argc=1
+module clo-2633733d718c55f0 clo-2633733d718c55f0.wasm sha256:914e3af9266fef5ad638635724eeb81416e1b03a9201b8b121bb85731905420d 348 kind=1 cid=clo-2633733d718c55f0 capc=0 argc=1
+leaf fn 0 "clo-b76f9168657f3f13"
+leaf fn 1 "clo-ff114970d3caf497"
+leaf fn 2 "clo-2633733d718c55f0"
+leaf fn 3 "vs.core/prog--tree-seq--3"
+leaf fn 4 "vs.core/prog--rest"
+leaf fn 5 "vs.core/prog--filter"
+leaf clo-b76f9168657f3f13 0 "vs.core/prog--sequential?--1"
+leaf clo-ff114970d3caf497 0 "vs.core/prog--sequential?--1"
+leaf clo-2633733d718c55f0 0 "vs.core/prog--seq"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

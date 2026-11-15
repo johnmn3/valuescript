@@ -1,0 +1,24 @@
+vs-record 1
+name vs.jit-wasm/w5-heapclass-test-fusible?
+source src/vs/jit_wasm.vs
+span sha256:852634c388fac74ed44e4965bf97984e5604b09a0708f153ba069f3a689163b9 393
+module fn fn.wasm sha256:7dcf575d278d2efe32dccbed68ce9335b4203836d78536467f5f0e311a3da16a 2303 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/uni-flag"
+leaf fn 5 "kind"
+leaf fn 6 "vs.jit-wasm/-wcnm"
+leaf fn 7 "cons-instance?"
+leaf fn 8 "lazy-seq-instance?"
+leaf fn 9 "eof-sentinel?"
+leaf fn 10 "skip-sentinel?"
+leaf fn 11 "splice-marker?"
+leaf fn 12 "vs.jit-wasm/-wcoff"
+leaf fn 13 "greater-or-equal"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/str-idem-arg?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

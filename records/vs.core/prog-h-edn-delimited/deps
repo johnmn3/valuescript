@@ -1,0 +1,8 @@
+=
+vs.core/prog--nth--3
+vs.core/prog--vector--2
+vs.core/prog-h-edn-read
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-nil
+vs.macros/defn-core

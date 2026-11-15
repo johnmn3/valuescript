@@ -1,0 +1,56 @@
+vs-record 1
+name vs.core/prog-h-agent-run
+source src/vs/core.vs
+span sha256:a2cfe672275f9847de79c4b4bdfa2dd4f8c63b5eb4c3249661cb32704d3e2d31 720
+module fn fn.wasm sha256:6dc2c011e9e20176dc8daaf2c084e6bf73639ec8b7c66b26779687a0fc2e8285 1455 kind=1
+module clo-61b6b1ea0e245446 clo-61b6b1ea0e245446.wasm sha256:9d6de60994798f606487c927680d1c85771f6f9b0ae8d332d9448802a9c85896 1246 kind=1 cid=clo-61b6b1ea0e245446 capc=4 argc=0
+leaf fn 0 "vs.core/rt-accnew"
+leaf fn 1 " vs-agent-held"
+leaf fn 2 "vs.core/rt-var-find"
+leaf fn 3 "vs.core/rt-thread-base"
+leaf fn 4 "vs.core/rt-bind-stack"
+leaf fn 5 "vs.core/rt-seqn"
+leaf fn 6 "vs.core/rt-var-set!"
+leaf fn 7 "vs.core/rt-thread-base!"
+leaf fn 8 "vs.core/rt-map0"
+leaf fn 9 "*agent*"
+leaf fn 10 "vs.core/rt-var-named"
+leaf fn 11 "vs.core/rt-passoc"
+leaf fn 12 "vs.core/rt-bind-push"
+leaf fn 13 "vs.core/rt-atom-peek"
+leaf fn 14 "identity"
+leaf fn 15 "clo-61b6b1ea0e245446"
+leaf fn 16 "vs.core/rt-try0"
+leaf fn 17 "vs.core/rt-bind-pop"
+leaf fn 18 "vs.core/rt-thrown?"
+leaf fn 19 "vs.core/rt-thrown-value"
+leaf fn 20 "vs.core/prog-h-agent-fail"
+leaf fn 21 "vs.core/rt-atom-write!"
+leaf fn 22 "vs.core/rt-atom-mark!"
+leaf fn 23 "watches"
+leaf fn 24 "vs.core/rt-atom-meta-get"
+leaf fn 25 "vs.core/rt-map?"
+leaf fn 26 "watch-order"
+leaf fn 27 "vs.core/prog-h-state-notify-w"
+leaf fn 28 "vs.core/prog-h-agent-dispatch"
+leaf clo-61b6b1ea0e245446 0 "vs.core/rt-var?"
+leaf clo-61b6b1ea0e245446 1 "vs.core/rt-var-get"
+leaf clo-61b6b1ea0e245446 2 "vs.core/rt-lazy?"
+leaf clo-61b6b1ea0e245446 3 "vs.core/prog--cons"
+leaf clo-61b6b1ea0e245446 4 "vs.core/prog-h-hof-lzapply"
+leaf clo-61b6b1ea0e245446 5 "vs.core/prog-h-hof-apply-eager"
+leaf clo-61b6b1ea0e245446 6 "validator"
+leaf clo-61b6b1ea0e245446 7 "vs.core/rt-atom-meta-get"
+leaf clo-61b6b1ea0e245446 8 "vs.core/rt-nil?"
+leaf clo-61b6b1ea0e245446 9 "vs.core/rt-call1"
+leaf clo-61b6b1ea0e245446 10 "vs.core/rt-truthy?"
+leaf clo-61b6b1ea0e245446 11 "java.lang.IllegalStateException"
+leaf clo-61b6b1ea0e245446 12 "Invalid reference state"
+leaf clo-61b6b1ea0e245446 13 "vs.core/prog-h-throwable"
+leaf clo-61b6b1ea0e245446 14 "throw-error"
+inline vs.core/prog-h-bind-depth
+inline vs.core/prog-h-hof-apply
+inline vs.core/prog-h-ref-validate
+inline vs.core/prog-h-state-notify
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

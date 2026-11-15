@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-scan-seq
+source src/vs/jit_wasm.vs
+span sha256:14db925a7b37db02d72987e914eca4f6450a48af766be078a7222fb3662192ed 157
+module fn fn.wasm sha256:bd8fbbf6e6e47c5d81423d9783a09fcd55a3a383e8beef678594502bc5a08b8b 562 kind=1
+leaf fn 0 "vs.jit-wasm/ir-count"
+leaf fn 1 "vs.jit-wasm/w5-guard-scan"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/-v1
+source src/vs/jit_wasm.vs
+span sha256:be5e3f94f6cd59cc156204c124ab33de36b8960446b6fe576e360315cc9c4ddb 35
+module fn fn.wasm sha256:f3340883d8adad7d842eb5b193ca79abd08fed801959e38cfc46dcc475ee0e6b 1905 kind=1
+leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 3 "vs.jit-wasm/frame-create"
+leaf fn 4 "vs.jit-wasm/-ACCB-TK"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit-wasm/-acc-append"
+leaf fn 7 "conj"
+inline vs.jit-wasm/-vconj
+inline vs.jit-wasm/-vempty
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer-scope/parse-use
+source src/vs/analyzer_scope.vs
+span sha256:057c079fc3da08b78b766a5cd9a35e33dd1de382a08b01f69515b9815fd3c824 565
+module fn fn.wasm sha256:68182edda322bd0121ac82da41c0322af565f79791bd2fad52430f4344184249 3018 kind=1
+leaf fn 0 "scope-form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "."
+leaf fn 3 "str"
+leaf fn 4 "vs.analyzer-scope/nsc-refer-ns!"
+leaf fn 5 "greater-than"
+leaf fn 6 "only"
+leaf fn 7 "vs.analyzer-scope/spec-opt"
+leaf fn 8 "vs.analyzer-scope/sc-to-str"
+leaf fn 9 "vs.analyzer-scope/-strlist-append"
+leaf fn 10 "exclude"
+inline vs.analyzer-scope/name-list
+inline vs.analyzer-scope/ns-qual-name
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,8 @@
+*
++
+vs.core/num-long
+vs.core/num-quot
+vs.core/num-rem
+vs.core/num-zero?
+vs.core/prog-h-fmt-i32
+vs.macros/defn-core

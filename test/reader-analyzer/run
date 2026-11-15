@@ -1,0 +1,303 @@
+#!/usr/bin/env bash
+# vs/test/reader-analyzer/run — the reader/analyzer subsystem tests END TO END.
+# docs/test-plans/reader-analyzer-test-plan.md (G1-G6), plus the planning's new
+# findings NF1-NF3.
+#
+# Four layers:
+#   1. `vs test` over the .vs unit tests (vs/test/vs): G2 reader conditionals,
+#      G3 ^:mutable deftype, G1 auto-par-fuse conformance. Fixture-free; the
+#      reader-conditionals are read at COMPILE time of the test files.
+#      (T2.5, the #vs/dialect guard, is a CLI case below: in a .vs test file
+#      the directive flips the whole unit to cljs lowering, whose `=` needs
+#      the cljs prelude the test compile does not compose — WALLED. `vs run`
+#      is the plan's own step and works.)
+#   2. `vs test` over the .vs REPL tests (vs/repl/test): T4.2 (own-dir ns),
+#      T5.2 (git dep named — guard). Run from a sandbox whose guest-/
+#      carries the fixture roots (RA_FIXTURE_ROOT / VS_REPL_ROOT,
+#      guest-relative). (T6.2, the npm dep named in `unfetched`, was a
+#      fetch-shaped contract the RAM-07 ruling retires: the REPL's refusal is
+#      test-xfail/reader-analyzer/js_module_require_refused_test.vs.)
+#   3. CLI conformance: `vs run` over fixture programs in the sandbox —
+#      T2.5 (guard), T4.1/T4.3 (own directory), T5.1/T5.3/T5.4 (git
+#      coordinates), T6.1/T6.3 (JavaScript modules are refused), E1/E2 (`-e`
+#      of a `do` that defines or requires), NF2, NF3.
+#   4. T1.3: the 1M-item transducer-chain bench (3x `vs run`, median wall time;
+#      reported, not pass/fail — the "after" number of the auto-walk rewrite).
+#
+# Verdicts are checked against the LEDGER: the expected state on the landed
+# builder. Every gap this work closed reads as its end state; no case is
+# ledgered as an expected failure (an unexpected failure is a regression).
+#
+# Not a case: NF1 (the kernel reader, vs/src/vs/kernel/wasm/reader.vs, which
+# read #? / #?@): the kernel reader was deleted with the kernel interpreter
+# (model-migration P0, lane claude/mm-p0-interp-retire); the one reader is
+# vs.reader, whose #? / #?@ (Clojure's :allow and :preserve modes) the REPL's
+# eval-text and vs.core's load-string both read through.
+#
+# Needs wasmtime on PATH and vs/bin/vs. Exits 0 only when every case matches
+# the ledger.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VSROOT="$(cd "$HERE/../.." && pwd)"
+VS="$VSROOT/bin/vs"
+[ -x /home/john/.local/bin/wasmtime ] && export PATH="/home/john/.local/bin:$PATH"
+command -v wasmtime >/dev/null 2>&1 || { echo "reader-analyzer/run: wasmtime not on PATH" >&2; exit 2; }
+
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+pass=0; total=0
+ok() { pass=$((pass+1)); total=$((total+1)); echo "  ok   $1"; }
+no() { total=$((total+1)); echo "  FAIL $1"; }
+flat() { printf '%s' "$1" | tr '\n' '|' | cut -c1-200; }
+
+# run <cmd...> — sets RC, OUT, ERR (stdout/stderr, trailing newlines stripped)
+run() { "$@" > "$T/o" 2> "$T/e"; RC=$?; OUT="$(cat "$T/o")"; ERR="$(cat "$T/e")"; }
+
+# indir <dir> <cmd...> -- run() with cwd=dir but WITHOUT a subshell, so the
+# RC/OUT/ERR globals survive (a (cd ... && run ...) subshell would lose them)
+indir() { local d="$1"; shift; local p="$PWD"; cd "$d" || return 1; run "$@"; cd "$p" || return 1; }
+
+echo "reader-analyzer (vs: $VS):"
+
+# check_ledger <outfile> <file|verdict|note>... -- each `vs test -v` verdict row
+# against the ledger; every ledgered file must appear. A row is
+# `  VERDICT path (summary)` or `  WALLED(reason) path`.
+check_ledger() {
+  local out="$1"; shift
+  local row ef ev en v rows
+  # verdict rows normalized to "VERDICT|path", one per line
+  rows="$(awk '/^  (PASS|FAIL)/{print $1 "|" $2} /^  WALLED/{print "WALLED|" $NF}' "$out")"
+  for row in "$@"; do
+    ef="${row%%|*}"; ev="${row#*|}"; ev="${ev%%|*}"; en="${row##*|}"
+    v="$(printf '%s\n' "$rows" | awk -F'|' -v f="$ef" '$2==f {print $1}' | head -1)"
+    if [ -z "$v" ]; then
+      no "$ef: no verdict row (ledger: $ev -- $en)"
+    elif [ "$v" = "$ev" ]; then
+      if [ "$v" = "PASS" ]; then ok "$ef: PASS"; else ok "$ef: $v as ledgered ($en)"; fi
+    else
+      no "$ef: $v (ledger: $ev -- $en) <- DEVIATION"
+    fi
+  done
+}
+
+echo "== layer 1: unit tests (vs test) =="
+(cd "$T" && VS_TEST_DIR="$VSROOT/test" VS_TEST_TIMEOUT=180 "$VS" test -v \
+  'reader_conditional_test|mutable_deftype_test|auto_par_fuse_test' > "$T/l1.out" 2>&1)
+check_ledger "$T/l1.out" \
+  "vs/reader_conditional_test.vs|PASS|G2: reader selects :clj per the Oct 11 ruling (T2.1-T2.4)" \
+  "vs/mutable_deftype_test.vs|PASS|G3: ^:mutable set! persists (T3.1-T3.3)" \
+  "vs/auto_par_fuse_test.vs|PASS|G1 conformance pins the absent pipeline (T1.1, T1.2)"
+
+# ── layer 2: the .vs REPL tests ───────────────────────────────────────────────
+echo "== layer 2: REPL tests (sandboxed fixtures) =="
+# T4.2 runs under `vs test`: it needs no env, only fixture roots the guest
+# reaches as paths against its / (the sandbox this script cds to).
+# T5.2 needs HOME and VS_REPL_ROOT in the guest -- exactly what vs-repl's
+# guest_env forwards to the engine, and what `vs test` does NOT forward (its
+# wasmtime run carries no --env). So it is compiled with `vs compile`
+# and run under wasmtime directly with --env, the way the vs-repl host runs
+# the engine.
+FX="$T/ra-fixtures"
+mkdir -p "$FX/with-vs/my/prog" "$FX/with-cljs/my/prog" "$FX/git-proj" "$T/fakehome"
+printf '(ns my.prog.util)\n(defn hello [] "hi")\n' > "$FX/with-vs/my/prog/util.vs"
+printf '(ns my.prog.util)\n(defn hello [] "hi")\n' > "$FX/with-cljs/my/prog/util.cljs"
+printf '{:deps {acme/lib {:git/url "https://github.com/acme/lib" :git/sha "deadbee"}}}\n' > "$FX/git-proj/deps.edn"
+
+(cd "$T" && VS_TEST_DIR="$VSROOT/repl/test" VS_TEST_TIMEOUT=240 \
+  "$VS" test -v 'reader_analyzer_own_dir_test' > "$T/l2a.out" 2>&1)
+check_ledger "$T/l2a.out" \
+  "reader_analyzer_own_dir_test.vs|PASS|G4: find-source reads .vs .clj .cljc .cljs (T4.2 steps 1 and 2)"
+
+WASMTIME="${WASMTIME_BIN:-$(command -v wasmtime)}"
+# compile_run <src.vs> <out> <VAR=val>... -- `vs compile`, then the wasm under
+# wasmtime with --env (the vs-repl host's guest_env, abridged); OUT/ERR/RC set.
+compile_run() {
+  local src="$1" out="$2"; shift 2
+  local stem kv saved_pwd
+  stem="$(basename "$src" .vs)"
+  # no subshell here: run() sets RC/OUT/ERR as globals, so cd instead
+  saved_pwd="$PWD"
+  cd "$T" || return 1
+  "$VS" compile "$src" -o "$T/$stem.wasm" > /dev/null 2>&1
+  local envs=()
+  for kv in "$@"; do envs+=(--env "$kv"); done
+  run "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \
+      "${envs[@]}" --dir "$T::/" "$T/$stem.wasm"
+  printf '%s\n' "$OUT" > "$out"
+  cd "$saved_pwd" || return 1
+}
+# check_run_out <out> <rc> <file|verdict|note> -- verdict from rc + the
+# clojure.test summary line, against the ledger.
+check_run_out() {
+  local out="$1" rc="$2" row="$3"
+  local ef ev en summary m v
+  ef="${row%%|*}"; ev="${row#*|}"; ev="${ev%%|*}"; en="${row##*|}"
+  summary="$(grep -E '[0-9]+ passed, [0-9]+ failed' "$out" | tail -1)"
+  if [ "$rc" != 0 ] || [ -z "$summary" ]; then v="WALLED"
+  else
+    m="$(printf '%s' "$summary" | sed -E 's/.*[^0-9]([0-9]+) failed.*/\1/')"
+    [ "$m" = 0 ] && v="PASS" || v="FAIL"
+  fi
+  if [ "$v" = "$ev" ]; then
+    if [ "$v" = "PASS" ]; then ok "$ef: PASS"; else ok "$ef: $v as ledgered ($en)"; fi
+  else
+    no "$ef: $v (ledger: $ev -- $en) <- DEVIATION"
+  fi
+}
+
+compile_run "$VSROOT/repl/test/reader_analyzer_git_dep_test.vs" "$T/l2b.out" \
+  "HOME=fakehome" "VS_REPL_ROOT=ra-fixtures/git-proj"
+check_run_out "$T/l2b.out" "$RC" \
+  "reader_analyzer_git_dep_test.vs|PASS|T5.2 guard: the unfetched git dep is named"
+
+
+echo "== layer 3: CLI conformance (vs run) =="
+
+# T2.5 (guard): the #vs/dialect directive still selects :cljs — passes today.
+mkdir -p "$T/t25"
+printf '#vs/dialect "cljs"\n(def x #?(:cljs 1 :clj 2))\n(println x)\n' > "$T/t25/rc5.vs"
+indir "$T/t25" "$VS" run rc5.vs
+if [ "$RC" = 0 ] && [ "$OUT" = "1" ]; then ok "T2.5 reader-cond-dialect-directive-guard"
+else no "T2.5: rc $RC stdout [$(flat "$OUT")] stderr [$(flat "$ERR")] (want rc 0, stdout 1)"; fi
+
+# T4.1: a program's own namespace composes from its directory (VSv1 loader.js
+# basePaths ['.']): the launcher's lib_roots reads the source directory first.
+mknsprog() { # <dir> — the two-namespace fixture program (F1)
+  mkdir -p "$1/my/prog"
+  printf '(ns my.prog.main (:require [my.prog.util :as u]))\n(println (u/hello))\n' > "$1/main.vs"
+  printf '(ns my.prog.util)\n(defn hello [] "hi")\n' > "$1/my/prog/util.vs"
+}
+mknsprog "$T/t41"
+indir "$T/t41" "$VS" run main.vs
+if [ "$RC" = 0 ] && [ "$OUT" = "hi" ]; then ok "T4.1 own-dir-ns-composed: the program's own directory is a source root"
+else no "T4.1: rc $RC stdout [$(flat "$OUT")] stderr [$(flat "$ERR")] (want hi, rc 0)"; fi
+
+# T4.3: the program's directory is an implicit source root even when
+# VS_CLJS_ROOTS names unrelated roots.
+mkdir -p "$T/unrelated-roots"
+mknsprog "$T/t43"
+VS_CLJS_ROOTS="$T/unrelated-roots" indir "$T/t43" "$VS" run main.vs
+if [ "$RC" = 0 ] && [ "$OUT" = "hi" ]; then ok "T4.3 own-dir-implicit-root: VS_CLJS_ROOTS does not displace the program dir"
+else no "T4.3: rc $RC stdout [$(flat "$OUT")] stderr [$(flat "$ERR")] (want hi, rc 0)"; fi
+
+# T5.1: git coordinate require, ^{:git/repo ...} meta spelling: the launcher
+# fetches it (scripts/vs-wasm-leg git_prefetch) — a repository that cannot be
+# fetched stops the run, NAMED, exit 3 (never a silent miss, never a trip).
+# GIT_TERMINAL_PROMPT=0 / an isolated VS_HOME: no prompt, no cache shared.
+GITHOME="$T/gitlibs-home"
+mkdir -p "$T/t51"
+printf '(ns my.prog.gmain (:require [^{:git/repo "https://github.com/acme/lib"} my.git.lib :as gl]))\n(println (gl/f))\n' > "$T/t51/gmain.vs"
+VS_HOME="$GITHOME" indir "$T/t51" "$VS" run gmain.vs
+if [ "$RC" = 3 ] && [[ "$ERR" == *"git dependency https://github.com/acme/lib"* ]]; then
+  ok "T5.1 git-repo-meta-require: an unfetchable coordinate stops the run, named (exit 3)"
+else
+  no "T5.1: rc $RC stdout [$(flat "$OUT")] stderr [$(flat "$ERR")] (want rc 3 naming git dependency https://github.com/acme/lib)"
+fi
+
+# T5.3: git coordinate require, :sha opt spelling, over the bare-repository
+# fixture of test-xfail/reader-analyzer (moved to test/vs with its tests):
+# fetched, composed, run.
+GITFX="$VSROOT/test/vs/ra/fixture/gitlib.git"
+[ -d "$GITFX" ] || GITFX="$VSROOT/test-xfail/reader-analyzer/ra/fixture/gitlib.git"
+GITSHA="$(git --git-dir="$GITFX" rev-parse HEAD 2>/dev/null)"
+printf '(ns my.prog.gmain2 (:require [my.git.lib :as gl :sha "%s" :git/repo "%s"]))\n(println (gl/f))\n' "$GITSHA" "$GITFX" > "$T/t51/gmain2.vs"
+VS_HOME="$GITHOME" indir "$T/t51" "$VS" run gmain2.vs
+if [ "$RC" = 0 ] && [ "$OUT" = ":from-git" ]; then ok "T5.3 git-sha-opt-require: fetched at the pinned sha and composed"
+else no "T5.3: rc $RC stdout [$(flat "$OUT")] stderr [$(flat "$ERR")] (want :from-git, rc 0)"; fi
+
+# T5.4: the io.github.<user>.<repo> prefix spelling resolves through the same
+# fetch step: the repository it names is https://github.com/<user>/<repo>
+# (scripts/cljs-ns gitdeps), and a repository that cannot be fetched is named
+# in the refusal. Deterministic with or without a network: the repo does not exist.
+printf '(ns my.prog.gmain3 (:require [io.github.acme.thing :as t]))\n(println (t/f))\n' > "$T/t51/gmain3.vs"
+GD="$(python3 "$VSROOT/scripts/cljs-ns" gitdeps "$T/t51/gmain3.vs" clj)"
+VS_HOME="$GITHOME" indir "$T/t51" "$VS" run gmain3.vs
+if [ "$GD" = "$(printf 'io.github.acme.thing\thttps://github.com/acme/thing\t')" ] \
+   && [ "$RC" = 3 ] && [[ "$ERR" == *"git dependency https://github.com/acme/thing"* ]]; then
+  ok "T5.4 git-prefix-require: io.github.acme.thing is https://github.com/acme/thing, fetched or refused named"
+else
+  no "T5.4: gitdeps [$(flat "$GD")] rc $RC stderr [$(flat "$ERR")] (want the repo https://github.com/acme/thing named, rc 3)"
+fi
+
+# T6.1: npm coordinate require, ^:js + :npm/version meta spelling: refused,
+# naming the module (UnsupportedOperationException "No JavaScript host on this
+# runtime: <module>", the RAM-07 ruling — there is no JavaScript host).
+mkdir -p "$T/t61"
+printf '(ns my.prog.nmain (:require [^{:js true :npm/version "1.2.3"} my-npm-pkg :as p]))\n(println (p/f))\n' > "$T/t61/nmain.vs"
+indir "$T/t61" "$VS" run nmain.vs
+if [ "$RC" != 0 ] && [[ "$ERR" =~ "No JavaScript host".*"my-npm-pkg" ]]; then
+  ok "T6.1 npm-version-meta-require-refused: the module is named, rc $RC"
+else
+  no "T6.1: rc $RC stdout [$(flat "$OUT")] stderr [$(flat "$ERR")] (want rc != 0 naming No JavaScript host … my-npm-pkg)"
+fi
+
+# T6.3: npm coordinate require, string-literal head spelling. Same refusal.
+printf '(ns my.prog.nmain2 (:require ["my-npm-pkg" :as p]))\n(println (p/f))\n' > "$T/t61/nmain2.vs"
+indir "$T/t61" "$VS" run nmain2.vs
+if [ "$RC" != 0 ] && [[ "$ERR" =~ "No JavaScript host".*"my-npm-pkg" ]]; then
+  ok "T6.3 js-module-string-require-refused: the module is named, rc $RC"
+else
+  no "T6.3: rc $RC stdout [$(flat "$OUT")] stderr [$(flat "$ERR")] (want rc != 0 naming No JavaScript host … my-npm-pkg)"
+fi
+
+# E1 / E2: `vs -e` of a last `(do …)`: its children are top-level forms
+# (Clojure's own unrolling), so a defmulti in it emits and a require in it is in
+# force for the forms after it; the value printed is the last child's.
+indir "$T" "$VS" -e '(do (defmulti m :k) (defmethod m :a [_] 1) (m {:k :a}))'
+if [ "$RC" = 0 ] && [ "$OUT" = "1" ]; then ok "E1 eval-do-defmulti: prints 1"
+else no "E1: rc $RC stdout [$(flat "$OUT")] stderr [$(flat "$ERR")] (want 1, rc 0)"; fi
+indir "$T" "$VS" -e '(do (require (quote [clojure.string :as s])) (s/join "," [1 2]))'
+if [ "$RC" = 0 ] && [ "$OUT" = "1,2" ]; then ok "E2 eval-do-require: prints 1,2"
+else no "E2: rc $RC stdout [$(flat "$OUT")] stderr [$(flat "$ERR")] (want 1,2, rc 0)"; fi
+
+# NF2: the ruling — .cljc files get :clj reader features (Clojure reads
+# .cljc with the host platform's features). Today file_dialect
+# (vs/scripts/vs-wasm-leg:567) classifies *.cljc as cljs, so a composed .cljc
+# lib's #? selects :cljs. Fails today; passes when .cljc classifies as clj.
+mkdir -p "$T/nf2/roots/my/cljc" "$T/nf2/prog"
+printf '(ns my.cljc.lib)\n(def which #?(:cljs :cljs-branch :clj :clj-branch))\n' > "$T/nf2/roots/my/cljc/lib.cljc"
+printf '(ns my.prog.main (:require [my.cljc.lib :as l]))\n(println l/which)\n' > "$T/nf2/prog/main.vs"
+VS_CLJS_ROOTS="$T/nf2/roots" indir "$T/nf2/prog" "$VS" run main.vs
+if [ "$RC" = 0 ] && [ "$OUT" = ":clj-branch" ]; then
+  ok "NF2 cljc-gets-clj-features: .cljc lib selects :clj (the 2026-10-11 ruling, vs/docs/semantics.md)"
+else
+  no "NF2: rc $RC stdout [$(flat "$OUT")] stderr [$(flat "$ERR")] (want :clj-branch, rc 0)"
+fi
+
+# NF3: ns_requires over-matches — every `[`-led token of the ns form is treated
+# as a required namespace (vs/scripts/vs-wasm-leg:525-526), so
+# (:refer-clojure :exclude [my.lib]) yields a bogus my.lib "require", and the
+# bogus require COMPOSES $VS_CLJS_ROOTS/my/lib.vs (its top-level println runs).
+# Fails today; passes when ns_requires only yields real requires.
+mkdir -p "$T/nf3/roots/my" "$T/nf3/prog"
+printf '(ns my.lib)\n(println "BOGUS-MY-LIB-COMPOSED")\n' > "$T/nf3/roots/my/lib.vs"
+printf '(ns my.prog.nf3 (:refer-clojure :exclude [my.lib]))\n(println :ok)\n' > "$T/nf3/prog/main.vs"
+VS_CLJS_ROOTS="$T/nf3/roots" indir "$T/nf3/prog" "$VS" run main.vs
+if [ "$RC" = 0 ] && [ "$OUT" = ":ok" ]; then
+  ok "NF3 ns-requires-over-match: no bogus require composed"
+else
+  no "NF3: rc $RC stdout [$(flat "$OUT")] stderr [$(flat "$ERR")] (want :ok, rc 0)"
+fi
+
+# ── layer 4: T1.3 the auto-fusion parity bench ─────────────────────────────────
+echo "== layer 4: T1.3 auto-fusion-parity-bench (F4) =="
+mkdir -p "$T/bench" && cp "$HERE/bench_1m.vs" "$T/bench/"
+(cd "$T/bench" && "$VS" run bench_1m.vs > /dev/null 2>&1)  # warmup: compile+link, untimed
+times=(); outs=()
+for i in 1 2 3; do
+  s="$(date +%s.%N)"
+  indir "$T/bench" "$VS" run bench_1m.vs
+  e="$(date +%s.%N)"
+  dt="$(awk -v s="$s" -v e="$e" 'BEGIN { printf "%.1f", e - s }')"
+  times+=("$dt"); outs+=("$OUT")
+  echo "  run $i: ${dt}s -> $OUT (rc $RC)"
+done
+if [ "$RC" = 0 ] && [ "${outs[0]}" = "${outs[1]}" ] && [ "${outs[1]}" = "${outs[2]}" ]; then
+  med="$(printf '%s\n' "${times[@]}" | sort -n | sed -n '2p')"
+  ok "T1.3 bench: median ${med}s over 3 runs (output stable: ${outs[0]}); VSv1 fused baseline 1M rows ~27s, serial ~381s (docs/auto-par-fuse/README.md)"
+else
+  no "T1.3 bench: unstable outputs [${outs[*]}] (last rc $RC)"
+fi
+
+# ── summary ───────────────────────────────────────────────────────────────────
+echo "READER-ANALYZER: $pass/$total cases match the ledger -> $([ "$pass" = "$total" ] && echo PASS || echo FAIL)"
+[ "$pass" = "$total" ]

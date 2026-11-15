@@ -1,0 +1,40 @@
+vs-record 1
+name vs.core/prog-h-defmulti
+source src/vs/core.vs
+span sha256:c58e0f25f4f77f716a84d452d48621d875348665b86bb8ce9e57c52e98677750 554
+module fn fn.wasm sha256:0bbbb258c51bb1b587d8351ae1728a47aed9b8b0236e5115070b9456cd55bdf3 2108 kind=1
+module clo-655e675d44420e70 clo-655e675d44420e70.wasm sha256:b1b20a6f93fd0e7c057c2dcf023924891e66397c1e3d5f6475f5a55591934f05 359 kind=1 cid=clo-655e675d44420e70 capc=1 argc=1
+leaf fn 0 "vs.core/rt-var-row?"
+leaf fn 1 "vs.core/rt-var-root"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/prog-h-unbound?"
+leaf fn 4 "vs.core/rt-fn?"
+leaf fn 5 "vs.core/rt-var-flags"
+leaf fn 6 "vs.core/prog--bit-and--2"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.core/prog-h-has-root?"
+leaf fn 9 "vs.core/rt-var-get"
+leaf fn 10 "vs.core/rt-mfn?"
+leaf fn 11 "vs.core/rt-var?"
+leaf fn 12 "vs.core/-atom?"
+leaf fn 13 "class "
+leaf fn 14 "vs.core/prog-h-class-name"
+leaf fn 15 "vs.core/rt-scat"
+leaf fn 16 " cannot be cast to class clojure.lang.IRef"
+leaf fn 17 "vs.core/rt-map0"
+leaf fn 18 "\x02:vs-type"
+leaf fn 19 "java.lang.ClassCastException"
+leaf fn 20 "vs.core/rt-passoc"
+leaf fn 21 "\x02:message"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.core/rt-atom-new"
+leaf fn 24 "identity"
+leaf fn 25 "clo-655e675d44420e70"
+leaf fn 26 "vs.core/rt-vfn"
+leaf fn 27 "vs.core/rt-mfn-new"
+leaf clo-655e675d44420e70 0 "vs.core/prog-h-mm-dispatch"
+inline vs.core/prog-h-defonce-rooted?
+inline vs.core/prog-h-mm-state0
+inline vs.core/prog-h-throwable
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

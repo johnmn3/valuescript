@@ -1,0 +1,42 @@
+vs-record 1
+name vs.jit.wasm-numtype/module-for-typed
+source src/vs/jit/wasm_numtype.vs
+span sha256:70306c3622b20a950bb67c2376a1e6e7c18b8cbb3889ba45efbdef62c2ea812f 562
+module fn fn.wasm sha256:66fdf77478c2f46a79ab133884af30018e36eae1f261702a789160f11e9f9cd2 2450 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:literal"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit.wasm-numtype/infer-literal"
+leaf fn 4 "\x02:local-ref"
+leaf fn 5 "vs.jit-wasm/-vnth"
+leaf fn 6 "vs.jit.wasm-numtype/env-type"
+leaf fn 7 "\x02:if"
+leaf fn 8 "vs.jit.wasm-numtype/infer-if"
+leaf fn 9 "\x02:let"
+leaf fn 10 "vs.jit.wasm-numtype/infer-let"
+leaf fn 11 "\x02:call"
+leaf fn 12 "vs.jit.wasm-numtype/infer-call"
+leaf fn 13 "\x02:unknown"
+leaf fn 14 "\x02:int32"
+leaf fn 15 "\x02:float64"
+leaf fn 16 "\x02:mixed"
+leaf fn 17 "vs.jit.wasm-builder/ty-f64"
+leaf fn 18 "vs.jit.wasm-builder/ty-i32"
+leaf fn 19 "vs.jit.wasm-builder/header"
+leaf fn 20 "vs.jit.wasm-builder/type-section-void"
+leaf fn 21 "vs.jit.wasm-builder/func-section-one"
+leaf fn 22 "vs.jit.wasm-builder/export-section-entry"
+leaf fn 23 "vs.jit.wasm-builder/code-begin"
+leaf fn 24 "vs.jit.wasm-numtype/emit-node"
+leaf fn 25 "vs.jit.wasm-builder/f64-convert-i32-s"
+leaf fn 26 "vs.jit.wasm-builder/code-end"
+leaf fn 27 "\x02:emitted"
+leaf fn 28 "\x02:gap"
+inline vs.jit.wasm-numtype/emit-as
+inline vs.jit.wasm-numtype/env-empty
+inline vs.jit.wasm-numtype/infer-type
+inline vs.jit.wasm-numtype/machine-type
+inline vs.jit.wasm-numtype/mt->result-byte
+inline vs.jit.wasm-numtype/numeric-type?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

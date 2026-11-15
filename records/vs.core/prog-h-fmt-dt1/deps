@@ -1,0 +1,16 @@
+*
++
+-
+<
+=
+vs.core/prog--rem--2
+vs.core/prog-h-fmt-dt-name
+vs.core/prog-h-fmt-ld
+vs.core/prog-h-fmt-sp
+vs.core/prog-h-fmt-upper
+vs.core/prog-h-fmt-zp
+vs.core/rt-floor-div
+vs.core/rt-scat
+vs.core/rt-trunc-div
+vs.macros/cond-core
+vs.macros/defn-core

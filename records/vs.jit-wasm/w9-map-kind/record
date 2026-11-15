@@ -1,0 +1,36 @@
+vs-record 1
+name vs.jit-wasm/w9-map-kind
+source src/vs/jit_wasm.vs
+span sha256:e513f301874bdb067dea4d38e713b6d5f04059cc600c40bd0e11e5caff77e326 1178
+module fn fn.wasm sha256:e78d06578c9936073bdaa45db076939068ea5a559f591b2ed351ea4a376b35d0 4772 kind=1
+leaf fn 0 "kind"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "nameId"
+leaf fn 4 "vs.ir/vs-lookup-string"
+leaf fn 5 ""
+leaf fn 6 "subs"
+leaf fn 7 "."
+leaf fn 8 "map"
+leaf fn 9 "vs.jit-wasm/-ir-node-block?"
+leaf fn 10 "args"
+leaf fn 11 "vs.jit-wasm/-ir-slab-get"
+leaf fn 12 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 13 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 14 "greater-or-equal"
+leaf fn 15 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 16 "slot"
+leaf fn 17 "params"
+leaf fn 18 "vs.jit-wasm/closed-at"
+leaf fn 19 "vs.jit-wasm/w9-map-selfrec?"
+leaf fn 20 "vs.jit-wasm/w9-map-capturing?"
+leaf fn 21 "vs.jit-wasm/w9-map-plain-kind"
+inline vs.jit-wasm/-ir-args
+inline vs.jit-wasm/-wsrn
+inline vs.jit-wasm/closed-count
+inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-type-key
+inline vs.jit-wasm/w9-interop-method
+inline vs.jit-wasm/w9-sole-param-slot
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

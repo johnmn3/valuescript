@@ -1,0 +1,23 @@
+vs-record 1
+name vs.core/prog--ns-name--1
+source src/vs/core.vs
+span sha256:efec14559b18e1d598cae6454b1597d1342426fe15c2d9eb035d441d963f5dd7 81
+module fn fn.wasm sha256:954d65e2179b92681783a71855bfc1183f511e88c4d112217bcd94a3324c0aa3 1000 kind=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-ns?"
+leaf fn 2 "vs.core/prog--find-ns--1"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "java.lang.Exception"
+leaf fn 5 "No namespace: "
+leaf fn 6 "vs.core/prog--namespace--1"
+leaf fn 7 "vs.core/prog--name--1"
+leaf fn 8 "/"
+leaf fn 9 "vs.core/rt-scat"
+leaf fn 10 " found"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.core/rt-ns-name"
+leaf fn 14 "vs.core/rt-mksym2"
+inline vs.core/prog--the-ns--1
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

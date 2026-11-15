@@ -1,0 +1,5 @@
+reader-keyword?
+reader-symbol-name
+reader-symbol?
+vs.analyzer/vs-form-to-string
+vs.macros/defn-core

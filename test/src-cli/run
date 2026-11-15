@@ -1,0 +1,319 @@
+#!/usr/bin/env bash
+# vs/test/src-cli/run — `vs src` / `vs src!` END TO END: the sixteen subcommands of the retired src_cmd.js
+# (dd4001732^:bin/lib/src_cmd.js) through the launcher (vs/bin/vs -> scripts/vs-wasm-leg -> the compiled programs
+# scripts/src.vs and scripts/src-eval.vs under wasmtime), on a scratch copy of vs/test/src-editing, with the registry
+# in a scratch VS_SRC_CACHE. The unit tests (vs/test/vs/src_*_test.vs, watcher_test.vs) drive the same code in one
+# process; this drives it as a user does: one process per command, the registry on disk between them, stderr routed.
+#
+#   reads       1 list · 2 read (a def, a node at a path) · 3 find — on the pristine fixtures, the retired
+#               implementation's own output (the expected values of vs/test/vs/src_cmd_test.vs)
+#   cross-file  13 refs · 14 callers · 15 overview
+#   writes      4 replace · 5 --remove · 6 assoc-in · 7 dissoc · 8 --eval · 9 update-in · 11 insert! · 11b insert! at
+#               a path · 10 rename! —
+#               each read back through `vs src`
+#   history     16 history (the file's versions, one def's) · 12 undo! (twice) — versions persist across processes
+#   the buffer  a write reaches the file's buffer: status · eval (a def of the unsaved buffer) · save · revert ·
+#               --save · VS_SRC_EVAL_ON_SAVE
+#   the cache   an index over the budget runs in batches (VS_SRC_INDEX_BUDGET) and answers as the warm registry does;
+#               a file edited outside is a new version ("external change")
+#   processes   W writers and R readers of one file at once: every read a whole def, every write landed or refused
+#               as a conflict (the buffer changed since the writer read it), the history v0..vN with N the landed
+#               writes, N undo!s back to the original bytes
+#
+# Needs wasmtime on PATH and vs/bin/vs. One line per case, then `SRC-CLI: <passed>/<cases> -> PASS|FAIL`; exit 0 only
+# when every case holds. The first run compiles the two programs (~1 min); later runs reuse them (the launcher's
+# cache, keyed by every input).
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)/bin/vs"
+FIX="$(cd "$HERE/../src-editing" && pwd)"
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+export VS_SRC_CACHE="$T/registry"
+pass=0; total=0
+ok() { pass=$((pass+1)); total=$((total+1)); echo "  ok    $*"; }
+no() { total=$((total+1)); echo "  FAIL  $*"; }
+flat() { printf '%s' "$1" | tr '\n' '|' | cut -c1-240; }
+
+# run <cmd…> — sets RC, OUT and ERR (stdout / stderr, trailing newlines stripped)
+run() { "$@" > "$T/o" 2> "$T/e"; RC=$?; OUT="$(cat "$T/o")"; ERR="$(cat "$T/e")"; }
+
+# expect <label> <rc> <stdout> <stderr> -- <cmd…> — the command's exit code, stdout and stderr, exactly
+expect() {
+  local label="$1" rc="$2" out="$3" err="$4"; shift 5
+  run "$@"
+  if [ "$RC" = "$rc" ] && [ "$OUT" = "$out" ] && [ "$ERR" = "$err" ]; then ok "$label"
+  else no "$label: rc $RC (want $rc) stdout [$(flat "$OUT")] stderr [$(flat "$ERR")]"; fi
+}
+
+mkdir -p "$T/proj/src/test"
+cp "$FIX/app.vs" "$FIX/helpers.vs" "$FIX/weird.vs" "$T/proj/src/test/"
+cd "$T/proj" || exit 2
+echo "src-cli (vs: $VS):"
+# the two programs compiled (or found in the launcher's cache) before any case reads stderr: a first run says so there
+"$VS" src --help > /dev/null 2>&1
+"$VS" src! no-such-file.vs --eval nil > /dev/null 2>&1
+
+# ── reads, on the pristine fixtures ──────────────────────────────────────────────────────────────────────────────
+expect "1 list: vs src <file>" 0 \
+"config
+create-user
+validate-user
+process-users
+summarize
+secret-key
+multi-arity
+with-conditions
+data
+deeply-nested" "" -- "$VS" src src/test/app.vs
+expect "2 read: vs src <file> <name>" 0 "(def ^:private secret-key \"sk_live_abc123\")" "" -- \
+  "$VS" src src/test/app.vs secret-key
+expect "2 read: vs src <file> <name> <path…> (a map key)" 0 '"localhost"' "" -- "$VS" src src/test/app.vs config 2 :host
+expect "1 list --json (src_cmd.js's JSON output)" 0 \
+  '[{"name":"pattern","kind":"def"},{"name":"newline-char","kind":"def"},{"name":"space-char","kind":"def"},{"name":"pipeline","kind":"defn"},{"name":"destructure-all","kind":"defn"},{"name":"*binding-var*","kind":"def"},{"name":"hidden-thing","kind":"def"},{"name":"inc-all","kind":"def"},{"name":"doubled","kind":"def"},{"name":"add-pair","kind":"def"},{"name":"long-string","kind":"def"},{"name":"my-set","kind":"def"},{"name":"empty-things","kind":"def"},{"name":"format-date","kind":"defn"},{"name":"create-error","kind":"defn"}]' \
+  "" -- "$VS" src src/test/weird.vs --json
+expect "2 read --json" 0 '{"name":"config","source":"\"localhost\""}' "" -- "$VS" src src/test/app.vs config 2 :host --json
+expect "2 read: no such def -> rc 1, the defs named on stderr" 1 "" \
+  "vs src: no def 'nope' in src/test/app.vs. Available: config, create-user, validate-user, process-users, summarize, secret-key, multi-arity, with-conditions, data, deeply-nested" \
+  -- "$VS" src src/test/app.vs nope
+expect "3 find: vs src find <pattern> [paths…]" 0 \
+"src/test/app.vs:14:7 (in create-user)  create-user
+src/test/helpers.vs:13:15 (in create-admin)  app/create-user
+src/test/helpers.vs:19:15 (in validate-and-create)  app/create-user" "" -- "$VS" src find create-user src
+expect "3 find: the file-first spelling, keywords case-insensitively" 0 "src/test/app.vs:18:4 (in create-user)  :email" "" \
+  -- "$VS" src find src/test/app.vs :EMAIL
+expect "13 refs: vs src refs <ns/name> [paths…]" 0 \
+"src/test/app.vs:14:7 (in create-user)
+src/test/helpers.vs:13:15 (in create-admin) [qualified]
+src/test/helpers.vs:19:15 (in validate-and-create) [qualified]" "" -- "$VS" src refs test.app/create-user src
+expect "14 callers: vs src callers <ns/name> [paths…]" 0 \
+"src/test/helpers.vs:13:14 (in create-admin)  (app/create-user name email)
+src/test/helpers.vs:19:14 (in validate-and-create)  (app/create-user name email)" "" \
+  -- "$VS" src callers test.app/create-user src
+expect "15 overview: vs src overview [paths…]" 0 \
+"
+test.helpers (src/test/helpers.vs)
+  ns test.helpers  :1
+  defn format-user [1]  :5  \"Format a user for display.\"
+  defn create-admin [2]  :10  \"Create an admin user using app/create-user.\"
+  defn validate-and-create [2]  :16  \"Validate then create a user.\"
+  defn summarize-team [1]  :23  \"Summarize a team of users.\"" "" -- "$VS" src overview src/test/helpers.vs
+printf 'export const x = 1;\n' > src/x.js
+expect "a JavaScript/TypeScript file is refused (the JS-era language adapters are not carried)" 1 "" \
+  "vs src: src/x.js: a JavaScript/TypeScript file — vs src reads Clojure-family source (.vs .clj .cljc .cljs .edn)" \
+  -- "$VS" src src/x.js
+rm -f src/x.js
+n="$(find "$VS_SRC_CACHE/files" -name entry 2>/dev/null | wc -l)"
+[ "$n" = 3 ] && ok "the registry holds the three files read (one entry each under VS_SRC_CACHE)" \
+  || no "the registry holds $n entries (want 3)"
+
+# ── writes, each read back ───────────────────────────────────────────────────────────────────────────────────────
+expect "4 replace: vs src! <file> <name> <path…> -- <src>" 0 "" \
+  "vs src! replace: updated create-user at [3] in src/test/app.vs
+vs src!: src/test/app.vs has unsaved edits (vs src! src/test/app.vs save writes them)" \
+  -- "$VS" src! src/test/app.vs create-user 3 -- '[name contact]'
+expect "4 replace: read back" 0 "[name contact]" "" -- "$VS" src src/test/app.vs create-user 3
+expect "5 remove: vs src! <file> <name> <path…> --remove" 0 "" \
+  "vs src! remove: updated with-conditions at [3 1] in src/test/app.vs
+vs src!: src/test/app.vs has unsaved edits (vs src! src/test/app.vs save writes them)" \
+  -- "$VS" src! src/test/app.vs with-conditions 3 1 --remove
+expect "5 remove: read back" 0 "[x]" "" -- "$VS" src src/test/app.vs with-conditions 3
+expect "6 assoc-in: vs src! <file> assoc-in <name> <path…> -- <src>" 0 "" \
+  "vs src! assoc-in: updated config at [2 :host] in src/test/app.vs
+vs src!: src/test/app.vs has unsaved edits (vs src! src/test/app.vs save writes them)" \
+  -- "$VS" src! src/test/app.vs assoc-in config 2 :host -- '"example.com"'
+expect "7 dissoc: vs src! <file> dissoc <name> <path…>" 0 "" \
+  "vs src! dissoc: updated config at [2 :debug] in src/test/app.vs
+vs src!: src/test/app.vs has unsaved edits (vs src! src/test/app.vs save writes them)" \
+  -- "$VS" src! src/test/app.vs dissoc config 2 :debug
+expect "6+7 read back" 0 '{:host "example.com" :port 8080 :tags #{:web :api}}' "" -- "$VS" src src/test/app.vs config 2
+expect "8 --eval: vs src! <file> --eval <expr> (src! from the expression)" 0 "" \
+  "vs src!: evaluated expression against src/test/app.vs
+vs src!: src/test/app.vs has unsaved edits (vs src! src/test/app.vs save writes them)" \
+  -- "$VS" src! src/test/app.vs --eval "(src! 'assoc-in ['test.app/config 2 :port] 9090)"
+expect "8 --eval: what the expression prints is the output" 0 "9090" \
+  "vs src!: evaluated expression against src/test/app.vs" \
+  -- "$VS" src! src/test/app.vs --eval "(println (src 'test.app/config 2 :port))"
+expect "9 update-in: vs src! <file> update-in <name> <path…> -- <fn>" 0 "" \
+  "vs src! update-in: updated config at [2 :port] in src/test/app.vs
+vs src!: src/test/app.vs has unsaved edits (vs src! src/test/app.vs save writes them)" \
+  -- "$VS" src! src/test/app.vs update-in config 2 :port -- inc
+expect "8+9 read back" 0 "(def config {:host \"example.com\" :port 9091 :tags #{:web :api}})" "" \
+  -- "$VS" src src/test/app.vs config
+expect "11 insert!: vs src! insert! <ns/anchor> <position> -- <src>" 0 "" \
+  "vs src! insert!: inserted after config in src/test/app.vs
+vs src!: src/test/app.vs has unsaved edits (vs src! src/test/app.vs save writes them)" \
+  -- "$VS" src! insert! test.app/config after src -- '(def   config-v2   {:new true})'
+run "$VS" src src/test/app.vs
+[ "$RC" = 0 ] && [ "$(printf '%s\n' "$OUT" | sed -n 1,2p | tr '\n' ' ')" = "config config-v2 " ] \
+  && ok "11 insert!: read back (config-v2 right after config)" || no "11 insert! read back: [$(flat "$OUT")]"
+# 11b: insert! at a path — a new member inside one big def (a wasm-DSL module's quoted module-form), in a file of its
+# own outside src/ (the refs, status and index cases below read src/ and the buffers) and saved, so app.vs's history
+# below is unchanged
+mkdir -p mod
+cat > mod/mod.vs <<'EOF'
+(ns test.mod {:vs/lang true})
+
+(def module-form
+  '(wasm/module
+     ;; f's note
+     (wasm/defn- f [x]
+       (wasm/+ x 1))
+     (wasm/defn h []
+       0)))
+EOF
+expect "11b insert!: vs src! <file> insert! <anchor> <path…> <position> -- <src>" 0 "" \
+  "vs src! insert!: inserted after module-form [2 0 1] in mod/mod.vs
+vs src! save: wrote mod/mod.vs (v1)" \
+  -- "$VS" src! mod/mod.vs insert! module-form 2 0 1 after --save -- '(wasm/defn- g [y] (wasm/* y 2))'
+[ "$(sed -n 8p mod/mod.vs)" = "     (wasm/defn- g [y]" ] && [ "$(sed -n 10p mod/mod.vs)" = "     (wasm/defn h []" ] \
+  && ok "11b insert!: read back (g is the module's member 2, right after f, at its siblings' indentation)" \
+  || no "11b insert! read back: [$(flat "$(cat mod/mod.vs)")]"
+expect "10 rename!: vs src! rename! <ns/old> <new> [paths…]" 0 "" \
+"vs src! rename!: renamed 2 occurrences across 2 file(s)
+  src/test/app.vs
+  src/test/helpers.vs
+vs src!: src/test/app.vs has unsaved edits (vs src! src/test/app.vs save writes them)
+vs src!: src/test/helpers.vs has unsaved edits (vs src! src/test/helpers.vs save writes them)" -- "$VS" src! rename! test.app/summarize summarise src
+expect "10 rename!: read back across files (refs of the new name)" 0 \
+"src/test/app.vs:36:7 (in summarise)
+src/test/helpers.vs:26:18 (in summarize-team) [qualified]" "" -- "$VS" src refs test.app/summarise src
+
+# ── history and undo!: the versions persist across processes ─────────────────────────────────────────────────────
+run "$VS" src history src/test/app.vs
+causes="$(printf '%s\n' "$OUT" | sed -E 's/^  (v[0-9]+)  [0-9-]+ [0-9:]+ ET  (.*)$/\1 \2/' | sed -E 's/^(v[0-9]+ [^(]*[^ (]) .*/\1/')"
+want_causes="v8 src! rename! test.app/summarize -> summarise
+v7 src! insert! after config
+v6 src! update-in config at [2 :port]
+v5 src! assoc-in config at [2 :port]
+v4 src! dissoc config at [2 :debug]
+v3 src! assoc-in config at [2 :host]
+v2 src! remove with-conditions at [3 1]
+v1 src! replace create-user at [3]
+v0 registered"
+[ "$RC" = 0 ] && [ "$causes" = "$want_causes" ] \
+  && ok "16 history: vs src history <file> — v8..v0, each with its US Eastern time and cause" \
+  || no "16 history: rc $RC [$(flat "$OUT")]"
+run "$VS" src history src/test/app.vs config
+[ "$RC" = 0 ] && [ "$(printf '%s\n' "$OUT" | awk '{print $1}' | tr '\n' ' ')" = "v6 v5 v4 v3 v0 " ] \
+  && printf '%s\n' "$OUT" | head -1 | grep -qF '(def config {:host "example.com" :port 9091 :tags #{:web :api}})' \
+  && ok "16 history: vs src history <file> <name> — the versions where the def changed (v6 v5 v4 v3 v0)" \
+  || no "16 history <file> config: rc $RC [$(flat "$OUT")]"
+expect "12 undo!: vs src! undo! <file>" 0 "" \
+  "vs src! undo!: restored test.app to previous version in src/test/app.vs
+vs src!: src/test/app.vs has unsaved edits (vs src! src/test/app.vs save writes them)" -- "$VS" src! undo! src/test/app.vs
+expect "12 undo!: read back (rename! undone in this file)" 0 "summarize" "" -- \
+  sh -c "\"$VS\" src src/test/app.vs | grep -x summari[sz]e"
+expect "12 undo!: a second undo! (the file-first spelling)" 0 "" \
+  "vs src! undo!: restored test.app to previous version in src/test/app.vs
+vs src!: src/test/app.vs has unsaved edits (vs src! src/test/app.vs save writes them)" -- "$VS" src! src/test/app.vs undo!
+run "$VS" src history src/test/app.vs
+[ "$(printf '%s\n' "$OUT" | head -2 | sed -E 's/^  (v[0-9]+)  [0-9-]+ [0-9:]+ ET  ([^ ]+ [^ ]+ [^ ]+).*/\1 \2/' | tr '\n' '|')" \
+    = "v10 undo! (restores v6)|v9 undo! (restores v7)|" ] \
+  && ok "12 undo!: each undo! is a version of its own (v9 restores v7, v10 restores v6)" \
+  || no "12 undo! history: [$(flat "$(printf '%s\n' "$OUT" | head -2)")]"
+
+# ── the buffer: writes reached the files' buffers, not the files; status / save / eval / revert ──────────────────
+[ "$(cat src/test/app.vs)" = "$(cat "$FIX/app.vs")" ] && [ "$(cat src/test/helpers.vs)" = "$(cat "$FIX/helpers.vs")" ] \
+  && ok "every write so far reached a buffer: the files are still the fixtures" || no "a write reached a file"
+expect "status: the files whose buffers hold unsaved edits" 0 "M src/test/app.vs
+M src/test/helpers.vs" "" -- "$VS" src status
+expect "eval: a def of the unsaved buffer, evaluated (the src-eval program); the buffer's broken def a note" 0 "9091" \
+  "vs src! eval: 2 other forms of the buffer did not evaluate (the first: Syntax error compiling: Unable to resolve symbol: email in this context)" \
+  -- "$VS" src! src/test/app.vs eval config 2 :port
+expect "eval: the broken def itself is the evaluation's error" 2 "" \
+  "vs src! eval: Syntax error compiling: Unable to resolve symbol: email in this context" \
+  -- "$VS" src! src/test/app.vs eval create-user
+expect "save: vs src! <file> save writes the buffer" 0 "" "vs src! save: wrote src/test/app.vs (v10)" \
+  -- "$VS" src! src/test/app.vs save
+grep -qF '(def config {:host "example.com" :port 9091 :tags #{:web :api}})' src/test/app.vs \
+  && ok "save: the file holds the buffer's edits" || no "save: the file lacks the edits [$(flat "$(cat src/test/app.vs)")]"
+expect "status after the save: the other file only" 0 "M src/test/helpers.vs" "" -- "$VS" src status
+expect "revert: the buffer discarded, the file's bytes again" 0 "" \
+  "vs src! revert: src/test/helpers.vs is its file's bytes again (vs src! undo! restores the discarded edits)" \
+  -- "$VS" src! src/test/helpers.vs revert
+expect "status after the revert: nothing unsaved" 0 "" "" -- "$VS" src status
+expect "--save: a write and its save in one command" 0 "" \
+"vs src! replace: updated data in src/test/app.vs
+vs src! save: wrote src/test/app.vs (v11)" -- "$VS" src! src/test/app.vs data --save -- '(def data [5])'
+grep -qF '(def data [5])' src/test/app.vs && ok "--save: the file holds the write" || no "--save: [$(flat "$(cat src/test/app.vs)")]"
+"$VS" src! src/test/app.vs data -- '(def data [6])' 2> /dev/null
+expect "VS_SRC_EVAL_ON_SAVE: a file that does not load is saved, its error the command's" 2 "" \
+"vs src! save: wrote src/test/app.vs (v12)
+vs src! save: eval failed: Syntax error compiling: Unable to resolve symbol: email in this context" \
+  -- env VS_SRC_EVAL_ON_SAVE=1 "$VS" src! src/test/app.vs save
+# (app.vs does not load in the evaluator even unedited: create-user calls js/Date.now; a file of its own here)
+printf '(ns test.calc)\n\n(defn sq [x] (* x x))\n\n(def nine (sq 3))\n' > calc.vs
+"$VS" src! calc.vs nine -- '(def nine (sq 4))' 2> /dev/null
+expect "VS_SRC_EVAL_ON_SAVE: a save evaluates the saved file" 0 "#'test.calc/nine" \
+"vs src! save: wrote calc.vs (v1)
+vs src! save: evaluated calc.vs" -- env VS_SRC_EVAL_ON_SAVE=1 "$VS" src! calc.vs save
+expect "VS_SRC_EVAL_ON_SAVE: the saved file is the buffer" 0 "16" "" -- "$VS" src! calc.vs eval nine 2
+
+# ── the cache ────────────────────────────────────────────────────────────────────────────────────────────────────
+run "$VS" src refs test.app/create-user src; warm="$OUT"
+run env VS_SRC_CACHE="$T/registry2" VS_SRC_INDEX_BUDGET=1000 "$VS" src refs test.app/create-user src
+[ "$RC" = 0 ] && [ "$OUT" = "$warm" ] && [ -n "$warm" ] \
+  && printf '%s\n' "$ERR" | grep -qE '^vs src: indexing 3 file\(s\), [0-9]+ KB, in [0-9]+ batch\(es\) \.\.\.$' \
+  && ok "a cold registry over the budget: indexed in batches, then the same answer as the warm one ($(printf '%s\n' "$ERR" | head -1))" \
+  || no "index batches: rc $RC stdout [$(flat "$OUT")] (warm [$(flat "$warm")]) stderr [$(flat "$ERR")]"
+run env VS_SRC_CACHE=rel-registry "$VS" src src/test/helpers.vs
+[ "$RC" = 0 ] && [ -n "$(find rel-registry/files -name entry 2>/dev/null)" ] \
+  && ok "a relative VS_SRC_CACHE is the working directory's" || no "relative VS_SRC_CACHE: rc $RC [$(flat "$ERR")]"
+rm -rf rel-registry
+printf '\n(def added 1)\n' >> src/test/weird.vs
+run "$VS" src src/test/weird.vs
+[ "$RC" = 0 ] && [ "$(printf '%s\n' "$OUT" | tail -1)" = added ] \
+  && ok "an external edit is read (the file changed under the registry)" || no "external edit: [$(flat "$OUT")]"
+run "$VS" src history src/test/weird.vs
+printf '%s\n' "$OUT" | head -1 | grep -qE '^  v1  .* ET  external change  ' \
+  && ok "an external edit is a new version: $(printf '%s\n' "$OUT" | head -1 | cut -c1-60)…" \
+  || no "external edit version: [$(flat "$OUT")]"
+
+# ── processes: concurrent writers and readers of one file ────────────────────────────────────────────────────────
+W=8; R=16
+mkdir -p "$T/xp/src"; cp "$FIX/app.vs" "$T/xp/src/app.vs"
+cd "$T/xp" || exit 2
+export VS_SRC_CACHE="$T/xreg"
+run "$VS" src src/app.vs data; d0="$OUT"
+for i in $(seq 1 "$W"); do
+  ( "$VS" src! src/app.vs data -- "(def data [$i])" > "$T/w$i.out" 2> "$T/w$i.err"; echo $? > "$T/w$i.rc" ) &
+done
+for j in $(seq 1 "$R"); do
+  ( "$VS" src src/app.vs data > "$T/r$j.out" 2> "$T/r$j.err"; echo $? > "$T/r$j.rc" ) &
+done
+wait
+landed=0 refused=0 whole=0 bad=""
+for i in $(seq 1 "$W"); do
+  rc="$(cat "$T/w$i.rc")"
+  if [ "$rc" = 0 ]; then landed=$((landed + 1))
+  elif [ "$rc" = 2 ] && grep -q 'changed since it was read' "$T/w$i.err"; then refused=$((refused + 1))
+  else bad="$bad writer $i rc $rc [$(flat "$(cat "$T/w$i.err")")];"; fi
+done
+for j in $(seq 1 "$R"); do
+  rc="$(cat "$T/r$j.rc")" o="$(cat "$T/r$j.out")"
+  if [ "$rc" = 0 ] && { [ "$o" = "$d0" ] || printf '%s' "$o" | grep -Eqx '\(def data \[[0-9]+\]\)'; }; then whole=$((whole + 1))
+  else bad="$bad reader $j rc $rc [$(flat "$o")] [$(flat "$(cat "$T/r$j.err")")];"; fi
+done
+[ -z "$bad" ] && [ "$landed" -ge 1 ] && [ "$whole" = "$R" ] \
+  && ok "$W writers and $R readers at once: $landed writes landed, $refused refused as conflicts, $R/$R reads whole" \
+  || no "concurrent processes: landed $landed refused $refused whole $whole/$R:$bad"
+run "$VS" src history src/app.vs
+got="$(printf '%s\n' "$OUT" | awk '{print $1}' | tr '\n' ' ')"
+want="$(seq "$landed" -1 0 | sed 's/^/v/' | tr '\n' ' ')"
+run "$VS" src history src/app.vs data
+newest="$(printf '%s\n' "$OUT" | head -1)"
+run "$VS" src src/app.vs data
+[ "$got" = "$want" ] && printf '%s' "$newest" | grep -qE "^  v$landed  .*  \\(def data \\[[0-9]+\\]\\)\$" \
+  && printf '%s' "$newest" | grep -qF "  $OUT" \
+  && ok "the history after them is v$landed..v0, one version per landed write; the newest is the file's def" \
+  || no "history after the concurrent writes: [$got] want [$want], newest [$newest], file [$OUT]"
+undone=0
+for k in $(seq 1 "$landed"); do "$VS" src! undo! src/app.vs 2> /dev/null && undone=$((undone + 1)); done
+run "$VS" src! src/app.vs save
+[ "$undone" = "$landed" ] && [ "$(cat src/app.vs)" = "$(cat "$FIX/app.vs")" ] \
+  && [ "$ERR" = "vs src! save: src/app.vs has no unsaved edits" ] \
+  && ok "$landed undo!s restore the original bytes (the buffer is the file's again: nothing to save)" \
+  || no "$undone/$landed undo!s; save said [$(flat "$ERR")]"
+
+echo "SRC-CLI: $pass/$total -> $([ "$pass" = "$total" ] && echo PASS || echo FAIL)"
+[ "$pass" = "$total" ]

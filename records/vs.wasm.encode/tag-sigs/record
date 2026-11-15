@@ -1,0 +1,25 @@
+vs-record 1
+name vs.wasm.encode/tag-sigs
+source src/vs/wasm/encode.vs
+span sha256:98c2c2e3d7d6d9b19fa4b39814691be6d0e34996426d7f1ebebe868323bcf13e 148
+module fn fn.wasm sha256:e7b6f03fb4c62c2ccc35ba253ee622340c6672e081a0566bf41c53bf640a0390 1439 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "\x01wasm\x00tag"
+leaf fn 3 "vs.wasm.encode/items-of"
+leaf fn 4 "vs.compiler-utils/form-count"
+leaf fn 5 "vs.form-runtime/formNth"
+leaf fn 6 "values-equal"
+leaf fn 7 "kernel-onedefn: "
+leaf fn 8 "name"
+leaf fn 9 " not in the context"
+leaf fn 10 "str"
+leaf fn 11 "throw-error"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/rt-supersede"
+leaf fn 14 "identity"
+inline vs.wasm.encode/fnth
+inline vs.wasm.encode/item
+inline vs.wasm.encode/vec-of
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

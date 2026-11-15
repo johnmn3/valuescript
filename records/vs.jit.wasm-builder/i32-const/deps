@@ -1,0 +1,4 @@
+vs.core/rt-drop-own
+vs.jit.wasm-builder/wasm-buffer-put-byte
+vs.jit.wasm-builder/wasm-buffer-sleb
+vs.macros/defn-core

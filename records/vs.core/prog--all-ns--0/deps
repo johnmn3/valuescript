@@ -1,0 +1,15 @@
++
+<
+vs.core/prog--contains?--2
+vs.core/prog--seq
+vs.core/prog-h-ns-known?
+vs.core/prog-h-ns-names
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-accvec
+vs.core/rt-map0
+vs.core/rt-ns-of
+vs.core/rt-passoc
+vs.core/rt-seqat
+vs.core/rt-vcount
+vs.macros/defn-core

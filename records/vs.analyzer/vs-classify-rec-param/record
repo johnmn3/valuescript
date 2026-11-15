@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/vs-classify-rec-param
+source src/vs/analyzer.vs
+span sha256:f05bc29bad7b8f90375cd2b0af62032177af1cf4c51448bd0eff95767012a871 514
+module fn fn.wasm sha256:a034c790f238dcd837a4903fdf34aec9679ed4d9c622fbea260579997af9dbde 2073 kind=1
+module clo-f5e77e65392d0300 clo-f5e77e65392d0300.wasm sha256:f98b91a1a82ecb0f6a9188fd83347292dda6c61cac59912fdd2906437455df11 1081 kind=1 cid=clo-f5e77e65392d0300 capc=0 argc=1
+leaf fn 0 "void"
+leaf fn 1 "vs.analyzer/accumulator-1"
+leaf fn 2 "vs.analyzer/wit-kind"
+leaf fn 3 "prim"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer/wit-name"
+leaf fn 6 "vs.analyzer/accumulator-2"
+leaf fn 7 "ref"
+leaf fn 8 "vs.analyzer/type-def-find"
+leaf fn 9 "record"
+leaf fn 10 "vs.analyzer/wit-fields"
+leaf fn 11 "clo-f5e77e65392d0300"
+leaf fn 12 "vs.analyzer/accumulator-every?"
+leaf fn 13 "vs.analyzer/vs-record-layout"
+leaf fn 14 "vs.analyzer/accumulator-3"
+leaf fn 15 "other"
+leaf clo-f5e77e65392d0300 0 "vs.analyzer/wit-type"
+leaf clo-f5e77e65392d0300 1 "vs.analyzer/wit-kind"
+leaf clo-f5e77e65392d0300 2 "prim"
+leaf clo-f5e77e65392d0300 3 "values-equal"
+leaf clo-f5e77e65392d0300 4 "vs.analyzer/wit-name"
+inline vs.analyzer/vs-is-wit-primitive
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

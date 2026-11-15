@@ -1,0 +1,28 @@
+vs-record 1
+name vs.macros/compare-core
+source src/vs/macros.vs
+span sha256:7b592de6878ac06270f0fbc94cef90f737e5a2f4371709b235808943ec088150 373
+module fn fn.wasm sha256:dad6dae893f95ddeed0e470f41a5e07ce86a49edfa6cb8a0b0dd328a1a59d680 2811 kind=1
+leaf fn 0 "vs.macros/-tail-of"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "do"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "not="
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "not"
+leaf fn 13 "="
+leaf fn 14 "vs.macros/-list-cons"
+leaf fn 15 "vs.macros/compare-chain"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/form-tail
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

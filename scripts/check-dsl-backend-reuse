@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+# check-dsl-backend-reuse — VS-DSL phase 4's grep gate: the IR -> wasm-DSL backend (src/vs/wasm/backend.vs) rewrites
+# the emitter's walk, node emitters and framer to build DSL forms, and REUSES the emitter's analysis intact. Read from
+# the source text of the backend and of the emitter's three files (src/vs/jit_wasm.vs, src/vs/jit/runtime_abi.vs,
+# src/vs/jit/wasm_builder.vs), a plain pass/fail check:
+#
+#   1 NO-SHADOW   no backend defn takes the name of an emitter defn (a same-name defn would be a second copy of it)
+#   2 NO-COPY     no backend defn's body repeats an analysis defn's body: token sequences compared with the
+#                 namespace prefixes stripped — equal, or a long body (>= 40 tokens) 90% the same, fails
+#   3 NO-BYTES    the backend calls no emitter defn that writes wasm bytes: the byte writers are wasm_builder's
+#                 primitives (wasm-buffer-put-byte, -wasm-buffer-slab-byte, -wasm-buffer-slab-patch,
+#                 wasm-buffer-patch-byte, wasm-buffer-put-f64) and, transitively, every emitter defn that reaches one;
+#                 the one wasm_builder defn it may call is wasm-buf-new (the frame-state record)
+#   4 QUALIFIED   every emitter defn the backend names, it names through its namespace (jw/ ra/ wb/) — the call goes to
+#                 the emitter's own defn, never to a local of the same spelling
+#   5 REUSE       the backend calls at least one analysis defn (the receipt counts them)
+# An ANALYSIS defn is an emitter defn that is not a byte writer. The receipt line names the counts.
+#
+#   scripts/check-dsl-backend-reuse            # the check (exit 0 OK · 1 FAILED)
+#   scripts/check-dsl-backend-reuse --list     # the analysis defns the backend calls, one a line
+#   scripts/check-dsl-backend-reuse --self-test  # each rule read red by a mutated copy of the backend
+import os, re, sys, tempfile
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BACKEND = os.path.join(VS, 'src/vs/wasm/backend.vs')
+EMITTER = {'jw': 'src/vs/jit_wasm.vs', 'ra': 'src/vs/jit/runtime_abi.vs', 'wb': 'src/vs/jit/wasm_builder.vs'}
+NSQ = {'vs.jit-wasm': 'jw', 'vs.jit.runtime-abi': 'ra', 'vs.jit.wasm-builder': 'wb'}
+SEED = {'wasm-buffer-put-byte', '-wasm-buffer-slab-byte', '-wasm-buffer-slab-patch', 'wasm-buffer-patch-byte', 'wasm-buffer-put-f64'}
+ALLOWED_WB = {'wasm-buf-new'}
+TOK = re.compile(r'"(?:\\.|[^"\\])*"|[^\s()\[\]{}"]+|[()\[\]{}]')
+
+def strip_comments(s):
+    """the source with every `;` comment removed — one scan over the whole text, so a string (a docstring) that spans
+    lines keeps its `;` characters and its closing quote; a char literal (`\\;`, `\\"`) is kept as it is"""
+    out, i, n, ins = [], 0, len(s), False
+    while i < n:
+        c = s[i]
+        if ins:
+            out.append(c)
+            if c == '\\' and i + 1 < n: out.append(s[i + 1]); i += 1
+            elif c == '"': ins = False
+        elif c == '"': ins = True; out.append(c)
+        elif c == ';':
+            while i < n and s[i] != '\n': i += 1
+            continue
+        elif c == '\\' and i + 1 < n: out.append(s[i:i + 2]); i += 1
+        else: out.append(c)
+        i += 1
+    return ''.join(out)
+
+def defns(path):
+    """{name: body text} for every top-level defn/defn-/def of a file (a top-level form starts in column 0)"""
+    src = strip_comments(open(path).read())
+    forms, cur = [], None
+    for line in src.split('\n'):
+        if line.startswith('('):
+            if cur is not None: forms.append(cur)
+            cur = [line]
+        elif cur is not None: cur.append(line)
+    if cur is not None: forms.append(cur)
+    out = {}
+    for f in forms:
+        txt = '\n'.join(f)
+        m = re.match(r'\((defn-?|def)\s+(?:\^\S+\s+)?([^\s()\[\]]+)', txt)
+        if m: out[m.group(2)] = txt
+    return out
+
+def norm_tokens(body):
+    toks = TOK.findall(body)
+    res = []
+    for t in toks:
+        if '/' in t and not t.startswith('"'):
+            ns, nm = t.split('/', 1)
+            if ns in NSQ or ns in ('jw', 'ra', 'wb'): t = nm
+        res.append(t)
+    return res
+
+def refs(body, names):
+    """the emitter names a body references: (qualified [(prefix, name)], bare [name])"""
+    q, bare = [], []
+    for t in TOK.findall(body):
+        if t.startswith('"'): continue
+        if '/' in t:
+            ns, nm = t.split('/', 1)
+            ns = NSQ.get(ns, ns)
+            if ns in ('jw', 'ra', 'wb'): q.append((ns, nm))
+        elif t in names: bare.append(t)
+    return q, bare
+
+def similar(a, b):
+    """the share of the longer sequence covered by matching runs (difflib's ratio, without the import cost)"""
+    import difflib
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+
+def analyse(backend_path):
+    em = {k: defns(os.path.join(VS, p)) for k, p in EMITTER.items()}
+    owner = {}
+    for k in ('wb', 'ra', 'jw'):
+        for n in em[k]: owner[n] = k
+    allnames = set(owner)
+    # the byte writers: the seed and, transitively, every emitter defn whose body names one
+    writers = set(SEED)
+    changed = True
+    while changed:
+        changed = False
+        for k in em:
+            for n, body in em[k].items():
+                if n in writers: continue
+                q, bare = refs(body, allnames)
+                if any(nm in writers for _, nm in q) or any(b in writers for b in bare if b != n):
+                    writers.add(n); changed = True
+    analysis = {n: em[owner[n]][n] for n in owner if n not in writers}
+    be = defns(backend_path)
+    fails, used = [], set()
+    for n in be:
+        if n in owner: fails.append(('NO-SHADOW', f'backend defines {n}, an emitter defn of {owner[n]}/ (call it, do not copy it)'))
+    atoks = {n: norm_tokens(b.split(None, 2)[2] if len(b.split(None, 2)) > 2 else b) for n, b in analysis.items()}
+    for n, body in be.items():
+        bt = norm_tokens(body.split(None, 2)[2] if len(body.split(None, 2)) > 2 else body)
+        for an, at in atoks.items():
+            if len(at) < 12: continue
+            if bt == at: fails.append(('NO-COPY', f'backend {n} repeats the body of analysis defn {an}')); break
+            if len(at) >= 40 and abs(len(at) - len(bt)) < 0.2 * len(at) and similar(bt, at) >= 0.9:
+                fails.append(('NO-COPY', f'backend {n} is >= 90% the body of analysis defn {an}')); break
+        q, bare = refs(body, allnames - set(be))
+        for ns, nm in q:
+            if nm in writers and not (ns == 'wb' and nm in ALLOWED_WB):
+                fails.append(('NO-BYTES', f'backend {n} calls {ns}/{nm}, which writes wasm bytes'))
+            elif nm in analysis: used.add(nm)
+        for b in bare:
+            local_binding = re.search(r'[\[\s]' + re.escape(b) + r'[\s\]]', body)
+            if not local_binding:
+                fails.append(('QUALIFIED', f'backend {n} names emitter defn {b} without its namespace ({owner[b]}/{b})'))
+    if not used: fails.append(('REUSE', 'the backend calls no analysis defn'))
+    return {'backend': len(be), 'analysis': len(analysis), 'writers': len(writers & allnames), 'used': sorted(used)}, fails
+
+def report(path):
+    st, fails = analyse(path)
+    tags = sorted({t for t, _ in fails})
+    print(f'DSL-BACKEND-REUSE: backend defns={st["backend"]} · emitter analysis defns={st["analysis"]} byte writers={st["writers"]} · '
+          f'analysis defns the backend calls={len(st["used"])} -> {"FAILED (" + " ".join(tags) + ")" if fails else "OK"}')
+    for t, x in fails[:60]: print(f'  {t}: {x}')
+    return 0 if not fails else 1, st
+
+def self_test():
+    ok = report(BACKEND)[0] == 0
+    src = open(BACKEND).read()
+    em = defns(os.path.join(VS, EMITTER['jw']))
+    an_name = next(n for n in ('w5-env-get', 'w9e-none?', 'call-arg') if n in em)
+    controls = [
+        ('a backend defn named like an emitter defn', 'NO-SHADOW', src + f'\n(defn {an_name} [x] x)\n'),
+        ('a backend defn that copies an analysis body', 'NO-COPY',
+         src + '\n(defn d-copy ' + em[an_name].split(None, 2)[2] + '\n'),
+        ('a backend defn that writes a byte', 'NO-BYTES', src + '\n(defn d-bytes [mb] (wb/wasm-buffer-byte mb 0x00))\n'),
+        ('a backend defn naming an emitter defn bare', 'QUALIFIED', src + f'\n(defn d-bare [node env] (w5-value-mt node env))\n'),
+    ]
+    with tempfile.TemporaryDirectory() as d:
+        for name, tag, text in controls:
+            p = os.path.join(d, 'backend.vs'); open(p, 'w').write(text)
+            _, fails = analyse(p)
+            hit = any(t == tag for t, _ in fails)
+            print(f'SELF-TEST {"PASS" if hit else "FAIL"}: {name} — must read {tag}: {"red" if hit else "GREEN"}')
+            ok = ok and hit
+    print(f'check-dsl-backend-reuse --self-test: {"PASS" if ok else "FAIL"}')
+    return 0 if ok else 1
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a == ['--self-test']: sys.exit(self_test())
+    if a == ['--list']:
+        _, st = report(BACKEND)
+        for n in st['used']: print(n)
+        sys.exit(0)
+    if a: print('usage: check-dsl-backend-reuse [--list | --self-test]', file=sys.stderr); sys.exit(2)
+    sys.exit(report(BACKEND)[0])

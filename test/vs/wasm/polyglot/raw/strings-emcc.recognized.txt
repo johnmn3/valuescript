@@ -1,0 +1,25 @@
+exact  export/function  shout — type section: (i32) -> i32
+exact  export/function  malloc — type section: (i32) -> i32
+exact  export/function  count_vowels — type section: (i32) -> i32
+exact  export/function  sum_bytes — type section: (i32 i32) -> i32
+exact  export/function  greeting — type section: () -> i32
+exact  export/function  fib — type section: (i32) -> i64
+exact  export/function  _initialize — type section: () -> none
+exact  export/function  free — type section: (i32) -> none
+exact  export/function  setThrew — type section: (i32 i32) -> none
+exact  export/function  _emscripten_stack_restore — type section: (i32) -> none
+exact  export/function  emscripten_stack_get_current — type section: () -> i32
+exact  memory/exported  memory — export section: a memory export
+exact  allocator/malloc-free  malloc, free — exports malloc (i32) -> i32 and free (i32) -> none
+exact  reactor/initialize  _initialize — exports _initialize () -> none: run once before any other export (the bindings do)
+exact  toolchain/emscripten  emscripten_stack_get_current — emscripten's stack exports
+exact  data/string  1024 — a NUL-terminated string at 1024: "hello from C"
+inferred  param/c-string  shout param 0 — read a byte at a time in a loop that tests each byte
+inferred  result/c-string  shout — returns its allocator's result after storing a NUL into it
+inferred  param/c-string  count_vowels param 0 — read a byte at a time in a loop that tests each byte
+inferred  param/ptr-len  sum_bytes params 0,1 — param 0 is read a byte at a time in a loop bounded by param 1
+exact  result/static-string  greeting — its body is the constant 1024, a NUL-terminated data string "hello from C"
+exact  signature/i64  fib — an i64 in (i32) -> i64: crosses exactly as a long
+inferred  param/integer  fib param 0 — never a memory address, never passed on: an integer
+exact  gap/unrecognized-result  count_vowels — an i32 result no pattern classifies: answered raw
+exact  gap/unrecognized-result  sum_bytes — an i32 result no pattern classifies: answered raw

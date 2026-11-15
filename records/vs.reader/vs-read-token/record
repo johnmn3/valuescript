@@ -1,0 +1,21 @@
+vs-record 1
+name vs.reader/vs-read-token
+source src/vs/reader.vs
+span sha256:fe1db93b2deab3255f357b9e504074a55316106b2fdaf1733f566d5b96c44b73 502
+module fn fn.wasm sha256:f57f1ff440a9894b328ba3a15129ac4069a77367610fdfc9eeb25335e0c5b005 1534 kind=1
+leaf fn 0 "vs.reader/cursor-pos"
+leaf fn 1 "vs.reader/rc-mode"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.reader/cursor-peek-byte"
+leaf fn 5 "vs.reader/vs-token-end?"
+leaf fn 6 "vs.reader/cursor-advance-byte"
+leaf fn 7 "values-equal"
+leaf fn 8 "Unexpected character: '"
+leaf fn 9 "vs.reader/cursor-peek"
+leaf fn 10 "'"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader/reader-error!"
+leaf fn 13 "vs.reader/cursor-slice"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

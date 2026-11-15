@@ -1,0 +1,86 @@
+== fn
+vs-pos 1 relative
+325 2 3 5 3 26
+419 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+427 2 4 5 4 26
+467 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+479 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+484 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+492 2 4 5 4 26
+521 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+529 2 5 5 5 24
+623 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+631 2 6 5 6 22
+725 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+733 2 7 5 7 21
+773 2 -14 5 -14 39 vs.core/prog-h-demunge-is?
+810 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
+815 2 -14 5 -14 39 vs.core/prog-h-demunge-is?
+825 2 7 5 7 21
+827 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+835 2 8 5 8 21
+929 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+937 2 9 5 9 21
+951 2 -15 5 -15 40 vs.core/prog-h-demunge-is?
+1002 2 -18 5 -18 40 vs.core/prog-h-demunge-is?
+1027 2 -15 5 -15 40 vs.core/prog-h-demunge-is?
+1031 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+1039 2 10 5 10 21
+1133 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+1141 2 11 5 11 21
+1181 2 -19 5 -19 40 vs.core/prog-h-demunge-is?
+1233 2 11 5 11 21
+1235 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+1243 2 12 5 12 20
+1337 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+1345 2 13 5 13 20
+1385 2 -20 5 -20 41 vs.core/prog-h-demunge-is?
+1397 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
+1402 2 -20 5 -20 41 vs.core/prog-h-demunge-is?
+1410 2 13 5 13 20
+1439 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+1447 2 14 5 14 20
+1461 2 -18 5 -18 40 vs.core/prog-h-demunge-is?
+1512 2 -27 98 -27 117 vs.core/prog-h-demunge-is?
+1537 2 -18 5 -18 40 vs.core/prog-h-demunge-is?
+1541 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+1549 2 15 5 15 20
+1626 2 -19 5 -19 40 vs.core/prog-h-demunge-is?
+1638 2 15 5 15 20
+1643 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+1651 2 16 5 16 20
+1665 2 -22 5 -22 45 vs.core/prog-h-demunge-is?
+1668 2 16 5 16 20
+1691 2 -23 5 -23 45 vs.core/prog-h-demunge-is?
+1703 2 -20 5 -20 41 vs.core/prog-h-demunge-is?
+1708 2 -23 5 -23 45 vs.core/prog-h-demunge-is?
+1716 2 -27 98 -27 117 vs.core/prog-h-demunge-is?
+1742 2 16 5 16 20
+1745 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+1753 2 17 5 17 20
+1767 2 -27 98 -27 117
+1769 2 17 5 17 20
+1777 2 -23 5 -23 45 vs.core/prog-h-demunge-is?
+1787 2 17 5 17 20
+1793 2 -22 5 -22 45 vs.core/prog-h-demunge-is?
+1798 2 -24 3 0 20 cond
+1818 2 17 5 17 20
+1847 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+1855 2 18 5 18 20
+1949 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+1957 2 19 5 19 19
+2051 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+2059 2 20 5 20 19
+2153 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+2161 2 21 5 21 19
+2255 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+2263 2 -11 5 -11 39 vs.core/prog-h-demunge-is?
+2357 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+2365 2 23 5 23 17
+2459 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+2467 2 24 5 24 17
+2561 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+2569 2 25 5 25 17
+2663 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
+2690 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+2696 0 0 0 0 0

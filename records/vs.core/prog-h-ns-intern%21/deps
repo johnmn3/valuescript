@@ -1,0 +1,7 @@
+vs.core/prog-h-ns-assoc-in!
+vs.core/prog-h-var-split
+vs.core/rt-mksym2
+vs.core/rt-nil
+vs.core/rt-passoc
+vs.core/rt-seqat
+vs.macros/defn-core

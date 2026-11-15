@@ -1,0 +1,7 @@
+str
+vs.analyzer-scope/nsc-add-def!
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/sc-throw!
+vs.analyzer/check-reserved-name
+vs.analyzer/note-def
+vs.macros/defn-core

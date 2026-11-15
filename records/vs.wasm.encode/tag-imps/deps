@@ -1,0 +1,13 @@
+<
+conj
+count
+inc
+nth
+str
+vs.macros/defn-core
+vs.wasm.encode/bcat
+vs.wasm.encode/name-bytes
+vs.wasm.encode/od-byte-str
+vs.wasm.encode/od-uleb
+vs.wasm.encode/qual
+vs.wasm.encode/vidx

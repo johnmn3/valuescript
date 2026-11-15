@@ -1,0 +1,13 @@
+vs.core/-c2-get3
+vs.core/-c2-nth2
+vs.core/prog--first
+vs.core/prog--name--1
+vs.core/prog--next
+vs.core/prog--seq
+vs.core/prog--swap!--5
+vs.core/prog-h-map-or0
+vs.core/prog-h-ptab-put!
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-passoc
+vs.macros/defn-core

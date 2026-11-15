@@ -1,0 +1,5 @@
+vs.jit-wasm/-cid-hex
+vs.jit-wasm/-cid-new
+vs.jit-wasm/-u37-hash-flat-node
+vs.jit-wasm/wasm-intern-str
+vs.macros/defn-core

@@ -1,0 +1,29 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-if-value
+source src/vs/jit_wasm.vs
+span sha256:a2201543cdc1428735ab9704eb142104900f3c10490b6551a41c64d583914c13 1005
+module fn fn.wasm sha256:5f2ea727b425079d91b5416671d51e2817d2f95ad5f64da0a704bde86be2ac84 1716 kind=1
+leaf fn 0 "vs.jit-wasm/w5-value-mt"
+leaf fn 1 "test"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/rt-pos-enter"
+leaf fn 4 "vs.jit-wasm/w5-emit-test-node"
+leaf fn 5 "vs.jit-wasm/rt-pos-leave"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.jit.wasm-builder/if-result-f64"
+leaf fn 8 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 9 "then"
+leaf fn 10 "vs.jit-wasm/w5-emit-rung"
+leaf fn 11 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 13 "else"
+leaf fn 14 "vs.jit-wasm/emit-gap"
+leaf fn 15 "vs.jit.wasm-builder/i32-const"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/w5-emit-as
+inline vs.jit-wasm/w5-emit-test
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

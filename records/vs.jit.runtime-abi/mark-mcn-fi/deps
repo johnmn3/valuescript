@@ -1,0 +1,4 @@
+bit-or
+vs.jit.runtime-abi/frame-set-slot-offset
+vs.macros/defn-core
+vs.macros/when-core

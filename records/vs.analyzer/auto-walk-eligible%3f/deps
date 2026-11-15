@@ -1,0 +1,13 @@
+deref
+form-list?
+form-vector?
+nil?
+not
+string-starts-with?
+vs.analyzer-scope/nsc-name
+vs.analyzer-scope/sc-parent
+vs.analyzer/auto-walk-busy
+vs.analyzer/auto-walk-has?
+vs.analyzer/auto-walk-off?
+vs.analyzer/opt-allow-unresolved
+vs.macros/defn-core

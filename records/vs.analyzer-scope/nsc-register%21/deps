@@ -1,0 +1,10 @@
+-
+=
+>
+deref
+reset!
+vs.analyzer-scope/-list-append-off
+vs.analyzer-scope/frame-count
+vs.analyzer-scope/frame-slot-offset
+vs.analyzer-scope/ns-registry
+vs.macros/defn-core

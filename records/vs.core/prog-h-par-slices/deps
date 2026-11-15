@@ -1,0 +1,12 @@
+*
++
+-
+<
+vs.core/prog--available-processors--0
+vs.core/prog--max--2
+vs.core/prog--min--2
+vs.core/prog--quot--2
+vs.core/prog--subvec--3
+vs.core/rt-vconj
+vs.core/rt-vec0
+vs.macros/defn-core

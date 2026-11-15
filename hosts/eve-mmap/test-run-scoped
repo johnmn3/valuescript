@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# test-run-scoped [<vs-eve-host>] — model-migration D1's pin: a lock a killed run left set is FREE in the next run that
+# adopts the slab, and a slab a live run holds is refused, not adopted.
+#
+# A file-backed slab (vs-eve-host --cache-path DIR, W2) is the previous run's memory, header cells included. A run killed
+# holding a spinlock leaves the lock word set in DIR/header.bin; the next run adopts it and spins on it without bound.
+# vs-eve-host clears every run-scoped cell — every lock row of vs/src/vs/kernel/wasm/header-map.vs and every row marked
+# RUN-SCOPED, read here from the registry (check-header-map --run-scoped), not from the host — when it adopts a slab.
+#
+# The scenario, per run-scoped cell C (one module, so DIR's image.id matches across runs):
+#   1. format: the module runs once on a fresh DIR (it takes and frees every cell: all read 0 at _start);
+#   2. a dead run's bytes: C's word in DIR/header.bin is written 1 — the lock word a run killed inside its critical
+#      section leaves (msync'd at every store: the file IS the memory);
+#   3. adopt: the module runs again; at _start it CAS's every run-scoped word 0 -> 1 and exits with the 1-based index of
+#      the first one it finds already set (0: every cell free). A cell left held is RED.
+# Then the live-run half: DIR/run.lock held by another process (flock(1), as a live vs-eve-host holds it) — the host
+# must refuse the DIR (exit 1, "a live run holds this slab") rather than clear that run's locks.
+#
+#   vs/hosts/eve-mmap/test-run-scoped                      # the host build wrote: vs/.work/eve-mmap/vs-eve-host
+#   vs/hosts/eve-mmap/test-run-scoped <vs-eve-host>        # any other build (the unfixed one reads RED)
+#
+# Prints one line per cell, then `D1-RUN-SCOPED GREEN|RED …`. Exit 0 GREEN, 1 RED, 2 setup. Needs wat2wasm (wabt),
+# flock(1), python3. Work files under vs/.work/run-scoped/ (sparse: 2,047 region files of 1 MiB, no blocks written).
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+HOST="${1:-$VS/.work/eve-mmap/vs-eve-host}"
+[ -x "$HOST" ] || { echo "test-run-scoped: no host at $HOST (vs/hosts/eve-mmap/build)" >&2; exit 2; }
+command -v wat2wasm > /dev/null || { echo "test-run-scoped: wat2wasm not on PATH" >&2; exit 2; }
+W="$VS/.work/run-scoped"
+rm -rf "$W"; mkdir -p "$W"
+mapfile -t CELLS < <(bash "$VS/scripts/check-header-map" --run-scoped) || true
+[ "${#CELLS[@]}" -gt 0 ] || { echo "test-run-scoped: no run-scoped cells from the registry" >&2; exit 2; }
+
+# the module: every run-scoped word CAS'd 0 -> 1 then freed; the first already set exits with its 1-based index
+{
+  echo '(module'
+  echo '  (import "wasi_snapshot_preview1" "proc_exit" (func $exit (param i32)))'
+  echo '  (memory (export "memory") 2 32768 shared)'
+  echo '  (func (export "_start")'
+  k=0
+  for row in "${CELLS[@]}"; do
+    read -r _name off w <<< "$row"
+    k=$((k + 1))
+    for ((o = off; o < off + w; o += 4)); do
+      echo "    (if (i32.atomic.rmw.cmpxchg (i32.const $o) (i32.const 0) (i32.const 1)) (then (call \$exit (i32.const $k))))"
+      echo "    (i32.atomic.store (i32.const $o) (i32.const 0))"
+    done
+  done
+  echo '    (call $exit (i32.const 0))))'
+} > "$W/cells.wat"
+wat2wasm --enable-threads "$W/cells.wat" -o "$W/cells.wasm" || { echo "test-run-scoped: wat2wasm failed" >&2; exit 2; }
+
+"$HOST" --cache-path "$W/template" "$W/cells.wasm" > "$W/format.log" 2>&1
+rc=$?
+[ "$rc" -eq 0 ] || { echo "test-run-scoped: the formatting run exited $rc: $(head -c 300 "$W/format.log")" >&2; exit 2; }
+
+held=0; k=0
+for row in "${CELLS[@]}"; do
+  read -r name off w <<< "$row"
+  k=$((k + 1))
+  d="$W/c$k"
+  cp -a --sparse=always "$W/template" "$d"
+  rm -f "$d/run.lock"
+  # the dead run's bytes: C's first word set, as a run killed holding the lock leaves it
+  python3 -I -c 'import sys; f = open(sys.argv[1], "r+b"); f.seek(int(sys.argv[2])); f.write((1).to_bytes(4, "little")); f.close()' \
+    "$d/header.bin" "$off"
+  timeout 60 "$HOST" --cache-path "$d" "$W/cells.wasm" > "$d.log" 2>&1
+  rc=$?
+  if [ "$rc" -eq 0 ]; then
+    echo "  RUN-SCOPED $name $off: free after adopt"
+  else
+    held=$((held + 1))
+    echo "  RUN-SCOPED $name $off: HELD after adopt (exit $rc: the module found cell #$rc set)"
+  fi
+  rm -rf "$d"
+done
+
+# the live-run half: another process holds DIR/run.lock (as a live run does) — the host must refuse the DIR
+flock "$W/template/run.lock" "$HOST" --cache-path "$W/template" "$W/cells.wasm" > "$W/live.log" 2>&1
+lrc=$?
+if [ "$lrc" -eq 1 ] && grep -q 'a live run holds this slab' "$W/live.log"; then
+  live="a live run's slab refused (exit 1)"; lbad=0
+else
+  live="a live run's slab ADOPTED (exit $lrc: its locks would be cleared under it)"; lbad=1
+fi
+rm -rf "$W/template"
+
+n=${#CELLS[@]}
+if [ "$held" -eq 0 ] && [ "$lbad" -eq 0 ]; then
+  echo "D1-RUN-SCOPED GREEN $n/$n run-scoped cells free after adopt; $live"
+  exit 0
+fi
+echo "D1-RUN-SCOPED RED $held/$n run-scoped cells HELD after adopt; $live"
+exit 1

@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/prog--resolve--2
+source src/vs/core.vs
+span sha256:578e625c0eb169372670d69b2fa0e263e2b96f87b35a7ba9a467c825d8cfc6b4 90
+module fn fn.wasm sha256:8d00d77dffb62241c1b3cbc498af996623abf37459210b41a40fca0c30a3c59a 1035 kind=1
+leaf fn 0 " vs-load-ns"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "user"
+leaf fn 4 "vs.core/rt-ns-cur"
+leaf fn 5 "vs.core/prog--the-ns--1"
+leaf fn 6 "vs.core/rt-ns-name"
+leaf fn 7 "vs.core/prog--contains?--2"
+leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "vs.core/rt-sym?"
+leaf fn 10 "vs.core/prog-h-resolve-in"
+leaf fn 11 "vs.core/prog-h-cast-error"
+inline vs.core/prog-h-load-ns
+inline vs.core/prog-h-ns-resolve
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

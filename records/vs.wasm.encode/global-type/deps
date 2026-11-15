@@ -1,0 +1,6 @@
+>=
+inc
+vs.macros/defn-core
+vs.wasm.encode/fidx
+vs.wasm.encode/fnth
+vs.wasm.encode/kwv

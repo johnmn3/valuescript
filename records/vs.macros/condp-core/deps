@@ -1,0 +1,9 @@
+reader-symbol?
+vs.form-runtime/formCount
+vs.macros/-list3
+vs.macros/-sym
+vs.macros/-vec2
+vs.macros/-vec4
+vs.macros/condp-body
+vs.macros/defn-core
+vs.macros/tmp-sym

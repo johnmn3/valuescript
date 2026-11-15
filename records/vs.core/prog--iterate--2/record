@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/prog--iterate--2
+source src/vs/core.vs
+span sha256:aa8cf98b36dc068ed7d4efc0e813e3b46e0be1de2928b5ef59a12e9abc3d3dfc 122
+module fn fn.wasm sha256:389749ee4386f8279a7877bae3f85b1343a5ab773618c5f6ebfa66121c769ac5 448 kind=1
+module clo-efd853cab4528bd8 clo-efd853cab4528bd8.wasm sha256:87967d7d926f8a47d008a3c29bd512c512c75ea62e640877ee3f577911faeea1 623 kind=1 cid=clo-efd853cab4528bd8 capc=2 argc=0
+leaf fn 0 "clo-efd853cab4528bd8"
+leaf fn 1 "clojure.lang.Iterate"
+leaf fn 2 "vs.core/lazy-seq-named"
+leaf clo-efd853cab4528bd8 0 "vs.core/prog-h-coll-iterate-next"
+leaf clo-efd853cab4528bd8 1 "vs.core/frame-create"
+inline vs.core/lazy-cell
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

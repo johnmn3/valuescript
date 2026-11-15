@@ -1,0 +1,25 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-call-ah
+source src/vs/jit_wasm.vs
+span sha256:274adc881f64c34210302a50ba154ffa212b27200711efac083eac074c2dda44 325
+module fn fn.wasm sha256:5489f3cb882ea7f911959f3f5c22574eefc652595fff2eb2b484d402a23fcef7 1950 kind=1
+leaf fn 0 "vs.jit-wasm/w5-ah-locals"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/-ACCB-TK"
+leaf fn 3 "lookup-value"
+leaf fn 4 "count"
+leaf fn 5 "fn"
+leaf fn 6 "vs.jit-wasm/ir-get"
+leaf fn 7 "slot"
+leaf fn 8 "vs.jit-wasm/w5-emit-self-call"
+leaf fn 9 "vs.jit-wasm/-u5-core-name"
+leaf fn 10 "vs.jit-wasm/-wcnm"
+leaf fn 11 "vs.jit-wasm/w5-emit-call-cmp"
+leaf fn 12 "vs.jit-wasm/w5-ah-zero"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "vs.jit-wasm/w5-ah-mark-env"
+leaf fn 15 "vs.jit-wasm/w5-emit-rel-all"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/w5-emit-call-plain
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

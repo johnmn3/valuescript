@@ -1,0 +1,8 @@
+str
+vs.core/prog-h-cast-error
+vs.core/rt-char-of-code
+vs.core/rt-char?
+vs.core/rt-num?
+vs.core/rt-str1
+vs.core/rt-str?
+vs.macros/defn-core

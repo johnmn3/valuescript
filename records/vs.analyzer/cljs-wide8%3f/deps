@@ -1,0 +1,16 @@
++
+<
+=
+form-count
+form-nth
+form-vector?
+not
+reader-symbol?
+vs.analyzer/cljs-has-recur?
+vs.analyzer/cljs-params-variadic?
+vs.analyzer/cljs-scope-in-fn?
+vs.analyzer/form-slice
+vs.analyzer/make-list
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

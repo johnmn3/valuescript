@@ -1,0 +1,5 @@
+analyzer-string?
+form-map?
+vs.macros/-fnth
+vs.macros/-tail-of
+vs.macros/defn-core

@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/wmf-all-native?
+source src/vs/jit_wasm.vs
+span sha256:065a03f882f19237a628d8c3ef3ed8a62f0b6f5cc255d7040724fbf466b3df0f 365
+module fn fn.wasm sha256:4fcb6e9fa91af84179a10c7adeb5d59c58155b17a0ff846d69c0dbe4e5e758ea 1352 kind=1
+leaf fn 0 "vs.jit-wasm/-vcount"
+leaf fn 1 "vs.jit-wasm/-vnth"
+leaf fn 2 "vs.jit-wasm/w4-fixed-native?"
+leaf fn 3 "vs.jit-wasm/contains-recur"
+leaf fn 4 "body"
+leaf fn 5 "vs.jit-wasm/ir-get"
+leaf fn 6 "vs.jit-wasm/w5-env-empty"
+leaf fn 7 "vs.jit-wasm/-vempty"
+leaf fn 8 "vs.jit-wasm/w5-collect-pairs"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.jit-wasm/body-uses-self-slot"
+inline vs.jit-wasm/w4-scalar-native?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

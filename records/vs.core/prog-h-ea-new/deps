@@ -1,0 +1,7 @@
+vs.core/rt-arr-kind!
+vs.core/rt-atom-meta-set!
+vs.core/rt-atom-new
+vs.core/rt-map0
+vs.core/rt-passoc
+vs.core/rt-seqn
+vs.macros/defn-core

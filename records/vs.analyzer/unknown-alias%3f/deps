@@ -1,0 +1,16 @@
+=
+nil?
+not
+str
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/nsc-name
+vs.analyzer-scope/nsc-resolve-alias
+vs.analyzer/cljs-lowering?
+vs.analyzer/java-class-symbol
+vs.analyzer/ns-loaded?
+vs.analyzer/opt-allow-unresolved-ns?
+vs.analyzer/str-has-dot?
+vs.analyzer/vs-foreign-mod
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

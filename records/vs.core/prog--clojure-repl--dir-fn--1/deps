@@ -1,0 +1,15 @@
+>
+vs.core/prog--keys--1
+vs.core/prog--mapv
+vs.core/prog--ns-name--1
+vs.core/prog--ns-publics--1
+vs.core/prog--sort--1
+vs.core/prog-h-doc-names
+vs.core/prog-h-str1
+vs.core/rt-mksym2
+vs.core/rt-nil
+vs.core/rt-ns?
+vs.core/rt-scat
+vs.core/rt-seqat
+vs.core/rt-vcount
+vs.macros/defn-core

@@ -1,0 +1,4 @@
+vs.core/prog-h-pred-seq?
+vs.core/rt-fn?
+vs.core/rt-sym?
+vs.macros/defn-core

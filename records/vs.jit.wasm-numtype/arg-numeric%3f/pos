@@ -1,0 +1,5 @@
+== fn
+vs-pos 1 relative
+327 2 1 46 1 67 vs.jit.wasm-numtype/infer-type
+901 2 1 31 1 68 vs.jit.wasm-numtype/numeric-type?
+1125 0 0 0 0 0

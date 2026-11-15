@@ -1,0 +1,23 @@
+vs-record 1
+name vs.macros/inferPurity
+source src/vs/macros.vs
+span sha256:d57390da06abe655117a75bee357e228fcc1c150793ff362b5ede2fbd9794ba6 276
+module fn fn.wasm sha256:bf3861bbd53aa2be594f0480f9d90f67e11a5cf580c14d435afbb36e5fa4e6f4 3114 kind=1
+leaf fn 0 "vs.macros/-strict-eq"
+leaf fn 1 ""
+leaf fn 2 "locals"
+leaf fn 3 "aget"
+leaf fn 4 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/makeVector"
+leaf fn 11 "cache"
+leaf fn 12 "vs.macros/purity-infer"
+inline vs.macros/-empty-locals
+inline vs.macros/-js-get
+inline vs.macros/-truthy?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

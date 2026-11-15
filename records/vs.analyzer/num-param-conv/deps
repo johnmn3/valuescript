@@ -1,0 +1,5 @@
+vs.analyzer-scope/meta-get
+vs.analyzer/num-ns?
+vs.analyzer/num-param-hint-conv
+vs.analyzer/reader-symbol-meta
+vs.macros/defn-core

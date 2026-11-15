@@ -1,0 +1,11 @@
++
+-
+<=
+=
+vs.analyzer/wit-at?
+vs.analyzer/wit-token
+vs.analyzer/wit-token-kind
+vs.analyzer/wit-token-text
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,10 @@
+nil?
+string-starts-with?
+vs.analyzer-scope/nsc-aliases-text
+vs.analyzer-scope/nsc-excludes-text
+vs.analyzer-scope/nsc-onlys-text
+vs.analyzer-scope/nsc-refers-text
+vs.analyzer/accumulator-6
+vs.analyzer/make-list
+vs.macros/defn-core
+vs.reader-host/sym

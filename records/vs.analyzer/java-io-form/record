@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/java-io-form
+source src/vs/analyzer.vs
+span sha256:7a5d148041221d50a7aa98fee2f290dcc842a60412a0f6dc313414e5a70cf878 1562
+module fn fn.wasm sha256:fa2de5029c8574bf9564dfbba13847171201748b4cdb0da60ac99fafb7c1d95f 3429 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "java-io-f__"
+leaf fn 2 "vs.analyzer/reader-symbol"
+leaf fn 3 "java-io-c__"
+leaf fn 4 "slurp"
+leaf fn 5 "values-equal"
+leaf fn 6 "-slurp"
+leaf fn 7 "-spit"
+leaf fn 8 "vs.interop"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "let"
+leaf fn 11 "js-nth"
+leaf fn 12 "vs.analyzer/reader-accum-new"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "if"
+leaf fn 16 "string?"
+leaf fn 17 "vs.analyzer/make-list"
+leaf fn 18 "hash-map"
+inline vs.analyzer/__vs-jsConcat
+inline vs.analyzer/accumulator-1
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/accumulator-4
+inline vs.analyzer/form-slice
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

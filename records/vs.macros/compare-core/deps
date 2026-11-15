@@ -1,0 +1,11 @@
+<
+vs.form-runtime/formCount
+vs.macros/-fnth
+vs.macros/-list-cons
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-sym
+vs.macros/-val-eq
+vs.macros/compare-chain
+vs.macros/defn-core
+vs.macros/form-tail

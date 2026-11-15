@@ -1,0 +1,46 @@
+vs-record 1
+name vs.core/coll-print-str-rest
+source src/vs/core.vs
+span sha256:aec355f834e7fbef2ed1d118602b375047521b525a4b2cc02dc38075f7372ed8 1495
+module fn fn.wasm sha256:910cb8ce4819d85130ce1f81e59bfb1db3d608d20ca010237f48c07d6d6f19d5 2423 kind=1
+leaf fn 0 "vs.core/js-typeof"
+leaf fn 1 "number"
+leaf fn 2 "string"
+leaf fn 3 "boolean"
+leaf fn 4 "object"
+leaf fn 5 "function"
+leaf fn 6 "values-equal"
+leaf fn 7 "bigint"
+leaf fn 8 ""
+leaf fn 9 "vs.core/__vs-strConcat"
+leaf fn 10 "__vsRatio"
+leaf fn 11 "aget"
+leaf fn 12 "n"
+leaf fn 13 "/"
+leaf fn 14 "d"
+leaf fn 15 "__vsBigdec"
+leaf fn 16 "java.lang.UnsupportedOperationException"
+leaf fn 17 "pr-str"
+leaf fn 18 ": hostless wall \xe2\x80\x94 "
+leaf fn 19 "a BigDecimal prints through its host toString"
+leaf fn 20 "vs.core/prog-h-throwable"
+leaf fn 21 "throw-error"
+leaf fn 22 "_type"
+leaf fn 23 "keyword"
+leaf fn 24 "a keyword-OBJECT rep prints from its ns / name fields (see the block note: porting the two reads would move lane A2's owner line)"
+leaf fn 25 "vs.core/coll-node?"
+leaf fn 26 "vs.core/coll-lazy?"
+leaf fn 27 "vs.core/coll-print-cons"
+leaf fn 28 "js/Array.isArray"
+leaf fn 29 "vs.core/coll-print-array"
+leaf fn 30 "#<Ref "
+leaf fn 31 "vs.core/rt-var?"
+leaf fn 32 "off"
+leaf fn 33 "vs.core/prog-h-var-field-miss!"
+leaf fn 34 "\x02:off"
+leaf fn 35 "get"
+leaf fn 36 ">"
+inline vs.core/-hostless-wall
+inline vs.core/consish?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

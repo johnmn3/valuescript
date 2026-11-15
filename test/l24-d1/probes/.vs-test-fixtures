@@ -1,0 +1,35 @@
+;; vs test's fixture list (scripts/vs-wasm-leg, TEST CONTRACT): the l24-d1 probe set (U1.1) — programs run by
+;; ../probes.sh on a NAMED builder, judged by their ';; expect:' lines, not tests; `vs test` does not discover them.
+hello.vs
+noans.vs
+np.vs
+np2.vs
+p1.vs
+p2.vs
+p3.vs
+p4.vs
+p5.vs
+p6.vs
+p7.vs
+p8.vs
+p9.vs
+q1.vs
+q2.vs
+q3.vs
+q4.vs
+q5.vs
+q6.vs
+q7.vs
+q8.vs
+kw.vs
+dv.vs
+w1.vs
+w2.vs
+w3.vs
+w4.vs
+dva.vs
+lv1.vs
+th1.vs
+cap1.vs
+hs1.vs
+st1.vs

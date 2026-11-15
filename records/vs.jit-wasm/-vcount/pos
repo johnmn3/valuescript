@@ -1,0 +1,9 @@
+== fn
+vs-pos 1 relative
+339 2 1 23 1 39 vs.jit-wasm/-acc-handle?
+758 2 1 19 1 63
+760 2 1 40 1 52 vs.jit-wasm/-acc-len
+832 2 1 19 1 63
+835 2 1 53 1 62
+844 2 1 19 1 63
+845 0 0 0 0 0

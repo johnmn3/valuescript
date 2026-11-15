@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+339 2 1 34 1 89
+341 2 1 56 1 88
+343 2 1 68 1 85 vs.core/prog--meta--1
+1232 2 0 66 0 83 vs.core/prog--meta--1
+1239 2 1 68 1 85 vs.core/prog--meta--1
+1243 2 1 56 1 88
+1252 2 1 34 1 89
+1259 0 0 0 0 0

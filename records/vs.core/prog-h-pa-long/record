@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/prog-h-pa-long
+source src/vs/core.vs
+span sha256:040a44dbad19ff891d603f2f66a67407ab254868e905067fa483e94381b07110 344
+module fn fn.wasm sha256:982f0e7989779ceb0daba6608c4072b916ee8b260d5bb6ea19b0ef8f0c35aa70 1199 kind=1
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/rt-bigint?"
+leaf fn 2 "vs.core/rt-nan?"
+leaf fn 3 "greater-than"
+leaf fn 4 "java.lang.IllegalArgumentException"
+leaf fn 5 "Value out of range for long: "
+leaf fn 6 "vs.core/rt-str1"
+leaf fn 7 "vs.core/rt-scat"
+leaf fn 8 "vs.core/prog-h-throwable"
+leaf fn 9 "throw-error"
+leaf fn 10 "vs.core/rt-trunc"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

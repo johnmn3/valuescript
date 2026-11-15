@@ -1,0 +1,4 @@
+vs.analyzer/__vs-internId
+vs.analyzer/cljs-core-name
+vs.analyzer/make-var-node
+vs.macros/defn-core

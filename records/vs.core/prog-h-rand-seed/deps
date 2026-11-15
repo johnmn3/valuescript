@@ -1,0 +1,15 @@
++
+<
+=
+System/currentTimeMillis
+System/nanoTime
+vs.core/prog--bit-xor--2
+vs.core/prog-h-fmt-i32
+vs.core/prog-h-rand-next
+vs.core/rt-floor-div
+vs.core/rt-nil
+vs.core/rt-var-find
+vs.core/rt-var-set!
+vs.core/rt-vconj
+vs.core/rt-vec0
+vs.macros/defn-core

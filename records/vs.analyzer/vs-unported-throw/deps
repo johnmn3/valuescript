@@ -1,0 +1,7 @@
+form-list?
+form-nth
+reader-symbol-name
+reader-symbol?
+str
+vs.analyzer/host-throw-error
+vs.macros/defn-core

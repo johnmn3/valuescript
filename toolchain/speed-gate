@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# speed-gate <new-pair-dir> <previous-pair-dir> <work-dir> — THE SPEED GATE (Act 4 G2; D4-11: "the same tool compiled by
+# the new pair and by the previous pair (sha256 over 1 MB …) — slower stops the landing; the 7.6× would have been caught").
+#
+# A pair dir holds valuescript.wasm and valuescript-core.wasm with their sidecars (byform-land's land/; the tree's
+# src/vs/kernel/wasm/). The fixed probe (toolchain/speed-probe.vs: the per-byte sha256 loop as it was before Act 4 U4.1)
+# is compiled by each pair (VALUESCRIPT_PATH / VALUESCRIPT_CORE_PATH, into the launcher's tool cache, whose key carries
+# the builder and the core by content: one pair's module is never served for the other's), and each module runs over the same 1,000,000 bytes RUNS times, the two alternating;
+# both digests must equal the input's known one (a round whose ratio decides the pass ends the runs: SPREAD below). The
+# gate compares the FASTEST run of each:
+#   SPEED-GATE: new <sha16> <s> s · previous <sha16> <s> s · ratio <r> (tolerance <t>) -> PASS | STOP
+# STOP (exit 1) when new > previous × TOLERANCE. The tolerance rests on the run-to-run spread measured on one box: see
+# TOLERANCE below. Exit 2 usage, 3 the gate could not measure (a compile, a digest, a missing bootstrap pair).
+#
+# THE PREVIOUS PAIR THAT CANNOT COMPILE THE PROBE (89df42fd's tools exit 95 on the cut's tools, Act 2's STATUS): the gate
+# does not pass silently. It says so and compares against THE BOOTSTRAP PAIR (D2-9: builder 3967497266143636, core
+# 6531c7972c2861f8, read from git at 3319e0a86) — the pair every cut's tools are built by until a pair passes the
+# bootstrap gate, so it is the pair the tree is known to build with; a landing slower than it is slower than the
+# toolchain's own floor. When git cannot give that pair (a shallow clone without 3319e0a86), the gate exits 3: unmeasured
+# is never a pass.
+set -uo pipefail
+[ $# = 3 ] || { echo "usage: speed-gate <new-pair-dir> <previous-pair-dir> <work-dir>" >&2; exit 2; }
+NEW="$(cd "$1" && pwd)"; PREV="$(cd "$2" && pwd)"; W="$(mkdir -p "$3/speed" && cd "$3/speed" && pwd)"
+VS="$(cd "$(dirname "$0")/.." && pwd)"; REPO="$(cd "$VS/.." && pwd)"
+WASMTIME=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+RUNS=3
+# TOLERANCE: MEASURED (Act 4 G2, 2026-10-30, one 4-core box, alone; STATUS's G2 entry): the probe compiled by 84f500c1,
+# 12 runs over two same-pair gates: 33.36–36.18 s (single runs: max/min 1.085); the four fastest-of-3 34.50, 34.07,
+# 33.86, 33.36 s (max/min 1.034); both same-pair gates read ratio 1.01. THE STOP IS THAT SPREAD (D4-13; D4-31, coordinator
+# 2026-10-30 20:08 ET: "the speed gate's STOP stays at the measured spread (D4-13), not 1.25"): a new pair whose fastest
+# of 3 is slower than the previous one's by more than a same pair's fastest-of-3 can differ from itself stops the landing.
+# It stops the bootstrap comparison (84f500c1 33.67 s against 3967497266143636 21.03 s: 1.60) and U4.1's 7.6× (35.23 s
+# against 4.63 s). (Was 1.25 until D4-31.)
+TOLERANCE=1.034
+# SPREAD: the single runs' max/min of the same measurement (1.085, the 12 runs above) — how much faster than a run the
+# fastest of RUNS can be
+SPREAD=1.085
+KNOWN=d670ed75aa9637632df532c875d033d50bbeac21a1d2cd676d1fde1cde674b11
+BOOT_COMMIT=3319e0a86; BOOT_SHA=3967497266143636
+say() { echo "$*"; }
+unmeasured() { say "SPEED-GATE: UNMEASURED — $*"; exit 3; }
+sha16() { sha256sum < "$1" | cut -c1-16; }
+secs() { awk -v a="$1" -v b="$2" 'BEGIN{printf "%.2f", b-a}'; }
+
+# the input: the same 1,000,000 bytes on every landing (sha256sum is its checker, never the probe's stand-in)
+yes 'vs speed probe: the same 1,000,000 bytes on every landing' | head -c 1000000 > $W/input
+[ "$(sha256sum < $W/input | cut -d' ' -f1)" = $KNOWN ] || unmeasured "the input is not the known 1,000,000 bytes"
+
+compile() {   # compile <pair-dir> <name> — the probe through the launcher's content-keyed tool cache (vs-wasm-leg --tool:
+  # keyed by the probe's source, the builder, the core and the launcher, each by sha256; D4-6 / D4-13(2)), so the previous
+  # pair's probe is the one the previous landing compiled as its new pair's, and a landing compiles one probe, not two
+  local t0=$(date +%s.%N) c rc
+  rm -f "$W/probe-$2.wasm"
+  c=$(VALUESCRIPT_PATH="$1/valuescript.wasm" VALUESCRIPT_CORE_PATH="$1/valuescript-core.wasm" \
+        bash "$VS/scripts/vs-wasm-leg" --tool speed-probe 2> "$W/compile-$2.log" | tail -1); rc=$?
+  { [ $rc = 0 ] && [ -s "$c" ] && cp "$c" "$W/probe-$2.wasm"; } || { say "compile by $2 ($(sha16 $1/valuescript.wasm)) rc=$rc (speed/compile-$2.log)"; return 1; }
+  say "compile by $2 ($(sha16 $1/valuescript.wasm)): $(secs $t0 $(date +%s.%N)) s ($(basename $c))"; }
+
+NSHA=$(sha16 $NEW/valuescript.wasm); compile "$NEW" new || unmeasured "the NEW pair $NSHA cannot compile the probe"
+PSHA=$(sha16 $PREV/valuescript.wasm); PLABEL=previous
+if [ "$PSHA $(sha16 $PREV/valuescript-core.wasm)" = "$NSHA $(sha16 $NEW/valuescript-core.wasm)" ]; then
+  cp "$W/probe-new.wasm" "$W/probe-previous.wasm"; say "compile by previous: the new pair's bytes (the same pair)"
+elif ! compile "$PREV" previous; then
+  say "the previous pair $PSHA cannot compile the probe: comparing against THE BOOTSTRAP PAIR $BOOT_SHA (D2-9, $BOOT_COMMIT)"
+  B=$W/bootstrap; mkdir -p $B
+  for f in $(git -C "$REPO" ls-tree --name-only $BOOT_COMMIT vs/src/vs/kernel/wasm/ 2>/dev/null | grep '/valuescript[^/]*$'); do
+    git -C "$REPO" show "$BOOT_COMMIT:$f" > "$B/$(basename $f)" || unmeasured "git cannot give $BOOT_COMMIT:$f"
+  done
+  [ -s $B/valuescript.wasm ] && [ "$(sha16 $B/valuescript.wasm)" = $BOOT_SHA ] || unmeasured "the bootstrap pair $BOOT_SHA is absent ($BOOT_COMMIT not in this clone)"
+  PREV=$B; PSHA=$BOOT_SHA; PLABEL="bootstrap"
+  compile "$PREV" previous || unmeasured "the bootstrap pair $BOOT_SHA cannot compile the probe"
+fi
+
+best_new=; best_prev=
+for i in $(seq 1 $RUNS); do
+  for who in new previous; do
+    t0=$(date +%s.%N); d=$("${WASMTIME[@]}" --dir /::/ "$W/probe-$who.wasm" "$W/input" 2> "$W/run-$who.err" | tail -1); t=$(secs $t0 $(date +%s.%N))
+    [ "$d" = $KNOWN ] || unmeasured "run $i by the $who pair printed '$d', not the input's sha256 (speed/run-$who.err)"
+    say "run $i $who: $t s"
+    if [ $who = new ]; then best_new=$(awk -v a="$best_new" -v b=$t 'BEGIN{print (a=="" || b<a) ? b : a}')
+    else best_prev=$(awk -v a="$best_prev" -v b=$t 'BEGIN{print (a=="" || b<a) ? b : a}'); fi
+  done
+  # THE PASS DECIDED EARLY (Act 4 T-SHIP-L; D4-13(2): "a landing pays one compile + two runs"): a later round can only
+  # lower best_new, and lowers best_prev by at most the single-run SPREAD, so the fastest-of-RUNS ratio is at most SPREAD ×
+  # this one — when that is within the tolerance the full gate passes too, and the rest are not run. A STOP, or a ratio
+  # near the tolerance, always runs every round.
+  [ $i -lt $RUNS ] && awk -v n=$best_new -v p=$best_prev -v s=$SPREAD -v t=$TOLERANCE 'BEGIN{exit !(s*n <= p*t)}' \
+    && { say "round $i decides: $SPREAD × ratio $(awk -v n=$best_new -v p=$best_prev 'BEGIN{printf "%.2f", n/p}') is within the tolerance"; break; }
+done
+ratio=$(awk -v n=$best_new -v p=$best_prev 'BEGIN{printf "%.2f", n/p}')
+verdict=$(awk -v n=$best_new -v p=$best_prev -v t=$TOLERANCE 'BEGIN{print (n > p*t) ? "STOP" : "PASS"}')
+say "SPEED-GATE: new $NSHA $best_new s · $PLABEL $PSHA $best_prev s · ratio $ratio (tolerance $TOLERANCE) -> $verdict"
+[ $verdict = PASS ]

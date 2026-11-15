@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/head-never-shadowed?
+source src/vs/analyzer.vs
+span sha256:394b54daf89856c81b44281580393207b9e77393c27f0a7c1a1204192235ea84 250
+module fn fn.wasm sha256:f0b9e33e577b8e6f99775136db2f64ef2e29fd8ec7e25f872631f06e606ffd4f 1977 kind=1
+leaf fn 0 "def"
+leaf fn 1 "values-equal"
+leaf fn 2 "if"
+leaf fn 3 "do"
+leaf fn 4 "let*"
+leaf fn 5 "fn*"
+leaf fn 6 "loop*"
+leaf fn 7 "recur"
+leaf fn 8 "quote"
+leaf fn 9 "var"
+leaf fn 10 "throw"
+leaf fn 11 "try"
+leaf fn 12 "catch"
+leaf fn 13 "finally"
+leaf fn 14 "new"
+leaf fn 15 "set!"
+leaf fn 16 "js*"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

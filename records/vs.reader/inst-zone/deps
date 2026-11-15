@@ -1,0 +1,9 @@
++
+=
+subs
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.reader/instant-digits?
+vs.reader/vs-parse-radix

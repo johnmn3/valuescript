@@ -1,0 +1,11 @@
+=
+>=
+js/Array.isArray
+nil?
+ref-instance?
+type-byte
+vs.core/coll-keys-heap
+vs.core/coll-vals-heap
+vs.core/js-typeof
+vs.core/prog-h-throwable
+vs.macros/defn-core

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/scope-fn-child
+source src/vs/analyzer.vs
+span sha256:3c995904f1021d73e8c812b4c375d767bde183933a2401e230253dac3ee20931 247
+module fn fn.wasm sha256:285cc1c62c126e309ca0174ea95f7431bc87423efe17ac2bc4a2a00c4d128ba2 362 kind=1
+leaf fn 0 "vs.analyzer-scope/sc-fn-child"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

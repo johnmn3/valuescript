@@ -1,0 +1,16 @@
+vs-record 1
+name vs.wasm.encode/ks-ptr!
+source src/vs/wasm/encode.vs
+span sha256:fed3b537935c4c8bfce37db20ac7bf9672a613f223c2f428303c17a494f6f131 396
+module fn fn.wasm sha256:78e5a235b81feef2d89f6f8705be643808170bad8f131204e2cfb9b9f6cd6a9c 853 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "\x02:i32"
+leaf fn 2 "vs.wasm.encode/enc!"
+leaf fn 3 "\x02:offset"
+leaf fn 4 "vs.wasm.encode/mem-opt"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
+inline vs.wasm.encode/b!
+inline vs.wasm.encode/st-mb
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

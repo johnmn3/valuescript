@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/-wcnm
+source src/vs/jit_wasm.vs
+span sha256:c1210a34b60594e034c66049ba58973b86ea6b42722faf0fe5e1f3017dbca5d4 107
+module fn fn.wasm sha256:8ab5b4d45807e5738ebcc4d136bd2512d0331641ba22faf5ace72b3b6d128b14 573 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 3 ""
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/w7i-tail-after-slash"
+inline vs.jit-wasm/-wsrn
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

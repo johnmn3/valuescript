@@ -1,0 +1,11 @@
+deref
+nil?
+not
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer/head-never-shadowed?
+vs.analyzer/mx-macro-for-head
+vs.analyzer/mx-special-macro?
+vs.analyzer/special-name-excluded?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

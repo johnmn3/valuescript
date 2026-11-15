@@ -1,0 +1,8 @@
+vs-record 1
+name vs.kernel.wasm.slab-io/tr
+source src/vs/kernel/wasm/slab_io.vs
+span sha256:49a8fc948fcc6067d4b9821708d0365d436f518fc16888e8a3ac20bbb00627a8 422
+module kbody k1.body sha256:85c4b1999100a5f9744647c698aa083433c33041bcba37fa23408f2ac26f117d 52 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39

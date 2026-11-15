@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/rk_wbchfree
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:644adf0e0104e849ff5a100efe8ddce9a7afc09fa3266f67abd22a19636e9364 328
+module kbody k1.body sha256:cd5b44f4a2315b68fa7a182d5d3a003daeba2315d38aba4131dee4d15ec3c50f 54 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-wb-chunk-free"
+layout kernel
+minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

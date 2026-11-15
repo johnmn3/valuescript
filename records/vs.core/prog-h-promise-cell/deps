@@ -1,0 +1,7 @@
+vs.core/frame-count
+vs.core/frame-slot-offset
+vs.core/prog-h-promise-cap
+vs.core/rt-clo?
+vs.core/rt-nil
+vs.core/rt-vfn?
+vs.macros/defn-core

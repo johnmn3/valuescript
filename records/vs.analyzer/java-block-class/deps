@@ -1,0 +1,9 @@
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer-scope/class-name-for
+vs.analyzer-scope/nsc-resolve
+vs.analyzer/java-lowering?
+vs.macros/and-core
+vs.macros/defn-core

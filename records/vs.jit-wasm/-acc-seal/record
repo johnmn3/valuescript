@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/-acc-seal
+source src/vs/jit_wasm.vs
+span sha256:a3368b351072a47213bcb2fe0e786242da7e2a70bad8de98e5e93800e675bddb 365
+module fn fn.wasm sha256:7874ab25d4ea5ddbc6b2c2f170d57cd5c6feefe5711da5a95cf66f0e686cb183 2196 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.jit-wasm/frame-create"
+leaf fn 4 "identity"
+inline vs.jit-wasm/-acc-data
+inline vs.jit-wasm/-acc-data-copy
+inline vs.jit-wasm/-acc-len
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

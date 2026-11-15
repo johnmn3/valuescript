@@ -1,0 +1,13 @@
+<
+inc
+vs.jit-wasm/bind-init
+vs.jit-wasm/ir-bind-slot
+vs.jit-wasm/ir-body
+vs.jit-wasm/nbinds
+vs.jit-wasm/w5-binding-mt
+vs.jit-wasm/w5-emit-as
+vs.jit-wasm/w5-emit-rung
+vs.jit-wasm/w5-env-put
+vs.jit-wasm/windex
+vs.jit.wasm-builder/local-set
+vs.macros/defn-core

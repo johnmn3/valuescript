@@ -1,0 +1,156 @@
+(ns vs.host.wasmtime
+  "The wasmtime C API (45.0.1) over Java's FFM API (java.lang.foreign, final in JDK 22): the calls the JVM host makes,
+   one downcall each, nothing else. Layouts are the C compiler's (sizeof / offsetof on the release's headers):
+   wasmtime_extern_t 32 B with its union at +8 (kind u8 at +0), wasmtime_func_t 16 B, wasmtime_instance_t 16 B,
+   wasm_byte_vec_t {size_t size; char *data} 16 B. The library is VS_WASMTIME_LIB, else the release `fetch` unpacked
+   under vs/.work/jvm-host/."
+  (:import [java.lang.foreign Arena FunctionDescriptor Linker MemoryLayout MemorySegment SymbolLookup ValueLayout]
+           [java.lang.invoke MethodHandle]
+           [java.nio.file Path]))
+
+(set! *warn-on-reflection* true)
+
+(def ^:private ^Arena arena (Arena/global))
+(def ^:private ^Linker linker (Linker/nativeLinker))
+
+(defn- lib-path []
+  (or (System/getenv "VS_WASMTIME_LIB")
+      (str (System/getProperty "user.dir") "/../../.work/jvm-host/wasmtime-v45.0.1-x86_64-linux-c-api/lib/libwasmtime.so")))
+
+(def ^:private ^SymbolLookup lookup
+  (SymbolLookup/libraryLookup (Path/of ^String (lib-path) (into-array String [])) arena))
+
+(def ^ValueLayout ptr ValueLayout/ADDRESS)
+(def ^ValueLayout i32 ValueLayout/JAVA_INT)
+(def ^ValueLayout i64 ValueLayout/JAVA_LONG)
+(def ^ValueLayout bool* ValueLayout/JAVA_BOOLEAN)
+
+(defn- handle ^MethodHandle [nm ret args]
+  (let [sym (.orElseThrow (.find lookup nm))
+        ^"[Ljava.lang.foreign.MemoryLayout;" a (into-array MemoryLayout args)
+        fd (if ret (FunctionDescriptor/of ret a) (FunctionDescriptor/ofVoid a))]
+    (.downcallHandle linker ^MemorySegment sym fd (into-array java.lang.foreign.Linker$Option []))))
+
+(defmacro ^:private defc
+  "a C function as a Clojure fn of the same name (underscores kept): ret nil for void"
+  [nm ret & args]
+  (let [h (gensym "h") xs (repeatedly (count args) gensym)]
+    `(let [~h (delay (handle ~(str nm) ~ret [~@args]))]
+       (defn ~nm [~@xs] (.invokeWithArguments ^MethodHandle @~h ^java.util.List (list ~@xs))))))
+
+(defc wasm_config_new ptr)
+(defc wasmtime_config_wasm_threads_set nil ptr bool*)
+(defc wasmtime_config_shared_memory_set nil ptr bool*)
+(defc wasmtime_config_wasm_exceptions_set nil ptr bool*)
+(defc wasmtime_config_async_stack_size_set nil ptr i64)
+(defc wasmtime_config_max_wasm_stack_set nil ptr i64)
+(defc wasmtime_config_cache_config_load ptr ptr ptr)
+(defc wasm_engine_new_with_config ptr ptr)
+(defc wasmtime_store_new ptr ptr ptr ptr)
+(defc wasmtime_store_context ptr ptr)
+(defc wasmtime_module_new ptr ptr ptr i64 ptr)
+(defc wasi_config_new ptr)
+(defc wasi_config_set_argv bool* ptr i64 ptr)
+(defc wasi_config_set_env bool* ptr i64 ptr ptr)
+(defc wasi_config_inherit_stdin nil ptr)
+(defc wasi_config_inherit_stdout nil ptr)
+(defc wasi_config_inherit_stderr nil ptr)
+(defc wasi_config_preopen_dir bool* ptr ptr ptr i64 i64)
+(defc wasmtime_context_set_wasi ptr ptr ptr)
+(defc wasmtime_linker_new ptr ptr)
+(defc wasmtime_linker_define_wasi ptr ptr)
+(defc wasmtime_linker_instantiate ptr ptr ptr ptr ptr ptr)
+(defc wasmtime_instance_export_get bool* ptr ptr ptr i64 ptr)
+(defc wasmtime_func_call ptr ptr ptr ptr i64 ptr i64 ptr)
+(defc wasmtime_error_exit_status bool* ptr ptr)
+(defc wasmtime_error_message nil ptr ptr)
+(defc wasm_trap_message nil ptr ptr)
+;; the session posture (vs.host.jvm: a host-made memory, the stdio shim, the delta's install)
+(defc wasmtime_linker_allow_shadowing nil ptr bool*)
+(defc wasmtime_linker_define ptr ptr ptr ptr i64 ptr i64 ptr)
+(defc wasmtime_linker_define_func ptr ptr ptr i64 ptr i64 ptr ptr ptr ptr)
+(defc wasmtime_wat2wasm ptr ptr i64 ptr)
+(defc wasmtime_sharedmemory_new ptr ptr ptr ptr)
+(defc wasmtime_sharedmemory_data ptr ptr)
+(defc wasmtime_module_imports nil ptr ptr)
+(defc wasm_importtype_name ptr ptr)
+(defc wasm_importtype_module ptr ptr)
+(defc wasm_importtype_type ptr ptr)
+(defc wasm_externtype_kind ValueLayout/JAVA_BYTE ptr)
+(defc wasm_externtype_as_tabletype_const ptr ptr)
+(defc wasm_externtype_as_memorytype_const ptr ptr)
+(defc wasm_tabletype_limits ptr ptr)
+(defc wasm_valtype_new ptr ValueLayout/JAVA_BYTE)
+(defc wasm_valtype_vec_new nil ptr i64 ptr)
+(defc wasm_functype_new ptr ptr ptr)
+(defc wasmtime_caller_context ptr ptr)
+(defc wasmtime_instance_new ptr ptr ptr ptr i64 ptr ptr)
+(defc wasmtime_table_size i64 ptr ptr)
+(defc wasmtime_table_grow ptr ptr ptr i64 ptr ptr)
+(defc wasmtime_store_delete nil ptr)
+
+;; ── memory helpers ──
+(def EXTERN_FUNC 0)
+(def EXTERN_SHAREDMEMORY 4)
+(def NULL MemorySegment/NULL)
+
+(defn alloc ^MemorySegment [n] (.allocate arena (long n) 8))
+(defn cstr ^MemorySegment [^String s] (.allocateFrom arena s))
+(defn cstrs
+  "a char*[] of the strings"
+  ^MemorySegment [ss]
+  (let [^MemorySegment v (alloc (* 8 (max 1 (count ss))))]
+    (doseq [[k s] (map-indexed vector ss)] (.setAtIndex v ValueLayout/ADDRESS (long k) (cstr s)))
+    v))
+(defn deref-ptr ^MemorySegment [^MemorySegment p] (.get p ValueLayout/ADDRESS 0))
+(defn null? [^MemorySegment p] (= 0 (.address p)))
+
+(def EXTERN_TABLE 2)
+(def KIND_MEMORY 3)   ; wasm_externkind_t of an import
+(def KIND_TABLE 2)
+
+(defn name-of
+  "a wasm_name_t's bytes as a string (UTF-8)"
+  [^MemorySegment nm]
+  (let [^MemorySegment v (.reinterpret nm 16) n (.get v ValueLayout/JAVA_LONG 0) ^MemorySegment d (.get v ValueLayout/ADDRESS 8)]
+    (String. ^bytes (.toArray (.reinterpret d n) ValueLayout/JAVA_BYTE) "UTF-8")))
+
+(defn imports
+  "a module's imports: [{:module :name :kind :type}] (:type the wasm_externtype_t*)"
+  [module]
+  (let [^MemorySegment v (alloc 16)]
+    (wasmtime_module_imports module v)
+    (let [n (.get v ValueLayout/JAVA_LONG 0) ^MemorySegment d (.reinterpret ^MemorySegment (.get v ValueLayout/ADDRESS 8) (* 8 (max 1 n)))]
+      (vec (for [i (range n)]
+             (let [it (.getAtIndex d ValueLayout/ADDRESS (long i)) t (wasm_importtype_type it)]
+               {:module (name-of (wasm_importtype_module it)) :name (name-of (wasm_importtype_name it))
+                :kind (long (wasm_externtype_kind t)) :type t}))))))
+
+(defn upcall
+  "a C function pointer that calls f — wasmtime_func_callback_t's shape: (env caller args nargs results nresults) ->
+   trap* (f answers a MemorySegment, NULL for none)"
+  ^MemorySegment [f]
+  (let [mt (java.lang.invoke.MethodType/methodType Object ^"[Ljava.lang.Class;" (into-array Class (repeat 6 Object)))
+        h (.bindTo (.findVirtual (java.lang.invoke.MethodHandles/lookup) clojure.lang.IFn "invoke" mt) f)
+        h (.asType h (java.lang.invoke.MethodType/methodType MemorySegment
+                                                             ^"[Ljava.lang.Class;" (into-array Class [MemorySegment MemorySegment MemorySegment Long/TYPE MemorySegment Long/TYPE])))
+        fd (FunctionDescriptor/of ptr (into-array MemoryLayout [ptr ptr ptr i64 ptr i64]))]
+    (.upcallStub linker ^MethodHandle h ^FunctionDescriptor fd arena (into-array java.lang.foreign.Linker$Option []))))
+
+(defn functype-i32
+  "(i32 x n) -> i32"
+  [n]
+  (let [^MemorySegment ps (alloc (* 8 n)) ^MemorySegment rs (alloc 8) pv (alloc 16) rv (alloc 16)]
+    (dotimes [i n] (.setAtIndex ps ValueLayout/ADDRESS (long i) ^MemorySegment (wasm_valtype_new (byte 0))))
+    (.setAtIndex rs ValueLayout/ADDRESS 0 ^MemorySegment (wasm_valtype_new (byte 0)))
+    (wasm_valtype_vec_new pv (long n) ps)
+    (wasm_valtype_vec_new rv 1 rs)
+    (wasm_functype_new pv rv)))
+
+(defn message
+  "an error's (or a trap's) message"
+  [f err]
+  (let [^MemorySegment v (alloc 16)]
+    (f err v)
+    (let [n (.get v ValueLayout/JAVA_LONG 0) ^MemorySegment d (.get v ValueLayout/ADDRESS 8)]
+      (String. ^bytes (.toArray (.reinterpret d n) ValueLayout/JAVA_BYTE) "UTF-8"))))

@@ -1,0 +1,16 @@
+<
+=
+>
+inc
+vs.jit-wasm/bind-init
+vs.jit-wasm/ir-bind-slot
+vs.jit-wasm/nbinds
+vs.jit-wasm/w5-binding-mt
+vs.jit-wasm/w5-bool-init-kind
+vs.jit-wasm/w5-boollocal-kind
+vs.jit-wasm/w5-boolmark
+vs.jit-wasm/w5-env-put
+vs.jit-wasm/w5-typekey-call?
+vs.jit-wasm/w5-typekey-marker
+vs.macros/and-core
+vs.macros/defn-core

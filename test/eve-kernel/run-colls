@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# vs/test/eve-kernel/run-colls [--jvm] [<kernel.wasm>] — KE-2's collection check (lanes/KE2-value-layer.md C6, C7, C9):
+# every case of ke2/colls.cases (two collections a line: maps at 0, 1, 8, 32, 33 and 1,000 entries with string, keyword,
+# number and collection keys, each built in two insertion orders; sets of the same shapes; keys colliding at the root;
+# vectors and lists, a list against a vector of the same elements; nested values) answered three ways — eve's side of
+# the kernel (eve-core's collections in kernel.wasm today; eve's own, resident, after KE-2's collections half), the
+# kernel's own collections through the language's `=` / `hash` (C9's native arm: one program on the shipped CLI) and
+# Clojure on the JVM (ke2/colls.expected). kernel_values.py says how.
+#
+#   --jvm   first re-derives ke2/colls.expected on the JVM (needs `clojure`)
+#
+# kernel.wasm defaults to the committed src/vs/kernel/wasm/kernel.wasm. Needs python3 with `wasmtime`. Exits 0 only when
+# every case answers as the JVM in every graded column — the kernel's `hash` included, which has no entry point before
+# KE-2's value layer (C1 / C2) lands.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+K="$VS/src/vs/kernel/wasm/kernel.wasm"
+for a in "$@"; do
+  case "$a" in
+    --jvm) clojure -M "$HERE/jvm_values.clj" < "$HERE/ke2/colls.cases" 2>/dev/null | grep -v '^Picked up' \
+             > "$HERE/ke2/colls.expected" || exit 1 ;;
+    *) K="$a" ;;
+  esac
+done
+python3 "$HERE/kernel_values.py" "$K" "$HERE/ke2/colls.cases" "$HERE/ke2/colls.expected" --vs "$VS/bin/vs"

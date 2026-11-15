@@ -1,0 +1,5 @@
+nil?
+vs.core/coll-hash-set-nonstorable
+vs.core/conj-slab-arm
+vs.core/eve-hash-set-raw
+vs.macros/defn-core

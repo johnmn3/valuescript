@@ -1,0 +1,41 @@
+vs-record 1
+name vs.core/prog-h-var-meta
+source src/vs/core.vs
+span sha256:2f16a5a27f4609b940fcea94334b86b079eaea15fbf5502aa1c7a03e4099a6dc 864
+module fn fn.wasm sha256:5188138b295db882c3a0d8a2966c4c034d2a91a2916fb2ab08a1e4481fb13d13 2070 kind=1
+leaf fn 0 "vs.core/rt-var-meta"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-var-text"
+leaf fn 3 "vs.core/prog-h-misc-bidx"
+leaf fn 4 "vs.core/rt-ssub"
+leaf fn 5 "vs.core/rt-ssub-r"
+leaf fn 6 "\x02:ns"
+leaf fn 7 "vs.core/rt-ns-of"
+leaf fn 8 "\x02:name"
+leaf fn 9 "vs.core/rt-nil"
+leaf fn 10 "vs.core/rt-mksym2"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "clojure.core"
+leaf fn 13 "values-equal"
+leaf fn 14 "vs.core/prog-h-core-macro?"
+leaf fn 15 "\x02:macro"
+leaf fn 16 "vs.core/rt-passoc"
+leaf fn 17 "inst-ms*"
+leaf fn 18 "\x02:arglists"
+leaf fn 19 "inst"
+leaf fn 20 "vs.core/rt-accnew"
+leaf fn 21 "vs.core/rt-accpush"
+leaf fn 22 "vs.core/rt-acclist"
+leaf fn 23 "\x02:protocol"
+leaf fn 24 "Inst"
+leaf fn 25 "vs.core/rt-var-of"
+leaf fn 26 "vs.core/rt-strlen-gt?"
+leaf fn 27 "clojure."
+leaf fn 28 "/"
+leaf fn 29 "vs.core/rt-scat"
+leaf fn 30 "vs.core/prog-h-doc-meta"
+leaf fn 31 "vs.core/rt-var-cas-meta!"
+inline vs.core/prog--list--1
+inline vs.core/prog-h-doc-meta-of
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

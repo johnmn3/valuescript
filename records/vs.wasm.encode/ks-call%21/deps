@@ -1,0 +1,9 @@
+nil?
+str
+vs.compiler-utils/form-nth
+vs.macros/defn-core
+vs.macros/when-core
+vs.wasm.encode/b!
+vs.wasm.encode/fn-row
+vs.wasm.encode/refuse!
+vs.wasm.encode/uleb!

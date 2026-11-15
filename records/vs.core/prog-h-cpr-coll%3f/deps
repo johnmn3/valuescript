@@ -1,0 +1,9 @@
+not
+vs.core/-c2-get3
+vs.core/prog-h-pred-seq?
+vs.core/prog-h-pred-vec?
+vs.core/prog-h-rec-fields
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.macros/defn-core

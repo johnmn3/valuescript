@@ -1,0 +1,7 @@
+=
+vs.core/prog--bit-and--2
+vs.core/prog-h-ns-intern!
+vs.core/prog-h-var-notify
+vs.core/rt-var-flags
+vs.core/rt-var-root
+vs.macros/defn-core

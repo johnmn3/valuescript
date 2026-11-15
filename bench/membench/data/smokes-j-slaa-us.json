@@ -1,0 +1,27 @@
+{
+ "all_pass": true,
+ "box": "j-slaa-us",
+ "capable": true,
+ "recorded_at_utc": "2026-10-25T05:00:03.047152+00:00",
+ "smokes": {
+  "a_capped_allocator": {
+   "pass": true,
+   "peak_bytes": 110489600,
+   "termination": "ok",
+   "wall_s": 0.27999989793170244
+  },
+  "b_inherited_peak": {
+   "parent_held_bytes": 314572800,
+   "pass": true,
+   "peak_bytes": 335872,
+   "termination": "ok"
+  },
+  "c_oom_classification": {
+   "pass": true,
+   "peak_bytes": 128000000,
+   "return_value": null,
+   "termination": "cgroup_oom",
+   "termination_reason": "memory"
+  }
+ }
+}

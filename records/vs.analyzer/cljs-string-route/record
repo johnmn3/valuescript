@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/cljs-string-route
+source src/vs/analyzer.vs
+span sha256:dce56a36d8e7f04826d975e9c35268bd74124e54f6f9120c6a37df6399f2c9ec 637
+module fn fn.wasm sha256:6771921609a2400479c6c0492126b8d15ebe313fafb33e083f1fcfe0129a8663 1431 kind=1
+leaf fn 0 "vs.analyzer/cljs-dialect"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "vs."
+leaf fn 5 "clojure.string/"
+leaf fn 6 "reverse"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.cljs.string/reverse-string"
+leaf fn 9 "replace"
+leaf fn 10 "vs.cljs.string/"
+leaf fn 11 "str"
+inline vs.analyzer/cljs-lowering?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

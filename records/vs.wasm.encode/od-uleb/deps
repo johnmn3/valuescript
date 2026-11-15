@@ -1,0 +1,4 @@
+vs.macros/defn-core
+vs.wasm.encode/od-leaf
+vs.wasm.encode/od-put-uleb
+vs.wasm.encode/od-uleb-len

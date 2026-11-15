@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/java-dot-form
+source src/vs/analyzer.vs
+span sha256:d74c83714526f1a7cc66b7d6cde645fb8691343e1f1621ce6cf9854dddaa2933 750
+module fn fn.wasm sha256:b9ed92092df9b9189b3a55d7c3c39fc03d5a4f26569ef53299cf90b98a107d01 4498 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "identity"
+leaf fn 5 "vs.analyzer-scope/sc-lookup"
+leaf fn 6 "vs.analyzer-scope/bind-scope"
+leaf fn 7 "local"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer-scope/nsc-name"
+leaf fn 10 "vs."
+leaf fn 11 "vs.analyzer/cljs-lowering?"
+leaf fn 12 "vs.analyzer-scope/class-name-for"
+leaf fn 13 "vs.reader-host/sym"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "-"
+leaf fn 16 "."
+leaf fn 17 "str"
+leaf fn 18 "vs.analyzer/reader-symbol"
+inline vs.analyzer/__vs-jsConcat
+inline vs.analyzer/accumulator-1
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/form-slice
+inline vs.analyzer/java-class-symbol
+inline vs.analyzer/scope-local
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

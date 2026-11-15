@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/text-full-name
+source src/vs/analyzer.vs
+span sha256:906dba72d0f12ac7d594824819a09ce6ba84cf40623ef23e3d056a809f07a398 1236
+module fn fn.wasm sha256:cdee057493b87769a8ee28aee84267c19f16170d8853fe33708f03a6d9101df9 2670 kind=1
+leaf fn 0 "clojure.string/index-of"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/char-index-of"
+leaf fn 3 "clojure.string/last-index-of"
+leaf fn 4 "vs.core/char-last-index-of"
+leaf fn 5 "clojure.core/count"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "clojure.core/subs"
+leaf fn 8 "vs.core/char-subs"
+leaf fn 9 "clojure.string/upper-case"
+leaf fn 10 "vs.core/char-upper-case"
+leaf fn 11 "clojure.string/lower-case"
+leaf fn 12 "vs.core/char-lower-case"
+leaf fn 13 "clojure.string/trim"
+leaf fn 14 "vs.core/char-trim"
+leaf fn 15 "clojure.string/blank?"
+leaf fn 16 "vs.core/char-blank?"
+leaf fn 17 "clojure.string/starts-with?"
+leaf fn 18 "vs.core/char-starts-with?"
+leaf fn 19 "clojure.string/ends-with?"
+leaf fn 20 "vs.core/char-ends-with?"
+leaf fn 21 "clojure.string/includes?"
+leaf fn 22 "vs.core/char-includes?"
+leaf fn 23 "clojure.string/replace"
+leaf fn 24 "vs.core/char-replace"
+leaf fn 25 "vs.analyzer-scope/nsc-lang?"
+leaf fn 26 "vs.analyzer/cljs-lowering?"
+inline vs.analyzer/text-chars-ns?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

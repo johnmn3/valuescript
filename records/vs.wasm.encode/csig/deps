@@ -1,0 +1,6 @@
+>=
+nth
+vs.macros/defn-core
+vs.wasm.encode/defn-sig
+vs.wasm.encode/import-sig
+vs.wasm.encode/vidx

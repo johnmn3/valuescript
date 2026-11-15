@@ -1,0 +1,7 @@
+deref
+not
+string-starts-with?
+vs.analyzer-scope/nsc-name
+vs.analyzer/cljs-dialect
+vs.macros/and-core
+vs.macros/defn-core

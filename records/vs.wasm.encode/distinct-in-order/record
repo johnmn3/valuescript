@@ -1,0 +1,12 @@
+vs-record 1
+name vs.wasm.encode/distinct-in-order
+source src/vs/wasm/encode.vs
+span sha256:1e9332811e9ebff0b86669e9c5c94c84a599d66af1ed395a6a92336644a53b89 131
+module fn fn.wasm sha256:7c2eb02c385f1c8a434d42cacf5c1a12651152d16ba67ef6be4aa531a41bf75d 946 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "conj"
+inline vs.wasm.encode/has?
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

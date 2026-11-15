@@ -1,0 +1,23 @@
+vs-record 1
+name vs.core/prog-h-par-dispatch
+source src/vs/core.vs
+span sha256:2f67716921405022c117e4a417e58b633b7272578ebf1a86612119466baa95cf 2214
+module fn fn.wasm sha256:11d933d19c40c1cac6aee8ea173dde83e8d64a96183d30023bd45020a48bed8e 1343 kind=1
+module clo-5416c60e283e3ffa clo-5416c60e283e3ffa.wasm sha256:239f5cd3fdaa9ab92b61112a1c34f89e333bd56ed07914611eb661a18fc497ec 353 kind=1 cid=clo-5416c60e283e3ffa capc=2 argc=0
+leaf fn 0 "vs.core/rt-vec0"
+leaf fn 1 "vs.core/prog--take--2"
+leaf fn 2 "vs.core/prog--vec--1"
+leaf fn 3 "vs.core/rt-vcount"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "identity"
+leaf fn 7 "vs.core/prog-h-par-stat!"
+leaf fn 8 "clo-5416c60e283e3ffa"
+leaf fn 9 "vs.core/prog-h-convey"
+leaf fn 10 "vs.core/prog-h-future-spawn"
+leaf fn 11 "vs.core/rt-vconj"
+leaf fn 12 "vs.core/prog-h-future-join"
+leaf fn 13 "vs.core/prog--drop--2"
+leaf fn 14 "vs.core/prog--into"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

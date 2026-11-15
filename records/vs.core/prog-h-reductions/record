@@ -1,0 +1,34 @@
+vs-record 1
+name vs.core/prog-h-reductions
+source src/vs/core.vs
+span sha256:3c54aedc8d02a33bf5d4cb9a43c83ea7ee02bddf80dde325e0e81edd2cdb78f7 410
+module fn fn.wasm sha256:7018b614f559565b6178d1e92f32d2db11c23129514a541ed147f592709cd939 1753 kind=1
+module clo-a63a4a09838df63e clo-a63a4a09838df63e.wasm sha256:677266609c8328926990b623e6266ec3f06ef3eb39adfb2e9476d0d93d7b9d9c 617 kind=1 cid=clo-a63a4a09838df63e capc=3 argc=0
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/rt-sorted?"
+leaf fn 2 "vs.core/rt-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/-c2-get3"
+leaf fn 7 "clojure.lang.Reduced"
+leaf fn 8 "\x02:val"
+leaf fn 9 "vs.core/rt-accnew"
+leaf fn 10 "vs.core/rt-accpush"
+leaf fn 11 "vs.core/rt-acclist"
+leaf fn 12 "clo-a63a4a09838df63e"
+leaf fn 13 "vs.core/lazy-seq*"
+leaf fn 14 "vs.core/frame-create"
+leaf clo-a63a4a09838df63e 0 "vs.core/prog--seq"
+leaf clo-a63a4a09838df63e 1 "vs.core/rt-nil?"
+leaf clo-a63a4a09838df63e 2 "vs.core/rt-nil"
+leaf clo-a63a4a09838df63e 3 "vs.core/prog--first"
+leaf clo-a63a4a09838df63e 4 "vs.core/rt-call2"
+leaf clo-a63a4a09838df63e 5 "vs.core/prog--rest"
+leaf clo-a63a4a09838df63e 6 "vs.core/prog-h-reductions"
+inline vs.core/lazy-cell
+inline vs.core/prog--list--1
+inline vs.core/prog--unreduced--1
+inline vs.core/prog-h-reduced?
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

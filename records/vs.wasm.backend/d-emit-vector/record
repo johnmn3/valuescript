@@ -1,0 +1,22 @@
+vs-record 1
+name vs.wasm.backend/d-emit-vector
+source src/vs/wasm/backend.vs
+span sha256:d317754f4565418e2e4282c99e3b93683eaea4a4ad26d8776771234e4bf6b8e2 214
+module fn fn.wasm sha256:5884cf887d8d54c09b03dcde3e14accebcab1d1a77aa3ebee578b67462525326 1011 kind=1
+module clo-f9979b6e1bc8ec58 clo-f9979b6e1bc8ec58.wasm sha256:047da1ee6ea8f35b6add93c2184836c670da39df9c353374a6811fbe13fbd2b5 353 kind=1 cid=clo-f9979b6e1bc8ec58 capc=1 argc=1
+leaf fn 0 "vs.jit-wasm/ir-vec-count"
+leaf fn 1 "clo-f9979b6e1bc8ec58"
+leaf fn 2 "vs.jit-wasm/wu-fi-vc"
+leaf fn 3 "vs.compiler-utils/dsl-list0"
+leaf fn 4 "vs.wasm.backend/callee"
+leaf fn 5 "vs.compiler-utils/dsl-list*"
+leaf fn 6 "vs.jit-wasm/wu-fi-vj"
+leaf fn 7 "vs.wasm.backend/d-host-operand-c"
+leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 9 "vs.wasm.backend/host-type"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.compiler-utils/pair"
+leaf clo-f9979b6e1bc8ec58 0 "vs.jit-wasm/vec-item"
+inline vs.wasm.backend/conj-all
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

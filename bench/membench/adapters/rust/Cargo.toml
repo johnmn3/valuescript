@@ -1,0 +1,16 @@
+[package]
+name = "membench-rust-adapter"
+version = "0.1.0"
+edition = "2021"
+
+# Zero dependencies on purpose: the counting allocator is hand-rolled
+# over std's System allocator (the same pattern as divan's
+# AllocProfiler / the alloc_tracker crate), so the adapter builds
+# offline with no crates.io reachability requirement.
+
+[[bin]]
+name = "conformance"
+path = "src/main.rs"
+
+[profile.release]
+debug = false

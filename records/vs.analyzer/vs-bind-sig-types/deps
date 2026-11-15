@@ -1,0 +1,14 @@
++
+<
+=
+form-count
+form-nth
+form-vector?
+vs.analyzer/accumulator-2
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/vs-bind-sig-arity
+vs.analyzer/vs-bind-type-name
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

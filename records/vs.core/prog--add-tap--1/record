@@ -1,0 +1,19 @@
+vs-record 1
+name vs.core/prog--add-tap--1
+source src/vs/core.vs
+span sha256:02cc7b16f3407e99820c588efe19f1b8f8d4780299d11efed7f4f7ebe521bc1d 140
+module fn fn.wasm sha256:69bdf83986f6ab4a557977cfc43458a0b658d6831655826bd026bfad9dd51035 512 kind=1
+module clo-1c3a52c5df2669b3 clo-1c3a52c5df2669b3.wasm sha256:edf8f1d619b7b2081499a5f7043f69c757dbc62c4fbd72d91905ab3d6e102765 688 kind=1 cid=clo-1c3a52c5df2669b3 capc=1 argc=1
+leaf fn 0 " vs-taps"
+leaf fn 1 "vs.core/rt-vec0"
+leaf fn 2 "vs.core/prog-h-place"
+leaf fn 3 "clo-1c3a52c5df2669b3"
+leaf fn 4 "vs.core/prog-h-place-swap!"
+leaf clo-1c3a52c5df2669b3 0 "vs.core/rt-vcount"
+leaf clo-1c3a52c5df2669b3 1 "vs.core/rt-seqat"
+leaf clo-1c3a52c5df2669b3 2 "values-equal"
+leaf clo-1c3a52c5df2669b3 3 "vs.core/rt-vconj"
+inline vs.core/prog-h-tap-index
+inline vs.core/prog-h-taps-place
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

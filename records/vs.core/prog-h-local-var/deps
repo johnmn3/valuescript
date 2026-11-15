@@ -1,0 +1,6 @@
+vs.core/rt-gensym-next
+vs.core/rt-scat
+vs.core/rt-str1
+vs.core/rt-var-flags-swap!
+vs.core/rt-var-named
+vs.macros/defn-core

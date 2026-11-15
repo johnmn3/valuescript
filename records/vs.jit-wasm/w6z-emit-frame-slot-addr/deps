@@ -1,0 +1,17 @@
+*
++
+=
+vs.jit-wasm/call-arg
+vs.jit-wasm/ir-lit-int
+vs.jit-wasm/ir-lit-kind
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w5-i32-scratch
+vs.jit-wasm/w6-emit-host-operand-unboxed
+vs.jit.wasm-builder/i32-add
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-shl
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/local-tee
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core

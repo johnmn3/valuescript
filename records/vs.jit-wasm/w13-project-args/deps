@@ -1,0 +1,8 @@
+<
+inc
+vs.jit-wasm/-vconj
+vs.jit-wasm/-vempty
+vs.jit-wasm/call-arg
+vs.jit-wasm/ir-call-argc
+vs.jit-wasm/w13-project
+vs.macros/defn-core

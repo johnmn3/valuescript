@@ -1,0 +1,6 @@
+vs.core/-c2-get3
+vs.core/rt-aget1
+vs.core/rt-coll-map-has?
+vs.core/rt-map?
+vs.core/rt-nil
+vs.macros/defn-core

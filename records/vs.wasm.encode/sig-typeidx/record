@@ -1,0 +1,36 @@
+vs-record 1
+name vs.wasm.encode/sig-typeidx
+source src/vs/wasm/encode.vs
+span sha256:fb8d8fd52dd87d5406fcd4824eadb0db589b8982d1da0f24e35ba1cf3e9ea56e 627
+module fn fn.wasm sha256:8d5ae31599ca4b374fae8b5f8882a458e19aab6adb8fe5f950435c29e222f5f4 2440 kind=1
+module clo-7ec81934e8a114fd clo-7ec81934e8a114fd.wasm sha256:243c23d5ad2261029c1eb09222616fb52017fe10bb3fcf8985489a43f54c3bbd 356 kind=1 cid=clo-7ec81934e8a114fd capc=0 argc=1
+leaf fn 0 "\x02:i32"
+leaf fn 1 "values-equal"
+leaf fn 2 "a function returning "
+leaf fn 3 "str"
+leaf fn 4 "vs.wasm.backend/gap-mode"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "vs.wasm.backend/gap-why?"
+leaf fn 8 "UNI-GAP vs.wasm.encode:"
+leaf fn 9 "println"
+leaf fn 10 "vs.jit-wasm/emit-gap"
+leaf fn 11 "\x02:encode"
+leaf fn 12 "vs.wasm.encode: "
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.compiler-utils/form-count"
+leaf fn 16 "vs.compiler-utils/form-nth"
+leaf fn 17 "\x02:f64"
+leaf fn 18 "clo-7ec81934e8a114fd"
+leaf fn 19 "vs.compiler-utils/form-every?"
+leaf fn 20 "signature "
+leaf fn 21 "pr-str"
+leaf fn 22 "vs.jit.runtime-abi/wuni-arity-typeidx"
+leaf fn 23 "a function of "
+leaf fn 24 " params"
+leaf clo-7ec81934e8a114fd 0 "\x02:i32"
+leaf clo-7ec81934e8a114fd 1 "values-equal"
+inline vs.wasm.encode/refuse!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

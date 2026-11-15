@@ -1,0 +1,64 @@
+vs-record 1
+name vs.wasm.encode/onedefn
+source src/vs/wasm/encode.vs
+span sha256:a17c522f0f44366dc2adf6706c7866c483f38eff693950b41ea1876ca5aacc60 2345
+module fn fn.wasm sha256:87f14f0484224ed9b7697f6421b064803246b3b69d5e166a23ef42d6091c4a7c 7871 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.compiler-utils/dsl-form?"
+leaf fn 2 "vs.compiler-utils/form-count"
+leaf fn 3 "vs.form-runtime/formNth"
+leaf fn 4 "\x01wasm\x00defn"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x01wasm\x00defn-"
+leaf fn 7 "kernel-onedefn: <defn> holds no wasm/defn"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.wasm.encode/ctx-info"
+leaf fn 10 "vs.wasm.encode/walk"
+leaf fn 11 "count"
+leaf fn 12 "conj"
+leaf fn 13 "vs.wasm.encode/callees"
+leaf fn 14 "vs.wasm.encode/ks-shims"
+leaf fn 15 "vs.core/rt-supersede"
+leaf fn 16 "vs.wasm.encode/csig"
+leaf fn 17 "vs.wasm.encode/defn-sig"
+leaf fn 18 "vs.wasm.encode/decls"
+leaf fn 19 "vs.wasm.encode/tag-sigs"
+leaf fn 20 "vs.wasm.encode/type-list"
+leaf fn 21 "vs.compiler-utils/acc"
+leaf fn 22 "vs.compiler-utils/acc+"
+leaf fn 23 "vs.compiler-utils/acc-list"
+leaf fn 24 "identity"
+leaf fn 25 "vs.wasm.encode/fn-rows"
+leaf fn 26 "vs.wasm.encode/module-cx"
+leaf fn 27 "vs.wasm.encode/encode-body"
+leaf fn 28 "vs.wasm.encode/mem-imp"
+leaf fn 29 "vs.wasm.encode/table-imps"
+leaf fn 30 "vs.wasm.encode/shim-imps"
+leaf fn 31 "vs.wasm.encode/call-imps"
+leaf fn 32 "vs.wasm.encode/global-imps"
+leaf fn 33 "vs.wasm.encode/tag-imps"
+leaf fn 34 "vs.wasm.encode/assemble"
+leaf fn 35 "ONEDEFN "
+leaf fn 36 "name"
+leaf fn 37 " "
+leaf fn 38 " B \xc2\xb7 funcs "
+leaf fn 39 " \xc2\xb7 globals "
+leaf fn 40 " \xc2\xb7 tags "
+leaf fn 41 " \xc2\xb7 tables "
+leaf fn 42 " \xc2\xb7 K1"
+leaf fn 43 " \xc2\xb7 K0"
+leaf fn 44 ""
+leaf fn 45 "str"
+inline vs.wasm.encode/call-sigs
+inline vs.wasm.encode/column
+inline vs.wasm.encode/conj-all
+inline vs.wasm.encode/defn?
+inline vs.wasm.encode/distinct-in-order
+inline vs.wasm.encode/fnth
+inline vs.wasm.encode/lst
+inline vs.wasm.encode/reach-of
+inline vs.wasm.encode/shim-names
+inline vs.wasm.encode/shim-sigs
+inline vs.wasm.encode/strv
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

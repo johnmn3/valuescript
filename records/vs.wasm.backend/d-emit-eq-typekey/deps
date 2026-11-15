@@ -1,0 +1,16 @@
+vs.compiler-utils/dsl-list2
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/dsl-list4
+vs.compiler-utils/dsl-list6
+vs.compiler-utils/pair
+vs.jit-wasm/call-arg
+vs.jit-wasm/w5-eq-arm-fi
+vs.macros/defn-core
+vs.wasm.backend/call-fi
+vs.wasm.backend/d-eq-emit-bad?
+vs.wasm.backend/d-eq-emit-finish
+vs.wasm.backend/d-eq-emit-host-leg
+vs.wasm.backend/d-eq-emit-safe?
+vs.wasm.backend/d-eq-emit-word-eq
+vs.wasm.backend/d-host-operand
+vs.wasm.backend/host-type

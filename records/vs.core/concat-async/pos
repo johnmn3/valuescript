@@ -1,0 +1,17 @@
+== fn
+vs-pos 1 relative
+376 2 2 22 2 30
+383 2 2 12 2 31 vs.core/async-st
+414 2 2 3 6 66
+423 2 3 9 3 36 vs.core/async-st-put!
+456 2 3 5 6 65
+457 2 4 9 4 32 vs.core/async-st-put!
+459 2 -18 19 -18 38 vs.core/async-iterable?
+468 2 4 9 4 32 vs.core/async-st-put!
+492 2 3 5 6 65
+493 2 -22 17 -22 30
+528 2 3 5 6 65
+529 2 6 9 6 64
+531 2 6 33 6 63
+541 2 6 9 6 64
+548 0 0 0 0 0

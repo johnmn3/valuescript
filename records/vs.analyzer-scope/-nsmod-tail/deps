@@ -1,0 +1,5 @@
+nil?
+vs.analyzer-scope/frame-set-slot-int
+vs.analyzer-scope/frame-set-slot-offset
+vs.analyzer-scope/frame-set-slot-string
+vs.macros/defn-core

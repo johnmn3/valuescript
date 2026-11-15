@@ -1,0 +1,15 @@
++
+<=
+str
+vs.macros/defn-core
+vs.reader/__vs-toJsForm
+vs.reader/make-list
+vs.reader/make-vector
+vs.reader/reader-accum-new
+vs.reader/reader-accum-push
+vs.reader/reader-symbol
+vs.reader/vs-check-arg-literals
+vs.reader/vs-find-max-arg
+vs.reader/vs-has-bare-percent?
+vs.reader/vs-has-rest-arg?
+vs.reader/vs-read-list

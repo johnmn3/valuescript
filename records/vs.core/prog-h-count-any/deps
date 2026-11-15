@@ -1,0 +1,9 @@
++
+vs.core/prog--counted?--1
+vs.core/prog--next
+vs.core/prog--seq
+vs.core/prog-h-coll-count
+vs.core/rt-nil?
+vs.core/rt-text-count
+vs.core/rt-text?
+vs.macros/defn-core

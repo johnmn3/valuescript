@@ -1,0 +1,69 @@
+vs-record 1
+name vs.macros/expand-deftype-leg-kh*
+source src/vs/macros.vs
+span sha256:b63dd79e64c592f302b17e62633b5787a1ae0f8c79b214a4c9a6dcae40168219 4569
+module fn fn.wasm sha256:2fdd4aaec5f6b3ad43f3f50c7337c880ee186c43280230b441ff4824df574675 13764 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.macros/-leg-field-names"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "prog-h-field-cell"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.macros/-leg-layout"
+leaf fn 7 "vs.core/rt-type-word"
+leaf fn 8 "vs.macros/-tail-of"
+leaf fn 9 "vs.macros/-leg-field-impls-l"
+leaf fn 10 "--vs-new"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs-type"
+leaf fn 14 "vs.reader-host/keyword"
+leaf fn 15 "vs.kernel-collections/reader_accum_new"
+leaf fn 16 "vs.kernel-collections/reader_accum_push"
+leaf fn 17 "vs.macros/-leg-coerce"
+leaf fn 18 "vs.form-runtime/isVector"
+leaf fn 19 "vs.form-runtime/isList"
+leaf fn 20 "vs.form-runtime/makeList"
+leaf fn 21 "def"
+leaf fn 22 "prog-h-type-def!"
+leaf fn 23 "vs.core"
+leaf fn 24 "do"
+leaf fn 25 "--vs-shape"
+leaf fn 26 "prog-h-type-shape!"
+leaf fn 27 "vs.form-runtime/makeVector"
+leaf fn 28 "vs.macros/-leg-hint-codes"
+leaf fn 29 "defn"
+leaf fn 30 "vs.macros/-leg-slab-body"
+leaf fn 31 "rt-typed-t"
+leaf fn 32 "vs.reader-host/makeMap"
+leaf fn 33 "->"
+leaf fn 34 "m__vsrec"
+leaf fn 35 "e__vsrec"
+leaf fn 36 "--vs-new-ext"
+leaf fn 37 "prog-h-rec-ext"
+leaf fn 38 "extend-type"
+leaf fn 39 "clojure.core"
+leaf fn 40 "vs-inline"
+leaf fn 41 "vs.macros/-acc-push"
+leaf fn 42 "vs.macros/-make-list"
+inline vs.macros/-acc-into
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-acc1
+inline vs.macros/-acc2
+inline vs.macros/-acc3
+inline vs.macros/-core-sym
+inline vs.macros/-kw
+inline vs.macros/-leg-in?
+inline vs.macros/-leg-slab?
+inline vs.macros/-leg-syms
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-make-list
+inline vs.macros/-make-map
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

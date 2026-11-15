@@ -1,0 +1,5 @@
+vs.ir/__vs-irFnCreate
+vs.ir/__vs-irFnParams
+vs.ir/ir-fn-meta
+vs.ir/vs-emit-ir-inner
+vs.macros/defn-core

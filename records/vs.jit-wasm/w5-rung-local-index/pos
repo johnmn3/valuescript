@@ -1,0 +1,11 @@
+== fn
+vs-pos 1 relative
+341 2 2 14 2 34 vs.jit-wasm/ir-local-slot
+355 2 2 3 3 89
+357 2 3 9 3 35
+448 2 3 5 3 88
+450 2 3 36 3 64 vs.jit-wasm/w5-guard-alias
+671 2 3 5 3 88
+719 2 3 65 3 87
+730 2 3 5 3 88
+731 0 0 0 0 0

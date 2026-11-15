@@ -1,0 +1,8 @@
+not
+vs.core/-c2-get3
+vs.core/prog-h-cast-error
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-set?
+vs.macros/defn-core

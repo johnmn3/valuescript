@@ -1,0 +1,11 @@
+== fn
+vs-pos 1 relative
+345 2 2 7 2 31 vs.core/array-some-async
+888 2 2 3 4 31
+890 2 3 5 3 25
+899 2 2 3 4 31
+900 2 -3 11 -3 43 vs.core/async-iterable?
+906 2 -5 5 -1 26
+910 2 -3 11 -3 43 vs.core/async-iterable?
+917 2 2 3 4 31
+918 0 0 0 0 0

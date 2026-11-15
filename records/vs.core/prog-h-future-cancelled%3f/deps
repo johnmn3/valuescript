@@ -1,0 +1,7 @@
+=
+vs.core/prog-h-vfuture-slot
+vs.core/prog-h-vfuture-slot-poll
+vs.core/prog-h-vfuture-status
+vs.core/prog-h-vfuture?
+vs.core/rt-nil?
+vs.macros/defn-core

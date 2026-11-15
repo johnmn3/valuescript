@@ -1,0 +1,4 @@
+vs.jit-wasm/-wcnm
+vs.jit-wasm/call-core-name
+vs.macros/defn-core
+vs.wasm.backend/d-emit-call-cmp

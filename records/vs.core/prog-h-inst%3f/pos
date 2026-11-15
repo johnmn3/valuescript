@@ -1,0 +1,22 @@
+== fn
+vs-pos 1 relative
+339 2 2 7 2 18
+411 2 -11 11 -11 31
+416 2 -8 35 -8 48
+423 2 2 7 2 18
+428 2 2 3 2 103
+430 2 2 23 2 37
+465 2 -9 15 -9 67 vs.core/prog-h-print-text-seq?
+490 2 -13 9 -13 21
+495 2 -9 15 -9 67 vs.core/prog-h-print-text-seq?
+502 2 -9 73 -9 125 vs.core/prog-h-print-text-seq?
+514 2 -9 15 -9 67 vs.core/prog-h-print-text-seq?
+516 2 2 23 2 37
+519 2 -10 13 -10 53
+526 2 2 47 2 77
+534 2 -10 9 -8 50
+541 2 2 47 2 77
+548 2 -8 11 -8 49 vs.core/prog-h-print-text-seq?
+560 2 -10 13 -10 53
+561 2 2 3 2 103
+567 0 0 0 0 0

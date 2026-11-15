@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit-wasm/lit-float
+source src/vs/jit_wasm.vs
+span sha256:5321e698a09dc761dfbfd6e798802074688719d59a614ccc34f11bd7b0d784ec 761
+module fn fn.wasm sha256:6f2f174b95e93d9319b7b310712514b2ff3e7b66a3493a7d1a17a3fc1560485e 2964 kind=1
+leaf fn 0 "value"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "valueHi"
+leaf fn 3 "values-equal"
+inline vs.jit-wasm/w9e-pow2
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,6 @@
+=
+vs.analyzer/wit-kind
+vs.analyzer/wit-name
+vs.analyzer/wit-primitive?
+vs.macros/and-core
+vs.macros/defn-core

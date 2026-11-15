@@ -1,0 +1,7 @@
+not
+vs.form-runtime/isVector
+vs.macros/-fnth
+vs.macros/-list2
+vs.macros/-throw-err
+vs.macros/defn-core
+vs.macros/for-emit-bind

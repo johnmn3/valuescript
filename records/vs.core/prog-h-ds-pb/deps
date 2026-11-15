@@ -1,0 +1,11 @@
+vs.core/prog-h-ds-pmap
+vs.core/prog-h-ds-pvec
+vs.core/prog-h-pred-vec?
+vs.core/prog-h-str1
+vs.core/prog-h-throwable
+vs.core/rt-map?
+vs.core/rt-scat
+vs.core/rt-set?
+vs.core/rt-sym?
+vs.core/rt-vconj
+vs.macros/defn-core

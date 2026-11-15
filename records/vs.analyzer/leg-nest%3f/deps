@@ -1,0 +1,13 @@
+>
+form-count
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer/leg-assoc-odd?
+vs.analyzer/leg-nest-cut
+vs.analyzer/scope-local
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

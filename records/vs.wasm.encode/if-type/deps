@@ -1,0 +1,12 @@
+nil?
+not
+vs.compiler-utils/form-nth
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.wasm.encode/ftype
+vs.wasm.encode/no-fall-through?
+vs.wasm.encode/number-form?
+vs.wasm.encode/refuse!
+vs.wasm.encode/widen

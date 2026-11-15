@@ -1,0 +1,17 @@
+<
+=
+inc
+vs.compiler-utils/acc
+vs.compiler-utils/acc+
+vs.compiler-utils/acc-list
+vs.compiler-utils/pair-form
+vs.jit-wasm/call-arg
+vs.jit-wasm/ir-call-argc
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w5-rung-local-index
+vs.macros/defn-core
+vs.wasm.backend/cx-mb
+vs.wasm.backend/d-box-local
+vs.wasm.backend/d-emit-as-boxed
+vs.wasm.backend/host-type
+vs.wasm.backend/lsym

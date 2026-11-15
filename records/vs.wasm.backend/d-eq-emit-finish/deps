@@ -1,0 +1,6 @@
+vs.compiler-utils/dsl-list1
+vs.compiler-utils/dsl-list2
+vs.jit-wasm/boxbool-fi
+vs.macros/defn-core
+vs.wasm.backend/call-fi
+vs.wasm.backend/cx-mb

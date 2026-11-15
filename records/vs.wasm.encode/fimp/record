@@ -1,0 +1,20 @@
+vs-record 1
+name vs.wasm.encode/fimp
+source src/vs/wasm/encode.vs
+span sha256:d9a59e4d42ff2f1f2356d028e33ca740ed9d7a8c0eb0f7337815d347ed4e1eed 100
+module fn fn.wasm sha256:4d91a6bfec0f7e80ce7b556b3e9a80dad30bc7bdf7cff1a91a4a734dfc531969 1025 kind=1
+leaf fn 0 "vs.wasm.encode/name-bytes"
+leaf fn 1 "vs.wasm.encode/od-byte-state"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "second"
+leaf fn 5 "aget"
+leaf fn 6 "vs.wasm.encode/od-uleb"
+leaf fn 7 "count"
+leaf fn 8 "nth"
+leaf fn 9 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 10 "vs.wasm.encode/__vs-rt-strput"
+inline vs.wasm.encode/bcat
+inline vs.wasm.encode/od-byte-str
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

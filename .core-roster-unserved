@@ -1,0 +1,69 @@
+# vs/.core-roster-unserved — the roster rows scripts/check-core-roster cannot name a server for by its static layers (a core.vs
+# member, a program-runtime export, a macro/intern/ground string or a vs.core rewrite arm). One row per line, tab separated:
+#   <name> <verdict> <the probe's output>
+# verdict: `no-member`  calling the name once in a bare program is a RUN-TRIP naming it: no corpus member serves it (an open defect:
+#                        write the member, or remove the row so the call is a compile-time "Unable to resolve symbol");
+#          `resolves`   the call reaches a row (output is its result or its ArityException/other error): a table the static layers
+#                        do not read serves it (dynamic vars, class names, the `nnext` rewrite family, clojure.test's stub).
+# Probed 2026-10-14 ET on the committed builder (chain10's): `vs -e "(<name> nil)"`, `(println (type <name>))` for a `*var*`,
+# `(println (str <name>))` for a class name; the script's own STALE rule keeps the list shrinking.
+nnext	resolves	(nil: the call answered, nothing printed)
+take-last	resolves	RUN-TRIP form 0 throw {:vs-type "clojure.lang.ArityException", :message "Wrong number of args (1) passed to a fn"}
+truth_	no-member	RUN-TRIP form 0 truth_
+js->clj	no-member	RUN-TRIP form 0 js->clj
+clj->js	no-member	RUN-TRIP form 0 clj->js
+wasm-load-bytes	no-member	RUN-TRIP form 0 wasm-load-bytes
+wasm-load-exports	no-member	RUN-TRIP form 0 wasm-load-exports
+wasm-get-instance	no-member	RUN-TRIP form 0 wasm-get-instance
+wasm-call	no-member	RUN-TRIP form 0 wasm-call
+wasm-exports	no-member	RUN-TRIP form 0 wasm-exports
+wasm-get-instance-with-memory	no-member	RUN-TRIP form 0 wasm-get-instance-with-memory
+wasm-alloc-memory	no-member	RUN-TRIP form 0 wasm-alloc-memory
+wasm-memory-of	no-member	RUN-TRIP form 0 wasm-memory-of
+wasm-memory-bytes	no-member	RUN-TRIP form 0 wasm-memory-bytes
+wasm-memory-write-bytes	no-member	RUN-TRIP form 0 wasm-memory-write-bytes
+wasm-memory-read-bytes	no-member	RUN-TRIP form 0 wasm-memory-read-bytes
+wasm-memory-encode-utf8	no-member	RUN-TRIP form 0 wasm-memory-encode-utf8
+wasm-memory-decode-utf8	no-member	RUN-TRIP form 0 wasm-memory-decode-utf8
+wasm-memory-write-u32-array	no-member	RUN-TRIP form 0 wasm-memory-write-u32-array
+wasm-memory-read-u32-array	no-member	RUN-TRIP form 0 wasm-memory-read-u32-array
+wasm-memory-write-s32-array	no-member	RUN-TRIP form 0 wasm-memory-write-s32-array
+wasm-memory-read-s32-array	no-member	RUN-TRIP form 0 wasm-memory-read-s32-array
+wasm-memory-write-f64-array	no-member	RUN-TRIP form 0 wasm-memory-write-f64-array
+wasm-memory-read-f64-array	no-member	RUN-TRIP form 0 wasm-memory-read-f64-array
+clojure.lang.BigInt	resolves	class clojure.lang.BigInt
+*test-results*	resolves	class clojure.lang.AFunction
+use-fixtures	no-member	RUN-TRIP form 0 use-fixtures
+nthnext	resolves	RUN-TRIP form 0 throw {:vs-type "clojure.lang.ArityException", :message "Wrong number of args (1) passed to a fn"}
+nthrest	resolves	RUN-TRIP form 0 throw {:vs-type "clojure.lang.ArityException", :message "Wrong number of args (1) passed to a fn"}
+cljs.core.UUID	resolves	class cljs.core.UUID
+*print-length*	resolves	
+*print-level*	resolves	
+*print-meta*	resolves	class java.lang.Boolean
+*print-readably*	resolves	class java.lang.Boolean
+*print-dup*	resolves	class java.lang.Boolean
+*print-namespace-maps*	resolves	class java.lang.Boolean
+*flush-on-newline*	resolves	class java.lang.Boolean
+*read-eval*	resolves	class java.lang.Boolean
+*compile-files*	resolves	class java.lang.Boolean
+*compile-path*	resolves	class java.lang.String
+*allow-unresolved-vars*	resolves	class java.lang.Boolean
+*verbose-defrecords*	resolves	class java.lang.Boolean
+*use-context-classloader*	resolves	class java.lang.Boolean
+*suppress-read*	resolves	
+*math-context*	resolves	
+*data-readers*	resolves	class clojure.lang.PersistentArrayMap
+*default-data-reader-fn*	resolves	
+*unchecked-math*	resolves	class java.lang.Boolean
+*warn-on-reflection*	resolves	class java.lang.Boolean
+*agent*	resolves	
+*file*	resolves	class java.lang.String
+*source-path*	resolves	class java.lang.String
+*repl*	resolves	class java.lang.Boolean
+*err*	resolves	class java.lang.Object
+*in*	resolves	class java.lang.Object
+*loaded-libs*	resolves	class clojure.lang.Ref
+*2	resolves	
+*3	resolves	
+*e	resolves	
+*clojure-version*	resolves	class clojure.lang.PersistentArrayMap

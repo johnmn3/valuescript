@@ -1,0 +1,6 @@
+vs.macros/-empty-locals
+vs.macros/-js-get
+vs.macros/-truthy?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/purity-infer

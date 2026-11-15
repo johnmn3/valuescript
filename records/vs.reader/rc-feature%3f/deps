@@ -1,0 +1,9 @@
+=
+deref
+nil?
+vs.macros/defn-core
+vs.macros/or-core
+vs.reader/rc-dialect
+vs.reader/rc-feature-in?
+vs.reader/rc-features
+vs.reader/rc-mode

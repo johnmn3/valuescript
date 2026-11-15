@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/vs-range_
+source src/vs/core.vs
+span sha256:a0e2d77af631aba8fae4b0659f7a2e8ff5d2362b4e35d1854eb227f53a6ea20e 481
+module fn fn.wasm sha256:12707cde4b78ebf0385574aa5eec7f4585495532b3a29aa372d2bfc6ee2ce644 899 kind=1
+module clo-31ee8f5cbf6a156e clo-31ee8f5cbf6a156e.wasm sha256:985757e127bea1bcca8711118c051fe197c349190ea04193c49bce5a42f12e85 400 kind=1 cid=clo-31ee8f5cbf6a156e capc=0 argc=1
+leaf fn 0 "alength"
+leaf fn 1 "values-equal"
+leaf fn 2 "clo-31ee8f5cbf6a156e"
+leaf fn 3 "vs.core/vs-iterate_"
+leaf fn 4 "aget"
+leaf fn 5 "vs.core/vs-range--bounded"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

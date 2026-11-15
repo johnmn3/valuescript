@@ -1,0 +1,9 @@
+vs.core/prog--first
+vs.core/prog--next
+vs.core/prog--seq
+vs.core/prog-h-arr-store
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-arr-kind!
+vs.core/rt-nil?
+vs.macros/defn-core

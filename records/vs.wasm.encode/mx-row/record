@@ -1,0 +1,29 @@
+vs-record 1
+name vs.wasm.encode/mx-row
+source src/vs/wasm/encode.vs
+span sha256:ab030b19a50da66da67333fe741917dbe784655392c96fe707e869bf4a6a0ee9 377
+module fn fn.wasm sha256:7be1106f5ad00a59ca0749a4db96bb760e11085017eb616655bb0f7d50a4974e 1469 kind=1
+leaf fn 0 "vs.compiler-utils/dsl-list0"
+leaf fn 1 "vs.compiler-utils/dsl-list3"
+leaf fn 2 "vs.compiler-utils/form-nth-or"
+leaf fn 3 "vs.compiler-utils/form-nth"
+leaf fn 4 "vs.compiler-utils/form-count"
+leaf fn 5 "values-equal"
+leaf fn 6 " "
+leaf fn 7 "str"
+leaf fn 8 "vs.wasm.backend/gap-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.wasm.backend/gap-why?"
+leaf fn 12 "UNI-GAP vs.wasm.encode:"
+leaf fn 13 "println"
+leaf fn 14 "vs.jit-wasm/emit-gap"
+leaf fn 15 "\x02:encode"
+leaf fn 16 "vs.wasm.encode: "
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
+leaf fn 19 "vs.compiler-utils/dsl-list2"
+inline vs.wasm.encode/refuse!
+inline vs.wasm.encode/st-mx
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

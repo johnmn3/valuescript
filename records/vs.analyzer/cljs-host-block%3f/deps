@@ -1,0 +1,14 @@
+=
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+string-starts-with?
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/nsc-resolve
+vs.analyzer/cljs-core-alias?
+vs.analyzer/cljs-core-protocol?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

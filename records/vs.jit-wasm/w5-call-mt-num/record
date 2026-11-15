@@ -1,0 +1,48 @@
+vs-record 1
+name vs.jit-wasm/w5-call-mt-num
+source src/vs/jit_wasm.vs
+span sha256:543f01574c3324d60009b3d960a890ab4a7ca640b3f0796184a9ebbd03b63873 4965
+module fn fn.wasm sha256:eb24faba8af449304e75631794947d022a7f7301c5011d2352d9b385b3d4c6b4 7410 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/w5-compare?"
+leaf fn 5 "vs.jit-wasm/w5-rung-test?"
+leaf fn 6 "="
+leaf fn 7 "not="
+leaf fn 8 "vs.jit-wasm/w5-env-get"
+leaf fn 9 "vs.jit-wasm/w6-mt-host"
+leaf fn 10 "vs.jit-wasm/w13-expr-mt"
+leaf fn 11 "vs.jit-wasm/w5-value-mt"
+leaf fn 12 "kind"
+leaf fn 13 "not"
+leaf fn 14 "/"
+leaf fn 15 "vs.jit-wasm/w5-bitwise?"
+leaf fn 16 "greater-or-equal"
+leaf fn 17 "vs.jit-wasm/w5-arith?"
+leaf fn 18 "*"
+leaf fn 19 "vs.jit-wasm/w5-mul-rt-n"
+leaf fn 20 "vs.jit-wasm/w5-arith-rt-n"
+leaf fn 21 "inc"
+leaf fn 22 "dec"
+leaf fn 23 "vs.jit-wasm/w5-unary-rt"
+leaf fn 24 "-"
+leaf fn 25 "to-int32"
+leaf fn 26 "vs.jit-wasm/str-idem-arg?"
+leaf fn 27 "cursor-peek-byte"
+leaf fn 28 "cursor-advance-byte"
+leaf fn 29 "cursor-pos"
+leaf fn 30 "cursor-at-end?"
+leaf fn 31 "int-max"
+leaf fn 32 "js-nan?"
+leaf fn 33 "quote-finite?"
+leaf fn 34 "vs.jit-wasm/w5-call-mt-pred"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/expr-machine-type
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-lit-kind
+inline vs.jit-wasm/w5-cursor-fi
+inline vs.jit-wasm/w5-uni-env?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

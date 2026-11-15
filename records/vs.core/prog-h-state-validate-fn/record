@@ -1,0 +1,29 @@
+vs-record 1
+name vs.core/prog-h-state-validate-fn
+source src/vs/core.vs
+span sha256:768d7af2176db63d209d8a30758d0af9c7376ca8aa7d934703c76d7e4a795b22 183
+module fn fn.wasm sha256:44b3b915855b941f4f804d1de8be0ca90e935a14f51693ea131299d706bed202 593 kind=1
+module clo-e82f56715d427d6a clo-e82f56715d427d6a.wasm sha256:14105b36d0f0ea16b463967b26f70aa53da23214d5944adaf7053db111e57edf 1255 kind=1 cid=clo-e82f56715d427d6a capc=0 argc=2
+leaf fn 0 " vs-try-validate"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "clo-e82f56715d427d6a"
+leaf fn 4 "vs.core/rt-var-put-absent!"
+leaf clo-e82f56715d427d6a 0 "validator"
+leaf clo-e82f56715d427d6a 1 "vs.core/rt-atom-meta-get"
+leaf clo-e82f56715d427d6a 2 "vs.core/rt-nil?"
+leaf clo-e82f56715d427d6a 3 "vs.core/rt-clo-name"
+leaf clo-e82f56715d427d6a 4 "vs.core/rt-raw?"
+leaf clo-e82f56715d427d6a 5 "vs.core/rt-str?"
+leaf clo-e82f56715d427d6a 6 "vs.core/prog-h-state-a2-name"
+leaf clo-e82f56715d427d6a 7 "vs.core/prog-h-state-pure-name?"
+leaf clo-e82f56715d427d6a 8 "vs.core/rt-atom-mark!"
+leaf clo-e82f56715d427d6a 9 "vs.core/rt-call1"
+leaf clo-e82f56715d427d6a 10 "vs.core/rt-truthy?"
+leaf clo-e82f56715d427d6a 11 "java.lang.IllegalStateException"
+leaf clo-e82f56715d427d6a 12 "Validator rejected reference state"
+leaf clo-e82f56715d427d6a 13 "vs.core/prog-h-throwable"
+leaf clo-e82f56715d427d6a 14 "throw-error"
+inline vs.core/prog-h-state-validate
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

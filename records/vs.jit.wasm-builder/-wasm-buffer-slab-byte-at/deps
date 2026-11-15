@@ -1,0 +1,6 @@
+bit-and
+bit-shift-right
+vs.jit.wasm-builder/-wasm-buffer-slab-chunk-at
+vs.jit.wasm-builder/-wasm-buffer-word-byte
+vs.jit.wasm-builder/frame-slot-int
+vs.macros/defn-core

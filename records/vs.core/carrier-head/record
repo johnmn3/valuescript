@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/carrier-head
+source src/vs/core.vs
+span sha256:1c678422eb02d37979820ead76bd79c99e30c179a00076ae9e770e391af3786d 88
+module fn fn.wasm sha256:18327fa4ff40746709459897d3403b11240117e7c233dd48616c53fe1a0bc807 813 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/lazy-force"
+inline vs.core/lazy-realize
+inline vs.core/lazy-seq?
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

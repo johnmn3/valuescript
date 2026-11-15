@@ -1,0 +1,18 @@
+java adapter conformance — 2026-10-25T05:14:42+00:00 — box: htch-runtime
+openjdk version "21.0.7" 2025-04-15 LTS
+compiler: javac 25.0.4.1 (--release 21)
+compiled
+--- JMH -prof gc (in-process, -f 0: the sandbox proxy hijacks the hostname-loopback the fork link needs) ---
+JmhKnownAlloc.allocOp                     thrpt    5     5553.966 ± 4536.181   ops/s
+JmhKnownAlloc.allocOp:gc.alloc.rate       thrpt    5     5281.672 ± 4303.977  MB/sec
+JmhKnownAlloc.allocOp:gc.alloc.rate.norm  thrpt    5  1002017.263 ±    0.848    B/op
+JmhKnownAlloc.allocOp:gc.count            thrpt    5       97.000             counts
+JmhKnownAlloc.allocOp:gc.time             thrpt    5      566.000                 ms
+--- JFR standalone (300 ops, in-process windowed recording) ---
+OPS=300 PREDICTED_PER_OP=1002016 PREDICTED_TOTAL=300604800 WALL_MS=1058 THREAD_ALLOC_DELTA=300604960 SINK0=0
+SAMPLE_EVENTS=360 SAMPLE_WEIGHT_SUM=186578000 INTLAB_EVENTS=684 INTLAB_TLAB_SUM=300348192 INTLAB_ALLOC_SUM=6830968 OUTTLAB_EVENTS=347 OUTTLAB_ALLOC_SUM=3475552 JFR_TLAB_TOTAL=303823744
+--- Epsilon availability (same workload, no collection) ---
+OPS=300 PREDICTED_PER_OP=1002016 PREDICTED_TOTAL=300604800 WALL_MS=1041 THREAD_ALLOC_DELTA=300604960 SINK0=0
+--- cross-check ---
+{"adapter": "java-jmh+jfr", "language": "java", "adapter_quality": "exact", "alloc_bytes_per_op_jmh": 1002017.263, "alloc_bytes_per_op_jfr": 1012745.8133333334, "jfr_sample_events": 360, "conformance": {"pattern": "op = 100 x byte[10_000] in a holder array (both sources run the same op)", "predicted_bytes_per_op": 1002016, "tolerance_pct": 5.0, "checks": {"jmh_err_pct_vs_predicted": 0.0, "jfr_err_pct_vs_predicted": 1.071, "agreement_err_pct": 1.071, "threadmxbean_diagnostic_bop": 1002016.5333333333, "jfr_sample_weight_bop_rejected": 621926.6666666666, "jfr_sample_weight_err_pct": 37.932}, "verdict": "pass"}, "epsilon_check": {"ran": true, "program_completed": true, "note": "standalone workload completes under Epsilon (no collection) at -Xmx512m"}, "notes": ["JMH gc.alloc.rate.norm can miss allocations from threads that start and die between snapshots (CODETOOLS-7903484); the JFR TLAB-event witness is independent of that path", "JFR figure = (sum of ObjectAllocationInNewTLAB tlabSize + OutsideTLAB allocationSize) / ops \u2014 unsampled events, slack ~2 TLABs", "ObjectAllocationSample weight-sum REJECTED as a witness: measured +5.2%, +12.5%, -39.2% vs the exact counter across three runs of this workload; its figure is kept in the record as jfr_sample_weight_bop_rejected"]}
+crosscheck exit=0

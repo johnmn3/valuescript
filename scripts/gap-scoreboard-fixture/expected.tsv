@@ -1,0 +1,14 @@
+FX-01	L99	unaddressed	closed and shipped	test/vs/pass_test.vs=PASS
+FX-02	L99	partial	closed in source	test-xfail/lane/xfail_test.vs=IN-SOURCE
+FX-03	L99	wrong	open	test/vs/fail_test.vs=FAIL
+FX-04	L99	by-ruling	by ruling	-
+FX-05	L99	partial	open	test/vs/fail_test.vs=FAIL test/vs/pass_test.vs=PASS
+FX-06	L99	test-only	open	test-xfail/lane/unlisted_test.vs=XFAIL
+FX-07	L99	unaddressed	open	no header names it
+FX-08	L99	closed	closed, untested	no header names it
+FX-09	L99	partial	closed and shipped	wasm-threads/tests/progs/mesh_ok.vs=PASS
+FX-10	L99	unaddressed	open	wasm-threads/tests/progs/mesh_x.vs=XFAIL
+C-1	L99	partial	open	no header names it
+C-1	L98	unaddressed	closed and shipped	test/vs/coll_test.vs=PASS
+HOST-01	L97	unaddressed	open	no header names it
+RE-14	L97	partial	open	no header names it

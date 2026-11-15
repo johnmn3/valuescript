@@ -1,0 +1,4 @@
+vs.core/prog-h-pred-uvec?
+vs.core/rt-map?
+vs.core/rt-sorted?
+vs.macros/defn-core

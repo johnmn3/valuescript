@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# check — P-COLL-1's guard (docs/test-plans/collections-test-plan.md §5).
+#
+# The plan specifies P-COLL-1 white-box: a WAT driver linking the kernel's HAMT
+# collision arms (hamt.vs:900-1000) via a test-only export. That export does not
+# exist — the collision arms are (wasm/defn-) private, and neither the committed
+# kernel.wasm nor kernel-k1.wasm exports any of them (both verified 2026-10-11:
+# kernel.wasm exports only memory/_start; kernel-k1.wasm exports no
+# collision_* / coll_* / skip_to_kv). A true 128-bit xxh3_128 collision cannot
+# be forced from VS code either, so no black-box .vs test can trigger a
+# collision node. Per the plan's can't-test list, this degrades to a review
+# guard: the rows below pin the collision section's presence and its load-bearing
+# invariants in hamt.vs, so a future change that deletes or hollows the section
+# fails loudly. The day a test-only export lands, replace this with the WAT
+# driver the plan describes.
+#
+# One PASS / FAIL row per check; exit 0 only when every row passes.
+set -uo pipefail
+cd "$(dirname "$0")"
+VSROOT="$(cd ../../../.. && pwd)"
+H="$VSROOT/src/vs/kernel/wasm/hamt.vs"
+fail=0
+row() { # row <name> <ok: 0|1>
+  if [ "$2" = 0 ]; then echo "PASS  $1"; else echo "FAIL  $1"; fail=1; fi
+}
+have() { # have <name> <ere>
+  grep -qE "$2" "$H"; row "$1" "$?"
+}
+[ -f "$H" ] || { echo "FAIL  hamt.vs not found at $H"; exit 1; }
+
+# the section itself (unit KD 2026-10-07)
+have "COLLISION NODES section present (hamt.vs ~900)" '^[[:space:]]*;; COLLISION NODES'
+# every arm the section header promises
+for arm in make_collision_node_kv alloc_collision_shell coll_put_entry coll_key_before \
+           collision_assoc collision_dissoc collision_split skip_to_kv; do
+  have "arm defined: $arm" "\(wasm/defn-? $arm"
+done
+# ONE CONTENT, ONE BUCKET: a bucket holds exactly the map's keys of its one
+# full 128-bit hash, in key-byte order — the "ahead of VSv1" invariant
+have "ONE-CONTENT-ONE-BUCKET invariant documented" 'ONE CONTENT, ONE BUCKET'
+have "bucket order rule (coll_key_before) documented" 'coll_key_before'
+have "foreign-hash split rule documented" 'collision_split'
+# the tag dispatch: node walkers must handle T_HAMT_NODE_COLLISION, or a bucket
+# is misread as a bitmap node
+n=$(grep -c 'T_HAMT_NODE_COLLISION' "$H")
+[ "$n" -ge 6 ]; row "T_HAMT_NODE_COLLISION dispatched in walkers ($n references)" "$?"
+exit "$fail"

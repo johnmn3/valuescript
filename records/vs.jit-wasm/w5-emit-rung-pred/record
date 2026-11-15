@@ -1,0 +1,18 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-rung-pred
+source src/vs/jit_wasm.vs
+span sha256:3f5d98d40fe2fb8e905e6a2b39af79301090adce157486395771bb8171110311 580
+module fn fn.wasm sha256:89526c825bf584a9244894afdc917f1774f08728b042eddf59ca896ff7395e1b 1536 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "vs.jit-wasm/w5-emit-rung"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 7 "vs.jit.wasm-builder/f64-const"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-i64-const
+inline vs.jit-wasm/w5-op
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

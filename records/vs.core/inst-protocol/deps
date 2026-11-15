@@ -1,0 +1,5 @@
+vs.core/prog-h-inst-proto-new
+vs.core/rt-nil?
+vs.core/rt-var-find
+vs.core/rt-var-set!
+vs.macros/defn-core

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/forms-count
+source src/vs/jit_wasm.vs
+span sha256:db0f5eb0541adf8a4c4c36b76cfbe0b4eff6be3a22f2948b9511d6001000e623 86
+module fn fn.wasm sha256:43a58bfb360a5f855ff9b35c86809765990f7bbdd7dae101339fd01504bf44e5 559 kind=1
+leaf fn 0 "forms"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

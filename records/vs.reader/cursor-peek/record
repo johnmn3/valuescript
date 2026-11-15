@@ -1,0 +1,10 @@
+vs-record 1
+name vs.reader/cursor-peek
+source src/vs/reader.vs
+span sha256:06ef58cf70d695cc1abeaf11a1ac834c308272c0e0b8e5fc9731683b06594083 184
+module fn fn.wasm sha256:5dd065077b29c29c5bb0862efbd8798533a655c776b42c5bfeeb5fa8033aa71d 911 kind=1
+leaf fn 0 "vs.reader/cursor-peek-byte"
+leaf fn 1 "vs.reader/cursor-pos"
+leaf fn 2 "vs.reader/cursor-slice"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

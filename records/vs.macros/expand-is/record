@@ -1,0 +1,29 @@
+vs-record 1
+name vs.macros/expand-is
+source src/vs/macros.vs
+span sha256:8e5c72b0cf9441e8e80828bc5ee01ab2256fc6171e543c9e084af651b9c9eed0 688
+module fn fn.wasm sha256:bc535a13d1c5922645e74e49e18bc8cbc92b8dca4565978e606108f13f34ea37 3434 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "thrown-with-msg?"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "vs.macros/m08-thrown-msg-body"
+leaf fn 7 "vs.macros/m08-thrown-head?"
+leaf fn 8 "default"
+leaf fn 9 "vs.reader-host/keyword"
+leaf fn 10 "vs.macros/-tail-of"
+leaf fn 11 "vs.macros/m08-thrown-body"
+leaf fn 12 "="
+leaf fn 13 "vs.macros/m08-head-named?"
+leaf fn 14 "vs.macros/m08-is-eq"
+leaf fn 15 "vs.macros/m08-guard"
+leaf fn 16 "vs.macros/m08-is-pred"
+leaf fn 17 "vs.macros/m08-is-truthy"
+inline vs.macros/-kw
+inline vs.macros/-val-eq
+inline vs.macros/m08-thrown-msg-head?
+inline vs.macros/m08-thrown-operands
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

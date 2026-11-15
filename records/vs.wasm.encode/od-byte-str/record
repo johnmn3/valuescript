@@ -1,0 +1,12 @@
+vs-record 1
+name vs.wasm.encode/od-byte-str
+source src/vs/wasm/encode.vs
+span sha256:6facf1589bbbfc6fc0c359296286556173cbcc8b0efaeea17ee8d88f80a85a0c 63
+module fn fn.wasm sha256:969eee9c69413a049c5ebf8a3e292777096e52325e502e3e658a02d4ec7dd161 424 kind=1
+leaf fn 0 "vs.wasm.encode/od-byte-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "second"
+leaf fn 4 "aget"
+layout none
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

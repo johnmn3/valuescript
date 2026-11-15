@@ -1,0 +1,4 @@
+vs.ir/__vs-irOff
+vs.ir/__vs-srcPosSet
+vs.ir/not-nil?
+vs.macros/defn-core

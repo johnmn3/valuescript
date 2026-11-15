@@ -1,0 +1,19 @@
+# tool-pair — THE TOOL BUILDER, sourced by byform-link and byform-land (and toolchain/kernel-census): every link,
+# land and cut tool is compiled by the tree's INSTALLED pair (vs/src/vs/kernel/wasm/valuescript{,-core}.wasm — the launcher's own
+# default: no VALUESCRIPT_PATH override) through the launcher's content-keyed tool cache (vs-wasm-leg --tool: the tool's source
+# closure, the builder, the core, the launcher, each by sha256), so a second work dir compiles nothing and a landing that installs
+# a new pair recompiles each tool once. THE BOOTSTRAP IS RETIRED (coordinator D4-59, 2026-10-31, 06:43 ET: "From now cut, link and
+# land tools are built by the SHIPPED pair; D2-9, D4-21, D4-45, D5-41 are void; no cut uses 3967497266143636") by its full gate:
+# the five kernel ports' K1 emits 5/5 = 3967's, wat-port compiled twice to the same sha, repro K1 + K0 rc 0. (Until then this file
+# pinned the bootstrap pair 3967497266143636 at 3319e0a86, D2-9 / D4-21.) The speed gate keeps its own comparison pairs.
+# tool_pair — the directory holding the installed pair (beside this file's tree), or rc 1 when either file is absent: the caller
+# stops, it never falls back to another builder
+tool_pair() {
+  local d; d="$(cd "$(dirname "${BASH_SOURCE[0]}")/../src/vs/kernel/wasm" 2>/dev/null && pwd)" || return 1
+  [ -s "$d/valuescript.wasm" ] && [ -s "$d/valuescript-core.wasm" ] || return 1
+  echo "$d"; }
+# tool_wasm <name> <log> — toolchain/<name>.vs compiled by the installed pair through the launcher's tool cache; its path
+tool_wasm() {
+  local c
+  tool_pair > /dev/null || { echo "the installed pair is absent (src/vs/kernel/wasm/valuescript{,-core}.wasm)" > "$2"; return 1; }
+  c=$(bash "$VS/scripts/vs-wasm-leg" --tool "$1" 2> "$2" | tail -1) && [ -s "$c" ] && echo "$c"; }

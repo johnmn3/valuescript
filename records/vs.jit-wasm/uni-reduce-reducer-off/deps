@@ -1,0 +1,5 @@
+nil?
+vs.jit-wasm/w7i-rd-reducer
+vs.jit-wasm/w7i-wu-reduce
+vs.jit-wasm/wasm-intern-str
+vs.macros/defn-core

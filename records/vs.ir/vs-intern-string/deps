@@ -1,0 +1,5 @@
+vs.ir/__vs-internStringAlloc
+vs.ir/__vs-stringRevGet
+vs.ir/defined?
+vs.ir/vs-seed-string-id
+vs.macros/defn-core

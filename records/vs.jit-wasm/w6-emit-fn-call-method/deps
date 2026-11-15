@@ -1,0 +1,16 @@
++
+-
+<
+inc
+not
+vs.jit-wasm/interop-arg
+vs.jit-wasm/interop-argc
+vs.jit-wasm/ir-interop-target
+vs.jit-wasm/w6-call-pure?
+vs.jit-wasm/w6-emit-host-operand
+vs.jit-wasm/w6-mt-host
+vs.jit-wasm/wcall-fi
+vs.jit.wasm-builder/wasm-buffer-call
+vs.jit.wasm-builder/wasm-buffer-drop
+vs.macros/defn-core
+vs.macros/when-core

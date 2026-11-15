@@ -1,0 +1,11 @@
+vs.core/prog-h-txn-commit
+vs.core/rt-accnew
+vs.core/rt-call0
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-rethrow
+vs.core/rt-thrown?
+vs.core/rt-try0
+vs.core/rt-txn
+vs.core/rt-txn!
+vs.macros/defn-core

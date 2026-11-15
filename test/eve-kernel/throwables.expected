@@ -1,0 +1,7 @@
+(case 3 1 :a 2 :b) => THROWN java.lang.IllegalArgumentException: No matching clause: 3
+(throw (UnsupportedOperationException.)) => THROWN java.lang.UnsupportedOperationException: 
+(throw (IllegalArgumentException. "bad arg")) => THROWN java.lang.IllegalArgumentException: bad arg
+(throw (RuntimeException. (str "Key already present: " :k))) => THROWN java.lang.RuntimeException: Key already present: :k
+(throw (ex-info "boom" {:a 1})) => THROWN clojure.lang.ExceptionInfo: boom
+(assert (= 1 2) "nope") => THROWN java.lang.AssertionError: Assert failed: nope\n(= 1 2)
+(throw (IllegalStateException. (pr-str [1 "x"]))) => THROWN java.lang.IllegalStateException: [1 "x"]

@@ -1,0 +1,4 @@
+vs.core/prog-h-load-ns
+vs.core/prog-h-ns-resolve
+vs.core/rt-ns-cur
+vs.macros/defn-core

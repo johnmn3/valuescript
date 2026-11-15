@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+# check-linktools — the parity gate of THE LINK's file tools (vs/toolchain/README.md, "THE LINK's file tools"): compiles
+# each tool with the artifact (vs/bin/vs compile), runs it over the fixtures in vs/toolchain/fixtures/linktools under
+# wasmtime, and compares what it prints (stdout and stderr, then `rc=<exit status>`) and every file it writes with the
+# oracle the Python tools wrote over the same inputs, byte for byte. One line per case, then
+#   CHECK-LINKTOOLS: cases=<n> identical=<k> -> OK | FAILED
+# Exit 0 OK · 1 FAILED. The tree is never written: the tools and the fixtures are staged in a scratch directory, the
+# one directory the tools are granted. Each run is bounded by CHECK_LINKTOOLS_TIMEOUT seconds (default 600).
+# bash + the artifact + wasmtime.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/.." && pwd)"
+FX="$HERE/fixtures/linktools"
+TMO="${CHECK_LINKTOOLS_TIMEOUT:-600}"
+W="$(mktemp -d "${TMPDIR:-/tmp}/check-linktools.XXXXXX")"
+trap 'rm -rf "$W"' EXIT
+WT=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+
+for t in merge2 validate kept streamdiff scan-leaflike dropdel; do
+  cp "$HERE/$t.vs" "$W/"
+  if ! (cd "$W" && timeout "$TMO" "$VS/bin/vs" compile "$t.vs" > "$t.compile.log" 2>&1) || [ ! -s "$W/$t.wasm" ]; then
+    echo "CHECK-LINKTOOLS: $t.vs did not compile"; tail -5 "$W/$t.compile.log"; exit 1
+  fi
+  echo "check-linktools: $t.wasm $(wc -c < "$W/$t.wasm") B ($(grep -E '^LINK-TEMPLATE' "$W/$t.compile.log"))"
+done
+cp -r "$FX" "$W/fx"
+ROOT="$(cd "$VS/.." && pwd)"
+
+n=0; same=0
+verdict() {  # verdict <case> <ok 0|1> <detail>
+  n=$((n + 1))
+  if [ "$2" = 0 ]; then same=$((same + 1)); echo "  identical  $1"; else echo "  DIFFERENT  $1"; [ -n "$3" ] && echo "$3" | head -8 | sed 's/^/      /'; fi
+}
+run() {  # run <expected output, oracle/<name>> <tool> <args…>: the tool's output, then rc=<status>, against the oracle
+  local want="$1" tool="$2"; shift 2
+  (cd "$W/fx" && timeout "$TMO" "${WT[@]}" --dir "$W/fx::/" "$W/$tool.wasm" "$@" > "$W/out.txt" 2>&1; echo "rc=$?" >> "$W/out.txt")
+  cmp -s "$W/out.txt" "$FX/oracle/$want"; verdict "$want" $? "$(diff "$FX/oracle/$want" "$W/out.txt")"
+}
+
+# merge2: into empty directories of the oracle's names (the out dir is the caller's), then its streams against the
+# oracle's, file by file
+cp -r "$FX" "$W/fxm"; for d in merged merged-b merged-leaf merged-dead; do rm -rf "$W/fxm/oracle/$d"; mkdir "$W/fxm/oracle/$d"; done
+merge() {  # merge <expected output> <out dir> <windows…>
+  local want="$1" out="$2"; shift 2
+  (cd "$W/fxm" && timeout "$TMO" "${WT[@]}" --dir "$W/fxm::/" "$W/merge2.wasm" "oracle/$out" "$@" > "$W/out.txt" 2>&1; echo "rc=$?" >> "$W/out.txt")
+  cmp -s "$W/out.txt" "$FX/oracle/$want"; verdict "$want" $? "$(diff "$FX/oracle/$want" "$W/out.txt")"
+  if [ -d "$FX/oracle/$out" ]; then
+    diff -r -q "$W/fxm/oracle/$out" "$FX/oracle/$out" > "$W/dir.txt" 2>&1; verdict "oracle/$out/ (every file)" $? "$(cat "$W/dir.txt")"
+  fi
+}
+merge merge2.stdout.txt merged windows/w0 windows/w3 windows/w6
+merge merge2-b.stdout.txt merged-b windows2/w0 windows2/w3 windows2/w6
+merge merge2-dead.stdout.txt merged-dead windows/w0 windows/dead windows/w6
+merge merge2-leaf.stdout.txt merged-leaf windows/w0 windows/w9
+
+# validate: its verdict (the first two fields of a line) against wasm-validate's exit status, per module — the fixture
+# modules and windows, the wabt probes, and the committed artifacts (one process each: the builder is 2.3 MB)
+verdicts() {  # verdicts <name> <oracle list> <preopened dir> <paths…>
+  local name="$1" list="$2" dir="$3"; shift 3
+  (cd "$dir" && timeout "$TMO" "${WT[@]}" --dir "$dir::/" "$W/validate.wasm" "$@" 2>&1 | cut -d' ' -f1,2) > "$W/out.txt"
+  cmp -s "$W/out.txt" "$list"; verdict "$name" $? "$(diff "$list" "$W/out.txt")"
+}
+grep -v '^vs/' "$FX/oracle/validate.txt" > "$W/v-fixtures.txt"
+verdicts "validate.txt (fixture modules and windows)" "$W/v-fixtures.txt" "$W/fx" $(cut -d' ' -f1 "$W/v-fixtures.txt")
+verdicts validate-probes.txt "$FX/oracle/validate-probes.txt" "$W/fx" $(cut -d' ' -f1 "$FX/oracle/validate-probes.txt")
+for a in $(grep '^vs/' "$FX/oracle/validate.txt" | cut -d' ' -f1); do
+  grep "^$a " "$FX/oracle/validate.txt" > "$W/v-one.txt"
+  verdicts "validate.txt $a" "$W/v-one.txt" "$ROOT" "$a"
+done
+
+run kept.txt kept oracle/merged
+run kept-b.txt kept oracle/merged-b
+run kept-leaf.txt kept oracle/merged-leaf
+run streamdiff.txt streamdiff oracle/merged oracle/merged-b
+run streamdiff-self.txt streamdiff oracle/merged oracle/merged
+run streamdiff-leaf.txt streamdiff oracle/merged oracle/merged-leaf
+run leaflike.txt scan-leaflike oracle/merged repo-tree
+run leaflike-b.txt scan-leaflike oracle/merged-b repo-tree
+run leaflike-leaf.txt scan-leaflike oracle/merged-leaf repo-tree
+
+# dropdel over the template (template/cut3.*) and each stream, then --verify over the link: `cut3.wasm pairlink
+# cut3.wasm drop dropdel.txt all.rec` over the oracle's own drop list (droplink.sh's link step), its table sealed as
+# the symtab tool's `seal` writes it (toolchain/symtab.vs: VSYMSEAL · 1 · the module's size · its sha256 · the image's
+# size · the image)
+cp -r "$FX" "$W/fxd"; cp "$FX"/template/cut3.* "$W/fxd/"
+for s in dropdel dropdel-deleted dropdel-keep dropdel-forced dropdel-retyped dropdel-declared; do
+  rm -f "$W/fxd/oracle/$s-stream/dropdel.txt"; [ "$s" = dropdel-keep ] || rm -f "$W/fxd/oracle/$s-stream/dropdel-keep.txt"
+done
+le32() { local v=$1; printf "\\x$(printf %02x $((v & 255)))\\x$(printf %02x $(((v >> 8) & 255)))\\x$(printf %02x $(((v >> 16) & 255)))\\x$(printf %02x $(((v >> 24) & 255)))"; }
+seal() {  # seal <module>: <stem>.symtab
+  local m="$1" d; d="$(dirname "$m")"
+  (cd "$d" && timeout "$TMO" "${WT[@]}" --dir "$d::/" "$(basename "$m")" symtab - > "$d/image.bin") || return 1
+  { printf 'VSYMSEAL'; le32 1; le32 "$(stat -c %s "$m")"; printf "$(sha256sum < "$m" | cut -c1-64 | sed 's/../\\x&/g')"
+    le32 "$(stat -c %s "$d/image.bin")"; cat "$d/image.bin"; } > "${m%.wasm}.symtab"
+  rm -f "$d/image.bin"
+}
+drop() {  # drop <case> <stream> <repo> [<forced names>]
+  local name="$1" st="$2" repo="$3" force="${4:-}" A="$W/fxd/oracle/$2" v
+  (cd "$W/fxd" && timeout "$TMO" "${WT[@]}" --dir "$W/fxd::/" "$W/dropdel.wasm" \
+     cut3.wasm "oracle/$st" "$repo" ${force:+--force-drop "$force"} > "$W/out.txt" 2>&1; echo "rc=$?" >> "$W/out.txt")
+  cmp -s "$W/out.txt" "$FX/oracle/$name.stdout.txt"; verdict "$name.stdout.txt" $? "$(diff "$FX/oracle/$name.stdout.txt" "$W/out.txt")"
+  cmp -s "$A/dropdel.txt" "$FX/oracle/$st/dropdel.txt"; verdict "oracle/$st/dropdel.txt" $? ""
+  (cd "$A" && timeout "$TMO" "${WT[@]}" --dir "$A::/" --dir "$W/fxd::/vs1" "$W/fxd/cut3.wasm" pairlink cut3.wasm drop dropdel.txt all.rec \
+     > out.txt 2> err.txt) && seal "$A/all.wasm"
+  (cd "$W/fxd/oracle" && grep " $st/" "$FX/oracle/linked-outputs.sha256" | while read -r h _ p; do
+     [ "$(sha256sum < "$p" | cut -c1-64)" = "$h" ] || echo "$p"; done) > "$W/linked.txt"
+  [ ! -s "$W/linked.txt" ]; verdict "oracle/$st: the link and its seal (linked-outputs.sha256)" $? "$(cat "$W/linked.txt")"
+  v="verify-${name#dropdel-}"; [ "$name" = dropdel ] && v=verify-dropdel
+  (cd "$W/fxd" && timeout "$TMO" "${WT[@]}" --dir "$W/fxd::/" "$W/dropdel.wasm" --verify cut3.wasm "oracle/$st/all.wasm" "oracle/$st" \
+     > "$W/out.txt" 2>&1; echo "rc=$?" >> "$W/out.txt")
+  cmp -s "$W/out.txt" "$FX/oracle/$v.stdout.txt"; verdict "$v.stdout.txt" $? "$(diff "$FX/oracle/$v.stdout.txt" "$W/out.txt")"
+  if [ -f "$FX/oracle/$st/dropdel-keep.txt" ]; then
+    cmp -s "$A/dropdel-keep.txt" "$FX/oracle/$st/dropdel-keep.txt"; verdict "oracle/$st/dropdel-keep.txt" $? ""
+  fi
+}
+drop dropdel dropdel-stream repo-tree
+drop dropdel-deleted dropdel-deleted-stream repo-deleted
+drop dropdel-keep dropdel-keep-stream repo-deleted
+drop dropdel-forced dropdel-forced-stream repo-deleted vs.analyzer-scope/nsmod-wit
+drop dropdel-retyped dropdel-retyped-stream repo-retyped
+drop dropdel-declared dropdel-declared-stream repo-declared
+
+echo "CHECK-LINKTOOLS: cases=$n identical=$same -> $([ "$n" -gt 0 ] && [ "$same" = "$n" ] && echo OK || echo FAILED)"
+[ "$n" -gt 0 ] && [ "$same" = "$n" ]

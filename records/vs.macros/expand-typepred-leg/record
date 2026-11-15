@@ -1,0 +1,26 @@
+vs-record 1
+name vs.macros/expand-typepred-leg
+source src/vs/macros.vs
+span sha256:87c501f9a808d0062fe4b619dfc9a209b5e284a2b4346246f1a4b3faccc0c8cf 280
+module fn fn.wasm sha256:7f2b210a0527a840a3d4f978f49fd21f90210883f6ab3400bf419a535bf962ad 2486 kind=1
+leaf fn 0 "satisfies?"
+leaf fn 1 "values-equal"
+leaf fn 2 "--vs-sat?"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/formCount"
+leaf fn 10 "vs.macros/-fnth"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "="
+leaf fn 13 "prog-h-vs-type"
+leaf fn 14 "vs.core"
+leaf fn 15 "prog-h-type-key"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

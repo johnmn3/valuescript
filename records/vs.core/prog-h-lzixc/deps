@@ -1,0 +1,13 @@
++
+-
+<
+=
+>=
+bit-and
+bit-shift-right
+vs.core/lazy-seq-named
+vs.core/prog-h-lzcc
+vs.core/prog-h-lzccs
+vs.core/rt-hof-at
+vs.core/rt-nil
+vs.macros/defn-core

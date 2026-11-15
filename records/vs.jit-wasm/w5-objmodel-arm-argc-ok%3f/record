@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-objmodel-arm-argc-ok?
+source src/vs/jit_wasm.vs
+span sha256:3454b1859044e18ed3ea07dc101712b86edb00922d9b8c94a014b54aecd6fb12 335
+module fn fn.wasm sha256:f23b2c25fc2b1c6c33121f1c9b67ab8feda8e169cae89a33d675ec0c05058379 1064 kind=1
+leaf fn 0 "hash-map-has-arm"
+leaf fn 1 "values-equal"
+leaf fn 2 "hash-map-get-arm"
+leaf fn 3 "vector-get-arm"
+leaf fn 4 "vector-nth-arm"
+leaf fn 5 "conj-slab-arm"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

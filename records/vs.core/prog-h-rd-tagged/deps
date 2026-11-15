@@ -1,0 +1,15 @@
+=
+vs.core/-c2-get3
+vs.core/prog--symbol--1
+vs.core/prog-h-throwable
+vs.core/prog-h-uuid-read
+vs.core/rt-call1
+vs.core/rt-call2
+vs.core/rt-dyn
+vs.core/rt-map0
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-var-get
+vs.core/rt-var?
+vs.macros/defn-core

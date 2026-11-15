@@ -1,0 +1,8 @@
+-
+>
+nil?
+vs.core/carrier-first
+vs.core/carrier-head
+vs.core/carrier-rest
+vs.core/coll-nth-oob
+vs.macros/defn-core

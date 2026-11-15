@@ -1,0 +1,43 @@
+vs-record 1
+name vs.core/prog--remove-watch--2
+source src/vs/core.vs
+span sha256:92eed1822c3936c07e3dd13b017f5091797493875361a9d3e4f2b9ce16f0582e 860
+module fn fn.wasm sha256:8aac3778338bff33a968fed3e656855054680a21c9ff9c2189aa7b45c566ff99 1118 kind=1
+module clo-c35a5a306e381e46 clo-c35a5a306e381e46.wasm sha256:8276b50cf7e19280ad58c577f407530acd58d5e240f1c2a54a2f537ca073f060 1572 kind=1 cid=clo-c35a5a306e381e46 capc=0 argc=3
+leaf fn 0 "vs.core/rt-var?"
+leaf fn 1 "vs.core/prog-h-var-remove-watch"
+leaf fn 2 "vs.core/-volatile?"
+leaf fn 3 "java.lang.ClassCastException"
+leaf fn 4 "class "
+leaf fn 5 "vs.core/prog-h-class-name"
+leaf fn 6 "vs.core/rt-scat"
+leaf fn 7 " cannot be cast to class clojure.lang.IRef"
+leaf fn 8 "vs.core/prog-h-throwable"
+leaf fn 9 "throw-error"
+leaf fn 10 "watches"
+leaf fn 11 "vs.core/rt-atom-meta-get"
+leaf fn 12 "vs.core/rt-map?"
+leaf fn 13 "clo-c35a5a306e381e46"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "vs.core/prog-h-atom-meta-swap!"
+leaf clo-c35a5a306e381e46 0 "watches"
+leaf clo-c35a5a306e381e46 1 "vs.core/rt-nil"
+leaf clo-c35a5a306e381e46 2 "vs.core/rt-hm-get3"
+leaf clo-c35a5a306e381e46 3 "vs.core/rt-map?"
+leaf clo-c35a5a306e381e46 4 "watch-order"
+leaf clo-c35a5a306e381e46 5 "vs.core/rt-map-dissoc"
+leaf clo-c35a5a306e381e46 6 "vs.core/rt-passoc"
+leaf clo-c35a5a306e381e46 7 "vs.core/rt-kvec?"
+leaf clo-c35a5a306e381e46 8 "vs.core/rt-vecform?"
+leaf clo-c35a5a306e381e46 9 "vs.core/rt-acc?"
+leaf clo-c35a5a306e381e46 10 "vs.core/rt-seqview?"
+leaf clo-c35a5a306e381e46 11 "vs.core/rt-vcount"
+leaf clo-c35a5a306e381e46 12 "vs.core/rt-vec0"
+leaf clo-c35a5a306e381e46 13 "vs.core/rt-seqat"
+leaf clo-c35a5a306e381e46 14 "values-equal"
+leaf clo-c35a5a306e381e46 15 "vs.core/rt-vconj"
+inline vs.core/prog-h-iref-check
+inline vs.core/prog-h-pred-vec?
+inline vs.core/prog-h-state-order-del
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

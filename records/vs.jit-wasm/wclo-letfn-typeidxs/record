@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/wclo-letfn-typeidxs
+source src/vs/jit_wasm.vs
+span sha256:a30f49ead1b2866bc568bae738c1c6ad87b2fa59cf99dbeaa725225a61ab2234 144
+module fn fn.wasm sha256:59b7f3c9964a2567ecb4efe3f38ae28ff2537c43461c88578161ae4a8be6142a 780 kind=1
+leaf fn 0 "bindings"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "params"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/-vconj"
+inline vs.jit-wasm/letfn-fn
+inline vs.jit-wasm/param-count
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w6-tag-error
+source src/vs/jit_wasm.vs
+span sha256:5b46b73052c8bffab26d22bd0397cb438c2d7c5f3523d407bed0dba274cf91b7 179
+module fn fn.wasm sha256:efac2af74945005c7c01e7757c5b2fe80a4ee146a61d42ecf9f25ad901ec66b7 420 kind=1
+leaf fn 0 "vs.jit.wasm-builder/i32-const"
+leaf fn 1 "vs.jit.wasm-builder/i32-or"
+leaf fn 2 "\x02:ok"
+inline vs.jit-wasm/w6-error-tag-bit
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

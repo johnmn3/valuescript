@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit.wasm-builder/table-section
+source src/vs/jit/wasm_builder.vs
+span sha256:c4563e0715b1da5bd8f09bc66a6a353a1802bff4c71d0c97721b288ddf3c9986 554
+module fn fn.wasm sha256:6e5b9fe725357772fed7c7eda8f974badd67e41a045ba3d6feb729ba0fb9b034 900 kind=1
+leaf fn 0 "\x02:overflow"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "values-equal"
+leaf fn 4 "\x02:ok"
+inline vs.jit.wasm-builder/wasm-buffer-byte
+inline vs.jit.wasm-builder/wasm-buffer-uleb
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

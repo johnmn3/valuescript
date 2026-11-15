@@ -1,0 +1,5 @@
+=
+vs.jit-wasm/-wsrn
+vs.jit-wasm/core-name?
+vs.jit-wasm/ir-get
+vs.macros/defn-core

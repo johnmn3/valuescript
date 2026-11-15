@@ -1,0 +1,8 @@
+vs.core/-c2-get3
+vs.core/prog--string?--1
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-scat
+vs.core/rt-sorted?
+vs.core/rt-var-find
+vs.macros/defn-core

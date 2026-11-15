@@ -1,0 +1,4 @@
+vs.core/lazy-cell
+vs.core/lazy-seq-named
+vs.core/rt-call1
+vs.macros/defn-core

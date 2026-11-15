@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/prog--even?
+source src/vs/core.vs
+span sha256:4bb86d74e74dd518eb4553d738d3ebbb595b29e3123f41a3e7107983eec547c6 711
+module fn fn.wasm sha256:a698a0f2955ea1138dd4ef3bf03b923f9e9e87c49a949942eeb3253e258f9d61 1486 kind=1
+leaf fn 0 "vs.core/num-integer?"
+leaf fn 1 "vs.core/rt-bigint?"
+leaf fn 2 "vs.core/rt-str1"
+leaf fn 3 "vs.core/rt-strlen"
+leaf fn 4 "vs.core/rt-ssub"
+leaf fn 5 "vs.core/rt-char-code"
+leaf fn 6 "vs.core/rt-trunc-div"
+leaf fn 7 "values-equal"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "Argument must be an integer: "
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "throw-error"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

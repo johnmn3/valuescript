@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/var-routed-name
+source src/vs/analyzer.vs
+span sha256:aa33f904b8ce927fcc26cb8c286168c7be1459ccea283355a986aa56173c802d 466
+module fn fn.wasm sha256:e9b2c8c8deb2d4f8029a4a503988dc82a57e75a8dc130826600d9e981d8a0970 1328 kind=1
+leaf fn 0 "vs.analyzer/core-var?"
+leaf fn 1 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 2 "clojure.core"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 5 "clojure.core/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/text-full-name"
+leaf fn 8 "vs.analyzer/num-full-name"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

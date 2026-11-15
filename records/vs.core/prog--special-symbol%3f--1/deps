@@ -1,0 +1,7 @@
+=
+vs.core/prog--name--1
+vs.core/prog--namespace--1
+vs.core/rt-nil?
+vs.core/rt-sym?
+vs.macros/cond-core
+vs.macros/defn-core

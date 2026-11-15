@@ -1,0 +1,3 @@
+vs.macros/defn-core
+vs.reader/cursor-advance-byte
+vs.reader/vs-read-unicode-escape

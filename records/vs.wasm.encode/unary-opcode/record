@@ -1,0 +1,33 @@
+vs-record 1
+name vs.wasm.encode/unary-opcode
+source src/vs/wasm/encode.vs
+span sha256:f053b5c31bf012b040c4305f4aee5697fb894e4064f0498e8f8960727bb986e2 1119
+module fn fn.wasm sha256:3c696ff56256dd44bc4a0ed11cba4b14fbb5e9e0d8a4790d02950cd313901b4f 3352 kind=1
+leaf fn 0 "\x01wasm\x00f64-convert-i32"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x01wasm\x00i32-trunc-f64-s"
+leaf fn 3 "\x01wasm\x00i32-trunc-sat-f64-s"
+leaf fn 4 "\x01wasm\x00i64-trunc-sat-f64-s"
+leaf fn 5 "\x01wasm\x00i32-wrap-i64"
+leaf fn 6 "\x01wasm\x00f64-trunc"
+leaf fn 7 "\x01wasm\x00f64-neg"
+leaf fn 8 "\x01wasm\x00f64-abs"
+leaf fn 9 "\x01wasm\x00f64-floor"
+leaf fn 10 "\x01wasm\x00f64-ceil"
+leaf fn 11 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 12 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 13 "\x01wasm\x00f64-convert-i64"
+leaf fn 14 "\x01wasm\x00f64-reinterpret-i64"
+leaf fn 15 "\x01wasm\x00i64-ctz"
+leaf fn 16 "\x01wasm\x00i64-popcnt"
+leaf fn 17 "\x01wasm\x00i64-clz"
+leaf fn 18 "\x01wasm\x00f64-convert-i32-u"
+leaf fn 19 "\x01wasm\x00f64-convert-i64-u"
+leaf fn 20 "\x01wasm\x00f64-nearest"
+leaf fn 21 "\x01wasm\x00f32-demote-f64"
+leaf fn 22 "\x01wasm\x00f64-promote-f32"
+leaf fn 23 "\x01wasm\x00i64-reinterpret-f64"
+leaf fn 24 "\x01wasm\x00i64-trunc-f64"
+leaf fn 25 "\x01wasm\x00i64-trunc-f64-u"
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

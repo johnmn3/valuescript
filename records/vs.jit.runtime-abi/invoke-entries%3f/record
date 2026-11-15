@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit.runtime-abi/invoke-entries?
+source src/vs/jit/runtime_abi.vs
+span sha256:3bc11c690269d6a88a163d3b0e447cb5450f3955aa88b45024adc57696036873 79
+module fn fn.wasm sha256:5f36eb5f8ba89251e41a3171c2b91dd529cf71c8630c31039a6d5fc31c34897d 502 kind=1
+leaf fn 0 "less-or-equal"
+leaf fn 1 "vs.jit.runtime-abi/__vs-session-exec?"
+leaf fn 2 "true?"
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

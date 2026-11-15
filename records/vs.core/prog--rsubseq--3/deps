@@ -1,0 +1,7 @@
+vs.core/prog--rseq--1
+vs.core/prog--take-while--2
+vs.core/prog-h-sc-from
+vs.core/prog-h-sc-head
+vs.core/prog-h-sc-in?
+vs.core/prog-h-sc-up?
+vs.macros/defn-core

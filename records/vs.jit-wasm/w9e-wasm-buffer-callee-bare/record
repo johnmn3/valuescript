@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/w9e-wasm-buffer-callee-bare
+source src/vs/jit_wasm.vs
+span sha256:e4893b5d7b221c8d4588b6567d6567b7064fd1934ea344fa9c56094a4241f00d 123
+module fn fn.wasm sha256:8ab5b4d45807e5738ebcc4d136bd2512d0331641ba22faf5ace72b3b6d128b14 573 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 3 ""
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/w7i-tail-after-slash"
+inline vs.jit-wasm/-wsrn
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

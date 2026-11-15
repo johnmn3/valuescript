@@ -1,0 +1,10 @@
+>
+form-count
+form-nth
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/check-reserved-name
+vs.macros/and-core
+vs.macros/defn-core

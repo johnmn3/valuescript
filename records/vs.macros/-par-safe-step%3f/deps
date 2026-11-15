@@ -1,0 +1,4 @@
+nil?
+vs.macros/-par-safe-head?
+vs.macros/-step-head-name
+vs.macros/defn-core

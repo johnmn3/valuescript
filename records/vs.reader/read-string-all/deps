@@ -1,0 +1,3 @@
+vs.macros/defn-core
+vs.reader/make-reader-all
+vs.reader/vs-read-all

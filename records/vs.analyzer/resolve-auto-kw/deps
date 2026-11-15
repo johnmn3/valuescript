@@ -1,0 +1,12 @@
+=
+name
+nil?
+str
+substring-from
+vs.analyzer-scope/nsc-name
+vs.analyzer-scope/nsc-resolve-alias
+vs.analyzer/auto-kw?
+vs.analyzer/vs-compile-error!
+vs.macros/defn-core
+vs.reader-host/keyword
+vs.reader/keyword-ns

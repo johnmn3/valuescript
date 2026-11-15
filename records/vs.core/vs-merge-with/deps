@@ -1,0 +1,9 @@
++
+=
+aget
+alength
+nil?
+vs.core/-c2-hash-map0
+vs.core/eve-hamt-empty
+vs.core/merge-with-into
+vs.macros/defn-core

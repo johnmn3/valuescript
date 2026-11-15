@@ -1,0 +1,465 @@
+#!/usr/bin/env python3
+# check-import-dag — the kernel's import layering and its feature floor (vs/docs/import-dag.md), measured from the bytes
+# of the modules the bake joins, never from their text:
+#
+#   layer 0  the memory     env.memory: every module imports it; the cut defines it (bake-cut's --own-memory)
+#   layer 1  kernel.wasm    the memory and no function (bake.vs load-inputs refuses one)
+#   layer 2  runtime.wasm   kernel.wasm's exports, by name whatever the namespace; host.* stays an import no body of the
+#                           cut reaches (bake.vs plan-closures-linked resolves the one and refuses the other)
+#   layer 3  the kernel WATs  slab-io vars program-runtime closures, assembled as bake-cut assembles them:
+#                           kernel.* runtime.* program.* vars.* closures.* (slab-io has no namespace), WASI,
+#                           and bake.* (a bake-time constant: an interned name's offset). bake-cut assembles the WAT each
+#                           module's wasm-DSL port emits (src/vs/kernel/wasm/<module>.vs, VS-DSL phase 2); this gate
+#                           reads the hand-written WAT the port was ported from, which scripts/dsl-port-gate holds
+#                           byte-identical to the port's assembled module
+#   layer 4  the corpus     the corpus .vs files, as their records (vs/records, the kernel ports' records aside): a
+#                           compiler.* import names a corpus definition, which THE LINK places over the bake's stub
+#                           member ($lk_repoint; (A)(ii), 2026-10-31: the cut has no frozen pair, vs1_node.wasm is gone)
+#   layer 5  the driver     boot.wat — `_start` and `core-main`, the entry points: it reads the source and drives the
+#                           compiler.*) and THE LINK. Nothing imports it: it has no
+#                           namespace (an import of one would be UNRESOLVED), and every host leg grounds into
+#                           program-runtime (its context record's `link ground` targets), so it sits above the corpus it drives
+#
+# Each import is resolved to the export that provides it (bake.vs resolve-one, read statically); one that resolves above
+# its importer's layer, or into its own layer below layer 3, is UPWARD. The upward imports the tree keeps — a kernel
+# WAT calling into the corpus — are a plain allowlist, vs/.import-dag-upcalls: one line each, `<module> <ns>.<name>`
+# and why it is kept. An upward import not listed fails (UPWARD), a listed one the tree no longer makes fails (STALE),
+# and a line without its reason fails (KEPT). No other upward import can be listed. The doc's measured block is this
+# tool's --table, compared byte for byte.
+#
+# The feature floor is the pinned toolchain under the flags of record: wabt 1.0.39 (`wat2wasm` assembles each WAT, and
+# `wasm-validate` reads every module back: `--enable-threads --enable-exceptions`, bake-cut's) and wasmtime 45.0.1
+# (`wasmtime compile -W threads=y -W shared-memory=y -W exceptions=y`, the launcher's) must accept the nine modules of
+# the DAG and both shipped artifacts; bake-cut, the chain and the launcher must pass exactly those flags.
+#
+#   check-import-dag               every check              check-import-dag --table   the doc's measured block, printed
+#   check-import-dag --write-doc   rewrite the doc's block
+#   check-import-dag --self-test   the negative controls: each mutation must read red, by the check it targets
+# wabt is found on PATH or in vs/node_modules/.bin (`npm install wabt@1.0.39` in vs/), wasmtime as the launcher finds
+# it (WASMTIME_BIN, else PATH). Exit 0 OK · 1 FAILED · 2 usage, or the pinned toolchain is absent.
+import difflib, json, os, re, shutil, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
+H = os.path.dirname(os.path.abspath(__file__)); VS = os.path.dirname(H); sys.path.insert(0, os.path.join(H, 'the-link'))
+from wasmlite import uleb, _limits
+
+KW = os.path.join(VS, 'src', 'vs', 'kernel', 'wasm')
+SIX = ['boot', 'slab-io', 'vars', 'program-runtime', 'closures']
+EMIT = os.path.join(VS, os.environ.get('DSL_PORT_WORK', os.path.join('.work', 'dsl-port-gate')))   # the emitted WATs
+KERNEL_WATS = [w for w in SIX if w != 'boot']                                                     # layer 3; boot is 5
+SIBLING = {'program': 'program-runtime', 'vars': 'vars', 'closures': 'closures'}
+NAMED = {'kernel': 1, 'runtime': 2, 'program': 3, 'vars': 3, 'closures': 3,   # the namespaces that
+         'compiler': 4}                                                                           # name a layer
+LEGS = ('u', 'h', 'k', 'r')                                                                       # bake.vs host-leg-modules
+LAYERS = ['the memory', 'kernel.wasm', 'runtime.wasm', 'the kernel WATs', 'the corpus', 'the driver']
+WABT, WASMTIME = '1.0.39', '45.0.1'
+WABT_FLAGS = ['--enable-threads', '--enable-exceptions']
+WT_FEATURES = ['threads=y', 'shared-memory=y', 'exceptions=y']
+DRIVERS = ['scripts/vs-wasm-leg', 'toolchain/bake-cut', 'toolchain/chain']
+BEGIN, END = '<!-- check-import-dag --table: begin -->', '<!-- check-import-dag --table: end -->'
+KIND = {0: 'func', 1: 'table', 2: 'memory', 3: 'global', 4: 'tag'}
+
+def tree():
+    # D10-39: the modules' text is the build's EMIT (scripts/dsl-port-gate's <work>/<module>/dsl.wat, toolchain/dsl-emit —
+    # the WAT bake-cut assembles), never a committed hand-WAT mirror (deleted: no build read them)
+    return {'wat': {w: os.path.join(EMIT, w, 'dsl.wat') for w in SIX},
+            'kernel': os.path.join(KW, 'kernel.wasm'), 'runtime': os.path.join(KW, 'runtime.wasm'),
+            'records': os.path.join(VS, 'records'),
+            'shipped': [os.path.join(KW, f) for f in ('valuescript.wasm', 'valuescript-core.wasm')],
+            'upcalls': os.path.join(VS, '.import-dag-upcalls'), 'doc': os.path.join(VS, 'docs', 'import-dag.md'),
+            'drivers': {r: os.path.join(VS, r) for r in DRIVERS}, 'floor': True}
+
+def rel(p): return os.path.relpath(p, VS)
+def plain(s): return re.sub(r'\x1b\[[0-9;]*m', '', s or '').strip()
+
+# ── the modules' bytes ────────────────────────────────────────────────────────────────────────────────────────────────
+
+def section(b, want):
+    if b[:8] != b'\x00asm\x01\x00\x00\x00': raise ValueError('not a wasm module (magic / version)')
+    p = 8
+    while p < len(b):
+        sid = b[p]; sz, q = uleb(b, p + 1)
+        if sid == want: return q
+        p = q + sz
+    return None
+
+def imports(b):
+    """[(module, name, kind)] of the import section, in order"""
+    p = section(b, 2); out = []
+    if p is None: return out
+    n, p = uleb(b, p)
+    for _ in range(n):
+        l, p = uleb(b, p); mod = b[p:p + l].decode('utf-8', 'replace'); p += l
+        l, p = uleb(b, p); nm = b[p:p + l].decode('utf-8', 'replace'); p += l
+        k = b[p]; p += 1
+        if k == 0: _, p = uleb(b, p)                 # func: typeidx
+        elif k == 1: p = _limits(b, p + 1)           # table: reftype · limits
+        elif k == 2: p = _limits(b, p)               # memory: limits
+        elif k == 3: p += 2                          # global: valtype · mut
+        elif k == 4: p += 1; _, p = uleb(b, p)       # tag: attribute · typeidx
+        else: raise ValueError(f'import kind {k} unknown')
+        out.append((mod, nm, KIND[k]))
+    return out
+
+def provided(b):
+    """the function names a module exports: what the bake's export tables index (bake.vs export-table)"""
+    p = section(b, 7); out = set()
+    if p is None: return out
+    n, p = uleb(b, p)
+    for _ in range(n):
+        l, p = uleb(b, p); nm = b[p:p + l].decode('utf-8', 'replace'); p += l
+        k = b[p]; _, p = uleb(b, p + 1)
+        if k == 0: out.add(nm)
+    return out
+
+# ── the toolchain ─────────────────────────────────────────────────────────────────────────────────────────────────────
+
+def version(tool):
+    try: r = subprocess.run([tool, '--version'], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired): return None
+    m = re.search(r'\d+\.\d+\.\d+', r.stdout or '')
+    return m.group(0) if r.returncode == 0 and m else None
+
+def toolchain():
+    """the pinned tools -> ({name: path}, [why one is missing])"""
+    nm_bin = os.path.join(VS, 'node_modules', '.bin')
+    cands = {'wat2wasm': [shutil.which('wat2wasm'), os.path.join(nm_bin, 'wat2wasm')],
+             'wasm-validate': [shutil.which('wasm-validate'), os.path.join(nm_bin, 'wasm-validate')],
+             'wasmtime': [shutil.which(os.environ['WASMTIME_BIN']) if os.environ.get('WASMTIME_BIN') else shutil.which('wasmtime')]}
+    want = {'wat2wasm': WABT, 'wasm-validate': WABT, 'wasmtime': WASMTIME}
+    found, missing = {}, []
+    for name, cs in cands.items():
+        seen = []
+        for c in dict.fromkeys(x for x in cs if x and os.path.isfile(x)):
+            v = version(c); seen.append(f'{c} is {v or "unreadable"}')
+            if v == want[name]: found[name] = c; break
+        else:
+            missing.append(f'{name} {want[name]} not found ({"; ".join(seen) or "not on PATH" + (" or in vs/node_modules/.bin" if name != "wasmtime" else "")})')
+    return found, missing
+
+def sh(cmd, last=False):
+    """-> (exit code, the tool's message: its first line — wabt's error — or with `last`, its last — wasmtime's cause)"""
+    try: r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.TimeoutExpired) as e: return 1, str(e)
+    lines = [l.strip() for l in plain(r.stderr or r.stdout).splitlines() if l.strip()] or ['']
+    return r.returncode, (lines[-1] if last else lines[0])[:300]
+
+def assemble(cfg, tools, d):
+    """the six WATs through the pinned wat2wasm under bake-cut's flags -> ({name: the module's path}, failures)"""
+    def one(w):
+        if not os.path.isfile(cfg['wat'][w]):
+            return w, None, f'no emitted WAT at {rel(cfg["wat"][w])}: run scripts/dsl-port-gate first (it writes the emit)'
+        out = os.path.join(d, w + '.wasm'); rc, why = sh([tools['wat2wasm']] + WABT_FLAGS + [cfg['wat'][w], '-o', out])
+        return w, (out if rc == 0 else None), why
+    asm, fails = {}, []
+    with ThreadPoolExecutor(max_workers=len(SIX)) as ex:
+        for w, out, why in ex.map(one, SIX):
+            if out: asm[w] = out
+            else: fails.append(('FEATURE', f'{w}.wat: wabt {WABT} cannot assemble it under {" ".join(WABT_FLAGS)} — {why}'))
+    return asm, fails
+
+def floor(tools, d, mods):
+    """each (label, path) read back by wasm-validate and compiled by wasmtime, under the flags of record -> failures"""
+    wt = [x for f in WT_FEATURES for x in ('-W', f)]
+    jobs = []
+    for i, (lab, p) in enumerate(mods):
+        jobs.append((lab, f'wabt {WABT} wasm-validate {" ".join(WABT_FLAGS)}', [tools['wasm-validate']] + WABT_FLAGS + [p], False))
+        jobs.append((lab, f'wasmtime {WASMTIME} compile {" ".join(wt)}', [tools['wasmtime'], 'compile'] + wt + [p, '-o', os.path.join(d, f'{i}.cwasm')], True))
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as ex:
+        done = list(ex.map(lambda j: (j[0], j[1], sh(j[2], j[3])), jobs))
+    return [('FEATURE', f'{lab}: {tool} refuses it — {why}') for lab, tool, (rc, why) in done if rc != 0]
+
+def flags(cfg):
+    """bake-cut assembles the six with the pinned wabt flags; bake-cut, the chain and the launcher pass the pinned -W set"""
+    fails = []
+    bc = open(cfg['drivers']['toolchain/bake-cut']).read()
+    m = re.search(r'for w in ([a-z -]+); do\n(?:(?!\ndone\b).)*?\n\s+wat2wasm((?: --[a-z0-9-]+)*) "\$VS/\$work/wat/\$w\.wat"', bc, re.S)
+    if not m:
+        fails.append(('FLAGS', 'toolchain/bake-cut: no `for w in <the six>; do … wat2wasm <flags> "$VS/$work/wat/$w.wat"` '
+                               'loop to read (each port\'s emitted WAT assembled) — keep this gate in step with bake-cut'))
+    else:
+        if m.group(1).split() != SIX:
+            fails.append(('FLAGS', f'toolchain/bake-cut assembles {m.group(1).split()}; the DAG places {SIX}'))
+        if m.group(2).split() != WABT_FLAGS:
+            fails.append(('FLAGS', f'toolchain/bake-cut assembles with {m.group(2).split()}; the pinned floor is {WABT_FLAGS}'))
+    for r, p in cfg['drivers'].items():
+        got = sorted({x for x in re.findall(r'-W ([a-z0-9-]+=[A-Za-z0-9]+)', open(p).read()) if not x.startswith('max-wasm-stack=')})
+        if got != sorted(WT_FEATURES):
+            fails.append(('FLAGS', f'{r} passes {" ".join("-W " + x for x in got) or "no -W feature"}; the pinned floor is {" ".join("-W " + x for x in WT_FEATURES)}'))
+    return fails
+
+# ── the layers ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+def layered(cfg, asm):
+    return [('kernel.wasm', 1, cfg['kernel']), ('runtime.wasm', 2, cfg['runtime'])] + \
+           [(f'{w}.wat', 3, asm.get(w)) for w in KERNEL_WATS] + \
+           [('boot.wat', 5, asm.get('boot'))]
+
+def resolve(layer, mod, nm, kind, t):
+    """one import of a layer-`layer` module -> (its provider, the provider's layer, why nothing provides it or None).
+    The layer is 0-5, or 'host' (WASI; a host.* of runtime.wasm), 'const' (a bake-time constant) or 'legs' (a host leg
+    of the pair, which the bake resolves below the corpus)"""
+    if mod == 'env':
+        return ('the memory', 0, None) if kind == 'memory' else ('env', 0, f'env provides the memory, not a {kind}')
+    if kind != 'func': return (mod, '?', f'a {kind} import: only the memory is imported as anything but a function')
+    if layer in (1, 2) and mod in NAMED and NAMED[mod] >= layer:
+        return (LAYERS[NAMED[mod]] if NAMED[mod] != 3 else f'{SIBLING.get(mod, mod)}.wat', NAMED[mod], None)
+    if layer == 1:
+        return (mod, '?', 'kernel.wasm imports the memory and no function (bake.vs load-inputs refuses one)')
+    if layer == 2:
+        if mod == 'host': return ('the host: no body of the cut may reach it', 'host', None)
+        if nm in t['kernel.wasm']: return ('`kernel.wasm`, by name', 1, None)
+        return ('kernel.wasm', '?', 'kernel.wasm exports no function of that name (the bake resolves runtime.wasm\'s imports by name)')
+    if layer == 4:
+        if mod in LEGS: return ('host legs: a layer 1–3 body, a dispatcher or a trap stub', 'legs', None)
+        return (mod, '?', f'the pair imports the memory and its host legs ({" ".join(LEGS)}) only')
+    if mod in ('wasi_snapshot_preview1', 'wasi'): return ('WASI', 'host', None)
+    if mod == 'bake': return ('bake-time constants: interned names\' offsets', 'const', None)
+    if mod in ('kernel', 'runtime'):
+        lab = f'{mod}.wasm'
+        return (f'`{lab}`', NAMED[mod], None) if nm in t[lab] else (lab, '?', f'{lab} exports no function of that name')
+    if mod in SIBLING:
+        lab = f'{SIBLING[mod]}.wat'
+        return (f'`{lab}`', 3, None) if nm in t.get(lab, ()) else (lab, '?', f'{lab} exports no function of that name')
+    if mod == 'compiler':
+        return ('corpus members, by name', 4, None) if nm in t['corpus'] else ('the corpus', '?', 'no corpus record defines that name')
+    return (mod, '?', f'the bake resolves no namespace `{mod}` (bake.vs resolve-one)')
+
+def corpus_names(root):
+    """layer 4's names: every definition a corpus record names (its `name` line), the kernel ports' records aside"""
+    out = set()
+    for ns in os.listdir(root):
+        if ns.startswith('vs.kernel.wasm.') or not os.path.isdir(os.path.join(root, ns)): continue
+        for d in os.listdir(os.path.join(root, ns)):
+            p = os.path.join(root, ns, d, 'record')
+            if os.path.isfile(p):
+                with open(p, 'rb') as f: f.readline(); out.add(f.readline().decode('latin1')[5:].rstrip('\n'))
+    return out
+
+def upward(layer, pl):
+    return isinstance(pl, int) and (pl > layer or (pl == layer and layer in (1, 2)))
+
+def dag(cfg, mods):
+    """-> (the edges [(module, layer, namespace, name, kind, provider, provider layer)], failures)"""
+    b = {lab: open(p, 'rb').read() for lab, _, p in mods if p}
+    t = {lab: provided(x) for lab, x in b.items()}
+    t.setdefault('kernel.wasm', set()); t.setdefault('runtime.wasm', set())
+    t['corpus'] = corpus_names(cfg['records'])
+    edges, fails = [], []
+    for lab, layer, _ in mods:
+        if lab not in b: continue                    # a WAT wabt did not assemble: the floor reported it
+        for mod, nm, kind in imports(b[lab]):
+            prov, pl, why = resolve(layer, mod, nm, kind, t)
+            edges.append((lab, layer, mod, nm, kind, prov, pl))
+            if why: fails.append(('UNRESOLVED', f'{lab} imports {mod}.{nm} ({kind}): {why}'))
+    return edges, fails
+
+def read_allowlist(path):
+    """{`<module> <ns>.<name>`: its reason} — None when the file is absent"""
+    try: lines = open(path).read().splitlines()
+    except OSError: return None
+    out = {}
+    for l in lines:
+        if not l.strip() or l.startswith('#'): continue
+        f = l.split(None, 2)
+        out[' '.join(f[:2])] = f[2].strip() if len(f) > 2 else ''
+    return out
+
+def upcalls(edges):
+    return [f'{lab} {mod}.{nm}' for lab, layer, mod, nm, _, _, pl in edges if layer == 3 and pl == 4]
+
+def allowlist(cfg, edges):
+    kept = read_allowlist(cfg['upcalls'])
+    if kept is None: return [('STALE', f'{rel(cfg["upcalls"])} does not exist')]
+    fails = []
+    for lab, layer, mod, nm, _, prov, pl in edges:
+        if not upward(layer, pl): continue
+        key = f'{lab} {mod}.{nm}'
+        if layer == 3 and pl == 4:
+            if key not in kept: fails.append(('UPWARD', f'{key}: an upcall into the corpus ({prov}) that {rel(cfg["upcalls"])} does not keep'))
+        else:
+            fails.append(('UPWARD', f'{key}: layer {layer} ({LAYERS[layer]}) imports from layer {pl} ({prov}); '
+                                    'a layer imports only from the layers below it (the kernel WATs also from each other)'))
+    tree_up = set(upcalls(edges))
+    for key, why in kept.items():
+        if key not in tree_up: fails.append(('STALE', f'{key}: kept, but the tree no longer makes this upcall — remove its line'))
+        elif not why: fails.append(('KEPT', f'{key}: kept without its reason — a kept upcall says why it cannot be ported'))
+    return fails
+
+# ── the doc's measured block ──────────────────────────────────────────────────────────────────────────────────────────
+
+def arrow(layer, pl):
+    if pl == 'legs': return '↓ 1–3'
+    if not isinstance(pl, int): return str(pl)
+    return f'{"↑" if pl > layer else "→" if pl == layer else "↓"} {pl}'
+
+def table(edges):
+    """one row per (module, provider) edge, the upcalls by name, and the edges inside layer 3"""
+    rows, mods = {}, []                              # canonical order: a reordered import section reads the same
+    for lab, layer, mod, nm, kind, prov, pl in edges:
+        rows.setdefault((lab, prov, pl), (layer, set()))[1].add(mod)
+        if lab not in mods: mods.append(lab)
+    rank = lambda pl: pl if isinstance(pl, int) else {'legs': 1.5, 'host': 5, 'const': 6}.get(pl, 7)
+    out = ['| layer | module | namespace | resolves to | |', '|---:|---|---|---|---|']
+    for lab, prov, pl in sorted(rows, key=lambda k: (mods.index(k[0]), rank(k[2]), k[1])):
+        layer, ns = rows[(lab, prov, pl)]
+        out.append(f'| {layer} | `{lab}` | {" ".join(f"`{m}`" for m in sorted(ns))} | {prov} | {arrow(layer, pl)} |')
+    up = {}
+    for key in sorted(upcalls(edges), key=lambda k: (mods.index(k.split(' ')[0]), k)):
+        lab, q = key.split(' ', 1); mod, nm = q.split('.', 1); up.setdefault((lab, mod), []).append(nm)
+    nup = sum(len(v) for v in up.values())
+    if nup:
+        out += ['', f'The upward imports ({nup}), each of which must be a line of `vs/.import-dag-upcalls` (with why it is kept):', '']
+        out += [f'- `{lab}` → `{mod}` ({len(v)}): {" · ".join(f"`{n}`" for n in v)}' for (lab, mod), v in up.items()]
+    else:
+        out += ['', 'The upward imports (0): none — no kernel WAT imports from the corpus, and `vs/.import-dag-upcalls` keeps no line.']
+    g = {}
+    for lab, layer, mod, nm, kind, prov, pl in edges:
+        if layer == 3 and pl == 3: g.setdefault(lab[:-4], set()).add(SIBLING[mod])
+    both = sorted({tuple(sorted((a, b))) for a in g for b in g[a] if a in g.get(b, ())})
+    out += ['', 'Inside layer 3: ' + ' · '.join(f'`{a}` → {", ".join(f"`{b}`" for b in sorted(g[a]))}' for a in KERNEL_WATS if a in g)
+            + (' — both ways: ' + ', '.join(f'`{a}` ↔ `{b}`' for a, b in both) if both else '')
+            + ''.join(' · imported by none: ' + ', '.join(f'`{w}`' for w in alone) for alone in [[w for w in KERNEL_WATS if not any(w in v for v in g.values())]] if alone) + '.']
+    return '\n'.join(out)
+
+def doc_check(cfg, block):
+    try: txt = open(cfg['doc']).read()
+    except OSError: return [('DOC', f'{rel(cfg["doc"])} does not exist')]
+    i, j = txt.find(BEGIN), txt.find(END)
+    if i < 0 or j < i: return [('DOC', f'{rel(cfg["doc"])} carries no `{BEGIN}` … `{END}` block')]
+    have, want = txt[i + len(BEGIN):j].strip('\n'), block.strip('\n')
+    if have == want: return []
+    diff = list(difflib.unified_diff(have.splitlines(), want.splitlines(), 'the doc', 'the tree', lineterm='', n=0))[2:12]
+    return [('DOC', 'the doc\'s measured block differs from the tree — rewrite it with check-import-dag --write-doc:\n'
+                    + '\n'.join('      ' + l[:160] for l in diff))]
+
+# ── the run ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+def measure(cfg, tools):
+    """-> (the layered modules, the edges, the failures [(tag, text)], how many modules the floor read)"""
+    fails = []
+    with tempfile.TemporaryDirectory() as d:
+        asm, f = assemble(cfg, tools, d); fails += f
+        mods = layered(cfg, asm)
+        edges, f = dag(cfg, mods); fails += f
+        fails += allowlist(cfg, edges)
+        fails += doc_check(cfg, table(edges))
+        floor_mods = [(lab, p) for lab, _, p in mods if p] + [(os.path.basename(p), p) for p in cfg['shipped']]
+        if cfg['floor']: fails += floor(tools, d, floor_mods)
+    fails += flags(cfg)
+    return mods, edges, fails, (len(floor_mods) if cfg['floor'] else 0)
+
+def report(cfg, mods, edges, fails, nfloor):
+    for lab, layer, p in mods:
+        mine = [e for e in edges if e[0] == lab]
+        tally = {}
+        for _, _, _, _, _, _, pl in mine:
+            k = 'host' if pl == 'host' else 'const' if pl == 'const' else '?' if pl == '?' else \
+                '↑' if upward(layer, pl) else '→' if pl == layer else '↓'
+            tally[k] = tally.get(k, 0) + 1
+        print(f'IMPORT-DAG: {lab} (layer {layer}{"" if LAYERS[layer] == lab else ", " + LAYERS[layer]}) imports {len(mine)}'
+              + (': ' + ' · '.join(f'{k} {tally[k]}' for k in ('↓', '→', '↑', 'host', 'const', '?') if k in tally) if mine else '')
+              + ('' if p else ' — not assembled'))
+    tags = sorted({t for t, _ in fails})
+    up = [e for e in edges if upward(e[1], e[6])]
+    print(f'IMPORT-DAG: {" ← ".join(LAYERS)} · {len(mods)} modules, {len(edges)} imports · upward {len(up)} '
+          f'(kept {len(read_allowlist(cfg["upcalls"]) or {})}) · feature floor wabt {WABT} + wasmtime {WASMTIME} over '
+          f'{nfloor} modules -> {"FAILED (" + " ".join(tags) + ")" if fails else "OK"}')
+    for tag, text in fails: print(f'  {tag}: {text}')
+    return not fails
+
+def write_doc(cfg, block):
+    txt = open(cfg['doc']).read(); i, j = txt.find(BEGIN), txt.find(END)
+    if i < 0 or j < i: raise ValueError(f'{rel(cfg["doc"])} carries no {BEGIN} … {END} block to rewrite')
+    open(cfg['doc'], 'w').write(txt[:i + len(BEGIN)] + '\n' + block + '\n' + txt[j:])
+
+# ── the negative controls ─────────────────────────────────────────────────────────────────────────────────────────────
+
+def self_test(tools):
+    print('IMPORT-DAG self-test: the tree itself must pass')
+    cfg = tree(); ok = report(cfg, *measure(cfg, tools))
+    with tempfile.TemporaryDirectory() as d:
+        n = [0]
+        def put(name, text):
+            n[0] += 1; p = os.path.join(d, f'{n[0]}-{name}'); open(p, 'w').write(text); return p
+        def wasm(name, text):
+            p = put(name + '.wat', text); out = p[:-4] + '.wasm'
+            rc, why = sh([tools['wat2wasm']] + WABT_FLAGS + [p, '-o', out])
+            if rc != 0: raise ValueError(f'the control module {name} did not assemble: {why}')
+            return out
+        def with_import(w, line):        # a copy of the WAT with one import after its env.memory import
+            src = open(tree()['wat'][w]).read(); m = re.search(r'\(import "env" "memory" \(memory[^)]*\)\)', src)
+            return put(w + '.wat', src[:m.end()] + '  ' + line + '\n' + src[m.end():])
+        mem = '(import "env" "memory" (memory 1 32768 shared))'
+        def wat_ctl(w, line): return lambda c: c['wat'].__setitem__(w, with_import(w, line))
+        def tree_file(key, edit): return lambda c: c.__setitem__(key, put(os.path.basename(c[key]), edit(open(c[key]).read())))
+        def driver(r, edit): return lambda c: c['drivers'].__setitem__(r, put(os.path.basename(r), edit(open(c['drivers'][r]).read())))
+        controls = [
+            ('slab-io.wat imports a corpus member (compiler.vs.core/vs-first)', 'UPWARD', False,
+             wat_ctl('slab-io', '(import "compiler" "vs.core/vs-first" (func (param i32) (result i32)))')),
+            ('kernel.wasm imports a function of the six (program.fc)', 'UPWARD', False,
+             lambda c: c.__setitem__('kernel', wasm('kernel', f'(module {mem} (import "program" "fc" (func (param i32) (result i32))))'))),
+            ('runtime.wasm imports a function of the six (vars.vr-get)', 'UPWARD', False,
+             lambda c: c.__setitem__('runtime', wasm('runtime', f'(module {mem} (import "vars" "vr-get" (func (param i32) (result i32))))'))),
+            ('boot.wat imports a namespace the bake does not resolve (slab-io.x)', 'UNRESOLVED', False,
+             wat_ctl('boot', '(import "slab-io" "x" (func))')),
+            ('vars.wat imports a name kernel.wasm does not export', 'UNRESOLVED', False,
+             wat_ctl('vars', '(import "kernel" "no_such_export" (func))')),
+            ('the allowlist keeps an upcall the tree does not make', 'STALE', False,
+             tree_file('upcalls', lambda s: s + 'closures.wat compiler.vs.core/vs-first  a reason\n')),
+            ('the allowlist keeps an upcall without its reason (slab-io.wat compiler.vs.core/vs-first, made and listed bare)', 'KEPT', False,
+             lambda c: (wat_ctl('slab-io', '(import "compiler" "vs.core/vs-first" (func (param i32) (result i32)))')(c),
+                        tree_file('upcalls', lambda s: s + 'slab-io.wat compiler.vs.core/vs-first\n')(c))),
+            ('closures.wat imports invoke.d0 (the chains are its dispatch table now; the bake resolves no `invoke`)', 'UNRESOLVED', False,
+             wat_ctl('closures', '(import "invoke" "d0" (func (param i32 i32) (result i32)))')),
+            ('vars.wat imports members.init (no longer synthesized)', 'UNRESOLVED', False,
+             wat_ctl('vars', '(import "members" "init" (func (result i32)))')),
+            ('the doc\'s measured block lost a row', 'DOC', False,
+             tree_file('doc', lambda s: re.sub(r'\n\| 1 \| `kernel\.wasm` [^\n]*', '', s, count=1))),
+            ('slab-io.wat uses a tail call (wabt cannot assemble it without --enable-tail-call)', 'FEATURE', False,
+             lambda c: c['wat'].__setitem__('slab-io', put('slab-io.wat', f'(module {mem} (func $g (result i32) (i32.const 1)) '
+                                                                       '(func (export "f") (result i32) (return_call $g)))'))),
+            ('runtime.wasm imports a 64-bit memory (wat2wasm assembles it; wasm-validate refuses it)', 'FEATURE', True,
+             lambda c: c.__setitem__('runtime', wasm('runtime64', '(module (import "env" "memory" (memory i64 1)))'))),
+            ('kernel.wasm carries a legacy try/catch_all (wabt reads it; wasmtime refuses it)', 'FEATURE', True,
+             lambda c: c.__setitem__('kernel', wasm('kernel-try', f'(module {mem} (func (export "f") (result i32) '
+                                                                  '(try (result i32) (do (i32.const 1)) (catch_all (i32.const 2)))))'))),
+            ('bake-cut assembles the six with one more feature (--enable-tail-call)', 'FLAGS', False,
+             driver('toolchain/bake-cut', lambda s: re.sub(r'(\n\s+wat2wasm) ', r'\1 --enable-tail-call ', s, count=1))),
+            ('the launcher enables one more wasmtime feature (-W tail-call=y)', 'FLAGS', False,
+             driver('scripts/vs-wasm-leg', lambda s: s.replace('-W exceptions=y', '-W exceptions=y -W tail-call=y', 1))),
+        ]
+        for name, tag, with_floor, mutate in controls:
+            cfg = tree(); cfg['shipped'] = []; cfg['floor'] = with_floor
+            mutate(cfg)
+            _, _, fails, _ = measure(cfg, tools)
+            hit = [text for t, text in fails if t == tag]
+            print(f'IMPORT-DAG self-test: {name} — must read {tag}: {"red" if hit else "GREEN"}')
+            if hit: print(f'  {tag}: {hit[0].splitlines()[0][:200]}')
+            else: print(f'  the control passed {tag}: the check is vacuous ({", ".join(sorted({t for t, _ in fails})) or "no failure at all"})'); ok = False
+    return ok
+
+def main(argv):
+    if len(argv) > 1 or (argv and argv[0] not in ('--table', '--write-doc', '--self-test')):
+        print('usage: check-import-dag [--table | --write-doc | --self-test]', file=sys.stderr); return 2
+    tools, missing = toolchain()
+    if missing:
+        for m in missing: print(f'check-import-dag: {m}', file=sys.stderr)
+        print('check-import-dag: the gate runs only on the pinned toolchain (vs/docs/build.md, "What you need")', file=sys.stderr)
+        return 2
+    if argv == ['--self-test']:
+        r = self_test(tools); print(f'IMPORT-DAG-SELF-TEST: {"PASS" if r else "FAIL"}'); return 0 if r else 1
+    cfg = tree()
+    if not argv: return 0 if report(cfg, *measure(cfg, tools)) else 1
+    with tempfile.TemporaryDirectory() as d:
+        asm, fails = assemble(cfg, tools, d)
+        if fails:
+            for tag, text in fails: print(f'  {tag}: {text}', file=sys.stderr)
+            return 1
+        edges, _ = dag(cfg, layered(cfg, asm))
+    if argv == ['--table']: print(table(edges)); return 0
+    write_doc(cfg, table(edges)); print(f'IMPORT-DAG: rewrote the measured block of {rel(cfg["doc"])}'); return 0
+
+if __name__ == '__main__':
+    try: sys.exit(main(sys.argv[1:]))
+    except (OSError, ValueError) as e:
+        print(f'check-import-dag: {e}', file=sys.stderr); sys.exit(2)

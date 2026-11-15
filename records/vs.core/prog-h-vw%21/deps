@@ -1,0 +1,4 @@
+vs.core/prog-h-vw-key
+vs.core/rt-var-flags-swap!
+vs.core/rt-var-set!
+vs.macros/defn-core

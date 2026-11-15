@@ -1,0 +1,10 @@
+<
+=
+>=
+vs.jit-wasm/uni-self-name-off
+vs.jit-wasm/uni-self-slot
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.wasm.backend/cx-mb
+vs.wasm.backend/gap!

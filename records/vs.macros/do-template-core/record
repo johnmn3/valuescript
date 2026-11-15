@@ -1,0 +1,25 @@
+vs-record 1
+name vs.macros/do-template-core
+source src/vs/macros.vs
+span sha256:167251544617e7c08c388726cc23718ea6e98bd85969c1af81508ec3f327f606 362
+module fn fn.wasm sha256:4af23e34953833694e69421ccdabc73c0610f3c2b9c18a731b6c8497f8157a1e 1575 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/m08-arg-names"
+leaf fn 2 "do"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
+leaf fn 6 "greater-than"
+leaf fn 7 "less-or-equal"
+leaf fn 8 "vs.macros/m08-row-at"
+leaf fn 9 "vs.macros/m08-subst"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.form-runtime/isList"
+leaf fn 12 "vs.macros/-fnth"
+leaf fn 13 "vs.form-runtime/makeList"
+inline vs.macros/-acc-push
+inline vs.macros/-acc1
+inline vs.macros/-make-list
+inline vs.macros/-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

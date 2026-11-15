@@ -1,0 +1,7 @@
+vs.core/deref
+vs.core/prog--nth--2
+vs.core/prog-h-hier-global
+vs.core/rt-nil?
+vs.core/rt-var-get
+vs.core/rt-var?
+vs.macros/defn-core

@@ -1,0 +1,29 @@
+vs-record 1
+name vs.macros/-transducible-head?
+source src/vs/macros.vs
+span sha256:50309b95f8f7a2b026e00dfd90af04874a9120315e1f14a93597f31dd72332b9 712
+module fn fn.wasm sha256:88569fb047934347498b333c5881d8896841ae3319682d2cc7774e782ea0aca3 8360 kind=1
+leaf fn 0 "map"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "filter"
+leaf fn 3 "remove"
+leaf fn 4 "keep"
+leaf fn 5 "mapcat"
+leaf fn 6 "take"
+leaf fn 7 "drop"
+leaf fn 8 "take-while"
+leaf fn 9 "drop-while"
+leaf fn 10 "take-nth"
+leaf fn 11 "partition-all"
+leaf fn 12 "partition-by"
+leaf fn 13 "dedupe"
+leaf fn 14 "distinct"
+leaf fn 15 "replace"
+leaf fn 16 "map-indexed"
+leaf fn 17 "keep-indexed"
+leaf fn 18 "random-sample"
+leaf fn 19 "halt-when"
+leaf fn 20 "cat"
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

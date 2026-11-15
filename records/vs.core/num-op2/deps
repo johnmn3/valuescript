@@ -1,0 +1,12 @@
+<
+=
+vs.core/num-add
+vs.core/num-addp
+vs.core/num-div
+vs.core/num-max
+vs.core/num-min
+vs.core/num-mul
+vs.core/num-mulp
+vs.core/num-sub
+vs.core/num-subp
+vs.macros/defn-core

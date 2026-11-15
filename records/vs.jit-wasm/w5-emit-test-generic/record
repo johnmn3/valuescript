@@ -1,0 +1,43 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-test-generic
+source src/vs/jit_wasm.vs
+span sha256:ed58f11bbb902ed08b845407bf58b3700cb2cfcdf8866d3fd36b4db5ab76e62e 5653
+module fn fn.wasm sha256:b61a2b408edb8da770ea14e6d08b57e1bb11a2541902f767f3b32209bb6ca27a 2806 kind=1
+leaf fn 0 "vs.jit-wasm/rt-pos-enter"
+leaf fn 1 "vs.jit-wasm/w5-emit-typed-node"
+leaf fn 2 "vs.jit-wasm/w5-ah-hook"
+leaf fn 3 "vs.jit-wasm/rt-pos-leave"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/w5-num-node?"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 7 "vs.jit.wasm-builder/i32-const"
+leaf fn 8 "vs.jit.wasm-builder/f64-const"
+leaf fn 9 "vs.jit.wasm-builder/f64-ne"
+leaf fn 10 "vs.jit-wasm/w6-mt-host"
+leaf fn 11 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 12 "vs.jit-wasm/w5-env-get"
+leaf fn 13 "vs.jit-wasm/numbox-scratch"
+leaf fn 14 "vs.jit.wasm-builder/local-tee"
+leaf fn 15 "vs.jit.wasm-builder/i32-eqz"
+leaf fn 16 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 18 "vs.jit.wasm-builder/local-get"
+leaf fn 19 "vs.jit.wasm-builder/memory-size"
+leaf fn 20 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 21 "vs.jit.wasm-builder/i32-mul"
+leaf fn 22 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 23 "vs.jit.wasm-builder/i32-load"
+leaf fn 24 "vs.jit.wasm-builder/i32-eq"
+leaf fn 25 "vs.jit.wasm-builder/i32-and"
+leaf fn 26 "vs.jit.wasm-builder/i32-or"
+leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 28 "\x02:ok"
+leaf fn 29 "vs.jit-wasm/wu-fi-tr"
+leaf fn 30 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 31 "vs.jit-wasm/host-call-abi"
+leaf fn 32 "vs.jit-wasm/wext-fi-truthy"
+leaf fn 33 "vs.jit-wasm/emit-gap"
+inline vs.jit-wasm/w5-emit-typed
+inline vs.jit-wasm/w5-uni-env?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

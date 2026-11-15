@@ -1,0 +1,7 @@
+-
+vs.core/prog--even?
+vs.core/prog-h-coll-sorted-map
+vs.core/prog-h-coll-sorted-odd
+vs.core/rt-seqat
+vs.core/rt-vcount
+vs.macros/defn-core

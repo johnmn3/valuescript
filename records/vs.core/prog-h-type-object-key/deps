@@ -1,0 +1,13 @@
++
+vs.core/-c2-get3
+vs.core/prog-h-class-key
+vs.core/prog-h-host-pkg?
+vs.core/rt-atom-peek
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-ssub
+vs.core/rt-str-find-last
+vs.core/rt-strlen
+vs.core/rt-var-find
+vs.macros/defn-core

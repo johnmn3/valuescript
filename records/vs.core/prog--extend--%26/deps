@@ -1,0 +1,9 @@
++
+<
+vs.core/prog-h-extend-methods
+vs.core/prog-h-proto-type!
+vs.core/prog-h-type-key
+vs.core/rt-nil
+vs.core/rt-seqat
+vs.core/rt-vcount
+vs.macros/defn-core

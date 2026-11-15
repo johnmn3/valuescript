@@ -1,0 +1,21 @@
+vs-record 1
+name vs.jit-wasm/w5-hold-scalar-node?
+source src/vs/jit_wasm.vs
+span sha256:c752d2d15bac2f919c15605c9d5f84510bf0edff893af4b29ad2a531c198209a 465
+module fn fn.wasm sha256:9a462071534e5227cefb6a4e02184c8ca7cdb5941d9622ab37b52ea5d0538ac0 1941 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.jit-wasm/-u5-core-name"
+leaf fn 7 "+"
+leaf fn 8 "*"
+leaf fn 9 "vs.jit-wasm/w5-num-node?"
+leaf fn 10 "vs.jit-wasm/w5-nilbool-node?"
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-type-key
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

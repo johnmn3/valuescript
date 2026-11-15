@@ -1,0 +1,8 @@
++
+vs.core/-c2-get3
+vs.core/prog-h-coll-pathk
+vs.core/prog-h-coll-pathlast?
+vs.core/rt-call1
+vs.core/rt-nil
+vs.core/rt-passoc
+vs.macros/defn-core

@@ -1,0 +1,8 @@
++
+<
+nil?
+not
+vs.core/coll-node-first
+vs.core/cons-cell
+vs.core/cons-rest
+vs.macros/defn-core

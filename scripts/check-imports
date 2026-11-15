@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+# check-imports — the shipped artifacts import WASI and nothing else, and their manifests say so.
+#
+# For valuescript.wasm and valuescript-core.wasm (or the manifests given as arguments), each read from its bytes:
+#   1. every import module is on the floor ({wasi_snapshot_preview1}); a module beyond it is a host surface the
+#      artifact cannot be run without;
+#   2. the manifest's `importSurface` names the same modules, with the same WASI import count;
+#   3. vs/docs/abi.md's `| imports |` row — the contract a program's author reads — states the same count ("<n> functions")
+#      and backquotes exactly the same WASI function names (L15 C17: it said 13 while the bytes carried 19).
+# The memory is defined in-module, never imported: an imported memory reads as a module beyond the floor.
+#
+#   check-imports [<artifact.manifest.json>...]
+# Exit 0 OK · 1 FAILED · 2 usage.
+import json, os, sys
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, 'the-link'))
+from wasmlite import uleb, _limits
+
+FLOOR = {'wasi_snapshot_preview1'}
+WASM_DIR = os.path.join(H, '..', 'src', 'vs', 'kernel', 'wasm')
+DEFAULT = [os.path.join(WASM_DIR, f) for f in ('valuescript.manifest.json', 'valuescript-core.manifest.json')]
+ABI = os.path.join(H, '..', 'docs', 'abi.md')
+
+def abi_row():
+    """(count, {names}) that abi.md's `| imports |` row states, or None when the row is missing."""
+    import re
+    for line in open(ABI, encoding='utf-8'):
+        if line.startswith('| imports |'):
+            m = re.search(r'(\d+) functions', line)
+            return (int(m.group(1)) if m else None), set(re.findall(r'`([a-z_]+)`', line)) - {'wasi_snapshot_preview1'}
+    return None
+
+def imports(b):
+    """[(module, name, kind)] of the import section, decoded from the bytes."""
+    if b[:8] != b'\x00asm\x01\x00\x00\x00': raise ValueError('not a wasm module (magic / version)')
+    p = 8
+    while p < len(b):
+        sid = b[p]; sz, q = uleb(b, p + 1)
+        if sid == 2:
+            n, r = uleb(b, q); out = []
+            for _ in range(n):
+                l, r = uleb(b, r); mod = b[r:r + l].decode('utf-8', 'replace'); r += l
+                l, r = uleb(b, r); nm = b[r:r + l].decode('utf-8', 'replace'); r += l
+                k = b[r]; r += 1
+                if k == 0: _, r = uleb(b, r)                 # func: typeidx
+                elif k == 1: r = _limits(b, r + 1)           # table: reftype · limits
+                elif k == 2: r = _limits(b, r)               # memory: limits
+                elif k == 3: r += 2                          # global: valtype · mut
+                elif k == 4: r += 1; _, r = uleb(b, r)       # tag: attribute · typeidx
+                else: raise ValueError(f'import kind {k} unknown')
+                out.append((mod, nm, k))
+            return out
+        p = q + sz
+    return []
+
+def check(manifest_path):
+    wasm_path = manifest_path[:-len('.manifest.json')] + '.wasm'
+    name = os.path.basename(wasm_path)
+    if not os.path.exists(manifest_path): return name, [f'{os.path.basename(manifest_path)} does not exist'], None
+    if not os.path.exists(wasm_path): return name, [f'{name} does not exist beside its manifest'], None
+    m = json.load(open(manifest_path)); imps = imports(open(wasm_path, 'rb').read())
+    mods = sorted({mod for mod, _, _ in imps}); wasi = sum(1 for mod, _, _ in imps if mod == 'wasi_snapshot_preview1')
+    fail = []
+    beyond = [mod for mod in mods if mod not in FLOOR]
+    if beyond: fail.append(f'imports beyond the floor: {",".join(beyond)} (floor = {",".join(sorted(FLOOR))})')
+    claimed = m.get('importSurface') or {}
+    if sorted(claimed) != mods:
+        fail.append(f'the manifest claims modules [{",".join(sorted(claimed))}], the bytes import [{",".join(mods)}]')
+    elif claimed.get('wasi_snapshot_preview1') not in (None, wasi):
+        fail.append(f'the manifest claims {claimed["wasi_snapshot_preview1"]} WASI imports, the bytes carry {wasi}')
+    row = abi_row(); names = {nm for mod, nm, _ in imps if mod == 'wasi_snapshot_preview1'}
+    if row is None:
+        fail.append('vs/docs/abi.md has no `| imports |` row')
+    else:
+        n, listed = row
+        if n != wasi: fail.append(f'vs/docs/abi.md states {n} WASI functions, the bytes import {wasi}')
+        if listed != names:
+            fail.append(f'vs/docs/abi.md lists [{" ".join(sorted(listed - names))}] the bytes do not import and omits '
+                        f'[{" ".join(sorted(names - listed))}] they do')
+    return name, fail, (mods, wasi, len(imps))
+
+def main(argv):
+    if any(a.startswith('-') for a in argv): print('usage: check-imports [<artifact.manifest.json>...]', file=sys.stderr); return 2
+    rc = 0
+    for mp in argv or DEFAULT:
+        name, fail, facts = check(mp)
+        if fail:
+            rc = 1; print(f'IMPORTS: {name} -> FAILED')
+            for f in fail: print(f'  {f}')
+        else:
+            mods, wasi, n = facts
+            print(f'IMPORTS: {name} imports {{{",".join(mods)}}} ({wasi} WASI of {n}), the manifest and abi.md agree -> OK')
+    return rc
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,3 @@
+vs.macros/defn-core
+vs.macros/path-thread
+vs.macros/transducify-thread

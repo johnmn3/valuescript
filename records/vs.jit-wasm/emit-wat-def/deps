@@ -1,0 +1,11 @@
+<
+vs.jit-wasm/def-init
+vs.jit-wasm/def-name-id
+vs.jit-wasm/def-store-funcidx
+vs.jit-wasm/emit-gap
+vs.jit-wasm/emit-ir-node
+vs.jit-wasm/w7i-has-coll?
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core
+vs.macros/or-core

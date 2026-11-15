@@ -1,0 +1,12 @@
+=
+str
+vs.core/prog-h-throwable
+vs.macros/and-core
+vs.macros/defn-core
+vs.reader/cursor-advance-byte
+vs.reader/cursor-peek-byte
+vs.reader/cursor-pos
+vs.reader/cursor-slice
+vs.reader/vs-hex-bigint
+vs.reader/vs-hex-token?
+vs.reader/vs-number-end?

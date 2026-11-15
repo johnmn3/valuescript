@@ -1,0 +1,11 @@
+=
+>
+form-count
+form-nth
+form-vector?
+reader-symbol-name
+reader-symbol?
+vs.analyzer/form-slice
+vs.analyzer/make-vector
+vs.macros/and-core
+vs.macros/defn-core

@@ -1,0 +1,7 @@
+[(str "a" 1 :k \c) (str 1 2 3 4 5 6) (str nil "x" nil "y" 1.5 true) (str "a" "b" "c" "d" "e" "f" "g")] => 566b7eb4a005ff0a22a3800fb7ef3b5095ecda70f611baca3007cedd9054e6c7 6
+[(subs "hello" 1) (subs "hello" 1 3) (subs "héllo" 2) (subs "abc" 3) (subs "abc" 0 0) (subs "日本語" 1 2)] => f0c74d12b5baa7b613dce44437bd4c6eab3b6b48f9e8935dbbf9fd5d0c30f383 7
+[(subs "a😀b" 1 3) (subs "a😀b" 3)] => 98cfbf887b44570fc742c373a2bbad3cd44a07d8e4f85d785280d89f8b5f65bd 4
+[(char 97) (char 233) (char \z) (char 26085)] => dd5f2de571af32bcdb88ae06005b3a4f9a969adf10896206d8487585c12b5471 6
+[(clojure.string/replace "hello world" "o" "0") (clojure.string/replace "aaa" "a" "bb") (clojure.string/replace "abc" \b \x) (clojure.string/replace "abc" "" "-") (clojure.string/replace "日本日" "日" "x")] => b7fce2f60c26d43da0e949b086f626904becb6c26eb4bd4d1fe26a4038b043d4 7
+[(str [1 "a" :k]) (str {:a 1}) (str #{}) (str (list 1 2)) (pr-str [nil "q\"" \c 1.5])] => e095ecbb46ae89295eef463f77f46f952c772d325e6d5d1cbc2fb860ddbc8a7a 7
+[\é \日 (str \é "x" \日) (int \é) (= \é (char 233)) (pr-str \é)] => 30bfe75e3435762d0fd3d480cc7aee13a605d716d9844c9f7767b494ce694988 6

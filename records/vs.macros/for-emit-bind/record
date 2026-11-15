@@ -1,0 +1,58 @@
+vs-record 1
+name vs.macros/for-emit-bind
+source src/vs/macros.vs
+span sha256:68a4951678e4f165098510e3f9e874b5a8bfe9fdbda031b4a3b0d4967900517d 1905
+module fn fn.wasm sha256:26c6d2e377e752ea0bdd58ebb139c990f9e9e29048ca09dea99f3368725891c3 15891 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "less-than"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "s__"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "sq__"
+leaf fn 7 "iter__"
+leaf fn 8 "let"
+leaf fn 9 "first"
+leaf fn 10 "clojure.core"
+leaf fn 11 "vs.kernel-collections/reader_accum_new"
+leaf fn 12 "vs.kernel-collections/reader_accum_push"
+leaf fn 13 "vs.form-runtime/isVector"
+leaf fn 14 "vs.form-runtime/isList"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 17 "vs.macros/for-do-mod"
+leaf fn 18 "c__"
+leaf fn 19 "size__"
+leaf fn 20 "b__"
+leaf fn 21 "i__"
+leaf fn 22 "if"
+leaf fn 23 "chunked-seq?"
+leaf fn 24 "chunk-first"
+leaf fn 25 "count"
+leaf fn 26 "chunk-buffer"
+leaf fn 27 "loop"
+leaf fn 28 "<"
+leaf fn 29 "nth"
+leaf fn 30 "chunk-cons"
+leaf fn 31 "chunk"
+leaf fn 32 "chunk-rest"
+leaf fn 33 "fn"
+leaf fn 34 "lazy-seq"
+leaf fn 35 "seq"
+leaf fn 36 "vs.macros/-list2"
+leaf fn 37 "vs.macros/-vec2"
+leaf fn 38 "when"
+leaf fn 39 "vs.macros/-sym"
+leaf fn 40 "vs.macros/-list3"
+leaf fn 41 "vs.macros/-list4"
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec1
+inline vs.macros/-vec2
+inline vs.macros/for-next-group
+inline vs.macros/tmp-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

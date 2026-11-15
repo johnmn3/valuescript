@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+# check-abi — the ABI check (vs/docs/abi.md, I1 + I2): a shipped artifact, a cut used
+# as a template and every generation export EXACTLY `memory` (memory 0) and `_start` (a function) — beside a generation's
+# PUBLISHED MEMBERS, none or all (`tbl`, and f<i> / g<i> / t<i> for every function, global and tag index: U2.1) — and carry
+# no custom section (no `name`, no `vs-calls`, none new).
+#   check-abi [<module.wasm>]      default: src/vs/kernel/wasm/valuescript.wasm, held as SHIPPED
+#   check-abi --template <module>  a template / generation: a table flagged `probe` is exempt (§3.4)
+#   check-abi --self-test [<mod>]  the negative controls, each must read red: a copy with one extra export, a copy with
+#                                  a custom section, and the module under a table flagged `probe` held as shipped
+#                                  (and, held as a template, exempt); <mod> must be final form and carry a table
+# The table's flags come from the module's own `symtab` verb or from a sidecar sealed for exactly this module's sha256,
+# read by the symtab tool (vs/toolchain/symtab.vs `flags`, compiled once a run with vs/bin/vs), never from the file's
+# bytes (§4.1). A shipped artifact flagged probe is REFUSED: the probe surface is never shipped. Exit 0 OK · 1 FAILED ·
+# 2 usage. No JavaScript.
+import atexit, hashlib, os, re, shutil, struct, subprocess, sys, tempfile
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, 'the-link'))
+from wasmlite import uleb
+VS = os.path.normpath(os.path.join(H, '..'))
+WT = ['wasmtime', 'run', '-W', 'threads=y', '-W', 'shared-memory=y', '-W', 'exceptions=y', '-W', 'max-wasm-stack=67108864']
+SCRATCH = []
+
+def sections(b):
+    if b[:8] != b'\x00asm\x01\x00\x00\x00': raise ValueError('not a wasm module (magic / version)')
+    p = 8; out = []
+    while p < len(b):
+        sid = b[p]; sz, q = uleb(b, p + 1); out.append((sid, q, q + sz, p)); p = q + sz
+    return out
+
+def exports(b, secs):
+    s = next(((q, e) for sid, q, e, _ in secs if sid == 7), None)
+    if s is None: return []
+    n, p = uleb(b, s[0]); out = []
+    for _ in range(n):
+        l, p = uleb(b, p); nm = b[p:p + l].decode('utf-8', 'replace'); p += l; k = b[p]; x, p = uleb(b, p + 1); out.append((nm, k, x))
+    return out
+
+PUBKIND = {'f': 0, 'g': 3, 't': 4}
+
+def published(e):
+    """a generation's PUBLISHED MEMBER (abi.md I1, model-migration U2.1): `tbl` (table 0), or f<i> / g<i> / t<i> naming
+    function / global / tag i by its own index"""
+    nm, k, x = e
+    if nm == 'tbl': return k == 1 and x == 0
+    return len(nm) > 1 and PUBKIND.get(nm[0]) == k and nm[1:] == str(x)
+
+def index_counts(b, secs):
+    """{kind: the index space's size} for functions (0), tables (1), globals (3) and tags (4), imports included"""
+    n = {0: 0, 1: 0, 3: 0, 4: 0}
+    s = next(((q, e) for sid, q, e, _ in secs if sid == 2), None)
+    if s:
+        c, p = uleb(b, s[0])
+        for _ in range(c):
+            for _f in (0, 1):
+                l, p = uleb(b, p); p += l
+            k = b[p]; p += 1
+            if k == 0: _, p = uleb(b, p)
+            elif k == 1: p += 1; fl = b[p]; _, p = uleb(b, p + 1); p = uleb(b, p)[1] if fl & 1 else p
+            elif k == 2: fl = b[p]; _, p = uleb(b, p + 1); p = uleb(b, p)[1] if fl & 1 else p
+            elif k == 3: p += 2
+            elif k == 4: p += 1; _, p = uleb(b, p)
+            n[k] = n.get(k, 0) + 1
+    for sid, kind in ((3, 0), (4, 1), (6, 3), (13, 4)):
+        s = next((q for i, q, e, _ in secs if i == sid), None)
+        if s is not None: n[kind] += uleb(b, s)[0]
+    return n
+
+def publish_fails(b, secs, pub):
+    if not pub: return []
+    want = index_counts(b, secs); want[1] = min(want[1], 1)
+    got = {k: sum(1 for e in pub if e[1] == k) for k in (0, 1, 3, 4)}
+    return [] if got == {k: want[k] for k in (0, 1, 3, 4)} else \
+        [f'published members {len(pub)}: {got} — I1 wants none or all of {dict((k, want[k]) for k in (0, 1, 3, 4))} (tbl · f<i> · g<i> · t<i>)']
+
+def customs(b, secs):
+    out = []
+    for sid, q, e, _ in secs:
+        if sid == 0: l, r = uleb(b, q); out.append(b[r:r + l].decode('utf-8', 'replace'))
+    return out
+
+def scratch():
+    """this run's scratch directory, removed at exit: the compiled symtab tool, a verb's table image sealed"""
+    if not SCRATCH:
+        d = tempfile.mkdtemp(prefix='check-abi.'); atexit.register(shutil.rmtree, d, True); SCRATCH.append(d)
+    return SCRATCH[0]
+
+def symtab(*args):
+    """one run of the symtab tool (vs/toolchain/symtab.vs, compiled on the first), `/` preopened, every path absolute
+    -> (exit code, stdout); its refusal (`symtab: <reason>`) is raised as the reason"""
+    tool = os.path.join(scratch(), 'symtab.wasm')
+    if not os.path.exists(tool):
+        c = subprocess.run([os.path.join(VS, 'bin', 'vs'), 'compile', os.path.join(VS, 'toolchain', 'symtab.vs'), '-o', tool],
+                           capture_output=True, text=True, timeout=300)
+        if c.returncode != 0 or not os.path.exists(tool):
+            raise ValueError(f'vs compile toolchain/symtab.vs exited {c.returncode}: {(c.stdout + c.stderr)[-300:]}')
+    p = subprocess.run(WT + ['--dir', '/::/', tool] + list(args), capture_output=True, timeout=120)
+    out = p.stdout.decode('utf-8', 'replace').strip()
+    if p.returncode not in (0, 1):
+        raise ValueError(out[len('symtab: '):] if p.returncode == 2 and out.startswith('symtab: ') else
+                         f'the symtab tool exited {p.returncode}: {(out + p.stderr.decode("utf-8", "replace"))[-300:]}')
+    return p.returncode, out
+
+def table_flags(out):
+    """the tool's `SYMTAB-FLAGS: <n> <names>` -> (n, names)"""
+    m = re.fullmatch(r'SYMTAB-FLAGS: (\d+) (\S+)', out)
+    if not m: raise ValueError(f'the symtab tool printed {out[-200:]!r}, not its flags line')
+    return int(m.group(1)), m.group(2)
+
+def verb_image(path):
+    """the module's own `symtab -` (one wasmtime boot) -> (its table image, None), or (None, why there is none)"""
+    d = os.path.dirname(os.path.abspath(path)) or '.'
+    p = subprocess.run(WT + ['--dir', f'{d}::/', path, 'symtab', '-'], capture_output=True, timeout=120)
+    if p.returncode == 0 and p.stdout[:4] == b'VSYM': return p.stdout, None
+    return None, f'verb (exit {p.returncode}, no table)'
+
+def flags_of(path, b):
+    """the table's flags, their names and their source: the sidecar beside the module when it was sealed for exactly
+    these bytes, else the module's own `symtab -` (one wasmtime boot), sealed for them in the scratch directory — each
+    read by the symtab tool; (0, none) when the module answers the verb with no table (a pre-2b artifact — the check
+    still reads its surfaces, and they fail I1)"""
+    sha = hashlib.sha256(b).hexdigest()
+    sp = os.path.abspath((path[:-5] if path.endswith('.wasm') else path) + '.symtab')
+    if os.path.exists(sp):
+        rc, out = symtab('flags', sp, sha)                 # exit 1: sealed for another module — the verb answers
+        if rc == 0: return table_flags(out) + ('sidecar',)
+    img, why = verb_image(path)
+    if img is None: return 0, 'none', why
+    im, sc = os.path.join(scratch(), 'verb.img'), os.path.join(scratch(), 'verb.symtab')
+    open(im, 'wb').write(img)
+    for a in (('seal', os.path.abspath(path), im, sha, '-o', sc), ('flags', sc, sha)):
+        rc, out = symtab(*a)
+        if rc != 0: raise ValueError(out)
+    return table_flags(out) + ('verb',)
+
+def check(path, shipped):
+    b = open(path, 'rb').read(); secs = sections(b); fails = []
+    ex0 = exports(b, secs); cu = customs(b, secs)
+    pub = [e for e in ex0 if published(e)]; ex = [e for e in ex0 if not published(e)]
+    fl, fn, src = flags_of(path, b)
+    exempt = bool(fl & 2) and not shipped
+    if fl & 2 and shipped: fails.append(f'the table is flagged {fn}: a probe surface is never shipped (§3.4)')
+    if not exempt:
+        got = sorted(ex)
+        if len(ex) != 2 or not any(e == ('memory', 2, 0) for e in ex) or not any(e[0] == '_start' and e[1] == 0 for e in ex):
+            fails.append(f'exports {len(ex)}: {[f"{nm} ({k})" for nm, k, _ in got[:8]]}{" …" if len(got) > 8 else ""} — I1 wants exactly memory (memory 0) and _start (func)')
+        fails += publish_fails(b, secs, pub)
+        if cu: fails.append(f'custom sections {cu[:6]} — I2 wants none')
+    print(f'ABI-CHECK: {os.path.basename(path)} {hashlib.sha256(b).hexdigest()[:16]} · exports {len(ex)}{f" + {len(pub)} published" if pub else ""} · custom sections {len(cu)} · '
+          f'table flags {fn} (from the {src}){" — exempt: " + fn + " (never shipped, §3.4)" if exempt else ""} · {"shipped" if shipped else "template"} -> '
+          f'{"FAILED" if fails else "OK"}')
+    for f in fails: print('  ' + f)
+    return not fails
+
+def perturb(b, kind):
+    """a copy of module b with one extra export (`kind` 'export') or an appended custom section ('custom')"""
+    secs = sections(b)
+    if kind == 'custom':
+        name = b'abi-control'; body = bytes([len(name)]) + name + b'x'
+        return b + bytes([0]) + symtab_enc(len(body)) + body
+    sid, q, e, h = next(s for s in secs if s[0] == 7)
+    n, p = uleb(b, q)
+    # re-export _start's function under another name
+    start = next(x for nm, k, x in exports(b, secs) if nm == '_start')
+    nm = b'abi-extra'; entry = symtab_enc(len(nm)) + nm + bytes([0]) + symtab_enc(start)
+    body = symtab_enc(n + 1) + b[p:e] + entry
+    return b[:h] + bytes([7]) + symtab_enc(len(body)) + body + b[e:]
+
+def symtab_enc(v):
+    out = bytearray()
+    while True:
+        c = v & 0x7f; v >>= 7
+        if v: out.append(c | 0x80)
+        else: out.append(c); return bytes(out)
+
+def self_test(path):
+    b = open(path, 'rb').read(); ok = True
+    img, _ = verb_image(path)
+    if img is None: raise SystemExit(f'check-abi --self-test needs a module that carries a table, and {path} answers none')
+    fl, _, _ = flags_of(path, b)
+    if fl & 2: raise SystemExit(f'check-abi --self-test needs a final-form module, and {path} is flagged ({fl})')
+    print('ABI-CHECK self-test: the module itself must pass'); ok &= check(path, True)
+    with tempfile.TemporaryDirectory() as d:
+        for kind in ('export', 'custom'):
+            p = os.path.join(d, f'control-{kind}.wasm'); open(p, 'wb').write(perturb(b, kind))
+            print(f'ABI-CHECK self-test: a copy with one extra {kind} must FAIL')
+            if check(p, True): print('  the control passed: the check is vacuous'); ok = False
+        # the third control: the module's own bytes under a sidecar sealed for them whose table says `probe` — its
+        # surfaces are final form, and held as shipped it must still be refused (§3.4: the flag alone refuses). The
+        # control's one perturbed field, the image's flags (u32 at +8, vs/docs/abi.md), is written here; the symtab
+        # tool seals the image for the module's bytes
+        p = os.path.join(d, 'control-flagged.wasm'); open(p, 'wb').write(b)
+        fi = bytearray(img); struct.pack_into('<I', fi, 8, fl | 2)
+        im = os.path.join(d, 'control-flagged.img'); open(im, 'wb').write(bytes(fi))
+        rc, out = symtab('seal', os.path.abspath(p), os.path.abspath(im), hashlib.sha256(b).hexdigest(), '-o', os.path.abspath(p[:-5] + '.symtab'))
+        if rc != 0: raise ValueError(out)
+        print('ABI-CHECK self-test: the module under a table flagged `probe`, held as shipped, must FAIL')
+        if check(p, True): print('  the control passed: the flag is not read'); ok = False
+        print('ABI-CHECK self-test: the same, held as a template, is exempt (must pass)')
+        if not check(p, False): print('  the exempt control failed: the probe flag does not exempt a template'); ok = False
+    return ok
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    default = os.path.join(H, '..', 'src', 'vs', 'kernel', 'wasm', 'valuescript.wasm')
+    try:
+        if a and a[0] == '--self-test':
+            path = a[1] if len(a) > 1 else default
+            r = self_test(path); print(f'ABI-CHECK-SELF-TEST: {"PASS" if r else "FAIL"}'); sys.exit(0 if r else 1)
+        shipped = True
+        if a and a[0] == '--template': shipped = False; a = a[1:]
+        if len(a) > 1: sys.exit('usage: check-abi [--template] [<module.wasm>] | --self-test [<module.wasm>]')
+        sys.exit(0 if check(os.path.normpath(a[0] if a else default), shipped) else 1)
+    except (OSError, ValueError) as e:
+        print(f'check-abi: {e}', file=sys.stderr); sys.exit(2)

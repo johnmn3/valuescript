@@ -1,0 +1,34 @@
+vs-record 1
+name vs.jit-wasm/w5-let-boolmark-env
+source src/vs/jit_wasm.vs
+span sha256:4f1bb5b50ac423fd64d36283a8a103022c270dde2fe20a3de83a5577eceb9433 585
+module fn fn.wasm sha256:c8332d922b3fdd508a7b9982114645049ff995f55732c9dc5ed8388d3c524837 3429 kind=1
+leaf fn 0 "bindings"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "slot"
+leaf fn 4 "vs.jit-wasm/w5-init-mt"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit-wasm/w5-env-get"
+leaf fn 7 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 8 "vs.jit-wasm/w5-rung-type?"
+leaf fn 9 "vs.jit-wasm/w6-mt-host"
+leaf fn 10 "vs.jit-wasm/w5-nilbool-node?"
+leaf fn 11 "kind"
+leaf fn 12 "greater-or-equal"
+leaf fn 13 "vs.jit-wasm/w5-env-put"
+leaf fn 14 "greater-than"
+leaf fn 15 "vs.jit-wasm/-wcnm"
+leaf fn 16 "ir-type-key"
+leaf fn 17 "get-type-name"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/ir-bind-slot
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/w5-binding-mt
+inline vs.jit-wasm/w5-bool-init-kind
+inline vs.jit-wasm/w5-boollocal-kind
+inline vs.jit-wasm/w5-boolmark
+inline vs.jit-wasm/w5-typekey-call?
+inline vs.jit-wasm/w5-typekey-marker
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

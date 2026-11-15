@@ -1,0 +1,11 @@
+vs.jit-wasm/w6k-emit-handle-p
+vs.jit-wasm/w6k-emit-lo-eq
+vs.jit-wasm/w6k-emit-operand-to-scratch
+vs.jit-wasm/w6k-scratch
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-eqz
+vs.jit.wasm-builder/if-result-i32
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/wasm-buffer-else
+vs.jit.wasm-builder/wasm-buffer-end
+vs.macros/defn-core

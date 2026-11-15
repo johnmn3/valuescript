@@ -1,0 +1,11 @@
++
+<
+>
+form-count
+form-list?
+form-nth
+reader-symbol?
+vs.analyzer/cljs-params-variadic?
+vs.analyzer/vs-fn-arities-valid?
+vs.macros/and-core
+vs.macros/defn-core

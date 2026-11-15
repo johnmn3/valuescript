@@ -1,0 +1,12 @@
+=
+bit-or
+vs.jit-wasm/-cid-byte
+vs.jit-wasm/-ir-slab-type-key
+vs.jit-wasm/-u37-hash-handle-field
+vs.jit-wasm/-u37-hash-i32-field
+vs.jit-wasm/-u37-hash-intern-field
+vs.jit-wasm/-u37-hash-ref-field
+vs.jit-wasm/-u37-lit-intern-kind?
+vs.jit-wasm/ir-get
+vs.macros/cond-core
+vs.macros/defn-core

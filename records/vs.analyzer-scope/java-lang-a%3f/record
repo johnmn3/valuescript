@@ -1,0 +1,40 @@
+vs-record 1
+name vs.analyzer-scope/java-lang-a?
+source src/vs/analyzer_scope.vs
+span sha256:bdc9c04707e7ce0fc19082421d95650cc678811a75e72cfea646e9c7e6988bd7 671
+module fn fn.wasm sha256:b7a5564fa98989af5f8fe22264b421f292ffdbe4945ce6b7a061385eab995663 3869 kind=1
+leaf fn 0 "Appendable"
+leaf fn 1 "values-equal"
+leaf fn 2 "AutoCloseable"
+leaf fn 3 "Boolean"
+leaf fn 4 "Byte"
+leaf fn 5 "Character"
+leaf fn 6 "Character$Subset"
+leaf fn 7 "Character$UnicodeBlock"
+leaf fn 8 "CharSequence"
+leaf fn 9 "Class"
+leaf fn 10 "ClassLoader"
+leaf fn 11 "ClassValue"
+leaf fn 12 "Cloneable"
+leaf fn 13 "Comparable"
+leaf fn 14 "Double"
+leaf fn 15 "Enum"
+leaf fn 16 "Float"
+leaf fn 17 "InheritableThreadLocal"
+leaf fn 18 "Integer"
+leaf fn 19 "Iterable"
+leaf fn 20 "Long"
+leaf fn 21 "Math"
+leaf fn 22 "Module"
+leaf fn 23 "ModuleLayer"
+leaf fn 24 "Number"
+leaf fn 25 "Object"
+leaf fn 26 "Package"
+leaf fn 27 "Process"
+leaf fn 28 "ProcessBuilder"
+leaf fn 29 "ProcessHandle"
+leaf fn 30 "Readable"
+leaf fn 31 "Record"
+leaf fn 32 "Runnable"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,13 @@
++
+<
+count
+nth
+vs.macros/-acc-push
+vs.macros/-acc1
+vs.macros/-core-sym
+vs.macros/-kw
+vs.macros/-list2
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/defn-core
+vs.reader-host/sym

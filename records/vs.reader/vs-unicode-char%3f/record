@@ -1,0 +1,13 @@
+vs-record 1
+name vs.reader/vs-unicode-char?
+source src/vs/reader.vs
+span sha256:64f810967b97a437a94e207b5ccd9923e0eff07f6902d6e78fa4ed6db2b6f298 293
+module fn fn.wasm sha256:5472c933abefe73aec02ba2e0029441ffdd4817a5b40225edc4b226f3eeb9342 1176 kind=1
+leaf fn 0 "vs.reader/cursor-peek-byte"
+leaf fn 1 "values-equal"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "vs.reader/cursor-pos"
+leaf fn 4 "vs.reader/cursor-slice"
+leaf fn 5 "vs.reader/vs-hex4?"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer-scope/js-arm?
+source src/vs/analyzer_scope.vs
+span sha256:f4fd68609f68d49976fe53b10b95c512a5d1dea48bae255f96e11559ac90376e 614
+module fn fn.wasm sha256:9c6a79f2e087d9d46acd1b00b0c150b8822e17634a4600271fa4ddd9108e2c63 3351 kind=1
+leaf fn 0 "Number"
+leaf fn 1 "values-equal"
+leaf fn 2 "Number.isNaN"
+leaf fn 3 "Number.isFinite"
+leaf fn 4 "Number.isInteger"
+leaf fn 5 "Math.abs"
+leaf fn 6 "Math.trunc"
+leaf fn 7 "Array.isArray"
+leaf fn 8 "Object.is"
+leaf fn 9 "isNaN"
+leaf fn 10 "parseInt"
+leaf fn 11 "parseFloat"
+leaf fn 12 "process.exit"
+leaf fn 13 "typeof"
+leaf fn 14 "BigInt"
+leaf fn 15 "setTimeout"
+leaf fn 16 "setInterval"
+leaf fn 17 "clearTimeout"
+leaf fn 18 "clearInterval"
+leaf fn 19 "queueMicrotask"
+leaf fn 20 "undefined"
+leaf fn 21 "Error."
+leaf fn 22 "TypeError."
+leaf fn 23 "RangeError."
+leaf fn 24 "Date."
+leaf fn 25 "URL."
+leaf fn 26 "kr."
+leaf fn 27 "V."
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

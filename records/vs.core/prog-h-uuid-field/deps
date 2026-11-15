@@ -1,0 +1,16 @@
++
+-
+<
+=
+>
+vs.core/prog-h-fmt-lower
+vs.core/prog-h-fmt-rep
+vs.core/prog-h-hexdigit?
+vs.core/prog-h-hexval
+vs.core/rt-char-code
+vs.core/rt-nil
+vs.core/rt-scat
+vs.core/rt-ssub
+vs.core/rt-str-byte?
+vs.core/rt-strlen
+vs.macros/defn-core

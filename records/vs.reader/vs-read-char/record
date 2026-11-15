@@ -1,0 +1,38 @@
+vs-record 1
+name vs.reader/vs-read-char
+source src/vs/reader.vs
+span sha256:aa6df3c4d1a68fb449247074894f29263cef1aaeca2e4582bfd55cd0441898e4 1489
+module fn fn.wasm sha256:3d58473c5a5fcfd219e89fa25703f21ca930776aa337d34426c9924293aded06 6118 kind=1
+leaf fn 0 "vs.reader/cursor-advance-byte"
+leaf fn 1 "vs.reader/cursor-at-end?"
+leaf fn 2 "Unexpected EOF after \\"
+leaf fn 3 "vs.reader/reader-error!"
+leaf fn 4 "newline"
+leaf fn 5 "vs.reader/vs-named-char"
+leaf fn 6 "vs.core/rt-char-of-code"
+leaf fn 7 "return"
+leaf fn 8 "space"
+leaf fn 9 "tab"
+leaf fn 10 "backspace"
+leaf fn 11 "formfeed"
+leaf fn 12 "vs.reader/cursor-peek-byte"
+leaf fn 13 "values-equal"
+leaf fn 14 "greater-or-equal"
+leaf fn 15 "vs.reader/cursor-pos"
+leaf fn 16 "vs.reader/cursor-slice"
+leaf fn 17 "vs.reader/vs-hex4?"
+leaf fn 18 "Invalid unicode escape: "
+leaf fn 19 "char"
+leaf fn 20 "u"
+leaf fn 21 "str"
+leaf fn 22 "vs.core/rt-drop-own"
+leaf fn 23 "vs.reader/vs-parse-radix"
+leaf fn 24 "less-or-equal"
+leaf fn 25 "vs.reader/vs-read-char-octal"
+leaf fn 26 "vs.reader/vs-read-char-utf8"
+leaf fn 27 "vs.core/rt-char-of-text"
+inline vs.reader/vs-octal-char?
+inline vs.reader/vs-read-char-uhex
+inline vs.reader/vs-unicode-char?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,18 @@
+vs-record 1
+name vs.wasm.encode/ascii
+source src/vs/wasm/encode.vs
+span sha256:d4ab80ec01f7935d743c22966c33aa08a8a2ff162b1e978a3c51c4ce20d63f52 146
+module fn fn.wasm sha256:fb3deb3aeb8b23196e43d9c7d408a230dcb592428f2b96ae9b356840c5528626 768 kind=1
+leaf fn 0 "count"
+leaf fn 1 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 2 "vs.core/rt-str-byte-at"
+leaf fn 3 "vs.wasm.encode/od-byte-state"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "second"
+leaf fn 7 "aget"
+leaf fn 8 "vs.wasm.encode/__vs-rt-strput"
+inline vs.wasm.encode/od-leaf
+inline vs.wasm.encode/od-put8
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

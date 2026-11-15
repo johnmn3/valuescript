@@ -1,0 +1,34 @@
+vs-record 1
+name vs.core/prog--partition-by--2
+source src/vs/core.vs
+span sha256:81160eefaa8be4c13d5b9fb1679fcd3e4e21e280efb9724a24b0e5bd254a95bf 428
+module fn fn.wasm sha256:ce89dba0e5c9cab62ad1c2402881f5d7575801a6a2f7b390c57d0e2e22f453a8 415 kind=1
+module clo-0179cf17ec2cebc0 clo-0179cf17ec2cebc0.wasm sha256:c2db43892279912b475abe309ff8810dc8e20099f3689706f7d979f789612f9d 1313 kind=1 cid=clo-0179cf17ec2cebc0 capc=2 argc=0
+module clo-056f582c5f7ddb2c clo-056f582c5f7ddb2c.wasm sha256:684abc7dc110322bb27478d2043a4f3972cbc4422b85bc362638c3b6b5cd4056 373 kind=1 cid=clo-056f582c5f7ddb2c capc=2 argc=1
+module clo-e22933e8158d7829 clo-e22933e8158d7829.wasm sha256:097f5b748ec14573d75a4da3d57cb55d7ef7391c2d2127c2f25fe09c34daa57b 881 kind=1 cid=clo-e22933e8158d7829 capc=2 argc=0
+leaf fn 0 "clo-0179cf17ec2cebc0"
+leaf fn 1 "vs.core/lazy-seq*"
+leaf clo-0179cf17ec2cebc0 0 "vs.core/prog--seq"
+leaf clo-0179cf17ec2cebc0 1 "identity"
+leaf clo-0179cf17ec2cebc0 2 "vs.core/rt-nil?"
+leaf clo-0179cf17ec2cebc0 3 "vs.core/rt-nil"
+leaf clo-0179cf17ec2cebc0 4 "vs.core/prog--first"
+leaf clo-0179cf17ec2cebc0 5 "vs.core/rt-call1"
+leaf clo-0179cf17ec2cebc0 6 "clo-056f582c5f7ddb2c"
+leaf clo-0179cf17ec2cebc0 7 "vs.core/prog--next"
+leaf clo-0179cf17ec2cebc0 8 "vs.core/prog-h-lztakewhile"
+leaf clo-0179cf17ec2cebc0 9 "vs.core/frame-create"
+leaf clo-0179cf17ec2cebc0 10 "clo-e22933e8158d7829"
+leaf clo-0179cf17ec2cebc0 11 "vs.core/lazy-seq*"
+leaf clo-0179cf17ec2cebc0 12 "vs.core/prog--partition-by--2"
+leaf clo-056f582c5f7ddb2c 0 "vs.core/rt-call1"
+leaf clo-056f582c5f7ddb2c 1 "values-equal"
+leaf clo-e22933e8158d7829 0 "vs.core/prog--seq"
+leaf clo-e22933e8158d7829 1 "vs.core/rt-nil?"
+leaf clo-e22933e8158d7829 2 "vs.core/prog--next"
+leaf clo-e22933e8158d7829 3 "vs.core/prog--rest"
+inline vs.core/lazy-cell
+inline vs.core/prog-h-lzdropstep
+inline vs.core/prog-h-pbcount
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

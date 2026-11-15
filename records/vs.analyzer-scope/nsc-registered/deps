@@ -1,0 +1,9 @@
+-
+<
+=
+deref
+vs.analyzer-scope/frame-count
+vs.analyzer-scope/frame-slot-offset
+vs.analyzer-scope/ns-registry
+vs.analyzer-scope/nsc-name
+vs.macros/defn-core

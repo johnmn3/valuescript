@@ -1,0 +1,18 @@
+== fn
+vs-pos 1 relative
+339 2 1 32 1 85
+341 2 1 54 1 84
+343 2 1 66 1 83 vs.core/prog--meta--1
+444 2 -14 28 -14 78 vs.core/prog-h-meta-side?
+742 2 -5 9 -5 20
+746 2 -14 28 -14 78 vs.core/prog-h-meta-side?
+934 2 -7 7 -7 20
+938 2 -14 28 -14 78 vs.core/prog-h-meta-side?
+1126 2 -2 9 -2 36
+1130 2 -14 28 -14 78 vs.core/prog-h-meta-side?
+1131 2 -3 11 -3 21
+1135 2 -14 28 -14 78 vs.core/prog-h-meta-side?
+1242 2 1 66 1 83 vs.core/prog--meta--1
+1243 2 1 54 1 84
+1250 2 1 32 1 85
+1257 0 0 0 0 0

@@ -1,0 +1,7 @@
+vs.jit-wasm/numbox-scratch
+vs.jit.wasm-builder/f64-const
+vs.jit.wasm-builder/i32-and
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/local-tee
+vs.jit.wasm-builder/wasm-buffer-byte
+vs.macros/defn-core

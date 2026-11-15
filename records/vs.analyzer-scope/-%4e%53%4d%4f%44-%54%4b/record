@@ -1,0 +1,7 @@
+vs-record 1
+name vs.analyzer-scope/-NSMOD-TK
+source src/vs/analyzer_scope.vs
+span sha256:5010774a76f83b6aaef579c3efba41e229b5173d23a5fb44a48a758fcf992935 26
+module value value.wasm sha256:c11da05644d7ea9273e3797029d4b94c4228bd4175738c8e6d1dbb9fefce7b6b 319 kind=2
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/-u5-symref?
+source src/vs/jit_wasm.vs
+span sha256:0d65fc7ba67cd97edf2dbc623ac8cb3c802675dad42557690d690a026a3cf4c0 159
+module fn fn.wasm sha256:baa496634f398c694c9ea8105e865adf177d238cfda1098bd1ae03db2b6fe4dc 961 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "vs.jit-wasm/-U5-IRSYMREF"
+leaf fn 4 "lookup-value"
+inline vs.jit-wasm/-ir-node-block?
+inline vs.jit-wasm/-ir-slab-type-key
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

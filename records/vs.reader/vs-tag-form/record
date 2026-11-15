@@ -1,0 +1,10 @@
+vs-record 1
+name vs.reader/vs-tag-form
+source src/vs/reader.vs
+span sha256:92a1a40a15d9f9594288e5b504515a04f07c76b3c1d1b5e373c560bd3570e5bc 141
+module fn fn.wasm sha256:71ff49fa6964586e8e49bcb147e0d481600256b901758b255f0fdfe8744eedea 435 kind=1
+leaf fn 0 "vs.reader/reader-accum-new"
+leaf fn 1 "vs.reader/reader-accum-push"
+leaf fn 2 "vs.reader/make-list"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,16 @@
+deref
+form-map?
+form-vector?
+nil?
+reset!
+vs.analyzer/accumulator-3
+vs.analyzer/form-set?
+vs.analyzer/lit-meta-skip
+vs.analyzer/make-list
+vs.analyzer/meta-tag-quoted
+vs.analyzer/reader-form-meta-form
+vs.analyzer/user-def-meta?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.reader-host/sym

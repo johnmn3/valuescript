@@ -1,0 +1,7 @@
+vs.core/prog--contains?--2
+vs.core/prog-h-core-macro-names
+vs.core/rt-nil?
+vs.core/rt-setof
+vs.core/rt-var-find
+vs.core/rt-var-set!
+vs.macros/defn-core

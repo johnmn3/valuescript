@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer-scope/in-ns-ctx
+source src/vs/analyzer_scope.vs
+span sha256:8b74c3ddbf7bcb0127665980b7da3ac5a69c70d6275f29246dbe90614cd14ace 308
+module fn fn.wasm sha256:098f30b448a984a648c10ab3451142b81f62e11cffc71a0a2fd9ea87a890be5e 3196 kind=1
+leaf fn 0 "scope-form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "."
+leaf fn 5 "str"
+leaf fn 6 "vs.analyzer-scope/ns-registry"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.analyzer-scope/nsc-name"
+leaf fn 10 "vs.analyzer-scope/nsc-new"
+leaf fn 11 "vs.analyzer-scope/-list-append-off"
+leaf fn 12 "reset!"
+inline vs.analyzer-scope/ns-qual-name
+inline vs.analyzer-scope/nsc-register!
+inline vs.analyzer-scope/nsc-registered
+inline vs.analyzer-scope/quoted-form
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

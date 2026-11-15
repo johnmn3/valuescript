@@ -1,0 +1,21 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-nsctx-abs
+source src/vs/jit_wasm.vs
+span sha256:a81051a30890c5b40c75f18df448621f5182b9dccc2234bcb00cd3baf0ceb1bb 238
+module fn fn.wasm sha256:d297edee55283cb30cecc7b0c9ace9c2c00e5cc8755aa274402c0fe5589d3972 673 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 3 "ns-context-abs"
+leaf fn 4 "vs.jit-wasm/wasm-intern-str"
+leaf fn 5 "vs.jit.wasm-builder/i32-const"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 7 "vs.jit-wasm/w5-uni-unbox-int"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/uni-nsctx-abs-off
+inline vs.jit-wasm/w5-emit-dcall
+inline vs.jit-wasm/w5-uni-unbox-i32
+inline vs.jit-wasm/w6-emit-host-operand
+inline vs.jit-wasm/wu-fi-d1
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

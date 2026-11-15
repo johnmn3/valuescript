@@ -1,0 +1,13 @@
+vs.jit.wasm-builder/code-begin
+vs.jit.wasm-builder/code-end
+vs.jit.wasm-builder/export-section-entry
+vs.jit.wasm-builder/func-section-one
+vs.jit.wasm-builder/header
+vs.jit.wasm-builder/type-section-void
+vs.jit.wasm-numtype/emit-as
+vs.jit.wasm-numtype/env-empty
+vs.jit.wasm-numtype/infer-type
+vs.jit.wasm-numtype/machine-type
+vs.jit.wasm-numtype/mt->result-byte
+vs.jit.wasm-numtype/numeric-type?
+vs.macros/defn-core

@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/mx-fold-macroexpand
+source src/vs/analyzer.vs
+span sha256:d09f4d72f4ed4c7fddc3a143d34c0875409419c7cb4745a1a3b1d1eb5c8d4c4f 926
+module fn fn.wasm sha256:9e61dfd5386b698bb0e9c00d0586914bbf69cecdffffeff098794d1bf83798cf 4376 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "macroexpand-1"
+leaf fn 4 "macroexpand"
+leaf fn 5 "vs.analyzer-scope/sc-lookup"
+leaf fn 6 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 7 "clojure.core"
+leaf fn 8 "cljs.core"
+leaf fn 9 "quote"
+leaf fn 10 "vs.analyzer/sq-normalize"
+leaf fn 11 "vs.analyzer/mx-macroexpand"
+leaf fn 12 "vs.analyzer/mx-fold-defn-kind"
+leaf fn 13 "greater-than"
+leaf fn 14 "def"
+leaf fn 15 "defn-"
+leaf fn 16 "vs.analyzer/mx-fold-defn-named"
+leaf fn 17 "vs.reader-host/sym"
+leaf fn 18 "vs.analyzer/reader-accum-new"
+leaf fn 19 "vs.analyzer/reader-accum-push"
+leaf fn 20 "vs.analyzer/make-list"
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/local-head?
+inline vs.analyzer/mx-core-ns?
+inline vs.analyzer/mx-sym-named?
+layout value
+minter 690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

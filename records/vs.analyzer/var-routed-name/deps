@@ -1,0 +1,13 @@
+=
+not
+reader-symbol-name
+reader-symbol-ns
+str
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/nsc-resolve-alias
+vs.analyzer/core-var?
+vs.analyzer/num-full-name
+vs.analyzer/text-full-name
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

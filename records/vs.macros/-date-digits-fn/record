@@ -1,0 +1,36 @@
+vs-record 1
+name vs.macros/-date-digits-fn
+source src/vs/macros.vs
+span sha256:42fe2e5f914e0cfccf2db75a7f6bb97d84038b82ea35f9d188223bf02f79deac 498
+module fn fn.wasm sha256:0399b17b7e0c4781d9f052944f38a04f30b46473c1fe14d93fa6743ff81b43f7 6696 kind=1
+leaf fn 0 "i__"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "k__"
+leaf fn 3 "j__"
+leaf fn 4 "a__"
+leaf fn 5 "fn"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.form-runtime/formCount"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.form-runtime/makeVector"
+leaf fn 13 "loop"
+leaf fn 14 "if"
+leaf fn 15 "<"
+leaf fn 16 "+"
+leaf fn 17 "vs.form-runtime/makeList"
+leaf fn 18 "recur"
+leaf fn 19 "inc"
+leaf fn 20 "*"
+leaf fn 21 "-"
+leaf fn 22 ".charCodeAt"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec2
+inline vs.macros/-vec4
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

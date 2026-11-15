@@ -1,0 +1,5 @@
+DROPDEL: template f14cb5b395a8f557 (2228432 B) · member rows 2934 · records 2 · orphans 2933 · source-absent 1 · dropped 2 · kept by the guard 0 -> the drop list dropdel.txt (2 function(s)) · retyped 1 · declared 1
+  DROP vs.macros/-finite-num? func 6992 body 11 B -> unreachable; callers [7000]
+  DROP vs.macros/m-auto-par-min-size-set func 7000 body 226 B -> unreachable; callers []; retyped (the stream's defs of it do not take its 1 params)
+  DECLARED vs.macros/-finite-num?: LOCAL-TOKEN `-finite-num?` is only a parameter name in the corpus (m-auto-par-size-label) and the same-spelled stream leaf is a string constant (m-auto-par-min-size-set), never a reference
+rc=0

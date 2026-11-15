@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# vs/ex/reagami_counter/run — compiles the reagami counter demo (core.cljs, VS's ClojureScript dialect) and serves it
+# on the browser page host with its own page (index.html: d3 and canvas-confetti, then dom.js), opening the browser.
+#
+#   vs/ex/reagami_counter/run [port] [--no-open]        default port 8770
+#
+# The compile is the installed `vs` (vs/bin/vs when none is on PATH); the program is written under $TMPDIR.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS_ROOT="$(cd "$HERE/../.." && pwd)"
+VS="$(command -v vs || echo "$VS_ROOT/bin/vs")"
+OUT="${TMPDIR:-/tmp}/reagami-counter"
+mkdir -p "$OUT"
+port=8770
+open=--open
+for a in "$@"; do
+  case "$a" in
+    --no-open) open="" ;;
+    *) port="$a" ;;
+  esac
+done
+echo "compiling $HERE/core.cljs ..."
+(cd "$VS_ROOT" && "$VS" compile "$HERE/core.cljs" -o "$OUT/program.wasm")
+exec python3 "$VS_ROOT/term/hosts/browser/serve.py" "$OUT/program.wasm" "$port" --page "$HERE/index.html" $open

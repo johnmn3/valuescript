@@ -1,0 +1,97 @@
+# CLAUDE.md — vs/ (the ValueScript language)
+
+This directory is the ValueScript language, self-contained so it can stand as its own repository. While it is nested
+in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product documentation is `README.md` and
+`docs/` — read `docs/architecture.md` before changing the compiler or the kernel.
+
+## Working here
+
+- **Memory is reclaimed by THE TALLY** (ruled 2026-10-20; `docs/memory-model.md` §THE TALLY, `kernel/wasm/tally.vs`).
+  Inside the runtime domain counts decide:
+  - the writer holds what it stores and drops what it lets go;
+  - a block reaching zero is queued under the epoch, and the flush frees it only while its count is still zero;
+  - a lost CAS frees what it allocated and no holder took;
+  - a free reclaims the descriptor and forgets the blob.
+
+  VSv1's `collectRetireOffsets` walk — the operator's 2026-10-17 order to replicate it exactly — is the history the
+  model came from. What survives of it is the frame-local positional diff: a frame's own last-use frees, only of blocks
+  no holder counts, and its census. Never add a reachability scan, a visit budget, a journal reclaim or a collector
+  beside them. `docs/memory-model.md` holds the model, its sources line by line, rule 12's per-thread scratch (four hard
+  rules) and Act 1's two rules (compile data RUN-KEPT at creation; the builder initialises every field it reads) —
+  read it before touching anything that frees.
+  `docs/contention-domains.md` holds the frame the model sits in — atoms as contention domains, deref and swap as the
+  only crossings — read it before designing anything that holds a value across atoms.
+- **The CLI is the artifact.** Every `vs` verb runs `wasmtime … src/vs/kernel/wasm/valuescript.wasm <verb> …` through
+  `scripts/vs-wasm-leg`; `bin/vs` only spawns it. `scripts/vs-wasm-leg --help` is the full contract (compile, link,
+  windowed compile, test, exit codes). Product code is `.vs` or WAT; tooling is bash or Python; write no JavaScript.
+- **The corpus is pinned to the landing.** The thirteen corpus files (`docs/build.md`; the DSL-backend flip added
+  `compiler_utils.vs`, `wasm/backend.vs` and `wasm/encode.vs`) are what the committed builder was compiled from; its
+  manifest names that commit. `scripts/check-artifact-freshness` reads them by definition, against the records the
+  pair was linked from: an edit inside a form names its definition and reads STALE until a new landing (the by-form
+  build over the merged tree: recompile the affected forms in a session, write their records into `vs/records/`, link
+  the pair from the records tree, copy the nine landed files; `toolchain/core-set.tsv` is landed the same way); a
+  comment or whitespace edit outside every form changes no definition and is no drift. The records tree itself is held
+  by the provenance rule (`docs/procedure.md` §1.3; `records.py check`): each record is valid while its source span,
+  its dependencies, its layout family and its minter are unchanged. Plan corpus edits as a landing.
+- **The kernel modules are assembled from their `.vs` ports, not the hand WATs.** `bake-cut` emits each of
+  `boot.vs`, `slab_io.vs`, `vars.vs`, `program_runtime.vs` and `closures.vs` through `toolchain/dsl-emit` and
+  assembles that (bake-cut:7-12, 30-37); the hand-written `*.wat` files are the mirrors the ports were generated from,
+  held byte-equal by `scripts/dsl-port-gate`. A fix written only into a hand WAT reaches no artifact (the 2026-10-11
+  JIT lane did exactly that — `docs/port-gap-analysis/gap-fix-audit.md` §4). Edit the `.vs`, then re-mirror the WAT so
+  the port gate reads IDENTICAL. There is no frozen pair on this tree: `vs1_node.wasm`, its manifest,
+  `vs1_node.records`, `ground.json` and `leg-names.json` are gone (removed with (A)(ii), 2026-10-31), and the link
+  builds its template from the records (procedure.md §3; U4.4 (i)); do not reintroduce them.
+- **The kernel's imports are layered.** The memory ← `kernel.wasm` ← `runtime.wasm` ← the kernel WATs ← the corpus ←
+  `boot.wat`, the driver: a module imports from the layers below it, the five kernel WATs also from each other. The six
+  upcalls the kernel WATs keep into the corpus (`invoke.d0`–`d3`, `compiler.vs.core/-c2-get3`,
+  `compiler.vs.core/vs--c1-nth-total`) are lines of `.import-dag-upcalls`, a plain allowlist where each line says why
+  it is kept; a new upcall fails `scripts/check-import-dag` (`UPWARD`), as do a listed one the tree no longer makes
+  (`STALE`), a line without its reason (`KEPT`) and a module the pinned wabt 1.0.39 or wasmtime 45.0.1 refuses. A
+  changed edge is one `--write-doc` away from `docs/import-dag.md`; a dropped upcall's line goes in the same commit.
+- **`vs.toolchain.bytes` is a copy.** `src/vs/toolchain/bytes.vs` must equal the `;; ── bytes` section of
+  `src/vs/toolchain/bake.vs` byte for byte. Edit both together. (The check lived in the retired chain's cut stage, then
+  in the retired cut step; `toolchain/byform-link` carries it now and refuses to link otherwise.)
+- **Heavy jobs run alone.** The by-form build, the whole suite and the toolchain checks each load every core (their
+  prices are rows of `toolchain/prices.tsv`, the only citable source of a build price); run one at a time, in the background, with a log, and judge each by its own lines (the battery's `RESULT:` line,
+  `VS-TEST:`), never by an exit code alone. `toolchain_bake_test.vs` sits near its 20 s compile bound and walls under
+  load.
+- **Gates before a commit:** the pre-commit hook's fast gates (`scripts/install-git-hooks` wires the fastest three when
+  vs/ is its own repository; nested, the parent's installer does it). The whole battery is not a per-commit or
+  per-landing step (`docs/procedure.md` §3); it runs when asked, at its `battery` row.
+- **Gates are plain checks.** Every gate passes or fails on a fixed rule; none keeps a shrink-only baseline to lower.
+  `scripts/check-wasm-ratchet`: no JavaScript under `src/vs`, no `__vs_*` bridge. `scripts/check-js`: every
+  JavaScript file in the tree (extensionless node launchers included) lives under a directory the one plain rule
+  admits — no registry, no per-file allowlist (the js-census and its `.js-allowlist` were retired 2026-10-19).
+
+## Host capabilities: named import groups
+
+Every genuine host capability is a **named wasm import group satisfied by an embedder for its target**, not a call out
+of wasm into the host's language. A wasm module's only outward edges are its declared imports, filled by the embedder at
+instantiation; the plain `wasmtime` CLI supplies only WASI, so a capability beyond WASI implies an embedder built on the
+wasmtime embedding API (Rust or C). The shipped artifacts import `wasi_snapshot_preview1` only, with the memory defined
+in-module.
+
+Two populations look alike and go opposite ways:
+
+| | what | destination |
+|---|---|---|
+| computation wearing a host API | objects, arrays, errors, numbers, strings, JSON, math, regexes, dates, byte arrays, maps, text encoding | native `.vs` (or WAT) inside the module — never an import |
+| a genuine host capability | file and process I/O beyond WASI, sockets, async host events, a cross-process memory map | a named import group, with a `.vs` fallback that fails loudly where the group is absent |
+
+**No Rust host** (operator, 2026-10-12, verbatim: "We have a wasmtime host. And we have a node host. For node, we can
+use JS. For wastime, we don't want to pay the rust build/confusion cost."). On wasmtime the embedder is Python — the
+stock CLI wrapped (`term/hosts/wasmtime/vs-term`, `repl/vs-nrepl`) or the published `wasmtime` package, which embeds
+the same engine's C library with no Rust build; on Node, the browser and Cloudflare Workers and Durable Objects it is
+a JavaScript wrapper ("we need a JS wrapper for the Worker and DO hosts"). A wrapper supplies imports and moves bytes;
+it decides nothing a program means. `docs/port-gap-analysis/hosts.md` (repository root) has the measurements.
+
+Where a frame can carry the capability, it is an op of the **`vs.host` bridge** rather than an import group
+(`src/vs/host.vs`, `docs/architecture.md` §Host capabilities): sockets, HTTP in and out, KV, SQL, timers and Durable
+Object / service-binding fetches are frames on the program's stdout and answers on its stdin, so one program runs under
+the stock `wasmtime` CLI (`term/hosts/wasmtime/vs-term --bridge`), Node (`term/hosts/node/vs-serve-node.mjs`), a Cloudflare
+Worker or Durable Object (`hosts/cloudflare/`, built by `scripts/build-cf-worker`) and the browser page. The host
+acceptance drivers are `test-hosts/`.
+
+The file-backed, cross-process mmap tier (atomic CAS and futex wait over a mapped file) is the second kind and cannot
+be expressed inside wasm at all — its shared state lives outside the module's memory. It is declared as an import
+group; a native embedder provides it.

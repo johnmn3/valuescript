@@ -1,0 +1,5 @@
+vs.jit.wasm-numtype/env-empty
+vs.jit.wasm-numtype/infer-type
+vs.jit.wasm-numtype/machine-type
+vs.jit.wasm-numtype/numeric-type?
+vs.macros/defn-core

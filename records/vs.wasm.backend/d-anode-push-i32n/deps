@@ -1,0 +1,7 @@
++
+vs.compiler-utils/dsl-list1
+vs.jit-wasm/fn-ctor-fi
+vs.macros/defn-core
+vs.wasm.backend/call-fi
+vs.wasm.backend/cx-mb
+vs.wasm.backend/d-host-operand-c

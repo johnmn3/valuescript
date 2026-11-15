@@ -1,0 +1,18 @@
+vs-record 1
+name vs.jit-wasm/w7i-val-ref?
+source src/vs/jit_wasm.vs
+span sha256:e0c26dbad0c16752399a40f60361438cbf0588b7a7924fdcc734b1c51a9b4f27 1379
+module fn fn.wasm sha256:2e50d94e44775d0d8c90dad423b72a035e9642cf24eba9e098d11040f8a11f8e 2577 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 4 "vs.jit-wasm/w7i-node-ref"
+leaf fn 5 "fn"
+leaf fn 6 "vs.jit-wasm/w7i-val-ref?"
+leaf fn 7 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 8 "vs.jit-wasm/w7i-seq-ref"
+leaf fn 9 "vs.jit-wasm/ir-count"
+inline vs.jit-wasm/w7i-self-local?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

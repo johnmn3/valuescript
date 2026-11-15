@@ -1,0 +1,15 @@
+vs.jit-wasm/code-end-wide
+vs.jit-wasm/def-init
+vs.jit-wasm/def-name-id
+vs.jit-wasm/set-def-store-funcidx
+vs.jit-wasm/w5-code-begin-wide
+vs.jit-wasm/w5-emit-as
+vs.jit-wasm/w5-hold-env
+vs.jit-wasm/w6-mt-host
+vs.jit-wasm/wext-root-env
+vs.jit-wasm/wext-root-local-bytes
+vs.jit.runtime-abi/wext-frame-open-ex
+vs.jit.runtime-abi/wext-hold-fi
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core

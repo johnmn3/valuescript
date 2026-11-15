@@ -1,0 +1,12 @@
++
+<
+reader-symbol-name
+reader-symbol?
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-fnth
+vs.macros/-last-segment
+vs.macros/-val-eq
+vs.macros/defn-core
+vs.macros/or-core

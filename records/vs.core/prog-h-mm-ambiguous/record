@@ -1,0 +1,24 @@
+vs-record 1
+name vs.core/prog-h-mm-ambiguous
+source src/vs/core.vs
+span sha256:ad84634cb58f80c7c92effb4055cab8f1463e3d5d7430a294c502199eb65f880 424
+module fn fn.wasm sha256:2d7194cf11bb9dfa70412375f7fb952d0a259b603880d24a680ec0de031d05a1 807 kind=1
+leaf fn 0 "vs.core/prog--nth--2"
+leaf fn 1 "vs.core/vs-pr-str"
+leaf fn 2 "Multiple methods in multimethod '"
+leaf fn 3 "vs.core/prog-h-str1"
+leaf fn 4 "vs.core/rt-scat"
+leaf fn 5 "' match dispatch value: "
+leaf fn 6 " -> "
+leaf fn 7 " and "
+leaf fn 8 ", and neither is preferred"
+leaf fn 9 "vs.core/rt-map0"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "vs.core/rt-passoc"
+leaf fn 13 "\x02:message"
+leaf fn 14 "throw-error"
+inline vs.core/prog--str--7
+inline vs.core/prog-h-throwable
+layout none
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

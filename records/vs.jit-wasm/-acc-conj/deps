@@ -1,0 +1,6 @@
+inc
+vs.jit-wasm/-acc-append
+vs.jit-wasm/-acc-data
+vs.jit-wasm/-acc-handle-new
+vs.jit-wasm/-acc-len
+vs.macros/defn-core

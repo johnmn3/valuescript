@@ -1,0 +1,32 @@
+vs-record 1
+name vs.macros/when-some-core
+source src/vs/macros.vs
+span sha256:31845e5390b53afd88f0bd0218a8560d0f6f7e1a2234029dce5281370d5016cf 370
+module fn fn.wasm sha256:e72a8c507e7ced6fcdd5ac06f736b25299e4f6f8ecbdea8255ac87b7ed168ec0 3189 kind=1
+leaf fn 0 "vs.form-runtime/isVector"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "java.lang.IllegalArgumentException"
+leaf fn 4 "when-some requires a vector of 2 forms"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "let"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "if"
+leaf fn 10 "some?"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.kernel-collections/reader_accum_new"
+leaf fn 13 "vs.kernel-collections/reader_accum_push"
+leaf fn 14 "vs.form-runtime/isList"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "do"
+inline vs.macros/-acc-into
+inline vs.macros/-acc1
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/-throw-err
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

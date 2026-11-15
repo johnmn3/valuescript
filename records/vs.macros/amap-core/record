@@ -1,0 +1,38 @@
+vs-record 1
+name vs.macros/amap-core
+source src/vs/macros.vs
+span sha256:1d60001cd0ce2db47548e7fb87aae6a95de53a1a02578ef81e05c92209e229d8 488
+module fn fn.wasm sha256:61dd39356f02153a04580718825b92958bae97f5a658ae78817c94a0ebb35189 5835 kind=1
+leaf fn 0 "amap_a__"
+leaf fn 1 "str"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "amap_l__"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "let"
+leaf fn 6 "alength"
+leaf fn 7 "clojure.core"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.form-runtime/isList"
+leaf fn 12 "vs.form-runtime/formCount"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "aclone"
+leaf fn 15 "vs.macros/-vec6"
+leaf fn 16 "loop"
+leaf fn 17 "vs.form-runtime/makeVector"
+leaf fn 18 "if"
+leaf fn 19 "<"
+leaf fn 20 "do"
+leaf fn 21 "aset"
+leaf fn 22 "recur"
+leaf fn 23 "inc"
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec2
+inline vs.macros/tmp-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

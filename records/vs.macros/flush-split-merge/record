@@ -1,0 +1,46 @@
+vs-record 1
+name vs.macros/flush-split-merge
+source src/vs/macros.vs
+span sha256:457497eb42854d14e4054324bf93ef6c0a29ba6a962a4ea5de5c42681bbcae29 953
+module fn fn.wasm sha256:da073ede3f778b133210f3e49e94b1f30ddc5af4c8d674133d5b7f6920540b9f 7673 kind=1
+leaf fn 0 "chunk__sm"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "vs.macros/-step-head-name"
+leaf fn 3 "distinct"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/formCount"
+leaf fn 10 "vs.macros/-fnth"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "dedupe"
+leaf fn 13 "sequence"
+leaf fn 14 "take"
+leaf fn 15 "partition-all"
+leaf fn 16 "vs.core/runtime-atom"
+leaf fn 17 "deref"
+leaf fn 18 "\x02:vs.macros/auto-par-chunk-size"
+leaf fn 19 "get"
+leaf fn 20 "pmap-sync"
+leaf fn 21 "fn"
+leaf fn 22 "vs.form-runtime/makeVector"
+leaf fn 23 "vec"
+leaf fn 24 "clojure.core"
+leaf fn 25 "vs.macros/-form-conj"
+leaf fn 26 "vs.macros/compose-xfs"
+leaf fn 27 "apply"
+leaf fn 28 "concat"
+leaf fn 29 "vs.macros/-form-conj3"
+inline vs.macros/-core-sym
+inline vs.macros/-list1
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec1
+inline vs.macros/arr-push
+inline vs.macros/m-auto-par-chunk-size-get
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

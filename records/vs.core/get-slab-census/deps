@@ -1,0 +1,14 @@
++
+-
+<
+=
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-accvec
+vs.core/rt-class-block-size
+vs.core/rt-kstat-at
+vs.core/rt-kstat-c15
+vs.core/rt-kstat-classes
+vs.core/rt-kstat-free
+vs.core/rt-kvmap-own
+vs.macros/defn-core

@@ -1,0 +1,22 @@
+vs-record 1
+name vs.wasm.encode/import-sig
+source src/vs/wasm/encode.vs
+span sha256:b8428ab59f870c8aa64dbd18db492e972cc0e2ac6333e3faaae0f69844ca92fb 221
+module fn fn.wasm sha256:3c7eae1818e63c22ddf52831356752996540831a18c67754737480b5149c8502 1506 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
+leaf fn 1 "vs.form-runtime/formNth"
+leaf fn 2 "vs.core/rt-kwblk?"
+leaf fn 3 "vs.core/rt-kw-text"
+leaf fn 4 "\x02:-"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x02:i32"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+leaf fn 9 "identity"
+leaf fn 10 "\x02:none"
+inline vs.wasm.encode/fidx
+inline vs.wasm.encode/fnth
+inline vs.wasm.encode/kwv
+inline vs.wasm.encode/vec-of
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

@@ -1,0 +1,15 @@
+=
+form-count
+form-list?
+form-nth
+not
+reader-symbol-name
+reader-symbol?
+vs.analyzer/accumulator-map
+vs.analyzer/set-property
+vs.analyzer/template-bindings-get
+vs.analyzer/template-bindings-has?
+vs.analyzer/vs-expand-syntax-quote
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

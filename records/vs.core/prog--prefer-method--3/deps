@@ -1,0 +1,5 @@
+vs.core/prog--swap!--4
+vs.core/prog-h-mfn-check
+vs.core/prog-h-mm-atom
+vs.core/prog-h-mm-prefer
+vs.macros/defn-core

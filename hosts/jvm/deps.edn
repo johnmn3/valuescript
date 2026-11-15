@@ -1,0 +1,6 @@
+{:paths ["src"]
+ :deps {org.clojure/clojure {:mvn/version "1.12.0"}}
+ :aliases
+ {;; the host: clojure -M:run [--dir HOST::GUEST]… [--env NAME=VALUE]… <program.wasm> [args…]
+  :run {:main-opts ["-m" "vs.host.jvm"]
+        :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}}}

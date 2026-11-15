@@ -1,0 +1,12 @@
+vs.analyzer-scope/-list-append-off
+vs.analyzer-scope/-nsmod-head!
+vs.analyzer-scope/-nsmod-tail
+vs.analyzer-scope/-nx
+vs.analyzer-scope/-truthy-str?
+vs.analyzer-scope/frame-set-slot-offset
+vs.analyzer-scope/frame-slot-offset
+vs.analyzer-scope/nsc-add-alias!
+vs.analyzer-scope/register-refers
+vs.core/rt-drop-own
+vs.macros/defn-core
+vs.macros/when-core

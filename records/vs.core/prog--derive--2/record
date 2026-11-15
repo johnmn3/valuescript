@@ -1,0 +1,50 @@
+vs-record 1
+name vs.core/prog--derive--2
+source src/vs/core.vs
+span sha256:0bf1bda5257fb8f03151c08d2611f4fb9b22124cc98a9bbbff1820d7e3c4348b 541
+module fn fn.wasm sha256:d635705acf2ee82be5f79caa9e2e060c11792a0fc9319eef37014f473766a512 3025 kind=1
+module clo-ec98fe47cebe9373 clo-ec98fe47cebe9373.wasm sha256:ebddebb58e1434739977fc469cacda6ebb004ae0443f04f7853b50a37c2cce2a 358 kind=1 cid=clo-ec98fe47cebe9373 capc=0 argc=3
+leaf fn 0 "vs.core/rt-kw?"
+leaf fn 1 "vs.core/rt-sym?"
+leaf fn 2 "vs.core/prog--namespace--1"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "java.lang.AssertionError"
+leaf fn 6 "Assert failed: "
+leaf fn 7 "(namespace parent)"
+leaf fn 8 "vs.core/rt-scat"
+leaf fn 9 "vs.core/prog-h-throwable"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-map?"
+leaf fn 12 "vs.core/rt-sorted?"
+leaf fn 13 "\x02:vs-type"
+leaf fn 14 "vs.core/-c2-get3"
+leaf fn 15 "java.lang.Class"
+leaf fn 16 "values-equal"
+leaf fn 17 "(or (class? tag) (and (instance? clojure.lang.Named tag) (namespace tag)))"
+leaf fn 18 " vs-hierarchy-atom"
+leaf fn 19 "vs.core/rt-var-find"
+leaf fn 20 "vs.core/rt-map0"
+leaf fn 21 "\x02:parents"
+leaf fn 22 "vs.core/rt-passoc"
+leaf fn 23 "\x02:descendants"
+leaf fn 24 "\x02:ancestors"
+leaf fn 25 "vs.core/rt-atom-new"
+leaf fn 26 "vs.core/rt-var-put-absent!"
+leaf fn 27 "clo-ec98fe47cebe9373"
+leaf fn 28 "vs.core/rt-known-swap-fn?"
+leaf fn 29 "vs.core/rt-clo-name"
+leaf fn 30 "vs.core/rt-raw?"
+leaf fn 31 "vs.core/rt-str?"
+leaf fn 32 "update"
+leaf fn 33 "update-in"
+leaf fn 34 "vs.core/prog-h-state-commit-loop!"
+leaf fn 35 "vs.core/prog-h-state-swap-loop!"
+leaf clo-ec98fe47cebe9373 0 "vs.core/prog--derive--3"
+inline vs.core/prog--swap!--4
+inline vs.core/prog-h-assert-fail
+inline vs.core/prog-h-hier-atom
+inline vs.core/prog-h-hier-class?
+inline vs.core/prog-h-named?
+layout value
+minter 3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49 cutoff=0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

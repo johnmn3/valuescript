@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+"""cljs-ns — THE CLJS PRELUDE's reading of ClojureScript sources for vs/scripts/vs-wasm-leg (docs/cljs-compat/design.md
+§7.1). Tooling, standard library only.
+
+  cljs-ns requires <file> <feature>   the namespaces the file's first ns form requires, one a line: :require and
+                                      :use specs in every shape (a vector, a bare symbol, a prefix list), with the
+                                      reader conditionals of the ns form selected for <feature> (cljs | clj), then
+                                      :default — as the compiler's reader selects them under #vs/dialect
+  cljs-ns guarded <file> <feature>    the namespaces the file loads only by a (require 'x) inside a try form (a
+                                      guarded probe for an optional library, whose absence the try catches), one a
+                                      line
+  cljs-ns gitdeps <file> <feature>    the git dependencies the file's first ns form names, one a line, tab-separated
+                                      `<ns> <repo> <pin>`: a :require spec whose lib symbol carries ^{:git/repo R
+                                      :git/sha S} metadata (or :git/tag, :git/branch), whose options carry :git/repo /
+                                      :sha / :tag / :branch, or whose lib is spelled io.github.<user>.<repo> /
+                                      io.gitlab.<user>.<repo> (the repo then https://github.com/<user>/<repo>);
+                                      the same shapes analyzer_scope.vs parse-require records (L11 C19, C21)
+  cljs-ns symtab-ns <table>           the namespaces a sealed symbol table (`<stem>.symtab`, or the `symtab -` image)
+                                      carries: the part before the first `/` of every row key, one a line. The pool
+                                      holds the keys with no separator, so only the rows say where one ends (L11 C15)
+  cljs-ns scan <file>…                what the files' CLJS spellings need from the runtime, one finding a line:
+                                      `G <Name>` a global js/Name or goog/global.Name (its root), `M <name>` a method (.name or a
+                                      property (.-name, `#` a #js literal; Math/floor and the
+                                      like (an implicit js/ namespace) are `G Math`; `N goog.a.B`
+                                      a goog name a file uses (its shim: the longest prefix a
+                                      library defines)
+
+A form is read with strings, character literals, comments and #_ discards skipped. No evaluation, no output beyond
+the findings."""
+import re
+import struct
+import sys
+
+TOKEN_END = set(' \t\r\n,()[]{}";')
+IMPLICIT_JS = 'Math|JSON|Date|Number|Object|String|Array|Promise|Symbol|Error|RegExp|Boolean|console'
+
+
+def strip_noise(src, keep_strings=False):
+    """src with strings blanked to "" (kept verbatim with keep_strings), comments and character literals removed
+    (offsets are not kept)"""
+    out, i, n = [], 0, len(src)
+    while i < n:
+        c = src[i]
+        if c == ';':
+            while i < n and src[i] != '\n':
+                i += 1
+        elif c == '"':
+            j = i + 1
+            while j < n and src[j] != '"':
+                j += 2 if src[j] == '\\' else 1
+            out.append(src[i:j + 1] if keep_strings else '""')
+            i = j + 1
+        elif c == '\\' and i + 1 < n:
+            i += 2
+            while i < n and src[i] not in TOKEN_END:
+                i += 1
+            out.append(' ')
+        else:
+            out.append(c)
+            i += 1
+    return ''.join(out)
+
+
+class Reader:
+    """a reader of the forms of noise-stripped text: lists ('(', [..]), vectors ('[', [..]), maps ('{', [..]), sets,
+    reader conditionals ('#?', splicing?, [..]), symbols and keywords as strings"""
+
+    def __init__(self, text, keep=False):
+        # keep: a ^meta form is returned as ('^', meta, form) and a string as ('"', its text), not dropped / blanked
+        self.s, self.i, self.n = text, 0, len(text)
+        self.keep = keep
+
+    def ws(self):
+        while self.i < self.n and (self.s[self.i] in ' \t\r\n,' ):
+            self.i += 1
+
+    def form(self):
+        self.ws()
+        if self.i >= self.n:
+            return None
+        c = self.s[self.i]
+        if c in '([{':
+            close = {'(': ')', '[': ']', '{': '}'}[c]
+            self.i += 1
+            items = self.until(close)
+            return (c, items)
+        if c in ')]}':
+            self.i += 1
+            return ('end', c)
+        if c == '#':
+            nx = self.s[self.i + 1] if self.i + 1 < self.n else ''
+            if nx == '?':
+                self.i += 2
+                splice = False
+                if self.i < self.n and self.s[self.i] == '@':
+                    splice = True
+                    self.i += 1
+                self.ws()
+                self.i += 1  # (
+                return ('#?', splice, self.until(')'))
+            if nx == '_':
+                self.i += 2
+                self.form()
+                return self.form()
+            if nx == '{':
+                self.i += 2
+                return ('#{', self.until('}'))
+            if nx == '(':
+                self.i += 2
+                return ('(', self.until(')'))
+            self.i += 1
+            tag = self.form()
+            return self.form() if tag is not None else None
+        if c in "'`~@^":
+            self.i += 1
+            if c == '~' and self.i < self.n and self.s[self.i] == '@':
+                self.i += 1
+            if c == '^':
+                m = self.form()
+                if self.keep:
+                    return ('^', m, self.form())
+                return self.form()
+            return self.form()
+        if c == '"':
+            if self.keep:                  # a string kept verbatim by strip_noise(keep_strings): ('"', its text)
+                j = self.i + 1
+                while j < self.n and self.s[j] != '"':
+                    j += 2 if self.s[j] == '\\' else 1
+                txt = self.s[self.i + 1:j]
+                self.i = min(j + 1, self.n)
+                return ('"', txt)
+            j = self.s.find('"', self.i + 1)   # a string, blanked to "" by strip_noise
+            self.i = self.n if j < 0 else j + 1
+            return '"'
+        j = self.i
+        while j < self.n and self.s[j] not in TOKEN_END:
+            j += 1
+        if j == self.i:                    # a stray terminator: step over it, never stand still
+            j += 1
+        tok = self.s[self.i:j]
+        self.i = j
+        return tok
+
+    def until(self, close):
+        items = []
+        while True:
+            f = self.form()
+            if f is None:
+                return items
+            if isinstance(f, tuple) and f[0] == 'end':
+                return items
+            items.append(f)
+
+
+def select(items, feature):
+    """items with every reader conditional replaced by its selection for `feature` (then :default); a splicing one
+    splices its vector; one with no match is dropped"""
+    out = []
+    for it in items:
+        if isinstance(it, tuple) and it[0] == '#?':
+            pairs = it[2]
+            chosen = None
+            for k in range(0, len(pairs) - 1, 2):
+                if pairs[k] in (':' + feature, ':default'):
+                    chosen = pairs[k + 1]
+                    break
+            if chosen is None:
+                continue
+            if it[1] and isinstance(chosen, tuple) and chosen[0] in '([':
+                out.extend(select(chosen[1], feature))
+            else:
+                out.extend(select([chosen], feature))
+        elif isinstance(it, tuple) and it[0] in ('(', '[', '{', '#{'):
+            out.append((it[0], select(it[1], feature)))
+        else:
+            out.append(it)
+    return out
+
+
+def spec_names(spec, prefix=None):
+    """the namespaces one :require spec names: a symbol, [ns …], or a prefix list (prefix [a …] b)"""
+    if isinstance(spec, str):
+        if spec.startswith(':') or spec.startswith('"'):
+            return []
+        return [prefix + '.' + spec if prefix else spec]
+    kind, items = spec
+    if not items:
+        return []
+    head = items[0]
+    if kind == '[':
+        if isinstance(head, str) and not head.startswith(':') and not head.startswith('"'):
+            return [prefix + '.' + head if prefix else head]
+        return []
+    if kind == '(' and isinstance(head, str):
+        p = prefix + '.' + head if prefix else head
+        names = []
+        for sub in items[1:]:
+            names.extend(spec_names(sub, p))
+        return names
+    return []
+
+
+def requires(path, feature):
+    text = strip_noise(open(path, encoding='utf-8', errors='replace').read())
+    r = Reader(text)
+    while True:
+        f = r.form()
+        if f is None:
+            return []
+        if isinstance(f, tuple) and f[0] == '(' and f[1] and f[1][0] == 'ns':
+            break
+    names = []
+    for clause in select(f[1], feature)[1:]:
+        if isinstance(clause, tuple) and clause[0] == '(' and clause[1] and clause[1][0] in (':require', ':use'):
+            for spec in clause[1][1:]:
+                names.extend(spec_names(spec))
+    seen, out = set(), []
+    for nm in names:
+        if nm not in seen:
+            seen.add(nm)
+            out.append(nm)
+    return out
+
+
+def _atom_text(x):
+    """the text of a string, symbol or keyword token (a kept string is ('"', text)), else None"""
+    if isinstance(x, tuple):
+        return x[1] if x[0] == '"' and isinstance(x[1], str) else None
+    return x
+
+
+def _unescape(t):
+    return re.sub(r'\\(.)', r'\1', t)
+
+
+def _meta_map(m):
+    """a ^meta form as {key: text}: a map {:k v …}, or a bare keyword ^:k (-> {':k': 'true'})"""
+    out = {}
+    if isinstance(m, str) and m.startswith(':'):
+        out[m] = 'true'
+    elif isinstance(m, tuple) and m[0] == '{':
+        items = m[1]
+        for k in range(0, len(items) - 1, 2):
+            key, val = _atom_text(items[k]), _atom_text(items[k + 1])
+            if isinstance(key, str) and val is not None:
+                out[key] = _unescape(val) if isinstance(items[k + 1], tuple) else val
+    return out
+
+
+def git_deps(path, feature):
+    """[(ns, repo, pin)] — the git dependencies of the file's first ns form (the shapes analyzer_scope.vs parse-require
+    records): ^{:git/repo R :git/sha S | :git/tag T | :git/branch B} on the lib symbol; :git/repo, :sha, :tag, :branch
+    options; an io.github.<user>.<repo> / io.gitlab.<user>.<repo> lib (repo https://github.com/<user>/<repo>). A spec
+    naming a JavaScript module (a string head, ^:js) is none; a spec that names a pin and no repo and is no io.* lib
+    cannot be fetched and is none (the analyzer still records it)"""
+    text = strip_noise(open(path, encoding='utf-8', errors='replace').read(), keep_strings=True)
+    r = Reader(text, keep=True)
+    while True:
+        f = r.form()
+        if f is None:
+            return []
+        if isinstance(f, tuple) and f[0] == '(' and f[1] and f[1][0] == 'ns':
+            break
+    out, seen = [], set()
+    for clause in select(f[1], feature)[1:]:
+        if not (isinstance(clause, tuple) and clause[0] == '(' and clause[1] and clause[1][0] in (':require', ':use')):
+            continue
+        for spec in clause[1][1:]:
+            if not (isinstance(spec, tuple) and spec[0] == '[' and spec[1]):
+                continue
+            items = spec[1]
+            head, meta = items[0], {}
+            if isinstance(head, tuple) and head[0] == '^':
+                meta, head = _meta_map(head[1]), head[2]
+            if not isinstance(head, str) or head.startswith(':') or ':js' in meta:
+                continue
+            opts = {}
+            for k in range(1, len(items) - 1, 2):
+                key, val = _atom_text(items[k]), items[k + 1]
+                if isinstance(key, str) and key.startswith(':'):
+                    v = _atom_text(val)
+                    if v is not None:
+                        opts[key] = _unescape(v) if isinstance(val, tuple) else v
+            repo = meta.get(':git/repo') or opts.get(':git/repo') or ''
+            pin = (meta.get(':git/sha') or opts.get(':sha') or meta.get(':git/tag') or opts.get(':tag')
+                   or meta.get(':git/branch') or opts.get(':branch') or '')
+            if not repo:
+                m = re.match(r'io\.(github|gitlab)\.([^.]+)\.(.+)$', head)
+                if m:
+                    repo = 'https://%s.com/%s/%s' % (m.group(1), m.group(2), m.group(3))
+            if not repo or (head, repo, pin) in seen:
+                continue
+            seen.add((head, repo, pin))
+            out.append((head, repo, pin))
+    return out
+
+
+def symtab_ns(path):
+    """the namespaces a symbol table carries: the part before the first `/` of every row key (sorted, once each). The
+    sidecar is `VSYMSEAL` + 44 bytes + the image; `symtab -` writes the image alone; the image: `VSYM`, rows (24 bytes:
+    key off u32 into the pool, key len u16, …) at its offset @20 (nrows @16), the pool at @32"""
+    d = open(path, 'rb').read()
+    o = 52 if d[:8] == b'VSYMSEAL' else 0
+    img = d[o:]
+    if img[:4] != b'VSYM':
+        raise ValueError('not a symbol table: ' + path)
+    nrows, roff, poff = struct.unpack_from('<II', img, 16)[0], struct.unpack_from('<I', img, 20)[0], \
+        struct.unpack_from('<I', img, 32)[0]
+    nses = set()
+    for i in range(nrows):
+        ko, kl = struct.unpack_from('<IH', img, roff + 24 * i)
+        key = img[poff + ko:poff + ko + kl].decode('utf-8', 'replace')
+        j = key.find('/')
+        if j > 0:
+            nses.add(key[:j])
+    return sorted(nses)
+
+
+def scan(paths):
+    found = []
+    seen = set()
+    for p in paths:
+        text = strip_noise(open(p, encoding='utf-8', errors='replace').read())
+        for m in re.finditer(r'(?<![\w.$/-])js/([A-Za-z_$][\w$]*)', text):
+            found.append('G ' + m.group(1))
+        # goog/global.X (goog.global is the global object; cljs-ajax's goog/global.XMLHttpRequest) is js/X
+        for m in re.finditer(r'(?<![\w.$/-])goog/global\.([A-Za-z_$][\w$]*)', text):
+            found.append('G ' + m.group(1))
+        # an implicit js/ namespace: Math/floor, JSON/parse … (the analyzer's cljs-js-ns? names the same globals)
+        for m in re.finditer(r'(?<![\w.$/-])(' + IMPLICIT_JS + r')/[A-Za-z_$]', text):
+            found.append('G ' + m.group(1))
+        # a goog name used without a require: (goog.Uri. s), (goog.async.nextTick f), goog.math.Long as a value
+        for m in re.finditer(r'(?<![\w.$/-])(goog(?:\.[A-Za-z_$][\w$]*)+)', text):
+            found.append('N ' + m.group(1))
+        for m in re.finditer(r'\(\.-?([A-Za-z_$][\w$]*)', text):
+            found.append('M ' + m.group(1))
+        if '#js' in text:
+            found.append('#')
+    out = []
+    for f in found:
+        if f not in seen:
+            seen.add(f)
+            out.append(f)
+    return out
+
+
+def guarded(path, feature):
+    """the namespaces the file loads only by a `(require 'x)` inside a `try` form — Clojure's probe for an optional
+    library, `(try (require 'cljs.env) true (catch Throwable _ false))` (replicant.env): a namespace no root serves is
+    then the caught exception, not a refused load. A namespace also required outside a try (its ns form, a top-level
+    require) is not listed."""
+    text = strip_noise(open(path, encoding='utf-8', errors='replace').read())
+    r = Reader(text)
+    inside, outside = [], set()
+
+    def walk(f, in_try):
+        if not isinstance(f, tuple) or f[0] not in ('(', '[', '{', '#{'):
+            return
+        items = f[1]
+        if f[0] == '(' and items and items[0] in ('require', 'clojure.core/require', 'use', 'clojure.core/use'):
+            for spec in items[1:]:
+                for nm in spec_names(spec):
+                    (inside.append(nm) if in_try else outside.add(nm))
+            return
+        if f[0] == '(' and items and items[0] == 'ns':
+            for clause in items[1:]:
+                if isinstance(clause, tuple) and clause[0] == '(' and clause[1] and clause[1][0] in (':require', ':use'):
+                    for spec in clause[1][1:]:
+                        outside.update(spec_names(spec))
+            return
+        t = in_try or (f[0] == '(' and bool(items) and items[0] in ('try', 'clojure.core/try'))
+        for it in items:
+            walk(it, t)
+
+    while True:
+        f = r.form()
+        if f is None:
+            break
+        for g in select([f], feature):
+            walk(g, False)
+    seen, out = set(), []
+    for nm in inside:
+        if nm not in outside and nm not in seen:
+            seen.add(nm)
+            out.append(nm)
+    return out
+
+
+def main(argv):
+    if len(argv) >= 3 and argv[0] == 'requires':
+        print('\n'.join(requires(argv[1], argv[2])))
+        return 0
+    if len(argv) >= 3 and argv[0] == 'guarded':
+        print('\n'.join(guarded(argv[1], argv[2])))
+        return 0
+    if len(argv) >= 3 and argv[0] == 'gitdeps':
+        for ns, repo, pin in git_deps(argv[1], argv[2]):
+            print('\t'.join((ns, repo, pin)))
+        return 0
+    if len(argv) >= 2 and argv[0] == 'symtab-ns':
+        try:
+            print('\n'.join(symtab_ns(argv[1])))
+        except (OSError, ValueError, struct.error) as e:
+            sys.stderr.write('cljs-ns symtab-ns: %s\n' % e)
+            return 3
+        return 0
+    if len(argv) >= 2 and argv[0] == 'scan':
+        print('\n'.join(scan(argv[1:])))
+        return 0
+    sys.stderr.write(__doc__)
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

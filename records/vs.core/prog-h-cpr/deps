@@ -1,0 +1,11 @@
+vs.core/prog-h-cpr-coll
+vs.core/prog-h-cpr-coll?
+vs.core/prog-h-cpr-leaf
+vs.core/prog-h-cpr-meta
+vs.core/rt-call2
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-seqat
+vs.core/rt-var-find
+vs.macros/defn-core

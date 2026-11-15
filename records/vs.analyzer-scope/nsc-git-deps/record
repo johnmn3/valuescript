@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer-scope/nsc-git-deps
+source src/vs/analyzer_scope.vs
+span sha256:99937cceb70121bc32ea7c2ffcb9aada3dc39b8c0da9ae065d10b46cdadaf8b6 55
+module fn fn.wasm sha256:5ad8240a7cd370f1862818068b63b55c447dac19f168c0647ff4bb8a031dab74 575 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+inline vs.analyzer-scope/-nx
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

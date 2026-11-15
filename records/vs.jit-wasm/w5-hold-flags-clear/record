@@ -1,0 +1,21 @@
+vs-record 1
+name vs.jit-wasm/w5-hold-flags-clear
+source src/vs/jit_wasm.vs
+span sha256:1989d629446b86c6529b9d14376805f093f85a51521fe090e2b215ef2d0e7dcd 146
+module fn fn.wasm sha256:9357f8fd8b6ea2d59c633bd8b75245e5a3373be9839bd980450359182832daad 3142 kind=1
+leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 3 "vs.jit-wasm/frame-create"
+leaf fn 4 "vs.jit-wasm/-ACCB-TK"
+leaf fn 5 "values-equal"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "vs.jit-wasm/emit-gap"
+leaf fn 8 "nth"
+leaf fn 9 "vs.jit-wasm/-acc-append"
+leaf fn 10 "conj"
+inline vs.jit-wasm/-vconj
+inline vs.jit-wasm/-vempty
+inline vs.jit-wasm/-vnth
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

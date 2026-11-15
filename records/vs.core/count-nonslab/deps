@@ -1,0 +1,11 @@
+/
+=
+alength
+js/Array.isArray
+nil?
+vs.core/char-code-at-0
+vs.core/coll-count-rest
+vs.core/js-typeof
+vs.core/prog-h-throwable
+vs.macros/defn-core
+vs.macros/or-core

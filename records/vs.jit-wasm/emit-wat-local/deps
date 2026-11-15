@@ -1,0 +1,9 @@
+<
+>=
+vs.jit-wasm/emit-gap
+vs.jit-wasm/ir-local-slot
+vs.jit-wasm/local-fnidx
+vs.jit-wasm/local-windex
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/local-get
+vs.macros/defn-core

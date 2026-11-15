@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/native-cell-set-form
+source src/vs/analyzer.vs
+span sha256:86e42c6d0c19ededf15f7b11cb4238212a0071d8000d9c23c532cc7319ede5fe 497
+module fn fn.wasm sha256:2dbf5187b8b3c9547871d18d23e4946034fc129acad28266337455be013d2d8c 1196 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/native-cell-local"
+leaf fn 2 "prog-h-cell-put!"
+leaf fn 3 "vs.core"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "--vs-cell"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/reader-symbol"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-list"
+inline vs.analyzer/accumulator-3
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,27 @@
+vs-record 1
+name vs.macros/auto-walk-dotimes
+source src/vs/macros.vs
+span sha256:c611bbfd0c40019f5a824efe6eb6a4eafafba1e192c59b86cfb6c8d11481a450 742
+module fn fn.wasm sha256:b67e64a7d3926c46764e19a3f3bcdfbd4086565453e49feda338bfd891d2a9da 2395 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "less-than"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.form-runtime/isVector"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "vs.macros/auto-walk-form"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.macros/-auto-walk-range"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "vs.macros/auto-walk-let"
+inline vs.macros/-acc-into
+inline vs.macros/-acc-push
+inline vs.macros/-acc1
+inline vs.macros/-acc2
+inline vs.macros/-make-list
+inline vs.macros/-make-vector
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

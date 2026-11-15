@@ -1,0 +1,13 @@
+=
+vs.core/prog--seq
+vs.core/prog-h-lzchunked?
+vs.core/prog-h-lzitems
+vs.core/rt-cell-rest
+vs.core/rt-cell?
+vs.core/rt-lazy?
+vs.core/rt-list0
+vs.core/rt-lzv
+vs.core/rt-nil?
+vs.core/rt-seq-from
+vs.core/rt-seqkind
+vs.macros/defn-core

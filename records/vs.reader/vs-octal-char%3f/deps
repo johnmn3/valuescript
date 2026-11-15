@@ -1,0 +1,5 @@
+=
+vs.macros/and-core
+vs.macros/defn-core
+vs.reader/cursor-peek-byte
+vs.reader/vs-octal-digit?

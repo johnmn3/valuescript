@@ -1,0 +1,5 @@
+vs.core/lazy-seq*
+vs.core/prog--list--1
+vs.core/prog--str--1
+vs.core/prog-h-fileseq-step
+vs.macros/defn-core

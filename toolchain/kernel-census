@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# kernel-census <port.vs> <k0|k1> <kernel-encode.wasm> <work-dir> — THE FOLD's per-defn encode census for one kernel port
+# (U4.4 design §5 M1; U4.4-S2, every port): the port's CONTEXT and defn spans by wat-port.vs `plan` (compiled by THE TOOL
+# BUILDER, toolchain/tool-pair: the installed pair, D4-59), then
+# toolchain/kernel-encode (compiled by the caller over the builder whose vs.wasm.encode it census-es) over each run of
+# KERNEL_CENSUS_CHUNK defns (default 1: one defn a process, S1's measured mode). Writes <work-dir>/{context,defns,plan,
+# encode.out} and prints the K/R line counts; toolchain/kernel-encode-parity holds encode.out to wabt's module. Paths
+# inside vs/ (preopened as `/`), relative. Needs on PATH: wasmtime.
+set -euo pipefail
+[ $# = 4 ] || { echo "usage: kernel-census <port.vs> <k0|k1> <kernel-encode.wasm> <work-dir> (paths relative to vs/)" >&2; exit 2; }
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+port="$1" mode="$2" enc="$3" d="$4"
+chunk=${KERNEL_CENSUS_CHUNK:-1}
+cd "$VS"
+mkdir -p "$d"
+run() { wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$VS::/" "$@"; }
+. "$VS/toolchain/tool-pair"
+p=$(tool_pair) || { echo "kernel-census: the installed pair is absent" >&2; exit 1; }
+if [ ! -s "$d/wat-port.wasm" ]; then
+  VALUESCRIPT_PATH="$p/valuescript.wasm" VALUESCRIPT_CORE_PATH="$p/valuescript-core.wasm" \
+    "$VS/bin/vs" compile src/vs/kernel/wasm/wat-port.vs -o "$d/wat-port.wasm" > "$d/compile-wat-port.log" 2>&1 \
+    || { cat "$d/compile-wat-port.log" >&2; exit 1; }
+fi
+if [ ! -s "$d/defns" ] || [ ! -s "$d/context" ]; then
+  run "$d/wat-port.wasm" plan "$port" 65536 --context "$d/context" --defns "$d/defns" > "$d/plan" 2> "$d/plan.err" \
+    || { tail -c 400 "$d/plan.err" >&2; exit 1; }
+fi
+n=$(wc -l < "$d/defns")
+# the defn texts, <chunk> a file, each a vector of the defns' source bytes (UTF-8 byte spans, as `plan --defns` gives them)
+python3 -I - "$port" "$d/defns" "$d" "$chunk" <<'EOF'
+import sys
+port, defns, d, chunk = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+src = open(port, 'rb').read()
+sp = [tuple(map(int, l.split())) for l in open(defns)]
+for s in range(0, len(sp), chunk):
+    open('%s/chunk%d.vs' % (d, s), 'wb').write(b'[' + b'\n'.join(src[a:b] for a, b in sp[s:s + chunk]) + b']')
+EOF
+: > "$d/encode.out"
+k1=(); [ "$mode" = k1 ] && k1=(k1)
+for ((s = 0; s < n; s += chunk)); do
+  run "$enc" "$d/context" "$d/chunk$s.vs" $s "${k1[@]}" > "$d/run.out" 2> "$d/run.err" \
+    || { echo "kernel-census: defns $s.. rc $?: $(tail -c 300 "$d/run.err")" | tee -a "$d/encode.out" >&2; continue; }
+  grep -aE '^[KR] ' "$d/run.out" >> "$d/encode.out" || true
+done
+echo "KERNEL-CENSUS: $port $mode · defns $n · written $(grep -ac '^K ' "$d/encode.out" || true) · refused $(grep -ac '^R ' "$d/encode.out" || true) · failed $(grep -ac '^kernel-census: ' "$d/encode.out" || true)"

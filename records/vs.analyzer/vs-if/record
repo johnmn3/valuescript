@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/vs-if
+source src/vs/analyzer.vs
+span sha256:805be1a1d86c844287642442ce6f2c89ef636b3a3cb759848da711e3b6f62a98 871
+module fn fn.wasm sha256:cb86ddef4751b00c4d8c13552945f397d21f81a43364ef798b795e776372bb0b 1059 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "java.lang.RuntimeException"
+leaf fn 2 "Too few arguments to if"
+leaf fn 3 "vs.analyzer/ns-op-throw"
+leaf fn 4 "vs.analyzer/vs-analyze"
+leaf fn 5 "Too many arguments to if"
+leaf fn 6 "vs.analyzer/rtail"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "reset!"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.analyzer/vs-child-opts"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

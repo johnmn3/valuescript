@@ -1,0 +1,16 @@
+vs-record 1
+name vs.reader/vs-read-syntax-quote
+source src/vs/reader.vs
+span sha256:71fd247048816c0c4170a30bd36e87a37442c756e4df42e97e2f45cf67d222c4 125
+module fn fn.wasm sha256:224501195329a2a70806ab9d69a6f8ecaca2761f426df21af697975205a28e27 681 kind=1
+leaf fn 0 "vs.reader/cursor-advance-byte"
+leaf fn 1 "vs.reader/vs-read-form"
+leaf fn 2 "vs.reader/reader-accum-new"
+leaf fn 3 "syntax-quote"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.reader/reader-symbol"
+leaf fn 6 "vs.reader/reader-accum-push"
+leaf fn 7 "vs.reader/make-list"
+inline vs.reader/reader-wrap-core
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

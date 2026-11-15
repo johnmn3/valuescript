@@ -1,0 +1,10 @@
++
+<
+count
+nth
+vs.jit-wasm/-vnth
+vs.jit.wasm-numtype/env-put
+vs.jit.wasm-numtype/infer-type
+vs.jit.wasm-numtype/let-binds
+vs.jit.wasm-numtype/let-body
+vs.macros/defn-core

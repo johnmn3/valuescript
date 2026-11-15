@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit.wasm-numtype/infer-literal
+source src/vs/jit/wasm_numtype.vs
+span sha256:87dd3eab6a69aabf29ef7b90ee2683a3fb0d85667564f5cd82c41fd964ecc390 226
+module fn fn.wasm sha256:5a721ef8587aaf5ed43d3dca95aa1f75e84737aa4187347a8a97cb3864ff2ec0 1464 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:int"
+leaf fn 2 "values-equal"
+leaf fn 3 "less-than"
+leaf fn 4 "greater-than"
+leaf fn 5 "\x02:int32"
+leaf fn 6 "\x02:float64"
+leaf fn 7 "\x02:float"
+leaf fn 8 "\x02:bool"
+leaf fn 9 "\x02:unknown"
+inline vs.jit.wasm-numtype/in-i32-range?
+inline vs.jit.wasm-numtype/lit-type
+inline vs.jit.wasm-numtype/lit-value
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

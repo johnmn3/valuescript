@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog--empty--1
+source src/vs/core.vs
+span sha256:e8f9b96d13f25cb1b094f14093a99a8243c9bca0722a1cc2ab35b72276d23956 228
+module fn fn.wasm sha256:ca02c53a39256f653a1d14f2ff89ea5651bc100c8f59139c21f9c051a7bce00d 726 kind=1
+leaf fn 0 "vs.core/rt-typed-kind"
+leaf fn 1 "values-equal"
+leaf fn 2 "java.lang.UnsupportedOperationException"
+leaf fn 3 "Can't create empty: "
+leaf fn 4 "vs.core/prog-h-class-name"
+leaf fn 5 "vs.core/rt-scat"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "throw-error"
+leaf fn 8 "vs.core/prog-h-coll-empty"
+leaf fn 9 "vs.core/rt-meta-carry"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

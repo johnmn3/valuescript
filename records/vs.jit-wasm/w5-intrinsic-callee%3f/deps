@@ -1,0 +1,12 @@
+=
+vs.jit-wasm/objmodel-arm-callee-p
+vs.jit-wasm/w5-anode-ctor-callee?
+vs.jit-wasm/w5-corename-callee?
+vs.jit-wasm/w5-ir-ctor-callee?
+vs.jit-wasm/w5-reader-ctor-callee?
+vs.jit-wasm/w5-scanread-callee?
+vs.jit-wasm/w5-unintern-callee?
+vs.jit-wasm/w8-callee-in?
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

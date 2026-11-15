@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# build — compile vs-eve-host (the cross-process mmap tier's embedder, NOTES.md) against the wasmtime 45.0.1 C API.
+#
+#   vs/hosts/eve-mmap/build            # writes vs/.work/eve-mmap/vs-eve-host; prints its path
+#
+# The C API release (the same version the toolchain pins: wasmtime 45.0.1) is fetched once into vs/.work/eve-mmap/
+# (gitignored) and linked statically, so the host is one binary with no runtime dependency beyond libc. Needs curl,
+# tar (xz), a C compiler (cc) and python3 (vs/scripts/check-header-map writes the run-scoped cells' header,
+# $OUT/run_scoped_cells.h, from vs/src/vs/kernel/wasm/header-map.vs).
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+OUT="$VS/.work/eve-mmap"
+VER=45.0.1
+API="$OUT/wasmtime-v$VER-x86_64-linux-c-api"
+mkdir -p "$OUT"
+if [ ! -f "$API/lib/libwasmtime.a" ]; then
+  curl -sSfL -o "$OUT/c-api.tar.xz" \
+    "https://github.com/bytecodealliance/wasmtime/releases/download/v$VER/wasmtime-v$VER-x86_64-linux-c-api.tar.xz"
+  tar -xf "$OUT/c-api.tar.xz" -C "$OUT"
+  rm -f "$OUT/c-api.tar.xz"
+fi
+# the run-scoped header cells (vs-eve-host.c includes them): generated from the registry's RUN-SCOPED and lock rows, never
+# kept by hand (model-migration D1); an R12 red in the registry stops the build
+bash "$VS/scripts/check-header-map" --run-scoped-c > "$OUT/run_scoped_cells.h.tmp"
+mv "$OUT/run_scoped_cells.h.tmp" "$OUT/run_scoped_cells.h"
+cc -std=gnu11 -O2 -Wall -Wextra -o "$OUT/vs-eve-host" "$HERE/vs-eve-host.c" -I"$OUT" -I"$API/include" "$API/lib/libwasmtime.a" \
+  -lpthread -ldl -lm
+echo "$OUT/vs-eve-host"

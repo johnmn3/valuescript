@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/vs-isReduced
+source src/vs/core.vs
+span sha256:328ded4e6350170a9443cd8582114c18f75cf5391e8dcc4d5df93068853ca633 804
+module fn fn.wasm sha256:0b5a00954236e2a3fdf6f5f6ef4bb95d3cbf6d998a982dfc4b41441c6d9cafa5 1035 kind=1
+leaf fn 0 "vs.core/loose-nil?"
+leaf fn 1 "vs.core/js-typeof"
+leaf fn 2 "number"
+leaf fn 3 "string"
+leaf fn 4 "boolean"
+leaf fn 5 "object"
+leaf fn 6 "vs.core/strict-equal?"
+leaf fn 7 "_reduced"
+leaf fn 8 "function"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

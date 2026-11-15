@@ -1,0 +1,187 @@
+#!/bin/bash
+# check-alloc-surface — L03's static gate over the allocator surface.
+#
+# Checks, over the committed kernel.wasm (wasm-objdump -d / -x):
+#   1. the body of bitmap_alloc_in_page contains no atomic op — the
+#      owner-only hot path is plain loads/stores (ALLOC-01 / C1);
+#   2. the body of rq_push contains exactly one i32.atomic.rmw.cmpxchg
+#      (the fail-closed write-cursor claim, C14) and no
+#      i32.atomic.rmw.add (no reserve-then-rollback);
+#   2b. (round 4, the M9c ruling; source half, ret_push and ret_drain are private and unnamed in the
+#      artifact) the body of ret_push has exactly two atomic-rmw-or (the block's pending bit, the summary
+#      bit), exactly one atomic-rmw-add (the write count, after the bit: never a rollback), and no
+#      atomic-rmw-cas / atomic-rmw-sub; ret_drain exists, takes words with atomic-rmw-xchg, and neither
+#      body contains a memory-fill (rule 12: a freed block is never zeroed);
+#   2c. (N6) every per-instance wasm global of alloc.vs (`{:mut ...}`) is named
+#      ThreadUnsafe_*;
+#   3. the L03 kernel exports are present;
+#   4. program_runtime.vs and hamt.vs contain no class-15 lock
+#      implementation of their own — no `(wasm/global-get HSC_LOCK)` and
+#      no `atomic-rmw-cas :i32 584` outside alloc.vs's one kernel lock.
+#
+# fl_push, fl_pop and bitmap_free_in_page_plain (check 1's other bodies)
+# are verified in alloc.vs source instead of the disassembly: the
+# committed kernel.wasm's name section carries only ~620 of its 1269
+# function names (measured 2026-10-12 on the pre-work artifact, 597/1223,
+# and on this work's rebuild, 620/1269), and those three are among the
+# unnamed, so their bodies cannot be attributed in `wasm-objdump -d`
+# output. Their source bodies are delimited by the next top-level defn,
+# the same discipline as the func[ ranges below. (With a --debug-names
+# assembly all four bodies measure 0 atomic lines; the source check is
+# what can run against the committed artifact.)
+#
+# Function ranges are delimited by the next `func[` header — never an
+# awk range that runs to end-of-file, and no `grep -q` on a pipe (the
+# deleted static-checks.sh's two failure modes, audit defect 6).
+#
+# Prints ALLOC-SURFACE: PASS and exits 0 when every check holds;
+# otherwise one FAIL line per violation and exit 1.
+# Usage: check-alloc-surface [--self-test]
+#   --self-test  negative control for the source half (plants an atomic op
+#                in a scratch copy of each of the three bodies; must FAIL).
+set -u
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+KW="$VS/src/vs/kernel/wasm/kernel.wasm"
+ALLOC="$VS/src/vs/kernel/wasm/alloc.vs"
+PR="$VS/src/vs/kernel/wasm/program_runtime.vs"
+HAMT="$VS/src/vs/kernel/wasm/hamt.vs"
+fail=0
+bad() { echo "ALLOC-SURFACE FAIL: $*"; fail=1; }
+
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+[ -f "$KW" ] || { echo "ALLOC-SURFACE: FAIL (no kernel.wasm)"; exit 1; }
+wasm-objdump -d "$KW" > "$work/dis.txt" 2>/dev/null
+wasm-objdump -x "$KW" > "$work/sections.txt" 2>/dev/null
+[ -s "$work/dis.txt" ] || { echo "ALLOC-SURFACE: FAIL (wasm-objdump -d empty)"; exit 1; }
+
+# body_of <name>: disassembly lines of one function, from its func[
+# header up to (not including) the next func[ header.
+body_of() {
+  awk -v hdr="<$1>:" '
+    /^ *[0-9a-f]+ func\[[0-9]+\]/ { on = (index($0, hdr) > 0) }
+    on { print }' "$work/dis.txt"
+}
+count() { grep -c "$1" || true; }
+
+# --- 1+2: binary bodies -------------------------------------------------
+n=$(body_of bitmap_alloc_in_page | count atomic)
+[ "$n" = "0" ] || bad "bitmap_alloc_in_page body: $n atomic lines (want 0)"
+n=$(body_of rq_push | count 'i32\.atomic\.rmw\.cmpxchg')
+[ "$n" = "1" ] || bad "rq_push body: $n i32.atomic.rmw.cmpxchg (want 1)"
+n=$(body_of rq_push | count 'i32\.atomic\.rmw\.add')
+[ "$n" = "0" ] || bad "rq_push body: $n i32.atomic.rmw.add (want 0)"
+
+# --- 1 (source half): the three unnamed bodies --------------------------
+# alloc.vs defns are indented `     (wasm/defn- name [...]` (never column 0),
+# so the anchor is `^ *\((wasm/)?defn-?`. A body runs to the next defn
+# header; `;` comments are stripped first (the next defn's leading comment
+# block sits inside this range and may say "atomic"). A body that reads 0
+# lines is a FAIL, never a pass: a vacuous read is how this check ran
+# empty before (round-2 audit M-R2-1: column-0 anchor, 0 lines, PASS).
+src_body() {
+  awk -v name="$1" '
+    /^ *\((wasm\/)?defn-?[ \t]/ {
+      on = 0
+      if (match($0, /^ *\((wasm\/)?defn-?[ \t]+/)) {
+        rest = substr($0, RLENGTH + 1)
+        nm = rest; sub(/[ \t\[{(].*$/, "", nm)
+        on = (nm == name)
+      }
+    }
+    on { sub(/;.*$/, ""); if ($0 !~ /^[ \t]*$/) print }' "${2:-$ALLOC}"
+}
+# count_in <name> <pattern> <alloc.vs path>: occurrences of a pattern in one source body.
+count_in() { src_body "$1" "$3" | grep -c -- "$2" || true; }
+# check_src <alloc.vs path>: verify the three bodies; sets fail via bad().
+check_src() {
+  local f n lines
+  for f in fl_push fl_pop bitmap_free_in_page_plain; do
+    lines=$(src_body "$f" "$1" | wc -l | tr -d ' ')
+    [ "$lines" -gt 0 ] || { bad "$f source body: read 0 lines (anchor missed the defn; the check would pass vacuously)"; continue; }
+    n=$(src_body "$f" "$1" | grep -c atomic || true)
+    SRC_LINES="${SRC_LINES:-}$f=$lines "
+    [ "$n" = "0" ] || bad "$f source body: $n atomic mentions in $lines lines (want 0)"
+  done
+  # 2b: the return queue's bodies (round 4)
+  for f in ret_push ret_drain; do
+    lines=$(src_body "$f" "$1" | wc -l | tr -d ' ')
+    [ "$lines" -gt 0 ] || { bad "$f source body: read 0 lines (anchor missed the defn)"; continue; }
+    SRC_LINES="${SRC_LINES:-}$f=$lines "
+    n=$(count_in "$f" 'memory-fill' "$1"); [ "$n" = "0" ] || bad "$f source body: $n memory-fill (want 0: rule 12)"
+  done
+  n=$(count_in ret_push 'atomic-rmw-or' "$1");  [ "$n" = "2" ] || bad "ret_push source body: $n atomic-rmw-or (want 2)"
+  n=$(count_in ret_push 'atomic-rmw-add' "$1"); [ "$n" = "1" ] || bad "ret_push source body: $n atomic-rmw-add (want 1: the write count, no rollback)"
+  n=$(count_in ret_push 'atomic-rmw-cas' "$1"); [ "$n" = "0" ] || bad "ret_push source body: $n atomic-rmw-cas (want 0)"
+  n=$(count_in ret_push 'atomic-rmw-sub' "$1"); [ "$n" = "0" ] || bad "ret_push source body: $n atomic-rmw-sub (want 0)"
+  n=$(count_in ret_drain 'atomic-rmw-xchg' "$1"); [ "$n" -ge 2 ] || bad "ret_drain source body: $n atomic-rmw-xchg (want >= 2: summary and pending words)"
+  # 2c: N6 — every per-instance global is ThreadUnsafe_*
+  n=$(grep -E '^[[:space:]]*\(wasm/global[[:space:]]+[A-Za-z0-9_]+[[:space:]]+\{:mut' "$1" | grep -v -E '\(wasm/global[[:space:]]+ThreadUnsafe_' | wc -l | tr -d ' ')
+  [ "$n" = "0" ] || bad "alloc.vs: $n per-instance (wasm/global NAME {:mut ...}) globals without the ThreadUnsafe_ prefix (rule 12)"
+  n=$(grep -c -E '^[[:space:]]*\(wasm/global[[:space:]]+ThreadUnsafe_[A-Za-z0-9_]+[[:space:]]+\{:mut' "$1" || true)
+  [ "$n" -gt 0 ] || bad "alloc.vs: no ThreadUnsafe_ globals read (anchor missed; the N6 check would pass vacuously)"
+}
+if [ "${1:-}" = "--self-test" ]; then
+  # Negative control: plant an atomic op in a scratch copy of each body in
+  # turn; the source half must FAIL on every one, and PASS on the pristine
+  # copy. Never touches alloc.vs.
+  st=0
+  for f in fl_push fl_pop bitmap_free_in_page_plain; do
+    cp "$ALLOC" "$work/alloc.planted.vs"
+    ln=$(grep -n -E "^ *\((wasm/)?defn-?[ \t]+$f[ \t\[{]" "$work/alloc.planted.vs" | head -1 | cut -d: -f1)
+    [ -n "$ln" ] || { echo "SELF-TEST FAIL: no defn $f in alloc.vs"; exit 1; }
+    sed -i "$((ln+1))i\\       (wasm/atomic-rmw-add :i32 0 1)" "$work/alloc.planted.vs"
+    fail=0; SRC_LINES=""; check_src "$work/alloc.planted.vs" >/dev/null
+    if [ "$fail" = "1" ]; then echo "SELF-TEST ok: planted atomic op in $f -> FAIL"; else echo "SELF-TEST FAIL: planted atomic op in $f was not detected"; st=1; fi
+  done
+  # round 4: plant in ret_push (a second atomic-rmw-add: a rollback shape), in ret_drain (a memory-fill), and an
+  # un-prefixed per-instance global (N6); each must FAIL
+  for spec in "ret_push|(wasm/atomic-rmw-add :i32 0 1)" "ret_drain|(wasm/memory-fill 0 0 0 :memory data)"; do
+    f="${spec%%|*}"; line="${spec#*|}"
+    cp "$ALLOC" "$work/alloc.planted.vs"
+    ln=$(grep -n -E "^ *\((wasm/)?defn-?[ \t]+$f[ \t\[{]" "$work/alloc.planted.vs" | head -1 | cut -d: -f1)
+    [ -n "$ln" ] || { echo "SELF-TEST FAIL: no defn $f in alloc.vs"; exit 1; }
+    sed -i "$((ln+1))i\\       $line" "$work/alloc.planted.vs"
+    fail=0; SRC_LINES=""; check_src "$work/alloc.planted.vs" >/dev/null
+    if [ "$fail" = "1" ]; then echo "SELF-TEST ok: planted $line in $f -> FAIL"; else echo "SELF-TEST FAIL: planted $line in $f was not detected"; st=1; fi
+  done
+  cp "$ALLOC" "$work/alloc.planted.vs"
+  sed -i '0,/^[[:space:]]*(wasm\/global ThreadUnsafe_ALLOC_MY_PAGE_0 {:mut/s//     (wasm\/global ALLOC_PLANTED {:mut :i32} 0)\n     (wasm\/global ThreadUnsafe_ALLOC_MY_PAGE_0 {:mut/' "$work/alloc.planted.vs"
+  fail=0; SRC_LINES=""; check_src "$work/alloc.planted.vs" >/dev/null
+  if [ "$fail" = "1" ]; then echo "SELF-TEST ok: planted un-prefixed per-instance global -> FAIL"; else echo "SELF-TEST FAIL: planted un-prefixed global was not detected"; st=1; fi
+  fail=0; SRC_LINES=""; check_src "$ALLOC"
+  if [ "$fail" = "0" ]; then echo "SELF-TEST ok: pristine alloc.vs -> PASS ($SRC_LINES)"; else st=1; fi
+  [ "$st" = "0" ] && echo "ALLOC-SURFACE SELF-TEST: PASS" || echo "ALLOC-SURFACE SELF-TEST: FAIL"
+  exit "$st"
+fi
+SRC_LINES=""
+check_src "$ALLOC"
+
+# --- 3: exports -----------------------------------------------------------
+# string_leaf_off is intentionally absent: string.vs already exports the
+# leaf-offset accessor (string_bytes_off), which the plan substitutes.
+for e in alloc_set_current_thread_id alloc_release_thread_pages \
+         alloc_thread_stats alloc_page_info page_of alloc_blocks \
+         alloc_free_blocks alloc_free_pairs alloc_owner_census \
+         alloc_my_pages alloc_track_start alloc_track_stop \
+         alloc_trace_on alloc_trace_off alloc_trace_read \
+         alloc_c15_lock alloc_c15_unlock alloc_c15_page_for_thread \
+         coalesc_alloc_owned alloc_block rq_push rq_drain; do
+  grep -F -q -- "-> \"$e\"" "$work/sections.txt" || bad "export missing: $e"
+done
+
+# --- 4: one lock implementation ------------------------------------------
+for f in "$PR" "$HAMT"; do
+  n=$(grep -F -c '(wasm/global-get HSC_LOCK)' "$f" || true)
+  [ "$n" = "0" ] || bad "$f: $n (wasm/global-get HSC_LOCK) (want 0)"
+  n=$(grep -F -c 'atomic-rmw-cas :i32 584' "$f" || true)
+  [ "$n" = "0" ] || bad "$f: $n atomic-rmw-cas :i32 584 (want 0)"
+done
+
+if [ "$fail" = "0" ]; then
+  echo "ALLOC-SURFACE: source bodies read (non-comment lines): $SRC_LINES"
+  echo "ALLOC-SURFACE: PASS"
+else
+  echo "ALLOC-SURFACE: FAIL"
+  exit 1
+fi

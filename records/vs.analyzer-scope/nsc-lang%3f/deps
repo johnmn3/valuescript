@@ -1,0 +1,12 @@
++
+=
+>=
+form-map?
+form-nth
+nil?
+reader-keyword?
+scope-form-count
+vs.analyzer-scope/nsc-meta
+vs.macros/and-core
+vs.macros/defn-core
+vs.reader/keyword-ns

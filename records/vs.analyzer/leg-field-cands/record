@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/leg-field-cands
+source src/vs/analyzer.vs
+span sha256:304efb1658ea2bb9b5300bbb7375294c76fe58d1834ebe771457aff1791ad9d5 544
+module fn fn.wasm sha256:516e46bf51c4598270f315e1f48c382fef153e0db648c824c62be49899b77c96 2055 kind=1
+leaf fn 0 "vs.analyzer/leg-fields"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "less-than"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

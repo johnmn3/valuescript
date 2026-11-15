@@ -1,0 +1,14 @@
++
+<
+=
+>
+str
+string-length
+subs
+vs.analyzer-scope/-nx
+vs.analyzer-scope/frame-count
+vs.analyzer-scope/frame-slot-offset
+vs.analyzer-scope/frame-slot-string
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

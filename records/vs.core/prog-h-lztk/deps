@@ -1,0 +1,10 @@
+-
+<
+vs.core/lazy-cell
+vs.core/lazy-seq*
+vs.core/prog--first
+vs.core/prog--rest
+vs.core/prog--seq
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.macros/defn-core

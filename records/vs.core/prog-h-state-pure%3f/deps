@@ -1,0 +1,6 @@
+vs.core/prog-h-state-a2-name
+vs.core/prog-h-state-pure-name?
+vs.core/rt-clo-name
+vs.core/rt-raw?
+vs.core/rt-str?
+vs.macros/defn-core

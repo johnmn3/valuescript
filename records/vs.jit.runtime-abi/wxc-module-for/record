@@ -1,0 +1,109 @@
+vs-record 1
+name vs.jit.runtime-abi/wxc-module-for
+source src/vs/jit/runtime_abi.vs
+span sha256:0595912676e0c0ba1a07be3841f439526d5065ab44120c565c6d8b194bb2f3d9 7451
+module fn fn.wasm sha256:1e7c17505f6a22b70e839c1e8d795f38e839f5899b756caf4927dc1d79e614ce 7922 kind=1
+leaf fn 0 "params"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit.runtime-abi/body-has-nilbool?"
+leaf fn 5 "vs.jit-wasm/contains-recur"
+leaf fn 6 "less-or-equal"
+leaf fn 7 "vs.jit.runtime-abi/__vs-session-exec?"
+leaf fn 8 "true?"
+leaf fn 9 "less-than"
+leaf fn 10 "vs.jit-wasm/w4-params-dense?"
+leaf fn 11 "vs.jit-wasm/body-has-coll"
+leaf fn 12 "vs.jit-wasm/body-has-big-call"
+leaf fn 13 "vs.jit-wasm/emit-gap"
+leaf fn 14 "vs.jit-wasm/mark-host-abi"
+leaf fn 15 "vs.jit-wasm/mark-host-call-abi"
+leaf fn 16 "vs.jit-wasm/mark-boolbox"
+leaf fn 17 "vs.jit-wasm/mark-boxfi"
+leaf fn 18 "vs.jit-wasm/mark-self-funcidx"
+leaf fn 19 "vs.jit-wasm/set-coll-base"
+leaf fn 20 "vs.jit-wasm/set-reader-base"
+leaf fn 21 "vs.jit.wasm-builder/header"
+leaf fn 22 "vs.jit.runtime-abi/wext-functypes"
+leaf fn 23 "vs.jit.wasm-builder/type-section-many"
+leaf fn 24 "vs.jit.wasm-builder/import-section-begin-wide"
+leaf fn 25 "vs.jit.wasm-builder/import-mem"
+leaf fn 26 "vs.jit.wasm-builder/import-func"
+leaf fn 27 "vs.jit.runtime-abi/wu-d0"
+leaf fn 28 "vs.jit.runtime-abi/wu-d1"
+leaf fn 29 "vs.jit.runtime-abi/wu-d2"
+leaf fn 30 "vs.jit.runtime-abi/wu-d3"
+leaf fn 31 "vs.jit.runtime-abi/wu-d4"
+leaf fn 32 "vs.jit.runtime-abi/wu-d5"
+leaf fn 33 "vs.jit.runtime-abi/wu-d6"
+leaf fn 34 "vs.jit.runtime-abi/wu-d7"
+leaf fn 35 "vs.jit.runtime-abi/wu-d8"
+leaf fn 36 "vs.jit.runtime-abi/ra-r"
+leaf fn 37 "vs.jit.runtime-abi/ra-t"
+leaf fn 38 "vs.jit.runtime-abi/ra-g"
+leaf fn 39 "vs.jit.runtime-abi/ra-j"
+leaf fn 40 "vs.jit.runtime-abi/ra-a"
+leaf fn 41 "vs.jit.runtime-abi/ra-s"
+leaf fn 42 "vs.jit.runtime-abi/ra-h"
+leaf fn 43 "vs.jit.runtime-abi/ra-Y"
+leaf fn 44 "vs.jit.runtime-abi/ra-bn"
+leaf fn 45 "vs.jit.runtime-abi/ra-bb"
+leaf fn 46 "vs.jit.runtime-abi/import-hold-legs"
+leaf fn 47 "vs.jit.wasm-builder/import-section-end-wide"
+leaf fn 48 "vs.jit.runtime-abi/invoke-func-section"
+leaf fn 49 "vs.jit.runtime-abi/frame-hold-legs"
+leaf fn 50 "vs.jit.runtime-abi/invoke-export-section"
+leaf fn 51 "vs.jit-wasm/wext-local-bytes"
+leaf fn 52 "vs.jit-wasm/wext-sc-k"
+leaf fn 53 "vs.jit-wasm/wext-param-env"
+leaf fn 54 "vs.jit-wasm/-vcount"
+leaf fn 55 "vs.jit-wasm/wext-sc-env"
+leaf fn 56 "vs.jit-wasm/w5-hold-env"
+leaf fn 57 "vs.jit-wasm/w5-sc-room?"
+leaf fn 58 "vs.jit-wasm/w5-sc-pure?"
+leaf fn 59 "vs.jit-wasm/-vempty"
+leaf fn 60 "vs.jit-wasm/w5-fn-sc-env"
+leaf fn 61 "vs.jit-wasm/wext-sc-local-bytes"
+leaf fn 62 "vs.jit-wasm/w5-code-begin-wide"
+leaf fn 63 "vs.jit-wasm/w5-sc-base"
+leaf fn 64 "vs.jit-wasm/w5-emit-sc-open"
+leaf fn 65 "vs.jit-wasm/w6-mt-host"
+leaf fn 66 "vs.jit-wasm/w5-emit-as"
+leaf fn 67 "vs.jit-wasm/w5-emit-sc-close-all"
+leaf fn 68 "vs.jit-wasm/code-end-wide"
+leaf fn 69 "vs.jit.runtime-abi/invoke-bodies"
+leaf fn 70 "\x02:emitted"
+inline vs.jit.runtime-abi/frame-hold-legs
+inline vs.jit.runtime-abi/invoke-entries?
+inline vs.jit.runtime-abi/param-count
+inline vs.jit.runtime-abi/ra-E
+inline vs.jit.runtime-abi/ra-T
+inline vs.jit.runtime-abi/ra-W
+inline vs.jit.runtime-abi/ra-bf
+inline vs.jit.runtime-abi/ra-bi
+inline vs.jit.runtime-abi/ra-bk
+inline vs.jit.runtime-abi/ra-c
+inline vs.jit.runtime-abi/ra-env
+inline vs.jit.runtime-abi/ra-f
+inline vs.jit.runtime-abi/ra-getv
+inline vs.jit.runtime-abi/ra-h
+inline vs.jit.runtime-abi/ra-ha
+inline vs.jit.runtime-abi/ra-hc
+inline vs.jit.runtime-abi/ra-k
+inline vs.jit.runtime-abi/ra-ks
+inline vs.jit.runtime-abi/ra-memory
+inline vs.jit.runtime-abi/ra-r
+inline vs.jit.runtime-abi/ra-u
+inline vs.jit.runtime-abi/ra-vc
+inline vs.jit.runtime-abi/ra-vj
+inline vs.jit.runtime-abi/wext-arity-typeidx
+inline vs.jit.runtime-abi/wh-c0
+inline vs.jit.runtime-abi/wh-c1
+inline vs.jit.runtime-abi/wh-c2
+inline vs.jit.runtime-abi/wh-gp
+inline vs.jit.runtime-abi/wh-n0
+inline vs.jit.runtime-abi/wh-n1
+inline vs.jit.runtime-abi/wh-n2
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

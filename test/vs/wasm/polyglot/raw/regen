@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# regen — the recognition fixtures' generated files: each raw module's WAT (wasm2wat --generate-names --fold-exprs) and
+# its bindings namespace + report (vs/scripts/vs-recognize), the module bound as the program that composes the bindings
+# reads it: a :require-wasm module is read at compile time, and merged by THE LINK, from the requiring PROGRAM's own
+# directory and the working directory (vs-wasm-leg foreign_dirs; a required library is composed into the program's
+# prelude, its own directory not preopened), and the bindings are inputs of test/vs/wasm_recognized_calls_test.vs
+# (.vs-test-fixtures here), so the path is relative to test/vs/ — and the suite compiles them from vs/ or from the
+# repository that nests it alike. Run from anywhere; needs wasm2wat and wasmtime.
+set -euo pipefail
+cd "$(dirname "$0")"
+vs="$(cd ../../../../.. && pwd)"
+for m in strings-clang strings-emcc strings-rust strings-go; do
+  wasm2wat --generate-names --fold-exprs "$m.wasm" -o "$m.wat"
+  "$vs/scripts/vs-recognize" "$m.wasm" "wasm.polyglot.raw.$m-bindings" . "wasm/polyglot/raw/$m.wasm" > /dev/null
+  mv "wasm/polyglot/raw/${m//-/_}_bindings.vs" "${m//-/_}_bindings.vs"
+done
+rm -rf wasm
+ls -1 *_bindings.vs *.recognized.txt

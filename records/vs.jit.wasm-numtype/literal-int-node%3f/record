@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit.wasm-numtype/literal-int-node?
+source src/vs/jit/wasm_numtype.vs
+span sha256:87df78cb7b15be71db735629639fec622160b50a92d8400fcff8a90f648cc0ba 93
+module fn fn.wasm sha256:52cbb384b012b4e629e7b1db378cbd31081c382a20e0b9bf228583609eef9879 498 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:literal"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:int"
+inline vs.jit.wasm-numtype/lit-type
+inline vs.jit.wasm-numtype/node-tag
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

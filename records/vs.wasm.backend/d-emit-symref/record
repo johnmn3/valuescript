@@ -1,0 +1,42 @@
+vs-record 1
+name vs.wasm.backend/d-emit-symref
+source src/vs/wasm/backend.vs
+span sha256:cf6f3fe300170abf9fab8f535a14091522a29a4c7be23f8ad08696a0c1ee9b11 961
+module fn fn.wasm sha256:e58b96d7230d738d0ad9471e2e02b2f70b7413e168e81ef5b8d75f88349a4903 3162 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/symref-const-machine-type"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/symref-const-i32"
+leaf fn 4 "vs.compiler-utils/pair"
+leaf fn 5 "vs.jit-wasm/symref-fnidx"
+leaf fn 6 "vs.jit-wasm/w5-getvar-fi"
+leaf fn 7 "vs.jit-wasm/uni-flag"
+leaf fn 8 "greater-or-equal"
+leaf fn 9 "vs.jit-wasm/callee-off-sym"
+leaf fn 10 "vs.wasm.backend/gap-mode"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.wasm.backend/gap-why-mode"
+leaf fn 14 "VS_UNI_FRAME"
+leaf fn 15 "System/getenv"
+leaf fn 16 "why"
+leaf fn 17 "reset!"
+leaf fn 18 "UNI-GAP"
+leaf fn 19 "w5-emit-typed: symref without an interned name (the current frame gaps)"
+leaf fn 20 "println"
+leaf fn 21 "vs.jit-wasm/emit-gap"
+leaf fn 22 "\x02:dsl-gap"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "throw-error"
+leaf fn 25 "vs.compiler-utils/dsl-list1"
+leaf fn 26 "vs.wasm.backend/callee"
+leaf fn 27 "vs.compiler-utils/dsl-list*"
+leaf fn 28 "vs.wasm.backend/host-type"
+leaf fn 29 "vs.jit-wasm/host-call-abi"
+leaf fn 30 "w5-emit-typed: symref in a host-call frame"
+leaf fn 31 "w5-emit-typed: symref without h.V (the current frame gaps)"
+inline vs.wasm.backend/call-fi
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/gap!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

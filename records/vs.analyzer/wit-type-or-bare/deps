@@ -1,0 +1,5 @@
+=
+nil?
+vs.analyzer/wit-kind
+vs.analyzer/wit-type
+vs.macros/defn-core

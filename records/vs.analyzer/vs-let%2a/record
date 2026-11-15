@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/vs-let*
+source src/vs/analyzer.vs
+span sha256:9a6a6edba0b122dbf32589cd89b868fa9b07ee34c3cc2205bfdf3da88a46ad14 356
+module fn fn.wasm sha256:d818e1aec38c07b8fdac7f8d90beb8e3ea4f9da9bb3f19e39b2586624b2f2ac0 1606 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "identity"
+leaf fn 3 "vs.analyzer/cljs-lowering?"
+leaf fn 4 "vs.analyzer/cljs-let-defs?"
+leaf fn 5 "vs.analyzer/cljs-let-defs-form"
+leaf fn 6 "vs.analyzer/vs-analyze"
+leaf fn 7 "vs.analyzer/vs-let-core"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "Bad binding form, expected symbol, got: "
+leaf fn 10 "vs.analyzer/vs-form-to-string"
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer/ns-op-throw"
+inline vs.analyzer/let*-bad-binding
+inline vs.analyzer/vs-let
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

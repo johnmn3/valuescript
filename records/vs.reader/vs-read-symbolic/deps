@@ -1,0 +1,10 @@
+=
+str
+vs.macros/cond-core
+vs.macros/defn-core
+vs.reader/cursor-advance-byte
+vs.reader/float-infinity
+vs.reader/float-nan
+vs.reader/float-neg-infinity
+vs.reader/reader-error!
+vs.reader/vs-read-token

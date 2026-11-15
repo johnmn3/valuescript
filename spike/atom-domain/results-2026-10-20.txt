@@ -1,0 +1,35 @@
+2026-10-20 02:40 PM ET — python3 spike.py (the write-time diff with owners)
+RESULT T1 zero-copy promotion             PASS  N=1000 adopter holds the scope's own blocks: True; blocks the adoption allocated: 2 (the result reaches 1304; a copy would allocate >= 1304) | N=10000 adopter holds the scope's own blocks: True; blocks the adoption allocated: 2 (the result reaches 12316; a copy would allocate >= 12316) | N=30000 adopter holds the scope's own blocks: True; blocks the adoption allocated: 2 (the result reaches 39082; a copy would allocate >= 39082)
+RESULT T2 toss reclaims leftovers         PASS  leftover blocks 1890, still allocated after the toss 0; result whole after churn True; freed 2011; double-free refused 0
+RESULT T3 foreign value refused           PASS  raised: swap!: value allocated in atom domain 4 (foreign); the atom is in domain 3 (runtime); atom unchanged True
+RESULT T4 the use-after-free classes      PASS  ML-1a cached box intact True | ML-1b table-owned insert intact True (control: a scope-owned insert retired by the toss: True) | ML-9 form local whole True | ML-10 120 scopes, map whole True | ML-11 5 structs + ref fields reclaimed, shape intact True | double-free refused 0
+RESULT T5 cross-atom share                PASS  diff alone: b's map whole after a dropped it False; after both dropped it, 0 of 133 blocks still allocated | share rule: b's map whole after a dropped it True; after both dropped it, 133 of 133 blocks still allocated | REFERENCE COUNTS: M's count once b stored it 2; both wrote inside it (a's view intact True); after a dropped its copy, b's map whole with b's write True (9 of the 143 blocks freed by a's drop); after b dropped it, 0 of 143 still allocated; count incs 71, decs 71; double frees 0
+RESULT T6 cross-thread reader pin         PASS  held value whole while pinned True; freed after unpin True
+RESULT T7 deref held across the source's write PASS  held value whole until the scope's toss True; freed at the toss True
+RESULT T8 atoms a scope creates           PASS  19 dropped atoms: 0 of 760 blocks still allocated after the toss; the adopted atom's value whole True; double frees 0
+RESULT T9 counts on an unshared atom      PASS  200 writes into a 10,000-entry map: blocks freed by the write-time diff 1053, by counts 1053 (write by write identical: True); counts' cost: 70.4 incs and 70.4 decs a write; count-table entries after: 0; the map whole in both True
+SPIKE: 9/9 PASS
+
+2026-10-20 02:40 PM ET — python3 spike.py --counting (every domain frees by reference counts)
+RESULT T1 zero-copy promotion             PASS  N=1000 adopter holds the scope's own blocks: True; blocks the adoption allocated: 2 (the result reaches 1304; a copy would allocate >= 1304) | N=10000 adopter holds the scope's own blocks: True; blocks the adoption allocated: 2 (the result reaches 12316; a copy would allocate >= 12316) | N=30000 adopter holds the scope's own blocks: True; blocks the adoption allocated: 2 (the result reaches 39082; a copy would allocate >= 39082)
+RESULT T2 toss reclaims leftovers         PASS  leftover blocks 1890, still allocated after the toss 0; result whole after churn True; freed 2011; double-free refused 0
+RESULT T3 foreign value refused           PASS  raised: swap!: value allocated in atom domain 4 (foreign); the atom is in domain 3 (runtime); atom unchanged True
+RESULT T4 the use-after-free classes      PASS  ML-1a cached box intact True | ML-1b table-owned insert intact True (control: a scope-owned insert retired by the toss: True) | ML-9 form local whole True | ML-10 120 scopes, map whole True | ML-11 5 structs + ref fields reclaimed, shape intact True | double-free refused 0
+RESULT T5 cross-atom share                PASS  diff alone: b's map whole after a dropped it False; after both dropped it, 0 of 133 blocks still allocated | share rule: b's map whole after a dropped it True; after both dropped it, 133 of 133 blocks still allocated | REFERENCE COUNTS: M's count once b stored it 2; both wrote inside it (a's view intact True); after a dropped its copy, b's map whole with b's write True (9 of the 143 blocks freed by a's drop); after b dropped it, 0 of 143 still allocated; count incs 71, decs 71; double frees 0
+RESULT T6 cross-thread reader pin         PASS  held value whole while pinned True; freed after unpin True
+RESULT T7 deref held across the source's write PASS  held value whole until the scope's toss True; freed at the toss True
+RESULT T8 atoms a scope creates           PASS  19 dropped atoms: 0 of 760 blocks still allocated after the toss; the adopted atom's value whole True; double frees 0
+RESULT T9 counts on an unshared atom      PASS  200 writes into a 10,000-entry map: blocks freed by the write-time diff 1053, by counts 1053 (write by write identical: True); counts' cost: 70.4 incs and 70.4 decs a write; count-table entries after: 0; the map whole in both True
+SPIKE: 9/9 PASS
+
+--- the earlier run (8 tests, before reference counts; T5's arm a then read "100 of 133" by slot state, see README) ---
+2026-10-20 02:13 PM ET
+RESULT T1 zero-copy promotion             PASS  N=1000 adopter holds the scope's own blocks: True; blocks the adoption allocated: 2 (the result reaches 1304; a copy would allocate >= 1304) | N=10000 adopter holds the scope's own blocks: True; blocks the adoption allocated: 2 (the result reaches 12316; a copy would allocate >= 12316) | N=30000 adopter holds the scope's own blocks: True; blocks the adoption allocated: 2 (the result reaches 39082; a copy would allocate >= 39082)
+RESULT T2 toss reclaims leftovers         PASS  leftover blocks 1890, still allocated after the toss 0; result whole after churn True; freed 2011; double-free refused 0
+RESULT T3 foreign value refused           PASS  raised: swap!: value allocated in atom domain 4 (foreign); the atom is in domain 3 (runtime); atom unchanged True
+RESULT T4 the use-after-free classes      PASS  ML-1a cached box intact True | ML-1b table-owned insert intact True (control: a scope-owned insert retired by the toss: True) | ML-9 form local whole True | ML-10 120 scopes, map whole True | ML-11 5 structs + ref fields reclaimed, shape intact True | double-free refused 0
+RESULT T5 cross-atom share                PASS  diff alone: b's map whole after a dropped it False; after both dropped it, 100 of 133 blocks still allocated | share rule: b's map whole after a dropped it True; after both dropped it, 133 of 133 blocks still allocated
+RESULT T6 cross-thread reader pin         PASS  held value whole while pinned True; freed after unpin True
+RESULT T7 deref held across the source's write PASS  held value whole until the scope's toss True; freed at the toss True
+RESULT T8 atoms a scope creates           PASS  19 dropped atoms: 0 of 760 blocks still allocated after the toss; the adopted atom's value whole True; double frees 0
+SPIKE: 8/8 PASS

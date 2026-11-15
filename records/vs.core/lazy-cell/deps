@@ -1,0 +1,3 @@
+vs.core/frame-create
+vs.core/frame-set-slot-offset
+vs.macros/defn-core

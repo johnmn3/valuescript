@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit.wasm-numtype/ordered-compare?
+source src/vs/jit/wasm_numtype.vs
+span sha256:277f445bd97912ae0640b1d84f39595d11d144eb146adc773474d87b4dbeb6b8 89
+module fn fn.wasm sha256:73e720c2d16aebe1ba77b39634ed91218695a99d5516e61a95bb64cbd0c9e3b1 683 kind=1
+leaf fn 0 "\x02:lt"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x02:gt"
+leaf fn 3 "\x02:le"
+leaf fn 4 "\x02:ge"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

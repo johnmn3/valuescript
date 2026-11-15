@@ -1,0 +1,6 @@
+=
+bit-and
+vs.jit-wasm/ir-lit-int
+vs.jit-wasm/w5-lit-i32?
+vs.macros/defn-core
+vs.macros/or-core

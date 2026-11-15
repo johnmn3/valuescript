@@ -1,0 +1,12 @@
++
+>=
+char
+str
+vs.macros/defn-core
+vs.reader/cursor-peek-byte
+vs.reader/cursor-pos
+vs.reader/cursor-slice
+vs.reader/reader-error!
+vs.reader/vs-advance-n
+vs.reader/vs-hex4?
+vs.reader/vs-parse-radix

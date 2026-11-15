@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/vs-lay-path
+source src/vs/analyzer.vs
+span sha256:92a1cf88865425fa65701de1610be49fb4b5bb1242217d4be62c207839d00ffd 531
+module fn fn.wasm sha256:45aed990d2d8163a66bc1058563d67a3eb7c57e52a076b80cb569dc9eed228da 1850 kind=1
+leaf fn 0 ""
+leaf fn 1 "vs.analyzer/vs-kw-text"
+leaf fn 2 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 3 "vs.analyzer/vs-foreign-mod"
+leaf fn 4 "vs.analyzer-scope/nsmod-bound"
+leaf fn 5 "|"
+leaf fn 6 "@mem"
+leaf fn 7 "str"
+leaf fn 8 "deflayout "
+leaf fn 9 " \xe2\x80\x94 :memory "
+leaf fn 10 " names no :require-wasm / :require-wit module"
+leaf fn 11 " of this namespace that exports its memory"
+leaf fn 12 "vs.reader/reader-error!"
+leaf fn 13 "vs.analyzer-scope/nsmod-from"
+inline vs.analyzer/vs-bound-has?
+inline vs.analyzer/vs-compile-error!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

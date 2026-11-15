@@ -1,0 +1,30 @@
+vs-record 1
+name vs.core/prog-h-filter-async-wasm
+source src/vs/core.vs
+span sha256:3986b5751116663cf94539732f9c88a6d70c9905d030d079e9cc1ed177504667 413
+module fn fn.wasm sha256:52ef6b6eb901cc7caf6b52b0ae13c3dc84179c06f8e7eeb90ad1e295a2c580b2 512 kind=1
+module clo-95ce707ff4e96f8b clo-95ce707ff4e96f8b.wasm sha256:81dc1e6ba0d892a67a5087a7646f4c8960119607106019d2f46110066481f32b 997 kind=1 cid=clo-95ce707ff4e96f8b capc=2 argc=0
+leaf fn 0 "clo-95ce707ff4e96f8b"
+leaf fn 1 "vs.core/rt-map0"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "vs.thread/AsyncIterable"
+leaf fn 4 "vs.core/rt-passoc"
+leaf fn 5 "\x02:next"
+leaf clo-95ce707ff4e96f8b 0 "\x02:next"
+leaf clo-95ce707ff4e96f8b 1 "vs.core/rt-nil"
+leaf clo-95ce707ff4e96f8b 2 "vs.core/-c2-get3"
+leaf clo-95ce707ff4e96f8b 3 "vs.core/rt-call0"
+leaf clo-95ce707ff4e96f8b 4 "vs.core/prog-h-future-deref"
+leaf clo-95ce707ff4e96f8b 5 "vs.core/rt-nil?"
+leaf clo-95ce707ff4e96f8b 6 "vs.core/prog-h-vfuture-new"
+leaf clo-95ce707ff4e96f8b 7 "vs.core/prog-h-vfuture-settle!"
+leaf clo-95ce707ff4e96f8b 8 "vs.core/rt-seqat"
+leaf clo-95ce707ff4e96f8b 9 "vs.core/rt-call1"
+leaf clo-95ce707ff4e96f8b 10 "vs.core/rt-truthy?"
+leaf clo-95ce707ff4e96f8b 11 "vs.core/prog-h-filter-async-wasm"
+inline vs.core/prog-h-aiter
+inline vs.core/prog-h-aiter-end
+inline vs.core/prog-h-async-step
+inline vs.core/prog-h-vfuture-done
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

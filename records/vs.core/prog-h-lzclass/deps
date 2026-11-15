@@ -1,0 +1,10 @@
+=
+>
+vs.core/frame-count
+vs.core/frame-slot-int
+vs.core/frame-slot-offset
+vs.core/lazy-cell?
+vs.core/lazy-seq?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

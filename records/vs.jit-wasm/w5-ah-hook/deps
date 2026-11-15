@@ -1,0 +1,12 @@
++
+-
+<=
+bit-or
+vs.jit-wasm/w5-ah-base
+vs.jit-wasm/w5-ah-cand-kind?
+vs.jit-wasm/w5-emit-hold
+vs.jit-wasm/w5-env-get
+vs.jit-wasm/w5-hold-mt?
+vs.jit.wasm-builder/local-tee
+vs.macros/defn-core
+vs.macros/when-core

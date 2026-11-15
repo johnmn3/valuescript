@@ -1,0 +1,6 @@
+vs.core/-atom-or-volatile?
+vs.core/prog-h-delay?
+vs.core/prog-h-promise?
+vs.core/prog-h-vfuture?
+vs.core/rt-var?
+vs.macros/defn-core

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/prog-h-trim-ws
+source src/vs/core.vs
+span sha256:25ecc2e669542301278e37811586451a59c4565c6941a6648eac5fd16f8c4455 251
+module fn fn.wasm sha256:1642c8fef04f2fca2e30d84bc6081f0a2af34cf1e714bbd66ed6da3319f8ce0a 2171 kind=1
+leaf fn 0 "vs.core/rt-strlen"
+leaf fn 1 "vs.core/rt-str-byte?"
+leaf fn 2 "vs.core/rt-ssub"
+inline vs.core/prog-h-ws-byte?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

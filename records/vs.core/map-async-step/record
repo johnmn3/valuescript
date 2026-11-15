@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/map-async-step
+source src/vs/core.vs
+span sha256:a5b05464be85bc70d510fe74605ac6134ed562cdcfdb21963de6834fb1bb6011 260
+module fn fn.wasm sha256:08fafec8806a1c03f514037208e098467d2d691bbfc9c44df164243b57e805bb 472 kind=1
+module clo-6cf38fa4c62b3796 clo-6cf38fa4c62b3796.wasm sha256:090886a5809b1b5e88f092a737ab76421f61b5cbaeb46209ff2637b24e650174 797 kind=1 cid=clo-6cf38fa4c62b3796 capc=1 argc=1
+leaf fn 0 "vs.core/async-iter-next"
+leaf fn 1 "clo-6cf38fa4c62b3796"
+leaf fn 2 "vs.core/prog-h-vfuture-then"
+leaf clo-6cf38fa4c62b3796 0 "\x02:done"
+leaf clo-6cf38fa4c62b3796 1 "vs.core/rt-nil"
+leaf clo-6cf38fa4c62b3796 2 "vs.core/-c2-get3"
+leaf clo-6cf38fa4c62b3796 3 "vs.core/strict-equal?"
+leaf clo-6cf38fa4c62b3796 4 "vs.core/rt-atom-peek"
+leaf clo-6cf38fa4c62b3796 5 "\x02:d"
+leaf clo-6cf38fa4c62b3796 6 "vs.core/rt-passoc"
+leaf clo-6cf38fa4c62b3796 7 "vs.core/rt-atom-write!"
+leaf clo-6cf38fa4c62b3796 8 "vs.core/rt-map0"
+leaf clo-6cf38fa4c62b3796 9 "\x02:value"
+leaf clo-6cf38fa4c62b3796 10 "\x02:f"
+leaf clo-6cf38fa4c62b3796 11 "vs.core/rt-call1"
+leaf clo-6cf38fa4c62b3796 12 "vs.core/async-iter-yield"
+inline vs.core/async-iter-end
+inline vs.core/async-st-get
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.ir/vs-reset-string-table
+source src/vs/ir.vs
+span sha256:5806b670231f9f5c727152877b9b85d3fa88425ac176ee85e1ba4b1346551530 55
+module fn fn.wasm sha256:b97fc8f86c11e624ed6da0f049e676bb8302b8a7b3c3c3b3b5f6111ef5f8a4c2 356 kind=1
+leaf fn 0 "vs.ir/__vs-stringTableReset"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

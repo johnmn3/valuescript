@@ -1,0 +1,5 @@
+vs.ir/intern-method
+vs.ir/ir-interop-create
+vs.ir/vs-emit-children
+vs.ir/vs-emit-ir-inner
+vs.macros/defn-core

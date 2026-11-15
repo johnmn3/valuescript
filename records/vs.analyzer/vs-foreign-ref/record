@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/vs-foreign-ref
+source src/vs/analyzer.vs
+span sha256:b68108781c814c68f88cbdc12bfb1fc5e0a520ea0df1dcd9844f928f86c8ad9b 758
+module fn fn.wasm sha256:9ca98bb5c330b4a81b980878d27e0cd1f39fd199014935229ff61050759a1a57 3007 kind=1
+leaf fn 0 "vs.analyzer-scope/nsmod-bound"
+leaf fn 1 "vs.analyzer-scope/nsmod-ns"
+leaf fn 2 "vs.analyzer/vs-mem-accessor"
+leaf fn 3 "/"
+leaf fn 4 "vs.analyzer/__vs-internId"
+leaf fn 5 "|"
+leaf fn 6 "str"
+leaf fn 7 "/wasm$"
+leaf fn 8 "@mem"
+leaf fn 9 "wasm:"
+leaf fn 10 "vs.analyzer-scope/nsmod-from"
+leaf fn 11 "/@"
+leaf fn 12 "Unable to resolve symbol: "
+leaf fn 13 " \xe2\x80\x94 the ns form binds no "
+leaf fn 14 " from "
+leaf fn 15 " (bound: "
+leaf fn 16 ""
+leaf fn 17 "subs"
+leaf fn 18 "values-equal"
+leaf fn 19 " "
+leaf fn 20 ")"
+leaf fn 21 "vs.core/rt-scat"
+leaf fn 22 "vs.reader/reader-error!"
+inline vs.analyzer/vs-bound-has?
+inline vs.analyzer/vs-bound-text
+inline vs.analyzer/vs-compile-error!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

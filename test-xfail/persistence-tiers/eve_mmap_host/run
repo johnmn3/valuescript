@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# eve_mmap_host/run — L14 C11 / C9 / C10, host-direct: vs-eve-host --cache-path over slab_probe.wat and c9_probe.wat (build the host first:
+# vs/hosts/eve-mmap/build). Prints one PASS/FAIL line per check, then EVE-MMAP-HOST: PASS|FAIL.
+set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"; VS="$(cd "$HERE/../../.." && pwd)"
+H="$VS/.work/eve-mmap/vs-eve-host"; W="$(mktemp -d)"; ok=1
+chk() { if [ "$2" = "$3" ]; then echo "PASS $1 [$2]"; else echo "FAIL $1 [got $2, want $3]"; ok=0; fi; }
+wat2wasm --enable-threads "$HERE/slab_probe.wat" -o "$W/p.wasm" || exit 2
+"$H" --cache-path "$W/slab" "$W/p.wasm"; r1=$?
+chk "C11/C9 run 1 formats DIR, the counter reads 1 after an EVICT refault (exit = counter)" "$r1" 1
+chk "C11 the slab is per-page files: header.bin + 2047 page.NNNN.bin" "$(ls "$W/slab" | grep -c -E '^(header\.bin|page\.[0-9]{4}\.bin)$')" 2048
+"$H" --cache-path "$W/slab" "$W/p.wasm"; r2=$?
+chk "C11 run 2 ADOPTS the slab: the counter persisted (2)" "$r2" 2
+"$H" --cache-path "$W/slab" "$W/p.wasm" hang & pid=$!
+sleep 1; kill -9 $pid; wait $pid 2>/dev/null
+"$H" --cache-path "$W/slab" "$W/p.wasm"; r5=$?
+chk "C11 a run killed (SIGKILL) after its write: the next run reads the written value (3 -> 4), never a torn one; M3: the killed run's run-scoped header cells (156 tier, 164 policy, 168 tick, 172 BUSY=1) are clear in the run that adopts its slab (123 = still set)" "$r5" 4
+wat2wasm --enable-threads --debug-names "$HERE/slab_probe.wat" -o "$W/q.wasm"
+"$H" --cache-path "$W/slab" "$W/q.wasm" 2> "$W/q.err"; r3=$?
+chk "C11 another program's image is refused (exit 1)" "$r3" 1
+chk "  ... naming it" "$(grep -c 'holds the slab of another program' "$W/q.err")" 1
+"$H" "$W/p.wasm"; r4=$?
+chk "EVICT without --cache-path is refused (ENOTSUP: exit 95)" "$r4" 95
+du -s --block-size=1K "$W/slab" | awk '{print "slab directory on disk: " $1 " KiB (sparse)"}'
+# C9 / C10: vs.tier's working-set policy (oldest-claimed resident regions past the bound evicted; a region evicted and
+# resident again is a reload) run over 256 regions with a bound of 64 (c9_probe.wat)
+wat2wasm --enable-threads "$HERE/c9_probe.wat" -o "$W/c9.wasm" || exit 2
+c9="$("$H" --cache-path "$W/c9slab" "$W/c9.wasm")"; r6=$?
+echo "c9_probe: $c9 (evictions reloads max-resident bad)"
+chk "C9/C10 256 regions under a 64-region bound: every value reads back after eviction (dirty pages flushed), a region modified after its eviction reads the new value, evictions and reloads > 0, no policy run past the bound (exit 0)" "$r6" 0
+[ $ok = 1 ] && echo "EVE-MMAP-HOST: PASS" || echo "EVE-MMAP-HOST: FAIL"
+rm -rf "$W"

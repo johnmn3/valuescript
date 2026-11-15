@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# gen-net-fixtures — writes eve's test/eve/fixtures/vsv2-blocks.edn (the G1 corpus, eve's doc/network-atoms/IMPL-PLAN.md
+# §2.3): one `vs run scripts/gen-net-fixtures.vs` PER ROW (ROW=<name>), so each row's reads live in a process of their
+# own — a compiled program frees only what an atom's write replaces, and the whole corpus in one process ran the slab
+# out (measured 2026-10-16). Usage: vs/scripts/gen-net-fixtures [out.edn]   (default: the fixture path)
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+OUT="${1:-$VS/test/vs/fixtures/vsv2-blocks.edn}"   # eve's test/eve/fixtures/vsv2-blocks.edn is a copy of it (a vs test runs with vs/ as its root)
+ROWS=$(grep -oE '^ {2,3}\[?\["[a-z0-9-]+"' "$VS/scripts/gen-net-fixtures.vs" | tr -d ' ["')
+TMP="$(mktemp -d)"
+fails=0
+{
+  echo "["
+  for r in $ROWS; do
+    printf '%s\n' "$r" > "$VS/.gen-row"       # vs run forwards no environment: the row's name goes through the cwd
+    if (cd "$VS" && bin/vs run scripts/gen-net-fixtures.vs) > "$TMP/$r.edn" 2> "$TMP/$r.err"; then
+      cat "$TMP/$r.edn"
+    else
+      echo "gen-net-fixtures: row $r FAILED (rc $?):" >&2; grep -v '^ *[0-9]*: \|^Stack\|^Caused\|wasmtime' "$TMP/$r.err" | head -5 >&2
+      fails=$((fails + 1))
+    fi
+    grep -h "ROW FAILED" "$TMP/$r.err" >&2 && fails=$((fails + 1))
+  done
+  echo "]"
+} > "$OUT"
+rm -rf "$TMP" "$VS/.gen-row"
+echo "gen-net-fixtures: $(grep -c '^{:name' "$OUT") rows -> $OUT (failed: $fails)"
+[ "$fails" -eq 0 ]

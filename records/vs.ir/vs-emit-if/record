@@ -1,0 +1,11 @@
+vs-record 1
+name vs.ir/vs-emit-if
+source src/vs/ir.vs
+span sha256:4db65b2230d4d0bf4a0233ec536355a71ce621b19417a6121e530d24942fa47f 194
+module fn fn.wasm sha256:2caac1a37465fb953eea50545a40d96a2942882663ab6cfa6861dad9f1576ca8 497 kind=1
+leaf fn 0 "test"
+leaf fn 1 "vs.ir/vs-emit-ir-inner"
+leaf fn 2 "then"
+leaf fn 3 "else"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

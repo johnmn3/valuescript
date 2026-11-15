@@ -1,0 +1,24 @@
+vs-record 1
+name vs.jit-wasm/w6-fn-call-method?
+source src/vs/jit_wasm.vs
+span sha256:24f606b84ec8a5dcff4a76e52fd073ebe2c3068c2343a830c8a4915a7690e458 444
+module fn fn.wasm sha256:51355cd71c1788c5df31db08b15f2eb7103a3b15ef95e539d9df53afacb503fa 1962 kind=1
+leaf fn 0 "kind"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/-ir-node-block?"
+leaf fn 4 "args"
+leaf fn 5 "vs.jit-wasm/-ir-slab-get"
+leaf fn 6 "vs.jit-wasm/ir-count"
+leaf fn 7 "nameId"
+leaf fn 8 "vs.jit-wasm/-u5-strget"
+leaf fn 9 "vs.jit-wasm/-u5-strip-dot"
+leaf fn 10 "call"
+leaf fn 11 "target"
+inline vs.jit-wasm/interop-arg
+inline vs.jit-wasm/interop-argc
+inline vs.jit-wasm/ir-interop-kind
+inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/w6-call-pure?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

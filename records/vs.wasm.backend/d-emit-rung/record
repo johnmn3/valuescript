@@ -1,0 +1,53 @@
+vs-record 1
+name vs.wasm.backend/d-emit-rung
+source src/vs/wasm/backend.vs
+span sha256:177cde0e8800f3db79955a43424f229799a6186dd40991af934ddac9f4d14ea3 1392
+module fn fn.wasm sha256:2274f506aa0cf80394aaad99d7a1741929bb543f5c9a440d0120f927d6de89e8 4016 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-than"
+leaf fn 5 "\x01wasm\x00bit-xor"
+leaf fn 6 "vs.compiler-utils/dsl-list3"
+leaf fn 7 "vs.compiler-utils/dsl-list2"
+leaf fn 8 "vs.compiler-utils/form-nth"
+leaf fn 9 "vs.jit-wasm/w5-rung-local-index"
+leaf fn 10 "l"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.wasm.backend/d-rung-call"
+leaf fn 14 "vs.jit-wasm/w5-charcode-dispatch-str?"
+leaf fn 15 "vs.wasm.backend/d-rung-charcode"
+leaf fn 16 "\x01wasm\x00if"
+leaf fn 17 "\x02:-"
+leaf fn 18 "vs.jit-wasm/w6-valtype"
+leaf fn 19 "vs.wasm.backend/vt-kw"
+leaf fn 20 "vs.wasm.backend/d-emit-test"
+leaf fn 21 "vs.wasm.backend/d-emit-rung"
+leaf fn 22 "vs.compiler-utils/dsl-list6"
+leaf fn 23 "vs.wasm.backend/d-rung-let"
+leaf fn 24 "vs.wasm.backend/d-emit-loop-at"
+leaf fn 25 "vs.compiler-utils/pair-form"
+leaf fn 26 "vs.wasm.backend/gap-mode"
+leaf fn 27 "lookup-value"
+leaf fn 28 "deref"
+leaf fn 29 "vs.wasm.backend/gap-why-mode"
+leaf fn 30 "VS_UNI_FRAME"
+leaf fn 31 "System/getenv"
+leaf fn 32 "why"
+leaf fn 33 "reset!"
+leaf fn 34 "UNI-GAP"
+leaf fn 35 "w5-emit-rung: a node the rung does not carry"
+leaf fn 36 "println"
+leaf fn 37 "vs.jit-wasm/emit-gap"
+leaf fn 38 "\x02:dsl-gap"
+leaf fn 39 "vs.core/rt-kvmap-own"
+leaf fn 40 "throw-error"
+leaf fn 41 "w5-emit-rung: the operand's class is not the target's"
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/gap!
+inline vs.wasm.backend/int-form
+inline vs.wasm.backend/lsym
+layout value collection
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/vs-wit-fn-data
+source src/vs/analyzer.vs
+span sha256:4a14ec6b4e7293553098c8fc464195eedbd081bd47ac76a5d396a4b3f5273424 502
+module fn fn.wasm sha256:5d4259a8bbd2bfcaed59a3a79f0af7abbfc7f446990b078de7bff3a912806dfb 1491 kind=1
+leaf fn 0 "vs.analyzer/wit-params"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/wit-type"
+leaf fn 5 "vs.analyzer/vs-wit-type-data"
+leaf fn 6 "vs.analyzer/accumulator-push"
+leaf fn 7 ":name"
+leaf fn 8 ":"
+leaf fn 9 "vs.analyzer/wit-name"
+leaf fn 10 ":params"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "vs.analyzer/accumulator-4"
+leaf fn 13 ":result"
+leaf fn 14 "vs.analyzer/wit-result"
+leaf fn 15 "vs.analyzer/accumulator-2"
+leaf fn 16 "vs.analyzer/accumulator-concat"
+leaf fn 17 "vs.reader-host/makeMap"
+inline vs.analyzer/reader-map
+inline vs.analyzer/vs-kw
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

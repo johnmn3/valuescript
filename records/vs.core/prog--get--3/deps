@@ -1,0 +1,4 @@
+vs.core/-c2-get3
+vs.core/rt-str-char-at
+vs.core/rt-text?
+vs.macros/defn-core

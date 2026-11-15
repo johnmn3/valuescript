@@ -1,0 +1,61 @@
+{
+ "subsystem": "fixture fx",
+ "gaps": [
+  {
+   "id": "FX-01 (plan P1)",
+   "title": "passes in the default suite",
+   "verdict": "unaddressed"
+  },
+  {
+   "id": "FX-02",
+   "title": "red-by-design file recorded green over a member link",
+   "verdict": "wrong"
+  },
+  {
+   "id": "FX-03",
+   "title": "named by a failing file",
+   "verdict": "wrong"
+  },
+  {
+   "id": "FX-04",
+   "title": "retired by ruling",
+   "verdict": "by-ruling"
+  },
+  {
+   "id": "FX-05",
+   "title": "named by one passing and one failing file",
+   "verdict": "partial"
+  },
+  {
+   "id": "FX-06",
+   "title": "named only by a test-xfail file the ledger does not record",
+   "verdict": "test-only"
+  },
+  {
+   "id": "FX-07",
+   "title": "named by no header",
+   "verdict": "unaddressed"
+  },
+  {
+   "id": "FX-08",
+   "title": "closed by the audit, no header names it",
+   "verdict": "closed"
+  },
+  {
+   "id": "FX-09",
+   "title": "a mesh program whose row passed",
+   "verdict": "partial"
+  },
+  {
+   "id": "FX-10",
+   "title": "a mesh program whose row XFAILed",
+   "verdict": "unaddressed"
+  },
+  {
+   "id": "C-1",
+   "title": "an id the other subsystem shares: this one is not pinned",
+   "verdict": "partial"
+  }
+ ],
+ "new_defects": []
+}

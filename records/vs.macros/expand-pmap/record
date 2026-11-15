@@ -1,0 +1,30 @@
+vs-record 1
+name vs.macros/expand-pmap
+source src/vs/macros.vs
+span sha256:08e26409f29de7a022597217f01dd5f4eb817d61945b4d0556f57bfa5251e1e3 359
+module fn fn.wasm sha256:8b4f3080f662224f4c22564ff9dc1d2bc653520dd364dd4125015473bb8a877e 2902 kind=1
+leaf fn 0 "vs.macros/-strict-eq"
+leaf fn 1 ""
+leaf fn 2 "java.lang.IllegalArgumentException"
+leaf fn 3 "pmap: requires a function"
+leaf fn 4 "vs.core/prog-h-throwable"
+leaf fn 5 "throw-error"
+leaf fn 6 "pmap: requires a collection"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "thread-pmap"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.form-runtime/isVector"
+leaf fn 13 "vs.form-runtime/isList"
+leaf fn 14 "vs.macros/-fnth"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "map"
+leaf fn 17 "vs.macros/-list-cons"
+inline vs.macros/-list3
+inline vs.macros/-sym
+inline vs.macros/-throw-err
+inline vs.macros/-truthy?
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

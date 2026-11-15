@@ -1,0 +1,11 @@
+<
+analyzer-string?
+vs.form-runtime/formCount
+vs.macros/-acc-push
+vs.macros/-acc1
+vs.macros/-fnth
+vs.macros/-make-list
+vs.macros/-val-eq
+vs.macros/and-core
+vs.macros/auto-walk-form
+vs.macros/defn-core

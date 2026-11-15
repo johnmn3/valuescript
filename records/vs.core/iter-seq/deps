@@ -1,0 +1,7 @@
+vs.core/-c2-get3
+vs.core/cons-cell
+vs.core/js-truthy
+vs.core/rt-call0
+vs.core/rt-nil
+vs.core/vs-lazy-seq
+vs.macros/defn-core

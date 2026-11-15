@@ -1,0 +1,35 @@
+vs-record 1
+name vs.core/prog-h-mm-best
+source src/vs/core.vs
+span sha256:9f76a692dd2ed9bf4105954c6ce2c5908ecd594b70d4d569fec3aef7f9f202a3 854
+module fn fn.wasm sha256:796fd8bd8737016a95af3407eb6bcd52d95cebf7f674718e91337085f14444ff 2665 kind=1
+leaf fn 0 "vs.core/prog--nth--2"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 " vs-hierarchy-atom"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-map0"
+leaf fn 5 "\x02:parents"
+leaf fn 6 "vs.core/rt-passoc"
+leaf fn 7 "\x02:descendants"
+leaf fn 8 "\x02:ancestors"
+leaf fn 9 "vs.core/rt-atom-new"
+leaf fn 10 "vs.core/rt-var-put-absent!"
+leaf fn 11 "vs.core/deref"
+leaf fn 12 "vs.core/rt-var?"
+leaf fn 13 "vs.core/rt-var-get"
+leaf fn 14 "vs.core/rt-count"
+leaf fn 15 "values-equal"
+leaf fn 16 "vs.core/prog--contains?--2"
+leaf fn 17 "vs.core/rt-truthy?"
+leaf fn 18 "vs.core/prog--seq"
+leaf fn 19 "vs.core/rt-nil"
+leaf fn 20 "vs.core/prog--first"
+leaf fn 21 "vs.core/prog--nth--3"
+leaf fn 22 "vs.core/prog-h-isa?"
+leaf fn 23 "vs.core/prog-h-mm-prefers?"
+leaf fn 24 "vs.core/prog--next"
+leaf fn 25 "vs.core/prog-h-mm-ambiguous"
+inline vs.core/prog-h-mm-dominates?
+inline vs.core/prog-h-mm-hier
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

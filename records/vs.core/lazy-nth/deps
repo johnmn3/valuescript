@@ -1,0 +1,10 @@
+-
+<
+=
+nil?
+vs.core/-c2-nth2
+vs.core/carrier-head
+vs.core/coll-nth-oob
+vs.core/frame-slot-offset
+vs.core/lazy-cell?
+vs.macros/defn-core

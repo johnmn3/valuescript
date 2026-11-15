@@ -1,0 +1,8 @@
+vs.core/num-long
+vs.core/num-lt
+vs.core/num-mod
+vs.core/num-quot
+vs.core/num-subp
+vs.core/rt-bigint?
+vs.core/wasm-mem-two64
+vs.macros/defn-core

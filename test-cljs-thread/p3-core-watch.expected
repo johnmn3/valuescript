@@ -1,0 +1,6 @@
+boot-deref :booted
+pool 2
+handle-in 4
+core-log-after-pump [[0 1]]
+core-log-after-remove [[0 1]]
+unknown true

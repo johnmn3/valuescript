@@ -1,0 +1,10 @@
+;; c_watch_oneshot — a watch added and removed every round (the aux map churns; P6's one-shot shape)
+(ns c-watch-oneshot (:require [soak-lib :as s]))
+(def K 200) (def W 50)
+(def a (atom (zipmap (range K) (range K))))
+(def kept (atom nil))
+(defn round [r]
+  (add-watch a :once (fn [k ref o n] (remove-watch ref k)))
+  (dotimes [i W] (swap! a assoc (mod (+ (* r W) i) K) [r i])))
+(s/soak "c_watch_oneshot" 200 20 round)
+(println "count" (count @a))

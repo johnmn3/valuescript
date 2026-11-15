@@ -1,0 +1,5 @@
+vs.compiler-utils/dsl-list1
+vs.jit-wasm/wu-fi-tr
+vs.macros/defn-core
+vs.wasm.backend/call-fi
+vs.wasm.backend/d-host-operand

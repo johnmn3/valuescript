@@ -1,0 +1,14 @@
+=
+not
+vs.jit.wasm-numtype/arg-fold-safe-lit?
+vs.jit.wasm-numtype/arg-int32?
+vs.jit.wasm-numtype/arg-numeric?
+vs.jit.wasm-numtype/args-all-pred?
+vs.jit.wasm-numtype/arith-binop?
+vs.jit.wasm-numtype/bitwise-op?
+vs.jit.wasm-numtype/call-args
+vs.jit.wasm-numtype/call-fn
+vs.jit.wasm-numtype/ordered-compare?
+vs.jit.wasm-numtype/unary-arith?
+vs.macros/cond-core
+vs.macros/defn-core

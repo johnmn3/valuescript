@@ -1,0 +1,10 @@
+vs.core/prog-h-agent-cast
+vs.core/prog-h-atom-meta-assoc!
+vs.core/prog-h-ref-validate
+vs.core/prog-h-throwable
+vs.core/rt-atom-mark!
+vs.core/rt-atom-meta-get
+vs.core/rt-atom-write!
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.macros/defn-core

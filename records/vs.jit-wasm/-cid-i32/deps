@@ -1,0 +1,6 @@
+bit-and
+bit-or
+nil?
+unsigned-bit-shift-right
+vs.jit-wasm/-cid-byte
+vs.macros/defn-core

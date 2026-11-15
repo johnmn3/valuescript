@@ -1,0 +1,327 @@
+#!/usr/bin/env bash
+# vs/test/host-exception/run — THROWN, NOT TRAPPED (sim-fixes-2 d2c). What a compiled program does when its
+# embedder's import THROWS (D2d), what its exit does when the embedder's proc_exit is a sentinel throw, that a trip
+# still escapes every `try`, what the builder does with a malformed source (D2c) and with a symbol nothing binds
+# (sim-fixes-3 F15: refused at analysis, named as Clojure names it, never a fn value at run time) and with a def of a
+# reserved name (defect sweep R2: refused at analysis, named), and that a script's `try` catches as a compiled
+# program's does (p664: `vs <file.vs>`, `vs eval` and `vs -e` compile and link). No JavaScript: the throwing embedder
+# is shim.wat, preloaded into wasmtime under a patched import's module name (patch-import.py: one import's module
+# renamed to the same-length `shim_snapshot_preview1`), and driver.wat plays node:wasi's start().
+#
+#   run               every case, against the builder `vs` uses (VALUESCRIPT_PATH, else the tree's committed one)
+#   run --self-test   the harness's own negative control: naive.wat (a catch_all around a proc_exit — the naive
+#                     foreign arm) must FAIL the exit-under-a-sentinel case, or that case proves nothing
+#
+# Needs wasmtime 45, wat2wasm (wabt 1.0.39) and python3 on PATH, and vs/bin/vs. One line per case, then
+# `HOST-EXCEPTION: <passed>/<cases> -> PASS|FAIL`; exit 0 only when every case holds.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)/bin/vs"
+W=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+pass=0; total=0
+ok() { pass=$((pass+1)); total=$((total+1)); echo "  ok    $*"; }
+no() { total=$((total+1)); echo "  FAIL  $*"; }
+one_line() { tr '\n' '|' < "$1" | cut -c1-200; }
+
+for m in shim driver naive; do
+  wat2wasm --enable-exceptions "$HERE/$m.wat" -o "$T/$m.wasm" || { echo "FATAL: wat2wasm $m.wat"; exit 2; }
+done
+
+# THE EXIT CASE: <guest.wasm> whose proc_exit is the shim's sentinel, run under the driver — the exit must keep
+# its code (3), and neither the program's handler nor the form after the try may run
+exit_case() {   # <label> <guest.wasm>
+  (cd "$T" && "${W[@]}" --dir .::/ --preload shim_snapshot_preview1=shim.wasm --preload "guest=$2" driver.wasm \
+     > "$T/x.out" 2> "$T/x.err"); local rc=$?
+  if [ "$rc" = 3 ] && ! grep -q 'caught\|after\|swallowed' "$T/x.out"; then ok "$1 -> rc 3, the handler never ran"
+  else no "$1 -> rc $rc, stdout [$(one_line "$T/x.out")] stderr [$(head -c 160 "$T/x.err" | tr '\n' ' ')]"; fi
+}
+
+if [ "${1:-}" = --self-test ]; then
+  echo "host-exception --self-test (the negative control):"
+  exit_case "naive.wat: catch_all around proc_exit, sentinel proc_exit (MUST read FAIL)" naive.wasm
+  if [ "$pass" = 0 ]; then echo "HOST-EXCEPTION-SELF-TEST: the exit case fails the naive guest -> PASS"; exit 0; fi
+  echo "HOST-EXCEPTION-SELF-TEST: the exit case passed a guest that swallows its exit -> FAIL"; exit 1
+fi
+
+echo "host-exception (builder: ${VALUESCRIPT_PATH:-the committed builder in the tree}):"
+cat > "$T/slurp.vs" <<'EOF'
+(println "start")
+(println (try (slurp "nope.txt") (catch :default e (str "caught: " (pr-str e)))))
+(println "after")
+EOF
+cat > "$T/exit.vs" <<'EOF'
+(println "start")
+(try (System/exit 3) (catch :default e (println "caught exit!")))
+(println "after (must not print)")
+EOF
+cat > "$T/trip.vs" <<'EOF'
+(println "start")
+(println (try (wasi/fd-filetype) (catch :default e (str "caught: " (pr-str e)))))
+(println "after (must not print)")
+EOF
+printf '(js/process.exit 2)\n(println "after (must not print)")\n' > "$T/pexit.vs"
+for g in slurp exit trip pexit; do
+  (cd "$T" && "$VS" compile "$g.vs" -o "$g.wasm" > "$g.clog" 2>&1) \
+    || { echo "FATAL: vs compile $g.vs: $(tail -3 "$T/$g.clog" | tr '\n' ' ')"; exit 2; }
+done
+python3 "$HERE/patch-import.py" "$T/slurp.wasm" "$T/slurp_po.wasm" wasi_snapshot_preview1 shim_snapshot_preview1 path_open || exit 2
+python3 "$HERE/patch-import.py" "$T/exit.wasm" "$T/exit_pe.wasm" wasi_snapshot_preview1 shim_snapshot_preview1 proc_exit || exit 2
+
+# 1. control: WASI's path_open answers an errno, the runtime throws the path — a program exception, caught. Its print is
+#    the Throwable's (abi.md §Exceptions: a missing file is a java.io.FileNotFoundException "<path> (No such file or
+#    directory)"; `pr-str` of a Throwable is Clojure's #error map, over several lines). MEASURED 2026-10-13 (L15 C18) on
+#    the committed builder: `caught: #error {` … `:type java.io.FileNotFoundException` `:message "nope.txt (No such file
+#    or directory)"` … `after`, rc 0 — the expectation before (a one-line `caught: "nope.txt"`) was the pre-A3 print
+(cd "$T" && "${W[@]}" --dir .::/ slurp.wasm > s.out 2> s.err); rc=$?
+[ "$rc" = 0 ] && grep -q '^caught: #error' "$T/s.out" && grep -q 'java.io.FileNotFoundException' "$T/s.out" \
+  && grep -qF '"nope.txt (No such file or directory)"' "$T/s.out" && grep -qx after "$T/s.out" \
+  && ok "slurp, WASI's path_open (an errno) -> caught: a java.io.FileNotFoundException \"nope.txt (No such file or directory)\", after, rc 0" \
+  || no "slurp, WASI's path_open -> rc $rc [$(one_line "$T/s.out")]"
+# 2. D2d: the import THROWS (a foreign exception) — the program's try takes it as the ex-info :host-exception
+(cd "$T" && "${W[@]}" --dir .::/ --preload shim_snapshot_preview1=shim.wasm slurp_po.wasm > p.out 2> p.err); rc=$?
+#    (the #error print spans lines — MEASURED 2026-10-13: `caught: #error {` · `:cause "host exception"` · `:data {:type
+#    :host-exception}` · … · `after`, rc 0 — so the whole stdout is read, not one `caught:` line)
+[ "$rc" = 0 ] && grep -q '^caught: #error' "$T/p.out" && grep -q ':type :host-exception' "$T/p.out" \
+  && grep -q '"host exception"' "$T/p.out" && grep -qx after "$T/p.out" \
+  && ok "slurp, a path_open that THROWS -> the program's catch takes it: the ex-info \"host exception\" {:type :host-exception}, after, rc 0" \
+  || no "slurp, a path_open that THROWS -> rc $rc stdout [$(one_line "$T/p.out")] stderr [$(head -c 160 "$T/p.err" | tr '\n' ' ')]"
+# 3. control: WASI's proc_exit ends the process inside the try
+(cd "$T" && "${W[@]}" --dir .::/ exit.wasm > e.out 2> e.err); rc=$?
+[ "$rc" = 3 ] && ! grep -q 'caught\|after' "$T/e.out" && ok "(try (System/exit 3) …), WASI's proc_exit -> rc 3" \
+  || no "(try (System/exit 3) …), WASI's proc_exit -> rc $rc [$(one_line "$T/e.out")]"
+# 4. the exit under a proc_exit that is a sentinel THROW: the foreign arm must not swallow it
+exit_case "(try (System/exit 3) (catch :default e …)), proc_exit a sentinel THROW" exit_pe.wasm
+# 5. the trip rule: an unimplemented call is a trip, which no try takes (thrown? never passes on one). The call is a
+#    WASI arm at a count it does not serve (`(wasi/fd-filetype)`; MEASURED 2026-10-13 on the committed builder:
+#    `RUN-TRIP form 1 wasi/fd-filetype`, rc 1). Before, the case was `(js/Math.sinh 1)` — a JavaScript name nothing
+#    serves, which the analyzer now refuses at compile (L15 C1, §7 below); `Math/sinh` is java.lang.Math's (UP1 A6a)
+(cd "$T" && "${W[@]}" --dir .::/ trip.wasm > t.out 2> t.err); rc=$?
+[ "$rc" = 1 ] && grep -q '^RUN-TRIP form 1 wasi/fd-filetype' "$T/t.err" && ! grep -q 'caught\|after' "$T/t.out" \
+  && ok "(try (wasi/fd-filetype) …): a trip escapes the try -> RUN-TRIP form 1 wasi/fd-filetype, rc 1" \
+  || no "trip rule -> rc $rc stdout [$(one_line "$T/t.out")] stderr [$(head -c 160 "$T/t.err" | tr '\n' ' ')]"
+# 6. D2c at compile time: a malformed source stops the compile at its read, named — never the builder's trap
+printf '(println "hi")\n(println "unterminated)\n' > "$T/m_str.vs"
+printf '(println (+ 1 2)\n' > "$T/m_list.vs"
+printf '(def opts #js {:status 404})\n(println opts)\n' > "$T/m_js.vs"
+for c in "m_str|EOF while reading string" "m_list|EOF while reading, expected )" \
+         "m_js|#js is not supported (no JavaScript host on this runtime)"; do
+  f="${c%%|*}"; want="${c#*|}"
+  (cd "$T" && "$VS" compile "$f.vs" -o "$f.wasm" > "$f.out" 2> "$f.err"); rc=$?
+  row="$(grep -m1 '^X 1 ' "$T/$f.err")"
+  if [ "$rc" = 75 ] && [ -n "$row" ] && printf '%s' "$row" | grep -qF " $want (line " && [ ! -f "$T/$f.wasm" ]; then
+    ok "vs compile $f.vs -> rc 75, [$row]"
+  else
+    no "vs compile $f.vs -> rc $rc, row [$row] stderr [$(head -c 160 "$T/$f.err" | tr '\n' ' ')]"
+  fi
+done
+#    …and the instant: `#inst` reads to a java.util.Date (UP1 D5; C14) — it compiles and prints its literal. MEASURED
+#    2026-10-13 (L15 C18): rc 0, `#inst "2020-01-01T00:00:00.000-00:00"`; the expectation before ("#inst is not
+#    supported", rc 75) predates the instant type. And the string row's text is the reader's Clojure text, `EOF while
+#    reading string` (MEASURED: `X 1 0 2753 EOF while reading string (line 3, col 1)`, rc 75), not "Unterminated string".
+printf '(def t #inst "2020-01-01")\n(println t)\n' > "$T/m_inst.vs"
+(cd "$T" && "$VS" compile m_inst.vs -o m_inst.wasm > m_inst.out 2> m_inst.err); rc=$?
+rc2=-; [ "$rc" = 0 ] && { (cd "$T" && "${W[@]}" --dir .::/ m_inst.wasm > mi.out 2> mi.err); rc2=$?; }
+[ "$rc" = 0 ] && [ "$rc2" = 0 ] && grep -qxF '#inst "2020-01-01T00:00:00.000-00:00"' "$T/mi.out" \
+  && ok "vs compile m_inst.vs (#inst, the instant type) -> rc 0, runs: [$(one_line "$T/mi.out")]" \
+  || no "vs compile m_inst.vs -> rc $rc, run rc $rc2 [$(one_line "$T/mi.out" 2>/dev/null)] stderr [$(grep -m1 '^X ' "$T/m_inst.err")]"
+# 7. F15 at compile time: a bare symbol that no def of the compile unit binds stops the compile at analysis, named as
+#    Clojure names it — `X 2 0 <pages> Unable to resolve symbol: <name> in this context`, rc 75, no module — in a
+#    def, a let, a value position, a call head, and a fn body that never runs. Before: each compiled (rc 0), `A` a fn
+#    value BY NAME (`#object[fn]`) that trapped when called, `(A)` a `RUN-TRIP form 0 user/A` at run time.
+printf '(def c A)\n(println c (fn? c) (type c))\n' > "$T/u_def.vs"
+printf '(let [x A] (println x))\n' > "$T/u_let.vs"
+printf '(println A)\n' > "$T/u_val.vs"
+printf '(A)\n' > "$T/u_call.vs"
+printf '(defn f [] (nope 1))\n(println "never runs")\n' > "$T/u_body.vs"
+#    …and (sim-fixes-3 F21) a near miss of an emitter intrinsic: `frame-slot-nope` is no callee tail an arm of the
+#    emitter keys on (vs.jit-wasm/w5-intrinsic-callee?), so it stays refused while the frame family compiles (below)
+printf '(defn f [b] (frame-slot-nope b 0))\n(println "never runs")\n' > "$T/u_near.vs"
+#    …and (defect sweep F27) an emitter intrinsic is bound only as a call head: used as a value — passed to mapv,
+#    bound in a let, returned, def'd, inside a try — it is refused, named as an intrinsic. Before: each compiled
+#    (rc 0) and trapped `unreachable` in invoke/d1 when called, past the try (rc 134)
+intr() { printf '%s (a compiler intrinsic: it can only be called, not used as a value — wrap it: #(%s %%))' "$1" "$1"; }
+printf '(defn f [xs] (mapv frame-count xs))\n(println (f [(frame-create 0x46323154 2)]))\n' > "$T/u_imap.vs"
+printf '(defn g [b] (let [h frame-slot-int] (h b 0)))\n(println "never runs")\n' > "$T/u_ilet.vs"
+printf '(defn pick [] align-up)\n(println ((pick) 13 8))\n' > "$T/u_iret.vs"
+printf '(def mk make-if-node)\n(println "never runs")\n' > "$T/u_idef.vs"
+printf '(println (try (mapv frame-count [(frame-create 0x46323154 1)]) (catch :default e "caught")))\n' > "$T/u_itry.vs"
+#    …and (L15 C1, C3) a `js/` name the runtime does not serve, bare or as a call head, and `(js/C. …)` of a class the
+#    leg does not lower, at every arity: refused at analysis, named — never a placeholder value (before: `js/console`
+#    printed #object[fn], rc 0), a run-time trip (`(js/Math.sqrt 4)`: RUN-TRIP form 0 js/Math.sqrt), a trap
+#    (`(js/Uint8Array. 4)`: LEG!host.construct-1, rc 134) or an unnamed emit gap (`(js/Array. 1 2 3 4 5)`: rc 77)
+printf '(println js/console)\n' > "$T/u_jsvar.vs"
+printf '(println (js/Math.sqrt 4))\n' > "$T/u_jscall.vs"
+printf '(println (js/Array.))\n' > "$T/u_jsnew0.vs"
+printf '(println (js/Uint8Array. 4))\n' > "$T/u_jsnew1.vs"
+printf '(println (js/Array. 1 2 3 4 5))\n' > "$T/u_jsnew5.vs"
+for c in "u_def|A" "u_let|A" "u_val|A" "u_call|A" "u_body|nope" "u_near|frame-slot-nope" \
+         "u_jsvar|js/console" "u_jscall|js/Math.sqrt" "u_jsnew0|js/Array." "u_jsnew1|js/Uint8Array." "u_jsnew5|js/Array." \
+         "u_imap|$(intr frame-count)" "u_ilet|$(intr frame-slot-int)" "u_iret|$(intr align-up)" \
+         "u_idef|$(intr make-if-node)" "u_itry|$(intr frame-count)"; do
+  f="${c%%|*}"; want="Unable to resolve symbol: ${c#*|} in this context"
+  (cd "$T" && "$VS" compile "$f.vs" -o "$f.wasm" > "$f.out" 2> "$f.err"); rc=$?
+  row="$(grep -m1 -E '^X 2 0 [0-9]+ ' "$T/$f.err")"
+  if [ "$rc" = 75 ] && [[ "$row" == *" $want" ]] && [ ! -f "$T/$f.wasm" ]; then
+    ok "vs compile $f.vs -> rc 75, [$row]"
+  else
+    no "vs compile $f.vs -> rc $rc, row [$row] stderr [$(head -c 160 "$T/$f.err" | tr '\n' ' ')]"
+  fi
+done
+#    …and (L15 C13) a Date is its epoch millis: `(js/Date. y m d)` is refused at analysis, named (before: it answered y,
+#    the other arguments dropped — `(js/Date. 2026 9 11)` printed 2026)
+printf '(println (js/Date. 2026 9 11))\n' > "$T/u_jsdate3.vs"
+(cd "$T" && "$VS" compile u_jsdate3.vs -o u_jsdate3.wasm > u_jsdate3.out 2> u_jsdate3.err); rc=$?
+row="$(grep -m1 -E '^X 2 0 [0-9]+ ' "$T/u_jsdate3.err")"
+[ "$rc" = 75 ] && [[ "$row" == *" js/Date. takes 0 or 1 argument: a Date is its epoch millis" ]] && [ ! -f "$T/u_jsdate3.wasm" ] \
+  && ok "vs compile u_jsdate3.vs -> rc 75, [$row]" \
+  || no "vs compile u_jsdate3.vs -> rc $rc, row [$row] stderr [$(head -c 160 "$T/u_jsdate3.err" | tr '\n' ' ')]"
+#    …and (L15 C16) a required namespace with no source on the library roots and no row in the artifact: refused at the
+#    compile, naming the namespace's path and the requiring file, rc 75, no module (Clojure: FileNotFoundException
+#    "Could not locate vs/fetch/nowhere__init.class, … on classpath"). Before: `(:require [vs.fetch :as f])` (no source
+#    then) compiled rc 0 and its first call tripped at run (RUN-TRIP form 1 vs.fetch/get)
+printf '(ns t (:require [vs.fetch.nowhere :as f]))\n(println (f/get "http://127.0.0.1:9/"))\n' > "$T/u_reqns.vs"
+printf '(ns t2 (:require [my.missing.lib :as m]))\n(println (m/f 1))\n' > "$T/u_reqns2.vs"
+for c in "u_reqns|vs/fetch/nowhere|vs.fetch.nowhere" "u_reqns2|my/missing/lib|my.missing.lib"; do
+  IFS='|' read -r f rel nsn <<< "$c"
+  (cd "$T" && "$VS" compile "$f.vs" -o "$f.wasm" > "$f.out" 2> "$f.err"); rc=$?
+  row="$(grep -m1 -E '^X 2 0 [0-9]+ ' "$T/$f.err")"
+  if [ "$rc" = 75 ] && [[ "$row" == *"Could not locate $rel.vs"*"no source for namespace $nsn (required by $f.vs)" ]] && [ ! -f "$T/$f.wasm" ]; then
+    ok "vs compile $f.vs -> rc 75, [$row]"
+  else
+    no "vs compile $f.vs -> rc $rc, row [$row] stderr [$(head -c 160 "$T/$f.err" | tr '\n' ' ')]"
+  fi
+done
+#    …and the program row `js/process.exit` (L15 C2's pin `vs test` cannot carry): the program ends with its code
+(cd "$T" && "${W[@]}" --dir .::/ pexit.wasm > px.out 2> px.err); rc=$?
+[ "$rc" = 2 ] && ! grep -q after "$T/px.out" && ok "(js/process.exit 2) -> rc 2, nothing after it ran" \
+  || no "(js/process.exit 2) -> rc $rc stdout [$(one_line "$T/px.out")]"
+#    the control: the compiler takes a file whole, so a name that a LATER def binds compiles and runs, in a call and in
+#    a value position; a quoted unbound symbol is a symbol
+printf '(defn f [] (g 20))\n(def h later)\n(defn g [x] (+ x 1))\n(defn later [] 42)\n(println (f) (h) (quote A) (symbol? (quote A)))\n' > "$T/u_fwd.vs"
+(cd "$T" && "$VS" compile u_fwd.vs -o u_fwd.wasm > u_fwd.out 2> u_fwd.err); rc=$?
+rc2=-; [ "$rc" = 0 ] && { (cd "$T" && "${W[@]}" --dir .::/ u_fwd.wasm > uf.out 2> uf.err); rc2=$?; }
+[ "$rc" = 0 ] && [ "$rc2" = 0 ] && grep -qx '21 42 A true' "$T/uf.out" \
+  && ok "vs compile u_fwd.vs (later defs bind its names) -> rc 0, runs: [$(one_line "$T/uf.out")]" \
+  || no "vs compile u_fwd.vs -> rc $rc, run rc $rc2 [$(one_line "$T/uf.out" 2>/dev/null)] stderr [$(head -c 160 "$T/u_fwd.err" | tr '\n' ' ')]"
+#    the control (sim-fixes-3 F21): the emitter lowers its intrinsics by the callee's tail in any namespace, so the
+#    slab-frame family compiles bare outside a `vs.` namespace and reads back what it wrote. Before (bake A,
+#    d586a365): rc 75, `Unable to resolve symbol: frame-set-slot-int in this context`
+printf '(defn f [] (let [b (frame-create 0x46323154 3)] (frame-set-slot-int b 0 7) (frame-set-slot-string b 1 "s") (frame-set-slot-offset b 2 b) [(frame-count b) (frame-slot-int b 0) (frame-slot-string b 1) (frame-count (frame-slot-offset b 2))]))\n(println (f))\n' > "$T/u_intr.vs"
+(cd "$T" && "$VS" compile u_intr.vs -o u_intr.wasm > u_intr.out 2> u_intr.err); rc=$?
+rc2=-; [ "$rc" = 0 ] && { (cd "$T" && "${W[@]}" --dir .::/ u_intr.wasm > ui.out 2> ui.err); rc2=$?; }
+[ "$rc" = 0 ] && [ "$rc2" = 0 ] && grep -qxF '[3 7 "s" 3]' "$T/ui.out" \
+  && ok "vs compile u_intr.vs (the frame intrinsics, bare, outside a vs. namespace) -> rc 0, runs: [$(one_line "$T/ui.out")]" \
+  || no "vs compile u_intr.vs -> rc $rc, run rc $rc2 [$(one_line "$T/ui.out" 2>/dev/null)] stderr [$(head -c 160 "$T/u_intr.err" | tr '\n' ' ')]"
+#    THE LINK keeps a bare core name the core's (L15 round 3; boot.vs $lk_nameeq / $lk_core_serves): a `vs.` namespace's
+#    or `user`'s def of `get` is reached by its qualified name only, and `get` anywhere else is clojure.core/get, as
+#    Clojure resolves it. MEASURED before (chain10's builder, 59fe77ece8d6c500): both programs printed `:captured
+#    :captured` — the root of the REPL's vs.fetch trip (vs.fetch defines VSv1's `get`)
+printf '(ns vs.l15-core-name)\n(defn get [m k] :captured)\n(ns user)\n(println (get {:a 1} :a) (vs.l15-core-name/get 1 2))\n' > "$T/u_corevs.vs"
+printf '(defn get [m k] :captured)\n(ns other)\n(println (get {:a 1} :a) (user/get 1 2))\n' > "$T/u_coreuser.vs"
+for f in u_corevs u_coreuser; do
+  (cd "$T" && "$VS" compile "$f.vs" -o "$f.wasm" > "$f.out" 2> "$f.err"); rc=$?
+  rc2=-; [ "$rc" = 0 ] && { (cd "$T" && "${W[@]}" --dir .::/ "$f.wasm" > "$f.run" 2> "$f.rerr"); rc2=$?; }
+  [ "$rc" = 0 ] && [ "$rc2" = 0 ] && grep -qxF '1 :captured' "$T/$f.run" \
+    && ok "vs compile $f.vs (a def of get beside the core's) -> rc 0, runs: [$(one_line "$T/$f.run")]" \
+    || no "vs compile $f.vs -> rc $rc, run rc $rc2 [$(one_line "$T/$f.run" 2>/dev/null)] (want [1 :captured])"
+done
+#    `vs run` compiles and links the program as `vs test` does (p664, vs-wasm-leg's RUN CONTRACT), so it refuses the same
+#    symbol the same way, in a value position and as a call head, before any form runs: the compile's own row, rc 75, no
+#    output. Before p664 `vs run` was the boot interpreter, which compiles nothing: F15 named the symbol there at run
+#    time (`RUN-TRIP form 0 Unable to resolve symbol: A in this context`, rc 1); before F15, rc 134, its `unreachable`.
+for f in u_val u_call; do
+  (cd "$T" && "$VS" run "$f.vs" > "$f.rout" 2> "$f.rerr"); rc=$?
+  row="$(grep -m1 -E '^X 2 0 [0-9]+ ' "$T/$f.rerr")"
+  [ "$rc" = 75 ] && [[ "$row" == *" Unable to resolve symbol: A in this context" ]] && [ ! -s "$T/$f.rout" ] \
+    && ok "vs run $f.vs -> rc 75, [$row]" \
+    || no "vs run $f.vs -> rc $rc, stderr [$(head -c 160 "$T/$f.rerr" | tr '\n' ' ')]"
+done
+#    …and a core name runs, never misnamed unresolved: `let` (the boot interpreter walled on it, rc 134) prints 1, rc 0
+printf '(let [x 1] (println x))\n' > "$T/u_let1.vs"
+(cd "$T" && "$VS" run u_let1.vs > u_let1.rout 2> u_let1.rerr); rc=$?
+[ "$rc" = 0 ] && grep -qx 1 "$T/u_let1.rout" && ! grep -q 'Unable to resolve symbol' "$T/u_let1.rerr" \
+  && ok "vs run u_let1.vs ((let …), a core name) -> [$(one_line "$T/u_let1.rout")], rc 0" \
+  || no "vs run u_let1.vs -> rc $rc, stdout [$(one_line "$T/u_let1.rout")] stderr [$(head -c 160 "$T/u_let1.rerr" | tr '\n' ' ')]"
+# 8. RESERVED WORDS (defect sweep R2, docs/reserved-words.md): a program that DEFINES a runtime internal or a special
+#    form stops at analysis, named — `X 2 0 <pages> reserved name: <name> is …; choose another name`, rc 75, no module —
+#    through every defining form. Before (builder 4737f9f7): each compiled, and `(defn less-than [a b] :captured)`
+#    turned `[(< 1 2)]` into `[:captured]`.
+RI="is a runtime internal"
+r_rows=(
+  "r_defn|(defn less-than [a b] :captured)|less-than $RI (it implements <)"
+  "r_def|(def values-equal (fn [a b] true))|values-equal $RI (it implements =)"
+  "r_defnp|(defn- throw-error [e] e)|throw-error $RI (it implements throw)"
+  "r_defonce|(defonce lookup-value 1)|lookup-value $RI (it implements a name read as a value)"
+  "r_declare|(declare seq-rest)|seq-rest $RI (it implements a rest parameter)"
+  "r_ns|(ns my.app) (defn number-zero? [x] false)|number-zero? $RI (it implements zero?)"
+  "r_deftype|(deftype less-than [a])|less-than $RI (it implements <)"
+  "r_defrecord|(defrecord greater-than [a])|greater-than $RI (it implements >)"
+  "r_defprotocol|(defprotocol P (less-or-equal [this]))|less-or-equal $RI (it implements <=)"
+  "r_defmulti|(defmulti try-runtime :k)|try-runtime $RI (it implements try)"
+  "r_defmacro|(defmacro values-not-equal [a b] a)|values-not-equal $RI (it implements not=)"
+  "r_leaf|(defn string-length [s] 0)|string-length $RI (it implements a runtime leaf of the intern table)"
+  "r_intrinsic|(defn align-up [n a] n)|align-up $RI (it implements an emitter intrinsic)"
+  "r_prefix|(defn vs--bigint [s] s)|vs--bigint $RI (the vs-- and __vs prefixes are the runtime's)"
+  "r_special|(defn let [x] x)|let is a special form"
+  "r_special2|(def quote 1)|quote is a special form"
+)
+for c in "${r_rows[@]}"; do
+  IFS='|' read -r f src msg <<< "$c"; want="reserved name: $msg; choose another name"
+  printf '%s\n(println "never runs")\n' "$src" > "$T/$f.vs"
+  (cd "$T" && "$VS" compile "$f.vs" -o "$f.wasm" > "$f.out" 2> "$f.err"); rc=$?
+  row="$(grep -m1 -E '^X 2 0 [0-9]+ ' "$T/$f.err")"
+  if [ "$rc" = 75 ] && [[ "$row" == *" $want" ]] && [ ! -f "$T/$f.wasm" ]; then
+    ok "vs compile $f.vs -> rc 75, [$row]"
+  else
+    no "vs compile $f.vs -> rc $rc, row [$row] stderr [$(head -c 160 "$T/$f.err" | tr '\n' ' ')]"
+  fi
+done
+#    the control: names that resemble reserved ones are free, a local of a reserved name is a slot (it captures
+#    nothing), and the operators the internals implement answer as before
+printf '(defn less-than? [a b] (< a b))\n(defn my-less-than [a b] :mine)\n(def throw-error-count 3)\n(let [less-than (fn [a b] :local)] (println [(< 1 2) (= 1 1) (less-than? 1 2) (my-less-than 1 2) (less-than 1 2) throw-error-count]))\n' > "$T/r_ok.vs"
+(cd "$T" && "$VS" compile r_ok.vs -o r_ok.wasm > r_ok.out 2> r_ok.err); rc=$?
+rc2=-; [ "$rc" = 0 ] && { (cd "$T" && "${W[@]}" --dir .::/ r_ok.wasm > ro.out 2> ro.err); rc2=$?; }
+[ "$rc" = 0 ] && [ "$rc2" = 0 ] && grep -qxF '[true true true :mine :local 3]' "$T/ro.out" \
+  && ok "vs compile r_ok.vs (resembling names, a local of a reserved name) -> rc 0, runs: [$(one_line "$T/ro.out")]" \
+  || no "vs compile r_ok.vs -> rc $rc, run rc $rc2 [$(one_line "$T/ro.out" 2>/dev/null)] stderr [$(head -c 160 "$T/r_ok.err" | tr '\n' ' ')]"
+# 9. p664: a throw CAUGHT in script mode — a defn's try whose handler calls core fns (`string?`, `ex-message`), called
+#    from a top-level form with a thunk that throws an ex-info — prints the message, rc 0, as the same catch does under
+#    `vs test` (bit_ops_test.vs's `caught`). Before: rc 134, `wasm trap: unreachable` under interpreter/eval-all, nothing
+#    printed — the throw was caught; the boot interpreter walled on the handler's `string?`, a call head it has no arm for.
+printf '(defn caught [thunk] (try (do (thunk) :returned) (catch :default e (if (string? e) e (ex-message e)))))\n(println "boom:" (caught (fn [] (throw (ex-info "boom" {})))))\n(println "returned:" (caught (fn [] 1)) "string:" (caught (fn [] (throw "s"))))\n' > "$T/q1.vs"
+(cd "$T" && "$VS" q1.vs > q1.rout 2> q1.rerr); rc=$?
+[ "$rc" = 0 ] && [ "$(one_line "$T/q1.rout")" = 'boom: boom|returned: :returned string: s|' ] \
+  && ok "vs q1.vs (a throw caught in a defn, its handler calling string? / ex-message) -> [$(one_line "$T/q1.rout")], rc 0" \
+  || no "vs q1.vs -> rc $rc, stdout [$(one_line "$T/q1.rout")] stderr [$(grep -m1 'RUN-TRIP\|wasm trap' "$T/q1.rerr")]"
+# 10. p664 follow-up: `vs -e` and `vs eval` run on the compiled path too (vs-wasm-leg's EVAL CONTRACT). `-e '(println
+#    (= 1 1))'` prints true, rc 0; `vs eval` of the p664 catch prints the caught message as the last value. Before: the
+#    boot interpreter walled on `=` and on `string?` (rc 134, `unreachable`, nothing printed).
+(cd "$T" && "$VS" -e '(println (= 1 1))' > e1.rout 2> e1.rerr); rc=$?
+[ "$rc" = 0 ] && [ "$(one_line "$T/e1.rout")" = 'true|' ] \
+  && ok "vs -e '(println (= 1 1))' -> [$(one_line "$T/e1.rout")], rc 0" \
+  || no "vs -e '(println (= 1 1))' -> rc $rc, stdout [$(one_line "$T/e1.rout")] stderr [$(grep -m1 'RUN-TRIP\|wasm trap\|^X ' "$T/e1.rerr")]"
+printf '(defn caught [thunk] (try (do (thunk) :returned) (catch :default e (if (string? e) e (ex-message e)))))\n(caught (fn [] (throw (ex-info "boom" {}))))\n' > "$T/q2.vs"
+(cd "$T" && "$VS" eval q2.vs > q2.rout 2> q2.rerr); rc=$?
+[ "$rc" = 0 ] && [ "$(one_line "$T/q2.rout")" = 'boom|' ] \
+  && ok "vs eval q2.vs (the last value: a throw caught in a defn) -> [$(one_line "$T/q2.rout")], rc 0" \
+  || no "vs eval q2.vs -> rc $rc, stdout [$(one_line "$T/q2.rout")] stderr [$(grep -m1 'RUN-TRIP\|wasm trap\|^X ' "$T/q2.rerr")]"
+# 11. p665: an uncaught (throw nil) is reported `throw nil` — the value as pr-str and the boot interpreter read nil, in a
+#    `vs run` program (the form its index) and under `vs -e`. Before: `RUN-TRIP form 1 throw ` — the linked driver
+#    (program-runtime leg!trip) rendered the value with `str`'s one-argument printer, whose nil is "". `str` keeps its
+#    nil, the control: (str nil) is "", (pr-str nil) "nil", (str "a" nil "b") "ab".
+printf '(println "start")\n(throw nil)\n(println "after (must not print)")\n' > "$T/tn.vs"
+(cd "$T" && "$VS" run tn.vs > tn.rout 2> tn.rerr); rc=$?
+[ "$rc" = 1 ] && grep -qx 'RUN-TRIP form 1 throw nil' "$T/tn.rerr" && [ "$(one_line "$T/tn.rout")" = 'start|' ] \
+  && ok "vs run tn.vs ((throw nil) uncaught) -> [$(grep -m1 RUN-TRIP "$T/tn.rerr")], rc 1" \
+  || no "vs run tn.vs ((throw nil) uncaught) -> rc $rc, stdout [$(one_line "$T/tn.rout")] stderr [$(grep -m1 'RUN-TRIP\|wasm trap\|^X ' "$T/tn.rerr")]"
+(cd "$T" && "$VS" -e '(throw nil)' > tn2.rout 2> tn2.rerr); rc=$?
+[ "$rc" = 1 ] && grep -qx 'RUN-TRIP form 0 throw nil' "$T/tn2.rerr" \
+  && ok "vs -e '(throw nil)' -> [$(grep -m1 RUN-TRIP "$T/tn2.rerr")], rc 1" \
+  || no "vs -e '(throw nil)' -> rc $rc, stderr [$(grep -m1 'RUN-TRIP\|wasm trap\|^X ' "$T/tn2.rerr")]"
+(cd "$T" && "$VS" -e '(println (pr-str (str nil)) (pr-str (pr-str nil)) (pr-str (str "a" nil "b")))' > sn.rout 2> sn.rerr); rc=$?
+[ "$rc" = 0 ] && [ "$(one_line "$T/sn.rout")" = '"" "nil" "ab"|' ] \
+  && ok "vs -e (str nil) / (pr-str nil) / (str \"a\" nil \"b\") -> [$(one_line "$T/sn.rout")], rc 0" \
+  || no "vs -e (str nil) / (pr-str nil) -> rc $rc, stdout [$(one_line "$T/sn.rout")] stderr [$(grep -m1 'RUN-TRIP\|wasm trap\|^X ' "$T/sn.rerr")]"
+if [ "$pass" = "$total" ]; then echo "HOST-EXCEPTION: $pass/$total -> PASS"; exit 0; fi
+echo "HOST-EXCEPTION: $pass/$total -> FAIL"; exit 1

@@ -1,0 +1,6 @@
+str
+vs.analyzer-scope/nsc-name
+vs.analyzer/cljs-type-part
+vs.analyzer/java-reify-site!
+vs.macros/defn-core
+vs.macros/expand-cljs-reify-leg

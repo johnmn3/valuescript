@@ -1,0 +1,1358 @@
+#!/usr/bin/env python3
+"""records.py — THE RECORDS TOOL (the tree<->stream bridge, landed as a toolchain piece by flip lane L3 Phase 2 —
+the records switch-over's item (f) remainder: pairlink consumes streams, and until this landed, the only bridge
+from the checked-in tree was spike/L1-lane Python in coordination data dirs). Lineage: the cloud spike's
+records.py -> L1's mint.py (the UNIVERSE RECORDS MINT, Phase 2: the production layout), copied here with its
+repo-relative paths re-based and one verb added (`linkstream`). Tooling that moves bytes between THE PORTED
+SESSION's record stream (boot.vs: `dump`'s p.rec + m<k>.wasm, the K / Y rows of its cache entries) and the
+checked-in layout under a records root (vs/records). Every decision — what a definition's records are, which
+constants are leaves, what each depends on, every address — is the session's (or THE LINK's); this file only
+re-encodes them.
+
+DELTAS from the spike's writer (Phase 1, the production layout):
+  * canonical imports are NAMED BY THE LEAF'S NAME BYTES (the local spike's form): module `l`, field = the leaf's
+    name bytes, in the record's own leaf order — not the cloud slice's indexed `l.<k>`. Each module is then
+    self-contained for install (the installer interns the leaf bytes); the bundle format is unchanged (it carries
+    leaf bytes + site offsets explicitly, so `session_form` still pairs leaves by index).
+  * NO `.cwasm` is ever written: wasm + text in git; a `.cwasm` is a per-host install cache.
+  * `write` does NOT stamp; `stamps <root>` is a separate final pass over the whole tree.
+  * units with no name (the unnamed kind-0 whole-program forms) get NO directory — they are counted and reported,
+    never written as `_top/` dirs.
+
+THE LAYOUT (no file is shared by two definitions; no index file exists):
+  <root>/<ns>/<def>/          one directory per definition; <ns> and <def> are the name's two halves, percent-escaped
+                              (bytes outside [a-z0-9._-] as %XX, a leading '.' too) — case-safe, portable, injective
+    record                    text: the definition's identity, source, span digest, modules (role, digest, bytes,
+                              kind, closure row), each module's leaves in order, its link class (drop-hc)
+    deps                      text: THE SESSION's dependency record — every var its IR reads (ses_deps), one a line,
+                              sorted (the entry's own keep/leave-out is session history, so it is not written)
+    built/<dep>@<digest12>    empty files, one per dependency that has a record here: the digest of that
+                              dependency's `record` file (record_digest: its provenance lines left out) this record was compiled against (a STAMP — a name, not content,
+                              so concurrent updates merge as add / delete pairs)
+    <role>.wasm               a module in CANONICAL form: every leaf `i32.const <address>` is `global.get <k>` of an
+                              imported i32 global in module `l` NAMED BY THE LEAF'S NAME BYTES (the record's leaf
+                              order), the `vs.pos` section left out — so the bytes are the same whichever session
+                              compiled it and wherever the def sits in its file. NO <role>.cwasm: never in git.
+    pos                       text: the module's `vs.pos` marks, lines relative to the form's first line (debug only)
+
+Commands (paths relative to the cwd):
+  write  <session-dir> <ses.out> <root> <req>=<source> ...   the session's records into the layout; a definition whose
+         source is one of the given files and that the session did not produce from it is removed (a DELETED def)
+  bundle <root> <out.bundle> <name>...                       THE INSTALL's input (boot.vs ses_install, "VSRB" 1)
+                                                             [--templates: tag 9 after each entry the tree inlines]
+  stream <root> <out-dir> <name>...                          a record stream all.rec + m<k>.wasm for THE LINK
+  linkstream <root> <out-dir>                                THE BUILDER LINK's stream from the tree alone, in
+                                                             merge2's layout (all.rec + m<k>.wasm in <out-dir>):
+                                                             one run per corpus file in the corpus order (CORPUS_ORDER),
+                                                             the file's definitions in source order (their spans
+                                                             matched against the source's forms), EVERY record
+                                                             carried — drop-hc records with their modules; the
+                                                             link's own drophc pass zeroes them there, exactly
+                                                             as it does a generation's stream
+  closure <root> <session-dir | d<id>.rec | names> [--out f] THE SELECTION CLOSURE: what a program's records reach over
+                                                             the root's records (leaves by the census rule, and deps)
+  restream <session-dir> <d<id>.rec> <out-dir> [stem]        the install path's census stream laid out as a program
+                                                             link's run (<stem>.rec + r0/m<rk>.wasm): bytes moved
+  seal   <root> <artifact> <d<id>.rec> <builder> [closure]   <artifact>.seal: the static artifact bound to its records
+  verify <root> <artifact> <artifact.seal>                   the artifact and its sealed records are the root's current
+  check  <root> [--builder-of-record <sha>]                  THE PROVENANCE RULE (see `minter` below): span, stamps,
+                                                             layout, minter — stale / doubled, each with its reason;
+                                                             exit 1 when any record is stale or doubled
+  stamps <root>                                              the final pass: every definition's built/ stamps
+  stats  <root> [names...]                                   files, bytes, per def
+  census <root>                                              THE LAYOUT-CONSTANT CENSUS: load/store immediates per
+                                                             immediate (instructions, modules), per family (modules, records)
+  layout <root>                                              the back-fill: every record's `layout` line from its modules
+  family <root> <value|collection|none>                      the records a change to that layout family re-emits
+  minter <root> <sha|unknown>                                the back-fill: the minter line of every record lacking one
+"""
+import hashlib, json, os, re, shutil, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))   # this tool lives at <repo>/vs/toolchain/records.py
+sys.path.insert(0, os.path.join(HERE, '../scripts/the-link'))
+import wasmlite as W  # noqa: E402
+
+PLACEHOLDER = 0x40000000          # placeholder(k) = PLACEHOLDER + 8k: a 5-byte i32.const, 8-aligned, past any heap leaf
+
+# ── LEB / section helpers ──────────────────────────────────────────────────────────────────────────────────────────
+def uleb(b, p):
+    v = s = 0
+    while True:
+        x = b[p]; p += 1; v |= (x & 0x7f) << s; s += 7
+        if not x & 0x80: return v, p
+
+def sleb(b, p):
+    v = s = 0
+    while True:
+        x = b[p]; p += 1; v |= (x & 0x7f) << s; s += 7
+        if not x & 0x80:
+            if x & 0x40 and s < 64: v -= 1 << s
+            return v, p
+
+def enc_u(v):
+    out = bytearray()
+    while True:
+        x = v & 0x7f; v >>= 7
+        if v: out.append(x | 0x80)
+        else: out.append(x); return bytes(out)
+
+def enc_s5(v):
+    """v as a 5-byte padded signed LEB (0 <= v < 2^31): boot.vs ses_put5's width"""
+    assert 0 <= v < 1 << 31
+    return bytes([(v & 0x7f) | 0x80, ((v >> 7) & 0x7f) | 0x80, ((v >> 14) & 0x7f) | 0x80, ((v >> 21) & 0x7f) | 0x80,
+                  (v >> 28) & 0x07])
+
+def sections(b):
+    assert b[:4] == b'\0asm', 'not a wasm module'
+    p = 8; out = []
+    while p < len(b):
+        sid = b[p]; sz, q = uleb(b, p + 1); out.append((sid, b[q:q + sz])); p = q + sz
+    return out
+
+def assemble(secs):
+    out = bytearray(b'\0asm\x01\0\0\0')
+    for sid, pay in secs: out += bytes([sid]) + enc_u(len(pay)) + pay
+    return bytes(out)
+
+def custom_name(pay):
+    n, p = uleb(pay, 0); return pay[p:p + n], pay[p + n:]
+
+class _Stepper:   # wasmlite's $lk_rewrite walk over a bytes object
+    def __init__(self, b): self.b = b
+    def step(self, p):
+        s = W.Module._step(self, p)
+        if s is None: raise ValueError(f'an opcode THE LINK walk does not carry at {p}: 0x{self.b[p]:02x}')
+        return s
+
+def import_entries(pay):
+    n, p = uleb(pay, 0); out = []
+    for _ in range(n):
+        s = p
+        l, p = uleb(pay, p); mod = pay[p:p + l]; p += l
+        l, p = uleb(pay, p); fld = pay[p:p + l]; p += l
+        k = pay[p]; p += 1
+        if k == 0: _, p = uleb(pay, p)
+        elif k == 1: p += 1; fl = pay[p]; p += 1; _, p = uleb(pay, p); p = uleb(pay, p)[1] if fl & 1 else p
+        elif k == 2:
+            fl = pay[p]; p += 1; _, p = uleb(pay, p)
+            if fl & 1: _, p = uleb(pay, p)
+        elif k == 3: p += 2
+        elif k == 4: p += 1; _, p = uleb(pay, p)
+        out.append((mod.decode('latin1'), fld.decode('latin1'), k, pay[s:p]))
+    return out
+
+def code_bodies(pay):
+    n, p = uleb(pay, 0); out = []
+    for _ in range(n):
+        sz, q = uleb(pay, p); out.append(pay[q:q + sz]); p = q + sz
+    return out
+
+def body_split(body):
+    """-> (the locals prefix, the instructions)"""
+    n, p = uleb(body, 0)
+    for _ in range(n): _, p = uleb(body, p); p += 1
+    return body[:p], body[p:]
+
+def walk(instr):
+    """yield (offset, next offset, opcode) over an instruction sequence"""
+    st = _Stepper(instr); p = 0
+    while p < len(instr):
+        op, q, _ = st.step(p); yield p, q, op; p = q
+
+def calls_to(module, names):
+    """does any body `call` / `return_call` a function import named in names?"""
+    secs = sections(module); imps = []
+    for sid, pay in secs:
+        if sid == 2: imps = [m + '.' + f for (m, f, k, _) in import_entries(pay) if k == 0]
+    want = {i for i, f in enumerate(imps) if f in names}
+    if not want: return False
+    for sid, pay in secs:
+        if sid != 10: continue
+        for body in code_bodies(pay):
+            _, ins = body_split(body)
+            for p, q, op in walk(ins):
+                if op in (0x10, 0x12) and uleb(ins, p + 1)[0] in want: return True
+    return False
+
+# ── provenance: the layout family (Act 3 U3.3) ─────────────────────────────────────────────────────────────────────
+# A record's `layout` line says which memory-layout family its modules BAKE, by the census rule (the 2026-10-29
+# layout-constant census, model-migration-audit-STATUS.md "2:29 – 2:40 PM"): the `offset=` immediate of every load /
+# store (0x28–0x3e, and the 0xfe atomics but fence) in every module of the record. value = the value representation's
+# words (offsets 0 4 16 24 28: the box's CID word and payload, the fn / closure words); collection = the collection
+# layout (256 the ExtCID body, 325 the HAMT root's payload, 32 the SHA field). The line is one of
+#   layout value · layout collection · layout value collection · layout none   (none: no load or store at all)
+# plus ` other=<imm>,…` when a module bakes an immediate of neither family (`check` reports it: such a record cannot
+# be priced by family). A C3 change to a family re-emits exactly the records tagged with it (`family`).
+# Provenance lines say how a record was produced, not what it links: `record_digest` — the digest a `built/` stamp
+# and a seal name — leaves them out, so adding or changing one moves no dependent's stamp.
+LAYOUT_VALUE = (0, 4, 16, 24, 28)
+LAYOUT_COLLECTION = (256, 325, 32)
+PROVENANCE = ('layout ', 'minter ')
+
+def record_digest(raw):
+    """sha256 of a `record` file's bytes with its provenance lines left out (the stamps' and seals' digest)"""
+    if isinstance(raw, str): raw = raw.encode('latin1')
+    keep = [l for l in raw.split(b'\n') if not any(l.startswith(k.encode()) for k in PROVENANCE)]
+    return sha(b'\n'.join(keep))
+
+# ── provenance: the minter (Act 3 U3.4) ──────────────────────────────────────────────────────────────────────────
+# A record's `minter` line names the builder whose output its bytes are, by the sha256 of that builder's wasm:
+#   minter <sha256>                          the builder that minted these bytes
+#   minter <sha256> cutoff=<sha256>[,…]      … and the builders whose later re-mint reproduced them exactly (the early
+#                                            cutoff: the record's digest was unchanged, so no stamp moved)
+#   minter <sha256> diverged=<sha256>        a re-mint by <sha256> changed these bytes while the record's span and every
+#                                            dependency it was stamped against stayed the same: the two builders EMIT
+#                                            DIFFERENTLY (refutes their equivalence; `write` writes it, `mark_divergence`)
+#   minter unknown                           the receipts do not establish it (`check` reports it STALE)
+# `write` takes the minter from VS_RECORDS_MINTER (mint-records sets it from --builder) or `--minter=<sha>`.
+# THE PROVENANCE RULE (`check`): a record is valid while its span digest is a form of its source, its built/ stamps
+# (var, macro and template edges alike) name its dependencies' current records, its layout tag is the family its
+# modules bake, and its minter is the tree's builder of record B or a builder Y SHOWN equivalent to B FOR ITS FILE:
+# some record of the same source carries both (minted by one, `cutoff=` the other: a byte-equal re-mint), and NO
+# record anywhere carries a divergence between them (`diverged=`: evidence refutes equivalence). Evidence is per
+# file because an emitter difference is per form: equality shown on one file says nothing about another, and a file
+# whose records were copied from a fresh-root mint (no history, so no cutoff) reads UNVERIFIED until re-minted into
+# the tree. B is the builder that minted the most records (or `--builder-of-record`). Any other record is STALE with
+# the reason: a hybrid tree is detected, not an honour-system violation.
+MINTER_ENV = 'VS_RECORDS_MINTER'
+
+def parse_minter(raw, full=False):
+    """(primary, [cutoffs]) — with full, (primary, [cutoffs], [diverged]) — from a record's text; None without a line"""
+    if isinstance(raw, bytes): raw = raw.decode('latin1')
+    for l in raw.split('\n'):
+        if l.startswith('minter '):
+            f = l.split(' '); cut = []; div = []
+            for kv in f[2:]:
+                if kv.startswith('cutoff='): cut = [x for x in kv[7:].split(',') if x]
+                if kv.startswith('diverged='): div = [x for x in kv[9:].split(',') if x]
+            return (f[1], cut, div) if full else (f[1], cut)
+    return None
+
+def snapshot(root):
+    """{name: (record text, {dep: stamp digest12})} — the tree before a write, for mark_divergence"""
+    out = {}
+    if not os.path.isdir(root): return out
+    for _, _, d in all_defs(root):
+        raw = open(os.path.join(d, 'record'), 'rb').read().decode('latin1'); bd = os.path.join(d, 'built'); st = {}
+        if os.path.isdir(bd):
+            for f in os.listdir(bd): dep, dg = f.rsplit('@', 1); st[unesc(dep)] = dg
+        out[raw.split('\n')[1][5:]] = (raw, st)
+    return out
+
+def _span_line(raw):
+    return next((l for l in raw.split('\n') if l.startswith('span ')), None)
+
+def mark_divergence(root, snap, names, minter):
+    """after a write: a record `minter` replaced whose output changed while its span and every dependency it was
+    stamped against are the same (each dependency's record digest is still the one its old stamp names) is EMITTER
+    DIVERGENCE — its minter line gains `diverged=<the old minter>`. A changed dependency explains the change instead
+    (an edit, or the dependency's own divergence, marked on it). -> the names marked"""
+    if not minter or minter == 'unknown': return []
+    cur = {}
+    def dig12(n):
+        if n not in cur:
+            rp = os.path.join(def_dir(root, n), 'record')
+            cur[n] = record_digest(open(rp, 'rb').read())[:12] if os.path.exists(rp) else None
+        return cur[n]
+    marked = []
+    for n in names:
+        if n not in snap: continue
+        old, stamps = snap[n]; rp = os.path.join(def_dir(root, n), 'record')
+        if not os.path.exists(rp): continue
+        new = open(rp, 'rb').read().decode('latin1')
+        om = parse_minter(old)
+        if om is None or om[0] in (minter, 'unknown') or record_digest(old) == record_digest(new): continue
+        if _span_line(old) is None or _span_line(old) != _span_line(new): continue
+        if any(dig12(dep) != dg for dep, dg in stamps.items()): continue
+        lines = [l for l in new.split('\n') if l and not l.startswith('minter ')]
+        open(rp, 'wb').write(('\n'.join(lines) + f'\nminter {minter} diverged={om[0]}\n').encode('latin1'))
+        marked.append(n)
+    return marked
+
+def with_minter(rec, old, minter):
+    """rec (a fresh record text, no minter line) with its minter line: a re-mint whose output digest equals the old
+    record's keeps the old minter and adds this builder as a cutoff (the early cutoff); any other write is this builder's"""
+    minter = minter or 'unknown'
+    rec = ''.join(l + '\n' for l in rec.split('\n') if l and not l.startswith('minter '))
+    if old is not None and record_digest(old) == record_digest(rec):
+        om = parse_minter(old)
+        p, cut = om if om else ('unknown', [])
+        if minter != p and minter not in cut and minter != 'unknown': cut = cut + [minter]
+        return rec + f'minter {p}' + (f' cutoff={",".join(cut)}' if cut else '') + '\n'
+    return rec + f'minter {minter}\n'
+
+def carry_provenance(d, old):
+    """a definition directory just replaced by a parallel mint's copy: its minter line merged with the old record's"""
+    rp = os.path.join(d, 'record'); raw = open(rp, 'rb').read().decode('latin1')
+    m = parse_minter(raw)
+    new = with_minter(raw, old if isinstance(old, str) else old.decode('latin1'), m[0] if m else None)
+    if new != raw: open(rp, 'wb').write(new.encode('latin1'))
+
+def mem_offsets(module, out=None):
+    """{offset immediate: instruction count} over every load / store / atomic memory access of a module's bodies"""
+    out = {} if out is None else out
+    if not module: return out
+    for sid, pay in sections(module):
+        if sid != 10: continue
+        for body in code_bodies(pay):
+            _, ins = body_split(body)
+            for p, q, op in walk(ins):
+                if 0x28 <= op <= 0x3e: r = p + 1
+                elif op == 0xfe:
+                    sub, r = uleb(ins, p + 1)
+                    if sub == 3: continue                 # atomic.fence: no memarg
+                else: continue
+                _, r = uleb(ins, r); off, _ = uleb(ins, r)
+                out[off] = out.get(off, 0) + 1
+    return out
+
+def layout_family(offs):
+    """the `layout` line's value for a record whose modules' immediates are offs (mem_offsets over them all)"""
+    fam = [f for f, s in (('value', LAYOUT_VALUE), ('collection', LAYOUT_COLLECTION)) if any(o in offs for o in s)]
+    other = sorted(o for o in offs if o not in LAYOUT_VALUE and o not in LAYOUT_COLLECTION)
+    return ' '.join(fam or ['none']) + (' other=' + ','.join(map(str, other)) if other else '')
+
+# ── canonical (position-independent) form ──────────────────────────────────────────────────────────────────────────
+def canonical(module, leaves):
+    """the session's module (leaves as i32.const <address>) -> (canonical bytes, leaf order [address…], vs.pos payload).
+    leaves: the record's leaf list in stream order, [(address, name bytes)…]. Every leaf site becomes `global.get <k>`
+    of an imported i32 global in module `l` NAMED BY THE LEAF'S NAME BYTES, k the leaf's place in the record's own
+    leaf order (the local spike's canonical form; the cloud slice indexed the imports `l.<k>` instead)."""
+    secs = sections(module); pos = None; out = []
+    addr_idx = {}; names = []
+    for a, lb in leaves:
+        assert a not in addr_idx, f'a leaf address twice in one record: {a}'
+        addr_idx[a] = len(names); names.append(lb)
+    assert len(set(names)) == len(names), 'two leaves of one record share name bytes — their imports cannot be told apart'
+    addrs = set(addr_idx); seen = set(); i64_sites = 0
+    for sid, pay in secs:
+        assert sid not in (6, 11), f'a record module with a global or data section (section {sid})'
+        if sid == 0:
+            nm, rest = custom_name(pay)
+            if nm == b'vs.pos': pos = rest; continue
+        if sid == 10:
+            bodies = []
+            for body in code_bodies(pay):
+                pre, ins = body_split(body); nb = bytearray(pre)
+                for p, q, op in walk(ins):
+                    if op == 0x41:
+                        v, _ = sleb(ins, p + 1)
+                        if v in addrs:
+                            seen.add(v)
+                            nb += b'\x23' + enc_u(addr_idx[v]); continue
+                    elif op == 0x42:
+                        v, _ = sleb(ins, p + 1)
+                        if v in addrs: i64_sites += 1
+                    nb += ins[p:q]
+                bodies.append(enc_u(len(nb)) + bytes(nb))
+            pay = enc_u(len(bodies)) + b''.join(bodies)
+        out.append([sid, pay])
+    assert i64_sites == 0, f'{i64_sites} leaf sites are i64.const — the canonical form carries i32 leaves only'
+    missing = addrs - seen
+    assert not missing, f'leaves the stream names that no i32.const holds: {sorted(missing)[:4]}'
+    order = [a for a, _ in leaves]
+    for s in out:
+        if s[0] == 2:
+            ents = import_entries(s[1])
+            assert all(k != 3 for (_, _, k, _) in ents), 'a record module importing a global'
+            s[1] = enc_u(len(ents) + len(order)) + b''.join(e[3] for e in ents) + b''.join(
+                enc_u(1) + b'l' + enc_u(len(lb)) + lb + b'\x03\x7f\x00' for lb in names)
+    if order and not any(s[0] == 2 for s in out):
+        raise AssertionError('leaves but no import section')
+    return assemble([tuple(s) for s in out]), order, pos
+
+def session_form(canon, nleaf):
+    """canonical bytes -> (the session's form: leaf k as a 5-byte i32.const placeholder(k), [sites of leaf k: offsets])"""
+    secs = sections(canon); sites = [[] for _ in range(nleaf)]; out = []
+    for sid, pay in secs:
+        if sid == 2:
+            ents = import_entries(pay); keep = [e for e in ents if not (e[0] == 'l' and e[2] == 3)]
+            assert len(ents) - len(keep) == nleaf, 'the leaf imports and the record disagree'
+            pay = enc_u(len(keep)) + b''.join(e[3] for e in keep)
+        if sid == 10:
+            bodies = []; rel = []   # per body: [(leaf k, offset of its 5-byte immediate within the body record)]
+            for body in code_bodies(pay):
+                pre, ins = body_split(body); nb = bytearray(pre); bs = []
+                for p, q, op in walk(ins):
+                    if op == 0x23:
+                        g, _ = uleb(ins, p + 1)
+                        assert g < nleaf, 'a global.get past the leaves'
+                        nb += b'\x41'; bs.append((g, len(nb))); nb += enc_s5(PLACEHOLDER + 8 * g); continue
+                    nb += ins[p:q]
+                hdr = enc_u(len(nb)); bodies.append(hdr + bytes(nb)); rel.append([(g, len(hdr) + o) for g, o in bs])
+            pay = enc_u(len(bodies)) + b''.join(bodies)
+            code_rel = (enc_u(len(bodies)), bodies, rel)
+        out.append((sid, pay))
+    mod = assemble(out)
+    # absolute offsets: find the code section's payload start
+    p = 8
+    for sid, pay in out:
+        sz = enc_u(len(pay)); start = p + 1 + len(sz)
+        if sid == 10:
+            cnt, bodies, rel = code_rel; o = start + len(cnt)
+            for bd, r in zip(bodies, rel):
+                for g, off in r: sites[g].append(o + off)
+                o += len(bd)
+        p = start + len(pay)
+    for g, ss in enumerate(sites):
+        for o in ss: assert mod[o - 1] == 0x41 and sleb(mod, o)[0] == PLACEHOLDER + 8 * g
+    return mod, sites
+
+# ── names, paths, digests ──────────────────────────────────────────────────────────────────────────────────────────
+SAFE = set(b'abcdefghijklmnopqrstuvwxyz0123456789._-')
+def esc(s):
+    b = s.encode('utf-8'); out = []
+    for i, c in enumerate(b):
+        out.append(chr(c) if c in SAFE and not (i == 0 and c == 0x2e) else '%%%02x' % c)
+    return ''.join(out)
+
+def unesc(s): return re.sub(r'%([0-9a-f]{2})', lambda m: chr(int(m.group(1), 16)), s).encode('latin1').decode('utf-8')
+
+def split_name(name):
+    i = name.find('/', 1) if not name.startswith('/') else -1
+    return (name[:i], name[i + 1:]) if i > 0 else ('_', name)
+
+def def_dir(root, name):
+    ns, n = split_name(name); return os.path.join(root, esc(ns), esc(n))
+
+def sha(b): return hashlib.sha256(b).hexdigest()
+
+def qbytes(b):
+    out = []
+    for c in b:
+        if c in (0x22, 0x5c): out.append('\\' + chr(c))
+        elif 32 <= c < 127: out.append(chr(c))
+        else: out.append('\\x%02x' % c)
+    return '"' + ''.join(out) + '"'
+
+def unq(s):
+    assert s[0] == '"' and s[-1] == '"'; s = s[1:-1]; out = bytearray(); i = 0
+    while i < len(s):
+        if s[i] == '\\':
+            if s[i + 1] == 'x': out.append(int(s[i + 2:i + 4], 16)); i += 4
+            else: out.append(ord(s[i + 1])); i += 2
+        else: out += s[i].encode('latin1'); i += 1
+    return bytes(out)
+
+# ── the session's output ───────────────────────────────────────────────────────────────────────────────────────────
+def parse_prec(b):
+    p = 0; recs = []; clos = []
+    while p < len(b):
+        t, p = uleb(b, p)
+        if t == 0: continue
+        if t == 1:
+            form, p = uleb(b, p); kind, p = uleb(b, p); nl, p = uleb(b, p); name = b[p:p + nl].decode('latin1'); p += nl
+            lc, p = uleb(b, p); lv = []
+            for _ in range(lc):
+                a, p = uleb(b, p); ll, p = uleb(b, p); lv.append((a, b[p:p + ll])); p += ll
+            ml, p = uleb(b, p); recs.append(dict(form=form, kind=kind, name=name, leaves=lv, modlen=ml))
+        elif t == 2:
+            n, p = uleb(b, p)
+            for _ in range(n):
+                l, p = uleb(b, p); cid = b[p:p + l].decode('latin1'); p += l; a, p = uleb(b, p); c, p = uleb(b, p)
+                clos.append((cid, a, c))
+        else: raise ValueError(f'p.rec: tag {t} at {p}')
+    return recs, clos
+
+def parse_rows(path):
+    rows = []
+    for line in open(path, encoding='latin1'):
+        f = line.rstrip('\n').split(' ', 7)
+        if len(f) >= 2 and len(f[0]) == 1 and f[0] in 'VCNTDKYEISRJ': rows.append(f)
+    return rows
+
+def units_of(sdir, out, reqsrc, every=False):
+    """the definitions a session's dump holds, by its rows: [{name, source, r0, nr, span, deps}] — for each source the
+    units of its LATEST load (a C row answers with the earlier entry's records); with every (THE SESSION's per-form
+    harvest, `write --forms`), the units of EVERY request mapped, each request one form of its source"""
+    rows = parse_rows(out); recs, clos = parse_prec(open(os.path.join(sdir, 'p.rec'), 'rb').read())
+    ys = {}; kinfo = {}; req_end = {}; units_by_req = {}; c_by_req = {}; js = {}
+    for f in rows:
+        tag = f[0]
+        if tag == 'Y': ys.setdefault(int(f[1]), []).append((f[7], int(f[2])))
+        elif tag == 'J': js.setdefault(int(f[1]), []).append(f[7])   # THE TEMPLATE EDGE: a template the form inlined
+        elif tag == 'K':
+            r0, nr, s, e, j, nd = map(int, f[1:7]); kinfo[r0] = dict(name=f[7], r0=r0, nr=nr, s=s, e=e, deps=ys.pop(r0, []))
+        elif tag == 'D': req_end[int(f[1])] = int(f[6])
+        elif tag == 'C': c_by_req.setdefault(int(f[1]), []).append((int(f[4]), int(f[3]), f[7]))
+    starts = {}; prev = 0
+    for rid in sorted(req_end): starts[rid] = (prev, req_end[rid]); prev = req_end[rid]
+    for r0, k in kinfo.items():   # the request that compiled each entry: its source bytes give the span and form line
+        k['req'] = next((rid for rid, (lo, hi) in starts.items() if lo <= r0 < hi), None)
+    # the LATEST request of each source is the one written
+    latest = {}
+    for rid, (src, _) in sorted(reqsrc.items()): latest[src] = rid
+    targets = sorted((rid, src) for rid, (src, _) in reqsrc.items()) if every else [(rid, src) for src, rid in latest.items()]
+    result = {}
+    for rid, src in targets:
+        lo, hi = starts[rid]; units = []
+        covered = set()
+        for r0, k in kinfo.items():
+            if lo <= r0 < hi: units.append(dict(k, source=src)); covered.update(range(r0, r0 + k['nr']))
+        for r0, nr, nm in c_by_req.get(rid, []):
+            covered.update(range(r0, r0 + nr))
+            if r0 not in kinfo:   # an entry the session INSTALLED (the bundle, THE SESSION's harvest): its record stands
+                units.append(dict(name=nm, r0=r0, nr=nr, s=None, e=None, deps=None, source=src, req=rid, held=True)); continue
+            k = kinfo[r0]; units.append(dict(k, source=src))
+        # the records no entry covers: one unit per form index
+        groups = {}
+        for i in range(lo, hi):
+            if i in covered: continue
+            groups.setdefault(recs[i]['form'], []).append(i)
+        for form, idxs in sorted(groups.items()):
+            named = [recs[i]['name'] for i in idxs if recs[i]['kind'] in (1, 2, 3, 4) and not recs[i]['name'].startswith('clo-')]
+            units.append(dict(name=named[0] if named else None, r0=idxs[0], nr=len(idxs), idxs=idxs, s=None, e=None,
+                              deps=None, source=src, req=rid))
+        for u in units: u['inline'] = js.get(u['r0'], [])
+        result.setdefault(src, []).extend(units)
+    return result, recs, clos
+
+# ── write ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+def roles(recs, idxs):
+    out = []; seen = {}
+    for i in idxs:
+        r = recs[i]
+        role = ('clo-' + r['name'][4:]) if r['name'].startswith('clo-') else {1: 'fn', 3: 'fn', 4: 'fn', 2: 'value', 0: 'meta'}[r['kind']]
+        if role in seen: seen[role] += 1; role = f'{role}.{seen[role]}'
+        else: seen[role] = 0
+        out.append(role)
+    return out
+
+def record_text(name, source, span, mods, drop_hc, inline=()):
+    offs = {}
+    for m in mods: mem_offsets(m['canon'], offs)
+    L = ['vs-record 1', f'name {name}', f'source {source}']
+    if span is not None: L.append(f'span sha256:{sha(span)} {len(span)}')
+    for m in mods:
+        extra = f' cid={m["cid"]} capc={m["capc"]} argc={m["argc"]}' if m.get('cid') else ''
+        L.append(f'module {m["role"]} {m["role"]}.wasm sha256:{sha(m["canon"])} {len(m["canon"])} kind={m["kind"]}{extra}')
+    for m in mods:
+        for k, lb in enumerate(m['leaves']): L.append(f'leaf {m["role"]} {k} {qbytes(lb)}')
+    # THE TEMPLATE EDGE (model-migration Act 3, U3.2): every template THE INLINER copied into these modules (the session's
+    # J rows) — which templates a form saw depends on the order of the forms before it, so the record says which it took;
+    # each is a `deps` line too (the stage-3 IR names the call), so its `built/` stamp carries its digest
+    for t in sorted(set(inline)): L.append(f'inline {t}')
+    if drop_hc: L.append('link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template\'s member')
+    L.append(f'layout {layout_family(offs)}')
+    return '\n'.join(L) + '\n'
+
+def rel_pos(pos, form_line):
+    """vs.pos marks, lines made relative to the form's first line (debug only; text)"""
+    if pos is None: return None
+    b = pos; p = 0; ver, p = uleb(b, p); nf, p = uleb(b, p)
+    names = []
+    for _ in range(nf): l, p = uleb(b, p); names.append(b[p:p + l].decode('latin1', 'replace')); p += l
+    n, p = uleb(b, p); L = [f'vs-pos {ver} relative']   # the file names are the request's, never the record's
+    for _ in range(n):
+        vals = []
+        for _ in range(6): v, p = uleb(b, p); vals.append(v)
+        l, p = uleb(b, p); mac = b[p:p + l].decode('latin1', 'replace'); p += l
+        off, fl, ln, col, eln, ecol = vals
+        if fl == 2 and form_line: ln -= form_line - 1; eln -= form_line - 1
+        L.append(f'{off} {fl} {ln} {col} {eln} {ecol} {mac}'.rstrip())
+    return '\n'.join(L) + '\n'
+
+def write_unit(root, u, recs, clos, sdir, srcbytes):
+    idxs = u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))
+    name = u['name']
+    mods = []; poss = []
+    span = srcbytes[u['s']:u['e']] if (u['s'] is not None and srcbytes is not None) else None
+    form_line = srcbytes[:u['s']].count(b'\n') + 1 if span is not None else None
+    raw_mods = [open(os.path.join(sdir, f'm{i}.wasm'), 'rb').read() for i in idxs]
+    if name is None:
+        name = '_top/' + sha(b''.join(raw_mods))[:12]   # a form that defines nothing (an ns form, a side effect)
+    drop_hc = any(calls_to(m, {'h.c0', 'h.c1', 'h.c2'}) for m in raw_mods if m)
+    cidinfo = {c: (a, b) for c, a, b in clos}
+    for role, i, raw in zip(roles(recs, idxs), idxs, raw_mods):
+        r = recs[i]
+        if not raw:   # a 0-byte module (never seen from a session: a stream drophc truncated)
+            mods.append(dict(role=role, kind=r['kind'], canon=b'', leaves=[])); continue
+        canon, order, pos = canonical(raw, r['leaves'])
+        lb = dict(r['leaves']); m = dict(role=role, kind=r['kind'], canon=canon, leaves=[lb[a] for a in order])
+        if r['name'].startswith('clo-') and r['name'] in cidinfo:
+            m['cid'] = r['name']; m['capc'], m['argc'] = cidinfo[r['name']]
+        mods.append(m); poss.append((role, rel_pos(pos, form_line)))
+    d = def_dir(root, name)
+    if os.path.isdir(d):   # rewrite: the modules that went away go
+        for f in os.listdir(d):
+            if f.endswith('.wasm') or f.endswith('.cwasm'):
+                if f.rsplit('.', 1)[0] not in [m['role'] for m in mods]: os.remove(os.path.join(d, f))
+    os.makedirs(d, exist_ok=True)
+    rp = os.path.join(d, 'record')
+    old = open(rp, 'rb').read().decode('latin1') if os.path.exists(rp) else None
+    rec = with_minter(record_text(name, u['source'], span, mods, drop_hc, u.get('inline') or ()), old, MINTER or os.environ.get(MINTER_ENV))
+    changed = old is None or record_digest(old) != record_digest(rec)   # a provenance-only change is not a change
+    if old != rec: open(rp, 'wb').write(rec.encode('latin1'))
+    for m in mods:
+        wp = os.path.join(d, m['role'] + '.wasm')
+        if not os.path.exists(wp) or open(wp, 'rb').read() != m['canon']:
+            open(wp, 'wb').write(m['canon'])   # no .cwasm in git, ever (the layout's rule)
+    if u['deps'] is not None:
+        open(os.path.join(d, 'deps'), 'w').write(''.join(f'{n}\n' for n in sorted({n for n, g in u['deps']})))
+    elif os.path.exists(os.path.join(d, 'deps')): os.remove(os.path.join(d, 'deps'))
+    pt = ''.join(f'== {role}\n{p}' for role, p in poss if p)
+    if pt: open(os.path.join(d, 'pos'), 'w').write(pt)
+    return name, d, changed
+
+def stamp_digest(root, dep, memo=None):
+    """the digest a `built/` stamp of definition dep carries (12 hex): its record_digest — and, for a definition of
+    vs.macros, the digest of its CLOSURE within vs.macros: every vs.macros definition its `deps` reach (resolve_dep),
+    each name with its record_digest, sorted. THE MACRO EDGE's transitivity (model-migration Act 3, U3.1): a form that
+    expanded `when` names vs.macros/when-core in its deps (vs.macros/builtin-expander); a helper when-core calls changes
+    the expansion without changing when-core's record, and changes this digest, so the form's stamp reads stale. A
+    function read of a vs.macros definition takes the same digest (a superset: stale on a helper change, recompiled,
+    its output unchanged). None when dep has no record here"""
+    memo = {} if memo is None else memo
+    if dep in memo: return memo[dep]
+    rp = os.path.join(def_dir(root, dep), 'record')
+    if not os.path.exists(rp): memo[dep] = None; return None
+    if not dep.startswith('vs.macros/'):
+        memo[dep] = record_digest(open(rp, 'rb').read())[:12]; return memo[dep]
+    seen = {dep}; todo = [dep]
+    while todo:
+        dp = os.path.join(def_dir(root, todo.pop()), 'deps')
+        if not os.path.exists(dp): continue
+        for line in open(dp):
+            d = resolve_dep(root, line.rstrip('\n'))
+            if d is not None and d.startswith('vs.macros/') and d not in seen: seen.add(d); todo.append(d)
+    memo[dep] = sha(''.join(f'{n} {record_digest(open(os.path.join(def_dir(root, n), "record"), "rb").read())}\n'
+                            for n in sorted(seen)).encode())[:12]
+    return memo[dep]
+
+def stamp_all(root, names):
+    """the built/ stamps of the given definitions: one empty file per kept dependency that has a record here"""
+    memo = {}
+    for name in names:
+        d = def_dir(root, name); dp = os.path.join(d, 'deps')
+        bd = os.path.join(d, 'built')
+        want = set()
+        if os.path.exists(dp):
+            for line in open(dp):
+                dep = resolve_dep(root, line.rstrip('\n'))
+                if dep is None: continue
+                dig = stamp_digest(root, dep, memo)
+                if dig is not None: want.add(f'{esc(dep)}@{dig}')
+        have = set(os.listdir(bd)) if os.path.isdir(bd) else set()
+        for f in have - want:
+            # a stamp whose dependency's record is GONE stays — a tombstone `check` reports `(deleted)` until the
+            # dependent is recompiled or its deps no longer name it; only a stamp superseded by a new one goes
+            dep = unesc(f.rsplit('@', 1)[0])
+            if os.path.exists(os.path.join(dp)) and dep in {l.rstrip('\n') for l in open(dp)} and \
+               not os.path.exists(os.path.join(def_dir(root, dep), 'record')):
+                continue
+            os.remove(os.path.join(bd, f))
+        if want: os.makedirs(bd, exist_ok=True)
+        for f in want - have: open(os.path.join(bd, f), 'w').close()
+        if os.path.isdir(bd) and not os.listdir(bd): os.rmdir(bd)
+
+def all_defs(root):
+    out = []
+    for ns in sorted(os.listdir(root)):
+        nd = os.path.join(root, ns)
+        if not os.path.isdir(nd) or ns.startswith('.'): continue
+        for n in sorted(os.listdir(nd)):
+            if os.path.exists(os.path.join(nd, n, 'record')): out.append((unesc(ns), unesc(n), os.path.join(nd, n)))
+    return out
+
+def read_record(d):
+    r = dict(mods=[], leaves={}, link=None, span=None)
+    for line in open(os.path.join(d, 'record'), encoding='latin1'):
+        f = line.rstrip('\n').split(' ')
+        if f[0] == 'name': r['name'] = line.rstrip('\n')[5:]
+        elif f[0] == 'source': r['source'] = f[1]
+        elif f[0] == 'span': r['span'] = f[1]
+        elif f[0] == 'module':
+            m = dict(role=f[1], file=f[2], digest=f[3], bytes=int(f[4]))
+            for kv in f[5:]:
+                k, v = kv.split('='); m[k] = int(v) if k in ('kind', 'capc', 'argc') else v
+            r['mods'].append(m)
+        elif f[0] == 'leaf':
+            role, k = f[1], int(f[2]); r['leaves'].setdefault(role, []).append(unq(line.rstrip('\n').split(' ', 3)[3]))
+        # a record's link KIND is its first `link` line; a kernel context record's DATA lines (`link ground` / `guard` /
+        # `leg` / `roster`, and a defn record's `link export`: A-RECORDS) follow it and are collected beside it
+        elif f[0] == 'link':
+            if r['link'] is None: r['link'] = f[1]
+            else: r.setdefault('links', []).append(line.rstrip('\n').split('  # ', 1)[0].rstrip().split(' ')[1:])
+        elif f[0] == 'inline': r.setdefault('inline', []).append(f[1])
+        elif f[0] == 'layout': r['layout'] = line.rstrip('\n')[7:]
+        elif f[0] == 'minter': r['minter'] = parse_minter(line)
+    return r
+
+MINTER = None   # `write --minter=<sha>` (else VS_RECORDS_MINTER)
+
+def cmd_write(sdir, out, root, pairs):
+    """--only=@<names file>: write the named definitions and those the root already holds (a slice of a source).
+    --forms: THE SESSION's per-form harvest — each mapped request is one form of its source (its text in <file>), every
+    request is written (not only each source's latest), and no definition is deleted (a form-scoped write)"""
+    reqsrc = {}; only = None; forms = False
+    for p in pairs:
+        if p.startswith('--only=@'): only = {l.strip() for l in open(p[8:]) if l.strip()}; continue
+        if p == '--forms': forms = True; continue
+        if p.startswith('--minter='): global MINTER; MINTER = p[9:]; continue
+        rid, v = p.split('=', 1); src, _, sf = v.partition(':')
+        reqsrc[int(rid)] = (src, sf or os.path.basename(src))
+    held = {read_record(d)['name'] for _, _, d in all_defs(root)} if os.path.isdir(root) else set()
+    snap = snapshot(root)   # the tree before this write: mark_divergence reads it
+    units, recs, clos = units_of(sdir, out, reqsrc, every=forms)
+    written = []; changed = []
+    repo_vs = os.path.join(REPO, 'vs')
+    reqbytes = {rid: open(os.path.join(sdir, sf), 'rb').read() for rid, (_, sf) in reqsrc.items()
+                if os.path.exists(os.path.join(sdir, sf))}
+    skipped = []
+    for src, us in units.items():
+        produced = set()
+        for u in us:
+            srcbytes = reqbytes.get(u.get('req'))
+            if u['name'] is None:
+                idxs = u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))
+                skipped.append((src, len(idxs), sorted({recs[i]['kind'] for i in idxs}))); continue
+            if only is not None and u['name'] not in only and u['name'] not in held:
+                produced.add(u['name']); continue
+            if u.get('held'):     # a C row over an installed entry: produced (never deleted), its record left as it stands
+                produced.add(u['name']); continue
+            name, d, ch = write_unit(root, u, recs, clos, sdir, srcbytes)
+            produced.add(name); written.append(name)
+            if ch: changed.append(name)
+        # a DELETED definition: a record of this source the session did not produce from it (a whole-file write only)
+        for ns, n, d in ([] if forms else all_defs(root)):
+            nm = (ns + '/' + n) if ns != '_' else n
+            if nm not in produced and read_record(d).get('source') == src:
+                shutil.rmtree(d); print(f'RECORDS-DELETED {nm}')
+    marked = mark_divergence(root, snap, changed, MINTER or os.environ.get(MINTER_ENV))
+    print(f'RECORDS-WRITE: units {len(written)} · records changed {len(changed)} · diverged {len(marked)}')
+    for n in marked: print(f'RECORDS-DIVERGED {n}: span and dependencies unchanged, output changed — the emitters differ')
+    for n in changed: print(f'RECORDS-CHANGED {n}')
+    for src, nr, kinds in skipped:
+        print(f'RECORDS-SKIPPED {src}: an unnamed unit of {nr} records, kinds {kinds} — no directory (the layout\'s rule)')
+
+def cmd_stamps(root):
+    """the final pass: every definition's built/ stamps against the whole tree's current records"""
+    names = [read_record(d)['name'] for _, _, d in all_defs(root)]
+    stamp_all(root, names)
+    n = 0
+    for _, _, d in all_defs(root):
+        bd = os.path.join(d, 'built')
+        if os.path.isdir(bd): n += len(os.listdir(bd))
+    print(f'RECORDS-STAMPS: {n} stamps over {len(names)} definitions')
+
+# ── bundle / stream / keepset ──────────────────────────────────────────────────────────────────────────────────────
+def def_modules(d, r):
+    out = []
+    for m in r['mods']:
+        canon = open(os.path.join(d, m['file']), 'rb').read()
+        lv = r['leaves'].get(m['role'], [])
+        mod, sites = session_form(canon, len(lv)) if canon else (b'', [])
+        out.append((m, mod, lv, sites))
+    return out
+
+def order_defs(root, names):
+    """deps first (the cache entries then hold every dependency installed before them), ties by name"""
+    deps = {}
+    for n in names:
+        dp = os.path.join(def_dir(root, n), 'deps')
+        deps[n] = [l.rstrip('\n') for l in open(dp)] if os.path.exists(dp) else []
+    out = []; state = {}
+    def visit(n):
+        if state.get(n) == 2: return
+        if state.get(n) == 1: return          # a cycle: its first member goes first
+        state[n] = 1
+        for x in sorted(deps.get(n, [])):
+            if x in deps: visit(x)
+        state[n] = 2; out.append(n)
+    for n in sorted(names): visit(n)
+    return out
+
+def template_names(root):
+    """THE TEMPLATE INPUT (model-migration U2.2, FAST PATH step 4 (b)): the definitions some record of the tree inlines —
+    its `inline` lines, THE INLINER's own evidence that the name is a template (program-runtime $il_root stored it)"""
+    t = set()
+    for _, _, d in all_defs(root):
+        rp = os.path.join(d, 'record')
+        for line in open(rp, encoding='latin1'):
+            if line.startswith('inline '): t.add(line.rstrip('\n').split(' ', 1)[1])
+    return t
+
+def cmd_bundle(root, outp, names, templates=False):
+    """templates: after a definition's cache entry (tag 8), tag 9 · namelen · name when the tree inlines it, so THE
+    SESSION's cache hit on its source stores its template (boot.vs ses_tmpl); only for a builder whose boot reads tag 9
+    (session-start.py asks its .names sidecar for program/iltmpl — an older boot answers an unknown tag with an E row)"""
+    b = bytearray(b'VSRB\x01'); nrec = nleaf = 0; nent = 0; ntpl = 0
+    tset = template_names(root) if templates else set()
+    for form, n in enumerate(order_defs(root, names)):
+        d = def_dir(root, n); r = read_record(d)
+        if r['link'] == 'drop-hc': continue   # the template's member serves it (drophc.vs's rule)
+        mods = def_modules(d, r)
+        for m, mod, lv, sites in mods:
+            nm = (m.get('cid') or (r['name'] if m['kind'] in (1, 2, 3, 4) else '')).encode('latin1')
+            b += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
+            for leaf, ss in zip(lv, sites):
+                b += enc_u(len(leaf)) + leaf + enc_u(len(ss)) + b''.join(enc_u(o) for o in ss)
+            b += enc_u(len(mod)) + mod; nrec += 1; nleaf += len(lv)
+        for m, _, _, _ in mods:
+            if m.get('cid'):
+                c = m['cid'].encode('latin1'); b += enc_u(2) + enc_u(len(c)) + c + enc_u(m['capc']) + enc_u(m['argc'])
+        dp = os.path.join(d, 'deps')
+        if r['span'] is not None and os.path.exists(dp):
+            span = source_span(r)
+            if span is not None:
+                deps = [l.rstrip('\n') for l in open(dp)]
+                nm = r['name'].encode('latin1')
+                b += enc_u(8) + enc_u(len(nm)) + nm + enc_u(len(span)) + span + enc_u(len(mods)) + enc_u(len(deps))
+                for dep in deps: x = dep.encode('latin1'); b += enc_u(len(x)) + x
+                nent += 1
+                if r['name'] in tset: b += enc_u(9) + enc_u(len(nm)) + nm; ntpl += 1
+    b += enc_u(0)
+    open(outp, 'wb').write(b)
+    print(f'RECORDS-BUNDLE: {outp} {len(b)} B · records {nrec} · leaves {nleaf} · entries {nent}'
+          + (f' · templates {ntpl}' if templates else ''))
+
+_SPANS = {}
+def source_span(r):
+    """the definition's source text by its digest, found in its source file (the cache's key is the text)"""
+    src = os.path.join(REPO, 'vs', r['source'])
+    if not os.path.exists(src): return None
+    if src not in _SPANS:
+        t = open(src, 'rb').read(); _SPANS[src] = {sha(x): x for x in split_forms(t)}
+    return _SPANS[src].get(r['span'].split(':', 1)[1])
+
+def split_forms(t):
+    """top-level form spans of a source (THE SESSION's ses_scan rules, simplified: comments, strings, chars, brackets)"""
+    out = []; i = 0; n = len(t); depth = 0; start = None
+    while i < n:
+        c = t[i]
+        if c == 0x3b and depth == 0 and start is None:
+            while i < n and t[i] != 0x0a: i += 1
+            continue
+        if c == 0x3b:
+            while i < n and t[i] != 0x0a: i += 1
+            continue
+        if c == 0x22:
+            if start is None: start = i
+            i += 1
+            while i < n and t[i] != 0x22: i += 2 if t[i] == 0x5c else 1
+            i += 1
+            if depth == 0: out.append(t[start:i]); start = None
+            continue
+        if c == 0x5c:
+            if start is None: start = i
+            i += 2
+            while i < n and (chr(t[i]).isalnum()): i += 1
+            if depth == 0: out.append(t[start:i]); start = None
+            continue
+        if c in b'([{':
+            if start is None: start = i
+            depth += 1; i += 1; continue
+        if c in b')]}':
+            depth -= 1; i += 1
+            if depth == 0 and start is not None: out.append(t[start:i]); start = None
+            continue
+        if chr(c).isspace() or c == 0x2c:
+            if depth == 0 and start is not None: out.append(t[start:i]); start = None
+            i += 1; continue
+        if start is None: start = i
+        i += 1
+    if start is not None: out.append(t[start:])
+    return out
+
+def cmd_stream(root, outd, names, extra_session=None):
+    """a program link's input: run 0 the records of the named definitions (THE PAIR's stream, leaves at their
+    placeholders, modules r0/m<k>.wasm), run 1 — after them, as a program's own forms follow what it requires — the
+    records of a session's dump when one is given (r1/), and all.rec the runs' streams in order (THE LINK's `program`)"""
+    os.makedirs(os.path.join(outd, 'r0'), exist_ok=True)
+    rec = bytearray(); k = 0; clos = []; form = -1
+    for form, n in enumerate(order_defs(root, names)):
+        d = def_dir(root, n); r = read_record(d)
+        if r['link'] == 'drop-hc': continue
+        for m, mod, lv, sites in def_modules(d, r):
+            nm = (m.get('cid') or (r['name'] if m['kind'] in (1, 2, 3, 4) else '')).encode('latin1')
+            rec += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
+            for g, leaf in enumerate(lv): rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
+            rec += enc_u(len(mod))
+            open(os.path.join(outd, 'r0', f'm{k}.wasm'), 'wb').write(mod); k += 1
+            if m.get('cid'): clos.append((m['cid'], m['capc'], m['argc']))
+    rec += enc_u(2) + enc_u(len(clos))
+    for cid, a, c in clos: x = cid.encode('latin1'); rec += enc_u(len(x)) + x + enc_u(a) + enc_u(c)
+    rec += enc_u(0)
+    open(os.path.join(outd, 'r0', 'p.rec'), 'wb').write(rec)
+    allrec = bytes(rec); nprog = 0
+    if extra_session:
+        os.makedirs(os.path.join(outd, 'r1'), exist_ok=True)
+        recs, sclos = parse_prec(open(os.path.join(extra_session, 'p.rec'), 'rb').read())
+        r1 = bytearray()
+        for i, r in enumerate(recs):
+            nm = r['name'].encode('latin1')
+            r1 += enc_u(1) + enc_u(form + 1 + r['form']) + enc_u(r['kind']) + enc_u(len(nm)) + nm + enc_u(len(r['leaves']))
+            for a, lb in r['leaves']: r1 += enc_u(a) + enc_u(len(lb)) + lb
+            r1 += enc_u(r['modlen'])
+            shutil.copy(os.path.join(extra_session, f'm{i}.wasm'), os.path.join(outd, 'r1', f'm{i}.wasm')); nprog += 1
+        r1 += enc_u(2) + enc_u(len(sclos))
+        for cid, a, c in sclos: x = cid.encode('latin1'); r1 += enc_u(len(x)) + x + enc_u(a) + enc_u(c)
+        r1 += enc_u(0)
+        open(os.path.join(outd, 'r1', 'p.rec'), 'wb').write(r1); allrec += bytes(r1)
+    open(os.path.join(outd, 'all.rec'), 'wb').write(allrec)
+    print(f'RECORDS-STREAM: {outd} · run 0 {k} records · run 1 (the program) {nprog} · closures {len(clos)} · {len(allrec)} B')
+
+CORPUS_ORDER = ['src/vs/reader.vs', 'src/vs/ir.vs', 'src/vs/analyzer_scope.vs', 'src/vs/macros.vs',
+                'src/vs/analyzer.vs', 'src/vs/core.vs', 'src/vs/jit/wasm_numtype.vs',
+                'src/vs/jit/wasm_builder.vs', 'src/vs/jit_wasm.vs', 'src/vs/jit/runtime_abi.vs',
+                'src/vs/compiler_utils.vs', 'src/vs/wasm/backend.vs', 'src/vs/wasm/encode.vs']
+    # the corpus order (the chain's ORDER / CORPUS order, kept here as CORPUS_ORDER): the order the
+    # builder linkstream carries the files' runs in
+
+# the kernel ports whose defns are records (THE FOLD, U4.4-S1): vs.wasm.encode writes their bodies, kernel-records records
+# them (`link kernel` / `link kernel-context`), kernel-assemble builds the port module the cut takes. A port is one of
+# them by its records' link kind, not by a list (U4.4-S2)
+KERNEL_LINKS = ('kernel', 'kernel-context')
+# A kernel record's DATA lines (A-RECORDS, 2026-10-31), after its kind line, each written by toolchain/kernel-records from
+# its port's source: a defn record's `link export "<x>"` (its `{:export …}`); program_runtime's context record's
+# `link ground <leg> <name> <target> [guard]` in table order (the dispatcher arms and the link's ground rows; guard: a
+# number = the receiver spec {pos:[n], str:[n]} · a named guard · `pos=0,nil=1+2` the terms in order), `link guard <name>
+# <spec>`, `link leg <wire> <name>` / `link leg <wire> <n> byname|direct` (from program_runtime.vs's `ground-rows`,
+# `ground-guards`, `leg-names`; a row's `why` is the line's `  # ` comment); vars' context record's `link roster <name>
+# [band]` with `roster-source <path> sha256:<digest>` for the files the roster is derived from (core_vars.vs, intern.vs),
+# held here like a span. toolchain/kernel-tables-compare held them to the tables they replaced (gate green 15:34 ET; retired with ground.json and leg-names.json by (A)(ii)).
+
+_KSTARTS = {}
+def kernel_span_ok(d, r):
+    """a kernel defn record's span digest is the bytes of its `(wasm/defn[-] <name>` form in its port as the tree holds it
+    now (the port's defn starts indexed by name once per source)"""
+    srcp = os.path.join(REPO, 'vs', r['source'])
+    if srcp not in _KSTARTS:
+        try: src = open(srcp, 'rb').read()
+        except OSError: return False
+        idx = {}
+        for m in re.finditer(rb'\(wasm/defn-? ([^\s()\[\]{}]+)', src): idx.setdefault(m.group(1).decode('latin1'), []).append(m.start())
+        _KSTARTS[srcp] = (src, idx)
+    src, idx = _KSTARTS[srcp]
+    want = r['span'].split(':', 1)[1]
+    n = next(int(l.split()[2]) for l in open(os.path.join(d, 'record'), encoding='latin1') if l.startswith('span '))
+    return any(sha(src[i:i + n]) == want for i in idx.get(r['name'].split('/', 1)[1], []))
+
+def kernel_port_ok(d, r):
+    """a kernel context record's `port sha256:` line is its port's current bytes (no line: unverified, so not ok)"""
+    want = next((l.split()[1].split(':', 1)[1] for l in open(os.path.join(d, 'record'), encoding='latin1') if l.startswith('port ')), None)
+    try: return want is not None and sha(open(os.path.join(REPO, 'vs', r['source']), 'rb').read()) == want
+    except OSError: return False
+
+def kernel_context_ok(d, r):
+    """a kernel context record's `context` text is the one its span digest names"""
+    p = os.path.join(d, 'context')
+    return os.path.exists(p) and sha(open(p, 'rb').read()) == r['span'].split(':', 1)[1]
+
+def kernel_sources_ok(d):
+    """a kernel context record's `roster-source <path> sha256:<digest>` lines (the files its `link roster` lines are
+    derived from, A-RECORDS) name those files' current bytes -> the paths that changed"""
+    bad = []
+    for l in open(os.path.join(d, 'record'), encoding='latin1'):
+        if l.startswith('roster-source '):
+            _, path, dg = l.split()
+            try: ok = sha(open(os.path.join(REPO, 'vs', path), 'rb').read()) == dg.split(':', 1)[1]
+            except OSError: ok = False
+            if not ok: bad.append(path)
+    return bad
+
+def cmd_linkstream(root, outd):
+    """THE BUILDER LINK's stream from the tree alone, in merge2's layout (see the header): the producing
+    build's corpus input. A definition whose span matches no form of the CURRENT source is a stale record
+    (minted from another vintage of its file): the verb refuses rather than link it — re-mint that file
+    through a session and `write` first. That refusal is the tree's freshness gate at stream time."""
+    os.makedirs(outd, exist_ok=True)
+    by_src = {}; kern = {}
+    for _, _, d in all_defs(root):
+        r = read_record(d)
+        # THE FOLD (U4.4-S1, plan (B)): a kernel port's records are placed by the bake (toolchain/kernel-assemble builds
+        # the port module from them), not by the pair link — they are no part of the link's stream
+        if r['link'] in KERNEL_LINKS: kern[r['source']] = kern.get(r['source'], 0) + 1; continue
+        by_src.setdefault(r['source'], []).append((d, r))
+    if kern: print(f'RECORDS-LINKSTREAM: {sum(kern.values())} kernel-port records left to the bake ({", ".join(sorted(kern))})')
+    unknown = sorted(set(by_src) - set(CORPUS_ORDER))
+    if unknown: raise SystemExit(f'linkstream: records from sources outside the corpus: {unknown}')
+    allrec = bytearray(); k = 0; ndefs = nmods = 0; unmatched = []
+    for src in CORPUS_ORDER:
+        defs = by_src.get(src, [])
+        if not defs: continue
+        spath = os.path.join(REPO, 'vs', src)
+        order = {sha(f): i for i, f in enumerate(split_forms(open(spath, 'rb').read()))}
+        def dig_of(r): return r['span'].split(':', 1)[1] if r['span'] else None
+        defs.sort(key=lambda dr: (0, order[dig_of(dr[1])], dr[1]['name']) if dig_of(dr[1]) in order
+                  else (1, 0, dr[1]['name']))
+        rec = bytearray(); clos = []
+        for form, (d, r) in enumerate(defs):
+            if dig_of(r) not in order: unmatched.append(r['name'])
+            for m, mod, lv, sites in def_modules(d, r):
+                nm = (m.get('cid') or (r['name'] if m['kind'] in (1, 2, 3, 4) else '')).encode('latin1')
+                rec += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
+                for g, leaf in enumerate(lv): rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
+                rec += enc_u(len(mod))
+                open(os.path.join(outd, f'm{k}.wasm'), 'wb').write(mod); k += 1; nmods += 1
+                if m.get('cid'): clos.append((m['cid'], m['capc'], m['argc']))
+            ndefs += 1
+        rec += enc_u(2) + enc_u(len(clos))
+        for cid, a, c in clos: x = cid.encode('latin1'); rec += enc_u(len(x)) + x + enc_u(a) + enc_u(c)
+        rec += enc_u(0)
+        allrec += rec
+    open(os.path.join(outd, 'all.rec'), 'wb').write(allrec)
+    print(f'RECORDS-LINKSTREAM: {outd} · runs {len(by_src)} · {ndefs} definitions · {nmods} modules · all.rec {len(allrec)} B')
+    if unmatched:
+        for n in unmatched: print(f'RECORDS-LINKSTREAM-STALE {n} (span matches no form of the current source)')
+        raise SystemExit(f'linkstream: {len(unmatched)} stale records — re-mint their files before linking')
+
+def resolve_dep(root, text):
+    """a dependency's text -> the ONE definition whose record a stamp names (compile edges: the session's dependency
+    record holds qualified names): the name itself, else — a bare name — the language namespace's (vs.core)"""
+    for cand in ([text] if '/' in text[1:] else []) + (['vs.core/' + text] if '/' not in text[1:] else []):
+        if os.path.exists(os.path.join(def_dir(root, cand), 'record')): return cand
+    return None
+
+def _pmangle(s):
+    return s.replace('/', '--').replace('.', '-')
+
+def resolve(root, text):
+    """a leaf's text -> every definition here it names, by path (no index), by THE SESSION's census rule (boot.vs
+    ses_nmatch + ses_pmatch — the rule that pulls an installed record into a request): the same name; a bare name, the
+    definition of that name in any namespace here (its tail); and THE LINK's `prog--` spelling of the name or of its
+    tail ("vs.core/prog--" + S', '/' -> "--", '.' -> '-'), alone, + "--<arity>" or + "--&" ($st_pfind, step (0b))"""
+    out = []
+    def have(c):
+        if c not in out and os.path.exists(os.path.join(def_dir(root, c), 'record')): out.append(c)
+    if '/' in text[1:]: have(text)
+    else:
+        for ns in sorted(os.listdir(root)):
+            if os.path.isdir(os.path.join(root, ns)) and not ns.startswith('.'): have(unesc(ns) + '/' + text)
+    for s in [text] + ([text.rsplit('/', 1)[1]] if '/' in text[1:] else []):
+        base = 'vs.core/prog--' + _pmangle(s); have(base); have(base + '--&')
+        for n in range(21): have(f'{base}--{n}')
+    return out
+
+def cmd_keepset(root, seeds_from, outp=None):
+    """THE SELECTION CLOSURE: what a program's records reach over the records here — every leaf (the record's link
+    edges, named by the census rule, `resolve`) and every dependency (its compile edges, `deps`) — to a fixed point.
+    The seed: a session's dump (its p.rec's records' leaves), a census stream (`d<id>.rec`: the records not from this
+    root), or a file of names"""
+    texts = []
+    if os.path.isdir(seeds_from) and os.path.exists(os.path.join(seeds_from, 'p.rec')):
+        recs, _ = parse_prec(open(os.path.join(seeds_from, 'p.rec'), 'rb').read())
+        for r in recs: texts += [lb.decode('latin1') for _, lb in r['leaves']]
+    elif seeds_from.endswith('.rec'):
+        recs, _, _ = parse_dstream(open(seeds_from, 'rb').read())
+        for _, r in recs:
+            if not r['name'] or not os.path.exists(os.path.join(def_dir(root, r['name']), 'record')):
+                texts += [lb.decode('latin1') for _, lb in r['leaves']]
+    else: texts = [l.strip() for l in open(seeds_from) if l.strip()]
+    keep = set(); work = [t for t in texts]
+    while work:
+        t = work.pop()
+        for n in resolve(root, t):
+            if n in keep: continue
+            keep.add(n); d = def_dir(root, n); r = read_record(d)
+            for lv in r['leaves'].values(): work += [x.decode('latin1') for x in lv]
+            dp = os.path.join(d, 'deps')
+            if os.path.exists(dp): work += [l.rstrip('\n') for l in open(dp)]
+    keep = sorted(keep)
+    if outp:
+        with open(outp, 'w') as f: f.write(''.join(n + '\n' for n in keep))
+    print(f'RECORDS-CLOSURE: {len(keep)} definitions')
+    return keep
+
+# ── THE STATIC ARTIFACT: the install path's own census stream, packaged ─────────────────────────────────────────────
+def parse_dstream(b):
+    """a session request's record stream (boot.vs ses_wrec, `d<id>.rec`): tag 5 · k then tag 1 (the record whose module
+    is m<k>.wasm) · tag 2 closures · tag 3 earlier installs · tag 6 / 7 slots · tag 0 -> ([(k, rec)], clos, installed)"""
+    p = 0; recs = []; clos = []; inst = []; k = None
+    while p < len(b):
+        t, p = uleb(b, p)
+        if t == 0: continue
+        if t == 5: k, p = uleb(b, p)
+        elif t == 1:
+            form, p = uleb(b, p); kind, p = uleb(b, p); nl, p = uleb(b, p); name = b[p:p + nl].decode('latin1'); p += nl
+            lc, p = uleb(b, p); lv = []
+            for _ in range(lc):
+                a, p = uleb(b, p); ll, p = uleb(b, p); lv.append((a, b[p:p + ll])); p += ll
+            ml, p = uleb(b, p); recs.append((k, dict(form=form, kind=kind, name=name, leaves=lv, modlen=ml))); k = None
+        elif t == 2:
+            n, p = uleb(b, p)
+            for _ in range(n):
+                l, p = uleb(b, p); cid = b[p:p + l].decode('latin1'); p += l; a, p = uleb(b, p); c, p = uleb(b, p)
+                clos.append((cid, a, c))
+        elif t == 3:
+            n, p = uleb(b, p)
+            for _ in range(n):
+                l, p = uleb(b, p); nm = b[p:p + l].decode('latin1'); p += l; ar, p = uleb(b, p); sl, p = uleb(b, p)
+                inst.append((nm, ar, sl))
+        elif t in (6, 7):
+            n, p = uleb(b, p)
+            for _ in range(n * (1 if t == 6 else 2)): _, p = uleb(b, p)
+        else: raise ValueError(f'd.rec: tag {t} at {p}')
+    return recs, clos, inst
+
+def cmd_restream(sdir, stream, outd, stem='app'):
+    """the census stream as THE LINK's program flavor reads a run: the stream's bytes unchanged as <stem>.rec, and each
+    of its records' module m<k>.wasm (the session's) at r0/m<rk>.wasm, rk its place in the stream (boot.vs: a program
+    link opens r<run>/m<rk>.wasm; the delta flavor m<first + k>.wasm) — bytes moved, nothing decided"""
+    b = open(stream, 'rb').read(); recs, clos, inst = parse_dstream(b)
+    if inst: raise SystemExit(f'restream: the stream carries {len(inst)} earlier installs — a static artifact needs the '
+                              f"request's whole census (a session's first exec)")
+    os.makedirs(os.path.join(outd, 'r0'), exist_ok=True)
+    open(os.path.join(outd, stem + '.rec'), 'wb').write(b)
+    for rk, (k, r) in enumerate(recs):
+        shutil.copyfile(os.path.join(sdir, f'm{k}.wasm'), os.path.join(outd, 'r0', f'm{rk}.wasm'))
+    print(f'RECORDS-RESTREAM: {len(recs)} records · {len(clos)} closures · {len(b)} B -> {outd}/{stem}.rec + r0/')
+
+def _sealed_set(root, stream):
+    """the stream's records that are definitions here (by their exact name) -> {name: (record sha, module shas)}"""
+    recs, _, _ = parse_dstream(open(stream, 'rb').read())
+    names = sorted({r['name'] for _, r in recs if r['name'] and
+                    os.path.exists(os.path.join(def_dir(root, r['name']), 'record'))})
+    out = {}
+    for n in names:
+        d = def_dir(root, n); rec = open(os.path.join(d, 'record'), 'rb').read()
+        out[n] = (record_digest(rec), [sha(open(os.path.join(d, m['file']), 'rb').read()) for m in read_record(d)['mods']])
+    return out, len(recs)
+
+def cmd_seal(root, artifact, stream, builder, closure=None):
+    """SEAL: the static artifact bound to what it was selected from — its sha256, the builder's, the census stream's,
+    and every record of this root the stream carries (its `record` digest and its modules' digests) — and, given the
+    selection closure it was installed from, that every sealed record is in it. Writes <artifact>.seal"""
+    sealed, nrec = _sealed_set(root, stream)
+    sel = set(l.strip() for l in open(closure)) if closure else None
+    outside = sorted(n for n in sealed if sel is not None and n not in sel)
+    lines = ['vs-seal 1', f'artifact {sha(open(artifact, "rb").read())} {os.path.getsize(artifact)}',
+             f'builder {sha(open(builder, "rb").read())}', f'stream {sha(open(stream, "rb").read())} {nrec}']
+    if closure: lines.append(f'closure {sha(open(closure, "rb").read())} {len(sel)}')
+    lines += [f'record {n} {rs} {" ".join(ms)}' for n, (rs, ms) in sorted(sealed.items())]
+    open(artifact + '.seal', 'w').write('\n'.join(lines) + '\n')
+    print(f'RECORDS-SEAL: {artifact}.seal · {len(sealed)} records of {root} · {nrec - len(sealed)} the program\'s own'
+          f' · outside the closure {len(outside)}{" " + " ".join(outside) if outside else ""}')
+    return 1 if outside else 0
+
+def cmd_verify(root, artifact, seal):
+    """VERIFY: the artifact's bytes are the sealed ones, and every sealed record is the root's current record (digest
+    and modules) with fresh stamps (`check`'s rule) — else the artifact is not the root's selection"""
+    bad = []; recs = 0
+    cur_check = {n for n, _ in cmd_check(root, quiet=True)[0]}
+    for line in open(seal):
+        f = line.rstrip('\n').split(' ')
+        if f[0] == 'artifact' and sha(open(artifact, 'rb').read()) != f[1]: bad.append('artifact bytes differ')
+        if f[0] == 'record':
+            recs += 1; n = f[1]; d = def_dir(root, n)
+            if not os.path.exists(os.path.join(d, 'record')): bad.append(f'{n}: deleted'); continue
+            if record_digest(open(os.path.join(d, 'record'), 'rb').read()) != f[2]: bad.append(f'{n}: record changed')
+            ms = [sha(open(os.path.join(d, m['file']), 'rb').read()) for m in read_record(d)['mods']]
+            if ms != f[3:]: bad.append(f'{n}: modules changed')
+            if n in cur_check: bad.append(f'{n}: stale')
+    for x in bad: print(f'RECORDS-UNVERIFIED {x}')
+    print(f'RECORDS-VERIFY: {"VALID" if not bad else "INVALID"} · {recs} sealed records · {len(bad)} problems')
+    return 1 if bad else 0
+
+def cmd_check(root, builder_of_record=None, quiet=False):
+    memo = {}   # a stamp's digest: records.py's stamp rule (stamp_digest: a vs.macros definition's closure, THE MACRO EDGE)
+    cur = {n: stamp_digest(root, n, memo) for n in (read_record(d)['name'] for _, _, d in all_defs(root))}
+    stale = []; doubled = []; untagged = []; unpriced = []; fams = {}; minted = {}; why = []
+    defs = [(d, read_record(d)) for _, _, d in all_defs(root)]
+    kmint = {}
+    for d, r in defs:
+        n = r['name']
+        # the span: a form of its source as the tree holds it now
+        if r['span'] is not None and r['link'] not in KERNEL_LINKS:
+            src = os.path.join(REPO, 'vs', r['source'])
+            if not os.path.exists(src): why.append((n, f'its source {r["source"]} is gone'))
+            elif source_span(r) is None: why.append((n, 'its span matches no form of the current source'))
+        # THE FOLD's kernel-port records (U4.4-S2): held by their span (the defn's bytes in the port; the context's text
+        # is the record's own `context`), `layout kernel` (a port's layout constants are literals in its span, design §2:
+        # a layout change is a span change) and their minter — the builder whose vs.wasm.encode wrote the bodies, named on
+        # its own line below, not the corpus's builder of record (they are no output of the corpus mint)
+        if r['link'] in KERNEL_LINKS:
+            if r.get('layout') != 'kernel': why.append((n, 'a kernel-port record without `layout kernel`'))
+            if r['link'] == 'kernel' and not kernel_span_ok(d, r): why.append((n, 'its span matches no defn of the current port'))
+            if r['link'] == 'kernel-context' and not kernel_context_ok(d, r):
+                why.append((n, 'its context is not the text its span digest names'))
+            if r['link'] == 'kernel-context' and not kernel_port_ok(d, r):
+                why.append((n, f'its port {r["source"]} changed since its records were written (every body is written in the'
+                               f' port\'s whole index space): re-encode the port'))
+            if r['link'] == 'kernel-context':
+                for path in kernel_sources_ok(d): why.append((n, f'its roster source {path} changed since its records were written'))
+            m = parse_minter(open(os.path.join(d, 'record'), 'rb').read()) or ('unknown', [])
+            if len(m[0]) != 64: why.append((n, f'kernel minter {m[0]} is no builder sha256'))
+            kmint[m[0]] = kmint.get(m[0], 0) + 1
+            continue
+        # the layout family: the tag is what its modules bake, by the current families
+        lay = r.get('layout')
+        if lay is None: untagged.append(n)
+        else:
+            offs = {}
+            for _, o in _record_offsets(d, r):
+                for k, v in o.items(): offs[k] = offs.get(k, 0) + v
+            now = layout_family(offs)
+            if now != lay: why.append((n, f'layout tag "{lay}" but its modules bake "{now}"'))
+            for f in now.split(' '):
+                if f.startswith('other='): unpriced.append((n, f))
+                else: fams[f] = fams.get(f, 0) + 1
+        m = parse_minter(open(os.path.join(d, 'record'), 'rb').read(), full=True) or ('unknown', [], [])
+        minted[n] = (m, r['source'])
+    # the evidence: cutoff pairs per source file, divergence pairs anywhere (with a record that shows each)
+    size = {}; cutf = set(); div = {}
+    for n, ((p, cut, dv), src) in minted.items():
+        if p != 'unknown': size[p] = size.get(p, 0) + 1
+        for c in cut: cutf.add((src, frozenset((p, c))))
+        for x in dv: div.setdefault(frozenset((p, x)), n)
+    bor = builder_of_record or (max(sorted(size), key=lambda b: size[b]) if size else None)
+    nbor = 0; equiv = set()
+    for n, ((p, cut, dv), src) in sorted(minted.items()):
+        if p == bor or bor in cut: nbor += 1; continue
+        if p == 'unknown': why.append((n, 'minter unknown')); continue
+        pair = frozenset((p, bor))
+        if pair in div:
+            why.append((n, f'minted by {p[:16]}, which diverged from the tree\'s builder of record {str(bor)[:16]}'
+                           f' (shown by {div[pair]}: same span and dependencies, different output) — re-mint it with'
+                           f' the builder of record')); continue
+        if (src, pair) not in cutf:
+            why.append((n, f'minted by {p[:16]}, unverified: no record of {src} shows it reproducing the output of the'
+                           f' tree\'s builder of record {str(bor)[:16]} (a copied or fresh-root record)')); continue
+        nbor += 1; equiv.add(p)
+    members = [bor] + sorted(equiv)
+    for d, r in defs:
+        bd = os.path.join(d, 'built'); n = r['name']
+        if not os.path.isdir(bd): continue
+        seen = {}
+        for f in os.listdir(bd):
+            dep, dig = f.rsplit('@', 1); dep = unesc(dep); seen.setdefault(dep, []).append(dig)
+        for dep, digs in seen.items():
+            if len(digs) > 1: doubled.append((n, dep))
+            elif dep in cur and digs[0] != cur[dep]: stale.append((n, dep))
+            elif dep not in cur: stale.append((n, dep + ' (deleted)'))
+    for n, f in unpriced: why.append((n, f'bakes an immediate of no current layout family ({f})'))
+    for n in untagged: why.append((n, 'no layout line (back-fill: records.py layout <root>)'))
+    out = print if not quiet else (lambda *a, **k: None)
+    for n, dep in stale: out(f'RECORDS-STALE {n} built against an older {dep}')
+    for n, w in why: out(f'RECORDS-STALE {n}: {w}')
+    for n, dep in doubled: out(f'RECORDS-DOUBLED {n} stamps two versions of {dep} (a merge: recompile)')
+    stale = stale + why
+    if kmint: out(f'RECORDS-CHECK-KERNEL: {sum(kmint.values())} kernel-port records · layout kernel · minter '
+                  + ' '.join(f'{m[:16]} {c}' for m, c in sorted(kmint.items())))
+    out(f'RECORDS-CHECK: definitions {len(cur)} · stale {len({n for n, _ in stale})} · doubled {len(doubled)} · layout '
+        + ' '.join(f'{k} {fams.get(k, 0)}' for k in ('value', 'collection', 'none'))
+        + f' · untagged {len(untagged)} · unpriced {len(unpriced)} · minter {str(bor)[:16]} {nbor}'
+        + (f' (shown equivalent per file: {" ".join(b[:16] for b in members if b != bor)})' if len(members) > 1 else '')
+        + (f' · diverged {" ".join(f"{sorted(x)[0][:16]}/{sorted(x)[-1][:16]}" for x in sorted(div, key=sorted))}' if div else ''))
+    return stale, doubled
+
+def _record_offsets(d, r):
+    """[(module file, {offset: count})] for a record's modules, from their bytes in the tree"""
+    out = []
+    for m in r['mods']:
+        mp = os.path.join(d, m['file'])
+        out.append((m['file'], mem_offsets(open(mp, 'rb').read() if os.path.exists(mp) else b'')))
+    return out
+
+def cmd_layout(root):
+    """the back-fill: every record's `layout` line recomputed from its own modules' bytes (the census rule), written
+    in place of the one it has (or appended); no other byte of `record` changes, so no stamp moves (record_digest)"""
+    n = changed = 0
+    for _, _, d in all_defs(root):
+        rp = os.path.join(d, 'record'); raw = open(rp, 'rb').read().decode('latin1')
+        if read_record(d)['link'] in KERNEL_LINKS: continue   # `layout kernel`, written by toolchain/kernel-records
+        offs = {}
+        for _, o in _record_offsets(d, read_record(d)):
+            for k, v in o.items(): offs[k] = offs.get(k, 0) + v
+        tag = f'layout {layout_family(offs)}'; lines = [l for l in raw.split('\n') if l]
+        at = [i for i, l in enumerate(lines) if l.startswith('layout ')]
+        if at: lines = [tag if i == at[0] else l for i, l in enumerate(lines) if i not in at[1:]]
+        else:   # before the minter line when there is one (record_text's order: layout, then with_minter's line)
+            k = next((i for i, l in enumerate(lines) if l.startswith('minter ')), len(lines)); lines.insert(k, tag)
+        new = '\n'.join(lines) + '\n'
+        n += 1
+        if new != raw: open(rp, 'wb').write(new.encode('latin1')); changed += 1
+    print(f'RECORDS-LAYOUT: {n} records · {changed} rewritten')
+
+def cmd_minter(root, minter):
+    """the back-fill: a `minter <sha>` line on every record that has none (from the receipts; `unknown` when they do
+    not establish it) — a record that already names its minter is left alone"""
+    n = changed = 0
+    for _, _, d in all_defs(root):
+        rp = os.path.join(d, 'record'); raw = open(rp, 'rb').read().decode('latin1'); n += 1
+        if parse_minter(raw) is None:
+            open(rp, 'wb').write((raw + f'minter {minter}\n').encode('latin1')); changed += 1
+    print(f'RECORDS-MINTER: {n} records · {changed} given minter {minter}')
+
+def cmd_census(root):
+    """THE LAYOUT-CONSTANT CENSUS over the tree (the 2026-10-29 method, in this file's walk): per immediate its
+    instructions and modules; per family its modules and RECORDS (a record is valid or stale as a whole)"""
+    imm_i = {}; imm_m = {}; nmod = nmem = nins = 0
+    fam_m = {'value': 0, 'collection': 0}; fam_r = {}; both = []; none = 0; nrec = 0; nzv = 0
+    for _, _, d in all_defs(root):
+        r = read_record(d); nrec += 1; roffs = {}
+        for _, o in _record_offsets(d, r):
+            nmod += 1
+            if not o: continue
+            nmem += 1; nins += sum(o.values())
+            if any(k in o for k in LAYOUT_VALUE if k): nzv += 1
+            for k, v in o.items():
+                imm_i[k] = imm_i.get(k, 0) + v; imm_m[k] = imm_m.get(k, 0) + 1; roffs[k] = roffs.get(k, 0) + v
+            for f, st in (('value', LAYOUT_VALUE), ('collection', LAYOUT_COLLECTION)):
+                if any(k in o for k in st): fam_m[f] += 1
+        tag = layout_family(roffs); fam_r[tag] = fam_r.get(tag, 0) + 1
+        if tag.startswith('value collection'): both.append(r['name'])
+        if tag == 'none': none += 1
+    print(f'LAYOUT-CENSUS: records {nrec} · modules {nmod} · with a load or store {nmem} · load/store instructions {nins}'
+          f' · distinct immediates {len(imm_i)}')
+    for k in sorted(imm_i):
+        fam = 'value' if k in LAYOUT_VALUE else 'collection' if k in LAYOUT_COLLECTION else 'OTHER'
+        print(f'LAYOUT-IMM {k} {fam}: instructions {imm_i[k]} · modules {imm_m[k]}')
+    print(f'LAYOUT-MODULES: value {fam_m["value"]} (a nonzero value offset {nzv}) · collection {fam_m["collection"]}')
+    vr = sum(c for t, c in fam_r.items() if 'value' in t.split(' '))
+    cr = sum(c for t, c in fam_r.items() if 'collection' in t.split(' '))
+    print(f'LAYOUT-RECORDS: value {vr} · collection {cr} · both {len(both)} · none {none} · per tag '
+          + ' · '.join(f'"{t}" {c}' for t, c in sorted(fam_r.items())))
+    for n in both: print(f'LAYOUT-BOTH {n}')
+
+def cmd_family(root, fam):
+    """the records a change to one layout family must re-emit: every record whose `layout` line names it"""
+    out = sorted(read_record(d)['name'] for _, _, d in all_defs(root)
+                 if fam in (read_record(d).get('layout') or '').split(' '))
+    for n in out: print(n)
+    print(f'RECORDS-FAMILY {fam}: {len(out)} records', file=sys.stderr)
+
+def cmd_stats(root, names=None):
+    defs = all_defs(root)
+    if names: want = set(names); defs = [x for x in defs if read_record(x[2])['name'] in want]
+    files = 0; tot = 0; by = {}
+    for _, _, d in defs:
+        for dp, _, fs in os.walk(d):
+            for f in fs:
+                sz = os.path.getsize(os.path.join(dp, f)); files += 1; tot += sz
+                ext = 'stamp' if os.path.basename(dp) == 'built' else (f.rsplit('.', 1)[1] if '.' in f else f)
+                c = by.setdefault(ext, [0, 0]); c[0] += 1; c[1] += sz
+    print(f'RECORDS-STATS: definitions {len(defs)} · files {files} · bytes {tot} · per def {tot / max(1, len(defs)):.0f} B'
+          f' · {files / max(1, len(defs)):.1f} files')
+    for k, (n, b) in sorted(by.items()): print(f'  {k:7s} files {n:6d} bytes {b:10d}')
+    return dict(defs=len(defs), files=files, bytes=tot, by=by)
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if not a: print(__doc__); sys.exit(2)
+    if a[0] == 'write': cmd_write(a[1], a[2], a[3], a[4:])
+    elif a[0] == 'stamps': cmd_stamps(a[1])
+    elif a[0] == 'bundle':
+        tp = '--templates' in a; a = [x for x in a if x != '--templates']
+        cmd_bundle(a[1], a[2], a[3:] if a[3:] and not a[3].startswith('@') else
+                   [l.strip() for l in open(a[3][1:])] if a[3:] else [], templates=tp)
+    elif a[0] == 'stream':
+        ex = None; rest = a[3:]
+        if rest and rest[0].startswith('--session='): ex = rest[0].split('=', 1)[1]; rest = rest[1:]
+        names = [l.strip() for l in open(rest[0][1:])] if rest and rest[0].startswith('@') else rest
+        cmd_stream(a[1], a[2], names, ex)
+    elif a[0] == 'linkstream': cmd_linkstream(a[1], a[2])
+    elif a[0] in ('closure', 'keepset'): cmd_keepset(a[1], a[2], a[4] if len(a) > 4 and a[3] == '--out' else None)
+    elif a[0] == 'restream': cmd_restream(a[1], a[2], a[3], *(a[4:5]))
+    elif a[0] == 'seal': sys.exit(cmd_seal(a[1], a[2], a[3], a[4], a[5] if len(a) > 5 else None))
+    elif a[0] == 'verify': sys.exit(cmd_verify(a[1], a[2], a[3]))
+    elif a[0] == 'check':
+        st, db = cmd_check(a[1], a[3] if len(a) > 3 and a[2] == '--builder-of-record' else None)
+        sys.exit(1 if st or db else 0)
+    elif a[0] == 'stats': cmd_stats(a[1], a[2:] or None)
+    elif a[0] == 'layout': cmd_layout(a[1])
+    elif a[0] == 'census': cmd_census(a[1])
+    elif a[0] == 'family': cmd_family(a[1], a[2])
+    elif a[0] == 'minter': cmd_minter(a[1], a[2])
+    else: print(__doc__); sys.exit(2)

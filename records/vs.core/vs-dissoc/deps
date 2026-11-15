@@ -1,0 +1,8 @@
+=
+apply
+nil?
+type-byte
+vs.core/array-map-dissoc-rest
+vs.core/dissoc-fallback
+vs.core/hm-dissoc-arm
+vs.macros/defn-core

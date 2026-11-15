@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/-vcount
+source src/vs/jit_wasm.vs
+span sha256:dc20409f8a185ee18b6485265e2af6d300f506654dac77b1a632ae0467fb2b44 63
+module fn fn.wasm sha256:b1e4f92274b3253e9f044c70e36b579d3560673bd3a768b2ea370f43e5687266 899 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "count"
+inline vs.jit-wasm/-acc-handle?
+inline vs.jit-wasm/-acc-len
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

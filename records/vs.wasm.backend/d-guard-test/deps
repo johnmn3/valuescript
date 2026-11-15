@@ -1,0 +1,9 @@
+<
+inc
+nil?
+vs.compiler-utils/dsl-list3
+vs.jit-wasm/w5-guard-has?
+vs.macros/defn-core
+vs.macros/or-core
+vs.wasm.backend/d-guard-test-one
+vs.wasm.backend/d-guard-test-str

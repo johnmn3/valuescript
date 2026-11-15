@@ -1,0 +1,2 @@
+DROPDEL: template f14cb5b395a8f557 (2228432 B) · member rows 2934 · records 10 · orphans 2934 · source-absent 0 · dropped 0 · kept by the guard 0 -> the drop list dropdel.txt (0 function(s))
+rc=0

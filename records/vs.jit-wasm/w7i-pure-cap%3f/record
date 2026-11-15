@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w7i-pure-cap?
+source src/vs/jit_wasm.vs
+span sha256:52c938854e4319cbf600316850daf074b065278782adacf95a5d871e090864be 443
+module fn fn.wasm sha256:22d7f7070e6158b88b55dcb0c10dded1594f44c83aad39ad0db6f90bded1ef21 1118 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "kind"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "target"
+leaf fn 4 "vs.jit-wasm/w7i-pure-cap?"
+inline vs.jit-wasm/ir-interop-kind
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

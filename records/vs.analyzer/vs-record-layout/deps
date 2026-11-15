@@ -1,0 +1,15 @@
++
+<
+=
+form-count
+form-nth
+vs.analyzer/accumulator-4
+vs.analyzer/accumulator-5
+vs.analyzer/accumulator-push
+vs.analyzer/align-up
+vs.analyzer/reader-accum-new
+vs.analyzer/vs-prim-size
+vs.analyzer/wit-fields
+vs.analyzer/wit-name
+vs.analyzer/wit-type
+vs.macros/defn-core

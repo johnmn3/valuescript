@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/print-lazy
+source src/vs/core.vs
+span sha256:a860a94b8d458721737f56193b4a85a69c17db5e1d8eec126a1365ea150f84c5 423
+module fn fn.wasm sha256:6824deda68deb081ed3ab7d51f45bc4b1ebb84c5fe901adc873cce6435f2f501 2109 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/lazy-force"
+leaf fn 2 ""
+leaf fn 3 "("
+leaf fn 4 ")"
+leaf fn 5 "vs.core/__vs-strConcat"
+leaf fn 6 "vs.core/vs-pr-str"
+leaf fn 7 " "
+leaf fn 8 "vs.core/print-seq-items"
+inline vs.core/carrier-head
+inline vs.core/lazy-cell?
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

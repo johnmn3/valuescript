@@ -1,0 +1,61 @@
+== fn
+vs-pos 1 relative
+357 2 2 34 2 59
+366 2 2 15 2 70 vs.macros/-leg-field-impls*
+368 2 -13 18 -13 25
+385 2 2 3 6 70
+387 2 -12 22 -12 51
+404 2 3 5 6 69 vs.macros/-list3
+406 2 4 25 4 38 vs.macros/-kw
+411 2 -16 5 -8 26
+415 2 4 25 4 38 vs.macros/-kw
+422 2 4 18 6 67 vs.macros/-acc6
+424 2 5 25 5 43 vs.macros/-kw
+440 2 4 18 6 67 vs.macros/-acc6
+442 2 5 69 5 76 vs.macros/-acc0
+449 2 5 58 5 84 vs.macros/-acc-into
+633 2 -10 54 -10 73 vs.macros/-make-vector
+834 2 -37 3 -28 70
+843 2 -10 54 -10 73 vs.macros/-make-vector
+845 2 -34 7 -28 68
+914 2 -32 19 -32 31 vs.macros/-sym
+981 2 -34 7 -28 68
+1016 2 -10 54 -10 73 vs.macros/-make-vector
+1027 2 4 18 6 67 vs.macros/-acc6
+1029 2 6 25 6 40 vs.macros/-kw
+1045 2 4 18 6 67 vs.macros/-acc6
+1047 2 6 41 6 66
+1056 2 4 18 6 67 vs.macros/-acc6
+1058 2 -37 11 -37 47
+1104 2 4 18 6 67 vs.macros/-acc6
+1122 2 4 7 6 68 vs.macros/-make-map
+1343 2 -115 5 -115 25
+1347 2 -114 5 -114 37
+1356 2 4 7 6 68 vs.macros/-make-map
+1364 2 -114 5 -114 37
+1394 2 4 7 6 68 vs.macros/-make-map
+1399 2 -113 5 -113 31
+1402 2 4 7 6 68 vs.macros/-make-map
+1411 2 -112 5 -112 27
+1419 2 -113 5 -113 31
+1428 2 -112 5 -112 27
+1443 2 4 7 6 68 vs.macros/-make-map
+1516 2 3 5 6 69 vs.macros/-list3
+1652 2 -112 5 -112 27
+1661 2 3 5 6 69 vs.macros/-list3
+1688 2 -236 5 -236 26 vs.macros/-val-eq
+1700 2 3 5 6 69 vs.macros/-list3
+1713 2 -313 53 -313 130
+1718 2 3 5 6 69 vs.macros/-list3
+1744 2 -313 53 -313 130
+1786 2 -238 50 -238 74 vs.macros/-val-eq
+1792 2 -109 5 -109 38
+1825 2 -238 50 -238 74 vs.macros/-val-eq
+1827 2 -108 5 -108 41
+1833 2 -238 50 -238 74 vs.macros/-val-eq
+1847 2 -108 5 -108 41
+1859 2 -238 50 -238 74 vs.macros/-val-eq
+1875 2 -107 5 -107 57
+1878 2 -238 50 -238 74 vs.macros/-val-eq
+1935 2 3 5 6 69 vs.macros/-list3
+1946 0 0 0 0 0

@@ -1,0 +1,24 @@
+vs-record 1
+name vs.jit-wasm/w5-normalize-float-box
+source src/vs/jit_wasm.vs
+span sha256:aeccb0ec757a8787c316b47d20c6d47dc550d8aeb179199494c5012c7744c7ab 1311
+module fn fn.wasm sha256:e9908d20e2e243f2692f65bc7ab5d171d8399d4d483f800003f3b459a1cb4672 1388 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.jit.wasm-builder/local-tee"
+leaf fn 2 "vs.jit.wasm-builder/memory-size"
+leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 4 "vs.jit.wasm-builder/i32-mul"
+leaf fn 5 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 6 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 7 "vs.jit.wasm-builder/local-get"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 9 "vs.jit.wasm-builder/i32-load"
+leaf fn 10 "vs.jit.wasm-builder/i32-const"
+leaf fn 11 "vs.jit.wasm-builder/i32-eq"
+leaf fn 12 "vs.jit.wasm-builder/f64-convert-i32-s"
+leaf fn 13 "vs.jit-wasm/wh-fi-box-f64"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 16 "\x02:ok"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

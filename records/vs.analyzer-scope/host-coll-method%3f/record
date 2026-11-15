@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer-scope/host-coll-method?
+source src/vs/analyzer_scope.vs
+span sha256:3ee84ddf671a26ce7abc4a1907288e2b02ed3f5b23f2c5caad870c0886f532ac 71
+module fn fn.wasm sha256:923d5b01125075b23c414c9d2efcda609ec2575529b7cc9c85208bbbb6d04dcb 574 kind=1
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 "nth"
+leaf fn 3 "get"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

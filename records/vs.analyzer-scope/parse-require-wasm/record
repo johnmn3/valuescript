@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer-scope/parse-require-wasm
+source src/vs/analyzer_scope.vs
+span sha256:1be24b36b51aae38b3ed95b20e1b9ec7099710ab459cebc00768ba6fef92ebed 1672
+module fn fn.wasm sha256:387d4648b8a371989d0d6c7b60c5535b970712b6da54cbbd14d18fe43ce5a6a9 3902 kind=1
+leaf fn 0 "scope-form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "greater-than"
+leaf fn 3 "."
+leaf fn 4 "str"
+leaf fn 5 ":require-wasm "
+leaf fn 6 " \xe2\x80\x94 missing :from \"path.wasm\""
+leaf fn 7 "vs.analyzer-scope/sc-throw!"
+leaf fn 8 ""
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.analyzer-scope/nsc-add-alias!"
+leaf fn 11 "vs.analyzer-scope/nsc-add-wasm-module!"
+leaf fn 12 "name"
+leaf fn 13 "as"
+leaf fn 14 "vs.analyzer-scope/sc-to-str"
+leaf fn 15 "from"
+leaf fn 16 "bind"
+leaf fn 17 "vs.analyzer-scope/sc-or-null"
+leaf fn 18 "memory"
+inline vs.analyzer-scope/-truthy-str?
+inline vs.analyzer-scope/ns-qual-name
+inline vs.analyzer-scope/sym-or-str
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

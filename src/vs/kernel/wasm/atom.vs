@@ -1,0 +1,328 @@
+;; atom.vs — seqlock CAS swap primitive.
+;;
+;; Implements invariant F's transactional-swap protocol: the
+;; `ATOM` slab block holds a seqlock-protected 64-B slot (EXTCID_CORE)
+;; referencing the atom's current value. Writers CAS a version
+;; counter from (v, clear) → (v, WIP) → (v+2, clear), with the
+;; 64-byte slot rewritten in place between the two CAS's.
+;; Readers double-read the version around the slot copy and
+;; retry on WIP or on a version mismatch.
+;;
+;; Single value slot (ExtCID v3, aegis/docs/extcid-v3/FORMAT.md §2.1: the
+;; value's core, written by eve.vs slot_store_root) with direct $data
+;; writes — no env/scratch memory anywhere, and no two-slot staging.
+;;
+;; ATOM block layout (class 5 = 128 B; 96 B used — ATOM_CLASS_IDX):
+;;
+;;   off 0..15    type_cid      16 B   — ATOM_CID (not assigned yet:
+;;                                        no eve.vs registry entry).
+;;                                        atom_alloc leaves this zero.
+;;   off 16..19   version_seq    4 B   — atomic i32. Bit 0 = WIP.
+;;                                        Writers bump by 2 per commit
+;;                                        so bit 0 toggles from 0 → 1
+;;                                        (WIP) → 0 (committed).
+;;   off 20..23   epoch          4 B   — atomic i32. Monotonic per-atom
+;;                                        counter; readers pin this
+;;                                        for invariant-F phase 1.
+;;                                        Both words sit in block bytes (class (d) under K1): every
+;;                                        access goes through ks.vs ks_atomic_load32/store32/cas32,
+;;                                        which keep the atomic and translate the keystream domain
+;;                                        (U5.1: a raw atomic reads ciphertext after ks_migrate).
+;;   off 24..87   current slot  64 B   — seqlock-protected single slot
+;;                                        holding the atom's current
+;;                                        value's core (EXTCID_CORE).
+;;   off 88..91   aux word 0     4 B   — ATOM_AUX0_OFF: the atom's meta map (watches, validator) — written by
+;;                                        runtime.vs runtime_atom / program_runtime.vs kamset, read by tally.vs
+;;   off 92..95   aux word 1     4 B   — ATOM_AUX1_OFF: the program runtime's mark / init word
+;;   off 96..127  (slack)       32 B   — class rounding.
+;;
+;; Properties the primitive must hold (a gate-test plan):
+;;
+;;   1. atom_alloc round-trip: alloc an atom with a well-known
+;;      64-byte pattern as initial_extcid; atom_deref should copy
+;;      those exact 64 bytes back out. version_seq and epoch should
+;;      both be 0.
+;;   2. Single-threaded CAS: expected == current → atom_cas returns
+;;      1, version_seq = 2 (bit 0 clear, bump of 2), payload updated.
+;;      expected != current → returns 0, no mutation, version_seq
+;;      unchanged.
+;;   3. Seqlock-reader correctness: while a writer holds WIP (bit 0
+;;      set between the two CAS's), an interleaved atom_deref must
+;;      either spin-retry or time out with ok? = 0 — it must NEVER
+;;      publish a torn 64-byte read. Drive this with a harness that
+;;      interleaves the writer's phase-2 CAS with a reader, using a
+;;      harness helper to hold the WIP state.
+;;   4. Concurrent CAS correctness: N host threads racing to CAS the
+;;      same atom from (some shared-read expected) to (new) must
+;;      yield exactly one commit; losers see 0 and the atom's
+;;      current_extcid is byte-identical to the winner's new_extcid.
+;;      Post-condition: version_seq = 2 (exactly one commit).
+;;   5. Repeated swap epoch coherence: after 100 commits, version_seq
+;;      = 200 (200 atomic bumps of 2 — note epoch is independent and
+;;      not bumped by atom_cas; epoch bumps belong to the wider
+;;      swap_and_retry / deftype invocation path).
+;;   6. Bounded-retry timeout: drive a permanent-WIP scenario and
+;;      assert atom_deref returns 0 after exactly ATOM_DEREF_RETRY_CAP
+;;      attempts (2^30; it was 64 until the L04 pinned-read race, see the
+;;      cap's comment) — the wedged-writer backstop.
+;;
+;; Note: The `type_cid` slot is intentionally zero-valued. Once eve.vs
+;; defines an ATOM_CID, atom_alloc can grow a type_cid_off parameter
+;; and route through alloc_typed_block. Until then, callers that need
+;; the type-CID written can do so manually post-alloc.
+;;
+
+(ns vs.kernel.wasm.atom {:vs/lang true})
+
+(def body
+  '[
+     ;; ============================================================
+     ;; ATOM block field offsets (relative to atom_off)
+     ;; ============================================================
+
+     (wasm/global ATOM_TYPE_CID_OFF   0)
+     (wasm/global ATOM_VERSION_OFF    16)
+     (wasm/global ATOM_EPOCH_OFF      20)
+     (wasm/global ATOM_EXTCID_OFF     24)
+
+     ;; the slot is EXTCID_CORE bytes (extcid.vs); the two aux words follow it
+     (wasm/global ATOM_AUX0_OFF       88)    ;; ATOM_EXTCID_OFF + EXTCID_CORE
+     (wasm/global ATOM_AUX1_OFF       92)
+     (wasm/global ATOM_BLOCK_SIZE     96)    ;; logical size
+     (wasm/global ATOM_CLASS_IDX      5)     ;; 128 B class; ATOM uses 96 — 32 B slack
+     ;; The digest band inside the slot: EXTCID_SHA_OFF .. +32, the SHA-256 content commitment (extcid.vs, FORMAT.md
+     ;; §2.1). atom_cas compares this band only (main's merkle-phase5, plan §7): the digest is the root's identity — the
+     ;; remaining bands are addressing (0..21), the version and FLAGS, which describe the same block. An atom's slot
+     ;; always carries a genuine content image here (eve.vs slot_store_root: the page CID and the content image always),
+     ;; so the band is never a placeholder.
+     (wasm/global ATOM_EXTCID_DIGEST_SIZE 32)
+
+     ;; WIP bit layout — bit 0 of version_seq. Writers set it during
+     ;; phase-3 payload overwrite; clearing it requires a successful
+     ;; second CAS that bumps version_seq by 2 (keeping bit 0 clear
+     ;; in the committed state).
+     (wasm/global ATOM_WIP_BIT        1)
+
+     ;; Bounded retry caps — a backstop against a WEDGED writer (one that died holding WIP), never a contention bound.
+     ;; ATOM_DEREF_RETRY_CAP was 64 and every spin on a set WIP bit cost one try, so a reader that met a writer inside its 256-B copy
+     ;; (a window of tens of nanoseconds, or a descheduled writer's tens of milliseconds) timed out in under a microsecond and answered 0
+     ;; with the destination UNWRITTEN. The runtime's readers do not check it -- program_runtime.vs katom_now (rt-atom-peek, the read of every
+     ;; swap!, aset and aget), kwrite's derefs, runtime.vs runtime_deref, which documents "atom_deref re-loops internally" -- so the stale bytes
+     ;; of the unzeroed class-6 staging block at +16 were read as the atom's value: a version pointer left by an earlier read, possibly a
+     ;; reclaimed block (L04 pinned-read race, 2026-10-16; vs/wasm-threads/tests/kernel_direct_pin_retire_threads.py: 1-2 bad reads in
+     ;; ~1,500-11,000, 0 of 635,661 once the deref is retried to success). Every retry other than a WIP spin is another thread's committed
+     ;; write (lock-free progress), and a WIP spin ends when its writer's copy does, so the cap is 2^30 tries (seconds of spinning).
+     (wasm/global ATOM_DEREF_RETRY_CAP 1073741824)
+     (wasm/global ATOM_CAS_RETRY_CAP   64)
+
+     ;; ============================================================
+     ;; atom_alloc(initial_extcid_off) → atom_off
+     ;;
+     ;; Allocate a fresh ATOM block in ATOM_CLASS_IDX. Initialize:
+     ;;   - version_seq = 0 (no WIP, no commits yet)
+     ;;   - epoch       = 0
+     ;;   - current slot = EXTCID_CORE (64) B copied from data[initial_extcid_off..]
+     ;;
+     ;; Does NOT write type_cid — that slot stays zero (eve.vs defines
+     ;; no ATOM_CID). TODO: route through
+     ;; alloc_typed_block(ATOM_CLASS_IDX, ATOM_CID_OFF_IN_REGISTRY)
+     ;; once an ATOM type-def is registered.
+     ;;
+     ;; Returns the absolute atom_off in $data, or a negative error
+     ;; code propagated from alloc_block (<0 = allocation failure).
+     ;; ============================================================
+
+     ;; THE PUBLISH REFUSAL (Act 5 Phase 1, tally.vs tally_refuse_transient): an atom's slot is a published place, so the
+     ;; value an atom is made with, and every value atom_cas installs, must be no transient's own block (TRANSIENT traps) —
+     ;; a transient is published only after persistent!. The value is the slot's INNER_OFFSET (@+16); a slot naming no
+     ;; managed block reads no descriptor and passes. kwrite / kcas (program_runtime.vs) and tally_atom_cas reach it here.
+     (wasm/defn atom_alloc [initial_extcid_off]
+       (wasm/let [atom_off :- :i32 0]
+         (wasm/drop (tally_refuse_transient (wasm/i32-load (wasm/+ initial_extcid_off (wasm/global-get EXTCID_INNER_OFF)) :memory data)))
+         (wasm/set! atom_off (alloc_block (wasm/global-get ATOM_CLASS_IDX)))
+         (wasm/when (wasm/< atom_off 0) (wasm/return atom_off))
+         ;; type_cid slot: leave zero. TODO: write ATOM_CID.
+         ;; version_seq = 0 — use atomic-store for the publishing
+         ;; fence so any concurrent reader that finds this atom via
+         ;; a freshly-committed parent sees a well-defined version.
+         (ks_atomic_store32 (wasm/+ atom_off (wasm/global-get ATOM_VERSION_OFF))
+                         0)
+         (ks_atomic_store32 (wasm/+ atom_off (wasm/global-get ATOM_EPOCH_OFF))
+                         0)
+         ;; Copy the initial 64-B slot into the current slot.
+         ;; Plain memory.copy is safe here: no reader can observe the
+         ;; atom until atom_alloc returns and the caller publishes
+         ;; atom_off through a committed slab ref.
+         (wasm/memory-copy (wasm/+ atom_off (wasm/global-get ATOM_EXTCID_OFF))
+                        initial_extcid_off
+                        (wasm/global-get EXTCID_CORE)
+                        :memory data)
+         atom_off))
+
+     ;; atom_alloc_root(v) → atom_off — atom_alloc with its first slot written in place (slot_store_root, every byte of
+     ;; the slot), not copied from a caller's image: the tally's atoms (tally.vs tally_atom_new — a scope atom at every
+     ;; scope's open) skip the 64-B image block's alloc and free (L24 R6). <0 on allocation failure
+     (wasm/defn atom_alloc_root [v]
+       (wasm/let [atom_off :- :i32 0]
+         (wasm/drop (tally_refuse_transient v))   ;; THE PUBLISH REFUSAL (atom_alloc's note)
+         (wasm/set! atom_off (alloc_block (wasm/global-get ATOM_CLASS_IDX)))
+         (wasm/when (wasm/< atom_off 0) (wasm/return atom_off))
+         (ks_atomic_store32 (wasm/+ atom_off (wasm/global-get ATOM_VERSION_OFF)) 0)
+         (ks_atomic_store32 (wasm/+ atom_off (wasm/global-get ATOM_EPOCH_OFF)) 0)
+         (slot_store_root (wasm/+ atom_off (wasm/global-get ATOM_EXTCID_OFF)) v)
+         atom_off))
+
+     ;; ============================================================
+     ;; atom_read_epoch(atom_off) → i32
+     ;;
+     ;; Atomic-load of the atom's epoch counter. Caller pins this
+     ;; value for invariant-F phase 1 (read-register on an epoch).
+     ;; This primitive does NOT bump the epoch — that's the caller's
+     ;; responsibility via a later atomic-rmw-add.
+     ;;
+     ;; ============================================================
+
+     (wasm/defn atom_read_epoch [atom_off]
+       (ks_atomic_load32 (wasm/+ atom_off (wasm/global-get ATOM_EPOCH_OFF))))
+
+     ;; ============================================================
+     ;; atom_deref(atom_off, out_extcid_off) → ok?
+     ;;
+     ;; Seqlock-protected read. Copies EXTCID_CORE (64) B from the atom's
+     ;; current slot to data[out_extcid_off..]. The seqlock
+     ;; pattern:
+     ;;
+     ;;   loop (bounded by ATOM_DEREF_RETRY_CAP):
+     ;;     v1 ← atomic-load version_seq
+     ;;     if WIP-bit set → retry
+     ;;     memory-copy extcid bytes
+     ;;     v2 ← atomic-load version_seq
+     ;;     if v1 == v2 → return 1 (consistent snapshot)
+     ;;     else → retry (writer commit landed under us)
+     ;;
+     ;; Returns 1 on success, 0 on bounded-retry timeout (caller
+     ;; should back off or escalate). The 64 B at out_extcid_off
+     ;; is only guaranteed stable on success; on timeout the
+     ;; contents are undefined.
+     ;; ============================================================
+
+     (wasm/defn atom_deref [atom_off out_extcid_off]
+       (wasm/let [ver_ptr :- :i32 (wasm/+ atom_off (wasm/global-get ATOM_VERSION_OFF))
+               src    :- :i32 (wasm/+ atom_off (wasm/global-get ATOM_EXTCID_OFF))
+               v1     :- :i32 0
+               v2     :- :i32 0
+               tries  :- :i32 0]
+         (wasm/block done
+           (wasm/loop retry
+             (wasm/br-if done (wasm/>=u tries (wasm/global-get ATOM_DEREF_RETRY_CAP)))
+             (wasm/set! tries (wasm/+ tries 1))
+             (wasm/set! v1 (ks_atomic_load32 ver_ptr))
+             ;; WIP? spin-retry (without busy-looping — we bump tries).
+             (wasm/when (wasm/bit-and v1 (wasm/global-get ATOM_WIP_BIT))
+               (wasm/br retry))
+             ;; Copy the 64-B slot directly to caller's destination
+             ;; in $data. No scratch, no intermediate buffer.
+             (wasm/memory-copy out_extcid_off src
+                            (wasm/global-get EXTCID_CORE)
+                            :memory data)
+             (wasm/set! v2 (ks_atomic_load32 ver_ptr))
+             ;; Consistent iff version unchanged across the copy.
+             (wasm/when (wasm/= v1 v2) (wasm/return 1))
+             (wasm/br retry)))
+         0))
+
+     ;; ============================================================
+     ;; atom_cas(atom_off, expected_extcid_off, new_extcid_off) → committed?
+     ;;
+     ;; Compare-and-swap over the atom's seqlocked payload:
+     ;;
+     ;;   1. Read version_seq. Bail if WIP (another writer owns it).
+     ;;   2. Compare the current ExtCID's digest band against the
+     ;;      expected one (bytes 32..63 — the SHA-256 content
+     ;;      commitment). An equal-but-rebuilt root, same content
+     ;;      under a different minting, is the same root to CAS;
+     ;;      on commit the full 64 B slot is overwritten anyway.
+     ;;   3. CAS version_seq (v) → (v | WIP_BIT). If CAS fails,
+     ;;      someone else won the race; return 0.
+     ;;   4. Overwrite the current slot with the 64 B at new_extcid_off
+     ;;      via direct memory-copy (we hold WIP exclusively).
+     ;;   5. CAS version_seq (v | WIP_BIT) → (v + 2). The +2 keeps
+     ;;      bit 0 clear (committed state). This CAS MUST succeed —
+     ;;      we hold WIP and no other writer can have changed it.
+     ;;      On the pathological case where it doesn't (memory
+     ;;      corruption), we return 0 rather than leaving WIP stuck.
+     ;;
+     ;; Returns 1 on commit, 0 on:
+     ;;   - another writer holds WIP,
+     ;;   - the expected digest doesn't match current,
+     ;;   - the WIP-acquire CAS loses the race,
+     ;;   - (pathological) the WIP-release CAS fails.
+     ;;
+     ;; The digest-band compare is intentionally scalar here (32
+     ;; bytes). A SIMD-accelerated variant is a future drop-in —
+     ;; measured by the ExtCID-equality benchmark before replacement.
+     ;; ============================================================
+
+     ;; extcid_digest_equal(a_off, b_off) → 1 if the two ExtCIDs'
+     ;; 32-byte digest bands (bytes 32..63 of each: EXTCID_SHA_OFF) match, else 0.
+     ;; Scalar byte-by-byte compare against $data. This is the CAS
+     ;; identity check: the digest is the content commitment, so two
+     ;; ExtCIDs differing only outside the band name the same root.
+     (wasm/defn- extcid_digest_equal [a_off b_off]
+       (wasm/let [i :- :i32 0
+               ba :- :i32 0
+               bb :- :i32 0]
+         (wasm/block diff
+           (wasm/loop scan
+             (wasm/br-if diff (wasm/>=u i (wasm/global-get ATOM_EXTCID_DIGEST_SIZE)))
+             (wasm/set! ba (wasm/i32-load8-u (wasm/+ (wasm/+ a_off (wasm/global-get EXTCID_SHA_OFF)) i) :memory data))
+             (wasm/set! bb (wasm/i32-load8-u (wasm/+ (wasm/+ b_off (wasm/global-get EXTCID_SHA_OFF)) i) :memory data))
+             (wasm/when (wasm/not= ba bb) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br scan)))
+         1))
+
+     (wasm/defn atom_cas [atom_off expected_extcid_off new_extcid_off]
+       (wasm/let [ver_ptr    :- :i32 (wasm/+ atom_off (wasm/global-get ATOM_VERSION_OFF))
+               cur_extcid :- :i32 (wasm/+ atom_off (wasm/global-get ATOM_EXTCID_OFF))
+               v          :- :i32 0
+               wip        :- :i32 0
+               prev       :- :i32 0
+               commit     :- :i32 0]
+         ;; THE PUBLISH REFUSAL (atom_alloc's note): the value this CAS would install, if it is TRANSIENT, traps
+         (wasm/drop (tally_refuse_transient (wasm/i32-load (wasm/+ new_extcid_off (wasm/global-get EXTCID_INNER_OFF)) :memory data)))
+         ;; Phase 1: read version_seq; bail on WIP held by another writer.
+         (wasm/set! v (ks_atomic_load32 ver_ptr))
+         (wasm/when (wasm/bit-and v (wasm/global-get ATOM_WIP_BIT)) (wasm/return 0))
+         ;; Phase 2: compare the current ExtCID's digest band against expected.
+         (wasm/when (wasm/zero? (extcid_digest_equal cur_extcid expected_extcid_off))
+           (wasm/return 0))
+         ;; Phase 3: acquire WIP via CAS v → v | WIP_BIT.
+         (wasm/set! wip (wasm/bit-or v (wasm/global-get ATOM_WIP_BIT)))
+         (wasm/set! prev (ks_atomic_cas32 ver_ptr v wip))
+         (wasm/when (wasm/not= prev v) (wasm/return 0))
+         ;; Phase 4: we own WIP — overwrite the 64-byte slot.
+         ;; Concurrent readers will either see v (pre-WIP, copy-then-
+         ;; check fails → retry) or v|WIP (skip copy, retry). No
+         ;; reader publishes a torn snapshot.
+         (wasm/memory-copy cur_extcid new_extcid_off
+                        (wasm/global-get EXTCID_CORE)
+                        :memory data)
+         ;; Phase 5: release WIP + bump by 2 via CAS (v|WIP) → (v+2).
+         (wasm/set! commit (wasm/+ v 2))
+         (wasm/set! prev (ks_atomic_cas32 ver_ptr wip commit))
+         ;; We held WIP exclusively, so the CAS must land. If it
+         ;; doesn't, something external corrupted version_seq; return 0
+         ;; rather than leaving WIP stuck. Caller's retry loop picks it
+         ;; up; swap_and_retry bounds the retry count.
+         (wasm/when (wasm/not= prev wip) (wasm/return 0))
+         1))
+
+     ;; ============================================================
+     ;; Exports — public atom surface.
+     ;;
+     ;; atom_alloc / atom_deref / atom_cas / atom_read_epoch are the
+     ;; four primitives every higher tier uses; swap_and_retry lives
+     ;; in helpers.vs (it wraps atom_cas in a bounded retry loop).
+     ;; ============================================================
+   ])

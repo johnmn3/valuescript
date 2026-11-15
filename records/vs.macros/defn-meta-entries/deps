@@ -1,0 +1,13 @@
++
+-
+<
+=
+reader-keyword?
+vs.form-runtime/formCount
+vs.macros/-fnth
+vs.macros/-form-into
+vs.macros/-vec0
+vs.macros/-vec2
+vs.macros/and-core
+vs.macros/defn-core
+vs.reader/keyword-ns

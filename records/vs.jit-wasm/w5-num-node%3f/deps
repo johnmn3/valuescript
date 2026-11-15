@@ -1,0 +1,12 @@
+=
+>=
+vs.jit-wasm/ir-lit-kind
+vs.jit-wasm/ir-local-slot
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w5-env-get
+vs.jit-wasm/w5-num-call?
+vs.jit-wasm/w5-nummark
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

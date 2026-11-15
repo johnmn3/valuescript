@@ -1,0 +1,7 @@
+<
+>
+inc
+vs.jit.runtime-abi/arity-count
+vs.jit.runtime-abi/arity-nth
+vs.jit.runtime-abi/param-count
+vs.macros/defn-core

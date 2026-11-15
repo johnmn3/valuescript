@@ -1,0 +1,11 @@
++
+<
+=
+vs.core/prog--=
+vs.core/prog--nth--2
+vs.core/prog-h-coll-count
+vs.core/prog-h-hier-assignable?
+vs.core/prog-h-hier-class?
+vs.core/prog-h-hier-has?
+vs.core/prog-h-pred-vec?
+vs.macros/defn-core

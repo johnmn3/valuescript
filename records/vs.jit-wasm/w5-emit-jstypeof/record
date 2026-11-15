@@ -1,0 +1,28 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-jstypeof
+source src/vs/jit_wasm.vs
+span sha256:49e5b041a0b4e71d167a2d9700fb04e12ef2584e505fff38d7dc448f613c43e5 1746
+module fn fn.wasm sha256:7878011af8c86c549eff0ffa0b9d4c3892737a78126e35f39d5aefa12d0ca920 1307 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-eq-emit-bad?"
+leaf fn 3 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 4 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 5 "vs.jit-wasm/-wcoff"
+leaf fn 6 "vs.jit-wasm/wu-fi-d1"
+leaf fn 7 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 9 "vs.jit-wasm/w5-eq-emit-word-eq"
+leaf fn 10 "number"
+leaf fn 11 "vs.jit-wasm/wasm-intern-str"
+leaf fn 12 "vs.jit.wasm-builder/i32-const"
+leaf fn 13 "string"
+leaf fn 14 "vs.jit.wasm-builder/i32-or"
+leaf fn 15 "boolean"
+leaf fn 16 "object"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 18 "vs.jit-wasm/w6-mt-host"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-emit-jstype-host-leg
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

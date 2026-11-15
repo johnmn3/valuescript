@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer-scope/sc-closed-over-at
+source src/vs/analyzer_scope.vs
+span sha256:d1e66264d768d16c85a33c3f7c492408321a7ebb2e7366c0610f1eeacdafe153 98
+module fn fn.wasm sha256:2d8ca17ab029d8e4e8da49334efdb567629c98b3a661ad97f28b3fbd4f3649bd 759 kind=1
+leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 1 "sc: not a Scope (no SFRAME)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+inline vs.analyzer-scope/-sf
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

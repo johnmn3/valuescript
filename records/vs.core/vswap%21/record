@@ -1,0 +1,9 @@
+vs-record 1
+name vs.core/vswap!
+source src/vs/core.vs
+span sha256:c045b2cfc16992ba6f51a7b945c956a5b0ce717bf318a5c3ce4a72bb832e590e 214
+module fn fn.wasm sha256:cff157a3a066980dc77c4792d861407e40952fa538b3e743e4ecccafa343dcca 554 kind=1
+leaf fn 0 "vs.core/prog--swap!--2"
+leaf fn 1 "vs.core/prog-h-state-swapn"
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

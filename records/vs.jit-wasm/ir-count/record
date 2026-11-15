@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/ir-count
+source src/vs/jit_wasm.vs
+span sha256:3e4d441607f533118c3b7c37ff8efe2c7d551c9ca36b83b7cd3e4038cf0ff4b6 65
+module fn fn.wasm sha256:fa06eada0df2c86ce42db9b1f6e058202d9c7a0f4b416c20b5356f8742c71e25 1029 kind=1
+leaf fn 0 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 1 "values-equal"
+inline vs.jit-wasm/-ir-slab-count
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

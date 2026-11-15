@@ -1,0 +1,8 @@
+<
+count
+inc
+vs.core/rt-str-byte-at
+vs.macros/defn-core
+vs.macros/when-core
+vs.wasm.encode/od-leaf
+vs.wasm.encode/od-put8

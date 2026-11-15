@@ -1,0 +1,11 @@
+#{} => ceacdb5e1b4c43208a13b4784358bd962e1daa284f492ff62915b6659d6077b0 1
+#{2 3 1} => 13f4aeb70bc5a075551a2db84d013c095884c742f52a960f7c8ceca5f1290bf4 2
+#{33 12 28 11 32 21 15 3 19 7 29 35 13 27 18 24 20 5 23 25 6 37 34 2 22 16 14 38 36 26 39 30 10 8 9 4 1 17 31 0} => 98d4b9249752d873bb22d73755a60e488c47e6f1d46a73b134ef49c9db25dc56 14
+#{"a" "bb" "ccc"} => 4a6254f56902f5ce43027b97724e91c7e68ff817ece398581181a56d45c499e9 6
+#{:a :b/c sym} => 058dc4ba77d505c0ede6040c2c06b13f4cd8127d6ac711500c77d043e5ce6ebb 5
+[#{1} #{}] => 503c2b425a47b03843e577b3e9fe6a076b1154ac60e0a1d736e90cb352a5894b 5
+{:s #{:x}} => 41d4ae661c3bd31af16d1cbf48f9625572f654f4d573c5e34fdfd820b8db9f2d 5
+#{[1 2] [3]} => UNENCODABLE codec: a key that is not a string, keyword, symbol or number
+#{1.5 2 2147483648} => ae47779deecb455fd12550ebba00cbca6da98d4322c8e9efdaa3bb6e6781b3d5 2
+#{#{1} #{2}} => UNENCODABLE codec: a key that is not a string, keyword, symbol or number
+#{nil false} => UNENCODABLE codec: a key that is not a string, keyword, symbol or number

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit.wasm-builder/local-set
+source src/vs/jit/wasm_builder.vs
+span sha256:0e2652e43d7e6a68a0268735d02a605dcc349f4e3fd502a54737d7d5056ddcbd 88
+module fn fn.wasm sha256:49aad161372219866acdb4c002b6f035edd12a46715aa8f448601426a48f985c 768 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:ok"
+inline vs.jit.wasm-builder/wasm-buffer-uleb
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,7 @@
+== fn
+vs-pos 1 relative
+339 2 1 40 1 66 vs.core/prog--thread-bound?--1
+530 2 1 36 1 100
+532 2 1 67 1 93 vs.core/prog--thread-bound?--1
+643 2 1 36 1 100
+649 0 0 0 0 0

@@ -1,0 +1,5 @@
+vs.analyzer-scope/-nameset-add
+vs.analyzer-scope/-nx
+vs.analyzer-scope/frame-set-slot-offset
+vs.analyzer-scope/frame-slot-offset
+vs.macros/defn-core

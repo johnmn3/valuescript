@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/prog--sort-by--2
+source src/vs/core.vs
+span sha256:e3d8a18b3b4e1493a6f1ec9729afd02b738a0389e4244edc1d191e2e173340b4 103
+module fn fn.wasm sha256:ff555289bcd40da943ba5e359cd77fb9297bc770d5862676533bba579152c375 449 kind=1
+module clo-6ce4dd6045e7a01c clo-6ce4dd6045e7a01c.wasm sha256:ba04517ce3bd112f58018a865bbd28c4d578a482fd7afe30a37cbd5e78c77238 372 kind=1 cid=clo-6ce4dd6045e7a01c capc=2 argc=0
+leaf fn 0 "clo-6ce4dd6045e7a01c"
+leaf fn 1 "clojure.lang.ArraySeq"
+leaf fn 2 "vs.core/lazy-seq-named"
+leaf clo-6ce4dd6045e7a01c 0 "vs.core/rt-nil"
+leaf clo-6ce4dd6045e7a01c 1 "vs.core/rt-sort"
+layout none
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

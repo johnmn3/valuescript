@@ -1,0 +1,8 @@
+<
+=
+vs.core/prog-h-lzcount
+vs.core/prog-h-lzpartition
+vs.core/prog-h-lzpartvec
+vs.core/rt-vcount
+vs.core/rt-vec?
+vs.macros/defn-core

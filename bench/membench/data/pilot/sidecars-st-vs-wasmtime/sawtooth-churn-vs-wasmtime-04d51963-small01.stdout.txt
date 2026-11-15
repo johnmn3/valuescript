@@ -1,0 +1,13 @@
+/home/john/.local/bin/wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 sawtooth-churn.wasm -- 6 2000
+
+
+--------------------------------------------------------------------------------
+
+
+round 0 retained 398 words 4342 checksum 7cf21b45
+round 1 retained 393 words 4587 checksum e8464051
+round 2 retained 380 words 5052 checksum feb50b1b
+round 3 retained 394 words 4515 checksum 040e130e
+round 4 retained 394 words 4354 checksum 6c22fa38
+round 5 retained 383 words 3975 checksum f9b6a799
+done rounds=6 objects=12000

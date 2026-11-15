@@ -1,0 +1,12 @@
+vs.jit-wasm/call-arg
+vs.jit-wasm/w5-emit-jstype-host-leg
+vs.jit-wasm/w5-eq-emit-bad?
+vs.jit-wasm/w5-eq-emit-word-eq
+vs.jit-wasm/w6-mt-host
+vs.jit-wasm/wasm-intern-str
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-or
+vs.jit.wasm-builder/if-result-i32
+vs.jit.wasm-builder/wasm-buffer-else
+vs.jit.wasm-builder/wasm-buffer-end
+vs.macros/defn-core

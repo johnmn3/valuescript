@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer-scope/nsc-add-js-module!
+source src/vs/analyzer_scope.vs
+span sha256:5a1d382b5eb80def411dd36eb3718c44e341615cdb0d476a37c994458d657e94 438
+module fn fn.wasm sha256:5f8a3eefaf35c1b1c95a3e279347547c72c5aea060249a4ce821baaea8afc604 4112 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 ""
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer-scope/-NSMOD-TK"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.analyzer-scope/frame-create"
+leaf fn 9 "vs.analyzer-scope/-FORM-LIST-TK"
+leaf fn 10 "vs.analyzer-scope/-map-put"
+leaf fn 11 "vs.analyzer-scope/register-refers"
+leaf fn 12 "vs.core/rt-drop-own"
+inline vs.analyzer-scope/-list-append-off
+inline vs.analyzer-scope/-nsmod-head!
+inline vs.analyzer-scope/-nsmod-mid!
+inline vs.analyzer-scope/-nsmod-new
+inline vs.analyzer-scope/-nsmod-tail
+inline vs.analyzer-scope/-nx
+inline vs.analyzer-scope/-truthy-str?
+inline vs.analyzer-scope/nsc-add-alias!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

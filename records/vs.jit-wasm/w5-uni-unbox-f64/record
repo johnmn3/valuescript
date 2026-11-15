@@ -1,0 +1,24 @@
+vs-record 1
+name vs.jit-wasm/w5-uni-unbox-f64
+source src/vs/jit_wasm.vs
+span sha256:27fe19ec9785c4d354b34fa292bb23984c1afd68a58a853fca481ba67e8879f9 2061
+module fn fn.wasm sha256:9a3b4f5696d99f01a56f7ee7f44173045a1589fceb37e4d9f5d24a0c9c795dfe 1594 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.jit-wasm/w5-uni-unbox-int"
+leaf fn 2 "vs.jit.wasm-builder/f64-convert-i32-s"
+leaf fn 3 "vs.jit.wasm-builder/local-tee"
+leaf fn 4 "vs.jit.wasm-builder/memory-size"
+leaf fn 5 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 6 "vs.jit.wasm-builder/i32-mul"
+leaf fn 7 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 8 "vs.jit.wasm-builder/if-result-f64"
+leaf fn 9 "vs.jit.wasm-builder/local-get"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 11 "vs.jit.wasm-builder/i32-load"
+leaf fn 12 "vs.jit.wasm-builder/i32-const"
+leaf fn 13 "vs.jit.wasm-builder/i32-eq"
+leaf fn 14 "vs.jit-wasm/w5-unbox-f64-inline"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit-wasm/w5-uni-unbox-i32
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

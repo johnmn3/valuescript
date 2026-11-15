@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-irget
+source src/vs/jit_wasm.vs
+span sha256:2d54a956623d0bb4aeb51c95a6a5a16b9f9439a9fd75e88bc0723b47c1b53fb0 265
+module fn fn.wasm sha256:0eec32d0c868717fcaa47d1e3c79e2664f675fd7609cbcb9566e69e29ceb85ec 659 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w6-emit-guarded-node-i32-read"
+leaf fn 4 "vs.jit-wasm/w6-mt-host"
+inline vs.jit-wasm/call-arg
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

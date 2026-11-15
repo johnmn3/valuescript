@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""core-modules — THE CORE'S MODULES for vs/scripts/vs-wasm-leg (the core enactment, 2026-10-19). Tooling, standard
+library only.
+
+The template (valuescript-core.wasm) is the measured self-hosting core (a `leaf rx.text` name — a clojure.string row
+that takes a string or a pattern — needs rx only beside a `leaf rx.read` one, a run-time reader); what else the builder
+serves is a module —
+`lib` (the library rows the roster leaves out) and `rx` (the regex engine) — listed with the names that need each in
+valuescript-core.modules beside the core (written by vs/toolchain/core-modules.vs at the landing: `drop <module>
+<funcidx> <name>` and `leaf <module> <name>` rows). A program needs a module when its record stream leaves one of the
+module's names (every module's leaves, compile pair's p.rec: vs/docs/abi.md) — what it spelled, what its macros and the
+analyzer's rewrites produced, and what a composed library spelled. The launcher then links it over the template that
+carries those modules: the core verb's output over the builder with the other modules' functions dropped.
+
+  core-modules need <modules> <stream>…    the modules the streams need, in the order `rx lib`, one line: their names
+                                           joined by `+` (empty when none), then a tab and the first leaf each needed it for
+  core-modules drops <modules> <module>…   the drop list (`<funcidx>\\t<name>` lines) of the template carrying those
+                                           modules: every other module's drop rows
+
+Exit 0, or 2 on a usage error or an unreadable input."""
+import sys
+
+ORDER = ('rx', 'lib')
+
+
+def rows(path):
+    drops, leaves = [], {}
+    with open(path, encoding='utf-8', errors='surrogateescape') as f:
+        for line in f:
+            p = line.rstrip('\n').split('\t')
+            if p[0] == 'drop' and len(p) == 4:
+                drops.append((p[1], p[2], p[3]))
+            elif p[0] == 'leaf' and len(p) == 3:
+                leaves.setdefault(p[2], set()).add(p[1])
+    return drops, leaves
+
+
+def stream_leaves(paths):
+    """every leaf of the records of the streams (tag 1: form, kind, name, the leaves — address, length, bytes —, the
+    module's length; tag 2: a closure table; tag 0: a window's end)"""
+    out = []
+    for fn in paths:
+        d = open(fn, 'rb').read()
+        i = 0
+
+        def u():
+            nonlocal i
+            r = s = 0
+            while True:
+                b = d[i]
+                i += 1
+                r |= (b & 127) << s
+                s += 7
+                if b < 128:
+                    return r
+        try:
+            while i < len(d):
+                t = u()
+                if t == 0:
+                    continue
+                if t == 1:
+                    u(); u()
+                    nl = u(); i += nl
+                    for _ in range(u()):
+                        u()
+                        ln = u()
+                        out.append(d[i:i + ln].decode('utf-8', 'surrogateescape'))
+                        i += ln
+                    u()
+                elif t == 2:
+                    for _ in range(u()):
+                        cl = u(); i += cl; u(); u()
+                else:
+                    break
+        except IndexError:
+            pass
+    return out
+
+
+def main(argv):
+    if len(argv) >= 3 and argv[0] == 'need':
+        try:
+            _, leaves = rows(argv[1])
+            need = {}
+            for leaf in stream_leaves(argv[2:]):
+                for m in leaves.get(leaf, ()):
+                    need.setdefault(m, leaf)
+        except OSError as e:
+            sys.stderr.write(f'core-modules: {e}\n')
+            return 2
+        # a string row that takes a pattern too (rx.text) needs the engine only beside a run-time reader (rx.read): a
+        # pattern read from text is the one regex value no rx leaf makes (core-modules.vs, THE STRING ROWS)
+        if 'rx' not in need and 'rx.text' in need and 'rx.read' in need:
+            need['rx'] = need['rx.text'] + '+' + need['rx.read']
+        ms = [m for m in ORDER if m in need]
+        print('+'.join(ms) + '\t' + ' '.join(f'{m}:{need[m]}' for m in ms))
+        return 0
+    if len(argv) >= 2 and argv[0] == 'drops':
+        try:
+            drops, _ = rows(argv[1])
+        except OSError as e:
+            sys.stderr.write(f'core-modules: {e}\n')
+            return 2
+        keep = set(argv[2:])
+        for m, fi, name in drops:
+            if m not in keep:
+                print(f'{fi}\t{name}')
+        return 0
+    sys.stderr.write(__doc__)
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+# eve-kernel [--check] [--set <name>] — eve's cljc compiled INTO the kernel (core down): each eve kernel module
+# regenerated from what the compiler itself makes of eve's sources. For each module set: a probe requiring the set's
+# namespaces is compiled by `valuescript.wasm compile pair` (the ONE compiler — reader, analyzer, IR, the UNI frame
+# through vs.wasm.backend, stage 4's closure lift — composed by the launcher, scripts/vs-wasm-leg --print-argv), each
+# module it wrote is printed as WAT (`wasm2wat --generate-names --fold-exprs`), and toolchain/eve-kernel.vs renames
+# them into one kernel child module (THE REWRITE; eve-core: src/vs/kernel/wasm/eve_core.vs). kernel.vs splices the
+# shipped set, so scripts/kernel-rebuild builds it into kernel.wasm; a test set is spliced by its own collator.
+#
+# The analysis roots are eve's `:vs` host row (eve/hosts.edn, read below) — eve's own adapters for ValueScript — then
+# eve's shared code (eve/src).
+#
+# Without --check each set's module is written in place. With --check each is regenerated into the work directory and
+# compared byte for byte with the committed file: `EVE-KERNEL <module> FRESH` or `STALE`; exit 1 on any STALE.
+# --set <name> runs one set (default: every set). Work files in vs/.work/eve-kernel (EVE_KERNEL_WORK). Needs wasmtime
+# and wabt's wasm2wat.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+R="${VS%/*}"
+E="$R/eve"
+check=0; only=""
+while [ $# -gt 0 ]; do
+  case "$1" in --check) check=1 ;; --set) shift; only="${1:-}" ;; esac
+  shift
+done
+work="${EVE_KERNEL_WORK:-$VS/.work/eve-kernel}"
+mkdir -p "$work"
+case "$work" in "$R"/*) ;; *) echo "EVE-KERNEL: FATAL the work directory must lie in the repository ($R)"; exit 1 ;; esac
+rel() { echo "${1#"$R"/}"; }
+# VS is one more host of eve (the operator, 2026-10-28: eve's cljc is parsed and run as-is, "using VS adapters where
+# necessary — like the rest of the eve languages do"): the analysis roots are eve's own `:vs` host row in eve/hosts.edn —
+# the adapter roots eve ships for ValueScript, in eve's order — then eve's shared code (eve/src). Nothing is chosen here.
+host_roots() {
+  sed -n '/^ *:vs  *\[/,/\]/p' "$E/hosts.edn" | grep -o '"adapters/[^"]*"' | tr -d '"' | sed "s|^|$E/|" | paste -sd:
+}
+HR="$(host_roots)"
+[ -n "$HR" ] || { echo "EVE-KERNEL: FATAL no :vs host row in $(rel "$E/hosts.edn")"; exit 1; }
+ROOTS="$HR:$E/src"
+# <set> <target namespaces, comma-separated> <defs left out, qualified, comma-separated or -> <entry roots or -: every def>
+#   <kernel ns> <module file under vs/> [<a test root under vs/, read before eve's>]
+#   [<probe namespaces, comma-separated: what the probe requires — default the targets>] (a set whose targets are a whole
+#   closure names its entry here: requiring every target compiles namespaces nothing reaches — MEASURED, the types set over
+#   its 28-namespace closure: the compiler's slab ran out at form 1,573)
+# The shipped set leaves eve.hamt-util's Murmur3 out (portable-hash-bytes, and ubyte, its byte read): the kernel's maps
+# key on XXH3-128 (kernel/wasm/hamt.vs, xxhash.vs xxh3_128), as eve writes them for the kernel (eve.net.codec,
+# eve.net.xxh3). The xxh3 set is a TEST set (test-kernels/xxh3; its check, test/eve-kernel/run-xxh3): the kernel has its own XXH3-128, and the shipped
+# kernel carries one definition of a function; it leaves the hex printers out (the digest is the bytes). The codec set
+# (Phase 2, a TEST set) is what eve.net.codec/encode reaches — eve's writer of the kernel's own block images — and what
+# eve.net.xxh3/xxh3-128 reaches, so the one test kernel re-checks Phase 1's digest on Phase 2's eve-core — and (KE-1) what
+# the thunk probes' runs reach (eve-kernel-test.lazy, .numbers, .preds, .strings, .arrays, .colls, .throwables: test code
+# beside the set, vs/test-kernels/codec/cljc, GENERATED from test/eve-kernel/<set>.cases by test/eve-kernel/gen-probes),
+# so the same test kernel runs those cases through eve's encode.
+SETS=(
+  "shipped eve.hamt-util eve.hamt-util/portable-hash-bytes,eve.hamt-util/ubyte - vs.kernel.wasm.eve-hamt-util src/vs/kernel/wasm/eve_hamt_util.vs"
+  "xxh3 eve.net.u64,eve.net.xxh3 eve.net.u64/hex32,eve.net.u64/hex,eve.net.xxh3/xxh3-128-hex - vs.eve-kernel-test.eve-net test-kernels/xxh3/vs/eve_kernel_test/eve_net.vs"
+  "codec eve.net.codec,eve.net.bytes,eve.net.u64,eve.net.xxh3,eve-kernel-test.lazy,eve-kernel-test.numbers,eve-kernel-test.preds,eve-kernel-test.strings,eve-kernel-test.arrays,eve-kernel-test.colls,eve-kernel-test.throwables - eve.net.codec/encode,eve.net.xxh3/xxh3-128,eve-kernel-test.lazy/run,eve-kernel-test.numbers/run,eve-kernel-test.preds/run,eve-kernel-test.strings/run,eve-kernel-test.arrays/run,eve-kernel-test.colls/run,eve-kernel-test.throwables/run vs.eve-kernel-test.eve-codec test-kernels/codec/vs/eve_kernel_test/eve_codec.vs test-kernels/codec/cljc"
+  "coll eve.map,eve.set - - vs.eve-kernel-test.eve-coll test-kernels/coll/vs/eve_kernel_test/eve_coll.vs"
+  "atom eve.atom - - vs.eve-kernel-test.eve-atom test-kernels/atom/vs/eve_kernel_test/eve_atom.vs"
+  # KE-3 (lanes/KE3-protocols-types.md §1): the type layer as eve-deftype reaches it, from a probe defining one type — every eve
+  # namespace the probe's pair compiles (eve.int32 left to the kernel host's rows, as in the shipped set), kept by reach from run
+  "types eve-kernel-test.types,eve,eve.atom,eve.codec,eve.core,eve.deftype,eve.deftype-proto,eve.deftype-proto.alloc,eve.deftype-proto.coalesc,eve.deftype-proto.data,eve.deftype-proto.macros,eve.deftype-proto.proto-map,eve.deftype-proto.serialize,eve.deftype-proto.sio,eve.deftype-proto.vocab,eve.deftype.macros,eve.deftype.registry,eve.deftype.slab-runtime,eve.encoding,eve.hamt-util,eve.host,eve.mem,eve.platform,eve.process,eve.region,eve.slab-io,eve.tally,eve.types - eve-kernel-test.types/run vs.eve-kernel-test.eve-types test-kernels/types/vs/eve_kernel_test/eve_types.vs test-kernels/types/cljc eve-kernel-test.types"
+)
+cp "$VS/toolchain/eve-kernel.vs" "$work/drv.vs"
+if ! "$VS/bin/vs" compile "$work/drv.vs" -o "$work/drv.wasm" > "$work/compile.log" 2>&1; then
+  echo "EVE-KERNEL: FATAL compiling toolchain/eve-kernel.vs"; tail -5 "$work/compile.log"; exit 1
+fi
+WT=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$R::/")
+bad=0
+for s in "${SETS[@]}"; do
+  extra=""
+  probe=""
+  read -r set targets omit roots kns out extra probe <<< "$s"
+  [ -n "$only" ] && [ "$only" != "$set" ] && continue
+  export VS_CLJ_ROOTS="${extra:+$VS/$extra:}$ROOTS"
+  pd="$work/pair-$set"; rm -rf "$pd"; mkdir -p "$pd"
+  # the compiler's own run over a probe requiring the set: compile pair, composed as `vs compile` composes it
+  { printf '(ns eve-kernel.probe (:require'; for t in $(echo "${probe:-$targets}" | tr , " "); do printf ' [%s]' "${t}"; done; printf '))\n'; } > "$pd/probe.vs"
+  mapfile -t av < <(cd "$pd" && bash "$VS/scripts/vs-wasm-leg" --print-argv compile probe.vs 2>/dev/null)
+  wa=(); skip=0
+  for a in "${av[@]}"; do
+    if [ "$skip" = 1 ]; then skip=0; continue; fi
+    case "$a" in link) wa+=(pair w0:1000000); skip=1 ;; *) wa+=("$a") ;; esac
+  done
+  [ ${#wa[@]} -gt 4 ] || { echo "EVE-KERNEL: FATAL $set: no compile argv"; exit 1; }
+  if ! (cd "$pd" && "${wa[@]}" > out.txt 2> err.txt) || [ ! -s "$pd/p.rec" ]; then
+    echo "EVE-KERNEL: FATAL $set: compile pair: $(grep -m1 -E '^(X|P) |trap|TRIP' "$pd/err.txt" | cut -c1-300)"; exit 1
+  fi
+  for m in "$pd"/m*.wasm; do
+    wasm2wat --enable-threads --enable-exceptions --generate-names --fold-exprs "$m" -o "${m%.wasm}.wat" \
+      || { echo "EVE-KERNEL: FATAL $set: wasm2wat $(basename "$m")"; exit 1; }
+  done
+  mkdir -p "$(dirname "$VS/$out")"
+  fail() { echo "EVE-KERNEL: FATAL $set: $(grep -m1 -E 'eve-kernel:|RUN-TRIP|out of memory|trap' "$1" | cut -c1-300)"; exit 1; }
+  # the records it emits, then their forms a batch of 8 a process (one process cannot read them all: eve-kernel.vs's
+  # header), then the module: the forms in plan order and the dispatch
+  mapfile -t ks < <("${WT[@]}" "$work/drv.wasm" plan "$(rel "$pd")" "$targets" "$omit" "$roots" 2> "$work/plan-$set.err")
+  [ ${#ks[@]} -gt 0 ] || fail "$work/plan-$set.err"
+  # a batch that refuses names every refusal it met (eve-kernel.vs `refusals`); the run goes on through the other batches
+  # so one run lists them all
+  fd="$pd/forms"; mkdir -p "$fd"; : > "$work/refused-$set.log"
+  for ((b = 0; b < ${#ks[@]}; b += 8)); do
+    batch="$(IFS=,; echo "${ks[*]:b:8}")"
+    if ! "${WT[@]}" "$work/drv.wasm" forms "$(rel "$pd")" "$targets" "$omit" "$roots" "$batch" "$(rel "$fd")" > "$work/forms-$set.log" 2>&1; then
+      grep -q '^eve-kernel: ' "$work/forms-$set.log" || fail "$work/forms-$set.log"
+      grep '^eve-kernel: ' "$work/forms-$set.log" >> "$work/refused-$set.log"
+    fi
+  done
+  if [ -s "$work/refused-$set.log" ]; then
+    echo "EVE-KERNEL: FATAL $set: $(sort -u "$work/refused-$set.log" | wc -l) refusals:"; sort -u "$work/refused-$set.log"; exit 1
+  fi
+  "${WT[@]}" "$work/drv.wasm" module "$(rel "$pd")" "$targets" "$omit" "$roots" "$(rel "$fd")" "$(rel "$work")/out.vs" "$kns" \
+    > "$work/emit-$set.log" 2>&1
+  { [ $? -eq 0 ] && [ -s "$work/out.vs" ]; } || fail "$work/emit-$set.log"
+  if [ "$check" = 1 ]; then
+    if cmp -s "$work/out.vs" "$VS/$out"; then echo "EVE-KERNEL $out FRESH"; else echo "EVE-KERNEL $out STALE"; bad=1; fi
+  else
+    cp "$work/out.vs" "$VS/$out"; echo "EVE-KERNEL wrote $out ($(tail -1 "$work/emit-$set.log"))"
+  fi
+  rm -f "$work/out.vs"
+done
+exit "$bad"

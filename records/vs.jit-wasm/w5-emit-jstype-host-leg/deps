@@ -1,0 +1,6 @@
+vs.jit-wasm/-wcoff
+vs.jit-wasm/call-arg
+vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/w6-emit-host-operand
+vs.jit-wasm/wu-fi-d1
+vs.macros/defn-core

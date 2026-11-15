@@ -1,0 +1,7 @@
+;; c_ref_alter — an STM ref holding a K-entry map, (dosync (alter r assoc …))
+(ns c-ref-alter (:require [soak-lib :as s]))
+(def K 200) (def W 50)
+(def rf (ref (zipmap (range K) (range K))))
+(defn round [r] (dotimes [i W] (dosync (alter rf assoc (mod (+ (* r W) i) K) [r i]))))
+(s/soak "c_ref_alter" 200 20 round)
+(println "count" (count @rf))

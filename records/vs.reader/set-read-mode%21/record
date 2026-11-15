@@ -1,0 +1,12 @@
+vs-record 1
+name vs.reader/set-read-mode!
+source src/vs/reader.vs
+span sha256:e48fa24ece5c0ae5619113f79bb6e526a6534d9614f7e1399d18a066566025d0 128
+module fn fn.wasm sha256:d0d70faf8a876224ab3004b698effdbd5466a33bdf87c130dd4bcb6e43a986ad 485 kind=1
+leaf fn 0 "vs.reader/rc-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+leaf fn 3 "vs.reader/rc-features"
+leaf fn 4 "vs.reader/rc-suppress"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

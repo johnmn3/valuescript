@@ -1,0 +1,46 @@
+{:note "JIT perf BEFORE numbers (unboxed-integer-rung fix not yet landed). Medians of 3 full runs, each run the in-program median of 3 loop timings (System/nanoTime, WASI monotonic). j.slaa.us is a shared 4-core box: use RATIOS, not absolutes."
+ :measured "2026-10-11"
+ :machine "j.slaa.us (slaa.net), shared 4-core -- ratios only"
+ :branch "test-impl-jit"
+ :loop2-reference {:source "loop2 prototype via kernel eval (gap doc section 6)"
+                   :unboxed-ms-per-1M 11.27
+                   :boxed-ms-per-1M 122.75}
+ :benchmarks
+ {:P1 {:name "bench-loop-int-add"
+       :program "(loop [i 0 acc 0] (if (< i 1000000) (recur (inc i) (+ acc i)) acc))"
+       :median-ms-per-1M 528.68
+       :ratio-vs-unboxed-ref 46.9
+       :ratio-vs-boxed-ref 4.3
+       :target "<= 2x unboxed ref"}
+  :P2 {:name "bench-loop-int-mul"
+       :program "(loop [i 0 acc 0] (if (< i 1000000) (recur (inc i) (+ acc (* i 3))) acc))"
+       :note "plan's as-written (* acc 3) throws ArithmeticException integer overflow; this preserves the intent (* on var operands, w5-mul-rt-n)"
+       :median-ms-per-1M 682.56
+       :ratio-vs-unboxed-ref 60.6
+       :ratio-vs-boxed-ref 5.6
+       :target "<= 2x unboxed ref"}
+  :P3 {:name "bench-nary-arith"
+       :program "(loop [i 0 a 1 b 2 c 3 d 4 acc 0] (if (< i 1000000) (recur (inc i) a b c d (+ acc (+ a b c d))) acc))"
+       :note "plan's as-written feeds the n-ary sum back and overflows; this keeps the four vars loop-carried and bounded while (+ a b c d) runs each iteration"
+       :median-ms-per-1M 821.95
+       :ratio-vs-unboxed-ref 72.9
+       :ratio-vs-boxed-ref 6.7
+       :target "<= 2x unboxed ref"}
+  :P4 {:name "bench-compare-branch"
+       :program "(loop [i 0] (if (< i 1000000) (recur (inc i)) i))"
+       :median-ms-per-1M 314.37
+       :ratio-vs-unboxed-ref 27.9
+       :ratio-vs-boxed-ref 2.6
+       :target "<= 2x unboxed ref"}
+  :P5 {:name "bench-inc-dec"
+       :program "(loop [i 1000000 acc 0] (if (< 0 i) (recur (dec i) (inc acc)) acc))"
+       :median-ms-per-1M 447.43
+       :ratio-vs-unboxed-ref 39.7
+       :ratio-vs-boxed-ref 3.6
+       :target "<= 2x unboxed ref"}
+  :P6 {:name "bench-f64-accum"
+       :program "(loop [i 0 acc 0.0] (if (< i 1000000) (recur (inc i) (+ acc 0.5)) acc))"
+       :note "no-regression guard for the float path, not a speedup target"
+       :median-ms-per-1M 629.96
+       :ratio-vs-unboxed-ref 55.9
+       :target "no regression vs this baseline after the integer rung lands"}}}

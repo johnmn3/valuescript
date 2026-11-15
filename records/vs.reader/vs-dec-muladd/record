@@ -1,0 +1,15 @@
+vs-record 1
+name vs.reader/vs-dec-muladd
+source src/vs/reader.vs
+span sha256:7d79b6df571028c4030872671bf263ce9f4285b508e18e295e00f3039fdd863e 445
+module fn fn.wasm sha256:ddcf553ae19a221b09c59fe00416eab8f532228be1120e1dd87cb165ed486db9 1228 kind=1
+leaf fn 0 "count"
+leaf fn 1 ""
+leaf fn 2 "greater-than"
+leaf fn 3 "subs"
+leaf fn 4 "vs.reader/vs-parse-radix"
+leaf fn 5 "vs.reader/vs-dec-table"
+leaf fn 6 "lookup-value"
+leaf fn 7 "str"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

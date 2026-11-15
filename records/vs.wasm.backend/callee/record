@@ -1,0 +1,33 @@
+vs-record 1
+name vs.wasm.backend/callee
+source src/vs/wasm/backend.vs
+span sha256:b74b94d9d44113841bcf2361cd19bc41b7d50ed55f6ee9f5302a539c90c3b32d 305
+module fn fn.wasm sha256:accbc575fa5270e1d3cf3982f635138d68d76ee53ab0c50ab6fd62b4085ca3fe 1579 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x01entry"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "vs.compiler-utils/form-count"
+leaf fn 5 "less-than"
+leaf fn 6 "funcidx "
+leaf fn 7 " is not an import of the frame"
+leaf fn 8 "str"
+leaf fn 9 "vs.wasm.backend/gap-mode"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.wasm.backend/gap-why-mode"
+leaf fn 13 "VS_UNI_FRAME"
+leaf fn 14 "System/getenv"
+leaf fn 15 "why"
+leaf fn 16 "reset!"
+leaf fn 17 "UNI-GAP"
+leaf fn 18 "println"
+leaf fn 19 "vs.jit-wasm/emit-gap"
+leaf fn 20 "\x02:dsl-gap"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+inline vs.wasm.backend/cx-imp
+inline vs.wasm.backend/cx-self
+inline vs.wasm.backend/gap!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,12 @@
+*
+=
+>=
+count
+subs
+vs.macros/defn-core
+vs.reader/cursor-advance-byte
+vs.reader/vs-all-digits?
+vs.reader/vs-number-finish
+vs.reader/vs-parse-radix
+vs.reader/vs-radix-token
+vs.reader/vs-scan-radix-digits

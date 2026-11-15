@@ -1,0 +1,12 @@
+=
+vs.core/-c2-get3
+vs.core/prog-h-host-obj?
+vs.core/prog-h-pred-vec?
+vs.core/rt-fn?
+vs.core/rt-kw?
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-raw?
+vs.core/rt-sym?
+vs.core/rt-var?
+vs.macros/defn-core

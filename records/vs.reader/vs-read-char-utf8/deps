@@ -1,0 +1,11 @@
+>
+vs.core/rt-drop-own
+vs.macros/and-core
+vs.macros/defn-core
+vs.reader/cursor-advance
+vs.reader/cursor-peek-byte
+vs.reader/cursor-pos
+vs.reader/cursor-slice
+vs.reader/vs-advance-n
+vs.reader/vs-utf8-cont?
+vs.reader/vs-utf8-seq-len

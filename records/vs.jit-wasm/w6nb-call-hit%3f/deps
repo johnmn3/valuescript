@@ -1,0 +1,8 @@
+=
+vs.jit-wasm/-wcnm
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/symref-name
+vs.jit-wasm/w6-bool-op-name?
+vs.macros/defn-core
+vs.macros/or-core

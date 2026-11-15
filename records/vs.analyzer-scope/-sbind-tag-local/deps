@@ -1,0 +1,5 @@
+vs.analyzer-scope/-sbind-new
+vs.analyzer-scope/bind-rest?
+vs.analyzer-scope/bind-slot
+vs.analyzer-scope/bind-type
+vs.macros/defn-core

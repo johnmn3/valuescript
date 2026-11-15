@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/mx-fold-defn-kind
+source src/vs/analyzer.vs
+span sha256:313515d40535a4cfdcea1395b821e0ad41624f96ea15762dda224c8e037de9a1 411
+module fn fn.wasm sha256:d876823e4f58d3e77e30298e2a74db1dfb04ae14a465aabe13b3b52c091cc1a1 1897 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "defn"
+leaf fn 4 "values-equal"
+leaf fn 5 "defn-"
+leaf fn 6 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 7 "clojure.core"
+leaf fn 8 "cljs.core"
+inline vs.analyzer/mx-core-ns?
+layout value
+minter 690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

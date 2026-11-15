@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""gen-regex-unicode — generate the second Unicode blob of the regex engine: the text between `BEGIN GENERATED rx_u2` and
+`END GENERATED rx_u2` in vs/src/vs/kernel/wasm/program_runtime.vs.
+
+Inputs: the JDK 21 source java/lang/Character.java (tag jdk-21+35: Character.UnicodeScript's scriptStarts / scripts / aliases and
+Character.UnicodeBlock's blockStarts / blocks / names) and the Unicode 15.0 UCD (UnicodeData.txt, DerivedNormalizationProps.txt: the NFC
+tables — combining classes, canonical decompositions, compositions with the composition exclusions applied). Tooling only (python3,
+stdlib); the engine itself is .vs.
+
+  gen-regex-unicode <workdir> [--fetch] [--out <file>]   write the DSL text (default: stdout); --fetch downloads the inputs
+                                                         (curl, through the session proxy) into <workdir> when absent
+  gen-regex-unicode <workdir> --check                    exit 0 when program_runtime.vs already holds exactly this text
+
+Measured at generation (2026-10-13): 164 scripts and 164 aliases, 1,657 script runs, 328 blocks with 757 names, 378 block runs; 922 combining
+characters in 581 runs, 2,061 canonical decompositions, 941 compositions; the blob is 39,160 bytes in 7 streams (23,208 + 15,952).
+"""
+import os, re, struct, subprocess, sys
+
+URLS = {'Character.java': 'https://raw.githubusercontent.com/openjdk/jdk/jdk-21%2B35/src/java.base/share/classes/java/lang/Character.java'}
+for _f in ('UnicodeData.txt', 'DerivedNormalizationProps.txt'):
+    URLS[_f] = 'https://www.unicode.org/Public/15.0.0/ucd/' + _f
+PORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'vs', 'kernel', 'wasm', 'program_runtime.vs')
+
+def fetch(work):
+    os.makedirs(work, exist_ok=True)
+    for f, u in URLS.items():
+        p = os.path.join(work, f)
+        if not os.path.exists(p):
+            subprocess.check_call(['curl', '-sS', '-f', '-o', p, u])
+
+def varint(v):
+    out = bytearray()
+    while True:
+        b = v & 127; v >>= 7
+        if v: out.append(b | 128)
+        else:
+            out.append(b); break
+    return bytes(out)
+
+def jdk(work):
+    src = open(os.path.join(work, 'Character.java'), encoding='utf-8').read()
+    i = src.index('public static enum UnicodeScript')
+    j = src.index('private static final int[] scriptStarts', i)
+    body = src[i:j]; body = body[body.index('{') + 1:]
+    body = re.sub(r'/\*.*?\*/', '', body, flags=re.S); body = re.sub(r'//[^\n]*', '', body)
+    scripts = re.findall(r'\b([A-Z][A-Z0-9_]*)\s*[,;]', body)
+    scripts = scripts[:scripts.index('UNKNOWN') + 1]
+    ss = src.index('private static final int[] scriptStarts'); se = src.index('};', ss)
+    starts = [int(x, 16) for x in re.findall(r'(0x[0-9A-Fa-f]+)\s*,', src[ss:se])]
+    sc = src.index('private static final UnicodeScript[] scripts'); sce = src.index('};', sc)
+    arr = re.findall(r'^\s*([A-Z][A-Z0-9_]*)\s*,', src[sc:sce], re.M)
+    assert len(arr) == len(starts)
+    al = src.index('aliases = HashMap.newHashMap(UNKNOWN.ordinal() + 1);')
+    seg = src[al:src.index('\n        }\n', al)]
+    aliases = re.findall(r'aliases\.put\("([A-Z]+)",\s*([A-Z][A-Z0-9_]*)\)', seg)
+    bi = src.index('public static final class UnicodeBlock extends Subset')
+    bj = src.index('private static final int[] blockStarts', bi)
+    blocks = {}; order = []
+    for m in re.finditer(r'public static final UnicodeBlock\s+([A-Z][A-Z0-9_]*)\s*=\s*new UnicodeBlock\(((?:[^;])*?)\);', src[bi:bj], re.S):
+        blocks[m.group(1)] = re.findall(r'"([^"]*)"', m.group(2)); order.append(m.group(1))
+    bs = src.index('private static final int[] blockStarts'); bse = src.index('};', bs)
+    bstarts = [int(x, 16) for x in re.findall(r'(0x[0-9A-Fa-f]+)\s*,', src[bs:bse])]
+    bl = src.index('private static final UnicodeBlock[] blocks'); ble = src.index('};', bl)
+    barr = re.findall(r'^\s*([A-Za-z_0-9]+)\s*,', src[bl:ble], re.M)
+    return scripts, starts, arr, aliases, blocks, order, bstarts, barr
+
+def ucd(work):
+    ccc = {}; dec = {}; first = None
+    for line in open(os.path.join(work, 'UnicodeData.txt'), encoding='utf-8'):
+        f = line.rstrip('\n').split(';'); cp = int(f[0], 16); name = f[1]
+        if name.endswith(', First>'):
+            first = cp; continue
+        rng = range(first, cp + 1) if name.endswith(', Last>') else [cp]
+        first = None
+        c = int(f[3])
+        for k in rng:
+            if c: ccc[k] = c
+        if f[5] and not f[5].startswith('<'):
+            dec[cp] = [int(x, 16) for x in f[5].split()]
+    excl = set()
+    for line in open(os.path.join(work, 'DerivedNormalizationProps.txt'), encoding='utf-8'):
+        line = line.split('#')[0].strip()
+        if not line: continue
+        r, prop = [x.strip() for x in line.split(';')[:2]]
+        if prop == 'Full_Composition_Exclusion':
+            if '..' in r:
+                a, b = r.split('..')
+                excl.update(range(int(a, 16), int(b, 16) + 1))
+            else: excl.add(int(r, 16))
+    comp = sorted((d[0], d[1], cp) for cp, d in dec.items() if len(d) == 2 and cp not in excl)
+    return ccc, dec, comp
+
+def streams(work):
+    scripts, starts, arr, aliases, blocks, order, bstarts, barr = jdk(work)
+    out = []
+    sid = {n: i + 1 for i, n in enumerate(scripts)}
+    runs = bytearray(); prev = 0
+    for st, nm in zip(starts, arr):
+        runs += varint(((st - prev) << 8) | sid[nm]); prev = st
+    out.append(('scriptruns', bytes(runs), len(starts)))
+    bid = {n: i + 1 for i, n in enumerate(order)}
+    runs = bytearray(); prev = 0
+    for st, nm in zip(bstarts, barr):
+        runs += varint(((st - prev) << 9) | (0 if nm == 'null' else bid[nm])); prev = st
+    out.append(('blockruns', bytes(runs), len(bstarts)))
+    rec = bytearray(); n = 0
+    for nm in scripts:
+        b = nm.encode(); rec += bytes([len(b)]) + b + bytes([sid[nm]]); n += 1
+    for al, nm in aliases:
+        b = al.encode(); rec += bytes([len(b)]) + b + bytes([sid[nm]]); n += 1
+    out.append(('scriptnames', bytes(rec), n))
+    rec = bytearray(); n = 0
+    for const in order:
+        for nm in blocks[const]:
+            b = nm.encode(); assert nm == nm.upper() and len(b) < 256
+            rec += bytes([len(b)]) + b + struct.pack('<H', bid[const]); n += 1
+    out.append(('blocknames', bytes(rec), n))
+    ccc, dec, comp = ucd(work)
+    cps = sorted(ccc); ranges = []; i = 0
+    while i < len(cps):
+        j = i
+        while j + 1 < len(cps) and cps[j + 1] == cps[j] + 1 and ccc[cps[j + 1]] == ccc[cps[i]]: j += 1
+        ranges.append((cps[i], cps[j], ccc[cps[i]])); i = j + 1
+    pts = []; p = 0
+    for a, b, c in ranges:
+        if a > p: pts.append((p, 0))
+        pts.append((a, c)); p = b + 1
+    pts.append((p, 0))
+    m = []
+    for s, c in pts:
+        if m and m[-1][1] == c: continue
+        m.append((s, c))
+    if m[0][0] != 0: m.insert(0, (0, 0))
+    runs = bytearray(); prev = 0
+    for s, c in m:
+        runs += varint(((s - prev) << 8) | c); prev = s
+    out.append(('ccc', bytes(runs), len(m)))
+    d = bytearray(); prev = 0
+    for cp in sorted(dec):
+        x = dec[cp]
+        d += varint(cp - prev) + varint(x[0]) + varint(x[1] if len(x) > 1 else 0); prev = cp
+    out.append(('decomp', bytes(d), len(dec)))
+    c = bytearray(); pd1 = 0
+    for d1, d2, cp in comp:
+        c += varint(d1 - pd1) + varint(d2) + varint(cp); pd1 = d1
+    out.append(('comp', bytes(c), len(comp)))
+    return out
+
+def dsl(streams, prefix='rx_u2'):
+    offs = []; off = 0
+    for name, b, cnt in streams:
+        offs.append(off); off += (len(b) + 7) & ~7
+    total = off
+    blob = bytearray(total)
+    for (name, b, cnt), o in zip(streams, offs): blob[o:o + len(b)] = b
+    L = []
+    L.append('     ;; the second Unicode blob — GENERATED by vs/scripts/gen-regex-unicode from JDK 21 java.lang.Character (UnicodeScript:\n'
+             '     ;; scriptStarts/scripts/aliases; UnicodeBlock: blockStarts/blocks/names) and the Unicode 15.0 UCD (UnicodeData.txt,\n'
+             '     ;; DerivedNormalizationProps.txt): streams, each 8-aligned in one blob decoded once per compile that needs it ($rx_u2tab):')
+    for (name, b, cnt), o in zip(streams, offs):
+        L.append('     ;;   %-12s at %6d, %6d bytes, %5d entries' % (name, o, len(b), cnt))
+    L.append('     (wasm/defn- %sconst [k]' % prefix)
+    L.append('       (wasm/when (wasm/= k 0) (wasm/return %d))' % total)
+    for i, ((name, b, cnt), o) in enumerate(zip(streams, offs)):
+        L.append('       (wasm/when (wasm/= k %d) (wasm/return %d))   ;; %s offset' % (1 + 2 * i, o, name))
+        L.append('       (wasm/when (wasm/= k %d) (wasm/return %d))   ;; %s count' % (2 + 2 * i, cnt, name))
+    L.append('       0)')
+    words = [struct.unpack_from('<q', blob, i)[0] for i in range(0, total, 8)]
+    pieces = [words[i:i + 160] for i in range(0, len(words), 160)]
+    L.append('     (wasm/defn- %sblob {:return :none} [d]' % prefix)
+    L.append("       ;; in %d pieces of at most 160 stores, each a field the DSL port's ingest takes whole" % len(pieces))
+    for k in range(len(pieces)):
+        L.append('       (%sblob_%d d)%s' % (prefix, k + 1, ')' if k == len(pieces) - 1 else ''))
+    for k, pc in enumerate(pieces):
+        L.append('     (wasm/defn- %sblob_%d {:return :none} [d]' % (prefix, k + 1))
+        for j, v in enumerate(pc):
+            val = str(v) if -2147483648 <= v <= 2147483647 else '(wasm/i64-const "%d")' % v
+            L.append('       (wasm/i64-store d %s :offset %d)%s' % (val, (k * 160 + j) * 8, ')' if j == len(pc) - 1 else ''))
+    return "\n".join(L) + "\n"
+
+BEGIN = '     ;; BEGIN GENERATED rx_u2 (vs/scripts/gen-regex-unicode)\n'
+END = '     ;; END GENERATED rx_u2\n'
+
+def main(argv):
+    if len(argv) < 2 or argv[1].startswith('-'):
+        print(__doc__); return 2
+    work = argv[1]
+    if '--fetch' in argv: fetch(work)
+    text = dsl(streams(work))
+    if '--check' in argv:
+        port = open(PORT, encoding='utf-8').read()
+        a = port.index(BEGIN) + len(BEGIN); b = port.index(END)
+        same = port[a:b] == text
+        print('gen-regex-unicode: program_runtime.vs %s the generated blob (%d bytes of text)' % ('holds' if same else 'DIFFERS from', len(text)))
+        return 0 if same else 1
+    if '--out' in argv:
+        open(argv[argv.index('--out') + 1], 'w', encoding='utf-8').write(text)
+    else:
+        sys.stdout.write(text)
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

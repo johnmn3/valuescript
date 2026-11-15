@@ -1,0 +1,7 @@
+== fn
+vs-pos 1 relative
+348 2 -3 42 -3 66 vs.wasm.backend/d-w6k-emit-handle-p
+353 2 2 26 2 72 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+429 2 2 73 2 105
+438 2 -3 42 -3 66 vs.wasm.backend/d-w6k-emit-handle-p
+445 0 0 0 0 0

@@ -1,0 +1,6 @@
+map?
+vs.compiler-utils/form-map
+vs.compiler-utils/form-nth
+vs.compiler-utils/form-nth-or
+vs.macros/defn-core
+vs.wasm.encode/kparam-rows

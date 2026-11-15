@@ -1,0 +1,7 @@
+vs.core/prog-h-host-unseqable?
+vs.core/prog-h-pred-seq?
+vs.core/prog-h-pred-vec?
+vs.core/rt-map?
+vs.core/rt-nil?
+vs.core/rt-str?
+vs.macros/defn-core

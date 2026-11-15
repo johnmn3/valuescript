@@ -1,0 +1,8 @@
+>=
+vs.core/prog--contains?--2
+vs.core/prog--first
+vs.core/prog--next
+vs.core/prog--seq
+vs.core/prog-h-cset-count
+vs.core/rt-nil?
+vs.macros/defn-core

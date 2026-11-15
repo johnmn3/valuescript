@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+# check-js-roster — the `js/` names a user namespace may spell are exactly the names the runtime serves, and the REPL's
+# evaluator serves the same names and the same method arities as a compiled program (L15 C1, C2, C4, C5; plan §3/§4).
+#
+# The analyzer refuses every `js/<name>` outside vs.analyzer-scope/js-arm? (the `BEGIN JS-ARMS … END JS-ARMS` block of
+# vs/src/vs/analyzer_scope.vs; vs/docs/abi.md §The js/ names). That block must equal the union of what serves a name,
+# read from the sources the artifact is built from:
+#   * the program runtime's `prog:js/<name>/<n>` exports (vs/src/vs/kernel/wasm/program_runtime.vs);
+#   * the bake's GROUND rows named `js/<name>` (vs/src/vs/kernel/wasm/ground.json; leg u.f<n>: n arguments);
+#   * core.vs's `prog--js--<name>--<n>` rows (`.` spelled `-`: js/typeof, js/BigInt, THE TASK LOOP's timers);
+#   * the analyzer's own: `undefined`, and the leg classes `leg-class` lowers (`Error.` `TypeError.` `RangeError.`
+#     `Date.` `URL.`);
+# the language's own `kr.` / `V.` families are prefixes in the block, their rows left out of the union. A JS-ALIASES row
+# (`js/fetch` -> vs.fetch/fetch) must name a defn its library source defines.
+# The REPL leg (vs/src/vs/repl/vocab.vs, written by vs/repl/gen-vocab.py from THESE readers): its `js-arms` must carry
+# every served name (kr.* rows included) at exactly the served arities, its `served-methods` exactly the
+# `(and (= m "<m>") (= k <n>))` rows of analyzer_scope.vs's HOST-ARITIES block, its `coll-methods` host-coll-method?'s;
+# and the evaluator (vs/src/vs/repl/eval.vs) reads those tables and spells no table, served name or js/ name of its own.
+#
+#   check-js-roster          Exit 0 OK · 1 FAILED.
+#   (vs/repl/gen-vocab.py imports served() and host_arities() from this file: one reader for both legs)
+import json, os, re, sys
+H = os.path.dirname(os.path.abspath(__file__))
+VS = os.path.normpath(os.path.join(H, '..'))
+SRC = os.path.join(VS, 'src', 'vs')
+LEGS = {'Error.', 'TypeError.', 'RangeError.', 'Date.', 'URL.', 'undefined', 'kr.', 'V.'}
+
+
+def block(path, name):
+    m = re.search(r'BEGIN %s\n(.*?)END %s' % (name, name), open(path).read(), re.S)
+    return m.group(1) if m else None
+
+
+def served():
+    """{name: (set of arities, set of sources)} for every js/ name a row serves (kr.* rows included)"""
+    out = {}
+
+    def add(n, k, src):
+        a, s = out.setdefault(n, (set(), set()))
+        a.add(k)
+        s.add(src)
+    for n, k in re.findall(r'\{:export "prog:js/([^"]+?)/(\d+)"\}',
+                           open(os.path.join(SRC, 'kernel', 'wasm', 'program_runtime.vs')).read()):
+        add(n, int(k), 'program row')
+    # the ground table rides program_runtime's context record (A-RECORDS `link ground <leg> <name> <target> [guard]`;
+    # ground.json deleted by (A)(ii))
+    for line in open(os.path.join(VS, 'records', 'vs.kernel.wasm.program-runtime', 'module-form', 'record'), encoding='latin1'):
+        f = line.split('#', 1)[0].split()
+        if len(f) < 4 or f[:2] != ['link', 'ground']: continue
+        n = f[3]
+        m = re.match(r'u\.f(\d)$', f[2])
+        if n.startswith('js/') and m:
+            add(n[3:], int(m.group(1)), 'ground row')
+    for n, k in re.findall(r'^\(defn prog--js--([A-Za-z0-9_$.-]+?)--(\d+) ', open(os.path.join(SRC, 'core.vs')).read(), re.M):
+        add(n.replace('-', '.'), int(k), 'core.vs row')
+    return out
+
+
+def aliases():
+    """[(js name, qualified var)] of the JS-ALIASES block"""
+    return re.findall(r'\(= nm "([^"]+)"\) "([^"]+)"', block(os.path.join(SRC, 'analyzer_scope.vs'), 'JS-ALIASES') or '')
+
+
+def host_arities():
+    """({method: set of arities}, {collection method}) from analyzer_scope.vs's HOST-ARITIES block"""
+    b = block(os.path.join(SRC, 'analyzer_scope.vs'), 'HOST-ARITIES')
+    if b is None:
+        return None, None
+    ar = {}
+    for m, k in re.findall(r'\(and \(= m "([^"]+)"\) \(= k (\d+)\)\)', b):
+        ar.setdefault(m, set()).add(int(k))
+    coll = set(re.findall(r'\(= m "([^"]+)"\)', b.split('host-coll-method?', 1)[1])) if 'host-coll-method?' in b else set()
+    return ar, coll
+
+
+def lex(src):
+    """(code, strings) of a .vs source: the code with every comment dropped and every string literal blanked to "",
+    and the string literals' texts — one left-to-right pass, so a `;` in a string or a quote in a comment is read right"""
+    code, strs, i, n = [], [], 0, len(src)
+    while i < n:
+        c = src[i]
+        if c == '\\' and i + 1 < n:          # a character literal: \" \; \a …
+            code.append(src[i:i + 2]); i += 2
+        elif c == ';':
+            j = src.find('\n', i); i = n if j < 0 else j
+        elif c == '"':
+            j = i + 1
+            while j < n and src[j] != '"':
+                j += 2 if src[j] == '\\' else 1
+            strs.append(src[i + 1:j]); code.append('""'); i = j + 1
+        else:
+            code.append(c); i += 1
+    return ''.join(code), strs
+
+
+def table(voc, name):
+    return voc.split('(def %s' % name, 1)[1].split('\n(def ', 1)[0] if ('(def %s' % name) in voc else None
+
+
+def main():
+    bad = []
+    arms = block(os.path.join(SRC, 'analyzer_scope.vs'), 'JS-ARMS')
+    if arms is None:
+        print('JS-ROSTER: FAILED — no BEGIN JS-ARMS … END JS-ARMS block in src/vs/analyzer_scope.vs')
+        sys.exit(1)
+    roster = set(re.findall(r'"([^"]+)"', arms))
+    sv = served()
+    names = {n for n in sv if not n.startswith(('kr.', 'V.'))} | LEGS
+    for n in sorted(names - roster):
+        bad.append('js/%s is served (%s) but the JS-ARMS block does not list it: refused though it works'
+                   % (n, ', '.join(sorted(sv[n][1]))))
+    for n in sorted(roster - names):
+        bad.append('js/%s is in the JS-ARMS block but nothing serves it: it would link to a trap' % n)
+    al = aliases()
+    for n, q in al:
+        ns, fn = q.split('/')
+        p = os.path.join(SRC, '..', *ns.split('.')) + '.vs'
+        if not (os.path.exists(p) and re.search(r'^\(defn %s\b' % re.escape(fn), open(p).read(), re.M)):
+            bad.append('js/%s aliases %s, which no source defines' % (n, q))
+    # the REPL leg
+    voc = open(os.path.join(SRC, 'repl', 'vocab.vs')).read()
+    vj = table(voc, 'js-arms')
+    if vj is None:
+        bad.append('vocab.vs has no js-arms table (re-run vs/repl/gen-vocab.py)')
+    else:
+        rv = {}
+        for n, body in re.findall(r'"([^"]+)" \(fn (.*)', vj):
+            rv[n] = {len(a.split()) for a in re.findall(r'\(\[([^\]]*)\]', body)}
+        for n in sorted(set(sv) | set(rv)):
+            want, got = sv.get(n, (set(), set()))[0], rv.get(n, set())
+            if want != got:
+                bad.append('js/%s: the REPL serves arities %s, the compiled path %s' % (n, sorted(got), sorted(want)))
+    ar, coll = host_arities()
+    if ar is None:
+        bad.append('no BEGIN HOST-ARITIES … END HOST-ARITIES block in src/vs/analyzer_scope.vs')
+    else:
+        vm = table(voc, 'served-methods') or ''
+        rm = {}
+        for line in vm.split('\n'):
+            m = re.search(r'"([^"]+)" \{(.*)\}', line)
+            if m:
+                rm[m.group(1)] = {int(k) for k in re.findall(r'(?:^| )(\d+) \(fn ', m.group(2))}
+        want = {m: a for m, a in ar.items()}
+        if rm != want:
+            bad.append('the REPL served-methods %s differ from HOST-ARITIES %s'
+                       % ({k: sorted(v) for k, v in sorted(rm.items())}, {k: sorted(v) for k, v in sorted(want.items())}))
+        vc = table(voc, 'coll-methods')
+        vc = set(re.findall(r'"([^"]+)"', vc)) if vc is not None else set()
+        if vc != coll:
+            bad.append('the REPL coll-methods %s differ from host-coll-method? %s' % (sorted(vc), sorted(coll)))
+    va = table(voc, 'js-aliases')
+    if sorted(re.findall(r'"([^"]+)" "([^"]+)"', va or '')) != sorted(al):
+        bad.append('the REPL js-aliases differ from the JS-ALIASES block %s' % al)
+    # the REPL's evaluator (vs/src/vs/repl/eval.vs) reads those four generated tables and carries none of its own: no
+    # table def, no quoted served name, no js/ name in its code (comments and strings aside) — the audit's M4: a second
+    # hand table drifts (it had lacked typeof, BigInt and the kr. / V. families)
+    code, strs = lex(open(os.path.join(SRC, 'repl', 'eval.vs')).read())
+    for t in ('js-arms', 'served-methods', 'coll-methods', 'js-aliases'):
+        if 'vs.repl.vocab/' + t not in code:
+            bad.append('repl/eval.vs does not read vs.repl.vocab/%s' % t)
+    for d in re.findall(r'\(def-?\s+(-js-arms|-methods|-coll-methods|-js-aliases)\b', code):
+        bad.append('repl/eval.vs defines its own table %s (the generated vs.repl.vocab one is the REPL\'s)' % d)
+    for n in sorted(set(strs) & ((set(sv) - {'undefined'}) | set(ar or {}))):
+        bad.append('repl/eval.vs spells the served name "%s" itself (a hand table): read it from vs.repl.vocab' % n)
+    for n in sorted(set(re.findall(r'(?<![A-Za-z0-9_.$-])js/([A-Za-z_$][A-Za-z0-9_$.]*)', code))):
+        bad.append('repl/eval.vs spells js/%s in its code: the REPL\'s js/ names are vs.repl.vocab/js-arms' % n)
+    for b in bad:
+        print('JS-ROSTER: FAILED — ' + b)
+    if bad:
+        sys.exit(1)
+
+    def count(w):
+        return len([n for n in sv if not n.startswith('kr.') and w in sv[n][1]])
+    print('JS-ROSTER: %d names (%d program rows, %d ground rows, %d core rows, %d of the analyzer, %d alias); the REPL '
+          'serves all %d rows (kr.* included) at the same arities and the %d HOST-ARITIES methods, eval.vs from those '
+          'tables alone -> OK'
+          % (len(roster), count('program row'), count('ground row'), count('core.vs row'), len(LEGS), len(al), len(sv),
+             len(ar)))
+
+
+if __name__ == '__main__':
+    main()

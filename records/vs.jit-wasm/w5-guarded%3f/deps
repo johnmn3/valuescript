@@ -1,0 +1,5 @@
+>
+vs.jit-wasm/w5-guard-mask
+vs.jit-wasm/w5-guard-smask
+vs.macros/defn-core
+vs.macros/or-core

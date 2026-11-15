@@ -1,0 +1,15 @@
+<
+>
+form-nth
+form-vector?
+inc
+reader-symbol?
+scope-form-count
+vs.analyzer-scope/name-list
+vs.analyzer-scope/ns-qual-name
+vs.analyzer-scope/nsc-refer-ns!
+vs.analyzer-scope/spec-opt
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/when-core

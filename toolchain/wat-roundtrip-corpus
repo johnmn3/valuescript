@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# wat-roundtrip-corpus <testsuite-dir> [<work-dir>] — the W4 round trip over the WebAssembly spec testsuite
+# (docs/vs-wasm-interop/phase-w4-reverse-roundtrip.md W4.f, the spec corpus): every module a top-level .wast declares
+# valid. wast2json (wabt 1.0.39, --enable-all) extracts each `module` command's binary; wasm2wat --enable-all
+# --fold-exprs writes it as folded WAT (vs.wasm.parse reads folded text, as the kernel's WATs are written);
+# toolchain/wat-roundtrip-corpus.vs round-trips the modules in batches of at most RTC_BUDGET bytes of WAT a process
+# (default 49152), RTC_JOBS at a time (default 3). A batch whose process dies is rerun one module a process. Per module:
+#   PASS     wat2wasm --enable-all assembles the round trip to the original's bytes, and the round trip of the round
+#            trip is the same text (toolchain/wat-roundtrip's two checks)
+#   BYTES    the round trip assembles to other bytes        NOASM  the round trip does not assemble
+#   NOFIX    the bytes identical, the second round trip another text
+#   ERR      the reader or the emit threw (its message is counted)
+#   DIED     the process died on the module alone (a trap, the slab's end)
+#   ORIG-NOASM  the original WAT does not assemble (wasm2wat wrote what wat2wasm refuses — the corpus's, not ours)
+# Output: <work>/verdicts (`RTC <module> <verdict>`), the ERR messages counted, then
+# `WAT-ROUNDTRIP-CORPUS: modules=N pass=P bytes=B noasm=A nofix=F err=E died=D`. Exit 0 iff every module passes.
+# The corpus is not in the tree: `git clone --depth 1 https://github.com/WebAssembly/testsuite` (measured at
+# 9b9fbf8260507169066bf3e8de7b01fb8c145e55, 2026-10-14). Needs wasmtime 45.0.1 and wabt 1.0.39 (wast2json, wasm2wat,
+# wat2wasm: PATH, then /opt/wabt/bin). bash + python3 (the .json reading) + the artifact's own verbs. No JavaScript.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+suite="${1:?usage: wat-roundtrip-corpus <testsuite-dir> [<work-dir>]}"
+work="$(mkdir -p "${2:-$VS/.work/wat-roundtrip-corpus}" && cd "${2:-$VS/.work/wat-roundtrip-corpus}" && pwd)"
+budget="${RTC_BUDGET:-49152}" jobs="${RTC_JOBS:-3}"
+tool() { command -v "$1" 2> /dev/null || { [ -x "/opt/wabt/bin/$1" ] && echo "/opt/wabt/bin/$1"; }; }
+W2J="$(tool wast2json)" W2W="$(tool wasm2wat)" WAT2="$(tool wat2wasm)"
+for t in "$W2J" "$W2W" "$WAT2"; do [ -n "$t" ] || { echo "wat-roundtrip-corpus: wabt 1.0.39 (wast2json, wasm2wat, wat2wasm) not found" >&2; exit 2; }; done
+rm -rf "$work/mods" "$work/wat"; mkdir -p "$work/mods" "$work/wat/lists"
+
+"$VS/bin/vs" compile "$VS/toolchain/wat-roundtrip-corpus.vs" -o "$work/rtc.wasm" > "$work/compile.log" 2>&1 \
+  || { echo "WAT-ROUNDTRIP-CORPUS: FATAL compiling toolchain/wat-roundtrip-corpus.vs" >&2; tail -5 "$work/compile.log" >&2; exit 1; }
+run() { wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$work/wat::/" "$work/rtc.wasm" "$@"; }
+
+# 1. the modules: each .wast's valid `module` commands, as folded WAT
+nw=0 nr=0
+for f in "$suite"/*.wast; do
+  b="$(basename "$f" .wast)"
+  if "$W2J" --enable-all "$f" -o "$work/mods/$b.json" > /dev/null 2>&1; then nw=$((nw + 1)); else nr=$((nr + 1)); fi
+done
+python3 - "$work/mods" > "$work/modules" << 'PY'
+import glob, json, os, sys
+for j in sorted(glob.glob(os.path.join(sys.argv[1], '*.json'))):
+    for c in json.load(open(j))['commands']:
+        if c['type'] == 'module' and c.get('module_type', 'binary') == 'binary' and c.get('filename', '').endswith('.wasm'):
+            print(c['filename'][:-5])
+PY
+: > "$work/listed"
+while read -r m; do
+  "$W2W" --enable-all --fold-exprs "$work/mods/$m.wasm" -o "$work/wat/$m.wat" 2> /dev/null && echo "$m" >> "$work/listed"
+done < "$work/modules"
+echo "wat-roundtrip-corpus: $nw .wast read ($nr refused by wast2json), $(wc -l < "$work/modules") valid modules, $(wc -l < "$work/listed") written as WAT"
+
+# 2. batches of at most $budget bytes of WAT (a module past it alone), then each round trip, $jobs processes at a time
+batches() {   # <suffix-of-input> <listprefix>: the batch lists, one per line, of the modules' <m>.wat<in>
+  local in="$1" pre="$2" k=0 acc=0 sz
+  : > "$work/wat/lists/$pre.all"
+  while read -r m; do
+    [ -f "$work/wat/$m.wat$in" ] || continue
+    case "$(head -c 4 "$work/wat/$m.wat$in")" in "ERR ") continue ;; esac
+    sz=$(wc -c < "$work/wat/$m.wat$in")
+    if [ $acc -gt 0 ] && [ $((acc + sz)) -gt "$budget" ]; then k=$((k + 1)); acc=0; fi
+    echo "$m.wat$in" >> "$work/wat/lists/$pre.$k"; acc=$((acc + sz))
+  done < "$work/listed"
+  ls "$work/wat/lists" | grep -E "^$pre\.[0-9]+$" | sed "s|^|lists/|"
+}
+round() {     # <suffix-in> <suffix-out> <listprefix>
+  local in="$1" out="$2" pre="$3"
+  batches "$in" "$pre" | xargs -P "$jobs" -I{} bash -c '
+    wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "'"$work"'/wat::/" \
+      "'"$work"'/rtc.wasm" "{}" "'"$out"'" > "'"$work"'/wat/{}.log" 2>&1 || echo died > "'"$work"'/wat/{}.died"'
+  # a died batch: each module it did not finish, alone
+  for d in "$work"/wat/lists/"$pre".*.died; do
+    [ -f "$d" ] || continue
+    while read -r p; do
+      [ -f "$work/wat/$p$out" ] && continue
+      echo "$p" > "$work/wat/lists/solo"
+      run lists/solo "$out" > /dev/null 2>&1 || echo "DIED" > "$work/wat/$p$out.died"
+    done < "${d%.died}"
+  done
+}
+round "" ".rt" r1
+round ".rt" "2" r2
+
+# 3. the verdicts
+: > "$work/verdicts"
+while read -r m; do
+  w="$work/wat/$m.wat" v=""
+  if [ -f "$w.rt.died" ] || [ ! -f "$w.rt" ]; then v=DIED
+  elif [ "$(head -c 4 "$w.rt")" = "ERR " ]; then v="ERR $(head -c 84 "$w.rt" | cut -c5- | tr '\n' ' ')"
+  elif ! "$WAT2" --enable-all "$w" -o "$w.orig.wasm" 2> /dev/null; then v="ORIG-NOASM"
+  elif ! "$WAT2" --enable-all "$w.rt" -o "$w.rt.wasm" 2> /dev/null; then v=NOASM
+  elif ! cmp -s "$w.orig.wasm" "$w.rt.wasm"; then v=BYTES
+  elif [ -f "$w.rt2" ] && cmp -s "$w.rt" "$w.rt2"; then v=PASS
+  else v=NOFIX
+  fi
+  echo "RTC $m $v" >> "$work/verdicts"
+done < "$work/listed"
+grep -o 'RTC [^ ]* ERR .*' "$work/verdicts" | cut -d' ' -f4- | cut -c1-60 | sort | uniq -c | sort -rn | head -20
+c() { grep -c " $1" "$work/verdicts"; }
+n=$(wc -l < "$work/verdicts") p=$(grep -c ' PASS$' "$work/verdicts")
+echo "WAT-ROUNDTRIP-CORPUS: modules=$n pass=$p bytes=$(c 'BYTES$') noasm=$(c 'NOASM$') nofix=$(c 'NOFIX$') err=$(c 'ERR ') died=$(c 'DIED$') orig-noasm=$(c 'ORIG-NOASM$')"
+[ "$p" = "$n" ]

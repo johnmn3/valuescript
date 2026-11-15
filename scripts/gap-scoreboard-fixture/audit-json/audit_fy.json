@@ -1,0 +1,11 @@
+{
+ "subsystem": "fixture fy",
+ "gaps": [
+  {
+   "id": "C-1 (the same id, another subsystem)",
+   "title": "pinned by a header whose constraints name this lane",
+   "verdict": "unaddressed"
+  }
+ ],
+ "new_defects": []
+}

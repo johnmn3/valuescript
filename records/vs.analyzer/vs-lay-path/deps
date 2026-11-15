@@ -1,0 +1,13 @@
+nil?
+not
+str
+vs.analyzer-scope/nsc-resolve-alias
+vs.analyzer-scope/nsmod-bound
+vs.analyzer-scope/nsmod-from
+vs.analyzer/vs-bound-has?
+vs.analyzer/vs-compile-error!
+vs.analyzer/vs-foreign-mod
+vs.analyzer/vs-kw-text
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

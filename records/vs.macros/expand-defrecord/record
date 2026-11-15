@@ -1,0 +1,8 @@
+vs-record 1
+name vs.macros/expand-defrecord
+source src/vs/macros.vs
+span sha256:6269a318601a1439d2793f07e790cea7b905c30b61f5847493184aedb01a9075 78
+module fn fn.wasm sha256:1c46685834b9430d7df5c779c203416fe00d1df040110d375cc732056a9e1dfb 359 kind=1
+leaf fn 0 "vs.macros/defrecord-core"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

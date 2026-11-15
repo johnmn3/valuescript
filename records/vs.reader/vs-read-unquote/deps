@@ -1,0 +1,6 @@
+=
+vs.macros/defn-core
+vs.reader/cursor-advance-byte
+vs.reader/cursor-peek-byte
+vs.reader/reader-wrap-core
+vs.reader/vs-read-form

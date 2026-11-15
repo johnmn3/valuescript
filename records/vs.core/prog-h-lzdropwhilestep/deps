@@ -1,0 +1,7 @@
+vs.core/prog--first
+vs.core/prog--rest
+vs.core/prog--seq
+vs.core/rt-call1
+vs.core/rt-nil?
+vs.core/rt-truthy?
+vs.macros/defn-core

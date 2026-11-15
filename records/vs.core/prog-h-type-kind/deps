@@ -1,0 +1,8 @@
+vs.core/-c2-get3
+vs.core/prog-h-prim-kind
+vs.core/prog-h-sym-text
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-str?
+vs.core/rt-sym?
+vs.macros/defn-core

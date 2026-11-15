@@ -1,0 +1,4 @@
+vs.core/rt-kw-find
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.macros/defn-core

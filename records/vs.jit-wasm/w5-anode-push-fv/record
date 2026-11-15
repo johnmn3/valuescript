@@ -1,0 +1,30 @@
+vs-record 1
+name vs.jit-wasm/w5-anode-push-fv
+source src/vs/jit_wasm.vs
+span sha256:2ede9713052a86c169b3e4a4a6c5896c908a789121c2f27f5d1a2b579dfe0e3b 1258
+module fn fn.wasm sha256:9978343438dc3432e239a7a81de8e6c0ec363f010a61e1defc264508d8f1868c 1952 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.jit-wasm/refslot-nilnorm"
+leaf fn 2 "less-than"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/w5-emit-rung"
+leaf fn 5 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 6 "vs.jit-wasm/rt-pos-enter"
+leaf fn 7 "vs.jit-wasm/w5-emit-typed-node"
+leaf fn 8 "vs.jit-wasm/w5-ah-hook"
+leaf fn 9 "vs.jit-wasm/rt-pos-leave"
+leaf fn 10 "\x02:ok"
+leaf fn 11 "vs.jit-wasm/w5-coerce"
+leaf fn 12 "vs.jit.wasm-builder/local-tee"
+leaf fn 13 "vs.jit.wasm-builder/i32-load"
+leaf fn 14 "vs.jit.wasm-builder/i32-const"
+leaf fn 15 "vs.jit.wasm-builder/i32-eq"
+leaf fn 16 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 17 "vs.jit.wasm-builder/local-get"
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit-wasm/w5-emit-as
+inline vs.jit-wasm/w5-emit-typed
+inline vs.jit-wasm/w6-mt-host
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

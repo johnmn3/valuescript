@@ -1,0 +1,3 @@
+vs.jit-wasm/w6k-emit-coll-abs-scratch
+vs.jit-wasm/w6k-emit-operand-to-scratch
+vs.macros/defn-core

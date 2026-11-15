@@ -1,0 +1,45 @@
+// The polyglot WIT fixture: one interface touching every WIT shape the Canonical ABI lowers — strings, lists (of
+// scalars, records, strings, chars), records (one holding a list), a variant whose cases share a joined flat slot
+// (f32 / f64 -> i64), an enum, flags, option, result (with and without an ok payload), a tuple, 64-bit integers,
+// chars, every scalar in one call, option / result / a list of variants / a list of bools as arguments, and a call past
+// MAX_FLAT_PARAMS. Implemented in Rust, C and Go (polyglot/README.md);
+// called from vs/test/vs/wasm_polyglot_test.vs through :require-wit.
+package vs:shapes@0.1.0;
+
+interface api {
+  record point { x: f64, y: f64 }
+  record person { name: string, age: u32, tags: list<string> }
+  variant shape { circle(f32), rect(point), empty }
+  enum color { red, green, blue }
+  flags perms { read, write, exec }
+
+  upper: func(s: string) -> string;
+  count-bytes: func(s: string) -> u32;
+  sum: func(xs: list<s32>) -> s64;
+  range: func(n: u32) -> list<u32>;
+  midpoint: func(a: point, b: point) -> point;
+  greet: func(p: person) -> string;
+  people: func(n: u32) -> list<person>;
+  area: func(s: shape) -> f64;
+  grow: func(s: shape, k: f32) -> shape;
+  next-color: func(c: color) -> color;
+  toggle: func(p: perms, f: perms) -> perms;
+  find: func(xs: list<string>, needle: string) -> option<u32>;
+  nickname: func(name: string) -> option<string>;
+  parse-u8: func(s: string) -> result<u8, string>;
+  check: func(s: string) -> result<_, string>;
+  swap: func(t: tuple<string, u64>) -> tuple<u64, string>;
+  fib: func(n: u32) -> u64;
+  negate: func(x: s64) -> s64;
+  rev-chars: func(s: string) -> list<char>;
+  describe: func(a: u8, b: s8, c: u16, d: s16, e: u32, f: s32, g: u64, h: s64, i: f32, j: f64, k: bool, l: char) -> string;
+  maybe-len: func(s: option<string>) -> u32;
+  unwrap-or: func(r: result<u32, string>, fallback: u32) -> u32;
+  total-area: func(shapes: list<shape>) -> f64;
+  count-true: func(xs: list<bool>) -> u32;
+  spill: func(a: u32, b: u32, c: u32, d: u32, e: u32, f: u32, g: u32, h: u32, i: u32, j: u32, k: u32, l: u32, m: u32, n: u32, o: u32, p: u32, q: u32) -> u32;
+}
+
+world shapes {
+  export api;
+}

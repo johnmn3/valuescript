@@ -1,0 +1,26 @@
+vs-record 1
+name vs.jit.wasm-numtype/args-any-float?
+source src/vs/jit/wasm_numtype.vs
+span sha256:9407685603f8250a92780f844d4484565c6918d3abab313f30d75958e7dfc241 220
+module fn fn.wasm sha256:e0081fed25f05f67b9287534717e35eac128fa4fb7c90ae44bb9dd4f3ec5ee1e 1543 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "\x02:literal"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit.wasm-numtype/infer-literal"
+leaf fn 5 "\x02:local-ref"
+leaf fn 6 "vs.jit-wasm/-vnth"
+leaf fn 7 "vs.jit.wasm-numtype/env-type"
+leaf fn 8 "\x02:if"
+leaf fn 9 "vs.jit.wasm-numtype/infer-if"
+leaf fn 10 "\x02:let"
+leaf fn 11 "vs.jit.wasm-numtype/infer-let"
+leaf fn 12 "\x02:call"
+leaf fn 13 "vs.jit.wasm-numtype/infer-call"
+leaf fn 14 "\x02:unknown"
+leaf fn 15 "\x02:mixed"
+leaf fn 16 "\x02:float64"
+inline vs.jit.wasm-numtype/infer-type
+inline vs.jit.wasm-numtype/machine-type
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

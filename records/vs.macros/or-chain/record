@@ -1,0 +1,28 @@
+vs-record 1
+name vs.macros/or-chain
+source src/vs/macros.vs
+span sha256:183b1bf38ac741616a8df1a1a2c1b7908ff313df361def34b1b80898e0cefec9 310
+module fn fn.wasm sha256:7a51d368224590e5e357b90dcf8802cc3eebe26e949d9691f56cdacff60bbe59 2696 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "or__"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "let"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "if"
+leaf fn 13 "vs.macros/or-chain"
+leaf fn 14 "vs.form-runtime/makeList"
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec2
+inline vs.macros/tmp-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

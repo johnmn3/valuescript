@@ -1,0 +1,8 @@
+>
+form-count
+form-nth
+reader-symbol?
+vs.analyzer/cljs-fn-variadic?
+vs.analyzer/cljs-scope-in-fn?
+vs.macros/and-core
+vs.macros/defn-core

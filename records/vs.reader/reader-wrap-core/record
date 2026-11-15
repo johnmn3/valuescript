@@ -1,0 +1,12 @@
+vs-record 1
+name vs.reader/reader-wrap-core
+source src/vs/reader.vs
+span sha256:e5b67e49e39650ed87e0dd0afe928d14972ce86f436434b743518625e4321f1b 145
+module fn fn.wasm sha256:eb48ee85a38b927626914fb2804aa79a433c44c1b73576cb3e40b35c9766169a 482 kind=1
+leaf fn 0 "vs.reader/reader-accum-new"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.reader/reader-symbol"
+leaf fn 3 "vs.reader/reader-accum-push"
+leaf fn 4 "vs.reader/make-list"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

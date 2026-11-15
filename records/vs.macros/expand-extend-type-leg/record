@@ -1,0 +1,10 @@
+vs-record 1
+name vs.macros/expand-extend-type-leg
+source src/vs/macros.vs
+span sha256:c44d2c343d6d4ddf993025d11a1b0f4401c7a9eacb8cfdcbcfe9f56de8c8f118 88
+module fn fn.wasm sha256:984888a70f59f4a74ae1997f230e904614a19ea7973769d7b503414c4d4b5d8f 445 kind=1
+module clo-998ea973555aa546 clo-998ea973555aa546.wasm sha256:31ebb19959fa2bfb650fe21b840335142458f3bbc685a818eab379b5a06cb373 329 kind=1 cid=clo-998ea973555aa546 capc=0 argc=1
+leaf fn 0 "clo-998ea973555aa546"
+leaf fn 1 "vs.macros/expand-extend-type-leg*"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

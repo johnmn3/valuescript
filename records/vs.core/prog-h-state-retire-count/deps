@@ -1,0 +1,4 @@
+vs.core/rt-kstat-at
+vs.core/rt-kstat-free
+vs.core/rt-kstat-retire-count
+vs.macros/defn-core

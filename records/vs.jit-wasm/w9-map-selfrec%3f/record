@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w9-map-selfrec?
+source src/vs/jit_wasm.vs
+span sha256:8bcf22681bc10bb5234d08d4f70a03f30a299381d079cd2fd4b946486456a3ae 503
+module fn fn.wasm sha256:e4b831da7156cfdec923ac1e439262da03920bd9c23047f90231f4cee2ea82dd 3142 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "fn"
+leaf fn 6 "slot"
+leaf fn 7 "args"
+leaf fn 8 "vs.jit-wasm/-ir-slab-unbox-form"
+inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-type-key
+inline vs.jit-wasm/w9-el?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

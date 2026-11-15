@@ -1,0 +1,24 @@
+vs-record 1
+name vs.ir/vs-encode-quoted-form
+source src/vs/ir.vs
+span sha256:d88cd1ba880789dd2bbc788455e5f82f8c943ff3fbdab6a36d2aa8ad4de9b24b 547
+module fn fn.wasm sha256:b2d347c1f258f762a9b354fb332444c8912e82739b9262ebda910ded3b123d65 2053 kind=1
+module clo-b23fa7ecaf8fb45f clo-b23fa7ecaf8fb45f.wasm sha256:684b23195af1c23890af57f68a87b18da99d4a447f3f8c90b928c2469bfee173 358 kind=1 cid=clo-b23fa7ecaf8fb45f capc=0 argc=1
+leaf fn 0 "vs.ir/js-number?"
+leaf fn 1 "vs.ir/__vs-qNumMarker"
+leaf fn 2 "vs.ir/__vs-qIsBigint"
+leaf fn 3 "vs.ir/__vs-qBigintMarker"
+leaf fn 4 "vs.ir/__vs-qIsTaggedFloat"
+leaf fn 5 "vs.ir/__vs-qFloatMarker"
+leaf fn 6 "quote-array?"
+leaf fn 7 "vs.ir/quote-coll-tag"
+leaf fn 8 "clo-b23fa7ecaf8fb45f"
+leaf fn 9 "vs.ir/reader-accum-new"
+leaf fn 10 "form-count"
+leaf fn 11 "js-nth"
+leaf fn 12 "vs.ir/reader-accum-push"
+leaf fn 13 "vs.ir/quote-coll-wrap"
+leaf clo-b23fa7ecaf8fb45f 0 "vs.ir/vs-encode-quoted-form"
+inline vs.ir/map-form
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

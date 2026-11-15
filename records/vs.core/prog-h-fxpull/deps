@@ -1,0 +1,13 @@
+<
+>=
+vs.core/prog-h-hof-apply
+vs.core/prog-h-lzstep
+vs.core/prog-h-reduced?
+vs.core/rt-call1
+vs.core/rt-call2
+vs.core/rt-cell-first
+vs.core/rt-cell-rest
+vs.core/rt-hof-len
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.macros/defn-core

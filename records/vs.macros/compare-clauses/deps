@@ -1,0 +1,14 @@
++
+-
+vs.form-runtime/formCount
+vs.macros/-cmp-and
+vs.macros/-cmp-inline?
+vs.macros/-fnth
+vs.macros/-list-cons
+vs.macros/-list1
+vs.macros/-list3
+vs.macros/-sym
+vs.macros/-val-eq
+vs.macros/-vec2
+vs.macros/defn-core
+vs.macros/tmp-sym

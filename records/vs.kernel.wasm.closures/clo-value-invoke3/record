@@ -1,0 +1,8 @@
+vs-record 1
+name vs.kernel.wasm.closures/clo-value-invoke3
+source src/vs/kernel/wasm/closures.vs
+span sha256:46820dfa7718cb325ff9fa7cab422fe09e765bad242412a6b88d2fc5c9ee83ae 102
+module kbody k1.body sha256:4f02f3f194883b7c41634557f3a6a9b371b6d31c637c157e0f1ac4a127377151 17 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39

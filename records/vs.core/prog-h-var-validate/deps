@@ -1,0 +1,8 @@
+vs.core/-c2-get3
+vs.core/prog-h-invalid-state
+vs.core/prog-h-var-state
+vs.core/rt-call1
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-truthy?
+vs.macros/defn-core

@@ -1,0 +1,5 @@
+reset!
+vs.analyzer/auto-walk-busy
+vs.analyzer/vs-analyze
+vs.macros/auto-walk-form
+vs.macros/defn-core

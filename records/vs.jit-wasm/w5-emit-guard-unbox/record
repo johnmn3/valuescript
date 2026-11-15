@@ -1,0 +1,23 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-guard-unbox
+source src/vs/jit_wasm.vs
+span sha256:c8a3cb28322fa1005f0c509a8414d7ed596b6bb0b6df06bff0a9e95f6dd5e73a 236
+module fn fn.wasm sha256:edcc72a1180d20771379d5f4dc9e691530b4cd933bbba340db6ce2640ea63530 1906 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "less-than"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/w5-guard-rank"
+leaf fn 5 "vs.jit.wasm-builder/local-get"
+leaf fn 6 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 7 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 8 "vs.jit.wasm-builder/if-result"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 11 "vs.jit.wasm-builder/i32-load"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 13 "vs.jit.wasm-builder/local-set"
+inline vs.jit-wasm/w5-emit-guard-unbox-one
+inline vs.jit-wasm/w5-guard-has?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

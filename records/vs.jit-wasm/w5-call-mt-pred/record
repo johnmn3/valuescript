@@ -1,0 +1,51 @@
+vs-record 1
+name vs.jit-wasm/w5-call-mt-pred
+source src/vs/jit_wasm.vs
+span sha256:11f8d7aadd4f5a990c039658757372ea1cff41af9bf9b6cb589dff247ae87e59 5613
+module fn fn.wasm sha256:f01b0a4d08cf7970b0dcdc589dbca00947feff6251728731eecbc288a28b38d5 9862 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "reader-symbol?"
+leaf fn 5 "vs.jit-wasm/w5-env-get"
+leaf fn 6 "vs.jit-wasm/w6-mt-host"
+leaf fn 7 "vs.jit-wasm/w5-host-frame?"
+leaf fn 8 "string-literal?"
+leaf fn 9 "git-prefix-ns?"
+leaf fn 10 "special-form?"
+leaf fn 11 "string-length"
+leaf fn 12 "to-string"
+leaf fn 13 "js-to-string"
+leaf fn 14 "munge-method"
+leaf fn 15 "string-starts-with?"
+leaf fn 16 "jit-string-starts-with?"
+leaf fn 17 "substring-from"
+leaf fn 18 "string-concat-3"
+leaf fn 19 "string-slice"
+leaf fn 20 "string-ends-with?"
+leaf fn 21 "string-includes?"
+leaf fn 22 "json-stringify"
+leaf fn 23 "jit-json-stringify"
+leaf fn 24 "reader-symbol-name"
+leaf fn 25 "reader-symbol-ns"
+leaf fn 26 "reader-keyword-name"
+leaf fn 27 "quote-nilish?"
+leaf fn 28 "js-string?"
+leaf fn 29 "analyzer-string?"
+leaf fn 30 "js-boolean?"
+leaf fn 31 "quote-not-object?"
+leaf fn 32 "form-list?"
+leaf fn 33 "form-vector?"
+leaf fn 34 "reader-keyword?"
+leaf fn 35 "form-map?"
+leaf fn 36 "object-or-form?"
+leaf fn 37 "js-array?"
+leaf fn 38 "quote-array?"
+leaf fn 39 "reader-array?"
+leaf fn 40 "quote-keyword-or-symbol?"
+leaf fn 41 "vs.jit-wasm/w5-call-mt-node"
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-uni-env?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,16 @@
+=
+bit-and
+form-vector?
+nil?
+not
+polymorphic-count
+polymorphic-nth
+vs.analyzer/lu-let-form
+vs.analyzer/make-form-vector
+vs.analyzer/make-let-node
+vs.analyzer/reader-accum-new
+vs.analyzer/scope-child
+vs.analyzer/vs-body
+vs.analyzer/vs-let-bind!
+vs.macros/and-core
+vs.macros/defn-core

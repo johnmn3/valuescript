@@ -1,0 +1,29 @@
+vs-record 1
+name vs.reader/vs-read-symbolic
+source src/vs/reader.vs
+span sha256:61518b2197072d33c9e169fe6f1228a720293d398955f831d8c68d37caea0a57 308
+module fn fn.wasm sha256:b311b48569ae26421cfd5c207ac28c21f596ba6e0027b691862b30cb21f68502 2079 kind=1
+leaf fn 0 "vs.reader/cursor-advance-byte"
+leaf fn 1 "vs.reader/cursor-pos"
+leaf fn 2 "vs.reader/rc-mode"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.reader/cursor-peek-byte"
+leaf fn 6 "vs.reader/vs-token-end?"
+leaf fn 7 "values-equal"
+leaf fn 8 "Unexpected character: '"
+leaf fn 9 "vs.reader/cursor-peek"
+leaf fn 10 "'"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader/reader-error!"
+leaf fn 13 "vs.reader/cursor-slice"
+leaf fn 14 "Inf"
+leaf fn 15 "vs.reader/float-infinity"
+leaf fn 16 "-Inf"
+leaf fn 17 "vs.reader/float-neg-infinity"
+leaf fn 18 "NaN"
+leaf fn 19 "vs.reader/float-nan"
+leaf fn 20 "Unknown symbolic value: ##"
+inline vs.reader/vs-read-token
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

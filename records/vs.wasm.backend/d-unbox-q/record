@@ -1,0 +1,24 @@
+vs-record 1
+name vs.wasm.backend/d-unbox-q
+source src/vs/wasm/backend.vs
+span sha256:9dcd990ab81cb818639586e78be83e70adb79b5b7bcc9557a3b9788da1891034 327
+module fn fn.wasm sha256:f6c0d7b09ce4efea126f2b78d27b599fec6c5af2c965752bbbec14f42910206c 1119 kind=1
+leaf fn 0 "\x01wasm\x00if"
+leaf fn 1 "\x02:-"
+leaf fn 2 "\x02:i64"
+leaf fn 3 "\x01wasm\x00<u"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "less-than"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x01wasm\x00bit-xor"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 10 "vs.compiler-utils/dsl-list2"
+leaf fn 11 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 12 "\x01wasm\x00i32-load"
+leaf fn 13 "\x02:offset"
+leaf fn 14 "vs.compiler-utils/dsl-list4"
+leaf fn 15 "vs.compiler-utils/dsl-list6"
+inline vs.wasm.backend/int-form
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

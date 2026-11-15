@@ -1,0 +1,8 @@
+vs-record 1
+name vs.jit-wasm/mark-host-abi
+source src/vs/jit_wasm.vs
+span sha256:40b95dd629e983b0d5ed6d5a915154ba14e1791a59dd85e81e38ec6818c205a2 86
+module fn fn.wasm sha256:4d013948a34dafea768c80768a99dba4332a7c65a41cede69b2c455e5669470b 548 kind=1
+leaf fn 0 "_wbSlab"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.macros/case-const-text
+source src/vs/macros.vs
+span sha256:4dcda08e51393bd772733a5c3447ba49d383f44876e9ce4fb0c7f7490a895d44 292
+module fn fn.wasm sha256:c548fe87bdeafeae21d6eb21d16166aae900fa9a384f5cea27a278de51bba8be 1077 kind=1
+leaf fn 0 ":"
+leaf fn 1 "vs.reader/keyword-ns"
+leaf fn 2 ""
+leaf fn 3 "/"
+leaf fn 4 "str"
+leaf fn 5 "name"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

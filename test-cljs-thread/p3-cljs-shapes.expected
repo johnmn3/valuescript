@@ -1,0 +1,4 @@
+future 3
+in 7
+log [:rendered]
+counter 1

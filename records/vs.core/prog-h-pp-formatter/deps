@@ -1,0 +1,7 @@
+vs.core/prog--clojure-pprint--cl-format--&
+vs.core/prog--cons
+vs.core/prog--rest
+vs.core/prog--vec--1
+vs.core/rt-seqat
+vs.core/rt-vfn
+vs.macros/defn-core

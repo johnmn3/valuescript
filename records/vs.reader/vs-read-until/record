@@ -1,0 +1,24 @@
+vs-record 1
+name vs.reader/vs-read-until
+source src/vs/reader.vs
+span sha256:c416abc0efd589cc3bce06856a681fe796d4b2e12780eb78dac5cf6c58025155 903
+module fn fn.wasm sha256:c47f2540c1c8d2691e8ef2359363598638bfaff244c312540573f66e8f1cf37a 1724 kind=1
+leaf fn 0 "charCodeAt"
+leaf fn 1 "vs.reader/reader-accum-new"
+leaf fn 2 "vs.reader/vs-skip-whitespace"
+leaf fn 3 "vs.reader/cursor-at-end?"
+leaf fn 4 "vs.reader/eof-error!"
+leaf fn 5 "vs.reader/cursor-peek-byte"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.reader/cursor-advance-byte"
+leaf fn 8 "vs.reader/vs-read-form"
+leaf fn 9 "vs.reader/eof-sentinel?"
+leaf fn 10 "vs.reader/skip-sentinel?"
+leaf fn 11 "vs.reader/splice-marker?"
+leaf fn 12 "vs.reader/splice-unwrap"
+leaf fn 13 "form-count"
+leaf fn 14 "js-nth"
+leaf fn 15 "vs.reader/reader-accum-push"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

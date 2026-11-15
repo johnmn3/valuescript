@@ -1,0 +1,5 @@
+vs.core/prog-h-throwable
+vs.core/rt-mksym2
+vs.core/rt-nil?
+vs.core/rt-str?
+vs.macros/defn-core

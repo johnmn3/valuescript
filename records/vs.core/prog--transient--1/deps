@@ -1,0 +1,12 @@
+vs.core/prog-h-cat
+vs.core/prog-h-class-name
+vs.core/prog-h-pred-vec?
+vs.core/prog-h-throwable
+vs.core/rt-accnew
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-transient
+vs.core/rt-transient?
+vs.macros/defn-core

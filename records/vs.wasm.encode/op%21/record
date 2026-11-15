@@ -1,0 +1,25 @@
+vs-record 1
+name vs.wasm.encode/op!
+source src/vs/wasm/encode.vs
+span sha256:2d06b0c0907c1ef21bfca8685828183c15f8d094ba6ba3037f39bef923c79d54 187
+module fn fn.wasm sha256:5d7a6e8114ee754ada56bc35c1dcb5995b53bd5f2799bbdb920ba00ed1b48060 1069 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "no instruction for this op at type "
+leaf fn 2 "str"
+leaf fn 3 "vs.wasm.backend/gap-mode"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.wasm.backend/gap-why?"
+leaf fn 7 "UNI-GAP vs.wasm.encode:"
+leaf fn 8 "println"
+leaf fn 9 "vs.jit-wasm/emit-gap"
+leaf fn 10 "\x02:encode"
+leaf fn 11 "vs.wasm.encode: "
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.compiler-utils/form-nth"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-byte"
+inline vs.wasm.encode/refuse!
+inline vs.wasm.encode/st-mb
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

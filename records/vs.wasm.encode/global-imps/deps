@@ -1,0 +1,15 @@
+<
+conj
+count
+inc
+nth
+str
+vs.macros/defn-core
+vs.wasm.encode/bcat
+vs.wasm.encode/global-mut?
+vs.wasm.encode/global-type
+vs.wasm.encode/item
+vs.wasm.encode/name-bytes
+vs.wasm.encode/od-byte-str
+vs.wasm.encode/qual
+vs.wasm.encode/vt

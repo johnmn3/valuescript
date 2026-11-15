@@ -1,0 +1,10 @@
+vs.compiler-utils/dsl-list2
+vs.compiler-utils/pair
+vs.jit-wasm/ir-set-count
+vs.jit-wasm/set-item
+vs.jit-wasm/uni-set-off
+vs.jit-wasm/wu-fi-d1
+vs.macros/defn-core
+vs.wasm.backend/call-fi
+vs.wasm.backend/conj-all
+vs.wasm.backend/host-type

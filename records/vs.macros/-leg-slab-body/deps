@@ -1,0 +1,17 @@
++
+<
+str
+vs.form-runtime/formCount
+vs.macros/-acc-into
+vs.macros/-acc-push
+vs.macros/-acc0
+vs.macros/-acc2
+vs.macros/-fnth
+vs.macros/-leg-coerce
+vs.macros/-list4
+vs.macros/-make-list
+vs.macros/-make-vector
+vs.macros/-sym
+vs.macros/-vec2
+vs.macros/defn-core
+vs.reader-host/sym

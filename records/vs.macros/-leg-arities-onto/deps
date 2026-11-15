@@ -1,0 +1,7 @@
+vs.form-runtime/isVector
+vs.macros/-acc-from
+vs.macros/-acc-onto
+vs.macros/-acc-push
+vs.macros/-fnth
+vs.macros/-make-list
+vs.macros/defn-core

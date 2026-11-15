@@ -1,0 +1,40 @@
+vs-record 1
+name vs.jit-wasm/ir-node-field
+source src/vs/jit_wasm.vs
+span sha256:05b1ec5d38e82e3340d70fa7f11d3736af4d5033fa9611ab5dc7d7b02257b090 2350
+module fn fn.wasm sha256:9d45f2ec8856c68ffb063977befa547bd4695e973937dc2f89d7879868996cb7 8125 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "value"
+leaf fn 2 "kind"
+leaf fn 3 "valueHi"
+leaf fn 4 "slot"
+leaf fn 5 "internId"
+leaf fn 6 "nameId"
+leaf fn 7 "fn"
+leaf fn 8 "args"
+leaf fn 9 "test"
+leaf fn 10 "then"
+leaf fn 11 "else"
+leaf fn 12 "forms"
+leaf fn 13 "keys"
+leaf fn 14 "vals"
+leaf fn 15 "items"
+leaf fn 16 "form"
+leaf fn 17 "target"
+leaf fn 18 "val"
+leaf fn 19 "bindSlot"
+leaf fn 20 "body"
+leaf fn 21 "template"
+leaf fn 22 "init"
+leaf fn 23 "meta"
+leaf fn 24 "params"
+leaf fn 25 "selfSlot"
+leaf fn 26 "variadic"
+leaf fn 27 "bindings"
+leaf fn 28 "budget"
+leaf fn 29 "expr"
+leaf fn 30 "catches"
+leaf fn 31 "finally"
+leaf fn 32 "classId"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

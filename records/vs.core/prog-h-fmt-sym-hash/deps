@@ -1,0 +1,4 @@
+vs.core/prog-h-fmt-hash-combine
+vs.core/prog-h-fmt-str-hash32
+vs.core/rt-nil?
+vs.macros/defn-core

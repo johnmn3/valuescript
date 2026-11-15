@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/vs-wit-lower-defn
+source src/vs/analyzer.vs
+span sha256:0459cf6264a1cb71dac9d261149498603320726f9a4e64986f06d2b4b27d6e34 113
+module fn fn.wasm sha256:19531c72fdf1c1a27e411ee93f26867c164b791d53a0d49173b4dba6ffe150d4 1145 kind=1
+leaf fn 0 "vs.analyzer/vs-foreign-supported?"
+leaf fn 1 "vs.analyzer/vs-foreign-lower"
+leaf fn 2 "js-nth"
+leaf fn 3 "throw"
+leaf fn 4 "vs.analyzer/reader-symbol"
+leaf fn 5 "ex-info"
+leaf fn 6 ": this WIT signature marshals strings or"
+leaf fn 7 " lists through "
+leaf fn 8 "'s memory (W6), which the wasm leg does not do"
+leaf fn 9 "str"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.reader-host/makeMap"
+leaf fn 12 "vs.analyzer/accumulator-3"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/accumulator-4"
+inline vs.analyzer/vs-wit-stub
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

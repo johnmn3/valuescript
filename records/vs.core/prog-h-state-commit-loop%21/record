@@ -1,0 +1,29 @@
+vs-record 1
+name vs.core/prog-h-state-commit-loop!
+source src/vs/core.vs
+span sha256:2a984b8008e7a5e1725096adcb1f3c0c0b348c9173b0001dbb069667123d79c8 489
+module fn fn.wasm sha256:9c6619722311fe5e0c097b97df343ac65b0de7d91689389071bbc238aa09c190 1679 kind=1
+leaf fn 0 "vs.core/rt-epoch-pin"
+leaf fn 1 "vs.core/rt-atom-peek"
+leaf fn 2 "vs.core/prog-h-state-guarded-apply"
+leaf fn 3 "vs.core/rt-thrown?"
+leaf fn 4 "validator"
+leaf fn 5 "vs.core/rt-atom-meta-get"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/prog-h-state-validate-fn"
+leaf fn 8 "vs.core/rt-try2"
+leaf fn 9 "vs.core/rt-epoch-unpin"
+leaf fn 10 "vs.core/rt-rethrow"
+leaf fn 11 "js/kr.runtime_cas_BANG"
+leaf fn 12 "values-equal"
+leaf fn 13 "vs.core/rt-atom-retire!"
+leaf fn 14 "vs.core/rt-atom-mark!"
+leaf fn 15 "vs.core/prog-h-state-tail"
+leaf fn 16 "java.lang.IllegalStateException"
+leaf fn 17 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 18 "vs.core/prog-h-throwable"
+leaf fn 19 "throw-error"
+inline vs.core/prog-h-state-cap-exhausted
+inline vs.core/prog-h-state-pinned-apply
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

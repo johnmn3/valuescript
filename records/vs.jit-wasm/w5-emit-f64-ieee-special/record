@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-f64-ieee-special
+source src/vs/jit_wasm.vs
+span sha256:46ad0688a1ddb9ba8597c642d7d3964a0583dc0d6fcc3689df84500908d3e1f5 759
+module fn fn.wasm sha256:ced13e8ca4a618e7ce37b63540c49949cb518b11d0374f9724fedb495797bba8 804 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 2 "vs.jit.wasm-builder/f64-eq"
+leaf fn 3 "vs.jit.wasm-builder/if-result-f64"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-end"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

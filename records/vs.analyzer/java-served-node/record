@@ -1,0 +1,46 @@
+vs-record 1
+name vs.analyzer/java-served-node
+source src/vs/analyzer.vs
+span sha256:2b6a9c60d91bebc9bfc5c12788c6ad3fe2f0c42c8326a20821978d3d83031a66 3649
+module fn fn.wasm sha256:298b660a5e18316685b1f7faa6c5c309947c65d48f50995dbd8377c55134f91f 5565 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "if"
+leaf fn 2 "vs.analyzer/reader-symbol"
+leaf fn 3 "rt-map?"
+leaf fn 4 "vs.core"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "get"
+leaf fn 10 "clojure.core"
+leaf fn 11 "vs-type"
+leaf fn 12 "values-equal"
+leaf fn 13 "rt-var?"
+leaf fn 14 "vs.analyzer/vs-analyze"
+leaf fn 15 "vs.analyzer/java-invoke-node"
+leaf fn 16 "vs.analyzer-scope/host-coll-method?"
+leaf fn 17 "coll?"
+leaf fn 18 "form-count"
+leaf fn 19 "charAt"
+leaf fn 20 "nth"
+leaf fn 21 "vs.analyzer/__vs-internId"
+leaf fn 22 "vs.analyzer/vs-child-opts"
+leaf fn 23 "vs.analyzer-scope/form-vec-from-acc"
+leaf fn 24 "substring"
+leaf fn 25 "vs.core/char-subs"
+leaf fn 26 "js-length"
+leaf fn 27 "vs.analyzer/form-vec"
+leaf fn 28 "let"
+leaf fn 29 "java-o__"
+leaf fn 30 "vs.analyzer/make-vector"
+inline vs.analyzer/__vs-jsConcat
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/accumulator-4
+inline vs.analyzer/form-slice
+inline vs.analyzer/form-vec
+inline vs.analyzer/vs-analyze-child
+inline vs.analyzer/vs-analyze-children
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

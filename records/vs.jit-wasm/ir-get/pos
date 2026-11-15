@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+341 2 2 7 2 18
+478 2 2 3 4 67
+485 2 4 9 4 31 vs.jit-wasm/-ir-node-block?
+903 2 4 5 4 66
+905 2 4 32 4 61 vs.jit-wasm/-ir-slab-get
+1926 2 4 5 4 66
+1932 2 2 3 4 67
+1933 0 0 0 0 0

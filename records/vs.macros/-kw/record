@@ -1,0 +1,8 @@
+vs-record 1
+name vs.macros/-kw
+source src/vs/macros.vs
+span sha256:4b9977a976a92c03fbf6f2f614ce5dfb9c14d6301d2056d084da2a9367fc0a81 46
+module fn fn.wasm sha256:1f9fc2102e8c1ab551ec8afbceecac44ed96286e585f29b6465f64575536860c 371 kind=1
+leaf fn 0 "vs.reader-host/keyword"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

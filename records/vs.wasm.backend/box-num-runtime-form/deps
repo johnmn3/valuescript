@@ -1,0 +1,12 @@
+<
+vs.compiler-utils/dsl-list1
+vs.compiler-utils/dsl-list2
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/dsl-list6
+vs.jit-wasm/numbox-scratch
+vs.jit-wasm/wh-fi-box-f64
+vs.jit-wasm/wh-fi-box-i32
+vs.macros/defn-core
+vs.wasm.backend/call-fi
+vs.wasm.backend/cx-mb
+vs.wasm.backend/lsym

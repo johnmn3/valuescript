@@ -1,0 +1,5 @@
+vs.core/prog--the-ns--1
+vs.core/rt-mksym2
+vs.core/rt-nil
+vs.core/rt-ns-name
+vs.macros/defn-core

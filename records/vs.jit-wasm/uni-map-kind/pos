@@ -1,0 +1,23 @@
+== fn
+vs-pos 1 relative
+341 2 2 11 2 28
+350 2 2 3 2 59
+352 2 2 34 2 42
+460 2 -31 51 -31 73 vs.jit-wasm/ir-interop-kind
+472 2 -37 52 -37 74
+484 2 -31 51 -31 73 vs.jit-wasm/ir-interop-kind
+485 2 2 34 2 42
+489 2 2 30 2 58
+496 2 2 46 2 57 vs.jit-wasm/-vnth
+861 2 -43 21 -43 38 vs.jit-wasm/ir-type-key
+886 2 -4 31 -4 39
+911 2 -43 21 -43 38 vs.jit-wasm/ir-type-key
+912 2 2 46 2 57 vs.jit-wasm/-vnth
+1066 2 -18 22 -18 35 vs.jit-wasm/w9e-none?
+1078 2 2 46 2 57 vs.jit-wasm/-vnth
+1241 2 -12 24 -12 42
+1257 2 2 46 2 57 vs.jit-wasm/-vnth
+1280 2 -6 27 -6 40
+1285 2 2 46 2 57 vs.jit-wasm/-vnth
+1354 2 2 30 2 58
+1355 0 0 0 0 0

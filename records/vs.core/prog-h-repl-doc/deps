@@ -1,0 +1,17 @@
+=
+vs.core/prog--meta--1
+vs.core/prog--namespace--1
+vs.core/prog--resolve--1
+vs.core/prog-h-doc-find
+vs.core/prog-h-misc-read1
+vs.core/prog-h-repl-print-doc
+vs.core/prog-h-str1
+vs.core/rt-kvmap-own
+vs.core/rt-mksym2
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-passoc
+vs.core/rt-scat
+vs.core/rt-seqat
+vs.core/rt-var?
+vs.macros/defn-core

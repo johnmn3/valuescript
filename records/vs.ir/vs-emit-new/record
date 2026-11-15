@@ -1,0 +1,11 @@
+vs-record 1
+name vs.ir/vs-emit-new
+source src/vs/ir.vs
+span sha256:86a4792e34d4064d01f702b003f99309ff0d2eddcf50355be7b98a43bea81ba0 137
+module fn fn.wasm sha256:883a86e49479118d44d9d843a360d91f0caeffdcc0fee3822d3065530a1c7264 628 kind=1
+leaf fn 0 "class"
+leaf fn 1 "vs.ir/__vs-intern"
+leaf fn 2 "args"
+leaf fn 3 "vs.ir/vs-emit-children"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

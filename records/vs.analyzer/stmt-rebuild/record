@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/stmt-rebuild
+source src/vs/analyzer.vs
+span sha256:cabea5bbad2df1f0b7ea2921a8346152f9e93d0d2ee1cd520ad4b779a87af1fb 391
+module fn fn.wasm sha256:910a1e74f292808f2ff3a165bcc342251dce08eef02004bf56a887e3ae7bf49d 1206 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/vs-stmt-form"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/make-list"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

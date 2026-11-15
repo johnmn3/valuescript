@@ -1,0 +1,14 @@
+form-list?
+form-map?
+form-vector?
+not
+vs.analyzer/auto-kw-acc
+vs.analyzer/auto-kw-has?
+vs.analyzer/auto-kw?
+vs.analyzer/make-list
+vs.analyzer/make-vector
+vs.analyzer/reader-map
+vs.analyzer/resolve-auto-kw
+vs.macros/cond-core
+vs.macros/defn-core
+vs.reader-host/makeSet

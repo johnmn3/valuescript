@@ -1,0 +1,3 @@
+vs.macros/defn-core
+vs.reader/regex-literal
+vs.reader/vs-read-regex-token

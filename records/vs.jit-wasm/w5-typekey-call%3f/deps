@@ -1,0 +1,6 @@
+=
+vs.jit-wasm/-wcnm
+vs.jit-wasm/ir-type-key
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

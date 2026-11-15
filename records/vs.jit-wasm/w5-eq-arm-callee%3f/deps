@@ -1,0 +1,7 @@
+=
+vs.jit-wasm/-wcnm
+vs.jit-wasm/call-core-name
+vs.jit-wasm/ir-call-argc
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.wasm.backend/sym-bytes
+source src/vs/wasm/backend.vs
+span sha256:1590d9cbaf81f74106322e7c1b8ae0cd78099dd4665031cab3344e29a5c80feb 294
+module fn fn.wasm sha256:53a66d012f0d938a2a122d689445c5202f4280875185b12ab2a739fc78457635 541 kind=1
+leaf fn 0 "\x01wasm\x00bit-and"
+leaf fn 1 "\x01wasm\x00>"
+leaf fn 2 "\x01wasm\x00i32-load"
+leaf fn 3 "\x02:offset"
+leaf fn 4 "vs.compiler-utils/dsl-list4"
+leaf fn 5 "vs.compiler-utils/dsl-list3"
+leaf fn 6 "\x01wasm\x00="
+leaf fn 7 "\x01wasm\x00i32-load8-u"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

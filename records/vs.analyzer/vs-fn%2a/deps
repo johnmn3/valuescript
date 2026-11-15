@@ -1,0 +1,5 @@
+vs.analyzer/fn*-bad-params?
+vs.analyzer/ns-op-throw
+vs.analyzer/vs-analyze
+vs.analyzer/vs-fn
+vs.macros/defn-core

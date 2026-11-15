@@ -1,0 +1,10 @@
+vs-record 1
+name vs.macros/-form-head-name
+source src/vs/macros.vs
+span sha256:56de4da4a7dc8cfee6ce7a0ab5763dca4b1716442442ae0e23f6b838f91f1ce6 157
+module fn fn.wasm sha256:b295168911559fbdb354130b7bf1fe293ea0efe4a9734e97db210df4d46f04fd 753 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-last-segment"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

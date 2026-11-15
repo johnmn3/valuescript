@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/prog--try-runtime
+source src/vs/core.vs
+span sha256:90a5d116136f7609d06349ee8a3204311899b953301982d53457f257dee31e26 467
+module fn fn.wasm sha256:efc84331c942ff903f3a643a5f09ffc9d3b55edf20fe528f758462f5b895be6e 1099 kind=1
+module clo-636864a6520d7fc3 clo-636864a6520d7fc3.wasm sha256:5ab89eb571a94cefe7964e47eae4a548341758cc085397882a0a8166cf80d651 349 kind=1 cid=clo-636864a6520d7fc3 capc=2 argc=0
+leaf fn 0 "vs.core/rt-try0"
+leaf fn 1 "vs.core/rt-thrown?"
+leaf fn 2 "identity"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-thrown-value"
+leaf fn 5 "vs.core/prog-h-pr-install!"
+leaf fn 6 "clo-636864a6520d7fc3"
+leaf fn 7 "vs.core/rt-call0"
+leaf fn 8 "vs.core/rt-rethrow"
+leaf clo-636864a6520d7fc3 0 "vs.core/rt-call1"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

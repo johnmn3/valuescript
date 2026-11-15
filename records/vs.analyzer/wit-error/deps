@@ -1,0 +1,5 @@
+str
+vs.analyzer/vs-compile-error!
+vs.analyzer/wit-token-col
+vs.analyzer/wit-token-line
+vs.macros/defn-core

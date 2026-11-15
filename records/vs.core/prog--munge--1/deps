@@ -1,0 +1,6 @@
+vs.core/prog-h-munge-str
+vs.core/prog-h-str1
+vs.core/rt-mksym2
+vs.core/rt-nil
+vs.core/rt-sym?
+vs.macros/defn-core

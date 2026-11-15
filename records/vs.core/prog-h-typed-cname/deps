@@ -1,0 +1,10 @@
++
+vs.core/-c2-get3
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-ssub
+vs.core/rt-str-find
+vs.core/rt-str?
+vs.core/rt-strlen
+vs.macros/defn-core

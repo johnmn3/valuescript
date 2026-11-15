@@ -1,0 +1,4 @@
+vs.ir/__vs-irQuoteFromEncoded
+vs.ir/__vs-toJsForm
+vs.ir/vs-encode-quoted-form
+vs.macros/defn-core

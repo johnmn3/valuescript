@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer-scope/host-served-arity?
+source src/vs/analyzer_scope.vs
+span sha256:36e34542c6f4b713e2f31fd0f2b6046557a171e182f15285c9fa021c61641c0d 622
+module fn fn.wasm sha256:03aa1bcf47f7d0686e60fb986ce3ebbd52f5ee03f9180608bba66c464eb64621 4019 kind=1
+leaf fn 0 "toLowerCase"
+leaf fn 1 "values-equal"
+leaf fn 2 "charCodeAt"
+leaf fn 3 "indexOf"
+leaf fn 4 "includes"
+leaf fn 5 "startsWith"
+leaf fn 6 "charAt"
+leaf fn 7 "endsWith"
+leaf fn 8 "lastIndexOf"
+leaf fn 9 "substring"
+leaf fn 10 "slice"
+leaf fn 11 "replace"
+leaf fn 12 "count"
+leaf fn 13 "nth"
+leaf fn 14 "get"
+leaf fn 15 "push"
+leaf fn 16 "pop"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

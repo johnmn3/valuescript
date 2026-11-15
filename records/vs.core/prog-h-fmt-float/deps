@@ -1,0 +1,16 @@
+-
+<
+=
+vs.core/prog-h-fmt-decfloat
+vs.core/prog-h-fmt-has?
+vs.core/prog-h-fmt-hexfloat
+vs.core/prog-h-fmt-justify
+vs.core/prog-h-fmt-lead
+vs.core/prog-h-fmt-trail
+vs.core/rt-finite?
+vs.core/rt-nan?
+vs.core/rt-scat
+vs.core/rt-str-byte?
+vs.core/rt-str1
+vs.macros/cond-core
+vs.macros/defn-core

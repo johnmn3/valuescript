@@ -1,0 +1,6 @@
+-
+vs.core/num-neg?
+vs.core/num-subp
+vs.core/prog-h-fmt-i32
+vs.core/prog-h-fmt-mag-hash
+vs.macros/defn-core

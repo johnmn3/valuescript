@@ -1,0 +1,164 @@
+#!/usr/bin/env bash
+# check-core-minimal <dir> [--stream <stream-dir>] [--receipts <core.err>] [--no-link] — THE MINIMAL CORE stays minimal:
+# the core is "the builder's runtime with no compiler in it" and a linked program "carries only what it reaches of the
+# core" (vs/docs/architecture.md, vs/docs/build.md §Sizes). <dir> holds a builder `valuescript.wasm` and the core it
+# derived, `valuescript-core.wasm` with its `.names`: src/vs/kernel/wasm, the shipped pair (gate 10 of
+# scripts/gate-battery: NAMES and LINK), or a land dir before it is landed (byform-land's <work>/land, with
+# `--stream <the linkstream dir> --receipts <work>/land/core/core.err`, the landing's own inputs: all four). Four rules, each a fixed check:
+#   NAMES   no function of the core is a member of the compiler's namespaces: vs.analyzer · vs.analyzer-scope · vs.ir ·
+#           vs.macros · vs.jit-wasm · vs.jit.runtime-abi · vs.jit.wasm-builder · vs.jit.wasm-numtype · vs.compiler-utils ·
+#           vs.wasm.backend · vs.wasm.encode. (vs.reader, the twelfth of THE LINK's compiler namespaces ($lk_compiler_key
+#           in boot.wat), is not a rule: vs.core's own read path reaches it — the core of the e9aa768ce landing carries
+#           54 vs.reader functions.)
+#   OWNERS  (--stream) no closure of the core is a generation closure (`clo-<hash>`) owned by one of those namespaces —
+#           its owner the nearest preceding named record of the landed build's record stream (kept's rule)
+#   RULE    (--receipts) the `core` verb's `E` receipt reads the walk precise: its third field 0 (the mint rule held, so
+#           a closure-chain arm is kept only when kept code mints its cid) and its fourth 0 (no call_indirect outside the
+#           chains made every funcref entry a root). Builders before boot.wat's constant thunks print `0 0` there always.
+#   LINK    `(ns hello) (println "hi")` compiled by the builder in one window (`compile pair`, as `vs compile` does) and
+#           linked over the core (`pairlink valuescript-core.wasm program`) prints `hi`, the core serving every name (no
+#           `U` row), in at most HELLO_MAX bytes. The program carries a user `ns` form since the core enactment (the
+#           operator's D6, 2026-10-19: gate 10 measures a real program; LANES.md §1.5) — every program with one links the
+#           `ns` form's load hook, which the ns-less `(println "hi")` this rule linked before never reached. HELLO_MAX below
+#           is still the ns-less program's bound: its re-base on the new measure is the coordinator's and the operator's
+#           (the D6 measurement).
+# HELLO_MAX = 272,722 B (2026-10-16, ~9:05 PM ET): the eve network-atoms landing hello (valuescript.wasm 1f5f7bc3, core a5698c1c), no
+# headroom, re-based AT the measured value under the 2026-10-06 ruling; section-exact over the three spans since chain19's 262,793 B
+# (the endgame run-3 landing +9,208 · the alloc-binding re-landing -1,226 · this landing +1,947: Code +1,813 · Global +90 · Function
+# +37 · Type +7), each hello linked on its own side's builder, core and kernel — vs/toolchain/core-minimal.vs beside hello-max.
+# HELLO_MAX = 262,793 B (2026-10-14): the chain19 landing hello (vs/toolchain/core-minimal.vs). Before it:
+# HELLO_MAX = 262,609 B (2026-10-14, ~9:20 AM ET): the chain18 integrated landing hello (valuescript.wasm e17a0105, core 1ded4194,
+# 2,078,784 B, 7,941 functions), +15,066 B (+6.1%) over the chain10 landing's 247,543 B (valuescript.wasm 59fe77ec, core 74c91ae0), with no
+# headroom; section-exact (Code +13,157 · Function +383 · Global +510 · Data +820 · Elem +128 · Type +32 · Import +36; Table/Memory/Tag/Export/
+# DataCount 0), +367 functions in the hello; attributed  member, unattributed 0 (L14 7,330 · L05 2,548 · L11 2,030 · L08 1,472 ·
+# L15 847 · L04 326 · L10 245 · L13 71 · post-string-nth 36 · L07 -161 · shared atom rows 223 · link-synthesized -15 · index-width drift 114)
+# in vs/toolchain/core-minimal.vs beside hello-max and in the landing18-gates commit body. Re-based AT the measured value under the
+# 2026-10-06 ruling. Before it:
+# HELLO_MAX = 247,543 B (2026-10-13, ~5:50 AM ET): the chain10 integrated landing hello (valuescript.wasm 59fe77ec, core 74c91ae0,
+# 1,936,863 B, 7,573 functions), +683 B over the chain7 landing's 246,860 B (valuescript.wasm 2a34349a, core eac698a0), with no
+# headroom; section-exact (Code +542 · Function +1 · Global +10 · Export +130; Type/Import/Table/Memory/Tag/Elem/DataCount/Data 0),
+# one more function (7,564 -> 7,565: 3 added, 2 removed): 843a402c8 +693 (the six host-called kernel exports are kernel-closure
+# roots with override rows: a program link now exports the four thread-id setters [Export +130], emits the driver's call to
+# alloc_set_current_thread_id in `_start` [+6] and keeps that setter with the five allocator bodies it reaches [+532], three
+# setter stubs [Code +12, Function +3] and the two globals only two of them write [Global +10]) · 45b42de22 -10 (L04 removes
+# `awatched`, which orphans `s_watches`: two 4 B stubs gone; not in the chain7 landing, so the previous entry's "+0" for it was
+# wrong) · 38c38e0f6 / 1572a3ec1 / every other commit of the span +0; by named function in vs/toolchain/core-minimal.vs beside
+# hello-max. Re-based AT the measured value under the 2026-10-06 ruling. Before it:
+# HELLO_MAX = 246,860 B (2026-10-13, ~2:20 AM ET): the chain7 integrated landing hello (valuescript.wasm 2a34349a, core eac698a0,
+# 1,937,460 B, 7,572 functions), +168 B over the chain5 landing's 246,692 B (valuescript.wasm 1e0f94a0, core 91f09765), with no
+# headroom; section-exact (Code +111 · Function +20 · Elem +32 · Global +5; Type/Import/Table/Memory/Tag/Export/DataCount/Data 0),
+# 16 more functions (7,548 -> 7,564), each of the 16 a 4 B stub in a hello that reaches none: L03 post-integration 582276295 +73
+# (kernel C21 re-arm: three allocator bodies +47 and one global +5; rt-alloc-big, prog-h-kstat-vec, prog--js--kr-alloc_big--1
+# stubs +21) · pmap semi-lazy b5fbb3f08 +74 (prog-h-pmap-eager, prog-h-lzpmap, 4 closure stubs, 4 closure ROW stubs) · boot.vs
+# link arms b0e0cf2e3 +21 (3 unnamed link-layer stubs) · par-dispatch 7481296ea +0 (two closures rehashed, not added) · every other
+# commit of the span +0; by named function in vs/toolchain/core-minimal.vs beside hello-max. Re-based AT the measured value
+# under the 2026-10-06 ruling. Before it:
+# HELLO_MAX = 246,692 B (2026-10-12, ~10 PM ET): the integrated landing hello (valuescript.wasm 1e0f94a0, core 91f09765,
+# 1,937,959 B, 7,556 functions), +9,569 B over the L12 tip's 237,123 B, with no headroom — the four merged lanes over the
+# integrated kernel (L03 allocator +5,149 · L04 retirement-epochs +4,273 · L02 slab-header-map +57 · L01 kernel-layers +0 ·
+# allocator-stat keyword literals +63 · unnamed kernel +27); section-exact (Code +8,749 · Global +560 · Function +177 ·
+# Elem +64 · Data +18 · Type +1) and by named row in vs/toolchain/core-minimal.vs beside hello-max. Re-based AT the measured
+# value under the 2026-10-06 ruling. Before it:
+# HELLO_MAX = 237,123 B (2026-10-12, 7:26 PM ET): the L12 .call-arm landing hello (bake be9d9b80, core 2e5128d1), +10 B over
+# the L00 landing, attributed to the in-module lowering of (.call f this a..) on a fn value (51f2aaa4c); re-based AT the
+# measured value under the 2026-10-06 ruling. Before it:
+# HELLO_MAX = 237,113 B (2026-10-12): the L00 bake-keystone landing hello (bake eeb3d05d, core 1267f08b, 7,368 functions),
+# no headroom, re-based AT the measured value under the ruling of 2026-10-06; attribution section-exact in
+# vs/toolchain/core-minimal.vs beside hello-max (L00 <= ~0.9 KB of the +8,223 B; the rest main's merges since the
+# fc45a5aa3 bake). The bound before it, 227,876 B (2026-10-08), and before that:
+# HELLO_MAX = 215,750 B: the UP1 finish work's landing hello itself (bake 17: builder 11a577fe, 4,494,416 B; core
+# affbbb16, 1,835,708 B, 6,988 functions), with no headroom — the ruling of 2026-10-06 (accept the size
+# jumps, re-base each bound AT the measured value), MEASURED by this gate (2026-10-07 6:56 PM ET: `LINK FAIL: … 215,750
+# B (bound 215,726 B)`; bake 16, two functions fewer — the #uuid reader and the hex N suffix — linked 215,726 B at 5:13
+# PM ET) and by `vs compile` of the program on bake 16 (215,925 B with its sourceMappingURL section, against BASE's
+# 203,606 B; it prints `hi`): +12,319 B there (`wasm-objdump -h`, BASE → bake 16: Code +5,660 · Data +4,265 · Global
+# +1,560 · Function +499 · Elem +352 · Type -17; 458 more functions), +24 B more on bake 17. The link carries every name the core's var roster
+# (core_vars.vs) and its library namespaces list, and the work added 71 roster names (503 -> 574) and the clojure.pprint / repl /
+# template members (test/up1-conformance/FINISH-REPORT.md, unit 1 and 2): of hello's 93 new public rows 66 are roster
+# names it added, the rest new arities (typed arrays, partition, sorted-map-by) and those library members.
+# This tree also carries the coop-atom work's +188 B (test/coop-atom/COOP-ATOM-REPORT.md §6): +125 B for the 23
+# prog:mmap arms + $mm_a + $mm_v (program-runtime: 25 more core functions, each 5 B in a hello that reaches none
+# of them) and +63 B for the foreign run (alloc.vs: foreign_skip and the region walks' skip). The mega-merge's
+# landing hello was MEASURED by this gate 2026-10-08 at 227,861 B (builder 51434c30, core 7520b021): +12,111 B over
+# 215,750 B = the +188 B above + 11,923 B on the aegis seal path (83 more kernel bodies reached; wasm-objdump -h
+# agrees), re-based AT the measured value under the same ruling. The merge-defects work's fix of the reader's merged
+# metadata form (MERGE-DEFECTS.md §1: $mfm_key_eq, $mfm_has, $mfm_merge — 3 more core functions in program-runtime, each
+# 5 B in a hello that reaches none of them) links it at 227,876 B, MEASURED by this gate 2026-10-08 on that branch
+# baked over the rebuilt kernel (builder 7897e06c, core 4c867fd8) — +15 B over the mega-merge's 227,861 B,
+# re-based AT the measured value under the same ruling.
+# The bound before it, 203,407 B, was the UP1 final collation's landing hello itself, re-based by the same ruling.
+# That landing (bake 5: builder 570ba338, 3,995,139 B; core ee8e31ed, 1,473,540 B, 6,509 functions — the
+# reclamation, bodies, state, eval-libs and literals + printer lanes over the compiler + WAT collation) links hello at
+# 203,407 B, MEASURED by this gate
+# (scripts/gate-battery, 2026-10-07 7:42–7:45 AM ET: `LINK FAIL: … 203,407 B (bound 189,940 B)`) and by `vs compile`
+# of the program (203,606 B with its sourceMappingURL section, against BASE's 190,139 B; it prints `hi`): +13,467 B
+# (`wasm-objdump -h`, BASE → merged: Code +7,083 · Data +3,632 · Global +1,675 · Function +767, 729 more functions,
+# exactly the core's growth 5,780 → 6,509 · Elem +310), with no coarse fallback (the core's walk `E 2034 59449 0 0`).
+# Of it the state work measured +4,346 B on its own landing (STATE-REPORT.md §3) and the literals + printer work
+# +4,562 B (LITERALS-PRINT-REPORT.md, after linking its printers only where a program can hold what they print);
+# test/up1-conformance/COLLATE-FINAL-REPORT.md §6.
+# The bound before it, 189,940 B, was the compiler + WAT collation's landing hello (bake 3: builder d2b448db; core
+# d571e3a1, 1,085,537 B, 5,799 functions), MEASURED by this gate (2026-10-06 7:09–7:13 PM ET) and by `vs compile`; its
+# base 506af27's landing (the A5+A2+source-map collation: bake ebd67a4b, core c9ada97e) already linked hello at
+# 188,748 B — +21,070 B over 167,678 B, itemized in test/up1-conformance/COLLATE-A5-A2-SOURCEMAP-SRC-REPORT.md §4
+# (A2 +16,166 · A5 +5,700 · source maps +85); that collation added +1,192 B over it.
+# Before that, 184,391 B (2f290af) was the A4+A3+DSL collation's landing hello (167,628 B — a4edf56, measured
+# 2026-10-05) plus 10 %. The bound before that, 167,394 B, was the e9aa768ce landing's hello (152,176 B) plus 10 %; the
+# landings since spent that headroom a feature at a time — main's A1 + CLJS-compat core linked hello at 162,881 B
+# (3c0c9d3), and the collation's A4 lazy seqs, A3 exception model and DSL backend added +4,747 B over it (+128 core
+# functions: Code +2,392 · Data +1,083, 113 more segments · Elem +566 · Global +560, 112 more · Function +146), each
+# work under the bound alone and 234 B over it together, with no coarse fallback (the walk's `E 1506 50066 0 0`) and no
+# compiler member in the core. MEASURED on both sides of it: organic growth per landing is +20 B (the terminal arms,
+# vs/docs/build.md §Sizes) to +224 B (main's corpus at c0cd68b6 over a core its fixed walk derived: 152,400 B), a feature
+# work's up to the few KB above; the coarse walk this check exists for linked hello at 416,135 B (+263,959 B over its
+# core's fixed walk) — 184,391 B's 16,763 B of headroom was 3.5x that collation's growth and a 15th of the coarse walk's.
+# Receipt: one line per rule run, `CORE-MINIMAL <rule> OK|FAIL: …`, then `CORE-MINIMAL: <dir> core <bytes> B ·
+# <functions> functions · hello <bytes> B -> OK|FAILED`. Exit 0 OK · 1 a rule failed · 2 usage / unreadable input.
+#
+# The check is a program: vs/toolchain/core-minimal.vs, compiled here by the artifact (vs/bin/vs compile) and run under
+# wasmtime with `/` preopened. It reads the names, the stream (vs.toolchain.stream), the receipts and the core
+# (vs.toolchain.wasm), decides every rule (HELLO_MAX is its constant) and prints every line. This script is its process
+# plumbing only: a program starts no process and writes no stderr, so the script runs LINK's three wasmtime processes —
+# the builder's compile, the core's link, the run, under the timeouts the check always had (180 s, 180 s, 60 s) — into
+# a facts directory the program reads (each process's exit status, `None` past its timeout, and its output; whether
+# each file it must leave exists, the linked hello's size), then runs the program with this process's working
+# directory and its own arguments, and copies what the program wrote for stderr to stderr. Needs wasmtime on PATH and
+# the Node that runs vs/bin/vs (seconds: the program's compile, LINK's three runs, the check).
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+WT=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+die() { echo "check-core-minimal: $*" >&2; exit 2; }
+command -v wasmtime > /dev/null || die "wasmtime is not on PATH"
+T="$(mktemp -d "${TMPDIR:-/tmp}/core-minimal-XXXXXX")" || die "no scratch directory"
+trap 'rm -rf "$T"' EXIT
+F=$T/facts; mkdir -p "$F" "$T/t/r0"
+"$VS/bin/vs" compile "$VS/toolchain/core-minimal.vs" -o "$T/core-minimal.wasm" > "$T/compile.log" 2>&1 && [ -s "$T/core-minimal.wasm" ] \
+  || die "vs/toolchain/core-minimal.vs did not compile: $(tail -3 "$T/compile.log")"
+
+step() {   # step <fact> <seconds> <argv…>: its exit status (`None` when it ran out of time) and its output, as facts
+  local fact=$1 secs=$2 began=$SECONDS rc; shift 2
+  timeout -k 10 "$secs" "$@" > "$F/$fact.out" 2> "$F/$fact.err"; rc=$?
+  [ $rc = 124 ] && [ $((SECONDS - began)) -ge "$secs" ] && rc=None
+  printf %s "$rc" > "$F/$fact.rc"; [ "$rc" = 0 ]
+}
+exists() { [ -e "$2" ] && printf 1 > "$F/$1" || { printf 0 > "$F/$1"; return 1; }; }
+
+# LINK, unless the arguments ask for none or the program will refuse them: the builder compiles hello in one window,
+# the core links it, hello runs — each only when the one before it left its file
+link=1; [ $# -ge 1 ] && [ "${1:0:1}" != - ] || link=0
+for a in "${@:2}"; do [ "$a" = --no-link ] && link=0; done
+if [ $link = 1 ] && : > "$F/ran" && D="$(realpath -m -s -- "${1:-.}")" && exists builder "$D/valuescript.wasm"; then
+  t=$T/t; printf '(ns hello)\n(println "hi")\n' > "$t/r0/hello.vs"   # D6 (2026-10-19): a real program, a user ns form
+  if step compile 180 "${WT[@]}" --dir "$t/r0::/" "$D/valuescript.wasm" compile pair w0:1000000 hello.vs && exists rec "$t/r0/p.rec"; then
+    cp "$t/r0/p.rec" "$t/hello.rec"
+    if step link 180 "${WT[@]}" --dir "$t::/" --dir "$D::/vs1" "$D/valuescript-core.wasm" pairlink valuescript-core.wasm program hello.rec \
+       && exists hello "$t/hello.wasm"; then
+      printf %s "$(stat -c %s "$t/hello.wasm")" > "$F/hello.size"
+      step run 60 "${WT[@]}" --dir "$t::/" "$t/hello.wasm"
+    fi
+  fi
+fi
+
+"${WT[@]}" --dir /::/ "$T/core-minimal.wasm" "$(pwd -P)" "$F" "$@"; rc=$?
+[ -f "$F/stderr" ] && cat "$F/stderr" >&2
+exit $rc

@@ -1,0 +1,15 @@
+=
+>=
+inc
+nil?
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-nth
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w7i-node-ref
+vs.jit-wasm/w7i-node-ref-count
+vs.jit-wasm/w7i-seq-ref
+vs.jit-wasm/w7i-seq-ref-count
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,4 @@
+w0 records 3 invalid-zeroed 0
+w9 records 2 invalid-zeroed 0
+merged 5 records -> oracle/merged-leaf invalid modules zeroed: 0
+rc=0

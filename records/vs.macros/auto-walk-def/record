@@ -1,0 +1,20 @@
+vs-record 1
+name vs.macros/auto-walk-def
+source src/vs/macros.vs
+span sha256:36b2b815ec0a58d446da736d5c09fd03b8fdf6ee30b45cc0f5ec5bafd823749d 651
+module fn fn.wasm sha256:48e0bd493eb5f8026eaf6af6c546899bf0c467d14ad879cffd94301fca8b0689 2115 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.macros/auto-walk-form"
+leaf fn 6 "vs.form-runtime/isVector"
+leaf fn 7 "vs.form-runtime/isList"
+leaf fn 8 "vs.form-runtime/makeList"
+inline vs.macros/-acc-push
+inline vs.macros/-acc1
+inline vs.macros/-make-list
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

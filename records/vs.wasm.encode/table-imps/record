@@ -1,0 +1,41 @@
+vs-record 1
+name vs.wasm.encode/table-imps
+source src/vs/wasm/encode.vs
+span sha256:25a7126e739f73bce3c1b4e091b15522c3a5ddea65089e578ff9e918af8b2146 549
+module fn fn.wasm sha256:da14d1f69a92e3addc82b19173410fff5c4f681ec4b3a57f6f3ec6805e4e8a42 3323 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "\x01wasm\x00table"
+leaf fn 3 "vs.wasm.encode/items-of"
+leaf fn 4 "vs.compiler-utils/form-count"
+leaf fn 5 "vs.form-runtime/formNth"
+leaf fn 6 "values-equal"
+leaf fn 7 "kernel-onedefn: "
+leaf fn 8 "name"
+leaf fn 9 " not in the context"
+leaf fn 10 "str"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/rt-kwblk?"
+leaf fn 13 "vs.core/rt-kw-text"
+leaf fn 14 "\x02:funcref"
+leaf fn 15 "vs.wasm.encode/od-byte-state"
+leaf fn 16 "lookup-value"
+leaf fn 17 "deref"
+leaf fn 18 "second"
+leaf fn 19 "aget"
+leaf fn 20 "vs.wasm.encode/od-uleb"
+leaf fn 21 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 22 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 23 "identity"
+leaf fn 24 "env"
+leaf fn 25 "vs.wasm.encode/name-bytes"
+leaf fn 26 "I table env "
+leaf fn 27 "conj"
+inline vs.wasm.encode/bcat
+inline vs.wasm.encode/fnth
+inline vs.wasm.encode/fnth-or
+inline vs.wasm.encode/item
+inline vs.wasm.encode/kwv
+inline vs.wasm.encode/od-byte-str
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

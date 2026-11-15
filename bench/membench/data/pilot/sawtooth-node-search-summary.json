@@ -1,0 +1,15 @@
+{
+ "minimum_bytes": 33554432,
+ "largest_failing_bytes": null,
+ "probes": [
+  [
+   268435456,
+   true
+  ],
+  [
+   33554432,
+   true
+  ]
+ ],
+ "note": "floor budget already passes"
+}

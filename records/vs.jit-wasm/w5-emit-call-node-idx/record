@@ -1,0 +1,45 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-call-node-idx
+source src/vs/jit_wasm.vs
+span sha256:7a4e6db545ea351f1d2256d6e39976524f82cf36e27bb31ff564a6d8601d75f1 7836
+module fn fn.wasm sha256:8dd45dccaca0274314c5e5e39f75e2198543727efdaea61c2a30cb2c12dbcd91 5601 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "call-arg"
+leaf fn 5 "vs.jit-wasm/host-abi"
+leaf fn 6 "vs.jit-wasm/host-call-abi"
+leaf fn 7 "vs.jit-wasm/uni-flag"
+leaf fn 8 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 9 "vs.jit.wasm-builder/memory-size"
+leaf fn 10 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 11 "vs.jit.wasm-builder/i32-mul"
+leaf fn 12 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 13 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 14 "vs.jit.wasm-builder/i32-const"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 16 "vs.jit.wasm-builder/i32-load"
+leaf fn 17 "vs.jit.wasm-builder/i32-add"
+leaf fn 18 "vs.jit-wasm/w5-emit-idx"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 20 "vs.jit-wasm/w6-mt-host"
+leaf fn 21 "node-word"
+leaf fn 22 "node-word-ref"
+leaf fn 23 "kind"
+leaf fn 24 "value"
+leaf fn 25 "param-slot"
+leaf fn 26 "ir-get"
+leaf fn 27 "vs.jit-wasm/-wirgf"
+leaf fn 28 "greater-or-equal"
+leaf fn 29 "vs.jit-wasm/w6-emit-guarded-node-i32-read"
+leaf fn 30 "ir-nth"
+leaf fn 31 "vs.jit-wasm/w5-emit-irnth"
+leaf fn 32 "vs.jit-wasm/w5-emit-call-meta"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/ir-lit-kind
+inline vs.jit-wasm/w5-emit-irget
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

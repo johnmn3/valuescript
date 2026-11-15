@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+327 2 2 11 2 26 vs.jit.wasm-numtype/node-tag
+340 2 -39 5 -39 12
+352 2 2 3 2 62 and
+354 2 -38 5 -38 39 or
+438 2 2 40 2 55 vs.jit.wasm-numtype/lit-type
+451 2 2 37 2 61
+463 2 -38 5 -38 39 or
+467 0 0 0 0 0

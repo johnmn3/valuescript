@@ -1,0 +1,10 @@
+<
+>
+vs.core/prog-h-throwable
+vs.core/rt-bigint?
+vs.core/rt-nan?
+vs.core/rt-num?
+vs.core/rt-scat
+vs.core/rt-str1
+vs.core/rt-trunc
+vs.macros/defn-core

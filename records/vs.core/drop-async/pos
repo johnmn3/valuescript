@@ -1,0 +1,18 @@
+== fn
+vs-pos 1 relative
+376 2 2 7 2 36 vs.core/prog-h-async-iterable?
+684 2 2 3 7 67
+686 2 3 5 3 36
+697 2 2 3 7 67
+698 2 4 24 4 48 vs.core/async-iter-source
+1028 2 4 14 4 49 vs.core/async-st
+1059 2 4 5 7 66
+1068 2 5 11 5 34 vs.core/async-st-put!
+1101 2 5 7 7 65
+1102 2 6 11 6 34 vs.core/async-st-put!
+1137 2 5 7 7 65
+1138 2 7 11 7 64
+1140 2 7 35 7 63
+1150 2 7 11 7 64
+1157 2 2 3 7 67
+1158 0 0 0 0 0

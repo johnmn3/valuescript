@@ -1,0 +1,4 @@
+vs.core/char-count
+vs.core/prog--nth--2
+vs.core/prog--rand-int--1
+vs.macros/defn-core

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer-scope/-map-get-off
+source src/vs/analyzer_scope.vs
+span sha256:3b7307775583e93a25433cb4092f3d815f1f45d0fcbb071bfd1fcb3d91e8e723 103
+module fn fn.wasm sha256:be69e9ff613b57c6eeb2fed70caf10178fcd3c0c7487ca56a737a5e107ad7061 1199 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "identity"
+inline vs.analyzer-scope/-map-index
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

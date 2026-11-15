@@ -1,0 +1,23 @@
+== fn
+vs-pos 1 relative
+376 2 2 7 2 27 vs.core/prog-h-sc-up?
+480 2 2 3 4 80
+482 2 3 26 3 64
+496 2 0 30 0 89 vs.core/prog--take-while--2
+498 2 3 65 3 83
+507 2 0 30 0 89 vs.core/prog--take-while--2
+843 2 2 3 4 80
+844 2 4 37 4 55
+853 2 4 21 4 66 vs.core/prog-h-sc-from
+886 2 4 5 4 79 vs.core/prog-h-sc-head
+1237 2 2 3 4 80
+1238 0 0 0 0 0
+== clo-b0a0c72591bcde53
+vs-pos 1 relative
+329 2 2 7 2 27 vs.core/prog-h-sc-up?
+338 0 0 0 0 0
+364 2 3 65 3 83
+389 2 4 21 4 66 vs.core/prog-h-sc-from
+394 2 3 26 3 64
+414 2 3 65 3 83
+415 0 0 0 0 0

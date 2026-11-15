@@ -1,0 +1,4 @@
+reitit-core 0.11.0 — vendored unmodified for the CLJSJ proofs (docs/cljs-compat/design.md §7.1)
+
+source: https://repo.clojars.org/metosin/reitit-core/0.11.0/ (the release jar; only its .cljs / .cljc files are kept, byte for byte)
+license: Eclipse Public License 1.0

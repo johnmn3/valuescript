@@ -1,0 +1,16 @@
++
+<
+js-length
+js-nth
+polymorphic-count
+polymorphic-nth
+reader-symbol-name
+reader-symbol?
+vs.analyzer/expand-destructure
+vs.analyzer/make-binding-node
+vs.analyzer/reader-accum-push
+vs.analyzer/scope-bind
+vs.analyzer/vs-analyze
+vs.analyzer/vs-child-opts
+vs.macros/defn-core
+vs.macros/when-core

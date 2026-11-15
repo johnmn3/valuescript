@@ -1,0 +1,11 @@
+vs.core/prog--bit-shift-left--2
+vs.core/prog--bit-xor--2
+vs.core/prog--unsigned-bit-shift-right--2
+vs.core/prog-h-rand-seed
+vs.core/rt-nil?
+vs.core/rt-seqat
+vs.core/rt-var-find
+vs.core/rt-var-set!
+vs.core/rt-vconj
+vs.core/rt-vec0
+vs.macros/defn-core

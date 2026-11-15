@@ -1,0 +1,4 @@
+vs.jit-wasm/rt-pos-enter
+vs.jit-wasm/rt-pos-leave
+vs.jit-wasm/w5-emit-tail-node
+vs.macros/defn-core

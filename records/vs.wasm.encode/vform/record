@@ -1,0 +1,12 @@
+vs-record 1
+name vs.wasm.encode/vform
+source src/vs/wasm/encode.vs
+span sha256:269ab32186ec7116c73962c730f32dc8fc655113e052b1780cf1d3c5d5432994 150
+module fn fn.wasm sha256:2f30016172670cec164e6634be60aaa78cf6335a05aac1a5ed8930083842cede 628 kind=1
+leaf fn 0 "vs.compiler-utils/acc"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "vs.compiler-utils/acc+"
+leaf fn 4 "vs.compiler-utils/acc-vec"
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

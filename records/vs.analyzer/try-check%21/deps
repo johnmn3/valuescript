@@ -1,0 +1,12 @@
++
+<
+=
+form-count
+form-nth
+not
+vs.analyzer/try-default-catch?
+vs.analyzer/try-op
+vs.analyzer/vs-compile-error!
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

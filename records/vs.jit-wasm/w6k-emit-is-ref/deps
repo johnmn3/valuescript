@@ -1,0 +1,5 @@
+vs.jit-wasm/boxbool-fi
+vs.jit-wasm/w6-mt-host
+vs.jit-wasm/w6k-emit-is-ref-raw
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core

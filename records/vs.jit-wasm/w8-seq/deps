@@ -1,0 +1,8 @@
+<
+>
+inc
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-nth
+vs.jit-wasm/w8-walk
+vs.jit-wasm/w8j-number?
+vs.macros/defn-core

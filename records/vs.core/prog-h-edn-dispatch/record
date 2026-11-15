@@ -1,0 +1,45 @@
+vs-record 1
+name vs.core/prog-h-edn-dispatch
+source src/vs/core.vs
+span sha256:0688ae18b1000b6263b74c74dbf55ea565a9a47a7f34d05d4825c2d7c83199f4 1535
+module fn fn.wasm sha256:b1267e18880a6dc65b7d1308ef0ecbb55ef7327ac574668a16fc614c20917d2b 3427 kind=1
+leaf fn 0 "vs.core/rt-vec-in?"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-map0"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.RuntimeException"
+leaf fn 6 "vs.core/rt-passoc"
+leaf fn 7 "\x02:message"
+leaf fn 8 "EOF while reading character"
+leaf fn 9 "throw-error"
+leaf fn 10 "vs.core/prog-h-edn-meta"
+leaf fn 11 "vs.core/prog-h-edn-coll"
+leaf fn 12 "Unreadable form"
+leaf fn 13 "vs.core/rt-nil"
+leaf fn 14 "vs.core/prog-h-edn-read"
+leaf fn 15 "vs.core/prog--nth--3"
+leaf fn 16 "vs.core/rt-vec0"
+leaf fn 17 "vs.core/rt-vconj-lin"
+leaf fn 18 "vs.core/prog-h-edn-nsmap"
+leaf fn 19 "vs.core/rt-sym?"
+leaf fn 20 "vs.core/prog--namespace--1"
+leaf fn 21 "vs.core/rt-nil?"
+leaf fn 22 "vs.core/prog--name--1"
+leaf fn 23 "Inf"
+leaf fn 24 "vs.core/rt-dbl-bits"
+leaf fn 25 "-Inf"
+leaf fn 26 "NaN"
+leaf fn 27 "Unknown symbolic value: ##"
+leaf fn 28 "vs.core/prog-h-str1"
+leaf fn 29 "vs.core/rt-scat"
+leaf fn 30 "less-or-equal"
+leaf fn 31 "vs.core/prog-h-edn-tagged"
+leaf fn 32 "No dispatch macro for: "
+leaf fn 33 "vs.core/rt-char-of-code"
+inline vs.core/prog--str--1
+inline vs.core/prog--vector--3
+inline vs.core/prog-h-edn-at
+inline vs.core/prog-h-edn-err
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

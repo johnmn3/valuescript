@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/local-fnidx
+source src/vs/jit_wasm.vs
+span sha256:1313a2d3fb0c73b0ccf7cca55c84a8bc12da50322edbded60a94875fe4538023 117
+module fn fn.wasm sha256:1c9e8f1a07a6a9fd1165bf815b1c7a8b0458229434ceabdda5b9f509571edb2b 439 kind=1
+leaf fn 0 "_slotFnEnv"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

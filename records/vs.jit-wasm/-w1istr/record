@@ -1,0 +1,24 @@
+vs-record 1
+name vs.jit-wasm/-w1istr
+source src/vs/jit_wasm.vs
+span sha256:a16a8d138646552c6c1b3e497475f5d92b96e9b02eca1fe36967621495330f70 150
+module fn fn.wasm sha256:e205cf23cf74c8627d0b61b600253d1f3e295bbef0d76315789ce07622bb289c 1633 kind=1
+leaf fn 0 "kind"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "value"
+leaf fn 3 "vs.ir/vs-lookup-string"
+leaf fn 4 "values-equal"
+leaf fn 5 ":unknown"
+leaf fn 6 ""
+leaf fn 7 "\x03\x02"
+leaf fn 8 "str"
+leaf fn 9 "\x03\x04"
+leaf fn 10 "count"
+leaf fn 11 "vs.core/rt-str-byte?"
+leaf fn 12 "\x03\x03"
+leaf fn 13 "vs.jit-wasm/wasm-intern-str"
+inline vs.jit-wasm/-u5-strget
+inline vs.jit-wasm/-u5-w1-text
+inline vs.jit-wasm/-w1-lit-mark
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

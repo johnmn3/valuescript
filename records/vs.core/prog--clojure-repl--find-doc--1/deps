@@ -1,0 +1,17 @@
+vs.core/prog--re-find--2
+vs.core/prog--run!--2
+vs.core/prog-h-doc-find
+vs.core/prog-h-doc-meta
+vs.core/prog-h-doc-names
+vs.core/prog-h-repl-print-doc
+vs.core/prog-h-str1
+vs.core/rt-kvmap-own
+vs.core/rt-mksym2
+vs.core/rt-nil
+vs.core/rt-ns-of
+vs.core/rt-re-pattern
+vs.core/rt-regex?
+vs.core/rt-scat
+vs.core/rt-seqat
+vs.core/rt-truthy?
+vs.macros/defn-core

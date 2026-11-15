@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/-acc-handle-new
+source src/vs/jit_wasm.vs
+span sha256:29f7faba8c1fa85bd113a57ef90a20499a0b53c374d46d390832a3122aba89eb 137
+module fn fn.wasm sha256:f4fdb90600a4b7dbbca529e2a02f937adb1220a98eb65c99225220649762323d 670 kind=1
+leaf fn 0 "vs.jit-wasm/-ACCB-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.jit-wasm/frame-create"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

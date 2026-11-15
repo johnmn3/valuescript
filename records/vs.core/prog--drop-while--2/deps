@@ -1,0 +1,5 @@
+vs.core/lazy-seq*
+vs.core/prog-h-async-iterable?
+vs.core/prog-h-drop-while-async-wasm
+vs.core/prog-h-lzdropwhilestep
+vs.macros/defn-core

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/uni-reduce-pre-off
+source src/vs/jit_wasm.vs
+span sha256:d49b0c361aad05949875782bf9a38bb6c967d48921a6515b0078c3cf2c1204ca 158
+module fn fn.wasm sha256:c26833dd3193d85e4bbf3fc23cf8cf709ac3c948ed63f3c856054c6e13b4bb90 2439 kind=1
+leaf fn 0 "vs.jit-wasm/w7i-wu-reduce"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/-ACCB-TK"
+leaf fn 3 "lookup-value"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "vs.jit-wasm/emit-gap"
+leaf fn 6 "nth"
+leaf fn 7 "vs.jit-wasm/wasm-intern-str"
+inline vs.jit-wasm/w7i-rd-pre-name
+inline vs.jit-wasm/w7i-rd-pre-self
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

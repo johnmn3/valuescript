@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/prog--reset-meta!--2
+source src/vs/core.vs
+span sha256:453a1a0762cc875d2565c18ca111468b966aa90f91e16a1d0bdcec9219ae2495 190
+module fn fn.wasm sha256:6bb80a3d083f83a9ec172988f1286279abf8dfac14ebf9f9d12c1e8b8b0ce27e 693 kind=1
+leaf fn 0 "vs.core/rt-var?"
+leaf fn 1 "vs.core/rt-var-meta!"
+leaf fn 2 "vs.core/-atom?"
+leaf fn 3 "meta"
+leaf fn 4 "vs.core/prog-h-atom-meta-assoc!"
+leaf fn 5 "reset-meta!: not a reference"
+leaf fn 6 "throw-error"
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

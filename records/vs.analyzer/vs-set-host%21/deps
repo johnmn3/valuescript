@@ -1,0 +1,13 @@
+form-nth
+nil?
+reader-symbol-name
+reader-symbol?
+vs.analyzer/accumulator-2
+vs.analyzer/accumulator-3
+vs.analyzer/make-list
+vs.analyzer/reader-symbol
+vs.analyzer/scope-local
+vs.analyzer/vs-analyze
+vs.analyzer/vs-set-host-place!
+vs.macros/and-core
+vs.macros/defn-core

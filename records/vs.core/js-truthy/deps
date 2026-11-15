@@ -1,0 +1,4 @@
+nil?
+not
+vs.core/strict-equal?
+vs.macros/defn-core

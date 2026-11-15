@@ -1,0 +1,45 @@
+vs-record 1
+name vs.core/coll-get-rest
+source src/vs/core.vs
+span sha256:4fad992d5b839c8980403a421e6861c24d65fdaa094544b60b2afbe48924d11a 3042
+module fn fn.wasm sha256:01dc4f1fab6a926ad58f1125a02658e90fa6511a0b5676fe94f77eb2e81981ca 5025 kind=1
+leaf fn 0 "vs.core/rt-var?"
+leaf fn 1 "\x02:ns"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/prog-h-var-ns"
+leaf fn 4 "\x02:sym"
+leaf fn 5 "vs.core/prog-h-var-sym"
+leaf fn 6 "vs.core/js-typeof"
+leaf fn 7 "number"
+leaf fn 8 "string"
+leaf fn 9 "boolean"
+leaf fn 10 "object"
+leaf fn 11 "length"
+leaf fn 12 "less-than"
+leaf fn 13 "charAt"
+leaf fn 14 "js/Array.isArray"
+leaf fn 15 "_type"
+leaf fn 16 "aget"
+leaf fn 17 "js-map"
+leaf fn 18 "sorted-map"
+leaf fn 19 "alength"
+leaf fn 20 "js-set"
+leaf fn 21 "sorted-set"
+leaf fn 22 "set"
+leaf fn 23 "java.lang.UnsupportedOperationException"
+leaf fn 24 "get"
+leaf fn 25 ": hostless wall \xe2\x80\x94 "
+leaf fn 26 "vs.core/__vs-strConcat"
+leaf fn 27 "a deftype instance reads through its type descriptor and backing-map offset"
+leaf fn 28 "vs.core/prog-h-throwable"
+leaf fn 29 "throw-error"
+leaf fn 30 "undefined"
+leaf fn 31 "vs.core/char-code-at-0"
+leaf fn 32 "slice"
+leaf fn 33 ":"
+inline vs.core/-hostless-wall
+inline vs.core/coll-jsmap-tagged?
+inline vs.core/coll-jsset-tagged?
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

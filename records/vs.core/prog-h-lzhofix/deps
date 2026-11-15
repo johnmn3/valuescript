@@ -1,0 +1,17 @@
++
+<
+>=
+bit-and
+bit-shift-right
+vs.core/lazy-cell
+vs.core/lazy-seq*
+vs.core/prog-h-lzcall
+vs.core/prog-h-lzchunk
+vs.core/prog-h-lzemit?
+vs.core/prog-h-lzpush
+vs.core/prog-h-lzval
+vs.core/rt-accnew
+vs.core/rt-hof-at
+vs.core/rt-hof-len
+vs.core/rt-nil
+vs.macros/defn-core

@@ -1,0 +1,16 @@
+=
+not
+vs.analyzer/accumulator-1
+vs.analyzer/accumulator-2
+vs.analyzer/accumulator-3
+vs.analyzer/accumulator-every?
+vs.analyzer/type-def-find
+vs.analyzer/vs-is-wit-primitive
+vs.analyzer/vs-record-layout
+vs.analyzer/wit-fields
+vs.analyzer/wit-kind
+vs.analyzer/wit-name
+vs.analyzer/wit-type
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

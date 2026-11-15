@@ -1,0 +1,25 @@
+vs-record 1
+name vs.core/prog-h-ns-intern!
+source src/vs/core.vs
+span sha256:4ecf3f9e1c0bec0adc3fd62c439f7beec2dccd246b41a9102cc6c3a223c5bb9f 209
+module fn fn.wasm sha256:bbe1a2cad482aba14b7010b8f58b38cde09f630427560f282bb071c10efdc0da 1069 kind=1
+module clo-8fe5515d099a5248 clo-8fe5515d099a5248.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-8fe5515d099a5248 capc=2 argc=1
+leaf fn 0 "vs.core/rt-var-name"
+leaf fn 1 "/"
+leaf fn 2 "vs.core/rt-str-find"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "clojure.core"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-ssub"
+leaf fn 7 "vs.core/rt-strlen"
+leaf fn 8 "vs.core/rt-seqat"
+leaf fn 9 "vs.core/rt-nil"
+leaf fn 10 "vs.core/rt-mksym2"
+leaf fn 11 "identity"
+leaf fn 12 "interns"
+leaf fn 13 "clo-8fe5515d099a5248"
+leaf fn 14 "vs.core/prog-h-ns-assoc-in!"
+leaf clo-8fe5515d099a5248 0 "vs.core/rt-passoc"
+inline vs.core/prog-h-var-split
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

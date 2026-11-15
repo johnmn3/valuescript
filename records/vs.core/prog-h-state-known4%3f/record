@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/prog-h-state-known4?
+source src/vs/core.vs
+span sha256:96f8f4aaaf71a0f1a0222c91cbafe23d65635059044524f0559ab8bb4880e604 254
+module fn fn.wasm sha256:29ad2bb555c0a3844afb40f25e78eca95aabec622c2013c677a21d17f3f838db 968 kind=1
+leaf fn 0 "vs.core/rt-known-swap-fn?"
+leaf fn 1 "vs.core/rt-clo-name"
+leaf fn 2 "vs.core/rt-raw?"
+leaf fn 3 "vs.core/rt-str?"
+leaf fn 4 "update"
+leaf fn 5 "values-equal"
+leaf fn 6 "update-in"
+inline vs.core/prog-h-state-known?
+layout value
+minter 3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49 cutoff=0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

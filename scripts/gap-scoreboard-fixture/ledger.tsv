@@ -1,0 +1,2 @@
+# test-xfail files a lane ledger records green over a member link / scratch gen-1: path (relative to vs/) <TAB> citation
+test-xfail/lane/xfail_test.vs	fixture-report.md:12 PASS over the member link

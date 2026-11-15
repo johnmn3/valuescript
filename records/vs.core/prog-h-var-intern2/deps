@@ -1,0 +1,6 @@
+vs.core/prog-h-ns-create!
+vs.core/prog-h-ns-sym
+vs.core/prog-h-var-intern
+vs.core/rt-nil
+vs.core/rt-ns?
+vs.macros/defn-core

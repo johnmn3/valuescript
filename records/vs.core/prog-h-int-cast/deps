@@ -1,0 +1,8 @@
+<
+>
+vs.core/num-long
+vs.core/prog-h-cast-error
+vs.core/prog-h-throwable
+vs.core/rt-int32?
+vs.core/rt-num?
+vs.macros/defn-core

@@ -1,0 +1,15 @@
+vs.macros/-acc-push
+vs.macros/-acc5
+vs.macros/-fnth
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-list6
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-truthy?
+vs.macros/-vec2
+vs.macros/defn-core
+vs.macros/m-gensym
+vs.macros/m08-pr-str
+vs.macros/m08-quote
+vs.macros/m08-report

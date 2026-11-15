@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/vs-foreign-body
+source src/vs/analyzer.vs
+span sha256:26ff7e91afeb000553bfd833a00b58e6fc57423b9a8966aeedb6bb5d41913893 171
+module fn fn.wasm sha256:a6ad95131ebd137f92f42c8326198219794b27266337ce3deb68cf97eefb142b 584 kind=1
+leaf fn 0 "do"
+leaf fn 1 "vs.analyzer/reader-symbol"
+leaf fn 2 "wasm$$init!"
+leaf fn 3 "vs.analyzer/accumulator-1"
+leaf fn 4 "vs.analyzer/make-list"
+leaf fn 5 "vs.analyzer/accumulator-3"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

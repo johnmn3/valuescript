@@ -1,0 +1,13 @@
+== fn
+vs-pos 1 relative
+348 2 2 3 5 34
+353 2 3 9 4 47
+358 2 3 36 3 130
+363 2 3 63 3 96 vs.wasm.backend/d-w6k-emit-lo-eq
+850 2 3 97 3 129 vs.wasm.backend/d-w6k-emit-lo-eq
+1337 2 3 36 3 130
+1344 2 4 15 4 46 vs.wasm.backend/d-w6k-emit-lo-eq
+1831 2 3 9 4 47
+1838 2 5 9 5 33 vs.wasm.backend/d-w6k-emit-lo-eq
+2305 2 2 3 5 34
+2312 0 0 0 0 0

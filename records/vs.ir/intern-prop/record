@@ -1,0 +1,10 @@
+vs-record 1
+name vs.ir/intern-prop
+source src/vs/ir.vs
+span sha256:5df7e5c13f08c95b0d936106c0f556ac5f4eb02b0470cef7a2def8fb7bfceada 53
+module fn fn.wasm sha256:758cfebe4aa8580568abcb16f02a8df032e9042c4f3143e9a006abf6c404c9bf 371 kind=1
+leaf fn 0 ".-"
+leaf fn 1 "str"
+leaf fn 2 "vs.ir/__vs-intern"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,155 @@
+#!/bin/bash
+# kernel-rebuild — rebuild the kernel module's WAT from its .vs sources: the driver vs-to-wat.vs is
+# compiled and linked by valuescript.wasm and run under wasmtime.
+#
+#   scripts/kernel-rebuild <out.wat> [window]      # window: function bodies per fragment (default 40)
+#
+# 1. composes vs-to-wat.vs's required-namespace prelude with vs-wasm-leg's lib_chain (vs.wasm.types,
+#    vs.wasm.transpile, the modules kernel.vs requires, kernel.vs);
+# 2. compiles + LINKS the driver once with the artifact (`valuescript.wasm compile link …`) into vs-to-wat.wasm;
+# 3. runs it once per fragment of transpile's chunked emit — count, each `fns` window (which also
+#    writes the runtime ops it calls), then preamble and exports over the union of those ops — every
+#    run a fresh process, so no window's heap outlives it (a single-shot run of the whole kernel
+#    module, and the preamble's whole-body op walk, each pass the 2 GiB slab ceiling);
+# 4. stitches `(module <preamble> <window>… <exports>)`, space-joined, an empty exports string dropped
+#    — transpile.vs's own contract for the chunked emit: byte-identical to its single-shot `vs-to-wat`.
+#
+# KERNEL_REBUILD_DIR names a work directory to keep (a re-run with the same one resumes); ARTIFACT
+# points at another valuescript.wasm.
+#
+# KERNEL_KEYSTREAM=1 builds the K1 kernel (L14 C7): every fragment runs with --keystream, so the
+# transpiler lowers plain data-memory accesses to ks.vs shim calls and the module carries the
+# `ks_lowered` export as its build marker. Fragments are cached per KERNEL_REBUILD_DIR — never mix
+# flag settings in one directory.
+#
+# TWO LEGS, TWO FLAGS (2026-10-28): this variable, read HERE, is the only setting that decides the
+# built kernel's mode. byform-link / bake-cut read a variable of the same name for the template's port
+# modules — that leg's flag cannot lower this kernel, and this leg's flag says nothing about the cut.
+# SYMMETRIC DEFAULT (2026-10-28, keystream-defaults lane): like every other leg, this script
+# defaults the variable to 1 when it is unset — an unset variable can no longer silently mint a
+# plaintext kernel in a shell where a cut later runs with the flag on (the exact asymmetry that
+# produced the mixed pair of 2026-10-28: a keystream cut over a plaintext kernel, its provenance
+# recording only the cut's flag). KERNEL_KEYSTREAM=0 stays possible, but only explicitly — a named
+# plaintext experiment. A kernel bound for a shipped pair is rebuilt in a fresh KERNEL_REBUILD_DIR
+# and censused before any cut: `ks_lowered` present reads K1. vs/docs/procedure.md, "The kernel's
+# build mode", is the governing text.
+set -u
+VS=$(cd "$(dirname "$0")/.." && pwd)
+OUT=${1:?usage: kernel-rebuild <out.wat> [window]}
+WIN=${2:-40}
+ART=${ARTIFACT:-$VS/src/vs/kernel/wasm/valuescript.wasm}
+DRV=$VS/src/vs/kernel/wasm/vs-to-wat.vs
+W=${KERNEL_REBUILD_DIR:-$(mktemp -d)}
+mkdir -p "$W"
+# the wasm stack toolchain/eve-kernel and scripts/dsl-port-gate run with: compiling a large quoted module body recurses
+# down the stack — MEASURED 2026-10-18, a test kernel's 360 KB generated module (vs/test-kernels/codec) trapped the
+# driver's compile on wasmtime's default stack (`wasm trap: call stack exhausted`, rc 134) and compiles with this one
+WT="wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864"
+KERNEL_KEYSTREAM=${KERNEL_KEYSTREAM:-1}
+KSARG=""; [ "$KERNEL_KEYSTREAM" = "1" ] && KSARG="--keystream"
+echo "kernel-rebuild: KERNEL_KEYSTREAM=$KERNEL_KEYSTREAM (kernel leg — $([ "$KERNEL_KEYSTREAM" = "1" ] && echo "K1: fragments run with --keystream" || echo "K0: plaintext, explicit only"))"
+
+# lib_chain's own helpers come with it: the functions sourced below, each one the launcher (vs-wasm-leg) defines and
+# lib_chain reaches — lib_roots, lib_path, file_dialect, requires_of, ns_requires and ns_requires_raw (the memoised read
+# of a file's ns form), art_table and art_has_ns (the artifact's symbol table and the namespaces it carries; lib_chain
+# skips a carried one). MEASURED without them: `requires_of: command not found`, an empty prelude, and the driver's
+# first fragment `RUN-TRIP form 2 vs.wasm.transpile/build-module-ctx`. (This line once also sourced a function the
+# launcher deleted in 3126566a3 — the sed range matched nothing; every ns form is read by scripts/cljs-ns now.)
+source <(sed -n '/^ns_requires()/,/^}/p;/^ns_requires_raw()/,/^}/p;/^lib_roots()/,/^}/p;/^lib_path()/,/^}/p;/^file_dialect()/,/^}/p;/^requires_of()/,/^}/p;/^lib_chain()/,/^}/p;/^art_table()/,/^}/p;/^art_has_ns()/,/^}/p;/^code_text()/,/^}/p;/^eve_vs_roots()/,/^}/p' "$VS/scripts/vs-wasm-leg")
+# LIBS_DIR is lib_roots' (the launcher sets it at vs-wasm-leg:345). MEASURED without it (2026-10-18): `LIBS_DIR: unbound
+# variable` under set -u at every lib_roots call of the prelude walk — harmless here (every kernel require resolves under
+# $VSROOT/src, the root before the libraries), but the walk's root list was cut short.
+VSROOT=$VS; ARTIFACT=$ART; LIBS_DIR="${VS%/*}/libs"; WASMTIME=${WASMTIME_BIN:-wasmtime}
+cp "$DRV" "$W/"
+# KERNEL_COLLATOR=<ns>: a TEST kernel — the driver collates <ns>'s module-form instead of vs.kernel.wasm.kernel's (a
+# namespace the prelude walk finds: VS_LIB_ROOTS names a root outside vs/src; test/eve-kernel/run-xxh3 is the user)
+[ -n "${KERNEL_COLLATOR:-}" ] && sed -i "s/\[vs\.kernel\.wasm\.kernel *:as k\]/[$KERNEL_COLLATOR :as k]/" "$W/vs-to-wat.vs"
+for l in $(lib_chain "$W/vs-to-wat.vs"); do cat "$l"; printf '\n'; done > "$W/pre.vs"
+
+t0=$(date +%s)
+# resume: a KERNEL_REBUILD_DIR that already holds the linked driver reuses it (a fresh dir recompiles)
+rc=0
+if [ ! -s "$W/vs-to-wat.wasm" ]; then
+  $WT --dir "$W::/" --dir "$(dirname "$ART")::/vs1" --dir "$W::/vs1-lib" "$ART" \
+      compile link "$(basename "$ART")" test pre.vs vs-to-wat.vs > "$W/compile.log" 2>&1
+  rc=$?
+fi
+if [ $rc -ne 0 ] || [ ! -s "$W/vs-to-wat.wasm" ]; then
+  echo "kernel-rebuild: driver compile rc=$rc (log: $W/compile.log)"; tail -3 "$W/compile.log"; exit 1
+fi
+echo "kernel-rebuild: driver compiled + linked in $(( $(date +%s) - t0 )) s ($(wc -c < "$W/vs-to-wat.wasm") B)"
+
+frag() {   # frag <file> <mode args…>
+  local f=$1; shift
+  $WT --dir "$W::/" "$W/vs-to-wat.wasm" "$f" "$@" > "$W/run-$f.log" 2>&1
+  local r=$?
+  if [ $r -ne 0 ] || [ ! -e "$W/$f" ]; then
+    echo "kernel-rebuild: fragment '$*' rc=$r (log: $W/run-$f.log)"; tail -5 "$W/run-$f.log"; exit 1
+  fi
+}
+
+t0=$(date +%s); [ -s "$W/count.txt" ] || frag count.txt count --light $KSARG; N=$(cat "$W/count.txt")
+echo "kernel-rebuild: $N function bodies ($(( $(date +%s) - t0 )) s per fragment run)"
+# one window of bodies [s, s+n): skipped when a previous run left its fragment and ops (a re-run with
+# the same KERNEL_REBUILD_DIR resumes); a window that fails is split in half and retried, down to one
+# body (a heavy window can pass the 2 GiB wall where its halves do not, as at 40 bodies)
+win() {   # win <start> <count>
+  local s=$1 n=$2 f="fns-$1-$2.txt"
+  if [ -s "$W/$f.ops" ] && [ -e "$W/$f" ]; then parts+=("$W/$f"); ops+=("$W/$f.ops"); return; fi
+  if [ ! -e "$W/$f.failed" ]; then   # a window that failed before is not re-run on resume: split at once
+    $WT --dir "$W::/" "$W/vs-to-wat.wasm" "$f" fns "$s" "$n" --light $KSARG > "$W/run-$f.log" 2>&1
+    if [ $? -eq 0 ] && [ -e "$W/$f" ] && [ -s "$W/$f.ops" ]; then parts+=("$W/$f"); ops+=("$W/$f.ops"); return; fi
+    touch "$W/$f.failed"
+  fi
+  if [ "$n" -le 1 ]; then   # one body past the wall beside the whole kernel: the skeleton driver, below
+    echo "kernel-rebuild: body $s fails alone beside the whole kernel; queued for vs-to-wat-big"
+    parts+=("$W/$f"); ops+=("$W/$f.ops"); big+=("$s"); return
+  fi
+  local h=$(( n / 2 ))
+  echo "kernel-rebuild: window [$s, +$n) failed; splitting"
+  win "$s" "$h"; win $(( s + h )) $(( n - h ))
+}
+parts=("$W/preamble.txt"); ops=(); big=()
+for ((s = 0; s < N; s += WIN)); do n=$WIN; [ $(( s + n )) -gt "$N" ] && n=$(( N - s )); win "$s" "$n"; done
+# the outsized bodies (each past the wall alone beside the whole kernel: eval.vs's eval_ir, compile.vs's
+# compile_form_inner and compile_resolve_symbol, reader.vs's reader_read_form): vs-to-wat-big.vs holds the
+# module SKELETON (every body dropped, every global init zeroed) and the ONE source file that defines the
+# body, read as text, so one body gets the room the kernel's values took
+if [ ${#big[@]} -gt 0 ]; then
+  [ -s "$W/skeleton.txt" ] || frag skeleton.txt skeleton
+  BIGDRV=$VS/src/vs/kernel/wasm/vs-to-wat-big.vs
+  if [ ! -s "$W/big/vs-to-wat-big.wasm" ]; then
+    mkdir -p "$W/big"; cp "$BIGDRV" "$W/big/"
+    for l in $(lib_chain "$BIGDRV"); do cat "$l"; printf '\n'; done > "$W/big/pre.vs"
+    $WT --dir "$W/big::/" --dir "$(dirname "$ART")::/vs1" --dir "$W/big::/vs1-lib" "$ART" \
+        compile link "$(basename "$ART")" test pre.vs vs-to-wat-big.vs > "$W/big/compile.log" 2>&1
+    [ -s "$W/big/vs-to-wat-big.wasm" ] || { echo "kernel-rebuild: vs-to-wat-big compile failed (log: $W/big/compile.log)"; tail -3 "$W/big/compile.log"; exit 1; }
+  fi
+  KDIR=$VS/src/vs/kernel/wasm
+  for b in "${big[@]}"; do
+    f="fns-$b-1.txt"
+    [ -s "$W/$f.ops" ] && [ -e "$W/$f" ] && continue
+    # the kernel child module that defines body b (the (b+1)-th function form of the skeleton), copied
+    # beside the fragments so the driver reads it through its one preopen
+    name=$(grep -oE '\(wasm/defn-? [^ ]+' "$W/skeleton.txt" | sed -n "$(( b + 1 ))p" | awk '{print $2}')
+    src=$(grep -lE "\(wasm/defn-? $name( |\$)" "$KDIR"/*.vs | head -1)
+    [ -n "$src" ] || { echo "kernel-rebuild: body $b ($name): no kernel source defines it"; exit 1; }
+    cp "$src" "$W/big-src.vs"
+    $WT --dir "$W::/" "$W/big/vs-to-wat-big.wasm" "$f" skeleton.txt "$b" 1 big-src.vs $KSARG > "$W/run-big-$b.log" 2>&1
+    if [ $? -ne 0 ] || [ ! -e "$W/$f" ]; then echo "kernel-rebuild: body $b fails in vs-to-wat-big too (log: $W/run-big-$b.log)"; tail -5 "$W/run-big-$b.log"; exit 1; fi
+    echo "kernel-rebuild: body $b through vs-to-wat-big ($(wc -c < "$W/$f") B)"
+  done
+fi
+# the runtime-op union: each window wrote `[op …]` beside its fragment; preamble and exports take the
+# union instead of walking every body in one process (that walk passes the 2 GiB wall)
+{ printf '['; for o in "${ops[@]}"; do sed 's/^\[//; s/\]$//' "$o"; printf ' '; done; printf ']'; } > "$W/ops.txt"
+frag preamble.txt preamble --ops ops.txt $KSARG
+frag exports.txt exports --ops ops.txt $KSARG
+{
+  printf '(module '
+  sep=''
+  for p in "${parts[@]}"; do printf '%s' "$sep"; cat "$p"; sep=' '; done
+  if [ -s "$W/exports.txt" ]; then printf ' '; cat "$W/exports.txt"; fi
+  printf ')'
+} > "$OUT"
+echo "kernel-rebuild: wrote $OUT ($(wc -c < "$OUT") B, $(( ${#parts[@]} - 1 )) windows) in $W"

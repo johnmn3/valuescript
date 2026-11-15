@@ -1,0 +1,4 @@
++
+mmap/i32
+vs.core/wasm-mem-base
+vs.macros/defn-core

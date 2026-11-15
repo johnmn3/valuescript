@@ -1,0 +1,63 @@
+vs-record 1
+name vs.core/prog-h-ds-pmap
+source src/vs/core.vs
+span sha256:562286cc49bb7f4e362a154d286999840c746d4bbcc7967c524506b2bc38f4f4 1795
+module fn fn.wasm sha256:134ed49a25ac3e6a1b84874e76f5e59e438ad53644869461d834e98c97647146 3813 kind=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "map__"
+leaf fn 2 "vs.core/rt-str1"
+leaf fn 3 "vs.core/rt-gensym-next"
+leaf fn 4 "vs.core/rt-scat"
+leaf fn 5 "vs.core/rt-mksym2"
+leaf fn 6 "\x02:or"
+leaf fn 7 "vs.core/-c2-get3"
+leaf fn 8 "if"
+leaf fn 9 "clojure.core"
+leaf fn 10 "seq?"
+leaf fn 11 "vs.core/rt-accnew"
+leaf fn 12 "vs.core/rt-accpush"
+leaf fn 13 "vs.core/rt-acclist"
+leaf fn 14 "next"
+leaf fn 15 "clojure.lang.PersistentArrayMap"
+leaf fn 16 "createAsIfByAssoc"
+leaf fn 17 "to-array"
+leaf fn 18 "seq"
+leaf fn 19 "first"
+leaf fn 20 "EMPTY"
+leaf fn 21 "vs.core/rt-vconj"
+leaf fn 22 "\x02:as"
+leaf fn 23 "vs.core/rt-truthy?"
+leaf fn 24 "vs.core/prog-h-ds-bes"
+leaf fn 25 "vs.core/prog--seq"
+leaf fn 26 "vs.core/rt-nil?"
+leaf fn 27 "vs.core/prog--first"
+leaf fn 28 "vs.core/prog--nth--3"
+leaf fn 29 "vs.core/rt-sym?"
+leaf fn 30 "vs.core/rt-kw?"
+leaf fn 31 "vs.core/prog--name--1"
+leaf fn 32 "vs.core/rt-kroot?"
+leaf fn 33 "vs.core/rt-root-meta"
+leaf fn 34 "vs.core/rt-var?"
+leaf fn 35 "vs.core/prog-h-var-meta"
+leaf fn 36 "vs.core/-atom?"
+leaf fn 37 "meta"
+leaf fn 38 "vs.core/rt-atom-meta-get"
+leaf fn 39 "vs.core/rt-fn?"
+leaf fn 40 "vs.core/rt-klist?"
+leaf fn 41 "vs.core/rt-seqview?"
+leaf fn 42 "vs.core/rt-lazy?"
+leaf fn 43 "vs.core/rt-side-get"
+leaf fn 44 "vs.core/prog--with-meta--2"
+leaf fn 45 "vs.core/prog--contains?--2"
+leaf fn 46 "get"
+leaf fn 47 "vs.core/prog-h-ds-pb"
+leaf fn 48 "vs.core/prog--next"
+inline vs.core/prog--gensym--1
+inline vs.core/prog--ident?--1
+inline vs.core/prog--list--2
+inline vs.core/prog--list--3
+inline vs.core/prog--list--4
+inline vs.core/prog--meta--1
+inline vs.core/prog-h-ds-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

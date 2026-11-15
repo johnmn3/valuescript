@@ -1,0 +1,23 @@
+/home/john/.local/bin/wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 binary-trees.wasm -- 15
+
+
+--------------------------------------------------------------------------------
+
+
+stretch tree of depth 16	 check: 131071
+out of memory: no memory left in the slab, building a vector. A compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+Error: failed to run main module `binary-trees.wasm`
+
+Caused by:
+    0: failed to invoke command default
+    1: error while executing at wasm backtrace:
+    0:  0x3380a - <unknown>!<wasm function 3036>
+    1:  0x33839 - <unknown>!<wasm function 3038>
+    2:  0x2a9e3 - <unknown>!<wasm function 2141>
+    3:  0x864a6 - <unknown>!<wasm function 7996>
+    4:  0x864d0 - <unknown>!<wasm function 7996>
+    5:  0x864d0 - <unknown>!<wasm function 7996>
+    6:  0x86c2e - <unknown>!<wasm function 8014>
+    7:  0x8a786 - <unknown>!<wasm function 8022>
+    2: wasm trap: wasm `unreachable` instruction executed
+

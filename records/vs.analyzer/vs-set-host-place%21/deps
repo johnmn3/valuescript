@@ -1,0 +1,13 @@
+form-list?
+form-nth
+reader-symbol-name
+reader-symbol?
+string-starts-with?
+substring-from
+vs.analyzer/make-interop-prop-node
+vs.analyzer/make-set-bang-node
+vs.analyzer/native-field-place?
+vs.analyzer/native-field-set-form
+vs.analyzer/vs-analyze
+vs.macros/and-core
+vs.macros/defn-core

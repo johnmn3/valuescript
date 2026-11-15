@@ -1,0 +1,4 @@
+nil?
+not
+vs.analyzer-scope/sc-lookup
+vs.macros/defn-core

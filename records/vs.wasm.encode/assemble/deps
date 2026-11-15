@@ -1,0 +1,17 @@
+<
+conj
+count
+inc
+name
+nth
+vs.core/rt-supersede
+vs.macros/defn-core
+vs.wasm.encode/bcat
+vs.wasm.encode/column
+vs.wasm.encode/functype
+vs.wasm.encode/name-bytes
+vs.wasm.encode/od-byte-str
+vs.wasm.encode/od-uleb
+vs.wasm.encode/section
+vs.wasm.encode/vec-bytes
+vs.wasm.encode/vidx

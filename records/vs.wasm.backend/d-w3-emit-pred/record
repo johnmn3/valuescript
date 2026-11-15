@@ -1,0 +1,39 @@
+vs-record 1
+name vs.wasm.backend/d-w3-emit-pred
+source src/vs/wasm/backend.vs
+span sha256:bf754845d92029f36160fcea58b778d4f70e641617f67b22d3ea9d1e6828be94 871
+module fn fn.wasm sha256:0ef80d45f57fd003ec0ab8defadeb68d3486e1bebb91e07ab9592fe001a34bb2 2297 kind=1
+leaf fn 0 "vs.jit-wasm/expr-machine-type"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.wasm.backend/gap-mode"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.wasm.backend/gap-why-mode"
+leaf fn 6 "VS_UNI_FRAME"
+leaf fn 7 "System/getenv"
+leaf fn 8 "why"
+leaf fn 9 "reset!"
+leaf fn 10 "UNI-GAP"
+leaf fn 11 "w3-emit-pred: a non-numeric operand (the current frame gaps)"
+leaf fn 12 "println"
+leaf fn 13 "vs.jit-wasm/emit-gap"
+leaf fn 14 "\x02:dsl-gap"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "throw-error"
+leaf fn 17 "vs.jit-wasm/w5-rung-type?"
+leaf fn 18 "vs.wasm.backend/d-emit-rung"
+leaf fn 19 "vs.compiler-utils/pair"
+leaf fn 20 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 21 "vs.compiler-utils/pair-form"
+leaf fn 22 "\x01wasm\x00="
+leaf fn 23 "\x01wasm\x00f64-const"
+leaf fn 24 "0"
+leaf fn 25 "vs.compiler-utils/dsl-list2"
+leaf fn 26 "vs.compiler-utils/dsl-list3"
+leaf fn 27 "\x01wasm\x00zero?"
+leaf fn 28 "\x01wasm\x00>"
+leaf fn 29 "\x01wasm\x00<"
+inline vs.wasm.backend/d-emit-as
+inline vs.wasm.backend/gap!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

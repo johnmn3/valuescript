@@ -1,0 +1,8 @@
+nil?
+vs.core/coll-lazy?
+vs.core/coll-node-first
+vs.core/coll-node?
+vs.core/cons-rest
+vs.core/host-lazy-realize
+vs.core/vs-isReduced
+vs.macros/defn-core

@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# check-scaling — the mesh's scaling ratio held to an invariant (2026-10-25: "a test … that tests single and
+# multi core perf on something like this, for a few seconds, to ensure the scaling ratio is kept on an invariant, and
+# alerts when it's violated"). The row: test/perf/scaling_fold.vs — the vanilla 1BRC fold (pmap of a transient fold over
+# chunks of generated lines) — compiled by the shipped builder (or VALUESCRIPT_PATH), run serial under plain wasmtime and
+# at WORKERS workers under the mesh host (vs/term/hosts/wasmtime/vs-mesh), each the MINIMUM of RUNS walls (the low-noise
+# estimator: a median of 3 read 2.0, 2.22 and 1.76 on one pair family — a false alarm at 1.8); the checksums
+# must agree (the parallel fold answers the serial one's rows), and wall(serial) / wall(mesh) must be >= MIN_RATIO.
+#   check-scaling [--rows N] [--workers W] [--min-ratio R] [--runs K] [--max-load L]
+# Prints one line: `SCALING: serial <ms> mesh<W>w <ms> ratio <r> (min <R>) -> PASS | FAIL | INVALID (load <l> > <L>)`.
+# INVALID (exit 0, with the line) when the 1-minute load average is above --max-load before the run: a timing row judged
+# on a busy box is a false alarm, never a verdict (the mesh suite's rule, wasm-threads/tests/run.py --max-load).
+# Exit 1 on FAIL (the ratio below the invariant, a checksum mismatch, a trap); 2 on a usage or a missing tool.
+# THE INVARIANT (MEASURED 2026-10-25 on the chainL pair, this 4-core box, load 1.3-1.5, best-of-5 walls): ratios 1.91,
+# 2.06, 2.07 (serial ~3.2 s, 4 workers ~1.5-1.7 s; 100k rows). MIN_RATIO 1.6 sits ~0.3 under the lowest: a real loss of
+# scaling (1.0 = one worker; 1.62 = the generator back on main) alerts, run-to-run noise does not. A TRAP on either side
+# is a FAIL too, and is a true alarm: 1 of 19 mesh runs on that pair trapped (NullPointerException in the merge) — the
+# mesh task-result hold misses part of some results when a worker's next task reuses the freed blocks
+# (perf-1brc-HANDOFF.md, "Open"; the mesh's l06-c1 `cat n=10000` is the same defect).
+set -u
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+ROWS=100000 WORKERS=4 MIN_RATIO=1.6 RUNS=3 MAX_LOAD=2.0
+while [ $# -gt 0 ]; do case "$1" in
+  --rows) ROWS=$2; shift 2;; --workers) WORKERS=$2; shift 2;; --min-ratio) MIN_RATIO=$2; shift 2;;
+  --runs) RUNS=$2; shift 2;; --max-load) MAX_LOAD=$2; shift 2;; *) echo "check-scaling: unknown option $1" >&2; exit 2;; esac; done
+for t in wasmtime python3 vs; do command -v $t >/dev/null || { echo "check-scaling: $t not on PATH" >&2; exit 2; }; done
+W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
+LOAD=$(cut -d' ' -f1 /proc/loadavg)
+if python3 -c "import sys; sys.exit(0 if float('$LOAD') > float('$MAX_LOAD') else 1)"; then
+  echo "SCALING: INVALID (load $LOAD > $MAX_LOAD): not judged"; exit 0; fi
+vs compile "$VS/test/perf/scaling_fold.vs" -o "$W/sf.wasm" > "$W/compile.log" 2>&1 || { echo "SCALING: FAIL compile ($(grep -m1 -E '^X ' "$W/compile.log" | cut -c1-120))"; exit 1; }
+python3 "$VS/wasm-threads/transform.py" "$W/sf.wasm" "$W/sf.names" "$W/sf.threads.wasm" > "$W/transform.log" 2>&1 || { echo "SCALING: FAIL transform"; exit 1; }
+ms() { python3 -c "import time; print(int(time.time()*1000))"; }
+best() { python3 -c "import sys; print(min(int(x) for x in sys.argv[1:]))" "$@"; }
+S=(); M=(); CS=""; CM=""
+for i in $(seq "$RUNS"); do
+  a=$(ms); out=$(timeout 300 wasmtime run -W exceptions=y -W shared-memory=y "$W/sf.wasm" "$ROWS" 2>"$W/s.err") || { echo "SCALING: FAIL serial trap ($(grep -m1 -E 'TRIP|trap|memory' "$W/s.err" | cut -c1-100))"; exit 1; }
+  S+=($(( $(ms) - a ))); CS=$(echo "$out" | grep -oE 'checksum -?[0-9]+')
+  a=$(ms); out=$(timeout 300 python3 "$VS/term/hosts/wasmtime/vs-mesh" "$W/sf.threads.wasm" --workers "$WORKERS" -- "$ROWS" 2>"$W/m.err") || { echo "SCALING: FAIL mesh trap ($(grep -m1 -E 'TRIP|trap|memory' "$W/m.err" | cut -c1-100))"; exit 1; }
+  M+=($(( $(ms) - a ))); CM=$(echo "$out" | grep -oE 'checksum -?[0-9]+')
+  [ "$CS" = "$CM" ] && [ -n "$CS" ] || { echo "SCALING: FAIL checksum serial '$CS' mesh '$CM'"; exit 1; }
+done
+SM=$(best "${S[@]}"); MM=$(best "${M[@]}")
+R=$(python3 -c "print(round($SM/max($MM,1), 2))")
+if python3 -c "import sys; sys.exit(0 if $R >= $MIN_RATIO else 1)"; then V=PASS; rc=0; else V=FAIL; rc=1; fi
+echo "SCALING: serial ${SM} ms mesh${WORKERS}w ${MM} ms ratio $R (min $MIN_RATIO; rows $ROWS, best of $RUNS, load $LOAD) -> $V"
+exit $rc

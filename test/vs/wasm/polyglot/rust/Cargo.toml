@@ -1,0 +1,17 @@
+[package]
+name = "shapes-rust"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+wit-bindgen = { version = "0.47", default-features = false, features = ["macros", "realloc"] }
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+lto = true
+strip = true

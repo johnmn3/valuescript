@@ -1,0 +1,47 @@
+vs-record 1
+name vs.reader/vs-apply-tag
+source src/vs/reader.vs
+span sha256:f47de186cd7bf980b6bbca47c42eaba4cdf1953222c7cf15fb5d39328002a799 5523
+module fn fn.wasm sha256:181c5d28c697aae68c56e484040dfead538c2a99737723b8fb37a80c510730e4 10770 kind=1
+leaf fn 0 "inst"
+leaf fn 1 "values-equal"
+leaf fn 2 "Invalid #inst: "
+leaf fn 3 "str"
+leaf fn 4 "vs.reader/reader-error!"
+leaf fn 5 "length"
+leaf fn 6 "less-than"
+leaf fn 7 "vs.reader/instant-digits?"
+leaf fn 8 "charAt"
+leaf fn 9 "-"
+leaf fn 10 "substring"
+leaf fn 11 "vs.reader/vs-parse-radix"
+leaf fn 12 "vs.reader/instant-days"
+leaf fn 13 "greater-than"
+leaf fn 14 "vs.reader/reader-accum-new"
+leaf fn 15 "vs-type"
+leaf fn 16 "vs.reader/reader-accum-push"
+leaf fn 17 "java.util.Date"
+leaf fn 18 "millis"
+leaf fn 19 "greater-or-equal"
+leaf fn 20 "vs.core/rt-int-token"
+leaf fn 21 "vs.reader/__vs-makeMap"
+leaf fn 22 "T"
+leaf fn 23 ":"
+leaf fn 24 "."
+leaf fn 25 "vs.reader/instant-field-end"
+leaf fn 26 ""
+leaf fn 27 "00"
+leaf fn 28 "Z"
+leaf fn 29 "+"
+leaf fn 30 "uuid"
+leaf fn 31 "vs.reader/reader-symbol"
+leaf fn 32 "vs.reader/make-list"
+leaf fn 33 "js"
+leaf fn 34 "#js is not supported (no JavaScript host on this runtime)"
+leaf fn 35 "tagged-literal"
+inline vs.reader/inst-literal
+inline vs.reader/instant-error
+inline vs.reader/tag-reader
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

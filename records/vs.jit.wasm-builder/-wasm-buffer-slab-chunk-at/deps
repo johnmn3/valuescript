@@ -1,0 +1,3 @@
+bit-shift-right
+vs.jit.wasm-builder/frame-slot-offset
+vs.macros/defn-core

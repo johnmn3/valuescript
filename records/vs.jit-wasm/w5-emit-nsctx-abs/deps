@@ -1,0 +1,7 @@
+vs.jit-wasm/call-arg
+vs.jit-wasm/uni-nsctx-abs-off
+vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/w5-uni-unbox-i32
+vs.jit-wasm/w6-emit-host-operand
+vs.jit-wasm/wu-fi-d1
+vs.macros/defn-core

@@ -1,0 +1,17 @@
+vs.core/rt-drop-own
+vs.jit-wasm/ir-body
+vs.jit-wasm/param-count
+vs.jit-wasm/w5-emit-as
+vs.jit-wasm/w5-emit-guard-test
+vs.jit-wasm/w5-emit-guard-unbox
+vs.jit-wasm/w5-guard-k
+vs.jit-wasm/w5-guard-mask
+vs.jit-wasm/w5-guard-on
+vs.jit-wasm/w5-guard-remap-off
+vs.jit-wasm/w5-guard-remap-on
+vs.jit-wasm/w5-guard-smask
+vs.jit-wasm/w6-mt-host
+vs.jit.wasm-builder/if-result-i32
+vs.jit.wasm-builder/wasm-buffer-else
+vs.jit.wasm-builder/wasm-buffer-end
+vs.macros/defn-core

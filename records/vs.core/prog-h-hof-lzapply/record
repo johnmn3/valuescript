@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/prog-h-hof-lzapply
+source src/vs/core.vs
+span sha256:94a276fbe403b46898db5cef5acabb137064da44fe4d5b0b25569c18231ce283 1118
+module fn fn.wasm sha256:c54583c3f58b5939da07f2a2b02fdd70c6121ed5b8aa692fe29c781e3159ee29 2192 kind=1
+leaf fn 0 "vs.core/rt-clo-name"
+leaf fn 1 "vs.core/rt-str?"
+leaf fn 2 "concat"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/prog-h-lzapplycat"
+leaf fn 5 "vs.core/rt-fn?"
+leaf fn 6 "vs.core/rt-clo?"
+leaf fn 7 "vs.core/rt-vfn?"
+leaf fn 8 "vs.core/rt-cons?"
+leaf fn 9 "vs.core/prog-h-hof-lzapply-afn"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/prog-h-hof-apply-eager"
+leaf fn 12 "vs.core/prog--seq"
+leaf fn 13 "vs.core/rt-call1"
+leaf fn 14 "vs.core/rt-nil?"
+leaf fn 15 "vs.core/prog--first"
+leaf fn 16 "vs.core/prog--next"
+leaf fn 17 "vs.core/rt-call2"
+leaf fn 18 "vs.core/rt-call3"
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

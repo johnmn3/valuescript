@@ -1,0 +1,6 @@
+vs.macros/-js-get
+vs.macros/-truthy?
+vs.macros/defn-core
+vs.macros/purity-infer2
+vs.macros/purity-sym-meta
+vs.macros/readFusionFlags

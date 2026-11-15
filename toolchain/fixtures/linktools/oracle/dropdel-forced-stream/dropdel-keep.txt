@@ -1,0 +1,1 @@
+vs.analyzer-scope/nsmod-wit reachable in the link: 6909:vs.analyzer-scope/nsmod-wit <- 7403:vs.analyzer/vs-synthesize-wit-bindings [member row vs.analyzer/vs-synthesize-wit-bindings]

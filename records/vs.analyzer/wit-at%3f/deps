@@ -1,0 +1,7 @@
+=
+nil?
+not
+vs.analyzer/wit-token
+vs.analyzer/wit-token-kind
+vs.analyzer/wit-token-text
+vs.macros/defn-core

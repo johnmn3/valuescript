@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/num-name
+source src/vs/analyzer.vs
+span sha256:b6e017996668ff66c6395279678a881fb0cc472b435ff594537cf6fd129afa08 546
+module fn fn.wasm sha256:f1c5074d0b02c3e00a843a3b3a071fda1fd5d78e95dbbc6ae766bbb8810db116 1694 kind=1
+leaf fn 0 "float?"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/num-float?"
+leaf fn 3 "double?"
+leaf fn 4 "integer?"
+leaf fn 5 "vs.core/num-integer?"
+leaf fn 6 "int?"
+leaf fn 7 "vs.core/num-int?"
+leaf fn 8 "rational?"
+leaf fn 9 "vs.core/num-rational?"
+leaf fn 10 "pos-int?"
+leaf fn 11 "vs.core/num-pos-int?"
+leaf fn 12 "neg-int?"
+leaf fn 13 "vs.core/num-neg-int?"
+leaf fn 14 "nat-int?"
+leaf fn 15 "vs.core/num-nat-int?"
+leaf fn 16 "read-string"
+leaf fn 17 "vs.core/num-read-string"
+leaf fn 18 "parse-double"
+leaf fn 19 "vs.core/num-parse-double"
+leaf fn 20 "vs.analyzer/num-arith-name"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

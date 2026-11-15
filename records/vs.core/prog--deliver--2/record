@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog--deliver--2
+source src/vs/core.vs
+span sha256:f08a5b531cdf07c6b680403af54af3e5f36619fc936f153a1bcb5d87e87ab445 170
+module fn fn.wasm sha256:9f31ff25736a84562c1ecc5aeac15daeefaee75f3fba29aca102ff3462a4d25d 1096 kind=1
+leaf fn 0 "vs.core/rt-vfn?"
+leaf fn 1 "vs.core/rt-clo?"
+leaf fn 2 "vs.core/prog-h-promise-cap"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-fn?"
+leaf fn 6 "vs.core/rt-call1"
+leaf fn 7 "vs.core/prog-h-cast-error"
+leaf fn 8 "vs.core/prog-h-promise-deliver"
+inline vs.core/prog-h-promise-cell
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

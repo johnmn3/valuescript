@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/prog--reductions--2
+source src/vs/core.vs
+span sha256:646e5575d99d6aa77224d61925cce3584be534173cc82e81413badae0f3eb360 247
+module fn fn.wasm sha256:2f3af89e0b9db75b173e954432ca0c609baa8419835106ef6bc0b2e0ae8e3d1d 415 kind=1
+module clo-7a72d4b7ababa700 clo-7a72d4b7ababa700.wasm sha256:91b497f5d974289f939404baa7826e161b5c0415109ed834f36ffdee331c6f7b 678 kind=1 cid=clo-7a72d4b7ababa700 capc=2 argc=0
+leaf fn 0 "clo-7a72d4b7ababa700"
+leaf fn 1 "vs.core/lazy-seq*"
+leaf clo-7a72d4b7ababa700 0 "vs.core/prog--seq"
+leaf clo-7a72d4b7ababa700 1 "vs.core/rt-nil?"
+leaf clo-7a72d4b7ababa700 2 "vs.core/rt-call0"
+leaf clo-7a72d4b7ababa700 3 "vs.core/rt-accnew"
+leaf clo-7a72d4b7ababa700 4 "vs.core/rt-accpush"
+leaf clo-7a72d4b7ababa700 5 "vs.core/rt-acclist"
+leaf clo-7a72d4b7ababa700 6 "vs.core/prog--first"
+leaf clo-7a72d4b7ababa700 7 "vs.core/prog--rest"
+leaf clo-7a72d4b7ababa700 8 "vs.core/prog-h-reductions"
+inline vs.core/prog--list--1
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

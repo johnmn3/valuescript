@@ -1,0 +1,19 @@
+== fn
+vs-pos 1 relative
+327 2 2 12 2 29 vs.jit-wasm/call-arg
+384 2 4 5 5 57 or
+386 2 3 12 3 29 vs.jit-wasm/call-arg
+443 2 4 5 5 57 or
+445 2 4 14 4 37 vs.jit-wasm/w5-tk-operand?
+1094 2 4 9 4 56 and
+1180 2 -2 3 0 57 or
+1189 2 4 38 4 55
+1200 2 4 9 4 56 and
+1204 2 4 5 5 57 or
+1206 2 5 9 5 56 and
+1293 2 5 14 5 37 vs.jit-wasm/w5-tk-operand?
+1942 2 5 9 5 56 and
+2028 2 5 41 5 52
+2037 2 5 38 5 55
+2048 2 5 9 5 56 and
+2053 0 0 0 0 0

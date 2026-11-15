@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w9-pure-cap?
+source src/vs/jit_wasm.vs
+span sha256:7cca7f2e3662623308012f312696a09cc24d1f0d4c32aa5198d3cb5ae8b0c4e3 704
+module fn fn.wasm sha256:0ddbc1c816fce6eaa43849aa734af12af62854cecb723dbf42c04069da6e135e 1611 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "kind"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "target"
+leaf fn 6 "vs.jit-wasm/w9-pure-cap?"
+inline vs.jit-wasm/ir-type-key
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

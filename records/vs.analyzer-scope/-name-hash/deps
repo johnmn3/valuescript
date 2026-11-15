@@ -1,0 +1,11 @@
+*
++
+-
+<
+=
+bit-and
+bit-xor
+vs.analyzer-scope/frame-count
+vs.analyzer-scope/frame-slot-int
+vs.macros/cond-core
+vs.macros/defn-core

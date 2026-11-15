@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/vs-variant-lift-chain
+source src/vs/analyzer.vs
+span sha256:f27ab20388ef1ba412bd81d7d10873c701dba3fa4874a32f2bf6e41e4d88be05 1463
+module fn fn.wasm sha256:3919b3d652a041f8444caac20c186f0f91b61d1f10e54842096999862badf00a 2146 kind=1
+leaf fn 0 "vs.analyzer/wit-cases"
+leaf fn 1 "form-count"
+leaf fn 2 "throw"
+leaf fn 3 "js/Error."
+leaf fn 4 "variant "
+leaf fn 5 "vs.analyzer/wit-name"
+leaf fn 6 ": invalid disc"
+leaf fn 7 "str"
+leaf fn 8 "vs.analyzer/accumulator-2"
+leaf fn 9 "js-nth"
+leaf fn 10 "vs.analyzer/wit-payload"
+leaf fn 11 "vs.analyzer/wit-kind"
+leaf fn 12 "void"
+leaf fn 13 "values-equal"
+leaf fn 14 ":"
+leaf fn 15 "vs.analyzer/accumulator-1"
+leaf fn 16 "prim"
+leaf fn 17 "vs.analyzer/vs-prim-read-fn"
+leaf fn 18 "+"
+leaf fn 19 "vs.analyzer/accumulator-3"
+leaf fn 20 "_rL"
+leaf fn 21 "let"
+leaf fn 22 "wasm-memory-read-s32"
+leaf fn 23 "wasm-memory-decode-utf8"
+leaf fn 24 "vs.analyzer/accumulator-4"
+leaf fn 25 "if"
+leaf fn 26 "="
+inline vs.analyzer/vs-kw
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/wm-exports
+source src/vs/analyzer.vs
+span sha256:e3ece6344ad8cd2a358f4f56c541437ee0950604fa1e9fa40e4f097ae4875baa 584
+module fn fn.wasm sha256:ecdbb1c35e669ee61ba63425b197825a709bfe2b0bfe638b5c4a60c67742bac1 3297 kind=1
+leaf fn 0 "vs.reader/make-reader"
+leaf fn 1 "vs.analyzer/wm-section"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "vs.analyzer/wm-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.reader/cursor-peek-byte"
+leaf fn 6 "vs.analyzer/accumulator-2"
+leaf fn 7 "subs"
+leaf fn 8 "vs.analyzer/accumulator-3"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/wm-cursor
+inline vs.analyzer/wm-first
+inline vs.analyzer/wm-leb
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

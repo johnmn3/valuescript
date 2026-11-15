@@ -1,0 +1,7 @@
+;; c_swap_vals — swap-vals! (the [old new] pair handed out)
+(ns c-swap-vals (:require [soak-lib :as s]))
+(def K 200) (def W 50)
+(def a (atom (zipmap (range K) (range K))))
+(defn round [r] (dotimes [i W] (let [[o n] (swap-vals! a assoc (mod (+ (* r W) i) K) [r i])] (count n))))
+(s/soak "c_swap_vals" 200 20 round)
+(println "count" (count @a))

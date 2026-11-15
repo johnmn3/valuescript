@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer-scope/name-list
+source src/vs/analyzer_scope.vs
+span sha256:835b031948376613aecd68da2486148c33960f8127536b9702d25b294e0ec48a 65
+module fn fn.wasm sha256:983a33c09833d28bc8d54ade0d7eb32935cd86711d71dd999636a351747c87fa 1020 kind=1
+leaf fn 0 "scope-form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer-scope/sc-to-str"
+leaf fn 3 "vs.analyzer-scope/-strlist-append"
+inline vs.analyzer-scope/collect-refers
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

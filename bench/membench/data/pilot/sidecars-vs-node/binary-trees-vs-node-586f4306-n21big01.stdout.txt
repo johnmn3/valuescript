@@ -1,0 +1,9 @@
+node mesh.mjs binary-trees.wasm --serial -- 21
+
+
+--------------------------------------------------------------------------------
+
+
+(node:2223619) ExperimentalWarning: WASI is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+vs-mesh: crash: CompileError: WebAssembly.compile(): Compiling function #523 failed: Invalid opcode 0x1f (enable with --experimental-wasm-exnref) @+78865

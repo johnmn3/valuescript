@@ -1,0 +1,34 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-set-bang
+source src/vs/jit_wasm.vs
+span sha256:8e4cb26b05dddf26a87f44f366545b678a9ddba43cc926f04f168d98007dbe8e 2005
+module fn fn.wasm sha256:ee0878bf6aa2c6ff0234d635893c9e283f4d298e81d3cfbebcb6ab9233d870cb 1939 kind=1
+leaf fn 0 "target"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "val"
+leaf fn 3 "values-equal"
+leaf fn 4 "slot"
+leaf fn 5 "vs.jit-wasm/emit-gap"
+leaf fn 6 "vs.jit-wasm/w5-env-get"
+leaf fn 7 "vs.jit-wasm/w5-emit-rung"
+leaf fn 8 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 9 "vs.jit.wasm-builder/local-tee"
+leaf fn 10 "vs.jit-wasm/host-call-abi"
+leaf fn 11 "kind"
+leaf fn 12 "vs.jit-wasm/-w6noff"
+leaf fn 13 "set-property"
+leaf fn 14 "vs.jit-wasm/wasm-intern-str"
+leaf fn 15 "less-than"
+leaf fn 16 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 17 "vs.jit.wasm-builder/i32-const"
+leaf fn 18 "vs.jit-wasm/wext-fi-d3"
+leaf fn 19 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 20 "vs.jit-wasm/w6-mt-host"
+inline vs.jit-wasm/ir-interop-kind
+inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/ir-set-bang-target
+inline vs.jit-wasm/ir-set-bang-val
+inline vs.jit-wasm/w5-emit-as
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

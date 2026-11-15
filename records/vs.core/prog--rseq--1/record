@@ -1,0 +1,31 @@
+vs-record 1
+name vs.core/prog--rseq--1
+source src/vs/core.vs
+span sha256:56a6141e9e3c371a8806d00d4629bd07d5c8b918af1421b948636c7d09149932 294
+module fn fn.wasm sha256:a7ef96ad632ec229e383326b3f7c78d3067bc18b4552eeba29ca81c3d4e6e961 1008 kind=1
+module clo-f38c56e84553d771 clo-f38c56e84553d771.wasm sha256:66a79846b32f85b9d2de0e9929b3ce38bbb10b5b84e7e7bc9cc2465ac98d7afb 942 kind=1 cid=clo-f38c56e84553d771 capc=1 argc=0
+leaf fn 0 "vs.core/rt-vec?"
+leaf fn 1 "vs.core/rt-sorted?"
+leaf fn 2 "vs.core/rt-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "clo-f38c56e84553d771"
+leaf fn 6 "clojure.lang.APersistentVector$RSeq"
+leaf fn 7 "vs.core/lazy-seq-named"
+leaf fn 8 "java.lang.ClassCastException"
+leaf fn 9 "rseq: not a vector or a sorted collection"
+leaf fn 10 "vs.core/prog-h-throwable"
+leaf fn 11 "throw-error"
+leaf clo-f38c56e84553d771 0 "vs.core/rt-items"
+leaf clo-f38c56e84553d771 1 "vs.core/rt-lix"
+leaf clo-f38c56e84553d771 2 "vs.core/rt-seqkind"
+leaf clo-f38c56e84553d771 3 "values-equal"
+leaf clo-f38c56e84553d771 4 "vs.core/rt-seqn"
+leaf clo-f38c56e84553d771 5 "vs.core/rt-list0"
+leaf clo-f38c56e84553d771 6 "vs.core/rt-accnew"
+leaf clo-f38c56e84553d771 7 "vs.core/rt-seq-from"
+leaf clo-f38c56e84553d771 8 "vs.core/rt-seqat"
+leaf clo-f38c56e84553d771 9 "vs.core/rt-accpush"
+inline vs.core/prog-h-reversed
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

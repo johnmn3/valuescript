@@ -1,0 +1,11 @@
+vs.jit.runtime-abi/ra-cy
+vs.jit.runtime-abi/ra-hold
+vs.jit.runtime-abi/ra-hs
+vs.jit.runtime-abi/ra-ls
+vs.jit.runtime-abi/ra-r
+vs.jit.runtime-abi/ra-rel
+vs.jit.runtime-abi/ra-sc
+vs.jit.runtime-abi/ra-so
+vs.jit.runtime-abi/ra-ss
+vs.jit.wasm-builder/import-func
+vs.macros/defn-core

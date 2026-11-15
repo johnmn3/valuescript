@@ -1,0 +1,6 @@
+nil?
+vs.jit-wasm/w7i-rd-pre-name
+vs.jit-wasm/w7i-rd-pre-self
+vs.jit-wasm/w7i-wu-reduce
+vs.jit-wasm/wasm-intern-str
+vs.macros/defn-core

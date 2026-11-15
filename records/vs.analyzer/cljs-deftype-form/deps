@@ -1,0 +1,11 @@
+form-nth
+str
+vs.analyzer-scope/nsc-name
+vs.analyzer/__vs-jsConcat
+vs.analyzer/accumulator-3
+vs.analyzer/cljs-mutable-fields
+vs.analyzer/cljs-type-part
+vs.analyzer/form-slice
+vs.analyzer/make-list
+vs.macros/defn-core
+vs.macros/expand-cljs-deftype-leg

@@ -1,0 +1,48 @@
+vs-record 1
+name vs.core/prog-h-lzhofstep
+source src/vs/core.vs
+span sha256:088bc75b50e95a52d92dbc03a9b87e7e34d0f2cd695aa50b02ef35742d3cc889 1042
+module fn fn.wasm sha256:bb43194e72e59596cb5ed2286badded7e5e2d25e07c2e87544dce73d0dd8c422 4487 kind=1
+leaf fn 0 "vs.core/rt-lzv"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/rt-cell?"
+leaf fn 4 "vs.core/rt-cell-first"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-call2"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.core/rt-truthy?"
+leaf fn 9 "vs.core/rt-cell-rest"
+leaf fn 10 "vs.core/prog-h-lzhof"
+leaf fn 11 "vs.core/frame-create"
+leaf fn 12 "vs.core/rt-accnew"
+leaf fn 13 "vs.core/prog-h-lzpush"
+leaf fn 14 "vs.core/rt-hof-len"
+leaf fn 15 "vs.core/rt-hof-at"
+leaf fn 16 "vs.core/rt-lazy?"
+leaf fn 17 "vs.core/rt-seqkind"
+leaf fn 18 "vs.core/rt-text?"
+leaf fn 19 "vs.core/rt-map?"
+leaf fn 20 "vs.core/rt-items"
+leaf fn 21 "vs.core/prog-h-ea?"
+leaf fn 22 "vs.core/prog-h-ea-snapshot"
+leaf fn 23 "java.lang.IllegalArgumentException"
+leaf fn 24 "Don't know how to create ISeq from: "
+leaf fn 25 "vs.core/prog-h-class-name"
+leaf fn 26 "vs.core/rt-scat"
+leaf fn 27 "vs.core/prog-h-throwable"
+leaf fn 28 "throw-error"
+leaf fn 29 "vs.core/rt-lix"
+leaf fn 30 "vs.core/rt-accpush"
+leaf fn 31 "vs.core/prog-h-lzhofix"
+inline vs.core/lazy-cell
+inline vs.core/prog-h-lzcall
+inline vs.core/prog-h-lzchunk
+inline vs.core/prog-h-lzchunked?
+inline vs.core/prog-h-lzemit?
+inline vs.core/prog-h-lzitems
+inline vs.core/prog-h-lzk
+inline vs.core/prog-h-lzst
+inline vs.core/prog-h-lzval
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

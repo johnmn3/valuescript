@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w13-expr-mt
+source src/vs/jit_wasm.vs
+span sha256:bdffff6c5bdae221c69efcd93c4046af37b1c4ceee9ea90d90e10ebade4642e0 641
+module fn fn.wasm sha256:bc2cfa442e615a561dcbbdb1fa6c24f07a68f545056ea4ff05aec7b4e35ce149 1193 kind=1
+leaf fn 0 "vs.jit-wasm/w13-project"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/-ACCB-TK"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.jit-wasm/w13-env-from-vec"
+leaf fn 5 "vs.jit.wasm-numtype/infer-type"
+leaf fn 6 "vs.jit.wasm-numtype/machine-type"
+leaf fn 7 "\x02:float64"
+leaf fn 8 "\x02:int32"
+inline vs.jit-wasm/-acc-handle?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/call-external
+source src/vs/jit_wasm.vs
+span sha256:c5fd4af4715e4b42eb07f4ca3a0015dbfde4d58b1a628e297ac9e6887cee988d 193
+module fn fn.wasm sha256:e5aa4ca4b2996e1b3600bd2d4d27a8ad40350d0c55952fc53b4fd588cb09bb29 783 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/-wsrn"
+leaf fn 3 ""
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/w7i-scalar-op?"
+leaf fn 6 "vs.jit-wasm/w7i-tail-after-slash"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.wasm.encode/cmp-opcode
+source src/vs/wasm/encode.vs
+span sha256:82f8a93028057fe72ea06146653f15d598fcfaadc5db8bc1930c17aa38a8d489 528
+module fn fn.wasm sha256:8d8d906d8938df73d3cba61e81c566931f9127f80e68f9fd924880717e005bda 5260 kind=1
+leaf fn 0 "\x01wasm\x00="
+leaf fn 1 "values-equal"
+leaf fn 2 "\x02:i32"
+leaf fn 3 "\x02:i64"
+leaf fn 4 "\x02:f32"
+leaf fn 5 "\x02:f64"
+leaf fn 6 "\x01wasm\x00not="
+leaf fn 7 "\x01wasm\x00<"
+leaf fn 8 "\x01wasm\x00>"
+leaf fn 9 "\x01wasm\x00<="
+leaf fn 10 "\x01wasm\x00>="
+leaf fn 11 "\x01wasm\x00<u"
+leaf fn 12 "\x01wasm\x00>u"
+leaf fn 13 "\x01wasm\x00<=u"
+leaf fn 14 "\x01wasm\x00>=u"
+inline vs.wasm.encode/by-type
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

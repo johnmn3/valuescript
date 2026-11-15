@@ -1,0 +1,10 @@
+vs-record 1
+name vs.ir/vs-record-ir-pos
+source src/vs/ir.vs
+span sha256:09813619e222ed26dd685f081ba35d9cc2985cbb7e34b9b3277f163eedfa7bd1 127
+module fn fn.wasm sha256:63c9adbf87447efe8626e36137689cd3e00066ef055fab50c611eb86bb146657 608 kind=1
+leaf fn 0 "vs.ir/__vs-irOff"
+leaf fn 1 "vs.ir/__vs-srcPosSet"
+inline vs.ir/not-nil?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

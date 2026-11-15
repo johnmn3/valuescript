@@ -1,0 +1,5 @@
+bit-or
+contains?
+get
+vs.jit-wasm/ir-get
+vs.macros/defn-core

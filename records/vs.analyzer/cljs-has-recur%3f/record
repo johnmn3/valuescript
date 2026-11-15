@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/cljs-has-recur?
+source src/vs/analyzer.vs
+span sha256:6b715521c556ec6b6b040ee6bb02e3d2050eff0e9269044c18fe17b5c0fe05b4 773
+module fn fn.wasm sha256:130987a75cc94b2c396936ff02317f96c7ae1b8b76bff5e47be0796b37ad8779 2495 kind=1
+leaf fn 0 "recur"
+leaf fn 1 "values-equal"
+leaf fn 2 "form-count"
+leaf fn 3 "greater-than"
+leaf fn 4 "js-nth"
+leaf fn 5 "loop"
+leaf fn 6 "fn"
+leaf fn 7 "fn*"
+leaf fn 8 "vs.analyzer/cljs-has-recur?"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

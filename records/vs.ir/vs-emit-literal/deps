@@ -1,0 +1,16 @@
+=
+vs.core/rt-irlitchar
+vs.ir/__vs-irLitBigint
+vs.ir/__vs-irLitEmpty
+vs.ir/__vs-irLitFalse
+vs.ir/__vs-irLitFloat
+vs.ir/__vs-irLitInt
+vs.ir/__vs-irLitKw
+vs.ir/__vs-irLitNull
+vs.ir/__vs-irLitOther
+vs.ir/__vs-irLitRegex
+vs.ir/__vs-irLitString
+vs.ir/__vs-irLitTrue
+vs.ir/__vs-litKind
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/auto-walk-eligible?
+source src/vs/analyzer.vs
+span sha256:579118985413742dcdc333dc4cd9e2674e921687113d0fc06d42f7de48610756 438
+module fn fn.wasm sha256:557e64b484cc31dc177fa652c089e17267733cfa2f0f0210622a776cb990d31a 1487 kind=1
+leaf fn 0 "vs.analyzer/auto-walk-busy"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer-scope/sc-parent"
+leaf fn 4 "vs.analyzer/opt-allow-unresolved"
+leaf fn 5 "vs.analyzer-scope/nsc-name"
+leaf fn 6 "vs."
+leaf fn 7 "vs.analyzer/auto-walk-has?"
+leaf fn 8 "vs.analyzer/auto-walk-off?"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

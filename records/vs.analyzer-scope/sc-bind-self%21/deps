@@ -1,0 +1,6 @@
+vs.analyzer-scope/-map-put
+vs.analyzer-scope/-sbind-new
+vs.analyzer-scope/-sf
+vs.analyzer-scope/frame-set-slot-offset
+vs.analyzer-scope/frame-slot-offset
+vs.macros/defn-core

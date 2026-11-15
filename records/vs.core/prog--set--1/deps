@@ -1,0 +1,8 @@
+vs.core/prog-h-lzitems
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-root-with-meta
+vs.core/rt-set?
+vs.core/rt-setof
+vs.core/rt-transient?
+vs.macros/defn-core

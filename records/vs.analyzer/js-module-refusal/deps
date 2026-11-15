@@ -1,0 +1,10 @@
+>
+str
+string-starts-with?
+vs.analyzer-scope/nsc-js-modules
+vs.analyzer-scope/nsc-name
+vs.analyzer-scope/nsmod-at
+vs.analyzer-scope/nsmod-count
+vs.analyzer-scope/nsmod-ns
+vs.analyzer/ns-op-throw
+vs.macros/defn-core

@@ -1,0 +1,4 @@
+vs.jit-wasm/w6k-emit-lo
+vs.jit.wasm-builder/i32-const-int
+vs.jit.wasm-builder/i32-eq
+vs.macros/defn-core

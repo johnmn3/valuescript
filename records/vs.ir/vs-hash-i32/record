@@ -1,0 +1,8 @@
+vs-record 1
+name vs.ir/vs-hash-i32
+source src/vs/ir.vs
+span sha256:abeff9ecc8e8275eed5c933dcb0ddfee3958c04e985e83550193d1c0d5cb2495 322
+module fn fn.wasm sha256:7c347b6705a7a8b1032e704653ce4d472baf9753775adebaddcaa358ae3f4816 769 kind=1
+leaf fn 0 "vs.ir/ir-hashbuf-u8"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,39 @@
+vs-record 1
+name vs.core/prog--add-watch--3
+source src/vs/core.vs
+span sha256:332cbdb748033c2593ad8c9d57a89f0a4f10aaa45fd7c1640ad5558de4c1a156 797
+module fn fn.wasm sha256:f7077f62c5f22086cb2e7547e9f52a749156d9899ee57b3260c40c4c04d713f8 933 kind=1
+module clo-86852395c369cdf7 clo-86852395c369cdf7.wasm sha256:0f36431b3ccff90d4ef45141b827aae72c807ade146d2ecdaa7a8906184128b6 1630 kind=1 cid=clo-86852395c369cdf7 capc=0 argc=3
+leaf fn 0 "vs.core/rt-var?"
+leaf fn 1 "vs.core/prog-h-var-add-watch"
+leaf fn 2 "vs.core/-volatile?"
+leaf fn 3 "java.lang.ClassCastException"
+leaf fn 4 "class "
+leaf fn 5 "vs.core/prog-h-class-name"
+leaf fn 6 "vs.core/rt-scat"
+leaf fn 7 " cannot be cast to class clojure.lang.IRef"
+leaf fn 8 "vs.core/prog-h-throwable"
+leaf fn 9 "throw-error"
+leaf fn 10 "clo-86852395c369cdf7"
+leaf fn 11 "vs.core/prog-h-atom-meta-swap!"
+leaf clo-86852395c369cdf7 0 "watches"
+leaf clo-86852395c369cdf7 1 "vs.core/rt-nil"
+leaf clo-86852395c369cdf7 2 "vs.core/rt-hm-get3"
+leaf clo-86852395c369cdf7 3 "vs.core/rt-map?"
+leaf clo-86852395c369cdf7 4 "vs.core/rt-map0"
+leaf clo-86852395c369cdf7 5 "watch-order"
+leaf clo-86852395c369cdf7 6 "vs.core/rt-kvec?"
+leaf clo-86852395c369cdf7 7 "vs.core/rt-vecform?"
+leaf clo-86852395c369cdf7 8 "vs.core/rt-acc?"
+leaf clo-86852395c369cdf7 9 "vs.core/rt-seqview?"
+leaf clo-86852395c369cdf7 10 "vs.core/rt-vec0"
+leaf clo-86852395c369cdf7 11 "vs.core/rt-passoc"
+leaf clo-86852395c369cdf7 12 "vs.core/rt-vcount"
+leaf clo-86852395c369cdf7 13 "vs.core/rt-seqat"
+leaf clo-86852395c369cdf7 14 "values-equal"
+leaf clo-86852395c369cdf7 15 "vs.core/rt-vconj"
+inline vs.core/prog-h-iref-check
+inline vs.core/prog-h-pred-vec?
+inline vs.core/prog-h-state-order-has?
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

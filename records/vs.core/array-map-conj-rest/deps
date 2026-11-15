@@ -1,0 +1,12 @@
++
+=
+>=
+apply
+type-byte
+vs.core/-c2-assoc3
+vs.core/-c2-nth2
+vs.core/-c2-nth3
+vs.core/conj-fallback
+vs.core/seq-from
+vs.core/vs-count
+vs.macros/defn-core

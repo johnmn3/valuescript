@@ -1,0 +1,1025 @@
+#!/usr/bin/env python3
+"""vs-term — the wasmtime CLI host of the VS terminal layer: raw mode + byte pump, nothing else.
+
+    vs-term [options] <program.wasm | program.vs> [program args...]
+
+On a terminal (stdin AND stdout are TTYs) it keeps the host side of the byte-pump contract
+(vs/term/ARCHITECTURE.md) and runs the program under `wasmtime run` as a child:
+
+  * puts the terminal in raw INPUT mode — no echo, no line discipline, no signal keys, no flow control, 8-bit
+    (libuv's raw mode, the one Node's setRawMode uses) — and KEEPS output post-processing (ONLCR), so a program's
+    plain "\\n" still renders as a new line;
+  * announces it to the guest: VS_TERM=raw, COLUMNS and LINES (the size at spawn), through `wasmtime --env`;
+  * pumps the terminal's bytes to the child's stdin unchanged (C-c arrives as the byte 0x03) — the guest's own line
+    editor does every edit; the child's stdout and stderr are the terminal itself (inherited, unbuffered);
+  * delivers events IN-BAND on the same stream the guest is already blocked reading: a resize (SIGWINCH) as
+    ESC [ 8 ; rows ; cols t (the xterm size report), a SIGINT sent to this process as the byte 0x03 — each inserted
+    only at a key boundary (never inside an escape sequence or a bracketed paste the terminal is sending);
+  * restores the terminal on every exit: the child's, a signal (SIGTERM, SIGHUP), an error; SIGTSTP suspends with
+    the terminal restored and SIGCONT re-arms raw mode and reports the size again;
+  * exits with the child's exit code (128 + n when a signal n ended it).
+
+Anywhere else (a pipe or a file on stdin or stdout) it does nothing a plain `wasmtime run` would not to the guest's
+stdin and stdout: no raw mode, no VS_TERM, so the guest reads plain lines and writes no escape sequence.
+
+Either way the child's stderr is relayed as it arrives, but for wasmtime's own error block (`Error: failed to run main
+module …`, written as the child dies), which is held: when it reports a trap, the host prints THE TRAP REPORT in its
+place — the trap's reason, the guest's last lines on stderr (on a terminal they were written to the guest's alternate
+screen, which the host leaves first), and the wasm backtrace, innermost first, each `<wasm function N>` read through
+the program's names file (`<funcidx>\\t<name>` lines; an index's last line names it). With no names file, or a block
+that reports no trap, wasmtime's text is relayed as it was. The exit code is the child's either way.
+
+A `.vs` program is compiled first with the repository's `vs compile` (vs/bin/vs) into a cache directory, keyed by
+the content of every source it is compiled from and of the builder and core that compile it (compile_key).
+
+Options:
+  --dir HOST::GUEST   a preopened directory (repeatable; default: the working directory as `/`)
+  --env NAME=VALUE    an environment variable for the guest (repeatable)
+  --wasmtime PATH     the wasmtime binary (default: $WASMTIME, else `wasmtime` on PATH)
+  --names PATH        the program's names file (default: <program>.names beside it; a debug copy's
+                      <stem>.debug.wasm reads <stem>.names)
+  --plain             never raw mode, even on a terminal (the guest sees a cooked terminal)
+  --bridge            serve the vs.host bridge (vs/src/vs/host.vs): the program's stdout is read for its frames
+                      (ESC _ vshost SP <json> ESC \\), every other byte passes to this process's stdout unchanged,
+                      and answers and events return on the program's fd 0 as JSON lines. Served here: net (TCP
+                      sockets this process owns), fetch (urllib in a worker thread), timer. VS_HOST=wasmtime and
+                      VS_HOST_OPS=net,fetch,timer are announced to the program. No terminal handling in this mode.
+                      A served program is long-lived, so wasmtime compiles it with Cranelift's inliner: the words
+                      `vs-wasm-leg --inline-flags serve` prints (THE INLINER, vs/scripts/vs-wasm-leg --help: on;
+                      VS_INLINING=0 turns it off).
+
+Python 3 standard library only; POSIX (termios). Windows is not served (vs/term/hosts/wasmtime/NOTES.md).
+"""
+import base64
+import collections
+import errno
+import fcntl
+import hashlib
+import heapq
+import json
+import os
+import re
+import select
+import selectors
+import signal
+import socket
+import struct
+import subprocess
+import sys
+import termios
+import threading
+import time
+import urllib.error
+import urllib.request
+
+ARTIFACT_FLAGS = ["-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W", "max-wasm-stack=67108864"]
+HERE = os.path.dirname(os.path.realpath(__file__))
+VS_BIN = os.path.normpath(os.path.join(HERE, "..", "..", "..", "bin", "vs"))
+VS_WASM_LEG = os.path.normpath(os.path.join(HERE, "..", "..", "..", "scripts", "vs-wasm-leg"))
+DEFER_LIMIT = 0.1  # seconds an event waits for an unfinished escape sequence to complete (a lone ESC key press)
+
+
+def usage(msg=None):
+    if msg:
+        sys.stderr.write("vs-term: %s\n" % msg)
+    sys.stderr.write("usage: vs-term [--dir HOST::GUEST] [--env NAME=VALUE] [--wasmtime PATH] [--names PATH] [--plain] "
+                     "<program.wasm|program.vs> [args...]\n")
+    sys.exit(2)
+
+
+def parse_args(argv):
+    dirs, envs, wasmtime, names, plain, bridge = [], [], os.environ.get("WASMTIME", "wasmtime"), None, False, False
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in ("-h", "--help"):
+            sys.stdout.write(__doc__)
+            sys.exit(0)
+        if a == "--":
+            i += 1
+            break
+        if a in ("--dir", "--env", "--wasmtime", "--names"):
+            if i + 1 >= len(argv):
+                usage("%s needs a value" % a)
+            v = argv[i + 1]
+            if a == "--dir":
+                dirs.append(v)
+            elif a == "--env":
+                if "=" not in v:
+                    usage("--env takes NAME=VALUE")
+                envs.append(v)
+            elif a == "--names":
+                names = v
+            else:
+                wasmtime = v
+            i += 2
+            continue
+        if a == "--plain":
+            plain = True
+            i += 1
+            continue
+        if a == "--bridge":
+            bridge = True
+            i += 1
+            continue
+        if a.startswith("-"):
+            usage("unknown option %s" % a)
+        break
+    if i >= len(argv):
+        usage("no program")
+    return dirs or [os.getcwd() + "::/"], envs, wasmtime, names, plain, bridge, argv[i], argv[i + 1:]
+
+
+NS_SYMBOL = re.compile(r"[A-Za-z][\w\-]*(?:\.[\w\-]+)+")
+
+
+def ns_form(text):
+    """the text of the source's first `(ns …)` form ("" when it has none): balanced parens, strings and comments
+    skipped"""
+    m = re.search(r"(?m)^\(ns\s", text)
+    if not m:
+        return ""
+    i = m.start()
+    depth, j, n = 0, i, len(text)
+    while j < n:
+        c = text[j]
+        if c == '"':
+            j += 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == "\\" else 1
+        elif c == ";":
+            while j < n and text[j] != "\n":
+                j += 1
+        elif c == "\\":
+            j += 1
+        elif c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+            if depth == 0:
+                return text[i:j + 1]
+        j += 1
+    return text[i:]
+
+
+def program_inputs(src, vsroot):
+    """every source `vs compile` puts into src's module: src itself and, transitively, the source under <vsroot>/src
+    of each namespace its `(ns …)` form names (the launcher's prelude rule: vs.repl.session ->
+    src/vs/repl/session.vs); a name with no such file (clojure.string, an alias) adds nothing"""
+    seen, todo = [], [os.path.realpath(src)]
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.append(f)
+        text = open(f, "rb").read().decode("utf-8", "replace")
+        for sym in NS_SYMBOL.findall(ns_form(text)):
+            dep = os.path.join(vsroot, "src", *sym.replace("-", "_").split(".")) + ".vs"
+            if os.path.isfile(dep):
+                todo.append(os.path.realpath(dep))
+    return sorted(seen)
+
+
+def compile_key(src, vs):
+    """the cache key of src's linked module: the content of every source it is compiled from (program_inputs) and of
+    the artifacts that compile and link it — the builder `vs` runs (VALUESCRIPT_PATH, else its tree's own) and the
+    core beside it (VALUESCRIPT_CORE_PATH) — so an edit to a required library or a new landing compiles again"""
+    vsroot = os.path.dirname(os.path.dirname(os.path.realpath(vs)))
+    builder = os.environ.get("VALUESCRIPT_PATH") or os.path.join(vsroot, "src", "vs", "kernel", "wasm", "valuescript.wasm")
+    core = os.environ.get("VALUESCRIPT_CORE_PATH") or os.path.join(os.path.dirname(builder), "valuescript-core.wasm")
+    h = hashlib.sha256(b"vs-term compile key 2\0")
+    for f in program_inputs(src, vsroot) + [builder, core]:
+        h.update(f.encode() + b"\0")
+        h.update(hashlib.sha256(open(f, "rb").read()).digest() if os.path.isfile(f) else b"-")
+    return h.hexdigest()[:16]
+
+
+def compile_vs(src):
+    """a .vs program -> its linked .wasm, compiled once per compile_key into ~/.cache/vs-term"""
+    vs = os.environ.get("VS", VS_BIN)
+    cache = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "vs-term")
+    os.makedirs(cache, exist_ok=True)
+    stem = os.path.splitext(os.path.basename(src))[0]
+    out = os.path.join(cache, "%s-%s.wasm" % (stem, compile_key(src, vs)))
+    if os.path.exists(out):
+        return out
+    r = subprocess.run([vs, "compile", src, "-o", out], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if r.returncode != 0 or not os.path.exists(out):
+        sys.stderr.write(r.stdout.decode(errors="replace") + r.stderr.decode(errors="replace"))
+        sys.stderr.write("vs-term: compile of %s failed (rc %d)\n" % (src, r.returncode))
+        sys.exit(r.returncode or 1)
+    return out
+
+
+def inline_flags(mode):
+    """THE INLINER's wasmtime words for <mode>, as the launcher prints them (its table is kept there only)"""
+    r = subprocess.run(["bash", VS_WASM_LEG, "--inline-flags", mode], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if r.returncode != 0:
+        sys.stderr.write(r.stderr.decode(errors="replace"))
+        sys.stderr.write("vs-term: vs-wasm-leg --inline-flags %s failed (rc %d)\n" % (mode, r.returncode))
+        sys.exit(2)
+    return r.stdout.decode().split()
+
+
+def winsize(fd):
+    try:
+        rows, cols, _, _ = struct.unpack("HHHH", fcntl.ioctl(fd, termios.TIOCGWINSZ, b"\0" * 8))
+        if rows > 0 and cols > 0:
+            return rows, cols
+    except OSError:
+        pass
+    return 24, 80
+
+
+def raw_attrs(attrs):
+    """libuv's UV_TTY_MODE_RAW over a termios attribute list (iflag, oflag, cflag, lflag, ispeed, ospeed, cc)"""
+    a = list(attrs)
+    a[0] &= ~(termios.BRKINT | termios.ICRNL | termios.INPCK | termios.ISTRIP | termios.IXON)
+    a[1] |= termios.OPOST | termios.ONLCR
+    a[2] |= termios.CS8
+    a[3] &= ~(termios.ECHO | termios.ICANON | termios.IEXTEN | termios.ISIG)
+    cc = list(a[6])
+    cc[termios.VMIN] = 1
+    cc[termios.VTIME] = 0
+    a[6] = cc
+    return a
+
+
+def open_sequence(tail):
+    """does the byte string end inside an escape sequence (ESC · ESC [ params · ESC O) — not at a key boundary?"""
+    j = tail.rfind(b"\x1b")
+    if j < 0:
+        return False
+    rest = tail[j + 1:]
+    if rest == b"" or rest == b"O":
+        return True
+    if rest[:1] == b"[":
+        body = rest[1:]
+        return all(0x20 <= c <= 0x3F for c in body)
+    return False
+
+
+class Pump:
+    """the raw session: the terminal's bytes -> the child's stdin, with events inserted at key boundaries"""
+
+    def __init__(self, child, tty_in, tty_out):
+        self.child, self.tty_in, self.tty_out = child, tty_in, tty_out
+        self.out = bytearray()        # bytes owed to the child's stdin
+        self.events = []              # in-band events waiting for a key boundary
+        self.tail = b""               # the last bytes forwarded (escape-sequence state)
+        self.in_paste = False         # between ESC [ 200 ~ and ESC [ 201 ~
+        self.deferred_since = None
+        self.stdin_open = True
+
+    def note_forwarded(self, data):
+        self.tail = (self.tail + data)[-32:]
+        k200, k201 = self.tail.rfind(b"\x1b[200~"), self.tail.rfind(b"\x1b[201~")
+        if k200 >= 0 or k201 >= 0:
+            self.in_paste = k200 > k201
+
+    def at_boundary(self):
+        return not self.in_paste and not open_sequence(self.tail)
+
+    def flush_events(self, force=False):
+        if not self.events:
+            self.deferred_since = None
+            return
+        if self.at_boundary() or (force and not self.in_paste):   # a paste is never split, however slow
+            for e in self.events:
+                self.out += e
+            self.events = []
+            self.deferred_since = None
+            self.tail = b""
+        elif self.deferred_since is None:
+            self.deferred_since = time.monotonic()
+
+    def event(self, data):
+        if not self.stdin_open:
+            return                     # the guest's input is closed: nothing can deliver an event any more
+        self.events.append(data)
+        self.flush_events()
+
+    def resize(self):
+        rows, cols = winsize(self.tty_out)
+        self.event(b"\x1b[8;%d;%dt" % (rows, cols))
+
+
+# ── the trap report ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+ERROR_BLOCK = b"Error: failed to run main module"   # wasmtime's own error, written as the child dies
+FRAME = re.compile(r"^\s*(\d+):\s+(0x[0-9a-fA-F]+) - (.*?)\s*$")
+CAUSE = re.compile(r"^\s+\d+: (.*?)\s*$")
+WASM_FUNCTION = re.compile(r"^<wasm function (\d+)>$")
+LEAVE_SCREEN = b"\x1b[?2004l\x1b[0m\x1b[?25h\x1b[?1049l"   # what a trapped guest could not write: the main screen back
+
+
+class StderrRelay:
+    """the child's stderr relayed as it arrives (write: the sink), but for wasmtime's error block — from a line that
+    starts with ERROR_BLOCK to the end — which is held for the report; the last lines relayed are kept (recent)"""
+
+    def __init__(self, write):
+        self.write = write
+        self.held = None                            # the error block, once it began
+        self.line = b""                             # the current line's start, held while it may begin the block
+        self.midline = False                        # the current line's start is relayed already
+        self.cur = b""                              # the current line's relayed bytes
+        self.recent = collections.deque(maxlen=3)   # the last whole, non-blank lines relayed
+
+    def feed(self, data):
+        if self.held is not None:
+            self.held += data
+            return
+        i = 0
+        while i < len(data):
+            j = data.find(b"\n", i)
+            seg = data[i:] if j < 0 else data[i:j + 1]
+            i = len(data) if j < 0 else j + 1
+            if self.midline:
+                self.relay(seg)
+                continue
+            self.line += seg
+            if self.line.startswith(ERROR_BLOCK):
+                self.held = self.line + data[i:]
+                self.line = b""
+                return
+            if self.line.endswith(b"\n") or not ERROR_BLOCK.startswith(self.line):
+                line, self.line = self.line, b""
+                self.relay(line)
+
+    def relay(self, seg):
+        self.write(seg)
+        self.cur += seg
+        self.midline = not seg.endswith(b"\n")
+        if not self.midline:
+            if self.cur.strip():
+                self.recent.append(self.cur.rstrip(b"\r\n"))
+            self.cur = b""
+
+    def close(self):
+        """the end of the stream: a held line start is relayed; -> the error block (b"": none)"""
+        if self.line:
+            line, self.line = self.line, b""
+            self.relay(line)
+        return self.held or b""
+
+
+def read_names(path):
+    """{funcidx: name} from a names file (`<funcidx>\\t<name>` lines; an index's last line names it), or None when
+    there is no such file"""
+    if not path or not os.path.isfile(path):
+        return None
+    names = {}
+    with open(path, "rb") as f:
+        for raw in f:
+            k, tab, v = raw.rstrip(b"\r\n").partition(b"\t")
+            if tab and k.isdigit():
+                names[int(k)] = v.decode("utf-8", "replace")
+    return names
+
+
+def trap_report(block, recent, names_path):
+    """the report for wasmtime's error block when it reports a trap and the program's names are on disk: the trap's
+    reason, the guest's last stderr lines (recent), the backtrace read through the names; None otherwise (the block is
+    then relayed as it was)"""
+    names = read_names(names_path)
+    if names is None:
+        return None
+    lines = block.decode("utf-8", "replace").split("\n")
+    for i, line in enumerate(lines):
+        if line.startswith("Stack backtrace:"):   # wasmtime's own Rust frames (RUST_BACKTRACE): not the program's
+            lines = lines[:i]
+            break
+    frames, reason, causes = [], None, []
+    for line in lines:
+        m = FRAME.match(line)
+        if m:
+            frames.append((m.group(2), m.group(3)))
+        elif "wasm trap: " in line:
+            reason = line.split("wasm trap: ", 1)[1].strip()
+        else:
+            c = CAUSE.match(line)
+            if c:
+                causes.append(c.group(1))
+    if reason is None and not frames:
+        return None
+    if reason is None:
+        reason = causes[-1] if causes else "the program failed"
+    out = ["vs-term: the program trapped: %s" % reason]
+    if recent:
+        out.append("  the program's last lines on stderr:")
+        out += ["    " + r.decode("utf-8", "replace") for r in recent]
+    if frames:
+        out.append("  backtrace, innermost first (names: %s):" % os.path.abspath(names_path))
+        for n, (addr, where) in enumerate(frames):
+            fn = where.split("!", 1)[1] if "!" in where else where
+            w = WASM_FUNCTION.match(fn)
+            if w and int(w.group(1)) in names:
+                fn = "%s  (function %s)" % (names[int(w.group(1))], w.group(1))
+            out.append("    %3d  %9s  %s" % (n, addr, fn))
+    return ("\n".join(out) + "\n").encode()
+
+
+def finish(relay, names_path, tty_out=None):
+    """the end of the child's stderr: its error block as the trap report (on a terminal, the main screen given back
+    first), or as wasmtime wrote it"""
+    block = relay.close()
+    if not block:
+        return
+    report = trap_report(block, list(relay.recent) if tty_out is not None else [], names_path)
+    if tty_out is not None:
+        try:
+            os.write(tty_out, LEAVE_SCREEN)
+        except OSError:
+            pass
+    write_all(2, report if report is not None else block)
+
+
+def write_all(fd, data):
+    while data:
+        try:
+            n = os.write(fd, data)
+        except InterruptedError:
+            continue
+        except OSError:
+            return
+        data = data[n:]
+
+
+def run_plain(cmd, names_path):
+    """off a terminal: wasmtime with stdin and stdout as they are, its stderr relayed (the error block held for the
+    trap report); the child's exit code"""
+    try:
+        child = subprocess.Popen(cmd, stdin=None, stdout=None, stderr=subprocess.PIPE)
+    except OSError as e:
+        sys.stderr.write("vs-term: cannot run %s: %s\n" % (cmd[0], e))
+        return 127
+
+    def forward(signum, _frame):
+        if child.poll() is None:
+            child.send_signal(signum)
+    for s in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(s, forward)
+    signal.signal(signal.SIGINT, lambda _s, _f: None)   # a terminal's C-c reaches the child itself (one process group)
+    relay = StderrRelay(lambda b: write_all(2, b))
+    fd = child.stderr.fileno()
+    while True:
+        data = os.read(fd, 65536)
+        if not data:
+            break
+        relay.feed(data)
+    rc = child.wait()
+    finish(relay, names_path)
+    return rc if rc >= 0 else 128 - rc
+
+
+def run_raw(cmd, tty_in, tty_out, relay):
+    saved = termios.tcgetattr(tty_in)
+    rows, cols = winsize(tty_out)
+    cmd = cmd[:2] + ["--env", "VS_TERM=raw", "--env", "COLUMNS=%d" % cols, "--env", "LINES=%d" % rows] + cmd[2:]
+    sig_r, sig_w = os.pipe()
+    os.set_blocking(sig_w, False)
+    os.set_blocking(sig_r, False)
+    pending_signals = []
+
+    def on_signal(signum, _frame):
+        pending_signals.append(signum)
+        try:
+            os.write(sig_w, b"s")
+        except OSError:
+            pass
+
+    def restore():
+        try:
+            termios.tcsetattr(tty_in, termios.TCSAFLUSH, saved)
+            os.write(tty_out, b"\x1b[?2004l")  # a guest that died mid-line left bracketed paste on
+        except OSError:
+            pass
+
+    child = None
+    try:
+        termios.tcsetattr(tty_in, termios.TCSAFLUSH, raw_attrs(saved))
+        child = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=None, stderr=subprocess.PIPE, close_fds=True)
+        child_in = child.stdin.fileno()
+        os.set_blocking(child_in, False)
+        child_err = child.stderr.fileno()   # relayed to the terminal as it arrives; wasmtime's error block held
+        os.set_blocking(child_err, False)
+        err_open = True
+        pump = Pump(child, tty_in, tty_out)
+        for s in (signal.SIGWINCH, signal.SIGINT, signal.SIGTERM, signal.SIGHUP, signal.SIGTSTP, signal.SIGCONT,
+                  signal.SIGCHLD, signal.SIGQUIT):
+            signal.signal(s, on_signal)
+        while True:
+            for s in pending_signals[:]:
+                pending_signals.remove(s)
+                if s == signal.SIGWINCH:
+                    pump.resize()
+                elif s in (signal.SIGINT, signal.SIGQUIT):
+                    pump.event(b"\x03")
+                elif s in (signal.SIGTERM, signal.SIGHUP):
+                    child.terminate()
+                    restore()
+                    try:
+                        child.wait(timeout=2)
+                    except subprocess.TimeoutExpired:
+                        child.kill()
+                    return 128 + s
+                elif s == signal.SIGTSTP:
+                    restore()
+                    signal.signal(signal.SIGTSTP, signal.SIG_DFL)
+                    os.kill(os.getpid(), signal.SIGTSTP)   # stops here until SIGCONT
+                    signal.signal(signal.SIGTSTP, on_signal)
+                    termios.tcsetattr(tty_in, termios.TCSAFLUSH, raw_attrs(saved))
+                    pump.resize()
+                elif s == signal.SIGCONT:
+                    termios.tcsetattr(tty_in, termios.TCSAFLUSH, raw_attrs(saved))
+                    pump.resize()
+            rc = child.poll()
+            if rc is not None:
+                if err_open:
+                    drain(child_err, relay)   # the child is gone: the rest of its stderr is the error block, if any
+                return rc if rc >= 0 else 128 - rc
+            if pump.deferred_since is not None and time.monotonic() - pump.deferred_since > DEFER_LIMIT:
+                pump.flush_events(force=True)
+            rlist = [sig_r] + ([tty_in] if pump.stdin_open else []) + ([child_err] if err_open else [])
+            wlist = [child_in] if pump.out and not child.stdin.closed else []
+            timeout = DEFER_LIMIT if pump.deferred_since is not None else 0.5
+            try:
+                r, w, _ = select.select(rlist, wlist, [], timeout)
+            except InterruptedError:
+                continue
+            if sig_r in r:
+                try:
+                    os.read(sig_r, 64)
+                except BlockingIOError:
+                    pass
+            if err_open and child_err in r:
+                try:
+                    data = os.read(child_err, 65536)
+                except BlockingIOError:
+                    data = None
+                if data:
+                    relay.feed(data)
+                elif data is not None:
+                    err_open = False
+            if tty_in in r:
+                try:
+                    data = os.read(tty_in, 4096)
+                except OSError as e:
+                    data = b"" if e.errno == errno.EIO else None
+                if not data:
+                    pump.stdin_open = False      # the terminal hung up: end of input for the guest
+                    pump.out.clear()
+                    child.stdin.close()
+                else:
+                    pump.out += data
+                    pump.note_forwarded(data)
+                    pump.flush_events()
+            if child_in in w and pump.out and not child.stdin.closed:
+                try:
+                    n = os.write(child_in, pump.out)
+                    del pump.out[:n]
+                except BlockingIOError:
+                    pass
+                except BrokenPipeError:
+                    pump.out.clear()
+    finally:
+        restore()
+        if child is not None and child.poll() is None:
+            child.kill()
+            child.wait()
+
+
+def drain(fd, relay):
+    """every byte left on the child's stderr, to its end, into the relay"""
+    os.set_blocking(fd, True)
+    while True:
+        try:
+            data = os.read(fd, 65536)
+        except InterruptedError:
+            continue
+        except OSError:
+            return
+        if not data:
+            return
+        relay.feed(data)
+
+
+# ── the vs.host bridge (--bridge) ───────────────────────────────────────────────────────────────────────────────────
+# vs/src/vs/host.vs is the program's side. The program's op leaves on its stdout as one frame
+#     ESC _ vshost SP <json [rid-or-null, family, verb, arg …]> ESC \
+# and an answer or an event returns on its stdin as one JSON line ({"t":"ans","r":rid,"v":value} or "error":why).
+# This host decides nothing: each op is one platform call — a socket call, an HTTP request, a timer — and its answer
+# the call's result. It never blocks: sockets are non-blocking and watched by one selector; a connect and a fetch run
+# on worker threads and wake the loop through a pipe.
+
+FRAME_OPEN = b"\x1b_vshost "
+FRAME_CLOSE = b"\x1b\\"
+
+
+class FrameCutter:
+    """a program's stdout cut into frames: feed(bytes) -> (passthrough bytes, [frame json text …]); a frame split
+    across reads waits for its end, and so does a partial opener at the end of the data"""
+
+    def __init__(self):
+        self.buf = b""
+
+    def feed(self, data):
+        self.buf += data
+        out, frames = bytearray(), []
+        while True:
+            i = self.buf.find(FRAME_OPEN)
+            if i < 0:
+                # keep a tail that could be the start of an opener
+                keep = 0
+                for k in range(min(len(FRAME_OPEN) - 1, len(self.buf)), 0, -1):
+                    if FRAME_OPEN.startswith(self.buf[-k:]):
+                        keep = k
+                        break
+                out += self.buf[:len(self.buf) - keep]
+                self.buf = self.buf[len(self.buf) - keep:]
+                return bytes(out), frames
+            out += self.buf[:i]
+            j = self.buf.find(FRAME_CLOSE, i + len(FRAME_OPEN))
+            if j < 0:
+                self.buf = self.buf[i:]
+                return bytes(out), frames
+            frames.append(self.buf[i + len(FRAME_OPEN):j].decode("utf-8", "replace"))
+            self.buf = self.buf[j + len(FRAME_CLOSE):]
+
+
+class Bridge:
+    """the host side of vs.host for a wasmtime child: ops in, answers out, sockets and timers in one selector"""
+
+    FAMILIES = ("net", "fetch", "timer")
+
+    def __init__(self, child, write_out):
+        self.child, self.write_out = child, write_out
+        self.sel = selectors.DefaultSelector()
+        self.wake_r, self.wake_w = os.pipe()
+        os.set_blocking(self.wake_r, False)
+        self.sel.register(self.wake_r, selectors.EVENT_READ, ("wake", None))
+        self.done = collections.deque()          # (rid, message) posted by worker threads
+        self.to_child = bytearray()
+        self.child_in = child.stdin.fileno()
+        os.set_blocking(self.child_in, False)
+        self.child_in_open = True
+        self.next_h = 3
+        self.socks = {}                          # handle -> socket
+        self.listening = set()
+        self.accepts = {}                        # listener handle -> [rid …]
+        self.reads = {}                          # conn handle -> [(rid, max, enc) …]
+        self.writes = {}                         # conn handle -> [[rid, bytearray] …]
+        self.timers = []                         # heap of (deadline, seq, rid)
+        self.seq = 0
+        self.timer_waits = 0                     # `timer wait`s answered (`timer count`, L15 C24's proof the op served the wait)
+        self.cutter = FrameCutter()
+
+    # ── answers ──
+    def reply(self, rid, v=None, error=None):
+        m = {"t": "ans", "r": rid}
+        if error is not None:
+            m["error"] = str(error)
+        else:
+            m["v"] = v
+        self.send(m)
+
+    def send(self, m):
+        if not self.child_in_open:
+            return
+        self.to_child += (json.dumps(m, separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
+        self.update_child_in()
+
+    def update_child_in(self):
+        try:
+            self.sel.unregister(self.child_in)
+        except (KeyError, ValueError):
+            pass
+        if self.child_in_open and self.to_child:
+            self.sel.register(self.child_in, selectors.EVENT_WRITE, ("child_in", None))
+
+    def post(self, rid, v=None, error=None):
+        """from a worker thread: an answer for the loop to send"""
+        self.done.append((rid, v, error))
+        try:
+            os.write(self.wake_w, b"x")
+        except OSError:
+            pass
+
+    # ── frames in ──
+    def on_stdout(self, data):
+        out, frames = self.cutter.feed(data)
+        if out:
+            self.write_out(out)
+        for text in frames:
+            try:
+                op = json.loads(text)
+            except ValueError as e:
+                sys.stderr.write("vs-term: bad vshost frame (%s): %.80s\n" % (e, text))
+                continue
+            self.dispatch(op)
+
+    def dispatch(self, op):
+        rid, family, verb, args = op[0], op[1], op[2], op[3:]
+        fn = getattr(self, "op_%s_%s" % (family, verb), None)
+        if fn is None:
+            if rid is not None:
+                self.reply(rid, error="no op %s/%s" % (family, verb))
+            return
+        try:
+            fn(rid, *args)
+        except Exception as e:  # an op's failure is its answer, never a crash of the host
+            if rid is not None:
+                self.reply(rid, error="%s: %s" % (type(e).__name__, e))
+
+    # ── net ──
+    def new_handle(self, sock):
+        h = self.next_h
+        self.next_h += 1
+        self.socks[h] = sock
+        sock.setblocking(False)
+        return h
+
+    def op_net_listen(self, rid, host, port):
+        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        s.bind((host, int(port)))
+        s.listen(128)
+        h = self.new_handle(s)
+        self.listening.add(h)
+        self.reply(rid, {"h": h, "port": s.getsockname()[1]})
+
+    def op_net_accept(self, rid, h):
+        if h not in self.listening:
+            return self.reply(rid, error="not a listener: %s" % h)
+        self.accepts.setdefault(h, []).append(rid)
+        self.watch(h)
+
+    def op_net_connect(self, rid, host, port):
+        def work():
+            try:
+                s = socket.create_connection((host, int(port)), timeout=30)
+                self.post(rid, ("connected", s))
+            except OSError as e:
+                self.post(rid, error="%s: %s" % (type(e).__name__, e))
+        threading.Thread(target=work, daemon=True).start()
+
+    def op_net_read(self, rid, h, mx, enc):
+        if h not in self.socks or h in self.listening:
+            return self.reply(rid, error="not a connection: %s" % h)
+        self.reads.setdefault(h, []).append((rid, int(mx), enc))
+        self.watch(h)
+
+    def op_net_write(self, rid, h, data, enc):
+        if h not in self.socks or h in self.listening:
+            return self.reply(rid, error="not a connection: %s" % h)
+        raw = base64.b64decode(data) if enc == "b64" else data.encode("utf-8")
+        self.writes.setdefault(h, []).append([rid, bytearray(raw), len(raw)])
+        self.watch(h)
+
+    def op_net_close(self, rid, h):
+        s = self.socks.pop(h, None)
+        if s is None:
+            return self.reply(rid, error="not open: %s" % h) if rid is not None else None
+        try:
+            self.sel.unregister(s)
+        except (KeyError, ValueError):
+            pass
+        s.close()
+        self.listening.discard(h)
+        for r in self.accepts.pop(h, []) + [r for r, _, _ in self.reads.pop(h, [])]:
+            self.reply(r, error="closed")
+        for r, _, _ in self.writes.pop(h, []):
+            self.reply(r, error="closed")
+        if rid is not None:
+            self.reply(rid, True)
+
+    def watch(self, h):
+        """the selector's interest in socket h: read while a read or accept waits, write while a write is queued"""
+        s = self.socks.get(h)
+        if s is None:
+            return
+        ev = 0
+        if self.accepts.get(h) or self.reads.get(h):
+            ev |= selectors.EVENT_READ
+        if self.writes.get(h):
+            ev |= selectors.EVENT_WRITE
+        try:
+            self.sel.unregister(s)
+        except (KeyError, ValueError):
+            pass
+        if ev:
+            self.sel.register(s, ev, ("sock", h))
+
+    def on_sock(self, h, mask):
+        s = self.socks.get(h)
+        if s is None:
+            return
+        if mask & selectors.EVENT_READ:
+            if h in self.listening:
+                while self.accepts.get(h):
+                    try:
+                        c, _ = s.accept()
+                    except (BlockingIOError, InterruptedError):
+                        break
+                    self.reply(self.accepts[h].pop(0), self.new_handle(c))
+            else:
+                q = self.reads.get(h)
+                if q:
+                    rid, mx, enc = q[0]
+                    try:
+                        data = s.recv(mx)
+                    except (BlockingIOError, InterruptedError):
+                        data = None
+                    except OSError as e:
+                        q.pop(0)
+                        self.reply(rid, error="%s: %s" % (type(e).__name__, e))
+                        data = None
+                    else:
+                        q.pop(0)
+                        if data == b"":
+                            self.reply(rid, {"data": "", "eof": True})
+                        else:
+                            self.reply(rid, {"data": base64.b64encode(data).decode("ascii") if enc == "b64"
+                                             else data.decode("utf-8", "replace"), "eof": False})
+        if mask & selectors.EVENT_WRITE:
+            q = self.writes.get(h)
+            while q:
+                rid, buf, total = q[0]
+                try:
+                    n = s.send(buf)
+                except (BlockingIOError, InterruptedError):
+                    break
+                except OSError as e:
+                    q.pop(0)
+                    self.reply(rid, error="%s: %s" % (type(e).__name__, e))
+                    continue
+                del buf[:n]
+                if buf:
+                    break
+                q.pop(0)
+                self.reply(rid, total)
+        self.watch(h)
+
+    # ── fetch ──
+    def op_fetch_get(self, rid, url, method, headers, body, enc=None, cf=None, benc=None):   # cf: Cloudflare's fetch option; this host has none and ignores it; benc "b64": the body is base64 text of the bytes to send
+        def work():
+            try:
+                data = (base64.b64decode(body) if benc == "b64" else body.encode("utf-8")) if body is not None else None
+                hs = dict(headers or {})
+                # a User-Agent of this host's own when the program sends none: Cloudflare answers urllib's default
+                # (Python-urllib/3.x) with 403 on a zone with bot checks (MEASURED 2026-10-26: a deployed broker's
+                # /presign 200 under curl, 403 as Python-urllib/3.13)
+                if not any(k.lower() == "user-agent" for k in hs):
+                    hs["User-Agent"] = "vs-term"
+                req = urllib.request.Request(url, data=data, method=method, headers=hs)
+                try:
+                    r = urllib.request.urlopen(req, timeout=30)
+                except urllib.error.HTTPError as e:   # a 4xx or 5xx is an answer
+                    r = e
+                payload = r.read()
+                self.post(rid, {"status": r.status if hasattr(r, "status") else r.code,
+                                "headers": {k.lower(): v for k, v in r.headers.items()},
+                                "body": base64.b64encode(payload).decode("ascii") if enc == "b64"
+                                else payload.decode("utf-8", "replace")})
+            except Exception as e:
+                self.post(rid, error="%s: %s" % (type(e).__name__, getattr(e, "reason", e)))
+        threading.Thread(target=work, daemon=True).start()
+
+    # ── timer ──
+    def op_timer_wait(self, rid, ms):
+        self.seq += 1
+        heapq.heappush(self.timers, (time.monotonic() + float(ms) / 1000.0, self.seq, rid))
+
+    def op_timer_count(self, rid):
+        self.reply(rid, self.timer_waits)
+
+    # ── the loop ──
+    def on_wake(self):
+        try:
+            os.read(self.wake_r, 4096)
+        except BlockingIOError:
+            pass
+        while self.done:
+            rid, v, error = self.done.popleft()
+            if error is not None:
+                self.reply(rid, error=error)
+            elif isinstance(v, tuple) and v and v[0] == "connected":
+                self.reply(rid, self.new_handle(v[1]))
+            else:
+                self.reply(rid, v)
+
+    def run(self, stderr_relay):
+        out_fd, err_fd = self.child.stdout.fileno(), self.child.stderr.fileno()
+        for fd in (out_fd, err_fd):
+            os.set_blocking(fd, False)
+        self.sel.register(out_fd, selectors.EVENT_READ, ("out", None))
+        self.sel.register(err_fd, selectors.EVENT_READ, ("err", None))
+        open_fds = {out_fd, err_fd}
+        relay = stderr_relay
+        while open_fds:
+            timeout = None
+            if self.timers:
+                timeout = max(0.0, self.timers[0][0] - time.monotonic())
+            for key, mask in self.sel.select(timeout):
+                kind, h = key.data
+                if kind == "out" or kind == "err":
+                    try:
+                        data = os.read(key.fd, 65536)
+                    except BlockingIOError:
+                        continue
+                    if not data:
+                        self.sel.unregister(key.fd)
+                        open_fds.discard(key.fd)
+                    elif kind == "out":
+                        self.on_stdout(data)
+                    else:
+                        relay.feed(data)
+                elif kind == "wake":
+                    self.on_wake()
+                elif kind == "sock":
+                    self.on_sock(h, mask)
+                elif kind == "child_in":
+                    try:
+                        n = os.write(self.child_in, self.to_child)
+                        del self.to_child[:n]
+                    except BlockingIOError:
+                        pass
+                    except BrokenPipeError:
+                        self.to_child.clear()
+                        self.child_in_open = False
+                    self.update_child_in()
+            now = time.monotonic()
+            while self.timers and self.timers[0][0] <= now:
+                self.timer_waits += 1
+                self.reply(heapq.heappop(self.timers)[2], True)
+        # the program is gone
+        for s in list(self.socks.values()):
+            try:
+                s.close()
+            except OSError:
+                pass
+
+
+def run_bridge(cmd, names_path):
+    """under --bridge: the child's stdin and stdout are this host's (the bridge's frames and answers; other stdout
+    bytes pass through), its stderr is relayed with the trap report as everywhere; the child's exit code"""
+    try:
+        child = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                 close_fds=True)
+    except OSError as e:
+        sys.stderr.write("vs-term: cannot run %s: %s\n" % (cmd[0], e))
+        return 127
+
+    def forward(signum, _frame):
+        if child.poll() is None:
+            child.send_signal(signum)
+    for s in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT):
+        signal.signal(s, forward)
+    relay = StderrRelay(lambda b: write_all(2, b))
+    bridge = Bridge(child, lambda b: write_all(1, b))
+    bridge.run(relay)
+    rc = child.wait()
+    finish(relay, names_path)
+    return rc if rc >= 0 else 128 - rc
+
+
+def default_names(program):
+    """the names file beside a program: <stem>.names (a debug copy, <stem>.debug.wasm, carries <stem>'s names)"""
+    stem = program[:-5] if program.endswith(".wasm") else os.path.splitext(program)[0]
+    if stem.endswith(".debug"):
+        stem = stem[:-6]
+    return stem + ".names"
+
+
+def main():
+    dirs, envs, wasmtime, names, plain, bridge, program, args = parse_args(sys.argv[1:])
+    if not os.path.exists(program):
+        usage("no such file: %s" % program)
+    if program.endswith(".vs"):
+        program = compile_vs(program)
+    if names is None:
+        names = default_names(program)
+    cmd = [wasmtime, "run"] + ARTIFACT_FLAGS + (inline_flags("serve") if bridge else [])
+    for d in dirs:
+        cmd += ["--dir", d]
+    for e in envs:
+        cmd += ["--env", e]
+    if bridge:
+        cmd += ["--env", "VS_HOST=wasmtime", "--env", "VS_HOST_OPS=" + ",".join(Bridge.FAMILIES)]
+    cmd += [program] + args
+    if bridge:
+        sys.exit(run_bridge(cmd, names))
+    if plain or not (os.isatty(0) and os.isatty(1)):
+        sys.exit(run_plain(cmd, names))
+    relay = StderrRelay(lambda b: write_all(2, b))
+    try:
+        rc = run_raw(cmd, 0, 1, relay)
+    except FileNotFoundError as e:
+        sys.stderr.write("vs-term: cannot run %s: %s\n" % (cmd[0], e))
+        sys.exit(127)
+    finish(relay, names, 1)
+    sys.exit(rc)
+
+
+if __name__ == "__main__":
+    main()

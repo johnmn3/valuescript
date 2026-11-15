@@ -1,0 +1,4 @@
+vs.core/prog-h-agent-cast
+vs.core/prog-h-atom-meta-assoc!
+vs.core/rt-nil
+vs.macros/defn-core

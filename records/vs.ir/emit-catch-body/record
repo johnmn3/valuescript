@@ -1,0 +1,9 @@
+vs-record 1
+name vs.ir/emit-catch-body
+source src/vs/ir.vs
+span sha256:9b02af564bf81380c9b54df41434ae97213608b239554b2e6b1e30fe305c5880 56
+module fn fn.wasm sha256:44861468a591fc9552630d66580681e92ab8bdc206012fa096d0354b54860adc 367 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.ir/vs-emit-ir-inner"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

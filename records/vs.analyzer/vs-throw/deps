@@ -1,0 +1,5 @@
+form-nth
+vs.analyzer/make-throw-node
+vs.analyzer/vs-analyze
+vs.analyzer/vs-child-opts
+vs.macros/defn-core

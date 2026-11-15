@@ -1,0 +1,7 @@
+vs.analyzer/cljs-let-defs-form
+vs.analyzer/cljs-let-defs?
+vs.analyzer/cljs-lowering?
+vs.analyzer/vs-analyze
+vs.analyzer/vs-let-core
+vs.macros/and-core
+vs.macros/defn-core

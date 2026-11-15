@@ -1,0 +1,5 @@
++
+vs.jit.wasm-builder/-WBST-TK
+vs.jit.wasm-builder/frame-create
+vs.jit.wasm-builder/frame-set-slot-int
+vs.macros/defn-core

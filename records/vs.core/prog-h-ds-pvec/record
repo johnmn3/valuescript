@@ -1,0 +1,61 @@
+vs-record 1
+name vs.core/prog-h-ds-pvec
+source src/vs/core.vs
+span sha256:025a53799db15527ffa0141e8d3e2d9150cb9c91ef79e396ee850e969a289cc7 1572
+module fn fn.wasm sha256:9cee81a7e69952781128f4567c53643d5023832cbbb175274fe8612f077eca39 3287 kind=1
+module clo-59c5ed91bd92dfd5 clo-59c5ed91bd92dfd5.wasm sha256:5de4d3dcf2b64bfff7142c31dc7e287362adb69f620259c04364505322c3234f 403 kind=1 cid=clo-59c5ed91bd92dfd5 capc=0 argc=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vec__"
+leaf fn 2 "vs.core/rt-str1"
+leaf fn 3 "vs.core/rt-gensym-next"
+leaf fn 4 "vs.core/rt-scat"
+leaf fn 5 "vs.core/rt-mksym2"
+leaf fn 6 "seq__"
+leaf fn 7 "first__"
+leaf fn 8 "clo-59c5ed91bd92dfd5"
+leaf fn 9 "vs.core/rt-lazy?"
+leaf fn 10 "vs.core/rt-lzv"
+leaf fn 11 "vs.core/rt-nil?"
+leaf fn 12 "vs.core/rt-cell?"
+leaf fn 13 "vs.core/rt-cell-first"
+leaf fn 14 "vs.core/rt-call1"
+leaf fn 15 "vs.core/rt-truthy?"
+leaf fn 16 "vs.core/rt-cell-rest"
+leaf fn 17 "vs.core/prog-h-hof-some-items"
+leaf fn 18 "vs.core/rt-vconj"
+leaf fn 19 "clojure.core"
+leaf fn 20 "seq"
+leaf fn 21 "vs.core/rt-accnew"
+leaf fn 22 "vs.core/rt-accpush"
+leaf fn 23 "vs.core/rt-acclist"
+leaf fn 24 "vs.core/prog--seq"
+leaf fn 25 "vs.core/prog--first"
+leaf fn 26 "&"
+leaf fn 27 "values-equal"
+leaf fn 28 "vs.core/prog--next"
+leaf fn 29 "vs.core/prog-h-ds-pb"
+leaf fn 30 "\x02:as"
+leaf fn 31 "vs.core/rt-map0"
+leaf fn 32 "\x02:vs-type"
+leaf fn 33 "java.lang.Exception"
+leaf fn 34 "vs.core/rt-passoc"
+leaf fn 35 "\x02:message"
+leaf fn 36 "Unsupported binding form, only :as can follow & parameter"
+leaf fn 37 "throw-error"
+leaf fn 38 "first"
+leaf fn 39 "next"
+leaf fn 40 "nth"
+leaf clo-59c5ed91bd92dfd5 0 "vs.core/rt-nil"
+leaf clo-59c5ed91bd92dfd5 1 "&"
+leaf clo-59c5ed91bd92dfd5 2 "vs.core/rt-mksym2"
+leaf clo-59c5ed91bd92dfd5 3 "values-equal"
+inline vs.core/prog--gensym--1
+inline vs.core/prog--list--2
+inline vs.core/prog--list--4
+inline vs.core/prog--nnext
+inline vs.core/prog--some
+inline vs.core/prog-h-ds-amp?
+inline vs.core/prog-h-ds-sym
+inline vs.core/prog-h-throwable
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

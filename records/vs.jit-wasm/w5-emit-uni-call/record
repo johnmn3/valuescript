@@ -1,0 +1,124 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-uni-call
+source src/vs/jit_wasm.vs
+span sha256:b61df6f97ae5f9e656071ad649e1ad48bd7f90904d60d677cbbffa35c1c4a5c0 20007
+module fn fn.wasm sha256:d01ea55e18caea0d7cc77ba018ff404fd8848fa281c09a0bd80474166753d8d4 15034 kind=1
+leaf fn 0 "vs.jit-wasm/-wcoff"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/uni-callee-name"
+leaf fn 5 "vs.jit-wasm/-wcnm"
+leaf fn 6 "less-or-equal"
+leaf fn 7 "vs.jit-wasm/wcall-fi"
+leaf fn 8 "greater-or-equal"
+leaf fn 9 "fn"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.jit-wasm/w5-emit-rung"
+leaf fn 12 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 13 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 15 "vs.jit-wasm/emit-gap"
+leaf fn 16 "str"
+leaf fn 17 "greater-than"
+leaf fn 18 "vs.jit-wasm/w5-env-get"
+leaf fn 19 "less-than"
+leaf fn 20 "vs.jit-wasm/w5-emit-str-runs"
+leaf fn 21 "js-obj"
+leaf fn 22 "vs.jit-wasm/w5-emit-jsobj-fold"
+leaf fn 23 "vs.jit.wasm-builder/i32-const"
+leaf fn 24 "vs.jit-wasm/w5-emit-spread"
+leaf fn 25 "vs.jit-wasm/uni-predcall-kind"
+leaf fn 26 "vs.jit-wasm/uni-predcall-field-off"
+leaf fn 27 "vs.jit-wasm/uni-predcall-cap"
+leaf fn 28 "vs.jit-wasm/uni-predcall-fi"
+leaf fn 29 "vs.jit-wasm/uni-arrmap-kind"
+leaf fn 30 "vs.jit-wasm/w5-emit-arrmap"
+leaf fn 31 "vs.jit-wasm/anode-ctor-fi"
+leaf fn 32 "vs.jit-wasm/w5-anode-ctor-callee?"
+leaf fn 33 "vs.jit-wasm/w5-emit-anode-ctor"
+leaf fn 34 "vs.jit-wasm/w5-ir-ctor-callee?"
+leaf fn 35 "vs.jit-wasm/w5-emit-ir-ctor"
+leaf fn 36 "vs.jit-wasm/reader-ctor-fi"
+leaf fn 37 "reader-keyword"
+leaf fn 38 "reader-wrap-symbol"
+leaf fn 39 "reader-wrap-deref-await"
+leaf fn 40 "vs.jit-wasm/w5-emit-reader-ctor"
+leaf fn 41 "set-init"
+leaf fn 42 "vs.jit-wasm/numbox-scratch"
+leaf fn 43 "vs.jit-wasm/w6-emit-host-operand-unboxed"
+leaf fn 44 "vs.jit.wasm-builder/local-tee"
+leaf fn 45 "vs.jit.wasm-builder/local-get"
+leaf fn 46 "vs.jit.wasm-builder/i32-add"
+leaf fn 47 "vs.jit-wasm/w5-sc-on?"
+leaf fn 48 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 49 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf fn 50 "frame-slot-int"
+leaf fn 51 "frame-slot-offset"
+leaf fn 52 "frame-slot-string"
+leaf fn 53 "vs.jit-wasm/w6z-emit-frame-slot-addr"
+leaf fn 54 "vs.jit.wasm-builder/i32-load"
+leaf fn 55 "frame-set-slot-int"
+leaf fn 56 "frame-set-slot-offset"
+leaf fn 57 "frame-set-slot-string"
+leaf fn 58 "vs.jit-wasm/w5-scb"
+leaf fn 59 "vs.jit-wasm/w5-ah-base"
+leaf fn 60 "vs.jit-wasm/w5-ah-k"
+leaf fn 61 "vs.jit-wasm/w5-sc-need"
+leaf fn 62 "kind"
+leaf fn 63 "value"
+leaf fn 64 "vs.jit.wasm-builder/i32-shl"
+leaf fn 65 "vs.jit-wasm/w5-value-mt"
+leaf fn 66 "vs.jit-wasm/w6z-emit-frame-store-off"
+leaf fn 67 "frame-count"
+leaf fn 68 "vs.jit-wasm/objmodel-arm-fi"
+leaf fn 69 "vs.jit-wasm/objmodel-arm-callee-p"
+leaf fn 70 "hash-map-has-arm"
+leaf fn 71 "hash-map-get-arm"
+leaf fn 72 "vector-get-arm"
+leaf fn 73 "vector-nth-arm"
+leaf fn 74 "conj-slab-arm"
+leaf fn 75 "vs.jit-wasm/w5-emit-objmodel-arm"
+leaf fn 76 "vs.jit-wasm/corename-fi"
+leaf fn 77 "core-name"
+leaf fn 78 "jit-core-name"
+leaf fn 79 "core-id?"
+leaf fn 80 "jit-core-id?"
+leaf fn 81 "vs.jit-wasm/unintern-fi"
+leaf fn 82 "unintern"
+leaf fn 83 "jit-unintern"
+leaf fn 84 "vs.jit-wasm/w5-emit-unintern-arm"
+leaf fn 85 "vs.jit-wasm/wu-fi-d5"
+leaf fn 86 "vs.jit-wasm/wu-fi-d6"
+leaf fn 87 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 88 "vs.jit-wasm/w6-mt-host"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-fn-node
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/ir-lit-kind
+inline vs.jit-wasm/w5-corename-callee?
+inline vs.jit-wasm/w5-emit-as
+inline vs.jit-wasm/w5-emit-corename-arm
+inline vs.jit-wasm/w5-emit-dcall
+inline vs.jit-wasm/w5-i32-scratch
+inline vs.jit-wasm/w5-objmodel-arm-argc-ok?
+inline vs.jit-wasm/w5-reader-ctor-callee?
+inline vs.jit-wasm/w5-sc-base
+inline vs.jit-wasm/w5-sc-depth
+inline vs.jit-wasm/w5-sc-fi-store
+inline vs.jit-wasm/w5-unintern-callee?
+inline vs.jit-wasm/w5-wide-fi-d
+inline vs.jit-wasm/w5-wide-jsobj?
+inline vs.jit-wasm/w6-emit-host-operand
+inline vs.jit-wasm/w6-mt-host
+inline vs.jit-wasm/wasm-buffer-put-byte
+inline vs.jit-wasm/wu-fi-d0
+inline vs.jit-wasm/wu-fi-d1
+inline vs.jit-wasm/wu-fi-d2
+inline vs.jit-wasm/wu-fi-d3
+inline vs.jit-wasm/wu-fi-d4
+inline vs.jit-wasm/wu-fi-vc
+inline vs.jit-wasm/wu-fi-vj
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

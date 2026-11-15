@@ -1,0 +1,48 @@
+# ValueScript
+
+A Clojure-dialect language compiled to WebAssembly by a compiler written in itself. The whole language — reader,
+analyzer, IR, macros, the wasm emitter, `vs.core`, the runtime — is one WASI module, `valuescript.wasm`, that runs under
+`wasmtime` with no host but WASI. Programs compile to standalone WASI modules linked over a minimal core.
+
+```
+vs -e '(println (+ 1 2))'      # 3
+vs compile hello.vs            # hello.wasm, a standalone WASI module
+vs test                        # the .vs suite
+```
+
+## Documentation
+
+| | |
+|---|---|
+| [`docs/build.md`](./docs/build.md) | prerequisites, the CLI, rebuilding the artifact (the by-form build), sizes |
+| [`docs/architecture.md`](./docs/architecture.md) | the corpus, the kernel, the template cut, the by-form build and THE LINK, the builder and the core, the slab |
+| [`docs/semantics.md`](./docs/semantics.md) | where the language chooses between Clojure's hosts: the bit operations (32-bit words, every call shape alike), transients (in place for vectors, maps and sets), and what an atom's write releases with no garbage collector (the escape mark, statement `swap!`s, the write window) |
+| [`docs/abi.md`](./docs/abi.md) | exports, imports and memory, the builder's verbs, the symbol table and the files beside each artifact, a program's files, bytes, the invariants |
+| [`docs/import-dag.md`](./docs/import-dag.md) | the kernel's import layers (the memory ← `kernel.wasm` ← `runtime.wasm` ← the kernel WATs ← the corpus ← `boot.wat`, the driver) with their measured edges, the six corpus upcalls the tree keeps and why, the toolchain's feature floor |
+| [`docs/testing.md`](./docs/testing.md) | the `.vs` suite, the gate battery, freshness, the CLI self-test, the toolchain checks, the self-hosting proof |
+| [`toolchain/README.md`](./toolchain/README.md) | the build toolchain's `.vs` programs, the wasm reader and its fact format |
+
+## Layout
+
+```
+vs/
+  bin/vs                          the CLI: spawns scripts/vs-wasm-leg
+  src/vs/*.vs                     the compiler and vs.core (the corpus files, docs/build.md), and the language's libraries
+  src/vs/kernel/wasm/             the runtime: hand-written WAT, kernel .vs sources, and the committed artifacts
+                                  (valuescript.wasm, valuescript-core.wasm, their .symtab / .names / .manifest.json)
+  src/vs/toolchain/               the toolchain's libraries (wasm reader, bake, manifest, seal, sha256, …)
+  toolchain/                      the toolchain's programs: byform-link, byform-land, bake-cut, the records drivers, their fixtures
+  scripts/                        the launcher, the gates, the independent checkers (scripts/the-link/)
+  test/                           the .vs suite (test/vs/, test/src-editing/) and its fixtures
+```
+
+## The numbers
+
+| | |
+|---|---|
+| `valuescript.wasm` (builder) | 2,152,212 B — the by-form build of the corpus at `4d1ff0ab4` |
+| `valuescript-core.wasm` (core) | 759,322 B — 1.52× the ~0.5 MB floor of a runtime |
+| imports | 13, all `wasi_snapshot_preview1` |
+| exports | `memory`, `_start` |
+| the suite | `files=91 pass=91 fail=0 walled=0` |
+| JavaScript under `src/vs` | 0 files, 0 bridges |

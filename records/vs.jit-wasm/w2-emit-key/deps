@@ -1,0 +1,8 @@
+=
+vs.jit-wasm/emit-gap
+vs.jit-wasm/emit-ir-node
+vs.jit-wasm/expr-machine-type
+vs.jit-wasm/w2-str-lit?
+vs.jit-wasm/w5-env-empty
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core

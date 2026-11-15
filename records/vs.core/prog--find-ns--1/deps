@@ -1,0 +1,5 @@
+vs.core/prog-h-ns-known?
+vs.core/prog-h-ns-sym
+vs.core/rt-nil
+vs.core/rt-ns-of
+vs.macros/defn-core

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/emit-wat-set
+source src/vs/jit_wasm.vs
+span sha256:3ac4bcac3f0493294ccf33e3546d43289a418f8fe64d0c3f01fdc4abd1590a23 575
+module fn fn.wasm sha256:757d93e0e73393e27ccbcedf74df7833835f379cd8a722411ff8a740288a4133 713 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 1 "items"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/w2-emit-key"
+leaf fn 5 "vs.jit.wasm-builder/i32-const"
+leaf fn 6 "\x02:emitted"
+inline vs.jit-wasm/ir-set-count
+inline vs.jit-wasm/set-item
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

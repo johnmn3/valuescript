@@ -1,0 +1,12 @@
++
+<
+vs.core/prog-h-demunge-at
+vs.core/prog-h-demunge-char
+vs.core/prog-h-str1
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-ssub
+vs.core/rt-str-byte?
+vs.core/rt-strlen
+vs.macros/defn-core

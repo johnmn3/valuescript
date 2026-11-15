@@ -1,0 +1,7 @@
+(case 3 1 :a 2 :b)
+(throw (UnsupportedOperationException.))
+(throw (IllegalArgumentException. "bad arg"))
+(throw (RuntimeException. (str "Key already present: " :k)))
+(throw (ex-info "boom" {:a 1}))
+(assert (= 1 2) "nope")
+(throw (IllegalStateException. (pr-str [1 "x"])))

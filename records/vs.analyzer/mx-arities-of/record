@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/mx-arities-of
+source src/vs/analyzer.vs
+span sha256:967b461c5a782d35b39755500cc5d6440fda8d38b3008b3b53e2ca95a1377280 761
+module fn fn.wasm sha256:2648ea03eb82cc5bf781870abf9dd92270e4ab26f4ca806f6dd9a834cf2e4fb3 2431 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "vs.analyzer/make-list"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "greater-than"
+inline vs.analyzer/mx-args1
+inline vs.analyzer/mx-args2
+inline vs.analyzer/mx-list-from
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

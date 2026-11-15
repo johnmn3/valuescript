@@ -1,0 +1,8 @@
+vs.core/rt-char-of-code
+vs.core/rt-drop-own
+vs.macros/defn-core
+vs.reader/cursor-advance-byte
+vs.reader/cursor-pos
+vs.reader/cursor-slice
+vs.reader/vs-advance-n
+vs.reader/vs-parse-radix

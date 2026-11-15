@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/prog-h-vfuture-resolve
+source src/vs/core.vs
+span sha256:86d7b393b2043160e07981759ff13c7f607eb49eeb7ef4356972961a3a202e82 151
+module fn fn.wasm sha256:abbb9d95674ee0525bd3e9af00914f5ae2b7c6ca92340700a8b9dfb1c2ce00db 552 kind=1
+leaf fn 0 "vs.core/prog-h-vfuture?"
+leaf fn 1 "vs.core/rt-nil"
+leaf fn 2 "vs.core/prog-h-vfuture-new"
+leaf fn 3 "vs.core/prog-h-vfuture-settle!"
+inline vs.core/prog-h-vfuture-done
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

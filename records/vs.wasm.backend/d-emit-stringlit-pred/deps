@@ -1,0 +1,6 @@
+vs.compiler-utils/dsl-list2
+vs.compiler-utils/dsl-list3
+vs.macros/defn-core
+vs.wasm.backend/d-host-operand
+vs.wasm.backend/guarded-pred
+vs.wasm.backend/sym-bytes

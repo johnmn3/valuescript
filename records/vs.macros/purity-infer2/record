@@ -1,0 +1,51 @@
+vs-record 1
+name vs.macros/purity-infer2
+source src/vs/macros.vs
+span sha256:2de602bfe08bd32d24b187c4da61cd94b7ce9abc28900a151d157bf345527429 3419
+module fn fn.wasm sha256:b7baa125658df0266b2dbfbd870c9b5cb2f37baabbfcdd1519e5118be9ee0efc 14889 kind=1
+leaf fn 0 "vs.macros/-strict-eq"
+leaf fn 1 "pure"
+leaf fn 2 "vs.form-runtime/isNumberForm"
+leaf fn 3 "vs.macros/purity-sym"
+leaf fn 4 "vs.form-runtime/isList"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.reader-host/isSet"
+leaf fn 7 "unknown"
+leaf fn 8 "vs.form-runtime/formCount"
+leaf fn 9 "vs.macros/-fnth"
+leaf fn 10 "vs.macros/purity-infer"
+leaf fn 11 "vs.macros/purity-join"
+leaf fn 12 "impure"
+leaf fn 13 "quote"
+leaf fn 14 "throw"
+leaf fn 15 "fn"
+leaf fn 16 "fn*"
+leaf fn 17 "vs.macros/purity-fn"
+leaf fn 18 "let"
+leaf fn 19 "loop"
+leaf fn 20 "binding"
+leaf fn 21 "when-let"
+leaf fn 22 "if-let"
+leaf fn 23 "when-some"
+leaf fn 24 "if-some"
+leaf fn 25 "vs.macros/purity-let"
+leaf fn 26 "do"
+leaf fn 27 "when"
+leaf fn 28 "when-not"
+leaf fn 29 "if"
+leaf fn 30 "cond"
+leaf fn 31 "condp"
+leaf fn 32 "case"
+leaf fn 33 "try"
+leaf fn 34 "recur"
+leaf fn 35 "def"
+leaf fn 36 "defn"
+leaf fn 37 "defn-"
+leaf fn 38 "vs.macros/purity-defn"
+leaf fn 39 "vs.macros/js-interop-sym?"
+inline vs.macros/-coll-form?
+inline vs.macros/-nil-or-bool?
+inline vs.macros/-val-eq
+inline vs.macros/purity-join-children
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,11 @@
++
+<
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-fnth
+vs.macros/-form-into
+vs.macros/-list2
+vs.macros/-make-list
+vs.macros/-vec2
+vs.macros/defn-core
+vs.macros/form-tail

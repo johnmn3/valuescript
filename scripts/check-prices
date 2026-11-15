@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+# check-prices — a build price is a ledger row or it is nothing. Reads:
+#   - vs/toolchain/prices.tsv, the ledger: every row has five tab-separated fields, a number of seconds (whole, or
+#     decimal for a sub-second leg — a measurement is never rounded to fit this parser), a YYYY-MM-DD date and a source
+#     naming a file of this repository that exists (a receipt a reader can open)
+#   - the procedure corpus — vs/docs/procedure.md whole, and the build-procedure pointer sections of root CLAUDE.md and
+#     root AGENTS.md: every duration written there ("~6 min", "45 s", "3.2 h", "8m13s") is a ledger reference
+#     `[price:<leg>]` instead, and every `[price:<leg>]` names a row
+# Prints one line per failure and `CHECK-PRICES: OK (<rows> rows, <refs> references)` or `CHECK-PRICES: FAILED`;
+# exit 0 / 1. A pre-commit gate (scripts/pre-commit-gates). Run as `python3 -I vs/scripts/check-prices`.
+import glob, os, re, sys
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(VS)
+LEDGER = os.path.join(VS, 'toolchain', 'prices.tsv')
+DURATION = re.compile(r'(?<![\w.:/-])~?\d[\d,.]*\s*(?:ms|s|sec|secs|seconds?|min|mins|minutes?|h|hr|hrs|hours?)\b'
+                      r'|\b\d+m\d+s\b|\b\d+h\d+m\b', re.I)
+REF = re.compile(r'\[price:([a-z0-9-]+)\]')
+# the pointer sections: from the heading to the next heading of the same or a higher level
+SECTIONS = [('CLAUDE.md', '### The build procedure'), ('AGENTS.md', '## The build procedure'),
+            ('AGENTS.md', '### The division, the collation flow, the landing')]
+bad = []
+
+
+def ledger():
+    rows = {}
+    for n, line in enumerate(open(LEDGER, encoding='utf-8'), 1):
+        if line.startswith('#') or not line.strip() or line.startswith('leg\t'):
+            continue
+        f = line.rstrip('\n').split('\t')
+        if len(f) != 5:
+            bad.append('prices.tsv:%d: %d fields, not 5' % (n, len(f))); continue
+        leg, secs, date, source, _ = f
+        if not re.fullmatch(r'\d+(?:\.\d+)?', secs):
+            bad.append('prices.tsv:%d: %s: seconds %r is not a number (whole or decimal)' % (n, leg, secs))
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
+            bad.append('prices.tsv:%d: %s: measured %r is not a date' % (n, leg, date))
+        names = re.findall(r'[\w./*-]+\.(?:md|txt|tsv|log)', source)
+        found = False
+        for name in names:
+            for base in ('', 'docs/port-gap-closure/coordination/reports/'):
+                found = found or bool(glob.glob(os.path.join(REPO, base + name)))
+        if not found:
+            bad.append('prices.tsv:%d: %s: no receipt in this repository (source %r names no file that exists)' % (n, leg, source))
+        if leg in rows:
+            bad.append('prices.tsv:%d: %s: a second row' % (n, leg))
+        rows[leg] = secs
+    return rows
+
+
+def corpus():
+    yield 'vs/docs/procedure.md', open(os.path.join(VS, 'docs', 'procedure.md'), encoding='utf-8').read().split('\n'), 1
+    for name, head in SECTIONS:
+        lines = open(os.path.join(REPO, name), encoding='utf-8').read().split('\n')
+        starts = [i for i, l in enumerate(lines) if l.startswith(head)]
+        if not starts:
+            bad.append('%s: no section %r (the build-procedure pointer)' % (name, head)); continue
+        i = starts[0]; level = len(head) - len(head.lstrip('#'))
+        j = next((k for k in range(i + 1, len(lines)) if re.match(r'#{1,%d} ' % level, lines[k])), len(lines))
+        yield name, lines[i:j], i + 1
+
+
+def main():
+    rows = ledger(); refs = 0
+    for name, lines, first in corpus():
+        fence = False
+        for k, line in enumerate(lines):
+            if line.startswith('```'):
+                fence = not fence
+            for leg in REF.findall(line):
+                refs += 1
+                if leg not in rows:
+                    bad.append('%s:%d: [price:%s] names no ledger row' % (name, first + k, leg))
+            for m in DURATION.finditer(REF.sub('', line)):
+                bad.append('%s:%d: a duration that is not a ledger reference: %r (write [price:<leg>])' % (name, first + k, m.group(0)))
+    for b in bad:
+        print(b)
+    print('CHECK-PRICES: ' + ('FAILED' if bad else 'OK (%d rows, %d references)' % (len(rows), refs)))
+    return 1 if bad else 0
+
+
+sys.exit(main())

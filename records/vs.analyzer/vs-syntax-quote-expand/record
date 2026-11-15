@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/vs-syntax-quote-expand
+source src/vs/analyzer.vs
+span sha256:88aa1ff1151fd8dd98afd8914ba7741df4ce90e34083e214adcbc0f8f4a21b14 97
+module fn fn.wasm sha256:80c25c1a98899f54d31aa3d8727ec105a048c6398e9c0c2c5093308b1f7ab8aa 394 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "vs.analyzer/sq-expand"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

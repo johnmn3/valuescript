@@ -1,0 +1,10 @@
+*
++
+-
+=
+vs.core/num-band
+vs.core/num-ushr
+vs.core/rt-floor-div
+vs.core/rt-scat
+vs.core/rt-ssub
+vs.macros/defn-core

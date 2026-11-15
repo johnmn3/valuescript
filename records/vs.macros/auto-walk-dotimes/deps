@@ -1,0 +1,16 @@
+<
+vs.form-runtime/formCount
+vs.form-runtime/isVector
+vs.macros/-acc-into
+vs.macros/-acc-push
+vs.macros/-acc1
+vs.macros/-acc2
+vs.macros/-auto-walk-range
+vs.macros/-fnth
+vs.macros/-make-list
+vs.macros/-make-vector
+vs.macros/-val-eq
+vs.macros/and-core
+vs.macros/auto-walk-form
+vs.macros/auto-walk-let
+vs.macros/defn-core

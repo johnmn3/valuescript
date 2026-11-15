@@ -1,0 +1,35 @@
+vs-record 1
+name vs.macros/m08-guard
+source src/vs/macros.vs
+span sha256:8114df20f2f809fa0a22afdb19ee666ed5ba41073efc5a1125edbda2840476c3 301
+module fn fn.wasm sha256:cac4fd6b858de96d8f22d9062dc7eb5f6bd881af972c1eea119c0c9f07281a82 3286 kind=1
+leaf fn 0 "try"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "catch"
+leaf fn 3 "default"
+leaf fn 4 "vs.reader-host/keyword"
+leaf fn 5 "e__is"
+leaf fn 6 "report-fail!"
+leaf fn 7 "str"
+leaf fn 8 "ERROR: "
+leaf fn 9 "quote"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.form-runtime/isVector"
+leaf fn 13 "vs.form-runtime/isList"
+leaf fn 14 "vs.form-runtime/formCount"
+leaf fn 15 "vs.macros/-fnth"
+leaf fn 16 "vs.form-runtime/makeList"
+leaf fn 17 "pr-str"
+leaf fn 18 " threw "
+leaf fn 19 "ex-message"
+leaf fn 20 "vs.macros/-list5"
+inline vs.macros/-kw
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/m08-pr-str
+inline vs.macros/m08-quote
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

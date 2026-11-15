@@ -1,0 +1,4 @@
+vs.ir/defined?
+vs.ir/string-local-get
+vs.ir/string-slab-get
+vs.macros/defn-core

@@ -1,0 +1,10 @@
+reader-symbol-name
+reader-symbol?
+vs.macros/-acc-into
+vs.macros/-acc1
+vs.macros/-m08-missing-var?
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-truthy?
+vs.macros/and-core
+vs.macros/defn-core

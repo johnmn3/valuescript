@@ -1,0 +1,6 @@
+=
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w5-emit-as
+vs.jit-wasm/w5-value-mt
+vs.jit-wasm/w6-emit-try-value
+vs.macros/defn-core

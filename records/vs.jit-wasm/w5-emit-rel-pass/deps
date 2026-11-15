@@ -1,0 +1,6 @@
++
+vs.jit-wasm/w5-hold-fi
+vs.jit-wasm/windex
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core

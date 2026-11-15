@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# gate-battery — the static gates over the vs/ tree, one exit code. Every gate is a plain pass/fail check over the
+# committed tree (no shrink-only baseline; gate 12's declared list is a plain list that fails when it goes stale). Gates 1-7 and 9 run in seconds and, but for gate 5, none compiles
+# ValueScript (check-abi compiles the symtab tool, vs/toolchain/symtab.vs, to read the table's flags — ~3 s;
+# check-import-dag assembles the six WATs and has wasmtime compile each module, to read them through the pinned
+# toolchain); gate 8 compiles one driver and emits the six kernel modules from their DSL ports (~45 s); gate 10
+# compiles its check (vs/toolchain/core-minimal.vs) and one one-form program with the shipped builder, and links the
+# program over the shipped core (seconds); gate 11 reads every tracked .vs/.cljc file's ns forms (~8 s, python3 only).
+# The battery
+# prints one PASS / FAIL row per gate, the artifact's freshness line and the JavaScript check, then `RESULT: GREEN`
+# (exit 0) or `RESULT: RED` (exit 1).
+#
+#   1 check-wasm-ratchet   no JavaScript under src/vs and no registered __vs_* bridge
+#   2 check-intern-table   the intern table and the core-var roster keep the shape the compiler reads
+#   3 check-imports        the shipped artifacts import WASI and nothing else, and their manifests agree
+#   4 check-js             every JavaScript file in the tree (extensionless node launchers included) lives under
+#                          a directory the rule in scripts/check-js admits (none under src/vs, none generated)
+#   5 check-abi            the shipped artifact exports memory + _start and carries no custom section, and its table
+#                          (read by the symtab tool) is not flagged probe
+#   6 check-symbol-fence   tools read symbol facts from the sealed table, never from the shipped surfaces
+#   7 check-import-dag     the kernel's imports keep their layers (memory <- kernel.wasm <- runtime.wasm <- the six WATs
+#                          <- the corpus) and every module stays inside wabt 1.0.39 and wasmtime 45.0.1 under the flags
+#                          of record (docs/import-dag.md) — it needs wabt on PATH or in vs/node_modules/.bin
+#   8 dsl-port-gate        the six kernel modules bake-cut assembles from their wasm-DSL ports are byte-identical to
+#                          the hand-written WATs gate 7 reads (6/6) — it needs wabt too
+#   9 check-dsl-one-definition  the wasm DSL's surface is defined once: each head dispatched once by vs.wasm.transpile,
+#                          by a table row or by hand (not both), one emit method per node, every hand head in
+#                          known-w-bare-names, and every head vs.wasm.parse builds one the transpiler parses
+#  10 check-core-minimal   the shipped core carries no member of the compiler's namespaces, and `(ns hello) (println "hi")`
+#                          (D6: a real program, a user ns form) compiled by the shipped builder and linked over it prints `hi` within the bound (the
+#                          script's header: its rules, the bound and why) — it needs wasmtime (seconds)
+#  11 check-lang-marker    every language namespace (a name under vs. veil. java. clojure. js. goog.) carries the
+#                          `{:vs/lang true}` marker the analyzer reads, and no other file carries it by accident
+#                          (L10 C4; vendor/jolt-conformance, vs/vendor and vs/toolchain/fixtures are exempt) —
+#                          python3 only (~8 s)
+#  12 check-unresolved-callees  the call sites the shipped builder binds to a name-throwing stub (a callee no module
+#                          defines — vs.cf.kv/-page for page) are exactly the declared ones, vs/.unresolved-callees; a
+#                          new one fails, a declared name no site is bound to any more fails as STALE (post-silent-link;
+#                          compiles toolchain/unresolved.vs with the shipped builder and runs it, ~20 s)
+#  16 check-scaling          the mesh's scaling ratio held to an invariant (2026-10-25): test/perf/scaling_fold.vs
+#                          — the vanilla 1BRC fold, pmap of a transient fold over chunks each task generates — serial
+#                          under plain wasmtime vs 4 workers under the mesh host, the BEST of 3 walls each, the
+#                          checksums equal, wall(serial)/wall(4w) >= 1.6 (MEASURED 1.91-2.07 best-of-5 on a 4-core box;
+#                          the invariant sits ~0.3 under). A trap on either side fails it (a true alarm: see the
+#                          script's header). INVALID, not a verdict, when the 1-minute load is above 2.0 (~15 s)
+#  13 check-kernel-modules  each standalone kernel module that has a committed artifact (runtime.wasm,
+#                          field_bn254.wasm) is byte-identical to a fresh build from its wasm-DSL wrapper
+#                          (scripts/kernel-module-build --check; ~75 s: it compiles one driver per module) — a stale
+#                          mirror, or a binary carrying code no source defines, is red (post-runtime-mirror)
+#  14 check-mesh-hooks     the mesh hooks transform.py rewires by name (core.vs, thread.vs) are defined after every form
+#                          that names them, so THE INLINER never copies a placeholder into a caller (L05 M1; python3)
+#  15 check-js-roster      the js/ names a user namespace may spell are exactly the names the runtime serves, and the REPL's
+#                          vocabulary (src/vs/repl/vocab.vs, written by repl/gen-vocab.py) serves the same names at the same
+#                          arities as a compiled program — a runtime row added without re-running the generator is red
+#                          (post-js-roster; python3, under a second)
+#  17 check-crypto-smoke   the ExtCID v3 / aegis crypto invariants hold: eve's crypto invariant smoke set
+#                          (eve.runner.bb-main's smoke-tests — the claims evaluator's refusals, CLSAG ring
+#                          signatures, RSA blind-ballot vectors, hash-to-curve, HPKE, Merkle openings, region
+#                          lockboxes, the keyring, the net crypto rows) passes on babashka (eve/bb.edn's
+#                          test:bb-smoke) — it needs bb on PATH
+#
+# The freshness line (check-artifact-freshness) is printed, not gated: it is the provenance of the committed
+# artifact, and a STALE reading is a landing to make, not a broken tree. Run it with --require-fresh to gate on it.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+fail=0
+declare -a RESULTS=()
+
+run_gate() {
+  local name="$1"; shift
+  local out rc
+  out="$("$@" 2>&1)"; rc=$?
+  if [ "$rc" -eq 0 ]; then
+    RESULTS+=("PASS  $name")
+  else
+    RESULTS+=("FAIL  $name (exit=$rc)")
+    printf '%s\n' "--- $name output ---" "$out" >&2
+    fail=1
+  fi
+}
+
+# a gate whose script an export leaves out (release/vs/exclude) is skipped, not failed: run_gate_if <script> <name> <cmd…>
+run_gate_if() {
+  local script="$1"; shift
+  if [ -f "$script" ]; then run_gate "$@"; else RESULTS+=("SKIP  $1 (skipped: not in this export)"); fi
+}
+
+run_gate "1 check-wasm-ratchet"  bash scripts/check-wasm-ratchet
+run_gate "2 check-intern-table"  bash scripts/check-intern-table
+run_gate "3 check-imports"       python3 scripts/check-imports
+run_gate_if scripts/check-js "4 check-js"            bash scripts/check-js
+run_gate "5 check-abi"           python3 scripts/check-abi
+run_gate "6 check-symbol-fence"  python3 scripts/check-symbol-fence
+run_gate "7 check-import-dag"    python3 scripts/check-import-dag
+run_gate "8 dsl-port-gate"       bash scripts/dsl-port-gate
+run_gate "9 check-dsl-one-definition" python3 scripts/check-dsl-one-definition
+run_gate "10 check-core-minimal"   bash scripts/check-core-minimal src/vs/kernel/wasm
+run_gate_if scripts/check-lang-marker "11 check-lang-marker"    python3 scripts/check-lang-marker
+run_gate "12 check-unresolved-callees" bash scripts/check-unresolved-callees
+run_gate "13 check-kernel-modules" bash scripts/kernel-module-build --check runtime field_bn254
+run_gate "14 check-mesh-hooks"     python3 scripts/check-mesh-hooks
+run_gate "15 check-js-roster"      python3 scripts/check-js-roster
+run_gate "16 check-scaling"        bash scripts/check-scaling
+run_gate "17 check-crypto-smoke"   bash scripts/check-crypto-smoke
+
+printf "\n=== gate battery ===\n"
+printf '%s\n' "${RESULTS[@]}"
+bash scripts/check-artifact-freshness 2>/dev/null | grep '^ARTIFACT-FRESHNESS' \
+  || printf 'ARTIFACT-FRESHNESS: (check-artifact-freshness did not produce its line)\n'
+if [ -f scripts/check-js ]; then
+  bash scripts/check-js 2>/dev/null | grep '^CHECK-JS' \
+    || printf 'CHECK-JS: (check-js did not produce its line)\n'
+else
+  printf 'CHECK-JS: skipped: not in this export\n'
+fi
+
+if [ "$fail" -ne 0 ]; then
+  printf 'RESULT: RED\n'
+  exit 1
+fi
+printf 'RESULT: GREEN\n'

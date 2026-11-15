@@ -1,0 +1,65 @@
+vs-record 1
+name vs.wasm.backend/d-emit-recur
+source src/vs/wasm/backend.vs
+span sha256:d6fd669cc49e24462e3f0c6b12c02dede09a8bf7ba5c5e7e80e2787262cead55 3038
+module fn fn.wasm sha256:817a2e184799af2bd01bfbe390aab46424e63f50d1ab9a8013e4b59fe2a6f4fb 3588 kind=1
+module clo-c09980b82735b5fe clo-c09980b82735b5fe.wasm sha256:06a6dc5e43b385384873ebd0bd8064595a0a2d8bc1f6c4212f6b40c8ed6413e5 454 kind=1 cid=clo-c09980b82735b5fe capc=2 argc=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "identity"
+leaf fn 2 "vs.jit-wasm/recur-argc"
+leaf fn 3 "vs.jit-wasm/w5-hold-fi"
+leaf fn 4 "vs.jit-wasm/w5-hold-loop-id"
+leaf fn 5 "vs.jit-wasm/w5-recur-held-slots"
+leaf fn 6 "vs.compiler-utils/dsl-list0"
+leaf fn 7 "vs.jit-wasm/w5-recur-arg"
+leaf fn 8 "vs.jit-wasm/-vnth"
+leaf fn 9 "vs.jit-wasm/w5-env-get"
+leaf fn 10 "vs.jit-wasm/w5-rung-type?"
+leaf fn 11 "vs.wasm.backend/d-emit-rung"
+leaf fn 12 "vs.compiler-utils/pair"
+leaf fn 13 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 14 "vs.compiler-utils/pair-form"
+leaf fn 15 "vs.jit-wasm/w5-holdmark"
+leaf fn 16 "values-equal"
+leaf fn 17 "vs.compiler-utils/dsl-list1"
+leaf fn 18 "vs.wasm.backend/callee"
+leaf fn 19 "vs.compiler-utils/dsl-list*"
+leaf fn 20 "vs.wasm.backend/d-rel-all"
+leaf fn 21 "vs.compiler-utils/form-conj"
+leaf fn 22 "\x01wasm\x00set!"
+leaf fn 23 "vs.jit-wasm/windex"
+leaf fn 24 "l"
+leaf fn 25 "str"
+leaf fn 26 "vs.reader-host/sym"
+leaf fn 27 "vs.compiler-utils/dsl-list3"
+leaf fn 28 "\x01wasm\x00set-all!"
+leaf fn 29 "clo-c09980b82735b5fe"
+leaf fn 30 "vs.compiler-utils/form-range"
+leaf fn 31 "vs.compiler-utils/vec-form"
+leaf fn 32 "vs.compiler-utils/form-concat"
+leaf fn 33 "vs.jit-wasm/w5-cx-depth"
+leaf fn 34 "vs.jit-wasm/w5-sc-base"
+leaf fn 35 "vs.wasm.backend/d-cx-keep-all"
+leaf fn 36 "vs.jit-wasm/w5-hold-marks"
+leaf fn 37 "vs.wasm.backend/d-rel-neutral"
+leaf fn 38 "vs.jit-wasm/w5-sc-on?"
+leaf fn 39 "vs.jit-wasm/w5-sc-depth"
+leaf fn 40 "vs.jit-wasm/w5-sc-recur-base"
+leaf fn 41 "\x01wasm\x00drop"
+leaf fn 42 "vs.jit-wasm/w5-sc-fi-close"
+leaf fn 43 "vs.compiler-utils/dsl-list2"
+leaf fn 44 "vs.compiler-utils/form-count"
+leaf fn 45 "\x01wasm\x00br"
+leaf fn 46 "\x01wasm\x00do"
+leaf clo-c09980b82735b5fe 0 "vs.jit-wasm/-vnth"
+leaf clo-c09980b82735b5fe 1 "vs.jit-wasm/windex"
+leaf clo-c09980b82735b5fe 2 "l"
+leaf clo-c09980b82735b5fe 3 "str"
+leaf clo-c09980b82735b5fe 4 "vs.reader-host/sym"
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-emit-as
+inline vs.wasm.backend/d-hold-form
+inline vs.wasm.backend/d-sc-close-neutral-all
+inline vs.wasm.backend/lsym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

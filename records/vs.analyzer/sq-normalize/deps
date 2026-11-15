@@ -1,0 +1,16 @@
+form-list?
+form-map?
+form-nth
+form-vector?
+not
+vs.analyzer/make-list
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-map
+vs.analyzer/sq-expand
+vs.analyzer/sq-has?
+vs.analyzer/sq-nested?
+vs.analyzer/sq-normalize-acc
+vs.macros/cond-core
+vs.macros/defn-core
+vs.reader-host/makeSet

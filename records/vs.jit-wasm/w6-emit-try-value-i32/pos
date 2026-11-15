@@ -1,0 +1,51 @@
+== fn
+vs-pos 1 relative
+341 2 2 19 2 37 vs.jit-wasm/ir-try-body
+355 2 10 5 32 24 cond
+357 2 3 19 3 37 vs.jit-wasm/try-catches
+371 2 10 5 32 24 cond
+373 2 4 19 4 37 vs.jit-wasm/try-finally
+387 2 10 5 32 24 cond
+389 2 5 19 5 57 and
+477 2 5 35 5 53 vs.jit-wasm/catch-count
+647 2 5 32 5 56
+658 2 5 19 5 57 and
+662 2 10 5 32 24 cond
+664 2 6 19 6 56
+748 2 6 33 6 51 vs.jit-wasm/catch-nth
+805 2 6 19 6 56
+811 2 10 5 32 24 cond
+813 2 7 19 7 59
+897 2 7 29 7 55 vs.jit-wasm/ir-catch-bind-slot
+911 2 7 19 7 59
+917 2 10 5 32 24 cond
+919 2 8 19 8 52
+1003 2 8 29 8 47 vs.jit-wasm/catch-body
+1017 2 8 19 8 52
+1023 2 10 5 32 24 cond
+1025 2 9 19 9 44 vs.jit-wasm/w6-tail-throw-expr
+1797 2 10 5 32 24 cond
+1799 2 14 7 14 28 and
+1973 2 10 5 32 24 cond
+1975 2 15 17 15 45 vs.jit-wasm/w6-emit-value
+2389 2 15 7 19 14
+2391 2 16 9 16 49
+2402 2 15 7 19 14
+2403 2 17 41 17 67
+2416 2 17 17 17 68 vs.jit-wasm/w6-emit-value
+2832 2 17 9 19 13
+3348 2 10 5 32 24 cond
+3349 2 22 7 22 34 and
+3437 2 22 18 22 33
+3520 2 22 7 22 34 and
+3604 2 10 5 32 24 cond
+3606 2 23 7 23 65
+4135 2 10 5 32 24 cond
+4138 2 26 7 26 26
+4227 2 10 5 32 24 cond
+4229 2 27 15 27 42 vs.jit-wasm/w6-emit-value
+4643 2 27 7 29 11
+5159 2 10 5 32 24 cond
+5160 2 32 13 32 23
+5167 2 10 5 32 24 cond
+5170 0 0 0 0 0

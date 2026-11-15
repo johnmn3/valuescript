@@ -1,0 +1,5 @@
+=
+vs.jit-wasm/call-arg
+vs.jit-wasm/w6-emit-guarded-node-i32-read
+vs.jit-wasm/w6-mt-host
+vs.macros/defn-core

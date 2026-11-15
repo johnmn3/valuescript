@@ -1,0 +1,10 @@
+form-list?
+str
+vs.analyzer/fn-form?
+vs.analyzer/lu-add-fresh!
+vs.analyzer/lu-fn-fresh?
+vs.analyzer/lu-fresh-name?
+vs.analyzer/lu-note-noret!
+vs.analyzer/lu-tails-unshadowed?
+vs.macros/and-core
+vs.macros/defn-core

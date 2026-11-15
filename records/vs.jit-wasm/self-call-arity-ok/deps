@@ -1,0 +1,7 @@
+nil?
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-get
+vs.jit-wasm/w7i-self-slot
+vs.jit-wasm/w9e-arity-walk
+vs.jit-wasm/w9e-none?
+vs.macros/defn-core

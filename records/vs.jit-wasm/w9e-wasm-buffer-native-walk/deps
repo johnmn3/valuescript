@@ -1,0 +1,9 @@
+<
+=
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w9e-wasm-buffer-bridge?
+vs.jit-wasm/w9e-wasm-buffer-callee-bare
+vs.jit-wasm/w9e-wasm-buffer-forbidden?
+vs.jit-wasm/w9e-wasm-buffer-intrinsic?
+vs.jit-wasm/w9e-wasm-buffer-native-fields
+vs.macros/defn-core

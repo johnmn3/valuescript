@@ -1,0 +1,6 @@
+vs.core/rt-atom-new
+vs.core/rt-nil?
+vs.core/rt-var-find
+vs.core/rt-var-put-absent!
+vs.core/rt-vec0
+vs.macros/defn-core

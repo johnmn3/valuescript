@@ -1,0 +1,9 @@
+<
+vs.core/prog-h-struct?
+vs.core/rt-call1
+vs.core/rt-map?
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-typed-kind
+vs.core/rt-var-find
+vs.macros/defn-core

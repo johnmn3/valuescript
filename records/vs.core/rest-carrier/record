@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/rest-carrier
+source src/vs/core.vs
+span sha256:c994964b768b6bcad565ae89a95b14d0d4c0a4f0338fb95776cd1570a22ce3e8 173
+module fn fn.wasm sha256:14106938424cb07574210cdd30dfd5b45da9467c9cca0bf7840bcbc6751e9733 1161 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/lazy-force"
+leaf fn 2 "vs.core/coll-rest-empty"
+leaf fn 3 "vs.core/coll-node?"
+leaf fn 4 "vs.core/cons-rest"
+leaf fn 5 "vs.core/vs-rest"
+inline vs.core/carrier-head
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

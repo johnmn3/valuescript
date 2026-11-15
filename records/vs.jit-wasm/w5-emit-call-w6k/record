@@ -1,0 +1,76 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-call-w6k
+source src/vs/jit_wasm.vs
+span sha256:34cd03c8e492010465cbcab7766dced033d3b1395d4be20290c349f5567b1965 18772
+module fn fn.wasm sha256:acb5b452f6d9e908bdedc5f4ad694a159105814dd317393b9cbe7ad7bab197a5 10966 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "type-byte"
+leaf fn 5 "vs.jit-wasm/w6k-arm-ok?"
+leaf fn 6 "vs.jit-wasm/w6k-emit-type-byte"
+leaf fn 7 "ref-instance?"
+leaf fn 8 "vs.jit-wasm/w6k-emit-is-ref"
+leaf fn 9 "cons-instance?"
+leaf fn 10 "lazy-seq-instance?"
+leaf fn 11 "eof-sentinel?"
+leaf fn 12 "skip-sentinel?"
+leaf fn 13 "splice-marker?"
+leaf fn 14 "vs.jit-wasm/uni-flag"
+leaf fn 15 "kind"
+leaf fn 16 "vs.jit-wasm/w5-emit-heapclass-pred-x"
+leaf fn 17 "strict-equal?"
+leaf fn 18 "vs.jit-wasm/w5-env-get"
+leaf fn 19 "greater-or-equal"
+leaf fn 20 "vs.jit-wasm/-wcoff"
+leaf fn 21 "vs.jit-wasm/w5-emit-eq-typekey"
+leaf fn 22 "scope-next-slot"
+leaf fn 23 "vs.jit-wasm/w6k-emit-sframe-abs"
+leaf fn 24 "vs.jit.wasm-builder/i32-const"
+leaf fn 25 "vs.jit.wasm-builder/i32-ge-s"
+leaf fn 26 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 27 "vs.jit.wasm-builder/i32-load"
+leaf fn 28 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 30 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 31 "ns-context-name"
+leaf fn 32 "vs.jit-wasm/host-call-abi"
+leaf fn 33 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 34 "ns-context-abs"
+leaf fn 35 "vs.jit-wasm/wasm-intern-str"
+leaf fn 36 "vs.jit-wasm/wu-fi-d1"
+leaf fn 37 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 38 "vs.jit-wasm/w5-uni-unbox-int"
+leaf fn 39 "vs.jit-wasm/w6-mt-host"
+leaf fn 40 "ns-defs-has?"
+leaf fn 41 "vs.jit-wasm/scan-active"
+leaf fn 42 "vs.jit-wasm/scan-base"
+leaf fn 43 "vs.jit-wasm/w5-emit-nsdefshas-arm"
+leaf fn 44 "ns-resolve-alias"
+leaf fn 45 "vs.jit-wasm/w5-emit-nsresolve-arm"
+leaf fn 46 "ns-resolve-refer"
+leaf fn 47 "form-nth"
+leaf fn 48 "polymorphic-nth"
+leaf fn 49 "js-nth"
+leaf fn 50 "vs.jit-wasm/slabform-fi"
+leaf fn 51 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 52 "vs.jit.wasm-builder/i32-add"
+leaf fn 53 "vs.jit-wasm/w5-emit-idx"
+leaf fn 54 "vs.jit.wasm-builder/i32-mul"
+leaf fn 55 "vs.jit-wasm/callee-off"
+leaf fn 56 "vs.jit-wasm/wu-fi-d2"
+leaf fn 57 "align-up"
+leaf fn 58 "vs.jit.wasm-builder/i32-sub"
+leaf fn 59 "wit-primitive?"
+leaf fn 60 "vs.jit-wasm/w9-emit-witprim-pred"
+leaf fn 61 "vs.jit-wasm/w5-emit-call-cursor"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/str-idem-arg?
+inline vs.jit-wasm/uni-nsctx-abs-off
+inline vs.jit-wasm/w5-emit-heapclass-pred
+inline vs.jit-wasm/w5-eq-arm-fi
+inline vs.jit-wasm/w5-uni-unbox-i32
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

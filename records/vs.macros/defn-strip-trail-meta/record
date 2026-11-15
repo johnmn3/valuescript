@@ -1,0 +1,18 @@
+vs-record 1
+name vs.macros/defn-strip-trail-meta
+source src/vs/macros.vs
+span sha256:01567c2c4c0e9cc41ca7161593ac0a90a4b01373253f87d3da0f271c08982ac2 248
+module fn fn.wasm sha256:2a65f01cb0aaaf5f79cab39bc2410f006d54b46c4a87cfaea3bddda6e7167418 1525 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "greater-than"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/makeVector"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-make-vector
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

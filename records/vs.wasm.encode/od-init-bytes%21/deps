@@ -1,0 +1,12 @@
+<
+conj
+inc
+reset!
+subs
+vs.core/rt-byte
+vs.core/rt-supersede
+vs.macros/defn-core
+vs.macros/when-core
+vs.wasm.encode/__vs-rt-strleaf
+vs.wasm.encode/__vs-rt-strput
+vs.wasm.encode/od-byte-state

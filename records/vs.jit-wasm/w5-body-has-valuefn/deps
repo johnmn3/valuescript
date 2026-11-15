@@ -1,0 +1,3 @@
+vs.jit-wasm/ir-body
+vs.jit-wasm/w5-valuefn-scan
+vs.macros/defn-core

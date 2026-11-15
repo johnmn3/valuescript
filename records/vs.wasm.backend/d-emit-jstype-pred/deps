@@ -1,0 +1,17 @@
+<
+inc
+nil?
+vs.compiler-utils/dsl-list1
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/dsl-list6
+vs.compiler-utils/form-count
+vs.compiler-utils/form-nth
+vs.compiler-utils/pair
+vs.jit-wasm/call-arg
+vs.macros/defn-core
+vs.wasm.backend/call-fi
+vs.wasm.backend/d-emit-jstype-host-leg
+vs.wasm.backend/d-eq-emit-bad?
+vs.wasm.backend/d-eq-emit-word-eq
+vs.wasm.backend/host-type
+vs.wasm.backend/pred-box-fi

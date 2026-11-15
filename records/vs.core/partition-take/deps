@@ -1,0 +1,9 @@
++
+<
+js/Array.of
+nil?
+not
+vs.core/cons-rest
+vs.core/node-seq
+vs.core/vs-first
+vs.macros/defn-core

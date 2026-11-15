@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit.wasm-builder/code-end
+source src/vs/jit/wasm_builder.vs
+span sha256:526babe468c610f54495a190328fa4707de171fa5f5abfe65b3882033360631a 501
+module fn fn.wasm sha256:4d844d22df0692be0cb152034b50d8ba21a510d8e63feebe628a54076a65bbf5 778 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "nth"
+leaf fn 3 "vs.jit.wasm-builder/patch-fixed5"
+leaf fn 4 "\x02:ok"
+inline vs.jit.wasm-builder/wasm-buffer-byte
+inline vs.jit.wasm-builder/wasm-buffer-length
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

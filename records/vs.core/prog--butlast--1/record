@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/prog--butlast--1
+source src/vs/core.vs
+span sha256:daecc842d8955a8ae6310e6fc5c104aa59f7e0ae567053640d2843eab7dbd08d 420
+module fn fn.wasm sha256:bee8bf2d9edd3c45c4233268f7de1c9eb17619811d601f52c0f67cdd38f360d4 995 kind=1
+leaf fn 0 "vs.core/rt-nil?"
+leaf fn 1 "vs.core/rt-nil"
+leaf fn 2 "vs.core/rt-items"
+leaf fn 3 "vs.core/rt-lix"
+leaf fn 4 "vs.core/rt-seqkind"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-seqn"
+leaf fn 7 "vs.core/rt-accnew"
+leaf fn 8 "vs.core/rt-seqat"
+leaf fn 9 "vs.core/rt-accpush"
+leaf fn 10 "vs.core/rt-acclist"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

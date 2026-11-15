@@ -1,0 +1,31 @@
+vs-record 1
+name vs.wasm.encode/if-type
+source src/vs/wasm/encode.vs
+span sha256:50ae456f93b6262b2982ec3176d96cd6b44032e2d5fc0dae588d6875945b4c04 801
+module fn fn.wasm sha256:8d2a790a6838a52001282f2c0624468eb8d228cb8025200d897d5541146481cd 5843 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "symbol?"
+leaf fn 2 "vs.compiler-utils/dsl-form?"
+leaf fn 3 "vs.compiler-utils/vec-form?"
+leaf fn 4 "map?"
+leaf fn 5 "vs.wasm.encode/ftype"
+leaf fn 6 "vs.wasm.encode/no-fall-through?"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.wasm.backend/gap-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.wasm.backend/gap-why?"
+leaf fn 12 "UNI-GAP vs.wasm.encode:"
+leaf fn 13 "wasm/if: arm types disagree"
+leaf fn 14 "println"
+leaf fn 15 "vs.jit-wasm/emit-gap"
+leaf fn 16 "\x02:encode"
+leaf fn 17 "vs.wasm.encode: "
+leaf fn 18 "str"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "throw-error"
+inline vs.wasm.encode/number-form?
+inline vs.wasm.encode/refuse!
+inline vs.wasm.encode/widen
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

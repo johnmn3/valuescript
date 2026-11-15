@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/prog-h-local-var
+source src/vs/core.vs
+span sha256:8372f1868048a2f661e8843ad03331f0f8bc1ff4ed521aae1842956b91fe13af 193
+module fn fn.wasm sha256:ecaf3d3ca35afa28833080dcbcbe5ce32d6ccd0813f29eec0cbb2bf201a843a3 495 kind=1
+leaf fn 0 " lv"
+leaf fn 1 "vs.core/rt-gensym-next"
+leaf fn 2 "vs.core/rt-str1"
+leaf fn 3 "vs.core/rt-scat"
+leaf fn 4 "vs.core/rt-var-named"
+leaf fn 5 "vs.core/rt-var-flags-swap!"
+layout none
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

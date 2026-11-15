@@ -1,0 +1,8 @@
+=
+>=
+vs.jit-wasm/emit-gap
+vs.jit-wasm/symref-const-i32
+vs.jit-wasm/symref-const-machine-type
+vs.jit-wasm/symref-fnidx
+vs.jit.wasm-builder/i32-const
+vs.macros/defn-core

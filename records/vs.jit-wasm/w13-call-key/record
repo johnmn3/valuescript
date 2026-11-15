@@ -1,0 +1,45 @@
+vs-record 1
+name vs.jit-wasm/w13-call-key
+source src/vs/jit_wasm.vs
+span sha256:86888fb8dc658394bc7f813cf8eb186401e7a5567aa267dfc0bd04a8a9c8dfce 493
+module fn fn.wasm sha256:36103b095108326ce1b6d43cc11b15bcf534a41d7e3da1b9dd6caefc8d2ad093 2393 kind=1
+leaf fn 0 "vs.jit-wasm/-u5-core-name"
+leaf fn 1 "+"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:+"
+leaf fn 4 "-"
+leaf fn 5 "\x02:-"
+leaf fn 6 "*"
+leaf fn 7 "\x02:*"
+leaf fn 8 "/"
+leaf fn 9 "\x02:divide"
+leaf fn 10 "<"
+leaf fn 11 "\x02:lt"
+leaf fn 12 ">"
+leaf fn 13 "\x02:gt"
+leaf fn 14 "<="
+leaf fn 15 "\x02:le"
+leaf fn 16 ">="
+leaf fn 17 "\x02:ge"
+leaf fn 18 "="
+leaf fn 19 "\x02:eq"
+leaf fn 20 "inc"
+leaf fn 21 "\x02:inc"
+leaf fn 22 "dec"
+leaf fn 23 "\x02:dec"
+leaf fn 24 "bit-and"
+leaf fn 25 "\x02:bit-and"
+leaf fn 26 "bit-or"
+leaf fn 27 "\x02:bit-or"
+leaf fn 28 "bit-xor"
+leaf fn 29 "\x02:bit-xor"
+leaf fn 30 "bit-shift-left"
+leaf fn 31 "\x02:bit-shl"
+leaf fn 32 "bit-shift-right"
+leaf fn 33 "\x02:bit-shr"
+leaf fn 34 "unsigned-bit-shift-right"
+leaf fn 35 "\x02:bit-ushr"
+leaf fn 36 "\x02:unknown-fn"
+inline vs.jit-wasm/call-core-name
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

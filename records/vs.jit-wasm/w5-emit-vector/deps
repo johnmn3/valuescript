@@ -1,0 +1,15 @@
++
+<
+=
+inc
+vs.jit-wasm/coll-base
+vs.jit-wasm/emit-gap
+vs.jit-wasm/host-call-abi
+vs.jit-wasm/ir-vec-count
+vs.jit-wasm/vec-item
+vs.jit-wasm/w5-coll-root-mt
+vs.jit-wasm/w5-emit-coll-item
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core

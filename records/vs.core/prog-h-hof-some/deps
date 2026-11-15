@@ -1,0 +1,11 @@
+vs.core/prog-h-hof-some-items
+vs.core/rt-call1
+vs.core/rt-cell-first
+vs.core/rt-cell-rest
+vs.core/rt-cell?
+vs.core/rt-lazy?
+vs.core/rt-lzv
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-truthy?
+vs.macros/defn-core

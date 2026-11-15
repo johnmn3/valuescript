@@ -1,0 +1,6 @@
+vs.jit-wasm/ir-body
+vs.jit-wasm/w5-loop-env
+vs.jit-wasm/w5-loop-mts
+vs.jit-wasm/w5-rung-type?
+vs.jit-wasm/w5-tail-rung-mt
+vs.macros/defn-core

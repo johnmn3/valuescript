@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/cljs-let-defs-form
+source src/vs/analyzer.vs
+span sha256:bd69c80406a8d6d018c98fdc78d181bd7fefb3f78de9db40f52f7e7ea210c5ed 1308
+module fn fn.wasm sha256:26ff96094c0f4cdbd144cf3a2eed667b266db4c91e508d09720f7c7ebbe74c99 1724 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "do"
+leaf fn 3 "vs.analyzer/reader-symbol"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/cljs-def-kind"
+leaf fn 7 "def"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "let"
+leaf fn 10 "cljs.core"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "set-var!"
+leaf fn 13 "vs.cljs"
+leaf fn 14 "vs.analyzer-scope/nsc-name"
+leaf fn 15 "/"
+leaf fn 16 "str"
+leaf fn 17 "vs.analyzer/cljs-def-value"
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/cljs-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

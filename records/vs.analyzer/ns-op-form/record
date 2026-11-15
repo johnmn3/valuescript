@@ -1,0 +1,54 @@
+vs-record 1
+name vs.analyzer/ns-op-form
+source src/vs/analyzer.vs
+span sha256:e02b6069c95de3ec360db4439a95f908c34f1243ebc705e1392cf90e21addf2f 2723
+module fn fn.wasm sha256:f1b0df641c42673639832174e1f6da63e99824f8100bda578e4a1a830546c0ea 6612 kind=1
+leaf fn 0 "vs.analyzer-scope/sc-parent"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer-scope/quoted-form"
+leaf fn 4 "in-ns"
+leaf fn 5 "values-equal"
+leaf fn 6 "prog-h-in-ns"
+leaf fn 7 "vs.core"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer-scope/ns-qual-name"
+leaf fn 10 "name"
+leaf fn 11 "clojure.core"
+leaf fn 12 "vs.analyzer/reader-accum-new"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "alias"
+leaf fn 16 "throw"
+leaf fn 17 "vs.analyzer/reader-symbol"
+leaf fn 18 "prog-h-throwable"
+leaf fn 19 "java.lang.UnsupportedOperationException"
+leaf fn 20 "alias: a name computed at run time needs the REPL (vs compile --repl)"
+leaf fn 21 "user"
+leaf fn 22 "vs.analyzer-scope/carried-publics"
+leaf fn 23 "vs."
+leaf fn 24 "java."
+leaf fn 25 "javax."
+leaf fn 26 "vs.analyzer-scope/nsc-registered"
+leaf fn 27 "No namespace: "
+leaf fn 28 " found"
+leaf fn 29 "str"
+leaf fn 30 "java.lang.Exception"
+leaf fn 31 "vs.analyzer-scope/nsc-register!"
+leaf fn 32 "vs.analyzer/ns-op-alias!"
+leaf fn 33 "refer"
+leaf fn 34 "refer: a namespace computed at run time needs the REPL (vs compile --repl)"
+leaf fn 35 "vs.analyzer-scope/nsc-missing-public"
+leaf fn 36 " does not exist"
+leaf fn 37 "java.lang.IllegalAccessError"
+leaf fn 38 "vs.analyzer-scope/nsc-refer-ns!"
+leaf fn 39 "only"
+leaf fn 40 "vs.analyzer-scope/name-list"
+leaf fn 41 "exclude"
+leaf fn 42 "refer-clojure"
+leaf fn 43 "vs.analyzer/ns-op-require"
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/ns-loaded?
+inline vs.analyzer/ns-op-throw
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

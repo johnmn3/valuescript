@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reagami Counter — VS</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+    h1 + p { color: #555; margin-top: 0; }
+    #app { padding: 1rem; background: #f7f7f7; border-radius: 8px; margin: 1.5rem 0; }
+    button { font-size: 1rem; padding: 0.5rem 1rem; cursor: pointer; }
+    code { background: #eee; padding: 0.15em 0.35em; border-radius: 3px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>Reagami Counter</h1>
+  <p>cljs-thread's demo on VS: the program is <code>core.cljs</code> compiled to wasm, running in a Web Worker —
+     the DOM is proxied.</p>
+
+  <div id="app">Loading...</div>
+
+  <!-- The page's libraries the program reaches through vs.dom's proxy executor (px-global / px-call). Cross-origin
+       scripts load under the page's cross-origin isolation with crossorigin="anonymous" (jsdelivr answers CORS). -->
+  <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js"></script>
+
+  <!-- The page host of vs/term/hosts/browser: dom.js runs the program in its Web Worker and applies its DOM ops on this
+       thread. No jspi.js here, so the program never runs on this thread — "we're in a worker right now". -->
+  <script src="dom.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.jit-wasm/w3-emit-pred
+source src/vs/jit_wasm.vs
+span sha256:2f288d0ab3a6ac825be321ec363a1c83492a9f785d9773a7caffb6bef5d498fa 1284
+module fn fn.wasm sha256:127e87e109adb7a8295f4145f2f91d121d5eff66eccf009d81c86f819624985f 1638 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w13-expr-mt"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/emit-gap"
+leaf fn 5 "vs.jit-wasm/w5-emit-as"
+leaf fn 6 "vs.jit.wasm-builder/f64-const"
+leaf fn 7 "vs.jit.wasm-builder/f64-eq"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 9 "vs.jit.wasm-builder/f64-gt"
+leaf fn 10 "vs.jit.wasm-builder/i32-const"
+leaf fn 11 "vs.jit.wasm-builder/i32-gt-s"
+leaf fn 12 "vs.jit.wasm-builder/f64-lt"
+leaf fn 13 "vs.jit.wasm-builder/i32-lt-s"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/expr-machine-type
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

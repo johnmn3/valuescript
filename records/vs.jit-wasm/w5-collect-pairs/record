@@ -1,0 +1,76 @@
+vs-record 1
+name vs.jit-wasm/w5-collect-pairs
+source src/vs/jit_wasm.vs
+span sha256:87cdccd3cbb15e7e57180c23deb433be960ca40131a9dcbd3654dde14fee389a 4741
+module fn fn.wasm sha256:e2965764d030bf6df0400465ed9f20b86f68f374254848b37e4ca2779d7699dd 11107 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "bindings"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "slot"
+leaf fn 5 "vs.jit-wasm/w5-init-mt"
+leaf fn 6 "vs.jit-wasm/w5-env-get"
+leaf fn 7 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 8 "vs.jit-wasm/w5-rung-type?"
+leaf fn 9 "vs.jit-wasm/w6-mt-host"
+leaf fn 10 "vs.jit-wasm/w5-env-put"
+leaf fn 11 "vs.jit-wasm/w5-collect-pairs"
+leaf fn 12 "vs.jit-wasm/-v2"
+leaf fn 13 "vs.jit-wasm/-ACCB-TK"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.jit-wasm/-acc-append"
+leaf fn 16 "vs.jit-wasm/frame-create"
+leaf fn 17 "conj"
+leaf fn 18 "body"
+leaf fn 19 "nth"
+leaf fn 20 "vs.jit-wasm/w5-loop-mts"
+leaf fn 21 "vs.jit-wasm/w5-loop-env"
+leaf fn 22 "greater-or-equal"
+leaf fn 23 "vs.jit-wasm/emit-gap"
+leaf fn 24 "else"
+leaf fn 25 "then"
+leaf fn 26 "test"
+leaf fn 27 "forms"
+leaf fn 28 "args"
+leaf fn 29 "fn"
+leaf fn 30 "vs.jit-wasm/-ir-node-block?"
+leaf fn 31 "vs.jit-wasm/-ir-slab-get"
+leaf fn 32 "items"
+leaf fn 33 "keys"
+leaf fn 34 "vals"
+leaf fn 35 "target"
+leaf fn 36 "val"
+inline vs.jit-wasm/-acc-data
+inline vs.jit-wasm/-acc-handle?
+inline vs.jit-wasm/-vconj
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-fn-node
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/interop-arg
+inline vs.jit-wasm/interop-argc
+inline vs.jit-wasm/ir-bind-slot
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/ir-set-bang-val
+inline vs.jit-wasm/ir-set-count
+inline vs.jit-wasm/ir-vec-count
+inline vs.jit-wasm/map-count
+inline vs.jit-wasm/map-key
+inline vs.jit-wasm/map-val
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/new-arg
+inline vs.jit-wasm/new-argc
+inline vs.jit-wasm/recur-arg
+inline vs.jit-wasm/recur-argc
+inline vs.jit-wasm/set-item
+inline vs.jit-wasm/vec-item
+inline vs.jit-wasm/w5-demote-type
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,7 @@
+nil?
+vs.ir/__vs-irFnCreate
+vs.ir/ir-refs-vec
+vs.ir/reader-accum-new
+vs.ir/reader-accum-push
+vs.macros/defn-core
+vs.reader-host/makeMap

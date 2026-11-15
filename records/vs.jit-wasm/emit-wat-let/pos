@@ -1,0 +1,25 @@
+== fn
+vs-pos 1 relative
+327 2 2 3 2 45
+331 2 -31 24 -31 45
+343 2 2 30 2 44 vs.jit-wasm/w5-env-empty
+374 2 -14 54 -14 73 vs.jit-wasm/w5-sc-base
+381 2 2 30 2 44 vs.jit-wasm/w5-env-empty
+402 2 -10 38 -10 111 when
+407 2 2 30 2 44 vs.jit-wasm/w5-env-empty
+518 2 -54 65 -54 83 vs.jit-wasm/w5-boolmark
+600 2 2 30 2 44 vs.jit-wasm/w5-env-empty
+618 2 -10 18 -10 36
+622 2 2 30 2 44 vs.jit-wasm/w5-env-empty
+631 2 -71 20 -51 118
+637 2 -14 51 -14 77
+644 2 -71 20 -51 118
+734 2 -32 13 -32 23
+754 2 -81 15 -80 74 when
+766 2 -32 13 -32 23
+774 2 -11 16 -11 45
+798 2 -32 13 -32 23
+816 2 -71 20 -51 118
+818 2 2 3 2 45
+825 2 -31 9 -31 83 vs.jit-wasm/w5-emit-as
+831 0 0 0 0 0

@@ -1,0 +1,56 @@
+vs-record 1
+name vs.jit-wasm/w5-eq-arm-scan
+source src/vs/jit_wasm.vs
+span sha256:292db6a2f5423b4538dbe84bf1683d89d139361a7a56116a4ea8bba7239a3590 3812
+module fn fn.wasm sha256:3b2e4c527bd46b5002bd05a2993208dfcf511695660e0ddc62fc8535385dad71 7803 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "bindings"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/w5-eq-arm-scan"
+leaf fn 5 "body"
+leaf fn 6 "test"
+leaf fn 7 "then"
+leaf fn 8 "else"
+leaf fn 9 "forms"
+leaf fn 10 "args"
+leaf fn 11 "vs.jit-wasm/-u5-core-name"
+leaf fn 12 "="
+leaf fn 13 "not="
+leaf fn 14 "vs.jit-wasm/-wcnm"
+leaf fn 15 "strict-equal?"
+leaf fn 16 "vs.jit-wasm/-ir-node-block?"
+leaf fn 17 "vs.jit-wasm/-ir-slab-get"
+leaf fn 18 "items"
+leaf fn 19 "keys"
+leaf fn 20 "vals"
+leaf fn 21 "target"
+leaf fn 22 "val"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/interop-arg
+inline vs.jit-wasm/interop-argc
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/ir-set-bang-val
+inline vs.jit-wasm/ir-set-count
+inline vs.jit-wasm/ir-vec-count
+inline vs.jit-wasm/map-count
+inline vs.jit-wasm/map-key
+inline vs.jit-wasm/map-val
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/new-arg
+inline vs.jit-wasm/new-argc
+inline vs.jit-wasm/recur-arg
+inline vs.jit-wasm/recur-argc
+inline vs.jit-wasm/set-item
+inline vs.jit-wasm/vec-item
+inline vs.jit-wasm/w5-eq-arm-callee?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

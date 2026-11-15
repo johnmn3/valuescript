@@ -1,0 +1,42 @@
+vs-record 1
+name vs.macros/m08-is-pred
+source src/vs/macros.vs
+span sha256:f5b0ce4746bafe2e17f8937bc780738841e4b001a96df03e3c9fb3433d9af9c1 1617
+module fn fn.wasm sha256:9b28bb7bedc40a0c4b772775c4dad1bad6bb060215435d6f5b02379d37888e96 5912 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "val__"
+leaf fn 2 "vs.macros/m-gensym"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 ""
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "name"
+leaf fn 8 "quote"
+leaf fn 9 "vs.kernel-collections/reader_accum_new"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/isVector"
+leaf fn 12 "vs.form-runtime/isList"
+leaf fn 13 "vs.form-runtime/formCount"
+leaf fn 14 "vs.form-runtime/makeList"
+leaf fn 15 "\x0a  expected: ("
+leaf fn 16 " "
+leaf fn 17 "pr-str"
+leaf fn 18 ") to be truthy"
+leaf fn 19 "FAIL: ("
+leaf fn 20 ")"
+leaf fn 21 "vs.macros/-list6"
+leaf fn 22 "let"
+leaf fn 23 "vs.form-runtime/makeVector"
+leaf fn 24 "vs.macros/m08-report"
+inline vs.macros/-acc-push
+inline vs.macros/-acc5
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/-truthy?
+inline vs.macros/-vec2
+inline vs.macros/m08-pr-str
+inline vs.macros/m08-quote
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

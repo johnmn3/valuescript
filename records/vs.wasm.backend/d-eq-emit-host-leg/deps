@@ -1,0 +1,7 @@
+vs.compiler-utils/dsl-list2
+vs.compiler-utils/dsl-list3
+vs.jit-wasm/call-arg
+vs.jit-wasm/wu-fi-d2
+vs.macros/defn-core
+vs.wasm.backend/d-host-operand
+vs.wasm.backend/dcall-form

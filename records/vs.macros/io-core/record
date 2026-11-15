@@ -1,0 +1,30 @@
+vs-record 1
+name vs.macros/io-core
+source src/vs/macros.vs
+span sha256:56b5b24f5a6aa75b8081bd8d49f05e4a6f9eaf8845a71565da2614a6d24f1683 500
+module fn fn.wasm sha256:97a7b86adb945f343bcecf9d5348f3def88e47f0dfccdb370af158056cad3944 3140 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "greater-than"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-tail-of"
+leaf fn 4 "do"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "prog-h-io!"
+leaf fn 7 "vs.core"
+leaf fn 8 "I/O in transaction"
+leaf fn 9 "vs.kernel-collections/reader_accum_new"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/isVector"
+leaf fn 12 "vs.form-runtime/isList"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "vs.macros/-strict-eq"
+leaf fn 15 "vs.form-runtime/makeVector"
+inline vs.macros/-acc-into
+inline vs.macros/-acc2
+inline vs.macros/-list2
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec1
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

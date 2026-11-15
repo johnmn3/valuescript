@@ -1,0 +1,216 @@
+#!/usr/bin/env bash
+# dsl-backend-parity [<source.vs>…] — the VS-DSL phase-4 gate: the IR -> wasm-DSL backend (vs.wasm.backend) at
+# semantic parity with the emitter's UNI frame, over every top-level root of every source.
+#
+# Per source, toolchain/dsl-backend.vs (the parity driver, compiled once, linked over the builder) runs the
+# compiler's own read / analyze / IR and hands each root's UNI-frame input to the backend and, when the backend
+# frames it, to the current framer, in one process. Per framed root k:
+#   PARITY     d<k>.wat (the backend's DSL through vs.wasm.transpile/vs-to-wat) assembles under bake-cut's wabt flags and
+#              its canonical text (toolchain/dsl-parity.py) equals the current module's
+#   DIFFERS    both assembled, canonical texts differ (the first differing lines are kept in the work dir)
+#   INVALID    wabt refuses the backend's WAT
+#   ASM-CRASH  wabt crashes on it instead (its stack: npm wabt 1.0.39 aborts past ~140 nested folded if/else — depth
+#              283 assembles, 363 does not — and the flat syntax fares no better): the root is unverified, counted as
+#              asm-crash=, and does not fail the gate; macros.vs's 209-arm dispatch (nesting 425) is the one known.
+#              Nested calls overflow its own stack instead, `RuntimeError: memory access out of bounds`: 241 assemble,
+#              242 do not (MEASURED, a synthetic chain) — a vector literal of N elements is a conj chain N calls deep:
+#              float_read_test.vs root 30, a 633-row table at nesting 638, which wasmtime's WAT parser assembles (its
+#              module, name section stripped, canonicalizes unfolded equal to the current frame's)
+#   DIVERGE    the backend framed a root the current frame gaps on (its trip ended the process; the driver restarts
+#              past the root, which is re-analyzed with the rest of the source)
+#   ENCODE     the same form written by vs.wasm.encode (the in-module writer, e<k>.wasm) is byte-identical to the
+#              current module (o<k>.wasm, the byte emitter's: wuni-module-for under VS_UNI_FRAME=bytes); ENCODE-BYTES
+#              when the two differ in their bytes and not canonically (an encoding choice), ENCODE-DIFFERS when they
+#              differ canonically, ENCODE-ERR when the writer refused the form (its `vs.wasm.encode: …` why)
+#   SURFACE    a dsl-surface gap (vs-to-wat cannot spell the form: a throw as a typed operand) is framed again as the
+#              builder frames it (vs.wasm.backend gap-mode 2: `unreachable`, then the coercion) and written by the
+#              encoder (se<k>.wasm) beside the current frame's module (so<k>.wasm): SURFACE-ENCODE-DIFFERS when the
+#              bytes differ
+# A root the backend gaps on is a GAP, counted by the gap's name (`<defn>#<arm>`, or what the frame refuses): the
+# list of arms still to port, most-hit first. When DSL_PARITY_L3B=1, each PARITY module's current twin is also lifted
+# through the WAT -> VS reader at L3b (wasm2wat, vs.wasm.parse/wat->vs, vs-to-wat, wat2wasm): L3B-PARITY when the lift
+# canonicalizes to the same text — the backend's DSL and the L3b output are one program. A miss names the stage that
+# failed, `L3B-MISS <src> root <k> at <stage>: <first error line>` (wasm2wat, lift — its trip, kept in l<k>.log —,
+# wat2wasm, or compare — the first differing canonical lines, kept in lcmp<k>.txt), and the totals line is followed by
+# `l3b misses by stage: wasm2wat=… lift=… wat2wasm=… compare=…`.
+#
+# One driver process frames at most DSL_PARITY_WINDOW roots (default 50): state accumulates across the roots of one
+# process, so a full window ends the run with `N <next-root>` and the driver is restarted there, re-analyzing the forms
+# before it unframed. Measured (test/vs/wasm/phase_w4_roundtrip_test.vs, 222 roots): one unbounded process traps in
+# vs.wasm.transpile (paren -> filterv -> an `unreachable`) 184 roots in (208 on an earlier tree), the root framing at
+# parity in a fresh process; windows 200 and 1000 trip there, 100 and 50 run clean in the same wall time (109 s,
+# 107 s). A restart costs one re-analysis of the source's head: 3.3 s at its worst (jit_wasm.vs from root 900), so the
+# default keeps a 3x margin under the measured trap depth for ~2% time. The depth follows the WAT one process has
+# written (~500 KB: phase_w4's 184th root; jit_wasm.vs root 895, the 46th of its window, a 168 KB root over 364 KB
+# already written, which frames in a fresh process), and no root count bounds that: a root that trips after other roots of its process is rerun at the head of a
+# fresh one, and only a trip there is the root's own (a DIVERGE, or a driver trip counted as a gap).
+#
+# DSL_PARITY_GAPCHECK=1 checks every gap's claim after a source's run: each root the backend gapped on is rerun alone
+# with the driver's `gapcheck`, which hands it to the current framer too. The current frame gapping there as well (its
+# vs.jit-wasm/emit-gap trip) confirms the gap; GAPCHECK-FRAMES names a root the current frame frames — an arm still
+# to port, whatever its label; GAPCHECK-UNSURE a different trip. Totals: `gapcheck … gaps-too=… frames=… unsure=…`.
+#
+# DSL_PARITY_PRELUDE=<file> frames every source over that prelude instead of the CLI's composed one — for a source whose
+# composed prelude the analyzer stops on (KE2-9: eve.map's carries eve's own `defmacro deftype`, F1; the prelude with
+# that form left out is docs/eve-migration/probes/ke2/prelude_skip.py's).
+#
+# Default sources: the .vs suite (vs/test/vs/**/*.vs). Work files in vs/.work/dsl-backend-parity (DSL_PARITY_WORK).
+# Prints a row per source and `DSL-BACKEND-PARITY: sources=… roots=… framed=… parity=… differs=… invalid=…
+# diverge=… gaps=… encode-identical=… encode-bytes=… encode-differs=… encode-err=… surface-encode=<identical>/<n>`,
+# the gaps by kind (`gap kinds: current-frame=… uni-never=… dsl-surface=… to-port=…`), then the gap histogram with
+# each row's kind. Exits 0 when differs = invalid = diverge = encode-differs = encode-err = 0, every surface root's
+# bytes are the current frame's, and framed > 0.
+# Needs wasmtime, wabt 1.0.39 (wat2wasm, wasm2wat: vs/node_modules/.bin first, then PATH) and python3.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+[ -x "$VS/node_modules/.bin/wat2wasm" ] && PATH="$VS/node_modules/.bin:$PATH"   # the toolchain's wabt (npm 1.0.39) first
+work="${DSL_PARITY_WORK:-$VS/.work/dsl-backend-parity}"
+win="${DSL_PARITY_WINDOW:-50}"
+[[ "$win" =~ ^[1-9][0-9]*$ ]] || { echo "DSL-BACKEND-PARITY: FATAL DSL_PARITY_WINDOW must be a positive integer (got '$win')"; exit 1; }
+# the driver's "current frame" is the byte emitter: VS_UNI_FRAME=bytes routes vs.jit.runtime-abi/wuni-module-for to
+# wuni-module-for-bytes in a builder whose UNI frame frames through the backend (and a builder before the flip ignores it)
+WT=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env VS_UNI_FRAME=bytes --dir "$VS::/")
+mkdir -p "$work"
+srcs=("$@")
+if [ ${#srcs[@]} -eq 0 ]; then mapfile -t srcs < <(cd "$VS" && find test/vs -name '*.vs' | sort); fi
+
+# compiled from a copy in the work dir: `vs compile` writes its module beside the source before moving it to -o, so
+# drivers run side by side (each its own DSL_PARITY_WORK) raced on toolchain/dsl-backend.wasm — MEASURED, one of four
+# lost it ("cannot move …/toolchain/dsl-backend.wasm") and ran nothing
+cp "$VS/toolchain/dsl-backend.vs" "$work/drv.vs"
+if ! "$VS/bin/vs" compile "$work/drv.vs" -o "$work/drv.wasm" > "$work/compile.log" 2>&1; then
+  echo "DSL-BACKEND-PARITY: FATAL compiling toolchain/dsl-backend.vs"; tail -5 "$work/compile.log"; exit 1
+fi
+if [ "${DSL_PARITY_L3B:-0}" = 1 ]; then
+  cat > "$work/lift.vs" <<'EOF'
+(ns dsl-backend-lift
+  (:require [vs.wasm.parse :as p]
+            [vs.wasm.transpile :as tp]))
+(let [[in out] *command-line-args*] (spit out (tp/vs-to-wat (p/wat->vs (slurp in)))))
+EOF
+  "$VS/bin/vs" compile "$work/lift.vs" -o "$work/lift.wasm" > "$work/lift-compile.log" 2>&1 \
+    || { echo "DSL-BACKEND-PARITY: FATAL compiling the L3b lifter"; tail -5 "$work/lift-compile.log"; exit 1; }
+fi
+rel() { echo "${1#"$VS"/}"; }
+
+T_roots=0 T_framed=0 T_par=0 T_diff=0 T_inv=0 T_div=0 T_gap=0 T_l3=0 T_l3x=0 T_asm=0 G_ok=0 G_fr=0 G_un=0
+T_eid=0 T_ebyt=0 T_edif=0 T_eerr=0 T_sid=0 T_sn=0
+: > "$work/gaps.txt"; : > "$work/report.txt"
+for src in "${srcs[@]}"; do
+  case "$src" in /*) ;; *) src="$VS/$src" ;; esac
+  name="$(rel "$src")"; d="$work/${name//\//_}"; rm -rf "$d"; mkdir -p "$d"
+  # the CLI's composed prelude for this source (clojure.test's runtime, required libraries, carried value defs)
+  pre=-
+  mapfile -t av < <(bash "$VS/scripts/vs-wasm-leg" --print-argv compile "$src" 2>/dev/null)
+  for ((ai = 0; ai < ${#av[@]}; ai++)); do
+    if [ "${av[ai]}" = test ]; then
+      pdir="$(printf '%s\n' "${av[@]}" | sed -n 's|::/vs1-lib$||p' | tail -1)"
+      [ -n "$pdir" ] && [ -f "$pdir/${av[ai+1]}" ] && { cp "$pdir/${av[ai+1]}" "$d/prelude.vs"; pre="$(rel "$d")/prelude.vs"; }
+    fi
+  done
+  [ -n "${DSL_PARITY_PRELUDE:-}" ] && { cp "$DSL_PARITY_PRELUDE" "$d/prelude.vs"; pre="$(rel "$d")/prelude.vs"; }
+  start=0; prev=-1; : > "$d/out.txt"
+  while :; do
+    "${WT[@]}" "$work/drv.wasm" "$pre" "$(rel "$src")" "$(rel "$d")" "$start" "$win" > "$d/run.$start.txt" 2> "$d/err.$start.txt"; rc=$?
+    if [ "$rc" = 0 ]; then   # done, or the window is full: `N <next-root>` restarts there
+      cat "$d/run.$start.txt" >> "$d/out.txt"
+      next="$(grep -E '^N ' "$d/run.$start.txt" | tail -1 | awk '{print $2}')"
+      [ -z "$next" ] && break
+      if [ "$next" -le "$start" ]; then echo "X window made no progress at root $start" >> "$d/out.txt"; break; fi
+      start="$next"; continue
+    fi
+    last="$(grep -E '^F ' "$d/run.$start.txt" | tail -1 | awk '{print $2}')"
+    if [ -n "$last" ] && [ "$last" != "$start" ]; then
+      # the trip came after other roots in this process, and process state alone can trap a root that frames in a
+      # fresh one: keep the run's lines before that root and rerun it at the head of a fresh process
+      sed "/^F $last /,\$d" "$d/run.$start.txt" >> "$d/out.txt"; start="$last"; continue
+    fi
+    cat "$d/run.$start.txt" >> "$d/out.txt"
+    if [ -z "$last" ] || [ "$last" = "$prev" ]; then
+      echo "X $(grep -E '^A ' "$d/run.$start.txt" | tail -1) $(grep -m1 -E 'RUN-TRIP|trap' "$d/err.$start.txt" | cut -c1-160)" >> "$d/out.txt"; break
+    fi
+    prev="$last"
+    if grep -q "^D $last " "$d/out.txt" && ! grep -q "^O $last " "$d/out.txt"; then echo "V $last" >> "$d/out.txt"
+    else echo "Y $last $(grep -m1 -E 'RUN-TRIP|trap' "$d/err.$start.txt" | cut -c1-160)" >> "$d/out.txt"; fi
+    start=$((last + 1))
+  done
+  if [ "${DSL_PARITY_GAPCHECK:-0}" = 1 ]; then   # each gap's claim: the current frame gaps on the root too
+    while read -r _ k why; do
+      "${WT[@]}" "$work/drv.wasm" "$pre" "$(rel "$src")" "$(rel "$d")" "$k" 1 gapcheck > "$d/gck.$k.txt" 2> "$d/gck-err.$k.txt"; rc=$?
+      if [ "$rc" != 0 ] && grep -q -E 'RUN-TRIP.*/emit-gap' "$d/gck-err.$k.txt"; then G_ok=$((G_ok + 1))
+      elif [ "$rc" = 0 ] && grep -q "^Q $k " "$d/gck.$k.txt"; then
+        G_fr=$((G_fr + 1)); echo "GAPCHECK-FRAMES $name root $k (the current frame frames it): $why" | cut -c1-200 >> "$work/report.txt"
+      else
+        G_un=$((G_un + 1)); echo "GAPCHECK-UNSURE $name root $k: $(grep -m1 -E 'RUN-TRIP|trap' "$d/gck-err.$k.txt" | cut -c1-120)" >> "$work/report.txt"
+      fi
+    done < <(grep -E '^G ' "$d/out.txt")
+  fi
+  roots=$(grep -c '^F ' "$d/out.txt"); framed=0 par=0 diff=0 inv=0 div=0 gap=0 l3=0 l3x=0 asm=0 eid=0 ebyt=0 edif=0 eerr=0 sid=0 sn=0
+  while read -r tag k rest; do
+    case "$tag" in
+      G) gap=$((gap + 1)); echo "$rest" >> "$work/gaps.txt" ;;
+      V) div=$((div + 1)); echo "DIVERGE $name root $k" >> "$work/report.txt" ;;
+      Y) gap=$((gap + 1)); echo "driver trip: $rest" | cut -c1-120 >> "$work/gaps.txt" ;;
+      X) echo "STOPPED $name: $rest" | cut -c1-200 >> "$work/report.txt" ;;
+      EE) eerr=$((eerr + 1)); echo "ENCODE-ERR $name root $k: $rest" | cut -c1-200 >> "$work/report.txt" ;;
+      SO) sn=$((sn + 1))
+          if [ -f "$d/se$k.wasm" ] && cmp -s "$d/se$k.wasm" "$d/so$k.wasm"; then sid=$((sid + 1))
+          else echo "SURFACE-ENCODE-DIFFERS $name root $k ($(cmp "$d/se$k.wasm" "$d/so$k.wasm" 2>&1 | head -1 | sed 's/^.* differ: //'))" >> "$work/report.txt"; fi ;;
+      O) framed=$((framed + 1))
+         if [ -f "$d/e$k.wasm" ]; then   # the writer's module against the current one: bytes, then canonically
+           if cmp -s "$d/e$k.wasm" "$d/o$k.wasm"; then eid=$((eid + 1))
+           elif python3 "$VS/toolchain/dsl-parity.py" compare "$d/e$k.wasm" "$d/o$k.wasm" > "$d/ecmp$k.txt" 2>&1; then
+             ebyt=$((ebyt + 1)); echo "ENCODE-BYTES $name root $k: bytes differ, canonically equal ($(cmp "$d/e$k.wasm" "$d/o$k.wasm" | head -1 | sed 's/^.* differ: //'))" >> "$work/report.txt"
+           else edif=$((edif + 1)); echo "ENCODE-DIFFERS $name root $k (see $(rel "$d")/ecmp$k.txt)" >> "$work/report.txt"; fi
+         fi
+         if ! wat2wasm --enable-threads --enable-exceptions "$d/d$k.wat" -o "$d/d$k.wasm" 2> "$d/d$k.wabt"; then
+           if grep -qaE 'Aborted\(\)|RuntimeError: memory access out of bounds' "$d/d$k.wabt"; then   # wabt's own crash, not a refusal: see ASM-CRASH above
+             asm=$((asm + 1)); echo "ASM-CRASH $name root $k: wat2wasm crashed, unverified (folded nesting $(python3 -c 'import sys
+d = m = 0
+for c in open(sys.argv[1]).read():
+    d += (c == "(") - (c == ")"); m = max(m, d)
+print(m)' "$d/d$k.wat"))" >> "$work/report.txt"; continue
+           fi
+           inv=$((inv + 1)); echo "INVALID $name root $k: $(head -c 200 "$d/d$k.wabt" | tr '\n' ' ')" >> "$work/report.txt"; continue
+         fi
+         if python3 "$VS/toolchain/dsl-parity.py" compare "$d/d$k.wasm" "$d/o$k.wasm" > "$d/cmp$k.txt" 2>&1; then
+           par=$((par + 1))
+           if [ "${DSL_PARITY_L3B:-0}" = 1 ]; then   # a miss names the stage that failed and its first error line
+             why=""
+             if ! wasm2wat --enable-threads --enable-exceptions --generate-names --fold-exprs "$d/o$k.wasm" -o "$d/o$k.wat" 2> "$d/o$k.w2w"; then
+               why="wasm2wat: $(head -1 "$d/o$k.w2w")"
+             elif ! "${WT[@]}" "$work/lift.wasm" "$(rel "$d")/o$k.wat" "$(rel "$d")/l$k.wat" > "$d/l$k.log" 2>&1; then
+               why="lift: $(grep -m1 -aE 'RUN-TRIP|trap|rror' "$d/l$k.log" | sed -E 's/^.*:message "(([^"\\]|\\.)*)".*$/\1/')"
+             elif ! wat2wasm --enable-threads --enable-exceptions "$d/l$k.wat" -o "$d/l$k.wasm" 2> "$d/l$k.wabt"; then
+               why="wat2wasm: $(head -1 "$d/l$k.wabt")"
+             elif ! python3 "$VS/toolchain/dsl-parity.py" compare "$d/d$k.wasm" "$d/l$k.wasm" > "$d/lcmp$k.txt" 2>&1; then
+               why="compare: $(grep -m1 'first difference' "$d/lcmp$k.txt" | sed 's/^ *//') a: $(grep -m1 '^    a ' "$d/lcmp$k.txt" | sed 's/^ *a *//') b: $(grep -m1 '^    b ' "$d/lcmp$k.txt" | sed 's/^ *b *//')"
+             fi
+             if [ -z "$why" ]; then l3=$((l3 + 1))
+             else l3x=$((l3x + 1)); echo "L3B-MISS $name root $k at $why" | cut -c1-300 >> "$work/report.txt"; fi
+           fi
+         else diff=$((diff + 1)); echo "DIFFERS $name root $k (see $(rel "$d")/cmp$k.txt)" >> "$work/report.txt"; fi ;;
+    esac
+  done < <(grep -E '^(G|V|Y|O|X|EE|SO) ' "$d/out.txt")
+  printf '%-58s roots=%3d framed=%3d parity=%3d differs=%d invalid=%d diverge=%d gaps=%d encode=%d/%d%s%s\n' "$name" "$roots" "$framed" "$par" "$diff" "$inv" "$div" "$gap" "$eid" "$framed" \
+    "$( [ "$asm" -gt 0 ] && echo " asm-crash=$asm")" "$( [ "${DSL_PARITY_L3B:-0}" = 1 ] && echo " l3b=$l3/$((l3 + l3x))")"
+  T_asm=$((T_asm + asm)); T_eid=$((T_eid + eid)); T_ebyt=$((T_ebyt + ebyt)); T_edif=$((T_edif + edif)); T_eerr=$((T_eerr + eerr))
+  T_sid=$((T_sid + sid)); T_sn=$((T_sn + sn))
+  T_roots=$((T_roots + roots)); T_framed=$((T_framed + framed)); T_par=$((T_par + par)); T_diff=$((T_diff + diff))
+  T_inv=$((T_inv + inv)); T_div=$((T_div + div)); T_gap=$((T_gap + gap)); T_l3=$((T_l3 + l3)); T_l3x=$((T_l3x + l3x))
+done
+echo "DSL-BACKEND-PARITY: sources=${#srcs[@]} roots=$T_roots framed=$T_framed parity=$T_par differs=$T_diff invalid=$T_inv diverge=$T_div gaps=$T_gap encode-identical=$T_eid encode-bytes=$T_ebyt encode-differs=$T_edif encode-err=$T_eerr surface-encode=$T_sid/$T_sn$( [ "$T_asm" -gt 0 ] && echo " asm-crash=$T_asm")$( [ "${DSL_PARITY_L3B:-0}" = 1 ] && echo " l3b-parity=$T_l3/$((T_l3 + T_l3x))")"
+[ "${DSL_PARITY_L3B:-0}" = 1 ] && echo "l3b misses by stage: $(for s in wasm2wat lift wat2wasm compare; do printf '%s=%s ' "$s" "$(grep -c "^L3B-MISS .* at $s: " "$work/report.txt")"; done | sed 's/ $//')"
+[ -s "$work/report.txt" ] && sed 's/^/  /' "$work/report.txt" | head -40
+# a gap is the current frame's own (its why ends "(the current frame gaps)"), a frame the UNI frame never takes ("(a
+# frame the UNI frame never takes)"), an instruction the DSL cannot spell ("dsl-surface: …", the DSL's to grow), or —
+# any other why, a driver trip included — an arm still to port
+g_cur=$(grep -c '(the current frame gaps)' "$work/gaps.txt"); g_nev=$(grep -c 'the UNI frame never takes' "$work/gaps.txt")
+g_dsl=$(grep -c '^dsl-surface: ' "$work/gaps.txt")
+echo "gap kinds: current-frame=$g_cur uni-never=$g_nev dsl-surface=$g_dsl to-port=$((T_gap - g_cur - g_nev - g_dsl))"
+[ "${DSL_PARITY_GAPCHECK:-0}" = 1 ] && echo "gapcheck (the current frame on each gapped root): gaps-too=$G_ok frames=$G_fr unsure=$G_un"
+echo "gaps by name (most-hit first; [cur] the current frame gaps too, [never] a frame the UNI frame never takes, dsl-surface the DSL's to grow, unmarked an arm to port):"
+awk '{ t = index($0, "(the current frame gaps)") ? " [cur]" : (index($0, "the UNI frame never takes") ? " [never]" : "")
+       match($0, /^[^ :]+(#[0-9a-z]+)?(: [a-z][a-z0-9 -]*[a-z0-9])?/); print substr($0, 1, RLENGTH) t }' "$work/gaps.txt" \
+  | sort | uniq -c | sort -rn | head -60
+[ "$T_diff" = 0 ] && [ "$T_inv" = 0 ] && [ "$T_div" = 0 ] && [ "$T_edif" = 0 ] && [ "$T_eerr" = 0 ] && [ "$T_sid" = "$T_sn" ] && [ "$T_framed" -gt 0 ]

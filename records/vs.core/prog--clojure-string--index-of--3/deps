@@ -1,0 +1,5 @@
+<
+vs.core/rt-str-find
+vs.core/rt-str?
+vs.core/rt-trap
+vs.macros/defn-core

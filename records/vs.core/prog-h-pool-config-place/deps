@@ -1,0 +1,5 @@
+vs.core/prog-h-place
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-var-find
+vs.macros/defn-core

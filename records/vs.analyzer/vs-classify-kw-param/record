@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/vs-classify-kw-param
+source src/vs/analyzer.vs
+span sha256:daa46dad1041180bb43ea7608cb0bb1f8745a46fa705a7cb73051b981181a2b6 546
+module fn fn.wasm sha256:5703e341c9c2564419a01836eb25dee691be5d788c44d727b991cb3a5531de7d 1962 kind=1
+leaf fn 0 "void"
+leaf fn 1 "vs.analyzer/accumulator-1"
+leaf fn 2 "vs.analyzer/wit-kind"
+leaf fn 3 "prim"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer/wit-name"
+leaf fn 6 "vs.analyzer/accumulator-2"
+leaf fn 7 "ref"
+leaf fn 8 "vs.analyzer/type-def-find"
+leaf fn 9 "enum"
+leaf fn 10 "vs.analyzer/wit-members"
+leaf fn 11 "vs.analyzer/accumulator-3"
+leaf fn 12 "flags"
+leaf fn 13 "other"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

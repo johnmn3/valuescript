@@ -1,0 +1,5 @@
+vs.core/prog-h-state-cas-once
+vs.core/rt-nil?
+vs.core/rt-var-find
+vs.core/rt-var-put-absent!
+vs.macros/defn-core

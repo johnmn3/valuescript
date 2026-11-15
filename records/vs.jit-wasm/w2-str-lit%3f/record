@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w2-str-lit?
+source src/vs/jit_wasm.vs
+span sha256:630d82a29a7eee2e6f117948d9eb4606cd6efdf09dc358b2b7088323ddd1eed4 133
+module fn fn.wasm sha256:4f079343904ea4f97626da331a781c03e12ba23a53bac1b561bcca372fa9b600 747 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "kind"
+leaf fn 2 "vs.jit-wasm/ir-get"
+inline vs.jit-wasm/ir-lit-kind
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

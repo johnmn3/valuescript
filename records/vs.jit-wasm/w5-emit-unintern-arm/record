@@ -1,0 +1,25 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-unintern-arm
+source src/vs/jit_wasm.vs
+span sha256:40136cf8cbeec7658fbb3e6452a78b0bf857491bb2d9ba195cf3c488610bc26d 1482
+module fn fn.wasm sha256:7156fa7a10deac485e22926678103b50e46088498102fc03abd69361bb2d1ca9 1238 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 4 "vs.jit.wasm-builder/i32-const"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 6 "vs.jit.wasm-builder/local-tee"
+leaf fn 7 "vs.jit.wasm-builder/i32-load"
+leaf fn 8 "vs.jit.wasm-builder/i32-lt-s"
+leaf fn 9 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 10 "vs.jit.wasm-builder/local-get"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-emit-dcall
+inline vs.jit-wasm/w6-emit-host-operand
+inline vs.jit-wasm/w6-mt-host
+inline vs.jit-wasm/wu-fi-d1
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.closures/clo_capc
+source src/vs/kernel/wasm/closures.vs
+span sha256:37cf30f72c1f3b3dfe86d0daad5ad249ea355820fed09eb6a7c89d656626d503 86
+module kbody k1.body sha256:28cf220c543d62916b6fce58dd5bccd17f661727f7618892caba0fb0a059aa22 9 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "clo-capc"
+layout kernel
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39

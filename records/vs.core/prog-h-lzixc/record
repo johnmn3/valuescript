@@ -1,0 +1,19 @@
+vs-record 1
+name vs.core/prog-h-lzixc
+source src/vs/core.vs
+span sha256:109c625bc2624824473ff90ecb9ee5078c5c98f76d02f7cef7e227a40c100ba8 556
+module fn fn.wasm sha256:11a80966f93884e7d6f88170856917fe0234cb33d752f01bfd227468a9e210dc 2590 kind=1
+module clo-a8b29497217ec599 clo-a8b29497217ec599.wasm sha256:1a5ad5cc8876eaac1a3487c5ccdd9f3148319b4f7b9e05f2d8a95083018e647a 357 kind=1 cid=clo-a8b29497217ec599 capc=4 argc=0
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "identity"
+leaf fn 2 "clo-a8b29497217ec599"
+leaf fn 3 "vs.core/lazy-seq-named"
+leaf fn 4 "clojure.lang.StringSeq"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-hof-at"
+leaf fn 7 "vs.core/frame-create"
+leaf clo-a8b29497217ec599 0 "vs.core/prog-h-lzixc"
+inline vs.core/prog-h-lzcc
+inline vs.core/prog-h-lzccs
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

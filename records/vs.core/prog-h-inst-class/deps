@@ -1,0 +1,10 @@
++
+<
+vs.core/prog-h-class-name
+vs.core/prog-h-misc-bidx
+vs.core/prog-h-misc-last-slash
+vs.core/rt-char?
+vs.core/rt-scat
+vs.core/rt-ssub
+vs.core/rt-ssub-r
+vs.macros/defn-core

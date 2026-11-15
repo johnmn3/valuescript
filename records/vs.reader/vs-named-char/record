@@ -1,0 +1,12 @@
+vs-record 1
+name vs.reader/vs-named-char
+source src/vs/reader.vs
+span sha256:eaf156a65dbefa303036457b46495549c0c3134741eefd99a6643b07293ccb7b 138
+module fn fn.wasm sha256:a7b58e47a7fb07fe021e5e8605749a50664746a55387c2d7e0b90793431f850f 738 kind=1
+leaf fn 0 "vs.reader/vs-named-char-match?"
+leaf fn 1 "length"
+leaf fn 2 "vs.reader/cursor-advance-byte"
+leaf fn 3 "vs.core/rt-drop-own"
+inline vs.reader/vs-advance-n
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

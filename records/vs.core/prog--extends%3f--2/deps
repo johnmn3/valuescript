@@ -1,0 +1,7 @@
+vs.core/-c2-get3
+vs.core/prog--contains?--2
+vs.core/prog-h-map-or0
+vs.core/prog-h-type-key
+vs.core/rt-atom-peek
+vs.core/rt-nil
+vs.macros/defn-core

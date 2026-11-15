@@ -1,0 +1,15 @@
++
+=
+aget
+alength
+identical?
+nil?
+vs.core/all-map-or-nil?
+vs.core/coll-merge-nonmap
+vs.core/eve-hamt-empty
+vs.core/map-arg?
+vs.core/map-entries-into
+vs.core/rt-seal-eq
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

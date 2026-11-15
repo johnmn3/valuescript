@@ -1,0 +1,8 @@
+vs.jit-wasm/-wnkfl
+vs.jit-wasm/call-arg
+vs.jit-wasm/w5-emit-as
+vs.jit-wasm/w5-tk-operand?
+vs.jit.wasm-builder/i32-const-int
+vs.jit.wasm-builder/i32-eq
+vs.jit.wasm-builder/i32-ne
+vs.macros/defn-core

@@ -1,0 +1,7 @@
+vs-record 1
+name vs.ir/smoke-ir
+source src/vs/ir.vs
+span sha256:b374f7b6005c68861f30d16c592a7e90856b1f6ebb1f94044fa8d70f57ca8de3 21
+module fn fn.wasm sha256:41265860477d6eb8639dd0b0633e0496af59dd8596e9aa5e077d4a8d263aad87 315 kind=1
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

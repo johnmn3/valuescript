@@ -1,0 +1,5 @@
+vs.core/-atom?
+vs.core/prog-h-atom-meta-assoc!
+vs.core/rt-var-meta!
+vs.core/rt-var?
+vs.macros/defn-core

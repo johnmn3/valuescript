@@ -1,0 +1,14 @@
+vs-record 1
+name vs.wasm.encode/od-put8
+source src/vs/wasm/encode.vs
+span sha256:b20e27e8e05cea2e66fb5fd1af214e57f57dc58eff36d7d87624f68e63757da2 64
+module fn fn.wasm sha256:633bb84044a5078dcc010c4e548dc308e049ce0935fe8fcd9b313405cb564a5f 467 kind=1
+leaf fn 0 "vs.wasm.encode/od-byte-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "second"
+leaf fn 4 "aget"
+leaf fn 5 "vs.wasm.encode/__vs-rt-strput"
+inline vs.wasm.encode/od-byte-str
+layout none
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

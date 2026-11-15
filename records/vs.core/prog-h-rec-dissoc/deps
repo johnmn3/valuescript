@@ -1,0 +1,7 @@
+=
+vs.core/prog-h-rec-field?
+vs.core/prog-h-rec-fields
+vs.core/rt-coll-map-dissoc
+vs.core/rt-nil?
+vs.core/rt-untyped
+vs.macros/defn-core

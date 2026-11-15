@@ -1,0 +1,27 @@
+vs-record 1
+name vs.jit-wasm/callee-off
+source src/vs/jit_wasm.vs
+span sha256:41283e0d4db7f4b98eec9771f7e5eb9b1fc2c89972b30fc94d8c3f910b979a21 569
+module fn fn.wasm sha256:96b34b80b8b6cdeccaba1d3a56f35b08720167e484f3f312ded6ab73fa3cf6b8 2319 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/-wsrn"
+leaf fn 3 ""
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/w7i-tail-after-slash"
+leaf fn 6 "vs.jit-wasm/-ACCB-TK"
+leaf fn 7 "lookup-value"
+leaf fn 8 "count"
+leaf fn 9 "subs"
+leaf fn 10 "polymorphic-count"
+leaf fn 11 "js-length"
+leaf fn 12 "str"
+leaf fn 13 "polymorphic-nth"
+leaf fn 14 "form-nth"
+leaf fn 15 "js-nth"
+leaf fn 16 "jit-lookup-string"
+leaf fn 17 "vs.ir/vs-lookup-string"
+leaf fn 18 "vs.jit-wasm/wasm-intern-str"
+inline vs.jit-wasm/-vcount
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

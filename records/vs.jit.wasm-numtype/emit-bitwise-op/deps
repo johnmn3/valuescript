@@ -1,0 +1,9 @@
+=
+vs.jit.wasm-builder/i32-and
+vs.jit.wasm-builder/i32-or
+vs.jit.wasm-builder/i32-shl
+vs.jit.wasm-builder/i32-shr-s
+vs.jit.wasm-builder/i32-shr-u
+vs.jit.wasm-builder/i32-xor
+vs.macros/cond-core
+vs.macros/defn-core

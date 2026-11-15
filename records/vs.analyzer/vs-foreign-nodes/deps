@@ -1,0 +1,13 @@
++
+<
+vs.analyzer-scope/nsc-wasm-modules
+vs.analyzer-scope/nsc-wit-modules
+vs.analyzer-scope/nsmod-at
+vs.analyzer-scope/nsmod-count
+vs.analyzer/accumulator-push
+vs.analyzer/reader-accum-new
+vs.analyzer/vs-foreign-analyze
+vs.analyzer/vs-wasm-module-forms
+vs.analyzer/vs-wit-module-forms
+vs.macros/defn-core
+vs.macros/when-core

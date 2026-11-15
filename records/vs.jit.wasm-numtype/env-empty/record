@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit.wasm-numtype/env-empty
+source src/vs/jit/wasm_numtype.vs
+span sha256:c86b669f7fdfe99e9cd31271db1341138adf67ee9913ff4f6e6338ad0c532c4c 22
+module fn fn.wasm sha256:a6e43568a818baf3e65aaff770aec6460f2ca7ded2babd78206b1c7bc0ddfad3 321 kind=1
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,12 @@
++
+vs.core/-c2-get3
+vs.core/prog--first
+vs.core/prog--next
+vs.core/prog--nth--3
+vs.core/prog--seq
+vs.core/prog-h-pred-vec?
+vs.core/prog-h-reduced?
+vs.core/rt-call3
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.macros/defn-core

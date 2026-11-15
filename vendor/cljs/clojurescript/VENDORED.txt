@@ -1,0 +1,5 @@
+ClojureScript 1.11.132 — clojure.set, vendored unmodified for the CLJSJ proofs (docs/cljs-compat/design.md §7.1):
+reitit-frontend's dependency (reitit.frontend requires clojure.set); the core has no clojure.set of its own
+
+source: https://repo1.maven.org/maven2/org/clojure/clojurescript/1.11.132/ (the release jar, sha256 3657c2d5db7ea8ea46cee01eff0343771501a9d4882c60622535f46635290151; only clojure/set.cljs is kept, byte for byte)
+license: Eclipse Public License 1.0

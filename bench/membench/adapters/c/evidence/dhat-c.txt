@@ -1,0 +1,12 @@
+c adapter DHAT validation — 2026-10-25T05:19:53+00:00 — box: htch-runtime — valgrind-3.22.0
+Total:     4,100,096 bytes in 1,001 blocks
+At t-gmax: 4,100,096 bytes in 1,001 blocks
+At t-end:  3,072,000 bytes in 750 blocks
+Reads:     86 bytes
+Writes:    4,096,086 bytes
+interposer figures (from conformance-c.txt): total requested 4096000 B in 1000 blocks; live after free250 3072000 B in 750 blocks
+comparison (computed from the DHAT lines above):
+dhat total bytes=4100096 blocks=1001 vs interposer 4096000/1000 -> err 0.1000%
+dhat t-gmax bytes=4100096 blocks=1001
+dhat t-end  bytes=3072000 blocks=750 vs interposer 3072000/750 -> err 0.0000%
+DHAT_VALIDATION=PASS

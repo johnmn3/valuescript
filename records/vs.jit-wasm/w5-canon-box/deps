@@ -1,0 +1,5 @@
+vs.jit-wasm/boxbool-fi
+vs.jit-wasm/boxnil-fi
+vs.jit-wasm/w5-nil-literal?
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core

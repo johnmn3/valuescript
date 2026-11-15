@@ -1,0 +1,5 @@
+reader-symbol?
+vs.macros/-js-get
+vs.macros/-truthy?
+vs.macros/defn-core
+vs.reader-host/symMeta

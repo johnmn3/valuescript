@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/lu-arity-notes!
+source src/vs/analyzer.vs
+span sha256:44bd0d37dd2fe02e7bd8568018147eb4e8f3fa8d6c269aa5eda02cd169f2426f 1257
+module fn fn.wasm sha256:d775024593de44153855835d8b3e3a486d2ea69d1444047f9086767c79f6294a 2735 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "&"
+leaf fn 2 "vs.analyzer/lu-mentions?"
+leaf fn 3 "js-nth"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer/lu-use"
+leaf fn 6 "#"
+leaf fn 7 "str"
+leaf fn 8 "vs.analyzer/lu-noret"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/lu-max
+inline vs.analyzer/lu-noret-key
+inline vs.analyzer/lu-noret-push!
+inline vs.analyzer/lu-x?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

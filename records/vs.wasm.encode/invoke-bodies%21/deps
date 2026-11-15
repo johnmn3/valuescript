@@ -1,0 +1,17 @@
+*
++
+-
+<
+<=
+=
+>
+inc
+vs.jit-wasm/-vnth
+vs.jit.wasm-builder/wasm-buffer-byte
+vs.jit.wasm-builder/wasm-buffer-length
+vs.jit.wasm-builder/wasm-buffer-patch-byte
+vs.jit.wasm-builder/wasm-buffer-patch5
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core
+vs.wasm.encode/invoke-packed-body!

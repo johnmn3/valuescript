@@ -1,0 +1,16 @@
+== fn
+vs-pos 1 relative
+341 2 4 3 5 25
+343 2 4 70 4 90
+379 2 -1 23 -1 92
+398 2 4 37 4 96
+405 2 4 22 4 134 vs.wasm.backend/dcall-form
+407 2 4 97 4 119
+414 2 4 22 4 134 vs.wasm.backend/dcall-form
+416 2 4 120 4 133
+423 2 4 22 4 134 vs.wasm.backend/dcall-form
+425 2 -3 42 -3 70
+436 2 -2 48 -2 72 vs.wasm.backend/d-w6k-emit-handle-p
+438 2 -4 28 -4 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+458 2 4 3 5 25
+469 0 0 0 0 0

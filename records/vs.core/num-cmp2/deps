@@ -1,0 +1,8 @@
+<
+=
+vs.core/num-equals
+vs.core/num-ge
+vs.core/num-gt
+vs.core/num-le
+vs.core/num-lt
+vs.macros/defn-core

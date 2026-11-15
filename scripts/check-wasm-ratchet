@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+#
+# check-wasm-ratchet — the compiler carries no JavaScript host surface: a plain pass/fail check.
+#
+#   1. no `__vs_*` host bridge is registered in JavaScript under src/vs (`runtime['__vs_name'…`);
+#   2. no JavaScript file (.js, .mjs, .cjs) exists anywhere under src/vs.
+#
+# Both must be zero; there is no baseline (the shrink-only ratchet this was is retired: its baselines,
+# .wasm-ratchet and .wasm-ratchet-bridges, are no longer read). The name is kept for the hooks and CI that call it.
+#
+#   scripts/check-wasm-ratchet                      check the working tree
+#   scripts/check-wasm-ratchet --installed-as-hook  the pre-commit form (same check)
+#
+# Bash on purpose: the gate that refuses JavaScript does not need a JavaScript runtime to run.
+set -eu
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+case "${1:-}" in ""|--installed-as-hook) ;; *) echo "usage: check-wasm-ratchet [--installed-as-hook]" >&2; exit 2 ;; esac
+
+bridges="$(grep -rhoE "runtime\[['\"]__vs_[A-Za-z0-9_]+" "${ROOT}/src/vs" --include='*.js' --include='*.mjs' --include='*.cjs' 2>/dev/null \
+            | sed -E "s/.*['\"]//" | sort -u || true)"
+jsfiles="$(cd "$ROOT" && find src/vs \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -type f 2>/dev/null | sort || true)"
+
+fail=0
+if [ -n "$bridges" ]; then
+  echo "check-wasm-ratchet FAIL — __vs_* bridge(s) registered in JavaScript under src/vs:" >&2
+  printf '  %s\n' $bridges >&2
+  echo "Write the capability in .vs, or as a named wasm import group, instead." >&2
+  fail=1
+fi
+if [ -n "$jsfiles" ]; then
+  echo "check-wasm-ratchet FAIL — JavaScript under src/vs:" >&2
+  printf '  %s\n' $jsfiles >&2
+  echo "Product code is .vs or WAT; tooling is bash or Python." >&2
+  fail=1
+fi
+[ "$fail" -eq 0 ] && echo "check-wasm-ratchet OK: 0 JavaScript files and 0 __vs_* bridges under src/vs"
+exit "$fail"

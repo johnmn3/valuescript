@@ -1,0 +1,13 @@
+<
+=
+conj
+inc
+not
+vs.compiler-utils/form-count
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.wasm.encode/defn?
+vs.wasm.encode/fnth
+vs.wasm.encode/head
+vs.wasm.encode/mem-import?

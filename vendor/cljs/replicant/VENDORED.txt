@@ -1,0 +1,11 @@
+replicant 2026.07.1 — vendored unmodified (2026-10-19: real libraries, not
+ports). Not yet loadable by a VS program: the report's Unit 2 names the three compile-time
+spellings that stop it (replicant.env's guarded require at macro time, replicant.string's protocol method to-string,
+replicant.mutation-log's :extend-via-metadata), and the consumer difference (a :contenteditable element's children).
+
+source: https://repo.clojars.org/no/cjohansen/replicant/2026.07.1/ (the release jar replicant-2026.07.1.jar, sha256
+a9cfc19460d0c8dc8fdefde7ebaf5c4ac35cbee71f2e0007d7833c39c6a0c14c; its 17 .clj / .cljc / .cljs files under replicant/,
+byte for byte — the jar's clj-kondo.exports configuration is a linter's, not the library's, and is not kept)
+license: MIT — the repository's LICENSE at the release tag, https://raw.githubusercontent.com/cjohansen/replicant/v2026.07.1/LICENSE
+(sha256 beb68e835fba7e0fc4ca1e2e708a4d53991a4bf6864a66e7295d3194af4e67a2); the jar carries none, and its pom names
+the license "EPL" with the MIT license's URL

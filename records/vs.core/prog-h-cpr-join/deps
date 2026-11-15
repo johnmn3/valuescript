@@ -1,0 +1,7 @@
++
+vs.core/prog-h-cpr
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-seqat
+vs.core/rt-vec-in?
+vs.macros/defn-core

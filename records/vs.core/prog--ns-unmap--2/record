@@ -1,0 +1,25 @@
+vs-record 1
+name vs.core/prog--ns-unmap--2
+source src/vs/core.vs
+span sha256:a0a002e76d63a4c5897f7a7d1db591acc572ab11cf4770101a1d7ad199b7d497 450
+module fn fn.wasm sha256:f4c9cc3d5efd74057cb9624a934126cca7278dd79a419b7d084be27385917739 701 kind=1
+module clo-8ae7bd38b3f26d9a clo-8ae7bd38b3f26d9a.wasm sha256:e7b3d0bba616268db0548bd0eaf063ed6c0a161945bd29729389574ab889905d 748 kind=1 cid=clo-8ae7bd38b3f26d9a capc=1 argc=1
+leaf fn 0 "vs.core/prog--the-ns--1"
+leaf fn 1 "vs.core/rt-ns-name"
+leaf fn 2 "vs.core/rt-sym?"
+leaf fn 3 "vs.core/prog-h-cast-error"
+leaf fn 4 "identity"
+leaf fn 5 "clo-8ae7bd38b3f26d9a"
+leaf fn 6 "vs.core/prog-h-ns-update!"
+leaf fn 7 "vs.core/rt-nil"
+leaf clo-8ae7bd38b3f26d9a 0 "interns"
+leaf clo-8ae7bd38b3f26d9a 1 "vs.core/rt-nil"
+leaf clo-8ae7bd38b3f26d9a 2 "vs.core/-c2-get3"
+leaf clo-8ae7bd38b3f26d9a 3 "unmapped"
+leaf clo-8ae7bd38b3f26d9a 4 "vs.core/rt-map?"
+leaf clo-8ae7bd38b3f26d9a 5 "vs.core/rt-map0"
+leaf clo-8ae7bd38b3f26d9a 6 "vs.core/rt-map-dissoc"
+leaf clo-8ae7bd38b3f26d9a 7 "vs.core/rt-passoc"
+inline vs.core/prog-h-ns-of
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

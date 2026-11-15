@@ -1,0 +1,7 @@
+=
+vs.jit-wasm/call-core-name
+vs.jit-wasm/w5-arith?
+vs.jit-wasm/w5-bitwise?
+vs.jit-wasm/w5-compare?
+vs.macros/defn-core
+vs.macros/or-core

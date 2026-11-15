@@ -1,0 +1,5 @@
+vs.jit.wasm-builder/-WBUF-TK
+vs.jit.wasm-builder/-wasm-buffer-zero-slots
+vs.jit.wasm-builder/frame-create
+vs.jit.wasm-builder/wbuf-slot-count
+vs.macros/defn-core

@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/mx-definline
+source src/vs/analyzer.vs
+span sha256:52c6682c7712d436c752c87cfdf74daf684a50d8b3ba6bf0645a4d22fab1007b 987
+module fn fn.wasm sha256:8432ee5ddf5d1d457c103c7cd03b7121dfe8ea813cdbf4dec9bae885ce89f3c0 2174 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "less-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "definline requires a param vector and an expression"
+leaf fn 4 "vs.reader/reader-error!"
+leaf fn 5 "vs.analyzer/sq-normalize"
+leaf fn 6 "vs.analyzer/mx-dl-fold"
+leaf fn 7 "definline "
+leaf fn 8 ": its template must be a syntax-quote"
+leaf fn 9 " over its params \xe2\x80\x94 the compiler evaluates no template (THE MACRO EVALUATOR is deleted, U2.5)"
+leaf fn 10 "str"
+leaf fn 11 "defn"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "vs.analyzer/make-list"
+inline vs.analyzer/accumulator-1
+inline vs.analyzer/mx-acc-onto
+inline vs.analyzer/vs-compile-error!
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

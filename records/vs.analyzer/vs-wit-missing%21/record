@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/vs-wit-missing!
+source src/vs/analyzer.vs
+span sha256:4c1d91f4cb658e57761c481b7be9121d61b62a933d51617eb9011ed5079d96f3 291
+module fn fn.wasm sha256:c19c67629c110e7bc0f2c38ec149f03e427e2af3ff52dba409a9035a65641ad6 1538 kind=1
+leaf fn 0 ":require-wit "
+leaf fn 1 " \xe2\x80\x94 "
+leaf fn 2 " has no function export \""
+leaf fn 3 "str"
+leaf fn 4 "\" for the WIT function "
+leaf fn 5 " (its functions: "
+leaf fn 6 "form-count"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "js-nth"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 ""
+leaf fn 12 " "
+leaf fn 13 ")"
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 "vs.reader/reader-error!"
+inline vs.analyzer/vs-compile-error!
+inline vs.analyzer/vs-join-names
+inline vs.analyzer/wm-export-names
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

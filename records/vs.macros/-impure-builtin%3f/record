@@ -1,0 +1,40 @@
+vs-record 1
+name vs.macros/-impure-builtin?
+source src/vs/macros.vs
+span sha256:03767eece81a6bf40a4e1bd8673e1750e60343013a38a0212bec5b77ad781878 1057
+module fn fn.wasm sha256:553f390e46de584ab61d05294a196c7538ef9db721db50b5c5a1ebdaa6c907ae 12745 kind=1
+leaf fn 0 "swap!"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "reset!"
+leaf fn 3 "compare-and-set!"
+leaf fn 4 "vswap!"
+leaf fn 5 "vreset!"
+leaf fn 6 "set!"
+leaf fn 7 "alter"
+leaf fn 8 "ref-set"
+leaf fn 9 "commute"
+leaf fn 10 "send"
+leaf fn 11 "send-off"
+leaf fn 12 "println"
+leaf fn 13 "prn"
+leaf fn 14 "print"
+leaf fn 15 "pr"
+leaf fn 16 "printf"
+leaf fn 17 "print-str"
+leaf fn 18 "newline"
+leaf fn 19 "read-line"
+leaf fn 20 "flush"
+leaf fn 21 "slurp"
+leaf fn 22 "spit"
+leaf fn 23 "read-string"
+leaf fn 24 "rand"
+leaf fn 25 "rand-int"
+leaf fn 26 "rand-nth"
+leaf fn 27 "shuffle"
+leaf fn 28 "random-sample"
+leaf fn 29 "System/currentTimeMillis"
+leaf fn 30 "js/Date.now"
+leaf fn 31 "throw"
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

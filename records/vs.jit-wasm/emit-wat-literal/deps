@@ -1,0 +1,11 @@
+=
+vs.jit-wasm/emit-gap
+vs.jit-wasm/ir-lit-int
+vs.jit-wasm/ir-lit-kind
+vs.jit-wasm/lit-float
+vs.jit-wasm/w1-emit-interned
+vs.jit.wasm-builder/f64-const
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-const-int
+vs.macros/cond-core
+vs.macros/defn-core

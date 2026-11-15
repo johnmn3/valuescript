@@ -1,0 +1,9 @@
+=
+form-count
+form-nth
+nil?
+reader-symbol?
+vs.analyzer/form-reads-local?
+vs.analyzer/reader-symbol-meta
+vs.macros/and-core
+vs.macros/defn-core

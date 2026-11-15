@@ -1,0 +1,5 @@
+vs.analyzer/accumulator-2
+vs.analyzer/lu-fresh-form?
+vs.analyzer/make-list
+vs.macros/defn-core
+vs.reader-host/sym

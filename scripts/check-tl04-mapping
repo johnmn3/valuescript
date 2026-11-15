@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+# check-tl04-mapping — L16 C8 (TL-04): the VSv1 auto_transducify suite's deftests each map, by name, to a VSv2 deftest
+# of the same contract, and every target exists.
+#
+#   vs/scripts/check-tl04-mapping [--run] [--strict] [--self-test]
+#
+# Reads vs/test/test-ledger/tl-04-mapping.tsv (v1-deftest, kind, target file, target deftest, note) and checks:
+#   1. the rows are EXACTLY the deftests of the VSv1 file (1b37d45e:test/vs/auto_transducify_test.vs, read from git):
+#      none missing, none invented, none twice;
+#   2. every row's target file exists and contains `(deftest <target deftest>` — under vs/test/ (OK) or only under
+#      vs/test-xfail/ (PENDING: red-first, not yet moved into the suite), else MISSING;
+#   3. --run: every OK target file passes `vs test` (PASS), a file that does not is RED.
+#    A PENDING row is a target that lives under vs/test-xfail/<work>/ (found by its basename: this work's own tests-and-ledgers/, or
+#    another work's directory such as test-xfail/auto-parallel/ once that work's tests moved there) instead of vs/test/. It is
+#    ACCOUNTED when this lane's vs/test-xfail/tests-and-ledgers/README.md or any docs/port-gap-closure/lanes/*.md names the file (the
+#    text that says why it is red and what turns it green); a pending row nothing names is UNACCOUNTED.
+# Exit 0 when every row is OK or an ACCOUNTED pending row, none MISSING or UNACCOUNTED (and, with --run, every OK file PASS);
+# --strict (the done bar, L17) also requires pending=0. The last line is
+#   CHECK-TL04-MAPPING: rows=N ok=A pending=P (accounted=Q) missing=M [pass=X red=Y] -> OK|OK-WITH-PENDING|RED
+# --self-test plants a row naming a deftest that does not exist, one that is not VSv1's, and an accounting README that does not
+# name the pending file, and requires exit 1 for each.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$(cd "$VS/.." && pwd)"
+V1_REV=1b37d45e
+V1_FILE=test/vs/auto_transducify_test.vs
+tsv="${CHECK_TL04_TSV:-$VS/test/test-ledger/tl-04-mapping.tsv}"
+readme="${CHECK_TL04_README:-$VS/test-xfail/tests-and-ledgers/README.md}"
+lanedocs="${CHECK_TL04_LANEDOCS:-$ROOT/docs/port-gap-closure/lanes}"
+run=0; self=0; strict=0
+for a in "$@"; do
+  case "$a" in --run) run=1 ;; --strict) strict=1 ;; --self-test) self=1 ;; *) echo "usage: check-tl04-mapping [--run] [--strict] [--self-test]" >&2; exit 2 ;; esac
+done
+
+if [ "$self" = 1 ]; then
+  t="$(mktemp -d)"; trap 'rm -rf "$t"' EXIT; bad=0
+  cp "$tsv" "$t/ok.tsv"
+  sed '0,/^auto-thread-last-basic\t/s//auto-thread-last-basic\tported-here\tvs\/test\/vs\/tl_04e_auto_transducify_port_test.vs\tno-such-deftest\tPLANTED\n#&/' "$tsv" > "$t/missing.tsv"
+  awk -F'\t' 'BEGIN{OFS="\t"} !/^#/ && !done {print; print "invented-deftest","ported-here","vs/test/vs/tl_04e_auto_transducify_port_test.vs","auto-thread-last-basic","PLANTED"; done=1; next} {print}' "$tsv" > "$t/invented.tsv"
+  # each plant must be NAMED by the gate (the unplanted tree may itself be RED while rows are pending, so the exit
+  # code alone cannot tell a plant from the baseline)
+  CHECK_TL04_TSV="$t/missing.tsv" bash "$0" > "$t/missing.out" 2>&1; rc=$?
+  if [ "$rc" = 1 ] && grep -q 'MISSING auto-thread-last-basic -> .*:no-such-deftest' "$t/missing.out"; then
+    echo "check-tl04-mapping self-test: a row naming a deftest that does not exist is MISSING, exit 1 (ok)"
+  else echo "check-tl04-mapping self-test: the missing plant was not named (rc $rc)" >&2; bad=1; fi
+  CHECK_TL04_TSV="$t/invented.tsv" bash "$0" > "$t/invented.out" 2>&1; rc=$?
+  if [ "$rc" = 1 ] && grep -q 'not the VSv1 file.s deftests' "$t/invented.out" && grep -q 'invented-deftest' "$t/invented.out"; then
+    echo "check-tl04-mapping self-test: a row that is not a VSv1 deftest is refused, exit 1 (ok)"
+  else echo "check-tl04-mapping self-test: the invented plant was not named (rc $rc)" >&2; bad=1; fi
+  : > "$t/empty-readme.md"
+  mkdir -p "$t/nodocs"
+  CHECK_TL04_README="$t/empty-readme.md" CHECK_TL04_LANEDOCS="$t/nodocs" bash "$0" > "$t/unacc.out" 2>&1; rc=$?
+  if [ "$rc" = 1 ] && grep -q 'UNACCOUNTED' "$t/unacc.out"; then
+    echo "check-tl04-mapping self-test: a pending row whose xfail file the README does not name is UNACCOUNTED, exit 1 (ok)"
+  else echo "check-tl04-mapping self-test: the unaccounted plant was not named (rc $rc)" >&2; bad=1; fi
+  bash "$0" --strict > "$t/strict.out" 2>&1; rc=$?
+  if [ "$rc" = 1 ] && grep -q -- '-> RED' "$t/strict.out"; then
+    echo "check-tl04-mapping self-test: --strict refuses pending rows, exit 1 (ok)"
+  else echo "check-tl04-mapping self-test: --strict did not refuse the pending rows (rc $rc)" >&2; bad=1; fi
+  exit "$bad"
+fi
+
+[ -f "$tsv" ] || { echo "check-tl04-mapping: no $tsv" >&2; exit 2; }
+v1="$(git -C "$ROOT" show "$V1_REV:$V1_FILE" 2>/dev/null | grep -oE '^\(deftest [^ ]+' | cut -d' ' -f2 | LC_ALL=C sort)"
+[ -n "$v1" ] || { echo "check-tl04-mapping: cannot read $V1_REV:$V1_FILE from git" >&2; exit 2; }
+rows="$(grep -v '^#' "$tsv" | grep -v '^$')"
+names="$(printf '%s\n' "$rows" | cut -f1 | LC_ALL=C sort)"
+bad=0
+if [ "$names" != "$v1" ]; then
+  echo "check-tl04-mapping: the rows are not the VSv1 file's deftests:" >&2
+  diff <(printf '%s\n' "$v1") <(printf '%s\n' "$names") | sed 's/^/  /' >&2
+  bad=1
+fi
+ok=0; pending=0; accounted=0; missing=0; files=()
+while IFS=$'\t' read -r name kind file dt note; do
+  [ -n "$name" ] || continue
+  if [ -f "$ROOT/$file" ] && grep -qE "^\(deftest $dt([[:space:]]|$)" "$ROOT/$file"; then
+    ok=$((ok+1)); files+=("$file")
+  else
+    alt=""
+    for c in $(find "$VS/test-xfail" -name "$(basename "$file")" 2>/dev/null | sort); do
+      if grep -qE "^\(deftest $dt([[:space:]]|$)" "$c"; then alt="$c"; break; fi
+    done
+    if [ -n "$alt" ]; then
+      pending=$((pending+1)); where="${alt#"$VS/"}"; where="${where%/*}"
+      if [ -f "$readme" ] && grep -qF "$(basename "$alt")" "$readme"; then
+        accounted=$((accounted+1)); echo "  PENDING $name -> $file:$dt (red-first in vs/$where/; accounted: the xf* README names $(basename "$alt"))"
+      elif [ -d "$lanedocs" ] && grep -qlF "$(basename "$alt")" "$lanedocs"/*.md 2>/dev/null; then
+        accounted=$((accounted+1)); echo "  PENDING $name -> $file:$dt (red-first in vs/$where/; accounted: $(basename "$(grep -lF "$(basename "$alt")" "$lanedocs"/*.md | head -1)") names $(basename "$alt"))"
+      else
+        echo "  UNACCOUNTED $name -> $file:$dt (in vs/$where/ but neither $readme nor a lane doc names $(basename "$alt"))"
+      fi
+    else
+      missing=$((missing+1)); echo "  MISSING $name -> $file:$dt"
+    fi
+  fi
+done <<< "$rows"
+extra=""
+if [ "$run" = 1 ] && [ "$ok" -gt 0 ]; then
+  pass=0; red=0
+  while IFS= read -r f; do
+    out="$(cd "$ROOT" && "$VS/bin/vs" test "$(basename "$f" .vs)\$" 2>&1)"
+    if printf '%s' "$out" | grep -q 'VS-TEST: files=[0-9]* pass=[0-9]* fail=0 walled=0'; then pass=$((pass+1)); else red=$((red+1)); echo "  RED $f: $(printf '%s' "$out" | tail -1)"; fi
+  done < <(printf '%s\n' "${files[@]}" | sort -u)
+  extra=" pass=$pass red=$red"; [ "$red" = 0 ] || bad=1
+fi
+[ "$accounted" = "$pending" ] && [ "$missing" = 0 ] || bad=1
+[ "$strict" = 0 ] || [ "$pending" = 0 ] || bad=1
+total=$((ok+pending+missing))
+verdict=OK; [ "$bad" = 0 ] || verdict=RED
+[ "$verdict" = RED ] || [ "$pending" = 0 ] || verdict=OK-WITH-PENDING
+echo "CHECK-TL04-MAPPING: rows=$total ok=$ok pending=$pending (accounted=$accounted) missing=$missing$extra -> $verdict"
+[ "$bad" = 0 ]

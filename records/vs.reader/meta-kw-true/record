@@ -1,0 +1,10 @@
+vs-record 1
+name vs.reader/meta-kw-true
+source src/vs/reader.vs
+span sha256:0944a73c782a6077f9e0e000c72ec36ac76ecc3cc89394a947c837252142d81b 116
+module fn fn.wasm sha256:8004ee94f7bc95ae1edd707218cfb5d247e51cb009c66699eb8d70b78d9faa7b 452 kind=1
+leaf fn 0 "vs.reader/reader-accum-new"
+leaf fn 1 "vs.reader/reader-accum-push"
+leaf fn 2 "vs.reader/__vs-makeMap"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/prog-h-lzpartition
+source src/vs/core.vs
+span sha256:c698654bd27b956b5503edd9adbe318069bb3bc819eb7d3b7b781963be0961bd 423
+module fn fn.wasm sha256:ad23169779baae66422f6afbd713a4d81eae9d213d837ba9849a5ddecb4a0704 433 kind=1
+module clo-e8e2df29628fcc63 clo-e8e2df29628fcc63.wasm sha256:8d9e2ecfe00a0431dfb48ba2a55faea3b18532204f408769f385d0be57b3f3ca 1705 kind=1 cid=clo-e8e2df29628fcc63 capc=4 argc=0
+leaf fn 0 "clo-e8e2df29628fcc63"
+leaf fn 1 "vs.core/lazy-seq*"
+leaf clo-e8e2df29628fcc63 0 "vs.core/prog--seq"
+leaf clo-e8e2df29628fcc63 1 "vs.core/rt-nil?"
+leaf clo-e8e2df29628fcc63 2 "vs.core/rt-nil"
+leaf clo-e8e2df29628fcc63 3 "vs.core/rt-accnew"
+leaf clo-e8e2df29628fcc63 4 "vs.core/prog--first"
+leaf clo-e8e2df29628fcc63 5 "vs.core/rt-accpush"
+leaf clo-e8e2df29628fcc63 6 "vs.core/prog--rest"
+leaf clo-e8e2df29628fcc63 7 "vs.core/rt-hof-len"
+leaf clo-e8e2df29628fcc63 8 "values-equal"
+leaf clo-e8e2df29628fcc63 9 "vs.core/rt-seq-from"
+leaf clo-e8e2df29628fcc63 10 "vs.core/rt-list0"
+leaf clo-e8e2df29628fcc63 11 "vs.core/prog-h-lzpartition"
+leaf clo-e8e2df29628fcc63 12 "vs.core/frame-create"
+inline vs.core/lazy-cell
+inline vs.core/prog-h-lznthrest
+inline vs.core/prog-h-lzseg
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

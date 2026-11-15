@@ -1,0 +1,5 @@
+vs.core/num-denominator
+vs.core/num-numerator
+vs.core/prog--bit-xor--2
+vs.core/prog-h-fmt-biginteger-hash
+vs.macros/defn-core

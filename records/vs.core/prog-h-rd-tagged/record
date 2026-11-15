@@ -1,0 +1,39 @@
+vs-record 1
+name vs.core/prog-h-rd-tagged
+source src/vs/core.vs
+span sha256:d7590a724796c848b43db662933929f249ece3e1d534c72ff935c54d58266d4b 503
+module fn fn.wasm sha256:2d72df3d04f3b11ad19f72ef6480a994b22cc6743e3d91cf127054d7f59e5032 2091 kind=1
+leaf fn 0 "vs.core/prog--symbol--1"
+leaf fn 1 "*data-readers*"
+leaf fn 2 "vs.core/rt-map0"
+leaf fn 3 "vs.core/rt-dyn"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/-c2-get3"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "uuid"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.core/rt-raw?"
+leaf fn 10 "vs.core/rt-str?"
+leaf fn 11 "vs.core/rt-sym?"
+leaf fn 12 "vs.core/rt-kw?"
+leaf fn 13 "vs.core/prog--parse-uuid--1"
+leaf fn 14 "java.lang.IllegalArgumentException"
+leaf fn 15 "Invalid UUID string: "
+leaf fn 16 "vs.core/rt-scat"
+leaf fn 17 "vs.core/prog-h-throwable"
+leaf fn 18 "throw-error"
+leaf fn 19 "java.lang.RuntimeException"
+leaf fn 20 "#uuid data not a string"
+leaf fn 21 "*default-data-reader-fn*"
+leaf fn 22 "No reader function for tag "
+leaf fn 23 "\x02:vs-type"
+leaf fn 24 "vs.core/rt-passoc"
+leaf fn 25 "\x02:message"
+leaf fn 26 "vs.core/rt-call2"
+leaf fn 27 "vs.core/rt-var?"
+leaf fn 28 "vs.core/rt-var-get"
+leaf fn 29 "vs.core/rt-call1"
+inline vs.core/prog-h-throwable
+inline vs.core/prog-h-uuid-read
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

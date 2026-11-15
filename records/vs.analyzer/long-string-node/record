@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/long-string-node
+source src/vs/analyzer.vs
+span sha256:5d54760a69448e9317ac72a2bbb75c31ae9393055c3b0b1eb3f4e76059bbfcee 605
+module fn fn.wasm sha256:6b2364a6ba43ebbdfcc4ef1c612d0cab6605a6472bcd7fa5d79ec42d26f89763 1023 kind=1
+leaf fn 0 "subs"
+leaf fn 1 "vs.core/rt-scat"
+leaf fn 2 "vs.analyzer/__vs-internId"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "vs.analyzer/long-string-node"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/form-vec"
+inline vs.analyzer/long-str-chunk
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

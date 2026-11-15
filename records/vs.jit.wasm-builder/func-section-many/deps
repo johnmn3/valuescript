@@ -1,0 +1,15 @@
++
+-
+<
+<=
+count
+inc
+nth
+vs.jit.wasm-builder/patch-uleb5
+vs.jit.wasm-builder/uleb-size
+vs.jit.wasm-builder/wasm-buffer-byte
+vs.jit.wasm-builder/wasm-buffer-length
+vs.jit.wasm-builder/wasm-buffer-uleb
+vs.jit.wasm-builder/wasm-buffer-uleb5-ph
+vs.macros/defn-core
+vs.macros/when-core

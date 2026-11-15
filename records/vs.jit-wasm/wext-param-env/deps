@@ -1,0 +1,5 @@
+nil?
+vs.jit-wasm/-w39-memo-get
+vs.jit-wasm/-w39-memo-put
+vs.jit-wasm/-wext-param-env-compute
+vs.macros/defn-core

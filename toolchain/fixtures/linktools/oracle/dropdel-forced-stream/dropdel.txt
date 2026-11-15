@@ -1,0 +1,7 @@
+# template f14cb5b395a8f55785b5bba397beba27c4957275be609836eb0b88a193f59e98 2228432
+6832	vs.analyzer-scope/vs-scope-smoke
+6909	vs.analyzer-scope/nsmod-wit
+6936	vs.analyzer-scope/nsmod-refers
+7373	vs.analyzer/vs-node-fs-for-wit
+7449	vs.analyzer/vs--wt-target
+7456	vs.analyzer/vs--wt-args

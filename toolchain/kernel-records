@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+# kernel-records <port.vs> <ns> <plan-dir> <bodies> <minter-sha> <out-root> — THE FOLD's records for one kernel port
+# (U4.4-S1, plan (B)): one record a defn, carrying the body vs.wasm.encode/write-kernel-fn! wrote for it in the K1
+# build (`K <k> <name> <hex>` lines, toolchain/kernel-encode over the minting builder, one defn a process) as `k1.body`,
+# and one context record, `<ns>/module-form`, for the module items every defn's body is written against. In the record
+# format of toolchain/records.py: `vs-record 1` · name · source · span (the defn's bytes in the port, as wat-port.vs
+# `plan --defns` spans them: UTF-8 byte offsets; the context's text from `plan --context`) · `module kbody k1.body … mode=k1`
+# `link kernel` · `minter <sha16>` (the builder whose encode wrote the body); the context record carries its text as
+# `context` (`module kcontext context …`, U4.4-S2), so the port module is assembled from records alone. A kernel record is
+# placed by the bake (toolchain/kernel-assemble builds the port module from them), never by the pair link:
+# records.py linkstream leaves records of those two link kinds out of the stream.
+# Writes <out-root>/<esc ns>/<esc name>/{record,k1.body}; prints `KERNEL-RECORDS: <ns> <n> defns + context · <root>`.
+# hashlib digests here are record metadata, as records.py's are: no byte of a body comes from this script.
+import hashlib, importlib.util, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('records', os.path.join(HERE, 'records.py'))
+R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
+
+port, ns, plan, bodies, minter, root = sys.argv[1:7]
+src = open(port, 'rb').read()
+spans = [tuple(map(int, l.split())) for l in open(os.path.join(plan, 'defns'))]
+ctx = open(os.path.join(plan, 'context'), 'rb').read()
+lines = {}
+for l in open(bodies):
+    f = l.rstrip('\n').split(' ', 3)
+    if f[0] == 'K': lines[int(f[1])] = (f[2], bytes.fromhex(f[3]))
+assert len(lines) == len(spans), 'bodies %d, defns %d' % (len(lines), len(spans))
+rel = os.path.relpath(port, os.path.join(HERE, '..'))
+sha = lambda b: hashlib.sha256(b).hexdigest()
+
+
+# ── the port's DATA lines (A-RECORDS, 2026-10-31): the ground table, its named guards and the leg names are data defs of
+# program_runtime.vs OUTSIDE `module-form` (`ground-rows` / `ground-guards` / `leg-names`); vars' context carries the
+# analyzer's core-name roster, derived from core_vars.vs and intern.vs exactly as the bake's `roster` derives it. They are
+# written on the port's context record as `link` data lines (records.py reads the first `link` line as the kind), so THE
+# LINK reads them from records alone. A row's `why` is the line's `  # ` comment.
+
+def edn(t, i=0):
+    """the EDN subset the data defs use (strings, integers, nil, keywords, vectors, maps) at t[i:] -> (value, end);
+    a map is a list of [key, value] pairs, in order (a guard's terms are ordered)"""
+    n = len(t)
+    while i < n and (t[i] in ' \t\r\n,' or t[i] == ';'):
+        if t[i] == ';':
+            while i < n and t[i] != '\n': i += 1
+        else: i += 1
+    c = t[i]
+    if c == '"':
+        j = i + 1; out = []
+        while t[j] != '"':
+            if t[j] == '\\': out.append(t[j + 1]); j += 2
+            else: out.append(t[j]); j += 1
+        return ''.join(out), j + 1
+    if c in '[{':
+        close = ']' if c == '[' else '}'; xs = []; i += 1
+        while True:
+            while t[i] in ' \t\r\n,': i += 1
+            if t[i] == close: break
+            v, i = edn(t, i); xs.append(v)
+        return (xs if c == '[' else [xs[k:k + 2] for k in range(0, len(xs), 2)]), i + 1
+    j = i
+    while j < n and t[j] not in ' \t\r\n,[]{}()"': j += 1
+    tok = t[i:j]
+    if tok == 'nil': return None, j
+    if tok.startswith(':'): return tok, j
+    return int(tok), j
+
+def data_def(text, name):
+    """the quoted value of `(def <name> "<doc>" '<value>)` in the port's text, or None when the port has no such def"""
+    at = text.find('\n(def %s\n' % name)
+    if at < 0: return None
+    _, i = edn(text, at + len('\n(def %s\n' % name))       # the docstring
+    while text[i] in ' \t\r\n': i += 1
+    assert text[i] == "'", '(def %s …): its value is no quoted form' % name
+    return edn(text, i + 1)[0]
+
+def guard_token(g):
+    """a guard as a record token: a number (the receiver spec) · a named guard · `pos=0,nil=1+2` an inline spec"""
+    if isinstance(g, int) or isinstance(g, str): return str(g)
+    return ','.join('%s=%s' % (k[1:], '+'.join(map(str, v))) for k, v in g)
+
+def why_comment(w): return '  # ' + w if w else ''
+
+def table_lines(text):
+    out = []
+    rows = data_def(text, 'ground-rows')
+    if rows is not None:
+        for r in rows:
+            g = r[3] if len(r) > 3 else None
+            out.append('link ground %s %s %s%s%s' % (r[0], r[1], r[2], '' if g is None else ' ' + guard_token(g),
+                                                       why_comment(r[4] if len(r) > 4 else None)))
+        for nm, spec, w in data_def(text, 'ground-guards'):
+            out.append('link guard %s %s%s' % (nm, guard_token(spec), why_comment(w)))
+        legs = dict((k, v) for k, v in data_def(text, 'leg-names'))
+        out += ['link leg %s %s' % (k, v) for k, v in legs[':legs']]
+        out += ['link leg %s %d byname' % (k, v) for k, v in legs[':byname']]
+        out += ['link leg %s %d direct' % (k, v) for k, v in legs[':direct']]
+    for l in out: assert '\n' not in l and all(' ' not in x and '#' not in x for x in l.split('  # ', 1)[0].split(' ')[2:4])
+    return out
+
+def string_end(s, p):
+    q = p + 1
+    while q < len(s):
+        if s[q] == '\\': q += 2
+        elif s[q] == '"': return q + 1
+        else: q += 1
+    return -1
+
+def roster_lines():
+    """the core-name roster (bake.vs `roster`): the intern core band 0x01-0xFF (sorted) first, then the rest of
+    core_vars.vs's core-var-table ∪ the band (sorted); `band` marks the band's names"""
+    paths = ('src/vs/core_vars.vs', 'src/vs/intern.vs')
+    cv_t, iv_t = (open(os.path.join(HERE, '..', p), encoding='utf-8').read() for p in paths)
+    a = cv_t.index('(def core-var-table'); b = cv_t.index('\n   ])', a); cv = []
+    for line in cv_t[a:b].split('\n'):
+        q = len(line) - len(line.lstrip(' \t\r\f\v'))
+        if q < len(line) and line[q] == '"':
+            e = string_end(line, q); rest = line[e:].lstrip(' \t\r\f\v') if e > 0 else None
+            if rest is not None and (rest == '' or rest.startswith(';')): cv.append(line[q + 1:e - 1])
+    band = []
+    for m in re.finditer(r'\["', iv_t):
+        e = string_end(iv_t, m.start() + 1)
+        if e < 0: continue
+        h = re.match(r'[ \t\r\n\f\v]*0x([0-9A-Fa-f]+)\]', iv_t[e:])
+        if h and 1 <= int(h.group(1), 16) <= 255: band.append(iv_t[m.start() + 2:e - 1])
+    for x in cv + band: assert '\\' not in x and ' ' not in x, 'a roster name carries an escape or a space: %r' % x
+    assert len(cv) >= 300 and len(band) >= 200, 'core-name roster too small: core_vars %d, band %d' % (len(cv), len(band))
+    bs = sorted(set(band), key=lambda x: x.encode('utf-16-be')); inb = set(band)
+    rest = sorted(set(cv + band) - inb, key=lambda x: x.encode('utf-16-be'))
+    return (['roster-source %s sha256:%s' % (p, sha(open(os.path.join(HERE, '..', p), 'rb').read())) for p in paths] +
+            ['link roster %s band' % x for x in bs] + ['link roster %s' % x for x in rest])
+
+
+def write(name, span_bytes, body, link, ctx_text=None, data=()):
+    d = os.path.join(root, R.esc(ns), R.esc(name)); os.makedirs(d, exist_ok=True)
+    rec = ['vs-record 1', 'name %s/%s' % (ns, name), 'source %s' % rel, 'span sha256:%s %d' % (sha(span_bytes), len(span_bytes))]
+    if body is not None:
+        open(os.path.join(d, 'k1.body'), 'wb').write(body)
+        rec.append('module kbody k1.body sha256:%s %d mode=k1' % (sha(body), len(body)))
+    if ctx_text is not None:
+        open(os.path.join(d, 'context'), 'wb').write(ctx_text)
+        rec.append('module kcontext context sha256:%s %d' % (sha(ctx_text), len(ctx_text)))
+        # the port's bytes: every body is written in the port's whole index space (a defn added or an import changed moves
+        # bodies whose own span did not change), so records.py check holds the port's records to this digest
+        rec.append('port sha256:%s' % sha(src))
+    rec += [link] + list(data) + ['layout kernel', 'minter %s' % minter]   # records.py check: the kernel-port provenance (U4.4-S2)
+    open(os.path.join(d, 'record'), 'w').write('\n'.join(rec) + '\n')
+
+
+for k, (s, e) in enumerate(spans):
+    name, body = lines[k]
+    text = src[s:e]
+    assert text.startswith(b'(wasm/defn') and (b' ' + name.encode() + b' ') in text[:len(name) + 40] or \
+        (b' ' + name.encode() + b'\n') in text[:len(name) + 40], 'defn %d span does not name %s' % (k, name)
+    ex = re.match(rb'\(wasm/defn-? [^\s{]+\s+\{[^{}]*?:export "([^"\\]+)"', text)   # its export: `link export` (THE LINK's symtab)
+    write(name, text, body, 'link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)',
+          data=['link export "%s"' % ex.group(1).decode('latin1')] if ex else [])
+srct = src.decode('utf-8')
+write('module-form', ctx, None, 'link kernel-context   # the module items every defn body of this port is written against', ctx,
+      data=table_lines(srct) + (roster_lines() if ns == 'vs.kernel.wasm.vars' else []))
+print('KERNEL-RECORDS: %s %d defns + context · %s' % (ns, len(spans), root))

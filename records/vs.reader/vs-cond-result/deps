@@ -1,0 +1,14 @@
+=
+bit-and
+deref
+form-count
+vs.core/prog-h-throwable
+vs.macros/cond-core
+vs.macros/defn-core
+vs.reader/make-list
+vs.reader/rc-mode
+vs.reader/reader-accum-new
+vs.reader/reader-accum-push
+vs.reader/reader-error!
+vs.reader/reader-symbol
+vs.reader/vs-cond-select

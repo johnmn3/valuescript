@@ -1,0 +1,5 @@
+form-map?
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/defn-core
+vs.reader-host/isSet

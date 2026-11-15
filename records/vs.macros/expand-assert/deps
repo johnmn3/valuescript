@@ -1,0 +1,11 @@
+vs.macros/-form-into
+vs.macros/-if-not2
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-truthy?
+vs.macros/-vec2
+vs.macros/-vec3
+vs.macros/defn-core
+vs.reader-host/sym

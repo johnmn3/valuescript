@@ -1,0 +1,7 @@
+=
+>
+vs.jit-wasm/-w39-key
+vs.jit-wasm/frame-count
+vs.jit-wasm/frame-set-slot-offset
+vs.macros/defn-core
+vs.macros/when-core

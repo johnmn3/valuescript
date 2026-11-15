@@ -1,0 +1,50 @@
+vs-record 1
+name vs.wasm.encode/global-imps
+source src/vs/wasm/encode.vs
+span sha256:bcfd28799dcf06976cc66458e57f102114600753f2e54c0331d9e887156a561c 496
+module fn fn.wasm sha256:f5f82245d737f92498505b49be906676db7b0e775bd8ea1ced585df6175b83d5 3584 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "\x01wasm\x00global"
+leaf fn 3 "vs.wasm.encode/items-of"
+leaf fn 4 "vs.compiler-utils/form-count"
+leaf fn 5 "vs.form-runtime/formNth"
+leaf fn 6 "values-equal"
+leaf fn 7 "kernel-onedefn: "
+leaf fn 8 "name"
+leaf fn 9 " not in the context"
+leaf fn 10 "str"
+leaf fn 11 "throw-error"
+leaf fn 12 "g"
+leaf fn 13 "vs.wasm.encode/name-bytes"
+leaf fn 14 "identity"
+leaf fn 15 "/"
+leaf fn 16 "vs.wasm.encode/od-byte-state"
+leaf fn 17 "lookup-value"
+leaf fn 18 "deref"
+leaf fn 19 "second"
+leaf fn 20 "aget"
+leaf fn 21 "vs.core/rt-kwblk?"
+leaf fn 22 "vs.core/rt-kw-text"
+leaf fn 23 "\x02:-"
+leaf fn 24 "\x02:i32"
+leaf fn 25 "\x02:i64"
+leaf fn 26 "\x02:f32"
+leaf fn 27 "\x02:f64"
+leaf fn 28 "kernel-onedefn: value type "
+leaf fn 29 "map?"
+leaf fn 30 "\x02:mut"
+leaf fn 31 "get"
+leaf fn 32 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 33 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 34 "I global g "
+leaf fn 35 "conj"
+inline vs.wasm.encode/bcat
+inline vs.wasm.encode/global-mut?
+inline vs.wasm.encode/global-type
+inline vs.wasm.encode/item
+inline vs.wasm.encode/od-byte-str
+inline vs.wasm.encode/qual
+inline vs.wasm.encode/vt
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

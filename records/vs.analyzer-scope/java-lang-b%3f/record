@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer-scope/java-lang-b?
+source src/vs/analyzer_scope.vs
+span sha256:19f2882e5e83fdd2ff5a104bd22d6d7d88974da0cb6085f14452828add687710 558
+module fn fn.wasm sha256:055660cdf97d16ef50397cea14a6fcd680bfa585b36071e3806149b157650cf9 2910 kind=1
+leaf fn 0 "Runtime"
+leaf fn 1 "values-equal"
+leaf fn 2 "RuntimePermission"
+leaf fn 3 "SecurityManager"
+leaf fn 4 "Short"
+leaf fn 5 "StackTraceElement"
+leaf fn 6 "StackWalker"
+leaf fn 7 "StrictMath"
+leaf fn 8 "String"
+leaf fn 9 "StringBuffer"
+leaf fn 10 "StringBuilder"
+leaf fn 11 "System"
+leaf fn 12 "Thread"
+leaf fn 13 "Thread$State"
+leaf fn 14 "Thread$UncaughtExceptionHandler"
+leaf fn 15 "ThreadGroup"
+leaf fn 16 "ThreadLocal"
+leaf fn 17 "Throwable"
+leaf fn 18 "Void"
+leaf fn 19 "Deprecated"
+leaf fn 20 "FunctionalInterface"
+leaf fn 21 "Override"
+leaf fn 22 "SafeVarargs"
+leaf fn 23 "SuppressWarnings"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

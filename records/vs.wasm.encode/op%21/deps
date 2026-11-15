@@ -1,0 +1,6 @@
+=
+str
+vs.jit.wasm-builder/wasm-buffer-byte
+vs.macros/defn-core
+vs.wasm.encode/refuse!
+vs.wasm.encode/st-mb

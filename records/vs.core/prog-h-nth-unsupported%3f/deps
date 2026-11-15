@@ -1,0 +1,10 @@
+vs.core/-atom?
+vs.core/-volatile?
+vs.core/prog-h-struct?
+vs.core/rt-bool?
+vs.core/rt-char?
+vs.core/rt-fn?
+vs.core/rt-kw?
+vs.core/rt-map?
+vs.core/rt-num?
+vs.macros/defn-core

@@ -1,0 +1,8 @@
+-
+str
+subs
+vs.jit-wasm/-vcount
+vs.jit-wasm/uni-callee-name
+vs.jit-wasm/w7i-tail-after-slash
+vs.jit-wasm/wasm-intern-str
+vs.macros/defn-core

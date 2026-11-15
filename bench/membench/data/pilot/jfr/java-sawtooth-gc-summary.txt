@@ -1,0 +1,25 @@
+== /home/john/membench-stage/jfr-out/gc-2272262.jfr
+  duration = 2.61 ms
+  name = "G1New"
+  duration = 2.90 ms
+  name = "G1New"
+  duration = 2.00 ms
+  name = "G1New"
+== /home/john/membench-stage/jfr-out/gc-2272771.jfr
+  duration = 4.67 ms
+  name = "G1New"
+  duration = 3.07 ms
+  name = "G1New"
+  duration = 1.80 ms
+  name = "G1New"
+== run sawtooth-churn-java-24dd0660-big01 (recording parsed live, file removed in jfr-out cleanup)
+  duration = 3.66 ms  name = "G1New"
+  duration = 2.91 ms  name = "G1New"
+  duration = 1.73 ms  name = "G1New"
+  total pause 8.30 ms, max 3.66 ms, 3 GCs (all G1New evacuation)
+GCHeapSummary witness (runs 45164dc0 + 345f0612, agreeing):
+  GC1 before 19.3 MB -> after ~5.0 MB; GC2 before ~149 MB -> after ~6.2 MB;
+  GC3 before ~150 MB -> after ~4.2 MB; total allocated over GC
+  intervals = 307.3 MB in BOTH recordings (heapUsed deltas,
+  summed exactly); ~320 MB or less including the post-final-GC
+  tail.

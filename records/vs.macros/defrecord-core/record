@@ -1,0 +1,59 @@
+vs-record 1
+name vs.macros/defrecord-core
+source src/vs/macros.vs
+span sha256:e88b081700478ea8f3f8508cc436ddee7bb64f88fabfa95d76ce2030d5701d4e 2547
+module fn fn.wasm sha256:a2061fcbfef859ca56344fe61c5197a77bfd36e225d82e2fad8ce4ea436e48bd 9650 kind=1
+leaf fn 0 "java.lang.IllegalArgumentException"
+leaf fn 1 "defrecord requires a symbol name"
+leaf fn 2 "vs.core/prog-h-throwable"
+leaf fn 3 "throw-error"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "defrecord requires a field vector"
+leaf fn 6 "vs.macros/field-syms"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "."
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "m__"
+leaf fn 12 "vs.kernel-collections/reader_accum_new"
+leaf fn 13 "vs.form-runtime/isList"
+leaf fn 14 "vs.macros/-fnth"
+leaf fn 15 "vs.kernel-collections/reader_accum_push"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 17 "get"
+leaf fn 18 "clojure.core"
+leaf fn 19 "vs.reader-host/keyword"
+leaf fn 20 "vs.form-runtime/makeList"
+leaf fn 21 "vs.macros/-form-conj"
+leaf fn 22 "do"
+leaf fn 23 "deftype"
+leaf fn 24 "vs.macros/-form-into"
+leaf fn 25 "rt-var-set!"
+leaf fn 26 "vs.core"
+leaf fn 27 "rt-scat"
+leaf fn 28 "prog-h-type-key"
+leaf fn 29 " vs-record "
+leaf fn 30 "prog-h-pr-install!"
+leaf fn 31 "defn"
+leaf fn 32 "map->"
+leaf fn 33 "merge"
+leaf fn 34 "dissoc"
+inline vs.macros/-acc-into
+inline vs.macros/-acc1
+inline vs.macros/-acc2
+inline vs.macros/-core-sym
+inline vs.macros/-kw
+inline vs.macros/-list1
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/-throw-err
+inline vs.macros/-vec0
+inline vs.macros/-vec1
+inline vs.macros/-vec3
+inline vs.macros/arr-push
+inline vs.macros/tmp-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

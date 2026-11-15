@@ -1,0 +1,29 @@
+vs-record 1
+name vs.wasm.encode/binop-opcode
+source src/vs/wasm/encode.vs
+span sha256:752d47efb7bf87285e16838abec855e5fc837edaaa2226776bca612376de82ba 822
+module fn fn.wasm sha256:946e27a9f9e2e2af0b1511aa502ed0e572aa0930d7fc2a070e2de2b1cc4ca4ee 8198 kind=1
+leaf fn 0 "\x01wasm\x00+"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x02:i32"
+leaf fn 3 "\x02:i64"
+leaf fn 4 "\x02:f32"
+leaf fn 5 "\x02:f64"
+leaf fn 6 "\x01wasm\x00-"
+leaf fn 7 "\x01wasm\x00*"
+leaf fn 8 "\x01wasm\x00div"
+leaf fn 9 "\x01wasm\x00div-u"
+leaf fn 10 "\x01wasm\x00rem"
+leaf fn 11 "\x01wasm\x00rem-u"
+leaf fn 12 "\x01wasm\x00bit-and"
+leaf fn 13 "\x01wasm\x00bit-or"
+leaf fn 14 "\x01wasm\x00bit-xor"
+leaf fn 15 "\x01wasm\x00shl"
+leaf fn 16 "\x01wasm\x00shr"
+leaf fn 17 "\x01wasm\x00shr-u"
+leaf fn 18 "\x01wasm\x00and"
+leaf fn 19 "\x01wasm\x00or"
+leaf fn 20 "\x01wasm\x00rotl"
+inline vs.wasm.encode/by-type
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

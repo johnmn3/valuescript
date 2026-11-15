@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/prog-h-pp-formatter-out
+source src/vs/core.vs
+span sha256:a01b1c590ea8f7e6a383c3006f91d9313c61ecc696816de0968bbd714f78c0be 107
+module fn fn.wasm sha256:a0a6bfc6627025aa55294910ee7054a00b7253b2941988aa0d0b5fa7c3bbf09e 414 kind=1
+module clo-d189221be8ed97ab clo-d189221be8ed97ab.wasm sha256:da6e153d2bb6e136b0ed0e9c3845063e5e2d302e78212e06dfdf8f4471674b38 518 kind=1 cid=clo-d189221be8ed97ab capc=1 argc=1
+leaf fn 0 "clo-d189221be8ed97ab"
+leaf fn 1 "vs.core/rt-vfn"
+leaf clo-d189221be8ed97ab 0 "vs.core/rt-nil"
+leaf clo-d189221be8ed97ab 1 "vs.core/rt-strlen"
+leaf clo-d189221be8ed97ab 2 "vs.core/prog--vec--1"
+leaf clo-d189221be8ed97ab 3 ""
+leaf clo-d189221be8ed97ab 4 "vs.core/prog-h-clf-run"
+leaf clo-d189221be8ed97ab 5 "vs.core/rt-seqat"
+leaf clo-d189221be8ed97ab 6 "vs.core/prog-h-pp-to"
+inline vs.core/prog-h-clf
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

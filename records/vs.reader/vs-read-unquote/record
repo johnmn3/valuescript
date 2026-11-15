@@ -1,0 +1,19 @@
+vs-record 1
+name vs.reader/vs-read-unquote
+source src/vs/reader.vs
+span sha256:7cae6ee20df71bacd4f405f7d5c5f389f5ced0f16db56fdbae4a8a883babe011 255
+module fn fn.wasm sha256:029670a6c44bb9e59df5ead91bc21569e4b9cbc19301fa3342d52c5da1c26277 1062 kind=1
+leaf fn 0 "vs.reader/cursor-advance-byte"
+leaf fn 1 "vs.reader/cursor-peek-byte"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.reader/vs-read-form"
+leaf fn 4 "vs.reader/reader-accum-new"
+leaf fn 5 "unquote-splicing"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.reader/reader-symbol"
+leaf fn 8 "vs.reader/reader-accum-push"
+leaf fn 9 "vs.reader/make-list"
+leaf fn 10 "unquote"
+inline vs.reader/reader-wrap-core
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

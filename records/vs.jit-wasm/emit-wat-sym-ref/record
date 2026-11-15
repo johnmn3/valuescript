@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/emit-wat-sym-ref
+source src/vs/jit_wasm.vs
+span sha256:2a055a6c296fbc16e84df90ed34546088d22c97e184ca8950c96ad5ab8dd7d64 335
+module fn fn.wasm sha256:ba257f7da87645192c62c2811b000e485eccd1a2fcf2daf43e384890c504072f 723 kind=1
+leaf fn 0 "vs.jit-wasm/symref-const-machine-type"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/symref-const-i32"
+leaf fn 3 "vs.jit.wasm-builder/i32-const"
+leaf fn 4 "\x02:emitted"
+leaf fn 5 "vs.jit-wasm/symref-fnidx"
+leaf fn 6 "vs.jit-wasm/emit-gap"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

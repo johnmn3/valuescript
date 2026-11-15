@@ -1,0 +1,13 @@
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+vs.analyzer/carried-macro-qname
+vs.analyzer/local-head?
+vs.analyzer/mx-macro-for-head
+vs.analyzer/ns-macro-get
+vs.analyzer/ns-refer-macro
+vs.macros/and-core
+vs.macros/builtin-macro-name?
+vs.macros/defn-core
+vs.macros/or-core

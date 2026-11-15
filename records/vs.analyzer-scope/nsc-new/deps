@@ -1,0 +1,9 @@
++
+<
+nil?
+vs.analyzer-scope/-NSCTX-TK
+vs.analyzer-scope/frame-create
+vs.analyzer-scope/frame-set-slot-offset
+vs.analyzer-scope/frame-set-slot-string
+vs.macros/defn-core
+vs.macros/when-core

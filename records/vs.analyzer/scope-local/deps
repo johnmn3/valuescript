@@ -1,0 +1,5 @@
+=
+nil?
+vs.analyzer-scope/bind-scope
+vs.analyzer-scope/sc-lookup
+vs.macros/defn-core

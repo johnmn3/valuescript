@@ -1,0 +1,9 @@
+=
+vs.jit-wasm/call-arg
+vs.jit-wasm/w5-emit-long-checked
+vs.jit-wasm/w5-emit-rung
+vs.jit-wasm/w5-i64-const
+vs.jit-wasm/w5-op
+vs.jit-wasm/w5-rung-mt
+vs.jit.wasm-builder/f64-const
+vs.macros/defn-core

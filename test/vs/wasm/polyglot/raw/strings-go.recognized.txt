@@ -1,0 +1,20 @@
+exact  export/function  _initialize — type section: () -> none
+exact  export/function  alloc — type section: (i32) -> i32
+exact  export/function  dealloc — type section: (i32) -> none
+exact  export/function  shout — type section: (i32) -> i32
+exact  export/function  count_vowels — type section: (i32) -> i32
+exact  export/function  sum_bytes — type section: (i32 i32) -> i32
+exact  export/function  fib — type section: (i32) -> i64
+exact  memory/exported  memory — export section: a memory export
+exact  allocator/alloc-dealloc  alloc, dealloc — exports alloc (i32) -> i32 and dealloc (i32) -> none
+exact  reactor/initialize  _initialize — exports _initialize () -> none: run once before any other export (the bindings do)
+exact  toolchain/tinygo  runtime.* — function names of tinygo's runtime
+exact  toolchain/wasm-ld  __stack_pointer — wasm-ld's __stack_pointer global
+inferred  param/c-string  shout param 0 — read a byte at a time in a loop that tests each byte
+inferred  result/c-string  shout — returns its allocator's result after storing a NUL into it
+inferred  param/c-string  count_vowels param 0 — read a byte at a time in a loop that tests each byte
+inferred  param/ptr-len  sum_bytes params 0,1 — param 0 is read a byte at a time in a loop bounded by param 1
+exact  signature/i64  fib — an i64 in (i32) -> i64: crosses exactly as a long
+inferred  param/integer  fib param 0 — never a memory address, never passed on: an integer
+exact  gap/unrecognized-result  count_vowels — an i32 result no pattern classifies: answered raw
+exact  gap/unrecognized-result  sum_bytes — an i32 result no pattern classifies: answered raw

@@ -1,0 +1,3 @@
+vs.macros/defn-core
+vs.wasm.encode/__vs-rt-strput
+vs.wasm.encode/od-byte-str

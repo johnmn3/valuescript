@@ -1,0 +1,47 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-scan
+source src/vs/jit_wasm.vs
+span sha256:3d46d9282e31853f0f6600c57c35b27e3fc0a16c49bfa542ccf564b0ec03ece2 2614
+module fn fn.wasm sha256:c9c25708e28d84fdf8e93bcc19c95ee0055d354e029780af39b0a38a71c51ff0 6536 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "vs.jit-wasm/w5-rung-opname"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "less-or-equal"
+leaf fn 8 "greater-than"
+leaf fn 9 "less-than"
+leaf fn 10 "fn"
+leaf fn 11 "vs.jit-wasm/w5-guard-scan"
+leaf fn 12 "slot"
+leaf fn 13 "else"
+leaf fn 14 "then"
+leaf fn 15 "test"
+leaf fn 16 "bindings"
+leaf fn 17 "body"
+leaf fn 18 "forms"
+leaf fn 19 "vs.jit-wasm/-ir-node-block?"
+leaf fn 20 "vs.jit-wasm/-ir-slab-get"
+leaf fn 21 "vs.jit-wasm/w5-guard-scan-kids"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-fn-node
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/recur-arg
+inline vs.jit-wasm/recur-argc
+inline vs.jit-wasm/w5-guard-bit
+inline vs.jit-wasm/w5-guard-param-local?
+inline vs.jit-wasm/w5-rung-num-op?
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

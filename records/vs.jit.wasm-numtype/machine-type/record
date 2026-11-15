@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit.wasm-numtype/machine-type
+source src/vs/jit/wasm_numtype.vs
+span sha256:3c201ea1b39d59072c9d0048554697308c3c6cfd4e3265413e9dbb5109d18f11 54
+module fn fn.wasm sha256:addd268c95c4e4e0737e1e7b8e6b59cb8f18becd07156e96a842878e97a1eda5 461 kind=1
+leaf fn 0 "\x02:mixed"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x02:float64"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

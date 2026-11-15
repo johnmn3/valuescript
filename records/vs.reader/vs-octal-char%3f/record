@@ -1,0 +1,12 @@
+vs-record 1
+name vs.reader/vs-octal-char?
+source src/vs/reader.vs
+span sha256:7d442486eb83627e9dd286ecdc10e4b81685c7208578187c7cf2e2d91cbac57f 118
+module fn fn.wasm sha256:bddfa924790057c574d613fdda8eb509025b0b9d8cb14c5a7cc291763c5f1584 835 kind=1
+leaf fn 0 "vs.reader/cursor-peek-byte"
+leaf fn 1 "values-equal"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "less-or-equal"
+inline vs.reader/vs-octal-digit?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

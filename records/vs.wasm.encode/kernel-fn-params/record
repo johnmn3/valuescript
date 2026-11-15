@@ -1,0 +1,15 @@
+vs-record 1
+name vs.wasm.encode/kernel-fn-params
+source src/vs/wasm/encode.vs
+span sha256:34025c4bd4d191086387cfe21855dcc4bc1003970e3a17313aadf961de684838 255
+module fn fn.wasm sha256:f781b1a38f9c93e3c49806fe14c04659507000b0d0dfc0908163f9e725854b43 680 kind=1
+module clo-7363c1e19560bae2 clo-7363c1e19560bae2.wasm sha256:12a5d1b3892214247b4ee24bdfcb01631ece25a093e3969df82cac9e8b7e28f7 368 kind=1 cid=clo-7363c1e19560bae2 capc=0 argc=1
+leaf fn 0 "vs.compiler-utils/form-nth-or"
+leaf fn 1 "map?"
+leaf fn 2 "vs.compiler-utils/form-nth"
+leaf fn 3 "clo-7363c1e19560bae2"
+leaf fn 4 "vs.wasm.encode/kparam-rows"
+leaf fn 5 "vs.compiler-utils/form-map"
+leaf clo-7363c1e19560bae2 0 "vs.compiler-utils/form-nth"
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

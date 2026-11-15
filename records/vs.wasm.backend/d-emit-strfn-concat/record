@@ -1,0 +1,18 @@
+vs-record 1
+name vs.wasm.backend/d-emit-strfn-concat
+source src/vs/wasm/backend.vs
+span sha256:1cc1e8b0a7dc5a97dffcad2431803d51d97a4b7cda40d08c64fbdae59d153065 469
+module fn fn.wasm sha256:13764da0134bbc9e53855080ac264f7ef86fe6291701bd02ea0af85408cf2d67 1177 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/str-fi"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.wasm.backend/d-emit-strfn-concat"
+leaf fn 5 "vs.compiler-utils/dsl-list2"
+leaf fn 6 "vs.wasm.backend/callee"
+leaf fn 7 "vs.compiler-utils/dsl-list*"
+inline vs.wasm.backend/call-fi
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-host-operand
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

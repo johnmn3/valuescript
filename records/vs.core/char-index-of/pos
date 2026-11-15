@@ -1,0 +1,5 @@
+== fn
+vs-pos 1 relative
+327 2 1 45 1 81 vs.core/prog--clojure-string--index-of
+661 2 1 27 1 82 vs.core/prog-h-cs-cidx
+769 0 0 0 0 0

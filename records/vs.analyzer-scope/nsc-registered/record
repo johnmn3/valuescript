@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer-scope/nsc-registered
+source src/vs/analyzer_scope.vs
+span sha256:1791891ca82b29909e4b106483b0a86e7f76a46b8c71b23e17a8e0e772c814d9 241
+module fn fn.wasm sha256:49ac448c2926416f98ed50fbebfb6abffc85caee7a702fc07945a899bd77c76f 978 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-registry"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer-scope/nsc-name"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

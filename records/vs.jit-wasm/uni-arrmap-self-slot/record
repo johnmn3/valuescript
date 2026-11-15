@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/uni-arrmap-self-slot
+source src/vs/jit_wasm.vs
+span sha256:e3c776fbf42b1f585771c697b7c54fbc40f2990bd592d0d7370d52d9fae271ec 139
+module fn fn.wasm sha256:d815f0db94a429e8a329221d768bbc0cb5fecb5f005f5e83944cb6c27d29dbd9 2457 kind=1
+leaf fn 0 "vs.jit-wasm/w7i-wu-arrmap"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/-ACCB-TK"
+leaf fn 3 "lookup-value"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "vs.jit-wasm/emit-gap"
+leaf fn 6 "nth"
+inline vs.jit-wasm/w7i-am-gname
+inline vs.jit-wasm/w7i-am-self-slot
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

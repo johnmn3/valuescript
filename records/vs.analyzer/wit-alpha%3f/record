@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/wit-alpha?
+source src/vs/analyzer.vs
+span sha256:a2a9c8ac01c223a41ae1f98ee4115cccfc0c8b84b8a45f72e9a385a4696f8860 88
+module fn fn.wasm sha256:515cf491e7ebb8377566031a99cc72dc007eb5481b1ed4547dd2aa7a1c4b1a88 797 kind=1
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+leaf fn 2 "values-equal"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

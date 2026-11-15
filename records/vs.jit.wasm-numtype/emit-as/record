@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit.wasm-numtype/emit-as
+source src/vs/jit/wasm_numtype.vs
+span sha256:5fa449f2b03dc576070f546ca64187bbc6241334e3b5e55436baf50091fd98ee 121
+module fn fn.wasm sha256:4ab53cbf689f9ff38a643eedfdca4f3158b4a72fccf5903837f02b9ba2234a3d 750 kind=1
+leaf fn 0 "vs.jit.wasm-numtype/emit-node"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x02:int32"
+leaf fn 3 "\x02:float64"
+leaf fn 4 "vs.jit.wasm-builder/f64-convert-i32-s"
+inline vs.jit.wasm-numtype/coerce
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

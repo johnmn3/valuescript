@@ -1,0 +1,6 @@
+=
+string-starts-with?
+vs.analyzer/num-cmpbit-name
+vs.analyzer/num-unchecked-name
+vs.macros/cond-core
+vs.macros/defn-core

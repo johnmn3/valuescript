@@ -1,0 +1,63 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-call-cmp
+source src/vs/jit_wasm.vs
+span sha256:6cad3180a1ec68f5486fa91eae14273281704ab7356b7099e928da8eb642165d 7825
+module fn fn.wasm sha256:62171a91542638b42dcba9407ba893780bbd516c8bd9d26e296ed7e871adc1a2 8633 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "<"
+leaf fn 5 ">"
+leaf fn 6 "<="
+leaf fn 7 ">="
+leaf fn 8 "vs.jit-wasm/w5-value-mt"
+leaf fn 9 "vs.jit-wasm/uni-flag"
+leaf fn 10 "vs.jit-wasm/host-call-abi"
+leaf fn 11 "vs.jit-wasm/w6-mt-host"
+leaf fn 12 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 13 "vs.jit-wasm/w5-emit-num-f64"
+leaf fn 14 "vs.jit-wasm/w5-emit-rung"
+leaf fn 15 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 16 "vs.jit.wasm-builder/i32-lt-s"
+leaf fn 17 "vs.jit.wasm-builder/i32-gt-s"
+leaf fn 18 "vs.jit.wasm-builder/i32-le-s"
+leaf fn 19 "vs.jit.wasm-builder/i32-ge-s"
+leaf fn 20 "vs.jit.wasm-builder/f64-lt"
+leaf fn 21 "vs.jit.wasm-builder/f64-gt"
+leaf fn 22 "vs.jit.wasm-builder/f64-le"
+leaf fn 23 "vs.jit.wasm-builder/f64-ge"
+leaf fn 24 "vs.jit-wasm/w5-rung-test?"
+leaf fn 25 "vs.jit-wasm/uni-callee-name"
+leaf fn 26 "vs.jit-wasm/w5-rung-opname"
+leaf fn 27 "vs.jit-wasm/w5-emit-rung-cmp"
+leaf fn 28 "vs.jit-wasm/w5-emit-rung-pred"
+leaf fn 29 "="
+leaf fn 30 "not="
+leaf fn 31 "vs.jit-wasm/host-abi"
+leaf fn 32 "vs.jit-wasm/w5-typename-eq?"
+leaf fn 33 "vs.jit-wasm/w5-emit-typename-eq"
+leaf fn 34 "vs.jit.wasm-builder/i32-eq"
+leaf fn 35 "vs.jit.wasm-builder/i32-ne"
+leaf fn 36 "not"
+leaf fn 37 "vs.jit-wasm/w5-num-node?"
+leaf fn 38 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 39 "vs.jit.wasm-builder/i32-const"
+leaf fn 40 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 41 "vs.jit-wasm/boolbox-abi"
+leaf fn 42 "vs.jit-wasm/numbox-scratch"
+leaf fn 43 "greater-or-equal"
+leaf fn 44 "vs.jit-wasm/w5-emit-nilnot-pred"
+leaf fn 45 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 46 "vs.jit-wasm/wext-fi-truthy"
+leaf fn 47 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 48 "vs.jit-wasm/boxbool-fi"
+leaf fn 49 "vs.jit-wasm/w5-emit-call-pred"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-compare?
+inline vs.jit-wasm/w5-emit-as
+inline vs.jit-wasm/w5-emit-compare
+inline vs.jit-wasm/w5-emit-rung-test
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

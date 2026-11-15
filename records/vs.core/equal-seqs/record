@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/equal-seqs
+source src/vs/core.vs
+span sha256:03e4acd1102ad48f718eaac941114a62ee556ccc2179e9a564e0c2a35b90adbc 771
+module fn fn.wasm sha256:ad2547a4722dba0306f8cf49276d6800474c30adfe284c9f76f921fefc51b49c 3015 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/vector-count"
+leaf fn 2 "vs.core/list-count"
+leaf fn 3 "values-not-equal"
+leaf fn 4 "vs.core/__vs-listSeqArm"
+leaf fn 5 "vs.core/vector-nth-arm"
+leaf fn 6 "aget"
+leaf fn 7 "vs.core/vs-equal"
+inline vs.core/seq-count
+inline vs.core/seq-nth
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,14 @@
+*
++
+<
+=
+vs.core/prog-h-hof-bump
+vs.core/prog-h-hof-xfpush
+vs.core/rt-acc-set
+vs.core/rt-call2
+vs.core/rt-map-assoc
+vs.core/rt-map-has?
+vs.core/rt-map0
+vs.core/rt-nil?
+vs.core/rt-seqat
+vs.macros/defn-core

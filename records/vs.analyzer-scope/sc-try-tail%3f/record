@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer-scope/sc-try-tail?
+source src/vs/analyzer_scope.vs
+span sha256:1c0ef4a3959912f99ac2f23085823fe1e0a0a7d968115f0cb5515565a8541f29 56
+module fn fn.wasm sha256:cc34dde9eab098d3da5a6c5845425f592996f984c0c3006c917f1c68fbd6a0f5 599 kind=1
+leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 1 "sc: not a Scope (no SFRAME)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "values-equal"
+inline vs.analyzer-scope/-sf
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

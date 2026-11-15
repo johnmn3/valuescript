@@ -1,0 +1,11 @@
++
+<
+=
+vs.core/num-equals
+vs.core/prog--=
+vs.core/prog-h-hof-nth
+vs.core/rt-call2
+vs.core/rt-clo-name
+vs.core/rt-hof-at
+vs.core/rt-truthy?
+vs.macros/defn-core

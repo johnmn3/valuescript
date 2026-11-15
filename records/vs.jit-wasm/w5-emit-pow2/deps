@@ -1,0 +1,5 @@
+<
+vs.jit-wasm/w5-guard-bit
+vs.jit-wasm/w5-i64-const
+vs.jit-wasm/w5-op
+vs.macros/defn-core

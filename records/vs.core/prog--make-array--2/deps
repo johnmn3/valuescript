@@ -1,0 +1,6 @@
+vs.core/prog--vector--2
+vs.core/prog-h-arr-from
+vs.core/prog-h-arr-sized
+vs.core/prog-h-type-kind
+vs.core/rt-num?
+vs.macros/defn-core

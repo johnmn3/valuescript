@@ -1,0 +1,5 @@
+nil?
+not
+vs.analyzer-scope/nsc-defs-has?
+vs.macros/defn-core
+vs.macros/or-core

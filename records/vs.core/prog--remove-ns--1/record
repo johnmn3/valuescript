@@ -1,0 +1,50 @@
+vs-record 1
+name vs.core/prog--remove-ns--1
+source src/vs/core.vs
+span sha256:dff9ebcbc544f97c58a3d251c7af646926c6a041d9ba360759b0b8b2486fee02 590
+module fn fn.wasm sha256:d03896d3359e8c516d856fe20b9262f40645752e4bae7bcec13b19a5eef37f91 2209 kind=1
+module clo-d42285cd426074d7 clo-d42285cd426074d7.wasm sha256:2abce8a6311d41d5ef65b1417a5d763ed8e807a339b4ce7ca359f9d67fa25ce0 499 kind=1 cid=clo-d42285cd426074d7 capc=1 argc=1
+leaf fn 0 "vs.core/rt-sym?"
+leaf fn 1 "vs.core/prog--namespace--1"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/prog--name--1"
+leaf fn 4 "/"
+leaf fn 5 "vs.core/rt-scat"
+leaf fn 6 "vs.core/prog-h-cast-error"
+leaf fn 7 "identity"
+leaf fn 8 "clojure.core"
+leaf fn 9 "values-equal"
+leaf fn 10 "java.lang.IllegalArgumentException"
+leaf fn 11 "Cannot remove clojure.core namespace"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/prog-h-ns-db"
+leaf fn 15 "gone"
+leaf fn 16 "vs.core/rt-map0"
+leaf fn 17 "vs.core/-c2-get3"
+leaf fn 18 "vs.core/prog--contains?--2"
+leaf fn 19 "user"
+leaf fn 20 "nss"
+leaf fn 21 "vs.core/rt-nil"
+leaf fn 22 "vs.core/rt-ns-find"
+leaf fn 23 "clo-d42285cd426074d7"
+leaf fn 24 "vs.core/rt-passoc"
+leaf fn 25 "order"
+leaf fn 26 "vs.core/rt-vec0"
+leaf fn 27 " vs-ns-db"
+leaf fn 28 "vs.core/rt-var-find"
+leaf fn 29 "vs.core/rt-atom-new"
+leaf fn 30 "vs.core/rt-var-put-absent!"
+leaf fn 31 "vs.core/prog-h-place-swap!"
+leaf fn 32 "vs.core/rt-ns-of"
+leaf clo-d42285cd426074d7 0 "nss"
+leaf clo-d42285cd426074d7 1 "vs.core/rt-map0"
+leaf clo-d42285cd426074d7 2 "vs.core/-c2-get3"
+leaf clo-d42285cd426074d7 3 "vs.core/rt-map-dissoc"
+leaf clo-d42285cd426074d7 4 "vs.core/rt-passoc"
+leaf clo-d42285cd426074d7 5 "gone"
+inline vs.core/prog-h-ns-db-swap!
+inline vs.core/prog-h-ns-known?
+inline vs.core/prog-h-ns-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

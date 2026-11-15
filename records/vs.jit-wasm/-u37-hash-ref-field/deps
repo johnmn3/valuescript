@@ -1,0 +1,11 @@
+nil?
+number?
+vs.jit-wasm/-cid-byte
+vs.jit-wasm/-ir-node-block?
+vs.jit-wasm/-u37-children-block?
+vs.jit-wasm/-u37-hash-children
+vs.jit-wasm/-u37-hash-flat-node
+vs.jit-wasm/-u37-ref-other
+vs.jit-wasm/-u37-ref-word
+vs.macros/cond-core
+vs.macros/defn-core

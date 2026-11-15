@@ -1,0 +1,26 @@
+vs-record 1
+name vs.wasm.encode/mem-imp
+source src/vs/wasm/encode.vs
+span sha256:e65d98236912f4acb18d323746106143a501431a4daa88c9d289c54ed4d86b33 187
+module fn fn.wasm sha256:3c3b34c707031d4cd1d3f4a77cb7f0b68fb3d435256d3a47ab5e966625c97084 1178 kind=1
+leaf fn 0 "env"
+leaf fn 1 "vs.wasm.encode/name-bytes"
+leaf fn 2 "memory"
+leaf fn 3 "vs.wasm.encode/od-byte-state"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "second"
+leaf fn 7 "aget"
+leaf fn 8 "vs.form-runtime/formNth"
+leaf fn 9 "vs.wasm.encode/od-uleb"
+leaf fn 10 "count"
+leaf fn 11 "nth"
+leaf fn 12 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 13 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 14 "identity"
+leaf fn 15 "I memory env memory"
+inline vs.wasm.encode/bcat
+inline vs.wasm.encode/fnth
+inline vs.wasm.encode/od-byte-str
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

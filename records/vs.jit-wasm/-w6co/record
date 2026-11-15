@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/-w6co
+source src/vs/jit_wasm.vs
+span sha256:484a2ff7adc3d5b51a094cd6dde0c738f2433ba450dbdc423e2c43951f63d072 37
+module fn fn.wasm sha256:617ffd33ab4e6a3c09070c3c97fef90657b5ce8c89934d2599f7d11ef886a4b0 1024 kind=1
+leaf fn 0 "classId"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.ir/vs-lookup-string"
+leaf fn 3 "subs"
+leaf fn 4 "js/"
+leaf fn 5 "values-equal"
+leaf fn 6 "Heap"
+leaf fn 7 "vs.jit-wasm/wasm-intern-str"
+inline vs.jit-wasm/-w6co-slab
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

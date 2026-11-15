@@ -1,0 +1,9 @@
+env LD_PRELOAD=./count_alloc_notable.so ./binarytrees_iter 21 1
+
+
+--------------------------------------------------------------------------------
+
+
+iter 1 total check: 613766494
+MBITER i=1 wall_ns=13764374649 live_bytes=880 alloc_bytes=9820268000 allocations=613766495
+MBLB bytes_allocated=9820268000 allocations=613766495 live_after_settle_bytes=880

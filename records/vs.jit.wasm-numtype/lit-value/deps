@@ -1,0 +1,5 @@
+=
+nth
+vs.jit.wasm-numtype/frame-slot-int
+vs.jit.wasm-numtype/frame-slot-offset
+vs.macros/defn-core

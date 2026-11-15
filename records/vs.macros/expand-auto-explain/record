@@ -1,0 +1,39 @@
+vs-record 1
+name vs.macros/expand-auto-explain
+source src/vs/macros.vs
+span sha256:f93eb3acc0bc2138edf42e2ac15bc5fa42e18a83e84f8911b5b72f2b7ccab214 722
+module fn fn.wasm sha256:eb0f036bad1bfaba33010dedb83e5831f4f836f8f6e02cda8949ce2f6683dc8a 3746 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-last-segment"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 ""
+leaf fn 5 "vs.macros/builtin-macro-name?"
+leaf fn 6 "vs.macros/builtin-macro-form?"
+leaf fn 7 "vs.macros/expand-by-name"
+leaf fn 8 "quote"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.form-runtime/isVector"
+leaf fn 13 "vs.form-runtime/formCount"
+leaf fn 14 "vs.form-runtime/makeList"
+leaf fn 15 "vs.reader-host/isSet"
+leaf fn 16 "vs.macros/-explain-meta"
+leaf fn 17 "with-meta"
+leaf fn 18 "clojure.core"
+leaf fn 19 "dispatch"
+leaf fn 20 "vs"
+leaf fn 21 "vs.reader-host/keyword"
+leaf fn 22 "warning"
+leaf fn 23 "vs.form-runtime/makeVector"
+leaf fn 24 "vs.macros/-make-map"
+inline vs.macros/-form-head-name
+inline vs.macros/-kw
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-sym
+inline vs.macros/-truthy?
+inline vs.macros/-vec4
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

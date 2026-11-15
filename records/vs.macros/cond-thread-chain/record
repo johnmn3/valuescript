@@ -1,0 +1,35 @@
+vs-record 1
+name vs.macros/cond-thread-chain
+source src/vs/macros.vs
+span sha256:0766849bd037d0d5628d19e8103648c7ad945fee779b157d00d39f2694227a6e 729
+module fn fn.wasm sha256:17c2b92f5d2faacd0d9e3aad60306097c830914b733096f2c74901cbf39cba7d 2800 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-even?"
+leaf fn 2 "cond-> requires even number of clauses"
+leaf fn 3 "cond->> requires even number of clauses"
+leaf fn 4 "java.lang.IllegalArgumentException"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "G__"
+leaf fn 8 "str"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "->"
+leaf fn 11 "->>"
+leaf fn 12 "clojure.core"
+leaf fn 13 "vs.kernel-collections/reader_accum_new"
+leaf fn 14 "vs.kernel-collections/reader_accum_push"
+leaf fn 15 "vs.form-runtime/isVector"
+leaf fn 16 "vs.form-runtime/isList"
+leaf fn 17 "vs.macros/-fnth"
+leaf fn 18 "vs.form-runtime/makeVector"
+leaf fn 19 "vs.macros/cond-thread-step"
+leaf fn 20 "vs.macros/-form-conj2"
+leaf fn 21 "let"
+leaf fn 22 "vs.form-runtime/makeList"
+inline vs.macros/-list3
+inline vs.macros/-make-vector
+inline vs.macros/-throw-err
+inline vs.macros/-vec2
+inline vs.macros/tmp-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

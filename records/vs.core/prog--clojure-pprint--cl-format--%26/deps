@@ -1,0 +1,9 @@
+=
+vs.core/prog-h-clf
+vs.core/prog-h-pp-to
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-seqat
+vs.core/rt-vcount
+vs.core/rt-vslice
+vs.macros/defn-core

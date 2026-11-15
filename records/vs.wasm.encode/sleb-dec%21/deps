@@ -1,0 +1,17 @@
+-
+=
+>
+bit-and
+bit-or
+not
+vs.compiler-utils/form-nth
+vs.core/rt-str-byte-at
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.wasm.encode/b!
+vs.wasm.encode/dec-limbs
+vs.wasm.encode/limbs-divmod
+vs.wasm.encode/limbs-inc
+vs.wasm.encode/limbs-one?
+vs.wasm.encode/limbs-zero?

@@ -1,0 +1,34 @@
+vs-record 1
+name vs.wasm.encode/encode-body
+source src/vs/wasm/encode.vs
+span sha256:a9d611209ddf7694f14fb11449a55e17671c1c83495a4c7ff813fd6a4598c55d 873
+module fn fn.wasm sha256:901a5e93f93569c87bd13071b38bd6efced6e3aa81691acb663b77a158aa5b94 1586 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buf-new"
+leaf fn 1 "vs.wasm.encode/od-ensure-bytes!"
+leaf fn 2 "nth"
+leaf fn 3 "vs.wasm.encode/write-kernel-fn-mx!"
+leaf fn 4 "\x02:emitted"
+leaf fn 5 "values-equal"
+leaf fn 6 "kernel-onedefn: encode refused "
+leaf fn 7 "vs.form-runtime/formNth"
+leaf fn 8 "name"
+leaf fn 9 ": "
+leaf fn 10 ""
+leaf fn 11 "count"
+leaf fn 12 "str"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf fn 15 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 16 "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at"
+leaf fn 17 "vs.wasm.encode/od-byte-state"
+leaf fn 18 "lookup-value"
+leaf fn 19 "deref"
+leaf fn 20 "second"
+leaf fn 21 "aget"
+leaf fn 22 "vs.wasm.encode/__vs-rt-strput"
+inline vs.wasm.encode/fnth
+inline vs.wasm.encode/od-leaf
+inline vs.wasm.encode/od-put8
+inline vs.wasm.encode/strv
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

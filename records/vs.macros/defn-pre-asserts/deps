@@ -1,0 +1,12 @@
++
+-
+<
+vs.form-runtime/formCount
+vs.form-runtime/isVector
+vs.macros/-fnth
+vs.macros/-form-into
+vs.macros/-vec0
+vs.macros/and-core
+vs.macros/assert-each
+vs.macros/defn-core
+vs.macros/kw-named?

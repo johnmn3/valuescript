@@ -1,0 +1,12 @@
+vs-record 1
+name vs.wasm.backend/invoke-sym
+source src/vs/wasm/backend.vs
+span sha256:f00f3ab8c116d182f5e764c0e9ba6bdb09624afb4bb9b333934c8f9864a24e2b 144
+module fn fn.wasm sha256:d07731c65223bd57a287d832877241d0c1ffa264ab9c998060eb5f6e3344684f 693 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "\x01invoke-d0"
+leaf fn 2 "\x01invoke-d1"
+leaf fn 3 "\x01invoke-d2"
+leaf fn 4 "\x01invoke-d3"
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

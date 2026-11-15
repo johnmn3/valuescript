@@ -1,0 +1,6 @@
+reitit-frontend 0.11.0 — vendored unmodified for the CLJSJ proofs (docs/cljs-compat/design.md §7.1): reitit's browser
+side — reitit.frontend (match-by-path with query params and fragment, through goog.Uri) and reitit.frontend.history
+(HTML5 pushState / popstate, through goog.events and js/window.history)
+
+source: https://repo.clojars.org/metosin/reitit-frontend/0.11.0/ (the release jar, sha256 07117a79ba9a03df31760edff1431d2bb7787988709dc23753ba8db889889ddf; only its .cljs files are kept, byte for byte)
+license: Eclipse Public License 1.0

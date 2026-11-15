@@ -1,0 +1,13 @@
++
+<
+form-count
+form-list?
+form-nth
+form-vector?
+nil?
+not
+vs.analyzer/mx-acc-onto
+vs.analyzer/mx-dl-fold
+vs.analyzer/reader-accum-new
+vs.macros/defn-core
+vs.macros/or-core

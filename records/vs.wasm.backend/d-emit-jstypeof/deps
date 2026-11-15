@@ -1,0 +1,10 @@
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/dsl-list6
+vs.compiler-utils/pair
+vs.jit-wasm/call-arg
+vs.jit-wasm/wasm-intern-str
+vs.macros/defn-core
+vs.wasm.backend/d-emit-jstype-host-leg
+vs.wasm.backend/d-eq-emit-bad?
+vs.wasm.backend/d-eq-emit-word-eq
+vs.wasm.backend/host-type

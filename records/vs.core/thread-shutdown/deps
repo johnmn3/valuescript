@@ -1,0 +1,5 @@
+vs.core/prog-h-place
+vs.core/prog-h-place-swap!
+vs.core/prog-h-pool-config-place
+vs.core/rt-nil
+vs.macros/defn-core

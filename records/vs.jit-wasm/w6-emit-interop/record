@@ -1,0 +1,50 @@
+vs-record 1
+name vs.jit-wasm/w6-emit-interop
+source src/vs/jit_wasm.vs
+span sha256:98ac1f238c9f5ecfceb66d893b3130e219fd513281aeec4c77bdd29e98426f19 3891
+module fn fn.wasm sha256:3077d29455dbd3fed8f3201436e1b47e20e0393f842d0cdfe420d76fa2c740f5 4869 kind=1
+leaf fn 0 "vs.jit-wasm/host-abi"
+leaf fn 1 "vs.jit-wasm/emit-gap"
+leaf fn 2 "vs.jit-wasm/uni-flag"
+leaf fn 3 "vs.jit-wasm/uni-map-kind"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "vs.jit-wasm/w6-emit-uni-map"
+leaf fn 6 "vs.jit-wasm/uni-reduce-kind"
+leaf fn 7 "vs.jit-wasm/w6-emit-uni-reduce"
+leaf fn 8 "vs.jit-wasm/uni-mcn-kind"
+leaf fn 9 "vs.jit-wasm/w6-emit-uni-mcN"
+leaf fn 10 "vs.jit-wasm/wcall-fi"
+leaf fn 11 "vs.jit-wasm/w6-fn-call-method?"
+leaf fn 12 "vs.jit-wasm/w6-emit-fn-call-method"
+leaf fn 13 "vs.jit-wasm/-w6noff"
+leaf fn 14 "kind"
+leaf fn 15 "vs.jit-wasm/ir-get"
+leaf fn 16 "values-equal"
+leaf fn 17 "vs.jit-wasm/interop-target-is-runtime"
+leaf fn 18 "vs.jit-wasm/-ir-node-block?"
+leaf fn 19 "args"
+leaf fn 20 "vs.jit-wasm/-ir-slab-get"
+leaf fn 21 "vs.jit-wasm/ir-count"
+leaf fn 22 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 23 "vs.jit-wasm/wu-fi-d0"
+leaf fn 24 "vs.jit-wasm/wu-fi-d1"
+leaf fn 25 "vs.jit-wasm/wu-fi-d2"
+leaf fn 26 "vs.jit-wasm/wu-fi-d3"
+leaf fn 27 "vs.jit-wasm/wu-fi-d4"
+leaf fn 28 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 29 "target"
+leaf fn 30 "vs.jit.wasm-builder/i32-const"
+leaf fn 31 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 32 "vs.jit-wasm/w6-emit-wide-method-call"
+inline vs.jit-wasm/interop-arg
+inline vs.jit-wasm/interop-argc
+inline vs.jit-wasm/ir-interop-kind
+inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/w6-emit-host-operand
+inline vs.jit-wasm/w6-mt-host
+inline vs.jit-wasm/wh-fi-ic0
+inline vs.jit-wasm/wh-fi-ic1
+inline vs.jit-wasm/wh-fi-ic2
+inline vs.jit-wasm/wh-fi-ig
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

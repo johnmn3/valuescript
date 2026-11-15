@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog-h-ns-put!
+source src/vs/core.vs
+span sha256:4a0e227cfb7d78eaf3b028efcf0a9c00fcc13b6f11e6f6cc5d924a189163059d 64
+module fn fn.wasm sha256:180285bf00f7163e69ee76d4d46b0662268bbd2a562312e07ebadee1a999dcbb 426 kind=1
+module clo-6a328aa1db054c6a clo-6a328aa1db054c6a.wasm sha256:eea1c8ed5596a89a9f6fd6c5bc2f0eb1421c3f3a71d0f8c51f00aa99bf878ef2 313 kind=1 cid=clo-6a328aa1db054c6a capc=1 argc=1
+leaf fn 0 "clo-6a328aa1db054c6a"
+leaf fn 1 "vs.core/prog-h-ns-update!"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

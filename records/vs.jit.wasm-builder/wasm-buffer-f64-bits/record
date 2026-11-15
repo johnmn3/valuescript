@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit.wasm-builder/wasm-buffer-f64-bits
+source src/vs/jit/wasm_builder.vs
+span sha256:9f11793ddfc8699fe69a4408112aac6a2957839921fe1eb8af1f8f86626e770a 2448
+module fn fn.wasm sha256:0d1fef2bfcdc09396945a52fc48ddb6db4a32035a6ed72d47f29e144c4a92f28 3823 kind=1
+leaf fn 0 "less-than"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "less-or-equal"
+inline vs.jit.wasm-builder/wasm-buffer-pow2
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

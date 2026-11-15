@@ -1,0 +1,8 @@
+vs-record 1
+name vs.ir/ir-hashbuf-new
+source src/vs/ir.vs
+span sha256:2133b778ab6e363ec2c37a09ddc59b59d9168d98917285692b049d0ecc7c0831 209
+module fn fn.wasm sha256:2bd3564b92ee767fec906ba1b9df57027b187ff1f3ad3cc3575d1f674bf32c25 319 kind=1
+leaf fn 0 ""
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

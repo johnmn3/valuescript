@@ -1,0 +1,43 @@
+vs-record 1
+name vs.reader/vs-read-symbol
+source src/vs/reader.vs
+span sha256:47c09e41ab14c3009d3a39d25ca52e2e02185764469e6881ff5b508638300062 623
+module fn fn.wasm sha256:80734b364ea10e896a36124e4e3143ef1a53020d4b6184991c85450c3ff7e819 3228 kind=1
+leaf fn 0 "vs.reader/cursor-pos"
+leaf fn 1 "vs.reader/rc-mode"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.reader/cursor-peek-byte"
+leaf fn 5 "vs.reader/vs-token-end?"
+leaf fn 6 "vs.reader/cursor-advance-byte"
+leaf fn 7 "values-equal"
+leaf fn 8 "Unexpected character: '"
+leaf fn 9 "vs.reader/cursor-peek"
+leaf fn 10 "'"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader/reader-error!"
+leaf fn 13 "vs.reader/cursor-slice"
+leaf fn 14 "nil"
+leaf fn 15 "true"
+leaf fn 16 "false"
+leaf fn 17 "Infinity"
+leaf fn 18 "##Inf"
+leaf fn 19 "vs.reader/float-infinity"
+leaf fn 20 "-Infinity"
+leaf fn 21 "##-Inf"
+leaf fn 22 "vs.reader/float-neg-infinity"
+leaf fn 23 "##NaN"
+leaf fn 24 "NaN"
+leaf fn 25 "vs.reader/float-nan"
+leaf fn 26 "indexOf"
+leaf fn 27 "/"
+leaf fn 28 "greater-or-equal"
+leaf fn 29 "greater-than"
+leaf fn 30 "length"
+leaf fn 31 "less-than"
+leaf fn 32 "substring"
+leaf fn 33 "vs.reader/reader-symbol"
+inline vs.reader/vs-read-token
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

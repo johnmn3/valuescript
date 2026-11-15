@@ -1,0 +1,5 @@
+<=
+vs.jit-wasm/w5-emit-rung-cmp
+vs.jit-wasm/w5-emit-rung-pred
+vs.jit-wasm/w5-rung-op
+vs.macros/defn-core

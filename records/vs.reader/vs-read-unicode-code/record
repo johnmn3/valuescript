@@ -1,0 +1,19 @@
+vs-record 1
+name vs.reader/vs-read-unicode-code
+source src/vs/reader.vs
+span sha256:51fd80fbcae0650201ab38609dc9505e6ccd0ba3344d6033157132315808c724 671
+module fn fn.wasm sha256:1175df0ac6220efb807a3e74fdc8b93ec9f0df0941a8780a45b9f5bf9a325282 1012 kind=1
+leaf fn 0 "vs.reader/cursor-pos"
+leaf fn 1 "vs.reader/cursor-peek-byte"
+leaf fn 2 "vs.reader/cursor-slice"
+leaf fn 3 ""
+leaf fn 4 "vs.reader/vs-hex4?"
+leaf fn 5 "vs.reader/vs-advance-n"
+leaf fn 6 "vs.reader/vs-parse-radix"
+leaf fn 7 "Invalid unicode escape: "
+leaf fn 8 "char"
+leaf fn 9 "u"
+leaf fn 10 "str"
+leaf fn 11 "vs.reader/reader-error!"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

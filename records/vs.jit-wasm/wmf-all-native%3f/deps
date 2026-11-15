@@ -1,0 +1,9 @@
+<
+inc
+not
+vs.jit-wasm/-vcount
+vs.jit-wasm/-vnth
+vs.jit-wasm/body-uses-self-slot
+vs.jit-wasm/w4-scalar-native?
+vs.macros/and-core
+vs.macros/defn-core

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/cljs-host-block?
+source src/vs/analyzer.vs
+span sha256:5de785765c3ce1f8bb73785ddb2420a71eb1c36e77aed812b4610b90ffbbea9a 468
+module fn fn.wasm sha256:055d24e85f187f1613f59ed06d91ae7b28a0b1fb89bd58635428bbb19cd6bcaf 1789 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 1 "cljs.core"
+leaf fn 2 "values-equal"
+leaf fn 3 "clojure.core"
+leaf fn 4 "Object"
+leaf fn 5 "cljs.core."
+leaf fn 6 "vs.analyzer/cljs-core-protocol?"
+leaf fn 7 "vs.analyzer-scope/nsc-resolve"
+leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
+inline vs.analyzer/cljs-core-alias?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

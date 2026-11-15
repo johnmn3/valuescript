@@ -1,0 +1,14 @@
+== fn
+vs-pos 1 relative
+341 2 4 7 4 26 vs.core/prog-h-vfuture?
+649 2 4 3 8 18
+651 2 5 5 5 43
+664 2 4 3 8 18
+665 2 6 9 6 28 vs.core/prog-h-promise?
+1191 2 6 5 8 17
+1193 2 7 7 7 32 vs.core/prog-h-promise-val
+1691 2 6 5 8 17
+1692 2 0 9 0 31
+1701 2 6 5 8 17
+1702 2 4 3 8 18
+1703 0 0 0 0 0

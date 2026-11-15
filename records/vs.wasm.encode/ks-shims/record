@@ -1,0 +1,25 @@
+vs-record 1
+name vs.wasm.encode/ks-shims
+source src/vs/wasm/encode.vs
+span sha256:801ace14e636b53b15382033135bad366cc9851a826a3d5dcfe91b59717341e8 432
+module fn fn.wasm sha256:c9d06b447441419c11886cdfb3e566f4a92e3463fd40e09a1cf0c3c2431ea5ce 949 kind=1
+leaf fn 0 "\x01ks_load8"
+leaf fn 1 "\x02:i32"
+leaf fn 2 "\x01ks_load16"
+leaf fn 3 "\x01ks_load32"
+leaf fn 4 "\x01ks_load64"
+leaf fn 5 "\x02:i64"
+leaf fn 6 "\x01ks_load_f64"
+leaf fn 7 "\x02:f64"
+leaf fn 8 "\x01ks_load_f32"
+leaf fn 9 "\x02:f32"
+leaf fn 10 "\x01ks_store8"
+leaf fn 11 "\x01ks_store16"
+leaf fn 12 "\x01ks_store32"
+leaf fn 13 "\x01ks_store64"
+leaf fn 14 "\x01ks_store_f64"
+leaf fn 15 "\x01ks_store_f32"
+leaf fn 16 "\x01ks_copy"
+leaf fn 17 "\x01ks_fill"
+layout none
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

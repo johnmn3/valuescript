@@ -1,0 +1,12 @@
+vs-record 1
+name vs.wasm.encode/invoke-name
+source src/vs/wasm/encode.vs
+span sha256:af02c5f0b7ab0e6ea3e906972804c3e3fb6413c8a7c817108b7f7d755c813f06 230
+module fn fn.wasm sha256:d07731c65223bd57a287d832877241d0c1ffa264ab9c998060eb5f6e3344684f 693 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "\x01invoke-d0"
+leaf fn 2 "\x01invoke-d1"
+leaf fn 3 "\x01invoke-d2"
+leaf fn 4 "\x01invoke-d3"
+layout value
+minter c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

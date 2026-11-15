@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/mx-dl-fold
+source src/vs/analyzer.vs
+span sha256:59156447997aad74d528a84c95bbb0f0f06dfa08c51ad5f7458cff372957d895 1278
+module fn fn.wasm sha256:b1897ac7da2b623402c2ffc19a443aa7e879277da8e66d5bf765b4c39ac7c386 8966 kind=1
+leaf fn 0 "vs.analyzer/mx-dl-param?"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "vs.analyzer/reader-accum-push"
+leaf fn 3 "vs.analyzer/make-list"
+leaf fn 4 "vs.analyzer/form-set?"
+leaf fn 5 "form-count"
+leaf fn 6 "values-equal"
+leaf fn 7 "js-nth"
+leaf fn 8 "quote"
+leaf fn 9 "list"
+leaf fn 10 "clojure.core"
+leaf fn 11 "vs.analyzer/mx-dl-fold"
+leaf fn 12 "seq"
+leaf fn 13 "concat"
+leaf fn 14 "vs.analyzer/mx-dl-spread"
+leaf fn 15 "vec"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf fn 17 "set"
+leaf fn 18 "vs.reader-host/makeSet"
+leaf fn 19 "apply"
+leaf fn 20 "hash-map"
+leaf fn 21 "vs.reader-host/makeMap"
+inline vs.analyzer/mx-acc-from
+inline vs.analyzer/mx-args1
+inline vs.analyzer/mx-dl-core?
+inline vs.analyzer/mx-dl-items
+inline vs.analyzer/mx-sym-named?
+inline vs.analyzer/reader-map
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

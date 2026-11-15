@@ -1,0 +1,10 @@
+vs.core/prog--derive--3
+vs.core/prog--namespace--1
+vs.core/prog--swap!--4
+vs.core/prog-h-assert-fail
+vs.core/prog-h-hier-atom
+vs.core/prog-h-hier-class?
+vs.core/prog-h-named?
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.macros/defn-core

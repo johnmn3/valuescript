@@ -1,0 +1,13 @@
+vs-record 1
+name vs.compiler-utils/form-range
+source src/vs/compiler_utils.vs
+span sha256:d8c25b91c5b4259e24439f6094a5b2e6d342f56b0bc94c8ba197cd660972b519 173
+module fn fn.wasm sha256:3308a56c7a67145dcf56dba692d740cbc175d45df8eb001192fade59247dfc49 665 kind=1
+leaf fn 0 "vs.kernel-collections/reader_accum_new"
+leaf fn 1 "vs.kernel-collections/reader_accum_push"
+leaf fn 2 "vs.form-runtime/makeList"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-list
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

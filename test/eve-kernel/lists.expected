@@ -1,0 +1,10 @@
+() => 7f0706bf9697229e9d69d3d385f6912fd3c3fbf603f8e5bb86099226e9815c32 1
+(1 2 3) => b49930a4be5f9bf4aed5e70a438704f23ba46422dc6ab1d901bda853800120fa 4
+(nil true false) => ca97f1e1c1ee168ba993aa681602875d07c596e98120cc4d18b6d3219d69b8d8 4
+(1.5 -0.0 4294967296) => bde1d5599e7bf0051193c48da8c3183ef2518ddc91bf17026792948fd7aa827e 4
+[(1 2) ()] => 1f0cf2c2d257ed4a50d4a6dbe8504fdabbb2a97fc41c3f126d987de67d8dacaf 6
+{:l (1), :v [()]} => 39478d5c63fcd96c9aaaec52bbc68c1c3a88b02ff6586e8dc675e08862da68b6 7
+{:v [1 {:m #{2}}], :l (1), :s "str", :n {:deep {:er [1 [2 [3]]]}}} => d8b439b4acfec7fbf3fbabe7b7c9cd6e575a6d83d656395a48e1b22b0ad2f7a3 21
+(-2147483648 2147483647 0) => 6b3800831ac57c35ae3b9c9c1b4655b603c4d03bcf2d1c2b8efa956ee7f4a390 4
+(1 "a") => UNENCODABLE codec: a list holds only scalars here (the kernel's list node carries its value inline)
+((1)) => UNENCODABLE codec: a list holds only scalars here (the kernel's list node carries its value inline)

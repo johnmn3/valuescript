@@ -1,0 +1,5 @@
+-
+<=
+vs.core/cons-cell
+vs.core/vs-lazy-seq
+vs.macros/defn-core

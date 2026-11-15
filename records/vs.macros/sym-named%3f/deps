@@ -1,0 +1,5 @@
+reader-symbol-name
+reader-symbol?
+vs.macros/-val-eq
+vs.macros/and-core
+vs.macros/defn-core

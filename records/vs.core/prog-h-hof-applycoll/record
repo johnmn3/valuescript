@@ -1,0 +1,42 @@
+vs-record 1
+name vs.core/prog-h-hof-applycoll
+source src/vs/core.vs
+span sha256:6b8c48d264746303fba7db36a9dfb968479103b3860144df8fdda8f5d5a9a172 3059
+module fn fn.wasm sha256:9b8f2cca51136baa57d4d8c4a2022ff84c1801773f40867aa0072b552a04efc7 4152 kind=1
+leaf fn 0 "vs.core/rt-clo-name"
+leaf fn 1 "vs.core/rt-raw?"
+leaf fn 2 "vs.core/rt-str?"
+leaf fn 3 "list"
+leaf fn 4 "values-equal"
+leaf fn 5 "vector"
+leaf fn 6 "hash-set"
+leaf fn 7 "hash-map"
+leaf fn 8 "array-map"
+leaf fn 9 "sorted-map"
+leaf fn 10 "sorted-set"
+leaf fn 11 "vector-of"
+leaf fn 12 "array"
+leaf fn 13 "thread-pcalls"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "vs.core/rt-accnew"
+leaf fn 16 "vs.core/rt-accpush"
+leaf fn 17 "vs.core/rt-hof-at"
+leaf fn 18 "vs.core/rt-acclist"
+leaf fn 19 "vs.core/rt-accvec"
+leaf fn 20 "vs.core/rt-setof"
+leaf fn 21 "vs.core/prog-h-kv-zip"
+leaf fn 22 "vs.core/prog--vector-of--&"
+leaf fn 23 "vs.core/prog-h-ea-new"
+leaf fn 24 "vs.core/prog-h-pcalls-of"
+leaf fn 25 "vs.core/rt-hof-len"
+leaf fn 26 "vs.core/rt-sorted-set0"
+leaf fn 27 "vs.core/rt-set-assoc"
+leaf fn 28 "vs.core/prog--even?"
+leaf fn 29 "vs.core/rt-sorted-map0"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "vs.core/rt-map-assoc"
+leaf fn 32 "vs.core/prog-h-hof-nth"
+leaf fn 33 "vs.core/prog-h-sr-nokv"
+inline vs.core/prog-h-hof-pushn
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

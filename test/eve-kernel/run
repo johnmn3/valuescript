@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# vs/test/eve-kernel/run [<kernel.wasm>] — eve's code compiled INTO the kernel (core down) answers what eve's reference
+# host answers: each case of hamt_util.cases run by kernel.wasm's own eve.hamt-util (generated from eve/src by
+# toolchain/eve-kernel, over src/vs/kernel/wasm/eve_core.vs) against hamt_util.expected (the JVM's answers, jvm_ref.clj).
+#
+#   --fresh   first checks the committed eve kernel modules against eve's sources (toolchain/eve-kernel --check)
+#   --jvm     first re-derives hamt_util.expected on the JVM (needs `clojure`; eve's own JVM adapters)
+#
+# kernel.wasm defaults to the committed src/vs/kernel/wasm/kernel.wasm. Needs python3 with the `wasmtime` package
+# (vs/term/hosts/wasmtime's engine). Exits 0 only when every case matches.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+K="$VS/src/vs/kernel/wasm/kernel.wasm"
+for a in "$@"; do
+  case "$a" in
+    --fresh) bash "$VS/toolchain/eve-kernel" --check || exit 1 ;;
+    --jvm) (cd "$VS/../eve" && clojure -Sdeps '{:paths ["src" "adapters/core/clojure/src" "adapters/completion/clojure/src" "adapters/int32/jvm/src"]}' \
+              -M "$HERE/jvm_ref.clj" < "$HERE/hamt_util.cases" 2>/dev/null | grep -v '^Picked up' > "$HERE/hamt_util.expected") || exit 1 ;;
+    *) K="$a" ;;
+  esac
+done
+python3 "$HERE/kernel_eve.py" "$K" "$HERE/hamt_util.cases" "$HERE/hamt_util.expected"

@@ -1,0 +1,39 @@
+vs-record 1
+name vs.jit-wasm/w3-emit-eq
+source src/vs/jit_wasm.vs
+span sha256:5ed5aeb7d7bef21d9bc694aa54ef93c6e57dfb8bca03a14c348fddbcc4aee92a 5972
+module fn fn.wasm sha256:00272e6e0ba278a5d5e48a72d1d879eac6b09bce84e12c8e7bd9c2a71f908283 3598 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w13-expr-mt"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/uni-flag"
+leaf fn 5 "vs.jit-wasm/w5-value-mt"
+leaf fn 6 "vs.jit-wasm/w6-mt-host"
+leaf fn 7 "vs.jit-wasm/host-call-abi"
+leaf fn 8 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 9 "vs.jit-wasm/wext-fi-eq"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 11 "vs.jit.wasm-builder/i32-eqz"
+leaf fn 12 "kind"
+leaf fn 13 "vs.jit-wasm/w5-emit-idx"
+leaf fn 14 "vs.jit.wasm-builder/i32-ne"
+leaf fn 15 "vs.jit.wasm-builder/i32-eq"
+leaf fn 16 "vs.jit-wasm/w5-eq-arm-fi"
+leaf fn 17 "greater-or-equal"
+leaf fn 18 "vs.jit-wasm/str-idem-arg?"
+leaf fn 19 "not="
+leaf fn 20 "vs.jit-wasm/wasm-intern-str"
+leaf fn 21 "="
+leaf fn 22 "vs.jit-wasm/w5-emit-eq-typekey"
+leaf fn 23 "vs.jit-wasm/wu-fi-d2"
+leaf fn 24 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 25 "vs.jit-wasm/emit-gap"
+leaf fn 26 "vs.jit-wasm/w5-emit-as"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/expr-machine-type
+inline vs.jit-wasm/ir-lit-kind
+inline vs.jit-wasm/uni-eq-off
+inline vs.jit-wasm/uni-neq-off
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

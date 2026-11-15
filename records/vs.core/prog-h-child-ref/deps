@@ -1,0 +1,9 @@
+*
++
+<
+vs.core/prog-h-throwable
+vs.core/rt-extcid-core
+vs.core/rt-kstat-at
+vs.core/rt-kstat-free
+vs.core/rt-kstat-slot
+vs.macros/defn-core

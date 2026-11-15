@@ -1,0 +1,21 @@
+vs-record 1
+name vs.jit-wasm/w5-intrinsic-numeric-call?
+source src/vs/jit_wasm.vs
+span sha256:8265d529da0487553d157022cd8d183049933d877c92d9bd76ad4c2e3b9f8400 246
+module fn fn.wasm sha256:6932388e02b0eb1edf5b383150cc8c0978ca80282250981533dac569044d2fda 1520 kind=1
+leaf fn 0 "vs.jit-wasm/-u5-core-name"
+leaf fn 1 "vs.jit-wasm/w5-arith?"
+leaf fn 2 "vs.jit-wasm/w5-compare?"
+leaf fn 3 "vs.jit-wasm/w5-bitwise?"
+leaf fn 4 "inc"
+leaf fn 5 "values-equal"
+leaf fn 6 "dec"
+leaf fn 7 "/"
+leaf fn 8 "="
+leaf fn 9 "not="
+leaf fn 10 "zero?"
+leaf fn 11 "pos?"
+leaf fn 12 "neg?"
+inline vs.jit-wasm/call-core-name
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

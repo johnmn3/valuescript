@@ -1,0 +1,6 @@
+go adapter conformance — 2026-10-25T04:59:57+00:00 — box: htch-runtime — go version go1.23.4 linux/amd64
+{"adapter":"go-runtime-metrics","adapter_quality":"exact","alloc_bytes":16007232,"alloc_count":3,"conformance":{"alloc_objects_a":3,"b_error_pct":0.003,"b_objects_error":1,"error_pct":0.0452,"live_delta_bytes":16007328,"live_error_pct":0.0458,"live_tolerance_pct":5,"pattern_a":"retain []struct{a,b int64} of 1,000,000 (one 16,000,000 B backing array)","pattern_b":"100,000 individual new(rec), retained","predicted_b_bytes":1600000,"predicted_b_objects":100000,"predicted_bytes":16000000,"reported_b_bytes":1600048,"reported_b_objects":100001,"reported_bytes":16007232,"tolerance_pct":1,"verdict":"pass"},"language":"go","live_bytes":16090416,"notes":["counters are the Go runtime's own allocator counters (runtime/metrics), read with preallocated sample buffers","live:bytes is the runtime's live-heap estimate; wider tolerance for GC bookkeeping movement"],"pause_keys":["/sched/pauses/total/gc:seconds","/sched/pauses/stopping/gc:seconds","/gc/pauses:seconds"],"runtime":"go1.23.4"}
+conformance exit=0
+--- testing.B (same anchor shape, ReportAllocs) ---
+BenchmarkKnownSlice-2   	       3	    506170 ns/op	16007168 B/op	       1 allocs/op
+ok  	membench/adapters/go	0.042s

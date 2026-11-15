@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit-wasm/wasm-buffer-f64-leaf
+source src/vs/jit_wasm.vs
+span sha256:7c8bdd9c557e6713e180f8e5163b6980f94a44819939bf1b45e5c3167a6b1902 463
+module fn fn.wasm sha256:5d2d9f75391181ad4aa971e799e8dc49a011aea001510344efedf10f394e1961 3844 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "forms"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 6 "vs.jit-wasm/w9e-wasm-buffer-f64-prefix"
+leaf fn 7 "vs.jit-wasm/w9e-wasm-buffer-f64-bridge-call"
+inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-type-key
+inline vs.jit-wasm/w9e-none?
+inline vs.jit-wasm/w9e-tri-or
+inline vs.jit-wasm/w9e-wasm-buffer-f64-tail
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,10 @@
++
+<
+nil?
+vs.form-runtime/formCount
+vs.macros/-fnth
+vs.macros/-group-refusal
+vs.macros/-vec0
+vs.macros/arr-push
+vs.macros/defn-core
+vs.macros/is-transducible?

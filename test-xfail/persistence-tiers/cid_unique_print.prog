@@ -1,0 +1,18 @@
+;; cid_unique_print.vs — L14 C3 (G12): the program the gate line runs twice (cid_unique_gate.sh). It prints the page CID
+;; of a page minted by THIS boot: the region holding the trie root of a 50,000-element vector (1,563 class-14 leaves, ~16
+;; fresh 1 MB pages), read with rt-kstat-slot (the vec root's trie slot @529) and rt-kstat-page-cid.
+;; VSv1: every page CID is salted per boot (1b37d45e:src/vs/eve/sio.js page CIDs; the salt is host entropy), so two boots
+;; of one program mint different CIDs. Fails today: the shipped CLI provisions no salt (L14 §1), and the receipts do not
+;; exist on the committed builder (RUN-TRIP form 0 vs.core/rt-kstat-slot).
+(defn hx2 [b] (str (subs "0123456789abcdef" (bit-shift-right b 4) (inc (bit-shift-right b 4)))
+                   (subs "0123456789abcdef" (bit-and b 15) (inc (bit-and b 15)))))
+(defn whex [w] (apply str (map (fn [i] (hx2 (bit-and (unsigned-bit-shift-right (bit-and w 0xffffffff) (* 8 i)) 255))) (range 4))))
+(defn kwords [s from n] (mapv (fn [i] (vs.core/rt-kstat-at s (+ from i))) (range n)))
+(let [v (vec (range 50000))
+      sl (vs.core/rt-kstat-slot v 529)
+      inner (vs.core/rt-kstat-at sl 4)
+      pc (vs.core/rt-kstat-page-cid inner)
+      cid (apply str (map whex (kwords pc 0 4)))]
+  (vs.core/rt-kstat-free sl)
+  (vs.core/rt-kstat-free pc)
+  (println "PAGE-CID" cid))

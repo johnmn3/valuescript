@@ -1,0 +1,53 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-recur
+source src/vs/jit_wasm.vs
+span sha256:265f8649bdadbf398b4d7c9b5795f82b5fa26d6909ed3b9cb7cf0adc5863ae98 2153
+module fn fn.wasm sha256:1439b15a579c6fefb547b278e4e86ebf14f198f309da500de2ebb77d536275ec 8928 kind=1
+leaf fn 0 "vs.jit-wasm/-ir-node-block?"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/-ir-slab-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/w5-env-get"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit-wasm/w5-recur-held-slots"
+leaf fn 7 "vs.jit-wasm/w5-recur-arg"
+leaf fn 8 "vs.jit-wasm/-ACCB-TK"
+leaf fn 9 "lookup-value"
+leaf fn 10 "greater-or-equal"
+leaf fn 11 "vs.jit-wasm/emit-gap"
+leaf fn 12 "nth"
+leaf fn 13 "vs.jit-wasm/w5-emit-rung"
+leaf fn 14 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 16 "vs.jit-wasm/w5-emit-rel-all"
+leaf fn 17 "vs.jit-wasm/windex"
+leaf fn 18 "vs.jit.wasm-builder/local-set"
+leaf fn 19 "vs.jit-wasm/w5-scb"
+leaf fn 20 "vs.jit-wasm/w5-ah-base"
+leaf fn 21 "vs.jit-wasm/w5-ah-k"
+leaf fn 22 "vs.jit-wasm/w5-emit-cx-keep-all"
+leaf fn 23 "vs.jit-wasm/w5-hold-marks"
+leaf fn 24 "count"
+leaf fn 25 "vs.jit.wasm-builder/local-get"
+leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 27 "vs.jit-wasm/w5-sc-on?"
+leaf fn 28 "vs.jit-wasm/w5-sc-recur-base"
+leaf fn 29 "vs.jit-wasm/w5-emit-sc-close-neutral-all"
+leaf fn 30 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 31 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf fn 32 "\x02:recur"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/recur-argc
+inline vs.jit-wasm/w5-br
+inline vs.jit-wasm/w5-cx-depth
+inline vs.jit-wasm/w5-emit-as
+inline vs.jit-wasm/w5-emit-hold
+inline vs.jit-wasm/w5-emit-rel-neutral
+inline vs.jit-wasm/w5-hold-fi
+inline vs.jit-wasm/w5-hold-loop-id
+inline vs.jit-wasm/w5-holdmark
+inline vs.jit-wasm/w5-sc-base
+inline vs.jit-wasm/w5-sc-depth
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

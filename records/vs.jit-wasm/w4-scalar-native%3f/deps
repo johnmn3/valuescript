@@ -1,0 +1,11 @@
+=
+not
+vs.jit-wasm/-vcount
+vs.jit-wasm/-vempty
+vs.jit-wasm/contains-recur
+vs.jit-wasm/ir-body
+vs.jit-wasm/w4-fixed-native?
+vs.jit-wasm/w5-collect-pairs
+vs.jit-wasm/w5-env-empty
+vs.macros/and-core
+vs.macros/defn-core

@@ -1,0 +1,9 @@
+nil?
+vs.core/coll-node-first
+vs.core/coll-node?
+vs.core/cons-cell
+vs.core/cons-rest
+vs.core/vs-first
+vs.core/vs-next
+vs.core/vs-seq
+vs.macros/defn-core

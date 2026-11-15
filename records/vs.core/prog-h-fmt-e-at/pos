@@ -1,0 +1,23 @@
+== fn
+vs-pos 1 relative
+323 2 -18 47 -18 108 vs.core/prog-h-fmt-rep
+325 2 -19 25 -19 46 vs.core/prog-h-fmt-has?
+327 2 2 11 2 32
+345 2 -19 47 -19 104
+347 2 2 38 2 49
+356 2 -18 24 -18 46 vs.core/prog-h-fmt-has?
+359 2 -19 21 -19 108
+364 2 -20 20 -20 60
+382 2 -24 58 -24 81 vs.core/prog-h-fmt-lead
+407 2 -24 82 -24 117 vs.core/prog-h-fmt-dec
+419 2 -28 41 -28 49
+424 2 -24 120 -24 145 vs.core/prog-h-fmt-adjw
+431 2 -24 82 -24 117 vs.core/prog-h-fmt-dec
+432 2 -24 58 -24 81 vs.core/prog-h-fmt-lead
+433 2 -20 20 -20 60
+435 2 -19 21 -19 108
+436 2 -17 33 -17 113
+438 2 2 50 2 71
+456 2 -17 33 -17 113
+460 2 -23 36 -23 60 vs.core/prog-h-fmt-trail
+464 0 0 0 0 0

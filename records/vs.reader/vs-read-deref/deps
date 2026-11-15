@@ -1,0 +1,14 @@
+=
+deref
+nil?
+reader-wrap-symbol
+vs.macros/defn-core
+vs.reader/cursor-advance-byte
+vs.reader/cursor-peek-byte
+vs.reader/make-list
+vs.reader/rc-mode
+vs.reader/reader-accum-new
+vs.reader/reader-accum-push
+vs.reader/reader-symbol
+vs.reader/reader-wrap-core
+vs.reader/vs-read-form

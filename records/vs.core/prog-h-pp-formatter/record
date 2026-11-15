@@ -1,0 +1,24 @@
+vs-record 1
+name vs.core/prog-h-pp-formatter
+source src/vs/core.vs
+span sha256:0263fc4b7c335d7419a1799ec66c5e33c0f5853f42f39de8f89f8928ca83556f 177
+module fn fn.wasm sha256:f1d9adccba786ef68fad3a056af8484d342caea734caafba04b6d13f80a87119 414 kind=1
+module clo-2f2004e4a5ed75b8 clo-2f2004e4a5ed75b8.wasm sha256:4d942100077d201f5c2c83aee761c595737f0be9e0f81ff361a918e70ee93fd5 947 kind=1 cid=clo-2f2004e4a5ed75b8 capc=1 argc=1
+leaf fn 0 "clo-2f2004e4a5ed75b8"
+leaf fn 1 "vs.core/rt-vfn"
+leaf clo-2f2004e4a5ed75b8 0 "vs.core/rt-seqat"
+leaf clo-2f2004e4a5ed75b8 1 "vs.core/prog--rest"
+leaf clo-2f2004e4a5ed75b8 2 "vs.core/prog--cons"
+leaf clo-2f2004e4a5ed75b8 3 "vs.core/prog--vec--1"
+leaf clo-2f2004e4a5ed75b8 4 "vs.core/rt-vcount"
+leaf clo-2f2004e4a5ed75b8 5 "vs.core/rt-vslice"
+leaf clo-2f2004e4a5ed75b8 6 "vs.core/rt-strlen"
+leaf clo-2f2004e4a5ed75b8 7 ""
+leaf clo-2f2004e4a5ed75b8 8 "vs.core/prog-h-clf-run"
+leaf clo-2f2004e4a5ed75b8 9 "vs.core/rt-nil?"
+leaf clo-2f2004e4a5ed75b8 10 "values-equal"
+leaf clo-2f2004e4a5ed75b8 11 "vs.core/rt-nil"
+leaf clo-2f2004e4a5ed75b8 12 "vs.core/prog-h-pp-to"
+inline vs.core/prog--clojure-pprint--cl-format--&
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

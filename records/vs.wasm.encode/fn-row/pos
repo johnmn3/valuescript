@@ -1,0 +1,11 @@
+== fn
+vs-pos 1 relative
+348 2 -2 116 -2 123 vs.wasm.encode/st-fs
+361 2 2 11 2 44
+370 2 -3 25 -3 35 vs.wasm.encode/st-mx
+372 2 2 50 2 57
+406 2 -1 46 -1 81
+413 2 2 75 2 85 vs.wasm.encode/st-fr
+426 2 2 62 2 88
+435 2 -1 46 -1 81
+436 0 0 0 0 0

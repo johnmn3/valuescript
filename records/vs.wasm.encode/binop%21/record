@@ -1,0 +1,35 @@
+vs-record 1
+name vs.wasm.encode/binop!
+source src/vs/wasm/encode.vs
+span sha256:e1efe48beebe721ed2db8d88130e5bc450411eb1cca08110c52293e060bc1dda 587
+module fn fn.wasm sha256:f8bd80abf6469f917c53f22f87021f323fbf5adb557f8fdd39dac65306291871 4086 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "symbol?"
+leaf fn 2 "vs.compiler-utils/dsl-form?"
+leaf fn 3 "vs.compiler-utils/vec-form?"
+leaf fn 4 "map?"
+leaf fn 5 "vs.wasm.encode/ftype"
+leaf fn 6 "vs.wasm.encode/enc!"
+leaf fn 7 "values-equal"
+leaf fn 8 ": operand types disagree"
+leaf fn 9 "str"
+leaf fn 10 "vs.wasm.backend/gap-mode"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.wasm.backend/gap-why?"
+leaf fn 14 "UNI-GAP vs.wasm.encode:"
+leaf fn 15 "println"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "\x02:encode"
+leaf fn 18 "vs.wasm.encode: "
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "throw-error"
+leaf fn 21 "vs.wasm.encode/binop-opcode"
+leaf fn 22 "no instruction for this op at type "
+leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-byte"
+inline vs.wasm.encode/number-form?
+inline vs.wasm.encode/op!
+inline vs.wasm.encode/refuse!
+inline vs.wasm.encode/widen
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

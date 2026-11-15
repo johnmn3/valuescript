@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/wext-sc-local-bytes
+source src/vs/jit_wasm.vs
+span sha256:38160cdbe48c1edc63739a091d1a2a54b0a2d7fddc74918e1cceebd9cedf5445 166
+module fn fn.wasm sha256:456b8ddef98e7fd9c08f07d8aad2f2ebee0ae8ad759eeb0ecb98bd18656ba493 4310 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.jit-wasm/-acc-append"
+leaf fn 4 "vs.jit-wasm/frame-create"
+leaf fn 5 "conj"
+inline vs.jit-wasm/-vconj
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer-scope/nsc-lang?
+source src/vs/analyzer_scope.vs
+span sha256:2b0ad9d7c945382cdfb7efde3e9534de0e194cacbccd37d8b7908db9427e5d7d 478
+module fn fn.wasm sha256:6d52daeec002ec5dad3df81c0bcd5d15a81f34b328998c9e48055353187c4858 1790 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "values-equal"
+leaf fn 5 "scope-form-count"
+leaf fn 6 "js-nth"
+leaf fn 7 "name"
+leaf fn 8 "lang"
+leaf fn 9 "vs.reader/keyword-ns"
+leaf fn 10 "vs"
+inline vs.analyzer-scope/nsc-meta
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

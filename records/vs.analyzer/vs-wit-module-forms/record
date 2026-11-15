@@ -1,0 +1,80 @@
+vs-record 1
+name vs.analyzer/vs-wit-module-forms
+source src/vs/analyzer.vs
+span sha256:33d957d114db242577395d97ed3e7ab05256b3860d64b2ab4848061e9387d4ef 2765
+module fn fn.wasm sha256:ed176f11fc2962d7b069b9e80dba4994cb6c46f3cbba4bbc2cd20ceea072ef63 4878 kind=1
+module clo-131aefd9a8912a34 clo-131aefd9a8912a34.wasm sha256:d1f8f619686df3f69e5c0e463e79fa20abd6610353a488bf76a49dbd78fa5d29 367 kind=1 cid=clo-131aefd9a8912a34 capc=3 argc=1
+module clo-1656ece9a4da0c1c clo-1656ece9a4da0c1c.wasm sha256:c90354b6a57813686c123b2724957ce3721a204dc18e8d7ac35307c4cfdc2f77 1409 kind=1 cid=clo-1656ece9a4da0c1c capc=3 argc=1
+module clo-e2b5f4a8e1a8a1f9 clo-e2b5f4a8e1a8a1f9.wasm sha256:6ba68ce17925a79b7d2364e6c611b148e19348d3b1211219fd513de2e3227392 361 kind=1 cid=clo-e2b5f4a8e1a8a1f9 capc=2 argc=1
+leaf fn 0 "vs.analyzer-scope/nsmod-ns"
+leaf fn 1 "identity"
+leaf fn 2 "vs.analyzer-scope/nsmod-from"
+leaf fn 3 "vs.analyzer-scope/nsmod-wit"
+leaf fn 4 "vs.analyzer/rt-slurp"
+leaf fn 5 ":require-wit"
+leaf fn 6 " "
+leaf fn 7 " \xe2\x80\x94 cannot read \""
+leaf fn 8 "\" (looked from the source's directory and the working directory)"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader/reader-error!"
+leaf fn 11 "vs.analyzer/wm-refusal"
+leaf fn 12 ":require-wit "
+leaf fn 13 " \xe2\x80\x94 "
+leaf fn 14 ": "
+leaf fn 15 "vs.analyzer/vs-wit-read-file"
+leaf fn 16 "vs.analyzer/vs-wit-parse"
+leaf fn 17 "vs.analyzer/vs-pick-interface"
+leaf fn 18 " \xe2\x80\x94 no interface found in "
+leaf fn 19 "vs.analyzer-scope/nsmod-interface"
+leaf fn 20 " (looking for \""
+leaf fn 21 "\")"
+leaf fn 22 ""
+leaf fn 23 "vs.analyzer/wm-types"
+leaf fn 24 "vs.analyzer/wm-ftypes"
+leaf fn 25 "vs.analyzer/wm-exports"
+leaf fn 26 "vs.analyzer/wit-package"
+leaf fn 27 "vs.analyzer/reader-accum-new"
+leaf fn 28 "vs.analyzer/vs-foreign-init"
+leaf fn 29 "vs.analyzer/vs-wit-companion-forms"
+leaf fn 30 "form-count"
+leaf fn 31 "vs.analyzer/wit-functions"
+leaf fn 32 "clo-131aefd9a8912a34"
+leaf fn 33 "clo-1656ece9a4da0c1c"
+leaf fn 34 "clo-e2b5f4a8e1a8a1f9"
+leaf fn 35 "js-nth"
+leaf fn 36 "cabi_realloc"
+leaf fn 37 "values-equal"
+leaf fn 38 "vs.analyzer/vs-wit-ops-form"
+leaf fn 39 "vs.analyzer/accumulator-push"
+leaf fn 40 "|"
+leaf fn 41 "vs.analyzer/vs-foreign-supported?"
+leaf fn 42 "vs.analyzer/vs-foreign-lower"
+leaf fn 43 "throw"
+leaf fn 44 "vs.analyzer/reader-symbol"
+leaf fn 45 "ex-info"
+leaf fn 46 ": this WIT signature marshals strings or"
+leaf fn 47 " lists through "
+leaf fn 48 "'s memory (W6), which the wasm leg does not do"
+leaf fn 49 "vs.reader-host/makeMap"
+leaf fn 50 "vs.analyzer/accumulator-3"
+leaf fn 51 "vs.analyzer/make-list"
+leaf fn 52 "vs.analyzer/accumulator-2"
+leaf fn 53 "vs.analyzer/accumulator-4"
+leaf fn 54 "wasm$"
+leaf fn 55 "vs.analyzer/wit-name"
+leaf fn 56 "vs.analyzer/vs-wit-missing!"
+leaf fn 57 "vs.analyzer/vs-wit-binding"
+leaf fn 58 "vs.analyzer/vs-foreign-tail"
+leaf clo-131aefd9a8912a34 0 "vs.analyzer/vs-wit-export-name"
+leaf clo-1656ece9a4da0c1c 0 "form-count"
+leaf clo-1656ece9a4da0c1c 1 "js-nth"
+leaf clo-1656ece9a4da0c1c 2 "values-equal"
+leaf clo-e2b5f4a8e1a8a1f9 0 "vs.analyzer/vs-wit-fn-data"
+inline vs.analyzer/vs-compile-error!
+inline vs.analyzer/vs-foreign-bytes
+inline vs.analyzer/vs-foreign-rename
+inline vs.analyzer/vs-wit-lower-defn
+inline vs.analyzer/wm-export-of
+inline vs.analyzer/wm-sig
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

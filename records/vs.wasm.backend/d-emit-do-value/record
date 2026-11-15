@@ -1,0 +1,22 @@
+vs-record 1
+name vs.wasm.backend/d-emit-do-value
+source src/vs/wasm/backend.vs
+span sha256:16fdde144c37960728d51ac969ed4df3677dbd89011371a4377ecec6a2253ec2 415
+module fn fn.wasm sha256:4ab21079bf0bd10199b41be9214da070e6baf3818ece539f5127301a1333202a 1131 kind=1
+module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:31ef152cd6f47dd51ba763cd80ec42df65941e8d1c29edb773d991b731fbf56a 395 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
+leaf fn 0 "vs.jit-wasm/forms-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.compiler-utils/pair"
+leaf fn 3 "clo-ebfd656133fd7001"
+leaf fn 4 "vs.compiler-utils/form-range"
+leaf fn 5 "vs.jit-wasm/forms-nth"
+leaf fn 6 "vs.wasm.backend/d-emit-typed"
+leaf fn 7 "\x01wasm\x00do"
+leaf fn 8 "vs.compiler-utils/pair-form"
+leaf fn 9 "vs.compiler-utils/form-conj"
+leaf fn 10 "vs.compiler-utils/dsl-list*"
+leaf fn 11 "vs.compiler-utils/pair-mt"
+leaf clo-ebfd656133fd7001 0 "vs.jit-wasm/forms-nth"
+leaf clo-ebfd656133fd7001 1 "vs.wasm.backend/d-emit-stmt"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,10 @@
+number?
+str
+vs.jit-wasm/-cid-byte
+vs.jit-wasm/-cid-i32
+vs.jit-wasm/-cid-leaf
+vs.jit-wasm/-cid-leaf?
+vs.jit-wasm/frame-slot-int
+vs.jit-wasm/wasm-intern-str
+vs.macros/cond-core
+vs.macros/defn-core

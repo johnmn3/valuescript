@@ -1,0 +1,94 @@
+vs-record 1
+name vs.jit.runtime-abi/wmulti-module-for
+source src/vs/jit/runtime_abi.vs
+span sha256:8df52c5bbf61d4e99e0a89e9adf87e5b14f196b92168786492335a7fe10090b6 6299
+module fn fn.wasm sha256:57889b4fda36f7756c117695bd85eda0c5cb1e7ad8658050a8e32c432d6f6297 8873 kind=1
+leaf fn 0 "params"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/emit-gap"
+leaf fn 3 "body"
+leaf fn 4 "vs.jit-wasm/ir-count"
+leaf fn 5 "vs.jit.runtime-abi/wmulti-max-slot"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.jit.runtime-abi/wmulti-cond"
+leaf fn 8 "vs.jit-wasm/w5-sc-need"
+leaf fn 9 "vs.jit-wasm/mark-host-abi"
+leaf fn 10 "vs.jit-wasm/uni-mark"
+leaf fn 11 "vs.jit-wasm/mark-boolbox"
+leaf fn 12 "vs.jit-wasm/mark-boxfi"
+leaf fn 13 "vs.jit-wasm/mb-fn-begin"
+leaf fn 14 "vs.jit-wasm/mb-set-remap"
+leaf fn 15 "vs.core/rt-drop-own"
+leaf fn 16 "vs.jit.runtime-abi/mb-set-multi"
+leaf fn 17 "vs.jit-wasm/mark-self-funcidx"
+leaf fn 18 "vs.jit.wasm-builder/header"
+leaf fn 19 "vs.jit.runtime-abi/wuni-type-section"
+leaf fn 20 "vs.jit.wasm-builder/wuni-import-section-begin"
+leaf fn 21 "vs.jit.wasm-builder/import-mem"
+leaf fn 22 "vs.jit.wasm-builder/import-func"
+leaf fn 23 "vs.jit.runtime-abi/mark-r1-fi"
+leaf fn 24 "vs.jit.runtime-abi/mark-mcn-fi"
+leaf fn 25 "vs.jit.runtime-abi/mark-pc-fi"
+leaf fn 26 "vs.jit.runtime-abi/ra-bb"
+leaf fn 27 "vs.jit.runtime-abi/ra-u"
+leaf fn 28 "vs.jit.runtime-abi/wu-W0"
+leaf fn 29 "vs.jit.runtime-abi/wu-W1"
+leaf fn 30 "vs.jit.runtime-abi/wu-W2"
+leaf fn 31 "vs.jit.runtime-abi/wu-W3"
+leaf fn 32 "vs.jit.runtime-abi/mark-wcall-fi"
+leaf fn 33 "vs.jit.runtime-abi/import-hold-legs"
+leaf fn 34 "vs.jit.wasm-builder/wuni-import-section-end"
+leaf fn 35 "vs.jit.wasm-builder/func-section-many"
+leaf fn 36 "vs.jit.wasm-builder/export-func-at"
+leaf fn 37 "vs.jit-wasm/mark-numbox-scratch"
+leaf fn 38 "vs.jit.runtime-abi/wmulti-local-bytes"
+leaf fn 39 "vs.jit-wasm/wext-sc-local-bytes"
+leaf fn 40 "vs.jit-wasm/wuni-code-begin"
+leaf fn 41 "vs.jit.runtime-abi/arity-count"
+leaf fn 42 "cons"
+leaf fn 43 "seq-rest"
+leaf fn 44 "vs.jit.runtime-abi/wmulti-emit-arm"
+leaf fn 45 "vs.jit-wasm/wuni-code-end"
+leaf fn 46 "\x02:emitted"
+inline vs.jit.runtime-abi/arity-count
+inline vs.jit.runtime-abi/arity-nth
+inline vs.jit.runtime-abi/frame-hold-legs
+inline vs.jit.runtime-abi/ir-body
+inline vs.jit.runtime-abi/ir-params-nil?
+inline vs.jit.runtime-abi/ra-bf
+inline vs.jit.runtime-abi/ra-bi
+inline vs.jit.runtime-abi/ra-bn
+inline vs.jit.runtime-abi/ra-env
+inline vs.jit.runtime-abi/ra-h
+inline vs.jit.runtime-abi/ra-k
+inline vs.jit.runtime-abi/ra-memory
+inline vs.jit.runtime-abi/ra-r
+inline vs.jit.runtime-abi/ra-u
+inline vs.jit.runtime-abi/ra-vc
+inline vs.jit.runtime-abi/ra-vj
+inline vs.jit.runtime-abi/wh-c0
+inline vs.jit.runtime-abi/wh-c1
+inline vs.jit.runtime-abi/wh-c2
+inline vs.jit.runtime-abi/wh-gp
+inline vs.jit.runtime-abi/wh-n0
+inline vs.jit.runtime-abi/wh-n1
+inline vs.jit.runtime-abi/wh-n2
+inline vs.jit.runtime-abi/wmulti-max-arity
+inline vs.jit.runtime-abi/wmulti-set-remap
+inline vs.jit.runtime-abi/wu-d0
+inline vs.jit.runtime-abi/wu-d1
+inline vs.jit.runtime-abi/wu-d2
+inline vs.jit.runtime-abi/wu-d3
+inline vs.jit.runtime-abi/wu-d4
+inline vs.jit.runtime-abi/wu-d5
+inline vs.jit.runtime-abi/wu-d6
+inline vs.jit.runtime-abi/wu-m1
+inline vs.jit.runtime-abi/wu-mc
+inline vs.jit.runtime-abi/wu-mcn
+inline vs.jit.runtime-abi/wu-mp
+inline vs.jit.runtime-abi/wu-pc
+inline vs.jit.runtime-abi/wu-r1
+inline vs.jit.runtime-abi/wu-tr
+inline vs.jit.runtime-abi/wuni-arity-typeidx
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

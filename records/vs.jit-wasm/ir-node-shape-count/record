@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/ir-node-shape-count
+source src/vs/jit_wasm.vs
+span sha256:751c34ed6b62162ac78950b32b134930a4def7a6cb2ed40a31100eabc75c3d48 28
+module value value.wasm sha256:bda89b35bee68a48ea69276e5ca17e78cb708241ec0cb2c9a7e0dc2e9c2028f6 315 kind=2
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

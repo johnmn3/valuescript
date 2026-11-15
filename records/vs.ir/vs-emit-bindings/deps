@@ -1,0 +1,5 @@
+vs.ir/anode-view-or-self
+vs.ir/emit-binding-init
+vs.ir/emit-bindings-raw
+vs.ir/map-form
+vs.macros/defn-core

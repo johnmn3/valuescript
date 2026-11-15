@@ -1,0 +1,6 @@
+== fn
+vs-pos 1 relative
+341 2 2 9 2 23
+430 0 0 0 0 0
+432 2 2 24 2 56 vs.jit.wasm-builder/-wasm-buffer-slab-patch
+1202 0 0 0 0 0

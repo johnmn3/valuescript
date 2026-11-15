@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer-scope/java-arm?
+source src/vs/analyzer_scope.vs
+span sha256:a25c092b79f67f8f8d59f2d3cdeae67c89b2956f11e006a2ae44bf00e493dafc 171
+module fn fn.wasm sha256:26f7e218a55b02727b2ac90546bf1b47c1f0b7097e6aa5eeb010d55b8862b830 846 kind=1
+leaf fn 0 "System/currentTimeMillis"
+leaf fn 1 "values-equal"
+leaf fn 2 "System/exit"
+leaf fn 3 "System/getenv"
+leaf fn 4 "System/nanoTime"
+leaf fn 5 "Thread/sleep"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

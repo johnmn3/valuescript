@@ -1,0 +1,6 @@
+vs.macros/defn-core
+vs.reader/cursor-pos
+vs.reader/cursor-slice
+vs.reader/make-reader
+vs.reader/skip-sentinel?
+vs.reader/vs-read-form

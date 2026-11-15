@@ -1,0 +1,4 @@
+vs.core/js-typeof
+vs.core/loose-nil?
+vs.core/strict-equal?
+vs.macros/defn-core

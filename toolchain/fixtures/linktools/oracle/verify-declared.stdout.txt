@@ -1,0 +1,2 @@
+DROPDEL-VERIFY: 2 dropped · rows naming them 0 · stubs 2/2 · reachable 0 (0 shadowed arms discounted over 0 trampolines, 0 bucketed; 7307 of 9934 functions reachable from 3756 roots) -> OK
+rc=0

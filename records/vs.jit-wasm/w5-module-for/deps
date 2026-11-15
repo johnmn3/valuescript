@@ -1,0 +1,10 @@
+vs.jit-wasm/emit-ir-node
+vs.jit-wasm/w5-code-begin
+vs.jit-wasm/w5-form-result-byte
+vs.jit-wasm/w5-local-bytes
+vs.jit.wasm-builder/code-end
+vs.jit.wasm-builder/export-section-entry
+vs.jit.wasm-builder/func-section-one
+vs.jit.wasm-builder/header
+vs.jit.wasm-builder/type-section-void
+vs.macros/defn-core

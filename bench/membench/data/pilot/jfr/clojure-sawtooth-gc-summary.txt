@@ -1,0 +1,12 @@
+Clojure sawtooth-churn JFR GC accounting (3 runs at 4 GiB, records
+sawtooth-clojure-{175f572f,133d26a1,43198fbc}-big01; recordings
+banked beside this file; raw duration listing in
+clojure-sawtooth-gc-raw.txt):
+  175f572f: 20 GCs (all G1New), total pause 96.32 ms, max 8.03 ms
+  133d26a1: 21 GCs (all G1New), total pause 96.61 ms, max 8.43 ms
+  43198fbc: 21 GCs (all G1New), total pause 107.3 ms, max 10.8 ms
+GCHeapSummary witness (run 133d26a1, 42 heap summaries):
+  total allocated ~= 8,313 MiB (8.12 GiB); final after-GC live
+  16.6 MB. No full GCs in any run.
+Java comparison (same witness): ~317 MB allocated, 3 GCs,
+7.5-9.5 ms total pause.

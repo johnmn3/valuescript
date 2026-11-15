@@ -1,0 +1,2 @@
+;; vs/.dropdel-declared (fixture) — a declared drop: the two name guards (corpus token, stream leaf) are waived for the name, nothing else.
+vs.macros/-finite-num?   # LOCAL-TOKEN `-finite-num?` is only a parameter name in the corpus (m-auto-par-size-label) and the same-spelled stream leaf is a string constant (m-auto-par-min-size-set), never a reference

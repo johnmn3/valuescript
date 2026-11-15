@@ -1,0 +1,11 @@
+vs.core/prog--keyword--2
+vs.core/prog--name--1
+vs.core/prog--namespace--1
+vs.core/rt-kw-of
+vs.core/rt-kw?
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-str?
+vs.core/rt-sym?
+vs.macros/defn-core

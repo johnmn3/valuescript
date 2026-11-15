@@ -1,0 +1,14 @@
+*
++
+-
+/
+>=
+bit-or
+inc
+vs.compiler-utils/acc
+vs.compiler-utils/acc+
+vs.compiler-utils/acc-list
+vs.compiler-utils/dsl-list2
+vs.compiler-utils/form-count
+vs.compiler-utils/form-nth
+vs.macros/defn-core

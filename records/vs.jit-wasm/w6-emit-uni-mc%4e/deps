@@ -1,0 +1,16 @@
+<
+inc
+vs.jit-wasm/ir-interop-target
+vs.jit-wasm/uni-mcn-cap-node
+vs.jit-wasm/uni-mcn-elempos
+vs.jit-wasm/uni-mcn-fi
+vs.jit-wasm/uni-mcn-gname-off
+vs.jit-wasm/uni-mcn-ncaps
+vs.jit-wasm/w6-emit-host-operand
+vs.jit-wasm/w6-mt-host
+vs.jit-wasm/wu-fi-vc
+vs.jit-wasm/wu-fi-vj
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core
+vs.macros/when-core

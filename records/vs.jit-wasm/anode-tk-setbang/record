@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/anode-tk-setbang
+source src/vs/jit_wasm.vs
+span sha256:bdcb8225960ad1634aab5db7695822a9b84d5e64ecacfa6014b17f0ccbf9360d 69
+module fn fn.wasm sha256:51c8142f3e28290e5b74838954f9946cf94c2f9cdb38a4e9f123c3445720483e 333 kind=1
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

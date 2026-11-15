@@ -1,0 +1,4 @@
+vs.jit-wasm/-ir-slab-list?
+vs.jit-wasm/-ir-slab-unbox-form
+vs.jit-wasm/frame-count
+vs.macros/defn-core

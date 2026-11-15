@@ -1,0 +1,738 @@
+vs-record 1
+name vs.kernel.wasm.vars/module-form
+source src/vs/kernel/wasm/vars.vs
+span sha256:92029935d5aa80113bf6d96fed3b05878dbfe80f864fa44eb659ca0df586a5c9 3565
+module kcontext context sha256:92029935d5aa80113bf6d96fed3b05878dbfe80f864fa44eb659ca0df586a5c9 3565
+port sha256:dfb401b73a2fbbfd5b598740762fd93d5e26d038d968cbc751696bdd10493b61
+link kernel-context   # the module items every defn body of this port is written against
+roster-source src/vs/core_vars.vs sha256:d9d6da4a1c75be66ad2c0014bbaadb3a547395f79e4086a98e98808d3e6cfff6
+roster-source src/vs/intern.vs sha256:43d59d4fc1333167cacf9e05ebadd47ea407582721f5a9f35057dd6ef1bea1fe
+link roster * band
+link roster + band
+link roster - band
+link roster / band
+link roster < band
+link roster <= band
+link roster = band
+link roster == band
+link roster > band
+link roster >= band
+link roster add-watch band
+link roster aget band
+link roster alength band
+link roster analyzer-string? band
+link roster apply band
+link roster aset band
+link roster assoc band
+link roster assoc-in band
+link roster associative? band
+link roster atom band
+link roster bit-and band
+link roster bit-not band
+link roster bit-or band
+link roster bit-shift-left band
+link roster bit-shift-right band
+link roster bit-xor band
+link roster boolean band
+link roster case band
+link roster catch band
+link roster coll? band
+link roster comp band
+link roster compare-and-set! band
+link roster complement band
+link roster concat band
+link roster conj band
+link roster cons band
+link roster constantly band
+link roster contains? band
+link roster count band
+link roster counted? band
+link roster cycle band
+link roster dec band
+link roster dedupe band
+link roster def band
+link roster defmacro band
+link roster defn band
+link roster defonce band
+link roster defprotocol band
+link roster defrecord band
+link roster deftype band
+link roster deref band
+link roster disj band
+link roster dissoc band
+link roster distinct band
+link roster do band
+link roster doall band
+link roster dorun band
+link roster drop band
+link roster drop-while band
+link roster empty band
+link roster empty? band
+link roster even? band
+link roster every? band
+link roster extend-protocol band
+link roster extend-type band
+link roster false? band
+link roster filter band
+link roster filterv band
+link roster finally band
+link roster first band
+link roster flatten band
+link roster fn band
+link roster fn? band
+link roster form-count band
+link roster form-list? band
+link roster form-map? band
+link roster form-nth band
+link roster form-vector? band
+link roster frequencies band
+link roster get band
+link roster get-in band
+link roster git-prefix-ns? band
+link roster group-by band
+link roster hash-map band
+link roster hash-set band
+link roster identical? band
+link roster identity band
+link roster if band
+link roster import band
+link roster inc band
+link roster instance? band
+link roster int band
+link roster int-max band
+link roster interleave band
+link roster interpose band
+link roster into band
+link roster iterate band
+link roster jit-ir-index-set band
+link roster jit-ir-sha band
+link roster jit-json-stringify band
+link roster jit-lookup-string band
+link roster jit-string-starts-with? band
+link roster js* band
+link roster js-array? band
+link roster js-await band
+link roster js-boolean? band
+link roster js-length band
+link roster js-nan? band
+link roster js-nth band
+link roster js-string? band
+link roster json-stringify band
+link roster juxt band
+link roster keys band
+link roster keyword band
+link roster keyword? band
+link roster lazy-seq band
+link roster let band
+link roster letfn band
+link roster list band
+link roster list? band
+link roster loop band
+link roster make-interop-method-symbol-node band
+link roster make-interop-prop-symbol-node band
+link roster make-js-star-node band
+link roster make-ns-node band
+link roster make-quote-node band
+link roster make-try-node band
+link roster map band
+link roster map? band
+link roster mapcat band
+link roster mapv band
+link roster max band
+link roster merge band
+link roster meta band
+link roster min band
+link roster mod band
+link roster munge-method band
+link roster name band
+link roster namespace band
+link roster neg? band
+link roster new band
+link roster nil? band
+link roster not band
+link roster not-any? band
+link roster not-every? band
+link roster not= band
+link roster ns band
+link roster nth band
+link roster number? band
+link roster object-or-form? band
+link roster odd? band
+link roster partial band
+link roster partition band
+link roster partition-by band
+link roster peek band
+link roster polymorphic-count band
+link roster polymorphic-nth band
+link roster pop band
+link roster pos? band
+link roster pr-str band
+link roster print band
+link roster println band
+link roster prn band
+link roster quote band
+link roster quote-array? band
+link roster quote-finite? band
+link roster quote-keyword-or-symbol? band
+link roster quote-nilish? band
+link roster quote-not-object? band
+link roster range band
+link roster re-find band
+link roster reader-array? band
+link roster reader-keyword band
+link roster reader-keyword? band
+link roster reader-symbol-name band
+link roster reader-symbol-ns band
+link roster reader-symbol? band
+link roster reader-wrap-deref-await band
+link roster reader-wrap-symbol band
+link roster realized? band
+link roster recur band
+link roster reduce band
+link roster reduce-kv band
+link roster ref-instance? band
+link roster rem band
+link roster remove-watch band
+link roster repeat band
+link roster repeatedly band
+link roster require band
+link roster reset! band
+link roster rest band
+link roster reversible? band
+link roster satisfies? band
+link roster scope-form-count band
+link roster select-keys band
+link roster seq band
+link roster seq? band
+link roster sequential? band
+link roster set band
+link roster set! band
+link roster set? band
+link roster shift-left-i32 band
+link roster some band
+link roster some? band
+link roster sort band
+link roster sort-by band
+link roster sorted? band
+link roster special-form? band
+link roster str band
+link roster string-concat-3 band
+link roster string-ends-with? band
+link roster string-includes? band
+link roster string-length band
+link roster string-literal? band
+link roster string-slice band
+link roster string-starts-with? band
+link roster string? band
+link roster subs band
+link roster substring-from band
+link roster subvec band
+link roster swap! band
+link roster symbol band
+link roster symbol? band
+link roster take band
+link roster take-while band
+link roster throw band
+link roster to-int32 band
+link roster true? band
+link roster try band
+link roster type band
+link roster type-byte band
+link roster typed-array band
+link roster typed-array-count band
+link roster typed-array-nth band
+link roster unsigned-bit-shift-right band
+link roster update band
+link roster update-in band
+link roster vals band
+link roster var band
+link roster vary-meta band
+link roster vec band
+link roster vector band
+link roster vector? band
+link roster volatile! band
+link roster vreset! band
+link roster vswap! band
+link roster with-meta band
+link roster zero? band
+link roster *'
+link roster *1
+link roster *2
+link roster *3
+link roster *agent*
+link roster *allow-unresolved-vars*
+link roster *assert*
+link roster *clojure-version*
+link roster *compile-files*
+link roster *compile-path*
+link roster *data-readers*
+link roster *default-data-reader-fn*
+link roster *e
+link roster *err*
+link roster *file*
+link roster *flush-on-newline*
+link roster *in*
+link roster *loaded-libs*
+link roster *math-context*
+link roster *ns*
+link roster *out*
+link roster *print-dup*
+link roster *print-length*
+link roster *print-level*
+link roster *print-meta*
+link roster *print-namespace-maps*
+link roster *print-readably*
+link roster *read-eval*
+link roster *repl*
+link roster *source-path*
+link roster *suppress-read*
+link roster *test-results*
+link roster *unchecked-math*
+link roster *use-context-classloader*
+link roster *verbose-defrecords*
+link roster *warn-on-reflection*
+link roster +'
+link roster -'
+link roster ->Eduction
+link roster <!!
+link roster >!!
+link roster NaN?
+link roster System/currentTimeMillis
+link roster Throwable->map
+link roster abs
+link roster accessor
+link roster aclone
+link roster add-tap
+link roster agent
+link roster agent-error
+link roster agent-errors
+link roster alias
+link roster all-ns
+link roster alter
+link roster alter-meta!
+link roster alter-var-root
+link roster ancestors
+link roster any?
+link roster array
+link roster array-map
+link roster aset-boolean
+link roster aset-byte
+link roster aset-char
+link roster aset-double
+link roster aset-float
+link roster aset-int
+link roster aset-long
+link roster aset-short
+link roster assert*
+link roster assoc!
+link roster async-iterable
+link roster async-iterable?
+link roster async-to-array
+link roster atom?
+link roster available-processors
+link roster await
+link roster await-for
+link roster bigdec
+link roster bigint
+link roster bit-and-not
+link roster bit-clear
+link roster bit-flip
+link roster bit-set
+link roster bit-test
+link roster boolean-array
+link roster boolean?
+link roster booleans
+link roster bound-fn
+link roster bound-fn*
+link roster bound?
+link roster bounded-count
+link roster butlast
+link roster byte
+link roster byte-array
+link roster bytes
+link roster bytes?
+link roster cat
+link roster char
+link roster char-array
+link roster char-escape-string
+link roster char-name-string
+link roster char?
+link roster chars
+link roster chunk
+link roster chunk-append
+link roster chunk-buffer
+link roster chunk-cons
+link roster chunk-first
+link roster chunk-next
+link roster chunk-rest
+link roster chunked-seq?
+link roster clear-agent-errors
+link roster clear-timer!
+link roster clj->js
+link roster cljs.core.UUID
+link roster clojure-version
+link roster clojure.lang.BigInt
+link roster close!
+link roster closed?
+link roster commute
+link roster comparator
+link roster compare
+link roster completing
+link roster conj!
+link roster create-ns
+link roster create-struct
+link roster dec'
+link roster decimal?
+link roster declare
+link roster defmethod-add
+link roster defmulti-create
+link roster delay
+link roster delay*
+link roster delay?
+link roster deliver
+link roster derive
+link roster descendants
+link roster destructure
+link roster disj!
+link roster dissoc!
+link roster distinct?
+link roster double
+link roster double-array
+link roster double?
+link roster drop-last
+link roster eduction
+link roster ensure
+link roster ensure-reduced
+link roster error-handler
+link roster error-mode
+link roster eval
+link roster every-pred
+link roster ex-cause
+link roster ex-data
+link roster ex-info
+link roster ex-message
+link roster extend
+link roster extenders
+link roster extends?
+link roster ffirst
+link roster file-bytes
+link roster file-seq
+link roster find
+link roster find-keyword
+link roster find-ns
+link roster find-var
+link roster float
+link roster float-array
+link roster float?
+link roster flush
+link roster fnext
+link roster fnil
+link roster force
+link roster format
+link roster future-call
+link roster future-cancel
+link roster future-cancelled?
+link roster future-done?
+link roster future?
+link roster gensym
+link roster get-method
+link roster get-slab-census
+link roster get-thread-bindings
+link roster get-validator
+link roster halt-when
+link roster hash
+link roster hash-combine
+link roster hash-ordered-coll
+link roster hash-unordered-coll
+link roster ident?
+link roster ifn?
+link roster inc'
+link roster indexed?
+link roster infinite?
+link roster init-proxy
+link roster inst-ms
+link roster inst-ms*
+link roster inst?
+link roster int-array
+link roster int?
+link roster integer?
+link roster intern
+link roster into-array
+link roster ints
+link roster isa?
+link roster iterator-seq
+link roster js->clj
+link roster keep
+link roster keep-indexed
+link roster key
+link roster keyword-identical?
+link roster last
+link roster lazy-seq*
+link roster list*
+link roster load-file
+link roster load-string
+link roster long
+link roster long-array
+link roster longs
+link roster macroexpand
+link roster macroexpand-1
+link roster make-array
+link roster make-hierarchy
+link roster map-entry?
+link roster map-indexed
+link roster max-key
+link roster memoize
+link roster merge-with
+link roster methods
+link roster min-key
+link roster mix-collection-hash
+link roster munge
+link roster namespace-munge
+link roster neg-int?
+link roster newline
+link roster next
+link roster nfirst
+link roster nnext
+link roster not-empty
+link roster ns-aliases
+link roster ns-imports
+link roster ns-interns
+link roster ns-map
+link roster ns-name
+link roster ns-publics
+link roster ns-refers
+link roster ns-resolve
+link roster ns-unalias
+link roster ns-unmap
+link roster nthnext
+link roster nthrest
+link roster num
+link roster object-array
+link roster object?
+link roster offer!
+link roster par-xf-apply
+link roster parents
+link roster parse-boolean
+link roster parse-double
+link roster parse-long
+link roster parse-uuid
+link roster partition-all
+link roster partitionv
+link roster partitionv-all
+link roster pcalls
+link roster persistent!
+link roster poll!
+link roster poll-all
+link roster poll-any
+link roster pop!
+link roster pop-thread-bindings
+link roster pos-int?
+link roster pr
+link roster prefer-method
+link roster prefers
+link roster print-str
+link roster printf
+link roster println-str
+link roster prn-str
+link roster promise
+link roster push-thread-bindings
+link roster qualified-ident?
+link roster qualified-keyword?
+link roster qualified-symbol?
+link roster queue-microtask!
+link roster quot
+link roster rand
+link roster rand-int
+link roster rand-nth
+link roster random-sample
+link roster random-uuid
+link roster ratio?
+link roster rational?
+link roster rationalize
+link roster re-groups
+link roster re-matcher
+link roster re-matches
+link roster re-pattern
+link roster re-seq
+link roster read
+link roster read+string
+link roster read-line
+link roster read-string
+link roster reader-conditional
+link roster reader-conditional?
+link roster record?
+link roster reduced
+link roster reduced?
+link roster reductions
+link roster ref
+link roster ref-history-count
+link roster ref-max-history
+link roster ref-min-history
+link roster ref-set
+link roster ref?
+link roster regex?
+link roster register-thread-provider!
+link roster release-pending-sends
+link roster remove
+link roster remove-all-methods
+link roster remove-method
+link roster remove-ns
+link roster remove-tap
+link roster replace
+link roster replicate
+link roster report-fail!
+link roster report-pass!
+link roster requiring-resolve
+link roster reset-meta!
+link roster reset-vals!
+link roster resolve
+link roster restart-agent
+link roster reverse
+link roster rseq
+link roster rsubseq
+link roster run!
+link roster run-loop!
+link roster second
+link roster send
+link roster send-off
+link roster send-via
+link roster seq-to-map-for-destructuring
+link roster seqable?
+link roster seque
+link roster sequence
+link roster set-defer-seal!
+link roster set-error-handler!
+link roster set-error-mode!
+link roster set-timer!
+link roster set-validator!
+link roster short
+link roster short-array
+link roster shorts
+link roster shuffle
+link roster shutdown-agents
+link roster simple-ident?
+link roster simple-keyword?
+link roster simple-symbol?
+link roster sleep
+link roster slurp
+link roster some-fn
+link roster sorted-map
+link roster sorted-map-by
+link roster sorted-map?
+link roster sorted-set
+link roster sorted-set-by
+link roster sorted-set?
+link roster special-symbol?
+link roster spit
+link roster split-at
+link roster split-with
+link roster splitv-at
+link roster start-alloc-tracking
+link roster stop-alloc-tracking
+link roster stream
+link roster stream?
+link roster struct
+link roster struct-map
+link roster subseq
+link roster swap-vals!
+link roster sync*
+link roster tagged-literal
+link roster tagged-literal?
+link roster take-last
+link roster take-nth
+link roster tap>
+link roster test
+link roster the-ns
+link roster thread-bound?
+link roster thread-configure-pool
+link roster thread-dispatch
+link roster thread-future
+link roster thread-pcalls
+link roster thread-pmap
+link roster thread-pmap-chunks
+link roster thread-pmap-sync
+link roster thread-provider
+link roster thread-shutdown
+link roster thread-spawn
+link roster thread-warm-pool!
+link roster time*
+link roster to-array
+link roster trampoline
+link roster transduce
+link roster transient
+link roster transient?
+link roster tree-seq
+link roster truth_
+link roster undefined?
+link roster underive
+link roster unreduced
+link roster update-keys
+link roster update-proxy
+link roster update-vals
+link roster uri?
+link roster use-fixtures
+link roster uuid
+link roster uuid?
+link roster val
+link roster var-get
+link roster var-set
+link roster var?
+link roster vector-of
+link roster vfuture
+link roster vfuture-resolve
+link roster vfuture?
+link roster volatile?
+link roster wait-all
+link roster wait-any
+link roster waitable-set
+link roster waitable-set?
+link roster wasm-alloc-memory
+link roster wasm-call
+link roster wasm-exports
+link roster wasm-get-instance
+link roster wasm-get-instance-with-memory
+link roster wasm-load-bytes
+link roster wasm-load-exports
+link roster wasm-memory-bytes
+link roster wasm-memory-decode-utf8
+link roster wasm-memory-encode-utf8
+link roster wasm-memory-of
+link roster wasm-memory-read-bytes
+link roster wasm-memory-read-f32
+link roster wasm-memory-read-f64
+link roster wasm-memory-read-f64-array
+link roster wasm-memory-read-s16
+link roster wasm-memory-read-s32
+link roster wasm-memory-read-s32-array
+link roster wasm-memory-read-s64
+link roster wasm-memory-read-s8
+link roster wasm-memory-read-u16
+link roster wasm-memory-read-u32
+link roster wasm-memory-read-u32-array
+link roster wasm-memory-read-u64
+link roster wasm-memory-read-u8
+link roster wasm-memory-write-bytes
+link roster wasm-memory-write-f32
+link roster wasm-memory-write-f64
+link roster wasm-memory-write-f64-array
+link roster wasm-memory-write-s16
+link roster wasm-memory-write-s32
+link roster wasm-memory-write-s32-array
+link roster wasm-memory-write-s64
+link roster wasm-memory-write-s8
+link roster wasm-memory-write-u16
+link roster wasm-memory-write-u32
+link roster wasm-memory-write-u32-array
+link roster wasm-memory-write-u64
+link roster wasm-memory-write-u8
+link roster with-bindings*
+link roster with-in-str*
+link roster with-out-str*
+link roster with-precision*
+link roster with-redefs-fn
+link roster worker-handle?
+link roster xml-seq
+link roster yield
+link roster zipmap
+layout kernel
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39

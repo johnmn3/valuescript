@@ -1,0 +1,7 @@
+== fn
+vs-pos 1 relative
+321 2 0 28 0 68 vs.core/prog-h-struct-call
+323 2 -4 3 0 79
+325 2 -22 11 -22 131
+334 2 1 28 1 51
+345 0 0 0 0 0

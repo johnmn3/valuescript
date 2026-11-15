@@ -1,0 +1,4 @@
+vs.core/prog--thread-future
+vs.core/prog-h-future-deref
+vs.core/rt-call1
+vs.macros/defn-core

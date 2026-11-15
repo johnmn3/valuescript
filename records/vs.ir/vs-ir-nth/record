@@ -1,0 +1,10 @@
+vs-record 1
+name vs.ir/vs-ir-nth
+source src/vs/ir.vs
+span sha256:a57055f882201124addad224b93ab89baa4d6aabaab2a23977b9a04084e73bda 189
+module fn fn.wasm sha256:edb8c1fa129bfa598f6a0c7f8623de886af722b5bf24e6ef6cdb21959894a9c5 835 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.ir/__vs-posInt"
+leaf fn 2 "vs.ir/__vs-mkRef"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

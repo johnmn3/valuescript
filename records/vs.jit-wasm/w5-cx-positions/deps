@@ -1,0 +1,6 @@
+<
+inc
+vs.jit-wasm/-vconj
+vs.jit-wasm/-vempty
+vs.jit-wasm/w5-hold-loop-slot?
+vs.macros/defn-core

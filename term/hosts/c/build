@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# build — compile vs-embed against the PREBUILT libwasmtime of wasmtime 45.0.1 (the c-api release tarball; no Rust build).
+#   vs/term/hosts/c/build [<c-api dir>]     -> vs/term/hosts/c/vs-embed (gitignored)
+# The c-api dir defaults to $WASMTIME_C_API, then ~/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api, which this
+# script fills from the release once (sha256 below, measured 2026-10-30).
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VER=45.0.1
+TAR="wasmtime-v$VER-x86_64-linux-c-api"
+SHA=641417c7b86324e3dd986cebd33da68e88963f2b7707a86551c366f178086d79
+API="${1:-${WASMTIME_C_API:-$HOME/.cache/vs-hosts/$TAR}}"
+if [ ! -f "$API/lib/libwasmtime.a" ]; then
+  mkdir -p "$(dirname "$API")"
+  t="$(mktemp -d)"
+  curl -sSLf -o "$t/c-api.tar.xz" "https://github.com/bytecodealliance/wasmtime/releases/download/v$VER/$TAR.tar.xz"
+  echo "$SHA  $t/c-api.tar.xz" | sha256sum -c --quiet
+  tar -C "$(dirname "$API")" -xf "$t/c-api.tar.xz"
+  rm -rf "$t"
+fi
+cc -O2 -Wall -Wextra -Wno-unused-parameter -I"$API/include" -o "$HERE/vs-embed" "$HERE/vs-embed.c" "$HERE/bench.c" \
+  "$API/lib/libwasmtime.a" -lpthread -ldl -lm
+echo "built $HERE/vs-embed against $API ($(sha256sum "$API/lib/libwasmtime.a" | cut -c1-16) libwasmtime.a)"

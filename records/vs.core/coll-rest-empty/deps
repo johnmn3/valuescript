@@ -1,0 +1,9 @@
+=
+js/Array.isArray
+js/Array.of
+nil?
+ref-instance?
+vs.core/consish?
+vs.core/js-typeof
+vs.core/tag-list
+vs.macros/defn-core

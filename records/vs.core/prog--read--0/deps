@@ -1,0 +1,5 @@
+vs.core/prog-h-in
+vs.core/prog-h-read2
+vs.core/rt-nil
+vs.core/rt-seqat
+vs.macros/defn-core

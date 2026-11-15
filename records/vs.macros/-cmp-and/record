@@ -1,0 +1,15 @@
+vs-record 1
+name vs.macros/-cmp-and
+source src/vs/macros.vs
+span sha256:4cd7f857513ff07fa1a01d25ed7e74f17d3508fad2358f9e187253c82d1e9e3b 121
+module fn fn.wasm sha256:6b5fab64240530c6b52f639396f6546fd3a30802f909caf251750f0dc770d626 894 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "and"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.macros/-list-cons"
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,10 @@
+vs.core/prog--empty?--1
+vs.core/prog--partition-all--2
+vs.core/prog--sequence--1
+vs.core/prog--sequence--2
+vs.core/prog--thread-pmap-sync--2
+vs.core/prog--vec--1
+vs.core/prog-h-lzapplycat
+vs.core/prog-h-xf-par-safe?
+vs.core/rt-vec0
+vs.macros/defn-core

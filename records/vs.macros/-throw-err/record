@@ -1,0 +1,10 @@
+vs-record 1
+name vs.macros/-throw-err
+source src/vs/macros.vs
+span sha256:38c21fd65a0e4d82ce1e9958f245a024848b64eb02ba052820aea0b7433c5361 100
+module fn fn.wasm sha256:5f29d9d17b7995011c357e671cc1eb641cf44d3f3a1615ebf30815d160bf75a2 418 kind=1
+leaf fn 0 "java.lang.IllegalArgumentException"
+leaf fn 1 "vs.core/prog-h-throwable"
+leaf fn 2 "throw-error"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

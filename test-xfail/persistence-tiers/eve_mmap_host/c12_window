@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# c12_window — L14 C12 (G3), host-direct: a slab directory of 3 GiB of pages (3,072 page files; the 1,025 past slot 2046
+# sparse) is READ PAGE BY PAGE through a window of 64 regions the host remaps over one file after another (vs-eve-host
+# OP_PAGE), and the bytes the reading leaves resident stay within the window's bound while 192 MiB are read
+# (c12_probe.wat: the checks and their exit codes). Every file carries its index at +100 (written here, then synced and
+# dropped from the page cache). Prints C12-WINDOW: PASS|FAIL. HOST=<vs-eve-host> overrides the built host.
+set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"; VS="$(cd "$HERE/../../.." && pwd)"
+H="${HOST:-$VS/.work/eve-mmap/vs-eve-host}"; W="$(mktemp -d)"
+wat2wasm --enable-threads "$HERE/c12_probe.wat" -o "$W/p.wasm" || exit 2
+"$H" --cache-path "$W/slab" "$W/p.wasm" format > /dev/null; r0=$?
+for k in $(seq 2047 3071); do truncate -s 1M "$(printf '%s/slab/page.%04d.bin' "$W" "$k")"; done
+python3 -I - "$W/slab" <<'PY'
+import os, struct, sys
+d = sys.argv[1]
+for k in range(3072):
+    fd = os.open(os.path.join(d, "page.%04d.bin" % k), os.O_RDWR)
+    os.pwrite(fd, struct.pack("<i", k), 100); os.fsync(fd); os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED); os.close(fd)
+PY
+echo "slab directory: $(ls "$W/slab" | grep -c '^page\.') page files, $(du -s --apparent-size --block-size=1M "$W/slab" | cut -f1) MiB apparent, $(du -s --block-size=1M "$W/slab" | cut -f1) MiB on disk"
+"$H" --cache-path "$W/slab" "$W/p.wasm" 2> "$W/err" > /dev/null; r=$?
+cat "$W/err"
+if [ "$r0" = 0 ] && [ "$r" = 0 ]; then
+  echo "PASS C12 3,072 page files (1,025 past slot 2046) read page by page through a 64-region window: every marker right, 3,139 remaps, resident growth within the window; a PRIVATE remap (a value window) never writes its file"
+  echo "C12-WINDOW: PASS"; rc=0
+else
+  echo "FAIL C12 the directory read through a remapped window (format exit $r0, read exit $r: 120 marker · 121 remaps · 122 page files · 123 resident past the window · 124 a PRIVATE remap wrote its file · else the host's errno, 38 ENOSYS = no OP_PAGE)"
+  echo "C12-WINDOW: FAIL"; rc=1
+fi
+rm -rf "$W"; exit $rc

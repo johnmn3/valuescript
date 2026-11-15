@@ -1,0 +1,34 @@
+vs-record 1
+name vs.core/prog-h-doc-meta
+source src/vs/core.vs
+span sha256:429c76deb9c8caaf1312e3bd2909cef5badb6944176d968132b722e71e128d35 647
+module fn fn.wasm sha256:407c9795f8e195ee284da1c3dec7c6ba077c8e7b271b144937d2084831f5eb1c 2302 kind=1
+leaf fn 0 "vs.core/prog-h-doc-find"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-seqat"
+leaf fn 3 ""
+leaf fn 4 "values-equal"
+leaf fn 5 "\x02:arglists"
+leaf fn 6 "vs.reader/read-string-all"
+leaf fn 7 "vs.core/rt-fc"
+leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "vs.core/rt-fnth"
+leaf fn 10 "vs.core/prog-h-misc-form-val0"
+leaf fn 11 "vs.core/rt-raw?"
+leaf fn 12 "vs.core/rt-reader-meta-form"
+leaf fn 13 "vs.core/prog--with-meta--2"
+leaf fn 14 "vs.core/rt-passoc"
+leaf fn 15 "\x02:doc"
+leaf fn 16 "m"
+leaf fn 17 "S"
+leaf fn 18 "\x02:macro"
+leaf fn 19 "d"
+leaf fn 20 "\x02:dynamic"
+leaf fn 21 "\x02:special-form"
+leaf fn 22 "\x02:forms"
+leaf fn 23 "["
+leaf fn 24 "vs.core/rt-scat"
+leaf fn 25 "]"
+inline vs.core/prog-h-misc-read1
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

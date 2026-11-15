@@ -1,0 +1,5 @@
+vs.analyzer/ns-op-throw
+vs.analyzer/try-refusal
+vs.analyzer/vs-analyze
+vs.analyzer/vs-try-core
+vs.macros/defn-core

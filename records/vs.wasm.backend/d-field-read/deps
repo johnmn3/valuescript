@@ -1,0 +1,14 @@
+<
+=
+bit-and
+bit-shift-right
+vs.compiler-utils/dsl-list1
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/dsl-list4
+vs.jit-wasm/wasm-intern-str
+vs.jit-wasm/wu-fi-d1
+vs.macros/defn-core
+vs.wasm.backend/d-bi
+vs.wasm.backend/dcall-form
+vs.wasm.backend/gap!
+vs.wasm.backend/int-form

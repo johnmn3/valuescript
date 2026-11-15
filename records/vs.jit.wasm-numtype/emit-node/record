@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit.wasm-numtype/emit-node
+source src/vs/jit/wasm_numtype.vs
+span sha256:810efc76540548835788dbc1268151bf7311c511a9b6dda5e1ed3edc2920951a 253
+module fn fn.wasm sha256:0a84ff70d6e31107326f72cc88cd7c7397515f6e970077d7e422ba191f15504c 838 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:literal"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit.wasm-numtype/emit-literal"
+leaf fn 4 "\x02:call"
+leaf fn 5 "vs.jit.wasm-numtype/emit-call-typed"
+leaf fn 6 "\x02:if"
+leaf fn 7 "vs.jit.wasm-numtype/emit-if-typed"
+leaf fn 8 "\x02:unknown"
+inline vs.jit.wasm-numtype/node-tag
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,8 @@
+nexus 2026.08.1 — vendored unmodified (2026-10-19: real libraries, not
+ports). Proven by vs/test/cljs/nexus_test.cljs against nexus.core.
+
+source: https://repo.clojars.org/no/cjohansen/nexus/2026.08.1/ (the release jar nexus-2026.08.1.jar, sha256
+2e8db4bb9f6a45eb195359d553ce60f77279b72242dd64fc5eb41406d857bcf4; its six .cljc files, byte for byte)
+license: MIT (the pom's <license>); LICENSE is the repository's own at the release tag,
+https://raw.githubusercontent.com/cjohansen/nexus/v2026.08.1/LICENSE (sha256
+a26595bd8628270c19e391348aaf271ec5f2c88b49ce3a43642b6c29bf8c77fa) — the jar carries none

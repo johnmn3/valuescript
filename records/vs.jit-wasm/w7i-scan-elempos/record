@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/w7i-scan-elempos
+source src/vs/jit_wasm.vs
+span sha256:e9cfbdbc4155a9778af2b6ba8f8b2546602fddd53f6ac50dadb5a51250ae71ef 450
+module fn fn.wasm sha256:7354971a6b9a1415ee843529005030a82f7f8e26576f36192160675806a88649 1401 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w7i-scan-elempos"
+leaf fn 4 "vs.jit-wasm/w7i-refs-slot?"
+leaf fn 5 "vs.jit-wasm/w7i-pure-cap?"
+inline vs.jit-wasm/w7i-is-el?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

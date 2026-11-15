@@ -1,0 +1,6 @@
+vs.core/prog-h-class-name
+vs.core/prog-h-throwable
+vs.core/rt-nil?
+vs.core/rt-num?
+vs.core/rt-scat
+vs.macros/defn-core

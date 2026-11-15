@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog--dorun--2
+source src/vs/core.vs
+span sha256:4b5216237e63a360b7e566182298d9b354c68f5be32ea0de6e69146941e3930f 111
+module fn fn.wasm sha256:aed6694556b69c10d8116ff7f0b6c2393f2d13cc661744e3b06b2565fb5ea7ae 1063 kind=1
+leaf fn 0 "vs.core/rt-lazy?"
+leaf fn 1 "vs.core/rt-idx"
+leaf fn 2 "vs.core/rt-lzv"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/rt-cell?"
+leaf fn 6 "vs.core/rt-cell-rest"
+leaf fn 7 "vs.core/prog-h-takedrop"
+leaf fn 8 "vs.core/prog--seq"
+inline vs.core/prog-h-lzdrop
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

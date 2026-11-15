@@ -1,0 +1,3 @@
+vs.jit-wasm/ir-get
+vs.jit.wasm-builder/wasm-buffer-map-get-or
+vs.macros/defn-core

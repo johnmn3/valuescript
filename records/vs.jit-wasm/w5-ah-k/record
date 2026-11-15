@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-ah-k
+source src/vs/jit_wasm.vs
+span sha256:d1be32eba728271da7a823663eb2dbaa1d3384307bf64a96b19cc5d2b815582c 85
+module fn fn.wasm sha256:cc93ce4e671d0defd1f7bef6456e706901ca1bfb081a638651aaed9c2c3ca06a 500 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+inline vs.jit-wasm/w5-ah-key
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

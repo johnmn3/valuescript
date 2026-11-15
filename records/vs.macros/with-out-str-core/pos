@@ -1,0 +1,32 @@
+== fn
+vs-pos 1 relative
+369 2 2 11 2 33 vs.macros/-sym
+385 2 2 3 7 107 vs.macros/-list2
+387 2 3 18 3 50
+396 2 3 9 3 53 vs.macros/-val-eq
+783 2 3 5 7 106
+785 2 4 15 4 26 vs.macros/-sym
+801 2 4 7 4 35 vs.macros/-list2
+803 2 4 27 4 34 vs.macros/-vec0
+1204 2 4 7 4 35 vs.macros/-list2
+1625 2 3 5 7 106
+1626 2 5 15 5 26 vs.macros/-sym
+1642 2 5 7 7 105 vs.macros/-list3
+1644 2 6 34 6 41 vs.macros/-vec0
+1653 2 -13 7 -13 25
+1841 2 6 34 6 41 vs.macros/-vec0
+1843 2 -17 34 -17 72
+1863 2 -13 7 -13 25
+2034 2 6 34 6 41 vs.macros/-vec0
+2045 2 5 7 7 105 vs.macros/-list3
+2047 2 7 42 7 54 vs.macros/-sym
+2063 2 7 34 7 104 vs.macros/-list3
+2065 2 7 55 7 71
+2074 2 7 34 7 104 vs.macros/-list3
+2076 2 7 80 7 96 vs.macros/-sym
+2092 2 7 72 7 103 vs.macros/-list2
+2515 2 7 34 7 104 vs.macros/-list3
+2945 2 5 7 7 105 vs.macros/-list3
+3375 2 3 5 7 106
+3376 2 2 3 7 107 vs.macros/-list2
+3797 0 0 0 0 0

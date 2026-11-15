@@ -1,0 +1,15 @@
+=
+aget
+js/Array.isArray
+nil?
+type-byte
+vs.core/-c2-assoc3
+vs.core/-c2-conj2
+vs.core/eve-hamt-empty
+vs.core/map-entries-into
+vs.core/vector-nth-arm
+vs.core/vs-first
+vs.core/vs-next
+vs.core/vs-seq
+vs.macros/defn-core
+vs.macros/or-core

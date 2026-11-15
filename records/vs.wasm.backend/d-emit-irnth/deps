@@ -1,0 +1,9 @@
+vs.compiler-utils/pair
+vs.jit-wasm/call-arg
+vs.macros/defn-core
+vs.wasm.backend/d-emit-idx
+vs.wasm.backend/d-host-operand
+vs.wasm.backend/elem-addr-form
+vs.wasm.backend/host-type
+vs.wasm.backend/ld32
+vs.wasm.backend/slab-guard-form

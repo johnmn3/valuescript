@@ -1,0 +1,8 @@
+vs.core/prog--dissoc--2
+vs.core/prog-h-throwable
+vs.core/prog-h-tr-done
+vs.core/rt-persisted?
+vs.core/rt-set?
+vs.core/rt-transient-dissoc
+vs.core/rt-transient?
+vs.macros/defn-core

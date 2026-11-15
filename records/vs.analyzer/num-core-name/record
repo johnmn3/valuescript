@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/num-core-name
+source src/vs/analyzer.vs
+span sha256:e6b75fc82d7096951d90ae2aee6dac8123efd5489e67021739c49c52038a2f80 178
+module fn fn.wasm sha256:82d5a891b6607f1da4bb785aab85e9474031f9f6c7ee9e7b04a26b465865b247 3187 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 1 "float?"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/num-float?"
+leaf fn 4 "double?"
+leaf fn 5 "integer?"
+leaf fn 6 "vs.core/num-integer?"
+leaf fn 7 "int?"
+leaf fn 8 "vs.core/num-int?"
+leaf fn 9 "rational?"
+leaf fn 10 "vs.core/num-rational?"
+leaf fn 11 "pos-int?"
+leaf fn 12 "vs.core/num-pos-int?"
+leaf fn 13 "neg-int?"
+leaf fn 14 "vs.core/num-neg-int?"
+leaf fn 15 "nat-int?"
+leaf fn 16 "vs.core/num-nat-int?"
+leaf fn 17 "vs.analyzer-scope/nsc-lang?"
+leaf fn 18 "vs.analyzer/cljs-lowering?"
+leaf fn 19 "read-string"
+leaf fn 20 "vs.core/num-read-string"
+leaf fn 21 "parse-double"
+leaf fn 22 "vs.core/num-parse-double"
+leaf fn 23 "vs.analyzer/num-arith-name"
+inline vs.analyzer/num-name
+inline vs.analyzer/num-ns?
+inline vs.analyzer/num-predicate-name
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

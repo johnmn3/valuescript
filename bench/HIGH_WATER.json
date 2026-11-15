@@ -1,0 +1,1277 @@
+{
+  "$schema_version": 1,
+  "$default_threshold_pct": 15,
+  "$environment": {
+    "node": "v24.x",
+    "platform": "linux-x86_64",
+    "cpu_class_note": "These numbers were captured on a developer-class CI runner.\nA switch from 8-core consumer to 16-core EPYC invalidates the high-water mark; reseed via `node bench/run.mjs seed --results <fresh.json>`.",
+    "first_seeded_commit": "<filled by lead post-Phase-B>",
+    "first_seeded_date": "2026-04-27"
+  },
+  "$notes": {
+    "source_inventory": "bench/INVENTORY.md (Phase A, commit 1b37d45e)",
+    "key_format": "<category>.<bench-name>[.<input-size>] — dotted, lowercased where possible",
+    "trend_capacity": "trend[] is append-only here; pruning to last N commits is a follow-up",
+    "intentionally_omitted": [
+      "1brc.solution_parallel.vs — superseded by bench_parallel.vs per INVENTORY",
+      "1brc.bench_parallel_v1.vs / v2.vs / bench_parallel_slab.vs — early variants superseded by bench_parallel.vs",
+      "1brc.xduce_st.vs / xduce_par.vs — superseded by bench_xduce.vs as the canonical transducer line — EXCEPT 1brc.xduce_st.vs.50k, watched since 2026-10-03 (UP1 perf lane) for its tracked April regression (5x)",
+      "1brc test_*.vs — probe-only smoke tests per INVENTORY — EXCEPT 1brc.test_parallel_simple.vs.10k, one of the survey's 9 GREEN benchmarks, watched since 2026-10-03 (UP1 perf lane)",
+      "shared_mem_inject.js / shared_mem_spike.js — probe-only",
+      "calibrate_*.js / startup_*.js — calibration/profiling tools, not regression-watch benches",
+      "router_bench_sandbox.js — DELETED 2026-07-28 in 3451e263 (sandbox tranche-B, dead QuickJS chain); omission is now moot",
+      "sandbox_*.js — was 'separate sandbox-perf workstream'; the QuickJS chain was deleted in 4d7185ee + 3451e263. Only sandbox_fast.js / sandbox_nocrypt.js survive, and both are still unwatched (they drive router_bench.vs, covered by router.*)"
+    ],
+    "up1": {
+      "what": "Entries `up1.<id>` are the UP1 perf section's: test/up1-conformance/perf/ (registry benches.tsv, runner run-perf, gate perf-check, checklist test/up1-conformance/PERF-DISCIPLINE.md, tracked regressions perf/KNOWN-ISSUES.md). They are measured on the LINKED WASM ARTIFACT under wasmtime 45.0.1 (`wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864`), median wall of the row's reps after one discarded warm-up, peak RSS via os.wait4, compile = median of 3 `vs compile` runs. perf-check --bank only moves best_ms / maxrss_mb / compile_ms down and appends every banked run to trend[].",
+      "historical_keys": "The plb2.* / router.* / 1brc.* entries for the 9 benchmarks the portability survey compiled GREEN carry the bench survey's same-box figures for the April runtimes (they report). best_ms = the lowest same-box median the survey measured for a VS runtime (comparable with this box); figures recorded at the time are in history[]. `up1_id` names the UP1 row; `today` is its state on this branch's artifact; `tracked_regression` is a known April regression perf-check holds as \"must not get worse\" from the row's first run.",
+      "variance": "Measured 2026-10-03 8:07-8:17 PM ET, idle 4-core box, artifact fcfdc1566 (see each up1 entry's _rationale): run-to-run medians nqueen N=12 925 / 1,000 / 1,076 ms (the 1,076 ms run started the minute this session resumed and ran its start-up hook: its first three reps 1.08-1.20 s, its last two 0.93-0.94 s; inference, not verified: the hook disturbed them), N=13 5,511 / 5,629 / 5,676 ms (3.0%), N=14 33,188 / 35,374 ms (6.6%), startup 20 / 20 / 20 ms, compile 603 / 617 / 644 ms (6.8%), peak RSS within 2.4%. The survey's own cross-pass drift: up to 7.6% (they report)."
+    }
+  },
+  "1brc.baseline.js.1M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "1brc.baseline.js.10M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "1brc.baseline.js.100M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 25,
+    "_rationale": "100M-row inputs see significant FS-cache + page-fault timing jitter; widen to 25%.",
+    "trend": []
+  },
+  "1brc.baseline.js.1B": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 25,
+    "_rationale": "1B-row inputs are I/O-bound and high-variance; widen to 25%.",
+    "trend": []
+  },
+  "1brc.parallel_fast.js.1M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "1brc.parallel_fast.js.10M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "1brc.parallel_fast.js.100M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 25,
+    "_rationale": "Parallel + 100M: worker startup and FS cache add noise; widen to 25%.",
+    "trend": []
+  },
+  "1brc.parallel_fast.js.1B": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 25,
+    "_rationale": "Parallel + 1B: dominant FS / page-fault variance; widen to 25%.",
+    "trend": []
+  },
+  "1brc.auto_1brc.vs.1M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "1brc.auto_1brc.vs.10M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "1brc.auto_1brc.vs.100M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 25,
+    "_rationale": "100M-row inputs see significant FS-cache + page-fault timing jitter; widen to 25%.",
+    "trend": []
+  },
+  "1brc.auto_1brc.vs.1B": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 25,
+    "_rationale": "1B-row inputs are I/O-bound and high-variance; widen to 25%.",
+    "trend": []
+  },
+  "1brc.bench_parallel.vs.1M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "1brc.bench_parallel.vs.10M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "1brc.bench_parallel.vs.100M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 25,
+    "_rationale": "Parallel + 100M: worker startup + FS cache noise.",
+    "trend": []
+  },
+  "1brc.bench_parallel.vs.1B": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 25,
+    "_rationale": "Parallel + 1B: dominant FS / page-fault variance.",
+    "trend": []
+  },
+  "1brc.solution.vs.1M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "1brc.solution.vs.10M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "1brc.solution_slab.vs.1M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 30,
+    "_rationale": "Slab-mode VS impl is an active optimization target with known high variance — wider band avoids noise alarms.",
+    "trend": []
+  },
+  "1brc.solution_slab.vs.10M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 30,
+    "_rationale": "Slab-mode VS impl is an active optimization target with known high variance — wider band avoids noise alarms.",
+    "trend": []
+  },
+  "1brc.bench_xduce.vs.1M": {
+    "threshold_pct": 15,
+    "trend": [],
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "measures": "wall time of vs/bench/1brc/bench_xduce.vs over 1,000,000 rows, 2 workers",
+    "history": [
+      {
+        "runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+        "result": "fails: Expected iterable, got object: [object Promise] in transduce (runtime.js:877)",
+        "source": "they report: bench survey 2026-10-03, same box class, raw row bench_xduce (Does it run today?)"
+      },
+      {
+        "recorded": "04-13 5697ed9d5 / 2207bbb39, 5k rows: 13.2 s / 9.4 s on pre-rewrite versions — not comparable"
+      }
+    ],
+    "today": "blocked on the wasm artifact (2026-10-08, BASE 19371a631 bake 570ba338): compile refuses file-bytes, then js/Array./0, js/Math.ceil, js/Math.round, .toFixed, js/Int32Array./1 — test/up1-conformance/perf/INVENTORY.md. It never ran on any runtime: its first green run is a new baseline, not a regression check",
+    "up1_id": "1brc.bench_xduce"
+  },
+  "1brc.bench_xduce.vs.10M": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "plb2.matmul.vs": {
+    "threshold_pct": 15,
+    "trend": [],
+    "best_ms": 4077,
+    "best_commit": "1b37d45e",
+    "best_date": "2026-04-27",
+    "measures": "wall time of vs/bench/plb2/matmul.vs at its default N = 1500 (prints -143.5001666666568); median of 3",
+    "best_runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+    "expect_output": "-143.5001666666568",
+    "provenance": "they report: bench survey 2026-10-03, same box class, raw row matmul:old",
+    "history": [
+      {
+        "runtime": "f5c4e4282 (2026-04-15): node bin/valjean.js <file>.vlj",
+        "median_ms": 4187,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row matmul:apr15"
+      },
+      {
+        "runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+        "median_ms": 4077,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row matmul:old"
+      },
+      {
+        "runtime": "vanilla Node",
+        "median_ms": 3774,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row matmul:node"
+      },
+      {
+        "recorded": "04-15 f5c4e4282, n=1500: 5.36 s"
+      },
+      {
+        "recorded": "04-27 snapshot, n=1500: 4,313 ms"
+      }
+    ],
+    "today": "blocked on the wasm artifact (2026-10-08, BASE 19371a631 bake 570ba338): runs 15.4 s, then out of bounds memory access at the 2 GiB slab ceiling (peak RSS 2,064.5 MB) in user/matgen < program/rest:new — test/up1-conformance/perf/INVENTORY.md, KNOWN-ISSUES.md #6. (Variadic / , its October blocker, is served.)",
+    "up1_id": "plb2.matmul"
+  },
+  "plb2.nqueen.vs": {
+    "threshold_pct": 15,
+    "trend": [],
+    "best_ms": 8861,
+    "best_commit": "1b37d45e",
+    "best_date": "2026-04-27",
+    "measures": "wall time of vs/bench/plb2/nqueen.vs at its default N = 15 (prints 2279184); median of 3",
+    "best_runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+    "expect_output": "2279184",
+    "provenance": "they report: bench survey 2026-10-03, same box class, raw row nqueen15:old",
+    "history": [
+      {
+        "runtime": "f5c4e4282 (2026-04-15): node bin/valjean.js <file>.vlj",
+        "median_ms": 9033,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row nqueen15:apr15"
+      },
+      {
+        "runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+        "median_ms": 8861,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row nqueen15:old"
+      },
+      {
+        "runtime": "vanilla Node (the plb2 JavaScript original)",
+        "median_ms": 6582,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row nqueen15:node"
+      },
+      {
+        "recorded": "04-15 f5c4e4282 commit message, n=15: 9.05 s (machine not stated)"
+      },
+      {
+        "recorded": "04-27 snapshot 1b37d45e, n=15: 8,699 ms (Xeon 2.10 GHz x4)"
+      }
+    ],
+    "today": "the wasm artifact traps at N = 15 (tracked crash, up1.plb2.nqueen.n15; 2026-10-08, BASE 19371a631 bake 570ba338: rc 134 after 131.8 s, out of bounds memory access in program/scat; October: ~62.5 s at ~1,970 MB in rt-num); N = 12 / 13 / 14 run and are gated as up1.plb2.nqueen.n12 / n13 / n14",
+    "up1_id": "plb2.nqueen.n15"
+  },
+  "plb2.sudoku.vs": {
+    "threshold_pct": 15,
+    "trend": [],
+    "best_ms": 11687,
+    "best_commit": "f5c4e4282",
+    "best_date": "2026-04-15",
+    "measures": "wall time of vs/bench/plb2/sudoku.vs at its default N = 200; median of 3",
+    "best_runtime": "f5c4e4282 (2026-04-15): node bin/valjean.js <file>.vlj",
+    "expect_output": "987654321246173985351928746128537694634892157795461832519286473472319568863745219",
+    "provenance": "they report: bench survey 2026-10-03, same box class, raw row sudoku:apr15",
+    "history": [
+      {
+        "runtime": "f5c4e4282 (2026-04-15): node bin/valjean.js <file>.vlj",
+        "median_ms": 11687,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row sudoku:apr15"
+      },
+      {
+        "runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+        "median_ms": 13650,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row sudoku:old"
+      },
+      {
+        "runtime": "vanilla Node",
+        "median_ms": 6511,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row sudoku:node"
+      },
+      {
+        "recorded": "04-15 f5c4e4282, n=200: 14.66 s"
+      },
+      {
+        "recorded": "04-27 snapshot, n=200: 13,249 ms"
+      }
+    ],
+    "tracked_regression": {
+      "what": "1.17x slower from f5c4e4282 (04-15, 11,687 ms) to 1b37d45e (04-27, 13,650 ms), same box, same source (they report)",
+      "metric": "wall_ms",
+      "gate_ms": 13650,
+      "target_ms": 11687,
+      "rule": "from the row's first run on the wasm artifact, its median must be <= gate_ms (not worse than 04-27); target_ms is the figure to recover — test/up1-conformance/perf/KNOWN-ISSUES.md #4"
+    },
+    "today": "blocked on the wasm artifact (2026-10-08, BASE 19371a631 bake 570ba338): RUN-TRIP js/Math.floor, then .join/2 (No matching method) — test/up1-conformance/perf/INVENTORY.md. BASE's sudoku.vs is not the April file (865e944dc compares a char code)",
+    "up1_id": "plb2.sudoku"
+  },
+  "plb2.bedcov.vs": {
+    "threshold_pct": 15,
+    "trend": [],
+    "best_ms": 17417,
+    "best_commit": "f5c4e4282",
+    "best_date": "2026-04-15",
+    "measures": "wall time of vs/bench/plb2/bedcov.vs at its default N = 1,000,000 (prints 8195494005); median of 3",
+    "best_runtime": "f5c4e4282 (2026-04-15): node bin/valjean.js <file>.vlj",
+    "expect_output": "8195494005",
+    "provenance": "they report: bench survey 2026-10-03, same box class, raw row bedcov:apr15",
+    "history": [
+      {
+        "runtime": "f5c4e4282 (2026-04-15): node bin/valjean.js <file>.vlj",
+        "median_ms": 17417,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row bedcov:apr15"
+      },
+      {
+        "runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+        "median_ms": 35769,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row bedcov:old"
+      },
+      {
+        "runtime": "vanilla Node",
+        "median_ms": 3807,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row bedcov:node"
+      },
+      {
+        "recorded": "04-15 f5c4e4282, n=1M: 19.48 s (machine not stated)"
+      },
+      {
+        "recorded": "04-27 snapshot: TIMED_OUT_30S (a cap shorter than the run)"
+      }
+    ],
+    "tracked_regression": {
+      "what": "2.05x slower from f5c4e4282 (04-15, 17,417 ms) to 1b37d45e (04-27, 35,769 ms), same box, same source (they report)",
+      "metric": "wall_ms",
+      "gate_ms": 35769,
+      "target_ms": 17417,
+      "rule": "from the row's first run on the wasm artifact, its median must be <= gate_ms; target_ms is the figure to recover — test/up1-conformance/perf/KNOWN-ISSUES.md #2"
+    },
+    "today": "blocked on the wasm artifact (2026-10-08, BASE 19371a631 bake 570ba338): RUN-TRIP js/Math.imul, then .sort/2 (No matching method) — test/up1-conformance/perf/INVENTORY.md",
+    "up1_id": "plb2.bedcov"
+  },
+  "kostya.json.heap": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "kostya.json.slab": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 30,
+    "_rationale": "Slab-mode json is ~100x slower than heap mode (per INVENTORY) and is the active optimization target — wider band keeps noise from masking real optimization wins/regressions.",
+    "trend": []
+  },
+  "kostya.json.typed": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "kostya.brainfuck": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "kostya.matmul": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "kostya.primes.heap": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "kostya.primes.slab": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 30,
+    "_rationale": "Slab-mode primes shares the slab-impl optimization-target characterization with kostya.json.slab.",
+    "trend": []
+  },
+  "kostya.base64": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "slab.bench_alloc_single": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 5,
+    "_rationale": "Sub-second microbench on a hot allocator path — variance is low and a 15% drift would mask real regressions.",
+    "trend": []
+  },
+  "slab.bench_alloc_mixed": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 5,
+    "_rationale": "Sub-second microbench on a hot allocator path — variance is low and a 15% drift would mask real regressions.",
+    "trend": []
+  },
+  "slab.bench_sio_read": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 5,
+    "_rationale": "Zero-allocation hot-path read; sub-second, very stable. Tighter threshold catches real changes.",
+    "trend": []
+  },
+  "languages.fibonacci": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "languages.loops": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "languages.levenshtein": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "languages.hello_world": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "router.small": {
+    "threshold_pct": 15,
+    "trend": [],
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "measures": "ops/sec that vs/bench/router_bench.vs reports for its Small (5 routes) route set (throughput: higher is better, so best_ms stays null)",
+    "best_ops_per_sec_range": [
+      25475,
+      36331
+    ],
+    "best_runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+    "provenance": "they report: bench survey 2026-10-03, same box class, raw row router_bench:old (one rep, 127.3 s total wall; per-route ops/sec from perf-history/stdout/)",
+    "history": [
+      {
+        "runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+        "ops_per_sec_range": [
+          25475,
+          36331
+        ],
+        "source": "they report: bench survey 2026-10-03, same box class, raw row router_bench:old"
+      },
+      {
+        "recorded": "04-10 0ec063d22 (JIT on Node v22): ~6.6K ops/sec (machine not stated)"
+      },
+      {
+        "recorded": "04-27 snapshot: TIMED_OUT_120S (a cap shorter than the 127 s run)"
+      }
+    ],
+    "today": "blocked on the wasm artifact (2026-10-08, BASE 19371a631 bake 570ba338): RUN-TRIP vs.http.router/router (the parent stdlib namespace is never compiled in), then js/Date.now, js/Math.round, .padEnd, .toLocaleString — test/up1-conformance/perf/INVENTORY.md",
+    "up1_id": "router_bench"
+  },
+  "router.medium": {
+    "threshold_pct": 15,
+    "trend": [],
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "measures": "ops/sec that vs/bench/router_bench.vs reports for its Medium (52 routes) route set (throughput: higher is better, so best_ms stays null)",
+    "best_ops_per_sec_range": [
+      20483,
+      24560
+    ],
+    "best_runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+    "provenance": "they report: bench survey 2026-10-03, same box class, raw row router_bench:old (one rep, 127.3 s total wall; per-route ops/sec from perf-history/stdout/)",
+    "history": [
+      {
+        "runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+        "ops_per_sec_range": [
+          20483,
+          24560
+        ],
+        "source": "they report: bench survey 2026-10-03, same box class, raw row router_bench:old"
+      },
+      {
+        "recorded": "04-10 0ec063d22 (JIT on Node v22): ~6.7K ops/sec (machine not stated)"
+      },
+      {
+        "recorded": "04-27 snapshot: TIMED_OUT_120S (a cap shorter than the 127 s run)"
+      }
+    ],
+    "today": "blocked on the wasm artifact (2026-10-08, BASE 19371a631 bake 570ba338): RUN-TRIP vs.http.router/router (the parent stdlib namespace is never compiled in), then js/Date.now, js/Math.round, .padEnd, .toLocaleString — test/up1-conformance/perf/INVENTORY.md",
+    "up1_id": "router_bench"
+  },
+  "router.large": {
+    "threshold_pct": 15,
+    "trend": [],
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "measures": "ops/sec that vs/bench/router_bench.vs reports for its Large (202 routes) route set (throughput: higher is better, so best_ms stays null)",
+    "best_ops_per_sec_range": [
+      17631,
+      21710
+    ],
+    "best_runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+    "provenance": "they report: bench survey 2026-10-03, same box class, raw row router_bench:old (one rep, 127.3 s total wall; per-route ops/sec from perf-history/stdout/)",
+    "history": [
+      {
+        "runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+        "ops_per_sec_range": [
+          17631,
+          21710
+        ],
+        "source": "they report: bench survey 2026-10-03, same box class, raw row router_bench:old"
+      },
+      {
+        "recorded": "04-10 0ec063d22 (JIT on Node v22): ~6.6K ops/sec (machine not stated)"
+      },
+      {
+        "recorded": "04-27 snapshot: TIMED_OUT_120S (a cap shorter than the 127 s run)"
+      }
+    ],
+    "today": "blocked on the wasm artifact (2026-10-08, BASE 19371a631 bake 570ba338): RUN-TRIP vs.http.router/router (the parent stdlib namespace is never compiled in), then js/Date.now, js/Math.round, .padEnd, .toLocaleString — test/up1-conformance/perf/INVENTORY.md",
+    "up1_id": "router_bench"
+  },
+  "micro.collections": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "micro.atom": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "micro.reduce": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "micro.transducer": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": []
+  },
+  "bench_vs_surface.vs_js": {
+    "best_ms": 1.737749,
+    "best_commit": "d1290e66",
+    "best_date": "2026-06-11",
+    "threshold_pct": 15,
+    "_seed_note": "G11 flip seed — ms = SUM(ns_per_op)/1e6 over the 13-op sweep (iter=5000, warm=500, node 24, linux-x86_64), best of 2; VS_CORE_IMPL=vs (post-flip default leg).",
+    "trend": [
+      {
+        "ms": 1.737749,
+        "commit": "d1290e66",
+        "date": "2026-06-11"
+      }
+    ]
+  },
+  "bench_vs_surface.vs_wasm": {
+    "best_ms": 1.617923,
+    "best_commit": "d1290e66",
+    "best_date": "2026-06-11",
+    "threshold_pct": 15,
+    "_seed_note": "Same sweep, VS_USE_KERNEL_SLAB=1.",
+    "trend": [
+      {
+        "ms": 1.617923,
+        "commit": "d1290e66",
+        "date": "2026-06-11"
+      }
+    ]
+  },
+  "plb2.auto_bench.vs": {
+    "best_ms": 35488,
+    "best_commit": "1b37d45e",
+    "best_date": "2026-04-27",
+    "threshold_pct": 15,
+    "trend": [],
+    "measures": "total wall time of vs/bench/plb2/auto_bench.vs at its built-in sizes (Bench 4, mapcat, dominates); median of 3",
+    "best_runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+    "provenance": "they report: bench survey 2026-10-03, same box class, raw row auto_bench:old",
+    "history": [
+      {
+        "runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+        "median_ms": 35488,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row auto_bench:old"
+      },
+      {
+        "recorded": "04-15 162c734ea: auto>> vs ->> speedups only (2.6x / 7.3x / 2.9x / 2.0x), no raw ms, no machine"
+      }
+    ],
+    "today": "blocked on the wasm artifact (2026-10-08, BASE 19371a631 bake 570ba338): compile refuses auto>> (Unable to resolve symbol), then js/Date.now — test/up1-conformance/perf/INVENTORY.md",
+    "up1_id": "plb2.auto_bench"
+  },
+  "1brc.xduce_st.vs.50k": {
+    "best_ms": 2504,
+    "best_commit": "9579d90bd",
+    "best_date": "2026-04-14",
+    "threshold_pct": 15,
+    "trend": [],
+    "measures": "the program's own ms= figure (vs/bench/1brc/xduce_st.vs over 50,000 rows), median of 5 runs alternating runtimes",
+    "best_runtime": "9579d90bd (2026-04-14): node bin/valjean.js bench/1brc/xduce_st.vlj <file>",
+    "provenance": "they report: bench survey 2026-10-03, same box class, raw row xduce_st:apr14 (pass 3: ms= median 2,504, best 2,339; wall median 3.512 s)",
+    "history": [
+      {
+        "runtime": "9579d90bd (2026-04-14): node bin/valjean.js bench/1brc/xduce_st.vlj <file>",
+        "ms_median": 2504,
+        "ms_best": 2339,
+        "wall_median_ms": 3512,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row xduce_st:apr14, pass 3"
+      },
+      {
+        "runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+        "ms_median": 12628,
+        "ms_best": 10439,
+        "wall_median_ms": 13300,
+        "source": "they report: bench survey 2026-10-03, same box class, raw row xduce_st:old, pass 3"
+      },
+      {
+        "recorded": "04-14 9579d90bd commit message: 50k 2.59 s best of 3"
+      },
+      {
+        "recorded": "post-merge spot check 1944c83b0: 50k 1.9 s"
+      }
+    ],
+    "tracked_regression": {
+      "what": "about 5x slower from 9579d90bd (04-14, ms= median 2,504) to 1b37d45e (04-27, ms= median 12,628), same box, same source (they report)",
+      "metric": "program:ms",
+      "gate_ms": 12628,
+      "target_ms": 2504,
+      "rule": "from the row's first run on the wasm artifact, its ms= median must be <= gate_ms; target_ms is the figure to recover; freeze the 50k input first (the generator is unseeded) — test/up1-conformance/perf/KNOWN-ISSUES.md #3"
+    },
+    "today": "blocked on the wasm artifact (2026-10-08, BASE 19371a631 bake 570ba338): compile refuses file-mmap, then js/Int32Array./1 and js/Date.now; the chunk API and transduce/4 are served (transduce's completion call meets accumulate's single 2-arity: ArityException, as on JVM Clojure) — test/up1-conformance/perf/INVENTORY.md",
+    "up1_id": "1brc.xduce_st"
+  },
+  "1brc.test_parallel_simple.vs.10k": {
+    "best_ms": null,
+    "best_commit": null,
+    "best_date": null,
+    "threshold_pct": 15,
+    "trend": [],
+    "measures": "wall time of vs/bench/1brc/test_parallel_simple.vs over 10,000 rows",
+    "history": [
+      {
+        "runtime": "1b37d45e (April trunk, 2026-04-27): node bin/valuescript.js <file>.vs on Node v24.21.0",
+        "median_ms": 457,
+        "result": "exits 0 but prints `lines: {}` instead of a count — broken output, not a baseline",
+        "source": "they report: bench survey 2026-10-03, same box class, raw row test_parallel_simple:old"
+      }
+    ],
+    "today": "blocked on the wasm artifact (2026-10-08, BASE 19371a631 bake 570ba338): compile refuses file-bytes — test/up1-conformance/perf/INVENTORY.md. Never worked: its first correct run is a new baseline",
+    "up1_id": "1brc.test_parallel_simple"
+  },
+  "up1.startup.hello": {
+    "best_ms": 36,
+    "best_commit": "53a5f1c",
+    "best_date": "2026-10-08 12:12 AM ET",
+    "best_artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+    "maxrss_mb": 31.2,
+    "compile_ms": 7368,
+    "trend": [
+      {
+        "date": "2026-10-03 08:09 PM ET",
+        "commit": "d16c0ded",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 20,
+        "reps": 10,
+        "spread_pct": 7.1,
+        "maxrss_mb": 25.9,
+        "compile_ms": 579
+      },
+      {
+        "date": "2026-10-03 08:13 PM ET",
+        "commit": "d16c0ded",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 20,
+        "reps": 10,
+        "spread_pct": 36.8,
+        "maxrss_mb": 26.0,
+        "compile_ms": 588
+      },
+      {
+        "date": "2026-10-03 08:55 PM ET",
+        "commit": "be999b84",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 19,
+        "reps": 10,
+        "spread_pct": 46.4,
+        "maxrss_mb": 25.8,
+        "compile_ms": 597
+      },
+      {
+        "date": "2026-10-03 09:26 PM ET",
+        "commit": "be999b84",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 20,
+        "reps": 10,
+        "spread_pct": 35.5,
+        "maxrss_mb": 25.8,
+        "compile_ms": 602
+      },
+      {
+        "artifact": "valuescript.wasm 4737f9f7550174d9 / core 771896a4b146da43",
+        "commit": "db2cccd1",
+        "date": "2026-10-04 10:45 AM ET",
+        "median_ms": 24,
+        "note": "Manual baseline reset per operator: previous best_ms were cloud-box numbers; the hatch box (slowest known) runs 1.6-1.7x slower. Baselines now set from hatch-box medians so the gate holds on all boxes. n14 scaled, not measured."
+      },
+      {
+        "date": "2026-10-05 02:45 PM ET",
+        "commit": "a03e90a4",
+        "artifact": "valuescript.wasm afdb9f6301cedc88 / core fc8cc6bdcab3b269",
+        "median_ms": 16,
+        "reps": 10,
+        "spread_pct": 22.1,
+        "maxrss_mb": 25.3,
+        "compile_ms": 631
+      },
+      {
+        "date": "2026-10-06 08:31 PM ET",
+        "commit": "abb18999",
+        "artifact": "valuescript.wasm d2b448dbbb2d908d / core d571e3a1639596d0",
+        "median_ms": 25,
+        "maxrss_mb": 26.2,
+        "compile_ms": 1052,
+        "banked": "re-based (ruling 2026-10-06)"
+      },
+      {
+        "date": "2026-10-07 07:49 AM ET",
+        "commit": "7643f428",
+        "artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+        "median_ms": 29,
+        "maxrss_mb": 26.3,
+        "compile_ms": 1354,
+        "banked": "re-based (ruling 2026-10-06)"
+      },
+      {
+        "date": "2026-10-08 12:22 AM ET",
+        "commit": "53a5f1c",
+        "artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+        "median_ms": 36,
+        "maxrss_mb": 26.3,
+        "compile_ms": 1714,
+        "banked": "re-based (rulings 2026-10-04: baselines from the slowest know)"
+      },
+      {
+        "date": "2026-10-14 03:05 PM ET",
+        "commit": "9d4211bb8",
+        "artifact": "valuescript.wasm 31dbaa38e3eb5500 / core b14baefc86f3ebad",
+        "compile_ms": 7368,
+        "banked": "re-based (ruling 2026-10-14: validation on by default, compile-time cost accepted)"
+      }
+    ],
+    "unit": "ms (median wall of the timed reps after one discarded warm-up); maxrss_mb = peak RSS of the run (os.wait4); compile_ms = median of 3 `vs compile`",
+    "runner": "test/up1-conformance/perf/run-perf",
+    "invocation": "wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 -C inlining=y --dir <data>::/ <stem>.wasm [args]",
+    "maxrss_threshold_pct": 5,
+    "compile_threshold_pct": 15,
+    "_rationale_rss": "peak RSS is near-deterministic: every rep of every run (gate-try, perf1, perf2) within 2.4% (startup 25.3-26.0 MB, N=12 48.4-49.4, N=13 200.7-201.4, N=14 1,189.4-1,189.7); 5% is twice that",
+    "_rationale_compile": "compile medians-of-3 of nqueen.vs over three runs 617 / 603 / 644 ms (6.8% range; hello.vs 619 / 579 / 588); 15% is twice the observed range, rounded up",
+    "measures": "(println \"hi\") end to end: wasmtime process start + module instantiation + boot-init + one println — test/up1-conformance/perf/hello.vs",
+    "source": "test/up1-conformance/perf/hello.vs",
+    "args": null,
+    "expect_output": "hi",
+    "tier": "gate",
+    "reps": 10,
+    "threshold_pct": 25,
+    "threshold_abs_ms": 5,
+    "_rationale": "medians of 10 reps were 20 / 20 / 20 ms over three runs, but single reps reach 27-32 ms (1 ms clock steps; spread up to 65% in one run), so the median of 10 is gated and a percentage alone would be one or two milliseconds: limit = max(+25%, +5 ms) = 25 ms on today's 20, which a real startup regression (boot-init doing more) crosses and the observed noise does not",
+    "_rebaseline_2026_10_06": "RE-BASED, not ratcheted (ruling 2026-10-06: accept the jumps, re-baseline — do not hunt the slowdown). best_ms / maxrss_mb / compile_ms set FROM measurement on the compiler + WAT collation's landing: each the higher of two interleaved run-perf --tier gate runs' medians (receipts/perf-run-2026-10-06-collate-compiler-wat.txt); before: {\"best_ms\": 16, \"maxrss_mb\": 25.3, \"compile_ms\": 579}. Thresholds unchanged.",
+    "_rebaseline_2026_10_07": "RE-BASED, not ratcheted (ruling 2026-10-06: accept the jumps, re-baseline — do not hunt the slowdown). best_ms / maxrss_mb / compile_ms set FROM measurement on the UP1 final collation's landing (bake 5, valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442): each the higher of two interleaved run-perf --tier gate runs' medians (28 / 29 ms, 26.3 / 26.3 MB, compile 1334 / 1354 ms; test/up1-conformance/receipts/perf-run-2026-10-07-collate-final.txt); BASE 68844936c's own landing in the same pairs read the run times flat and compile ~20-30% lower. Before: {\"best_ms\": 25, \"maxrss_mb\": 26.2, \"compile_ms\": 1052}. Thresholds unchanged.",
+    "_rebaseline_2026_10_08": "RE-BASED, not ratcheted (rulings 2026-10-04: baselines from the slowest known box's medians 'so the gate holds on all boxes' (trend[].note) and 2026-10-06: accept the jumps, re-baseline - do not hunt the slowdown; the same bytes the 10-07 figures were banked on, on a box that runs them 1.5x slower at equal peak RSS). best_ms / maxrss_mb / compile_ms set FROM measurement on valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442: each the higher of two run-perf --tier heavy runs' medians (34 / 36 ms, 26.3 / 26.3 MB, compile 1684 / 1714 ms; 2026-10-08 12:12 AM ET and 2026-10-08 12:22 AM ET; vs/bench/perf-history/2026-10/run-perf/). Before: {\"best_ms\": 29, \"maxrss_mb\": 26.3, \"compile_ms\": 1354}. Thresholds unchanged.",
+    "_rebaseline_2026_10_14": "RE-BASED, not ratcheted: validation on by default, +14% (hello) / +22% (nqueen) of the unvalidated `vs compile` (ruling 2026-10-14, verbatim: \"Validation on by default — I ruled on Oct 6 that compile-time increases of 10–35% are the honest cost of new features and the stale perf gates get re-baselined, and 14–19% sits inside that.\"). Only compile_ms moves; best_ms and maxrss_mb are untouched. MEASURED 2026-10-14 ~2:50-3:05 PM ET on the committed builder valuescript.wasm 31dbaa38e3eb5500 / core b14baefc86f3ebad, box load1 8-18 on 4 cores shared with other lanes: (a) the validation step alone (`wasmtime compile -O opt-level=0 -O regalloc-algorithm=single-pass` of the linked module, 7 reps): hello.wasm 263 KB median 0.603 s real / 0.319 s cpu, nqueen.wasm 704 KB 1.111 s / 0.531 s, against the validation-off `vs compile` medians of 4.22 s real / 2.36 s cpu (hello) and 5.14 s / 2.58 s (nqueen) = +14% / +22%; (b) the gate's own method (run-perf: 3 `vs-wasm-leg --cli compile`, median) interleaved off/on: hello off 4181 / 4972 ms, on 4803 / 7368 ms; nqueen off 5490 / 5418, on 5248 / 7655 (load1 15.9-18.4: the on/off ordering inverts inside the noise, which is why (a) is the attribution); perf-check --tier gate itself read hello 5844, nqueen 6412 ms on. compile_ms is set FROM measurement, the highest of the on medians (hello 7368, nqueen 7655), the 2026-10-08 convention. The departure from the 2026-10-08 figures (1714 / 1826) is ~2.7x / 3.0x on the validation-off medians: compile growth from the landings since (artifact 3,995,139 B -> 4,791,451 B), not validation; it is re-based here under the same ruling (\"the stale perf gates get re-baselined\"). NOT re-based, and still red on this box: wall time (hello 120 ms vs 36, nqueen n12 3159 vs 2423, n13 22218 vs 13376 ms at load1 16-18) and peak RSS (hello 28.0 vs 26.3 MB, n12 59.0 vs 50.9 MB; n13 209.2 vs 200.8 passes) — validation does not touch the run, the wall rows need a quiet box, and the RSS growth is a measured change in the artifact's footprint that this ruling does not name. Receipts: scratchpad lanes/L12r7 (measure-pre.tsv, vmeasure.tsv, gatecompile.out, check1/report.txt). Before: {\"compile_ms\": 1714}. Thresholds unchanged.",
+    "_rebaseline_2026_10_19": "RE-BASED, not ratcheted: maxrss_mb only, moved by exactly THE INLINER's measured footprint (OPT-3; ruling 2026-10-19 on D-OPT-3: Cranelift's inliner on for long-lived hosts and benchmarks, off for one-shot runs — run-perf's timed runs take `-C inlining=y`, the bench row of vs/scripts/vs-wasm-leg --help; re-based under the 2026-10-06 ruling \"accept the jumps, re-baseline — do not hunt the slowdown\"). The inliner grows a program's machine code ~3.4x (maps.wasm: 4.05 -> 13.7 MB compiled) and the code cache's copy of it is resident. MEASURED 2026-10-19 9:04-9:24 AM ET on valuescript.wasm 60ae551bdc3e3eb1 / core 14ad662cb9506483, two run-perf --tier gate runs on one quiet box (load1 0.76-1.06), the inliner off (the base invocation, commit cc89079) then on (6c407ff): peak RSS 29.3 -> 34.2 MB (+4.9). The bound moves by that delta only: 26.3 -> 31.2. The run's excess over the old bound without the inliner (+11.4%) is NOT absorbed: with the inliner the row reads 34.2 vs 31.2 MB (+9.6%, limit +5%) and stays red. best_ms and compile_ms untouched; `invocation` now carries the flag. Before: {\"maxrss_mb\": 26.3}. Thresholds unchanged."
+  },
+  "up1.plb2.nqueen.n12": {
+    "best_ms": 2423,
+    "best_commit": "53a5f1c",
+    "best_date": "2026-10-08 12:12 AM ET",
+    "best_artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+    "maxrss_mb": 59.9,
+    "compile_ms": 7655,
+    "trend": [
+      {
+        "date": "2026-10-03 08:09 PM ET",
+        "commit": "d16c0ded",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 925,
+        "reps": 5,
+        "spread_pct": 10.6,
+        "maxrss_mb": 49.1,
+        "compile_ms": 603
+      },
+      {
+        "date": "2026-10-03 08:13 PM ET",
+        "commit": "d16c0ded",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 1076,
+        "reps": 5,
+        "spread_pct": 24.7,
+        "maxrss_mb": 49.2,
+        "compile_ms": 644
+      },
+      {
+        "date": "2026-10-03 08:55 PM ET",
+        "commit": "be999b84",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 929,
+        "reps": 5,
+        "spread_pct": 9.6,
+        "maxrss_mb": 49.2,
+        "compile_ms": 642
+      },
+      {
+        "date": "2026-10-03 09:26 PM ET",
+        "commit": "be999b84",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 957,
+        "reps": 5,
+        "spread_pct": 8.8,
+        "maxrss_mb": 49.1,
+        "compile_ms": 610
+      },
+      {
+        "artifact": "valuescript.wasm 4737f9f7550174d9 / core 771896a4b146da43",
+        "commit": "db2cccd1",
+        "date": "2026-10-04 10:45 AM ET",
+        "median_ms": 1560,
+        "note": "Manual baseline reset per operator: previous best_ms were cloud-box numbers; the hatch box (slowest known) runs 1.6-1.7x slower. Baselines now set from hatch-box medians so the gate holds on all boxes. n14 scaled, not measured."
+      },
+      {
+        "date": "2026-10-05 02:45 PM ET",
+        "commit": "a03e90a4",
+        "artifact": "valuescript.wasm afdb9f6301cedc88 / core fc8cc6bdcab3b269",
+        "median_ms": 662,
+        "reps": 5,
+        "spread_pct": 2.7,
+        "maxrss_mb": 31.8,
+        "compile_ms": 612
+      },
+      {
+        "date": "2026-10-06 08:31 PM ET",
+        "commit": "abb18999",
+        "artifact": "valuescript.wasm d2b448dbbb2d908d / core d571e3a1639596d0",
+        "median_ms": 1594,
+        "maxrss_mb": 50.1,
+        "compile_ms": 1104,
+        "banked": "re-based (ruling 2026-10-06)"
+      },
+      {
+        "date": "2026-10-07 07:49 AM ET",
+        "commit": "7643f428",
+        "artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+        "median_ms": 1605,
+        "maxrss_mb": 50.7,
+        "compile_ms": 1437,
+        "banked": "re-based (ruling 2026-10-06)"
+      },
+      {
+        "date": "2026-10-08 12:22 AM ET",
+        "commit": "53a5f1c",
+        "artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+        "median_ms": 2423,
+        "maxrss_mb": 50.9,
+        "compile_ms": 1826,
+        "banked": "re-based (rulings 2026-10-04: baselines from the slowest know)"
+      },
+      {
+        "date": "2026-10-14 03:05 PM ET",
+        "commit": "9d4211bb8",
+        "artifact": "valuescript.wasm 31dbaa38e3eb5500 / core b14baefc86f3ebad",
+        "compile_ms": 7655,
+        "banked": "re-based (ruling 2026-10-14: validation on by default, compile-time cost accepted)"
+      }
+    ],
+    "unit": "ms (median wall of the timed reps after one discarded warm-up); maxrss_mb = peak RSS of the run (os.wait4); compile_ms = median of 3 `vs compile`",
+    "runner": "test/up1-conformance/perf/run-perf",
+    "invocation": "wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 -C inlining=y --dir <data>::/ <stem>.wasm [args]",
+    "maxrss_threshold_pct": 5,
+    "compile_threshold_pct": 15,
+    "_rationale_rss": "peak RSS is near-deterministic: every rep of every run (gate-try, perf1, perf2) within 2.4% (startup 25.3-26.0 MB, N=12 48.4-49.4, N=13 200.7-201.4, N=14 1,189.4-1,189.7); 5% is twice that",
+    "_rationale_compile": "compile medians-of-3 of nqueen.vs over three runs 617 / 603 / 644 ms (6.8% range; hello.vs 619 / 579 / 588); 15% is twice the observed range, rounded up",
+    "measures": "vs/bench/plb2/nqueen.vs at N = 12 (N from its own *command-line-args*, the survey's method), unmodified",
+    "source": "vs/bench/plb2/nqueen.vs",
+    "args": "12",
+    "expect_output": "14200",
+    "tier": "gate",
+    "reps": 5,
+    "threshold_pct": 20,
+    "_rationale": "run-to-run medians 925 / 1,000 / 1,076 ms (16.3% of the lowest). The 1,076 ms run started at 8:13:05 PM ET, the minute this session resumed and ran its start-up hook (node and npm setup); its first three reps took 1.08-1.20 s, its last two 0.93-0.94 s (inference, not verified: the hook disturbed them). And a one-second benchmark is the most exposed to such a burst (a few seconds cover most of its reps). Undisturbed, the range is 8.1% (925 vs 1,000). 20% clears the disturbed observation; a red is still re-run idle before it is believed (PERF-DISCIPLINE.md 4)",
+    "_rebaseline_2026_10_06": "RE-BASED, not ratcheted (ruling 2026-10-06: accept the jumps, re-baseline — do not hunt the slowdown). best_ms / maxrss_mb / compile_ms set FROM measurement on the compiler + WAT collation's landing: each the higher of two interleaved run-perf --tier gate runs' medians (receipts/perf-run-2026-10-06-collate-compiler-wat.txt); before: {\"best_ms\": 662, \"maxrss_mb\": 31.8, \"compile_ms\": 603}. Thresholds unchanged.",
+    "_rebaseline_2026_10_07": "RE-BASED, not ratcheted (ruling 2026-10-06: accept the jumps, re-baseline — do not hunt the slowdown). best_ms / maxrss_mb / compile_ms set FROM measurement on the UP1 final collation's landing (bake 5, valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442): each the higher of two interleaved run-perf --tier gate runs' medians (1540 / 1605 ms, 50.7 / 50.7 MB, compile 1437 / 1365 ms; test/up1-conformance/receipts/perf-run-2026-10-07-collate-final.txt); BASE 68844936c's own landing in the same pairs read the run times flat and compile ~20-30% lower. Before: {\"best_ms\": 1594, \"maxrss_mb\": 50.1, \"compile_ms\": 1104}. Thresholds unchanged.",
+    "_rebaseline_2026_10_08": "RE-BASED, not ratcheted (rulings 2026-10-04: baselines from the slowest known box's medians 'so the gate holds on all boxes' (trend[].note) and 2026-10-06: accept the jumps, re-baseline - do not hunt the slowdown; the same bytes the 10-07 figures were banked on, on a box that runs them 1.5x slower at equal peak RSS). best_ms / maxrss_mb / compile_ms set FROM measurement on valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442: each the higher of two run-perf --tier heavy runs' medians (2414 / 2423 ms, 50.7 / 50.9 MB, compile 1826 / 1797 ms; 2026-10-08 12:12 AM ET and 2026-10-08 12:22 AM ET; vs/bench/perf-history/2026-10/run-perf/). Before: {\"best_ms\": 1605, \"maxrss_mb\": 50.7, \"compile_ms\": 1437}. Thresholds unchanged.",
+    "_rebaseline_2026_10_14": "RE-BASED, not ratcheted: validation on by default, +14% (hello) / +22% (nqueen) of the unvalidated `vs compile` (ruling 2026-10-14, verbatim: \"Validation on by default — I ruled on Oct 6 that compile-time increases of 10–35% are the honest cost of new features and the stale perf gates get re-baselined, and 14–19% sits inside that.\"). Only compile_ms moves; best_ms and maxrss_mb are untouched. MEASURED 2026-10-14 ~2:50-3:05 PM ET on the committed builder valuescript.wasm 31dbaa38e3eb5500 / core b14baefc86f3ebad, box load1 8-18 on 4 cores shared with other lanes: (a) the validation step alone (`wasmtime compile -O opt-level=0 -O regalloc-algorithm=single-pass` of the linked module, 7 reps): hello.wasm 263 KB median 0.603 s real / 0.319 s cpu, nqueen.wasm 704 KB 1.111 s / 0.531 s, against the validation-off `vs compile` medians of 4.22 s real / 2.36 s cpu (hello) and 5.14 s / 2.58 s (nqueen) = +14% / +22%; (b) the gate's own method (run-perf: 3 `vs-wasm-leg --cli compile`, median) interleaved off/on: hello off 4181 / 4972 ms, on 4803 / 7368 ms; nqueen off 5490 / 5418, on 5248 / 7655 (load1 15.9-18.4: the on/off ordering inverts inside the noise, which is why (a) is the attribution); perf-check --tier gate itself read hello 5844, nqueen 6412 ms on. compile_ms is set FROM measurement, the highest of the on medians (hello 7368, nqueen 7655), the 2026-10-08 convention. The departure from the 2026-10-08 figures (1714 / 1826) is ~2.7x / 3.0x on the validation-off medians: compile growth from the landings since (artifact 3,995,139 B -> 4,791,451 B), not validation; it is re-based here under the same ruling (\"the stale perf gates get re-baselined\"). NOT re-based, and still red on this box: wall time (hello 120 ms vs 36, nqueen n12 3159 vs 2423, n13 22218 vs 13376 ms at load1 16-18) and peak RSS (hello 28.0 vs 26.3 MB, n12 59.0 vs 50.9 MB; n13 209.2 vs 200.8 passes) — validation does not touch the run, the wall rows need a quiet box, and the RSS growth is a measured change in the artifact's footprint that this ruling does not name. Receipts: scratchpad lanes/L12r7 (measure-pre.tsv, vmeasure.tsv, gatecompile.out, check1/report.txt). Before: {\"compile_ms\": 1826}. Thresholds unchanged.",
+    "_rebaseline_2026_10_19": "RE-BASED, not ratcheted: maxrss_mb only, moved by exactly THE INLINER's measured footprint (OPT-3; ruling 2026-10-19 on D-OPT-3: Cranelift's inliner on for long-lived hosts and benchmarks, off for one-shot runs — run-perf's timed runs take `-C inlining=y`, the bench row of vs/scripts/vs-wasm-leg --help; re-based under the 2026-10-06 ruling \"accept the jumps, re-baseline — do not hunt the slowdown\"). The inliner grows a program's machine code ~3.4x (maps.wasm: 4.05 -> 13.7 MB compiled) and the code cache's copy of it is resident. MEASURED 2026-10-19 9:04-9:24 AM ET on valuescript.wasm 60ae551bdc3e3eb1 / core 14ad662cb9506483, two run-perf --tier gate runs on one quiet box (load1 0.76-1.06), the inliner off (the base invocation, commit cc89079) then on (6c407ff): peak RSS 62.4 -> 71.4 MB (+9.0). The bound moves by that delta only: 50.9 -> 59.9. The run's excess over the old bound without the inliner (+22.6%) is NOT absorbed: with the inliner the row reads 71.4 vs 59.9 MB (+19.2%, limit +5%) and stays red. best_ms and compile_ms untouched; `invocation` now carries the flag. Before: {\"maxrss_mb\": 50.9}. Thresholds unchanged."
+  },
+  "up1.plb2.nqueen.n13": {
+    "best_ms": 13376,
+    "best_commit": "53a5f1c",
+    "best_date": "2026-10-08 12:12 AM ET",
+    "best_artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+    "maxrss_mb": 209.7,
+    "compile_ms": 7655,
+    "trend": [
+      {
+        "date": "2026-10-03 08:09 PM ET",
+        "commit": "d16c0ded",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 5511,
+        "reps": 5,
+        "spread_pct": 5.2,
+        "maxrss_mb": 201.1,
+        "compile_ms": 603
+      },
+      {
+        "date": "2026-10-03 08:13 PM ET",
+        "commit": "d16c0ded",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 5676,
+        "reps": 5,
+        "spread_pct": 4.3,
+        "maxrss_mb": 201.4,
+        "compile_ms": 644
+      },
+      {
+        "date": "2026-10-03 08:55 PM ET",
+        "commit": "be999b84",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 5422,
+        "reps": 5,
+        "spread_pct": 5.5,
+        "maxrss_mb": 201.0,
+        "compile_ms": 642
+      },
+      {
+        "date": "2026-10-03 09:26 PM ET",
+        "commit": "be999b84",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 5408,
+        "reps": 5,
+        "spread_pct": 9.9,
+        "maxrss_mb": 201.3,
+        "compile_ms": 610
+      },
+      {
+        "artifact": "valuescript.wasm 4737f9f7550174d9 / core 771896a4b146da43",
+        "commit": "db2cccd1",
+        "date": "2026-10-04 10:45 AM ET",
+        "median_ms": 8900,
+        "note": "Manual baseline reset per operator: previous best_ms were cloud-box numbers; the hatch box (slowest known) runs 1.6-1.7x slower. Baselines now set from hatch-box medians so the gate holds on all boxes. n14 scaled, not measured."
+      },
+      {
+        "date": "2026-10-05 02:45 PM ET",
+        "commit": "a03e90a4",
+        "artifact": "valuescript.wasm afdb9f6301cedc88 / core fc8cc6bdcab3b269",
+        "median_ms": 3704,
+        "reps": 5,
+        "spread_pct": 5.1,
+        "maxrss_mb": 72.1,
+        "compile_ms": 612
+      },
+      {
+        "date": "2026-10-06 08:31 PM ET",
+        "commit": "abb18999",
+        "artifact": "valuescript.wasm d2b448dbbb2d908d / core d571e3a1639596d0",
+        "median_ms": 8522,
+        "maxrss_mb": 200.0,
+        "compile_ms": 1104,
+        "banked": "re-based (ruling 2026-10-06)"
+      },
+      {
+        "date": "2026-10-07 07:49 AM ET",
+        "commit": "7643f428",
+        "artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+        "median_ms": 8492,
+        "maxrss_mb": 200.9,
+        "compile_ms": 1437,
+        "banked": "re-based (ruling 2026-10-06)"
+      },
+      {
+        "date": "2026-10-08 12:22 AM ET",
+        "commit": "53a5f1c",
+        "artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+        "median_ms": 13376,
+        "maxrss_mb": 200.8,
+        "compile_ms": 1826,
+        "banked": "re-based (rulings 2026-10-04: baselines from the slowest know)"
+      },
+      {
+        "date": "2026-10-14 03:05 PM ET",
+        "commit": "9d4211bb8",
+        "artifact": "valuescript.wasm 31dbaa38e3eb5500 / core b14baefc86f3ebad",
+        "compile_ms": 7655,
+        "banked": "re-based (ruling 2026-10-14: validation on by default, compile-time cost accepted)"
+      }
+    ],
+    "unit": "ms (median wall of the timed reps after one discarded warm-up); maxrss_mb = peak RSS of the run (os.wait4); compile_ms = median of 3 `vs compile`",
+    "runner": "test/up1-conformance/perf/run-perf",
+    "invocation": "wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 -C inlining=y --dir <data>::/ <stem>.wasm [args]",
+    "maxrss_threshold_pct": 5,
+    "compile_threshold_pct": 15,
+    "_rationale_rss": "peak RSS is near-deterministic: every rep of every run (gate-try, perf1, perf2) within 2.4% (startup 25.3-26.0 MB, N=12 48.4-49.4, N=13 200.7-201.4, N=14 1,189.4-1,189.7); 5% is twice that",
+    "_rationale_compile": "compile medians-of-3 of nqueen.vs over three runs 617 / 603 / 644 ms (6.8% range; hello.vs 619 / 579 / 588); 15% is twice the observed range, rounded up",
+    "measures": "vs/bench/plb2/nqueen.vs at N = 13, unmodified",
+    "source": "vs/bench/plb2/nqueen.vs",
+    "args": "13",
+    "expect_output": "73712",
+    "tier": "gate",
+    "reps": 5,
+    "threshold_pct": 15,
+    "_rationale": "run-to-run medians 5,511 / 5,629 / 5,676 ms (3.0%); within-run spread 4.3-5.4%; the survey's cross-pass drift on its artifact up to 7.6% (they report). 15% is about twice the largest drift observed on this box class, with room for best_ms being the lowest median ever banked",
+    "_rebaseline_2026_10_06": "RE-BASED, not ratcheted (ruling 2026-10-06: accept the jumps, re-baseline — do not hunt the slowdown). best_ms / maxrss_mb / compile_ms set FROM measurement on the compiler + WAT collation's landing: each the higher of two interleaved run-perf --tier gate runs' medians (receipts/perf-run-2026-10-06-collate-compiler-wat.txt); before: {\"best_ms\": 3704, \"maxrss_mb\": 72.1, \"compile_ms\": 603}. Thresholds unchanged.",
+    "_rebaseline_2026_10_07": "RE-BASED, not ratcheted (ruling 2026-10-06: accept the jumps, re-baseline — do not hunt the slowdown). best_ms / maxrss_mb / compile_ms set FROM measurement on the UP1 final collation's landing (bake 5, valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442): each the higher of two interleaved run-perf --tier gate runs' medians (8492 / 8437 ms, 200.9 / 200.6 MB, compile 1437 / 1365 ms; test/up1-conformance/receipts/perf-run-2026-10-07-collate-final.txt); BASE 68844936c's own landing in the same pairs read the run times flat and compile ~20-30% lower. Before: {\"best_ms\": 8522, \"maxrss_mb\": 200.0, \"compile_ms\": 1104}. Thresholds unchanged.",
+    "_rebaseline_2026_10_08": "RE-BASED, not ratcheted (rulings 2026-10-04: baselines from the slowest known box's medians 'so the gate holds on all boxes' (trend[].note) and 2026-10-06: accept the jumps, re-baseline - do not hunt the slowdown; the same bytes the 10-07 figures were banked on, on a box that runs them 1.5x slower at equal peak RSS). best_ms / maxrss_mb / compile_ms set FROM measurement on valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442: each the higher of two run-perf --tier heavy runs' medians (13376 / 13339 ms, 200.8 / 200.8 MB, compile 1826 / 1797 ms; 2026-10-08 12:12 AM ET and 2026-10-08 12:22 AM ET; vs/bench/perf-history/2026-10/run-perf/). Before: {\"best_ms\": 8492, \"maxrss_mb\": 200.9, \"compile_ms\": 1437}. Thresholds unchanged.",
+    "_rebaseline_2026_10_14": "RE-BASED, not ratcheted: validation on by default, +14% (hello) / +22% (nqueen) of the unvalidated `vs compile` (ruling 2026-10-14, verbatim: \"Validation on by default — I ruled on Oct 6 that compile-time increases of 10–35% are the honest cost of new features and the stale perf gates get re-baselined, and 14–19% sits inside that.\"). Only compile_ms moves; best_ms and maxrss_mb are untouched. MEASURED 2026-10-14 ~2:50-3:05 PM ET on the committed builder valuescript.wasm 31dbaa38e3eb5500 / core b14baefc86f3ebad, box load1 8-18 on 4 cores shared with other lanes: (a) the validation step alone (`wasmtime compile -O opt-level=0 -O regalloc-algorithm=single-pass` of the linked module, 7 reps): hello.wasm 263 KB median 0.603 s real / 0.319 s cpu, nqueen.wasm 704 KB 1.111 s / 0.531 s, against the validation-off `vs compile` medians of 4.22 s real / 2.36 s cpu (hello) and 5.14 s / 2.58 s (nqueen) = +14% / +22%; (b) the gate's own method (run-perf: 3 `vs-wasm-leg --cli compile`, median) interleaved off/on: hello off 4181 / 4972 ms, on 4803 / 7368 ms; nqueen off 5490 / 5418, on 5248 / 7655 (load1 15.9-18.4: the on/off ordering inverts inside the noise, which is why (a) is the attribution); perf-check --tier gate itself read hello 5844, nqueen 6412 ms on. compile_ms is set FROM measurement, the highest of the on medians (hello 7368, nqueen 7655), the 2026-10-08 convention. The departure from the 2026-10-08 figures (1714 / 1826) is ~2.7x / 3.0x on the validation-off medians: compile growth from the landings since (artifact 3,995,139 B -> 4,791,451 B), not validation; it is re-based here under the same ruling (\"the stale perf gates get re-baselined\"). NOT re-based, and still red on this box: wall time (hello 120 ms vs 36, nqueen n12 3159 vs 2423, n13 22218 vs 13376 ms at load1 16-18) and peak RSS (hello 28.0 vs 26.3 MB, n12 59.0 vs 50.9 MB; n13 209.2 vs 200.8 passes) — validation does not touch the run, the wall rows need a quiet box, and the RSS growth is a measured change in the artifact's footprint that this ruling does not name. Receipts: scratchpad lanes/L12r7 (measure-pre.tsv, vmeasure.tsv, gatecompile.out, check1/report.txt). Before: {\"compile_ms\": 1826}. Thresholds unchanged.",
+    "_rebaseline_2026_10_19": "RE-BASED, not ratcheted: maxrss_mb only, moved by exactly THE INLINER's measured footprint (OPT-3; ruling 2026-10-19 on D-OPT-3: Cranelift's inliner on for long-lived hosts and benchmarks, off for one-shot runs — run-perf's timed runs take `-C inlining=y`, the bench row of vs/scripts/vs-wasm-leg --help; re-based under the 2026-10-06 ruling \"accept the jumps, re-baseline — do not hunt the slowdown\"). The inliner grows a program's machine code ~3.4x (maps.wasm: 4.05 -> 13.7 MB compiled) and the code cache's copy of it is resident. MEASURED 2026-10-19 9:04-9:24 AM ET on valuescript.wasm 60ae551bdc3e3eb1 / core 14ad662cb9506483, two run-perf --tier gate runs on one quiet box (load1 0.76-1.06), the inliner off (the base invocation, commit cc89079) then on (6c407ff): peak RSS 210.6 -> 219.5 MB (+8.9). The bound moves by that delta only: 200.8 -> 209.7. The run's excess over the old bound without the inliner (+4.9%) is NOT absorbed: with the inliner the row reads 219.5 vs 209.7 MB (+4.7%, limit +5%) and passes. best_ms and compile_ms untouched; `invocation` now carries the flag. Before: {\"maxrss_mb\": 200.8}. Thresholds unchanged."
+  },
+  "up1.plb2.nqueen.n14": {
+    "best_ms": 81843,
+    "best_commit": "53a5f1c",
+    "best_date": "2026-10-08 12:12 AM ET",
+    "best_artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+    "maxrss_mb": 1272.9,
+    "compile_ms": 7655,
+    "trend": [
+      {
+        "date": "2026-10-03 08:09 PM ET",
+        "commit": "d16c0ded",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 33188,
+        "reps": 3,
+        "spread_pct": 5.6,
+        "maxrss_mb": 1189.4,
+        "compile_ms": 603
+      },
+      {
+        "date": "2026-10-03 08:13 PM ET",
+        "commit": "d16c0ded",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 35374,
+        "reps": 3,
+        "spread_pct": 4.3,
+        "maxrss_mb": 1189.7,
+        "compile_ms": 644
+      },
+      {
+        "date": "2026-10-03 08:55 PM ET",
+        "commit": "be999b84",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 33154,
+        "reps": 3,
+        "spread_pct": 2.6,
+        "maxrss_mb": 1189.7,
+        "compile_ms": 642
+      },
+      {
+        "date": "2026-10-03 09:26 PM ET",
+        "commit": "be999b84",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "median_ms": 32685,
+        "reps": 3,
+        "spread_pct": 1.5,
+        "maxrss_mb": 1189.4,
+        "compile_ms": 610
+      },
+      {
+        "artifact": "valuescript.wasm 4737f9f7550174d9 / core 771896a4b146da43",
+        "commit": "db2cccd1",
+        "date": "2026-10-04 10:45 AM ET",
+        "median_ms": 55500,
+        "note": "Manual baseline reset per operator: previous best_ms were cloud-box numbers; the hatch box (slowest known) runs 1.6-1.7x slower. Baselines now set from hatch-box medians so the gate holds on all boxes. n14 scaled, not measured."
+      },
+      {
+        "date": "2026-10-08 12:22 AM ET",
+        "commit": "53a5f1c",
+        "artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+        "median_ms": 81843,
+        "maxrss_mb": 1272.9,
+        "compile_ms": 1826,
+        "banked": "re-based (rulings 2026-10-04: baselines from the slowest know)"
+      },
+      {
+        "date": "2026-10-14 03:05 PM ET",
+        "commit": "9d4211bb8",
+        "artifact": "valuescript.wasm 31dbaa38e3eb5500 / core b14baefc86f3ebad",
+        "compile_ms": 7655,
+        "banked": "re-based (ruling 2026-10-14: validation on by default, compile-time cost accepted)"
+      }
+    ],
+    "unit": "ms (median wall of the timed reps after one discarded warm-up); maxrss_mb = peak RSS of the run (os.wait4); compile_ms = median of 3 `vs compile`",
+    "runner": "test/up1-conformance/perf/run-perf",
+    "invocation": "wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir <data>::/ <stem>.wasm [args]",
+    "maxrss_threshold_pct": 5,
+    "compile_threshold_pct": 15,
+    "_rationale_rss": "peak RSS is near-deterministic: every rep of every run (gate-try, perf1, perf2) within 2.4% (startup 25.3-26.0 MB, N=12 48.4-49.4, N=13 200.7-201.4, N=14 1,189.4-1,189.7); 5% is twice that",
+    "_rationale_compile": "compile medians-of-3 of nqueen.vs over three runs 617 / 603 / 644 ms (6.8% range; hello.vs 619 / 579 / 588); 15% is twice the observed range, rounded up",
+    "measures": "vs/bench/plb2/nqueen.vs at N = 14, unmodified (about 1.2 GB peak RSS: the growth of perf/KNOWN-ISSUES.md #1, ratcheted by maxrss_mb)",
+    "source": "vs/bench/plb2/nqueen.vs",
+    "args": "14",
+    "expect_output": "365596",
+    "tier": "heavy",
+    "reps": 3,
+    "threshold_pct": 15,
+    "_rationale": "run-to-run medians 33,188 / 35,374 ms (6.6%); within-run spread 4.3-5.6%; the survey's pass-1 vs pass-2 drift on N = 14 was 7.6% under load 3.9 (they report). 15% clears both",
+    "_rebaseline_2026_10_08": "RE-BASED, not ratcheted (rulings 2026-10-04: baselines from the slowest known box's medians 'so the gate holds on all boxes' (trend[].note) and 2026-10-06: accept the jumps, re-baseline - do not hunt the slowdown; the same bytes the 10-07 figures were banked on, on a box that runs them 1.5x slower at equal peak RSS). best_ms / maxrss_mb / compile_ms set FROM measurement on valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442: each the higher of two run-perf --tier heavy runs' medians (81843 / 80159 ms, 1272.9 / 1272.9 MB, compile 1826 / 1797 ms; 2026-10-08 12:12 AM ET and 2026-10-08 12:22 AM ET; vs/bench/perf-history/2026-10/run-perf/). Before: {\"best_ms\": 55500, \"maxrss_mb\": 1189.4, \"compile_ms\": 603}. Thresholds unchanged.",
+    "_rss_note_2026_10_08": "Peak RSS 1,272.9 MB (both heavy runs) against 1,189.4 MB banked 2026-10-03 on fcfdc156: +7.0%, over the 5% threshold. Not the box: peak RSS is box-independent (N = 12 / 13 match the 10-07 box's figures on the same bytes to 0.4%). The heavy tier was not re-based on 10-06 or 10-07, so this is its first measurement since the landings those re-bases accepted; re-based here under the same rulings and named, not hidden.",
+    "_rebaseline_2026_10_14": "RE-BASED, not ratcheted: validation on by default, +14% (hello) / +22% (nqueen) of the unvalidated `vs compile` (ruling 2026-10-14, verbatim: \"Validation on by default — I ruled on Oct 6 that compile-time increases of 10–35% are the honest cost of new features and the stale perf gates get re-baselined, and 14–19% sits inside that.\"). Only compile_ms moves; best_ms and maxrss_mb are untouched. MEASURED 2026-10-14 ~2:50-3:05 PM ET on the committed builder valuescript.wasm 31dbaa38e3eb5500 / core b14baefc86f3ebad, box load1 8-18 on 4 cores shared with other lanes: (a) the validation step alone (`wasmtime compile -O opt-level=0 -O regalloc-algorithm=single-pass` of the linked module, 7 reps): hello.wasm 263 KB median 0.603 s real / 0.319 s cpu, nqueen.wasm 704 KB 1.111 s / 0.531 s, against the validation-off `vs compile` medians of 4.22 s real / 2.36 s cpu (hello) and 5.14 s / 2.58 s (nqueen) = +14% / +22%; (b) the gate's own method (run-perf: 3 `vs-wasm-leg --cli compile`, median) interleaved off/on: hello off 4181 / 4972 ms, on 4803 / 7368 ms; nqueen off 5490 / 5418, on 5248 / 7655 (load1 15.9-18.4: the on/off ordering inverts inside the noise, which is why (a) is the attribution); perf-check --tier gate itself read hello 5844, nqueen 6412 ms on. compile_ms is set FROM measurement, the highest of the on medians (hello 7368, nqueen 7655), the 2026-10-08 convention. The departure from the 2026-10-08 figures (1714 / 1826) is ~2.7x / 3.0x on the validation-off medians: compile growth from the landings since (artifact 3,995,139 B -> 4,791,451 B), not validation; it is re-based here under the same ruling (\"the stale perf gates get re-baselined\"). NOT re-based, and still red on this box: wall time (hello 120 ms vs 36, nqueen n12 3159 vs 2423, n13 22218 vs 13376 ms at load1 16-18) and peak RSS (hello 28.0 vs 26.3 MB, n12 59.0 vs 50.9 MB; n13 209.2 vs 200.8 passes) — validation does not touch the run, the wall rows need a quiet box, and the RSS growth is a measured change in the artifact's footprint that this ruling does not name. Receipts: scratchpad lanes/L12r7 (measure-pre.tsv, vmeasure.tsv, gatecompile.out, check1/report.txt). Before: {\"compile_ms\": 1826}. Thresholds unchanged."
+  },
+  "up1.plb2.nqueen.n15": {
+    "status": "tracked-crash",
+    "measures": "vs/bench/plb2/nqueen.vs at its default N = 15, unmodified: a known crash, observed every heavy run",
+    "source": "vs/bench/plb2/nqueen.vs",
+    "args": null,
+    "tier": "heavy",
+    "reps": 1,
+    "runner": "test/up1-conformance/perf/run-perf",
+    "invocation": "wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir <data>::/ <stem>.wasm [args]",
+    "expect": "rc:134",
+    "failure": "wasm trap: out of bounds memory access - in program/scat (BASE 19371a631's bake 570ba338, 2026-10-08: rc 134 after 123.7-131.8 s at 1,970 MB; the 2 GiB slab ceiling, reached later than on fcfdc156 and failing in a different place). perf-check gates the rc (expect rc:134), so the changed message reads KNOWN.",
+    "observed": [
+      {
+        "date": "2026-10-03 08:09 PM ET",
+        "commit": "d16c0ded",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "rc": 134,
+        "wall_ms": 62524,
+        "maxrss_mb": 1970.6
+      },
+      {
+        "date": "2026-10-03 08:13 PM ET",
+        "commit": "d16c0ded",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "rc": 134,
+        "wall_ms": 62288,
+        "maxrss_mb": 1970.6
+      },
+      {
+        "date": "2026-10-08 12:12 AM ET",
+        "commit": "53a5f1c",
+        "artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+        "rc": 134,
+        "wall_ms": 129098,
+        "maxrss_mb": 1970.2,
+        "failure": "wasm trap: out of bounds memory access"
+      },
+      {
+        "date": "2026-10-08 12:22 AM ET",
+        "commit": "53a5f1c",
+        "artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+        "rc": 134,
+        "wall_ms": 123704,
+        "maxrss_mb": 1970.3,
+        "failure": "wasm trap: out of bounds memory access"
+      }
+    ],
+    "survey": "they report: rc 134 at 61.9 s, 1,969.7 MB on the survey's artifact 2188b86b",
+    "gate": "perf-check: KNOWN while it fails as recorded; UNBLOCKED (fails) the run it completes — register it runnable with expect 2279184 and bank it, its first time becomes its high water; CHANGED (reported) if it fails differently. The rows below it (n12-n14) carry the \"must not get worse\": a crash moving to a smaller N fails their rows, and their RSS is ratcheted — perf/KNOWN-ISSUES.md #1",
+    "failure_2026_10_03": "wasm trap: wasm `unreachable` instruction executed — in program/prog:vs.core/rt-num < vs.core/prog--zero? < vs.core/prog--number-zero? (the 2 GiB slab ceiling)"
+  },
+  "up1.conformance.compile": {
+    "baseline_sum_ms": 12545105,
+    "baseline_rows": 4834,
+    "baseline_date": "2026-10-07 06:59 AM ET",
+    "baseline_commit": "113d5493",
+    "baseline_artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+    "trend": [
+      {
+        "date": "2026-10-03 08:53 PM ET",
+        "commit": "b70c7765",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "sum_ms": 3514604,
+        "rows": 4834,
+        "banked": "replaced"
+      },
+      {
+        "date": "2026-10-06 08:25 PM ET",
+        "commit": "005d473e",
+        "artifact": "valuescript.wasm d2b448dbbb2d908d / core d571e3a1639596d0",
+        "sum_ms": 9078773,
+        "rows": 4834,
+        "banked": "re-based (ruling 2026-10-06)"
+      }
+    ],
+    "measures": "sum of compile_ms (one `vs compile` per case, 4 at a time) over the STABLE rows of a full `test/up1-conformance/run --all` — verdict unchanged from the banked baseline test/up1-conformance/receipts/timing.tsv",
+    "threshold_pct": 15,
+    "baseline_run": "conf2: full run 08:35-08:53 PM ET 2026-10-03, every verdict = receipts/common.tsv (1,968 pass); baseline_commit is the bank-time HEAD — the harness and the artifact were unchanged through the run",
+    "_rationale": "three full runs of one tree and artifact, every verdict equal to receipts/common.tsv (8:17, 8:35, 9:07 PM ET 2026-10-03): 3,549.9 / 3,514.6 / 3,652.1 s (+1.0% / +3.9% against the banked 3,514.6); the 615-row numbers+seq subset summed 439.4 / 439.1 / 438.7 s in those runs. Single suites drift up to 22% (uuid, 30 rows), so only the sum is gated. The box drifted up to 8.1% between idle bench runs (up1.plb2.nqueen.n12); 15% clears that and the observed sum drift. Fired as built: the compiler on wasmtime with its optimizer off summed 525.6 s over the subset (+19.7%)",
+    "_rebaseline_2026_10_06": "RE-BASED, not ratcheted (ruling 2026-10-06: accept the jumps, re-baseline). The baseline is the compiler + WAT collation's full board on its landing, alone on the box (receipts/timing.tsv replaced); before: {\"baseline_sum_ms\": 3514604, \"baseline_rows\": 4834, \"baseline_date\": \"2026-10-03 08:53 PM ET\", \"baseline_commit\": \"b70c7765\"}. Threshold unchanged.",
+    "_rebaseline_2026_10_07": "RE-BASED, not ratcheted (ruling 2026-10-06: accept the jumps, re-baseline). The baseline is the UP1 final collation's full board on its bake-5 landing, alone on the box, 5:56-6:59 AM ET 2026-10-07 (receipts/timing.tsv replaced; `UP1-TIMING: rows=4834 compile_s=12545.1 run_s=1753.3 (rows that linked: 4600)`); perf-check against the old baseline read compile +35.1% over the 3,912 stable rows. Before: {\"baseline_sum_ms\": 9078773, \"baseline_rows\": 4834, \"baseline_date\": \"2026-10-06 08:25 PM ET\", \"baseline_commit\": \"005d473e\"}. Threshold unchanged."
+  },
+  "up1.conformance.run": {
+    "baseline_sum_ms": 1753293,
+    "baseline_rows": 4600,
+    "baseline_date": "2026-10-07 06:59 AM ET",
+    "baseline_commit": "113d5493",
+    "baseline_artifact": "valuescript.wasm 570ba33834fb6afa / core ee8e31ed80669442",
+    "trend": [
+      {
+        "date": "2026-10-03 08:53 PM ET",
+        "commit": "b70c7765",
+        "artifact": "valuescript.wasm fcfdc1566cf90549 / core e26794cbb26dac2b",
+        "sum_ms": 392505,
+        "rows": 4673,
+        "banked": "replaced"
+      },
+      {
+        "date": "2026-10-06 08:25 PM ET",
+        "commit": "005d473e",
+        "artifact": "valuescript.wasm d2b448dbbb2d908d / core d571e3a1639596d0",
+        "sum_ms": 2067132,
+        "rows": 4342,
+        "banked": "re-based (ruling 2026-10-06)"
+      }
+    ],
+    "measures": "sum of run_ms over the STABLE rows that linked, of a WARM full run (the second of two after an artifact change: the first pays wasmtime per-module code compile inside run_ms)",
+    "threshold_pct": null,
+    "baseline_run": "conf2 (warm), as up1.conformance.compile",
+    "_rationale": "REPORTED, NOT GATED. Each row's run_ms includes wasmtime's per-module code compile whenever its code cache misses (one cold compile of a case module: about 160-200 ms, measured on nqueen with -C cache=n), and the cache (7.9 GB, ~39k files) evicts on its own schedule. Three full runs of one tree and artifact with identical verdicts summed 536.3 / 392.5 / 571.2 s, row p90 90 / 36 / 253 ms: the cache state, not the product. Gate it only once the harness measures run time independently of the code cache.",
+    "_rebaseline_2026_10_06": "RE-BASED, not ratcheted (ruling 2026-10-06: accept the jumps, re-baseline). The baseline is the compiler + WAT collation's full board on its landing, alone on the box (receipts/timing.tsv replaced); before: {\"baseline_sum_ms\": 392505, \"baseline_rows\": 4673, \"baseline_date\": \"2026-10-03 08:53 PM ET\", \"baseline_commit\": \"b70c7765\"}. Threshold unchanged.",
+    "_rebaseline_2026_10_07": "RE-BASED, not ratcheted (ruling 2026-10-06: accept the jumps, re-baseline). The baseline is the UP1 final collation's full board on its bake-5 landing, alone on the box, 5:56-6:59 AM ET 2026-10-07 (receipts/timing.tsv replaced; `UP1-TIMING: rows=4834 compile_s=12545.1 run_s=1753.3 (rows that linked: 4600)`); perf-check against the old baseline read compile +35.1% over the 3,912 stable rows. Before: {\"baseline_sum_ms\": 2067132, \"baseline_rows\": 4342, \"baseline_date\": \"2026-10-06 08:25 PM ET\", \"baseline_commit\": \"005d473e\"}. Threshold unchanged."
+  }
+}

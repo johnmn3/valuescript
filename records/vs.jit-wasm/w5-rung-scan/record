@@ -1,0 +1,22 @@
+vs-record 1
+name vs.jit-wasm/w5-rung-scan
+source src/vs/jit_wasm.vs
+span sha256:3844dde41ab44958c74c4530aa0d583a3e0024d392dd98115bcc701bd87a9724 652
+module fn fn.wasm sha256:a6f9c2eb17ddf6abbd9106ec6809d7d0aa54ce3a964aad4a5f9d9be81fc1f795 2393 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "vs.jit-wasm/w5-rung-opname"
+leaf fn 3 "greater-than"
+leaf fn 4 "less-than"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "less-or-equal"
+leaf fn 7 "vs.jit-wasm/w5-intrinsic-numeric-call?"
+leaf fn 8 "vs.jit-wasm/w5-rung-test-shape?"
+leaf fn 9 "vs.jit-wasm/w5-rung-scan-kids"
+leaf fn 10 "target"
+leaf fn 11 "vs.jit-wasm/ir-get"
+inline vs.jit-wasm/ir-set-bang-target
+inline vs.jit-wasm/w5-rung-num-op?
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

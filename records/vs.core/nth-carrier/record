@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/nth-carrier
+source src/vs/core.vs
+span sha256:c3240b90d2bf2fabea4b671359417db7f75f57902fb8a2a67a55e02e526f93d7 262
+module fn fn.wasm sha256:51510666adf24383739c87570db4f27055b1ce82eb81db1061a67a2d29a76b38 2012 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/lazy-force"
+leaf fn 2 "vs.core/coll-nth-oob"
+leaf fn 3 "vs.core/coll-node?"
+leaf fn 4 "vs.core/cons-rest"
+leaf fn 5 "vs.core/coll-node-first"
+inline vs.core/carrier-first
+inline vs.core/carrier-head
+inline vs.core/carrier-rest
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,36 @@
+vs-record 1
+name vs.core/prog-h-var-notify
+source src/vs/core.vs
+span sha256:8994cc238c324df7eb55f9192529fc6fe1a1e8c56da44f69a891c4916b3a5e23 1105
+module fn fn.wasm sha256:1a1c82d7cb82f678cc596cbcb5eca654a30f7fe643d98b7ab3b640b740671b90 1927 kind=1
+leaf fn 0 "vs.core/rt-var-flags"
+leaf fn 1 "vs.core/prog--bit-and--2"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 " vw "
+leaf fn 5 "vs.core/rt-var-name"
+leaf fn 6 "vs.core/rt-scat"
+leaf fn 7 "vs.core/rt-var-find"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "watches"
+leaf fn 10 "vs.core/-c2-get3"
+leaf fn 11 "last"
+leaf fn 12 "vs.core/rt-passoc"
+leaf fn 13 "vs.core/rt-var-flags-swap!"
+leaf fn 14 "vs.core/rt-var-set!"
+leaf fn 15 "vs.core/rt-map?"
+leaf fn 16 "vs.core/rt-items"
+leaf fn 17 "vs.core/rt-state-fcount"
+leaf fn 18 "vs.core/rt-seqat"
+leaf fn 19 "vs.core/rt-clo?"
+leaf fn 20 "vs.core/rt-var?"
+leaf fn 21 "vs.core/rt-var-get"
+leaf fn 22 "vs.core/rt-lazy?"
+leaf fn 23 "vs.core/prog--cons"
+leaf fn 24 "vs.core/prog-h-hof-lzapply"
+leaf fn 25 "vs.core/prog-h-hof-apply-eager"
+inline vs.core/prog-h-hof-apply
+inline vs.core/prog-h-vw
+inline vs.core/prog-h-vw!
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

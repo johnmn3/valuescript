@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit-wasm/w6k-emit-operand-to-scratch
+source src/vs/jit_wasm.vs
+span sha256:a1f01c56b2bbeb57afee31e3e5c82e7b7b14741f22edf9cc91d6731a71cef8d0 145
+module fn fn.wasm sha256:aaee220168176c41213891e8ae46139590bf19f5f22e5f13f5152114975e2e16 548 kind=1
+leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "vs.jit.wasm-builder/local-set"
+inline vs.jit-wasm/w6-emit-host-operand
+inline vs.jit-wasm/w6k-scratch
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

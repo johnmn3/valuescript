@@ -1,0 +1,31 @@
+vs-record 1
+name vs.jit-wasm/w5-nilbool-node?
+source src/vs/jit_wasm.vs
+span sha256:9ae430972b285167d2ff4c2a1ffcd776a4e4bb2739f916711d22b39ed9ef8abe 975
+module fn fn.wasm sha256:8d993e969ddb85d2fe99a29d247e6a19885c1c57b237f96a3940e2600539f707 3146 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "kind"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/-u5-core-name"
+leaf fn 4 "args"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.jit-wasm/uni-callee-name"
+leaf fn 7 "vs.jit-wasm/w5-rung-opname"
+leaf fn 8 "="
+leaf fn 9 "not="
+leaf fn 10 "<"
+leaf fn 11 ">"
+leaf fn 12 "<="
+leaf fn 13 ">="
+leaf fn 14 "not"
+leaf fn 15 "zero?"
+leaf fn 16 "pos?"
+leaf fn 17 "neg?"
+leaf fn 18 "greater-or-equal"
+leaf fn 19 "less-or-equal"
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-lit-kind
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

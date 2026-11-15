@@ -1,0 +1,11 @@
+=
+bit-and
+bit-or
+bit-shift-right
+not
+not=
+vs.core/rt-drop-own
+vs.jit.wasm-builder/wasm-buffer-put-byte
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/prog--halt-when--2
+source src/vs/core.vs
+span sha256:9d14d135b334db6bfe2a2fe87e437c95fd441f8ad591b6c5c51ba22db634c7cb 102
+module fn fn.wasm sha256:00f396a0c143ee2a311c3693a6dfc703ebe5da2c9c227aa912d49b35630dd069 416 kind=1
+module clo-3c59c289d50a4001 clo-3c59c289d50a4001.wasm sha256:312eabb51b29a1e716e046d9f46eab430a2502feaa9e974951f69e8fb43440e9 386 kind=1 cid=clo-3c59c289d50a4001 capc=2 argc=1
+leaf fn 0 "clo-3c59c289d50a4001"
+leaf fn 1 "vs.core/rt-vfn"
+leaf clo-3c59c289d50a4001 0 "vs.core/prog--first"
+leaf clo-3c59c289d50a4001 1 "vs.core/prog-h-halt-rf"
+inline vs.core/prog-h-rf-a
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

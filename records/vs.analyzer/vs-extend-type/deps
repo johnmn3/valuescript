@@ -1,0 +1,6 @@
+js-nth
+vs.analyzer/core-protocol-sym?
+vs.analyzer/leg-type-key
+vs.analyzer/vs-analyze
+vs.macros/defn-core
+vs.macros/expand-extend-type-leg*

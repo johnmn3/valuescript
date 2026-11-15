@@ -1,0 +1,6 @@
+vs.core/prog-h-io!
+vs.core/prog-h-throwable
+vs.core/rt-dyn
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.macros/defn-core

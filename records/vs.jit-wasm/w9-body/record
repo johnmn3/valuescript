@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w9-body
+source src/vs/jit_wasm.vs
+span sha256:c8e3ae4a554a1599d32808d6c97eb81f2381b2b90deab98a2e5234b6dca13f77 66
+module fn fn.wasm sha256:a650c073350ade17f1c65803e806ff6bfe7116ac5b94864fcc729d4262fa74bc 392 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w9-walk"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

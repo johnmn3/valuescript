@@ -1,0 +1,6 @@
+vs.compiler-utils/dsl-form?
+vs.jit-wasm/rt-pos-enter
+vs.jit-wasm/rt-pos-leave
+vs.macros/defn-core
+vs.wasm.encode/enc-form!
+vs.wasm.encode/st-mb

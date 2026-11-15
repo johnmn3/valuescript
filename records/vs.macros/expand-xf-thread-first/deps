@@ -1,0 +1,3 @@
+vs.macros/defn-core
+vs.macros/fused-thread-first
+vs.macros/transducify-thread

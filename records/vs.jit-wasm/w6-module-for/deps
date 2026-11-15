@@ -1,0 +1,17 @@
+=
+vs.jit-wasm/emit-gap
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w5-code-begin
+vs.jit-wasm/w5-env-empty
+vs.jit-wasm/w6-emit-try-value
+vs.jit-wasm/w6-local-bytes
+vs.jit-wasm/w6-unreachable
+vs.jit-wasm/w6-value-mt
+vs.jit.wasm-builder/code-end
+vs.jit.wasm-builder/export-section-entry
+vs.jit.wasm-builder/func-section-one
+vs.jit.wasm-builder/header
+vs.jit.wasm-builder/type-section-void
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/when-core

@@ -1,0 +1,9 @@
+<
+=
+inc
+not
+vs.jit-wasm/-vcount
+vs.jit-wasm/-vnth
+vs.jit-wasm/w6-valtype
+vs.macros/and-core
+vs.macros/defn-core

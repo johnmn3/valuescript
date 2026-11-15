@@ -1,0 +1,31 @@
+./sawtooth_rs
+
+
+--------------------------------------------------------------------------------
+
+
+round 0 retained 37572 words 440268 checksum cf4aa5d7
+round 1 retained 37330 words 433774 checksum 0006005b
+round 2 retained 37422 words 434708 checksum 73508d96
+round 3 retained 37542 words 445846 checksum 4ad30874
+round 4 retained 37536 words 438571 checksum ea018c98
+round 5 retained 37615 words 437763 checksum dfcbcd30
+round 6 retained 37482 words 443309 checksum 4bb126ed
+round 7 retained 37776 words 440538 checksum a3e632c8
+round 8 retained 37445 words 435310 checksum c7ae4dca
+round 9 retained 37271 words 434369 checksum f2face15
+round 10 retained 37392 words 441867 checksum e5901fa7
+round 11 retained 37613 words 439244 checksum e3dfa69c
+round 12 retained 37394 words 441868 checksum b509a4b6
+round 13 retained 37484 words 447129 checksum 87c937da
+round 14 retained 37341 words 435486 checksum 2d29d174
+round 15 retained 37534 words 443268 checksum 779b6018
+round 16 retained 37519 words 440256 checksum 053fb619
+round 17 retained 37461 words 438354 checksum 03bf0a56
+round 18 retained 37186 words 431599 checksum 3623de95
+round 19 retained 37372 words 444840 checksum 3dfd82a2
+round 20 retained 37605 words 445294 checksum d380af6f
+round 21 retained 37565 words 440373 checksum 7587a650
+round 22 retained 37097 words 430392 checksum e925f697
+round 23 retained 37723 words 440571 checksum 88db0be4
+done rounds=24 objects=4800000

@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/prog-h-pctl
+source src/vs/core.vs
+span sha256:46689d92d0b9df92f9f1c93b200e6604e98ca8f110d7673df08eecbf4836e3f3 475
+module fn fn.wasm sha256:fbd27078be054c4fd4f7e28dfc4f73f8aa746bf6e60c6f27170c4dd0c68545a2 1795 kind=1
+leaf fn 0 "*print-length*"
+leaf fn 1 "vs.core/rt-nil"
+leaf fn 2 "vs.core/rt-dyn"
+leaf fn 3 "*print-level*"
+leaf fn 4 "*print-meta*"
+leaf fn 5 "vs.core/rt-truthy?"
+leaf fn 6 "*print-readably*"
+leaf fn 7 "*print-namespace-maps*"
+leaf fn 8 " vs-print-method"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "vs.core/prog-h-mm-methods"
+leaf fn 12 "vs.core/rt-count"
+inline vs.core/prog-h-pm-user
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

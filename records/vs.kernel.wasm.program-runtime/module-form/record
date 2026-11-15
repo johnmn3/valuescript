@@ -1,0 +1,528 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/module-form
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:939c6a2f39640ebef201191305e154f480bd78420de1d9fd42798c8b19a22f3d 168086
+module kcontext context sha256:939c6a2f39640ebef201191305e154f480bd78420de1d9fd42798c8b19a22f3d 168086
+port sha256:2452b14fcdc13f5e83ba98e7d1fb95bf2757e65e1f0ece59ed3075945b2d0715
+link kernel-context   # the module items every defn body of this port is written against
+link ground u.f0 vs.analyzer/js-obj mobj0  # Act 1 closing batch class 2 (2026-09-12): the analyzer's opts record + host-nil ctors
+link ground u.f0 vs.analyzer/host-js-obj nil0
+link ground u.f0 vs.jit.wasm-builder/wasm-buf-new wbnew  # wave-9 Act 2, lane E9 r4: the byte store's record ctor under the .vs twin's spelling (inert until a bake interns it; the boot driver imports program.wbnew directly)
+link ground u.f0 vs.analyzer/__vs-allocSelfSlot ass  # Act 1 closing batch: the fn self-slot counter, in-module
+link ground u.f0 vs.reader/eof-sentinel eofs
+link ground u.f0 vs.reader/skip-sentinel skips
+link ground u.f0 vs.reader/float-infinity finf
+link ground u.f0 vs.reader/float-neg-infinity fninf
+link ground u.f0 vs.reader/float-nan fnan
+link ground u.f0 vs.ir/__vs-irLitTrue irlittrue  # wave 9 Act 1 lane I9 (2026-09-14): the ir entry's whole roster — see the I9 block in program-runtime.wat
+link ground u.f0 vs.ir/__vs-irLitFalse irlitfalse
+link ground u.f0 vs.ir/__vs-irLitNull irlitnull
+link ground u.f0 vs.ir/__vs-irFnTypeId irfntypeid
+link ground u.f0 vs.ir/__vs-currentSourceFile unknownvs
+link ground u.f0 vs.ir/__vs-srcPositions emptymap0
+link ground u.f0 vs.ir/__vs-irTypesRegistry nil0  # no registry OBJECT exists on this leg (a descriptor IS the node typekey, $irtdfind); the string table is the kernel's content-addressed intern (no seed, no reset); positions are never recorded here (`loc` reads nil, the `nilany` row) so clear is a no-op; initIR has nothing to init
+link ground u.f0 vs.ir/__vs-irT nil0
+link ground u.f0 vs.ir/__vs-initIR nil0
+link ground u.f0 vs.ir/__vs-seedStringId nil0
+link ground u.f0 vs.ir/__vs-stringTableReset nil0
+link ground u.f0 vs.ir/__vs-srcClear nil0
+link ground u.f1 nil? nilq  # wave 9 tail F9 unit 3c (2026-09-23): core names a linked program calls by name with no pair body (program-runtime.wat, the F9 unit 3c block): `(nil? x)` and `(vec coll)`.
+link ground u.f1 vec vecof
+link ground u.f1 set setof
+link ground u.f1 vs.core/__vs-eveListRawArr evelistraw
+link ground u.f1 symbol? symq
+link ground u.f1 number? isnumf  # F9 unit 3c batch 3
+link ground u.f1 vs.core/__vs-listSeqArm listseq
+link ground u.f1 vs.core/__vs-setSeqArm setseq  # F9 unit 3c batch 3
+link ground u.f1 last lastof  # F9 unit 3c batch 4 (program-runtime.wat, the batch 4 block)
+link ground u.f1 second secondof
+link ground u.f1 range range1
+link ground u.f1 vector? vectorq
+link ground u.f1 list? listq
+link ground u.f1 map? mapq
+link ground u.f1 set? setq
+link ground u.f1 coll? collq
+link ground u.f1 some? someq
+link ground u.f1 true? trueq
+link ground u.f1 false? falseq
+link ground u.f1 vs.core/vector-pop-arm vpop
+link ground u.f1 vs.core/list-peek-arm lpeek
+link ground u.f1 fn? fnq  # F9 unit 3c: a linked program's closure (a 'clo ' block) is a fn
+link ground u.f1 js/kr.runtime_atom_p katomp  # wave 9 tail F9 unit 1b (2026-09-23): core.vs's atom family — `js/kr.runtime_*` interop onto the in-module kernel runtime export of the same name (program-runtime.wat, the F9 block; sites from `f1-reader-census --sites u.f1`: runtime_deref <- deref reset! -swap-loop! _atom-raw-deref · runtime_atom <- atom · runtime_atom_meta_get <- -atom-meta · runtime_atom_p <- -atom? · runtime_box_i32 <- _atom-raw-deref · runtime_volatile_p <- -volatile?)
+link ground u.f1 js/kr.runtime_volatile_p kvolp
+link ground u.f1 js/kr.runtime_atom katom
+link ground u.f1 js/kr.runtime_deref kderef
+link ground u.f1 js/kr.runtime_box_i32 kboxi
+link ground u.f1 js/kr.runtime_atom_meta_get kameta
+link ground u.f1 vs.jit.runtime-abi/mb-clear-multi wbcmu
+link ground u.f1 vs.analyzer/__vs-arr1 arr1
+link ground u.f1 vs.analyzer/core-var? iscv
+link ground u.f2 vs.analyzer/__vs-noteUnresolved unrnote  # sim-fixes-3 F15 (2026-10-04): the unresolved-name ledger. vs-analyze-symbol notes a bare name it resolves to nothing yet under the compile driver's allowUnresolved opts, [qualified bare] (`unresolved-noted?` leaves out what the link or the run time serves by name); ns-add-def notes each def outside a `vs.` namespace, [qualified] (__vs-noteDef). program-runtime.wat THE UNRESOLVED-NAME LEDGER keeps both; boot.wat $analyze_threaded arms it before the unit's first form and checks it after the last ($unrchk): a noted name no def of the unit binds is refused as Clojure refuses it, `Unable to resolve symbol: <name> in this context` (X 2, rc 75). MEASURED before: `(def c A)` compiled and `c` held a fn value by name that trapped when called. Names the pair interns none of: link ground rows, no dispatcher arms.
+link ground u.f1 vs.analyzer/__vs-noteDef defnote
+link ground u.f1 vs.jit-wasm/call-core-name-host w5cn
+link ground u.f1 vs.jit-wasm/symref-name wsrn
+link ground u.f1 vs.jit-wasm/callee-name wcnm
+link ground u.f1 vs.jit-wasm/uni-callee-off wcoff
+link ground u.f1 vs.jit-wasm/interop-name-off w6noff
+link ground u.f1 vs.jit-wasm/intern-str w1istr
+link ground u.f1 vs.jit-wasm/ir-get-field wirgf
+link ground u.f1 vs.jit-wasm/core-name? u5corep
+link ground u.f1 vs.jit-wasm/mb-fn-begin wbfnb
+link ground u.f1 vs.reader/cursor-advance cadv CUR  # ---- end wave-9 Act 2, lane E9 r4 (u.f1) ----
+link ground u.f1 vs.reader/cursor-advance-byte cab CUR
+link ground u.f1 vs.reader/cursor-at-end? cae CUR
+link ground u.f1 vs.reader/cursor-loc cloc CUR
+link ground u.f1 vs.reader/cursor-peek cpk CUR
+link ground u.f1 vs.reader/cursor-peek-byte cpb1 CUR
+link ground u.f1 vs.reader/cursor-pos cpos CUR
+link ground u.f1 vs.reader/eof-sentinel? eofp
+link ground u.f1 vs.reader/skip-sentinel? skipp
+link ground u.f1 vs.reader/splice-marker? splp
+link ground u.f1 vs.reader/splice-unwrap splu
+link ground u.f1 vs.reader/splice-wrap splw
+link ground u.f1 vs.reader/tagFloat tagf
+link ground u.f1 vs.reader/decimal-to-double decf  # FIXES-d2a.md D7 (2026-10-03): the reader's float token -> the correctly rounded double ($dec_f64: Clinger's exact fast path, else exact bignum division with ties to even — the parse $pnum_f64 now shares). reader.vs vs-parse-float's repeated-x10 scale read 1.0e300 one ulp high (MEASURED: 0x7e37e43c8800759d for 0x...759c); its body is now this call. A name no corpus form defines, so the link's ground row resolves it (the vs.reader/tagFloat pattern).
+link ground u.f1 vs.reader/make-list ml
+link ground u.f1 vs.reader/make-vector mv
+link ground u.f1 vs.reader/__vs-makeSet ms
+link ground u.f1 form-count fc
+link ground u.f1 char char1
+link ground u.f1 slurp slurp1  # D9-62: the session's kernel arm (vs.wasm.encode/emit!) reads its context by name — ARM-UNSERVED slurp/1 before; $f899 is prog:slurp/1
+link ground u.f1 vs.form-runtime/formCount fc  # u5 r2: the macro expander's qualified spelling of the same body
+link ground u.f1 js-length fc
+link ground u.f1 scope-form-count fc
+link ground u.f1 alength alen
+link ground u.f1 count cnt
+link ground u.f1 str st1
+link ground u.f1 name nm
+link ground u.f1 js-array? isarr
+link ground u.f1 js/Array.isArray isarr
+link ground u.f1 quote-array? isarr
+link ground u.f1 nth-out-of-bounds-resolve :trap  # the 1-arg __vs-nthOOBResolve(idx) has notFound undefined by arity, so the JS leg ALWAYS throws RangeError (jit_host.vs -uniNthOOBResolve) — a trap.
+link ground u.f1 vs.core/js-typeof jstype
+link ground u.f1 js/Number.isInteger isint
+link ground u.f1 js/Number.isFinite isfin
+link ground u.f1 js/Math.trunc mtrunc
+link ground u.f1 js/Number.isNaN isnan  # wave 9 A9-post unit 2: the analyze entry's crossing after `slice`. vs.macros/-strict-eq (macros.vs:152-161) is the file's ONE `===`, written as Object.is plus the two corrections JS's === makes to it — NaN (Object.is(NaN,NaN) is true, NaN === NaN is false) and +0/-0. Object.is and isFinite were armed; isNaN was the hole.
+link ground u.f1 vs.reader-host/isList isls  # wave 9 A9-post unit 3: the analyze entry's crossing after isNaN — vs.macros/defn-core asks vs.reader-host/isVector. The three live spellings by census site count: isList 22 · isVector 19 · isSet 1 (isMap has no live site on this pair). One typekey compare each.
+link ground u.f1 vs.reader-host/isVector isvc
+link ground u.f1 vs.form-runtime/isList isls
+link ground u.f1 vs.form-runtime/isVector isvc  # u5 r2: macros.vs's spelling
+link ground u.f1 vs.reader-host/isSet isst
+link ground u.f1 js/Math.abs mabs  # wave 9 A9-post unit 4: the crossing after the isVector family — vs.macros/-strict-eq's ±0 fold (macros.vs:157-158), 2 live sites.
+link ground u.f1 vs.analyzer/__vs-isNumber isnumf  # wave 5b lane 1 unit 5: the analyzer/ir/core one-line legs — `js-number?` (analyzer_host.vs:865, ir_host.vs:726) IS $isnumf's predicate; isInt (ir_host.vs:725) is Number.isInteger over a number; jsToString is String(x) (analyzer_host.vs:904); charCode0 (core_host.vs:10962); posInt / posIntInteger / orZero (ir_host.vs:727-729). Spellings are the census's (a bare spelling is skipped silently); a name that is a vs1 MEMBER export (isEveCollType) is already a member arm — never re-rowed.
+link ground u.f1 vs.analyzer/js-number? isnumf
+link ground u.f1 vs.ir/__vs-isNumber isnumf
+link ground u.f1 vs.ir/js-number? isnumf
+link ground u.f1 vs.ir/__vs-isInt isint
+link ground u.f1 vs.analyzer/js-to-string jstos
+link ground u.f1 vs.analyzer/make-vector mv
+link ground u.f1 vs.analyzer/form-set? isst
+link ground u.f1 vs.analyzer/to-string jstos
+link ground u.f1 vs.analyzer/host-throw-error therr
+link ground u.f1 vs.analyzer/loop-budget lbud
+link ground u.f1 vs.core/char-code-at-0 cc0
+link ground u.f1 vs.ir/__vs-posInt posint
+link ground u.f1 vs.ir/__vs-posIntInteger posinti
+link ground u.f1 vs.ir/__vs-orZero orzero
+link ground u.f1 vs.reader/regex-literal rgxl  # Literal value blocks whose slab rep ALREADY existed and lacked only the reader's in-module leg (the reader value-rep scope pass, CLOSING §1 "reader VALUE-REP partition"): TYPEKEY_REGEX 'rgxp' and TYPEKEY_BIGINT 'bign', kernel_native_coll.js:621-683.
+link ground u.f1 vs.reader/bigint-literal bigl
+link ground u.f1 bigdec bdcl  # A1 (2026-09-02): `bigdec` and `ratio-literal` LEFT the NEEDS-NEW-BLOCK set — their slab reps now exist (kernel_collections.vs TYPEKEY_BIGDEC 'bdec' / TYPEKEY_RATIO 'rato', kval.vs fvk kinds 19/20) and the in-module legs canonicalise exactly as the JS legs do (`_toBigdec` / `c5_ratioLiteral`; the $bdcl/$ratl headers carry the domain). The ratio arm's magnitude domain is i64 (≤ 18 digits per side); beyond it the arm TRAPS where the JS leg computes — a loud, recorded narrowing.
+link ground u.f1 vs.reader/ratio-literal ratl
+link ground u.f1 vs.analyzer/reader-symbol-meta symm
+link ground u.f1 vs.analyzer/reader-symbol-meta-form symmf  # UP1 A5 (2026-10-06): the meta FORM a symbol was read with (program-runtime.wat $atm keeps it in the reader's symbol table under 0x02 + the symbol's text), which vs-def evaluates into a def's var metadata (`^{:k (+ 1 2)}` is {:k 3}); reader-symbol-meta's object has its values collapsed (a symbol value is its name) and vs.ir emits it as data, so the form cannot ride inside it (MEASURED: it trapped the compiler in irlitother on every def with name metadata).
+link ground u.f1 vs.analyzer/reader-form-meta-form fmetaf  # UP1 A5 slice 5 (2026-10-06): the meta FORM a collection form was read with (program-runtime.wat $atm keeps it in the reader's form table under the form's offset with bit 31 set), which vs-analyze evaluates onto the collection literal (`^{:a (+ 1 2)} [1]` is [1] carrying {:a 3}) and vs-quote gives, quoted, to a quoted one; fmeta's object has its values collapsed, as symm's has.
+link ground u.f1 vs.analyzer-scope/reader-symbol-meta symm
+link ground u.f1 vs.reader/__vs-toJsForm tjf  # __vs-toJsForm: offset-preserving identity ($tjf — the $al class). The JS decode is a rep normalization for JS-side raw interop; on this leg the downstream consumers ($flen/$fc/$fnth) take the slab reps directly, so identity is the value-equal twin for every receiver (the F1 grounding lane, 2026-09-01).
+link ground u.f1 vs.reader/auto-resolve-current aresc  # auto-resolve-current: nil by the same opts invariant (autoResolve ≡ {} on every mintable cursor); cursor-CID-guarded in-arm.
+link ground u.f1 vs.reader/__vs-varQuote vq  # varQuote: the (var form) 2-slot list ($vq). The Z2 live-leg port stays HELD (B0/B2 REP-DIFF, reader.vs:1041-1046); this arm fires hostless-only, where the slab form is the one rep.
+link ground u.f1 type-byte k7tb
+link ground u.f1 ref-instance? k7isref
+link ground u.f1 object-or-form? k7isobj
+link ground u.f1 scope-frame-abs k7sfa
+link ground u.f1 vs.analyzer-scope/scope-frame-abs sfabs
+link ground u.f1 vs.analyzer-scope/ns-context-abs ncabs
+link ground u.f1 vs.analyzer/make-form-vector mkfv
+link ground u.f1 vs.analyzer/make-list ml
+link ground u.f1 vs.form-runtime/makeList ml  # wave 9 M9 u5 r2: the expander's consume boundary and re-tag, spelled QUALIFIED to the owning artifact (macros.vs -make-list / -make-vector / -re-tag — the FACADE_DEPS dep-link spelling, no seam row); the 1-arg makeMap is its own arm ($mm1: $mm is the 2-arg reader-literal arm). Cashes at bake #6.
+link ground u.f1 vs.form-runtime/makeVector mv
+link ground u.f1 vs.reader-host/makeMap mm1
+link ground u.f1 vs.reader-host/makeSet ms
+link ground u.f1 vs.analyzer/reader-symbol sym1
+link ground u.f1 vs.ir/string-local-get strget
+link ground u.f1 vs.ir/string-slab-get strget
+link ground u.f1 vs.ir/unintern strget
+link ground u.f1 vs.ir/__vs-stringRevGet strid
+link ground u.f1 vs.ir/__vs-internStringAlloc strid
+link ground u.f1 vs.ir/__vs-irFnParams irfnparams  # wave 9 Act 1 (2026-09-13): the IR-constructor arm. Unlike the h.g property family this name is NOT a pair export, so it needs a body, not a member binding — see $irfnparams's header in program-runtime.wat for the transcription of ir_host.vs:623 and why every piece of it is in-module.
+link ground u.f1 vs.ir/__vs-litKind litkind  # wave 9 Act 1 lane I9 (2026-09-14): the ir entry's whole roster — see the I9 block in program-runtime.wat
+link ground u.f1 vs.ir/__vs-irLitInt irlitint
+link ground u.f1 vs.ir/__vs-irLitFloat irlitfloat
+link ground u.f1 vs.ir/__vs-irLitString irlitstr
+link ground u.f1 vs.ir/__vs-irJsStarTemplate irlitstr
+link ground u.f1 vs.ir/__vs-irLitKw irlitkw
+link ground u.f1 vs.ir/__vs-irLitRegex irlitrgx
+link ground u.f1 vs.ir/__vs-irLitBigint irlitbig
+link ground u.f1 vs.ir/__vs-irLitOther irlitother
+link ground u.f1 vs.ir/__vs-metaStrNode irlitother
+link ground u.f1 vs.ir/__vs-metaKey metakey
+link ground u.f1 vs.ir/__vs-irLitEmpty irlitempty
+link ground u.f1 vs.ir/__vs-metaEntries metaentries
+link ground u.f1 vs.ir/__vs-mkRef uzp1
+link ground u.f1 vs.ir/__vs-anodeViewOf uzp1
+link ground u.f1 vs.ir/__vs-toJsForm ident1
+link ground u.f1 vs.ir/__vs-irOff ident1
+link ground u.f1 vs.ir/__vs-irTdFind irtdfind
+link ground u.f1 vs.ir/__vs-irTypeNameByType irtypename
+link ground u.f1 vs.ir/__vs-lookupType nilany
+link ground u.f1 vs.ir/__vs-irFnGetMeta irfngetmeta
+link ground u.f1 vs.ir/loop-budget loopbudget
+link ground u.f1 vs.ir/__vs-strFull st1
+link ground u.f1 vs.ir/__vs-qNumMarker qnummarker
+link ground u.f1 vs.ir/__vs-qBigintMarker qbigmarker
+link ground u.f1 vs.ir/__vs-qFloatMarker qfloatmarker
+link ground u.f1 vs.ir/__vs-qIsBigint qisbigint
+link ground u.f1 vs.ir/__vs-qIsTaggedFloat qistaggedfloat
+link ground u.f1 vs.ir/quote-coll-tag qcolltag
+link ground u.f1 vs.ir/__vs-irQuoteFromEncoded irquotefromenc
+link ground u.f1 vs.ir/__vs-eveVectorRawArr evevecraw
+link ground u.f1 vs.ir/__vs-eveHashMapRawArr evehmraw
+link ground u.f1 vs.ir/__vs-intern strid  # WAVE 9 ACT 1 CLOSER (2026-09-13) — `vs.ir/__vs-intern` is the SAME operation as the two `strid` rows above and was simply never wired. It was the last TRIPS row across read/analyze/ir/core: measured on the armed cut immediately before this line landed, TRIPS  ir  vs.ir/vs-emit-ns -> vs.ir/__vs-intern with the other eight rows (read x2, analyze x3, ir smoke, core x2) already HOSTLESS. The serving body is `ir_host.vs:1120` `(defn intern [s] (core-intern-js s))` — a string in, its canonical id out — and `$strid` is exactly that in-module: unbox, refuse a non-string in-arm, call the kernel's content-addressed `kernel.string_intern(bytes, len)`, refuse a non-positive id, box. Identical to `__vs-internStringAlloc`, which has served `vs.ir/vs-intern-string` through this same arm since af4867ecf. The id IS the canonical STRING_LEAF offset, so `strget` reads it back and the two legs agree on every observable — the same argument the block comment above makes for its five rows, unchanged by this sixth. ir.vs's live sites: :354 (vs-emit-ns's own `(.-name analyzed)`), :360 (__vs-irNewCreate's class), and the three native string-builders at :1359-1361 that wave-8 lane Ii left calling this one name on purpose ("`__vs-intern` stays the single named call and is unit 4's row"). This is that unit, and it is one row because the arm already existed.
+link ground u.f1 make-ns-node mkns
+link ground u.f1 vs.analyzer/__vs-extractLoc loc0  # `vs.analyzer/__vs-extractLoc` [form] -> `$loc0` = nil: no position is recorded in-module (the hostless reader runs with opts nil; $mkr2 traps on a non-nil opts), and nil is the host's own answer for a position-less form; vs-with-loc guards (and node loc). 1 site (vs-analyze).
+link ground u.f1 vs.analyzer/__vs-internId strid  # `vs.analyzer/__vs-internId` [name] -> `$strid`: the analyzer's var-name id (nodeVar / mkVarRef / mkDef's nameId; 9 sites, family D). In-module an id IS the name's canonical STRING_LEAF offset (kernel string_intern), the same convention `strget` reads back for vs.ir/__vs-unintern — so the two directions agree without a symbol-table page in the pair.
+link ground u.f1 vs.jit-wasm/wasm-intern-str strid
+link ground u.f1 vs.core/vector-count k7cnt
+link ground u.f1 vs.core/hash-map-count k7cnt
+link ground u.f1 vs.core/__vs-amCount k7cnt
+link ground u.f1 vs.core/set-count k7cnt
+link ground u.f1 vs.core/list-count k7cnt
+link ground u.f1 vs.core/__vs-hmKeysArm k7keys  # ---- end wave-8 lane K2 unit 2 ------------------------------------- ---- wave-8 lane K2 unit 6 ----------------------------------------- the map KEY / VALUE enumerations. NIL-ON-EMPTY is a CONTRACT the consumer states (core.vs:801) and a real crash was measured there on 2026-08-30, so count 0 answers nil and not an empty vec. Keys need the fromKey decode (they are toKey-minted leaves); values do not (hostless fromVal is identity) — the asymmetry is the JS leg's own.
+link ground u.f1 vs.core/__vs-amKeysArm k7keys
+link ground u.f1 vs.core/__vs-hmValsArm k7vals
+link ground u.f1 vs.core/__vs-amValsArm k7vals
+link ground u.f1 vs.core/host-type-of k7typeof
+link ground u.f1 vs.ir/host-type-of k7typeof
+link ground u.f1 vs.ir/__vs-floatToI32 k7f2i  # the reinterpret arms — ir_host.vs:235-251, one DataView aliased two ways, transcribed getter/setter pair by pair (little-endian).
+link ground u.f1 vs.ir/__vs-i32ToFloat k7i2f
+link ground u.f1 vs.ir/__vs-f64ToI32Pair k7f2ip
+link ground u.f1 reader-array? isarr
+link ground u.f1 vs.reader/vs-has-bare-percent? hbp  # wave 5 lane 1 (2026-09-07): vs-has-bare-percent? — F1-T3's last residue. A `.reduce`-shaped predicate the emitter GAPS (not a member; its one site, vs-read-anon-fn, host-legged through u.f1). $hbp is the reader.vs:776 body over the slab reps (program-runtime.wat header).
+link ground u.f1 vs.reader/eof-error-after-hash! reofh  # sim-fixes-2 d2c (2026-10-03): the reader's three error names were `:trap` arms — an uncatchable `unreachable` (rc 134) wherever a program's read-string, or the compiler's own read, met malformed text (MEASURED on the lane's B0 builder: `(try (read-string "(1 2") (catch :default e …))` rc 134; `vs compile` of an unterminated string rc 134). They now ground to program-runtime.wat's THE READER'S ERRORS, which throw a PROGRAM exception: the ex-info {:message <the reader's text> :data {:type :reader-exception :line L :col C}}. `#` at EOF reads "Unexpected EOF after #"
+link ground u.f1 vs.analyzer/__vs-isNumberForm isnumf  # The analyzer's literal-form predicates under their QUALIFIED spellings (R3 unit 2026-08-29): the w5-emit-jstype-pred emitter arm (jit_wasm.vs:5487-5502) did not fire at vs-analyze-literal's six sites (cn is SHORT by construction, jit.vs:1744 — the non-fire cause is the arm's uni-frame/str-idem conditions, determination owed to the emitter arc), so they host-legged — a trap hostless. The f1 bodies mirror the arm's own typekey key-sets; isNumberForm's HELD reason (JS-leg bare-integer/offset collision) does not arise in the form-slot domain (slots are ALWAYS offsets — the slot-ABI fix, interpreter.wat "THE FORM-SLOT ABI"). The JS mirrors stay, as the staleness-gate resolution surfaces the Z2 UNIT-1 ruling names.
+link ground u.f1 vs.form-runtime/isNumberForm isnumf  # u5 r2: macros.vs's spelling (-num? / path-step / purity-infer2)
+link ground u.f1 vs.analyzer/string-form? isstrf
+link ground u.f1 vs.analyzer/boolean-form? isboolf
+link ground u.f1 vs.analyzer/keyword-form? iskwf
+link ground u.f1 vs.analyzer/regexp-form? isrgxf
+link ground u.f2 zipmap zipmap  # Z4 map-result consumers (2026-09-01): the in-module slab-vec legs at the ir.vs tail reach the 'ml' body (form_from_vec over a T_VEC, 'list' typekey) through `vs.reader/form-list-of` — a named reader MEMBER, so the route is the F1c member dispatch + the reader's own grounded row above, and no per-ns alias spelling is minted here. F9 unit 3c: the UNI frame's map literal (f1 $zipmap)
+link ground u.f2 range range2  # F9 unit 3c batch 4
+link ground u.f2 vs.jit-wasm/call-funcidx wcfx
+link ground u.f2 js/kr.runtime_reset_BANG kreset  # wave 9 tail F9 unit 1b: the atom family's 2-operand legs (`--sites u.f2`: runtime_reset_BANG <- reset! · runtime_atom_meta_set <- -atom-meta-set!)
+link ground u.f2 js/kr.runtime_atom_meta_set kamset
+link ground u.f2 vs.reader-host/keyword kw2  # wave 9 tail F9 unit 1c: macros.vs `-kw` — `(vs.reader-host/keyword n nil)`, the keyword twin of the `vs.reader-host/sym` row (`--sites u.f2`: vs.reader-host/keyword <- vs.macros/-kw); f1 $kw2
+link ground u.f2 vs.jit.runtime-abi/mb-set-multi wbsmu
+link ground u.f2 vs.analyzer/js-obj mobj2
+link ground u.f2 vs.analyzer/__vs-defOpts defopts  # class 2
+link ground u.f2 vs.analyzer/__vs-defMeta defmeta  # the tv-boxed result the __vs-mkDef arm's 0x7f unbox expects (2026-09-13)
+link ground u.f2 vs.analyzer/__vs-arrPush2 arrpush2
+link ground u.f2 vs.analyzer/host-js-obj nil2
+link ground u.f2 vs.analyzer/__vs-objGet mgget  # Act 1 closing batch: the analyzer's remaining 2-operand host reads — objGet is a string-keyed map read; nsReferMacro answers nil (no user macros hostless); applyMacro is a TRAP (never reached once the two macro lookups answer nil).
+link ground u.f2 vs.analyzer/__vs-nsReferMacro nil2
+link ground u.f2 vs.analyzer/__vs-applyMacro therr2
+link ground u.f2 vs.ir/ir-fn-meta irfnmeta
+link ground u.f2 = eq
+link ground u.f2 str st
+link ground u.f2 js-nth jn
+link ground u.f2 form-nth fnth
+link ground u.f2 vs.form-runtime/formNth fnth
+link ground u.f2 conj accconj  # Wave 9 Act 2, lane E9 r6 unit 4 (2026-09-15): the bare core `conj` at argc 2 — the finish-line program's fourth-stage trip (`w5-env-put`, 54 sites in jit_wasm.vs, `--source-sites`). The Z-C3-3 alias REFUSED it (two `-c2-conj*` candidates + the rest-arity `vs-conj`: this script's own f1-c2alias report); a GROUND row is the fence's own answer — exactly ONE arm at the leg's argc, the builder's PERSISTENT conj (program-runtime.wat $accconj: a fresh handle, the receiver never written).
+link ground u.f2 js/Object.is k7objis  # ---- wave-7 lane K ------------------------------------------------ js/Object.is is NOT `=` and rides its own twin ($k7objis): Object.is says NaN is NaN and +0 is not -0, and it cannot take $eq's offset-identity short-circuit, because the host leg decodes BOTH operands and two decodes of one offset are two different objects for every class fv mints fresh. Those classes trap in-arm. MEASURED domain: 18 sites, all `(js/Object.is c <int literal>)` in jit.vs's munger; no other corpus module spells the name.
+link ground u.f2 vs.analyzer-scope/frame-create fcre
+link ground u.f2 vs.analyzer-scope/frame-create-form fcre
+link ground u.f2 vs.jit.wasm-builder/frame-create fcre
+link ground u.f2 vs.jit-wasm/frame-create fcre
+link ground u.f2 vs.kernel-collections/node-block? kncinb
+link ground u.f2 vs.kernel-collections/node-op-key kncok
+link ground u.f2 vs.kernel-collections/form-list? kncfil
+link ground u.f2 vs.knc/formCount kncfc
+link ground u.f2 vs.kernel-collections/form-count kncfc
+link ground u.f2 vs.core/__vs-amContains k7kp  # ---- end wave-9 Act 2, lane E9 r5 unit 3 (u.f2) ---- ---- wave-8 lane K2 unit 2 ----------------------------------------- THE KNC KEY-PRESENCE READ, likewise ONE body per leg on the JS side: core_host.vs -wcw-hm-has-arm (:10531) / -wcw-set-has-arm (:10547) / the amContains row (:11259) all reach kernel_collections.vs kncContains (:1167) or kncSetContains (:1891, literally kncContainsRef) -> _keyPresent (:1161) -> the kernel export `kp`, which k_map.wat's own header calls "authoritative for present-nil too" (hm_contains_key_off's found flag). $k7kp mints the key with the same toKey codec (kernel_collections.vs:618-646, arm for arm over the value block's typekey) and frees it where _keyPresent frees it. A knc SET needs no second arm: it IS a HAMT MAP root carrying KNC_FLAG_SET (the measured slab CID map in the lane-K header of program-runtime.wat, and $k7tb0's 237/238 split).
+link ground u.f2 vs.core/hash-map-has-arm k7kp
+link ground u.f2 vs.core/set-has-arm k7kp
+link ground u.f2 vs.ir/__vs-i32PairToF64 k7ip2f  # ---- end wave-8 lane K2 unit 2 ------------------------------------- ---- wave-8 lane K2 unit 3 -----------------------------------------
+link ground u.f2 vs.core/__vs-amGetArm k7amget  # ---- end wave-8 lane K2 unit 3 ------------------------------------- ---- wave-8 lane K2 unit 4 ----------------------------------------- the map VALUE read. kncGet routes through `kp` FIRST so that a key stored with a nil value is distinguishable from an absent one — hm_get_off answers a NIL block for both, so a value-only twin could not tell them apart. amGetArm is the same body with notFound ≡ nil.
+link ground u.f2 vs.core/vector-nth-arm k7vnth2
+link ground u.f2 vs.core/vector-nth2 k7nthv  # sim-fixes-2 D1 unit a: core.vs -c2-nth2's kernel-VEC arm (type-byte 18) — the whole 2-arg nth over a VEC, the answer the total path (coll-nth-total, the pair's kept body) gave for every index; its two traps (a non-number index, NaN) become the total path's own messages as catchable program throws. MEASURED on B0 c0cd68b6: the total path cost ~2.05 us and ~354 B per vector read, 38% of a pure-.vs SHA-256 (FIXES-d1.md). A new name: the pair interns none, so it is a link ground row and no dispatcher arm.
+link ground u.f2 vs.core/vector-has-index-arm k7vhi
+link ground u.f2 vs.reader/__vs-makeMap mm  # ---- end wave-8 lane K2 unit 5 -------------------------------------
+link ground u.f2 vs.reader/reader-symbol sym2
+link ground u.f2 vs.reader-host/sym sym2  # wave 9 A9-post unit 5: the SAME ctor under the reader-host spelling. vs.macros/-sym (macros.vs:135) calls `vs.reader-host/sym`, not `vs.reader/__vs-sym`, so the armed $sym2 body was being walked past on a name the census counts separately. No new WAT — one alias row.
+link ground u.f2 vs.reader/cursor-peek-byte cpb2 CUR
+link ground u.f2 vs.reader/make-reader mkr RDR_CTOR
+link ground u.f2 vs.reader/make-reader-all mkra RDR_CTOR
+link ground u.f2 vs.reader/auto-resolve ares  # auto-resolve: nil by the opts invariant (autoResolve ≡ {} on every mintable cursor — the program-runtime.wat invariant header); the alias operand is deliberately unread (an empty table answers nil for every key). Cursor-CID-guarded in-arm, $kwnm-style.
+link ground u.f2 vs.reader/feature-has? fh  # feature-has?: false by the opts invariant (features ≡ the empty Set); name operand unread — the empty set answers false for every member. agetSlab: the JS leg is pNth ≡ formNth on slab receivers (form_runtime.vs:281-284 — the aget(x,k) branch is the JS-array rep this leg does not have), so the arm IS the existing $fnth, form + T_VEC polymorphic. Both cluster E; proof by direct invocation (vs-cond-select sits behind :allow, dead hostless).
+link ground u.f2 vs.reader/aget-slab fnth
+link ground u.f2 aget aget1  # A2 (2026-09-02): the BARE core `aget` — the u.f2 site in vs.core/vs--comp-step (`(aget fns i)`) and every other core caller — is the SAME twin: hostless there is no JS-array rep, every array operand is a FORM block or a T_VEC, and $fnth is form + T_VEC polymorphic with an out-of-range/non-array TRAP (F1-T4 discipline). Grounded here so a compiled param-call body runs end to end (v_a2_applyval_arm_test: comp-step -> u.W1 -> clo-invoke1 -> member). wave-9 Act 2, lane E9 r5 unit 3 (2026-09-15): `aget` -> $aget1, the JS's totality (an index outside the array, or a non-index key, is nil) — $fnth's form arm TRAPS there (the reader's F1-T4 discipline), and core's `(aget a "_type")` on a 'map ' FORM (the IRFn meta) reached it with a string offset as the index: the finish-line program's unnamed trap on this cut.
+link ground u.f2 substring-from subs
+link ground u.f2 vs.core/__vs-strConcat scat
+link ground u.f2 subs sub1  # bug pass unit 2 (2026-09-18): the BARE `subs` the emitter calls — `(subs nm (+ (.lastIndexOf nm "/") 1))` in w7i-tail-after-slash (jit_wasm.vs:11868) and `(subs nm 2)` / `(subs nm 1)` in the interop-name arm — is Clojure's (subs s start) = JS substring(start), which $sub1 already twins with JS clamp semantics and $uzp on the index (a boxed or a raw i32). MEASURED on the def-literal cut (78d089bb5): the finish-line program and four corpus files tripped `TRIP!subs < HOST-LEG!utility.call-by-name-2 < w7i-tail-after-slash` — the name was interned and read at 7 sites, and only its __vs-substr spelling above was armed.
+link ground u.f2 spit spit2  # D9-62: emit! writes its module by name — ARM-UNSERVED spit/2 before; $f900 is prog:spit/2
+link ground u.f2 vs.reader/__vs-attachMeta atm  # A1 (2026-09-02): __vs-attachMeta LEFT the NEEDS-NEW-BLOCK set — the slab meta rep ($atm: symbol table @456 keyed by the symbol block's offset (its occurrence; by marker bytes until L11 symbol-meta), form table @460 keyed by identity; meta objects are STRING-keyed 'map '-shaped blocks). Readers: $symm (u.f1 above), $fmeta / $mg* (h.g).
+link ground u.f2 vs.reader/reader-error! rerr  # sim-fixes-2 d2c: the reader's own message ("Unterminated string", "Unexpected character: ')'", …) thrown as the catchable reader exception (the u.f1 eof-error-after-hash! row above has the measurement)
+link ground u.f2 vs.reader/eof-error! reof  # sim-fixes-2 d2c: an unclosed collection at EOF — "EOF while reading, expected <closer>" — thrown as the catchable reader exception
+link ground u.f6 + add6  # `al` (attach-loc) is offset-preserving IDENTITY and `mm` ignores its reader operand entirely (program-runtime.wat:173-174, 286-290), so both are rep-agnostic and take no cursor guard; `csl` deref's cur+28. bug pass unit 3 (2026-09-18): the emitter's n-ary `+` (see program-runtime.wat $add3..$add6)
+link ground u.f6 vs.ir/__vs-srcPosSet nil6  # wave 9 Act 1 lane I9 (2026-09-14): the ir entry's whole roster — see the I9 block in program-runtime.wat srcPosSet [off line col file structPath defName]: a no-op — `loc` reads nil on this leg
+link ground u.f4 vs.analyzer/__vs-finalizeSingleFn afnfin  # Act 1 closing batch: __vs-finalizeSingleFn over the 'AFN ' record (name / selfSlot / zone / finalized), the 4-operand leg's first alias row.
+link ground u.f4 + add4  # bug pass unit 3: the four-operand `+` (wasm_builder.vs type-section-many; MEASURED as the carried pair's first trip past the root call)
+link ground u.f5 + add5  # bug pass unit 3: the five-operand `+`
+link ground u.f3 range range3  # F9 unit 3c batch 4
+link ground u.f3 js/kr.runtime_cas_BANG kcas  # wave 9 tail F9 unit 1b: swap!'s CAS (`--sites u.f3`: runtime_cas_BANG <- -swap-loop!)
+link ground u.f3 vs.jit.runtime-abi/mb-set-func-multimax wbsfmm
+link ground u.f3 vs.analyzer/object-assign objasg
+link ground u.f3 vs.analyzer/set-property setprop
+link ground u.f3 + add3  # bug pass unit 3: the three-operand `+`
+link ground u.f3 subs sub2  # bug pass unit 2 (2026-09-18): the three-operand `(subs s start end)` sites of the emitter (`(subs nm 0 2)` / `(subs nm 0 1)` in the interop-name arm, `(subs s 0 (-vcount p))` in its starts-with helper) = JS substring(start, end): $sub2, the same clamped twin.
+link ground u.f3 vs.reader/cursor-slice csl CUR
+link ground u.f3 vs.reader/attach-loc al
+link ground u.f3 vs.reader/vs-apply-tag vat  # vs-apply-tag ($vat): custom readers ≡ none by the opts invariant; uuid + default (tagged-literal) answer in-module; #inst and #js trap IN-ARM (NEEDS-NEW-BLOCK: no slab inst rep, no slab meta rep — the wat header carries the measurements). Cursor-CID + string-tag guarded in-arm.
+link ground u.f3 vs.ir/type-def-get tdget
+link ground u.f3 vs.ir/__vs-irFnCreate irfncreate
+link ground u.f3 vs.jit-wasm/mb-set-remap wbsrm
+link ground u.f3 vs.kernel-collections/node-field kncnf
+link ground u.f3 vs.knc/formNth kncfn
+link ground u.f3 vs.kernel-collections/form-nth kncfn
+link ground u.f3 vs.core/hash-map-get-arm k7hmget
+link ground u.f3 vs.core/__vs-setGetArm k7hmget  # F9 unit 3c: a knc set IS a map root (the flag at +517) whose values are its members
+link ground u.f3 vs.core/vector-nth-arm k7vnth3
+link ground u.f3 vector k9vec3  # ---- end wave-8 lane K2 unit 5 ------------------------------------- ---- wave-9 lane C9 unit 1 ----------------------------------------- `vector` at its 3-operand spelling. The member and alias passes have no candidate for it on this pair: -c2-vector0/1/2/4 exist and no -c2-vector3, and vs.core/vs-vector is the rest-ABI member (ONE packed operand -- dropped by the leg-arity filter here, refused by the sigfence where the arity matches), so the ONE live site (vs.core/smoke-d, core.vs:1564) host-legged and tripped the core entry. $k9vec3 = vec_create + vec_conj_off x3 (the $k7f2ip rep; the program-runtime.wat header carries the measurements). GROUND rows are applied before the member and alias passes, so a -c2-vector3 member on a later pair is skipped for this leg, never an ambiguity.
+link ground h.g length slen 0  # ---- end wave-9 lane C9 unit 1 ------------------------------------- h.* string-method arms: receiver guarded by string_is_string in the dispatch — non-string receivers keep the host leg (F3 kills the import emit-side; these arms make the READER path hostless).  `name` is the ONE h.* arm whose receiver is NOT a string, so it takes `{pos:[0]}` and NOT the legacy numeric spec (which expands to pos+str and would decline every keyword). Wave 9 Act 1 lane I9 unit 1 (2026-09-10): the twin is $hgnm, receiver-POLYMORPHIC over the classes the census measures at the `name` sites (--sites h.g: 10 callers) — a KEYWORD block ($kwnm: the reader / analyzer-scope receivers, every one `__vs-isKeyword`-guarded), an ANODE block's `name` str slot by typekey (the ir stage's analyzed node: vs-emit-ns ir.vs:328 / vs-emit-js-var :331), a STRING-keyed 'map ' block's "name" entry (the slab JS-object rep), nil for a string receiver (a JS string has no `.name`); handles and every other class TRAP in-arm (F1-T4, the wall moved one frame). There is no typekey guard TERM to decline on (guardTerms is {pos,str,nil} only), so the class tests live in the twin. The `pos` guard stays, and wave 9 lane I9 unit 1 (2026-09-11) adds the SECOND `name` row beside it — `$hgnil`, guarded `{nil:[0]}` — so the nil receiver is answered in-module instead of declining to the host leg. It CORRECTS this block's earlier reading ("a nil receiver is a JS TypeError, so it DECLINES … not an arm gap"): that was never measured, and it is wrong for every live `name` site. All 10 callers the census names read `.-name` off a plain local/param, jit.vs `_needsPropOrGet` answers TRUE for an IRLocal target, and `$.propOrGet`'s body is `((t == null) ? null : …)` (runtime_host_boot_artifact.mjs:765) — so the Node leg answers NIL, not a throw, and the trap was the divergence. The program-runtime.wat header above $hgnil carries the full receipt. The SECOND `length` arm (flen) sits BEHIND slen in table order, so a string receiver keeps the byte-length twin and the form/T_VEC receivers (__vs-oddLen / vs-cond-select / vs-replace-percent) get the count/vec_count twin — same armed NAME, wider receiver domain.  `readCond` rests on the OPTS INVARIANT (the program-runtime.wat header above $cursorp): every cursor this artifact can mint is the default-opts cursor ($mkr/$mkra trap non-nil opts; the CURSOR block has no opts field — kernel runtime.vs:874-907), so readCond ≡ "preserve" exactly as the JS leg defaults it (reader_host.vs:222). The receiver guard is the pinned CURSOR CID, in-arm ($kwnm's discipline — guardTerms has no CID term); a non-cursor receiver TRAPS, one frame past where it walled before. When a slab opts rep lands and $mkr's trap falls, this arm must be revisited in the same change (the fence is written at both sites).
+link ground h.g length flen pos=0
+link ground h.g name hgnm pos=0
+link ground h.g name hgnil nil=0
+link ground h.g ns hgns pos=0  # wave 9 Act 1, the closing batch: the `ns` property read (9 live analyzer.vs sites) — $hgns is $hgnm's sibling for the ns key (string -> nil, keyword -> $kwns, map -> mg_lookup "ns", else nil); a nil receiver rides $hgnil.
+link ground h.g ns hgnil nil=0
+link ground h.g meta hgmeta pos=0  # wave 9 Act 1 lane I9 (2026-09-14): the ir entry's whole roster — see the I9 block in program-runtime.wat
+link ground h.g form hgform pos=0
+link ground h.g structPath hgstructp pos=0
+link ground h.g k hgk pos=0
+link ground h.g v hgv pos=0
+link ground h.g fields hgfields pos=0
+link ground h.g op hgop pos=0  # ── wave 9 Act 1 (2026-09-13): the ANODE property family ───────── Armed in the order execution demanded them: with the u.mn map guard fixed the ir stage ran into `op`, then `nameId`, then `init` — each a `TRIP!<name> <- TRIP-DISPATCH <- HOST-LEG!host.property-get`. Rather than chase them one per re-cut, the whole family is generated from kernel_collections.vs's ANODE shape table: one arm per field name, dispatching on the receiver's typekey to that shape's slot index (see the header over $hgop / the $hgf* block in program-runtime.wat). `aux` and `metamap` fields are NOT armed — their slot holds 0 and the value lives in a side table — so quote/form, ns/context and def/meta still cross.
+link ground h.g nameId hgnameid pos=0
+link ground h.g loc nilany pos=0  # `loc` — the analyzed node's source position, and nil is the ESTABLISHED in-module answer, not a shortcut: this pair already decides it at `['vs.analyzer/__vs-extractLoc', 'loc0']` ("no position is recorded in-module (the hostless reader runs with opts nil)"). Its only consumer GUARDS on it — `vs-record-ir-pos` is `(let [loc (.-loc analyzed)] (if (and loc …) … nil))` (ir.vs:709) — so a nil loc skips source-map recording, which is precisely what a hostless run with no recorded positions should do. Measured as the corpus-wide ir crossing (9 of 10 files: `ir TRIPS loc`).
+link ground h.g args hgf0 pos=0
+link ground h.g arities hgf1 pos=0
+link ground h.g bind hgf2 pos=0
+link ground h.g bindSlot hgf3 pos=0
+link ground h.g bindings hgf4 pos=0
+link ground h.g body hgf5 pos=0
+link ground h.g budget hgf6 pos=0
+link ground h.g catches hgf7 pos=0
+link ground h.g class hgf8 pos=0
+link ground h.g closedOver hgf9 pos=0
+link ground h.g defName hgf10 pos=0
+link ground h.g else hgf11 pos=0
+link ground h.g expr hgf12 pos=0
+link ground h.g finalized hgf13 pos=0
+link ground h.g finally hgf14 pos=0
+link ground h.g fn hgf15 pos=0
+link ground h.g forms hgf16 pos=0
+link ground h.g id hgf17 pos=0
+link ground h.g init hgf18 pos=0
+link ground h.g items hgf19 pos=0
+link ground h.g keys hgf20 pos=0
+link ground h.g method hgf21 pos=0
+link ground h.g multi hgf22 pos=0
+link ground h.g params hgf23 pos=0
+link ground h.g prop hgf24 pos=0
+link ground h.g rest hgf25 pos=0
+link ground h.g selfSlot hgf26 pos=0
+link ground h.g slot hgf27 pos=0
+link ground h.g target hgf28 pos=0
+link ground h.g template hgf29 pos=0
+link ground h.g test hgf30 pos=0
+link ground h.g then hgf31 pos=0
+link ground h.g type hgf32 pos=0
+link ground h.g val hgf33 pos=0
+link ground h.g vals hgf34 pos=0
+link ground h.g value hgf35 pos=0
+link ground h.g variadic hgf36 pos=0
+link ground h.g zone hgf37 pos=0
+link ground h.g _wbSlab hgwbslab pos=0  # ── wave-9 Act 2, lane E9 r4 (2026-09-15): the module byte store's RECORD ── The 47 fields jit_wasm.vs reads off the mb (`(.-_x mb)`), each an arm generated from the 'WBUF' shape table at the head of the $hgwb* block in program-runtime.wat (the unit-3 ANODE precedent, 9ae5123fb): the receiver is guarded to the record's typekey and the SLOT IS HANDED BACK RAW — 0 (nil) or the slab offset the writer stored (a box_i32 for an int field, BOOL_TRUE for a set flag, a 'WBMP'/'WBST' block for a collection field). `_wbSlab` is the .vs twins' rep discriminator (BOOL_TRUE for the record, 0 for anything else — total); `_wbLen` the boxed length.
+link ground h.g _wbSlab hgnil nil=0
+link ground h.g _wbLen hgwblen pos=0
+link ground h.g _anodeCtorFi hgwb0 pos=0
+link ground h.g _applyArrFi hgwb1 pos=0
+link ground h.g _applyBase hgwb2 pos=0
+link ground h.g _arityType hgwb3 pos=0
+link ground h.g _boolBox hgwb4 pos=0
+link ground h.g _boxBoolFi hgwb5 pos=0
+link ground h.g _boxNilFi hgwb6 pos=0
+link ground h.g _collBase hgwb7 pos=0
+link ground h.g _constEnv hgwb8 pos=0
+link ground h.g _coreNameFi hgwb9 pos=0
+link ground h.g _defStoreFuncIdx hgwb10 pos=0
+link ground h.g _eqFuncidx hgwb11 pos=0
+link ground h.g _fnCtorFi hgwb12 pos=0
+link ground h.g _fnTableEnv hgwb13 pos=0
+link ground h.g _funcMultiMax hgwb14 pos=0
+link ground h.g _funcrefParamSlots hgwb15 pos=0
+link ground h.g _hostAbi hgwb16 pos=0
+link ground h.g _hostCallAbi hgwb17 pos=0
+link ground h.g _kernelFrame hgwb18 pos=0
+link ground h.g _mcnFi hgwb19 pos=0
+link ground h.g _mkcloFi hgwb20 pos=0
+link ground h.g _multiArity hgwb21 pos=0
+link ground h.g _multiMaxArity hgwb22 pos=0
+link ground h.g _numboxScratch hgwb23 pos=0
+link ground h.g _objmodelArmFi hgwb24 pos=0
+link ground h.g _pcFi hgwb25 pos=0
+link ground h.g _r1Fi hgwb26 pos=0
+link ground h.g _readerBase hgwb27 pos=0
+link ground h.g _readerCtorFi hgwb28 pos=0
+link ground h.g _recurCounterFrame hgwb29 pos=0
+link ground h.g _refslotNilNorm hgwb30 pos=0
+link ground h.g _scanActive hgwb31 pos=0
+link ground h.g _scanBase hgwb32 pos=0
+link ground h.g _selfFuncidx hgwb33 pos=0
+link ground h.g _selfSlot hgwb34 pos=0
+link ground h.g _slabFormFi hgwb35 pos=0
+link ground h.g _slotFnEnv hgwb36 pos=0
+link ground h.g _slotRemap hgwb37 pos=0
+link ground h.g _strFi hgwb38 pos=0
+link ground h.g _strFrame hgwb39 pos=0
+link ground h.g _symsliceFi hgwb40 pos=0
+link ground h.g _uniCall hgwb41 pos=0
+link ground h.g _uninternFi hgwb42 pos=0
+link ground h.g _wbBridgeBase hgwb43 pos=0
+link ground h.g _wbFrame hgwb44 pos=0
+link ground h.g _wcallFi hgwb45 pos=0
+link ground h.g _whpFrame hgwb46 pos=0
+link ground h.g _selfNameOff hgwb47 pos=0  # UNIT 37 (2026-09-20): 'WBUF' slot 49, appended; read in .vs through __vs-frameSlotOff
+link ground h.g _w39ParamEnvFn hgwb48 pos=0
+link ground h.g _w39ParamEnv hgwb49 pos=0  # U39 (2026-09-20): 'WBUF' slots 50..53, the per-member memo
+link ground h.g _w39PairsFn hgwb50 pos=0
+link ground h.g _w39Pairs hgwb51 pos=0
+link ground h.g _slabLeg hgtrue pos=0  # ── wave-9 Act 2, lane E9 r5 unit 3 (2026-09-15): the accessor twins' LEG DISCRIMINATOR ── `(.-_slabLeg :slab)` (jit_wasm.vs -slab-leg?): BOOL_TRUE for any receiver on this leg, an absent property on the JS leg (E9 r4's `_wbSlab` idiom). Inert until a bake interns the name.
+link ground h.g _slabLeg hgnil nil=0
+link ground h.g _defName hgdefname pos=0  # ── end wave-9 Act 2, lane E9 r4 (h.g) ── class 2: the opts record's three flag/field reads (a nil opts answers nil, as the Node leg)
+link ground h.g _defName hgnil nil=0
+link ground h.g _structPath hgstructpath pos=0
+link ground h.g _structPath hgnil nil=0
+link ground h.g allowUnresolved hgallowunres pos=0
+link ground h.g allowUnresolved hgnil nil=0
+link ground h.g macros nilany pos=0  # the ns context's `.macros` registry: nil hostless (no user macros); nil receiver -> hgnil
+link ground h.g macros hgnil nil=0
+link ground h.g readCond rcnd pos=0
+link ground h.g _meta fmeta pos=0  # A1 meta rep: `_meta` on a slab form (its table entry or nil), and the analyzer's meta-object property reads (`.-doc/.-pure/.-impure`) over the STRING-keyed meta object; a nil receiver traps in-arm.
+link ground h.g doc mgdoc pos=0
+link ground h.g pure mgpure pos=0
+link ground h.g impure mgimpure pos=0
+link ground h.c0 toLowerCase tlc 0  # Wave 9 Act 2, lane E9 r6 unit 4 (2026-09-15): the whp frames spell core's `count` / `nth` as METHOD legs (jit_wasm.vs w3-coreop-funcidx: count -> 8, nth -> 10; the h.c0 / h.c1 imports, receiver first) — MEASURED `--source-sites` on the collated tip: `count[h.c0+u.f1](99)` · `nth[h.c1+u.f2](234)`, the h legs UNARMED. The arms are the u-leg twins over the receiver ($cnt / $fnth), which now read the builder handle too.
+link ground h.c0 count hccnt 0
+link ground h.c1 charCodeAt cca 0
+link ground h.c1 indexOf iof 0
+link ground h.c1 nth hcnth 0
+link ground h.c1 get nil2 nil=0  # class 2: `(.get m k)` on a NIL map — __vs-nsMacroGet's registry read (hostless there are no user macros: nil, the Node leg's miss) and macros.vs -cache-get's cold cache.
+link ground h.c1 includes incl 0
+link ground h.c1 substring sub1 0
+link ground h.c1 startsWith stw 0
+link ground h.c1 slice slc SLICE_RECV
+link ground h.c1 charAt charat 0  # char1∘cca (R3 unit 2026-08-28 — the j-json-escape-str wall)
+link ground h.c1 endsWith edw 0  # the analyzer+jit string rows (wave 5b lane 1 unit 2): analyzer.vs:3339 `(.endsWith nm ".")`, jit.vs:543 `(.lastIndexOf name "/")`. Not reader-reachable — parity by direct invocation (v_f1_grounding_lane_parity).
+link ground h.c1 lastIndexOf liof 0
+link ground h.c2 substring sub2 0
+link ground h.c2 slice slc2 SLICE_RECV  # analyzer.vs:3341 `(.slice nm 0 -1)` / :3745 `(.slice key-name 0 dot-idx)`; jit.vs:3432 `(.replace result "~{}" emitted)` — a STRING needle, the replacement expanded by GetSubstitution in-arm (program-runtime.wat $rpl1).
+link ground h.c2 replace rpl1 0
+link guard CUR pos=1  # u.fN locals: 0 = interned name, 1..P-1 = the call's operands. operand 1 is a slab cursor
+link guard SLICE_RECV pos=0  # wave 9 A9-post: the two `slice` rows take a POSITIVE receiver and NO `str` term. The legacy numeric spec (`0` == {pos:[0], str:[0]}) declined every non-string receiver to the host leg, which is exactly the crossing the analyze entry names on the bake-#5 pair: `.slice` on a FORM the expander built (vs.macros/form-tail), not on a string. The arm itself now splits the receiver ($seq_is, program-runtime.wat) — STRING to the byte paths, FORM / kernel T_VEC to the T_VEC tail, every other class a trap — so the decline belongs IN the arm, where the classes are known, and not in a dispatch term that cannot tell a form from a float. receiver split in-arm
+link guard RDR_CTOR pos=1,str=1,nil=2  # WAVE 9 LANE R9 (2026-09-13) — WHY THIS GUARD STAYS EXACTLY AS IT IS, and why the nil-protocol row it declines is NOT an arm gap. The terminal's read entry reports `TRIPS read vs.reader/read-string-all -> vs.reader/ make-reader-all`, and the crossing is THIS guard declining operand 1. Measured three ways on the armed cut (--named-traps --z3e-clo-remove --z4-map-arms --z4-map-remove), not inferred from this file: 1. THE EMITTED DISPATCH, read back from the cut's own bytes (wabt toText): `local.get $p0 / i32.const 16871440 / i32.eq` — and 16871440 decodes, from the cut's DATA SEGMENTS, as the interned slab string "vs.reader/make-reader-all" — then `local.get $p1 / i32.const 0 / i32.gt_s`, `call string_is_string`, `local.get $p2 / i32.eqz`, `call $program/mkra`. The nil protocol passes 0 for every operand, so the FIRST term (0 > 0) is false, the `if` never opens, and the chain falls through to the kept u.f2 import. 2. SAME CUT, SAME STUBS, ONE OPERAND CHANGED: --invoke vs.reader/read-string-all 0 0        -> TRIP!vs.reader/make-reader-all --invoke vs.reader/read-string-all 16871440 0 -> 18940128, rc=0 The arm exists and fires; the nil operand is the only thing declining. 3. THE ANSWER IS REAL, not empty-but-green: 18940128 is a kernel VEC (0x55555555) of COUNT 1 whose one element is the slab symbol marker "\x01vs.reader\x00make-reader-all" (decoded under Node WASI on an --own-memory cut of the same flags). WIDENING THE GUARD TO ADMIT NIL WOULD BE A FAKE GREEN. The Node leg's answer for a nil operand, MEASURED (reader_host_boot_artifact readerBaseCreate(null, null)): an object with input=null, _bytes=undefined, pos 0 / line 1 / col 1, readCond "preserve" — the ctor does NOT throw. The first cursor op the read spine runs on that object does: runtime_host c5_cursorAtEndQ -> "TypeError: Cannot read properties of null (reading 'length')", c5_cursorPeekByte the same (controls on "(a)": false / 40). So `read-string-all(nil, nil)` THROWS on the Node leg, and no value $mkra can answer for a nil input is both Node-leg parity AND hostless: • a cursor over "" -> the hostless entry answers an EMPTY VECTOR where the Node leg raises — the same empty-but-green failure 19cc9d98b removed from the analyze stage and 579eadbf0 refused for `name`; • nil -> the trip only moves one frame, to vs.reader/cursor-at-end?, whose CUR {pos:[1]} guard declines a nil cursor too (read from the GROUND table below, not run), and it is not the Node leg's answer; • an in-arm trap ($hgnil's loud-trap discipline) -> the row reads OTHER, not HOSTLESS, and diverges from the ctor's non-throwing answer anyway. So the OPERAND was the defect, and it is fixed at the row that produces the measurement: scripts/z-selfcompile-wasmtime now resolves a real slab STRING from the pair's manifest (plus the cut's internRepair remap) and hands it to `vs.reader/read-string-all`, which then executes the whole read spine hostless instead of dying here. This guard is unchanged and stays unchanged: it is correct, and widening it was the fake green. make-reader(-all): slab string + nil opts
+link leg h.E host.value-equals
+link leg h.T host.truthy
+link leg h.V host.var-or-fn-value
+link leg h.W host.apply-value-1
+link leg h.Y host.spread-apply
+link leg h.c0 host.method-call-0
+link leg h.c1 host.method-call-1
+link leg h.c2 host.method-call-2
+link leg h.g host.property-get
+link leg h.n0 host.construct-0
+link leg h.n1 host.construct-1
+link leg h.n2 host.construct-2
+link leg u.f0 utility.call-by-name-0
+link leg u.f1 utility.call-by-name-1
+link leg u.f2 utility.call-by-name-2
+link leg u.f3 utility.call-by-name-3
+link leg u.f4 utility.call-by-name-4
+link leg u.f5 utility.call-by-name-5
+link leg u.f6 utility.call-by-name-6
+link leg u.f7 utility.call-by-name-7
+link leg u.f8 utility.call-by-name-8
+link leg u.tr utility.truthy
+link leg u.W0 utility.apply-value-0
+link leg u.W1 utility.apply-value-1
+link leg u.W2 utility.apply-value-2
+link leg u.W3 utility.apply-value-3
+link leg u.C0 utility.closure-0
+link leg u.C1 utility.closure-1
+link leg u.C2 utility.closure-2
+link leg u.C3 utility.closure-3
+link leg u.C4 utility.closure-4
+link leg u.m1 utility.map-member
+link leg u.mc utility.map-member-captured
+link leg u.mn utility.map-member-spliced
+link leg u.mp utility.map-property
+link leg u.pc utility.predicate-call
+link leg u.r1 utility.reduce
+link leg d.s def.set
+link leg r.bi runtime.box-i32
+link leg r.bf runtime.box-f64
+link leg r.bd runtime.box-dbl
+link leg r.u runtime.unbox-i32
+link leg r.bn runtime.box-nil
+link leg r.bb runtime.box-bool
+link leg ks.l1 runtime.ks-load8
+link leg ks.l2 runtime.ks-load16
+link leg ks.l4 runtime.ks-load32
+link leg ks.l8 runtime.ks-load64
+link leg ks.lf runtime.ks-load-f32
+link leg ks.ld runtime.ks-load-f64
+link leg ks.s1 runtime.ks-store8
+link leg ks.s2 runtime.ks-store16
+link leg ks.s4 runtime.ks-store32
+link leg ks.s8 runtime.ks-store64
+link leg ks.sf runtime.ks-store-f32
+link leg ks.sd runtime.ks-store-f64
+link leg ks.ee runtime.ks-enable-top
+link leg ks.ex runtime.ks-enable-refused
+link leg u.f0 0 byname
+link leg u.f1 1 byname
+link leg u.f2 2 byname
+link leg u.f3 3 byname
+link leg u.f4 4 byname
+link leg u.f5 5 byname
+link leg u.f6 6 byname
+link leg u.f7 7 byname
+link leg u.f8 8 byname
+link leg h.A 0 byname
+link leg h.B 1 byname
+link leg h.C 2 byname
+link leg h.D 3 byname
+link leg h.F 4 byname
+link leg h.G 5 byname
+link leg h.H 6 byname
+link leg h.I 7 byname
+link leg h.J 8 byname
+link leg u.d0 0 direct
+link leg u.d1 1 direct
+link leg u.d2 2 direct
+link leg u.d3 3 direct
+link leg u.d4 4 direct
+link leg u.d5 5 direct
+link leg u.d6 6 direct
+link leg u.d7 7 direct
+link leg u.d8 8 direct
+layout kernel
+minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

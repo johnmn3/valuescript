@@ -1,0 +1,37 @@
+vs-record 1
+name vs.core/prog--ns-map--1
+source src/vs/core.vs
+span sha256:d7138ba2c2dedd35ba90247aaf307fe7d9dc0c6ed153bb33a4a11d0eae26ebce 825
+module fn fn.wasm sha256:2be68a1b2c00fa655bb0c97cb98ca10a784db6fbcbb342fa255367a088958e95 2470 kind=1
+leaf fn 0 "vs.core/prog--the-ns--1"
+leaf fn 1 "vs.core/rt-ns-name"
+leaf fn 2 "clojure.core"
+leaf fn 3 "values-equal"
+leaf fn 4 " vs-core-map"
+leaf fn 5 "vs.core/rt-var-find"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/prog-h-core-names"
+leaf fn 8 "vs.core/rt-vcount"
+leaf fn 9 "vs.core/rt-map0"
+leaf fn 10 "vs.core/rt-seqat"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/rt-mksym2"
+leaf fn 13 "vs.core/rt-var-named"
+leaf fn 14 "vs.core/rt-passoc"
+leaf fn 15 "vs.core/rt-var-set!"
+leaf fn 16 "vs.core/prog--ns-refers--1"
+leaf fn 17 "vs.core/prog-h-default-imports"
+leaf fn 18 "vs.core/prog-h-ns-db"
+leaf fn 19 "nss"
+leaf fn 20 "vs.core/-c2-get3"
+leaf fn 21 "unmapped"
+leaf fn 22 "vs.core/rt-map?"
+leaf fn 23 "vs.core/rt-items"
+leaf fn 24 "vs.core/rt-state-fcount"
+leaf fn 25 "vs.core/prog--contains?--2"
+leaf fn 26 "interns"
+inline vs.core/prog-h-core-map
+inline vs.core/prog-h-ns-get
+inline vs.core/prog-h-ns-of
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

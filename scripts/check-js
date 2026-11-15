@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# check-js — the JavaScript the tree may hold, as one plain rule. This replaces the js-census and its per-file
+# registry (vs/.js-allowlist, retired 2026-10-19): the rule is permanent, the registry was port-era apparatus.
+#
+# A tracked file is JavaScript when its name ends .js, .mjs or .cjs, or when it has no extension and its first
+# line is a node shebang — an extensionless launcher is JavaScript too (the census globbed extensions only and
+# never saw vs/bin/vs). JavaScript may live only:
+#
+#   vs/bin/                the CLI's Node entry shims (valuescript.js and the extensionless vs that loads it)
+#   vs/bench/              the bench program: its harness and the JavaScript comparison entries VS is measured against
+#   vs/term/hosts/         the terminal layer's Node and browser hosts (2026-10-03: Node and a browser
+#                          run only JavaScript and wasm; each host is platform calls only)
+#   vs/hosts/cloudflare/   the Cloudflare Worker / Durable Object hosts (2026-10-12: "we need a JS
+#                          wrapper for the Worker and DO hosts ... That's part of the port")
+#   vs/wasm-threads/       the Node mesh host (2026-10-12: "For node, we can use JS")
+#   scripts/               the parent repository's build and operations tooling
+#   atom-broker/scripts/   the same, moved under atom-broker/ by the repo-split preparation (f8cfdb0dd's line)
+#   aegis/                 host wrappers over JavaScript libraries (the bb.js prover: bb.js is a JS library)
+#   atom-broker/aegis/     the same, moved under atom-broker/ by the repo-split preparation
+#   a test directory       a path segment named test, tests or test-browser, at any depth: test drivers, which
+#                          must run in a real JS host to exercise the wasm kernels and the hosts
+#   a vendor directory     a path segment named vendor, _vendor or node_modules: third-party code, as a class
+#   demo.mjs               the parent repository's demo driver (a named root file)
+#   playwright.config.js   the parent repository's Playwright configuration (a named root file)
+#
+# eve/ is not counted: a private working copy of the public eve repository, kept here until it moves there
+# (2026-10-16). Everything else fails — in particular any JavaScript under vs/src/, any generated
+# JavaScript committed beside its source (*_boot_artifact.mjs, *.vs.js and their kin land beside sources, which
+# no row above admits), and any JavaScript in a directory this list does not name. Adding a directory to the
+# list is a decision its commit explains. There is no per-file registry, and nothing in the rule is lowered
+# when the tree shrinks.
+#
+# The js/ interop text inside .vs sources is not this check's subject: the names a program may spell are gated
+# from the serving sources by scripts/check-js-roster (gate battery gate 15), and the shipped artifacts' import
+# surface by scripts/check-imports (gate 3).
+#
+#   scripts/check-js        the rule over the tracked working tree. Exit 0 OK · 1 FAILED, one line per file
+#                           the rule does not admit, then the summary line.
+set -uo pipefail
+# A pre-commit hook exports GIT_DIR (and GIT_INDEX_FILE) without GIT_WORK_TREE: git then takes the current
+# directory for the work tree's top and every pathspec measures the wrong tree (the census this replaces was
+# vacuous for every worktree commit that way, 2026-10-03). Drop the hook's git environment and resolve the
+# repository that holds this script.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX
+VSROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO="$(git -C "$VSROOT" rev-parse --show-toplevel)" || exit 2
+cd "$REPO"
+
+total=0
+violations=0
+while IFS= read -r f; do
+  case "$f" in eve/*) continue ;; esac
+  is_js=0
+  case "$f" in *.js|*.mjs|*.cjs) is_js=1 ;; esac
+  if [ "$is_js" -eq 0 ]; then
+    base="${f##*/}"
+    case "$base" in
+      *.*) ;;
+      *) head -n 1 -- "$f" 2>/dev/null | grep -qE '^#!.*node' && is_js=1 ;;
+    esac
+  fi
+  [ "$is_js" -eq 1 ] || continue
+  total=$((total + 1))
+  admitted=0
+  case "/$f" in
+    */vendor/*|*/_vendor/*|*/node_modules/*) admitted=1 ;;
+    */test/*|*/tests/*|*/test-browser/*)    admitted=1 ;;
+  esac
+  case "$f" in
+    vs/bin/*|vs/bench/*|vs/term/hosts/*|vs/hosts/cloudflare/*|vs/wasm-threads/*) admitted=1 ;;
+    scripts/*|aegis/*|atom-broker/scripts/*|atom-broker/aegis/*)                 admitted=1 ;;
+    demo.mjs|playwright.config.js)                                               admitted=1 ;;
+  esac
+  if [ "$admitted" -eq 0 ]; then
+    echo "  NOT-ADMITTED $f" >&2
+    violations=$((violations + 1))
+  fi
+done < <(git ls-files)
+
+# Tripwire: git tracks JavaScript but the check counted none = a broken measurement, never a shrink.
+ext_count="$(git ls-files -- ':(glob)**/*.js' ':(glob)**/*.mjs' ':(glob)**/*.cjs' ':(exclude,glob)eve/**' | wc -l | tr -d ' ')"
+if [ "$ext_count" -gt 0 ] && [ "$total" -eq 0 ]; then
+  echo "CHECK-JS: git tracks $ext_count JavaScript files but the check counted none — a broken measurement (GIT_DIR / GIT_WORK_TREE?), not a shrink -> FAILED" >&2
+  exit 1
+fi
+
+if [ "$violations" -eq 0 ]; then
+  echo "CHECK-JS: js-files=$total all admitted -> OK"
+  exit 0
+fi
+echo "CHECK-JS: js-files=$total violations=$violations -> FAILED (JavaScript outside the directories the rule admits)" >&2
+exit 1

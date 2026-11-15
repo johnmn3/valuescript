@@ -1,0 +1,11 @@
+-
+<
+=
+polymorphic-count
+polymorphic-nth
+vs.analyzer/make-do-node
+vs.analyzer/make-literal-node
+vs.analyzer/vs-analyze
+vs.analyzer/vs-analyze-stmts
+vs.analyzer/vs-child-opts
+vs.macros/defn-core

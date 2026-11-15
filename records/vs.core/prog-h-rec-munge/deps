@@ -1,0 +1,8 @@
++
+=
+vs.core/rt-scat
+vs.core/rt-ssub
+vs.core/rt-ssub-r
+vs.core/rt-str-byte?
+vs.core/rt-strlen-gt?
+vs.macros/defn-core

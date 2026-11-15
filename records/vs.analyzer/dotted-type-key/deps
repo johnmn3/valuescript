@@ -1,0 +1,11 @@
++
+-
+<
+=
+str
+string-length
+string-starts-with?
+subs
+vs.analyzer/underscores-to-dashes
+vs.macros/defn-core
+vs.macros/or-core

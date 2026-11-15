@@ -1,0 +1,4 @@
+vs.core/prog-h-agent-cast
+vs.core/prog-h-agent-restart
+vs.core/rt-atom-peek
+vs.macros/defn-core

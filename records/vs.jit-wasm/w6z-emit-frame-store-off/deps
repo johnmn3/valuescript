@@ -1,0 +1,9 @@
+vs.jit-wasm/w5-i32-scratch
+vs.jit-wasm/w6-emit-host-operand
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-load
+vs.jit.wasm-builder/i32-mul
+vs.jit.wasm-builder/i32-ne
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/local-tee
+vs.macros/defn-core

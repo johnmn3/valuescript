@@ -1,0 +1,11 @@
+<
+=
+vs.core/num-long
+vs.core/prog-h-fmt-biginteger-hash
+vs.core/prog-h-fmt-digits-le?
+vs.core/prog-h-fmt-long-hash
+vs.core/rt-ssub-r
+vs.core/rt-str-byte?
+vs.core/rt-str1
+vs.core/rt-strlen
+vs.macros/defn-core

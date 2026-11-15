@@ -1,0 +1,13 @@
+<=
+=
+>=
+nil?
+vs.jit-wasm/-u5-strget
+vs.jit-wasm/-u5-strip-dot
+vs.jit-wasm/interop-arg
+vs.jit-wasm/interop-argc
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-interop-kind
+vs.jit-wasm/ir-interop-target
+vs.jit-wasm/w6-call-pure?
+vs.macros/defn-core

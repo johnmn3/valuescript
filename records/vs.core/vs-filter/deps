@@ -1,0 +1,7 @@
+vs.core/async-iterable?
+vs.core/filter-async
+vs.core/filter-transducer
+vs.core/undefined?
+vs.core/vs-_asIFn
+vs.core/vs-filter-lazy
+vs.macros/defn-core

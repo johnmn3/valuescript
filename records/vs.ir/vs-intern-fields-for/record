@@ -1,0 +1,17 @@
+vs-record 1
+name vs.ir/vs-intern-fields-for
+source src/vs/ir.vs
+span sha256:32aaedc0e6d1fbf6f5de021816d1dd2aeef12fff758392420ded96ac17b501a2 321
+module fn fn.wasm sha256:174f856db737fcf23bf736ec1c549da4c1ce4182fd7b7d18fa98590a198de949 1035 kind=1
+leaf fn 0 "IRNs"
+leaf fn 1 "values-equal"
+leaf fn 2 "nameId"
+leaf fn 3 "IRDef"
+leaf fn 4 "IRSymRef"
+leaf fn 5 "internId"
+leaf fn 6 "IRVarRef"
+leaf fn 7 "IRInterop"
+leaf fn 8 "IRNew"
+leaf fn 9 "classId"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

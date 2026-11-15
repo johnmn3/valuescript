@@ -1,0 +1,27 @@
+vs-record 1
+name vs.jit-wasm/w9-map-plain-kind
+source src/vs/jit_wasm.vs
+span sha256:faf9f8ce8a45bdeea40b1f80aa2d98db01d4609e181e4ba6412f1b0c4fec2406 964
+module fn fn.wasm sha256:62b3ddff940bc017eeb5defaa42ab9b71cdd9d1ddd9df3806cd2065b7c0cc9ba 5070 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "fn"
+leaf fn 6 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 7 ""
+leaf fn 8 "args"
+leaf fn 9 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 10 "slot"
+leaf fn 11 "kind"
+leaf fn 12 "target"
+leaf fn 13 "nameId"
+leaf fn 14 "vs.ir/vs-lookup-string"
+inline vs.jit-wasm/-u5-strget
+inline vs.jit-wasm/-wsrn
+inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-type-key
+inline vs.jit-wasm/w9-el?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

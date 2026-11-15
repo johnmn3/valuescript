@@ -1,0 +1,27 @@
+vs-record 1
+name vs.jit-wasm/w9e-w2-feed-unsafe?
+source src/vs/jit_wasm.vs
+span sha256:942bc7efadd37f14c47b7784ccb3573daa11e88854038c1993148374bb3fcf2a 855
+module fn fn.wasm sha256:e1bf7de639b1cff4a6c33638c4382ad59c387e0c504d502cf0cf6e2d6bee471b 6123 kind=1
+leaf fn 0 "vs.jit-wasm/w9e-w2-op-tail"
+leaf fn 1 "vs.jit-wasm/-ir-node-block?"
+leaf fn 2 "args"
+leaf fn 3 "vs.jit-wasm/-ir-slab-get"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 6 "inc"
+leaf fn 7 "dec"
+leaf fn 8 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "+"
+leaf fn 11 "-"
+leaf fn 12 "kind"
+leaf fn 13 "vs.jit-wasm/ir-get"
+leaf fn 14 "*"
+leaf fn 15 "/"
+inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/w9e-w2-args-of
+inline vs.jit-wasm/w9e-w2-int-lit?
+inline vs.jit-wasm/w9e-w2-local?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

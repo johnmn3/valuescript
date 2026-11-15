@@ -1,0 +1,4 @@
+bidi 2.1.6 — vendored unmodified for the CLJSJ proofs (docs/cljs-compat/design.md §7.1)
+
+source: https://repo.clojars.org/bidi/bidi/2.1.6/ (the release jar; only its .cljs / .cljc files are kept, byte for byte)
+license: The MIT License

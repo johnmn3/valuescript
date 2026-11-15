@@ -1,0 +1,13 @@
+>=
+vs.core/prog-h-ea-fill!
+vs.core/prog-h-ea-n
+vs.core/rt-acc-cat
+vs.core/rt-acc-sized
+vs.core/rt-arr-kind!
+vs.core/rt-atom-mark!
+vs.core/rt-atom-peek
+vs.core/rt-epoch-pin
+vs.core/rt-epoch-unpin
+vs.core/rt-map?
+vs.macros/defn-core
+vs.macros/when-core

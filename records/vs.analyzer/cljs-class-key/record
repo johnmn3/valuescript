@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/cljs-class-key
+source src/vs/analyzer.vs
+span sha256:1baec9b760006fc1b3b0daf0a737ee637c296c5724a7b6816f0dc0b80227530b 421
+module fn fn.wasm sha256:63fc223b54f6686d6442d6e1ba20da43162e6644a196af105bf698418862177e 1535 kind=1
+leaf fn 0 "vs.analyzer/cljs-dialect"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "vs."
+leaf fn 5 "js"
+leaf fn 6 "values-equal"
+leaf fn 7 "RegExp"
+leaf fn 8 "regexp"
+leaf fn 9 "cljs.core"
+leaf fn 10 "vs.analyzer/cljs-class-kind"
+leaf fn 11 "cljs.core."
+leaf fn 12 "--vs-new"
+leaf fn 13 "str"
+leaf fn 14 "vs.analyzer-scope/nsc-defs-has?"
+inline vs.analyzer/cljs-lowering?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

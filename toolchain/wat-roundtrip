@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# wat-roundtrip [<name>…] — the WAT → VS → WAT round trip of the five kernel WATs bake-cut assembles (default:
+# boot slab-io vars program-runtime closures; a name is the module's emitted WAT, <DSL_PORT_WORK>/<name>/dsl.wat, or a path to a
+# .wat inside vs/). Per WAT, two checks:
+#   BYTES     wat2wasm (--enable-threads --enable-exceptions, bake-cut's flags) assembles the round trip's text to the
+#             same bytes as the original WAT — the DSL carries everything the module is
+#   FIXPOINT  the round trip of the round trip's own text is that text, byte for byte
+# The round trip is vs.wasm.parse/wat->vs-raw then vs-to-wat's steps, run by toolchain/wat-roundtrip.vs one window of
+# funcs per process (the slab keeps everything a process allocates; the whole of boot.wat or program-runtime.wat
+# does not fit one): `plan` cuts the funcs into windows of WAT_RT_BUDGET bytes of func text (default 65536), each
+# window runs `fns` in a fresh process (WAT_RT_JOBS at a time, default 4), `preamble` and `exports` run once, and the
+# fragments are stitched as `(module <preamble> <window>… <exports>)` — vs-to-wat's own fragment seam.
+# Output: one `WAT-ROUNDTRIP <name>: …` line per WAT, then `WAT-ROUNDTRIP: <passed>/<total> …`; exit 0 iff all pass.
+# Work files in vs/.work/wat-roundtrip (WAT_RT_WORK). Needs wasmtime and wat2wasm (npm wabt 1.0.39) on PATH.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+work="${WAT_RT_WORK:-.work/wat-roundtrip}"
+budget="${WAT_RT_BUDGET:-65536}"
+jobs="${WAT_RT_JOBS:-4}"
+names=("$@")
+[ ${#names[@]} -gt 0 ] || names=(boot slab-io vars program-runtime closures)
+mkdir -p "$VS/$work"
+run() { wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$VS::/" "$VS/$work/wat-roundtrip.wasm" "$@"; }
+
+"$VS/bin/vs" compile "$VS/toolchain/wat-roundtrip.vs" -o "$VS/$work/wat-roundtrip.wasm" > "$VS/$work/compile.log" 2>&1 \
+  || { echo "WAT-ROUNDTRIP: FATAL compiling toolchain/wat-roundtrip.vs" >&2; tail -5 "$VS/$work/compile.log" >&2; exit 1; }
+
+# roundtrip <in (vs-relative)> <out (vs-relative)> <tag> — the windowed round trip of one WAT text
+roundtrip() {
+  local in="$1" out="$2" tag="$3" d="$work/$3"
+  rm -rf "${VS:?}/$d"; mkdir -p "$VS/$d"
+  run plan "$in" "$budget" > "$VS/$d/plan" 2> "$VS/$d/plan.err" || { echo "plan failed: $(tail -c 300 "$VS/$d/plan.err")"; return 1; }
+  grep '^W ' "$VS/$d/plan" | awk '{printf "%06d %s %s\n", NR, $2, $3}' > "$VS/$d/windows"
+  ( run preamble "$in" "$d/preamble" > "$VS/$d/preamble.log" 2>&1 || echo "preamble" > "$VS/$d/FAILED.preamble" ) &
+  ( run exports "$in" "$d/exports" > "$VS/$d/exports.log" 2>&1 || echo "exports" > "$VS/$d/FAILED.exports" ) &
+  wait
+  # each window: fns <in> <d>/w<k> <start> <n>, WAT_RT_JOBS at a time
+  VS="$VS" in="$in" d="$d" xargs -P "$jobs" -L 1 bash -c '
+    k="$0"; s="$1"; c="$2"
+    wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$VS::/" \
+      "$VS/'"$work"'/wat-roundtrip.wasm" fns "$in" "$d/w$k" "$s" "$c" > "$VS/$d/w$k.log" 2>&1 \
+      || echo "fns $s $c" > "$VS/$d/FAILED.w$k"' < "$VS/$d/windows"
+  if ls "$VS/$d"/FAILED.* > /dev/null 2>&1; then
+    local f; f="$(ls "$VS/$d"/FAILED.* | head -1)"
+    echo "$(cat "$f") failed: $(grep -m1 -E 'RUN-TRIP|trap|Error' "${f/FAILED./}.log" 2>/dev/null | cut -c1-300)"
+    return 1
+  fi
+  # stitch: (module <preamble> <window>… <exports>), single spaces, an empty fragment dropped
+  {
+    printf '(module'
+    for frag in "$VS/$d/preamble" $(awk -v d="$VS/$d" '{print d "/w" $1}' "$VS/$d/windows") "$VS/$d/exports"; do
+      [ -s "$frag" ] && { printf ' '; cat "$frag"; }
+    done
+    printf ')'
+  } > "$VS/$out"
+  echo "windows=$(wc -l < "$VS/$d/windows")"
+}
+
+pass=0 total=0
+for w in "${names[@]}"; do
+  total=$((total + 1))
+  # D10-39: a bare name is the module's EMITTED WAT (scripts/dsl-port-gate's <work>/<name>/dsl.wat — toolchain/dsl-emit,
+  # the text bake-cut assembles); the committed hand-WAT mirrors are deleted. A path to a .wat inside vs/ is read as given
+  case "$w" in *.wat) src="$w"; w="$(basename "$w" .wat)" ;; *) src="${DSL_PORT_WORK:-.work/dsl-port-gate}/$w/dsl.wat" ;; esac
+  [ -f "$VS/$src" ] || { echo "WAT-ROUNDTRIP $w: FAIL no emitted WAT at $src (run scripts/dsl-port-gate $w first)"; continue; }
+  t0=$(date +%s)
+  r1="$(roundtrip "$src" "$work/$w.rt.wat" "$w.1")" || { echo "WAT-ROUNDTRIP $w: FAIL round trip — $r1"; continue; }
+  wat2wasm --enable-threads --enable-exceptions "$VS/$src" -o "$VS/$work/$w.orig.wasm" 2> "$VS/$work/$w.orig.err" \
+    || { echo "WAT-ROUNDTRIP $w: FAIL the original does not assemble"; continue; }
+  if ! wat2wasm --enable-threads --enable-exceptions "$VS/$work/$w.rt.wat" -o "$VS/$work/$w.rt.wasm" 2> "$VS/$work/$w.rt.err"; then
+    echo "WAT-ROUNDTRIP $w: FAIL the round trip does not assemble — $(head -c 300 "$VS/$work/$w.rt.err")"; continue
+  fi
+  if cmp -s "$VS/$work/$w.orig.wasm" "$VS/$work/$w.rt.wasm"; then bytes=IDENTICAL; else bytes="DIFFER($(cmp "$VS/$work/$w.orig.wasm" "$VS/$work/$w.rt.wasm" | head -1 | sed 's/.*differ: //'))"; fi
+  r2="$(roundtrip "$work/$w.rt.wat" "$work/$w.rt2.wat" "$w.2")" || { echo "WAT-ROUNDTRIP $w: FAIL second round trip — $r2"; continue; }
+  if cmp -s "$VS/$work/$w.rt.wat" "$VS/$work/$w.rt2.wat"; then fix=FIXPOINT; else fix=NO-FIXPOINT; fi
+  verdict=FAIL; [ "$bytes" = IDENTICAL ] && [ "$fix" = FIXPOINT ] && { verdict=PASS; pass=$((pass + 1)); }
+  echo "WAT-ROUNDTRIP $w: $verdict bytes=$bytes text=$fix wasm=$(wc -c < "$VS/$work/$w.orig.wasm")B wat=$(wc -c < "$VS/$src")B->$(wc -c < "$VS/$work/$w.rt.wat")B $r1 secs=$(( $(date +%s) - t0 ))"
+done
+echo "WAT-ROUNDTRIP: $pass/$total (bytes identical and text at its fixpoint)"
+[ "$pass" = "$total" ]

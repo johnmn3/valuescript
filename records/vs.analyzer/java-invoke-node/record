@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/java-invoke-node
+source src/vs/analyzer.vs
+span sha256:b8ab8ba156f92b51c21c4f3d891f7d82463047ae7801f3b167544c83597c69ad 508
+module fn fn.wasm sha256:bd4f349015a177a8b93abc404a18f9e095da339f3062c829544256d380168f3b 1182 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/vs-child-opts"
+leaf fn 4 "vs.analyzer/vs-analyze"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.interop/invoke"
+leaf fn 7 "vs.analyzer/__vs-internId"
+leaf fn 8 "vs.analyzer-scope/form-vec-from-acc"
+inline vs.analyzer/form-vec
+inline vs.analyzer/vs-analyze-child
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

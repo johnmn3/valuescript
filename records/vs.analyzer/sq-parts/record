@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/sq-parts
+source src/vs/analyzer.vs
+span sha256:87852e8458b9fddd615889b9b7cc28d50c2a343918e58142ddde804419b3ae14 526
+module fn fn.wasm sha256:6e0afba5e6d4cea8eb359dd84fcac58163ce6262ba3e9a1e78116a2fc6448205 1864 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "unquote-splicing"
+leaf fn 5 "clojure.core"
+leaf fn 6 "list"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer/sq-expand"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-list"
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/sq-splice?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

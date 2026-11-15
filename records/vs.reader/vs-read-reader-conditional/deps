@@ -1,0 +1,12 @@
+=
+deref
+vs.macros/defn-core
+vs.macros/or-core
+vs.reader/cursor-advance-byte
+vs.reader/rc-mode
+vs.reader/vs-cond-read-select
+vs.reader/vs-cond-read-splice
+vs.reader/vs-cond-require-paren
+vs.reader/vs-cond-result
+vs.reader/vs-read-until
+vs.reader/vs-skip-whitespace

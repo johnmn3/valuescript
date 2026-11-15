@@ -1,0 +1,334 @@
+int	eval	0	42\n	
+int	e	0	42\n	
+int-neg	eval	0	-7\n	
+int-neg	e	0	-7\n	
+int-zero	eval	0	0\n	
+int-zero	e	0	0\n	
+float	eval	0	1.5\n	
+float	e	0	1.5\n	
+float-integral	eval	0	2.0\n	
+float-integral	e	0	2.0\n	
+float-neg	eval	0	-0.25\n	
+float-neg	e	0	-0.25\n	
+float-exp	eval	0	1000.0\n	
+float-exp	e	0	1000.0\n	
+float-pi	eval	0	3.141593\n	
+float-pi	e	0	3.141593\n	
+add	eval	0	3\n	
+add	e	0	3\n	
+sub	eval	0	5\n	
+sub	e	0	5\n	
+mul-float	eval	0	7.0\n	
+mul-float	e	0	7.0\n	
+div-exact	eval	0	2\n	
+div-exact	e	0	2\n	
+div-half	eval	0	0.5\n	
+div-half	e	0	0.5\n	
+div-third	eval	0	0.333333\n	
+div-third	e	0	0.333333\n	
+add-tenths	eval	0	0.3\n	
+add-tenths	e	0	0.3\n	
+add-mixed	eval	0	3.0\n	
+add-mixed	e	0	3.0\n	
+neg-unary	eval	0	-5\n	
+neg-unary	e	0	-5\n	
+lt	eval	0	true\n	
+lt	e	0	true\n	
+gt	eval	0	false\n	
+gt	e	0	false\n	
+le	eval	0	true\n	
+le	e	0	true\n	
+ge	eval	0	false\n	
+ge	e	0	false\n	
+mod	eval	0	1\n	
+mod	e	0	1\n	
+mod-neg	eval	0	-1\n	
+mod-neg	e	0	-1\n	
+rem-neg	eval	0	-1\n	
+rem-neg	e	0	-1\n	
+bit-and	eval	0	8\n	
+bit-and	e	0	8\n	
+bit-or	eval	0	14\n	
+bit-or	e	0	14\n	
+bit-xor	eval	0	6\n	
+bit-xor	e	0	6\n	
+shl	eval	0	16\n	
+shl	e	0	16\n	
+shr	eval	0	16\n	
+shr	e	0	16\n	
+ushr	eval	0	15\n	
+ushr	e	0	15\n	
+int-max	eval	0	2147483647\n	
+int-max	e	0	2147483647\n	
+int-overflow	eval	0	2147483648.0\n	
+int-overflow	e	0	2147483648.0\n	
+mul-float-int	eval	0	3.0\n	
+mul-float-int	e	0	3.0\n	
+big-literal	eval	0	100000000000.0\n	
+big-literal	e	0	100000000000.0\n	
+div-2.5	eval	0	2.5\n	
+div-2.5	e	0	2.5\n	
+nan	eval	0	##NaN\n	
+nan	e	0	##NaN\n	
+inf	eval	0	##Inf\n	
+inf	e	0	##Inf\n	
+neg-inf	eval	0	##-Inf\n	
+neg-inf	e	0	##-Inf\n	
+str	eval	0	hello\n	
+str	e	0	hello\n	
+str-space	eval	0	a b\n	
+str-space	e	0	a b\n	
+str-empty	eval	0	\n	
+str-empty	e	0		
+str-tab	eval	0	tab\there\n	
+str-tab	e	0	tab\there\n	
+str-quote	eval	0	quote"in\n	
+str-quote	e	0	quote"in\n	
+str-newline	eval	0	line1\nline2\n	
+str-newline	e	0	line1\nline2\n	
+str-utf8	eval	0	üñí\n	
+str-utf8	e	0	üñí\n	
+char	eval	0	a\n	
+char	e	0	a\n	
+kw	eval	0	:k\n	
+kw	e	0	:k\n	
+kw-ns	eval	0	:ns/k\n	
+kw-ns	e	0	:ns/k\n	
+quote-sym	eval	0	a\n	
+quote-sym	e	0	a\n	
+quote-sym-tick	eval	0	a\n	
+quote-sym-tick	e	0	a\n	
+quote-ns-sym	eval	0	ns/a\n	
+quote-ns-sym	e	0	ns/a\n	
+quote-list	eval	0	(1 2 3)\n	
+quote-list	e	0	(1 2 3)\n	
+nil	eval	0	nil\n	
+nil	e	0		
+true	eval	0	true\n	
+true	e	0	true\n	
+false	eval	0	false\n	
+false	e	0	false\n	
+if-nil	eval	0	2\n	
+if-nil	e	0	2\n	
+if-no-else	eval	0	nil\n	
+if-no-else	e	0		
+vec	eval	0	[1 2 3]\n	
+vec	e	0	[1 2 3]\n	
+vec-mixed	eval	0	[1 a :b nil true 1.5]\n	
+vec-mixed	e	0	[1 a :b nil true 1.5]\n	
+vec-empty	eval	0	[]\n	
+vec-empty	e	0	[]\n	
+map1	eval	0	{:a 1}\n	
+map1	e	0	{:a 1}\n	
+map2	eval	0	{:a 1 :b 2}\n	
+map2	e	0	{:a 1 :b 2}\n	
+map-empty	eval	0	{}\n	
+map-empty	e	0	{}\n	
+set1	eval	0	#{1}\n	
+set1	e	0	#{1}\n	
+set-empty	eval	0	#{}\n	
+set-empty	e	0	#{}\n	
+list-empty	eval	0	()\n	
+list-empty	e	0	()\n	
+list-quoted	eval	0	(1 a :b)\n	
+list-quoted	e	0	(1 a :b)\n	
+nested	eval	0	[[1 2] {:a [3]} #{:x}]\n	
+nested	e	0	[[1 2] {:a [3]} #{:x}]\n	
+map-nested	eval	0	{:a {:b c}}\n	
+map-nested	e	0	{:a {:b c}}\n	
+vec-eval	eval	0	[3 6]\n	
+vec-eval	e	0	[3 6]\n	
+set3	eval	0	#{1 2 3}\n	
+set3	e	0	#{1 2 3}\n	
+map-order	eval	0	{:z 1 :a 2 :m 3}\n	
+map-order	e	0	{:z 1 :a 2 :m 3}\n	
+map-commas	eval	0	{1 2 3 4}\n	
+map-commas	e	0	{1 2 3 4}\n	
+map-strs	eval	0	{k v}\n	
+map-strs	e	0	{k v}\n	
+do	eval	0	3\n	
+do	e	0	3\n	
+def	eval	0	5\n	
+def	e	0	5\n	
+def-use	eval	0	5\n	
+def-use	e	0	5\n	
+def-add	eval	0	6\n	
+def-add	e	0	6\n	
+defn-call	eval	0	42\n	
+defn-call	e	0	42\n	
+fn-call	eval	0	42\n	
+fn-call	e	0	42\n	
+fn-value	eval	0	#<tk:1869374313>\n	
+fn-value	e	0	#<tk:1869374313>\n	
+defn	eval	0	#<tk:1869374313>\n	
+defn	e	0	#<tk:1869374313>\n	
+println	eval	0	hi\nnil\n	
+println	e	0	hi\n	
+println-then	eval	0	hi\n42\n	
+println-then	e	0	hi\n42\n	
+println-many	eval	0	1 a :b [1 c]\n\n7\n	
+println-many	e	0	1 a :b [1 c]\n\n7\n	
+try-finally	eval	0	1\n	
+try-finally	e	0	1\n	
+try-catch-str	eval	0	x\n	
+try-catch-str	e	0	x\n	
+try-exmsg	eval	0	m\n	
+try-exmsg	e	0	m\n	
+try-exdata	eval	0	{:a 1}\n	
+try-exdata	e	0	{:a 1}\n	
+exinfo	eval	0	#<tk:2576980377>\n	
+exinfo	e	0	#<tk:2576980377>\n	
+exmsg	eval	0	m\n	
+exmsg	e	0	m\n	
+exdata	eval	0	{:k [1 2]}\n	
+exdata	e	0	{:k [1 2]}\n	
+jserror	eval	0	#<tk:2576980377>\n	
+jserror	e	0	#<tk:2576980377>\n	
+jserror-msg	eval	0	boom\n	
+jserror-msg	e	0	boom\n	
+throw-str	eval	1		RUN-TRIP form 0 throw boom\n
+throw-str	e	1		RUN-TRIP form 0 throw boom\n
+throw-exinfo	eval	1		RUN-TRIP form 0 throw {:data (#object[] 1), :message "x"}\n
+throw-exinfo	e	1		RUN-TRIP form 0 throw {:data (#object[] 1), :message "x"}\n
+throw-after-print	eval	1	start\n	RUN-TRIP form 1 throw 42\n
+throw-after-print	e	1	start\n	RUN-TRIP form 1 throw 42\n
+throw-vec	eval	1		RUN-TRIP form 0 throw [1 a]\n
+throw-vec	e	1		RUN-TRIP form 0 throw [1 a]\n
+throw-kw	eval	1		RUN-TRIP form 0 throw :k\n
+throw-kw	e	1		RUN-TRIP form 0 throw :k\n
+throw-nil	eval	1		RUN-TRIP form 0 throw nil\n
+throw-nil	e	1		RUN-TRIP form 0 throw nil\n
+unbound	eval	1		RUN-TRIP form 0 Unable to resolve symbol: A in this context\n
+unbound	e	1		RUN-TRIP form 0 Unable to resolve symbol: A in this context\n
+unbound-println	eval	1		RUN-TRIP form 0 Unable to resolve symbol: A in this context\n
+unbound-println	e	1		RUN-TRIP form 0 Unable to resolve symbol: A in this context\n
+unbound-call	eval	1		RUN-TRIP form 0 Unable to resolve symbol: A in this context\n
+unbound-call	e	1		RUN-TRIP form 0 Unable to resolve symbol: A in this context\n
+unbound-after-print	eval	1	before\n	RUN-TRIP form 1 Unable to resolve symbol: A in this context\n
+unbound-after-print	e	1	before\n	RUN-TRIP form 1 Unable to resolve symbol: A in this context\n
+try-catch-finally-print	eval	0	caught x\nfin\nnil\n	
+try-catch-finally-print	e	0	caught x\nfin\n	
+empty	eval	0	nil\n	
+empty	e	0		
+comment-only	eval	0	nil\n	
+comment-only	e	0		
+multi	eval	0	3\n	
+multi	e	0	3\n	
+fib	eval	0	55\n	
+fib	e	0	55\n	
+fact	eval	0	3628800\n	
+fact	e	0	3628800\n	
+fact20	eval	0	2432902008176640000.0\n	
+fact20	e	0	2432902008176640000.0\n	
+div-3.5	eval	0	3.5\n	
+div-3.5	e	0	3.5\n	
+ratio	eval	0	#<tk:1918989423>\n	
+ratio	e	0	#<tk:1918989423>\n	
+str-fn	eval	134		<trap>
+str-fn	e	134		<trap>
+eq	eval	134		<trap>
+eq	e	134		<trap>
+println-eq	eval	134		<trap>
+println-eq	e	134		<trap>
+let	eval	134		<trap>
+let	e	134		<trap>
+inc	eval	134		<trap>
+inc	e	134		<trap>
+count	eval	134		<trap>
+count	e	134		<trap>
+conj-value	eval	0	#<tk:1668050720>\n	
+conj-value	e	0	#<tk:1668050720>\n	
+conj-call	eval	0	#<tk:1111704385>\n	
+conj-call	e	0	#<tk:1111704385>\n	
+regex	eval	0	#<tk:1919383664>\n	
+regex	e	0	#<tk:1919383664>\n	
+quote-map	eval	0	{:a 1}\n	
+quote-map	e	0	{:a 1}\n	
+if-str	eval	0	yes\n	
+if-str	e	0	yes\n	
+vec-side	eval	0	side\n[1 2 nil]\n	
+vec-side	e	0	side\n[1 2 nil]\n	
+println-colls	eval	0	[1 a] {:k v}\nnil\n	
+println-colls	e	0	[1 a] {:k v}\n	
+println-floats	eval	0	1.0 0.5 0.333333\nnil\n	
+println-floats	e	0	1.0 0.5 0.333333\n	
+println-misc	eval	0	nil true :k\nnil\n	
+println-misc	e	0	nil true :k\n	
+println-empty	eval	0	\nnil\n	
+println-empty	e	0	\n	
+do-prints	eval	0	a\nb\nnil\n	
+do-prints	e	0	a\nb\n	
+bigger-literal	eval	0	9007199254740992.0\n	
+bigger-literal	e	0	9007199254740992.0\n	
+tiny-float	eval	0	0.0\n	
+tiny-float	e	0	0.0\n	
+neg-zero	eval	0	0.0\n	
+neg-zero	e	0	0.0\n	
+float-6	eval	0	123456.789\n	
+float-6	e	0	123456.789\n	
+float-tenth	eval	0	0.1\n	
+float-tenth	e	0	0.1\n	
+float-mul	eval	0	1.21\n	
+float-mul	e	0	1.21\n	
+float-huge	eval	134		<trap>
+float-huge	e	134		<trap>
+trailing-comment	eval	0	3\n	
+trailing-comment	e	0	3\n	
+quote-vec	eval	0	[a b :c]\n	
+quote-vec	e	0	[a b :c]\n	
+nested-quote	eval	0	(quote a)\n	
+nested-quote	e	0	(quote a)\n	
+fn-in-vec	eval	0	[#<tk:1869374313>]\n	
+fn-in-vec	e	0	[#<tk:1869374313>]\n	
+kw-in-map	eval	0	{:a :b}\n	
+kw-in-map	e	0	{:a :b}\n	
+deep	eval	0	[[[[1]]]]\n	
+deep	e	0	[[[[1]]]]\n	
+println-ret	eval	0	x\nnil\nnil\n	
+println-ret	e	0	x\nnil\n	
+try-nested	eval	134		<trap>
+try-nested	e	134		<trap>
+catch-rethrow	eval	1		RUN-TRIP form 0 throw b\n
+catch-rethrow	e	1		RUN-TRIP form 0 throw b\n
+malformed-str	eval	75		X 1 0 _ Unterminated string (line 2, col 1)\n
+malformed-str	e	75		X 1 0 _ Unterminated string (line 2, col 1)\n
+malformed-list	eval	75		X 1 0 _ EOF while reading, expected ) (line 2, col 1)\n
+malformed-list	e	75		X 1 0 _ EOF while reading, expected ) (line 2, col 1)\n
+malformed-js	eval	75		X 1 0 _ #js is not supported (no JavaScript host on this runtime) (line 1, col 11)\n
+malformed-js	e	75		X 1 0 _ #js is not supported (no JavaScript host on this runtime) (line 1, col 11)\n
+malformed-inst	eval	75		X 1 0 _ #inst is not supported (no instant type on this runtime) (line 1, col 26)\n
+malformed-inst	e	75		X 1 0 _ #inst is not supported (no instant type on this runtime) (line 1, col 26)\n
+pow60	eval	0	1152921504606846976.0\n	
+pow60	e	0	1152921504606846976.0\n	
+def-novalue	eval	0	nil\n	
+def-novalue	e	0		
+float-zero	eval	0	0.0\n	
+float-zero	e	0	0.0\n	
+float-sub-zero	eval	0	0.0\n	
+float-sub-zero	e	0	0.0\n	
+float-carry	eval	0	0.0\n	
+float-carry	e	0	0.0\n	
+float-carry1	eval	0	1.0\n	
+float-carry1	e	0	1.0\n	
+defn-str	eval	0	s\n	
+defn-str	e	0	s\n	
+if-zero	eval	0	:yes\n	
+if-zero	e	0	:yes\n	
+ns-form	eval	134		<trap>
+ns-form	e	134		<trap>
+discard-lead	eval	0	2\n	
+discard-lead	e	0	2\n	
+discard-trail	eval	0	1\n	
+discard-trail	e	0	1\n	
+quote-set	eval	0	#{1}\n	
+quote-set	e	0	#{1}\n	
+multiline-last	eval	0	42\n	
+multiline-last	e	0	42\n	
+str-semicolon	eval	0	;\n	
+str-semicolon	e	0	;\n	
+vec-bracket-str	eval	0	[] [ ( )]\n	
+vec-bracket-str	e	0	[] [ ( )]\n	
+char-semi	eval	0	[; a]\n	
+char-semi	e	0	[; a]\n	
+set-of-str	eval	0	#{a}\n	
+set-of-str	e	0	#{a}\n	

@@ -1,0 +1,14 @@
++
+<
+reader-symbol?
+vs.form-runtime/formCount
+vs.form-runtime/isVector
+vs.macros/-acc-into
+vs.macros/-acc-push
+vs.macros/-acc0
+vs.macros/-acc1
+vs.macros/-auto-walk-range
+vs.macros/-fnth
+vs.macros/-make-list
+vs.macros/and-core
+vs.macros/defn-core

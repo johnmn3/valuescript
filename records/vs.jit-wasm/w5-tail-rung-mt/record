@@ -1,0 +1,25 @@
+vs-record 1
+name vs.jit-wasm/w5-tail-rung-mt
+source src/vs/jit_wasm.vs
+span sha256:434ec7d611fe3b92569296ba78e57c26495b1757b30621a87bdb2ef1cc302627 599
+module fn fn.wasm sha256:fb30ea1e04802181b0a85e2e8bd721d59ad216d9721a3128bae2528e46a73547 2485 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "then"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-tail-rung-mt"
+leaf fn 4 "else"
+leaf fn 5 "forms"
+leaf fn 6 "vs.jit-wasm/ir-count"
+leaf fn 7 "body"
+leaf fn 8 "vs.jit-wasm/w5-let-env"
+leaf fn 9 "vs.jit-wasm/w5-ah-noreturn-callee?"
+leaf fn 10 "vs.jit-wasm/w5-rung-mt"
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/w5-rung-type?
+inline vs.jit-wasm/w5-tail-rung-join
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

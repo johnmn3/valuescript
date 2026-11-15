@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-wide-jsobj?
+source src/vs/jit_wasm.vs
+span sha256:57e93e3d80c55c2b8632919274187c343c3f63b080786a23ee8065e83d9b0df2 78
+module fn fn.wasm sha256:a4532943a70c37381b757a14f212c00f59c7ac3536c7ff887b0b31f92d50a689 506 kind=1
+leaf fn 0 "greater-than"
+leaf fn 1 "vs.jit-wasm/-wcnm"
+leaf fn 2 "js-obj"
+leaf fn 3 "values-equal"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

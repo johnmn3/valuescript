@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/try-dispatch-form
+source src/vs/analyzer.vs
+span sha256:013f79198e006781a712682ac5aec266204c56d542b4f3b71d1b56409af9a5f4 1512
+module fn fn.wasm sha256:b452038643252f516d6f85225914d15f351617f0a90967656f105ec97f1c285f 3980 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "e__vsx"
+leaf fn 2 "vs.analyzer/reader-symbol"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "greater-than"
+leaf fn 7 "catch"
+leaf fn 8 "values-equal"
+leaf fn 9 "finally"
+leaf fn 10 "vs.analyzer/catch-test-form"
+leaf fn 11 "vs.analyzer/catch-binding"
+leaf fn 12 "let*"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "throw"
+leaf fn 16 "if"
+leaf fn 17 "default"
+inline vs.analyzer/__vs-jsConcat
+inline vs.analyzer/accumulator-1
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/accumulator-4
+inline vs.analyzer/accumulator-count
+inline vs.analyzer/form-slice
+inline vs.analyzer/try-op
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

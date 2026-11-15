@@ -1,0 +1,17 @@
+#!/usr/bin/env node
+// vs — the ValueScript launcher.
+//
+// Enables Node's module compile cache before any ESM import is resolved,
+// which saves module parse time after the first run (Node 22.8+); on a
+// runtime without it, nothing changes. Then loads bin/valuescript.js, which
+// spawns scripts/vs-wasm-leg --cli and relays its exit code.
+
+import { createRequire } from 'node:module';
+
+try {
+  createRequire(import.meta.url)('node:module').enableCompileCache?.();
+} catch {}
+
+// Resolved relative to this script's directory, not the working directory,
+// so `vs` works from any directory.
+import(new URL('./valuescript.js', import.meta.url).href);

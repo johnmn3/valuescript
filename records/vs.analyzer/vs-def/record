@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/vs-def
+source src/vs/analyzer.vs
+span sha256:8c5e2a6130f7d8b1c7421236153fbf6d4719cefb5192821581f77d11de4c3df1 247
+module fn fn.wasm sha256:6b7fe146719e380ace058bd1b31aa511e4711c2352fc3c69c9a0ef48204de39d 1841 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-symbol-meta"
+leaf fn 4 "vs.analyzer/form-reads-local?"
+leaf fn 5 "vs.analyzer/cljs-spelled"
+leaf fn 6 "vs.analyzer/ns-add-def"
+leaf fn 7 "var"
+leaf fn 8 "vs.analyzer/reader-symbol"
+leaf fn 9 "vs.analyzer/accumulator-2"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "do"
+leaf fn 12 "alter-var-root"
+leaf fn 13 "fn"
+leaf fn 14 "_"
+leaf fn 15 "vs.analyzer/accumulator-1"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf fn 17 "vs.analyzer/accumulator-3"
+leaf fn 18 "vs.analyzer/vs-analyze"
+leaf fn 19 "vs.analyzer/vs-def-core"
+inline vs.analyzer/def-local-form
+inline vs.analyzer/def-reads-local?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

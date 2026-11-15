@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+#
+# scan-reserved-names — does any tracked .vs file DEFINE a name the language reserves? (defect sweep R2,
+# docs/reserved-words.md). The analyzer refuses such a def at compile time; this scan asks the same question of the
+# whole tree at once, so a reserved word is never added to the language while a program still defines it.
+#
+#   scan-reserved-names [root]       every tracked *.vs under root (`git ls-files`; default: the repository vs/ is in)
+#   scan-reserved-names --self-test  a scratch tree with one colliding and one free definition must read exactly
+#                                    one hit, or the scan proves nothing
+#
+# 1. python3 lists every definition — (namespace, form, name, file:line) — after blanking comments, strings and
+#    character literals. The namespace is the file's latest `(ns …)` above the form, else `user`. The forms: def,
+#    defn, defn-, defmacro, defonce, declare (every name), deftype, defrecord, defprotocol (its name and its
+#    methods), defmulti, deftest.
+# 2. A .vs checker, compiled by the builder `vs` uses (VALUESCRIPT_PATH honoured) and linked over it, asks
+#    `vs.analyzer/reserved-name-message` — the analyzer's own refusal, the `vs.` exemption included — of every row.
+#
+# Prints `RESERVED <file:line> <ns> <form> <name>: <message>` for each refusal, then
+# `RESERVED-SCAN: files=<f> definitions=<d> refused=<r> -> CLEAN|COLLISIONS`; exit 0 only when CLEAN. Needs python3,
+# wasmtime and vs/bin/vs; the builder must carry the reserved-words check (a landing of analyzer.vs at or after R2).
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VSDIR="$(cd "$HERE/.." && pwd)"
+VS="$VSDIR/bin/vs"
+W=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+
+list_defs() {   # <root> -> <T>/defs.tsv, <T>/files
+  python3 - "$1" "$T" <<'PY'
+import os, re, subprocess, sys
+root, out = sys.argv[1], sys.argv[2]
+files = subprocess.check_output(['git', '-C', root, 'ls-files', '*.vs'], text=True).split()
+HEADS = r'(?:def|defn|defn-|defmacro|defonce|declare|deftype|defrecord|defprotocol|defmulti|deftest)'
+SYM = r'[^\s()\[\]{}"^;,@~`\']+'
+def blank(src):   # comments, strings and character literals -> spaces (newlines kept: line numbers hold)
+    out, i, n = [], 0, len(src)
+    while i < n:
+        c = src[i]
+        if c == ';':
+            j = src.find('\n', i); j = n if j < 0 else j; out.append(' ' * (j - i)); i = j
+        elif c == '"':
+            j = i + 1
+            while j < n and src[j] != '"':
+                j += 2 if src[j] == '\\' else 1
+            out.append(re.sub(r'[^\n]', ' ', src[i:j + 1])); i = j + 1
+        elif c == '\\' and i + 1 < n:
+            m = re.match(r'\\(newline|space|tab|return|backspace|formfeed|u[0-9a-fA-F]{4}|o[0-7]{1,3}|.)', src[i:], re.S)
+            out.append(re.sub(r'[^\n]', ' ', m.group(0))); i += len(m.group(0))
+        else:
+            out.append(c); i += 1
+    return ''.join(out)
+def form_end(s, i):   # the index just past the balanced form opening at s[i]
+    d = 0
+    for j in range(i, len(s)):
+        if s[j] in '([{': d += 1
+        elif s[j] in ')]}':
+            d -= 1
+            if d == 0: return j + 1
+    return len(s)
+rows = []
+for f in files:
+    src = open(os.path.join(root, f), encoding='utf-8', errors='replace').read()
+    s = blank(src)
+    ev = [(m.start(), 'ns', m.group(2)) for m in re.finditer(r'\(\s*ns\s+(\^\S+\s+)*(' + SYM + ')', s)]
+    for m in re.finditer(r'\(\s*(' + HEADS + r')\s+((?:\^(?:\{[^{}]*\}|' + SYM + r')\s+)*)(' + SYM + ')', s):
+        kind = m.group(1)
+        ev.append((m.start(), kind, m.group(3)))
+        body = s[m.end():form_end(s, m.start()) - 1]
+        if kind == 'declare':
+            ev += [(m.start(), kind, x) for x in re.findall(SYM, body)]
+        elif kind == 'defprotocol':   # its methods: (name [this …] …) at the protocol's top level
+            ev += [(m.start(), kind, x.group(1)) for x in re.finditer(r'\(\s*(' + SYM + r')\s+\[', body)]
+    ns = 'user'
+    for pos, kind, name in sorted(ev, key=lambda e: e[0]):
+        if kind == 'ns': ns = name; continue
+        rows.append('\t'.join([ns, kind, name, '%s:%d' % (f, src.count('\n', 0, pos) + 1)]))
+open(os.path.join(out, 'defs.tsv'), 'w').write('\n'.join(rows) + '\n')
+open(os.path.join(out, 'files'), 'w').write('%d\n' % len(files))
+PY
+}
+
+check_defs() {   # <T>/defs.tsv -> one RESERVED line per refusal on stdout; rc of the checker
+  cat > "$T/scan.vs" <<'VS'
+(ns reserved-scan (:require [clojure.string :as str] [vs.file :as file] [vs.analyzer :as an]))
+(def rows (str/split-lines (file/read-file "defs.tsv")))
+(def refused
+  (reduce (fn [n l]
+            (let [[nsn form nm loc] (str/split l #"\t")
+                  m (an/reserved-name-message nsn nm)]
+              (if m (do (println (str "RESERVED " loc " " nsn " " form " " nm ": " m)) (inc n)) n)))
+          0 rows))
+(println (str "CHECKED " (count rows) " " refused))
+VS
+  (cd "$T" && "$VS" compile scan.vs -o scan.wasm > scan.out 2> scan.err) \
+    || { echo "FATAL: compiling the checker: $(grep -m1 -E '^X |^V ' "$T/scan.err")" >&2; return 2; }
+  (cd "$T" && "${W[@]}" --dir .::/ scan.wasm > checked.out 2> checked.err) \
+    || { echo "FATAL: the checker: $(head -c 200 "$T/checked.err")" >&2; return 2; }
+}
+
+scan() {   # <root>
+  list_defs "$1" || { echo "FATAL: listing the definitions under $1" >&2; exit 2; }
+  check_defs || exit 2
+  grep '^RESERVED ' "$T/checked.out"
+  local line; line="$(grep '^CHECKED ' "$T/checked.out")"
+  local d r; read -r _ d r <<< "$line"
+  [ -n "$d" ] && [ "$d" = "$(grep -c . "$T/defs.tsv")" ] || { echo "FATAL: the checker read $d of the rows" >&2; exit 2; }
+  local verdict=CLEAN; [ "$r" = 0 ] || verdict=COLLISIONS
+  echo "RESERVED-SCAN: files=$(cat "$T/files") definitions=$d refused=$r -> $verdict"
+  [ "$verdict" = CLEAN ]
+}
+
+if [ "${1:-}" = --self-test ]; then
+  R="$T/tree"; mkdir -p "$R"; git -C "$R" init -q
+  printf '(ns my.app)\n;; (defn less-than [a b] 0) in a comment is no def\n(def note "(defn values-equal [a b])")\n(defn less-than [a b] :captured)\n(defn less-than? [a b] (< a b))\n' > "$R/a.vs"
+  printf '(ns vs.lib)\n(defn less-than [a b] 0)\n' > "$R/b.vs"
+  git -C "$R" add a.vs b.vs
+  out="$(scan "$R")"; rc=$?
+  echo "$out"
+  if [ "$rc" = 1 ] && [ "$(grep -c '^RESERVED a.vs:4 my.app defn less-than: ' <<< "$out")" = 1 ] \
+     && grep -q 'definitions=4 refused=1 -> COLLISIONS' <<< "$out"; then
+    echo "SCAN-RESERVED-NAMES --self-test: the one colliding def found, the comment, the string, the near miss and the vs. namespace not -> OK"; exit 0
+  fi
+  echo "SCAN-RESERVED-NAMES --self-test: FAIL"; exit 1
+fi
+scan "${1:-$(git -C "$VSDIR" rev-parse --show-toplevel)}"

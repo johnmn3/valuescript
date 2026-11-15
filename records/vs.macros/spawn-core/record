@@ -1,0 +1,31 @@
+vs-record 1
+name vs.macros/spawn-core
+source src/vs/macros.vs
+span sha256:53851aca7528d7416d79ab7a1989219431f533c287a482257d9ec08a0db38678 861
+module fn fn.wasm sha256:7af5711b5a5eb130fa7fe0bd2770933aa22ac978fc05bafc1b11bdc7ee64801c 4297 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "java.lang.IllegalArgumentException"
+leaf fn 3 "spawn: requires a body"
+leaf fn 4 "vs.core/prog-h-throwable"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "thread-spawn"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.kernel-collections/reader_accum_new"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/isVector"
+leaf fn 12 "vs.form-runtime/isList"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "fn"
+leaf fn 15 "vs.form-runtime/makeVector"
+leaf fn 16 "vs.macros/-tail-of"
+leaf fn 17 "vs.macros/one-or-do"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-sym
+inline vs.macros/-throw-err
+inline vs.macros/-val-eq
+inline vs.macros/-vec0
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

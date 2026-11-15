@@ -1,0 +1,8 @@
+scope: 12-file subset: bit_ops_test bool_box_test case_quote_test float_read_test get_vector_index_test identical_test nnext_core_test recur_feed_test str_bytes_test vec_callable_test wide_literal_test zero_pred_test
+serial: 67s rc=0 | --jobs 3: 45s rc=0 | ratio jobs/serial = 0.67 (target <= 0.55)
+serial verdicts: VS-TEST: files=12 pass=12 fail=0 walled=0
+jobs verdicts:   VS-TEST: files=12 pass=12 fail=0 walled=0
+load average (1 min) before serial / after serial / after jobs: 15.86 / 12.60 / 12.93
+box: 4 cores, 2026-10-13 09:57 PM ET
+
+full suite, serial (L16 round 2, 2026-10-14, committed builder, `VS_TEST_LEGS=0 nice -n 10 vs/bin/vs test -v`): 413 files; 377 reported in 7,185 s (stopped by the 2 h background cap), the other 36 in 673 s: ~7,860 s = 131 min at load 3.6 -> 18 (shared box); 355 PASS / 15 FAIL / 43 WALLED (9 of the 58 are 60 s compile/run timeouts). --jobs 3 over the full suite NOT run. The 12-file figures above remain the only serial-vs-jobs ratio (0.67 at load 13-16). Details: the L16 plan §8.

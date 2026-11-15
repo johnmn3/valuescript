@@ -1,0 +1,6 @@
+<
+vs.compiler-utils/form-index-of
+vs.compiler-utils/form-nth
+vs.macros/defn-core
+vs.wasm.encode/st-fr
+vs.wasm.encode/st-fs

@@ -1,0 +1,9 @@
+vs.core/prog--conj
+vs.core/prog--first
+vs.core/prog--next
+vs.core/prog--seq
+vs.core/prog-h-rd-post
+vs.core/rt-nil?
+vs.core/rt-setof
+vs.core/rt-vec0
+vs.macros/defn-core

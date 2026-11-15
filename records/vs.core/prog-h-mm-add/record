@@ -1,0 +1,19 @@
+vs-record 1
+name vs.core/prog-h-mm-add
+source src/vs/core.vs
+span sha256:0c3269f09ae52bfd62b927620e8af0d145f1b1a2e4e8a4ea10c4ce999bf2885a 84
+module fn fn.wasm sha256:bae7026f5091f2ab60a403d0f867835fe5cf6ffe3b66a366225286dd3b3dd19c 872 kind=1
+leaf fn 0 "vs.core/prog--nth--2"
+leaf fn 1 "vs.core/rt-passoc"
+leaf fn 2 "vs.core/rt-map?"
+leaf fn 3 "vs.core/rt-set?"
+leaf fn 4 "java.lang.ClassCastException"
+leaf fn 5 "class "
+leaf fn 6 "vs.core/prog-h-class-name"
+leaf fn 7 "vs.core/rt-scat"
+leaf fn 8 " cannot be cast to class clojure.lang.Associative"
+leaf fn 9 "vs.core/prog-h-throwable"
+leaf fn 10 "throw-error"
+inline vs.core/prog--assoc--3
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

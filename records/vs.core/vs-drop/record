@@ -1,0 +1,40 @@
+vs-record 1
+name vs.core/vs-drop
+source src/vs/core.vs
+span sha256:f02c988087753e190d0c0a45deb115f68e1e4373ab99712d6ca53dfa30bc3cdb 1741
+module fn fn.wasm sha256:6166a68d5eeb89cf879968f2fb87908746e3f5abc4daa41e474c371a9c74e6bb 4399 kind=1
+module clo-b754c49fa0ba2bec clo-b754c49fa0ba2bec.wasm sha256:5e8f1e71bcfc9a1b225cee7c5e37d9dcca171e755ac9749f89b16d7f454a4218 329 kind=1 cid=clo-b754c49fa0ba2bec capc=0 argc=0
+leaf fn 0 "vs.core/undefined?"
+leaf fn 1 "vs.core/js-typeof"
+leaf fn 2 "number"
+leaf fn 3 "string"
+leaf fn 4 "boolean"
+leaf fn 5 "object"
+leaf fn 6 "vs.core/strict-equal?"
+leaf fn 7 "vs.core/drop-transducer"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "drop: n must be a number, got "
+leaf fn 10 "vs.core/__vs-strConcat"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.core/async-iterable?"
+leaf fn 14 "vs.core/drop-async"
+leaf fn 15 "values-equal"
+leaf fn 16 "vs.core/vector-count"
+leaf fn 17 "vs.core/vec-slice-arm"
+leaf fn 18 "vs.core/drop-lazy"
+leaf fn 19 "vs.core/vs-seq"
+leaf fn 20 "clo-b754c49fa0ba2bec"
+leaf fn 21 "vs.core/host-lazy-seq"
+leaf fn 22 "js/Number.isInteger"
+leaf fn 23 "vs.core/cons-rest"
+leaf fn 24 "vs.core/coll-node-first"
+leaf fn 25 "vs.core/cons-cell"
+leaf fn 26 "vs.core/coll-node?"
+leaf fn 27 "vs.core/vs-first"
+inline vs.core/drop-from-cons
+inline vs.core/finite-nonvec-coll?
+inline vs.core/seq-realize-into-cons
+inline vs.core/vs-lazy-seq
+layout value collection
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

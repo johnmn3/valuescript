@@ -1,0 +1,36 @@
+vs-record 1
+name vs.jit-wasm/w6k-emit-is-object
+source src/vs/jit_wasm.vs
+span sha256:1c329b67018c608e68a6fa7da90b4ed79496b806030fc33ec706a5a71c0445a4 2027
+module fn fn.wasm sha256:65e95a003867bcd57ff1790ac9759aa47c5171e36f44341fa11c9320cd735816 3440 kind=1
+leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "vs.jit.wasm-builder/local-set"
+leaf fn 3 "vs.jit.wasm-builder/local-get"
+leaf fn 4 "vs.jit.wasm-builder/i32-eqz"
+leaf fn 5 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 6 "vs.jit.wasm-builder/i32-const"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 8 "vs.jit.wasm-builder/memory-size"
+leaf fn 9 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 10 "vs.jit.wasm-builder/i32-mul"
+leaf fn 11 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 13 "vs.jit.wasm-builder/i32-load"
+leaf fn 14 "vs.jit.wasm-builder/i32-eq"
+leaf fn 15 "vs.jit.wasm-builder/i32-or"
+leaf fn 16 "vs.jit-wasm/w6k-emit-coll-root-p"
+leaf fn 17 "vs.jit.wasm-builder/i32-shr-u"
+leaf fn 18 "vs.jit.wasm-builder/local-tee"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 20 "vs.jit-wasm/boxbool-fi"
+leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-call"
+inline vs.jit-wasm/w6-mt-host
+inline vs.jit-wasm/w6k-emit-handle-p
+inline vs.jit-wasm/w6k-emit-lo
+inline vs.jit-wasm/w6k-emit-lo-eq
+inline vs.jit-wasm/w6k-emit-node-p
+inline vs.jit-wasm/w6k-emit-operand-to-scratch
+inline vs.jit-wasm/w6k-scratch
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

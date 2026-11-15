@@ -1,0 +1,13 @@
+=
+nil?
+not
+vs.jit-wasm/ir-set-bang-target
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w5-intrinsic-numeric-call?
+vs.jit-wasm/w5-rung-num-op?
+vs.jit-wasm/w5-rung-op
+vs.jit-wasm/w5-rung-scan-kids
+vs.jit-wasm/w5-rung-test-shape?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

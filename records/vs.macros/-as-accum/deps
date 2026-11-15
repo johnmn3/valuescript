@@ -1,0 +1,5 @@
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-acc-from
+vs.macros/defn-core
+vs.macros/or-core

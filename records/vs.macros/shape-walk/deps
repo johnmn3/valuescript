@@ -1,0 +1,9 @@
+not
+vs.macros/-copy-meta
+vs.macros/-js-get
+vs.macros/-js-obj?
+vs.macros/-strict-eq
+vs.macros/-truthy?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/shape-walk-inner

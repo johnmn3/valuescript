@@ -1,0 +1,4811 @@
+;; macros.vs — built-in macro expanders (ns vs.macros).
+;;
+;; Each `expand-*` defn takes the macro call's argument forms (spread, as
+;; the applyMacro contract delivers them) and returns one reader form.
+;; Compiled variadic fns take native JS rest params (`_fnself(l0, ...l1)`),
+;; so the spread contract needs no adapter. The file also carries the
+;; expander's small mutable state (the MACROSTATE atoms) and the purity /
+;; fusion helpers the auto-par rewrite uses.
+;;
+;; FORM MODEL: lists/vectors/maps/sets are reader FORMS — a JS array
+;; stamped `._type`, or (lists and vectors) a bare slab FORM offset;
+;; SYMBOLS are marker strings; KEYWORDS are {_type:'keyword', name, ns}
+;; objects. Forms are read only through the polymorphic accessors (see
+;; FORMS ARE POLYMORPHIC below).
+;;
+;; VOCABULARY: this file is written in the NATIVE INTEROP DIALECT, in
+;; three bands and nothing else:
+;;   1. the six `__vs-*` predicates the EMITTER inlines as intrinsics —
+;;      isSym / symName / symNs / isKeyword / isMap / isStr. These
+;;      produce no `$.<name>` read at all.
+;;   2. the two `typeof` questions, answered by native `defn-` members
+;;      `-num?` and `-js-obj?` (see the block below `-nil-or-bool?`).
+;;      `-js-obj?`'s nil -> TRUE arm (JS `typeof null === "object"`) is
+;;      load-bearing in `flag-from-map` (the plain-JS-object arm, which a
+;;      null `meta` must reach) and the native body pins it explicitly.
+;;   3. qualified calls into three namespaces:
+;;      vs.reader-host (sym / keyword / symMeta / withSymMeta / isSet /
+;;      makeMap / makeSet), vs.form-runtime (formNth / formCount / isList /
+;;      isVector / isNumberForm / makeList / makeVector) and
+;;      vs.kernel-collections (reader_accum_new / reader_accum_push); see
+;;      SPELLING below.
+;; Everything else is direct interop: `(.m x …)` method calls, `(aget …)`
+;; / `(aset …)` bracket ops, `js/Object.is`, `js/Boolean`, `js/String`,
+;; `js/Array.isArray`, `(.-length …)`, `(.-name …)`, and the `defn-`
+;; helper block below. `.-name` on a keyword reads through `$.propOrGet`.
+;;
+;; GENSYM: there is no host gensym bridge. Most expanders mint temps
+;; per-expansion from 0 (`tmp-sym`, spelled `prefix + n`), distinct
+;; WITHIN one expansion by threading the counter through recursion.
+;; Nesting is capture-safe lexically: every temp is bound by the `let`
+;; its own expansion emits and read only within that let's body, before
+;; any same-prefix inner binding. A parity gate canonicalizes
+;; /^(?:\w+?__)\d+$/ temps by first-appearance order, so outputs compare
+;; independent of numbering. The one exception is `is`, which draws from
+;; the process-global gensym counter (see MACROSTATE and the `is`
+;; note).
+;;
+;; Thread-safety (CLAUDE.md, auto-parallelizing runtime rule): every
+;; EXPANDER below is pure over its arguments — no module-level mutable
+;; state, no identity-keyed caches — safe under worker-side fn
+;; reconstruction. The three MACROSTATE atoms below the ns form are the
+;; exception: they are VS atoms precisely so the state lives in one
+;; holder instead of per-thread JS heap.
+;;
+;; ─── Sections ───────────────────────────────────────────────────────
+;;   native interop helpers, form accumulator vocabulary, the typeof
+;;     predicates, MACROSTATE, small shared helpers
+;;   expanders by family: threading arrows, conditionals, boolean and
+;;     comparison chains, definition forms, comprehensions, multimethods
+;;     / records / protocols (and their native-target types), cross-thread
+;;     eval, I/O capture, injest path/transducer threading, clojure.test
+;;   analysis helpers: fusion-flag metadata, purity inference, the
+;;     transducible-head roster, the auto-deftype shape family
+;;   the built-in macro expander (dispatch by head symbol), at the end.
+(ns vs.macros {:vs/lang true})
+
+;; ── NATIVE INTEROP HELPERS ────────────────────────────────────────────
+;;
+;; Small object/array/string helpers spelled in the interop dialect.
+;; `defn-` keeps them ns-internal, so they are not part of the
+;; namespace's exported surface.
+;;
+
+;; -obj-set: (o, k, v) => { o[k] = v; return o; } — native `aset` returns
+;; v, not o, so the `do` wrapper is not optional.
+;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
+;; var not yet defined and not declared is an error at the form). These names are used
+;; before their defs below; the migration census reads zero uncovered forward references.
+;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
+;; census4 over the merged corpus
+(declare -leg-field-arity-l -leg-field-impls-l)
+(declare -val-eq arr-push kw-named? defn-strip-trail-meta -gate-fires? -make-map expand-deftype-leg-k*
+  expand-deftype-leg-kh* is-transducible? auto-walk-form auto-walk-list auto-walk-def auto-walk-defn
+  auto-walk-doseq auto-walk-dotimes auto-walk-fn auto-walk-for auto-walk-let expand-auto-par-thread-last*
+  shape-walk amap-core areduce-core builtin-macro-name? defstruct-core memfn-core pvalues-core while-core
+  with-open-core -auto-par-refusal -group-refusal builtin-macro-form? expand-by-name path-thread purity-infer
+  transducify-auto-par)
+
+(defn- -obj-set [o k v] (do (aset o k v) o))
+
+;; -obj: (...kvs) => { const o = {}; for (i…) o[kvs[i]] = kvs[i+1]; return o; }
+;; `[& kvs]` lowers to native JS rest params, so kvs IS the args array.
+(defn- -obj [& kvs]
+  (let [n (.-length kvs)]
+    (loop [i 0 o (js/Object.)]
+      (if (< (+ i 1) n)
+        (recur (+ i 2) (-obj-set o (aget kvs i) (aget kvs (+ i 1))))
+        o))))
+
+
+
+;; Re-tagging a form under another form's kind is `-re-tag` (below); it
+;; rebuilds through a consume boundary rather than writing `._type`,
+;; which would be a silent no-op on a slab form.
+
+;; -last-segment: (n) => (n.includes("/") ? n.split("/").pop() : n) —
+;; spelled over lastIndexOf + slice, the two string methods the native
+;; target handles directly (`.split` + `.pop` would each be a host
+;; crossing on the analyze path).
+(defn- -last-segment [n]
+  (let [i (.lastIndexOf n "/")] (if (< i 0) n (.slice n (+ i 1)))))
+;; a list head's name for the transducer roster: n itself when bare, its last
+;; segment when it names clojure.core or cljs.core (what syntax-quote writes),
+;; nil for any other namespace's -- `str/replace` is clojure.string's, never
+;; the `replace` transducer, so `(-> s (str/replace "a" "b"))` is not fused.
+;; Written over -last-segment and `str`, no method call of its own: a member
+;; whose module calls a host-served method (`.lastIndexOf`, `.slice`: the
+;; h.c1 / h.c2 legs) is dropped by THE LINK's DROP_HC rule in favour of the
+;; template's member, and a new defn has none -- its seven callers were bound
+;; to a throw stub (chain gen2, 2026-10-17 12:05 AM ET: `UNRESOLVED
+;; vs.macros/-core-head-name x7`).
+(defn- -core-head-name [n]
+  (let [seg (-last-segment n)]
+    (if (-val-eq seg n)
+      n
+      (if (or (-val-eq n (str "clojure.core/" seg)) (-val-eq n (str "cljs.core/" seg)))
+        seg
+        nil))))
+
+;; even? over a form COUNT (never negative), without `mod` (a host
+;; crossing on the native target); js/Math.trunc has a native arm, and
+;; the arithmetic frames natively.
+(defn- -even? [n] (js/Object.is (- n (* 2 (js/Math.trunc (/ n 2)))) 0))
+
+;; ── FORM ACCUMULATOR VOCABULARY ───────────────────────────────────────
+;;
+;; The expansion accumulators are the reader's core-vocab ACCUMULATOR PAIR
+;; `reader-accum-new` / `reader-accum-push`, spelled here as
+;; `vs.kernel-collections/reader_accum_new` / `reader_accum_push` (the same
+;; accumulator-new / accumulator-push bodies; see SPELLING below): push
+;; RETURNS the accumulator, order is forward-append, and the consume
+;; boundary is form_runtime's `makeList` / `makeVector`, spelled
+;; `vs.form-runtime/makeList` — in the JS runtime the form_runtime bridges
+;; (makeList -> produceList, a slab form when the items are encodable,
+;; else a `_type` array); native, the `ml` / `mv` exports of
+;; program-runtime.wat. Neither the pair nor the accumulator leaves the
+;; slab on the native target: `reader-accum-new` / `-push` lower through
+;; jit_wasm.vs's `w5-uni-env?` arm to k.vc / k.vj, the always-present
+;; imports — no JS-heap array is built anywhere, which is what lets these
+;; helpers FRAME.
+;;
+;; FORMS ARE POLYMORPHIC, AND THIS FILE READS THEM ONLY THROUGH THE
+;; ANALYZER'S ACCESSORS. A form the analyzer hands the expander is EITHER
+;; a JS `_type` array OR a bare slab FORM offset — per form, in the same
+;; program (produceList mints a slab form exactly when every item is
+;; encodable). `aget` / `.-length` on the offset answer undefined, and
+;; `.slice` throws (measured: `TypeError: l0.slice is not a function` at
+;; form-tail). The polymorphic accessors are form_runtime's, spelled
+;; QUALIFIED — `vs.form-runtime/formNth` / `formCount` / `isList` /
+;; `isVector` / `isNumberForm` (the analyzer reads the same bodies as
+;; `form-nth` / `form-count` / `form-list?` / `form-vector?`); natively
+;; they are the `fnth` / `fc` / `isls` / `isvc` / `isnumf` exports. Every
+;; form read in this file goes through them; `aget` / `.-length` survive
+;; only on JS objects keyed by string (-obj, -js-get, the fusion-flag map)
+;; and on strings.
+;;
+;; SPELLING: every cross-module read in this file is QUALIFIED with the
+;; owning ns — `vs.form-runtime/…`, `vs.reader-host/…`,
+;; `vs.kernel-collections/…` — never the bare `__vs-*` mirror or a
+;; core-vocab bare name. A qualified name resolves to that namespace's
+;; named export (in the JS runtime, through the qualified-key arm: bridge
+;; table, then munge of the short name, reaching the same bridge row the
+;; analyzer's `__vs-*` read reaches); natively, each qualified name is
+;; one alias row onto the arm the analyzer's spelling already has. A
+;; bare spelling would instead need its own seam row per name, and seam
+;; rows are kept from growing.
+;;
+;; WHY THE WIDTHS ARE SEPARATE MEMBERS (measured, not stylistic): a rest
+;; parameter (and a multi-arity dispatch) packs a JS-heap args array at
+;; the CALLER, so every call site of a variadic `-arr` / `-obj` /
+;; `expand-if-not` is a host call even though the callee is a compiled
+;; member. Fixed arity is the fix: `-acc0` … `-acc6`, `-list1` …,
+;; `-vec0` … below.
+;;
+;; AN ACCUMULATOR CANNOT BE READ BACK (measured: the ir wire fails with
+;; `$.$ns.vs.reader/make-list is not a function`). So a value that any
+;; site reads with `aget` / `.-length` is CONSUMED into a form first;
+;; only write-only accumulators stay accumulators.
+(defn- -acc0 [] (vs.kernel-collections/reader_accum_new))
+(defn- -acc1 [a] (vs.kernel-collections/reader_accum_push (vs.kernel-collections/reader_accum_new) a))
+(defn- -acc2 [a b] (vs.kernel-collections/reader_accum_push (-acc1 a) b))
+(defn- -acc3 [a b c] (vs.kernel-collections/reader_accum_push (-acc2 a b) c))
+(defn- -acc4 [a b c d] (vs.kernel-collections/reader_accum_push (-acc3 a b c) d))
+(defn- -acc5 [a b c d e] (vs.kernel-collections/reader_accum_push (-acc4 a b c d) e))
+(defn- -acc6 [a b c d e f] (vs.kernel-collections/reader_accum_push (-acc5 a b c d e) f))
+
+;; one element onto an accumulator
+(defn- -acc-push [a x] (vs.kernel-collections/reader_accum_push a x))
+
+;; the form read, BOUNDED: the expanders lean on undefined past the end
+;; for every optional trailing argument (the `is` message, an `if-let`
+;; else, …); `form-nth` past a slab form's count reads garbage and
+;; `from-val` traps (RuntimeError: memory access out of bounds, measured
+;; on `(is (= 1 1))`). UNDEFINED past the end — exactly what `aget`
+;; answers: `-defined?` is `x !== undefined`, so a nil here would flip
+;; every `(-defined? (-fnth …))` branch (measured: m08-subst substituted
+;; nil for an unmatched symbol, and the some-> chain stopped
+;; short-circuiting).
+(defn- -fnth [f i] (if (< i (vs.form-runtime/formCount f)) (vs.form-runtime/formNth f i) js/undefined))
+;; a collection FORM of any kind, on any rep — the polymorphic guard for a walk's
+;; descent. A JS-array-only test (`(instance? js/Array form)`) would miss
+;; slab forms: a slab-form `are` template would come back from m08-subst
+;; unsubstituted, its free symbols evaluating to nil / NaN (measured).
+;; Maps and sets are JS arrays here (form_runtime encodable?); lists and
+;; vectors go through the bridges.
+(defn- -coll-form? [x] (if (vs.form-runtime/isList x) true (if (vs.form-runtime/isVector x) true (if (form-map? x) true (vs.reader-host/isSet x)))))
+
+;; every element of a FORM (a slab FORM offset or a `._type` array) from
+;; index k onward, appended onto an accumulator. The walk reads through
+;; the polymorphic accessors `formCount` / `formNth` — `.-length` /
+;; `aget` are NOT polymorphic (see FORMS ARE POLYMORPHIC above).
+;;
+(defn- -acc-onto [acc coll k]
+  (let [n (vs.form-runtime/formCount coll)]
+    (loop [i k a acc]
+      (if (< i n) (recur (+ i 1) (vs.kernel-collections/reader_accum_push a (-fnth coll i))) a))))
+(defn- -acc-into [acc coll] (-acc-onto acc coll 0))
+(defn- -acc-from [coll k] (-acc-onto (vs.kernel-collections/reader_accum_new) coll k))
+
+;; the consume boundaries, as this module's own one-arg members. Each takes an
+;; ACCUMULATOR (the reader's contract: produceList / the `ml` arm consume a
+;; T_VEC accumulator) OR a FORM — a re-tag (vector -> list) or a fresh copy —
+;; which is re-seeded through an accumulator first. Measured: handing a
+;; slab-form offset straight to the boundary reaches produceList's
+;; `.every` (TypeError: l1.every is not a function) at `(when true 1)`;
+;; `(-make-list (-form-into …))` compositions hand a FORM to the
+;; boundary. A plain accumulator passes through: `isVector` / `isList`
+;; are false on a kernel vec root, on a knc handle and on an unbranded
+;; JS array.
+;;
+(defn- -as-accum [x] (if (or (vs.form-runtime/isVector x) (vs.form-runtime/isList x)) (-acc-from x 0) x))
+(defn- -make-list [items] (vs.form-runtime/makeList (-as-accum items)))
+(defn- -make-vector [items] (vs.form-runtime/makeVector (-as-accum items)))
+
+;; 'list'-form of N elements
+(defn- -list1 [a] (-make-list (-acc1 a)))
+(defn- -list2 [a b] (-make-list (-acc2 a b)))
+(defn- -list3 [a b c] (-make-list (-acc3 a b c)))
+(defn- -list4 [a b c d] (-make-list (-acc4 a b c d)))
+(defn- -list6 [a b c d e f] (-make-list (-acc6 a b c d e f)))
+
+;; 'vector'-form of N elements
+(defn- -vec0 [] (-make-vector (-acc0)))
+(defn- -vec1 [a] (-make-vector (-acc1 a)))
+(defn- -vec2 [a b] (-make-vector (-acc2 a b)))
+(defn- -vec3 [a b c] (-make-vector (-acc3 a b c)))
+(defn- -vec4 [a b c d] (-make-vector (-acc4 a b c d)))
+
+;; (head . tail) and (form ‥ x) — list cons and snoc. `.concat` on an
+;; array receiver has no native arm (the native string-method arms are
+;; charAt/charCodeAt/endsWith/includes/indexOf/lastIndexOf/slice/
+;; startsWith/substring, all STRING receivers), so these members build
+;; the result natively instead.
+(defn- -list-cons [head tail] (-make-list (-acc-into (-acc1 head) tail)))
+(defn- -list-snoc [form x] (-make-list (-acc-push (-acc-from form 0) x)))
+
+;; rest of a form from index k as a FORM. Array `.slice` has no native
+;; arm (`.slice` is native only for a STRING receiver), so the tail is
+;; rebuilt through an accumulator; the string slices in `bare-name`
+;; stay as they are.
+(defn- -tail-of [f k] (-make-vector (-acc-from f k)))
+(defn- -vec6 [a b c d e f] (-make-vector (-acc6 a b c d e f)))
+
+;; FORM-append: read-back sites (`.-length` / `aget` / a later append) need a
+;; FORM, not a write-only accumulator (see AN ACCUMULATOR CANNOT BE READ
+;; BACK above), so these re-seed from the form and consume again. The widths here are macro
+;; arities — single digits — so the re-seed is bounded by the form it copies.
+(defn- -form-conj [f x] (-make-vector (-acc-push (-acc-from f 0) x)))
+(defn- -form-conj2 [f a b] (-make-vector (-acc-push (-acc-push (-acc-from f 0) a) b)))
+(defn- -form-conj3 [f a b c] (-make-vector (-acc-push (-acc-push (-acc-push (-acc-from f 0) a) b) c)))
+(defn- -form-into [f g] (-make-vector (-acc-into (-acc-from f 0) g)))
+(defn- -form-into-from [f g k] (-make-vector (-acc-onto (-acc-from f 0) g k)))
+
+;; re-tag — rebuild `items` (a FORM or an accumulator) under the proto form's
+;; kind, through a consume boundary on every arm. LIST / VECTOR: this
+;; module's own boundaries. MAP / SET: the reader-host consume seams
+;; `makeMap` / `makeSet` (they resolve an accumulator or a form alike,
+;; then brand; natively the `mm` / `ms` exports). A property write
+;; (`(set! (.-_type arr) t)`) is not used: on a slab-form offset it is a
+;; silent no-op, so a map rebuilt from all-encodable items would come
+;; back as a VECTOR (measured).
+;;
+(defn- -re-tag [proto items]
+  (if (vs.form-runtime/isList proto)
+    (-make-list items)
+    (if (vs.form-runtime/isVector proto)
+      (-make-vector items)
+      (if (form-map? proto)
+        (vs.reader-host/makeMap (-as-accum items))
+        (vs.reader-host/makeSet (-as-accum items))))))
+
+
+;; -js-get: (o, k) => (o == null ? null : o[k]). `aget` emits a direct
+;; bracket read.
+(defn- -js-get [o k] (if (nil? o) nil (aget o k)))
+;; a fn value on the native target is a closure block; `fn?` (`fnq` in a
+;; linked program) answers that. The JS `Function` global does not exist
+;; there, so an `instance?` test against it would reach an unresolved
+;; `host-instance`.
+(defn- -js-fn? [x] (fn? x))
+
+
+
+;; -throw-err: (msg) => { throw new Error(msg); }. emit-throw wraps the
+;; throw in an IIFE, so the call sites keep their expression position
+;; unchanged. The thrown value is a catchable IllegalArgumentException (the
+;; shape every other throw of this file takes): `(throw (js/Error. msg))`
+;; tripped a linked program (`RUN-TRIP form 0 ex-info`, MEASURED 2026-10-13 on
+;; the committed builder for (vs.macros/m-auto-par-min-size-set -1)) -- a trip
+;; nothing catches, so the setter's contract was untestable (L06 C11).
+(defn- -throw-err [msg] (throw (vs.core/prog-h-throwable "java.lang.IllegalArgumentException" msg)))
+
+;; ── vs.reader-host calls ──────────────────────────────────────────────
+;; sym / keyword / symMeta / withSymMeta / isSet / makeMap / makeSet
+;; stay OWNED by the reader: the symbol spelling (SYM_PREFIX / SYM_NS_SEP), the
+;; {_type:"keyword", name, ns} shape and the reader's meta side-tables are
+;; that module's state, and replicating them here would fork the form
+;; model. `(vs.reader-host/x …)` emits `$.$ns["vs.reader-host/x"](…)`,
+;; which resolves to that namespace's named export.
+;;
+;; The two wrappers exist only to supply the 2nd arity (ns) the 1-arg
+;; call sites elide, as nil.
+(defn- -sym [n] (vs.reader-host/sym n nil))
+;; a core form's head, qualified as Clojure's own expansions write it (`clojure.core/deftype`): a namespace that
+;; replaced the bare name (F1, analyzer.vs special-head-replaced?: eve.alpha's extend-type macro) never receives this
+;; expansion's form; the analyzer dispatches clojure.core/<special> to the special form itself (core-head-form)
+;; core functions an expansion calls are written through -core-sym (clojure.core/<n>), as Clojure's syntax-quote writes
+;; them: a namespace that excludes `get` and defines its own (vs.fetch's HTTP GET, eve.obj's field read) must not have
+;; a defrecord, protocol, multimethod, threading or reify expansion call it (M0, 2026-10-25: every (-sym "get"))
+(defn- -core-sym [n] (vs.reader-host/sym n "clojure.core"))
+(defn- -kw [n] (vs.reader-host/keyword n nil))
+
+;; -val-eq: (a, b) => (a === b) || (a == null && b == null). `===` differs
+;; from js/Object.is on exactly two pairs — (NaN, NaN) and (+0, -0) — and
+;; -strict-eq handles both (cross-checked against `===` over 529 value
+;; pairs with 0 mismatches). js/Number.isFinite is false for every
+;; non-number, so the zero arm can never fire on a non-numeric operand.
+;;
+;; Why not `identical?` (which IS `===`): this namespace installs before
+;; the runtime is booted, and identical? / number? / = are core-band
+;; members not available at that point. So `===` has no native spelling
+;; available to this file; every caller that wants `===` routes through
+;; -strict-eq instead of reaching for js/Object.is itself.
+(defn- -strict-eq [a b]
+  (if (js/Object.is a b)
+    (if (js/Number.isNaN a) false true)
+    (if (js/Number.isFinite a)
+      (if (js/Number.isFinite b)
+        (if (js/Object.is (js/Math.abs a) 0)
+          (js/Object.is (js/Math.abs b) 0)
+          false)
+        false)
+      false)))
+(defn- -val-eq [a b]
+  (if (-strict-eq a b) true (if (nil? a) (nil? b) false)))
+
+;; -defined?: (x) => x !== undefined. Below -strict-eq so it can borrow the
+;; file's one `===` instead of reaching for js/Object.is a second time.
+(defn- -defined? [x] (not (-strict-eq x js/undefined)))
+
+;; -nil-or-bool?: x === null || x === undefined || typeof x === "boolean".
+;; The boolean domain is exactly {true, false}, so no typeof is needed.
+(defn- -nil-or-bool? [x]
+  (if (nil? x) true (if (-strict-eq x true) true (-strict-eq x false))))
+
+;; ── THE TWO typeof QUESTIONS, NATIVE ──────────────────────────────────
+;; `typeof x === "number"` and the JS is-object test have no typeof form
+;; in this dialect; both are decided natively here.
+;;
+;; -num? = `typeof x === "number"` — asked of a FORM, to keep a number literal
+;; out of `-js-obj?`'s object arm. A bare number
+;; may be a slab collection form's OFFSET; `typeof` (and `number?`) would take
+;; the collection for a number and `-js-obj?` would answer false for it — the
+;; walkers would then return a slab form unwalked. form_runtime's isNumberForm
+;; asks the question the callers mean (registry first: a slab form is never a
+;; number form; nil -> false), so a slab form is judged the object it is — the
+;; same answer a `_type` array gets.
+(defn- -num? [x] (vs.form-runtime/isNumberForm x))
+;; -js-obj? = `x !== undefined && (x === null || (typeof x !== "function"
+;; && Object(x) === x))`. Written out over the domain the form model actually
+;; carries: undefined -> false; NIL -> TRUE (the load-bearing arm — the
+;; `typeof null === "object"` branch `flag-from-map` relies on); a function ->
+;; false; a STRING -> false (symbols are marker strings in this form model,
+;; so `Object(sym) !== sym`); a number FORM -> false; a boolean -> false;
+;; everything else (a `._type` array — list / vector / map / set — a keyword
+;; object, a plain object, and a slab collection form —
+;; a bare offset here, and an OBJECT by the analyzer's own classification:
+;; form_runtime's isObject bridge answers true for it) -> true, which is
+;; `Object(x) === x` for the JS values and the design's answer for the slab
+;; ones. The one JS-property WRITE on a walked form, the `_meta` carry, goes
+;; through `-copy-meta` (below shape-walk-default-arm), which a slab `out`
+;; cannot take.
+(defn- -js-obj? [x]
+  (if (-defined? x)
+    (if (nil? x)
+      true
+      (if (-js-fn? x)
+        false
+        (if (analyzer-string? x)
+          false
+          (if (-num? x)
+            false
+            (if (-nil-or-bool? x) false true)))))
+    false))
+
+;; -finite-num?: (x) => Number.isFinite(x) — true only for a number that
+;; is neither NaN nor ±Infinity, and false for every non-number without
+;; coercing.
+(defn- -finite-num? [x] (js/Number.isFinite x))
+
+;; -truthy?: (x) => Boolean(x) — JS truthiness, which is NOT the `if`
+;; form's truthiness: VS `if` lowers to `$.truth_(test)`, where only nil
+;; and false are falsy, while JS also counts 0, -0, "" and NaN. So
+;; `(if x true false)` would silently change the answer for a form that
+;; IS the number 0 or the empty string — e.g. `(assert e 0)`, whose
+;; second argument is treated as "no message". The five falsy cases are
+;; spelled out instead: nil, false, 0 (which `===` also matches for -0),
+;; "", and NaN (the only value not identical to itself). BigInt 0n is the
+;; one JS falsy value not covered; no reader form is a BigInt.
+;;
+;; -in-arr?: Set.prototype.has over a string table, natively. The tables
+;; below (missing vars, pure / impure builtins, transducible heads) and
+;; the per-scope locals are MEMBERSHIP-ONLY, so a JS Set buys nothing
+;; the array does not already carry, and the tables cost no host call
+;; and no set constructor at install time (this namespace installs
+;; before the runtime is booted). The lookup is a linear scan instead of
+;; a hash probe; every caller is the cold purity/expansion path, never a
+;; per-node loop.
+;;
+(defn- -in-arr? [arr x]
+  (let [n (vs.form-runtime/formCount arr)]
+    (loop [i 0]
+      (if (< i n)
+        (if (-strict-eq (-fnth arr i) x) true (recur (+ i 1)))
+        false))))
+
+(defn- -truthy? [x]
+  (if (nil? x)
+    false
+    (if (-strict-eq x false)
+      false
+      (if (-strict-eq x 0)
+        false
+        (if (-strict-eq x "")
+          false
+          (-strict-eq x x))))))
+
+;; ── MACROSTATE ────────────────────────────────────────────────────────
+;;
+;; The expander's mutable state, held in THE RUNTIME ATOM — vs.core/
+;; runtime-atom, the slab's one runtime atom (kernel program_runtime.vs
+;; pm_runtime_atom: minted once per slab at its header cell and addressed
+;; by every context in the process), under three entries of its map:
+;;   :vs.macros/gensym-counter      — read by `is` (via m-gensym)
+;;   :vs.macros/auto-par-chunk-size — read by flush-par-xfs / flush-split-merge
+;;   :vs.macros/auto-par-min-size   — the cost gate's threshold, read by
+;;                              expand-auto-par-thread-last (-gate-fires?)
+;;                              and auto-explain (L06 C11)
+;;
+;; Why not atoms of this namespace's own (F8; John's ruling of
+;; 2026-10-16: build the unbuilt channel — compiler/analyzer state is
+;; runtime-atom data, available to macros): a top-level atom def is one
+;; holder PER INSTANCE of this file, and a process holds more than one
+;; instance of the expander's state — the compiled program's vs.macros
+;; and the runtime compiler's are distinct instances with distinct
+;; cells. Measured on the pre-fix builder, in one process: the program
+;; drew gensyms 1, 2 from its counter; the engine's `is` expansion drew
+;; 1, 2 again from its own; the program's next draw was 3 — and the
+;; cost gate read a holder the program's setter had not reliably
+;; written (l06_c11_cost_gate_test read 18 passed / 2 failed). VSv1
+;; never saw the split: its macro state lived in the one global `$`
+;; registry. The wasm port's one process-wide store is the runtime
+;; atom, so the entries live there — the program's setter, the engine's
+;; gate and eval address the same atom and the same map. (Wave B's
+;; one-holder attempt put the cell in vs.core's var registry; a
+;; registry is per-instance too, and it measured no change.)
+;;
+;; Defaults are read-side (1 / 1024 / 1024), so no install step exists
+;; and nothing runs at this file's load: a fresh slab's nil answers the
+;; defaults, and a statically compiled artifact — which never expands
+;; at run time — carries no macro-time state of its own. The entries
+;; appear only where a runtime atom is actually written.
+;;
+;; The write is one `swap!` of the runtime atom (a change arbitrated
+;; by a regular atom swap, so two contexts writing at once lose no
+;; entry) whose fn assocs through the kernel's own slab-map row,
+;; `vs.core/rt-map-assoc`, seeded by `vs.core/rt-map0` when the root
+;; is still nil. The plain spellings do not serve here: this file's
+;; fns run as MEMBERS of the builder (docs/compiler-members.md), and
+;; from member-compiled code a bare `assoc` binds the host.construct
+;; leg stub and a bare `compare-and-set!` binds a name stub — both
+;; RUN-TRIP on first use, measured by member-check bisection (the
+;; first chain with the plain spellings compiled clean and GEN2 ==
+;; GEN3 byte-identical, then walled every nontrivial program compile
+;; and tripped both write fns at run time). `swap!`, `deref`, `get`
+;; and the `(vs.core/rt-…)` rows are the member-served spellings.
+;;
+;; The gensym counter is process-global by contract (a slab is its
+;; process's runtime).
+
+(defn- -macro-state
+  "the runtime atom's value: the macro-state map, nil before any write"
+  []
+  (deref (vs.core/runtime-atom)))
+
+(defn- -macro-state-assoc
+  "st with k -> v, as a slab map: rt-map-assoc over an rt-map0 seed
+   when st is still nil (a fresh slab's root)"
+  [st k v]
+  (vs.core/rt-map-assoc (if (nil? st) (vs.core/rt-map0) st) k v))
+
+(defn- -macro-state-put!
+  "assoc one macro-state entry into the runtime atom, by one swap"
+  [k v]
+  (swap! (vs.core/runtime-atom) (fn [st] (-macro-state-assoc st k v))))
+
+;; (m-gensym "expected__") → the symbol expected__<n> (prefix + counter,
+;; counter post-incremented), so output compares equal under the gate's
+;; temp canonicalizer with no special case. The draw is one swap: the
+;; counter the draw leaves behind is n + 1, so two contexts drawing at
+;; once can never mint the same temp.
+;;
+(defn m-gensym [prefix]
+  (let [new-st (swap! (vs.core/runtime-atom)
+                      (fn [st] (-macro-state-assoc st :vs.macros/gensym-counter
+                                                   (+ (get st :vs.macros/gensym-counter 1) 1))))]
+    (-sym (str prefix (- (get new-st :vs.macros/gensym-counter) 1)))))
+
+;; auto-par-fuse cost-model thresholds. The chunk size is read by
+;; flush-par-xfs / flush-split-merge (they embed it in the expansion);
+;; the min size is read by expand-auto-par-thread-last (the phase-1
+;; cost gate: vector-literal seeds smaller than the threshold downgrade
+;; to the sequential auto>> shape) and by auto-explain's pmap
+;; diagnostic. `m-auto-par-min-size-set` validates its argument and throws its
+;; fixed message for a negative, non-numeric or non-finite n (the auto-par-fuse
+;; foundation tests assert that throw for -1 / 'nope' / NaN).
+(defn m-auto-par-min-size-get []
+  (get (-macro-state) :vs.macros/auto-par-min-size 1024))
+
+(defn m-auto-par-min-size-set [n]
+  (if (if (-finite-num? n) (>= n 0) false)
+    (do (-macro-state-put! :vs.macros/auto-par-min-size n) nil)
+    (-throw-err "_setAutoParMinSize: n must be a non-negative finite number")))
+
+(defn m-auto-par-chunk-size-get []
+  (get (-macro-state) :vs.macros/auto-par-chunk-size 1024))
+
+;; ── small shared helpers ──────────────────────────────────────────────
+
+;; (sym-named? f "quote") — is f the unqualified symbol with this name?
+(defn sym-named? [f nm]
+  (and (reader-symbol? f) (-val-eq (reader-symbol-name f) nm)))
+
+;; already-quoted? — (quote x) list shape
+(defn quoted-form? [t]
+  (and (vs.form-runtime/isList t)
+       (-val-eq (vs.form-runtime/formCount t) 2)
+       (sym-named? (-fnth t 0) "quote")))
+
+;; temp symbol "prefix<N>" — prefix carries the trailing "__" (every
+;; call site passes "xxx__"), N threads per expansion from 0.
+(defn tmp-sym [prefix n]
+  (-sym (str prefix n)))
+
+;; rest of a list form, as a FORM (`form.slice(1)`; see `-tail-of`)
+(defn form-tail [f]
+  (-tail-of f 1))
+
+;; ── threading arrows ──────────────────────────────────────────────────
+
+;; (-> x (f a) g) → (g (f x a))
+(defn thread-first-core [x forms]
+  (let [n (vs.form-runtime/formCount forms)]
+    (loop [i 0 result x]
+      (if (< i n)
+        (let [form (-fnth forms i)]
+          (recur (+ i 1)
+                 (if (vs.form-runtime/isList form)
+                   (-make-list (-form-into (-vec2 (-fnth form 0) result) (form-tail form)))
+                   (-list2 form result))))
+        result))))
+(defn expand-thread-first [x & forms] (thread-first-core x forms))
+
+;; (->> x (f a) g) → (g (f a x))
+(defn thread-last-core [x forms]
+  (let [n (vs.form-runtime/formCount forms)]
+    (loop [i 0 result x]
+      (if (< i n)
+        (let [form (-fnth forms i)]
+          (recur (+ i 1)
+                 (if (vs.form-runtime/isList form)
+                   (-list-snoc form result)
+                   (-list2 form result))))
+        result))))
+(defn expand-thread-last [x & forms] (thread-last-core x forms))
+
+;; (as-> x name f1 f2) → (let [name x, name f1] f2)
+(defn as-thread-core [expr name forms]
+  (let [n (vs.form-runtime/formCount forms)]
+    (loop [i 0 bindings (-vec2 name expr)]
+      (if (< i (- n 1))
+        (recur (+ i 1) (-form-conj2 bindings name (-fnth forms i)))
+        (-list3 (-sym "let")
+                                   (-make-vector bindings)
+                                   (if (> n 0) (-fnth forms (- n 1)) name))))))
+(defn expand-as-thread [expr name & forms] (as-thread-core expr name forms))
+
+;; some->/some->> share one chain builder differing only in thread position.
+;; JS gensyms one temp per form from the global counter; here n threads 0,1,…
+(defn some-chain [x forms thread-first?]
+  (let [n (vs.form-runtime/formCount forms)]
+    (loop [i 0 result x]
+      (if (< i n)
+        (let [form (-fnth forms i)
+              tmp  (tmp-sym "some__" i)
+              call (if (vs.form-runtime/isList form)
+                     (if thread-first?
+                       (-make-list (-form-into (-vec2 (-fnth form 0) tmp) (form-tail form)))
+                       (-list-snoc form tmp))
+                     (-list2 form tmp))]
+          (recur (+ i 1)
+                 (-list3 (-sym "let")
+                   (-vec2 tmp result)
+                   (-list4 (-sym "if")
+                     (-list2 (-sym "nil?") tmp)
+                     nil
+                     call))))
+        result))))
+
+;; (some-> x & forms) — empty forms returns x unchanged
+(defn expand-some-thread [x & forms]
+  (some-chain x forms true))
+
+;; (some->> x & forms)
+(defn expand-some-thread-last [x & forms]
+  (some-chain x forms false))
+
+;; cond->/cond->> as Clojure expands them (UP1 D2: macroexpand answers the reference's shape): (clojure.core/let
+;; [g x g step …] last-step) — each step but the last rebinds g, the last is the body (g itself when there is none) —
+;; a step (if test (clojure.core/-> g form) g), ->> for cond->>. g is G__0: one name per expansion, which a cond-> in a
+;; step rebinds in its own let. MEASURED before (builder f87257fc): (let [cond__0 1 cond__0 (if true (inc cond__0)
+;; cond__0)] cond__0), the threading inlined.
+(defn cond-thread-step [clauses i g arrow]
+  (-list4 (-sym "if") (-fnth clauses i) (-list3 arrow g (-fnth clauses (+ i 1))) g))
+(defn cond-thread-chain [x clauses thread-first?]
+  (let [n (vs.form-runtime/formCount clauses)]
+    (if (not (-even? n))
+      (-throw-err (if thread-first?
+                       "cond-> requires even number of clauses"
+                       "cond->> requires even number of clauses"))
+      (let [g (tmp-sym "G__" 0)
+            arrow (vs.reader-host/sym (if thread-first? "->" "->>") "clojure.core")]
+        (loop [i 0 bindings (-vec2 g x)]
+          (if (< (+ i 2) n)
+            (recur (+ i 2) (-form-conj2 bindings g (cond-thread-step clauses i g arrow)))
+            (-list3 (vs.reader-host/sym "let" "clojure.core") (-make-vector bindings)
+                    (if (< i n) (cond-thread-step clauses i g arrow) g))))))))
+
+(defn expand-cond-thread [x & clauses]
+  (cond-thread-chain x clauses true))
+
+(defn expand-cond-thread-last [x & clauses]
+  (cond-thread-chain x clauses false))
+
+;; ── conditionals ──────────────────────────────────────────────────────
+
+;; (when test & body) → (if test (do & body))
+(defn when-core [test body]
+  (-list3 (-sym "if") test
+    (-make-list (-acc-into (-acc1 (-sym "do")) body))))
+(defn expand-when [test & body] (when-core test body))
+
+;; (when-not test & body) → (if (not test) (do & body))
+(defn when-not-core [test body]
+  (-list3 (-sym "if")
+    (-list2 (-sym "not") test)
+    (-make-list (-acc-into (-acc1 (-sym "do")) body))))
+(defn expand-when-not [test & body] (when-not-core test body))
+
+;; (when-let [x expr] & body) → (let [when_let__0 expr] (when when_let__0 (let [x when_let__0] & body))) — the
+;; VALUE is tested, then bound, so x may be a destructuring form, as Clojure's (MEASURED before: (when-let [[a & b]
+;; [1 2 3]] …) tested the vector [a & b] itself and refused `&`: Unable to resolve symbol). if-let-core's shape.
+;; Core takes body as a JS array so when-first can chain without apply.
+(defn when-let-core [bindings body]
+  (if (not (and (vs.form-runtime/isVector bindings) (-val-eq (vs.form-runtime/formCount bindings) 2)))
+    (-throw-err "when-let requires a vector of 2 forms")
+    (let [tmp (tmp-sym "when_let__" 0)]
+      (-list3 (-sym "let") (-vec2 tmp (-fnth bindings 1))
+        (-list3 (-sym "when") tmp
+          (-make-list (-form-into (-vec2 (-sym "let") (-vec2 (-fnth bindings 0) tmp)) body)))))))
+
+(defn expand-when-let [bindings & body]
+  (when-let-core bindings body))
+
+;; (lazy-seq & body) → (lazy-seq* (fn* [] & body))
+;; The expansion stays lazy: realizing the body at once would hang an infinite
+;; seq (measured: `(first (lazy-seq [1 2]))` tripped in a LINKED PROGRAM when it
+;; did). core.vs `lazy-seq*` builds the delayed carrier (an 'LZSQ' slab frame,
+;; realized once by `vs--carrier-head`), `lazy-seq*` is a roster core name
+;; (core_vars.vs), and the program's seq rows route the carrier
+;; (program-runtime.wat, the LZSQ block).
+(defn lazy-seq-core [body]
+  (-list2 (-sym "lazy-seq*")
+    (-make-list (-form-into (-vec2 (-sym "fn*") (-vec0)) body))))
+(defn expand-lazy-seq [& body] (lazy-seq-core body))
+;; (lazy-cat & colls) → (concat (lazy-seq c1) (lazy-seq c2) …), Clojure's definition: each coll's form is evaluated
+;; only when the concat reaches it, so a lazy-cat may name the seq it defines — `(def fib (lazy-cat [0 1] (map +
+;; (rest fib) fib)))` (UP1 packet A4)
+(defn lazy-cat-core [colls]
+  (let [n (vs.form-runtime/formCount colls)]
+    (loop [i 0 acc (-vec0)]
+      (if (< i n)
+        (recur (+ i 1) (arr-push acc (-list2 (-sym "lazy-seq") (-fnth colls i))))
+        (-make-list (-form-into (-vec1 (-sym "concat")) acc))))))
+
+;; (when-first [x coll] & body) → when-let with (first coll)
+;; (JS calls when_let directly; the when-let-core sibling call mirrors that.)
+(defn when-first-core [bindings body]
+  (if (not (and (vs.form-runtime/isVector bindings) (-val-eq (vs.form-runtime/formCount bindings) 2)))
+    (-throw-err "when-first requires a vector of 2 forms")
+    (when-let-core
+      (-vec2 (-fnth bindings 0)
+        (-list2 (-core-sym "first") (-fnth bindings 1)))
+      body)))
+(defn expand-when-first [bindings & body] (when-first-core bindings body))
+
+;; (when-some [x expr] & body) → (let [x expr] (if (some? x) (do & body)))
+(defn when-some-core [bindings body]
+  (if (not (and (vs.form-runtime/isVector bindings) (-val-eq (vs.form-runtime/formCount bindings) 2)))
+    (-throw-err "when-some requires a vector of 2 forms")
+    (-list3 (-sym "let") bindings
+      (-list3 (-sym "if")
+        (-list2 (-sym "some?") (-fnth bindings 0))
+        (-make-list (-acc-into (-acc1 (-sym "do")) body))))))
+(defn expand-when-some [bindings & body] (when-some-core bindings body))
+
+;; (if-not test then else?) — 2-vs-3-arity split mirrors the JS
+;; `else_ !== undefined` check under the applyMacro spread call
+;; Reader forms never contain JS undefined, so arity IS the check.
+(defn- -if-not2 [test then]
+  (-list3 (-sym "if") (-list2 (-sym "not") test) then))
+(defn- -if-not3 [test then else]
+  (-list4 (-sym "if") (-list2 (-sym "not") test) then else))
+;; The multi-arity `expand-if-not` stays EXACTLY as the JS registry applies
+;; it; only the in-module dispatch below calls the fixed-arity siblings. A
+;; multi-arity member (manifest memberSigs "m") still host-calls at every
+;; call site, the same way a rest parameter does.
+(defn expand-if-not
+  ([test then] (-if-not2 test then))
+  ([test then else] (-if-not3 test then else)))
+
+;; (if-let [x expr] then else?) — a missing else is nil; both arities
+;; normalize to the same core call.
+(defn if-let-core [bindings then else tmp-prefix some-check?]
+  (if (not (and (vs.form-runtime/isVector bindings) (-val-eq (vs.form-runtime/formCount bindings) 2)))
+    (-throw-err (if some-check?
+                     "if-some requires a vector of 2 forms"
+                     "if-let requires a vector of 2 forms"))
+    (let [tmp (tmp-sym tmp-prefix 0)]
+      (-list3 (-sym "let")
+        (-vec2 tmp (-fnth bindings 1))
+        (-list4 (-sym "if")
+          (if some-check?
+            (-list2 (-sym "some?") tmp)
+            tmp)
+          (-list3 (-sym "let")
+            (-vec2 (-fnth bindings 0) tmp)
+            then)
+          else)))))
+
+(defn expand-if-let
+  ([bindings then] (if-let-core bindings then nil "if_let__" false))
+  ([bindings then else] (if-let-core bindings then else "if_let__" false)))
+
+(defn expand-if-some
+  ([bindings then] (if-let-core bindings then nil "if_some__" true))
+  ([bindings then else] (if-let-core bindings then else "if_some__" true)))
+
+;; (cond & clauses) → nested if; :else keyword short-circuits
+(defn cond-chain [clauses i n]
+  (let [test (-fnth clauses i)
+        then (-fnth clauses (+ i 1))]
+    (if (and (reader-keyword? test) (-val-eq (.-name test) "else"))
+      then
+      (if (>= (+ i 2) n)
+        (-list3 (-sym "if") test then)
+        (-list4 (-sym "if") test then
+                                   (cond-chain clauses (+ i 2) n))))))
+
+(defn cond-core [clauses]
+  (let [n (vs.form-runtime/formCount clauses)]
+    (if (-val-eq n 0)
+      nil
+      (if (not (-even? n))
+        (-throw-err "cond requires even number of forms")
+        (cond-chain clauses 0 n)))))
+(defn expand-cond [& clauses] (cond-core clauses))
+
+;; THE NO-MATCH RAISE (UP1 B4): `case` and `condp` with no clause taking the value throw Clojure's
+;; IllegalArgumentException, "No matching clause: <the value>" — `(throw (vs.core/prog-h-throwable
+;; "java.lang.IllegalArgumentException" (str "No matching clause: " v)))`, the THROWABLE vs.core's own raises throw (core.vs,
+;; the EXCEPTIONS family), so a `catch` selects it by class and `ex-message` reads it. MEASURED before (builder f87257fc):
+;; both built `(new js/Error "No matching clause in …")` with the class symbol spelled whole — the name "js/Error", no
+;; namespace — which leg-class never reads as the js/Error leg, so the host `new` stayed and a linked program trapped at
+;; LEG!host.construct-1, past every `try`.
+(defn no-match-throw [v]
+  (-list2 (-sym "throw")
+    (-list3 (vs.reader-host/sym "prog-h-throwable" "vs.core") "java.lang.IllegalArgumentException"
+      (-list3 (-sym "str") "No matching clause: " v))))
+
+;; (condp pred expr & clauses) — Clojure's: pred and expr are each evaluated once (a pred that is a symbol is called by
+;; that name, a compound one through a temp, both before expr), `test result` is (if (pred test expr) result …), `test :>>
+;; f` is (let [p (pred test expr)] (if p (f p) …)), a lone last clause is the default, and no match is no-match-throw.
+(defn condp-body [pred tmp clauses i n]
+  (cond
+    (>= i n) (no-match-throw tmp)
+    (-val-eq i (- n 1)) (-fnth clauses i)
+    (and (< (+ i 2) n) (kw-named? (-fnth clauses (+ i 1)) ">>"))
+      (let [p (tmp-sym "condp_p__" i)]
+        (-list3 (-sym "let")
+          (-vec2 p (-list3 pred (-fnth clauses i) tmp))
+          (-list4 (-sym "if") p
+            (-list2 (-fnth clauses (+ i 2)) p)
+            (condp-body pred tmp clauses (+ i 3) n))))
+    :else
+      (-list4 (-sym "if")
+        (-list3 pred (-fnth clauses i) tmp)
+        (-fnth clauses (+ i 1))
+        (condp-body pred tmp clauses (+ i 2) n))))
+
+(defn condp-core [pred expr clauses]
+  (let [tmp (tmp-sym "condp__" 0)
+        n   (vs.form-runtime/formCount clauses)]
+    (if (reader-symbol? pred)
+      (-list3 (-sym "let") (-vec2 tmp expr) (condp-body pred tmp clauses 0 n))
+      (let [ps (tmp-sym "condp_pred__" 0)]
+        (-list3 (-sym "let") (-vec4 ps pred tmp expr) (condp-body ps tmp clauses 0 n))))))
+(defn expand-condp [pred expr & clauses] (condp-core pred expr clauses))
+
+;; (case e & clauses) — quote-normalizing equality chain
+(defn case-eq [tmp t]
+  (if (quoted-form? t)
+    (-list3 (-sym "=") tmp t)
+    (-list3 (-sym "=") tmp
+                               (-list2 (-sym "quote") t))))
+
+(defn case-alts [tmp test]
+  (let [n (vs.form-runtime/formCount test)]
+    (loop [j 0 alts (-vec0)]
+      (if (< j n)
+        (recur (+ j 1) (-form-conj alts (case-eq tmp (-fnth test j))))
+        alts))))
+
+(defn case-chain [pairs i np dflt tmp]
+  (if (>= i np)
+    dflt
+    (let [test   (-fnth pairs i)
+          result (-fnth pairs (+ i 1))
+          cnd (if (vs.form-runtime/isList test)
+                (if (-val-eq (vs.form-runtime/formCount test) 0)
+                  false
+                  (let [alts (case-alts tmp test)]
+                    (if (-val-eq (vs.form-runtime/formCount alts) 1)
+                      (-fnth alts 0)
+                      (-make-list (-acc-into (-acc1 (-sym "or")) alts)))))
+                (case-eq tmp test))]
+      (-list4 (-sym "if") cnd result
+                                 (case-chain pairs (+ i 2) np dflt tmp)))))
+
+;; a test constant two clauses name — Clojure's case refuses it as it expands, "Duplicate case test constant: <c>"
+;; (UP1 B4): a keyword or symbol compared by name and namespace, a string, number or char by value, each element of a
+;; list test (an or-group) counted. A composite constant is not compared. MEASURED before (builder f87257fc):
+;; (case x :a 1 :a 2) took the first clause.
+(defn case-const-eq? [a b]
+  (cond
+    (reader-keyword? a) (and (reader-keyword? b) (-val-eq (.-name a) (.-name b)) (-val-eq (vs.reader/keyword-ns a) (vs.reader/keyword-ns b)))
+    (reader-symbol? a) (and (reader-symbol? b) (-val-eq (reader-symbol-name a) (reader-symbol-name b))
+                            (-val-eq (reader-symbol-ns a) (reader-symbol-ns b)))
+    (or (reader-keyword? b) (reader-symbol? b)) false
+    :else (-val-eq a b)))
+(defn case-const-text [c]
+  (cond
+    (reader-keyword? c) (str ":" (if (nil? (vs.reader/keyword-ns c)) "" (str (vs.reader/keyword-ns c) "/")) (.-name c))
+    (reader-symbol? c) (str (if (nil? (reader-symbol-ns c)) "" (str (reader-symbol-ns c) "/")) (reader-symbol-name c))
+    :else (str c)))
+(defn case-see [seen c]
+  (let [n (vs.form-runtime/formCount seen)]
+    (if (loop [j 0] (if (< j n) (if (case-const-eq? (-fnth seen j) c) true (recur (+ j 1))) false))
+      (vs.reader/reader-error! nil (str "Duplicate case test constant: " (case-const-text c)))
+      (-form-conj seen c))))
+(defn case-check-dupes [clauses np]
+  (loop [i 0 seen (-vec0)]
+    (if (< i np)
+      (let [t (-fnth clauses i)]
+        (recur (+ i 2)
+               (if (vs.form-runtime/isList t)
+                 (let [m (vs.form-runtime/formCount t)]
+                   (loop [j 0 s2 seen] (if (< j m) (recur (+ j 1) (case-see s2 (-fnth t j))) s2)))
+                 (case-see seen t))))
+      seen)))
+
+(defn case-core [e clauses]
+  (let [tmp (tmp-sym "case__" 0)
+        n   (vs.form-runtime/formCount clauses)
+        odd (not (-even? n))
+        np  (if odd (- n 1) n)
+        dflt (if odd (-fnth clauses (- n 1)) (no-match-throw tmp))]
+    (case-check-dupes clauses np)
+    (-list3 (-sym "let")
+      (-vec2 tmp e)
+      (case-chain clauses 0 np dflt tmp))))
+(defn expand-case [e & clauses] (case-core e clauses))
+
+;; ── boolean chains — one fresh temp per recursion level (n threads) ───
+
+;; (and) → true; (and x) → x; else one let-bound temp per level
+(defn and-chain [forms i n]
+  (if (-val-eq (- (vs.form-runtime/formCount forms) i) 1)
+    (-fnth forms i)
+    (let [tmp (tmp-sym "and__" n)]
+      (-list3 (-sym "let")
+        (-vec2 tmp (-fnth forms i))
+        (-list4 (-sym "if") tmp
+                                   (and-chain forms (+ i 1) (+ n 1))
+                                   tmp)))))
+
+(defn and-core [forms]
+  (let [n (vs.form-runtime/formCount forms)]
+    (if (-val-eq n 0) true (and-chain forms 0 0))))
+(defn expand-and [& forms] (and-core forms))
+
+;; (or) → nil; (or x) → x; else one let-bound temp per level
+(defn or-chain [forms i n]
+  (if (-val-eq (- (vs.form-runtime/formCount forms) i) 1)
+    (-fnth forms i)
+    (let [tmp (tmp-sym "or__" n)]
+      (-list3 (-sym "let")
+        (-vec2 tmp (-fnth forms i))
+        (-list4 (-sym "if") tmp tmp
+                                   (or-chain forms (+ i 1) (+ n 1)))))))
+
+(defn or-core [forms]
+  (let [n (vs.form-runtime/formCount forms)]
+    (if (-val-eq n 0) nil (or-chain forms 0 0))))
+(defn expand-or [& forms] (or-core forms))
+
+;; ── comparison chains — `<` `<=` `>` `>=` `=` `not=` off two operands ──
+;;
+;; WHY A DESUGAR (measured). A value-position comparison reaches the link
+;; as a call-by-name that answers a BOOLEAN: program-runtime.wat's
+;; `$sv_cmpname` renames `<` `>` `<=` `>=` to `less-than` / `greater-than`
+;; / `less-or-equal` / `greater-or-equal` and `$sv_eqname` renames `=` /
+;; `not=` to `values-equal` / `values-not-equal`, whatever the operand
+;; count, and each of those six `prog:` legs takes exactly two operands;
+;; an `if` test's inline compare takes two as well. So transpile.vs's lane
+;; check `(<= 0 i 31)` finds no arity-3 target and throws the name
+;; (`WALLED(run: form 297 less-or-equal)`): all six names trip that way at
+;; arity 1 and at arities 3-4, and `(if (< 1 2 3) …)` trips on `<` itself.
+;; trips on `<` itself.
+;;
+;; The fix is a desugar, not an n-ary leg: a leg is a CALL, wasm evaluates
+;; every argument before a call, and `(< 1 0 (f))` would then run `(f)`. The
+;; chain reads left to right and stops at the first false pair:
+;;   (<= a b c)     -> (and (<= a b) (<= b c))
+;;   (< a (f) c d)  -> (let [cmp__0 (f)] (and (< a cmp__0) (< cmp__0 c) (< c d)))
+;;   (< a b (f))    -> (and (< a b) (let [cmp__0 (f)] (< b cmp__0)))
+;; A symbol or a literal operand is read in place; any other operand is bound
+;; ONCE, by a `let` opened only after every earlier pair held, so it runs once
+;; and never after a false pair. `not=` negates the whole `=` chain —
+;; Clojure's `(not (apply = …))`, not a pairwise not=. Arity 1 is Clojure's
+;; too: the operand runs and the answer is `true` (`false` for not=). The
+;; two-operand form is the legs' own and is NOT an expansion, and neither is
+;; the empty one: `builtin-macro-form?` (below `builtin-macro-name?`) keeps
+;; the analyzer off both, since re-analyzing a form that is its own expansion
+;; would recurse. Temps number per expansion from 0, as `and` / `or` do.
+
+;; the six names this family answers
+(defn- -cmp-name? [name]
+  (cond
+    (-val-eq name "<") true     (-val-eq name "<=") true
+    (-val-eq name ">") true     (-val-eq name ">=") true
+    (-val-eq name "=") true     (-val-eq name "not=") true
+    :else false))
+
+;; an operand read in place: a symbol or a literal. Anything else is bound.
+(defn- -cmp-inline? [x]
+  (if (reader-symbol? x)
+    true
+    (if (-num? x)
+      true
+      (if (reader-keyword? x)
+        true
+        (if (analyzer-string? x) true (-nil-or-bool? x))))))
+
+;; clauses (a list FORM) -> the lone clause, or (and c1 c2 …)
+(defn- -cmp-and [cs]
+  (if (-val-eq (vs.form-runtime/formCount cs) 1)
+    (-fnth cs 0)
+    (-list-cons (-sym "and") cs)))
+
+;; the clauses for the pairs from operand j on, as a list FORM. `p` reads
+;; operand j-1 (the symbol, the literal, or its temp); `n` numbers the next
+;; temp. A bound operand ends the list: its `let` holds its own pair and
+;; every pair after it.
+(defn compare-clauses [op xs j p n]
+  (let [x (-fnth xs j)
+        last? (-val-eq j (- (vs.form-runtime/formCount xs) 1))]
+    (if (-cmp-inline? x)
+      (let [c (-list3 op p x)]
+        (if last? (-list1 c) (-list-cons c (compare-clauses op xs (+ j 1) x n))))
+      (let [t (tmp-sym "cmp__" n)
+            c (-list3 op p t)
+            body (if last? c (-cmp-and (-list-cons c (compare-clauses op xs (+ j 1) t (+ n 1)))))]
+        (-list1 (-list3 (-sym "let") (-vec2 t x) body))))))
+
+;; three or more operands under the head symbol `op`: the first operand is
+;; read in place or bound, then the chain from the second
+(defn compare-chain [op xs]
+  (let [x0 (-fnth xs 0)]
+    (if (-cmp-inline? x0)
+      (-cmp-and (compare-clauses op xs 1 x0 0))
+      (let [t (tmp-sym "cmp__" 0)]
+        (-list3 (-sym "let") (-vec2 t x0) (-cmp-and (compare-clauses op xs 1 t 1)))))))
+
+;; the family's expander. Operand counts 0 and 2 answer the form itself —
+;; the analyzer never routes them here (`builtin-macro-form?`).
+(defn compare-core [name form]
+  (let [xs (form-tail form)
+        n (vs.form-runtime/formCount xs)]
+    (if (-val-eq n 1)
+      (-list3 (-sym "do") (-fnth xs 0) (if (-val-eq name "not=") false true))
+      (if (< n 3)
+        form
+        (if (-val-eq name "not=")
+          (-list2 (-sym "not") (-list-cons (-sym "=") xs))
+          (compare-chain (-fnth form 0) xs))))))
+
+;; ── definition forms (family F1) ──────────────────────────────────────
+
+;; append one element to a FORM, returning a FORM (through the
+;; accumulator vocabulary)
+(defn arr-push [a x]
+  (-form-conj a x))
+
+;; wrap each element of a form in (assert x)
+(defn assert-each [v]
+  (let [n (vs.form-runtime/formCount v)]
+    (loop [i 0 acc (-vec0)]
+      (if (< i n)
+        (recur (+ i 1)
+               (arr-push acc (-list2 (-core-sym "assert") (-fnth v i))))
+        acc))))
+
+;; (do & forms) unless forms is exactly one, in which case that one form
+;; — the `body.length === 1 ? body[0] : (do …)` shape, used everywhere.
+(defn one-or-do [forms]
+  (if (-val-eq (vs.form-runtime/formCount forms) 1)
+    (-fnth forms 0)
+    (-make-list (-acc-into (-acc1 (-sym "do")) forms))))
+
+;; unqualified keyword named nm? — `isKeyword(k) && k.name===nm && !k.ns`
+(defn kw-named? [k nm]
+  (and (reader-keyword? k) (-val-eq (.-name k) nm) (nil? (vs.reader/keyword-ns k))))
+
+;; docstring then attr-map, each optional
+;; (`doc`/`meta` are captured and never read; only the SLICING is
+;; observable, so only the slicing is done.)
+(defn defn-strip-doc-meta [bodies]
+  (let [b1 (if (analyzer-string? (-fnth bodies 0)) (-tail-of bodies 1) bodies)]
+    (if (form-map? (-fnth b1 0)) (-tail-of b1 1) b1)))
+
+;; every :pre condition in the cond map, each already wrapped in (assert …)
+(defn defn-pre-asserts [cond-map]
+  (let [n (vs.form-runtime/formCount cond-map)]
+    (loop [ci 0 acc (-vec0)]
+      (if (< ci (- n 1))
+        (let [k (-fnth cond-map ci)
+              v (-fnth cond-map (+ ci 1))]
+          (recur (+ ci 2)
+                 (if (and (kw-named? k "pre") (vs.form-runtime/isVector v))
+                   (-form-into acc (assert-each v))
+                   acc)))
+        acc))))
+
+;; the :post condition vector. LAST match wins — the value is assigned
+;; (`postAsserts = v`) rather than appended, and a cond map may repeat
+;; the key; the earlier one is lost.
+(defn defn-post-conds [cond-map]
+  (let [n (vs.form-runtime/formCount cond-map)]
+    (loop [ci 0 acc (-vec0)]
+      (if (< ci (- n 1))
+        (let [k (-fnth cond-map ci)
+              v (-fnth cond-map (+ ci 1))]
+          (recur (+ ci 2)
+                 (if (and (kw-named? k "post") (vs.form-runtime/isVector v)) v acc)))
+        acc))))
+
+;; body with a leading {:pre […] :post […]} map lowered to asserts.
+;; Both empty => the map was some OTHER map and stays as body form 0.
+(defn defn-cond-body [body]
+  (if (or (-val-eq (vs.form-runtime/formCount body) 0) (not (form-map? (-fnth body 0))))
+    body
+    (let [cond-map (-fnth body 0)
+          pre      (defn-pre-asserts cond-map)
+          post     (defn-post-conds cond-map)]
+      (if (and (-val-eq (vs.form-runtime/formCount pre) 0) (-val-eq (vs.form-runtime/formCount post) 0))
+        body
+        (let [b1 (-form-into-from pre body 1)]
+          (if (-val-eq (vs.form-runtime/formCount post) 0)
+            b1
+            ;; (let [% (do …body)] (assert p1) … %)
+            (-vec1 (-make-list
+                (-form-into (-vec2 (-sym "let")
+                              (-vec2 (-sym "%") (one-or-do b1))) (arr-push (assert-each post) (-sym "%")))))))))))
+
+;; the meta map FORM a defn's expansion carries on its name (clojure.core/defn:
+;; `~(with-meta name m)`), built in the analyzer's own merge order
+;; (analyzer.vs defn-meta-form: the docstring's :doc, the leading attr-map,
+;; :arglists, the trailing attr-map — each later winning). The name's own
+;; reader meta is not a piece here: __vs-attachMeta merges the map under the
+;; entry the name already holds, so its keys survive where this map is silent.
+;; Before (UP1 compiler/macro lane, c0293), defn-core put nothing on the name,
+;; so (meta (second (macroexpand-1 '(defn aq1 [x] (+ x 1))))) read nil where
+;; Clojure reads {:arglists (quote ([x]))}. Real defs are unaffected: the
+;; analyzer computes a def's var meta from the source form (defn-meta-form),
+;; and this attach gives it the same values to read. (:private for defn- is
+;; the analyzer's own signal, as before; it is not added here.)
+(defn defn-meta-entries [pieces]
+  (loop [pi 0 acc (-vec0)]
+    (if (< pi (vs.form-runtime/formCount pieces))
+      (let [m (-fnth pieces pi)
+            n (vs.form-runtime/formCount m)]
+        (recur (+ pi 1)
+               (loop [ci 0 a acc]
+                 (if (< ci (- n 1))
+                   (let [k (-fnth m ci)]
+                     (recur (+ ci 2)
+                            (-form-into (loop [j 0 kept (-vec0)]
+                                          (if (< j (vs.form-runtime/formCount a))
+                                            (recur (+ j 2) (if (and (reader-keyword? (-fnth a j))
+                                                                    (= (.-name (-fnth a j)) (.-name k))
+                                                                    (= (vs.reader/keyword-ns (-fnth a j)) (vs.reader/keyword-ns k)))
+                                                             kept
+                                                             (-form-into kept (-vec2 (-fnth a j) (-fnth a (+ j 1))))))
+                                            kept))
+                                        (-vec2 k (-fnth m (+ ci 1))))))
+                   a))))
+      acc)))
+
+(defn defn-name-meta [name bodies]
+  (let [n    (vs.form-runtime/formCount bodies)
+        doc  (if (and (> n 0) (analyzer-string? (-fnth bodies 0))) (-fnth bodies 0) nil)
+        i1   (if (nil? doc) 0 1)
+        lead (if (and (> n i1) (form-map? (-fnth bodies i1))) (-fnth bodies i1) nil)
+        i2   (if (nil? lead) i1 (+ i1 1))
+        r    (-tail-of bodies i2)
+        rn   (vs.form-runtime/formCount r)
+        head (if (> rn 0) (-fnth r 0) nil)
+        multi? (vs.form-runtime/isList head)
+        trail (if (and multi? (> rn 1) (form-map? (-fnth r (- rn 1)))) (-fnth r (- rn 1)) nil)
+        arities (if (nil? trail) r (-make-vector (loop [j 0 a (-acc0)] (if (< j (- rn 1)) (recur (+ j 1) (-acc-push a (-fnth r j))) a))))
+        sigs (if multi?
+               (loop [j 0 a (-acc0)] (if (< j (vs.form-runtime/formCount arities)) (recur (+ j 1) (-acc-push a (-fnth (-fnth arities j) 0))) a))
+               (if (vs.form-runtime/isVector head) (-acc1 head) (-acc0)))
+        pieces (let [ps0 (-acc0)
+                     ps1 (if (nil? doc) ps0 (-acc-push ps0 (-make-map (-vec2 (-kw "doc") doc))))
+                     ps2 (if (nil? lead) ps1 (-acc-push ps1 lead))
+                     ps3 (-acc-push ps2 (-make-map (-vec2 (-kw "arglists")
+                                                          (-list2 (-sym "quote") (-make-vector sigs)))))
+                     ps4 (if (nil? trail) ps3 (-acc-push ps3 trail))]
+                 (-make-vector ps4))]
+    (vs.reader/__vs-attachMeta name (-make-map (defn-meta-entries pieces)))
+    name))
+
+;; shared by defn and defn- (the var's metadata — :private, :arglists, the
+;; docstring, the attr-maps — is the analyzer's: analyzer.vs defn-meta-form, UP1 A5;
+;; the expansion's name carries the same meta for a macroexpand reader: defn-name-meta).
+(defn defn-core [name bodies]
+  (let [b    (defn-strip-doc-meta bodies)
+        head (-fnth b 0)]
+    (if (vs.form-runtime/isVector head)
+      (let [body (defn-cond-body (-tail-of b 1))]
+        (defn-name-meta name bodies)
+        (-list3 (-sym "def") name
+          (-list4 (-sym "fn") name head
+                                     (one-or-do body))))
+      (if (vs.form-runtime/isList head)
+        (do (defn-name-meta name bodies)
+            (-list3 (-sym "def") name
+              (-make-list (-acc-into (-acc2 (-sym "fn") name) (defn-strip-trail-meta b)))))
+        (-throw-err "defn expects parameter vector or arity list")))))
+
+;; a multi-arity defn's trailing attr-map — after its arity lists — is the var's metadata (Clojure's defn), not an
+;; arity: dropped here (UP1 A5; before, `(defn f ([x] x) {:m 1})` stopped "vs-analyze: unported form fn"). UP1 D4
+;; fixed the same miss on its own base as `defn-arity-clauses`; the collation keeps this one definition.
+(defn defn-strip-trail-meta [b]
+  (let [n (vs.form-runtime/formCount b)]
+    (if (and (> n 1) (form-map? (-fnth b (- n 1))))
+      (-make-vector (loop [i 0 acc (-acc0)] (if (< i (- n 1)) (recur (+ i 1) (-acc-push acc (-fnth b i))) acc)))
+      b)))
+
+(defn expand-defn [name & rest] (defn-core name rest))
+(defn expand-defn-private [name & rest] (defn-core name rest))
+
+;; (defonce name expr) → (def name (vs.core/prog-h-defonce (var name) (fn [] expr))) (UP1 D1): expr runs only when no
+;; def of name has run — Clojure's (when-not (.hasRoot (def name)) (def name expr)) — and a defonce that finds one
+;; writes the value it holds back. The def stays a top-level def (one under a `when` would not be)
+(defn expand-defonce [name expr]
+  (-list3 (-sym "def") name
+    (-list3 (vs.reader-host/sym "prog-h-defonce" "vs.core") (-list2 (-sym "var") name) (-list3 (-sym "fn") (-vec0) expr))))
+
+;; (doto x (f a) g) → (let [t x] (f t a) (g t) t)
+(defn doto-core [x forms]
+  (let [tmp (tmp-sym "doto__" 0)
+        n   (vs.form-runtime/formCount forms)]
+    (loop [i 0 calls (-vec0)]
+      (if (< i n)
+        (let [form (-fnth forms i)]
+          (recur (+ i 1)
+                 (arr-push calls
+                   (if (vs.form-runtime/isList form)
+                     (-make-list (-form-into (-vec2 (-fnth form 0) tmp) (form-tail form)))
+                     (-list2 form tmp)))))
+        (-make-list (-form-into (-vec2 (-sym "let") (-vec2 tmp x)) (arr-push calls tmp)))))))
+(defn expand-doto [x & forms] (doto-core x forms))
+
+;; (dotimes [i n] & body)
+(defn dotimes-core [bindings body]
+  (if (not (and (vs.form-runtime/isVector bindings) (-val-eq (vs.form-runtime/formCount bindings) 2)))
+    (-throw-err "dotimes requires a vector of 2 forms")
+    (let [i    (-fnth bindings 0)
+          nf   (-fnth bindings 1)
+          nsym (tmp-sym "n__" 0)]
+      (-list3 (-sym "let") (-vec2 nsym nf)
+        (-list3 (-sym "loop") (-vec2 i 0)
+          (-make-list (-form-into (-vec2 (-sym "when")
+                        (-list3 (-sym "<") i nsym)) (arr-push body
+              (-list2 (-sym "recur")
+                (-list2 (-sym "inc") i)))))))))) 
+(defn expand-dotimes [bindings & body] (dotimes-core bindings body))
+
+;; (comment & body) → nil
+(defn expand-comment [& _body] nil)
+
+;; (assert expr) / (assert expr msg) — Clojure's: nil when expr is truthy, else a throw of the java.lang.AssertionError
+;; "Assert failed: <expr as pr-str>" — with msg, "Assert failed: <msg>\n<expr as pr-str>" (UP1 A3: a THROWABLE of that
+;; class, vs.core/prog-h-throwable; an ex-info before, which `(catch AssertionError e …)` cannot take). The message is
+;; built only on failure.
+(defn expand-assert [expr msg]
+  (let [shown (-list2 (-sym "pr-str") (-list2 (-sym "quote") expr))]
+    ;; Clojure consults *assert* at run time: a false binding elides the check entirely (CC-COR-ASSERT-ELISION).
+    (-list3 (-sym "when") (-sym "*assert*")
+      (-if-not2 expr
+        (-list2 (-sym "throw")
+          (-list3 (vs.reader-host/sym "prog-h-throwable" "vs.core") "java.lang.AssertionError"
+            (if (-truthy? msg)
+              (-make-list (-form-into (-vec2 (-sym "str") "Assert failed: ") (-vec3 msg "\n" shown)))
+              (-list3 (-sym "str") "Assert failed: " shown))))))))
+
+;; (declare a b c) → (do (def a) (def b) (def c))
+(defn declare-core [names]
+  (let [n (vs.form-runtime/formCount names)]
+    (if (-val-eq n 0)
+      nil
+      (let [defs (loop [i 0 acc (-vec0)]
+                   (if (< i n)
+                     (recur (+ i 1)
+                            (arr-push acc (-list2 (-sym "def") (-fnth names i))))
+                     acc))]
+        (if (-val-eq n 1)
+          (-fnth defs 0)
+          (-make-list (-acc-into (-acc1 (-sym "do")) defs)))))))
+(defn expand-declare [& names] (declare-core names))
+
+;; (bound-fn name? [args] body) → (bound-fn* (fn …))
+(defn bound-fn-core [rest]
+  (-list2 (-sym "bound-fn*")
+    (-make-list (-acc-into (-acc1 (-sym "fn")) rest))))
+(defn expand-bound-fn [& rest] (bound-fn-core rest))
+
+;; (binding [*v* val …] & body) → try/finally push/pop. Each var is named by `(var v)`, as Clojure's binding names it
+;; (UP1 A5: a var is a value) — the var a read of v resolves to, so the push sets the very row the read consults:
+;; a bare name pushed as written missed a def's `ns/name` row unless the def was earmuffed (leg:def.set's alias).
+(defn binding-core [bindings body]
+  (if (not (and (vs.form-runtime/isVector bindings)
+                (-even? (vs.form-runtime/formCount bindings))))
+    (-throw-err "binding requires a vector of even number of forms")
+    (let [n     (vs.form-runtime/formCount bindings)
+          pairs (loop [i 0 acc (-vec0)]
+                  (if (< i n)
+                    (recur (+ i 2)
+                           (-form-conj2 acc (-list2 (-sym "var") (-fnth bindings i))
+                                        (-fnth bindings (+ i 1))))
+                    acc))]
+      ;; the push is OUTSIDE the try, as Clojure's binding and with-local-vars (below) put it: a push that throws (an
+      ;; init that throws, a refused non-dynamic var) opened no frame, so no finally may pop one (U7: inside the try the
+      ;; finally popped the ENCLOSING frame — MEASURED, an outer (binding [*a* 1] …) read *a* as 0 after either)
+      (-list3 (-sym "do")
+        (-list2 (-sym "push-thread-bindings")
+          (-make-list (-acc-into (-acc1 (-core-sym "hash-map")) pairs)))
+        (-list3 (-sym "try")
+          (one-or-do body)
+          (-list2 (-sym "finally")
+            (-list1 (-sym "pop-thread-bindings"))))))))
+(defn expand-binding [bindings & body] (binding-core bindings body))
+
+;; (with-redefs [v x …] & body) → (with-redefs-fn (hash-map (var v) x …) (fn [] body…)) — Clojure's own expansion: the
+;; roots are replaced for the body and put back after it, a throw included (core.vs with-redefs-fn)
+(defn with-redefs-core [bindings body]
+  (let [n     (vs.form-runtime/formCount bindings)
+        pairs (loop [i 0 acc (-vec0)]
+                (if (< i n)
+                  (recur (+ i 2)
+                         (-form-conj2 acc (-list2 (-sym "var") (-fnth bindings i)) (-fnth bindings (+ i 1))))
+                  acc))]
+    (-list3 (-sym "with-redefs-fn")
+      (-make-list (-acc-into (-acc1 (-core-sym "hash-map")) pairs))
+      (-make-list (-acc-into (-acc2 (-sym "fn") (-vec0)) body)))))
+;; (with-bindings m & body) → (with-bindings* m (fn [] body…))
+(defn with-bindings-core [m body]
+  (-list3 (-sym "with-bindings*") m (-make-list (-acc-into (-acc2 (-sym "fn") (-vec0)) body))))
+
+;; ── the STM, local vars and *in* (UP1 C6 + D1: core.vs THE STM, VAR OBJECTS, STREAMS) ──────────────────────────────
+;; (dosync & body) / (sync flags & body) → (sync* (fn [] body…)): Clojure's dosync is (sync nil body…), and its sync
+;; reads no flag — the body runs in a transaction, the one in force or a fresh one its return commits
+(defn sync-core [body]
+  (-list2 (-sym "sync*") (-make-list (-acc-into (-acc2 (-sym "fn") (-vec0)) body))))
+;; (io! "msg"? & body) → (do (vs.core/prog-h-io! msg) body…): in a transaction Clojure's IllegalStateException, before
+;; the body runs — a leading literal string its message, else "I/O in transaction"; no body answers nil, as Clojure's
+;; (do) does
+(defn io-core [args]
+  (let [n (vs.form-runtime/formCount args)
+        m? (and (> n 0) (analyzer-string? (-fnth args 0)) (not (reader-symbol? (-fnth args 0))))
+        body (if m? (-tail-of args 1) args)]
+    (-make-list (-acc-into (-acc2 (-sym "do") (-list2 (vs.reader-host/sym "prog-h-io!" "vs.core")
+                                                     (if m? (-fnth args 0) "I/O in transaction")))
+                           (if (-val-eq (vs.form-runtime/formCount body) 0) (-vec1 nil) body)))))
+;; (with-local-vars [x init …] body…) → (let [x (vs.core/prog-h-local-var) …] (push-thread-bindings (hash-map x init …))
+;; (try body… (finally (pop-thread-bindings)))) — Clojure's expansion: each name a fresh dynamic var no name reads
+;; (printed #<Var: --unnamed-->), bound to its init for the body and unbound after it; the inits run with the names
+;; already the vars, as Clojure's (hash-map ~@name-vals-vec) inside its let does
+(defn with-local-vars-core [bindings body]
+  (if (not (and (vs.form-runtime/isVector bindings)
+                (-even? (vs.form-runtime/formCount bindings))))
+    (-throw-err "with-local-vars requires a vector of even number of forms")
+    (let [n (vs.form-runtime/formCount bindings)
+          lets (loop [i 0 acc (-vec0)]
+                 (if (< i n)
+                   (recur (+ i 2) (-form-conj2 acc (-fnth bindings i) (-list1 (vs.reader-host/sym "prog-h-local-var" "vs.core"))))
+                   acc))]
+      (-list4 (-sym "let") lets
+        (-list2 (-sym "push-thread-bindings") (-make-list (-acc-into (-acc1 (-core-sym "hash-map")) bindings)))
+        (-list3 (-sym "try") (if (-val-eq (vs.form-runtime/formCount body) 0) nil (one-or-do body))
+          (-list2 (-sym "finally") (-list1 (-sym "pop-thread-bindings"))))))))
+;; (with-in-str s & body) → (with-in-str* s (fn [] body…)): body runs with *in* bound to a reader over s
+(defn with-in-str-core [s body]
+  (-list3 (-sym "with-in-str*") s (-make-list (-acc-into (-acc2 (-sym "fn") (-vec0)) body))))
+
+;; (time expr) → (time* (fn* [] expr))
+(defn expand-time [expr]
+  (-list2 (-sym "time*")
+    (-list3 (-sym "fn*")
+                               (-vec0)
+                               expr)))
+
+;; (async done & body) → (let [done (fn [] nil)] & body)
+(defn async-core [done body]
+  (-make-list (-form-into (-vec2 (-sym "let")
+                (-vec2 done
+                  (-list3 (-sym "fn")
+                                             (-vec0)
+                                             nil))) body)))
+(defn expand-async [done & body] (async-core done body))
+
+;; auto-par-fuse escape valve + diagnostic
+(defn expand-no-fuse [e] e)
+
+;; auto-explain -- the fusor's Diagnostic band (GAP-AP-15; L06 C6). VSv1's
+;; contract (a8f515179^:src/vs/macros.js:2402-2411: "return the rewritten
+;; form as data. Walks the body once, then quotes the result"): (auto-explain
+;; FORM) answers FORM's one-step rewrite, quoted -- a list form answers a
+;; sequential? form, a scalar answers itself (macros_by_name_test.vs
+;; `(= 5 (auto-explain 5))`), nothing is evaluated. The dispatch decision rides
+;; the quoted form's METADATA (clojure.core/with-meta over the quote, the shape
+;; the analyzer gives reader metadata): :vs/dispatch in #{:parallel :split-merge
+;; :sequential :serial :unknown} and :vs/warning naming every serial fallback
+;; the expander can see at compile time -- multi-coll pmap (serial map), a seed
+;; under m-auto-par-min-size (the cost gate, C11), a stateful transducer refused
+;; from the parallel path (C2). What it cannot see -- the run host -- is the
+;; dispatch counters' job (core.vs prog-h-par-stat!, C4). An earlier revision
+;; answered a MAP {:form :expansion :dispatch :warning} that replaced the value.
+
+;; the head name of a list form, nil otherwise
+(defn- -form-head-name [e]
+  (if (and (vs.form-runtime/isList e) (reader-symbol? (-fnth e 0)))
+    (-last-segment (reader-symbol-name (-fnth e 0)))
+    nil))
+
+;; does a symbol named nm occur anywhere in the form?
+(defn- -form-has-sym? [form nm]
+  (if (reader-symbol? form)
+    (-val-eq (-last-segment (reader-symbol-name form)) nm)
+    (if (or (vs.form-runtime/isList form) (vs.form-runtime/isVector form))
+      (let [n (vs.form-runtime/formCount form)]
+        (loop [i 0]
+          (if (< i n)
+            (if (-form-has-sym? (-fnth form i) nm) true (recur (+ i 1)))
+            false)))
+      false)))
+
+;; [dispatch warning] for FORM, warning nil when there is none
+(defn- -explain-meta [e]
+  (let [head (-form-head-name e)]
+    (if (-val-eq head "pmap")
+      (if (> (vs.form-runtime/formCount e) 3)
+        (-vec2 "serial" "pmap with multiple collections has no parallel dispatch: runs as serial map")
+        (-vec2 "parallel" nil))
+      (if (or (-val-eq head "pmap-sync") (-val-eq head "=>>") (-val-eq head "=>"))
+        (-vec2 "parallel" nil)
+        (if (-val-eq head "auto-par>>")
+          (if (-gate-fires? (-fnth e 1))
+            (-vec2 "sequential" "seed smaller than auto-par-min-size: fused sequentially")
+            (let [steps (-tail-of e 2)
+                  refused (-auto-par-refusal steps)
+                  warning (if (nil? refused)
+                            nil
+                            (str "stateful transducer " refused " has no split-merge recipe: fused sequentially"))
+                  expansion (path-thread (-fnth e 1) (transducify-auto-par steps) true)]
+              (if (-form-has-sym? expansion "chunk__sm")
+                (-vec2 "split-merge" warning)
+                (if (nil? refused)
+                  (-vec2 (if (-form-has-sym? expansion "chunk__par") "parallel" "unknown") nil)
+                  (-vec2 "sequential" warning)))))
+          (-vec2 "unknown" nil))))))
+
+(defn expand-auto-explain [e]
+  (let [head (-form-head-name e)
+        rewritten (if (and (-truthy? head) (builtin-macro-name? head) (builtin-macro-form? head e))
+                    (expand-by-name head e)
+                    e)
+        q (-list2 (-sym "quote") rewritten)]
+    (if (or (vs.form-runtime/isList rewritten) (vs.form-runtime/isVector rewritten)
+            (form-map? rewritten) (vs.reader-host/isSet rewritten))
+      (let [dm (-explain-meta e)]
+        (-list3 (vs.reader-host/sym "with-meta" "clojure.core") q
+                (-make-map (-vec4 (vs.reader-host/keyword "dispatch" "vs") (-kw (-fnth dm 0))
+                                  (vs.reader-host/keyword "warning" "vs") (-fnth dm 1)))))
+      q)))
+
+;; ── comprehensions (family F2) ────────────────────────────────────────
+
+;; keyword named nm, IGNORING ns — buildForLoops tests `item.name === 'x'`
+;; with no ns guard, unlike defn's :pre/:post. Byte-exactness needs both.
+(defn kw-name-is? [k nm]
+  (and (reader-keyword? k) (-val-eq (.-name k) nm)))
+
+;; nested loop/let/when forest for for/doseq bindings.
+;; `depth` numbers the temps: each REGULAR binding consumes one seq__
+;; temp and modifiers consume none, so the count of regular bindings
+;; seen so far is the temp offset, and expansions agree after temp
+;; canonicalization.
+(defn build-for-loops [bindings i inner depth]
+  (if (>= i (vs.form-runtime/formCount bindings))
+    inner
+    (let [item (-fnth bindings i)]
+      (if (or (kw-name-is? item "when") (kw-name-is? item "while"))
+        ;; :when / :while at modifier position both gate with (when pred …)
+        (-list3 (-sym "when") (-fnth bindings (+ i 1))
+          (build-for-loops bindings (+ i 2) inner depth))
+        (if (kw-name-is? item "let")
+          (-list3 (-sym "let") (-fnth bindings (+ i 1))
+            (build-for-loops bindings (+ i 2) inner depth))
+          ;; regular binding: sym coll
+          (let [coll    (-fnth bindings (+ i 1))
+                seq-sym (tmp-sym "seq__" depth)
+                n       (vs.form-runtime/formCount bindings)
+                ;; :while clauses that IMMEDIATELY follow gate the recur, so
+                ;; they can terminate the loop — not just the body
+                preds   (loop [j (+ i 2) acc (-vec0)]
+                          (if (and (< (+ j 1) n) (kw-name-is? (-fnth bindings j) "while"))
+                            (recur (+ j 2) (arr-push acc (-fnth bindings (+ j 1))))
+                            acc))
+                j       (+ (+ i 2) (* 2 (vs.form-runtime/formCount preds)))
+                rest    (build-for-loops bindings j inner (+ depth 1))
+                recur-f (-list3 (-sym "do") rest
+                          (-list2 (-sym "recur")
+                            (-list2 (-core-sym "next") seq-sym)))
+                gated   (if (-val-eq (vs.form-runtime/formCount preds) 0)
+                          recur-f
+                          (-list3 (-sym "when")
+                            (if (-val-eq (vs.form-runtime/formCount preds) 1)
+                              (-fnth preds 0)
+                              (-make-list (-form-into (-vec1 (-sym "and")) preds)))
+                            recur-f))]
+            (-list3 (-sym "loop")
+              (-vec2 seq-sym (-list2 (-core-sym "seq") coll))
+              (-list3 (-sym "when") seq-sym
+                (-list3 (-sym "let")
+                  (-vec2 item (-list2 (-core-sym "first") seq-sym))
+                  gated)))))))))
+
+;; (for [bindings] body) — Clojure's LAZY for (UP1 A4): a lazy seq of body over the bindings, nested left to right;
+;; :let binds, :when skips an item, :while ends the binding it follows. It is Clojure's own expansion: each binding an
+;; `iter` fn over its coll answering a lazy-seq; an outer binding concats the inner iteration over each of its items;
+;; the innermost reads a chunked source a chunk at a time (chunk-first / chunk-buffer / chunk-cons, as Clojure's
+;; does), any other one item a step. Before: a volatile vector filled eagerly — `(take 3 (for [x (range)] x))` never
+;; returned, and `for` answered a vector. Temps are `<name>__<depth>`, one set per binding level.
+(defn for-next-group [bindings i]
+  ;; the index of the binding after bindings[i]'s modifiers (the count at the end)
+  (let [n (vs.form-runtime/formCount bindings)]
+    (loop [j (+ i 2)]
+      (if (and (< j n) (reader-keyword? (-fnth bindings j))) (recur (+ j 2)) j))))
+(declare for-emit-bind)
+(defn for-do-mod [bindings j g d body chunk?]
+  ;; the modifiers bindings[j..g) of binding level d, then its body: one item's step
+  (let [n (vs.form-runtime/formCount bindings)
+        nxt (if chunk?
+              (-list2 (-sym "recur") (-list3 (-sym "+") (tmp-sym "i__" d) 1))
+              (-list2 (-sym "recur") (-list2 (-core-sym "rest") (tmp-sym "sq__" d))))]
+    (if (< j g)
+      (let [k (-fnth bindings j)
+            v (-fnth bindings (+ j 1))
+            more (for-do-mod bindings (+ j 2) g d body chunk?)]
+        (if (kw-name-is? k "let")
+          (-list3 (-sym "let") v more)
+          (if (kw-name-is? k "while")
+            (-list3 (-sym "when") v more)
+            (if (kw-name-is? k "when")
+              (-list4 (-sym "if") v more nxt)
+              (-throw-err "Invalid 'for' keyword")))))
+      (if chunk?
+        (-list3 (-sym "do") (-list3 (-sym "chunk-append") (tmp-sym "b__" d) body) nxt)
+        (if (< g n)
+          (-list3 (-sym "let")
+            (-vec2 (tmp-sym "fs__" d)
+                   (-list2 (-core-sym "seq") (-list2 (for-emit-bind bindings g (+ d 1) body) (-fnth bindings (+ g 1)))))
+            (-list4 (-sym "if") (tmp-sym "fs__" d)
+              (-list3 (-sym "concat") (tmp-sym "fs__" d)
+                (-list2 (tmp-sym "iter__" d) (-list2 (-core-sym "rest") (tmp-sym "sq__" d))))
+              nxt))
+          (-list3 (-sym "cons") body (-list2 (tmp-sym "iter__" d) (-list2 (-core-sym "rest") (tmp-sym "sq__" d)))))))))
+(defn for-emit-bind [bindings i d body]
+  ;; the `iter` fn of binding level d (bindings[i] over bindings[i+1])
+  (let [n (vs.form-runtime/formCount bindings)
+        g (for-next-group bindings i)
+        bind (-fnth bindings i)
+        s (tmp-sym "s__" d)
+        sq (tmp-sym "sq__" d)
+        it (tmp-sym "iter__" d)
+        item (-list3 (-sym "let") (-vec2 bind (-list2 (-core-sym "first") sq))
+               (for-do-mod bindings (+ i 2) g d body false))
+        step (if (< g n)
+               item
+               (let [c (tmp-sym "c__" d)
+                     size (tmp-sym "size__" d)
+                     b (tmp-sym "b__" d)
+                     ix (tmp-sym "i__" d)]
+                 (-list4 (-sym "if") (-list2 (-sym "chunked-seq?") sq)
+                   (-list3 (-sym "let") (-vec2 c (-list2 (-sym "chunk-first") sq))
+                     (-list3 (-sym "let") (-vec2 size (-list2 (-core-sym "count") c))
+                       (-list3 (-sym "let") (-vec2 b (-list2 (-sym "chunk-buffer") size))
+                         (-list4 (-sym "if")
+                           (-list3 (-sym "loop") (-vec2 ix 0)
+                             (-list4 (-sym "if") (-list3 (-sym "<") ix size)
+                               (-list3 (-sym "let") (-vec2 bind (-list3 (-core-sym "nth") c ix))
+                                 (for-do-mod bindings (+ i 2) g d body true))
+                               true))
+                           (-list3 (-sym "chunk-cons") (-list2 (-sym "chunk") b)
+                             (-list2 it (-list2 (-sym "chunk-rest") sq)))
+                           (-list3 (-sym "chunk-cons") (-list2 (-sym "chunk") b) nil)))))
+                   item)))]
+    (-list4 (-sym "fn") it (-vec1 s)
+      (-list2 (-sym "lazy-seq")
+        (-list3 (-sym "loop") (-vec2 s s)
+          (-list3 (-sym "let") (-vec2 sq (-list2 (-core-sym "seq") s))
+            (-list3 (-sym "when") sq step)))))))
+(defn expand-for [bindings body]
+  (if (not (vs.form-runtime/isVector bindings))
+    (-throw-err "for requires a vector of bindings")
+    (-list2 (for-emit-bind bindings 0 0 body) (-fnth bindings 1))))
+
+;; (doseq [bindings] & body) → same forest, for side effects
+(defn doseq-core [bindings body]
+  (if (not (vs.form-runtime/isVector bindings))
+    (-throw-err "doseq requires a vector of bindings")
+    (-list3 (-sym "do")
+      (build-for-loops bindings 0 (one-or-do body) 0)
+      nil)))
+(defn expand-doseq [bindings & body] (doseq-core bindings body))
+
+;; ── multimethods, records, protocols (family F3) ──────────────────────
+
+;; (defmulti name docstring? attr-map? dispatch-fn) — a KEYWORD dispatch becomes a lookup fn
+;; (fn [x] (get x :kw)); any other dispatch-fn is used as given. The dispatch fn follows the optional docstring and
+;; attr-map, in clojure.core/defmulti's order (UP1 A5: MEASURED before, `(defmulti m "doc" f)` dispatched through its
+;; docstring and every call trapped not-callable); the two ride into the var's metadata (analyzer.vs
+;; defmulti-meta-form). A docstring is a string form that is not a symbol: a symbol form is a tag-prefixed string, so
+;; `analyzer-string?` alone took `(defmulti m identity)`'s dispatch symbol for a docstring (MEASURED on the a515c523
+;; landing: pkt_a6d_test_position_test walled with a run trap, its multimethod left without a dispatch fn)
+(defn- -docstring-form? [x] (and (analyzer-string? x) (not (reader-symbol? x))))
+(defn defmulti-dispatch-arg [a]
+  (let [i1 (if (-docstring-form? (-fnth a 1)) 2 1)
+        i2 (if (form-map? (-fnth a i1)) (+ i1 1) i1)]
+    (-fnth a i2)))
+;; the form of option k (:default / :hierarchy) after the dispatch fn, else nil (UP1 finish unit 3: clojure.core/defmulti's
+;; options, read as its (apply hash-map options))
+(defn defmulti-opt [a k]
+  (let [i1 (if (-docstring-form? (-fnth a 1)) 2 1)
+        i2 (if (form-map? (-fnth a i1)) (+ i1 1) i1)
+        n (vs.form-runtime/formCount a)]
+    (loop [i (+ i2 1) found nil]
+      (if (< (+ i 1) n)
+        (let [x (-fnth a i)]
+          (recur (+ i 2) (if (and (reader-keyword? x) (-val-eq (.-name x) k)) (-fnth a (+ i 1)) found)))
+        found))))
+;; → (def name (vs.core/prog-h-defmulti (var name) "name" dispatch default hierarchy)): defonce, as clojure.core's
+;; defmulti (a var already holding a multimethod keeps it); default :default, hierarchy nil (the global one)
+(defn- -defmulti-def [name d dflt hier]    ;; (def name (vs.core/prog-h-defmulti (var name) "name" d dflt hier))
+  (-list3 (-sym "def") name
+    (-make-list
+      (-acc6 (vs.reader-host/sym "prog-h-defmulti" "vs.core")
+             (-list2 (-sym "var") name)
+             (if (reader-symbol? name) (reader-symbol-name name) (str name))
+             d
+             (if (nil? dflt) (-kw "default") dflt)
+             hier))))
+(defn expand-defmulti [name dispatch-fn dflt hier]
+  ;; THE DISPATCH FN IS DEFINED BY ITS OWN DEF, then passed by name: a `fn` literal as an argument of the five-parameter
+  ;; `prog-h-defmulti` call gaps the emit (`vs.jit-wasm/emit-gap`, rc 77) wherever the form is not a top-level one — a
+  ;; `do` that is an expression, a fn body, `vs -e`'s wrapped last form (L11 C23). MEASURED on the chain10 builder, the
+  ;; same call in a value position: constants for every argument emit (`nil "m" 1 2 nil`, `(var m)` among them), a
+  ;; `(fn [x] x)` literal gaps, and the same fn defined by `(def m--vs-dispatch …)` just before the call emits; a `def`
+  ;; inside a `let` is no def of the namespace to later forms, so the dispatch def sits beside the multimethod's, in the
+  ;; `do` both are (a top-level `do` is unrolled, so a top-level defmulti reads as it always did).
+  (let [dname (if (reader-symbol? name) (-sym (str (reader-symbol-name name) "--vs-dispatch")) nil)
+        disp  (if (reader-keyword? dispatch-fn)
+                (let [x (-sym "x__dispatch") r (-sym "r__dispatch")]
+                  ;; a keyword dispatches as a keyword invoked on the call's arguments: (k x), or (k x nf) — (get x k nf) —
+                  ;; Clojure's (defmulti emit :op) called (emit node ctx). MEASURED on bake 2 (73fe62f4): a one-argument
+                  ;; wrapper here made every two-argument call of such a multimethod "Wrong number of args (2) passed to a
+                  ;; fn" (the DSL transpiler's emit — dsl-port-gate TRANSPILE-FAILED)
+                  (-list3 (-sym "fn") (-vec3 x (-sym "&") r)
+                    (-list4 (-sym "if") (-list2 (-sym "nil?") r)
+                      (-list2 dispatch-fn x)
+                      (-list4 (-core-sym "get") x dispatch-fn (-list2 (-core-sym "first") r)))))
+                dispatch-fn)]
+    (if (nil? dname)
+      (-defmulti-def name disp dflt hier)
+      (-list3 (-sym "do") (-list3 (-sym "def") dname disp) (-defmulti-def name dname dflt hier)))))
+
+;; (defmethod name dispatch-val [params] body…)
+(defn defmethod-core [name dispatch-val rest]
+  (-list4 (-sym "defmethod-add") name dispatch-val
+    (-make-list (-acc-into (-acc1 (-sym "fn")) rest))))
+(defn expand-defmethod [name dispatch-val & rest] (defmethod-core name dispatch-val rest))
+
+;; symbols of a field vector, in order (non-symbols dropped)
+(defn field-syms [fields]
+  (let [n (vs.form-runtime/formCount fields)]
+    (loop [i 0 acc (-vec0)]
+      (if (< i n)
+        (let [f (-fnth fields i)]
+          (recur (+ i 1) (if (reader-symbol? f) (arr-push acc f) acc)))
+        acc))))
+
+;; (defrecord Point [x y]) → deftype + the record's registration + map->Point:
+;;   (do (deftype Point [x y] …)
+;;       (vs.core/rt-var-set! (vs.core/rt-scat " vs-record " (vs.core/prog-h-type-key Point)) [:x :y])
+;;       (defn map->Point [m__0] (Point. (get m__0 :x) (get m__0 :y))))
+;; A record instance is the map a deftype's is ({:vs-type "<ns>/Point" …}), so the record says so itself: its declared
+;; fields, in order, in vs.core's var registry under a key no program spells — " vs-record " and the type's key, which
+;; the deftype's `(def Point (vs.core/prog-h-type-object "<ns>/Point"))` holds (read out of it by
+;; vs.core/prog-h-type-key) — read back by core's printer (core.vs prog-h-rec-fields: a record
+;; prints #<ns>.Point{:x …, :y …}, Clojure's print-method for IRecord). The `do` answers map->Point's var, as before.
+(defn defrecord-core [name fields rest]
+  (if (not (reader-symbol? name))
+    (-throw-err "defrecord requires a symbol name")
+    (if (not (vs.form-runtime/isVector fields))
+      (-throw-err "defrecord requires a field vector")
+      (let [type-name (reader-symbol-name name)
+            fsyms     (field-syms fields)
+            nf        (vs.form-runtime/formCount fsyms)
+            ctor      (-sym (str type-name "."))
+            msym      (tmp-sym "m__" 0)
+            map-args  (loop [i 0 acc (-vec0)]
+                        (if (< i nf)
+                          (recur (+ i 1) (arr-push acc
+                            (-list3 (-core-sym "get") msym
+                              (-kw (reader-symbol-name (-fnth fsyms i))))))
+                          acc))
+            fkws      (loop [i 0 acc (-vec0)]
+                        (if (< i nf)
+                          (recur (+ i 1) (arr-push acc (-kw (reader-symbol-name (-fnth fsyms i)))))
+                          acc))]
+        ;; no `->Name` here — the deftype this expands to defines it (the native
+        ;; target's lowering, expand-deftype-leg), and a second def of the same var in one program
+        ;; would be two members of one name.
+        (-list4 (-sym "do")
+          (-make-list (-form-into (-vec3 (-core-sym "deftype") name fields) rest))
+          ;; its fields in the var registry (core.vs prog-h-rec-fields), and the printer of a record installed: a
+          ;; program that defines none links none of it (core.vs prog-h-pr-object0)
+          (-list3 (-sym "do")
+                  (-list3 (vs.reader-host/sym "rt-var-set!" "vs.core")
+                          (-list3 (vs.reader-host/sym "rt-scat" "vs.core") " vs-record "
+                                  (-list2 (vs.reader-host/sym "prog-h-type-key" "vs.core") (-sym type-name)))
+                          fkws)
+                  (-list1 (vs.reader-host/sym "prog-h-pr-install!" "vs.core")))
+          ;; map->Name keeps the keys past the fields, as Clojure's (Name/create m) does: (clojure.core/merge (Name. (get m
+          ;; :f) …) (clojure.core/dissoc m :f …)). MEASURED before (UP1 finish, the b9 builder): (:c (map->R {:a 1 :b 2
+          ;; :c 3})) nil (c5061)
+          (-list4 (-sym "defn") (-sym (str "map->" type-name))
+            (-vec1 msym)
+            (-list3 (vs.reader-host/sym "merge" "clojure.core")
+                    (-make-list (-acc-into (-acc1 ctor) map-args))
+                    (-make-list (-acc-into (-acc2 (vs.reader-host/sym "dissoc" "clojure.core") msym) fkws)))))))))
+(defn expand-defrecord [name fields & rest] (defrecord-core name fields rest))
+
+;; (extend-protocol P Type (m [this] …) …) → one extend-type per Type
+;; (an `(extend-type Type P …)` per Type group).
+(defn extend-protocol-core [protocol-name args]
+  (if (not (reader-symbol? protocol-name))
+    (-throw-err "extend-protocol requires a protocol name")
+    (let [n (vs.form-runtime/formCount args)
+          forms
+          (loop [i 0 acc (-vec0)]
+            (if (>= i n)
+              acc
+              (let [tsym (-fnth args i)]
+                (if (not (or (reader-symbol? tsym) (nil? tsym)))       ;; a type is a symbol, or nil (Clojure's nil type)
+                  (recur (+ i 1) acc)
+                  ;; methods run until the next bare symbol (next type) or end
+                  (let [head (-vec3 (-core-sym "extend-type") tsym protocol-name)
+                        step (loop [k (+ i 1) ms head]
+                               (if (and (< k n) (vs.form-runtime/isList (-fnth args k)))
+                                 (recur (+ k 1) (arr-push ms (-fnth args k)))
+                                 (-vec2 k ms)))]
+                    (recur (-fnth step 0)
+                           (arr-push acc (-make-list (-fnth step 1)))))))))]
+      (let [nf (vs.form-runtime/formCount forms)]
+        (if (-val-eq nf 0) nil
+          (if (-val-eq nf 1) (-fnth forms 0)
+            (-make-list (-acc-into (-acc1 (-sym "do")) forms))))))))
+(defn expand-extend-protocol [protocol-name & args] (extend-protocol-core protocol-name args))
+
+;; ══ TYPES AND PROTOCOLS ON THE NATIVE TARGET ══════════════════════════════════════════════════════
+;; deftype / defprotocol / extend-type lower to ordinary .vs here; the
+;; analyzer's specials call these expanders and analyze the result. There
+;; is no runtime-object registry (`$.deftype`, `$.defprotocol`, `$.extend_type`)
+;; on the native target to lower to, so the representation is plain data:
+;;   an instance = a map {:vs-type "<ns>/<T>" :<field> v …}, built by `<T>--vs-new` — `(T. …)`,
+;;                 `(new T …)` and `->T` all reach it; `(:f x)` reads it, and so does `(.-f x)` (the
+;;                 analyzer's property rule, vs--prop-get-node);
+;;   a type      = its type object since L11 C13: `(def T (vs.core/prog-h-type-object "<ns>/<T>"))`
+;;                 for a deftype (a record keeps its key string); readers of the key go through
+;;                 vs.core/prog-h-type-key;
+;;   a protocol  = an atom {"<method>" {<type-key> impl}} and one dispatch defn per method over
+;;                 `<P>--vs-fn`, which keys on the value (a map's :vs-type, else its kind — "map" "string"
+;;                 "number" … "regexp" "object", -leg-kind-form) and falls back to "default";
+;;   extend-type = one swap! per method.
+;; Thread-safety (CLAUDE.md, auto-parallelizing runtime rule): the
+;; registry is an atom — slab-resident, one value for every thread.
+;;
+(defn- -leg-field-names [fields]      ;; the field NAMES of a field vector (metadata dropped, as defrecord does)
+  (let [n (vs.form-runtime/formCount fields)]
+    (loop [i 0 acc (-vec0)]
+      (if (< i n)
+        (let [f (-fnth fields i)]
+          (recur (+ i 1) (if (reader-symbol? f) (arr-push acc (reader-symbol-name f)) acc)))
+        acc))))
+;; a MAP-literal form of flat k v items. Not `(hash-map k v …)`: a call of more than a few arguments
+;; gaps the emit on this leg (MEASURED: `(hash-map :a s … :f s)`, 12 args, `V 1 0 1889 vs.jit-wasm/emit-gap`;
+;; a 6-entry map literal compiles and runs).
+(defn- -make-map [items] (vs.reader-host/makeMap (-as-accum items)))
+(defn- -leg-syms [names]              ;; a fresh accumulator of symbols, one per name
+  (let [n (vs.form-runtime/formCount names)]
+    (loop [i 0 acc (-acc0)]
+      (if (< i n) (recur (+ i 1) (-acc-push acc (-sym (-fnth names i)))) acc))))
+
+;; does `form` use the bare symbol named `nm` anywhere in it
+(defn- -leg-uses? [form nm]
+  (if (reader-symbol? form)
+    (if (reader-symbol-ns form) false (= (reader-symbol-name form) nm))
+    (if (-coll-form? form)
+      (let [n (vs.form-runtime/formCount form)]
+        (loop [i 0]
+          (if (< i n) (if (-leg-uses? (-fnth form i) nm) true (recur (+ i 1))) false)))
+      false)))
+;; an inline method arity ([this a …] body…) whose body names fields reads them from `this`, as Clojure's inline
+;; methods see their type's fields: ([this a …] (let [f (get this :f) …] body…)) — only the fields the body names
+;; and no param shadows (MEASURED: without this, `(defrecord Sq [s] P (area [this] (* s s)))` answered 0 —
+;; the bare `s` read no field)
+;; is `nm` one of the field names `names` (a vector of strings)
+(defn- -leg-in? [names nm]
+  (let [n (vs.form-runtime/formCount names)]
+    (loop [i 0] (if (< i n) (if (= (-fnth names i) nm) true (recur (+ i 1))) false))))
+;; `mut` the names of the fields held in cells (a CLJS deftype's ^:mutable fields, vs.cljs/cell): such a field is
+;; bound to its CELL, as <f>--vs-cell — the analyzer reads a bare f through it and writes (set! f v) into it (CLJS
+;; INTEROP, analyzer.vs); with no mut every field is bound to its value, as before
+(defn- -leg-field-arity* [names mut ar] (-leg-field-arity-l names mut ar nil))
+;; L20: `lay` the struct layout of the type ([lid aks], -leg-layout; nil for a type held as a map): a field binding is
+;; (vs.core/rt-field this <lid> <ak> :f) — the field read in place when this is a struct of that layout, else `get`'s answer
+(defn- -leg-field-arity-l [names mut ar lay]
+  (let [ps   (-fnth ar 0)
+        this (-fnth ps 0)
+        body (-tail-of ar 1)
+        n    (vs.form-runtime/formCount names)
+        used (loop [i 0 k 0]
+               (if (< i n)
+                 (let [f (-fnth names i)]
+                   (recur (+ i 1) (if (and (-leg-uses? body f) (not (-leg-uses? ps f))) (+ k 1) k)))
+                 k))]
+    (if (and (> used 0) (vs.form-runtime/isVector ps) (reader-symbol? this))
+      (let [bnd (loop [i 0 acc (-acc0)]
+                  (if (< i n)
+                    (let [f (-fnth names i)]
+                      (recur (+ i 1)
+                             (if (and (-leg-uses? body f) (not (-leg-uses? ps f)))
+                               (-acc-push (-acc-push acc (-sym (if (-leg-in? mut f) (str f "--vs-cell") f)))
+                                          (cond (-leg-in? mut f) (-list3 (vs.reader-host/sym "prog-h-raw-get" "vs.core") this (-kw f))
+                                                lay (-make-list (-acc5 (vs.reader-host/sym "rt-field" "vs.core") this (-fnth lay 0)
+                                                                       (-fnth (-fnth lay 1) i) (-kw f)))
+                                                :else (-list3 (-core-sym "get") this (-kw f))))
+                               acc)))
+                    acc))]
+        (-list2 ps (-make-list (-acc-into (-acc2 (-sym "let") (-make-vector bnd)) body))))
+      ar)))
+;; one inline method spec, (m [this …] body…) or (m ([this] …) ([this a] …)), each arity's body given the fields
+(defn- -leg-field-method* [names mut spec lay]
+  (if (vs.form-runtime/isVector (-fnth spec 1))
+    (-list-cons (-fnth spec 0) (-leg-field-arity-l names mut (-tail-of spec 1) lay))
+    (let [n (vs.form-runtime/formCount spec)]
+      (loop [i 1 acc (-acc1 (-fnth spec 0))]
+        (if (< i n)
+          (recur (+ i 1) (-acc-push acc (let [a (-fnth spec i)] (if (vs.form-runtime/isList a) (-leg-field-arity-l names mut a lay) a))))
+          (-make-list acc))))))
+;; a vector form with item j replaced by x
+(defn- -form-set [f j x]
+  (let [n (vs.form-runtime/formCount f)]
+    (loop [i 0 acc (-acc0)]
+      (if (< i n) (recur (+ i 1) (-acc-push acc (if (= i j) x (-fnth f i)))) (-make-vector acc)))))
+;; a method spec's arities, each a list ([params] body…), onto an accumulator
+(defn- -leg-arities-onto [acc spec]
+  (if (vs.form-runtime/isVector (-fnth spec 1))
+    (-acc-push acc (-make-list (-acc-from spec 1)))
+    (-acc-onto acc spec 1)))
+(defn- -leg-merge-spec [a b]
+  (-make-list (-leg-arities-onto (-leg-arities-onto (-acc1 (-fnth a 0)) a) b)))
+;; the inline impls, each method's body given the fields; the specs of one method in one protocol's run — Clojure's
+;; `(m [this] …) (m [this a] …)` — merged into one multi-arity spec `(m ([this] …) ([this a] …))`, the form
+;; extend-type takes (MEASURED: the second spec's swap! replaced the first's impl)
+(defn- -leg-field-impls* [names mut impls] (-leg-field-impls-l names mut impls nil))
+(defn- -leg-field-impls-l [names mut impls lay]
+  (let [n (vs.form-runtime/formCount impls)]
+    (loop [i 0 out (-vec0) run 0]
+      (if (< i n)
+        (let [x (-fnth impls i)]
+          (if (vs.form-runtime/isList x)
+            (let [spec (-leg-field-method* names mut x lay)
+                  nm   (reader-symbol-name (-fnth x 0))
+                  m    (vs.form-runtime/formCount out)
+                  j    (loop [k run]
+                         (if (< k m)
+                           (if (= (reader-symbol-name (-fnth (-fnth out k) 0)) nm) k (recur (+ k 1)))
+                           -1))]
+              (recur (+ i 1) (if (< j 0) (-form-conj out spec) (-form-set out j (-leg-merge-spec (-fnth out j) spec))) run))
+            (recur (+ i 1) (-form-conj out x) (+ (vs.form-runtime/formCount out) 1))))
+        out))))
+(defn- -leg-field-impls [names impls] (-leg-field-impls* names (-vec0) impls))
+;; (satisfies? P x) of a protocol of this ns → (P--vs-sat? x), the predicate its defprotocol writes · (instance? T x)
+;; of a deftype / defrecord of this ns → (= (vs.core/prog-h-vs-type x) T) — an instance is a map carrying its type's key
+;; (the analyzer's vs-analyze-list-tail routes both here); a deftype instance is no map? (UP1 finish unit 5), so the
+;; key is read by vs.core's prog-h-vs-type, not behind a map? test
+(defn expand-typepred-leg [nm t x]
+  (if (= nm "satisfies?")
+    (-list2 (-sym (str (reader-symbol-name t) "--vs-sat?")) x)
+    (-list3 (-sym "=") (-list2 (vs.reader-host/sym "prog-h-vs-type" "vs.core") x)
+            (-list2 (vs.reader-host/sym "prog-h-type-key" "vs.core") t))))
+
+;; (deftype T [f …] P (m [this] …) …) in ns `qname`'s namespace →
+;;   (do (def T (vs.core/prog-h-type-object "<qname>"))   ;; the type object, for a record (kind 1) as for a deftype (kind 2)
+;;       (defn T--vs-new [f …] (vs.core/rt-typed {:vs-type "<qname>" :f f …} <kind>))   ;; 1 a record, 2 a deftype
+;;       (defn ->T [f …] (T--vs-new f …))
+;;       (extend-type T P (m [this] …) …))          ;; only when impls are given; a method body sees the fields bare
+;; (`mut` the fields held in cells — a CLJS deftype's ^:mutable fields, or the native leg's (G3):
+;; T--vs-new stores (cellctor f) for each, the analyzer reading/writing through the cell)
+(defn expand-deftype-leg* [qname tname form mut]
+  (expand-deftype-leg-k* qname tname form mut 2 (vs.reader-host/sym "cell" "vs.cljs")))
+;; kind: the type mark the instance carries (program-runtime $typed_kind — UP1 finish unit 5): 1 a record (the analyzer
+;; passes it for a defrecord's deftype, vs-deftype), 2 a deftype instance
+;; cellctor: the cell a `mut` field is held in — vs.cljs/cell for the CLJS leg, vs.core/prog-h-field-cell for the
+;; native leg (G3, L11 C6): the kernel's volatile block marked as a FIELD cell (core.vs, DEFTYPE FIELD CELLS), so the
+;; analyzer reads a bare mutable field through its cell, (set! f v) writes it, `(.-f t)` / `(:f t)` / pr-str answer its
+;; value, and a volatile a program stores in a field of its own is told from a cell. The write persists on the instance
+;; the constructor's value for field f at index i of `hints` (a vector of "int32" | "float64" | "boolean" | "ref" | "" per
+;; field, analyzer.vs native-field-hints): a ^:int32 field is a 32-bit slot — VSv1 core.js:4388@1b37d45e writes it with
+;; writeI32 — so the value kept is the int coercion of the argument, `(unchecked-int f)`: `(T20. 4294967297)` reads 1,
+;; `(T20. 2147483648)` reads -2147483648. (It was `(bit-or f 0)`, the VSv1 idiom: bit-or narrows only where the bit
+;; operations are 32-bit — a language namespace; in a user namespace they are Clojure's, over 64-bit longs
+;; (vs/docs/semantics.md "Bit operations"), so the value stayed past 32 bits and the fixed-layout constructor's i32
+;; store trapped — MEASURED: `(deftype B [^:int32 a]) (B. 4294967297)` rc 134 "integer overflow",
+;; `(bit-or 4294967297 0)` 4294967297, `(unchecked-int 4294967297)` 1, on the committed builder too.)
+;; A ^:boolean field a byte read back as a boolean, `(boolean f)`. ^:float64 and ^:ref keep the value as given
+;; (a number is a double; a ref field holds any value).
+;; The fixed-layout slab BLOCK these hints name in VSv1 (L11 C12) is -leg-slab?'s: a deftype whose every field is hinted is
+;; built by expand-deftype-leg-kh* as one struct block, each field's value coerced here and written with rt-struct-set-mut.
+(defn- -leg-coerce [hints i f]
+  (let [h (if (< i (vs.form-runtime/formCount hints)) (-fnth hints i) "")]
+    (if (-val-eq h "int32")
+      (-list2 (-core-sym "unchecked-int") (-sym f))
+      (if (-val-eq h "boolean")
+        (-list2 (-sym "boolean") (-sym f))
+        (-sym f)))))
+;; the sstruct.vs field type code of a layout hint (vs/src/vs/kernel/wasm/sstruct.vs: 1 int32 · 2 float64 · 3 boolean · 4 ref),
+;; 0 for a field with none
+(defn- -leg-hint-code [h]
+  (if (-val-eq h "int32") 1 (if (-val-eq h "float64") 2 (if (-val-eq h "boolean") 3 (if (-val-eq h "ref") 4 0)))))
+;; is this deftype a FIXED-LAYOUT one (L11 C12, RAM-04; VSv1 runtime.js:6538-6610@1b37d45e V.defType): kind 2 (a deftype, never a
+;; defrecord), at least one field, EVERY field carrying a layout hint, and no field held in a cell (^:mutable): its instance is
+;; ONE block of the kernel's struct genus, not a map. A type with any un-hinted field, or any mutable one (whose cell is a
+;; map entry's value), keeps the map representation — the two coexist (core.vs struct-get-arm answers a block's fields for
+;; `get` / `.-f` as the map answers its entries)
+;; L20 (HOT-2): EVERY native deftype is a struct block, not only an all-hinted one — a field with no layout hint is a ref
+;; field (code 4), as a ^:ref one is — so its fields read in place and its type's word rides the block (rt-struct-alloc-t).
+;; Still a map: a record (kind 1), a deftype with a ^:mutable field (its cell is a map entry's value, L11), and the CLJS
+;; leg's deftype (its cells are vs.cljs's; `native` is false there)
+(defn- -leg-slab? [n mut kind native]
+  (if (= kind 2)
+    (if native (= (vs.form-runtime/formCount mut) 0) false)
+    false))
+;; the type codes of a fixed-layout type's fields, as a vector form
+;; the type code of field i of a struct: its layout hint's, 4 (a ref) for a field with none
+(defn- -leg-code [hints i]
+  (let [c (if (< i (vs.form-runtime/formCount hints)) (-leg-hint-code (-fnth hints i)) 0)] (if (= c 0) 4 c)))
+(defn- -leg-hint-codes [hints n]
+  (loop [i 0 acc (-acc0)]
+    (if (< i n) (recur (+ i 1) (-acc-push acc (-leg-code hints i))) (-make-vector acc))))
+;; THE LAYOUT of a struct type, as sstruct.vs shape_register lays its fields over their codes (8-B header; 1 int32 4 B
+;; aligned 4 · 2 float64 8/8 · 3 boolean 1/1 · 4 ref, a slot aligned 8 — the ExtCID v3 core, EXTCID_CORE (64 B), read
+;; from vs.core/rt-extcid-core as sstruct.vs ss_type_size reads the global: the v2 width (256) held here after the kernel
+;; moved to 64 placed every field 192 B too far per ref field before it, and `.-f` / a method's bare field read the stale
+;; bytes there — nil, or a slot naming no page): [lay aks] — lay the LAYOUT KEYWORD,
+;; :vs-lay-<h> with h Clojure's hash of the shape's signature "<qname>|<f>:<code>|…" (core.vs prog-h-shape-sig's text;
+;; vs.core/rt-str-hash32, a member-served row, run here at expansion), which the constructor stamps on the block
+;; (rt-struct-alloc-t: the interned keyword's offset) and every read compiled against the layout names as a constant,
+;; and aks the fields' (block offset · 8 + code), the block offset EXTCID_OWN (vs.core/rt-extcid-own, 256) + the shape
+;; offset (sstruct.vs SS_BLK_FIELDS 264 - SS_HDR 8). A read compiled against them is vs.core/rt-field's one compare and
+;; one read (or the emitter's inline one). Both widths are the runtime's rows, never a number of this file's (invariant A).
+(defn- -leg-align [off c]
+  (let [m (if (= c 1) 3 (if (= c 3) 0 7))]
+    (loop [o off] (if (= 0 (bit-and o m)) o (recur (+ o 1))))))
+(defn- -leg-size [c] (if (= c 1) 4 (if (= c 2) 8 (if (= c 3) 1 (vs.core/rt-extcid-core)))))
+(defn -leg-layout [qname names hints]
+  (let [n (vs.form-runtime/formCount names)]
+    (loop [i 0 off 8 sig qname aks (-acc0)]
+      (if (< i n)
+        (let [c (-leg-code hints i)
+              o (-leg-align off c)]
+          (recur (+ i 1) (+ o (-leg-size c)) (str sig "|" (-fnth names i) ":" c) (-acc-push aks (+ (* (+ (vs.core/rt-extcid-own) o) 8) c))))
+        (-vec2 (-kw (str "vs-lay-" (vs.core/rt-str-hash32 sig))) (-make-vector aks))))))
+;; the fixed-layout constructor's body: (let [s__ (vs.core/rt-struct-alloc T--vs-shape)]
+;;   (vs.core/rt-struct-set-mut s__ 0 <f0 coerced>) … s__) — rt-struct-alloc writes the block's header only (the kernel never
+;; memsets, rule 12) and EVERY field is written here, one set per declared field, before the instance is answered
+(defn- -leg-slab-body [names hints tname tw lid]
+  (let [n   (vs.form-runtime/formCount names)
+        sv  (-sym "s__")
+        put (vs.reader-host/sym "rt-struct-set-mut" "vs.core")
+        puts (loop [i 0 acc (-acc0)]
+               (if (< i n)
+                 (recur (+ i 1) (-acc-push acc (-list4 put sv i (-leg-coerce hints i (-fnth names i)))))
+                 (-acc-push acc sv)))]
+    (-make-list (-acc-into (-acc2 (-sym "let")
+                                  (-vec2 sv (-list4 (vs.reader-host/sym "rt-struct-alloc-t" "vs.core") (-sym (str tname "--vs-shape"))
+                                                    tw lid)))
+                           (-make-vector puts)))))
+(defn expand-deftype-leg-k* [qname tname form mut kind cellctor]
+  (expand-deftype-leg-kh* qname tname form mut kind cellctor (-vec0)))
+(defn expand-deftype-leg-kh* [qname tname form mut kind cellctor hints]
+  (let [names (-leg-field-names (-fnth form 2))
+        n     (vs.form-runtime/formCount names)
+        slab  (-leg-slab? n mut kind (-val-eq (reader-symbol-name cellctor) "prog-h-field-cell"))
+        lay   (if slab (-leg-layout qname names hints) nil)
+        ;; the type's WORD (L20, C3): eve's from the qualified name, the index of every method table (program_runtime.vs
+        ;; THE METHOD TABLES); a struct holds it @+4, a typed map in its mark
+        tw    (vs.core/rt-type-word qname)
+        impls (-leg-field-impls-l names mut (-tail-of form 3) lay)
+        ctor  (-sym (str tname "--vs-new"))
+        kvs   (loop [i 0 acc (-acc2 (-kw "vs-type") qname)]
+                (if (< i n)
+                  (let [f (-fnth names i)]
+                    (recur (+ i 1) (-acc-push (-acc-push acc (-kw f))
+                                              (if (-leg-in? mut f) (-list2 cellctor (-leg-coerce hints i f)) (-leg-coerce hints i f)))))
+                  acc))
+        ;; the type's own binding (L11 C13): a deftype's or a record's name (kind 2 or 1, map or fixed-layout
+        ;; representation) holds its type OBJECT — (vs.core/prog-h-type-object "<qname>"), the one interned Class
+        ;; value of the qname, so (class (T. 1)) is T itself and identical? holds across calls, for a record
+        ;; as on the JVM ((= (class (R. 1 2)) R), JVM-measured); the key string its class machinery reads is
+        ;; recovered from the object by vs.core/prog-h-type-key (instance?, extend-type, the dispatch key)
+        ;; (the type's word is claimed there first: two types of one word are refused, core.vs prog-h-type-def!)
+        tdef  (-list3 (-sym "def") (-sym tname) (-list2 (vs.reader-host/sym "prog-h-type-def!" "vs.core") qname))
+        ;; a fixed-layout type (L11 C12): its shape is registered once at definition — (def T--vs-shape
+        ;; (vs.core/prog-h-type-shape! "<qname>" ["a" …] [1 …])), the shape id the constructor allocates over — and
+        ;; T--vs-new builds ONE struct block; any other type builds the typed map
+        forms (-acc-push (-acc-push (if slab
+                                      (-acc3 (-sym "do")
+                                             tdef
+                                             (-list3 (-sym "def") (-sym (str tname "--vs-shape"))
+                                                     (-list4 (vs.reader-host/sym "prog-h-type-shape!" "vs.core") qname
+                                                             (-make-vector (-acc-into (-acc0) names))
+                                                             (-leg-hint-codes hints n))))
+                                      (-acc2 (-sym "do")
+                                             tdef))
+                                    (-list4 (-sym "defn") ctor (-make-vector (-leg-syms names))
+                                            (if slab
+                                              (-leg-slab-body names hints tname tw (-fnth lay 0))
+                                              (-list4 (vs.reader-host/sym "rt-typed-t" "vs.core") (-make-map kvs) kind tw))))
+                         (-list4 (-sym "defn") (-sym (str "->" tname)) (-make-vector (-leg-syms names))
+                                 (-make-list (-acc-into (-acc1 ctor) (-make-vector (-leg-syms names))))))
+        ;; a record's class also constructs from its fields, __meta and __extmap (Clojure's 2 + n-ary constructor,
+        ;; c6301): (T. f … m e) — e's entries assoc'd on, m its metadata — as its own one-arity defn T--vs-new-ext
+        ;; (analyzer.vs leg-new-suffix): one multi-arity T--vs-new did not emit as a nested form (records_protocols_test's
+        ;; defrecord in a deftest's expression, MEASURED emit-gap from bake 4 on)
+        forms (if (= kind 1)
+                (let [mm (-sym "m__vsrec") ee (-sym "e__vsrec")]
+                  (-acc-push forms
+                    (-list4 (-sym "defn") (-sym (str tname "--vs-new-ext")) (-make-vector (-acc-push (-acc-push (-leg-syms names) mm) ee))
+                            (-list4 (vs.reader-host/sym "prog-h-rec-ext" "vs.core")
+                                    (-make-list (-acc-into (-acc1 ctor) (-make-vector (-leg-syms names))))
+                                    mm ee))))
+                forms)]
+    (-make-list
+      (if (> (vs.form-runtime/formCount impls) 0)
+        (-acc-push forms (-make-list (-acc-push (-acc-into (-acc2 (-core-sym "extend-type") (-sym tname)) impls) (-kw "vs-inline"))))
+        forms))))
+(defn expand-deftype-leg [qname tname form] (expand-deftype-leg* qname tname form (-vec0)))
+(defn expand-deftype-leg-k [qname tname form mut kind]
+  (expand-deftype-leg-k* qname tname form mut kind (vs.reader-host/sym "prog-h-field-cell" "vs.core")))
+;; the same, with the field layout hints (^:int32 …): vs-deftype's native lowering
+(defn expand-deftype-leg-kh [qname tname form mut kind hints]
+  (expand-deftype-leg-kh* qname tname form mut kind (vs.reader-host/sym "prog-h-field-cell" "vs.core") hints))
+
+;; a fresh accumulator [this a1__ … a<ar-1>__] — a dispatch defn's params, and its call's args
+(defn- -leg-params [this ar]
+  (loop [q 1 a (-acc1 this)]
+    (if (< q ar) (recur (+ q 1) (-acc-push a (-sym (str "a" q "__")))) a)))
+;; a protocol method's param vectors, in order, as a vector form — nil when one holds `&` or two share a count (the
+;; method then dispatches through one variadic defn, below)
+(defn- -sig-arities [sig]
+  (let [n   (vs.form-runtime/formCount sig)
+        ars (-make-vector (loop [j 1 a (-acc0)]
+                            (if (< j n)
+                              (let [p (-fnth sig j)]
+                                (recur (+ j 1) (if (vs.form-runtime/isVector p) (-acc-push a p) a)))
+                              a)))
+        k   (vs.form-runtime/formCount ars)
+        bad (loop [i 0]
+              (if (< i k)
+                (let [p (-fnth ars i)
+                      m (vs.form-runtime/formCount p)]
+                  (if (or (loop [e 0]
+                            (if (< e m)
+                              (let [x (-fnth p e)]
+                                (if (and (reader-symbol? x) (-val-eq (reader-symbol-name x) "&")) true (recur (+ e 1))))
+                              false))
+                          (loop [q 0]
+                            (if (< q i)
+                              (if (= (vs.form-runtime/formCount (-fnth ars q)) m) true (recur (+ q 1)))
+                              false)))
+                    true
+                    (recur (+ i 1))))
+                false))]
+    (if bad nil ars)))
+;; `(<head…> ([this a1__ …] (<callee> this a1__ …)) …)`: one arm per param vector of ars, the callee called with the
+;; arm's own params — each argument the value the caller passed (no rest seq, no apply)
+(defn- -leg-arms [head callee this ars]
+  (loop [i 0 a head]
+    (if (< i (vs.form-runtime/formCount ars))
+      (let [ps (-make-vector (-leg-params this (vs.form-runtime/formCount (-fnth ars i))))]
+        (recur (+ i 1) (-acc-push a (-list2 ps (-make-list (-acc-into (-acc1 callee) ps))))))
+      (-make-list a))))
+
+;; (defprotocol P (m [this] …) (m2 [this a] [this a b]) …) in ns `qname`'s namespace →
+;;   (do (def P (atom (hash-map)))
+;;       (defn P--vs-fn [m this]
+;;         (let [t (get (deref P) m)]
+;;           (or (get t (cond (map? this) (or (get this :vs-type) "map") (string? this) "string" … :else "object"))
+;;               (get t "default")
+;;               (throw (vs.core/prog-h-throwable "java.lang.IllegalArgumentException"
+;;                        (str "No implementation of method: :" m " of protocol: #'<qname> found for class: "
+;;                             <this's class name, -miss-class-form>))))))
+;;       (defn P--vs-sat? [this] …)                                    ;; `satisfies?`: an impl for this's key
+;;       (defn m [this] ((P--vs-fn "m" this) this))                     ;; one signature: its arity
+;;       (defn m2 ([this a1__] ((P--vs-fn "m2" this) this a1__))        ;; several: an arity each
+;;                ([this a1__ a2__] ((P--vs-fn "m2" this) this a1__ a2__)))
+;;       …)
+;; Several signatures were one variadic defn, `(defn m2 [this & args] (apply … this args))`, when a multi-arity defn
+;; did not run in a linked program (MEASURED then: `RUN-TRIP … g2` for `(defn g2 ([a] …) ([a b] …))`; it runs since).
+;; The rest seq handed the impl a COPY of each argument — a kernel LIST node holds its value inline — so an impl saw
+;; another fn, map or vector than the caller's (EM4: eve's reference tag keyed a fn by identity and missed; MEASURED,
+;; vs/test-xfail/eve-migration/identity/arg_identity_test.vs) and every call built and sealed a list. The variadic
+;; form stays only for a signature holding `&` or two signatures of one count (-sig-arities).
+;; The miss reads as Clojure's (UP1 "protocols / dispatch miss message", c2945–c2949): `No implementation of method:
+;; :area of protocol: #'user/Shape found for class: java.lang.String`, nil's class `nil`, a deftype / defrecord / reify
+;; `<ns>.<T>` (its key `<ns>/<T>`, the last "/" read as "."). The class name is computed here, on the miss only, from
+;; core predicates — vs.interop/class-name-of's table for the kinds a program meets — since a program with a protocol
+;; need not load vs.interop. MEASURED on the chain-final builder, the same forms in a program (no vs.interop loaded):
+;; "s" -> java.lang.String · nil -> nil · (->Other 1) -> user.Other · 42 -> java.lang.Long · a reify -> user.reify__<k>.
+(defn- -miss-class-form [this]
+  (let [vt (-sym "vt__")
+        i  (-sym "i__")
+        cl (-acc-into (-acc1 (-sym "cond"))
+             (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push
+               (-acc6 (-list2 (-core-sym "nil?") this) "nil"
+                      (-list2 (-core-sym "string?") vt)
+                        (-list3 (-sym "let") (-vec2 i (-list3 (-sym ".lastIndexOf") vt "/"))
+                          (-list4 (-sym "if") (-list3 (-core-sym "<") i 0) vt
+                            (-make-list (-acc4 (-core-sym "str") (-list4 (-core-sym "subs") vt 0 i) "."
+                                               (-list3 (-core-sym "subs") vt (-list3 (-core-sym "+") i 1))))))
+                      (-list2 (-core-sym "map?") this) "clojure.lang.PersistentArrayMap")
+               (-list2 (-core-sym "string?") this)) "java.lang.String")
+               (-list2 (-core-sym "boolean?") this)) "java.lang.Boolean")
+               (-list2 (-core-sym "integer?") this)) "java.lang.Long")))
+        cl (-acc-into cl
+             (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push
+               (-acc6 (-list2 (-core-sym "number?") this) "java.lang.Double"
+                      (-list2 (-core-sym "keyword?") this) "clojure.lang.Keyword"
+                      (-list2 (-core-sym "symbol?") this) "clojure.lang.Symbol")
+               (-list2 (-core-sym "vector?") this)) "clojure.lang.PersistentVector")
+               (-list2 (-core-sym "set?") this)) "clojure.lang.PersistentHashSet")
+               (-list2 (-core-sym "list?") this)) "clojure.lang.PersistentList")))
+        cl (-acc-into cl
+             (-make-vector (-acc6 (-list2 (-core-sym "seq?") this) "clojure.lang.LazySeq"
+                                  (-list2 (-core-sym "fn?") this) "clojure.lang.AFunction"
+                                  (-kw "else") "java.lang.Object")))]
+    (-list3 (-sym "let") (-vec2 vt (-list2 (vs.reader-host/sym "prog-h-vs-type" "vs.core") this))
+      (-make-list cl))))
+;; the dispatch key of `this`, as a FORM: (cond (map? this) (or (get this :vs-type) "map") (string? this) "string" …
+;; :else "object") — a record / deftype / reify instance its own key, a plain map "map", then the value's kind in the
+;; order below (a vector before a seq, a list before a seq), a regex "regexp"; any other value "object". extend-type
+;; keys an impl by the same names (analyzer.vs leg-type-key: String -> "string", nil -> "nil"; in the CLJS dialect
+;; cljs.core's classes -> their kind, cljs-class-key). A kind no impl names reaches the protocol's "default".
+(defn- -leg-kind-form [this]
+  (let [kinds [["string?" "string"] ["number?" "number"] ["boolean?" "boolean"] ["nil?" "nil"] ["fn?" "function"]
+               ["keyword?" "keyword"] ["vector?" "vector"] ["symbol?" "symbol"] ["set?" "set"] ["list?" "list"]
+               ["seq?" "seq"]]]
+    ;; an index walk: the compiler's own runtime trips on seq / first / rest of a vector (MEASURED: vs.core/cons-cell)
+    ;; a record / deftype / reify / host instance its :vs-type (vs.core/prog-h-vs-type: a deftype instance is no map?,
+    ;; UP1 finish unit 5), a plain map "map"
+    (loop [i 0
+           acc (-acc-push (-acc-push (-acc-push (-acc-push (-acc1 (-sym "cond"))
+                                                           (-list2 (vs.reader-host/sym "prog-h-vs-type" "vs.core") this))
+                                                (-list2 (vs.reader-host/sym "prog-h-vs-type" "vs.core") this))
+                                     (-list2 (-core-sym "map?") this))
+                          "map")]
+      (if (< i (count kinds))
+        (recur (+ i 1) (-acc-push (-acc-push acc (-list2 (-core-sym (nth (nth kinds i) 0)) this)) (nth (nth kinds i) 1)))
+        (-make-list (-acc-push (-acc-push (-acc-push (-acc-push acc (-list2 (vs.reader-host/sym "rt-regex?" "vs.core") this))
+                                                     "regexp")
+                                          (-kw "else"))
+                               "object"))))))
+(defn expand-defprotocol-leg [qname pname form]
+  (let [sigs  (-tail-of form 2)
+        fnm   (-sym (str pname "--vs-fn"))
+        this  (-sym "this")
+        t     (-sym "t__")
+        msym  (-sym "m__")
+        tk    (-leg-kind-form this)
+        err   (-list2 (-sym "throw")                                       ;; Clojure's IllegalArgumentException (UP1 A3)
+                (-list3 (vs.reader-host/sym "prog-h-throwable" "vs.core") "java.lang.IllegalArgumentException"
+                  (-make-list (-acc5 (-core-sym "str") "No implementation of method: :" msym
+                                     (str " of protocol: #'" qname " found for class: ") (-miss-class-form this)))))
+        lookup (-list4 (-sym "defn") fnm (-vec2 msym this)
+                 (-list3 (-sym "let") (-vec2 t (-list3 (-core-sym "get") (-list2 (-core-sym "deref") (-sym pname)) msym))
+                   ;; nil takes no Object ("default") impl, as Clojure's (UP1 finish unit 5, c2950)
+                   ;; then an impl under one of its class's supertypes (vs.core/prog-h-proto-find, UP1 finish unit 5)
+                   (-make-list (-acc5 (-sym "or") (-list3 (-core-sym "get") t tk)
+                                      (-list3 (vs.reader-host/sym "prog-h-proto-find" "vs.core") t this)
+                                      (-list4 (-sym "if") (-list2 (-core-sym "nil?") this) nil (-list3 (-core-sym "get") t "default")) err))))
+        ;; (defn P--vs-sat? [this] (let [k__ <tk>] (loop [ms__ (vals (deref P))] (if (seq ms__) (if (let [t__ (first
+        ;; ms__)] (or (contains? t__ k__) (contains? t__ "default"))) true (recur (rest ms__))) false)))) — `satisfies?`
+        kk    (-sym "k__")
+        ms    (-sym "ms__")
+        sat   (-list4 (-sym "defn") (-sym (str pname "--vs-sat?")) (-vec1 this)
+                (-list3 (-sym "let") (-vec2 kk tk)
+                  (-list3 (-sym "loop") (-vec2 ms (-list2 (-core-sym "vals") (-list2 (-core-sym "deref") (-sym pname))))
+                    (-list4 (-sym "if") (-list2 (-core-sym "seq") ms)
+                      (-list4 (-sym "if")
+                        (-list3 (-sym "let") (-vec2 t (-list2 (-core-sym "first") ms))
+                          (-list4 (-sym "or") (-list3 (-core-sym "contains?") t kk)
+                                  (-list2 (-core-sym "some?") (-list3 (vs.reader-host/sym "prog-h-proto-find" "vs.core") t this))
+                                  (-list3 (-sym "and") (-list2 (-core-sym "some?") this) (-list3 (-core-sym "contains?") t "default"))))
+                        true
+                        (-list2 (-sym "recur") (-list2 (-core-sym "rest") ms)))
+                      false))))
+        n     (vs.form-runtime/formCount sigs)
+        forms (loop [i 0 acc (-acc4 (-sym "do")
+                                    (-list3 (-sym "def") (-sym pname) (-list2 (-core-sym "atom") (-list1 (-core-sym "hash-map"))))
+                                    lookup sat)]
+                (if (>= i n)
+                  acc
+                  (let [sig (-fnth sigs i)]
+                    (if (and (vs.form-runtime/isList sig) (reader-symbol? (-fnth sig 0)))
+                      (let [mname (reader-symbol-name (-fnth sig 0))
+                            nv    (loop [j 1 k 0 ar 0]              ;; k = param vectors seen, ar = the last one's arity
+                                    (if (< j (vs.form-runtime/formCount sig))
+                                      (let [p (-fnth sig j)]
+                                        (if (vs.form-runtime/isVector p)
+                                          (recur (+ j 1) (+ k 1) (vs.form-runtime/formCount p))
+                                          (recur (+ j 1) k ar)))
+                                      (-vec2 k ar)))
+                            ;; L20 (HOT-1): the method's TABLE, an Object array indexed by the receiver's type word
+                            ;; (program_runtime.vs THE METHOD TABLES), registered on the protocol for extend / extend-type
+                            ;; to fill (core.vs prog-h-ptab-reg!). Entry 0 (no type's byte) holds in its impl slot, index 1,
+                            ;; the MISS FN — (fn [this a…] ((P--vs-fn "m" this) this a…)), the lookup above then the call,
+                            ;; variadic for a method of several arities — so the call is (vs.core/rt-ptab-fn tab this): the
+                            ;; type's impl or the miss fn, applied, with no `or` (its let held and released the impl, two
+                            ;; legs a call, MEASURED) and no test
+                            tsym  (-sym (str pname "--vs-t-" mname))
+                            ars   (if (= (-fnth nv 0) 1) nil (-sig-arities sig))
+                            miss  (cond
+                                    (= (-fnth nv 0) 1)
+                                    (-list3 (-sym "fn") (-make-vector (-leg-params this (-fnth nv 1)))
+                                      (-make-list (-acc-into (-acc1 (-list3 fnm mname this))
+                                                             (-make-vector (-leg-params this (-fnth nv 1))))))
+                                    (not (nil? ars))
+                                    (-leg-arms (-acc1 (-sym "fn")) (-list3 fnm mname this) this ars)
+                                    :else
+                                    (-list3 (-sym "fn") (-vec3 this (-sym "&") (-sym "args__"))
+                                      (-list4 (-core-sym "apply") (-list3 fnm mname this) this (-sym "args__"))))
+                            acc   (-acc-push (-acc-push (-acc-push acc (-list3 (-sym "def") tsym (-list2 (-core-sym "object-array") 512)))
+                                                        (-list4 (-core-sym "aset") tsym 1 miss))
+                                             (-list4 (vs.reader-host/sym "prog-h-ptab-reg!" "vs.core") (-sym pname) mname tsym))
+                            call  (-list3 (vs.reader-host/sym "rt-ptab-fn" "vs.core") tsym this)
+                            dfn   (cond
+                                    (= (-fnth nv 0) 1)
+                                    (let [ar (-fnth nv 1)]
+                                      (if (and (>= ar 1) (<= ar 3))
+                                        ;; EM1 EVM-7: a fixed arity of 1-3 (the receiver counted) is ONE row, (vs.core/rt-ptab-call<ar>
+                                        ;; tab this a...) -- the table read and the impl's indexed entry together (program_runtime.vs THE
+                                        ;; PROTOCOL CALL); past 3 the fn value is applied as before
+                                        (-list4 (-sym "defn") (-sym mname) (-make-vector (-leg-params this ar))
+                                          (-make-list (-acc-into (-acc2 (vs.reader-host/sym (str "rt-ptab-call" ar) "vs.core") tsym)
+                                                                 (-make-vector (-leg-params this ar)))))
+                                        (-list4 (-sym "defn") (-sym mname) (-make-vector (-leg-params this ar))
+                                          (-make-list (-acc-into (-acc1 call) (-make-vector (-leg-params this ar)))))))
+                                    (not (nil? ars))
+                                    (-leg-arms (-acc2 (-sym "defn") (-sym mname)) call this ars)
+                                    :else
+                                    (-list4 (-sym "defn") (-sym mname) (-vec3 this (-sym "&") (-sym "args__"))
+                                      (-list4 (-core-sym "apply") call this (-sym "args__"))))]
+                        (recur (+ i 1) (-acc-push acc dfn)))
+                      (recur (+ i 1) acc)))))]
+    (-make-list forms)))
+
+;; (js/URL. s) on the wasm leg (the analyzer's vs--leg-new): js/URL is a JS host class — computation
+;; wearing a host API (vs/CLAUDE.md: native .vs, never an import) — so the parse is .vs: a map of the WHATWG fields the leg's
+;; callers read, keyword-keyed so `(.-hostname u)` reads it (the analyzer's property rule). Absolute
+;; `scheme://host[:port][/path]` URLs:
+;;   (let [s__ s i__ (.indexOf s__ "://") r__ (subs s__ (+ i__ 3)) j__ (.indexOf r__ "/")
+;;         h__ (if (< j__ 0) r__ (subs r__ 0 j__)) k__ (.indexOf h__ ":")]
+;;     {:href s__ :protocol (subs s__ 0 (+ i__ 1)) :host h__
+;;               :hostname (if (< k__ 0) h__ (subs h__ 0 k__)) :port (if (< k__ 0) "" (subs h__ (+ k__ 1)))
+;;      :pathname (if (< j__ 0) "/" (subs r__ j__))})
+(defn- -lt0 [x] (-list3 (-sym "<") x 0))
+(defn expand-js-url-leg [s]
+  (let [ss (-sym "s__") i (-sym "i__") r (-sym "r__") j (-sym "j__") h (-sym "h__") k (-sym "k__")
+        bnd (-make-vector (-acc-into (-acc-into (-acc0)
+              (-vec6 ss s i (-list3 (-sym ".indexOf") ss "://") r (-list3 (-sym "subs") ss (-list3 (-sym "+") i 3))))
+              (-vec6 j (-list3 (-sym ".indexOf") r "/")
+                     h (-list4 (-sym "if") (-lt0 j) r (-list4 (-sym "subs") r 0 j))
+                     k (-list3 (-sym ".indexOf") h ":"))))
+        body (-make-map (-acc-into (-acc-into (-acc0)
+               (-vec6 (-kw "href") ss
+                      (-kw "protocol") (-list4 (-sym "subs") ss 0 (-list3 (-sym "+") i 1))
+                      (-kw "host") h))
+               (-vec6 (-kw "hostname") (-list4 (-sym "if") (-lt0 k) h (-list4 (-sym "subs") h 0 k))
+                      (-kw "port") (-list4 (-sym "if") (-lt0 k) "" (-list3 (-sym "subs") h (-list3 (-sym "+") k 1)))
+                      (-kw "pathname") (-list4 (-sym "if") (-lt0 j) "/" (-list3 (-sym "subs") r j)))))]
+    (-list3 (-sym "let") bnd body)))
+
+(defn- -list5 [a b c d e] (-make-list (-acc5 a b c d e)))
+
+;; (js/Date. x) on the wasm leg (the analyzer's vs--leg-new): a Date is its EPOCH MILLIS. A number is
+;; itself; UTC ISO-8601 text ("YYYY-MM-DD", or "YYYY-MM-DDTHH:MM:SS[.fff]Z") is parsed here (Hinnant's
+;; days-from-civil, the arithmetic net/s3_sign.vs's -iso-ms runs — MEASURED equal to Python's UTC epoch
+;; on six dates); anything else throws rather than guess (an offset like "+02:00", a local-time form):
+;;   (let [s__ x]
+;;     (if (number? s__) s__
+;;       (if (string? s__)
+;;         (let [d__ (fn [i k] <the k decimal digits at i>) … n__ (count s__)]
+;;           (if (or (= n__ 10) (and (>= n__ 20) (= (.charCodeAt s__ (- n__ 1)) 90)))   ;; "Z" — a code, as a char reads apart
+;;             (+ (* 86400000 days) <h m s ms>)
+;;             (throw (ex-info "js/Date: …" {:value s__}))))
+;;         (throw (ex-info "js/Date: …" {:value s__})))))
+;; (every builder call here takes six arguments or fewer: a wide call is the leg's weak spot)
+(defn- -date-err [s msg] (-list2 (-sym "throw") (-list3 (-sym "ex-info") msg (-list3 (-core-sym "hash-map") (-kw "value") s))))
+(defn- -date-digits-fn [s]              ;; (fn [i k] <the k decimal digits of s at i>)
+  (let [i (-sym "i__") k (-sym "k__") j (-sym "j__") a (-sym "a__")]
+    (-list3 (-sym "fn") (-vec2 i k)
+      (-list3 (-sym "loop") (-vec4 j i a 0)
+        (-list4 (-sym "if") (-list3 (-sym "<") j (-list3 (-sym "+") i k))
+          (-list3 (-sym "recur") (-list2 (-sym "inc") j)
+            (-list3 (-sym "+") (-list3 (-sym "*") a 10) (-list3 (-sym "-") (-list3 (-sym ".charCodeAt") s j) 48)))
+          a)))))
+(defn- -date-iso-form [s]               ;; the UTC ISO-8601 text in `s` -> epoch millis, else a throw
+  (let [d (-sym "d__") n (-sym "n__") y (-sym "y__") m (-sym "m__") dd (-sym "dd__") yy (-sym "yy__")
+        era (-sym "era__") yoe (-sym "yoe__") doy (-sym "doy__") doe (-sym "doe__")
+        bnd (-> (-acc0)
+                (-acc-push d)   (-acc-push (-date-digits-fn s))
+                (-acc-push y)   (-acc-push (-list3 d 0 4))
+                (-acc-push m)   (-acc-push (-list3 d 5 2))
+                (-acc-push dd)  (-acc-push (-list3 d 8 2))
+                (-acc-push yy)  (-acc-push (-list4 (-sym "if") (-list3 (-sym "<=") m 2) (-list3 (-sym "-") y 1) y))
+                (-acc-push era) (-acc-push (-list3 (-sym "quot") yy 400))
+                (-acc-push yoe) (-acc-push (-list3 (-sym "-") yy (-list3 (-sym "*") era 400)))
+                (-acc-push doy) (-acc-push (-list3 (-sym "+")
+                                             (-list3 (-sym "quot") (-list3 (-sym "+") (-list3 (-sym "*") 153 (-list4 (-sym "if") (-list3 (-sym ">") m 2) (-list3 (-sym "-") m 3) (-list3 (-sym "+") m 9))) 2) 5)
+                                             (-list3 (-sym "-") dd 1)))
+                (-acc-push doe) (-acc-push (-list5 (-sym "+") (-list3 (-sym "*") yoe 365) (-list3 (-sym "quot") yoe 4)
+                                               (-list2 (-sym "-") (-list3 (-sym "quot") yoe 100)) doy))
+                (-acc-push n)   (-acc-push (-list2 (-core-sym "count") s)))
+        utc? (-list3 (-sym "or") (-list3 (-sym "=") n 10)
+                             (-list3 (-sym "and") (-list3 (-sym ">=") n 20) (-list3 (-sym "=") (-list3 (-sym ".charCodeAt") s (-list3 (-sym "-") n 1)) 90)))
+        hms  (-list5 (-sym "+") (-list3 (-sym "*") 3600000 (-list3 d 11 2)) (-list3 (-sym "*") 60000 (-list3 d 14 2)) (-list3 (-sym "*") 1000 (-list3 d 17 2))
+                            (-list4 (-sym "if") (-list3 (-sym "=") (-list3 (-sym ".charCodeAt") s 19) 46) (-list3 d 20 3) 0))
+        ms   (-list3 (-sym "+") (-list3 (-sym "*") 86400000 (-list4 (-sym "+") (-list3 (-sym "*") era 146097) doe -719468))
+                            (-list4 (-sym "if") (-list3 (-sym ">=") n 19) hms 0))]
+    (-list3 (-sym "let") (-make-vector bnd)
+      (-list4 (-sym "if") utc? ms (-date-err s "js/Date: only UTC ISO-8601 text (YYYY-MM-DD or ...Z) is parsed on this leg")))))
+(defn expand-js-date-leg [x]
+  (let [s (-sym "s__")]
+    (-list3 (-sym "let") (-vec2 s x)
+      (-list4 (-sym "if") (-list2 (-sym "number?") s) s
+        (-list4 (-sym "if") (-list2 (-sym "string?") s) (-date-iso-form s)
+          (-date-err s "js/Date: expected epoch millis or ISO-8601 text"))))))
+
+;; (extend-type <tk> P (m [this] …) (m2 ([this] …) ([this a] …)) Q …) — `tk` is the type-key FORM the
+;; analyzer resolved (a deftype's symbol, whose value is its key; a string for a built-in or "default") →
+;;   (do (swap! P (fn [r__] (assoc r__ "m" (assoc (get r__ "m") <tk> (fn [this] …))))) …)
+;; A protocol for which `core?` answers true is clojure.core's own (the analyzer's core-protocol-sym?: `Inst`, whose value
+;; is vs.core's map, not an atom); each of its methods joins it through vs.core (core.vs THE INST PROTOCOL):
+;;   (vs.core/core-proto-extend! P <tk> "m" (fn [this] …))
+;; each protocol named also notes the type (vs.core/prog-h-proto-type!: satisfies? and extends? read it, a marker
+;; protocol with no methods included) and, unless a deftype's inline impls wrote the form (its trailing :vs-inline,
+;; expand-deftype-leg-k*), lists it among the protocol's extenders — UP1 finish unit 5
+(defn -extend-inline? [specs]
+  (let [n (vs.form-runtime/formCount specs)]
+    (loop [i 0] (if (< i n) (if (kw-named? (-fnth specs i) "vs-inline") true (recur (+ i 1))) false))))
+(defn expand-extend-type-leg* [tk form core?]
+  (let [;; a type DESIGNATOR SYMBOL (a deftype's own, or a qualified one: the analyzer's leg-type-key) evaluates to
+        ;; the type object since C13; the impl tables key by the qname string, so the symbol is read through
+        ;; vs.core/prog-h-type-key. Every other `tk` is passed as it is: a string key (a built-in's, "default", a reify
+        ;; site's literal) is already the key, and the CLJS (vs.cljs/class-key <var>) form answers a key STRING itself
+        ;; (it reads a type object's key, and a box class's :vs-class) -- wrapped in prog-h-type-key it would re-key
+        ;; a box class "js.X" as "js/X" (MEASURED, L11-c13 take: (vs.core/prog-h-type-key "js.XMLHttpRequest") answers
+        ;; "js/XMLHttpRequest"; an instance's dispatch key is its own :vs-type, which class-key's contract says is
+        ;; the :vs-class, unchanged) and no instance would find its impl
+        tk    (if (reader-symbol? tk)
+                (-list2 (vs.reader-host/sym "prog-h-type-key" "vs.core") tk)
+                tk)
+        specs (-tail-of form 2)
+        n (vs.form-runtime/formCount specs)
+        r (-sym "r__")
+        inline (-extend-inline? specs)]
+    (loop [i 0 proto nil acc (-acc1 (-sym "do"))]
+      (if (>= i n)
+        (-make-list acc)
+        (let [x (-fnth specs i)]
+          (cond
+            (reader-symbol? x)
+              (recur (+ i 1) x
+                     (if (core? x) acc (-acc-push acc (-list4 (vs.reader-host/sym "prog-h-proto-type!" "vs.core") x tk inline))))
+            (and proto (vs.form-runtime/isList x) (reader-symbol? (-fnth x 0)))
+            (let [mname (reader-symbol-name (-fnth x 0))
+                  impl  (-make-list (-acc-into (-acc1 (-sym "fn")) (-tail-of x 1)))
+                  kk    (-sym "k__")
+                  ii    (-sym "i__")]
+              (recur (+ i 1) proto
+                (-acc-push acc
+                  (if (core? proto)
+                    (-list5 (vs.reader-host/sym "core-proto-extend!" "vs.core") proto tk mname impl)
+                    ;; (let [k__ <tk> i__ (fn …)] (swap! P …) (vs.core/prog-h-ptab-put! P "m" k__ i__)): the impl in the
+                    ;; protocol's map (the miss path's, satisfies?'s) and in the method's table (L20, the call's)
+                    (-list4 (-sym "let") (-vec4 kk tk ii impl)
+                      (-list3 (-core-sym "swap!") proto
+                        (-list3 (-sym "fn") (-vec1 r)
+                          (-list4 (-core-sym "assoc") r mname
+                            (-list4 (-core-sym "assoc") (-list3 (-core-sym "get") r mname) kk ii))))
+                      (-list5 (vs.reader-host/sym "prog-h-ptab-put!" "vs.core") proto mname kk ii))))))
+            :else (recur (+ i 1) proto acc)))))))
+(defn expand-extend-type-leg [tk form] (expand-extend-type-leg* tk form (fn [p] false)))
+
+;; ── cross-thread eval (family F4) ─────────────────────────────────────
+
+;; (in target & body) → (thread-dispatch target (fn [] …))
+(defn in-core [target body]
+  (if (not (-truthy? target))
+    (-throw-err "in: requires a target")
+    (if (-val-eq (vs.form-runtime/formCount body) 0)
+      (-throw-err "in: requires a body")
+      (-list3 (-sym "thread-dispatch") target
+        (-list3 (-sym "fn")
+                                   (-vec0)
+                                   (one-or-do body))))))
+(defn expand-in [target & body] (in-core target body))
+
+;; (future & body) → (thread-future (fn [] …))
+(defn future-core [body]
+  (if (-val-eq (vs.form-runtime/formCount body) 0)
+    (-throw-err "future: requires a body")
+    (-list2 (-sym "thread-future")
+      (-list3 (-sym "fn")
+                                 (-vec0)
+                                 (one-or-do body)))))
+(defn expand-future [& body] (future-core body))
+
+;; (spawn …) → (thread-spawn …)
+;; The opts-map arm fires for ANY truthy non-list non-symbol non-keyword
+;; object — which includes VECTORS, so the conveyance-vector branch
+;; below it is unreachable. Kept as observed, not repaired.
+(defn spawn-core [args]
+  ;; (spawn {:id :name}) -> (thread-spawn {:id :name}): a named worker (a worker handle). The opts-map
+  ;; arm fires for MAPS only (form-map?): a conveyance VECTOR is skipped (VSv1 macros.js:1102-1110) —
+  ;; (spawn [x] body...) -> (thread-spawn (fn [] body...)) — and anything else is a body.
+  (if (-val-eq (vs.form-runtime/formCount args) 0)
+    (-throw-err "spawn: requires a body")
+    (let [first (-fnth args 0)]
+      (if (form-map? first)
+        (-list2 (-sym "thread-spawn") first)
+        (if (vs.form-runtime/isVector first)
+          (-list2 (-sym "thread-spawn")
+            (-list3 (-sym "fn")
+                    (-vec0)
+                    (one-or-do (-tail-of args 1))))
+          (-list2 (-sym "thread-spawn")
+            (-list3 (-sym "fn")
+                    (-vec0)
+                    (one-or-do args))))))))
+(defn expand-spawn [& args] (spawn-core args))
+
+;; (pmap f coll & colls). A single collection dispatches across the worker pool via (thread-pmap f coll)
+;; (core.vs's parallel engine: 1024-chunk futures, order-preserving, (+ 2 W) chunk futures in flight ahead of the one delivered,
+;; nothing run until the seq is realized -- Clojure's semi-lazy pmap: a lazy seq, (take 5 (pmap f (range))) terminates;
+;; docs/port-gap-closure/lanes/L06-auto-parallel.md C3 -- VSv1's thread.js answered an eager vector, which fin_u6_semantics_test.vs refuses).
+;; Multiple collections keep Clojure's multi-coll semantics via serial map (the old (mapv f coll) shape dropped the
+;; colls past the first: (vec (pmap + [1 2 3] [4 5 6])) answered [1 2 3] (c1179)); auto-explain names that fallback.
+;; Serial host / worker thread / tiny input all degrade to the serial branch inside thread-pmap -- never a trap.
+(defn expand-pmap [f coll colls]
+  (if (not (-truthy? f))
+    (-throw-err "pmap: requires a function")
+    (if (not (-truthy? coll))
+      (-throw-err "pmap: requires a collection")
+      (if (-val-eq (vs.form-runtime/formCount colls) 0)
+        (-list3 (-sym "thread-pmap") f coll)
+        (-list-cons (-sym "map") (-list-cons f (-list-cons coll colls)))))))
+
+;; (pmap-sync f coll combiner?) — arity-preserving
+(defn expand-pmap-sync [f coll combiner]
+  (if (not (-truthy? f))
+    (-throw-err "pmap-sync: requires a function")
+    (if (not (-truthy? coll))
+      (-throw-err "pmap-sync: requires a collection")
+      (if (-defined? combiner)
+        (-list4 (-sym "thread-pmap-sync") f coll combiner)
+        (-list3 (-sym "thread-pmap-sync") f coll)))))
+
+;; ── I/O capture + precision (family F6) ───────────────────────────────
+
+;; (with-out-str & body) → (with-out-str* (fn [] (try … (finally false))))
+;; The empty-body arm emits a ZERO-body fn, not (fn [] nil). The body sits in a try as Clojure's does (its with-out-str
+;; is a `binding`, a try/finally), so a recur in it is refused, "Cannot recur across try" — MEASURED before (UP1 finish,
+;; the b6 builder): (loop [i 0] (with-out-str (if (< i 3) (recur (inc i)) i))) answered "" (c0870, :throws).
+(defn with-out-str-core [body]
+  (-list2 (-sym "with-out-str*")
+    (if (-val-eq (vs.form-runtime/formCount body) 0)
+      (-list2 (-sym "fn") (-vec0))
+      (-list3 (-sym "fn")
+                                 (-vec0)
+                                 (-list3 (-sym "try") (one-or-do body) (-list2 (-sym "finally") false))))))
+(defn expand-with-out-str [& body] (with-out-str-core body))
+
+;; (with-precision n :rounding MODE & body)
+(defn with-precision-core [precision rest]
+  (let [n        (vs.form-runtime/formCount rest)
+        tagged?  (and (>= n 2)
+                      (reader-keyword? (-fnth rest 0))
+                      (-val-eq (.-name (-fnth rest 0)) "rounding"))
+        rounding (if tagged?
+                   (let [r (-fnth rest 1)]
+                     (if (reader-symbol? r) (reader-symbol-name r) (str r)))
+                   nil)
+        body     (if tagged? (-tail-of rest 2) rest)]
+    (-list4 (-sym "with-precision*") precision
+      (if (-truthy? rounding) rounding "HALF_UP")
+      (-list3 (-sym "fn")
+                                 (-vec0)
+                                 (one-or-do body)))))
+(defn expand-with-precision [precision & rest] (with-precision-core precision rest))
+
+;; ── injest: path / transducer / parallel threading (family F5) ────────
+;;
+;; The transducible-head roster is `-transducible-head?` (in the analysis
+;; helpers section below) and the parallel chunk size is the
+;; `m-auto-par-chunk-size` atom (MACROSTATE). The EXPANDER LOGIC below
+;; is pure over its arguments.
+
+;; (fn …) / (fn* …) / (partial …)
+(defn fn-form? [form]
+  (and (vs.form-runtime/isList form)
+       (reader-symbol? (-fnth form 0))
+       (let [n (reader-symbol-name (-fnth form 0))]
+         (or (-val-eq n "fn") (-val-eq n "fn*") (-val-eq n "partial")))))
+
+;; heads that take the collection LAST inside a fused pipeline -- every head flush-par-xfs or flush-split-merge emits
+;; in collection-last position (pmap-sync, partition-all, sequence, apply, par-xf-apply, and the split-merge mergers
+;; distinct / take), so `=>`'s fused-thread-first never swaps a pipeline head's arguments (L06 C8)
+(defn thread-last-head? [form]
+  (and (vs.form-runtime/isList form)
+       (reader-symbol? (-fnth form 0))
+       (let [n (reader-symbol-name (-fnth form 0))]
+         (or (-val-eq n "sequence") (-val-eq n "partition-all") (-val-eq n "pmap")
+             (-val-eq n "distinct") (-val-eq n "take")
+             (-val-eq n "pmap-sync") (-val-eq n "apply") (-val-eq n "par-xf-apply")))))
+
+;; one path step. The two string branches (":"-prefixed and plain)
+;; return the SAME (get x form), so they collapse to one test; symbols
+;; are marker STRINGS in this form model, which is why isSym is tested
+;; first.
+(defn path-step [form x last?]
+  (if (vs.form-runtime/isNumberForm form)
+    (-list3 (-core-sym "get") x form)
+    (if (reader-symbol? form)
+      (-list2 form x)
+      (if (or (analyzer-string? form) (-nil-or-bool? form))
+        (-list3 (-core-sym "get") x form)
+        (if (and (vs.form-runtime/isList form) (not (fn-form? form)))
+          (if last?
+            (-list-snoc form x)
+            (-make-list (-form-into (-vec2 (-fnth form 0) x) (form-tail form))))
+          (-list2 form x))))))
+
+;; fold a step list into a threaded expression
+(defn path-thread [x forms last?]
+  (let [n (vs.form-runtime/formCount forms)]
+    (loop [i 0 result x]
+      (if (< i n)
+        (recur (+ i 1) (path-step (-fnth forms i) result last?))
+        result))))
+
+;; (+> x & forms) / (+>> x & forms)
+(defn expand-path-thread-first [x & forms] (path-thread x forms false))
+(defn expand-path-thread-last  [x & forms] (path-thread x forms true))
+
+;; (comp xf1 xf2 …) for a group, or the single xf unchanged
+(defn compose-xfs [grp]
+  (if (-val-eq (vs.form-runtime/formCount grp) 1)
+    (-fnth grp 0)
+    (-make-list (-acc-into (-acc1 (-sym "comp")) grp))))
+
+;; flush a transducible run as (sequence <composed>)
+(defn flush-xfs [result grp]
+  (if (-val-eq (vs.form-runtime/formCount grp) 0)
+    result
+    (arr-push result (-list2 (-sym "sequence") (compose-xfs grp)))))
+
+;; flush a transducible run as the THREE-form parallel dispatch —
+;; partition-all / pmap-sync / apply concat. The middle head is `pmap-sync`,
+;; the head `thread-last-head?` names, so `=>` (thread-first) places the
+;; collection LAST in it as it does for `=>>`; an earlier revision emitted
+;; `thread-pmap-chunks`, which `thread-last-head?` does not list, so `=>`
+;; built (thread-pmap-chunks <coll> (fn ...)) with f and chunks swapped
+;; (docs/port-gap-closure/lanes/L06-auto-parallel.md C8, "Design decision":
+;; flush-par-xfs goes back to emitting `pmap-sync`; auto_par_fuse_test.vs
+;; pins that `=>`'s expansion contains `pmap-sync`).
+(defn flush-par-xfs [result grp]
+  (if (-val-eq (vs.form-runtime/formCount grp) 0)
+    result
+    (let [chunk (-sym "chunk__par")]
+      (-form-conj3 result (-list2 (-sym "partition-all") (m-auto-par-chunk-size-get))
+        (-list2 (-sym "pmap-sync")
+          (-list3 (-sym "fn") (-vec1 chunk)
+            (-list2 (-core-sym "vec")
+              (-list3 (-sym "sequence") (compose-xfs grp) chunk))))
+        (-list2 (-sym "apply") (-sym "concat"))))))
+
+;; group consecutive transducible forms; `par?` picks the flush shape
+(defn transducify-thread [forms par?]
+  (let [n (vs.form-runtime/formCount forms)]
+    (loop [i 0 result (-vec0) grp (-vec0)]
+      (if (< i n)
+        (let [form (-fnth forms i)]
+          (if (is-transducible? form)
+            (recur (+ i 1) result (arr-push grp form))
+            (recur (+ i 1)
+                   (arr-push (if par?
+                               (flush-par-xfs result grp)
+                               (flush-xfs result grp))
+                             form)
+                   (-vec0))))
+        (if par? (flush-par-xfs result grp) (flush-xfs result grp))))))
+
+;; thread-first over a fused step list, but pipeline heads take the
+;; collection LAST
+(defn fused-thread-first [x steps]
+  (let [n (vs.form-runtime/formCount steps)]
+    (loop [i 0 result x]
+      (if (< i n)
+        (let [form (-fnth steps i)]
+          (recur (+ i 1) (path-step form result (thread-last-head? form))))
+        result))))
+
+;; (x> …) / (x>> …) — transducer-fused threading
+(defn expand-xf-thread-first [x & forms]
+  (fused-thread-first x (transducify-thread forms false)))
+
+(defn expand-xf-thread-last [x & forms]
+  (path-thread x (transducify-thread forms false) true))
+
+;; (=> …) / (=>> …) — parallel + fused threading
+(defn expand-par-thread-first [x & forms]
+  (fused-thread-first x (transducify-thread forms true)))
+
+(defn expand-par-thread-last [x & forms]
+  (path-thread x (transducify-thread forms true) true))
+
+;; ── auto-* restoration (GAP-AP-01..07) ─────────────────────────
+;; VSv1's six auto-* macros (1b37d45e:src/vs/macros.js:1591-1869), ported to the
+;; native expander dialect. auto>> / auto> are the fused-threading twins of
+;; x>> / x> (consecutive transducible steps fuse via (sequence (comp …));
+;; non-transducible steps thread plainly). auto-par>> classifies each
+;; transducible group: par-safe groups (below) dispatch across the worker pool,
+;; stateful groups fuse sequentially -- VSv1's _rewindGroups(parallel=true).
+
+;; PAR_SAFE -- stateless transducers safe to chunk across workers
+;; (1b37d45e:src/vs/macros.js:1465-1468), minus three VSv1 listed: dedupe
+;; (harmless there only because the STATEFUL_MERGE_RECIPES test ran first --
+;; it is a split-merge head below), take-while and halt-when (per-chunk they
+;; contradict the D1 contract and Clojure: (=>> (concat (range 1024) (range 5))
+;; (take-while #(< % 1000))) counted 1005 where the sequential reference
+;; answers 1000 -- take-while ends the WHOLE sequence, halt-when's retf sees
+;; the whole accumulation; docs/port-gap-closure/lanes/L06-auto-parallel.md C2).
+;; Every other stateful transducible (take, drop, partition-*, distinct, …)
+;; either split-merges or fuses sequentially: per-chunk (take 5) would take 5
+;; of EVERY chunk.
+(defn- -par-safe-head? [nm]
+  (cond
+    (-val-eq nm "map") true
+    (-val-eq nm "filter") true
+    (-val-eq nm "remove") true
+    (-val-eq nm "keep") true
+    (-val-eq nm "mapcat") true
+    (-val-eq nm "cat") true
+    (-val-eq nm "random-sample") true
+    (-val-eq nm "replace") true
+    :else false))
+
+;; a step's head name: the bare-symbol `cat` step included (mirrors
+;; is-transducible?'s head extraction); nil for anything else
+(defn- -step-head-name [form]
+  (if (and (reader-symbol? form) (-val-eq (reader-symbol-name form) "cat"))
+    "cat"
+    (if (and (vs.form-runtime/isList form) (reader-symbol? (-fnth form 0)))
+      ;; the head's FULL name: reader-symbol-name is the name alone ("replace" for str/replace), so -core-head-name
+      ;; must be handed the namespace too, as is-transducible? hands it
+      (let [h (-fnth form 0) hns (reader-symbol-ns h)]
+        (-core-head-name (if (nil? hns) (reader-symbol-name h) (str hns "/" (reader-symbol-name h)))))
+      nil)))
+
+;; a step's head par-safe?
+(defn- -par-safe-step? [form]
+  (let [nm (-step-head-name form)]
+    (if (nil? nm) false (-par-safe-head? nm))))
+
+;; STATEFUL_MERGE_RECIPES (a8f515179^:src/vs/macros.js:1906-1910): a stateful
+;; step with a sequential merger over the chunks' concatenation
+(defn- -split-merge-head? [nm]
+  (if (-val-eq nm "distinct") true (if (-val-eq nm "dedupe") true (-val-eq nm "take"))))
+
+;; the index of a group's first step that is not parallel-safe (n when every
+;; step is: VSv1 _classifySteps, a group is 'par' only when ALL its steps are)
+(defn- -group-par-prefix [grp]
+  (let [n (vs.form-runtime/formCount grp)]
+    (loop [i 0]
+      (if (< i n)
+        (if (-par-safe-step? (-fnth grp i))
+          (recur (+ i 1))
+          i)
+        n))))
+
+;; forms[0..k) of a form, as a vector form
+(defn- -prefix-of [f k]
+  (loop [i 0 acc (-acc0)]
+    (if (< i k)
+      (recur (+ i 1) (-acc-push acc (-fnth f i)))
+      (-make-vector acc))))
+
+;; VSv1's split-merge (a8f515179^:src/vs/macros.js:1912-1990 _emitSplitMerge):
+;; the par-safe prefix AND the stateful step run per chunk, then ONE sequential
+;; merger over the concatenation -- (distinct …), (sequence (dedupe) …),
+;; (take n …) -- then the followups (the group's remaining steps) as one
+;; sequential (sequence (comp …)). The chunk fn's parameter is chunk__sm (the
+;; parallel flush's is chunk__par): auto-explain reads the shape off it.
+(defn- flush-split-merge [result prefix stateful followups]
+  (let [chunk (-sym "chunk__sm")
+        nm (-step-head-name stateful)
+        merger (if (-val-eq nm "distinct")
+                 (-list1 (-sym "distinct"))
+                 (if (-val-eq nm "dedupe")
+                   (-list2 (-sym "sequence") (-list1 (-sym "dedupe")))
+                   (-list2 (-sym "take") (-fnth stateful 1))))
+        r (arr-push
+            (-form-conj3 result (-list2 (-sym "partition-all") (m-auto-par-chunk-size-get))
+              (-list2 (-sym "pmap-sync")
+                (-list3 (-sym "fn") (-vec1 chunk)
+                  (-list2 (-core-sym "vec")
+                    (-list3 (-sym "sequence") (compose-xfs (arr-push prefix stateful)) chunk))))
+              (-list2 (-sym "apply") (-sym "concat")))
+            merger)]
+    (if (-val-eq (vs.form-runtime/formCount followups) 0)
+      r
+      (arr-push r (-list2 (-sym "sequence") (compose-xfs followups))))))
+
+;; flush one transducible group of auto-par>>: all par-safe -> the parallel
+;; dispatch; a par-safe prefix (possibly empty) then distinct / dedupe / take
+;; -> split-merge; any other stateful step -> sequential fusion
+(defn- flush-auto-par-group [result grp]
+  (let [n (vs.form-runtime/formCount grp)]
+    (if (-val-eq n 0)
+      result
+      (let [p (-group-par-prefix grp)]
+        (if (-val-eq p n)
+          (flush-par-xfs result grp)
+          (if (-split-merge-head? (-step-head-name (-fnth grp p)))
+            (flush-split-merge result (-prefix-of grp p) (-fnth grp p) (-tail-of grp (+ p 1)))
+            (flush-xfs result grp)))))))
+
+;; the first stateful step auto-par>> refuses from the parallel path (no
+;; split-merge recipe), by name; nil when every group dispatches or
+;; split-merges -- auto-explain's :vs/warning
+(defn- -auto-par-refusal [forms]
+  (let [n (vs.form-runtime/formCount forms)]
+    (loop [i 0 grp (-vec0)]
+      (if (< i n)
+        (let [form (-fnth forms i)]
+          (if (is-transducible? form)
+            (recur (+ i 1) (arr-push grp form))
+            (let [r (-group-refusal grp)]
+              (if (nil? r) (recur (+ i 1) (-vec0)) r))))
+        (-group-refusal grp)))))
+
+(defn- -group-refusal [grp]
+  (let [n (vs.form-runtime/formCount grp)
+        p (-group-par-prefix grp)]
+    (if (-val-eq p n)
+      nil
+      (let [nm (-step-head-name (-fnth grp p))]
+        (if (-split-merge-head? nm) nil nm)))))
+
+;; group consecutive transducible forms; each group flushes through
+;; flush-auto-par-group -- VSv1's _rewindGroups with parallel=true, phase 5
+;; included
+(defn transducify-auto-par [forms]
+  (let [n (vs.form-runtime/formCount forms)]
+    (loop [i 0 result (-vec0) grp (-vec0)]
+      (if (< i n)
+        (let [form (-fnth forms i)]
+          (if (is-transducible? form)
+            (recur (+ i 1) result (arr-push grp form))
+            (recur (+ i 1)
+                   (arr-push (flush-auto-par-group result grp) form)
+                   (-vec0))))
+        (flush-auto-par-group result grp)))))
+
+;; the seed's compile-time size (a8f515179^:src/vs/macros.js:432-478
+;; _estimateSeedSize): a vector / set / map literal's count, (range n) /
+;; (range a b) with number literals, (repeat n …) / (repeatedly n …) /
+;; (take n …), (vec x) / (set x) recursing, (vector …) / (list …) their
+;; argument counts; anything else nil -- "null is contagious -- conservative
+;; by design", so an unknown size keeps the parallel shape
+(defn- -estimate-seed-size [x]
+  (if (vs.form-runtime/isVector x)
+    (vs.form-runtime/formCount x)
+    (if (or (form-map? x) (vs.reader-host/isSet x))
+      (vs.form-runtime/formCount x)
+      (if (and (vs.form-runtime/isList x) (reader-symbol? (-fnth x 0)))
+        (let [h (-last-segment (reader-symbol-name (-fnth x 0)))
+              n (vs.form-runtime/formCount x)
+              a1 (-fnth x 1)
+              a2 (-fnth x 2)]
+          (cond
+            (-val-eq h "range") (if (-val-eq n 2)
+                                  (if (-num? a1) a1 nil)
+                                  (if (and (-val-eq n 3) (-num? a1) (-num? a2)) (- a2 a1) nil))
+            (or (-val-eq h "repeat") (-val-eq h "repeatedly") (-val-eq h "take")) (if (-num? a1) a1 nil)
+            (or (-val-eq h "vec") (-val-eq h "set")) (if (-val-eq n 2) (-estimate-seed-size a1) nil)
+            (or (-val-eq h "vector") (-val-eq h "list")) (- n 1)
+            :else nil))
+        nil))))
+
+;; the cost gate (phase 1, a8f515179^:src/vs/macros.js:1993-2002): a seed
+;; whose estimate is known and below m-auto-par-min-size takes the sequential
+;; shape; user-typed =>> is unaffected
+(defn- -gate-fires? [x]
+  (let [est (-estimate-seed-size x)]
+    (if (-num? est) (< est (m-auto-par-min-size-get)) false)))
+
+;; (auto>> x & forms) -- like x>>: fused sequential threading
+(defn expand-auto-thread-last [x forms]
+  (path-thread x (transducify-thread forms false) true))
+
+;; (auto> x & forms) -- like x>: fused thread-first
+(defn expand-auto-thread-first [x forms]
+  (fused-thread-first x (transducify-thread forms false)))
+
+;; (auto-par>> x & forms) -- par-safe groups dispatch, distinct / dedupe /
+;; take after a par-safe prefix split-merge, the rest fuses sequentially. The
+;; phase-1 cost gate: a seed whose compile-time size estimate (-estimate-seed-
+;; size: literals, (range n), (take n …), …, not vector literals only) is
+;; below m-auto-par-min-size downgrades to the auto>> (sequential) shape at
+;; macroexpand time (the deleted fusor's par->xf downgrade for
+;; compile-time-known seeds; L06 C11).
+(defn expand-auto-par-thread-last [x forms]
+  (if (-gate-fires? x)
+    (path-thread x (transducify-thread forms false) true)
+    (path-thread x (transducify-auto-par forms) true)))
+
+;; ---- auto-walk (GAP-AP-05): VSv1's _autoWalk/_autoWalkInner ----
+;; (1b37d45e:src/vs/macros.js:1633-1818), ported to the native expander
+;; dialect. Walks a form tree rewriting ->> to auto>>/auto-par>> and ->
+;; to auto> (fused). `parallel?` selects auto-par>> for ->> (default true);
+;; inner loop bodies walk with false (_autoWalkSeq) so a pmap inside a pmap
+;; cannot deadlock the worker mailboxes.
+;; Deliberate deviation from VSv1: quoted forms are NOT walked -- rewriting
+;; inside (quote ...) changes program meaning. The nested-call-chain unwinder
+;; (phase-3) is not ported: it only changed emission shape, never values.
+
+;; vector form of auto-walked forms[k..n)
+(defn- -auto-walk-range [form k n parallel?]
+  (-make-vector
+    (loop [j k acc (-acc0)]
+      (if (< j n)
+        (recur (+ j 1) (-acc-push acc (auto-walk-form (-fnth form j) parallel?)))
+        acc))))
+
+;; the defn docstring/attr-map skip: index of the args-or-body position
+(defn- -auto-defn-skip [form i n]
+  (loop [k i]
+    (if (and (< k n)
+             (or (analyzer-string? (-fnth form k))
+                 (form-map? (-fnth form k))))
+      (recur (+ k 1))
+      k)))
+
+;; bindings vector with walked values: [s walked-v ...]
+(defn- -auto-walk-bindings [bindings parallel?]
+  (let [bn (vs.form-runtime/formCount bindings)]
+    (-make-vector
+      (loop [k 0 acc (-acc0)]
+        (if (< k bn)
+          (recur (+ k 2)
+                 (-acc-push (-acc-push acc (-fnth bindings k))
+                            (if (< (+ k 1) bn)
+                              (auto-walk-form (-fnth bindings (+ k 1)) parallel?)
+                              nil)))
+          acc)))))
+
+(defn auto-walk-form [form parallel?]
+  (if (or (not (-js-obj? form))
+          (-val-eq (vs.form-runtime/formCount form) 0))
+    form
+    (if (vs.form-runtime/isVector form)
+      (-re-tag form (-auto-walk-range form 0 (vs.form-runtime/formCount form) parallel?))
+      (if (vs.form-runtime/isList form)
+        (auto-walk-list form parallel?)
+        form))))
+
+(defn auto-walk-list [form parallel?]
+  (let [n (vs.form-runtime/formCount form)
+        head (-fnth form 0)
+        head-name (if (reader-symbol? head) (reader-symbol-name head) nil)]
+    ;; a quoted form, and a `(no-fuse …)` one — the escape valve (docs/test-plans/reader-analyzer-test-plan.md T1.2;
+    ;; `expand-no-fuse` is the identity) — are not entered: nothing under them is rewritten (L11 C3)
+    (if (or (-val-eq head-name "quote") (-val-eq head-name "no-fuse") (-val-eq head-name "syntax-quote"))
+      form
+      (if (-val-eq head-name "->>")
+        (if (< n 2)
+          form
+          (expand-auto-par-thread-last*
+            (auto-walk-form (-fnth form 1) parallel?)
+            (-auto-walk-range form 2 n parallel?)
+            parallel?))
+        (if (-val-eq head-name "->")
+          (if (< n 2)
+            form
+            (-make-list (-acc-into (-acc2 (-sym "auto>") (auto-walk-form (-fnth form 1) parallel?))
+                                   (-auto-walk-range form 2 n parallel?))))
+          (if (or (-val-eq head-name "defn") (-val-eq head-name "defn-"))
+            (auto-walk-defn form parallel?)
+            (if (-val-eq head-name "def")
+              (auto-walk-def form parallel?)
+              (if (or (-val-eq head-name "fn") (-val-eq head-name "fn*"))
+                (auto-walk-fn form parallel?)
+                (if (or (-val-eq head-name "let") (-val-eq head-name "loop")
+                        (-val-eq head-name "binding"))
+                  (auto-walk-let form parallel?)
+                  (if (-val-eq head-name "dotimes")
+                    (auto-walk-dotimes form parallel?)
+                    (if (-val-eq head-name "for")
+                      (auto-walk-for form parallel?)
+                      (if (-val-eq head-name "doseq")
+                        (auto-walk-doseq form parallel?)
+                        ;; default: rebuild with walked elements
+                        (-make-list (-acc-into (-acc1 head)
+                                               (-auto-walk-range form 1 n parallel?)))))))))))))))
+
+;; ->> under the walk: the macro CALL (auto-par>> x forms…) when parallel?, (auto>> x forms…) for inner (sequential)
+;; positions — not the expansion, so that `auto-explain` and `macroexpand-1` see the walk's decision (L11 C3; the call
+;; expands through `expand-by-name` exactly as a user's own `(auto-par>> …)` does, cost gate included)
+(defn- expand-auto-par-thread-last* [x forms parallel?]
+  (-make-list (-acc-into (-acc2 (-sym (if parallel? "auto-par>>" "auto>>")) x) forms)))
+
+(defn- auto-walk-defn [form parallel?]
+  (let [n (vs.form-runtime/formCount form)]
+    (if (< n 2)
+      form
+      (let [i (-auto-defn-skip form 2 n)
+            pre (loop [k 2 acc (-acc-push (-acc1 (-fnth form 0)) (-fnth form 1))]
+                  (if (< k i)
+                    (recur (+ k 1) (-acc-push acc (-fnth form k)))
+                    acc))]
+        (if (and (< i n) (vs.form-runtime/isVector (-fnth form i)))
+          ;; single arity: args unwalked, body walked
+          (-make-list (-acc-into (-acc-push pre (-fnth form i))
+                                 (-auto-walk-range form (+ i 1) n parallel?)))
+          ;; multi-arity or other: walk the rest wholesale
+          (-make-list (-acc-into pre (-auto-walk-range form i n parallel?))))))))
+
+(defn- auto-walk-def [form parallel?]
+  (let [n (vs.form-runtime/formCount form)]
+    (if (and (-val-eq n 4) (analyzer-string? (-fnth form 2)))
+      ;; (def name "doc" val): docstring unwalked
+      (-make-list (-acc-push (-acc-push (-acc-push (-acc1 (-fnth form 0))
+                                                  (-fnth form 1))
+                                       (-fnth form 2))
+                            (auto-walk-form (-fnth form 3) parallel?)))
+      (if (< 2 n)
+        (-make-list (-acc-push (-acc-push (-acc1 (-fnth form 0)) (-fnth form 1))
+                               (auto-walk-form (-fnth form 2) parallel?)))
+        form))))
+
+(defn- auto-walk-fn [form parallel?]
+  (let [n (vs.form-runtime/formCount form)]
+    (if (< n 2)
+      form
+      (let [i (if (reader-symbol? (-fnth form 1)) 2 1)]
+        (if (and (< i n) (vs.form-runtime/isVector (-fnth form i)))
+          ;; (fn name? [args] body...): args unwalked, body walked
+          (-make-list (-acc-into (loop [k 0 acc (-acc0)]
+                                          (if (< k (+ i 1))
+                                            (recur (+ k 1) (-acc-push acc (-fnth form k)))
+                                            acc))
+                                 (-auto-walk-range form (+ i 1) n parallel?)))
+          ;; multi-arity: walk each leg wholesale
+          (-make-list (-acc-into (-acc1 (-fnth form 0))
+                                 (-auto-walk-range form 1 n parallel?))))))))
+
+(defn- auto-walk-let [form parallel?]
+  (let [n (vs.form-runtime/formCount form)]
+    (if (and (< 1 n) (vs.form-runtime/isVector (-fnth form 1)))
+      (-make-list (-acc-into (-acc-push (-acc1 (-fnth form 0))
+                                        (-auto-walk-bindings (-fnth form 1) parallel?))
+                             (-auto-walk-range form 2 n parallel?)))
+      (-make-list (-acc-into (-acc1 (-fnth form 0))
+                             (-auto-walk-range form 1 n parallel?))))))
+
+(defn- auto-walk-dotimes [form parallel?]
+  ;; dotimes stays a native loop (VSv1: the pmap rewrite only paid with real
+  ;; worker threads); body walked for inner fusion, sequentially
+  (let [n (vs.form-runtime/formCount form)]
+    (if (and (< 1 n) (vs.form-runtime/isVector (-fnth form 1))
+             (-val-eq (vs.form-runtime/formCount (-fnth form 1)) 2))
+      (let [bindings (-fnth form 1)
+            new-bindings (-make-vector (-acc2 (-fnth bindings 0)
+                                              (auto-walk-form (-fnth bindings 1) parallel?)))]
+        (-make-list (-acc-into (-acc-push (-acc1 (-fnth form 0)) new-bindings)
+                               (-auto-walk-range form 2 n false))))
+      (auto-walk-let form parallel?))))
+
+(defn- auto-walk-for [form parallel?]
+  ;; VSv1 rewrote a simple (for [x coll] body…) to (mapv (fn [x] body) coll) — an EAGER `mapv` where Clojure's `for` is
+  ;; lazy: `(take 3 (for [x (range)] x))` never returns, a side effect in the body fires at once, `(first (for …))` walks the
+  ;; whole collection. With the walk on by default for every program (analyzer.vs, L11 C3) that rewrite would change the
+  ;; meaning of programs that never asked for it, so `for` keeps its shape — its binding values and body are walked, as a
+  ;; let's (auto-walk-let). The rewrite and the ruling that would restore it are L06's (docs/port-gap-closure/lanes/
+  ;; L06-auto-parallel.md; handed off in L11 §6).
+  (auto-walk-let form parallel?))
+
+(defn- auto-walk-doseq [form parallel?]
+  ;; doseq keeps its shape (side effects); binding values and body walked
+  (auto-walk-let form parallel?))
+
+;; (auto-walk & body) -- walk each body form; one form answers itself
+(defn expand-auto-walk [body]
+  (let [n (vs.form-runtime/formCount body)]
+    (if (-val-eq n 0)
+      nil
+      (if (-val-eq n 1)
+        (auto-walk-form (-fnth body 0) true)
+        (-make-list (-acc-into (-acc1 (-sym "do"))
+                               (-auto-walk-range body 0 n true)))))))
+
+;; (auto-defn name docstring? [args] & body) -- like defn, body auto-walked
+;; (VSv1 dropped the docstring in the docstring case; mirrored here)
+(defn expand-auto-defn [name rest]
+  (let [n (vs.form-runtime/formCount rest)]
+    (if (and (< 0 n) (vs.form-runtime/isVector (-fnth rest 0)))
+      (-make-list (-acc-into (-acc-push (-acc2 (-sym "defn") name) (-fnth rest 0))
+                             (-auto-walk-range rest 1 n true)))
+      (if (and (< 1 n)
+               (analyzer-string? (-fnth rest 0))
+               (vs.form-runtime/isVector (-fnth rest 1)))
+        (-make-list (-acc-into (-acc-push (-acc2 (-sym "defn") name) (-fnth rest 1))
+                               (-auto-walk-range rest 2 n true)))
+        ;; no args vector found: fall through to plain defn
+        (-make-list (-acc-into (-acc-push (-acc1 (-sym "defn")) name) rest))))))
+
+;; (auto-ns & body) -- whole-namespace rewrite: walk each top-level form
+(defn expand-auto-ns [body]
+  (let [n (vs.form-runtime/formCount body)]
+    (if (-val-eq n 0)
+      nil
+      (if (-val-eq n 1)
+        (auto-walk-form (-fnth body 0) true)
+        (-make-list (-acc-into (-acc1 (-sym "do"))
+                               (-auto-walk-range body 0 n true)))))))
+
+
+;; ── M08 · clojure.test (deftest / testing / is / are / when-var-exists /
+;;    p/thrown?) ───────────────────────────────────────────────────────
+;;
+;; The clojure.test macros, expanded natively. 150-odd `.vs` files in
+;; this repo carry `(deftest …)`; the expansions were checked byte-equal
+;; (after temp canonicalization) over a synthetic battery and over every
+;; real invocation in those files.
+;;
+;; `is` mints temps from the MACROSTATE atom via `m-gensym` (prefix +
+;; post-incremented global counter) — not the per-expansion-from-0
+;; scheme the rest of this file uses.
+
+;; (pr-str x) — the failure reporter's value printer
+(defn m08-pr-str [x]
+  (-list2 (-sym "pr-str") x))
+
+;; (quote x)
+(defn m08-quote [x]
+  (-list2 (-sym "quote") x))
+
+;; (if test (report-pass!) (report-fail! failstr)) — shared tail of all
+;; three `is` arms
+(defn m08-report [test failstr]
+  (-list4 (-sym "if") test
+    (-list1 (-sym "report-pass!"))
+    (-list2 (-sym "report-fail!") failstr)))
+
+;; (deftest name & body) — a `def` marker first, so `(intern 'this-ns …)`
+;; can see the ns exists, then the body; both at load time, so the jank
+;; runner sees deftest as eager evaluation.
+(defn deftest-core [name body]
+  (if (reader-symbol? name)
+    (-make-list (-form-into (-vec2 (-sym "do")
+                  (-list3 (-sym "def") name true)) body))
+    (-make-list (-acc-into (-acc1 (-sym "do")) body))))
+(defn expand-deftest [name & body] (deftest-core name body))
+
+;; (testing msg & body) → (do & body). The msg is documentation only and
+;; is discarded.
+(defn testing-core [_msg body]
+  (-make-list (-acc-into (-acc1 (-sym "do")) body)))
+(defn expand-testing [_msg & body] (testing-core _msg body))
+
+;; the p/thrown? body over a JS array, so `is`'s thrown? arm can reach it
+;; without an apply bridge.
+(defn m08-thrown-body [c body]
+  (let [run   (-make-list (-acc-push (-acc-into (-acc1 (-sym "do")) body)
+                                     (-list2 (-sym "report-fail!") "Expected exception but none thrown")))
+        taken (-list4 (-sym "catch") c (-sym "e__thrown") (-list1 (-sym "report-pass!")))]
+    (if (not (reader-symbol? c))   ;; :default — `-kw`'s keyword, whatever its representation
+      (-list3 (-sym "try") run taken)
+      ;; an exception of another class: Clojure's `is` reports it (an :error) and the run goes on — here a FAIL
+      (-list4 (-sym "try") run taken
+        (-list4 (-sym "catch") (-kw "default") (-sym "e__thrown")
+          (-list2 (-sym "report-fail!")
+            (str "Expected " (if (nil? (reader-symbol-ns c)) "" (str (reader-symbol-ns c) "/")) (reader-symbol-name c)
+                 " but another exception was thrown")))))))
+
+;; (p/thrown? & body) — the throw IS the success path.
+(defn expand-p-thrown [& body]
+  (m08-thrown-body (-kw "default") body))
+
+;; is-arm 1 — (is (= expected actual)): bind both, compare, print both on
+;; failure.
+(defn m08-is-eq [form msg]
+  (let [expected (-fnth form 1)
+        actual   (-fnth form 2)
+        e-sym    (m-gensym "expected__")
+        a-sym    (m-gensym "actual__")
+        failstr  (if (-truthy? msg)
+                   (-list6 (-sym "str") msg "\n  expected: " (m08-pr-str e-sym)
+                     "\n  actual:   " (m08-pr-str a-sym))
+                   (-list6 (-sym "str") "FAIL: (= " (m08-pr-str e-sym)
+                     " " (m08-pr-str a-sym) ")"))]
+    (-list3 (-sym "let")
+      (-vec4 e-sym expected a-sym actual)
+      (m08-report (-list3 (-sym "=") e-sym a-sym)
+                  failstr))))
+
+;; is-arm 2 — (is (pred x)): bind the arg, print the value on failure.
+;;
+(defn m08-is-pred [form msg]
+  (let [pred    (-fnth form 0)
+        arg     (-fnth form 1)
+        v-sym   (m-gensym "val__")
+        ;; failstr with a msg is
+        ;;   (str msg "\n  expected: (" (name 'pred) " " (pr-str v) ") to be truthy")
+        ;; — seven elements, built as `-acc5` plus two `-acc-push`es rather
+        ;; than one seven-operand accumulator call: a call of more than six
+        ;; operands rides a host leg on the native target, so no call here
+        ;; exceeds six operands. Element order is the five, then the
+        ;; pr-str, then the closing text.
+        ;; Without a msg it is the six-element
+        ;;   (str "FAIL: (" (str 'pred) " " (pr-str v) ")").
+        ;;
+        failstr (if (-truthy? msg)
+                  (-make-list
+                    (-acc-push
+                      (-acc-push
+                        ;; `(name (quote pred))` is ONE element — the call.
+                        ;; As two elements (the `name` fn VALUE, then the
+                        ;; quoted symbol) str would print the fn itself
+                        ;; (source text in JS; a trap on the native target).
+                        (-acc5 (-sym "str") msg "\n  expected: ("
+                               (-list2 (-sym "name") (m08-quote pred)) " ")
+                        (m08-pr-str v-sym))
+                      ") to be truthy"))
+                  (-list6 (-sym "str") "FAIL: ("
+                    (-list2 (-sym "str") (m08-quote pred))
+                    " " (m08-pr-str v-sym) ")"))]
+    (-list3 (-sym "let")
+      (-vec2 v-sym arg)
+      (m08-report (-list2 pred v-sym) failstr))))
+
+;; is-arm 3 — generic truthiness.
+(defn m08-is-truthy [form msg]
+  (m08-report form
+    (if (-truthy? msg)
+      (-list4 (-sym "str") msg "\n  form: " (m08-pr-str (m08-quote form)))
+      (-list3 (-sym "str") "FAIL: " (m08-pr-str (m08-quote form))))))
+
+;; a list form of length >= 2 whose head is the symbol `thrown?`, either
+;; unqualified or `p`-qualified (the ns test is `!headNs || headNs ===
+;; 'p'`).
+(defn m08-thrown-head? [form]
+  (and (vs.form-runtime/isList form)
+       (>= (vs.form-runtime/formCount form) 2)
+       (reader-symbol? (-fnth form 0))
+       (-val-eq (reader-symbol-name (-fnth form 0)) "thrown?")
+       (let [hns (reader-symbol-ns (-fnth form 0))]
+         (or (nil? hns) (-val-eq hns "p")))))
+
+;; a list form of length n whose head is the unqualified-or-any-ns symbol
+;; named nm (the `=` and pred arms test name only, not ns)
+(defn m08-head-named? [form n nm]
+  (and (vs.form-runtime/isList form)
+       (-val-eq (vs.form-runtime/formCount form) n)
+       (reader-symbol? (-fnth form 0))
+       (-val-eq (reader-symbol-name (-fnth form 0)) nm)))
+
+;; the operands of a thrown? form that its body runs. clojure.test's
+;; `(thrown? c body…)` names c, the CLASS to catch — never an expression:
+;; `is` catches that class (UP1 A3, catch by class; Clojure's assert-expr),
+;; and an exception of another class is a FAIL (Clojure's `is` reports it as
+;; an error), so a symbol in c's place is not evaluated (sim-fixes-3 F15: a
+;; class symbol evaluated as a value is a symbol no def binds, which the
+;; compiler now refuses — `(thrown? Exception …)` is 25 suite assertions).
+;; `(p/thrown? body…)` has no class: every operand runs.
+(defn m08-thrown-operands [form]
+  (if (and (nil? (reader-symbol-ns (-fnth form 0)))
+           (reader-symbol? (-fnth form 1)))
+    (-tail-of form 2)
+    (-tail-of form 1)))
+
+;; (is (thrown-with-msg? c re body…)) — clojure.test's assert-expr: an exception of class c whose message re-find's re
+;; passes, one of class c whose message does not match fails, as does no exception or one of another class (UP1 finish
+;; unit 3: MEASURED before, `thrown-with-msg?` was analyzed as a call of an unresolved name — fin_u3_multimethods_test
+;; walled, `Unable to resolve symbol: thrown-with-msg?`)
+(defn m08-thrown-msg-head? [form]
+  (and (vs.form-runtime/isList form)
+       (>= (vs.form-runtime/formCount form) 4)
+       (reader-symbol? (-fnth form 0))
+       (-val-eq (reader-symbol-name (-fnth form 0)) "thrown-with-msg?")
+       (reader-symbol? (-fnth form 1))))
+(defn m08-thrown-msg-body [form]
+  (let [c (-fnth form 1)
+        e (-sym "e__thrown")
+        m (-sym "m__thrown")
+        run (-make-list (-acc-push (-acc-into (-acc1 (-sym "do")) (-tail-of form 3))
+                                   (-list2 (-sym "report-fail!") "Expected exception but none thrown")))
+        hit (-list3 (-sym "let") (-vec2 m (-list2 (-sym "ex-message") e))
+              (-list4 (-sym "if") (-list3 (-sym "and") m (-list3 (-sym "re-find") (-fnth form 2) m))
+                (-list1 (-sym "report-pass!"))
+                (-list2 (-sym "report-fail!") (-list3 (-sym "str") "Expected a message matching the pattern, got: " (m08-pr-str m)))))]
+    (-list4 (-sym "try") run
+      (-list4 (-sym "catch") c e hit)
+      (-list4 (-sym "catch") (-kw "default") e
+        (-list2 (-sym "report-fail!")
+          (str "Expected " (if (nil? (reader-symbol-ns c)) "" (str (reader-symbol-ns c) "/")) (reader-symbol-name c)
+               " but another exception was thrown"))))))
+;; a throw while an `is` form evaluates is a failed assertion, not the end of the file
+;; (register item 7, MD-8): unguarded, the throw escaped the file's run and the runner
+;; walled the whole file — its passing assertions went uncounted. The expansion runs
+;; under try/catch :default and the catch reports a FAIL whose text is marked ERROR:
+;; and names the form and the exception's message, so the file's other assertions
+;; still run and count. Clojure's clojure.test reports the same event as an :error;
+;; this runner's contract is the two counters (report-pass! / report-fail!), so the
+;; error is counted as a fail rather than given a third counter of its own.
+;; The str call has five operands, so it is -list5: built with -list4 (as 50cbf1d62c wrote it) every `is` of every
+;; deftest failed to expand — `X 2 0 … Wrong number of args (5) passed to a fn`, 562 of 577 suite files WALLED on
+;; the merged tree and on main's own builder (M0, 2026-10-25, MEASURED; one deftest of one `is` reproduces it).
+(defn m08-guard [expansion form]
+  (-list3 (-sym "try")
+    expansion
+    (-list4 (-sym "catch") (-kw "default") (-sym "e__is")
+      (-list2 (-sym "report-fail!")
+        (-list5 (-sym "str") "ERROR: " (m08-pr-str (m08-quote form))
+          " threw " (-list2 (-sym "ex-message") (-sym "e__is")))))))
+
+;; (is form) / (is form msg). Arm order: thrown? first, then thrown-with-msg?, then (= a b),
+;; then 2-element (pred x), then generic truthiness. The last three arms are guarded
+;; (m08-guard): the wrap encloses each arm's whole expansion — the eq arm's let
+;; bindings included, since the throw can come from evaluating expected or actual.
+(defn expand-is [form msg]
+  (if (m08-thrown-msg-head? form)
+   (m08-thrown-msg-body form)
+  (if (m08-thrown-head? form)
+    (m08-thrown-body (if (and (nil? (reader-symbol-ns (-fnth form 0))) (reader-symbol? (-fnth form 1)))
+                       (-fnth form 1)
+                       (-kw "default"))
+                     (m08-thrown-operands form))
+    (if (m08-head-named? form 3 "=")
+      (m08-guard (m08-is-eq form msg) form)
+      (if (and (vs.form-runtime/isList form)
+               (-val-eq (vs.form-runtime/formCount form) 2)
+               (reader-symbol? (-fnth form 0)))
+        (m08-guard (m08-is-pred form msg) form)
+        (m08-guard (m08-is-truthy form msg) form))))))
+
+;; index of nm in names, scanning from the END so a duplicated argv name
+;; resolves to the LAST row slot — the same answer as a forward
+;; `bindings[name] = group[j]` loop, where the last write stands.
+;; -1 when absent.
+(defn m08-row-index [names nm]
+  (loop [j (- (vs.form-runtime/formCount names) 1)]
+    (if (>= j 0)
+      (if (-val-eq (-fnth names j) nm) j (recur (- j 1)))
+      -1)))
+
+;; postwalk substitution over a reader form, INCLUDING inside quote forms
+;; (`(are [arg] (special-symbol? 'arg) …)` expects the row value
+;; substituted into the `'arg` literal). Collections rebuild under their
+;; own kind via -re-tag; without it a map or set child would come back
+;; as a bare list.
+;;
+;; The `-defined?` guard is the `bindings[name] !== undefined` test, and
+;; it is load-bearing twice: a row value of nil MUST substitute (null is
+;; defined), and a SHORT trailing row must NOT (reading past the row's end
+;; yields undefined, and the symbol is left alone).
+;;
+(defn m08-subst [form names row]
+  (if (nil? form)
+    form
+    (if (reader-symbol? form)
+      (let [j (m08-row-index names (reader-symbol-name form))]
+        (if (>= j 0)
+          (let [v (-fnth row j)]
+            (if (-defined? v) v form))
+          form))
+      (if (-coll-form? form)
+        (let [n (vs.form-runtime/formCount form)]
+          (-re-tag form
+            (loop [i 0 acc (-vec0)]
+              (if (< i n)
+                (recur (+ i 1)
+                       (arr-push acc (m08-subst (-fnth form i) names row)))
+                acc))))
+        form))))
+
+;; argv → the JS array of binding NAMES (nil for a non-symbol slot, which
+;; then matches nothing)
+(defn m08-arg-names [argv]
+  (let [n (vs.form-runtime/formCount argv)]
+    (loop [i 0 acc (-vec0)]
+      (if (< i n)
+        (recur (+ i 1)
+               (arr-push acc (let [s (-fnth argv i)]
+                               (if (reader-symbol? s) (reader-symbol-name s) nil))))
+        acc))))
+
+;; args[from .. from+n) as a JS array. A trailing short group stays short,
+;; exactly like the JS `args.slice(i, i + n)`.
+(defn m08-row-at [args from n]
+  (let [total (vs.form-runtime/formCount args)]
+    (loop [k 0 acc (-vec0)]
+      (if (and (< k n) (< (+ from k) total))
+        (recur (+ k 1) (arr-push acc (-fnth args (+ from k))))
+        acc))))
+
+;; ── UP1 FINISH unit 2: the macros of the namespaces the core carries (clojure.template · clojure.repl · clojure.pprint),
+;; expanded by their qualified names — analyzer.vs `carried-macro-qname` reads a head spelled qualified (through an
+;; alias) or referred bare as one of these ──
+(defn carried-macro? [q]
+  (cond
+    (-val-eq q "clojure.template/do-template") true
+    (-val-eq q "clojure.repl/doc") true                 (-val-eq q "clojure.repl/dir") true
+    (-val-eq q "clojure.repl/source") true
+    (-val-eq q "clojure.pprint/with-pprint-dispatch") true   (-val-eq q "clojure.pprint/pp") true
+    (-val-eq q "clojure.pprint/formatter") true         (-val-eq q "clojure.pprint/formatter-out") true
+    :else false))
+;; (do-template argv expr values…) → (do expr′…): expr with argv's symbols replaced by each whole group of (count argv)
+;; values — clojure.template's (postwalk-replace (zipmap argv group) expr) over (partition (count argv) values), so the
+;; substitution reaches inside a quote and a trailing short group is dropped
+(defn do-template-core [argv expr args]
+  (let [n (vs.form-runtime/formCount argv)
+        names (m08-arg-names argv)
+        total (vs.form-runtime/formCount args)]
+    (loop [i 0 acc (-acc1 (-sym "do"))]
+      (if (and (> n 0) (<= (+ i n) total))
+        (recur (+ i n) (-acc-push acc (m08-subst expr names (m08-row-at args i n))))
+        (-make-list acc)))))
+;; clojure.repl's doc / dir / source read their operand as a name, at run time (vs.core/prog-h-repl-*): (doc n) prints
+;; n's documentation (a special form's, else its var's metadata), (dir ns) ns's public names, (source n) "Source not
+;; found" — an artifact keeps no source text
+(defn carried-repl-core [fname a]
+  (-list2 (vs.reader-host/sym fname "vs.core") (-list2 (-sym "quote") (-fnth a 0))))
+;; (with-pprint-dispatch f body…) → (let [pprint_dispatch__0 f] body…): f evaluated, body run (the pretty printer here
+;; has the one simple dispatch); (pp) → (clojure.pprint/pprint *1); (formatter fmt) / (formatter-out fmt) → cl-format's
+;; fns over fmt
+(defn with-pprint-dispatch-core [f body]
+  (-make-list (-acc-into (-acc2 (-sym "let") (-vec2 (tmp-sym "pprint_dispatch__" 0) f)) body)))
+
+;; one are row: each argument form is bound ONCE to a fresh symbol and
+;; the template is instantiated over those symbols — a side-effecting
+;; argument expression runs once per row however often the template
+;; mentions it (bind-once, Clojure's are contract as the mutable-fields
+;; suite pins it). Pure textual splicing re-evaluates the argument at
+;; every occurrence: (are [c] (do (.inc! c) (.inc! c) (= 2 (.get-n c)))
+;; (CounterM. 0)) built a fresh counter per mention and read 0.
+(defn are-row-core [expr names row i n]
+  (let [gsyms (loop [j 0 acc (-vec0)]
+                (if (< j n)
+                  (recur (+ j 1) (arr-push acc (tmp-sym (str "are_arg__" i "_") j)))
+                  acc))
+        bindings (loop [j 0 acc (-vec0)]
+                   (if (< j n)
+                     (recur (+ j 1) (-form-conj2 acc (-fnth gsyms j) (-fnth row j)))
+                     acc))]
+    (-list3 (-sym "let") bindings
+            (-list2 (-sym "is") (m08-subst expr names gsyms)))))
+
+;; (are [names] expr & rows) — do-template style table test.
+;; A non-vector argv returns nil.
+(defn are-core [argv expr args]
+  (if (not (vs.form-runtime/isVector argv))
+    nil
+    (let [n     (vs.form-runtime/formCount argv)
+          names (m08-arg-names argv)
+          total (vs.form-runtime/formCount args)
+          tests (loop [i 0 acc (-vec0)]
+                  (if (< i total)
+                    (recur (+ i n)
+                           (arr-push acc (are-row-core expr names (m08-row-at args i n) i n)))
+                    acc))]
+      (-make-list (-acc-into (-acc1 (-sym "do")) tests)))))
+(defn expand-are [argv expr & args] (are-core argv expr args))
+
+;; Vars CLJS (and therefore ValueScript) does not have, in a fixed
+;; order. A `cond` over `-val-eq` rather than a module-level table: a
+;; table `def` would be a var read from its own member and a JS-heap
+;; array. This is the `strset-pred` shape the emitter lowers natively
+;; (the shape `builtin-macro-name?` and analyzer.vs's `special-form?`
+;; use).
+(defn- -m08-missing-var? [nm]
+  (cond
+    (-val-eq nm "decimal?") true
+    (-val-eq nm "denominator") true
+    (-val-eq nm "numerator") true
+    (-val-eq nm "ratio?") true
+    (-val-eq nm "rationalize") true
+    (-val-eq nm "bigint") true
+    (-val-eq nm "bigdec") true
+    (-val-eq nm "short") true
+    (-val-eq nm "byte") true
+    (-val-eq nm "line-seq") true
+    (-val-eq nm "slurp") true
+    (-val-eq nm "spit") true
+    (-val-eq nm "sleep") true
+    (-val-eq nm "Thread/sleep") true
+    (-val-eq nm "file-seq") true
+    (-val-eq nm "resource") true
+    :else false))
+
+
+;; (when-var-exists sym & body) → (do & body), or nil when the var is one
+;; of the missing set.
+(defn when-var-exists-core [sym-arg body]
+  (let [nm (if (reader-symbol? sym-arg) (reader-symbol-name sym-arg) nil)]
+    (if (and (-truthy? nm) (-m08-missing-var? nm))
+      nil
+      (-make-list (-acc-into (-acc1 (-sym "do")) body)))))
+(defn expand-when-var-exists [sym-arg & body] (when-var-exists-core sym-arg body))
+
+;; ═══════════════════════════════════════════════════════════════════════
+;; ── ANALYSIS HELPERS ──────────────────────────────────────────────────
+;;
+;; Everything below serves analysis rather than expanding a macro: the
+;; purity inferer (inferPurity + PURE/IMPURE rosters), the auto-deftype
+;; shape walker (shape-walk: a structure-aware walk; its shape-cache arms were deleted — no form sets
+;; `opts "shapeCache"`, A-RECORDS 2026-10-31), the list / vector
+;; constructors (makeList / makeVector), the fusion-flag metadata reader
+;; (readFusionFlags), and the transducible-head roster
+;; (`-transducible-head?` / `is-transducible?`).
+;;
+;; DATA CONTRACTS: readFusionFlags returns a plain JS object with only
+;; present flags; inferPurity returns "pure"
+;; | "impure" | "unknown".
+;;
+;; ═══════════════════════════════════════════════════════════════════════
+
+;; ── list / vector constructors ────────────────────────────────────────
+
+(defn makeList [arr] (-make-list arr))
+
+(defn makeVector [arr] (-make-vector arr))
+
+;; ── fusion-flag metadata reader ───────────────────────────────────────
+
+;; The fusion-flag names, as a zero-arg member rather than a module-level
+;; `def` (a var read from `flag-from-map` and `read-fusion-flags`, and a
+;; JS-heap array).
+(defn- -fusion-flag-names [] (-vec6 "pure" "impure" "fuse" "sequential" "no-fuse" "associative"))
+
+;; merge flags present in `meta` (a {_type:'map'} flat array OR a plain JS
+;; object) into the plain-object accumulator `out`, including the "symbol
+;; keys are strings but never flag names" property of the marker-string
+;; form model.
+(defn flag-from-map [meta out]
+  (if (not (-truthy? meta))
+    out
+    (if (form-map? meta)
+      (let [n (vs.form-runtime/formCount meta)]
+        (loop [i 0]
+          (if (< i (- n 1))
+            (do
+              (let [k (-fnth meta i)
+                    kname (if (reader-keyword? k)
+                            (.-name k)
+                            (if (analyzer-string? k) k nil))]
+                (if (and (-truthy? kname) (-in-arr? (-fusion-flag-names) kname))
+                  (-obj-set out kname (-fnth meta (+ i 1)))
+                  nil))
+              (recur (+ i 2)))
+            out)))
+      (if (-js-obj? meta)
+        (let [n (vs.form-runtime/formCount (-fusion-flag-names))]
+          (loop [i 0]
+            (if (< i n)
+              (do
+                (let [flag (-fnth (-fusion-flag-names) i)]
+                  (if (if (nil? meta) false (-defined? (aget meta flag)))
+                    (-obj-set out flag (-js-get meta flag))
+                    nil))
+                (recur (+ i 1)))
+              out)))
+        out))))
+
+(defn readFusionFlags [form]
+  (let [out (-obj)]
+    (if (or (nil? form) (not (-js-obj? form)))
+      out
+      (do
+        (if (-truthy? (-js-get form "_meta"))
+          (flag-from-map (-js-get form "_meta") out)
+          nil)
+        (if (or (not (vs.form-runtime/isList form)) (< (vs.form-runtime/formCount form) 2))
+          out
+          (do
+            (let [nm (-fnth form 1)]
+              (if (reader-symbol? nm)
+                (let [m (vs.reader-host/symMeta nm)]
+                  (if (-truthy? m) (flag-from-map m out) nil))
+                nil))
+            (let [idx (if (and (< 2 (vs.form-runtime/formCount form)) (analyzer-string? (-fnth form 2))) 3 2)]
+              (if (and (< idx (vs.form-runtime/formCount form)) (form-map? (-fnth form idx)))
+                (flag-from-map (-fnth form idx) out)
+                nil))
+            out))))))
+
+;; ── purity inference (inferPurity and its helpers) ────────────────────
+
+;; The pure-builtin name set, in a fixed order. `cond`-over-`-val-eq` for
+;; the same two reasons as `-m08-missing-var?` above: no var read from its
+;; own member, no JS-heap table.
+(defn- -pure-builtin? [nm]
+  (cond
+    (-val-eq nm "+") true
+    (-val-eq nm "-") true
+    (-val-eq nm "*") true
+    (-val-eq nm "/") true
+    (-val-eq nm "quot") true
+    (-val-eq nm "rem") true
+    (-val-eq nm "mod") true
+    (-val-eq nm "inc") true
+    (-val-eq nm "dec") true
+    (-val-eq nm "min") true
+    (-val-eq nm "max") true
+    (-val-eq nm "abs") true
+    (-val-eq nm "mod-floor") true
+    (-val-eq nm "=") true
+    (-val-eq nm "==") true
+    (-val-eq nm "not=") true
+    (-val-eq nm "<") true
+    (-val-eq nm "<=") true
+    (-val-eq nm ">") true
+    (-val-eq nm ">=") true
+    (-val-eq nm "compare") true
+    (-val-eq nm "bit-or") true
+    (-val-eq nm "bit-and") true
+    (-val-eq nm "bit-xor") true
+    (-val-eq nm "bit-not") true
+    (-val-eq nm "bit-shift-left") true
+    (-val-eq nm "bit-shift-right") true
+    (-val-eq nm "and") true
+    (-val-eq nm "or") true
+    (-val-eq nm "not") true
+    (-val-eq nm "boolean") true
+    (-val-eq nm "nil?") true
+    (-val-eq nm "some?") true
+    (-val-eq nm "zero?") true
+    (-val-eq nm "pos?") true
+    (-val-eq nm "neg?") true
+    (-val-eq nm "odd?") true
+    (-val-eq nm "even?") true
+    (-val-eq nm "true?") true
+    (-val-eq nm "false?") true
+    (-val-eq nm "string?") true
+    (-val-eq nm "keyword?") true
+    (-val-eq nm "symbol?") true
+    (-val-eq nm "number?") true
+    (-val-eq nm "integer?") true
+    (-val-eq nm "map?") true
+    (-val-eq nm "vector?") true
+    (-val-eq nm "set?") true
+    (-val-eq nm "list?") true
+    (-val-eq nm "coll?") true
+    (-val-eq nm "seq?") true
+    (-val-eq nm "sequential?") true
+    (-val-eq nm "associative?") true
+    (-val-eq nm "get") true
+    (-val-eq nm "get-in") true
+    (-val-eq nm "nth") true
+    (-val-eq nm "first") true
+    (-val-eq nm "second") true
+    (-val-eq nm "last") true
+    (-val-eq nm "rest") true
+    (-val-eq nm "next") true
+    (-val-eq nm "butlast") true
+    (-val-eq nm "count") true
+    (-val-eq nm "empty?") true
+    (-val-eq nm "not-empty") true
+    (-val-eq nm "contains?") true
+    (-val-eq nm "find") true
+    (-val-eq nm "keys") true
+    (-val-eq nm "vals") true
+    (-val-eq nm "key") true
+    (-val-eq nm "val") true
+    (-val-eq nm "peek") true
+    (-val-eq nm "vector") true
+    (-val-eq nm "list") true
+    (-val-eq nm "hash-map") true
+    (-val-eq nm "hash-set") true
+    (-val-eq nm "sorted-map") true
+    (-val-eq nm "sorted-set") true
+    (-val-eq nm "array-map") true
+    (-val-eq nm "vec") true
+    (-val-eq nm "set") true
+    (-val-eq nm "seq") true
+    (-val-eq nm "lazy-seq") true
+    (-val-eq nm "cons") true
+    (-val-eq nm "assoc") true
+    (-val-eq nm "dissoc") true
+    (-val-eq nm "update") true
+    (-val-eq nm "update-in") true
+    (-val-eq nm "assoc-in") true
+    (-val-eq nm "conj") true
+    (-val-eq nm "disj") true
+    (-val-eq nm "into") true
+    (-val-eq nm "merge") true
+    (-val-eq nm "merge-with") true
+    (-val-eq nm "select-keys") true
+    (-val-eq nm "map") true
+    (-val-eq nm "filter") true
+    (-val-eq nm "remove") true
+    (-val-eq nm "keep") true
+    (-val-eq nm "mapcat") true
+    (-val-eq nm "take") true
+    (-val-eq nm "drop") true
+    (-val-eq nm "take-while") true
+    (-val-eq nm "drop-while") true
+    (-val-eq nm "take-nth") true
+    (-val-eq nm "partition") true
+    (-val-eq nm "partition-all") true
+    (-val-eq nm "partition-by") true
+    (-val-eq nm "interpose") true
+    (-val-eq nm "concat") true
+    (-val-eq nm "range") true
+    (-val-eq nm "repeat") true
+    (-val-eq nm "repeatedly") true
+    (-val-eq nm "cycle") true
+    (-val-eq nm "reverse") true
+    (-val-eq nm "sort") true
+    (-val-eq nm "sort-by") true
+    (-val-eq nm "group-by") true
+    (-val-eq nm "frequencies") true
+    (-val-eq nm "distinct") true
+    (-val-eq nm "dedupe") true
+    (-val-eq nm "mapv") true
+    (-val-eq nm "filterv") true
+    (-val-eq nm "reduce") true
+    (-val-eq nm "reductions") true
+    (-val-eq nm "transduce") true
+    (-val-eq nm "sequence") true
+    (-val-eq nm "identity") true
+    (-val-eq nm "comp") true
+    (-val-eq nm "partial") true
+    (-val-eq nm "complement") true
+    (-val-eq nm "constantly") true
+    (-val-eq nm "apply") true
+    (-val-eq nm "juxt") true
+    (-val-eq nm "str") true
+    (-val-eq nm "subs") true
+    (-val-eq nm "format") true
+    (-val-eq nm "clojure.string/join") true
+    (-val-eq nm "clojure.string/split") true
+    (-val-eq nm "clojure.string/upper-case") true
+    (-val-eq nm "clojure.string/lower-case") true
+    (-val-eq nm "clojure.string/replace") true
+    (-val-eq nm "clojure.string/trim") true
+    (-val-eq nm "clojure.string/starts-with?") true
+    (-val-eq nm "clojure.string/ends-with?") true
+    (-val-eq nm "clojure.string/includes?") true
+    (-val-eq nm "clojure.string/blank?") true
+    (-val-eq nm "Math/sqrt") true
+    (-val-eq nm "Math/pow") true
+    (-val-eq nm "Math/abs") true
+    (-val-eq nm "Math/floor") true
+    (-val-eq nm "Math/ceil") true
+    (-val-eq nm "Math/round") true
+    (-val-eq nm "Math/log") true
+    (-val-eq nm "Math/exp") true
+    (-val-eq nm "Math/sin") true
+    (-val-eq nm "Math/cos") true
+    (-val-eq nm "Math/tan") true
+    (-val-eq nm "Math/min") true
+    (-val-eq nm "Math/max") true
+    (-val-eq nm "js/parseFloat") true
+    (-val-eq nm "js/parseInt") true
+    (-val-eq nm "js/Number") true
+    (-val-eq nm "js/String") true
+    (-val-eq nm "js/Boolean") true
+    (-val-eq nm "js/isNaN") true
+    (-val-eq nm "js/isFinite") true
+    (-val-eq nm "js/Math.sqrt") true
+    (-val-eq nm "js/Math.pow") true
+    (-val-eq nm "js/Math.abs") true
+    (-val-eq nm "js/Math.floor") true
+    (-val-eq nm "js/Math.ceil") true
+    (-val-eq nm "js/Math.round") true
+    (-val-eq nm "js/Math.log") true
+    (-val-eq nm "js/Math.exp") true
+    (-val-eq nm "js/Math.sin") true
+    (-val-eq nm "js/Math.cos") true
+    (-val-eq nm "js/Math.tan") true
+    (-val-eq nm "js/Math.min") true
+    (-val-eq nm "js/Math.max") true
+    (-val-eq nm ".indexOf") true
+    (-val-eq nm ".lastIndexOf") true
+    (-val-eq nm ".slice") true
+    (-val-eq nm ".substring") true
+    (-val-eq nm ".substr") true
+    (-val-eq nm ".charAt") true
+    (-val-eq nm ".charCodeAt") true
+    (-val-eq nm ".codePointAt") true
+    (-val-eq nm ".toLowerCase") true
+    (-val-eq nm ".toUpperCase") true
+    (-val-eq nm ".toString") true
+    (-val-eq nm ".valueOf") true
+    (-val-eq nm ".startsWith") true
+    (-val-eq nm ".endsWith") true
+    (-val-eq nm ".includes") true
+    (-val-eq nm ".length") true
+    (-val-eq nm ".split") true
+    (-val-eq nm ".trim") true
+    (-val-eq nm ".trimStart") true
+    (-val-eq nm ".trimEnd") true
+    (-val-eq nm ".padStart") true
+    (-val-eq nm ".padEnd") true
+    (-val-eq nm ".concat") true
+    (-val-eq nm ".repeat") true
+    (-val-eq nm ".toFixed") true
+    (-val-eq nm ".toPrecision") true
+    (-val-eq nm ".toExponential") true
+    :else false))
+
+
+;; The impure-builtin name set
+(defn- -impure-builtin? [nm]
+  (cond
+    (-val-eq nm "swap!") true
+    (-val-eq nm "reset!") true
+    (-val-eq nm "compare-and-set!") true
+    (-val-eq nm "vswap!") true
+    (-val-eq nm "vreset!") true
+    (-val-eq nm "set!") true
+    (-val-eq nm "alter") true
+    (-val-eq nm "ref-set") true
+    (-val-eq nm "commute") true
+    (-val-eq nm "send") true
+    (-val-eq nm "send-off") true
+    (-val-eq nm "println") true
+    (-val-eq nm "prn") true
+    (-val-eq nm "print") true
+    (-val-eq nm "pr") true
+    (-val-eq nm "printf") true
+    (-val-eq nm "print-str") true
+    (-val-eq nm "newline") true
+    (-val-eq nm "read-line") true
+    (-val-eq nm "flush") true
+    (-val-eq nm "slurp") true
+    (-val-eq nm "spit") true
+    (-val-eq nm "read-string") true
+    (-val-eq nm "rand") true
+    (-val-eq nm "rand-int") true
+    (-val-eq nm "rand-nth") true
+    (-val-eq nm "shuffle") true
+    (-val-eq nm "random-sample") true
+    (-val-eq nm "System/currentTimeMillis") true
+    (-val-eq nm "js/Date.now") true
+    (-val-eq nm "throw") true
+    :else false))
+
+
+;; the empty locals set, as a zero-arg member rather than a module-level
+;; `def` (a var read from `purity-infer`). The MACROSTATE atoms are the
+;; only module-level defs, by design: they are the mutable state the
+;; header describes.
+;; A FRESH value per call is safe: the locals set is a value, never
+;; mutated (see THE LOCALS SET IS A VALUE below).
+(defn- -empty-locals [] (-vec0))
+
+(defn purity-join [a b]
+  (if (or (-val-eq a "impure") (-val-eq b "impure"))
+    "impure"
+    (if (or (-val-eq a "unknown") (-val-eq b "unknown")) "unknown" "pure")))
+
+;; strip a leading namespace prefix (after the FIRST '/')
+(defn bare-name [nm]
+  (if (not (analyzer-string? nm))
+    nm
+    (let [i (.indexOf nm "/")]
+      (if (< i 0) nm (.slice nm (+ i 1))))))
+
+;; .method / Foo. / js/X — conservatively-impure interop shapes
+(defn js-interop-sym? [nm]
+  (if (or (not (analyzer-string? nm)) (-val-eq (.-length nm) 0))
+    false
+    (if (and (.startsWith nm ".") (> (.-length nm) 1))
+      true
+      (if (.endsWith nm ".")
+        true
+        (if (or (.startsWith nm "js/") (-val-eq nm "js")) true false)))))
+
+;; THE LOCALS SET IS A VALUE. It is a FORM — a vector of names — built by
+;; `-form-conj` and read by `-in-arr?` through the polymorphic accessors, so it
+;; is a slab form on the slab targets and a `_type` array in the JS runtime, and it is
+;; never mutated: a child scope is a NEW value returned by `add-binding-locals`
+;; and threaded to the walk that needs it. A JS array copied with `.slice`
+;; per scope would fail on a slab form (`TypeError: l0.slice is not a
+;; function` at extend-locals, measured). `extend-locals` is the identity:
+;; a value needs no copy.
+(defn extend-locals [parent] parent)
+
+;; add a binding TARGET (symbol / vector pattern / map destructure) to the
+;; locals set. RETURNS the extended set.
+(defn add-binding-locals [form locals]
+  (if (reader-symbol? form)
+    (-form-conj locals (reader-symbol-name form))
+    (if (vs.form-runtime/isVector form)
+      (let [n (vs.form-runtime/formCount form)]
+        (loop [i 0 l locals]
+          (if (< i n)
+            (recur (+ i 1) (add-binding-locals (-fnth form i) l))
+            l)))
+      (if (form-map? form)
+        (let [n (vs.form-runtime/formCount form)]
+          (loop [i 0 l locals]
+            (if (< i n)
+              (let [k (-fnth form i)
+                    v (-fnth form (+ i 1))
+                    l2 (if (and (reader-keyword? k) (-val-eq (.-name k) "as"))
+                         (if (reader-symbol? v) (-form-conj l (reader-symbol-name v)) l)
+                         (if (and (reader-keyword? k)
+                                  (or (-val-eq (.-name k) "keys")
+                                      (-val-eq (.-name k) "syms")
+                                      (-val-eq (.-name k) "strs")))
+                           (if (vs.form-runtime/isVector v)
+                             (let [m (vs.form-runtime/formCount v)]
+                               (loop [j 0 l3 l]
+                                 (if (< j m)
+                                   (let [s (-fnth v j)]
+                                     (recur (+ j 1) (if (reader-symbol? s) (-form-conj l3 (reader-symbol-name s)) l3)))
+                                   l3)))
+                             l)
+                           (if (reader-symbol? k) (-form-conj l (reader-symbol-name k)) l)))]
+                (recur (+ i 2) l2))
+              l)))
+        locals))))
+
+;; ── cache helpers (the purity cache: the analyzer's null-proto dict, new-js-map). The JS-era Map surface (a value
+;; crossing the vs1 boundary came back a JS Map) has no host here: `.has` was a host method call no ground row serves
+;; (A-RECORDS, the 75's records), so has? is the dict op alone; `-cache-get`'s `.get` is a ground row. The shape cache's
+;; -cache-set / -cache-entries went with the shape-cache path (no form sets `opts "shapeCache"`).
+(defn- -cache-has? [c k]
+  (-truthy? (-defined? (aget c k))))
+(defn- -cache-get [c k]
+  (if (-truthy? (-js-fn? (-js-get c "get")))
+    (.get c k)
+    (aget c k)))
+
+;; ^:pure/^:impure on a symbol's side-table meta → "pure"|"impure"|nil
+(defn purity-sym-meta [form]
+  (if (reader-symbol? form)
+    (let [m (vs.reader-host/symMeta form)]
+      (if (-truthy? m)
+        (if (-truthy? (-js-get m "pure"))
+          "pure"
+          (if (-truthy? (-js-get m "impure")) "impure" nil))
+        nil))
+    nil))
+
+;; symbol-reference purity
+(defn purity-sym [s locals cache]
+  (let [nm (reader-symbol-name s)]
+    (if (if (nil? locals) false (-truthy? (-in-arr? locals nm)))
+      "pure"
+      (if (-pure-builtin? nm)
+        "pure"
+        (if (-impure-builtin? nm)
+          "impure"
+          (let [bare (bare-name nm)]
+            (if (-pure-builtin? bare)
+              "pure"
+              (if (-impure-builtin? bare)
+                "impure"
+                (if (js-interop-sym? nm)
+                  "impure"
+                  ;; DUAL-SHAPE cache ops: the cache is a null-proto dict
+                  ;; (the analyzer's new-js-map), but values that
+                  ;; round-trip the vs1 wasm boundary can arrive
+                  ;; Map-surfaced — probe the method, serve both.
+                  (if (and (-truthy? cache) (-cache-has? cache nm))
+                    (-cache-get cache nm)
+                    (if (and (-truthy? cache) (-cache-has? cache bare))
+                      (-cache-get cache bare)
+                      "unknown")))))))))))
+
+;; join of purity-infer over form[i..]. Early-exits on impure (impure
+;; absorbs, so the result is the same as a full join).
+(defn purity-join-children [form i locals cache]
+  (let [n (vs.form-runtime/formCount form)]
+    (loop [j i v "pure"]
+      (if (< j n)
+        (let [v2 (purity-join v (purity-infer (-fnth form j) locals cache))]
+          (if (-val-eq v2 "impure") "impure" (recur (+ j 1) v2)))
+        v))))
+
+;; (fn …) / (fn* …)
+(defn purity-fn [form locals cache]
+  (let [n (vs.form-runtime/formCount form)
+        idx (if (and (< 1 n) (reader-symbol? (-fnth form 1))) 2 1)
+        base locals]
+    (if (and (< idx n) (vs.form-runtime/isVector (-fnth form idx)))
+      (purity-join-children form (+ idx 1) (add-binding-locals (-fnth form idx) base) cache)
+      (loop [i idx v "pure"]
+        (if (< i n)
+          (let [arity (-fnth form i)]
+            (if (and (vs.form-runtime/isList arity)
+                     (> (vs.form-runtime/formCount arity) 0)
+                     (vs.form-runtime/isVector (-fnth arity 0)))
+              (let [al (add-binding-locals (-fnth arity 0) base)]
+                (recur (+ i 1) (purity-join v (purity-join-children arity 1 al cache))))
+              (recur (+ i 1) v)))
+          v)))))
+
+;; (defn name docstring? meta? [args] body…)
+(defn purity-defn [form locals cache]
+  (let [n (vs.form-runtime/formCount form)
+        i1 (if (< 1 n) 2 1)
+        i2 (if (and (< i1 n) (analyzer-string? (-fnth form i1))) (+ i1 1) i1)
+        i3 (if (and (< i2 n) (form-map? (-fnth form i2))) (+ i2 1) i2)]
+    (if (and (< i3 n) (vs.form-runtime/isVector (-fnth form i3)))
+      (let [nl (add-binding-locals (-fnth form i3) locals)]
+        (purity-join-children form (+ i3 1) nl cache))
+      "unknown")))
+
+;; (let/loop/binding/…-let/…-some [bindings] body…)
+(defn purity-let [form locals cache]
+  (if (or (< (vs.form-runtime/formCount form) 2) (not (vs.form-runtime/isVector (-fnth form 1))))
+    (purity-join-children form 1 locals cache)
+    (let [bindings (-fnth form 1)
+          nb (vs.form-runtime/formCount bindings)]
+      ;; sequential let: each init sees the names bound before it; the body sees all.
+      (loop [i 0 v "pure" nl locals]
+        (if (< i nb)
+          (if (< (+ i 1) nb)
+            (let [v2 (purity-join v (purity-infer (-fnth bindings (+ i 1)) nl cache))
+                  nl2 (add-binding-locals (-fnth bindings i) nl)]
+              (recur (+ i 2) v2 nl2))
+            (recur (+ i 2) v nl))
+          (purity-join v (purity-join-children form 2 nl cache)))))))
+
+;; scalar / compound dispatch — inferPurity's body after the metadata
+;; overrides
+(defn purity-infer2 [form locals cache]
+  (if (-nil-or-bool? form)
+    "pure"
+    (if (vs.form-runtime/isNumberForm form)
+      "pure"
+      (if (reader-keyword? form)
+        "pure"
+        (if (analyzer-string? form)
+          (if (reader-symbol? form) (purity-sym form locals cache) "pure")
+          (if (not (-coll-form? form))
+            "unknown"
+            (if (or (vs.form-runtime/isVector form) (vs.reader-host/isSet form) (form-map? form))
+              (purity-join-children form 0 locals cache)
+              (if (not (vs.form-runtime/isList form))
+                "unknown"
+                (if (-val-eq (vs.form-runtime/formCount form) 0)
+                  "pure"
+                  (let [head (-fnth form 0)
+                        head-name (if (reader-symbol? head) (reader-symbol-name head) nil)]
+                    (if (-val-eq head-name "quote")
+                      "pure"
+                      (if (-val-eq head-name "throw")
+                        "impure"
+                        (if (or (-val-eq head-name "fn") (-val-eq head-name "fn*"))
+                          (purity-fn form locals cache)
+                          (if (or (-val-eq head-name "let") (-val-eq head-name "loop") (-val-eq head-name "binding")
+                                  (-val-eq head-name "when-let") (-val-eq head-name "if-let")
+                                  (-val-eq head-name "when-some") (-val-eq head-name "if-some"))
+                            (purity-let form locals cache)
+                            (if (or (-val-eq head-name "do") (-val-eq head-name "when") (-val-eq head-name "when-not")
+                                    (-val-eq head-name "if") (-val-eq head-name "cond") (-val-eq head-name "condp")
+                                    (-val-eq head-name "case") (-val-eq head-name "try") (-val-eq head-name "recur"))
+                              (purity-join-children form 1 locals cache)
+                              (if (-val-eq head-name "def")
+                                (if (>= (vs.form-runtime/formCount form) 3)
+                                  (purity-infer (-fnth form 2) locals cache)
+                                  "pure")
+                                (if (or (-val-eq head-name "defn") (-val-eq head-name "defn-"))
+                                  (purity-defn form locals cache)
+                                  (if (and (reader-symbol? head) (js-interop-sym? (reader-symbol-name head)))
+                                    "impure"
+                                    (let [hv (if (reader-symbol? head)
+                                               (purity-sym head locals cache)
+                                               (purity-infer head locals cache))]
+                                      (if (-val-eq hv "impure")
+                                        "impure"
+                                        (let [n (vs.form-runtime/formCount form)]
+                                          (loop [i 1 v hv]
+                                            (if (< i n)
+                                              (let [v2 (purity-join v (purity-infer (-fnth form i) locals cache))]
+                                                (if (-val-eq v2 "impure")
+                                                  "impure"
+                                                  (recur (+ i 1) v2)))
+                                              v)))))))))))))))))))))))
+
+;; internal recursion entry: ^:pure/^:impure overrides first (both the
+;; form-level flags and the symbol side-table), then the dispatch
+(defn purity-infer [form locals cache]
+  (let [flags (readFusionFlags form)]
+    (if (-truthy? (-js-get flags "pure"))
+      "pure"
+      (if (-truthy? (-js-get flags "impure"))
+        "impure"
+        (let [sm (purity-sym-meta form)]
+          (if (-truthy? sm)
+            sm
+            (purity-infer2 form locals cache)))))))
+
+;; PUBLIC — inferPurity(form, ctx): ctx carries {locals, cache}
+(defn inferPurity [form ctx]
+  (let [locals (if (and (-truthy? ctx) (-truthy? (-js-get ctx "locals")))
+                 (-js-get ctx "locals")
+                 (-empty-locals))
+        cache (if (-truthy? ctx) (-js-get ctx "cache") nil)]
+    (purity-infer form locals cache)))
+
+;; ── transducible-head roster ──────────────────────────────────────────
+;; NOTE 'interpose' is deliberately absent: the fused interpose xform
+;; drops separators on seq sources.
+
+;; Heads whose call position is transducible
+(defn- -transducible-head? [nm]
+  (cond
+    (-val-eq nm "map") true
+    (-val-eq nm "filter") true
+    (-val-eq nm "remove") true
+    (-val-eq nm "keep") true
+    (-val-eq nm "mapcat") true
+    (-val-eq nm "take") true
+    (-val-eq nm "drop") true
+    (-val-eq nm "take-while") true
+    (-val-eq nm "drop-while") true
+    (-val-eq nm "take-nth") true
+    (-val-eq nm "partition-all") true
+    (-val-eq nm "partition-by") true
+    (-val-eq nm "dedupe") true
+    (-val-eq nm "distinct") true
+    (-val-eq nm "replace") true
+    (-val-eq nm "map-indexed") true
+    (-val-eq nm "keep-indexed") true
+    (-val-eq nm "random-sample") true
+    (-val-eq nm "halt-when") true
+    (-val-eq nm "cat") true
+    :else false))
+
+(defn- -transducer-arity? [nm argc]
+  ;; the argument counts at which a roster head's written form IS a
+  ;; transducer. A step carrying MORE arguments is a seq call missing
+  ;; only its collection — threading supplies it last — and fusing it
+  ;; would evaluate the step where a transducer value is required:
+  ;; (map apply [identity identity]) is a two-collection map awaiting
+  ;; its second collection, not the transducer (map f); compiled
+  ;; through ->> it threw a NullPointerException while the written-out
+  ;; call answered (open-defects register item 5).
+  (cond
+    (or (-val-eq nm "dedupe") (-val-eq nm "distinct") (-val-eq nm "cat"))
+    (-val-eq argc 0) (or (-val-eq nm "partition-all") (-val-eq nm "halt-when"))
+    (or (-val-eq argc 1) (-val-eq argc 2)) :else
+    (-val-eq argc 1)))
+
+
+(defn is-transducible? [form]
+  (if (and (reader-symbol? form) (-val-eq (reader-symbol-name form) "cat"))
+    true
+    (if (and (vs.form-runtime/isList form) (reader-symbol? (-fnth form 0)))
+      ;; -core-head-name over the head's FULL name. reader-symbol-name alone is "replace" for str/replace, so the fix
+      ;; above it read a bare `replace` and `(-> s (str/replace "a" "b"))` still fused into `(sequence (str/replace "a"
+      ;; "b") s)`: ArityException, 2 args (MEASURED on L20's unit-3 gen-2 505b789a and the committed builder alike)
+      (let [hd (-fnth form 0)
+            hns (reader-symbol-ns hd)
+            h (-core-head-name (if (nil? hns)
+                                 (reader-symbol-name hd)
+                                 (str hns "/" (reader-symbol-name hd))))]
+        (if (nil? h)
+          false
+          (and (-transducible-head? h)
+               (-transducer-arity? h (- (vs.form-runtime/formCount form) 1)))))
+      false)))
+
+;; ── auto-deftype shape family ─────────────────────────────────────────
+
+;; the shape's key names sorted — natively over FORMS. `names` is a
+;; form (an arr-push loop), which a JS-array `.slice`/`.sort`/`.join`
+;; cannot receive (measured: TypeError l2.slice is not a function). A
+;; bounded insertion sort — a shape has 1..8 keys (len < 18) — and a
+;; `str` join. `>` on two strings is the JS string order; on the native
+;; target this family runs over host objects (-obj), so the sig's order
+;; there is not load-bearing.
+(defn- -acc-onto-range [acc coll k end]
+  (loop [i k a acc]
+    (if (< i end) (recur (+ i 1) (vs.kernel-collections/reader_accum_push a (-fnth coll i))) a)))
+(defn- -form-insert [f pos x]
+  (-make-vector (-acc-onto-range (-acc-push (-acc-onto-range (vs.kernel-collections/reader_accum_new) f 0 pos) x)
+                                 f pos (vs.form-runtime/formCount f))))
+(defn- -str-sort [names]
+  (let [n (vs.form-runtime/formCount names)]
+    (loop [i 0 out (-vec0)]
+      (if (< i n)
+        (let [x (-fnth names i)
+              m (vs.form-runtime/formCount out)
+              pos (loop [j 0] (if (and (< j m) (not (> (-fnth out j) x))) (recur (+ j 1)) j))]
+          (recur (+ i 1) (-form-insert out pos x)))
+        out))))
+(defn- -sig-of [sorted]
+  (let [m (vs.form-runtime/formCount sorted)]
+    (loop [j 0 s ""] (if (< j m) (recur (+ j 1) (str s ":" (-fnth sorted j))) s))))
+
+
+
+
+
+
+
+;; defn/defn- : name, docstring?, attr-map? and the args vector stay
+;; unwalked; body forms walk
+(defn shape-walk-defn-arm [form opts]
+  (let [n (vs.form-runtime/formCount form)
+        s1 (if (< 1 n)
+             (-vec2 (-fnth form 0) (-fnth form 1))
+             (-vec1 (-fnth form 0)))
+        i1 (if (< 1 n) 2 1)
+        doc? (and (< i1 n) (analyzer-string? (-fnth form i1)))
+        s2 (if doc? (arr-push s1 (-fnth form i1)) s1)
+        i2 (if doc? (+ i1 1) i1)
+        meta? (and (< i2 n) (form-map? (-fnth form i2)))
+        s3 (if meta? (arr-push s2 (-fnth form i2)) s2)
+        i3 (if meta? (+ i2 1) i2)
+        args? (and (< i3 n) (vs.form-runtime/isVector (-fnth form i3)))
+        s4 (if args? (arr-push s3 (-fnth form i3)) s3)
+        i4 (if args? (+ i3 1) i3)]
+    (-make-list
+      (loop [i i4 acc s4]
+        (if (< i n)
+          (recur (+ i 1) (arr-push acc (shape-walk (-fnth form i) opts)))
+          acc)))))
+
+;; def: (def n) / (def n v) / (def n "doc" v) — walk the value only
+(defn shape-walk-def-arm [form opts]
+  (let [n (vs.form-runtime/formCount form)]
+    (if (and (-val-eq n 4) (analyzer-string? (-fnth form 2)))
+      (-list4 (-fnth form 0) (-fnth form 1) (-fnth form 2)
+                                 (shape-walk (-fnth form 3) opts))
+      (if (>= n 3)
+        (-list3 (-fnth form 0) (-fnth form 1)
+                                   (shape-walk (-fnth form 2) opts))
+        form))))
+
+;; fn/fn*: optional name and the args vector stay unwalked
+(defn shape-walk-fn-arm [form opts]
+  (let [n (vs.form-runtime/formCount form)
+        named? (and (< 1 n) (reader-symbol? (-fnth form 1)))
+        s1 (if named?
+             (-vec2 (-fnth form 0) (-fnth form 1))
+             (-vec1 (-fnth form 0)))
+        i1 (if named? 2 1)]
+    (if (and (< i1 n) (vs.form-runtime/isVector (-fnth form i1)))
+      (-make-list
+        (loop [i (+ i1 1) acc (arr-push s1 (-fnth form i1))]
+          (if (< i n)
+            (recur (+ i 1) (arr-push acc (shape-walk (-fnth form i) opts)))
+            acc)))
+      (if (and (< i1 n) (vs.form-runtime/isList (-fnth form i1)))
+        (-make-list
+          (loop [i i1 acc s1]
+            (if (< i n)
+              (recur (+ i 1) (arr-push acc (shape-walk (-fnth form i) opts)))
+              acc)))
+        (-make-list s1)))))
+
+;; binding-vector forms: even slots are binding TARGETS (unwalked), odd
+;; slots are value expressions (walked), body walks
+(defn shape-walk-binding-arm [form opts]
+  (let [bindings (-fnth form 1)
+        nb (vs.form-runtime/formCount bindings)
+        new-bindings (loop [i 0 acc (-vec0)]
+                       (if (< i nb)
+                         (recur (+ i 2)
+                                (arr-push (arr-push acc (-fnth bindings i))
+                                          (if (< (+ i 1) nb)
+                                            (shape-walk (-fnth bindings (+ i 1)) opts)
+                                            nil)))
+                         acc))
+        n (vs.form-runtime/formCount form)]
+    (-make-list
+      (loop [i 2 acc (-vec2 (-fnth form 0) (-make-vector new-bindings))]
+        (if (< i n)
+          (recur (+ i 1) (arr-push acc (shape-walk (-fnth form i) opts)))
+          acc)))))
+
+(defn shape-walk-default-arm [form opts]
+  (let [n (vs.form-runtime/formCount form)]
+    (-make-list
+      (loop [i 0 acc (-vec0)]
+        (if (< i n)
+          (recur (+ i 1) (arr-push acc (shape-walk (-fnth form i) opts)))
+          acc)))))
+
+;; the `_meta` carry from a walked form onto its rebuilt copy — a JS-PROPERTY
+;; WRITE, so only a JS-array `out` can take it. Measured: `TypeError:
+;; Cannot create property '_meta' on number '116604112'` once `-js-obj?`
+;; answers TRUE for a slab collection form (as form_runtime's isObject
+;; bridge does) and the walkers descend into slab forms. A slab form
+;; carries no JS properties: the meta is DROPPED there. Carrying it would
+;; need a slab-side meta slot, which this file does not have.
+(defn- -copy-meta [out form]
+  (if (js/Array.isArray out) (-obj-set out "_meta" (-js-get form "_meta")) out))
+
+;; STRUCTURE-AWARE walker — binding positions are never walked (rewriting
+;; a destructuring PATTERN into a ctor call breaks the binding). This runs
+;; the auto-deftype pass and NOTHING else.
+(defn shape-walk-inner [form opts]
+  (if (or (nil? form) (not (-js-obj? form)))
+    form
+    (if (-val-eq (vs.form-runtime/formCount form) 0)
+      form
+      (if (vs.form-runtime/isVector form)
+        (let [n (vs.form-runtime/formCount form)
+              out (-re-tag form
+                    (loop [i 0 acc (-vec0)]
+                      (if (< i n)
+                        (recur (+ i 1) (arr-push acc (shape-walk (-fnth form i) opts)))
+                        acc)))]
+          (do (if (-truthy? (-js-get form "_meta"))
+                (-copy-meta out form)
+                nil)
+              out))
+        (if (not (vs.form-runtime/isList form))
+          form
+          (let [head (-fnth form 0)
+                head-name (if (reader-symbol? head) (reader-symbol-name head) nil)]
+            (if (-val-eq head-name "no-fuse")
+              form
+              (if (-val-eq head-name "auto-explain")
+                (if (< (vs.form-runtime/formCount form) 2)
+                  form
+                  (-list2 (-sym "quote")
+                                             (shape-walk (-fnth form 1) opts)))
+                (if (or (-val-eq head-name "defn") (-val-eq head-name "defn-"))
+                  (shape-walk-defn-arm form opts)
+                  (if (-val-eq head-name "def")
+                    (shape-walk-def-arm form opts)
+                    (if (or (-val-eq head-name "fn") (-val-eq head-name "fn*"))
+                      (shape-walk-fn-arm form opts)
+                      (if (and (or (-val-eq head-name "let") (-val-eq head-name "loop")
+                                   (-val-eq head-name "binding") (-val-eq head-name "doseq")
+                                   (-val-eq head-name "dotimes") (-val-eq head-name "for"))
+                               (vs.form-runtime/isVector (-fnth form 1)))
+                        (shape-walk-binding-arm form opts)
+                        (shape-walk-default-arm form opts)))))))))))))
+
+;; meta-preserving wrapper — reader location metadata survives rebuilds
+(defn shape-walk [form opts]
+  (let [out (shape-walk-inner form opts)]
+    (if (and (-truthy? out)
+             (not (-strict-eq out form))
+             (-js-obj? out)
+             (-truthy? form)
+             (-truthy? (-js-get form "_meta"))
+             (not (-truthy? (-js-get out "_meta"))))
+      (do (-copy-meta out form) out)
+      out)))
+
+;; ══ THE BUILT-IN MACRO EXPANDER, IN-MODULE ═════════════════════════════
+;;
+;; `expand-by-name` applies a built-in macro by NAME: a `cond` over 67
+;; rows, the same shape analyzer.vs's `vs-dispatch-special` uses for the
+;; special forms and the shape jit_wasm.vs lowers natively. No fn VALUES
+;; cross this boundary. The USER-macro table (`ns-macro-get`, fn values)
+;; is consulted FIRST by analyzer.vs and is not touched here.
+;;
+;; Argument split. Each row passes the call's argument forms
+;; positionally, as a spread of the form's tail would:
+;;   fixed arity      → (expand-X (-fnth a 0) (-fnth a 1) …)  — a missing
+;;                      argument reads `undefined` from `-fnth`, exactly
+;;                      what a spread passes for a short form.
+;;   variadic [x & r] → (x-core (-fnth a 0) (-tail-of a 1))  — the `-core`
+;;                      sibling takes the rest as an explicit form, the
+;;                      idiom this file uses for `when-let-core` /
+;;                      `defn-core` / `if-let-core` ("Core takes body as a
+;;                      JS array so when-first can chain without apply").
+;;                      Every `expand-X` keeps its variadic signature, so
+;;                      applying it to a spread still works.
+;;   multi-arity      → dispatched on the argument count: if-not / if-let /
+;;                      if-some are the only three, and their 2-arity passes
+;;                      `nil` for `else`.
+;;
+;; `comment` returns nil BY CONTRACT (expand-comment), so "nil expansion"
+;; cannot mean "not a macro": membership is a separate question, answered by
+;; `builtin-macro-name?` below — the one list (`builtin-macro-names`) analyzer.vs's
+;; `lookup-macro` reads too; test/vs/macro_table_test.vs pins that every name in it
+;; is reachable, test/vs/macros_by_name_test.vs the expansions.
+(defn expand-by-name [name form]
+  (let [a (form-tail form)
+        n (vs.form-runtime/formCount a)]
+    (cond
+      (-val-eq name "->")              (thread-first-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "->>")             (thread-last-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "as->")            (as-thread-core (-fnth a 0) (-fnth a 1) (-tail-of a 2))
+      (-val-eq name "some->")          (some-chain (-fnth a 0) (-tail-of a 1) true)
+      (-val-eq name "some->>")         (some-chain (-fnth a 0) (-tail-of a 1) false)
+      (-val-eq name "cond->")          (cond-thread-chain (-fnth a 0) (-tail-of a 1) true)
+      (-val-eq name "cond->>")         (cond-thread-chain (-fnth a 0) (-tail-of a 1) false)
+      (-val-eq name "when")            (when-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "when-not")        (when-not-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "when-let")        (when-let-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "lazy-seq")        (lazy-seq-core a)
+      (-val-eq name "lazy-cat")        (lazy-cat-core a)
+      (-val-eq name "delay")           (-list2 (-sym "delay*") (-make-list (-form-into (-vec2 (-sym "fn*") (-vec0)) a)))
+      (-val-eq name "when-first")      (when-first-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "when-some")       (when-some-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "if-not")          (if (> n 2)
+                                   (-if-not3 (-fnth a 0) (-fnth a 1) (-fnth a 2))
+                                   (-if-not2 (-fnth a 0) (-fnth a 1)))
+      (-val-eq name "if-let")          (if (> n 2)
+                                   (if-let-core (-fnth a 0) (-fnth a 1) (-fnth a 2) "if_let__" false)
+                                   (if-let-core (-fnth a 0) (-fnth a 1) nil "if_let__" false))
+      (-val-eq name "if-some")         (if (> n 2)
+                                   (if-let-core (-fnth a 0) (-fnth a 1) (-fnth a 2) "if_some__" true)
+                                   (if-let-core (-fnth a 0) (-fnth a 1) nil "if_some__" true))
+      (-val-eq name "cond")            (cond-core a)
+      (-val-eq name "condp")           (condp-core (-fnth a 0) (-fnth a 1) (-tail-of a 2))
+      (-val-eq name "case")            (case-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "and")             (and-core a)
+      (-val-eq name "or")              (or-core a)
+      (-val-eq name "defn")            (defn-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "defn-")           (defn-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "defonce")         (expand-defonce (-fnth a 0) (-fnth a 1))
+      (-val-eq name "doto")            (doto-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "dotimes")         (dotimes-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "assert")          (expand-assert (-fnth a 0) (-fnth a 1))
+      (-val-eq name "declare")         (declare-core a)
+      (-val-eq name "bound-fn")        (bound-fn-core a)
+      (-val-eq name "binding")         (binding-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "with-redefs")     (with-redefs-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "with-bindings")   (with-bindings-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "dosync")          (sync-core a)
+      (-val-eq name "sync")            (sync-core (-tail-of a 1))
+      (-val-eq name "io!")             (io-core a)
+      (-val-eq name "with-local-vars") (with-local-vars-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "with-in-str")     (with-in-str-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "time")            (expand-time (-fnth a 0))
+      (-val-eq name "async")           (async-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "no-fuse")         (expand-no-fuse (-fnth a 0))
+      (-val-eq name "auto-explain")    (expand-auto-explain (-fnth a 0))
+      (-val-eq name "comment")         nil
+      (-val-eq name "for")             (expand-for (-fnth a 0) (-fnth a 1))
+      (-val-eq name "doseq")           (doseq-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "defmulti")        (expand-defmulti (-fnth a 0) (defmulti-dispatch-arg a) (defmulti-opt a "default") (defmulti-opt a "hierarchy"))
+      (-val-eq name "defmethod")       (defmethod-core (-fnth a 0) (-fnth a 1) (-tail-of a 2))
+      (-val-eq name "defrecord")       (defrecord-core (-fnth a 0) (-fnth a 1) (-tail-of a 2))
+      (-val-eq name "extend-protocol") (extend-protocol-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "in")              (in-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "future")          (future-core a)
+      (-val-eq name "spawn")           (spawn-core a)
+      (-val-eq name "pmap")            (expand-pmap (-fnth a 0) (-fnth a 1) (-tail-of a 2))
+      (-val-eq name "pmap-sync")       (expand-pmap-sync (-fnth a 0) (-fnth a 1) (-fnth a 2))
+      (-val-eq name "with-out-str")    (with-out-str-core a)
+      (-val-eq name "with-precision")  (with-precision-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "+>")              (path-thread (-fnth a 0) (-tail-of a 1) false)
+      (-val-eq name "+>>")             (path-thread (-fnth a 0) (-tail-of a 1) true)
+      (-val-eq name "x>")              (fused-thread-first (-fnth a 0) (transducify-thread (-tail-of a 1) false))
+      (-val-eq name "x>>")             (path-thread (-fnth a 0) (transducify-thread (-tail-of a 1) false) true)
+      (-val-eq name "=>")              (fused-thread-first (-fnth a 0) (transducify-thread (-tail-of a 1) true))
+      (-val-eq name "=>>")             (path-thread (-fnth a 0) (transducify-thread (-tail-of a 1) true) true)
+      (-val-eq name "auto>>")           (expand-auto-thread-last (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "auto>")            (expand-auto-thread-first (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "auto-par>>")        (expand-auto-par-thread-last (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "auto-walk")         (expand-auto-walk a)
+      (-val-eq name "auto-defn")         (expand-auto-defn (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "auto-ns")           (expand-auto-ns a)
+      (-val-eq name "deftest")         (deftest-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "testing")         (testing-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "is")              (expand-is (-fnth a 0) (-fnth a 1))
+      (-val-eq name "are")             (are-core (-fnth a 0) (-fnth a 1) (-tail-of a 2))
+      (-val-eq name "when-var-exists") (when-var-exists-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "with-open")       (with-open-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "while")           (while-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "clojure.template/do-template") (do-template-core (-fnth a 0) (-fnth a 1) (-tail-of a 2))
+      (-val-eq name "clojure.repl/doc")    (carried-repl-core "prog-h-repl-doc" a)
+      (-val-eq name "clojure.repl/dir")    (carried-repl-core "prog-h-repl-dir" a)
+      (-val-eq name "clojure.repl/source") (carried-repl-core "prog-h-repl-source" a)
+      (-val-eq name "clojure.pprint/with-pprint-dispatch") (with-pprint-dispatch-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "clojure.pprint/pp") (-list2 (vs.reader-host/sym "pprint" "clojure.pprint") (-sym "*1"))
+      (-val-eq name "clojure.pprint/formatter") (-list2 (vs.reader-host/sym "prog-h-pp-formatter" "vs.core") (-fnth a 0))
+      (-val-eq name "clojure.pprint/formatter-out") (-list2 (vs.reader-host/sym "prog-h-pp-formatter-out" "vs.core") (-fnth a 0))
+      (-val-eq name "memfn")           (memfn-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "pvalues")         (pvalues-core a)
+      (-val-eq name "areduce")         (areduce-core a)
+      (-val-eq name "amap")            (amap-core a)
+      (-val-eq name "defstruct")       (defstruct-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "p/thrown?")       (m08-thrown-body (-kw "default") a)
+      ;; the comparison family: an expansion only off two operands (builtin-macro-form?)
+      (-val-eq name "<")               (compare-core name form)
+      (-val-eq name "<=")              (compare-core name form)
+      (-val-eq name ">")               (compare-core name form)
+      (-val-eq name ">=")              (compare-core name form)
+      (-val-eq name "=")               (compare-core name form)
+      (-val-eq name "not=")            (compare-core name form)
+      (-val-eq name "w/deflayout")     (-make-list (-acc-into (-acc1 (vs.reader-host/sym "deflayout" "vs.wasm")) a))
+      :else (if (builtin-macro-name? name)
+              (-throw-err (str "builtin-macro-names lists " name " but expand-by-name has no row for it"))
+              nil))))
+
+;; The membership half of the same table, in the module that owns it — and the ONE list both halves read (L11 C1; VSv1
+;; kept one table, BUILTIN_MACROS, macros.js:2169-2250, read by lookupMacro from the analyzer): `builtin-macro-names` is
+;; every name `expand-by-name` dispatches, `builtin-macro-name?` is membership in it (its rows, written out as a `cond`
+;; that builds nothing — below, post-read-cost), and analyzer.vs's `lookup-macro` is `builtin-macro-name?` — a row
+;; added to the list and not to `expand-by-name` is a compile error at the first use (the `:else` arm of `expand-by-name`
+;; throws, naming the row), a row added to `expand-by-name` and not to the list is caught
+;; by test/vs/macro_table_test.vs. Before, the two lists were hand-written copies and differed by the six `auto-*` rows
+;; (the analyzer's lookup-macro had none, so `(auto>> …)` read "Unable to resolve symbol: auto>>").
+;; `w/deflayout` is the one qualified spelling among the unqualified names: VSv1's `w_deflayout_` row; the analyzer
+;; serves it as `wasm/deflayout` (vs-wasm-op) and `expand-by-name` answers the form with that head, for a direct apply.
+;; A fn, not a def: a program that asks the compiler namespace for it reads a defn by name (a carried namespace's value
+;; defs are not in the program's var registry).
+(defn builtin-macro-names []
+  ;; chunks of 14 names, joined: the emitter's vector literal is exercised at corpus sizes (analyzer_scope.vs' 20-name rows), not at 100
+  (-form-into
+  (-form-into
+  (-form-into
+  (-form-into
+  (-form-into
+  (-form-into
+     ["->" "->>" "as->" "some->" "some->>" "cond->" "cond->>" "when" "when-not" "when-let" "lazy-seq" "lazy-cat"
+      "delay" "when-first"]
+     ["when-some" "if-not" "if-let" "if-some" "cond" "condp" "case" "and" "or" "defn" "defn-" "defonce" "doto"
+      "dotimes"])
+     ["assert" "declare" "bound-fn" "binding" "with-redefs" "with-bindings" "dosync" "sync" "io!"
+      "with-local-vars" "with-in-str" "time" "async" "no-fuse"])
+     ["auto-explain" "comment" "for" "doseq" "defmulti" "defmethod" "defrecord" "extend-protocol" "in" "future"
+      "spawn" "pmap" "pmap-sync" "with-out-str"])
+     ["with-precision" "+>" "+>>" "x>" "x>>" "=>" "=>>" "auto>>" "auto>" "auto-par>>" "auto-walk" "auto-defn"
+      "auto-ns" "deftest"])
+     ["testing" "is" "are" "when-var-exists" "with-open" "while" "clojure.template/do-template"
+      "clojure.repl/doc" "clojure.repl/dir" "clojure.repl/source" "clojure.pprint/with-pprint-dispatch"
+      "clojure.pprint/pp" "clojure.pprint/formatter" "clojure.pprint/formatter-out"])
+     ["memfn" "pvalues" "areduce" "amap" "defstruct" "p/thrown?" "<" "<=" ">" ">=" "=" "not=" "w/deflayout"]))
+;; Membership, NOTHING BUILT: a `cond` over `-val-eq`, the strset shape the emitter lowers natively (-m08-missing-var?
+;; and analyzer.vs's `special-form?` are the same shape). `lookup-macro` asks this for every list head the analyzer meets
+;; (vs-analyze-macro-call) and in its head screens (clj-core-head?, stmt-macro-ok?, sq-core?), so it runs per call form;
+;; reading `(builtin-macro-names)` here built the 97-name vector — seven vector literals folded by six `-form-into` — on
+;; every call, and a compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+;; MEASURED (post-read-cost, 2026-10-13, `compile pair w0:1` of one 4,000-call `(defn big [x] (do (+ x 0) …))`, slab pages
+;; after analyze): the committed builder 4,785; with the list-reading rows linked into it as members 13,585; the gen-1
+;; builder chain13 baked from the five merged lanes 29,537 — which is why that builder ran out of the 2 GiB slab (32,768
+;; pages) analyzing core.vs' first half, its backtrace vs-analyze -> vs-analyze-list -> vs-analyze-macro-call ->
+;; lookup-macro -> builtin-macro-name? -> builtin-macro-names -> -form-into -> -acc-onto. With this `cond`: 4,785.
+;; The rows are `builtin-macro-names`' rows, in its order; test-xfail/reader-analyzer/macro_table_test.vs pins every name
+;; of that list answered here and by `lookup-macro`, so a name added to the list and not here is a red test.
+(defn builtin-macro-name? [name]
+  (cond
+    (-val-eq name "->") true                     (-val-eq name "->>") true
+    (-val-eq name "as->") true                   (-val-eq name "some->") true
+    (-val-eq name "some->>") true                (-val-eq name "cond->") true
+    (-val-eq name "cond->>") true                (-val-eq name "when") true
+    (-val-eq name "when-not") true               (-val-eq name "when-let") true
+    (-val-eq name "lazy-seq") true               (-val-eq name "lazy-cat") true
+    (-val-eq name "delay") true                  (-val-eq name "when-first") true
+    (-val-eq name "when-some") true              (-val-eq name "if-not") true
+    (-val-eq name "if-let") true                 (-val-eq name "if-some") true
+    (-val-eq name "cond") true                   (-val-eq name "condp") true
+    (-val-eq name "case") true                   (-val-eq name "and") true
+    (-val-eq name "or") true                     (-val-eq name "defn") true
+    (-val-eq name "defn-") true                  (-val-eq name "defonce") true
+    (-val-eq name "doto") true                   (-val-eq name "dotimes") true
+    (-val-eq name "assert") true                 (-val-eq name "declare") true
+    (-val-eq name "bound-fn") true               (-val-eq name "binding") true
+    (-val-eq name "with-redefs") true            (-val-eq name "with-bindings") true
+    (-val-eq name "dosync") true                 (-val-eq name "sync") true
+    (-val-eq name "io!") true                    (-val-eq name "with-local-vars") true
+    (-val-eq name "with-in-str") true            (-val-eq name "time") true
+    (-val-eq name "async") true                  (-val-eq name "no-fuse") true
+    (-val-eq name "auto-explain") true           (-val-eq name "comment") true
+    (-val-eq name "for") true                    (-val-eq name "doseq") true
+    (-val-eq name "defmulti") true               (-val-eq name "defmethod") true
+    (-val-eq name "defrecord") true              (-val-eq name "extend-protocol") true
+    (-val-eq name "in") true                     (-val-eq name "future") true
+    (-val-eq name "spawn") true                  (-val-eq name "pmap") true
+    (-val-eq name "pmap-sync") true              (-val-eq name "with-out-str") true
+    (-val-eq name "with-precision") true         (-val-eq name "+>") true
+    (-val-eq name "+>>") true                    (-val-eq name "x>") true
+    (-val-eq name "x>>") true                    (-val-eq name "=>") true
+    (-val-eq name "=>>") true                    (-val-eq name "auto>>") true
+    (-val-eq name "auto>") true                  (-val-eq name "auto-par>>") true
+    (-val-eq name "auto-walk") true              (-val-eq name "auto-defn") true
+    (-val-eq name "auto-ns") true                (-val-eq name "deftest") true
+    (-val-eq name "testing") true                (-val-eq name "is") true
+    (-val-eq name "are") true                    (-val-eq name "when-var-exists") true
+    (-val-eq name "with-open") true              (-val-eq name "while") true
+    (-val-eq name "clojure.template/do-template") true (-val-eq name "clojure.repl/doc") true
+    (-val-eq name "clojure.repl/dir") true       (-val-eq name "clojure.repl/source") true
+    (-val-eq name "clojure.pprint/with-pprint-dispatch") true (-val-eq name "clojure.pprint/pp") true
+    (-val-eq name "clojure.pprint/formatter") true (-val-eq name "clojure.pprint/formatter-out") true
+    (-val-eq name "memfn") true                  (-val-eq name "pvalues") true
+    (-val-eq name "areduce") true                (-val-eq name "amap") true
+    (-val-eq name "defstruct") true              (-val-eq name "p/thrown?") true
+    (-val-eq name "<") true                      (-val-eq name "<=") true
+    (-val-eq name ">") true                      (-val-eq name ">=") true
+    (-val-eq name "=") true                      (-val-eq name "not=") true
+    (-val-eq name "w/deflayout") true
+    :else false))
+
+;; THE MACRO EDGE (model-migration Act 3, U3.1): the definition whose body writes a built-in's expansion — the
+;; dependency THE SESSION records for a form that expanded it (vs.analyzer/apply-macro -> rt-macro-edge), as it records
+;; a var the form reads. One row per arm of expand-by-name above, the arm's own expander; an arm that writes its
+;; expansion inline (delay, if-not, if-let, if-some, comment, the pprint three, w/deflayout) names expand-by-name.
+;; Changing which def an arm calls changes its row here in the same edit. A helper an expander calls reaches the
+;; edge through records.py's stamp of a vs.macros dependency: the digest of its closure within vs.macros.
+(defn builtin-expander [name]
+  (cond
+    (-val-eq name "->")                  "vs.macros/thread-first-core"
+    (-val-eq name "->>")                 "vs.macros/thread-last-core"
+    (-val-eq name "as->")                "vs.macros/as-thread-core"
+    (-val-eq name "some->")              "vs.macros/some-chain"
+    (-val-eq name "some->>")             "vs.macros/some-chain"
+    (-val-eq name "cond->")              "vs.macros/cond-thread-chain"
+    (-val-eq name "cond->>")             "vs.macros/cond-thread-chain"
+    (-val-eq name "when")                "vs.macros/when-core"
+    (-val-eq name "when-not")            "vs.macros/when-not-core"
+    (-val-eq name "when-let")            "vs.macros/when-let-core"
+    (-val-eq name "lazy-seq")            "vs.macros/lazy-seq-core"
+    (-val-eq name "lazy-cat")            "vs.macros/lazy-cat-core"
+    (-val-eq name "delay")               "vs.macros/expand-by-name"
+    (-val-eq name "when-first")          "vs.macros/when-first-core"
+    (-val-eq name "when-some")           "vs.macros/when-some-core"
+    (-val-eq name "if-not")              "vs.macros/expand-by-name"
+    (-val-eq name "if-let")              "vs.macros/expand-by-name"
+    (-val-eq name "if-some")             "vs.macros/expand-by-name"
+    (-val-eq name "cond")                "vs.macros/cond-core"
+    (-val-eq name "condp")               "vs.macros/condp-core"
+    (-val-eq name "case")                "vs.macros/case-core"
+    (-val-eq name "and")                 "vs.macros/and-core"
+    (-val-eq name "or")                  "vs.macros/or-core"
+    (-val-eq name "defn")                "vs.macros/defn-core"
+    (-val-eq name "defn-")               "vs.macros/defn-core"
+    (-val-eq name "defonce")             "vs.macros/expand-defonce"
+    (-val-eq name "doto")                "vs.macros/doto-core"
+    (-val-eq name "dotimes")             "vs.macros/dotimes-core"
+    (-val-eq name "assert")              "vs.macros/expand-assert"
+    (-val-eq name "declare")             "vs.macros/declare-core"
+    (-val-eq name "bound-fn")            "vs.macros/bound-fn-core"
+    (-val-eq name "binding")             "vs.macros/binding-core"
+    (-val-eq name "with-redefs")         "vs.macros/with-redefs-core"
+    (-val-eq name "with-bindings")       "vs.macros/with-bindings-core"
+    (-val-eq name "dosync")              "vs.macros/sync-core"
+    (-val-eq name "sync")                "vs.macros/sync-core"
+    (-val-eq name "io!")                 "vs.macros/io-core"
+    (-val-eq name "with-local-vars")     "vs.macros/with-local-vars-core"
+    (-val-eq name "with-in-str")         "vs.macros/with-in-str-core"
+    (-val-eq name "time")                "vs.macros/expand-time"
+    (-val-eq name "async")               "vs.macros/async-core"
+    (-val-eq name "no-fuse")             "vs.macros/expand-no-fuse"
+    (-val-eq name "auto-explain")        "vs.macros/expand-auto-explain"
+    (-val-eq name "comment")             "vs.macros/expand-by-name"
+    (-val-eq name "for")                 "vs.macros/expand-for"
+    (-val-eq name "doseq")               "vs.macros/doseq-core"
+    (-val-eq name "defmulti")            "vs.macros/expand-defmulti"
+    (-val-eq name "defmethod")           "vs.macros/defmethod-core"
+    (-val-eq name "defrecord")           "vs.macros/defrecord-core"
+    (-val-eq name "extend-protocol")     "vs.macros/extend-protocol-core"
+    (-val-eq name "in")                  "vs.macros/in-core"
+    (-val-eq name "future")              "vs.macros/future-core"
+    (-val-eq name "spawn")               "vs.macros/spawn-core"
+    (-val-eq name "pmap")                "vs.macros/expand-pmap"
+    (-val-eq name "pmap-sync")           "vs.macros/expand-pmap-sync"
+    (-val-eq name "with-out-str")        "vs.macros/with-out-str-core"
+    (-val-eq name "with-precision")      "vs.macros/with-precision-core"
+    (-val-eq name "+>")                  "vs.macros/path-thread"
+    (-val-eq name "+>>")                 "vs.macros/path-thread"
+    (-val-eq name "x>")                  "vs.macros/fused-thread-first"
+    (-val-eq name "x>>")                 "vs.macros/path-thread"
+    (-val-eq name "=>")                  "vs.macros/fused-thread-first"
+    (-val-eq name "=>>")                 "vs.macros/path-thread"
+    (-val-eq name "auto>>")              "vs.macros/expand-auto-thread-last"
+    (-val-eq name "auto>")               "vs.macros/expand-auto-thread-first"
+    (-val-eq name "auto-par>>")          "vs.macros/expand-auto-par-thread-last"
+    (-val-eq name "auto-walk")           "vs.macros/expand-auto-walk"
+    (-val-eq name "auto-defn")           "vs.macros/expand-auto-defn"
+    (-val-eq name "auto-ns")             "vs.macros/expand-auto-ns"
+    (-val-eq name "deftest")             "vs.macros/deftest-core"
+    (-val-eq name "testing")             "vs.macros/testing-core"
+    (-val-eq name "is")                  "vs.macros/expand-is"
+    (-val-eq name "are")                 "vs.macros/are-core"
+    (-val-eq name "when-var-exists")     "vs.macros/when-var-exists-core"
+    (-val-eq name "with-open")           "vs.macros/with-open-core"
+    (-val-eq name "while")               "vs.macros/while-core"
+    (-val-eq name "clojure.template/do-template") "vs.macros/do-template-core"
+    (-val-eq name "clojure.repl/doc")    "vs.macros/carried-repl-core"
+    (-val-eq name "clojure.repl/dir")    "vs.macros/carried-repl-core"
+    (-val-eq name "clojure.repl/source") "vs.macros/carried-repl-core"
+    (-val-eq name "clojure.pprint/with-pprint-dispatch") "vs.macros/with-pprint-dispatch-core"
+    (-val-eq name "clojure.pprint/pp")   "vs.macros/expand-by-name"
+    (-val-eq name "clojure.pprint/formatter") "vs.macros/expand-by-name"
+    (-val-eq name "clojure.pprint/formatter-out") "vs.macros/expand-by-name"
+    (-val-eq name "memfn")               "vs.macros/memfn-core"
+    (-val-eq name "pvalues")             "vs.macros/pvalues-core"
+    (-val-eq name "areduce")             "vs.macros/areduce-core"
+    (-val-eq name "amap")                "vs.macros/amap-core"
+    (-val-eq name "defstruct")           "vs.macros/defstruct-core"
+    (-val-eq name "p/thrown?")           "vs.macros/m08-thrown-body"
+    (-val-eq name "<")                   "vs.macros/compare-core"
+    (-val-eq name "<=")                  "vs.macros/compare-core"
+    (-val-eq name ">")                   "vs.macros/compare-core"
+    (-val-eq name ">=")                  "vs.macros/compare-core"
+    (-val-eq name "=")                   "vs.macros/compare-core"
+    (-val-eq name "not=")                "vs.macros/compare-core"
+    (-val-eq name "w/deflayout")         "vs.macros/expand-by-name"
+    :else nil))
+
+(defn builtin-macro-form? [name form]
+  (if (-cmp-name? name)
+    (let [n (- (vs.form-runtime/formCount form) 1)]
+      (if (-val-eq n 2) false (if (-val-eq n 0) false true)))
+    true))
+
+;; ── UP1 FINISH unit 1: clojure.core's while · memfn · pvalues · defstruct, Clojure 1.12's expansions ──
+;; (while test body…) → (loop [] (when test body… (recur)))
+(defn while-core [test body]
+  (-list3 (-sym "loop") (-vec0)
+    (-make-list (-acc-push (-acc-into (-acc2 (-sym "when") test) body) (-list1 (-sym "recur"))))))
+;; UP1 FINISH unit 7: clojure.core's areduce and amap, Clojure 1.12's expansions —
+;; (areduce a idx ret init expr) → (let [a__ a l__ (alength a__)] (loop [idx 0 ret init] (if (< idx l__) (recur (inc idx) expr) ret)))
+;; (amap a idx ret expr) → (let [a__ a l__ (alength a__) ret (aclone a__)] (loop [idx 0] (if (< idx l__) (do (aset ret idx expr) (recur (inc idx))) ret)))
+(defn areduce-core [a]
+  (let [arr (tmp-sym "areduce_a__" 0) l (tmp-sym "areduce_l__" 0)
+        idx (-fnth a 1) ret (-fnth a 2)]
+    (-list3 (-sym "let") (-vec4 arr (-fnth a 0) l (-list2 (-core-sym "alength") arr))
+      (-list3 (-sym "loop") (-vec4 idx 0 ret (-fnth a 3))
+        (-list4 (-sym "if") (-list3 (-sym "<") idx l)
+          (-list3 (-sym "recur") (-list2 (-sym "inc") idx) (-fnth a 4))
+          ret)))))
+(defn amap-core [a]
+  (let [arr (tmp-sym "amap_a__" 0) l (tmp-sym "amap_l__" 0)
+        idx (-fnth a 1) ret (-fnth a 2)]
+    (-list3 (-sym "let") (-vec6 arr (-fnth a 0) l (-list2 (-core-sym "alength") arr) ret (-list2 (-core-sym "aclone") arr))
+      (-list3 (-sym "loop") (-vec2 idx 0)
+        (-list4 (-sym "if") (-list3 (-sym "<") idx l)
+          (-list3 (-sym "do") (-list4 (-core-sym "aset") ret idx (-fnth a 3)) (-list2 (-sym "recur") (-list2 (-sym "inc") idx)))
+          ret)))))
+;; (memfn name args…) → (fn [target args…] (.name target args…)) — Clojure's (. target (name args…)), spelled as the
+;; method call the analyzer lowers
+(defn memfn-core [name args]
+  (let [t (tmp-sym "memfn_target__" 0)]
+    (-list3 (-sym "fn") (-make-vector (-acc-into (-acc1 t) args))
+      (-make-list (-acc-into (-acc2 (-sym (str "." (reader-symbol-name name))) t) args)))))
+;; (pvalues e…) → (pcalls (fn [] e) …)
+(defn pvalues-core [exprs]
+  (let [n (vs.form-runtime/formCount exprs)]
+    (loop [i 0 acc (-acc1 (-core-sym "pcalls"))]
+      (if (< i n)
+        (recur (+ i 1) (-acc-push acc (-list3 (-sym "fn") (-vec0) (-fnth exprs i))))
+        (-make-list acc)))))
+;; (defstruct name keys…) → (def name (create-struct keys…))
+(defn defstruct-core [name ks]
+  (-list3 (-sym "def") name (-make-list (-acc-into (-acc1 (-sym "create-struct")) ks))))
+
+;; (with-open [x init …] body…) → (let [x init] (try (with-open […] body…) (finally (.close x)))), Clojure's expansion
+;; (no bindings: (do body…)). Outside a `vs.` namespace `(.close x)` is the Java lowering's (vs.interop/invoke x
+;; "close"), so a shim's registered "close" runs (UP1 A6, test/up1-conformance/A6-CONTRACT.md §5).
+(defn with-open-core [bindings body]
+  (let [n (vs.form-runtime/formCount bindings)]
+    (if (< n 2)
+      (-make-list (-form-into (-vec1 (-sym "do")) body))
+      (let [x (-fnth bindings 0)]
+        (-list3 (-sym "let") (-vec2 x (-fnth bindings 1))
+          (-list3 (-sym "try")
+            (if (> n 2)
+              (-make-list (-form-into (-vec2 (-sym "with-open") (-make-vector (-acc-from bindings 2))) body))
+              (-make-list (-form-into (-vec1 (-sym "do")) body)))
+            (-list2 (-sym "finally") (-list2 (-sym ".close") x))))))))
+
+;; ══ JAVA METHOD BLOCKS — deftype / defrecord / reify (UP1 A6d unit 3, test/up1-conformance/A6-CONTRACT.md §5) ══════
+;; A type's block whose symbol names a class — Object, a java.lang default, an import, a dotted a.b.C — and is no
+;; protocol of the program is a JAVA block (the analyzer decides: vs.analyzer/java-block-class). Its methods register
+;; with vs.interop under their Java names, so `(.m t)` dispatches, `(instance? I t)` sees the interface and `str` reads a
+;; toString (vs.interop/java-str, the analyzer's java-core-name). A protocol block stays extend-type's, as before.
+
+;; {"m" (fn [this …] body…) …} — a map literal of the method specs `impls` (a FORM of (m [this …] body…) /
+;; (m ([this] …) ([this a] …)) specs, one per name: -leg-field-impls merged them)
+(defn- -java-methods-map [impls]
+  (let [n (vs.form-runtime/formCount impls)]
+    (loop [i 0 acc (-acc0)]
+      (if (< i n)
+        (let [spec (-fnth impls i)]
+          (recur (+ i 1)
+                 (if (vs.form-runtime/isList spec)
+                   (-acc-push (-acc-push acc (reader-symbol-name (-fnth spec 0)))
+                              (-make-list (-acc-into (-acc1 (-sym "fn")) (-tail-of spec 1))))
+                   acc)))
+        (-make-map acc)))))
+
+;; (deftype T [f …] …) with Java blocks, the type registered:
+;;   (vs.interop/register-class! "<ns>.<T>" {:super "java.lang.Object" :interfaces ["<iface>" …]
+;;                                          :methods {"m" (fn [this …] …) …}})
+;; `ifaces` the Java blocks' classes but java.lang.Object, `specs` every method spec of the type — the protocol blocks'
+;; too: on the JVM a protocol method is a method of the type, `(.area sq)` — each body seeing the fields bare
+;; `mut` the ^:mutable fields held in cells (G3): -leg-field-impls* binds them as <f>--vs-cell, the analyzer
+;; reading/writing through the cell, so (set! f v) persists on the instance
+(defn expand-java-type-leg [cls ifaces fields specs mut]
+  (let [impls (-leg-field-impls* (-leg-field-names fields) mut specs)]
+    (-list3 (vs.reader-host/sym "register-class!" "vs.interop") cls
+      (-make-map (-acc6 (-kw "super") "java.lang.Object"
+                        (-kw "interfaces") (-make-vector (-acc-into (-acc0) ifaces))
+                        (-kw "methods") (-java-methods-map impls))))))
+
+;; a delegate spec (m [this & a__] (apply (get (get this :vs-reify) "m") this a__)): the method a reify object carries
+(defn- -reify-delegate [m]
+  (let [this (-sym "this") a (-sym "a__")]
+    (-list3 (-sym m) (-vec3 this (-sym "&") a)
+      (-list4 (-sym "apply") (-list3 (-core-sym "get") (-list3 (-core-sym "get") this (-kw "vs-reify")) m) this a))))
+
+;; (reify B (m [this …] body…) …) — `key` the site's type key "<ns>/reify__<k>", `cls` its class "<ns>.reify__<k>",
+;; `pitems` the protocol blocks as written (symbols and specs), `ifaces` the Java blocks' classes but java.lang.Object,
+;; `specs` every method spec, `java?` whether a Java block is there →
+;;   (let [reify__o {:vs-type key :vs-reify {"m" (fn [this …] body…) …}}]       ;; the object carries its closures
+;;     (do (swap! P (fn [r__] (assoc r__ "m" (assoc (get r__ "m") key <delegate>)))) …)   ;; per protocol method
+;;     (when-not (vs.interop/known-class? cls)                                         ;; with a Java block, once
+;;       (vs.interop/register-class! cls {:super "java.lang.Object" :interfaces [...] :methods {"m" <delegate> …}}))
+;;     reify__o)
+;; A delegate reads the object's own fn, so every reify object keeps its own closure: a reify made in a fn over its
+;; locals answers with its own.
+(defn expand-reify-leg [key cls pitems ifaces specs java?]
+  (let [o     (-sym "reify__o")
+        impls (-leg-field-impls (-vec0) specs)
+        n     (vs.form-runtime/formCount impls)
+        np    (vs.form-runtime/formCount pitems)
+        dpi   (loop [i 0 acc (-acc0)]                    ;; the protocol blocks, each spec its delegate
+                (if (< i np)
+                  (let [x (-fnth pitems i)]
+                    (recur (+ i 1) (-acc-push acc (if (vs.form-runtime/isList x) (-reify-delegate (reader-symbol-name (-fnth x 0))) x))))
+                  (-make-vector acc)))
+        dms   (loop [i 0 acc (-acc0)]                    ;; every method, its delegate as a Java method
+                (if (< i n)
+                  (recur (+ i 1) (-acc-push acc (-reify-delegate (reader-symbol-name (-fnth (-fnth impls i) 0)))))
+                  (-make-vector acc)))
+        body  (-acc2 (-sym "let") (-vec2 o (-make-map (-acc4 (-kw "vs-type") key (-kw "vs-reify") (-java-methods-map impls)))))
+        body  (if (> np 0)
+                (-acc-push body (expand-extend-type-leg key (-make-list (-acc-into (-acc2 (-sym "extend-type") (-sym "_")) dpi))))
+                body)
+        body  (if java?
+                (-acc-push body
+                  (-list3 (-sym "when-not") (-list2 (vs.reader-host/sym "known-class?" "vs.interop") cls)
+                    (-list3 (vs.reader-host/sym "register-class!" "vs.interop") cls
+                      (-make-map (-acc6 (-kw "super") "java.lang.Object"
+                                        (-kw "interfaces") (-make-vector (-acc-into (-acc0) ifaces))
+                                        (-kw "methods") (-java-methods-map dms))))))
+                body)]
+    (-make-list (-acc-push body o))))
+;; ══ CLJS HOST BLOCKS — deftype / reify in the CLJS dialect (CLJSJ, docs/cljs-compat/design.md §6.4) ══════════════════
+;; A CLJS type's block `Object` or a cljs.core protocol (ICounted, IDeref …) is a HOST block (the analyzer decides:
+;; vs.analyzer/cljs-host-block?). Its methods register on the type's class with vs.cljs — receiver first, under their
+;; written names ("pop", "-count") — so `(.pop b)` (vs.cljs/invoke), `(count b)` (vs.cljs/count* reads "-count") and
+;; `@r` (vs.cljs/deref* reads "-deref") reach them. A program protocol block stays extend-type's, as before.
+
+;; (vs.cljs/register-type! "<ns>.<T>" {"m" (fn [this …] body…) …}) — a CLJS deftype's host block methods `specs`, each
+;; body seeing the fields bare (`mut`'s through their cells)
+(defn expand-cljs-type-leg [cls fields mut specs]
+  (-list3 (vs.reader-host/sym "register-type!" "vs.cljs") cls
+          (-java-methods-map (-leg-field-impls* (-leg-field-names fields) mut specs))))
+
+;; (deftype T [f …] …) with ^:mutable fields or host blocks: `pform` the deftype of its program protocol blocks, `hspecs`
+;; its host blocks' method specs, `mut` its ^:mutable fields' names →
+;;   (do <expand-deftype-leg* of pform, mut held in cells> (vs.cljs/register-type! "<ns>.<T>" {…}))
+(defn expand-cljs-deftype-leg [qname tname cls pform hspecs mut]
+  (let [dt (expand-deftype-leg* qname tname pform mut)]
+    (if (> (vs.form-runtime/formCount hspecs) 0)
+      (-list3 (-sym "do") dt (expand-cljs-type-leg cls (-fnth pform 2) mut hspecs))
+      dt)))
+
+;; (reify …) with a host block: expand-reify-leg's object (it carries its closures) and protocol delegates, and the host
+;; blocks' delegates registered once on the site's class `cls` —
+;;   (let [reify__o {:vs-type key :vs-reify {"m" (fn [this …] …) …}}]
+;;     <the program protocols' delegates, as expand-reify-leg>
+;;     (when-not (vs.cljs/known-class? cls) (vs.cljs/register-type! cls {"-deref" <delegate> …}))
+;;     reify__o)
+;; `pitems` the program protocol blocks as written, `specs` every method spec, `hspecs` the host blocks' specs
+(defn expand-cljs-reify-leg [key cls pitems specs hspecs]
+  (let [o      (-sym "reify__o")
+        impls  (-leg-field-impls (-vec0) specs)
+        himpls (-leg-field-impls (-vec0) hspecs)
+        np     (vs.form-runtime/formCount pitems)
+        nh     (vs.form-runtime/formCount himpls)
+        dpi    (loop [i 0 acc (-acc0)]
+                 (if (< i np)
+                   (let [x (-fnth pitems i)]
+                     (recur (+ i 1) (-acc-push acc (if (vs.form-runtime/isList x) (-reify-delegate (reader-symbol-name (-fnth x 0))) x))))
+                   (-make-vector acc)))
+        dhs    (loop [i 0 acc (-acc0)]
+                 (if (< i nh)
+                   (recur (+ i 1) (-acc-push acc (-reify-delegate (reader-symbol-name (-fnth (-fnth himpls i) 0)))))
+                   (-make-vector acc)))
+        body   (-acc2 (-sym "let") (-vec2 o (-make-map (-acc4 (-kw "vs-type") key (-kw "vs-reify") (-java-methods-map impls)))))
+        body   (if (> np 0)
+                 (-acc-push body (expand-extend-type-leg key (-make-list (-acc-into (-acc2 (-sym "extend-type") (-sym "_")) dpi))))
+                 body)
+        body   (if (> nh 0)
+                 (-acc-push body
+                   (-list3 (-sym "when-not") (-list2 (vs.reader-host/sym "known-class?" "vs.cljs") cls)
+                     (-list3 (vs.reader-host/sym "register-type!" "vs.cljs") cls (-java-methods-map dhs))))
+                 body)]
+    (-make-list (-acc-push body o))))

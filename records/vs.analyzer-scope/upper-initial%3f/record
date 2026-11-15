@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer-scope/upper-initial?
+source src/vs/analyzer_scope.vs
+span sha256:a3dcd4d72615efb95845ead2b3756a213e1980cc9430652dcdcd9cdb1d45f097 125
+module fn fn.wasm sha256:3ae5abfd569bff4ae77f766ae8b25273b0f06cda42434504ae5b3a83bf7cf632 690 kind=1
+leaf fn 0 "vs.analyzer-scope/char-code-at-0"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "less-or-equal"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

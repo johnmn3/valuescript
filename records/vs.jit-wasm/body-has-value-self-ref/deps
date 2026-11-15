@@ -1,0 +1,5 @@
+nil?
+vs.jit-wasm/ir-get
+vs.jit-wasm/w7i-self-slot
+vs.jit-wasm/w7i-val-ref?
+vs.macros/defn-core

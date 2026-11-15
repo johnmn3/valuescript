@@ -1,0 +1,16 @@
+quote-array?
+quote-finite?
+quote-keyword-or-symbol?
+quote-nilish?
+quote-not-object?
+vs.ir/__vs-qBigintMarker
+vs.ir/__vs-qFloatMarker
+vs.ir/__vs-qIsBigint
+vs.ir/__vs-qIsTaggedFloat
+vs.ir/__vs-qNumMarker
+vs.ir/js-number?
+vs.ir/map-form
+vs.ir/quote-coll-tag
+vs.ir/quote-coll-wrap
+vs.macros/cond-core
+vs.macros/defn-core

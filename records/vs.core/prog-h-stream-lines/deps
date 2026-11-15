@@ -1,0 +1,5 @@
+vs.core/lazy-seq*
+vs.core/prog--cons
+vs.core/prog-h-read-line
+vs.core/rt-nil?
+vs.macros/defn-core

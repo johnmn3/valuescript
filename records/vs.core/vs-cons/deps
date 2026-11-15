@@ -1,0 +1,7 @@
+=
+vs.core/cons-cell
+vs.core/lazy-cell-cons
+vs.core/lazy-tag
+vs.core/vs-seq
+vs.macros/defn-core
+vs.macros/or-core

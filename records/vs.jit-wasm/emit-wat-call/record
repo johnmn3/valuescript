@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/emit-wat-call
+source src/vs/jit_wasm.vs
+span sha256:9c7454874f712b2ba4ea8c7a2b36539ef5dd6acc355656fe4731e96ef214b8d4 85
+module fn fn.wasm sha256:6d408bafde1e419ba96170af8d46cde73c2108476d90f37c8593d1f50f756cbf 409 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-empty"
+leaf fn 1 "vs.jit-wasm/w3-emit-call"
+leaf fn 2 "\x02:emitted"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,32 @@
+vs-record 1
+name vs.core/prog--descendants--1
+source src/vs/core.vs
+span sha256:909f31b06f2c138c787dc8334c9970ed88ede4ce9185f67d32d66239dd29248a 81
+module fn fn.wasm sha256:d8b605814b0a3bbf1e10e04f8eba43c03354899a6ac969acf2dabaefda55c260 1540 kind=1
+leaf fn 0 " vs-hierarchy-atom"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-map0"
+leaf fn 4 "\x02:parents"
+leaf fn 5 "vs.core/rt-passoc"
+leaf fn 6 "\x02:descendants"
+leaf fn 7 "\x02:ancestors"
+leaf fn 8 "vs.core/rt-atom-new"
+leaf fn 9 "vs.core/rt-var-put-absent!"
+leaf fn 10 "vs.core/deref"
+leaf fn 11 "vs.core/rt-map?"
+leaf fn 12 "vs.core/rt-sorted?"
+leaf fn 13 "\x02:vs-type"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "vs.core/-c2-get3"
+leaf fn 16 "java.lang.Class"
+leaf fn 17 "values-equal"
+leaf fn 18 "java.lang.UnsupportedOperationException"
+leaf fn 19 "Can't get descendants of classes"
+leaf fn 20 "vs.core/prog-h-throwable"
+leaf fn 21 "throw-error"
+leaf fn 22 "vs.core/prog--seq"
+inline vs.core/prog--descendants--2
+inline vs.core/prog-h-hier-global
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# t-edit — T-edit end to end on the C embedder (dynamic-link-abi.md §8): edit a form → compile in THE SESSION → load →
+# call, each edit ONE `ecall` request to a resident vs-embed, timed by `date` on this side of the pipe.
+#   vs/term/hosts/c/t-edit <workdir> [<builder.wasm>] [<builder.cwasm>]
+# The workdir is the session's preopen (its m<k>.wasm land there); it is emptied first. The first request warms the
+# session (the image's own start runs before its first read); the edits after it are the measurement. Each edit is a
+# new body of one def, so the session's per-definition cache misses and the form compiles. Rows go to
+# <workdir>/t-edit.rows; one line per edit on stdout: `EDIT <n> <ET start> <ms> <R row>`. VS_EMBED_HOST=node runs the
+# JS embedder instead of the C one.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+REPO="$(cd "$HERE/../../../.." && pwd)"
+W="$1"
+B="${2:-$REPO/vs/src/vs/kernel/wasm/valuescript.wasm}"
+C="${3:-$W.cwasm}"
+mkdir -p "$W"
+find "$W" -mindepth 1 -maxdepth 1 -name 'm*.wasm' -delete
+ROWS="$W/t-edit.rows"
+: > "$ROWS"
+# VS_EMBED_HOST=node measures the JS embedder (vs/term/hosts/node/vs-load-node.mjs) over the same requests and rows
+if [ "${VS_EMBED_HOST:-c}" = node ]; then
+  coproc EMB { exec node --no-warnings "$REPO/vs/term/hosts/node/vs-load-node.mjs" --dir "$W::/" "$B" session session.vs 2>>"$W/t-edit.err"; }
+else
+  coproc EMB { exec "$HERE/vs-embed" --cwasm "$C" --dir "$W::/" "$B" session session.vs 2>>"$W/t-edit.err"; }
+fi
+send() {   # <op> <id> <payload>
+  local n
+  n=$(printf '%s' "$3" | wc -c)
+  printf '%s %d %d\n%s' "$1" "$2" "$n" "$3" >&"${EMB[1]}"
+}
+wait_done() {   # <id> -> the request's R row (or its X row) in $GOT
+  GOT=-
+  local l
+  while IFS= read -r l <&"${EMB[0]}"; do
+    printf '%s\n' "$l" >> "$ROWS"
+    case "$l" in
+      "R $1 "*|"X $1 "*) GOT="$l" ;;
+      "D $1 "*" ecall") return 0 ;;
+    esac
+  done
+  return 1
+}
+send ecall 1 $'1 11\n(defn te [x] x)'
+wait_done 1
+echo "WARM $(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET') $GOT"
+BODIES=('(defn te [x] (do x))' '(defn te [x] (let [y x] y))' '(defn te [y] y)' '(defn te [x] (let [a x b a] b))'
+        '(defn te [x] x)' '(defn te [x] [x x])' '(defn te [x] [x [x 1]])')
+i=2
+for body in "${BODIES[@]}"; do
+  t0=$(date +%s%N)
+  et=$(TZ=America/New_York date '+%I:%M:%S.%N %p ET' | sed 's/\(\.[0-9]\{3\}\)[0-9]*/\1/')
+  send ecall $i "1 $((1000 + i))"$'\n'"$body"
+  wait_done $i
+  t1=$(date +%s%N)
+  echo "EDIT $i $et $(( (t1 - t0) / 1000000 )) ms  $GOT  $body"
+  i=$((i + 1))
+done
+# the last edit's record from a second thread: spawn (its store instantiates every loaded record at start), then call
+k=$(printf '%s' "$GOT" | cut -d' ' -f4)
+wait_any() {   # <id> <tag-suffix>
+  local l
+  while IFS= read -r l <&"${EMB[0]}"; do
+    printf '%s\n' "$l" >> "$ROWS"
+    case "$l" in "R $1 "*|"X $1 "*) GOT="$l" ;; "D $1 "*" $2") return 0 ;; esac
+  done
+}
+send spawn $i ''
+wait_any $i spawn
+i=$((i + 1))
+send xcall $i "1 $k 4242"
+wait_any $i xcall
+echo "THREAD1 record $k: $GOT"
+i=$((i + 1))
+send quit $i ''
+while IFS= read -r l <&"${EMB[0]}"; do printf '%s\n' "$l" >> "$ROWS"; done
+wait "${EMB_PID:-}" 2>/dev/null || true

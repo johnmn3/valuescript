@@ -1,0 +1,1 @@
+{"description":"The repo root declares type:module; this adapter is CommonJS so it stays dependency-free and runnable with a bare node --expose-gc.","name":"membench-adapter-node","private":true,"type":"commonjs"}

@@ -1,0 +1,24 @@
+vs-record 1
+name vs.jit-wasm/w6-emit-fn-call-method
+source src/vs/jit_wasm.vs
+span sha256:6e58c9a85e036db6c923470af48482ede7d29bc892044181e49c0a0354cd2db6 672
+module fn fn.wasm sha256:18334825e67f72e7b06e66338d56d84b7e3698c77ff653ea2ff8316076732776 2201 kind=1
+leaf fn 0 "vs.jit-wasm/-ir-node-block?"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/-ir-slab-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 7 "target"
+leaf fn 8 "vs.jit-wasm/ir-get"
+leaf fn 9 "vs.jit-wasm/wcall-fi"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-call"
+inline vs.jit-wasm/interop-arg
+inline vs.jit-wasm/interop-argc
+inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/w6-call-pure?
+inline vs.jit-wasm/w6-emit-host-operand
+inline vs.jit-wasm/w6-mt-host
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

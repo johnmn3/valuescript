@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/vs-lay-size
+source src/vs/analyzer.vs
+span sha256:23a2d811b3e8f9f1e2c1aa4ba67c378dc68a0367a5111591b76f9bfa1802249c 213
+module fn fn.wasm sha256:efaf2c4b714eee33367a79c3724f6e5f0ad4c6a33c6eac324ba667a909b1445b 1505 kind=1
+leaf fn 0 "u8"
+leaf fn 1 "values-equal"
+leaf fn 2 "s8"
+leaf fn 3 "bool"
+leaf fn 4 "u16"
+leaf fn 5 "s16"
+leaf fn 6 "u32"
+leaf fn 7 "s32"
+leaf fn 8 "i32"
+leaf fn 9 "f32"
+leaf fn 10 "ptr"
+leaf fn 11 "f64"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

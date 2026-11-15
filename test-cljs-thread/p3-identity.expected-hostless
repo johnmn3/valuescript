@@ -1,0 +1,7 @@
+main [:core 0]
+in-thread :p3-identity/renderer
+in-worker-same true
+in-worker-pos false
+watch-thread :p3-identity/renderer
+watch-worker-eq-in true
+future-ctx :core

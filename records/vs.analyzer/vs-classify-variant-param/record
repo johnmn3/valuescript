@@ -1,0 +1,46 @@
+vs-record 1
+name vs.analyzer/vs-classify-variant-param
+source src/vs/analyzer.vs
+span sha256:cd793c6773ac6460dfe8d617f5da4ec95e0ec9aaa9468489c1c1a0c1963a23f9 1154
+module fn fn.wasm sha256:33acc6870b6a26f2ca7b0bf83cf47ab27979d042d5cbd19de687e87b537add1e 2148 kind=1
+module clo-df1de7e84a9300df clo-df1de7e84a9300df.wasm sha256:a20ea2647ed7ea7cf4055eb202da72787e0e67713e36709e75bfabdcc76a6ec9 1539 kind=1 cid=clo-df1de7e84a9300df capc=0 argc=1
+module clo-697a993c7ec84d30 clo-697a993c7ec84d30.wasm sha256:3da43ac4a312be6c4b4cd4d8f19eec003563e99e52dbc6554f193a2d2c655e5b 1046 kind=1 cid=clo-697a993c7ec84d30 capc=0 argc=1
+leaf fn 0 "vs.analyzer/wit-type-or-bare"
+leaf fn 1 "void"
+leaf fn 2 "vs.analyzer/accumulator-1"
+leaf fn 3 "vs.analyzer/wit-kind"
+leaf fn 4 "prim"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/wit-name"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "ref"
+leaf fn 9 "vs.analyzer/type-def-find"
+leaf fn 10 "variant"
+leaf fn 11 "vs.analyzer/wit-cases"
+leaf fn 12 "clo-df1de7e84a9300df"
+leaf fn 13 "vs.analyzer/accumulator-every?"
+leaf fn 14 "clo-697a993c7ec84d30"
+leaf fn 15 "vs.analyzer/accumulator-map"
+leaf fn 16 "vs.analyzer/accumulator-3"
+leaf fn 17 "other"
+leaf clo-df1de7e84a9300df 0 "vs.analyzer/wit-payload"
+leaf clo-df1de7e84a9300df 1 "vs.analyzer/wit-kind"
+leaf clo-df1de7e84a9300df 2 "prim"
+leaf clo-df1de7e84a9300df 3 "values-equal"
+leaf clo-df1de7e84a9300df 4 "vs.analyzer/wit-name"
+leaf clo-df1de7e84a9300df 5 "string"
+leaf clo-697a993c7ec84d30 0 "vs.analyzer/wit-payload"
+leaf clo-697a993c7ec84d30 1 "case"
+leaf clo-697a993c7ec84d30 2 "vs.analyzer/wit-name"
+leaf clo-697a993c7ec84d30 3 "void"
+leaf clo-697a993c7ec84d30 4 "vs.analyzer/accumulator-1"
+leaf clo-697a993c7ec84d30 5 "vs.analyzer/wit-kind"
+leaf clo-697a993c7ec84d30 6 "prim"
+leaf clo-697a993c7ec84d30 7 "values-equal"
+leaf clo-697a993c7ec84d30 8 "string"
+leaf clo-697a993c7ec84d30 9 "vs.analyzer/accumulator-2"
+leaf clo-697a993c7ec84d30 10 "vs.analyzer/accumulator-3"
+inline vs.analyzer/vs-is-wit-primitive
+inline vs.analyzer/vs-is-wit-string
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

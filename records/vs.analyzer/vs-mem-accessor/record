@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/vs-mem-accessor
+source src/vs/analyzer.vs
+span sha256:719b8d9df294ea3f1892faeb10f79d9d91f5e089b5b1917965c8e25017b07bdf 447
+module fn fn.wasm sha256:55765fdf2277c20d99428ed0bcbc7dc280e105db117179d6e57acd9bf227d651 2032 kind=1
+leaf fn 0 "mem-read-u8"
+leaf fn 1 "values-equal"
+leaf fn 2 "2d"
+leaf fn 3 "mem-read-s8"
+leaf fn 4 "2c"
+leaf fn 5 "mem-read-u16"
+leaf fn 6 "2f"
+leaf fn 7 "mem-read-s16"
+leaf fn 8 "2e"
+leaf fn 9 "mem-read-i32"
+leaf fn 10 "28"
+leaf fn 11 "mem-read-s32"
+leaf fn 12 "mem-read-f32"
+leaf fn 13 "2a"
+leaf fn 14 "mem-read-f64"
+leaf fn 15 "2b"
+leaf fn 16 "mem-write-u8!"
+leaf fn 17 "3a"
+leaf fn 18 "mem-write-u16!"
+leaf fn 19 "3b"
+leaf fn 20 "mem-write-i32!"
+leaf fn 21 "36"
+leaf fn 22 "mem-write-f32!"
+leaf fn 23 "38"
+leaf fn 24 "mem-write-f64!"
+leaf fn 25 "39"
+leaf fn 26 "mem-size"
+leaf fn 27 "3f"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

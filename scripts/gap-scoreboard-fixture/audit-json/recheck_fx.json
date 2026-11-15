@@ -1,0 +1,17 @@
+{
+ "subsystem": "fixture fx",
+ "verdicts": [
+  {
+   "id": "FX-02",
+   "auditor_verdict": "wrong",
+   "recheck": "downgrade",
+   "corrected_verdict": "partial (the body is right in source; the test cannot pass on the committed builder)"
+  },
+  {
+   "id": "FX-03",
+   "auditor_verdict": "wrong",
+   "recheck": "agree"
+  }
+ ],
+ "missed": []
+}

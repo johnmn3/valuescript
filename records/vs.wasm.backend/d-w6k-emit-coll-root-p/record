@@ -1,0 +1,22 @@
+vs-record 1
+name vs.wasm.backend/d-w6k-emit-coll-root-p
+source src/vs/wasm/backend.vs
+span sha256:8c9a02e935c79db78f8e90d8258d286f0634bb9358a41a43e98ac4c671da0f4e 357
+module fn fn.wasm sha256:f21c78a9c02eccdae28ccfa2c180eba64d14ede706fa8f9d1ffec84b83efb575 2414 kind=1
+leaf fn 0 "\x01wasm\x00bit-or"
+leaf fn 1 "\x01wasm\x00="
+leaf fn 2 "\x01wasm\x00i32-load"
+leaf fn 3 "vs.compiler-utils/form-nth"
+leaf fn 4 "vs.jit-wasm/w6k-scratch"
+leaf fn 5 "l"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "less-than"
+leaf fn 11 "values-equal"
+leaf fn 12 "\x01wasm\x00bit-xor"
+leaf fn 13 "vs.compiler-utils/dsl-list3"
+inline vs.wasm.backend/d-w6k-emit-lo-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

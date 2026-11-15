@@ -1,0 +1,15 @@
++
+<
+aget
+alength
+js/Array.isArray
+nil?
+vs.core/coll-node-first
+vs.core/concat-dispatch
+vs.core/cons-cell
+vs.core/cons-rest
+vs.core/finite-rep?
+vs.core/vs-seq
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

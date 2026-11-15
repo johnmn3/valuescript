@@ -1,0 +1,34 @@
+.DS_Store
+test-results/
+node_modules/
+.nrepl-port
+*.log
+build/
+# Re-include the build-deploy CLI surface under src/vs/build/ — the
+# `build/` rule above would otherwise mask it (same pairing the parent
+# repo's .gitignore carries).
+!/src/vs/build/
+# Eve mmap atom domain files (created by tests/runtime)
+*.slab[0-6]
+*.slab[0-5].bm
+*.root
+*.rmap
+.vscache/
+.vscache-bootstrap.log
+# ValueScript git-dep cache created by loader / dep tests at runtime.
+.valuescript/
+test/tour-output/
+k7-ref/
+# Debris from src_papercuts_test (see the parent repo's .gitignore note).
+/test_p6*.js
+# a scratch directory for progress notes.
+.work/
+# Agent-generated probe artifacts at repo root (ephemeral).
+/probe_*
+/phase_*_live.log
+# vs src tests (test/vs/src_*_test.vs, watcher_test.vs): their scratch projects, when `vs test` runs here.
+/.vs-src-test/
+
+# python bytecode (the mesh harness, vs/wasm-threads/tests/run.py, imports async_futures.py)
+__pycache__/
+.gen-row

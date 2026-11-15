@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-install
+source src/vs/jit_wasm.vs
+span sha256:6c69a5cbaf5d73beacd94f67508cc9b74f684e5eb87e9e03aee4083a6ed55b8f 344
+module fn fn.wasm sha256:611ba0a650d28396ccd082de9c81239ebc32f291fedbf494ea2a3dc4409de9a7 2497 kind=1
+leaf fn 0 "params"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "greater-than"
+leaf fn 4 "less-or-equal"
+leaf fn 5 "vs.jit-wasm/contains-recur"
+leaf fn 6 "body"
+leaf fn 7 "vs.jit-wasm/w5-guard-scan"
+leaf fn 8 "vs.jit-wasm/w5-str-scan"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.jit-wasm/w5-guard-try"
+inline vs.jit-wasm/w5-guard-params
+inline vs.jit-wasm/w5-guard-sparams
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

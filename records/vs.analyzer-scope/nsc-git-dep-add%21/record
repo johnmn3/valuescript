@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer-scope/nsc-git-dep-add!
+source src/vs/analyzer_scope.vs
+span sha256:75f05918c9ac373a9096cd8c5afe0a0df71397b7dca5c0902c19fc706d8d5d41 399
+module fn fn.wasm sha256:563dc2e6b96f326983e3f445ba287111a44a565878e87e5d65c0ff1689099604 3711 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 ""
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer-scope/-FORM-LIST-TK"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.analyzer-scope/frame-create"
+leaf fn 9 "vs.analyzer-scope/-map-put"
+leaf fn 10 "vs.analyzer-scope/register-refers"
+leaf fn 11 "vs.core/rt-drop-own"
+inline vs.analyzer-scope/-list-append-off
+inline vs.analyzer-scope/-nsmod-head!
+inline vs.analyzer-scope/-nsmod-tail
+inline vs.analyzer-scope/-nx
+inline vs.analyzer-scope/-truthy-str?
+inline vs.analyzer-scope/nsc-add-alias!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

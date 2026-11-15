@@ -1,0 +1,8 @@
+=
+vs.core/prog--<--2
+vs.core/prog--<=--2
+vs.core/prog--=
+vs.core/prog-->--2
+vs.core/prog-->=--2
+vs.core/rt-truthy?
+vs.macros/defn-core

@@ -1,0 +1,13 @@
++
+<
+>=
+conj
+count
+form-count
+form-nth
+nil?
+nth
+reader-keyword?
+vs.analyzer-scope/quoted-form
+vs.analyzer/ns-op-spec-names
+vs.macros/defn-core

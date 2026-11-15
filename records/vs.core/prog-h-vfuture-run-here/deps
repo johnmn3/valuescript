@@ -1,0 +1,7 @@
+vs.core/prog-h-vfuture-new
+vs.core/prog-h-vfuture-settle!
+vs.core/rt-nil
+vs.core/rt-thrown-value
+vs.core/rt-thrown?
+vs.core/rt-try0
+vs.macros/defn-core

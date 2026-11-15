@@ -1,0 +1,11 @@
+== fn
+vs-pos 1 relative
+345 2 1 44 1 71 vs.macros/path-thread
+386 2 -11 44 -11 58
+398 2 1 44 1 71 vs.macros/path-thread
+419 2 -29 65 -29 83 vs.macros/-val-eq
+425 2 1 44 1 71 vs.macros/path-thread
+519 2 -14 18 -14 47
+525 2 -27 14 -27 37 vs.macros/-val-eq
+529 2 1 44 1 71 vs.macros/path-thread
+531 0 0 0 0 0

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer-scope/nsc-resolve-refer
+source src/vs/analyzer_scope.vs
+span sha256:233fca986409ec3fecbf67188fcad25e91d91c284c30ccbb291cd23c843d0446 83
+module fn fn.wasm sha256:e453aa61fd7cda5df9a30e90e74bffcf92bcb79730211cab46c84437040a3f91 1439 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "values-equal"
+leaf fn 5 "identity"
+inline vs.analyzer-scope/-map-get-str
+inline vs.analyzer-scope/-nx
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

@@ -1,0 +1,8 @@
+rust adapter DHAT validation — 2026-10-25T05:21:17+00:00 — box: htch-runtime — valgrind-3.22.0 — rustc 1.99.1 (58cf8f9c3 2026-10-13)
+dhat-a: alloc_delta=16000000 live_delta=16000000 sink=370368
+Total:     16,003,728 bytes in 14 blocks
+At t-gmax: 16,001,572 bytes in 4 blocks
+At t-end:  548 bytes in 2 blocks
+adapter figure for pattern A: one 16,000,000 B backing allocation (plus runtime bookkeeping); DHAT also counts process startup
+dhat total bytes=16003728 vs pattern 16000000 -> delta 3728 B, err 0.0233% (bar 2%: runtime+loader noise)
+DHAT_VALIDATION=PASS

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/prog--concat--0
+source src/vs/core.vs
+span sha256:ea6f4e76e86f14e68b6c00af29680a29e034a5168c3b3db907ded3060f6ed99b 54
+module fn fn.wasm sha256:ef48151d12952645bbfc785aebda7b8f3c881bc16cdcea04dd3750da406b75ff 411 kind=1
+module clo-8c7490b8002ef34a clo-8c7490b8002ef34a.wasm sha256:44aeaf39ef2bdd74330a0041bcfddeed7dd8f90479d7cfd385de85454ce987c9 343 kind=1 cid=clo-8c7490b8002ef34a capc=0 argc=0
+leaf fn 0 "clo-8c7490b8002ef34a"
+leaf fn 1 "vs.core/lazy-seq*"
+leaf clo-8c7490b8002ef34a 0 "vs.core/rt-nil"
+layout none
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w3-root-host-call?
+source src/vs/jit_wasm.vs
+span sha256:9c307f749b2dc8f6908a3b5deab497163441a8c95f9531f91df7cdf2b5342983 209
+module fn fn.wasm sha256:652170263859ae2119ce89d344bbff09fe6b2928d1233311618c52177a41c338 886 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-u5-core-name"
+leaf fn 2 "args"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "vs.jit-wasm/ir-count"
+leaf fn 5 "vs.jit-wasm/w3-call-intrinsic?"
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-call-argc
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

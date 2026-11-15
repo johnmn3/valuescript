@@ -1,0 +1,5 @@
+vs.core/prog-h-shape-sig
+vs.core/prog-h-struct-install!
+vs.core/prog-h-type-note!
+vs.core/rt-shape-register
+vs.macros/defn-core

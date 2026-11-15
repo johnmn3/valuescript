@@ -1,0 +1,18 @@
+== fn
+vs-pos 1 relative
+339 2 2 7 2 26 vs.core/prog-h-vfuture?
+647 2 -4 26 -4 51 vs.core/prog-h-vfuture-thunk
+649 2 -6 37 -6 45
+653 2 -4 26 -4 51 vs.core/prog-h-vfuture-thunk
+654 2 4 9 4 19
+743 2 4 5 4 87
+745 2 4 23 4 50
+759 2 4 20 4 60
+771 2 4 5 4 87
+772 2 4 61 4 86 vs.core/prog-h-future-failed?
+1082 2 -2 15 -2 50
+1104 2 -8 11 -8 25
+1111 2 4 61 4 86 vs.core/prog-h-future-failed?
+1117 2 4 5 4 87
+1118 2 -4 26 -4 51 vs.core/prog-h-vfuture-thunk
+1119 0 0 0 0 0

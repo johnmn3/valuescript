@@ -1,0 +1,8 @@
+>=
+form-count
+form-list?
+form-nth
+form-vector?
+inc
+vs.macros/and-core
+vs.macros/defn-core

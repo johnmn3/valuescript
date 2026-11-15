@@ -1,0 +1,11 @@
+vs-record 1
+name vs.wasm.encode/head
+source src/vs/wasm/encode.vs
+span sha256:d9b4e037f7562705f1fe45662d860e75f21bbf6e8ad76e3ea466605cf3388007 60
+module fn fn.wasm sha256:ffc778a42f5bc821c9f42acacc91c52ee4ec729d2080f33c452435500d268dac 590 kind=1
+leaf fn 0 "vs.compiler-utils/dsl-form?"
+leaf fn 1 "vs.compiler-utils/form-count"
+leaf fn 2 "vs.form-runtime/formNth"
+inline vs.wasm.encode/fnth-or
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

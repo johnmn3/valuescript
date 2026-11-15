@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/lu-rw-recur
+source src/vs/analyzer.vs
+span sha256:f51059753c4581e71c17a5a405a2b7a7d8eca387cac8300e3992bc0a044831b2 1017
+module fn fn.wasm sha256:f2a2c22c3191af4d41a8b8c129a24c850805fc0e7f1e03dcdcb989128365e6b7 5401 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/lu-has-recur?"
+leaf fn 3 "greater-than"
+leaf fn 4 "js-nth"
+leaf fn 5 "recur"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "js-length"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "assoc"
+leaf fn 11 "conj"
+leaf fn 12 "dissoc"
+leaf fn 13 "disj"
+leaf fn 14 "pop"
+leaf fn 15 "rt-supersede"
+leaf fn 16 "vs.core"
+leaf fn 17 "vs.reader-host/sym"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "vs.analyzer/lu-rw-recur"
+inline vs.analyzer/accumulator-1
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/lu-hn
+inline vs.analyzer/lu-sup-op?
+inline vs.analyzer/lu-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

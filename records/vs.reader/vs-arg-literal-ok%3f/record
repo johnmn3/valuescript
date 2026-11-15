@@ -1,0 +1,22 @@
+vs-record 1
+name vs.reader/vs-arg-literal-ok?
+source src/vs/reader.vs
+span sha256:b2ccff75787687a5841b23850489b287f1937fb2959040ff124b2fed317382b4 473
+module fn fn.wasm sha256:1222a9f01d4ab941003b699bd5adefcf5b9d8e8e7e2954c48f0c96027a92c702 1984 kind=1
+leaf fn 0 "count"
+leaf fn 1 "%"
+leaf fn 2 "values-equal"
+leaf fn 3 "%&"
+leaf fn 4 "subs"
+leaf fn 5 "0"
+leaf fn 6 "1"
+leaf fn 7 "2"
+leaf fn 8 "3"
+leaf fn 9 "4"
+leaf fn 10 "5"
+leaf fn 11 "6"
+leaf fn 12 "7"
+leaf fn 13 "8"
+leaf fn 14 "9"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

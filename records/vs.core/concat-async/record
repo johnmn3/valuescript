@@ -1,0 +1,24 @@
+vs-record 1
+name vs.core/concat-async
+source src/vs/core.vs
+span sha256:22c341642bbb00b2e9b9e33cda74ceda7ca8db76c658cc047d76411869be4d97 229
+module fn fn.wasm sha256:ab92a011c2cb17603d269d06ba2eeea0cd6b48c987975168908cbf28b771d106 730 kind=1
+module clo-717e42fe038ddf0e clo-717e42fe038ddf0e.wasm sha256:fa9e93fe5b9cc8b2dad83f5df9b7fbea1071977d9d7f7bdb98e75c65a132c8a5 356 kind=1 cid=clo-717e42fe038ddf0e capc=1 argc=0
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-map0"
+leaf fn 2 "\x02:it"
+leaf fn 3 "vs.core/rt-passoc"
+leaf fn 4 "vs.core/rt-atom-new"
+leaf fn 5 "identity"
+leaf fn 6 "vs.core/rt-atom-peek"
+leaf fn 7 "\x02:a"
+leaf fn 8 "vs.core/rt-atom-write!"
+leaf fn 9 "\x02:k"
+leaf fn 10 "\x02:s"
+leaf fn 11 "clo-717e42fe038ddf0e"
+leaf fn 12 "vs.core/make-async-iterator"
+leaf clo-717e42fe038ddf0e 0 "vs.core/concat-async-step"
+inline vs.core/async-st
+inline vs.core/async-st-put!
+layout none
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

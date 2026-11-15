@@ -1,0 +1,4 @@
+aget
+bit-or
+nil?
+vs.macros/defn-core

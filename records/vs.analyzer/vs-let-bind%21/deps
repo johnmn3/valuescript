@@ -1,0 +1,5 @@
+deref
+reset!
+vs.analyzer/rtail
+vs.analyzer/vs-let-bind0!
+vs.macros/defn-core

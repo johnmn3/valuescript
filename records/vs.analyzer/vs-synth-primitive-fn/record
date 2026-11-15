@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/vs-synth-primitive-fn
+source src/vs/analyzer.vs
+span sha256:7a323358d4d65423d86402d35280011cf1ede5589cc11a5cededf384af49aadd 538
+module fn fn.wasm sha256:e18ae938fd94a664aff56afa0162d79493d42c7fb22c84a2b7b18f53d3b120f5 919 kind=1
+leaf fn 0 "vs.analyzer/wit-params"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "a"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/accumulator-push"
+leaf fn 6 "wasm-call"
+leaf fn 7 "vs.analyzer/wit-name"
+leaf fn 8 "vs.analyzer/accumulator-3"
+leaf fn 9 "vs.analyzer/__vs-jsConcat"
+leaf fn 10 "defn"
+leaf fn 11 "vs.analyzer/accumulator-4"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

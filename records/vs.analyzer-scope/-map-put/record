@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer-scope/-map-put
+source src/vs/analyzer_scope.vs
+span sha256:1c02050003b1e7d0ffa5c72f619ec21c3b9345990e368d140d026cafc3b2b459 573
+module fn fn.wasm sha256:28b83d985c11e17b5acd80984a7f08dbd014b7533e0f72875c5d96dbd29b9af9 3124 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "identity"
+leaf fn 2 "vs.analyzer-scope/-FORM-MAP-TK"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.analyzer-scope/frame-create"
+inline vs.analyzer-scope/-map-index
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

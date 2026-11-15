@@ -1,0 +1,9 @@
+=
+not
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w7i-self-local?
+vs.jit-wasm/w9e-arity-fields
+vs.jit-wasm/w9e-none?
+vs.macros/defn-core

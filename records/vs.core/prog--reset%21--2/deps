@@ -1,0 +1,4 @@
+vs.core/prog-h-state-aset
+vs.core/rt-atom-mark!
+vs.core/rt-atom-peek
+vs.macros/defn-core

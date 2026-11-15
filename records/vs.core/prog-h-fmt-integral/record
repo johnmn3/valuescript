@@ -1,0 +1,38 @@
+vs-record 1
+name vs.core/prog-h-fmt-integral
+source src/vs/core.vs
+span sha256:d55af2618aa76bcc33c793d642cec232a5a59dcdb6478dd66c57897f0614fb3f 795
+module fn fn.wasm sha256:b29976acd1d8410289a09a3c70bc687a3accb6482fe293ab8038ea0c879a174b 4491 kind=1
+leaf fn 0 "less-than"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/prog--bit-and--2"
+leaf fn 3 "("
+leaf fn 4 "-"
+leaf fn 5 "+"
+leaf fn 6 " "
+leaf fn 7 ""
+leaf fn 8 "0"
+leaf fn 9 "vs.core/rt-floor-div"
+leaf fn 10 "0123456789abcdef"
+leaf fn 11 "vs.core/rt-ssub"
+leaf fn 12 "vs.core/rt-scat"
+leaf fn 13 "vs.core/prog-h-fmt-big-dec"
+leaf fn 14 "vs.core/prog-h-fmt-magnitude"
+leaf fn 15 ")"
+leaf fn 16 "vs.core/prog-h-fmt-justify"
+leaf fn 17 "vs.core/prog-h-fmt-bad-flag"
+leaf fn 18 "vs.core/prog-h-fmt-bits64"
+leaf fn 19 "0X"
+leaf fn 20 "0x"
+leaf fn 21 "vs.core/rt-strlen"
+leaf fn 22 "identity"
+leaf fn 23 "clojure.string/upper-case"
+inline vs.core/prog-h-fmt-adjw
+inline vs.core/prog-h-fmt-dec
+inline vs.core/prog-h-fmt-has?
+inline vs.core/prog-h-fmt-lead
+inline vs.core/prog-h-fmt-rep
+inline vs.core/prog-h-fmt-trail
+inline vs.core/prog-h-fmt-upper
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

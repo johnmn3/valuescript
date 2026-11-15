@@ -1,0 +1,4 @@
+vs.core/prog--vector--2
+vs.core/prog-h-par-place
+vs.core/prog-h-place-swap!
+vs.macros/defn-core

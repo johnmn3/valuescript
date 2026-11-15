@@ -1,0 +1,15 @@
+vs-record 1
+name vs.wasm.encode/klet-dedup
+source src/vs/wasm/encode.vs
+span sha256:8a08b50a420ec8d941b28ff309df886e7ad940903f32d5c52a6484a21c00540b 451
+module fn fn.wasm sha256:df5c3165ad41ac4ff9e4cfd4f95c80774c6a09c3889de30509ed27349e5f7ae9 934 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
+leaf fn 1 "vs.compiler-utils/dsl-list0"
+leaf fn 2 "vs.compiler-utils/acc"
+leaf fn 3 "vs.compiler-utils/acc-list"
+leaf fn 4 "vs.compiler-utils/form-nth"
+leaf fn 5 "vs.compiler-utils/form-index-of"
+leaf fn 6 "vs.compiler-utils/form-conj"
+leaf fn 7 "vs.compiler-utils/acc+"
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

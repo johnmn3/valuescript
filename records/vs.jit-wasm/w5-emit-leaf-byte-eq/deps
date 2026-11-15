@@ -1,0 +1,15 @@
+vs.jit.wasm-builder/i32-add
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-ge-s
+vs.jit.wasm-builder/i32-load
+vs.jit.wasm-builder/i32-load8-u
+vs.jit.wasm-builder/i32-ne
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/local-set
+vs.jit.wasm-builder/wasm-buffer-block
+vs.jit.wasm-builder/wasm-buffer-br
+vs.jit.wasm-builder/wasm-buffer-br-if
+vs.jit.wasm-builder/wasm-buffer-byte
+vs.jit.wasm-builder/wasm-buffer-end
+vs.jit.wasm-builder/wasm-buffer-loop
+vs.macros/defn-core

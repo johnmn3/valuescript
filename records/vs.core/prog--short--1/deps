@@ -1,0 +1,11 @@
+<
+>
+vs.core/prog-h-cast-num
+vs.core/prog-h-jnum-str
+vs.core/prog-h-throwable
+vs.core/rt-ch-code
+vs.core/rt-char?
+vs.core/rt-nan?
+vs.core/rt-scat
+vs.core/rt-trunc
+vs.macros/defn-core

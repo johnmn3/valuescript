@@ -1,0 +1,8 @@
+=
+not
+vs.jit-wasm/-wsrn
+vs.jit-wasm/ir-get
+vs.jit-wasm/w7i-scalar-op?
+vs.jit-wasm/w7i-tail-after-slash
+vs.macros/defn-core
+vs.macros/or-core

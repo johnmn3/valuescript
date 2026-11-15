@@ -1,0 +1,58 @@
+vs-record 1
+name vs.core/prog-h-fmt-hashcode
+source src/vs/core.vs
+span sha256:299ccb815454d5bcee7357f1024dbfd6294679bf90430afe21f76bdafbac2562 1671
+module fn fn.wasm sha256:0209ad21dd70a200d666124294e8026254e72663e67ee092879334a985489398 6311 kind=1
+leaf fn 0 "vs.core/rt-nil?"
+leaf fn 1 "vs.core/rt-raw?"
+leaf fn 2 "vs.core/rt-str?"
+leaf fn 3 "vs.core/rt-sym?"
+leaf fn 4 "vs.core/rt-kw?"
+leaf fn 5 "vs.core/prog-h-fmt-str-hash32"
+leaf fn 6 "vs.core/rt-char?"
+leaf fn 7 "vs.core/rt-ch-code"
+leaf fn 8 "vs.core/rt-bool?"
+leaf fn 9 "vs.core/rt-num?"
+leaf fn 10 "vs.core/rt-nkind"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.core/prog-h-fmt-double-hash"
+leaf fn 13 "vs.core/prog-h-fmt-bigint-hash"
+leaf fn 14 "vs.core/num-numerator"
+leaf fn 15 "vs.core/num-neg?"
+leaf fn 16 "vs.core/num-subp"
+leaf fn 17 "vs.core/prog-h-fmt-mag-hash"
+leaf fn 18 "vs.core/prog--bit-or--2"
+leaf fn 19 "vs.core/num-denominator"
+leaf fn 20 "vs.core/prog--bit-xor--2"
+leaf fn 21 "vs.core/prog-h-fmt-bigdec-hash"
+leaf fn 22 "vs.core/num-ushr"
+leaf fn 23 "vs.core/num-band"
+leaf fn 24 "vs.core/prog--namespace--1"
+leaf fn 25 "vs.core/prog--name--1"
+leaf fn 26 "vs.core/prog--bit-shift-left--2"
+leaf fn 27 "vs.core/prog--bit-shift-right--2"
+leaf fn 28 "vs.core/rt-map?"
+leaf fn 29 "vs.core/rt-set?"
+leaf fn 30 "vs.core/prog--seq"
+leaf fn 31 "vs.core/prog--next"
+leaf fn 32 "vs.core/prog--first"
+leaf fn 33 "vs.core/prog-h-fmt-hashcode"
+leaf fn 34 "vs.core/rt-nil"
+leaf fn 35 "vs.core/prog--nth--3"
+leaf fn 36 "vs.core/rt-arr-kind"
+leaf fn 37 "vs.core/rt-kvec?"
+leaf fn 38 "vs.core/rt-vecform?"
+leaf fn 39 "vs.core/rt-acc?"
+leaf fn 40 "vs.core/rt-seqview?"
+leaf fn 41 "vs.core/rt-klist?"
+leaf fn 42 "vs.core/rt-lazy?"
+leaf fn 43 "vs.core/prog-h-str1"
+inline vs.core/prog--sequential?--1
+inline vs.core/prog--str--1
+inline vs.core/prog--string?--1
+inline vs.core/prog-h-fmt-i32
+inline vs.core/prog-h-fmt-long-hash
+inline vs.core/prog-h-fmt-ratio-hash
+inline vs.core/prog-h-fmt-sym-hash
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

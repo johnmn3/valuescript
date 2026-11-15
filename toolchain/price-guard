@@ -1,0 +1,25 @@
+# price-guard — THE TWO-TIMES STOP, sourced by the by-form drivers (byform-link, byform-land) as their first
+# act: `. "$VS/toolchain/price-guard"; price_guard <leg> "$0" "$@"`. It re-runs the driver under `timeout` at twice the
+# leg's ledger price (prices.tsv beside this file; a decimal row's limit rounds up to the next whole second) and, past
+# it, kills the driver's whole process group and prints
+#   STOP <leg>: ran <s>s, past 2x its ledger price (<price> s, vs/toolchain/prices.tsv) — killed. …
+# on stderr and in vs/.work/price-stops.log, then exits 124. A leg twice its measured price is a diagnosis to make (what
+# is slow, and why), never a run to repeat or a bound to raise: the ledger moves only with a new receipt.
+# The ledger is read from beside this file, never from the environment.
+price_guard() {
+  local leg="$1" self="$2"; shift 2
+  [ "${VS_PRICE_GUARD:-}" = "$leg" ] && return 0
+  local here ledger price limit began rc line
+  here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; ledger="$here/prices.tsv"
+  price=$(awk -F'\t' -v l="$leg" '$1 == l { print $2 }' "$ledger" 2>/dev/null)
+  case "$price" in ''|*[!0-9.]*|.*|*.|*.*.*) echo "FATAL price-guard: no price for '$leg' in $ledger" >&2; exit 1 ;; esac
+  limit=$(awk -v p="$price" 'BEGIN { l = 2 * p; i = int(l); if (l > i) i = i + 1; print i }'); began=$(date +%s)
+  VS_PRICE_GUARD="$leg" timeout -k 30 "$limit" bash "$self" "$@"; rc=$?
+  if [ "$rc" = 124 ] || [ "$rc" = 137 ]; then
+    line="STOP $leg: ran $(( $(date +%s) - began ))s, past 2x its ledger price ($price s, vs/toolchain/prices.tsv) — killed. A diagnosis to make, not a run to repeat. ($(TZ=America/New_York date '+%Y-%m-%d %I:%M:%S %p ET'))"
+    echo "$line" >&2
+    mkdir -p "$here/../.work" 2>/dev/null && echo "$line" >> "$here/../.work/price-stops.log"
+    exit 124
+  fi
+  exit "$rc"
+}

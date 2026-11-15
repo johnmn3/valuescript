@@ -1,0 +1,43 @@
+vs-record 1
+name vs.core/prog-h-conj-seqv
+source src/vs/core.vs
+span sha256:1649577acb08476801b458c35027656b8f144269c11f556e616c679c2d0a11da 1927
+module fn fn.wasm sha256:f9b3e674b40011c7e822afebb321c459d7080a5ea1b2708681adcc7b48ca86aa 3919 kind=1
+leaf fn 0 "vs.core/rt-seqview?"
+leaf fn 1 "vs.core/rt-seq-from-raw"
+leaf fn 2 "vs.core/rt-cons-mark!"
+leaf fn 3 "vs.core/rt-seqkind"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/rt-accnew"
+leaf fn 6 "vs.core/rt-accpush"
+leaf fn 7 "vs.core/rt-nil?"
+leaf fn 8 "vs.core/rt-items"
+leaf fn 9 "vs.core/rt-lix"
+leaf fn 10 "vs.core/rt-seqn"
+leaf fn 11 "vs.core/rt-seqat"
+leaf fn 12 "vs.core/rt-seq-from"
+leaf fn 13 "vs.core/rt-list0"
+leaf fn 14 "vs.core/rt-lconj"
+leaf fn 15 "vs.core/prog--cons"
+leaf fn 16 "vs.core/rt-kroot?"
+leaf fn 17 "vs.core/rt-ktag"
+leaf fn 18 "vs.core/rt-vconj"
+leaf fn 19 "vs.core/rt-lconj-carry"
+leaf fn 20 "vs.core/rt-acclist"
+leaf fn 21 "vs.core/rt-set?"
+leaf fn 22 "vs.core/rt-set-assoc"
+leaf fn 23 "vs.core/rt-map-assoc"
+leaf fn 24 "java.lang.IllegalArgumentException"
+leaf fn 25 "Vector arg to map conj must be a pair"
+leaf fn 26 "vs.core/prog-h-throwable"
+leaf fn 27 "throw-error"
+leaf fn 28 "vs.core/rt-map?"
+leaf fn 29 "vs.core/prog--merge--2"
+leaf fn 30 "vs.core/prog-h-map-conj-seq"
+leaf fn 31 "java.lang.ClassCastException"
+leaf fn 32 "conj: not a collection: "
+leaf fn 33 "vs.core/rt-jstype"
+leaf fn 34 "vs.core/prog--str--2"
+inline vs.core/prog-h-cat
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

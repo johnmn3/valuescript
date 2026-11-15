@@ -1,0 +1,15 @@
++
+<
+>=
+nil?
+reader-symbol-name
+reader-symbol?
+vs.form-runtime/formCount
+vs.macros/-coll-form?
+vs.macros/-defined?
+vs.macros/-fnth
+vs.macros/-re-tag
+vs.macros/-vec0
+vs.macros/arr-push
+vs.macros/defn-core
+vs.macros/m08-row-index

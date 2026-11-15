@@ -1,0 +1,4 @@
+vs.core/prog-h-exc-tostring
+vs.core/prog-h-throwable
+vs.core/rt-passoc
+vs.macros/defn-core

@@ -1,0 +1,4 @@
+nil?
+vs.jit-wasm/-ir-args
+vs.jit-wasm/ir-count
+vs.macros/defn-core

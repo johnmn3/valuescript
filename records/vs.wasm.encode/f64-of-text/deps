@@ -1,0 +1,15 @@
+*
+-
+=
+>
+count
+js-string?
+not
+subs
+vs.core/rt-str-byte-at
+vs.jit.wasm-builder/wasm-buffer-pow2
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.reader/vs-parse-float
+vs.wasm.encode/hexf-of-text

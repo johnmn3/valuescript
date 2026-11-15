@@ -1,0 +1,9 @@
+vs.core/rt-nil
+vs.core/rt-thrown-value
+vs.core/rt-thrown?
+vs.core/rt-try0
+vs.core/rt-unit-begin
+vs.core/rt-unit-end
+vs.core/task-call
+vs.core/task-report
+vs.macros/defn-core

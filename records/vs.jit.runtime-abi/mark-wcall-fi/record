@@ -1,0 +1,8 @@
+vs-record 1
+name vs.jit.runtime-abi/mark-wcall-fi
+source src/vs/jit/runtime_abi.vs
+span sha256:97300d359f791d7c36fe17eecfdf267656476b6e346e84e2a53b12e8f9796044 102
+module fn fn.wasm sha256:d590db3a71b8a75275b619c1049fe639397afa6017c6d9cad148a6edbd335560 617 kind=1
+leaf fn 0 "_wbSlab"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

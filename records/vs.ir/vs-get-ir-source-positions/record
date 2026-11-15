@@ -1,0 +1,8 @@
+vs-record 1
+name vs.ir/vs-get-ir-source-positions
+source src/vs/ir.vs
+span sha256:5445654ab0f5dc9724548cd40c8143996d7043cc88a71497e727ce935d76a0e9 56
+module fn fn.wasm sha256:24e5a670593125c515ccc8a004020fe5c4e1998db666a285dcc0c6d3b6141d6e 352 kind=1
+leaf fn 0 "vs.ir/__vs-srcPositions"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

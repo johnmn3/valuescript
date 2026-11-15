@@ -1,0 +1,15 @@
+=
+vs.core/num-ubyte
+vs.core/num-uint
+vs.core/num-ulong
+vs.core/num-ushort
+vs.core/prog--double--1
+vs.core/prog-h-arr-num
+vs.core/prog-h-class-name
+vs.core/prog-h-throwable
+vs.core/rt-bool?
+vs.core/rt-char?
+vs.core/rt-f32
+vs.core/rt-scat
+vs.macros/cond-core
+vs.macros/defn-core

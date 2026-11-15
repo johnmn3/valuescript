@@ -1,0 +1,16 @@
++
+<
+bit-or
+inc
+number?
+vs.jit-wasm/-cid-byte
+vs.jit-wasm/-cid-i32
+vs.jit-wasm/-ir-node-block?
+vs.jit-wasm/-u37-form-block?
+vs.jit-wasm/-u37-hash-flat-node
+vs.jit-wasm/-u37-ref-other
+vs.jit-wasm/frame-count
+vs.jit-wasm/frame-slot-int
+vs.jit-wasm/frame-slot-offset
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,29 @@
+vs-record 1
+name vs.wasm.backend/d-w6-emit-guarded-node-i32-read
+source src/vs/wasm/backend.vs
+span sha256:08e47b4767cd248d83e39e324b5dfa15f3e11af993716187ae51912298443107 557
+module fn fn.wasm sha256:50793581d2d9f2e6bee7c71981bafb5979f46001f447be290b18d859d2fefffd 1696 kind=1
+leaf fn 0 "vs.wasm.backend/d-host-operand-c"
+leaf fn 1 "\x01wasm\x00if"
+leaf fn 2 "\x02:-"
+leaf fn 3 "\x02:i32"
+leaf fn 4 "\x01wasm\x00="
+leaf fn 5 "values-equal"
+leaf fn 6 "\x01wasm\x00i32-load"
+leaf fn 7 "vs.compiler-utils/dsl-list2"
+leaf fn 8 "\x02:offset"
+leaf fn 9 "vs.compiler-utils/dsl-list4"
+leaf fn 10 "vs.compiler-utils/dsl-list3"
+leaf fn 11 "vs.compiler-utils/dsl-list6"
+leaf fn 12 "\x01wasm\x00>=u"
+leaf fn 13 "\x01wasm\x00*"
+leaf fn 14 "\x01wasm\x00memory-size"
+leaf fn 15 "vs.compiler-utils/dsl-list1"
+leaf fn 16 "greater-or-equal"
+leaf fn 17 "less-than"
+leaf fn 18 "\x01wasm\x00bit-xor"
+inline vs.wasm.backend/d-host-operand
+inline vs.wasm.backend/ld32
+inline vs.wasm.backend/slab-guard-form
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

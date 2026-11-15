@@ -1,0 +1,10 @@
+vs.core/prog-h-misc-form-map
+vs.core/prog-h-misc-form-seq
+vs.core/prog-h-misc-form-set
+vs.core/prog-h-rd-kw
+vs.core/rt-form-tag?
+vs.core/rt-form?
+vs.core/rt-kw-text
+vs.core/rt-kwblk?
+vs.core/rt-raw?
+vs.macros/defn-core

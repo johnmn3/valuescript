@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/param-slot
+source src/vs/jit_wasm.vs
+span sha256:8a269c44cbc77a5db40197724b1c53dec77a4deb93cf7a5a158dd1a38ffd9247 78
+module fn fn.wasm sha256:2c5c1711d747af38026221ca4f2c5cf1e907654ceef2b44bd95ca18dcebe6ddc 482 kind=1
+leaf fn 0 "params"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "slot"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

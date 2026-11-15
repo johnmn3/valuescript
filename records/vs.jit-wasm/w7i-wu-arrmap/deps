@@ -1,0 +1,16 @@
+<
+=
+>=
+nil?
+not
+vs.jit-wasm/-wsrn
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-nth
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w7i-scan-caps
+vs.jit-wasm/w7i-scan-elempos
+vs.jit-wasm/w7i-sole-param-slot
+vs.jit-wasm/w7i-tail-after-slash
+vs.macros/cond-core
+vs.macros/defn-core

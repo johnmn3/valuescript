@@ -1,0 +1,24 @@
+vs-record 1
+name vs.macros/no-match-throw
+source src/vs/macros.vs
+span sha256:79aae064d34a9be512abc4edfbff3681658273b6c3f8eef72b9d0373e06bf677 204
+module fn fn.wasm sha256:f5aa5e24ef321e3ec70dc7b943473ba54d121328864af6a831fffb54327960c8 1940 kind=1
+leaf fn 0 "throw"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "prog-h-throwable"
+leaf fn 3 "vs.core"
+leaf fn 4 "str"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "No matching clause: "
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.form-runtime/formCount"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "java.lang.IllegalArgumentException"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

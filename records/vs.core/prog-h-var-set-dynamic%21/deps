@@ -1,0 +1,3 @@
+vs.core/rt-truthy?
+vs.core/rt-var-flags-swap!
+vs.macros/defn-core

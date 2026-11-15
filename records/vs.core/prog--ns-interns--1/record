@@ -1,0 +1,50 @@
+vs-record 1
+name vs.core/prog--ns-interns--1
+source src/vs/core.vs
+span sha256:398f41545eb0f545b4f9a5b7e24796e73e5ad390940b618529704591e9d385c6 1147
+module fn fn.wasm sha256:093d42bb6bc81f96adc655650d4bc493135d7e3a5c7fe72fe64b7ac827d7d257 3180 kind=1
+leaf fn 0 "vs.core/prog--the-ns--1"
+leaf fn 1 "vs.core/rt-ns-name"
+leaf fn 2 "clojure.core"
+leaf fn 3 "values-equal"
+leaf fn 4 " vs-core-map"
+leaf fn 5 "vs.core/rt-var-find"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/prog-h-core-names"
+leaf fn 8 "vs.core/rt-vcount"
+leaf fn 9 "vs.core/rt-map0"
+leaf fn 10 "vs.core/rt-seqat"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/rt-mksym2"
+leaf fn 13 "vs.core/rt-var-named"
+leaf fn 14 "vs.core/rt-passoc"
+leaf fn 15 "vs.core/rt-var-set!"
+leaf fn 16 "vs.core/prog-h-ns-db"
+leaf fn 17 "nss"
+leaf fn 18 "vs.core/-c2-get3"
+leaf fn 19 "interns"
+leaf fn 20 "vs.core/rt-map?"
+leaf fn 21 "vs.core/rt-items"
+leaf fn 22 "vs.core/rt-state-fcount"
+leaf fn 23 "vs.core/rt-var?"
+leaf fn 24 "vs.core/rt-var-row?"
+leaf fn 25 "vs.core/rt-var-root"
+leaf fn 26 "vs.core/rt-sorted?"
+leaf fn 27 "\x02:vs-type"
+leaf fn 28 "clojure.lang.Var$Unbound"
+leaf fn 29 "vs.core/prog-h-var-local?"
+leaf fn 30 "vs.core/rt-var-name"
+leaf fn 31 "/"
+leaf fn 32 "vs.core/rt-str-find"
+leaf fn 33 "vs.core/rt-var-flags"
+leaf fn 34 "vs.core/prog--bit-and--2"
+leaf fn 35 "vs.core/rt-str?"
+leaf fn 36 "vs.core/rt-scat"
+leaf fn 37 "vs.core/prog--name--1"
+leaf fn 38 "vs.core/rt-map-dissoc"
+inline vs.core/prog-h-core-map
+inline vs.core/prog-h-has-root?
+inline vs.core/prog-h-ns-get
+inline vs.core/prog-h-ns-of
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

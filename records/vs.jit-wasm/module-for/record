@@ -1,0 +1,18 @@
+vs-record 1
+name vs.jit-wasm/module-for
+source src/vs/jit_wasm.vs
+span sha256:d7b7545ce2bb3f3bddaaa12d38bb40538c5a5fa5e253a522af331e51a12b2dce 287
+module fn fn.wasm sha256:61c02ca3e1439730ad9ee14d24103035488a211c01700cc1f4745e9b444331c3 1236 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-u5-core-name"
+leaf fn 2 "args"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "vs.jit-wasm/ir-count"
+leaf fn 5 "vs.jit-wasm/w3-call-intrinsic?"
+leaf fn 6 "vs.jit.runtime-abi/wext-root-module-for"
+leaf fn 7 "vs.jit-wasm/-u41-declare-root?"
+leaf fn 8 "vs.jit.runtime-abi/decl-module-for"
+leaf fn 9 "vs.jit-wasm/w5-module-for"
+inline vs.jit-wasm/w3-root-host-call?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,421 @@
+#!/usr/bin/env bash
+# check-artifact-freshness — is the SHIPPED valuescript.wasm the current records tree's artifact for the CURRENT corpus sources?
+# Bash + python3 (the JSON reads and the verdict) + two compiled .vs tools run by wasmtime: vs/toolchain/manifest.vs
+# (`manifest digests`, the members' source digests) and vs/toolchain/symtab.vs (`symtab verify`, and `symtab seal` in
+# the self-test). Each is compiled once per run (`vs-wasm-leg --cli compile`, the shipped builder) into the run's temp
+# dir; the self-test's runs share one compile. No JavaScript.
+#
+# WHY. An artifact that silently falls behind its sources is the failure this line exists to make visible: the
+# battery prints it on every run. The shipped artifact is made by THE LINK from the checked-in records tree
+# (`records.py linkstream`, then the link's passes ending in `pairlink` over the template cut), and this gate
+# measures that provenance, recorded in the manifest's `generation` block.
+#
+# BY-FORM LANDINGS (2026-10-22): the shipped pair is now produced by-form from the checked-in records tree
+# (vs/records; vs/toolchain/records.py linkstream -> the link's passes; manifest method=by-form). A by-form
+# manifest carries no generation claim, so for it the fixed-point clause reads (2026-10-25, M0: it voted STALE on every by-form landing
+# until then — the verdict tested gen2 == gen3 whatever the method) and this line reads with the by-form reason and the battery prints
+# it, not gated; the binding currency checks are records.py check / verify. The generation readings below apply
+# to pre-flip landings measured at their own rev.
+#
+# WHAT (all at <rev>, content-based — no commit-graph walk is needed, so a shallow clone measures the same):
+#   1. the manifest describes the bytes: its sha256 and size are those of valuescript.wasm at <rev>;
+#   2. the artifact IS a fixed point: generation gen2 == gen3 == the artifact's sha256;
+#   3. no corpus drift, READ FROM THE RECORDS (Act 3 U3.4): the records tree the pair was linked from (vs/records at the
+#      commit that last changed the manifest — the landing) holds one record per definition, each with the span digest of
+#      the form it was compiled from; at <rev>, every such span must still be a top-level form of its source (records.py
+#      split_forms), and every form of a corpus file at <rev> that is neither a form of that file at the landing nor any
+#      record's span is NEW. A changed form names its definition (CHANGED-DEF), a new one its head (NEW-FORM); a comment
+#      or whitespace edit outside every form changes no form and is no drift. A landing with no records tree (before the
+#      by-form flip) is measured the old way: every corpus file hashes to the content the generation compiled;
+#   4. no stale kept member (read as its own clause — the template's kept members are U4.4's to retire, so the line
+#      ARTIFACT-FRESHNESS-RED names which clauses are red): every template member THE LINK kept (a record whose module was dropped, so the
+#      template's body stays) has, at <rev>, the source its body was compiled from: its digest at <rev>
+#      (`manifest digests --code` over the thirteen corpus files at <rev>: the defining form, comments stripped, whitespace
+#      collapsed, a docstring set aside — a docstring is not code) is the `pairDigest` the landing recorded, the frozen
+#      pair's own digest of that member's source (vs1_node.manifest.json `sourceDigests`, vs/toolchain/vs1-freeze). A
+#      member the pair records no digest for (`none`: its body is not the source's) is STALE as soon as THE LINK keeps
+#      it; a name the pair has no member of (`no-pair-body`: the template's body is the bake's stub, compiled from no
+#      source) is named in the rows, not compared. A landing from before the re-freeze records `keptFrom` (a pair
+#      commit) and plain digests: it is measured with plain digests, no rename map;
+#   5. no stale orphan: an orphan is a template member the generation emits NO record for (a deleted defn, or one the
+#      emitter writes nothing for), so its template body stays exactly like a kept member's; it is stale when its
+#      digest at <rev> differs from its pairDigest (as 4).
+#   6. the sidecars (vs/docs/abi.md): valuescript.symtab and valuescript.names at <rev> are
+#      the files the manifest records (sha256), and the sealed table is the artifact's own — `symtab verify`: the
+#      seal names these bytes, and its body is `wasmtime run valuescript.wasm symtab -`, byte for byte. A revision
+#      before Phase 2b records no sidecar: the check is skipped there (`sidecars=none`).
+#   7. the minimal core (vs/docs/abi.md): valuescript-core.wasm at <rev> is the builder's own
+#      core — its manifest (valuescript-core.manifest.json) describes its bytes and names the artifact's sha256 as its
+#      builder, its sidecars are the recorded ones and its sealed table its own (`symtab verify`), and the core
+#      re-derived from the artifact at <rev> (`valuescript.wasm core valuescript.wasm`) is byte-identical, its .names
+#      too. A revision before Phase 5 has no core: the check is skipped there (`core=none`).
+#   A manifest with no `generation` block is a JS-baked cut, not a generation: STALE.
+#
+# OUTPUT (one greppable line — the atlas and the battery read it — plus the per-check rows):
+#   ARTIFACT-FRESHNESS: gen=<sha9> source=<commit9> <date ET> corpus-drift files=<m> defs=<d> kept=<k> kept-changed=<c> orphans-changed=<o> core=<c> sidecars=<s> -> STALE|FRESH
+#   ARTIFACT-FRESHNESS-RED: <each red clause with its count; the kept clause marked U4.4's> | none
+#   (defs= is clause 3's count of changed definitions + new forms, `-` when the landing predates the records tree)
+#
+# MODES.
+#   (default)            report; exit 0 either way (the battery summary line)
+#   --require-fresh      exit 1 on STALE — dispatch + collation only, never a pre-commit hook
+#   --rev=<git rev>      measure at another rev (default HEAD)
+#   --self-test          FRESH at the landing commit, or red on the kept clause alone (U4.4's: read on its own line);
+#                        STALE with a new form appended to a corpus file; no drift with a comment appended (records
+#                        mode); STALE with a definition's body edited, naming it (records mode); STALE with a kept
+#                        member's source perturbed; STALE at a rev whose manifest has no generation; STALE with the
+#                        sealed sidecar perturbed (a landing that records one); STALE with the core perturbed and its
+#                        manifest made to describe it (a landing that records a core: only re-derivation can see it);
+#                        exit 0/1.
+set -uo pipefail
+VSROOT="$(cd "$(dirname "$0")/.." && pwd)"          # …/vs
+REPO="$(git -C "$VSROOT" rev-parse --show-toplevel)"
+WASM_REL="vs/src/vs/kernel/wasm/valuescript.wasm"
+MANIFEST_REL="vs/src/vs/kernel/wasm/valuescript.manifest.json"
+# A rev from before the rename wave holds these bytes under their pre-rename names (vs1.wasm, vs1.manifest.json):
+# --rev measures them there, and the self-test finds the landing commit across the rename (a pure rename lands nothing).
+PRE_RENAME_WASM_REL="vs/src/vs/kernel/wasm/vs1.wasm"
+PRE_RENAME_MANIFEST_REL="vs/src/vs/kernel/wasm/vs1.manifest.json"
+# the thirteen corpus files (vs/docs/build.md): `manifest digests` reads the members' forms from them, extracted at <rev>
+CORPUS="vs/src/vs/reader.vs vs/src/vs/ir.vs vs/src/vs/analyzer_scope.vs vs/src/vs/macros.vs vs/src/vs/analyzer.vs vs/src/vs/core.vs vs/src/vs/jit/wasm_numtype.vs vs/src/vs/jit/wasm_builder.vs vs/src/vs/jit_wasm.vs vs/src/vs/jit/runtime_abi.vs vs/src/vs/compiler_utils.vs vs/src/vs/wasm/backend.vs vs/src/vs/wasm/encode.vs"
+WASMTIME=("${WASMTIME_BIN:-wasmtime}" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+REV="HEAD"; REQUIRE=0; SELF_TEST=0
+for a in "$@"; do
+  case "$a" in
+    --require-fresh) REQUIRE=1 ;;
+    --self-test)     SELF_TEST=1 ;;
+    --rev=*)         REV="${a#--rev=}" ;;
+    -h|--help)       awk 'NR > 1 && /^set -uo/ { exit } NR > 1' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "check-artifact-freshness: unknown argument $a (see --help)" >&2; exit 2 ;;
+  esac
+done
+g() { git -C "$REPO" "$@"; }
+# manifest_at <rev> — the manifest's path at <rev>: its name since the rename wave, else the pre-rename name
+manifest_at() { if g cat-file -e "$1:$MANIFEST_REL" 2>/dev/null; then echo "$MANIFEST_REL"; else echo "$PRE_RENAME_MANIFEST_REL"; fi; }
+# tool <name> — vs/toolchain/<name>.vs compiled into $TOOLS unless it is there: once per run, and the self-test's runs
+# share one dir (ARTIFACT_FRESHNESS_TOOLS). A tool that does not compile is no reading: exit 2, the reason on stderr.
+tool() {
+  [ -s "$TOOLS/$1.wasm" ] && return 0
+  bash "$VSROOT/scripts/vs-wasm-leg" --cli compile "$VSROOT/toolchain/$1.vs" -o "$TOOLS/$1.wasm" > "$TOOLS/compile-$1.log" 2>&1 \
+    && [ -s "$TOOLS/$1.wasm" ] && return 0
+  rm -f "$TOOLS/$1.wasm"
+  echo "check-artifact-freshness: vs compile vs/toolchain/$1.vs failed: $(tail -c 300 "$TOOLS/compile-$1.log")" >&2; exit 2
+}
+run() { local t=$1; shift; "${WASMTIME[@]}" --dir /::/ "$TOOLS/$t.wasm" "$@"; }   # a compiled tool, `/` preopened as `/`
+sha() { sha256sum < "$1" | cut -d' ' -f1; }
+# image <module> <out> — the module's own table image, `<module> symtab -`: the symtab tool is handed it (a program
+# cannot start another), as vs/toolchain/chain's seal and verify_seal hand it over
+image() { local d; d="$(dirname "$1")"; ( cd "$d" && timeout 120 "${WASMTIME[@]}" --dir "$d::/" "$1" symtab - > "$2" ); }
+verify_seal() { image "$1" "${1%.wasm}.vimg" && run symtab verify "$1" "$2" "${1%.wasm}.vimg" "$3"; }   # module sidecar sha256
+seal() { image "$1" "${1%.wasm}.img" && run symtab seal "$1" "${1%.wasm}.img" "$2"; }   # module sha256: <stem>.symtab
+
+if [ "$SELF_TEST" = "1" ]; then
+  fail=0
+  ARTIFACT_FRESHNESS_TOOLS="$(mktemp -d)"; export ARTIFACT_FRESHNESS_TOOLS; trap 'rm -rf "$ARTIFACT_FRESHNESS_TOOLS"' EXIT
+  # the last commit that CHANGED the manifest (a pure rename, R100 under -M100%, is not a landing)
+  land="$(g log -1 --format=%H -M100% --diff-filter=AM HEAD -- "$MANIFEST_REL" "$PRE_RENAME_MANIFEST_REL")"
+  o1="$("$0" --rev="$land")"; l1="$(grep '^ARTIFACT-FRESHNESS:' <<< "$o1")"; r1="$(grep '^ARTIFACT-FRESHNESS-RED:' <<< "$o1")"
+  # the kept clause is U4.4's (the template's kept members): red on it alone is read as that clause's, not this one's
+  KEPT_ONLY=0; grep -q "^ARTIFACT-FRESHNESS-RED: kept(kept-changed=[0-9]*, U4.4's" <<< "$r1" && ! grep -q '),' <<< "$r1" && KEPT_ONLY=1
+  if printf '%s' "$l1" | grep -q ' -> FRESH$'; then echo "SELF-TEST 1 PASS: FRESH at the landing commit ${land:0:9}"
+  elif [ "$KEPT_ONLY" = 1 ]; then echo "SELF-TEST 1 PASS: at the landing commit ${land:0:9} every clause but the kept one is clean (${r1#ARTIFACT-FRESHNESS-RED: })"
+  else echo "SELF-TEST 1 FAIL: $l1 / $r1"; fail=1; fi
+  l2="$(ARTIFACT_FRESHNESS_PERTURB_CORPUS=vs/src/vs/reader.vs "$0" --rev="$land" | grep '^ARTIFACT-FRESHNESS:')"
+  if printf '%s' "$l2" | grep -q 'corpus-drift files=1 .* -> STALE$'; then echo "SELF-TEST 2 PASS: a new form appended to a corpus file reads STALE"
+  else echo "SELF-TEST 2 FAIL: $l2"; fail=1; fi
+  if g cat-file -e "$land:vs/records" 2>/dev/null; then   # records mode (a by-form landing): clause 3 reads definitions
+    l8="$(ARTIFACT_FRESHNESS_PERTURB_COMMENT=vs/src/vs/reader.vs "$0" --rev="$land" | grep '^ARTIFACT-FRESHNESS:')"
+    if printf '%s' "$l8" | grep -q 'corpus-drift files=0 defs=0 '; then echo "SELF-TEST 8 PASS: a comment outside every form is no drift"
+    else echo "SELF-TEST 8 FAIL: $l8"; fail=1; fi
+    o9="$(ARTIFACT_FRESHNESS_PERTURB_FORM=vs/src/vs/reader.vs "$0" --rev="$land")"
+    if grep -q 'corpus-drift files=1 defs=1 .* -> STALE$' <<< "$o9" && grep -q '^    CHANGED-DEF vs.reader/' <<< "$o9"; then
+      echo "SELF-TEST 9 PASS: an edit inside a form names its definition ($(grep -m1 -o 'CHANGED-DEF [^ ]*' <<< "$o9"))"
+    else echo "SELF-TEST 9 FAIL: $(grep '^ARTIFACT-FRESHNESS:\|CHANGED-DEF' <<< "$o9")"; fail=1; fi
+  else echo "SELF-TEST 8 PASS: (a landing with no records tree — the whole-file clause, nothing to read by form)"
+    echo "SELF-TEST 9 PASS: (as 8)"; fi
+  first_kept="$(g show "$land:$(manifest_at "$land")" | python3 -c 'import json,sys; k=json.load(sys.stdin)["generation"]["kept"]; print(k[0]["name"] if k else "")')"
+  if [ -n "$first_kept" ]; then
+    # the perturbed member's own row, not a count: the landing's kept clause may already be red (U4.4's), so
+    # kept-changed reads its landing count plus this one, and the member may be one of those already counted
+    o3="$(ARTIFACT_FRESHNESS_PERTURB_KEPT="$first_kept" "$0" --rev="$land")"; l3="$(grep '^ARTIFACT-FRESHNESS:' <<< "$o3")"
+    if grep -qF "    CHANGED $first_kept pair " <<< "$o3" && grep -q "    CHANGED .* now perturbed$" <<< "$o3" \
+       && printf '%s' "$l3" | grep -q 'kept-changed=[1-9][0-9]* .* -> STALE$'; then
+      echo "SELF-TEST 3 PASS: kept member $first_kept perturbed reads STALE ($(grep -o 'kept-changed=[0-9]*' <<< "$l3"))"
+    else echo "SELF-TEST 3 FAIL: $l3 / $(grep -F "CHANGED $first_kept " <<< "$o3")"; fail=1; fi
+  else echo "SELF-TEST 3 PASS: the generation keeps no template member (nothing to perturb)"; fi
+  pre="$(g rev-parse --verify -q "$land^" || true)"
+  # a here-string, not a pipe: under pipefail `git show | grep -q` reads 141 (SIGPIPE) whenever grep matches early
+  if [ -n "$pre" ] && ! grep -q '"generation"' <<< "$(g show "$pre:$(manifest_at "$pre")" 2>/dev/null)"; then
+    l4="$("$0" --rev="$pre" | grep '^ARTIFACT-FRESHNESS:')"
+    if printf '%s' "$l4" | grep -q ' -> STALE$'; then echo "SELF-TEST 4 PASS: a JS-baked cut (no generation record, ${pre:0:9}) reads STALE"
+    else echo "SELF-TEST 4 FAIL: $l4"; fail=1; fi
+  else echo "SELF-TEST 4 PASS: (the landing commit's parent is a generation or unreachable — no cut to measure)"; fi
+  "$0" --require-fresh --rev="$land" >/dev/null; rc5=$?
+  if [ "$rc5" -eq 0 ]; then echo "SELF-TEST 5 PASS: --require-fresh exit 0 at the landing commit"
+  elif [ "$KEPT_ONLY" = 1 ] && [ "$rc5" -eq 1 ]; then echo "SELF-TEST 5 PASS: --require-fresh exit 1 at the landing commit, on the kept clause alone (U4.4's)"
+  else echo "SELF-TEST 5 FAIL: rc=$rc5"; fail=1; fi
+  if grep -q '"symtab"' <<< "$(g show "$land:$(manifest_at "$land")")"; then
+    l6="$(ARTIFACT_FRESHNESS_PERTURB_SIDECAR=1 "$0" --rev="$land" | grep '^ARTIFACT-FRESHNESS:')"
+    if printf '%s' "$l6" | grep -q 'sidecars=[a-z-]* -> STALE$' && ! printf '%s' "$l6" | grep -q 'sidecars=ok'; then echo "SELF-TEST 6 PASS: the sealed sidecar perturbed reads STALE"
+    else echo "SELF-TEST 6 FAIL: $l6"; fail=1; fi
+  else echo "SELF-TEST 6 PASS: (the landing commit records no sidecar — a pre-Phase-2b landing, nothing to perturb)"; fi
+  if g cat-file -e "$land:${MANIFEST_REL%valuescript.manifest.json}valuescript-core.manifest.json" 2>/dev/null; then
+    l7="$(ARTIFACT_FRESHNESS_PERTURB_CORE=1 "$0" --rev="$land" | grep '^ARTIFACT-FRESHNESS:')"
+    if printf '%s' "$l7" | grep -q 'core=not-derived .* -> STALE$'; then echo "SELF-TEST 7 PASS: the core perturbed (its manifest describing it) reads STALE — not the builder's core"
+    else echo "SELF-TEST 7 FAIL: $l7"; fail=1; fi
+  else echo "SELF-TEST 7 PASS: (the landing commit records no core — a pre-Phase-5 landing, nothing to perturb)"; fi
+  [ "$fail" -eq 0 ] && echo "check-artifact-freshness --self-test: 9/9 PASS"
+  exit $fail
+fi
+
+REV_SHA="$(g rev-parse --verify "$REV^{commit}" 2>/dev/null)" || { echo "check-artifact-freshness: unknown rev $REV" >&2; exit 2; }
+if [ "$(manifest_at "$REV_SHA")" = "$PRE_RENAME_MANIFEST_REL" ]; then   # a pre-rename rev: the old path
+  WASM_REL="$PRE_RENAME_WASM_REL"; MANIFEST_REL="$PRE_RENAME_MANIFEST_REL"
+fi
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+TOOLS="${ARTIFACT_FRESHNESS_TOOLS:-$TMP/tools}"; mkdir -p "$TOOLS"
+g show "$REV_SHA:$MANIFEST_REL" > "$TMP/m.json" 2>/dev/null || { echo "check-artifact-freshness: no $MANIFEST_REL at $REV" >&2; exit 2; }
+g show "$REV_SHA:$WASM_REL" > "$TMP/a.wasm" 2>/dev/null || { echo "check-artifact-freshness: no $WASM_REL at $REV" >&2; exit 2; }
+WSHA="$(sha256sum < "$TMP/a.wasm" | cut -d' ' -f1)"; WBYTES="$(stat -c %s "$TMP/a.wasm")"
+
+# 6. the sidecars the manifest records (Phase 2b): their sha256, then `symtab verify` over the artifact at <rev>
+SIDE=none
+if python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("symtab") else 1)' "$TMP/m.json" 2>/dev/null; then
+  SIDE=ok
+  g show "$REV_SHA:${WASM_REL%.wasm}.symtab" > "$TMP/a.symtab" 2>/dev/null || SIDE=missing
+  g show "$REV_SHA:${WASM_REL%.wasm}.names" > "$TMP/a.names" 2>/dev/null || SIDE=missing
+  if [ -n "${ARTIFACT_FRESHNESS_PERTURB_SIDECAR:-}" ] && [ "$SIDE" = ok ]; then   # self-test only: one byte of the sealed table flipped
+    python3 -c 'import sys; p=sys.argv[1]; b=bytearray(open(p,"rb").read()); b[-1]^=1; open(p,"wb").write(b)' "$TMP/a.symtab"
+  fi
+  if [ "$SIDE" = ok ]; then
+    python3 -c 'import hashlib, json, sys
+m = json.load(open(sys.argv[1]))
+for key, path in (("symtab", sys.argv[2]), ("names", sys.argv[3])):
+    if (m.get(key) or {}).get("sha256") != hashlib.sha256(open(path, "rb").read()).hexdigest(): sys.exit(1)' "$TMP/m.json" "$TMP/a.symtab" "$TMP/a.names" || SIDE=sha-mismatch
+  fi
+  if [ "$SIDE" = ok ]; then
+    tool symtab
+    verify_seal "$TMP/a.wasm" "$TMP/a.symtab" "$WSHA" > "$TMP/verify.txt" 2>&1 || SIDE=verify-failed
+  fi
+fi
+
+# 7. the minimal core (Phase 5): its manifest, its sidecars, and the core re-derived from the artifact at <rev>
+CORE_REL="${WASM_REL%valuescript.wasm}valuescript-core.wasm"; CORE=none
+if g cat-file -e "$REV_SHA:${CORE_REL%.wasm}.manifest.json" 2>/dev/null; then
+  CORE=ok; mkdir -p "$TMP/core" "$TMP/derive"
+  for x in wasm symtab names manifest.json; do g show "$REV_SHA:${CORE_REL%.wasm}.$x" > "$TMP/core/c.$x" 2>/dev/null || CORE=missing; done
+  if [ -n "${ARTIFACT_FRESHNESS_PERTURB_CORE:-}" ] && [ "$CORE" = ok ]; then
+    # self-test only: the core's last byte flipped (active data — its table, code and guard untouched), its sidecar sealed
+    # again and its manifest made to describe both, so that only the re-derivation can see it
+    python3 -c 'import sys; c = sys.argv[1]; b = bytearray(open(c, "rb").read()); b[-1] ^= 1; open(c, "wb").write(b)' "$TMP/core/c.wasm"
+    tool symtab
+    seal "$TMP/core/c.wasm" "$(sha "$TMP/core/c.wasm")" > /dev/null 2>&1
+    python3 -c 'import hashlib, json, sys
+c, s, m = sys.argv[1], sys.argv[2], sys.argv[3]; b = open(c, "rb").read(); j = json.load(open(m))
+j["sha256"] = hashlib.sha256(b).hexdigest(); j["bytes"] = len(b); j["symtab"]["sha256"] = hashlib.sha256(open(s, "rb").read()).hexdigest()
+json.dump(j, open(m, "w"))' "$TMP/core/c.wasm" "$TMP/core/c.symtab" "$TMP/core/c.manifest.json"
+  fi
+  if [ "$CORE" = ok ]; then
+    CORE="$(python3 -c 'import hashlib, json, os, sys
+d, wsha = sys.argv[1], sys.argv[2]; m = json.load(open(os.path.join(d, "c.manifest.json")))
+h = lambda f: hashlib.sha256(open(os.path.join(d, f), "rb").read()).hexdigest()
+if m.get("sha256") != h("c.wasm") or m.get("bytes") != os.path.getsize(os.path.join(d, "c.wasm")): print("manifest")
+elif m.get("builderSha256") != wsha: print("other-builder")
+elif (m.get("symtab") or {}).get("sha256") != h("c.symtab") or (m.get("names") or {}).get("sha256") != h("c.names"): print("sidecars")
+else: print("ok")' "$TMP/core" "$WSHA")"
+  fi
+  if [ "$CORE" = ok ]; then
+    tool symtab
+    verify_seal "$TMP/core/c.wasm" "$TMP/core/c.symtab" "$(sha "$TMP/core/c.wasm")" > "$TMP/core/verify.txt" 2>&1 || CORE=verify-failed
+  fi
+  if [ "$CORE" = ok ]; then
+    cp "$TMP/a.wasm" "$TMP/derive/valuescript.wasm"                          # the core's names are the builder's (.names beside it)
+    g show "$REV_SHA:${WASM_REL%.wasm}.names" > "$TMP/derive/valuescript.names" 2>/dev/null || CORE=derive-failed
+    # THE CORE'S MODULES (a core that records them): the module index re-derived from the artifact and the roster at <rev>
+    # (core-modules) must be the recorded one byte for byte, and the core is then `core drop <its drop rows>`
+    drop=()
+    if [ "$CORE" = ok ] && python3 -c 'import json, sys; sys.exit(0 if "modules" in json.load(open(sys.argv[1])) else 1)' "$TMP/core/c.manifest.json"; then
+      g show "$REV_SHA:${CORE_REL%.wasm}.modules" > "$TMP/core/c.modules" 2>/dev/null \
+        && g show "$REV_SHA:vs/toolchain/core-set.tsv" > "$TMP/derive/core-set.tsv" 2>/dev/null || CORE=missing
+      if [ "$CORE" = ok ]; then
+        [ "$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["modules"]["sha256"])' "$TMP/core/c.manifest.json")" = "$(sha "$TMP/core/c.modules")" ] || CORE=sidecars
+      fi
+      if [ "$CORE" = ok ]; then
+        tool core-modules
+        cp "$TMP/a.symtab" "$TMP/derive/valuescript.symtab" && run core-modules "$TMP/derive/valuescript.wasm" "$TMP/derive/core-set.tsv" \
+          "$TMP/derive/valuescript-core.modules" > "$TMP/derive/core-modules.log" 2>&1 || CORE=derive-failed
+        [ "$CORE" = ok ] && { cmp -s "$TMP/derive/valuescript-core.modules" "$TMP/core/c.modules" || CORE=not-derived; }
+        awk -F'\t' '$1 == "drop" { print $3 "\t" $4 }' "$TMP/core/c.modules" > "$TMP/derive/core.drop"; drop=(drop core.drop)
+      fi
+    fi
+    [ "$CORE" = ok ] && ( cd "$TMP/derive" && timeout 600 "${WASMTIME_BIN:-wasmtime}" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \
+        --dir "$TMP/derive::/" valuescript.wasm core "${drop[@]}" valuescript.wasm > core.out 2> core.err ) || CORE=derive-failed
+    if [ "$CORE" = ok ]; then
+      cmp -s "$TMP/derive/valuescript-core.wasm" "$TMP/core/c.wasm" && cmp -s "$TMP/derive/valuescript-core.names" "$TMP/core/c.names" || CORE=not-derived
+    fi
+  fi
+fi
+
+# The thirteen corpus files at <rev> into $TMP/tree, a self-test perturbation applied to one: PERTURB_CORPUS appends a new
+# top-level form, PERTURB_COMMENT a comment line, PERTURB_FORM inserts a value inside the file's first defn
+for f in $CORPUS; do
+  mkdir -p "$TMP/tree/$(dirname "$f")"; g show "$REV_SHA:$f" > "$TMP/tree/$f" 2>/dev/null || rm -f "$TMP/tree/$f"
+done
+[ -n "${ARTIFACT_FRESHNESS_PERTURB_CORPUS:-}" ] && printf '\n(def freshness-perturb 1)\n' >> "$TMP/tree/$ARTIFACT_FRESHNESS_PERTURB_CORPUS"
+[ -n "${ARTIFACT_FRESHNESS_PERTURB_COMMENT:-}" ] && printf '\n;; freshness-perturb: a comment outside every form\n' >> "$TMP/tree/$ARTIFACT_FRESHNESS_PERTURB_COMMENT"
+if [ -n "${ARTIFACT_FRESHNESS_PERTURB_FORM:-}" ]; then
+  python3 - "$VSROOT/toolchain/records.py" "$TMP/tree/$ARTIFACT_FRESHNESS_PERTURB_FORM" <<'EOF'
+import importlib.util, sys
+s = importlib.util.spec_from_file_location('records', sys.argv[1]); R = importlib.util.module_from_spec(s); s.loader.exec_module(R)
+t = open(sys.argv[2], 'rb').read(); f = next(x for x in R.split_forms(t) if x.startswith(b'(defn '))
+j = t.index(f) + len(f) - 1                                   # the form's closing bracket: a value inserted before it
+open(sys.argv[2], 'wb').write(t[:j] + b' nil' + t[j:])
+EOF
+fi
+
+# 3 (records). The landing (the last commit that changed the manifest, as of <rev>) and its records tree: per definition, the
+# span of the form it was compiled from against the forms of its source at <rev> (records.py's own scanner)
+LAND="$(g log -1 --format=%H -M100% --diff-filter=AM "$REV_SHA" -- "$MANIFEST_REL" "$PRE_RENAME_MANIFEST_REL")"
+DRIFTMODE=files; : > "$TMP/defdrift"
+if [ -n "$LAND" ] && g cat-file -e "$LAND:vs/records" 2>/dev/null; then
+  DRIFTMODE=records; mkdir -p "$TMP/rt" "$TMP/landtree"
+  g archive "$LAND" vs/records | tar -x -C "$TMP/rt"
+  for f in $CORPUS; do mkdir -p "$TMP/landtree/$(dirname "$f")"; g show "$LAND:$f" > "$TMP/landtree/$f" 2>/dev/null || rm -f "$TMP/landtree/$f"; done
+  python3 - "$VSROOT/toolchain/records.py" "$TMP/rt/vs/records" "$TMP/tree" "$TMP/landtree" $CORPUS > "$TMP/defdrift" <<'EOF' \
+    || { echo "check-artifact-freshness: the records clause failed" >&2; exit 2; }
+import importlib.util, os, sys
+s = importlib.util.spec_from_file_location('records', sys.argv[1]); R = importlib.util.module_from_spec(s); s.loader.exec_module(R)
+root, now, land, corpus = sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:]
+def forms(base, f):
+    p = os.path.join(base, f)
+    return {R.sha(x): x for x in R.split_forms(open(p, 'rb').read())} if os.path.exists(p) else None
+spans = {}
+for _, _, d in R.all_defs(root):
+    r = R.read_record(d)
+    if r['span']: spans.setdefault('vs/' + r['source'], []).append((r['span'].split(':', 1)[1], r['name']))
+for f in corpus:
+    fn, fl = forms(now, f), forms(land, f) or {}
+    if fn is None: print(f'FILE {f} absent 0 0'); continue
+    rec = spans.get(f, []); have = {dg for dg, _ in rec}
+    ch = sorted(n for dg, n in rec if dg not in fn)
+    # a new form that defines a changed definition's name is that definition's new text, not a second drift
+    short = {n.split('/', 1)[-1] for n in ch}
+    head = lambda x: (x.split()[1:2] or [b''])[0].decode('utf-8', 'replace')
+    new = [x for dg, x in fn.items() if dg not in fl and dg not in have and head(x) not in short]
+    for n in ch: print(f'CHANGED-DEF {f} {n}')
+    for x in new: print(f'NEW-FORM {f} {x.split(chr(10).encode())[0][:60].decode("utf-8", "replace")}')
+    print(f'FILE {f} {len(ch)} {len(new)} {len(rec)}')
+EOF
+fi
+
+# The corpus contents at <rev>, one sha256 per file (read from $TMP/tree: a self-test perturbation included).
+python3 - "$TMP/m.json" > "$TMP/corpus.lst" <<'EOF' || { echo "check-artifact-freshness: manifest unreadable" >&2; exit 2; }
+import json, sys
+m = json.load(open(sys.argv[1])); gen = m.get('generation') or {}
+for f in sorted((gen.get('corpus') or {}).keys()): print(f)
+EOF
+: > "$TMP/corpus.now"
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  h="$( { if [ -f "$TMP/tree/$f" ]; then cat "$TMP/tree/$f"; else g show "$REV_SHA:$f" 2>/dev/null; fi; } | sha256sum | cut -d' ' -f1)"
+  g cat-file -e "$REV_SHA:$f" 2>/dev/null || h=absent
+  printf '%s %s\n' "$f" "$h" >> "$TMP/corpus.now"
+done < "$TMP/corpus.lst"
+
+# The kept members' and orphans' source digests at <rev> (`manifest digests` over the thirteen corpus files there; a file the
+# rev lacks stays out of the tree, so its names read `no-file`): of their code (--code) for a landing that records the
+# pair manifest's digests, plain for one from before the re-freeze (`keptFrom`)
+CODE="$(python3 -c 'import json,sys; g=json.load(open(sys.argv[1])).get("generation") or {}; print("--code" if g.get("pairManifest") else "")' "$TMP/m.json")"
+python3 -c 'import json,sys; g=json.load(open(sys.argv[1])).get("generation") or {}; [print(k["name"]) for k in (g.get("kept") or [])+(g.get("orphans") or [])]' "$TMP/m.json" \
+  | sort -u > "$TMP/names.lst"
+: > "$TMP/digests.now"
+if [ -s "$TMP/names.lst" ]; then
+  tool manifest
+  run manifest digests $CODE "$TMP/tree" "$TMP/names.lst" "$TMP/digests.now" > "$TMP/digests.log" 2>&1 \
+    && [ "$(wc -l < "$TMP/digests.now")" = "$(wc -l < "$TMP/names.lst")" ] \
+    || { echo "check-artifact-freshness: manifest digests failed: $(tail -c 300 "$TMP/digests.log")" >&2; exit 2; }
+fi
+
+python3 - "$TMP/m.json" "$WSHA" "$WBYTES" "$TMP/corpus.now" "$TMP/digests.now" "${ARTIFACT_FRESHNESS_PERTURB_KEPT:-}" "$SIDE" "$CORE" "$TMP/core/c.manifest.json" "$DRIFTMODE" "$TMP/defdrift" "${LAND:0:9}" > "$TMP/verdict" <<'EOF'
+import json, os, sys
+m = json.load(open(sys.argv[1])); wsha, wbytes = sys.argv[2], int(sys.argv[3]); perturb = sys.argv[6]; side = sys.argv[7]; core = sys.argv[8]
+mode, ddrift, land = sys.argv[10], [l.split(' ') for l in open(sys.argv[11]).read().splitlines() if l], sys.argv[12]
+now = dict(l.split() for l in open(sys.argv[4]) if l.strip())
+dig = {l.split()[0]: l.split()[1] for l in open(sys.argv[5]) if l.strip()}
+if perturb in dig: dig[perturb] = 'perturbed'
+gen = m.get('generation'); rows = []; stale = []
+if m.get('sha256') != wsha or m.get('bytes') != wbytes:
+    stale.append('manifest'); rows.append(f"  MANIFEST does not describe the bytes: claims {str(m.get('sha256'))[:16]} {m.get('bytes')} B, the artifact is {wsha[:16]} {wbytes} B")
+if not gen:
+    rows.append('  NO GENERATION RECORD: the shipped artifact is a cut, not THE LINK\'s fixed point')
+    print('STATUS', '?', '?', 0, '-', 0, 0, 0, 'STALE', 'generation'); print('\n'.join(rows)); sys.exit(0)
+g2, g3 = gen.get('gen2', {}).get('sha256'), gen.get('gen3', {}).get('sha256')
+if gen.get('method') == 'by-form':
+    # a by-form landing makes no generation claim (the header's BY-FORM LANDINGS): the clause reads with its reason and
+    # decides nothing; corpus drift, the kept members, the orphans, the core and the sidecars below still do
+    rows.append(f"  by-form: no generation claim (records {str(gen.get('records'))[:16]}; the currency checks are records.py check / verify)")
+elif not (g2 and g2 == g3 == wsha):
+    stale.append('fixed-point'); rows.append(f"  NOT A FIXED POINT: gen2 {str(g2)[:16]} gen3 {str(g3)[:16]} artifact {wsha[:16]}")
+else:
+    rows.append(f"  fixed point: gen2 == gen3 == the artifact ({wsha[:16]}, {wbytes} B); template {gen.get('template',{}).get('sha256','?')[:16]}")
+if mode == 'records':
+    # clause 3 from the records the pair was linked from: a definition whose form changed, a form no record covers
+    files = [x for x in ddrift if x[0] == 'FILE']
+    drift = [x[1] for x in files if x[2] == 'absent' or int(x[2]) + int(x[3]) > 0]
+    ndefs = sum(int(x[2]) + int(x[3]) for x in files if x[2] != 'absent')
+    whole = [f for f, h in gen['corpus'].items() if now.get(f) != h]
+    rows.append(f"  corpus by definition ({sum(int(x[4]) for x in files if x[2] != 'absent')} records of the landing {land},"
+                f" {len(files)} files): " + ('no drift' if not drift else f"DRIFT in {' '.join(drift)}: {ndefs} definitions")
+                + (f" (whole-file digests differ in {len(whole)} file(s): outside every form, not drift)" if whole and not drift else ''))
+    for x in ddrift:
+        if x[0] == 'CHANGED-DEF': rows.append(f"    CHANGED-DEF {x[2]} ({x[1]}): its form is not in the source at this rev")
+        elif x[0] == 'NEW-FORM': rows.append(f"    NEW-FORM {x[1]}: {' '.join(x[2:])}")
+else:
+    drift = [f for f, h in gen['corpus'].items() if now.get(f) != h]; ndefs = '-'
+    rows.append(f"  corpus ({len(gen['corpus'])} files, compiled at {gen.get('sourceCommit','?')[:9]}): " + ('no drift' if not drift else 'DRIFT in ' + ' '.join(drift)))
+# a kept member is fresh when its digest at <rev> is the one its body was compiled from (a perturbed one never)
+kept = gen.get('kept') or []; stubs = [k for k in kept if k['pairDigest'] == 'no-pair-body']
+changed = [k for k in kept if k['pairDigest'] != 'no-pair-body' and dig.get(k['name']) != k['pairDigest']]
+src = f"the pair manifest {gen['pairManifest'][:9]}" if gen.get('pairManifest') else f"pair {gen.get('keptFrom','?')[:9]}"
+rows.append(f"  kept template members: {len(kept)} (bodies from {src}); source changed since: {len(changed)}"
+            + (f"; with no pair body (the bake's stub): {len(stubs)} — {' '.join(k['name'] for k in stubs)}" if stubs else ''))
+for k in changed: rows.append(f"    CHANGED {k['name']} pair {k['pairDigest']} now {dig.get(k['name'])}")
+orph = [o for o in (gen.get('orphans') or []) if o['pairDigest'] not in ('absent', 'no-file', 'no-pair-body') and dig.get(o['name']) != o['pairDigest']]
+rows.append(f"  orphans (template members with no record): {len(gen.get('orphans') or [])}; source changed or deleted since the pair: {len(orph)}")
+for o in orph: rows.append(f"    ORPHAN-CHANGED {o['name']} pair {o['pairDigest']} now {dig.get(o['name'])}")
+if side == 'none': rows.append('  sidecars: none recorded (a revision before Phase 2b) — skipped')
+elif side == 'ok': rows.append(f"  sidecars: valuescript.symtab {m['symtab']['sha256'][:16]} ({m['symtab'].get('rows')} rows) and valuescript.names {m['names']['sha256'][:16]} are the recorded ones; `symtab verify` OK")
+else: rows.append(f'  SIDECARS {side.upper()}: the committed sidecars are not the recorded ones, or the sealed table is not the artifact\'s (symtab verify)')
+if drift: stale.append('drift')
+if changed: stale.append('kept')
+if orph: stale.append('orphans')
+if side not in ('none', 'ok'): stale.append('sidecars')
+if core == 'none': rows.append('  core: none recorded (a revision before Phase 5) — skipped')
+elif core == 'ok':
+    cm = json.load(open(sys.argv[9]))
+    rows.append(f"  core: valuescript-core.wasm {cm['sha256'][:16]} ({cm['bytes']} B, {cm.get('functions')} functions) is the builder's own — re-derived from the artifact byte for byte, .names too; sidecars recorded; `symtab verify` OK")
+else:
+    rows.append(f'  CORE {core.upper()}: valuescript-core.wasm is not the builder\'s own core (its manifest, its builder, its sidecars, or its re-derivation from the artifact)')
+    stale.append('core')
+red = {'manifest': 'manifest', 'fixed-point': 'fixed-point', 'drift': f'corpus(files={len(drift)},defs={ndefs})',
+       'kept': f"kept(kept-changed={len(changed)}, U4.4's: the template's kept members)", 'orphans': f'orphans({len(orph)})',
+       'sidecars': f'sidecars({side})', 'core': f'core({core})'}
+print('STATUS', wsha[:9], gen.get('sourceCommit', '?')[:9], len(drift), ndefs, len(kept), len(changed), len(orph),
+      'STALE' if stale else 'FRESH', ','.join(red[x] for x in stale) or 'none')
+print('\n'.join(rows))
+EOF
+read -r _ GSHA SRC NDRIFT NDEFS NKEPT NCHANGED NORPH VERDICT RED < <(head -1 "$TMP/verdict")
+SRC_DATE="?"
+if [ "$SRC" != "?" ] && SRC_FULL="$(g rev-parse --verify -q "$SRC^{commit}")"; then
+  SRC_DATE="$(TZ=America/New_York g log -1 --date=format-local:'%Y-%m-%d %I:%M %p ET' --format=%cd "$SRC_FULL")"
+fi
+echo "check-artifact-freshness: rev=${REV_SHA:0:9} artifact=$WASM_REL sha=${WSHA:0:16} ($WBYTES B)"
+tail -n +2 "$TMP/verdict"
+echo "ARTIFACT-FRESHNESS-RED: $RED"
+echo "ARTIFACT-FRESHNESS: gen=$GSHA source=$SRC $SRC_DATE corpus-drift files=$NDRIFT defs=$NDEFS kept=$NKEPT kept-changed=$NCHANGED orphans-changed=$NORPH core=$CORE sidecars=$SIDE -> $VERDICT"
+
+if [ "$REQUIRE" = "1" ] && [ "$VERDICT" = "STALE" ]; then
+  echo "check-artifact-freshness: FAIL — --require-fresh and the shipped artifact is STALE. Land THE LINK's fixed point of this tree (vs/scripts/the-link/README.md) before dispatching or collating on it." >&2
+  exit 1
+fi
+exit 0

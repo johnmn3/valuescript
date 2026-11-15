@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# exit_hook/run — L15 C24, the exit-hook half (the L15 plan §2 C24 "a program that
+# scheduled anything runs the loop after its last top-level form (a Node program's shape)"; round-3 must-fix 1).
+# VSv1 / Node citation: a Node program whose top-level code scheduled a timer and returned keeps running until the event
+# loop is empty — the callback runs after the last statement, the process then exits 0 (Node's event loop, "the process
+# exits when there is no more work"); an uncleared setInterval keeps it alive until it is killed.
+# THE PRODUCER: boot.vs $lk_atexit (THE LINK) ends every PROGRAM link's _start — after the forms and a test file's
+# summary, before proc_exit(0) — with a call of core.vs vs.core/prog--vs--at-exit--0, which runs the task loop when the
+# program scheduled anything. No test calls run-loop! here: the hook is the only drain.
+# A `.vs` deftest cannot pin this (the hook runs after the test summary), so this is a harness, as test/host-exception/run.
+# RED on every builder whose template lacks the hook (chain10's committed builder; a member link, which keeps the
+# committed boot): each program prints its last form's line and nothing after it. GREEN on a gen-1 carrying boot.vs's
+# $lk_atexit and core.vs THE TASK LOOP.
+# Usage: bash vs/test-xfail/host-interop/exit_hook/run   (VALUESCRIPT_PATH selects the builder, as for `vs`)
+set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VSROOT="$(cd "$HERE/../../.." && pwd)"
+VS="$VSROOT/bin/vs"
+T="$(mktemp -d "${TMPDIR:-/tmp}/vs-exit-hook.XXXXXX")"
+trap 'rm -rf "$T"' EXIT
+pass=0 fail=0
+ok() { pass=$((pass + 1)); echo "PASS $1"; }
+no() { fail=$((fail + 1)); echo "FAIL $1"; }
+one_line() { tr '\n' '|' < "$1" | cut -c1-200; }
+# expect <name> <want-stdout (| for newline)> <want-rc> <command…>: run in $T, a 60 s bound
+expect() {
+  local name="$1" want="$2" wrc="$3"; shift 3
+  (cd "$T" && timeout 60 "$@" > "$name.out" 2> "$name.err" < /dev/null); local rc=$?
+  local got; got="$(one_line "$T/$name.out")"
+  if [ "$rc" = "$wrc" ] && [ "$got" = "$want" ]; then ok "$name -> rc $rc [$got]"
+  else no "$name -> rc $rc [$got] (want rc $wrc [$want]) stderr [$(head -c 160 "$T/$name.err" | tr '\n' ' ')]"; fi
+}
+
+# 1. a top-level timeout, no run-loop!: the callback runs after the last form, then the program exits 0
+printf '(js/setTimeout (fn [] (println "fired")) 10)\n(println "end-of-forms")\n' > "$T/top.vs"
+expect top 'end-of-forms|fired|' 0 "$VS" run top.vs
+# 2. eval mode (`vs eval`: the forms run, the last value is printed): the hook drains after it
+printf '(js/setTimeout (fn [] (println "fired")) 10)\n:scheduled\n' > "$T/ev.vs"
+expect eval ':scheduled|fired|' 0 "$VS" eval ev.vs
+# 3. a timer a REQUIRED LIBRARY schedules as it loads (the program's own forms never name a timer)
+printf '(ns hi-exit-lib)\n(js/setTimeout (fn [] (println "lib-fired")) 10)\n(defn ready [] :ready)\n' > "$T/hi_exit_lib.vs"
+printf '(ns hi-exit-main (:require [hi-exit-lib :as lib]))\n(println "main" (lib/ready))\n' > "$T/main.vs"
+expect library 'main :ready|lib-fired|' 0 "$VS" run main.vs
+# 4. due order and an interval the program clears itself, all drained by the hook
+#    (delays 20 ms apart at least: ticks at ~40/80/120, a at 60, b at 200)
+printf '(def n (atom 0))\n(def id (atom nil))\n(js/setTimeout (fn [] (println "b")) 200)\n(js/setTimeout (fn [] (println "a")) 60)\n(reset! id (js/setInterval (fn [] (println "tick" (swap! n inc)) (when (= 3 @n) (js/clearInterval @id))) 40))\n(println "end")\n' > "$T/order.vs"
+expect order 'end|tick 1|a|tick 2|tick 3|b|' 0 "$VS" run order.vs
+# 5. nothing scheduled: the hook is one var-table read and the exit is immediate
+printf '(println "plain")\n' > "$T/plain.vs"
+expect plain 'plain|' 0 "$VS" run plain.vs
+# 6. an UNCLEARED interval keeps the program running, as Node's does — bounded here by `timeout 60` (rc 124; wasmtime compiles a 4.6 MB module before the first form: 20 s was too tight on a loaded box — MEASURED 2026-10-13 20:18 ET at load 14 over a link without the hook: rc 124 and 0 ticks, where the 18:43 ET run at lower load answered rc 0): what bounds it
+#    is the caller's bound (`vs test`'s per-file `vs-test-timeout`, a host's own), never the loop
+printf '(js/setInterval (fn [] (println "tick")) 200)\n(println "end")\n' > "$T/forever.vs"
+(cd "$T" && "$VS" compile forever.vs -o forever.wasm > forever.cout 2> forever.cerr); crc=$?
+rc=-; [ "$crc" = 0 ] && { (cd "$T" && timeout 60 wasmtime run -W threads=y -W shared-memory=y -W exceptions=y --dir .::/ forever.wasm > forever.out 2> forever.err); rc=$?; }
+ticks="$(grep -c '^tick$' "$T/forever.out" 2>/dev/null)"
+[ "$rc" = 124 ] && [ "${ticks:-0}" -ge 3 ] && ok "forever (uncleared setInterval) -> killed by its 60 s bound (rc 124), $ticks ticks" \
+  || no "forever (uncleared setInterval) -> compile rc $crc, run rc $rc, ${ticks:-0} ticks (want rc 124 and >= 3 ticks)"
+echo "EXIT-HOOK: $pass/$((pass + fail)) -> $([ "$fail" = 0 ] && echo PASS || echo FAIL)"
+[ "$fail" = 0 ]

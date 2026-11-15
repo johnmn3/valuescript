@@ -1,0 +1,12 @@
+nil?
+reader-symbol-name
+reader-symbol?
+str
+vs.macros/-acc6
+vs.macros/-kw
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/defn-core
+vs.reader-host/sym

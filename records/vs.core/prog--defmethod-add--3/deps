@@ -1,0 +1,6 @@
+vs.core/prog--swap!--4
+vs.core/prog-h-mm-add
+vs.core/prog-h-mm-atom
+vs.core/prog-h-throwable
+vs.core/rt-mfn?
+vs.macros/defn-core

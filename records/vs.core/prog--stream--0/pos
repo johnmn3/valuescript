@@ -1,0 +1,12 @@
+== fn
+vs-pos 1 relative
+341 2 2 25 2 34
+348 2 2 14 2 63
+366 2 2 3 3 74
+372 2 3 52 3 61
+379 2 3 25 3 72 vs.core/prog-h-stream-state
+381 2 3 62 3 71
+388 2 3 25 3 72 vs.core/prog-h-stream-state
+444 2 -6 3 -1 98
+451 2 2 3 3 74
+458 0 0 0 0 0

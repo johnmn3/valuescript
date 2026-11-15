@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog--file-seq--1
+source src/vs/core.vs
+span sha256:2cad123adfd4cd985fbce7c825bb2903523e9d3e2db8a92ea462c34de6a8b6a5 109
+module fn fn.wasm sha256:6243c36aad7860cabf6b67cb7800119040f938a255952cf24ead9bde5dc1537d 413 kind=1
+module clo-6e151ffce816a2b3 clo-6e151ffce816a2b3.wasm sha256:2e653ffa6ca35d45ba0e41dfb6c7d6e6ceb86361d4e32bc9f7b2975cecd80e1b 476 kind=1 cid=clo-6e151ffce816a2b3 capc=1 argc=0
+leaf fn 0 "clo-6e151ffce816a2b3"
+leaf fn 1 "vs.core/lazy-seq*"
+leaf clo-6e151ffce816a2b3 0 "vs.core/prog-h-str1"
+leaf clo-6e151ffce816a2b3 1 "vs.core/rt-accnew"
+leaf clo-6e151ffce816a2b3 2 "vs.core/rt-accpush"
+leaf clo-6e151ffce816a2b3 3 "vs.core/rt-acclist"
+leaf clo-6e151ffce816a2b3 4 "vs.core/prog-h-fileseq-step"
+inline vs.core/prog--list--1
+inline vs.core/prog--str--1
+layout none
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

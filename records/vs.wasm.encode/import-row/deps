@@ -1,0 +1,11 @@
+=
+not
+pr-str
+str
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/form-nth
+vs.compiler-utils/vec-form?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core
+vs.wasm.encode/refuse!

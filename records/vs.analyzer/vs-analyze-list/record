@@ -1,0 +1,53 @@
+vs-record 1
+name vs.analyzer/vs-analyze-list
+source src/vs/analyzer.vs
+span sha256:6dc064d7cbf1adc9886e028d7c9453c3a8dc66fb3e58ebfebb924fc518b510f0 4133
+module fn fn.wasm sha256:6b9487966b756511d935edf55c9cfbc599d0d0c1698a2b64c8e2277463915746 10413 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/cljs-lowering?"
+leaf fn 4 "vs.analyzer/cljs-special-form"
+leaf fn 5 "vs.analyzer/vs-foreign-form"
+leaf fn 6 "vs.analyzer/mx-macro-for-head"
+leaf fn 7 "vs.analyzer/carried-macro-qname"
+leaf fn 8 "vs.analyzer/iife-let-form"
+leaf fn 9 "Can't call nil"
+leaf fn 10 "vs.analyzer/vs-compile-error!"
+leaf fn 11 "vs.analyzer/vs-analyze"
+leaf fn 12 "vs.analyzer/dialect-directive?"
+leaf fn 13 "vs.analyzer/dialect-directive!"
+leaf fn 14 "vs.analyzer/sq-nested?"
+leaf fn 15 "vs.analyzer/reader-accum-new"
+leaf fn 16 "vs.analyzer/sq-expand"
+leaf fn 17 "vs.analyzer/cljs-core-head?"
+leaf fn 18 "vs.analyzer/core-head-form"
+leaf fn 19 "vs.analyzer/mx-expand"
+leaf fn 20 "vs.macros/builtin-expander"
+leaf fn 21 "vs.analyzer/rt-macro-edge"
+leaf fn 22 "vs.macros/expand-by-name"
+leaf fn 23 "vs.analyzer/rt-loc-macro"
+leaf fn 24 "vs.analyzer/clj-core-head?"
+leaf fn 25 ".."
+leaf fn 26 "greater-or-equal"
+leaf fn 27 "vs.analyzer/dots-form"
+leaf fn 28 "syntax-quote"
+leaf fn 29 "vs.analyzer/special-head-replaced?"
+leaf fn 30 "vs.analyzer/vs-analyze-macro-call"
+leaf fn 31 "vs.analyzer/vs-analyze-list-tail"
+leaf fn 32 "vs.analyzer/head-never-shadowed?"
+leaf fn 33 "vs.analyzer-scope/sc-lookup"
+leaf fn 34 "vs.analyzer/vs-dispatch-special"
+leaf fn 35 "defmacro"
+leaf fn 36 "vs.analyzer/check-reserved-defmacro"
+leaf fn 37 "vs.analyzer/vs-analyze-defmacro"
+leaf fn 38 "definline"
+leaf fn 39 "vs.analyzer/mx-definline"
+leaf fn 40 "vs.analyzer/mx-fold-macroexpand"
+inline vs.analyzer/apply-macro
+inline vs.analyzer/local-head?
+inline vs.analyzer/special-form-name?
+inline vs.analyzer/threading-dots?
+inline vs.analyzer/vs-syntax-quote
+layout value collection
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

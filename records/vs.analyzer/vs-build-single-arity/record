@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/vs-build-single-arity
+source src/vs/analyzer.vs
+span sha256:45a029a3899bc7a660c7fad832e356013a8db8e415a09b515416bf700e77f669 368
+module fn fn.wasm sha256:995ee035797b84a58543b25af34348497007b4971c8c5b0149a538f0c13d376c 905 kind=1
+module clo-9d520c6f881a5165 clo-9d520c6f881a5165.wasm sha256:98f7d51d7bfccde01f758d7c2bfeb54c592abf99741d90407fe6df0d6f7d0ae0 655 kind=1 cid=clo-9d520c6f881a5165 capc=1 argc=1
+leaf fn 0 "vs.analyzer/single-arity-shape"
+leaf fn 1 "identity"
+leaf fn 2 "fixed"
+leaf fn 3 "vs.analyzer/arity-shape-fixed-count"
+leaf fn 4 "hasRest"
+leaf fn 5 "vs.analyzer/arity-shape-rest-param"
+leaf fn 6 "expander"
+leaf fn 7 "clo-9d520c6f881a5165"
+leaf fn 8 "make-variadic-fn"
+leaf fn 9 "vs.analyzer/host-js-obj"
+leaf clo-9d520c6f881a5165 0 "count"
+leaf clo-9d520c6f881a5165 1 "vs.analyzer/reader-accum-new"
+leaf clo-9d520c6f881a5165 2 "nth"
+leaf clo-9d520c6f881a5165 3 "vs.analyzer/accumulator-push"
+leaf clo-9d520c6f881a5165 4 "vs.analyzer/form-slice"
+leaf clo-9d520c6f881a5165 5 "vs.analyzer/expand-with-shape"
+inline vs.analyzer/accumulator-from-args
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

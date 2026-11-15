@@ -1,0 +1,6 @@
+membench Phase 0 smokes — box j-slaa-us — 2026-10-25T05:00:03.047152+00:00
+CAPABILITY: YES (runexec produced a cgroup peak for /bin/true)
+(a) capped allocator: termination=ok peak_bytes=110489600 wall_s=0.27999989793170244 -> PASS
+(b) inherited peak: parent held 300 MiB, child /bin/true peak_bytes=335872 -> PASS
+(c) OOM classification: termination=cgroup_oom reason=memory peak_bytes=128000000 -> PASS
+ALL SMOKES: PASS

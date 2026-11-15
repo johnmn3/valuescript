@@ -1,0 +1,4 @@
+vs.core/prog-h-defonce-rooted?
+vs.core/rt-call0
+vs.core/rt-var-get
+vs.macros/defn-core

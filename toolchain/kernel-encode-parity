@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+# kernel-encode-parity <port.wasm> <kernel-encode output> — THE FOLD's parity gate (U4.4-S1, design §4 "the parity
+# census"): every `K <k> <name> <hex>` line of toolchain/kernel-encode (vs.wasm.encode/write-kernel-fn!, the builder's
+# own writer) held to code entry k of <port.wasm>, the module wabt 1.0.39 assembled from the same port's vs-to-wat text
+# (toolchain/dsl-emit + `wat2wasm --enable-threads --enable-exceptions`): the entry's body bytes (after its size), byte
+# for byte. A checker of the tool's output, not a step of any build: it decides nothing a record holds.
+# Prints `PARITY <k> <name> EQUAL|DIFFERS at <byte> …|REFUSED <why>` per defn and
+# `KERNEL-ENCODE-PARITY: <equal>/<defns> equal · <refused> refused · <differ> differ`; exit 0 only when every defn is EQUAL.
+import sys
+
+
+def uleb(b, p):
+    r = s = 0
+    while True:
+        x = b[p]; p += 1
+        r |= (x & 0x7f) << s; s += 7
+        if x < 0x80:
+            return r, p
+
+
+def code_bodies(b):
+    p = 8
+    while p < len(b):
+        sid = b[p]; n, q = uleb(b, p + 1)
+        if sid == 10:
+            k, q = uleb(b, q); out = []
+            for _ in range(k):
+                sz, q = uleb(b, q); out.append(b[q:q + sz]); q += sz
+            return out
+        p = q + n
+    return []
+
+
+wasm, lines = sys.argv[1], sys.argv[2]
+bodies = code_bodies(open(wasm, 'rb').read())
+eq = ref = dif = tot = 0
+for l in open(lines):
+    f = l.rstrip('\n').split(' ', 3)
+    if f[0] not in ('K', 'R'):
+        continue
+    tot += 1; k, name = int(f[1]), f[2]
+    if f[0] == 'R':
+        ref += 1; print('PARITY %d %s REFUSED %s' % (k, name, f[3][:200])); continue
+    mine = bytes.fromhex(f[3]); want = bodies[k] if k < len(bodies) else b''
+    if mine == want:
+        eq += 1; print('PARITY %d %s EQUAL %d B' % (k, name, len(mine)))
+    else:
+        dif += 1
+        at = next((i for i in range(min(len(mine), len(want))) if mine[i] != want[i]), min(len(mine), len(want)))
+        print('PARITY %d %s DIFFERS at %d (encode %d B, wabt %d B): encode %s | wabt %s' %
+              (k, name, at, len(mine), len(want), mine[max(0, at - 4):at + 12].hex(), want[max(0, at - 4):at + 12].hex()))
+print('KERNEL-ENCODE-PARITY: %d/%d equal · %d refused · %d differ (wabt code entries %d)' % (eq, tot, ref, dif, len(bodies)))
+sys.exit(0 if eq == tot and tot > 0 else 1)

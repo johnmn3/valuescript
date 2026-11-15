@@ -1,0 +1,16 @@
+deref
+form-nth
+reset!
+vs.analyzer/accumulator-2
+vs.analyzer/accumulator-3
+vs.analyzer/accumulator-4
+vs.analyzer/def-meta-form
+vs.analyzer/def-meta-kind
+vs.analyzer/defn-meta-form
+vs.analyzer/kw-map-form
+vs.analyzer/make-list
+vs.analyzer/mx-defmacro!
+vs.analyzer/user-def-meta?
+vs.analyzer/vs-analyze
+vs.macros/defn-core
+vs.reader-host/sym

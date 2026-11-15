@@ -1,0 +1,13 @@
+== fn
+vs-pos 1 relative
+349 2 2 16 2 47
+358 2 2 7 2 50 vs.macros/-val-eq
+745 2 2 3 4 56
+747 2 3 5 3 18
+760 2 2 3 4 56
+761 2 4 35 4 48 vs.macros/-sym
+777 2 4 28 4 49 vs.macros/-acc1
+795 2 4 17 4 54 vs.macros/-acc-into
+979 2 4 5 4 55 vs.macros/-make-list
+1373 2 2 3 4 56
+1374 0 0 0 0 0

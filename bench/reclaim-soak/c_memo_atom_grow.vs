@@ -1,0 +1,6 @@
+;; c_memo_atom_grow — c_memoize_grow's twin: the same keys stored by swap! assoc into an atom's map (retired)
+(ns c-memo-atom-grow (:require [soak-lib :as s]))
+(def W 50)
+(def a (atom {}))
+(defn round [r] (dotimes [i W] (let [x (+ 100000 (* r W) i)] (swap! a assoc [x] x))))
+(s/soak "c_memo_atom_grow" 200 20 round)

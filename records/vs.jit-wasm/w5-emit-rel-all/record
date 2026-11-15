@@ -1,0 +1,26 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-rel-all
+source src/vs/jit_wasm.vs
+span sha256:371f5a29a399f03dd22bcb87ca3749a2532b905cb410302d0218f76d8e9f61a0 757
+module fn fn.wasm sha256:77a19b9eea884b645fad81b787f2a3fc044a5c3071f858bbee13eca9143506b0 4146 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "count"
+leaf fn 4 "vs.jit-wasm/w5-sc-park"
+leaf fn 5 "vs.jit.wasm-builder/local-set"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "vs.jit-wasm/emit-gap"
+leaf fn 8 "nth"
+leaf fn 9 "vs.jit-wasm/windex"
+leaf fn 10 "vs.jit.wasm-builder/local-get"
+leaf fn 11 "vs.jit-wasm/w5-env-get"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-drop"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/w5-emit-rel-neutral
+inline vs.jit-wasm/w5-emit-rel-pass
+inline vs.jit-wasm/w5-rung-type?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

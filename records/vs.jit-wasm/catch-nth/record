@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/catch-nth
+source src/vs/jit_wasm.vs
+span sha256:55da0e8b7ba056b67b41b9172a226b5cf274ced895072c9a589e3cb628c84535 60
+module fn fn.wasm sha256:ed86d11a1a28f66e2fab3658e0f30b2d127c7427cbd09b9cb0f30a9c8b80a818 465 kind=1
+leaf fn 0 "catches"
+leaf fn 1 "vs.jit-wasm/ir-get"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

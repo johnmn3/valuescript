@@ -1,0 +1,11 @@
++
+vs.core/prog-h-misc-form-val
+vs.core/rt-acclist
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-accvec
+vs.core/rt-fnth
+vs.core/rt-form-in?
+vs.core/rt-form-tag?
+vs.core/rt-setof
+vs.macros/defn-core

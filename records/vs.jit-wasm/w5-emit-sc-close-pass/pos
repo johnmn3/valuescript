@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+341 2 2 3 2 40
+352 0 0 0 0 0
+353 2 3 3 3 65
+355 2 3 44 3 64 vs.jit-wasm/w5-sc-fi-close
+371 2 -23 9 -23 42
+446 2 3 44 3 64 vs.jit-wasm/w5-sc-fi-close
+450 2 3 3 3 65
+504 0 0 0 0 0

@@ -1,0 +1,10 @@
+=
+nil?
+not
+str
+vs.analyzer-scope/nsc-add-alias!
+vs.analyzer-scope/nsc-name
+vs.analyzer-scope/nsc-resolve-alias
+vs.analyzer/ns-op-throw
+vs.macros/and-core
+vs.macros/defn-core

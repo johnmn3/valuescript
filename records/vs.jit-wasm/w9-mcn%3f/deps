@@ -1,0 +1,12 @@
+<
+=
+vs.jit-wasm/-ir-args
+vs.jit-wasm/-wsrn
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-nth
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w9-interop-method
+vs.jit-wasm/w9-scan-args
+vs.jit-wasm/w9-sole-param-slot
+vs.macros/defn-core

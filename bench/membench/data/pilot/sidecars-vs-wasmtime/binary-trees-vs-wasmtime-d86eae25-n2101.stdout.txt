@@ -1,0 +1,6 @@
+/home/john/.local/bin/wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 binary-trees.wasm -- 21
+
+
+--------------------------------------------------------------------------------
+
+

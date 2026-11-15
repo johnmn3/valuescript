@@ -1,0 +1,8 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/ffi_cmp
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:bdbede5705285760f0e82bdebc36ab888034101636ac6a5c4eb1e1a4de90f623 449
+module kbody k1.body sha256:e0711f5afc3d338de08a77ec592fe4ea419a3204bf8c2fc8ab1507817c3c8fa4 68 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

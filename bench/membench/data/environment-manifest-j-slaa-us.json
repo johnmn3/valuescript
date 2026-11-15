@@ -1,0 +1,81 @@
+{
+ "arch": "x86_64",
+ "benchexec": {
+  "path": "/home/john/.local/bin/runexec",
+  "version": "3.35"
+ },
+ "box": "j-slaa-us",
+ "cgroup": {
+  "controllers": [
+   "cpuset",
+   "cpu",
+   "io",
+   "memory",
+   "hugetlb",
+   "pids",
+   "rdma",
+   "misc",
+   "dmem"
+  ],
+  "memory_controller": true,
+  "memory_max_file_present": false,
+  "memory_peak_file_present": false,
+  "mode": "v2"
+ },
+ "cpu": {
+  "count": 4,
+  "model": "AMD EPYC 7B13"
+ },
+ "disk_root": {
+  "free_bytes": 13948059648,
+  "total_bytes": 102915489792
+ },
+ "generated_at_utc": "2026-10-25T04:58:54.148344+00:00",
+ "hostname": "slaanet",
+ "kernel": "6.14.0-1021-gcp",
+ "kernel_version": "#22-Ubuntu SMP Thu Nov 20 03:02:36 UTC 2025",
+ "manifest_sha256": "c9a7b0b25a9d1f5ff62c3153e28a30277ae9a04e1d855c6f2ab3e3d6d746cb9c",
+ "os": "Ubuntu 25.04",
+ "python": {
+  "executable": "/usr/bin/python3",
+  "version": "3.13.3"
+ },
+ "ram_bytes": 16766816256,
+ "repo_base_sha": "ba2d3a041c1f03eb9c7030cf2623752d03f2c883",
+ "tools": {
+  "clang": {
+   "path": null,
+   "version": null
+  },
+  "gcc": {
+   "path": "/usr/bin/gcc",
+   "version": "gcc (Ubuntu 14.2.0-19ubuntu2) 14.2.0"
+  },
+  "go": {
+   "path": null,
+   "version": null
+  },
+  "java": {
+   "path": "/usr/bin/java",
+   "version": "openjdk version \"21.0.9\" 2025-10-21"
+  },
+  "node": {
+   "path": "/usr/bin/node",
+   "version": "v24.4.1"
+  },
+  "python3": {
+   "path": "/usr/bin/python3",
+   "version": "Python 3.13.3"
+  },
+  "rustc": {
+   "path": "/usr/bin/rustc",
+   "version": "rustc 1.84.1 (e71f9a9a9 2025-01-27) (built from a source tarball)"
+  },
+  "wasmtime": {
+   "path": "/home/john/.local/bin/wasmtime",
+   "version": "wasmtime 45.0.1 (83166ba31 2026-06-05)"
+  }
+ },
+ "uid": 1001,
+ "user": "john"
+}

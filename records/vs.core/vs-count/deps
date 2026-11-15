@@ -1,0 +1,17 @@
++
+=
+nil?
+type-byte
+vs.core/__vs-amCount
+vs.core/coll-count-rest
+vs.core/coll-lazy?
+vs.core/coll-node?
+vs.core/cons-rest
+vs.core/count-nonslab
+vs.core/hash-map-count
+vs.core/host-lazy-realize
+vs.core/list-count
+vs.core/set-count
+vs.core/vector-count
+vs.macros/defn-core
+vs.macros/or-core

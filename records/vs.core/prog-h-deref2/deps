@@ -1,0 +1,3 @@
+vs.core/deref
+vs.core/prog-h-derefable?
+vs.macros/defn-core

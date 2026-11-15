@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit-wasm/w9e-wasm-buffer-native-fields
+source src/vs/jit_wasm.vs
+span sha256:4991bdde9208bc5fb499d85589441f8b2da84627a50a86359b907f24416265c0 987
+module fn fn.wasm sha256:7a25da0923ca68da8563695de08cc30ebdb44d7a154d217282a9876bbd10100e 3636 kind=1
+leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 1 "less-than"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "vs.jit-wasm/w7i-node-ref"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit-wasm/w9e-wasm-buffer-native-walk"
+leaf fn 7 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 8 "vs.jit-wasm/w7i-seq-ref"
+leaf fn 9 "vs.jit-wasm/-ir-slab-unbox-form"
+inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/w9e-none?
+inline vs.jit-wasm/w9e-tri-or
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

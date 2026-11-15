@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-counter-operand?
+source src/vs/jit_wasm.vs
+span sha256:05ddb8ab0d72e167152e92ccca2e9e06cae60b72902d33f41ee845604bb68223 115
+module fn fn.wasm sha256:79828fff3765a46bd402046d4d997360b976954a98ecf2bb3f7ba4e4ec4da913 634 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/w5-value-mt"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

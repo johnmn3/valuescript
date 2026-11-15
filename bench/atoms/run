@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# vs/bench/atoms/run — ATOM-P1 benchmark driver: 3x runs, median ns/op.
+#
+#   run
+#
+# Runs vs/bench/atoms/bench_cas.vs three times via `vs run` and reports the
+# median ns per uncontended atom CAS attempt (one reset! = one kwrite = one
+# atom_cas = one extcid_bytes_equal over equal 256-B images). Prints
+# `BENCH-ATOM-CAS-MEDIAN: <ns>/op (runs: a, b, c)`; exit 0 on success.
+# The "before" number for the SIMD extcid_bytes_equal work: re-run after
+# the fix and compare the medians (report ratios — shared 4-core box).
+# Its runs take Cranelift's inliner (THE INLINER's `bench` row, vs/scripts/vs-wasm-leg --help): `vs run` is a one-shot
+# row, so the driver asks for it with VS_INLINING=1 unless VS_INLINING is set (0 measures without it).
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+export PATH="/home/john/.local/bin:$PATH"
+
+command -v wasmtime >/dev/null || { echo "FATAL: wasmtime not on PATH"; exit 2; }
+
+runs=()
+for i in 1 2 3; do
+  out="$(cd "$VS" && VS_INLINING="${VS_INLINING:-1}" bash scripts/vs-wasm-leg --cli run bench/atoms/bench_cas.vs 2>/dev/null)"
+  v="$(printf '%s' "$out" | grep -o 'reset-ns-per-op=[0-9.]*' | cut -d= -f2)"
+  [ -n "$v" ] || { echo "FATAL: run $i produced no measurement (out: $(printf '%s' "$out" | head -c 200))"; exit 1; }
+  runs+=("$v")
+  echo "  run $i: ${v} ns/op"
+done
+
+median="$(printf '%s\n' "${runs[@]}" | sort -n | sed -n '2p')"
+echo "BENCH-ATOM-CAS-MEDIAN: ${median} ns/op (runs: ${runs[0]}, ${runs[1]}, ${runs[2]})"

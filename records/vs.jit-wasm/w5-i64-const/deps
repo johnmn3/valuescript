@@ -1,0 +1,3 @@
+vs.jit.wasm-builder/wasm-buffer-byte
+vs.jit.wasm-builder/wasm-buffer-sleb
+vs.macros/defn-core

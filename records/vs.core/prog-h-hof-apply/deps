@@ -1,0 +1,7 @@
+vs.core/prog--cons
+vs.core/prog-h-hof-apply-eager
+vs.core/prog-h-hof-lzapply
+vs.core/rt-lazy?
+vs.core/rt-var-get
+vs.core/rt-var?
+vs.macros/defn-core

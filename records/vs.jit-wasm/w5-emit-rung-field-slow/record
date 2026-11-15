@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-rung-field-slow
+source src/vs/jit_wasm.vs
+span sha256:d03769c23398982c456631507c0eb8d4050b10afc36ea967be12f14b17d5ecc7 307
+module fn fn.wasm sha256:026e35c4c9a59e5fa9407744387701d3a5d10d752fbea194881c34ba9ec6e1d0 671 kind=1
+leaf fn 0 "vs.core/rt-long-of"
+leaf fn 1 "vs.jit-wasm/wasm-intern-str"
+leaf fn 2 "vs.jit-wasm/emit-gap"
+leaf fn 3 "vs.jit-wasm/w5-emit-field-slow"
+leaf fn 4 "vs.jit-wasm/wu-fi-d1"
+leaf fn 5 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 6 "vs.jit.wasm-builder/local-set"
+leaf fn 7 "vs.jit-wasm/w5-emit-lng-of"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

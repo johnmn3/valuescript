@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/ks_lg_l8
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:3f26bd585dd5821e24c2f4d62a9d6880f73869c8a8a1296c29fc7726c3258290 77
+module kbody k1.body sha256:34a2b2592554772aaa612814167443bd2a707ebbfe9adac680aea932c8fe1781 6 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "leg:runtime.ks-load8"
+layout kernel
+minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

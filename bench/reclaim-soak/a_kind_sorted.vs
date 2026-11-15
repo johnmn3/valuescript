@@ -1,0 +1,7 @@
+;; a_kind_sorted — an atom holding a sorted map (the scmp / sidx arms)
+(ns a-kind-sorted (:require [soak-lib :as s]))
+(def K 200) (def W 50)
+(def a (atom (into (sorted-map) (map (fn [i] [i i]) (range K)))))
+(defn round [r] (dotimes [i W] (swap! a assoc (mod (+ (* r W) i) K) [r i])))
+(s/soak "a_kind_sorted" 200 20 round)
+(println "count" (count @a))

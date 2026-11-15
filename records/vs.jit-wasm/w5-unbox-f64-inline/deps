@@ -1,0 +1,4 @@
+vs.jit.wasm-builder/i32-add
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/wasm-buffer-byte
+vs.macros/defn-core

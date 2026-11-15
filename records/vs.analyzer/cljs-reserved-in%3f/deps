@@ -1,0 +1,7 @@
+nil?
+not
+string-starts-with?
+vs.analyzer/reserved-name-message
+vs.analyzer/special-form-name?
+vs.macros/and-core
+vs.macros/defn-core

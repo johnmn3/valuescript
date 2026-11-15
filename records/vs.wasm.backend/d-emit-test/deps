@@ -1,0 +1,3 @@
+vs.macros/defn-core
+vs.wasm.backend/d-emit-test-node
+vs.wasm.backend/rt-pos-link

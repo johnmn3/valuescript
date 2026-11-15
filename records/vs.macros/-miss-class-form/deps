@@ -1,0 +1,16 @@
+vs.macros/-acc-into
+vs.macros/-acc-push
+vs.macros/-acc1
+vs.macros/-acc4
+vs.macros/-acc6
+vs.macros/-core-sym
+vs.macros/-kw
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-list4
+vs.macros/-make-list
+vs.macros/-make-vector
+vs.macros/-sym
+vs.macros/-vec2
+vs.macros/defn-core
+vs.reader-host/sym

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.macros/expand-in
+source src/vs/macros.vs
+span sha256:e99bc5d68c9bf18298318d5b04b54da52edccc22d8365b8f064c020524de8aa8 54
+module fn fn.wasm sha256:6dc4a9354a0b67372c321147cfd1cfe0205e7e4618188fa417582242a43eb82c 350 kind=1
+leaf fn 0 "vs.macros/in-core"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

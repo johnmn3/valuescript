@@ -1,0 +1,27 @@
+vs-record 1
+name vs.core/task-run!
+source src/vs/core.vs
+span sha256:344a8ec1a82c95836d87e8def4e807d7944356650e5240e8199a468f11e23c2f 338
+module fn fn.wasm sha256:df471f0c02a508f462fc6174d63c8ec4a74b7e5b5382302dcd0cda3a6ad0b91f 1081 kind=1
+module clo-31dcb10f595f130e clo-31dcb10f595f130e.wasm sha256:07fa0841813b9fb887f6fd306b4c5c9c0e2ea1311ade885081e7414104310834 350 kind=1 cid=clo-31dcb10f595f130e capc=2 argc=0
+leaf fn 0 "vs.core/rt-unit-begin"
+leaf fn 1 "clo-31dcb10f595f130e"
+leaf fn 2 "vs.core/rt-try0"
+leaf fn 3 "vs.core/rt-thrown?"
+leaf fn 4 "vs.core/rt-thrown-value"
+leaf fn 5 "vs.core/rt-map?"
+leaf fn 6 "\x02:message"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/-c2-get3"
+leaf fn 9 "Uncaught ("
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "): "
+leaf fn 12 "vs.core/rt-str?"
+leaf fn 13 "vs.core/vs-pr-str"
+leaf fn 14 "\x0a"
+leaf fn 15 "vs.core/rt-write"
+leaf fn 16 "vs.core/rt-unit-end"
+leaf clo-31dcb10f595f130e 0 "vs.core/task-call"
+inline vs.core/task-report
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

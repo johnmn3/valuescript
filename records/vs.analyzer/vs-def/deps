@@ -1,0 +1,9 @@
+form-nth
+reader-symbol-name
+vs.analyzer/cljs-spelled
+vs.analyzer/def-local-form
+vs.analyzer/def-reads-local?
+vs.analyzer/ns-add-def
+vs.analyzer/vs-analyze
+vs.analyzer/vs-def-core
+vs.macros/defn-core

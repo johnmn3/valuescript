@@ -1,0 +1,13 @@
+vs-record 1
+name vs.reader/vs-all-digits?
+source src/vs/reader.vs
+span sha256:f5ff2f1e9da0c88ba33d6d2e39d498b0d6baee49f5af60e70ca06b32aad73b54 237
+module fn fn.wasm sha256:e19f54907d9eb3ff848e5f17ccc4004d37cd47cb1df5be989eee7e7a52fd29e3 867 kind=1
+leaf fn 0 "length"
+leaf fn 1 "values-equal"
+leaf fn 2 "charCodeAt"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-or-equal"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

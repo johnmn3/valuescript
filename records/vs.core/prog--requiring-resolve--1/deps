@@ -1,0 +1,8 @@
+vs.core/prog--namespace--1
+vs.core/prog--resolve--1
+vs.core/prog-h-str1
+vs.core/prog-h-throwable
+vs.core/rt-nil?
+vs.core/rt-scat
+vs.core/rt-sym?
+vs.macros/defn-core

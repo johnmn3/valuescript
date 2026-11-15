@@ -1,0 +1,6 @@
+== fn
+vs-pos 1 relative
+345 2 1 77 1 106 vs.core/prog--vector--6
+406 2 1 67 1 109
+415 2 1 43 1 110 vs.core/prog-h-coll-sorted-set
+608 0 0 0 0 0

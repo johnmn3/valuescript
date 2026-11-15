@@ -1,0 +1,15 @@
+>=
+vs.compiler-utils/dsl-list4
+vs.compiler-utils/pair
+vs.jit-wasm/ir-interop-target
+vs.jit-wasm/uni-r1-fi
+vs.jit-wasm/uni-reduce-init
+vs.jit-wasm/uni-reduce-pre-off
+vs.jit-wasm/uni-reduce-pre-slot
+vs.jit-wasm/uni-reduce-reducer-off
+vs.macros/defn-core
+vs.wasm.backend/call-fi
+vs.wasm.backend/cx-mb
+vs.wasm.backend/d-host-operand
+vs.wasm.backend/d-w6-emit-self-name
+vs.wasm.backend/host-type

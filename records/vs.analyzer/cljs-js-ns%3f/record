@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/cljs-js-ns?
+source src/vs/analyzer.vs
+span sha256:40938fc26e574c2020b09afefdbca1dc53ec3c5de6be65ec1766ddb67c4da568 337
+module fn fn.wasm sha256:5f4eb4849c2f957ef64f772046629e809e0b58bab56a376edf6ff75ad3980c70 1884 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 1 "Math"
+leaf fn 2 "values-equal"
+leaf fn 3 "JSON"
+leaf fn 4 "Date"
+leaf fn 5 "Number"
+leaf fn 6 "Object"
+leaf fn 7 "String"
+leaf fn 8 "Array"
+leaf fn 9 "Promise"
+leaf fn 10 "Symbol"
+leaf fn 11 "Error"
+leaf fn 12 "RegExp"
+leaf fn 13 "Boolean"
+leaf fn 14 "console"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

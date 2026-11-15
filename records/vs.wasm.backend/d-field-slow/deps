@@ -1,0 +1,16 @@
++
+-
+=
+vs.compiler-utils/dsl-list1
+vs.compiler-utils/form-concat
+vs.compiler-utils/form-range
+vs.compiler-utils/pair-form
+vs.jit-wasm/-wcoff
+vs.jit-wasm/call-arg
+vs.jit-wasm/ir-call-argc
+vs.jit-wasm/wu-fi-d4
+vs.jit-wasm/wu-fi-d6
+vs.macros/defn-core
+vs.wasm.backend/d-emit-as-boxed
+vs.wasm.backend/dcall-form
+vs.wasm.backend/host-type

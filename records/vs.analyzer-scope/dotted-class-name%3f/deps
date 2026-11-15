@@ -1,0 +1,9 @@
++
+<
+>
+string-length
+subs
+vs.analyzer-scope/-last-dot
+vs.analyzer-scope/upper-initial?
+vs.macros/and-core
+vs.macros/defn-core

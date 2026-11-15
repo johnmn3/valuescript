@@ -1,0 +1,15 @@
+=
+nil?
+vs.jit-wasm/call-arg
+vs.jit-wasm/ir-call-argc
+vs.jit-wasm/ir-if-else
+vs.jit-wasm/ir-if-test
+vs.jit-wasm/ir-if-then
+vs.jit-wasm/ir-interop-target
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/uni-callee-name
+vs.jit-wasm/w5-char-code-at?
+vs.jit-wasm/w5-same-local?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,39 @@
+vs-record 1
+name vs.core/prog--subseq--3
+source src/vs/core.vs
+span sha256:bed93c32ca9d0bb40e97d5604488da389ba4898f24346a3fd870e7c3a216b0b0 218
+module fn fn.wasm sha256:dbd33d3097ccb441139a6122508ee8ccfe008101d88d7d4d15b65e94d9f34799 1671 kind=1
+module clo-b0a0c72591bcde53 clo-b0a0c72591bcde53.wasm sha256:b9a22338f0862437721b6f14f008175d70cf92b576c9f7464095ee5426bdcbb4 569 kind=1 cid=clo-b0a0c72591bcde53 capc=3 argc=1
+leaf fn 0 "vs.core/rt-call2"
+leaf fn 1 "vs.core/rt-truthy?"
+leaf fn 2 "vs.core/prog--seq"
+leaf fn 3 "vs.core/rt-sorted-seek"
+leaf fn 4 "vs.core/prog--drop--2"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/prog--first"
+leaf fn 8 "vs.core/rt-set?"
+leaf fn 9 "vs.core/rt-seqat"
+leaf fn 10 "vs.core/rt-sorted-compare"
+leaf fn 11 "vs.core/prog--next"
+leaf fn 12 "clo-b0a0c72591bcde53"
+leaf fn 13 "vs.core/rt-map?"
+leaf fn 14 "vs.core/rt-sorted?"
+leaf fn 15 "\x02:vs-type"
+leaf fn 16 "vs.core/-c2-get3"
+leaf fn 17 "vs.thread/AsyncIterable"
+leaf fn 18 "values-equal"
+leaf fn 19 "vs.core/prog-h-take-while-async-wasm"
+leaf fn 20 "vs.core/prog-h-lztakewhile"
+leaf clo-b0a0c72591bcde53 0 "vs.core/rt-set?"
+leaf clo-b0a0c72591bcde53 1 "vs.core/rt-seqat"
+leaf clo-b0a0c72591bcde53 2 "vs.core/rt-sorted-compare"
+leaf clo-b0a0c72591bcde53 3 "vs.core/rt-call2"
+leaf clo-b0a0c72591bcde53 4 "vs.core/rt-truthy?"
+inline vs.core/prog--take-while--2
+inline vs.core/prog-h-sc-from
+inline vs.core/prog-h-sc-head
+inline vs.core/prog-h-sc-in?
+inline vs.core/prog-h-sc-up?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

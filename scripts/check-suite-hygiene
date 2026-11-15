@@ -1,0 +1,191 @@
+#!/usr/bin/env bash
+# check-suite-hygiene — L16 C1 + C2: nothing red by design lives in the discovered suite, and every test file names the gaps and
+# constraints it pins in one header line the scoreboard (L17) parses.
+#
+#   vs/scripts/check-suite-hygiene [--literal] [--self-test]
+#
+# C1 (master plan §2 rule 5). Three clauses, each a hard fail:
+#   1. no file under vs/test/ matches (case-insensitively: "fails today" is the same marker as "FAILS TODAY")
+#      FAILS TODAY | EXPECTED STATUS: FAIL | WALLED by design | xfail | t.skip | notImplemented
+#      -- the one carve-out: `xfail` as the directory name in a path, `test-xfail/` (a comment that POINTS at the carrier of a moved
+#      test is the ledger rule 8 asks for, not a marker of redness; a bare `xfail`, `:xfail`, `;; xfail` is still refused);
+#   2. vs/.vs-test-receipt.json records no FAIL and no WALLED (its fail/walled counts are 0 and no row starts FAIL or WALLED);
+#   3. every test file under vs/test-xfail/ carries the C2 header line (a red-by-design file must say which gap it pins and
+#      which constraint turns it green). "Test file" is what `vs test` discovers: `*_test.vs`, `*-test.vs` (L06's spelling),
+#      `*_test.cljs|clj|cljc`. The plan's words are "a file whose header lacks ;; gaps:"; read literally that reaches READMEs,
+#      Python/JS drivers and binary fixtures, none of which can carry a `;;` line (and a fixture's line numbers are asserted on),
+#      so the default scope is the test files and --literal measures the plan's wording as written (every file) and says how
+#      many offenders that reading adds -- the number is reported, never dropped (L16 unit 2, the two teams' unification).
+# C2. A line  ;; gaps: <id> <id> ... · constraints: L<NN>/C<n> L<NN>/C<n> ...  within the first 15 lines of
+#   every `*_test.vs` under vs/test/ and vs/test-xfail/ and every vs/wasm-threads/tests/progs/*.vs that was ADDED since the audit
+#   (f3ce8ab3c; HYGIENE_BASE overrides; "added" = tracked or untracked in the work tree but absent from that commit). A file older
+#   than the audit is exempt until it is added to the set by a move/rename (a file that gained a path since the audit is added).
+#   A test that pins no gap says `;; gaps: none · constraints: none` (explicitly, never by omission). The same test-file
+#   set as C1.3 (`*_test.vs`, `*-test.vs`, ...), and `*.vs` under progs/.
+#
+# ATTRIBUTION. A failing run ends with the offenders counted  (vs/test/<dir>, vs/test-xfail/<work>,
+# wasm-threads/tests/progs): the number is the gate's, the owner is the directory's.
+#
+# --literal applies the plan's regex with no `test-xfail/` carve-out and clause 3 to EVERY file under vs/test-xfail/ (the twin
+# implementation's reading); it is the measurement of how far the carve-out and the test-file scope narrow the plan's words.
+#
+# Exit 0 = OK; exit 1 = a clause failed (each offender named on stderr); exit 2 = usage / environment.
+# --self-test builds a throwaway git repo, requires the clean tree to exit 0, then plants one offence per clause and requires
+# exit 1 naming it (a planted "FAILS TODAY", a bare xfail, a receipt row WALLED, a headerless xfail file, a headerless added file),
+# and a path-pointer to `test-xfail/` to exit 0.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+
+LITERAL=0
+TESTRE='(_|-)test\.(vs|cljs|clj|cljc)$'   # what `vs test` discovers (the `-test` spelling is L06's)
+OFFENDERS="$(mktemp)"                      # one offending path per line, for the attribution tally
+offend() { printf '%s\n' "$1" >> "$OFFENDERS"; }
+
+hygiene() {  # <root of the vs project: the dir holding test/ test-xfail/ wasm-threads/ .vs-test-receipt.json> <git toplevel> <base commit>
+  local vsroot="$1" top="$2" base="$3" bad=0 f rel
+  : > "$OFFENDERS"
+  local FORBID='FAILS TODAY|EXPECTED STATUS: FAIL|WALLED by design|xfail|t\.skip|notImplemented'
+  local HDR='^;; gaps: [^ ].* · constraints: [^ ].*$'
+
+  # --- C1.1 forbidden words under vs/test (the path token test-xfail/ is a pointer, not a marker; --literal keeps it) ---
+  if [ -d "$vsroot/test" ]; then
+    local carve=1; [ "$LITERAL" = 0 ] || carve=0
+    while IFS= read -r hit; do
+      [ -n "$hit" ] || continue
+      echo "check-suite-hygiene: C1 forbidden marker: $hit" >&2; bad=1; offend "${hit%%:*}"
+    done < <(cd "$vsroot" && grep -rIniE "$FORBID" test 2>/dev/null \
+               | awk -F: -v carve="$carve" '{ line=$0; sub(/^[^:]*:[0-9]+:/, "", line); if (carve == 1) gsub(/test-xfail\//, "", line); low=tolower(line);
+                            if (low ~ /fails today|expected status: fail|walled by design|xfail|t\.skip|notimplemented/) print $1 ":" $2 ": " substr(line, 1, 120) }')
+  fi
+
+  # --- C1.2 the receipt records no FAIL / WALLED ---
+  local rc="$vsroot/.vs-test-receipt.json"
+  if [ -f "$rc" ]; then
+    local out
+    out="$(python3 -I - "$rc" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1])); bad=[]
+if d.get('fail',0)!=0: bad.append('fail=%s'%d.get('fail'))
+if d.get('walled',0)!=0: bad.append('walled=%s'%d.get('walled'))
+for r in d.get('rows',[]):
+    if r.startswith('FAIL') or r.startswith('WALLED'): bad.append(r[:100])
+print('\n'.join(bad[:8]))
+PY
+)"
+    if [ -n "$out" ]; then
+      echo "check-suite-hygiene: C1 the receipt records a red file:" >&2; printf '%s\n' "$out" | sed 's/^/  /' >&2; bad=1; offend ".vs-test-receipt.json"
+    fi
+  else
+    echo "check-suite-hygiene: C1 no receipt at $rc" >&2; bad=1; offend ".vs-test-receipt.json"
+  fi
+
+  # --- C1.3 every test file under test-xfail carries the header (--literal: every file) ---
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    if ! sed -n '1,15p' "$vsroot/$f" | grep -aqE "$HDR"; then
+      echo "check-suite-hygiene: C1 test-xfail file without the ';; gaps:' header (C2 format): $f" >&2; bad=1; offend "$f"
+    fi
+  done < <(cd "$vsroot" && if [ "$LITERAL" = 1 ]; then find test-xfail -type f; else find test-xfail -type f | grep -E "$TESTRE"; fi 2>/dev/null | sort)
+
+  # --- C2 files added since the audit carry the header ---
+  local relvs; relvs="$(cd "$vsroot" && git rev-parse --show-prefix 2>/dev/null)"; relvs="${relvs%/}"
+  local old cur
+  old="$(mktemp)"; cur="$(mktemp)"
+  git -C "$top" ls-tree -r --name-only "$base" 2>/dev/null | sort > "$old"
+  { git -C "$top" ls-files -c; git -C "$top" ls-files -o --exclude-standard; } | sort -u > "$cur"
+  while IFS= read -r rel; do
+    case "$rel" in
+      "$relvs"/test/*|"$relvs"/test-xfail/*) printf '%s' "$rel" | grep -qE "$TESTRE" || continue ;;
+      "$relvs"/wasm-threads/tests/progs/*.vs) ;;
+      *) continue ;;
+    esac
+    [ -f "$top/$rel" ] || continue
+    if ! sed -n '1,15p' "$top/$rel" | grep -qE "$HDR"; then
+      echo "check-suite-hygiene: C2 added since ${base:0:9} without the ';; gaps: … · constraints: …' header: ${rel#"$relvs"/}" >&2; bad=1; offend "${rel#"$relvs"/}"
+    fi
+  done < <(comm -13 "$old" "$cur")
+  rm -f "$old" "$cur"
+  return "$bad"
+}
+
+if [ "${1:-}" = "--literal" ]; then LITERAL=1; shift; fi
+if [ "${1:-}" = "--self-test" ]; then
+  t="$(mktemp -d)"; trap 'rm -rf "$t" "$OFFENDERS"' EXIT; bad=0
+  mk() {  # a clean throwaway repo: one OLD headerless test (exempt), then one added good file per area
+    rm -rf "$t/r"; mkdir -p "$t/r/vs/test/vs" "$t/r/vs/test-xfail/lane" "$t/r/vs/wasm-threads/tests/progs"
+    ( cd "$t/r" && git init -q . && git config user.email t@t && git config user.name t
+      printf '(ns old-test)\n' > vs/test/vs/old_test.vs
+      printf '{"fail":0,"walled":0,"rows":["PASS    vs/old_test.vs  (1 passed, 0 failed)"]}\n' > vs/.vs-test-receipt.json
+      git add -A && git commit -qm base
+      git rev-parse HEAD > "$t/base" )
+    printf ';; gaps: X-01 · constraints: L99/C1\n(ns good-test)\n;; see vs/test-xfail/lane/y_test.vs\n' > "$t/r/vs/test/vs/good_test.vs"
+    printf ';; gaps: X-01 · constraints: L99/C2\n(ns red-test)\n' > "$t/r/vs/test-xfail/lane/y_test.vs"
+    printf ';; gaps: none · constraints: none\n(ns prog)\n' > "$t/r/vs/wasm-threads/tests/progs/p.vs"
+  }
+  run() { ( cd "$t/r/vs" && hygiene "$t/r/vs" "$t/r" "$(cat "$t/base")" ) 2> "$t/err"; }
+  mk
+  if run; then echo "check-suite-hygiene self-test: the clean tree exits 0, a pointer to test-xfail/ and an old headerless file are fine (ok)"
+  else echo "check-suite-hygiene self-test: the clean tree FAILED: $(cat "$t/err")" >&2; bad=1; fi
+  plant() {  # <label> <expect-regex> <command run in the repo root>
+    mk; ( cd "$t/r" && eval "$3" )
+    if run; then echo "check-suite-hygiene self-test: $1 was NOT refused" >&2; bad=1
+    elif grep -qE "$2" "$t/err"; then echo "check-suite-hygiene self-test: $1 refused, exit 1 (ok)"
+    else echo "check-suite-hygiene self-test: $1 refused without naming it: $(cat "$t/err")" >&2; bad=1; fi
+  }
+  plant 'a planted FAILS TODAY'            'C1 forbidden marker: .*planted_test.vs'  "printf ';; gaps: none · constraints: none\n;; FAILS TODAY\n' > vs/test/vs/planted_test.vs"
+  plant 'a lower-case "fails today"'       'C1 forbidden marker: .*lower_test.vs'    "printf ';; gaps: none · constraints: none\n;; Severity: correctness — fails today\n' > vs/test/vs/lower_test.vs"
+  plant 'a bare xfail marker'              'C1 forbidden marker: .*bare_test.vs'     "printf ';; gaps: none · constraints: none\n;; xfail: later\n' > vs/test/vs/bare_test.vs"
+  plant 'a receipt row WALLED'             'C1 the receipt records a red file'       "printf '{\"fail\":0,\"walled\":0,\"rows\":[\"WALLED(run trap) vs/x_test.vs\"]}\n' > vs/.vs-test-receipt.json"
+  plant 'a headerless test-xfail file'     'C1 test-xfail file without.*z_test.vs'   "printf '(ns z-test)\n' > vs/test-xfail/lane/z_test.vs"
+  plant 'a headerless file added since the audit' 'C2 added since .*new_test.vs'      "printf '(ns new-test)\n' > vs/test/vs/new_test.vs"
+  plant 'a headerless added thread prog'   'C2 added since .*q.vs'                    "printf '(ns q)\n' > vs/wasm-threads/tests/progs/q.vs"
+  plant 'a headerless -test.vs in test-xfail (L06 spelling)' 'C1 test-xfail file without.*hy-test.vs' "printf '(ns hy-test)\n' > vs/test-xfail/lane/hy-test.vs"
+  plant 'a headerless -test.vs added under vs/test' 'C2 added since .*hy2-test.vs'    "printf '(ns hy2-test)\n' > vs/test/vs/hy2-test.vs"
+  # the narrowings are explicit: a README / driver in test-xfail and a `test-xfail/` pointer are fine by default, and --literal refuses both
+  mk; printf 'drivers read me\n' > "$t/r/vs/test-xfail/lane/README.md"; printf '#!/bin/sh\n' > "$t/r/vs/test-xfail/lane/run.sh"
+  if run; then echo "check-suite-hygiene self-test: a README and a driver in test-xfail are not test files, exit 0 by default (ok)"
+  else echo "check-suite-hygiene self-test: a README/driver in test-xfail was refused by default: $(cat "$t/err")" >&2; bad=1; fi
+  if ( LITERAL=1; run ); then echo "check-suite-hygiene self-test: --literal did NOT refuse the headerless README" >&2; bad=1
+  elif grep -q 'test-xfail file without.*README.md' "$t/err" && grep -q 'test-xfail file without.*run.sh' "$t/err"; then
+    echo "check-suite-hygiene self-test: --literal refuses every file under test-xfail without the header, exit 1 (ok)"
+  else echo "check-suite-hygiene self-test: --literal refused without naming the README/driver: $(cat "$t/err")" >&2; bad=1; fi
+  mk
+  if ( LITERAL=1; run ); then echo "check-suite-hygiene self-test: --literal did NOT refuse the carrier-directory pointer" >&2; bad=1
+  elif grep -q 'C1 forbidden marker: .*good_test.vs' "$t/err"; then echo "check-suite-hygiene self-test: --literal refuses the test-xfail/ pointer the default carves out, exit 1 (ok)"
+  else echo "check-suite-hygiene self-test: --literal refused without naming the pointer: $(cat "$t/err")" >&2; bad=1; fi
+  exit "$bad"
+fi
+# --list [VSROOT]: the one discovery of the headed test files, for the scoreboard (vs/scripts/gap-scoreboard reads it, it keeps no
+# second discovery): one line per file under test/, test-xfail/ (the same TESTRE set as C1.3/C2) and wasm-threads/tests/progs/*.vs that
+# carries the C2 header within its first 15 lines -- path relative to VSROOT, TAB, the gap ids, TAB, the constraints. Exit 0.
+if [ "${1:-}" = "--list" ]; then
+  LROOT="${2:-$(cd "$HERE/.." && pwd)}"
+  [ -d "$LROOT" ] || { echo "check-suite-hygiene: --list: no such directory: $LROOT" >&2; exit 2; }
+  cd "$LROOT" || exit 2
+  { find test test-xfail -type f 2>/dev/null | grep -E "$TESTRE"; find wasm-threads/tests/progs -type f -name '*.vs' 2>/dev/null; } | LC_ALL=C sort |
+  while IFS= read -r f; do
+    hl="$(sed -n '1,15p' "$f" | grep -aE '^;; gaps: [^ ].* · constraints: [^ ].*$' | head -n 1)"
+    [ -n "$hl" ] || continue
+    hl="${hl#;; gaps: }"; printf '%s\t%s\t%s\n' "$f" "${hl%% · constraints: *}" "${hl#* · constraints: }"
+  done
+  exit 0
+fi
+[ $# -eq 0 ] || { echo "usage: check-suite-hygiene [--literal] [--self-test] | --list [VSROOT]" >&2; exit 2; }
+
+VS="$(cd "$HERE/.." && pwd)"
+TOP="$(git -C "$VS" rev-parse --show-toplevel 2>/dev/null)" || { echo "check-suite-hygiene: not in a git work tree" >&2; exit 2; }
+BASE="${HYGIENE_BASE:-f3ce8ab3c}"
+git -C "$TOP" cat-file -e "$BASE^{commit}" 2>/dev/null || { echo "check-suite-hygiene: base commit $BASE is not in this clone" >&2; exit 2; }
+trap 'rm -f "$OFFENDERS"' EXIT
+mode=""; [ "$LITERAL" = 0 ] || mode=" --literal"
+if hygiene "$VS" "$TOP" "$BASE"; then
+  nh="$(cd "$VS" && find test test-xfail -type f | grep -cE "$TESTRE")"
+  echo "CHECK-SUITE-HYGIENE$mode: OK ($nh test files scanned; no red-by-design marker under vs/test, receipt green, every test-xfail test file and every test file added since ${BASE:0:9} headed)"
+  exit 0
+fi
+# the attribution: distinct offending files per area directory (vs/test/<dir>, vs/test-xfail/<area>, wasm-threads/tests/progs)
+nfiles="$(sort -u "$OFFENDERS" | wc -l)"
+echo "check-suite-hygiene: offending files by lane directory (each file once, however many clauses it breaks):" >&2
+sort -u "$OFFENDERS" | awk -F/ '{ d = ($1 == "test" || $1 == "test-xfail") ? $1 "/" $2 : (NF > 2 ? $1 "/" $2 "/" $3 "/" $4 : $1); c[d]++ } END { for (k in c) printf "  %4d  %s\n", c[k], k }' | sort -rn >&2
+echo "CHECK-SUITE-HYGIENE$mode: FAIL ($nfiles offending files; offenders above)" >&2
+exit 1

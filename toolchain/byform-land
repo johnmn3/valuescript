@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# byform-land <chain-work> <source-commit> — THE BY-FORM LAND, the current build's land step
+# (origin: flip lane L3 Phase 2; promoted from the lane's data dir into the toolchain, docs pass 4, 2026-10-24):
+# the chain's stage_land (vs/toolchain/chain) over the by-form artifact instead of gen3.
+# Same steps, same tools, same receipts: the builder manifest (the manifest tool's `byform`
+# verb — the generation block records the by-form production, no gen1/2/3), the core derived
+# by core-modules + the builder's own `core drop` (held to its walk's E receipt: no coarse
+# fallback), both seals verified. Output: <chain-work>/land/ with the nine landed files.
+# The tree is NOT touched here; the landing copy into vs/src/vs/kernel/wasm is a separate step.
+set -uo pipefail
+WORK="$(cd "$1" && pwd)"; SOURCE_COMMIT="$2"
+HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; VS="$REPO/vs"
+. "$HERE/price-guard"; price_guard land "$0" "$@"   # THE TWO-TIMES STOP (prices.tsv)
+TOOLS=$WORK/tools; mkdir -p $TOOLS $WORK/logs
+LOG=$WORK/byform-land.log; : > $LOG
+export PATH=$REPO/node_modules/.bin:/home/hatch/.local/bin:$PATH
+WASMTIME=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+say() { echo "$* ($(TZ=America/New_York date '+%I:%M:%S %p ET'))" >> $LOG; echo "$*"; }
+fatal() { say "FATAL $*"; exit 1; }
+# main's procedure governs (vs/docs/procedure.md): refuse to build on a branch that has
+# not merged main's latest build-procedure change (vs/scripts/check-procedure-current exits 3). VS_PROCEDURE_STALE_OK=1
+# builds a historical commit on purpose; an offline check (UNKNOWN) warns and builds.
+if [ ! -f "$VS/scripts/check-procedure-current" ]; then
+  say "procedure check skipped: not in this export"
+elif [ "${VS_PROCEDURE_STALE_OK:-}" != 1 ]; then
+  bash "$VS/scripts/check-procedure-current" > $WORK/logs/procedure.log 2>&1
+  [ $? = 3 ] && { cat $WORK/logs/procedure.log >&2; fatal "procedure STALE: merge origin/main first (logs/procedure.log)"; }
+fi
+# THE TOOL CACHE (Act 4 T-SHIP-P 1; D4-6, D4-18(c)) by THE TOOL BUILDER (toolchain/tool-pair; D4-21): a tool is the
+# launcher's content-keyed compile (vs-wasm-leg --tool: the tool's source closure, the builder, the core, the launcher,
+# each by sha256 through a stat memo) by the installed pair (D4-59: the bootstrap 3967497266143636 retired), so a second work dir
+# compiles nothing (a landing's new pair recompiles each tool once); copied into this work dir so the run reads its own file.
+. "$(dirname "$0")/tool-pair"
+tool() { local wasm=$TOOLS/$1.wasm c
+  if [ ! -s $wasm ]; then
+    c=$(tool_wasm $1 $WORK/logs/compile-$1.log) && cp "$c" $wasm || fatal "compile $1.vs"
+  fi
+  echo $wasm; }
+run() { local wasm; wasm=$(tool $1) || exit 1; shift; "${WASMTIME[@]}" --dir /::/ $wasm "$@"; }
+# THE DIGEST MEMO (2026-10-28): the VS sha256 tool hashes ~73 KB/s on the session box (MEASURED: 118 s for the 8.6 MB
+# linked module, `sha256sum` 0.03 s), and this script asked it for the same unchanged file's digest more than once. A
+# digest is kept per work dir by path, size, mtime and inode (a rewritten file is a new key): same digests, each once.
+sha() { local key digest memo=$WORK/logs/sha.memo
+  key="$(stat -L -c '%n|%s|%y|%i' "$1" 2>/dev/null)" || fatal "sha256 $1"
+  digest=$(awk -F'\t' -v k="$key" '$1==k{print $2; exit}' $memo 2>/dev/null)
+  if [ -z "$digest" ]; then
+    digest=$(run sha256 "$1" 2> $WORK/logs/sha256.err | grep -xE '[0-9a-f]{64}') || fatal "sha256 $1"
+    printf '%s\t%s\n' "$key" "$digest" >> $memo
+  fi
+  echo $digest; }
+seal() { local module=$1 dir; dir=$(dirname $1)
+  ( cd $dir && "${WASMTIME[@]}" --dir "$dir::/" $module symtab - > ${module%.wasm}.img ) || return 1
+  run symtab seal $module ${module%.wasm}.img $(sha $module); }
+verify_seal() { local module=$1 dir; dir=$(dirname $1)
+  ( cd $dir && "${WASMTIME[@]}" --dir "$dir::/" $module symtab - > ${module%.wasm}.vimg ) || return 1
+  run symtab verify $module $2 ${module%.wasm}.vimg $(sha $module); }
+CORPUS="vs/src/vs/reader.vs vs/src/vs/ir.vs vs/src/vs/analyzer_scope.vs vs/src/vs/macros.vs vs/src/vs/analyzer.vs vs/src/vs/core.vs vs/src/vs/jit/wasm_numtype.vs vs/src/vs/jit/wasm_builder.vs vs/src/vs/jit_wasm.vs vs/src/vs/jit/runtime_abi.vs vs/src/vs/compiler_utils.vs vs/src/vs/wasm/backend.vs vs/src/vs/wasm/encode.vs"
+COMMITTED=$VS/src/vs/kernel/wasm
+# the stream the link used: byform-link writes its path to <work>/byform.stream (a work dir linked before that note
+# existed falls back to the retired chain's genB/stream)
+STREAM=$(cat $WORK/byform.stream 2>/dev/null || echo $WORK/genB/stream)
+[ -s $STREAM/all.rec ] || fatal "no linked stream at $STREAM (all.rec): run byform-link over this work dir first"
+
+# the manifest tool is recompiled: the tree's manifest.vs carries the byform verb (this lane)
+rm -f $TOOLS/manifest.wasm
+
+land=$WORK/land; rm -rf $land; mkdir -p $land
+for x in wasm symtab names; do cp $WORK/byform.$x $land/valuescript.$x || fatal "no byform.$x"; done
+say "land: the by-form artifact as valuescript.* ($(stat -c %s $land/valuescript.wasm) B, sha $(sha256sum < $land/valuescript.wasm | cut -c1-16))"
+
+# the replaced manifest: the committed builder manifest this landing supersedes
+git -C $REPO show HEAD:vs/src/vs/kernel/wasm/valuescript.manifest.json > $land/replaced.manifest.json || fatal "no committed manifest"
+
+# the source tree at the source commit, with member digests (the chain's tree_at)
+tree=$land/source-tree; rm -rf $tree
+for file in $CORPUS; do
+  mkdir -p $tree/$(dirname $file)
+  if git -C $REPO show "$SOURCE_COMMIT:$file" > $tree/$file 2>/dev/null; then
+    run manifest members $tree/$file $tree/$file.members >> $LOG 2>&1 && [ -f $tree/$file.members ] || fatal "members $file"
+  else rm -f $tree/$file; fi
+done
+say "land: source tree at $SOURCE_COMMIT + members"
+
+# the template THIS LINK built (U4.4 (i) B2, D9-20: no step reads a template it did not build) — its sha must be the one
+# byform-link recorded when it built it; there is no cut to fall back to
+[ -s $WORK/template.wasm ] && [ -s $WORK/template.built ] || fatal "no template built by this link (<work>/template.wasm + template.built)"
+[ "$(sha $WORK/template.wasm)" = "$(cat $WORK/template.built)" ] || fatal "template.wasm is not the template this link built (template.built)"
+: > $land/digests
+for f in $land/valuescript.wasm $land/valuescript.symtab $land/valuescript.names $WORK/template.wasm; do echo "$f $(sha $f)" >> $land/digests; done
+for f in $CORPUS; do echo "$REPO/$f $(sha $REPO/$f)" >> $land/digests; [ -f $tree/$f ] && echo "$tree/$f $(sha $tree/$f)" >> $land/digests; done
+
+run manifest byform --artifact $land/valuescript.wasm --template $WORK/template.wasm --template-manifest $land/replaced.manifest.json \
+  --stream $STREAM --source-commit $SOURCE_COMMIT \
+  --repo $REPO --source-tree $tree --digests $land/digests \
+  --out $land/valuescript.manifest.json > $WORK/logs/land-manifest.log 2>&1
+grep -q '^wrote ' $WORK/logs/land-manifest.log || fatal "builder manifest (logs/land-manifest.log: $(tail -2 $WORK/logs/land-manifest.log))"
+say "land: $(grep '^wrote ' $WORK/logs/land-manifest.log | sed "s|$land/||")"
+
+# ── the core, derived from the by-form builder exactly as stage_land derives it from gen3 ──
+core=$land/core; mkdir -p $core; cp $land/valuescript.wasm $land/valuescript.names $land/valuescript.manifest.json $core/
+run core-modules $land/valuescript.wasm $VS/toolchain/core-set.tsv $core/valuescript-core.modules > $WORK/logs/land-core-modules.log 2>&1
+grep -q '^CORE-MODULES: ' $WORK/logs/land-core-modules.log && [ -s $core/valuescript-core.modules ] || fatal "core-modules"
+say "land: $(grep '^CORE-MODULES: ' $WORK/logs/land-core-modules.log | sed "s| -> .*||")"
+awk -F'\t' '$1 == "drop" { print $3 "\t" $4 }' $core/valuescript-core.modules > $core/core.drop
+( cd $core && timeout 300 "${WASMTIME[@]}" --dir "$core::/" valuescript.wasm core drop core.drop valuescript.wasm > core.out 2> core.err ) || fatal "the core verb (land/core/core.err)"
+[ -s $core/valuescript-core.wasm ] || fatal "the core verb wrote no valuescript-core.wasm"
+awk '$1 == "E" && NF == 5 && $4 == 0 && $5 == 0 { ok = 1 } END { exit !ok }' $core/core.err \
+  || fatal "the core verb's walk took a coarse fallback: $(grep '^E ' $core/core.err | tail -1)"
+say "land: the core's walk $(grep '^E ' $core/core.err | tail -1) (no coarse fallback)"
+seal $core/valuescript-core.wasm > $WORK/logs/land-core-seal.log 2>&1; grep -q '^SYMTAB-SEAL: ' $WORK/logs/land-core-seal.log || fatal "core seal"
+: > $core/digests
+for f in valuescript-core.wasm valuescript.wasm valuescript-core.symtab valuescript-core.names valuescript-core.modules; do echo "$core/$f $(sha $core/$f)" >> $core/digests; done
+run manifest core --core $core/valuescript-core.wasm --builder $core/valuescript.wasm --digests $core/digests \
+  --out $core/valuescript-core.manifest.json > $WORK/logs/land-core-manifest.log 2>&1
+grep -q '^wrote ' $WORK/logs/land-core-manifest.log || fatal "core manifest"
+for x in wasm symtab names manifest.json modules; do cp $core/valuescript-core.$x $land/; done
+say "land: core $(grep '^wrote ' $WORK/logs/land-core-manifest.log | sed "s|$core/||")"
+for module in valuescript valuescript-core; do
+  verify_seal $land/$module.wasm $land/$module.symtab > $WORK/logs/land-verify-$module.log 2>&1 || fatal "$module sidecar"
+  say "land: $(grep -h 'SYMTAB-VERIFY' $WORK/logs/land-verify-$module.log)"
+done
+# THE SPEED GATE (toolchain/speed-gate; Act 4 G2, D4-11): the fixed probe compiled by the landed pair and by the tree's
+# committed pair (the one this landing replaces), timed over the same 1,000,000 bytes — a new pair slower beyond the
+# gate's measured tolerance stops the landing (the 7.6× of U1.5's pair would have stopped here)
+bash "$HERE/speed-gate" $land $VS/src/vs/kernel/wasm $WORK > $WORK/logs/land-speed-gate.log 2>&1; sg=$?
+say "land: $(grep -E '^SPEED-GATE: ' $WORK/logs/land-speed-gate.log | tail -1)"
+[ $sg = 0 ] || fatal "THE SPEED GATE rc=$sg (logs/land-speed-gate.log)"
+say "BYFORM-LAND DONE: nine files in $land"
+ls -la $land | grep -E "valuescript" | awk '{print $5, $9}'
+# THE PRIME (toolchain/land-prime; Act 4 U4.3): the first run of the new pair compiles nothing — THE IMAGE of the
+# landed builder and core (the launcher's engine flags, one per-host cache, keyed by sha256 + host) and the source-map
+# tool compiled against land/'s pair (the launcher's content-keyed tool cache). The shas are THE DIGEST MEMO's, already
+# taken above (no second hash). Never committed, never a landing file; a step that fails is named and the pair lands.
+bash "$HERE/land-prime" $land "$(sha $land/valuescript.wasm)" "$(sha $core/valuescript-core.wasm)" 2>&1 \
+  | while IFS= read -r l; do say "land: $l"; done

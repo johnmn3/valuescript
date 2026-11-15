@@ -1,0 +1,34 @@
+vs-record 1
+name vs.core/coll-count-rest
+source src/vs/core.vs
+span sha256:4a62a2f898d52ce80554e78122707671c0cd6eb048152da1f0974d819a23e0f5 1089
+module fn fn.wasm sha256:c96d1e605a8b58220f22970c5da17ef0dd60576db1715e519be1eea591787d6c 3201 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/vs-count"
+leaf fn 2 "java.lang.UnsupportedOperationException"
+leaf fn 3 "count"
+leaf fn 4 ": hostless wall \xe2\x80\x94 "
+leaf fn 5 "vs.core/__vs-strConcat"
+leaf fn 6 "a deftype needs its backing-map offset and an hmCount over it, and a transient needs its class state"
+leaf fn 7 "vs.core/prog-h-throwable"
+leaf fn 8 "throw-error"
+leaf fn 9 "js/Array.isArray"
+leaf fn 10 "_type"
+leaf fn 11 "aget"
+leaf fn 12 "js-map"
+leaf fn 13 "sorted-map"
+leaf fn 14 "alength"
+leaf fn 15 "vs.core/js-typeof"
+leaf fn 16 "number"
+leaf fn 17 "string"
+leaf fn 18 "boolean"
+leaf fn 19 "object"
+leaf fn 20 "vs.core/char-code-at-0"
+leaf fn 21 "count: can't apply to symbol"
+leaf fn 22 "length"
+leaf fn 23 "a plain JS object counts through Object.keys, and a transient through its class state"
+leaf fn 24 "count: can't apply to "
+inline vs.core/-hostless-wall
+inline vs.core/coll-jsmap-tagged?
+layout value collection
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

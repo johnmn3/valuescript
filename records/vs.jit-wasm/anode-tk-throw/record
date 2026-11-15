@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/anode-tk-throw
+source src/vs/jit_wasm.vs
+span sha256:70a2aaee5eabefee3bd80e5e258cbf25159e789ea91f0153fd33fc8c2a2f926c 67
+module fn fn.wasm sha256:c3306bc4e7f221188ce9555ca6a3f01fdf3f6f50e6b9b46759bb5bb835d77f7d 333 kind=1
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

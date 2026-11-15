@@ -1,0 +1,9 @@
++
+vs.core/prog--bit-and--2
+vs.core/prog--bit-or--2
+vs.core/prog-h-hex8
+vs.core/prog-h-rand-next
+vs.core/prog-h-uuid-of
+vs.core/rt-scat
+vs.core/rt-ssub
+vs.macros/defn-core

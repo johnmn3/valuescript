@@ -1,0 +1,8 @@
+vs-record 1
+name vs.ir/vs-ir-types
+source src/vs/ir.vs
+span sha256:77df56f4d6067ff09465b693da8894b3d56ba36b798ccdb457a93de1bf37af26 44
+module fn fn.wasm sha256:823e3a1d1da68d5e9e82c823e93db6d11f226db3fc7d271579bf0feb7996e3c1 355 kind=1
+leaf fn 0 "vs.ir/__vs-irTypesRegistry"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

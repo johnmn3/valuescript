@@ -1,0 +1,32 @@
+vs-record 1
+name vs.macros/some-chain
+source src/vs/macros.vs
+span sha256:10f26e16a3335426659190cd8f797238bb50835f7f1bc177719bc3bff408afbe 737
+module fn fn.wasm sha256:41250a8dd059ba2e0a28295e1ab31195a02e0f96fc423897164fd1680827cf43 4055 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "some__"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.macros/-tail-of"
+leaf fn 11 "vs.macros/-form-into"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "vs.macros/-list-snoc"
+leaf fn 14 "let"
+leaf fn 15 "if"
+leaf fn 16 "nil?"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/-vec2
+inline vs.macros/form-tail
+inline vs.macros/tmp-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

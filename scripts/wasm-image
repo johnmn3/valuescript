@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# wasm-image — THE IMAGE: the precompiled form (`wasmtime compile`, a .cwasm) of a landed module, kept in ONE per-host
+# cache beside nothing in the tree, read by every launcher of the pair (scripts/vs-wasm-leg, toolchain/session-start.py)
+# and written by the landing (toolchain/byform-land, after BYFORM-LAND DONE). Never committed: it is host-specific
+# (~36 MB for the builder) and wasmtime refuses an image of another wasmtime or CPU.
+#
+#   wasm-image dir                    the cache directory
+#   wasm-image host                   this host's key: <wasmtime version>-<commit>-<machine>
+#   wasm-image make <module> <sha>    precompile <module> (whose sha256 is <sha>, the caller's digest) into the cache;
+#                                     prints the image's path. rc 1 when wasmtime refuses the module.
+#   wasm-image path <module>          the image of <module> when one stands and checks out, on stdout, rc 0; nothing
+#                                     and rc 1 when none exists; nothing and rc 2 when one exists and is refused, the
+#                                     reason on stderr (`IMAGE-REFUSED <image>: <why>`). The caller runs the .wasm then.
+#   The functions are the same when the file is sourced (vs-wasm-leg sources it once; no process per lookup).
+#
+# THE CACHE: ${VS_IMAGE_CACHE:-${XDG_CACHE_HOME:-~/.cache}/vs-session/images} — under session-start.py's cache root,
+# which already kept the builder's .cwasm keyed by its sha256 under the launcher's flags (`vs src`'s vs-src/ keeps
+# per-program tools, not the pair). VS_IMAGE=0 turns the lookup off (the .wasm always runs).
+#
+# THE KEY: an image's IDENTITY is the module's sha256 and the host: <sha>-<host>.cwasm, with <sha>-<host>.key beside
+# it (module sha, host, the image's own sha256, the engine flags). Finding it must cost less than it saves: the module
+# is not hashed per run — memo/<module stat>@<wasmtime stat> holds `<sha> <host>`, one stat away (path-free: device,
+# inode, size, mtime in ns; a rewritten file is a new key, THE DIGEST MEMO's rule). The first lookup of a new module
+# hashes it once (sha256sum, 9 ms for the 8.6 MB builder, measured 2026-10-30).
+#
+# THE CHECK (MEASURED 2026-10-30, wasmtime 45.0.1): a truncated image is refused at parse; an image compiled without
+# threads/shared-memory is refused at instantiate; an image with flipped code bytes is NOT refused — wasmtime
+# deserializes it and segfaults (rc 139). So an image is used only after (a) its .key names this host, (b) its bytes
+# hash to the .key's image sha, (c) wasmtime deserializes it with the launcher's flags (`--invoke` of an export no
+# module has: the only refusal that may follow is "no func export named"). The pass is remembered in <image>.ok as the
+# image's stat; a changed image is checked again. `max-wasm-stack` is not an engine setting an image must match
+# (measured: the core's image runs without it); it is passed anyway, the launcher's flags exactly.
+WASM_IMAGE_FLAGS=(-W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+
+wasm_image_dir() { printf '%s' "${VS_IMAGE_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs-session/images}"; }
+wasm_image_wt() { command -v "${WASMTIME:-wasmtime}"; }
+wasm_image_host() {
+  local v; v="$("${WASMTIME:-wasmtime}" --version 2>/dev/null)" || return 1
+  # "wasmtime 45.0.1 (83166ba31 2026-06-05)" -> 45.0.1-83166ba31-x86_64
+  set -- $v; printf '%s-%s-%s' "$2" "${3#(}" "$(uname -m)"
+}
+wasm_image_stat() { stat -L -c '%d.%i.%s.%.9Y' "$1" 2>/dev/null; }
+
+wasm_image_make() {
+  local m="$1" sha="$2" c host out tmp
+  c="$(wasm_image_dir)"; host="$(wasm_image_host)" || { echo "IMAGE: no wasmtime" >&2; return 1; }
+  mkdir -p "$c" || return 1
+  out="$c/$sha-$host.cwasm"; tmp="$out.tmp-$$"
+  "${WASMTIME:-wasmtime}" compile "${WASM_IMAGE_FLAGS[@]}" "$m" -o "$tmp" || { rm -f "$tmp"; return 1; }
+  printf 'module %s\nhost %s\nimage %s\nflags %s\n' "$sha" "$host" "$(sha256sum < "$tmp" | cut -d' ' -f1)" \
+    "${WASM_IMAGE_FLAGS[*]}" > "$out.key.$$" && mv -f "$tmp" "$out" && mv -f "$out.key.$$" "$out.key" \
+    || { rm -f "$tmp" "$out.key.$$"; return 1; }
+  rm -f "$out.ok"
+  printf '%s\n' "$out"
+}
+
+# wasm_image_check <image> — (a)(b)(c) of THE CHECK; the reason on stderr when it fails
+wasm_image_check() {
+  local i="$1" host="$2" k="$1.key" err
+  [ -f "$k" ] || { echo "IMAGE-REFUSED $i: no key file" >&2; return 1; }
+  [ "$(sed -n 's/^host //p' "$k")" = "$host" ] || { echo "IMAGE-REFUSED $i: key names another host" >&2; return 1; }
+  [ "$(sed -n 's/^image //p' "$k")" = "$(sha256sum < "$i" | cut -d' ' -f1)" ] \
+    || { echo "IMAGE-REFUSED $i: bytes do not hash to the key's image sha (corrupt)" >&2; return 1; }
+  err="$("${WASMTIME:-wasmtime}" run --allow-precompiled "${WASM_IMAGE_FLAGS[@]}" --invoke __vs_image_check_no_such_export \
+           "$i" 2>&1 </dev/null)"
+  case "$err" in
+    *"no func export named"*) return 0 ;;
+    *) echo "IMAGE-REFUSED $i: wasmtime: $(printf '%s\n' "$err" | grep -vE '^ *([0-9]+:|at |Stack backtrace|Caused by|Error: failed to run main)' | grep . | head -1)" >&2
+       return 1 ;;
+  esac
+}
+
+wasm_image_path() {
+  [ "${VS_IMAGE:-1}" != 0 ] || return 1
+  local m="$1" c ms ws memo sha host i st
+  c="$(wasm_image_dir)"; [ -d "$c" ] || return 1
+  ms="$(wasm_image_stat "$m")" && ws="$(wasm_image_stat "$(wasm_image_wt)")" || return 1
+  memo="$c/memo/$ms@$ws"
+  if [ -f "$memo" ]; then read -r sha host < "$memo"
+  else
+    sha="$(sha256sum < "$m" | cut -d' ' -f1)" && host="$(wasm_image_host)" || return 1
+    [ -f "$c/$sha-$host.cwasm" ] || return 1          # no image: nothing remembered, a landing may write one
+    mkdir -p "$c/memo" && printf '%s %s\n' "$sha" "$host" > "$memo.$$" && mv -f "$memo.$$" "$memo"
+  fi
+  i="$c/$sha-$host.cwasm"
+  [ -f "$i" ] || return 1
+  st="$(wasm_image_stat "$i")"
+  if [ "$(cat "$i.ok" 2>/dev/null)" != "$st" ]; then
+    wasm_image_check "$i" "$host" || return 2
+    printf '%s\n' "$st" > "$i.ok.$$" && mv -f "$i.ok.$$" "$i.ok"
+  fi
+  printf '%s\n' "$i"
+}
+
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+  set -uo pipefail
+  case "${1:-}" in
+    dir)  wasm_image_dir; echo ;;
+    host) wasm_image_host; echo ;;
+    make) [ $# = 3 ] || { echo "usage: wasm-image make <module> <sha256>" >&2; exit 2; }; wasm_image_make "$2" "$3" ;;
+    path) [ $# = 2 ] || { echo "usage: wasm-image path <module>" >&2; exit 2; }; wasm_image_path "$2" ;;
+    *) sed -n '2,13p' "$0" >&2; exit 2 ;;
+  esac
+fi

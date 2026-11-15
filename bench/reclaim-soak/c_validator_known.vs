@@ -1,0 +1,7 @@
+;; c_validator_known — the same guarded by a core predicate the protocol knows (map?)
+(ns c-validator-known (:require [soak-lib :as s]))
+(def K 200) (def W 50)
+(def a (atom (zipmap (range K) (range K)) :validator map?))
+(defn round [r] (dotimes [i W] (swap! a assoc (mod (+ (* r W) i) K) [r i])))
+(s/soak "c_validator_known" 200 20 round)
+(println "count" (count @a))

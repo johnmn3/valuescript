@@ -1,0 +1,7 @@
+vs.macros/-form-into
+vs.macros/-list2
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-vec0
+vs.macros/-vec2
+vs.macros/defn-core

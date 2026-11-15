@@ -1,0 +1,24 @@
+vs-record 1
+name vs.macros/with-bindings-core
+source src/vs/macros.vs
+span sha256:b7ea94d08b0b3bee96575fe120b6a4e888b9e375359a71b879046c7626995a8c 129
+module fn fn.wasm sha256:71d8040e102c59434a06c5109110db54c1d90700331d3e9b6da61fdc9812c20b 2030 kind=1
+leaf fn 0 "with-bindings*"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "fn"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.macros/-fnth"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.form-runtime/makeList"
+inline vs.macros/-acc-into
+inline vs.macros/-acc2
+inline vs.macros/-list3
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/-vec0
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

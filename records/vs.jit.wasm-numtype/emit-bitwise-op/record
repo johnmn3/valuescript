@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit.wasm-numtype/emit-bitwise-op
+source src/vs/jit/wasm_numtype.vs
+span sha256:9d2cfd869c48fc564323db06f7024b08cc5b5e556cdb18d9918d95072030ba1e 382
+module fn fn.wasm sha256:833526e8a73c2c5e88cc05a6e4599960c592a285f4b10c5542e86a63dc291659 1110 kind=1
+leaf fn 0 "\x02:bit-and"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit.wasm-builder/i32-and"
+leaf fn 3 "\x02:bit-or"
+leaf fn 4 "vs.jit.wasm-builder/i32-or"
+leaf fn 5 "\x02:bit-xor"
+leaf fn 6 "vs.jit.wasm-builder/i32-xor"
+leaf fn 7 "\x02:bit-shl"
+leaf fn 8 "vs.jit.wasm-builder/i32-shl"
+leaf fn 9 "\x02:bit-shr"
+leaf fn 10 "vs.jit.wasm-builder/i32-shr-s"
+leaf fn 11 "vs.jit.wasm-builder/i32-shr-u"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

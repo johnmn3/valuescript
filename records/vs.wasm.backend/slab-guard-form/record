@@ -1,0 +1,21 @@
+vs-record 1
+name vs.wasm.backend/slab-guard-form
+source src/vs/wasm/backend.vs
+span sha256:01bce081af858c25dc5bdc4caac55344f18574fc582eb2db7c7a2b16266adbd1 286
+module fn fn.wasm sha256:01b07f538ac527735a21e7d4ef8640eb3acfd508ba1f806a16804994cf6c4813 1021 kind=1
+leaf fn 0 "\x01wasm\x00if"
+leaf fn 1 "\x02:-"
+leaf fn 2 "\x02:i32"
+leaf fn 3 "\x01wasm\x00>=u"
+leaf fn 4 "\x01wasm\x00*"
+leaf fn 5 "\x01wasm\x00memory-size"
+leaf fn 6 "vs.compiler-utils/dsl-list1"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "less-than"
+leaf fn 9 "values-equal"
+leaf fn 10 "\x01wasm\x00bit-xor"
+leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 12 "vs.compiler-utils/dsl-list6"
+inline vs.wasm.backend/slab-end
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

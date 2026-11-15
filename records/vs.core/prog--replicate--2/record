@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog--replicate--2
+source src/vs/core.vs
+span sha256:11e75d7491cbcd679218a19980cbc6b46e6168557eaf4f320e0599c5660f1168 69
+module fn fn.wasm sha256:6b771b0136ada42232353fc1ca5e952d4596c2c659b5e4d5f74436d4ffea7751 731 kind=1
+leaf fn 0 "vs.core/frame-create"
+leaf fn 1 "vs.core/prog--take--2"
+inline vs.core/prog--repeat--1
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

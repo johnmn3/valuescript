@@ -1,0 +1,7 @@
++
+mmap/i64
+vs.core/num-addp
+vs.core/num-neg?
+vs.core/wasm-mem-base
+vs.core/wasm-mem-two64
+vs.macros/defn-core

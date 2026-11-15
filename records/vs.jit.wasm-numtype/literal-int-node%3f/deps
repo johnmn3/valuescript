@@ -1,0 +1,5 @@
+=
+vs.jit.wasm-numtype/lit-type
+vs.jit.wasm-numtype/node-tag
+vs.macros/and-core
+vs.macros/defn-core

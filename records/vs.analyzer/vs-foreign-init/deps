@@ -1,0 +1,13 @@
+nil?
+vs.analyzer/accumulator-1
+vs.analyzer/accumulator-2
+vs.analyzer/accumulator-3
+vs.analyzer/accumulator-4
+vs.analyzer/accumulator-push
+vs.analyzer/make-list
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-symbol
+vs.analyzer/vs-foreign-leaf
+vs.analyzer/wm-export-of
+vs.macros/defn-core

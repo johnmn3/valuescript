@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/vs-analyze-literal
+source src/vs/analyzer.vs
+span sha256:1794f20ecf09b945d359abd20864ade6c9a381e11107ea983dc58039a72cd518 1252
+module fn fn.wasm sha256:fb6b7abfbd467a7930807a35c7150ed18e854be9eab317e63f45e4d109fb137b 1821 kind=1
+leaf fn 0 "vs.analyzer/null-form?"
+leaf fn 1 "vs.analyzer/__vs-isNumberForm"
+leaf fn 2 "vs.analyzer/num-literal-node"
+leaf fn 3 "vs.analyzer/string-form?"
+leaf fn 4 "count"
+leaf fn 5 "vs.analyzer/long-string-node"
+leaf fn 6 "vs.analyzer/boolean-form?"
+leaf fn 7 "vs.analyzer/regexp-form?"
+leaf fn 8 "vs.analyzer/keyword-form?"
+leaf fn 9 "vs.analyzer/resolve-auto-kw"
+leaf fn 10 "vs.core/rt-char?"
+inline vs.analyzer/string-literal-node
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

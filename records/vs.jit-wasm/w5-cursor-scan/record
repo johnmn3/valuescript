@@ -1,0 +1,58 @@
+vs-record 1
+name vs.jit-wasm/w5-cursor-scan
+source src/vs/jit_wasm.vs
+span sha256:3df4c3e43916e88eb974cd063f51ed77e78209cf7968a2362cf8d1177eb2e8ea 3812
+module fn fn.wasm sha256:3e83fcb85132ce73f0ccd066879b24cb183605495d787a75bf77cc04688fe4e9 7882 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "bindings"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/w5-cursor-scan"
+leaf fn 5 "body"
+leaf fn 6 "test"
+leaf fn 7 "then"
+leaf fn 8 "else"
+leaf fn 9 "forms"
+leaf fn 10 "vs.jit-wasm/-wcnm"
+leaf fn 11 "cursor-peek-byte"
+leaf fn 12 "cursor-advance-byte"
+leaf fn 13 "cursor-pos"
+leaf fn 14 "cursor-at-end?"
+leaf fn 15 "cursor-loc"
+leaf fn 16 "attach-loc"
+leaf fn 17 "args"
+leaf fn 18 "vs.jit-wasm/-ir-node-block?"
+leaf fn 19 "vs.jit-wasm/-ir-slab-get"
+leaf fn 20 "items"
+leaf fn 21 "keys"
+leaf fn 22 "vals"
+leaf fn 23 "target"
+leaf fn 24 "val"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/interop-arg
+inline vs.jit-wasm/interop-argc
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/ir-set-bang-val
+inline vs.jit-wasm/ir-set-count
+inline vs.jit-wasm/ir-vec-count
+inline vs.jit-wasm/map-count
+inline vs.jit-wasm/map-key
+inline vs.jit-wasm/map-val
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/new-arg
+inline vs.jit-wasm/new-argc
+inline vs.jit-wasm/recur-arg
+inline vs.jit-wasm/recur-argc
+inline vs.jit-wasm/set-item
+inline vs.jit-wasm/vec-item
+inline vs.jit-wasm/w5-cursor-callee?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

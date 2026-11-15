@@ -1,0 +1,10 @@
+*
++
+<
+vs.core/prog-h-hof-xfpush
+vs.core/rt-hof-at
+vs.core/rt-hof-len
+vs.core/rt-items
+vs.core/rt-lix
+vs.core/rt-nil?
+vs.macros/defn-core

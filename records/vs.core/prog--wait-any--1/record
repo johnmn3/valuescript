@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/prog--wait-any--1
+source src/vs/core.vs
+span sha256:401b48d9c03e9d73059e6f322a7985641eda6f7b2c3046393c65e957d264258b 218
+module fn fn.wasm sha256:e20b9cc8ea5ccaef269b7dc7453f6b668d8d05275c23d8f0890a258ee5542b8b 1100 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "vs.thread/WaitableSet"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x02:members"
+leaf fn 7 "wait-any"
+leaf fn 8 ": not a waitable-set"
+leaf fn 9 "vs.core/rt-scat"
+leaf fn 10 "vs.core/rt-map0"
+leaf fn 11 "java.lang.ClassCastException"
+leaf fn 12 "vs.core/rt-passoc"
+leaf fn 13 "\x02:message"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/prog--poll-any--1"
+leaf fn 16 "vs.core/rt-nil?"
+leaf fn 17 "vs.core/prog-h-ws-advance"
+inline vs.core/prog-h-ws-members
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

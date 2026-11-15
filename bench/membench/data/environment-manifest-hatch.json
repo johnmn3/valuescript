@@ -1,0 +1,71 @@
+{
+ "arch": "x86_64",
+ "benchexec": {
+  "path": "/usr/local/bin/runexec",
+  "version": "3.35"
+ },
+ "box": "hatch",
+ "cgroup": {
+  "controllers": [],
+  "memory_controller": false,
+  "memory_max_file_present": false,
+  "memory_peak_file_present": false,
+  "mode": "v2"
+ },
+ "cpu": {
+  "count": 2,
+  "model": "AMD EPYC 9D25 126-Core Processor"
+ },
+ "disk_root": {
+  "free_bytes": 7304073216,
+  "total_bytes": 8053063680
+ },
+ "generated_at_utc": "2026-10-25T04:58:50.654603+00:00",
+ "hostname": "htch-runtime",
+ "kernel": "7.0.0-39-generic",
+ "kernel_version": "#1 SMP PREEMPT_DYNAMIC Thu Sep 24 08:42:15 UTC 2026",
+ "manifest_sha256": "b3cc9cf554c09dee65f32fd3dc5f03d79590b30979320ae13d7171fdafa0e4b6",
+ "os": "Ubuntu 24.04.5 LTS",
+ "python": {
+  "executable": "/usr/bin/python3",
+  "version": "3.12.3"
+ },
+ "ram_bytes": 8320602112,
+ "repo_base_sha": "ba2d3a041c1f03eb9c7030cf2623752d03f2c883",
+ "tools": {
+  "clang": {
+   "path": null,
+   "version": null
+  },
+  "gcc": {
+   "path": "/usr/bin/gcc",
+   "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "go": {
+   "path": null,
+   "version": null
+  },
+  "java": {
+   "path": "/usr/bin/java",
+   "version": "openjdk version \"21.0.12.1\" 2026-08-18"
+  },
+  "node": {
+   "path": "/usr/bin/node",
+   "version": "v24.22.1"
+  },
+  "python3": {
+   "path": "/usr/bin/python3",
+   "version": "Python 3.12.3"
+  },
+  "rustc": {
+   "path": null,
+   "version": null
+  },
+  "wasmtime": {
+   "path": "/home/hatch/.local/bin/wasmtime",
+   "version": "wasmtime 45.0.1 (83166ba31 2026-06-05)"
+  }
+ },
+ "uid": 0,
+ "user": ""
+}

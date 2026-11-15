@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/call-arg
+source src/vs/jit_wasm.vs
+span sha256:1a9e3f4b248812ff2984cd00a1e4cd66f0b632bfe0c0f1cc981a518165a780ac 56
+module fn fn.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

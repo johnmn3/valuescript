@@ -1,0 +1,7 @@
+vs.core/prog-h-seq-count
+vs.core/rt-count
+vs.core/rt-items
+vs.core/rt-lix
+vs.core/rt-map?
+vs.core/rt-nil?
+vs.macros/defn-core

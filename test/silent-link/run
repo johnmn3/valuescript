@@ -1,0 +1,324 @@
+#!/usr/bin/env bash
+# vs/test/silent-link/run — A CALLEE NOTHING DEFINES IS A LINK ERROR, NOT A STUB (post-silent-link).
+#
+# Before: the analyzer's unresolved-name ledger (analyzer.vs unresolved-noted?) exempts every `vs.` namespace (the corpus
+# is compiled in windows that meet only at THE LINK), and the link bound a direct call of a leaf it resolved nowhere to
+# the shared `DIRECT/throw-<n>` adapter — so a misspelt callee in a `vs.*` library (`vs.cf.kv/-page` for `page`)
+# linked, shipped, and tripped `RUN-TRIP form <k> <name>` only when the call RAN. A user namespace was refused at
+# analysis (sim-fixes-3 F15). After: a PROGRAM link (`vs compile`, `vs run`, `vs test`, the windowed compile) names the
+# leaf — boot.vs lk_dres marks the site, lk_dpatch/lk_unres_row print `unresolved callee <ns>/<name>, called in <caller>`
+# and go on; the launcher's link_err_policy (vs-wasm-leg) makes that a warning, or under VS_UNRESOLVED=strict each row
+# `X 5 0 0 <ns>/<name>: cannot link: unresolved callee, called in <caller>`, no module, exit 75. A name some module
+# defines, in any order, links as before; js/<name> and vs.interop/<name> are absent by design and never named.
+#
+#   run        every case, against the builder `vs` uses (VALUESCRIPT_PATH, else the tree's committed one)
+#
+# Cases (a) (e) (h) (j) (k) (k2) (l) (l2) (m) (m2) (n) read FAIL on a builder that predates the check (the compile succeeds, rc 0,
+# no row: nothing prints, so nothing is counted or refused) and PASS on one carrying boot.vs's lk_unres_row; (b) holds on both
+# (the F15 ledger); (c) (d) (f) (g) (i) must hold on both — they are the cases the check must not break, so each ALSO asserts no
+# `unresolved callee` row (a false positive is a failure under the default policy too: it is how the `js/` constant "jS/" shipped)
+# and (d) also compiles under VS_UNRESOLVED=strict (rc 0). (a) (e) (h) run under VS_UNRESOLVED=strict, (j) under the default.
+# (k) (k2) `vs run`, (l) (l2) `vs test`: the default policy's ONE count line on stderr (those verbs keep their compile output),
+# strict's refusal; (m) (m2) the in-process compile (VS_LINK_CORE=0) under the same policy; (n) a long caller name is cut on a
+# character boundary. One line per case, then `SILENT-LINK: <passed>/<cases> -> PASS|FAIL`; exit 0 only when all hold.
+# Run it with VALUESCRIPT_PATH=<a generation that carries boot.vs's check> (the chain's gen1; landing recipe, vs/toolchain/README.md
+# "Landing and the declared list"): 17/17 is the expectation there (the kernel path has run only in a HYBRID — windows by the
+# committed builder, the program link by a baked cut — see the commit body); on the committed builder it reads 6/17 by design.
+# Needs wasmtime 45 and vs/bin/vs. Fixtures are written under a scratch directory: the program's own directory is the
+# first library root (vs-wasm-leg lib_roots), so `vs.probe.lib` is vs/probe/lib.vs beside p.vs.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)/bin/vs"
+W=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+pass=0; total=0
+echo "silent-link (builder: ${VALUESCRIPT_PATH:-the committed builder in the tree}):"
+ok() { pass=$((pass+1)); total=$((total+1)); echo "  ok    $*"; }
+no() { total=$((total+1)); echo "  FAIL  $*"; }
+one_line() { tr '\n' '|' < "$1" | cut -c1-260; }
+norow() { ! grep -q '^unresolved callee ' "$1"; }   # <stderr file> — no `unresolved callee <leaf>, called in <caller>` row (a false positive); the trailing space keeps the ONE count line `unresolved callees: N` (which (k) and (l) require) from reading as a row
+firstrow() { grep -m1 '^unresolved callee ' "$1" | cut -c1-160; }
+
+mk() {   # <case> — a fresh directory with the program p.vs read from stdin of the caller's heredoc ($T/<case>/p.vs)
+  rm -rf "$T/$1"; mkdir -p "$T/$1/vs/probe" "$T/$1/probe"
+}
+compile() {   # <case> -> rc; the compile's stderr in $T/<case>/c.err, stdout in c.out
+  (cd "$T/$1" && timeout 120 "$VS" compile p.vs -o p.wasm > c.out 2> c.err); return $?
+}
+compile_strict() {   # <case> — the same under VS_UNRESOLVED=strict
+  (cd "$T/$1" && VS_UNRESOLVED=strict timeout 120 "$VS" compile p.vs -o p.wasm > c.out 2> c.err); return $?
+}
+compile_env() {   # <case> <VAR=value>… — the same under the given environment
+  local c="$1"; shift
+  (cd "$T/$c" && env "$@" timeout 120 "$VS" compile p.vs -o p.wasm > c.out 2> c.err); return $?
+}
+
+# (a) a misspelt callee in a `vs.*` LIBRARY: the program compile must fail, naming the leaf and its caller
+mk a
+cat > "$T/a/vs/probe/lib.vs" <<'EOF'
+(ns vs.probe.lib)
+(defn ok [] 7)
+(defn f [] (g-misspelt 1))
+EOF
+cat > "$T/a/p.vs" <<'EOF'
+(ns p.core (:require [vs.probe.lib :as l]))
+(println "ok" (l/ok))
+(println (l/f))
+EOF
+compile_strict a; rc=$?
+if [ "$rc" != 0 ] && grep -q 'vs.probe.lib/g-misspelt' "$T/a/c.err" && grep -q 'called in vs.probe.lib/f' "$T/a/c.err" && [ ! -e "$T/a/p.wasm" ]; then
+  ok "(a) vs.* library, misspelt callee, strict -> compile rc $rc, no module: $(grep -m1 'g-misspelt' "$T/a/c.err" | cut -c1-160)"
+else
+  no "(a) vs.* library, misspelt callee, strict -> compile rc $rc (want non-zero, no module, naming vs.probe.lib/g-misspelt and its caller vs.probe.lib/f); stderr [$(one_line "$T/a/c.err")]"
+fi
+
+# (j) the same program under the DEFAULT policy: a warning — the compile succeeds (rc 0, a module), and stderr carries the
+#     row naming the leaf and its caller
+compile a; rc=$?
+if [ "$rc" = 0 ] && [ -s "$T/a/p.wasm" ] && grep -q '^unresolved callee vs.probe.lib/g-misspelt, called in vs.probe.lib/f$' "$T/a/c.err"; then
+  ok "(j) vs.* library, misspelt callee, default -> compile rc 0 with the warning: $(grep -m1 '^unresolved callee' "$T/a/c.err" | cut -c1-160)"
+else
+  no "(j) vs.* library, misspelt callee, default -> compile rc $rc (want 0, a module, and the row 'unresolved callee vs.probe.lib/g-misspelt, called in vs.probe.lib/f'); stderr [$(one_line "$T/a/c.err")]"
+fi
+
+# (b) the same in a USER namespace: refused at analysis (the F15 ledger), the symbol named
+mk b
+cat > "$T/b/probe/lib.vs" <<'EOF'
+(ns probe.lib)
+(defn ok [] 7)
+(defn f [] (g-misspelt 1))
+EOF
+cat > "$T/b/p.vs" <<'EOF'
+(ns p.core (:require [probe.lib :as l]))
+(println "ok" (l/ok))
+(println (l/f))
+EOF
+compile b; rc=$?
+if [ "$rc" != 0 ] && grep -q 'g-misspelt' "$T/b/c.err"; then
+  ok "(b) user namespace, misspelt callee -> compile rc $rc: $(grep -m1 'g-misspelt' "$T/b/c.err" | cut -c1-160)"
+else
+  no "(b) user namespace, misspelt callee -> compile rc $rc (want non-zero naming g-misspelt); stderr [$(one_line "$T/b/c.err")]"
+fi
+
+# (c) forward references still link: a later defn of the same file, a later defn of a required vs.* library (called from
+#     an earlier one), a value def called by name, and a declare that a later def binds
+mk c
+cat > "$T/c/vs/probe/lib.vs" <<'EOF'
+(ns vs.probe.lib)
+(declare late-fn)
+(defn first-fn [x] (second-fn (late-fn x)))
+(defn second-fn [x] (* 2 x))
+(defn late-fn [x] (+ x 1))
+(def value-fn (fn [x] (- x 1)))
+(defn call-value [x] (value-fn x))
+EOF
+cat > "$T/c/p.vs" <<'EOF'
+(ns p.core (:require [vs.probe.lib :as l]))
+(defn caller [] (later-in-program 5))
+(defn later-in-program [x] (+ x 1000))
+(println (l/first-fn 1) (l/call-value 10) (caller))
+EOF
+compile c; rc=$?
+if [ "$rc" = 0 ] && norow "$T/c/c.err"; then
+  (cd "$T/c" && timeout 30 "${W[@]}" --dir .::/ p.wasm > r.out 2> r.err); rrc=$?
+  if [ "$rrc" = 0 ] && [ "$(cat "$T/c/r.out")" = "4 9 1005" ]; then ok "(c) forward references -> compiles with no row, runs: $(cat "$T/c/r.out")"
+  else no "(c) forward references compile but run rc $rrc stdout [$(one_line "$T/c/r.out")] stderr [$(one_line "$T/c/r.err")]"; fi
+else
+  no "(c) forward references -> compile rc $rc, a false-positive row? (want rc 0, no 'unresolved callee' row); stderr [$(one_line "$T/c/c.err")]"
+fi
+
+# (d) a name of the HOST's namespace (`js/…`) in a vs.* library still links — the embedder provides it; with none the
+#     run trips naming it, as before
+mk d
+cat > "$T/d/vs/probe/lib.vs" <<'EOF'
+(ns vs.probe.lib)
+(defn host-call [] (js/Math.sinh 1))
+(defn ok [] 7)
+EOF
+cat > "$T/d/p.vs" <<'EOF'
+(ns p.core (:require [vs.probe.lib :as l]))
+(println "ok" (l/ok))
+EOF
+compile d; rc=$?
+if [ "$rc" = 0 ] && norow "$T/d/c.err"; then
+  compile_strict d; rcs=$?
+  if [ "$rcs" = 0 ] && norow "$T/d/c.err" && [ -s "$T/d/p.wasm" ]; then ok "(d) js/ host name in a vs.* library -> compile rc 0 and no row, default and VS_UNRESOLVED=strict"
+  else no "(d) js/ host name in a vs.* library under VS_UNRESOLVED=strict -> compile rc $rcs (want 0, a module, no row); stderr [$(one_line "$T/d/c.err")]"; fi
+else no "(d) js/ host name in a vs.* library -> compile rc $rc (want 0, no 'unresolved callee' row; B1: the js/ constant); stderr [$(one_line "$T/d/c.err")]"; fi
+
+# (i) a call of vs.interop/<name> in a program with no vs.interop in front still links — the Java lowering of a served
+#     method guards it (analyzer.vs java-served-node: "the untaken branch's name links to a stub"); veil-edit carries 25
+mk i
+cat > "$T/i/p.vs" <<'EOF'
+(ns p.core)
+(defn guarded [x] (if (and (map? x) (get x :vs-type)) (vs.interop/invoke x "m" 1) :plain))
+(println (guarded 5))
+EOF
+compile i; rc=$?
+if [ "$rc" = 0 ] && norow "$T/i/c.err"; then
+  (cd "$T/i" && timeout 30 "${W[@]}" --dir .::/ p.wasm > r.out 2> r.err); rrc=$?
+  if [ "$rrc" = 0 ] && [ "$(cat "$T/i/r.out")" = ":plain" ]; then ok "(i) guarded vs.interop/invoke, no vs.interop in front -> links, the live branch runs: $(cat "$T/i/r.out")"
+  else no "(i) guarded vs.interop call compiles but run rc $rrc stdout [$(one_line "$T/i/r.out")] stderr [$(one_line "$T/i/r.err")]"; fi
+else
+  no "(i) guarded vs.interop/invoke -> compile rc $rc (want 0, no 'unresolved callee' row); stderr [$(one_line "$T/i/c.err")]"
+fi
+
+# (e) a misspelt callee in a vs.* function the program NEVER CALLS is still refused: the link sees every site, as the F15
+#     ledger sees a never-called defn in a user namespace
+mk e
+cat > "$T/e/vs/probe/lib.vs" <<'EOF'
+(ns vs.probe.lib)
+(defn ok [] 7)
+(defn never-called [] (page-mispelt 1 2))
+EOF
+cat > "$T/e/p.vs" <<'EOF'
+(ns p.core (:require [vs.probe.lib :as l]))
+(println "ok" (l/ok))
+EOF
+compile_strict e; rc=$?
+if [ "$rc" != 0 ] && grep -q 'vs.probe.lib/page-mispelt' "$T/e/c.err"; then ok "(e) never-called vs.* function, misspelt callee -> compile rc $rc"
+else no "(e) never-called vs.* function, misspelt callee -> compile rc $rc (want non-zero naming vs.probe.lib/page-mispelt); stderr [$(one_line "$T/e/c.err")]"; fi
+
+# (f) a known name at a wrong arity is an arity error at run time, not an unresolved callee: the program links, and the
+#     arity error is catchable
+mk f
+cat > "$T/f/vs/probe/lib.vs" <<'EOF'
+(ns vs.probe.lib)
+(defn two [a b] (+ a b))
+(defn wrong-arity [] (try (two 1) (catch :default e :arity)))
+EOF
+cat > "$T/f/p.vs" <<'EOF'
+(ns p.core (:require [vs.probe.lib :as l]))
+(println (l/wrong-arity))
+EOF
+compile f; rc=$?
+if [ "$rc" = 0 ] && norow "$T/f/c.err"; then
+  (cd "$T/f" && timeout 30 "${W[@]}" --dir .::/ p.wasm > r.out 2> r.err); rrc=$?
+  if [ "$rrc" = 0 ] && [ "$(cat "$T/f/r.out")" = ":arity" ]; then ok "(f) wrong arity of a defined name -> links; the arity error is caught: $(cat "$T/f/r.out")"
+  else no "(f) wrong arity compiles but run rc $rrc stdout [$(one_line "$T/f/r.out")] stderr [$(one_line "$T/f/r.err")]"; fi
+else
+  no "(f) wrong arity of a defined name -> compile rc $rc (want 0, no 'unresolved callee' row); stderr [$(one_line "$T/f/c.err")]"
+fi
+
+# (g) a program naming one of the COMPILER's namespaces still links: the core carries none, the launcher links it again over
+#     the builder (`U <n>`, vs-wasm-leg link_stream) — the refusal must not fire in the core's link and cut that relink
+mk g
+cat > "$T/g/p.vs" <<'EOF'
+(ns p.core (:require [vs.reader :as r]))
+(println (vs.analyzer-scope/upper-initial? "Abc"))
+EOF
+compile g; rc=$?
+if [ "$rc" = 0 ] && norow "$T/g/c.err"; then
+  (cd "$T/g" && timeout 60 "${W[@]}" --dir .::/ p.wasm > r.out 2> r.err); rrc=$?
+  if [ "$rrc" = 0 ] && [ "$(cat "$T/g/r.out")" = "true" ]; then ok "(g) compiler namespace -> relinked over the builder, runs: $(head -c 60 "$T/g/r.out")"
+  else no "(g) compiler namespace compiles but run rc $rrc stdout [$(one_line "$T/g/r.out")] stderr [$(one_line "$T/g/r.err")]"; fi
+else
+  no "(g) compiler namespace -> compile rc $rc (want 0, no 'unresolved callee' row); stderr [$(one_line "$T/g/c.err")]"
+fi
+
+# (h) a misspelt callee in a compiler namespace is refused where the template serves it: over the builder, in the relink
+mk h
+cat > "$T/h/p.vs" <<'EOF'
+(ns p.core (:require [vs.reader :as r]))
+(println (vs.analyzer-scope/upper-initiel? "Abc"))
+EOF
+compile_strict h; rc=$?
+if [ "$rc" != 0 ] && grep -q 'vs.analyzer-scope/upper-initiel?' "$T/h/c.err"; then ok "(h) misspelt compiler-namespace callee -> compile rc $rc: $(grep -m1 'upper-initiel' "$T/h/c.err" | cut -c1-160)"
+else no "(h) misspelt compiler-namespace callee -> compile rc $rc (want non-zero naming vs.analyzer-scope/upper-initiel?); stderr [$(one_line "$T/h/c.err")]"; fi
+
+
+# fixture of (k) (l) (m): a vs.* library whose never-called defn names a callee nothing defines; the program calls only `ok`
+fixture_never() {   # <case-dir>
+  mkdir -p "$1/vs/probe"
+  cat > "$1/vs/probe/lib.vs" <<'EOF'
+(ns vs.probe.lib)
+(defn ok [] 7)
+(defn never-called [] (page-mispelt 1 2))
+EOF
+}
+
+# (k) M2: `vs run` under the default policy shows ONE line when rows exist (its compile's stderr is otherwise kept and
+#     shown only on failure) — stdout and the program's rc unchanged; under VS_UNRESOLVED=strict it refuses (75), names the leaf
+rm -rf "$T/k"; mkdir -p "$T/k"; fixture_never "$T/k"
+cat > "$T/k/p.vs" <<'EOF'
+(ns p.core (:require [vs.probe.lib :as l]))
+(println "ok" (l/ok))
+EOF
+(cd "$T/k" && timeout 120 "$VS" run p.vs > r.out 2> r.err); rrc=$?
+nl="$(grep -c '^unresolved callees: [1-9][0-9]* ' "$T/k/r.err")"
+if [ "$rrc" = 0 ] && [ "$(cat "$T/k/r.out")" = "ok 7" ] && [ "$nl" = 1 ] && norow "$T/k/r.err"; then
+  ok "(k) vs run, default -> stdout 'ok 7', rc 0, one count line: $(grep -m1 '^unresolved callees' "$T/k/r.err" | cut -c1-120)"
+else
+  no "(k) vs run, default -> rc $rrc stdout [$(one_line "$T/k/r.out")] count lines $nl (want rc 0, 'ok 7', exactly one 'unresolved callees: N' line); stderr [$(one_line "$T/k/r.err")]"
+fi
+(cd "$T/k" && VS_UNRESOLVED=strict timeout 120 "$VS" run p.vs > r.out 2> r.err); rrc=$?
+if [ "$rrc" = 75 ] && [ ! -s "$T/k/r.out" ] && grep -q 'X 5 0 0 vs.probe.lib/page-mispelt' "$T/k/r.err"; then
+  ok "(k2) vs run, VS_UNRESOLVED=strict -> rc 75, nothing run: $(grep -m1 '^X 5 0 0' "$T/k/r.err" | cut -c1-140)"
+else
+  no "(k2) vs run, VS_UNRESOLVED=strict -> rc $rrc stdout [$(one_line "$T/k/r.out")] (want 75, no output, 'X 5 0 0 vs.probe.lib/page-mispelt'); stderr [$(one_line "$T/k/r.err")]"
+fi
+
+# (l) M2: `vs test` — its compile output is captured and shown only on failure; under the default policy one line on stderr
+#     (the suite's total) when rows exist, the verdict line on stdout unchanged; under strict the file is WALLED at rc 75
+rm -rf "$T/l"; mkdir -p "$T/l/suite"; fixture_never "$T/l/suite"
+cat > "$T/l/suite/x_test.vs" <<'EOF'
+(ns x-test (:require [clojure.test :refer [deftest is]] [vs.probe.lib :as l]))
+(deftest ok-is-7 (is (= 7 (l/ok))))
+EOF
+(cd "$T/l" && VS_TEST_DIR="$T/l/suite" VS_TEST_TIMEOUT=100 timeout 200 "$VS" test x_test > r.out 2> r.err); rrc=$?
+nl="$(grep -c '^unresolved callees: [1-9][0-9]* ' "$T/l/r.err")"
+if [ "$rrc" = 0 ] && grep -q '^VS-TEST: files=1 pass=1 fail=0 walled=0$' "$T/l/r.out" && [ "$nl" = 1 ]; then
+  ok "(l) vs test, default -> pass, rc 0, one count line on stderr: $(grep -m1 '^unresolved callees' "$T/l/r.err" | cut -c1-120)"
+else
+  no "(l) vs test, default -> rc $rrc, count lines $nl (want rc 0, 'VS-TEST: files=1 pass=1 fail=0 walled=0', exactly one 'unresolved callees: N' line); stdout [$(one_line "$T/l/r.out")] stderr [$(one_line "$T/l/r.err")]"
+fi
+(cd "$T/l" && VS_UNRESOLVED=strict VS_TEST_DIR="$T/l/suite" VS_TEST_TIMEOUT=100 timeout 200 "$VS" test x_test > r.out 2> r.err); rrc=$?
+if [ "$rrc" = 1 ] && grep -q 'WALLED(compile rc 75: X 5 0 0 vs.probe.lib/page-mispelt' "$T/l/r.out"; then
+  ok "(l2) vs test, VS_UNRESOLVED=strict -> walled at rc 75: $(grep -m1 'WALLED' "$T/l/r.out" | cut -c1-140)"
+else
+  no "(l2) vs test, VS_UNRESOLVED=strict -> rc $rrc (want 1, WALLED(compile rc 75: X 5 0 0 vs.probe.lib/page-mispelt ...)); stdout [$(one_line "$T/l/r.out")]"
+fi
+
+# (m) M3: the IN-PROCESS compile (VS_LINK_CORE=0: no core to link over) — its link's rows pass through the same policy:
+#     default -> the row, rc 0, a module; strict -> `X 5 0 0` rows, rc 75, no module
+rm -rf "$T/m"; mkdir -p "$T/m"; fixture_never "$T/m"
+cat > "$T/m/p.vs" <<'EOF'
+(ns p.core (:require [vs.probe.lib :as l]))
+(println "ok" (l/ok))
+EOF
+compile_env m VS_LINK_CORE=0; rc=$?
+if [ "$rc" = 0 ] && [ -s "$T/m/p.wasm" ] && grep -q '^unresolved callee vs.probe.lib/page-mispelt, called in vs.probe.lib/never-called$' "$T/m/c.err"; then
+  ok "(m) VS_LINK_CORE=0, default -> rc 0, a module, the row: $(firstrow "$T/m/c.err")"
+else
+  no "(m) VS_LINK_CORE=0, default -> rc $rc (want 0, a module, 'unresolved callee vs.probe.lib/page-mispelt, called in vs.probe.lib/never-called'); stderr [$(one_line "$T/m/c.err")]"
+fi
+rm -f "$T/m/p.wasm" "$T/m/p.names"
+compile_env m VS_LINK_CORE=0 VS_UNRESOLVED=strict; rc=$?
+if [ "$rc" = 75 ] && [ ! -e "$T/m/p.wasm" ] && grep -q '^X 5 0 0 vs.probe.lib/page-mispelt: cannot link: unresolved callee, called in vs.probe.lib/never-called$' "$T/m/c.err" && norow "$T/m/c.err"; then
+  ok "(m2) VS_LINK_CORE=0, VS_UNRESOLVED=strict -> rc 75, no module, X 5 0 0 row"
+else
+  no "(m2) VS_LINK_CORE=0, VS_UNRESOLVED=strict -> rc $rc module $([ -e "$T/m/p.wasm" ] && echo present || echo absent) (want 75, no module, the X 5 0 0 row and no raw row); stderr [$(one_line "$T/m/c.err")]"
+fi
+# (n) N3: a caller name past the row's cut (200 B) is cut at a CHARACTER boundary — never inside a UTF-8 sequence: a defn named
+#     by 120 two-byte characters; the 13-byte `vs.probe.lib/` prefix puts the cut byte 200 on a continuation byte
+rm -rf "$T/n"; mkdir -p "$T/n/vs/probe"
+long="$(python3 -c 'print("\u00e9" * 120, end="")')"
+cat > "$T/n/vs/probe/lib.vs" <<EOF
+(ns vs.probe.lib)
+(defn ok [] 7)
+(defn $long [] (page-mispelt 1 2))
+EOF
+cat > "$T/n/p.vs" <<'EOF'
+(ns p.core (:require [vs.probe.lib :as l]))
+(println "ok" (l/ok))
+EOF
+compile n; rc=$?
+grep -a '^unresolved callee' "$T/n/c.err" > "$T/n/row.txt"
+if [ "$rc" = 0 ] && [ -s "$T/n/row.txt" ] && iconv -f UTF-8 -t UTF-8 < "$T/n/row.txt" > /dev/null 2>&1; then
+  ok "(n) long caller name -> the row is cut on a character boundary (valid UTF-8, $(wc -c < "$T/n/row.txt") B)"
+else
+  no "(n) long caller name -> compile rc $rc, row $([ -s "$T/n/row.txt" ] && echo present || echo absent), valid UTF-8: $(iconv -f UTF-8 -t UTF-8 < "$T/n/row.txt" > /dev/null 2>&1 && echo yes || echo NO); stderr [$(one_line "$T/n/c.err")]"
+fi
+
+if [ "$pass" = "$total" ]; then echo "SILENT-LINK: $pass/$total -> PASS"; exit 0; fi
+echo "SILENT-LINK: $pass/$total -> FAIL"; exit 1

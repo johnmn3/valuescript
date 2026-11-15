@@ -1,0 +1,12 @@
+(ns l14-u0-probe {:vs/lang true}
+  (:require [vs.toolchain.bake :as bake] [vs.file :as file]))
+(defn try-read [label path tables?]
+  (try
+    (let [m (bake/read-module label (file/read-file path) tables?)]
+      (println "READ-MODULE" label "ACCEPTED: func-imports" (bake/n-imports m) "bodies" (bake/n-bodies m)
+               "tags" (pr-str (:tags m)) "exports" (pr-str (:exports m)))
+      (println "WALK" label "body 0 sites" (pr-str (bake/fold-refs m 0 (fn [acc k v] (conj acc [k v])) []))))
+    (catch :default e (println "READ-MODULE" label "REFUSED:" (ex-message e)))))
+(try-read "boot" "boot_tagimp.wasm" false)
+(try-read "kernel" "kernel_tag.wasm" true)
+(try-read "boot" "boot_tagdecl.wasm" false)

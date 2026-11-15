@@ -1,0 +1,7 @@
+<
+inc
+vs.jit-wasm/-vcount
+vs.jit-wasm/-vnth
+vs.jit-wasm/w5-demote-marker
+vs.jit-wasm/w5-env-put
+vs.macros/defn-core

@@ -1,0 +1,6 @@
+oracle/merged-leaf: leaf-like non-leaf constants 4 sites, 3 values; recorded false-positive leaves 1
+   1048576 0x100000 2 ['lf.core/x']
+   65544 0x10008 1 ['lf.core/x']
+   2147483640 0x7ffffff8 1 ['lf.core/x']
+  FP (3, 'lf.core/x', '0x10000', b'abc')
+rc=0

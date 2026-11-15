@@ -1,0 +1,13 @@
+form-map?
+vs.form-runtime/formCount
+vs.form-runtime/isVector
+vs.macros/-fnth
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-sym
+vs.macros/-tail-of
+vs.macros/-throw-err
+vs.macros/-val-eq
+vs.macros/-vec0
+vs.macros/defn-core
+vs.macros/one-or-do

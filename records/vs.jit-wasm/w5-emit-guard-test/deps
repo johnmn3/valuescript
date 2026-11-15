@@ -1,0 +1,10 @@
+<
+inc
+not
+vs.jit-wasm/w5-emit-guard-test-one
+vs.jit-wasm/w5-emit-guard-test-str
+vs.jit-wasm/w5-guard-has?
+vs.jit.wasm-builder/i32-and
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

@@ -1,0 +1,18 @@
+== fn
+vs-pos 1 relative
+341 2 -2 57 -2 71
+375 2 1 46 1 77
+377 2 1 58 1 74
+417 2 1 46 1 77
+421 2 -2 72 -2 141 vs.core/prog-h-fmt-i32
+424 2 1 46 1 77
+468 2 1 28 1 81 vs.core/prog-h-fmt-radix
+631 2 -14 35 -14 97 vs.core/prog-h-fmt-sym-hash
+644 2 1 28 1 81 vs.core/prog-h-fmt-radix
+854 2 -9 25 -9 36
+902 2 -7 23 -4 126
+906 2 -9 25 -9 36
+907 2 1 28 1 81 vs.core/prog-h-fmt-radix
+936 2 -11 25 -11 36
+945 2 1 28 1 81 vs.core/prog-h-fmt-radix
+957 0 0 0 0 0

@@ -1,0 +1,22 @@
+== fn
+vs-pos 1 relative
+341 2 -9 17 -9 84
+345 2 2 11 2 26 vs.compiler-utils/form-count
+354 2 2 3 2 115
+356 2 2 28 2 114
+361 2 -1 17 -1 77 vs.compiler-utils/acc
+368 2 2 28 2 114
+385 2 -9 33 -9 55
+389 2 2 52 2 59
+422 2 2 48 2 113
+424 2 2 67 2 74
+436 2 2 83 2 98 vs.compiler-utils/form-nth
+494 2 2 75 2 99 vs.compiler-utils/acc+
+507 2 2 48 2 113
+511 2 -1 21 -1 28
+520 2 1 1 2 116 defn
+526 2 2 48 2 113
+530 2 2 101 2 112 vs.compiler-utils/acc-vec
+547 2 2 48 2 113
+548 2 2 28 2 114
+549 0 0 0 0 0

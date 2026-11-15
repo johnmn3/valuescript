@@ -1,0 +1,4 @@
+vs.analyzer/set-property
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/vs-foreign-defn
+source src/vs/analyzer.vs
+span sha256:df006753682ec598c1ed5a2eac351fd30cc1cd2de505b598cac2e1b21e97ca8e 547
+module fn fn.wasm sha256:e9639798afc95eceebe3b0d13417d353944a17c77867626a12fd6b2afc1ec40a 946 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "vs.analyzer/vs-foreign-leaf"
+leaf fn 2 "vs.analyzer/accumulator-push"
+leaf fn 3 "a"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/reader-symbol"
+leaf fn 6 "defn"
+leaf fn 7 "wasm$"
+leaf fn 8 "vs.analyzer/vs-foreign-safe-name"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/vs-foreign-body"
+leaf fn 12 "vs.analyzer/accumulator-4"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

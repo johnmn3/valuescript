@@ -1,0 +1,7 @@
+cljs-ajax 0.8.4 — vendored unmodified for the CLJSJ proofs (docs/cljs-compat/design.md §7.1): a GET through
+ajax.simple/ajax-request over ajax.xml-http-request (XMLHttpRequest, the page's own through vs.dom's bridge). ajax.core's
+GET/POST are macros (ajax.macros/easy-api, the user-macro stop of design §8), and ajax.json / ajax.transit need
+cognitect.transit (transit-js, JavaScript): those namespaces are kept as shipped and not loaded by the proof.
+
+source: https://repo.clojars.org/cljs-ajax/cljs-ajax/0.8.4/ (the release jar, sha256 a11cfc586cb125444a2fdbf5ef91e815a696129a487ccb6212c22939bb0d2991; only its .cljs / .cljc files are kept, byte for byte)
+license: Eclipse Public License 1.0

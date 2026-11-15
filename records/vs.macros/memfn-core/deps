@@ -1,0 +1,11 @@
+reader-symbol-name
+str
+vs.macros/-acc-into
+vs.macros/-acc1
+vs.macros/-acc2
+vs.macros/-list3
+vs.macros/-make-list
+vs.macros/-make-vector
+vs.macros/-sym
+vs.macros/defn-core
+vs.macros/tmp-sym

@@ -1,0 +1,10 @@
+=
+vs.macros/cond-core
+vs.macros/defn-core
+vs.reader/__vs-attachMeta
+vs.reader/cursor-advance-byte
+vs.reader/cursor-peek-byte
+vs.reader/meta-kw-true
+vs.reader/meta-tag
+vs.reader/vs-read-form
+vs.reader/vs-skip-whitespace

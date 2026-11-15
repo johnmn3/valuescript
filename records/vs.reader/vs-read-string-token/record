@@ -1,0 +1,29 @@
+vs-record 1
+name vs.reader/vs-read-string-token
+source src/vs/reader.vs
+span sha256:49f622b7b10a686e1b796c989ca112856140e476bb2645dbdd134c822aab934c 1683
+module fn fn.wasm sha256:a18835312b58d63efb2b424be801b8385f77998a2547ddc2255e7b80c4649220 4806 kind=1
+leaf fn 0 "vs.reader/cursor-advance-byte"
+leaf fn 1 ""
+leaf fn 2 "vs.reader/cursor-pos"
+leaf fn 3 "EOF while reading string"
+leaf fn 4 "vs.reader/reader-error!"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.reader/cursor-slice"
+leaf fn 7 "str"
+leaf fn 8 "\x0a"
+leaf fn 9 "\x09"
+leaf fn 10 "\x0d"
+leaf fn 11 "\\"
+leaf fn 12 "\""
+leaf fn 13 "\x08"
+leaf fn 14 "\x0c"
+leaf fn 15 "vs.reader/vs-read-string-unicode"
+leaf fn 16 "less-or-equal"
+leaf fn 17 "vs.reader/cursor-peek-byte"
+leaf fn 18 "Octal escape sequence must be in range [0, 377]."
+leaf fn 19 "vs.core/rt-char-of-code"
+leaf fn 20 "char"
+inline vs.reader/vs-read-octal-escape
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

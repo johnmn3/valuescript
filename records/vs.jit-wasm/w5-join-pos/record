@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-join-pos
+source src/vs/jit_wasm.vs
+span sha256:73b569a37bfb1d0238428c4a8c607ead48cd4977e84d8ce0301e28e8e098d793 436
+module fn fn.wasm sha256:1ae79859d30896088a9739cf92e44c303c69cb558dd82a760b2de8550a1b9b29 896 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 2 "vs.jit-wasm/w6-mt-host"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

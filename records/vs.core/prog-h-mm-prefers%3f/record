@@ -1,0 +1,39 @@
+vs-record 1
+name vs.core/prog-h-mm-prefers?
+source src/vs/core.vs
+span sha256:7856624ed2e33601ba8840c2f37551a8545072ee5a2394901abc486c502908c8 316
+module fn fn.wasm sha256:56d64e0bec8b421a42f4e5fdaa9740c2798c063bea861717ff26714a95db1431 3548 kind=1
+module clo-db25cc2a30b19b98 clo-db25cc2a30b19b98.wasm sha256:a2009ae1c439abe1533900ad2e85bc71d3bc2676e2fd694bbb2f339c0a0a60cb 361 kind=1 cid=clo-db25cc2a30b19b98 capc=2 argc=1
+module clo-52d5ec9438888a1f clo-52d5ec9438888a1f.wasm sha256:bdbc157b02a9b22387673711ec73dfe3bc33721c5d31a6a0ff080d755a692746 361 kind=1 cid=clo-52d5ec9438888a1f capc=2 argc=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-setof"
+leaf fn 2 "vs.core/-c2-get3"
+leaf fn 3 "vs.core/prog--contains?--2"
+leaf fn 4 "vs.core/rt-truthy?"
+leaf fn 5 "clo-db25cc2a30b19b98"
+leaf fn 6 " vs-hierarchy-atom"
+leaf fn 7 "vs.core/rt-var-find"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/rt-map0"
+leaf fn 10 "\x02:parents"
+leaf fn 11 "vs.core/rt-passoc"
+leaf fn 12 "\x02:descendants"
+leaf fn 13 "\x02:ancestors"
+leaf fn 14 "vs.core/rt-atom-new"
+leaf fn 15 "vs.core/rt-var-put-absent!"
+leaf fn 16 "vs.core/deref"
+leaf fn 17 "vs.core/prog--seq"
+leaf fn 18 "vs.core/rt-lazy?"
+leaf fn 19 "vs.core/rt-lzv"
+leaf fn 20 "vs.core/rt-cell?"
+leaf fn 21 "vs.core/rt-cell-first"
+leaf fn 22 "vs.core/rt-call1"
+leaf fn 23 "vs.core/rt-cell-rest"
+leaf fn 24 "vs.core/prog-h-hof-some-items"
+leaf fn 25 "clo-52d5ec9438888a1f"
+leaf clo-db25cc2a30b19b98 0 "vs.core/prog-h-mm-prefers?"
+leaf clo-52d5ec9438888a1f 0 "vs.core/prog-h-mm-prefers?"
+inline vs.core/prog--parents--1
+inline vs.core/prog--some
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.core/prog-h-type-note!
+source src/vs/core.vs
+span sha256:92c6c164399cbcb8322647fb61341e64fdfd1c8cdfb9e47bc3460dbc463e0e00 264
+module fn fn.wasm sha256:da37ab563fffb6a05e7008a71c2112ce2fadb83af04c7d8d8fa10556889bc4d0 985 kind=1
+module clo-bcd4e725bcbc2fa5 clo-bcd4e725bcbc2fa5.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-bcd4e725bcbc2fa5 capc=2 argc=1
+leaf fn 0 " vs-struct-types"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "identity"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-map0"
+leaf fn 5 "vs.core/rt-passoc"
+leaf fn 6 "vs.core/rt-atom-new"
+leaf fn 7 "vs.core/rt-var-set!"
+leaf fn 8 "clo-bcd4e725bcbc2fa5"
+leaf fn 9 "vs.core/rt-known-swap-fn?"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/prog-h-state-commit-loop!"
+leaf fn 12 "vs.core/prog-h-state-swap-loop!"
+leaf clo-bcd4e725bcbc2fa5 0 "vs.core/rt-passoc"
+inline vs.core/prog--swap!--2
+layout value
+minter 3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49 cutoff=0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,9 @@
+<
+inc
+vs.jit-wasm/ir-set-count
+vs.jit-wasm/set-item
+vs.jit-wasm/w2-emit-key
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core
+vs.macros/when-core

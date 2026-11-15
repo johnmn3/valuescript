@@ -1,0 +1,9 @@
+<
+inc
+vs.compiler-utils/dsl-list0
+vs.compiler-utils/dsl-list2
+vs.jit-wasm/wu-fi-vc
+vs.jit-wasm/wu-fi-vj
+vs.macros/defn-core
+vs.wasm.backend/call-fi
+vs.wasm.backend/d-host-operand

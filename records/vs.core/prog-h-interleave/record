@@ -1,0 +1,23 @@
+vs-record 1
+name vs.core/prog-h-interleave
+source src/vs/core.vs
+span sha256:a1a3b7db5c199403d7b2d0e470243055704a449c340730adf7fadc669c75e559 594
+module fn fn.wasm sha256:af8fe9c73ddec05ad33efc255376d21180f74143d9632315e88433ae50c3ca57 427 kind=1
+module clo-d8650ae39e6a0c70 clo-d8650ae39e6a0c70.wasm sha256:28a3d57c20b0dff9bde2e3e9fae24e45d79b4f34657060431e0441ccb608f478 1453 kind=1 cid=clo-d8650ae39e6a0c70 capc=1 argc=0
+leaf fn 0 "clo-d8650ae39e6a0c70"
+leaf fn 1 "vs.core/lazy-seq*"
+leaf clo-d8650ae39e6a0c70 0 "vs.core/rt-vcount"
+leaf clo-d8650ae39e6a0c70 1 "vs.core/rt-vec0"
+leaf clo-d8650ae39e6a0c70 2 "vs.core/rt-seqat"
+leaf clo-d8650ae39e6a0c70 3 "vs.core/prog--seq"
+leaf clo-d8650ae39e6a0c70 4 "vs.core/rt-nil?"
+leaf clo-d8650ae39e6a0c70 5 "vs.core/rt-nil"
+leaf clo-d8650ae39e6a0c70 6 "vs.core/rt-vconj"
+leaf clo-d8650ae39e6a0c70 7 "vs.core/prog--rest"
+leaf clo-d8650ae39e6a0c70 8 "vs.core/prog-h-interleave"
+leaf clo-d8650ae39e6a0c70 9 "vs.core/prog--first"
+leaf clo-d8650ae39e6a0c70 10 "vs.core/frame-create"
+inline vs.core/lazy-cell
+inline vs.core/prog-h-interleave-rests
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

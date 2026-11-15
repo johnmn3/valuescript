@@ -1,0 +1,4 @@
+vs.core/prog-h-has-root?
+vs.core/prog-h-var-check
+vs.core/rt-thread-bound?
+vs.macros/defn-core

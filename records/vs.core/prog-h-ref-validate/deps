@@ -1,0 +1,6 @@
+vs.core/prog-h-invalid-state
+vs.core/rt-atom-meta-get
+vs.core/rt-call1
+vs.core/rt-nil?
+vs.core/rt-truthy?
+vs.macros/defn-core

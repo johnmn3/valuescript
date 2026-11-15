@@ -1,0 +1,8 @@
+vs.jit-wasm/emit-ir-node
+vs.jit-wasm/ir-if-else
+vs.jit-wasm/ir-if-test
+vs.jit-wasm/ir-if-then
+vs.jit.wasm-builder/if-result-i32
+vs.jit.wasm-builder/wasm-buffer-else
+vs.jit.wasm-builder/wasm-buffer-end
+vs.macros/defn-core

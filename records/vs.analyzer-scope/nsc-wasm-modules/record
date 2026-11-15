@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer-scope/nsc-wasm-modules
+source src/vs/analyzer_scope.vs
+span sha256:efb92ea08d66c2d339dbae9cb5d2d1d8028549c3ce48dace3c4066e8bc967742 59
+module fn fn.wasm sha256:95214f4cb64015681beae20d341ec21794eb3a5c6309463430c41d221ee552f6 575 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+inline vs.analyzer-scope/-nx
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

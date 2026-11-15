@@ -1,0 +1,32 @@
+vs-record 1
+name vs.wasm.encode/call!
+source src/vs/wasm/encode.vs
+span sha256:d7d1575d9abc62274a8d30b03e62fe6026f7a6e5c8fa613d99e547211c1e1e50 491
+module fn fn.wasm sha256:6636c1ed97682ed8864ac57c909cff31baad701a62563ec39d4e9154bac42668 2138 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.compiler-utils/form-index-of"
+leaf fn 2 "head "
+leaf fn 3 "str"
+leaf fn 4 "vs.wasm.backend/gap-mode"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.wasm.backend/gap-why?"
+leaf fn 9 "UNI-GAP vs.wasm.encode:"
+leaf fn 10 "println"
+leaf fn 11 "vs.jit-wasm/emit-gap"
+leaf fn 12 "\x02:encode"
+leaf fn 13 "vs.wasm.encode: "
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.compiler-utils/form-count"
+leaf fn 17 ": arity "
+leaf fn 18 "vs.wasm.encode/enc!"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-uleb"
+inline vs.wasm.encode/b!
+inline vs.wasm.encode/fn-row
+inline vs.wasm.encode/refuse!
+inline vs.wasm.encode/uleb!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

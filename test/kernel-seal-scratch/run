@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# vs/test/kernel-seal-scratch/run — the seal's content-mask save area is call-local (thread-fix-seal, P0-4).
+# seal_block allocates EVE_SEAL_MASK_SIZE per call (alloc_block, freed before return -- rule 12) instead of
+# the fixed EVE_SEAL_MASK_SCRATCH, so two workers sealing concurrently cannot share parked addressing bytes.
+# sealscratch.wat drives kernel.wasm itself — no builder, no program link: wasmtime preloads mem.wat as `env`
+# (the shared memory the kernel imports) and the kernel as `kernel`.
+#
+#   run [<kernel.wasm>]   every check against the tree's kernel.wasm, or the given one
+#
+# Needs wasmtime 45 and wat2wasm (wabt 1.0.39) on PATH. One line per check, then
+# `KERNEL-SEAL-SCRATCH: <passed>/<checks> -> PASS|FAIL`; exit 0 only when every check holds.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+W=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y)
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+
+for m in mem sealscratch; do
+  wat2wasm --enable-threads --enable-exceptions "$HERE/$m.wat" -o "$T/$m.wasm" || { echo "FATAL: wat2wasm $m.wat"; exit 2; }
+done
+K="$VS/src/vs/kernel/wasm/kernel.wasm"
+if [ $# -gt 0 ]; then
+  K="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+fi
+
+(cd "$T" && "${W[@]}" --preload env=mem.wasm --preload "kernel=$K" sealscratch.wasm > out.txt 2> err.txt); rc=$?
+if [ "$rc" -ne 0 ]; then
+  echo "FATAL: the harness exited rc $rc over $K: $(head -c 300 "$T/err.txt" | tr '\n' ' ')"; exit 1
+fi
+declare -A got
+while read -r name rest; do got[$name]="$rest"; done < "$T/out.txt"
+
+pass=0; total=0
+check() {
+  local want="$2" g="${got[$1]:-<missing>}"
+  total=$((total+1))
+  if [ "${g%% *}" = "$want" ]; then pass=$((pass+1)); echo "  ok    $3  [$1 $g; want $want]"
+  else echo "  FAIL  $3  [$1 $g; want $want]"; fi
+}
+
+echo "kernel-seal-scratch ($K):"
+check veceq  EQUAL "two equal vecs minted apart seal alike (vec-root mask path)"
+check vecint OK    "vec structure intact after seal (mask restored)"
+check mapeq  EQUAL "two equal maps minted apart seal alike (hamt mask + kv-values path)"
+check mapint OK    "map values read back after seal (mask restored)"
+
+if [ "$pass" = "$total" ]; then echo "KERNEL-SEAL-SCRATCH: $pass/$total -> PASS"; exit 0; fi
+echo "KERNEL-SEAL-SCRATCH: $pass/$total -> FAIL"; exit 1

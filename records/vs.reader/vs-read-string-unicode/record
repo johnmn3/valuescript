@@ -1,0 +1,28 @@
+vs-record 1
+name vs.reader/vs-read-string-unicode
+source src/vs/reader.vs
+span sha256:f326c7c1caa4445a9a5298a251f73f086a7ac1b51008f024bdbce09be939ae8a 1306
+module fn fn.wasm sha256:453c7a35b657682579002b12566735ace3b88f40c5dcdf8a3c45837acb5911fb 2917 kind=1
+leaf fn 0 "vs.reader/cursor-pos"
+leaf fn 1 "vs.reader/cursor-peek-byte"
+leaf fn 2 "vs.reader/cursor-slice"
+leaf fn 3 ""
+leaf fn 4 "vs.reader/vs-hex4?"
+leaf fn 5 "vs.reader/vs-advance-n"
+leaf fn 6 "vs.reader/vs-parse-radix"
+leaf fn 7 "Invalid unicode escape: "
+leaf fn 8 "char"
+leaf fn 9 "u"
+leaf fn 10 "str"
+leaf fn 11 "vs.reader/reader-error!"
+leaf fn 12 "greater-or-equal"
+leaf fn 13 "less-or-equal"
+leaf fn 14 "values-equal"
+leaf fn 15 "count"
+leaf fn 16 "subs"
+leaf fn 17 "Invalid unicode escape: a high surrogate is followed by an escape that is not a low surrogate"
+leaf fn 18 "Invalid unicode escape: a lone high surrogate"
+leaf fn 19 "Invalid unicode escape: a lone low surrogate"
+inline vs.reader/vs-read-unicode-code
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

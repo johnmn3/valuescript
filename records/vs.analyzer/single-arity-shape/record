@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/single-arity-shape
+source src/vs/analyzer.vs
+span sha256:857f39128415eae081026ca2f7cd45bc0ac95c981c54fa791ea0aaba19a157fd 992
+module fn fn.wasm sha256:ea6b4949b2fe30872b008337a92461c01e2599750c3c5db4c6df2132961e64da 2435 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "values-equal"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "js-nth"
+leaf fn 5 "&"
+leaf fn 6 "vs.analyzer/accumulator-push"
+leaf fn 7 "macro-shape"
+leaf fn 8 "vs.analyzer/accumulator-5"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

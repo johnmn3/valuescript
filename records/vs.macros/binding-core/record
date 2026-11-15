@@ -1,0 +1,41 @@
+vs-record 1
+name vs.macros/binding-core
+source src/vs/macros.vs
+span sha256:905b5624d59a793815c1a03a14c69e0472f7ec7ca50e23a8ac6114351983dec7 1204
+module fn fn.wasm sha256:5ac9960c283bf55622e03c5ff5d44a4ed8a1b62826477b6fd64cc9b2d439ba70 5156 kind=1
+leaf fn 0 "vs.form-runtime/isVector"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-even?"
+leaf fn 3 "java.lang.IllegalArgumentException"
+leaf fn 4 "binding requires a vector of even number of forms"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.macros/-fnth"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "var"
+leaf fn 13 "vs.reader-host/sym"
+leaf fn 14 "vs.form-runtime/makeList"
+leaf fn 15 "vs.macros/-form-conj2"
+leaf fn 16 "do"
+leaf fn 17 "push-thread-bindings"
+leaf fn 18 "hash-map"
+leaf fn 19 "clojure.core"
+leaf fn 20 "try"
+leaf fn 21 "vs.macros/one-or-do"
+leaf fn 22 "finally"
+leaf fn 23 "pop-thread-bindings"
+inline vs.macros/-acc-into
+inline vs.macros/-acc1
+inline vs.macros/-core-sym
+inline vs.macros/-list1
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/-throw-err
+inline vs.macros/-vec0
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

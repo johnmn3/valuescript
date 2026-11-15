@@ -1,0 +1,36 @@
+vs-record 1
+name vs.analyzer/sq-core-macro?
+source src/vs/analyzer.vs
+span sha256:020875c2b4d50ef37d41baff4dde1b34daf089566991ae6187899c837572bde4 515
+module fn fn.wasm sha256:8f628bf369f7acfaef9b47e0e531b27f4d87789512deff15a38465487870bd55 3370 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "values-equal"
+leaf fn 2 "let"
+leaf fn 3 "loop"
+leaf fn 4 "letfn"
+leaf fn 5 "ns"
+leaf fn 6 "defmacro"
+leaf fn 7 "deftype"
+leaf fn 8 "defprotocol"
+leaf fn 9 "extend-type"
+leaf fn 10 "reify"
+leaf fn 11 "definterface"
+leaf fn 12 "proxy"
+leaf fn 13 "locking"
+leaf fn 14 "dosync"
+leaf fn 15 "io!"
+leaf fn 16 "while"
+leaf fn 17 "memfn"
+leaf fn 18 ".."
+leaf fn 19 "with-redefs"
+leaf fn 20 "with-bindings"
+leaf fn 21 "with-in-str"
+leaf fn 22 "refer-clojure"
+leaf fn 23 "import"
+leaf fn 24 "gen-class"
+leaf fn 25 "defstruct"
+leaf fn 26 "definline"
+leaf fn 27 "unquote"
+leaf fn 28 "unquote-splicing"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

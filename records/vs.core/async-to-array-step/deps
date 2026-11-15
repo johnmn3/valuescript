@@ -1,0 +1,7 @@
+vs.core/prog-h-async-next
+vs.core/prog-h-vfuture-then
+vs.core/rt-call0
+vs.core/rt-nil?
+vs.core/rt-seqat
+vs.core/rt-vconj
+vs.macros/defn-core

@@ -1,0 +1,10 @@
+<
+inc
+vs.jit-wasm/map-count
+vs.jit-wasm/map-key
+vs.jit-wasm/map-val
+vs.jit-wasm/w2-emit-key
+vs.jit-wasm/w2-emit-val
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core
+vs.macros/when-core

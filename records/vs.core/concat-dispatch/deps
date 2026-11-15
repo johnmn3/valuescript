@@ -1,0 +1,4 @@
+vs.core/array-some-async
+vs.core/concat-async
+vs.core/concat-lazy
+vs.macros/defn-core

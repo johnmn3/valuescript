@@ -1,0 +1,17 @@
+*
++
+<
+str
+vs.core/rt-extcid-own
+vs.core/rt-str-hash32
+vs.form-runtime/formCount
+vs.macros/-acc-push
+vs.macros/-acc0
+vs.macros/-fnth
+vs.macros/-kw
+vs.macros/-leg-align
+vs.macros/-leg-code
+vs.macros/-leg-size
+vs.macros/-make-vector
+vs.macros/-vec2
+vs.macros/defn-core

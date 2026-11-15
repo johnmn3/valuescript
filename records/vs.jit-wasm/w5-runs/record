@@ -1,0 +1,21 @@
+vs-record 1
+name vs.jit-wasm/w5-runs
+source src/vs/jit_wasm.vs
+span sha256:319acb80ba0c0e27042c61dd92b7b17c814345c0a8adfd9fff3d39cc8992d34a 339
+module fn fn.wasm sha256:f533f12a7262cec0739546791515d0848ae7e53eabdafdff174b6b895e88bf0f 4268 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "count"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "vs.jit-wasm/emit-gap"
+leaf fn 6 "nth"
+leaf fn 7 "less-than"
+leaf fn 8 "vs.jit-wasm/-acc-append"
+leaf fn 9 "vs.jit-wasm/frame-create"
+leaf fn 10 "conj"
+inline vs.jit-wasm/-vconj
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vnth
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

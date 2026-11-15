@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/vs-wit-export-name
+source src/vs/analyzer.vs
+span sha256:f90af2963826cfcbc21c03c0a5afaa153bb70e1d74840aead7857df8f21187b5 555
+module fn fn.wasm sha256:f3f93e80ff6cdf8f887646231c84e7bfdb212f33924fc4f93f914859fd2f0912 3880 kind=1
+leaf fn 0 "@"
+leaf fn 1 "identity"
+leaf fn 2 "subs"
+leaf fn 3 "less-than"
+leaf fn 4 "/"
+leaf fn 5 "vs.analyzer/wit-name"
+leaf fn 6 "#"
+leaf fn 7 "str"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
+leaf fn 10 "values-equal"
+inline vs.analyzer/vs-str-index
+inline vs.analyzer/wm-export-of
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

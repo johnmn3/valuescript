@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# vs/test/kernel-map-values/run — A MAP SEALS ITS VALUES BY CONTENT (sim-fixes-3 F13b). hm_assoc_off stores each value as
+# a 64-B slot (ExtCID v3: its block's offset @16, its content image @32); the HAMT node's seal images a reference by its
+# 32-B image alone, as it does a child slot (FORMAT.md §2.6, eve.vs _ser_kv_values), so two maps whose values are equal blocks
+# minted apart seal alike and tkr makes them one key. mapvals.wat drives kernel.wasm itself — no builder, no program
+# link: wasmtime preloads mem.wat as `env` (the shared memory the kernel imports) and the kernel as `kernel`.
+#
+#   run [<kernel.wasm>]   every check against the tree's kernel.wasm, or the given one
+#   run --self-test [<kernel.wasm>]  the negative control, on the SAME kernel (A0's ruling 2026-10-23: the ExtCID v3
+#                         format change left no older kernel the harness can load): mapvals.wasm's `plant` entry
+#                         perturbs one stored image before each content check reads it (byte 0 of the first map's own
+#                         SHA @+32, of the keyed map's before tkr), so every content check must read the defect —
+#                         `float DIFFER`, `tkrget MISS`, … the `want before` column — and every control must not
+#
+# Needs wasmtime 45 and wat2wasm (wabt 1.0.39) on PATH. One line per check, then
+# `KERNEL-MAP-VALUES: <passed>/<checks> -> PASS|FAIL` (`KERNEL-MAP-VALUES-SELF-TEST: …` under --self-test); exit 0 only
+# when every check holds.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+VS="$(cd "$HERE/../.." && pwd)"
+W=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y)
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+
+for m in mem mapvals; do
+  wat2wasm --enable-threads "$HERE/$m.wat" -o "$T/$m.wasm" || { echo "FATAL: wat2wasm $m.wat"; exit 2; }
+done
+mode=after
+entry=()
+K="$VS/src/vs/kernel/wasm/kernel.wasm"
+if [ "${1:-}" = --self-test ]; then
+  mode=before
+  entry=(--invoke plant)
+  shift
+fi
+if [ $# -gt 0 ]; then
+  K="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+fi
+
+(cd "$T" && "${W[@]}" "${entry[@]}" --preload env=mem.wasm --preload "kernel=$K" mapvals.wasm > out.txt 2> err.txt); rc=$?
+if [ "$rc" -ne 0 ]; then
+  echo "FATAL: the harness exited rc $rc over $K: $(head -c 300 "$T/err.txt" | tr '\n' ' ')"; exit 1
+fi
+declare -A got
+while read -r name rest; do got[$name]="$rest"; done < "$T/out.txt"
+
+pass=0; total=0
+# check <name> <want after> <want before> <what>: the line's first word against the want
+check() {
+  local want="$2" g="${got[$1]:-<missing>}"
+  [ "$mode" = before ] && want="$3"
+  total=$((total+1))
+  if [ "${g%% *}" = "$want" ]; then pass=$((pass+1)); echo "  ok    $4  [$1 $g; want $want]"
+  else echo "  FAIL  $4  [$1 $g; want $want]"; fi
+}
+
+if [ "$mode" = before ]; then
+  echo "kernel-map-values --self-test ($K, the plant: one stored image perturbed — every content check must read the defect):"
+else
+  echo "kernel-map-values ($K):"
+fi
+check float    EQUAL  DIFFER "{\"k\" 1.5} by two boxes of 1.5 seals alike"
+check string   EQUAL  DIFFER "{\"k\" \"ab\"} by an interned and a fresh \"ab\""
+check vector   EQUAL  DIFFER "{\"k\" [1.5]} by two vectors"
+check nested   EQUAL  DIFFER "{\"k\" {\"k\" 1.5}} — a map value whose own value is a fresh box"
+check nil      EQUAL  DIFFER "{\"k\" nil} by two NIL blocks"
+check tkrget   HIT    MISS   "a map keyed by tkr of {\"k\" 1.5} reads with the other {\"k\" 1.5}'s"
+check bucket   EQUAL  DIFFER "a collision bucket (two keys on one 128-bit hash) seals its values alike"
+check ctl-diff DIFFER DIFFER "control: {\"k\" 1.5} and {\"k\" 2.5} seal apart"
+check ctl-key  DIFFER DIFFER "control: {\"k\" v} and {\"j\" v} seal apart"
+check ctl-same EQUAL  EQUAL  "control: {\"k\" v} twice over one block seals alike"
+check raw-4b   DIFFER DIFFER "control: raw hm_assoc 4-B values 7 and 8 seal apart (raw bytes stay bytes)"
+check raw-64   DIFFER DIFFER "control: a raw 64-B value that is no reference (0xEE 0xDB …, VERSION 0) keeps its bytes"
+check raw-ref  EQUAL  DIFFER "a raw 64-B value that is exactly a v3 slot is a reference (the boundary)"
+check restore  42     42     "every value reads back as the block stored: a 40-entry map and the bucket (unmasked after the seal)"
+
+if [ "$mode" = before ]; then
+  if [ "$pass" = "$total" ]; then echo "KERNEL-MAP-VALUES-SELF-TEST: $pass/$total -> PASS"; exit 0; fi
+  echo "KERNEL-MAP-VALUES-SELF-TEST: $pass/$total -> FAIL"; exit 1
+fi
+if [ "$pass" = "$total" ]; then echo "KERNEL-MAP-VALUES: $pass/$total -> PASS"; exit 0; fi
+echo "KERNEL-MAP-VALUES: $pass/$total -> FAIL"; exit 1

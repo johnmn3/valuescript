@@ -1,0 +1,9 @@
+vs-record 1
+name vs.reader/vs-read-regex
+source src/vs/reader.vs
+span sha256:1131ba7884834df7eca70767603dff93f31fa0a66776ca42a3bdf06f96ec1832 76
+module fn fn.wasm sha256:9c09149958ade7b61ef7f416e9b777f6769fdc41c713b4ac7838bb845d3155a2 393 kind=1
+leaf fn 0 "vs.reader/vs-read-regex-token"
+leaf fn 1 "vs.reader/regex-literal"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

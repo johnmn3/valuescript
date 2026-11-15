@@ -1,0 +1,6 @@
+vs.jit-wasm/-u41-declare-root?
+vs.jit-wasm/w3-root-host-call?
+vs.jit-wasm/w5-module-for
+vs.jit.runtime-abi/decl-module-for
+vs.jit.runtime-abi/wext-root-module-for
+vs.macros/defn-core

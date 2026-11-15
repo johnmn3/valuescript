@@ -1,0 +1,13 @@
+=
+ref-instance?
+type-byte
+vs.core/coll-equal-rest
+vs.core/consish?
+vs.core/equal-maps
+vs.core/equal-seqs
+vs.core/equal-sets
+vs.core/known-collection-type?
+vs.core/map-type?
+vs.core/sequential-type?
+vs.core/strict-equal?
+vs.macros/defn-core

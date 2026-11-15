@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/mx-expand
+source src/vs/analyzer.vs
+span sha256:18526285d470fe1f2bc2171fbd60527fe00c20cb962f7f234608fcf9df5d3f62 731
+module fn fn.wasm sha256:ed6e1f3e79df327b14b1328bf345f8947250a17aa56ef4e3ae99023e991dbafb 2219 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/mx-macro-ref-for-head"
+leaf fn 2 "vs.analyzer/rt-macro-edge"
+leaf fn 3 "vs.analyzer/sq-has?"
+leaf fn 4 "vs.analyzer/sq-normalize"
+leaf fn 5 "vs.analyzer/mx-var-fn"
+leaf fn 6 "macroexpand: the macro "
+leaf fn 7 " is not loaded \xe2\x80\x94 a user macro expands only through its own fn,"
+leaf fn 8 " loaded into the running compiler (THE SESSION; the CLI's session compile); this compile"
+leaf fn 9 " loaded none"
+leaf fn 10 "str"
+leaf fn 11 "vs.reader/reader-error!"
+leaf fn 12 "vs.analyzer/reader-accum-new"
+leaf fn 13 "vs.reader-host/makeMap"
+leaf fn 14 "vs.analyzer-scope/sc-local-names"
+leaf fn 15 "vs.analyzer-scope/sc-names-count"
+leaf fn 16 "vs.analyzer-scope/sc-names-at"
+leaf fn 17 "vs.reader-host/sym"
+leaf fn 18 "vs.analyzer/reader-accum-push"
+leaf fn 19 "vs.analyzer/mx-call-loaded"
+inline vs.analyzer/mx-env-map
+inline vs.analyzer/vs-compile-error!
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

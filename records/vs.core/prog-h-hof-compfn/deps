@@ -1,0 +1,5 @@
+vs.core/prog-h-hof-apply
+vs.core/rt-call1
+vs.core/rt-nil
+vs.core/rt-vfn
+vs.macros/defn-core

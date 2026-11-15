@@ -1,0 +1,7 @@
+<
+vs.jit-wasm/-wcnm
+vs.jit-wasm/call-core-name
+vs.jit-wasm/call-self-slot
+vs.jit-wasm/w5-call-mt-num
+vs.jit-wasm/w5-env-get
+vs.macros/defn-core

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/vs-letfn
+source src/vs/analyzer.vs
+span sha256:b0b65cfc1a48b37818a69894702c9cf4fa8dbc379b04e0d8beacee978ac59250 257
+module fn fn.wasm sha256:8ea10ef7a899798c4996edee29f35a9a1b7360693aad7b31c98fc1395d0d63da 745 kind=1
+leaf fn 0 "vs.analyzer/cljs-lowering?"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/letfn-specs-valid"
+leaf fn 3 "vs.analyzer/cljs-letfn-form"
+leaf fn 4 "vs.analyzer/vs-analyze"
+leaf fn 5 "vs.analyzer/vs-letfn-core"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

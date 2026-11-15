@@ -1,0 +1,10 @@
+=
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/core-dyn-applies?
+vs.analyzer/scope-local
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

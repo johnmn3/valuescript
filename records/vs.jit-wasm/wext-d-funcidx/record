@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/wext-d-funcidx
+source src/vs/jit_wasm.vs
+span sha256:ba32d185c7a7f6c416b207de1506f52a37bba34336fdea1927c8cde40e23004e 294
+module fn fn.wasm sha256:9c20e5c58b75a01289a138866043a0322d02ad0ae9114fa25f75a07260b112ee 1207 kind=1
+leaf fn 0 "values-equal"
+inline vs.jit-wasm/wext-fi-d0
+inline vs.jit-wasm/wext-fi-d1
+inline vs.jit-wasm/wext-fi-d2
+inline vs.jit-wasm/wext-fi-d3
+inline vs.jit-wasm/wext-fi-d4
+inline vs.jit-wasm/wext-fi-d5
+inline vs.jit-wasm/wext-fi-d6
+inline vs.jit-wasm/wext-fi-d7
+inline vs.jit-wasm/wext-fi-d8
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,606 @@
+# Semantics: numbers' bits, transients, atoms, errors, strings and regexes
+
+Where ValueScript's behavior is a choice between Clojure's hosts, this file states the choice and what it means for a
+program. Every rule here holds in every call shape: a direct call, a fn value, `apply`, `reduce`, `partial`.
+
+## Which namespaces get the language's model
+
+Two models share the compiler, and an `ns` form selects between them. A **user namespace** — any namespace whose `ns`
+form carries no marker, whatever its name (`clojure.mylib`, `js.mylib`, `veil.app` included) — gets the Clojure model
+(UP1 A1 and A2, the operator's 2026-10-04 rulings): `count`, `subs`, `clojure.string/index-of` and `last-index-of` read
+chars, numbers are Clojure's tower (a ratio for `(/ 1 3)`, a long that overflows by throwing, `(= 1 1.0)` false,
+`(str 1.0)` "1.0", `(integer? 1.0)` false), the bit operations are 64-bit. A **language namespace** is one whose `ns`
+form carries `{:vs/lang true}` in Clojure's attr-map position, after the name and the optional docstring —
+`(ns vs.core {:vs/lang true})`, `(ns veil.app "doc" {:vs/lang true} (:require …))`. It keeps the model the compiler, the
+toolchain, the editor, the Java and Clojure shims and the CLJS runtime's shims are written against: `count` and `subs`
+in bytes, JavaScript's numbers (a division is a double, `=` compares a number with a number), the 32-bit bit operations.
+The marker is the whole rule; the namespace's name decides nothing, so a user may name a namespace `clojure.mylib` or
+`js.mylib` and gets Clojure's model. The CLJS dialect (`--vs-dialect "cljs"`) is a third, orthogonal choice and routes
+as it always has. `vs/test/vs/ns_marker_*_test.vs` hold the contract.
+
+## Compile-time refusals of a user namespace 
+
+A user namespace gets Clojure's compile-time contract where JVM Clojure 1.12.0 refuses a form (measured 2026-10-14,
+`clojure-1.12.0.jar` + spec.alpha 0.5.238 + core.specs.alpha 0.4.74, `java -cp … clojure.main`), with Clojure's own words and
+exit code 75 (`X 2 0 <pages> <message>`):
+
+- A multi-arity `fn` / `defn` whose arity set Clojure refuses — `Can't have 2 overloads with same arity`, `Can't have more
+  than 1 variadic overload`, `Can't have fixed arity function with more params than variadic function` (a fixed arm with
+  more params than the rest arm's required count, whatever order the arms are written in). The sets Clojure accepts compile
+  and answer as it does: `([x & xs] …) ([a] …)`, `([a b] …) ([x y & xs] …)`, `([a b c d e f g h] …) ([a b c d e f g h & r]
+  …)`. A language namespace (`{:vs/lang true}`) is not checked, and neither is a `--vs-dialect "cljs"` namespace, which keeps
+  ClojureScript's contract (it warns, `:variadic-max-arity`, and its count dispatch serves the set). analyzer.vs
+  `fn-arities-error`; `vs/test-xfail/jit-backend/compile_refusals_test.vs` and `probe-arity-refusal.sh` hold the rows.
+- A call whose head is the literal `nil`, `(nil 1)` — `Can't call nil`. A literal that is not callable, `(1 2)`, and a head
+  that is nil at run time throw as Clojure's do (`ClassCastException`, `NullPointerException`) rather than being refused.
+- A call of a var that is declared or bound by a branch that did not run — `(declare zz) (zz 1)`, a `defn` under `(when false …)`
+  called before its branch ran — throws `IllegalStateException` "Attempting to call unbound fn: #'<ns>/<name>", catchable
+  (THE LINK, boot.vs `$lk_unbound_fi`; `unbound_call_test.vs`).
+
+## Redefinition: a later `def` of a name replaces the earlier one (round 6)
+
+A user namespace's name defined twice — `(defn pf [] 1) … (defn pf [] 2)` — is Clojure's redefinition: the later def REPLACES the
+earlier one for every call that RUNS after it, a call defined before the redefinition included (a call goes through the var), and a
+fn value read before it stays the old fn (`(def pa-fn pa)` holds the first). JVM Clojure 1.12.0 (measured 2026-10-14): `(defn pf [] 1)
+(println (pf)) (defn pf [] 2) (println (pf))` prints `1` then `2`; a multi-arity def redefined as another arity set drops the old arities
+(`(pm 1)` is an ArityException). Before round 6 THE LINK resolved a call to a name by its FIRST def at that arity and the inliner keyed
+a body by the first def, so the committed builder printed `1 1`. The producer is program_runtime.vs `$rp_count` / `$rp_dup` (a pass of
+`$premark` over the unit before any root is emitted marks every name two fn defs of the unit define) and `$lf_top` (each such def's body
+is lifted under a private per-site name, `$hb_lift`, and the def at its place binds the var when its form runs); every call of the name
+goes through the var (`$rd_mark`), so no direct call binds to a def and no body of the name is inlined. A name defined once keeps the
+direct call and the inliner. Two shapes keep the old first-def resolution, named: a def with a fixed arm of eight or more params (its call
+through the var has no frame) and a name a unit defines as a fn and as a value. A redefinition across `eval` / `load-string` units is the
+second unit's own (marks are per process). `vs/test-xfail/jit-backend/redef_test.vs` and `redef_shapes_test.vs` hold the rows (JVM-measured);
+they move to `vs/test/vs/` once a builder carrying the port change lands.
+
+A float literal — a decimal point or an exponent — is a Double whatever its integral value: `1e20` and `100000000000000000000.0` read as
+the Double 1.0E20 (`(class 1e20)` is Double, `(println 1e20)` prints `1.0E20`), and an INTEGER literal past the long range is a BigInt
+(`100000000000000000000` is `100000000000000000000N`), the tower's next rung — "a long that overflows by throwing" above is arithmetic, not
+the reader. `vs -e '1e20'` threw IllegalArgumentException "Value out of range for long: 1.0E20" from the PRINTER (`scripts/eval-render.vs`
+called `long` on the double), never from the reader; fixed in round 6 (`vs/test/eval-parity/probe-float-huge.sh`).
+
+A DECIMAL integer token past a long, without an N, was MEASURED (post-dec-bigint, the committed builder, JVM Clojure 1.12.0 the oracle) to read
+from its digits already — `9223372036854775808` is `9223372036854775808N`, `-9223372036854775809` `-9223372036854775809N`, a 40-digit decimal the same
+digits, `9223372036854775807` a Long, `1e20` the Double: `rt-int-token` answers a program's `read-string` the BigInt block built from the token's
+digits and the compiler a BIGF whose BigInt block the analyzer emits; the double the reader computes is never the value. Pinned by
+`vs/test/vs/dec_bigint_test.vs` (6 deftests, run time and compiled literals); no reader change was needed.
+
+A hex, radix or octal integer token follows the same rule, read from its own digits and never through a double (post-hex-bigint;
+`vs/test-xfail/numerics-strings/hex_bigint_test.vs`, every row JVM Clojure 1.12.0's): `0xffffffffffffffffN` and `0xffffffffffffffff` are both
+`18446744073709551615N`, `0x7fffffffffffffff` a Long, `-0x8000000000000000` a Long, `-0x8000000000000001` `-9223372036854775809N`,
+`2r` followed by 64 ones, `8r1777777777777777777777`, `36rzzzzzzzzzzzzzzzzzz` and `07777777777777777777777` BigInts. A radix token takes
+no `N` suffix (`2r10N` is an error; `36rZZN` is 46643, the N being the digit 23); an underscore is no digit (`0x1_0000N` is an error).
+
+## Reader conditionals: the platform feature is :clj
+
+**The ruling (2026-10-11).** ValueScript's platform feature for `#?` and `#?@` is **`:clj`**, then `:default`; only a
+`.cljs` file and the `#vs/dialect "cljs"` directive select `:cljs`. The operator ruled it in the port-gap analysis (G2 and
+NF2, 2026-10-11, `:clj` over VSv1's `{:val :cljs :default}`). *Provenance, rule 8:* **verbatim not recovered.** His
+message is not in this repository; what is here is two commit messages that carry it, and they are not a quotation of
+him: `140990bde` ("Johns ruling 2026-10-11 (port-gap-analysis): a .cljc file gets :clj reader features - Clojure reads
+.cljc with the host platforms features, and VSs are :clj (prefer CLJ when easy)") and `a7864e0b2` ("reader-conditional
+tests assert :clj per the ruling Oct 11").
+
+| source | features, in order |
+|---|---|
+| a `.vs`, `.clj` or `.cljc` file (the file's dialect, default `clj`) | `:clj`, `:default` |
+| a `.cljs` file, or a file under a `VS_CLJS_ROOTS` directory, or one headed `#vs/dialect "cljs"` | `:cljs`, `:default` |
+| a run-time `read` / `read-string` with `:read-cond :allow` | `:clj`, then the call's `:features`, then `:default` |
+
+A `.cljc` file is `:clj` wherever it lies (the extension wins over the `VS_CLJS_ROOTS` directory rule). A file under a
+`VS_CLJ_ROOTS` directory is `:clj` even beneath a `VS_CLJS_ROOTS` one. The compile-time read is `vs.reader`
+(`rc-feature?`); the kernel reader (`kernel/wasm/reader.vs`, `reader_feature_matches`) follows the same order.
+Pinned by `test/vs/reader_conditional_test.vs` (T2.1-T2.4) and the runner's NF2 case.
+
+## Deftype fields: mutability and visibility
+
+A `deftype` field marked `^:mutable`, `^:volatile-mutable` or `^:unsynchronized-mutable` is **held in a cell**: `(set! f v)` in
+a method body writes the cell, persists on the instance and is read by every later method call. All three spellings are
+accepted: the second and third are Clojure's (the `deftype` docstring: "Fields can be qualified with the metadata
+:volatile-mutable true or :unsynchronized-mutable true, at which point (set! afield aval) will be supported in method
+bodies"); `^:mutable` is ClojureScript's and VSv1's (`src/vs/analyzer.js:2990-3022@1b37d45e`), and is kept. A `defrecord`'s
+fields keep value semantics: a mutable mark on a record field is ignored.
+
+- **Representation.** The cell is the kernel's volatile block, marked as a field cell by one entry of its aux meta map
+  (`vs.core/prog-h-field-cell`). `volatile?` and `deref` see an ordinary volatile; the mark is what tells a field cell from a
+  volatile a program stores in a field of its own (`(deftype T [v])` over `(volatile! 1)`: `(.-v t)` is that volatile, never
+  its value). The instance stays the immutable map the constructor builds (`{:vs-type "<ns>/<T>" :f <cell> …}`); the cell is
+  what is mutated. Two instances never share a cell.
+- **Visibility: ClojureScript's and VSv1's, not Clojure's.** In Clojure a mutable field is private (`(.-a t)` from outside
+  throws `IllegalArgumentException: No matching field found: a`). Here it is public, as in ClojureScript and VSv1
+  (`runtime.js:6570-6578@1b37d45e` per-field getter and setter, `deftype_test.js:124-137`): `(.-f inst)` answers the field's
+  current value and `(set! (.-f inst) v)` writes it and answers `v`, from anywhere. No ruling exists on this point;
+  the port's reference is VSv1.
+- **Refusal.** `set!` of a field that has no cell throws `IllegalArgumentException "Cannot set! immutable field <f> of
+  <ns>/<T>"` (VSv1's `/immutable/` shape, Clojure's exception class).
+- **What never shows the cell.** `(.-f inst)`; `(:f inst)` with a literal keyword, in the namespace that declares the field
+  mutable; the printer (`pr-str`, `println`) of an instance. Limit, stated: `get` with a key that is not a literal keyword in
+  such a namespace (`(get t k)`, `(map :a ts)`, a lookup from another namespace) is `get` of the map and answers the cell.
+- **The CLJS leg** (a `.cljs` file or `#vs/dialect "cljs"`) holds the same cell. It holds a field in one when a method
+  `set!`s it, marked or not: ClojureScript refuses `set!` of an unmarked field at compile time ("Cannot set! immutable
+  field"); the VS CLJS leg accepts it by evidence (`cljs-mutable-fields`, `analyzer.vs`) and its tests pin that
+  documented contract, not ClojureScript's refusal.
+
+Pinned by `test/vs/mutable_deftype_test.vs`, `mutable_fields_test.vs`, `mutable_field_access_test.vs` and
+`test/cljs/mutable_fields_cljs_test.cljs`.
+
+## Deftype fields: layout hints and the fixed-layout block
+
+A `deftype` field may carry a layout hint, `^:int32`, `^:float64`, `^:boolean` or `^:ref` (VSv1's fixed-layout field types,
+`src/vs/core.js:4388@1b37d45e`, `runtime.js:6538-6610@1b37d45e`; the kernel's type codes 1 int32, 2 float64, 3 boolean, 4 ref,
+`kernel/wasm/sstruct.vs`).
+
+- **`^:int32`** is a 32-bit slot: the constructor keeps ToInt32 of its argument (`(T. 4294967297)` reads `1`, `(T. 2147483648)`
+  reads `-2147483648`); **`^:boolean`** keeps `(boolean f)`.
+- **A type whose every field is hinted, and none `^:mutable`, is ONE slab block** (`macros.vs -leg-slab?`): its definition
+  registers the type's shape once (`vs.core/prog-h-type-shape!`, one shape per type, the qname in the signature), its
+  constructor allocates one struct block (`rt-struct-alloc`: the header only, the kernel never memsets) and writes every
+  field (`rt-struct-set-mut`), and allocating N instances raises the slab census by N blocks (plus what a `^:ref` field holds),
+  not by N maps' HAMT nodes. A `^:ref` field holds any value (a collection, a keyword, nil); a `^:float64` field a number (a
+  non-number throws `ClassCastException`, nil `NullPointerException`).
+- **A type with any un-hinted field, or any `^:mutable` one, keeps the map representation** (the typed map of the section
+  above, its `^:int32` / `^:boolean` fields narrowed at construction). The two representations coexist and answer alike:
+  `(.-f t)`, `(get t :f)`, `(:f t)` and a method body's bare field read the field; `(get t :vs-type)`, protocol dispatch,
+  `instance?` and `satisfies?` read the type's key; `pr-str` / `str` print `{:vs-type "<ns>/<T>", :f v, …}`; `=` is identity;
+  `(set! (.-f t) v)` of a field of a block refuses (`IllegalArgumentException "Cannot set! immutable field <f> of
+  <ns>/<T>"`: a block's fields are immutable). The block is no map: `map?` false, `coll?` false.
+- **Limits, stated.** A block is read by `get` / `.-f` / the printer and held by the instance functions above; a function that
+  reads a deftype instance as a map entry-wise (`seq`, `keys`, `count`, `meta`, `with-meta`, `assoc`) is not taught the block
+  (Clojure refuses all of them on a deftype instance). The readers a program always links reach a block's code through three
+  hook vars (`" vs-struct-get"`, `" vs-struct-type"`, `" vs-struct-print"`) that `prog-h-type-shape!` installs, so a program
+  that defines no fixed-layout type links none of it. `(class inst)` is C13's and unchanged.
+
+Pinned by `test-xfail/reader-analyzer/fixed_layout_deftype_test.vs` (C11, C12; C13 is not implemented).
+
+## Bit operations
+
+In a user namespace the bit operations are Clojure's (UP1 A2): over 64-bit longs, as the JVM's are, the same in every
+call shape — a direct call, a fn value, `apply`, `reduce`, `partial`.
+
+- **Operands.** Each operand is a long. `(bit-and 4294967295 4294967295)` is 4294967295, `(bit-or 0x80000000 1)` is
+  2147483649, `(bit-shift-left 1 32)` is 4294967296.
+- **Shifts.** `bit-shift-left`, `bit-shift-right` and `unsigned-bit-shift-right` take their count modulo 64:
+  `(bit-shift-left 1 40)` is 1099511627776, `(bit-shift-left 1 64)` is 1, and `(unsigned-bit-shift-right -1 1)` is
+  9223372036854775807.
+- **Bit indexes.** `bit-test`, `bit-set`, `bit-clear` and `bit-flip` read bit `n` modulo 64 of the long:
+  `(bit-set x n)` is `(bit-or x (bit-shift-left 1 n))`.
+- **Arity.** `bit-and`, `bit-or`, `bit-xor` and `bit-and-not` take two or more operands, folded left; a call with
+  fewer throws the arity error (`Wrong number of args (1) passed to: bit-and`). `apply` takes any count.
+- **Operands that are not numbers.** A Double, a ratio or another non-integer operand throws
+  `IllegalArgumentException` "bit operation not supported for: class java.lang.Double" (`(bit-and 1.5 1)`), a nil
+  operand `NullPointerException`, in every call shape.
+
+`vs/test/vs/bit_ops_test.vs` holds this contract.
+
+A language namespace (marked `{:vs/lang true}`, above) keeps ClojureScript's bit operations over its number model, a
+number an IEEE-754 double carried as a 32-bit integer when it is one (`src/vs/jit/wasm_numtype.vs`): each operand is
+read as its 32-bit word, ToInt32 — a fraction truncates toward zero, then the value wraps modulo 2³² — and the result
+is the word read as a signed 32-bit integer. A shift's count and a bit index are taken modulo 32: `(bit-shift-left 1 40)`
+answers 256, `(bit-and 4294967295 4294967295)` answers -1, `(unsigned-bit-shift-right -1 30)` answers 3. The compiler's
+own hashing and LEB128 encoding are written against these operations. There a direct call's operands are read inline and
+are not checked; a call through a fn value, `apply` or `reduce` throws `bit operation not supported for: <type>`.
+`ns_marker_opt_in_test.vs` pins the 32-bit word under the marker.
+
+## Transients
+
+`transient` answers a collection that is edited in place; `persistent!` turns it back into a value. A program must use
+the value each `!` operation answers, as in Clojure.
+
+| collection | its transient | `persistent!` |
+|---|---|---|
+| vector | a builder (the runtime's growable array) holding its items: `conj!` pushes, `assoc!` sets a slot (at the end, pushes), `pop!` drops the last | one vector of the items |
+| map, set | the collection's root, edited under the kernel's transient discipline (`src/vs/kernel/wasm/hamt.vs`: `hm_transient`, `hm_assoc_mut_off`, `hm_persistent`): `assoc!` / `conj!` write into the nodes the transient owns and copy any other, so the collection it came from is never changed; `dissoc!` / `disj!` remove in place | the same root, re-sealed: an ordinary map or set, equal to and hashed like one built with `assoc` / `conj` |
+| sorted map, sorted set | a transient of its own, as a map's or set's: edited in place under the kernel's transient discipline, carrying the collection's comparator and its key class — a key of another class throws `Cannot compare`, as the persistent write does (Clojure's sorted collections are not editable; VSv2's are) | the same root, re-sealed as a sorted collection: equal to, and ordered like, one built with `assoc` / `conj` |
+
+Reads — `get`, `count`, `contains?`, a lookup with the transient as a fn or a keyword — read a transient map or set
+as they read the collection. `(transient t)` of a live transient throws.
+
+**After `persistent!`.** A map or set transient that `persistent!` has answered throws
+`Transient used after persistent! call` on any further `assoc!`, `conj!`, `dissoc!`, `disj!` or `persistent!`; the
+value it answered is an ordinary persistent collection. A persistent write — `assoc`, `conj`, `dissoc`, `into` — handed
+a live map or set transient throws `a transient is not persistent`. A vector's builder is not marked: after
+`persistent!` it stays a builder, and its later writes do not reach the vector `persistent!` answered.
+
+**What it costs.** A transient map or set copies a node only the first time a write reaches it; a persistent write
+copies the path from the root to the entry every time. `vs/test/vs/transients_test.vs` holds the contract.
+
+## Atoms: what a write releases
+
+**The model is eve's** ([`memory-model.md`](memory-model.md)): the write reclaims what it superseded by VSv1's exact
+walk, readers pin epochs, the free is epoch-gated, a lost CAS frees its own tree, a free forgets the blob. What follows
+is what the kernel does TODAY — an escape mark, a reachability settle with a visit budget, a hold ledger — which
+diverges from that model; it is the state to reconcile, not a design to extend (2026-10-17: "We need to stop
+forgetting that and bolting on non-compatible solutions."). The reconciliation is now ruled (2026-10-18:
+D2 and the atom-boundary rule): the escape mark, the settle and the hold ledger are deleted at the eve flip, with
+nothing count-based replacing them. In the target model no mechanism makes cross-atom holding safe, because none is
+needed: an atom is a contention domain, a store into it materializes foreign subtrees, and what designates another
+atom's tree is a pointer-value that takes effect only through a deref under the reader's epoch pin.
+[`contention-domains.md`](contention-domains.md) is that frame; read the rest of this section as the description of a
+mechanism on its way out.
+
+ValueScript has no garbage collector. An atom releases memory itself: each committed `swap!`, `reset!` or won
+`compare-and-set!` releases what the old version no longer shares with the new one — the old version's own path copy,
+and a big string (past 10,216 bytes, the one value kind released) it dropped (`src/vs/kernel/wasm/retire.vs`). That is
+sound only for blocks no program code can still reach, so the atom keeps one ESCAPE MARK — the last version it handed
+out — and never releases what the mark reaches. Everything the write protocol hands a program is marked first:
+
+| hand-out | marked |
+|---|---|
+| `deref` / `@a`, a watch's `old` and `new`, the value `reset!` and `compare-and-set!` were given, `atom`'s initial value | always |
+| `swap!`'s value | when a caller takes it. A `swap!` whose value is discarded — a non-final form of a `do`, a `let` / `loop` body or a fn body, and the tails of `do` / `let` / `if` / `when` / `when-not` in that position — is compiled to a statement entry that does not mark it |
+| the value a validator is handed | always, before the validator runs (it may keep it, even a value it rejects) |
+| the version a swap fn is handed, and what it answers | when the swap fn is one the protocol does not know |
+
+The swap fns the protocol knows are core fns that build the new version from the old one by path copy and keep none of
+it: `assoc` `assoc-in` `dissoc` `conj` `disj` `pop` `inc` `dec` `+` `-` `*` `max` `min`, and `update` / `update-in`
+over one of them. Any other swap fn — a program's fn, a closure, `partial`, `merge`, `into` — may keep, store, embed or
+throw the version it is handed, or answer a value the program holds, so its swap retires nothing and marks what it
+writes. A `swap!` of more than four operands is the variadic fn, which does the same.
+
+**A block lives while any atom root reaches it.** Every place a program stores a value is an atom: a var, a volatile, an
+atom's meta map, a watch log (2026-10-12: "in VSv2, all 'places' are atoms"). A write into an
+atom, a volatile or an atom's meta map (`swap!`, `reset!`, `compare-and-set!`, `add-watch`, `alter-meta!`), and every
+write into a var — a `def`, `alter-var-root`, `with-redefs-fn`, `set!`, a `binding`'s push and pop, a var's meta, the
+`with-meta` side table, all of which reach the var registry's one write (`vars.vs vr_set`) — registers the value it
+publishes with the kernel's hold ledger before it is published, and releases the value it replaced after — so what a
+second atom, a var or a watch log holds is not released by the atom it came from, for as long as it is held, however
+many times that atom moves on; and when the last holder lets go, the blocks the first atom's writes retired are
+released (once — a block is on the retired list at most once, however many atoms retire it — two epochs later at the
+earliest, once no reader is pinned at or before the release). A watched atom releases like any other: the watch log is an atom. The
+ledger sees maps, sets, vectors and a stored closure's captures (L04 MF1 round 3: it reaches into the capture slots); a value held only through a lazy seq, a transient, an array or
+a list is held by NOTHING the ledger reads (round 4, the round-3 audit's N6: the reader's pin was withdrawn by the ruling of
+2026-10-13, and the escape mark protects a value handed out, not a unit's own data; whether a collection-valued element of such a block
+keeps a reference into an adopted page was not established — the leaf tried is copied) (`src/vs/kernel/wasm/retire.vs`, THE HOLD LEDGER, names what
+it does not see). Two limits are stated: a READ of a var is not registered as a hold — the var registry is a table,
+not yet an atom, and making it one is the C10 ruling's named remedy (L04) — so a value read from a var and kept is
+not accounted by the ledger while it is kept (the contract it must meet, Decided 2026-10-13: the kept value
+is the form's own data, and an overwrite publishes a new version rather than changing what a kept value reads); and
+a `swap!` with a fn the protocol does not know
+retires nothing (above), so the dead nodes of such a write are never reclaimed by this path. The ledger holds one entry
+per atom, volatile and meta map for the life of the process (every `atom`, `volatile!`, `delay`, `future`, `promise`,
+`memoize`, `ref`, `agent`, `defmulti` and `^:mutable` field is one) and grows a region at a time (about 65,500 entries
+each); `js/kr.retire_ledger_stats` reads its size and whether it ever degraded.
+
+**Big strings.** A big string a statement `swap!` of a known fn writes is the atom's own — released when a later write
+drops it — only when it was made inside that swap's WRITE WINDOW, which opens before the swap's operands are evaluated,
+and no store happened in the window (an atom or volatile write, a var, a transient or array write, a lazy seq's or a
+delay's realization, a multimethod's table). Otherwise the version is marked: `(let [s (slurp f)] (swap! a assoc :k s)
+…)` keeps `s` whole after a later `(swap! a dissoc :k)`, and so does a string a memoized fn answered.
+
+**What it costs.** A version a program was handed is released only when a later version replaces the mark, so a loop
+that takes every `swap!`'s value, or swaps with a fn the protocol does not know, keeps one path copy per write. A
+statement `swap!` of a known fn releases as before. `vs/test/vs/swap_escape_test.vs` holds the contract;
+`retire_escape_test.vs` and `retire_class15_proof_test.vs` hold the release.
+
+**What a swap, a watch and a validator promise.** (L07; `vs/test-xfail/atoms/l07_*_test.vs` hold the contract.)
+`swap!` is a compare-and-swap: each attempt reads the atom's version, applies the fn, runs the validator on that
+attempt's candidate and CASes against the version it read; a lost CAS re-reads and re-applies, so every attempt
+re-applies the fn and re-validates. The retries are capped at 1,000: a swap whose every attempt loses (its fn writes
+the atom itself each time) applies the fn 1,001 times and throws `IllegalStateException` "swap!: CAS retry cap (1000)
+exhausted" -- it never answers a number. A lost attempt's candidate is kept, not released: the fn may have built it from
+blocks held anywhere, and its caller may hold the value it answered. `swap-vals!` answers the winning attempt's
+`[old new]`; `reset-vals!` the version it replaced, read after the validator ran. `compare-and-set!` is one CAS, not a
+compare then a write: the compare is by value (`=`), the CAS is on the version it compared, so a validator that writes
+the atom during validation makes it answer false. A won CAS advances the retire epoch exactly once; a lost attempt not
+at all. `set-validator!` refuses a validator the atom's current value fails (`IllegalStateException`, nothing
+installed) and a non-fn (`ClassCastException`); `nil` uninstalls. A watch value is any value: each committed write
+applies it as `(f key atom old new)` with four real arguments -- a plain, variadic, multi-arity or partial fn, a
+`comp`, a multimethod, a bound-fn -- the atom itself as the second, in the order the keys were first added (a key added
+again keeps its place; `remove-watch` then `add-watch` puts it last); one that is not callable throws after the write
+has landed (a keyword or collection: `ArityException`; anything else: `ClassCastException`). `realized?` of an atom, a
+ref or an agent throws `ClassCastException`.
+
+## Volatiles: an ephemeral atom, so `vswap!` is a swap
+
+A volatile is an atom of the runtime atom domain under its own type (operator ruling Q2, D5-62: every var, volatile,
+promise, multimethod and lazy-seq cell is an ephemeral atom, and its only write is a swap or a reset on that atom).
+`volatile?` and `deref` read it as before. **`vswap!` is `swap!`**: f is applied to the value read, the new value is
+committed by compare-and-swap, and a lost commit re-reads and re-applies f — so concurrent `vswap!`s on worker threads
+lose no update (Clojure's `vswap!` is a plain read-then-write and may; this is a deliberate difference). An f whose
+first run writes its own volatile therefore loses that commit and runs again on the value it wrote (from 0, an f that
+`vreset!`s 100 once and answers `(inc x)` leaves 101 after two runs, where Clojure leaves 1). **`vreset!` is `reset!`**, and a deftype field cell's `set!` is its cell's reset. A
+volatile is no IRef: `add-watch`, `remove-watch` and `set-validator!` throw `ClassCastException` ("class
+clojure.lang.Volatile cannot be cast to class clojure.lang.IRef"), as Clojure's do; a volatile's aux words (the field
+cell's mark among them) are written at its mint and never after. Pins: `vs/test/vs/volatile_atom_test.vs`, the mesh leg
+`vs/wasm-threads/tests/progs/g1_y4_vswap_contention_direct.vs` (Act 1 G1 Y4).
+
+## Futures and sleep
+
+**Where a future's body runs.** `(future body)` and `(spawn body)` start their body at creation, as a JVM future submits
+to its executor at once; a future nobody dereferences still runs. On the one-thread leg (the shipped CLI, `vs test`)
+"on its own thread" is the caller's thread, to completion, before `future` answers: the body is outside the transaction
+in force, reads the bindings in force when the future was made (`binding` is conveyed at creation, not at deref) and
+cannot `set!` them. On the mesh leg (a program the thread transform has rewired, `vs/wasm-threads/`) the body is a task
+on a worker's mailbox. `vs/test-xfail/async-futures/future_runs_test.vs` holds the serial contract and
+`vs/wasm-threads/tests/progs/future_runs.vs` the mesh one.
+
+**What `deref` does.** `@f` blocks until the body is done and answers its value; a body that threw rethrows
+`java.util.concurrent.ExecutionException` with the thrown value as its cause on every deref. `(deref f ms tv)` answers
+`tv` once `ms` elapse on the mesh leg; on the serial leg the body has already run, so it answers the value and the
+timeout bounds nothing — a 500 ms body made on the serial leg has taken its 500 ms by the time the timed deref is
+reached. `future-done?` and `realized?` answer whether the body is done (always, on the serial leg, once `future`
+has answered), `future-cancel` of a done future answers false, of a pending one on the mesh true, and `future?` is true of
+exactly a future. `@@x` is `@` of `@x`, then `@` once more when that answer is itself a derefable — Clojure's nested
+`(deref (deref x))` for a future of a future or an atom of an atom, and the value itself for anything else, where
+`await` of a non-thenable passes it through (`reader.vs` `vs-read-deref`, `core.vs` `prog-h-deref2`).
+That is the compiled `@@x`; `read-string` of the same text stays strict, `(deref (deref x))`, because Clojure's
+`read-string` is strict and a form read at run time is data, not a compiled `@@` (the pass-through is C18's compile-time
+reading; `reader.vs` rc-mode).
+
+**`yield`.** Inside a future or spawn body the first value given to `yield` — from the body, or from a callback it
+scheduled — settles that future and is what `deref` answers; the body's own value is then ignored. A body that never
+yields joins its own value; outside any body `yield` answers its argument. The scope is the innermost running future.
+The callback half needs the timers of the host (`vs/test-xfail/async-futures/yield_timer_test.vs`).
+
+**Named workers.** `(spawn {:id :name})` answers a handle to a named persistent worker where the mesh can keep one; on the
+one-thread leg it throws `UnsupportedOperationException` "named persistent workers need the mesh host". `(in target body)`
+answers the future of the body for every target (`:pool`, `:cloud-pool`, a worker handle, or a provider registered with
+`register-thread-provider!`, which runs in-process); `:inline` is VSv2's own target and answers the value; an
+unregistered target throws `IllegalArgumentException` "thread-dispatch: unknown target <target>".
+
+**Sleep.** `Thread/sleep` and `sleep` block the calling thread for at least the requested milliseconds (WASI
+`poll_oneoff`; `core_census_renames_test.vs` measures the precision). They answer a derefable of nil — a realized
+atom, so `@(Thread/sleep 1)` and `@(sleep 1)` are nil — which `runtime_features_test.vs` and `runtime_futures_test.vs`
+hold; `(java.lang.Thread/sleep 1)` answers nil itself, as the JVM's does (`pkt_a6a_lang_test.vs`). ASYNC-10 is decided
+this way and not as "answer a bare nil": a bare nil would make those two files' `@(Thread/sleep 1)` a
+NullPointerException (`(deref nil)` is Clojure's), and no test is rewritten to follow a change.
+
+## Errors: what a catch receives
+
+The runtime raises its own errors — an index out of range, a wrong number of arguments, a division by zero, a value a
+function cannot take — by throwing a Throwable of the class the JDK would throw (UP1 A3: "every runtime raise a
+THROWABLE of the JDK's class; `ex-info` an `ExceptionInfo`"). The thrown value is a map carrying the class in `:vs-type`
+and the text in `:message`: `(nth [1 2] 5)` throws `{:vs-type "java.lang.IndexOutOfBoundsException" :message "nth:
+index out of bounds: 5"}`, and `(type e)` of it is that class. A `catch` takes it by class
+(`(catch ArithmeticException e …)` catches `(quot 5 0)`), by a superclass (`(instance? Exception e)` is true) and by
+`:default` or `Object`. `(ex-message e)` is the message (`(/ 1 0)` gives "Divide by zero") and `(ex-data e)` is nil.
+`ex-info` throws an `ExceptionInfo` (`clojure.lang.ExceptionInfo`) carrying its message and its data map:
+`(ex-message e)` is the message and `(ex-data e)` the map. A thrown value that is not a Throwable — a program's
+`(throw "x")`, a keyword, a symbol — is thrown as itself, and `(ex-message e)` and `(ex-data e)` of it are nil, as
+ClojureScript answers nil for the message of a thrown value that is not an Error (the JVM throws a
+`ClassCastException` for `(throw "x")`; this runtime does not). `nth` raises with the runtime's messages —
+`nth: index out of bounds: <i>`, `nth: index must be a number, got <type>`, `nth: can't apply to <type>`, `nth:
+unsupported collection type 0x<byte>` — in every call shape, and with a not-found it answers the not-found instead:
+`vs/test/vs/nth_errors_test.vs` holds them; `vs/test/vs/error_representation_test.vs` holds the representation.
+
+## Strings: three index units
+
+A string is read in three units, and an index pairs with its own unit. Clojure answers one unit for everything; the
+differences below are the price of keeping a binary value an ordinary string (`vs/docs/abi.md` §Bytes: a file read and
+written back is the same file).
+
+| unit | what reads it | `"héllo"` |
+|---|---|---|
+| **chars** (code points, UP1 A1) | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of` in a user namespace; `.charAt` | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él" |
+| **UTF-8 bytes** | the host methods `.-length`, `.charCodeAt`, `.indexOf`, `.lastIndexOf`, `.substring`, `.slice`, in every namespace | `(.-length s)` 6, `(.indexOf s "l")` 3, `(.substring s 1 3)` "é", `(.charCodeAt s 1)` 195 (the first byte of é) |
+| the language's own `count` and `subs` | a namespace marked `{:vs/lang true}` reads them in bytes, as the host methods do | `(count s)` 6 |
+
+**The pairing rule.** An index pairs with the view that produced it: `subs` with `clojure.string/index-of`, and
+`.substring` / `.slice` with `.indexOf`. Both pairings answer Clojure's value, `"llo"`, for `s` = "héllo" and "l". The
+mixed form does not: `(let [s "héllo"] (subs s (.indexOf s "l")))` answers `"lo"` — a byte index (3) into a char slice —
+where Clojure answers `"llo"`. On ASCII text the units coincide and the mix is harmless; on any other text it slices
+wrong, silently. `.charCodeAt` reads a byte: `(.charCodeAt "𝄞" 0)` is 240, not the code point 119070 (`(int (nth s 0))`)
+nor the UTF-16 lead surrogate 55348. The bytes of a string as a seq are `.getBytes`. The host methods keep the byte view
+in a user namespace on purpose: the binary ABI (`abi.md` §Bytes) and the programs written against it read bytes by
+them. `vs/test/vs/numerics_strings_test.vs` (`ns3-*`, `nf2-charcodeat-byte-domain`) pins the three domains on U+1D11E;
+`string_units_pairing_test.vs` pins the two pairings.
+
+## Regexes: equal only to themselves
+
+A regex is equal only to itself, as Clojure's `java.util.regex.Pattern` is: `(= #"a+" #"a+")` is false — two literals
+are two regexes — and `(let [r #"a+"] (= r r))` is true. A collection holding a regex follows `=`: `(= [#"a+"]
+[#"a+"])` is false, and as a map key or set member it meets only a key holding that same regex — `(get {[#"a+"] :hit}
+[#"a+"])` is nil, `(contains? #{[#"a+"]} [#"a+"])` false, `(count (distinct [[#"a+"] [#"a+"]]))` 2 — while
+`(let [r #"a+"] (get {[r] :hit} [r]))` is `:hit`. The kernel images a regex child by its block, not its pattern
+(`src/vs/kernel/wasm/eve.vs` `_slot_image`), so a value's content address over a regex is per object; compare
+patterns with `(= (str r1) (str r2))`. `vs/test/vs/composite_key_test.vs` holds the contract.
+
+## Regex dialect: java.util.regex, with one documented refusal
+
+The regex engine is a from-scratch java.util.regex-compatible implementation (parser + matcher over
+UTF-8 bytes and whole code points; `vs/src/vs/kernel/wasm/program_runtime.vs` `$rx_*`, `re_compile`), not the
+old Thompson-NFA phase-6 list its early docs describe. It supports everything java.util.regex does **except**
+`\N{name}` — backreferences, lookaround, `\p`/`\P` properties (general categories, binary properties, the POSIX and
+`java*` classes, scripts and blocks), inline flags (`(?i)` etc.), named groups, `\G`, `\X`, `\b{g}`, any repetition
+bound up to Java's `Integer.MAX_VALUE`, and `CANON_EQ` all work (the plan's "refused" premise was stale; measured
+2026-10-11, and the refusal list that followed it served in full by L10, 2026-10-13 — `\N{name}`, its
+last entry, on the ruling of the same day).
+
+- `\G` matches where the previous match ended (the start of the search before any): in a `re-seq`, `replace` or `split`
+  walk that is the previous match's end, in `re-find` of a matcher the matcher's own last position.
+- `\X` is one extended grapheme cluster and `\b{g}` a cluster boundary, as the JDK's `Grapheme` reads UAX #29 for
+  Unicode 15.0 (`(re-seq #"\X" "e\u0301ab")` is the two-code-point cluster and then `"a"`, `"b"`).
+- A script property — `\p{IsLatin}`, `\p{sc=Latin}`, `\p{script=Latn}` — matches by `Character.UnicodeScript.of`, a block
+  property — `\p{InGreek}`, `\p{blk=BasicLatin}`, `\p{block=Basic Latin}` — by `Character.UnicodeBlock.of`, both Unicode
+  15.0. The name is read as `UnicodeScript.forName` / `UnicodeBlock.forName` read it (case-insensitive; a script's ISO 15924
+  code is an alias; a block's name has the underscored, the spaced and the run-together spelling); an unknown name is
+  `PatternSyntaxException` "Unknown character property name".
+- Under `CANON_EQ` (`(?c)`) a character class and a `\p` property are Pattern's `NFCCharProperty`: the grapheme cluster
+  at the position, NFC-normalized, tested as one character (`(re-find #"(?c)\p{L}" "e\u0301")` is the two code points).
+
+`\N{name}` is the character of its Unicode name, resolved as `Character.codePointOf` resolves it: the name
+inside the braces is trimmed and case-folded, the table is the JDK's name map (34,887 names — every formal
+name and the control characters' names; no derived Hangul-syllable or CJK-ideograph names, as on the JVM),
+word-indexed into the regex module as its third blob (362,241 bytes), and a name the map does not hold is a
+`PatternSyntaxException`, "Unknown character name [<name>]". Nothing in the dialect is refused any more:
+the refusal list is empty (its last entry, `\N{name}`, was served on the ruling of 2026-10-13).
+
+Named divergences from the JVM: positions are UTF-8 offsets over whole code points, so a match never starts,
+ends or steps back between the halves of a supplementary character where Java's UTF-16 search can; the
+backtracker stops past 10,000 nested steps with a `StackOverflowError` where the JVM's limit is its thread's
+stack; a script or property name is read as ASCII (the two non-ASCII letters whose English upper case is ASCII excepted).
+The character-class table follows
+Java (`\s` is `[ \t\n\x0B\f\r]`, the ASCII space included — U+00A0 does not match, unlike JS). `clojure.string/replace` follows
+Java's `appendReplacement` grammar (`$n` a group, `${name}` a named group, `\c` literal c; anything else after
+`$` throws `IllegalArgumentException` "Illegal group reference") — JS's `$&`, `$$`, `` $` ``, `$'` are gone.
+
+`vs/test/vs/numerics_strings_test.vs` holds the contract: `ns4-backref-supported`, `ns4-lookaround-supported`,
+`ns4-unicode-property-supported`, `ns4-inline-flags-supported`, `ns4-char-class-s-dialect`, `ns4-positive-pins`,
+`ns5-replace-dollar-amp-throws`, `ns5-replace-dollar-dollar-throws`, `ns5-replace-group-ref`, `ns5-replace-fn`;
+`vs/test-xfail/numerics-strings/regex_refusals_supported_test.vs` holds the served constructs above.
+
+## Pages: page-addressed pointers, the page fault and tiers
+
+Every 1 MB region of the slab is a PAGE whose header carries a 16-byte page CID, salted per boot by the host's entropy
+(WASI `random_get`). Every child slot names its child by that CID and the child's offset (kernel `eve.vs`,
+`copy_block_sha_to_slot`), and every kernel reader resolves a child through it (`eve_slot_resolve`): the region the
+offset lies in when it carries the CID, else a page adopted into this slab under that CID (the CID-to-region table),
+else the page is not resident — a PAGE FAULT. As in VSv1 (`1b37d45e:src/vs/eve/sio.js:713`), the fault is transparent
+to the program: the kernel throws the slab's one exception tag (declared by the kernel; the bake merges it with the
+boot's — a tag import is refused, `import kind 4 unsupported here`), program-runtime catches it at the row that
+entered the kernel, asks the installed tier (`vs.tier/install!`) for the page by its CID, adopts it and runs the row
+again. A fault no tier can serve is `java.lang.IllegalStateException` "page <32 hex digits> is not resident …".
+
+The tiers are `.vs` (`vs.tier`): a map the program holds, an object store by presigned URL through `vs.host` `fetch`
+(with a digest manifest: bytes that are not the page throw naming its CID). Under `(set-defer-seal! true)` and inside a
+`transduce` a child slot's SHA field is written as zeros (its page CID is still filled); a seal computes a deferred
+child's image on demand, so values seal — and compare, and key maps — exactly as when sealing is eager.
+
+The knobs keep VSv1's names: the slab directory `cachePath` (`--cache-path` / `VS_CACHE_PATH`), the working-set bound
+`heapCapacity` in bytes (`VS_HEAP_CAPACITY`), the warm-start root `runtime-atom` (VSv1's runtime atom).
+
+
+### The working set: what stays resident under a bound, and where a policy's exception goes
+
+`(vs.tier/working-set! bytes)` installs the working-set policy in the read rows: one row entry in 4,096 runs it, at the
+row's ENTRY (after the row's arguments were evaluated), never inside a page-fault serve, one run at a time. Under
+`vs-eve-host --cache-path` (`:file`) eviction drops a region's pages and the next access refaults them at the same
+address, so nothing a program holds moves. Everywhere else (`:memory`) the policy evicts ADOPTED pages and the kernel
+reuses their regions for later adoptions, gated by retire.vs's epochs (`retire_begin_read` / `retire_end_read`): a region
+is handed out again only once no reader pinned on an epoch that could see it.
+
+- **Inside one row, no evicted region is reused.** Every row that enters the kernel pins an epoch for its whole
+  duration — at its entry once the slab has adopted or registered a page (only those are ever evicted and reused), else
+  at its first page fault, before it adopts one — taken before the policy runs and released when the row answers or
+  throws; so no region evicted during the row, by its own tick or by another thread, is reused before the row is over
+  (L14 unit 7 round 2). This is the kernel's reader-safety inside a row, not the contract for held values (next
+  bullet), and nothing a program writes depends on it.
+- **What the program holds BETWEEN rows is the form's own data.** A value a form holds — a let binding, an argument
+  in flight, a temporary — lives as the form's data in the runtime atom, and it always reads its own bytes: the
+  working-set bound governs whether its page stays RESIDENT, never what it reads. A program does not pin to hold a
+  value across rows, and correctness never depends on `(vs.tier/pinned f)`. Values reached again from a root are
+  likewise safe: an evicted page faults and is reloaded.
+- **How the build keeps it (L04 MF1, 2026-10-14; round 3: a hold is owned by whatever reaches the value, and lives as long as that
+  owner).** Every hold is a COUNT on a region, and nothing dedupes by region: a let local and a closure's capture of the same value
+  are two holds. A value a form BINDS to a let or loop local — one whose machine type is a slab offset, never a scalar the
+  analyzer typed raw and never a literal or a known scalar by shape (an arithmetic or compare result where the callee names the core's
+  own; a unary `+` or `*` is the identity and IS held) — is held where it is bound: the emitted code calls the leg `r.h` right after the
+  `local.set`, and when the value lies in an adopted page that page's region is HELD (kernel `eve_region_bind`: a range check and a
+  count, no allocation for any other value) until the binding's scope ends — `r.l` at every value exit of the let, at every leaf of a
+  loop's tail walk and at the recur, which holds each new value where it is produced and gives back the values it replaces only once
+  EVERY arg is evaluated (a later arg may still read an old one). A closure's capture of a page value is its own count
+  (`closures.vs cap_store`), released by the unit's end for a closure that dies with its unit; a value an atom, a var, a `def` or a side
+  table stores — a closure, a collection, a fresh root whose children are page values — is held by the hold ledger, which reaches
+  into everything the stored value reaches (a collection's nodes and children, a closure's captures): each counted block in an adopted
+  page holds its region on the ledger's own 0 -> 1 transition and releases it on the -> 0 transition, the swap that replaces the
+  stored version. The ledger resolves a child whose page the policy has already evicted (the region still carries it), so a store
+  made after the eviction holds it and the release after the eviction finds it. So a value read back from a store by a later form is
+  held by the store's own hold, a closure stored in an atom keeps its captured values' bytes across units, and a form that scans N
+  pages and binds nothing holds no region: a loop binding one page value per iteration holds one at a time, so the bound below (64 + 4
+  regions claimed) stands for what a unit scans and drops. A STORE pins what it reaches (a map held by an atom keeps the regions of
+  the adopted pages it was resident in when stored, until replaced): the bound governs scans, not what an atom holds. The policy
+  may still evict a held page — residency is the bound's — but the region's REUSE, the transition that would replace the value's
+  bytes, is refused while it is held. What a throw's unwinding skips stays on the thread's hold list and is released by the unit's
+  end: the top-level form (THE LINK calls the form's end after each), a task of the loop (`task-run!`), a request (`serve`), a task of a
+  mesh worker; nested units release only their own. A run's start resets the hold counts (THE LINK's run-begin hook: a persisted
+  slab's stale unit-list counts). What this costs, named: a call of `r.h` per offset-typed binding and of `r.l` per scope exit (a range check each: 8.3 ns per binding in the common case where the value is not in an adopted region, 122 ns where it is; `hold_cost.py`, `port_direct_pin.py --cost`; round 4's closure test in the legs adds a load of the value's first word to the common case — measured `r.h` + `r.l` per binding outside any adopted page 5.0 / 6.8 ns on the round-3 legs and kernel -> 15.5 / 12.5 ns on round 4's, two interleaved runs of `port_direct_pin.py --cost` on a box at load ~10 (noisy: about +7 ns, the price of MF-1 on every offset-typed binding), 75.7 / 99.9 -> 101.9 / 77.3 ns over an adopted-page value (within the noise)); the emitted code grows by +1,153 B (+3.32%) on one `core.vs` window (`compile pair w0:32`, 35 modules, the tree after the L09 merge: 34,695 B with no holds, 35,848 B with them; before that merge 34,649 -> 35,789 B = +1,140 B, +3.29%; round 2b's emitter 35,782 B on the older core.vs) — the round-2b headline `+725 B / +2.1%` was measured against a hold-DISABLED link that already carried the two extra imports in every frame, and understated it — with compile time within noise (36-43 s wall, 29.7-32.7 s user on the merged tree, base and with interleaved on a shared box); and a store of page values counts each adopted-page block it reaches as one ledger entry (the ledger's capacity — 56 x 65,500 = 3,668,000 entries — is spent on such leaves too: one entry per DISTINCT adopted-page block plus the nodes, measured 0.23-0.33 an entry a key, so about 2.8-3.0 million keys of distinct page values fill it; once DEGRADED a later store holds nothing, neither ledger nor region, and its pages' regions are unprotected — named, not bounded per leaf). Limits, stated: an unbound value the form keeps only inside another
+  value (an element of a vector it built from answers) is not held; a value returned out of its let is unheld from the let's exit (the
+  caller's own binding, if any, holds it); between a row's pin being released and the binding's hold being taken another THREAD's
+  eviction and reuse of that region is possible (one thread: none); a thread that dies holding leaks its regions (never reused: leak
+  over use-after-free); the run-begin reset zeroes the counts the ledger took for values an atom stores in a persisted slab image, and the rebuild gives them back (round 4, the round-3 audit's MF-3: a persisted slab image carries the ledger and the region counts — run 2 sees (the root's ledger count, its child's region hold) = (1, 1) — and the bare reset left (1, 0), after which the replacing swap's ledger release STOLE the hold a let of run 2 had on the same child (held 0 under a live binding; `probe_child.py`, `frame_exec.py` E7); `rt-hold-reset` now calls the kernel's `retire_hold_rebuild` right after `eve_hold_reset`: one region hold per live ledger entry of an adopted page, under the ledger mutex — no ledger or a DEGRADED one rebuild nothing); a closure a form BINDS holds what it captures (round 4, MF-1: `r.h` / `r.l` on a closure block reach the kernel, whose bind / unbind descend its capture slots — a closure read back from an atom by a later form kept its captures' bytes only until the replacing swap, `probe_capture.py` P4, `frame_exec.py` E6); a let-bound COLLECTION holds nothing of a closure inside it (measured, round 4, `probe_rand.py` with `PROBE_RAND_BIND_KINDS=14415`: a vector of closures bound by a form, its closures' captured page regions reused — their captures are raw offsets, where a collection's page children re-fault by CID; the descent is the closure's own, a collection walk is the ledger's and was not extended to a binding: a further kernel change, named), a closure capturing closures more than 64 levels deep is not held through its innermost levels, the descent's work is per path (a closure DAG with shared captures walks 2^depth paths; the bound of 64 is on recursion, not work), and a closure handed to the next unit by something that is not a store (a task result, a promise, a response) is held by nothing after its unit ends (the audit's X17: named); a TOCTOU between the ledger's resolution of an evicted child and its region hold (another thread's reuse in between) leaves a hold on the region's new occupant and the child uncounted — a leaked hold, never a use-after-free (the audit's N10: closing it needs a claimed bit in the hold word, an alloc.vs protocol change, not taken); a mesh worker's task is a hold unit only when the link's names carry the program rows `prog:vs.core/rt-unit-begin` / `rt-unit-end` (round 4, MF-2: transform.py looks them up as program rows now; a builder whose program-runtime predates them leaves the task without a unit: every closure capture hold and every throw-skipped hold a worker makes stays held for the pool's life — a leak, never a use-after-free). The conformance tests, green with the fix: L04's `vs/test-xfail/retirement-epochs/kernel_direct.py mf1`, `hold` and `bind`
+  (proofs (a)-(d), M3), `probe_capture.py` and `probe_child.py` (a capture survives the let's exit; a stored closure outlives its
+  unit; a stored root's children are held and released; a bound closure holds its captures; the reset's rebuild), `probe_rand.py` (a 30-seed randomized property over stores, binds and churn), `frame_exec.py` (the emitter's frames RUN against the real kernel and legs: E1-E5; the real legs on a bound closure and the real reset: E6 E7),
+  `vs/test-xfail/persistence-tiers/port_direct_pin.py --hold --scan --units` (the real port's rows and legs), `binding_holds_emit.py` (the
+  emitter's sequences, and the call-shape exclusion in a language namespace), and `cross_row.py` (the same replay through the read-row
+  guard's calls, the eviction and the reuse of an unheld region both asserted).
+- **A row's pin is retire.vs's pin token** (L04's pin window, `dfe4fd22f`): `retire_begin_read` answers the epoch mod 2^31,
+  never negative once a pin was taken, so the guards' "g < 0: no pin" cannot take a live pin for none past epoch 2^31 (the
+  round-2 audit's N-F; `port_direct_pin.py --epoch-wrap` runs a row at epoch 0x80000010); -1 only when the readers ring could
+  not be claimed, and then retire.vs stops the gate (nothing evicted or retired after is reused or freed).
+- **The ring's first claim may leak regions, boundedly.** The first pin claims the readers ring (`claim_region`, then a CAS);
+  N threads whose first pins race leave up to N - 1 claimed regions idle, once per slab lifetime (retire.vs documents it;
+  `ring_claim_race.py` measures it).
+- **The bound is on the data regions in memory, not on any instant and not on the whole resident slab.** A policy run
+  ends with at most `bound` regions' data pages in memory, but the allocator's page walk keeps 32 pages of every claimed
+  region's header resident (measured), so after a run up to bound x 256 + 32 x claimed pages are in memory (at 1,000,000
+  elements and 1,922 claimed regions: 304 MiB allowed, 295 MiB measured, under a 64 MiB bound — alloc.vs's residual, the
+  L14 work doc §6 hand-off to L02); between runs one kernel
+  operation touches what it touches — `persistent!` of a vector transient is ONE row (a compiled program's vector transient
+  is a builder array; `persistent!` answers `rt-accvec`, program_runtime.vs `accvec`: n linear conjs into a fresh kernel
+  vector). With the read-row hook each conj is a guarded row (`pg_vec_conj_lin`), so the policy ticks INSIDE it every 4,096
+  conjs (`accvec_tick.py`, port-direct on the real `rt-accvec`: 5 runs over 20,000 items). A program that drives the policy
+  by explicit calls (c9p, compiled by a builder without the guards) cannot run it inside, so the run after `persistent!`
+  begins with the whole build in memory (measured: a 300,000-element transient, 14,825 pages in memory before `persistent!`
+  and 123,017 after, probes/peak_trace.vs) — the hook leg of C9 on a builder carrying the guards is what measures the
+  bounded build. The drivers measure the
+  bound at every run (start and end) against an allowance that scales with the claimed regions and states its basis
+  (`eve_mmap_tiers.py c9p`).
+- **A policy that throws** releases its run (`PR_TIER_BUSY_OFF`) and the row's pin, and its exception is thrown by the
+  row that ticked it — whichever read, write or string access that was — as that row's exception: a policy's failure
+  (a store that refuses a write-back, say) surfaces in the program's next tier-ticked row, not at the call that
+  installed the policy. A program that must not see it there runs the policy itself (`vs.tier/bound!` +
+  `vs.tier/run-policy!`, no hook) and catches around that call.
+
+## Parallel dispatch: `pmap`, `pmap-sync`, `=>>`, `auto-par>>`
+
+**The work unit.** `pmap-sync` (and `thread-pmap-sync`, the same engine) applies `f` to the ELEMENTS of its collection,
+one future per contiguous slice of `min(n, 4·max(1, W))` slices (`W` = `available-processors`; VSv1's "4× as many chunks
+as workers so stragglers don't block"), joined in input order into a vector; the 3-arity's combiner is accepted and
+ignored (it rides the outer reduce the caller writes). An already-chunked input — the `(partition-all 1024 …)` that
+`=>>` / `=>` and `auto-par>>` emit — is not re-chunked: its chunks are the elements, so a two-chunk pipeline is two
+futures and a one-chunk pipeline takes the serial branch once. `pmap`'s work unit is one 1024-chunk (`m-auto-par-chunk-size`).
+The dispatch predicate is a two-arm form: fewer than two units, or a worker thread (a nested dispatch would wait on its
+own mailbox), run the serial branch; `available-processors` is never consulted for the branch, so the dispatch
+structure a program observes on one thread — the counters `(js/kr.par_spawned)` and `(js/kr.par_serial)`, reset by
+`(js/kr.par_reset)` — is the structure the mesh runs. Hostless every "spawned" future runs inline on the caller.
+A chunk handed to a worker is the form's own data and its result comes back through the future's join; nothing is pinned
+or referenced by position across rows. The counters and the pool's closed flag are places (atoms held by var-table rows),
+changed only by an atom swap (`prog-h-place-swap!`), so two threads' bumps both land.
+
+**`pmap` is semi-lazy, as Clojure's.** `(pmap f coll)` answers a lazy seq over the 1024-chunks of `coll` that keeps
+`(+ 2 W)` chunk futures in flight ahead of the chunk being delivered — Clojure's own lookahead (`clojure.core/pmap`:
+`n (+ 2 (.. Runtime getRuntime availableProcessors))`, where `n` counts element futures; here it counts 1024-element chunks, and no separate bound is taken: the `(+ 2 W)` window is the bound), `W` = `available-processors` (1 on one thread: three chunks;
+`--workers N` on the mesh: N+2, a pipeline deeper than the pool) — joining the oldest; so `(take 5 (pmap f (range)))`
+terminates having run `f` on at most `(+ 2 W)` chunks (3072 calls on one thread), `(seq? (pmap f c))` holds, and nothing
+runs until the seq is realized (Clojure's pmap is inert until realized); elements come in input order; `(pmap f c1 c2 …)`
+is Clojure's multi-collection map, serial. The explicit `=>>`/`pmap-sync` pipeline keeps up to 32 futures in flight. VSv1's eager vector is not the contract (`vs/test/vs/fin_u6_semantics_test.vs`).
+
+**The explicit `=>>` / `=>` keep their per-chunk shape.** A fused transducible group runs per 1024-chunk under
+`pmap-sync` and the partials concatenate: `(=>> (range 3000) (take 3))` answers `[0 1 2 1024 1025 1026 2048 2049 2050]` —
+VSv1 parity, deliberately kept (the user typed the parallel form; a stateful transducer there is per chunk by
+contract). `=>` places the collection last in every pipeline head (`thread-last-head?`), so it never swaps a head's
+arguments.
+
+**`auto-par>>` classifies.** A transducible group whose steps are all stateless (map, filter, remove, keep, mapcat, cat,
+random-sample, replace) dispatches per chunk; a group holding `distinct`, `dedupe` or `take` after a stateless prefix
+emits VSv1's split-merge — the prefix and the stateful step per chunk, then ONE sequential merger over the
+concatenation (`(distinct …)`, `(sequence (dedupe) …)`, `(take n …)`), then the followups — and every other stateful
+transducer (`take-while`, `halt-when`, `drop`, `drop-while`, `take-nth`, `partition-all`, `partition-by`,
+`map-indexed`, `keep-indexed`) fuses the group sequentially; in every case the value equals the sequential reference.
+The cost gate: a seed whose compile-time size estimate (a vector / set / map literal, `(range n)`, `(range a b)`,
+`(repeat n …)`, `(take n …)`, `(vec …)`, `(set …)`, `(vector …)`, `(list …)`) is below `vs.macros/m-auto-par-min-size`
+(1024; `m-auto-par-min-size-set` validates: a negative, non-numeric or non-finite n throws) expands to the sequential
+shape; an unknown size keeps the parallel shape.
+
+**`available-processors`** answers the threads that will run work: 1 on one thread, the mesh host's `--workers N` under
+the mesh (the thread transform rewires the row). `@(thread-warm-pool!)` is that count (a realized delay).
+
+**One engine, two spellings.** With `vs.thread` composed and its names not `:refer`red, the link binds the BARE names
+(`thread-future`, `thread-pmap`, `thread-pmap-sync`, `thread-shutdown`, `available-processors`, `thread-warm-pool!`) to the
+core rows and `vs.thread/<name>` to the module's own defs; they are one operation and answer the same. `vs.thread`'s
+`thread-pmap`, `thread-pmap-sync` and `thread-pmap-chunked` call the core engine rows; `available-processors` is the TCB's worker count on both;
+`thread-warm-pool!` (VSv1's optional `n` accepted) is a realized deref-able value of that count on both (VSv1's `Promise<int>`); the pool's
+config is ONE place (vs.thread's atom `pool-config`, which the core rows find by its var name; `" vs-pool-config"` when the module is not
+composed): `thread-configure-pool` / `thread-pool-config` of either spelling read and write it
+and either `thread-shutdown` clears it. The pool's closed flag is ONE place (the
+var-table row `" vs-pool-closed"`, core.vs `prog-h-pool-closed?`): `thread-shutdown`, either spelling, sets it and a
+`thread-future` of either spelling after it throws `RejectedExecutionException`. Pinned by
+`vs/test-xfail/host-interop/hi_lib_thread_names_test.vs`.
+
+**`auto-explain`** answers its form's one-step rewrite, quoted, without evaluating it (a scalar answers itself); the
+dispatch decision is the quoted form's metadata: `:vs/dispatch` ∈ `#{:parallel :split-merge :sequential :serial :unknown}`
+and `:vs/warning`, a string naming the serial fallback the expander can see — a multi-collection `pmap`, a seed under
+the cost gate, a stateful transducer with no split-merge recipe — or nil.
+
+**`par-xf-apply`** answers exactly `(sequence xf coll)` (empty → `'()`), dispatching per chunk only when every stage of
+`xf` is a stateless descriptor; a stateful stage or a fn transducer runs in one sequential pass.

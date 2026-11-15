@@ -1,0 +1,6 @@
+vs.core/prog--the-ns--1
+vs.core/prog-h-ns-assoc-in!
+vs.core/prog-h-ns-current
+vs.core/rt-nil
+vs.core/rt-passoc
+vs.macros/defn-core

@@ -1,0 +1,4 @@
+vs.core/async-iter-result
+vs.core/prog-h-vfuture-resolve
+vs.core/prog-h-vfuture-then
+vs.macros/defn-core

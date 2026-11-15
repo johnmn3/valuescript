@@ -1,0 +1,8 @@
+vs-record 1
+name vs.wasm.encode/st-ks?
+source src/vs/wasm/encode.vs
+span sha256:e8c72107d83a7d70b1ddcd07833afad11cf6d66032a0818c007e50b52e39801c 160
+module fn fn.wasm sha256:f55b37eb38f652811e456acc39c119af7babf9e23717521ed1869f16a8ef2557 474 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth-or"
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

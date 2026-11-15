@@ -1,0 +1,10 @@
+vs.core/prog-h-hof-apply
+vs.core/prog-h-hof-cat
+vs.core/prog-h-hof-lzapply
+vs.core/prog-h-lzcat2
+vs.core/rt-lazy?
+vs.core/rt-nil
+vs.core/rt-seq-from
+vs.core/rt-var-get
+vs.core/rt-var?
+vs.macros/defn-core

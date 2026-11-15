@@ -1,0 +1,9 @@
+=
+vs.jit.wasm-builder/f64-add
+vs.jit.wasm-builder/f64-mul
+vs.jit.wasm-builder/f64-sub
+vs.jit.wasm-builder/i32-add
+vs.jit.wasm-builder/i32-mul
+vs.jit.wasm-builder/i32-sub
+vs.macros/cond-core
+vs.macros/defn-core

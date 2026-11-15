@@ -1,0 +1,12 @@
+*
++
+-
+<
+=
+bit-and
+bit-shift-right
+nil?
+vs.jit-wasm/ir-get
+vs.jit-wasm/w9e-pow2
+vs.macros/cond-core
+vs.macros/defn-core

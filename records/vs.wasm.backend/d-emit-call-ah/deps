@@ -1,0 +1,17 @@
+=
+vs.compiler-utils/dsl-list*
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/form-conj
+vs.compiler-utils/form-range
+vs.compiler-utils/pair
+vs.compiler-utils/pair-form
+vs.compiler-utils/pair-mt
+vs.jit-wasm/-vcount
+vs.jit-wasm/-vnth
+vs.jit-wasm/w5-ah-locals
+vs.jit-wasm/w5-ah-mark-env
+vs.macros/defn-core
+vs.wasm.backend/cx-mb
+vs.wasm.backend/d-emit-call-plain
+vs.wasm.backend/d-rel-all
+vs.wasm.backend/lsym

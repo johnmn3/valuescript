@@ -1,0 +1,6 @@
+not
+vs.jit-wasm/boxbool-fi
+vs.jit.wasm-builder/i32-eqz
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core
+vs.macros/when-core

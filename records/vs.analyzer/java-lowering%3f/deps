@@ -1,0 +1,6 @@
+not
+string-starts-with?
+vs.analyzer-scope/nsc-name
+vs.analyzer/cljs-lowering?
+vs.macros/and-core
+vs.macros/defn-core

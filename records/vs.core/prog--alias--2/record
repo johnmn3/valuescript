@@ -1,0 +1,33 @@
+vs-record 1
+name vs.core/prog--alias--2
+source src/vs/core.vs
+span sha256:c283d8201e241b11ac2a72d96c4b209e6af8988c20531f92bc1e53f798d6bdcd 179
+module fn fn.wasm sha256:46b6aa04761fa67e004ee1392e344715378a8fedd1c568088f6d27c2a5ff522e 1300 kind=1
+module clo-45797037afba355c clo-45797037afba355c.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-45797037afba355c capc=2 argc=1
+leaf fn 0 " vs-load-ns"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "user"
+leaf fn 4 "vs.core/rt-ns-cur"
+leaf fn 5 "vs.core/rt-ns-name"
+leaf fn 6 "vs.core/rt-ns?"
+leaf fn 7 "vs.core/prog--find-ns--1"
+leaf fn 8 "java.lang.Exception"
+leaf fn 9 "No namespace: "
+leaf fn 10 "vs.core/prog--namespace--1"
+leaf fn 11 "vs.core/prog--name--1"
+leaf fn 12 "/"
+leaf fn 13 "vs.core/rt-scat"
+leaf fn 14 " found"
+leaf fn 15 "vs.core/prog-h-throwable"
+leaf fn 16 "throw-error"
+leaf fn 17 "identity"
+leaf fn 18 "aliases"
+leaf fn 19 "clo-45797037afba355c"
+leaf fn 20 "vs.core/prog-h-ns-assoc-in!"
+leaf fn 21 "vs.core/rt-nil"
+leaf clo-45797037afba355c 0 "vs.core/rt-passoc"
+inline vs.core/prog--the-ns--1
+inline vs.core/prog-h-ns-current
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,14 @@
++
+<
+analyzer-string?
+form-map?
+vs.form-runtime/formCount
+vs.form-runtime/isVector
+vs.macros/-fnth
+vs.macros/-make-list
+vs.macros/-vec1
+vs.macros/-vec2
+vs.macros/and-core
+vs.macros/arr-push
+vs.macros/defn-core
+vs.macros/shape-walk

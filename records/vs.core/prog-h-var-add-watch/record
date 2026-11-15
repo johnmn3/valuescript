@@ -1,0 +1,27 @@
+vs-record 1
+name vs.core/prog-h-var-add-watch
+source src/vs/core.vs
+span sha256:562b6a511b69695303a7fe4be203c0ddd81175a4c22ab9e1af74dbba5e2168e5 242
+module fn fn.wasm sha256:dc394b1419f13e1f6919dad1df741bdae1ed8dadd531c739ac9fa476cb24dded 1113 kind=1
+leaf fn 0 "vs.core/rt-var-flags"
+leaf fn 1 "vs.core/prog--bit-and--2"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 " vw "
+leaf fn 5 "vs.core/rt-var-name"
+leaf fn 6 "vs.core/rt-scat"
+leaf fn 7 "vs.core/rt-var-find"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/rt-map0"
+leaf fn 10 "watches"
+leaf fn 11 "vs.core/-c2-get3"
+leaf fn 12 "vs.core/rt-map?"
+leaf fn 13 "vs.core/rt-passoc"
+leaf fn 14 "last"
+leaf fn 15 "vs.core/rt-var-root"
+leaf fn 16 "vs.core/rt-var-flags-swap!"
+leaf fn 17 "vs.core/rt-var-set!"
+inline vs.core/prog-h-var-state
+inline vs.core/prog-h-vw!
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

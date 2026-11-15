@@ -1,0 +1,34 @@
+vs-record 1
+name vs.core/prog--satisfies?--2
+source src/vs/core.vs
+span sha256:11a734b1161fafea993f9bc6d46d5624b86183cb67c12f20f4d903b69d9a2ae9 304
+module fn fn.wasm sha256:5415fc4c93a407ce5fb241c031b2a1498af93bfd0e3011480aa8a1e6783ac5a4 1846 kind=1
+leaf fn 0 "vs.core/prog-h-proto-key"
+leaf fn 1 "map"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:on"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/-c2-get3"
+leaf fn 6 "clojure.core.Inst"
+leaf fn 7 "vs.core/rt-mksym2"
+leaf fn 8 "vs.core/prog--inst?--1"
+leaf fn 9 "vs.core/-atom?"
+leaf fn 10 "vs.core/deref"
+leaf fn 11 "vs.core/prog--vals--1"
+leaf fn 12 "vs.core/prog--seq"
+leaf fn 13 "vs.core/rt-nil?"
+leaf fn 14 "vs.core/prog--first"
+leaf fn 15 "vs.core/prog--contains?--2"
+leaf fn 16 "vs.core/prog-h-proto-find"
+leaf fn 17 "default"
+leaf fn 18 "vs.core/prog--next"
+leaf fn 19 "java.lang.IllegalArgumentException"
+leaf fn 20 "satisfies?: not a protocol of clojure.core: "
+leaf fn 21 "vs.core/prog-h-class-name"
+leaf fn 22 "vs.core/rt-scat"
+leaf fn 23 "vs.core/prog-h-throwable"
+leaf fn 24 "throw-error"
+inline vs.core/prog-h-inst-proto?
+inline vs.core/prog-h-proto-atom-sat?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

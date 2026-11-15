@@ -1,0 +1,38 @@
+== fn
+vs-pos 1 relative
+393 2 2 14 2 28 vs.jit.wasm-numtype/call-fn
+406 2 2 3 37 23
+408 2 3 14 3 30 vs.jit.wasm-numtype/call-args
+421 2 2 3 37 23
+423 2 7 7 7 28 vs.jit.wasm-numtype/ordered-compare?
+829 2 4 5 37 22 cond
+831 2 8 11 8 49 vs.jit.wasm-numtype/args-all-pred?
+1166 2 8 7 8 66
+1180 2 4 5 37 22 cond
+1181 2 11 7 11 23 vs.jit.wasm-numtype/bitwise-op?
+1795 2 4 5 37 22 cond
+1797 2 12 11 12 47 vs.jit.wasm-numtype/args-all-pred?
+2132 2 12 7 12 64
+2146 2 4 5 37 22 cond
+2147 2 16 7 16 21
+2241 2 4 5 37 22 cond
+2243 2 17 11 17 49 vs.jit.wasm-numtype/args-all-pred?
+2578 2 17 7 17 68
+2592 2 4 5 37 22 cond
+2593 2 21 7 21 24 vs.jit.wasm-numtype/arith-binop?
+2895 2 4 5 37 22 cond
+2897 2 23 14 23 52 vs.jit.wasm-numtype/args-all-pred?
+3152 2 23 9 23 53
+3313 2 22 7 25 63 cond
+3321 2 24 9 24 53 vs.jit.wasm-numtype/args-all-pred?
+3656 2 22 7 25 63 cond
+3671 2 4 5 37 22 cond
+3672 2 28 7 28 24 vs.jit.wasm-numtype/unary-arith?
+3870 2 4 5 37 22 cond
+3872 2 30 14 30 52 vs.jit.wasm-numtype/args-all-pred?
+4127 2 30 9 30 53
+4288 2 29 7 32 63 cond
+4296 2 31 9 31 53 vs.jit.wasm-numtype/args-all-pred?
+4631 2 29 7 32 63 cond
+4646 2 4 5 37 22 cond
+4657 0 0 0 0 0

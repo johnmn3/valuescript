@@ -1,0 +1,6 @@
+nil?
+vs.jit-wasm/-u5-strget
+vs.jit-wasm/-u5-strip-dot
+vs.jit-wasm/ir-get
+vs.jit-wasm/wasm-intern-str
+vs.macros/defn-core

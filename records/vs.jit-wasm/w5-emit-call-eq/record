@@ -1,0 +1,38 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-call-eq
+source src/vs/jit_wasm.vs
+span sha256:69a0c6e18bdf620913ba4bef439260fc1066c405d4bb34509ab086c36ef243b4 5914
+module fn fn.wasm sha256:ccbfb5068947a8403d32d14236816ec0a0da1edac8a0ac2e86acdf68504d0b42 4443 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "="
+leaf fn 5 "not="
+leaf fn 6 "vs.jit-wasm/host-call-abi"
+leaf fn 7 "vs.jit-wasm/uni-flag"
+leaf fn 8 "vs.jit-wasm/w5-str-eq?"
+leaf fn 9 "vs.jit-wasm/w5-emit-str-operand"
+leaf fn 10 "vs.jit.wasm-builder/i32-ne"
+leaf fn 11 "vs.jit.wasm-builder/i32-eq"
+leaf fn 12 "vs.jit-wasm/w3-emit-eq"
+leaf fn 13 "zero?"
+leaf fn 14 "vs.jit-wasm/w3-emit-pred"
+leaf fn 15 "pos?"
+leaf fn 16 "neg?"
+leaf fn 17 "vs.jit-wasm/kernel-frame"
+leaf fn 18 "vs.jit-wasm/w3-coreop-funcidx"
+leaf fn 19 "greater-or-equal"
+leaf fn 20 "vector"
+leaf fn 21 "vs.jit-wasm/w3-emit-coreop"
+leaf fn 22 "apply"
+leaf fn 23 "vs.jit-wasm/-wsrn"
+leaf fn 24 "+"
+leaf fn 25 "vs.jit-wasm/w5-emit-apply-fold"
+leaf fn 26 "vs.jit-wasm/w5-emit-call-tail"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-apply-fold-fx
+inline vs.jit-wasm/w5-emit-str-eq
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

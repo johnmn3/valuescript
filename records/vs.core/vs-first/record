@@ -1,0 +1,27 @@
+vs-record 1
+name vs.core/vs-first
+source src/vs/core.vs
+span sha256:d0c8b80923e4f01677abe1e4f87a8b27a7736192ab4d64e3f8c0e38e41b31bd2 1547
+module fn fn.wasm sha256:89c72e418277d5542736110b5c6f0edf6efcf03eee35897d53e0a0824fa07697 3951 kind=1
+leaf fn 0 "vs.core/coll-node?"
+leaf fn 1 "vs.core/coll-node-first"
+leaf fn 2 "vs.core/coll-lazy?"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/lazy-force"
+leaf fn 5 "vs.core/vs-first"
+leaf fn 6 "vs.core/vector-count"
+leaf fn 7 "vs.core/vector-nth-arm"
+leaf fn 8 "vs.core/list-count"
+leaf fn 9 "vs.core/list-peek-arm"
+leaf fn 10 "vs.core/__vs-hmKeysArm"
+leaf fn 11 "aget"
+leaf fn 12 "vs.core/-c2-get3"
+leaf fn 13 "vs.core/-c2-vector2"
+leaf fn 14 "vs.core/__vs-amKeysArm"
+leaf fn 15 "alength"
+leaf fn 16 "vs.core/__vs-amGetArm"
+leaf fn 17 "vs.core/__vs-setSeqArm"
+leaf fn 18 "vs.core/coll-first-rest"
+inline vs.core/carrier-head
+layout value collection
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

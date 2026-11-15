@@ -1,0 +1,9 @@
++
+<
+bit-or
+inc
+vs.jit-wasm/frame-set-slot-offset
+vs.jit-wasm/mb-set-remap
+vs.jit.wasm-builder/-wasm-buffer-map-new
+vs.macros/defn-core
+vs.macros/when-core

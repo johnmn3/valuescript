@@ -1,0 +1,95 @@
+== fn
+vs-pos 1 relative
+419 2 2 12 2 37
+421 2 -27 34 -27 51
+431 2 2 12 2 37
+442 2 2 3 7 12
+444 2 3 12 3 30
+451 2 -22 37 -21 109
+453 2 4 14 4 21
+466 2 4 9 5 65 and
+468 2 -14 44 -14 61
+478 2 -29 66 -29 83
+549 2 -14 44 -14 61
+552 2 4 22 4 48
+561 2 -14 44 -14 61
+573 2 -20 16 -20 33
+586 2 -14 44 -14 61
+591 2 -20 34 -20 86 or
+596 2 -14 44 -14 61
+603 2 -14 27 -9 113 vs.analyzer/form-vec
+608 2 -14 44 -14 61
+616 2 -15 42 -15 77
+628 2 -7 69 -7 116 vs.analyzer/vs-analyze-children
+641 2 -14 44 -14 61
+647 2 4 54 4 82
+656 2 -4 104 -4 130
+659 2 4 49 4 83
+682 2 -4 86 -4 103
+719 2 -36 51 -36 62
+724 2 -36 89 -36 129
+731 2 -4 86 -4 103
+733 2 4 49 4 83
+737 2 -14 44 -14 61
+739 2 -38 73 -38 113
+767 2 -37 73 -37 114
+818 2 -37 117 -37 143
+819 2 -38 73 -38 113
+821 2 -14 44 -14 61
+823 2 5 20 5 43
+846 2 5 14 5 44
+854 2 -27 11 -27 55 and
+858 2 -23 42 -23 63
+865 2 -27 11 -27 55 and
+872 2 -27 31 -27 54
+884 2 -22 27 -21 110 vs.analyzer/form-vec
+896 2 -27 11 -27 55 and
+898 2 5 14 5 44
+901 2 -27 16 -27 30
+903 2 -11 77 -11 152
+985 2 -14 44 -14 61
+987 2 5 45 5 64 vs.analyzer/java-lowering?
+1015 2 -20 11 -20 87 and
+1022 2 5 45 5 64 vs.analyzer/java-lowering?
+1041 2 -29 51 -29 86 vs.analyzer/accumulator-2
+1046 2 -29 87 -29 106 vs.analyzer/form-slice
+1053 2 5 45 5 64 vs.analyzer/java-lowering?
+1054 2 -30 51 -30 74
+1079 2 5 45 5 64 vs.analyzer/java-lowering?
+1096 2 -3 71 -3 90 vs.analyzer/form-slice
+1114 2 -4 71 -4 131 vs.analyzer/accumulator-2
+1139 2 -36 74 -36 132 vs.analyzer/accumulator-2
+1164 2 -4 71 -4 131 vs.analyzer/accumulator-2
+1166 2 -3 71 -3 90 vs.analyzer/form-slice
+1167 2 5 45 5 64 vs.analyzer/java-lowering?
+1170 2 -27 11 -27 55 and
+1187 2 -38 58 -38 116 vs.analyzer/accumulator-2
+1189 2 -36 63 -36 133
+1191 2 -36 51 -36 62
+1198 2 -38 58 -38 116 vs.analyzer/accumulator-2
+1200 2 -37 58 -37 144 vs.analyzer/accumulator-3
+1217 2 -5 73 -5 99
+1222 2 -37 58 -37 144 vs.analyzer/accumulator-3
+1257 2 -27 11 -27 55 and
+1258 2 5 45 5 64 vs.analyzer/java-lowering?
+1264 2 -14 44 -14 61
+1280 2 4 9 5 65 and
+1360 2 4 5 7 11
+1362 2 6 7 6 64
+1364 2 6 44 6 63
+1370 2 6 55 6 62
+1404 2 -7 32 -7 68 vs.analyzer/vs-analyze-child
+1406 2 -29 36 -29 107 vs.analyzer/__vs-jsConcat
+1425 2 -32 11 -32 50
+1437 2 -29 36 -29 107 vs.analyzer/__vs-jsConcat
+1438 2 -7 32 -7 68 vs.analyzer/vs-analyze-child
+1440 2 -30 36 -30 77 vs.analyzer/accumulator-2
+1443 2 -7 32 -7 68 vs.analyzer/vs-analyze-child
+1446 2 -15 27 -15 98
+1450 2 -7 32 -7 68 vs.analyzer/vs-analyze-child
+1451 2 6 44 6 63
+1458 2 6 7 6 64
+1465 2 4 5 7 11
+1466 2 -14 44 -14 61
+1470 2 4 5 7 11
+1471 0 0 0 0 0

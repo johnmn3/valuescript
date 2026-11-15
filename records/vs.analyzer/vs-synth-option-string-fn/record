@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/vs-synth-option-string-fn
+source src/vs/analyzer.vs
+span sha256:a95549f717c89932ab234d5f2f8978bdff9780f3c1869c09bb4e93e090c3f552 1325
+module fn fn.wasm sha256:cb756d986a59feb81723e6ff6bd8a64dc510df11adb6baf7873bd5c49f7691e1 1304 kind=1
+leaf fn 0 "a0"
+leaf fn 1 "_inst"
+leaf fn 2 "_mem"
+leaf fn 3 "_inPtr"
+leaf fn 4 "_inLen"
+leaf fn 5 "_outPtr"
+leaf fn 6 "_"
+leaf fn 7 "_disc"
+leaf fn 8 "_strLen"
+leaf fn 9 "wasm-memory-of"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.analyzer/accumulator-7"
+leaf fn 12 "wasm-memory-encode-utf8"
+leaf fn 13 "vs.analyzer/accumulator-4"
+leaf fn 14 "+"
+leaf fn 15 "wasm-call"
+leaf fn 16 "vs.analyzer/wit-name"
+leaf fn 17 "vs.analyzer/accumulator-6"
+leaf fn 18 "wasm-memory-read-s32"
+leaf fn 19 "vs.analyzer/accumulator-3"
+leaf fn 20 "vs.analyzer/accumulator-concat"
+leaf fn 21 "if"
+leaf fn 22 "="
+leaf fn 23 "wasm-memory-decode-utf8"
+leaf fn 24 "let"
+leaf fn 25 "defn"
+leaf fn 26 "vs.analyzer/accumulator-1"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

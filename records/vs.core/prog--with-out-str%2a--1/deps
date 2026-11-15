@@ -1,0 +1,7 @@
+vs.core/prog--with-bindings*--2
+vs.core/prog-h-writer-text
+vs.core/rt-map0
+vs.core/rt-passoc
+vs.core/rt-stream-new
+vs.core/rt-var-named
+vs.macros/defn-core

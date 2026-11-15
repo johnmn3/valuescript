@@ -1,0 +1,6 @@
++
+bit-or
+vs.analyzer-scope/-sf
+vs.analyzer-scope/frame-slot-int
+vs.analyzer-scope/frame-slot-offset
+vs.macros/defn-core

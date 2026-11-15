@@ -1,0 +1,39 @@
+vs-record 1
+name vs.core/prog-h-isa?
+source src/vs/core.vs
+span sha256:702c5f8ccdbc008fcfa3deb95d74c74ef3e17d8356f02736dca84e260e2774ea 673
+module fn fn.wasm sha256:a9ee97206e90ca5b72783b2e94bf2458e97a5b444ee7d6bbe4b865ae8eb4fff0 4209 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/rt-map?"
+leaf fn 2 "vs.core/rt-sorted?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/-c2-get3"
+leaf fn 6 "java.lang.Class"
+leaf fn 7 "\x02:name"
+leaf fn 8 "java.lang.Object"
+leaf fn 9 " vs-catch-isa"
+leaf fn 10 "vs.core/rt-var-find"
+leaf fn 11 "vs.core/rt-nil?"
+leaf fn 12 "vs.core/rt-call2"
+leaf fn 13 "\x02:ancestors"
+leaf fn 14 "vs.core/prog--contains?--2"
+leaf fn 15 "vs.core/rt-kvec?"
+leaf fn 16 "vs.core/rt-vecform?"
+leaf fn 17 "vs.core/rt-acc?"
+leaf fn 18 "vs.core/rt-seqview?"
+leaf fn 19 "vs.core/rt-cell?"
+leaf fn 20 "vs.core/rt-items"
+leaf fn 21 "vs.core/rt-lix"
+leaf fn 22 "vs.core/rt-seqkind"
+leaf fn 23 "vs.core/rt-seqn"
+leaf fn 24 "vs.core/prog--nth--2"
+leaf fn 25 "vs.core/prog-h-isa?"
+inline vs.core/prog--=
+inline vs.core/prog-h-coll-count
+inline vs.core/prog-h-hier-assignable?
+inline vs.core/prog-h-hier-class?
+inline vs.core/prog-h-hier-has?
+inline vs.core/prog-h-pred-vec?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

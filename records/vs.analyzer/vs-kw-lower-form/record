@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/vs-kw-lower-form
+source src/vs/analyzer.vs
+span sha256:12b055b4641d33aa58187cfed9922578acba6dc1249ab8dea385d4f109186ed3 1167
+module fn fn.wasm sha256:d9401ed99ebca2a241ee7b999f63d2db2fc4c5359bf285252d78591de4b66624 2143 kind=1
+leaf fn 0 "vs.analyzer/wit-kind"
+leaf fn 1 "prim"
+leaf fn 2 "values-equal"
+leaf fn 3 "void"
+leaf fn 4 "enum"
+leaf fn 5 "vs.analyzer/wit-members"
+leaf fn 6 "form-count"
+leaf fn 7 "throw"
+leaf fn 8 "js/Error."
+leaf fn 9 "enum "
+leaf fn 10 "vs.analyzer/wit-name"
+leaf fn 11 ": invalid keyword"
+leaf fn 12 "str"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "if"
+leaf fn 15 "="
+leaf fn 16 ":"
+leaf fn 17 "js-nth"
+leaf fn 18 "vs.analyzer/accumulator-3"
+leaf fn 19 "vs.analyzer/accumulator-4"
+leaf fn 20 "flags"
+leaf fn 21 "contains?"
+leaf fn 22 "bit-or"
+inline vs.analyzer/vs-kw
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

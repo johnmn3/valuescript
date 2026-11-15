@@ -1,0 +1,27 @@
+vs-record 1
+name vs.core/prog-h-mm-rm
+source src/vs/core.vs
+span sha256:c72ea4a53d413f23106e60c7c6956f9a999abbe4b6a3a9e7a16ca4bbc3a385a5 85
+module fn fn.wasm sha256:1090a71909e94dba1bc97cfb6e06478dab6788b33c14ca3561b50c8c73b0e800 1591 kind=1
+leaf fn 0 "vs.core/prog--nth--2"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/rt-map?"
+leaf fn 4 "vs.core/rt-set?"
+leaf fn 5 "vs.core/rt-coll-map-dissoc"
+leaf fn 6 "vs.core/rt-typed-kind"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.core/prog-h-rec-dissoc"
+leaf fn 9 "java.lang.ClassCastException"
+leaf fn 10 "class "
+leaf fn 11 "vs.core/prog-h-class-name"
+leaf fn 12 "vs.core/rt-scat"
+leaf fn 13 " cannot be cast to class clojure.lang.IPersistentMap"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+leaf fn 16 " cannot be cast to class clojure.lang.Associative"
+leaf fn 17 "vs.core/rt-passoc"
+inline vs.core/prog--assoc--3
+inline vs.core/prog--dissoc--2
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

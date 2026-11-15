@@ -1,0 +1,10 @@
+vs.core/deref
+vs.core/prog--nth--2
+vs.core/prog--str--4
+vs.core/prog-h-hof-applyv
+vs.core/prog-h-mm-best
+vs.core/prog-h-throwable
+vs.core/rt-accnew
+vs.core/rt-seqat
+vs.core/vs-pr-str
+vs.macros/defn-core

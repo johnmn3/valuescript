@@ -1,0 +1,7 @@
+vs.core/-c2-get3
+vs.core/prog-h-def-var!
+vs.core/rt-nil
+vs.core/rt-truthy?
+vs.core/rt-var-dynamic!
+vs.core/rt-var-meta!
+vs.macros/defn-core

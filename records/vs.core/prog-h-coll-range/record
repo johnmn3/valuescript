@@ -1,0 +1,25 @@
+vs-record 1
+name vs.core/prog-h-coll-range
+source src/vs/core.vs
+span sha256:b41d6a9b6d34cd75107f7190a2dd6e0f17327a05ca739ef8cf9275f0de81d2e1 865
+module fn fn.wasm sha256:30567c4a753e64b7969835d72c62bfb52cf77311637d8425262a8f5892f6053d 1001 kind=1
+module clo-fd328c55018a3afd clo-fd328c55018a3afd.wasm sha256:7ea5cc89069dcfbc7d0ec842b64b71c114d759c82d87e0dc1e61457211c66d43 354 kind=1 cid=clo-fd328c55018a3afd capc=1 argc=0
+module clo-c4f6e4e58974679e clo-c4f6e4e58974679e.wasm sha256:f0dc9e123ea81be6f672a978208a7ad60d42727d34882fd69f839797d0a2ffd4 361 kind=1 cid=clo-c4f6e4e58974679e capc=3 argc=0
+module clo-549dfdf399f40f41 clo-549dfdf399f40f41.wasm sha256:0c22cf90a0dcb862230a62517c88a86ee21323fb9f111325c8515a1fe1968ba2 609 kind=1 cid=clo-549dfdf399f40f41 capc=3 argc=0
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/rt-list0"
+leaf fn 2 "clo-fd328c55018a3afd"
+leaf fn 3 "clojure.lang.Repeat"
+leaf fn 4 "vs.core/lazy-seq-named"
+leaf fn 5 "vs.core/rt-range-n"
+leaf fn 6 "identity"
+leaf fn 7 "clo-c4f6e4e58974679e"
+leaf fn 8 "clojure.lang.LongRange"
+leaf fn 9 "clo-549dfdf399f40f41"
+leaf clo-fd328c55018a3afd 0 "vs.core/prog--repeat--1"
+leaf clo-c4f6e4e58974679e 0 "vs.core/prog-h-lzrange"
+leaf clo-549dfdf399f40f41 0 "vs.core/rt-accnew"
+leaf clo-549dfdf399f40f41 1 "vs.core/rt-seq-mark"
+leaf clo-549dfdf399f40f41 2 "vs.core/rt-accpush"
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

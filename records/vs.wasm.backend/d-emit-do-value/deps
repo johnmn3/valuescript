@@ -1,0 +1,13 @@
+-
+=
+vs.compiler-utils/dsl-list*
+vs.compiler-utils/form-conj
+vs.compiler-utils/form-range
+vs.compiler-utils/pair
+vs.compiler-utils/pair-form
+vs.compiler-utils/pair-mt
+vs.jit-wasm/forms-count
+vs.jit-wasm/forms-nth
+vs.macros/defn-core
+vs.wasm.backend/d-emit-stmt
+vs.wasm.backend/d-emit-typed

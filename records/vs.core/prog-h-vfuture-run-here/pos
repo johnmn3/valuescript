@@ -1,0 +1,17 @@
+== fn
+vs-pos 1 relative
+327 2 2 32 2 40
+334 2 2 12 2 50 vs.core/prog-h-vfuture-new
+336 2 2 41 2 49
+343 2 2 12 2 50 vs.core/prog-h-vfuture-new
+437 2 2 3 6 40
+439 2 3 11 3 22
+448 2 2 3 6 40
+450 2 4 9 4 23
+539 2 4 5 6 39
+541 2 5 36 5 55
+550 2 5 7 5 56 vs.core/prog-h-vfuture-settle!
+596 2 4 5 6 39
+597 2 6 7 6 38 vs.core/prog-h-vfuture-settle!
+641 2 4 5 6 39
+642 0 0 0 0 0

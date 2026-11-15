@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-init-mt
+source src/vs/jit_wasm.vs
+span sha256:d5e657ddc874634e4349e388f06c0e4024b730aa7102b8d97fdb1a4222653834 104
+module fn fn.wasm sha256:00e53b681ecbec679d0efaa816b97740f6bcf5e4e1d68d7f00104370ecb65b5a 450 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "vs.jit-wasm/w5-value-mt"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

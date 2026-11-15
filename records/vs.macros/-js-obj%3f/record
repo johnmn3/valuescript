@@ -1,0 +1,14 @@
+vs-record 1
+name vs.macros/-js-obj?
+source src/vs/macros.vs
+span sha256:9e720688ee601ef9f30ffb3ec2c6a67c5616bfeeef9d114c56df68e924bb3131 256
+module fn fn.wasm sha256:764ba128e87adec783a2e390f101133e89812a84d49984b3a38ddb989738e61d 1322 kind=1
+leaf fn 0 "vs.macros/-defined?"
+leaf fn 1 "fn?"
+leaf fn 2 "vs.form-runtime/isNumberForm"
+leaf fn 3 "vs.macros/-strict-eq"
+inline vs.macros/-js-fn?
+inline vs.macros/-nil-or-bool?
+inline vs.macros/-num?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

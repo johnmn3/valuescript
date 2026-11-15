@@ -1,0 +1,7 @@
+=
+vs.analyzer/accumulator-every?
+vs.analyzer/accumulator-some?
+vs.analyzer/wit-kind
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

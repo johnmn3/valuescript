@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# vs-recognize <module.wasm> <ns> [<out-dir> [<from>]] — interop with a module that ships no WIT and no source (LANE INTEROP-2):
+#   1. `wasm2wat --generate-names --fold-exprs <module.wasm>` — the module's text, as `vs detranspile` reads one;
+#   2. vs/toolchain/recognize-wasm.vs (vs.wasm.recognize) over it, under wasmtime: the named patterns matched, the gaps
+#      reported, and the bindings namespace written.
+# Writes into <out-dir> (default: the module's directory) the bindings `<ns path>.vs` (ns a.b-c -> a/b_c.vs, so a
+# program in <out-dir> requires it by name) — the module bound from <from>, by default its path relative to <out-dir> — and
+# `<module stem>.recognized.txt`, the report. Prints the report and `RECOGNIZED <exact> <inferred> <gaps>`.
+# Needs wasm2wat (wabt 1.0.39) and wasmtime on PATH. bash + the artifact's own verbs + wasmtime + wabt.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+[ $# -ge 2 ] || { sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+mod="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"; ns="$2"; out="${3:-$(dirname "$mod")}"
+[ -f "$mod" ] || { echo "vs-recognize: no module $1" >&2; exit 2; }
+mkdir -p "$out"; out="$(cd "$out" && pwd)"
+command -v wasm2wat > /dev/null || { echo "vs-recognize: wasm2wat not on PATH (wabt 1.0.39)" >&2; exit 2; }
+work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
+stem="$(basename "$mod" .wasm)"
+wasm2wat --generate-names --fold-exprs "$mod" -o "$work/m.wat" || { echo "vs-recognize: wasm2wat refused $mod" >&2; exit 1; }
+"$VS/bin/vs" compile "$VS/toolchain/recognize-wasm.vs" -o "$work/tool.wasm" > "$work/compile.log" 2>&1 \
+  || { echo "vs-recognize: FATAL compiling toolchain/recognize-wasm.vs" >&2; tail -5 "$work/compile.log" >&2; exit 1; }
+rel="${4:-$(realpath --relative-to="$out" "$mod")}"
+nspath="$(printf '%s' "$ns" | tr . / | tr - _).vs"
+mkdir -p "$out/$(dirname "$nspath")"
+wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /::/ "$work/tool.wasm" \
+  "$work/m.wat" "$ns" "$rel" "$out/$nspath" "$out/$stem.recognized.txt" | tee "$work/run.log"
+grep -q '^RECOGNIZED ' "$work/run.log" || { echo "vs-recognize: the recognition did not finish" >&2; exit 1; }
+cat "$out/$stem.recognized.txt"
+echo "vs-recognize: wrote $out/$nspath and $out/$stem.recognized.txt"

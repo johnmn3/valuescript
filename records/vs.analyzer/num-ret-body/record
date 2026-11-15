@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/num-ret-body
+source src/vs/analyzer.vs
+span sha256:275cfa6104cc80767a3e7e21056b34c5db58a0e2515046e3504554e806ebc99c 537
+module fn fn.wasm sha256:f9c8eb2268ec2e6d98118f24ada52a6b1efbd80de53c6bd0253fed132b1d1445 986 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "js-length"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-symbol"
+leaf fn 4 "vs.analyzer/accumulator-push"
+leaf fn 5 "loop"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/__vs-jsConcat"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/accumulator-1"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/letfn-count
+source src/vs/jit_wasm.vs
+span sha256:145b017151343a372b4c4051ac167817a1722e5e010615627f1064c10ca75e8e 109
+module fn fn.wasm sha256:e0075a7a583dda55fde56a5516538853e4c741048bae18873c196225645b0036 631 kind=1
+leaf fn 0 "bindings"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

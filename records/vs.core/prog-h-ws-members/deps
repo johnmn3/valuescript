@@ -1,0 +1,6 @@
+vs.core/-c2-get3
+vs.core/prog-h-throwable
+vs.core/prog-h-waitable-set?
+vs.core/rt-nil
+vs.core/rt-scat
+vs.macros/defn-core

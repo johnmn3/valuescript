@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/vs-fn
+source src/vs/analyzer.vs
+span sha256:77e74f21a4c2e7fcb0c03c74382d4f8cf48dfc1cb29590bc7976cfaf2c075ff0 1575
+module fn fn.wasm sha256:2ac59b41ec7c5192b059110eb3b952d4303b1f4ad41b53c575ff83e9b7093ac1 2003 kind=1
+leaf fn 0 "vs.analyzer/def-init-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.analyzer/cljs-lowering?"
+leaf fn 5 "vs.analyzer/fn-arities-error"
+leaf fn 6 "vs.analyzer/vs-compile-error!"
+leaf fn 7 "vs.analyzer/cljs-multi-variadic?"
+leaf fn 8 "vs.analyzer/cljs-multi-variadic-form"
+leaf fn 9 "vs.analyzer/vs-analyze"
+leaf fn 10 "vs.analyzer/cljs-wide8?"
+leaf fn 11 "vs.analyzer/cljs-wide8-form"
+leaf fn 12 "vs.analyzer/cljs-self-cell-fn?"
+leaf fn 13 "vs.analyzer/cljs-self-cell-form"
+leaf fn 14 "vs.analyzer/named-dispatch-fn?"
+leaf fn 15 "vs.analyzer/named-dispatch-form"
+leaf fn 16 "vs.analyzer/vs-fn-core"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

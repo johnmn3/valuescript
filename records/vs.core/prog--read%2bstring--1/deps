@@ -1,0 +1,4 @@
+vs.core/prog-h-read+string
+vs.core/prog-h-read2
+vs.core/rt-nil
+vs.macros/defn-core

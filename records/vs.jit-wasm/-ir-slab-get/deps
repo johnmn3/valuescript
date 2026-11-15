@@ -1,0 +1,11 @@
+<
+=
+bit-and
+bit-shift-right
+vs.jit-wasm/-ir-slab-type-key
+vs.jit-wasm/-ir-slab-unbox-node
+vs.jit-wasm/frame-slot-int
+vs.jit-wasm/frame-slot-offset
+vs.jit-wasm/ir-node-field
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,10 @@
+node --experimental-wasm-exnref mesh.mjs binary-trees.wasm --serial -- 21
+
+
+--------------------------------------------------------------------------------
+
+
+(node:2224210) ExperimentalWarning: WASI is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+out of memory: no memory left in the slab, building a vector. A compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+vs-mesh: crash: the serial program failed: unreachable

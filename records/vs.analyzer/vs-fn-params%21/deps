@@ -1,0 +1,11 @@
++
+<
+polymorphic-count
+polymorphic-nth
+reader-symbol-name
+reader-symbol?
+vs.analyzer/make-slot-name-node
+vs.analyzer/reader-accum-push
+vs.analyzer/scope-bind
+vs.macros/defn-core
+vs.macros/when-core

@@ -1,0 +1,17 @@
+=
+bigdec
+js-nan?
+str
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core
+vs.reader/bigint-literal
+vs.reader/cursor-advance
+vs.reader/cursor-advance-byte
+vs.reader/cursor-peek-byte
+vs.reader/ratio-integral
+vs.reader/ratio-literal
+vs.reader/reader-error!
+vs.reader/tagFloat
+vs.reader/vs-parse-float
+vs.reader/vs-scan-digits

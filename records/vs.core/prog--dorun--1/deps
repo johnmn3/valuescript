@@ -1,0 +1,4 @@
+vs.core/rt-items
+vs.core/rt-lazy?
+vs.core/rt-nil
+vs.macros/defn-core

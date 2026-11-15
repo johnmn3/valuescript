@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""vs-nrepl — an nREPL server for VS: the TCP side of the engine (vs/repl/nrepl.vs), for editor jack-in (Calva).
+
+    vs-nrepl [--port N] [--host 127.0.0.1] [--port-file PATH] [--engine nrepl.wasm|nrepl.vs]
+             [--wasmtime PATH] [--env NAME=VALUE]... [--watch DIR]...
+
+Listens (port 0 = any free port), writes the port to ./.nrepl-port (removed on exit) and prints
+`nREPL server started on port N on host H - nrepl://H:N`. Every connection's requests go to ONE engine process —
+one runtime, its sessions binding sets in it (vs/repl/REPL-DECISIONS.md ruling 6) — framed as `i<conn>e` + the
+request's own bytes; the engine's replies come back the same way and go to their connection unchanged.
+
+The host decodes bencode only to find message boundaries and to read an `interrupt` (ruling 2, E3):
+
+  * ONE request in flight: the next is written only after the engine's idle mark, so a rebuild loses only the
+    request that was running;
+  * `interrupt` naming the running eval (its session; its id when interrupt-id is given) kills the engine; a fresh
+    one replays the journal (sessions and inputs, output suppressed); the host hands it {op abandoned … why
+    interrupt} and then the interrupt request, and the ENGINE answers both — interrupted + done to the eval, done
+    to the interrupt;
+  * an engine that dies (a wasm trap) is rebuilt the same way; its running request is answered with the trap.
+
+--watch DIR (repeatable; the old valuescript-nrepl --watch): the engine watches DIR's source files — a Clojure-family
+file that changes is re-parsed into the `vs src` registry (VS_SRC_CACHE, default
+${XDG_CACHE_HOME:-~/.cache}/vs-src/registry: the registry `vs src` reads) and, a .vs/.clj/.cljc/.cljs one, evaluated
+into the session's instance; .edn, JavaScript and TypeScript files are announced only, as the old watcher's were. src,
+src-defs, src-raw and src! are bound in the instance over that registry. The host prints `[watch] watching DIR…` once
+and `[watch] reloaded PATH` (or `[watch] error in PATH: …` on stderr) per reload (vs/repl/nrepl.vs, THE WATCH).
+
+Python 3 standard library only.
+"""
+import os
+import re
+import secrets
+import select
+import signal
+import socket
+import subprocess
+import sys
+import time
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import engine  # noqa: E402
+
+
+def usage(msg=None):
+    if msg:
+        sys.stderr.write("vs-nrepl: %s\n" % msg)
+    sys.stderr.write("usage: vs-nrepl [--port N] [--host H] [--port-file PATH] [--engine nrepl.wasm|nrepl.vs] "
+                     "[--wasmtime PATH] [--env NAME=VALUE]... [--watch DIR]...\n")
+    sys.exit(2)
+
+
+def parse_args(argv):
+    o = {"port": 0, "host": "127.0.0.1", "port-file": os.path.join(os.getcwd(), ".nrepl-port"),
+         "engine": os.environ.get("VS_NREPL_ENGINE"), "wasmtime": os.environ.get("WASMTIME", "wasmtime"), "env": [],
+         "watch": []}
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in ("-h", "--help"):
+            sys.stdout.write(__doc__)
+            sys.exit(0)
+        if a in ("--port", "--host", "--port-file", "--engine", "--wasmtime", "--env", "--watch", "-w"):
+            if i + 1 >= len(argv):
+                usage("%s needs a value" % a)
+            v = argv[i + 1]
+            if a == "--env":
+                o["env"].append(v)
+            elif a in ("--watch", "-w"):
+                if not os.path.exists(v):
+                    usage("--watch: no such file or directory: %s" % v)
+                o["watch"].append(os.path.abspath(v))
+            elif a == "--port":
+                o["port"] = int(v)
+            else:
+                o[a[2:]] = v
+            i += 2
+            continue
+        usage("unknown argument %s" % a)
+    return o
+
+
+# an editor's JVM probe: Calva's interrupt command evaluates (System/getProperty "java.version") and awaits it
+# BEFORE it sends interrupt; queued behind the running eval it would never be answered. While the engine is busy
+# the host answers exactly this form with the engine's own answer (nil: there is no JVM) — REPL-DECISIONS.md E13
+JVM_PROBE = re.compile(rb'^\s*\(System/getProperty\s+"[^"\\]*"\)\s*$')
+
+
+def log(msg):
+    sys.stderr.write(";; vs-nrepl: %s\n" % msg)
+    sys.stderr.flush()
+
+
+class Engine:
+    """the engine process, its framing and its one request in flight"""
+
+    def __init__(self, opts, work):
+        self.wasm = engine.program("nrepl", opts["engine"])
+        self.env = engine.guest_env(journal=work.journal, extra=opts["env"])
+        self.env["VS_NREPL_NONCE"] = secrets.token_hex(4)
+        if opts["watch"]:
+            # THE WATCH (vs/repl/nrepl.vs): the roots, and the vs src registry the reloads keep live
+            self.env["VS_NREPL_WATCH"] = ":".join(opts["watch"])
+            self.env["VS_SRC_CACHE"] = os.path.abspath(os.environ.get("VS_SRC_CACHE") or os.path.join(
+                os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache"), "vs-src", "registry"))
+        self.wasmtime, self.work = opts["wasmtime"], work
+        self.queue = []               # (conn, raw request bytes, decoded request) waiting for the engine
+        self.inflight = None          # (conn, decoded request) the engine is answering
+        self.busy = None              # {conn id session} while an eval runs
+        self.proc = None
+        self.rebuild_t0 = None
+        self.early_deaths = 0
+        self.start(replay=False)
+
+    def start(self, replay):
+        cmd = engine.command(self.wasmtime, self.wasm, self.env,
+                             replay=self.work.journal if replay and os.path.exists(self.work.journal) else None)
+        self.proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        for f in (self.proc.stdout, self.proc.stderr):
+            os.set_blocking(f.fileno(), False)
+        self.out = b""
+        self.err = engine.Stderr()
+        self.ready = False
+        self.inflight = None
+        self.busy = None
+
+    def kill(self):
+        if self.proc.poll() is None:
+            self.proc.kill()
+        self.proc.wait()
+        self.drain_err()
+
+    def drain_err(self):
+        while True:
+            try:
+                data = os.read(self.proc.stderr.fileno(), 65536)
+            except (BlockingIOError, OSError):
+                return
+            if not data:
+                return
+            shown = self.err.feed(data)
+            if shown:
+                sys.stderr.buffer.write(shown)
+                sys.stderr.flush()
+
+    def rebuild(self, why, front=()):
+        """kills (if alive) and restarts with the journal; `front` goes to the new engine before the queue"""
+        lost = self.inflight
+        self.kill()
+        trap = self.err.trap()
+        self.rebuild_t0 = time.monotonic()
+        self.start(replay=True)
+        ctrl = []
+        if lost is not None:
+            conn, req = lost
+            reason = why if why == "interrupt" else (trap or why)
+            ctrl.append((-1, engine.bencode({"op": "abandoned", "conn": conn, "id": req.get(b"id", b""),
+                                             "session": req.get(b"session", b""), "why": reason}), {}))
+        self.queue[:0] = ctrl + list(front)
+        log("%s — rebuilding the session" % (why if why == "interrupt" else (trap or why)))
+
+    def pump(self):
+        """writes the next request when the engine is ready and nothing is in flight"""
+        if self.ready and self.inflight is None and self.queue and self.proc.poll() is None:
+            conn, raw, req = self.queue.pop(0)
+            self.inflight = (conn, req)
+            try:
+                self.proc.stdin.write(engine.bencode(conn) + raw)
+                self.proc.stdin.flush()
+            except BrokenPipeError:
+                pass
+
+    def read(self, deliver):
+        """the engine's frames: marks update the state, replies go to deliver(conn, raw)"""
+        try:
+            data = os.read(self.proc.stdout.fileno(), 65536)
+        except BlockingIOError:
+            return
+        if not data:
+            return
+        self.out += data
+        i = 0
+        while True:
+            try:
+                conn, j = engine.bdecode(self.out, i)
+                msg, k = engine.bdecode(self.out, j)
+            except engine.Incomplete:
+                break
+            raw = self.out[j:k]
+            i = k
+            if conn == -1:
+                self.mark(msg)
+            else:
+                deliver(conn, raw)
+        self.out = self.out[i:]
+
+    def mark(self, m):
+        what = engine.text(m.get(b"mark"))
+        if what == "ready":
+            self.ready = True
+            self.early_deaths = 0
+            if self.rebuild_t0 is not None:
+                log("session rebuilt (%d journal entries replayed, %d ms)"
+                    % (m.get(b"replayed", 0), (time.monotonic() - self.rebuild_t0) * 1000))
+                self.rebuild_t0 = None
+        elif what == "busy":
+            self.busy = {"conn": m.get(b"conn"), "id": m.get(b"id", b""), "session": m.get(b"session", b"")}
+        elif what == "idle":
+            self.inflight = None
+            self.busy = None
+        elif what == "watching":
+            print("[watch] watching %s" % ", ".join(engine.text(m.get(b"roots", b"")).split(":")), flush=True)
+        elif what == "watch":
+            path, err = engine.text(m.get(b"path", b"")), engine.text(m.get(b"error", b""))
+            if err:
+                sys.stderr.write("[watch] error in %s: %s\n" % (path, err))
+                sys.stderr.flush()
+            else:
+                print("[watch] reloaded %s" % path, flush=True)
+
+    def interrupts_running(self, req):
+        """does this interrupt request name the eval that is running?"""
+        b = self.busy
+        if b is None:
+            return False
+        if req.get(b"session", b"") != b["session"]:
+            return False
+        target = req.get(b"interrupt-id")
+        return target is None or target == b["id"]
+
+
+def serve(opts, work):
+    eng = Engine(opts, work)
+    lsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    lsock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    lsock.bind((opts["host"], opts["port"]))
+    lsock.listen(16)
+    lsock.setblocking(False)
+    port = lsock.getsockname()[1]
+    with open(opts["port-file"], "w") as f:
+        f.write(str(port))
+    print("nREPL server started on port %d on host %s - nrepl://%s:%d" % (port, opts["host"], opts["host"], port),
+          flush=True)
+    clients = {}                     # conn id -> {"sock", "buf"}
+    by_sock = {}
+    next_conn = [1]
+    stop = []
+    signal.signal(signal.SIGTERM, lambda *_: stop.append(1))
+    signal.signal(signal.SIGINT, lambda *_: stop.append(1))
+
+    def deliver(conn, raw):
+        c = clients.get(conn)
+        if c is not None:
+            try:
+                c["sock"].sendall(raw)
+            except OSError:
+                pass
+
+    try:
+        while not stop:
+            rc = eng.proc.poll()
+            if rc is not None:
+                eng.read(deliver)
+                eng.drain_err()
+                if not eng.ready:
+                    eng.early_deaths += 1
+                    if eng.early_deaths >= 2:
+                        log("the engine could not start (exit %d)" % rc)
+                        return 1
+                eng.rebuild("the engine stopped (exit %d)" % rc)
+                continue
+            eng.pump()
+            rl = [lsock, eng.proc.stdout, eng.proc.stderr] + [c["sock"] for c in clients.values()]
+            try:
+                r, _, _ = select.select(rl, [], [], 0.5)
+            except InterruptedError:
+                continue
+            if lsock in r:
+                try:
+                    s, _ = lsock.accept()
+                    s.setblocking(True)
+                    conn = next_conn[0]
+                    next_conn[0] += 1
+                    clients[conn] = {"sock": s, "buf": b""}
+                    by_sock[s] = conn
+                except BlockingIOError:
+                    pass
+            if eng.proc.stdout in r:
+                eng.read(deliver)
+            if eng.proc.stderr in r:
+                eng.drain_err()
+            for s in [x for x in r if x in by_sock]:
+                conn = by_sock[s]
+                c = clients[conn]
+                try:
+                    data = s.recv(65536)
+                except OSError:
+                    data = b""
+                if not data:
+                    del clients[conn]
+                    del by_sock[s]
+                    s.close()
+                    continue
+                c["buf"] += data
+                i = 0
+                while True:
+                    try:
+                        req, j = engine.bdecode(c["buf"], i)
+                    except engine.Incomplete:
+                        break
+                    except ValueError as e:
+                        log("connection %d sent malformed bencode (%s); closing it" % (conn, e))
+                        del clients[conn]
+                        del by_sock[s]
+                        s.close()
+                        break
+                    raw = c["buf"][i:j]
+                    i = j
+                    if not isinstance(req, dict):
+                        continue
+                    if engine.text(req.get(b"op")) == "interrupt" and eng.interrupts_running(req):
+                        eng.rebuild("interrupt", front=[(conn, raw, req)])
+                    elif (eng.busy is not None and engine.text(req.get(b"op")) == "eval"
+                          and isinstance(req.get(b"code"), bytes) and JVM_PROBE.match(req[b"code"])):
+                        base = {"id": req.get(b"id"), "session": req.get(b"session")}
+                        ns = req.get(b"ns") if isinstance(req.get(b"ns"), bytes) and req.get(b"ns") else b"user"
+                        deliver(conn, engine.bencode(dict(base, value="nil", ns=ns)))
+                        deliver(conn, engine.bencode(dict(base, status=["done"])))
+                    else:
+                        eng.queue.append((conn, raw, req))
+                if conn in clients:
+                    c["buf"] = c["buf"][i:]
+        return 0
+    finally:
+        eng.kill()
+        for c in clients.values():
+            c["sock"].close()
+        lsock.close()
+        try:
+            os.remove(opts["port-file"])
+        except OSError:
+            pass
+
+
+def main():
+    opts = parse_args(sys.argv[1:])
+    work = engine.Workdir()
+    try:
+        sys.exit(serve(opts, work))
+    finally:
+        work.close()
+
+
+if __name__ == "__main__":
+    main()

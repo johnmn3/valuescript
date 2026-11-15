@@ -1,0 +1,11 @@
+*
++
+<
+vs.core/prog--conj
+vs.core/prog--transduce--4
+vs.core/prog-h-conj-rf
+vs.core/prog-h-hof-xfrun
+vs.core/rt-hof-at
+vs.core/rt-hof-len
+vs.core/rt-xf?
+vs.macros/defn-core

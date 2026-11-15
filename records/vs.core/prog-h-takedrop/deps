@@ -1,0 +1,5 @@
+vs.core/prog-h-takedrop-finite
+vs.core/prog-h-takedrop-nonfinite
+vs.core/rt-finite?
+vs.core/rt-num?
+vs.macros/defn-core

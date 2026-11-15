@@ -1,0 +1,33 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-jstype-pred
+source src/vs/jit_wasm.vs
+span sha256:03a6040480a6399beca415eb9d01ad574fe6a141184ff23a9cff05b30967fce4 1127
+module fn fn.wasm sha256:a09d497705d4bfc7a3c147e4f5f47ca2539b84f8ee604f54b4eea0ddc420dd10 2918 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-eq-emit-bad?"
+leaf fn 3 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 4 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 5 "vs.jit-wasm/-wcoff"
+leaf fn 6 "vs.jit-wasm/wu-fi-d1"
+leaf fn 7 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 9 "vs.jit-wasm/w5-eq-emit-word-eq"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.jit-wasm/-ACCB-TK"
+leaf fn 12 "lookup-value"
+leaf fn 13 "count"
+leaf fn 14 "greater-or-equal"
+leaf fn 15 "vs.jit-wasm/emit-gap"
+leaf fn 16 "nth"
+leaf fn 17 "vs.jit.wasm-builder/i32-or"
+leaf fn 18 "vs.jit-wasm/boxbool-fi"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 21 "vs.jit-wasm/w6-mt-host"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-emit-jstype-host-leg
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.wasm.encode/store-opcode
+source src/vs/wasm/encode.vs
+span sha256:f01058c8b5421b88de083d327a06f016f05d94fc79d43d6846018e54682c6a7c 330
+module fn fn.wasm sha256:d74e2853163393745b2a6c8b3d229a9eb3a7802a6568ee39c0103d4c183821d3 1036 kind=1
+leaf fn 0 "\x01wasm\x00i32-store"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x01wasm\x00f64-store"
+leaf fn 3 "\x01wasm\x00i32-store8"
+leaf fn 4 "\x01wasm\x00i32-store16"
+leaf fn 5 "\x01wasm\x00i64-store"
+leaf fn 6 "\x01wasm\x00f32-store"
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

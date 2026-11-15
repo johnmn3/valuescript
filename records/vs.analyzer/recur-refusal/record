@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/recur-refusal
+source src/vs/analyzer.vs
+span sha256:ff13a06f8ea7f8c4874f76ce9d357c00de4635e84be3b6eed375d0b8f1717eb4 1664
+module fn fn.wasm sha256:e7df96f1cf25fa242e7cb3ba85d10891c5ca4425650ba775f3e1bc61782e09e8 1219 kind=1
+leaf fn 0 "recur outside of loop or fn"
+leaf fn 1 "vs.analyzer/vs-compile-error!"
+leaf fn 2 "vs.analyzer-scope/sc-try?"
+leaf fn 3 "Cannot recur across try"
+leaf fn 4 "vs.analyzer-scope/sc-try-tail?"
+leaf fn 5 "vs.analyzer-scope/sc-parent"
+leaf fn 6 "vs.analyzer-scope/sc-loop?"
+leaf fn 7 "vs.analyzer-scope/sc-fn?"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+#
+# check-intern-table — the intern table (src/vs/intern.vs) and the core-var roster (src/vs/core_vars.vs)
+# keep the shape the compiler reads them in:
+#   * intern.vs: its `["<name>" 0x<id>]` rows extract (a regex that silently matched nothing would pass anything),
+#     the runtime-leaf rows among them (ids 0x1F-0x3F and 0x65-0x7F) extract, every id lies in the core band
+#     0x0001-0x00FF, and no id repeats;
+#   * core_vars.vs: its roster of quoted names extracts, non-empty.
+#
+#   scripts/check-intern-table
+# Exit 0 OK · 1 the shape drifted (the message names the axis).
+set -eu
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+VS="${ROOT}/src/vs/intern.vs"
+CV_VS="${ROOT}/src/vs/core_vars.vs"
+
+fail() { echo "check-intern-table FAIL: $*" >&2; exit 1; }
+
+[ -f "$VS" ] || fail "missing $VS"
+[ -f "$CV_VS" ] || fail "missing $CV_VS"
+
+norm() {
+  while IFS="$(printf '\t')" read -r nm hx; do
+    [ -n "$nm" ] || continue
+    printf '%s\t%d\n' "$nm" "$((hx))"
+  done
+}
+vs_rows="$(grep -oP '\["(?:[^"\\]|\\.)*"\s+0x[0-9a-fA-F]+\]' "$VS" \
+  | sed -E 's/^\["(.*)"[[:space:]]+(0x[0-9a-fA-F]+)\]$/\1\t\2/' | norm)"
+vs_n="$(printf '%s\n' "$vs_rows" | grep -c . || true)"
+[ "$vs_n" -gt 0 ] || fail "extracted ZERO rows from intern.vs — the row regex no longer matches"
+
+leaf_n="$(printf '%s\n' "$vs_rows" | awk -F'\t' '($2 >= 31 && $2 <= 63) || ($2 >= 101 && $2 <= 127) { n++ } END { print n+0 }')"
+[ "$leaf_n" -gt 0 ] || fail "the runtime-leaf rows of intern.vs (ids 0x1F-0x3F, 0x65-0x7F) extract EMPTY"
+
+oob="$(printf '%s\n' "$vs_rows" | awk -F'\t' '$2 < 1 || $2 > 255 { print }' || true)"
+if [ -n "$oob" ]; then
+  echo "check-intern-table FAIL: id(s) outside the core band 0x0001-0x00FF:" >&2
+  printf '%s\n' "$oob" >&2
+  exit 1
+fi
+
+dup="$(printf '%s\n' "$vs_rows" | cut -f2 | sort -n | uniq -d || true)"
+if [ -n "$dup" ]; then
+  echo "check-intern-table FAIL: duplicate intern id(s) in intern.vs:" >&2
+  printf '%s\n' "$dup" >&2
+  exit 1
+fi
+
+cv_vs_rows="$(grep -oP '^\s+"(?:[^"\\]|\\.)*"$' "$CV_VS" | sed -E 's/^\s+"(.*)"$/\1/')"
+cv_vs_n="$(printf '%s\n' "$cv_vs_rows" | grep -c . || true)"
+[ "$cv_vs_n" -gt 0 ] || fail "extracted ZERO roster names from core_vars.vs — the row regex no longer matches"
+
+echo "check-intern-table OK: intern.vs rows=${vs_n} (runtime leaves ${leaf_n}, ids in the core band, no duplicates) · core_vars.vs roster=${cv_vs_n}"
+exit 0

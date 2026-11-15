@@ -1,0 +1,10 @@
+<
+=
+vs.core/prog--bit-and--2
+vs.core/prog-h-bind-frame
+vs.core/prog-h-throwable
+vs.core/prog-h-var-tail
+vs.core/rt-scat
+vs.core/rt-thread-base
+vs.core/rt-var-flags
+vs.macros/defn-core

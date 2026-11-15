@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer-scope/nsc-core-private?
+source src/vs/analyzer_scope.vs
+span sha256:5c4aacaef503cea7ac8ced59a65375f4c52ab91f57e449e61b584fb0b2238019 165
+module fn fn.wasm sha256:8eb733c5bc715d8711c37cb83e535c6cf588c8ab4a1870438862d64041fc4270 678 kind=1
+leaf fn 0 "vs.analyzer-scope/core-private-names"
+leaf fn 1 "lookup-value"
+leaf fn 2 "count"
+leaf fn 3 "nth"
+leaf fn 4 "values-equal"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

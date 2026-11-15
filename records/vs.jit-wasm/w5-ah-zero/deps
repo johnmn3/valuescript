@@ -1,0 +1,8 @@
+<
+inc
+vs.jit-wasm/-vcount
+vs.jit-wasm/-vnth
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/local-set
+vs.macros/defn-core
+vs.macros/when-core

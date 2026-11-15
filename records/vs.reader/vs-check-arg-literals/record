@@ -1,0 +1,21 @@
+vs-record 1
+name vs.reader/vs-check-arg-literals
+source src/vs/reader.vs
+span sha256:0c31bd9e33dc84463def1fb7db12beccd4ef6ea7147483005b9efc4e22ff6a4a 535
+module fn fn.wasm sha256:399297e34cee0a0ac6a00c5915831f8af3a14f114f2bb7cfa67140569b9a9142 1796 kind=1
+leaf fn 0 "count"
+leaf fn 1 "greater-than"
+leaf fn 2 "subs"
+leaf fn 3 "%"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.reader/vs-arg-literal-ok?"
+leaf fn 6 "java.lang.IllegalStateException"
+leaf fn 7 "arg literal must be %, %& or %integer"
+leaf fn 8 "vs.core/prog-h-throwable"
+leaf fn 9 "throw-error"
+leaf fn 10 "reader-array?"
+leaf fn 11 "form-count"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.reader/vs-check-arg-literals"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

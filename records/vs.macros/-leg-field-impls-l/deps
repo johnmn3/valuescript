@@ -1,0 +1,13 @@
++
+<
+=
+reader-symbol-name
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-fnth
+vs.macros/-form-conj
+vs.macros/-form-set
+vs.macros/-leg-field-method*
+vs.macros/-leg-merge-spec
+vs.macros/-vec0
+vs.macros/defn-core

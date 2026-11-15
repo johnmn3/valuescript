@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/native-field-hints
+source src/vs/analyzer.vs
+span sha256:592f3f0dd9a88a49b24e9c7fbd2fea9b818680c7ddeea51cfc3deca35be27c80 858
+module fn fn.wasm sha256:276064534357bfe06813fc69cc816f49b82178f7fccfc8bb80d25882f24ce30e 1878 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-symbol-meta"
+leaf fn 4 "int32"
+leaf fn 5 "vs.analyzer-scope/meta-get"
+leaf fn 6 "float64"
+leaf fn 7 "boolean"
+leaf fn 8 "ref"
+leaf fn 9 ""
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/make-vector"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

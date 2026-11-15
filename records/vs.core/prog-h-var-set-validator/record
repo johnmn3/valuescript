@@ -1,0 +1,32 @@
+vs-record 1
+name vs.core/prog-h-var-set-validator
+source src/vs/core.vs
+span sha256:4b00dee99e9c0ef8e6ef4537182b8e8a3f6ae09985df2afd53d9628a5d274d1a 240
+module fn fn.wasm sha256:b31a75f7f188a447749992dd35b892c23ad6e265ceeac2485c0825ef2691eac9 1322 kind=1
+leaf fn 0 "vs.core/rt-nil?"
+leaf fn 1 "vs.core/rt-var-root"
+leaf fn 2 "vs.core/rt-call1"
+leaf fn 3 "vs.core/rt-truthy?"
+leaf fn 4 "java.lang.IllegalStateException"
+leaf fn 5 "Invalid reference state"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "throw-error"
+leaf fn 8 "vs.core/rt-var-flags"
+leaf fn 9 "vs.core/prog--bit-and--2"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 " vw "
+leaf fn 13 "vs.core/rt-var-name"
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 "vs.core/rt-var-find"
+leaf fn 16 "vs.core/rt-map0"
+leaf fn 17 "validator"
+leaf fn 18 "vs.core/rt-passoc"
+leaf fn 19 "last"
+leaf fn 20 "vs.core/rt-var-flags-swap!"
+leaf fn 21 "vs.core/rt-var-set!"
+inline vs.core/prog-h-invalid-state
+inline vs.core/prog-h-var-state
+inline vs.core/prog-h-vw!
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,10 @@
+-
+<
+=
+dec
+str
+vs.compiler-utils/form-count
+vs.compiler-utils/form-nth
+vs.macros/cond-core
+vs.macros/defn-core
+vs.wasm.encode/refuse!

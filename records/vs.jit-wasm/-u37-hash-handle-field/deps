@@ -1,0 +1,10 @@
+<
+=
+bit-shift-right
+not
+vs.jit-wasm/-cid-byte
+vs.jit-wasm/-ir-slab-type-key
+vs.jit-wasm/-u37-off?
+vs.jit-wasm/frame-slot-offset
+vs.jit-wasm/ir-node-field
+vs.macros/defn-core

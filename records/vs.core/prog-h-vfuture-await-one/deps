@@ -1,0 +1,13 @@
+=
+vs.core/prog-h-await-timeout-ms
+vs.core/prog-h-future-done?
+vs.core/prog-h-slot-settled?
+vs.core/prog-h-vfuture-force
+vs.core/prog-h-vfuture-slot
+vs.core/prog-h-vfuture-slot-await
+vs.core/prog-h-vfuture-status
+vs.core/prog-h-vfuture-thunk
+vs.core/prog-h-vfuture?
+vs.core/rt-nil?
+vs.macros/defn-core
+vs.macros/or-core

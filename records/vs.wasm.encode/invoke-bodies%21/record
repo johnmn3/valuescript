@@ -1,0 +1,16 @@
+vs-record 1
+name vs.wasm.encode/invoke-bodies!
+source src/vs/wasm/encode.vs
+span sha256:73f82c421ee57cc3b7c462704597fbb4b3fc61e9aefc3762916f7a29f32c2c55 2700
+module fn fn.wasm sha256:0d03084c9ba92ee8cb2be330a540b6612f5e77bca0eeec16a8b60479cd1c189c 2003 kind=1
+leaf fn 0 "less-or-equal"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 2 "values-equal"
+leaf fn 3 "greater-than"
+leaf fn 4 "vs.wasm.encode/invoke-packed-body!"
+leaf fn 5 "vs.jit-wasm/-vnth"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-patch5"
+layout value
+minter c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

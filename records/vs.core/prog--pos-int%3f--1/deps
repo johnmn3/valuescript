@@ -1,0 +1,5 @@
+>
+vs.core/prog-h-pred-int?
+vs.core/rt-bigint?
+vs.core/rt-raw?
+vs.macros/defn-core

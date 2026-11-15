@@ -1,0 +1,8 @@
+<=
+=
+>=
+vs.jit-wasm/ir-lit-int
+vs.jit-wasm/ir-lit-kind
+vs.jit-wasm/ir-type-key
+vs.macros/and-core
+vs.macros/defn-core

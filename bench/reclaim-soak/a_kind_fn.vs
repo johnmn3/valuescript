@@ -1,0 +1,7 @@
+;; a_kind_fn — an atom whose map holds closures (a handler registry being re-registered)
+(ns a-kind-fn (:require [soak-lib :as s]))
+(def K 200) (def W 50)
+(def a (atom (zipmap (range K) (repeat identity))))
+(defn round [r] (dotimes [i W] (swap! a assoc (mod (+ (* r W) i) K) (fn [x] (+ x r i)))))
+(s/soak "a_kind_fn" 200 20 round)
+(println "f" ((get @a 3) 1))

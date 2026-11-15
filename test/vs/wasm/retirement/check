@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# check — GAP-COLL-4 conformance (docs/test-plans/collections-test-plan.md §4).
+#
+# VSv1's networking debug infrastructure — the bloom filter (bloom.js), tree
+# graft (graft.js), and HAMT read/freed tracking — was retired in 888f8730f
+# ("UNIT 2 — THE DELETION"), and the gap doc tags the retirement INTENTIONAL:
+# no re-port is wanted. This check locks the retirement in so a future change
+# can't accidentally reintroduce the surface:
+#   1. static: no bloom/graft/read-track/freed-track identifiers in the kernel
+#      sources or the stdlib, beyond the sanctioned P7 read Bloom (below);
+#   2. surface: no bloom/graft export and no hamt-read-tracking / hamt-freed-
+#      tracking row in the kernel name table or manifest.
+# It is a regression guard, not a failing test. Re-run on every kernel change
+# touching vs/src/vs/kernel/wasm/.
+#
+# AMENDMENT (2026-10-24): the GAP-COLL-4 lock was a port-era
+# guard. P7 (eve's doc/network-atoms/IMPL-PLAN.md §4.5, §9 A10) later
+# reintroduced ONE read Bloom in the kernel deliberately, as network-atoms
+# infrastructure — the graft backoff design depends on it. The operator ruled
+# the Bloom stays and this guard is amended to sanction exactly that surface:
+#   · eve.vs — the global ThreadUnsafe_EVE_READ_BLOOM, eve_read_bloom_swap,
+#     and _rb_note (which cites bloom.js's rule as its provenance);
+#   · hamt.vs — the lookup-end marking that reads that global;
+#   · program_runtime.vs — the kernel/eve_read_bloom_swap import and
+#     pm_read_tracking (vs.core/rt-read-tracking!).
+# The sanction is identifier-exact and file-scoped: a hit line is excused only
+# when it names one of those identifiers in its sanctioned file. Graft,
+# freed-track, a bloom anywhere else, or a NEW bloom identifier in these
+# files still fails row 1. Before this amendment row 1 failed on the P7
+# surface alone (the buck-bucket P0 work's reading, 2026-10-24).
+#
+# One PASS / FAIL row per check; exit 0 only when every row passes.
+set -uo pipefail
+cd "$(dirname "$0")"
+VSROOT="$(cd ../../../.. && pwd)"
+KD="$VSROOT/src/vs/kernel/wasm"
+fail=0
+row() { # row <name> <ok: 0|1>
+  if [ "$2" = 0 ]; then echo "PASS  $1"; else echo "FAIL  $1"; fail=1; fi
+}
+
+# sanctioned <grep-hit-line>: 0 when the line is part of the P7 read Bloom
+# surface named in the amendment above, 1 otherwise.
+sanctioned() {
+  local line="$1" base tok
+  base="$(basename "${line%%:*}")"
+  case "$base" in
+    eve.vs)
+      for tok in 'ThreadUnsafe_EVE_READ_BLOOM' 'eve_read_bloom_swap' '_rb_note' \
+                 'READ BLOOM (P7' 'rt-read-tracking!' 'bloomHashes / bloomAddAtomic'; do
+        case "$line" in *"$tok"*) return 0 ;; esac
+      done ;;
+    hamt.vs)
+      for tok in 'ThreadUnsafe_EVE_READ_BLOOM' 'read Bloom marks the node'; do
+        case "$line" in *"$tok"*) return 0 ;; esac
+      done ;;
+    program_runtime.vs)
+      for tok in 'eve_read_bloom_swap' 'rt-read-tracking' 'pm_read_tracking'; do
+        case "$line" in *"$tok"*) return 0 ;; esac
+      done ;;
+  esac
+  return 1
+}
+
+# 1. static: the identifiers are gone from the kernel .vs sources and the
+#    stdlib, beyond the sanctioned P7 read Bloom (historical docs and the
+#    test plan itself are out of scope by design)
+raw=$(grep -rinE 'bloom|graft|read-track|freed-track' "$KD"/*.vs "$VSROOT/src/vs/stdlib/" 2>/dev/null || true)
+hits=""
+while IFS= read -r line; do
+  [ -z "$line" ] && continue
+  sanctioned "$line" || hits="${hits}${line}
+"
+done <<< "$raw"
+hits="${hits%$'\n'}"
+[ -z "$hits" ]; row "no bloom/graft/read-track/freed-track in kernel .vs + stdlib beyond the sanctioned P7 read Bloom" "$?"
+[ -n "$hits" ] && printf '%s\n' "$hits"
+
+# 2. surface: the kernel name table and manifest carry no such export/row
+for pat in 'bloom|graft' 'hamt-read-tracking|hamt-freed-tracking'; do
+  for f in "$KD/valuescript.names" "$KD/valuescript.manifest.json"; do
+    n=$(grep -ciE "$pat" "$f" 2>/dev/null || true)
+    [ "${n:-0}" = 0 ]; row "no '$pat' in $(basename "$f")" "$?"
+  done
+done
+exit "$fail"

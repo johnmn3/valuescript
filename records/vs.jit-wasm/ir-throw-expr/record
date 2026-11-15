@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/ir-throw-expr
+source src/vs/jit_wasm.vs
+span sha256:006ec3fb2b8074dcfef2b7ca5ad1a88c6607e8e104c24f6ecf184d770d85d52f 48
+module fn fn.wasm sha256:c4e9f93a0924d2f081aa4856562baf99836b212bedaed2062704b5bfacf55cd5 361 kind=1
+leaf fn 0 "expr"
+leaf fn 1 "vs.jit-wasm/ir-get"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

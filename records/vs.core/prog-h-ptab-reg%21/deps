@@ -1,0 +1,7 @@
+vs.core/-c2-get3
+vs.core/prog--swap!--4
+vs.core/prog-h-map-or0
+vs.core/rt-nil
+vs.core/rt-passoc
+vs.core/rt-scat
+vs.macros/defn-core

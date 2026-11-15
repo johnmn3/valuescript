@@ -1,0 +1,13 @@
+vs-record 1
+name vs.compiler-utils/fresh-label
+source src/vs/compiler_utils.vs
+span sha256:57a13dfc02cc4ea409713e805557664ea53582f2c174d5ec50fcbc5ab073c5bc 212
+module fn fn.wasm sha256:2ee26b59c8c2c086b90832368fca5a33c1038251d3c2ad3f4796727ecdbe598c 568 kind=1
+leaf fn 0 "vs.compiler-utils/label-counter"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

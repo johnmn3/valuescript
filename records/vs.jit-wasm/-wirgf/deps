@@ -1,0 +1,7 @@
+=
+nil?
+vs.jit-wasm/-u5-irget-field-for
+vs.jit-wasm/-u5-strget
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-nth
+vs.macros/defn-core

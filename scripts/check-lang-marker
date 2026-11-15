@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""check-lang-marker — L10 C4's census: every language namespace carries the marker, and nothing else does by accident.
+
+A LANGUAGE namespace is a top-level (ns <name> …) form whose name starts with vs. veil. java. clojure. js. or goog. — the
+set the analyzer's old name-prefix rule excluded from the user (Clojure) model. The analyzer now reads the marker
+`{:vs/lang true}` in the ns form's attr-map instead (vs/docs/semantics.md "Which namespaces get the language's model"),
+so a language namespace without it would silently become a user namespace when a generation first reads the marker.
+
+  UNMARKED <file>        a language-prefixed ns form with no {:vs/lang true} attr-map
+  STRAY <file>           a file outside the language set that carries the marker (the opt-in tests are the only ones)
+  RESULT: PASS|FAIL unmarked=<n> stray=<n> files=<n>
+
+Scope: every tracked .vs / .cljc file except the vendored trees (vendor/jolt-conformance — never edited in place,
+vs/vendor/cljs — unmodified upstream sources) and the frozen link-tool fixtures (vs/toolchain/fixtures).
+Run from anywhere in the repo. Exit 0 PASS, 1 FAIL.
+"""
+import re, subprocess, sys, os
+
+PFX = ('vs.', 'veil.', 'java.', 'clojure.', 'js.', 'goog.')
+SKIP = ('vendor/jolt-conformance', 'vs/toolchain/fixtures', 'vs/vendor/')
+# the files that carry a marker on a non-language name by design (C3's opt-in test) and the two that are language-PREFIXED
+# yet unmarked by design (C1/C2: the point of the test is that the name decides nothing)
+OPT_IN = ('vs/test-xfail/numerics-strings/ns_marker_opt_in_test.vs', 'vs/test/vs/ns_marker_opt_in_test.vs',
+          # KE-0's eve-migration probes: harness instruments that run the front
+          # end over eve's sources under the language model by design ("the harness's markers", ke0-edges.vs);
+          # marked on a non-language name for the same reason the opt-in tests are (merge train, 2026-10-19)
+          'docs/eve-migration/probes/ke0/ke0-edges.vs', 'docs/eve-migration/probes/ke0/ke0-macros.vs',
+          # EM7's -fmod reproduction: java.lang.StrictMath's own code copied under
+          # the language model it is compiled in, so the repro types its numbers as the library does (2026-10-19)
+          'docs/eve-migration/probes/em7/fmod_repro.vs', 'docs/eve-migration/probes/em7/v_a-letstar-only.vs',
+          'docs/eve-migration/probes/em7/v_n.vs', 'docs/eve-migration/probes/em7/v_p.vs')
+INTENT_UNMARKED = ('vs/test-xfail/numerics-strings/ns_marker_clojure_prefix_test.vs',
+                   'vs/test-xfail/numerics-strings/ns_marker_js_prefix_test.vs',
+                   'vs/test/vs/ns_marker_clojure_prefix_test.vs', 'vs/test/vs/ns_marker_js_prefix_test.vs')
+# language-PREFIXED by their place under src/vs and toolchain/, user namespaces by design (LANE INTEROP-2, 2026-10-19):
+# the Canonical ABI and the recognizer compute on exact 64-bit integers — u64 / s64 halves, i64 bit patterns, f64 bits —
+# which the user model's Clojure tower gives and a marked namespace's 32-bit bit operations do not (MEASURED: cabi.vs
+# with the marker answered 32-bit bit-and / bit-shift-left; docs/port-gap-closure/coordination/reports/
+# interop-decompile-wit-2026-10-18.md §3); the driver is the recognizer's own, read in the same model
+USER_MODEL = ('vs/src/vs/wasm/cabi.vs', 'vs/src/vs/wasm/recognize.vs', 'vs/toolchain/recognize-wasm.vs',
+              # `vs inspect`'s page (vs.inspect.dashboard, named for its place, vs/inspect/): an app on the browser page
+              # host, a user program like any page's (b0a4d758c30, 2026-10-27)
+              'vs/inspect/dashboard.vs',
+              # MD-3's seal-pruned diff (docs/merkle/lanes/MD-3-report-2026-10-19.md): a library user programs call from their
+              # watches, which confirms each difference with Clojure's `=` — MEASURED with the marker: (= 1 1.0) true there, so
+              # (diff-paths {:a 1} {:a 1.0}) answered [] where Clojure's `=` and the naive diff say [[:a]]
+              'vs/src/vs/merkle.vs',
+              # ExtCID v3 A2's attestation surface (aegis/docs/extcid-v3/IMPL-PLAN.md §5 A2, R-A2.4; A0, 2026-10-24): it
+              # writes the EPOCH band from a whole number past 2^32 as two u32 halves, (mod e 2^32) / (quot e 2^32)
+              # (header.vs epoch-bytes), on the user model's exact integers, as cabi.vs's u64 halves; A2 built it and its
+              # tests (attestation_test.vs, attestation_branches_test.vs) measured it in that model
+              'vs/src/vs/aegis/header.vs')
+
+def ns_forms(s):
+    i, n, depth, out = 0, len(s), 0, []
+    while i < n:
+        c = s[i]
+        if c == ';':
+            while i < n and s[i] != '\n': i += 1
+            continue
+        if c == '"':
+            i += 1
+            while i < n and s[i] != '"':
+                if s[i] == '\\': i += 1
+                i += 1
+            i += 1
+            continue
+        if c == '\\':
+            i += 2
+            continue
+        if c in '([{':
+            if c == '(' and depth == 0 and re.match(r'\(ns\s', s[i:i + 5]): out.append(i)
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+        i += 1
+    return out
+
+def head(s, st):
+    """(name, attr-map text or '') of the ns form at st: the name, then an optional docstring, then an optional map"""
+    def ws(p):
+        while p < len(s):
+            if s[p].isspace(): p += 1
+            elif s[p] == ';':
+                while p < len(s) and s[p] != '\n': p += 1
+            else: break
+        return p
+    p = ws(st + 3)
+    j = p
+    if s[j] == '^': return None, ''
+    while j < len(s) and not s[j].isspace() and s[j] not in '()[]{}"': j += 1
+    name = s[p:j]
+    q = ws(j)
+    if s[q] == '"':
+        r = q + 1
+        while s[r] != '"':
+            if s[r] == '\\': r += 1
+            r += 1
+        q = ws(r + 1)
+    return name, (s[q:s.index('}', q) + 1] if s[q] == '{' else '')
+
+root = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
+files = subprocess.check_output(['git', '-C', root, 'ls-files', '--', '*.vs', '*.cljc'], text=True).split('\n')
+unmarked = stray = nfiles = 0
+for f in files:
+    if not f or f.startswith(SKIP) or not os.path.exists(os.path.join(root, f)): continue
+    s = open(os.path.join(root, f), encoding='utf-8').read()
+    forms = ns_forms(s)
+    lang = False
+    for st in forms:
+        name, attr = head(s, st)
+        has = bool(re.search(r':vs/lang\s+true', attr))
+        if name and name.startswith(PFX):
+            lang = True
+            if not has and f not in INTENT_UNMARKED and f not in USER_MODEL:
+                unmarked += 1
+                print('UNMARKED', f)
+        elif has and f not in OPT_IN:
+            stray += 1
+            print('STRAY', f)
+    if lang: nfiles += 1
+ok = unmarked == 0 and stray == 0
+print('RESULT: %s unmarked=%d stray=%d files=%d' % ('PASS' if ok else 'FAIL', unmarked, stray, nfiles))
+sys.exit(0 if ok else 1)

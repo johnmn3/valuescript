@@ -1,0 +1,14 @@
+=
+deref
+nil?
+not
+str
+vs.macros/defn-core
+vs.reader/cursor-advance-byte
+vs.reader/cursor-peek
+vs.reader/cursor-peek-byte
+vs.reader/cursor-pos
+vs.reader/cursor-slice
+vs.reader/rc-mode
+vs.reader/reader-error!
+vs.reader/vs-token-end?

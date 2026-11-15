@@ -1,0 +1,25 @@
+vs-record 1
+name vs.core/prog--remove-method--2
+source src/vs/core.vs
+span sha256:6db3ed805c88200bbeccc708448d82ee1c5ec2ffe529a4f2df07ad806875ad5d 131
+module fn fn.wasm sha256:83fd72b0536d01b0c4382bf545f781d247dd75261c5ad67684615d3024953b9d 1039 kind=1
+module clo-f07695ef9805fc80 clo-f07695ef9805fc80.wasm sha256:49e83638274db6e8e936da4d2a727274cafdabf789420b3f5a97869689db7950 353 kind=1 cid=clo-f07695ef9805fc80 capc=0 argc=2
+leaf fn 0 "vs.core/rt-mfn?"
+leaf fn 1 "java.lang.ClassCastException"
+leaf fn 2 "class "
+leaf fn 3 "vs.core/prog-h-class-name"
+leaf fn 4 "vs.core/rt-scat"
+leaf fn 5 " cannot be cast to class clojure.lang.MultiFn"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "throw-error"
+leaf fn 8 "vs.core/prog-h-mm-atom"
+leaf fn 9 "clo-f07695ef9805fc80"
+leaf fn 10 "vs.core/rt-known-swap-fn?"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/prog-h-state-commit-loop!"
+leaf fn 13 "vs.core/prog-h-state-swap-loop!"
+leaf clo-f07695ef9805fc80 0 "vs.core/prog-h-mm-rm"
+inline vs.core/prog--swap!--3
+inline vs.core/prog-h-mfn-check
+layout value
+minter 3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49 cutoff=0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit-wasm/intern-closure-cid
+source src/vs/jit_wasm.vs
+span sha256:6e79411a86ac271b5dd0098c258812f2e17b7716053e82b1894626a1f2185a60 60
+module fn fn.wasm sha256:ec032d6ae56f1eb3ca9df835308ab5f0f066ef1b81f45c3165e0ba3615931503 819 kind=1
+leaf fn 0 "vs.jit-wasm/frame-create"
+leaf fn 1 "vs.jit-wasm/-u37-hash-flat-node"
+leaf fn 2 "vs.jit-wasm/-cid-hex"
+leaf fn 3 "vs.jit-wasm/wasm-intern-str"
+inline vs.jit-wasm/-u37-intern-cid-slab
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

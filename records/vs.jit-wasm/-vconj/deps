@@ -1,0 +1,4 @@
+conj
+vs.jit-wasm/-acc-conj
+vs.jit-wasm/-acc-handle?
+vs.macros/defn-core

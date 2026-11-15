@@ -1,0 +1,29 @@
+vs-record 1
+name vs.core/prog-h-ptab-reg!
+source src/vs/core.vs
+span sha256:61449b5cb874105dc82e503ebc74029d90cc58445b97da61b76c12432779c535 211
+module fn fn.wasm sha256:4f4833807f0a6e9392e624909d2ebc63438f8596b92fea0624df587d4efe10b7 1300 kind=1
+module clo-156d22dd4ae8614f clo-156d22dd4ae8614f.wasm sha256:d30cd9fefeb323d9e4394a364ea7abd93fd21467f23c29c52ae95e8d1e712220 570 kind=1 cid=clo-156d22dd4ae8614f capc=0 argc=3
+leaf fn 0 "clo-156d22dd4ae8614f"
+leaf fn 1 " m:"
+leaf fn 2 "vs.core/rt-scat"
+leaf fn 3 "vs.core/rt-known-swap-fn?"
+leaf fn 4 "vs.core/rt-clo-name"
+leaf fn 5 "vs.core/rt-raw?"
+leaf fn 6 "vs.core/rt-str?"
+leaf fn 7 "update"
+leaf fn 8 "values-equal"
+leaf fn 9 "update-in"
+leaf fn 10 "vs.core/prog-h-state-commit-loop!"
+leaf fn 11 "vs.core/prog-h-state-swap-loop!"
+leaf fn 12 "vs.core/rt-nil"
+leaf clo-156d22dd4ae8614f 0 " vs-tabs"
+leaf clo-156d22dd4ae8614f 1 "vs.core/rt-nil"
+leaf clo-156d22dd4ae8614f 2 "vs.core/-c2-get3"
+leaf clo-156d22dd4ae8614f 3 "vs.core/rt-map?"
+leaf clo-156d22dd4ae8614f 4 "vs.core/rt-map0"
+leaf clo-156d22dd4ae8614f 5 "vs.core/rt-passoc"
+inline vs.core/prog--swap!--4
+inline vs.core/prog-h-map-or0
+layout value
+minter 3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49 cutoff=0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,8 @@
+vs.jit-wasm/w6-emit-host-operand
+vs.jit.wasm-builder/i32-const-int
+vs.jit.wasm-builder/i32-eqz
+vs.jit.wasm-builder/i32-ge-u
+vs.jit.wasm-builder/i32-mul
+vs.jit.wasm-builder/i32-or
+vs.jit.wasm-builder/memory-size
+vs.macros/defn-core

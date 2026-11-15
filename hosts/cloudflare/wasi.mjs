@@ -1,0 +1,329 @@
+// wasi.mjs — the Cloudflare host of the vs.host bridge: the 19 wasi_snapshot_preview1 imports a VSv2 program asks of
+// a host, and the frame channel (L18 C8/C11; vs/src/vs/host.vs is the program's side).
+//
+// A Worker or Durable Object cannot block a thread (`Atomics.wait` is refused) and compiles no wasm bytes at run
+// time, so the program is instantiated from a module the bundle imports, and the program's waits are suspensions:
+// `fd_read` and `poll_oneoff` are JSPI `WebAssembly.Suspending` imports, the program's `_start` is a
+// `WebAssembly.promising` export. While the program waits for its next request it is suspended, not blocked.
+//
+// A wrapper decides nothing. A message for the program (an `http` event, an answer) is JSON on its fd 0; an op the
+// program asks for is a frame on its fd 1 — ESC _ vshost SP <json [rid-or-null, family, verb, arg …]> ESC \ — and is
+// ONE platform call named by `ops[family][verb](rid, …args)`, whose result goes back as an `ans` message. Every other
+// byte the program writes is its output (console). JavaScript because a Worker runs only JS and wasm (decided
+// 2026-10-12: "we need a JS wrapper for the Worker and DO hosts … That's part of the port.").
+const SUCCESS = 0, BADF = 8, NOENT = 44, NOSYS = 52;
+const OPEN = new TextEncoder().encode('\x1b_vshost '), CLOSE = new TextEncoder().encode('\x1b\\');
+const enc = new TextEncoder(), dec = new TextDecoder();
+
+export class ProcExit extends Error { constructor(code) { super('proc_exit ' + code); this.code = code; } }
+
+function indexOf(hay, needle, from = 0) {
+  outer: for (let i = from; i <= hay.length - needle.length; i++) {
+    for (let k = 0; k < needle.length; k++) if (hay[i + k] !== needle[k]) continue outer;
+    return i;
+  }
+  return -1;
+}
+
+export class Program {
+  // module: the WebAssembly.Module the bundle imports. opts.env: WASI environment (VS_HOST, VS_HOST_OPS …);
+  // opts.ops: { family: { verb: (rid, …args) => … } }, each calling this.answer(rid, v) or this.fail(rid, why).
+  constructor(module, opts = {}) {
+    this.module = module; this.env = opts.env || {}; this.ops = opts.ops || {};
+    this.out = opts.out || ((b) => console.log(dec.decode(b)));
+    this.err = opts.err || ((b) => console.error(dec.decode(b)));
+    this.inq = []; this.inBytes = 0; this.closed = false; this.waiters = [];
+    this.buf = new Uint8Array(0); this.mem = null; this.exited = null; this.trap = null;
+  }
+
+  // the program: instantiate and run `_start` (suspending in its reads); resolves with its exit code
+  start() {
+    const self = this, S = (f) => new WebAssembly.Suspending(f);
+    const dv = () => new DataView(self.mem.buffer), u8 = () => new Uint8Array(self.mem.buffer);
+    const environ = Object.entries(this.env).map(([k, v]) => enc.encode(`${k}=${v}\0`));
+    const p1 = {
+      args_sizes_get: (argc, size) => { dv().setUint32(argc, 0, true); dv().setUint32(size, 0, true); return SUCCESS; },
+      args_get: () => SUCCESS,
+      environ_sizes_get: (n, size) => { dv().setUint32(n, environ.length, true);
+        dv().setUint32(size, environ.reduce((a, b) => a + b.length, 0), true); return SUCCESS; },
+      environ_get: (ptrs, bufp) => { let o = bufp; environ.forEach((e, i) => { dv().setUint32(ptrs + 4 * i, o, true); u8().set(e, o); o += e.length; }); return SUCCESS; },
+      // random_get: the platform's entropy, copied in (getRandomValues refuses a view of shared memory) — L14 C3's page-CID salt
+      random_get: (buf, len) => { const r = new Uint8Array(len); crypto.getRandomValues(r); u8().set(r, buf); return SUCCESS; },
+      clock_time_get: (id, _prec, out) => { dv().setBigUint64(out, id === 0 ? BigInt(Date.now()) * 1000000n : BigInt(Math.round(performance.now() * 1e6)), true); return SUCCESS; },
+      fd_close: () => SUCCESS,
+      fd_filestat_get: (fd, buf) => { if (fd > 2) return BADF; u8().fill(0, buf, buf + 64); dv().setUint8(buf + 16, 0); return SUCCESS; },
+      fd_prestat_get: () => BADF,                 // no preopened directory: the program has no file system
+      fd_readdir: () => BADF,
+      fd_pread: () => BADF,                       // the runtime's wasi/pread! import (main's b600a11660): no file to read
+      path_create_directory: () => NOSYS, path_filestat_get: () => NOENT, path_open: () => NOENT,
+      path_remove_directory: () => NOSYS, path_rename: () => NOSYS, path_unlink_file: () => NOENT,
+      fd_write: (fd, iovs, n, nwritten) => {
+        const v = dv(), m = u8(), parts = []; let got = 0;
+        for (let i = 0; i < n; i++) { const p = v.getUint32(iovs + 8 * i, true), len = v.getUint32(iovs + 8 * i + 4, true); parts.push(m.slice(p, p + len)); got += len; }
+        const all = new Uint8Array(got); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
+        if (fd === 1) self.take(all); else if (fd === 2) self.err(all); else return BADF;
+        v.setUint32(nwritten, got, true); return SUCCESS;
+      },
+      fd_read: S(async (fd, iovs, n, nread) => {
+        if (fd !== 0) return BADF;
+        while (self.inBytes === 0 && !self.closed) await new Promise((r) => self.waiters.push(r));
+        const v = dv(), m = u8(); let got = 0;
+        for (let i = 0; i < n; i++) {
+          const p = v.getUint32(iovs + 8 * i, true), len = v.getUint32(iovs + 8 * i + 4, true);
+          got += self.drain(m, p, len);
+        }
+        v.setUint32(nread, got, true); return SUCCESS;
+      }),
+      poll_oneoff: S(async (subs, events, n, nevents) => {
+        let fdSub = -1, clockMs = null;
+        for (let i = 0; i < n; i++) { const s = subs + 48 * i, tag = dv().getUint8(s + 8);
+          if (tag === 1 && dv().getUint32(s + 16, true) === 0) fdSub = i;
+          else if (tag === 0) { const ms = Number(dv().getBigUint64(s + 24, true)) / 1e6; clockMs = clockMs === null ? ms : Math.min(clockMs, ms); } }
+        let ready = fdSub >= 0 && (self.inBytes > 0 || self.closed);
+        if (!ready && (fdSub >= 0 || clockMs !== null)) {
+          await new Promise((resolve) => {
+            let t = null;
+            const done = () => { if (t !== null) clearTimeout(t); resolve(); };
+            if (fdSub >= 0) self.waiters.push(done);
+            if (clockMs !== null && clockMs < 3.6e6) t = setTimeout(done, clockMs);
+          });
+          ready = fdSub >= 0 && (self.inBytes > 0 || self.closed);
+        }
+        const v = dv(); let k = 0;
+        for (let i = 0; i < n; i++) { const s = subs + 48 * i, tag = v.getUint8(s + 8);
+          if ((tag === 1 && i === fdSub && ready) || (tag === 0 && !ready)) { const e = events + 32 * k++;
+            u8().fill(0, e, e + 32); v.setBigUint64(e, v.getBigUint64(s, true), true); v.setUint8(e + 10, tag); } }
+        v.setUint32(nevents, k, true); return SUCCESS;
+      }),
+      proc_exit: (code) => { throw new ProcExit(code); },
+    };
+    const instance = new WebAssembly.Instance(this.module, { wasi_snapshot_preview1: p1 });
+    this.mem = instance.exports.memory;
+    const run = WebAssembly.promising(instance.exports._start);
+    this.exited = run().then(() => 0, (e) => { if (e instanceof ProcExit) return e.code; console.error('vs program trapped:', e && e.stack || e);
+                                              this.trap = String(e && e.message ? e.message : e); return 134; })
+      .finally(() => { this.closed = true; });
+    return this.exited;
+  }
+
+  // ── the program's stdin: JSON lines ──
+  drain(m, p, len) {
+    let got = 0;
+    while (got < len && this.inq.length) {
+      const c = this.inq[0], k = Math.min(len - got, c.length);
+      m.set(c.subarray(0, k), p + got); got += k;
+      if (k === c.length) this.inq.shift(); else this.inq[0] = c.subarray(k);
+    }
+    this.inBytes -= got; return got;
+  }
+  wake() { const w = this.waiters; this.waiters = []; for (const r of w) r(); }
+  deliver(msg) { const b = enc.encode(JSON.stringify(msg) + '\n'); this.inq.push(b); this.inBytes += b.length; this.wake(); }
+  end() { this.closed = true; this.wake(); }
+  answer(rid, v) { if (rid != null) this.deliver({ t: 'ans', r: rid, v }); }
+  fail(rid, e) { if (rid != null) this.deliver({ t: 'ans', r: rid, error: String(e && e.message ? e.message : e) }); }
+
+  // ── the program's stdout: frames to dispatch, every other byte through ──
+  take(bytes) {
+    const b = new Uint8Array(this.buf.length + bytes.length); b.set(this.buf); b.set(bytes, this.buf.length); this.buf = b;
+    for (;;) {
+      const i = indexOf(this.buf, OPEN);
+      if (i < 0) {
+        let keep = 0;
+        for (let k = Math.min(OPEN.length - 1, this.buf.length); k > 0; k--) {
+          let ok = true; for (let j = 0; j < k; j++) if (this.buf[this.buf.length - k + j] !== OPEN[j]) { ok = false; break; }
+          if (ok) { keep = k; break; }
+        }
+        if (this.buf.length > keep) this.out(this.buf.subarray(0, this.buf.length - keep));
+        this.buf = this.buf.slice(this.buf.length - keep); return;
+      }
+      if (i > 0) this.out(this.buf.subarray(0, i));
+      const j = indexOf(this.buf, CLOSE, i + OPEN.length);
+      if (j < 0) { this.buf = this.buf.slice(i); return; }
+      const text = dec.decode(this.buf.subarray(i + OPEN.length, j)); this.buf = this.buf.slice(j + CLOSE.length);
+      try { this.dispatch(JSON.parse(text)); } catch (e) { console.error('vs.host: bad frame:', e); }
+    }
+  }
+  dispatch([rid, family, verb, ...args]) {
+    const f = this.ops[family] && this.ops[family][verb];
+    if (!f) { this.fail(rid, `no op ${family}/${verb}`); return; }
+    try { const r = f(rid, ...args); if (r && typeof r.catch === 'function') r.catch((e) => this.fail(rid, e)); }
+    catch (e) { this.fail(rid, e); }
+  }
+}
+
+// a Response as an op's answer: {status, headers, body} — the body UTF-8 text, or base64 text for enc "b64"
+export async function shape(r, enc) {
+  let body;
+  if (enc === 'b64') { const u = new Uint8Array(await r.arrayBuffer()); let bin = ''; for (const b of u) bin += String.fromCharCode(b); body = btoa(bin); }
+  else body = await r.text();
+  return { status: r.status, headers: Object.fromEntries(r.headers), body };
+}
+
+// the ops every wrapper serves with a platform call of its own: fetch and timer
+export const commonOps = {
+  fetch: {
+    get(rid, url, method, headers, body, enc, cf, benc) {    // cf: the platform's own fetch option, handed over verbatim; benc 'b64': the body is base64 text of the bytes to send
+      return fetch(url, { method, headers, body: body == null ? undefined : benc === 'b64' ? Uint8Array.from(atob(body), (c) => c.charCodeAt(0)) : body, ...(cf != null ? { cf } : {}) })
+        .then(async (r) => this.answer(rid, await shape(r, enc)))
+        .catch((e) => this.fail(rid, e));
+    },
+  },
+  // `timer count`: the waits this program's host answered (L15 C24 — the drivers' proof the loop's waits went through this op)
+  timer: { wait(rid, ms) { setTimeout(() => { this.timerWaits = (this.timerWaits || 0) + 1; this.answer(rid, true); }, ms); },
+           count(rid) { this.answer(rid, this.timerWaits || 0); } },
+};
+
+// a Ring response (the program's `respond` op arguments) as a Response
+export function toResponse(status, headers, body, b64) {
+  const nullBody = status === 101 || status === 204 || status === 205 || status === 304;
+  let payload = null;
+  if (!nullBody) payload = b64 != null ? Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)) : body;
+  return new Response(payload, { status, headers: headers || {} });
+}
+
+// a Request as the program's `http` event: `body` the UTF-8 text of the bytes; bytes that are not UTF-8 text cannot be text,
+// so they go as `body_b64` (base64) with `body` empty — nothing is lost either way
+const strict = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+export async function toEvent(id, request) {
+  const u = new URL(request.url), bytes = ['GET', 'HEAD'].includes(request.method) ? new Uint8Array(0) : new Uint8Array(await request.arrayBuffer());
+  let body = '', body_b64;
+  try { body = strict.decode(bytes); } catch (_) { let bin = ''; for (const b of bytes) bin += String.fromCharCode(b); body_b64 = btoa(bin); }
+  const ev = { t: 'http', id, method: request.method, url: u.pathname + u.search, href: request.url, headers: Object.fromEntries(request.headers), body,
+               remote: request.headers.get('cf-connecting-ip'), cf: request.cf ?? null };   // cf: Cloudflare's request.cf as it is
+  if (body_b64 !== undefined) ev.body_b64 = body_b64;
+  return ev;
+}
+
+// One live program behind a `fetch`: a request becomes an `http` event for it, its `respond` op answers the request. A
+// program that traps or exits is dropped: the requests waiting on it are answered 500 with a body naming why, and the
+// next request starts a fresh one. `make(env, ops)` builds a Program (not started) whose op table includes `ops`.
+// With the binding VS_HOST_DEBUG=1 every response carries `x-instantiations` (programs started) and `x-memory-bytes` (the
+// live program's memory), and a 500 from a trapped program names the trap — the drivers' check surface, off by default.
+export class Live {
+  constructor(make) { this.make = make; this.program = null; this.instantiations = 0; this.nextId = 0; this.turn = Promise.resolve(); }
+  start(env) {
+    const pending = new Map();                                     // this program's requests: id -> the resolver of its Response
+    const p = this.make(env, { http: { respond(rid, id, status, headers, body, b64) {
+      const r = pending.get(id); if (r) { pending.delete(id); r(toResponse(status, headers, body, b64)); } } } });
+    p.pending = pending; this.instantiations++;
+    p.start().then((code) => {
+      if (this.program === p) this.program = null;
+      // the trap's message is the Worker's log (console.error above), not a client's: only under VS_HOST_DEBUG=1 does the 500 body name it
+      const why = !(env && env.VS_HOST_DEBUG === '1') ? 'failed' : p.trap ? `trapped: ${p.trap}` : `exited with code ${code}`;
+      for (const r of pending.values()) r(new Response(`vs program ${why}\n`, { status: 500, headers: { 'content-type': 'text/plain' } }));
+      pending.clear();
+    });
+    return p;
+  }
+  // ONE request inside the program at a time, in arrival order. A platform call (a binding's or a Durable Object's fetch)
+  // belongs to the request whose turn starts it, and workerd cancels it once that request's response is done; the program
+  // answers one event after another, so with two requests in flight the second's call was started in the first's turn and
+  // cancelled with it — MEASURED in local workerd: the chat page's parallel jspi.js / dom.js, one 200, the other "the
+  // Worker's code had hung" 500. The order of delivery is all this changes: the program decides every answer.
+  async fetch(request, env) {
+    const id = ++this.nextId, event = await toEvent(id, request);
+    const before = this.turn; let done; this.turn = new Promise((r) => { done = r; });
+    await before;
+    try { return await this.deliverOne(id, event, env); } finally { done(); }
+  }
+  async deliverOne(id, event, env) {
+    this.program ??= this.start(env);                              // after the await: nothing between choosing the program and delivering to it
+    const p = this.program, response = new Promise((resolve) => p.pending.set(id, resolve));
+    p.deliver(event);
+    const r = await response, out = new Response(r.body, r);
+    if (env && env.VS_HOST_DEBUG === '1') {
+      if (!out.headers.has('x-instantiations')) out.headers.set('x-instantiations', String(this.instantiations));   // a response forwarded from a Durable Object keeps its own
+      if (!out.headers.has('x-memory-bytes')) out.headers.set('x-memory-bytes', String(p.mem.buffer.byteLength));
+    }
+    return out;
+  }
+}
+
+// the ops a Worker or Durable Object serves from its bindings: kv (a KV namespace binding, or the object's own
+// synchronous storage), do (a Durable Object stub's fetch), sql (the object's SQLite storage). Each is ONE platform call.
+//   kv:  get/put/delete/list with `ns` — "" the object's own storage.kv when there is one, else the binding `KV`;
+//        otherwise the binding named `ns`
+//   do:  fetch binding name url method headers body [enc] -> {status headers body}
+//   binding: fetch name url method headers body [enc] [benc] -> {status headers body} (a service or assets binding;
+//        benc "b64": the body is base64 text of the bytes to send)
+//   analytics: write name blobs doubles indexes
+//   sql: exec text params -> [row-object …]
+//   idb: get/put/delete/keys store k [v] — the browser's IndexedDB verbs over the object's own storage (L14 C16)
+export function bindingOps(env, storage) {
+  const kvOf = (ns) => {
+    if (ns === '' && storage && storage.kv) return { sync: storage.kv };
+    const b = env[ns === '' ? 'KV' : ns];
+    if (!b) throw new Error(`no kv binding ${ns || 'KV'}`);
+    return { async: b };
+  };
+  const ops = {
+    kv: {
+      async get(rid, ns, k) { const kv = kvOf(ns); this.answer(rid, kv.sync ? (kv.sync.get(k) ?? null) : await kv.async.get(k)); },
+      async put(rid, ns, k, v, opts) { const kv = kvOf(ns); if (kv.sync) kv.sync.put(k, v); else if (opts && Object.keys(opts).length) await kv.async.put(k, v, opts); else await kv.async.put(k, v); this.answer(rid, true); },
+      async delete(rid, ns, k) { const kv = kvOf(ns); if (kv.sync) kv.sync.delete(k); else await kv.async.delete(k); this.answer(rid, true); },
+      async listx(rid, ns, prefix, limit, cursor) {        // as the namespace answers: a binding's one page, or the object's whole listing
+        const kv = kvOf(ns);
+        if (kv.sync) { this.answer(rid, { keys: [...kv.sync.list({ prefix })].map(([k]) => ({ name: k })) }); return; }   // no pages: {keys} only — vs.cf.kv cuts the page
+        const o = { prefix }; if (limit) o.limit = limit; if (cursor) o.cursor = cursor;
+        const r = await kv.async.list(o);
+        this.answer(rid, { keys: r.keys.map((k) => ({ name: k.name, metadata: k.metadata ?? null })), list_complete: r.list_complete, cursor: r.cursor ?? null });
+      },
+      async list(rid, ns, prefix) {                        // the names under `prefix`, in the namespace's order
+        const kv = kvOf(ns);
+        this.answer(rid, kv.sync ? [...kv.sync.list({ prefix })].map(([k]) => k) : (await kv.async.list({ prefix })).keys.map((k) => k.name));
+      },
+    },
+    do: {
+      async fetch(rid, binding, name, url, method, headers, body, enc) {
+        const ns = env[binding]; if (!ns) throw new Error(`no durable object binding ${binding}`);
+        const r = await ns.get(ns.idFromName(name)).fetch(url, { method, headers, body: body ?? undefined });
+        this.answer(rid, await shape(r, enc));
+      },
+    },
+    analytics: {                                 // an Analytics Engine binding's writeDataPoint
+      write(rid, name, blobs, doubles, indexes) {
+        const b = env[name]; if (!b || typeof b.writeDataPoint !== 'function') throw new Error(`no analytics binding ${name}`);
+        b.writeDataPoint({ blobs, doubles, indexes }); this.answer(rid, true);
+      },
+    },
+    binding: {                                   // a service or assets binding's fetch (env.ASSETS.fetch …)
+      async fetch(rid, name, url, method, headers, body, enc, benc) {   // benc 'b64': the body is base64 text of the bytes to send
+        const b = env[name]; if (!b || typeof b.fetch !== 'function') throw new Error(`no fetcher binding ${name}`);
+        const r = await b.fetch(url, { method, headers, body: body == null ? undefined : benc === 'b64' ? Uint8Array.from(atob(body), (c) => c.charCodeAt(0)) : body });
+        this.answer(rid, await shape(r, enc));
+      },
+    },
+  };
+  if (storage && storage.sql) {
+    ops.sql = { exec(rid, text, params) { this.answer(rid, storage.sql.exec(text, ...(params || [])).toArray()); } };
+  }
+  if (storage && storage.kv) {
+    // idb over the object's own storage (L14 C16): the browser's IndexedDB verbs, a key `store` NUL `key` — one call each
+    const key = (store, k) => store + '\u0000' + k;
+    ops.idb = {
+      get(rid, store, k) { this.answer(rid, storage.kv.get(key(store, k)) ?? null); },
+      put(rid, store, k, v) { storage.kv.put(key(store, k), v); this.answer(rid, null); },
+      delete(rid, store, k) { storage.kv.delete(key(store, k)); this.answer(rid, null); },
+      keys(rid, store) { this.answer(rid, [...storage.kv.list({ prefix: key(store, '') })].map(([k]) => k.slice(store.length + 1))); },
+    };
+  }
+  return ops;
+}
+
+// `this` of an op is the Program: bind a table of ops to it
+export function bindOps(program, table) {
+  const out = {};
+  for (const [fam, verbs] of Object.entries(table)) {
+    out[fam] = {};
+    for (const [verb, f] of Object.entries(verbs)) out[fam][verb] = (...a) => f.apply(program, a);
+  }
+  return out;
+}
+
+// the WASI environment of a program: every string binding (the Worker's [vars] and secrets), whatever the deployment
+// sets in the binding VS_ENV (a JSON object of strings), and the host's announcement
+export function envOf(env, announce) {
+  const strings = {};
+  for (const [k, v] of Object.entries(env || {})) if (typeof v === 'string' && k !== 'VS_ENV') strings[k] = v;   // [vars] and secrets
+  return { ...strings, ...(env && env.VS_ENV ? JSON.parse(env.VS_ENV) : {}), ...announce };
+}

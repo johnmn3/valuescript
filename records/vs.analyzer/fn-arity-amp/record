@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/fn-arity-amp
+source src/vs/analyzer.vs
+span sha256:4cdbb0e09a5744850c39d9d507b707d9f551ed980b110d607414960e87ea2c83 75
+module fn fn.wasm sha256:1aac3b9130d30ea0d56258cd5fdc621aa3c9ce2ae672fbb745978f6daabc2a38 1267 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "&"
+leaf fn 3 "values-equal"
+inline vs.analyzer/fn-params-amp
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

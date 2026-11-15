@@ -1,0 +1,14 @@
+-
+<
+>
+inc
+vs.jit-wasm/-vcount
+vs.jit-wasm/-vempty
+vs.jit-wasm/-vnth
+vs.jit-wasm/-wuni-param-env-compute
+vs.jit-wasm/w5-collect-pairs
+vs.jit.runtime-abi/arity-count
+vs.jit.runtime-abi/arity-nth
+vs.jit.runtime-abi/ir-body
+vs.jit.runtime-abi/param-count
+vs.macros/defn-core

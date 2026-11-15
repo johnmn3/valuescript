@@ -1,0 +1,12 @@
+vs.core/-c2-get3
+vs.core/prog--assoc--3
+vs.core/prog--conj
+vs.core/prog--cons
+vs.core/prog--first
+vs.core/prog--rest
+vs.core/prog--seq
+vs.core/prog-h-hier-set
+vs.core/prog-h-hier-union
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.macros/defn-core

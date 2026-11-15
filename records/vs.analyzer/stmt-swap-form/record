@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/stmt-swap-form
+source src/vs/analyzer.vs
+span sha256:7beb2bd3d102e48e2c6c031ecde2524254c1074ac77212c9e2c8147fda1406ff 756
+module fn fn.wasm sha256:f4f6716fdfee02aa62447d6820305f487ca75f463493f82fdc673ecd68515e84 1162 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "prog-h-state-swap-stmt2"
+leaf fn 3 "prog-h-state-swap-stmt3"
+leaf fn 4 "prog-h-state-swap-stmt4"
+leaf fn 5 "vs.core"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "rt-win-open"
+leaf fn 8 "vs.analyzer/accumulator-1"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "rt-win-q1"
+leaf fn 11 "rt-win-q2"
+leaf fn 12 "vs.analyzer/accumulator-4"
+leaf fn 13 "js-nth"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

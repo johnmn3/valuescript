@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/async-iter-close
+source src/vs/core.vs
+span sha256:3961e5559ce78360752accebdaaf68e13c9d70dd0365151e7effe9b41ec88339 144
+module fn fn.wasm sha256:52d61abb9d42958123955b2a26758fd35f8607c854b54c8e2d552111a173e55f 459 kind=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-atom-peek"
+leaf fn 2 "\x02:it"
+leaf fn 3 "vs.core/rt-passoc"
+leaf fn 4 "vs.core/rt-atom-write!"
+inline vs.core/async-st-put!
+layout none
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

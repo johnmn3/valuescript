@@ -1,0 +1,54 @@
+vs-record 1
+name vs.analyzer/lu-push
+source src/vs/analyzer.vs
+span sha256:b73e415735004de5987d1d5b600f09bfb62e7920ac5f182fe37a15d9e52a89f2 4047
+module fn fn.wasm sha256:678df83d16dfee653f99756e0aab5aacec6e777d0f48f45145ddece20d1effd6 13477 kind=1
+leaf fn 0 "vs.analyzer/lu-has-recur?"
+leaf fn 1 "vs.analyzer/form-set?"
+leaf fn 2 "vs.analyzer/mx-gensym-n"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.analyzer/lu-after"
+leaf fn 7 "vs.analyzer/lu-then"
+leaf fn 8 "form-count"
+leaf fn 9 "greater-than"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.analyzer-scope/sc-lookup"
+leaf fn 12 "recur"
+leaf fn 13 "values-equal"
+leaf fn 14 "vs.analyzer/lu-push-recur"
+leaf fn 15 "do"
+leaf fn 16 "vs.analyzer/lu-push"
+leaf fn 17 "vs.analyzer/reader-accum-new"
+leaf fn 18 "vs.analyzer/reader-accum-push"
+leaf fn 19 "vs.analyzer/make-list"
+leaf fn 20 "if"
+leaf fn 21 "if-not"
+leaf fn 22 "less-than"
+leaf fn 23 "when"
+leaf fn 24 "when-not"
+leaf fn 25 "vs.reader-host/sym"
+leaf fn 26 "cond"
+leaf fn 27 "case"
+leaf fn 28 "let"
+leaf fn 29 "let*"
+leaf fn 30 "js-length"
+leaf fn 31 "vs.analyzer/lu-mentions?"
+leaf fn 32 "if-let"
+leaf fn 33 "if-some"
+leaf fn 34 "when-let"
+leaf fn 35 "when-some"
+inline vs.analyzer/accumulator-1
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/accumulator-4
+inline vs.analyzer/local-head?
+inline vs.analyzer/lu-binds-any?
+inline vs.analyzer/lu-coll?
+inline vs.analyzer/lu-hn
+inline vs.analyzer/lu-sym
+inline vs.analyzer/lu-with-last
+inline vs.analyzer/mx-acc-onto
+inline vs.analyzer/mx-next-n
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

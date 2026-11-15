@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer-scope/nsc-add-def!
+source src/vs/analyzer_scope.vs
+span sha256:fc13a3db66ff2179f898b23173c2ff04325d8675b05dfbf8a7b2f5737a32f91e 130
+module fn fn.wasm sha256:484d7839c1633589305073cb7780b0f216d82244d222ddae53486c26b96fea1e 726 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "vs.analyzer-scope/-nameset-add"
+inline vs.analyzer-scope/-nx
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

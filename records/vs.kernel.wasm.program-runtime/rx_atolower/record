@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/rx_atolower
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:cd2b106f7b97605903ec67c02b965b61e39afdea2bcd8c9a5f81843bb00e416c 138
+module kbody k1.body sha256:a2f9689664a7c7e8a5a3401e35cb31c537b58642c99b671ef617a04f884feed2 23 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "rx:atolower"
+layout kernel
+minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

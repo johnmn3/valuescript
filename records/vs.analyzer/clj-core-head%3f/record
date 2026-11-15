@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/clj-core-head?
+source src/vs/analyzer.vs
+span sha256:1bc38a79cef93f49bfb110e4585630e02ce9cb178ca9122d5bf688ffbd368dd6 400
+module fn fn.wasm sha256:b327b439026083cd426a51942156a0fa6cb4b057be7bf6d31ca9c899c3912fa5 3591 kind=1
+leaf fn 0 "vs.analyzer/mx-core-ns?"
+leaf fn 1 "="
+leaf fn 2 "values-equal"
+leaf fn 3 "not="
+leaf fn 4 "<"
+leaf fn 5 "<="
+leaf fn 6 ">"
+leaf fn 7 ">="
+leaf fn 8 "syntax-quote"
+leaf fn 9 "vs.macros/builtin-macro-name?"
+leaf fn 10 "defmacro"
+leaf fn 11 "locking"
+leaf fn 12 "monitor-enter"
+leaf fn 13 "monitor-exit"
+inline vs.analyzer/core-sync-name?
+inline vs.analyzer/lookup-macro
+inline vs.analyzer/special-form-name?
+layout value collection
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

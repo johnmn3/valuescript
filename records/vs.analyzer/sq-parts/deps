@@ -1,0 +1,12 @@
++
+<
+form-count
+form-nth
+vs.analyzer/accumulator-2
+vs.analyzer/make-list
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/sq-expand
+vs.analyzer/sq-splice?
+vs.macros/defn-core
+vs.reader-host/sym

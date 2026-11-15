@@ -1,0 +1,9 @@
++
+<
+form-nth
+nil?
+scope-form-count
+vs.analyzer-scope/frame-create-form
+vs.analyzer-scope/frame-set-slot-offset
+vs.macros/defn-core
+vs.macros/when-core

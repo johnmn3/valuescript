@@ -1,0 +1,11 @@
++
+>
+vs.core/deref
+vs.core/reset!
+vs.core/rt-nil
+vs.core/rt-num?
+vs.core/rt-vconj
+vs.core/task-next-id!
+vs.core/task-now
+vs.core/task-timers
+vs.macros/defn-core

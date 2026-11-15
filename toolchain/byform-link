@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+# byform-link <chain-work> <stream-dir> — THE BY-FORM BUILDER LINK, the current build's link step
+# (origin: flip lane L3 Phase 2; promoted from the lane's data dir into the toolchain, docs pass 4, 2026-10-24).
+#
+# The chain's link_stream (vs/toolchain/chain) verbatim in tools, order and verdicts, with ONE
+# substitution: the stream comes from the records tree (vs/toolchain/records.py linkstream)
+# instead of merge2 over compile windows. Everything downstream of the stream — drophc, the
+# dropdel/pairlink rounds over the cut, the symtab seal, dropdel --verify, the VALID compile,
+# the unresolved-callees read against vs/.unresolved-callees — is the pair's own machinery,
+# unchanged. Outputs: <chain-work>/byform.{wasm,symtab,names,rec} + byform-link.log there.
+set -uo pipefail
+# the work dir is the link's own (U4.4 (i) B2: no cut step made it before) — made here, and a path that does not resolve
+# stops the link before anything is written (MEASURED: an unmade <work> left WORK empty and the template landed at /)
+mkdir -p "$1" || { echo "byform-link: cannot make $1" >&2; exit 2; }
+WORK="$(cd "$1" && pwd)"; STREAM="$(cd "$2" && pwd)"
+[ -n "$WORK" ] && [ "$WORK" != / ] && [ -n "$STREAM" ] || { echo "byform-link: <work> / <stream> do not resolve" >&2; exit 2; }
+HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; VS="$REPO/vs"
+. "$HERE/price-guard"; price_guard link "$0" "$@"   # THE TWO-TIMES STOP (prices.tsv)
+# (this script lives at <repo>/vs/toolchain/ — the repo root is two ups;
+# a three-up REPO once pointed dropdel at a non-repo and it silently dropped nothing)
+TOOLS=$WORK/tools; mkdir -p $TOOLS $WORK/logs   # logs too: only the retired chain's cut stage made it, and every tool compile writes there
+LOG=$WORK/byform-link.log; : > $LOG
+export PATH=$REPO/node_modules/.bin:/home/hatch/.local/bin:$PATH
+WASMTIME=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+say() { echo "$* ($(TZ=America/New_York date '+%I:%M:%S %p ET'))" >> $LOG; echo "$*"; }
+fatal() { say "FATAL $*"; exit 1; }
+# main's procedure governs (vs/docs/procedure.md): refuse to build on a branch that has
+# not merged main's latest build-procedure change (vs/scripts/check-procedure-current exits 3). VS_PROCEDURE_STALE_OK=1
+# builds a historical commit on purpose; an offline check (UNKNOWN) warns and builds.
+if [ ! -f "$VS/scripts/check-procedure-current" ]; then
+  say "procedure check skipped: not in this export"
+elif [ "${VS_PROCEDURE_STALE_OK:-}" != 1 ]; then
+  bash "$VS/scripts/check-procedure-current" > $WORK/logs/procedure.log 2>&1
+  [ $? = 3 ] && { cat $WORK/logs/procedure.log >&2; fatal "procedure STALE: merge origin/main first (logs/procedure.log)"; }
+fi
+# THE TOOL CACHE (Act 4 T-SHIP-P 1; D4-6, D4-18(c)) by THE TOOL BUILDER (toolchain/tool-pair; D4-21): a tool is the
+# launcher's content-keyed compile (vs-wasm-leg --tool: the tool's source closure, the builder, the core, the launcher,
+# each by sha256 through a stat memo) by the installed pair (D4-59: the bootstrap 3967497266143636 retired), so a second work dir
+# compiles nothing (a landing's new pair recompiles each tool once); copied into this work dir so the run reads its own file.
+. "$(dirname "$0")/tool-pair"
+tool() { local wasm=$TOOLS/$1.wasm c
+  if [ ! -s $wasm ]; then
+    c=$(tool_wasm $1 $WORK/logs/compile-$1.log) && cp "$c" $wasm || fatal "compile $1.vs"
+  fi
+  echo $wasm; }
+run() { local wasm; wasm=$(tool $1) || exit 1; shift; "${WASMTIME[@]}" --dir /::/ $wasm "$@"; }
+# THE DIGEST MEMO (2026-10-28): the VS sha256 tool hashes ~73 KB/s on the session box (MEASURED: 118 s for the 8.6 MB
+# linked module, `sha256sum` 0.03 s), and this script asked it for the same unchanged file's digest more than once. A
+# digest is kept per work dir by path, size, mtime and inode (a rewritten file is a new key): same digests, each once.
+sha() { local key digest memo=$WORK/logs/sha.memo
+  key="$(stat -L -c '%n|%s|%y|%i' "$1" 2>/dev/null)" || fatal "sha256 $1"
+  digest=$(awk -F'\t' -v k="$key" '$1==k{print $2; exit}' $memo 2>/dev/null)
+  if [ -z "$digest" ]; then
+    digest=$(run sha256 "$1" 2>/dev/null | grep -xE '[0-9a-f]{64}') || fatal "sha256 $1"
+    printf '%s\t%s\n' "$key" "$digest" >> $memo
+  fi
+  echo $digest; }
+seal() { local module=$1 dir; dir=$(dirname $1)
+  ( cd $dir && "${WASMTIME[@]}" --dir "$dir::/" $module symtab - > ${module%.wasm}.img ) || return 1
+  run symtab seal $module ${module%.wasm}.img $(sha $module); }
+
+# ── no drophc pass ((A)(ii), 2026-10-31) ──
+# drophc zeroed every record whose modules call h.c0-2 so that "a pair link keeps the template's member". (A)(ii) bakes
+# the template with no vs1 members (bake.vs `stub-template`), so a zeroed record left its name unresolved (the (ii)
+# probe's 49 KEEP). Ruled 15:50 ET (signal 0fa3b72aa): the kept members' h.c sites are served in-wasm by the dispatchers
+# built from the ground rows; "drophc narrows to 'unarmed site' and is deleted once the rest are done". MEASURED with the
+# rest done (claude/mm-act0-a, records of 85ba87e9a less the ruled deletes): every h.c0-2 site of every `link drop-hc`
+# record names a `link ground h.c<k>` row (S2's site classifier a-records-m3/m2b.py over all 34 such records, after
+# to-number-decimal's port (D0-47): 73 h.c sites, 0 unarmed; 19 h.g sites, 0 unarmed), so the narrowed rule drops
+# nothing, and the pass goes.
+# ── THE TEMPLATE, BUILT BY THIS LINK FROM RECORDS (U4.4 (i) B2, D9-19 / D9-20 — the cut step is retired) ──
+# Every link builds the template it links over: the kernel ports assembled from their records (bake-cut's
+# kernel-assemble legs) and bake/assemble in ONE process, into this work dir as template.wasm. It is an
+# intermediate of THIS link only — rebuilt from records every link (no key, no cache, no reuse), never committed or
+# installed, and no step reads a template it did not build: byform-land reads it only when its sha is the one recorded in
+# <work>/template.built at the build. An old cut file left in the work dir is never read. kernel.wasm / runtime.wasm stay the
+# committed import providers (U4.4b Q1(a)). The preflight the retired cut step ran moves here (the bytes layer; the K1 flag).
+toolchain=$VS/src/vs/toolchain
+cmp -s <(sed -n '/^;; ── bytes /,$p' $toolchain/bytes.vs) <(sed -n '/^;; ── bytes /,/^;; ── wasm modules/p' $toolchain/bake.vs | sed '$d' | sed '$d') \
+  || fatal "vs.toolchain.bytes is not bake.vs's byte layer (copy bake.vs's ';; ── bytes' section through jget into bytes.vs)"
+say "preflight: bytes layer EQUAL"
+export KERNEL_KEYSTREAM=${KERNEL_KEYSTREAM:-1}
+say "KERNEL_KEYSTREAM=$KERNEL_KEYSTREAM · kernel.wasm sha $(sha256sum < $VS/src/vs/kernel/wasm/kernel.wasm | cut -c1-16)"
+rm -f $WORK/template.wasm $WORK/template.names $WORK/template.built
+tbegan=$(date +%s)
+trel=.work/byform-link/$(basename "$WORK")-$$
+( cd $VS && bash toolchain/bake-cut $trel/template.wasm $trel/template.manifest.json ) > $WORK/logs/template.log 2>&1 \
+  || fatal "the template (logs/template.log)"
+grep -q '^BAKE-ASSEMBLE: ' $WORK/logs/template.log || fatal "the template: no BAKE-ASSEMBLE line (logs/template.log)"
+mv $VS/$trel/template.wasm $WORK/template.wasm && mv $VS/$trel/template.names $WORK/template.names || fatal "the template: move"
+rm -rf $VS/$trel
+# its sealed symbol-table sidecar (dropdel reads <template>.symtab): sealed here by the link's own symtab tool, as the
+# link seals its output below — the cut's seal (bake.vs `seal`) wrote it before
+seal $WORK/template.wasm >> $LOG 2>&1; [ -s $WORK/template.symtab ] || fatal "the template's seal (template.symtab)"
+echo "$(sha $WORK/template.wasm)" > $WORK/template.built
+say "TEMPLATE: built from records by this link — $(stat -c %s $WORK/template.wasm) B sha $(cut -c1-16 $WORK/template.built) in $(( $(date +%s) - tbegan ))s"
+
+records=$(ls $STREAM/m*.wasm | wc -l); nonempty=$(find $STREAM -name 'm*.wasm' -size +0 | wc -l)
+say "stream: $records modules, $nonempty non-empty"
+
+# ── link_stream's rounds: dropdel -> pairlink -> seal -> dropdel --verify ──
+rm -f $STREAM/dropdel-keep.txt
+for round in 1 2 3; do
+  rm -f $STREAM/dropdel.txt $STREAM/all.wasm $STREAM/all.symtab $STREAM/all.names
+  run dropdel $WORK/template.wasm $STREAM $REPO >> $LOG 2>&1 && [ -f $STREAM/dropdel.txt ] || fatal "dropdel round $round"
+  began=$(date +%s)
+  # THE LINK's policy (model-migration U2.3): `:direct` by default; BYFORM_LINK_POLICY=redef links every call of a stream
+  # def through its table slot (boot.vs $lk_viaslot), over the same records — the probe pair's `:redef` side
+  policy=(); [ "${BYFORM_LINK_POLICY:-direct}" = redef ] && policy=(redef)
+  ( cd $STREAM && timeout 900 "${WASMTIME[@]}" --dir "$STREAM::/" --dir "$WORK::/vs1" $WORK/template.wasm pairlink template.wasm "${policy[@]}" drop dropdel.txt all.rec > out.txt 2> err.txt ); rc=$?
+  echo "pairlink rc=$rc wall=$(( $(date +%s) - began ))s $(grep -E '^(L|D|Z) ' $STREAM/err.txt | tr '\n' ' ')" >> $LOG
+  { [ $rc = 0 ] && [ -s $STREAM/all.wasm ]; } || fatal "pairlink rc=$rc round $round (stream/err.txt)"
+  seal $STREAM/all.wasm >> $LOG 2>&1; grep -q '^SYMTAB-SEAL: ' $LOG && [ -s $STREAM/all.symtab ] || fatal "seal round $round"
+  digests="$(sha $WORK/template.wasm) $(sha $STREAM/all.wasm)" && [ ${#digests} = 129 ] || fatal "digests for dropdel --verify"
+  run dropdel --verify $WORK/template.wasm $STREAM/all.wasm $STREAM $digests >> $LOG 2>&1; verdict=$?
+  say "link round $round: pairlink $(grep -E '^L ' $STREAM/err.txt | head -1) · drop $(grep -cvE '^#' $STREAM/dropdel.txt) · verify rc=$verdict"
+  [ $verdict = 0 ] && break
+  [ $verdict = 3 ] && [ $round -lt 3 ] || fatal "dropdel verify rc=$verdict round $round"
+done
+for x in wasm symtab names rec; do cp $STREAM/all.$x $WORK/byform.$x || fatal "no all.$x"; done
+timeout 600 wasmtime compile -W threads=y -W shared-memory=y -W exceptions=y -o $WORK/byform.cwasm $WORK/byform.wasm > $WORK/logs/byform-valid.log 2>&1 \
+  || fatal "byform INVALID (logs/byform-valid.log)"; rm -f $WORK/byform.cwasm
+say "byform VALID: $(stat -c %s $WORK/byform.wasm) B sha $(sha256sum < $WORK/byform.wasm | cut -c1-16)"
+
+# ── the unresolved-callees read (the chain reports it; strict only under CHAIN_UNRESOLVED=strict) ──
+run unresolved $WORK/byform.wasm $WORK/byform.names $VS/.unresolved-callees > $WORK/logs/byform-unresolved.log 2>&1; urc=$?
+say "unresolved callees rc=$urc: $(tail -1 $WORK/logs/byform-unresolved.log)"
+# ── THE ARM CHECK (D9-32 / D6-112, the link's rot check): every name a site sends BY NAME to a u.f<n> dispatcher (a
+# DIRECT/dispatch-<n> site) that a member of the template could serve must have exactly one kind-6 arm at that n in the
+# builder's own sealed table, or the link FAILS naming each name/arity — the template's bare-alias pass dropping an arm
+# (2ff082634c6f8410: nth/2, get/2, …) is refused here instead of tripping a compile as `X 2 0 1361 nth`
+# (toolchain/unresolved.vs `arms`; ARM-UNSERVED rows, names no member serves, are reported and do not fail) ──
+run unresolved arms $WORK/byform.wasm $WORK/byform.names > $WORK/logs/byform-arms.log 2>&1; arc=$?
+say "arm check rc=$arc: $(tail -1 $WORK/logs/byform-arms.log)"
+[ $arc = 0 ] || { grep -E '^ARM-(MISSING|DOUBLE) ' $WORK/logs/byform-arms.log >&2; fatal "THE ARM CHECK: a name a member serves has no arm (logs/byform-arms.log)"; }
+echo "$STREAM" > $WORK/byform.stream   # byform-land reads the stream this link used (the manifest records it)
+say "BYFORM-LINK DONE"

@@ -1,0 +1,9 @@
+vs.core/-c2-get3
+vs.core/prog--contains?--2
+vs.core/prog-h-ns-db-swap!
+vs.core/prog-h-ns-db-with
+vs.core/rt-map-dissoc
+vs.core/rt-map0
+vs.core/rt-ns-of
+vs.core/rt-passoc
+vs.macros/defn-core

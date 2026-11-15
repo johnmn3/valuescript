@@ -1,0 +1,8 @@
+DROPDEL: template f14cb5b395a8f557 (2228432 B) · member rows 2934 · records 10 · orphans 2934 · source-absent 6 · dropped 5 · kept by the guard 1 -> the drop list dropdel.txt (5 function(s))
+  DROP vs.analyzer-scope/vs-scope-smoke func 6832 body 12 B -> unreachable; callers []
+  DROP vs.analyzer-scope/nsmod-refers func 6936 body 79 B -> unreachable; callers []
+  DROP vs.analyzer/vs-node-fs-for-wit func 7373 body 9 B -> unreachable; callers []
+  DROP vs.analyzer/vs--wt-target func 7449 body 44 B -> unreachable; callers []
+  DROP vs.analyzer/vs--wt-args func 7456 body 44 B -> unreachable; callers []
+  KEEP vs.analyzer-scope/nsmod-wit: a corpus token names it (nsmod-wit)
+rc=0

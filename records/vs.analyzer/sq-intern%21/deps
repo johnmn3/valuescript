@@ -1,0 +1,7 @@
+nil?
+str
+vs.analyzer-scope/nsc-name
+vs.analyzer/mx-intern!
+vs.analyzer/sq-def-name
+vs.macros/defn-core
+vs.macros/or-core

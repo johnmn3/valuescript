@@ -1,0 +1,4 @@
+nil?
+vs.core/vs-next
+vs.core/vs-seq
+vs.macros/defn-core

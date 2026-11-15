@@ -1,0 +1,18 @@
+vs-record 1
+name vs.reader/inst-literal
+source src/vs/reader.vs
+span sha256:16f7eeb0cf7337d36bef22975f27bf37d044f158dcccf01a92d8ff22dcf52e2f 344
+module fn fn.wasm sha256:77ce07b48ea80a5a62137ea56cc3b8a9557d462cc0f43076d6f895bbcf66cf2a 1157 kind=1
+leaf fn 0 "vs.reader/reader-accum-new"
+leaf fn 1 "vs-type"
+leaf fn 2 "vs.reader/reader-accum-push"
+leaf fn 3 "java.util.Date"
+leaf fn 4 "millis"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "less-than"
+leaf fn 7 "str"
+leaf fn 8 "vs.core/rt-int-token"
+leaf fn 9 "vs.reader/__vs-makeMap"
+inline vs.reader/inst-long
+layout value
+minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

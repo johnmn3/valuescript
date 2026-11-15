@@ -1,0 +1,5 @@
+vs.jit-wasm/-wcoff
+vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/wu-fi-d2
+vs.jit.wasm-builder/local-get
+vs.macros/defn-core

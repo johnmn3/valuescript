@@ -1,0 +1,7 @@
+bit-and
+bit-shift-right
+nth
+vs.core/rt-drop-own
+vs.jit.wasm-builder/wasm-buffer-f64-bits
+vs.jit.wasm-builder/wasm-buffer-put-byte
+vs.macros/defn-core

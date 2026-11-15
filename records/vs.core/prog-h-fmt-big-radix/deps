@@ -1,0 +1,14 @@
+*
++
+-
+<
+=
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-char-code
+vs.core/rt-floor-div
+vs.core/rt-scat
+vs.core/rt-seqat
+vs.core/rt-ssub
+vs.core/rt-strlen
+vs.macros/defn-core

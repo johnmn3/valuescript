@@ -1,0 +1,12 @@
++
+=
+vs.core/lazy-seq-named
+vs.core/num-addp
+vs.core/num-gt
+vs.core/num-lt
+vs.core/num-pos?
+vs.core/rt-acclist
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-seq-mark
+vs.macros/defn-core

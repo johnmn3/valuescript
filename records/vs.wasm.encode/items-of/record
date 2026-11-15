@@ -1,0 +1,26 @@
+vs-record 1
+name vs.wasm.encode/items-of
+source src/vs/wasm/encode.vs
+span sha256:4b6e13714c630d65981eae5bc774dfa7fb75a8b172bfc677205a2d2546781200 828
+module fn fn.wasm sha256:c1fe2151c9fb18647302369b4963e20b73cb9aac2ee30e49bab90b5371c74928 2856 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
+leaf fn 1 "vs.form-runtime/formNth"
+leaf fn 2 "vs.compiler-utils/dsl-form?"
+leaf fn 3 "\x01wasm\x00import"
+leaf fn 4 "values-equal"
+leaf fn 5 "\x02:fimp"
+leaf fn 6 "vs.core/rt-kwblk?"
+leaf fn 7 "vs.core/rt-kw-text"
+leaf fn 8 "\x02:memory"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "\x02:mimp"
+leaf fn 11 "\x02:defn"
+leaf fn 12 "\x01wasm\x00defn"
+leaf fn 13 "\x01wasm\x00defn-"
+leaf fn 14 "conj"
+inline vs.wasm.encode/defn?
+inline vs.wasm.encode/fnth
+inline vs.wasm.encode/head
+inline vs.wasm.encode/mem-import?
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

@@ -1,0 +1,5 @@
+nil?
+vs.core/coll-vector-nonstorable
+vs.core/conj-slab-arm
+vs.core/eve-vector-raw
+vs.macros/defn-core

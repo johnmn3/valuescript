@@ -1,0 +1,5 @@
+vs.jit.wasm-numtype/if-else
+vs.jit.wasm-numtype/if-then
+vs.jit.wasm-numtype/infer-type
+vs.jit.wasm-numtype/join2
+vs.macros/defn-core

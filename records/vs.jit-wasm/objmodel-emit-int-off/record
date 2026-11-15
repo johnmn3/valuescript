@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/objmodel-emit-int-off
+source src/vs/jit_wasm.vs
+span sha256:6774c3748dcb96e0c737732bee268e071f5da8bc4dffb82fa5cfee8827ddf7ea 205
+module fn fn.wasm sha256:225ad547fab417b42ec259f542fee573c4c1cb7142741ad2cf9198bac729316a 440 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w6k-emit-int-off"
+inline vs.jit-wasm/call-arg
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

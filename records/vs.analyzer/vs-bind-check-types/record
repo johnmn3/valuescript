@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/vs-bind-check-types
+source src/vs/analyzer.vs
+span sha256:98f86c78ac2a83b38496441e061d804ec3b3bf525f3151e7e26835f12d2b45cc 538
+module fn fn.wasm sha256:d91e7959a1a269ee098c39e2178b037e74c66a5a4082b9c1b5ba31368c1108e0 1567 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/accumulator-concat"
+leaf fn 2 "form-count"
+leaf fn 3 "i32"
+leaf fn 4 "values-equal"
+leaf fn 5 "i64"
+leaf fn 6 "f32"
+leaf fn 7 "f64"
+leaf fn 8 ":require-wasm "
+leaf fn 9 " \xe2\x80\x94 :bind "
+leaf fn 10 ": type "
+leaf fn 11 " is not a scalar (i32 i64 f32 f64); pointers, strings and byte arrays need W6's"
+leaf fn 12 " shared-memory marshaling"
+leaf fn 13 "str"
+leaf fn 14 "vs.reader/reader-error!"
+inline vs.analyzer/vs-compile-error!
+inline vs.analyzer/vs-scalar-type?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

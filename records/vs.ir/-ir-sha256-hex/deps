@@ -1,0 +1,16 @@
++
+<
+>=
+bit-and
+bit-shift-left
+bit-xor
+str
+unsigned-bit-shift-right
+vs.ir/-ir-hb-k
+vs.ir/-ir-hb-w
+vs.ir/-ir-hex4
+vs.ir/-ir-pad-len
+vs.ir/-ir-rotr
+vs.ir/-ir-wrap32
+vs.macros/cond-core
+vs.macros/defn-core

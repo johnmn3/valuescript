@@ -1,0 +1,28 @@
+exact  export/function  alloc — type section: (i32) -> i32
+exact  export/function  count_vowels — type section: (i32) -> i32
+exact  export/function  dealloc — type section: (i32 i32) -> none
+exact  export/function  fib — type section: (i32) -> i64
+exact  export/function  shout — type section: (i32) -> i32
+exact  export/function  sum_bytes — type section: (i32 i32) -> i32
+exact  memory/exported  memory — export section: a memory export
+exact  allocator/alloc-dealloc  alloc, dealloc — exports alloc (i32) -> i32 and dealloc (i32 i32) -> none
+exact  data/string  1048576 — a NUL-terminated string at 1048576: "aeiou"
+exact  data/string  1048657 — a NUL-terminated string at 1048657: "/rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/sys/sync/rwlock/no_threads.rs"
+exact  data/string  1048751 — a NUL-terminated string at 1048751: "/rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/alloc/src/raw_vec/mod.rs"
+exact  data/string  1048832 — a NUL-terminated string at 1048832: "/rust/deps/dlmalloc-0.2.13/src/dlmalloc.rs"
+exact  data/string  1048875 — a NUL-terminated string at 1048875: "src/lib.rs"
+exact  data/string  1048904 — a NUL-terminated string at 1048904: "capacity overflow"
+exact  data/string  1048940 — a NUL-terminated string at 1048940: "0123456789abcdef, ,\n((\n\n)]"
+exact  data/string  1048992 — a NUL-terminated string at 1048992: "00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899[    0x0123456789ABCDEF"
+exact  data/string  1049327 — a NUL-terminated string at 1049327: "tassertion failed: psize >= size + min_overhead"
+exact  data/string  1049392 — a NUL-terminated string at 1049392: "assertion failed: psize <= size + max_overhead"
+exact  data/string  1049456 — a NUL-terminated string at 1049456: "rwlock overflowed read locksQ"
+exact  data/string  1049532 — a NUL-terminated string at 1049532: "rwlock has not been locked for reading"
+inferred  param/c-string  count_vowels param 0 — read a byte at a time in a loop that tests each byte
+exact  signature/i64  fib — an i64 in (i32) -> i64: crosses exactly as a long
+inferred  param/integer  fib param 0 — never a memory address, never passed on: an integer
+inferred  param/c-string  shout param 0 — read a byte at a time in a loop that tests each byte
+inferred  param/ptr-len  sum_bytes params 0,1 — param 0 is read a byte at a time in a loop bounded by param 1
+exact  gap/unrecognized-result  count_vowels — an i32 result no pattern classifies: answered raw
+exact  gap/unrecognized-result  shout — an i32 result no pattern classifies: answered raw
+exact  gap/unrecognized-result  sum_bytes — an i32 result no pattern classifies: answered raw

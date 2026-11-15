@@ -1,0 +1,11 @@
+vs-record 1
+name vs.wasm.encode/shim-names
+source src/vs/wasm/encode.vs
+span sha256:86e6098f62e296da7e6d42c1d26b4ab606b8795f420c1919d086d9c1468b6a55 112
+module fn fn.wasm sha256:579e5a3f44e32305e56167dc59090f19da8cd861139bdc805f99b369f09532a8 586 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "conj"
+leaf fn 3 "vs.core/rt-supersede"
+layout value
+minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

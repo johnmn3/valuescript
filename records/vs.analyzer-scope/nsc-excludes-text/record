@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer-scope/nsc-excludes-text
+source src/vs/analyzer_scope.vs
+span sha256:39204d397019d3a5f2100cd036b3a901f2a0f88f0096c39f8387fa6ac330faa6 589
+module fn fn.wasm sha256:8f6f98de63ff45a08e58ab88eceadb412d6ed70bbe7c1bb7c4c8ca80dcc1e8c6 1728 kind=1
+leaf fn 0 "vs.analyzer-scope/-nx"
+leaf fn 1 "values-equal"
+leaf fn 2 ""
+leaf fn 3 "greater-than"
+leaf fn 4 "subs"
+leaf fn 5 "--vs-exclude/"
+leaf fn 6 " "
+leaf fn 7 "str"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac

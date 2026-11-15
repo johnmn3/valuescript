@@ -1,0 +1,26 @@
+# tl-10a mjs-supersession-ledger — the 19 VSv1 test/vs/*.mjs node:test files
+# (@1b37d45e) → VSv2 disposition. Machine-readable:
+# mjs_file \t verdict \t target \t note
+# verdict ∈ {superseded-by, retired-by-ruling}
+# Every superseded-by target must be a file that exists and passes today.
+# Generated 2026-10-11 by the test-ledger implementing work.
+mjs_file	verdict	target	note
+macro_resolution_test.mjs	superseded-by	vs/test/vs/pkt_d2_defmacro_test.vs + vs/test/vs/macros_by_name_test.vs + vs/test/vs/local_shadows_macro_test.vs	partial coverage (reader report §2.10)
+phase_a_await_emit_test.mjs	superseded-by	vs/test/vs/async_primitives_test.vs	await/emit substrate → async primitives
+phase_b2_sab_resolve_test.mjs	superseded-by	vs/test/vs/vfuture_resolve_test.vs + vs/test/vs/direct_sab_sync_test.vs	SAB resolve state machine → vfuture/direct-SAB tests
+phase_b3_stackless_test.mjs	retired-by-ruling	—	stackless path dropped: the wasm kernel requires shared memory (reader report §2.10)
+phase_b4_cross_thread_subscribers_test.mjs	superseded-by	vs/test/vs/cross_worker_protocol_test.vs	cross-thread subscribers → worker protocol
+phase_b4_waitable_set_test.mjs	superseded-by	vs/test/vs/cross_worker_protocol_test.vs + vs/test/vs/future_primitives_test.vs	waitable sets → worker protocol + futures
+phase_b5_cross_thread_test.mjs	superseded-by	vs/test/vs/cross_worker_protocol_test.vs	cross-thread → worker protocol
+phase_b5_stream_test.mjs	superseded-by	vs/test/vs/cross_worker_protocol_test.vs + vs/test/vs/async_primitives_test.vs	streams → worker protocol + async
+stackless_cf_boot_test.mjs	retired-by-ruling	—	feature dropped: no stackless path; wasm kernel requires shared memory (reader report §2.10)
+vfuture_sab_b1_test.mjs	superseded-by	vs/test/vs/vfuture_resolve_test.vs	vfuture SAB → vfuture resolve
+w10_guest_test.mjs	superseded-by	vs/test/vs/wasm_interop_test.vs	W10 :require-wasm analyzer test → wasm interop
+w5_macro_test.mjs	superseded-by	vs/test/vs/wasm_interop_test.vs	W5 :require-wasm analyzer test → wasm interop
+w5_runtime_test.mjs	superseded-by	vs/test/vs/wasm_interop_test.vs	W5 runtime → wasm interop
+w6_macro_test.mjs	superseded-by	vs/test/vs/wasm_interop_test.vs	W6 :require-wasm analyzer test → wasm interop
+w6_memory_test.mjs	superseded-by	vs/test/vs/wasm_interop_test.vs	W6 memory → wasm interop
+w7_macro_test.mjs	superseded-by	vs/test/vs/wasm_interop_test.vs	W7 :require-wasm analyzer test → wasm interop
+w7_parser_test.mjs	superseded-by	vs/test/vs/wasm_interop_test.vs	W7 parser → wasm interop
+w8_macro_test.mjs	superseded-by	vs/test/vs/wasm_interop_test.vs	W8 :require-wasm analyzer test → wasm interop
+wasm/interop/vswat_runner.mjs	retired-by-ruling	—	runner harness, not a test: superseded by `vs test` itself (the .mjs node:test runner has no VSv2 equivalent)

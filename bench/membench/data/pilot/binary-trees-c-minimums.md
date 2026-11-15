@@ -1,0 +1,3 @@
+| workload | language | variant | minimum (MiB) | largest failing (MiB) | records |
+|---|---|---|---|---|---|
+| binary-trees | c | rules-faithful | 257.00 | 256.00 | binary-trees-c-4303c246-nom01, binary-trees-c-4303c246-min02, binary-trees-c-4303c246-min03, binary-trees-c-4303c246-min04, binary-trees-c-4303c246-min05, binary-trees-c-4303c246-min06, binary-trees-c-4303c246-min07, binary-trees-c-4303c246-min08, binary-trees-c-4303c246-min09, binary-trees-c-4303c246-min10, binary-trees-c-4303c246-min11, binary-trees-c-4303c246-min12, binary-trees-c-4303c246-cfm13, binary-trees-c-4303c246-cfm14, binary-trees-c-4303c246-cfm15 |

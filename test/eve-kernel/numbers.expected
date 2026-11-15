@@ -1,0 +1,13 @@
+[(not= 1 2) (not= 1 1) (not= 1 1.0) (not= [1] [1]) (not= "a" "a") (not= nil false) (not= :a :b)] => d3ff8f72066d71d98c03490a1f3896c062ddc3aa2eee962e5f158ef49a65b3cf 2
+[(int 5) (int -7.9) (int 2147483647) (int \a) (int 3.99) (int -2147483648)] => 3c603d81fce958728156bbaad93b3a34765c58425be0464d64c6f69cf0e6b73c 2
+[(unchecked-int 4294967297) (unchecked-int -1) (unchecked-int 2147483648) (unchecked-int 3.7) (unchecked-int \b) (unchecked-int 9223372036854775807)] => 827d8dca2a1116062338c08fdb9234ce5ffbb0ee1187a750d99e3ffe4232be6a 2
+[(unchecked-long 5) (unchecked-long 2.9) (unchecked-long -2.9) (unchecked-long 9223372036854775807)] => 8ca62d494364ddc90b864dc0551edc72eb025ea846d60113a9350d3c64c941ca 2
+[(unchecked-byte 127) (unchecked-byte 128) (unchecked-byte 255) (unchecked-byte -129) (unchecked-byte 300) (unchecked-byte 0)] => 8e1b60ea30f0b7d5f83c36dd70f712f71c3bb12cb24d2bcc228a4431c66efe99 2
+[(unchecked-multiply-int 65536 65536) (unchecked-multiply-int 3 -7) (unchecked-multiply-int 2147483647 2) (unchecked-multiply-int 46341 46341)] => f53f11b60006cf3f5ee1d1804190a8806b4b63b82f7a11c840a6048c32bf27ac 2
+[(min 1 2) (min 3 -1) (max 1 2) (max -5 -3) (min 1.5 2) (max 1 2.5) (min 2 2.0) (max 2 2.0) (max 0.0 -0.0) (min 0.0 -0.0)] => d1b6b550c280a77440ed3b68eaa3b3fad6533e06c7c1e7b0988092bbe75d5757 2
+[(double 3) (double 2.5) (double -1) (double 9007199254740993)] => bd655040b53024917d411c0ddeea2bfde93cea9712c52d68088d863a269a14c2 2
+[(parse-long "123") (parse-long "-45") (parse-long "+7") (parse-long "1.5") (parse-long "") (parse-long "9223372036854775807") (parse-long "9223372036854775808") (parse-long " 5") (parse-long "12a") (parse-long "-")] => d224a25f65d078bda069a1fbd68da190893442f1809ffcb6cbc31d0b53266f3f 2
+[(+ 1 2 3) (+ 1 2 3 4) (+ 1 2 3 4 5) (+ 1 2.5 3 4) (* 2 3 4) (* 2 3 4 5) (* 2 3 4.5)] => 5d80b6445185d31b7595e1834feeee91b4d26009af18ffce46fdae33833b6db2 2
+[(bit-or 1 2 4) (bit-or 1 2 4 8) (bit-or 1 2 4 8 16) (bit-or 1 2 4 8 16 32)] => b3c26f3c1c28a247a4854b18691f66af474a635cfcc18e0b8734ad5364155da1 2
+[(int? 5) (int? 5.0) (int? nil) (int? 9223372036854775807) (int? "5")] => 8260863498956f7f1d58c302ee0587e3319af997f8e119ada75c4ac427e30eaf 2
+[(compare 1 2) (compare 2.5 1) (compare "a" "b") (compare "b" "a") (compare "abc" "ab") (compare :a :b) (compare :b/c :a) (compare nil 1) (compare [1 2] [1 3]) (compare [2] [1 1]) (compare false true) (compare \a \b)] => 58a2e90276996a263988c048f079b16bb6dbd5080bb71e5838f499a2307c9429 2

@@ -1,0 +1,12 @@
+<
+>
+conj
+count
+inc
+nth
+vs.core/rt-supersede
+vs.macros/defn-core
+vs.wasm.encode/conj-all
+vs.wasm.encode/fnth
+vs.wasm.encode/import-sym
+vs.wasm.encode/items-of

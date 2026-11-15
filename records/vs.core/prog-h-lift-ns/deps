@@ -1,0 +1,14 @@
+=
+not
+vs.core/-c2-nth2
+vs.core/prog--conj
+vs.core/prog--first
+vs.core/prog--namespace--1
+vs.core/prog--next
+vs.core/prog--seq
+vs.core/prog-h-strip-ns
+vs.core/rt-kw?
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-sym?
+vs.macros/defn-core

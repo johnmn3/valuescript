@@ -1,0 +1,11 @@
++
+<
+=
+vs.analyzer-scope/-FORM-SET-TK
+vs.analyzer-scope/-slotset-has?
+vs.analyzer-scope/frame-count
+vs.analyzer-scope/frame-create
+vs.analyzer-scope/frame-set-slot-int
+vs.analyzer-scope/frame-slot-int
+vs.macros/defn-core
+vs.macros/when-core

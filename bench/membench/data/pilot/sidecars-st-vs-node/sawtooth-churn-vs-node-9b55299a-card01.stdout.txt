@@ -1,0 +1,7 @@
+node --no-warnings --experimental-wasm-exnref mesh.mjs sawtooth-churn.wasm --serial --
+
+
+--------------------------------------------------------------------------------
+
+
+vs-mesh: crash: the serial program failed: unreachable

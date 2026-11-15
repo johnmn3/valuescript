@@ -1,0 +1,23 @@
+vs-record 1
+name vs.wasm.encode/sleb-dec!
+source src/vs/wasm/encode.vs
+span sha256:9c65ba0a9784ca5c6086d3923f9b58671a288fe7071f6dc52a1c430eee1df440 833
+module fn fn.wasm sha256:c68e5cead1c4752e2fa73495a286f63ee1eb373c46f9cf9e53b15ecf7266d595 2575 kind=1
+leaf fn 0 "vs.core/rt-str-byte-at"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.wasm.encode/dec-limbs"
+leaf fn 3 "vs.compiler-utils/form-count"
+leaf fn 4 "vs.compiler-utils/acc"
+leaf fn 5 "vs.compiler-utils/acc-list"
+leaf fn 6 "vs.compiler-utils/dsl-list2"
+leaf fn 7 "vs.compiler-utils/form-nth"
+leaf fn 8 "vs.compiler-utils/acc+"
+leaf fn 9 "greater-than"
+leaf fn 10 "vs.wasm.encode/limbs-inc"
+leaf fn 11 "vs.wasm.encode/limbs-zero?"
+leaf fn 12 "vs.wasm.encode/limbs-one?"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-byte"
+inline vs.wasm.encode/b!
+inline vs.wasm.encode/limbs-divmod
+layout value
+minter 4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96 cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0

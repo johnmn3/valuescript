@@ -1,0 +1,7 @@
+vs.core/prog--try-runtime
+vs.core/prog-h-tbox-drop!
+vs.core/rt-bind-pop
+vs.core/rt-bind-push
+vs.core/rt-call0
+vs.core/rt-nil
+vs.macros/defn-core

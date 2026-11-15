@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit-wasm/w9e-arity-walk
+source src/vs/jit_wasm.vs
+span sha256:bc9aabdad07642aafadd297267daf76bd882dbce5b906ad5c047cd012e9c46aa 358
+module fn fn.wasm sha256:f0d30b536a06871c7e43ffd0dc5b7bddf8db679ec95aa40236f08f0ebe23158a 2681 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "fn"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "slot"
+leaf fn 6 "args"
+leaf fn 7 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 8 "vs.jit-wasm/w9e-arity-fields"
+inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-type-key
+inline vs.jit-wasm/w7i-self-local?
+inline vs.jit-wasm/w9e-none?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/js-module-refusal
+source src/vs/analyzer.vs
+span sha256:f1daa711a346e5805c55e404b1247f73270d4ffe9097df482c2c206a9ed1c178 453
+module fn fn.wasm sha256:64c56495a6eac0b184e043b1370875702c2f35784957efa4846b70f6868c34d1 976 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-js-modules"
+leaf fn 1 "vs.analyzer-scope/nsc-name"
+leaf fn 2 "vs."
+leaf fn 3 "vs.analyzer-scope/nsmod-count"
+leaf fn 4 "greater-than"
+leaf fn 5 "java.lang.UnsupportedOperationException"
+leaf fn 6 "No JavaScript host on this runtime: "
+leaf fn 7 "vs.analyzer-scope/nsmod-at"
+leaf fn 8 "vs.analyzer-scope/nsmod-ns"
+leaf fn 9 " (vs/docs/architecture.md)"
+leaf fn 10 "str"
+leaf fn 11 "vs.analyzer/ns-op-throw"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

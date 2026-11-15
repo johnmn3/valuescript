@@ -1,0 +1,6 @@
+=
+vs.jit-wasm/-u5-callee-off-name
+vs.jit-wasm/-wsrn
+vs.jit-wasm/ir-get
+vs.jit-wasm/wasm-intern-str
+vs.macros/defn-core

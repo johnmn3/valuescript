@@ -1,0 +1,6 @@
+nil?
+vs.analyzer/literal-dup-node
+vs.analyzer/lu-literal-form
+vs.analyzer/vs-analyze
+vs.analyzer/vs-analyze-map0
+vs.macros/defn-core

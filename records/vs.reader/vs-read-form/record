@@ -1,0 +1,36 @@
+vs-record 1
+name vs.reader/vs-read-form
+source src/vs/reader.vs
+span sha256:cae590c4bebeadf03428c013b6b00c1f678d5004b88de2312f0f97eb9ddd7d3a 2304
+module fn fn.wasm sha256:66b91705877963a72113cf832f60fde2b5c4cdf8b1b37d8d4091087ad720b0fa 5505 kind=1
+leaf fn 0 "vs.reader/vs-skip-whitespace"
+leaf fn 1 "vs.reader/cursor-at-end?"
+leaf fn 2 "vs.reader/eof-sentinel"
+leaf fn 3 "vs.reader/cursor-peek-byte"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.reader/cursor-loc"
+leaf fn 6 "vs.reader/vs-read-list"
+leaf fn 7 "vs.reader/vs-read-vector"
+leaf fn 8 "vs.reader/vs-read-map"
+leaf fn 9 "vs.reader/vs-read-string-token"
+leaf fn 10 "vs.reader/vs-read-keyword"
+leaf fn 11 "vs.reader/vs-read-char"
+leaf fn 12 "vs.reader/vs-read-dispatch"
+leaf fn 13 "vs.reader/vs-read-quote"
+leaf fn 14 "vs.reader/vs-read-syntax-quote"
+leaf fn 15 "vs.reader/vs-read-unquote"
+leaf fn 16 "vs.reader/vs-read-deref"
+leaf fn 17 "vs.reader/vs-read-meta"
+leaf fn 18 "greater-or-equal"
+leaf fn 19 "less-or-equal"
+leaf fn 20 "vs.reader/cursor-pos"
+leaf fn 21 "vs.reader/vs-read-number"
+leaf fn 22 "vs.reader/vs-number-whole"
+leaf fn 23 "vs.reader/vs-read-symbol"
+leaf fn 24 "Unmatched delimiter: "
+leaf fn 25 "vs.reader/cursor-peek"
+leaf fn 26 "str"
+leaf fn 27 "vs.reader/reader-error!"
+leaf fn 28 "vs.reader/attach-loc"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

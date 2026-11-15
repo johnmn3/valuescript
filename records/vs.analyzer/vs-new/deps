@@ -1,0 +1,14 @@
+form-nth
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/host-new
+vs.analyzer/java-call-node
+vs.analyzer/java-class-symbol
+vs.analyzer/leg-class
+vs.analyzer/leg-new
+vs.analyzer/vs-analyze
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

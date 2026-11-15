@@ -1,0 +1,16 @@
++
+deref
+form-count
+nil?
+reset!
+substring-from
+vs.analyzer/make-list
+vs.analyzer/mx-acc-from
+vs.analyzer/mx-args2
+vs.analyzer/mx-special-macro?
+vs.analyzer/mx-table
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/special-form-name?
+vs.analyzer/str-last-slash
+vs.macros/defn-core

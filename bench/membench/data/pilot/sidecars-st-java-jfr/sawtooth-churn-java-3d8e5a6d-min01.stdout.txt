@@ -1,0 +1,16 @@
+java -Xlog:jfr+startup=off -XX:StartFlightRecording=duration=600s,filename=/home/john/membench-stage/jfr-out/gc-%p.jfr SawtoothChurn
+
+
+--------------------------------------------------------------------------------
+
+
+round 0 retained 37572 words 440268 checksum cf4aa5d7
+round 1 retained 37330 words 433774 checksum 0006005b
+round 2 retained 37422 words 434708 checksum 73508d96
+round 3 retained 37542 words 445846 checksum 4ad30874
+round 4 retained 37536 words 438571 checksum ea018c98
+round 5 retained 37615 words 437763 checksum dfcbcd30
+round 6 retained 37482 words 443309 checksum 4bb126ed
+round 7 retained 37776 words 440538 checksum a3e632c8
+round 8 retained 37445 words 435310 checksum c7ae4dca
+round 9 retained 37271 words 434369 checksum f2face15

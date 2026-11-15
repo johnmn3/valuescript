@@ -1,0 +1,7 @@
+vs.core/lazy-cell
+vs.core/lazy-seq*
+vs.core/prog--mapcat--2
+vs.core/rt-call1
+vs.core/rt-nil
+vs.core/rt-truthy?
+vs.macros/defn-core

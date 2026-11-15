@@ -1,0 +1,5 @@
+vs.jit-wasm/w5-emit-local-decls
+vs.jit-wasm/wasm-buffer-length
+vs.jit-wasm/wuni-reserve5
+vs.jit.wasm-builder/wasm-buffer-byte
+vs.macros/defn-core

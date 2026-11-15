@@ -1,0 +1,3 @@
+vs.jit-wasm/w6-emit-value
+vs.jit.wasm-builder/wasm-buffer-drop
+vs.macros/defn-core

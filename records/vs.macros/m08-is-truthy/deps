@@ -1,0 +1,8 @@
+vs.macros/-list3
+vs.macros/-list4
+vs.macros/-sym
+vs.macros/-truthy?
+vs.macros/defn-core
+vs.macros/m08-pr-str
+vs.macros/m08-quote
+vs.macros/m08-report

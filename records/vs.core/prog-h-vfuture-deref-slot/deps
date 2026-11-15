@@ -1,0 +1,14 @@
+=
+vs.core/prog-h-future-execution-exception
+vs.core/prog-h-slot-settled?
+vs.core/prog-h-throwable
+vs.core/prog-h-vfuture-cell
+vs.core/prog-h-vfuture-read
+vs.core/prog-h-vfuture-slot-await
+vs.core/prog-h-vfuture-slot-claim
+vs.core/prog-h-vfuture-slot-poll
+vs.core/prog-h-vfuture-slot-result
+vs.core/prog-h-vfuture-status
+vs.core/rt-atom-write!
+vs.macros/defn-core
+vs.macros/or-core

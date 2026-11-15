@@ -1,0 +1,11 @@
+=
+not
+vs.jit-wasm/body-has-coll
+vs.jit-wasm/body-has-value-self-ref
+vs.jit-wasm/closed-count
+vs.jit-wasm/ir-params-nil?
+vs.jit-wasm/ir-variadic?
+vs.jit-wasm/self-call-arity-ok
+vs.jit-wasm/w4-params-dense?
+vs.macros/and-core
+vs.macros/defn-core

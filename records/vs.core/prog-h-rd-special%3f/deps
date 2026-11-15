@@ -1,0 +1,5 @@
+not
+vs.core/rt-nil?
+vs.core/rt-str-find
+vs.core/rt-str?
+vs.macros/defn-core

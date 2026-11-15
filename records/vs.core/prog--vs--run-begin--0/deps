@@ -1,0 +1,5 @@
+vs.core/rt-hold-reset
+vs.core/rt-mesh-hold
+vs.core/rt-nil
+vs.core/rt-take
+vs.macros/defn-core

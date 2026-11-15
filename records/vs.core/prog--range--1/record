@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/prog--range--1
+source src/vs/core.vs
+span sha256:f6b4f88f56aa8ae8daf69d5a035204636ae421c01586d4de83ad1e0a142ff3e3 151
+module fn fn.wasm sha256:b0cbdcd927fd20c50bea05e35e83c67d7440b119821bcd0215e7b1ab2848f889 632 kind=1
+leaf fn 0 "vs.core/prog-h-range-long"
+leaf fn 1 "vs.core/rt-nkind"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-num"
+leaf fn 4 "vs.core/prog-h-coll-range"
+leaf fn 5 "vs.core/num-cast"
+leaf fn 6 "vs.core/num-range"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

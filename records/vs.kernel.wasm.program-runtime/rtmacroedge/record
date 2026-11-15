@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/rtmacroedge
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:ee487fda141c3e30e2387336c9ad758d7f875460b412738652a2dbf9aa956423 321
+module kbody k1.body sha256:afd3f3b7a17769ccb6e886d2c100de1923870f315d350e345b9cfc4738a676dc 35 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.analyzer/rt-macro-edge"
+layout kernel
+minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/prog-h-fxseq
+source src/vs/core.vs
+span sha256:d8085c296a2bd6124792122e757691151b37d80e8966a3cca5a1f5110989d5c1 257
+module fn fn.wasm sha256:80712073e3caa1dc0240af289fa193fb1718e3f79905f7dc91a8d3b1f49d044e 647 kind=1
+leaf fn 0 "vs.core/rt-accnew"
+leaf fn 1 "vs.core/prog-h-fxrb"
+leaf fn 2 "vs.core/rt-call1"
+leaf fn 3 "vs.core/prog-h-fxpull"
+leaf fn 4 "vs.core/rt-hof-len"
+leaf fn 5 "vs.core/rt-list0"
+leaf fn 6 "vs.core/rt-accpush"
+leaf fn 7 "vs.core/prog-h-lzxf"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

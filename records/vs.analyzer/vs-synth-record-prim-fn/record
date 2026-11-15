@@ -1,0 +1,47 @@
+vs-record 1
+name vs.analyzer/vs-synth-record-prim-fn
+source src/vs/analyzer.vs
+span sha256:93b165515ce38efc00a88aa5f3677028c10f3da6a85ad985062c0b295e064951 4392
+module fn fn.wasm sha256:0623293219a74ad1c20c8979836a7d20e5a42317a6cb954699bdc439ef010f76 3637 kind=1
+leaf fn 0 "vs.analyzer/wit-params"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "a"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/accumulator-push"
+leaf fn 6 "_inst"
+leaf fn 7 "_mem"
+leaf fn 8 "vs.analyzer/wit-param-specs"
+leaf fn 9 "wasm-memory-of"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "js-nth"
+leaf fn 12 "vs.analyzer/wit-kind"
+leaf fn 13 "prim"
+leaf fn 14 "values-equal"
+leaf fn 15 "record"
+leaf fn 16 "_p"
+leaf fn 17 "vs.analyzer/wit-layout"
+leaf fn 18 "vs.analyzer/wit-fields"
+leaf fn 19 "vs.analyzer/wit-type"
+leaf fn 20 "vs.analyzer/vs-prim-write-fn"
+leaf fn 21 "get"
+leaf fn 22 ":"
+leaf fn 23 "vs.analyzer/wit-name"
+leaf fn 24 "vs.analyzer/accumulator-3"
+leaf fn 25 "vs.analyzer/wit-offset"
+leaf fn 26 "+"
+leaf fn 27 "_w"
+leaf fn 28 "vs.analyzer/accumulator-4"
+leaf fn 29 "vs.analyzer/wit-total-size"
+leaf fn 30 "vs.analyzer/wit-result-spec"
+leaf fn 31 "_outPtr"
+leaf fn 32 "_"
+leaf fn 33 "wasm-call"
+leaf fn 34 "vs.analyzer/__vs-jsConcat"
+leaf fn 35 "vs.analyzer/vs-prim-read-fn"
+leaf fn 36 "vs.analyzer/vs-kw-map"
+leaf fn 37 "let"
+leaf fn 38 "defn"
+inline vs.analyzer/vs-kw
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

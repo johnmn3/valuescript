@@ -1,0 +1,19 @@
+vs-record 1
+name vs.core/lazy-force
+source src/vs/core.vs
+span sha256:ef4016b6a45c8a77f8cfd0320666a5afb2fba9d477889ac947c112b448a9110d 736
+module fn fn.wasm sha256:1db7b55fe1b2ae9b57ebe7b5bed9898360c391a4cfc198d518a55a820d9fe684 1236 kind=1
+leaf fn 0 "vs.core/rt-epoch-pin"
+leaf fn 1 "vs.core/rt-atom-peek"
+leaf fn 2 "vs.core/rt-seqat"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/lazy-unpin"
+leaf fn 5 "vs.core/rt-thread-id"
+leaf fn 6 "js/kr.runtime_cas_BANG"
+leaf fn 7 "vs.core/lazy-run"
+leaf fn 8 "java.lang.IllegalStateException"
+leaf fn 9 "lazy seq: its thunk forced its own seq while realizing it"
+leaf fn 10 "vs.core/prog-h-throwable"
+leaf fn 11 "throw-error"
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

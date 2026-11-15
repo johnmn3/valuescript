@@ -1,0 +1,64 @@
+vs-record 1
+name vs.wasm.backend/d-emit-call-node
+source src/vs/wasm/backend.vs
+span sha256:e38e04132306d0f8e41a26804b9aa7ed8f533aeb269f8613a866ef90c840e14e 2296
+module fn fn.wasm sha256:0d8931ccf49d2134300428c0f48d47e5c70eafde76786d2ec5fb5a3b006863bc 8105 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "form-count"
+leaf fn 3 "js-length"
+leaf fn 4 "polymorphic-count"
+leaf fn 5 "scope-form-count"
+leaf fn 6 "vs.jit-wasm/host-call-abi"
+leaf fn 7 "vs.jit-wasm/uni-flag"
+leaf fn 8 "vs.jit-wasm/slabform-fi"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "vs.wasm.backend/d-host-operand-c"
+leaf fn 11 "\x01wasm\x00if"
+leaf fn 12 "\x02:-"
+leaf fn 13 "\x02:i32"
+leaf fn 14 "vs.compiler-utils/dsl-list1"
+leaf fn 15 "vs.wasm.backend/callee"
+leaf fn 16 "vs.compiler-utils/dsl-list*"
+leaf fn 17 "\x01wasm\x00i32-load"
+leaf fn 18 "vs.compiler-utils/dsl-list2"
+leaf fn 19 "\x02:offset"
+leaf fn 20 "vs.compiler-utils/dsl-list4"
+leaf fn 21 "vs.jit-wasm/callee-off"
+leaf fn 22 "vs.jit-wasm/wu-fi-d1"
+leaf fn 23 "vs.compiler-utils/form-conj"
+leaf fn 24 "vs.wasm.backend/unbox-int-form"
+leaf fn 25 "vs.compiler-utils/dsl-list6"
+leaf fn 26 "vs.compiler-utils/pair"
+leaf fn 27 "ir-type-key"
+leaf fn 28 "get-type-name"
+leaf fn 29 "vs.jit-wasm/host-abi"
+leaf fn 30 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
+leaf fn 31 "ir-lit-int"
+leaf fn 32 "ir-lit-kind"
+leaf fn 33 "\x01wasm\x00>=u"
+leaf fn 34 "\x01wasm\x00*"
+leaf fn 35 "\x01wasm\x00memory-size"
+leaf fn 36 "less-than"
+leaf fn 37 "\x01wasm\x00bit-xor"
+leaf fn 38 "vs.compiler-utils/dsl-list3"
+leaf fn 39 "ir-if-test"
+leaf fn 40 "ir-if-then"
+leaf fn 41 "ir-if-else"
+leaf fn 42 "ir-call-fn"
+leaf fn 43 "ir-set-bang-target"
+leaf fn 44 "ir-set-bang-val"
+leaf fn 45 "ir-body"
+leaf fn 46 "vs.wasm.backend/host-type"
+leaf fn 47 "lookup-value"
+leaf fn 48 "ir-call-argc"
+leaf fn 49 "param-count"
+leaf fn 50 "vs.wasm.backend/d-emit-call-node-idx"
+inline vs.wasm.backend/call-fi
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-host-operand
+inline vs.wasm.backend/dcall-form
+inline vs.wasm.backend/ld32
+inline vs.wasm.backend/slab-guard-form
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

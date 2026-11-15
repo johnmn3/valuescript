@@ -1,0 +1,33 @@
+vs-record 1
+name vs.macros/condp-body
+source src/vs/macros.vs
+span sha256:5a9d77b339a1f1d15b0736879aa1c79d67d1405a0dc5872e64d385dd18947728 609
+module fn fn.wasm sha256:97fec4f7893f54731aa1dc2c7e9a23c9e0efcc28a740bc75da57063690657406 5284 kind=1
+leaf fn 0 "vs.macros/no-match-throw"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "less-than"
+leaf fn 4 ">>"
+leaf fn 5 "vs.macros/kw-named?"
+leaf fn 6 "condp_p__"
+leaf fn 7 "str"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "let"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.form-runtime/isVector"
+leaf fn 13 "vs.form-runtime/isList"
+leaf fn 14 "vs.form-runtime/formCount"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 17 "if"
+leaf fn 18 "vs.macros/condp-body"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec2
+inline vs.macros/tmp-sym
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

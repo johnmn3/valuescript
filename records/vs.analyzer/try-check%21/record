@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/try-check!
+source src/vs/analyzer.vs
+span sha256:8f70acb3a95350711ba29904519575e4e216b64f0c1477c2e309dfc6852b6adf 623
+module fn fn.wasm sha256:5eb3e869074db7f45d39da5a11e50d462adb31e3eaf124711f7bf9830380eb20 2560 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "greater-than"
+leaf fn 3 "catch"
+leaf fn 4 "values-equal"
+leaf fn 5 "finally"
+leaf fn 6 "finally clause must be last in try expression"
+leaf fn 7 "vs.reader/reader-error!"
+leaf fn 8 "vs.analyzer/try-default-catch?"
+leaf fn 9 "Only catch or finally clause can follow catch in try expression"
+inline vs.analyzer/try-op
+inline vs.analyzer/vs-compile-error!
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

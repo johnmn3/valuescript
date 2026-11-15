@@ -1,0 +1,13 @@
+=
+>=
+bit-and
+vs.jit-wasm/-wcoff
+vs.jit-wasm/call-arg
+vs.jit-wasm/ir-call-argc
+vs.jit-wasm/ir-lit-int
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/uni-callee-name
+vs.jit-wasm/w5-lit-i32?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

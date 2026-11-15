@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/lu-use-recur
+source src/vs/analyzer.vs
+span sha256:64995de760245d098ebc42ddfb89ef0657813607b69277264e934bdc725a8140 702
+module fn fn.wasm sha256:21432a83b587019f303c8da8716b74cf28e0784d7a134f9855735e0268588ce7 6293 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/lu-use"
+leaf fn 3 "values-equal"
+leaf fn 4 "greater-than"
+leaf fn 5 "assoc"
+leaf fn 6 "conj"
+leaf fn 7 "dissoc"
+leaf fn 8 "disj"
+leaf fn 9 "pop"
+leaf fn 10 "vs.analyzer-scope/sc-lookup"
+leaf fn 11 "identity"
+leaf fn 12 "vs.analyzer/lu-mentions?"
+inline vs.analyzer/local-head?
+inline vs.analyzer/lu-hn
+inline vs.analyzer/lu-max
+inline vs.analyzer/lu-sup-op?
+inline vs.analyzer/lu-use-from
+inline vs.analyzer/lu-x?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

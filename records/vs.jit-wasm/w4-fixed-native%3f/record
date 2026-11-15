@@ -1,0 +1,18 @@
+vs-record 1
+name vs.jit-wasm/w4-fixed-native?
+source src/vs/jit_wasm.vs
+span sha256:97c3bcbb0c5fd94f5f6eb5cbd6ee6b7bf29e31589525ea203cfe7602bcf59054 774
+module fn fn.wasm sha256:8056400eda3df356a81772c4b623e6852fd018f4860d7ce97085de6c76100bf6 1558 kind=1
+leaf fn 0 "params"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/closed-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "variadic"
+leaf fn 5 "vs.jit-wasm/body-has-coll"
+leaf fn 6 "vs.jit-wasm/body-has-value-self-ref"
+leaf fn 7 "vs.jit-wasm/self-call-arity-ok"
+leaf fn 8 "vs.jit-wasm/w4-params-dense?"
+inline vs.jit-wasm/ir-params-nil?
+inline vs.jit-wasm/ir-variadic?
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

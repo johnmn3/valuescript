@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/vs-analyze-map0
+source src/vs/analyzer.vs
+span sha256:ecc01575e1587f7bb7cbd92a3970a0b5ec0eb997a0a5fab3773bcfeacd7fd5f6 753
+module fn fn.wasm sha256:f06374de55d7b70ea71a6901d257e43c1ef35c9d41a8b2995b134700fec22541 1193 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "vs.analyzer/rtail"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "reset!"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/vs-analyze-child"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/form-vec"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

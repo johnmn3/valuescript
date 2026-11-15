@@ -1,0 +1,4 @@
+nil?
+str
+vs.analyzer/scope-local
+vs.macros/defn-core

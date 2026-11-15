@@ -1,0 +1,18 @@
+vs-record 1
+name vs.jit-wasm/wclo-ho-env
+source src/vs/jit_wasm.vs
+span sha256:979a6e192dfd180da2d69d37397e25eb309599c29149fe5e05434a1d9b796c57 395
+module fn fn.wasm sha256:78f059297b7055c6a633a488eb7511e365d573f88a4151b906b2eb3c2a70ed9d 1151 kind=1
+leaf fn 0 "vs.jit-wasm/mb-fn-begin"
+leaf fn 1 "vs.jit-wasm/w5-env-empty"
+leaf fn 2 "params"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "slot"
+leaf fn 5 "args"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.jit-wasm/mb-set-funcref-param"
+leaf fn 8 "vs.jit-wasm/w5-env-put"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/param-slot
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

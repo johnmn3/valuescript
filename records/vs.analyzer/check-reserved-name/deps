@@ -1,0 +1,11 @@
+nil?
+not
+vs.analyzer-scope/nsc-name
+vs.analyzer/host-throw-error
+vs.analyzer/reserved-name-message
+vs.analyzer/reserved-runtime-name
+vs.analyzer/special-name-excluded?
+vs.jit-wasm/w5-intrinsic-callee?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

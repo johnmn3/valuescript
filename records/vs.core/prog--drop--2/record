@@ -1,0 +1,36 @@
+vs-record 1
+name vs.core/prog--drop--2
+source src/vs/core.vs
+span sha256:b82067613cea0c60278d2edcba5b5648bf2d23c67a62354472596938a1171edd 362
+module fn fn.wasm sha256:6d3e902da7549e03762589400af2ace5c98e71d63ca1005f455332677c846f00 2938 kind=1
+module clo-8fb0be657789a91a clo-8fb0be657789a91a.wasm sha256:3118c5e479c8b9134ecc778ebff8b1fa7b33123c097cec6c63668d978ff03861 702 kind=1 cid=clo-8fb0be657789a91a capc=2 argc=0
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/num-float?"
+leaf fn 2 "vs.core/num-int?"
+leaf fn 3 "vs.core/num-double"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "vs.core/rt-sorted?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/-c2-get3"
+leaf fn 9 "vs.thread/AsyncIterable"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.core/rt-floor-div"
+leaf fn 12 "vs.core/rt-idx"
+leaf fn 13 "vs.core/prog-h-drop-async-wasm"
+leaf fn 14 "vs.core/rt-kvec?"
+leaf fn 15 "vs.core/rt-vecform?"
+leaf fn 16 "greater-than"
+leaf fn 17 "vs.core/prog-h-idrop-count"
+leaf fn 18 "identity"
+leaf fn 19 "clo-8fb0be657789a91a"
+leaf fn 20 "vs.core/lazy-seq*"
+leaf clo-8fb0be657789a91a 0 "vs.core/prog--seq"
+leaf clo-8fb0be657789a91a 1 "vs.core/rt-nil?"
+leaf clo-8fb0be657789a91a 2 "vs.core/prog--rest"
+inline vs.core/prog-h-async-iterable?
+inline vs.core/prog-h-count-num
+inline vs.core/prog-h-lzcount
+inline vs.core/prog-h-lzdropstep
+layout value
+minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

@@ -1,0 +1,8 @@
++
+=
+vs.jit-wasm/call-arg
+vs.jit-wasm/w6-emit-host-operand
+vs.jit-wasm/w6-mt-host
+vs.jit.wasm-builder/wasm-buffer-call
+vs.macros/defn-core
+vs.macros/or-core

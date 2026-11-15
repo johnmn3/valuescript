@@ -1,0 +1,24 @@
+vs-record 1
+name vs.core/equal-maps
+source src/vs/core.vs
+span sha256:7eee67bb7b5dd07f65f80dcf4a7942991349bcbf9944aa28c4a3936368794097 1194
+module fn fn.wasm sha256:29e453ab86f70b222e782efa6c72167a98e442d797a6e145a4fe4fd13c4708b8 5100 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/__vs-amCount"
+leaf fn 2 "vs.core/hash-map-count"
+leaf fn 3 "values-not-equal"
+leaf fn 4 "vs.core/__vs-amKeysArm"
+leaf fn 5 "vs.core/__vs-hmKeysArm"
+leaf fn 6 "alength"
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/__vs-amContains"
+leaf fn 9 "vs.core/hash-map-has-arm"
+leaf fn 10 "vs.core/__vs-amGetArm"
+leaf fn 11 "vs.core/hash-map-get-arm"
+leaf fn 12 "vs.core/vs-equal"
+inline vs.core/map-count
+inline vs.core/map-get
+inline vs.core/map-has
+inline vs.core/map-keys
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

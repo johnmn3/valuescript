@@ -1,0 +1,9 @@
+vs-record 1
+name vs.ir/vs-emit-ns
+source src/vs/ir.vs
+span sha256:4e387bc6169f5cd4a51263c401ec0361480fe39595504f39c70826308468c86c 77
+module fn fn.wasm sha256:44fec3a7adc8f7b4895df756fb439a301ef70ea65b5179c0e521e276dd6d04ab 516 kind=1
+leaf fn 0 "name"
+leaf fn 1 "vs.ir/__vs-intern"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

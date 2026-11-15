@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/leg_tr
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:474a45a5b2043c369a7e0fc6ec6547bfd87b03097aceab830e3babdd53ea01e9 69
+module kbody k1.body sha256:d3fd2f351545b414d133afb55b15cadf2793698d5734892dc64579b26d2367df 7 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "leg:utility.truthy"
+layout kernel
+minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89

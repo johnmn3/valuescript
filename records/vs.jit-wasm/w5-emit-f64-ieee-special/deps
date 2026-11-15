@@ -1,0 +1,7 @@
+vs.jit.wasm-builder/f64-eq
+vs.jit.wasm-builder/if-result-f64
+vs.jit.wasm-builder/wasm-buffer-byte
+vs.jit.wasm-builder/wasm-buffer-bytes
+vs.jit.wasm-builder/wasm-buffer-else
+vs.jit.wasm-builder/wasm-buffer-end
+vs.macros/defn-core

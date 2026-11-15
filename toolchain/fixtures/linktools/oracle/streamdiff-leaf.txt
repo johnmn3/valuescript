@@ -1,0 +1,5 @@
+records 10 5
+name diffs 2 [(3, 'fx.core/adder', 'lf.core/x'), (4, 'clo-b851fb5db20cd247', 'lf.core/y')]
+leaf-list diffs 1 [(3, 'fx.core/adder')]
+code diffs (leaf immediates masked) 0 []
+rc=0

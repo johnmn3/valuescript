@@ -1,0 +1,6 @@
+vs.analyzer/accumulator-1
+vs.analyzer/lu-drops-onto
+vs.analyzer/lu-sym
+vs.analyzer/make-list
+vs.analyzer/reader-accum-push
+vs.macros/defn-core

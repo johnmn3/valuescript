@@ -1,0 +1,7 @@
+vs.core/prog-h-cast-error
+vs.core/prog-h-promise-cell
+vs.core/prog-h-promise-deliver
+vs.core/rt-call1
+vs.core/rt-fn?
+vs.core/rt-nil?
+vs.macros/defn-core

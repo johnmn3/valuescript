@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w3-coreop-keypos
+source src/vs/jit_wasm.vs
+span sha256:917b60add1d23b77490f872dacbd92a04906ec1576f68e4837567532de7093e9 84
+module fn fn.wasm sha256:e2c6a5a60b630105781c8c7af12ae8993bdd97783765996f0bd8b261858c8321 551 kind=1
+leaf fn 0 "get"
+leaf fn 1 "values-equal"
+leaf fn 2 "assoc"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b

@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/var-read-name
+source src/vs/analyzer.vs
+span sha256:a25401912659864b9ca37ebd1306aa1a5832fbdfd1abc7cded9331c3913992fc 791
+module fn fn.wasm sha256:2e17a5669767050a596c3b35bb37add788adf625bd51102e468926f04aed97b0 1929 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 1 "clojure.core"
+leaf fn 2 "values-equal"
+leaf fn 3 "cljs.core"
+leaf fn 4 "vs.analyzer/core-var?"
+leaf fn 5 "vs.analyzer/core-macro-var-name?"
+leaf fn 6 "/"
+leaf fn 7 "str"
+leaf fn 8 "vs.analyzer-scope/nsc-resolve"
+leaf fn 9 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 10 "vs.analyzer-scope/nsc-name"
+layout value
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f

@@ -1,0 +1,9 @@
+nil?
+vs.core/coll-lazy?
+vs.core/coll-node?
+vs.core/coll-rest-empty
+vs.core/cons-rest
+vs.core/rest-carrier
+vs.core/vs-seq
+vs.macros/defn-core
+vs.macros/or-core

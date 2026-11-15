@@ -1,0 +1,4 @@
+vs.compiler-utils/dsl-list1
+vs.jit-wasm/w5-hold-fi
+vs.macros/defn-core
+vs.wasm.backend/call-fi

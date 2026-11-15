@@ -1,0 +1,218 @@
+#!/usr/bin/env bash
+# dsl-emit <driver.wasm> <port.vs> <out.wat> <work-dir> — the WAT of a kernel module's wasm-DSL port (VS-DSL phase 2),
+# as vs.wasm.transpile/vs-to-wat writes it, one window of defns per process. Paths relative to vs/ (the driver runs with vs/
+# preopened as `/`); <driver.wasm> is src/vs/kernel/wasm/wat-port.vs compiled (`vs compile`).
+#
+# `plan` writes the port's module items (<work-dir>/spans) once, which every later run reads instead of rescanning,
+# and cuts the port's defns into windows of DSL_EMIT_BUDGET bytes of defn text (default 65536); each window runs `fns`
+# in a fresh process (DSL_EMIT_JOBS at a time, default 4) and writes each defn's WAT and the runtime ops it calls;
+# `preamble` and `exports` run once over the union of those ops; the fragments are stitched `(module <preamble> <defn>…
+# <exports>)`, single spaces, an empty fragment dropped — vs-to-wat's single-shot text, byte for byte (transpile.vs's
+# fragment seam: a window's text is its defns' fragments space-joined). One process cannot take the whole of boot.vs or
+# program_runtime.vs: the slab keeps everything a process allocates.
+#
+# THE EMIT CACHE (Act 4 U4.2): every fragment is kept in vs/.work/emit-cache (gitignored; DSL_EMIT_CACHE) under a key
+# of everything its text depends on, and a run emits only what it misses. What a defn's WAT and .ops read (wat-port.vs
+# `fns`): the window's module text — the port's module items with every other defn cut to its signature, so the port's
+# CONTEXT (`plan --context`: every item, every defn cut) plus the defn's own text; transpile through the driver (its
+# sha); --keystream. Not the window's boundaries: the defn is parsed and emitted alone against the whole-module ctx
+# (emit-fn-window-str), so its key is per defn and a one-defn edit that shifts every later budget boundary still
+# misses only that defn. The misses are cut into windows of DSL_EMIT_BUDGET exactly as `plan` cuts a cold port.
+#   plan       sha256(driver · KS · port bytes)           → spans, context, defns, N; on a miss the last plan of a
+#                                                           port of the name gives the scan its previous spans and
+#                                                           the edit (the bytes diffed): `plan --prev --edit`
+#   defn k     sha256(driver · KS · context · defn text)  → its .wat and .ops (k = N under K1: the synthesized
+#                                                           ks_lowered fn, keyed by the context alone)
+#   preamble / exports  sha256(driver · KS · context · the op union)
+# The op union is every defn's ops in defn order, the same text cached or fresh. A host sha256 keys the cache only
+# (the retired cut key's practice); no byte of the WAT comes from it.
+#
+# Prints `windows=<emitted> defns=<re-emitted>/<total> ops=<bytes of the op union>` and exits 0, or prints why and
+# exits 1. Callers: scripts/dsl-port-gate (the byte-identity gate) and toolchain/bake-cut (the cut assembles the kernel
+# modules from their ports). Needs wasmtime and python3.
+#
+# KERNEL_KEYSTREAM=1 adds --keystream to every driver run (the K1 build, L14 C7): the port's WAT lowers plain
+# data-memory accesses to ks.vs shim calls and carries the synthesized `ks_lowered` export — the same flag
+# scripts/kernel-rebuild passes vs-to-wat under the same variable. SYMMETRIC DEFAULT (2026-10-28): the
+# variable defaults to 1 when unset, here as on every other leg (kernel-rebuild, bake-cut, byform-link,
+# chain) — an unset variable can no longer make this leg plaintext while another leg reads K1.
+# An explicit KERNEL_KEYSTREAM=0 runs the driver byte-for-byte as before the flag existed.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+[ $# = 4 ] || { echo "usage: dsl-emit <driver.wasm> <port.vs> <out.wat> <work-dir> (paths relative to vs/)"; exit 2; }
+drv="$1" port="$2" out="$3" d="$4"
+budget="${DSL_EMIT_BUDGET:-65536}"
+jobs="${DSL_EMIT_JOBS:-4}"
+cache="${DSL_EMIT_CACHE:-$VS/.work/emit-cache}"
+KERNEL_KEYSTREAM=${KERNEL_KEYSTREAM:-1}
+KSARG=""; [ "$KERNEL_KEYSTREAM" = "1" ] && KSARG="--keystream"
+echo "dsl-emit: KERNEL_KEYSTREAM=$KERNEL_KEYSTREAM ($([ "$KERNEL_KEYSTREAM" = "1" ] && echo "K1: driver runs with --keystream" || echo "K0: plaintext, explicit only"))" >&2
+# THE TIMED PHASES (Act 4 U4.2): an ET-stamped line per phase on stderr — plan, windows, preamble, exports, stitch.
+t0=$(date +%s); tp=$t0
+phase() { local now; now=$(date +%s); echo "dsl-emit: $port $1 $((now - tp))s (total $((now - t0))s) ($(TZ=America/New_York date '+%I:%M:%S %p ET'))" >&2; tp=$now; }
+WT=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$VS::/" "$VS/$drv")
+rm -rf "${VS:?}/$d"; mkdir -p "$VS/$d" "$cache"
+# the cache's keys and moves: python3 -I, the driver's own language rule (bash or Python)
+ec() { python3 -I - "$@" <<'PY'
+import hashlib, os, shutil, sys
+op, vs, d, cache, drv, ks = sys.argv[1:7]
+D = os.path.join(vs, d)
+def h(*parts):
+    x = hashlib.sha256()
+    for p in parts: x.update(hashlib.sha256(p).digest())
+    return x.hexdigest()
+def rd(p):
+    with open(p, 'rb') as f: return f.read()
+DRV = rd(os.path.join(vs, drv)); KS = ks.encode()
+def keep(kind, key, files):   # atomic: a tmp dir moved into place, a lost race keeps the winner's
+    dst = os.path.join(cache, kind, key)
+    if os.path.isdir(dst): return
+    tmp = '%s.%d' % (dst, os.getpid()); os.makedirs(tmp, exist_ok=True)
+    for src, name in files: shutil.copyfile(src, os.path.join(tmp, name))
+    try: os.rename(tmp, dst)
+    except OSError: shutil.rmtree(tmp, ignore_errors=True)
+def fetch(kind, key, files):
+    src = os.path.join(cache, kind, key)
+    if not all(os.path.isfile(os.path.join(src, n)) for _, n in files): return False
+    for dst, n in files: shutil.copyfile(os.path.join(src, n), dst)
+    return True
+PLAN = [(os.path.join(D, n), n) for n in ('spans', 'context', 'defns', 'plan')]
+def last(port):           # the last plan of a port of this name: an edit's previous scan (bytes diffed, so any will do)
+    return os.path.join(cache, 'plan-last', h(DRV, KS, os.path.basename(port).encode()))
+if op == 'plan-get':      # port → exit 0 on a hit; on a miss, <d>/prev.spans and <d>/plan.edit `p:qo:qn` when a
+    new = rd(os.path.join(vs, sys.argv[7]))          # previous port of the name differs from this one only in
+    pk = h(DRV, KS, new)                             # old[p, qo) = new[p, qn): plan rescans only from the edit
+    open(os.path.join(D, 'plan.key'), 'w').write(pk)
+    if fetch('plan', pk, PLAN): sys.exit(0)
+    try: od = os.path.join(cache, 'plan', open(last(sys.argv[7])).read().strip())
+    except OSError: sys.exit(1)
+    if not (os.path.isfile(os.path.join(od, 'port')) and os.path.isfile(os.path.join(od, 'spans'))): sys.exit(1)
+    old = rd(os.path.join(od, 'port')); lo, hi = 0, min(len(old), len(new))
+    while lo < hi:                                   # p: the common prefix's length
+        mid = (lo + hi + 1) // 2
+        if old[:mid] == new[:mid]: lo = mid
+        else: hi = mid - 1
+    p = lo; lo, hi = 0, min(len(old), len(new)) - p
+    while lo < hi:                                   # the common suffix's, not reaching into the prefix
+        mid = (lo + hi + 1) // 2
+        if old[len(old) - mid:] == new[len(new) - mid:]: lo = mid
+        else: hi = mid - 1
+    shutil.copyfile(os.path.join(od, 'spans'), os.path.join(D, 'prev.spans'))
+    open(os.path.join(D, 'plan.edit'), 'w').write('%d:%d:%d' % (p, len(old) - lo, len(new) - lo))
+    sys.exit(1)
+if op == 'plan-keep':     # port
+    pk = open(os.path.join(D, 'plan.key')).read()
+    keep('plan', pk, PLAN + [(os.path.join(vs, sys.argv[7]), 'port')])
+    ptr = last(sys.argv[7]); os.makedirs(os.path.dirname(ptr), exist_ok=True)
+    with open(ptr + '.%d' % os.getpid(), 'w') as f: f.write(pk)
+    os.replace(ptr + '.%d' % os.getpid(), ptr); sys.exit(0)
+ctx = rd(os.path.join(D, 'context'))
+N = int(open(os.path.join(D, 'plan')).readline().split()[1])
+def fkeys():
+    src = rd(os.path.join(vs, sys.argv[7]))   # a VS string's offsets are its UTF-8 bytes (measured: every span of
+    spans = [tuple(map(int, l.split())) for l in open(os.path.join(D, 'defns'))]   # program_runtime.vs opens `(wasm/defn`)
+    assert len(spans) == N, 'defns %d, plan N %d' % (len(spans), N)
+    for s, e in spans: assert src[s:s + 10] == b'(wasm/defn' and src[e - 1:e] == b')', 'defn span %d %d' % (s, e)
+    ks = [h(DRV, KS, ctx, src[s:e]) for s, e in spans]
+    if ks_on: ks.append(h(DRV, KS, ctx, b'ks_lowered: the synthesized tail fn'))
+    return ks, [e - s for s, e in spans]
+ks_on = ks == '1'
+if op == 'fns-get':       # port budget → hits copied, the misses' windows in <d>/windows
+    keys, sizes = fkeys(); budget = int(sys.argv[8])
+    open(os.path.join(D, 'keys'), 'w').write('\n'.join(keys) + '\n')
+    miss = [k for k, key in enumerate(keys) if not fetch('fn', key, [(os.path.join(D, 'f%d.wat' % k), 'wat'), (os.path.join(D, 'f%d.ops' % k), 'ops')])]
+    win = []   # plan-lines over the misses: consecutive defns while their text stays within budget; K1's tail alone
+    for k in miss:
+        if k == N or not win or win[-1][1] == N or win[-1][0] + win[-1][1] != k or win[-1][2] + sizes[k] > budget:
+            win.append([k, 1, sizes[k] if k < N else 0])
+        else:
+            win[-1][1] += 1; win[-1][2] += sizes[k]
+    with open(os.path.join(D, 'windows'), 'w') as f:
+        for i, (s, c, _) in enumerate(win): f.write('%06d %d %d\n' % (i + 1, s, c))
+    print(len(miss), len(keys)); sys.exit(0)
+if op == 'fns-keep':      # every fragment the misses' windows wrote into the cache (a defn's .ops is written before its
+    keys = open(os.path.join(D, 'keys')).read().split()   # .wat, so a .wat means both): after every round, so a killed
+    for l in open(os.path.join(D, 'windows')):            # emit resumes from what it banked
+        _, s, c = map(int, l.split())
+        for k in range(s, s + c):
+            if os.path.isfile(os.path.join(D, 'f%d.wat' % k)):
+                keep('fn', keys[k], [(os.path.join(D, 'f%d.wat' % k), 'wat'), (os.path.join(D, 'f%d.ops' % k), 'ops')])
+    sys.exit(0)
+if op == 'union':         # the op union, defn order
+    keys = open(os.path.join(D, 'keys')).read().split()
+    with open(os.path.join(D, 'ops.txt'), 'wb') as f:
+        f.write(b'[')
+        for k in range(len(keys)):
+            o = rd(os.path.join(D, 'f%d.ops' % k)).strip()
+            f.write(o[1:-1] + b' ')
+        f.write(b']')
+    sys.exit(0)
+PE = [(os.path.join(D, n), n) for n in ('preamble', 'exports')]
+pek = h(DRV, KS, ctx, rd(os.path.join(D, 'ops.txt')))
+if op == 'pe-get': sys.exit(0 if fetch('pe', pek, PE) else 1)
+if op == 'pe-keep': keep('pe', pek, PE); sys.exit(0)
+sys.exit('ec: unknown op ' + op)
+PY
+}
+EC=("$VS" "$d" "$cache" "$drv" "$KERNEL_KEYSTREAM")
+if ec plan-get "${EC[@]}" "$port" 2> "$VS/$d/plan.err"; then
+  phase "plan (cached)"
+else
+  PREV=(); [ -s "$VS/$d/plan.edit" ] && PREV=(--prev "$d/prev.spans" --edit "$(cat "$VS/$d/plan.edit")")
+  "${WT[@]}" plan "$port" "$budget" $KSARG --spans "$d/spans" --context "$d/context" --defns "$d/defns" "${PREV[@]}" > "$VS/$d/plan" 2>> "$VS/$d/plan.err" \
+    || { echo "plan failed: $(tail -c 300 "$VS/$d/plan.err")"; exit 1; }
+  ec plan-keep "${EC[@]}" "$port" 2>> "$VS/$d/plan.err" || { echo "plan: cache write failed: $(tail -c 300 "$VS/$d/plan.err")"; exit 1; }
+  phase "plan${PREV[*]:+ (rescanned from the edit ${PREV[3]})}"
+fi
+read -r nmiss nall < <(ec fns-get "${EC[@]}" "$port" "$budget" 2> "$VS/$d/cache.err") \
+  || { echo "emit cache failed: $(tail -c 300 "$VS/$d/cache.err")"; exit 1; }
+[ -n "${nall:-}" ] || { echo "emit cache failed: $(tail -c 300 "$VS/$d/cache.err")"; exit 1; }
+# THE RESUME (Act 4 U4.2): a window whose process traps is run again from its first defn without a fragment — `fns`
+# writes each defn's fragment as it goes, and a process's emit grows with what it has emitted (MEASURED 2026-10-30, the
+# shipped builder's driver: program_runtime.vs's K1 and K0 window [109, 201) traps `call stack exhausted` while defn 112,
+# its fourth, is emitted; 112 alone and [155, 201) emit). The fragments are per defn, so how the misses are windowed
+# changes no byte. A defn that traps as its process's first fails the emit. The fragments are banked after every round.
+runwin() { VS="$VS" drv="$drv" port="$port" d="$d" KSARG="$KSARG" xargs -r -P "$jobs" -L 1 bash -c '
+  k="$0"; s="$1"; c="$2"
+  wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$VS::/" \
+    "$VS/$drv" fns "$port" "$d/f" "$s" "$c" $KSARG --spans "$d/spans" > "$VS/$d/w$k.log" 2>&1 \
+    || echo "$s $c" > "$VS/$d/FAILED.w$k"' < "$1"; }
+cp "$VS/$d/windows" "$VS/$d/todo"; nresume=0; round=0
+while runwin "$VS/$d/todo"; ec fns-keep "${EC[@]}" 2>> "$VS/$d/cache.err" \
+        || { echo "emit cache failed: $(tail -c 300 "$VS/$d/cache.err")"; exit 1; }
+      ls "$VS/$d"/FAILED.* > /dev/null 2>&1; do
+  round=$((round + 1)); : > "$VS/$d/todo"
+  for f in "$VS/$d"/FAILED.*; do
+    read -r s c < "$f"; k=$s
+    while [ $k -lt $((s + c)) ] && [ -s "$VS/$d/f$k.wat" ]; do k=$((k + 1)); done
+    [ $k -gt "$s" ] || { echo "fns $s $c failed: $(grep -m1 -E 'RUN-TRIP|trap|Error' "${f/FAILED./}.log" 2>/dev/null | cut -c1-300)"; exit 1; }
+    nresume=$((nresume + 1))
+    echo "resume $(basename "${f#*FAILED.}") [$s, $((s + c))) at $k: $(grep -m1 -oE 'trap: .*' "${f/FAILED./}.log" | cut -c1-120)" >&2
+    printf 'r%d.%d %d %d\n' $round $nresume $k $((s + c - k)) >> "$VS/$d/todo"
+    rm -f "$f"
+  done
+done
+ec union "${EC[@]}" 2>> "$VS/$d/cache.err" || { echo "emit cache failed: $(tail -c 300 "$VS/$d/cache.err")"; exit 1; }
+nwin=$(wc -l < "$VS/$d/windows")
+phase "windows ($nwin emitted, $nmiss of $nall defns, $nresume resumed)"
+# the runtime-op union (ops.txt, `union`): preamble and exports take it as the single shot's walk over every body
+if ec pe-get "${EC[@]}" 2>> "$VS/$d/cache.err"; then
+  phase "preamble + exports (cached)"
+else
+  "${WT[@]}" preamble "$port" "$d/preamble" "$d/ops.txt" $KSARG --spans "$d/spans" > "$VS/$d/preamble.log" 2>&1 \
+    || { echo "preamble failed: $(grep -m1 -E 'RUN-TRIP|trap|Error' "$VS/$d/preamble.log" | cut -c1-300)"; exit 1; }
+  phase "preamble"
+  "${WT[@]}" exports "$port" "$d/exports" "$d/ops.txt" $KSARG --spans "$d/spans" > "$VS/$d/exports.log" 2>&1 \
+    || { echo "exports failed: $(grep -m1 -E 'RUN-TRIP|trap|Error' "$VS/$d/exports.log" | cut -c1-300)"; exit 1; }
+  ec pe-keep "${EC[@]}" 2>> "$VS/$d/cache.err" || { echo "emit cache failed: $(tail -c 300 "$VS/$d/cache.err")"; exit 1; }
+  phase "exports"
+fi
+{
+  printf '(module'
+  for frag in "$VS/$d/preamble" $(k=0; while [ $k -lt "$nall" ]; do echo "$VS/$d/f$k.wat"; k=$((k + 1)); done) "$VS/$d/exports"; do
+    [ -s "$frag" ] && { printf ' '; cat "$frag"; }
+  done
+  printf ')'
+} > "$VS/$out"
+phase "stitch"
+echo "windows=$nwin defns=$nmiss/$nall ops=$(tr -d '[] \n' < "$VS/$d/ops.txt" | wc -c)"

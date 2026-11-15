@@ -1,0 +1,10 @@
+vs-record 1
+name vs.ir/intern-method
+source src/vs/ir.vs
+span sha256:9588609d4558e35650cb17008ec5b8ca29a6f0c4c69f524132511744444d359f 52
+module fn fn.wasm sha256:d82634badbd85b4609b79c14910d8620d94d77a82fc51475bbc7e41682ba55a7 370 kind=1
+leaf fn 0 "."
+leaf fn 1 "str"
+leaf fn 2 "vs.ir/__vs-intern"
+layout none
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
