@@ -46,6 +46,7 @@ run_orig_test() { mkdir -p "$D/rewritten-tests"; TLOG=$D/logs/consumer-orig-$2.l
 # FIXED INPUTS (box 2026-11-15): generate.js is unseeded, so a regenerated v500k/m5 is a different dataset and every
 # hash differs from the last measurement. PAIR7_INPUTS (a dir holding v500k.txt + m5.txt) pins the inputs; the
 # input shas are printed so every comparison names its file.
+mkdir -p "$B" "$D/logs" "$TMPDIR" 2>/dev/null   # standalone runs on a fresh pair dir have no bench/ yet (pair 10c 11:13 PM ENOENT)
 if [ -n "${PAIR7_INPUTS:-}" ]; then for d in v500k m5; do cmp -s "$PAIR7_INPUTS/$d.txt" "$B/$d.txt" 2>/dev/null || cp "$PAIR7_INPUTS/$d.txt" "$B/$d.txt" || die "copy pinned input $d"; done; fi
 if [ ! -f "$B/v500k.txt" ]; then ( cd "$V" && node bench/1brc/generate.js --rows 500000 --output "$B/v500k.txt" ) > "$D/logs/gen-v500k.log" 2>&1 || die "generate v500k failed"; fi
 if [ ! -f "$B/m5.txt" ]; then ( cd "$V" && node bench/1brc/generate.js --rows 5000000 --output "$B/m5.txt" ) > "$D/logs/gen-m5.log" 2>&1 || die "generate m5 failed"; fi

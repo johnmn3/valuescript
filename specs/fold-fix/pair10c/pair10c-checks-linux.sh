@@ -1,0 +1,18 @@
+#!/bin/bash
+# pair10c-checks-linux.sh — after pair 10c lands (wvs10c): (1) idiomatic_fold on the PINNED v500k at 1w/4w vs cfast,
+# (2) the battery standalone on the banked pair, (3) the race check: vanilla m5 at 4 workers ×10, every hash = cfast's.
+# nice 10 by the caller; correctness rows (no bar timing).
+set -u; R=/workspace/jobs/vol/1brc; W=${PAIR7_W:-$R/wvs10c}; D=$W/pair10c-delta; V=$W/tree/vs; H=$(cd "$(dirname "$0")" && pwd)
+LAD=$H/../pair7/pair7-ladder.sh; PR=$H/../probes; export PAIR7_BENCH=$W/bench VL_RUN_CAP=600 VL_COMPILE_CAP=900; B=$PAIR7_BENCH
+echo "pair: $(sha256sum < $V/src/vs/kernel/wasm/valuescript.wasm | cut -c1-16) kernel $(sha256sum < $V/src/vs/kernel/wasm/kernel.wasm | cut -c1-16)"
+echo "== (1) idiomatic_fold, pinned v500k"
+bash $LAD build idio10c $V $V/bench/1brc/idiomatic_1brc_fold.vs | tail -1
+for w in 1 4; do bash $LAD ref $B/v500k.txt $w | tail -1; bash $LAD run idio10c $V $B/v500k.txt $w | tail -1; done
+rh=$(grep -aE '^\{|^stations=' $B/runs/cfast-v500k-1w.out 2>/dev/null | sha256sum | cut -c1-16); echo "battery-style cfast ref hash (^{|^stations=): $rh"
+for w in 1 4; do echo "idio10c-v500k-${w}w out hash (battery-style): $(grep -aE '^\{|^stations=' $B/runs/idio10c-v500k-${w}w.out 2>/dev/null | sha256sum | cut -c1-16) · out bytes $(wc -c < $B/runs/idio10c-v500k-${w}w.out 2>/dev/null)"; done
+echo "== (3) race: vanilla m5 4w x10"
+bash $LAD build van10c $V $PR/vanilla_main.vs | tail -1
+for r in $(seq 1 10); do VL_REP=race$r bash $LAD run van10c $V $B/m5.txt 4 250000 phases | grep ROW | cut -c1-150; done
+echo "== (2) battery"
+PAIR7_W=$W PAIR7_D=$D PAIR7_INPUTS=$W/bench bash $H/../pair7/pair7-battery-linux.sh 2>&1 | grep -E 'CONSUMER|VERDICT|CONSUMERS'
+echo CHECKS-DONE

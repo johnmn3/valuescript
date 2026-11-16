@@ -19,12 +19,19 @@ grep -q 'FRFOLD (box 2026-11-15)' "$V/src/vs/core.vs" || step apply-frfold 120 p
 # 2. lineage pair (6K) in the tree for the mint, as pair 10's mint had it
 P10=$D10/pair7; for f in $PAIR_FILES; do cp -a "$W/link/land/$f" "$K/"; done; cp -a "$W/pair6k/kernel.wasm" "$W/pair6k/runtime.wasm" "$K/"
 [ "$(sha "$K/valuescript.wasm")" = "$(sha "$W/pair6k/valuescript.wasm")" ] || die "lineage builder is not pair 6K's"
+# 2b. core_vars.vs back at its pair-6 pin for the mint's tree check (pair 10's driver also checks BEFORE W12's roster row:
+# with the row in, records check reports vars/module-form stale -> "serial tree check failed", pair10b first run 10:15 PM)
+cp -a "$V/src/vs/core_vars.vs" "$D/core_vars.w12.vs"
+SRC_BASE=$(git -C "$GITD" log --format=%H --grep='^repro-pair6' -1); [ -n "$SRC_BASE" ] || die "no repro-pair6 commit"
+git -C "$GITD" show "$SRC_BASE:src/vs/core_vars.vs" > "$V/src/vs/core_vars.vs" || die "core_vars pin"
+restore_w12() { cp -a "$D/core_vars.w12.vs" "$V/src/vs/core_vars.vs"; }
 # 3. scoped mint: core.vs alone, into a copy of the tree records (= pair 10 records7 + renc program_runtime)
 rm -rf "$D/records10b" "$D/mint-work"; cp -a "$V/records" "$D/records10b"; mkdir -p "$D/mint-work"
-step mint-core 3600 bash -c 'cd "$1" && python3 toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/core.vs=src/vs/core.vs' _ "$V" "$D/mint-work" "$D/records10b" || { grep -a '^E ' "$D"/mint-work/serial/*/ses.out | tee -a "$D/logs/driver.log"; die "scoped core mint"; }
+step mint-core 3600 bash -c 'cd "$1" && python3 toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/core.vs=src/vs/core.vs' _ "$V" "$D/mint-work" "$D/records10b" || { restore_w12; grep -a '^E ' "$D"/mint-work/serial/*/ses.out | tee -a "$D/logs/driver.log"; die "scoped core mint"; }
 step records-check 300 python3 "$V/toolchain/records.py" check "$D/records10b"
-grep -aq "stale 0" "$D/logs/records-check.log" && grep -aq "doubled 0" "$D/logs/records-check.log" || die "records check not clean"
+grep -aq "stale 0" "$D/logs/records-check.log" && grep -aq "doubled 0" "$D/logs/records-check.log" || { restore_w12; die "records check not clean"; }
 rm -rf "$V/records"; cp -a "$D/records10b" "$V/records"
+restore_w12; grep -q 'fold-cache-arm!' "$V/src/vs/core_vars.vs" || die "W12 roster row not restored"
 # 4. source commit (binaries reset out)
 cd "$GITD"; git add -A -- src test scripts; for f in $PAIR_FILES kernel.wasm runtime.wasm; do git reset -q -- "src/vs/kernel/wasm/$f" 2>/dev/null; done
 git diff --cached --quiet || git -c user.name=pair7 -c user.email=pair7@local commit -q -m "pair10b: FRFOLD scoped core re-mint (local, not pushed)"; C=$(git rev-parse HEAD); say "source commit $C"
