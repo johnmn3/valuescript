@@ -787,6 +787,13 @@
    ;; rc=75 "Unable to resolve symbol: split"). Roster-only names: neither is in intern.vs's band.
    "fold"
    "split"
+   ;; W12 (2026-11-13, roster row landed via W12FIX2): the content cache's arming
+   ;; root. `fold-cache-arm!` is defined in core.vs (with prog-h-fold-cache and
+   ;; the consult inside prog-h-fold-slices) but was never rostered, so no
+   ;; compiled program could resolve it and the production core image dropped
+   ;; the whole surface (pair-6 core names: fold-cache-arm! 0 hits, measured
+   ;; W12FIX 2026-11-14). Roster-only name: not in intern.vs's band.
+   "fold-cache-arm!"
    ;; CC-STREAM / CC-WAIT (2026-10-11): the stream and waitable-set names are rostered once, in the UP1 FINISH
    ;; block above (L13 C9, C11: one row, one definition, per name)
    ;; CC-POOL (2026-10-11): pool management.
