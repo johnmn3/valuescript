@@ -668,7 +668,15 @@ program_defs() {
            if (!match(rest, /^[^ \t\n()\[\]{}"^\047]+/)) return
            nm = substr(rest, RSTART, RLENGTH)
            if (h == "ns" || h == "in-ns") { ns = nm; return }
-           if (h == "def" || h == "defonce" || h == "defmulti") printf "\"%s/%s\" \"value\" ", ns, nm
+           # a def whose init is a fn literal, (def x (fn ...)), is a fn definition to the compiler (its value is the
+           # link s, by name, like a defn s; no registry row): listed as one, so the REPL reads it there. MEASURED
+           # before (vs-cohost, 2026-11-07): cohost.shim s (def PersistentHashMap-create (fn [kvs] ...)) read as a value
+           # def answered nil at the REPL: nil cannot be called as a function
+           if (h == "def" || h == "defonce" || h == "defmulti") {
+             rest = substr(rest, RSTART + RLENGTH); sub(/^[ \t\n]+/, "", rest)
+             if (h == "def" && rest ~ /^\(fn[ \t\n*\[]/) printf "\"%s/%s\" \"fn\" ", ns, nm
+             else printf "\"%s/%s\" \"value\" ", ns, nm
+           }
            else if (h == "defn" || h == "defn-") printf "\"%s/%s\" \"fn\" ", ns, nm
          }
          { line=$0; n=split(line,c,""); o=""
@@ -1297,7 +1305,11 @@ java_roots() {
   [ -n "$findings" ] || return 0
   java_tables
   local want
-  want="$(printf '%s\n' "$findings" | LC_ALL=C awk -v jl="$JAVA_LANG" -v served="$HOST_SERVED" -v arms="$JAVA_ARMS" -v bare="$BARE_CLASSES" '
+   # VS_JAVA_QUOTED=0: a class named only inside a string or a quoted form (a Q finding) composes nothing — a program
+   # whose quoted class names are its own tokens (cohost's shim: 933 Q findings, every clojure.lang / java interface as
+   # a symbol in its class tables) otherwise composes ~50 java.* namespaces it never calls (MEASURED 2026-11-07: 848
+   # closures of the prelude's 3802, past the builder's per-compile closure table, boot.vs `die 122`)
+  want="$(printf '%s\n' "$findings" | LC_ALL=C awk -v jl="$JAVA_LANG" -v served="$HOST_SERVED" -v arms="$JAVA_ARMS" -v bare="$BARE_CLASSES" -v quoted="${VS_JAVA_QUOTED:-1}" '
     BEGIN { n = split(jl, a, /[ \t\n]+/)
             for (i = 1; i <= n; i++) if (a[i] != "") { k = index(a[i], "=")
               if (k) lang[substr(a[i], 1, k - 1)] = substr(a[i], k + 1); else lang[a[i]] = "java.lang." a[i] }
@@ -1313,7 +1325,7 @@ java_roots() {
     $1 == "B" { blk[$2] = 1; next }
     $1 == "P" { inst[++ni] = $2; next }
     $1 == "F" || $1 == "I" { interop = 1; cls($2); next }
-    $1 == "Q" { cls($2); next }
+    $1 == "Q" { if (quoted != "0") cls($2); next }
     $1 == "S" { if (($2 "/" $3) in arm) next
                 if ($2 in lang) { interop = 1; cls(lang[$2]) }
                 else if ($2 in barecls) { interop = 1; cls(barecls[$2]) }
@@ -2232,10 +2244,16 @@ compile_session() {
   { [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
     printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
     | "$e" --cwasm "$(cli_embed_cwasm)" --dir "$ses::/" "$ARTIFACT" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
-  if [ "$rc" != 0 ] || grep -qE '^(E|X) ' "$rows" || [ ! -f "$ses/p.rec" ]; then
+  # the dump's record stream is d1.rec on this builder (p.rec before); and the session's `quit` after a complete dump
+  # (a D row) traps `unreachable`, rc 134 with a bare `X 4 0 0 0` — the dump is whole, the trap is the teardown's
+  # (MEASURED 2026-11-07 on a four-line file, vs-cohost unit 5; ledgered there). A failure before the dump stays one.
+  local rec="$ses/p.rec"; [ -f "$rec" ] || rec="$ses/d1.rec"
+  # the S / D / X rows of the session's own stages are on stderr (the embedder's), the forms' rows on stdout
+  if grep -qhE '^D ' "$rows" "$lk/err" && [ -f "$rec" ] && ! grep -qhE '^(E|X [0-3]) ' "$rows" "$lk/err"; then rc=0; fi
+  if [ "$rc" != 0 ] || grep -qhE '^E ' "$rows" "$lk/err" || [ ! -f "$rec" ]; then
     grep -E '^(V|E|X|D) ' "$rows" >&2; grep -v '^W ' "$lk/err" >&2; rm -rf "$lk"; return 1
   fi
-  cp "$ses/p.rec" "$lk/$stem.rec" || { rm -rf "$lk"; return 1; }
+  cp "$rec" "$lk/$stem.rec" || { rm -rf "$lk"; return 1; }
   VS_SOURCEMAP=0 link_stream "$lk" "$stem"; rc=$?
   [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && mv -f "$lk/$stem.wasm" "$(dirname "$src")/$stem.wasm"
   rm -rf "$lk"; return "$rc"

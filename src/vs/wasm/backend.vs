@@ -2053,7 +2053,12 @@
             (let [x (cu/pair-form (d-emit-as cx a0 env opmt))
                   y (cu/pair-form (d-emit-as cx a1 env opmt))]
               (cu/pair (d-emit-compare name x y) 0x7f))))
-        (jw/w5-rung-test? node env) (d-rung-test cx node env)
+        ;; a fused rung test in VALUE position: the raw 0/1 i32 form with its machine type — the pair every caller of
+        ;; this walk reads (d-emit-as-boxed takes the form and the type; jit_wasm.vs's arm answers 0x7f after emitting
+        ;; the test). MEASURED before (2026-11-06, main's builder): the bare form was read as a pair, d-coerce matched
+        ;; no arm and gapped the frame — `(let [t (> i 6)] …)` or an `or` in a loop that holds a closure (the UNI frame
+        ;; was the only frame for it) compiled to no module (docs/vs-cohost/STATUS.md, the emitter defect)
+        (jw/w5-rung-test? node env) (cu/pair (d-rung-test cx node env) 0x7f)
         (and (= argc 2) (or (= name "=") (= name "not="))
              (or (jw/host-abi mb) (jw/host-call-abi mb) (jw/uni-flag mb))
              (jw/w5-typename-eq? node env))

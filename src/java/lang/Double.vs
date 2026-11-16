@@ -17,11 +17,15 @@
 (def POSITIVE_INFINITY (vs.core/rt-dbl ##Inf))
 (def NEGATIVE_INFINITY (vs.core/rt-dbl ##-Inf))
 ;; Double/NaN: the reader reads a bare `NaN` as the NUMBER (reader.vs: cljs's global), so `(def NaN …)` is `(def ##NaN …)` — the analyzer refuses it
-;; (X 2 … vs-analyze: unported form def; A6a-REPORT.md named it for A6d's lowering). The var is made by a macro, whose expansion holds a symbol
-;; the reader never saw: (symbol "NaN"). MEASURED before (the c28 builder, L15-tc): `Double/NaN` read as `#object[fn]` — the unresolved-callee
-;; stub — and test.check's `(def ^:private NAN Double/NaN)` held it (cljs/test_check_test.cljs)
-(defmacro def-nan [] (list 'def (symbol "NaN") '(vs.core/rt-dbl ##NaN)))
-(def-nan)
+;; (X 2 … vs-analyze: unported form def; A6a-REPORT.md named it for A6d's lowering). The var is defined by its QUALIFIED name: the token
+;; `java.lang.Double/NaN` reads as the symbol (only a bare `NaN` token is the number), and a def of this namespace's own qualified name
+;; defines `NaN` here (MEASURED 2026-11-06: `(def user/zz 5)` then `zz` → 5). It was a macro before — `(defmacro def-nan …) (def-nan)`
+;; — which no longer compiles: since U2.5 (one compiler) a user macro expands only through its own fn loaded into the running compiler,
+;; and a library composed into a program's prelude is one `load`, in which its own defmacro is not loaded before its use (MEASURED
+;; 2026-11-06, main's builder: every program naming `Double` failed with "macroexpand: the macro java.lang.Double/def-nan is not loaded").
+;; MEASURED before (the c28 builder, L15-tc): `Double/NaN` read as `#object[fn]` — the unresolved-callee stub — and test.check's
+;; `(def ^:private NAN Double/NaN)` held it (cljs/test_check_test.cljs)
+(def java.lang.Double/NaN (vs.core/rt-dbl ##NaN))
 (def MAX_VALUE (vs.core/rt-dbl 1.7976931348623157E308))
 (def MIN_VALUE (vs.core/rt-dbl 4.9E-324))
 (def MIN_NORMAL (vs.core/rt-dbl 2.2250738585072014E-308))

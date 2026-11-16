@@ -94,6 +94,12 @@
   (or (= nm "int-array") (= nm "long-array")
       (= nm "float-array") (= nm "double-array")))
 
+(defn dots-only? [nm]
+  (loop [i 0]
+    (if (>= i (string-length nm))
+      true
+      (if (= (.charCodeAt nm i) 46) (recur (inc i)) false))))
+
 (defn vs-analyze-symbol [sym scope ns opts]
   (let [nm  (reader-symbol-name sym)
         sNs (reader-symbol-ns sym)]
@@ -113,9 +119,13 @@
             (vs-compile-error! (str "Unable to resolve symbol: js/" nm " in this context"))
           :else (make-js-var-node nm))
 
+      ;; a name of dots alone (`..`, the macro; `...`) is a plain symbol, as Clojure's reader and compiler take it —
+      ;; MEASURED before (vs-cohost slice 185): stock `(defmacro .. …)` made a method-symbol node of `..`, which the
+      ;; REPL's node reader traps on
       (and (not sNs)
            (starts-with nm ".")
-           (> (string-length nm) 1))
+           (> (string-length nm) 1)
+           (not (dots-only? nm)))
         (if (starts-with nm ".-")
           (make-interop-prop-symbol-node (substring-from nm 2))
           (make-interop-method-symbol-node (substring-from nm 1)))

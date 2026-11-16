@@ -15196,6 +15196,12 @@
 ;; w6-bool-op-names). A string compare per name allocates nothing.
 (defn w6-bool-op-name? [nm]
   (cond (= nm "=") true (= nm "not=") true (= nm "strict-equal?") true (= nm "<") true (= nm ">") true
+        ;; the rung compares and predicates (w5-rung-opname 11–21): a raw 0/1 in value position boxes as a boolean, so
+        ;; the frame imports the boolean boxers for them too (MEASURED before, 2026-11-06: `(let [t (> 1 6)] (str t))`
+        ;; printed "0" — the raw verdict boxed as the integer, the boxers never imported)
+        (= nm "num-lt") true (= nm "num-gt") true (= nm "num-le") true (= nm "num-ge") true
+        (= nm "num-equals") true (= nm "num-not-equals") true (= nm "num-zero?") true (= nm "num-pos?") true
+        (= nm "num-neg?") true (= nm "num-even?") true (= nm "num-odd?") true
         (= nm "<=") true (= nm ">=") true (= nm "zero?") true (= nm "pos?") true (= nm "neg?") true
         (= nm "not") true (= nm "nil?") true (= nm "js-nan?") true (= nm "reader-symbol?") true
         (= nm "quote-nilish?") true (= nm "js-boolean?") true (= nm "js-string?") true

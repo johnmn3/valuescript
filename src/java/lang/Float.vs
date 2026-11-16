@@ -15,9 +15,9 @@
 (def MIN_NORMAL 1.1754943508222875E-38)
 (def POSITIVE_INFINITY ##Inf)
 (def NEGATIVE_INFINITY ##-Inf)
-;; Float/NaN: see java/lang/Double.vs — a bare `NaN` reads as the number, so the var is made by a macro over (symbol "NaN")
-(defmacro def-nan [] (list 'def (symbol "NaN") '##NaN))
-(def-nan)
+;; Float/NaN: see java/lang/Double.vs — a bare `NaN` reads as the number, so the var is defined by its qualified name (a macro before;
+;; a library's own macro is not loaded within the prelude's load since U2.5)
+(def java.lang.Float/NaN ##NaN)
 (def MAX_EXPONENT 127)
 (def MIN_EXPONENT -126)
 (def SIZE 32)

@@ -10036,6 +10036,13 @@
   (if (rt-var? r) (prog-h-var-meta-swap! r f [a b c d] (rt-nil) 3)
     (if (-atom? r) (prog-h-atom-alter-meta! r f [a b c d])
       (prog--reset-meta!--2 r (prog-h-hof-apply f (prog-h-ref-meta r) [a b c d] true)))))
+;; the any-count row `apply` reaches past the fixed ones (as prog--alter--&, prog--swap!--&): MEASURED before (vs-cohost
+;; build13), `(apply alter-meta! v assoc [:k 1])` in a compiled program threw Clojure's arity error at four args
+(defn prog--alter-meta!--& [v]
+  (let [r (rt-seqat v 1 0) f (rt-seqat v 1 1) as (rt-vslice v 2 (rt-vcount v))]
+    (if (rt-var? r) (prog-h-var-meta-swap! r f as (rt-nil) 3)
+      (if (-atom? r) (prog-h-atom-alter-meta! r f as)
+        (prog--reset-meta!--2 r (prog-h-hof-apply f (prog-h-ref-meta r) as true))))))
 ;; a def's var metadata (UP1 A5, analyzer.vs def-var-meta-form: {:ns :name}, the name's, the docstring's, a defn's
 ;; :arglists and attr-maps): m on the var v, v answered — a def answers its var; :dynamic marks it bindable (a var of a
 ;; user namespace without it refuses binding, program-runtime.wat $bcheck)
@@ -10072,6 +10079,8 @@
 (defn prog--alter-var-root--3 [v f a] (prog-h-var-swap! (prog-h-var-check v) f a (rt-nil) 1))
 (defn prog--alter-var-root--4 [v f a b] (prog-h-var-swap! (prog-h-var-check v) f a b 2))
 (defn prog--alter-var-root--5 [v f a b c] (prog-h-var-swap! (prog-h-var-check v) f [a b c] (rt-nil) 3))
+(defn prog--alter-var-root--& [v]                 ;; the any-count row, as prog--alter-meta!--&
+  (prog-h-var-swap! (prog-h-var-check (rt-seqat v 1 0)) (rt-seqat v 1 1) (rt-vslice v 2 (rt-vcount v)) (rt-nil) 3))
 (defn prog-h-redef-set [ks xs n]
   (loop [i 0]
     (if (< i n)
@@ -10900,6 +10909,11 @@
 ;; as prog-h-state-commit-loop! runs it. Answers nv -- or [old nv] for swap-vals! (vals?), the only caller that
 ;; builds the pair.
 (defn prog-h-state-swap-loop! [a f x y n vals?]
+  ;; the atom read ONCE before the pin: a non-atom (nil, a map) raises its cast error here, with no pin held. MEASURED
+  ;; before (2026-11-07, docs/vs-cohost/STATUS.md): `(try (swap! nil inc) (catch Throwable e …))` raised inside the
+  ;; pinned region — rt-atom-peek under the pin — and the pin was never released: no deferred free landed for the rest
+  ;; of the run, and every allocation after it cost ~2.8 ms where it had cost 3 µs (the stock-core twin, chains 28-32).
+  (rt-atom-peek a)
   (loop [i 0]
     (let [e (rt-epoch-pin)
           old (rt-atom-peek a)
@@ -10918,6 +10932,7 @@
 ;; own here is fixed by the entry: false for a value-position swap!, true for a statement swap!'s own entry whose fn
 ;; writes no value the program handed it (prog-h-state-swap-stmt2).
 (defn prog-h-state-commit-loop! [a f x y n own]
+  (rt-atom-peek a)   ;; the cast before the pin, as prog-h-state-swap-loop! (above)
   (loop [i 0]
     (let [e (rt-epoch-pin)
           old (rt-atom-peek a)
