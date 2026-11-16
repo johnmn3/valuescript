@@ -7,6 +7,8 @@
 # re-minted serially into a copy of the mint root; the records tree assembled (corpus mint + the two re-encoded ports +
 # the tree's closures/slab-io/vars); records check stale 0 · doubled 0; the source commit (local); linkstream;
 # byform-link (KERNEL_KEYSTREAM=1); byform-land (its SPEED-GATE against the committed pair 13). ONE log: logs/driver.log.
+# Every toolchain script is run as vs/toolchain/<x> from the clone root: the scripts find the repo two directories above
+# their own path, and the clone has vs -> . (run as toolchain/<x>, mint-records looked for /home/user/w/wt/vs/...).
 set -uo pipefail
 T=/home/user/w/wt/tree; V=$T; K=$V/src/vs/kernel/wasm; D=/home/user/w/wt/r1; MW=/home/user/w/wt/mint; RN=/home/user/w/wt/renc
 H=/home/user/valuescript/specs/fold-fix/race-nk/r1
@@ -37,7 +39,7 @@ git -C $V show "$SB:src/vs/core_vars.vs" > $V/src/vs/core_vars.vs || die "core_v
 restore(){ cp -a $D/core_vars.keep.vs $V/src/vs/core_vars.vs; }
 # 3. the two edited corpus files re-minted into a copy of the universe root
 rm -rf $D/root; cp -a $MW/root $D/root
-step mint-an-core 3600 bash -c 'cd "$1" && python3 toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/core.vs=src/vs/core.vs src/vs/analyzer.vs=src/vs/analyzer.vs' _ "$V" "$D/mint-work" "$D/root" || { restore; grep -a '^E ' $D/mint-work/serial/*/ses.out 2>/dev/null | tail -5; die "mint analyzer+core"; }
+step mint-an-core 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/core.vs=src/vs/core.vs src/vs/analyzer.vs=src/vs/analyzer.vs' _ "$T" "$D/mint-work" "$D/root" || { restore; grep -a '^E ' $D/mint-work/serial/*/ses.out 2>/dev/null | tail -5; die "mint analyzer+core"; }
 # 4. the records tree: corpus (mint) + kernel ports (boot, program-runtime re-encoded; closures, slab-io, vars the tree's)
 rm -rf $D/records; cp -a $D/root $D/records
 for ns in vs.kernel.wasm.closures vs.kernel.wasm.slab-io vs.kernel.wasm.vars; do cp -a $V/records/$ns $D/records/ || die "copy $ns"; done
@@ -54,9 +56,9 @@ cd $V; git add -A -- src test scripts records; for f in $PAIR_FILES kernel.wasm 
 git diff --cached --quiet || git -c user.name=race-nk -c user.email=race-nk@local commit -q -m "R1: ROWK1 + ROWMAP over pair-13 records (local)"; C=$(git rev-parse HEAD); say "source commit $C"
 # 6. link and land
 rm -rf $D/stream $D/link
-step linkstream 300 bash -c 'cd "$1" && python3 toolchain/records.py linkstream "$1/records" "$2"' _ "$V" "$D/stream" || die linkstream
-step byform-link 3000 bash -c 'cd "$1" && KERNEL_KEYSTREAM=1 toolchain/byform-link "$2" "$3"' _ "$V" "$D/link" "$D/stream" || die byform-link
-lrc=0; step byform-land 3000 bash -c 'cd "$1" && toolchain/byform-land "$2" "$3"' _ "$V" "$D/link" "$C" || lrc=$?
+step linkstream 300 bash -c 'cd "$1" && python3 vs/toolchain/records.py linkstream "$1/vs/records" "$2"' _ "$T" "$D/stream" || die linkstream
+step byform-link 3000 bash -c 'cd "$1" && KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$2" "$3"' _ "$T" "$D/link" "$D/stream" || die byform-link
+lrc=0; step byform-land 3000 bash -c 'cd "$1" && vs/toolchain/byform-land "$2" "$3"' _ "$T" "$D/link" "$C" || lrc=$?
 grep -aE 'SPEED-GATE' $D/logs/byform-land.log | tail -2
 [ $lrc = 0 ] || die "byform-land rc=$lrc"
 L=$D/link/land; rm -rf $D/pair; mkdir -p $D/pair
