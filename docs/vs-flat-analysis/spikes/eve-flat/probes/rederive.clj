@@ -1,0 +1,25 @@
+;; Re-derivation of defect A at the Eve release tip: what do pack / open / bytes / open-checked answer?
+(require '[eve.flat :as flat])
+(println "REDERIVE java" (System/getProperty "java.version") "clojure" (clojure-version))
+(def recs (mapv (fn [i] {:id i :name "station" :score (* 1.5 i) :active true}) (range 100)))
+(defn attempt [label f]
+  (try (let [r (f)] (println "REDERIVE" label "->" (if (bytes? r) (str "byte[" (alength ^bytes r) "]") (str (.getName (class r))))))
+       (catch Throwable t
+         (println "REDERIVE" label "THREW" (.getName (class t)) "|" (.getMessage t) "| data" (pr-str (ex-data t)))
+         (when-let [st (first (filter #(re-find #"eve\.flat" (.getClassName ^StackTraceElement %)) (.getStackTrace t)))]
+           (println "REDERIVE   at" (str st))))))
+(attempt "(flat/pack recs)" #(flat/pack recs))
+(attempt "(flat/open (flat/pack recs))" #(flat/open (flat/pack recs)))
+(attempt "(flat/bytes (flat/pack recs))" #(flat/bytes (flat/pack recs)))
+(attempt "(flat/open (flat/bytes (flat/pack recs)))" #(flat/open (flat/bytes (flat/pack recs))))
+(attempt "(flat/open-checked (flat/bytes (flat/pack recs)))" #(flat/open-checked (flat/bytes (flat/pack recs))))
+(attempt "(flat/open-checked (flat/pack recs))" #(flat/open-checked (flat/pack recs)))
+(attempt "(flat/pack 42)  ; scalar" #(flat/pack 42))
+(attempt "(flat/open 42)" #(flat/open 42))
+(attempt "(flat/open nil)" #(flat/open nil))
+(attempt "(flat/open \"str\")" #(flat/open "str"))
+(attempt "(flat/bytes {:a 1})  ; plain map" #(flat/bytes {:a 1}))
+(attempt "(flat/bytes 42)" #(flat/bytes 42))
+(attempt "(flat/pack (flat/pack recs)) ; repack a handle" #(flat/pack (flat/pack recs)))
+(attempt "(flat/open (flat/detach-bytes?)) n/a" #(identity :skip))
+(shutdown-agents)
