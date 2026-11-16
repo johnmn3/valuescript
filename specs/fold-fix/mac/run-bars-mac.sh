@@ -32,7 +32,7 @@
 # $VS_WORK/tools and prepended to PATH, then preflighted with transform.py's flags.
 #
 # Env: VS_HOME (~ /1brc-vs)  VS_WORK (~ /1brc-jobs/mac-bars)  VS_BENCH  VS_PAIR_DIR
-#      VS_REPO  VS_BRANCH  VS_PYTHON  REPS (3)  CALM_MAX (3)  CALM_WAIT (2700)  SKIP_CALM=1
+#      VS_REPO  VS_BRANCH  VS_PYTHON  REPS (3)  CALM_LOAD (max(3, 0.5*ncpu))  CALM_WAIT (2700)  SKIP_CALM=1
 set -euo pipefail
 
 VS_HOME=${VS_HOME:-$HOME/1brc-vs}
@@ -42,7 +42,6 @@ VS_BRANCH=${VS_BRANCH:-grok/1brc-fold-fix}
 ART_REPO=${ART_REPO:-https://github.com/johnmn3/atom.broker}
 ART_BRANCH=${ART_BRANCH:-claude/upbeat-fermi-4xc6x4}
 REPS=${REPS:-3}
-CALM_MAX=${CALM_MAX:-3}
 CALM_WAIT=${CALM_WAIT:-2700}
 PFX=${PFX:-9}
 # Box pin: wasm2wat 1.0.39 (official release; byte-identical to the box's /home/box/.local/bin/wasm2wat).
@@ -100,6 +99,11 @@ ncpu() {
   if [ -z "${FORCE_DARWIN:-}" ] && command -v nproc >/dev/null 2>&1; then nproc
   else sysctl -n hw.ncpu 2>/dev/null || sysctl -n hw.logicalcpu 2>/dev/null || echo 1; fi
 }
+# Mac-only threshold. The Linux box gate (pair9/calm-gate.sh) still uses CALM_MAX:-3.
+# Default max(3, 0.5*ncpu) so a 10-core M5 whose idle load1 sits at 3.3-3.8 can pass; override with CALM_LOAD.
+if [ -z "${CALM_LOAD:-}" ]; then
+  CALM_LOAD=$(awk -v n="$(ncpu)" 'BEGIN{t=0.5*n; if (t<3) t=3; print t}')
+fi
 
 install_shims() {
   # GNU -> BSD translations used by vs-wasm-leg, pair7-ladder.sh (stat -c, timeout, sha256sum, nproc).
@@ -118,17 +122,85 @@ if [ -n "$fmt" ]; then
 fi
 exec /usr/bin/stat "$@"
 SH
+  # Do not poll with sleep 1: that added a ~1s floor to every ROW wall, cfast included.
+  # fork/waitpid + setitimer, exit 124 on expiry. If TIMEOUT_WALL_FILE is set, write the
+  # child's monotonic seconds (not including this interpreter's startup).
   cat > "$SHIMS/timeout" <<'SH'
-#!/usr/bin/env bash
-if [ "${1:-}" = "-k" ]; then shift 2; fi
-case "${1:-}" in --signal=*) shift;; esac
-case "${1:-}" in --*) shift;; esac
-secs=$1; shift
-"$@" & pid=$!; t=0
-while kill -0 $pid 2>/dev/null; do sleep 1; t=$((t+1))
-  if [ $t -ge "$secs" ]; then kill -TERM $pid 2>/dev/null; sleep 3; kill -KILL $pid 2>/dev/null; wait $pid 2>/dev/null; exit 124; fi
-done
-wait $pid; exit $?
+#!/usr/bin/env python3
+import os, sys, signal, time, errno
+
+args = sys.argv[1:]
+if args and args[0] == "-k":
+    args = args[2:]
+while args and args[0].startswith("--"):
+    args = args[1:]
+if len(args) < 2:
+    sys.stderr.write("timeout: usage: timeout SECONDS COMMAND [ARGS]\n")
+    sys.exit(125)
+try:
+    secs = float(args[0])
+except ValueError:
+    sys.stderr.write("timeout: invalid duration '%s'\n" % args[0])
+    sys.exit(125)
+cmd = args[1:]
+
+def write_wall(t0):
+    path = os.environ.get("TIMEOUT_WALL_FILE") or ""
+    if not path:
+        return
+    try:
+        with open(path, "w") as f:
+            f.write("%.6f\n" % (time.monotonic() - t0))
+    except OSError:
+        pass
+
+t0 = time.monotonic()
+pid = os.fork()
+if pid == 0:
+    try:
+        os.execvp(cmd[0], cmd)
+    except OSError:
+        os._exit(127)
+
+stage = [0]
+def on_alrm(signum, frame):
+    if stage[0] == 0:
+        stage[0] = 1
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except OSError:
+            pass
+        signal.setitimer(signal.ITIMER_REAL, 3)
+    else:
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except OSError:
+            pass
+
+signal.signal(signal.SIGALRM, on_alrm)
+if secs > 0:
+    signal.setitimer(signal.ITIMER_REAL, secs)
+else:
+    on_alrm(signal.SIGALRM, None)
+
+while True:
+    try:
+        _wpid, status = os.waitpid(pid, 0)
+        break
+    except OSError as e:
+        if e.errno == errno.EINTR:
+            continue
+        write_wall(t0)
+        raise
+signal.setitimer(signal.ITIMER_REAL, 0)
+write_wall(t0)
+if stage[0]:
+    sys.exit(124)
+if os.WIFEXITED(status):
+    sys.exit(os.WEXITSTATUS(status))
+if os.WIFSIGNALED(status):
+    sys.exit(128 + os.WTERMSIG(status))
+sys.exit(1)
 SH
   cat > "$SHIMS/sha256sum" <<'SH'
 #!/usr/bin/env bash
@@ -478,17 +550,17 @@ write_inputs() {
 calm_gate() {
   [ "${SKIP_CALM:-0}" = 1 ] && { say "calm-gate skipped (SKIP_CALM=1)"; return 0; }
   local s=0 w=0 L=99
-  say "calm-gate: need load1 < $CALM_MAX x3, max ${CALM_WAIT}s (now $(load1))"
+  say "calm-gate: need load1 < $CALM_LOAD x3, max ${CALM_WAIT}s (now $(load1))"
   while [ $s -lt 3 ]; do
     L=$(load1)
-    if awk "BEGIN{exit !($L < $CALM_MAX)}"; then s=$((s+1)); else s=0; fi
+    if awk "BEGIN{exit !($L < $CALM_LOAD)}"; then s=$((s+1)); else s=0; fi
     if [ $s -lt 3 ]; then
       sleep 20; w=$((w+20))
-      [ $((w % 300)) -eq 0 ] && say "calm-gate still waiting ${w}s, load1 $L"
+      [ $((w % 300)) -eq 0 ] && say "calm-gate still waiting ${w}s, load1 $L (need < $CALM_LOAD)"
     fi
-    [ $w -gt "$CALM_WAIT" ] && { say "calm-gate: NOT calm after ${w}s (load1 $L) — running anyway, load printed per row"; return 1; }
+    [ $w -gt "$CALM_WAIT" ] && { say "calm-gate: NOT calm after ${w}s (load1 $L, need < $CALM_LOAD) — running anyway, load printed per row"; return 1; }
   done
-  say "calm-gate: calm after ${w}s (load1 $L)"
+  say "calm-gate: calm after ${w}s (load1 $L, need < $CALM_LOAD)"
   return 0
 }
 
@@ -549,7 +621,7 @@ run_bars() {
   for r in $(seq 1 "$REPS"); do
     for d in m5 v500k; do
       for w in 1 4; do
-        say "load1=$(load1) rep=$r $d ${w}w"
+        say "load1=$(load1) calm_load=$CALM_LOAD rep=$r $d ${w}w"
         VL_REP=$r bash "$LAD" ref "$BENCH/$d.txt" "$w" || true
         VL_REP=$r bash "$LAD" run "van$PFX" "$TREE" "$BENCH/$d.txt" "$w" 250000 phases || true
         VL_REP=$r bash "$LAD" run "bs$PFX" "$TREE" "$BENCH/$d.txt" "$w" "$w" 8388608 phases || true
@@ -577,6 +649,8 @@ for m in pat.finditer(text):
         return mm.group(1).rstrip("s")
     fold = re.search(r"fold-ms (\d+)", body)
     workers = re.search(r"workers-ms (\d+)", body)
+    fmtms = re.search(r"format-ms (\d+)", body)
+    wms = re.search(r"wall_ms=(\d+)", body)
     ns = grab("ns/row")
     wall = grab("wall")
     rows.append(dict(
@@ -587,6 +661,8 @@ for m in pat.finditer(text):
         hash=(grab("hash") or ""),
         fold=int(fold.group(1)) if fold else None,
         workers=int(workers.group(1)) if workers else None,
+        format=int(fmtms.group(1)) if fmtms else None,
+        wall_ms=int(wms.group(1)) if wms else None,
     ))
 
 def pick(prefix, data, w, metric, pred=None):
@@ -598,13 +674,13 @@ def pick(prefix, data, w, metric, pred=None):
         return None
     return min(cand, key=lambda r: r[metric])
 
-def best(prefix, data, w, metric="ns"):
+def best(prefix, data, w, metric="wall"):
     return pick(prefix, data, w, metric)
 
-def first(prefix, data, w, metric="ns"):
+def first(prefix, data, w, metric="wall"):
     return pick(prefix, data, w, metric, lambda r: r["rep"] == 1)
 
-def later_best(prefix, data, w, metric="ns"):
+def later_best(prefix, data, w, metric="wall"):
     return pick(prefix, data, w, metric, lambda r: r["rep"] > 1)
 
 def hashes_ok(data):
@@ -695,10 +771,47 @@ for data, w in (("m5", 1), ("m5", 4), ("v500k", 1), ("v500k", 4)):
         b4_ok = False
     notes.append("%s/%dw warm %.0f vs cold %.0f vs cfast %.0f" % (data, w, warm["ns"], cold["ns"], cref["ns"]))
 print("BAR 4  past C cold, repeats:              " + ("PASS" if b4_ok else "FAIL") + "  (" + "; ".join(notes) + ")")
+print()
+print("timing (best-of-N wall vs in-program MAIN / cfast wall_ms):")
+sanity_fail = []
+for data, w in (("m5", 1), ("m5", 4), ("v500k", 1), ("v500k", 4)):
+    for prefix, label in (("van", "van"), ("bs", "bs"), ("cfast", "cfast")):
+        r = best(prefix, data, w)
+        if r is None or r["wall"] is None:
+            print("  %s/%dw %-5s  n/a" % (data, w, label))
+            continue
+        if prefix == "cfast":
+            extra = "wall_ms=%s" % (r["wall_ms"] if r["wall_ms"] is not None else "?")
+            if r["wall_ms"]:
+                extra += "  (%.2fx)" % (r["wall"] * 1000.0 / r["wall_ms"])
+        elif r["fold"] is not None:
+            extra = "MAIN fold-ms %s format-ms %s" % (
+                r["fold"], r["format"] if r["format"] is not None else "?")
+        elif r["workers"] is not None:
+            extra = "MAIN workers-ms %s format-ms %s" % (
+                r["workers"], r["format"] if r["format"] is not None else "?")
+        else:
+            extra = ""
+        print("  %s/%dw %-5s  wall=%.3fs  %s" % (data, w, label, r["wall"], extra))
+
+for r in rows:
+    if not r["tag"].startswith("cfast") or r["failed"] or r["wall"] is None or r["wall_ms"] is None:
+        continue
+    cap = 3.0 * max(r["wall_ms"], 1) / 1000.0
+    if r["wall_ms"] == 0:
+        cap = 0.1
+    if r["wall"] > cap:
+        sanity_fail.append(
+            "cfast %s/%dw r%d wall=%.3fs exceeds 3x wall_ms=%d (cap %.3fs) — timeout shim or clock is padding the wall"
+            % (r["data"], r["w"], r["rep"], r["wall"], r["wall_ms"], cap))
 print("inputs: %s   log: %s" % (kind, log))
 for r in rows:
     if r["failed"]:
         print("  FAILED %s-%s-%dw-r%d" % (r["tag"], r["data"], r["w"], r["rep"]))
+for msg in sanity_fail:
+    print("SANITY FAIL: " + msg)
+if sanity_fail:
+    sys.exit(1)
 PY
 }
 
@@ -719,6 +832,26 @@ self_test() {
   trc=$?
   set -e
   [ "$trc" = 124 ] || die "timeout shim did not return 124 (got $trc)"
+  # The old sleep-1 poll added a ~1s floor to every row. The wall file is the child alone.
+  python3 - "$tmp/timeout-wall" <<'TS'
+import os, sys, time, subprocess
+wallf = sys.argv[1]
+os.environ["TIMEOUT_WALL_FILE"] = wallf
+t0 = time.monotonic()
+r = subprocess.run(["timeout", "5", "true"])
+outer = time.monotonic() - t0
+inner = float(open(wallf).read()) if os.path.exists(wallf) else 99
+if r.returncode != 0 or inner >= 0.25 or outer >= 0.5:
+    sys.stderr.write("timeout true: rc=%s child=%.3fs outer=%.3fs (want child<0.25 outer<0.5)\n" % (r.returncode, inner, outer))
+    sys.exit(1)
+t0 = time.monotonic()
+r = subprocess.run(["timeout", "5", "sleep", "0.2"])
+outer = time.monotonic() - t0
+inner = float(open(wallf).read())
+if r.returncode != 0 or not (0.15 <= inner <= 0.45) or outer >= 0.8:
+    sys.stderr.write("timeout sleep 0.2: rc=%s child=%.3fs outer=%.3fs\n" % (r.returncode, inner, outer))
+    sys.exit(1)
+TS
   local stations=
   for p in "$VS_HOME/bench/1brc/stations.js" "$TREE/bench/1brc/stations.js" \
            /workspace/jobs/vol/1brc/valuescript/bench/1brc/stations.js; do
@@ -824,6 +957,6 @@ write_inputs
 calm_gate || true
 build_progs
 run_bars
+summarize || die "cfast wall sanity failed (SANITY FAIL above): external wall > 3x cfast wall_ms"
 say "DONE rows"
-summarize
 say "paste-back log: $LOG"
