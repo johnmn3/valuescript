@@ -40,6 +40,6 @@
 ;; enforces, taken from this file.
 {:paths []
  :deps {eve/eve {:git/url "https://github.com/johnmn3/atom.broker"
-                 :git/sha "e31a079875ffeaf4c9460d9a96145d2017d6cf64"}
+                 :git/sha "5510dd62c405798579f2cd9c4b2869f4730b1487"}
         cohost/cohost {:git/url "https://github.com/johnmn3/cohost.cljc"
                        :git/sha "f0961074bd619a48c100f4aafa3d24801ab0b28a"}}}
