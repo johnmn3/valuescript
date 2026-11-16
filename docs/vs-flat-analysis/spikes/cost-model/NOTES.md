@@ -56,8 +56,8 @@ A measurement and reading unit: no product source of the tree is changed. Every 
    packed array (an `int-array` is an array of boxes).
 6. **The changes that give 10× are small and in the emitter** — type the inliner's `let` (58×–220× on helper-shaped
    code), box once at a boxed sink, read float64 fields and f64 memory inline (134×–340×), let a declared field beat
-   a reserved name (485×) — plus two kernel changes: a scope that never materialized closes with no keep (3.9× on
-   every reader row that hands back a stored value) and a scope that keeps without opening a log. §7 ranks them.
+   a reserved name (485×) — plus two kernel changes: a scope that never materialized closes with no keep (3.9×, and 7×–11×
+   executed without the wrapper, on every reader row that hands back a stored value) and a scope that keeps without opening a log. §7 ranks them.
 7. **A packed table read from ordinary VS source today** (`t10/flatscan.vs`, §8; 8,192 records): **10.4–13 ns a field
    and 21 B a record**, against 6,469 ns and 1,571 B for the same field of a map in a vector (600×, 75×) and 825 ns
    and 391 B for a struct in a vector. The two cliffs are on the same page: the same read through nested helper fns
