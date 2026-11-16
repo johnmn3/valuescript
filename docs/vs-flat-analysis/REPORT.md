@@ -230,10 +230,43 @@ not `=`. `deftype_equals_test` stays red for an older, separate defect (a declar
 **Cost of the fix**, in executed instructions for a two-integer struct: build 822 → 850; first store into a holder
 429 → 11,877; later stores 429 → 567; `=` 2,075 → 1,012.
 
-**Build status**: the one build this fix needs was started at 3:30 AM ET on Nov 16. Its result is recorded below
-when it finishes.
+**Built, tested and merged**: `release/vs` is at `03afb7404` (Nov 16, 4:23 AM ET), a fast-forward of twelve commits
+from `620dcabb8`. Compiler `981a7da173dd88c5`, runtime core `5abb719fb4988cd7`, kernel `f1ec74f69c3c0d8d`.
 
-_Build result: pending._
+| Build step | Result |
+|---|---|
+| Kernel rebuild | 315 s, valid, built with encryption support as every shipped kernel is |
+| Records | one compiler definition (`prog-h-ident-key?`) and the program-runtime module's 5 changed and 6 new definitions; all 2,811 encoded bodies equal an independently assembled copy of the same source; records check: stale 0, doubled 0 |
+| Link | valid, 13,986,576 B; no unresolved calls; dispatch check clean |
+| Install step | 415 s. It first stopped because the tool looks for the repository in the parent folder; the 1BRC lane's fix for that (`d29818bbb`) is taken as it is and is now on `release/vs` too |
+
+| Test on the built compiler | Result |
+|---|---|
+| Direct kernel checks | 13 / 13, 8 / 8, 4 / 4; encryption checks 29 / 29 and 20 / 20 |
+| `struct_value_test` (13 tests) and `struct_value_digest_test` (4 tests) | 119 and 23 passed, 0 failed |
+| The flipped equality rows of the two files this box cannot compile | 17 passed (14 passed, 3 failed before) |
+| 47 struct-key operations, one a process | 1 crashes, down from 9; the one left is `.indexOf`, the same before the fix |
+| `fixed_layout_struct_test` and 29 more related files | pass |
+| `deftype_equals_test` | 6 passed, 1 failed: the older declared-`equals` defect, as before |
+| `fin_u15_hash_test`; `merkle_diff_test`, `merkle_sorted_test`, `merkle_phase5_cas_probe_test` | red or uncompilable on the shipped compiler too; unchanged |
+
+| Wall-clock cost | Before | After |
+|---|---:|---:|
+| Build a two-integer struct | 3,582 ns | 3,641 ns |
+| `conj` it onto a vector | 16,973 ns | 14,252 ns |
+| `assoc` it into a map | 55,228 ns | 48,511 ns |
+| `=` of two equal instances | 137 ns (answered false) | 282 ns (answers true) |
+| `hash` of an instance | 1,502 ns | 4,349 ns |
+
+**Not run**: `merkle_eq_test`, `fin_u5_records_test`, `pkt_a6d_types_test` and `net_walk_test` do not compile on this
+box before or after the fix (§6); only their changed rows ran, as copies. Two threads sealing one struct at the same
+moment is argued in the notes and exercised by no test. The whole suite was not run.
+
+**Behaviour change to know about**: writing a struct to pages or over the network used to write wrong data silently.
+It now refuses by name, because a struct has no wire form yet.
+
+**One gate is broken on `release/vs` independent of this fix**: `scripts/check-artifact-freshness` looks for a file
+under `vs/` and exits with an error in the standalone repository.
 
 ### 5.2 `eve.flat/pack` (#15) — `spikes/eve-flat/NOTES.md`
 

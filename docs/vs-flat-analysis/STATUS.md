@@ -180,3 +180,19 @@ Token use, measured (every transcript of this session on the box, one row per mo
 5,725,398 cache writes, 2,148,584 output, 3,485 fresh input. By who: eve-pin 233.9 M, cost-model 191.5 M,
 struct-defect 185.7 M, eve-flat 139.4 M, flat-heap 37.2 M, the lane's own loop 67.4 M. The agents each re-read a
 context of 390,000–540,000 tokens on every one of 93–430 calls; that is where the tokens went.
+
+### Nov 16 2026, 4:22 AM ET — the struct value fix is built, tested and merged to release/vs
+
+`release/vs` `620dcabb8` → `03afb7404` (fast-forward, twelve commits; read back by `git ls-remote`). The same commit
+is `lane-m/vs-struct-value`. Done by the lane alone, no agents: scripts in `/home/user/lane-tools/struct-*.sh`, logs in
+`/home/user/kb/struct-*.log` on the box.
+
+- Build: kernel rebuild 315 s; core.vs harvest 257 s; the program-runtime port re-encoded 32 defns a process in 409 s
+  (one a process ran at about 0.5 defn/s and was stopped); parity 2811/2811; records check stale 0 · doubled 0; link
+  VALID in about 4.5 min (template 44 s); land 415 s after taking the 1BRC lane's layout fix `d29818bbb`.
+- Tests on the built pair: kernel-direct 13/13, 8/8, 4/4, 29/0, 20/0; struct_value_test 119/0 and
+  struct_value_digest_test 23/0 under `vs test`; flips 17/0; key operations 47 run, 1 trap (`.indexOf`, unchanged);
+  30 related files pass; older reds unchanged (deftype_equals #39, fin_u15_hash, three files uncompilable here).
+- Corrections banked the same night: the consolidated report first presented stand-in numbers as findings about
+  flat, and called packing at deref unaffordable from a user-level loop. Both are corrected in REPORT.md.
+- Not started: making Eve's flat objects fast on VS. Eve's flat code has not loaded on VS on this box.
