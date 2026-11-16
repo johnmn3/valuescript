@@ -8,6 +8,9 @@ label="$1"; eve="$2"
 pat="${3:-vs/(blob_enc|eve_disk|merkle_diff|merkle_sorted|net_load|net_remote_atom|net_run|net_walk|shape_int64|shape_list|shape_map|shape_vector|tl_01b_blob_roundtrip|tl_01c_blob_sha_index|tl_01d_blob_missing_error)_test\.vs$}"
 S="/tmp/claude-0/-home-user/ea8fc796-f5aa-5712-9a6c-5cecab4dd24f/scratchpad/eve-pin/tests-$label-$(date +%s)"
 mkdir -p "$S" && cd "$S" || exit 1
+# the tests read their fixtures by a path relative to the working directory (test/vs/fixtures/… or vs/test/vs/fixtures/…),
+# and the run preopens only that directory: a copy of the fixtures stands where the tests look, in the scratch directory
+mkdir -p test/vs && cp -r "$VS/test/vs/fixtures" test/vs/fixtures || exit 1
 echo "EVE-TESTS label=$label eve=$(git -C "$eve" rev-parse --short HEAD) vs=$(git -C "$VS" rev-parse --short HEAD) cwd=$S"
 t0=$(date +%s)
 # TEST_ROOTS: VS_CLJ_ROOTS for the run (a root read before eve's — the eve.host measurement shim)

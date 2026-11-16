@@ -105,8 +105,9 @@ What VS's own sources read from the Eve tree today (*read*, `grep` over `src/`):
 (`eve_disk.vs:46-48`). **Correction to the phase-1 report**: it called `vs.eve-disk` "Eve's cross-process disk format
 written again, byte for byte" — the format code is, but its reclamation is canonical Eve read from the Eve tree
 (`eve_disk.vs:37-45`: "Reclamation is eve's own code, read as-is"). So every one of those seven Eve namespaces is one
-whose public → pin change VS meets the moment the Eve root moves: three changed (`eve.net.codec`, `eve.net.snapshot`,
-`eve.tally`, `eve.deftype-proto.alloc` — four), and three of them moved root.
+whose public → pin change VS meets the moment the Eve root moves: four of them changed (`eve.net.codec`,
+`eve.net.snapshot`, `eve.tally`, `eve.deftype-proto.alloc`) and two of those moved root (`eve.net.codec`,
+`eve.net.snapshot`).
 
 ### 1.4 What the pin changes in MEANING for VS (read at `67fbb79`)
 
@@ -172,7 +173,7 @@ a set that needs `eve.net.codec` (the codec set) would not find it under the pin
 the launcher's own default Eve tree — **the public `eve.net.codec` compiled into a module otherwise made from the
 pin: two Eve trees in one kernel module, silently.**
 
-**Measured** (`tools/equiv.sh /home/user/eve-0932-pin`, `logs/equiv-pin.log`, 1:52–2:00 AM ET — the roots as the
+**Measured** (`tools/equiv.sh /home/user/eve-0932-pin`, `logs/equiv-pin.log`, 1:52:14–1:58:24 AM ET — the roots as the
 script computed them before the edit, launcher's Eve root at its default, against the roots after it):
 
 | set | prelude with the OLD roots, aimed at the pin | prelude with the edit | reading |
@@ -182,7 +183,7 @@ script computed them before the edit, launcher's Eve root at its default, agains
 | codec | `vs1-prelude-866387047` — **the public tree's prelude, byte for byte** | `vs1-prelude-978616920` (313,835 B, 17 pieces from the pin) | the old script aimed at the pin composes the PUBLIC `eve.net.codec` |
 | coll | `vs1-prelude-828986745` | the same | 115 pieces, 1,375,456 B, 53 from the pin (public: 98 pieces, 1,073,449 B) |
 | atom | `vs1-prelude-4093812457` | the same | 127 pieces, 1,589,346 B, 65 from the pin (public: 111 pieces, 1,260,446 B) |
-| types | see the log | | |
+| types | `vs1-prelude-1048950713` | the same | 102 pieces, 1,132,341 B, 45 from the pin (public: 50 pieces, 612,021 B) — at the pin `eve.deftype` pulls the flat sister and the chunk in |
 
 ### 2.3 The edit (banked with these notes)
 
@@ -367,4 +368,125 @@ delivered flat value is `clojure.core`'s.
 
 ### 5.2 The require probes — PENDING (table below is filled as the queue drains)
 
-## 6. The answer to "Right?" — PENDING
+### 5.3 What stands behind the first refusal (read — the compiler stops at the first, so the rest is counted)
+
+Each namespace's OWN file, the text VS's reader keeps (`tools/cljsel.py`: the first of `:clj` / `:default` in each
+reader conditional), counted by `tools/behind.py`. VS has no reader feature of its own (`src/vs/reader.vs:1602-1617`:
+the file's dialect, `clj` by default, else `:default`), so wherever Eve's file says `#?(:clj … :cljs …)` VS reads the
+JVM's side.
+
+| namespace | forms | own macros | `deftype` / `definterface` / `proxy` | `System/arraycopy` | `Double/` `Float/` statics | classes VS has no file for | `requiring-resolve` | `clojure.lang.*` names |
+|---|---:|---:|---|---:|---:|---|---:|---:|
+| `eve.flat` | 9 | 0 | 0 / 0 / 0 | 0 | 0 | — | 1 | 0 |
+| `eve.flat.source` | 3 | 0 | 0 / 0 / 0 | 0 | 0 | — | 0 | 0 |
+| `eve.flat.sio` | 12 | 0 | 1 / 0 / 0 | 2 | 0 | — | 0 | 0 |
+| `eve.flat.contract` | 38 | 0 | 0 / 0 / 0 | 0 | 0 | — | 0 | 0 |
+| `eve.flat.image` | 44 | 0 | 1 / 0 / 0 | 3 | 0 | — | 0 | 1 |
+| `eve.flat.chunk` | 178 | 2 | 8 / 1 / 2 | 0 | 5 | `java.lang.Iterable`, `java.math.BigInteger`, `java.security.MessageDigest` | 0 | 21 |
+| `eve.flat.check` | 35 | 0 | 1 / 0 / 0 | 0 | 0 | — | 0 | 0 |
+| `eve.flat.build` | 2 | 0 | 1 / 1 / 0 | 3 | 0 | — | 0 | 0 |
+| `eve.flat.place` | 17 | 0 | 0 / 0 / 0 | 1 | 0 | — | 0 | 0 |
+| `eve.flat.freeze` | 43 | 0 | 3 / 0 / 0 | 0 | 0 | — | 0 | 12 |
+| `eve.flat.sister` | 31 | 0 | 0 / 0 / 0 | 0 | 2 | — | 1 | 0 |
+| `eve.flat.column` | 27 | 0 | 0 / 0 / 0 | 3 | 2 | `java.math.BigInteger`, `java.nio.ByteBuffer`, `java.nio.ByteOrder` | 0 | 1 |
+| `eve.flat.container` | 40 | 0 | 0 / 0 / 0 | 1 | 0 | `java.util.zip.Deflater`, `java.util.zip.Inflater` | 0 | 0 |
+| `eve.flat.io` | 23 | 0 | 2 / 0 / 0 | 0 | 0 | `java.io.Closeable` | 0 | 0 |
+| `eve.flat.stream` | 35 | 1 | 3 / 0 / 0 | 9 | 0 | — | 0 | 0 |
+| `eve.flat.transfer` | 39 | 0 | 0 / 0 / 0 | 0 | 0 | — | 1 | 0 |
+| `eve.flat.transit` | 2 | 0 | 0 / 0 / 0 | 0 | 0 | — | 2 | 0 |
+| `eve.deftype` | 4 | 3 | 0 / 0 / 0 | 0 | 0 | — | 0 | 0 |
+| `eve.dataset` | 22 | 0 | 0 / 0 / 0 | 0 | 0 | `java.lang.Iterable` | 0 | 6 |
+| `eve.array` | 65 | 0 | 0 / 0 / 0 | 0 | 0 | `java.lang.Iterable` | 1 | 12 |
+
+- `eve.flat.build` and `eve.flat.transit` are ONE `#?(:clj (do …))` each: JVM-only files that VS reads whole.
+  `eve.flat.column` says so in its docstring ("JVM only in this wave") and reads through `java.nio.ByteBuffer`.
+- The classes VS has no file for, over the 17 flat files: `java.nio.ByteBuffer`, `java.nio.ByteOrder`,
+  `java.util.zip.Deflater`, `java.util.zip.Inflater`, `java.io.Closeable`, `java.security.MessageDigest`,
+  `java.math.BigInteger`, `java.lang.Iterable` (VS ships 161 Java class files under `src/java/`, `src/clojure/lang/`
+  among them `Arrays`, `ArrayList`, `HashMap`, `ArrayDeque`, the byte-array streams and `File`).
+- `System/arraycopy`: 22 call sites in seven of the files; the cost-model seat measured it unserved (`unresolved
+  callee java.lang.System/arraycopy`, a `RUN-TRIP` at the call that `(catch Throwable …)` does not catch —
+  `spikes/cost-model/NOTES.md` §9). Re-measured below with the rest of the statics.
+- The whole vocabulary, per file: `tables/flat-jvm-census.md`.
+
+## 6. The answer to "all of the new flat stuff will automatically be in there, because eve is in there. Right?"
+
+**Not today.** The sentence is right about Eve's source and wrong about what VS compiles and ships. Three parts.
+
+### 6.1 What is true today
+
+1. **VS holds no copy of Eve; it reads whichever Eve tree stands beside it.** *Read*: the launcher's last library
+   roots are `${VS_EVE_ROOT:-<vs>/../eve}`'s `src` and its `hosts.edn` `:vs` row (`scripts/vs-wasm-leg:762-775`).
+   The only record of which Eve that should be is one prose row of `README.md:56`, and it names the public release
+   `4a92129`; nothing compares the tree with it. So "rebasing VS on the latest Eve" is not a VS commit today — it is
+   which directory is beside the VS tree. On this box that directory is the public release, which has no `eve.flat`
+   at all (§1.2).
+2. **One Eve namespace is inside the shipped kernel, and moving the pin does not touch it.** `eve.hamt-util` →
+   `src/vs/kernel/wasm/eve_hamt_util.vs`, 89 kernel functions; `kernel.wasm` exports 84 of them. *Measured*: the
+   generator's whole compile input is the same bytes at both Eve trees (§2.2), so the release pin forces no kernel
+   rebuild. *Read*: no kernel or corpus source calls an `eve_hamt_util__*` function — the one caller is the test
+   driver, `test/eve-kernel/kernel_eve.py`.
+3. **VS's own sources compose seven canonical Eve namespaces** from that tree (§1.3): the network atom's wire
+   (`eve.net.codec`, `eve.net.snapshot`, `eve.net.bytes`) and the disk atom's reclamation (`eve.tally`,
+   `eve.deftype-proto.alloc`, `eve.slab-io`).
+4. **At this VS pin the shipped CLI compiles no user macro, so no Eve namespace that reaches `eve.host` compiles —
+   at either Eve tree** (§2.4, §3, §5). That is 20 of the 24 Eve namespaces probed, all of VS's own Eve-composing
+   namespaces, the kernel-module generator, and every Eve type.
+5. **At the release pin flat is inside Eve's core** (§1.4 item 1), so the premise "Eve is in there, therefore flat is
+   in there" is true of the SOURCE: a VS that compiled Eve's types at this pin would compile the flat sister
+   registry and the chunk with them, with no side library.
+6. **And Eve's own ValueScript seat for flat is not written yet** (§1.4 items 2–3): VS's types adapter has no
+   `flat-type`; the flat handles exist only as JVM classes on the branch VS reads; `eve.flat.column`,
+   `eve.flat.build`, `eve.flat.io`, `eve.flat.container` and `eve.flat.transit` are JVM-only by their own docstrings
+   or their own `#?(:clj …)` bodies.
+
+### 6.2 The gap — ordered units
+
+Each unit names its failing command and message. "VS" and "Eve" say whose tree the change lands in.
+
+| # | whose | the unit | failing command → message (measured here unless marked *read*) |
+|---:|---|---|---|
+| 1 | VS | **A user macro expands in the CLI's compile.** The model-migration plan's own open half of U2.5 × U2.4 K1 ("the builder the CLI runs must be a `:redef` link … a landing decision", §2.4). Nothing below it can be measured further on VS until it lands. | `bin/vs compile probe.vs` of `(defmacro twice [x] (list 'do x x))` and one call → `X 2 0 1393 macroexpand: the macro mp.main/twice is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded none`, rc 75. The same under `VS_CLI_HOST=embed VS_CLI_COMPILE=session` → `vs-embed: image trapped: wasm trap: wasm unreachable instruction executed`, rc 1 after 215 s. |
+| 2 | VS | **VS's own `java.lang.Double` and `Float` files make `NaN` with a macro** (`src/java/lang/Double.vs:23-24`, `Float.vs:19-20` — library files, not corpus), so a namespace that only names `Double` or `Float` is refused even with no macro of its own. | `(ns p (:require [eve.flat.column]))`, `VS_EVE_ROOT` at the pin → `X 2 0 2097 macroexpand: the macro java.lang.Double/def-nan is not loaded …`, rc 75 |
+| 3 | VS | **`toolchain/eve-kernel` runs again, and a gate runs its `--check`.** The shipped set has no verdict at either Eve tree; three of the six sets (coll, atom, types) have no committed module; no gate runs the check. | `VS_EVE_ROOT=<either tree> toolchain/eve-kernel --check --set shipped` → `EVE-KERNEL: FATAL shipped: compile pair: X 2 0 1649 macroexpand: the macro eve.host/defcore is not loaded …`, rc 1 |
+| 4 | Eve | **`bb test:vs` finds its own tests**: `"apps/network-atoms/test"` joins the roots at `bb.edn:77`, and the task refuses `0 passed` (its regexp accepts an empty run; the extraction's proof C recorded one, *cited*). | `bb test:vs` in a copy of the pin → `X 2 0 0 Could not locate eve/net/wire_test.vs, … no source for namespace eve.net.wire-test (required by vs_main.vs)` · `Error while executing task: test:vs`, rc 75 |
+| 5 | VS | **The pin is recorded and checked** (§6.3): today the launcher reads whatever is beside the VS tree. | `tools/eve-pin-check.py proposed/eve-pin.edn` (no tree named: the launcher's default) → `EVE-PIN DRIFT (/home/user/eve …): roots digest 7f8c1399… (manifest 2637f980…); HEAD 4a921298… (manifest 67fbb79b…)`, rc 1 |
+| 6 | VS | **`vs.net.remote-atom` moves to the wire's generation 3.** At the pin Eve writes v3 references (one trunk image a collection entry) and refuses v2; VS's client walks v2 band roots. Eve's own note: "VS peers that write VSNP roots need the same migration on their side" (`apps/network-atoms/WIRE-FOLD-NOTE.md:17`). | *read* — not executable today: `vs.net.remote-atom` does not compile at either tree (unit 1; §3.2) |
+| 7 | Eve | **VS's `eve.types` gains `flat-type`**, so an `eve/deftype` on VS generates its flat sister instead of registering a layout alone. On the JVM it is one line over the shared generator (`adapters/types/jvm/src/eve/types.clj:87`: `(sio/flat-type ctx (hooks))`). | *read* (§1.4 item 2) — the expansion cannot run on VS before unit 1 |
+| 8 | Eve + VS | **A flat HANDLE VS can read.** Eve: `eve.flat.chunk`'s handles get a VS realisation (they are JVM classes on the branch VS reads; jank, bb and glj are stubbed off by name). VS: either its core readers reach a type's `Counted` / `ILookup` / `Seqable` / `equals`, or the flat kind is one the kernel's readers know. | `probes/jvm/handle.vs` → `(count r)` throws `count not supported on this type: Row`; `(get r :first)` and `(:first r)` answer `nil`; `(seq r)` throws; `(= r r2)` is `false` (§5.1) |
+| 9 | VS | **The JVM vocabulary the flat code names** — see §5.4 for each row as measured: `System/arraycopy` (22 sites), `java.nio.ByteBuffer` / `ByteOrder` (`eve.flat.column`), `java.util.zip.Deflater` / `Inflater` (`eve.flat.container`), `java.io.Closeable`, `java.security.MessageDigest`, `java.math.BigInteger`, `definterface`, `proxy` of `clojure.lang.APersistentMap`. | PENDING §5.4 |
+| 10 | Eve or VS | **A lane a static program can find.** `eve.flat`'s verbs and `eve.atom`'s flat delivery reach their lane by `requiring-resolve`; VS answers it by `resolve` over what the program linked (`src/vs/core.vs:17243-17249`), so a lane the program did not itself require is "not built". | PENDING §5.5 |
+| 11 | Eve | **`hosts.edn`'s `:vs` comment is stale both ways**: EM4's F1 is on VS main (`src/vs/analyzer.vs:2249,2264`), and the macro evaluator it speaks of no longer exists. `doc/hosts/valuescript.md` still records `bb test:vs` 260 passed (Oct 22). | *read* |
+| 12 | both | **Speed, once it compiles**: Eve's byte readers as the JVM branch spells them cost 3,110–52,468 ns a read on VS against 9.6 ns through a memory arm (*cited*, `spikes/cost-model/NOTES.md` §9); VS has no reader feature for Eve to hang a VS spelling on. | *cited* |
+
+### 6.3 What "vendoring off the release branch" should record
+
+*Read*: the procedure that existed (atom.broker `docs/eve-extraction/EXTRACTION.md:51-73`, `EXTRACTION-MAP.md:125-139`)
+is a file copy of the dep checkout at the pin, a sha256 walk of the copy against the checkout, and `bb test:vs` run
+inside the copy — "procedure, not a file": no manifest was ever written. Its recorded proof C accepted `bb test:vs`
+printing `0 passed, 0 failed` (`PROOFS.md:92-97`): the task's own regexp passes an empty run. And the VS tree's only
+record is the README row. Three things follow.
+
+1. **A manifest, in the VS tree, read by a check.** Proposed: `proposed/eve-pin.edn` (written; nothing reads it):
+   - *where from*: repository `https://github.com/johnmn3/atom.broker`, branch `release/eve-0.9.3.2`, **the commit**
+     (`67fbb79bfd1fff421aa3410d9eba2731fe4b06b0` here — the branch moved 13 commits past it within 70 minutes on
+     Nov 16), and the commit's date (Nov 15 2026, 11:27 PM ET);
+   - *how the tree is checked*: git's tree id of the commit (`2f9036825ac7a3201d07422d48c6319b9e3f2f39`) for a
+     checkout, and one **roots digest** — a sha256 over (sha256, path) of `hosts.edn` and every file under `src/`
+     and the `:vs` row's roots (`2637f980…`, 138 files at the pin; `7f8c1399…`, 125 files at the public release) —
+     which a plain copy answers too and which moves on any edit under a root VS reads
+     (`tools/eve-roots-digest.py`);
+   - *the `:vs` row as read* (18 roots), since two of them are new and one is not an adapter;
+   - *what is compiled into the kernel*: per shipped set, the module's sha256 and the sha256 of the generator's whole
+     compile input, so "the inputs did not move" is checkable in a second and a STALE module is known to be a kernel
+     landing before anyone starts one;
+   - *what was run*, by which VS commit and builder, with each check's own count — never an empty green.
+2. **A check, run where the launcher runs.** `tools/eve-pin-check.py <manifest> [<tree>]` (written, proposed): reads
+   the tree the launcher would read and answers `EVE-PIN CURRENT` or `EVE-PIN DRIFT: …`. **Measured here**: the pin
+   reads CURRENT; the public release DRIFT (roots digest, HEAD, tree); the moving work tree DRIFT (and "5 uncommitted
+   changes under the roots VS reads"); and with no argument — the tree beside the VS tree, what every `vs compile` on
+   this box reads — DRIFT. It belongs beside `scripts/check-artifact-freshness`, and `toolchain/eve-kernel --check`
+   belongs in the same place once it can run.
+3. **The README's Dependencies row** should then say what the manifest says — the atom.broker repository, the release
+   branch, the commit — in place of `SeniorCareMarket/eve` `4a92129`, and drop "consumed as git deps": the launcher
+   resolves no git dependency for Eve (*read*, `eve_vs_roots`), it reads a directory. Not edited here.
