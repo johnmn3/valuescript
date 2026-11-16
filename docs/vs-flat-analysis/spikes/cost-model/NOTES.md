@@ -344,7 +344,7 @@ Share of samples with the function anywhere on the stack (shares overlap: a box 
 
 Every sample from 20 % to 95 % of T sat inside the loop, so the loop is at least three quarters of T: **at least 8,000
 wasm instructions an iteration for the u16 helper, 11,800 for `nth` + sum, 11,250 for the float64 field, 42,000 for the
-map read** — against about 20 for the same u16 read typed in the rung.
+map read**. (The rung form of the same u16 read was not profiled; it runs in 17 ns, §5.)
 
 What it says:
 
@@ -357,7 +357,7 @@ What it says:
   `region_foreign_p`, `page_of` twice, `read_class_idx`, `free_on_owned_page` → `page_no_queue` →
   `bitmap_free_in_page_plain` → `read_bm_off` / `read_data_off` / `read_block_size`, `fl_push`; then
   `track_free_bump` → `page_of` again (`alloc.vs:3343-3356`, `:3358-3420`, `:3647-3695`). The innermost frames of the
-  samples are these accessors — `read_block_size`-family 12–19 % of self samples, `tl_desc`, `tl_page_of_desc`,
+  samples are these accessors — the `read_block_size` family 12–22 % of self samples, `tl_desc`, `tl_page_of_desc`,
   `page_of`, `tl_col`. `tally.vs:255-262` records the same reading from a wasmtime guest profile of Oct 28 ("the cost
   was the calls, not the arithmetic; wasmtime inlines nothing by default"), and §3's inliner column is its size here:
   1.3–2× on every boxed row.
