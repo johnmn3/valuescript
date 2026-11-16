@@ -5,7 +5,7 @@ Eve and cohost are vendored through cohost's vendoring (cohost.cljc `tools/vendo
 
 | Vendored root | Declared as | Source | What VS carries on top |
 |---|---|---|---|
-| `eve/` | `eve/eve` | johnmn3/atom.broker, the `release/eve-0.9.3.2` working line (tree = Eve's repository root) | the overlay in `vendor-overlay/` |
+| `eve/` | `eve/eve` | johnmn3/atom.broker, the `release/eve-0.9.3.2` working line (tree = Eve's repository root) | nothing |
 | `vendor/cohost/` (= cohost's `src/cohost`) | `cohost/cohost` | johnmn3/cohost.cljc | nothing |
 
 `multi-bodied/route2-teavm/vendor/cohost` is a link to `vendor/cohost`, so the TeaVM/cohost scripts keep their classpath
@@ -26,18 +26,12 @@ roots are in `.gitignore`. A seat without the API credential helper reads the so
 Exit codes are the driver's: 0 current, 2 a pin does not resolve, 3 usage or I/O, 4 a local edit inside a vendored root
 (named), 5 verify failed.
 
-## The overlay: VS's TeaVM host seat on Eve
+## VS's seats in Eve
 
-`deps.edn` gives `eve/eve` `:cohost.vendor/overlay "vendor-overlay"`:
-
-- `vendor-overlay/eve/adapters/{crypto,http,http-server,journal-file,process,region,thread}/teavm/` — the seven TeaVM
-  wasm-gc adapters, carried into `eve/` at the same paths. Eve's release line does not carry them (removed there in
-  f0693941e).
-- `vendor-overlay/eve.hosts-row.edn` — the `:teavm` row of `eve/hosts.edn`, set by the driver's patch step.
-
-These are VS's files, in this repository's history. Everything else under `eve/` and `vendor/cohost/` is upstream's
-bytes: to change it, change it upstream (Eve on atom.broker `release/eve-0.9.3.2`, cohost on cohost.cljc) and bump the
-pin in `deps.edn`.
+`eve/hosts.edn` carries `:vs` and `:teavm` (the TeaVM wasm-gc `:clj` sister body: seven adapters under
+`eve/adapters/*/teavm`). Both are Eve's files. Everything under `eve/` and `vendor/cohost/` is upstream's bytes: to
+change it, change it upstream (Eve on atom.broker's `release/eve-0.9.3.2` line, cohost on cohost.cljc) and bump the pin
+in `deps.edn`. cohost's vendoring can also carry a consumer-side overlay (`:cohost.vendor/overlay`); VS uses none.
 
 ## Imported from atom.broker
 

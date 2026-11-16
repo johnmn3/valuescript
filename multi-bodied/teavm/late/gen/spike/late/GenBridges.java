@@ -221,6 +221,27 @@ public class GenBridges {
     if (!is.contains("clojure/lang/IType") && !n.contains("$reify")) return;
     List<String> sorted = new ArrayList<>(is); Collections.sort(sorted);
     typeShapes.merge(sorted, 1, Integer::sum);
+    clashKeys(sorted);
+  }
+  /** A default that two of a type's interfaces both supply (JDK 21 List.reversed() / Comparator.reversed() on
+   *  cohost.memory-eve's EveBackedVector): the Clojure compiler emits the type's covariant bridge methods as a call
+   *  to ONE of them, and which one differs from one JVM run to the next (measured: the census AOT called
+   *  List.reversed, the recorded run of the same source called Comparator.reversed). The census therefore asks for
+   *  every supplier's bridge, not only the one its own compile happened to call. */
+  static void clashKeys(List<String> ifaces) {
+    Map<String, List<Method>> defs = new HashMap<>();
+    for (String i : ifaces) {
+      Class<?> c; try { c = cls(i); } catch (Throwable t) { continue; }
+      for (Method m : c.getMethods())
+        if (m.isDefault()) defs.computeIfAbsent(m.getName() + Arrays.toString(m.getParameterTypes()), k -> new ArrayList<>()).add(m);
+    }
+    for (List<Method> l : defs.values()) {
+      Set<Class<?>> owners = new HashSet<>();
+      for (Method m : l) owners.add(m.getDeclaringClass());
+      if (owners.size() < 2) continue;
+      for (Method m : l)
+        keys.add("V " + m.getDeclaringClass().getName().replace('.', '/') + " " + m.getName() + " " + Type.getMethodDescriptor(m));
+    }
   }
   /** host-shapes.txt for GenHosts: "<pool>: iface, iface" per shape the census shows a run-time type may take */
   static void writeShapes(File out) throws IOException {

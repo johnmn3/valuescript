@@ -36,7 +36,6 @@ vs/
   test/                           the .vs suite (test/vs/, test/src-editing/) and its fixtures
   multi-bodied/                   the TeaVM :clj sister body, U REPL and cohost boot
   eve/, vendor/cohost/            Eve and cohost, materialized from deps.edn by scripts/vendor.py (not committed)
-  vendor-overlay/                 VS's TeaVM host seat on the vendored Eve (7 adapters + the hosts.edn :teavm row)
   docs/clojure-runtime/           the Clojure-runtime notes that go with multi-bodied/
   VENDORED.md                     how Eve and cohost are vendored, and what VS carries on top
 ```
@@ -62,7 +61,7 @@ and names the file. [`VENDORED.md`](./VENDORED.md) has the details.
 
 | | |
 |---|---|
-| `eve/` | [Eve](https://github.com/SeniorCareMarket/eve) — the slab, STM and host substrate VS builds on. From its working line (atom.broker `release/eve-0.9.3.2`), plus VS's TeaVM wasm-gc host seat carried from `vendor-overlay/` |
+| `eve/` | [Eve](https://github.com/SeniorCareMarket/eve) — the slab, STM and host substrate VS builds on. From its working line (atom.broker `release/eve-0.9.3.2`), which carries VS's `:vs` and `:teavm` host seats |
 | `vendor/cohost/` | [cohost](https://github.com/johnmn3/cohost.cljc) — the multi-runtime host layer (stock Clojure on clj* hosts). `multi-bodied/route2-teavm/vendor/cohost` is a link to it |
 
 `multi-bodied/` (the TeaVM `:clj` sister body, the U REPL, the cohost boot) and `docs/clojure-runtime/` come from atom.broker
