@@ -1,0 +1,62 @@
+(ns cm.defs (:require [vs.memstat :as m]))
+(defn now [] (System/nanoTime))
+(defn cls-str [lap]
+  (loop [c 0 acc ""]
+    (if (< c 15)
+      (recur (inc c) (if (pos? (nth lap c)) (str acc " c" c ":" (nth lap c) "/" (nth lap (+ 16 c))) acc))
+      (if (pos? (nth lap 32)) (str acc " c15:+" (nth lap 32) "B") acc))))
+(defn report [what n dt lap r]
+  (let [ab (m/lap-bytes lap) a (nth ab 0) fr (nth ab 1)]
+    (println (str "CM|" what "|" n "|" (quot (* 10 dt) n) "|" (quot (* 10 a) n) "|" (quot (* 10 (- a fr)) n) "|" r "|" (cls-str lap)))))
+(defn bench [what f v n]
+  (f v 2000)
+  (m/lap!)
+  (let [t0 (now) r (f v n) t1 (now) lap (m/lap!)]
+    (report what n (- t1 t0) lap r)))
+;; what a read of a def, an atom and a literal costs inside a loop
+(def g-small 7)
+(def g-big 100000)
+(def g-dbl 2.5)
+(def g-vec [1 2 3])
+(def g-map {:a 1})
+(def g-str "station")
+(def g-atom (atom [1 2 3]))
+(def g-atom-n (atom 7))
+(defn D-small  [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? g-small) s (inc s))) s)))
+(defn D-big    [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? g-big) s (inc s))) s)))
+(defn D-big-sum [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (+ s g-big)) s)))
+(defn D-dbl    [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? g-dbl) s (inc s))) s)))
+(defn D-vec    [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? g-vec) s (inc s))) s)))
+(defn D-map    [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? g-map) s (inc s))) s)))
+(defn D-str    [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? g-str) s (inc s))) s)))
+(defn D-deref  [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? @g-atom) s (inc s))) s)))
+(defn D-deref-n [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? @g-atom-n) s (inc s))) s)))
+(defn D-param  [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? v) s (inc s))) s)))
+;; literals in a boxed sink
+(defn D-lit-kw  [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? :score) s (inc s))) s)))
+(defn D-lit-str [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? "station") s (inc s))) s)))
+(defn D-lit-big [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? 100000) s (inc s))) s)))
+(defn D-lit-dbl [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? 2.5) s (inc s))) s)))
+(defn D-lit-vec [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? [1 2 3]) s (inc s))) s)))
+;; the def'd collection read by a row
+(defn D-vec-nth [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? (nth g-vec 1)) s (inc s))) s)))
+(defn D-param-nth [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (if (nil? (nth v 1)) s (inc s))) s)))
+
+(let [n 200000]
+  (bench "read of a def holding 7, nil-tested" D-small nil n)
+  (bench "read of a def holding 100000, nil-tested" D-big nil n)
+  (bench "read of a def holding 100000 + sum" D-big-sum nil n)
+  (bench "read of a def holding 2.5, nil-tested" D-dbl nil n)
+  (bench "read of a def holding a vector, nil-tested" D-vec nil n)
+  (bench "read of a def holding a map, nil-tested" D-map nil n)
+  (bench "read of a def holding a string, nil-tested" D-str nil n)
+  (bench "deref of an atom holding a vector, nil-tested" D-deref nil n)
+  (bench "deref of an atom holding 7, nil-tested" D-deref-n nil n)
+  (bench "read of a parameter holding a vector, nil-tested" D-param [1 2 3] n)
+  (bench "the literal :score in a boxed sink" D-lit-kw nil n)
+  (bench "the literal \"station\" in a boxed sink" D-lit-str nil n)
+  (bench "the literal 100000 in a boxed sink" D-lit-big nil n)
+  (bench "the literal 2.5 in a boxed sink" D-lit-dbl nil n)
+  (bench "the literal [1 2 3] in a boxed sink" D-lit-vec nil n)
+  (bench "(nth g-vec 1) of a def'd vector, nil-tested" D-vec-nth nil n)
+  (bench "(nth v 1) of a parameter vector, nil-tested" D-param-nth [1 2 3] n))

@@ -1,321 +1,189 @@
 # cost-model — where VS's read time goes, and which levers give 10x
 
-Lane M phase 2, agent id `cost-model`. Created Nov 15 2026, 11:49 PM ET; updated as measurements land.
-**Status: IN PROGRESS** — sections marked *(pending)* have no measurement yet.
+Lane M phase 2, agent id `cost-model`. Nov 15 2026, 11:49 PM ET – Nov 16 2026 (US Eastern throughout).
+A measurement and reading unit: no product source of the tree is changed. Every number is tagged **measured here**
+(probe + log beside this file), *read* (file:line at the pin) or *cited*.
 
 ## Provenance
 
-- Tree: `/home/user/valuescript`, branch `lane-m/vs-flat-analysis`, HEAD `77ebaa7a8` (main `e62199fce` plus this lane's
-  docs). No source file of the tree is changed by this agent.
-- Tools on the PATH (printed here): wasmtime 45.0.1 (83166ba31), wabt 1.0.39 (`wasm-objdump`, `wasm2wat`).
-- Box: 4 cores, 15 GB. Every timing below was taken through `/home/user/lane-tools/bench.sh` (one global lock).
-- Scratch: `/tmp/claude-0/-home-user/ea8fc796-f5aa-5712-9a6c-5cecab4dd24f/scratchpad/cost-model/`; probe sources and
-  trimmed logs are copied beside this file.
-- Driver: `cm.sh <dir> <stem> <runs>` — `bin/vs compile <stem>.vs -o <stem>.wasm --debug` (names attached),
-  `wasm-objdump -d`, then the module run `<runs>` times under
-  `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/`.
-- Harness (in every probe): `(m/lap!)`, `t0`, `(f v n)`, `t1`, `(m/lap!)` — `vs.memstat`'s per-class alloc / free counts
-  over the timed call; "allocated" = blocks allocated × class size, "kept" = allocated − freed inside the window.
-  n = 200,000 unless a row says otherwise. One warm-up call of 2,000 iterations first.
+- Tree `/home/user/valuescript`, branch `lane-m/vs-flat-analysis`. Product code is main `e62199fce`:
+  `git diff --stat e62199fce HEAD -- src bin scripts toolchain records` is empty (checked 12:32 AM ET). Builder
+  `valuescript.wasm` sha256 `d96a5aa51e72963b…`, core `valuescript-core.wasm` `d05c7d289148e479…`.
+- Tools on the PATH (printed here): wasmtime 45.0.1 (83166ba31), wabt 1.0.39. Box: 4 cores, 15 GB.
+- Every timing was taken under `/home/user/lane-tools/bench.sh` (the box's one lock). Rows are the MINIMUM of three runs
+  of one compiled module unless a row says otherwise; the same loop read 9.5 to 20.1 ns in four readings when another
+  seat's job ran outside the lock, and the last column of each `tables/*.md` is the spread.
+- Driver `bin/cm.sh <dir> <stem> <runs>`: `bin/vs compile <stem>.vs -o <stem>.wasm --debug`, `wasm-objdump -d`, then
+  the module under `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864`, and twice
+  more with `-C inlining=y`. `bin/table.py` makes the tables, `bin/fn.sh` cuts one function out of a disassembly.
+- Harness, in every probe: one warm-up call of 2,000 iterations, `(m/lap!)`, `t0`, `(f v n)`, `t1`, `(m/lap!)` —
+  `vs.memstat`'s per-class alloc / free counts over the timed call. "Allocated" is blocks allocated × class size;
+  "kept" is allocated − freed inside the window. n = 200,000. A loop is `(loop [i 0 s 0] (if (< i n) (recur (inc i)
+  …) s))` inside a `defn`; "nil-tested" means the operation's value is consumed by `(if (nil? X) s (inc s))`, so the
+  accumulator stays a raw long and the row prices the operation and one boxed value, not a boxed sum.
+- Files: `s1/` sanity · `t2/` batch 1 · `t3/` fields, u16 levers · `t4/` hints, emitter A/B · `t5/` fuel profiles ·
+  `t6/` the clean rows · `t7/` defs, atoms, literals · `t8/` marginal boxes · `t9/` keeps · `tables/` every row.
+
+## The answer first
+
+1. **It is not the call.** A real call of a one-line fn with a small-int argument costs under 1 ns over the same loop
+   without it (24.2 ns against 23.8), and the helper phase 1 timed at 1,072 ns is not called at all: THE INLINER copies
+   it into the loop. The same helper costs **1,032 ns or 17.7 ns — 58× — on how its call site is written**.
+2. **A read is slow when a number is boxed around it.** Three tiers, measured:
+   - *in the rung* (raw i64 / f64 in the frame): a loop iteration 0.9 ns; an inline byte, int32-field or memory-arm
+     read 11 ns, about 9 of which is a scope the iteration opens and never uses;
+   - *boxed, no block made*: a leg or row call is about 5 ns; a vector `nth` 175 ns, an `aget` 95 ns, a real call 24 ns;
+   - *the iteration makes or keeps one block*: **+480 ns and 160 B** — a number box past 4,095, any double, a value
+     read out of a `def` (477 ns), a stored element returned by a compiled row (605 ns for a double out of an array).
+     A fresh box RETURNED across a real call costs 1,755 ns; an atom `deref` 2,006 ns; a keyword `get` of a 4-key map
+     4,585 ns and 992 B.
+3. **Where those 480 ns go** (fuel-sampling profile, 32 samples a loop): 56–69 % of the executed instructions are the
+   close of the iteration's scope, 22–47 % are `free_block_off`, 9–22 % `alloc_block`; the read itself is 12–22 %.
+   At least 8,000 wasm instructions an iteration.
+4. **Phase 1's "int32 field 5,375 ns against float64 1,498 ns" was the field's NAME.** `id` is one of 56 property
+   names the analyzer reserves; the same int32 field named `px` reads in **11.2 ns, 485× faster**.
+5. **What a user can reach today**: 11–18 ns a flat-shaped read (a u16 offset slot, then the typed load), by binding
+   arguments to locals in a `let` around the `recur` and by the `mmap/` memory arms; 1.3–2× on every boxed row with
+   `VS_INLINING=1`. What a user cannot reach: an unboxed float64 read (no f64 memory arm, no inline float64 field),
+   a boxed number taken back into the rung (no hint or cast does it; a `^long` hint makes the call 4–7× slower), a
+   packed array (an `int-array` is an array of boxes).
+6. **The changes that give 10× are small and in the emitter** — type the inliner's `let` (58×–220× on helper-shaped
+   code), box once at a boxed sink, read float64 fields and f64 memory inline (134×–250×), let a declared field beat
+   a reserved name (485×) — plus one kernel change, a scope that keeps without opening a log. §7 ranks them.
 
 ## 1. Sanity — three phase-1 rows reproduced (measured here)
 
-`s1/s1.vs`, `s1/run1.log` (Nov 15, 11:50 PM ET, `bin/vs run`), `s1/run2.log` (two more runs of the compiled module):
+`s1/s1.vs`, `s1/run1.log` (Nov 15, 11:50 PM ET, `bin/vs run`):
 
-| row | phase 1 | here, run 1 | bytes allocated / kept per op |
+| row | phase 1 | here | B allocated / kept per op |
 |---|---:|---:|---|
 | bare loop + float add | 10 ns | 9.5 ns | 0 / 0 |
-| bare loop + int add | — | 0.9 ns | 0 / 0 |
 | inline `(.charCodeAt s i)` + int add | 15 ns | 11.4 ns | 0 / 0 |
 | u16 through the `u16-at` helper, then the byte it names | 1,072 ns | 1,078.6 ns | 192 / 0 |
-| the same, the helper's body written in place (a `let` for the index) | — | 1,335.7 ns | 192 / 0 |
+| (added) bare loop + int add | — | 0.9 ns | 0 / 0 |
+| (added) the helper's body written in place, a `let` for the index | — | 1,335.7 ns | 192 / 0 |
 
-Run-to-run spread on this box, same module: the bare float loop read 9.5, 9.7, 17.7 and 20.1 ns in four readings; a
-process outside the bench lock (another seat's `scripts/check-js`) was running during the slow ones. Rows below are
-the minimum of three runs.
+## 2. Corrections — to the brief, and to phase 1's table
 
-## 2. First findings, from the disassembly of the sanity probe
+| claim | what was measured | discriminator |
+|---|---|---|
+| "the one-line `u16-at` helper did not inline" (the brief, step 4) | It is inlined. `cm.s1/offset-slot-read` holds no `call` of `u16-at`; the helper's `rt-map?` / `host.method-call-1` / `num-mul` / `num-add` calls are in the loop | `wasm-objdump -d`, `s1/osr.txt`; the body written in place is no faster (1,336 ns) |
+| "any read that goes through a call costs 1–7 µs" (the brief) | A real call costs under 1 ns (24.2 against 23.8 ns). What costs is a boxed number: one fresh box 508 ns | `t6/clean.vs`: callees defined after their callers, so they are called |
+| "int32 field of one struct 5,375 ns, float64 field 1,498 ns" (REPORT.md) | The int32 field was named `id`, a reserved property name. Named `px`: 11.2 ns + sum, 25.8 ns boxed. `id`: 5,440 / 4,145 ns | `t3/fields.vs`: `F-i32-sum` against `F-id-sum`, same type, same run |
+| "VS already has typed-array builders" (REPORT.md §4) as a home for columns | An `int-array` / `double-array` holds 4-byte value words: an int past 4,095 or a double keeps its own 32-byte box (31.9 B kept per `aset`) | `t6/clean.vs` aset rows; *read* `program_runtime.vs:17102-17105` |
+| a multi-arity defn is a way to force a real call (this unit's first harness) | The link splits arities first; the first arity is a template and is copied: 0.7–0.9 ns, a rung loop | `t2/calls.vs` "call0 real … + boxed sum" |
+| "a macro instead of a helper fn" (the brief, step 4) is a lever | The default compile refuses a user `defmacro`: `X 2 0 1489 macroexpand: the macro cm.u16/u16m is not loaded — a user macro expands only through its own fn …`, rc 75 | `t3/u16.compile.err.macro-refused` |
+| `(.area r)` calls a deftype's method | `RUN-TRIP … No matching field found: area for class cm.calls.Sq`: a deftype's methods are reached through the protocol fn | `t2/batch1.log` |
 
-**CORRECTION to the brief: the one-line helper IS inlined.** `wasm-objdump -d s1.wasm`, function
-`cm.s1/offset-slot-read`: it holds no `call` of `cm.s1/u16-at`; the helper's body is in the loop (its
-`rt-map?` / `host.method-call-1` / `num-mul` / `num-add` calls). THE INLINER (`src/vs/kernel/wasm/program_runtime.vs:15499-15966`,
-read) copies any earlier single-arity `defn` of ≤ 8 plain params and ≤ 256 body nodes (64 in `vs.` namespaces) made of
-literal / local / name / call / if / do / let / loop / collection literals / interop. So "the call" is not what the
-1,072 ns measured, and writing the body in place by hand is no faster (1,336 ns).
+## 3. The per-operation table (measured here)
 
-**What the 1 µs is made of** (read from the same disassembly; timings of the parts are in §3–§4):
+ns per loop iteration (the loop's own 1 ns and, on nil-tested rows, the 23.8 ns of the box / test / scope pair
+included) · bytes allocated per op · bytes kept per op · the second ns figure is with `-C inlining=y`.
+Sources `t6/clean.vs` (real calls: callees defined after callers; every index a `let`-bound raw local), `t3/fields.vs`,
+`t2/*.vs`, `t7/defs.vs`; all rows in `tables/`.
 
-- The copy is compiled on the BOXED path. The inliner binds the non-trivial argument in a `let`
-  (`(let [i' (* 2 (bit-and i 1023))] body)`), and that `let` sits in value position (the index of the outer
-  `.charCodeAt`). The unboxed rung types a `let` only when the let is *elided* — every init and the body proven
-  non-allocating (`jit_wasm.vs:3510-3511` `w5-rung-let-mt` → `w5-sc-elide?`, `:9415`), and the purity test knows
-  nothing of `.charCodeAt` (`w5-sc-pure?`, `:9395-9411`: literals, locals, if / do, `num-*` rung ops, lets / loops of
-  those). So the whole body falls to `w5-emit-typed`: each `+` and `*` is a call of the checked tower row
-  (`prog:vs.core/num-add/2`, `num-mul/2`) over boxed operands, and each `.charCodeAt` is the analyzer's full method
-  dispatch — `prog:vs.core/rt-map?`, `leg:runtime.box-bool`, then `leg:host.method-call-1` by name.
-- Counted on the executed path of one iteration of the rung copy of `offset-slot-read` (`s1/osr.txt`, lines 101-778):
-  15 calls — `r.so` 1 · `rt-map?` 2 · `box-bool` 2 · `host.method-call-1` 2 · `box-i32` 4 (operands under 4,096: the
-  table answers) · `num-add/2` 2 · `num-mul/2` 1 · `r.sc` 1. The outer `.charCodeAt` and the two loop adds are inline.
-- A number at or past 4,096 boxed inside a scope is a FRESH 32-byte block every time: `leg:runtime.box-i32`
-  (`program_runtime.vs:18123-18153`) answers 0..4095 from a constant table, and past it reads a 65,536-entry memo that
-  is filled only outside every scope ("A box made inside a scope is that scope's: its toss frees it, so the memo
-  leaves it alone"). The probe's u16 values are 25,185.
-- That first logged allocation MATERIALIZES the iteration's scope (`tally.vs:1855-1896`, THE LAZY SCOPE), and the
-  recur's `r.sc` then tosses it: the log is closed and the blocks freed. 192 B allocated and 192 B freed per iteration.
+| # | operation | form | ns | ns, inliner | B alloc | B kept |
+|---:|---|---|---:|---:|---:|---:|
+| — | baseline | rung loop, `let`-bound index | 1.0 | 0.9 | 0 | 0 |
+| — | baseline | `(nil? j)` of a raw local: `r.so` · `box-i32` · `box-bool` · `r.sc` | 23.8 | 17.8 | 0 | 0 |
+| 1 | 0-arg fn returning a constant | a template: copied, no call | 0.9 | 0.9 | 0 | 0 |
+| | | a real call, nil-tested | 24.2 | 15.9 | 0 | 0 |
+| 2 | 1-arg fn returning its int argument | a template: copied | 1.1 | 1.0 | 0 | 0 |
+| | | a real call, small int local argument | 24.2 | 16.0 | 0 | 0 |
+| | | a real call, argument past 4,095 (one fresh box) | 508 | 332 | 160 | 0 |
+| | | a real call whose body opens a scope | 57.4 | 40.0 | 0 | 0 |
+| | | `(+ x 1)` in a real callee | 68.7 | 47.2 | 0 | 0 |
+| | | `(+ x 100000)` in a real callee: a fresh box RETURNED | 1,755 | 1,270 | 320 | 0 |
+| 3 | a fn returning a double | the literal 1.5, copied into a boxed sink | 841 | 527 | 192 | 0 |
+| | | a real call answering 1.5 | 1,954 | 1,374 | 320 | 0 |
+| | | a real call `(* 1.5 x)` | 2,175 | 1,727 | 352 | 0 |
+| 4 | the u16-at helper | copied, its index a computed argument (phase 1) | 1,032 | 663 | 192 | 0 |
+| | | copied, its index a local | 17.7 | 13.4 | 0 | 0 |
+| | | a real call, in a `let` around the recur | 2,048 | 1,412 | 320 | 0 |
+| 5 | `nth` of a vector of longs | local index, elements 0..1023, nil-tested | 175 | 98.6 | 0 | 0 |
+| | | computed index `(bit-and i 1023)` | 723 | 502 | 157 | 0 |
+| | | local index + boxed sum | 1,422 | 1,036 | 160 | 0 |
+| | | `(v j)` · `(get v j)` | 534 · 483 | 299 · 266 | 0 | 0 |
+| 6 | `get` of a 4-key map by keyword | `(get m :score)`, nil-tested | 4,585 | 3,562 | 992 | 0 |
+| 7 | `(:k m)` | `(:score m)` · `(m :score)` | 4,679 · 4,191 | 3,287 · 3,337 | 992 · 864 | 0 |
+| | | `(:score m)` + double sum | 5,566 | 4,292 | 1,024 | 0 |
+| 8 | struct float64 field | boxed, nil-tested | 581 | 354 | 160 | 0 |
+| | | + double sum | 1,496 | 1,037 | 192 | 0 |
+| 9 | struct int32 field | + sum (the inline rung read) | 11.2 | 7.5 | 0 | 0 |
+| | | boxed, value 7 · value 100,000 | 25.8 · 617 | 17.1 · 332 | 0 · 160 | 0 |
+| | | the field NAMED `id`: + sum · nil-tested | 5,440 · 4,145 | 4,091 · 2,888 | 672 · 512 | 0 |
+| | | boolean field as an `if` test · ref field | 50.4 · 37.1 | 24.4 · 24.4 | 0 | 0 |
+| | | `(:px r)` keyword read of the struct | 4,356 | 2,816 | 512 | 0 |
+| 10 | `aget` | int-array, local index, small elements | 95.2 | 53.6 | 0 | 0 |
+| | | int-array + boxed sum | 1,224 | 912 | 160 | 0 |
+| | | double-array, local index | 605 | 414 | 128 | 0 |
+| | | double-array + double sum | 1,612 | 1,142 | 160 | 0 |
+| 11 | `aset` | int-array, small local value | 544 | 253 | 0 | 0 |
+| | | int-array, value past 4,095 | 2,902 | 2,013 | 448 | **31.9** |
+| | | double-array, 2.5 | 3,282 | 2,020 | 320 | **31.9** |
+| 12 | `.charCodeAt` | + sum (the rung) | 11.1 | 7.3 | 0 | 0 |
+| | | in a boxed sink, computed index | 617 | 423 | 157 | 0 |
+| 13 | a deftype method call | `(.area r)` | — | — | — | — |
+| 14 | a protocol method call | method/0 · method/1, fixed-layout deftype | 644 · 665 | 415 · 436 | 128 | 0 |
+| | | method/0 on a map deftype | 728 | 460 | 128 | 0 |
+| | | a method answering a float64 field + double sum | 3,252 | 2,745 | 448 | 0 |
+| 15 | a closure call | `(f j)`, f a parameter, local argument | 52.9 | 24.0 | 0 | 0 |
+| | | the same with a computed argument | 656 | 371 | 157 | 0 |
+| 16 | a seq step over a vector | `(first xs)` + `(next xs)` (n = 20,000) | 5,072 | 4,128 | 837 | **88.7** |
+| | | `(first xs)` + `(rest xs)` + `(seq xs)` | 5,040 | 4,025 | 773 | **88.7** |
+| | | `(first v)` · `(count v)` alone | 1,248 · 386 | 726 · 185 | 0 | 0 |
+| + | a `def` read | holding 7 · a string literal | 94.4 · 96.7 | 52.9 · 53.5 | 0 | 0 |
+| | | holding 100000 · 2.5 · a vector · a map | 488 · 475 · 477 · 480 | 371 · 323 · 327 · 325 | 128 | 0 |
+| + | an atom `deref` | holding a vector · holding 7 | 2,006 · 1,216 | 1,656 · 828 | 448 · 320 | 0 |
+| + | a literal in a boxed sink | `:score` · `"station"` · 100000 | 17.9 · 18.0 · 36.8 | 12.1 · 12.8 · 18.4 | 0 | 0 |
+| | | 2.5 · `[1 2 3]` (rebuilt each time) | 853 · 1,498 | 510 · 1,314 | 192 · 1,280 | 0 |
+| + | a struct built and dropped | `(Pt. 7 2.5 true nil 100000)`, 5 fields | 6,058 | 4,275 | 1,152 | 0 |
 
-**The same function exists twice.** Every program function is linked as a pair (`func[9146]` and `func[9147]`
-`cm.s1/u16-at`): the first begins `i32.const 480 · i32.load · if · call <the second> · return`, and the second is the same
-body with every `i32.load` replaced by `call leg:runtime.ks-load32`. One load and one branch per call on the fast copy.
+Row 13: `(.area r)` trips at run time (§2). Row 16's 88.7 B kept a step is inside the timed window; whether a later
+toss frees it was not measured.
 
-## 3. Batch 1 — first per-operation readings (measured here, Nov 16 2026, 12:08–12:12 AM ET)
+## 4. Where the time goes
 
-Sources `t2/calls.vs`, `t2/reads.vs`, `t2/misc.vs`; log `t2/batch1.log`; the whole table `tables/batch1.md`. Minimum of
-three plain runs; the second ns column is the minimum of two runs with wasmtime's own inliner on (`-C inlining=y`).
-The "blocks" column is allocations / frees by size class over the 200,000 iterations (class 3 = 32 B, the number
-box; class 4 = 64 B; class 5 = 128 B; class 7 = 576 B).
+### 4.1 Three tiers, and what moves a read from one to the next
 
-**These rows are superseded where §4 (the clean batch) re-measures them**: this batch taught two things about the
-harness itself, both of which are findings.
+- **T0, the rung.** A loop of raw longs is 0.9 ns an iteration. An inline read adds 2 ns of loads and compares and,
+  today, 8–9 ns of `r.so` / `r.sc`: a `.charCodeAt`, a field read, a memory arm and even a Double literal are not on
+  the purity list (`jit_wasm.vs:9393-9411`), so the iteration opens a scope it never uses (the double-add loop is 9.2 ns
+  where the int-add loop is 0.9; `t2/L-dbl.txt`).
+- **T1, boxed with no block.** A leg or row call is about 5 ns (four of them, 23.8 ns). Values 0..4095, nil, booleans,
+  interned strings and keywords are permanent blocks the tally skips.
+- **T2, the iteration's scope materializes.** The class-5 (128 B) column of the tables counts it. It happens when
+  1. *a block is allocated while the scope is innermost* — a number box past 4,095 (the box memo is consulted only
+     outside every scope, `program_runtime.vs:18123-18153`), any non-integral double (two boxes: `r.bf` then
+     `num-double`), a collection literal, a key mint;
+  2. *a compiled callee returns a block the tally counts* — its close keeps the value into the caller's scope
+     (`tally.vs:2296-2305`), which materializes to hold it: `aget` of a stored double 605 ns / 128 B against 95 ns for
+     a small int; a fresh box returned by a real call 1,755 ns / 320 B (two scopes materialize);
+  3. *a var or an atom is read* and its value is a counted block — a `def` read 477 ns / 128 B against 94 ns
+     (`vars.vs:506-516`: the read keeps the value under a pin); a protocol call reads its method table from a var
+     (`t2`, `cm.calls/area`: `prog:lookup-value` then `rt-ptab-call1`) and pays it on every call, 644 ns / 128 B.
+- A materialized scope is a frame pushed and a log opened — the log's first chunk is a fresh 128-byte block
+  (`tally.vs:165`, `:1885-1896`) — and the recur's `r.sc` closes the log, frees the chunk, pops the frame and runs the
+  flush (`:1606-1661`, `:2207-2250`).
 
-1. *A multi-arity `defn` does not stop THE INLINER.* The link splits it by arity first, and the first arity keeps the
-   template key, so `(defn c0 ([] 7) ([x] x))` was copied into its callers: "call0 real … + boxed sum" ran at 0.7–0.9 ns,
-   a rung loop. A callee is really CALLED only when it names itself, holds a `fn` / `try` / `set!` / `new`, is variadic,
-   `^:redef` / `^:dynamic`, larger than 256 nodes, or is defined after its caller.
-2. *A computed argument is compiled over boxed operands.* `(nth v (bit-and i 1023))` in a rung frame emits
-   `box-i32(i) · box-i32(1023) · num-band/2 · prog--nth--2` (`t2/L-nth-nil.txt`): the loop counter is boxed to compute
-   a number the rung already had. Past 4,096 that box is a fresh block. So the "nil-tested" read rows below each carry
-   one fresh box that is the ARGUMENT's, not the read's (class 3: 195,907 of 200,000 iterations — every `i` ≥ 4,096).
+### 4.2 Leg calls per iteration, from the disassembly
 
-| operation | ns/op | ns/op, `-C inlining=y` | B allocated/op | B kept/op | blocks (alloc/freed) |
-|---|---:|---:|---:|---:|---|
-| loop: int add (rung) | 0.9 | 0.9 | 0 | 0 | — |
-| loop: double add (rung) | 9.2 | 5.9 | 0 | 0 | — |
-| call of a template (inlined) + sum | 0.9 | 0.9 | 0 | 0 | — |
-| inlined literal 7, boxed and `nil?`-tested (`r.so` · `box-i32` · `box-bool` · `r.sc`) | 23.4 | 15.7 | 0 | 0 | — |
-| real call, callee opens a scope, nil-tested | 62.8 | 40.0 | 0 | 0 | — |
-| inlined `(+ x 1)` in a boxed sink (one `num-add/2` row call), small | 47.2 | 30.9 | 0 | 0 | — |
-| **one fresh box**: identity of an int past 4,096, nil-tested | **508** | 345 | 160 | 0 | c3 200,003 · c5 200,016 |
-| two fresh boxes: `(+ x 100000)` in a boxed sink | 800 | 513 | 192 | 0 | c3 400,003 · c5 200,016 |
-| the double literal 1.5 in a boxed sink (`r.bf` then `num-double`: two boxes) | 841 | 527 | 192 | 0 | c3 400,006 · c5 200,016 |
-| `(* 1.5 x)` in a boxed sink (three boxes) | 1,502 | 748 | 224 | 0 | c3 600,003 · c5 200,016 |
-| `(* 1.5 x)` + boxed double sum (four boxes) | 2,270 | 1,473 | 256 | 0 | c3 800,003 · c5 200,016 |
-| closure `(fn [x] x)` through a param, arg `(bit-and i 1023)` | 656 | 371 | 157 | 0 | c3 195,907 · c5 195,920 |
-| protocol method/0, fixed-layout deftype, nil-tested | 644 | 404 | 128 | 0 | c3 3 · **c5 200,016** |
-| protocol method/1, fixed-layout deftype, nil-tested | 684 | 441 | 128 | 0 | c3 3 · c5 200,016 |
-| protocol method/0 + boxed sum | 1,601 | 1,128 | 160 | 0 | c3 199,183 · c5 200,016 |
-| protocol method/0, map deftype, nil-tested | 728 | 460 | 128 | 0 | c5 200,016 |
-| `(.area r)` on a deftype instance | — | — | — | — | RUN-TRIP: "No matching field found: area" — a deftype's methods are reached through the protocol fn only |
-| `(get m :score)`, 4-key map, nil-tested | 4,585 | 3,562 | 992 | 0 | c3 1,000,003 · c4 600,004 · c5 1,000,016 |
-| `(:score m)` | 4,679 | 3,287 | 992 | 0 | the same |
-| `(m :score)` | 4,191 | 3,337 | 864 | 0 | c3 1,000,003 · c4 600,004 · c5 800,016 |
-| `(:score m)` + double sum | 5,566 | 4,292 | 1,024 | 0 | |
-| struct float64 field (two layouts share its name: `rt-field2` row), nil-tested | 617 | 759 | 160 | 0 | c3 200,003 · c5 200,016 |
-| the same + double sum | 1,586 | 1,065 | 192 | 0 | c3 400,003 · c5 200,016 |
-| struct int32 field NAMED `id`, nil-tested | 4,099 | 2,952 | 512 | 0 | c3 400,003 · c4 200,004 · c5 600,016 |
-| the same + sum (phase 1's 5,375 ns row) | 5,338 | 3,821 | 672 | 0 | |
-| struct boolean field as an `if` test (two layouts) | 70.3 | 33.0 | 0 | 0 | — |
-| unhinted deftype field (a ref: the stored box), nil-tested | 67.9 | 42.3 | 0 | 0 | — |
-| the same + double sum | 1,205 | 888 | 160 | 0 | c3 200,003 · c5 200,016 |
-| `(.-score (nth v i))` struct in a vector + double sum (phase 1: 2,064) | 2,210 | 1,712 | 223 | 0 | c3 595,907 · c5 200,016 |
-| `(:score (nth v i))` map in a vector + double sum (phase 1: 7,030) | 6,760 | 5,422 | 1,183 | 0 | c3 1,395,907 · c4 600,004 · c5 1,200,016 |
-| `.charCodeAt` + sum (rung) | 11.1 | 7.3 | 0 | 0 | — |
-| `.charCodeAt` in a boxed sink (nil-tested) | 617 | 423 | 157 | 0 | c3 195,907 · c5 195,920 |
-| `.-length` of a 64,000-byte string + boxed sum | 1,591 | 1,312 | 192 | 0 | c3 400,002 · c5 200,016 |
-| `count` of that string + boxed sum | 2,368 | 1,783 | 320 | 0 | c3 400,002 · c5 400,016 |
-| `alength` + boxed sum | 1,344 | 1,026 | 160 | 0 | |
-| `first` of a vector, nil-tested | 2,079 | 1,337 | 192 | 0 | c3 400,003 · c5 200,016 |
-| `count` of a vector + boxed sum | 2,694 | 2,039 | 320 | 0 | c3 400,002 · c5 400,016 |
-| seq step `(first xs)` + `(next xs)`, nil-tested (n = 20,000) | 5,037 | 4,071 | 837 | **88.7** | c3 38,282 · c4 31,878/14,394 · c5 88,418 · c7 3,754/2,726 |
-| `[i]` built and dropped | 1,445 | 999 | 1,311 | 0 | c3 195,907 · c5 200,016 · c7 400,004 |
-| `(identity (+ i 100000))` | 1,020 | 678 | 223 | 0 | c3 595,907 (three boxes where one would do) · c5 200,016 |
-| `aset` int-array, value past 4,096 | 3,532 | 2,778 | 543 | **31.9** | c3 991,810/791,813 · c5 600,013 |
-| `aset` double-array, 2.5 | 3,247 | 2,597 | 351 | **31.9** | c3 595,906/395,909 · c5 400,013 |
+| loop | calls on the executed path of one iteration | ns | where |
+|---|---|---:|---|
+| the u16 helper (copied, boxed) | 15: `r.so` · `rt-map?` 2 · `box-bool` 2 · `host.method-call-1` 2 · `box-i32` 4 · `num-add/2` 2 · `num-mul/2` 1 · `r.sc` | 1,032 | `s1/osr.txt` |
+| the same read typed in the rung | 2: `r.so` · `r.sc`; the three byte reads (`i32.load8_u`), the adds and the multiply inline | 17.7 | `t4/R-helper-local.txt` |
+| the memory arms in place | 2: `r.so` · `r.sc`; `i32.load16_u`, `i32.load8_u` inline | 11.0 | `t4/R-mmap.txt` |
+| `nth` of longs, local index | 5 in the frame (`r.so` · `box-i32` · `prog--nth--2` · `box-bool` · `r.sc`) + 8 inside `vs.core/prog--nth--2` (`r.so` · `box-i32` 2 · `values-equal` · `rt-int32?` · `box-bool` · `k7nthv` · `r.sc`) | 175 | `t6/N-nth-nil.txt`, `t2/core-nth2.txt` |
+| `nth`, computed index | the same + `box-i32` of the loop counter and of 1,023, and `num-band/2` | 723 | `t2/L-nth-nil.txt` |
+| struct int32 field + sum | 2: `r.so` · `r.sc`; struct test, layout compare and `i32.load` at +264 inline | 11.2 | `t3/F-i32-sum.txt` |
+| struct float64 field + sum | 6: `r.so` · `box-i32` (the layout code) · `rt-field` · `num-add/2` · `r.cy` · `r.sc` | 1,496 | `t3/F-f64-sum.txt` |
+| struct int32 field NAMED `id` + sum | `r.so` · `vs.core/prog-h-fieldable?` · `vs.core/prog--get--2` · `num-add/2` · `r.cy` · `r.sc`, and three compiled frames below | 5,440 | `t3/F-id-sum.txt` |
+| `(:score m)` | 4 in the frame (`r.so` · `prog--get--2` · `box-bool` · `r.sc`); below it `-c2-get3`, `prog-h-ident-key?`, the key codec (`k.tk*`), `r.cp`, `r.g` | 4,679 | `t2/L-kw-nil.txt` |
 
-What this batch establishes:
+Every program function is linked twice (the plain body and a keyed twin for in-RAM encryption, `boot.vs:2285-2297`);
+the plain body starts with one load and one branch, which no row above can see.
 
-- **Three cost tiers.** (T0) typed in the rung: 1–11 ns. (T1) boxed, no block made: a leg or row call is about 5 ns —
-  `r.so` + `box-i32` + `box-bool` + `r.sc` is 23 ns, a real call with its own scope 63 ns, a `rt-field2` row 45–50 ns
-  over that baseline. (T2) the iteration makes ONE block: +480 ns, and about +270 ns for each block after the first.
-- **The 128-byte class-5 block is the scope's log.** Every iteration that allocates anything, or keeps a block that is
-  not permanent, materializes its scope (`tally.vs:1885-1896`): a frame pushed, and the log's first chunk allocated
-  (`TALLY_CHUNK_FIRST_CLASS` 5, `tally.vs:165`); the recur's `r.sc` tosses it — every noted block looked up, flag-tested
-  and freed, the chunk freed, the zero queue flushed (`tally.vs:1606-1661`, `:2207-2250`). The class-5 column is the
-  count of materialized scopes: 1 per iteration for one box, **5 per `get` of a 4-key map**, 3 per read of a struct field
-  named `id`, 1 per protocol call that allocates nothing at all.
-- **An `int-array` / `double-array` is an array of boxes.** A stored int past 4,095 or any non-small double keeps a
-  32-byte box (31.9 B kept per `aset`), beside its 4-byte slot (`program_runtime.vs:17102-17105`, `acc_slot`: an i32
-  load of a value word). There is no packed primitive array in the language today.
-- **wasmtime's inliner is worth 1.3–2× on every boxed row** and nothing on the rung rows. `vs run` and `vs test` leave
-  it off (`scripts/vs-wasm-leg:332-352`); `VS_INLINING=1` turns it on.
-
-## 4. Batch 2 — struct fields (measured here, Nov 16 2026, 12:18–12:21 AM ET)
-
-Source `t3/fields.vs`, log `t3/batch2.log`, table `tables/batch2-fields.md`. One type per field name, no reserved
-name, unless the row says otherwise.
-
-| operation | ns/op | ns/op, `-C inlining=y` | B allocated/op | B kept/op |
-|---|---:|---:|---:|---:|
-| int32 field + sum (the inline rung read) | **11.2** | 7.5 | 0 | 0 |
-| int32 field, boxed and nil-tested (value 7: the table's box) | 25.8 | 17.1 | 0 | 0 |
-| int32 field holding 100,000 + sum | 11.4 | 8.0 | 0 | 0 |
-| int32 field holding 100,000, boxed and nil-tested (a fresh box) | 617 | 332 | 160 | 0 |
-| float64 field, boxed and nil-tested | 581 | 354 | 160 | 0 |
-| float64 field + double sum | 1,496 | 1,037 | 192 | 0 |
-| boolean field as an `if` test | 50.4 | 24.4 | 0 | 0 |
-| ref field, nil-tested | 37.1 | 24.4 | 0 | 0 |
-| `(:px r)` keyword read of a struct | 4,356 | 2,816 | 512 | 0 |
-| **int32 field NAMED `id`** + sum (phase 1's row) | **5,440** | 4,091 | 672 | 0 |
-| int32 field NAMED `id`, nil-tested | 4,145 | 2,888 | 512 | 0 |
-| float64 field named `score` + double sum (phase 1's row) | 1,475 | 1,021 | 192 | 0 |
-| int32 field whose name a second type shares (that one unhinted) + sum | 1,126 | 813 | 160 | 0 |
-| int32 field through a helper fn `(defn px-of [r] (.-px r))` + sum | 11.0 | 7.4 | 0 | 0 |
-| float64 field through a helper fn + double sum | 1,492 | 1,032 | 192 | 0 |
-| protocol method answering an int32 field, nil-tested | 630 | 449 | 128 | 0 |
-| protocol method answering an int32 field + sum | 1,486 | 1,172 | 160 | 0 |
-| protocol method answering a float64 field + double sum | 3,252 | 2,745 | 448 | 0 |
-| int32 field of `(nth v (bit-and i 1023))` + sum | 1,019 | 686 | 159 | 0 |
-| the same through the helper fn | 1,856 | 1,493 | 191 | 0 |
-| float64 field of `(nth v …)` + double sum | 2,319 | 1,746 | 223 | 0 |
-| `(Pt. 7 2.5 true nil 100000)` built and dropped (5 fields) | 6,058 | 4,275 | 1,152 | 0 |
-
-**CORRECTION to phase 1's table ("int32 field of one struct 5,375 ns, float64 field 1,498 ns").** The 5,375 ns is not
-the int32 read: it is the field's NAME. `id` is one of 56 property names the analyzer reserves for its own AST nodes
-(`src/vs/analyzer.vs:2919-2928` `host-get-served?`: `id name type value val vals keys k v length ns meta doc args body
-class fn form forms init items method op params rest slot target test then else expr fields template …`, and every
-name led by `_`), and `prop-get-node` tests that list BEFORE the struct field table (`:2952`). A reserved name compiles
-to `(if (prog-h-fieldable? r) (get r :id) (host property "id"))` — `t3/F-id-sum.txt`: `vs.core/prog-h-fieldable?`,
-`vs.core/prog--get--2`, a boxed `num-add/2` — three materialized scopes and 672 B a read. The same int32 field named
-`px` is 11.2 ns and 0 B: **485× faster**. The discriminator: `F-i32-sum` against `F-id-sum`, same type, same
-program, same run.
-
-What the inline int32 read is (`t3/F-i32-sum.txt`): the struct test (in the slab, word 0 zero, tag 26 at +256), the
-layout word at +8 compared with the layout keyword's leaf, then `i32.load` at +264 — four loads, four compares, no
-call. Its 11 ns is mostly the iteration's `r.so` / `r.sc` pair: a field read is not on the purity list, so the loop
-opens a scope it never uses.
-
-The float64 field is not inlined (`jit_wasm.vs:4817-4818` `w5-field-code-ok?`: int32 and ref only). Its loop is six
-calls an iteration (`r.so`, `box-i32` of the layout code, the `rt-field` row, `num-add/2`, `r.cy`, `r.sc`) and two
-fresh boxes: the row's `mk_dbl` and the sum's.
-
-## 5. Batch 3 — source-level levers on the flat-shaped read (measured here, Nov 16 2026, 12:20–12:23 AM ET)
-
-Source `t3/u16.vs` (a u16 offset slot of a 64,000-byte string, then the byte it names — every variant answers
-20,200,000), compiled twice: `VS_UNI_FRAME=bytes` (three runs, the minimum) and the default DSL backend (one run).
-Log `t4/batch3.log`, table `tables/batch3-hints-u16ab.md`. Three plain runs of the default backend with the inliner
-column are §6's batch 2b.
-
-| variant | ns/op, byte emitter | ns/op, DSL backend | B allocated/op |
-|---|---:|---:|---:|
-| the helper fn `u16-at`, called with a computed index (phase 1's row) | 1,067 | 1,196 | 192 |
-| **the same helper fn, its index argument a local** | **17.4** | 19.7 | 0 |
-| the same shape with a value under 4,096 (row calls, no fresh box) | 189 | 188 | 0 |
-| the helper's value let-bound inside it (computed raw, boxed once) | 510 | 523 | 160 |
-| a multi-arity helper (inlined all the same) | 1,056 | 1,054 | 192 |
-| the helper with `^long` / `^String` hints | **7,548** | 7,799 | 1,055 |
-| the helper with `unchecked-add` / `unchecked-multiply` / `unchecked-inc` | 1,047 | 1,110 | 192 |
-| written out as a macro would expand it (the index expression twice, no `let`) | 17.6 | 19.2 | 0 |
-| by hand, `let`s around the `recur` | 17.6 | 18.6 | 0 |
-| the helper fn called in a `let` around the `recur` | 17.6 | 17.7 | 0 |
-| `mmap/u16` then `mmap/u8` at the string's payload address, in place | **10.9** | 12.7 | 0 |
-| the memory arms behind two helper fns, nested | 2,475 | 2,543 | 320 |
-| the memory arms behind the helper fns, `let` around the `recur` | 11.2 | 11.0 | 0 |
-| `mmap/i32` + sum | 10.7 | 11.9 | 0 |
-| `mmap/i64` + sum | 10.3 | 10.5 | 0 |
-| `mmap/f64` + double sum | 2,759 | 3,172 | 335 |
-| `mmap/u16` / `mmap/u8` with the address a `let`-bound (boxed) local of the frame | 1,431 | 1,349 | 255 |
-
-- **The same one-line helper costs 1,067 ns or 17 ns — 61× — on how its call site is written.** A computed argument
-  makes THE INLINER wrap the copy in a `let`; the rung does not type that `let`; the copy compiles boxed (§2). Bind the
-  argument to a local first — in a `let` around the `recur` — and the inliner substitutes the local, there is no
-  wrapping `let`, and the whole read is inline. This is a lever a user can pull today.
-- **The memory arms are the floor: 11 ns, of which about 9 is the iteration's unused scope** (`r.so` / `r.sc`: a
-  memory arm is not on the purity list, `jit_wasm.vs:9393-9411`). u8, u16, i32 and i64 are inline loads. **`mmap/f64`
-  is not** (`w5-rung-opname`, `:3381-3384`: ops 40–47 are the integer arms only): 2,759 ns and 6.5 boxes a read — a
-  flat float64 column cannot be read unboxed today.
-- **The two emitters agree**: `VS_UNI_FRAME=bytes` and the default backend give the same bytes allocated on every row
-  and times inside the box's noise. `VS_UNI_FRAME=why` names one gap in the whole program, the `ns` form
-  (`UNI-GAP w5-emit-typed: type 1313755936`): no defn here fell off the typed frame. The slow rows are typed frames
-  compiling boxed code, not fallback frames.
-- **`defmacro` is refused by the default compile**: `X 2 0 1489 macroexpand: the macro cm.u16/u16m is not loaded — a
-  user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session
-  compile)`, rc 75 (`t3/u16.compile.err.macro-refused`). The "macro" row above is the expansion written by hand.
-
-**Type hints, casts, unchecked math, `definline`, `^:pure`** (source `t4/hints.vs`; every nth row carries the argument's
-box as well as the sum's — §3 point 2 — so read them against each other):
-
-| `(recur (inc i) (+ s (nth v (bit-and i 1023))))` and its variants | ns/op | `-C inlining=y` | B allocated/op |
-|---|---:|---:|---:|
-| plain | 1,632 | 1,282 | 191 |
-| `(long (nth …))` | 1,618 | 1,302 | 191 |
-| `^long (nth …)` | 1,589 | 1,261 | 191 |
-| `(let [x (long (nth …))] …)` around the recur | 1,601 | 1,224 | 191 |
-| `(let [^long x (nth …)] …)` around the recur | 1,560 | 1,149 | 191 |
-| `unchecked-add` | 1,724 | 1,302 | 191 |
-| `(int (nth …))` | 1,761 | 1,510 | 191 |
-| the add in a `definline` | 1,583 | 1,284 | 191 |
-| loop locals initialised `(long 0)` | 1,590 | 1,208 | 191 |
-| the add in a helper `(defn add-h ^long [^long s ^long x] (+ s x))` | **6,975** | 5,699 | 1,023 |
-| the sum kept under 1,024 (`bit-and`), so only the argument's box is fresh | 874 | 623 | 157 |
-| doubles: plain / `(double (nth …))` | 2,009 / 2,075 | 1,454 / 1,645 | 191 |
-| a real call of a `^:pure` fn / of the same fn unmarked | 23.5 / 23.7 | 16.1 / 15.7 | 0 |
-
-- **No hint, cast or unchecked op brings a boxed number into the rung.** Every variant allocates the same 191 B. The
-  rung has no producer that takes a boxed operand (`jit_wasm.vs:3444`: `long` is typed only over an operand that is
-  already a rung long; `double` has no arm).
-- **A `^long` hint costs 4–7×.** The analyzer lowers a parameter hint to `(loop [s (long s) x (long x)] body)` and a
-  return hint to `(unchecked-long (loop [s s x x] …))` (`analyzer.vs:1737-1785`): two loops with carried boxed locals
-  and three conversion rows a call — `t4/H-param.txt`: `num-long/1` ×2, `num-add/2`, `num-ulong/1`, `r.cy` ×5,
-  `r.so` ×4 — seven materialized scopes an iteration (class 5: 1,399,743 for 200,000 iterations).
-- `^:pure` changes nothing (the emitter's purity is its own proof, `w5-sc-pure?`); `definline` is a `defn`.
-
-## 6. THE INLINER's rules, and the rung's (read)
-
-**THE INLINER** (`src/vs/kernel/wasm/program_runtime.vs:15499-15966`) is a pre-pass of the compile in the program
-runtime (`clobox` → `il_root` → `il_walk` → `il_call`), not a wasm-level inliner.
-
-- *A template* is a top-level `(defn f [p…] body)`: at most 8 params, each a plain local (no destructuring, no `&`,
-  `:15911-15926`); not `^:dynamic` / `^:redef` (`:15909`); at most 256 IR nodes in a program's own namespace, 64 in a
-  `vs.` namespace (`:15930-15931`); every node a literal, local, name, var ref, quote, call, `if`, `do`, `let`, vector /
-  set / map literal, `loop`, `throw`, a `recur` inside its own loop, or — a program's own namespace only — an interop
-  form (`il_size`, `:15626-15678`). Never `fn`, `letfn`, `try`, `set!`, `def`, `new`, the fn's own name, a free local.
-- *Multi-arity is split first* (`boot.vs:537-540`, `masplit-all`), and the first def of a name keeps the template key
-  (`:15952-15958`): the FIRST arity is copied at its argument count, the others are called. Measured (§3): a
-  two-arity defn's first arity ran as a rung loop, 0.7–0.9 ns.
-- *Where a call is replaced*: in a `def` root, outside any nested `fn`; only a template stored by an EARLIER form of
-  the same compile (`il_late`, `:15576-15582` — a callee defined after its caller is called); at the template's
-  arity; at most 64 sites a root; never inside a copy just made; never in a REPL session (`:15945-15950`).
-- *The copy*: the body with its locals renumbered; a parameter whose argument is a literal or a local is replaced by
-  it outright (`il_pure`, `:15687-15689`); every other parameter is bound by a wrapping `let` (`:15795-15813`).
-- *Never copied*: a protocol method (a table dispatch), a fn value or closure, a variadic fn, a recursive fn.
-
-**The rung** (`src/vs/jit_wasm.vs:3294-3515`, `:4370-4391`, `:4998-5031`) is where a number is a raw i64 / f64.
-
-- A frame is a rung frame when its body calls a `vs.core/num-*` op and holds no `set!` of a local
-  (`w5-body-rung-frame?`, `:3650-3652`).
-- A value is raw only at a rung SINK: a `let` / `loop` binding's init, a recur feed, an operand of a rung op, an `if`
-  test (`w5-emit-as`, `:4370-4373`). The producers: an i32 literal, a rung local, a guarded parameter, the `num-*`
-  arithmetic / bit / compare ops over rung operands, `(.charCodeAt s i)`, the integer memory arms (`mmap/load-i32 i32
-  u8 u16 i64 load-i64`), an int32 struct field read, an `if` of two rung arms, an ELIDED `let`, a loop whose every exit
-  is rung (`w5-rung-mt`, `:3465-3482`).
-- Every other position is a BOXED sink — a call's argument, a fn's result, a collection item, a `let` body in value
-  position, a predicate's operand. There `w5-emit-as-boxed` (`:4374-4391`; the backend's `d-emit-as-boxed`,
-  `wasm/backend.vs:533-544`) calls `w5-emit-typed`, which never answers a rung type: a rung-typed expression is
-  compiled as the row call over BOXED operands — each operand boxed first, the answer a new box.
-- A `let` is a rung value only when it is ELIDED — every init and the body on the purity list (`w5-rung-let-mt`,
-  `:3510-3511`; `w5-sc-pure?`, `:9395-9411`: literals, locals, `if` / `do`, rung `num-*` calls, lets and loops of those).
-  A `.charCodeAt`, a memory arm, a field read or a Double literal in it and the `let` is boxed.
-- A parameter is raw only through THE PARAMETER EDGE (`:3320-3361`, `:3654-3806`, `:5263-5274`): tested once at entry
-  (a Long in i32; or a string leaf, for a `.charCodeAt` target), the frame carrying a rung body and a boxed body. Not
-  for a frame with a fn-level `recur`; never a Double. One failing parameter and the whole call runs the boxed body.
-- A fn's result is always a box: both bodies are emitted at the host type (`w5-emit-guarded`, `:5269`, `:5272`).
-- Nothing takes a BOXED number into the rung: `long` (op 32) and `unchecked-int` (33) are typed only over an operand
-  that is already a rung long (`:3444`); `double` has no arm.
-- A box of 0..4095 is the constant table's; past it `leg:runtime.box-i32` reads a memo that is filled only outside
-  every scope, so inside a fn body or a loop iteration it is a fresh block (`program_runtime.vs:18123-18153`). A Double
-  is boxed twice — `r.bf` then `vs.core/num-double` (`jit_wasm.vs:4405-4412`) — two blocks, except an integral value
-  under 4,096 (`:18157-18166`).
-
-## 7. Where the instructions go — a fuel-sampling profile (measured here, Nov 16 2026, 12:23–12:29 AM ET)
+### 4.3 Where the instructions go — a fuel-sampling profile
 
 **The instrument.** wasmtime's fuel counts executed wasm instructions; a run given F units traps when they are spent
 and the trap's backtrace names the stack. `bin/fuelprof.py` finds a run's total fuel T by doubling and bisection, then
@@ -323,8 +191,8 @@ runs the module at 32 fuel values spread evenly over 20 %–95 % of T and tallie
 The linked module names its program functions but not the kernel's; `bin/kmap.py` names those by matching each
 unnamed body to `kernel.wasm`'s (exports by name, private functions by their place in the source file between two
 exported neighbours). It attributes INSTRUCTIONS, not nanoseconds: it is blind to cache misses and to what an atomic
-costs. 32 samples: a share near 50 % is ±9 points at one sigma, a share of 6 % is two samples. One loop a program,
-400,000 iterations (`t5/fs_*.vs`; `t5/batch4.named.log`; `tables/batch4-fuel-profile.md`).
+costs. 32 samples: a share near 50 % is ±9 points at one sigma; 6 % is two samples. One loop a program, 400,000
+iterations (`t5/fs_*.vs`, `t5/batch4.named.log`, `tables/batch4-fuel-profile.md`; Nov 16, 12:23–12:29 AM ET).
 
 Share of samples with the function anywhere on the stack (shares overlap: a box made inside `num-add` counts for both):
 
@@ -344,30 +212,211 @@ Share of samples with the function anywhere on the stack (shares overlap: a box 
 
 Every sample from 20 % to 95 % of T sat inside the loop, so the loop is at least three quarters of T: **at least 8,000
 wasm instructions an iteration for the u16 helper, 11,800 for `nth` + sum, 11,250 for the float64 field, 42,000 for the
-map read**. (The rung form of the same u16 read was not profiled; it runs in 17 ns, §5.)
+map read**. (The rung form of the same u16 read was not profiled; it runs in 17 ns.)
 
-What it says:
-
-- **In the three "read + sum" loops the read is 12–22 % of the work. More than half is the close of the iteration's
-  scope.** A number box is allocated; that makes the scope materialize its log; the recur's `r.sc` closes the log —
-  per noted block a descriptor lookup, two flag takes, a freeable test, then `free_block_off` — frees the log's own
-  128-byte chunk, and runs the flush.
-- **`free_block_off` is the single heaviest function: 22–47 % of all instructions, for two or three frees.** It is
-  deep rather than long: `tl_forget` → `tl_desc` → `region_in_foreign_run`; `free_block_off_dispatch` →
-  `region_foreign_p`, `page_of` twice, `read_class_idx`, `free_on_owned_page` → `page_no_queue` →
-  `bitmap_free_in_page_plain` → `read_bm_off` / `read_data_off` / `read_block_size`, `fl_push`; then
-  `track_free_bump` → `page_of` again (`alloc.vs:3343-3356`, `:3358-3420`, `:3647-3695`). The innermost frames of the
-  samples are these accessors — the `read_block_size` family 12–22 % of self samples, `tl_desc`, `tl_page_of_desc`,
-  `page_of`, `tl_col`. `tally.vs:255-262` records the same reading from a wasmtime guest profile of Oct 28 ("the cost
-  was the calls, not the arithmetic; wasmtime inlines nothing by default"), and §3's inliner column is its size here:
-  1.3–2× on every boxed row.
-- **A boxed accumulator costs a `tally_keep_set` and a flush every iteration** (19 % + 22 % of the `nth` loop): the
-  carry scope holds the new sum and drops the old one, which the next toss's flush frees.
+- **In the three "read + sum" loops the read is 12–22 % of the work; more than half is the close of the iteration's
+  scope.**
+- **`free_block_off` is the single heaviest function, 22–47 % of all instructions for two or three frees.** It is deep
+  rather than long: `tl_forget` → `tl_desc` → `region_in_foreign_run`; `free_block_off_dispatch` → `region_foreign_p`,
+  `page_of` twice, `read_class_idx`, `free_on_owned_page` → `page_no_queue` → `bitmap_free_in_page_plain` →
+  `read_bm_off` / `read_data_off` / `read_block_size`, `fl_push`; then `track_free_bump` → `page_of` again
+  (`alloc.vs:3343-3356`, `:3358-3420`, `:3647-3695`). The innermost frames of the samples are those accessors — the
+  `read_block_size` family 12–22 % of self samples, `tl_desc`, `tl_page_of_desc`, `page_of`, `tl_col`.
+  `tally.vs:255-262` records the same reading of Oct 28 ("the cost was the calls, not the arithmetic; wasmtime inlines
+  nothing by default"), and the inliner column of §3 is its size here: 1.3–2× on every boxed row.
+- **A boxed accumulator costs a `tally_keep_set` and a flush every iteration** (19 % + 22 % of the `nth` loop).
 - **The map read is the one row where the read itself dominates** (81 %): two probes (`r.cp` 22 %, `r.g` 12 %), each
-  minting, hashing (`xxh3_128` 12 %) and freeing its key, inside three nested compiled frames of `vs.core`
-  (`prog--get--2` → `-c2-get3` → `prog-h-ident-key?`), each with a scope of its own.
-- The harness's own allocation tracking (`vs.memstat` laps are armed during the timed call) is two of 32 samples in the
-  boxes-only loop (`track_alloc_bump`, `track_set`). Phase 1's untracked reading of the helper row (1,072 ns) and this
-  harness's (1,067–1,079 ns) agree, so it does not move the table.
+  minting, hashing (`xxh3_128` 12 %) and freeing its key, inside three nested compiled frames of `vs.core`. Only a
+  TEXT key takes the one-probe row (`core.vs:4185`, `rt-hm-get3`); a keyword takes `prog-h-ident-key?`, then
+  `contains?`, then `get`.
+- The harness's own allocation tracking is two of 32 samples in the boxes-only loop (`track_alloc_bump`, `track_set`);
+  phase 1's untracked reading of the helper row (1,072 ns) and this harness's (1,067–1,079 ns) agree.
 
-*(pending: §8 the clean per-operation table and batch 2b, §9 the ranked change list)*
+## 5. Source-level levers, each measured
+
+**The flat-shaped read** — a u16 offset slot of a 64,000-byte string, then the byte it names (`t3/u16.vs`; every
+variant answers 20,200,000). Default backend, minimum of three runs, and with wasmtime's inliner (`t3/batch2b.log`,
+Nov 16, 12:35–12:37 AM ET); the byte emitter (`VS_UNI_FRAME=bytes`, minimum of three, `t4/batch3.log`).
+
+| variant | ns | ns, inliner | ns, byte emitter | B alloc |
+|---|---:|---:|---:|---:|
+| the helper fn, called with a computed index (phase 1's row) | 1,032 | 663 | 1,067 | 192 |
+| **the same helper, its index argument a local** | **17.7** | 13.4 | 17.4 | 0 |
+| the same shape with a value under 4,096 (row calls, no fresh box) | 177 | 106 | 189 | 0 |
+| the helper's value `let`-bound inside it (computed raw, boxed once) | 505 | 346 | 510 | 160 |
+| a multi-arity helper (copied all the same: no `call` in `R-real`) | 1,022 | 665 | 1,056 | 192 |
+| the helper with `^long` / `^String` hints | **7,766** | 5,492 | 7,548 | 1,055 |
+| the helper with `unchecked-add` / `unchecked-multiply` / `unchecked-inc` | 1,031 | 645 | 1,047 | 192 |
+| written out as a macro would expand it (index expression twice, no `let`) | 17.2 | 13.6 | 17.6 | 0 |
+| by hand, `let`s around the `recur` | 17.7 | 13.4 | 17.6 | 0 |
+| the helper called in a `let` around the `recur` | 17.6 | 13.4 | 17.6 | 0 |
+| a REAL call of the helper (defined after its caller; `t6/clean.vs`) | 2,048 | 1,412 | — | 320 |
+| `mmap/u16` then `mmap/u8` at the string's payload address, in place | **11.0** | 7.4 | 10.9 | 0 |
+| the memory arms behind two helper fns, nested | 2,394 | 1,734 | 2,475 | 320 |
+| the memory arms behind the helper fns, `let` around the `recur` | 10.9 | 7.4 | 11.2 | 0 |
+| `mmap/i32` + sum · `mmap/i64` + sum | 10.5 · 10.9 | 6.8 · 6.7 | 10.7 · 10.3 | 0 |
+| `mmap/f64` + double sum | 2,709 | 1,917 | 2,759 | 335 |
+| the memory arms with the address a `let`-bound (boxed) local of the frame | 1,314 | 1,072 | 1,431 | 255 |
+
+**Hints, casts, unchecked math, `definline`, `^:pure`** (`t4/hints.vs`; every row carries the computed index's box as
+well as the sum's, so read them against each other):
+
+| `(recur (inc i) (+ s (nth v (bit-and i 1023))))` and its variants | ns | ns, inliner | B alloc |
+|---|---:|---:|---:|
+| plain | 1,632 | 1,282 | 191 |
+| `(long (nth …))` · `^long (nth …)` · `(int (nth …))` | 1,618 · 1,589 · 1,761 | 1,302 · 1,261 · 1,510 | 191 |
+| `(let [x (long (nth …))] …)` · `(let [^long x (nth …)] …)` around the recur | 1,601 · 1,560 | 1,224 · 1,149 | 191 |
+| `unchecked-add` · the add in a `definline` · loop locals `(long 0)` | 1,724 · 1,583 · 1,590 | 1,302 · 1,284 · 1,208 | 191 |
+| the add in `(defn add-h ^long [^long s ^long x] (+ s x))` | **6,975** | 5,699 | 1,023 |
+| the sum kept under 1,024, so only the index's box is fresh | 874 | 623 | 157 |
+| doubles: plain · `(double (nth …))` | 2,009 · 2,075 | 1,454 · 1,645 | 191 |
+| a real call of a `^:pure` fn · of the same fn unmarked | 23.5 · 23.7 | 16.1 · 15.7 | 0 |
+
+**Flags.**
+
+| lever | measured |
+|---|---|
+| wasmtime's inliner, `-C inlining=y` (`VS_INLINING=1`; off for `vs run` and `vs test`, `scripts/vs-wasm-leg:332-352`) | 1.3–2× on every boxed row (§3's second column), nothing on the rung rows |
+| `VS_UNI_FRAME=bytes` (the byte emitter against the default DSL backend) | the same bytes allocated on every row, times inside the noise: not a lever |
+| `VS_UNI_FRAME=why` | one gap in the whole program, the `ns` form (`UNI-GAP w5-emit-typed: type 1313755936`): no defn fell off the typed frame — the slow rows are typed frames compiling boxed code |
+| `--aot` (`wasmtime compile` once, `--allow-precompiled`) | PENDING-7 |
+| a user `defmacro` | refused by the default compile (§2); the session compile (`VS_CLI_HOST=embed VS_CLI_COMPILE=session`): PENDING-2B |
+
+What the levers say:
+
+- **Shape is worth 58×–220× today.** The same helper is 1,032 or 17.7 ns, the same memory-arm helpers 2,394 or
+  10.9 ns, on whether the call site's argument is a local. A computed argument makes THE INLINER wrap the copy in a `let`, the
+  rung does not type that `let` (§6), and the copy compiles boxed.
+- **No hint, cast or unchecked op brings a boxed number into the rung**: every variant allocates the same 191 B.
+- **A `^long` hint costs 4–7×.** The analyzer lowers a parameter hint to `(loop [s (long s) x (long x)] body)` and a
+  return hint to `(unchecked-long (loop [s s x x] …))` (`analyzer.vs:1737-1785`): two loops with carried boxed locals and
+  three conversion rows a call — `t4/H-param.txt`: `num-long/1` ×2, `num-add/2`, `num-ulong/1`, `r.cy` ×5, `r.so` ×4 —
+  seven materialized scopes an iteration.
+- **An inlined helper beats a real one by 116×** when its value is a number past 4,095 (17.6 against 2,048 ns): the
+  inliner is doing the work a raw calling convention would otherwise have to.
+- `^:pure` changes nothing (the emitter's purity is its own proof); `definline` is a `defn`.
+
+## 6. THE INLINER's rules, and the rung's (read)
+
+**THE INLINER** (`src/vs/kernel/wasm/program_runtime.vs:15499-15966`) is a pre-pass of the compile in the program
+runtime (`clobox` → `il_root` → `il_walk` → `il_call`), not a wasm-level inliner.
+
+- *A template* is a top-level `(defn f [p…] body)`: at most 8 params, each a plain local (no destructuring, no `&`,
+  `:15911-15926`); not `^:dynamic` / `^:redef` (`:15909`); at most 256 IR nodes in a program's own namespace, 64 in a
+  `vs.` namespace (`:15930-15931`); every node a literal, local, name, var ref, quote, call, `if`, `do`, `let`, vector /
+  set / map literal, `loop`, `throw`, a `recur` inside its own loop, or — a program's own namespace only — an interop
+  form (`il_size`, `:15626-15678`). Never `fn`, `letfn`, `try`, `set!`, `def`, `new`, the fn's own name, a free local.
+- *Multi-arity is split first* (`boot.vs:537-540`, `masplit-all`), and the first def of a name keeps the template key
+  (`:15952-15958`): the FIRST arity is copied at its argument count, the others are called.
+- *Where a call is replaced*: in a `def` root, outside any nested `fn`; only a template stored by an EARLIER form of
+  the same compile (`il_late`, `:15576-15582` — a callee defined after its caller is called); at the template's
+  arity; at most 64 sites a root; never inside a copy just made; never in a REPL session (`:15945-15950`).
+- *The copy*: the body with its locals renumbered; a parameter whose argument is a literal or a local is replaced by
+  it outright (`il_pure`, `:15687-15689`); every other parameter is bound by a wrapping `let` (`:15795-15813`).
+- *Never copied*: a protocol method (a table dispatch), a fn value or closure, a variadic fn, a recursive fn.
+
+**The rung** (`src/vs/jit_wasm.vs:3294-3515`, `:4370-4391`, `:4998-5031`) is where a number is a raw i64 / f64.
+
+- A frame is a rung frame when its body calls a `vs.core/num-*` op and holds no `set!` of a local
+  (`w5-body-rung-frame?`, `:3650-3652`).
+- A value is raw only at a rung SINK: a `let` / `loop` binding's init, a recur feed, an operand of a rung op, an `if`
+  test (`w5-emit-as`, `:4370-4373`). The producers: an i32 literal, a rung local, a guarded parameter, the `num-*`
+  arithmetic / bit / compare ops over rung operands, `(.charCodeAt s i)`, the integer memory arms (`mmap/load-i32 i32
+  u8 u16 i64 load-i64`), an int32 struct field read, an `if` of two rung arms, an ELIDED `let`, a loop whose every exit
+  is rung (`w5-rung-mt`, `:3465-3482`).
+- Every other position is a BOXED sink — a call's argument, a fn's result, a collection item, a `let` body in value
+  position, a predicate's operand. There `w5-emit-as-boxed` (`:4374-4391`; the backend's `d-emit-as-boxed`,
+  `wasm/backend.vs:533-544`) calls `w5-emit-typed`, which never answers a rung type: a rung-typed expression is
+  compiled as the row call over BOXED operands — each operand boxed first, the answer a new box. Measured:
+  `(identity (+ i 100000))` makes three boxes an iteration, where one would do.
+- A `let` is a rung value only when it is ELIDED — every init and the body on the purity list (`w5-rung-let-mt`,
+  `:3510-3511`; `w5-sc-pure?`, `:9395-9411`: literals, locals, `if` / `do`, rung `num-*` calls, lets and loops of those).
+  A `.charCodeAt`, a memory arm, a field read or a Double literal in it and the `let` is boxed.
+- A parameter is raw only through THE PARAMETER EDGE (`:3320-3361`, `:3654-3806`, `:5263-5274`): tested once at entry
+  (a Long in i32; or a string leaf, for a `.charCodeAt` target), the frame carrying a rung body and a boxed body. Not
+  for a frame with a fn-level `recur`; never a Double. One failing parameter and the whole call runs the boxed body.
+- A fn's result is always a box: both bodies are emitted at the host type (`w5-emit-guarded`, `:5269`, `:5272`).
+- Nothing takes a BOXED number into the rung: `long` (op 32) and `unchecked-int` (33) are typed only over an operand
+  that is already a rung long (`:3444`); `double` has no arm.
+- A box of 0..4095 is the constant table's; past it `leg:runtime.box-i32` reads a memo that is filled only outside
+  every scope, so inside a fn body or a loop iteration it is a fresh block (`program_runtime.vs:18123-18153`). A
+  non-integral Double is boxed twice — `r.bf` then `vs.core/num-double` (`jit_wasm.vs:4405-4412`; measured: class 3
+  400,006 blocks for 200,000 evaluations of the literal 1.5).
+
+## 7. The ranked change list
+
+Ranked by what each buys a flat field read per unit of cost and risk. "Expected" is always a MEASURED stand-in row —
+the same work written the way the change would compile it — never a measurement of the change: nothing here was
+built. Every emitter change has two homes, the byte arms in `src/vs/jit_wasm.vs` and their twins in
+`src/vs/wasm/backend.vs`, held equal by `toolchain/dsl-backend-parity`; both are corpus files, so each is a landing
+(`docs/procedure.md` §3). The brief's five are marked (a)–(e).
+
+| # | change | where | removes (measured) | expected (measured stand-in) | proof | reach |
+|---:|---|---|---|---|---|---|
+| 1 | **Type the inliner's `let` in the rung** — a `let` whose body is rung-typed under its bindings is a rung value, elided or not. (c) | `jit_wasm.vs:3510-3511` `w5-rung-let-mt`; `:5022-5031` `w5-emit-rung-let`; `wasm/backend.vs:1273-1284` `d-rung-let`. `w5-sc-elide?` (`:9415-9426`) stays the scope's proof | the boxed compile of a copied helper whose argument is computed: 15 row calls, 2 boxes, a materialized scope | the same helper with a local argument: 1,032 → 17.7 ns, 192 → 0 B (**58×**); memory-arm helpers 2,394 → 10.9 ns (**220×**) | `test/vs/inline_test.vs`, `rung_charcode_test.vs`: `(.charCodeAt s (u16-at s (* 2 (bit-and i 1023))))` over 10,000 iterations allocates 0 class-3 and 0 class-5 blocks and equals the written-out form | corpus → landing. Risk low–medium: in a frame with scopes a `let` takes no hold and opens no scope (`:9221-9226`, `:9431-9435`), so its temporaries ride the iteration's scope as today |
+| 2 | **Box once at a boxed sink** — a rung-typed call / `if` / `let` in a boxed position is computed raw, then boxed. (a) | `jit_wasm.vs:4374-4391` `w5-emit-as-boxed` with `w5-emit-box-local` `:4405-4427`; `wasm/backend.vs:533-544`, `:781-797`; then `w5-emit-guarded` `:5269` answers a rung body's result the same way and `w5-guard-scan` `:3688-3745` may count the result as consumed (EM1's remainder 4; EM1 changed the scan without the emit and reverted — *cited*, EM1 report §3.2) | operand boxes and row calls for every computed argument, result and collection item; the cliff at 4,096 (PENDING-7-CLIFF) | computed index 723 ns / 157 B → the local-index row's 175 / 0; closure call 656 → 52.9; `(identity (+ i 100000))` three boxes → one | a loop past 4,096 iterations: `(kid (bit-and i 1023))` allocates 0 blocks an iteration; `(kid (+ i 100000))` exactly 1 class-3 block (today 3) | corpus → landing. Risk medium: one more scratch local of each raw type a frame |
+| 3 | **A declared struct field beats a reserved property name** | `analyzer.vs:2952` (the `(not (host-get-served? k))` conjunct), `:2919-2928`. The miss arm stays today's lowering for a non-struct target | three compiled frames and three materialized scopes a read | 5,440 → 11.2 ns, 672 → 0 B (**485×**) | `test/vs/struct_deftype_readers_test.vs`: `(deftype R [^:int32 id ^:float64 value])`, `(.-id r)` in a loop: 0 blocks | corpus → landing. TODAY: do not name a field any of the 56 names |
+| 4 | **float64 and boolean struct fields inline; a float64 field a Double producer; a flat-field arm beside them.** (d) | `jit_wasm.vs:4817-4818` `w5-field-code-ok?`; `:4841-4850`; `:3451`, `:3565` (the field arm of `w5-rung-call-mt`); `:4906-4968`; `wasm/backend.vs:1092-1197`; for the flat arm the analyzer's field table, `analyzer.vs:2653-2691`, `:2952-2960` | the `rt-field` row, its `mk_dbl` box, and in a sum the boxed accumulate | float64 field + sum 1,496 ns / 192 B → the int32 field's 11.2 / 0 (**134×**); boolean 50.4 → about 12. A flat read as an offset-slot load then a typed load: the memory-arm chain is 11.0 ns today | `test/vs/fixed_layout_struct_test.vs`: a float64 field summed over 10,000 structs allocates 0 blocks | corpus → landing |
+| 5 | **f64 / f32 memory arms in the rung** | `jit_wasm.vs:3381-3384`, `:3448`, `:4680-4689`, `:4788-4806`; `wasm/backend.vs:1017-1091`. The rows exist: `program_runtime.vs:21480-21490` | a row call over a boxed address and a boxed Double answer | `mmap/f64` + sum 2,709 ns / 335 B → `mmap/i64`'s 10.9 / 0 (**250×**) | `test/vs/mmap_arms_test.vs`: the f64 sum loop allocates 0 blocks | corpus → landing |
+| 6 | **`long` / `double` take a boxed operand into the rung; hints lower to them without a `loop`.** (a) | `jit_wasm.vs:3444` (op 32), `:4573-4577`, `w5-emit-lng-of` `:4766-4787` as the inline unbox, a `double` op in `w5-rung-opname` `:3377-3403`; `analyzer.vs:1737-1747`, `:1769-1785` | the boxed accumulator and its carry (`r.cy` 19 % + flush 22 % of the `nth` loop's instructions) | `nth` + boxed sum 1,422 ns / 160 B → the read's own 175 / 0 (**8×**); the hinted helper 6,975 → its unhinted cost | `(+ s (long (nth v j)))`: 0 blocks an iteration; `(long 2.7)` 2, `(long nil)` and `(long "x")` throw what the row throws today | corpus → landing |
+| 7 | **A scope that keeps without opening a log; the log's first chunk staged per thread.** (b) | `tally.vs:1885-1896` (`tl_scope_mat` opens the log with the frame), `:1539-1559`, `:2054-2058`, `:463-472`, `:165`, the stage at `:497-522`, `:1606-1661`, `:2207-2250` | for a keep-only scope the 128-B chunk's alloc and free; for a scope with boxes one of its alloc / free pairs | keep-only rows cost 380–590 ns over their row: a def read 477 against 94, `aget` of a stored double 605 against 95, a protocol call 644 against 57. PENDING-8 | `vs.memstat` lap over a loop reading a def'd vector: 0 class-5 blocks; `test/vs/scope_per_form_test.vs`, `supersede_carry_scope_test.vs` unchanged | kernel (`tally.vs`) → kernel rebuild + landing. Rule 12: the stage is the per-thread scratch worklist chunks already use (U5.9 4′); a WON log's chunks are spliced into the enclosing log (`:1621-1632`), so only a LOST close may hand its chunk back — to be checked against the four conditions before it is built |
+| 8 | **The purity list learns what cannot allocate** — a Double / Long literal, an integer memory arm over a rung address. (b) | `jit_wasm.vs:9393-9411` (`w5-sc-numeric-call?`, `w5-sc-pure?`); ops 30 / 31 and 40–45 | an unused `r.so` / `r.sc` pair an iteration | double-add loop 9.2 → the int loop's 0.9 ns; a memory-arm scan 11.0 → about 2 (**5×** on a scan's floor) | `test/vs/scope_per_form_test.vs`: no `leg:r.so` in the loop's disassembly; time within 3× the reference loop | corpus → landing. Not `.charCodeAt` or a field read: their slow paths call rows that may allocate |
+| 9 | **wasmtime's inliner on for `vs run` / `vs test`, or the kernel's accessors inlined at its build** | `scripts/vs-wasm-leg:339-352`; `alloc.vs` `read_*`, `page_of`; `tally.vs` `tl_col`, `tl_word*` | call overhead inside `free_block_off`, `tl_desc` | 1.3–2× on every boxed row (measured, §3) | the tables' second column | a flag today (`VS_INLINING=1`). *Cited* cost, the launcher's table: +2.1 s and 801 MB of Cranelift compile at a 0.79 MB module, +12.6 s and 4.76 GB at 5.71 MB |
+| 10 | **The protocol call dispatched at its site, its table not read from a var** (EM1's remainder 1) | `macros.vs:2170` `expand-defprotocol-leg`; `program_runtime.vs:85689-85695`; `:24014-24018` | a var read that materializes the scope, a table lookup, an apply | 644 ns / 128 B → a real call of the same body, 49–57 ns / 0 B | `test-xfail/eve-migration/calls/protocol_call_test.vs` (its 2× bar) | emitter + link (a form module addressing the link's table) |
+| 11 | **Raw parameters and results across real calls.** (a) | `jit/runtime_abi.vs:825-834` (every entry is `(i32^k) → i32`); `jit_wasm.vs:5263-5274`; THE LINK's direct-call resolution, `boot.vs:4471`, `:4872`; `docs/abi.md` (the `member` row's signature, invariants I6 / I7) | a fresh box per numeric argument past 4,095 (508 ns) and per numeric result (1,755 ns: two scopes) | the u16 helper as a real call 2,048 ns / 320 B → 17.6 / 0 copied | the `C-ku16` row of `t6/clean.vs`: 0 blocks | emitter + records + link + the ABI document: the largest change here. After 1, 2 and 6 it matters only where THE INLINER cannot copy — recursive fns, callees defined later or in a later window, fns past 256 nodes |
+| 12 | **Packed primitive columns.** (e) | `core.vs:9672-9674`, `:9480-9484`; `program_runtime.vs:17102-17105` | the boxes: 36 B an element past 4,095, 605 ns to read a stored double | today's `aget` inline would save the row only (95 → about 12 ns for small ints). A packed kind — element kind + byte payload, `aget` a bounds test and a typed load — is the memory arms' 10.5 ns | a 10,000-element double column keeps 80,000 B, not 360,000; a sum allocates 0 blocks | core + emitter; needs 5 for doubles |
+| 13 | **Smaller rows**: a keyword key on the one-probe map row; a Double literal a program constant; core's `(= (type-byte c) 18)` typed raw | `core.vs:4185`; `jit_wasm.vs:4405-4412`; `core.vs:6180` | a second probe and key mint; two boxes a literal; `box-i32` ×2 + `values-equal` | map `get` 4,585 ns (its probes are 34 % of its instructions); the literal 2.5 853 ns against a keyword literal's 17.9; `nth` 175 ns, 13 calls | `bench/memcost/opcost.vs` rows | corpus → landing |
+
+**(c) "inlining small fns" already exists** and is the largest single effect measured here: the same helper is 17.6 ns
+copied and 2,048 ns called. Its gaps are change 1 (the `let` it wraps a computed argument in), callees defined after
+their callers or in a later compile window, protocol methods, and fn values.
+
+**(b) "no scope for a callee proven non-allocating"** is two different costs. The unmaterialized pair is 8–9 ns an
+iteration (change 8) and about 33 ns on a real call whose body is not on the purity list (57.4 against 24.2 ns). The
+materialized scope is 480 ns (change 7, and every change above that removes a box).
+
+**Order of work.** 1 → 2 → 3 are three small corpus edits that can ride ONE landing with 4, 5, 6 and 8 (rule 22: one
+change list, one build): together they take the helper-shaped flat read from 1,032 ns to the 11–18 ns the hand-written
+form measures, and remove the float64 and reserved-name cliffs. 7 is the kernel's, a separate build. 11 last.
+
+## 8. What a user can reach today, with no landing
+
+Each row is measured in this unit (§3, §5).
+
+| do | instead of | measured |
+|---|---|---|
+| bind a computed argument to a local in a `let` AROUND the `recur`, then pass the local | passing the expression | 17.7 against 1,032 ns for the u16 helper; 175 against 723 ns for `nth` |
+| read packed bytes with `(.charCodeAt s i)`, or the memory arms at `(+ (vs.core/rt-addr s) 24)` — the address handed in as a PARAMETER and carried as a loop local | a `let`-bound address (a boxed local); helper fns nested in an argument | 11.0 ns (u8, u16, i32, i64) against 1,314 and 2,394 ns |
+| give a struct int32 fields with names that are not reserved and that no second type shares | `id` `name` `type` `value` `val` `keys` `k` `v` `length` `ns` `meta` `doc` `args` `body` `class` `fn` `form` `init` `items` `method` `op` `params` `rest` `slot` `target` `test` … (`analyzer.vs:2919-2928`); a float64 field in a hot sum | 11.2 ns against 5,440 (reserved), 1,126 (shared name), 1,496 (float64) |
+| define a helper before its caller, single-arity, under 256 nodes, no `fn` / `try` in it | a helper defined later, a protocol method, a closure | 17.6 ns copied against 2,048 called, 644 through a protocol |
+| leave `^long` / `^double` hints off | hinting to "help" | 6,975 against 1,632 ns |
+| accumulate raw values (int32 fields, byte reads, arithmetic on them) | summing boxed reads | `nth` + sum 1,422 against 175 ns for the read |
+| read a def, an atom or a protocol table once, outside the loop, and pass it in | reading it per iteration | a parameter 18 ns; a def of a collection 477; an atom `deref` 2,006 |
+| keep collection literals out of loops | `[1 2 3]` per iteration | 1,498 ns and 1,280 B each |
+| `VS_INLINING=1` for anything that runs longer than its Cranelift compile | the default for `vs run` / `vs test` | 1.3–2× on every boxed row |
+
+A flat-shaped read — offset slot, then typed load — therefore already runs at **11–18 ns** in ordinary VS code today,
+for u8 / u16 / i32 / i64 payloads, when it is written this way: 60–100× under phase 1's 1,072 ns and well under the
+100–200 ns target. What cannot be reached from source today: an f64 payload read unboxed (2,709 ns), a point read
+that hands a Double or a number past 4,095 to boxed code for less than about 500 ns, and the natural nested-helper
+shape Eve's own `.cljc` uses.
+
+## 9. Not done, and open
+
+- **Nothing was built.** Every "expected" in §7 is a measured stand-in row. No kernel rebuild, link or landing was
+  run in this round, by the round's rules.
+- **Change 7's effect is unknown until it is built**; PENDING-8-OPEN
+- **One thread only.** Every row ran on the main thread of a single-thread program. `bench/1brc/bench_dump.vs:67-69`
+  records that on a worker (adopted pages) each hold allocates and frees an entry (*cited*, not re-run).
+- **The fuel profile counts instructions**, 32 samples a loop; it does not see cache misses or the price of an atomic.
+- **Eve's own `.cljc` reader, compiled by VS, was not timed here** (the eve-flat seat's). This model predicts its
+  reads sit in tier T2 wherever a seam function's argument is computed (change 1) or its value is boxed (change 2).
+- **Tagged immediate numbers** (a number past 4,095 that is no block at all) were not investigated: every word past
+  the memory's end already reads as a "handle" (`program_runtime.vs:9303-9304`), and whether that range is free was
+  not established.
+- **The seq step's 88.7 B kept a step** was measured inside the timed window only; whether a later toss frees it was
+  not followed.
+- **Timings are minimum-of-three on a shared box** whose other seats ran jobs outside the lock; the orders of
+  magnitude and the bytes are the finding, the third digit is not. Bytes allocated are exact and repeat run to run.
+- A deftype's construction (6,058 ns, 14 number boxes for 5 fields) and the map literal's (*cited*, `bench/memcost/
+  opcost.vs`) are writes; this unit priced reads.
