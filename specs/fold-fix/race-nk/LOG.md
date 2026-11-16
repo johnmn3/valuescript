@@ -369,3 +369,40 @@ and bb are installed as needed); (4) eve changes ride my atom.broker branch, nev
 Replaces the plan of a VS-native flat kind (no stand-in beside eve, CLAUDE.md rule 26). Next unit after R4's table: EVE IN
 VS — the eve-deftype expansion path (the session compile's macro loading, its 65 refusals, the trap), then the flat
 probe on VS and the JVM, then eve flats at the fold → format handoff and as Step 4's cached value.
+
+## 2026-11-16 5:40 PM ET — PAIR R4 LANDED (EAGERMAP + NUMARITY) — format 25 → 12.5 ms; 5-operand + 25.7 → 3.0 µs
+Step 3's measurements (R3 pair, probes fmtp/nthp/plusp/seqp/semp, 1w, warm medians): vanilla's format is ~19 ms of
+map-str (407 entries) + 1.6 sort + 0.4 join + the MAIN line's vals reduce; a lazy (map f s) item costs ~24 µs
+((doall (map f s)) 407 items ~10 ms) against mapv's ~4; a string ~1.6–1.8 µs; (+ a x y z w) over generic values 25 µs
+by the spread row against 2.8 nested. perfmap profiling inflated the call-heavy format ~1.7× (40 vs 24 ms) and its
+tally-flush share did not survive an A/B: VS_TALLY_FLUSH=batched vs strict, 7 interleaved runs each, format 23–27 ms
+in both (hash equal) — a phantom of the profiler, not a cost.
+R4 = R3 + EAGERMAP (r4/apply_eagermap_an.py: at a program's root form, (map f c) as the collection of sort / sort-by /
+vec / set / clojure.string/join reads as (mapv f c); observables equal by probe semp.vs, every consumer, empty included)
++ NUMARITY (r4/apply_numarity_core.py: exact 5–8-operand rows for the nine fold names, nested as the 3/4 rows; lib
+members — core-set.tsv needs no row). Precheck stale 1 (vs.analyzer/rd-rewrite). Clone over R3's records: analyzer +
+core mint, link 6 min, land SPEED-GATE new e818d4d4 7.37 s · previous b35b5bb0 7.33 s · 1.01 PASS. Pins: builder
+e818d4d473ed1b88, core 49fd72fe922c1a9b, kernel 533eb891, runtime 7173432c. Published r4/pair; installed in this branch.
+The units' own checks (chain-r4.log): plusp p5-generic 3,027 µs / 1,000 calls (was 25,731); vanilla v500k 1w format-ms
+13 13 13 12 12 13 12 12 12 (was 23–33), hash 9259dd6c5f124c92 = cfast's.
+Bar table (results/r4-vs-bars.txt; `bin/vs mesh`, best of 9, interleaved, load1 1.15–1.22, NK1, every hash = cfast's):
+| row | best wall | ns/row | min / median fold · workers-ms |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 79.1 / 72.5 | | 22 / 23 · 15 / 20 |
+| vanilla m5 1w / 4w | 204.7 / 108.2 | 40.9 / 21.6 | 149 / 152 · 49 / 67 |
+| bench_stream v500k 1w / 4w | 86.7 / 70.7 | | 32 / 33 · 12 / 17 |
+| bench_stream m5 1w / 4w | 341.7 / 152.6 | 68.3 / 30.5 | 288 / 293 · 96 / 108 |
+| cfast v500k 1w / 4w | 11.5 / 9.9 | | |
+| cfast m5 1w / 4w | 93.9 / 31.0 | 18.8 / 6.2 | |
+
+| bar | target | R4 via `vs` | verdict |
+|---|---|---|---|
+| 1 | m5 ≤113 ns/row 1w, ≤30 4w | 40.9 / 21.6 | PASS both |
+| 2 | best fold ≤1.1× bench_stream | v500k 0.69 / 1.25 (medians 0.70 / 1.18); m5 0.52 / 0.51 | 3 of 4; v500k 4w FAIL |
+| 3 | cfast parity at 5M+ | m5 2.18× / 3.49× | FAIL |
+| 4 | — | not measured | — |
+Gap to 100 on Bar 2 v500k 4w: vanilla 15 vs bench_stream's best 12 (×1.1 = 13.2) — 1.8 ms. Named: rt-row-map's 3.2 ms
+(the eve-flats unit is where it goes, operator 5:03 PM), the 3 capture defs + __row-pool (~0.7 ms).
+CORRECTION (my 3:45 PM spike entry): "65 X rows (refused loads/traps)" — the 65 rows were all `X 4 0 0 0`, the `quit`
+stage's teardown trap the session compile tolerates (scripts/vs-wasm-leg compile_session's note). The failure was the
+image's `unreachable` trap before any `D 3` dump row. To be re-derived on the eve branch (claude/nice-keller-r7n2fz).
