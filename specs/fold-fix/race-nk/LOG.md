@@ -221,3 +221,27 @@ R2 change list (frozen here): (1) `vs-embed mesh` serves the eve-mmap doorbell (
 1 at 0x7FFF0000+52, op 10 MAP-RANGE without populate, op 4 UNMAP), the protocol vs-mesh serves under VS_MESH_MMAP=1, on
 by default; (2) analyzer ROW helpers: __row-unit maps each block over its window when the doorbell answers, and reads it
 with wasi/pread! as today when there is none (any other host). One pair (analyzer only), then the bars through `vs`.
+
+## 2026-11-16 3:47 PM ET — PAIR R2 LANDED (ROWMMAP) — BAR 1 PASSES AT BOTH WORKER COUNTS, THROUGH `vs`
+R2 = R1 + ROWMMAP (analyzer only: r2/apply_rowmmap_an.py — the ROW unit maps each block through the eve-mmap doorbell
+`vs-embed mesh` serves; wasi/pread! where no doorbell answers). Built in the clone over R1's records: analyzer re-mint
+(10,117 definitions · stale 0 · doubled 0), link 6 min, land SPEED-GATE new 61c3612f 7.50 s · previous b35b5bb0 7.61 s ·
+0.99 PASS. Pins: builder 61c3612f89efe992, core f3c62ed4485095c3, kernel 533eb891, runtime 7173432c. Published
+r2/pair (+MANIFEST.sha256); installed in this branch (c686e1246).
+Bar table: every row `bin/vs mesh <file.vs> --workers N -- <data>` (THE MESH RUN CACHE → vs-embed mesh), best of 9,
+interleaved, load1 0.99–1.23 at the best runs, input set NK1, every hash = cfast's. (results/r2-vs-bars.txt)
+| row | best wall | ns/row | min fold / workers-ms |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 96.8 / 93.5 | | 24 / 19 |
+| vanilla m5 1w / 4w | 226.3 / 123.9 (median 248.3 / 148.9) | 45.3 / 24.8 | 153 / 50 |
+| bench_stream v500k 1w / 4w | 95.4 / 79.1 | | 35 / 17 |
+| bench_stream m5 1w / 4w | 366.7 / 175.4 | 73.3 / 35.1 | 304 / 113 |
+| cfast v500k 1w / 4w | 12.7 / 10.1 | | |
+| cfast m5 1w / 4w | 97.3 / 36.6 | 19.5 / 7.3 | |
+
+| bar | target | R2 via `vs` | verdict | baseline (pair 13, vs-mesh python) |
+|---|---|---|---|---|
+| 1 | m5 ≤113 ns/row 1w, ≤30 4w | 45.3 / 24.8 (median 49.7 / 29.8) | PASS both | 67.9 / 45.2 (4w FAIL) |
+| 2 | best fold ≤1.1× bench_stream | v500k 0.69× / 1.12×; m5 0.50× / 0.44× | 3 of 4 PASS; v500k 4w 1.12× (0.3 ms over) | v500k 1.11× / 1.67× |
+| 3 | cfast parity | m5 2.33× / 3.39× | FAIL | 3.4× / 6.4× |
+| 4 | — | not measured | — | — |
