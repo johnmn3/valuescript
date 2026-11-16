@@ -412,16 +412,20 @@ final class LateCompiler implements Opcodes {
       }
       // an uninitialized `new` (KU) has no Wasm value until its <init>: it crosses blocks as a marker only
       for (int p = 0; p < st.n; p++) { if (st.k[p] != KU) lget(spill(p, st.k[p])); }
-      boolean fall = true;
+      boolean fall = true, through = false;   // through: the code can reach the block's end without falling
       for (int i = s0; i < e0; i++) {
         Insn x = xs.get(i);
-        if (x.t >= 0 || x.ts != null || x.op == GOTO) { branch(x, st, blockOf); fall = false; break; }
+        // a conditional branch not taken runs on into the next block (branch()'s last line): only GOTO and the
+        // switches always leave
+        if (x.t >= 0 || x.ts != null || x.op == GOTO) { branch(x, st, blockOf); fall = false; through = x.op != GOTO && x.ts == null; break; }
         step(x, st, i);
         if (terminal(x.op)) { fall = false; break; }
       }
       if (fall) { spillAll(st); if (b + 1 < nb && order[b + 1] != curBlock + 1) throw refuse("internal: fallthrough order"); }
       if (!hs.isEmpty()) {
-        if (fall) { op(0x0c); u(2); }         // br $after when the body falls through
+        // br $after when the body reaches its end (a plain fallthrough, or a conditional branch not taken: without
+        // this the not-taken path ran into the unreachable below — 'RuntimeError: unreachable' in cohost's battery)
+        if (fall || through) { op(0x0c); u(2); }
         op(0x0b);                             // end try_table
         op(0x00);                             // unreachable (exception path taken by catch)
         op(0x0b);                             // end $handler; exception on the stack
