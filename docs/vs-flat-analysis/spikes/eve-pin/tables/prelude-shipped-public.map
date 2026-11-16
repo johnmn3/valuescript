@@ -1,0 +1,8 @@
+1	src/vs/interop.vs
+814	src/java/util/TimeZone.vs
+1166	src/java/util/Date.vs
+1282	src/vs/thread.vs
+1627	/home/user/eve/adapters/core/vs/src/eve/host.vs
+1740	/home/user/eve/adapters/encoding/vs/src/eve/encoding.vs
+1970	/home/user/eve/adapters/int32/vs/src/eve/int32.vs
+2005	/home/user/eve/src/eve/hamt_util.cljc
