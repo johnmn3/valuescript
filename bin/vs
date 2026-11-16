@@ -1,17 +1,11 @@
-#!/usr/bin/env node
-// vs — the ValueScript launcher.
-//
-// Enables Node's module compile cache before any ESM import is resolved,
-// which saves module parse time after the first run (Node 22.8+); on a
-// runtime without it, nothing changes. Then loads bin/valuescript.js, which
-// spawns scripts/vs-wasm-leg --cli and relays its exit code.
-
-import { createRequire } from 'node:module';
-
-try {
-  createRequire(import.meta.url)('node:module').enableCompileCache?.();
-} catch {}
-
-// Resolved relative to this script's directory, not the working directory,
-// so `vs` works from any directory.
-import(new URL('./valuescript.js', import.meta.url).href);
+#!/usr/bin/env bash
+# vs — the ValueScript launcher: exec scripts/vs-wasm-leg --cli with the command-line arguments. vs-wasm-leg owns the
+# whole CLI (verbs, the compile and test contracts, exit codes; `scripts/vs-wasm-leg --help`); this file loads no
+# ValueScript source, no artifact and no compiler. It is a shell exec, not a Node process: MEASURED 2026-11-16 (race-nk
+# LOG), the Node launcher it replaces cost ~50 ms a call before vs-wasm-leg started (bin/vs --version 88 ms against
+# vs-wasm-leg --version 36 ms, node -e 0 35 ms). Resolved relative to this file (symlinks followed, as npm links bin/),
+# so `vs` works from any directory; no subshell unless the path is a symlink (each costs ~1 ms, MEASURED).
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do d="$(cd -P "$(dirname "$src")" && pwd)"; src="$(readlink "$src")"; case "$src" in /*) ;; *) src="$d/$src" ;; esac; done
+case "$src" in */*) d="${src%/*}" ;; *) d=. ;; esac
+exec bash "$d/../scripts/vs-wasm-leg" --cli "$@"

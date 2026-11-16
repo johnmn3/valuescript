@@ -1,0 +1,12 @@
+van-v500k-1w             best    163.2 ms    326.4 ns/row  med    170.5  n=5/5 hash=9259dd6c5f124c92 load1@best=1.05 | MAIN rows 500000 slurp-ms 2 split-ms 0 fold-ms 39 format-ms 24
+van-v500k-4w             best    161.9 ms    323.8 ns/row  med    164.8  n=5/5 hash=9259dd6c5f124c92 load1@best=1.12 | MAIN rows 500000 slurp-ms 2 split-ms 0 fold-ms 30 format-ms 24
+van-m5-1w                best    339.7 ms     67.9 ns/row  med    360.9  n=5/5 hash=4ca733e3dfa80073 load1@best=1.11 | MAIN rows 5000000 slurp-ms 2 split-ms 0 fold-ms 214 format-ms 24
+van-m5-4w                best    226.2 ms     45.2 ns/row  med    251.6  n=5/5 hash=4ca733e3dfa80073 load1@best=1.12 | MAIN rows 5000000 slurp-ms 2 split-ms 0 fold-ms 94 format-ms 23
+bs-v500k-1w              best    153.0 ms    306.0 ns/row  med    155.1  n=5/5 hash=9259dd6c5f124c92 load1@best=1.05 | MAIN rows 500000 open+spawn-ms 3 workers-ms 35 merge-ms 1 format-ms 16
+bs-v500k-4w              best    141.8 ms    283.6 ns/row  med    143.1  n=5/5 hash=9259dd6c5f124c92 load1@best=1.11 | MAIN rows 500000 open+spawn-ms 3 workers-ms 18 merge-ms 0 format-ms 13
+bs-m5-1w                 best    430.9 ms     86.2 ns/row  med    435.2  n=5/5 hash=4ca733e3dfa80073 load1@best=1.04 | MAIN rows 5000000 open+spawn-ms 3 workers-ms 317 merge-ms 0 format-ms 14
+bs-m5-4w                 best    227.2 ms     45.4 ns/row  med    250.6  n=5/5 hash=4ca733e3dfa80073 load1@best=1.11 | MAIN rows 5000000 open+spawn-ms 3 workers-ms 105 merge-ms 0 format-ms 13
+cfast-v500k-1w           best     12.5 ms     25.1 ns/row  med     12.7  n=5/5 hash=9259dd6c5f124c92 load1@best=1.04 | 
+cfast-v500k-4w           best     10.8 ms     21.6 ns/row  med     12.7  n=5/5 hash=9259dd6c5f124c92 load1@best=1.04 | 
+cfast-m5-1w              best    100.6 ms     20.1 ns/row  med    106.7  n=5/5 hash=4ca733e3dfa80073 load1@best=1.11 | 
+cfast-m5-4w              best     35.5 ms      7.1 ns/row  med     41.0  n=5/5 hash=4ca733e3dfa80073 load1@best=1.11 | 
