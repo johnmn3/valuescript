@@ -53,8 +53,9 @@ literal / local / name / call / if / do / let / loop / collection literals / int
   those). So the whole body falls to `w5-emit-typed`: each `+` and `*` is a call of the checked tower row
   (`prog:vs.core/num-add/2`, `num-mul/2`) over boxed operands, and each `.charCodeAt` is the analyzer's full method
   dispatch — `prog:vs.core/rt-map?`, `leg:runtime.box-bool`, then `leg:host.method-call-1` by name.
-- Counted in the loop body of the rung copy of `offset-slot-read`, per iteration: `r.so` 1 · `rt-map?` 3 ·
-  `box-bool` 3 · `host.method-call-1` 3 · `box-i32` 2 · `num-add/2` 2 · `num-mul/2` 1 · `r.sc` 1.
+- Counted on the executed path of one iteration of the rung copy of `offset-slot-read` (`s1/osr.txt`, lines 101-778):
+  15 calls — `r.so` 1 · `rt-map?` 2 · `box-bool` 2 · `host.method-call-1` 2 · `box-i32` 4 (operands under 4,096: the
+  table answers) · `num-add/2` 2 · `num-mul/2` 1 · `r.sc` 1. The outer `.charCodeAt` and the two loop adds are inline.
 - A number at or past 4,096 boxed inside a scope is a FRESH 32-byte block every time: `leg:runtime.box-i32`
   (`program_runtime.vs:18123-18153`) answers 0..4095 from a constant table, and past it reads a 65,536-entry memo that
   is filled only outside every scope ("A box made inside a scope is that scope's: its toss frees it, so the memo
