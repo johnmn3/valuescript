@@ -456,7 +456,9 @@ so its bytes differ from the build's; nothing is landed from it.
 
 `scripts/dsl-port-gate program-runtime` on the patched tree: `EMITTED 1263092 B … defns=2812/2812 … generated=CURRENT`,
 rc 0, 179 s — the port transpiles (K1), wabt assembles it and every declared export is present
-(`probes/portgate.log`). That module, instantiated over the probe kernel, is what `program_struct_value.py` ran.
+(`probes/portgate.log`). That module, instantiated over the probe kernel, is what `program_struct_value.py` ran. Its
+import list (487) and its export list (1,253) are the base module's exactly (`wasm-objdump`, both lists compared):
+no new import, no new upcall, no export moved.
 
 The port's plan (`wat-port plan`), base against patched: of the base's defns, all but five have byte-identical text
 (`wide_num`, `k7tokey`, `kcanon_elt`, `wide_of`, `eqv_m`); six are appended at the end; the context text is the base's
