@@ -1,0 +1,38 @@
+(ns flatatom)
+(deftype P [^:int32 x ^:int32 y])
+(deftype Q [a b])
+(defn show [label v] (println "ATM" label "=>" (pr-str v)))
+;; an instance stored in an atom and read back
+(def a (atom nil))
+(let [p (P. 1 2)]
+  (reset! a p)
+  (show "(identical? @a p)" (identical? (deref a) p))
+  (show "(= @a p)" (= (deref a) p))
+  (show "(.-y @a)" (.-y (deref a)))
+  (show "(= @a (P. 1 2))" (= (deref a) (P. 1 2))))
+;; a holder in an atom
+(reset! a [(P. 1 2) (Q. "s" [1 2])])
+(show "(= @a [(P. 1 2) (Q. \"s\" [1 2])])" (= (deref a) [(P. 1 2) (Q. "s" [1 2])]))
+(show "(.-y (first @a))" (.-y (first (deref a))))
+(show "(.-a (second @a))" (.-a (second (deref a))))
+;; compare-and-set! goes by the digest band of the expected slot: a wrong expected value must not swap
+(def b (atom [(P. 1 2)]))
+(show "(compare-and-set! b [(P. 1 3)] :swapped)" (compare-and-set! b [(P. 1 3)] :swapped))
+(show "@b after" (if (vector? (deref b)) "still the vector" (deref b)))
+(def c (atom (P. 1 2)))
+(show "(compare-and-set! c (P. 1 3) :swapped)" (compare-and-set! c (P. 1 3) :swapped))
+(show "@c after" (if (keyword? (deref c)) (deref c) "still the instance"))
+(def d (atom {:k (P. 1 2)}))
+(show "(compare-and-set! d {:k (P. 7 7)} :swapped)" (compare-and-set! d {:k (P. 7 7)} :swapped))
+(show "@d after" (if (map? (deref d)) "still the map" (deref d)))
+;; swap! sees the stored instance
+(def e (atom {:k (P. 1 2)}))
+(swap! e assoc :j (P. 3 4))
+(show "(.-x (:j @e))" (.-x (:j (deref e))))
+;; a watch's old/new on a struct-only change
+(def w (atom {:k (P. 1 2)}))
+(def seen (atom []))
+(add-watch w :w (fn [_ _ o n] (swap! seen conj [(.-y (:k o)) (.-y (:k n))])))
+(reset! w {:k (P. 1 3)})
+(show "watch saw" (deref seen))
+(println "ATM done")

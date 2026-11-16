@@ -1,0 +1,7 @@
+(ns flatkey)
+(deftype P [^:int32 x ^:int32 y])
+(println "KEY literal map construction starts")
+(def m {(P. 1 2) :hit})
+(println "KEY map built, count" (count m))
+(println "KEY get equal-field instance =>" (pr-str (get m (P. 1 2))))
+(println "KEY done")
