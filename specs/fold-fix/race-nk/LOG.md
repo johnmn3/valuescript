@@ -208,3 +208,16 @@ vs 29–36 ms under load 1.8; vanilla m5 4w best 162.6 here vs 148.6 direct an h
 difference is indicative only).
 Bar 1 @4w needs 12.6 ms more. Where the m5 4w run's time goes (vs-embed mesh, VS_MESH_STATS): host to _start ≈ 2.5 ms;
 the program's boot ≈ 23 ms (hello's whole _start); fold 82 (best); format 23–24; the vs layer ≈ 9–14.
+
+## 2026-11-16 3:26 PM ET — the 4-worker fold is read-bound; mapped blocks measured; R2 = ROW over mapped ranges
+- vs `mesh` layer trimmed (c26f46494): hello warm via `vs` 34.0 ms vs 27.6 direct (was 39.7; the Node launcher era ~80+).
+- perf timeline, vanilla R1 m5 4w on `vs-embed mesh` (VS_MESH_PROFILER=perfmap, user-mode samples): workers' first
+  scan starts 24–30 ms into the fold; each worker shows a 13–15 ms off-CPU gap mid-unit (its next 8 MiB wasi/pread!);
+  rt-row-map 3–4 ms at the end (ROWMAP holds). Off-CPU time is the WASI read path (64 KiB host hops + the copy).
+- Mapped vs read, the hand bench pair at m5 4w (vs-mesh python, its doorbell; measuring aid): bench_mmap workers-ms
+  POPULATE=0 89 / 89 / 82, POPULATE=1 137 / 108 / 96; bench_stream (pread) 124 / 113 / 111. Mapping without populate
+  saves ~25–30 ms of a 4-worker fold — twice Bar 1 @4w's remaining 12.6 ms.
+R2 change list (frozen here): (1) `vs-embed mesh` serves the eve-mmap doorbell (vs/hosts/eve-mmap/NOTES.md: version word
+1 at 0x7FFF0000+52, op 10 MAP-RANGE without populate, op 4 UNMAP), the protocol vs-mesh serves under VS_MESH_MMAP=1, on
+by default; (2) analyzer ROW helpers: __row-unit maps each block over its window when the doorbell answers, and reads it
+with wasi/pread! as today when there is none (any other host). One pair (analyzer only), then the bars through `vs`.
