@@ -56,13 +56,45 @@ cohost-loaded code at two gates — `f1-core-head?` (the head must resolve to cl
 booting stock's, and the codemod spells them `clojure.core/<name>`. Operator direction recorded there (:13-17):
 "Fusion happens below the seam or not at all; nothing … changes what the lazy surface promises."
 
-### 6. Re-derivation of the twin at the current pin
-(pending — the run below)
+### 6. Re-derivation of the twin at the current pin (MEASURED, 4:02-4:17 PM ET)
+`vs run stock_core.vs` (the twin of record, `perf/stock_core.vs` at lane-m/cohost-vs-standing, sha256 a91ee7f9…,
+367 KB, 1,704 top-level forms) on race-nk 19549a869 (builder 61c3612f), `VS_CLJ_ROOTS` = cohost 5f58f3a + replayed
+patches 0001-0018 (0b1d74ab1), box idle (load 0.16 at start), one run:
+- compile: windowed over 4,612 form starts, 4 windows at a time, ~13.5 min of the 875.1 s wall (the prior lane's
+  6-7 min was another box); compiled, linked, ran.
+- boot: 510 stock core.clj forms in 1.31 s (`STAGE form 0` 967.6 ms → `STAGE form 509` 2,279.2 ms, nanoTime).
+- then `RUN-TRIP form 4186 throw … ArityException "Wrong number of args (4) passed to a fn"`, rc 1. The form after
+  `STAGE form 509` (twin line 1466) is core.clj's `booleans` definline: `(cohost.core/alter-meta! (var booleans)
+  cohost.core/assoc :inline (fn …))` — a 4-argument call.
+- Suspect (UNVERIFIED until the miniature below): the core-fn table roots `cohost.core/alter-meta!` with VS's own
+  `alter-meta!` VALUE, which serves one arity in compiled code (the prior lane MEASURED exactly this 2026-11-07 and
+  dropped the row: patch 0013 4/4, "alter-meta! left out"). That 4/4 does not replay on 5f58f3a, so this staging has
+  the row — and so does the current pin: `vendor/cohost/hosts/vs_core_fns.vs` at f1e6ade6 carries
+  `"alter-meta!" alter-meta!` (1 hit). If the miniature confirms, the pin regressed 0013 4/4.
 
 ### 7. The cohost side rebases cheaply (MEASURED)
 Patch files 0001-0012, 0014-0018 (`git am -3`) onto cohost main f096107: 16 of 17 apply clean (17 commits);
 0002 (adapter `:refer!` calls `refer` by name) conflicts on context only (main added a `:cljd` arm on the same line).
 0013 is a 4-patch mbox that overlaps 0006/0012/0014 (its 2/4-4/4 do not apply on 5f58f3a either).
+Banked: cohost.cljc `claude/magical-gauss-0qufu3` @ 456b5cf3b = main f096107 + the 19 replayed commits (0002 resolved by
+hand; 0013's end state — alter-meta! left out of the core-fn table — applied by hand). REPLAYED, NOT YET RUN: nothing
+on this branch has booted on VS at this pin.
+SUPERSEDED 4:15 PM ET by the operator's landing: cohost f1e6ade6 (cohost branch claude/pensive-einstein-3n121g, 25
+commits on main f0961074) is the same VS-host series ported properly (adapter `:refer!` gets a `:vs` arm instead of a
+changed default) plus 0019 (`:vs` takes 11 fold heads) and 0020 (take-aliases: references to host-taken names spell
+the host core's symbol). It is valuescript vs-cohost's pin (ffe13a7d7 `deps.edn`). It has no launch path either:
+`git grep ':vs'` over f1e6ade's `bin/cohost`, `src/cohost/{run,scan,cli}.cljc` = 0 hits.
+
+## 2026-11-16 4:15 PM ET — PULLED vs-cohost (operator: "fixes landed on the vs-cohost branch. Pull those.")
+- origin/vs-cohost d3ae4b383 → ffe13a7d7 (17 new commits: release/vs merged in, cohost pin → f1e6ade6, Eve pin →
+  62711d4b, TeaVM late-compiler/outliner work, `src/cohost/{vs_legs,bodies_client}.vs` = the VS side of the SISTER
+  binding (Phase 3 leg table + escalation client), not a cohost-on-VS run path).
+- A whole-branch merge into this branch (race-nk's 1brc pair lineage) conflicts in 2,612 files — records/ and
+  src/vs/kernel/wasm, i.e. two pair lineages — a collation + landing, not a pull. Taken instead, at 6c6baf121:
+  `deps.edn`, `scripts/vendor.py`, `VENDORED.md`, `.gitignore`, `src/cohost/*.vs` from ffe13a7d7. `scripts/vendor.py`
+  (COHOST_VENDOR_TRANSPORT=git) resolved in 17 s: vendor/cohost/ = cohost f1e6ade60a1a, eve/ = atom.broker
+  62711d4be29c, driver-verified. (race-nk's `eve_vs_roots` reads `$VSROOT/../eve` or VS_EVE_ROOT, not `$VSROOT/eve`:
+  set VS_EVE_ROOT=<clone>/eve when a program needs Eve.)
 
 ## 2026-11-16 ~4:20 PM ET — WHERE THE FOLD BELONGS (decision, with evidence)
 
@@ -101,3 +133,34 @@ Change list candidate (frozen only after the census): F1's own identity — `f1-
 (analyzer.vs:4257) and `f1-qname` (:4277) — accepts cohost's declared core namespace beside `cljs.core`. NOT
 `mx-core-ns?` itself: it also decides `defmacro` and the macro table (:14128-14171), where `cohost.core/defmacro`
 must stay cohost's. One analyzer-only pair (race-nk's R2 shape: re-mint, link ~6 min, land).
+
+## The gating probes (cheap first; the pair build waits on them — rule 22)
+- **P1 — the identity gate in miniature (MEASURING AID, ~1 min a compile, no build).** `p1/cohost/core.vs` stands in
+  for cohost's core ns (three defs naming clojure.core's); `probe_q.vs` folds through `cohost.core/reduce|map|range`,
+  `probe_c.vs` is the same spelled `clojure.core/`. `vs compile` both under `VS_RUNG=why`. Today's expectation:
+  control silent (fused), probe `F1-OFF … head reduce`. After the change: both silent, same SUM.
+- **P2 — the why census on cohost's own emission of the plain program.** vanilla_stream's forms as cohost's
+  loader hands them to VS (its emission shape, cohost `dev/perf/jank_snapshot_emit.clj:11-13`: a bare namespace,
+  `(:refer-clojure :only [])`, cohost.core referred, stock macros expanded at record time), over the twin, compiled
+  with `VS_RUNG=why`: every gate the ROW site fails, named. That list — not this log's guess — freezes the change
+  list for the one analyzer pair.
+- **Acceptance after the pair:** the same emission through `vs mesh … --workers 1|4`, NK1 v500k/m5, best of 9,
+  hash = cfast, load on every row; ROW armed (`__row-*` in the names table).
+
+Critical path that P2 exposes: an honest emission needs cohost's recorder running ON VS (the REPL boot that records
+the project's namespaces); that boot's compile is the prior lane's open Gate 0 (bank 24). The twin re-derivation
+(§6) says whether cohost's stock core still compiles and runs at race-nk's pin at all.
+
+## 2026-11-16 4:20 PM ET — MINIATURES (race-nk 19549a869, builder 61c3612f, wasmtime 45.0.1, idle box, one run each)
+Sources: `probes/` beside this log (run.sh, p1_cohost_core.vs, probe_c.vs, probe_q.vs, amprobe.vs).
+- **alter-meta! through its value — DEFECT RE-DERIVED, REAL at this pin.** `amprobe.vs`: `(alter-meta! a assoc
+  :direct 4)` → `{:direct 4}`; `(def f alter-meta!) (f a assoc :value 4)` → `RUN-TRIP form 5 throw {:vs-type
+  "clojure.lang.ArityException", :message "Wrong number of args (4) passed to a fn"}`, rc 1, 2.9 s. This is the
+  twin's trip (§6) and the prior lane's 2026-11-07 measurement. Producer: VS — a core fn VALUE of a lib member serves
+  one arity in compiled code. Surface: cohost f1e6ade6's core-fn table roots `cohost.core/alter-meta!` with that
+  value (`vendor/cohost/hosts/vs_core_fns.vs`), which 0013 4/4 had removed. Locus inside VS not yet read.
+- **P1, the F1 identity gate — MEASURED.** Both compile (4.4 s / 3.3 s) and print `SUM 500500`.
+  `probe_c` (heads `clojure.core/reduce|map|range`): names table carries `probe-c/sw__line-fold1` — FUSED.
+  `probe_q` (heads `cohost.core/reduce|map|range`, the stand-in's defs naming clojure.core's): no fold helper —
+  NOT fused. The why channel (`VS_RUNG=why`) prints no `F1-OFF` line for it (SCOPE-OPEN rows do print): the refusal
+  is silent today. The gate is exactly the identity predicate; nothing else differs between the two files.
