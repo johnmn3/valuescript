@@ -59,6 +59,10 @@ measured clock.
 
 ## Phase 2 — fixes, vendoring and measured spikes (operator direction received Nov 15 2026, ~11:30 PM ET)
 
+Clock discipline (second correction): four phase-2 entries below were first stamped with guessed times up to 20 minutes
+ahead of the box clock. They now carry times anchored to file modification times and clock reads. Every later entry is
+stamped by `date` in the command that writes it.
+
 The lane is no longer analysis-only. The operator's 18 points, as work:
 
 | # | direction | unit |
@@ -97,7 +101,7 @@ The lane is no longer analysis-only. The operator's 18 points, as work:
 - Box: 4 cores, 15 GB RAM. Build prices (toolchain/prices.tsv): kernel-rebuild 1,236 s, link 347 s, land 435 s, probe pair 360 s.
 - Helpers for this phase (outside the repos): `/home/user/lane-tools/bench.sh` (one exclusive lock for timing runs and heavy
   builds), `/home/user/lane-tools/bank.sh` (serialized add + commit + push of named paths).
-- Nov 15, 11:40 PM – Nov 16, 12:05 AM ET — operator messages received mid-work, each applied:
+- Nov 15, between 11:41 PM and 11:55 PM ET — operator messages received mid-work, each applied:
   - TeaVM lives on atom.broker `lane-m/teavm-u-repl-j6`, `lane-m/teavm-c1-j6`, `lane-m/teavm-c10-j6` (fetched: tips Nov 15
     11:25–11:29 PM ET; the tree is `multi-bodied/teavm/` — the TeaVM fork, its class library, conformance benches) and cohost
     `main` (`src/cohost/hosts/teavm.clj`: "stock Clojure 1.12 compiled to WasmGC by the campaign's TeaVM fork, running as a
@@ -121,9 +125,9 @@ The lane is no longer analysis-only. The operator's 18 points, as work:
      `d29818bbb`, not on `release/vs`) already serves both layouts for byform-land/chain/fast-loop/speed-gate with a
      `toolchain/git-layout` helper, and builds with the checkout directory NAMED `vs` under a parent. Not duplicated here;
      this lane's builds use the same convention (`<parent>/vs`).
-- 12:05 AM ET — round A running: seven investigations (cost-model, struct-defect, eve-flat, eve-pin, baselines-1brc, ir-census,
+- Nov 15, about 11:47 PM ET — round A launched: seven investigations (cost-model, struct-defect, eve-flat, eve-pin, baselines-1brc, ir-census,
   flat-heap), two at a time, every timing run behind one lock. Notes land under `docs/vs-flat-analysis/spikes/<id>/`.
-- Nov 16, 12:12 AM ET — MERGED TO `release/vs` (fast-forward `e62199fce` → `620dcabb8`, read back with `git ls-remote`): the two
+- Nov 15, about 11:57 PM ET — MERGED TO `release/vs` (fast-forward `e62199fce` → `620dcabb8`, read back with `git ls-remote`): the two
   gate fixes (check-procedure-current, check-js). Nested behaviour unchanged: check-js reads `js-files=162 violations=1`
   inside atom.broker main before AND after (`bench/fill-atom.js` at the parent's root — pre-existing, not this lane's).
 - PROVENANCE DRIFT measured on `release/vs`: `src/vs/kernel/wasm/kernel-provenance.json` names kernel `8a46f7a7…` (497,163 B)
@@ -135,7 +139,8 @@ The lane is no longer analysis-only. The operator's 18 points, as work:
   adds IDENT") make `=` walk and compare a deftype instance by identity; `test/vs/deftype_equals_test.vs` pins that as its
   third assertion. Maps, vectors, sets, records and scalars ARE under Merkle equality; instances are the one carve-out, and the
   map-key lookup does not honour the carve-out — that is the defect. The fix brings instances under Merkle equality.
-- 12:15 AM ET — queued behind the build lock, in `/home/user/kb/` (the checkout NAMED `vs` under a parent, the layout the link
+- Nov 15, 11:59 PM ET (clock read) — queued behind the build lock, in `/home/user/kb/` (the checkout NAMED `vs` under a parent, the layout the link
   driver expects): (1) a control probe-pair link of the unmodified `release/vs` tree — must reproduce the committed builder
   `d96a5aa5…` byte for byte; (2) a control K1 kernel rebuild of the unmodified sources — must reproduce `950b8a43…`. They
   prove the recipes on this box before the kernel fix's one build depends on them.
+- Nov 15, 11:59 PM ET — clock correction applied to the four phase-2 entries above (see the note under the phase-2 heading).
