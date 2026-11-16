@@ -327,7 +327,9 @@ build_mod() { # $1 main-ns $2 name $3 roots...
   # so the module is not twice as large as it should be. Does not drop the
   # compile step. Combined with the host's address-map/symbol off + .cwasm
   # sidecar, the compile must fit a 15 GiB box.
-  PREBUILT="$PRE" HEAP=12g DESYNC_ALL=1 OUTLINE=1 XSS=256m OBFUSCATE=1 timeout 1800 bash "$MB/teavm/build.sh" "$STAGE/w-$name" "$main" "$STAGE/out-$name" "$@" \
+  # The shim (steps A and B) is a pre-late image: no late compiler, no bridge census. A split image is a late image.
+  local late=0; [ "${LATE_PARTS:-0}" != 0 ] && late=1
+  LATE=$late PREBUILT="$PRE" HEAP=12g DESYNC_ALL=1 OUTLINE=1 XSS=256m OBFUSCATE=1 timeout 1800 bash "$MB/teavm/build.sh" "$STAGE/w-$name" "$main" "$STAGE/out-$name" "$@" \
     > "$STAGE/build-$name.log" 2>&1 || { if [ -f "$STAGE/w-$name/mvn.log" ]; then echo "--- mvn.log (build.sh fetch step) ---"; tail -8 "$STAGE/w-$name/mvn.log"; fi; tail -25 "$STAGE/build-$name.log"; fail "build $name"; }
   if [ ! -f "$STAGE/out-$name/wasm-gc-runtime.js" ]; then
     # build.sh step 7 used unzip; if it was absent, extract the

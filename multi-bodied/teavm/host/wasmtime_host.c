@@ -16,6 +16,7 @@
 #include <pthread.h>
 #include <math.h>
 #include <wasmtime.h>
+#include <wasmtime/async.h>
 #include "late_host.h"
 
 typedef struct Obj Obj;
@@ -1278,7 +1279,17 @@ static void *ex_thread(void *p) {
     return NULL;
 }
 
-int main(int argc, char **argv) {
+/* The native stack the guest runs on. Under OPT=none / single_pass register allocation a large function's frame is
+ * megabytes (measured on the shim image: one 18,605,184-byte frame, sub $0x11be480,%rsp), and its stack probe walked
+ * off the process's 8 MiB main-thread stack: SIGSEGV before any step printed. The guest therefore runs on a thread
+ * whose stack this host sizes (WASMTIME_HOST_STACK_MB, default 1024; the pages are committed only as they are
+ * touched), and wasmtime's own limit (max_wasm_stack) is half of it, leaving the rest to host frames. */
+static size_t host_stack_bytes(void) {
+    const char *e = getenv("WASMTIME_HOST_STACK_MB");
+    size_t mb = e && atol(e) > 0 ? (size_t)atol(e) : 1024;
+    return mb << 20;
+}
+static int host_main(int argc, char **argv) {
     if (argc < 2) {
         fprintf(stderr, "usage: wasmtime_host <classes.wasm> [args...]\n");
         return 2;
@@ -1297,6 +1308,9 @@ int main(int argc, char **argv) {
 
     wasm_config_t *config = wasm_config_new();
     wasmtime_config_wasm_gc_set(config, true);
+    /* the engine refuses a max_wasm_stack above its async stack size even when no async call is made */
+    wasmtime_config_async_stack_size_set(config, host_stack_bytes());
+    wasmtime_config_max_wasm_stack_set(config, host_stack_bytes() / 2);
     wasmtime_config_wasm_function_references_set(config, true);
     wasmtime_config_wasm_exceptions_set(config, true);
     wasmtime_config_wasm_reference_types_set(config, true);
@@ -1594,4 +1608,24 @@ int main(int argc, char **argv) {
     }
     flush_out();
     return rc;
+}
+
+struct host_args { int argc; char **argv; int rc; };
+static void *host_thread(void *p) {
+    struct host_args *a = p;
+    a->rc = host_main(a->argc, a->argv);
+    return NULL;
+}
+int main(int argc, char **argv) {
+    struct host_args a = { argc, argv, 1 };
+    pthread_attr_t attr;
+    pthread_t t;
+    pthread_attr_init(&attr);
+    if (pthread_attr_setstacksize(&attr, host_stack_bytes()) != 0
+            || pthread_create(&t, &attr, host_thread, &a) != 0) {
+        fprintf(stderr, "wasmtime_host: cannot start the guest thread with a %zu-byte stack\n", host_stack_bytes());
+        return 1;
+    }
+    pthread_join(t, NULL);
+    return a.rc;
 }
