@@ -1,3 +1,16 @@
+## 2026-11-16 02:48 AM ET — Correction: reported "vanilla" numbers were not vanilla as written
+
+John called the reported vanilla numbers fake. He is right. This section labels every past "vanilla" / vans / van9v / van10c / van11 / van12 figure. Earlier entries below are left as written; read them through these labels.
+
+- **(c) shape-matched ROW.** Source: `specs/fold-fix/probes/vanilla_main.vs` (unchanged since `928815d40`). The file is idiomatic Clojure with no `__row-*`, `mmap/`, `wasi/`, or `vs.core` internals, but it is written with the exact site the ROW matcher requires: `(def stats (reduce merge-stats {} (pmap fold-chunk (partition-all chunk-lines lines))))`. From pair 9 on, the analyzer injects `vanilla-1brc/__row-run`. This covers the pair 9 through 12 bars (van9, van9v, van10c, van11, van12, including the pair 9 "115× vs 6K" / 60 and 48 ns/row, the calm box bars, van12 format-ms 26→24, and the van12r race hashes) and the M5 31/23 ns/row. Those times are the injected raw-memory fold, not general analysis of arbitrary vanilla.
+
+- **(b) pasted template.** Source: `specs/fold-fix/probes/vanilla_stream.vs` from `3d618aad0` through `c6c2362dd` (the 173-line `__row-run` / `__row-run-path` / `mmap/` / `wasi/pread!` / `vs.core` driver). `run-bars-mac.sh` compiles this as `vans` when `ROWS=1e9`. This includes John's passing 1B run at `c6c2362dd`: vans 1w 15.165 s / 4w 4.566 s / 8w 2.915 s / 10w 2.690 s, hash `493ab8cb`. That run is the hand-written template, not vanilla.
+
+- **Invalid.** The truncated 59,866,292-row Mac 1e9 runs (including the `d495a1eb8` re-run that rebuilt `vans.wasm` then reused a stale pre-fix `vans.threads.wasm`): wall ~1.018 s, hash `43608a790a51a963`, MAIN rows 59866292. Wrong row count, wrong hash. Not a 1B result.
+
+- **Honest unarmed.** Pair 6 / 6K ~7 µs/row (the same `vanilla_main.vs` pmap shape, but `__row-run` did not arm; m5 1w wall ~34.6 s, fold-ms ~26,963). And `vanilla_stream.vs` at `922d1f63a` (idiomatic, `map` not `pmap`, no internals): on pair 12 the ROW rewrite did not arm; m5 fold-ms 35497 / 34216 (1w / 4w), 1w and 4w match (serial), hashes equal cfast. That is the written program.
+
+No bar has been passed by vanilla as written. The target is general F1/F5 to ROW lowering with no literal-shape matching.
 
 ## 2026-11-15 11:48 ET — fixed kernel rebuilt (box)
 - kernel-rebuild (sanctioned recipe, c0ed artifact, KERNEL_KEYSTREAM=1, 160): control = 2a4912a5e198658c (pair-6 kernel reproduced bit-exact); TALLYFIX kernel = b8e2bf4c8f786bff, 1-byte diff (i32.eq -> i32.ne, tl_zp_drain leftover loop). runtime leg K1 = 7173432cf1c34fae (unchanged from pair 6).
