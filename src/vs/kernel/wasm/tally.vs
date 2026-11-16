@@ -2110,7 +2110,11 @@
            (wasm/loop ll
              (wasm/br-if ld (wasm/zero? left))
              (wasm/set! n (wasm/i32-load (wasm/+ left 4) :memory data))
-             (wasm/when (wasm/= n 0)
+             ;; TALLYFIX 2026-11-15: pop while the leftover chunk HOLDS entries (n != 0). The guard read (= n 0),
+             ;; so a non-empty chunk never popped and an empty one went to n = -1: `ll` spun forever on any
+             ;; leftover. Leftovers appear once the zero queue is full (TALLY_ZQ_CAP 131070 words = 65535
+             ;; [off][epoch] entries): a scope close releasing > 65535 values (split-lines past 65536 lines).
+             (wasm/when (wasm/not= n 0)
                (wasm/set! n (wasm/- n 1))
                (wasm/i32-store (wasm/+ left 4) n :memory data)
                (wasm/set! lx (wasm/i32-load (wasm/+ (wasm/+ left 16) (wasm/shl n 2)) :memory data))
