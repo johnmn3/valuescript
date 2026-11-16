@@ -121,3 +121,14 @@ pack time — it does not remove hashing — and inside VS every value is built 
 map the fold's table is already flat (32 B slots in the window); the most a flat map could save is rt-row-map's ~2.65
 ms, at the cost of a new value kind + core arms (seq, nth on entries, get, vals, count, =, hash, print) + an equality
 ruling. It does not touch the format's seq walk (Eve's flat seq still makes a MapEntry each). Notes: flat-spike.txt.
+
+## 2026-11-16 2:56 PM ET — R1 try 3: link VALID, land STOPPED at the speed gate (uncalm); land re-run calm
+- byform-link rc 0 (2:41:52 → 2:51:41, under the 1066 s stop): builder 938a72ad0fc8ae49 VALID, 16,738,718 B.
+- byform-land: core efd9a145be239585 derived, both symtabs verified, then SPEED-GATE new 938a72ad 8.11 s · previous
+  b35b5bb0 7.83 s · ratio 1.04 (tolerance 1.034) -> STOP. Runs: new 8.52 / 8.11 / 8.22, previous 8.81 / 7.83 / 7.83.
+  The gate ran while this session ran 30 C-host timing runs on the same 4 cores (the vs-meshc A/B above) — a measurement
+  under my own load, not yet a defect (phantom rule: FRESHNESS). Re-run: r1/r1-land2.sh, the same link and source
+  commit, the box idle (load1 0.47 at launch), then the bars.
+- Earlier tries (receipts in r1/r1-build.sh history): try 1 died at the first step (mint-records run as toolchain/<x>
+  from the clone, where vs -> ., looked one level up for the builder); try 2 died at the records check (vars/module-form
+  stale — vars re-encoded with core_vars at the repro-pair6 pin, 35/35 parity equal).
