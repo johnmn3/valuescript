@@ -12298,7 +12298,10 @@
           ;; where Clojure answers 1, and the answer did not pair with .substring's char view (c6283). A
           ;; non-string receiver keeps the host leg, as before this arm.
           (make-if-node
-            (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "string?" "vs.core") t)) scope ns opts)
+            ;; IDXOF (box 2026-11-15): the receiver test calls the string? ROW (vs.core/prog--string?--1, the same idiom
+            ;; as the DEFER arm's vs.core/prog--slurp--1) — the qualified symbol vs.core/string? names a var no compiled
+            ;; program binds, so the test trapped (idiomatic_fold's RUN-TRIP 'vs.core/string?')
+            (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog--string?--1" "vs.core") t)) scope ns opts)
             (make-call-node (make-var-node (__vs-internId (if (= m "indexOf") "vs.core/prog-h-jindex-of" "vs.core/prog-h-jlast-index-of"))
                                            (if (= m "indexOf") "vs.core/prog-h-jindex-of" "vs.core/prog-h-jlast-index-of"))
                             (form-vec (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
