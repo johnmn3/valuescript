@@ -280,7 +280,7 @@ well as the sum's, so read them against each other):
 | `VS_UNI_FRAME=bytes` (the byte emitter against the default DSL backend) | the same bytes allocated on every row, times inside the noise: not a lever |
 | `VS_UNI_FRAME=why` | one gap in the whole program, the `ns` form (`UNI-GAP w5-emit-typed: type 1313755936`): no defn fell off the typed frame — the slow rows are typed frames compiling boxed code |
 | `--aot` (`wasmtime compile` once, `--allow-precompiled`) | PENDING-7 |
-| a user `defmacro` | refused by the default compile (§2); the session compile (`VS_CLI_HOST=embed VS_CLI_COMPILE=session`): PENDING-2B |
+| a user `defmacro` | refused by the default compile, rc 75 (§2). Under `VS_CLI_HOST=embed VS_CLI_COMPILE=session` (the launcher's session compile, `scripts/vs-wasm-leg:2205-2235`) the 12-line probe `t3m/u16m.vs` ran 3 min 43 s and ended rc 1: `X 4 0 0 0`, `vs-embed: image trapped: wasm trap: wasm unreachable instruction executed` (`t3m/ses.err.tail`; one attempt, fresh scratch, not root-caused). So a macro is not a lever reachable from the CLI at this pin; its expansion written by hand is the "macro" row above |
 
 What the levers say:
 
@@ -372,8 +372,9 @@ copied and 2,048 ns called. Its gaps are change 1 (the `let` it wraps a computed
 their callers or in a later compile window, protocol methods, and fn values.
 
 **(b) "no scope for a callee proven non-allocating"** is two different costs. The unmaterialized pair is 8–9 ns an
-iteration (change 8) and about 33 ns on a real call whose body is not on the purity list (57.4 against 24.2 ns). The
-materialized scope is 480 ns (change 7, and every change above that removes a box).
+iteration (change 8); a real call whose body opens a scope is 57.4 ns against 24.2 for one whose body does not (the
+pair, and that body's own test). The materialized scope is 480 ns (change 7, and every change above that removes a
+box). The purity proof exists (`w5-sc-pure?`); what it lacks is the list of things that cannot allocate.
 
 **Order of work.** 1 → 2 → 3 are three small corpus edits that can ride ONE landing with 4, 5, 6 and 8 (rule 22: one
 change list, one build): together they take the helper-shaped flat read from 1,032 ns to the 11–18 ns the hand-written
