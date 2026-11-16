@@ -221,3 +221,28 @@ and `base-tree/vs` path still resolves; (b) every path handed to git prefixed wi
 W from the box's pair-6K assets (read-only links to link/ and pair6k/, a copy of the pair-6 records, and the repro
 run's repriced prices.tsv). The pair binaries and records tracked in the tree are left at 1669cc96c8's, as on
 atom.broker: landed pairs are banked under the work dir and referenced by sha, not committed.
+
+## 2026-11-15 9:25 PM ET — PAIR 10 on grok/1brc-fold-fix; battery reds, one producer at a time
+
+Pair 10 levers (driver specs/fold-fix/pair10/pair10-delta-linux.sh; core minted SCOPED, never core_vars):
+- PAIR10-CORE (3491a506b): vs-seq / vs-first pair values by index from __vs-hmValsArm (no per-key hash lookup);
+  str--1 short-circuits text and numbers (rt-str1); str--2..8 a flat rt-scat chain.
+- PAIR10-KERNEL (136a4360e): pstr1 answers num_leaf for INT32 boxes (was cv_prstr, 3.6 µs/int);
+  pcompare string-leaf × string-leaf goes straight to bytes_cmp.
+- Lever 4 (ROW v2 overflow-check elision + 8-byte scan): ALREADY FIRE in van9.wasm __row-scan (func 9453/9454:
+  0 unreachable, no checked ops, 8 × i64.load per loop turn; calls only on exit paths). Nothing to apply. Bar 3's
+  gap is fixed cost: host 61 + boot 35 + format 41 ms = 137 ms already 1.5× cfast's whole 90 ms run.
+
+Battery reds (each traced to its producer; every one reproduces on the pair-6 base, so inherited, not pair 7–9 regressions):
+| red | producer | fix | commit |
+|---|---|---|---|
+| canonical_form rc=75 | test source: 7 stray ')' on lines 26–31 ("Unmatched delimiter" at prelude-offset line 1091) | removed | 27c888d7d |
+| (after) canonical_form 66 pass / 17 fail | CTX rows :unknown (U2.2 walk not on this lineage); print spacing; 3 value rows | OPEN | — |
+| loopcall empty | probe arm C wrote `(0 - fb)` (call of 0 -> CCE "0"); check expected b==a | `(- 0 fb)`, check b==c; battery greps 'b==c true' | a6df2a01b |
+| idiomatic_fold RUN-TRIP 'vs.core/string?' | analyzer .indexOf/.lastIndexOf arm emitted the qualified vs.core/string? (unbound in programs) | IDXOF -> prog--string?--1 | 613dbee7f |
+| file_range RUN-TRIP vs.core/eve-vector-raw | core prog-h-file-slice-fold: try/finally body closed over 6 locals -> 7-slot closure env -> vs-vector -> eve-vector-raw (declared, never defined in programs). Probes pair10/probes/frq.vs (trips calling prog-h-file-slice-fold directly) / frr.vs (each piece alone runs) | FRFOLD: bracket answers the lines, fold after the finally | aa6578681 |
+| hint_h4 r3 CCE | by design ("throws on assoc!"); consumer passes. Real gap: r1/r2 report units 0 | OPEN | — |
+
+OPEN producer (not fixed): any core `try` closing over 7+ locals trips eve-vector-raw the same way (FRRANGE's
+"core try whose body is a closure" note is this). A source fix belongs in the try lowering or in defining
+eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
