@@ -411,6 +411,43 @@ static void *worker(void *arg) {
   return NULL;
 }
 static long long t_inst, t_init, t_main_end;
+/* ── THE BOOT-SNAPSHOT PROBE (race-nk Step 2, a measuring aid; off unless VS_MESH_SNAP=<file>) ──────────────────────────
+ * A module snapgen.py split exports vs_boot / vs_run / vs_restore. With VS_MESH_SNAP=<file> and those exports: when the
+ * file exists, main maps it MAP_PRIVATE | MAP_FIXED over the shared memory (every instance is built: the active data
+ * segments are written), runs vs_thread_init (monotone REGION_CTR bump, the worker count), vs_restore (every mutable
+ * global back), then vs_run; when it does not, main runs vs_boot, writes the memory's non-zero 4 KiB pages to the file
+ * (sparse, temp + rename), then vs_run. Any module without the exports runs _start as before. */
+static double t_snap_ms = -1;
+static int snap_map(const char *path) {
+  int fd = open(path, O_RDONLY);
+  if (fd < 0) return 0;
+  struct stat st;
+  if (fstat(fd, &st) || st.st_size <= 0 || (size_t)st.st_size > wasmtime_sharedmemory_data_size(shm)) { close(fd); return 0; }
+  uint8_t *base = wasmtime_sharedmemory_data(shm);
+  void *r = mmap(base, (size_t)st.st_size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED, fd, 0);
+  close(fd);
+  if (r == MAP_FAILED) { fprintf(stderr, "vs-embed mesh: snapshot map failed: errno %d\n", errno); _exit(1); }
+  return 1;
+}
+static void snap_write(const char *path) {
+  uint8_t *base = wasmtime_sharedmemory_data(shm);
+  size_t n = wasmtime_sharedmemory_data_size(shm), last = 0;
+  if (db_on && n > DOORBELL) n = DOORBELL;   /* the doorbell page is the host's, never the image's */
+  char tmp[4200];
+  snprintf(tmp, sizeof tmp, "%s.tmp.%d", path, (int)getpid());
+  int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  if (fd < 0) { fprintf(stderr, "vs-embed mesh: snapshot write failed: errno %d\n", errno); return; }
+  static const uint8_t zero[4096];
+  for (size_t off = 0; off < n; off += 4096) {
+    if (!memcmp(base + off, zero, 4096)) continue;
+    if (pwrite(fd, base + off, 4096, (off_t)off) != 4096) { fprintf(stderr, "vs-embed mesh: snapshot pwrite failed\n"); close(fd); unlink(tmp); return; }
+    last = off + 4096;
+  }
+  if (ftruncate(fd, (off_t)last)) {}
+  close(fd);
+  rename(tmp, path);
+}
+
 static void *run_main(void *arg) {
   inst_t in;
   inst_new(&in, "main: cannot start");
@@ -418,10 +455,22 @@ static void *run_main(void *arg) {
   wasm_trap_t *trap; wasmtime_error_t *err; int code = 0;
   int32_t n = nworkers;
   t_inst = now_ns();
+  const char *snap = getenv("VS_MESH_SNAP");
+  wasmtime_func_t sf;
+  int split = snap && *snap && inst_func(&in, "vs_boot", &sf) && inst_func(&in, "vs_run", &sf) && inst_func(&in, "vs_restore", &sf);
+  int restored = 0;
+  if (split) { long long a = now_ns(); restored = snap_map(snap); if (restored) t_snap_ms = (now_ns() - a) / 1e6; }
   if (inst_call(&in, "vs_thread_init", &n, 1, NULL, 0, &trap, &err, &code)) die(1, "main: vs_thread_init", err, trap);
   t_init = now_ns();
   pthread_barrier_wait(&go);
-  int k = inst_call(&in, "_start", NULL, 0, NULL, 0, &trap, &err, &code);
+  int k;
+  if (!split) k = inst_call(&in, "_start", NULL, 0, NULL, 0, &trap, &err, &code);
+  else {
+    k = restored ? inst_call(&in, "vs_restore", NULL, 0, NULL, 0, &trap, &err, &code)
+                 : inst_call(&in, "vs_boot", NULL, 0, NULL, 0, &trap, &err, &code);
+    if (k == 0 && !restored) snap_write(snap);
+    if (k == 0) k = inst_call(&in, "vs_run", NULL, 0, NULL, 0, &trap, &err, &code);
+  }
   if (k == 0) main_rc = 0;
   else if (k == 2) { main_rc = code; wasmtime_error_delete(err); }
   else if (k == 1) { char *m = msg_of(NULL, trap); fprintf(stderr, "vs-mesh: crash: main trapped: %s\n", m); free(m); main_rc = 134; }
@@ -525,9 +574,9 @@ int mesh_main_with(wasm_engine_t *eng, int argc, char **argv) {
   }
   pthread_mutex_unlock(&done_mu);
   if (getenv("VS_MESH_STATS"))
-    fprintf(stderr, "vs-embed mesh: stats module %.1f inst+ready %.1f thread_init %.1f main_end %.1f exit %.1f ms workers=%d\n",
+    fprintf(stderr, "vs-embed mesh: stats module %.1f inst+ready %.1f thread_init %.1f main_end %.1f exit %.1f ms workers=%d snap-map %.2f ms\n",
             (t_mod - t_start) / 1e6, (t_inst - t_start) / 1e6, (t_init - t_start) / 1e6, (t_main_end - t_start) / 1e6,
-            (now_ns() - t_start) / 1e6, nworkers);
+            (now_ns() - t_start) / 1e6, nworkers, t_snap_ms);
   fflush(stdout);
   fflush(stderr);
   _exit(main_rc);
