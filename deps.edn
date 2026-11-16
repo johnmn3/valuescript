@@ -23,7 +23,10 @@
 ;; shape, for deps.edn: declare the coordinate and the pinned sha
 ;; here, and the normal setup (npm install's postinstall, or
 ;; `npm run vendor:eve`) resolves the declaration into the tree
-;; through scripts/vendor_eve.py: the sources are materialized as
+;; through cohost's vendoring (scripts/vendor.py is VS's thin
+;; invocation of it; the machinery is cohost.cljc's
+;; tools/vendoring.py over the one re-vendor driver): the sources
+;; are materialized as
 ;; vendored code — eve/ and vendor/cohost/ — hash-verified against
 ;; the pins declared here, and read directly by the toolchain
 ;; (scripts/vs-wasm-leg's eve_vs_roots reads the vendored eve/
