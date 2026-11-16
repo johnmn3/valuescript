@@ -4,12 +4,12 @@
 ;;   A (control)  acc + first-byte            — the byte loop as fermi wrote it
 ;;   B            acc + (- first-byte)        — pair 6: the kernel row (550-713 ms expected)
 ;;                                              pair 7 with the fix: ~= A
-;;   C            acc + (0 - first-byte)      — binary spelling, rung-served on every pair: ~= A
+;;   C            acc + (- 0 first-byte)      — binary spelling, rung-served on every pair: ~= A
 ;;   D            acc + (unchecked-negate first-byte)
 ;;                                            — num-uneg has NO rung op: ~= B on every pair
 ;;                                              (if D ~= C instead, the rung-table diagnosis dies)
 ;; The byte loop is fermi's own idiom (vanilla_target.vs): leaf from slurp, base =
-;; rt-addr + 24, bytes by mmap/u8. Answers must read a = c, b = d, a = -b (LC CHECK line).
+;; rt-addr + 24, bytes by mmap/u8. Answers must read b = c, b = d, a = -b (LC CHECK line; C is acc + (0 - fb), B's sum).
 ;; Arm E is compile-time only: the driver also compiles this file with VS_RUNG=why and
 ;; greps the build log for the rung verdict on these frames.
 (ns loopcall-probe)
@@ -44,7 +44,7 @@
       (if (< q nb)
         (let [b (mmap/u8 (+ base q))]
           (if (= b 10)
-            (recur (inc q) -1 (+ acc (0 - fb)))
+            (recur (inc q) -1 (+ acc (- 0 fb)))
             (recur (inc q) (if (= fb -1) b fb) acc)))
         acc))))
 
@@ -75,4 +75,4 @@
   (println "LC B ms=" msb "ans=" ab)
   (println "LC C ms=" msc "ans=" ac)
   (println "LC D ms=" msd "ans=" ad)
-  (println "LC CHECK a==c" (= aa ac) "b==d" (= ab ad) "a==-b" (= aa (- ab))))
+  (println "LC CHECK b==c" (= ab ac) "b==d" (= ab ad) "a==-b" (= aa (- ab))))

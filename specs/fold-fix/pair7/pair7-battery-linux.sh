@@ -137,7 +137,7 @@ run_tree_test bytewin_d_test.vs;         [ $TRC = 0 ] && [ "$TFAILS" = 0 ] && ok
   if bash "$LAD" build lc7 "$V" "$S7/probes/probe_loopcall.vs" > "$D/logs/consumer-lc-build.log" 2>&1; then
     bash "$LAD" run lc7 "$V" "$B/v500k.txt" 1 > /dev/null 2>&1
     lcs=$(grep -a '^LC ' "$B/runs/lc7-v500k-1w.out" 2>/dev/null | tr '\n' ' ' | cut -c1-300)
-    echo "$lcs" | grep -q 'a==c true' && echo "$lcs" | grep -q 'b==d true' && echo "$lcs" | grep -q 'a==-b true' && ok=0
+    echo "$lcs" | grep -q 'b==c true' && echo "$lcs" | grep -q 'b==d true' && echo "$lcs" | grep -q 'a==-b true' && ok=0
     VS_RUNG=why bash "$LAD" build lc7why "$V" "$S7/probes/probe_loopcall.vs" > /dev/null 2>&1
     why=$(grep -ai 'rung' "$B/runs/build-lc7why.log" 2>/dev/null | head -2 | tr '\n' ' ' | cut -c1-200)
     if command -v wasm-objdump >/dev/null 2>&1; then
