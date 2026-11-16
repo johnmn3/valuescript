@@ -268,5 +268,52 @@ box as well as the sum's — §3 point 2 — so read them against each other):
   `r.so` ×4 — seven materialized scopes an iteration (class 5: 1,399,743 for 200,000 iterations).
 - `^:pure` changes nothing (the emitter's purity is its own proof, `w5-sc-pure?`); `definline` is a `defn`.
 
-*(pending: §6 the clean per-operation table and batch 2b, §7 disassembly attributions and the fuel profile, §8 the
+## 6. THE INLINER's rules, and the rung's (read)
+
+**THE INLINER** (`src/vs/kernel/wasm/program_runtime.vs:15499-15966`) is a pre-pass of the compile in the program
+runtime (`clobox` → `il_root` → `il_walk` → `il_call`), not a wasm-level inliner.
+
+- *A template* is a top-level `(defn f [p…] body)`: at most 8 params, each a plain local (no destructuring, no `&`,
+  `:15911-15926`); not `^:dynamic` / `^:redef` (`:15909`); at most 256 IR nodes in a program's own namespace, 64 in a
+  `vs.` namespace (`:15930-15931`); every node a literal, local, name, var ref, quote, call, `if`, `do`, `let`, vector /
+  set / map literal, `loop`, `throw`, a `recur` inside its own loop, or — a program's own namespace only — an interop
+  form (`il_size`, `:15626-15678`). Never `fn`, `letfn`, `try`, `set!`, `def`, `new`, the fn's own name, a free local.
+- *Multi-arity is split first* (`boot.vs:537-540`, `masplit-all`), and the first def of a name keeps the template key
+  (`:15952-15958`): the FIRST arity is copied at its argument count, the others are called. Measured (§3): a
+  two-arity defn's first arity ran as a rung loop, 0.7–0.9 ns.
+- *Where a call is replaced*: in a `def` root, outside any nested `fn`; only a template stored by an EARLIER form of
+  the same compile (`il_late`, `:15576-15582` — a callee defined after its caller is called); at the template's
+  arity; at most 64 sites a root; never inside a copy just made; never in a REPL session (`:15945-15950`).
+- *The copy*: the body with its locals renumbered; a parameter whose argument is a literal or a local is replaced by
+  it outright (`il_pure`, `:15687-15689`); every other parameter is bound by a wrapping `let` (`:15795-15813`).
+- *Never copied*: a protocol method (a table dispatch), a fn value or closure, a variadic fn, a recursive fn.
+
+**The rung** (`src/vs/jit_wasm.vs:3294-3515`, `:4370-4391`, `:4998-5031`) is where a number is a raw i64 / f64.
+
+- A frame is a rung frame when its body calls a `vs.core/num-*` op and holds no `set!` of a local
+  (`w5-body-rung-frame?`, `:3650-3652`).
+- A value is raw only at a rung SINK: a `let` / `loop` binding's init, a recur feed, an operand of a rung op, an `if`
+  test (`w5-emit-as`, `:4370-4373`). The producers: an i32 literal, a rung local, a guarded parameter, the `num-*`
+  arithmetic / bit / compare ops over rung operands, `(.charCodeAt s i)`, the integer memory arms (`mmap/load-i32 i32
+  u8 u16 i64 load-i64`), an int32 struct field read, an `if` of two rung arms, an ELIDED `let`, a loop whose every exit
+  is rung (`w5-rung-mt`, `:3465-3482`).
+- Every other position is a BOXED sink — a call's argument, a fn's result, a collection item, a `let` body in value
+  position, a predicate's operand. There `w5-emit-as-boxed` (`:4374-4391`; the backend's `d-emit-as-boxed`,
+  `wasm/backend.vs:533-544`) calls `w5-emit-typed`, which never answers a rung type: a rung-typed expression is
+  compiled as the row call over BOXED operands — each operand boxed first, the answer a new box.
+- A `let` is a rung value only when it is ELIDED — every init and the body on the purity list (`w5-rung-let-mt`,
+  `:3510-3511`; `w5-sc-pure?`, `:9395-9411`: literals, locals, `if` / `do`, rung `num-*` calls, lets and loops of those).
+  A `.charCodeAt`, a memory arm, a field read or a Double literal in it and the `let` is boxed.
+- A parameter is raw only through THE PARAMETER EDGE (`:3320-3361`, `:3654-3806`, `:5263-5274`): tested once at entry
+  (a Long in i32; or a string leaf, for a `.charCodeAt` target), the frame carrying a rung body and a boxed body. Not
+  for a frame with a fn-level `recur`; never a Double. One failing parameter and the whole call runs the boxed body.
+- A fn's result is always a box: both bodies are emitted at the host type (`w5-emit-guarded`, `:5269`, `:5272`).
+- Nothing takes a BOXED number into the rung: `long` (op 32) and `unchecked-int` (33) are typed only over an operand
+  that is already a rung long (`:3444`); `double` has no arm.
+- A box of 0..4095 is the constant table's; past it `leg:runtime.box-i32` reads a memo that is filled only outside
+  every scope, so inside a fn body or a loop iteration it is a fresh block (`program_runtime.vs:18123-18153`). A Double
+  is boxed twice — `r.bf` then `vs.core/num-double` (`jit_wasm.vs:4405-4412`) — two blocks, except an integral value
+  under 4,096 (`:18157-18166`).
+
+*(pending: §7 the clean per-operation table and batch 2b, §8 disassembly attributions and the fuel profile, §9 the
 ranked change list)*
