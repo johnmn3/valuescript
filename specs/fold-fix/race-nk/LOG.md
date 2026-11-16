@@ -293,3 +293,40 @@ not: vs_boot, the memory's non-zero 4 KiB pages written sparse (temp + rename), 
 Productization path (Step 2's unit, not yet built): the split done by wasm-threads/transform.py on the binary (no WAT
 round trip — the probe's drops the name section), the image keyed beside THE MESH RUN CACHE's cwasm by the module's
 sha256 + host build, 0600 in the user's cache dir, written once on a miss.
+
+## 2026-11-16 4:56 PM ET — PAIR R3 LANDED (ROWLET + PAIR14-SEQFIX); Bar 2 v500k 4w 19 → 17 ms, still 1.31× at best
+R3 = R2 + ROWLET (r3/apply_rowlet_an.py) + PAIR14-SEQFIX (muse's applier verbatim). Clone over R2's records: analyzer +
+core serial mint, records check stale 0 · doubled 0, link 6.2 min. First land STOPPED at its speed gate (new 7.92 s ·
+previous 7.58 s · 1.04, tolerance 1.034) on an idle box. CORRECTION (re-derived, FRESHNESS): the gate re-run standalone
+on the same two pairs (r3/sg2) read new 7.80 · previous 8.01 · 0.97 PASS — the previous pair's own best moved 7.58 →
+8.01 s (5.7 %) between the two gates, wider than the tolerance; the probe (toolchain/speed-probe.vs) touches neither
+change (scalar sha256: charCodeAt, int arrays, bit ops, recur). Re-land over the same link (r3/r3-land2.sh): SPEED-GATE
+new 4d2eb4ff 7.72 s · previous b35b5bb0 7.73 s · 1.00 PASS. Pins: builder 4d2eb4ff9ee3dc25, core 6c8559af483d086d,
+kernel 533eb891, runtime 7173432c. Published r3/pair (+MANIFEST.sha256); installed in this branch.
+The build clone's local commits R1–R3 were re-authored Claude <noreply@anthropic.com> by commit-tree over the same trees
+(40c90aded / 455d6f721 / 4258a9ee2; R3 landed from 4258a9ee2); the build scripts now commit as Claude.
+Bar table (results/r3-vs-bars.txt): `bin/vs mesh <file.vs> --workers N -- <data>`, best of 9, interleaved, load1
+1.11–1.26 at the best runs, input set NK1, every hash = cfast's.
+| row | best wall | ns/row | min / median fold (vanilla) · workers-ms (bench_stream) |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 95.2 / 89.1 | | 23 / 25 · 17 / 22 |
+| vanilla m5 1w / 4w | 228.3 / 134.1 | 45.7 / 26.8 | 155 / 169 · 55 / 72 |
+| bench_stream v500k 1w / 4w | 90.6 / 71.4 | | 33 / 35 · 13 / 21 |
+| bench_stream m5 1w / 4w | 366.4 / 171.6 | 73.3 / 34.3 | 304 / 318 · 108 / 131 |
+| cfast v500k 1w / 4w | 12.5 / 10.9 | | |
+| cfast m5 1w / 4w | 99.7 / 39.8 | 19.9 / 8.0 | |
+
+| bar | target | R3 via `vs` | verdict |
+|---|---|---|---|
+| 1 | m5 ≤113 ns/row 1w, ≤30 4w | 45.7 / 26.8 | PASS both |
+| 2 | best fold ≤1.1× bench_stream | v500k 0.70 / 1.31 (medians 0.71 / 1.05); m5 0.51 / 0.51 | 3 of 4; v500k 4w FAIL at best |
+| 3 | cfast parity at 5M+ | m5 2.29× / 3.37× | FAIL |
+| 4 | — | not measured | — |
+Bar 2 v500k 4w, the gap and its reason: vanilla's best fold moved 19 → 17 ms; bench_stream's best moved 17 → 13 ms in the
+same table (its median 21). The same program varies 17–28 ms run to run (A/B below); the spread is the four units —
+equal byte ranges that take 5–12 ms each (probe p7) — and bench_stream's 13 is its lucky round. Left in vanilla's fold
+beyond its units: rt-row-map 3.2 ms (54 % in the 407 vectors' two seals, 26 % the bulk HAMT build), 4 defs (3 capture
+defs + __row-pool) ~0.7 ms, prelude 0.6, merge 0.25. Even both cuts named (parallel finalize ~1.3 ms, caps as locals
+~0.7) leave ~15 vs 13: they ride the next pair, not a pair of their own.
+- Doorbell nap A/B (`vs-embed mesh` probe binary, VS_MESH_DB_NAP_US; vanilla R3 v500k 4w, 12 interleaved runs): cap 1 ms
+  17 20 20 20 22 23 26 28 … (min 17, median 21); cap 50 µs min 20, median 23 — no gain; reverted, not committed.

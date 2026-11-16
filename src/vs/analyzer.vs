@@ -7619,7 +7619,28 @@
 (defn rd-helper-forms []
   (vs.reader/read-string-all (rd-helper-text) nil))
 
-;; the rewritten root form for a planned site: (do <capture defs> <helper defns> (def S <the guarded fast path>))
+;; RACE-NK-R3 (box 2026-11-16): the helpers are bound as LOCALS of the site's def, not interned as vars — a def interns
+;; through the namespace db (MEASURED, R2 v500k 4w: 16 helper defs inside the fold window, min fold 18 ms; bound by one
+;; let, 12 ms). The helper text is in dependency order and no helper calls itself by name (each loops by recur), so
+;; one sequential let binds them all. __row-pool stays a var: the window pool a re-evaluated site reuses.
+(defn rd-helper-kept? [h] (= (reader-symbol-name (form-nth h 1)) "__row-pool"))
+(defn rd-helper-let [hs body]
+  (let [n (form-count hs)
+        bs (loop [i 0 a (reader-accum-new)]
+             (if (< i n)
+               (let [h (form-nth hs i)]
+                 (if (rd-helper-kept? h)
+                   (recur (+ i 1) a)
+                   (let [v (if (= (reader-symbol-name (form-nth h 0)) "defn")
+                             (make-list (loop [j 2 b (reader-accum-push (reader-accum-new) (f6-direct-sym "fn"))]
+                                          (if (< j (form-count h)) (recur (+ j 1) (reader-accum-push b (form-nth h j))) b)))
+                             (form-nth h 2))]
+                     (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth h 1)) v)))))
+               a))]
+    (f6-direct-l3 (f6-direct-sym "let") (make-vector bs) body)))
+
+;; the rewritten root form for a planned site: (do <capture defs> (def __row-pool ..) (def S (let [<the helpers as
+;; locals, RACE-NK-R3>] <the guarded fast path>)))
 ;; PAIR13-ROWF1 (box 2026-11-16): the per-row plan's form: (do <3 capture defs> <helper defns> (def S (let [s L fb (fn [] <force L>
 ;; <the init as written>)] (if (file-range? s) (if <idents> (let [m (__row-run s {})] (if (nil? m) (fb) m)) (fb)) (fb)))))
 (declare rd-site-form-chunk)
@@ -7646,9 +7667,9 @@
         nh (form-count hs)
         caps (loop [i 0 a (reader-accum-push (reader-accum-new) (f6-direct-sym "do"))]
                (if (< i 3) (recur (+ i 1) (reader-accum-push a (vs.macros/f6-cap-defn (form-nth vars i)))) a))
-        all (loop [i 0 a caps] (if (< i nh) (recur (+ i 1) (reader-accum-push a (form-nth hs i))) a))]
-    (rd-trace! (str "site: " (reader-symbol-name (form-nth form 1)) " takes the streamed row fold over " lnm " (per-row, " nh " helper forms)"))
-    (make-list (reader-accum-push all (make-list (accumulator-3 (form-nth form 0) (form-nth form 1) newinit))))))
+        all (loop [i 0 a caps] (if (< i nh) (recur (+ i 1) (if (rd-helper-kept? (form-nth hs i)) (reader-accum-push a (form-nth hs i)) a)) a))]
+    (rd-trace! (str "site: " (reader-symbol-name (form-nth form 1)) " takes the streamed row fold over " lnm " (per-row, " nh " helper forms, bound as locals)"))
+    (make-list (reader-accum-push all (make-list (accumulator-3 (form-nth form 0) (form-nth form 1) (rd-helper-let hs newinit)))))))
 
 (defn rd-site-form [form plan ns lnm]
   (if (= (form-count plan) 7) (rd-site-form-row form plan ns lnm) (rd-site-form-chunk form plan ns lnm)))
