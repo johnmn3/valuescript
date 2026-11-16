@@ -1,0 +1,7 @@
+# git-layout (sourced; 2026-11-15 grok/1brc-fold-fix): the toolchain names files by their REPO path ("vs/src/...",
+# the atom.broker monorepo layout, where the git root holds vs/). In johnmn3/valuescript the git root IS vs/,
+# so "HEAD:vs/src/..." misses ("not a git repository" / "no committed manifest" on byform-land). GITR is the
+# git root that holds $VS; gp maps a REPO-relative path to its path in GITR. Needs VS set.
+GITR="$(git -C "$VS" rev-parse --show-toplevel 2>/dev/null)"
+GPFX="$(git -C "$VS" rev-parse --show-prefix 2>/dev/null)"   # "" when GITR is vs/ itself, "vs/" in the monorepo
+gp() { case "$1" in vs/*) echo "${GPFX}${1#vs/}";; *) echo "$1";; esac; }

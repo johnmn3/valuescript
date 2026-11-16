@@ -22,6 +22,7 @@ set -uo pipefail
 [ $# = 3 ] || { echo "usage: speed-gate <new-pair-dir> <previous-pair-dir> <work-dir>" >&2; exit 2; }
 NEW="$(cd "$1" && pwd)"; PREV="$(cd "$2" && pwd)"; W="$(mkdir -p "$3/speed" && cd "$3/speed" && pwd)"
 VS="$(cd "$(dirname "$0")/.." && pwd)"; REPO="$(cd "$VS/.." && pwd)"
+. "$VS/toolchain/git-layout"   # GITR + gp (valuescript layout)
 WASMTIME=(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
 RUNS=3
 # TOLERANCE: MEASURED (Act 4 G2, 2026-10-30, one 4-core box, alone; STATUS's G2 entry): the probe compiled by 84f500c1,
@@ -63,8 +64,8 @@ if [ "$PSHA $(sha16 $PREV/valuescript-core.wasm)" = "$NSHA $(sha16 $NEW/valuescr
 elif ! compile "$PREV" previous; then
   say "the previous pair $PSHA cannot compile the probe: comparing against THE BOOTSTRAP PAIR $BOOT_SHA (D2-9, $BOOT_COMMIT)"
   B=$W/bootstrap; mkdir -p $B
-  for f in $(git -C "$REPO" ls-tree --name-only $BOOT_COMMIT vs/src/vs/kernel/wasm/ 2>/dev/null | grep '/valuescript[^/]*$'); do
-    git -C "$REPO" show "$BOOT_COMMIT:$f" > "$B/$(basename $f)" || unmeasured "git cannot give $BOOT_COMMIT:$f"
+  for f in $(git -C "$GITR" ls-tree --full-name --name-only $BOOT_COMMIT "$(gp vs/src/vs/kernel/wasm/)" 2>/dev/null | grep '/valuescript[^/]*$'); do
+    git -C "$GITR" show "$BOOT_COMMIT:$f" > "$B/$(basename $f)" || unmeasured "git cannot give $BOOT_COMMIT:$f"
   done
   [ -s $B/valuescript.wasm ] && [ "$(sha16 $B/valuescript.wasm)" = $BOOT_SHA ] || unmeasured "the bootstrap pair $BOOT_SHA is absent ($BOOT_COMMIT not in this clone)"
   PREV=$B; PSHA=$BOOT_SHA; PLABEL="bootstrap"

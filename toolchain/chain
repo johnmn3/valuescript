@@ -85,6 +85,7 @@ exit 2
 set -uo pipefail
 [ $# -ge 2 ] || { sed -n '/^#/!q; 2,$p' "$0" >&2; exit 2; }
 VS="$(cd "$(dirname "$0")/.." && pwd)"; REPO="$(cd "$VS/.." && pwd)"
+. "$VS/toolchain/git-layout"   # GITR + gp (valuescript layout)
 THE_LINK=$VS/scripts/the-link; COMMITTED=$VS/src/vs/kernel/wasm
 mkdir -p "$1"; WORK="$(cd "$1" && pwd)"; shift
 LOGS=$WORK/logs; TOOLS=$WORK/tools; mkdir -p $LOGS $TOOLS
@@ -433,14 +434,14 @@ stage_cut() {
 }
 
 # a shallow clone cannot fetch a short sha: name the full one (`git fetch` takes only a full sha or a ref)
-rev() { git -C $REPO cat-file -e "$1^{commit}" 2>/dev/null || fatal "$1 is not in this clone (fetch it by its FULL sha: git fetch --depth=1 origin <40-hex sha>)"; git -C $REPO rev-parse "$1^{commit}"; }
+rev() { git -C "$GITR" cat-file -e "$1^{commit}" 2>/dev/null || fatal "$1 is not in this clone (fetch it by its FULL sha: git fetch --depth=1 origin <40-hex sha>)"; git -C "$GITR" rev-parse "$1^{commit}"; }
 CORPUS="vs/src/vs/reader.vs vs/src/vs/ir.vs vs/src/vs/analyzer_scope.vs vs/src/vs/macros.vs vs/src/vs/analyzer.vs vs/src/vs/core.vs vs/src/vs/jit/wasm_numtype.vs vs/src/vs/jit/wasm_builder.vs vs/src/vs/jit_wasm.vs vs/src/vs/jit/runtime_abi.vs vs/src/vs/compiler_utils.vs vs/src/vs/wasm/backend.vs vs/src/vs/wasm/encode.vs"
 
 tree_at() {   # commit dir: the corpus at the commit, and each file's member digests beside it
   local commit=$1 tree=$2; rm -rf $tree
   for file in $CORPUS; do
     mkdir -p $tree/$(dirname $file)
-    if git -C $REPO show "$commit:$file" > $tree/$file 2> /dev/null; then
+    if git -C "$GITR" show "$commit:$(gp $file)" > $tree/$file 2> /dev/null; then
       run manifest members $tree/$file $tree/$file.members >> $LOGS/members.log 2>&1 && [ -f $tree/$file.members ] || fatal "members $file at $commit"
     else rm -f $tree/$file; fi
   done
@@ -450,7 +451,7 @@ stage_land() {
   local land=$WORK/land; rm -rf $land; mkdir -p $land; for x in wasm symtab names; do cp $WORK/gen3.$x $land/valuescript.$x || fatal "no gen3.$x"; done
   local source_commit replaced pair_manifest=$COMMITTED/vs1_node.manifest.json
   source_commit=$(rev ${CHAIN_SOURCE_COMMIT:-HEAD}) && replaced=$(rev ${CHAIN_REPLACED_REV:-HEAD}) || exit 1
-  git -C $REPO show $replaced:vs/src/vs/kernel/wasm/valuescript.manifest.json > $land/replaced.manifest.json || fatal "no manifest at $replaced"
+  git -C "$GITR" show "$replaced:$(gp vs/src/vs/kernel/wasm/valuescript.manifest.json)" > $land/replaced.manifest.json || fatal "no manifest at $replaced"
   say "land: source $source_commit · replacing the manifest of $replaced"
   tree_at $source_commit $land/source-tree
   : > $land/digests
