@@ -760,8 +760,8 @@ lib_roots() {
   for d in ${VS_LIB_ROOTS:-}; do [ -n "$d" ] && [ -d "$d" ] && printf '%s\n' "${d%/}"; done
   # last, EVE (VS is one of eve's hosts: eve/hosts.edn, which every eve launcher reads): eve's src, then its :vs row's
   # adapter roots — what eve.net's codec and snapshot read (vs.net.remote-atom reads and writes the wire through them;
-  # work EM6). Which tree: VS_EVE_ROOT when it is set; else VS's own copy, vendor/eve (scripts/vendor-eve writes it at
-  # a recorded commit and `scripts/vendor-eve --check` holds it); else the tree beside vs/, as inside atom.broker; none
+  # work EM6). Which tree: VS_EVE_ROOT when it is set; else the vendored tree in this repo (deps.edn's eve/eve,
+  # materialized by the vendoring resolve, scripts/vendor.py); else the tree beside vs/, as inside atom.broker; none
   # when there is none.
   eve_vs_roots
   return 0
@@ -769,7 +769,7 @@ lib_roots() {
 eve_vs_roots() {   # eve's src and its hosts.edn :vs adapter roots, absolute, one a line; nothing without an eve tree
   local eve="${VS_EVE_ROOT:-}" r
   if [ -z "$eve" ]; then
-    if [ -f "$VSROOT/vendor/eve/hosts.edn" ]; then eve="$VSROOT/vendor/eve"; else eve="$VSROOT/../eve"; fi
+    if [ -f "$VSROOT/eve/hosts.edn" ]; then eve="$VSROOT/eve"; else eve="$VSROOT/../eve"; fi
   fi
   [ -f "$eve/hosts.edn" ] || return 0
   [ -d "$eve/src" ] && printf '%s\n' "$(cd "$eve" && pwd)/src"
