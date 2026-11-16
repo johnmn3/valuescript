@@ -5,6 +5,8 @@ vs-pos 1 relative
 451 2 3 20 3 40
 474 2 3 14 3 41
 529 2 3 9 3 65 and
+531 2 -1 22 -1 93 or
+613 2 3 9 3 65 and
 615 2 3 42 3 64 vs.analyzer/local-head?
 907 2 3 9 3 65 and
 991 2 3 5 10 16

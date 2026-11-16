@@ -5,8 +5,8 @@ vs-pos 1 relative
 371 2 7 20 7 30
 405 2 7 14 7 31 vs.wasm.backend/lsym
 479 2 6 3 28 57
-481 2 7 41 7 51
-515 2 -17 14 -17 24 vs.wasm.backend/lsym
+481 2 -17 44 -17 54
+515 2 7 35 7 52 vs.wasm.backend/lsym
 589 2 6 3 28 57
 591 2 7 62 7 72
 625 2 7 56 7 73 vs.wasm.backend/lsym

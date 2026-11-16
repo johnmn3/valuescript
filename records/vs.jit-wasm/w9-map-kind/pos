@@ -4,19 +4,25 @@ vs-pos 1 relative
 359 2 2 7 2 33
 450 2 2 3 24 8
 452 2 3 12 3 36 vs.jit-wasm/w9-interop-method
+468 2 -6 31 -6 70
+622 2 3 12 3 36 vs.jit-wasm/w9-interop-method
 1001 2 3 9 3 43
 1093 2 3 5 23 10
 1095 2 4 15 4 30 vs.jit-wasm/-ir-args
 1206 2 4 7 22 15
 1208 2 5 16 5 28 vs.jit-wasm/ir-count
+1500 2 -34 15 -34 33
+1504 2 5 16 5 28 vs.jit-wasm/ir-count
 1778 2 -8 27 -8 50
 1847 2 5 16 5 28 vs.jit-wasm/ir-count
 1852 2 5 13 5 31
 1945 2 5 9 22 14
 1947 2 6 20 6 32
-1980 2 -7 37 -7 56
+1980 2 6 11 21 25
 1982 2 7 20 7 35 vs.jit-wasm/ir-type-key
-2478 2 -7 37 -7 56
+2126 2 -32 18 -32 27 vs.jit-wasm/-wsrn
+2319 2 7 20 7 35 vs.jit-wasm/ir-type-key
+2478 2 6 11 21 25
 2480 2 9 15 9 32
 2579 2 8 13 21 24 cond
 2581 2 9 40 9 49 vs.jit-wasm/-wsrn
@@ -30,12 +36,12 @@ vs-pos 1 relative
 2842 2 10 33 10 66
 2850 2 8 13 21 24 cond
 2853 2 11 15 11 32
-2955 2 8 13 21 24 cond
+2955 2 -32 18 -32 27 vs.jit-wasm/-wsrn
 2957 2 12 27 12 49 vs.jit-wasm/w9-sole-param-slot
-2973 2 -6 31 -6 70
-3270 2 -11 23 -11 39 vs.jit-wasm/w9-el?
-3363 2 -6 31 -6 70
-3710 2 12 27 12 49 vs.jit-wasm/w9-sole-param-slot
+3115 2 -13 22 -13 35 vs.jit-wasm/ir-count
+3124 2 12 27 12 49 vs.jit-wasm/w9-sole-param-slot
+3126 2 -6 27 -6 76
+3263 2 12 27 12 49 vs.jit-wasm/w9-sole-param-slot
 3763 2 12 15 20 57
 3765 2 13 21 13 32
 3799 2 13 17 20 56
@@ -58,7 +64,8 @@ vs-pos 1 relative
 4408 2 18 23 20 53
 4409 2 16 21 20 54
 4410 2 13 17 20 56
-4411 2 8 13 21 24 cond
+4411 2 -32 18 -32 27 vs.jit-wasm/-wsrn
+4417 2 8 13 21 24 cond
 4419 2 5 9 22 14
 4425 2 3 5 23 10
 4431 2 2 3 24 8

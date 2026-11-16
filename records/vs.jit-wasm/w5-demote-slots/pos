@@ -2,13 +2,12 @@
 vs-pos 1 relative
 327 2 2 23 2 60
 331 2 2 50 2 59 vs.jit-wasm/-vempty
-547 2 -3 42 -3 53 vs.jit-wasm/-vnth
-552 2 2 50 2 59 vs.jit-wasm/-vempty
-567 2 -3 39 -3 59
-572 2 -3 60 -3 87 vs.jit-wasm/w5-rung-type?
-579 2 2 50 2 59 vs.jit-wasm/-vempty
-581 2 -2 78 -2 89 vs.jit-wasm/-vnth
-587 2 2 50 2 59 vs.jit-wasm/-vempty
+518 2 -3 42 -3 53 vs.jit-wasm/-vnth
+600 2 2 50 2 59 vs.jit-wasm/-vempty
+618 2 -3 60 -3 87 vs.jit-wasm/w5-rung-type?
+622 2 2 50 2 59 vs.jit-wasm/-vempty
+635 2 -2 78 -2 89 vs.jit-wasm/-vnth
+645 2 2 50 2 59 vs.jit-wasm/-vempty
 818 2 2 23 2 60
 825 2 2 3 2 61
 832 0 0 0 0 0

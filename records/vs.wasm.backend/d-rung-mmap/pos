@@ -15,11 +15,11 @@ vs-pos 1 relative
 831 2 9 41 9 51 vs.wasm.backend/cx-mb
 844 2 9 21 9 52
 851 2 9 15 9 53 vs.wasm.backend/lsym
-878 2 9 7 18 67
+878 2 -10 59 -10 75 vs.wasm.backend/int-form
 880 2 9 59 9 75
-889 2 9 7 18 67
-891 2 -3 124 -3 144 vs.wasm.backend/int-form
-925 2 9 7 18 67
+889 2 -10 59 -10 75 vs.wasm.backend/int-form
+891 2 10 15 10 25
+925 2 -10 59 -10 75 vs.wasm.backend/int-form
 1455 2 11 9 18 66
 1460 2 12 23 12 102
 1467 2 12 64 12 100

@@ -3,7 +3,7 @@ vs-pos 1 relative
 345 2 2 12 2 25 vs.jit-wasm/nbinds
 582 2 2 3 12 13
 584 2 3 5 12 12
-612 2 4 11 4 19
+612 2 -27 3 -25 63
 618 2 4 7 12 11
 620 2 5 20 5 41 vs.jit-wasm/ir-bind-slot
 694 2 5 9 11 104

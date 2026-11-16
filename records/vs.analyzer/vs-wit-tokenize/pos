@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
-362 2 -4 78 -4 97
+362 2 2 11 2 30
 369 2 2 3 38 93
 371 2 3 12 3 27 vs.analyzer/wm-cursor
 384 2 2 3 38 93
-386 2 4 13 4 37 vs.analyzer/wit-file-name
+386 2 -3 16 -3 23 vs.analyzer/wit-file-name
 534 2 2 3 38 93
 536 2 5 5 38 92
 556 2 5 34 5 52

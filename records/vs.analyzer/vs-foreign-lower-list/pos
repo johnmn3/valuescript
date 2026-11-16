@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-392 2 -3 24 -3 42
+392 2 2 11 2 25
 478 2 2 3 14 60
 480 2 3 15 3 22
 485 2 3 11 3 42
@@ -11,17 +11,22 @@ vs-pos 1 relative
 587 2 4 21 4 35
 668 2 4 16 4 83 and
 754 2 4 36 4 54
-805 2 -50 11 -50 53 vs.analyzer/vs-foreign-bytes
+805 2 4 16 4 83 and
+807 2 -68 86 -68 119 vs.analyzer/vs-compile-error!
 891 2 4 61 4 81
 914 2 4 55 4 82
-969 2 -50 11 -50 53 vs.analyzer/vs-foreign-bytes
+969 2 -68 86 -68 119 vs.analyzer/vs-compile-error!
 973 2 4 16 4 83 and
 1057 2 4 12 4 111
-1059 2 -71 13 -70 72 vs.analyzer/vs-compile-error!
+1059 2 4 84 4 106
 1082 2 4 12 4 111
+1083 2 -68 86 -68 119 vs.analyzer/vs-compile-error!
+1087 2 4 12 4 111
 1088 2 2 3 14 60
 1090 2 5 16 5 25
 1227 2 5 12 5 45
+1229 2 -20 5 -20 35
+1233 2 5 12 5 45
 1234 2 5 30 5 44 vs.analyzer/vs-mem-op
 2062 2 5 12 5 45
 2063 2 2 3 14 60

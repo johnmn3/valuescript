@@ -15,9 +15,9 @@ vs-pos 1 relative
 645 2 5 11 5 18
 651 2 5 7 25 72
 653 2 6 17 6 34
-734 2 6 9 18 82
+734 2 8 11 18 81 cond
 736 2 7 18 7 28 vs.analyzer/try-op
-1618 2 6 9 18 82
+1618 2 8 11 18 81 cond
 1620 2 9 13 9 29
 1714 2 8 11 18 81 cond
 1716 2 9 37 9 44
@@ -35,7 +35,7 @@ vs-pos 1 relative
 1931 2 15 67 15 89
 1943 2 15 52 15 128 vs.analyzer/accumulator-2
 1945 2 15 103 15 126 vs.analyzer/accumulator-2
-1970 2 15 90 15 127
+1970 2 -6 5 -3 15 cond
 1977 2 15 52 15 128 vs.analyzer/accumulator-2
 2004 2 15 37 16 69 vs.analyzer/__vs-jsConcat
 2006 2 16 52 16 68 vs.analyzer/form-slice

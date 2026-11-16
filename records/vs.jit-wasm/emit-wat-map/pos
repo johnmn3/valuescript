@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
 341 2 2 3 2 46
-354 2 -17 26 -17 43 vs.jit-wasm/vec-item
+354 2 -30 9 -27 33 cond
 355 2 3 11 3 27 vs.jit-wasm/map-count
 376 2 3 3 9 27
-378 2 4 5 9 26
+378 2 5 7 9 25 when
 389 2 5 13 5 20
 422 2 5 7 9 25 when
 424 2 6 9 6 42
@@ -19,6 +19,5 @@ vs-pos 1 relative
 573 2 5 7 9 25 when
 574 2 9 16 9 23
 586 2 5 7 9 25 when
-607 2 4 5 9 26
-608 2 -17 26 -17 43 vs.jit-wasm/vec-item
+608 2 -30 9 -27 33 cond
 614 0 0 0 0 0
