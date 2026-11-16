@@ -1,0 +1,13 @@
+(ns cm.jvmstat)
+;; Are the JVM statics Eve's flat code leans on served by VS at this pin? One line a probe; a trip is caught and named.
+(defn probe [what f] (println (str "JVM|" what "|" (try (pr-str (f)) (catch Throwable e (str "TRIP " (.getMessage e)))))))
+(probe "System/arraycopy bytes" (fn [] (let [a (byte-array 8) b (byte-array 8)] (aset-byte a 3 7) (System/arraycopy a 0 b 0 8) (aget b 3))))
+(probe "Double/longBitsToDouble" (fn [] (Double/longBitsToDouble 4609434218613702656)))
+(probe "Double/doubleToRawLongBits" (fn [] (Double/doubleToRawLongBits 1.5)))
+(probe "Float/intBitsToFloat" (fn [] (Float/intBitsToFloat 1069547520)))
+(probe "alength of a byte-array" (fn [] (alength (byte-array 8))))
+(probe "aclone of a byte-array" (fn [] (alength (aclone (byte-array 8)))))
+(probe "aget of a byte holding -1" (fn [] (let [a (byte-array 2)] (aset-byte a 0 -1) (aget a 0))))
+(probe "(bit-and (long (aget b 0)) 0xFF) of -1" (fn [] (let [a (byte-array 2)] (aset-byte a 0 -1) (bit-and (long (aget a 0)) 0xFF))))
+(probe "unchecked-int of 4294967295" (fn [] (unchecked-int 4294967295)))
+(probe "bit-shift-left 1 40" (fn [] (bit-shift-left 1 40)))

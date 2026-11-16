@@ -58,6 +58,11 @@ A measurement and reading unit: no product source of the tree is changed. Every 
    and 21 B a record**, against 6,469 ns and 1,571 B for the same field of a map in a vector (600×, 75×) and 825 ns
    and 391 B for a struct in a vector. The two cliffs are on the same page: the same read through nested helper fns
    2,580 ns, an f64 column 3,708 ns.
+8. **Eve's own byte readers, as its JVM branch spells them, are the slowest thing measured here** (`t12/`, §9; VS
+   compiles the `:clj` branch): `ru8` 3,110 ns, `ru32` 21,708 ns, **`ri64` 52,468 ns and 10.6 KB allocated a read**,
+   against 9.6 ns through a memory arm — 5,500×. The `^long` hints are honored as Clojure's conversions and cost
+   2.5×–8× by themselves; `aget`, `(long …)`, `(int …)` and `unchecked-int` unbox nothing; a negative byte is a
+   stored box. The JVM's speed idioms are VS's slow path.
 
 ## 1. Sanity — three phase-1 rows reproduced (measured here)
 
@@ -412,8 +417,8 @@ built. Every emitter change has two homes, the byte arms in `src/vs/jit_wasm.vs`
 | 4 | **float64 and boolean struct fields inline; a float64 field a Double producer; a flat-field arm beside them.** (d) | `jit_wasm.vs:4817-4818` `w5-field-code-ok?`; `:4841-4850`; `:3451`, `:3565` (the field arm of `w5-rung-call-mt`); `:4906-4968`; `wasm/backend.vs:1092-1197`; for the flat arm the analyzer's field table, `analyzer.vs:2653-2691`, `:2952-2960` | the `rt-field` row, its `mk_dbl` box, and in a sum the boxed accumulate | float64 field + sum 1,496 ns / 192 B → the int32 field's 11.2 / 0 (**134×**); boolean 50.4 → about 12. A flat read as an offset-slot load then a typed load: the memory-arm chain is 11.0 ns today | `test/vs/fixed_layout_struct_test.vs`: a float64 field summed over 10,000 structs allocates 0 blocks | corpus → landing |
 | 5 | **f64 / f32 memory arms in the rung** | `jit_wasm.vs:3381-3384`, `:3448`, `:4680-4689`, `:4788-4806`; `wasm/backend.vs:1017-1091`. The rows exist: `program_runtime.vs:21480-21490` | a row call over a boxed address and a boxed Double answer | `mmap/f64` + sum 2,709 ns / 335 B → `mmap/i64`'s 10.9 / 0 (**250×**) | `test/vs/mmap_arms_test.vs`: the f64 sum loop allocates 0 blocks | corpus → landing |
 | 6 | **`long` / `double` take a boxed operand into the rung; hints lower to them without a `loop`.** (a) | `jit_wasm.vs:3444` (op 32), `:4573-4577`, `w5-emit-lng-of` `:4766-4787` as the inline unbox, a `double` op in `w5-rung-opname` `:3377-3403`; `analyzer.vs:1737-1747`, `:1769-1785` | the boxed accumulator and its carry (`r.cy` 19 % + flush 22 % of the `nth` loop's instructions) | `nth` + boxed sum 1,422 ns / 160 B → the read's own 175 / 0 (**8×**); the hinted helper 6,975 → its unhinted cost | `(+ s (long (nth v j)))`: 0 blocks an iteration; `(long 2.7)` 2, `(long nil)` and `(long "x")` throw what the row throws today | corpus → landing |
-| 7 | **A scope that never materialized closes with no keep.** (b) | `tally.vs:2296-2305` `tally_scope_close`: when the closing scope was never materialized (`ThreadUnsafe_TALLY_SDEPTH` below its depth — the test `:1870-1872` and the toss `:2213` already make) it allocated nothing and kept nothing, so its value was alive before it opened: toss and answer it. The emitter-side twin: the purity list (`jit_wasm.vs:9393-9411`) learns the kernel rows that cannot allocate, so core's reader rows (`core.vs:6177-6201` `prog--nth--2`, `:9480-9484` `prog--aget--2`) open no scope at all | the hold, the keep into the caller, the caller's materialization (frame, 128-B log chunk), its toss, and the drop: 31 of 32 samples of a keep-only iteration (§4.3) | `nth` of a stored box / double / string / vector 661–675 ns / 128 B → the same row over permanent elements, 170–179 / 0 (**3.9×**); `aget` of a stored double 605 → 95; a struct out of a vector, then its int32 field, 825 → about 190 | `proposed-tests`, `change-7b`: `nth` of a stored box past 4,095, nil-tested: 0 class-5 blocks an iteration (today 1); `test/vs/scope_per_form_test.vs`, `supersede_carry_scope_test.vs` unchanged | kernel (`tally.vs`) → kernel rebuild + landing. **Soundness is argued here, not proven**: today's precedents are the inline ref-field read (a stored vector handed over with no keep, 36.8 ns) and the scope-less callee (18.4 ns); the case to rule out is a value reachable only through an argument its caller then lets go — today this keep covers it. For the memory model's owner before it is built |
-| 7a | **A scope that keeps without opening a log; the log's first chunk staged per thread.** (b) | `tally.vs:1885-1896` (`tl_scope_mat` opens the log with the frame), `:1539-1559`, `:2054-2058`, `:463-472`, `:165`, the stage at `:497-522`, `:1606-1661`, `:2207-2250` | for a keep-only scope the 128-B chunk's alloc and free; for a scope with boxes one of its alloc / free pairs | by instruction count the log's open and close are 12 of 32 samples of a keep-only iteration (§4.3): about **1.6×** on the rows change 7 does not reach — a def read (477 ns against 94), a protocol call (644 against 57). In nanoseconds unknown until built | `proposed-tests`, `change-7`: a loop reading a def'd vector, 0 class-5 blocks (today 1) | kernel (`tally.vs`) → the same kernel build as 7. Rule 12: the stage is the per-thread scratch worklist chunks already use (U5.9 4′); a WON log's chunks are spliced into the enclosing log (`:1621-1632`), so only a LOST close may hand its chunk back — to be checked against the four conditions before it is built |
+| 7 | **A scope that never materialized closes with no keep.** (b) | `tally.vs:2296-2305` `tally_scope_close`: when the closing scope was never materialized (`ThreadUnsafe_TALLY_SDEPTH` below its depth — the test `:1870-1872` and the toss `:2213` already make) it allocated nothing and kept nothing, so its value was alive before it opened: toss and answer it. The emitter-side twin: the purity list (`jit_wasm.vs:9393-9411`) learns the kernel rows that cannot allocate, so core's reader rows (`core.vs:6177-6201` `prog--nth--2`, `:9480-9484` `prog--aget--2`) open no scope at all | the hold, the keep into the caller, the caller's materialization (frame, 128-B log chunk), its toss, and the drop: 31 of 32 samples of a keep-only iteration (§4.3) | `nth` of a stored box / double / string / vector 661–675 ns / 128 B → the same row over permanent elements, 170–179 / 0 (**3.9×**); `aget` of a stored double 605 → 95; a struct out of a vector, then its int32 field, 825 → about 190 | `proposed-tests`, `change-7`: `nth` of a stored box past 4,095, nil-tested: 0 class-5 blocks an iteration (today 1); `test/vs/scope_per_form_test.vs`, `supersede_carry_scope_test.vs` unchanged | kernel (`tally.vs`) → kernel rebuild + landing. **Soundness is argued here, not proven**: today's precedents are the inline ref-field read (a stored vector handed over with no keep, 36.8 ns) and the scope-less callee (18.4 ns); the case to rule out is a value reachable only through an argument its caller then lets go — today this keep covers it. For the memory model's owner before it is built |
+| 7a | **A scope that keeps without opening a log; the log's first chunk staged per thread.** (b) | `tally.vs:1885-1896` (`tl_scope_mat` opens the log with the frame), `:1539-1559`, `:2054-2058`, `:463-472`, `:165`, the stage at `:497-522`, `:1606-1661`, `:2207-2250` | for a keep-only scope the 128-B chunk's alloc and free; for a scope with boxes one of its alloc / free pairs | by instruction count the log's open and close are 12 of 32 samples of a keep-only iteration (§4.3): about **1.6×** on the rows change 7 does not reach — a def read (477 ns against 94), a protocol call (644 against 57). In nanoseconds unknown until built | `proposed-tests`, `change-7a`: a loop reading a def'd vector, 0 class-5 blocks (today 1) | kernel (`tally.vs`) → the same kernel build as 7. Rule 12: the stage is the per-thread scratch worklist chunks already use (U5.9 4′); a WON log's chunks are spliced into the enclosing log (`:1621-1632`), so only a LOST close may hand its chunk back — to be checked against the four conditions before it is built |
 | 8 | **The purity list learns what cannot allocate** — a Double / Long literal, an integer memory arm over a rung address. (b) | `jit_wasm.vs:9393-9411` (`w5-sc-numeric-call?`, `w5-sc-pure?`); ops 30 / 31 and 40–45 | an unused `r.so` / `r.sc` pair an iteration | double-add loop 9.2 → the int loop's 0.9 ns; a memory-arm scan 11.0 → about 2 (**5×** on a scan's floor) | `test/vs/scope_per_form_test.vs`: no `leg:r.so` in the loop's disassembly; time within 3× the reference loop | corpus → landing. Not `.charCodeAt` or a field read: their slow paths call rows that may allocate |
 | 9 | **wasmtime's inliner on for `vs run` / `vs test`, or the kernel's accessors inlined at its build** | `scripts/vs-wasm-leg:339-352`; `alloc.vs` `read_*`, `page_of`; `tally.vs` `tl_col`, `tl_word*` | call overhead inside `free_block_off`, `tl_desc` | 1.3–2× on every boxed row (measured, §3) | the tables' second column | a flag today (`VS_INLINING=1`). *Cited* cost, the launcher's table: +2.1 s and 801 MB of Cranelift compile at a 0.79 MB module, +12.6 s and 4.76 GB at 5.71 MB |
 | 10 | **The protocol call dispatched at its site, its table not read from a var** (EM1's remainder 1) | `macros.vs:2170` `expand-defprotocol-leg`; `program_runtime.vs:85689-85695`; `:24014-24018` | a var read that materializes the scope, a table lookup, an apply | 644 ns / 128 B → a real call of the same body, 49–57 ns / 0 B | `test-xfail/eve-migration/calls/protocol_call_test.vs` (its 2× bar) | emitter + link (a form module addressing the link's table) |
@@ -438,11 +443,25 @@ form measures, and remove the float64 and reserved-name cliffs. 7 and 7a are the
 is the one that moves every ordinary `nth` / `get` / `aget` of a stored value. 11 last.
 
 **The proving tests are written and run RED** — `proposed-tests/flat_read_levers_test.vs`, eight deftests, one a
-change (1–6, 7a as `change-7`, 7 as `change-7b`). Each asserts the loop's ANSWER first, then the BLOCKS the loop
+change (1–7 and 7a). Each asserts the loop's ANSWER first, then the BLOCKS the loop
 allocates an iteration, read from `vs.memstat`'s per-class laps (class 3 the 32-B number box, class 5 the 128-B log
 chunk), so the verdict is a count and load on the box cannot move it. Run through `bin/vs test` at this pin
 (`t11/batch10.log`, Nov 16, 12:55 AM ET): `FAIL flat_read_levers_test.vs (8 passed, 9 failed)` — the eight answers
-hold, the nine block-count assertions fail, as designed. PENDING-COUNTS
+hold, the nine block-count assertions fail, as designed. The test verb prints a verdict only, so the same loops as a
+plain program print today's counts (`t11/counts.vs`, `t11/batch12.log`, 1:02 AM ET; 10,000 iterations; the log's
+labels "change 7" and "change 7b" are this list's 7a and 7):
+
+| change | loop | number boxes an iteration (class 3) | log chunks an iteration (class 5) | the test asserts |
+|---:|---|---:|---:|---|
+| 1 | the u16 helper called with a computed index | 2.0 | 1.0 | 0 · 0 |
+| 2 | a real call, its argument computed to a small number | 2.5 | 1.0 | 0 · 0 |
+| 2 | a real call, its argument computed past 4,095 | 2.5 | 1.0 | 1 · 1 |
+| 3 | an int32 field named `id` + sum | 2.9 | 3.9 | 0 · 0 |
+| 4 | a float64 field + double sum | 2.0 | 1.0 | 0 · 0 |
+| 5 | `mmap/f64` + double sum | 6.0 | 1.0 | 0 · 0 |
+| 6 | `(+ s (long (nth v j)))` | 0.9 | 0.9 | 0 · 0 |
+| 7 | `nth` of a stored box past 4,095, nil-tested | 0 | 1.0 | 0 · 0 |
+| 7a | a def read of a vector, nil-tested | 0 | 1.0 | — · 0 |
 
 ## 8. A packed table scanned from ordinary VS source (a measurement instrument)
 
@@ -483,6 +502,69 @@ then an i32 column, an f64 column, an i64 column (the score in halves) and a u8 
 - **The struct rows are the keep, not the field**: the int32 field alone is 11.2 ns (§3), `nth` over small ints
   170 ns; 825 ns is the stored struct handed back by `nth`'s close (change 7).
 
+## 9. Eve's own flat byte readers, compiled by VS — the JVM idioms priced
+
+A sister lane reported on Nov 16 that Eve's flat code carried JVM-only shapes which had to be respelled for jank.
+This section asks the same of VS from the cost side. **VS compiles the JVM branch**: the compiler's read of a source
+selects a reader conditional's `:clj` branch, else `:default` (`src/vs/reader.vs:1602-1617`; the only other dialect
+is `cljs`), and Eve's flat code has no branch of VS's own (*read*, `/home/user/eve-0932/src/eve/flat/*.cljc` at
+`67fbb79bf`, 16 files, 10,733 lines: 245 `#?(:clj`, 59 `:jank`, 79 `:default`, 0 `:vs`).
+
+**The readers** — `chunk.cljc:63-67`, copied verbatim into `t12/everead.vs`; the same bodies with hints and casts
+taken off, the `:cljs` branch's spelling (`chunk.cljc:94-98`) and the memory arms over the same bytes in
+`t12/everead2.vs` (`t12/batch11.log`, Nov 16, 12:58 AM–1:01 AM ET; minimum of three runs; every spelling answers
+the same sums; the index a `let`-bound local, the best case for every row):
+
+```clojure
+(defn- ru8 ^long [^bytes b ^long i] (bit-and (long (aget b (int i))) 0xFF))
+(defn- ru16 ^long [^bytes b ^long i] (bit-or (ru8 b i) (bit-shift-left (ru8 b (inc i)) 8)))
+(defn- ru32 ^long [^bytes b ^long i] (bit-or (ru16 b i) (bit-shift-left (ru16 b (+ i 2)) 16)))
+(defn- ri32 ^long [^bytes b ^long i] (long (unchecked-int (ru32 b i))))
+(defn- ri64 ^long [^bytes b ^long i] (bit-or (ru32 b i) (bit-shift-left (ru32 b (+ i 4)) 32)))
+```
+
+| one read + sum, ns / B allocated | the JVM branch, verbatim | hints and casts off | the `:cljs` spelling | a memory arm |
+|---|---:|---:|---:|---:|
+| `ru8`, bytes 0..127 | 3,110 / 697 | 1,229 / 160 | 1,227 / 160 | **9.8 / 0** |
+| `ru8`, bytes −128..−1 | 3,883 / 858 | 1,432 / 160 | — | — |
+| `ru16` | 8,978 / 2,030 | 1,919 / 216 | 1,862 / 216 | **9.7 / 0** |
+| `ru32` | 21,708 / 4,836 | 3,438 / 336 | 3,389 / 368 | **9.7 / 0** |
+| `ri32` | 26,059 / 5,700 | — | — | (the i32 arm) |
+| `ri64` | **52,468 / 10,640** | 6,573 / 636 | — | **9.6 / 0** |
+| scopes materialized a read (class-5 blocks), JVM branch | `ru8` 5.0 · `ru16` 14.8 · `ru32` 35.3 · `ri32` 41.3 · `ri64` 77.5 | 1.0 | 1.0 | 0 |
+
+`(aget b j)` of a byte array alone, nil-tested: 113 ns / 0 B for a byte 0..127, **598 ns / 128 B for a negative
+byte** — a byte array holds value words, and a negative number is a stored box that the row's close keeps (§4.1).
+
+- **An i64 read spelled the JVM's way costs 52 µs and 10.6 KB in VS; the same eight bytes through a memory arm cost
+  9.6 ns and nothing: 5,500×.** Even `ru8` is 317×.
+- **The hints are the largest single factor, 2.5×–8×.** VS honors `^long` / `^double` as Clojure's conversions, on
+  parameters and on the return (`analyzer.vs:1715-1785`): each hinted fn body runs inside two `loop`s with a checked
+  `long` per hinted parameter and an `unchecked-long` of the value, five materialized scopes a call. `^bytes`,
+  `^ints` and `^String` are read and ignored. On the JVM these hints remove boxing; in VS they add it.
+- **`(long …)`, `(int …)`, `unchecked-int` and `bit-and … 0xFF` unbox nothing** (§5): with the hints off the readers
+  still cost 1.2–6.6 µs, because `aget` is a row call that answers a box and everything after it is row calls over
+  boxes; the nesting `ru32` → `ru16` → `ru8` is copied by THE INLINER but each copy's `let` compiles boxed (change 1).
+- **What the JVM idioms cost elsewhere in this unit**: a primitive array is an array of boxes (`aset` of a number
+  past 4,095 keeps 31.9 B, §3); a protocol method call 644 ns against 49–57 for the same body called directly; a
+  helper with a `try` in it is never copied (§6). Counts of those shapes in Eve's flat code (*read*, grep over the 16
+  files): `^long` 231 · `^bytes` 174 · `aget` 405 · `aset` 255 · `alength` 117 · `unchecked-` 157 · `(long ` 327 ·
+  `(int ` 293 · `System/arraycopy` 22 · `deftype` 108 · `defprotocol` 19 · `satisfies?` 55 · `instance?` 73 ·
+  `(catch ` 31; 471 top-level defns.
+- **`rf64` did not compile.** The JVM branch's `:default` arm is `(Double/longBitsToDouble (ri64 b i))`
+  (`chunk.cljc:68`). Naming a `Double/` static makes THE JAVA PRELUDE put `src/java/lang/Double.vs` in front of the
+  program (`scripts/vs-wasm-leg --java-libs t12/everead_f64.vs`: `interop.vs`, `Character.vs`, `Number.vs`,
+  `Double.vs`), and that file defines its `NaN` through a `defmacro` (`Double.vs:23-24`, `(defmacro def-nan …)
+  (def-nan)`), which `vs compile` refuses: `X 2 0 1601 macroexpand: the macro java.lang.Double/def-nan is not
+  loaded — a user macro expands only through its own fn …`, rc 75. Seen twice on fresh scratch, two different
+  programs (`t12/everead_f64.vs`, `t13/jvmstat.vs`; tree `60c1d229c`, product code main `e62199fce`, wasmtime
+  45.0.1). PENDING-RECONCILE
+- **What this says for the port**: Eve's flat reader will not reach 100–200 ns a field in VS as its JVM branch is
+  written, at any landing short of changes 1, 2, 6 and 12 together; its five byte readers respelled over the memory
+  arms (or `.charCodeAt` of a string parameter) reach 10 ns today. VS has no reader feature of its own to hang that
+  spelling on (`reader.vs:1614-1617`), so the respelling needs either a `:vs` feature in the reader or a seam
+  namespace VS supplies — a decision for the eve-flat seat and the coordinator, not made here.
+
 ## 10. What a user can reach today, with no landing
 
 Each row is measured in this unit (§3, §5).
@@ -493,7 +575,8 @@ Each row is measured in this unit (§3, §5).
 | read packed bytes with `(.charCodeAt s i)` — `s` a PARAMETER of the fn (the string test is made once, at entry) — or the memory arms at `(+ (vs.core/rt-addr s) 24)`, the address handed in as a parameter and carried as a loop local | a `let`-bound address (a boxed local); helper fns nested in an argument | 11.0 ns (u8, u16, i32, i64) against 1,314 and 2,394 ns |
 | give a struct int32 fields with names that are not reserved and that no second type shares | `id` `name` `type` `value` `val` `keys` `k` `v` `length` `ns` `meta` `doc` `args` `body` `class` `fn` `form` `init` `items` `method` `op` `params` `rest` `slot` `target` `test` … (`analyzer.vs:2919-2928`); a float64 field in a hot sum | 11.2 ns against 5,440 (reserved), 1,126 (shared name), 1,496 (float64) |
 | define a helper before its caller, single-arity, under 256 nodes, no `fn` / `try` in it | a helper defined later, a protocol method, a closure | 17.6 ns copied against 2,048 called, 644 through a protocol |
-| leave `^long` / `^double` hints off | hinting to "help" | 6,975 against 1,632 ns |
+| leave `^long` / `^double` hints off | hinting to "help" | 6,975 against 1,632 ns; Eve's `ru32` 21,708 against 3,438 |
+| spell a byte reader as a memory arm over an address parameter (or `.charCodeAt` of a string parameter) | `(bit-and (long (aget b (int i))) 0xFF)` over a byte array, composed through `ru8` → `ru16` → `ru32` | 9.6–9.8 ns against 3,110–52,468 (hinted) and 1,229–6,573 (unhinted) |
 | accumulate raw values (int32 fields, byte reads, arithmetic on them) | summing boxed reads | `nth` + sum 1,422 against 175 ns for the read |
 | read a def, an atom or a protocol table once, outside the loop, and pass it in | reading it per iteration | a parameter 18 ns; a def of a collection 477; an atom `deref` 2,006 |
 | keep collection literals out of loops | `[1 2 3]` per iteration | 1,498 ns and 1,280 B each |
@@ -515,8 +598,9 @@ shape Eve's own `.cljc` uses.
 - **One thread only.** Every row ran on the main thread of a single-thread program. `bench/1brc/bench_dump.vs:67-69`
   records that on a worker (adopted pages) each hold allocates and frees an entry (*cited*, not re-run).
 - **The fuel profile counts instructions**, 32 samples a loop; it does not see cache misses or the price of an atomic.
-- **Eve's own `.cljc` reader, compiled by VS, was not timed here** (the eve-flat seat's). This model predicts its
-  reads sit in tier T2 wherever a seam function's argument is computed (change 1) or its value is boxed (change 2).
+- **Eve's `.cljc` reader as a whole was not compiled or timed here** (the eve-flat seat's). Its five byte readers
+  were, verbatim (§9); a field read through its `deftype`s, protocols and seam functions sits on top of them and was
+  not measured.
 - **Tagged immediate numbers** (a number past 4,095 that is no block at all) were not investigated: every word past
   the memory's end already reads as a "handle" (`program_runtime.vs:9303-9304`), and whether that range is free was
   not established.

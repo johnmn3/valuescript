@@ -37,9 +37,9 @@
 (defn L-mf64 [b0 k] (loop [i 0 a 0.0 b b0] (if (< i k) (recur (inc i) (+ a (mmap/f64 (+ b (* 8 (bit-and i 1023))))) b) a)))
 ;; change 6 — long takes a boxed operand into the rung
 (defn L-long [v k] (loop [i 0 s 0] (if (< i k) (let [j (bit-and i 1023)] (recur (inc i) (+ s (long (nth v j))))) s)))
-;; change 7 — a keep opens no log: a def read of a counted value
+;; change 7a — a keep opens no log: a def read of a counted value
 (defn L-def [v k] (loop [i 0 s 0] (if (< i k) (recur (inc i) (if (nil? g-vec) s (inc s))) s)))
-;; change 7b — a scope that never materialized closes with no keep: nth of a STORED counted element (a box past 4,095)
+;; change 7 — a scope that never materialized closes with no keep: nth of a STORED counted element (a box past 4,095)
 (defn L-nth-stored [v k] (loop [i 0 s 0] (if (< i k) (let [j (bit-and i 1023)] (recur (inc i) (if (nil? (nth v j)) s (inc s)))) s)))
 (defn kid [x] x)
 
@@ -73,10 +73,10 @@
   (is (= (L-long vl 1024) 523776))
   (is (= [0 0] (blocks10 L-long vl n)) "(+ s (long (nth v j))) keeps the sum raw"))
 
-(deftest change-7-a-keep-opens-no-log
+(deftest change-7a-a-keep-opens-no-log
   (is (= n (L-def nil n)))
   (is (= 0 (nth (blocks10 L-def nil n) 1)) "a def read of a vector allocates no log chunk"))
 
-(deftest change-7b-a-never-materialized-scope-keeps-nothing
+(deftest change-7-a-never-materialized-scope-keeps-nothing
   (is (= n (L-nth-stored vbig n)))
   (is (= [0 0] (blocks10 L-nth-stored vbig n)) "nth of a stored box past 4,095 allocates no log chunk in its caller"))
