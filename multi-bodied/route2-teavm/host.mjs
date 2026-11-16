@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { table } from './region-table.mjs';
 
 // Region sizing (BASE-17): one creator domain opens 38 windows and every
-// window costs 1 slot of SLOT_BYTES (16 MiB) at the ladder seats'
+// window costs 1 slot of SLOT_BYTES (16 MiB) at the base-compare seats'
 // reserveFor () => 0, so the old 1024-page default gave TOTAL_SLOTS=3 and
 // C1/D1 died at the 4th window (BASE-16 section 1). 20480 pages =
 // 1280 MiB -> dataBase 16 MiB -> 79 slots: two creator domains (76) +

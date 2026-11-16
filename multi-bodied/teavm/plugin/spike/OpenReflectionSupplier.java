@@ -29,7 +29,7 @@ import org.objectweb.asm.Opcodes;
 // flows into a reflection query during dependency analysis.
 //
 // R1 NAMED-PACKAGE SCOPE (2026-11-13, Lane G; the operator's route
-// after the widening ladder walled — history below): the reflectable
+// after the widening base-compare walled — history below): the reflectable
 // scope is a NAMED PACKAGE SET, defined once in NAMED_PACKAGES below,
 // plus the retained CLJ_DATA class list. A class is reflectable iff
 // it is not a $$ synthetic, and either it is in CLJ_DATA or its
@@ -48,16 +48,16 @@ import org.objectweb.asm.Opcodes;
 //     ~2,346 answered methods) built clean at a 4g heap (the SIS-1
 //     falsifier build) but left java.util.ArrayList at declared=0 —
 //     the falsifier FAIL that started R1.
-//   - The exclusion-ladder widenings all died in dependency analysis
+//   - The exclusion-base-compare widenings all died in dependency analysis
 //     on the fleet's 15 GB box: full scope (33,063 answered methods)
-//     OOM at 6g/10g; rung 2 (~25,486) GC-thrash at 10g; rung 3
+//     OOM at 6g/10g; step 2 (~25,486) GC-thrash at 10g; step 3
 //     (17,122) thrash at 10g and at 12g under OPT=2 and OPT=1.
 //     Reflective retention is reachability: every answered method is
 //     an analysis root, and its transitive closure is the real cost.
 //   - The named set below (TIER 1, core) prices at 687 consulted
 //     classes / 6,526 methods / 895 ctors on the probe programme,
 //     plus CLJ_DATA's 28 classes / 976 methods / 48 ctors — 7,502
-//     answered methods in all, ~44% of the rung-3 volume that
+//     answered methods in all, ~44% of the step-3 volume that
 //     thrashed at 12g. It is the JDK surface a Clojure library
 //     realistically reflects over: collections (java.util —
 //     ArrayList), concurrency, io, math (BigDecimal/BigInteger),
@@ -79,13 +79,18 @@ public class OpenReflectionSupplier implements ReflectionSupplier {
     // The named package set — defined ONCE, here. reflectable()
     // reads it; the build's REFLECT-CENSUS check compares the covered
     // set against it. Tier 1 only; tier 2 is priced and named in the header note, and is not in this list.
+    // java.time / java.time.chrono / java.time.temporal / java.time.format
+    // were dropped from TIER 1: mini Main, the U preflights, and a grep of
+    // cohost/clojure in-image sources do not use them (#inst / print stay
+    // on java.util.Date). java.util.zip is kept: basecompare.domain SCAN uses
+    // eve.journal-file's CRC32, and route2.body reflectively constructs
+    // java.util.zip.CRC32 (FALSIFY-CRC32 / PEER-LIB-B).
     private static final java.util.Set<String> NAMED_PACKAGES = java.util.Set.of(
             "java.lang", "java.lang.reflect", "java.lang.invoke",
             "java.lang.ref", "java.lang.annotation", "java.util",
             "java.util.concurrent", "java.util.concurrent.atomic", "java.util.concurrent.locks",
             "java.util.function", "java.util.zip", "java.io",
-            "java.math", "java.time", "java.time.chrono",
-            "java.time.temporal", "java.time.format");
+            "java.math");
 
     // Scope (retained from the pre-widening policy): the clojure.lang
     // DATA classes user code reflects on, as an explicit class list —

@@ -1,4 +1,4 @@
-(ns ladder.journal-roundtrip
+(ns basecompare.journal-roundtrip
   "BASE bucket: the EVJ1 write -> scan -> recover round-trip for the
    :teavm seat's eve.journal-file adapter — the standing acceptance
    for any 'EVJ1 engaged' claim on this seat (BASE-2 entry, C1
@@ -61,7 +61,7 @@
       (check "clean-newest-table" true (bytes= t9 (:table (:newest scan))))
       (check "clean-oldest" 7 (:oldest scan))
       (check "clean-torn" false (:torn? scan))
-      (let [rec (jf/journal-record-of 10 (table-for 10 64))
+      (let [^bytes rec (jf/journal-record-of 10 (table-for 10 64))
             half (byte-array (quot (alength rec) 2))]
         (System/arraycopy rec 0 half 0 (alength half))
         (jf/journal-append! fd half)
@@ -74,7 +74,7 @@
         path "roundtrip-b.journal"
         fd (jf/open-journal path)]
     (jf/journal-append! fd (jf/journal-record-of 7 t7))
-    (let [bad (jf/journal-record-of 8 t8)
+    (let [^bytes bad (jf/journal-record-of 8 t8)
           i (int 20)]
       (aset bad i (unchecked-byte (bit-xor (int (aget bad i)) 0xFF)))
       (jf/journal-append! fd bad))

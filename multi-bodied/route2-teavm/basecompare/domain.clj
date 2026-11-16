@@ -1,11 +1,11 @@
-(ns ladder.domain
-  "BASE bucket ladder, rung C: the Eve domain round-trip the route2
+(ns basecompare.domain
+  "BASE bucket base-compare, step C: the Eve domain round-trip the route2
    body performs at startup, one stage per printed line, so a host
    that diverges names its stage. The body's own trap (banks 63/64)
    is at stage SWAP/DEREF1: (update :step inc) over the value the
    mint installed. Expected on a conforming host:
-     LADDER-C DEREF0={:step 0, :trail [], :by {}}
-     LADDER-C DEREF1={:step 1, :trail [], :by {}}
+     BASE-COMPARE-C DEREF0={:step 0, :trail [], :by {}}
+     BASE-COMPARE-C DEREF1={:step 1, :trail [], :by {}}
    The SCAN section probes eve.journal-file's journal-scan against
    a record its own journal-record-of wrote: a correct scanner
    reports newest-epoch 7 and torn false."
@@ -22,14 +22,14 @@
 (defn- stage [label f]
   (try
     (let [v (f)]
-      (say "LADDER-C" label "OK")
+      (say "BASE-COMPARE-C" label "OK")
       v)
     (catch Throwable t
-      (say "LADDER-C" label "FAIL" (.getName (class t)) (str (.getMessage t)))
+      (say "BASE-COMPARE-C" label "FAIL" (.getName (class t)) (str (.getMessage t)))
       (throw t))))
 
 (defn -main [& _]
-  (say "LADDER-C START")
+  (say "BASE-COMPARE-C START")
   (stage "ADAPTER"
          (fn []
            (adapter/install! {:name :teavm
@@ -47,18 +47,18 @@
                               :atom? (fn [x] (instance? clojure.lang.Atom x))})))
   (stage "INSTALL" (fn [] (hosting/install! {:dir "mb"})))
   (let [prog (stage "MINT" (fn [] (atom-layer/make-atom {:step 0 :trail [] :by {}})))]
-    (say "LADDER-C DEREF0=" (pr-str (stage "DEREF0" (fn [] (atom-layer/deref-atom prog)))))
+    (say "BASE-COMPARE-C DEREF0=" (pr-str (stage "DEREF0" (fn [] (atom-layer/deref-atom prog)))))
     (stage "SWAP" (fn [] (atom-layer/swap-atom! prog (fn [v] (update v :step inc)))))
-    (say "LADDER-C DEREF1=" (pr-str (stage "DEREF1" (fn [] (atom-layer/deref-atom prog)))))
-    (say "LADDER-C DIGESTS=" (pr-str (stage "DIGESTS" (fn [] (hosting/root-digests prog))))))
+    (say "BASE-COMPARE-C DEREF1=" (pr-str (stage "DEREF1" (fn [] (atom-layer/deref-atom prog)))))
+    (say "BASE-COMPARE-C DIGESTS=" (pr-str (stage "DIGESTS" (fn [] (hosting/root-digests prog))))))
   (stage "SCAN"
          (fn []
-           (let [fd (jf/open-journal "ladder-scan.journal")
+           (let [fd (jf/open-journal "base-compare-scan.journal")
                  table (byte-array (map unchecked-byte (range 64)))]
              (jf/journal-append! fd (jf/journal-record-of 7 table))
              (jf/journal-force! fd false)
              (let [scan (jf/journal-scan fd)]
-               (say "LADDER-C SCAN newest-epoch=" (:epoch (:newest scan)) "torn=" (:torn? scan)))
+               (say "BASE-COMPARE-C SCAN newest-epoch=" (:epoch (:newest scan)) "torn=" (:torn? scan)))
              (jf/journal-close! fd))))
   (stage "CLOSE" (fn [] (hosting/close-hosting!)))
-  (say "LADDER-C DONE"))
+  (say "BASE-COMPARE-C DONE"))

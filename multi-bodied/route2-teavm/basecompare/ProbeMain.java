@@ -1,6 +1,6 @@
-/** Dispatch main for the Java rungs of the BASE bucket ladder.
- *  build.sh builds one module per Clojure main; ladder.shim delegates
- *  here so RegionProbe (route2-teavm/src) and JournalProbe (ladder/)
+/** Dispatch main for the Java steps of the BASE bucket base-compare.
+ *  build.sh builds one module per Clojure main; basecompare.shim delegates
+ *  here so RegionProbe (route2-teavm/src) and JournalProbe (basecompare/)
  *  ride in one small module. RECORD_ARGS=noop makes build.sh's JVM
  *  inits-recording run print and exit. */
 public class ProbeMain {

@@ -475,7 +475,10 @@ wasm_trap_t *eve_journal_import(const char *name, const wasmtime_val_t *args, si
         int id = -1;
         if (fd >= 0) {
             pthread_mutex_lock(&jlock);
-            for (int i = 0; i < JMAX; i++) if (jfd[i] == 0) { jfd[i] = fd + 1; id = i; break; }
+            /* Slot 0 is unused so the first guest id is 1, same as the Node
+             * host (jnext starts at 1). Ember RESULT #13 printed FD=0 here
+             * vs FD=1 on Node even when the journal bytes were correct. */
+            for (int i = 1; i < JMAX; i++) if (jfd[i] == 0) { jfd[i] = fd + 1; id = i; break; }
             pthread_mutex_unlock(&jlock);
             if (id < 0) close(fd);
         }

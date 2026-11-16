@@ -1,5 +1,10 @@
 // Host side of the 3a late-module path (C2 item 6).
 //
+// Per-backend compile knobs: the wasmtime C host (wasmtime_host.c / late_host.c
+// and compile-probe.sh) defaults to official-API Cranelift opt-level=s and
+// single-pass regalloc. This Node / V8 host does not take those flags;
+// TurboFan compilation is unchanged.
+//
 // The in-image compiler (spike.late.LateCompiler, running inside the TeaVM
 // Wasm GC image) emits a "late object": the bridge imports it needs, its static
 // globals, and one Wasm function body per JVM method. This file links it:
@@ -124,6 +129,8 @@ export function lateHost(wasmPath, opts = {}) {
   const L = [];
   let buf = new Uint8Array(1 << 16), bn = 0;
   const stats = { modules: 0, bytes: 0, linkMs: 0 };
+  const aotFns = new Map();
+  let partsLoaded = 0;
   const C = () => { if (!contract) { const t0 = performance.now(); contract = contractOf(readBase(bytes)); stats.contractMs = performance.now() - t0; stats.contractTypes = contract.nTypes; } return contract; };
 
   function link(cls) {
@@ -226,7 +233,24 @@ export function lateHost(wasmPath, opts = {}) {
   };
   // host shape methods (spike.late.Hosts.t<sig>): (class, function, self, args...) into the late module
   const tramp = (c, m, ...xs) => L[c][m](...xs);
-  const lateImports = new Proxy(late, { get(t, k) { if (k in t) return t[k]; if (typeof k === 'string' && k[0] === 't' && k.includes('>')) return tramp; return undefined; } });
+  const lateImports = new Proxy(late, { get(t, k) {
+    if (k in t) return t[k];
+    if (typeof k === 'string' && k.startsWith('x:')) {
+      return (...args) => {
+        const fn = aotFns.get(k);
+        if (!fn) throw new Error('late-host: unbound AOT import ' + k);
+        try {
+          const r = fn(...args);
+          return r;
+        } catch (e) {
+          console.error('LATE-AOT-CALL-FAIL ' + k + ' nargs=' + args.length + ' ' + e);
+          throw e;
+        }
+      };
+    }
+    if (typeof k === 'string' && k[0] === 't' && k.includes('>')) return tramp;
+    return undefined;
+  } });
   for (let k = 0; k <= 21; k++) {
     const as = Array.from({ length: k }, (_, i) => 'a' + i);
     late['c' + k] = new Function('L', `return (c, m, s${as.map((a) => ', ' + a).join('')}) => L[c][m](s${as.map((a) => ', ' + a).join('')});`)(L);
@@ -235,6 +259,29 @@ export function lateHost(wasmPath, opts = {}) {
     install(importObj) { importObj.late = lateImports; },
     attach(teavm) { baseExports = teavm.instance.exports; },
     assembleModule(blob) { return new Uint8Array(assemble(blob, C()).m); },
+    loadPartitions(dir) {
+      if (!baseExports) throw new Error('late-host: attach() before loadPartitions');
+      // kept sync for host simplicity
+      const man = JSON.parse(fs.readFileSync(dir.replace(/\/+$/,'') + '/manifest.json', 'utf8'));
+      for (const p of man) {
+        if (!p.methods || !p.methods.length) continue;
+        let file = p.file;
+        if (!fs.existsSync(file)) {
+          const base = dir.replace(/\/+$/,'') + '/' + (file.split('/').pop());
+          file = base;
+        }
+        const bytes = new Uint8Array(fs.readFileSync(file));
+        const inst = new WebAssembly.Instance(new WebAssembly.Module(bytes), { b: baseExports, late: dyn });
+        partsLoaded++;
+        for (const m of p.methods) {
+          const fn = inst.exports[m.export];
+          if (typeof fn !== 'function') throw new Error('late-host: missing export ' + m.export + ' for ' + m.xname);
+          aotFns.set(m.xname, fn);
+        }
+      }
+      console.log('LATE-AOT modules=' + partsLoaded + ' imports-bound=' + aotFns.size);
+      stats.aotModules = partsLoaded; stats.aotImports = aotFns.size;
+    },
     contractIdx() { const c = C(); return [c.objIdx, c.thrIdx]; },
     /** compile-only check of a late object against this base (no instance needed): null or the error */
     validate(blob) { try { new WebAssembly.Module(new Uint8Array(assemble(blob, C()).m)); return null; } catch (e) { return String(e && e.message); } },

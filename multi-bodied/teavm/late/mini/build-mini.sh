@@ -80,7 +80,7 @@ if [ "${EVEFILL:-0}" = 1 ]; then
   MB=$(dirname "$TVM"); REPO=$(dirname "$MB"); APP="$W/app"; rm -rf "$W/app" "$W/census" && mkdir -p "$W/app" "$W/census"
   for r in src apps/network-atoms/src adapters/slab-io/protocol/src adapters/http/java/src adapters/http-server/jdk/src adapters/crypto/teavm/src adapters/crypto/portable/src adapters/core/clojure/src adapters/completion/clojure/src adapters/coll/jvm/src adapters/slab/heap/src adapters/region/teavm/src adapters/encoding/java/src adapters/int32/jvm/src adapters/codec/byte-array/src adapters/process/java/src adapters/thread/jvm/src adapters/types/jvm/src adapters/types/js/src adapters/journal-file/teavm/src; do EVECP="$EVECP:$REPO/eve/$r"; done
   EVECP="${EVECP#:}:$MB/route2-teavm/vendor"
-  javac -nowarn -encoding UTF-8 -d "$W/app" -cp "$TV" "$MB"/route2-teavm/src/*.java "$MB"/route2-teavm/ladder/*.java   # the body's PRE classes
+  javac -nowarn -encoding UTF-8 -d "$W/app" -cp "$TV" "$MB"/route2-teavm/src/*.java "$MB"/route2-teavm/basecompare/*.java   # the body's PRE classes
   java -Dclojure.compiler.direct-linking=true -Dclojure.spec.skip-macros=true -cp "$W/app:$EVECP:$CLJ:$SPEC:$LATE/repl/src$COHOSTCP" clojure.main -e "(binding [*compile-path* \"$W/app\"] (doseq [n '[clojure.core.specs.alpha cohost.memory eve.deftype-proto.alloc eve.mem eve.vec eve.map eve.set eve.list eve.atom eve.codec lateu.census$COHOSTNS]] (compile n)))" > "$W/evefill-aot.log" 2>&1 || { tail -20 "$W/evefill-aot.log"; exit 3; }
   # inits: the namespaces a JVM run of the fill's load path initialises (clojure.core and the clojure.* it pulls in
   # included), recorded the way build.sh step 4 records the body's (-verbose:class), plus every AOT'd app namespace

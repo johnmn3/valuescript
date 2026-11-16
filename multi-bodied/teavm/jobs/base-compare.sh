@@ -1,48 +1,48 @@
 #!/usr/bin/env bash
-# BASE bucket ladder — the G1.7/G1.8 wasmtime differential.
+# BASE bucket base-compare — the G1.7/G1.8 wasmtime differential.
 #
 # The whole-image exchange traps identically at C1 banks 63/64
 # (null reference in Object::getClass via Numbers.inc <- update,
 # the argument from RT.get; the body's own freshly minted program
 # atom reads back {} on the wasmtime C host while Node runs the
 # same bytes clean). Whole-image retries are the stopped strategy.
-# This ladder climbs the layers with small modules, each rung run
+# This base-compare climbs the layers with small modules, each step run
 # on BOTH hosts, first divergence names the layer:
 #
 #   A  raw eve.region round-trip (RegionProbe): A1 Node host.mjs,
 #      A2 C host, two processes + force/load.
 #   B  eve.journal byte path (JournalProbe): positional writes +
 #      a positional rewrite; Node vs C told apart by SIZE/BAD/SUM.
-#   C  Eve domain round-trip (ladder.domain): adapter, install,
+#   C  Eve domain round-trip (basecompare.domain): adapter, install,
 #      mint, deref, swap (update :step inc), deref, digests, and
 #      the journal-scan self-test; one stage per printed line.
 #   D  the gate itself: route2.body exchange. D1 Node (the known
 #      passing baseline, re-derived at this pin), D2 the C host in
 #      exchange mode under the banked run's own settings.
-#   E  EVJ1 write -> scan -> recover round-trip (ladder.journal-
+#   E  EVJ1 write -> scan -> recover round-trip (base-compare.journal-
 #      roundtrip): the standing acceptance for any 'EVJ1 engaged'
 #      claim on the :teavm seat (BASE-2). Known records written by
 #      the adapter's own writer must be recovered by its scan —
 #      clean, torn-tail, and CRC-skip shapes, on both hosts. The
-#      ladder exit code stays D2-driven; E prints its own
-#      LADDER-RESULT lines in the summary.
+#      base-compare exit code stays D2-driven; E prints its own
+#      BASE-COMPARE-RESULT lines in the summary.
 #
 # Exit: 0 = D2 PASS (CALL1=42, SERVED=2, no trap) — the G1.7/G1.8
-# wasmtime probe passes; 3 = ladder complete, D2 not passing;
+# wasmtime probe passes; 3 = base-compare complete, D2 not passing;
 # 4 = a build step failed (named in the log); 5 = tool missing.
 #
 # Env: BASE_PIN (expected tip; HEAD must match),
-#      BASE_STAGE (default $HOME/base-ladder),
-#      BASE_BRANCH (default lane-m/teavm-c1; set to lane-m/teavm-c1-j6
+#      BASE_STAGE (default $HOME/base-compare),
+#      BASE_BRANCH (default vs-cohost; was lane-m/teavm-c1-j6
 #        for the J6 re-vendor tips),
 #      BASE_TREE (optional local checkout; if set, clone from this path
 #        instead of GitHub and check out BASE_PIN when given).
 set -uo pipefail
 export TZ=America/New_York
-STAGE="${BASE_STAGE:-$HOME/base-ladder}"
+STAGE="${BASE_STAGE:-$HOME/base-compare}"
 PIN="${BASE_PIN:-}"
-say() { echo "[ladder $(date +%H:%M:%S)] $*"; }
-fail() { say "LADDER-INCOMPLETE: $*"; exit 4; }
+say() { echo "[base-compare $(date +%H:%M:%S)] $*"; }
+fail() { say "BASE-COMPARE-INCOMPLETE: $*"; exit 4; }
 
 # ---------- tools ----------
 export JAVA_HOME="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")}"
@@ -52,16 +52,13 @@ done
 say "java: $(java -version 2>&1 | grep -m1 version)"
 NODE=node
 if node --experimental-wasm-exnref -e 1 2>/dev/null; then NODE="node --experimental-wasm-exnref"; fi
+export NODE
 say "node: $(node --version) (runner: $NODE)"
 
-# wasmtime C API: the pinned build (BASE-18) — wasmtime v50.0.1 + the
-# in-tree collector patch, built from source in the CAPI section below
-# (after the clone, where the patch file lives). No stock release
-# declares the collector / gc-heap config functions wasmtime_host.c
-# calls, so the stock tarball this block used to fetch cannot compile
-# the host; the pinned tree's path is distinct so a stale stock tree is
-# never silently used.
-CAPI=/tmp/c1-tools/wasmtime-v50.0.1-collector-c-api
+# wasmtime C API: stock v50.0.1, built from the released source with
+# cargo feature gc-copying (no in-tree wasmtime patches). The path is
+# distinct from any previously patched collector-c-api cache.
+CAPI=/tmp/c1-tools/wasmtime-v50.0.1-stock-c-api
 export WASMTIME_CAPI="$CAPI" WASMTIME_HOST_BIN="$STAGE/wasmtime_host"
 
 load_gate() { # $1 = label
@@ -76,7 +73,7 @@ load_gate() { # $1 = label
 
 # ---------- stage / clone ----------
 rm -rf "$STAGE"; mkdir -p "$STAGE"
-BRANCH="${BASE_BRANCH:-lane-m/teavm-c1}"
+BRANCH="${BASE_BRANCH:-vs-cohost}"
 if [ -n "${BASE_TREE:-}" ]; then
   say "cloning from BASE_TREE=$BASE_TREE"
   git clone -q "$BASE_TREE" "$STAGE/tree" || fail "clone BASE_TREE $BASE_TREE"
@@ -85,19 +82,24 @@ if [ -n "${BASE_TREE:-}" ]; then
   fi
 else
   say "cloning origin $BRANCH"
-  git clone -q --depth 1 --branch "$BRANCH" https://github.com/johnmn3/atom.broker "$STAGE/tree" || fail "clone $BRANCH"
+  git clone -q --depth 1 --branch "$BRANCH" "${REPO_URL:-https://github.com/johnmn3/valuescript.git}" "$STAGE/tree" || fail "clone $BRANCH"
 fi
 T="$STAGE/tree"
 HEAD=$(git -C "$T" rev-parse HEAD); say "CLONED-HEAD $HEAD"
 if [ -n "$PIN" ] && [ "$HEAD" != "$PIN" ]; then say "PIN-MOVED: expected $PIN (branch=$BRANCH)"; exit 4; fi
 MB="$T/multi-bodied"
 [ -f "$MB/teavm/build.sh" ] || fail "build.sh missing in tree"
+# vendored deps: eve/ and vendor/cohost/ are derived from deps.edn (scripts/vendor.py)
+if [ -f "$T/scripts/vendor.py" ]; then
+  python3 "$T/scripts/vendor.py" > "$STAGE/vendor.log" 2>&1 || { tail -3 "$STAGE/vendor.log"; fail "vendor resolve"; }
+  say "vendored: eve=$(cat "$T/eve/EVE-PIN") cohost=$(cat "$T/vendor/cohost/COHOST-PIN")"
+fi
 
 # ---------- fork blobs: fresh clones lack the gitignored binaries ----------
 # gradle-wrapper.jar + the classlib zips are not stored in this repo (see
 # fetch-fork-upstream.sh). The C3 branch banks the jar in git, which is why
 # its jobs never hit this; this branch does not. Restore from upstream
-# 0.14.0 exactly as the C9 job does, then assert. (Ladder v1/v2 both died
+# 0.14.0 exactly as the C9 job does, then assert. (Base-compare v1/v2 both died
 # here: "Unable to access jarfile .../gradle/wrapper/gradle-wrapper.jar".)
 if [ ! -f "$MB/teavm/fork/gradle/wrapper/gradle-wrapper.jar" ]; then
   say "restoring fork blobs from upstream (fetch-fork-upstream.sh)"
@@ -107,22 +109,34 @@ fi
 [ -f "$MB/teavm/fork/gradle/wrapper/gradle-wrapper.jar" ] || fail "gradle-wrapper.jar still missing after restore"
 say "fork blobs ready"
 
-# ---------- wasmtime C API: build the pinned tree if missing (BASE-18) ----------
-# One-time, cached in /tmp/c1-tools: wasmtime v50.0.1 source + the pin's
-# own collector patch + cargo build -p wasmtime-c-api. Needs Rust
-# >= 1.97 (v50's workspace rust-version) and crates.io egress.
-if ! grep -q wasmtime_config_collector_set "$CAPI/include/wasmtime/config.h" 2>/dev/null; then
-  command -v cargo >/dev/null || { say "TOOL-MISSING: cargo (pinned C API source build needs Rust >= 1.97)"; exit 5; }
+# ---------- wasmtime C API: stock v50.0.1 + released gc-copying feature ----------
+# One-time, cached in /tmp/c1-tools. Needs Rust >= 1.97 (v50's workspace
+# rust-version) and crates.io egress. conf.h is generated by the cargo
+# build (source ships conf.h.in only). No in-tree patches are applied.
+# A previously patched source tree or collector-c-api cache is discarded.
+# Rebuild when conf.h, the .so, or the feature stamp is missing.
+STOCK_FEATURES=gc-copying
+if [ ! -f "$CAPI/include/wasmtime/conf.h" ] \
+   || [ ! -f "$CAPI/lib/libwasmtime.so" ] \
+   || [ ! -f "$CAPI/.gc-copying" ] \
+   || [ "$(cat "$CAPI/.stock-features" 2>/dev/null)" != "$STOCK_FEATURES" ] \
+   || grep -q wasmtime_config_collector_set "$CAPI/include/wasmtime/config.h" 2>/dev/null; then
+  command -v cargo >/dev/null || { say "TOOL-MISSING: cargo (stock C API source build needs Rust >= 1.97)"; exit 5; }
   rv=$(rustc --version | awk '{print $2}')
   [ "$(printf '1.97.0\n%s\n' "$rv" | sort -V | head -1)" = "1.97.0" ] || { say "TOOL-MISSING: rustc >= 1.97 (found $rv)"; exit 5; }
-  SRC=/tmp/c1-tools/wasmtime-50.0.1-src
+  SRC=/tmp/c1-tools/wasmtime-50.0.1-stock-src
+  # Discard a tree that still has the old collector C API patch applied.
+  if [ -d "$SRC" ] && grep -q wasmtime_config_collector_set "$SRC/crates/c-api/include/wasmtime/config.h" 2>/dev/null; then
+    say "discarding previously patched wasmtime source at $SRC"
+    rm -rf "$SRC"
+  fi
   if [ ! -d "$SRC" ]; then
     mkdir -p /tmp/c1-tools
     # Official tag tarball sha256 (bytecodealliance v50.0.1). Primary fetch is
     # johnmn3/atom.broker lane-m/wasmtime-v50.0.1-src: venue proxies 403 the
     # bytecodealliance/codeload URL (outside GitHub scope). crates.io is
     # reachable but cannot replace this: cargo build -p wasmtime-c-api needs
-    # the monorepo layout plus the collector patch below.
+    # the monorepo layout.
     WT_SHA256="201e856c0c7699acd1785e063e7140eae0b43c4b7f777787bb88b7abb7cd6725"
     WT_TAR=/tmp/c1-tools/wasmtime-src.tar.gz
     fetch_ok=0
@@ -146,21 +160,36 @@ if ! grep -q wasmtime_config_collector_set "$CAPI/include/wasmtime/config.h" 2>/
     echo "$WT_SHA256  $WT_TAR" | sha256sum -c - >/dev/null \
       || { say "TOOL-MISSING: wasmtime tarball sha256 mismatch (want $WT_SHA256)"; exit 5; }
     tar -xzf "$WT_TAR" -C /tmp/c1-tools || { say "TOOL-MISSING: wasmtime source extract failed"; exit 5; }
+    # The official tarball unpacks to wasmtime-50.0.1/; move to the stock-src
+    # path so a leftover patched tree at wasmtime-50.0.1-src is never reused.
+    rm -rf "$SRC"
     mv /tmp/c1-tools/wasmtime-50.0.1 "$SRC"
   fi
-  if ! grep -q wasmtime_config_collector_set "$SRC/crates/c-api/include/wasmtime/config.h"; then
-    (cd "$SRC" && patch -p1 < "$MB/teavm/host/wasmtime-c-api-collector.patch") \
-      || { say "TOOL-MISSING: collector patch does not apply to the v50.0.1 source"; exit 5; }
+  if grep -q wasmtime_config_collector_set "$SRC/crates/c-api/include/wasmtime/config.h"; then
+    say "TOOL-MISSING: unpacked v50.0.1 source already contains collector C API symbols; refusing a non-stock tree"
+    exit 5
   fi
-  say "building the pinned wasmtime C API (one-time; cargo build -p wasmtime-c-api)"
-  (cd "$SRC" && cargo build --release -p wasmtime-c-api) > "$STAGE/capi-build.log" 2>&1 \
-    || { tail -20 "$STAGE/capi-build.log"; say "TOOL-MISSING: pinned C API build failed"; exit 5; }
+  say "building the stock wasmtime C API (one-time; cargo build -p wasmtime-c-api --features gc-copying)"
+  # ember #11: WASMTIME_COLLECTOR=copying is the base-compare intent. Stock C
+  # cannot set the collector, but Auto selects Copying when gc-copying is
+  # compiled in (wasmtime Config::collector).
+  (cd "$SRC" && cargo build --release -p wasmtime-c-api --features gc-copying) > "$STAGE/capi-build.log" 2>&1 \
+    || { tail -20 "$STAGE/capi-build.log"; say "TOOL-MISSING: stock C API build failed"; exit 5; }
   mkdir -p "$CAPI/include" "$CAPI/lib"
   cp -r "$SRC/crates/c-api/include/." "$CAPI/include/"
+  for gen in "$SRC"/target/release/build/wasmtime-c-api-impl-*/out/include; do
+    [ -f "$gen/wasmtime/conf.h" ] && cp -r "$gen/." "$CAPI/include/"
+  done
+  [ -f "$CAPI/include/wasmtime/conf.h" ] \
+    || { say "TOOL-MISSING: generated wasmtime/conf.h not found under $SRC/target/release/build"; exit 5; }
   cp "$SRC/target/release/libwasmtime.so" "$CAPI/lib/"
-  grep -q wasmtime_config_collector_set "$CAPI/include/wasmtime/config.h" \
-    || { say "TOOL-MISSING: pinned C API staged without the collector declaration"; exit 5; }
-  say "pinned C API ready: wasmtime v50.0.1 + collector patch"
+  if grep -q wasmtime_config_collector_set "$CAPI/include/wasmtime/config.h"; then
+    say "TOOL-MISSING: staged C API unexpectedly declares collector_set; refusing a patched tree"
+    exit 5
+  fi
+  touch "$CAPI/.gc-copying"
+  echo "$STOCK_FEATURES" > "$CAPI/.stock-features"
+  say "stock C API ready: wasmtime v50.0.1 + --features gc-copying (no patches)"
 fi
 
 # ---------- maven: build.sh shells to mvn; J has none — bootstrap ----------
@@ -206,31 +235,31 @@ fi
 FORK_CP=$("$MB/teavm/fork-classpath.sh" "$MB/teavm/fork")
 say "fork jars ready"
 
-# ---------- PRE: javac the route2 + ladder Java helpers ----------
+# ---------- PRE: javac the route2 + base-compare Java helpers ----------
 PRE="$STAGE/pre"; mkdir -p "$PRE"
 javac -nowarn -d "$PRE" -cp "$FORK_CP" \
-  "$MB"/route2-teavm/src/*.java "$MB"/route2-teavm/ladder/*.java \
+  "$MB"/route2-teavm/src/*.java "$MB"/route2-teavm/basecompare/*.java \
   > "$STAGE/javac.log" 2>&1 || { tail -20 "$STAGE/javac.log"; fail "javac PRE"; }
 say "PRE classes: $(find "$PRE" -name '*.class' | wc -l)"
 
-# Clojure resolves ladder.* namespaces below route2-teavm/, not below
-# route2-teavm/ladder/: with the latter as a source root it looks for
-# ladder/ladder/shim.clj and the AOT compile dies before rung A. That
-# was ladder v5's build-shim failure (J, 2026-11-12 01:14 ET). Assert
+# Clojure resolves base-compare.* namespaces below route2-teavm/, not below
+# route2-teavm/basecompare/: with the latter as a source root it looks for
+# basecompare/basecompare/shim.clj and the AOT compile dies before step A. That
+# was base-compare v5's build-shim failure (J, 2026-11-12 01:14 ET). Assert
 # the namespace files against the root so this packaging shape fails
 # before the expensive module build if it ever regresses.
-LADDER_ROOT="$MB/route2-teavm"
+COMPARE_ROOT="$MB/route2-teavm"
 for nsfile in shim.clj domain.clj journal_roundtrip.clj; do
-  [ -f "$LADDER_ROOT/ladder/$nsfile" ] || fail "ladder namespace file missing: ladder/$nsfile"
+  [ -f "$COMPARE_ROOT/basecompare/$nsfile" ] || fail "base-compare namespace file missing: basecompare/$nsfile"
 done
 # eve.atom loads eve.host, which lives ONLY under the core/clojure
 # adapter root (eve/adapters/core/clojure/src/eve/host.cljc) — the
-# working route2 runners root it, ROOTS_BODY did not, and ladder v6's
-# domain build died on the missing namespace before rung A (J,
+# working route2 runners root it, ROOTS_BODY did not, and base-compare v6's
+# domain build died on the missing namespace before step A (J,
 # 2026-11-12 02:03 ET). eve.host itself requires eve.host-completion
 # (host.cljc line 21), which lives ONLY under the completion/clojure
-# adapter root — ladder v7 died on it one step past v6's fix (J,
-# 2026-11-12 04:13 ET). Ladder v8 died one step further, on
+# adapter root — base-compare v7 died on it one step past v6's fix (J,
+# 2026-11-12 04:13 ET). Base-compare v8 died one step further, on
 # eve.encoding (J, 2026-11-12 05:22 ET): the same one-missing-root
 # shape a third time. STOP iterating root-by-root: ROOTS_BODY below is
 # reconciled WHOLESALE against the working route2 AOT runner's
@@ -266,15 +295,37 @@ for pair in $EVE_ROOT_NS; do
   [ -f "$T/eve/$r/$f" ] || fail "eve root source missing: eve/$r/$f"
   EVE_ROOTS="$EVE_ROOTS $T/eve/$r"
 done
-ROOTS_BODY="$PRE $LADDER_ROOT $MB/route2-teavm/src $MB/src$EVE_ROOTS $MB/route2-teavm/vendor"
+ROOTS_BODY="$PRE $COMPARE_ROOT $MB/route2-teavm/src $MB/src$EVE_ROOTS $MB/route2-teavm/vendor"
 build_mod() { # $1 main-ns $2 name $3 roots...
   local main=$1 name=$2; shift 2
   say "build $name (main $main)"
-  # ember #5 (J6, 15 GiB): shim rung died at HEAP=4g with
+  # Domain and body images are emitted as a core + K late modules so
+  # compile-probe / wasmtime_host can compile them serially (peak ≈
+  # max(core, largest part)). Override with LATE_PARTS=0 to keep a
+  # single image. The exclude list is generated from $WORK/c/app
+  # (entry class kept) unless LATE_EXCLUDE is already set.
+  if [ "$name" = "domain" ] || [ "$name" = "body" ]; then
+    export LATE_PARTS="${LATE_PARTS:-4}"
+    say "build $name late split K=$LATE_PARTS"
+  fi
+  # One Maven fetch per jar per base-compare: seed this step's lib dir from the
+  # shared one (build.sh fetch() skips existing files), bank back after.
+  mkdir -p "$STAGE/lib-shared" "$STAGE/w-$name/lib"
+  cp -n "$STAGE/lib-shared/"*.jar "$STAGE/w-$name/lib/" 2>/dev/null || true
+  # ember #5 (J6, 15 GiB): shim step died at HEAP=4g with
   # "GC overhead limit exceeded" (JVM heap, not a kernel OOM).
-  # 8g fits this box class when the ladder runs alone; the body
+  # 8g fits this box class when the base-compare runs alone; the body
   # build stays at 12g in run-lane-u-dispatch.sh.
-  PREBUILT="$PRE" HEAP=8g timeout 1800 bash "$MB/teavm/build.sh" "$STAGE/w-$name" "$main" "$STAGE/out-$name" "$@" \
+  # ember #7 (J6): RT::<clinit> body 122344 > 65536 without the outliner.
+  # Same build env as run-lane-u-dispatch.sh (proven severe 0 in ember #6).
+  # ember #8: domain step OOM at 8g in emitWasmFile under the U-dispatch
+  # env; U-dispatch builds at 12g (ember #5/#6, severe 0). Serial, 15 GiB box.
+  # ember #13: wasmtime compile RSS scales with the wasm-gc function graph.
+  # Names are half the image and unused at run time (Build.java); omit them
+  # so the module is not twice as large as it should be. Does not drop the
+  # compile step. Combined with the host's address-map/symbol off + .cwasm
+  # sidecar, the compile must fit a 15 GiB box.
+  PREBUILT="$PRE" HEAP=12g DESYNC_ALL=1 OUTLINE=1 XSS=256m OBFUSCATE=1 timeout 1800 bash "$MB/teavm/build.sh" "$STAGE/w-$name" "$main" "$STAGE/out-$name" "$@" \
     > "$STAGE/build-$name.log" 2>&1 || { if [ -f "$STAGE/w-$name/mvn.log" ]; then echo "--- mvn.log (build.sh fetch step) ---"; tail -8 "$STAGE/w-$name/mvn.log"; fi; tail -25 "$STAGE/build-$name.log"; fail "build $name"; }
   if [ ! -f "$STAGE/out-$name/wasm-gc-runtime.js" ]; then
     # build.sh step 7 used unzip; if it was absent, extract the
@@ -288,68 +339,157 @@ open(os.path.join(sys.argv[2], 'wasm-gc-runtime.js'), 'wb').write(data)
 PYEOF
   fi
   [ -f "$STAGE/out-$name/classes.wasm" ] || fail "build $name produced no classes.wasm"
+  cp -n "$STAGE/w-$name/lib/"*.jar "$STAGE/lib-shared/" 2>/dev/null || true
   say "built $name: $(stat -c %s "$STAGE/out-$name/classes.wasm") bytes"
 }
-build_mod ladder.shim shim "$PRE" "$LADDER_ROOT"
-build_mod ladder.domain domain $ROOTS_BODY
-build_mod ladder.journal-roundtrip roundtrip $ROOTS_BODY
+build_mod basecompare.shim shim "$PRE" "$COMPARE_ROOT"
+build_mod basecompare.domain domain $ROOTS_BODY
+build_mod basecompare.journal-roundtrip roundtrip $ROOTS_BODY
 
-# ---------- rung A ----------
-say "RUNG A1 (Node, host.mjs default mode, shim=RegionProbe)"
+# ---------- step A ----------
+say "STEP A1 (Node, host.mjs default mode, shim=RegionProbe)"
 (cd "$MB/route2-teavm" && timeout 300 $NODE host.mjs "$STAGE/out-shim/classes.wasm" "$STAGE/a1snap") \
   > "$STAGE/a1.log" 2>&1; A1RC=$?
 grep -a "CONTENTION\|SNAPSHOT-JOIN" "$STAGE/a1.log" | sed 's/^/A1 /'
-say "RUNG A2 (C host, two processes, force/load)"
+# ember #11: C steps without a collector/heap cap grew to the ~14 GB cgroup
+# ceiling and were OOM-killed. Every C step uses D2's banked settings.
+export WASMTIME_GC_HEAP=536870912 WASMTIME_COLLECTOR=copying WASMTIME_PARALLEL=0 WASMTIME_OPT=none
+# Prefer a sibling .cwasm written by a previous C-host compile of the same
+# image (wasmtime_host.c serializes after module_new). First compile still
+# runs; later steps on the same image skip Cranelift.
+c_img() { if [ -f "$1.cwasm" ]; then echo "$1.cwasm"; else echo "$1"; fi; }
+say "STEP A2 (C host, two processes, force/load)"
 mkdir -p "$STAGE/a2" && cd "$STAGE/a2"
 WASMTIME_REGION_SNAP="$STAGE/a2snap" timeout 300 bash "$MB/teavm/host/wasmtime_host.sh" \
-  "$STAGE/out-shim/classes.wasm" region contend 600 force > "$STAGE/a2a.log" 2>&1
+  "$(c_img "$STAGE/out-shim/classes.wasm")" region contend 600 force > "$STAGE/a2a.log" 2>&1
 grep -a "DONE=\|N=\|FORCED=" "$STAGE/a2a.log" | sed 's/^/A2a /'
 WASMTIME_REGION_SNAP="$STAGE/a2snap" WASMTIME_REGION_LOAD=1 timeout 300 bash "$MB/teavm/host/wasmtime_host.sh" \
-  "$STAGE/out-shim/classes.wasm" region read > "$STAGE/a2b.log" 2>&1
+  "$(c_img "$STAGE/out-shim/classes.wasm")" region read > "$STAGE/a2b.log" 2>&1
 grep -a "N=\|DIGEST" "$STAGE/a2b.log" | sed 's/^/A2b /'
 
-# ---------- rung B ----------
-say "RUNG B1 (Node, journal probe)"
-(cd "$STAGE" && timeout 300 $NODE "$MB/route2-teavm/ladder/run-one.mjs" \
+# ---------- step B ----------
+say "STEP B1 (Node, journal probe)"
+(cd "$STAGE" && timeout 300 $NODE "$MB/route2-teavm/basecompare/run-one.mjs" \
    "$STAGE/out-shim/classes.wasm" "$STAGE/b1" journal journal-probe.journal) > "$STAGE/b1.log" 2>&1
 grep -a "JPROBE" "$STAGE/b1.log" | sed 's/^/B-NODE /'
-say "RUNG B2 (C host, journal probe)"
+say "STEP B2 (C host, journal probe)"
 mkdir -p "$STAGE/b2" && cd "$STAGE/b2"
 timeout 300 bash "$MB/teavm/host/wasmtime_host.sh" \
-  "$STAGE/out-shim/classes.wasm" journal journal-probe.journal > "$STAGE/b2.log" 2>&1
+  "$(c_img "$STAGE/out-shim/classes.wasm")" journal journal-probe.journal > "$STAGE/b2.log" 2>&1
 grep -a "JPROBE" "$STAGE/b2.log" | sed 's/^/B-C /'
 
-# ---------- rung C ----------
-say "RUNG C1 (Node, domain probe)"
-(cd "$STAGE" && timeout 300 $NODE "$MB/route2-teavm/ladder/run-one.mjs" \
+# ---------- step C ----------
+say "STEP C1 (Node, domain probe)"
+(cd "$STAGE" && timeout 300 $NODE "$MB/route2-teavm/basecompare/run-one.mjs" \
    "$STAGE/out-domain/classes.wasm" "$STAGE/c1") > "$STAGE/c1.log" 2>&1
-grep -a "LADDER-C" "$STAGE/c1.log" | sed 's/^/C-NODE /'
-say "RUNG C2 (C host, domain probe)"
+grep -a "BASE-COMPARE-C" "$STAGE/c1.log" | sed 's/^/C-NODE /'
+# J-pins: C_PROBE=1 compiles the domain/body image once under compile-probe.sh
+# (single-pass regalloc, RSS-capped, census + timeline printed) so the C step
+# deserializes the sibling .cwasm. Probe output goes to the base-compare log.
+probe_img() { # $1 = image name (domain|body|...). Producer 10 GB
+  # compile-probe gate (PROBE_CAP_MB=10240), still under the venue 12.5 GB cap.
+  [ "${C_PROBE:-0}" = 1 ] || return 0
+  local name=$1 out="$STAGE/out-$1"
+  say "COMPILE-PROBE $name"
+  export WASMTIME_REGALLOC="${PROBE_REGALLOC:-single_pass}"
+  export WASMTIME_OPT="${WASMTIME_OPT:-size}"
+  # Cap the probe at the 10 GB gate so a unit cannot climb to 12.5 GB.
+  export PROBE_CAP_MB="${PROBE_CAP_MB:-10240}"
+  local gate="${PROBE_GATE_MB:-$PROBE_CAP_MB}"
+  say "PROBE-UNITS $name:"
+  ls -l "$out/classes.wasm" "$out"/part*.wasm 2>/dev/null || true
+  if [ ! -f "$out/classes.wasm" ]; then
+    say "PROBE-GATE-FAIL $name: missing classes.wasm"
+    return 1
+  fi
+  local nparts=0
+  shopt -s nullglob
+  local parts=( "$out"/part*.wasm )
+  shopt -u nullglob
+  nparts=${#parts[@]}
+  if { [ "$name" = "domain" ] || [ "$name" = "body" ]; } && [ "$nparts" -eq 0 ]; then
+    say "PROBE-GATE-FAIL $name: late-split produced no part*.wasm (single module)"
+    return 1
+  fi
+  # Miniature-first projection at the measured official wasmtime 50.0.1
+  # CLI ratio (collector=copying, parallel=n, opt-level=s, single-pass):
+  # 6,172,759 B mini -> 2836 MB (00:11:15 ET). Print the core and each
+  # part; fail before compile-probe if any unit projects over the gate.
+  local unitb proj over=0
+  local f
+  for f in "$out/classes.wasm" "${parts[@]+"${parts[@]}"}"; do
+    [ -f "$f" ] || continue
+    unitb=$(stat -c %s "$f")
+    proj=$(awk -v b="$unitb" 'BEGIN{printf "%d", (2836/6172759)*b + 0.5}')
+    say "PROBE-PROJECT $name: $(basename "$f") ${unitb} B -> ~${proj} MB compile peak (mini 6,172,759 B -> 2836 MB, sp+opt-s)"
+    if [ "$proj" -ge "$gate" ]; then
+      say "PROBE-GATE-FAIL $name: $(basename "$f") projected ${proj} MB >= gate ${gate} MB (C2/D2 unspent; compile-probe not started)"
+      over=1
+    fi
+  done
+  if [ "$over" -ne 0 ]; then
+    return 1
+  fi
+  set +e
+  PROBE_ROWS="${PROBE_ROWS:-sp}" bash "$MB/teavm/jobs/compile-probe.sh" "$out/classes.wasm"     2>&1 | tee "$STAGE/probe-$name.log"
+  local prc=${PIPESTATUS[0]}
+  set -e
+  local bad=0 peakmax=0
+  while IFS= read -r line; do
+    case "$line" in
+      ROW\ *)
+        local killed peak
+        killed=${line##*killed_at_cap=}
+        killed=${killed%% *}
+        peak=${line##*peakMB=}
+        peak=${peak%% *}
+        if [ -n "${peak:-}" ] && [ "${peak:-0}" -ge "$gate" ]; then
+          say "PROBE-GATE-FAIL $name: $line (gate ${gate} MB)"
+          bad=1
+        fi
+        if [ "${killed:-0}" != 0 ]; then
+          say "PROBE-GATE-FAIL $name: killed at cap: $line"
+          bad=1
+        fi
+        if [ -n "${peak:-}" ] && [ "$peak" -gt "$peakmax" ]; then peakmax=$peak; fi
+        ;;
+    esac
+  done < "$STAGE/probe-$name.log"
+  if [ "$prc" -ne 0 ] || [ "$bad" -ne 0 ]; then
+    say "PROBE-GATE-FAIL $name: compile-probe rc=$prc peakmax=${peakmax}MB gate=${gate}MB (C2/D2 unspent)"
+    return 1
+  fi
+  say "PROBE-GATE-PASS $name: units=$((nparts+1)) peakmax=${peakmax}MB gate=${gate}MB"
+  return 0
+}
+probe_img domain || fail "compile-probe gate domain (C2 unspent)"
+say "STEP C2 (C host, domain probe)"
 mkdir -p "$STAGE/c2" && cd "$STAGE/c2"
 WASMTIME_REGION_SNAP="$STAGE/c2snap" timeout 300 bash "$MB/teavm/host/wasmtime_host.sh" \
-  "$STAGE/out-domain/classes.wasm" > "$STAGE/c2.log" 2>&1
-grep -a "LADDER-C" "$STAGE/c2.log" | sed 's/^/C-C /'
+  "$(c_img "$STAGE/out-domain/classes.wasm")" > "$STAGE/c2.log" 2>&1
+grep -a "BASE-COMPARE-C" "$STAGE/c2.log" | sed 's/^/C-C /'
 
-# ---------- rung E ----------
-say "RUNG E1 (Node, journal round-trip — the EVJ1 replay acceptance)"
-(cd "$STAGE" && timeout 300 $NODE "$MB/route2-teavm/ladder/run-one.mjs" \
+# ---------- step E ----------
+say "STEP E1 (Node, journal round-trip — the EVJ1 replay acceptance)"
+(cd "$STAGE" && timeout 300 $NODE "$MB/route2-teavm/basecompare/run-one.mjs" \
    "$STAGE/out-roundtrip/classes.wasm" "$STAGE/e1") > "$STAGE/e1.log" 2>&1
 grep -a "JOURNAL-ROUNDTRIP" "$STAGE/e1.log" | sed 's/^/E-NODE /'
-say "RUNG E2 (C host, journal round-trip)"
+say "STEP E2 (C host, journal round-trip)"
 mkdir -p "$STAGE/e2" && cd "$STAGE/e2"
 WASMTIME_REGION_SNAP="$STAGE/e2snap" timeout 300 bash "$MB/teavm/host/wasmtime_host.sh" \
-  "$STAGE/out-roundtrip/classes.wasm" > "$STAGE/e2.log" 2>&1
+  "$(c_img "$STAGE/out-roundtrip/classes.wasm")" > "$STAGE/e2.log" 2>&1
 grep -a "JOURNAL-ROUNDTRIP" "$STAGE/e2.log" | sed 's/^/E-C /'
 
-# ---------- rung D ----------
+# ---------- step D ----------
 load_gate body-build || exit 5
 build_mod route2.body body $ROOTS_BODY
-say "RUNG D1 (Node, host.mjs --exchange; the passing baseline re-derived)"
+say "STEP D1 (Node, host.mjs --exchange; the passing baseline re-derived)"
 mkdir -p "$STAGE/d1work"
 (cd "$MB/route2-teavm" && timeout 600 $NODE host.mjs --exchange "$STAGE/out-body/classes.wasm" "$STAGE/d1work") \
   > "$STAGE/d1.log" 2>&1
 grep -a "EXCHANGE-8\|EVJ1\|CONTENTION\|SNAPSHOT-JOIN\|trap" "$STAGE/d1.log" | sed 's/^/D-NODE /'
-say "RUNG D2 (C host, exchange mode, banked settings)"
+probe_img body || fail "compile-probe gate body (D2 unspent)"
+say "STEP D2 (C host, exchange mode, banked settings)"
 mkdir -p "$STAGE/d2" && cd "$STAGE/d2"
 printf '{:dir "mb" :body :a :peer :b :role "serve" :tag 7}' > body-a.edn
 printf '{:dir "mb" :body :b :peer :a :role "call" :tag 42}' > body-b.edn
@@ -358,25 +498,25 @@ WASMTIME_EXCHANGE=1 WASMTIME_BODY_A="$STAGE/d2/body-a.edn" WASMTIME_BODY_B="$STA
 WASMTIME_GC_HEAP=536870912 WASMTIME_COLLECTOR=copying WASMTIME_PARALLEL=0 WASMTIME_OPT=none \
 WASMTIME_REGION_SNAP="$STAGE/d2snap" \
 timeout 1200 prlimit --as=13958643712 bash "$MB/teavm/host/wasmtime_host.sh" \
-  "$STAGE/out-body/classes.wasm" > "$STAGE/d2.log" 2>&1; D2RC=$?
+  "$(c_img "$STAGE/out-body/classes.wasm")" > "$STAGE/d2.log" 2>&1; D2RC=$?
 grep -a "READY\|VALUE-BEFORE\|CALL1=\|CALL2=\|SERVED=\|VALUE=\|DIGESTS=\|DONE\|trap" "$STAGE/d2.log" | sed 's/^/D-C /'
 say "D2 exit=$D2RC"
 
 # ---------- summary ----------
-say "LADDER LOGS in $STAGE (a1/a2/b1/b2/c1/c2/e1/e2/d1/d2 .log + build logs)"
+say "BASE-COMPARE LOGS in $STAGE (a1/a2/b1/b2/c1/c2/e1/e2/d1/d2 .log + build logs)"
 if grep -aq "JOURNAL-ROUNDTRIP PASS DONE" "$STAGE/e1.log"; then
-  say "LADDER-RESULT: JOURNAL-ROUNDTRIP E1-PASS (Node) — EVJ1 replay proven on the :teavm seat"
+  say "BASE-COMPARE-RESULT: JOURNAL-ROUNDTRIP E1-PASS (Node) — EVJ1 replay proven on the :teavm seat"
 else
-  say "LADDER-RESULT: JOURNAL-ROUNDTRIP E1-NOT-PASS — EVJ1 replay on the :teavm seat is NOT proven"
+  say "BASE-COMPARE-RESULT: JOURNAL-ROUNDTRIP E1-NOT-PASS — EVJ1 replay on the :teavm seat is NOT proven"
 fi
 if grep -aq "JOURNAL-ROUNDTRIP PASS DONE" "$STAGE/e2.log"; then
-  say "LADDER-RESULT: JOURNAL-ROUNDTRIP E2-PASS (C host) — EVJ1 replay proven on the :teavm seat"
+  say "BASE-COMPARE-RESULT: JOURNAL-ROUNDTRIP E2-PASS (C host) — EVJ1 replay proven on the :teavm seat"
 else
-  say "LADDER-RESULT: JOURNAL-ROUNDTRIP E2-NOT-PASS — EVJ1 replay on the :teavm seat is NOT proven"
+  say "BASE-COMPARE-RESULT: JOURNAL-ROUNDTRIP E2-NOT-PASS — EVJ1 replay on the :teavm seat is NOT proven"
 fi
 if grep -aq "CALL1= 42\|CALL1=42" "$STAGE/d2.log" && ! grep -aq "trap" "$STAGE/d2.log"; then
-  say "LADDER-RESULT: D2-PASS — G1.7/G1.8 wasmtime exchange probe passes"
+  say "BASE-COMPARE-RESULT: D2-PASS — G1.7/G1.8 wasmtime exchange probe passes"
   exit 0
 fi
-say "LADDER-RESULT: D2-NOT-PASS — first divergent rung names the layer (see C-NODE vs C-C, B-NODE vs B-C)"
+say "BASE-COMPARE-RESULT: D2-NOT-PASS — first divergent step names the layer (see C-NODE vs C-C, B-NODE vs B-C)"
 exit 3

@@ -66,7 +66,12 @@ export function bindRegion(sab, snapDir, wasmMemory, bodyText) {
         open: () => {
           const p = Buffer.from(jname).toString('utf8');
           fs.mkdirSync(path.dirname(p), { recursive: true });
-          const fd = fs.openSync(p, 'a+');
+          // 'a+' is wrong: on Linux the kernel ignores write() positions in
+          // O_APPEND, so write_at(pos) appends. JournalProbe then reports
+          // SIZE=68 BAD=4 SUM=2016 instead of positional SIZE=64 BAD=0 SUM=2656.
+          // O_RDWR|O_CREAT matches the C host (eve_region.c) and keeps pwrite
+          // semantics. Do not go back to 'a+'.
+          const fd = fs.openSync(p, fs.constants.O_RDWR | fs.constants.O_CREAT, 0o644);
           const id = jnext++;
           jfd.set(id, fd);
           jpath.set(id, p);

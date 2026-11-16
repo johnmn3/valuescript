@@ -16,6 +16,7 @@
 #include <pthread.h>
 #include <math.h>
 #include <wasmtime.h>
+#include "late_host.h"
 
 typedef struct Obj Obj;
 
@@ -555,6 +556,8 @@ static wasm_trap_t *cb(void *env, wasmtime_caller_t *caller,
         return eve_journal_import(name, args, nargs, results, nresults);
     if (strcmp(mod, "eve.body") == 0)
         return eve_body_import(name, args, nargs, results, nresults);
+    if (strcmp(mod, "late") == 0)
+        return late_import(caller, name, args, nargs, results, nresults);
 
     if (strcmp(mod, "teavmConsole") == 0 && nargs >= 1 && args[0].kind == WASMTIME_I32) {
         putchar_buf(args[0].of.i32 & 0xff);
@@ -1242,6 +1245,7 @@ static int link_and_call(wasm_engine_t *engine, wasmtime_module_t *module, const
     drain_offers(context);
     g_instance = instance;
     g_have_instance = 1;
+    late_host_set_instance(context, instance);
     wasmtime_extern_t item;
     if (!wasmtime_instance_export_get(context, &instance, "main", 4, &item) ||
         item.kind != WASMTIME_EXTERN_GLOBAL) {
@@ -1302,7 +1306,25 @@ int main(int argc, char **argv) {
      * has mapped ~10 GiB, that reservation does not fit in a 13 GiB
      * address-space cap (mmap of 0x104000000 failed). 16 MiB is enough
      * for the segments; growth may move. */
-    wasmtime_config_memory_reservation_set(config, 16u * 1024u * 1024u);
+    /* Stock wasmtime C API v50 does not declare collector_set,
+     * gc_heap_reservation_set / gc_heap_initial_size_set,
+     * generate_address_map_set, or debug_symbols_set. The C API is
+     * built with the released cargo feature gc-copying, and
+     * Collector::Auto then selects Copying. An unset GC-heap
+     * reservation copies memory_reservation, so WASMTIME_GC_HEAP
+     * (when set) raises the linear-memory reservation — virtual,
+     * not committed — and the GC heap inherits it. Independent
+     * 16 MiB linear + 512 MiB GC reservations are not expressible
+     * from stock C. Address maps and ELF symbols stay at stock
+     * defaults (on). */
+    uint64_t mem_reserve = 16u * 1024u * 1024u;
+    const char *gc_heap = getenv("WASMTIME_GC_HEAP");
+    if (gc_heap && gc_heap[0]) {
+        unsigned long long bytes = strtoull(gc_heap, NULL, 10);
+        if (bytes > mem_reserve)
+            mem_reserve = (uint64_t)bytes;
+    }
+    wasmtime_config_memory_reservation_set(config, mem_reserve);
     wasmtime_config_memory_may_move_set(config, true);
     wasmtime_config_wasm_threads_set(config, true);
     wasmtime_config_shared_memory_set(config, true);
@@ -1316,27 +1338,22 @@ int main(int argc, char **argv) {
     const char *par = getenv("WASMTIME_PARALLEL");
     if (par && par[0] == '0') wasmtime_config_parallel_compilation_set(config, false);
     const char *collector = getenv("WASMTIME_COLLECTOR");
-    if (collector && strcmp(collector, "copying") == 0)
-        wasmtime_config_collector_set(config, WASMTIME_COLLECTOR_COPYING);
-    else if (collector && strcmp(collector, "drc") == 0)
-        wasmtime_config_collector_set(config, WASMTIME_COLLECTOR_DEFERRED_REFERENCE_COUNTING);
-    else if (collector && strcmp(collector, "null") == 0)
-        wasmtime_config_collector_set(config, WASMTIME_COLLECTOR_NULL);
-    else if (collector && strcmp(collector, "auto") == 0)
-        wasmtime_config_collector_set(config, WASMTIME_COLLECTOR_AUTO);
-    /* memory_reservation is 16 MiB, and an unset GC-heap reservation
-     * copies that, so the copying collector's heap cannot hold this
-     * module's objects. WASMTIME_GC_HEAP is the reservation in bytes. */
-    const char *gc_heap = getenv("WASMTIME_GC_HEAP");
-    if (gc_heap && gc_heap[0]) {
-        unsigned long long bytes = strtoull(gc_heap, NULL, 10);
-        wasmtime_config_gc_heap_reservation_set(config, (uint64_t)bytes);
-        wasmtime_config_gc_heap_initial_size_set(config, (uint64_t)bytes);
+    if (collector && collector[0]
+        && strcmp(collector, "copying") != 0
+        && strcmp(collector, "auto") != 0) {
+        fprintf(stderr,
+                "[host] warning: stock wasmtime C API cannot set the collector; "
+                "WASMTIME_COLLECTOR=%s ignored (Auto selects Copying when the "
+                "C API is built with --features gc-copying)\n",
+                collector);
     }
+    /* Default opt-level=s (SPEED_AND_SIZE). Official C API:
+     * wasmtime_config_cranelift_opt_level_set. Official CLI: -O opt-level=s.
+     * WASMTIME_OPT=none restores OPT_LEVEL_NONE; unset or "size" is the default. */
     const char *opt = getenv("WASMTIME_OPT");
     if (opt && strcmp(opt, "none") == 0)
         wasmtime_config_cranelift_opt_level_set(config, WASMTIME_OPT_LEVEL_NONE);
-    else if (opt && strcmp(opt, "size") == 0)
+    else
         wasmtime_config_cranelift_opt_level_set(config, WASMTIME_OPT_LEVEL_SPEED_AND_SIZE);
     const char *pool = getenv("WASMTIME_POOLING");
     if (pool && pool[0] == '1') {
@@ -1344,8 +1361,23 @@ int main(int argc, char **argv) {
         wasmtime_pooling_allocation_strategy_set(config, pc);
         wasmtime_pooling_allocation_config_delete(pc);
     }
+    /* Native unwind info is on by Wasmtime default. On these TeaVM wasm-gc
+     * images it is only ~2% of the .cwasm (.eh_frame); the emit blowup is
+     * the GC stack-map section. Off unless opted back in, same as maps. */
+    const char *unw = getenv("WASMTIME_UNWIND");
+    if (!(unw && unw[0] == '1'))
+        wasmtime_config_native_unwind_info_set(config, false);
+    /* J-pins: default single-pass regalloc (linear in function size). Official
+     * C API: wasmtime_config_cranelift_flag_set(config, "regalloc_algorithm",
+     * "single_pass"). Official CLI: -O regalloc-algorithm=single-pass.
+     * WASMTIME_REGALLOC=backtracking restores Cranelift's default. These knobs
+     * are wasmtime-only; the Node / V8 host does not use them. */
+    const char *ra = getenv("WASMTIME_REGALLOC");
+    if (!(ra && ra[0])) ra = "single_pass";
+    wasmtime_config_cranelift_flag_set(config, "regalloc_algorithm", ra);
     wasm_engine_t *engine = wasm_engine_new_with_config(config);
     prof_engine = engine;
+    late_host_init(engine, argv[1]);
     wasmtime_store_t *store = wasmtime_store_new(engine, NULL, NULL);
     prof_store = store;
     wasmtime_context_t *context = wasmtime_store_context(store);
@@ -1357,6 +1389,39 @@ int main(int argc, char **argv) {
     else
         err = wasmtime_module_new(engine, bytes, (size_t)len, &module);
     if (err) die_err(err, is_cwasm ? "deserialize" : "module");
+    /* After a successful in-process compile, write a sibling .cwasm so
+     * later C steps (and a retried C2) deserialize instead of compiling
+     * again. Missing cache was not the first-compile OOM, but A2/B2
+     * were each paying the 12 GB shim compile. Skip if WASMTIME_SERIALIZE=0. */
+    if (!is_cwasm) {
+        const char *ser = getenv("WASMTIME_SERIALIZE");
+        if (!(ser && ser[0] == '0')) {
+            wasm_byte_vec_t compiled;
+            wasmtime_error_t *serr = wasmtime_module_serialize(module, &compiled);
+            if (serr) {
+                wasmtime_error_delete(serr);
+            } else {
+                char cpath[4096];
+                snprintf(cpath, sizeof cpath, "%s.cwasm", argv[1]);
+                FILE *cf = fopen(cpath, "wb");
+                if (cf) {
+                    fwrite(compiled.data, 1, compiled.size, cf);
+                    fclose(cf);
+                }
+                wasm_byte_vec_delete(&compiled);
+            }
+        }
+    }
+
+    /* Peak RSS of the compile, readable even when the later run dies. */
+    {
+        FILE *st = fopen("/proc/self/status", "r");
+        char ln[256];
+        while (st && fgets(ln, sizeof ln, st))
+            if (!strncmp(ln, "VmHWM:", 6)) { fprintf(stderr, "COMPILE-%s", ln); break; }
+        if (st) fclose(st);
+    }
+    if (getenv("WASMTIME_COMPILE_ONLY")) { fprintf(stderr, "COMPILE-ONLY done\n"); return 0; }
 
     if (getenv("WASMTIME_EXCHANGE")) {
         ExJob a = { engine, module, getenv("WASMTIME_BODY_A"), 0 };
@@ -1454,6 +1519,7 @@ int main(int argc, char **argv) {
     }
     g_instance = instance;
     g_have_instance = 1;
+    late_host_set_instance(context, instance);
 
     wasmtime_extern_t item;
     if (!wasmtime_instance_export_get(context, &instance, "main", 4, &item) ||

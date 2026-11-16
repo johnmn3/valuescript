@@ -397,6 +397,9 @@ public class WasmGCTarget implements TeaVMTarget, TeaVMWasmGCHost {
         if (Boolean.parseBoolean(System.getProperty("teavm.wasm.outlineOversized", "false"))) {
             WasmFunctionOutliner.outlineOversized(module, declarationsGenerator.functionTypes);
         }
+        if (Boolean.parseBoolean(System.getProperty("teavm.wasm.dedupFunctions", "true"))) {
+            org.teavm.backend.wasm.generate.WasmFunctionDedup.dedup(module);
+        }
 
         emitWasmFile(module, buildTarget, outputName, debugInfoBuilder);
     }

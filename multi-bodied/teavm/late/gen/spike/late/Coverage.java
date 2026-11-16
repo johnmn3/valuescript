@@ -63,7 +63,9 @@ public class Coverage {
       }
     } else if (f.getName().endsWith(".class")) {
       byte[] b = Files.readAllBytes(f.toPath());
-      String n = new clojure.asm.ClassReader(b).getClassName();
+      // a javac class of a newer class-file version than clojure.asm reads (major 65 from JDK 21) is never a
+      // Clojure-emitted class: it is not coverage's subject
+      String n; try { n = new clojure.asm.ClassReader(b).getClassName(); } catch (IllegalArgumentException e) { return; }
       if (emitted(n)) out.put(n, b);
     }
   }

@@ -53,7 +53,18 @@ fetch() {
   local url=$1 dest=$2
   if [ ! -f "$dest" ]; then
     say "fetching $(basename "$dest")"
-    curl -fsSL -o "$dest" "$url"
+    # Maven Central throttles bursts from venue egress (ember #7/#9/#10:
+    # 429 on the 2nd GET within ~1 s). Space GETs and back off on failure.
+    local i
+    for i in 1 2 3 4 5; do
+      sleep 2
+      curl -fsSL -o "$dest.part" "$url" && mv "$dest.part" "$dest" && return 0
+      rm -f "$dest.part"
+      [ "$i" = 5 ] && break
+      say "fetch $(basename "$dest") failed (try $i); backing off $((i*30))s"
+      sleep $((i*30))
+    done
+    return 1
   fi
 }
 
@@ -66,6 +77,9 @@ if [ ! -f "$WORK/lib/.done" ]; then
   fetch https://repo1.maven.org/maven2/org/ow2/asm/asm/9.8/asm-9.8.jar "$WORK/lib/asm-9.8.jar"
   touch "$WORK/lib/.done"
 fi
+# jzlib is on the TeaVM CP below (step 6); fetch it outside the .done guard so
+# existing lib dirs pick it up too.
+fetch https://repo1.maven.org/maven2/com/jcraft/jzlib/1.1.3/jzlib-1.1.3.jar "$WORK/lib/jzlib-1.1.3.jar"
 L="$WORK/lib"
 CLJ="$L/clojure-1.12.0.jar:$L/spec.alpha-0.5.238.jar:$L/core.specs.alpha-0.4.74.jar"
 
@@ -126,9 +140,12 @@ fi
 # member that Clojure-emitted classes reference (census over the app root and
 # the clojure/spec jars), filtered to what the fork classlib + stubs supply.
 # LATE=0 skips it (the pre-U image: defineClass stays the StubPlugin thrower).
-if [ "${LATE:-1}" = 1 ]; then
+# Runs too when LATE_PARTS is set (a split image: Coverage / LateCompiler need spike.late.Bridges, and the core must
+# export the contract the late parts import).
+if [ "${LATE:-1}" = 1 ] || [ "${LATE_PARTS:-0}" != 0 ]; then
   say "late compiler + bridge census"
   LATE_CLASSLIB=$(echo "$FORK_CP" | tr ':' '\n' | grep -E 'classlib/build/libs/classlib-[^/]*\.jar$' | head -1)
+  test -n "$LATE_CLASSLIB" || { echo "build.sh: fork classlib jar not found in FORK_CP" >&2; exit 1; }
   rm -rf "$WORK/c/lategen" && mkdir -p "$WORK/c/lategen"
   $JC -d "$WORK/c/lategen" -cp "$CLJ:$L/asm-9.8.jar" "$HERE/late/gen/spike/late/GenBridges.java"
   # pin20: census-only AOT of the namespaces a body loads from source at run time (late/census-ns.txt); never in the app
@@ -153,11 +170,11 @@ if [ -z "${INITS:-}" ]; then
   say "recording loaded namespaces (one run on a stock JVM)"
   # The recording run invokes the main as a JVM class, so the namespace
   # name must be munged the way gen-class munges it (hyphens -> 
-  # underscores). Unmunged, a hyphenated main (ladder.journal-roundtrip)
+  # underscores). Unmunged, a hyphenated main (basecompare.journal-roundtrip)
   # dies ClassNotFoundException, the || true below swallows it, and the
   # grep records ZERO namespaces -- TeaVM then analyzes against an
   # empty class-by-name table and NPEs in EntryPointTransformation
-  # (BASE-10, ladder v9; hyphenless mains shim/domain recorded 18/71).
+  # (BASE-10, base-compare v9; hyphenless mains shim/domain recorded 18/71).
   # shellcheck disable=SC2086
   $J -verbose:class -cp "$WORK/c/app:$CLJ" "$MAIN_CLASS" ${RECORD_ARGS:-} > "$WORK/verbose.log" 2>&1 || true
   grep -oE "\] [a-zA-Z][A-Za-z0-9_.\$]*__init " "$WORK/verbose.log" | awk '{print $2}' | sort -u > "$WORK/inits.txt"
@@ -198,8 +215,34 @@ DESYNC_PROP=""
 if [ "${DESYNC_ALL:-}" = 1 ]; then DESYNC_PROP="-Dspike.desyncAll=true"; fi
 OUTLINE_PROP=""
 if [ "${OUTLINE:-}" = 1 ]; then OUTLINE_PROP="-Dteavm.wasm.outlineOversized=true"; fi
+EXCLUDE_PROP=""
+# When LATE_PARTS=K, the core must drop those application classes (bodies
+# move to K late modules). If the caller did not pass LATE_EXCLUDE, build
+# it from LATE_AOT_CLASSES (default $WORK/c/app), keeping the entry class
+# and its inners in the core so main stays reachable.
+if [ "${LATE_PARTS:-0}" != 0 ] && [ -z "${LATE_EXCLUDE:-}" ]; then
+  CLS=${LATE_AOT_CLASSES:-$WORK/c/app}
+  mkdir -p "$OUT"
+  LATE_EXCLUDE=$WORK/late-exclude.txt
+  : > "$LATE_EXCLUDE"
+  if [ -d "$CLS" ]; then
+    find "$CLS" -name '*.class' | while read -r f; do
+      rel=${f#"$CLS"/}
+      rel=${rel%.class}
+      name=${rel//\//.}
+      case "$name" in
+        "$MAIN_CLASS"|"$MAIN_CLASS"\$*|"$MAIN_CLASS"__*) continue ;;
+        # Late runtime + bridge census must stay in the core; parts import "b".
+        spike.late.*) continue ;;
+      esac
+      printf '%s\n' "$name"
+    done > "$LATE_EXCLUDE"
+  fi
+  say "LATE_EXCLUDE generated $(wc -l < "$LATE_EXCLUDE") classes from $CLS (kept $MAIN_CLASS)"
+fi
+if [ -n "${LATE_EXCLUDE:-}" ]; then EXCLUDE_PROP="-Dspike.late.exclude=$LATE_EXCLUDE"; fi
 # The entry class must exist under its MUNGED name (gen-class munges
-# hyphens to underscores); a name-form miss here is the ladder v9/v10
+# hyphens to underscores); a name-form miss here is the base-compare v9/v10
 # defect family — fail named at this step, not inside TeaVM analysis.
 ENTRY_CLASS_FILE="$WORK/c/app/${MAIN_CLASS//.//}.class"
 if [ ! -f "$ENTRY_CLASS_FILE" ]; then
@@ -211,7 +254,7 @@ fi
 # live heap the analysis state holds into the optimizer. DEPS_GATE_MB=<n>: stop (exit 5) when that
 # live heap is over n MB, instead of handing a build that cannot fit to the optimizer.
 if [ "${DEPS_FIRST:-}" = 1 ]; then
-  $J -Xmx$HEAP $XSS_ARG -XX:+UseParallelGC -Dteavm.spike.optWithFast=true -Dspike.depsOnly=true $REGION_PROP $OBF_PROP $DESYNC_PROP $OUTLINE_PROP $STRICT_PROP -cp "$CP" spike.Build "$MAIN_CLASS" "$OUT/deps" true "$OPT" > "$WORK/deps-only.log" 2>&1 && DRC=0 || DRC=$?
+  $J -Xmx$HEAP $XSS_ARG -XX:+UseParallelGC -Dteavm.spike.optWithFast=true -Dspike.depsOnly=true $REGION_PROP $OBF_PROP $DESYNC_PROP $OUTLINE_PROP $STRICT_PROP $EXCLUDE_PROP -cp "$CP" spike.Build "$MAIN_CLASS" "$OUT/deps" true "$OPT" > "$WORK/deps-only.log" 2>&1 && DRC=0 || DRC=$?
   say "deps-only rc=$DRC $(grep -h DEPS-ONLY "$WORK/deps-only.log" || true)"
   LIVE=$(sed -n 's/.*live-mb-after-analysis=\([0-9]*\).*/\1/p' "$WORK/deps-only.log")
   if [ -n "${DEPS_GATE_MB:-}" ] && { [ -z "$LIVE" ] || [ "$LIVE" -gt "$DEPS_GATE_MB" ]; }; then
@@ -226,7 +269,7 @@ if [ -n "${CAPTURE:-}" ]; then
   mkdir -p "$CAPTURE"; CTAG=$(basename "$OUT")
   CAPTURE_PROP="-Xlog:gc*:file=$CAPTURE/gc-$CTAG.log:uptime,level,tags"
 fi
-$J -Xmx$HEAP $XSS_ARG -XX:+UseParallelGC -Dteavm.spike.optWithFast=true $CAPTURE_PROP $REGION_PROP $OBF_PROP $DESYNC_PROP $OUTLINE_PROP $STRICT_PROP -cp "$CP" spike.Build "$MAIN_CLASS" "$OUT" true "$OPT" &
+$J -Xmx$HEAP $XSS_ARG -XX:+UseParallelGC -Dteavm.spike.optWithFast=true $CAPTURE_PROP $REGION_PROP $OBF_PROP $DESYNC_PROP $OUTLINE_PROP $STRICT_PROP $EXCLUDE_PROP -cp "$CP" spike.Build "$MAIN_CLASS" "$OUT" true "$OPT" &
 BPID=$!
 if [ -n "${CAPTURE:-}" ]; then
   JCMD="env -u JAVA_TOOL_OPTIONS jcmd"
@@ -244,5 +287,46 @@ CORE_JAR=$(echo "$FORK"/core/build/libs/core-*.jar)
 (cd "$OUT" && unzip -o -q -j "$CORE_JAR" org/teavm/backend/wasm/wasm-gc-runtime.js)
 cp "$HERE/run/run-gc.js" "$OUT/"
 # the late host (C2 3a) beside the image, for runners that link late modules
-[ "${LATE:-1}" = 1 ] && cp "$HERE/late/host/late-host.mjs" "$OUT/"
+{ [ "${LATE:-1}" = 1 ] || [ "${LATE_PARTS:-0}" != 0 ]; } && cp "$HERE/late/host/late-host.mjs" "$OUT/"
+if [ -n "${LATE_EXCLUDE:-}" ] && [ -f "$LATE_EXCLUDE" ]; then cp "$LATE_EXCLUDE" "$OUT/late-exclude.txt"; fi
 say "done: $OUT/classes.wasm ($(stat -c %s "$OUT/classes.wasm") bytes); run: node $OUT/run-gc.js $OUT/classes.wasm"
+# AOT late partitions (K=LATE_PARTS) from LATE_AOT_CLASSES (default: $WORK/c/app)
+if [ "${LATE_PARTS:-0}" != 0 ]; then
+  K=$LATE_PARTS; CLS=${LATE_AOT_CLASSES:-$WORK/c/app}
+  say "AOT late partitions K=$K from $CLS"
+  # contract indices: late-host against the just-emitted core.
+  # build.sh runs under set -u; callers (including base-compare.sh before
+  # it exported NODE) may not pass NODE in the environment.
+  if [ -z "${NODE:-}" ]; then
+    NODE=node
+    if node --experimental-wasm-exnref -e 1 2>/dev/null; then
+      NODE="node --experimental-wasm-exnref"
+    fi
+  fi
+  OBJ_THR=$($NODE "$HERE/late/host/contract-idx.mjs" "$OUT/classes.wasm")
+  export OBJ_IDX=${OBJ_THR%% *}; export THR_IDX=${OBJ_THR##* }
+  export TEAVM_CP="${TEAVM_CP:-$CP}"
+  # Only the excluded classes belong in late modules. Passing all of
+  # $WORK/c/app would also late-compile the keep-set (entry, __init,
+  # spike.late.Hosts$I* pool) and fight the core.
+  AOT_CLS=$OUT/late-aot-classes
+  rm -rf "$AOT_CLS" && mkdir -p "$AOT_CLS"
+  EXCL=${LATE_EXCLUDE:-$OUT/late-exclude.txt}
+  if [ -s "$EXCL" ]; then
+    while IFS= read -r name; do
+      [ -z "$name" ] && continue
+      rel=${name//./\/}.class
+      if [ -f "$CLS/$rel" ]; then
+        mkdir -p "$AOT_CLS/$(dirname "$rel")"
+        cp -l "$CLS/$rel" "$AOT_CLS/$rel" 2>/dev/null || cp "$CLS/$rel" "$AOT_CLS/$rel"
+      fi
+    done < "$EXCL"
+  else
+    say "BUILD-INCOMPLETE: LATE_EXCLUDE missing or empty; refusing to AOT all of $CLS"
+    exit 3
+  fi
+  say "AOT late class set: $(find "$AOT_CLS" -name '*.class' | wc -l) files from $EXCL"
+  bash "$HERE/late/jobs/aot-partitions.sh" "$OUT/classes.wasm" "$AOT_CLS" "$OUT" "$K" || {
+    say "AOT late partitions failed"; exit 3;
+  }
+fi

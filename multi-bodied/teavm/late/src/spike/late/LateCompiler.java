@@ -398,7 +398,18 @@ final class LateCompiler implements Opcodes {
       ArrayList<TC> hs = new ArrayList<>();
       for (TC tc : m.tcs) if (s0 >= tc.si && s0 < tc.ei) hs.add(tc);
       depthBase = nBlocks - 1 - curBlock;
-      if (!hs.isEmpty()) { op(0x06); op(0x40); depthBase++; }  // try first: the reloaded stack lives inside its frame
+      if (!hs.isEmpty()) {
+        // Lower legacy try/catch to try_table (same shape as
+        // WasmBinaryRenderingVisitor) so stock wasmtime 50 can compile
+        // late modules. V8 traps on a ref-typed try_table block type;
+        // the table itself is empty and $handler carries the exception.
+        op(0x02); op(0x40);                 // block $after
+        op(0x02); op(0x63); s(Late.objIdx); // block $handler (ex)
+        op(0x1f); op(0x40);                 // try_table, empty type
+        u(1);                               // one catch
+        op(0x00); u(0); u(0);               // catch $javaException -> $handler
+        depthBase += 3;                     // $after + $handler + try_table
+      }
       // an uninitialized `new` (KU) has no Wasm value until its <init>: it crosses blocks as a marker only
       for (int p = 0; p < st.n; p++) { if (st.k[p] != KU) lget(spill(p, st.k[p])); }
       boolean fall = true;
@@ -410,10 +421,13 @@ final class LateCompiler implements Opcodes {
       }
       if (fall) { spillAll(st); if (b + 1 < nb && order[b + 1] != curBlock + 1) throw refuse("internal: fallthrough order"); }
       if (!hs.isEmpty()) {
-        op(0x07); u(0);                       // catch $javaException
+        if (fall) { op(0x0c); u(2); }         // br $after when the body falls through
+        op(0x0b);                             // end try_table
+        op(0x00);                             // unreachable (exception path taken by catch)
+        op(0x0b);                             // end $handler; exception on the stack
         int exc = tmp(KO);
         lset(exc);
-        int d = depthBase;                    // inside catch: the try label is depth 0
+        int d = depthBase - 2;                // catch lives in $after only
         for (TC tc : hs) {
           if (tc.type == null || tc.type.equals("java/lang/Throwable")) {
             lget(exc); lset(spill(0, KO)); jump(order[blockOf[tc.hi]], d);
@@ -425,7 +439,7 @@ final class LateCompiler implements Opcodes {
           }
         }
         lget(exc); call(imp("lr_thr")); op(0x00);
-        op(0x0b);                             // end try
+        op(0x0b);                             // end $after
       }
     }
     op(0x0b);                                 // end loop

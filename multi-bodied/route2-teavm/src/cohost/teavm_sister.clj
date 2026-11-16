@@ -74,16 +74,16 @@
 
 (def invoke-set-packages
   "Tier-1 named packages (exact package match; $-inner classes
-   ride their outer class's package). Lane G's census-priced set:
-   17 packages, 687 consulted classes / 6,526 methods / 895 ctors
-   on the widening programme."
+   ride their outer class's package). Must match
+   OpenReflectionSupplier.NAMED_PACKAGES (REFLECT-CENSUS). java.time*
+   dropped (unused in-image on the mini / U preflights / cohost
+   clojure sources); java.util.zip kept for eve.journal-file CRC32
+   and route2.body's reflective CRC32 probes."
   #{"java.lang" "java.lang.reflect" "java.lang.invoke"
     "java.lang.ref" "java.lang.annotation"
     "java.util" "java.util.concurrent" "java.util.concurrent.atomic"
     "java.util.concurrent.locks" "java.util.function" "java.util.zip"
-    "java.io" "java.math"
-    "java.time" "java.time.chrono" "java.time.temporal"
-    "java.time.format"})
+    "java.io" "java.math"})
 
 (def invoke-set-classes
   "The supplier's CLJ_DATA clause: the clojure.lang data classes

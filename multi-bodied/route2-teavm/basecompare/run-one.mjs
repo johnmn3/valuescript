@@ -1,6 +1,6 @@
-// BASE bucket ladder: run ONE route2 worker (worker.mjs) over a
+// BASE bucket base-compare: run ONE route2 worker (worker.mjs) over a
 // fresh shared region memory and print its output. Used for the
-// Node side of rungs B and C, whose mains are not route2.body and
+// Node side of steps B and C, whose mains are not route2.body and
 // need no /body.edn (pass an empty body text).
 //
 //   node run-one.mjs <classes.wasm> <work-dir> [args...]
@@ -29,7 +29,7 @@ const done = new Promise((resolve) => {
   const w = new Worker(path.join(here, '..', 'worker.mjs'), {
     workerData: { wasm, runtime, memory, snap: work, args, here, bodyText: '' },
   });
-  const timer = setTimeout(() => { console.log('LADDER-TIMEOUT'); w.terminate(); resolve(3); }, 180000);
+  const timer = setTimeout(() => { console.log('BASE-COMPARE-TIMEOUT'); w.terminate(); resolve(3); }, 180000);
   let settled = false;
   const finish = (rc) => {
     if (settled) return;
@@ -45,7 +45,7 @@ const done = new Promise((resolve) => {
       if (m.text.includes('FAIL')) finish(1);
     }
   });
-  w.on('error', (e) => { console.log('LADDER-WORKER-ERROR ' + (e && e.message)); finish(1); });
+  w.on('error', (e) => { console.log('BASE-COMPARE-WORKER-ERROR ' + (e && e.message)); finish(1); });
   w.on('exit', (code) => finish(code === 0 ? 0 : 1));
 });
 process.exit(await done);

@@ -81,12 +81,12 @@ grep -q 'OUTLINE_PROP' "$BS" || { echo "PREFLIGHT-FAIL OUTLINE arm missing in bu
 # FORK_CP set by prep_fork
 mkdir -p $WORK/pre
 env -u JAVA_TOOL_OPTIONS javac -nowarn -encoding UTF-8 -d $WORK/pre -cp "$FORK_CP" \
-  $MB/route2-teavm/src/*.java $MB/route2-teavm/ladder/*.java > $WORK/pre.log 2>&1; PRERC=$?
+  $MB/route2-teavm/src/*.java $MB/route2-teavm/basecompare/*.java > $WORK/pre.log 2>&1; PRERC=$?
 echo "pre rc=$PRERC"
 [ "$PRERC" = 0 ] && [ -f $WORK/pre/Evj1.class ] || { echo "PREFLIGHT-FAIL pre compile (see $WORK/pre.log)"; exit 3; }
 echo "PRE classes: $(find $WORK/pre -name '*.class' | wc -l)"
 
-# ---------- Eve roots (base-ladder EVE_ROOT_NS verbatim, asserted) ----------
+# ---------- Eve roots (base-compare EVE_ROOT_NS verbatim, asserted) ----------
 EVE_ROOT_NS="
 src:eve/atom.cljc
 apps/network-atoms/src:eve/net/codec.cljc

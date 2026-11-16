@@ -1,8 +1,65 @@
 package spike;
+import org.teavm.interop.Import;
 import org.teavm.model.*;
 import org.teavm.model.emit.*;
 import org.teavm.vm.spi.*;
 public class StubPlugin implements TeaVMPlugin, ClassHolderTransformer {
+  // Classes on spike.late.exclude are dropped from the core image as
+  // compiled bodies: each method becomes an @Import(late, "x:class:name:desc")
+  // so the bridge census (already generated against those classes) stays
+  // exported, and the host binds the import to an AOT late module.
+  static final java.util.Set<String> LATE_EXCLUDE = loadExclude();
+  static int excludeHits;
+  static java.util.Set<String> loadExclude() {
+    String p = System.getProperty("spike.late.exclude");
+    java.util.Set<String> s = new java.util.HashSet<>();
+    if (p == null || p.isEmpty()) return s;
+    try (var r = new java.io.BufferedReader(new java.io.FileReader(p))) {
+      for (String line; (line = r.readLine()) != null; ) {
+        line = line.trim();
+        if (!line.isEmpty() && line.charAt(0) != '#') s.add(line);
+      }
+    } catch (java.io.IOException e) {
+      throw new RuntimeException("spike.late.exclude: cannot read " + p, e);
+    }
+    System.out.println("LATE-EXCLUDE file=" + p + " classes=" + s.size());
+    return s;
+  }
+  static void hollowToLateImport(ClassHolder cls, ClassHolderTransformerContext ctx) {
+    String n = cls.getName();
+    int k = 0;
+    // Prefer @Import so bodies leave the core. If TeaVM's native+Import
+    // lowering of a class is unsafe, SPIKE_LATE_EXCLUDE_STUBS=1 keeps a
+    // throwing stub body instead (still correct once those methods are
+    // not on the core call path; the AOT late module holds the real body).
+    boolean stubs = Boolean.getBoolean("spike.late.excludeStubs");
+    for (MethodHolder m : cls.getMethods()) {
+      if (stubs) {
+        ProgramEmitter pe = ProgramEmitter.create(m, ctx.getHierarchy());
+        if ("<init>".equals(m.getName())) { pe.exit(); }
+        else if ("<clinit>".equals(m.getName())) { pe.exit(); }
+        else {
+          pe.construct(UnsupportedOperationException.class,
+              pe.constant("late-excluded " + n + "." + m.getName())).raise();
+        }
+      } else {
+        // a class can reach transformClass more than once (measured: eve.vec's classes, 'Annotation of type
+        // org.teavm.interop.Import is already there'): a method already hollowed keeps its import
+        if (m.getAnnotations().get(Import.class.getName()) != null) { k++; continue; }
+        m.setProgram(null);
+        m.getModifiers().add(ElementModifier.NATIVE);
+        m.getModifiers().remove(ElementModifier.ABSTRACT);
+        var ann = new AnnotationHolder(Import.class.getName());
+        ann.getValues().put("module", new AnnotationValue("late"));
+        ann.getValues().put("name", new AnnotationValue("x:" + n + ":" + m.getName() + ":" + m.getDescriptor()));
+        m.getAnnotations().add(ann);
+      }
+      k++;
+    }
+    excludeHits++;
+    if (excludeHits <= 5 || (excludeHits % 50) == 0)
+      System.out.println("LATE-EXCLUDE-HOLLOW " + n + " methods=" + k + " total-classes=" + excludeHits + (stubs ? " stubs" : " imports"));
+  }
   public void install(TeaVMHost host) {
     host.add(this);
     // pin17: per-run-time-fn Class objects (a ClassInfo + vtable copy per fn class); see FnClassIntrinsics
@@ -11,6 +68,7 @@ public class StubPlugin implements TeaVMPlugin, ClassHolderTransformer {
   }
   public void transformClass(ClassHolder cls, ClassHolderTransformerContext ctx) {
     String n = cls.getName();
+    if (LATE_EXCLUDE.contains(n)) { hollowToLateImport(cls, ctx); return; }
     if (n.startsWith("clojure.inspector$") || n.startsWith("clojure.java.browse_ui$")
         || n.startsWith("clojure.java.browse$") || n.startsWith("clojure.repl$set_break_handler_BANG_")) {
       // Floor round 3 (2026-11-13): RETENTION CUT, replacing the

@@ -1,10 +1,10 @@
 import java.nio.charset.StandardCharsets;
 
-/** EVJ1 byte-path probe (BASE bucket ladder, rung B). Exercises the
+/** EVJ1 byte-path probe (BASE bucket base-compare, step B). Exercises the
  *  eve.journal host imports directly: positional writes, a positional
  *  REWRITE of already-written bytes, size, read-back.
  *
- *  Correct positional semantics: SIZE=64 BAD=0 SUM=2672.
+ *  Correct positional semantics: SIZE=64 BAD=0 SUM=2656.
  *  Append-forced semantics (an 'a+' fd on POSIX): the four rewrite
  *  bytes land at the end instead: SIZE=68 BAD=4. The two hosts are
  *  told apart by these three numbers alone. */

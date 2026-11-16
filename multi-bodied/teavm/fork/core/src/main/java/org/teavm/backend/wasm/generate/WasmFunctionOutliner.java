@@ -46,6 +46,12 @@ import org.teavm.backend.wasm.model.expression.WasmGetGlobal;
 import org.teavm.backend.wasm.model.expression.WasmGetLocal;
 import org.teavm.backend.wasm.model.expression.WasmIndirectCall;
 import org.teavm.backend.wasm.model.expression.WasmInt32Constant;
+import org.teavm.backend.wasm.model.expression.WasmArrayNewDefault;
+import org.teavm.backend.wasm.model.expression.WasmArraySet;
+import org.teavm.backend.wasm.model.expression.WasmArrayNewFixed;
+import org.teavm.backend.wasm.model.expression.WasmStructNew;
+import org.teavm.backend.wasm.model.expression.WasmStructSet;
+import org.teavm.backend.wasm.model.expression.WasmStructNewDefault;
 import org.teavm.backend.wasm.model.expression.WasmInt64Constant;
 import org.teavm.backend.wasm.model.expression.WasmIntBinary;
 import org.teavm.backend.wasm.model.expression.WasmIntBinaryOperation;
@@ -95,10 +101,23 @@ import org.teavm.backend.wasm.render.WasmSignature;
 public final class WasmFunctionOutliner {
     /** Node budget per function after outlining. Calibration from the wall
      *  function: 52,230 nodes rendered to 156,060 bytes (~3 bytes/node), so
-     *  12,000 nodes lands at roughly 36–48 KB of real body. Overridable via
-     *  teavm.wasm.outlineBudget (the miniature forces segmentation on
-     *  functions that fit unsegmented, for a segmented-vs-control pair). */
+     *  12,000 nodes lands at roughly 36–48 KB of real body, under the 64 KiB
+     *  limit. That size-only budget still packed ~2,800 {@code struct.new}
+     *  operations into one chunk (76 such 0-local 20 KiB+ functions on the
+     *  8.5 MB image, each ~11,425 ops, just under RANGE_CAP). Cranelift's
+     *  inline-alloc lowering of one of those chunks peaked at about 1.5 GiB
+     *  of compile-function temps (regalloc2 LiveRange / VRegs / MInst) on
+     *  top of the module's compiled output, for a 4,358 MB RSS peak.
+     *  Overridable via teavm.wasm.outlineBudget. */
     static final int BUDGET_NODES = Integer.getInteger("teavm.wasm.outlineBudget", 12_000);
+    /** Extra estimate weight per GC allocation ({@code struct.new},
+     *  {@code struct.new_default}, {@code array.new_*}). A weight of 20
+     *  makes a 2,800-alloc chunk look like ~67k nodes, so the 12,000-node
+     *  budget splits it into about six fragments of ~500 allocs. That is
+     *  the compile-memory lever: engines lower each alloc into a large IR
+     *  sequence, and regalloc is super-linear in that size. Overridable
+     *  via teavm.wasm.outlineAllocWeight. */
+    static final int ALLOC_WEIGHT = Integer.getInteger("teavm.wasm.outlineAllocWeight", 20);
     /** Ranges are capped below the budget by the scaffold/writeback overhead
      *  an outlined function adds, so an outlined function lands under budget
      *  itself instead of being re-segmented level by level. */
@@ -109,6 +128,24 @@ public final class WasmFunctionOutliner {
     /** Test scope: only functions whose name contains this (and their segments) are outlined,
      *  so a miniature can force segmentation of one function at a small budget. */
     private static final String ONLY = System.getProperty("teavm.wasm.outlineOnly");
+    /** Per-function split cap. The previous 1,000 hard stop left alloc-heavy
+     *  parents (initReflection at ALLOC_WEIGHT=20: ~907k estimated nodes)
+     *  still at ~197k after 1,000 successful splits, so the leftover was
+     *  emitted over budget. Keep splitting while the estimate shrinks.
+     *  Overridable via teavm.wasm.outlineMaxSplits. */
+    static final int MAX_SPLITS = Integer.getInteger("teavm.wasm.outlineMaxSplits", 20_000);
+    /** Fill helpers take the instance plus at most this many parent locals.
+     *  An unbounded crossing list produced a function type / call that
+     *  wasmtime 50 rejected ("function params size is out of bounds"). */
+    static final int MAX_FILL_EXTRA_PARAMS = 16;
+    /** Range-outlined helpers take at most this many crossing locals as
+     *  params. pickRange used to grab the largest node-legal window, which
+     *  pulled thousands of distinct locals into one type (measured: 3,578
+     *  params) and wasmtime 50 rejected anything over
+     *  MAX_WASM_FUNCTION_PARAMS (1,000). High arity also inflates stack
+     *  maps on every backend, so the cap sits far below that hard limit.
+     *  Overridable via teavm.wasm.outlineMaxParams. */
+    static final int MAX_OUTLINE_PARAMS = Integer.getInteger("teavm.wasm.outlineMaxParams", 16);
 
     private final WasmModule module;
     private final WasmFunctionTypes functionTypes;
@@ -164,11 +201,15 @@ public final class WasmFunctionOutliner {
             skippedCount++;
             return;
         }
+        if (estimateList(function.getBody()) > BUDGET_NODES) {
+            flattenOversized(function, work);
+        }
         var rejected = Collections.newSetFromMap(new IdentityHashMap<WasmExpression, Boolean>());
         var guard = 0;
         var failures = 0;
         var made = 0;
-        while (estimateList(function.getBody()) > BUDGET_NODES && guard++ < 1000) {
+        while (estimateList(function.getBody()) > BUDGET_NODES && guard++ < MAX_SPLITS) {
+            var before = estimateList(function.getBody());
             var range = pickRange(function, rejected);
             if (range == null) {
                 break;
@@ -188,10 +229,22 @@ public final class WasmFunctionOutliner {
                 }
             } else {
                 made++;
+                // A successful outline that does not shrink the parent is
+                // usually a writeback-heavy range (the call arity and
+                // writeback tail replace what was removed). Keep going
+                // only while the estimate shrinks; otherwise stop before
+                // the parent grows (measured: continuing produced 190 KB
+                // leftovers).
+                if (estimateList(function.getBody()) >= before) {
+                    break;
+                }
             }
         }
         if (estimateList(function.getBody()) > BUDGET_NODES) {
             skippedCount++;
+            System.out.println("OUTLINER: leftover " + function.getName()
+                    + " bodyElems=" + function.getBody().size()
+                    + " nodes=" + estimateList(function.getBody()));
         }
         System.out.println("OUTLINER: fn " + function.getName() + " outlined=" + made
                 + " failed=" + failures + " nodes=" + estimateList(function.getBody()));
@@ -223,6 +276,364 @@ public final class WasmFunctionOutliner {
             this.list = list;
             this.finalUsable = finalUsable;
         }
+    }
+
+
+    // ----- flatten oversized alloc trees ------------------------------------
+
+    /**
+     * Alloc-heavy {@code struct.new} trees sit in a single value expression
+     * (often a {@code struct.set} value), so the range picker cannot carve
+     * them. Hoisting initializers into parent locals makes range-outlining
+     * those locals emit a giant writeback tail / high-arity call and the
+     * parent does not shrink. Instead: {@code struct.new_default}, then
+     * void fill helpers that {@code struct.set} a budget-sized slice of
+     * fields on the instance. The parent is a default-new plus a few calls;
+     * each fill helper holds about one RANGE_CAP of allocs and is queued
+     * for further flattening if a single field is still oversized.
+     */
+    private void flattenOversized(WasmFunction function, ArrayDeque<WasmFunction> work) {
+        var guard = 0;
+        var hoists = 0;
+        while (estimateList(function.getBody()) > BUDGET_NODES && guard++ < 256) {
+            var progressed = false;
+            for (var info : collectLists(function)) {
+                var n = flattenList(function, info.list, work);
+                if (n > 0) {
+                    hoists += n;
+                    progressed = true;
+                    break;
+                }
+            }
+            if (!progressed) {
+                break;
+            }
+        }
+        if (hoists > 0) {
+            System.out.println("OUTLINER: flattened " + function.getName()
+                    + " hoists=" + hoists + " nodes=" + estimateList(function.getBody()));
+        }
+    }
+
+    private int flattenList(WasmFunction function, List<WasmExpression> list,
+            ArrayDeque<WasmFunction> work) {
+        for (var i = 0; i < list.size(); i++) {
+            var stmt = list.get(i);
+            WasmType valueType = null;
+            WasmExpression oldValue = null;
+            if (stmt instanceof WasmStructSet) {
+                var set = (WasmStructSet) stmt;
+                if (estimate(set.getValue()) > RANGE_CAP_NODES) {
+                    valueType = set.getType().getFields().get(set.getFieldIndex()).getUnpackedType();
+                    oldValue = set.getValue();
+                    var before = list.size();
+                    set.setValue(flattenOrHoist(function, list, i, oldValue, valueType, work));
+                    if (set.getValue() != oldValue || list.size() != before) {
+                        return 1;
+                    }
+                }
+            } else if (stmt instanceof WasmSetLocal) {
+                var set = (WasmSetLocal) stmt;
+                if (estimate(set.getValue()) > RANGE_CAP_NODES) {
+                    oldValue = set.getValue();
+                    var before = list.size();
+                    set.setValue(flattenOrHoist(function, list, i, oldValue,
+                            set.getLocal().getType(), work));
+                    if (set.getValue() != oldValue || list.size() != before) {
+                        return 1;
+                    }
+                }
+            } else if (stmt instanceof WasmSetGlobal) {
+                var set = (WasmSetGlobal) stmt;
+                if (estimate(set.getValue()) > RANGE_CAP_NODES) {
+                    oldValue = set.getValue();
+                    var before = list.size();
+                    set.setValue(flattenOrHoist(function, list, i, oldValue,
+                            set.getGlobal().getType(), work));
+                    if (set.getValue() != oldValue || list.size() != before) {
+                        return 1;
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+
+    private WasmExpression flattenOrHoist(WasmFunction function, List<WasmExpression> list,
+            int at, WasmExpression expr, WasmType type, ArrayDeque<WasmFunction> work) {
+        var inner = expr;
+        while (inner instanceof WasmCast) {
+            inner = ((WasmCast) inner).getValue();
+        }
+        if (inner instanceof WasmStructNew && estimate(inner) > RANGE_CAP_NODES) {
+            var flat = emitFillChunks(function, list, at, (WasmStructNew) inner, work);
+            return rewriteInner(expr, inner, flat);
+        }
+        if (inner instanceof WasmArrayNewFixed && estimate(inner) > RANGE_CAP_NODES) {
+            var flat = emitArrayFillChunks(function, list, at, (WasmArrayNewFixed) inner, work);
+            return rewriteInner(expr, inner, flat);
+        }
+        // Do not wrap a non-splittable value in another local.set: that
+        // loops (SetLocal of the same tree, hoisted again) until the flatten
+        // guard (measured: 10,000 no-ops on a fill helper).
+        return expr;
+    }
+
+    private static WasmExpression rewriteInner(WasmExpression root, WasmExpression inner,
+            WasmExpression replacement) {
+        if (root == inner) {
+            return replacement;
+        }
+        if (root instanceof WasmCast) {
+            var cast = (WasmCast) root;
+            cast.setValue(rewriteInner(cast.getValue(), inner, replacement));
+            return cast;
+        }
+        return root;
+    }
+
+    private WasmExpression emitFillChunks(WasmFunction function, List<WasmExpression> list,
+            int at, WasmStructNew sn, ArrayDeque<WasmFunction> work) {
+        var structType = sn.getType();
+        var instanceLocal = new WasmLocal(structType.getReference());
+        function.add(instanceLocal);
+        var inserted = 0;
+        list.add(at + inserted++, new WasmSetLocal(instanceLocal, new WasmStructNewDefault(structType)));
+        var inits = sn.getInitializers();
+        var i = 0;
+        while (i < inits.size()) {
+            var crossing = collectGetLocals(inits.get(i));
+            if (crossing.size() > MAX_FILL_EXTRA_PARAMS) {
+                list.add(at + inserted++, new WasmStructSet(structType,
+                        new WasmGetLocal(instanceLocal), i, inits.get(i)));
+                i++;
+                continue;
+            }
+            var start = i;
+            var est = estimate(inits.get(i));
+            var acc = new LinkedHashSet<>(crossing);
+            i++;
+            while (i < inits.size()) {
+                var extra = collectGetLocals(inits.get(i));
+                var merged = new LinkedHashSet<>(acc);
+                merged.addAll(extra);
+                if (merged.size() > MAX_FILL_EXTRA_PARAMS) {
+                    break;
+                }
+                var n = estimate(inits.get(i));
+                if (est > 0 && est + n > RANGE_CAP_NODES) {
+                    break;
+                }
+                acc = merged;
+                est += n;
+                i++;
+            }
+            var fill = makeFillFunction(function, structType, inits, start, i);
+            module.functions.add(fill);
+            work.add(fill);
+            var call = new WasmCall(fill, new WasmGetLocal(instanceLocal));
+            for (var extra : fillParamsTail(fill)) {
+                call.getArguments().add(new WasmGetLocal(extra));
+            }
+            list.add(at + inserted++, call);
+        }
+        return new WasmGetLocal(instanceLocal);
+    }
+
+    /** Locals of the parent that a fill helper receives as parameters after
+     *  the instance; stored as the helper's own param locals, whose names
+     *  are the parent local names. The call site must pass the parent
+     *  locals themselves. We keep that map on the helper via param names
+     *  matching... actually we stash it in a side list returned from
+     *  makeFillFunction through the helper's remaining param slots using
+     *  a convention: fill.params[1..] correspond 1:1 with the crossing
+     *  parent locals, recorded in fillCrossing. */
+    private final IdentityHashMap<WasmFunction, List<WasmLocal>> fillCrossing = new IdentityHashMap<>();
+
+    private List<WasmLocal> fillParamsTail(WasmFunction fill) {
+        var xs = fillCrossing.get(fill);
+        return xs != null ? xs : List.of();
+    }
+
+    private static java.util.LinkedHashSet<WasmGetLocal> collectGetLocals(WasmExpression expr) {
+        var found = new java.util.LinkedHashSet<WasmGetLocal>();
+        class Walk extends WasmDefaultExpressionVisitor {
+            @Override public void visit(WasmGetLocal e) { found.add(e); }
+        }
+        expr.acceptVisitor(new Walk());
+        return found;
+    }
+
+    private WasmFunction makeFillFunction(WasmFunction parent, org.teavm.backend.wasm.model.WasmStructure structType,
+            List<WasmExpression> inits, int start, int end) {
+        var crossing = new ArrayList<WasmLocal>();
+        var seen = Collections.newSetFromMap(new IdentityHashMap<WasmLocal, Boolean>());
+        var reader = new WasmDefaultExpressionVisitor() {
+            @Override
+            public void visit(WasmGetLocal expression) {
+                if (seen.add(expression.getLocal())) {
+                    crossing.add(expression.getLocal());
+                }
+                super.visit(expression);
+            }
+        };
+        for (var j = start; j < end; j++) {
+            inits.get(j).acceptVisitor(reader);
+        }
+        var paramTypes = new ArrayList<WasmType>();
+        paramTypes.add(structType.getReference());
+        for (var local : crossing) {
+            paramTypes.add(local.getType());
+        }
+        var type = functionTypes.get(new WasmSignature(List.of(), paramTypes));
+        var fill = new WasmFunction(type);
+        fill.setName(parent.getName() + "$fill" + siteCounter++);
+        var instParam = new WasmLocal(structType.getReference(), "$inst");
+        fill.add(instParam);
+        var remap = new IdentityHashMap<WasmLocal, WasmLocal>();
+        for (var local : crossing) {
+            var param = new WasmLocal(local.getType(), local.getName());
+            fill.add(param);
+            remap.put(local, param);
+        }
+        var remapper = new WasmDefaultExpressionVisitor() {
+            @Override
+            public void visit(WasmGetLocal expression) {
+                var mapped = remap.get(expression.getLocal());
+                if (mapped != null) {
+                    expression.setLocal(mapped);
+                }
+                super.visit(expression);
+            }
+
+            @Override
+            public void visit(WasmSetLocal expression) {
+                var mapped = remap.get(expression.getLocal());
+                if (mapped != null) {
+                    expression.setLocal(mapped);
+                }
+                super.visit(expression);
+            }
+        };
+        for (var j = start; j < end; j++) {
+            var init = inits.get(j);
+            init.acceptVisitor(remapper);
+            fill.getBody().add(new WasmStructSet(structType, new WasmGetLocal(instParam), j, init));
+        }
+        fillCrossing.put(fill, crossing);
+        return fill;
+    }
+
+
+    private WasmExpression emitArrayFillChunks(WasmFunction function, List<WasmExpression> list,
+            int at, WasmArrayNewFixed an, ArrayDeque<WasmFunction> work) {
+        var arrayType = an.getType();
+        var elems = an.getElements();
+        var instanceLocal = new WasmLocal(arrayType.getReference());
+        function.add(instanceLocal);
+        var inserted = 0;
+        list.add(at + inserted++, new WasmSetLocal(instanceLocal,
+                new WasmArrayNewDefault(arrayType, new WasmInt32Constant(elems.size()))));
+        var i = 0;
+        while (i < elems.size()) {
+            var crossing = collectGetLocals(elems.get(i));
+            if (crossing.size() > MAX_FILL_EXTRA_PARAMS) {
+                list.add(at + inserted++, new WasmArraySet(arrayType,
+                        new WasmGetLocal(instanceLocal), new WasmInt32Constant(i), elems.get(i)));
+                i++;
+                continue;
+            }
+            var start = i;
+            var est = estimate(elems.get(i));
+            var acc = new LinkedHashSet<>(crossing);
+            i++;
+            while (i < elems.size()) {
+                var extra = collectGetLocals(elems.get(i));
+                var merged = new LinkedHashSet<>(acc);
+                merged.addAll(extra);
+                if (merged.size() > MAX_FILL_EXTRA_PARAMS) {
+                    break;
+                }
+                var n = estimate(elems.get(i));
+                if (est > 0 && est + n > RANGE_CAP_NODES) {
+                    break;
+                }
+                acc = merged;
+                est += n;
+                i++;
+            }
+            var fill = makeArrayFillFunction(function, arrayType, elems, start, i);
+            module.functions.add(fill);
+            work.add(fill);
+            var call = new WasmCall(fill, new WasmGetLocal(instanceLocal));
+            for (var extra : fillParamsTail(fill)) {
+                call.getArguments().add(new WasmGetLocal(extra));
+            }
+            list.add(at + inserted++, call);
+        }
+        return new WasmGetLocal(instanceLocal);
+    }
+
+    private WasmFunction makeArrayFillFunction(WasmFunction parent,
+            org.teavm.backend.wasm.model.WasmArray arrayType,
+            List<WasmExpression> elems, int start, int end) {
+        var crossing = new ArrayList<WasmLocal>();
+        var seen = Collections.newSetFromMap(new IdentityHashMap<WasmLocal, Boolean>());
+        var reader = new WasmDefaultExpressionVisitor() {
+            @Override
+            public void visit(WasmGetLocal expression) {
+                if (seen.add(expression.getLocal())) {
+                    crossing.add(expression.getLocal());
+                }
+                super.visit(expression);
+            }
+        };
+        for (var j = start; j < end; j++) {
+            elems.get(j).acceptVisitor(reader);
+        }
+        var paramTypes = new ArrayList<WasmType>();
+        paramTypes.add(arrayType.getReference());
+        for (var local : crossing) {
+            paramTypes.add(local.getType());
+        }
+        var type = functionTypes.get(new WasmSignature(List.of(), paramTypes));
+        var fill = new WasmFunction(type);
+        fill.setName(parent.getName() + "$afill" + siteCounter++);
+        var instParam = new WasmLocal(arrayType.getReference(), "$inst");
+        fill.add(instParam);
+        var remap = new IdentityHashMap<WasmLocal, WasmLocal>();
+        for (var local : crossing) {
+            var param = new WasmLocal(local.getType(), local.getName());
+            fill.add(param);
+            remap.put(local, param);
+        }
+        var remapper = new WasmDefaultExpressionVisitor() {
+            @Override
+            public void visit(WasmGetLocal expression) {
+                var mapped = remap.get(expression.getLocal());
+                if (mapped != null) {
+                    expression.setLocal(mapped);
+                }
+                super.visit(expression);
+            }
+
+            @Override
+            public void visit(WasmSetLocal expression) {
+                var mapped = remap.get(expression.getLocal());
+                if (mapped != null) {
+                    expression.setLocal(mapped);
+                }
+                super.visit(expression);
+            }
+        };
+        for (var j = start; j < end; j++) {
+            var el = elems.get(j);
+            el.acceptVisitor(remapper);
+            fill.getBody().add(new WasmArraySet(arrayType, new WasmGetLocal(instParam),
+                    new WasmInt32Constant(j), el));
+        }
+        fillCrossing.put(fill, crossing);
+        return fill;
     }
 
     private Range pickRange(WasmFunction function, Set<WasmExpression> rejected) {
@@ -259,6 +670,7 @@ public final class WasmFunctionOutliner {
             var elemNodes = new int[limit];
             var elemExits = new int[limit];
             var elemWrites = new ArrayList<Set<WasmLocal>>(limit);
+            var elemReads = new ArrayList<Set<WasmLocal>>(limit);
             for (var i = 0; i < limit; i++) {
                 var size = sizes.get(list.get(i));
                 if (size == null) {
@@ -270,29 +682,46 @@ public final class WasmFunctionOutliner {
                 elemExits[i] = size[1];
                 if (size[0] + 2 * size[1] + 64 > RANGE_CAP_NODES) {
                     elemWrites.add(Collections.emptySet());
+                    elemReads.add(Collections.emptySet());
                 } else {
                     var counter = new CountingVisitor();
                     list.get(i).acceptVisitor(counter);
                     elemWrites.add(counter.writes);
+                    elemReads.add(counter.reads);
                 }
             }
             var from = 0;
             var sumNodes = 0;
             var sumExits = 0;
             var writeRefs = new java.util.HashMap<WasmLocal, Integer>();
+            var crossingRefs = new java.util.HashMap<WasmLocal, Integer>();
             for (var to = 0; to < limit; to++) {
                 sumNodes += elemNodes[to];
                 sumExits += elemExits[to];
                 for (var local : elemWrites.get(to)) {
                     writeRefs.merge(local, 1, Integer::sum);
                 }
-                while (from <= to && sumNodes + 2 * sumExits + 2 * writeRefs.size() + 64
-                        > RANGE_CAP_NODES) {
+                var entering = new java.util.LinkedHashSet<WasmLocal>();
+                entering.addAll(elemWrites.get(to));
+                entering.addAll(elemReads.get(to));
+                for (var local : entering) {
+                    crossingRefs.merge(local, 1, Integer::sum);
+                }
+                while (from <= to && (sumNodes + 2 * sumExits + 2 * writeRefs.size() + 64
+                        > RANGE_CAP_NODES || crossingRefs.size() > MAX_OUTLINE_PARAMS)) {
                     sumNodes -= elemNodes[from];
                     sumExits -= elemExits[from];
                     for (var local : elemWrites.get(from)) {
                         if (writeRefs.merge(local, -1, Integer::sum) == 0) {
                             writeRefs.remove(local);
+                        }
+                    }
+                    var leaving = new java.util.LinkedHashSet<WasmLocal>();
+                    leaving.addAll(elemWrites.get(from));
+                    leaving.addAll(elemReads.get(from));
+                    for (var local : leaving) {
+                        if (crossingRefs.merge(local, -1, Integer::sum) == 0) {
+                            crossingRefs.remove(local);
                         }
                     }
                     from++;
@@ -753,9 +1182,10 @@ public final class WasmFunctionOutliner {
                 crossing.add(local);
             }
         }
-        // A wasm function takes at most 1,000 params in V8; far below that a range is all
-        // plumbing (params in, globals out), so refuse it and let a smaller range win.
-        if (crossing.size() > MAX_CROSSING) {
+        // A range whose crossing locals exceed the cap is all plumbing (params in, globals out): refuse it and
+        // let a smaller range win. The cap is the wasmtime line's (MAX_OUTLINE_PARAMS: wasmtime 50 rejects a type
+        // over 1,000 params and high arity inflates stack maps), tighter than the 200 this line carried.
+        if (crossing.size() > MAX_OUTLINE_PARAMS) {
             return false;
         }
         relaxNonDefaultable(function, crossing);
@@ -1160,6 +1590,7 @@ public final class WasmFunctionOutliner {
         int count = 1;
         int exits;
         final Set<WasmLocal> writes = new LinkedHashSet<>();
+        final Set<WasmLocal> reads = new LinkedHashSet<>();
 
         @Override
         public void visitDefault(WasmExpression expression) {
@@ -1180,8 +1611,38 @@ public final class WasmFunctionOutliner {
         }
 
         @Override
+        public void visit(WasmGetLocal expression) {
+            reads.add(expression.getLocal());
+            super.visit(expression);
+        }
+
+        @Override
         public void visit(WasmSetLocal expression) {
             writes.add(expression.getLocal());
+            super.visit(expression);
+        }
+
+        @Override
+        public void visit(WasmStructNew expression) {
+            count += ALLOC_WEIGHT;
+            super.visit(expression);
+        }
+
+        @Override
+        public void visit(WasmStructNewDefault expression) {
+            count += ALLOC_WEIGHT;
+            super.visit(expression);
+        }
+
+        @Override
+        public void visit(WasmArrayNewDefault expression) {
+            count += ALLOC_WEIGHT;
+            super.visit(expression);
+        }
+
+        @Override
+        public void visit(WasmArrayNewFixed expression) {
+            count += ALLOC_WEIGHT;
             super.visit(expression);
         }
     }

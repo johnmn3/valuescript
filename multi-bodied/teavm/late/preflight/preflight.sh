@@ -31,7 +31,7 @@ if [ "$MODE" = repl ]; then
 else
   EVE=""; for r in src apps/network-atoms/src adapters/slab-io/protocol/src adapters/http/java/src adapters/http-server/jdk/src adapters/crypto/teavm/src adapters/crypto/portable/src adapters/core/clojure/src adapters/completion/clojure/src adapters/coll/jvm/src adapters/slab/heap/src adapters/region/teavm/src adapters/encoding/java/src adapters/int32/jvm/src adapters/codec/byte-array/src adapters/process/java/src adapters/thread/jvm/src adapters/types/jvm/src adapters/types/js/src adapters/journal-file/teavm/src; do EVE="$EVE:$REPO/eve/$r"; done
   SRC="$MB/route2-teavm:$MB/route2-teavm/src:$MB/src$EVE:$MB/route2-teavm/vendor"; XCP=$W/pre
-  javac -nowarn -encoding UTF-8 -d "$W/pre" -cp "$TVA" "$MB"/route2-teavm/src/*.java "$MB"/route2-teavm/ladder/*.java
+  javac -nowarn -encoding UTF-8 -d "$W/pre" -cp "$TVA" "$MB"/route2-teavm/src/*.java "$MB"/route2-teavm/basecompare/*.java
   java -Dclojure.compiler.direct-linking=true -Dclojure.spec.skip-macros=true -cp "$W/app:$W/pre:$SRC:$CLJ" clojure.main \
     -e "(binding [*compile-path* \"$W/app\"] (compile 'clojure.core.specs.alpha) (compile 'route2.body) (compile 'cohost.boot) (compile 'cohost.battery))" > /dev/null 2>&1
   RES=$W/cohost-res/clojure-1.12.0; mkdir -p "$RES"; (cd "$RES" && for j in $CLJJ $SPECS; do unzip -o -q "$j" 'clojure/*'; done)

@@ -51,13 +51,17 @@ if [ "$free_kb" -lt 4194304 ]; then
   exit 3
 fi
 
-API=${WASMTIME_CAPI:-/tmp/c1-tools/wasmtime-v50.0.1-collector-c-api}
-if ! grep -q wasmtime_config_collector_set "$API/include/wasmtime/config.h" 2>/dev/null; then
-  echo "refusing: the pinned wasmtime C API (v50.0.1 + collector patch, BASE-18) is not staged at $API." >&2
-  echo "Build it once: wasmtime v50.0.1 source + multi-bodied/teavm/host/wasmtime-c-api-collector.patch, cargo build --release -p wasmtime-c-api (the ladder script's CAPI section does exactly this). No stock release declares the collector knobs the host calls." >&2
+API=${WASMTIME_CAPI:-/tmp/c1-tools/wasmtime-v50.0.1-stock-c-api}
+if [ ! -f "$API/include/wasmtime/conf.h" ] || [ ! -f "$API/lib/libwasmtime.so" ]; then
+  echo "refusing: the stock wasmtime C API (v50.0.1 + --features gc-copying) is not staged at $API." >&2
+  echo "Build it once: stock wasmtime v50.0.1 source, cargo build --release -p wasmtime-c-api --features gc-copying (the base-compare script's CAPI section does exactly this). No in-tree wasmtime patches." >&2
   exit 3
 fi
-cc -O2 -I"$API/include" -o /tmp/wasmtime_host "$HERE/host/wasmtime_host.c" "$HERE/host/eve_region.c" \
+if grep -q wasmtime_config_collector_set "$API/include/wasmtime/config.h" 2>/dev/null; then
+  echo "refusing: $API still declares wasmtime_config_collector_set (a patched C API)." >&2
+  exit 3
+fi
+cc -O2 -I"$API/include" -o /tmp/wasmtime_host  "$HERE/host/wasmtime_host.c" "$HERE/host/eve_region.c" "$HERE/host/late_host.c" "$HERE/host/late_asm.c" \
   -L"$API/lib" -lwasmtime -lm -ldl -pthread
 export LD_LIBRARY_PATH="$API/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
