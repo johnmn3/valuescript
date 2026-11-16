@@ -315,5 +315,59 @@ runtime (`clobox` → `il_root` → `il_walk` → `il_call`), not a wasm-level i
   is boxed twice — `r.bf` then `vs.core/num-double` (`jit_wasm.vs:4405-4412`) — two blocks, except an integral value
   under 4,096 (`:18157-18166`).
 
-*(pending: §7 the clean per-operation table and batch 2b, §8 disassembly attributions and the fuel profile, §9 the
-ranked change list)*
+## 7. Where the instructions go — a fuel-sampling profile (measured here, Nov 16 2026, 12:23–12:29 AM ET)
+
+**The instrument.** wasmtime's fuel counts executed wasm instructions; a run given F units traps when they are spent
+and the trap's backtrace names the stack. `bin/fuelprof.py` finds a run's total fuel T by doubling and bisection, then
+runs the module at 32 fuel values spread evenly over 20 %–95 % of T and tallies which functions were on the stack.
+The linked module names its program functions but not the kernel's; `bin/kmap.py` names those by matching each
+unnamed body to `kernel.wasm`'s (exports by name, private functions by their place in the source file between two
+exported neighbours). It attributes INSTRUCTIONS, not nanoseconds: it is blind to cache misses and to what an atomic
+costs. 32 samples: a share near 50 % is ±9 points at one sigma, a share of 6 % is two samples. One loop a program,
+400,000 iterations (`t5/fs_*.vs`; `t5/batch4.named.log`; `tables/batch4-fuel-profile.md`).
+
+Share of samples with the function anywhere on the stack (shares overlap: a box made inside `num-add` counts for both):
+
+| on the stack | u16 helper | `nth` + boxed sum | float64 field + sum | `(:score m)` + sum | a real call with `(+ i 100000)` |
+|---|---:|---:|---:|---:|---:|
+| ns per iteration in that run | 1,519 | 1,636 | 1,565 | 6,069 | 1,251 |
+| fuel for the whole run | 4.3 G | 6.3 G | 6.0 G | 22.4 G | 4.8 G |
+| **`leg:r.sc` → `tally_scope_close` → `tally_scope_toss`** | **56 %** | **56 %** | **56 %** | 34 % | **69 %** |
+| … `tally_log_close` (the scope's log closed LOST) | 53 % | 28 % | 34 % | 12 % | 62 % |
+| … `tally_flush` | — | 22 % | 19 % | 6 % | — |
+| `free_block_off` (wherever called) | 41 % | 22 % | 25 % | 31 % | 47 % |
+| `alloc_block` (wherever called) | 16 % | 9 % | 16 % | 16 % | 22 % |
+| `leg:r.cy` → `tally_keep_set` (the carried boxed accumulator) | — | 19 % | 9 % | — | — |
+| `leg:runtime.box-i32` | 28 % | 12 % | — | — | 31 % |
+| the arithmetic rows (`num-add/2`, `num-mul/2`) | 16 % + 16 % | 3 % | 12 % | — | 12 % |
+| **the read itself** | `host.method-call-1` 6 %, `rt-map?` 6 % | `prog--nth--2` **12 %** | `rt-field` **22 %** (its box included) | `prog--get--2` 81 % | — |
+
+Every sample from 20 % to 95 % of T sat inside the loop, so the loop is at least three quarters of T: **at least 8,000
+wasm instructions an iteration for the u16 helper, 11,800 for `nth` + sum, 11,250 for the float64 field, 42,000 for the
+map read** — against about 20 for the same u16 read typed in the rung.
+
+What it says:
+
+- **In the three "read + sum" loops the read is 12–22 % of the work. More than half is the close of the iteration's
+  scope.** A number box is allocated; that makes the scope materialize its log; the recur's `r.sc` closes the log —
+  per noted block a descriptor lookup, two flag takes, a freeable test, then `free_block_off` — frees the log's own
+  128-byte chunk, and runs the flush.
+- **`free_block_off` is the single heaviest function: 22–47 % of all instructions, for two or three frees.** It is
+  deep rather than long: `tl_forget` → `tl_desc` → `region_in_foreign_run`; `free_block_off_dispatch` →
+  `region_foreign_p`, `page_of` twice, `read_class_idx`, `free_on_owned_page` → `page_no_queue` →
+  `bitmap_free_in_page_plain` → `read_bm_off` / `read_data_off` / `read_block_size`, `fl_push`; then
+  `track_free_bump` → `page_of` again (`alloc.vs:3343-3356`, `:3358-3420`, `:3647-3695`). The innermost frames of the
+  samples are these accessors — `read_block_size`-family 12–19 % of self samples, `tl_desc`, `tl_page_of_desc`,
+  `page_of`, `tl_col`. `tally.vs:255-262` records the same reading from a wasmtime guest profile of Oct 28 ("the cost
+  was the calls, not the arithmetic; wasmtime inlines nothing by default"), and §3's inliner column is its size here:
+  1.3–2× on every boxed row.
+- **A boxed accumulator costs a `tally_keep_set` and a flush every iteration** (19 % + 22 % of the `nth` loop): the
+  carry scope holds the new sum and drops the old one, which the next toss's flush frees.
+- **The map read is the one row where the read itself dominates** (81 %): two probes (`r.cp` 22 %, `r.g` 12 %), each
+  minting, hashing (`xxh3_128` 12 %) and freeing its key, inside three nested compiled frames of `vs.core`
+  (`prog--get--2` → `-c2-get3` → `prog-h-ident-key?`), each with a scope of its own.
+- The harness's own allocation tracking (`vs.memstat` laps are armed during the timed call) is two of 32 samples in the
+  boxes-only loop (`track_alloc_bump`, `track_set`). Phase 1's untracked reading of the helper row (1,072 ns) and this
+  harness's (1,067–1,079 ns) agree, so it does not move the table.
+
+*(pending: §8 the clean per-operation table and batch 2b, §9 the ranked change list)*
