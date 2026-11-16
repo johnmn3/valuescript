@@ -6,10 +6,16 @@
 #   pair7-ladder.sh build <tag> <vs-tree> <prog.vs>            compile + thread-transform with <vs-tree>'s pair
 #   pair7-ladder.sh run   <tag> <vs-tree> <data> <workers> [args...]
 #   pair7-ladder.sh ref   <data> <workers>                     cfast on the same file ($PAIR7_BENCH/cfast)
+# VL_HOST picks the mesh host of a `run` row (specs/fold-fix/hostcost/README.md): `python` (default) is
+# term/hosts/wasmtime/vs-mesh started with -S; `c` is term/hosts/c/vs-mesh, built once by term/hosts/c/build. The row
+# says which. The clock is bash's own $EPOCHREALTIME where bash has one (5+): the python3 read it replaces put an
+# interpreter's start, 8-12 ms, inside every row, cfast's included; bash 3.2 (macOS) still reads it through python3.
+# The row says which (clock=bash / clock=python), so rows timed either way are never compared unmarked.
 set -u -o pipefail
 D=${PAIR7_BENCH:?PAIR7_BENCH must name the bench dir}; BIN=$D/bin; RUNS=$D/runs; mkdir -p "$BIN" "$RUNS"
 ts(){ TZ=America/New_York date '+%I:%M:%S %p ET'; }
-now(){ python3 -c 'import time; print(time.time())'; }
+if [ -n "${EPOCHREALTIME:-}" ]; then CLOCK=bash; now(){ echo "$EPOCHREALTIME"; }
+else CLOCK=python; now(){ python3 -c 'import time; print(time.time())'; }; fi
 sha256(){ sha256sum 2>/dev/null || shasum -a 256; }
 ans_hash(){ grep -aE '^\{|^stations=' "$1" | sha256 | cut -d' ' -f1 | cut -c1-16; }
 load1(){ if [ -f /proc/loadavg ]; then cut -d' ' -f1 /proc/loadavg; else sysctl -n vm.loadavg | awk '{print $2}'; fi }
@@ -30,21 +36,26 @@ build)
 run)
   tag=$1; B=$2; data=$3; w=$4; shift 4
   name=$(basename "$data" .txt); row="$tag-$name-${w}w${VL_REP:+-r$VL_REP}"
+  case ${VL_HOST:-python} in
+    python) host=(python3 -S "$B/term/hosts/wasmtime/vs-mesh") ;;
+    c) host=("$B/term/hosts/c/vs-mesh"); [ -x "${host[0]}" ] || { echo "$(ts) ROW $row FAILED: no C host at ${host[0]} (run $B/term/hosts/c/build)"; exit 3; } ;;
+    *) echo "VL_HOST is python or c, not '${VL_HOST}'"; exit 2 ;;
+  esac
   a=$(now)
-  ( cd "$BIN" && env -i PATH="$PATH" HOME="$HOME" ${VL_ENV:-} timeout ${VL_RUN_CAP:-120} python3 "$B/term/hosts/wasmtime/vs-mesh" "$BIN/$tag.threads.wasm" --workers "$w" -- "$data" "$@" ) > "$RUNS/$row.out" 2> "$RUNS/$row.err"
+  ( cd "$BIN" && env -i PATH="$PATH" HOME="$HOME" ${VL_ENV:-} timeout ${VL_RUN_CAP:-120} "${host[@]}" "$BIN/$tag.threads.wasm" --workers "$w" -- "$data" "$@" ) > "$RUNS/$row.out" 2> "$RUNS/$row.err"
   rc=$?; wall=$(awk -v a="$a" -v b="$(now)" 'BEGIN{printf "%.3f", b-a}')
   rows=$(wc -l < "$data")
   h=$(ans_hash "$RUNS/$row.out"); trip=$(grep -ac 'RUN-TRIP' "$RUNS/$row.err" "$RUNS/$row.out" 2>/dev/null | awk -F: '{t+=$NF} END{print t+0}')
   if [ $rc != 0 ] || [ "$h" = e3b0c44298fc1c14 ] || [ "$trip" != 0 ]; then
     echo "$(ts) ROW $row FAILED rc=$rc hash=$h run-trips=$trip (no timing reported) wall=${wall}s"; tail -3 "$RUNS/$row.err" | cut -c1-300; exit 3
   fi
-  echo "$(ts) ROW $row wall=${wall}s ns/row=$(awk -v w="$wall" -v r="$rows" 'BEGIN{printf "%.0f", w*1e9/r}') rc=$rc hash=$(ans_hash "$RUNS/$row.out") load1=$(load1) | $(grep -am1 '^MAIN' "$RUNS/$row.out" | cut -c1-160)"
+  echo "$(ts) ROW $row wall=${wall}s ns/row=$(awk -v w="$wall" -v r="$rows" 'BEGIN{printf "%.0f", w*1e9/r}') rc=$rc hash=$(ans_hash "$RUNS/$row.out") load1=$(load1) host=${VL_HOST:-python} clock=$CLOCK | $(grep -am1 '^MAIN' "$RUNS/$row.out" | cut -c1-160)"
   [ $rc = 0 ] || tail -3 "$RUNS/$row.err" | cut -c1-300
   ;;
 ref)
   data=$1; w=$2; name=$(basename "$data" .txt); row="cfast-$name-${w}w"
   a=$(now); timeout 120 "$D/cfast" "$data" --workers "$w" > "$RUNS/$row.out" 2> "$RUNS/$row.err"; rc=$?
   wall=$(awk -v a="$a" -v b="$(now)" 'BEGIN{printf "%.3f", b-a}'); rows=$(wc -l < "$data")
-  echo "$(ts) ROW $row wall=${wall}s ns/row=$(awk -v w="$wall" -v r="$rows" 'BEGIN{printf "%.0f", w*1e9/r}') rc=$rc hash=$(ans_hash "$RUNS/$row.out") | $(cat "$RUNS/$row.err" | head -1)"
+  echo "$(ts) ROW $row wall=${wall}s ns/row=$(awk -v w="$wall" -v r="$rows" 'BEGIN{printf "%.0f", w*1e9/r}') rc=$rc hash=$(ans_hash "$RUNS/$row.out") clock=$CLOCK | $(cat "$RUNS/$row.err" | head -1)"
   ;;
 esac

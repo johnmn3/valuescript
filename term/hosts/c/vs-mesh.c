@@ -25,6 +25,12 @@
  * every time; VS_MESH_NO_CACHE=1 leaves the engine's cache off. VS_MESH_OPT, VS_MESH_PROFILER, VS_MESH_MMAP (the
  * eve-mmap doorbell's MAP-RANGE), VS_MESH_STATS, VS_MESH_TALLY_STATS, VS_MESH_ALLOC_TRACE and VS_MESH_TIMES are the
  * Python host's, with its lines.
+ *
+ * This host's own: VS_MESH_PROFILE=<file> samples every thread's wasm stack with the engine's guest profiler and
+ * writes main's profile to <file> and worker w's to <file>.w<w> (the Firefox profiler's JSON; vs/specs/fold-fix/
+ * hostcost/profile_top.py prints it by function, named through the program's .names). VS_MESH_PROFILE_US is the
+ * sampling interval in microseconds (default 100). A profiled run is compiled with the engine's epoch checks, so it
+ * keeps its own compiled form and runs a little slower than the run it describes.
  */
 #define _GNU_SOURCE
 #include <ctype.h>
@@ -59,6 +65,8 @@ typedef struct {
   wasmtime_store_t *store;
   wasmtime_context_t *ctx;
   wasmtime_instance_t inst;
+  wasmtime_guestprofiler_t *prof;   /* VS_MESH_PROFILE: this thread's samples */
+  double prof_cpu;                  /* its thread's CPU clock at the last sample; < 0 before the first */
 } inst_t;
 
 static wasm_engine_t *engine;
@@ -76,6 +84,8 @@ static double t_inst, t_run;
 static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cv = PTHREAD_COND_INITIALIZER;
 static int ended;                 /* workers that returned from vs_worker_loop cleanly */
+static const char *profile;       /* VS_MESH_PROFILE: where the profiles go; NULL when not asked */
+static long profile_us = 100;
 
 static double now(void) {
   struct timespec t;
@@ -232,6 +242,7 @@ static char *aot_path(const char *path, const struct stat *st) {
   who = fnv64(who, env_or("VS_MESH_OPT", ""));
   who = fnv64(who, "|");
   who = fnv64(who, env_or("VS_MESH_PROFILER", ""));
+  who = fnv64(who, profile ? "|epoch" : "");
   snprintf(buf, sizeof buf, "%lld:%lld:%lld:%lld:%lld", (long long)st->st_dev, (long long)st->st_ino,
            (long long)st->st_size, (long long)st->st_mtim.tv_sec * 1000000000LL + st->st_mtim.tv_nsec,
            (long long)st->st_ctim.tv_sec * 1000000000LL + st->st_ctim.tv_nsec);
@@ -293,6 +304,53 @@ static void aot_keep(const char *aot) {
   free(dir);
 }
 
+/* ── VS_MESH_PROFILE: the engine's guest profiler, a sample at every tick of the engine's epoch ─────── */
+static wasmtime_error_t *on_epoch(wasmtime_context_t *ctx, void *data, uint64_t *delta,
+                                  wasmtime_update_deadline_kind_t *kind) {
+  (void)ctx;
+  inst_t *I = data;
+  double c = thread_cpu();
+  wasmtime_guestprofiler_sample(I->prof, I->store, I->prof_cpu < 0 ? 0 : (uint64_t)((c - I->prof_cpu) * 1e9));
+  I->prof_cpu = c;
+  *delta = 1;
+  *kind = WASMTIME_UPDATE_DEADLINE_CONTINUE;
+  return NULL;
+}
+static void *ticker(void *arg) {
+  (void)arg;
+  for (;;) {
+    usleep((useconds_t)profile_us);
+    wasmtime_engine_increment_epoch(engine);
+  }
+  return NULL;
+}
+static void profile_inst(inst_t *I) {
+  wasm_name_t name;
+  wasm_name_new_from_string(&name, "program");
+  wasmtime_guestprofiler_modules_t mods = {.name = &name, .mod = module};
+  I->prof = wasmtime_guestprofiler_new(engine, &name, (uint64_t)profile_us * 1000, &mods, 1);
+  I->prof_cpu = -1;
+  wasm_name_delete(&name);
+  wasmtime_context_set_epoch_deadline(I->ctx, 1);
+  wasmtime_store_epoch_deadline_callback(I->store, on_epoch, I, NULL);
+}
+/* a finished thread's profile to its file: main's to `profile`, worker w's to `profile`.w<w> */
+static void profile_write(inst_t *I, int wid) {
+  wasm_byte_vec_t out;
+  wasmtime_error_t *err = wasmtime_guestprofiler_finish(I->prof, &out);
+  I->prof = NULL;
+  if (err) {
+    say("profile: %s", msg_of(err, NULL));
+    return;
+  }
+  char *path = NULL;
+  if ((wid ? asprintf(&path, "%s.w%d", profile, wid) : asprintf(&path, "%s", profile)) < 0) return;
+  FILE *f = fopen(path, "wb");
+  if (!f || fwrite(out.data, 1, out.size, f) != out.size || fclose(f)) say("profile: cannot write %s", path);
+  wasm_byte_vec_delete(&out);
+  free(path);
+}
+
 /* ── instances and calls ────────────────────────────────────────────────────────────────────────────── */
 /* one thread's store and instance over the shared memory, its own WASI: stdio and environment inherited, `/`
  * preopened as `/`, `program` and the arguments after `--` as argv. NULL, or why not (malloc'd). */
@@ -315,6 +373,7 @@ static char *make_inst(inst_t *I) {
                                WASMTIME_WASI_FILE_PERMS_READ | WASMTIME_WASI_FILE_PERMS_WRITE))
     return strdup("failed to add preopen dir");
   if ((err = wasmtime_context_set_wasi(I->ctx, w))) return msg_of(err, NULL);
+  if (profile) profile_inst(I);
   if (!linker) {   /* the one linker every instance is made from: WASI, and the shared memory as env.memory */
     linker = wasmtime_linker_new(engine);
     if ((err = wasmtime_linker_define_wasi(linker))) return msg_of(err, NULL);
@@ -404,6 +463,7 @@ static void *worker(void *arg) {
            "the module and its sidecar are out of step", wid, st);
   pthread_mutex_lock(&mu);
   cpu[wid] = thread_cpu();
+  if (profile) profile_write(&insts[wid], wid);
   ended++;
   pthread_cond_signal(&cv);
   pthread_mutex_unlock(&mu);
@@ -717,6 +777,13 @@ int main(int argc, char **argv) {
   wasmtime_config_max_wasm_stack_set(cfg, WASM_STACK);
   /* the C API refuses a max_wasm_stack above the async stack size (default 2 MiB) */
   wasmtime_config_async_stack_size_set(cfg, WASM_STACK * 2);
+  profile = getenv("VS_MESH_PROFILE");
+  if (profile && !*profile) profile = NULL;
+  if (profile) {
+    long us = strtol(env_or("VS_MESH_PROFILE_US", "100"), NULL, 10);
+    profile_us = us > 0 ? us : 100;
+    wasmtime_config_epoch_interruption_set(cfg, true);
+  }
   /* the engine's compile cache is for the run that compiles: with a kept compiled form on disk the module is mapped
    * from it and the cache is not loaded */
   char *aot = aot_path(path, &st);
@@ -775,8 +842,14 @@ int main(int argc, char **argv) {
   cpu = malloc(((size_t)nworkers + 1) * sizeof *cpu);
   for (int i = 0; i <= nworkers; i++) cpu[i] = -1;
   double t0 = now();
+  if (profile) {
+    pthread_t tk;
+    if (pthread_create(&tk, NULL, ticker, NULL)) die(1, "cannot start the profile's ticker: %s", strerror(errno));
+    pthread_detach(tk);
+  }
   pthread_t mt_thread = spawn_big(run_main, NULL);
   pthread_join(mt_thread, NULL);
+  if (profile && insts[0].prof) profile_write(&insts[0], 0);
   struct timespec dl;
   clock_gettime(CLOCK_REALTIME, &dl);
   dl.tv_sec += (time_t)GRACE_S;

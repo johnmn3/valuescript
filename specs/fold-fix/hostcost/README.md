@@ -98,3 +98,40 @@ it has git's blind spot — two writes inside one timestamp tick carry one stamp
 it for a file written a moment ago: a module younger than two seconds is compiled through the engine's own cache and
 not kept. Keeping a form removes this module's forms of earlier stamps, a killed run's partial file, and any form
 nobody has read for thirty days.
+
+## The bars' ladder
+
+`../pair7/pair7-ladder.sh run` takes `VL_HOST=python` (the default, now started with `-S`) or `VL_HOST=c`, and prints
+which on the row. Its clock is bash's `$EPOCHREALTIME` where bash has one; the row says `clock=bash` or
+`clock=python`. Rows timed with the old clock carry an interpreter's start (8–12 ms here) that these do not, on the
+cfast rows as well as the program's, so a row from before this change and a row after it are not the same measure.
+
+## What is left: the program's own start
+
+With the host at 4 ms, a program that prints one line still takes 33–37 ms, all of it inside `_start`. The C host can
+say where (`VS_MESH_PROFILE=<file>`, the engine's guest profiler; `profile_top.py` names the frames through the
+program's `.names` and the kernel module's exports). `boot-profile-hello-pair8.txt` is hello on pair 8:
+
+| where | share of `_start` |
+|---|---|
+| `program/leg!intern` → `string_intern`: the 851 names the linked code refers to, interned one at a time before the first form | 64% |
+| … of which `hm_assoc`'s path copy sealing each node it writes (`seal_block`, SHA-256 of the node's image) | 54% |
+| … of which the SHA-256 compression function itself | 44% self |
+| the kernel's own boot (`vr-set`, `kcas`) | 10% |
+| `leg:def.set`, 117 vars (again `hm_assoc` and its seals) | 10% |
+| the first forms' scope closes (`tally_flush`) | 9% |
+
+One intern is cheap to describe and expensive to do: the table is a persistent HAMT in an atom, so each new name
+path-copies the root and one child, and each of those two nodes is sealed whole — about 2 KB through SHA-256 a name,
+1.7 MB for the 851.
+
+A what-if, not a change: the same module with `seal_block`'s body emptied (wasm2wat, edit, wat2wasm) starts in
+22–25 ms instead of 34–37, and still prints its line. So the seal is 12 ms of the 33; the other 21 are the copies,
+the atom swaps and the tally's work for the same 851 inserts and 117 defs.
+
+The same profile on vanilla (pair 8, v500k, 1 worker) puts `leg:r.sc` (scope close, `tally_scope_close` and
+`tally_flush`) at 35% of the run, `string_intern` at 15% and `seal_block` at 13%.
+
+Neither is the host's to fix. They are named here with their receipts because they are what stands between the
+pair and Bars 3 and 4 once the host is out of the way: every `assoc` that writes a node pays the node's SHA-256 at
+once, whether or not anything ever reads the digest.
