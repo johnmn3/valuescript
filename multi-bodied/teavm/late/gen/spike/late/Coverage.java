@@ -22,8 +22,43 @@ public class Coverage {
     if (dump != null) Files.write(Paths.get(dump, "index.txt"), new byte[0]);   // present even when nothing compiles
     TreeMap<String, byte[]> cls = new TreeMap<>();
     for (String p : a) load(new File(p), cls);
-    List<String> order = new ArrayList<>(cls.keySet());
-    order.sort(Comparator.comparingInt((String n) -> -n.length() + 0).thenComparing(n -> n)); // longer (inner) names first
+    // A class is compiled after the classes of the set it names (its closures' and types' constructors, the fn
+    // classes its namespace loader instantiates): the late compiler resolves such a name only once that class is
+    // known, as in the image, where the Compiler defines them in that order. Depth-first over the references,
+    // longer (inner) names first among equals; a cycle is cut where the walk meets it.
+    List<String> seed = new ArrayList<>(cls.keySet());
+    seed.sort(Comparator.comparingInt((String n) -> -n.length() + 0).thenComparing(n -> n));
+    Map<String, List<String>> refs = new HashMap<>();
+    for (String n : seed) {
+      LinkedHashSet<String> r = new LinkedHashSet<>();
+      new clojure.asm.ClassReader(cls.get(n)).accept(new clojure.asm.ClassVisitor(clojure.asm.Opcodes.ASM9) {
+        public clojure.asm.MethodVisitor visitMethod(int acc, String mn, String md, String sig, String[] ex) {
+          return new clojure.asm.MethodVisitor(clojure.asm.Opcodes.ASM9) {
+            public void visitMethodInsn(int op, String o, String name, String desc, boolean itf) { if (cls.containsKey(o) && !o.equals(n)) r.add(o); }
+            public void visitFieldInsn(int op, String o, String name, String desc) { if (cls.containsKey(o) && !o.equals(n)) r.add(o); }
+            public void visitTypeInsn(int op, String t) { if (cls.containsKey(t) && !t.equals(n)) r.add(t); }
+          };
+        }
+      }, clojure.asm.ClassReader.SKIP_DEBUG | clojure.asm.ClassReader.SKIP_FRAMES);
+      refs.put(n, new ArrayList<>(r));
+    }
+    List<String> order = new ArrayList<>();
+    Set<String> done = new HashSet<>(), open = new HashSet<>();
+    for (String root : seed) {
+      if (done.contains(root)) continue;
+      ArrayDeque<Object[]> st = new ArrayDeque<>();
+      st.push(new Object[] {root, 0}); open.add(root);
+      while (!st.isEmpty()) {
+        Object[] top = st.peek();
+        String n = (String) top[0]; int i = (Integer) top[1];
+        List<String> rs = refs.get(n);
+        if (i < rs.size()) {
+          top[1] = i + 1;
+          String d = rs.get(i);
+          if (!done.contains(d) && !open.contains(d)) { open.add(d); st.push(new Object[] {d, 0}); }
+        } else { st.pop(); open.remove(n); done.add(n); order.add(n); }
+      }
+    }
     int ok = 0, bad = 0; long bytes = 0, t0 = System.nanoTime();
     TreeMap<String, Integer> why = new TreeMap<>();
     TreeMap<String, String> ex = new TreeMap<>();

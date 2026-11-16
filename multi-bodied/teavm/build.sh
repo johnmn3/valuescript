@@ -121,7 +121,12 @@ $JC -d "$WORK/c/gen" -cp "$L/asm-9.8.jar" $(find "$HERE/gen" -name '*.java')
 # 3. the program, AOT-compiled with direct linking
 say "AOT-compiling $MAIN"
 SRC_CP=$(IFS=:; echo "${SRC_ROOTS[*]}")
-$J -Dclojure.compiler.direct-linking=true -Dclojure.spec.skip-macros=true -cp "$SRC_CP:$WORK/c/app:$CLJ" clojure.main \
+# A split image (LATE_PARTS) compiles its program WITHOUT direct linking: the classes that leave the core become
+# late modules, and a late module reaches another class's fn through its Var, as code the in-image compiler emits
+# at run time does. Direct-linked, they call invokeStatic on classes of the core (clojure.core$first) and of other
+# parts, for which the core exports no bridge (measured: 2,850 of 3,870 excluded classes refused that way).
+APP_DIRECT=true; [ "${LATE_PARTS:-0}" != 0 ] && APP_DIRECT=false
+$J -Dclojure.compiler.direct-linking=$APP_DIRECT -Dclojure.spec.skip-macros=true -cp "$SRC_CP:$WORK/c/app:$CLJ" clojure.main \
   -e "(binding [*compile-path* \"$WORK/c/app\"] (compile '$MAIN))"
 
 # 3b. extra prebuilt classes (env PREBUILT=<dir>): classes AOT-compiled
