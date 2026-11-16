@@ -328,3 +328,16 @@ eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
   (cb5273a3) give identical compare/sort results on literals, dynamic strings, sort and sort-by (fmt/srt.vs). The fix, if
   wanted, is in the benchmark (sort the entry strings as the reference does) — John's call.
 - Race check on 10c: vanilla m5 4 workers ×10 = **10/10 hash 3499125e** (cfast's).
+
+## 2026-11-16 12:05 AM ET — pair 10c battery and idiomatic_fold
+- **idiomatic_fold PASSES on 10c** against the name-sorted cfast reference (parent 11:24 PM: cfast stays the reference; the
+  battery re-sorts cfast's answer by station name): 1w and 4w **2aea9fb2** = cfast name-sorted **2aea9fb2** (cfast as
+  printed 0dbaefdd). Timing ~68–70 µs/row (500k), correctness only.
+- **Battery on 10c: 18/26** (pair 9v / 10 were 17/26; the gain is idiomatic_fold). fold_par-original 61/6 and
+  agg-original 26/1 as expected. Ladder: van 10c v500k 1w 386 / 4w 400, m5 1w 66 / 4w 78 ns (loaded); its pair-6
+  baseline m5/4w row hit rc 124 (that run was SIGSTOPped for the calm window and its 600 s timeout fired on resume).
+- Harness producers fixed on the way (all source-only, pushed): battery mkdir of bench/ before PAIR7_INPUTS; idiomatic
+  compared with the name-sorted cfast answer + its own cfast ref run; run_orig_test refuses a missing original (it
+  silently ran the rewritten test: try 1 read fold_par-original 68/0, agg-original 28/0); pair10c checks copy the pair-6K
+  base-tree and orig-tests as REAL copies.
+- Race check 10c: vanilla m5 4w ×10 = 10/10 3499125e.
