@@ -1,458 +1,307 @@
-# Eve flat objects in the ValueScript language model — analysis report
+# Flat objects in ValueScript — consolidated report (lane M)
 
-Analysis only. Nothing was implemented, landed, or pushed anywhere but this branch. Every figure marked **measured here**
-was produced on this box at the pins below; everything else is tagged *read* (source read at the pin) or *cited*
-(another document's number, not re-run).
+Nov 16 2026. This replaces the first report, kept beside it as `REPORT-phase1.md`.
+
+It is assembled from seven investigations. Two finished (where VS read time goes; the struct defect). Two were cut
+off by a server error after banking most of their notes (vendoring Eve; Eve's flat code and the `pack` fix). One was
+stopped with its probes run and no write-up (flat heap). Two never ran (1BRC; IR). Nothing here is from memory: every
+number names the log it came from under `spikes/`, and is tagged **measured** (on this box), *read* (file and line) or
+*cited* (another document's number, not re-run).
 
 ## Provenance
 
-| repo | role | main tip, read from the remote with `git ls-remote` | 
-|---|---|---|
-| johnmn3/valuescript | analysis base | `e62199fceb2da3d3bcd923637da617f4faf4091e` |
-| johnmn3/atom.broker | Eve's development home (`src/eve/flat`, `doc/flat`) | `e8b087ce309398d566d45e438706c292167aee0b` |
-| johnmn3/cohost.cljc | stock Clojure on clj* hosts | `508d0e71862d5c4d536222e7a74f711b92252f7a` |
-| SeniorCareMarket/eve | public releases, read only | `4a921298168080c2af9f57fcfcdee2db570dec4c` |
-| johnmn3/eve.db.ds | context only, not cloned | `c4f4b41b0a8b9a529ad3e01fff7389383c949a4c` |
-
-Tools on the PATH: wasmtime 45.0.1 · OpenJDK 21.0.12.1 · Clojure CLI 1.12.0.1530 · babashka 1.13.229 · node 24.22.1 ·
-git 2.43.0. Date: Nov 15 2026, 10:56–11:10 PM US Eastern. Every probe ran in a fresh scratch directory; probe sources
-are in the appendix.
-
-## The numbers first
-
-Same box, same 10,000 records (`{:id i :name "station" :score (* 1.5 i) :active true}`), all **measured here**.
-
-**Memory held per record**
-
-| form | bytes per record | against Eve packed |
-|---|---:|---:|
-| Eve packed chunk (JVM, `eve.flat/pack`, atom.broker `e8b087ce`) | **10.1** | 1× |
-| VS vector of longs (one long, for scale) | 125 | — |
-| VS deftype, all fields hinted (int32, float64, boolean) | 391 | 39× |
-| VS deftype, four unhinted fields | 730 | 72× |
-| VS vector of 4-key maps | **1,568** | **155×** |
-
-Building the VS vector of maps allocated 21,449 bytes per record (214 MB for 10,000 records) to keep 1,568.
-
-**Time per read** (read one field of record *i*, add it to a running sum)
-
-| reader | ns per read |
-|---|---:|
-| JVM, plain heap vector of maps | 70 |
-| JVM, Eve flat packed value through row handles | 1,877 |
-| VS, struct field `(.-score (nth v i))` | 2,064 |
-| VS, map keyword `(:score (nth v i))` | 7,030 |
-
-**Where VS's read time goes** (200,000 reads each)
-
-| VS operation | ns |
-|---|---:|
-| loop and float add, nothing else | 10 |
-| one byte of a byte string, inline `(.charCodeAt s i)` | 15 |
-| two-step byte read through one small helper function | 1,072 |
-| float64 field of one struct, no vector | 1,498 |
-| `nth` of a vector of longs | 1,679 |
-| `nth` of a vector of doubles | 2,039 |
-| int32 field of one struct | 5,375 |
-| keyword read of one 4-key map | 6,034 |
-
-Three things these numbers say, which the rest of the report leans on:
-
-1. **Eve's flat asymmetry is confirmed on the JVM at this pin**: flat point access is 27× slower than heap here
-   (FLAT.md says roughly 35×, 1,274–1,878 ns against 37–43 ns). The standing rule holds on Eve's hosts.
-2. **The asymmetry's denominator does not exist in VS.** VS has no 40–70 ns heap read. Its own persistent read costs
-   1,500–7,000 ns. A flat row-handle read on the JVM (1,877 ns) is already faster than VS's native map read
-   (7,030 ns) and level with its struct read. In VS, "navigate the persistent form because it is cheap" is not a
-   measured fact.
-3. **VS's read cost is not the storage form.** A bare loop is 10 ns and an inline byte read is 15 ns, but any read that
-   goes through a call costs 1,000 ns or more. So a flat reader written as ordinary `.vs` functions would cost about
-   what the persistent readers cost; a flat reader the compiler inlines would be roughly 100× faster than either.
-
-These are single-run microbenchmarks on one box, not min-of-five. The orders of magnitude are the finding; the third
-digit is not.
-
-## Corrections to the brief
-
-Each claim below was checked against the tree and did not hold at this pin.
-
-| claim in the brief | what the tree shows | discriminator |
-|---|---|---|
-| `compile.vs` lowers forms to kernel IR in 32-byte slab blocks and `eval_ir` in `eval.vs` tree-walks it | That was the kernel interpreter. It was deleted on Oct 31 2026. The files are absent and listed as retired. The one compiler's IR is `src/vs/ir.vs` | `.vs-retired-surfaces:46-50`; `ls src/vs/kernel/wasm/{compile,eval,repl}.*` finds nothing |
-| the interpreter is "the z3d eval tier" | `z3d` has zero hits in the tree | `grep -r z3d` |
-| TeaVM is VS's `:clj` sister and lives inside VS | TeaVM appears in three comment lines of `scripts/vs-wasm-leg` (spellings it refuses). There is no TeaVM tree | `grep -ril teavm` |
-| VS runs stock Clojure through cohost | cohost appears once, as a README dependency pin (`33002018…`, which is not cohost's main tip). No source in the tree names it | `grep -ril cohost` |
-| FLAT.md and data-structures.md are "in the Eve tree" | `doc/flat/FLAT.md` is in atom.broker. Public Eve has `doc/data-structures.md` only, and no `eve.flat` | `find` over both checkouts |
-| `eve.flat/pack` answers "one byte array" (its own docstring) | It answers a `FlatBatch` handle; `eve.flat/bytes` gives the bytes | **measured here**: the first probe threw `FlatBatch cannot be cast to [B` |
-
-One naming hazard, not an error: `docs/REFREEZE-REPORT.md` in this tree is about the compiler's frozen builder pair.
-It has nothing to do with the flat `refreeze` verb. And `vs.net.eve-wire` calls its format "eve's flat EVE form" —
-that is Eve's older scalar-and-collection byte form (magic `EE DB`), not the `EVS1` flat container.
-
-## Smoke, measured
-
-- `bin/vs run` of a three-form program (arithmetic, `mapv`, a hinted deftype field read) printed `3 10` and `3`,
-  exit 0, 55 seconds for the first compile-link-run on this box; later probes took 4–7 seconds.
-- `bin/vs test` over four files: `eve_wire_test` 105 passed, `fixed_layout_deftype_test` 6 passed,
-  `fixed_layout_struct_test` 31 passed, `deftype_equals_test` **3 passed, 1 failed** (reproduced twice). That file's own
-  docstring says it is banked failing on the shipped pair: a deftype's declared `equals` is registered but `=` never
-  consults it. It is not among the receipt's 117 files. It is a known open item, not a new defect, and it bears on
-  opportunity 2 below.
-
-## A defect found on the way
-
-**A struct is invisible to its holder's content digest, so a map can answer the wrong key.**
-
-- Provenance: valuescript `e62199fce`, wasmtime 45.0.1, fresh scratch directory, `bin/vs run eq.vs` (appendix).
-- Measured: `(= [(P. 1 2)] [(P. 1 3)])` answers `false`, but `(get {[(P. 1 2)] :hit} [(P. 1 3)])` answers `:hit`,
-  and `(hash {:k (P. 1 2)})` equals `(hash {:k (P. 1 3)})`. Clojure answers `nil` to that `get`.
-- Cause, read: a fixed-layout deftype instance is built by `struct_alloc` and never sealed (`seal_block` appears zero
-  times in `src/vs/kernel/wasm/sstruct.vs`), so the 32-byte digest in its header stays empty. A parent's slot copies
-  that empty digest, and the map-key lookup goes by digest (`docs/extcid-v3-format.md` §2.8, rows M2 and M7: "equal
-  digests mean `=`").
-- Second consequence, read and not executed: the page writer lays out a block of a kind it does not know as
-  `{:kind :value :slots []}` (`src/vs/tier.vs:248`), so a struct's reference fields are not followed onto the wire.
-- This was first written down as an inference in Eve's kernel census (`atom.broker:doc/flat/census/VS-KERNEL-2.md`
-  §5). It is now confirmed by execution. It was not fixed here: this lane implements nothing.
-
-It matters to this analysis because a type cannot gain a flat form, or travel, until its identity travels.
-
-## What VS and Eve each have today
-
-Read at the pins; this is the ground the six answers stand on.
-
-**Eve appears in VS three times, and none of them is `eve.flat`.**
-
-1. *The kernel's built-in Eve* — the STM seat. Blocks with a 256-byte own header and 64-byte child slots
-   (`docs/extcid-v3-format.md` §2.1–2.2), SHA-256 content identity, the tally for reclamation.
-2. *Canonical Eve's `.cljc` compiled by VS* — the allocator, codec and map functions run inside reserved windows of
-   the same linear memory that the kernel allocator never touches (`atom.broker:adapters/slab-io/vs/src/eve/slab_io.vs:1-18`).
-   `eve-deftype` does not expand on VS at this pin (`atom.broker:hosts.edn:83-86`: "eve/deftype's expansion waits on
-   a builder carrying EM4's held half"), so Eve's types, atoms and flat sisters do not run there.
-3. *`vs.eve-disk`* — Eve's cross-process disk format written again, byte for byte, in 1,593 lines of `.vs`.
-
-`EVS1` and `eve.flat` have zero hits in the valuescript tree.
-
-**VS already has a fixed-layout type, descended from Eve.** A native `deftype` without mutable fields becomes one
-struct block: fields at fixed offsets, read in place (`src/vs/macros.vs:1914-1941`, kernel
-`src/vs/kernel/wasm/sstruct.vs:1-30`, ported from Eve's `slab_struct.js`). It carries Eve's own name-derived 32-bit
-type word and a layout signature hashed from the type name and each field's name and type code
-(`src/vs/macros.vs:1947-1969`). It is not Eve's flat form: it has a 256-byte header, 64-byte reference slots, lives
-only in the allocator, and has no wire form.
-
-**VS moves data in seven formats.** `vs.net.eve-wire` (aegis bodies), the `VSNP` snapshot blob
-(`src/vs/net/snapshot.vs`), per-block wire images by SHA (`src/vs/net/walk.vs`), value pages
-(`src/vs/tier.vs`), Eve's disk files (`src/vs/eve_disk.vs`), JSON frames on the `vs.host` bridge with base64 for bytes
-(`docs/architecture.md` §Host capabilities), and the compiler's link records. None is the flat container.
-
-## The six questions
-
-### 1. Value model — duplication and conflict
-
-- **Parallel, not shared.** VS's struct block and Eve's flat sister are the same idea — fixed header, fields read in
-  place, one definition — built twice with different bytes. VS's costs 391 bytes for a record Eve packs into 10.
-- **Second storage forms VS carries.** A deftype is a struct block *or* a typed map depending on mutability and
-  dialect ("the two coexist", `macros.vs:1930`). A record is always a map. Eve's disk format is implemented twice
-  (canonical Eve's own code, and `vs.eve-disk`'s byte-for-byte rewrite in `.vs`). Scalars have three
-  byte forms: kernel value blocks (`kval.vs`), the `EE DB` wire form, and the kernel serial form (`serial.vs`).
-- **Conflict.** The kernel's rule is "collections hold blocks, never values" with identity by SHA-256 of a seal image
-  (`extcid-v3-format.md` invariant J, §2.6). Eve's flat digest is SHA-256 over flat bytes
-  (`atom.broker:doc/flat/FORMAT-V1.md` §8). Those are two different digests of one logical value. Any flat value
-  inside a VS collection needs a rule for which digest its parent carries, or `=` across forms breaks invariant M6.
-- **What could be shared.** The scalar bytes. FORMAT-V1 §3 defines a flat scalar as Eve's value bytes without the
-  two magic bytes; `vs.net.eve-wire` already encodes and decodes those bytes for nil, booleans, int32, int64,
-  strings, keywords, maps, sets and vectors (it refuses doubles by name, `eve_wire.vs:13-15`).
-
-### 2. Kernel IR and slab blocks — one substrate or two machines
-
-Two machines. Rejected as an opportunity.
-
-- The 32-byte-block IR the brief describes is deleted (corrections, above).
-- The live IR is small typed nodes, a four-character type key and 4-byte fields from byte 24
-  (`src/vs/kernel_collections.vs:2954-2983`, `src/vs/kernel/wasm/node_shapes.vs:12-15`), built and walked by the
-  compiler, hash-consed by content (`src/vs/ir.vs:21-25`).
-- IR is the most navigated, most picked-at data in the system and is never shipped. The standing rule says never
-  freeze that. Nothing measured here argues otherwise.
-- The one place the two meet is Eve's own plan: FORMAT-V1 §9 reserves image layout id 2 for "the kernel's ExtCID v3
-  blocks". That is a container around kernel blocks, not a shared block format.
-- Eve's census already killed co-residence: a 64 KiB chunk cannot sit among allocator blocks (largest fixed class
-  10,240 bytes — `alloc.vs:548`, re-read here), and the page writer refuses the large-block class
-  (`tier.vs:327`, re-read here).
-
-### 3. The STM seat — should a VS deref deliver flat forms
-
-**Inside a VS process: no.** Rejected.
-
-- Eve hosts deliver flat at deref because a slab-backed value must not leak onto a host heap that outlives the
-  epoch pin. VS has no host heap: a deref answers the slab offset of the value block itself, with no copy
-  (`src/vs/core.vs:1165-1183`, `runtime_deref`), and the whole runtime is one atom domain
-  (`docs/contention-domains.md` §6 and its Oct 20 amendment).
-- Flat-at-deref there would add a pack to every deref to solve a leak VS does not have.
-
-**At a domain wall: yes, and it fits the existing frame.** This is opportunity 4.
-
-- A network atom's deref today fetches every block and "DECODES the value … materialized, a fresh VS value"
-  (`src/vs/net/remote_atom.vs:20-27`). A disk atom's `value` reads "whole … a fresh VS value"
-  (`src/vs/eve_disk.vs:14`). Both are the full-decode path FLAT.md prices as the one not to take.
-- `contention-domains.md` §5 already names the alternative: `$`, "a bounded, pinned evaluation region in which lazy
-  navigation is permitted … what exits the region materializes." A flat value is that, without the pin: it owns its
-  bytes.
-- Language consequences if taken: a new value kind every core reader must answer (`get`, `nth`, `count`, `seq`,
-  keyword call — today `-c2-get3` dispatches on a type byte, `core.vs:4197`); an explicit materialize verb
-  (`eve->clj`); per-atom and dynamic opt-outs, as Eve has; and a rule for `=` and `hash` across forms (question 1's
-  conflict).
-
-### 4. Data at scale — the 1BRC pipeline
-
-- **The hot path does not change.** Rejected for the aggregation. The station table is read and updated per row
-  (`bench/1brc/idiomatic_1brc_fold.vs:21-33`) — navigated and picked at. Workers share one slab, so nothing between
-  them is shipped. The input is already a byte window read in place.
-- **What changes is row data that is only scanned.** A parsed batch held as typed columns instead of one small
-  vector per line (`idiomatic_1brc_fold.vs:12-17` allocates a tuple per row) removes per-row allocation, and a column
-  read is one load instruction in WebAssembly. Measured here: an inline byte read is 15 ns against 1,679–7,030 ns for
-  `nth` and keyword reads. Eve's JVM column scan is 21 ns per row (*cited*, FLAT.md §Column reads).
-- **The condition is inlining.** The same byte read behind one helper call cost 1,072 ns here. A column door written
-  as library functions buys nothing; one the emitter lowers inline — as it already does for struct fields
-  (`src/vs/jit_wasm.vs:4808-4912`) — buys about two orders of magnitude. This is opportunity 5.
-- VS already has typed-array builders (`core.vs:18960`, element kinds 1–8); the 1BRC benches use them
-  (`bench/1brc/solution_slab.vs:14-16`).
-
-### 5. Wire and storage
-
-- VS uses the seven formats listed above. Adopting the flat container would **buy**: one checked gate for untrusted
-  bytes instead of per-format decoders; one blob per value instead of one per block for network atoms; 10 bytes per
-  record on the wire; and it unblocks Eve's own plan, which is waiting on exactly this — "a flat wire is a generation
-  ValueScript's client cannot read until the kernel reads chunks" (`atom.broker:doc/flat/ASSUMPTIONS.md:327-328`,
-  IMPL-PLAN risk R5).
-- It would **break**, if swapped in blindly: aegis claims, whose signatures cover the `EE DB` bytes and the spec id —
-  leave that wire alone; the Merkle rule that no digest moves (`extcid-v3-format.md` §2.8); and the host bridge
-  gains nothing while its frames are JSON, because a chunk would still ride as base64.
-- The link step's records are compiler-internal module bytes. Rejected: nothing to gain.
-
-### 6. Type definition
-
-- **The definition point exists and is one function.** `deftype` is lowered at macro expansion by
-  `expand-deftype-leg-kh*` (`src/vs/macros.vs:1989`), which already computes the layout, the type word and the
-  layout signature. Field hints come from `native-field-hints` (`src/vs/analyzer.vs:2636`).
-- **What a flat form requires, stage by stage:**
-  - *Expansion*: emit, beside the struct constructor, the Eve wire type key and Eve's layout fingerprint, plus a
-    second set of field readers over packed bytes — what Eve calls the sister. This is ordinary `.vs` output.
-  - *Analyze*: a field read is already rewritten to `(vs.core/rt-field x layout offset kw)` against up to two known
-    layouts (`analyzer.vs:2657`, `2957-2958`). A flat layout is a third arm of the same rewrite.
-  - *IR*: no new node kind. The read is an ordinary call node.
-  - *Emit*: the inline `rt-field` rung (`jit_wasm.vs:4808-4912`) gains a flat arm: an offset-slot load, then the
-    field load.
-- **What is missing first:** the struct has no content identity (the defect above), and `=` ignores a declared
-  `equals` (`deftype_equals_test`). Eve's flat sister compares by type key and fields (fork F2, operator's
-  disposition pending). VS would inherit that open question.
-- **Two layout identities exist for one idea.** VS hashes `"<type>|<field>:<code>|…"` with Clojure's string hash
-  (`macros.vs:1947-1957`); Eve hashes `pr-str` of the type key and each field's name, class and hint with 64-bit
-  FNV-1a (`atom.broker:src/eve/flat/sister.cljc:48-60`). They cannot recognise each other's types today.
-
-## Opportunities, ranked by benefit per risk
-
-| rank | opportunity | benefit | risk | touches |
-|---:|---|---|---|---|
-| 1 | A flat reader and writer as a `.vs` library | high | low | new library files only |
-| 2 | Give the struct an identity, then one layout identity with Eve | high | low–medium | kernel seal, `macros.vs` |
-| 3 | A generated flat sister for deftype | medium–high | medium | `macros.vs`, `analyzer.vs`, emitter |
-| 4 | Flat delivery at domain walls (network and disk atoms) | high | medium–high | `vs.net`, `vs.eve-disk`, core readers |
-| 5 | An inlined column door | high for scans | medium | emitter, core |
-| 6 | A block copier and run claim in the kernel | medium | high | kernel allocator |
-
-### 1. A flat reader and writer as a `.vs` library
-
-- **Plain name:** VS learns to read and write Eve's packed container, as a library over byte strings.
-- **Evidence:** `EVS1` has zero hits in the tree. A byte string is already a first-class VS value addressed by byte
-  (`docs/abi.md` §Bytes), and `vs.net.eve-wire` is the precedent — 174 lines, pinned byte-for-byte against Eve's JVM
-  output by 105 passing assertions (**measured here**). Eve's plan asks for exactly "a reader in `.vs`"
-  (`atom.broker:doc/flat/IMPL-PLAN.md:258-259`).
-- **Language model change:** none. No new value kind, no kernel change, no compiler change. A chunk is a byte string.
-- **Benefit and its proof:** VS joins Eve's checked wire. Proof: golden bytes — pack the 10,000-record corpus on the
-  JVM and in VS and compare byte for byte; open the JVM's bytes in VS and compare values; expect 10.1 bytes per record
-  against 1,568 resident.
-- **Cost:** the packed reader, writer and checker are about 4,000 lines of `.cljc` on Eve's side (`chunk.cljc` 3,201,
-  `check.cljc` 811). The reader and checker come first; the writer second.
-- **Risk:** read speed. As ordinary functions each read will cost about 1,000 ns (measured helper-call cost), so this
-  library is for shipping and whole scans, which is what the standing rule allows. Eve's chunk needs a
-  hash-identical Murmur3 (`FLAT.md` §Hosts, the babashka gap) — VS needs the same.
-- **Contradicts:** nothing settled.
-
-### 2. Give the struct an identity, then one layout identity with Eve
-
-- **Plain name:** fix the measured defect, then make a VS type and an Eve type of the same definition recognise each
-  other.
-- **Evidence:** the wrong-key `get` above; the two fingerprint schemes in question 6.
-- **Language model change:** a deftype instance gains a content digest. Whether two instances with equal fields are
-  `=` is a language decision — Clojure says no without a declared `equals`; Eve's sister says yes (F2). It must be
-  decided once, for both.
-- **Benefit and its proof:** correct map keys today; type identity that can cross a wire. Proof: the `eq.vs` probe
-  answers `nil`; a struct round-trips through `write-pages` with its reference fields intact;
-  `deftype_equals_test` passes.
-- **Cost:** a kernel change (seal the struct, a page-writer arm), so a landing with a kernel rebuild; and every
-  digest of a value holding a struct changes — the Merkle rule calls an unplanned digest move a defect, so this is a
-  declared re-mint for struct-holding values only.
-- **Risk:** medium. Sealing costs a SHA-256 per struct built; measure construction cost before and after.
-- **Contradicts:** nothing, but it forces Eve's open fork F2 to a disposition.
-
-### 3. A generated flat sister for deftype
-
-- **Plain name:** one `deftype`, two storage forms, as Eve has.
-- **Evidence:** question 6 — the definition point, the analyzer rewrite and the inline emit rung all exist for the
-  struct form.
-- **Language model change:** a type's instances can be struct-backed or bytes-backed; `instance?`, field reads and
-  protocol methods answer both. Construction outside any atom stays the struct in VS (VS has no "outside the
-  domain" to be flat in — question 3), so flat arrives by an explicit `freeze` or from a wire.
-- **Benefit and its proof:** 39× less memory than the struct for scanned data (391 against 10.1 bytes, measured);
-  inlined field reads over bytes. Proof: field-read time on a flat instance against the struct's 1,498 ns.
-- **Cost:** corpus changes to `macros.vs`, `analyzer.vs` and the emitter — a landing, not a lane.
-- **Risk:** medium. Needs 1 and 2 first.
-- **Contradicts:** the settled line "construction outside an atom produces the flat variant" does not map onto VS,
-  where every construction is inside the runtime domain. This report recommends VS not copy it, and says so here
-  rather than leaving it implicit.
-
-### 4. Flat delivery at domain walls
-
-- **Plain name:** derefing a network or disk atom hands back the flat value instead of rebuilding the whole tree.
-- **Evidence:** question 3. Today both derefs fully materialize.
-- **Language model change:** the largest of any item here — a new value kind in every core reader, `eve->clj`,
-  opt-outs, cross-form equality.
-- **Benefit and its proof:** a deref costs one blob fetch and no block builds; resident size drops up to 155×.
-  Proof: time and bytes for a deref of the 10,000-record value before and after; then a scan; then 1,000 point reads,
-  which is where it must not lose.
-- **Cost:** VS-side core work plus Eve-side storage of chunks as blobs (Eve's Wave 3, not built).
-- **Risk:** medium–high. Code that navigates a delivered value pays per read. On Eve's hosts that is the 27–35×
-  penalty. **On VS the measurement argues the penalty may not exist**: VS's persistent read is already 1,500–7,000 ns.
-  That is an argument to measure, not a result — no VS flat reader exists to time.
-- **Contradicts:** nothing in the flat model. It does require an operator ruling that a flat value may sit inside a
-  VS collection (invariant J says collections hold blocks; Eve's own equivalent, fork F3, is still open).
-
-### 5. An inlined column door
-
-- **Plain name:** typed columns the compiler reads with one load instruction.
-- **Evidence:** 15 ns inline byte read against 1,072 ns through a helper and 1,679–7,030 ns for persistent reads
-  (measured here); the existing inline struct rung.
-- **Language model change:** a column type with a declared element type; `nth` on it lowers inline.
-- **Benefit and its proof:** scans around 100× faster than vectors of maps. Proof: sum one field over 10,000 rows —
-  today 70 ms as maps; the target is under 1 ms.
-- **Cost:** emitter and core work; a landing.
-- **Risk:** medium; it overlaps the typed-array builders already in core, so it should extend them, not add a rival.
-- **Contradicts:** nothing.
-
-### 6. A block copier and run claim in the kernel
-
-- **Plain name:** the kernel's version of Eve's `place` — lay a run of blocks down in one claim.
-- **Evidence:** storing a foreign-domain value is refused, not copied (`src/vs/kernel/wasm/tally.vs:1721-1723`
-  answers −2), although the frame says "a crossing copies". Eve's census found no copier and proposed a run entry
-  (`VS-KERNEL-2.md`, O10 options 2 and 3).
-- **Benefit:** makes the boundary rule executable and gives flat values a fast way into an atom.
-- **Cost and risk:** kernel allocator work under rule 12's scrutiny; high. Eve's own `place` misses its speed gate by
-  about 300× (*cited*, FLAT.md §Placement), so there is no proven fast design to port.
-- **Contradicts:** nothing, if done as a run entry inside the allocator. The bump-region variants would contradict
-  the no-arena rule and the operator's Oct 18 determination.
-
-## Investigated and rejected
-
-| idea | killed by |
+| | |
 |---|---|
-| Flat forms at every VS deref | VS deref is already copy-free and VS has no host heap to protect (`core.vs:1165-1183`; `contention-domains.md` §6) |
-| Kernel IR on a flat substrate | the IR named in the brief is deleted; live IR is navigated and never shipped |
-| A chunk living among allocator blocks without a copy | largest fixed class is 10,240 bytes; page writer refuses the large class (`alloc.vs:548`, `tier.vs:327`) |
-| Flat for the 1BRC aggregation table | it is updated per row, and workers share the slab, so nothing is shipped |
-| Replacing the aegis wire with the flat container | claim signatures and spec ids cover the current bytes |
-| Running canonical `eve.flat` on VS as-is | `eve-deftype` does not expand on VS at this pin (`hosts.edn:83-86`), and the sister generator lives in that expansion |
-| Flat for link records | compiler-internal module bytes; no reader would benefit |
-| "Construction outside an atom is flat" for VS | VS has no outside: every value is born in the runtime domain |
+| ValueScript | `johnmn3/valuescript`, `release/vs` at `620dcabb8` — product code is `main` `e62199fce` plus two gate-script fixes |
+| Eve | `johnmn3/atom.broker`, `release/eve-0.9.3.2`: read at `67fbb79bf`; the fix is based on `e3f43054b`; the branch has since moved to `5e005dcb9` |
+| Tools | wasmtime 45.0.1, wabt 1.0.39, OpenJDK 21.0.12.1, Clojure 1.12.0, babashka 1.13.229; 4 cores, 15 GB |
+| Control builds | the link and the kernel rebuild, run on the untouched tree, reproduce the shipped compiler (`d96a5aa5…`) and the shipped kernel (`950b8a43…`) byte for byte (`STATUS.md`) |
 
-## Recommended sequence
+## 1. The short version
 
-1. **The library reader, then writer (opportunity 1).** No landing, no rule touched, and it answers the open
-   measurement everything else depends on: what a flat read actually costs in VS.
-2. **Run the deciding measurement** with that reader: point read, scan and full decode of the 10,000-record corpus,
-   flat against VS persistent, same box. If flat point reads land near the persistent 1,500–7,000 ns, the standing
-   asymmetry is overturned *for VS* and opportunity 4 becomes much safer. If they land far above, 4 stays strictly
-   opt-in.
-3. **Fix the struct's identity (opportunity 2).** It is a correctness defect regardless of flat.
-4. **Unify layout identity with Eve**, and settle fork F2 once for both.
-5. **The generated sister and the inlined column door (opportunities 3 and 5)** — one landing, since both extend the
-   same emit rung.
-6. **Flat delivery at domain walls (opportunity 4)**, gated on step 2's result and an operator ruling on flat values
-   inside collections.
-7. **The kernel copier (opportunity 6)** last, and only if step 6 shows atom entry is the bottleneck.
+1. **Flat storage is already fast in VS when the compiler can see it.** Reading a field of a packed row costs
+   10–13 ns and appending a 16-byte row costs 17 ns. The same data as maps in a vector costs 6,469 ns to read and
+   33,400 ns to build. That is about 500 times on the read and 2,000 times on the build, at 21 bytes a record against
+   1,571.
+2. **Eve's own flat code would not deliver that today.** Compiled by VS as written, Eve's byte readers cost
+   3,110–52,468 ns a read, against 9.6 ns for the same read through VS's memory operations. And most Eve namespaces do
+   not compile through the shipped `vs` command at all (§6).
+3. **VS is slow with big flat chunks in atoms, for one reason: hashing.** A 64 KiB chunk is hashed again at every
+   publish and every compare: 661–857 µs per `reset!` against 11 µs for a 10,000-map vector, and 1.2–2.1 ms per `=`
+   against 78–181 ns. Chunks of 4 KiB in a vector compare in 90–518 ns. Big blocks are also slow to allocate (14 µs
+   against 0.5 µs at or under 10,240 bytes).
+4. **Packing a value at deref is not affordable.** A pack walk costs 20.5 µs a map, so a 10,000-map value would take
+   about 205 ms to deref, against 1–3 µs today. Flat at every deref only works when the value was built flat.
+5. **Flat edits are not faster than persistent edits in VS today**: 89–1,030 µs against 68–133 µs.
+6. **The two fixes.** `eve.flat/pack` is fixed and pushed. The struct fix is written and proven at the kernel level;
+   its build status is in §5.1.
+7. **Not done.** 1BRC and IR were never measured. Nothing is built for typed columns, the block copier or sister
+   types.
 
-## Open questions for the operator
+## 2. Your 18 points
 
-- May a flat value sit inside a VS collection as one block, and which digest does its parent carry? (Eve's fork F3,
-  VS's invariant J.)
-- Are two deftype instances with equal fields `=`? (Eve's fork F2; VS's failing `deftype_equals_test`.)
-- Should VS reach flat by porting the reader to `.vs` (recommended, and what Eve's plan assumes) or by waiting for
-  canonical `eve-deftype` to expand on VS?
+| # | Your direction | Where it stands |
+|---:|---|---|
+| 1 | 10× faster flat objects on VS | **Measured, not built.** 14 ranked compiler changes (§4). Seven small ones take helper-shaped and float64 reads from 1,032–3,708 ns to 10–18 ns. A flat read spelled carefully in VS source reaches 10–18 ns today with no change |
+| 2 | Not a side library | **Agreed; the measurements say why.** The same read costs 12 ns inline and 2,580 ns behind nested helper functions. The flat read has to be something the compiler emits. The first report's "a `.vs` library" is withdrawn |
+| 3 | `deftype` generates flat and persistent sisters | **Not built.** Eve generates the pair on the JVM (`adapters/types/jvm/src/eve/types.clj:87`, *read*); VS's types adapter has no flat half, and the `eve/deftype` expansion cannot run on VS yet (§6). The struct fix (#11) is its prerequisite: sisters can only be interchangeable once an instance is a value |
+| 4 | Flat delivery at deref, pure flat heap | **Measured** (§3.3, §3.4). Deref of an already-flat value costs the same 1.5–2.9 µs as any deref. Packing at deref costs about 205 ms for 10,000 maps |
+| 5 | Typed columns | **Not built.** VS's typed arrays hold boxed numbers (§7), so they are not a home for columns. Integer columns through memory operations scan at 7–11 ns an element; float64 columns need change 5 (3,708 ns today) |
+| 6 | Kernel block copier | **Not built.** Copying 65,536 bytes costs 2.6–3.2 µs. `System/arraycopy` does not exist on VS and Eve's flat code calls it at 22 sites, so the copier is also what that code needs to compile |
+| 7 | Flat at every in-process deref, whole heap, under load | **Partly measured**: single-atom costs in §3.3. Workloads across several atoms under load were not reached |
+| 8 | "Kernel IR on a flat substrate" — which IR? Measure it | **Explained (§8), not measured** |
+| 9 | Flat in the 1BRC test | **Not measured.** Arithmetic from measured parts in §8 |
+| 10 | Construction outside an atom makes a flat value | **Measured as a cost**: 17 ns a row built flat against 33,400 ns a map (§3.2). Not built into the language |
+| 11 | Fix the struct defect | **Fix written; proven at the kernel level** (§5.1) |
+| 12 | "Not sure what they meant" (the brief's interpreter claim) | The brief described a kernel interpreter (`compile.vs`, `eval.vs`, "the z3d eval tier"). It was deleted on Oct 31 2026 (`.vs-retired-surfaces:46-50`, *read*), and `z3d` appears nowhere in the tree. Nothing depends on it |
+| 13, 14 | TeaVM is on current branches, with the cohost integrations | **Confirmed**, and the first report was wrong to say otherwise: atom.broker `lane-m/teavm-u-repl-j6`, `-c1-j6`, `-c10-j6`; cohost `main` (`src/cohost/hosts/teavm.clj`). Nothing was measured on TeaVM |
+| 15 | Fix `eve.flat/pack` | **Fixed and pushed** (§5.2). One decision is yours: it moves a flag bit in the chunk format |
+| 16 | A flat value may sit inside a VS collection | **Works today as an opaque block, measured** (§3.3): a vector of 4 KiB chunks scans at 21–29 ns a row and compares in 90–518 ns |
+| 17 | "VS says no? We have strong equality with Merkle hashing everywhere" | Before the fix VS compared `deftype` instances by identity on purpose, and tests pinned it. The fix makes an instance a value: equal type and fields are `=`, hash alike, and are one map key. Two caveats on "super fast compare" are measured in §3.3 |
+| 18 | VS vendors Eve off `release/eve-0.9.3.2`; the flat work comes with it — right? | **Not today** (§6): 12 ordered gaps, the first being that the shipped `vs` command cannot expand a user macro |
 
-## Appendix — probe sources
+## 3. Measurements
 
-All run as `bin/vs run <file>` from a fresh scratch directory; the JVM probe with the Clojure CLI over
-atom.broker's `src` and its `:jvm` adapter roots.
+### 3.1 Where VS read time goes (`spikes/cost-model/NOTES.md`)
 
-`mem2.vs` (memory per element):
+The first report blamed the function call. That was wrong. **A real call costs under 1 ns** (24.2 ns against 23.8 ns
+for the same loop without it). The cost is **boxing a number or keeping a value**:
 
-```clojure
-(ns flatmem (:require [vs.memstat :as m]))
-(deftype Rec [^:int32 id ^:float64 score ^:boolean active])
-(deftype RecR [id name score active])
-(def sink (atom nil))
-(defn measure [what n f]
-  (reset! sink nil)
-  (m/lap!)
-  (reset! sink (f n))
-  (let [lap (m/lap!) [a fr] (m/lap-bytes lap)]
-    (println (str "FLATMEM " what " n=" n ": alloc " a " B, kept " (- a fr) " B, kept/elem " (quot (- a fr) n) " B"))))
-(measure "vector of longs" 10000 (fn [n] (loop [i 0 v (transient [])] (if (< i n) (recur (inc i) (conj! v i)) (persistent! v)))))
-(measure "vector of 4-key maps" 10000
-  (fn [n] (loop [i 0 v (transient [])]
-            (if (< i n) (recur (inc i) (conj! v {:id i :name "station" :score (* 1.5 i) :active true})) (persistent! v)))))
-(measure "vector of hinted deftype (int32,float64,boolean)" 10000
-  (fn [n] (loop [i 0 v (transient [])] (if (< i n) (recur (inc i) (conj! v (Rec. i (* 1.5 i) true))) (persistent! v)))))
-(measure "vector of unhinted 4-field deftype" 10000
-  (fn [n] (loop [i 0 v (transient [])] (if (< i n) (recur (inc i) (conj! v (RecR. i "station" (* 1.5 i) true))) (persistent! v)))))
-```
+| What one loop iteration does | ns | bytes allocated |
+|---|---:|---:|
+| no fresh number box | 24.5 | 0 |
+| one fresh number box | 547 | 160 |
+| two / three / four | 844 / 1,139 / 1,414 | 192 / 224 / 256 |
 
-Output: `longs … kept/elem 125 B` · `4-key maps: alloc 214490848 B, kept 15687456 B, kept/elem 1568 B` ·
-`hinted deftype … kept/elem 391 B` · `unhinted … kept/elem 730 B`.
+Between 56 and 69% of the instructions of a boxed read are spent closing the iteration's memory scope; the read
+itself is 3–22%.
 
-`eq.vs` (the defect):
+| Read | ns | Note |
+|---|---:|---|
+| int32 struct field | 11.2 | inline |
+| the same field named `id` | 5,440 | `id` is one of 56 reserved property names: 485× |
+| float64 struct field | 1,496 | no inline float64 field |
+| byte, 16-, 32-, 64-bit integer through a memory operation | 9.6–11.0 | 0 bytes |
+| float64 through a memory operation | 2,709 | no float64 form exists |
+| a two-byte read behind one helper, index a local | 17.7 | |
+| the same helper, index computed at the call | 1,032 | the compiler boxes the temporary: 58× |
+| `nth` of a stored value | 650–671 | the kernel's own row called directly: 91–93 |
+| map read by keyword | 4,585 | 13 blocks, 992 bytes |
+| protocol method call | 644 | a direct call of the same body: 49–57 |
+| a function with `^long` hints | 6,975 | unhinted: 1,632 |
 
-```clojure
-(ns flateq)
-(deftype P [^:int32 x ^:int32 y])
-(println "vec holding struct, different fields, =:" (= [(P. 1 2)] [(P. 1 3)]))        ; false
-(println "hash equal for different fields:" (= (hash {:k (P. 1 2)}) (hash {:k (P. 1 3)})))  ; true
-(println "get from map keyed by struct-holding vec:" (get {[(P. 1 2)] :hit} [(P. 1 3)]))    ; :hit
-```
+A number above 4,095, or any negative number, is boxed afresh each time: a loop that hands its counter to a call
+runs 22.6 times slower from its 4,097th iteration.
 
-`time.vs` / `time2.vs` / `time3.vs` (read times) — each reader is a `loop` over 10,000 elements, repeated 20 times,
-timed with `(System/nanoTime)`:
+### 3.2 Flat against persistent: build, memory, read
 
-```clojure
-(defn scan-maps [v n] (loop [i 0 s 0.0] (if (< i n) (recur (inc i) (+ s (:score (nth v i)))) s)))
-(defn scan-recs [v n] (loop [i 0 s 0.0] (if (< i n) (recur (inc i) (+ s (.-score (nth v i)))) s)))
-(defn loop-only [v n] (loop [i 0 s 0.0] (if (< i n) (recur (inc i) (+ s 1.5)) s)))
-(defn nth-only  [v n] (loop [i 0 s 0.0] (if (< i n) (recur (inc i) (+ s (nth v i))) s)))
-(defn byte-scan [s n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (+ a (.charCodeAt s i))) a)))
-(defn u16-at [s i] (+ (.charCodeAt s i) (* 256 (.charCodeAt s (+ i 1)))))
-(defn offset-slot-read [s n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (+ a (.charCodeAt s (u16-at s (* 2 (bit-and i 1023)))))) a)))
-(defn struct-f64 [r n] (loop [i 0 s 0.0] (if (< i n) (recur (inc i) (+ s (.-score r))) s)))
-(defn struct-i32 [r n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (+ s (.-id r))) s)))
-(defn map-get [m n] (loop [i 0 s 0.0] (if (< i n) (recur (inc i) (+ s (:score m))) s)))
-```
+10,000 records (`spikes/flat-heap/logs/fh1-table.md`, `fh4-batch1.log`; `spikes/cost-model` t10, 8,192 records).
 
-`evepack.clj` (JVM):
+| | Maps in a vector | Structs in a vector | Flat rows in one block |
+|---|---:|---:|---:|
+| Build, per record | 33,400–41,300 ns | 6,100–6,250 ns | **17 ns** with the fill loop in its own function; 1,944–6,662 ns when the fill is compiled boxed |
+| Allocated while building, per record | 21,446 B | 1,470 B | 16.5 B |
+| Kept, per record | 1,565–1,571 B | 391 B | 16–21 B |
+| Read one integer field in a scan | 6,469 ns | 825 ns | **10–13 ns** |
+| Read one float64 | — | 2,168 ns | 3,708 ns (change 5 fixes this) |
+| Point read | — | — | 7–11 ns in one block; 1.3–3.4 µs through a vector of blocks |
 
-```clojure
-(require '[eve.flat :as flat])
-(def n 10000)
-(def recs (mapv (fn [i] {:id i :name "station" :score (* 1.5 i) :active true}) (range n)))
-(defn scan [v] (loop [i 0 s 0.0] (if (< i n) (recur (inc i) (+ s (double (:score (nth v i))))) s)))
-(let [p (flat/pack recs) b (flat/bytes p) f (flat/open b)]
-  (println "packed bytes" (alength ^bytes b))   ; 101440
-  (println "= plain:" (= f recs)))              ; true
-;; scan timed min-of-5 after 3 warm-ups: heap 70 ns, flat 1877 ns per element-read
-```
+### 3.3 Atoms: deref, publish, compare, edit (`fh1`–`fh4`)
+
+| Operation | Persistent value (10,000 maps) | Flat |
+|---|---:|---:|
+| `deref` | 1.0–1.9 µs | 1.5–2.9 µs (one 160,000-byte block) |
+| Pack the value at deref | — | 20.5 µs a map: about 205 ms |
+| `reset!` | 11 µs | 661–857 µs (64 KiB chunk) |
+| `assoc` the value into a map | 8.3–8.9 µs | 329–598 µs (64 KiB chunk) |
+| `=` of two equal values built apart | 78–181 ns after the first compare | 1.2–2.1 ms every time (64 KiB chunks); 90–518 ns (vector of forty 4 KiB chunks) |
+| First `hash` | 142–228 ms, 62.6 MB allocated | 1.6–2.9 ms (forty 4 KiB chunks) |
+| Edit one field | 68–90 µs (`assoc-in`), 78–133 µs (`swap!`) | 89–107 µs as a `swap!`; 214–1,030 µs outside an atom |
+
+Three readings:
+
+- The flat publish and compare costs match one or two SHA-256 passes over the chunk (65,536 bytes hash in
+  318–330 µs). A chunk that carried its digest, computed once when it is frozen, would not pay this. Eve's chunk
+  already has a slot for one.
+- **A double anywhere in a value defeats fast equality.** Two equal 10,000-map vectors holding a double take
+  4.5–5.0 ms to compare every time; without a double, 78–181 ns.
+- The 716–1,030 µs flat edit outside an atom is not explained. The investigation was stopped before it was followed.
+
+### 3.4 The allocator and chunk size (`fh1`, `fh4`)
+
+| Block payload | Allocate and free |
+|---|---:|
+| 8 to 10,000 bytes | 520–540 ns |
+| 16,384 and 65,536 bytes | 14,400 ns |
+| 262,144 to 900,000 bytes | 25,800–27,600 ns |
+| Sixteen 10,000-byte blocks | 8.7–10.8 µs |
+| One 160,000-byte block | 13–22.5 µs |
+
+VS's allocator has size classes up to 10,240 bytes; anything larger takes a path 27 times slower. Eve's 64 KiB chunk
+lands on the slow path. In VS a flat chunk should be at most 10,240 bytes, or the allocator needs classes up to
+64 KiB.
+
+### 3.5 Eve's flat code (`spikes/cost-model` t12, `spikes/eve-pin`, `spikes/eve-flat`)
+
+Compiled by VS exactly as Eve writes it for the JVM (the branch VS reads):
+
+| Eve reader | ns a read | bytes allocated |
+|---|---:|---:|
+| one byte | 3,110 | 697 |
+| 16-bit | 8,978 | 2,030 |
+| 32-bit unsigned / signed | 21,708 / 26,059 | 4,836 / 5,700 |
+| 64-bit | 52,468 | 10,640 |
+| the same reads through a VS memory operation | 9.6–9.8 | 0 |
+
+The type hints alone cost 2.5 to 8 times. Eve's flat code is 16 files and 10,733 lines with 231 `^long` hints, 405
+`aget`, 255 `aset`, 22 `System/arraycopy`, and 245 JVM-only branches against 0 for VS (*read*, at `67fbb79bf`).
+
+A flat handle written as a `deftype` on VS answers `nth`, `hash` and `str`, and nothing else of the core: `count`
+throws, `get` and a keyword call answer `nil`, `seq` throws, `=` is false (`spikes/eve-pin/NOTES.md` §5.1). VS's core
+functions do not reach a type's own protocols, so a flat value has to be a kind the kernel's readers know.
+
+On the JVM, after the fix in §5.2: opening a 10,000-row chunk went from 151 to 14.6 µs and packing 10,000 rows from
+5.8 to 2.6 s. Reading through a row handle did not improve (2.0–2.5 µs a row; the handle's construction is the cost).
+
+## 4. What to build, in order
+
+Expected effects are measured stand-ins (the same read written the fast way by hand), not built results. The proving
+tests are written and red today: 8 answers pass, 9 block-count assertions fail (`spikes/cost-model/proposed-tests/`).
+
+| Order | Unit | Expected effect | Cost |
+|---:|---|---|---|
+| 1 | Land the struct value fix (§5.1) | an instance is a value; the wrong-key defect is gone | one landing with a kernel rebuild |
+| 2 | Seven compiler changes (`jit_wasm.vs`, `wasm/backend.vs`, `analyzer.vs`): type the inliner's temporary; box once at a boxed sink; a declared field beats a reserved name; inline float64 and boolean fields; float64 memory operations; hints that do not slow a function; the list of forms that cannot allocate | helper reads 1,032 → 17.7 ns; float64 reads 1,496–3,708 → 11 ns; reserved names 5,440 → 11 ns; a scan's floor 10 → about 2 ns | one landing, no kernel change |
+| 3 | Kernel: a scope that allocated nothing closes without keeping its value | `nth` and `aget` of stored values 650 → about 90 ns | kernel rebuild. **Its soundness is argued, not proven** |
+| 4 | The shipped `vs` command expands a user macro | unblocks every Eve namespace that reaches `eve.host` (§6) | the model-migration plan's own open item |
+| 5 | A flat chunk kind in the kernel: at most 10,240 bytes, digest carried with it, known to `count`, `get`, `seq` and `=`; with it the block copier | publish 661 µs → about the 11 µs of any sealed value; `=` 1.2 ms → hundreds of ns | kernel rebuild and a design pass against the memory model |
+| 6 | `deftype` emits the flat sister over the same layout | build 6,100 → about 17 ns an instance | compiler, after 2 and 5 |
+| 7 | Vendor Eve at a recorded commit with a check, and move VS's network client to Eve's current wire | "VS is Eve" becomes checkable | §6 |
+| 8 | 1BRC flat variant; IR census | the two measurements still owed | measurement only |
+
+## 5. The fixes
+
+### 5.1 The struct defect (#11) — `spikes/struct-defect/NOTES.md`
+
+**The defect, re-derived**: `(get {[(P. 1 2)] :hit} [(P. 1 3)])` answered `:hit`. A struct was never given a digest,
+so every holder of a struct hashed alike. A struct-keyed `get` and five other map operations also trapped.
+
+**The fix**: six commits, 19 files, +1,878 / −52 lines (`spikes/struct-defect/patches/`). A struct's digest is
+SHA-256 over its type's signature and its fields in order. It is computed when the struct is first stored in a
+holder. A second defect was fixed on the way: three sites wrote a block's flag word wrongly when the kernel's
+encryption is on.
+
+**Proven without a build**, on a test kernel made by replacing only the 19 changed kernel functions in the shipped
+kernel:
+
+| Check | Shipped kernel | Fixed |
+|---|---:|---:|
+| Struct digest rows, against an independent Python model | 1 / 13 | 13 / 13 |
+| Flag word rows, encryption off and on | 3 / 8 | 8 / 8 |
+| `=`, `hash`, map key through the program runtime | 1 / 4 | 4 / 4 |
+| The 15 existing direct kernel tests | — | the same verdicts as before |
+
+**Four existing assertions change**, each because of your sentence on equality: `fixed_layout_struct_test`,
+`merkle_eq_test`, `fin_u5_records_test` and `deftype_equals_test` asserted that two instances with equal fields are
+not `=`. `deftype_equals_test` stays red for an older, separate defect (a declared `equals` is not consulted by `=`).
+
+**Cost of the fix**, in executed instructions for a two-integer struct: build 822 → 850; first store into a holder
+429 → 11,877; later stores 429 → 567; `=` 2,075 → 1,012.
+
+**Build status**: the one build this fix needs was started at 3:30 AM ET on Nov 16. Its result is recorded below
+when it finishes.
+
+_Build result: pending._
+
+### 5.2 `eve.flat/pack` (#15) — `spikes/eve-flat/NOTES.md`
+
+Pushed to `johnmn3/atom.broker`, branch `claude/vibrant-brown-nkj1q4`, two commits on top of the release tip of the
+time (`e3f43054b`). A trial merge with the current tip (`5e005dcb9`) is clean.
+
+| Commit | What |
+|---|---|
+| `676922f23` | `(open (pack x))` threw a class-cast error. `pack` now answers bytes, as its documentation says; `open` reads bytes, a checked handle or a flat value, and refuses anything else by name. A second defect is fixed with it: the checked reader refused **every** chunk the writer produced, because one flag bit had two meanings. New regression test: 10 tests, 289 assertions |
+| `dbe719244` | Type hints only: 264 reflection warnings down to 1. Open 151 → 14.6 µs; pack 5.8 → 2.6 s; a full hash 109 → 30.5 ms |
+
+Flat test suites, one JVM per namespace: 19,300 passing with 8 failures and 4 errors at the tip; 19,341 passing with
+4 failures and 1 error after. The remaining five are the tip's own.
+
+**Yours to decide**: the fix moves the root-recipe flag from bit 1 to bit 3 of the chunk's flag word, because the
+format document gives bit 1 to the digest. Three golden test rows change. A chunk written with the old bit still
+opens.
+
+**Not verified**: any host other than the JVM. The investigation was cut off while checking them. I have not
+reviewed the two commits myself.
+
+### 5.3 Gate fixes merged to `release/vs` (`620dcabb8`)
+
+`scripts/check-procedure-current` and `scripts/check-js` assumed VS sits in a `vs/` folder of a parent repository.
+In the standalone repository the first always answered UNKNOWN and the second reported 51 false violations. Both now
+read their layout from git.
+
+## 6. Vendoring Eve (#18): "all of the new flat stuff will automatically be in there. Right?"
+
+**Not today.** The sentence is right about Eve's source and wrong about what VS compiles and ships
+(`spikes/eve-pin/NOTES.md` §6).
+
+- VS holds no copy of Eve. It reads whichever Eve directory stands beside it; the only record of which one is a line
+  of the README naming the public release `4a92129`, which has no flat code at all.
+- One Eve namespace is compiled into the shipped kernel (`eve.hamt-util`). It answers 39 of 39 probes as the JVM
+  does, and its input is identical at both Eve versions, so moving the pin forces no kernel rebuild.
+- **The shipped `vs` command cannot expand a user-defined macro**, so 20 of the 24 Eve namespaces probed do not
+  compile, at either Eve version. Three investigations hit this wall independently; I did not re-run it myself.
+- At the release pin flat is inside Eve's core, so a VS that compiled Eve's types would compile the flat code with
+  them. But Eve has no VS branch for flat: its handles are JVM classes.
+
+The twelve gaps, in order, each with its failing command, are in §6.2 of the notes. The first five:
+
+| # | Whose | Gap |
+|---:|---|---|
+| 1 | VS | a user macro expands in the command line's compile |
+| 2 | VS | VS's own `Double` and `Float` files use a macro, so naming `Double` fails |
+| 3 | VS | the tool that compiles Eve into the kernel cannot run (it stops at gap 1); three of its six sets have no committed output |
+| 4 | Eve | Eve's own VS test task cannot find its tests, and accepts an empty run as a pass |
+| 5 | VS | the Eve version VS reads is recorded and checked |
+
+Written and banked for gap 5: a manifest and a check (`spikes/eve-pin/proposed/eve-pin.edn`,
+`tools/eve-pin-check.py`), and `toolchain/eve-kernel` now takes the same `VS_EVE_ROOT` override as the launcher (on
+the lane branch, not on `release/vs`). What VS reads of Eve at the pin is 138 files, 2.7 MB, so a committed copy
+would be small.
+
+One gap is a real migration, not a copy: at the release pin Eve's network wire is generation 3 and refuses
+generation 2, which is what VS's network client speaks.
+
+## 7. Corrections to the first report
+
+| The first report said | Measured |
+|---|---|
+| A read behind a call costs 1–7 µs because of the call | The call is under 1 ns. The cost is a boxed number or a kept value |
+| The one-line helper did not inline | It is inlined; its copy compiles boxed |
+| An int32 field read costs 5,375 ns, more than a float64 | That field was named `id`, a reserved name. An int32 field reads in 11.2 ns |
+| VS's typed arrays are a home for packed columns | They hold boxed numbers |
+| The TeaVM and cohost claims could not be found | They are on the branches you named |
+| Rejected: flat at every deref; IR on a flat substrate; flat 1BRC; construction outside an atom is flat | You overruled these. The first and last are measured here; the middle two are still owed |
+
+## 8. Still owed
+
+- **1BRC (#9)**: not measured. Arithmetic from measured parts: about 14 characters a row at 11 ns each, plus about
+  five slot operations at 10 ns, is roughly 200 ns a row with no allocation. The 1BRC lane measured 7,624 ns a row
+  (*cited*, `grok/1brc-fold-fix`). This is arithmetic, not a run.
+- **IR on a flat substrate (#8)**: three different things were being called "IR". (a) The compiler's live IR: each
+  analyzed form is a tree of small fixed-layout blocks, one allocation a node (`src/vs/ir.vs`). (b) The per-form
+  records on disk: compiled modules, not IR (9,247 definitions; the link's stream is 1.83 MB). (c) A proposed packed
+  IR: one flat chunk a form, so IR could be cached or streamed. The first report meant moving (a) to (c). The
+  measurement that decides it is the number of IR nodes a form and the share of compile time spent allocating them.
+  It was not taken.
+- **Flat heap under load (#7)**: several atoms, several threads.
+- **Sister types (#3), typed columns (#5), block copier (#6)**: not built.
+- **Review**: neither the struct patch nor the Eve commits has had a second reader.
+
+## 9. Where everything is
+
+| What | Where |
+|---|---|
+| This report, the status log, every investigation's notes, probes and logs | `johnmn3/valuescript`, branch `lane-m/vs-flat-analysis`, `docs/vs-flat-analysis/` |
+| Gate fixes | `johnmn3/valuescript`, `release/vs`, `620dcabb8` |
+| The struct fix as patches | `docs/vs-flat-analysis/spikes/struct-defect/patches/` |
+| The `pack` fix | `johnmn3/atom.broker`, branch `claude/vibrant-brown-nkj1q4`, `676922f23` and `dbe719244` |
