@@ -32,6 +32,15 @@
 ;; P2.6 re-base (Branch A at-form rule): ground rows landing A's core.vs (L20) calls — prog:vs.core exports no
 ;; defn here defines; P2.4's convention for ground rt-* rows (see the report's D-P26-1 for its cost)
 (declare rt-ptab-put! rt-type-word)
+;; W7 (Landing E): the file-range / deferred-text surface is defined beside its
+;; implementation at the file's end, but core's doors reach it from line ~1935
+;; on — declared here, at the head, per the mint session's
+;; define-or-declare-before-use rule (the E mints' core rows).
+(declare file-range? deferred-text? file-range file-range-of file-range-shape
+         deferred-text deferred-text-of deferred-text-range materialise-text!
+         fr-materialise-lines fr-materialise-text fr-tail-end file-slices
+         file-slice-desc? prog-h-file-slice-fold fr-throw! fr-open-stamped
+         fr-restamp! fr-u64 file-stamp-of-fd file-range-size)
 (declare prog--*--0 prog--*--1 prog--*--2 prog--+--0 prog--+--1 prog--+--2)
 (declare prog-----1 prog-----2 prog--->Eduction--2 prog--<!!--1 prog--<--2 prog--<=--2)
 (declare prog--==--1 prog--==--2 prog-->!!--2 prog-->--2 prog-->=--2 prog--NaN?--1)
@@ -1932,7 +1941,7 @@
                       (if (or (nil? arr) (= (alength arr) 0)) nil (aget arr 0)))
                     ;; a struct block (0x1A) that is a LineRange: its first line (c-speed Unit 1)
                     (if (= tb 26)
-                      (if (prog-h-tuple? coll) (if (= (rt-seqn coll 4) 0) nil (rt-seqat coll 4 0)) (if (line-range? coll) (prog-h-struct-call " vs-line-range-first" coll) (if (line-view? coll) (line-view-first coll) (coll-first-rest coll))))
+                      (if (prog-h-tuple? coll) (if (= (rt-seqn coll 4) 0) nil (rt-seqat coll 4 0)) (if (file-range? coll) (prog-h-struct-call " vs-file-range-first" coll) (if (line-range? coll) (prog-h-struct-call " vs-line-range-first" coll) (if (line-view? coll) (line-view-first coll) (coll-first-rest coll)))))
                       (coll-first-rest coll)))))))))))
 
 ;; ─── seq + iteration core ────────────────────────────────────
@@ -6091,13 +6100,17 @@
       (prog-h-ea-snapshot s)
       ;; a LineRange (c-speed Unit 1): the items of its lines — seq, rest, next and the lazy map / filter / keep walk
       ;; read one through here (prog--seq's and prog--rest's / prog--next's seqkind-0 arm)
-      (if (line-range? s)
-        (rt-items (prog-h-struct-call " vs-line-range-lines" s))
-        (if (line-view? s)
-          s
-          (throw (prog-h-throwable "java.lang.IllegalArgumentException"
-                                 (rt-scat "Don't know how to create ISeq from: "
-                                          (prog-h-class-name s)))))))))
+      (if (deferred-text? s)
+        (rt-items (materialise-text! s))
+        (if (file-range? s)
+          (rt-items (prog-h-struct-call " vs-file-range-lines" s))
+        (if (line-range? s)
+          (rt-items (prog-h-struct-call " vs-line-range-lines" s))
+            (if (line-view? s)
+              s
+              (throw (prog-h-throwable "java.lang.IllegalArgumentException"
+                                     (rt-scat "Don't know how to create ISeq from: "
+                                              (prog-h-class-name s)))))))))))
 ;; THE CELL VIEW of a non-lazy source's items it[j..n): a chunk of up to 32 a step when it is chunked (ch), one cell
 ;; a step when not; nil past the end. Reading them runs no fn.
 (defn prog-h-lzix [it j n ch]
@@ -6477,7 +6490,7 @@
   (max floor (ceil-div n w)). A K that covers the source (the floor past n included)
   leaves one slice — the W = 1 path by arithmetic, not by a branch."
   [n w]
-  (prog--max--2 prog-h-fold-floor (quot (+ n (dec w)) w)))
+  (prog--max--2 prog-h-fold-floor (prog--quot--2 (+ n (dec w)) w)))
 
 (declare prog-h-coll-subvec prog-h-gen-kind prog-h-coll-range)
 
@@ -6491,7 +6504,9 @@
   and the line-aligned slices belong to its line view, which is what the fold sites
   hand the engine (F6a-5's seed route)."
   [coll k]
-  (if (line-view? coll)
+  (if (file-range? coll)
+    (file-slices coll k)
+    (if (line-view? coll)
     (let [n (line-view-count coll)]
       (loop [i 0
              acc (rt-vec0)]
@@ -6499,8 +6514,8 @@
           (recur (+ i k)
                  (rt-vconj acc
                            (prog-h-coll-subvec coll i (prog--min--2 n (+ i k)))))
-          (if (= (rt-vcount acc) 0) (prog--vector--1 coll) acc))))
-    (if (rt-vec? coll)
+            (if (= (rt-vcount acc) 0) (prog--vector--1 coll) acc))))
+      (if (rt-vec? coll)
       (let [n (rt-vcount coll)]
         (loop [i 0
                acc (rt-vec0)]
@@ -6521,7 +6536,7 @@
                 (recur (+ i k)
                        (rt-vconj acc (prog-h-coll-range ai (+ ai (* c st)) st))))
               (if (= (rt-vcount acc) 0) (prog--vector--1 coll) acc))))
-        (prog--vector--1 coll)))))
+        (prog--vector--1 coll))))))
 
 (defn prog-h-fold-reduce
   "One slice's reduce for the engine: prog--reduce--3's walks for the slice shapes
@@ -6556,6 +6571,36 @@
                        r)))
             acc))))))
 
+;; ── W12: answers by content (2026-11-13) ──
+;; prog-h-fold-cache: nil (the default) = the engine exactly as it was. Armed
+;; with a map (fold-cache-arm!), prog-h-fold-slices consults it per slice: a
+;; slice whose content key was answered before — same step fn, same content —
+;; contributes its banked partial instead of recomputing, so a repeat fold over
+;; an unchanged source costs the keying pass, and an appended source folds only
+;; its new slices. Content keys only, never identities of convenience: a line
+;; view keys by its leaf's address and its bounds, a kind-1 range by its
+;; arithmetic (start, step, count), a vector by its content-addressed root.
+;; A slice with no content key is never cached; exceptions and deopts are
+;; never cached (only a unit's [0 partial] answer is banked).
+(def prog-h-fold-cache (prog--atom--1 (rt-nil)))
+
+(defn fold-cache-arm!
+  "Arm the W12 content cache for fold slices (an empty map), or disarm it
+  (the default state) with (fold-cache-arm! false)."
+  ([] (prog--swap!--2 prog-h-fold-cache (fn [m] {})))
+  ([on] (prog--swap!--2 prog-h-fold-cache (fn [m] (if on {} (rt-nil))))))
+
+(defn- prog-h-fold-slice-key [step slice]
+  (if (line-range? slice)
+    [step :line-view (rt-addr (rt-struct-get slice 0)) (rt-struct-get slice 1)
+     (rt-struct-get slice 2)]
+    (if (rt-vec? slice)
+      [step :vector (rt-addr slice)]
+      (if (= (prog-h-gen-kind slice) 1)
+        [step :range (frame-slot-int slice 5) (frame-slot-int slice 6)
+         (frame-slot-int slice 7)]
+        (rt-nil)))))
+
 (defn prog-h-fold-slices
   "F6c-4 + F6c-6, the engine. combinef combines the slices' partials; slice-fn
   reduces one slice to its partial; seed is applied ONCE, as the combine's first
@@ -6579,21 +6624,36 @@
   runs prog--reduce--3 (which unwraps, so the combine saw a plain partial), 221.
   Pinned by vs/test/vs/fold_engine_reduced_test.vs."
   [combinef slice-fn slices seed rerun]
-  (let [units (prog--thread-pmap-chunks--2 (fn [slice]
-                                             (try
-                                               [0 (slice-fn slice)]
-                                               (catch :default e
-                                                 (if (rt-ident? (-c2-get3 (if
-                                                                            (rt-map? e)
-                                                                            (-c2-get3 e
-                                                                              :data
-                                                                              (rt-nil))
-                                                                            (rt-nil))
-                                                                          :vs.fold/deopt
-                                                                          (rt-nil))
-                                                                prog-h-fold-deopt-mark)
-                                                   [2 (rt-nil)]
-                                                   [1 e])))) slices)]
+  (let [unit (fn [slice]
+               (try
+                 [0 (slice-fn slice)]
+                 (catch :default e
+                   (if (rt-ident? (-c2-get3 (if
+                                              (rt-map? e)
+                                              (-c2-get3 e
+                                                        :data
+                                                        (rt-nil))
+                                              (rt-nil))
+                                            :vs.fold/deopt
+                                            (rt-nil))
+                                  prog-h-fold-deopt-mark)
+                     [2 (rt-nil)]
+                     [1 e]))))
+        runner (if (rt-nil? (deref prog-h-fold-cache))
+                 unit
+                 (fn [slice]
+                   (let [k (prog-h-fold-slice-key slice-fn slice)]
+                     (if (rt-nil? k)
+                       (unit slice)
+                       (let [hit (prog--get--2 (deref prog-h-fold-cache) k)]
+                         (if (rt-nil? hit)
+                           (let [u (unit slice)]
+                             (if (= (prog--nth--2 u 0) 0)
+                               (prog--swap!--2 prog-h-fold-cache
+                                               (fn [m] (prog--assoc--3 m k (prog--nth--2 u 1)))))
+                             u)
+                           [0 hit]))))))
+        units (prog--thread-pmap-chunks--2 runner slices)]
     (loop [i 0
            acc seed]
       (if (< i (rt-vcount units))
@@ -6614,19 +6674,21 @@
   counts read as the measured K of F6c-2) over a splittable source; any other
   source answers one slice, itself."
   [n coll]
-  (if (if (line-view? coll)
-        true
-        (if (rt-vec? coll) true (= (prog-h-gen-kind coll) 1)))
+  (if (file-range? coll)
+    (split coll (if (rt-nil? n) (prog--available-processors--0) n))
+    (if (if (line-view? coll)
+          true
+          (if (rt-vec? coll) true (= (prog-h-gen-kind coll) 1)))
     (let [cnt (if (line-view? coll)
                 (line-view-count coll)
                 (if (rt-vec? coll)
                   (rt-vcount coll)
                   (num-long (frame-slot-int coll 7))))
-          k (if (if (rt-nil? n) true (< n 1))
-              (prog-h-fold-k cnt (prog--available-processors--0))
-              n)]
-      (split coll k))
-    (prog--vector--1 coll)))
+            k (if (if (rt-nil? n) true (< n 1))
+                (prog-h-fold-k cnt (prog--available-processors--0))
+                n)]
+        (split coll k))
+      (prog--vector--1 coll))))
 
 (defn prog--fold--4
   "fold, Eve's four-place arity (eve.thread.fold's (fold n combinef reducef
@@ -6640,7 +6702,9 @@
   (let [seed (rt-call0 combinef)]
     (prog-h-fold-slices combinef
                         (fn [s]
-                          (prog-h-fold-reduce reducef (rt-call0 combinef) s))
+                          (if (file-slice-desc? s)
+                            (prog-h-file-slice-fold s reducef (rt-call0 combinef))
+                            (prog-h-fold-reduce reducef (rt-call0 combinef) s)))
                         (prog-h-fold-slices-of n coll) seed
                         (fn []
                           (rt-call2 combinef seed
@@ -6912,10 +6976,12 @@
                   (frame-slot-offset r 0)
                   (recur (if (< k 2) (prog--seq (rt-cell-rest s)) (rt-cell-rest s)) r))))))))
     ;; a LineRange (c-speed Unit 1): its lines in order, each made as it is reached (line-range-reduce)
-    (if (line-range? c)
-      (rt-call3 (rt-var-find " vs-line-range-reduce") f init c)
-      (if (prog-h-kv-map? c)
-        (prog-h-reduce-map f c true init)
+    (if (file-range? c)
+      (rt-call3 (rt-var-find " vs-file-range-reduce") f init c)
+      (if (line-range? c)
+        (rt-call3 (rt-var-find " vs-line-range-reduce") f init c)
+        (if (prog-h-kv-map? c)
+          (prog-h-reduce-map f c true init)
         (let [it (rt-lix (rt-items c))
               n (rt-hof-len it)]
           (loop [hi 0 lo 0 acc init]
@@ -6924,7 +6990,7 @@
                 (if (prog-h-reduced? r)
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-              acc)))))))
+              acc))))))))
 (defn prog--reduce--2 [f c]
   (if (rt-lazy? c)
     (if (< 0 (prog-h-gen-kind c))
@@ -12262,7 +12328,7 @@
 ;; (`leg:runtime.box-nil` is uncached — measured), where the rows answered the 0 sentinel;
 ;; the bodies answer `(rt-nil)` (the 0 sentinel itself) or an operand they already hold
 (defn prog--str--0 [] (rt-str1 (rt-nil)))
-(defn prog--str--1 [a] (prog-h-str1 a))
+(defn prog--str--1 [a] (if (deferred-text? a) (materialise-text! a) (prog-h-str1 a)))
 (defn prog--str--2 [a b] (rt-scat (prog-h-str1 a) (prog-h-str1 b)))
 (defn prog--str--3 [a b c] (rt-scat (prog--str--2 a b) (prog-h-str1 c)))
 (defn prog--str--4 [a b c d] (rt-scat (prog--str--3 a b c) (prog-h-str1 d)))
@@ -12456,7 +12522,10 @@
 ;; registry lookup and a CAS-published cache a line (MEASURED 2026-11-09 on pair f5cf3b53, vanilla_1brc 100k: ~52 us a
 ;; line to read them, the fold over them 4x the fold over strings). The view stays the fused loop's (line-view-of), the
 ;; LineRange F1's door (line-range-of); both unchanged.
-(defn prog--clojure-string--split-lines [s] (rt-cs-split s "\n" 1))
+(defn prog--clojure-string--split-lines [s]
+  (if (deferred-text? s)
+    (deferred-text-range s)
+    (if (file-range? s) s (rt-cs-split s "\n" 1))))
 ;; UP1 A1, strings in CHARS: a user namespace's `count`, `subs`, clojure.string/index-of and last-index-of are these
 ;; (the analyzer routes them here — analyzer.vs text-core-name): Clojure's String is a sequence of chars, this leg's
 ;; char a code point (a stray byte one char, as a string's seq reads it), so a string counts, slices and indexes in
@@ -16884,6 +16953,18 @@
     (rt-strlen s)
     (throw (prog-h-throwable "java.lang.IllegalArgumentException"
                              (rt-scat "rt-text-bytes: not a string: " (prog-h-class-name s))))))
+;; rt-scan16: the smallest i in ws..we whose byte at (base + i) is C, else we. This defn
+;; is the semantic reference — a plain scalar loop (an earlier SWAR draft used
+;; unchecked-multiply/unchecked-subtract, which do not resolve inside core's own mint
+;; context: "Unable to resolve symbol: unchecked-multiply in this context", core mint
+;; E row, 2026-11-12). In a proven-long frame the rung (jit_wasm.vs op 69,
+;; wasm/backend.vs's d-rung-scan16 twin) intercepts the call and emits the 16-byte
+;; vector scan inline; every other frame executes this body.
+(defn rt-scan16 [base ws we C]
+  (loop [i ws]
+    (if (>= i we)
+      we
+      (if (= (mmap/u8 (+ base i)) C) i (recur (inc i))))))
 ;; the start of s's trailing run of empty lines: from its end n, each \n stepped over with the \r before it
 (defn line-range-lim [s n]
   (loop [e n]
@@ -16901,9 +16982,19 @@
         (prog--clojure-string--split-lines s)))
     (prog--clojure-string--split-lines s)))
 ;; THE WINDOW's materialization: the bytes [lo, hi) of s — a string, or a LineRange's leaf — as a fresh string
-;; (rt-ssub: a STRING_LEAF over a copy of the bytes). F4 (Unit 2) removes it where the window does not escape.
+;; (rt-ssub: a STRING_LEAF over a copy of the bytes). F4 (Unit 2) removes it where the window does not escape:
+;; under W3 the removal is §5's escape rewrite in the kernel pass (bw_root classifies every use of a window
+;; binding; a use it does not rewrite is an escape and is rewritten to a call of this defn), so this defn is the
+;; semantics of record every window use falls back to — not a per-line cost the fused fold pays by default.
 (defn bw-view [s lo hi]
   (rt-ssub (if (line-range? s) (rt-struct-get s 0) s) lo hi))
+;; the window primitives (W3 corpus half, byte-windows F4-6): over a window (leaf, ws, we) of a leaf's bytes —
+;; key-base answers the address of the window's first byte (a leaf's bytes sit at +24 past its rt-addr word),
+;; key-len the window's length in bytes. bw_root lowers a call over a tracked window to the window's own slots
+;; (W3 §7 C7) and never emits these names there; a call in unfused code is the caller's own window discipline,
+;; exactly as bw-view's callers hold its invariants.
+(defn key-base [leaf ws we] (+ (rt-addr leaf) 24 ws))
+(defn key-len [leaf ws we] (- we ws))
 ;; the end of the line starting at p: the \n at or past p before hi, else hi
 (defn line-range-eol [leaf p hi]
   (let [f (rt-str-find leaf "\n" p)]
@@ -16949,6 +17040,399 @@
         lo (rt-struct-get lr 1)
         hi (rt-struct-get lr 2)]
     (if (< lo (rt-struct-get lr 3)) (line-range-line leaf lo (line-range-eol leaf lo hi) hi) (rt-nil))))
+;; ══ THE FOLD'S LINE SOURCE (the direct fold walk — analyzer.vs F6 DIRECT, arm A') ════════════════════════════════════
+;; A fold site written (reduce rf init (pmap chunk-fn (partition-all n lines))), lines the split-lines of a text, is
+;; handed its chunks as LineRanges over the text's ONE leaf instead of vectors of line strings: no line is made on the
+;; caller, each worker walks its own byte range (the aggregation loop's line arm, macros.vs -agg-loop; F1's arm 1), and
+;; the chunks are exactly partition-all's — n lines each, the last one shorter — so the site answers what it answered.
+;; [leaf lo hi lim] of a LineRange, nil for anything else: the line arm's door (rt-window-parts' pattern)
+(defn prog-h-line-parts [s]
+  (if (line-range? s)
+    (prog--vector--4 (rt-struct-get s 0) (rt-struct-get s 1) (rt-struct-get s 2) (rt-struct-get s 3))
+    (rt-nil)))
+;; lr's lines n at a time, each chunk a LineRange over the same leaf. A chunk's lines are lr's own: its hi and lim are
+;; the byte past its last line's \n (never past lr's), so the line rule ends each line where lr's walk ends it — the \r
+;; before a \n left out, a last line with no \n ending at hi — and the chunk's walk stops at the next chunk's start.
+;; prog-h-line-skip: the start of the line n lines past the line that starts at p — one past its n-th \n at or after
+;; p, or hi + 1 when the text ends first (line-range-eol's rule: a line ends at the first \n at or past its start
+;; before hi, else at hi, and the next starts one past it). A byte loop over the leaf's own bytes (a STRING_LEAF's at
+;; +24, rt-scan16's read): MEASURED on pair 23818e80 (2026-11-14, 500,000 lines), the first body asked
+;; line-range-eol once a line and cut the chunks in 1,849 ms on the caller; the same count by a byte loop took 22 ms.
+(defn prog-h-line-skip [leaf p hi n]
+  (let [base (+ (rt-addr leaf) 24)]
+    (loop [q p k 0]
+      (if (< k n)
+        (if (< q hi)
+          (recur (+ q 1) (if (= (mmap/u8 (+ base q)) 10) (+ k 1) k))
+          (+ hi 1))
+        q))))
+(defn prog-h-line-chunks [lr n]
+  (let [leaf (rt-struct-get lr 0)
+        hi (rt-struct-get lr 2)
+        lim (rt-struct-get lr 3)]
+    (loop [p (rt-struct-get lr 1) acc (rt-vec0)]
+      (if (< p lim)
+        (let [e (prog-h-line-skip leaf p hi n)]
+          (recur e (rt-vconj acc (line-range leaf p (prog--min--2 e hi) (prog--min--2 e lim)))))
+        acc))))
+;; the n-line chunks of the text t's lines, or nil — t is not a flat string leaf of 1 to 2^31 - 1 bytes (a rope, "", a
+;; non-string), or n reads as no positive count: the site then runs its own form. n is read by partition-all's own
+;; rule (prog-h-lzcount, prog--partition-all--3's first line), so the chunks are partition-all's for every n it takes —
+;; a parsed long, a boxed one — and an n it refuses is refused here with its exception. A deferred text (slurp's
+;; answer for a regular file, W7) is materialised once through its cell, stamp-checked, as a string row would read it.
+(defn prog-h-fold-line-chunks [t n]
+  (let [k (prog-h-lzcount n)]
+    (if (< 0 k)
+      (let [s (if (deferred-text? t) (materialise-text! t) t)]
+        (if (line-range-leaf? s)
+          (let [len (rt-strlen s)]
+            (if (if (< 0 len) (< len 2147483647) false)
+              (prog-h-line-chunks (line-range s 0 len (line-range-lim s len)) k)
+              (rt-nil)))
+          (rt-nil)))
+      (rt-nil))))
+;; is s a realized, counted source whose partitions the engine may take whole (a vector, a line view): a lazy seq keeps
+;; pmap's own window, so a fold over one stays as written
+(defn prog-h-fold-counted? [s]
+  (if (rt-vec? s) true (line-view? s)))
+;; THE SITE'S ENGINE (2026-11-14): (reduce rf init (pmap chunk-fn chunks)) with every unit under the engine's protocol —
+;; an exception or a deopt captured by its unit, the W12 runner when the cache is armed — and REDUCE's own combine
+;; instead of fold's: every partial is handed to rf as the value it is (a reduced one too: to a reduce it is an
+;; element), and an rf answer that is reduced stops the walk there and is unwrapped. So the answer is the written
+;; form's for any rf and any chunk-fn, with no algebra and no reduced-freedom assumed of either (the walk's own veto
+;; of a defn that names `reduced` is then a cost decision, not a correctness one).
+;; THE SCHEDULE IS pmap's OWN (prog--thread-pmap--2 over the slices: its chunking, its W + 2 futures in flight, its
+;; in-order join), walked lazily: a partial reaches rf the moment its unit is joined, so rf runs on the caller while
+;; the later units run on the workers, as in the written form. The first body joined EVERY unit
+;; (prog--thread-pmap-chunks--2: one future a slice, all spawned, all joined) and only then ran rf over the partials.
+;; MEASURED 2026-11-14 on pair 1f029f78, main's vanilla_1brc.vs, 500,000 rows in 25 chunks of 20,000, 4 workers
+;; (probes/sched_probe.vs, sched2_probe.vs; the ladder of the same hour): that body's units 1,589 ms and its 25
+;; merges 652 ms one after the other — 2,256 and 2,273 ms, and 2,538 / 2,587 in the ladder's own processes against
+;; 1,762 / 1,865 for the form as written; the partials merged as each unit joins, 1,830 to 2,118 ms against
+;; 1,937 to 2,275 for the written form in the same process. At two chunks the two bodies read the same.
+(defn prog-h-fold-site [rf slice-fn slices init rerun]
+  (let [unit (fn [slice]
+               (try
+                 [0 (slice-fn slice)]
+                 (catch :default e
+                   (if (rt-ident? (-c2-get3 (if (rt-map? e) (-c2-get3 e :data (rt-nil)) (rt-nil))
+                                            :vs.fold/deopt
+                                            (rt-nil))
+                                  prog-h-fold-deopt-mark)
+                     [2 (rt-nil)]
+                     [1 e]))))
+        runner (if (rt-nil? (deref prog-h-fold-cache))
+                 unit
+                 (fn [slice]
+                   (let [k (prog-h-fold-slice-key slice-fn slice)]
+                     (if (rt-nil? k)
+                       (unit slice)
+                       (let [hit (prog--get--2 (deref prog-h-fold-cache) k)]
+                         (if (rt-nil? hit)
+                           (let [u (unit slice)]
+                             (if (= (prog--nth--2 u 0) 0)
+                               (prog--swap!--2 prog-h-fold-cache
+                                               (fn [m] (prog--assoc--3 m k (prog--nth--2 u 1)))))
+                             u)
+                           [0 hit]))))))]
+    (loop [us (prog--seq (prog--thread-pmap--2 runner slices))
+           acc init]
+      (if (rt-nil? us)
+        acc
+        (let [u (prog--first us)
+              code (prog--nth--2 u 0)]
+          (if (= code 2)
+            (rerun)
+            (if (= code 1)
+              (throw (prog--nth--2 u 1))
+              (let [r (rt-call2 rf acc (prog--nth--2 u 1))]
+                (if (prog-h-reduced? r)
+                  (frame-slot-offset r 0)
+                  (recur (prog--next us) r))))))))))
+
+;; ══ THE FILE RANGE + DEFERRED TEXT (W7, Landing E) ═══════════════════════════════════════════
+;; A file-range is the bytes [off, off+len) of one regular file, held as a struct of the
+;; LineRange genus: [path stamp off len], stamp the vector [dev ino size mtim] read from the
+;; fd the caller itself opened (wasi/fd-filestat — the P1 port row). It holds NO address and
+;; NO bytes: every read re-opens the path, re-checks the stamp against the fd, reads, and
+;; re-checks before close; a changed file throws the one named error (fr-throw! is its only
+;; construction site) — never silently answers new bytes. A deferred-text is [path stamp
+;; cell]: what slurp answers for a regular file (open + stamp, no read); the string rows in
+;; the branched set (split-lines / count / str) materialise it once through the cell, and
+;; split-lines answers the file-range over the same stamp, so a fold over the lines takes
+;; fold's split door into stamped per-slice brackets. Reads are whole-file reads windowed in
+;; memory at this pin (wasi/path-read + bw-view): no sized-leaf allocator exists core-side
+;; for the addressed pread row — the stamp discipline, the safety property, is exact.
+;; (the W7 declare lives at the file's head, beside (declare rt-ptab-put! …) —
+;;  the mint session's define-or-declare-before-use rule.)
+
+;; the named error's ONE construction site (W7 C2): an ex-info whose data names
+;; :file-range/stamp-mismatch, with the path, the expected stamp, and — when the bracket
+;; learned them — the found stamp and the short-read position/count.
+(defn fr-throw! [path expected found pos got]
+  (let [m (rt-passoc (rt-passoc (rt-passoc (rt-map0) :name :file-range/stamp-mismatch) :path path) :expected expected)
+        m (if (rt-nil? found) m (rt-passoc m :found found))
+        m (if (rt-nil? pos) m (rt-passoc (rt-passoc m :pos pos) :got got))]
+    (throw (prog--ex-info--2 "file-range stamp mismatch" m))))
+
+;; an i64 from 8 bytes of a filestat byte string, little-endian (rt-str-byte-at reads)
+(defn fr-u64 [s off]
+  (loop [i 0 acc 0]
+    (if (< i 8)
+      (recur (+ i 1) (prog--bit-or--2 acc (prog--bit-shift-left--2 (rt-str-byte-at s (+ off i)) (* i 8))))
+      acc)))
+
+;; the stamp of an open fd: [dev ino size mtim] from wasi/fd-filestat's 64-byte record
+;; (dev @0, ino @8, size @32, mtim @48), or nil when the row fails
+(defn file-stamp-of-fd [fd]
+  (let [s (wasi/fd-filestat fd)]
+    (if (rt-nil? s)
+      (rt-nil)
+      (prog--vector--4 (fr-u64 s 0) (fr-u64 s 8) (fr-u64 s 32) (fr-u64 s 48)))))
+
+(defn file-range-qname [] "vs.core/FileRange")
+;; the shape id, registering it — and the layout keyword, the type's word and the hooks
+;; beside it — on the first call; the shape test is installed last (line-range-shape's order)
+(defn file-range-shape []
+  (let [id (rt-var-find " vs-file-range-shape")]
+    (if (rt-nil? id)
+      (let [q (file-range-qname)
+            names ["path" "stamp" "off" "len"]
+            types [4 4 1 1]
+            sh (prog-h-type-shape! q names types)]
+        (rt-var-set! " vs-file-range-word" (prog-h-type-claim! q))
+        (rt-var-set! " vs-file-range-lay"
+                     (prog--keyword--1 (prog--str--2 "vs-lay-" (rt-str-hash32 (prog-h-shape-sig q names types)))))
+        (rt-var-set! " vs-file-range-first" (fn [r] (let [ls (fr-materialise-lines r)] (if (= (rt-vcount ls) 0) (rt-nil) (prog--nth--2 ls 0)))))
+        (rt-var-set! " vs-file-range-lines" (fn [r] (fr-materialise-lines r)))
+        (rt-var-set! " vs-file-range-count" (fn [r] (rt-vcount (fr-materialise-lines r))))
+        (rt-var-set! " vs-file-range-reduce" (fn [f init r] (prog--reduce--3 f init (fr-materialise-lines r))))
+        (rt-var-set! " vs-file-range-shape" sh)
+        (rt-var-set! " vs-file-range?" (fn [x] (= (rt-struct-shape x) sh)))
+        sh)
+      id)))
+;; is x a file-range: a struct block of the FileRange shape (false before any was built)
+(defn file-range? [x]
+  (if (prog-h-struct? x)
+    (let [h (rt-var-find " vs-file-range?")]
+      (if (rt-nil? h) false (rt-truthy? (rt-call1 h x))))
+    false))
+;; the builder: one struct block, EVERY field written before it is answered (rule 12)
+(defn file-range [path stamp off len]
+  (let [sh (file-range-shape)
+        s (rt-struct-alloc-t sh (rt-var-find " vs-file-range-word") (rt-var-find " vs-file-range-lay") 0)]
+    (rt-struct-set-mut s 0 path)
+    (rt-struct-set-mut s 1 stamp)
+    (rt-struct-set-mut s 2 off)
+    (rt-struct-set-mut s 3 len)
+    s))
+(defn file-range-size [r] (prog--nth--2 (rt-struct-get r 1) 2))
+;; (file-range-of p): the whole of the regular file at p as a range, or nil — p does not
+;; name a regular file (open fails, or the fd's filetype is not 4). Open + stamp only.
+(defn file-range-of [p]
+  (let [fd (wasi/open p)]
+    (if (rt-nil? fd)
+      (rt-nil)
+      (try
+        (if (= (wasi/fd-filetype fd) 4)
+          (let [st (file-stamp-of-fd fd)]
+            (if (rt-nil? st)
+              (rt-nil)
+              (file-range p st 0 (prog--nth--2 st 2))))
+          (rt-nil))
+        (finally (wasi/close fd))))))
+
+(defn deferred-text-qname [] "vs.core/DeferredText")
+(defn deferred-text-shape []
+  (let [id (rt-var-find " vs-deferred-text-shape")]
+    (if (rt-nil? id)
+      (let [q (deferred-text-qname)
+            names ["path" "stamp" "cell"]
+            types [4 4 4]
+            sh (prog-h-type-shape! q names types)]
+        (rt-var-set! " vs-deferred-text-word" (prog-h-type-claim! q))
+        (rt-var-set! " vs-deferred-text-lay"
+                     (prog--keyword--1 (prog--str--2 "vs-lay-" (rt-str-hash32 (prog-h-shape-sig q names types)))))
+        (rt-var-set! " vs-deferred-text-shape" sh)
+        (rt-var-set! " vs-deferred-text?" (fn [x] (= (rt-struct-shape x) sh)))
+        sh)
+      id)))
+(defn deferred-text? [x]
+  (if (prog-h-struct? x)
+    (let [h (rt-var-find " vs-deferred-text?")]
+      (if (rt-nil? h) false (rt-truthy? (rt-call1 h x))))
+    false))
+(defn deferred-text [path stamp cell]
+  (let [sh (deferred-text-shape)
+        s (rt-struct-alloc-t sh (rt-var-find " vs-deferred-text-word") (rt-var-find " vs-deferred-text-lay") 0)]
+    (rt-struct-set-mut s 0 path)
+    (rt-struct-set-mut s 1 stamp)
+    (rt-struct-set-mut s 2 cell)
+    s))
+;; slurp's deferred answer for a regular file: the cell over file-range-of's stamp, or nil
+(defn deferred-text-of [p]
+  (let [r (file-range-of p)]
+    (if (rt-nil? r)
+      (rt-nil)
+      (deferred-text p (rt-struct-get r 1) (prog--atom--1 (rt-nil))))))
+;; the whole-file range a deferred text stands for (its stamp, off 0, the stamped size)
+(defn deferred-text-range [dt]
+  (file-range (rt-struct-get dt 0) (rt-struct-get dt 1) 0 (prog--nth--2 (rt-struct-get dt 1) 2)))
+
+;; the worker/caller bracket open: fd of the range's path, its stamp re-read from the fd
+;; and compared before any byte is read; a file that is gone, no longer regular, or no
+;; longer the stamped file throws the named error here
+(defn fr-open-stamped [range]
+  (let [path (rt-struct-get range 0)
+        fd (wasi/open path)]
+    (if (rt-nil? fd)
+      (fr-throw! path (rt-struct-get range 1) (rt-nil) (rt-nil) (rt-nil))
+      (if (= (wasi/fd-filetype fd) 4)
+        (let [st (file-stamp-of-fd fd)]
+          (if (= st (rt-struct-get range 1))
+            fd
+            (do (wasi/close fd) (fr-throw! path (rt-struct-get range 1) st (rt-nil) (rt-nil)))))
+        (do (wasi/close fd) (fr-throw! path (rt-struct-get range 1) (rt-nil) (rt-nil) (rt-nil)))))))
+;; the bracket's close-side re-stamp: the stamp read again from the same fd before close;
+;; a change during the read throws the named error
+(defn fr-restamp! [range fd]
+  (let [st (file-stamp-of-fd fd)]
+    (if (= st (rt-struct-get range 1))
+      (rt-nil)
+      (fr-throw! (rt-struct-get range 0) (rt-struct-get range 1) st (rt-nil) (rt-nil)))))
+;; the range's bytes as a string, inside the bracket: read, length-checked (a short read
+;; is a stamp-class change and throws with :pos/:got), re-stamped, the window answered
+(defn fr-materialise-text [range]
+  (let [fd (fr-open-stamped range)]
+    (try
+      (let [path (rt-struct-get range 0)
+            off (rt-struct-get range 2)
+            len (rt-struct-get range 3)
+            text (wasi/path-read path)
+            _ (if (rt-num? text) (fr-throw! path (rt-struct-get range 1) (rt-nil) (rt-nil) (rt-nil)) (rt-nil))
+            avail (rt-strlen text)
+            _ (if (< avail (+ off len)) (fr-throw! path (rt-struct-get range 1) (rt-nil) off (prog--max--2 0 (- avail off))) (rt-nil))
+            out (bw-view text off (+ off len))]
+        (fr-restamp! range fd)
+        out)
+      (finally (wasi/close fd)))))
+;; the range's lines: the split of its materialised text ("" — an empty range — is [""])
+(defn fr-materialise-lines [range]
+  (rt-cs-split (fr-materialise-text range) "\n" 1))
+;; the materialise-once read of a deferred text: the winner of the cell CAS answers its
+;; leaf; a loser answers the winner's; a thread whose own read throws has stored nothing
+(defn materialise-text! [dt]
+  (let [cell (rt-struct-get dt 2)
+        cur (rt-atom-peek cell)]
+    (if (prog--string?--1 cur)
+      cur
+      (let [leaf (fr-materialise-text (deferred-text-range dt))]
+        (if (prog--compare-and-set!--3 cell (rt-nil) leaf)
+          leaf
+          (let [w (rt-atom-peek cell)]
+            (if (prog--string?--1 w) w leaf)))))))
+;; E, the end of the file's lines: size less its trailing run of empty lines, read from
+;; the last min(size, 65536) bytes by line-range-lim's own rule over the window leaf
+(defn fr-tail-of-text [text size]
+  (let [n (prog--min--2 size 65536)
+        start (- size n)
+        w (bw-view text start size)]
+    (+ start (line-range-lim w (rt-strlen w)))))
+(defn fr-tail-end [range]
+  (let [size (file-range-size range)]
+    (if (= size 0)
+      0
+      (let [fd (fr-open-stamped range)]
+        (try
+          (let [text (wasi/path-read (rt-struct-get range 0))
+                _ (if (rt-num? text) (fr-throw! (rt-struct-get range 0) (rt-struct-get range 1) (rt-nil) (rt-nil) (rt-nil)) (rt-nil))
+                e (fr-tail-of-text text size)]
+            (fr-restamp! range fd)
+            e)
+          (finally (wasi/close fd)))))))
+;; (file-slices range k): the range's line-aligned slice descriptors [range off len], k
+;; read as the slice COUNT (fold's split contract over a range — its element count is not
+;; known without reading it). Nominal starts at i*ceil(size/k), each aligned forward to
+;; just past the next \n (capped at E), monotone-clamped; zero-length slices dropped.
+;; One bracket: the alignment scan reads the text once, between the two stamp checks.
+(defn file-slices [range k]
+  (let [size (file-range-size range)]
+    (if (= size 0)
+      (prog--vector--1 (prog--vector--3 range 0 0))
+      (let [fd (fr-open-stamped range)]
+        (try
+          (let [path (rt-struct-get range 0)
+                text (wasi/path-read path)
+                _ (if (rt-num? text) (fr-throw! path (rt-struct-get range 1) (rt-nil) (rt-nil) (rt-nil)) (rt-nil))
+                _ (if (< (rt-strlen text) size) (fr-throw! path (rt-struct-get range 1) (rt-nil) 0 (rt-strlen text)) (rt-nil))
+                e (fr-tail-of-text text size)
+                w (prog--max--2 1 k)
+                step (prog--quot--2 (+ size (dec w)) w)
+                starts (loop [i 1 acc (rt-vec0) prev 0]
+                         (if (< i w)
+                           (let [nom (* i step)
+                                 al (if (< nom e)
+                                      (let [ix (rt-str-find text "\n" nom)]
+                                        (if (rt-nil? ix) e (prog--min--2 e (+ ix 1))))
+                                      e)
+                                 al (prog--max--2 al prev)]
+                             (recur (+ i 1) (rt-vconj acc al) al))
+                           acc))
+                bounds (rt-vconj starts e)
+                out (loop [i 0 acc (rt-vec0) prev 0]
+                      (if (< i (rt-vcount bounds))
+                        (let [nx (prog--nth--2 bounds i)]
+                          (recur (+ i 1) (if (< prev nx) (rt-vconj acc (prog--vector--3 range prev (- nx prev))) acc) nx))
+                        acc))
+                out (if (= (rt-vcount out) 0) (prog--vector--1 (prog--vector--3 range 0 e)) out)]
+            (fr-restamp! range fd)
+            out)
+          (finally (wasi/close fd)))))))
+;; a slice descriptor: a 3-vector whose first element is a file-range
+(defn file-slice-desc? [x]
+  (if (rt-vec? x)
+    (if (= (rt-vcount x) 3)
+      (file-range? (prog--nth--2 x 0))
+      false)
+    false))
+;; one slice's fold, the engine's slice-fn over a descriptor: the stamped bracket, the
+;; slice's lines by the kernel split, prog-h-fold-reduce from the slice's seed — a reduced
+;; or an exception passes through prog-h-fold-reduce's own contract. An empty slice of an
+;; empty file is its one empty line; any other empty slice is the seed itself.
+(defn prog-h-file-slice-fold [desc reducef seed]
+  (let [range (prog--nth--2 desc 0)
+        off (prog--nth--2 desc 1)
+        len (prog--nth--2 desc 2)]
+    (if (= len 0)
+      (if (= (file-range-size range) 0)
+        (prog-h-fold-reduce reducef seed (prog--vector--1 ""))
+        seed)
+      (let [fd (fr-open-stamped range)]
+        (try
+          (let [path (rt-struct-get range 0)
+                text (wasi/path-read path)
+                _ (if (rt-num? text) (fr-throw! path (rt-struct-get range 1) (rt-nil) (rt-nil) (rt-nil)) (rt-nil))
+                avail (rt-strlen text)
+                _ (if (< avail (+ off len)) (fr-throw! path (rt-struct-get range 1) (rt-nil) off (prog--max--2 0 (- avail off))) (rt-nil))
+                lines (rt-cs-split (bw-view text off (+ off len)) "\n" 1)]
+            (fr-restamp! range fd)
+            (prog-h-fold-reduce reducef seed lines))
+          (finally (wasi/close fd)))))))
+;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
+;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
+;; string wasi/path-read answers, with file-bytes' error contract
+(defn prog--slurp--1 [f]
+  (let [p (prog--str--1 f)
+        dt (deferred-text-of p)]
+    (if (rt-nil? dt)
+      (let [r (wasi/path-read p)]
+        (if (rt-num? r)
+          (throw (if (= r 44)
+                   (prog-h-throwable "java.io.FileNotFoundException" (prog--str--2 p " (No such file or directory)"))
+                   (prog-h-throwable "java.io.IOException" (prog--str--4 "slurp: " p ": errno " r))))
+          r))
+      dt)))
+
 ;; ══ THE LINE VIEW (c-speed U2.2 LV) ═══════════════════════════════════════════
 ;; The vector of a string leaf's lines, answered by clojure.string/split-lines in
 ;; O(1): a slab struct of LineRange's genus (its own shape "vs.core/LineView",
@@ -19831,7 +20315,7 @@
 ;; $cnt / $len_any) -- `char-count`, which every user namespace's `count` is routed to (analyzer.vs text-core-name), is exactly that
 ;; call, and its refusals and answers are what a program sees today.
 (defn prog--alength--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (alength x)))
-(defn prog--count--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (count x)))))
+(defn prog--count--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (if (deferred-text? x) (prog--count--1 (materialise-text! x)) (if (file-range? x) (prog-h-struct-call " vs-file-range-count" x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (count x)))))))
 (defn array [& xs] (prog-h-ea-of (prog--vec--1 xs)))
 
 ;; par-xf-apply (CC-MISC-03; L06 C17 -- L09's row, the lane landing second applies the other's line): applies a
@@ -19861,11 +20345,13 @@
   used (partition-all) — for a stateless transducer the per-chunk sequence is
   the whole sequence either way, so the choice is invisible in the answer."
   [coll]
-  (if (if (line-view? coll)
-        true
-        (if (rt-vec? coll) true (= (prog-h-gen-kind coll) 1)))
-    (prog-h-fold-slices-of (rt-nil) coll)
-    (prog--partition-all--2 1024 coll)))
+  (if (file-range? coll)
+    (prog--partition-all--2 1024 (fr-materialise-lines coll))
+    (if (if (line-view? coll)
+          true
+          (if (rt-vec? coll) true (= (prog-h-gen-kind coll) 1)))
+      (prog-h-fold-slices-of (rt-nil) coll)
+      (prog--partition-all--2 1024 coll))))
 
 (defn par-xf-apply [xf coll]
   (if (prog--empty?--1 coll)

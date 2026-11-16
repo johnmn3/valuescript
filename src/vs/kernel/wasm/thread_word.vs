@@ -104,6 +104,7 @@
      (wasm/global ThreadUnsafe_THW_PSCR_FRAME {:mut :i32} 0)     ;; the current frame's table, 0 = no frame open
      (wasm/global ThreadUnsafe_THW_PSCR_REGIONS {:mut :i32} 0)   ;; stats: regions claimed on this thread
      (wasm/global ThreadUnsafe_THW_PSCR_PEAK {:mut :i32} 0)      ;; stats: the peak of TOP − the run's base, in bytes
+     (wasm/global ThreadUnsafe_THW_PSCR_WINROWS {:mut :i32} 0)   ;; stats: rows landed through add-row-w! on this thread (Landing C, W3 C8) — appended last, as every word here
 
      (wasm/defn thw_pscr_head {:export true} []
        (wasm/global-get ThreadUnsafe_THW_PSCR_HEAD))
@@ -133,4 +134,8 @@
        (wasm/global-get ThreadUnsafe_THW_PSCR_PEAK))
      (wasm/defn thw_pscr_peak_set {:export true :return :none} [n]
        (wasm/global-set ThreadUnsafe_THW_PSCR_PEAK n))
+     (wasm/defn thw_pscr_winrows {:export true} []
+       (wasm/global-get ThreadUnsafe_THW_PSCR_WINROWS))
+     (wasm/defn thw_pscr_winrows_set {:export true :return :none} [n]
+       (wasm/global-set ThreadUnsafe_THW_PSCR_WINROWS n))
    ])

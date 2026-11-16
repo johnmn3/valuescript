@@ -73,3 +73,20 @@
     (is (= "a" (nth (str/split-lines "a\nb") 0)))
     (is (= "b" (nth (str/split-lines "a\r\nb") 1)))
     (is (= "a" (nth (str/split-lines "a\r\nb") 0)))))
+
+;; ── W9 D1 (Landing D): lf_find's ctz — a needle at every offset across a word boundary ──────────────────
+;; lf_find (program_runtime.vs) finds a one-byte needle's index from the lowest set bit of its SWAR flag
+;; word; D1 replaced the multiply fold with one ctz. These rows pin the bit-to-byte index at every offset
+;; 0..17 (two words and the seam), present and absent, over window lengths 0..20 — through cs_find, the
+;; caller str/index-of reaches lf_find by.
+(deftest lf-find-offset-fuzz
+  (doseq [len (range 0 21) off (range 0 18)]
+    (let [base (apply str (repeat len "a"))
+          s (if (< off len) (str (subs base 0 off) "b" (subs base (inc off))) base)]
+      (is (= (if (< off len) off -1) (or (str/index-of s "b") -1)) (str "needle len " len " off " off))))
+  (doseq [len (range 0 21)]
+    (is (= -1 (or (str/index-of (apply str (repeat len "a")) "b") -1)) (str "absent len " len)))
+  (testing "multi-byte needles still take the candidate path"
+    (is (= 3 (str/index-of "aaaXYaaa" "XY")))
+    (is (= -1 (or (str/index-of "aaaXYaaa" "XZ") -1)))
+    (is (= ["a" "b" "c"] (str/split "a,b,c" ",")))))

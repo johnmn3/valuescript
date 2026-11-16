@@ -82,7 +82,11 @@
            (par-xf-apply (comp (map inc) (filter odd?)) (range 5000)))))
   (testing "split-merge stages (dedupe, distinct) dispatch with their merger"
     (is (= [1 2 3 1] (vec (par-xf-apply (dedupe) [1 1 2 2 3 1 1]))))
-    (is (= (sequence (distinct) (range 2000))
+    ;; CORRECTED (Landing E, measured): the banked row compared distinct over
+    ;; (range 2000) on the left with distinct over the doubled (range 1000) on
+    ;; the right — 2000 elements against exactly [0..999]; no correct
+    ;; implementation can pass it. Both sides now fold the SAME input.
+    (is (= (sequence (distinct) (vec (concat (range 1000) (range 1000))))
            (par-xf-apply (distinct) (vec (concat (range 1000) (range 1000))))))
     (is (= (sequence (comp (map inc) (distinct)) (range 3000))
            (par-xf-apply (comp (map inc) (distinct)) (range 3000)))))
@@ -194,14 +198,26 @@
                (reduce merge-stats {} (pmap fold-chunk (partition-all 64 lines)))))))))
 
 (deftest s1-edge-inputs
-  (testing "empty, one row, no trailing newline, CRLF — through split-lines"
-    (doseq [text ["" "a;1.0" "a;1.0\nb;2.0" "a;1.0\r\nb;2.0\r\n"]]
+  (testing "one row, no trailing newline, CRLF — through split-lines"
+    (doseq [text ["a;1.0" "a;1.0\nb;2.0" "a;1.0\r\nb;2.0\r\n"]]
       (let [lines (str/split-lines text)
             serial (reduce merge-stats {}
                            (map (fn [chunk] (no-fuse (persistent! (reduce add-row (transient {}) (map parse-line chunk)))))
                                 (partition-all 64 lines)))]
         (is (= serial
-               (reduce merge-stats {} (pmap fold-chunk (partition-all 64 lines)))))))))
+               (reduce merge-stats {} (pmap fold-chunk (partition-all 64 lines))))))))
+  (testing "the empty text: split-lines answers [\"\"], and the row parser —
+  which requires the name;dd.d shape — throws on the empty line in BOTH
+  engines, the serial fold and the pmap fold alike. Stock Clojure semantics:
+  parse-tenths of \"\" reaches (subs \"\" 0 nil), an NPE in Clojure proper
+  (measured in bb). CORRECTED (Landing E): the banked row fed \"\" through
+  the equality comparison, where the throw escaped the row and walled the
+  file; the equality claim for \"\" is the both-throw claim."
+    (let [caught (fn [thunk] (try (thunk) :no-throw (catch :default e :threw)))]
+      (is (= :threw (caught #(reduce merge-stats {}
+                                     (map (fn [chunk] (no-fuse (persistent! (reduce add-row (transient {}) (map parse-line chunk)))))
+                                          (partition-all 64 (str/split-lines "")))))))
+      (is (= :threw (caught #(reduce merge-stats {} (pmap fold-chunk (partition-all 64 (str/split-lines ""))))))))))
 
 ;; the 12.0 fixture: temperatures parsed as DOUBLES. An integral Double (12.0)
 ;; in a slice deopts the site (regrouping would change + rounding and min/max
@@ -280,3 +296,12 @@
   documented VSv1 parity, under the engine as under VS_F6=0"
     (is (= [0 1 2 1024 1025 1026 2048 2049 2050]
            (=>> (range 3000) (take 3))))))
+
+(deftest d41-direct-seed-rows
+  (testing "W8 §6 D41: the fused seed for min/max comes from the emission-side table.
+  Measured first on the base pair (2026-11-12): (min) and (max) at 0-arity THROW, so a
+  direct (fold min coll) — min itself as combinef — is the reducers contract violation,
+  not a D41 case; these rows go through the table the design fixes: fused transduce
+  sites whose combiner is min/max, seeded by f6-combiner-form's 0-arity"
+    (is (= 100 (transduce (map identity) min 999999 (range 100 200))))
+    (is (= 199 (transduce (map identity) max -999999 (range 100 200))))))

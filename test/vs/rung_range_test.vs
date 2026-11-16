@@ -93,3 +93,24 @@
   (is (= 0 (shr-prod 8 1)))
   (is (= 1 (shr-prod 4294967296 1)) "2^32 >>> 3 >> 29 = 1")
   (is (thrown? ArithmeticException (shr-prod -1 1))))
+
+;; ── F3r' (W4): loop-carried intervals — the proof closes, the values stay exact ─────────────────────────────
+;; lc-acc700: R5's trip-bounded accumulator (counter i, 100 trips, step 7) proves acc in [0 700]: bare ops,
+;; exact answer. lc-acc-over: the same shape past the cap — the step interval x trips leaves the 2^61 cap, so
+;; the proof refuses and the checked path throws at the same place it always did. lc-idx-seq: the scan-rows
+;; idx shape (bit-and (inc idx) 4095) from -1. lc-window-cursor: a let-bound end. lc-digits5 / lc-digits19:
+;; R6's geometric bound at 5 digits (T <= 18) and its refusal at 19 (checked path, still exact).
+(defn lc-acc700 [] (loop [i 0 acc 0] (if (< i 100) (recur (inc i) (+ acc 7)) acc)))
+(defn lc-acc-over [] (loop [i 0 acc 0] (if (< i 100) (recur (inc i) (+ acc 100000000000000000)) acc)))
+(defn lc-idx-seq [] (loop [idx -1 out []] (if (>= (count out) 10) out (recur (bit-and (inc idx) 4095) (conj out idx)))))
+(defn lc-window-cursor [] (let [end 1000] (loop [p 0] (if (>= p end) p (recur (+ p 8))))))
+(defn lc-digits5 [] (loop [i 0 acc 0] (if (< i 5) (recur (inc i) (+ (* acc 10) 7)) acc)))
+(defn lc-digits19 [] (loop [i 0 acc 0] (if (< i 19) (recur (inc i) (+ (* acc 10) 7)) acc)))
+
+(deftest loop-carried-proven
+  (is (= 700 (lc-acc700)) "trip-bounded accumulator, exact")
+  (is (thrown? ArithmeticException (lc-acc-over)) "over-cap sibling keeps the checked path and throws")
+  (is (= [-1 0 1 2 3 4 5 6 7 8] (lc-idx-seq)) "the idx shape from -1, exact sequence")
+  (is (= 1000 (lc-window-cursor)) "window cursor to a let-bound end")
+  (is (= 77777 (lc-digits5)) "digit fold, literal-bounded length 5")
+  (is (= 7777777777777777777 (lc-digits19)) "19-digit sibling: checked path, exact"))

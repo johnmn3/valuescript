@@ -1213,9 +1213,9 @@
      ;; stack at TALLY_ZP_HEAD_OFF, which any thread's drain pops whole — a chain changes owners only through
      ;; that one CAS or that one xchg, so exactly one drain walks a chain at a time.
      ;; a chunk for the pending chain, or 0: tl_wchunk's form without its trap — a staged chunk of the capacity
-     ;; or a fresh tl_alloc; the maker zeroes the slots before the chunk is linked anywhere (a staged chunk's
-     ;; entries are stale raw words, and a pending chunk is read by its slots up to n, each slot zeroed again
-     ;; by the drain that consumes it)
+     ;; or a fresh tl_alloc. The slots are NOT zeroed (rule 12: scratch is fully overwritten by each use
+     ;; before any read, never zeroed): a pending chunk is read by its slots only up to its count word, and
+     ;; tl_zp_push writes slot n before it raises that count, so no stale word is ever read.
      (wasm/defn- tl_zp_chunk [older]
        (wasm/let [cls :- :i32 (wasm/if (wasm/zero? older) (wasm/global-get TALLY_CHUNK_FIRST_CLASS) (wasm/global-get TALLY_CHUNK_CLASS))
                cap :- :i32 0
@@ -1225,12 +1225,6 @@
          (wasm/set! c (tl_chunk_take cap))
          (wasm/when (wasm/zero? c) (wasm/set! c (tl_alloc cls)))
          (wasm/when (wasm/<= c 0) (wasm/return 0))
-         (wasm/block zd
-           (wasm/loop zl
-             (wasm/br-if zd (wasm/>=u i cap))
-             (wasm/i32-store (wasm/+ (wasm/+ c 16) (wasm/shl i 2)) 0 :memory data)
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br zl)))
          (wasm/i32-store c older :memory data)
          (wasm/i32-store (wasm/+ c 4) 0 :memory data)
          (wasm/i32-store (wasm/+ c 8) 0 :memory data)
@@ -2026,7 +2020,7 @@
      ;; leaves it on a leftover list; leftovers are pushed on the DRAINING thread's own chain (ownership moves
      ;; with the drain) — a leftover push the allocator refuses is the counted leak again, the one refusal a
      ;; pend keeps. Runs only inside tl_flush_run (the re-entry guard already set): it calls the put, never
-     ;; the enqueue, so a drain cannot pend into itself. Chunks are given back drained and zeroed.
+     ;; the enqueue, so a drain cannot pend into itself. Chunks are given back drained; their slots are not zeroed (rule 12: every read of a chunk's slots is bounded by its count word).
      (wasm/defn- tl_zp_drain {:return :none} []
        (wasm/let [chain :- :i32 0
                own :- :i32 0
@@ -2067,7 +2061,6 @@
                (wasm/loop el
                  (wasm/br-if ed (wasm/>=u i n))
                  (wasm/set! x (wasm/i32-load (wasm/+ (wasm/+ c 16) (wasm/shl i 2)) :memory data))
-                 (wasm/i32-store (wasm/+ (wasm/+ c 16) (wasm/shl i 2)) 0 :memory data)
                  (wasm/when (wasm/not= x 0)
                    (wasm/set! b (wasm/bit-and x (wasm/global-get TALLY_LOW31)))
                    (wasm/set! d (tl_desc b))

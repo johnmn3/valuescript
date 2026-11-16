@@ -4215,9 +4215,26 @@
      ;; extcid_digest_equal — main's merkle-phase5: an equal-but-rebuilt root is the same root to CAS), and its
      ;; expected slot is minted again from the value it read; a slot whose SHA depended on the flag would make a swap!
      ;; that straddles set-defer-seal! fail its CAS for ever.
+     ;; LANDING C (W2c Arm 1): that determinism invariant is now carried by compare-time resolution, not by
+     ;; eagerness — a VAR ROOT (atom.vs atom_alloc_root, runtime.vs runtime_atom / runtime_volatile) is written
+     ;; PENDING by slot_store_root_deferred below, and atom_cas_x resolves a zero band in a validated copy
+     ;; before comparing (atom.vs). slot_store_root itself is unchanged and still writes every CAS-minted slot
+     ;; (k_extcid, tl_extcid, the runtime swap/reset/cas staging slots) and the registry root (:697): slots
+     ;; minted FOR a compare stay eager, so at most one side of any compare is ever pending.
      (wasm/defn slot_store_root {:return :none} [slot child]
        (_slot_head slot child)
        (_slot_bits_store slot (_slot_image slot child)))
+
+     ;; slot_store_root_deferred(slot, child) — a VAR ROOT's slot, written pending (W2c Arm 1): _slot_head as
+     ;; slot_store_root writes it (page CID, INNER_OFFSET, VERSION, FLAGS = ACTIVE alone — _slot_bits_store
+     ;; skipped) and the SHA band zero, byte-identical to a deferred slot_store slot (L14 C5): zero SHA already
+     ;; means "image not yet computed; compute on demand" everywhere else in this file. The image resolves at
+     ;; first compare (atom.vs atom_cas_x, in a copy — the installed slot is never written by a reader), at
+     ;; seal-fold (_ser_deferred, unchanged), or at publish/naming (program_runtime.vs rt-slot-text). A root
+     ;; that is only ever derefed never pays its seal at all.
+     (wasm/defn slot_store_root_deferred {:return :none} [slot child]
+       (_slot_head slot child)
+       (wasm/memory-fill (wasm/+ slot (wasm/global-get EXTCID_SHA_OFF)) 0 (wasm/global-get EXTCID_SHA_SIZE) :memory data))
 
      ;; _slot_head(slot, child) — a slot's head, bytes 0..31, every byte written: the page-CID of child's region,
      ;; INNER_OFFSET = child (its high bytes zero), VERSION, byte 23 zero, FLAGS = ACTIVE, bytes 28..31 zero. The

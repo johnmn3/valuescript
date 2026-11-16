@@ -164,8 +164,10 @@
 (deftest the-walk-splices-vanillas-stage
   (let [[f caps] (walk1 row-src)]
     (is (spliced? [f caps] "row"))
-    (testing "the body in each of the three arms (window, indexed, seq), its tail binding the step's key and value"
-      (is (= 3 (occurrences f (str "(let (line x__agg1) (let (i (str/index-of line \";\")) "
+    ;; four arms since 2026-11-14: -agg-loop's LINE arm (a LineRange source walked by byte offset, the direct fold
+    ;; walk's arm A') stands ahead of the three this row first counted; the stage is spliced into it like the others
+    (testing "the body in each of the four arms (line, window, indexed, seq), its tail binding the step's key and value"
+      (is (= 4 (occurrences f (str "(let (line x__agg1) (let (i (str/index-of line \";\")) "
                                    "(let (k__agg1 (subs line 0 i) v__agg1 (parse-tenths (subs line (inc i)))) "
                                    "(let (o__agg1 (add-row__agg tab__agg1 k__agg1 v__agg1))")))))
     (testing "the guard: the step's test, then the stage's, else orig"

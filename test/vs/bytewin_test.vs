@@ -1,105 +1,172 @@
-;; bytewin_test.vs — U2.2 L-PORTPASS, F4: byte windows (bw_root + rt-text-ascii-base + rt-wfind in
-;; vs/src/vs/kernel/wasm/program_runtime.vs, PLAN §L-PORTPASS done-when).
-;; bw_root tracks the window intros a let's bindings make — base bound to (+ (rt-addr LEAF) 24), LEAF a
-;; local — and fuses the byte scans over them: a one-binding loop stepping a cursor q from an init to a
-;; bound B, testing the byte at base + q against a literal, becomes one rt-wfind port call. The fused
-;; call and the unfused loop agree byte for byte: the first q in [init, B) whose byte is the literal,
-;; else B. The scan's user-visible shape is F1's arm (a): the LineRange helper (macros.vs -f1-helper)
-;; reads (mmap/u8 (+ base q)) with base = (long (+ (vs.core/rt-addr leaf) 24)), so the rows below ride
-;; (vs.core/line-range-of s) seeds and reduce/map sites over them — the same surface fold_fusion_test
-;; pins for arm (a), extended to F4's edges.
-;; THE SITES SIT IN TOP-LEVEL DEFNS, not inside `is`: the passes walk compiled defns, so a site written
-;; in an assertion would be left as written and test nothing.
-;; PAIR-AGNOSTIC: bw_root has no env gate, so every assertion must pass on a pair WITHOUT the passes
-;; (the pre-edit pair) and on the probe pair WITH them. A differing line, count, or order is the fusion
-;; mis-firing. The OPERATOR-ONLY rows (D-F4-1's VS_F4=0 A/B, D-F4-5's small-leaf arm) are NOT asserted
-;; here — their answers are not this lane's to settle; the pins that hold under every answer are.
+;; bytewin_test.vs — Landing C (W3): the byte-window rewrites of the kernel
+;; bw pass (C1 registry + producers, C2 index-of, C3/R1 phi, C5 = over a
+;; window, C6 count door, R2 first-byte compare) and the C8 mixed table.
+;;
+;; The sites sit in top-level defns (the walk rule of pscr_agg_test): each
+;; fixture defn carries one let's bindings in order — a (+ (rt-addr s) 24)
+;; intro, a bw-view seed, then the producer/use shapes of W3 DESIGN §5.
+;; Every row asserts the fused shape's answer equals the generic spelling's
+;; answer over materialised strings — a wrong rewrite fails the row, and
+;; the unfused path (any pair without the pass) answers identically.
 (ns bytewin-test
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]))
 
-;; ── arm (a) sites over a LineRange seed (the helper's scan is the fused loop) ─────────────────────────
-(defn bw-lines [lr] (reduce conj [] (map identity lr)))
-(defn bw-lens [lr] (reduce conj [] (map count lr)))
-(defn bw-first-line [lr] (reduce (fn [a x] (if (nil? a) x a)) nil (map identity lr)))
-(defn bw-longest [lr] (reduce (fn [a x] (max a (count x))) 0 (map identity lr)))
-(defn bw-join [lr] (reduce str "" (map #(str % "|") lr)))
+;; ── generic twins over materialised strings ────────────────────────────────
+(defn row-of [line]
+  (let [i (str/index-of line ";")]
+    [(subs line 0 i) (parse-long (subs line (+ i 1)))]))
+(defn name-of [line]
+  (let [i (str/index-of line ";")] (subs line 0 i)))
+(defn count-of [s] (count s))
+(defn neg-of [s] (= (first s) \-))
+(defn abs-of [s]
+  (let [neg (= (first s) \-)
+        s2 (if neg (subs s 1) s)]
+    (parse-long s2)))
+(defn is-oslo [s] (= s "oslo"))
 
-(def ascii-texts ["" "abc" "a\nb\nc" "a\nb\nc\n" "\n" "\n\n" "a\n\nb" "ab\ncd\n\nef"
-                  "x\ry\nz" "a\r\nb\r\n" "trailing\r" "one long line with no newline at all"])
+;; ── the window chain: intro + seed + producers + uses in one let ──────────
+(defn win-row [s]
+  (let [base (+ (vs.core/rt-addr s) 24)
+        e (vs.core/rt-strlen s)
+        w (vs.core/bw-view s 0 e)
+        i (str/index-of w ";")
+        n (subs w 0 i)
+        t (subs w (+ i 1))]
+    [n (parse-long t)]))
 
-(deftest ascii-fixtures
-  (doseq [s ascii-texts]
-    (let [lr (vs.core/line-range-of s)
-          v (str/split-lines s)]
-      (testing (pr-str s)
-        (is (= v (bw-lines lr)))
-        (is (= (mapv count v) (bw-lens lr)))
-        (is (= (first v) (bw-first-line lr)))
-        (is (= (reduce max 0 (map count v)) (bw-longest lr)))
-        (is (= (apply str (map #(str % "|") v)) (bw-join lr)))))))
+(defn win-name [s]
+  (let [base (+ (vs.core/rt-addr s) 24)
+        e (vs.core/rt-strlen s)
+        w (vs.core/bw-view s 0 e)
+        i (str/index-of w ";")]
+    (subs w 0 i)))
 
-;; ── multibyte fixtures: the scan counts BYTES, the lines are code points — both must agree ──────────
-(def multi-texts ["é\nü\nz" "é;1.0\nü;2.0\r\nz;3.0\n" "日本語\n中文\n" "αβγ\nδεζ\n" "aé\nbé\ncé"])
+(defn win-count [s]
+  (let [base (+ (vs.core/rt-addr s) 24)
+        e (vs.core/rt-strlen s)
+        w (vs.core/bw-view s 0 e)]
+    (count w)))
 
-(deftest multibyte-fixtures
-  (doseq [s multi-texts]
-    (let [lr (vs.core/line-range-of s)
-          v (str/split-lines s)]
-      (testing (pr-str s)
-        (is (= v (bw-lines lr)) "multibyte lines survive the byte scan")
-        (is (= (mapv count v) (bw-lens lr)) "line lengths are char counts, not byte counts")))))
+(defn win-is-oslo [s]
+  (let [base (+ (vs.core/rt-addr s) 24)
+        e (vs.core/rt-strlen s)
+        w (vs.core/bw-view s 0 e)]
+    (= w "oslo")))
 
-;; ── the fused scan's edges, named by the done-when ───────────────────────────────────────────────────
-(deftest scan-edges
-  (testing "needle at the last byte of the window"
-    (is (= ["ab"] (bw-lines (vs.core/line-range-of "ab\n"))))
-    (is (= ["ab" "c"] (bw-lines (vs.core/line-range-of "ab\nc")))))
-  (testing "needle past `we`: bytes beyond the bound are never the scan's answer"
-    (is (= ["abc"] (bw-lines (vs.core/line-range-of "abc"))))
-    (is (= ["abc"] (bw-lines (vs.core/line-range-of "abc\n")))))
-  (testing "empty window / empty lines"
-    (is (= [""] (bw-lines (vs.core/line-range-of ""))))
-    (is (= [] (bw-lines (vs.core/line-range-of "\n\n"))))
-    (is (= ["" "" "a"] (bw-lines (vs.core/line-range-of "\n\na")))))
-  (testing "fewer than 8 windows: a whole text scanned line by line, short lines throughout"
-    (doseq [s ["a\nb" "ab\nc" "a\nbb\nc\nd"]]
-      (is (= (str/split-lines s) (bw-lines (vs.core/line-range-of s)))))))
+(defn win-is-oslo-flip [s]
+  (let [base (+ (vs.core/rt-addr s) 24)
+        e (vs.core/rt-strlen s)
+        w (vs.core/bw-view s 0 e)]
+    (= "oslo" w)))
 
-;; ── WINDOW PHI sign shape: line text carrying "+5" / "-5" rides the window arithmetic untouched ────
-(deftest window-phi-sign-shape
-  (let [s "+5\n-5\n++5\n--5\n5+\n5-"
-        lr (vs.core/line-range-of s)]
-    (is (= ["+5" "-5" "++5" "--5" "5+" "5-"] (bw-lines lr)))
-    (is (= [2 2 3 3 2 2] (bw-lens lr)))))
+(defn win-neg [s]
+  (let [base (+ (vs.core/rt-addr s) 24)
+        e (vs.core/rt-strlen s)
+        w (vs.core/bw-view s 0 e)]
+    (= (first w) \-)))
 
-;; ── nil index throws NPE (the class), fused or not ───────────────────────────────────────────────────
-(defn bw-nil-scan [lr] (reduce conj [] (map (fn [x] (nth x nil)) lr)))
+(defn win-abs [s]
+  (let [base (+ (vs.core/rt-addr s) 24)
+        e (vs.core/rt-strlen s)
+        w (vs.core/bw-view s 0 e)
+        neg (= (first w) \-)
+        w2 (if neg (subs w 1) w)]
+    (parse-long w2)))
 
-(deftest nil-index-throws-npe
-  (is (thrown? NullPointerException (bw-nil-scan (vs.core/line-range-of "ab\ncd")))))
+;; a window narrowed twice, then parsed: the chained producer
+(defn win-temp [s]
+  (let [base (+ (vs.core/rt-addr s) 24)
+        e (vs.core/rt-strlen s)
+        w (vs.core/bw-view s 0 e)
+        i (str/index-of w ";")
+        t (subs w (+ i 1))]
+    (parse-long t)))
 
-;; ── ascii-base read-only pins (PLAN C-1.3 / C-7): the INDEX WORD discipline, observable rows only ───
-;; rt-text-ascii-base is READ-ONLY by contract: one atomic load of the word @+20, never classify, never
-;; CAS, never write. Its caller-visible consequences: repeated line reads over the same big leaf agree
-;; with the split-lines ground truth every time (a word written wrongly, or a stale word trusted, would
-;; eventually disagree), and a small leaf — whose word is never consulted (<= 10,216 bytes always scans)
-;; answers exactly, however its block was recycled.
-(defn big-ascii [n] (apply str (repeat n "abcdefgh\n")))          ;; 9-byte lines, all ASCII
-(defn big-multi [n] (apply str (repeat n "éééé\n")))              ;; multibyte lines past the class bound
+;; ── §5 rows: each rewrite against its unfused answer ───────────────────────
+(deftest window-chain-rows
+  (testing "C1/C2/C4: index-of + subs producers + parse over the window"
+    (is (= (row-of "oslo;5") (win-row "oslo;5")))
+    (is (= ["oslo" 5] (win-row "oslo;5")))
+    (is (= ["oslo" -12] (win-row "oslo;-12")))
+    (is (= ["bergen" 0] (win-row "bergen;0"))))
+  (testing "multibyte under license (i): the needle byte cannot occur inside
+            a multi-byte sequence, so byte bounds are char-exact"
+    (is (= (row-of "oslø;5") (win-row "oslø;5")))
+    (is (= ["oslø" 5] (win-row "oslø;5")))
+    (is (= ["tromsø" -3] (win-row "tromsø;-3")))
+    (is (= (name-of "oslø;5") (win-name "oslø;5"))))
+  (testing "the name as a plain value: the narrowed window materialises"
+    (is (= "oslo" (win-name "oslo;5")))
+    (is (= (name-of "bergen;3") (win-name "bergen;3"))))
+  (testing "R3a: a not-found index through a subs bound throws the NPE class,
+            fused (the nil bound reaches the +) or not"
+    (is (thrown? NullPointerException (win-row "oslo")))
+    (is (thrown? NullPointerException (win-name "oslo")))))
 
-(deftest ascii-base-pins
-  (let [s (big-ascii 2000)                                          ;; 18,000 bytes: past 10,216
-        lr (vs.core/line-range-of s)]
-    (is (= 2000 (count (bw-lines lr))))
-    (is (= (bw-lines lr) (bw-lines (vs.core/line-range-of s))) "a second read of the same leaf agrees")
-    (is (= (str/split-lines s) (bw-lines lr))))
-  (let [s (big-multi 3000)                                          ;; 15,000 bytes of multibyte
-        lr (vs.core/line-range-of s)]
-    (is (= (str/split-lines s) (bw-lines lr)) "a big non-ASCII leaf answers by the walk, fused or not")
-    (is (= [4 4 4] (take 3 (bw-lens lr)))))
-  (testing "stale-word small block refused: small strings answer exactly, in bulk, after big ones"
-    (let [big (big-ascii 2000)]
-      (bw-lines (vs.core/line-range-of big))                        ;; churn the allocator with big leaves
-      (doseq [s ["a\nb" "é\nü" "xy\nzw\n" ""]]
-        (is (= (str/split-lines s) (bw-lines (vs.core/line-range-of s))))))))
+(deftest count-door-rows
+  (testing "C6: count under the door — small leaves take the char arm,
+            multibyte answers char count, long ASCII answers the value"
+    (is (= 4 (win-count "oslo")))
+    (is (= (count-of "oslø") (win-count "oslø")))
+    (is (= 4 (win-count "oslø")))
+    (is (= 0 (win-count "")))
+    (let [big (apply str (repeat 11000 "x"))]
+      (is (= 11000 (win-count big)))
+      (is (= (count-of big) (win-count big))))))
+
+(deftest eq-rows
+  (testing "C5: = over a window against a string literal, both sides"
+    (is (= true (win-is-oslo "oslo")))
+    (is (= true (win-is-oslo-flip "oslo")))
+    (is (= false (win-is-oslo "osla")))
+    (is (= false (win-is-oslo "oslo!")))
+    (is (= (is-oslo "oslø") (win-is-oslo "oslø")))
+    (is (= false (win-is-oslo "oslø")))))
+
+(deftest first-byte-rows
+  (testing "R2: (= (first w) \\-) is a byte compare at ws; empty is false"
+    (is (= true (win-neg "-5")))
+    (is (= false (win-neg "5")))
+    (is (= false (win-neg "")))
+    (is (= (neg-of "-42") (win-neg "-42")))))
+
+(deftest phi-rows
+  (testing "R1/C3: the sign window — (if neg (subs w 1) w) is a window"
+    (is (= 42 (win-abs "-42")))
+    (is (= 42 (win-abs "42")))
+    (is (= (abs-of "-42") (win-abs "-42")))
+    (is (= (abs-of "7") (win-abs "7")))
+    (is (= nil (win-abs "-4ø")))
+    (is (= (abs-of "-4ø") (win-abs "-4ø")))))
+
+(deftest chained-producer-rows
+  (testing "the temp field alone, ASCII and multibyte"
+    (is (= 5 (win-temp "oslo;5")))
+    (is (= -3 (win-temp "tromsø;-3")))
+    (is (= (parse-long (subs "oslo;5" 5)) (win-temp "oslo;5")))))
+
+;; ── §8: the mixed table — one station keyed by window and by string ───────
+(deftest mixed-table-one-entry
+  (let [tab (vs.ThreadUnsafePscr/open! 16908544 0 4 [0 0 0 0 0 0 1 1])]
+    (try
+      (is (not= 0 tab) "the frame claims")
+      ;; the window row first: "oslo" is bytes [2, 6) of "xxosloyy"
+      (is (= 0 (vs.ThreadUnsafePscr/add-row-w! tab "xxosloyy" 2 6 5 5 5 1))
+          "the window row lands")
+      (is (= 1 (vs.ThreadUnsafePscr/win-rows)) "the C8 counter read the landing")
+      ;; the same key by its materialised string must find the same entry
+      (is (not= :miss (vs.ThreadUnsafePscr/probe-and-update! tab "oslo" 9))
+          "the string probe finds the window-keyed entry")
+      (is (= 1 (count (vs.ThreadUnsafePscr/promote tab)))
+          "one entry for the station, keyed once by window and once by string")
+      (finally (vs.ThreadUnsafePscr/close! tab))))
+  (let [tab (vs.ThreadUnsafePscr/open! 16908544 0 4 [0 0 0 0 0 0 1 1])]
+    (try
+      ;; and the other order: string first, then the window over its bytes
+      (is (= 0 (vs.ThreadUnsafePscr/add-row! tab "oslo" 5 5 5 1)))
+      (is (= 0 (vs.ThreadUnsafePscr/add-row-w! tab "xxosloyy" 2 6 9 9 9 1)))
+      (is (= 1 (count (vs.ThreadUnsafePscr/promote tab)))
+          "the window row merges into the string-keyed entry")
+      (finally (vs.ThreadUnsafePscr/close! tab)))))

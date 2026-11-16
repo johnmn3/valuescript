@@ -781,6 +781,12 @@
    "array"
    "par-xf-apply"
    "set-defer-seal!"
+   ;; W8/D22 (Landing E): the fold engine's two root names. `fold` and `split` are defined in
+   ;; core.vs (prog--fold--2/3/4 and split) but were never rostered, so no program could resolve
+   ;; them — the F6 door had no callable root and fold_par_test never compiled (venue 1BRC-FOLD-1,
+   ;; rc=75 "Unable to resolve symbol: split"). Roster-only names: neither is in intern.vs's band.
+   "fold"
+   "split"
    ;; CC-STREAM / CC-WAIT (2026-10-11): the stream and waitable-set names are rostered once, in the UP1 FINISH
    ;; block above (L13 C9, C11: one row, one definition, per name)
    ;; CC-POOL (2026-10-11): pool management.

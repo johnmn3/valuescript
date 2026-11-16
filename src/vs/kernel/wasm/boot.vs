@@ -13671,9 +13671,11 @@
      ;; ── THE SWITCHES (1BRC Unit 1, bench/runs-2026-11-05/b1/PLANS.md; operator 2026-11-05: "try it both ways and let me
      ;; know the tradeoffs") — runtime-armed, so one kernel build measures every combination. enc-policy!'s environ walk
      ;; arms them (one environ read per boot), boot-init's only caller, before any worker exists:
-     ;;   VS_TALLY_FLUSH=batched        -> TALLY_FLUSH_MODE_OFF (960) 1; anything else, or unset, 0 (strict, the default)
+     ;;   VS_TALLY_FLUSH=batched        -> TALLY_FLUSH_MODE_OFF (960) 1; unset ALSO 1 (batched is the default since the
+     ;;                                    W2b landing, 2026-11-13); anything else set, 0 (strict, the opt-out)
      ;;   VS_TALLY_FLUSH_T=<1..65535>   -> TALLY_FLUSH_T_OFF (964); unset, 0 or not a decimal: 1024; past 65535: 65535
-     ;;   VS_EEK=skip-when-ks-off       -> EEK_MODE_OFF (968) 1; anything else, or unset, 0 (draw as today, the default)
+     ;;   VS_EEK=skip-when-ks-off       -> EEK_MODE_OFF (968) 1; unset ALSO 1 (skip is the default since the W2b
+     ;;                                    landing, 2026-11-13); anything else set, 0 (draw as before, the opt-out)
      ;;   VS_TALLY_STATS=1              -> TALLY_STATS_ARM_OFF (800) 1; anything else, or unset, leaves the cell (set-only:
      ;;                                    the tally's observation-only counters, tally.vs tally_stats_arm's word)
      ;;   VS_U1_OFF=<item>[,<item>…]    -> U1_OFF (972), THE SPIKE's leave-one-out mask (operator 2026-11-05: "spike out that
@@ -13806,9 +13808,12 @@
          ;; ThreadUnsafe_TALLY_LOG = 0), no carrier, no hold; the mask is final before enc-policy! returns, before the
          ;; first top-level form and before any worker exists (header-map.vs row 972)
          (wasm/i32-store 972 0)
-         (wasm/i32-store 960 0)       ;; TALLY_FLUSH_MODE_OFF: strict
+         (wasm/i32-store 960 1)       ;; TALLY_FLUSH_MODE_OFF: batched (W2b default, 2026-11-13 — measured −4…−6% alone,
+                                      ;; −38% with EEK-off, on the W2b table; VS_TALLY_FLUSH=<anything but "batched"> opts back to strict)
          (wasm/i32-store 964 1024)    ;; TALLY_FLUSH_T_OFF
-         (wasm/i32-store 968 0)       ;; EEK_MODE_OFF: draw as today
+         (wasm/i32-store 968 1)       ;; EEK_MODE_OFF: skip-when-ks-off (W2b default, 2026-11-13 — the large term, −29…−30%;
+                                      ;; VS_EEK=<anything but "skip-when-ks-off"> opts back to draw-as-before. The operator's
+                                      ;; keystream semantics question rides with this default, named in W2b's report §6 item 3)
          (wasm/i32-store 896 0)       ;; TALLY_CNT_FLUSH_CALLS_OFF
          (wasm/i32-store 900 0)       ;; TALLY_CNT_FLUSH_EMPTY_OFF
          (wasm/i32-store 904 0)       ;; EEK_CNT_ISSUE_OFF

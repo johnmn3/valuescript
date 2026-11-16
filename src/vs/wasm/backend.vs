@@ -340,12 +340,13 @@
             imps (cu/acc-list a)
             isym (fn [r] (vs.reader-host/sym (cu/form-nth r 1) (cu/form-nth r 0)))     ;; an import's mod/name symbol
             cx (cu/dsl-list3 mb self (cu/form-map isym imps))
-            env (jw/w5-hold-env (jw/w5-wide-env (jw/w5-eq-arm-env (jw/w5-cursor-env (jw/w5-getvar-env (jw/wuni-param-env mb irfn)
+            env (jw/w5-rng-door-env irfn
+                 (jw/w5-hold-env (jw/w5-wide-env (jw/w5-eq-arm-env (jw/w5-cursor-env (jw/w5-getvar-env (jw/wuni-param-env mb irfn)
                                                                                                     (if gv? gvbase -1))
                                                                                  (if cur? curbase -1))
                                                                 (if eq? eqbase -1))
                                               (if w7? w7base -1))
-                                hfi)
+                                hfi))
             lb (jw/wuni-local-bytes mb irfn)
             nl (count lb)
             ;; L24 THE SCOPE PER FORM: the fn body's scope opens before the body, its value is kept into the caller's open
@@ -861,7 +862,7 @@
         (let [a (jw/call-arg node i) ci (jw/w5-rung-mt a env)]
           (cond
             (and (= ca 0xF2) (= ci 0xF2)) (let [ks (jw/w5-mul-k-side node op i)]
-                                            (recur (inc i) (if (jw/w5-range-safe? node)   ;; F3r: overflow ruled out — the bare i64 op
+                                            (recur (inc i) (if (jw/w5-range-safe-env? node env)   ;; F3r': overflow ruled out — the bare i64 op
                                                              (cu/dsl-list3 (cond (= op 1) 'wasm/+ (= op 2) 'wasm/- :else 'wasm/*) acc (d-emit-rung cx a env 0xF2))
                                                              (d-long-checked cx node op acc (d-emit-rung cx a env 0xF2) 2 ks (jw/w5-mul-k node i ks)))
                                                    0xF2))
@@ -875,7 +876,7 @@
   [cx node env op]
   (let [a (jw/call-arg node 0) c (jw/w5-rung-mt a env) x (d-emit-rung cx a env c)]
     (if (= c 0xF2)
-      (if (jw/w5-range-safe? node)                                     ;; F3r: overflow ruled out — the bare i64 add / sub
+      (if (jw/w5-range-safe-env? node env)                             ;; F3r': overflow ruled out — the bare i64 add / sub
         (cu/dsl-list3 (if (= op 4) 'wasm/+ 'wasm/-) x 1)
         (d-long-checked cx node (if (= op 4) 1 2) x 1 1 -1 0))
       (cu/dsl-list3 (if (= op 4) 'wasm/+ 'wasm/-) x (cu/dsl-list2 'wasm/f64-const "1")))))
@@ -1218,7 +1219,7 @@
                                                                                   (cu/dsl-list3 'wasm/= (cu/dsl-list3 'wasm/> s0 0) (cu/dsl-list3 'wasm/> s1 0)))
                                                                     s2 (cu/dsl-list3 'wasm/+ s2 s1))))))))
 
-(declare d-rung-minmax d-rung-length d-rung-boxed-long d-rung-addr)
+(declare d-rung-minmax d-rung-length d-rung-boxed-long d-rung-addr d-rung-scan16)
 (defn d-rung-call
   "w5-emit-rung-call"
   [cx node env]
@@ -1238,6 +1239,7 @@
       (or (= op 65) (= op 66)) (d-rung-minmax cx node env op)   ;; F3d
       (= op 67) (d-rung-length cx node env)                     ;; F3h: THE LENGTH READ IN THE RUNG
       (= op 68) (d-rung-addr cx node env)                         ;; OP68: rt-addr IN THE RUNG
+      (= op 69) (d-rung-scan16 cx node env)                       ;; OP69: rt-scan16 IN THE RUNG (W9 Phase F)
       :else (gap! "w5-emit-rung-call: an op the rung does not carry"))))
 
 (defn d-emit-rung
@@ -1341,6 +1343,47 @@
                                   (dcall-form cx (cu/dsl-list1 (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 0) env host-type)))
                                               noff (jw/wu-fi-d1)))
                     (d-lng-of t)))))
+
+(defn d-rung-scan16 [cx node env]
+  ;; (vs.core/rt-scan16 base ws we C) — rung op 69 (W9 Phase F), jit_wasm.vs's
+  ;; w5-emit-rung-scan16 in DSL form: s2 = base, s0 = the cursor (and the result),
+  ;; s1 = we, numbox+1 = the i32 mask holder, the frame's last local (jw/w5-v128-local)
+  ;; = the splatted needle. The tail is W9 §2.3's: an overlapping final window when the
+  ;; window is at least 16 long, else a scalar finish. One deliberate spelling
+  ;; difference from the twin: the overlap mask shift rides the unambiguous i64 shift
+  ;; (extend / shr-u / wrap around m32) rather than the type-polymorphic i32 form.
+  (let [mb (cx-mb cx) s0 (rung-s cx 0) s1 (rung-s cx 1) s2 (rung-s cx 2)
+        m32 (lsym (+ (jw/numbox-scratch mb) 1)) vl (lsym (jw/w5-v128-local mb env))
+        arg0 (call-arg node 0) arg1 (call-arg node 1) arg2 (call-arg node 2) arg3 (call-arg node 3)]
+    (cu/dsl-list* 'wasm/do
+      [(cu/dsl-list5 'wasm/set-all! (cu/vec-form (cu/dsl-list3 s2 s0 s1)) arg0 arg1 arg2)
+       (cu/dsl-list3 'wasm/set! vl (cu/dsl-list2 'wasm/i8x16-splat (cu/dsl-list2 'wasm/i32-wrap-i64 arg3)))
+       (cu/dsl-list* 'wasm/block
+         ['s16-done
+          (cu/dsl-list3 'wasm/block 's16-totail
+            (cu/dsl-list* 'wasm/loop
+              ['s16-lp
+               (cu/dsl-list3 'wasm/br-if 's16-totail (cu/dsl-list3 'wasm/> (cu/dsl-list3 'wasm/+ s0 16) s1))
+               (cu/dsl-list3 'wasm/set! m32 (cu/dsl-list2 'wasm/i8x16-bitmask (cu/dsl-list3 'wasm/i8x16-eq (cu/dsl-list2 'wasm/v128-load (cu/dsl-list3 'wasm/+ s2 s0)) vl)))
+               (cu/dsl-list4 'wasm/when (cu/dsl-list2 'wasm/zero? m32) (cu/dsl-list3 'wasm/set! s0 (cu/dsl-list3 'wasm/+ s0 16)) (cu/dsl-list2 'wasm/br 's16-lp))
+               (cu/dsl-list3 'wasm/set! s0 (cu/dsl-list3 'wasm/+ s0 (cu/dsl-list2 'wasm/i64-extend-i32-u (cu/dsl-list2 'wasm/i32-ctz m32))))
+               (cu/dsl-list2 'wasm/br 's16-done)]))
+          (cu/dsl-list3 'wasm/when (cu/dsl-list3 'wasm/< s0 s1)
+            (cu/dsl-list6 'wasm/if :- :none (cu/dsl-list3 'wasm/>= (cu/dsl-list3 'wasm/- arg2 arg1) 16)
+              (cu/dsl-list* 'wasm/do
+                [(cu/dsl-list3 'wasm/set! m32 (cu/dsl-list2 'wasm/i8x16-bitmask (cu/dsl-list3 'wasm/i8x16-eq (cu/dsl-list2 'wasm/v128-load (cu/dsl-list3 'wasm/+ s2 (cu/dsl-list3 'wasm/- s1 16))) vl)))
+                 (cu/dsl-list3 'wasm/set! m32 (cu/dsl-list2 'wasm/i32-wrap-i64 (cu/dsl-list3 'wasm/shr-u (cu/dsl-list2 'wasm/i64-extend-i32-u m32) (cu/dsl-list3 'wasm/- s0 (cu/dsl-list3 'wasm/- s1 16)))))
+                 (cu/dsl-list6 'wasm/if :- :none (cu/dsl-list2 'wasm/zero? m32)
+                   (cu/dsl-list3 'wasm/set! s0 s1)
+                   (cu/dsl-list3 'wasm/set! s0 (cu/dsl-list3 'wasm/+ s0 (cu/dsl-list2 'wasm/i64-extend-i32-u (cu/dsl-list2 'wasm/i32-ctz m32)))))])
+              (cu/dsl-list3 'wasm/block 's16-sdone
+                (cu/dsl-list* 'wasm/loop
+                  ['s16-slp
+                   (cu/dsl-list4 'wasm/when (cu/dsl-list3 'wasm/>= s0 s1) (cu/dsl-list3 'wasm/set! s0 s1) (cu/dsl-list2 'wasm/br 's16-sdone))
+                   (cu/dsl-list3 'wasm/br-if 's16-sdone (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i64-extend-i32-u (cu/dsl-list2 'wasm/i32-load8-u (cu/dsl-list3 'wasm/+ s2 s0))) arg3))
+                   (cu/dsl-list3 'wasm/set! s0 (cu/dsl-list3 'wasm/+ s0 1))
+                   (cu/dsl-list2 'wasm/br 's16-slp)]))))])
+       s0])))
 
 (defn d-rung-addr
   "w5-emit-rung-addr: OP68, rt-addr IN THE RUNG (jit_wasm.vs) — (vs.core/rt-addr x) at a rung target: the row by name
@@ -1798,7 +1841,7 @@
   (let [mb (cx-mb cx)
         nb (jw/nbinds node)
         mts (jw/w5-loop-mts node env)
-        e2 (jw/w5-loop-env node env mts)
+        e2 (jw/w5-rng-loop-env node env)
         slots (jw/w5-loop-slots node)
         rmt (if (>= rt 0) rt (let [r (jw/w5-tail-result-mt (jw/ir-body node) e2)] (if (= r -1) 0x7f r)))
         hf (jw/w5-hold-fi env)

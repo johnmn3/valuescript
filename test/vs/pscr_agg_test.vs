@@ -276,3 +276,33 @@
       "the same site over boxed arrivals answers the unboxed fold")
   (is (= {"oslo" [-2 12 9 3] "bergen" [3 10 7 2] "troms" [0 0 0 1]}
          (fold-boxed sample-lines))))
+
+;; ── §H · Landing C seams (W5 §2.5.4) ────────────────────────────────────────
+;; fold-chunk's site is the tier-2-eligible shape (§G): when the tier door
+;; opens these rows execute against the tier-2 machine as well as the
+;; tier-1 helper, and the answers are one answer, read as §A reads them.
+(deftest escape-lead-key-answers-generically
+  ;; a ':'-led key is in the port's escape set: the tier-2 probe refuses
+  ;; it up front (deopt) and the generic path answers — fused or not, one
+  ;; answer, and the entry is keyed by its canonical bytes either way
+  (let [lines [":oslo;5" ":oslo;9" ":bergen;3"]]
+    (is (= (generic-fold lines) (fold-chunk lines)))
+    (is (= {":oslo" [5 14 9 2] ":bergen" [3 3 3 1]} (fold-chunk lines))))
+  ;; a byte-3-led key (also the escape set) likewise
+  (let [lines ["\u0003oslo;5" "\u0003oslo;7"]]
+    (is (= (generic-fold lines) (fold-chunk lines)))))
+
+(deftest tier2-overflow-leaves-no-partial-entry
+  ;; the tier-2 machine binds every field's new value into a local before
+  ;; any store (locals before stores): a checked-+ overflow throws out of
+  ;; the bindings with no store done. The throw aborts the fold and the
+  ;; frame closes; these rows pin that no half-updated entry leaks into
+  ;; the next fold over the same keys, on either tier.
+  (is (thrown? ArithmeticException
+               (fold-chunk ["oslo;9223372036854775807" "oslo;1"]))
+      "checked + overflows exactly as the generic step does, at the tier-2-shaped site too")
+  (is (= {"oslo" [5 5 5 1]} (fold-chunk ["oslo;5"]))
+      "the next fold over the same key starts from no entry, not a half-updated one")
+  (is (= {"oslo" [-2 12 9 3] "bergen" [3 10 7 2] "troms" [0 0 0 1]}
+         (fold-chunk sample-lines))
+      "and the sample fold is intact after the throw"))
