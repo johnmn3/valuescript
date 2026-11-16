@@ -196,3 +196,21 @@ is `lane-m/vs-struct-value`. Done by the lane alone, no agents: scripts in `/hom
 - Corrections banked the same night: the consolidated report first presented stand-in numbers as findings about
   flat, and called packing at deref unaffordable from a user-level loop. Both are corrected in REPORT.md.
 - Not started: making Eve's flat objects fast on VS. Eve's flat code has not loaded on VS on this box.
+
+### Nov 16 2026, 5:18 AM ET — Eve vendored into the valuescript repository; a correction about "Eve in VS"
+
+- **Correction, banked.** Through the night the lane reported that VS held no Eve source. That was the valuescript
+  repository only. Eve's source was vendored beside `vs/` in atom.broker as `eve/` until the extraction removed it
+  (`201286bb6`, Nov 10: 2,307 files); the valuescript repository was seeded from `vs/` alone four days later
+  (`040cea4ba`); atom.broker main has Eve, flat included, at its root again since `e8b087ce3` (Nov 14). The operator's
+  own census (`docs/vs-eve-dup-census/CENSUS.md`, branch `lane-m/vs-eve-dup-census`, Nov 7) is the record of what is
+  shared: collection storage and equality/hash are one implementation; STM, atom and sorted collections are divergent
+  pairs; Eve's deftype, collections and atom are not functional on VS.
+- **Vendored.** `release/vs` `03afb7404` → `5815b56d2`: `vendor/eve` = `release/eve-0.9.3.2` @ `e31a079875ff`, 141 files,
+  manifest + `scripts/vendor-eve --check` (CURRENT); the launcher and `toolchain/eve-kernel` read VS_EVE_ROOT, else
+  vendor/eve, else the tree beside vs/. Gates: wasm-ratchet OK, intern-table OK, check-js OK. Tests on it: eve_wire,
+  fixed_layout_struct_test, struct_value_test pass. A program requiring `eve.flat.contract` loads it from vendor/eve.
+- **User macros.** Reproduced: the CLI's session compile traps on any defmacro on `release/vs`. Cause measured (four
+  combinations): it needs a `:redef` image and the C host's `--exec-load abi`. Launcher change on
+  `lane-m/vs-session-macros` (`698bc7541`, not merged): a three-form macro program runs in 3 s. Eve's own adapter
+  `eve.host` still traps under it (238 s); not root-caused.
