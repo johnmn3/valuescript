@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 29 vs.core/prog-h-pp-deep?
-395 2 -104 5 -104 38 vs.core/prog-h-demunge-is?
-420 2 2 7 2 29 vs.core/prog-h-pp-deep?
 555 2 2 3 14 90
 563 2 4 9 4 20
 652 2 -6 27 -2 52
@@ -11,28 +9,30 @@ vs-pos 1 relative
 745 2 6 52 6 65
 754 2 6 35 6 83
 756 2 6 69 6 76
-770 2 -103 5 -103 38 vs.core/prog-h-demunge-is?
-775 2 6 69 6 76
 790 2 6 35 6 83
 848 2 6 9 6 88 vs.core/prog-h-pp-block
-1162 2 -102 5 -102 37 vs.core/prog-h-demunge-is?
-1176 2 6 9 6 88 vs.core/prog-h-pp-block
+961 2 -102 5 -102 37 vs.core/prog-h-demunge-is?
+1073 2 6 9 6 88 vs.core/prog-h-pp-block
 1219 2 5 7 11 104
 1220 2 7 28 7 45
+1300 2 -103 5 -103 38 vs.core/prog-h-demunge-is?
+1312 2 7 28 7 45
 1317 2 7 24 7 84
 1319 2 7 55 7 76 vs.core/prog-h-rec-fields
-1427 2 -102 5 -102 37 vs.core/prog-h-demunge-is?
-1440 2 7 55 7 76 vs.core/prog-h-rec-fields
-1650 2 -101 5 -101 36 vs.core/prog-h-demunge-is?
-1657 2 7 55 7 76 vs.core/prog-h-rec-fields
-1876 2 -101 5 -101 36 vs.core/prog-h-demunge-is?
-1888 2 7 55 7 76 vs.core/prog-h-rec-fields
+1354 2 -102 5 -102 37 vs.core/prog-h-demunge-is?
+1406 2 7 55 7 76 vs.core/prog-h-rec-fields
+1629 2 -101 5 -101 36 vs.core/prog-h-demunge-is?
+1641 2 7 55 7 76 vs.core/prog-h-rec-fields
+1851 2 -101 5 -101 36 vs.core/prog-h-demunge-is?
+1863 2 7 55 7 76 vs.core/prog-h-rec-fields
 2047 2 7 46 7 77
 2054 2 7 24 7 84
+2086 2 -100 5 -100 36 vs.core/prog-h-demunge-is?
+2138 2 7 24 7 84
 2140 2 7 20 7 113
 2142 2 7 85 7 103
 2151 2 7 20 7 113
-2152 2 -100 5 -100 36 vs.core/prog-h-demunge-is?
+2152 2 7 104 7 112
 2159 2 7 20 7 113
 2160 2 7 9 11 103
 2162 2 8 15 8 29
@@ -41,16 +41,16 @@ vs-pos 1 relative
 2262 2 9 55 9 92
 2269 2 9 38 9 109
 2271 2 9 96 9 103
-2294 2 -100 5 -100 36 vs.core/prog-h-demunge-is?
-2300 2 9 96 9 103
 2305 2 9 38 9 109
+2307 2 -100 5 -100 36 vs.core/prog-h-demunge-is?
+2339 2 9 38 9 109
 2363 2 9 13 9 115 vs.core/prog-h-pp-block
-2459 2 -99 5 -99 36 vs.core/prog-h-demunge-is?
-2474 2 9 13 9 115 vs.core/prog-h-pp-block
-2649 2 -99 5 -99 36 vs.core/prog-h-demunge-is?
-2657 2 -125 55 -125 80
-2658 2 -98 11 -98 19
-2666 2 9 13 9 115 vs.core/prog-h-pp-block
+2449 2 -99 5 -99 36 vs.core/prog-h-demunge-is?
+2454 2 9 13 9 115 vs.core/prog-h-pp-block
+2604 2 -99 5 -99 36 vs.core/prog-h-demunge-is?
+2616 2 9 13 9 115 vs.core/prog-h-pp-block
+2618 2 -125 55 -125 80
+2632 2 9 13 9 115 vs.core/prog-h-pp-block
 2734 2 8 11 11 102
 2735 2 10 39 10 73
 2740 2 10 53 10 72
@@ -59,9 +59,9 @@ vs-pos 1 relative
 2776 2 10 13 11 101 vs.core/prog-h-pp-block
 2778 2 -9 17 -9 29
 2795 2 11 47 11 78
-2802 2 11 30 11 95
+2802 2 -98 11 -98 19
 2804 2 11 82 11 89
-2838 2 11 30 11 95
+2838 2 -98 11 -98 19
 2896 2 10 13 11 101 vs.core/prog-h-pp-block
 3261 2 8 11 11 102
 3262 2 5 7 11 104

@@ -30,6 +30,7 @@
 # only on GREEN. Rows and the session's stderr stay in <work-dir> (default vs/.work/fast-loop, emptied first).
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; VS="$REPO/vs"
+. "$VS/toolchain/git-layout"   # GITR + gp (valuescript layout)
 IMG="$(cd "$(dirname "${1:?usage: fast-loop <dev-image.wasm> [<work-dir>]}")" && pwd)/$(basename "$1")"
 [ -s "$IMG" ] || { echo "fast-loop: no dev image $IMG" >&2; exit 2; }
 [ -s "${IMG%.wasm}.symtab" ] || { echo "fast-loop: no ${IMG%.wasm}.symtab beside the dev image" >&2; exit 2; }
@@ -49,7 +50,7 @@ shipped core.vs '(defn prog-h-coll-pathlast? [sn i] (>= (+ i 1) (if (< sn 0) (- 
 shipped reader.vs '(defn vs-octal-digit? [b] (and (>= b 48) (<= b 55)))'
 shipped kernel/wasm/vars.vs '                (wasm/defn vr-find-str [s]'
 IMGSHA=$(sha256sum < "$IMG" | cut -c1-16)
-echo "fast-loop: $(et) · dev image $IMGSHA · tree $(git -C "$REPO" rev-parse --short=9 HEAD)"
+echo "fast-loop: $(et) · dev image $IMGSHA · tree $(git -C "$GITR" rev-parse --short=9 HEAD)"
 # the compiled image is cached per IMAGE (its digest in the name): vs-embed reads a --cwasm file as it stands, so one name for
 # every image ran the previous image's code under the new one's symtab — MEASURED (Act 3 Lane E, 2026-10-31): a63ab7aa run
 # after df07a33b in one work dir read `X … load types incompatible` on every load, 0/17 (102 trap/X rows)

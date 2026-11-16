@@ -4361,19 +4361,10 @@
      ;; so -0.0 keeps its sign and hashes apart from 0.0), a BIGINT its two's-complement bytes past
      ;; long range, a RATIO its parts', a BIGDEC its canonicalised parts'.
      (wasm/defn- wide_num [x k out]
-       (wasm/let [d :- :f64 0 b :- :i64 0 buf 0 neg 0 z 0 nl 0 dl 0 sc 0 tz 0 st 0 txt 0 el 0 tsz 0]
+       (wasm/let [buf 0 neg 0 z 0 nl 0 dl 0 sc 0 tz 0 st 0 txt 0 el 0 tsz 0]
          (wasm/when (wasm/zero? k) (wasm/return (wide_i64 (lng_v x) out)))
-         (wasm/when (wasm/= k 1)
-           (wasm/set! d (wasm/f64-load x :offset 16))
-           (wasm/set! b (wasm/select (wasm/i64-reinterpret-f64 d) (wasm/i64-const "0x7ff8000000000000") (wasm/= d d)))
-           (wasm/set! buf (alloc_sized 16))
-           (wasm/i32-store8 buf 238)
-           (wasm/i32-store8 (wasm/+ buf 1) 219)
-           (wasm/i32-store8 (wasm/+ buf 2) 4)
-           (wasm/i64-store (wasm/+ buf 3) b)
-           (kernel/xxh3_128 buf 11 out)
-           (free_sized buf 16)
-           (wasm/return out))
+         (wasm/when (wasm/= k 1)   ;; a DOUBLE's leaf: $wide_f64 (the module's last defns), a struct's float64 field's too
+           (wasm/return (wide_f64 (wasm/f64-load x :offset 16) out)))
          (wasm/when (wasm/= k 2)
            (wasm/when (xb_fits x) (wasm/return (wide_i64 (xb_i64 x) out)))
            (wasm/set! buf (alloc_sized (wasm/+ (bi_ml x) 16)))
@@ -9920,6 +9911,12 @@
            (wasm/return (str_key (wasm/i32-wrap-i64 (wasm/shr-u span 32)) (wasm/i32-wrap-i64 span))))
          (wasm/when (k7_collrootp x)
            (wasm/return (pg_tkr (kcanon x 1))))   ;; content-addressed (F13, $kcanon)
+         ;; a fixed-layout instance (a kernel struct block) keys by CONTENT too, as `=` reads it ($sst_eq): the kernel's
+         ;; `tkr` leaf [4][sha32] over its digest — its type's identity and its fields (eve.vs THE STRUCT SEAL, made
+         ;; here on demand) — canonical first ($sst_canon: a reference field's value keyed as $kcanon_elt keys an
+         ;; element). MEASURED before (valuescript e62199fce): it keyed by its address ($ident_key), so
+         ;; `(get {(P. 1 2) :hit} (P. 1 2))` could not hit, and a collection holding it keyed blind to it
+         (wasm/when (sst_p x) (wasm/return (pg_tkr (sst_canon x))))
          ;; any other value — a fn (a closure, an fn object), an atom, a Java array … — keys by its IDENTITY ($ident_key),
          ;; as Clojure's Object.hashCode / equals key it (UP1 finish unit 9; a trap before: c0093–c0095 c6157)
          (ident_key x)))
@@ -9956,6 +9953,7 @@
          (wasm/when (pkwp e) (wasm/return (kw_of_text e)))
          (wasm/when (pchp e) (wasm/return (ch_intern (wasm/+ e 24) (wasm/i32-load e :offset 16))))   ;; a CHAR, likewise
          (wasm/when (k7_collrootp e) (wasm/return (kcanon e own)))
+         (wasm/when (sst_p e) (wasm/return (sst_canon e)))   ;; a fixed-layout instance: its reference fields likewise
          ;; a number the kernel images by where it sits — a marked FLOAT64, an exact number — its one block (UP1 A2, $ncanon);
          ;; and so an unmarked FLOAT64 that reads as a Double ($nkind 1 — the emitter's own arithmetic boxes a fractional
          ;; result so), which the kernel images by value: its one block is a DOUBLE's of its value, or the key it makes would
@@ -13592,6 +13590,7 @@
          (wasm/set! k (seqkind x))
          (wasm/when k (wasm/return (wide_seq x k out)))   ;; sequential
          (wasm/when (mapp x) (wasm/return (wide_map x out)))   ;; a map · a set
+         (wasm/when (sst_p x) (wasm/return (wide_struct x out)))   ;; a fixed-layout instance: its type and its fields
          (wide_ident x out)))
      ;; hash-ordered-coll of a sequential: the fold of its wide hash
      (wasm/defn- coll_hash [it k]
@@ -23415,6 +23414,12 @@
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return 1))
+         ;; two instances of a fixed-layout type (a kernel struct block): one type, then field by field ($sst_eq — THE
+         ;; STRUCT `=`, with the module's last defns); a struct against anything else is false, as a deftype instance
+         ;; against a map is above
+         (wasm/when (wasm/bit-or (sst_p a) (sst_p b))
+           (wasm/when (wasm/zero? (wasm/bit-and (sst_p a) (sst_p b))) (wasm/return 0))
+           (wasm/return (sst_eq a b strict)))
          (wasm/if strict (peq a b) (eq_raw a b))))   ;; two numbers by Numbers.equal (UP1 A2 slices 4, 5)
      (wasm/defn- eqv_raw [a b] (eqv_m a b 0))
      (wasm/defn fa5eq {:export "prog:vs.core/num-equals/2"} [a b] (box_bool (eqv_m a b 1)))
@@ -86704,7 +86709,159 @@
          (wasm/i32-store (wasm/+ f 28) let)
          (wasm/i32-store (wasm/+ f 32) (meta_rest7 (irunboxn (wasm/i32-load (wasm/+ f 32)))))
          (wasm/i32-store (wasm/+ f 40) 1)
-         1)))
+         1))
+     ;; ── THE STRUCT AS A VALUE (lane M struct-defect, 2026-11-16) ── begin
+     ;; A fixed-layout deftype instance — ONE kernel struct block (sstruct.vs; L11 C12, L20's rows above) — is a value:
+     ;; two instances of one type with equal fields are `=`, hash alike and are one map key and one set member, and an
+     ;; instance apart in a field is apart in all three (the operator's ruling of 2026-11-15: "We have strong equality
+     ;; in VS, with merkle hashing everywhere"). The kernel gives the block its digest — its type's identity and its
+     ;; fields, made on demand (eve.vs THE STRUCT SEAL) — and these are the program's three readers of that rule: `=`
+     ;; ($sst_eq, from $eqv_m), `hash` ($wide_struct, from $wide_of) and the key ($sst_canon, from $k7tokey and
+     ;; $kcanon_elt). MEASURED before (valuescript e62199fce, docs/vs-flat-analysis/spikes/struct-defect): `=` and
+     ;; `hash` went by the block's address ($eq_raw's last line, $wide_ident), the key by its address ($ident_key), and
+     ;; the block's digest was 32 zero bytes — `(get {[(P. 1 2)] :hit} [(P. 1 3)])` answered :hit.
+     ;; The six defns sit LAST in the module so that no existing function's index moves (THE FOLD: a defn's record is
+     ;; its body in the module's index space) and import nothing new: every kernel row they call was already bound for
+     ;; the L11 C12 rows.
+     ;; $sst_p: is x a struct block — CID word 0 and the T_SSTRUCT tag ($k7tb0's 26: the type-byte core.vs reads)
+     (wasm/defn- sst_p [x]
+       (wasm/= (k7tb0 x) 26))
+     ;; THE STRUCT `=` — a and b two struct blocks. One shape: the kernel's registry gives a signature
+     ;; ("<qname>|<field>:<code>|…") one record, so one shape id is one type and one layout, and two types of one field
+     ;; list are two shapes. Then field by field in declaration order: an int32 or a boolean by its value, a float64
+     ;; by its value (f64.ne: NaN equals nothing, 0.0 equals -0.0 — Numbers.equal of two Doubles), a reference field
+     ;; by $eqv_m in the caller's mode, so a nested collection is decided by its seal where it can be. No digest is
+     ;; read or made here: the walk is exact where a seal steps aside (a NaN, a number with a second encoding, a list
+     ;; against a vector), and it costs a struct that is only compared no SHA-256.
+     (wasm/defn- sst_eq [a b strict]
+       (wasm/let [sh 0 n 0 i 0 t 0]
+         (wasm/set! sh (kernel/struct_shape a))
+         (wasm/when (wasm/not= sh (kernel/struct_shape b)) (wasm/return 0))
+         (wasm/set! n (kernel/shape_count sh))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! t (kernel/shape_field_type sh i))
+             (wasm/when (wasm/= t 2)
+               (wasm/when (wasm/not= (kernel/struct_get_f64 a i) (kernel/struct_get_f64 b i)) (wasm/return 0)))
+             (wasm/when (wasm/= t 4)
+               (wasm/when (wasm/zero? (eqv_m (pg_struct_get a i) (pg_struct_get b i) strict)) (wasm/return 0)))
+             (wasm/when (wasm/bit-or (wasm/= t 1) (wasm/= t 3))
+               (wasm/when (wasm/not= (pg_struct_get a i) (pg_struct_get b i)) (wasm/return 0)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         1))
+     ;; a double's wide hash, at out: FLOAT64 of its raw bits, every NaN the canonical one (java's doubleToLongBits, so
+     ;; -0.0 keeps its sign) — $wide_num's kind-1 leaf, and a struct's float64 field's
+     (wasm/defn- wide_f64 [d :- :f64 out :- :i32]
+       (wasm/let [b :- :i64 0 buf 0]
+         (wasm/set! b (wasm/select (wasm/i64-reinterpret-f64 d) (wasm/i64-const "0x7ff8000000000000") (wasm/= d d)))
+         (wasm/set! buf (alloc_sized 16))
+         (wasm/i32-store8 buf 238)
+         (wasm/i32-store8 (wasm/+ buf 1) 219)
+         (wasm/i32-store8 (wasm/+ buf 2) 4)
+         (wasm/i64-store (wasm/+ buf 3) b)
+         (kernel/xxh3_128 buf 11 out)
+         (free_sized buf 16)
+         out))
+     ;; a struct's wide hash, at out: the ordered fold ($wide_seq's: xxh3-128(acc ‖ field-wide) a field, finished by
+     ;; xxh3-128(acc ‖ the field count in 8 little-endian bytes)) seeded by THE TYPE — the first 16 bytes of the shape
+     ;; record's digest (sstruct.vs ss_shape_seal: SHA-256 of the shape's tag and signature), the same bytes in every
+     ;; process — over the fields in declaration order: an int32 as the Long it reads as ($wide_i64), a float64 as the
+     ;; Double ($wide_f64), a boolean as the BOOL, a reference field as its value ($wide_of). So instances `=` by
+     ;; $sst_eq hash alike (each leaf is the hash of the value $sst_eq compares), and two types of one field list
+     ;; hash apart. Not memoized: the fold is the struct's own few fields, and a collection beneath one memoizes itself.
+     (wasm/defn- wide_struct [x out]
+       (wasm/let [sh 0 n 0 i 0 t 0 s 0]
+         (wasm/set! sh (kernel/struct_shape x))
+         (wasm/set! n (kernel/shape_count sh))
+         (wasm/set! s (alloc_sized 48))
+         (copy16 s (wasm/+ sh 32))   ;; EXTCID_SHA_OFF: the shape record's digest, its first 16 bytes the fold's seed
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! t (kernel/shape_field_type sh i))
+             (wasm/when (wasm/= t 1)
+               (wasm/drop (wide_i64 (wasm/i64-extend-i32-s (pg_struct_get x i)) (wasm/+ s 16))))
+             (wasm/when (wasm/= t 2)
+               (wasm/drop (wide_f64 (kernel/struct_get_f64 x i) (wasm/+ s 16))))
+             (wasm/when (wasm/= t 3)
+               (wasm/drop (wide_of (box_bool (pg_struct_get x i)) (wasm/+ s 16))))
+             (wasm/when (wasm/= t 4)
+               (wasm/drop (wide_of (pg_struct_get x i) (wasm/+ s 16))))
+             (hash_pair s (wasm/+ s 16) (wasm/+ s 32))
+             (copy16 s (wasm/+ s 32))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (copy16 (wasm/+ s 16) s)
+         (wasm/i64-store (wasm/+ s 32) (wasm/i64-extend-i32-u n))
+         (kernel/xxh3_128 (wasm/+ s 16) 24 out)
+         (free_sized s 48)
+         out))
+     ;; a reference field's canonical value: the nil SENTINEL (0) is the NIL block ($box_nil's one — the sentinel and
+     ;; a NIL block are both nil to `=`, and the kernel images them apart: 32 zero bytes, and the NIL type-CID; every
+     ;; NIL block images alike), any other value its $kcanon_elt (keyed by content, as a vector's element is)
+     (wasm/defn- sst_canon_ref [v]
+       (wasm/if (wasm/zero? v) (box_nil 0) (kcanon_elt v 1)))
+     ;; THE KEY CANON of a struct — x itself when every reference field holds its canonical block ($kcanon_elt: an
+     ;; interned string leaf, a canonical keyword / char / number, a collection or a struct canonical in turn), else a
+     ;; COPY of x with each such field replaced: the header words the constructor stamps (rt-struct-alloc-t: the
+     ;; type's word @+4, its layout @+8), every field written once before the block is handed on (the kernel never
+     ;; memsets, rule 12; a reference field held before it is named, as $sst_put holds it). The copy is what
+     ;; $k7tokey keys (the kernel's `tkr` registers the first block of a digest, so `keys` answers an `=` instance),
+     ;; exactly as $kcanon copies a vector whose element is not canonical: two instances `=` by $sst_eq then key
+     ;; alike wherever the kernel images a field's value by where it sits (a rope, a number box built apart) or by
+     ;; which of nil's two forms it is ($sst_canon_ref). A
+     ;; float64 field's -0.0 is canonical as 0.0, the key $num_key gives a Double (`=` equates the two zeros, the
+     ;; digest follows the bits): `(get {(F. 0.0) :hit} (F. -0.0))` is :hit, as `(get {[0.0] :hit} [-0.0])` is.
+     (wasm/defn- sst_canon [x]
+       (wasm/let [sh 0 n 0 i 0 ch 0 r 0 t 0 v 0 f :- :f64 0 bits :- :i64 0]
+         (wasm/set! sh (kernel/struct_shape x))
+         (wasm/set! n (kernel/shape_count sh))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! t (kernel/shape_field_type sh i))
+             (wasm/when (wasm/= t 4)
+               (wasm/set! v (pg_struct_get x i))
+               (wasm/when (wasm/not= (sst_canon_ref v) v)
+                 (wasm/set! ch 1)
+                 (wasm/br d)))
+             (wasm/when (wasm/= t 2)
+               (wasm/set! f (kernel/struct_get_f64 x i))
+               (wasm/set! bits (wasm/i64-reinterpret-f64 f))
+               ;; -0.0: equal to zero, its sign bit set
+               (wasm/when (wasm/= f (wasm/f64-const "0"))
+                 (wasm/when (wasm/< bits 0)
+                   (wasm/set! ch 1)
+                   (wasm/br d))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/when (wasm/zero? ch) (wasm/return x))
+         (wasm/set! r (kernel/struct_alloc sh))
+         (wasm/when (wasm/< r 0) (oom_blk))
+         (wasm/i32-store r (wasm/i32-load x :offset 4) :offset 4)
+         (wasm/i32-store r (wasm/i32-load x :offset 8) :offset 8)
+         (wasm/set! i 0)
+         (wasm/block d2
+           (wasm/loop l2
+             (wasm/br-if d2 (wasm/>=u i n))
+             (wasm/set! t (kernel/shape_field_type sh i))
+             (wasm/when (wasm/= t 2)
+               (wasm/set! f (kernel/struct_get_f64 x i))
+               (wasm/when (wasm/= f (wasm/f64-const "0")) (wasm/set! f (wasm/f64-const "0")))   ;; -0.0 as 0.0 ($num_key's)
+               (kernel/struct_put_f64 r i f))
+             (wasm/when (wasm/= t 4)
+               (wasm/set! v (sst_canon_ref (pg_struct_get x i)))
+               (wasm/drop (kernel/tally_store r 0 v))   ;; THE TALLY: a counted struct holds a ref field's value
+               (kernel/struct_put r i v))
+             (wasm/when (wasm/bit-or (wasm/= t 1) (wasm/= t 3))
+               (kernel/struct_put r i (pg_struct_get x i)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l2)))
+         r))
+     ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
+     )
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
 

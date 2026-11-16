@@ -1,1 +1,44 @@
-{"kernelLeg": {"KERNEL_KEYSTREAM": 1, "evidence": "KERNEL_KEYSTREAM=1 on the kernel-rebuild invocation, a fresh KERNEL_REBUILD_DIR, window 160, from a git-archive snapshot of claude/mm-p1-build3b-compose @ a97441c6d (BUILD 3b's composed kernel sources), the snapshot's own builder 690665cd: job K (act5-b3b/k.sh) K2, 2026-10-31 12:42-12:49 PM ET, rc 0 in 445 s, 13 windows, 0 splits; reused by the landing (sha-checked)"}, "cutLeg": {"KERNEL_KEYSTREAM": 1, "evidence": "byform-cut's default: cut3 a7fd4515e196839a, 3,412,697 B in 337 s, SYMTAB-VERIFY OK 4,890 rows, from claude/mm-act5 @ 09f9609a57 (BUILD 3b on Act 4's pair, the ports' records re-encoded); the ports assembled from records == their K1 DSL emits (vars 2d98898a, program-runtime 2b7199ae); tools by the shipped pair c3b47e11 (D5-51/D5-67)"}, "census": {"ks_lowered": true, "mode": "K1", "evidence": "wasm-objdump -x -j Export kernel.wasm: ks_lowered 1; VALID (job K K2)"}, "runtimeLeg": {"KERNEL_KEYSTREAM": 1, "evidence": "runtime.wasm ecfb3e239fdf4ae1 (28,155 B) built K1 by scripts/kernel-module-build in job K K5 (\u00a7B deleted 17 items from runtime.vs); ks_lowered present; KS-RUNTIME-DIRECT 17/0 on it; field_bn254.wasm a72585c86bddddb6 (6,978 B, plaintext, D6)"}, "kernel": {"builtFrom": {"method": "vs/scripts/kernel-rebuild with KERNEL_KEYSTREAM=1 in a fresh rebuild dir, window 160, assembled with wat2wasm --enable-threads --enable-exceptions --enable-multi-memory", "sourceCommit": "a97441c6d", "sources": "BUILD 3b X1-X4, X6 (D5-61; X5 left the landing): \u00a7E P0 D2 ks route (ks.vs, lazy.vs, eve_core.vs), \u00a7F D6 (field_bn254.vs, poseidon2.vs) + D9 kernel leg, \u00a7B THE TRANSIENT OWNER PROTOCOL (tally.vs, atom.vs, hamt.vs, vec.vs, vec_transient.vs) with X3c (eve.vs: +269 out of the seal), \u00a7D\u2032 U5.15 carry handoff (eve_core.vs, lazy.vs), X6 THE REFUSED HOLD (tally.vs)"}, "bytes": 497163, "file": "src/vs/kernel/wasm/kernel.wasm", "sha256": "8a46f7a72460928edda3422ae487eb9a611e626f6d5140b4acd77a8ad3417a41", "replaces": {"sha256": "04b40e25e191d530 (BUILD 2's kernel)"}, "verified": "job K: EVE-KERNEL 39/39; KS-FLIP-DIRECT 29/0/0; KS-RUNTIME-DIRECT 17/0; KS-ROUTE-DIRECT 63/0; FE-RACE + EC-MM-STORE GREEN (RED on 04b40e25); KERNEL-TRANSIENT-OWNER 21/21; KERNEL-REFUSED-HOLD 5/5 (0/5 on 04b40e25); tallybench level"}, "pair": {"builder": {"file": "src/vs/kernel/wasm/valuescript.wasm", "sha256": "ee761ffad561d490"}, "core": {"file": "src/vs/kernel/wasm/valuescript-core.wasm", "sha256": "38e0f3cbef91cc6b"}, "installedBy": "Act 5 BUILD 3b (X1-X4, X6) on claude/mm-act5, re-based on Act 4's pair c3b47e11 (D5-67/D5-73)", "note": "linked from vs/records over cut a7fd4515e196839a over kernel 8a46f7a7 (K1): byform VALID 14,778,197 B, callees CLEAN 1,391; land SPEED-GATE 11.86 vs 11.81 s ratio 1.00 vs c3b47e11 (tolerance 1.034) PASS; gate: ks 3/3, flip x10 \"12 passed, 0 failed\", fresh-box 11/0, frame_create_slots_nil 6/0, transient_owner_test 25/0, fixed point 9241/9241 equal (1,084 s); interop + decompilation set (D5-74) 8 pass \u00b7 2 walled, both identical on c3b47e11 (wasm_recognize emit-gap V 414; wasm_interop unresolved mx-err), compiler_utils round trip PASS. post: callees CLEAN 1,391; ks+owner 4/4; KS-FLIP-DIRECT 29/0/0; KS-RUNTIME-DIRECT 17/0; gate 13 runtime + field_bn254 IDENTICAL by the pair's own builder; EVE-KERNEL 39/39; check-import-dag upward 0; t-fresh boot 0.38-0.45 s. Replaces builder c3b47e11c89b6c6a / core 259ab15ab2bb7b1e (Act 4)."}}
+{
+ "kernelLeg": {
+  "KERNEL_KEYSTREAM": 1,
+  "evidence": "KERNEL_KEYSTREAM=1 on the kernel-rebuild invocation, a fresh KERNEL_REBUILD_DIR, window 160, over the kernel sources of lane-m/vs-struct-value @ 384279cc3 (release/vs 620dcabb8 + the six struct value fix commits), builder d96a5aa51e72963b: 2026-11-16 3:30-3:35 AM ET, rc 0 in 315 s, 11 windows"
+ },
+ "cutLeg": {
+  "KERNEL_KEYSTREAM": 1,
+  "evidence": "the template leg: no cut step (U4.4 (i)) - byform-link built its template from the records, 1,800,664 B sha 38130d695625a223 in 44 s, KERNEL_KEYSTREAM=1 (its default, printed by the link)"
+ },
+ "census": {
+  "ks_lowered": true,
+  "mode": "K1",
+  "evidence": "wasm-objdump -x kernel.wasm: ks_lowered exported; wasm-validate VALID (2026-11-16 3:35 AM ET)"
+ },
+ "runtimeLeg": {
+  "KERNEL_KEYSTREAM": 1,
+  "evidence": "runtime.wasm e425ed50e309f4ef rebuilt K1 by scripts/kernel-module-build runtime after the kernel leg: byte-identical to the module it replaces; ks_lowered exported"
+ },
+ "kernel": {
+  "file": "src/vs/kernel/wasm/kernel.wasm",
+  "sha256": "f1ec74f69c3c0d8d0584d043dce6281099eea6b2c84f9f8e90f862519586b6b9",
+  "bytes": 387065,
+  "builtFrom": {
+   "method": "scripts/kernel-rebuild with KERNEL_KEYSTREAM=1 in a fresh rebuild dir, window 160",
+   "sources": "lane-m/vs-struct-value @ 384279cc3"
+  },
+  "replaces": {
+   "sha256": "950b8a43a141e874a59be3ebce182b51e221aff7dccaa10e1579d398ca74f4b2"
+  },
+  "verified": "KERNEL-STRUCT-SEAL 13/13; KERNEL-FLAGS-KS 8/8; PROGRAM-STRUCT-VALUE 4/4; KS-FLIP-DIRECT 29/0/0; KS-ROUTE-DIRECT 20/0; ATTEST-X PASS (2026-11-16 3:57 AM ET)"
+ },
+ "pair": {
+  "builder": {
+   "file": "src/vs/kernel/wasm/valuescript.wasm",
+   "sha256": "981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36"
+  },
+  "core": {
+   "file": "src/vs/kernel/wasm/valuescript-core.wasm",
+   "sha256": "5abb719fb4988cd7a443f61fa63fb00cf246ceb81a19a953e3e1d784dc220c1d"
+  },
+  "installedBy": "lane M, the struct value fix, on lane-m/vs-struct-value",
+  "note": "linked from records (check: stale 0, doubled 0) over the template above over kernel f1ec74f6 (K1): byform VALID 13,986,576 B; unresolved callees CLEAN; arm check CLEAN; byform-land 415 s over source commit 1bec8b2bf"
+ }
+}

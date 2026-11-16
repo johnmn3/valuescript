@@ -760,7 +760,9 @@ lib_roots() {
   for d in ${VS_LIB_ROOTS:-}; do [ -n "$d" ] && [ -d "$d" ] && printf '%s\n' "${d%/}"; done
   # last, EVE (VS is one of eve's hosts: eve/hosts.edn, which every eve launcher reads): eve's src, then its :vs row's
   # adapter roots — what eve.net's codec and snapshot read (vs.net.remote-atom reads and writes the wire through them;
-  # work EM6). The tree beside vs/ (VS_EVE_ROOT overrides it); none when there is none.
+  # work EM6). Which tree: VS_EVE_ROOT when it is set; else the vendored tree in this repo (deps.edn's eve/eve,
+  # materialized by the vendoring resolve, scripts/vendor.py); else the tree beside vs/, as inside atom.broker; none
+  # when there is none.
   eve_vs_roots
   return 0
 }
