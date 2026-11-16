@@ -132,3 +132,35 @@ ruling. It does not touch the format's seq walk (Eve's flat seq still makes a Ma
 - Earlier tries (receipts in r1/r1-build.sh history): try 1 died at the first step (mint-records run as toolchain/<x>
   from the clone, where vs -> ., looked one level up for the builder); try 2 died at the records check (vars/module-form
   stale — vars re-encoded with core_vars at the repro-pair6 pin, 35/35 parity equal).
+
+## 2026-11-16 3:01 PM ET — PAIR R1 LANDED (ROWK1 + ROWMAP over pair-13-lineage records)
+Pins: builder 938a72ad0fc8ae49, core efd9a145be239585, kernel 533eb89131d4cc57, runtime 7173432cf1c34fae (kernel and
+runtime = pair 13's). Land-2 on the idle box: SPEED-GATE new 938a72ad 7.56 s · previous b35b5bb0 7.57 s · ratio 1.00
+PASS. Published under race-nk/r1/pair (+MANIFEST.sha256). vanilla_stream.vs (a1ff1a59…, byte-identical) compiled by R1:
+25 __row-* names, rt-row-map referenced.
+
+## 2026-11-16 3:08 PM ET — BAR TABLE on R1, host vs-meshc (C), input set NK1
+Best of 7, every row interleaved (round-robin), load1 0.80–0.96 at the best runs, the box otherwise idle; wall = fork
+to exit of the host process; every row's answer hash = cfast's (v500k 9259dd6c5f124c92, m5 4ca733e3dfa80073).
+(results/r1-bars.txt)
+| row | best wall | ns/row | fold-ms / workers-ms (MAIN of the best run) | format-ms |
+|---|---|---|---|---|
+| vanilla R1 v500k 1w | 98.8 | 197.5 | 31 | 23 |
+| vanilla R1 v500k 4w | 90.2 | 180.4 | 23 | 24 |
+| vanilla R1 m5 1w | 273.9 | 54.8 | 204 | 24 |
+| vanilla R1 m5 4w | 151.7 | 30.3 | 80 | 23 |
+| vanilla pair 13 v500k 1w / 4w | 109.1 / 98.1 | | 43 / 31 | 24 / 24 |
+| vanilla pair 13 m5 1w / 4w | 270.4 / 169.4 | 54.1 / 33.9 | 208 / 101 | 23 / 24 |
+| bench_stream R1 v500k 1w / 4w | 89.2 / 72.0 | | 34 / 17 | 13 / 13 |
+| bench_stream R1 m5 1w / 4w | 356.2 / 170.9 | 71.2 / 34.2 | 302 / 111 | 13 / 14 |
+| cfast v500k 1w / 4w | 10.9 / 12.8 | | | |
+| cfast m5 1w / 4w | 97.6 / 35.5 | 19.5 / 7.1 | | |
+
+| bar | target | R1 + vs-meshc | verdict | vs. baseline (pair 13 + vs-mesh) |
+|---|---|---|---|---|
+| 1 | m5 ≤113 ns/row 1w, ≤30 4w | 54.8 / 30.3 (151.7 ms) | 1w PASS; 4w FAIL by 1.7 ms | 67.9 / 45.2 |
+| 2 | fold ≤1.1× bench_stream | m5 0.68× / 0.72×; v500k 1w 0.91×; v500k 4w 1.35× | v500k 1w FLIPPED to PASS; v500k 4w FAIL | 1.11× / 1.67× at v500k |
+| 3 | cfast parity | m5 2.8× (1w) / 4.3× (4w) | FAIL | 3.4× / 6.4× |
+| 4 | — | not measured | — | — |
+What moved it: vs-meshc (≈60 ms of fixed cost: pair 13 m5 4w 240.3 → 169.4 ms on the same bytes, the A/B above and this
+table) and R1 (pair 13 → R1 on vs-meshc, m5 4w fold 101 → 80, v500k 1w fold 43 → 31, v500k 4w 31 → 23).
