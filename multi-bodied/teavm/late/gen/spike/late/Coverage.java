@@ -19,6 +19,7 @@ public class Coverage {
     Late.bridgeIdx = m; Late.objIdx = Integer.getInteger("cov.objIdx", 0); Late.thrIdx = Integer.getInteger("cov.thrIdx", 1);
     String dump = System.getProperty("cov.dump"); // write each late object for host/validate.mjs
     if (dump != null) new File(dump).mkdirs();
+    if (dump != null) Files.write(Paths.get(dump, "index.txt"), new byte[0]);   // present even when nothing compiles
     TreeMap<String, byte[]> cls = new TreeMap<>();
     for (String p : a) load(new File(p), cls);
     List<String> order = new ArrayList<>(cls.keySet());
@@ -32,7 +33,13 @@ public class Coverage {
         WBuf w = c.compile();
         bytes += w.n; ok++;
         if (dump != null) { Files.write(Paths.get(dump, ok + ".blob"), Arrays.copyOf(w.b, w.n)); Files.write(Paths.get(dump, "index.txt"), (ok + " " + n + "\n").getBytes(), StandardOpenOption.CREATE, StandardOpenOption.APPEND); }
-        Late.byName.put(c.lc.name, c.lc);
+        // the class is known to the classes after it exactly as Late.defineClass makes it known in the image (the
+        // preflight's sequence, late/preflight Preflight.java): a later class's `new` / instanceof of this one resolves
+        LateClass lc = c.lc;
+        Late.resolveTypes(lc, c);
+        Late.byName.put(lc.name, lc);
+        if (lc.kind == LateClass.OBJ) Late.bindSlots(lc);
+        if (lc.kind == LateClass.OBJ && lc.name.startsWith(Late.STUB) && (Arrays.asList(lc.ifaces).contains("clojure/lang/IType") || Arrays.asList(lc.ifaces).contains("clojure/lang/IRecord"))) Late.declareForward(lc);
       } catch (Throwable t) {
         bad++;
         String r = String.valueOf(t.getMessage());

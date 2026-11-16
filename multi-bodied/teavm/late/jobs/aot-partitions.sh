@@ -27,6 +27,10 @@ if [ ! -f "$CP_SRC/spike/late/Coverage.class" ] || [ ! -f "$CP_SRC/spike/late/La
   "$JAVAC" --release 21 -cp "$TEAVM_CP:$CLJ" -d "$CP_SRC" \
     "$LATE/src/spike/late/"*.java "$LATE/gen/spike/late/Coverage.java"
 fi
+# The late compiler runs here on the JVM: TLateOverlay's image natives (cloneLateFn, per-fn Class objects) have no
+# JVM body ('UnsatisfiedLinkError: TLateOverlay.cloneLateFn()', 3,567 of 3,870 classes), so the preflight's JVM
+# stand-in is compiled ahead of the fork classlib on this run's classpath, as late/preflight/preflight.sh does.
+"$JAVAC" --release 21 -nowarn -d "$CP_SRC" "$LATE/preflight/src/org/teavm/classlib/java/lang/TLateOverlay.java"
 "$JAVA" -Xmx512m -Dcov.objIdx="$OBJ_IDX" -Dcov.thrIdx="$THR_IDX" -Dcov.dump="$OUT/blobs" \
   -cp "$CP_SRC:${TEAVM_CP:-}:$CLJ" spike.late.Coverage "$CLASSES"
 NODE=${NODE:-/usr/bin/node}
