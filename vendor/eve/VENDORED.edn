@@ -1,9 +1,0 @@
-;; vendor/eve — VS's copy of Eve: what VS reads of Eve's tree, at one commit. Written by scripts/vendor-eve and
-;; held by scripts/vendor-eve --check. Do not edit here: change Eve in its repository, then vendor the new commit.
-{:repository "https://github.com/johnmn3/atom.broker"
- :branch     "release/eve-0.9.3.2"
- :commit     "e31a079875ffeaf4c9460d9a96145d2017d6cf64"
- :committed  "2026-11-16T03:38:30-05:00"
- :roots      ["src" "apps/network-atoms/src" "adapters/slab-io/vs/src" "adapters/http/vs/src" "adapters/http-server/vs/src" "adapters/core/vs/src" "adapters/completion/clojure/src" "adapters/slab/heap/src" "adapters/region/vs/src" "adapters/encoding/vs/src" "adapters/int32/vs/src" "adapters/codec/byte-array/src" "adapters/process/vs/src" "adapters/coll/protocols/src" "adapters/types/vs/src" "adapters/crypto/vs/src" "adapters/crypto/portable/src" "adapters/thread/vs/src" "adapters/journal-file/unsupported/src"]
- :files      141
- :digest     "ecd3539cba660685fdf1c51808735ef7757cd3939fbaa86ba0954b9aed3e7d97"}
