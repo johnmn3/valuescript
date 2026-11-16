@@ -170,13 +170,27 @@
 (def program-vars (atom {}))
 (def mirror-defs? (atom false))
 
+;; ONE REGISTRY (vs-cohost unit 1): a session def is mirrored into the program's var table (mirror-def!), so the Var
+;; `(var x)` answers is the program's own when the table holds it — the value compiled code takes (alter-var-root,
+;; alter-meta!, var-get, a host adapter's mark-macro!); the mark stands for a name only the session holds. MEASURED
+;; before (vs-cohost slice 40): stock `(. (var defn) (setMacro))` reached the compiled adapter with the mark — "cannot
+;; cast string"
+(defn program-var [qn]
+  (let [[nsp base] (split-name qn)]
+    (if (and @mirror-defs? nsp (vs.core/prog-h-ns-known? nsp))
+      (let [pv (vs.core/prog-h-ns-own nsp base)] (if (or (nil? pv) (vs.core/rt-nil? pv)) nil pv))
+      nil)))
+
 (defn program-value
-  "the current value of the program's def qn: a defn's fn value, a def's registry row (nil before its def has run —
-   never a fn value minted from its name, which would trap when called)"
+  "the current value of the program's def qn: a defn's fn value; a def's value through the program's own Var when its
+   namespace table holds the name (a compiled def — MEASURED before (build17): cohost.shim/Symbol-intern, listed as a
+   value def, read the registry row, which a compiled def never writes: \"nil cannot be called as a function\"), else
+   the registry row (a var interned at run time; nil before its def has run — never a fn value minted from its name,
+   which would trap when called)"
   [qn]
   (if (= :fn (get @program-vars qn))
     (vs.core/rt-var-get (vs.core/rt-var-of-fn qn))
-    (vs.core/rt-var-find qn)))
+    (let [pv (program-var qn)] (if (nil? pv) (vs.core/rt-var-find qn) (vs.core/rt-var-get pv)))))
 
 (defn- lookup-key
   "where a namespace-qualified name lives: [:g key] a REPL var, [:v value key] a runtime function, [:p key] a compiled
@@ -185,6 +199,9 @@
   (cond (contains? @globals qn) [:g qn]
         (contains? @vocab qn) [:v (get @vocab qn) qn]
         (contains? @program-vars qn) [:p qn]
+        ;; ONE REGISTRY (vs-cohost unit 1): a var the program interned at run time (clojure.core/intern, a host
+        ;; adapter's intern!) lives in the var registry only; the session reads it there as a program var
+        (not (vs.core/rt-nil? (vs.core/rt-var-find qn))) [:p qn]
         :else nil))
 
 (defn resolve-key
@@ -332,6 +349,33 @@
                     (contains? @vocab nm) (str "clojure.core/" nm)
                     :else nm))))
 
+(defn- var-row-value [nm]
+  (let [mark (var-row-mark nm) pv (program-var (var-mark-name mark))] (if (nil? pv) mark pv)))
+
+;; the def rows' argument is the def's own var: its MARK, whatever `(var x)` answers compiled code (the rows read the
+;; session's tables by the mark's name)
+(defn- c-var-row-mark [a0]
+  (let [f (.-fn a0)
+        as (kids (.-args a0))
+        a (if (> (count as) 0) (nth as 0) nil)
+        nm (if (and a (= "literal" (.-op a))) (form-val (.-value a)) nil)]
+    (if (and (= "call" (.-op a0)) (= "var" (.-op f)) (contains? -var-rows (.-name f)) (string? nm))
+      (fn [_] (var-row-mark nm))
+      (cnode a0))))
+
+;; the def's own answer (prog-h-def-var!, prog-h-def-meta!: `(do <def> (prog-h-def-var! (var name)))`): the program's
+;; Var when its table holds the name — stock defonce reads `(.hasRoot (def name))` of it — else the mark. MEASURED
+;; before (build17): `(.hasRoot (def hr2 1))` reached the shim with the mark, "No matching field found: hasRoot for
+;; class clojure.lang.Symbol"
+(defn- c-var-row-var [a0]
+  (let [f (.-fn a0)
+        as (kids (.-args a0))
+        a (if (> (count as) 0) (nth as 0) nil)
+        nm (if (and a (= "literal" (.-op a))) (form-val (.-value a)) nil)]
+    (if (and (= "call" (.-op a0)) (= "var" (.-op f)) (contains? -var-rows (.-name f)) (string? nm))
+      (fn [_] (var-row-value nm))
+      (cnode a0))))
+
 (defn- c-var-row
   "the closure a call of one of the analyzer's var rows compiles to, or nil when n calls none"
   [n]
@@ -342,28 +386,28 @@
     (cond
       ;; a def's var metadata (analyzer.vs vs-def, UP1 A5) — the REPL keeps a var's doc and arglists itself
       ;; (vs.repl.session): the var the def answers
-      (and (= "var" (.-op f)) (= (.-name f) "vs.core/prog-h-def-meta!") a0) (cnode a0)
+      (and (= "var" (.-op f)) (= (.-name f) "vs.core/prog-h-def-meta!") a0) (c-var-row-var a0)
       ;; a def with no metadata of its own is `(do <def> (vs.core/prog-h-def-var! (var name)))` (analyzer.vs vs-def, UP1
       ;; D1: the runtime's row interns the var in its namespace and runs its watches); the REPL's vars are its own — the
       ;; argument is a var-mark, not a runtime var — so, as for prog-h-def-meta!, the def answers its var. MEASURED
       ;; before (the D1 builder, bake 4): `(def v 5)` answered `Unable to resolve symbol: vs.core/prog-h-def-var!`
       ;; (vs/repl/test/session_test.vs, nrepl_ops_test.vs)
-      (and (= "var" (.-op f)) (= (.-name f) "vs.core/prog-h-def-var!") a0) (cnode a0)
+      (and (= "var" (.-op f)) (= (.-name f) "vs.core/prog-h-def-var!") a0) (c-var-row-var a0)
       ;; a def with no init that no declare made has the init `(vs.core/prog-h-def-unbound (var name))` (UP1 D1: a var
       ;; with no root is Clojure's Var$Unbound, one with a root keeps it): the REPL var keeps the value it has, as
       ;; Clojure's def keeps a root — nil for a new one (c-def interns it nil), the REPL's unbound value before D1
       (and (= "var" (.-op f)) (= (.-name f) "vs.core/prog-h-def-unbound") a0)
-      (let [c (cnode a0)] (fn [env] (get @globals (var-mark-name (c env)))))
+      (let [c (c-var-row-mark a0)] (fn [env] (get @globals (var-mark-name (c env)))))
       ;; (defonce name expr) is (def name (vs.core/prog-h-defonce (var name) (fn [] expr))) (macros.vs, UP1 D1): expr runs
       ;; only when no def gave the var a root (`rooted`), else the var keeps its value — Clojure's defonce. MEASURED
       ;; before (bake 4): `(defonce po 1)` answered `Unable to resolve symbol: vs.core/prog-h-defonce` (BASE's defonce was
       ;; a plain def, which re-defined every time)
       (and (= "var" (.-op f)) (= (.-name f) "vs.core/prog-h-defonce") a0 (> (count as) 1))
-      (let [c (cnode a0) th (cnode (nth as 1))]
+      (let [c (c-var-row-mark a0) th (cnode (nth as 1))]
         (fn [env] (let [qn (var-mark-name (c env))]
                     (if (contains? @rooted qn) (get @globals qn) (invoke (th env) [])))))
       (not (and (= "var" (.-op f)) (string? nm))) nil
-      (contains? -var-rows (.-name f)) (fn [_] (var-row-mark nm))
+      (contains? -var-rows (.-name f)) (fn [_] (var-row-value nm))
       ;; a class token's value — `String`, `java.util.Date`, a deftype's `T` — is (vs.core/prog-h-type-object "<qname>")
       ;; (analyzer.vs class-value-node, L11 C13): the ONE Class object the runtime holds for the name, so (identical?
       ;; String String) and (instance? String "a") answer as compiled. The REPL calls the runtime's own row, as
@@ -421,7 +465,22 @@
       (let [r (resolve-key nm)]
         (cond
           (nil? r) (fn [_] (resolve-var nm))                  ;; not defined yet: resolved when it runs
-          (= :g (nth r 0)) (let [k (nth r 1)] (fn [_] (get @globals k)))   ;; a var: its CURRENT value
+          ;; a var: its CURRENT value — the registry row's when the def is mirrored there (an alter-var-root through
+          ;; the program's Var lands in the row; the session's own map would read stale), else the session's
+          ;; the registry row's VALUE (its var's root), not the var: MEASURED before (build14), a program def whose init
+          ;; is not spelled `(fn …)` (cohost.shim/Symbol-intern, a reader conditional) answered its Var, "nil cannot be
+          ;; called as a function"; a name the registry lacks reads the session's table
+          ;; rt-var-find answers the registry's VALUE under the name (core.vs task-micro: `(rt-var-find " vs-task-micro")`
+          ;; is the atom itself) — a session def's, mirrored there; a compiled program def lives in the program's var
+          ;; table instead, read through its Var (program-var). MEASURED before: build14 answered rt-nil for
+          ;; cohost.shim/Symbol-intern ("nil cannot be called"), build16 trapped reading rt-var-get of the value 1
+          (= :g (nth r 0)) (let [k (nth r 1)]
+                             (fn [_] (if @mirror-defs?
+                                       (let [v (vs.core/rt-var-find k)]
+                                         (if (vs.core/rt-nil? v)
+                                           (let [pv (program-var k)] (if (nil? pv) (get @globals k) (vs.core/rt-var-get pv)))
+                                           v))
+                                       (get @globals k))))
           (= :p (nth r 0)) (let [k (nth r 1)] (fn [_] (program-value k)))  ;; the program's var: its current value
           :else (let [v (nth r 1)] (fn [_] v)))))))
 
@@ -644,6 +703,16 @@
   (swap! rooted disj qn)
   nil)
 
+;; ONE REGISTRY (vs-cohost unit 1): a session def mirrored into the program's registry is interned in the program's
+;; namespace table too — the var in its namespace's interns, its root the value — so the program's ns-resolve,
+;; ns-interns, ns-publics and the analyzer's user-macro lookup (mx-var-fn: prog-h-ns-own) see it as they see a
+;; program def. The registry row is written first, as before.
+(defn- mirror-def! [qn v]
+  (vs.core/rt-var-set! qn v)
+  (let [[nsp base] (split-name qn)]
+    (when nsp
+      (vs.core/prog-h-var-intern (vs.core/prog-h-ns-create! nsp) (symbol base) true v))))
+
 (defn- c-def [n]
   (let [qn (def-name n)]
     ;; the var exists from here on (Clojure interns at analysis): the init's own references to it — a
@@ -661,8 +730,10 @@
           (swap! ctx dissoc :fn-name)
           (swap! globals assoc qn v)
           (when roots? (swap! rooted conj qn))
-          (when @mirror-defs? (vs.core/rt-var-set! qn v))
-          (var-mark qn))))))
+          (when @mirror-defs? (mirror-def! qn v))
+          ;; the def answers its var: the program's own when the table holds it (ONE REGISTRY) — stock defonce reads
+          ;; `(.hasRoot (def name))` of it — else the REPL's mark
+          (let [pv (program-var qn)] (if (nil? pv) (var-mark qn) pv)))))))
 
 (defn- c-map [n]
   (let [ks (cnodes (.-keys n)) vs (cnodes (.-vals n)) k (count ks)]
@@ -893,8 +964,14 @@
       (= op "throw") (let [x (cnode (.-expr n))] (fn [env] (throw (x env))))
       (= op "try") (c-try n)
       (= op "letfn") (c-letfn n)
-      (= op "var-ref") (let [v (var-mark (let [nm (.-name n) [nsp _] (split-name nm)] (if nsp nm (str (current-ns) "/" nm))))]
-                         (fn [_] v))
+      ;; ONE REGISTRY (vs-cohost unit 1): with the session's defs mirrored into the program's table, `(var x)` is the
+      ;; program's own Var when the table holds it — the value compiled code takes (alter-var-root, alter-meta!,
+      ;; var-get, a host adapter's mark-macro!); the REPL's mark stands only for a name the table has not. MEASURED
+      ;; before: cohost's `(. (var defn) (setMacro))` handed the mark (a symbol `#'ns/x`) to compiled code —
+      ;; "cannot cast string"
+      (= op "var-ref") (let [qn (let [nm (.-name n) [nsp _] (split-name nm)] (if nsp nm (str (current-ns) "/" nm)))
+                             mark (var-mark qn)]
+                         (fn [_] (let [pv (program-var qn)] (if (nil? pv) mark pv))))
       (= op "set!") (c-set! n)
       (= op "ns") (fn [_] nil)
       (= op "interop-prop") (c-interop-prop n)

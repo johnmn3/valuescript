@@ -11491,6 +11491,31 @@
          (wasm/i32-store stg (wasm/if r (wasm/i32-load r) 0) :offset 4116)))
      (wasm/defn- clo_tab_off [stg]
        (wasm/if (wasm/i32-load stg :offset 4072) 4088 4032))
+     ;; THE CLOSURE TABLE grows by blocks (vs-cohost, 2026-11-07): one 64 KB coalesc block holds 4094 rows of 16 bytes
+     ;; after a 16-byte header — +0 the count (the first block's only), +4 the next block (0 at the chain's end; stored
+     ;; at creation, so it is never read unwritten). A row's address is clo_row's walk down the chain. MEASURED before
+     ;; (main's pair d96a5aa51e72963b): a compile of cohost (its shim, rewrite and boot) with the REPL engine passed 4094
+     ;; lifted closures and died `(die 122)` after 28 minutes with nothing printed; the table was one block.
+     (wasm/defn- clo_blk_new []
+       (wasm/let [pg 0 b 0]
+         (wasm/set! pg (kernel/alloc_coalesc_page 0))
+         (wasm/when (wasm/< pg 0) (die 70))
+         (wasm/set! b (kernel/coalesc_alloc_in_page pg 65536))
+         (wasm/when (wasm/< b 0) (die 70))
+         (wasm/i32-store b 0)
+         (wasm/i32-store b 0 :offset 4)
+         b))
+     (wasm/defn- clo_row [r i]
+       (wasm/let [k 0 b 0]
+         (wasm/set! k (wasm/div-u i 4094))
+         (wasm/set! b r)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/zero? k))
+             (wasm/set! b (wasm/i32-load b :offset 4))
+             (wasm/set! k (wasm/- k 1))
+             (wasm/br l)))
+         (wasm/+ b (wasm/+ 16 (wasm/shl (wasm/rem-u i 4094) 4)))))
      (wasm/defn- clo_seen [stg cid]
        (wasm/let [r 0 i 0]
          (wasm/set! r (wasm/i32-load (wasm/+ stg (clo_tab_off stg))))
@@ -11499,27 +11524,32 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i (wasm/i32-load r)))
-             (wasm/when (wasm/= (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4)))) cid)
+             (wasm/when (wasm/= (wasm/i32-load (clo_row r i)) cid)
                (wasm/return 1))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          0))
      (wasm/defn- clo_add {:return :none} [stg cid capc argc]
-       (wasm/let [r 0 pg 0 e 0]
+       (wasm/let [r 0 n 0 b 0 e 0]
          (wasm/set! r (wasm/i32-load (wasm/+ stg (clo_tab_off stg))))
          (wasm/when (wasm/zero? r)
-           (wasm/set! pg (kernel/alloc_coalesc_page 0))
-           (wasm/when (wasm/< pg 0) (die 70))
-           (wasm/set! r (kernel/coalesc_alloc_in_page pg 65536))
-           (wasm/when (wasm/< r 0) (die 70))
-           (wasm/i32-store r 0)
+           (wasm/set! r (clo_blk_new))
            (wasm/i32-store (wasm/+ stg (clo_tab_off stg)) r))
-         (wasm/when (wasm/>=u (wasm/i32-load r) 4094) (die 122))
-         (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl (wasm/i32-load r) 4))))
+         (wasm/set! n (wasm/i32-load r))
+         ;; the last block full: the next one is made and linked at the chain's end
+         (wasm/when (wasm/bit-and (wasm/zero? (wasm/rem-u n 4094)) (wasm/not= n 0))
+           (wasm/set! b r)
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/zero? (wasm/i32-load b :offset 4)))
+               (wasm/set! b (wasm/i32-load b :offset 4))
+               (wasm/br l)))
+           (wasm/i32-store b (clo_blk_new) :offset 4))
+         (wasm/set! e (clo_row r n))
          (wasm/i32-store e cid)
          (wasm/i32-store e capc :offset 4)
          (wasm/i32-store e argc :offset 8)
-         (wasm/i32-store r (wasm/+ (wasm/i32-load r) 1))))
+         (wasm/i32-store r (wasm/+ n 1))))
      (wasm/defn- clo_scan {:return :none} [x stg top]
        (wasm/let [tk 0 n 0 i 0 cid 0 d 0 b 0]
          (wasm/when (wasm/<=u x 65535) (wasm/return))
