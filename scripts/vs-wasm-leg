@@ -2297,6 +2297,9 @@ session_prelude_filter() {
 # compile_windowed, so compile, run, test and -e all take it. Named, not made: a compile's foreign --dirs (java libs,
 # :require-wasm modules) are not preopened here.
 # A stage's E row or a trapped image is the compile's failure: its rows on stderr, rc 1.
+# session_done <dir> — the session compile's scratch dir removed, or, under VS_SESSION_KEEP=1, kept and named on stderr
+# (its rows, the embedder's stderr, the staged sources, p.rec: a failed session's trap is read from them)
+session_done() { if [ "${VS_SESSION_KEEP:-0}" = 1 ]; then echo "vs: compile: session: kept $1" >&2; else rm -rf "$1"; fi; }
 compile_session() {
   local src="$1" stem lk ses e rows rc
   stem="$(basename "${src%.*}")"
@@ -2351,15 +2354,15 @@ compile_session() {
   if grep -qE '^D 1 ' "$rows" && grep -qE '^D 3 ' "$rows" && [ -f "$rec" ] && ! grep -qE '^E ' "$rows"; then rc=0; fi
   if [ "$rc" != 0 ] || grep -qE '^E ' "$rows" || [ ! -f "$rec" ]; then
     [ -f "$rec" ] || echo "vs: session compile of $src produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)" >&2
-    grep -E '^(V|E|X|D) ' "$rows" >&2; grep -v '^W ' "$lk/err" >&2; rm -rf "$lk"; return 1
+    grep -E '^(V|E|X|D) ' "$rows" >&2; grep -v '^W ' "$lk/err" >&2; session_done "$lk"; return 1
   fi
-  cp "$rec" "$lk/$stem.rec" || { rm -rf "$lk"; return 1; }
+  cp "$rec" "$lk/$stem.rec" || { session_done "$lk"; return 1; }
   # p.rec's records are positional (record i <-> m<i>.wasm in $ses, which is $lk/r0 — link_stream's layout
   # already), so no renumber: vs-session-renumber exists for a bare DELTA stream linked by hand, and the
   # program reader reads a delta's tag 3/5/6/7 rows but binds none of their session semantics (bank 16).
   VS_SOURCEMAP=0 link_stream "$lk" "$stem"; rc=$?
   [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && mv -f "$lk/$stem.wasm" "$(dirname "$src")/$stem.wasm"
-  rm -rf "$lk"; return "$rc"
+  session_done "$lk"; return "$rc"
 }
 compile_here() {
   local src="$1" argv=() w e rc stem
