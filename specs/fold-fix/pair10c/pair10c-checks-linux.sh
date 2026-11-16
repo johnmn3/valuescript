@@ -14,5 +14,10 @@ echo "== (3) race: vanilla m5 4w x10"
 bash $LAD build van10c $V $PR/vanilla_main.vs | tail -1
 for r in $(seq 1 10); do VL_REP=race$r bash $LAD run van10c $V $B/m5.txt 4 250000 phases | grep ROW | cut -c1-150; done
 echo "== (2) battery"
+# the battery's ladder row compares against the pair-6 baseline tree at $D/base-tree (the pair drivers make it pre-splice);
+# a standalone pair dir has none -> "ladder vanilla build-or-cfast failed" (11:15 PM). A REAL copy of pair 10's baseline,
+# never a symlink: the ctime consumer cp -a's base-tree and installs pair 6 into the copy (a symlink would be written through).
+[ -d "$D/base-tree/vs" ] || { cp -a "$R/wvs10/pair10-delta/base-tree" "$D/base-tree" || { echo "FAIL base-tree copy"; exit 1; }; }
+echo "base-tree: builder $(sha256sum < $D/base-tree/vs/src/vs/kernel/wasm/valuescript.wasm | cut -c1-16) (pair 6K baseline)"
 PAIR7_W=$W PAIR7_D=$D PAIR7_INPUTS=$W/bench bash $H/../pair7/pair7-battery-linux.sh 2>&1 | grep -E 'CONSUMER|VERDICT|CONSUMERS'
 echo CHECKS-DONE

@@ -54,6 +54,7 @@ if [ ! -x "$B/cfast" ]; then if command -v cc >/dev/null 2>&1; then cc -O3 -o "$
 say "bench inputs: v500k $(sha256sum "$B/v500k.txt" 2>/dev/null | cut -c1-16) m5 $(sha256sum "$B/m5.txt" 2>/dev/null | cut -c1-16)"
 ladder_want && { ok=0; detail=""
   bash "$LAD" build van7 "$V" "$PR/vanilla_main.vs" > "$D/logs/consumer-ladder-build7.log" 2>&1 || ok=1
+  [ -d "$D/base-tree/vs" ] || say "ladder: NO BASELINE $D/base-tree/vs (the pair driver makes it; a standalone pair dir needs a real copy)"
   bash "$LAD" build van6 "$D/base-tree/vs" "$PR/vanilla_main.vs" > "$D/logs/consumer-ladder-build6.log" 2>&1 || ok=1
   if [ $ok = 0 ] && [ -x "$B/cfast" ]; then
     for d in v500k m5; do
@@ -127,11 +128,24 @@ run_tree_test bytewin_d_test.vs;         [ $TRC = 0 ] && [ "$TFAILS" = 0 ] && ok
   ok=1; [ $hrc = 0 ] && grep -aq 'H4 DONE' "$D/logs/consumer-hint-h4.log" && ok=0
   cline hint_h4 $ok "rc=$hrc | $(grep -a '^H4 r' "$D/logs/consumer-hint-h4.log" | tr '\n' ' ' | cut -c1-300)"; }
 { ok=1; idl=""
+  # REFERENCE (parent 11:24 PM ET): cfast stays the reference. idiomatic_1brc_fold.vs sorts by station NAME (sort-by first,
+  # Java/Clojure order: "Porto" < "Porto Alegre"); cfast and vanilla sort the formatted ENTRY strings ("Porto Alegre=" <
+  # "Porto="). So the idiomatic answer is compared with cfast's answer re-sorted by name; both hashed over the {...} line
+  # (idiomatic prints its stations count inside a timing line, not as a 'stations=' line). Neither bench nor cfast changes.
+  brace_hash() { grep -aE '^\{' "$1" 2>/dev/null | shasum -a 256 | cut -c1-16; }
+  name_sorted_ref() { python3 - "$1" <<'PYX' | shasum -a 256 | cut -c1-16
+import re, sys
+line = next((l.rstrip('\n') for l in open(sys.argv[1], encoding='utf-8', errors='surrogateescape') if l.startswith('{')), '')
+ents = re.findall(r'(.*?)=(-?[0-9.]+/-?[0-9.]+/-?[0-9.]+)(?:, |\}$)', line[1:])
+print('{' + ', '.join(f'{n}={v}' for n, v in sorted(ents, key=lambda e: e[0])) + '}')
+PYX
+  }
   if bash "$LAD" build idio7 "$V" "$V/bench/1brc/idiomatic_1brc_fold.vs" > "$D/logs/consumer-idio-build.log" 2>&1; then
+    bash "$LAD" ref "$B/v500k.txt" 1 > "$D/logs/consumer-idio-ref.log" 2>&1   # the cfast answer for THIS input (no ladder dependency)
     i1=$(bash "$LAD" run idio7 "$V" "$B/v500k.txt" 1); i4=$(bash "$LAD" run idio7 "$V" "$B/v500k.txt" 4)
-    rh=$(grep -aE '^\{|^stations=' "$B/runs/cfast-v500k-1w.out" 2>/dev/null | shasum -a 256 | cut -d' ' -f1 | cut -c1-16)
-    idl="500k 1w $(ns_of "$i1")ns 4w $(ns_of "$i4")ns hash $(hash_of "$i1") (cfast $rh)"
-    [ "$(hash_of "$i1")" = "$rh" ] && [ "$(hash_of "$i4")" = "$rh" ] && ok=0
+    rh=$(name_sorted_ref "$B/runs/cfast-v500k-1w.out"); h1=$(brace_hash "$B/runs/idio7-v500k-1w.out"); h4=$(brace_hash "$B/runs/idio7-v500k-4w.out")
+    idl="500k 1w $(ns_of "$i1")ns 4w $(ns_of "$i4")ns name-sorted hash 1w $h1 4w $h4 (cfast name-sorted $rh; cfast as printed $(hash_of "$(grep -a 'ROW cfast' "$D/logs/consumer-idio-ref.log" | tail -1)"))"
+    [ -n "$rh" ] && [ "$h1" = "$rh" ] && [ "$h4" = "$rh" ] && ok=0
   fi
   cline idiomatic_fold $ok "$idl"; }
 { ok=1; lcs=""; why=""; od=""
