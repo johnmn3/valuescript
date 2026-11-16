@@ -144,3 +144,11 @@ The lane is no longer analysis-only. The operator's 18 points, as work:
   `d96a5aa5…` byte for byte; (2) a control K1 kernel rebuild of the unmodified sources — must reproduce `950b8a43…`. They
   prove the recipes on this box before the kernel fix's one build depends on them.
 - Nov 15, 11:59 PM ET — clock correction applied to the four phase-2 entries above (see the note under the phase-2 heading).
+- Nov 16, 12:08 AM ET — CONTROL LINK MEASURED (log `/home/user/kb/ctl-link.log`; tree `620dcabb8`, checkout at `/home/user/kb/vs`):
+  `records.py check`: definitions 9,247 · stale 0 · doubled 0. `linkstream`: 5,949 definitions, 6,389 modules. `byform-link`:
+  template built from records in 262 s (sha `2b9bba51a6111fb0`, the manifest's own), one link round, `byform VALID: 13,984,277 B`,
+  unresolved callees CLEAN, arm check CLEAN. **The linked builder is the committed builder byte for byte**
+  (sha256 `d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded` both). Wall clock 600 s (11:58:16 PM → 12:08:16 AM ET)
+  against the ledger's 347 s — 1.73x, with first-time tool compiles and two investigations sharing the box; the two-times stop is
+  694 s, so the kernel fix's link runs with the box quiet. The standalone repository builds its own shipped builder on this box
+  when its checkout directory is named `vs` under a parent.
