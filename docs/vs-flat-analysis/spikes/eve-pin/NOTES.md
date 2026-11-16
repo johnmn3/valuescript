@@ -256,12 +256,89 @@ longer runs — against either Eve tree.**
   → land, 2,022 s on the ledger (`toolchain/prices.tsv` rows `landing-kernel` = 1,236 + 4 + 347 + 435; the control
   kernel rebuild measured on this box by the lane was 324 s, `STATUS.md` Nov 16 12:17 AM ET).
 
+**The session posture, measured, and the plan's own record of why.**
+
+| program | posture | result | wall | log |
+|---|---|---|---:|---|
+| `(ns mp.main)` · `(defmacro twice [x] (list 'do x x))` · `(twice (println "expanded"))` | the default compile | `X 2 0 1393 macroexpand: the macro mp.main/twice is not loaded …`, rc 75 | 2 s | `logs/p-user-macro.log` |
+| the same three forms | `VS_CLI_HOST=embed VS_CLI_COMPILE=session` (the C embedder, `session lazy macros`) | the macro's load answers (`R 1 2 … #'mp.main/twice`), then the image spins — resident set growing about 10 MB a second to 2 GiB — and ends `vs-embed: image trapped: wasm trap: wasm unreachable instruction executed`, rc 1 | 215 s | `logs/p-user-macro-session.log` |
+
+- The cost-model seat saw the same trap on a different 12-line program (3 min 43 s, `spikes/cost-model/NOTES.md` §5):
+  two seats, two programs, fresh scratch each.
+- *Cited* — the plan's own ledger names both halves (atom.broker `e8b087ce`,
+  `docs/port-gap-closure/coordination/reports/model-migration-audit-STATUS.md`): "`vs compile` / `vs run` / `vs test`
+  under the stock wasmtime CLI expand user macros ONLY through mx-eval today. With mx-eval deleted, the 14 test
+  files' and the 7 src files' defmacros stop compiling unless those verbs move onto the C embedder AND the batch
+  compile loads a defmacro before the forms after it" (`:15868-15871`, Oct 31), and "the builder the CLI runs must
+  be a `:redef` link (on the shipped `:direct` pair every load traps …) — a landing decision" (`:17657-17659`;
+  again `:17935-17936`). The macro evaluator was then deleted (the operator's D3-35, "G3 ONE COMPILER", `:12818`),
+  and the shipped pair is `:direct` (`docs/procedure.md` §1 step 1: "The shipped pair stays `:direct`"). Eve's VS
+  adapter is not among "the 14 test files and the 7 src files" that entry counted: it lives in the Eve tree.
+- So at this pin **a user macro has no working compile on the shipped CLI**: the default compile refuses it by rule,
+  and the session compile needs a `:redef`-linked builder that is not installed (none on this box: the lane's control
+  link reproduced the `:direct` builder; making one is a `byform-link`, excluded from this round). Not re-run on a
+  `:redef` image — an open item.
+
 The other five sets: PENDING (queued).
 
 ## 3. VS tests that need Eve roots — PENDING
 
-## 4. Eve's own VS seat (`bb test:vs`) at the pin — PENDING
+## 4. Eve's own VS seat (`bb test:vs`) at the pin
 
-## 5. Flat on VS, per namespace — PENDING
+Runner: `tools/bb-test-vs.sh <eve-tree> <label>` — a COPY of the tree under the scratch directory (the pinned tree
+gains no `target/`), `/home/user/valuescript/bin` first on the PATH (the `vs` otherwise on the PATH is atom.broker
+main's, §0), `VS_EVE_ROOT` naming the copy (the launcher appends its own Eve roots after the task's `VS_CLJ_ROOTS`;
+unset, they would be the public tree beside the VS tree). babashka 1.13.229, wasmtime 45.0.1. **Measured here.**
+
+| run | Eve tree | result | wall | the task's output |
+|---|---|---|---:|---|
+| `bb test:vs`, as the task is written | pin `67fbb79` | **FAILS, rc 75 — no summary line; nothing compiled** | 35 s | `X 2 0 0 Could not locate eve/net/wire_test.vs, eve/net/wire_test.clj, eve/net/wire_test.cljc or eve/net/wire_test.cljs on the library roots: no source for namespace eve.net.wire-test (required by vs_main.vs)` · `Error while executing task: test:vs` |
+
+(`logs/bbvs-pin.log`, 2:01:29–2:02:04 AM ET.) This is §1.4 item 6, executed: the runner still requires three
+`eve.net.*-test` namespaces whose files moved to `apps/network-atoms/test/`, and `bb.edn:77` does not give the VS seat
+that root. An Eve-side defect of the release branch, one line.
+
+The diagnostic run past it (the missing root handed to the launcher as `VS_LIB_ROOTS`) and the public tree's run: PENDING.
+
+## 5. Flat on VS, per namespace
+
+Runner: `tools/flat-probe.sh <namespace> <eve-root> <label>` — a one-line program `(ns flatprobe.main (:require
+[<namespace>]))` in a fresh scratch directory, compiled by the shipped CLI (`bin/vs compile probe.vs -o probe.wasm`)
+with `VS_EVE_ROOT` at the pin; when it links, the module is run. Each run alone behind the lane's lock. The whole
+composition a probe makes (files, bytes, absent namespaces — none) is `tables/compose-chain-pin.md`; what stands behind
+each first refusal, counted in the branch VS reads, is `tables/behind-the-refusal.md`. **Measured here**; rows marked
+PENDING are queued.
+
+### 5.1 A flat HANDLE in miniature (no Eve at all) — measured first, because every flat read depends on it
+
+`probes/jvm/handle.vs`: a `deftype` over a byte array implementing the `clojure.lang` interfaces Eve's JVM flat handles
+implement (`Counted`, `Indexed`, `ILookup`, `Seqable`, `IHashEq`, `Object`'s `equals` / `hashCode` / `toString`), then
+read through `clojure.core`'s own vocabulary — what a delivered flat value has to answer. Compiles (12 s, 2,515,213 B)
+and runs (`logs/j-handle.log`, 2:05:54 AM ET):
+
+| call | ValueScript answers | the type's own method says |
+|---|---|---|
+| `(.count r)` — the method, called directly | `3` | 3 |
+| `(count r)` | **throws** `count not supported on this type: Row` | 3 |
+| `(nth r 1)` | `6` | 6 |
+| `(get r :first)` | **`nil`** | 5 |
+| `(:first r)` | **`nil`** | 5 |
+| `(seq r)` | **throws** `Don't know how to create ISeq from: jvmprobe.handle.Row` | (5 6 7) |
+| `(first r)` | **`nil`** | 5 |
+| `(reduce + 0 r)` | **throws** `Don't know how to create ISeq from: object` | 18 |
+| `(= r r2)` (equal bytes, a declared `equals`) | **`false`** | true |
+| `(hash r)` | `42` | 42 |
+| `(str r)` | `"Row!"` | "Row!" |
+| `(counted? r)` | **`false`** | true |
+| `(instance? clojure.lang.Counted r)` | `true` | true |
+
+So today a flat value realised the way Eve's `:clj` branch realises it would answer `nth`, `hash`, `str` and
+`instance?`, and nothing else of the core vocabulary: `count`, `get`, a keyword call, `seq`, `first`, `reduce` and `=`
+do not reach a deftype's interface methods. Eve's own VS note says the same of Oct 19 ("VS's core never reaches a
+type's interfaces", `doc/hosts/valuescript.md:60`) — which is why Eve's VS types adapter translates every interface
+onto `eve.core`'s protocols, and why Eve code on VS calls `eve.core`'s functions. A *user's* `(:score row)` on a
+delivered flat value is `clojure.core`'s.
+
+### 5.2 The require probes — PENDING (table below is filled as the queue drains)
 
 ## 6. The answer to "Right?" — PENDING

@@ -1,0 +1,43 @@
+;; eve-pin.edn — PROPOSED vendoring manifest: the eve tree ValueScript reads and compiles from.
+;; A proposal of lane M's eve-pin unit (docs/vs-flat-analysis/spikes/eve-pin/NOTES.md §6.3); nothing reads this file yet.
+;; Every value below was read or measured on Nov 16 2026 (US Eastern) at the pin this lane measured, 67fbb79b.
+{;; WHERE eve comes from. The release branch MOVES: the commit, not the branch, is the pin.
+ :eve/repository   "https://github.com/johnmn3/atom.broker"
+ :eve/branch       "release/eve-0.9.3.2"
+ :eve/commit       "67fbb79bfd1fff421aa3410d9eba2731fe4b06b0"
+ :eve/commit-date  "2026-11-15T23:27:13-05:00"          ;; Nov 15 2026, 11:27 PM ET
+ ;; HOW the tree is checked. :eve/tree is git's own content identity of the commit (a checkout answers it with
+ ;; `git rev-parse HEAD^{tree}`); :eve/roots-digest is one sha256 over what the launcher reads — hosts.edn, src/ and
+ ;; every root of the :vs row (tools/eve-roots-digest.py) — so a plain file copy can be checked too.
+ :eve/tree         "2f9036825ac7a3201d07422d48c6319b9e3f2f39"
+ :eve/roots-digest "2637f9801c261cd9249ec55a11166ec65d5bd8675cd0fd04d4aa4b86717ecb75"
+ :eve/roots-files  138
+ ;; the :vs host row as read at this commit (hosts.edn blob b3839ea274ca5f7c33eaa9dd4be5dcf77bd67258): 18 roots, in
+ ;; eve's order, read AFTER eve's src by the launcher and BEFORE it by toolchain/eve-kernel
+ :eve/vs-row ["apps/network-atoms/src" "adapters/slab-io/vs/src" "adapters/http/vs/src" "adapters/http-server/vs/src"
+              "adapters/core/vs/src" "adapters/completion/clojure/src" "adapters/slab/heap/src" "adapters/region/vs/src"
+              "adapters/encoding/vs/src" "adapters/int32/vs/src" "adapters/codec/byte-array/src" "adapters/process/vs/src"
+              "adapters/coll/protocols/src" "adapters/types/vs/src" "adapters/crypto/vs/src" "adapters/crypto/portable/src"
+              "adapters/thread/vs/src" "adapters/journal-file/unsupported/src"]
+ ;; WHAT of eve is compiled INTO the kernel (toolchain/eve-kernel's shipped set), and from which bytes: the module, and
+ ;; the sha256 of the source the generator's compile reads (the launcher's composed prelude). Equal inputs need no
+ ;; regeneration; a changed :inputs-sha256 means `toolchain/eve-kernel --check --set shipped` must be read, and a STALE
+ ;; one is a kernel landing (vs/docs/procedure.md §3; toolchain/prices.tsv landing-kernel).
+ :eve/kernel-sets
+ {:shipped {:namespaces    ["eve.hamt-util"]
+            :module        "src/vs/kernel/wasm/eve_hamt_util.vs"
+            :module-sha256 "0f0f591fa5ea2efa9338bfaff26c12c3b91bc44469f77f008c593ebfd5007fba"   ;; the committed module: 115 forms, 642,522 B
+            ;; the generator's whole compile input (the launcher's composed prelude: VS's interop / TimeZone / Date /
+            ;; thread pieces, then the four eve files below), 130,056 B — it moves when eve's files OR VS's pieces move
+            :inputs-sha256 "ade8559ecaf3b84003bdeb74263f93503cb3cf80ef10590fa9ef37c43f042e41"
+            :inputs        ["adapters/core/vs/src/eve/host.vs" "adapters/encoding/vs/src/eve/encoding.vs"
+                            "adapters/int32/vs/src/eve/int32.vs" "src/eve/hamt_util.cljc"]
+            :inputs-note   "byte-identical at SeniorCareMarket/eve 4a921298 and at this commit (measured: the same prelude, 130,056 B)"
+            :check         "FATAL on the builder of valuescript e62199fc — the generator's compile refuses eve.host's macro; no verdict until it runs"}}
+ ;; WHAT was run against this commit, by which ValueScript, and what it answered — a verdict line per check, never an
+ ;; empty green: `bb test:vs` is recorded with its N (its own gate accepts `0 passed, 0 failed`).
+ :eve/checked
+ {:valuescript-commit "e62199fceb2da3d3bcd923637da617f4faf4091e"
+  :builder-sha256     "d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded"
+  :date               "2026-11-16"
+  :results            "docs/vs-flat-analysis/spikes/eve-pin/NOTES.md §2–§5"}}
