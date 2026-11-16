@@ -164,3 +164,20 @@ to exit of the host process; every row's answer hash = cfast's (v500k 9259dd6c5f
 | 4 | — | not measured | — | — |
 What moved it: vs-meshc (≈60 ms of fixed cost: pair 13 m5 4w 240.3 → 169.4 ms on the same bytes, the A/B above and this
 table) and R1 (pair 13 → R1 on vs-meshc, m5 4w fold 101 → 80, v500k 1w fold 43 → 31, v500k 4w 31 → 23).
+
+## 2026-11-16 ~3:45 PM ET — FLAT SPIKE, hands-on (John 3:30 PM: "a boxed, scoped spike", not desk reading)
+Tree: valuescript origin/release/vs @ 1138a72d3 (worktree /home/user/w/rvs), its own pair (builder 981a7da1…), its own
+C embedder built from its term/hosts/c. Eve materialized exactly at deps.edn's pin: atom.broker fcfe141f (an ancestor of
+release/eve-0.9.3.2 @ b78243104) via `git archive` into eve/ (+ EVE-PIN), cohost.cljc f0961074 src into vendor/cohost —
+the same trees cohost's vendoring would place (its machinery needs a GitHub credential helper this box lacks).
+Probe flat-spike/flat1.vs: (:require [eve.flat.chunk :as fc]), a 407-entry map of the 1BRC shape, fc/pack, count/get/seq
+on the flat handle, the same reads on the persistent map, (= flat persistent).
+- `vs compile flat1.vs` (plain): 2 m 37 s, then `X … macroexpand: the macro java.lang.Double/def-nan is not loaded — a
+  user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile)`.
+- `VS_CLI_HOST=embed VS_CLI_COMPILE=session vs compile flat1.vs` (THE SESSION on the C embedder): 5 m 44 s, 65 `X` rows
+  (refused loads/traps), then `vs-embed: image trapped: wasm trap: wasm \`unreachable\` instruction executed`; no module.
+- Eve's own list at this pin agrees: test/eve/flat/host_suite.cljc:180 — `:vs "Wave 3 (plan §4): ValueScript does not
+  expand eve-deftype at this pin"` (same line at the release tip b78243104).
+Verdict at this pin: flat values do not build in a VS program by either compile route — so no timing exists to compare
+with rt-row-map's 2.65 ms. What would move it: eve-deftype expansion on VS (the session compile carrying the macro) and
+the 65 refused loads. Not pursued further here (time box). Logs: flat-spike/compile-{plain,session}.log.
