@@ -14,7 +14,7 @@
 #   strict images: WIP25-DIVCHECK PASS <image> (late/mini/divcalls.mjs: WasmGCSupport idiv/irem/ldiv/lrem called, from
 #     clojure.lang.Numbers::quotient* and spike.late.Late::idiv/ldiv/irem/lrem)
 #   every image: WIP25-FNSIZES PASS <image> (each spike.late.Bridges* function body < 65536 bytes, the fork's limit)
-#   4. U preflights (JVM): WIP25-PREFLIGHT-COHOST PASS 1699/1699 · WIP25-PREFLIGHT-REPL PASS 1372/1372
+#   4. U preflights (JVM): WIP25-PREFLIGHT-COHOST PASS 1704/1704 · WIP25-PREFLIGHT-REPL PASS 1372/1372
 #   WORK=<fresh dir> PIN=<sha> BRANCH=lane-m/teavm-u-repl-j6-wip25 bash late/jobs/wip25.sh
 set -u
 WORK=${WORK:-$HOME/lane-u-wip25}; PIN=${PIN:?PIN=<commit> required}; export BRANCH=${BRANCH:-lane-m/teavm-u-repl-j6-wip25}
@@ -93,7 +93,7 @@ rm -rf $WORK/c $WORK/snap-c
 # ---------- 4. U preflights (JVM; GenBridges' new type buckets compile here too) ----------
 say "4. preflights"; heavy preflights
 M2=$M2 timeout 900 bash $L/preflight/preflight.sh $WORK/pfc cohost > $WORK/pfc.log 2>&1; echo "preflight-cohost rc=$?"; grep -E "SEAT-BOOTED|^battery|RECORDED|PREFLIGHT" $WORK/pfc.log | cut -c1-200
-gate "WIP25-PREFLIGHT-COHOST PASS 1699/1699" $(grep -q '^PREFLIGHT-PASS classes=1699 compiled=1699 refused=0 ' $WORK/pfc.log && echo 1 || echo 0) "WIP25-PREFLIGHT-COHOST FAIL"
+gate "WIP25-PREFLIGHT-COHOST PASS 1704/1704" $(grep -q '^PREFLIGHT-PASS classes=1704 compiled=1704 refused=0 ' $WORK/pfc.log && echo 1 || echo 0) "WIP25-PREFLIGHT-COHOST FAIL"
 M2=$M2 timeout 900 bash $L/preflight/preflight.sh $WORK/pfr repl > $WORK/pfr.log 2>&1; echo "preflight-repl rc=$?"; grep -E "PROOF|RECORDED|PREFLIGHT" $WORK/pfr.log | cut -c1-200
 gate "WIP25-PREFLIGHT-REPL PASS 1372/1372" $(grep -q '^PREFLIGHT-PASS classes=1372 compiled=1372 refused=0 ' $WORK/pfr.log && echo 1 || echo 0) "WIP25-PREFLIGHT-REPL FAIL"
 rm -rf $WORK/pfc $WORK/pfr
