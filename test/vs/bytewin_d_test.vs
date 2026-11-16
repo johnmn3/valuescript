@@ -125,4 +125,4 @@
 (deftest bw2-inline-scan-corpus
   (doseq [s bw2-corpus]
     (is (= (or (str/index-of s "\n") (count s)) (bw2-find-nl s)) (str "nl " (pr-str s)))
-    (is (= (or (str/index-of s ";") (count s)) (bw2-find-semi (str/replace s "\n" ";"))) (str "semi " (pr-str s)))))
+    (is (= (or (str/index-of (str/replace s "\n" ";") ";") (count s)) (bw2-find-semi (str/replace s "\n" ";"))) (str "semi " (pr-str s)))))
