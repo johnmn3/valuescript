@@ -26,6 +26,7 @@
  */
 #define _GNU_SOURCE
 #include <errno.h>
+#include <fcntl.h>
 #include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -240,6 +241,85 @@ memo_out:
   }
 }
 
+/* ── THE EVE-MMAP DOORBELL (vs/hosts/eve-mmap/NOTES.md; vs/term/hosts/wasmtime/vs-mesh serves the same ops under
+ * VS_MESH_MMAP=1): the last wasm page, 0x7FFF0000, version word 1 at +52, VS_EVE_DOORBELL in the environment. A guest
+ * thread claims the state word (CAS 0 -> 3), posts a request (state 1) and waits; this thread answers (+32 errno, +40 the
+ * file's size; state 2). Ops served: 10 MAP-RANGE (+8 addr, 64 KiB aligned · +16 len · +24 the file offset, a 4 KiB
+ * multiple · +48/+64 the path) — the file's pages mapped MAP_PRIVATE | MAP_FIXED over the window, no populate (the pages
+ * fault in on the reading worker's own thread; VS_MESH_MMAP_POPULATE=1 asks for MAP_POPULATE), the range past the file's
+ * last page mapped anonymous so a word read past the data never faults; 4 UNMAP (an anonymous mapping again). Any other
+ * op answers ENOTSUP (95). On by default here (VS_MESH_MMAP=0 turns it off): the memory is grown to its maximum so the
+ * page exists, as vs-mesh does. */
+#define DOORBELL 0x7FFF0000u
+static int db_on = 0, db_populate = 0;
+static struct { char path[4100]; int fd; } db_fds[16];
+static int db_nfds = 0;
+static volatile int db_stop = 0;
+static int db_fd_of(const char *path) {
+  for (int i = 0; i < db_nfds; i++) if (!strcmp(db_fds[i].path, path)) return db_fds[i].fd;
+  int fd = open(path, O_RDONLY);
+  if (fd < 0) return -errno;
+  if (db_nfds < 16) { snprintf(db_fds[db_nfds].path, sizeof db_fds[0].path, "%s", path); db_fds[db_nfds++].fd = fd; }
+  return fd;
+}
+static void db_serve(uint8_t *base, int32_t *err, int64_t *size) {
+  uint8_t *db = base + DOORBELL;
+  int32_t op = *(volatile int32_t *)(db + 4);
+  uint32_t addr = *(volatile uint32_t *)(db + 8);
+  int64_t len = *(volatile int64_t *)(db + 16);
+  *err = 0; *size = 0;
+  if (op == 4) {
+    if (mmap(base + addr, (size_t)len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0) == MAP_FAILED) *err = errno;
+    return;
+  }
+  if (op != 10) { *err = 95; return; }
+  int64_t off = *(volatile int64_t *)(db + 24);
+  int32_t n = *(volatile int32_t *)(db + 48);
+  if (n < 0 || n > 4032) { *err = 22; return; }
+  char path[4100];
+  memcpy(path, db + 64, (size_t)n);
+  path[n] = 0;
+  int fd = db_fd_of(path);
+  if (fd < 0) { *err = -fd; fprintf(stderr, "vs-embed mesh: MAP-RANGE OPEN FAIL path=%s errno=%d\n", path, -fd); return; }
+  struct stat st;
+  if (fstat(fd, &st)) { *err = errno; return; }
+  *size = st.st_size;
+  int64_t file_len = 0;
+  if (off < st.st_size) {
+    file_len = (st.st_size - off + 4095) & ~(int64_t)4095;
+    if (file_len > len) file_len = len;
+    if (mmap(base + addr, (size_t)file_len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | (db_populate ? MAP_POPULATE : 0),
+             fd, off) == MAP_FAILED) {
+      *err = errno;
+      fprintf(stderr, "vs-embed mesh: MAP-RANGE FAIL file addr=%#x len=%lld off=%lld errno=%d\n", addr, (long long)file_len, (long long)off, *err);
+      return;
+    }
+  }
+  if (file_len < len &&
+      mmap(base + addr + file_len, (size_t)(len - file_len), PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0) == MAP_FAILED)
+    *err = errno;
+}
+static void *db_thread(void *arg) {
+  uint8_t *base = wasmtime_sharedmemory_data(shm);
+  volatile int32_t *state = (volatile int32_t *)(base + DOORBELL);
+  long nap = 20000;   /* 20 µs, doubling to 1 ms while idle (NOTES.md) */
+  while (!db_stop) {
+    if (__atomic_load_n(state, __ATOMIC_ACQUIRE) == 1) {
+      int32_t e; int64_t sz;
+      db_serve(base, &e, &sz);
+      *(volatile int32_t *)(base + DOORBELL + 32) = e;
+      *(volatile int64_t *)(base + DOORBELL + 40) = sz;
+      __atomic_store_n(state, 2, __ATOMIC_RELEASE);
+      nap = 20000;
+      continue;
+    }
+    struct timespec ts = {0, nap};
+    nanosleep(&ts, NULL);
+    if (nap < 1000000) nap *= 2;
+  }
+  return NULL;
+}
+
 /* ── one OS thread's store and instance over the shared memory ───────────────────────────────────────────────── */
 typedef struct { wasmtime_store_t *store; wasmtime_context_t *cx; wasmtime_instance_t inst; } inst_t;
 static void inst_new(inst_t *in, const char *who) {
@@ -408,6 +488,22 @@ int mesh_main_with(wasm_engine_t *eng, int argc, char **argv) {
     uintptr_t a = (uintptr_t)base & ~(uintptr_t)(2 * 1024 * 1024 - 1);
     if (madvise((void *)a, len + ((uintptr_t)base - a), MADV_HUGEPAGE) && getenv("VS_MESH_STATS"))
       fprintf(stderr, "vs-embed mesh: madvise(MADV_HUGEPAGE) refused: %s\n", strerror(errno));
+  }
+  db_on = !getenv("VS_MESH_MMAP") || strcmp(getenv("VS_MESH_MMAP"), "0");
+  db_populate = getenv("VS_MESH_MMAP_POPULATE") && !strcmp(getenv("VS_MESH_MMAP_POPULATE"), "1");
+  pthread_t dbt;
+  if (db_on) {   /* THE DOORBELL: the memory at its maximum (the page must exist), the version word, the environment */
+    long long have2 = (long long)wasmtime_sharedmemory_data_size(shm), want2 = (long long)mem_maximum * 65536;
+    uint64_t prev;
+    if (have2 < want2 && (err = wasmtime_sharedmemory_grow(shm, (uint64_t)((want2 - have2) / 65536), &prev)))
+      die(1, "grow to the doorbell page", err, NULL);
+    if ((long long)wasmtime_sharedmemory_data_size(shm) < (long long)DOORBELL + 65536) {
+      db_on = 0;   /* a memory whose maximum stops short of the page: no doorbell (the guest falls back to its reads) */
+    } else {
+      *(volatile int32_t *)(wasmtime_sharedmemory_data(shm) + DOORBELL + 52) = 1;
+      setenv("VS_EVE_DOORBELL", "2147418112", 1);
+      dbt = spawn_big(db_thread, NULL);
+    }
   }
   pthread_barrier_init(&ready, NULL, nworkers + 1);
   pthread_barrier_init(&go, NULL, nworkers + 1);

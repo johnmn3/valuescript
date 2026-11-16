@@ -148,6 +148,9 @@ static void make_engine(int winch, int exceptions) {
   wasmtime_config_max_wasm_stack_set(c, WASM_STACK);
   wasmtime_config_async_stack_size_set(c, 2 * (size_t)WASM_STACK);
   if (winch) wasmtime_config_strategy_set(c, WASMTIME_STRATEGY_WINCH);
+  /* VS_MESH_PROFILER=perfmap (as vs/term/hosts/wasmtime/vs-mesh): /tmp/perf-<pid>.map names the JIT frames for perf */
+  if (getenv("VS_MESH_PROFILER") && !strcmp(getenv("VS_MESH_PROFILER"), "perfmap"))
+    wasmtime_config_profiler_set(c, WASMTIME_PROFILING_STRATEGY_PERFMAP);
   engine = wasm_engine_new_with_config(c);
 }
 static uint8_t *read_file(const char *path, size_t *n) {
