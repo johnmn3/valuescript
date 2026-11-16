@@ -30,19 +30,21 @@ A measurement and reading unit: no product source of the tree is changed. Every 
 
 1. **It is not the call.** A real call of a one-line fn with a small-int argument is inside the noise of the same loop
    without it (24.2 ns against 23.8; a second argument adds 6 ns), and the helper phase 1 timed at 1,072 ns is not
-   called at all: THE INLINER copies it into the loop. The same helper costs **1,032 ns or 17.7 ns — 58× — on how its call site is written**.
+   called at all: THE INLINER copies it into the loop. The same helper costs **1,032 ns or 17.7 ns — 58× — on how
+   its call site is written**.
 2. **A read is slow when a number is boxed around it.** Three tiers, measured:
    - *in the rung* (raw i64 / f64 in the frame): a loop iteration 0.9 ns; an inline byte, int32-field or memory-arm
      read 11 ns, about 9 of which is a scope the iteration opens and never uses;
    - *boxed, no block made*: a leg or row call is about 5 ns; a vector `nth` 175 ns, an `aget` 95 ns, a real call 24 ns;
-   - *the iteration makes or keeps one block*: **+480 to +520 ns and 160 B**, each further box +290 ns — a number
-     box past 4,095, any double, a value read out of a `def` (477 ns), a stored element handed back by a compiled row
-     (`nth` of a stored box 661 ns against 170 ns for a small int). A fresh box RETURNED across a real call costs 1,755 ns; an atom `deref`
-     2,006 ns; a keyword `get` of a 4-key map 4,585 ns and 992 B. A loop that hands its counter to a call runs
-     22.6× slower from its 4,097th iteration on.
+   - *the iteration makes or keeps one block*: **+480 to +520 ns and 128–160 B**, each further box +290 ns — a
+     number box past 4,095, any double, a value read out of a `def` (477 ns), a stored element handed back by a
+     compiled row (`nth` of a stored box 661 ns against 170 ns for a small int). A fresh box RETURNED across a real
+     call costs 1,755 ns; an atom `deref` 2,006 ns; a keyword `get` of a 4-key map 4,585 ns and 992 B. A loop that
+     hands its counter to a call runs 22.6× slower from its 4,097th iteration on.
 3. **Where those 480 ns go** (fuel-sampling profile, 32 samples a loop): 56–69 % of the executed instructions are the
-   close of the iteration's scope, 22–47 % are `free_block_off`, 9–22 % `alloc_block`; the read itself is 12–22 %.
-   At least 8,000 wasm instructions an iteration.
+   close of the iteration's scope — 97 % when the iteration only keeps a stored value — 22–47 % are
+   `free_block_off`, 9–22 % `alloc_block`; the read itself is 3–22 %. At least 5,300 wasm instructions an iteration for a keep alone, 8,000 for
+   the helper, 42,000 for a map read.
 4. **Phase 1's "int32 field 5,375 ns against float64 1,498 ns" was the field's NAME.** `id` is one of 56 property
    names the analyzer reserves; the same int32 field named `px` reads in **11.2 ns, 485× faster**.
 5. **What a user can reach today**: 11–18 ns a flat-shaped read (a u16 offset slot, then the typed load), by binding
@@ -284,7 +286,8 @@ same instrument, 32 samples, 400,000 iterations, every value nil-tested so no su
 | `leg:runtime.box-i32` | — | 34 % | — |
 | the read or the call itself | `rt-aget1` one sample (3 %) | — | `rt-ptab-call1` 19 % |
 
-- **A keep-only iteration is its two scope closes**: 31 of 32 samples. The callee's close (hold, keep into the caller,
+- **A keep-only iteration is its two scope closes**: 31 of 32 samples, at least 5,300 instructions an iteration
+  (three quarters of 2.85 G over 400,000). The callee's close (hold, keep into the caller,
   materialize the caller) is about half, the caller's toss (close the log, free its 128-B chunk, let the value go)
   the other half. The log's own open and close are 12 of the 32 samples (`tl_scope_mat` 3, `tally_log_close` 9).
 - **A protocol call is a var read first**: `prog:lookup-value` (the method table, read from its var and kept) is 41 %
@@ -424,7 +427,7 @@ built. Every emitter change has two homes, the byte arms in `src/vs/jit_wasm.vs`
 | 10 | **The protocol call dispatched at its site, its table not read from a var** (EM1's remainder 1) | `macros.vs:2170` `expand-defprotocol-leg`; `program_runtime.vs:85689-85695`; `:24014-24018` | a var read that materializes the scope, a table lookup, an apply | 644 ns / 128 B → a real call of the same body, 49–57 ns / 0 B | `test-xfail/eve-migration/calls/protocol_call_test.vs` (its 2× bar) | emitter + link (a form module addressing the link's table) |
 | 11 | **Raw parameters and results across real calls.** (a) | `jit/runtime_abi.vs:825-834` (every entry is `(i32^k) → i32`); `jit_wasm.vs:5263-5274`; THE LINK's direct-call resolution, `boot.vs:4471`, `:4872`; `docs/abi.md` (the `member` row's signature, invariants I6 / I7) | a fresh box per numeric argument past 4,095 (508 ns) and per numeric result (1,755 ns: two scopes) | the u16 helper as a real call 2,048 ns / 320 B → 17.6 / 0 copied | the `C-ku16` row of `t6/clean.vs`: 0 blocks | emitter + records + link + the ABI document: the largest change here. After 1, 2 and 6 it matters only where THE INLINER cannot copy — recursive fns, callees defined later or in a later window, fns past 256 nodes |
 | 12 | **Packed primitive columns.** (e) | `core.vs:9672-9674`, `:9480-9484`; `program_runtime.vs:17102-17105` | the boxes: 36 B an element past 4,095, 605 ns to read a stored double | today's `aget` inline would save the row only (95 → about 12 ns for small ints). A packed kind — element kind + byte payload, `aget` a bounds test and a typed load — is the memory arms' 10.5 ns | a 10,000-element double column keeps 80,000 B, not 360,000; a sum allocates 0 blocks | core + emitter; needs 5 for doubles |
-| 13 | **Smaller rows**: a keyword key on the one-probe map row; a Double literal a program constant; core's `(= (type-byte c) 18)` typed raw | `core.vs:4185`; `jit_wasm.vs:4405-4412`; `core.vs:6180` | a second probe and key mint; two boxes a literal; `box-i32` ×2 + `values-equal` | map `get` 4,585 ns (its probes are 34 % of its instructions); the literal 2.5 853 ns against a keyword literal's 17.9; `nth` 175 ns, 13 calls | `bench/memcost/opcost.vs` rows | corpus → landing |
+| 13 | **Smaller rows**: a keyword key on the one-probe map row; a Double literal a program constant; core's `(= (type-byte c) 18)` typed raw; the number table widened below zero (−128..4095), so a signed byte or a −1 is never a block | `core.vs:4185`; `jit_wasm.vs:4405-4412`; `core.vs:6180`; `program_runtime.vs:18125` (the unsigned `>= 4096` test of `cbox_i32`), `:18152-18153` | a second probe and key mint; two boxes a literal; `box-i32` ×2 + `values-equal`; a stored box and its keep for every negative small number | map `get` 4,585 ns (its probes are 34 % of its instructions); the literal 2.5 853 ns against a keyword literal's 17.9; `nth` 175 ns, 13 calls; `aget` of a negative byte 598 ns / 128 B against 113 / 0 for a byte 0..127 | `bench/memcost/opcost.vs` rows; `t12/everead2.vs` `G-aget` | corpus → landing; the number table is the kernel's (`program_runtime.vs`) → the kernel build |
 
 **(c) "inlining small fns" already exists** and is the largest single effect measured here: the same helper is 17.6 ns
 copied and 2,048 ns called. Its gaps are change 1 (the `let` it wraps a computed argument in), callees defined after
@@ -543,8 +546,9 @@ byte** — a byte array holds value words, and a negative number is a stored box
   `long` per hinted parameter and an `unchecked-long` of the value, five materialized scopes a call. `^bytes`,
   `^ints` and `^String` are read and ignored. On the JVM these hints remove boxing; in VS they add it.
 - **`(long …)`, `(int …)`, `unchecked-int` and `bit-and … 0xFF` unbox nothing** (§5): with the hints off the readers
-  still cost 1.2–6.6 µs, because `aget` is a row call that answers a box and everything after it is row calls over
-  boxes; the nesting `ru32` → `ru16` → `ru8` is copied by THE INLINER but each copy's `let` compiles boxed (change 1).
+  still cost 1.2–6.6 µs. The nesting `ru32` → `ru16` → `ru8` IS copied by THE INLINER (one materialized scope a
+  read, not one a helper), but `aget` is a row call that answers a box, so every shift, mask and `bit-or` after it
+  is a row call over boxes: 2.75 number boxes a `ru16`, 6.5 a `ru32`, 15.9 a `ri64` (class-3 counts, `t12/batch11.log`).
 - **What the JVM idioms cost elsewhere in this unit**: a primitive array is an array of boxes (`aset` of a number
   past 4,095 keeps 31.9 B, §3); a protocol method call 644 ns against 49–57 for the same body called directly; a
   helper with a `try` in it is never copied (§6). Counts of those shapes in Eve's flat code (*read*, grep over the 16
@@ -558,7 +562,23 @@ byte** — a byte array holds value words, and a negative number is a stored box
   (def-nan)`), which `vs compile` refuses: `X 2 0 1601 macroexpand: the macro java.lang.Double/def-nan is not
   loaded — a user macro expands only through its own fn …`, rc 75. Seen twice on fresh scratch, two different
   programs (`t12/everead_f64.vs`, `t13/jvmstat.vs`; tree `60c1d229c`, product code main `e62199fce`, wasmtime
-  45.0.1). PENDING-RECONCILE
+  45.0.1). RECONCILE (`t14/batch14.log`, 1:04 AM ET): the suite's own test of the same static,
+  `test/vs/pkt_a6a_numbers_test.vs`, run alone through `bin/vs test -v`, is **WALLED with the same line**
+  (`VS-TEST: files=1 pass=0 fail=0 walled=1`), and `bin/vs run` of the probe exits 75 with it. The refusal is the
+  compiler's stated rule — "a host that loaded nothing — the stock wasmtime CLI's batch compile — refuses the call"
+  (`analyzer.vs:9470-9488`) — meeting two prelude files that still use a macro (`Double.vs:23-24`, `Float.vs:19-20`).
+  So at this pin **no program that names a `Double/` or `Float/` static compiles on the default path**, Eve's `rf64`
+  included. Not fixed here (not this seat's files); reported with its provenance.
+- **`System/arraycopy` is not served.** A program calling it compiles with a warning (`unresolved callee
+  java.lang.System/arraycopy`) and the run trips at the call, uncaught by a `(catch Throwable …)` around it:
+  `RUN-TRIP form 103 java.lang.System/arraycopy`, rc 1 (`t13/jvmstat2.vs`, `t13/batch15.log`, 1:05 AM ET, fresh
+  scratch). Eve's flat code at `67fbb79bf` — which already holds the jank lane's fix `aeea95040` — still calls it at
+  22 sites in the branch VS compiles (*read*: `build.cljc` 3, `column.cljc` 3, `container.cljc` 1, `image.cljc` 3,
+  `place.cljc` 1, `sio.cljc` 2, `stream.cljc` 9).
+- **The rest of the readers' vocabulary is served, with the JVM's meanings** (`t13/jvmstat3.vs`, `t13/batch16.log`,
+  1:08 AM ET): a byte array's `aget` is signed (−1), `(bit-and (long (aget b 0)) 0xFF)` is 255, `(unchecked-int
+  4294967295)` is −1, `(bit-shift-left 1 40)` is 1,099,511,627,776, `alength` and `aclone` answer. So the JVM branch
+  of the integer readers is CORRECT under VS — every spelling above answers the same sums — and only slow.
 - **What this says for the port**: Eve's flat reader will not reach 100–200 ns a field in VS as its JVM branch is
   written, at any landing short of changes 1, 2, 6 and 12 together; its five byte readers respelled over the memory
   arms (or `.charCodeAt` of a string parameter) reach 10 ns today. VS has no reader feature of its own to hang that
@@ -610,3 +630,12 @@ shape Eve's own `.cljc` uses.
   magnitude and the bytes are the finding, the third digit is not. Bytes allocated are exact and repeat run to run.
 - A deftype's construction (6,058 ns, 14 number boxes for 5 fields) and the map literal's (*cited*, `bench/memcost/
   opcost.vs`) are writes; this unit priced reads.
+- **The two refused JVM statics were reported, not root-caused or fixed**: `Double/` / `Float/` (the prelude's own
+  macro meets the batch compile's refusal of every user macro) and `System/arraycopy` (unresolved). With the session
+  compile's trap on a user `defmacro` (§5, one attempt) they are one family: at this pin a user macro has no working
+  path from the CLI. Whether the wider suite walls on them was not measured — only `pkt_a6a_numbers_test.vs` was run.
+- **The packed table of §8 is not a value.** It lives in a reserved window with no owner the tally knows: how a flat
+  value is held, shared and freed under the memory model is the lane's design question, and this unit did not touch
+  it. The 10–13 ns is the read's price once the bytes are addressable, nothing more.
+- **`.charCodeAt` on a string as a byte carrier** reads UTF-16 code units; a byte payload above 0x7F carried in a
+  string was not tested here (phase 1's and this unit's strings are ASCII).
