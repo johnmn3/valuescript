@@ -378,3 +378,21 @@ timing-dependent: watch it), every other row unchanged. Ladder v500k 1w 386 → 
 Format, next: per-op cost is allocation + the tally scope (r.sc toss) at ~1-1.4 us per block (str of 2 texts 1.4 us,
 8-elt vector literal 3.3 us, entry string 14.6 us). A single-allocation str-N (one leaf for N parts) is the format-local
 lever (~9 ms est. of 24); it needs core.vs (scoped mint) + a program_runtime leg (SCAN-style re-encode).
+
+## 2026-11-16 2:25 AM ET — PAIR 12 LANDED (STRN: str of 3..8 parts = one leaf)
+Pair 12 = pair 11 + STRN (scoped core.vs mint `pair12/apply_strn_core.py`: prog--str--3..8 → one `rt-scatn` call, parts
+coerced `(if (rt-text? x) x (prog-h-str1n x))`, padded to 8 args; runtime `pair12/apply_strn_rt.py`: `scatn` export
+prog:vs.core/rt-scatn [a..h], one staging buffer + one leaf, or one leaf_big past 10240 B). Full pipeline: records check,
+SCAN re-encode of program_runtime, W12 roster, linkstream, byform-link (KERNEL_KEYSTREAM=1), byform-land.
+Pins: builder 424edeea, core e5a5856f, kernel 533eb891, runtime 7173432c. Published under specs/fold-fix/pair12/pair (+MANIFEST).
+Land speed gate 5.47 s vs 5.50 s (53fdfd67), ratio 0.99 PASS.
+Format-ms (MAIN line, vanilla m5, median of 8 alternating runs at 1w and 4w, load1 ~5): pair 11 26 → pair 12 24.
+Microbench fmtb.vs: 8-part str 5799 → 2667 ns; 2-part str unchanged ~1.3 us. The rest of format is number→string, lazy seqs,
+sort, join and the per-allocation tally scope.
+Hashes = cfast: m5 3499125e058dcd12 at 1w/4w (race check 10/10 at 4w), v500k 0dbaefdd9d9be356 (battery method) at 1w/4w,
+idiomatic_fold name-sorted 2aea9fb2 at 1w/4w.
+Battery 18/26 (pair 11 19/26). The only difference is file_range rows 1-13: 37/1 (w7-6..8 stamp-mismatch row,
+:no-throw). It is intermittent: pair 11's own row-14 run of the same file failed the same row (37/1), as did 10b and 10c.
+STRN doesn't touch the file-range/stamp path. Owed: a deterministic stamp row (same-size rewrite within one mtime tick).
+NOT in pair 12's tree: 3d618aad0 (4 GiB file size/offset fix in core.vs + analyzer ROW templates). Next pair carries it as
+a scoped mint.
