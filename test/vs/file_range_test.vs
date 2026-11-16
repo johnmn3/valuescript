@@ -20,7 +20,8 @@
 (defn- range-fold
   ([p] (range-fold p nil))
   ([p w]
-   (let [lines (str/split-lines (slurp p))]
+   ;; the file-range of p, through core's deferred entry (DEFER: a program's own slurp answers a string)
+   (let [lines (str/split-lines (vs.core/prog--slurp--1 p))]
      (if (nil? w)
        (fold + (fn [acc l] (+ acc (count l))) lines)
        (fold w + (fn [acc l] (+ acc (count l))) lines)))))
@@ -33,9 +34,15 @@
 (deftest w7-1-small-file
   (let [p (tp "small")]
     (spit p "alpha\nbeta\ngamma\n")
-    (is (true? (vs.core/deferred-text? (slurp p))))
-    (is (false? (string? (slurp p))))
-    (is (true? (vs.core/file-range? (str/split-lines (slurp p)))))
+    ;; the mechanism, asked of core's deferred entry
+    (is (true? (vs.core/deferred-text? (vs.core/prog--slurp--1 p))))
+    (is (false? (string? (vs.core/prog--slurp--1 p))))
+    (is (true? (vs.core/file-range? (str/split-lines (vs.core/prog--slurp--1 p)))))
+    ;; the language: a program's slurp answers a string, its split-lines a vector
+    (is (true? (string? (slurp p))))
+    (is (= "alpha\nbeta\ngamma\n" (slurp p)))
+    (is (true? (vector? (str/split-lines (slurp p)))))
+    (is (= ["alpha" "beta" "gamma"] (vec (str/split-lines (slurp p)))))
     (is (= (serial-fold p) (range-fold p)))
     (rm p)))
 
@@ -137,3 +144,17 @@
       (spit p "")
       (is (= :file-range/stamp-mismatch (named-throw (fn [] (fold-over r))))))
     (rm p)))
+
+;; DEFER (the race lane, 2026-11-15): a top-level text def and its lines def are deferred by the compiler; a later
+;; form that reads them reads the string and the vector they stand for
+(spit "file_range_defer.txt" "x;1.0\ny;2.0\n")
+(def w7-d-text (slurp "file_range_defer.txt"))
+(def w7-d-lines (str/split-lines w7-d-text))
+(deftest w7-14-deferred-defs-read-as-values
+  (is (true? (string? w7-d-text)))
+  (is (= "x;1.0\ny;2.0\n" w7-d-text))
+  (is (true? (vector? w7-d-lines)))
+  (is (= ["x;1.0" "y;2.0"] w7-d-lines))
+  (is (= 12 (count w7-d-text)))
+  (is (= "x;1.0" (first w7-d-lines)))
+  (rm "file_range_defer.txt"))
