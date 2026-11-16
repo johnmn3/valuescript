@@ -14,6 +14,9 @@
 # mutators on its own accumulator (assoc! conj! dissoc! disj! of RF's first param) as their persistent twins — the
 # transient never escapes the call, so the call is what its inputs are. MEASURED before (pair 12, VS_RUNG=why):
 # "F1-OFF ? purity fold-chunk" on the idiomatic 1BRC chunk fn (persistent! (reduce add-row (transient {}) ...)).
+# The fold's COLLECTION is judged by f1-tl-coll-purity (the step chain as F1's site reads it), not f1-purity:
+# f1-purity of (map PARSE L) judges L, a local, as a called fn ("unknown") and the verdict dies on a value read —
+# pair 13's first build measured exactly that (ROW never armed on vanilla_stream). Fixed at the producer here.
 # Edits src/vs/analyzer.vs only. Idempotent (marker).
 import sys, re
 p = sys.argv[1] + "/src/vs/analyzer.vs"; s = open(p).read(); M = ";; PAIR13-ROWF1 (box 2026-11-16)"
@@ -31,7 +34,7 @@ def defn_block(name):
 
 # ── 1. F1: the transient-local fold ──
 rep("""(defn f1-call-purity [f h locals ns]""", M + """: THE TRANSIENT-LOCAL FOLD (see pair13/apply_rowf1.py's header)
-(declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts)
+(declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts f1-step-kind f1-step-pure? f1-thread-form? f1-thread-last-expand)
 (defn f1-tl-mut-name [nm]
   (cond (= nm "assoc!") "assoc" (= nm "conj!") "conj" (= nm "dissoc!") "dissoc" (= nm "disj!") "disj" :else nil))
 ;; x with every (assoc!|conj!|dissoc!|disj! ACC …) of clojure.core's, ACC the bare symbol named acc, spelled as its
@@ -93,16 +96,29 @@ rep("""(defn f1-call-purity [f h locals ns]""", M + """: THE TRANSIENT-LOCAL FOL
       (let [e (form-nth i 1)] (if (or (form-map? e) (form-vector? e) (form-set? e)) (= (form-count e) 0) false))
       false)
     false))
+;; the collection a transient-local fold consumes, read as F1's site reads a step chain: every step fn must be
+;; step-pure, and the chain's source is a value read. (f1-purity of the chain as a HOF call judges EVERY argument
+;; as called — f1-arg-purity of the source, a local, is "unknown" — so the verdict died on a value that is never
+;; called. MEASURED, pair 13's first build: fold-chunk, (persistent! (reduce add-row (transient {})
+;; (map parse-line lines))), noted "unknown" on the local lines alone; F1 then found no site in vanilla_stream's
+;; stats def and ROW never armed.)
+(defn f1-tl-coll-purity [c locals ns]
+  (let [c (if (f1-thread-form? c locals ns) (f1-thread-last-expand c) c)
+        kd (f1-step-kind c 3 locals ns)]
+    (if (nil? kd)
+      (f1-purity c locals ns)
+      (f1-join (if (f1-step-pure? (form-nth c 1) locals ns) "pure" "unknown")
+               (f1-tl-coll-purity (form-nth c 2) locals ns)))))
 ;; the argument x of a (persistent! x) call: a transient-local reduce / transduce, else x as F1 reads any form
 (defn f1-tl-purity [x locals ns]
   (cond
     (if (form-list? x) (if (= (form-count x) 4) (f1-core-head? (form-nth x 0) "reduce" locals ns) false) false)
       (if (f1-tl-init? (form-nth x 2) locals ns)
-        (f1-join (f1-purity (form-nth x 3) locals ns) (f1-tl-rf (form-nth x 1) locals ns))
+        (f1-join (f1-tl-coll-purity (form-nth x 3) locals ns) (f1-tl-rf (form-nth x 1) locals ns))
         (f1-purity x locals ns))
     (if (form-list? x) (if (= (form-count x) 5) (f1-core-head? (form-nth x 0) "transduce" locals ns) false) false)
       (if (f1-tl-init? (form-nth x 3) locals ns)
-        (f1-join (f1-join (f1-purity (form-nth x 1) locals ns) (f1-purity (form-nth x 4) locals ns))
+        (f1-join (f1-join (f1-purity (form-nth x 1) locals ns) (f1-tl-coll-purity (form-nth x 4) locals ns))
                  (f1-tl-rf (form-nth x 2) locals ns))
         (f1-purity x locals ns))
     :else (f1-purity x locals ns)))

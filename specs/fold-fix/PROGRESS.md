@@ -409,3 +409,27 @@ Battery 18/26 (pair 11 19/26). The only difference is file_range rows 1-13: 37/1
 STRN doesn't touch the file-range/stamp path. Owed: a deterministic stamp row (same-size rewrite within one mtime tick).
 NOT in pair 12's tree: 3d618aad0 (4 GiB file size/offset fix in core.vs + analyzer ROW templates). Next pair carries it as
 a scoped mint.
+
+## 2026-11-16 9:54 AM ET — PAIR 13 LANDED (ROWF1: ROW arms on the plain vanilla file)
+Pair 13 = pair 12 + FIX4G (3d618aad0, already in the tree at the parent tip) + ROWF1 (analyzer) + PSORT
+(program_runtime). Built on hatch through the full pipeline: records refresh, kernel re-encode, linkstream,
+byform-link, byform-land.
+Pins: builder b35b5bb0, core b8c971fb, kernel 533eb891, runtime 7173432c (kernel/runtime byte-identical to
+pair 12). Land speed gate 12.43 s vs 15.58 s (previous pair), ratio 0.80 PASS. Published under
+specs/fold-fix/pair13/pair (+MANIFEST); the pair is also installed in-tree (src/vs/kernel/wasm).
+ROWF1 as first written did NOT arm on vanilla_stream: its f1-tl-purity judged the transient-local fold's
+collection, (map parse-line lines), with plain f1-purity; the bare local `lines` reads "unknown" and poisons
+the verdict, so fold-chunk never proved pure and no F1 site formed. Fix, in pair13/apply_rowf1.py:
+f1-tl-coll-purity walks the map/filter/remove/keep step chain with f1-step-kind / f1-step-pure? — the same
+judgement f1-site itself uses — and judges the final source with f1-purity. With it, the plain
+vanilla_stream.vs (922d1f63a) compiles with __row-run in the output: ROW armed through the general F1/F5
+site analysis, no shape matcher.
+Hashes = cfast (local input generation — hatch bench copies, NOT the pinned bench files): v500k
+70824032a97d6977 and m5 2dbc2b16b286a04f, at 1w and 4w, every run.
+>4 GB dense check (64 copies of the local m5 = 4,385,449,984 B, 320,000,000 rows): 1w and 4w hash = cfast,
+MAIN rows 320000000, fold-ms 35,616 @1w -> 19,916 @4w, slurp-ms ~0 (the text is never materialized).
+Local timings (throttled shared box — not bar measurements): m5 warm ~254 ns/row @1w; no 4w gain at m5
+scale, ~1.8x on the fold at 320M rows. Bar 1 (<=113 ns/row @1w, <=30 @4w on the pinned inputs) is NOT
+measured here: the pinned inputs are not on this box, and bar runs belong on a calm venue.
+NOT in this commit: the refreshed records/ (a build input; the branch's records were already stale at the
+parent tip) and the staged toolchain/prices.tsv guard repricing (a build-staging act only).
