@@ -60,3 +60,33 @@ otherwise idle. Every row's hash = cfast's. (results/baseline-p13.txt)
 - Probe p1 (helpers verbatim + instrumented __row-try; a measuring aid, not a bar): one unit per worker
   (k = nw instead of 2·nw) → v500k 4w fold 29 → 22 ms; a PSCR-promoted map is NOT cheaper than the assoc! chain
   (~8–10 ms either way).
+
+## 2026-11-16 2:30 PM ET — probes (pair 13, measuring aids only, not bars) and the R1 change list
+Fixed cost: hello.vs (`(println "hi")`) best of 7 = 86.4 ms @1w / 95.8 ms @4w (load1 ~2.7). So Bar 1 @4w (m5 ≤ 150 ms
+total) leaves ~55 ms for slurp + fold + format + vanilla's own boot; format alone is 23–25 ms. Bar 1 @4w is not reachable
+without the host fixed cost (reserved to John); not attacked here.
+
+Map and format pieces (probes p2/p4/p5, v500k, 1 worker, 407 stations; steady-state reps):
+| piece | µs |
+|---|---|
+| 407 key strings (mmap/bytes) | 1,600–2,000 |
+| 407 4-vectors (literal / from nth) | 900 / 1,600–2,700 |
+| assoc! chain, keys+vals premade | 5,950–6,100 |
+| zipmap / into | 5,800 / 19,300 |
+| PSCR add-row! ×407 / promotion (finish!, hm_build_entries) | 3,200 / 2,650 |
+| (seq stats) walk / reduce-kv | 6,300–7,500 / 1,600–2,000 |
+| same builds under set-defer-seal! | no gain (12,600 vs 12,800 cold) |
+Read cost alone (p3, m5, 1 worker): 68.5 MB through wasi/pread! = 31 ms (8 MiB blocks, warm) … 52 ms (64 KiB blocks):
+~20 µs per WASI call plus the copy.
+Scan-loop finding (not in R1): every mmap/i64 / mmap/i32 in the compiled __row-scan is a call chain
+runtime.ks-load64 → K/ks_load64 → 2× K/ks_load32 (keystream-lowered, never inlined): 52 + 33 load calls and 28 store
+calls in the loop body (prof/rowscan2.wat of van13.wasm, func 9468).
+
+R1 change list (frozen before the build; appliers in r1/):
+- ROWMAP: program_runtime.vs `rowmap` = prog:vs.core/rt-row-map (the window's entries → one hm_build_entries build,
+  keys/values exactly as pscr_promote_core makes them); core.vs `(declare rt-row-map)`; __row-map asks it first when the
+  site's init is empty and keeps its assoc! chain otherwise. Expected: v500k fold −~6 ms at 1w and 4w.
+- ROWK1: __row-try k0 = nw (one unit per worker; was 2·nw). Expected: v500k 4w fold 29 → 22 ms (probe p1).
+Expected Bar 2 at v500k after both: ~33 ms vs bs 35 (1w), ~16 ms vs bs 18 (4w) — both ≤1.1×.
+Build inputs: universe mint of the 13 corpus files with the in-tree pair-13 builder b35b5bb0 (records/ at 4b90c246 is
+not pair 13's lineage), boot.vs re-encode (441/441 parity equal), program_runtime.vs re-encode with ROWMAP applied.
