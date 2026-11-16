@@ -17,7 +17,7 @@ bumping the pins below is how VS takes them.
 import base64, hashlib, json, os, subprocess, sys
 
 MACHINERY_REPO = "johnmn3/cohost.cljc"
-MACHINERY_REF = "bc80d37a17e267db805ec8393c2f43773c80bf41"  # a cohost.cljc commit carrying the tools (locator only)
+MACHINERY_REF = "f1e6ade60a1a968c472119c7fb73dcd9949fb3a2"  # a cohost.cljc commit carrying the tools (locator only)
 FILES = {  # tools/<name> in the cohost repo -> pinned git blob sha
     "vendoring.py": "76ebeb1f9e5a31a0a931654271a67ed70289a2e9",
     "revendor.py": "50c615b72368b21a7110f337132bbf4d19ce260c",
