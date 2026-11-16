@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""bars.py — best-of-N wall timings, process-level (fork..exit via perf_counter), answer hash, MAIN-line fields.
+   bars.py N spec... ; spec = label|workers|data|kind(vs:<tree>:<tag> | cfast)|extra args (space sep)
+   Rows run interleaved (round-robin) so load drift hits every row alike."""
+import hashlib, os, re, subprocess, sys, time
+N = int(sys.argv[1]); specs = [s.split('|') for s in sys.argv[2:]]
+ENV = dict(PATH=os.path.expanduser('~/.local/bin') + ':/usr/local/bin:/usr/bin:/bin', HOME=os.environ['HOME'])
+def cmd(kind, w, data, extra):
+    if kind == 'cfast': return ['/home/user/w/bench/cfast', data, '--workers', w]
+    _, tree, tag = kind.split(':')
+    return ['python3', f'{tree}/term/hosts/wasmtime/vs-mesh', f'/home/user/w/bin/{tag}.threads.wasm', '--workers', w, '--', data] + extra.split()
+res = {i: [] for i in range(len(specs))}
+for r in range(N):
+    for i, (label, w, data, kind, *ex) in enumerate(specs):
+        c = cmd(kind, w, data, ex[0] if ex else '')
+        l1 = open('/proc/loadavg').read().split()[0]
+        a = time.perf_counter(); p = subprocess.run(c, capture_output=True, env=ENV, cwd='/home/user/w/bin', timeout=600); wall = time.perf_counter() - a
+        out = p.stdout.decode('utf-8', 'replace')
+        h = hashlib.sha256(''.join(l + '\n' for l in out.split('\n') if l.startswith('{') or l.startswith('stations=')).encode()).hexdigest()[:16]
+        m = re.search(r'^MAIN .*$', out, re.M); main = m.group(0) if m else ''
+        rows = sum(1 for _ in open(data, 'rb'))
+        res[i].append((wall, h, p.returncode, main, l1, rows))
+        if p.returncode != 0: sys.stderr.write(f'{label} rc={p.returncode}: {p.stderr.decode()[-400:]}\n')
+for i, (label, w, data, kind, *ex) in enumerate(specs):
+    rs = res[i]; ok = [x for x in rs if x[2] == 0]
+    hs = sorted(set(x[1] for x in rs)); best = min(ok, key=lambda x: x[0]) if ok else None
+    walls = sorted(x[0] for x in ok)
+    if best:
+        print(f'{label:24s} best {best[0]*1000:8.1f} ms  {best[0]*1e9/best[5]:7.1f} ns/row  med {walls[len(walls)//2]*1000:8.1f}  n={len(ok)}/{len(rs)} hash={",".join(hs)} load1@best={best[4]} | {best[3][:150]}')
+    else:
+        print(f'{label:24s} FAILED all {len(rs)} rc={[x[2] for x in rs]}')
