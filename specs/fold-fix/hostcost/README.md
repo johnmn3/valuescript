@@ -67,6 +67,21 @@ vs-mesh: times native workers=4 from=2.0 bind=0.0 engine=0.2 module[aot]=0.8 ins
 `_start`. Four milliseconds of host, and 33–37 of a program that prints one line: what is left is the program's own
 start, which is the pair's.
 
+## To time the bars with it
+
+In the bars' tree (`$W/tree/vs`), with this branch merged:
+
+```bash
+term/hosts/c/build
+```
+
+```bash
+VL_HOST=c PFX=10c bash specs/fold-fix/pair9/bars-p9v.sh
+```
+
+`VL_HOST` reaches the ladder through the environment; without it the rows run on the Python host, which carries
+everything here but the interpreter's own start. Each row prints `host=` and `clock=`.
+
 ## How to use it
 
 Nothing changes for a caller: `python3 term/hosts/wasmtime/vs-mesh <module> --workers N -- args` is the same command,
@@ -106,13 +121,13 @@ it for a file written a moment ago: a module younger than two seconds is compile
 not kept. Keeping a form removes this module's forms of earlier stamps, a killed run's partial file, and any form
 nobody has read for thirty days.
 
-## The direct read (the C host)
+## The direct read
 
 Reading the input was the other cost that was the host's. The engine's WASI answers a read into a shared memory
 64 KiB at a time, each through its blocking pool: m5.txt (68.5 MB) took the row fold 1,046 `pread64` calls of 65,536
 bytes and 20,214 futex calls (strace), about 60 ms of a 204 ms one-worker fold. `fd_pread` asks for bytes at an
-offset and nothing else, so `term/hosts/c/vs-mesh` answers it itself, one `pread(2)` for each buffer the program
-hands it — for a file it can show is the same one: the path the engine's own `path_open` opened under the preopen,
+offset and nothing else, so the host answers it itself (both hosts, the same design), one read for each buffer the
+program hands it — for a file it can show is the same one: the path the engine's own `path_open` opened under the preopen,
 opened again here read-only, a regular file whose size and mtime to the nanosecond are what the engine's
 `fd_filestat_get` says of its fd. Anything else, and every other call, is the engine's, unchanged.
 `VS_MESH_DIRECT_READ=0` turns it off.
@@ -126,8 +141,9 @@ On and off taking turns, best of 11, m5, every answer equal to cfast's (`ab-dire
 | vanls (pair 8's emitted path) | 1 | 447.7 | **407.2** | 320 | 285 |
 | | 4 | 256.2 | **233.4** | 140 | 110 |
 
-25–40 ms off every 5M-row run, at either worker count. It needs no pair: `wasi/pread!` is what the row fold and
-bench_stream already call.
+25–40 ms off every 5M-row run, at either worker count (the table is the C host; the Python host's fold-ms on the
+same program read 214–223 off and 181–184 on at one worker, 103–110 and 93–94 at four). It needs no pair:
+`wasi/pread!` is what the row fold and bench_stream already call.
 
 ## The bars' ladder
 

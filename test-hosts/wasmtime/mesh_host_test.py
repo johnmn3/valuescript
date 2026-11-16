@@ -14,8 +14,9 @@ vs-mesh, when it has been built (term/hosts/c/build) or `--native` names one.
 
 `pread` reads a file through WASI's path_open / fd_pread and writes what it read to stdout: a 150,000-byte read from
 the middle (more than the 64 KiB the engine hands a shared memory in one call, so the program's loop is exercised
-too), the last 100 bytes asked for as 4,096, and a read at the end that must answer zero. The C host answers
-fd_pread itself (its DIRECT READ); the bytes must be the file's on every host, and with VS_MESH_DIRECT_READ=0.
+too), the last 100 bytes asked for as 4,096, and a read at the end that must answer zero. The hosts answer fd_pread
+themselves (THE DIRECT READ); the bytes must be the file's on every host, and on every host with
+VS_MESH_DIRECT_READ=0.
 
 The last cases are the kept compiled form (vs_mesh_host.load_module): not kept for a module written a moment ago,
 kept once it has settled, used on the next run, and never used for a module that changed under the same path.
@@ -262,8 +263,7 @@ def main():
             with open(wasm + ".tcb.json", "w") as f:
                 f.write('{"tcb_base": 65536, "tcb_size": 64, "mem_initial": 4, "mem_maximum": 16, "setters": []}\n')
             want = data[1234:151234] + data[-100:]
-            for how in hosts + [(h[0] + "/wasi", h[1], dict(h[2], VS_MESH_DIRECT_READ="0")) for h in hosts
-                                if h[0] == "native"]:
+            for how in hosts + [(h[0] + "/wasi", h[1], dict(h[2], VS_MESH_DIRECT_READ="0")) for h in hosts]:
                 p = run(how, wasm, ["--workers", "2"], env)
                 ok = p.returncode == 0 and p.stdout == want
                 report(ok, "pread", how[0], f"rc {p.returncode}, {len(p.stdout)} bytes"

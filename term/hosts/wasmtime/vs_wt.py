@@ -71,14 +71,22 @@ class _Vec(Structure):               # wasm_byte_vec_t and every other wasm_*_ve
 
 EXTERN_FUNC, EXTERN_SHAREDMEMORY = 0, 4
 I32, I64 = 0, 1                      # wasm_valkind_t and wasmtime_valkind_t agree on the integers
+# wasmtime_func_callback_t: (env, caller, args, nargs, results, nresults) -> a trap, or NULL
+_HOSTFN = ctypes.CFUNCTYPE(c_void_p, c_void_p, c_void_p, POINTER(_Val), c_size_t, POINTER(_Val), c_size_t)
+_hostfns = []                        # the callbacks a linker was given: kept for the life of the process
 
 
 def _site_dirs():
     """where Python would look for the package, without running `site` (the host is started with -S when its
-    launcher knows to): sys.path as it stands, then the site and user-site directories of this interpreter"""
+    launcher knows to): sys.path as it stands, then the site and user-site directories of this interpreter — and of
+    the venv its executable sits in, which before Python 3.11 only `site` works out (MEASURED 2026-11-15, 3.9.25 in a
+    venv under -S: sys.prefix is the base interpreter's)"""
     out = [d for d in sys.path if d]
     ver = "python%d.%d" % sys.version_info[:2]
-    for pre in (sys.prefix, sys.base_prefix, sys.exec_prefix):
+    venv = os.path.dirname(os.path.dirname(sys.executable or ""))
+    for pre in (venv, sys.prefix, sys.base_prefix, sys.exec_prefix):
+        if not pre:
+            continue
         for sub in ("lib", "lib64"):
             out.append(os.path.join(pre, sub, ver, "site-packages"))
             out.append(os.path.join(pre, sub, ver, "dist-packages"))
@@ -185,6 +193,14 @@ def _bind(lib):
     f("wasm_functype_delete", None, P)
     f("wasm_valtype_kind", c_uint8, P)
     f("wasmtime_func_call", P, P, POINTER(_Func), POINTER(_Val), c_size_t, POINTER(_Val), c_size_t, POINTER(P))
+    f("wasmtime_linker_allow_shadowing", None, P, c_bool)
+    f("wasmtime_linker_define_func", P, P, c_char_p, c_size_t, c_char_p, c_size_t, P, _HOSTFN, P, P)
+    f("wasmtime_caller_context", P, P)
+    f("wasmtime_trap_new", P, c_char_p, c_size_t)
+    f("wasm_valtype_new", P, c_uint8)
+    f("wasm_valtype_vec_new", None, POINTER(_Vec), c_size_t, POINTER(P))
+    f("wasm_functype_new", P, POINTER(_Vec), POINTER(_Vec))
+    f("wasmtime_wat2wasm", P, c_char_p, c_size_t, POINTER(_Vec))
     f("wasmtime_error_message", None, P, POINTER(_Vec))
     f("wasmtime_error_exit_status", c_bool, P, POINTER(c_int))
     f("wasmtime_error_delete", None, P)
@@ -285,8 +301,42 @@ class Engine:
             raise WasmtimeError("the engine refused its configuration")
 
 
+class ValType:
+    """the two kinds the host's own functions take and answer, by the package's names"""
+    @staticmethod
+    def i32():
+        return I32
+
+    @staticmethod
+    def i64():
+        return I64
+
+
+class FuncType:
+    def __init__(self, params, results):
+        vecs = []
+        for kinds in (params, results):
+            vec = _Vec()
+            arr = (P * len(kinds))(*[_wasm_valtype_new(k) for k in kinds])
+            _wasm_valtype_vec_new(byref(vec), len(kinds), arr)
+            vecs.append(vec)
+        self._p = _wasm_functype_new(byref(vecs[0]), byref(vecs[1]))     # it takes both vectors
+        self.results = len(results)
+
+
+class Caller:
+    """the store a host function was called from: every call that takes a store takes this"""
+    def __init__(self, ptr):
+        self._ctx = _wasmtime_caller_context(ptr)
+
+
 class Module:
     def __init__(self, engine, wasm):
+        if isinstance(wasm, str):               # the text format, as the package's Module takes it
+            text, vec = wasm.encode(), _Vec()
+            _check(_wasmtime_wat2wasm(text, len(text), byref(vec)))
+            wasm = ctypes.string_at(vec.data, vec.size)
+            _wasm_byte_vec_delete(byref(vec))
         p = P()
         _check(_wasmtime_module_new(engine._p, wasm, len(wasm), byref(p)))
         self._p = p.value
@@ -385,6 +435,29 @@ class Linker:
 
     def define_wasi(self):
         _check(_wasmtime_linker_define_wasi(self._p))
+
+    @_setter
+    def allow_shadowing(self, allow):
+        _wasmtime_linker_allow_shadowing(self._p, allow)
+
+    def define_func(self, module, name, ty, func, access_caller=False):
+        """a host function of integers answering one i32 (or nothing); an exception in it is the caller's trap"""
+        def call(env, caller, args, nargs, results, nresults):
+            try:
+                vals = [args[i].of.i64 if args[i].kind == I64 else args[i].of.i32 for i in range(nargs)]
+                r = func(Caller(caller), *vals) if access_caller else func(*vals)
+                if nresults:
+                    results[0].kind = I32
+                    results[0].of.i32 = r
+                return None
+            except BaseException as e:          # never out of a callback: the engine is on the stack above it
+                msg = ("%s: %s" % (type(e).__name__, e)).encode("utf-8", "replace")
+                return _wasmtime_trap_new(msg, len(msg))
+
+        cb = _HOSTFN(call)
+        _hostfns.append(cb)
+        m, n = module.encode(), name.encode()
+        _check(_wasmtime_linker_define_func(self._p, m, len(m), n, len(n), ty._p, cb, None, None))
 
     def define(self, store, module, name, item):
         """the one kind the host defines: the shared memory"""

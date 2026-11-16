@@ -49,6 +49,10 @@ Python 3.13, wasmtime 45.0.0, best of 12; each line is what that step cost befor
     as an imported module's.
   * `site`: 3.6 ms, and nothing here needs it — a launcher that starts the host with `python3 -S` saves it.
 
+THE DIRECT READ (direct_read_define, below) is the other cost that was the host's: the engine's WASI answers a read
+into a shared memory 64 KiB at a time, each through its blocking pool, so a file the program opened to read is read by
+this host, straight into the program's memory. VS_MESH_DIRECT_READ=0 hands every read to the engine, as before.
+
 VS_MESH_TIMES=1 prints one line on stderr at the end with each step's milliseconds; when the launcher puts its own
 clock in VS_MESH_T0 (epoch seconds, bash's $EPOCHREALTIME), the line starts from there, so the interpreter's start
 is on it too.
@@ -68,14 +72,17 @@ import vs_wt                         # noqa: E402
 
 DIRECT = vs_wt.load()
 if DIRECT:
-    from vs_wt import (Config, Engine, ExitTrap, Limits, Linker, MemoryType, Module, SharedMemory, Store, Trap,
-                       WasiConfig, WasmtimeError)
+    from vs_wt import (Config, Engine, ExitTrap, FuncType, Limits, Linker, MemoryType, Module, SharedMemory, Store,
+                       Trap, ValType, WasiConfig, WasmtimeError)
 
     def async_stack(cfg, size):
         cfg.async_stack_size = size
 
     def mem_base(shmem):
         return shmem.base()
+
+    def store_key(store):
+        return store._ctx
 else:
     try:
         try:
@@ -86,8 +93,8 @@ else:
             import site              # started with -S: the package lives where `site` would have put the path
             site.main()
             import wasmtime
-        from wasmtime import (Config, Engine, ExitTrap, Limits, Linker, MemoryType, Module, SharedMemory, Store, Trap,
-                              WasiConfig, WasmtimeError)
+        from wasmtime import (Config, Engine, ExitTrap, FuncType, Limits, Linker, MemoryType, Module, SharedMemory,
+                              Store, Trap, ValType, WasiConfig, WasmtimeError)
         from wasmtime import _ffi as ffi
     except ImportError as e:   # the package is the host's engine; say how to get it
         sys.stderr.write(f"vs-mesh: the `wasmtime` package is not importable ({e}); install it with "
@@ -106,6 +113,9 @@ else:
 
     def mem_base(shmem):
         return ctypes.addressof(shmem.data_ptr().contents)
+
+    def store_key(store):
+        return ctypes.cast(store._context(), ctypes.c_void_p).value
 
 T_BOUND = time.time()
 
@@ -250,11 +260,181 @@ def load_sidecar(path):
         return json.loads(text)
 
 
+WASI = "wasi_snapshot_preview1"
+# HANDING A CALL ON. The engine's WASI functions find the memory they write to through the wasm instance that called
+# them (its export `memory`), so a host function cannot call one directly: "missing required memory export". Each store
+# gets one instance of this module, four functions that each call the engine's own, over the same shared memory.
+RELAY = """(module
+  (import "env" "memory" (memory 0 65536 shared))
+  (import "%(w)s" "path_open" (func $po (param i32 i32 i32 i32 i32 i64 i64 i32 i32) (result i32)))
+  (import "%(w)s" "fd_pread" (func $pr (param i32 i32 i32 i64 i32) (result i32)))
+  (import "%(w)s" "fd_close" (func $cl (param i32) (result i32)))
+  (import "%(w)s" "fd_filestat_get" (func $fs (param i32 i32) (result i32)))
+  (export "memory" (memory 0))
+  (func (export "path_open") (param i32 i32 i32 i32 i32 i64 i64 i32 i32) (result i32)
+    local.get 0 local.get 1 local.get 2 local.get 3 local.get 4 local.get 5 local.get 6 local.get 7 local.get 8
+    call $po)
+  (func (export "fd_pread") (param i32 i32 i32 i64 i32) (result i32)
+    local.get 0 local.get 1 local.get 2 local.get 3 local.get 4 call $pr)
+  (func (export "fd_close") (param i32) (result i32) local.get 0 call $cl)
+  (func (export "fd_filestat_get") (param i32 i32) (result i32) local.get 0 local.get 1 call $fs))
+""" % {"w": WASI}
+
+
+def relay_module(engine):
+    """RELAY compiled: mapped from its kept compiled form (the modules' directory, named by the engine and RELAY's
+    text), else compiled and kept"""
+    kept = None
+    if not os.environ.get("VS_MESH_NO_AOT"):
+        root = os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache")
+        kept = os.path.join(root, "vs-mesh", "relay-%016x.cwasm" % fnv64((AOT_ENGINE + RELAY).encode()))
+        try:
+            return Module.deserialize_file(engine, kept)
+        except Exception:
+            pass
+    relay = Module(engine, RELAY)
+    if kept is not None:
+        aot_keep(kept, relay)
+    return relay
+
+
+def direct_read_define(engine, linker, shmem):
+    """THE DIRECT READ. The engine's WASI answers a read into a SHARED memory 64 KiB at a time, each through its
+    blocking pool: reading m5.txt (68.5 MB) for the row fold was 1,046 pread64 calls of 65,536 bytes and 20,214 futex
+    calls, 60 ms of a 204 ms fold (MEASURED 2026-11-15: strace, and the guest profile's `wasi/pread!`). fd_pread asks
+    for bytes at an offset and nothing else, so this host answers it itself, one read for each buffer the program
+    hands it.
+
+    It answers only what it can show is the same file. path_open is the engine's (handed on, its answer returned
+    unchanged); when it opens a path under the preopen `/` with no open flags, the path is remembered against the fd
+    the engine gave. The first fd_pread on that fd opens the same path here, read-only, and asks the engine's own
+    fd_filestat_get about ITS fd: this host's file is used only if it is a regular file whose size and mtime (to the
+    nanosecond) are the engine's — the stamp a program's own file-range trusts — else that fd is the engine's alone
+    for good. (The engine's answer needs 64 bytes of the program's memory: the head of the buffer the program just
+    handed over to be filled, saved and put back before the read.) Every other call on the fd, and every fd_pread
+    this host declines or that fails here, is the engine's. fd_close is handed on and forgets the path. Each store
+    has its own fds and its own table of them; nothing here is shared between threads but the relay's module, made
+    once at the first call that needs it.
+
+    term/hosts/c/vs-mesh.c does the same, word for word."""
+    base = mem_base(shmem)
+    i32, i64 = ValType.i32(), ValType.i64()
+    made = _thread.allocate_lock()
+    shared = {}                      # "linker", "relay": the engine's WASI alone, and RELAY compiled
+    stores = {}                      # a store -> [RELAY's four functions bound to it, {the engine's fd: [path, our fd]}]
+    if hasattr(os, "preadv"):
+        def read_into(fd, addr, n, off):
+            return os.preadv(fd, [(ctypes.c_char * n).from_address(addr)], off)
+    else:
+        def read_into(fd, addr, n, off):
+            data = os.pread(fd, n, off)
+            ctypes.memmove(addr, data, len(data))
+            return len(data)
+
+    def of(caller):
+        key = store_key(caller)
+        st = stores.get(key)
+        if st is None:
+            with made:
+                if not shared:
+                    hand = Linker(engine)
+                    hand.define_wasi()
+                    hand.definer = Store(engine)
+                    hand.define(hand.definer, "env", "memory", shmem)
+                    shared["relay"] = relay_module(engine)
+                    shared["linker"] = hand
+            ex = shared["linker"].instantiate(caller, shared["relay"]).exports(caller)
+            st = stores[key] = [{n: ex[n] for n in ("path_open", "fd_pread", "fd_close", "fd_filestat_get")}, {}]
+        return st
+
+    def on_path_open(caller, dirfd, dirflags, path, plen, oflags, rights, inheriting, fdflags, out):
+        fns, files = of(caller)
+        rc = fns["path_open"](caller, dirfd, dirflags, path, plen, oflags, rights, inheriting, fdflags, out)
+        path, plen, out, msz = path & 0xFFFFFFFF, plen & 0xFFFFFFFF, out & 0xFFFFFFFF, shmem.data_len()
+        # fd 3 is the one preopen, `/`
+        if rc == 0 and dirfd == 3 and oflags == 0 and 0 < plen <= 4096 and path + plen <= msz and out + 4 <= msz:
+            fd = ctypes.c_int32.from_address(base + out).value
+            old = files.pop(fd, None)
+            if old is not None and old[1] >= 0:
+                os.close(old[1])
+            files[fd] = [b"/" + ctypes.string_at(base + path, plen), -1]     # -1: not yet tried; -2: the engine's alone
+        return rc
+
+    def shadow_open(fns, caller, fd, ent, buf):
+        """open the remembered path here and keep it only if it is the engine's file; buf: 64 bytes of the program's
+        memory this may use and must leave as found"""
+        ent[1] = -2
+        try:
+            ours = os.open(ent[0], os.O_RDONLY | getattr(os, "O_CLOEXEC", 0))
+        except OSError:
+            return
+        same = False
+        try:
+            sb = os.fstat(ours)
+            if sb.st_mode & 0o170000 == 0o100000:                            # a regular file
+                save = ctypes.string_at(base + buf, 64)
+                rc = fns["fd_filestat_get"](caller, fd, buf)
+                size = ctypes.c_uint64.from_address(base + buf + 32).value   # filestat: size at 32, mtim at 48 (ns)
+                mtim = ctypes.c_uint64.from_address(base + buf + 48).value
+                ctypes.memmove(base + buf, save, 64)
+                same = rc == 0 and size == sb.st_size and mtim == sb.st_mtime_ns
+        except Exception:
+            same = False
+        if same:
+            ent[1] = ours
+        else:
+            os.close(ours)
+
+    def on_fd_pread(caller, fd, iovs, niov, off, nread):
+        fns, files = of(caller)
+        ent = files.get(fd)
+        iovs_u, niov_u, nread_u, msz = iovs & 0xFFFFFFFF, niov & 0xFFFFFFFF, nread & 0xFFFFFFFF, shmem.data_len()
+        if (ent is not None and ent[1] != -2 and 0 < niov_u <= 1024 and off >= 0 and iovs_u + 8 * niov_u <= msz
+                and nread_u + 4 <= msz):
+            words = (ctypes.c_uint32 * (2 * niov_u)).from_address(base + iovs_u)   # an iovec is (ptr u32, len u32)
+            vecs = [(words[2 * i], words[2 * i + 1]) for i in range(niov_u)]
+            # every buffer inside the memory, or the call is the engine's to refuse
+            if all(p + n <= msz for p, n in vecs) and (ent[1] >= 0 or vecs[0][1] >= 64):
+                if ent[1] == -1:
+                    shadow_open(fns, caller, fd, ent, vecs[0][0])
+                if ent[1] >= 0:
+                    total = 0
+                    for p, n in vecs:
+                        try:
+                            got = read_into(ent[1], base + p, n, off + total) if n else 0
+                        except OSError:
+                            if total:
+                                break
+                            return fns["fd_pread"](caller, fd, iovs, niov, off, nread)   # the engine names the error
+                        total += got
+                        if got < n:
+                            break
+                    ctypes.c_uint32.from_address(base + nread_u).value = total
+                    return 0
+        return fns["fd_pread"](caller, fd, iovs, niov, off, nread)
+
+    def on_fd_close(caller, fd):
+        fns, files = of(caller)
+        ent = files.pop(fd, None)
+        if ent is not None and ent[1] >= 0:
+            os.close(ent[1])
+        return fns["fd_close"](caller, fd)
+
+    linker.allow_shadowing = True
+    linker.define_func(WASI, "path_open", FuncType([i32, i32, i32, i32, i32, i64, i64, i32, i32], [i32]), on_path_open,
+                       access_caller=True)
+    linker.define_func(WASI, "fd_pread", FuncType([i32, i32, i32, i64, i32], [i32]), on_fd_pread, access_caller=True)
+    linker.define_func(WASI, "fd_close", FuncType([i32], [i32]), on_fd_close, access_caller=True)
+
+
 def make_linker(engine, shmem):
-    """the one linker every instance is made from: WASI, and the shared memory as `env.memory` (neither belongs to a
-    store; the store the engine's `define` asks for is kept only so the call has one)"""
+    """the one linker every instance is made from: WASI, this host's own answers to three of its calls (THE DIRECT
+    READ), and the shared memory as `env.memory` (none belongs to a store; the store the engine's `define` asks for is
+    kept only so the call has one)"""
     linker = Linker(engine)
     linker.define_wasi()
+    if os.environ.get("VS_MESH_DIRECT_READ") != "0":
+        direct_read_define(engine, linker, shmem)
     linker.definer = Store(engine)
     linker.define(linker.definer, "env", "memory", shmem)
     return linker
