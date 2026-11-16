@@ -1,0 +1,91 @@
+== CTIME round 2 ==
+host: vm cores: 4 load: 1.00 0.80 0.51 1/114 8501
+v22.23.4
+wasmtime 45.0.1 (83166ba31 2026-06-05)
+Cloning into '/root/ctime-work/repo'...
+Updating files:   6% (4564/75233)Updating files:   7% (5267/75233)Updating files:   8% (6019/75233)Updating files:   9% (6771/75233)Updating files:  10% (7524/75233)Updating files:  11% (8276/75233)Updating files:  11% (8564/75233)Updating files:  12% (9028/75233)Updating files:  13% (9781/75233)Updating files:  14% (10533/75233)Updating files:  15% (11285/75233)Updating files:  16% (12038/75233)Updating files:  17% (12790/75233)Updating files:  18% (13542/75233)Updating files:  19% (14295/75233)Updating files:  19% (14739/75233)Updating files:  20% (15047/75233)Updating files:  21% (15799/75233)Updating files:  22% (16552/75233)Updating files:  23% (17304/75233)Updating files:  24% (18056/75233)Updating files:  25% (18809/75233)Updating files:  26% (19561/75233)Updating files:  27% (20313/75233)Updating files:  28% (21066/75233)Updating files:  29% (21818/75233)Updating files:  29% (22190/75233)Updating files:  30% (22570/75233)Updating files:  31% (23323/75233)Updating files:  32% (24075/75233)Updating files:  33% (24827/75233)Updating files:  34% (25580/75233)Updating files:  35% (26332/75233)Updating files:  36% (27084/75233)Updating files:  37% (27837/75233)Updating files:  38% (28589/75233)Updating files:  38% (29222/75233)Updating files:  39% (29341/75233)Updating files:  40% (30094/75233)Updating files:  41% (30846/75233)Updating files:  42% (31598/75233)Updating files:  43% (32351/75233)Updating files:  44% (33103/75233)Updating files:  45% (33855/75233)Updating files:  46% (34608/75233)Updating files:  47% (35360/75233)Updating files:  48% (36112/75233)Updating files:  48% (36561/75233)Updating files:  49% (36865/75233)Updating files:  50% (37617/75233)Updating files:  51% (38369/75233)Updating files:  52% (39122/75233)Updating files:  53% (39874/75233)Updating files:  54% (40626/75233)Updating files:  55% (41379/75233)Updating files:  56% (42131/75233)Updating files:  57% (42883/75233)Updating files:  58% (43636/75233)Updating files:  58% (44333/75233)Updating files:  59% (44388/75233)Updating files:  60% (45140/75233)Updating files:  61% (45893/75233)Updating files:  62% (46645/75233)Updating files:  63% (47397/75233)Updating files:  64% (48150/75233)Updating files:  65% (48902/75233)Updating files:  66% (49654/75233)Updating files:  67% (50407/75233)Updating files:  68% (51159/75233)Updating files:  69% (51911/75233)Updating files:  70% (52664/75233)Updating files:  71% (53416/75233)Updating files:  72% (54168/75233)Updating files:  72% (54223/75233)Updating files:  73% (54921/75233)Updating files:  74% (55673/75233)Updating files:  75% (56425/75233)Updating files:  76% (57178/75233)Updating files:  77% (57930/75233)Updating files:  78% (58682/75233)Updating files:  79% (59435/75233)Updating files:  80% (60187/75233)Updating files:  81% (60939/75233)Updating files:  81% (61567/75233)Updating files:  82% (61692/75233)Updating files:  83% (62444/75233)Updating files:  84% (63196/75233)Updating files:  85% (63949/75233)Updating files:  86% (64701/75233)Updating files:  87% (65453/75233)Updating files:  88% (66206/75233)Updating files:  89% (66958/75233)Updating files:  90% (67710/75233)Updating files:  91% (68463/75233)Updating files:  92% (69215/75233)Updating files:  93% (69967/75233)Updating files:  93% (70300/75233)Updating files:  94% (70720/75233)Updating files:  95% (71472/75233)Updating files:  96% (72224/75233)Updating files:  97% (72977/75233)Updating files:  98% (73729/75233)Updating files:  99% (74481/75233)Updating files: 100% (75233/75233)Updating files: 100% (75233/75233), done.
+builder: fff078ba (want fff078ba)
+core: 6f665968 (want 6f665968)
+vanilla_main rc=0 wall=8s leash=420s vrows=23 gaps=0 peak=1553 out=1463300 loglines=34
+  firstV: V 0 409 1489
+  lastV:  V 22 2291 1553
+  receipt: 
+a1 rc=0 wall=8s leash=300s vrows=24 gaps=0 peak=1569 out=1469723 loglines=35
+  firstV: V 0 409 1489
+  lastV:  V 23 2291 1569
+  receipt: 
+a11 rc=0 wall=83s leash=600s vrows=428 gaps=0 peak=2721 out=3502774 loglines=439
+  firstV: V 0 47 1569
+  lastV:  V 429 2308 2721
+  receipt: 
+specs/fold-fix/ctime/run-ctime2.sh: line 53: /root/ctime/specs/fold-fix/ctime/results2/a2.wasm: No such file or directory
+a2 rc=75 wall=80s leash=600s vrows=422 gaps=0 peak=2705 out=MISSING loglines=424
+  firstV: V 0 47 1569
+  lastV:  V 423 1346 2705
+  receipt: 
+a8 rc=0 wall=86s leash=600s vrows=429 gaps=0 peak=2721 out=3509264 loglines=440
+  firstV: V 0 47 1569
+  lastV:  V 430 2308 2721
+  receipt: 
+a9 rc=0 wall=8s leash=600s vrows=25 gaps=0 peak=1569 out=1477229 loglines=36
+  firstV: V 0 409 1489
+  lastV:  V 24 2291 1569
+  receipt: 
+specs/fold-fix/ctime/run-ctime2.sh: line 53: /root/ctime/specs/fold-fix/ctime/results2/a5.wasm: No such file or directory
+a5 rc=75 wall=6s leash=300s vrows=17 gaps=0 peak=1553 out=MISSING loglines=19
+  firstV: V 0 409 1489
+  lastV:  V 16 686 1553
+  receipt: 
+a6 rc=0 wall=13s leash=600s vrows=79 gaps=0 peak=1649 out=2611407 loglines=90
+  firstV: V 0 47 1505
+  lastV:  V 79 1326 1649
+  receipt: 
+a3 rc=0 wall=85s leash=600s vrows=429 gaps=0 peak=2721 out=3496602 loglines=440
+  firstV: V 0 47 1569
+  lastV:  V 430 370 2721
+  receipt: 
+hand_vanilla3 rc=0 wall=86s leash=900s vrows=433 gaps=0 peak=2737 out=3510461 loglines=444
+  firstV: V 0 47 1569
+  lastV:  V 434 2396 2737
+  receipt: 
+== CTIME round 2 done ==
+vanilla_main rc=0 wall=8s leash=420s vrows=23 gaps=0 peak=1553 out=1463300 loglines=34
+  firstV: V 0 409 1489
+  lastV:  V 22 2291 1553
+  receipt: 
+a1 rc=0 wall=8s leash=300s vrows=24 gaps=0 peak=1569 out=1469723 loglines=35
+  firstV: V 0 409 1489
+  lastV:  V 23 2291 1569
+  receipt: 
+a11 rc=0 wall=83s leash=600s vrows=428 gaps=0 peak=2721 out=3502774 loglines=439
+  firstV: V 0 47 1569
+  lastV:  V 429 2308 2721
+  receipt: 
+a2 rc=75 wall=80s leash=600s vrows=422 gaps=0 peak=2705 out=MISSING loglines=424
+  firstV: V 0 47 1569
+  lastV:  V 423 1346 2705
+  receipt: 
+a8 rc=0 wall=86s leash=600s vrows=429 gaps=0 peak=2721 out=3509264 loglines=440
+  firstV: V 0 47 1569
+  lastV:  V 430 2308 2721
+  receipt: 
+a9 rc=0 wall=8s leash=600s vrows=25 gaps=0 peak=1569 out=1477229 loglines=36
+  firstV: V 0 409 1489
+  lastV:  V 24 2291 1569
+  receipt: 
+a5 rc=75 wall=6s leash=300s vrows=17 gaps=0 peak=1553 out=MISSING loglines=19
+  firstV: V 0 409 1489
+  lastV:  V 16 686 1553
+  receipt: 
+a6 rc=0 wall=13s leash=600s vrows=79 gaps=0 peak=1649 out=2611407 loglines=90
+  firstV: V 0 47 1505
+  lastV:  V 79 1326 1649
+  receipt: 
+a3 rc=0 wall=85s leash=600s vrows=429 gaps=0 peak=2721 out=3496602 loglines=440
+  firstV: V 0 47 1569
+  lastV:  V 430 370 2721
+  receipt: 
+hand_vanilla3 rc=0 wall=86s leash=900s vrows=433 gaps=0 peak=2737 out=3510461 loglines=444
+  firstV: V 0 47 1569
+  lastV:  V 434 2396 2737
+  receipt: 

@@ -1,0 +1,24 @@
+# CTIME4 fragment — scripts/vs-wasm-leg, java_roots' composition awk.
+# Replaces the two anchor lines (pair-6 pin, leg sha256 c04105272ddd883f…):
+#
+#     $1 == "F" || $1 == "I" { interop = 1; cls($2); next }
+#     $1 == "Q" { if (quoted != "0") cls($2); next }
+#
+# with the block below. WHY: an F / I / Q finding naming a class in the vs.
+# tree is one of the language's own namespaces, never a Java class —
+# vs.ThreadUnsafePscr is a program-runtime namespace whose vars are prog:
+# exports the analyzer resolves natively, and no class file exists under
+# src/vs/ (rule (4) in the leg's own header searches "all but vs/" trees).
+# Before this guard, the dotted-Capitalized token vs.ThreadUnsafePscr in
+# compiler-lowered code pasted into a program (fold-chunk__aggl) set
+# interop=1, composing vs.interop (74 forms) in front of the program —
+# and, beside a (slurp …), clojure.java.io + its whole require chain
+# (406 prelude forms against a 24-form program; 83 s vs 8 s compiles).
+# The R rule in the same awk already draws exactly this vs. line.
+# Applied by fragments/apply_fix.py (anchor-checked, idempotent, reversible).
+
+    # an F / I / Q name in the vs. tree is a namespace of the language itself (vs.ThreadUnsafePscr: a
+    # program-runtime namespace, its vars prog: exports the analyzer resolves natively), never a Java class:
+    # it composes nothing and sets no interop — the same vs. line the R rule below draws (CTIME4)
+    $1 == "F" || $1 == "I" { if (substr($2, 1, 3) != "vs.") { interop = 1; cls($2) } next }
+    $1 == "Q" { if (quoted != "0" && substr($2, 1, 3) != "vs.") cls($2); next }

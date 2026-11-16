@@ -1,0 +1,13 @@
+b0 rc=0 wall=3s leash=300s vrows=2 out=1285699 | 
+b5 rc=0 wall=3s leash=180s vrows=3 out=1286307 | 
+b6 rc=0 wall=2s leash=180s vrows=3 out=1286314 | 
+b7 rc=0 wall=2s leash=180s vrows=2 out=1285476 | 
+b1 rc=0 wall=2s leash=300s vrows=3 out=1286771 | 
+b8 rc=0 wall=2s leash=300s vrows=2 out=1285015 | 
+b3 rc=0 wall=6s leash=300s vrows=3 out=2361803 | 
+b4 rc=0 wall=2s leash=300s vrows=3 out=2373900 | 
+vanilla_main rc=0 wall=8s leash=420s vrows=23 out=1463300 | 
+hv1 rc=0 wall=7s leash=900s vrows=24 out=1464416 | 
+a6 rc=0 wall=13s leash=600s vrows=79 out=2611407 | 
+a3 rc=0 wall=83s leash=600s vrows=429 out=3496602 | 
+hand_vanilla3 rc=0 wall=86s leash=900s vrows=433 out=3510461 | 

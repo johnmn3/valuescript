@@ -1,0 +1,37 @@
+== CTIME round 3 (CTIME4 acceptance) ==
+host: vm cores: 4 load: 0.36 0.27 0.38 3/114 15326
+v22.23.4
+wasmtime 45.0.1 (83166ba31 2026-06-05)
+Cloning into '/root/ctime4-work/repo'...
+Updating files:   7% (5592/75280)Updating files:   8% (6023/75280)Updating files:   9% (6776/75280)Updating files:  10% (7528/75280)Updating files:  11% (8281/75280)Updating files:  12% (9034/75280)Updating files:  13% (9787/75280)Updating files:  14% (10540/75280)Updating files:  15% (11292/75280)Updating files:  16% (12045/75280)Updating files:  17% (12798/75280)Updating files:  18% (13551/75280)Updating files:  19% (14304/75280)Updating files:  20% (15056/75280)Updating files:  21% (15809/75280)Updating files:  22% (16562/75280)Updating files:  23% (17315/75280)Updating files:  24% (18068/75280)Updating files:  25% (18820/75280)Updating files:  26% (19573/75280)Updating files:  27% (20326/75280)Updating files:  28% (21079/75280)Updating files:  29% (21832/75280)Updating files:  30% (22584/75280)Updating files:  31% (23337/75280)Updating files:  32% (24090/75280)Updating files:  33% (24843/75280)Updating files:  33% (25055/75280)Updating files:  34% (25596/75280)Updating files:  35% (26348/75280)Updating files:  36% (27101/75280)Updating files:  37% (27854/75280)Updating files:  38% (28607/75280)Updating files:  39% (29360/75280)Updating files:  40% (30112/75280)Updating files:  41% (30865/75280)Updating files:  42% (31618/75280)Updating files:  43% (32371/75280)Updating files:  44% (33124/75280)Updating files:  45% (33876/75280)Updating files:  46% (34629/75280)Updating files:  47% (35382/75280)Updating files:  48% (36135/75280)Updating files:  49% (36888/75280)Updating files:  50% (37640/75280)Updating files:  51% (38393/75280)Updating files:  52% (39146/75280)Updating files:  53% (39899/75280)Updating files:  54% (40652/75280)Updating files:  55% (41404/75280)Updating files:  56% (42157/75280)Updating files:  57% (42910/75280)Updating files:  58% (43663/75280)Updating files:  59% (44416/75280)Updating files:  60% (45168/75280)Updating files:  61% (45921/75280)Updating files:  62% (46674/75280)Updating files:  63% (47427/75280)Updating files:  64% (48180/75280)Updating files:  65% (48932/75280)Updating files:  66% (49685/75280)Updating files:  66% (50049/75280)Updating files:  67% (50438/75280)Updating files:  68% (51191/75280)Updating files:  69% (51944/75280)Updating files:  70% (52696/75280)Updating files:  71% (53449/75280)Updating files:  72% (54202/75280)Updating files:  73% (54955/75280)Updating files:  74% (55708/75280)Updating files:  75% (56460/75280)Updating files:  76% (57213/75280)Updating files:  77% (57966/75280)Updating files:  78% (58719/75280)Updating files:  79% (59472/75280)Updating files:  80% (60224/75280)Updating files:  81% (60977/75280)Updating files:  82% (61730/75280)Updating files:  83% (62483/75280)Updating files:  84% (63236/75280)Updating files:  85% (63988/75280)Updating files:  86% (64741/75280)Updating files:  87% (65494/75280)Updating files:  88% (66247/75280)Updating files:  89% (67000/75280)Updating files:  90% (67752/75280)Updating files:  91% (68505/75280)Updating files:  92% (69258/75280)Updating files:  93% (70011/75280)Updating files:  94% (70764/75280)Updating files:  95% (71516/75280)Updating files:  96% (72269/75280)Updating files:  96% (72434/75280)Updating files:  97% (73022/75280)Updating files:  98% (73775/75280)Updating files:  99% (74528/75280)Updating files: 100% (75280/75280)Updating files: 100% (75280/75280), done.
+builder: fff078ba (want fff078ba)
+core: 6f665968 (want 6f665968)
+leg before: c04105272ddd883ffa31bfee27fdba0fe9251463fa8f9754eb647b38faad7d8a (want c04105272ddd883ffa31bfee27fdba0fe9251463fa8f9754eb647b38faad7d8a)
+apply_fix: applied /root/ctime4-work/repo/vs/scripts/vs-wasm-leg sha256 c04105272ddd883ffa31bfee27fdba0fe9251463fa8f9754eb647b38faad7d8a -> 9a2511db01341bbf2bc51ac42fea766c7a1b937f7b145748cb8cb4f126192927
+leg after: 9a2511db01341bbf2bc51ac42fea766c7a1b937f7b145748cb8cb4f126192927 (want 9a2511db01341bbf2bc51ac42fea766c7a1b937f7b145748cb8cb4f126192927)
+cache moved aside
+vanilla_main rc=0 wall=49s forms=23 vrows=23 out=1463372 sha256=94d345c093155ae07a4dd05d6fe61e9d297bcd4d7e5609aebb7a8a022ecacbfd
+a11 rc=0 wall=9s forms=24 vrows=24 out=1469913 sha256=2a316781d9a0c42d9bdcd1549664ae16747afc089cd9e4ec62965d11641f87dc
+hand_vanilla3 rc=0 wall=10s forms=29 vrows=29 out=1477632 sha256=be59b9141cb2f082966c3603b0d10f138148292043418061559ddb71d5bc26cd
+v1 rc=0 wall=2s forms=4 vrows=4 out=1288950 sha256=213afc3715c328653ad0ca4c332d90111d16b0f2f00e124f22331a62bbd1529d
+j1 rc=0 wall=48s forms=239 vrows=238 out=3031683 sha256=7b126dbaad81e5409091180be07bee35d7e901ef4d2298053a99c4a464ab6f59
+j3 rc=0 wall=77s forms=410 vrows=408 out=3369107 sha256=b8db7dc751a749aa31069f6bfd60c99070a96761bcef9d17c384fccc07653050
+round2 vanilla_main.wasm sha256=a92a2df923c9e5a00a93245585d6ce34d0d792ebfd0c892aa5e9c42d986dc5a5
+run rc: vanilla=1 a11=1
+RUN-CHECK: wasmtime route failed or outputs differ; trying vs run fallback
+vs run vanilla rc=2
+vs run a11 rc=2
+RUN-CHECK INCONCLUSIVE: see run-*.out.txt / run-*.err.txt
+== CTIME round 3 done ==
+vanilla_main rc=0 wall=49s forms=23 vrows=23 out=1463372 sha256=94d345c093155ae07a4dd05d6fe61e9d297bcd4d7e5609aebb7a8a022ecacbfd
+a11 rc=0 wall=9s forms=24 vrows=24 out=1469913 sha256=2a316781d9a0c42d9bdcd1549664ae16747afc089cd9e4ec62965d11641f87dc
+hand_vanilla3 rc=0 wall=10s forms=29 vrows=29 out=1477632 sha256=be59b9141cb2f082966c3603b0d10f138148292043418061559ddb71d5bc26cd
+v1 rc=0 wall=2s forms=4 vrows=4 out=1288950 sha256=213afc3715c328653ad0ca4c332d90111d16b0f2f00e124f22331a62bbd1529d
+j1 rc=0 wall=48s forms=239 vrows=238 out=3031683 sha256=7b126dbaad81e5409091180be07bee35d7e901ef4d2298053a99c4a464ab6f59
+j3 rc=0 wall=77s forms=410 vrows=408 out=3369107 sha256=b8db7dc751a749aa31069f6bfd60c99070a96761bcef9d17c384fccc07653050
+round2 vanilla_main.wasm sha256=a92a2df923c9e5a00a93245585d6ce34d0d792ebfd0c892aa5e9c42d986dc5a5
+run rc: vanilla=1 a11=1
+RUN-CHECK: wasmtime route failed or outputs differ; trying vs run fallback
+vs run vanilla rc=2
+vs run a11 rc=2
+RUN-CHECK INCONCLUSIVE: see run-*.out.txt / run-*.err.txt

@@ -1,0 +1,6 @@
+(ns ft)
+(def text (slurp (first (filter #(not= "--" %) *command-line-args*))))
+(def r (vs.core/deferred-text-range text))
+(println "mat" (count (vs.core/fr-materialise-text r)))
+(println "slices" (count (vs.core/file-slices r 4)))
+(println "plines" (count (vs.core/fr-partition-lines r 100000)))

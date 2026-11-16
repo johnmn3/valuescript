@@ -1,0 +1,6 @@
+(in-ns 'vs.analyzer)
+(def zz-k (- (form-count (deref zz-all)) 3))
+(def zz-s4 (clojure.string/replace (str (form-nth (form-nth (deref zz-all) zz-k) 1)) "\n" "~"))
+(str "k=" zz-k " len=" (count zz-s4) " line-parts@" (clojure.string/index-of zz-s4 "prog-h-line-parts") " eol@" (clojure.string/index-of zz-s4 "line-range-eol") " window@" (clojure.string/index-of zz-s4 "rt-window-parts"))
+(let [i (clojure.string/index-of zz-s4 "prog-h-line-parts")] (if (nil? i) "NO LINE ARM" (subs zz-s4 (max 0 (- i 60)) (min (count zz-s4) (+ i 640)))))
+(let [i (clojure.string/index-of zz-s4 "prog-h-line-parts")] (if (nil? i) "NO LINE ARM" (subs zz-s4 (min (count zz-s4) (+ i 640)) (min (count zz-s4) (+ i 1320)))))

@@ -1,0 +1,160 @@
+===== vanilla_main (last 15 lines) =====
+V 15 698 1553
+V 16 686 1553
+V 17 989 1553
+V 18 686 1553
+V 19 800 1553
+V 20 378 1553
+V 21 368 1553
+V 22 2291 1553
+S 0 0 0 0
+E 786 17949 0 0
+Z 5906 2376663 3519 9425
+I 832 1477 1567 13143
+B 910 1508 77 38286
+L 1460585 102 5 155
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:--)
+===== a1 (last 15 lines) =====
+V 16 686 1553
+V 17 3129 1553
+V 18 989 1553
+V 19 686 1553
+V 20 800 1553
+V 21 378 1553
+V 22 368 1553
+V 23 2291 1569
+S 0 0 0 0
+E 790 18153 0 0
+Z 5904 2375566 3524 9428
+I 833 1477 1567 13114
+B 910 1508 77 38286
+L 1466880 105 5 161
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:--)
+===== a11 (last 15 lines) =====
+V 422 687 2705
+V 423 1346 2705
+V 424 999 2705
+V 425 687 2705
+V 426 803 2705
+V 427 379 2705
+V 428 370 2705
+V 429 2308 2721
+S 0 0 0 0
+E 1409 49223 0 0
+Z 5918 2442809 5581 11499
+I 851 1477 1567 12723
+B 913 1508 78 38147
+L 3446105 1686 5 1026
+LINK-TEMPLATE valuescript-core+rx+lib.wasm (the rx+lib module the core leaves out: rx:vs--regex lib:vs--regex)
+===== a2 (last 15 lines) =====
+V 410 739 2641
+V 411 1180 2641
+V 412 1218 2641
+V 413 1155 2657
+V 414 3171 2689
+V 415 882 2689
+V 416 1241 2689
+V 417 1245 2705
+V 418 687 2705
+V 419 808 2705
+V 420 687 2705
+V 421 700 2705
+V 422 687 2705
+V 423 1346 2705
+X 2 0 2705 Unable to resolve symbol: line-skip__f6 in this context
+===== a8 (last 15 lines) =====
+V 423 3145 2705
+V 424 1346 2705
+V 425 999 2705
+V 426 687 2705
+V 427 803 2705
+V 428 379 2705
+V 429 370 2705
+V 430 2308 2721
+S 0 0 0 0
+E 1413 49427 0 0
+Z 5916 2441712 5586 11502
+I 852 1477 1567 12694
+B 913 1508 78 38147
+L 3452391 1689 5 1032
+LINK-TEMPLATE valuescript-core+rx+lib.wasm (the rx+lib module the core leaves out: rx:vs--regex lib:vs--regex)
+===== a9 (last 15 lines) =====
+V 17 3129 1553
+V 18 3721 1553
+V 19 989 1553
+V 20 686 1553
+V 21 800 1553
+V 22 378 1553
+V 23 368 1553
+V 24 2291 1569
+S 0 0 0 0
+E 792 18255 0 0
+Z 5900 2374491 3531 9431
+I 833 1477 1567 13114
+B 910 1508 77 38286
+L 1474262 108 5 167
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:--)
+===== a5 (last 15 lines) =====
+V 3 806 1505
+V 4 736 1505
+V 5 1167 1505
+V 6 1207 1505
+V 7 1141 1505
+V 8 3129 1553
+V 9 869 1553
+V 10 1231 1553
+V 11 1237 1553
+V 12 686 1553
+V 13 806 1553
+V 14 686 1553
+V 15 698 1553
+V 16 686 1553
+X 2 0 1553 Unable to resolve symbol: fold-chunk__aggl in this context
+===== a6 (last 15 lines) =====
+V 72 354 1617
+V 73 384 1617
+V 74 409 1617
+V 75 1128 1617
+V 76 1207 1617
+V 77 1141 1617
+V 78 3129 1649
+V 79 1326 1649
+S 0 0 0 0
+E 918 23747 0 0
+Z 5940 2407157 4138 10078
+I 824 1477 1567 13565
+B 913 1508 78 38147
+L 2603436 265 5 360
+LINK-TEMPLATE valuescript-core+rx+lib.wasm (the rx+lib module the core leaves out: rx:vs--regex lib:vs--regex)
+===== a3 (last 15 lines) =====
+V 423 3145 2705
+V 424 1346 2705
+V 425 3737 2705
+V 426 999 2705
+V 427 687 2705
+V 428 803 2721
+V 429 379 2721
+V 430 370 2721
+S 0 0 0 0
+E 1410 49274 0 0
+Z 5941 2455913 5561 11502
+I 845 1477 1567 13126
+B 913 1508 78 38147
+L 3439645 1689 5 1025
+LINK-TEMPLATE valuescript-core+rx+lib.wasm (the rx+lib module the core leaves out: rx:vs--regex lib:vs--regex)
+===== hand_vanilla3 (last 15 lines) =====
+V 427 2220 2705
+V 428 687 2705
+V 429 816 2705
+V 430 687 2705
+V 431 803 2721
+V 432 379 2721
+V 433 370 2721
+V 434 2396 2737
+S 0 0 0 0
+E 1417 49631 0 0
+Z 5933 2450692 5576 11509
+I 852 1477 1567 12694
+B 913 1508 78 38147
+L 3453040 1696 5 1038
+LINK-TEMPLATE valuescript-core+rx+lib.wasm (the rx+lib module the core leaves out: rx:vs--regex lib:vs--regex)

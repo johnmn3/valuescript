@@ -1,0 +1,5 @@
+(ns kind (:require [clojure.string :as str]))
+(def lines (str/split-lines (slurp (first (filter #(not= "--" %) *command-line-args*)))))
+(println "vec?" (vs.core/rt-vec? lines) "lv?" (vs.core/line-view? lines) "seqkind" (vs.core/rt-seqkind lines))
+(def c0 (first (partition-all 3 lines)))
+(println "chunk seqkind" (vs.core/rt-seqkind c0) "gen-kind" (vs.core/prog-h-gen-kind c0) (pr-str c0))

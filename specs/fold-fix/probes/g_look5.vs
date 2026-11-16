@@ -1,0 +1,6 @@
+(in-ns 'vs.analyzer)
+(def zz-s3 (clojure.string/replace (str (form-nth (form-nth (deref zz-all) 3) 1)) "\n" "~"))
+(subs zz-s3 700 1400)
+(subs zz-s3 1400 2100)
+(subs zz-s3 2100 2800)
+(subs zz-s3 2800 (count zz-s3))
