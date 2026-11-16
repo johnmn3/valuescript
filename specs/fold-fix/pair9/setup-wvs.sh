@@ -16,4 +16,15 @@ cp "$SRCW/tree/vs/toolchain/prices.tsv" "$W/tree/vs/toolchain/prices.tsv"
 [ -d "$W/records" ] || cp -a "$SRCW/records" "$W/records"
 rm -rf "$W/tree/vs/records"; cp -a "$SRCW/records" "$W/tree/vs/records"
 for d in link pair6k; do [ -e "$W/$d" ] || ln -s "$SRCW/$d" "$W/$d"; done
+# bench inputs as REAL files (box 2026-11-15): symlinks into w6k/bench6k reach outside the wasi preopen of the bench
+# dir, so the program's slurp/open failed ("errno 63" / "cannot open .../wvs/bench/v500k.txt"). Hardlink when on the
+# same filesystem, else copy; then verify the pinned content hashes before anything times them.
+mkdir -p "$W/bench/bin" "$W/bench/runs"
+for f in v500k.txt m5.txt cfast; do
+  [ -L "$W/bench/$f" ] && rm -f "$W/bench/$f"
+  [ -f "$W/bench/$f" ] || ln "$SRCW/bench6k/$f" "$W/bench/$f" 2>/dev/null || cp -p "$SRCW/bench6k/$f" "$W/bench/$f" || { echo "bench: cannot place $f"; exit 1; }
+done
+pin() { local got; got=$(sha256sum < "$W/bench/$1" | cut -c1-8); [ "$got" = "$2" ] || { echo "bench: $1 sha $got != pinned $2"; exit 1; }; }
+pin v500k.txt 384cedfe; pin m5.txt d28af308; pin cfast 6d35feb5
+echo "bench: v500k 384cedfe m5 d28af308 cfast 6d35feb5 (real files, pins verified)"
 echo "wvs ready: tree/vs $(git -C "$W/tree/vs" rev-parse --short HEAD) at $W"
