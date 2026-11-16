@@ -17180,30 +17180,44 @@
         m (if (rt-nil? pos) m (rt-passoc (rt-passoc m :pos pos) :got got))]
     (throw (prog--ex-info--2 "file-range stamp mismatch" m))))
 
-;; an i64 from 8 bytes of a filestat byte string, little-endian (rt-str-byte-at reads)
+;; an i64 from 8 bytes of a filestat byte string, little-endian (rt-str-byte-at reads).
+;; Built by *256 + byte (the numeric tower), never bit-shift-left / bit-or: those rows are
+;; ToInt32 with a shift count mod 32 (core.vs prog--bit-shift-left--2), which drops the high
+;; 32 bits of a u64. MEASURED (2026-11-16, John's M5, a 13,705,407,689-byte 1e9-row file):
+;; the stamp size became 820505801 (= size mod 2^32) and the ROW fold reported MAIN rows
+;; 59866292 — the rows in that truncated prefix. file-stamp-of-fd also prefers wasi/file-size
+;; (kernel i64-load at filestat offset 32) for the size field, so a 64-bit size does not
+;; depend on this reconstruction.
 (defn fr-u64 [s off]
-  (loop [i 0 acc 0]
-    (if (< i 8)
-      (recur (+ i 1) (prog--bit-or--2 acc (prog--bit-shift-left--2 (rt-str-byte-at s (+ off i)) (* i 8))))
-      acc)))
+  (loop [i 7 acc 0]
+    (if (< i 0)
+      acc
+      (recur (- i 1) (+ (* acc 256) (rt-str-byte-at s (+ off i)))))))
 
 ;; the stamp of an open fd: [dev ino size mtim] from wasi/fd-filestat's 64-byte record
-;; (dev @0, ino @8, size @32, mtim @48), or nil when the row fails
+;; (dev @0, ino @8, size @32, mtim @48), or nil when the row fails. Size is wasi/file-size
+;; (kernel i64-load @32, mk_lng) so it is exact past 4 GiB; dev/ino/mtim still come from
+;; fr-u64 over the same record (stamp equality only).
 (defn file-stamp-of-fd [fd]
   (let [s (wasi/fd-filestat fd)]
     (if (rt-nil? s)
       (rt-nil)
-      (prog--vector--4 (fr-u64 s 0) (fr-u64 s 8) (fr-u64 s 32) (fr-u64 s 48)))))
+      (let [sz (wasi/file-size fd)
+            sz (if (rt-nil? sz) (fr-u64 s 32) sz)]
+        (prog--vector--4 (fr-u64 s 0) (fr-u64 s 8) sz (fr-u64 s 48))))))
 
 (defn file-range-qname [] "vs.core/FileRange")
 ;; the shape id, registering it — and the layout keyword, the type's word and the hooks
-;; beside it — on the first call; the shape test is installed last (line-range-shape's order)
+;; beside it — on the first call; the shape test is installed last (line-range-shape's order).
+;; off and len are type 5 (int64, sstruct.vs), not type 1 (int32): a 4+ GiB file's length
+;; stored as int32 wraps to size mod 2^32 (sst_i32 / i32.wrap_i64), and __row-run's
+;; "whole-file" check then agrees with a truncated file-range-size.
 (defn file-range-shape []
   (let [id (rt-var-find " vs-file-range-shape")]
     (if (rt-nil? id)
       (let [q (file-range-qname)
             names ["path" "stamp" "off" "len"]
-            types [4 4 1 1]
+            types [4 4 5 5]
             sh (prog-h-type-shape! q names types)]
         (rt-var-set! " vs-file-range-word" (prog-h-type-claim! q))
         (rt-var-set! " vs-file-range-lay"

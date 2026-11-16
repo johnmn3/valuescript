@@ -10,6 +10,8 @@
 #     && bash ~/1brc-vs/specs/fold-fix/mac/run-bars-mac.sh
 #   SKIP_CALM=1 REPS=5 VS_BENCH=/path/to/official/inputs bash ~/1brc-vs/specs/fold-fix/mac/run-bars-mac.sh
 #   ROWS=1e9 bash ~/1brc-vs/specs/fold-fix/mac/run-bars-mac.sh   # 1B-row streaming vanilla + cfast (needs ≥20 GB free)
+#   WORKERS="1 4" ROWS=1e9 bash ...                            # default WORKERS is 1 4 8 10
+#   VS_PAIR_DIR=$HOME/1brc-vs/specs/fold-fix/pair10c/pair bash ...  # default pair is pair11
 #   bash ... --dry-run      # prereqs and plan only
 #   bash ... --self-test    # shims, seeded-input pins, cfast smoke (safe on Linux too)
 #
@@ -34,8 +36,9 @@
 #
 # Env: VS_HOME (~ /1brc-vs)  VS_WORK (~ /1brc-jobs/mac-bars)  VS_BENCH  VS_PAIR_DIR
 #      VS_REPO  VS_BRANCH  VS_PYTHON  REPS (3)  CALM_LOAD (max(3, 0.5*ncpu))  CALM_WAIT (2700)  SKIP_CALM=1
-#      ROWS=1e9  (seeded 1B-row file + streaming vanilla + cfast, 1w/4w best-of-REPS)
-#      VS_PAIR_DIR  (default: banked pair10c in this repo, else pair 9 artifacts)
+#      ROWS=1e9  (seeded 1B-row file + streaming vanilla + cfast, WORKERS best-of-REPS)
+#      WORKERS  (default: 1 4 8 10 — 8- and 10-worker rows for a 10-core M5)
+#      VS_PAIR_DIR  (default: banked pair11 in this repo, else pair10c, else pair 9 artifacts)
 set -euo pipefail
 
 VS_HOME=${VS_HOME:-$HOME/1brc-vs}
@@ -45,6 +48,7 @@ VS_BRANCH=${VS_BRANCH:-grok/1brc-fold-fix}
 ART_REPO=${ART_REPO:-https://github.com/johnmn3/atom.broker}
 ART_BRANCH=${ART_BRANCH:-claude/upbeat-fermi-4xc6x4}
 REPS=${REPS:-3}
+WORKERS=${WORKERS:-1 4 8 10}
 CALM_WAIT=${CALM_WAIT:-2700}
 PFX=${PFX:-9}
 # Box pin: wasm2wat 1.0.39 (official release; byte-identical to the box's /home/box/.local/bin/wasm2wat).
@@ -393,12 +397,18 @@ sync_tree() {
 
 install_pair() {
   local src=${VS_PAIR_DIR:-} k=$TREE/src/vs/kernel/wasm f got h
-  [ $DRY -eq 1 ] && { say "pair: banked pair10c in this repo if present, else atom.broker pair 9"; return 0; }
+  [ $DRY -eq 1 ] && { say "pair: VS_PAIR_DIR or banked pair11, else pair10c, else atom.broker pair 9"; return 0; }
   if [ -z "$src" ]; then
-    for cand in "$VS_HOME/specs/fold-fix/pair10c/pair" "$TREE/specs/fold-fix/pair10c/pair"; do
+    for cand in \
+        "$VS_HOME/specs/fold-fix/pair11/pair" "$TREE/specs/fold-fix/pair11/pair" \
+        "$VS_HOME/specs/fold-fix/pair10c/pair" "$TREE/specs/fold-fix/pair10c/pair"; do
       if [ -s "$cand/valuescript.wasm" ] && [ -s "$cand/valuescript-core.wasm" ] && [ -s "$cand/kernel.wasm" ]; then
         src=$cand
-        say "pair: using banked 10c at $src"
+        if [[ "$src" == *pair11* ]]; then
+          say "pair: using banked pair11 at $src"
+        else
+          say "pair: using banked pair10c at $src"
+        fi
         break
       fi
     done
@@ -650,10 +660,19 @@ calm_gate() {
 }
 
 compile_prog() {
-  local tag=$1 src=$2 a rc
-  if [ -s "$BENCH/bin/$tag.wasm" ]; then
-    say "reuse $BENCH/bin/$tag.wasm ($(wc -c < "$BENCH/bin/$tag.wasm" | tr -d " ") bytes)"
-    return 0
+  local tag=$1 src=$2 a rc want got
+  want="$(sha "$src")"
+  if [ -s "$TREE/src/vs/kernel/wasm/valuescript.wasm" ]; then
+    want="$want $(sha "$TREE/src/vs/kernel/wasm/valuescript.wasm")"
+  fi
+  if [ -s "$BENCH/bin/$tag.wasm" ] && [ -f "$BENCH/bin/$tag.src.sha256" ]; then
+    got=$(cat "$BENCH/bin/$tag.src.sha256")
+    if [ "$got" = "$want" ]; then
+      say "reuse $BENCH/bin/$tag.wasm ($(wc -c < "$BENCH/bin/$tag.wasm" | tr -d " ") bytes)"
+      return 0
+    fi
+    say "source or pair changed for $tag; rebuilding wasm"
+    rm -f "$BENCH/bin/$tag.wasm" "$BENCH/bin/$tag.threads.wasm" "$BENCH/bin/$tag.names"
   fi
   cp "$src" "$BENCH/bin/$tag.vs"
   a=$(python3 -c 'import time; print(time.time())')
@@ -667,6 +686,7 @@ compile_prog() {
     cat "$BENCH/runs/build-$tag.log"
     die "BUILD $tag failed (rc=$rc)"
   fi
+  printf "%s\n" "$want" > "$BENCH/bin/$tag.src.sha256"
 }
 
 transform_prog() {
@@ -711,24 +731,29 @@ build_progs() {
 
 run_bars() {
   if rows_1e9; then
-    [ $DRY -eq 1 ] && { say "ROWS=1e9: best-of-$REPS  v1e9  1w+4w  cfast/vans"; return 0; }
+    [ $DRY -eq 1 ] && { say "ROWS=1e9: best-of-$REPS  v1e9  workers=$WORKERS  cfast/vans"; return 0; }
     VL_RUN_CAP=${VL_RUN_CAP:-600}
     export VL_RUN_CAP
-    local r w
+    local r w line rows
     for r in $(seq 1 "$REPS"); do
-      for w in 1 4; do
+      for w in $WORKERS; do
         say "load1=$(load1) calm_load=$CALM_LOAD rep=$r v1e9 ${w}w"
         VL_REP=$r bash "$LAD" ref "$BENCH/v1e9.txt" "$w" || true
         VL_REP=$r bash "$LAD" run vans "$TREE" "$BENCH/v1e9.txt" "$w" 250000 phases || true
+        line=$(grep "ROW vans-" "$LOG" | tail -1 || true)
+        rows=$(printf '%s\n' "$line" | sed -n 's/.*MAIN rows \([0-9][0-9]*\).*/\1/p')
+        if [ -z "${rows:-}" ] || [ "$rows" != "$ROWS_1B" ]; then
+          die "vans MAIN rows ${rows:-missing} != $ROWS_1B (32-bit size/offset truncation or a short read; not a cfast wall sanity failure)"
+        fi
       done
     done
     return 0
   fi
-  [ $DRY -eq 1 ] && { say "bars: best-of-$REPS  m5+v500k  1w+4w  cfast/van$PFX/bs$PFX"; return 0; }
+  [ $DRY -eq 1 ] && { say "bars: best-of-$REPS  m5+v500k  workers=$WORKERS  cfast/van$PFX/bs$PFX"; return 0; }
   local r d w
   for r in $(seq 1 "$REPS"); do
     for d in m5 v500k; do
-      for w in 1 4; do
+      for w in $WORKERS; do
         say "load1=$(load1) calm_load=$CALM_LOAD rep=$r $d ${w}w"
         VL_REP=$r bash "$LAD" ref "$BENCH/$d.txt" "$w" || true
         VL_REP=$r bash "$LAD" run "van$PFX" "$TREE" "$BENCH/$d.txt" "$w" 250000 phases || true
@@ -739,9 +764,15 @@ run_bars() {
 }
 
 summarize() {
-  python3 - "$LOG" "$REPS" "${INPUT_KIND:-seeded}" <<'PY'
+  python3 - "$LOG" "$REPS" "${INPUT_KIND:-seeded}" "$WORKERS" "${ROWS:-}" "$ROWS_1B" <<'PY'
 import re, sys
 log, reps, kind = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+workers = [int(x) for x in sys.argv[4].split()] if len(sys.argv) > 4 and sys.argv[4].strip() else [1, 4]
+expect_rows = None
+if len(sys.argv) > 6 and sys.argv[6].strip():
+    expect_rows = int(sys.argv[6])
+if len(sys.argv) > 5 and sys.argv[5] in ("1e9", "1000000000"):
+    expect_rows = int(sys.argv[6]) if len(sys.argv) > 6 and sys.argv[6].strip() else 1000000000
 text = open(log, encoding="utf-8", errors="replace").read()
 pat = re.compile(
     r"ROW (?P<tag>van\w+|bs\w+|cfast)-(?P<data>m5|v500k|v1e9)-(?P<w>\d+)w(?:-r(?P<rep>\d+))?"
@@ -756,9 +787,10 @@ for m in pat.finditer(text):
             return None
         return mm.group(1).rstrip("s")
     fold = re.search(r"fold-ms (\d+)", body)
-    workers = re.search(r"workers-ms (\d+)", body)
+    workers_ms = re.search(r"workers-ms (\d+)", body)
     fmtms = re.search(r"format-ms (\d+)", body)
     wms = re.search(r"wall_ms=(\d+)", body)
+    mainr = re.search(r"MAIN rows (\d+)", body)
     ns = grab("ns/row")
     wall = grab("wall")
     rows.append(dict(
@@ -768,9 +800,10 @@ for m in pat.finditer(text):
         wall=None if failed or wall is None else float(wall),
         hash=(grab("hash") or ""),
         fold=int(fold.group(1)) if fold else None,
-        workers=int(workers.group(1)) if workers else None,
+        workers=int(workers_ms.group(1)) if workers_ms else None,
         format=int(fmtms.group(1)) if fmtms else None,
         wall_ms=int(wms.group(1)) if wms else None,
+        main_rows=int(mainr.group(1)) if mainr else None,
     ))
 
 def pick(prefix, data, w, metric, pred=None):
@@ -822,12 +855,16 @@ if any(r["data"] == "v1e9" for r in rows):
     print("ROWS=1e9  streaming vanilla (vans) vs cfast, best-of-N wall")
     ok, href = hashes_ok("v1e9")
     notes = []
-    for w in (1, 4):
+    reasons = []
+    ws = workers if workers else sorted({r["w"] for r in rows if r["data"] == "v1e9"})
+    for w in ws:
         v = best("van", "v1e9", w)
         c = best("cfast", "v1e9", w)
         vs = "n/a" if not v or v["ns"] is None else "%.0f ns/row wall=%.3fs" % (v["ns"], v["wall"] or 0)
         if v and v["fold"] is not None:
             vs += " MAIN fold-ms %s format-ms %s" % (v["fold"], v["format"] if v["format"] is not None else "?")
+        if v and v.get("main_rows") is not None:
+            vs += " rows %s" % v["main_rows"]
         cs = "n/a" if not c or c["ns"] is None else "%.0f ns/row wall=%.3fs wall_ms=%s" % (
             c["ns"], c["wall"] or 0, c["wall_ms"] if c["wall_ms"] is not None else "?")
         print("  %dw  vans  %s" % (w, vs))
@@ -838,6 +875,19 @@ if any(r["data"] == "v1e9" for r in rows):
     for r in rows:
         if r["failed"]:
             print("  FAILED %s-%s-%dw-r%d" % (r["tag"], r["data"], r["w"], r["rep"]))
+    row_fail = []
+    if expect_rows is not None:
+        for r in rows:
+            if not r["tag"].startswith("van") or r["failed"]:
+                continue
+            got = r.get("main_rows")
+            if got is None or got != expect_rows:
+                row_fail.append(
+                    "vans v1e9/%dw r%d MAIN rows %s != %s (32-bit size/offset truncation or a short read)"
+                    % (r["w"], r["rep"], "?" if got is None else got, expect_rows))
+    for msg in row_fail:
+        print("SANITY FAIL: " + msg)
+        reasons.append(msg)
     sanity_fail = []
     for r in rows:
         if not r["tag"].startswith("cfast") or r["failed"] or r["wall"] is None or r["wall_ms"] is None:
@@ -847,11 +897,15 @@ if any(r["data"] == "v1e9" for r in rows):
             cap = 0.1
         if r["wall"] > cap:
             sanity_fail.append(
-                "cfast v1e9/%dw r%d wall=%.3fs exceeds 3x wall_ms=%d (cap %.3fs)"
+                "cfast v1e9/%dw r%d external wall=%.3fs exceeds 3x cfast wall_ms=%d (cap %.3fs)"
                 % (r["w"], r["rep"], r["wall"], r["wall_ms"], cap))
     for msg in sanity_fail:
         print("SANITY FAIL: " + msg)
-    if sanity_fail or not ok:
+        reasons.append(msg)
+    if not ok:
+        reasons.append("hash mismatch")
+    if reasons:
+        print("FAIL reasons: " + "; ".join(reasons))
         sys.exit(1)
     sys.exit(0)
 
@@ -1105,6 +1159,6 @@ if rows_1e9; then ensure_1e9; fi
 calm_gate || true
 build_progs
 run_bars
-summarize || die "cfast wall sanity failed (SANITY FAIL above): external wall > 3x cfast wall_ms"
+summarize || die "bars failed (see SANITY FAIL / hash / MAIN rows above)"
 say "DONE rows"
 say "paste-back log: $LOG"
