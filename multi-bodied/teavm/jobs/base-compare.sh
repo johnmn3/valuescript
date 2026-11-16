@@ -271,6 +271,8 @@ done
 # one run per root.
 EVE_ROOT_NS="
 src:eve/atom.cljc
+apps/network-atoms/src:eve/net/codec.cljc
+adapters/crypto/portable/src:eve/net/xxh3.cljc
 adapters/slab-io/protocol/src:eve/slab_io.cljc
 adapters/http/java/src:eve/http.clj
 adapters/http-server/jdk/src:eve/http_server.clj
