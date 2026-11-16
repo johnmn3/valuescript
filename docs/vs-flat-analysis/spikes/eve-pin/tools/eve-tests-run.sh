@@ -10,6 +10,8 @@ S="/tmp/claude-0/-home-user/ea8fc796-f5aa-5712-9a6c-5cecab4dd24f/scratchpad/eve-
 mkdir -p "$S" && cd "$S" || exit 1
 echo "EVE-TESTS label=$label eve=$(git -C "$eve" rev-parse --short HEAD) vs=$(git -C "$VS" rev-parse --short HEAD) cwd=$S"
 t0=$(date +%s)
-VS_EVE_ROOT="$eve" VS_TEST_TIMEOUT="${VS_TEST_TIMEOUT:-600}" VS_TEST_LEGS=0 "$VS/bin/vs" test -v --jobs "${JOBS:-2}" "$pat"; rc=$?
+# TEST_ROOTS: VS_CLJ_ROOTS for the run (a root read before eve's — the eve.host measurement shim)
+[ -n "${TEST_ROOTS:-}" ] && echo "EVE-TESTS VS_CLJ_ROOTS=$TEST_ROOTS (a root read BEFORE eve's)"
+env ${TEST_ROOTS:+VS_CLJ_ROOTS=$TEST_ROOTS} VS_EVE_ROOT="$eve" VS_TEST_TIMEOUT="${VS_TEST_TIMEOUT:-600}" VS_TEST_LEGS=0 "$VS/bin/vs" test -v --jobs "${JOBS:-2}" "$pat"; rc=$?
 t1=$(date +%s)
 echo "EVE-TESTS rc=$rc wall=$((t1-t0))s"

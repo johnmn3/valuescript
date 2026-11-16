@@ -108,6 +108,48 @@ written again, byte for byte" — the format code is, but its reclamation is can
 whose public → pin change VS meets the moment the Eve root moves: three changed (`eve.net.codec`, `eve.net.snapshot`,
 `eve.tally`, `eve.deftype-proto.alloc` — four), and three of them moved root.
 
+### 1.4 What the pin changes in MEANING for VS (read at `67fbb79`)
+
+1. **Flat is inside Eve's core at the pin, not beside it.** Both type macros require the flat sister registry
+   (`src/eve/deftype.cljc:36-39`, `src/eve/deftype_proto/macros.cljc:27-39`), and on the branch VS reads the sister
+   requires the chunk (`src/eve/flat/sister.cljc`, `#?@(:cljd [] :clj [[eve.flat.chunk]])`). `eve.tally` knows a
+   `:frozen` block kind (`tally.cljc:124`), `eve.deftype-proto.{alloc,serialize,sio}` name `eve.flat.sister` /
+   `eve.flat.source`, and `eve.atom`'s deref delivers flat through a hook `eve.flat.freeze` registers at load
+   (`atom.cljc:962-1010`, `freeze.cljc:643`). So any host that compiles Eve's types at this pin compiles the flat
+   chunk with them: a probe requiring only `eve.deftype` composes 49 files, 785 KB of Eve
+   (`tables/compose-chain-pin.md`).
+2. **The two sister types are generated only where a host's `eve.types` adapter has `flat-type`**
+   (`src/eve/deftype_proto/emission.cljc:102-111`: `(when-let [st (resolve 'eve.types/flat-type)] (st ctx))`; "a host
+   whose eve.types has no flat-type realizes no class … the type registers its layout alone"). At the pin two adapters
+   have it: `adapters/types/jvm/src/eve/types.clj:81-87` and `adapters/types/js/src/eve/types_js.cljc`. **VS's adapter,
+   `adapters/types/vs/src/eve/types.vs`, has none — it is byte-identical to the public release's** (§1.2). So even with
+   everything else working, an `eve/deftype` on VS would register a layout and get no flat class.
+3. **The flat handles are JVM classes on the branch VS reads.** `eve.flat.chunk`'s handle constructors are stubbed
+   off by name on `:jank`, `:bb` and `:glj` ("eve.flat handles are not available on this host yet",
+   `chunk.cljc:2331-2432`); VS has no feature of its own, reads `:clj` (`src/vs/reader.vs:1602-1617`,
+   `docs/semantics.md:85-91`), and so meets the JVM's realisation: `definterface`, `deftype`s over
+   `clojure.lang.{Counted, Indexed, ILookup, Seqable, IHashEq, IObj, Associative, IReduce, …}`, and two `proxy`s of
+   `clojure.lang.APersistentMap` / `APersistentSet`, written by two macros (`defseqhandle`, `defmapproxy`). Eve's own
+   VS doc says what VS does with such a type: "VS's core never reaches a type's interfaces … `count` and `seq`
+   refuse, `get` answers nil, `=` is identity" (`doc/hosts/valuescript.md:60`, measured Oct 19; re-measured below).
+4. **The network wire moved a generation.** `eve.net.snapshot` at the pin writes VERSION 3 references to *trunk
+   images* (`eve.codec/value->eve-bytes` of the whole collection) and refuses a v2 reference
+   (`apps/network-atoms/src/eve/net/snapshot.cljc:3-17,24,79-82`: ":legacy-band-root"); the public release's writes
+   v2 references to `eve.net.codec` band roots. `vs.net.remote-atom` is written against v2 ("every block
+   eve.net.codec's image … level by level (the keys an image names: eve.net.codec/child-keys)",
+   `src/vs/net/remote_atom.vs:20-27`). Every name VS calls still exists at the pin (`snapshot`, `value-of`,
+   `ref-keys`, `ref?`, `entries`, `MAGIC`; `band-of`, `child-keys`, `map-of-bands`; `read-u32le`, `unhex` — checked by
+   name), but what `:blocks` holds changed, and `eve.net.snapshot` now requires `eve.codec` and `eve.host`.
+5. **Eve's macro surface on the branch VS reads: 33 `defmacro` forms in 13 files** under `src/` and the `:vs` row
+   (`tools/cljsel.py` selection, then a count): `eve.thread` 8, `eve.host` (VS adapter) 4 — one of which writes about
+   55 more —, `eve.alpha` 4, `eve.deftype` 3, `eve.deftype-proto.macros` 3, `eve.flat.chunk` 2, `eve.stm` 2,
+   `eve.type` 2, and one each in `eve.core`, `eve.flat.stream`, `eve.guard`, `eve.protocol`, `eve.record`.
+6. **Eve's own VS seat lost three of its test namespaces' root.** `test/eve/runner/vs_main.vs` (identical in both
+   trees) requires `eve.net.wire-test`, `eve.net.remote-atom-test`, `eve.net.broker-test`; at the pin those files
+   are under `apps/network-atoms/test/eve/net/`, and `bb.edn:77` composes `test:vs`'s roots as
+   `(roots :vs "adapters/slab-io/test" "test")` — the bb and nbb tasks carry `"apps/network-atoms/test"`
+   (`bb.edn:40,43,55,60`), `test:vs` does not.
+
 ## 2. `toolchain/eve-kernel` and `VS_EVE_ROOT`
 
 ### 2.1 What was read
@@ -128,7 +170,19 @@ At the pin the row opens with `apps/network-atoms/src` — where `eve.net.codec`
 now live. The old regex drops that root. With `E` pointed at the pin by any means short of exporting `VS_EVE_ROOT`,
 a set that needs `eve.net.codec` (the codec set) would not find it under the pin's roots and would fall through to
 the launcher's own default Eve tree — **the public `eve.net.codec` compiled into a module otherwise made from the
-pin: two Eve trees in one kernel module, silently.** (Measured form of this claim: PENDING `logs/equiv-pin.log`.)
+pin: two Eve trees in one kernel module, silently.**
+
+**Measured** (`tools/equiv.sh /home/user/eve-0932-pin`, `logs/equiv-pin.log`, 1:52–2:00 AM ET — the roots as the
+script computed them before the edit, launcher's Eve root at its default, against the roots after it):
+
+| set | prelude with the OLD roots, aimed at the pin | prelude with the edit | reading |
+|---|---|---|---|
+| shipped | `vs1-prelude-220801297` | the same | the same bytes as the PUBLIC tree's (§2.3): the four Eve files it composes are identical in both trees |
+| xxh3 | `vs1-prelude-540811741` | the same | the same bytes as the public tree's (`eve.net.xxh3` moved root, unchanged) |
+| codec | `vs1-prelude-866387047` — **the public tree's prelude, byte for byte** | `vs1-prelude-978616920` (313,835 B, 17 pieces from the pin) | the old script aimed at the pin composes the PUBLIC `eve.net.codec` |
+| coll | `vs1-prelude-828986745` | the same | 115 pieces, 1,375,456 B, 53 from the pin (public: 98 pieces, 1,073,449 B) |
+| atom | `vs1-prelude-4093812457` | the same | 127 pieces, 1,589,346 B, 65 from the pin (public: 111 pieces, 1,260,446 B) |
+| types | see the log | | |
 
 ### 2.3 The edit (banked with these notes)
 
