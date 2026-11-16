@@ -167,3 +167,57 @@ Battery resume (after the errexit fix), all on pair 9:
 The rest is in battery9-resume.log.
 
 Timing caveat: load1 stayed 8–12 from other agents' jobs (rustc, bb, javac, w-9002) all evening. No calm window existed, so every pair-9 bar number is best-of-11 under that load, NOT a calm final.
+
+## VALUESCRIPT PORT (2026-11-15, 8:13 PM ET instruction from John: "rebase on to vs in the valuescript repo")
+
+Branch `grok/1brc-fold-fix` on github.com/johnmn3/valuescript, cut from `release/vs` e62199fceb. From here on, new
+work commits here; atom.broker `claude/upbeat-fermi-4xc6x4` only gets a pointer note.
+
+**How release/vs relates to atom.broker `vs/`.** No shared history and not a subtree split. release/vs has 4 commits;
+its root 040cea4ba5 is a squashed seed ("vs/ tree from atom.broker release/vs (main 163cb656cf)"; 163cb656cf can't be
+fetched from atom.broker). Matched by content: atom.broker **e000a1ff89** (2026-11-03 19:33 UTC) has a `vs/` tree
+byte-identical to release/vs except README.md, repl/repl.vs and scripts/vs-wasm-leg, which are release/vs's own 3
+later commits (Lane O shell parity, the vs-wasm-leg self-test, README pins). So release/vs is atom.broker main from
+about Nov 3 plus Lane O. It is OLDER than 1669cc96c8 in every compiler file (453 atom.broker commits touch vs/ between
+them), so release/vs contains NONE of: the 1brc c-speed Units, pscr, file-range/line-range, deferred text, tuples,
+or the 6K tally fix. Raw tree diff 1669cc96c8:vs ↔ release/vs is 34,879 files, mostly records/ and bench/.
+
+**Commits (in order).**
+| commit | what |
+|---|---|
+| 6ef1d7ca0 | 3-way merge, base e000a1ff89:vs, ours 1669cc96c8:vs, theirs release/vs. `git merge-tree`: **0 conflicts**. Result = 1669cc96c8:vs + release/vs's 3-file delta. One parent (release/vs); atom.broker history is referenced, not imported. |
+| b234a6fac | pair-6 pinned sources (atom.broker repro-pair6 f3f0cc43 over bd1b0d16: 26 files, +5567/-498). Every src/test file is byte-equal to its pair-6 MANIFEST pin. tally.vs is at its pair-6 pin 2ad66d2a. |
+| 295696495 | `repro-pair6`: 6K TALLYFIX (tally.vs tl_zp_drain i32.eq→i32.ne, sha 827fe7eb; kernel b8e2bf4c) |
+| 928815d40 | specs/fold-fix from atom.broker 986cbe5040 (385 files, 18 MB). 105 banked binaries are listed in BANKED.sha256 (sha256, size, atom.broker path) and not copied. |
+| cf86b48c1 | HINTS (macros + analyzer) |
+| b39753ccd | ROW v2 + DEFER (race lane, with pair 9's scope-free helpers and the quoted-param fix) |
+| eb0845fc8 | FRTEST (file_range_test rows) |
+| 5869f35f1 | LOOPCALL (jit_wasm + wasm/backend) |
+| 0c4c25731 | DEFECTS (3 tests) |
+| 1ec14685e | D2SEMI |
+| 6af55e748 | PSCRFIX |
+| 5c7edd5af | CTIME (scripts/vs-wasm-leg, on the MERGED script) |
+| 6d32d3e97 | SCAN (program_runtime) |
+| 43e381d60 | W12 roster row (core_vars) |
+
+Every applier ran unmodified in pair 9's ride order. **Every anchor hit; no anchor needed fixing.** That's expected:
+release/vs touches no compiler source, so every applier target is byte-equal to atom.broker's. **Identity proof:**
+after the 12 fragment commits, every file under src/ and test/ is byte-equal to the landed pair-9 tree (w6k/tree/vs,
+diff -rq). The only source that differs is scripts/vs-wasm-leg, which carries release/vs's Lane O change plus our
+CTIME. FRRANGE is off, SLURP/LITERAL/ROW v1 aren't applied, and S2ALLSITES is superseded by ROWDEFER item 4, all as
+in pair 9.
+
+**Conflicts, all at the source.**
+1. scripts/vs-wasm-leg is the only file both lines touched (release/vs Lane O +234/-39; atom.broker's later edits;
+   pair 6's 8 lines; CTIME's 5). merge-tree auto-merged it, and the pair-6 patch and CTIME applied cleanly on top.
+   `bash -n` passes. To confirm in the battery: the ctime-v4 consumer runs through this launcher.
+2. A driver restore-list gap (a producer bug, fixed): pair 9's pin restore didn't reset test/vs/file_range_test.vs,
+   which FRTEST rewrites. pair9v restores it too.
+
+**Driver rework (layout, not logic).** The valuescript root is the old `vs/` dir. `pair9/pair9v-delta-linux.sh` is
+pair9-delta-linux.sh with (a) a `vs -> .` symlink in the build clone (git-excluded), so every `$T/vs`, `vs/bin/vs`
+and `base-tree/vs` path still resolves; (b) every path handed to git prefixed with `$VSP` (empty here); (c) W =
+/workspace/jobs/vol/1brc/wvs, BR = grok/1brc-fold-fix; (d) the file_range_test restore. `pair9/setup-wvs.sh` builds
+W from the box's pair-6K assets (read-only links to link/ and pair6k/, a copy of the pair-6 records, and the repro
+run's repriced prices.tsv). The pair binaries and records tracked in the tree are left at 1669cc96c8's, as on
+atom.broker: landed pairs are banked under the work dir and referenced by sha, not committed.
