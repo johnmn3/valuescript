@@ -5,10 +5,12 @@
 #   1. eve.host's `defcore` (a macro whose expansion is a `do` of defmacros) spelled out as its expansion: a
 #      macro-written defmacro, once used, spins the compile.
 #   2. `cons` in those macro bodies written `list*` / `concat`: cons in a loaded macro body spins.
-#   3. <out-dir>/vs-shadow/java/lang/{Double,Float}.vs — VS's own, less `(defmacro def-nan …)` `(def-nan)`: the session
-#      compile prints an expansion and reads it back, so the symbol NaN the macro exists to hide from the reader is
-#      read as the number and the image traps. Read ahead of <vsroot>/src through VS_CLJ_ROOTS=<out-dir>/vs-shadow.
-#      Double/NaN and Float/NaN are then undefined; Eve names neither.
+#   3. <out-dir>/vs-src — a copy of <vsroot>/src (less vs/kernel) whose java/lang/{Double,Float}.vs lack
+#      `(defmacro def-nan …)` `(def-nan)`: the session compile prints an expansion and reads it back, so the symbol NaN
+#      the macro exists to hide from the reader is read as the number and the image traps (MEASURED: 480 s into a
+#      program requiring eve.flat.chunk). THE JAVA PRELUDE reads its class tree from VS_JAVA_SRC=<out-dir>/vs-src
+#      (VS_CLJ_ROOTS does not reach it: MEASURED, the same trap). Double/NaN and Float/NaN are then undefined; Eve
+#      names neither.
 set -euo pipefail
 VS="$(cd "$(dirname "$0")/../.." && pwd)"; O="$1"
 rm -rf "$O"; cp -r "$VS/vendor/eve" "$O"
@@ -31,7 +33,7 @@ s = s.replace("(list 'try (cons 'do body)", "(list 'try (list* 'do body)")
 assert '(defcore)' not in s and "(cons '" not in s
 open(p, 'w').write(s)
 PY
-mkdir -p "$O/vs-shadow/java/lang"
-for f in Double Float; do grep -v '^(defmacro def-nan \|^(def-nan)$' "$VS/src/java/lang/$f.vs" > "$O/vs-shadow/java/lang/$f.vs"; done
-! grep -q 'def-nan)' "$O/vs-shadow/java/lang/Double.vs" "$O/vs-shadow/java/lang/Float.vs"
-echo "eve-vehicle: $O (VS_EVE_ROOT=$O VS_CLJ_ROOTS=$O/vs-shadow)"
+mkdir -p "$O/vs-src"; tar -C "$VS/src" --exclude=./vs/kernel -cf - . | tar -C "$O/vs-src" -xf -
+for f in Double Float; do grep -v '^(defmacro def-nan \|^(def-nan)$' "$VS/src/java/lang/$f.vs" > "$O/vs-src/java/lang/$f.vs"; done
+! grep -q 'def-nan)' "$O/vs-src/java/lang/Double.vs" "$O/vs-src/java/lang/Float.vs"
+echo "eve-vehicle: $O (VS_EVE_ROOT=$O VS_JAVA_SRC=$O/vs-src)"
