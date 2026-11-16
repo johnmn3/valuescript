@@ -21724,6 +21724,13 @@
      (wasm/defn- pcompare [a b]
        (wasm/let [ca 0 cb 0 n 0 m 0 i 0 c 0]
          (wasm/when (wasm/= a b) (wasm/return 0))
+         ;; PAIR10-KERNEL short-string fast path: two string LEAVES (the leaf cid: no symbol marker, keyword or rope)
+         ;; compare their bytes in place — $cmp_class's chain and $str_flat skipped
+         (wasm/when (wasm/bit-and (wasm/>u a 65535) (wasm/>u b 65535))
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i64-load a) (wasm/i64-const "-7523094288207667918"))
+                                    (wasm/= (wasm/i64-load b) (wasm/i64-const "-7523094288207667918")))
+             (wasm/when (wasm/bit-and (wasm/zero? (is_sym_marker a)) (wasm/zero? (is_sym_marker b)))
+               (wasm/return (bytes_cmp (wasm/+ a 24) (kernel/string_length a) (wasm/+ b 24) (kernel/string_length b))))))
          (wasm/set! ca (cmp_class a))
          (wasm/set! cb (cmp_class b))
          (wasm/when (wasm/zero? ca) (wasm/return (wasm/select 0 -1 (wasm/zero? cb))))
@@ -27691,6 +27698,9 @@
          0))
      (wasm/defn- pstr1 [x]
        (wasm/when (nilp x) (wasm/return (mklit 0 0 0)))
+       ;; PAIR10-KERNEL: an INT32 box its digits at once ($num_leaf), not through $cv_prstr's generic print (3.6 us)
+       (wasm/when (wasm/>u x 65535)
+         (wasm/when (wasm/= (wasm/i32-load x) -791621423) (wasm/return (num_leaf x))))
        ;; a BIGINT 'bign' block: its canonical decimal text (JS's String(big) — no `N`), which transpile.vs
        ;; parse-literal / emit :const render into `(i64.const …)`
        (wasm/when (wasm/>u x 65535)
