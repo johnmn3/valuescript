@@ -225,7 +225,7 @@ longer runs — against either Eve tree.**
 
 | set | Eve tree | verdict | wall | first refusal |
 |---|---|---|---:|---|
-| shipped | public `4a92129` | **FATAL** (rc 1) | 71 s | `X 2 0 1649 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded none` |
+| shipped | public `4a92129` | **FATAL** (rc 1) | 71 s | `X 2 0 1649 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded n` (the compiler cuts an `X` row at 211 bytes: the sentence ends "loaded none") |
 | shipped | pin `67fbb79` | **FATAL** (rc 1) | 29 s | the same row, the same page count |
 
 (`logs/ek-pub-shipped.log` 1:44:56–1:46:07 AM ET; `logs/ek-pin-shipped.log` 1:47:04–1:47:33 AM ET; VS tree
@@ -288,7 +288,17 @@ longer runs — against either Eve tree.**
   link reproduced the `:direct` builder; making one is a `byform-link`, excluded from this round). Not re-run on a
   `:redef` image — an open item.
 
-The other five sets: PENDING (queued).
+**Every set, both trees** (the log of each run is `logs/ek-<tree>-<set>.log`; filled as the batch drains):
+
+<!--GEN:ek-->
+| set | committed module | Eve tree | verdict | wall | what it printed |
+|---|---|---|---|---:|---|
+| shipped | `src/vs/kernel/wasm/eve_hamt_util.vs` (642,522 B) | `4a92129` | **FATAL** (rc 1) | 71 s | `EVE-KERNEL: FATAL shipped: compile pair: X 2 0 1649 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded n` |
+| shipped | `src/vs/kernel/wasm/eve_hamt_util.vs` (642,522 B) | `67fbb79bf` | **FATAL** (rc 1) | 29 s | `EVE-KERNEL: FATAL shipped: compile pair: X 2 0 1649 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded n` |
+| xxh3 | `test-kernels/xxh3/…/eve_net.vs` (262,669 B) | pub | (no result yet) | | |
+| xxh3 | `test-kernels/xxh3/…/eve_net.vs` (262,669 B) | pin | (no result yet) | | |
+| codec | `test-kernels/codec/…/eve_codec.vs` (466,091 B) | pub | (no result yet) | | |
+<!--/GEN:ek-->
 
 ## 3. VS tests that need Eve roots
 
@@ -310,7 +320,21 @@ the Eve tree; there is no `libs/` beside this checkout.) None of the fifteen is 
 `net_snapshot_test` and `net_graft_test` compose no Eve namespace (`vs.net.eve-wire`, `vs.net.snapshot` and
 `vs.net.graft` are VS's own).
 
-### 3.2 The pass / fail table — PENDING
+### 3.2 The pass / fail table
+
+`tools/eve-tests-run.sh <label> <eve-root>`: the shipped CLI's own test verb over the fifteen files,
+`VS_EVE_ROOT` at each tree, each file's compile and run bounded at 600 s (the verb's default is 60 s), run from a
+scratch directory holding a copy of `test/vs/fixtures` (the tests read fixtures by a path relative to the working
+directory). The verb's own verdict lines:
+
+<!--GEN:tests-->
+```
+tests-pub: NOT RUN
+tests-pin: NOT RUN
+tests-shim-pub: NOT RUN
+tests-shim-pin: NOT RUN
+```
+<!--/GEN:tests-->
 
 ### 3.3 The eve-kernel test sets' own checks
 
@@ -321,8 +345,14 @@ the Eve tree; there is no `libs/` beside this checkout.) None of the fifteen is 
 So for the one Eve namespace that ships inside the kernel, "the same code on the inside" holds by execution: the
 kernel's copy answers as Eve's reference host answered. It does not depend on the Eve tree (no Eve file is read).
 
-The rest — the JVM answers re-derived from each Eve tree, `run-values`, `run-colls`, and why `run-xxh3` / `run-codec`
-cannot run in this round — PENDING.
+The rest (`tools/ek-tests.sh`): the JVM answers re-derived from each Eve tree and compared with the committed
+`.expected` files, the test kernels `run-xxh3` / `run-codec` need, `run-values` and `run-colls`:
+
+<!--GEN:ek-tests-->
+```
+NOT RUN
+```
+<!--/GEN:ek-tests-->
 
 ## 4. Eve's own VS seat (`bb test:vs`) at the pin
 
@@ -339,7 +369,20 @@ unset, they would be the public tree beside the VS tree). babashka 1.13.229, was
 `eve.net.*-test` namespaces whose files moved to `apps/network-atoms/test/`, and `bb.edn:77` does not give the VS seat
 that root. An Eve-side defect of the release branch, one line.
 
-The diagnostic run past it (the missing root handed to the launcher as `VS_LIB_ROOTS`) and the public tree's run: PENDING.
+The diagnostic run past it (the missing root handed to the launcher as `VS_LIB_ROOTS`; the task's own roots
+untouched) and the public release's run, as printed:
+
+<!--GEN:seat-->
+```
+--- bbvs-pin
+    BB-TEST-VS label=pin source=/home/user/eve-0932-pin (67fbb79bf) copy=<scratch>/eve-pin/bbvs-pin-1794812489/eve vs=/home/user/valuescript/bin/vs (36d296eed) bb=babashka v1.13.229 wasmtime=wasmtime 45.0.1 (83166ba31 2026-06-05)
+    X 2 0 0 Could not locate eve/net/wire_test.vs, eve/net/wire_test.clj, eve/net/wire_test.cljc or eve/net/wire_test.cljs on the library roots: no source for namespace eve.net.wire-test (required by vs_main.vs)
+    Error while executing task: test:vs
+    BB-TEST-VS rc=75 wall=35s wasm=none
+bbvs-pin-diag: NOT RUN
+bbvs-pub: NOT RUN
+```
+<!--/GEN:seat-->
 
 ## 5. Flat on VS, per namespace
 
@@ -380,7 +423,39 @@ type's interfaces", `doc/hosts/valuescript.md:60`) — which is why Eve's VS typ
 onto `eve.core`'s protocols, and why Eve code on VS calls `eve.core`'s functions. A *user's* `(:score row)` on a
 delivered flat value is `clojure.core`'s.
 
-### 5.2 The require probes — PENDING (table below is filled as the queue drains)
+### 5.2 The require probes
+
+One row a namespace: the one-line program, `VS_EVE_ROOT` at the pin, the shipped CLI as it is. "wall" is indicative
+only (up to three probes shared the box under one lock hold). The refusal sentence, the same in every refused row and
+cut by the compiler at 211 bytes, is: `… is not loaded — a user macro expands only through its own fn, loaded into the
+running compiler (THE SESSION; the CLI's session compile); this compile loaded none`.
+
+<!--GEN:probes-->
+| namespace | compiles? | wall s | first refusal, as printed | class | the run |
+|---|---|---:|---|---|---|
+| `eve.flat` | **yes** (1,218,162 B) | 5 | — | — | rc 0: `LOADED eve.flat` |
+| `eve.flat.source` | **yes** (1,351,843 B) | 7 | — | — | rc 0: `LOADED eve.flat.source` |
+| `eve.flat.sio` | **no** (rc 75) | 113 | `X 2 0 2049 macroexpand: the macro eve.host/defcore is not loaded — …` | macro — Eve's VS adapter `eve.host` | — |
+| `eve.flat.contract` | **yes** (1,333,102 B) | 10 | — | — | rc 0: `LOADED eve.flat.contract` |
+| `eve.flat.image` | NOT RUN | | | | |
+| `eve.flat.chunk` | **no** (rc 75) | 145 | `X 2 0 2321 macroexpand: the macro java.lang.Double/def-nan is not loaded — …` | macro — VS's own `java/lang/Double.vs` | — |
+| `eve.flat.check` | **no** (rc 75) | 77 | `X 2 0 1713 macroexpand: the macro eve.host/defcore is not loaded — …` | macro — Eve's VS adapter `eve.host` | — |
+| `eve.flat.build` | NOT RUN | | | | |
+| `eve.flat.place` | **no** (rc 75) | 148 | `X 2 0 2209 macroexpand: the macro java.lang.Double/def-nan is not loaded — …` | macro — VS's own `java/lang/Double.vs` | — |
+| `eve.flat.freeze` | NOT RUN | | | | |
+| `eve.flat.sister` | **no** (rc 75) | 207 | `X 2 0 2497 macroexpand: the macro java.lang.Double/def-nan is not loaded — …` | macro — VS's own `java/lang/Double.vs` | — |
+| `eve.flat.column` | **no** (rc 75) | 71 | `X 2 0 2097 macroexpand: the macro java.lang.Double/def-nan is not loaded — …` | macro — VS's own `java/lang/Double.vs` | — |
+| `eve.flat.container` | **no** (rc 75) | 59 | `X 2 0 1889 macroexpand: the macro eve.host/defcore is not loaded — …` | macro — Eve's VS adapter `eve.host` | — |
+| `eve.flat.io` | **no** (rc 75) | 174 | `X 2 0 2433 macroexpand: the macro java.lang.Double/def-nan is not loaded — …` | macro — VS's own `java/lang/Double.vs` | — |
+| `eve.flat.stream` | NOT RUN | | | | |
+| `eve.flat.transfer` | NOT RUN | | | | |
+| `eve.flat.transit` | NOT RUN | | | | |
+| `eve.deftype` | NOT RUN | | | | |
+| `eve.dataset` | NOT RUN | | | | |
+| `eve.array` | NOT RUN | | | | |
+| `eve.host` | **no** (rc 75) | 14 | `X 2 0 1505 macroexpand: the macro eve.host/defcore is not loaded — …` | macro — Eve's VS adapter `eve.host` | — |
+| `eve.hamt-util` | **no** (rc 75) | 34 | `X 2 0 1649 macroexpand: the macro eve.host/defcore is not loaded — …` | macro — Eve's VS adapter `eve.host` | — |
+<!--/GEN:probes-->
 
 ### 5.3 What stands behind the first refusal (read — the compiler stops at the first, so the rest is counted)
 
@@ -422,6 +497,49 @@ JVM's side.
   callee java.lang.System/arraycopy`, a `RUN-TRIP` at the call that `(catch Throwable …)` does not catch —
   `spikes/cost-model/NOTES.md` §9). Re-measured below with the rest of the statics.
 - The whole vocabulary, per file: `tables/flat-jvm-census.md`.
+
+### 5.4 The JVM vocabulary, measured — one small program a kind, no Eve namespace required (`probes/jvm/`)
+
+<!--GEN:jvm-->
+```
+--- j-handle.log: compile rc 0 (12 s, 2,515,213 B); unresolved: none; run rc 0
+    HANDLE (.count r) direct method -> 3
+    HANDLE (count r) -> THREW count not supported on this type: Row
+    HANDLE (nth r 1) -> 6
+    HANDLE (get r :first) -> nil
+    HANDLE (:first r) -> nil
+    HANDLE (seq r) -> THREW Don't know how to create ISeq from: jvmprobe.handle.Row
+    HANDLE (first r) -> nil
+    HANDLE (reduce + 0 r) -> THREW Don't know how to create ISeq from: object
+    HANDLE (= r r2) -> false
+    HANDLE (hash r) -> 42
+    HANDLE (str r) -> "Row!"
+    HANDLE (counted? r) -> false
+    HANDLE (instance? clojure.lang.Counted r) -> true
+    HANDLE probe: reached the end
+```
+<!--/GEN:jvm-->
+
+### 5.5 The tiny uses, the one eve-deftype type, VS's own Eve-composing namespaces, and what lies behind the refusal
+
+`u-*`: the tiny uses (`probes/use-*.vs`) and the ONE eve-deftype type — the eve-kernel `types` set's own probe
+(`test-kernels/types/cljc/eve_kernel_test/types.cljc`: `(eve-deftype Apple [^:int32 n label] IFruit …)`) called from a
+program, and the same type defined in the program. `v-*`: a one-line require of each VS namespace that composes Eve,
+at each tree. `s-*`: the same require probes with `probes/shim-eve-host` read before Eve's roots — a measurement
+stand-in for `eve.host` (functions where Eve's adapter writes macros), to see what stands BEHIND the first refusal;
+it proves nothing about Eve's adapter. `c-*`: the session posture's controls.
+
+<!--GEN:uses-->
+```
+--- u-source.log: use-source [use, eve 67fbb79bf] compile rc 0 (7 s, 1,420,525 B); unresolved: none; run rc 0
+    USE -field :score -> 1.5
+    USE -field-map -> {:id 7, :score 1.5}
+    USE -source-bytes length -> 4
+    USE satisfies? -> false
+--- c-session-nomacro.log: session-nomacro [session, eve 67fbb79bf] compile rc 0 (2 s, 1,194,204 B); unresolved: none; run rc 0
+    no macro 42
+```
+<!--/GEN:uses-->
 
 ## 6. The answer to "all of the new flat stuff will automatically be in there, because eve is in there. Right?"
 
@@ -513,3 +631,23 @@ record is the README row. Three things follow.
 4. **The README's Dependencies row** should then say what the manifest says — the atom.broker repository, the release
    branch, the commit — in place of `SeniorCareMarket/eve` `4a92129`, and drop "consumed as git deps": the launcher
    resolves no git dependency for Eve (*read*, `eve_vs_roots`), it reads a directory. Not edited here.
+
+## 7. Tools, probes and logs beside this file
+
+| path | what it is |
+|---|---|
+| `tools/evediff.py`, `tools/nsdiff.py` | §1: the file and namespace diff of two Eve trees over `src/` and the `:vs` row's roots |
+| `tools/cljsel.py` | the text VS's reader keeps of a `.cljc` file (first of `:clj` / `:default`), and a JVM-vocabulary census of it |
+| `tools/chain.py`, `tools/behind.py`, `tools/eve-tests.py` | static walks: what a require composes; what stands behind a first refusal; which VS tests compose Eve |
+| `tools/equiv.sh` | §2: the launcher's composed prelude for each eve-kernel set, before and after the `VS_EVE_ROOT` edit |
+| `tools/ek-check.sh`, `tools/ek-tests.sh` | §2.4, §3.3: one `eve-kernel --check --set`; the eve-kernel test sets' own checks |
+| `tools/flat-probe.sh` | §5: one probe program compiled by the shipped CLI and run (posture, roots and Eve tree by environment) |
+| `tools/eve-tests-run.sh`, `tools/bb-test-vs.sh` | §3.2, §4: the Eve-composing VS tests; Eve's `bb test:vs` in a copy of a tree |
+| `tools/runall.sh`, `tools/runall-driver.sh` | every measurement by batch — one lock hold a batch, restartable; `queue*.sh` are the first, serial drivers they replaced (kept for the record: a background job on this box stops at 30 minutes unless given a longer limit) |
+| `tools/collect.py`, `tools/assemble.py`, `tools/ek-table.py`, `tools/finalize.py` | logs → the tables of this file |
+| `tools/eve-roots-digest.py`, `tools/eve-pin-check.py` | §6.3: the digest of what VS reads of an Eve tree; the proposed check against a manifest |
+| `probes/use-*.vs`, `probes/jvm/*.vs` | the tiny uses and the JVM-vocabulary programs |
+| `probes/shim-eve-host/` | a MEASUREMENT stand-in for `eve.host` (functions where Eve's adapter writes macros) — §5.7; never to be shipped or vendored |
+| `proposed/eve-pin.edn`, `proposed/README-dependencies-row.md` | §6.3: the proposed manifest and README row (nothing reads them) |
+| `tables/` | the full listings behind §1 and §5.3 |
+| `logs/` | every log named above, trimmed of per-form rows; scratch originals under `/tmp/claude-0/-home-user/ea8fc796-f5aa-5712-9a6c-5cecab4dd24f/scratchpad/eve-pin/` |

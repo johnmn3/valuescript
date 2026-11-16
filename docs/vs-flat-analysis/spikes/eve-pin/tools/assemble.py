@@ -9,9 +9,9 @@ order = ['eve.flat', 'eve.flat.source', 'eve.flat.sio', 'eve.flat.contract', 'ev
          'eve.host', 'eve.hamt-util']
 def klass(first):
     if 'eve.host/defcore is not loaded' in first:
-        return "a user macro — Eve's VS core adapter (`adapters/core/vs/src/eve/host.vs:24-45`) writes `eve.host` with one; the shipped CLI expands none"
+        return "macro — Eve's VS adapter `eve.host`"
     if 'java.lang.Double/def-nan' in first or 'java.lang.Float/def-nan' in first:
-        return "a user macro in VS's OWN class file (`src/java/lang/Double.vs:23-24`, composed because the namespace names `Double` / `Float`)"
+        return "macro — VS's own `java/lang/Double.vs`"
     m = re.search(r'the macro (\S+) is not loaded', first)
     if m: return f"a user macro (`{m.group(1)}`); the shipped CLI expands none"
     if 'Could not locate' in first: return 'a namespace no root holds'
@@ -29,6 +29,8 @@ for ns in order:
     rc, wall, wasm = m.groups()
     xr = re.search(r'^\s+(?:\d+:)?(X \d+ .*|V \d+ 0 .*|.*image trapped.*)$', t, re.M)
     first = xr.group(1).strip() if (xr and rc != '0') else ''
+    # the refusal's sentence after the macro's name is the same in every row: printed once under the table
+    first = re.sub(r'( is not loaded) — a user macro expands only through its own fn.*$', r'\1 — …', first)
     nu = re.search(r'unresolved-callee=(\d+)', t); nu = nu.group(1) if nu else '0'
     un = re.findall(r'^\s+\d+ unresolved callee (\S+)', t, re.M)
     run = re.search(r'RUN rc=(\d+)', t)
