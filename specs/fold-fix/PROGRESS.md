@@ -366,3 +366,15 @@ VS_MESH_NO_CACHE / VS_MESH_NO_CWASM.
 **Lever 2 parked (applier written, not built):** `pair11/apply_bootintern.py` — kernel string.vs boot intern batch
 (transient table on the main thread, sealed once and CAS'd at eve_hold_reset). Kernel-only (10c recipe: kernel-rebuild +
 relink). Expected ~half of boot. Next after format per parent 12:26 AM.
+
+## 2026-11-16 1:20 AM ET — PAIR 11 LANDED (BOOTINTERN kernel + precompiled-module host)
+Pair 11 = pair 10c + BOOTINTERN (kernel-only; 10c recipe; ~13 min build): builder 0197a58f, core 3830fb52, kernel 533eb891,
+runtime 7173432c. Land speed gate 5.46 vs 5.47 s, ratio 1.00 PASS. Published under specs/fold-fix/pair11/pair (+MANIFEST).
+Boot (_start→first form, hello 4w) 26 → 16 ms. A/B, both on the precompiled host, 10 alternating reps (load1 ~10): hello 4w
+min 83 → 70, vanilla m5 4w 190 → 176, m5 1w 270 → 258. With lever 1, hello 4w 85 → 70 total and m5 4w ~183 → ~176-169.
+Hashes: m5 3499125e (= cfast) 10/10 at 4w (race check), v500k 24d904a0 = cfast at 1w/4w, idiomatic_fold name-sorted
+2aea9fb2 = cfast name-sorted. Battery 19/26 (10c 18/26): file_range rows 1-13 now 38/0 (was 37/1, the stamp row; it may be
+timing-dependent: watch it), every other row unchanged. Ladder v500k 1w 386 → 310 ns/row (loaded box, not a bar).
+Format, next: per-op cost is allocation + the tally scope (r.sc toss) at ~1-1.4 us per block (str of 2 texts 1.4 us,
+8-elt vector literal 3.3 us, entry string 14.6 us). A single-allocation str-N (one leaf for N parts) is the format-local
+lever (~9 ms est. of 24); it needs core.vs (scoped mint) + a program_runtime leg (SCAN-style re-encode).
