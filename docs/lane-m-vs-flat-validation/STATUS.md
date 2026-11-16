@@ -29,3 +29,15 @@ Earlier work, and its standing under this mission (branch claude/awesome-sagan-r
 
 Current probe: none. Next step: the operator's ruling — land lane-m/vendoring-auto on release/vs (or name it as this
 lane's base); then step 0 again, then small probes.
+
+## 2026-11-16 1:10 PM ET — step 0 re-checked: still not on release/vs; a landing candidate has appeared
+
+Verdict so far: NONE. Still stopped at step 0.
+- origin release/vs tip = 5815b56d (unchanged): deps.edn `{:paths []}`, no scripts/vendor.py, retired vendor/eve + vendor-eve present.
+- NEW: origin temp/vendoring-landing-vs — five vendoring commits directly on top of release/vs 5815b56d; its head moved
+  while I read it (ls-remote 7593df3e0, then fetch 0397d5618), so it is being pushed now. At 0397d5618: deps.edn declares
+  eve/eve fcfe141f + cohost/cohost f0961074; scripts/vendor.py present; .gitignore has /eve/. It STILL carries the
+  retired vendor/eve and scripts/vendor-eve. It does not carry blocker 1's fix.
+- lane-m/vendoring-auto @ 5fd95d615 unchanged (same declaration, no vendor/eve).
+Current probe: none. Next step: when release/vs carries the landing (or the operator names a base), re-cut this lane
+from it, run the one resolve, verify eve/ clean, then small probes.
