@@ -97,3 +97,29 @@ The lane is no longer analysis-only. The operator's 18 points, as work:
 - Box: 4 cores, 15 GB RAM. Build prices (toolchain/prices.tsv): kernel-rebuild 1,236 s, link 347 s, land 435 s, probe pair 360 s.
 - Helpers for this phase (outside the repos): `/home/user/lane-tools/bench.sh` (one exclusive lock for timing runs and heavy
   builds), `/home/user/lane-tools/bank.sh` (serialized add + commit + push of named paths).
+- Nov 15, 11:40 PM – Nov 16, 12:05 AM ET — operator messages received mid-work, each applied:
+  - TeaVM lives on atom.broker `lane-m/teavm-u-repl-j6`, `lane-m/teavm-c1-j6`, `lane-m/teavm-c10-j6` (fetched: tips Nov 15
+    11:25–11:29 PM ET; the tree is `multi-bodied/teavm/` — the TeaVM fork, its class library, conformance benches) and cohost
+    `main` (`src/cohost/hosts/teavm.clj`: "stock Clojure 1.12 compiled to WasmGC by the campaign's TeaVM fork, running as a
+    cohost sister … VS is the primary at all times"). CORRECTION to phase 1: the brief's TeaVM and cohost statements are TRUE on
+    those branches; phase 1 only read valuescript `main`, where TeaVM is three comment lines.
+  - A sibling lane fixed five layers of JVM-only shapes in portable flat code (release tip commit `aeea95040`); flat HANDLES are
+    stubbed off on jank ("not available on this host yet"). Carried into the Eve-on-VS measurement.
+  - "VS work belongs in the valuescript repo; VS changes merge to its release branch." MEASURED: valuescript `release/vs`
+    (= `main`, `e62199fce`) and atom.broker `main`'s `vs/` hold the same 61,481 file names; exactly 3 files differ in content
+    (README.md, repl/repl.vs, scripts/vs-wasm-leg — valuescript's three post-seed commits). Nothing in atom.broker main's `vs/`
+    is missing from valuescript. This lane has no VS work in atom.broker: its atom.broker branch carries Eve work only.
+- SPLIT-LAYOUT DEFECTS measured on valuescript `release/vs` `e62199fce` (fresh work tree `/home/user/vs-rel`):
+  1. `scripts/check-procedure-current` resolved the repository as the VS tree's parent → `fatal: not a git repository`,
+     `PROCEDURE UNKNOWN`. FIXED (layout read from git): reads `PROCEDURE CURRENT` standalone, nested (run inside atom.broker
+     main's `vs/`) and through a symlinked path.
+  2. `scripts/check-js` — one of the pre-commit hook's three fast gates — FAILED standalone: `js-files=75 violations=51`,
+     every violation in the five directories the rule means to admit (bench 37, term/hosts 8, hosts/cloudflare 3, bin 2,
+     wasm-threads 1), because its rows carry the `vs/` prefix. FIXED the same way: `js-files=75 all admitted -> OK` standalone.
+  3. `toolchain/byform-link`, `byform-land`, `fast-loop`, `speed-gate`, `chain`, `eve-kernel` and the `.vs` link tools
+     (`dropdel.vs`, `corpus.vs`, `manifest.vs`) assume `<repo>/vs/...`. The live 1BRC lane (`grok/1brc-fold-fix`, commit
+     `d29818bbb`, not on `release/vs`) already serves both layouts for byform-land/chain/fast-loop/speed-gate with a
+     `toolchain/git-layout` helper, and builds with the checkout directory NAMED `vs` under a parent. Not duplicated here;
+     this lane's builds use the same convention (`<parent>/vs`).
+- 12:05 AM ET — round A running: seven investigations (cost-model, struct-defect, eve-flat, eve-pin, baselines-1brc, ir-census,
+  flat-heap), two at a time, every timing run behind one lock. Notes land under `docs/vs-flat-analysis/spikes/<id>/`.
