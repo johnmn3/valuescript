@@ -1,0 +1,25 @@
+ab.py 2026-11-15 22:40:39 EST reps=11 load1=0.28 python=3.13.18
+hello    -          1w  old     best   109.1 ms  median   128.5 ms  good 11/11
+hello    -          1w  new     best    56.2 ms  median    65.4 ms  good 11/11
+hello    -          1w  new -S  best    52.3 ms  median    61.9 ms  good 11/11
+hello    -          4w  old     best   124.0 ms  median   138.6 ms  good 11/11
+hello    -          4w  new     best    56.7 ms  median    63.6 ms  good 11/11
+hello    -          4w  new -S  best    58.7 ms  median    66.1 ms  good 11/11
+vanls    v500k.txt  1w  cfast   best    11.9 ms  median    12.7 ms    23.9 ns/row  hash b8bc86228a959bc4
+vanls    v500k.txt  1w  old     best   231.9 ms  median   272.8 ms   463.9 ns/row  good 11/11
+vanls    v500k.txt  1w  new     best   182.3 ms  median   200.0 ms   364.7 ns/row  good 11/11
+vanls    v500k.txt  1w  new -S  best   184.6 ms  median   204.5 ms   369.3 ns/row  good 11/11
+vanls    v500k.txt  4w  cfast   best     9.4 ms  median    11.5 ms    18.7 ns/row  hash b8bc86228a959bc4
+vanls    v500k.txt  4w  old     best   237.9 ms  median   264.2 ms   475.7 ns/row  good 11/11
+vanls    v500k.txt  4w  new     best   170.4 ms  median   191.3 ms   340.7 ns/row  good 11/11
+vanls    v500k.txt  4w  new -S  best   165.8 ms  median   186.3 ms   331.7 ns/row  good 11/11
+vanls    m5.txt     1w  cfast   best    96.8 ms  median   109.7 ms    19.4 ns/row  hash e1037b4a65aad44a
+vanls    m5.txt     1w  old     best   536.1 ms  median   582.6 ms   107.2 ns/row  good 11/11
+vanls    m5.txt     1w  new     best   459.8 ms  median   491.5 ms    92.0 ns/row  good 11/11
+vanls    m5.txt     1w  new -S  best   452.5 ms  median   489.3 ms    90.5 ns/row  good 11/11
+vanls    m5.txt     4w  cfast   best    34.3 ms  median    40.5 ms     6.9 ns/row  hash e1037b4a65aad44a
+vanls    m5.txt     4w  old     best   340.1 ms  median   368.7 ms    68.0 ns/row  good 11/11
+vanls    m5.txt     4w  new     best   298.8 ms  median   314.9 ms    59.8 ns/row  good 11/11
+vanls    m5.txt     4w  new -S  best   286.1 ms  median   304.4 ms    57.2 ns/row  good 11/11
+done load1=0.93
+exit=0
