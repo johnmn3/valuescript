@@ -1,0 +1,6 @@
+(ns f1.main (:require [eve.flat.chunk :as c]))
+(println "flat.chunk loaded")
+(def b (c/pack {:a 1 :b [1 2 3] :c "s"}))
+(println "packed" (alength b))
+(def v (c/open b))
+(println "opened" (get v :a) (count v) (= {:a 1 :b [1 2 3] :c "s"} v))
