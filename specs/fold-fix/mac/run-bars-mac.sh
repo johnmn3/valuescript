@@ -268,8 +268,16 @@ install_pair() {
         git clone --depth 1 --filter=blob:none --sparse --branch "$ART_BRANCH" "$ART_REPO" "$ab" \
           || die "cannot clone $ART_REPO (needed for banked pair 9 wasm; not committed on valuescript)"
       fi
-      git -C "$ab" sparse-checkout init --cone 2>/dev/null || true
-      git -C "$ab" sparse-checkout set specs/fold-fix/pair9/pair specs/fold-fix/pair9/MANIFEST.sha256
+      # Cone-mode sparse-checkout (git 2.25+, default on 2.54) accepts directories
+      # only. Listing MANIFEST.sha256 made 2.54 die: "is not a directory; rerun
+      # with --skip-checks". Checkout the pair9 directory (pair/ + MANIFEST).
+      git -C "$ab" sparse-checkout set --cone specs/fold-fix/pair9 \
+        || git -C "$ab" sparse-checkout set specs/fold-fix/pair9 \
+        || die "sparse-checkout of specs/fold-fix/pair9 failed"
+      if [ ! -d "$ab/specs/fold-fix/pair9/pair" ]; then
+        git -C "$ab" checkout "$ART_BRANCH" -- specs/fold-fix/pair9 \
+          || die "cannot materialize specs/fold-fix/pair9 from $ART_REPO"
+      fi
       mkdir -p "$src"
       cp -R "$ab/specs/fold-fix/pair9/pair/." "$src/"
       [ -f "$ab/specs/fold-fix/pair9/MANIFEST.sha256" ] && cp "$ab/specs/fold-fix/pair9/MANIFEST.sha256" "$src/MANIFEST.sha256"
