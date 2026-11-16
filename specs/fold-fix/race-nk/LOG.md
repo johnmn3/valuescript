@@ -346,3 +346,26 @@ Reading: the compiled scan sits within ~10–15 % (1w) of the same algorithm's h
 Bar 3's 2.3× lives. The hand version is 27.6 ns/row at 1w (138 ms / 5M) against cfast's 19.9 ns/row TOTAL. What is
 left for Bar 3: the fixed costs (boot ~20 ms → the snapshot; format 25–29 ms; the vs layer ~6 ms) and the scan's
 algorithm (16-byte SIMD delimiter search, fewer mispredicted word-loop exits), not its codegen.
+
+## 2026-11-16 5:28 PM ET — OPERATOR DIRECTION: eve flats, through eve, fast for every eve host
+John, 5:03–5:27 PM (verbatim): "Yeah, all that tallying and flushing - that's all part of the persistent allocator
+pipeline. That's why I thought it might be more efficient to just make eve flat values more efficient for our use-case,
+shipping bytes super fast between two points - basically valhala data." · "there's that whole 'eve actually runs in vs'
+thing, so we might as well lean into the flat values that will be coming into vs via eve once you get eve in here
+properly, right?" · "we're allowed to plug into an eve adapter our own faster impl of anything, right? Through the
+adapters." · "in general, I'd like you to make the eve version just go super fast and try to have everyone across the
+eve ecosystem benefit from those changes as much as possible."
+Read at the release tip (atom.broker release/eve-0.9.3.2 @ 86bf95cb8): adapters/README.md + doc/adopter-tiers.md §4
+"THE FAST SET — native seams a host plugs in instead" (a fast adapter may implement part of a feature and delegate the
+rest; conformance holds every replacement to the portable answer byte for byte). VS's adapters at the tip: core, crypto,
+crypto/vs-kernel, encoding, http, http-server, int32, process, region (a region = an address in linear memory: a
+`mmap/reserve!` window or a file mapped over one), slab-io, thread, types (VS deftypes read as VS's own typed maps).
+Eve's own suite still says `:vs "Wave 3 (plan §4): ValueScript does not expand eve-deftype at this pin"`
+(test/eve/flat/host_suite.cljc:180).
+Working rules from here: (1) a speedup lands at the most shared correct layer — eve's shared code first (every host
+gains), a host adapter only for a host capability; (2) fast adapters keep the portable answer byte for byte (eve's
+conformance); (3) every eve change is measured on VS AND at least one other host (the JVM is on this box; the Clojure CLI
+and bb are installed as needed); (4) eve changes ride my atom.broker branch, never the release branch.
+Replaces the plan of a VS-native flat kind (no stand-in beside eve, CLAUDE.md rule 26). Next unit after R4's table: EVE IN
+VS — the eve-deftype expansion path (the session compile's macro loading, its 65 refusals, the trap), then the flat
+probe on VS and the JVM, then eve flats at the fold → format handoff and as Step 4's cached value.
