@@ -295,3 +295,17 @@ eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
    not a pair 10 regression. Options (John's call): (a) the benchmark persists inside the same def
    (`(def stats (persistent! (->> ... (transient {})))))`), (b) the refusal admits a transient published by the thread
    that owns it, or (c) `def` of a TRANSIENT throws a catchable error instead of trapping.
+
+## 2026-11-15 10:45 PM ET — PAIR 10b (FRFOLD) LANDED; file_range cleared; venues dispatched
+- **Pair 10b**: builder e26b6602, core 0413996b, kernel b8e2bf4c. Scoped core.vs re-mint over pair 10 (records changed: 1,
+  vs.core/prog-h-file-slice-fold), check stale 0 · doubled 0; land speed gate 5.95 vs 6.71 s, ratio 0.89 PASS.
+  First try failed at the mint's tree check: W12's core_vars roster row made vars/module-form stale (pair 10's driver
+  checks before W12 for this reason). Fixed in pair10b-frfold-linux.sh (b7f980c88): core_vars at its pin during the check.
+- **file_range**: the RUN-TRIP vs.core/eve-vector-raw is gone: 37 passed / 1 failed (`(= :file-range/stamp-mismatch
+  :no-throw)`, one of w7-6/7/8 — masked by the trip before; not yet attributed). Row 14 (VS_F6_FWD=why) now rc 0 with
+  no FWD line printed: the forward-count trace is silent (OPEN, on kind-hypatia #67).
+- **Venues** (back 10:13 PM ET; box kept for bars): vm-ember #69 race (Unit-1 leave-one-out; KH RESULT #61 ruled out
+  every epoch-gated free: lzMpin 20/20 bad), heron #503 idiomatic_fold write-up confirm, kind-hypatia #67 pscr_agg CCE
+  form 34 + row 14 FWD, vm-cedar #23 ctime-v4 harness pinned to pair 6. ember/cedar mailboxes alias vm-ember/vm-cedar.
+- **Bars**: pair9v speed-gate rerun -> bars-p9v -> pair 10b bars, each behind the calm gate (load1 < 3 ×3; waits logged to
+  RUNLOG every 5 min; 45-min cap then fallback with load on every row). Box load 7–70 from other agents' java/basilisp.
