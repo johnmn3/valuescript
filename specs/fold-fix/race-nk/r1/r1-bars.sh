@@ -18,13 +18,16 @@ $W/tools/build.sh $R bsr1 /home/user/valuescript/bench/1brc/bench_stream.vs || d
 grep -q "BUILD-DONE" $W/runs/build-bsr1.log || die "bsr1 build failed"
 say "vanr1 ROW names: $(grep -c '__row-' $W/bin/vanr1.names); rt-row-map refs: $(grep -c 'rt-row-map' $W/bin/vanr1.names)"
 V=$W/bench/v500k.txt; M=$W/bench/m5.txt; B13=/home/user/valuescript
+# THE HOST: vs-meshc (term/hosts/c, the C mesh host — no interpreter in the hot path; John 2:44 PM). Each module's
+# precompiled entry is written before any timed run (VS_MESH_PRECOMPILE_ONLY), so no timed run compiles.
+for m in vanr1 bsr1 van13 bs13; do VS_MESH_PRECOMPILE_ONLY=1 $B13/term/hosts/c/vs-meshc $W/bin/$m.threads.wasm --workers 1 || die "precompile $m"; done
 python3 $W/tools/bars.py $N \
- "vanR1-v500k-1w|1|$V|vs:$R:vanr1|250000 phases" "vanR1-v500k-4w|4|$V|vs:$R:vanr1|250000 phases" \
- "vanR1-m5-1w|1|$M|vs:$R:vanr1|250000 phases" "vanR1-m5-4w|4|$M|vs:$R:vanr1|250000 phases" \
- "van13-v500k-1w|1|$V|vs:$B13:van13|250000 phases" "van13-v500k-4w|4|$V|vs:$B13:van13|250000 phases" \
- "van13-m5-1w|1|$M|vs:$B13:van13|250000 phases" "van13-m5-4w|4|$M|vs:$B13:van13|250000 phases" \
- "bsR1-v500k-1w|1|$V|vs:$R:bsr1|1 8388608 phases" "bsR1-v500k-4w|4|$V|vs:$R:bsr1|4 8388608 phases" \
- "bsR1-m5-1w|1|$M|vs:$R:bsr1|1 8388608 phases" "bsR1-m5-4w|4|$M|vs:$R:bsr1|4 8388608 phases" \
+ "vanR1-v500k-1w|1|$V|c:$R:vanr1|250000 phases" "vanR1-v500k-4w|4|$V|c:$R:vanr1|250000 phases" \
+ "vanR1-m5-1w|1|$M|c:$R:vanr1|250000 phases" "vanR1-m5-4w|4|$M|c:$R:vanr1|250000 phases" \
+ "van13-v500k-1w|1|$V|c:$B13:van13|250000 phases" "van13-v500k-4w|4|$V|c:$B13:van13|250000 phases" \
+ "van13-m5-1w|1|$M|c:$B13:van13|250000 phases" "van13-m5-4w|4|$M|c:$B13:van13|250000 phases" \
+ "bsR1-v500k-1w|1|$V|c:$R:bsr1|1 8388608 phases" "bsR1-v500k-4w|4|$V|c:$R:bsr1|4 8388608 phases" \
+ "bsR1-m5-1w|1|$M|c:$R:bsr1|1 8388608 phases" "bsR1-m5-4w|4|$M|c:$R:bsr1|4 8388608 phases" \
  "cfast-v500k-1w|1|$V|cfast" "cfast-v500k-4w|4|$V|cfast" "cfast-m5-1w|1|$M|cfast" "cfast-m5-4w|4|$M|cfast" > $W/runs/r1-bars.txt
 cat $W/runs/r1-bars.txt
 say "R1-BARS-DONE"
