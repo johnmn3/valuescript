@@ -1,0 +1,123 @@
+#!/bin/bash
+# pair14.sh — pair 14 build on hatch: pair 13 + PAIR14-SEQFIX (core.vs vs-seq HAMT arm, two-pass).
+# ONE log: .pair14/logs/pair14.log (step logs alongside; every DIE lands in the one log).
+# Resumable: MINT14-DONE / LAND14-DONE markers; re-running skips finished sections.
+set -uo pipefail
+T=$(cd "$(dirname "$0")/../../.." && pwd); R=$T; D=$T/.pair14; K=$T/src/vs/kernel/wasm
+export PATH=$T/node_modules/.bin:/home/hatch/.local/bin:$PATH
+export TMPDIR=$D/tmp; mkdir -p $TMPDIR $D/logs
+LOG=$D/logs/pair14.log
+say(){ echo "[$(date +%H:%M:%S)] $*" | tee -a $LOG; }
+die(){ say "DIE: $*"; exit 1; }
+step(){ local n="$1" l="$2"; shift 2; say "== $n"; "$@" >$l 2>&1 || { tail -n 8 $l | tee -a $LOG; die "$n failed (log $l)"; }; say "   ok"; }
+
+# ---------- 0. sanity ----------
+grep -q 'PAIR14-SEQFIX' $T/src/vs/core.vs || die "core.vs lacks PAIR14-SEQFIX (applier not run?)"
+grep -q 'PAIR13-ROWF1' $T/src/vs/analyzer.vs || die "analyzer.vs lacks PAIR13-ROWF1 (wrong tree?)"
+grep -qE '^link\	1500\	' $T/toolchain/prices.tsv || die "prices.tsv link row is not 1500 (guard would kill the link at 2x533)"
+KH=$(sha256sum $K/kernel.wasm | cut -c1-8); RH=$(sha256sum $K/runtime.wasm | cut -c1-8)
+[ "$KH" = 533eb891 ] && [ "$RH" = 7173432c ] || die "installed kernel/runtime lineage unexpected: $KH/$RH"
+BUILDER_SHA=$(sha256sum $K/valuescript.wasm | cut -d' ' -f1)
+say "sanity ok; lineage builder ${BUILDER_SHA:0:8}, kernel $KH, runtime $RH"
+
+# ---------- 1. mint loop (value side) ----------
+FILES="src/vs/reader.vs=src/vs/reader.vs src/vs/ir.vs=src/vs/ir.vs src/vs/analyzer_scope.vs=src/vs/analyzer_scope.vs src/vs/macros.vs=src/vs/macros.vs src/vs/analyzer.vs=src/vs/analyzer.vs src/vs/core.vs=src/vs/core.vs src/vs/jit/wasm_numtype.vs=src/vs/jit/wasm_numtype.vs src/vs/jit/wasm_builder.vs=src/vs/jit/wasm_builder.vs src/vs/jit/runtime_abi.vs=src/vs/jit/runtime_abi.vs src/vs/wasm/backend.vs=src/vs/wasm/backend.vs src/vs/wasm/encode.vs=src/vs/wasm/encode.vs src/vs/compiler_utils.vs=src/vs/compiler_utils.vs src/vs/jit_wasm.vs=src/vs/jit_wasm.vs"
+if [ -f $D/MINT14-DONE ]; then
+  say "mint already banked (MINT14-DONE) — skipping"
+else
+  [ -d $D/records14 ] || cp -a $T/records $D/records14
+  ok=0
+  for round in 1 2 3 4; do
+    rm -rf $D/mint-work$round
+    ( cd $T && python3 toolchain/mint-records $D/mint-work$round $D/records14 --into-existing --serial $FILES ) >$D/logs/mint$round.log 2>&1 || true
+    grep -q 'RECORDS-CHECK: definitions' $D/logs/mint$round.log || { tail -n 8 $D/logs/mint$round.log | tee -a $LOG; die "mint round $round produced no records check"; }
+    DB=$(grep -oE '· doubled [0-9]+' $D/logs/mint$round.log | grep -oE '[0-9]+' | tail -n1)
+    NK=$(grep 'RECORDS-STALE' $D/logs/mint$round.log | grep -vc 'vs\.kernel\.wasm\.')
+    say "mint round $round: doubled=$DB non-kernel-stale-lines=$NK"
+    [ "$DB" = 0 ] || die "mint gate: doubled=$DB (want 0)"
+    if [ "$NK" = 0 ]; then ok=1; break; fi
+  done
+  [ "$ok" = 1 ] || die "mint did not settle in 4 rounds (non-kernel stales remain)"
+  rm -rf $T/records && cp -a $D/records14 $T/records
+  touch $D/MINT14-DONE
+  say "mint settled; records installed"
+fi
+
+# ---------- 2. final records gate (+ kernel re-encode if the core change rippled) ----------
+gate(){
+  ( cd $T && python3 toolchain/records.py check records ) >$D/logs/records-gate.log 2>&1 || true
+  GATE_ST=$(grep -oE '· stale [0-9]+' $D/logs/records-gate.log | grep -oE '[0-9]+' | head -n1)
+  GATE_DB=$(grep -oE '· doubled [0-9]+' $D/logs/records-gate.log | grep -oE '[0-9]+' | head -n1)
+  GATE_NK=$(grep 'RECORDS-STALE' $D/logs/records-gate.log | grep -vc 'vs\.kernel\.wasm\.')
+  GATE_ST=${GATE_ST:-999}; GATE_DB=${GATE_DB:-999}
+  echo "[$(date +%H:%M:%S)] records gate: stale=$GATE_ST doubled=$GATE_DB non-kernel-stale-lines=$GATE_NK" >> $LOG
+  [ "$GATE_DB" = 0 ] && [ "$GATE_NK" = 0 ]
+}
+gate; ST=$GATE_ST
+[ "$GATE_NK" = 0 ] || die "records gate: non-kernel stales after mint (re-encode cannot fix those)"
+if [ "$ST" != 0 ]; then
+  say "kernel stales present ($ST) — running the SCAN re-encode (kernel sources unchanged; parity is the judge)"
+  W2W=""
+  for cand in "$T/node_modules/.bin/wat2wasm" /tmp/wabt139/node_modules/.bin/wat2wasm "$(command -v wat2wasm || true)"; do
+    [ -n "$cand" ] && [ -x "$cand" ] && { W2W=$cand; break; }
+  done
+  [ -n "$W2W" ] || die "wat2wasm not found (clone node_modules, /tmp/wabt139, PATH all missed)"
+  FLAGS=""; for f in --enable-exceptions --enable-threads --enable-bulk-memory --enable-saturating-float-to-int --enable-sign-extension --enable-mutable-globals; do
+    $W2W --help 2>&1 | grep -q -- "$f" && FLAGS="$FLAGS $f"; done
+  step KERNEL-ENCODE-COMPILE $D/logs/enc-compile.log bash -c "cd $T && bin/vs compile toolchain/kernel-encode.vs -o $D/kernel-encode.wasm"
+  reencode(){
+    local RW=.work/pair14-$3 W=$T/.work/pair14-$3; rm -rf $W; mkdir -p $W
+    step "CENSUS-$3" $D/logs/census-$3.log bash -c "cd $T && KERNEL_CENSUS_CHUNK=16 bash toolchain/kernel-census $1 k1 $D/kernel-encode.wasm $RW/plan"
+    step "DSL-EMIT-$3" $D/logs/emit-$3.log bash -c "cd $T && KERNEL_KEYSTREAM=1 bash toolchain/dsl-emit $RW/plan/wat-port.wasm $1 $RW/ref.wat $RW/emitw"
+    step "WAT2WASM-$3" $D/logs/wat2wasm-$3.log $W2W $FLAGS -o $W/rt.wasm $W/ref.wat
+    step "PARITY-$3" $D/logs/parity-$3.log bash -c "cd $T && python3 toolchain/kernel-encode-parity $RW/rt.wasm $RW/plan/encode.out"
+    rm -rf $W/krec
+    step "KERNEL-RECORDS-$3" $D/logs/kernel-records-$3.log bash -c "cd $T && python3 toolchain/kernel-records $1 $2 $RW/plan $RW/plan/encode.out $BUILDER_SHA $RW/krec"
+    grep -q 'KERNEL-RECORDS:' $D/logs/kernel-records-$3.log || die "kernel-records for $3 printed no KERNEL-RECORDS line"
+    rm -rf $T/records/$2 && cp -a $W/krec/$2 $T/records/$2 || die "kernel-records install failed for $3"
+    say "kernel records installed for $2"
+  }
+  reencode src/vs/kernel/wasm/program_runtime.vs vs.kernel.wasm.program-runtime program_runtime
+  reencode src/vs/kernel/wasm/boot.vs vs.kernel.wasm.boot boot
+  reencode src/vs/kernel/wasm/vars.vs vs.kernel.wasm.vars vars
+  gate || die "records gate has non-kernel stales or doubled after re-encode"
+  [ "$GATE_ST" = 0 ] || die "records gate still stale=$GATE_ST after re-encode (want 0)"
+fi
+say "records gate settled: stale 0 / doubled 0"
+
+# ---------- 3. source commit ----------
+( cd $T && git add -A -- src/vs/core.vs specs/fold-fix/pair14 && (git diff --cached --quiet || git commit -q -m "pair14 build: PAIR14-SEQFIX two-pass vs-seq HAMT arm (hatch)") ) >$D/logs/git.log 2>&1 \
+  || { tail -n 5 $D/logs/git.log | tee -a $LOG; die "source commit failed"; }
+C=$(cd $T && git rev-parse HEAD); say "source commit: ${C:0:9}"
+
+# ---------- 4. link + land ----------
+if [ -f $D/LAND14-DONE ]; then
+  say "link+land already banked (LAND14-DONE) — skipping"
+else
+  step LINKSTREAM $D/logs/linkstream.log bash -c "cd $T && python3 toolchain/records.py linkstream records $D/stream"
+  step BYFORM-LINK $D/logs/byform-link.log bash -c "cd $T && KERNEL_KEYSTREAM=1 bash toolchain/byform-link $D/link $D/stream"
+  ( cd $T && bash toolchain/byform-land $D/link $C ) >$D/logs/byform-land.log 2>&1 \
+    || { tail -n 8 $D/logs/byform-land.log | tee -a $LOG; die "byform-land failed"; }
+  grep -qE 'SPEED-GATE:.*-> PASS' $D/logs/byform-land.log || { grep 'SPEED-GATE' $D/logs/byform-land.log | tee -a $LOG; die "speed gate did not pass"; }
+  say "$(grep 'SPEED-GATE' $D/logs/byform-land.log | head -n1)"
+  touch $D/LAND14-DONE
+fi
+
+# ---------- 5. install pair 14 ----------
+mkdir -p $D/pair14
+cp $D/link/land/valuescript.wasm $D/link/land/valuescript.symtab $D/link/land/valuescript.names $D/link/land/valuescript.manifest.json \
+   $D/link/land/valuescript-core.wasm $D/link/land/valuescript-core.symtab $D/link/land/valuescript-core.names \
+   $D/link/land/valuescript-core.manifest.json $D/link/land/valuescript-core.modules $D/pair14/
+cp $K/kernel.wasm $K/runtime.wasm $D/pair14/
+( cd $D/pair14 && sha256sum * > MANIFEST.sha256 )
+cp $D/pair14/valuescript.wasm $D/pair14/valuescript.symtab $D/pair14/valuescript.names $D/pair14/valuescript.manifest.json \
+   $D/pair14/valuescript-core.wasm $D/pair14/valuescript-core.symtab $D/pair14/valuescript-core.names \
+   $D/pair14/valuescript-core.manifest.json $D/pair14/valuescript-core.modules $K/
+say "pair14 installed: $(cd $D/pair14 && sha256sum valuescript.wasm valuescript-core.wasm kernel.wasm runtime.wasm | awk '{print substr($1,1,8), $2}' | tr '\n' ' ')"
+
+# ---------- 6. verify: vanilla ROW + fmtp2 seq probe ----------
+step COMPILE-VANILLA $D/logs/compile-vanilla.log bash -c "cd $T && bin/vs compile specs/fold-fix/probes/vanilla_stream.vs -o $D/vanilla14.wasm"
+grep -aq '__row-run' $D/vanilla14.wasm || die "ROW did not arm on vanilla with pair 14"
+say "vanilla compiles with pair 14: ROW ARMED"
+step COMPILE-FMTP2 $D/logs/compile-fmtp2.log bash -c "cd $T && bin/vs compile $T/specs/fold-fix/pair14/fmtp2.vs -o $D/fmtp2-14.wasm"
+say "PAIR14 BUILD COMPLETE"

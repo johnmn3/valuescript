@@ -433,3 +433,9 @@ scale, ~1.8x on the fold at 320M rows. Bar 1 (<=113 ns/row @1w, <=30 @4w on the 
 measured here: the pinned inputs are not on this box, and bar runs belong on a calm venue.
 NOT in this commit: the refreshed records/ (a build input; the branch's records were already stale at the
 parent tip) and the staged toolchain/prices.tsv guard repricing (a build-staging act only).
+
+## 2026-11-16 4:12 PM ET — PAIR 14 LANDED (PAIR14-SEQFIX: two-pass vs-seq HAMT arm)
+Pair 14 = pair 13 + PAIR14-SEQFIX (specs/fold-fix/pair14/apply_seqfix.py): vs-seq's HAMT arm in src/vs/core.vs builds all [k v] entries into a transient vector first, then conses pre-existing elements — chains consed entry-by-entry inside the loop traversed ~6x slower per step (pair-13 probes: first/next over a 413-entry HAMT chain 2,149 us vs 361 us roundtripped through a vector).
+Lineage: builder 4c6b0ec5, core d485c624, kernel 533eb891, runtime 7173432c (kernel/runtime = pair 13). SPEED-GATE: new 4c6b0ec5 7.41 s vs previous b35b5bb0 7.40 s, ratio 1.00 -> PASS. Vanilla compiles with pair 14: ROW ARMED.
+Seq probe (fmtp2 medians, us; pair 13 -> pair 14): seq-only 2305 -> 1609 (-30%), walk-keys 16094 -> 10560 (-34%), walk-vals -> 9069, vec-nth -> 729, reduce-kv -> 1472, into-vec -> 6133, format-full -> 17644.
+Built on heron (build-venue.sh, resumed from a banked mint) after the filer's box lost five local attempts — a filesystem write fault (single writes >~4-8 KB EPERM), then VM replacements. Bar re-measure on the landed pair follows on local inputs; the pinned-input table is still owed.
