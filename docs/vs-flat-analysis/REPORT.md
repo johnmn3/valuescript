@@ -8,6 +8,20 @@ stopped with its probes run and no write-up (flat heap). Two never ran (1BRC; IR
 number names the log it came from under `spikes/`, and is tagged **measured** (on this box), *read* (file and line) or
 *cited* (another document's number, not re-run).
 
+## What "flat" means in the numbers below
+
+Two different things. The first version of this report blurred them.
+
+- **A stand-in.** Fixed-width 16-byte rows in one raw memory block, written and read by hand with VS's raw memory
+  operations. It is not Eve's format: no symbol table, no shapes, no nodes, no handles. It measures the floor VS can
+  reach for packed data. Every "flat" row in §3.2, §3.3 and §3.4 is this stand-in.
+- **Eve's flat.** None of it has run on VS in this work. `eve.flat.chunk`, the namespace that holds the readers and
+  the packer, did not load on VS on this box (§6). The only Eve flat code measured on VS is five byte-reader functions
+  copied out of `eve.flat.chunk` into a test program (§3.5).
+
+**Nothing was made faster.** The request was to make Eve's flat objects fast on VS. What exists is a measurement of
+where the time goes and a list of changes. None is built.
+
 ## Provenance
 
 | | |
@@ -19,20 +33,25 @@ number names the log it came from under `spikes/`, and is tagged **measured** (o
 
 ## 1. The short version
 
-1. **Flat storage is already fast in VS when the compiler can see it.** Reading a field of a packed row costs
+1. **The floor for packed data in VS is about 10 ns a read.** In the stand-in, reading a field of a packed row costs
    10–13 ns and appending a 16-byte row costs 17 ns. The same data as maps in a vector costs 6,469 ns to read and
-   33,400 ns to build. That is about 500 times on the read and 2,000 times on the build, at 21 bytes a record against
-   1,571.
-2. **Eve's own flat code would not deliver that today.** Compiled by VS as written, Eve's byte readers cost
-   3,110–52,468 ns a read, against 9.6 ns for the same read through VS's memory operations. And most Eve namespaces do
-   not compile through the shipped `vs` command at all (§6).
-3. **VS is slow with big flat chunks in atoms, for one reason: hashing.** A 64 KiB chunk is hashed again at every
-   publish and every compare: 661–857 µs per `reset!` against 11 µs for a 10,000-map vector, and 1.2–2.1 ms per `=`
-   against 78–181 ns. Chunks of 4 KiB in a vector compare in 90–518 ns. Big blocks are also slow to allocate (14 µs
-   against 0.5 µs at or under 10,240 bytes).
-4. **Packing a value at deref is not affordable.** A pack walk costs 20.5 µs a map, so a 10,000-map value would take
-   about 205 ms to deref, against 1–3 µs today. Flat at every deref only works when the value was built flat.
-5. **Flat edits are not faster than persistent edits in VS today**: 89–1,030 µs against 68–133 µs.
+   33,400 ns to build, at 1,571 bytes a record against 21. This is what VS can do. It is not what Eve's flat does on
+   VS.
+2. **Eve's flat is far from that floor, and has not been brought closer.** Five byte readers copied out of Eve's flat
+   code and compiled by VS cost 3,110–52,468 ns a read, against 9.6 ns for the same read through VS's memory
+   operations. The rest of Eve's flat code did not load on VS here (§6), so it was not measured at all.
+3. **One micro-benchmark on atoms; no workload.** An atom whose whole value is one raw 64 KiB block, replaced by
+   another such block in a loop, costs 661–857 µs per `reset!`, against 11 µs when the value is a 10,000-map vector.
+   The size matches one or two SHA-256 passes over the block; that reading is an inference, not a trace. No workload
+   across atoms was run, and no `swap!` on such a block. Big blocks are also slow to allocate (14 µs against 0.5 µs
+   at or under 10,240 bytes).
+4. **Nothing here measures packing at deref.** A deref costs 1–3 µs today whatever the value's size. The one pack
+   number, 20.5 µs a map, is a loop in VS source that reads four keys from each map with ordinary `get` and appends a
+   row; almost all of it is VS's map read (4.6 µs a key). It says nothing about a packer inside the kernel, about
+   packing once and reusing the result, or about a value that is already flat. An earlier version of this report
+   called packing at deref "not affordable" on that basis. That is withdrawn.
+5. **Edits, in the stand-in only**: replacing one 4 KiB block of a forty-block vector costs 89–1,030 µs, against
+   68–133 µs for a persistent `assoc-in`. Eve's edit-by-reference was not run.
 6. **The two fixes.** `eve.flat/pack` is fixed and pushed. The struct fix is written and proven at the kernel level;
    its build status is in §5.1.
 7. **Not done.** 1BRC and IR were never measured. Nothing is built for typed columns, the block copier or sister
@@ -45,7 +64,7 @@ number names the log it came from under `spikes/`, and is tagged **measured** (o
 | 1 | 10× faster flat objects on VS | **Measured, not built.** 14 ranked compiler changes (§4). Seven small ones take helper-shaped and float64 reads from 1,032–3,708 ns to 10–18 ns. A flat read spelled carefully in VS source reaches 10–18 ns today with no change |
 | 2 | Not a side library | **Agreed; the measurements say why.** The same read costs 12 ns inline and 2,580 ns behind nested helper functions. The flat read has to be something the compiler emits. The first report's "a `.vs` library" is withdrawn |
 | 3 | `deftype` generates flat and persistent sisters | **Not built.** Eve generates the pair on the JVM (`adapters/types/jvm/src/eve/types.clj:87`, *read*); VS's types adapter has no flat half, and the `eve/deftype` expansion cannot run on VS yet (§6). The struct fix (#11) is its prerequisite: sisters can only be interchangeable once an instance is a value |
-| 4 | Flat delivery at deref, pure flat heap | **Measured** (§3.3, §3.4). Deref of an already-flat value costs the same 1.5–2.9 µs as any deref. Packing at deref costs about 205 ms for 10,000 maps |
+| 4 | Flat delivery at deref, pure flat heap | **Not built; only stand-in costs measured** (§3.3, §3.4). A deref costs 1–3 µs today whatever it hands out. Packing at deref was not measured |
 | 5 | Typed columns | **Not built.** VS's typed arrays hold boxed numbers (§7), so they are not a home for columns. Integer columns through memory operations scan at 7–11 ns an element; float64 columns need change 5 (3,708 ns today) |
 | 6 | Kernel block copier | **Not built.** Copying 65,536 bytes costs 2.6–3.2 µs. `System/arraycopy` does not exist on VS and Eve's flat code calls it at 22 sites, so the copier is also what that code needs to compile |
 | 7 | Flat at every in-process deref, whole heap, under load | **Partly measured**: single-atom costs in §3.3. Workloads across several atoms under load were not reached |
@@ -58,7 +77,7 @@ number names the log it came from under `spikes/`, and is tagged **measured** (o
 | 15 | Fix `eve.flat/pack` | **Fixed and pushed** (§5.2). One decision is yours: it moves a flag bit in the chunk format |
 | 16 | A flat value may sit inside a VS collection | **Works today as an opaque block, measured** (§3.3): a vector of 4 KiB chunks scans at 21–29 ns a row and compares in 90–518 ns |
 | 17 | "VS says no? We have strong equality with Merkle hashing everywhere" | Before the fix VS compared `deftype` instances by identity on purpose, and tests pinned it. The fix makes an instance a value: equal type and fields are `=`, hash alike, and are one map key. Two caveats on "super fast compare" are measured in §3.3 |
-| 18 | VS vendors Eve off `release/eve-0.9.3.2`; the flat work comes with it — right? | **Not today** (§6): 12 ordered gaps, the first being that the shipped `vs` command cannot expand a user macro |
+| 18 | VS vendors Eve off `release/eve-0.9.3.2`; the flat work comes with it — right? | **Not set up, and not shown to work** (§6). VS reads whichever Eve directory sits beside it and nothing points it at the release branch. Pointed there on this box, Eve's flat code did not load; whether the cause is VS or this box's setup is not established |
 
 ## 3. Measurements
 
@@ -108,10 +127,13 @@ runs 22.6 times slower from its 4,097th iteration.
 
 ### 3.3 Atoms: deref, publish, compare, edit (`fh1`–`fh4`)
 
+Each row is a loop over one operation on one atom or one value. "Flat" is the stand-in block. No workload across
+atoms was run.
+
 | Operation | Persistent value (10,000 maps) | Flat |
 |---|---:|---:|
 | `deref` | 1.0–1.9 µs | 1.5–2.9 µs (one 160,000-byte block) |
-| Pack the value at deref | — | 20.5 µs a map: about 205 ms |
+| A pack loop written in VS source: four `get`s a map, then a row append | — | 20.5 µs a map, nearly all of it the map reads; not a kernel packer |
 | `reset!` | 11 µs | 661–857 µs (64 KiB chunk) |
 | `assoc` the value into a map | 8.3–8.9 µs | 329–598 µs (64 KiB chunk) |
 | `=` of two equal values built apart | 78–181 ns after the first compare | 1.2–2.1 ms every time (64 KiB chunks); 90–518 ns (vector of forty 4 KiB chunks) |
@@ -120,9 +142,9 @@ runs 22.6 times slower from its 4,097th iteration.
 
 Three readings:
 
-- The flat publish and compare costs match one or two SHA-256 passes over the chunk (65,536 bytes hash in
-  318–330 µs). A chunk that carried its digest, computed once when it is frozen, would not pay this. Eve's chunk
-  already has a slot for one.
+- The stand-in block's publish and compare costs match one or two SHA-256 passes over it (65,536 bytes hash in
+  318–330 µs). That is an inference from the sizes, not a trace. It describes how VS treats an opaque byte block
+  today, not Eve's flat.
 - **A double anywhere in a value defeats fast equality.** Two equal 10,000-map vectors holding a double take
   4.5–5.0 ms to compare every time; without a double, 78–181 ns.
 - The 716–1,030 µs flat edit outside an atom is not explained. The investigation was stopped before it was followed.
@@ -173,7 +195,7 @@ tests are written and red today: 8 answers pass, 9 block-count assertions fail (
 | 1 | Land the struct value fix (§5.1) | an instance is a value; the wrong-key defect is gone | one landing with a kernel rebuild |
 | 2 | Seven compiler changes (`jit_wasm.vs`, `wasm/backend.vs`, `analyzer.vs`): type the inliner's temporary; box once at a boxed sink; a declared field beats a reserved name; inline float64 and boolean fields; float64 memory operations; hints that do not slow a function; the list of forms that cannot allocate | helper reads 1,032 → 17.7 ns; float64 reads 1,496–3,708 → 11 ns; reserved names 5,440 → 11 ns; a scan's floor 10 → about 2 ns | one landing, no kernel change |
 | 3 | Kernel: a scope that allocated nothing closes without keeping its value | `nth` and `aget` of stored values 650 → about 90 ns | kernel rebuild. **Its soundness is argued, not proven** |
-| 4 | The shipped `vs` command expands a user macro | unblocks every Eve namespace that reaches `eve.host` (§6) | the model-migration plan's own open item |
+| 4 | Eve's flat code loads on VS: find out why it did not on this box (§6) | Eve's real flat can then be measured on VS, and sped up | unknown until the cause is known |
 | 5 | A flat chunk kind in the kernel: at most 10,240 bytes, digest carried with it, known to `count`, `get`, `seq` and `=`; with it the block copier | publish 661 µs → about the 11 µs of any sealed value; `=` 1.2 ms → hundreds of ns | kernel rebuild and a design pass against the memory model |
 | 6 | `deftype` emits the flat sister over the same layout | build 6,100 → about 17 ns an instance | compiler, after 2 and 5 |
 | 7 | Vendor Eve at a recorded commit with a check, and move VS's network client to Eve's current wire | "VS is Eve" becomes checkable | §6 |
@@ -248,8 +270,14 @@ read their layout from git.
   of the README naming the public release `4a92129`, which has no flat code at all.
 - One Eve namespace is compiled into the shipped kernel (`eve.hamt-util`). It answers 39 of 39 probes as the JVM
   does, and its input is identical at both Eve versions, so moving the pin forces no kernel rebuild.
-- **The shipped `vs` command cannot expand a user-defined macro**, so 20 of the 24 Eve namespaces probed do not
-  compile, at either Eve version. Three investigations hit this wall independently; I did not re-run it myself.
+- **On this box, Eve's flat code did not load.** Of 13 Eve namespaces tried with a one-line `(require …)` program,
+  3 loaded and 10 were refused; 9 more were never tried (`spikes/eve-pin/NOTES.md` §5.2). `eve.flat.chunk` is among
+  the refused. The refusal is the same each time: the `vs` command, run the ordinary way, does not expand a macro
+  defined in the code it is compiling, and says macros need its second mode ("the session compile"). I re-ran that
+  with a three-line program on `release/vs` `620dcabb8`: refused, exit 75. The second mode needs a small C host
+  program that is not built in this checkout (`term/hosts/c/` holds its source and a build script). Two
+  investigations that built and tried it saw it crash on a tiny macro program. I have not re-run that, so whether it
+  is a VS defect or this box's setup is not established.
 - At the release pin flat is inside Eve's core, so a VS that compiled Eve's types would compile the flat code with
   them. But Eve has no VS branch for flat: its handles are JVM classes.
 
@@ -284,6 +312,7 @@ generation 2, which is what VS's network client speaks.
 
 ## 8. Still owed
 
+- **The request itself (#1)**: Eve's flat objects have not been made faster on VS. They have not yet run on VS here.
 - **1BRC (#9)**: not measured. Arithmetic from measured parts: about 14 characters a row at 11 ns each, plus about
   five slot operations at 10 ns, is roughly 200 ns a row with no allocation. The 1BRC lane measured 7,624 ns a row
   (*cited*, `grok/1brc-fold-fix`). This is arithmetic, not a run.
