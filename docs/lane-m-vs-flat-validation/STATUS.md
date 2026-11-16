@@ -41,3 +41,32 @@ Verdict so far: NONE. Still stopped at step 0.
 - lane-m/vendoring-auto @ 5fd95d615 unchanged (same declaration, no vendor/eve).
 Current probe: none. Next step: when release/vs carries the landing (or the operator names a base), re-cut this lane
 from it, run the one resolve, verify eve/ clean, then small probes.
+
+## 2026-11-16 6:40 PM ET — the landing is on release/vs; STOPPED AT STEP 0's resolve: it cannot run on this seat
+
+Verdict so far: NONE. Nothing about flat is measured at the current pin.
+
+Step 0, measured (git fetch origin release/vs, read back 6:28 PM ET; this branch merged it: db6353913):
+- origin release/vs tip = 1138a72d3875dce87ae4df847171ae817d4e0d83. PASS: deps.edn declares eve/eve (atom.broker
+  fcfe141f15d839c909d46033e23273573e8958b4) and cohost/cohost (f0961074bd619a48c100f4aafa3d24801ab0b28a);
+  scripts/vendor.py present; vendor/eve and scripts/vendor-eve gone; .gitignore has /eve/.
+- The resolve — `python3 scripts/vendor.py` — FAILS here, rc 3, nothing materialized:
+      vendor: cannot fetch cohost's tools/vendoring.py: No module named 'dynamic_credentials'
+  Provenance: tree lane-m/vs-flat-validation db6353913 (= release/vs 1138a72d3 + this lane's two docs commits),
+  python3 on PATH /usr/local/bin/python3, fresh worktree, no eve/ before or after.
+- The boundary: the machinery's only transport is one seat's helper. scripts/vendor.py:35-36 and cohost's
+  tools/revendor.py:67-84, :464-473 (at the pinned blob e2092fa7) import `dynamic_credentials` from
+  /opt/muse/skills/custom-connector-setup/bin and read GitHub's REST API through it (branches, git/trees, git/blobs).
+  That path does not exist on this box; pip has no such package; this session has git access to the repositories but
+  no GitHub REST access. So supplying vendor.py's two machinery files would not be enough: the driver fetches Eve the
+  same way.
+- Measured on the way: the two pinned machinery blobs ARE reachable by git — cohost.cljc at ref 936144556e,
+  tools/vendoring.py = 90d749de…, tools/revendor.py = e2092fa7…, both equal to vendor.py's pins.
+- Blocker 1's fix (rest-args macro publication) is not on release/vs 1138a72d3 (grep of program_runtime.vs: 0).
+
+Not done, on purpose: no hand copy of Eve, no shim written, nothing based on the retired copy.
+Current probe: none. Next step: the operator's ruling on how this seat gets the resolve (STATUS options below), then
+the resolve, eve/ verified clean, then small probes on the deftype boundary.
+Options: (a) cohost's driver gains a git transport (its fix lands in cohost.cljc; VS bumps the pins);
+(b) a `dynamic_credentials` stand-in on this box that answers the driver's three reads from local git fetches — the
+driver's own hash verification still decides; (c) the lane runs on the seat that has the helper.
