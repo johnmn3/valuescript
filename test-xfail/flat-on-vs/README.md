@@ -28,3 +28,13 @@ then the image traps (931 s). Over vendor/eve itself, and on the shipped CLI, no
 gets that far: ../session-macros/README.md.
 
 Not measured: java.util.HashMap / ArrayList / Arrays as chunk uses them (a probe timed out at 50 s, inconclusive).
+
+## The same wall stops Eve's own types
+
+`eve_map.vs` (requires eve.core and eve.map; builds an eve map), same session compile over the vehicle: 2,529 forms
+compiled, and the image traps at the same place — after `eve.flat.chunk/buf-raw` (1,323 s). eve.map's load chain passes
+through eve.flat.chunk at this pin (chunk.cljc:2113 says so of every host), so until chunk has an arm VS compiles, no
+Eve collection, no eve/deftype type and no eve.atom loads on VS either.
+
+Everything flat reaches chunk: eve.flat.freeze (the flat delivery of an atom's deref) and eve.flat.sister (the flat
+kind of an eve/deftype) both require it.
