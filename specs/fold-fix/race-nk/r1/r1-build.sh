@@ -38,11 +38,18 @@ SB=$(git -C $V log --format=%H --grep='^repro-pair6' -1); [ -n "$SB" ] || die "n
 git -C $V show "$SB:src/vs/core_vars.vs" > $V/src/vs/core_vars.vs || die "core_vars pin"
 restore(){ cp -a $D/core_vars.keep.vs $V/src/vs/core_vars.vs; }
 # 3. the two edited corpus files re-minted into a copy of the universe root
-rm -rf $D/root; cp -a $MW/root $D/root
+MK="$(sha $V/src/vs/analyzer.vs) $(sha $V/src/vs/core.vs) $(sha $MW/root/vs.core/../../mint.log 2>/dev/null)"
+if [ -s $D/mint.ok ] && [ "$(cat $D/mint.ok)" = "$MK" ]; then say "mint-an-core: reused (the same two sources were minted into $D/root)"; else
+rm -rf $D/root $D/mint.ok; cp -a $MW/root $D/root
 step mint-an-core 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/core.vs=src/vs/core.vs src/vs/analyzer.vs=src/vs/analyzer.vs' _ "$T" "$D/mint-work" "$D/root" || { restore; grep -a '^E ' $D/mint-work/serial/*/ses.out 2>/dev/null | tail -5; die "mint analyzer+core"; }
+echo "$MK" > $D/mint.ok; fi
 # 4. the records tree: corpus (mint) + kernel ports (boot, program-runtime re-encoded; closures, slab-io, vars the tree's)
 rm -rf $D/records; cp -a $D/root $D/records
-for ns in vs.kernel.wasm.closures vs.kernel.wasm.slab-io vs.kernel.wasm.vars; do cp -a $V/records/$ns $D/records/ || die "copy $ns"; done
+# vars: re-encoded with core_vars at the same repro-pair6 pin (its context carries the core-name roster read from
+# core_vars.vs; the tree's vars records predate both versions — try 2's check: vars/module-form STALE)
+for ns in vs.kernel.wasm.closures vs.kernel.wasm.slab-io; do cp -a $V/records/$ns $D/records/ || die "copy $ns"; done
+[ -d $RN/renc-vars/vs.kernel.wasm.vars ] || die "vars re-encode missing"
+cp -a $RN/renc-vars/vs.kernel.wasm.vars $D/records/ || die "copy vars"
 cp -a $RN/renc-boot/vs.kernel.wasm.boot $D/records/ || die "copy boot"
 cp -a $RN/renc-program_runtime/vs.kernel.wasm.program-runtime $D/records/ || die "copy program-runtime"
 say "records namespaces: $(ls $D/records | tr '\n' ' ')"
