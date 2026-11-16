@@ -93,3 +93,7 @@ not pair 13's lineage), boot.vs re-encode (441/441 parity equal), program_runtim
 - 2:23 PM ET diagnostic (a patched COPY of van13.threads.wasm, never a bar): the four leg wrappers runtime.ks-load32/64
   and ks-store32/64 rewritten to one plain load/store each. m5 1w fold 218 vs 224 ms, 4w 166 vs 141 (load1 ~2.2, best of
   4): no measurable gain. The keystream call chain is NOT what bounds the ROW scan; inlining it is not a lever.
+- 2:27 PM ET ROWK1 gate (probe p1, m5 4w, alternating, load1 ~1.4 with the census on one core): fold-ms
+  kmul 2 = 130 / 139 / 124, kmul 1 = 110 / 100 / 110.
+- 2:25 PM ET universe mint (pair-13 builder b35b5bb0, 13 files, serial cold): definitions 6627 · stale 0 · doubled 0,
+  one minter; wall 1178 s (analyzer 220 s, core 254 s, macros 280 s, jit_wasm 188 s).
