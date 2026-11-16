@@ -9,6 +9,7 @@
 #   git -C ~/1brc-vs fetch origin grok/1brc-fold-fix && git -C ~/1brc-vs merge --ff-only origin/grok/1brc-fold-fix \
 #     && bash ~/1brc-vs/specs/fold-fix/mac/run-bars-mac.sh
 #   SKIP_CALM=1 REPS=5 VS_BENCH=/path/to/official/inputs bash ~/1brc-vs/specs/fold-fix/mac/run-bars-mac.sh
+#   ROWS=1e9 bash ~/1brc-vs/specs/fold-fix/mac/run-bars-mac.sh   # 1B-row streaming vanilla + cfast (needs ≥20 GB free)
 #   bash ... --dry-run      # prereqs and plan only
 #   bash ... --self-test    # shims, seeded-input pins, cfast smoke (safe on Linux too)
 #
@@ -33,6 +34,8 @@
 #
 # Env: VS_HOME (~ /1brc-vs)  VS_WORK (~ /1brc-jobs/mac-bars)  VS_BENCH  VS_PAIR_DIR
 #      VS_REPO  VS_BRANCH  VS_PYTHON  REPS (3)  CALM_LOAD (max(3, 0.5*ncpu))  CALM_WAIT (2700)  SKIP_CALM=1
+#      ROWS=1e9  (seeded 1B-row file + streaming vanilla + cfast, 1w/4w best-of-REPS)
+#      VS_PAIR_DIR  (default: banked pair10c in this repo, else pair 9 artifacts)
 set -euo pipefail
 
 VS_HOME=${VS_HOME:-$HOME/1brc-vs}
@@ -58,6 +61,9 @@ PIN_SEED_V=dda738e7d0779be30cf849b222cfafd0e453c8e9e0f84e441ee8b42a083dca32
 PIN_SEED_M=9113e71853c589740695a8ba8c175f8b33425d97c222704bcdfbfec08a867b90
 SEED_V=20261115
 SEED_M=20261116
+SEED_1B=20261117
+ROWS_1B=1000000000
+# ROWS=1e9 or ROWS=1000000000 selects the 1B-row streaming mode.
 PAIR_FILES="valuescript.wasm valuescript.symtab valuescript.names valuescript.manifest.json valuescript-core.wasm valuescript-core.symtab valuescript-core.names valuescript-core.manifest.json valuescript-core.modules"
 
 DRY=0
@@ -387,7 +393,16 @@ sync_tree() {
 
 install_pair() {
   local src=${VS_PAIR_DIR:-} k=$TREE/src/vs/kernel/wasm f got h
-  [ $DRY -eq 1 ] && { say "pair: will install into work tree (default: atom.broker $ART_BRANCH specs/fold-fix/pair9/pair)"; return 0; }
+  [ $DRY -eq 1 ] && { say "pair: banked pair10c in this repo if present, else atom.broker pair 9"; return 0; }
+  if [ -z "$src" ]; then
+    for cand in "$VS_HOME/specs/fold-fix/pair10c/pair" "$TREE/specs/fold-fix/pair10c/pair"; do
+      if [ -s "$cand/valuescript.wasm" ] && [ -s "$cand/valuescript-core.wasm" ] && [ -s "$cand/kernel.wasm" ]; then
+        src=$cand
+        say "pair: using banked 10c at $src"
+        break
+      fi
+    done
+  fi
   if [ -z "$src" ]; then
     src=$VS_WORK/artifacts/pair9
     if [ ! -s "$src/valuescript.wasm" ]; then
@@ -450,7 +465,9 @@ new = """  char *buf = mmap(NULL, len + 4096, PROT_READ, MAP_PRIVATE, fd, 0);
     size_t flen = (len + 4095) & ~(size_t)4095; if (!flen) flen = 4096;
     buf = mmap(NULL, flen + 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (buf == MAP_FAILED) { perror("mmap"); return 1; }
-    if (lseek(fd, 0, SEEK_SET) != 0 || read(fd, buf, len) != (ssize_t)len) { perror("read"); return 1; }
+    if (lseek(fd, 0, SEEK_SET) != 0) { perror("lseek"); return 1; }
+    { size_t off = 0; while (off < len) { size_t ch = len - off; if (ch > ((size_t)1 << 30)) ch = (size_t)1 << 30;
+      ssize_t n = read(fd, buf + off, ch); if (n <= 0) { perror("read"); return 1; } off += (size_t)n; } }
   } else if ((len & 4095) == 0) {
     mmap(buf + len, 4096, PROT_READ, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0);
   }"""
@@ -497,6 +514,74 @@ write(vpath, 500000, seed_v)
 write(mpath, 5000000, seed_m)
 PY
 }
+
+# One seeded 1BRC file of N rows (same Box-Muller / stations.js rule as generate_seeded).
+generate_seeded_n() {
+  local stations=$1 path=$2 rows=$3 seed=$4
+  python3 - "$stations" "$path" "$rows" "$seed" <<'PY'
+import math, random, re, sys, os
+stations_js, path, rows, seed = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+src = open(stations_js, encoding="utf-8").read()
+stations = [(m.group(1).replace("\\'", "'"), float(m.group(2)))
+            for m in re.finditer(r"\{name:'((?:\\'|[^'])*)',meanTemp:(-?\d+\.?\d*)\}", src)]
+if len(stations) < 400:
+    sys.exit("stations.js parsed %d rows, expected ~407" % len(stations))
+tmp = path + ".part"
+rng = random.Random(seed)
+with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+    buf = []
+    for i in range(rows):
+        name, mean = stations[rng.randrange(len(stations))]
+        u1 = rng.random()
+        while u1 == 0.0:
+            u1 = rng.random()
+        u2 = rng.random()
+        z = math.sqrt(-2.0 * math.log(u1)) * math.cos(2.0 * math.pi * u2)
+        t = max(-99.9, min(99.9, mean + 10.0 * z))
+        t = round(t * 10) / 10.0
+        buf.append("%s;%.1f\n" % (name, t))
+        if len(buf) >= 20000:
+            f.write("".join(buf)); buf.clear()
+        if i and i % 10000000 == 0:
+            sys.stderr.write("generated %d / %d rows\n" % (i, rows))
+    if buf:
+        f.write("".join(buf))
+os.rename(tmp, path)
+PY
+}
+
+rows_1e9() {
+  case "${ROWS:-}" in
+    1e9|1E9|1000000000) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# Seeded 1B-row file once into $BENCH/v1e9.txt. Refuses to start without ≥20 GB free.
+ensure_1e9() {
+  local path=$BENCH/v1e9.txt avail n stations
+  avail=$(df -k "$BENCH" | awk 'NR==2{print $4}')
+  if [ "${avail:-0}" -lt 20971520 ]; then
+    die "ROWS=1e9 needs ≥20 GB free on the filesystem of $BENCH; have ${avail:-0}K"
+  fi
+  if [ -f "$path" ] && [ ! -L "$path" ]; then
+    n=$(wc -l < "$path" | tr -d " ")
+    if [ "$n" = "$ROWS_1B" ]; then
+      say "reuse $path ($n rows, $(wc -c < "$path" | tr -d " ") bytes, seed $SEED_1B)"
+      return 0
+    fi
+    die "existing $path has $n rows, want $ROWS_1B (move or delete it)"
+  fi
+  stations=$VS_HOME/bench/1brc/stations.js
+  [ -f "$stations" ] || stations=$TREE/bench/1brc/stations.js
+  [ -f "$stations" ] || die "stations.js not found"
+  say "generate seeded $ROWS_1B-row file at $path (seed $SEED_1B; ~14 GB; may take a while)"
+  generate_seeded_n "$stations" "$path" "$ROWS_1B" "$SEED_1B"
+  n=$(wc -l < "$path" | tr -d " ")
+  [ "$n" = "$ROWS_1B" ] || die "generated $path has $n rows, want $ROWS_1B"
+  say "generated $path rows=$n bytes=$(wc -c < "$path" | tr -d " ") sha=$(pin8 "$(sha "$path")") seed=$SEED_1B"
+}
+
 
 write_inputs() {
   local v=$BENCH/v500k.txt m=$BENCH/m5.txt kind="" hv hm lv lm
@@ -608,6 +693,15 @@ build_progs() {
   [ -f "$lad" ] || lad=$TREE/specs/fold-fix/pair7/pair7-ladder.sh
   [ -f "$lad" ] || die "pair7-ladder.sh not found"
   LAD=$lad
+  if rows_1e9; then
+    [ $DRY -eq 1 ] && { say "compile vans (vanilla_stream.vs) for ROWS=1e9"; return 0; }
+    local src=$TREE/specs/fold-fix/probes/vanilla_stream.vs
+    [ -f "$src" ] || src=$VS_HOME/specs/fold-fix/probes/vanilla_stream.vs
+    [ -f "$src" ] || die "vanilla_stream.vs not found"
+    compile_prog vans "$src"
+    transform_prog vans
+    return 0
+  fi
   [ $DRY -eq 1 ] && { say "compile van$PFX + bs$PFX (reuse $BENCH/bin/*.wasm if present, then transform)"; return 0; }
   compile_prog "van$PFX" "$TREE/specs/fold-fix/probes/vanilla_main.vs"
   transform_prog "van$PFX"
@@ -616,6 +710,20 @@ build_progs() {
 }
 
 run_bars() {
+  if rows_1e9; then
+    [ $DRY -eq 1 ] && { say "ROWS=1e9: best-of-$REPS  v1e9  1w+4w  cfast/vans"; return 0; }
+    VL_RUN_CAP=${VL_RUN_CAP:-600}
+    export VL_RUN_CAP
+    local r w
+    for r in $(seq 1 "$REPS"); do
+      for w in 1 4; do
+        say "load1=$(load1) calm_load=$CALM_LOAD rep=$r v1e9 ${w}w"
+        VL_REP=$r bash "$LAD" ref "$BENCH/v1e9.txt" "$w" || true
+        VL_REP=$r bash "$LAD" run vans "$TREE" "$BENCH/v1e9.txt" "$w" 250000 phases || true
+      done
+    done
+    return 0
+  fi
   [ $DRY -eq 1 ] && { say "bars: best-of-$REPS  m5+v500k  1w+4w  cfast/van$PFX/bs$PFX"; return 0; }
   local r d w
   for r in $(seq 1 "$REPS"); do
@@ -636,7 +744,7 @@ import re, sys
 log, reps, kind = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 text = open(log, encoding="utf-8", errors="replace").read()
 pat = re.compile(
-    r"ROW (?P<tag>van\w+|bs\w+|cfast)-(?P<data>m5|v500k)-(?P<w>\d+)w(?:-r(?P<rep>\d+))?"
+    r"ROW (?P<tag>van\w+|bs\w+|cfast)-(?P<data>m5|v500k|v1e9)-(?P<w>\d+)w(?:-r(?P<rep>\d+))?"
     r" (?P<body>.*)$", re.M)
 rows = []
 for m in pat.finditer(text):
@@ -708,6 +816,44 @@ def fmt_c(van, c):
     if van is None or not c:
         return "n/a"
     return "%.2fx" % (van / c)
+
+if any(r["data"] == "v1e9" for r in rows):
+    print()
+    print("ROWS=1e9  streaming vanilla (vans) vs cfast, best-of-N wall")
+    ok, href = hashes_ok("v1e9")
+    notes = []
+    for w in (1, 4):
+        v = best("van", "v1e9", w)
+        c = best("cfast", "v1e9", w)
+        vs = "n/a" if not v or v["ns"] is None else "%.0f ns/row wall=%.3fs" % (v["ns"], v["wall"] or 0)
+        if v and v["fold"] is not None:
+            vs += " MAIN fold-ms %s format-ms %s" % (v["fold"], v["format"] if v["format"] is not None else "?")
+        cs = "n/a" if not c or c["ns"] is None else "%.0f ns/row wall=%.3fs wall_ms=%s" % (
+            c["ns"], c["wall"] or 0, c["wall_ms"] if c["wall_ms"] is not None else "?")
+        print("  %dw  vans  %s" % (w, vs))
+        print("       cfast %s" % cs)
+        notes.append("%dw hash %s" % (w, "ok" if ok else "MISMATCH"))
+    print("hash: %s %s  (%s)" % ("PASS" if ok else "FAIL", (href or "?")[:16], "; ".join(notes)))
+    print("inputs: 1e9 seeded (seed 20261117)   log: %s" % log)
+    for r in rows:
+        if r["failed"]:
+            print("  FAILED %s-%s-%dw-r%d" % (r["tag"], r["data"], r["w"], r["rep"]))
+    sanity_fail = []
+    for r in rows:
+        if not r["tag"].startswith("cfast") or r["failed"] or r["wall"] is None or r["wall_ms"] is None:
+            continue
+        cap = 3.0 * max(r["wall_ms"], 1) / 1000.0
+        if r["wall_ms"] == 0:
+            cap = 0.1
+        if r["wall"] > cap:
+            sanity_fail.append(
+                "cfast v1e9/%dw r%d wall=%.3fs exceeds 3x wall_ms=%d (cap %.3fs)"
+                % (r["w"], r["rep"], r["wall"], r["wall_ms"], cap))
+    for msg in sanity_fail:
+        print("SANITY FAIL: " + msg)
+    if sanity_fail or not ok:
+        sys.exit(1)
+    sys.exit(0)
 
 print()
 print("%-7s %13s %13s  %10s %10s  %7s %7s  %s" % (
@@ -934,6 +1080,7 @@ if [ $DRY -eq 1 ]; then
   install_pair
   build_cfast
   write_inputs
+  if rows_1e9; then ensure_1e9; fi
   build_progs
   run_bars
   say "dry-run complete; no clone/build/bars were started unless already present"
@@ -954,6 +1101,7 @@ sync_tree
 install_pair
 build_cfast
 write_inputs
+if rows_1e9; then ensure_1e9; fi
 calm_gate || true
 build_progs
 run_bars
