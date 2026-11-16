@@ -1929,8 +1929,8 @@
             (if (= tb 19)
               (if (= (list-count coll) 0) nil (list-peek-arm coll))
               (if (= tb 237)
-                (let [ks (__vs-hmKeysArm coll)]
-                  (if (nil? ks) nil (-c2-vector2 (aget ks 0) (-c2-get3 coll (aget ks 0) nil))))
+                (let [ks (__vs-hmKeysArm coll)]   ;; PAIR10-CORE: the value by index from the vals walk (same order)
+                  (if (nil? ks) nil (-c2-vector2 (aget ks 0) (aget (__vs-hmValsArm coll) 0))))
                 (if (= tb 22)
                   (let [ks (__vs-amKeysArm coll)]
                     (if (or (nil? ks) (= (alength ks) 0))
@@ -1993,14 +1993,15 @@
           (let [ks (__vs-hmKeysArm coll)]
             (if (nil? ks)
               nil
-              (loop [i (- (alength ks) 1)
-                     acc nil]
-                (if (< i 0)
-                  acc
-                  (recur (- i 1)
-                         (cons-cell
-                           (-c2-vector2 (aget ks i) (-c2-get3 coll (aget ks i) nil))
-                           acc))))))
+              (let [vs (__vs-hmValsArm coll)]   ;; PAIR10-CORE: values by index (hmKeysArm / hmValsArm walk one order)
+                (loop [i (- (alength ks) 1)
+                       acc nil]
+                  (if (< i 0)
+                    acc
+                    (recur (- i 1)
+                           (cons-cell
+                             (-c2-vector2 (aget ks i) (aget vs i))
+                             acc)))))))
           ;; ArrayMap (0x16=22) arm. `am-seq-arm` returns an EAGER
           ;; `Cons` chain of `[k v]` map-entries in insertion order (nil
           ;; for an empty AM).
@@ -12328,14 +12329,18 @@
 ;; (`leg:runtime.box-nil` is uncached — measured), where the rows answered the 0 sentinel;
 ;; the bodies answer `(rt-nil)` (the 0 sentinel itself) or an operand they already hold
 (defn prog--str--0 [] (rt-str1 (rt-nil)))
-(defn prog--str--1 [a] (if (deferred-text? a) (materialise-text! a) (prog-h-str1 a)))
-(defn prog--str--2 [a b] (rt-scat (prog-h-str1 a) (prog-h-str1 b)))
-(defn prog--str--3 [a b c] (rt-scat (prog--str--2 a b) (prog-h-str1 c)))
-(defn prog--str--4 [a b c d] (rt-scat (prog--str--3 a b c) (prog-h-str1 d)))
-(defn prog--str--5 [a b c d e] (rt-scat (prog--str--4 a b c d) (prog-h-str1 e)))
-(defn prog--str--6 [a b c d e f] (rt-scat (prog--str--5 a b c d e) (prog-h-str1 f)))
-(defn prog--str--7 [a b c d e f g] (rt-scat (prog--str--6 a b c d e f) (prog-h-str1 g)))
-(defn prog--str--8 [a b c d e f g h] (rt-scat (prog--str--7 a b c d e f g) (prog-h-str1 h)))
+;; ══ PAIR10-CORE (box 2026-11-15, specs/fold-fix/pair10/apply_core10.py): str on its common arities — a text is
+;; itself, a number its rt-str1, without prog-h-str1's chain; str--N concatenates flat. MEASURED before: (str "a" i "." 3)
+;; 13.5 us on the pair-9 builder 9bbdffd5.
+(defn prog-h-str1n [x] (if (rt-num? x) (rt-str1 x) (prog-h-str1 x)))
+(defn prog--str--1 [a] (if (rt-text? a) a (if (rt-num? a) (rt-str1 a) (if (deferred-text? a) (materialise-text! a) (prog-h-str1 a)))))
+(defn prog--str--2 [a b] (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))))
+(defn prog--str--3 [a b c] (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))))
+(defn prog--str--4 [a b c d] (rt-scat (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))) (if (rt-text? d) d (prog-h-str1n d))))
+(defn prog--str--5 [a b c d e] (rt-scat (rt-scat (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))) (if (rt-text? d) d (prog-h-str1n d))) (if (rt-text? e) e (prog-h-str1n e))))
+(defn prog--str--6 [a b c d e f] (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))) (if (rt-text? d) d (prog-h-str1n d))) (if (rt-text? e) e (prog-h-str1n e))) (if (rt-text? f) f (prog-h-str1n f))))
+(defn prog--str--7 [a b c d e f g] (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))) (if (rt-text? d) d (prog-h-str1n d))) (if (rt-text? e) e (prog-h-str1n e))) (if (rt-text? f) f (prog-h-str1n f))) (if (rt-text? g) g (prog-h-str1n g))))
+(defn prog--str--8 [a b c d e f g h] (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))) (if (rt-text? d) d (prog-h-str1n d))) (if (rt-text? e) e (prog-h-str1n e))) (if (rt-text? f) f (prog-h-str1n f))) (if (rt-text? g) g (prog-h-str1n g))) (if (rt-text? h) h (prog-h-str1n h))))
 ;; a Java object's rendering in `str` is its toString, as Clojure's str reads any object (UP1 D5): a Throwable's
 ;; "<class>: <message>" (an ex-info's data after it), and any other object of a class a shim registers a toString
 ;; for, that toString — through vs.interop (" vs-str-object", installed at its load), the reading its own java-str
