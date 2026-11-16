@@ -22,8 +22,8 @@
 #   WORK=~/lane-u-repl-cohost PIN=<commit> bash late/jobs/cohost-boot.sh
 set -u
 WORK=${WORK:-$HOME/lane-u-repl-cohost}; PIN=${PIN:?PIN=<commit> required}
-export BRANCH=${BRANCH:-lane-m/teavm-u-repl-j6}
-if [ ! -d $WORK/repo/.git ]; then mkdir -p $WORK && git clone --depth 1 --branch $BRANCH https://github.com/johnmn3/atom.broker.git $WORK/repo || { echo "PREFLIGHT-FAIL clone"; exit 3; }; fi
+export BRANCH=${BRANCH:-vs-cohost}
+if [ ! -d $WORK/repo/.git ]; then mkdir -p $WORK && git clone --depth 1 --branch $BRANCH ${REPO_URL:-https://github.com/johnmn3/valuescript.git} $WORK/repo || { echo "PREFLIGHT-FAIL clone"; exit 3; }; fi
 source $WORK/repo/multi-bodied/teavm/late/jobs/prep.sh
 cd $REPO
 GENBLOB=$(git rev-parse HEAD:multi-bodied/teavm/gen/spike/GenResources.java | cut -c1-12)

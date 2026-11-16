@@ -3,14 +3,14 @@
 # mirror lib seed, gradle mirror init, fork jars), pointed at lane-m/teavm-u-repl-j6 (the 3a stage rebased on the J6 re-vendor).
 # needs env: WORK (fresh dir), PIN (the commit the filing names). Sets REPO MB TVM LIBSRC NODEBIN FORK_CP.
 set -u
-BRANCH=${BRANCH:-lane-m/teavm-u-repl-j6}
+BRANCH=${BRANCH:-vs-cohost}
 REPO=$WORK/repo; MB=$REPO/multi-bodied; TVM=$MB/teavm
 mkdir -p $WORK
 say() { echo "[lane-u-repl $(date +%H:%M:%S)] $*"; }
 
 # ---------- clone + pin ----------
 if [ ! -d $REPO/.git ]; then
-  git clone --depth 1 --branch $BRANCH https://github.com/johnmn3/atom.broker.git $REPO || { echo "PREFLIGHT-FAIL clone $BRANCH"; exit 3; }
+  git clone --depth 1 --branch $BRANCH ${REPO_URL:-https://github.com/johnmn3/valuescript.git} $REPO || { echo "PREFLIGHT-FAIL clone $BRANCH"; exit 3; }
 fi
 HEAD=$(git -C $REPO rev-parse HEAD)
 echo "HEAD=$HEAD PIN=$PIN"

@@ -20,7 +20,7 @@ WORK=${WORK:-$HOME/lane-u-repl}; PIN=${PIN:?PIN=<commit> required}
 LEGS=${LEGS:-proof bench jvm late0}
 HERE=$(cd "$(dirname "$0")" && pwd)
 # prep.sh comes from the pinned clone (cloned first if absent)
-if [ ! -d $WORK/repo/.git ]; then mkdir -p $WORK && git clone --depth 1 --branch ${BRANCH:-lane-m/teavm-u-repl-j6} https://github.com/johnmn3/atom.broker.git $WORK/repo || { echo "PREFLIGHT-FAIL clone"; exit 3; }; fi
+if [ ! -d $WORK/repo/.git ]; then mkdir -p $WORK && git clone --depth 1 --branch ${BRANCH:-vs-cohost} ${REPO_URL:-https://github.com/johnmn3/valuescript.git} $WORK/repo || { echo "PREFLIGHT-FAIL clone"; exit 3; }; fi
 source $WORK/repo/multi-bodied/teavm/late/jobs/prep.sh
 prep_fork
 seed_work $WORK/w-repl

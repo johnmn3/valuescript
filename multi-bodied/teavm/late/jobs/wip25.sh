@@ -15,10 +15,10 @@
 #     clojure.lang.Numbers::quotient* and spike.late.Late::idiv/ldiv/irem/lrem)
 #   every image: WIP25-FNSIZES PASS <image> (each spike.late.Bridges* function body < 65536 bytes, the fork's limit)
 #   4. U preflights (JVM): WIP25-PREFLIGHT-COHOST PASS 1704/1704 · WIP25-PREFLIGHT-REPL PASS 1372/1372
-#   WORK=<fresh dir> PIN=<sha> BRANCH=lane-m/teavm-u-repl-j6-wip25 bash late/jobs/wip25.sh
+#   WORK=<fresh dir> PIN=<sha> BRANCH=vs-cohost bash late/jobs/wip25.sh   (REPO_URL names another clone source)
 set -u
-WORK=${WORK:-$HOME/lane-u-wip25}; PIN=${PIN:?PIN=<commit> required}; export BRANCH=${BRANCH:-lane-m/teavm-u-repl-j6-wip25}
-if [ ! -d $WORK/repo/.git ]; then mkdir -p $WORK && git clone --depth 1 --branch $BRANCH https://github.com/johnmn3/atom.broker.git $WORK/repo || { echo "PREFLIGHT-FAIL clone"; exit 3; }; fi
+WORK=${WORK:-$HOME/lane-u-wip25}; PIN=${PIN:?PIN=<commit> required}; export BRANCH=${BRANCH:-vs-cohost}
+if [ ! -d $WORK/repo/.git ]; then mkdir -p $WORK && git clone --depth 1 --branch $BRANCH ${REPO_URL:-https://github.com/johnmn3/valuescript.git} $WORK/repo || { echo "PREFLIGHT-FAIL clone"; exit 3; }; fi
 # LOAD_GATE=<n> (shared boxes, not the venue): before each heavy step wait for load1 < n and >= 6 GB MemAvailable
 heavy() { [ -n "${LOAD_GATE:-}" ] || return 0; while :; do l=$(cut -d' ' -f1 /proc/loadavg); m=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
   awk -v l=$l -v g=$LOAD_GATE -v m=$m 'BEGIN{exit !(l<g && m>=6)}' && { echo "[gate $(date +%H:%M:%S)] load1=$l mem=${m}G go: $1"; return 0; }; sleep 30; done; }

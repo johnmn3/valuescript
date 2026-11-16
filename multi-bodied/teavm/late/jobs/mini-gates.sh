@@ -10,7 +10,7 @@
 #   WORK=~/lane-u-mini PIN=<commit> [G29ALL=1] bash late/jobs/mini-gates.sh
 set -u
 WORK=${WORK:-$HOME/lane-u-mini}; PIN=${PIN:?PIN=<commit> required}
-if [ ! -d $WORK/repo/.git ]; then mkdir -p $WORK && git clone --depth 1 --branch ${BRANCH:-lane-m/teavm-u-repl-j6} https://github.com/johnmn3/atom.broker.git $WORK/repo || { echo "PREFLIGHT-FAIL clone"; exit 3; }; fi
+if [ ! -d $WORK/repo/.git ]; then mkdir -p $WORK && git clone --depth 1 --branch ${BRANCH:-vs-cohost} ${REPO_URL:-https://github.com/johnmn3/valuescript.git} $WORK/repo || { echo "PREFLIGHT-FAIL clone"; exit 3; }; fi
 source $WORK/repo/multi-bodied/teavm/late/jobs/prep.sh
 M2=$WORK/m2
 for j in org/clojure/clojure/1.12.0/clojure-1.12.0.jar org/clojure/spec.alpha/0.5.238/spec.alpha-0.5.238.jar \
