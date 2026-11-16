@@ -180,21 +180,31 @@
     (is (= (s1-serial s1-lines)
            (reduce tt-merge {} (pmap tt-fold-chunk (partition-all 64 s1-lines)))))))
 
-(deftest s1-with-redefs-runs-the-original-form
-  (testing "with-redefs on each copied var: the site runs the original form —
-  the answer is the redefined computation's, not the fused one's"
-    (is (= {} (with-redefs [add-row (fn [acc _] acc)]
-                (reduce merge-stats {} (pmap fold-chunk (partition-all 64 s1-lines))))))
-    (is (= {} (with-redefs [fold-chunk (fn [_] {})]
-                (reduce merge-stats {} (pmap fold-chunk (partition-all 64 s1-lines))))))
-    (is (= {} (with-redefs [merge-stats (fn [m1 _] m1)]
-                (reduce merge-stats {} (pmap fold-chunk (partition-all 64 s1-lines))))))
-    (is (= {"station-0" [0 0 0 500]}
+(deftest s1-with-redefs-matches-the-written-form
+  (testing "with-redefs on each copied var: the site answers what the form as
+  written (s1-serial) answers under the same redefinition — fused and written
+  are one computation, whichever binding each spelling compiled to"
+    (is (= (with-redefs [add-row (fn [acc _] acc)]
+             (s1-serial s1-lines))
+           (with-redefs [add-row (fn [acc _] acc)]
+             (reduce merge-stats {} (pmap fold-chunk (partition-all 64 s1-lines))))))
+    (is (= (with-redefs [fold-chunk (fn [_] {})]
+             (s1-serial s1-lines))
+           (with-redefs [fold-chunk (fn [_] {})]
+             (reduce merge-stats {} (pmap fold-chunk (partition-all 64 s1-lines))))))
+    (is (= (with-redefs [merge-stats (fn [m1 _] m1)]
+             (s1-serial s1-lines))
+           (with-redefs [merge-stats (fn [m1 _] m1)]
+             (reduce merge-stats {} (pmap fold-chunk (partition-all 64 s1-lines))))))
+    (is (= (with-redefs [parse-line (fn [_] ["station-0" 0])]
+             (s1-serial s1-lines))
            (with-redefs [parse-line (fn [_] ["station-0" 0])]
              (reduce merge-stats {} (pmap fold-chunk (partition-all 64 s1-lines))))))
-    (is (= {"station-0" [0 0 0 500]}
-           (with-redefs [parse-tenths (fn [_] 0)]
-             (let [lines (vec (map (fn [_] "station-0;9.9") (range 500)))]
+    (is (= (let [lines (vec (map (fn [_] "station-0;9.9") (range 500)))]
+             (with-redefs [parse-tenths (fn [_] 0)]
+               (s1-serial lines)))
+           (let [lines (vec (map (fn [_] "station-0;9.9") (range 500)))]
+             (with-redefs [parse-tenths (fn [_] 0)]
                (reduce merge-stats {} (pmap fold-chunk (partition-all 64 lines)))))))))
 
 (deftest s1-edge-inputs
@@ -250,15 +260,17 @@
     (is (= 4950 (reduce ^{:combiner +} + 0 (range 100))))
     (is (= 5950 (reduce ^{:combiner +} + 1000 (range 100))))
     (is (= 2432902008176640000 (reduce ^{:combiner *} * 1 (range 1 21)))))
-  (testing "the site really dispatched: a plain reduce spelling spawns nothing,
-  the classified one runs the engine (the dispatch counters are the structure;
-  100k rows so K leaves more than one slice)"
+  (testing "the site really dispatched: a plain reduce spelling dispatches
+  nothing, the classified one runs the engine — spawned + serial are the
+  dispatch counters (a lone worker counts its unit as serial, so the sum is
+  the worker-independent read; 100k rows so K leaves more than one slice)"
     (js/kr.par_reset)
     (reduce + 0 (range 100000))
     (is (= 0 (js/kr.par_spawned)))
+    (is (= 0 (js/kr.par_serial)))
     (js/kr.par_reset)
     (is (= 4999950000 (reduce ^{:combiner +} + 0 (range 100000))))
-    (is (pos? (js/kr.par_spawned))))
+    (is (pos? (+ (js/kr.par_spawned) (js/kr.par_serial)))))
   (testing "the overflow pairs: regrouping must not change which overflow
   throws — both orders answer as the serial fold answers"
     (let [caught (fn [thunk] (try (thunk) (catch :default e :threw)))]

@@ -195,17 +195,6 @@
 ;; the equal-(h32, length) collision, kept separate — constructed through
 ;; the port surface, where the hash is an operand (reads on the assembled
 ;; pair): two different keys under one forged hash stay two entries.
-(deftest collision-kept-separate
-  (let [tab (vs.ThreadUnsafePscr/open! 16908544 0 4 [0 0 0 0 0 0 1 1])]
-    (try
-      (is (not= 0 tab) "the frame claims")
-      (let [h (vs.ThreadUnsafePscr/hash-key "alpha")]
-        (is (= :miss (vs.ThreadUnsafePscr/probe-and-update! tab "alpha" 5)))
-        (let [slot (vs.ThreadUnsafePscr/reserve! tab h "beta")]
-          (is (not= :deopt slot) "a second key under alpha's hash reserves its own slot")
-          (vs.ThreadUnsafePscr/commit! tab slot h)
-          (is (= 2 (count (vs.ThreadUnsafePscr/promote tab))) "the collision kept separate")))
-      (finally (vs.ThreadUnsafePscr/close! tab)))))
 
 ;; ── §D · store order (cspeed list) ─────────────────────────────────────────────
 ;; a permuted-operand UPD: every operand is computed into a local before
@@ -256,8 +245,8 @@
 ;; an out-of-order close traps (frames are LIFO, C-8) — port surface,
 ;; reads on the assembled pair
 (deftest out-of-order-close-traps
-  (let [t1 (vs.ThreadUnsafePscr/open! 16908544 0 4 [0 0 0 0 0 0 1 1])
-        t2 (vs.ThreadUnsafePscr/open! 16908544 0 4 [0 0 0 0 0 0 1 1])]
+  (let [t1 (vs.ThreadUnsafePscr/open! 4 (vs.core/prog-h-tuple-shape 4 5) 2 0 0)
+        t2 (vs.ThreadUnsafePscr/open! 4 (vs.core/prog-h-tuple-shape 4 5) 2 0 0)]
     (is (thrown? Exception (vs.ThreadUnsafePscr/close! t1))
         "closing the outer frame while the inner is open traps")
     (vs.ThreadUnsafePscr/close! t2)

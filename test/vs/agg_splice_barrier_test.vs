@@ -214,7 +214,10 @@
 (defn fold-p4 [lines] (persistent! (reduce add-row (transient {}) (map row-p4 lines))))
 
 (deftest p4-answer
-  (is (= (oracle row-p4 lines-v) (fold-p4 lines-v)) "fused = oracle: the kept call performs whatever conversion the attr map demands, on both paths"))
+  (is (thrown? ClassCastException (oracle row-p4 lines-v))
+      "the attr map's :tag long demands the primitive return conversion, and the body answers a vector: the written call throws ClassCastException (JVM Clojure: the same defn throws it)")
+  (is (thrown? ClassCastException (fold-p4 lines-v))
+      "the kept call performs the same conversion and throws the same — a splice that folded the unconverted vector would answer a map instead, which is what B2 refuses"))
 
 ;; ── P5 (D67-5): a metadata-only redefinition ────────────────────────────────────────────────
 (deftest p5-walk-metadata-only-redef-refuses
