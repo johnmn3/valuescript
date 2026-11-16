@@ -1,0 +1,429 @@
+/* vs-meshc — the C mesh host: vs/term/hosts/wasmtime/vs-mesh's protocol over the PREBUILT libwasmtime of wasmtime 45.0.1
+ * (the c-api release tarball; no Rust build), with no interpreter in the hot path.
+ *
+ *   vs-meshc <module.threads.wasm> [--workers N] [--no-alloc-id] [-- program args...]
+ *
+ * Same steps as vs-mesh, nothing a program means: ONE shared memory (the sidecar <module>.tcb.json's initial/maximum
+ * pages, grown to hold the TCB) and ONE compiled module; N+1 OS threads, each its own store and instance over that
+ * memory with its own WASI (argv "program" + the arguments after --, environment and stdio inherited, "/" preopened as
+ * "/"); every worker stamps its thread ids (vs_mesh_set_worker_id, then the sidecar's setters — the allocator's id
+ * wid + 1, every other wid), reaches the READY barrier and waits at GO; main runs vs_thread_init(N) after every instance
+ * exists, then _start; a worker calls vs_worker_loop(tcb, w). When main returns (or exits through proc_exit) the host
+ * calls vs_mesh_shutdown (or sets the TCB's flag word), waits for the workers up to a short grace and exits with
+ * main's code. A worker's status != 0 or trap fails the run, named; exit codes as vs-mesh: main's, 134 a wasm trap,
+ * 1 a host error or a worker failure.
+ *
+ * THE PRECOMPILED MODULE (vs-mesh's load_module, the same rule): a serialized module mapped by
+ * wasmtime_module_deserialize_file, content-addressed — <dir>/<sha256(module bytes)>-<fp>.cwasm, fp naming this host's
+ * engine knobs — so a changed module, engine or knob is a different name, never a stale hit; a miss compiles and writes
+ * the entry atomically (tmp + rename); a refused entry recompiles. The module is not hashed per run: a memo
+ * <dir>/memo/<dev>-<ino>-<size>-<mtime ns> holds its sha256 (a rewritten file is a new key, THE DIGEST MEMO's rule).
+ * VS_MESH_NO_CWASM=1 turns the store off; VS_MESH_CWASM_DIR overrides it (default ~/.cache/vs-meshc/cwasm).
+ * VS_MESH_PRECOMPILE_ONLY=1 writes the entry and exits 0 (a build step's warm-up).
+ * VS_MESH_STATS=1 prints one stderr line of phase times (ms since process start).
+ */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <pthread.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <time.h>
+#include <unistd.h>
+#include <wasi.h>
+#include <wasm.h>
+#include <wasmtime.h>
+
+#define WASM_STACK (64u * 1024 * 1024)
+#define THREAD_STACK ((size_t)128 * 1024 * 1024)
+#define GRACE_NS 2000000000LL
+#define MAXW 64
+
+static wasm_engine_t *engine;
+static wasmtime_module_t *module;
+static wasmtime_sharedmemory_t *shm;
+static int nworkers = 3, no_alloc = 0;
+static int prog_argc;
+static const char **prog_argv;
+static long long tcb_base, tcb_size, mem_initial, mem_maximum;
+static char setters[16][96];
+static int nsetters;
+static pthread_barrier_t ready, go;
+static volatile int main_rc = 0;
+static int done_count = 0;
+static pthread_mutex_t done_mu = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t done_cv = PTHREAD_COND_INITIALIZER;
+static long long t_start;
+
+static long long now_ns(void) {
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  return (long long)ts.tv_sec * 1000000000LL + ts.tv_nsec;
+}
+static char *msg_of(wasmtime_error_t *err, wasm_trap_t *trap) {
+  wasm_byte_vec_t m;
+  if (err) wasmtime_error_message(err, &m); else wasm_trap_message(trap, &m);
+  char *s = malloc(m.size + 1);
+  memcpy(s, m.data, m.size);
+  s[m.size] = 0;
+  wasm_byte_vec_delete(&m);
+  return s;
+}
+/* a host-level failure: the line starts `vs-mesh: crash:` (a harness tells it from the program's own exit) */
+static void die(int code, const char *what, wasmtime_error_t *err, wasm_trap_t *trap) {
+  char *m = (err || trap) ? msg_of(err, trap) : NULL;
+  fprintf(stderr, "vs-mesh: crash: %s%s%s\n", what, m ? ": " : "", m ? m : "");
+  fflush(stdout);
+  fflush(stderr);
+  _exit(code);
+}
+
+/* ── sha256 (the cache key on a memo miss only) ─────────────────────────────────────────────────────────────── */
+static const uint32_t K256[64] = {
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,
+  0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,
+  0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,
+  0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,
+  0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,
+  0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2};
+#define ROR(x, n) (((x) >> (n)) | ((x) << (32 - (n))))
+static void sha256_block(uint32_t h[8], const uint8_t *p) {
+  uint32_t w[64], a, b, c, d, e, f, g, hh, t1, t2;
+  for (int i = 0; i < 16; i++) w[i] = (uint32_t)p[4 * i] << 24 | (uint32_t)p[4 * i + 1] << 16 | (uint32_t)p[4 * i + 2] << 8 | p[4 * i + 3];
+  for (int i = 16; i < 64; i++)
+    w[i] = (ROR(w[i - 2], 17) ^ ROR(w[i - 2], 19) ^ (w[i - 2] >> 10)) + w[i - 7] + (ROR(w[i - 15], 7) ^ ROR(w[i - 15], 18) ^ (w[i - 15] >> 3)) + w[i - 16];
+  a = h[0]; b = h[1]; c = h[2]; d = h[3]; e = h[4]; f = h[5]; g = h[6]; hh = h[7];
+  for (int i = 0; i < 64; i++) {
+    t1 = hh + (ROR(e, 6) ^ ROR(e, 11) ^ ROR(e, 25)) + ((e & f) ^ (~e & g)) + K256[i] + w[i];
+    t2 = (ROR(a, 2) ^ ROR(a, 13) ^ ROR(a, 22)) + ((a & b) ^ (a & c) ^ (b & c));
+    hh = g; g = f; f = e; e = d + t1; d = c; c = b; b = a; a = t1 + t2;
+  }
+  h[0] += a; h[1] += b; h[2] += c; h[3] += d; h[4] += e; h[5] += f; h[6] += g; h[7] += hh;
+}
+static void sha256_hex(const uint8_t *data, size_t n, char out[65]) {
+  uint32_t h[8] = {0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
+  size_t i = 0;
+  for (; i + 64 <= n; i += 64) sha256_block(h, data + i);
+  uint8_t tail[128] = {0};
+  size_t r = n - i;
+  memcpy(tail, data + i, r);
+  tail[r] = 0x80;
+  size_t tl = r + 1 + 8 <= 64 ? 64 : 128;
+  uint64_t bits = (uint64_t)n * 8;
+  for (int k = 0; k < 8; k++) tail[tl - 1 - k] = (uint8_t)(bits >> (8 * k));
+  sha256_block(h, tail);
+  if (tl == 128) sha256_block(h, tail + 64);
+  for (int k = 0; k < 8; k++) sprintf(out + 8 * k, "%08x", h[k]);
+}
+
+/* ── the sidecar: the handful of keys the protocol reads (flat JSON written by transform.py) ─────────────────── */
+static char *read_all(const char *path, size_t *n) {
+  FILE *f = fopen(path, "rb");
+  if (!f) return NULL;
+  fseek(f, 0, SEEK_END);
+  long sz = ftell(f);
+  fseek(f, 0, SEEK_SET);
+  char *b = malloc(sz + 1);
+  *n = fread(b, 1, sz, f);
+  b[*n] = 0;
+  fclose(f);
+  return b;
+}
+static long long json_int(const char *j, const char *key, int *found) {
+  char pat[64];
+  snprintf(pat, sizeof pat, "\"%s\":", key);
+  const char *p = strstr(j, pat);
+  if (!p) { *found = 0; return 0; }
+  *found = 1;
+  return strtoll(p + strlen(pat), NULL, 10);
+}
+static void load_sidecar(const char *path) {
+  char side[4200];
+  snprintf(side, sizeof side, "%s.tcb.json", path);
+  size_t n;
+  char *j = read_all(side, &n);
+  if (!j) {
+    fprintf(stderr, "vs-mesh: crash: missing TCB sidecar %s: run vs/wasm-threads/transform.py first (refusing to guess the TCB address)\n", side);
+    _exit(1);
+  }
+  int f1, f2, f3, f4;
+  tcb_base = json_int(j, "tcb_base", &f1);
+  tcb_size = json_int(j, "tcb_size", &f2);
+  mem_initial = json_int(j, "mem_initial", &f3);
+  mem_maximum = json_int(j, "mem_maximum", &f4);
+  if (!(f1 && f2 && f3 && f4)) { fprintf(stderr, "vs-mesh: crash: sidecar %s lacks a TCB key\n", side); _exit(1); }
+  const char *s = strstr(j, "\"setters\":");
+  if (s && (s = strchr(s, '['))) {
+    const char *e = strchr(s, ']');
+    for (const char *p = s; p && p < e && nsetters < 16; ) {
+      const char *q1 = strchr(p, '"');
+      if (!q1 || q1 > e) break;
+      const char *q2 = strchr(q1 + 1, '"');
+      if (!q2 || q2 > e) break;
+      snprintf(setters[nsetters++], sizeof setters[0], "%.*s", (int)(q2 - q1 - 1), q1 + 1);
+      p = q2 + 1;
+    }
+  }
+  free(j);
+}
+
+/* ── THE PRECOMPILED MODULE ─────────────────────────────────────────────────────────────────────────────────── */
+static int mkdirs(const char *d) {
+  char t[4200];
+  snprintf(t, sizeof t, "%s", d);
+  for (char *p = t + 1; *p; p++) if (*p == '/') { *p = 0; mkdir(t, 0755); *p = '/'; }
+  return mkdir(t, 0755) == 0 || errno == EEXIST;
+}
+static void load_module(const char *path) {
+  const char *off = getenv("VS_MESH_NO_CWASM");
+  char dir[4096], memo[4400], cw[4400], sha[65] = {0};
+  const char *home = getenv("HOME");
+  snprintf(dir, sizeof dir, "%s", getenv("VS_MESH_CWASM_DIR") ? getenv("VS_MESH_CWASM_DIR") : "");
+  if (!dir[0]) snprintf(dir, sizeof dir, "%s/.cache/vs-meshc/cwasm", home ? home : "/tmp");
+  /* the engine knobs this host sets, named into the entry: wasmtime 45.0.1 c-api, threads, shared memory,
+   * exceptions, the 64 MiB wasm stack, the default (speed) opt level */
+  const char *fp = "w45.0.1-capi-thr-shm-exc-s64m-speed";
+  struct stat st;
+  if (stat(path, &st)) die(1, "cannot stat the module", NULL, NULL);
+  wasmtime_error_t *err = NULL;
+  if (!off) {
+    snprintf(memo, sizeof memo, "%s/memo/%llu-%llu-%lld-%lld.%09ld", dir, (unsigned long long)st.st_dev,
+             (unsigned long long)st.st_ino, (long long)st.st_size, (long long)st.st_mtim.tv_sec, st.st_mtim.tv_nsec);
+    FILE *m = fopen(memo, "r");
+    if (m) { if (fscanf(m, "%64s", sha) != 1) sha[0] = 0; fclose(m); }
+    if (sha[0]) {
+      snprintf(cw, sizeof cw, "%s/%s-%s.cwasm", dir, sha, fp);
+      if (stat(cw, &st) == 0 && !(err = wasmtime_module_deserialize_file(engine, cw, &module)) && module) return;
+      if (err) { wasmtime_error_delete(err); err = NULL; }
+    }
+  }
+  size_t n;
+  uint8_t *b = (uint8_t *)read_all(path, &n);
+  if (!b) die(1, "cannot read the module", NULL, NULL);
+  if (!off) {
+    sha256_hex(b, n, sha);
+    snprintf(cw, sizeof cw, "%s/%s-%s.cwasm", dir, sha, fp);
+    if (stat(cw, &st) == 0 && !(err = wasmtime_module_deserialize_file(engine, cw, &module)) && module) goto memo_out;
+    if (err) { wasmtime_error_delete(err); err = NULL; }
+  }
+  if ((err = wasmtime_module_new(engine, b, n, &module))) die(1, "cannot compile the module", err, NULL);
+  if (!off) {
+    wasm_byte_vec_t ser;
+    if (!wasmtime_module_serialize(module, &ser) && mkdirs(dir)) {
+      char tmp[4500];
+      snprintf(tmp, sizeof tmp, "%s.%d.tmp", cw, (int)getpid());
+      FILE *f = fopen(tmp, "wb");
+      if (f) {
+        int ok = fwrite(ser.data, 1, ser.size, f) == ser.size;
+        if (fclose(f) || !ok || rename(tmp, cw)) unlink(tmp);
+      }
+      wasm_byte_vec_delete(&ser);
+    }
+  }
+memo_out:
+  free(b);
+  if (!off) {
+    char md[4200];
+    snprintf(md, sizeof md, "%s/memo", dir);
+    if (mkdirs(md)) {
+      char tmp[4500];
+      snprintf(tmp, sizeof tmp, "%s.%d.tmp", memo, (int)getpid());
+      FILE *f = fopen(tmp, "w");
+      if (f) { fprintf(f, "%s\n", sha); if (fclose(f) || rename(tmp, memo)) unlink(tmp); }
+    }
+  }
+}
+
+/* ── one OS thread's store and instance over the shared memory ───────────────────────────────────────────────── */
+typedef struct { wasmtime_store_t *store; wasmtime_context_t *cx; wasmtime_instance_t inst; } inst_t;
+static void inst_new(inst_t *in, const char *who) {
+  in->store = wasmtime_store_new(engine, NULL, NULL);
+  in->cx = wasmtime_store_context(in->store);
+  wasi_config_t *wc = wasi_config_new();
+  wasi_config_set_argv(wc, prog_argc, prog_argv);
+  wasi_config_inherit_env(wc);
+  wasi_config_inherit_stdin(wc);
+  wasi_config_inherit_stdout(wc);
+  wasi_config_inherit_stderr(wc);
+  if (!wasi_config_preopen_dir(wc, "/", "/", WASMTIME_WASI_DIR_PERMS_READ | WASMTIME_WASI_DIR_PERMS_WRITE,
+                               WASMTIME_WASI_FILE_PERMS_READ | WASMTIME_WASI_FILE_PERMS_WRITE))
+    die(1, "cannot preopen /", NULL, NULL);
+  wasmtime_error_t *err;
+  if ((err = wasmtime_context_set_wasi(in->cx, wc))) die(1, who, err, NULL);
+  wasmtime_linker_t *lk = wasmtime_linker_new(engine);
+  if ((err = wasmtime_linker_define_wasi(lk))) die(1, who, err, NULL);
+  wasmtime_extern_t me = {.kind = WASMTIME_EXTERN_SHAREDMEMORY, .of.sharedmemory = shm};
+  if ((err = wasmtime_linker_define(lk, in->cx, "env", 3, "memory", 6, &me))) die(1, who, err, NULL);
+  wasm_trap_t *trap = NULL;
+  if ((err = wasmtime_linker_instantiate(lk, in->cx, module, &in->inst, &trap)) || trap) die(1, who, err, trap);
+  wasmtime_linker_delete(lk);
+}
+static int inst_func(inst_t *in, const char *name, wasmtime_func_t *f) {
+  wasmtime_extern_t e;
+  if (!wasmtime_instance_export_get(in->cx, &in->inst, name, strlen(name), &e) || e.kind != WASMTIME_EXTERN_FUNC) return 0;
+  *f = e.of.func;
+  return 1;
+}
+/* call name(args) -> 0 ok (result in *res when nres), 1 a trap (*trap), 2 an exit (*code), 3 another error (*err) */
+static int inst_call(inst_t *in, const char *name, const int32_t *args, int nargs, int32_t *res, int nres,
+                     wasm_trap_t **trap, wasmtime_error_t **err, int *code) {
+  wasmtime_func_t f;
+  if (!inst_func(in, name, &f)) { fprintf(stderr, "vs-mesh: crash: no export %s\n", name); _exit(1); }
+  wasmtime_val_t a[4], r[4];
+  for (int i = 0; i < nargs; i++) { a[i].kind = WASMTIME_I32; a[i].of.i32 = args[i]; }
+  /* the callee's own result arity (a setter answers a value the protocol does not read) */
+  wasm_functype_t *ft = wasmtime_func_type(in->cx, &f);
+  size_t nr = wasm_functype_results(ft)->size;
+  wasm_functype_delete(ft);
+  if (nr > 4) nr = 4;
+  *trap = NULL;
+  *err = wasmtime_func_call(in->cx, &f, a, nargs, r, nr, trap);
+  if (*err) {
+    if (wasmtime_error_exit_status(*err, code)) return 2;
+    return 3;
+  }
+  if (*trap) return 1;
+  if (nres && res && nr) *res = r[0].of.i32;
+  return 0;
+}
+
+static void worker_done(void) {
+  pthread_mutex_lock(&done_mu);
+  done_count++;
+  pthread_cond_broadcast(&done_cv);
+  pthread_mutex_unlock(&done_mu);
+}
+static void *worker(void *arg) {
+  int w = (int)(intptr_t)arg, wid = w + 1;
+  inst_t in;
+  char who[64];
+  snprintf(who, sizeof who, "worker %d: cannot start", wid);
+  inst_new(&in, who);
+  wasm_trap_t *trap; wasmtime_error_t *err; int code = 0;
+  int32_t a = wid;
+  if (inst_call(&in, "vs_mesh_set_worker_id", &a, 1, NULL, 0, &trap, &err, &code)) die(1, who, err, trap);
+  for (int i = 0; i < nsetters; i++) {
+    if (no_alloc && !strcmp(setters[i], "alloc_set_current_thread_id")) continue;
+    wasmtime_func_t f;
+    if (!inst_func(&in, setters[i], &f)) continue;
+    a = !strcmp(setters[i], "alloc_set_current_thread_id") ? wid + 1 : wid;
+    if (inst_call(&in, setters[i], &a, 1, NULL, 0, &trap, &err, &code)) die(1, who, err, trap);
+  }
+  pthread_barrier_wait(&ready);
+  pthread_barrier_wait(&go);
+  int32_t args[2] = {(int32_t)tcb_base, w}, st = 0;
+  int k = inst_call(&in, "vs_worker_loop", args, 2, &st, 1, &trap, &err, &code);
+  char m[96];
+  if (k == 1) { snprintf(m, sizeof m, "worker %d trapped", wid); die(134, m, NULL, trap); }
+  if (k == 2) { snprintf(m, sizeof m, "worker %d called proc_exit(%d)", wid, code); die(code ? code : 1, m, NULL, NULL); }
+  if (k == 3) { snprintf(m, sizeof m, "worker %d failed", wid); die(1, m, err, NULL); }
+  if (st) {
+    fprintf(stderr, "vs-mesh: crash: worker %d: the globals image main published does not match this module (vs_worker_loop status %d)\n", wid, st);
+    _exit(1);
+  }
+  worker_done();
+  return NULL;
+}
+static long long t_inst, t_init, t_main_end;
+static void *run_main(void *arg) {
+  inst_t in;
+  inst_new(&in, "main: cannot start");
+  pthread_barrier_wait(&ready);
+  wasm_trap_t *trap; wasmtime_error_t *err; int code = 0;
+  int32_t n = nworkers;
+  t_inst = now_ns();
+  if (inst_call(&in, "vs_thread_init", &n, 1, NULL, 0, &trap, &err, &code)) die(1, "main: vs_thread_init", err, trap);
+  t_init = now_ns();
+  pthread_barrier_wait(&go);
+  int k = inst_call(&in, "_start", NULL, 0, NULL, 0, &trap, &err, &code);
+  if (k == 0) main_rc = 0;
+  else if (k == 2) { main_rc = code; wasmtime_error_delete(err); }
+  else if (k == 1) { char *m = msg_of(NULL, trap); fprintf(stderr, "vs-mesh: crash: main trapped: %s\n", m); free(m); main_rc = 134; }
+  else { char *m = msg_of(err, NULL); fprintf(stderr, "vs-mesh: crash: main failed: %s\n", m); free(m); main_rc = 1; }
+  t_main_end = now_ns();
+  if (inst_call(&in, "vs_mesh_shutdown", NULL, 0, NULL, 0, &trap, &err, &code)) {
+    uint8_t *base = wasmtime_sharedmemory_data(shm);
+    __atomic_store_n((uint32_t *)(base + tcb_base + 4), 1u, __ATOMIC_SEQ_CST);
+  }
+  return NULL;
+}
+static pthread_t spawn_big(void *(*fn)(void *), void *arg) {
+  pthread_attr_t at;
+  pthread_attr_init(&at);
+  pthread_attr_setstacksize(&at, THREAD_STACK);
+  pthread_t t;
+  if (pthread_create(&t, &at, fn, arg)) die(1, "pthread_create", NULL, NULL);
+  pthread_attr_destroy(&at);
+  return t;
+}
+static void usage(void) {
+  fprintf(stderr, "usage: vs-meshc <module.threads.wasm> [--workers N] [--no-alloc-id] [-- program args...]\n");
+  exit(2);
+}
+
+int main(int argc, char **argv) {
+  t_start = now_ns();
+  if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) usage();
+  const char *path = argv[1];
+  prog_argv = malloc(sizeof(char *) * (argc + 1));
+  prog_argv[0] = "program";
+  prog_argc = 1;
+  for (int i = 2; i < argc; i++) {
+    if (!strcmp(argv[i], "--workers") && i + 1 < argc) nworkers = atoi(argv[++i]);
+    else if (!strcmp(argv[i], "--no-alloc-id")) no_alloc = 1;
+    else if (!strcmp(argv[i], "--")) { for (int j = i + 1; j < argc; j++) prog_argv[prog_argc++] = argv[j]; break; }
+    else { fprintf(stderr, "vs-mesh: unknown argument: %s\n", argv[i]); usage(); }
+  }
+  if (nworkers < 1 || nworkers > MAXW) { fprintf(stderr, "vs-mesh: --workers must be 1..%d\n", MAXW); usage(); }
+  load_sidecar(path);
+  wasm_config_t *c = wasm_config_new();
+  wasmtime_config_wasm_threads_set(c, true);
+  wasmtime_config_shared_memory_set(c, true);
+  wasmtime_config_wasm_exceptions_set(c, true);
+  wasmtime_config_max_wasm_stack_set(c, WASM_STACK);
+  wasmtime_config_async_stack_size_set(c, 2 * (size_t)WASM_STACK);
+  engine = wasm_engine_new_with_config(c);
+  load_module(path);
+  long long t_mod = now_ns();
+  if (getenv("VS_MESH_PRECOMPILE_ONLY")) return 0;
+  wasm_memorytype_t *mt = NULL;
+  wasmtime_error_t *err;
+  if ((err = wasmtime_memorytype_new((uint64_t)mem_initial, true, (uint64_t)mem_maximum, false, true, 16, &mt)))
+    die(1, "memory type", err, NULL);
+  if ((err = wasmtime_sharedmemory_new(engine, mt, &shm))) die(1, "shared memory", err, NULL);
+  wasm_memorytype_delete(mt);
+  long long need = tcb_base + tcb_size, have = (long long)wasmtime_sharedmemory_data_size(shm);
+  if (have < need) {
+    uint64_t prev;
+    if ((err = wasmtime_sharedmemory_grow(shm, (uint64_t)((need - have + 65535) / 65536), &prev))) die(1, "grow", err, NULL);
+  }
+  pthread_barrier_init(&ready, NULL, nworkers + 1);
+  pthread_barrier_init(&go, NULL, nworkers + 1);
+  pthread_t ws[MAXW]; (void)ws;
+  for (int w = 0; w < nworkers; w++) ws[w] = spawn_big(worker, (void *)(intptr_t)w);
+  pthread_t mt_ = spawn_big(run_main, NULL);
+  pthread_join(mt_, NULL);
+  long long deadline = now_ns() + GRACE_NS;
+  pthread_mutex_lock(&done_mu);
+  while (done_count < nworkers) {
+    long long r = deadline - now_ns();
+    if (r <= 0) break;
+    struct timespec ts;
+    clock_gettime(CLOCK_REALTIME, &ts);
+    long long ns = ts.tv_nsec + (r < 50000000LL ? r : 50000000LL);
+    ts.tv_sec += ns / 1000000000LL;
+    ts.tv_nsec = ns % 1000000000LL;
+    pthread_cond_timedwait(&done_cv, &done_mu, &ts);
+  }
+  pthread_mutex_unlock(&done_mu);
+  if (getenv("VS_MESH_STATS"))
+    fprintf(stderr, "vs-meshc: stats module %.1f inst+ready %.1f thread_init %.1f main_end %.1f exit %.1f ms workers=%d\n",
+            (t_mod - t_start) / 1e6, (t_inst - t_start) / 1e6, (t_init - t_start) / 1e6, (t_main_end - t_start) / 1e6,
+            (now_ns() - t_start) / 1e6, nworkers);
+  fflush(stdout);
+  fflush(stderr);
+  _exit(main_rc);
+}

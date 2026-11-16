@@ -7,7 +7,9 @@ N = int(sys.argv[1]); specs = [s.split('|') for s in sys.argv[2:]]
 ENV = dict(PATH=os.path.expanduser('~/.local/bin') + ':/usr/local/bin:/usr/bin:/bin', HOME=os.environ['HOME'])
 def cmd(kind, w, data, extra):
     if kind == 'cfast': return ['/home/user/w/bench/cfast', data, '--workers', w]
-    _, tree, tag = kind.split(':')
+    host, tree, tag = kind.split(':')
+    if host == 'c':   # the C mesh host (term/hosts/c/vs-meshc), no interpreter in the hot path
+        return [f'{tree}/term/hosts/c/vs-meshc', f'/home/user/w/bin/{tag}.threads.wasm', '--workers', w, '--', data] + extra.split()
     return ['python3', f'{tree}/term/hosts/wasmtime/vs-mesh', f'/home/user/w/bin/{tag}.threads.wasm', '--workers', w, '--', data] + extra.split()
 res = {i: [] for i in range(len(specs))}
 for r in range(N):

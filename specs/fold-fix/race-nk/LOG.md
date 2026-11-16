@@ -97,3 +97,27 @@ not pair 13's lineage), boot.vs re-encode (441/441 parity equal), program_runtim
   kmul 2 = 130 / 139 / 124, kmul 1 = 110 / 100 / 110.
 - 2:25 PM ET universe mint (pair-13 builder b35b5bb0, 13 files, serial cold): definitions 6627 · stale 0 · doubled 0,
   one minter; wall 1178 s (analyzer 220 s, core 254 s, macros 280 s, jit_wasm 188 s).
+
+## 2026-11-16 ~2:55 PM ET — THE C MESH HOST (term/hosts/c/vs-meshc): no interpreter in the hot path
+John 2:44 PM: "eliminate everything in the hot path" (Python fronted every run). vs-meshc.c = vs-mesh's protocol (one
+shared memory, N+1 instances, stamps, READY/GO, vs_thread_init, _start, vs_worker_loop, vs_mesh_shutdown, exit codes)
+over the prebuilt wasmtime 45.0.1 C library (term/hosts/c/build, no Rust), with the content-addressed precompiled
+module (sha256(module)-fp.cwasm, mapped by wasmtime_module_deserialize_file; a stat memo so a warm run never hashes).
+Startup pieces (load1 ~1.2): python3 start + `import wasmtime` 53 ms; stock `wasmtime run` of a precompiled hello 30 ms.
+vs-meshc hello: module mapped 1.0 ms, every instance ready 2.0 ms; the rest is the program's own boot.
+A/B, best of 5, interleaved, the R1 link running beside it (load1 1.8–2.0), every hash = cfast's:
+| run | vs-mesh (Python) | vs-meshc (C) |
+|---|---|---|
+| hello 4w | 91.1 ms | 28.4 ms |
+| vanilla pair 13 m5 4w | 240.3 ms (48.1 ns/row) | 189.9 ms (38.0 ns/row) |
+| vanilla pair 13 m5 1w | — | 286.6 ms (57.3 ns/row) |
+| vanilla pair 13 v500k 4w | — | 118.8 ms |
+
+## 2026-11-16 ~2:55 PM ET — Eve flat objects spike (boxed; John 2:44 PM) — verdict: not a near-term lever
+Source: atom.broker release/eve-0.9.3.2 @ b78243104cfc (read only); vendored e31a0798 is its ancestor. No flat code
+runs on VS today (no :vs branch in src/eve/flat; VS reads .cljc's :clj branch → definterface/proxy/java.util.HashMap,
+unresolved on VS per lane-m/vs-flat-validation). A flat chunk trades per-block seals for one whole-value SHA-256 at
+pack time — it does not remove hashing — and inside VS every value is built in the runtime domain. For the 407-entry
+map the fold's table is already flat (32 B slots in the window); the most a flat map could save is rt-row-map's ~2.65
+ms, at the cost of a new value kind + core arms (seq, nth on entries, get, vals, count, =, hash, print) + an equality
+ruling. It does not touch the format's seq walk (Eve's flat seq still makes a MapEntry each). Notes: flat-spike.txt.
