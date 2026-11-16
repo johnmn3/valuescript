@@ -57,7 +57,11 @@ gate; ST=$GATE_ST
 [ "$GATE_NK" = 0 ] || die "records gate: non-kernel stales after mint (re-encode cannot fix those)"
 if [ "$ST" != 0 ]; then
   say "kernel stales present ($ST) — running the SCAN re-encode (kernel sources unchanged; parity is the judge)"
-  W2W=$R/root/node_modules/.bin/wat2wasm
+  W2W=""
+  for cand in "$T/node_modules/.bin/wat2wasm" /tmp/wabt139/node_modules/.bin/wat2wasm "$(command -v wat2wasm || true)"; do
+    [ -n "$cand" ] && [ -x "$cand" ] && { W2W=$cand; break; }
+  done
+  [ -n "$W2W" ] || die "wat2wasm not found (clone node_modules, /tmp/wabt139, PATH all missed)"
   FLAGS=""; for f in --enable-exceptions --enable-threads --enable-bulk-memory --enable-saturating-float-to-int --enable-sign-extension --enable-mutable-globals; do
     $W2W --help 2>&1 | grep -q -- "$f" && FLAGS="$FLAGS $f"; done
   step KERNEL-ENCODE-COMPILE $D/logs/enc-compile.log bash -c "cd $T && bin/vs compile toolchain/kernel-encode.vs -o $D/kernel-encode.wasm"
