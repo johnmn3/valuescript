@@ -1,0 +1,9 @@
+C0-leak fourth holder — gate suite on build N2 (postnull), 2026-11-10 ~20:43-20:52 ET
+module out-n2/classes.wasm 12020756 bytes md5=8d23e871eeb42e273da16121a264a650 BUILD-EXIT 0 severe 0
+node24=v24.22.1 node22=v22.21.0 load1 at suite start 4.60
+=== (c) value-equality (node24, 1 rep) ===
+reduce-map-range 500000500000, vector-conj 1000000, hash-map-assoc 100000, fib-25 75025, str-join 588889, sort 0, lazy-filter 500000, atom-swap 100000 — all equal
+=== (a) 64MB reduce-map-range: node24 x3 exit 134, node22 x3 exit 134 ===
+=== heap ladder (node24): N2 64MB exit 134, 72MB exit 0, 80MB exit 0, 88MB exit 0, 96MB exit 0; build7 80MB exit 0 (predecessor: 64 abort / 96 complete) ===
+=== (b) isolation bench3 (build-b3n, BUILD-EXIT 0), 64MB node24 ===
+range-direct exit=0, seq-range exit=0, gate-row exit=134, count-map exit=134, seq-map exit=134, manual-walk exit=0, manual-rest exit=0

@@ -1,0 +1,83 @@
+  ok   argv is the documented invocation
+  ok   --cli run <file.vs> -> 3, rc 0
+  ok   --cli <file.vs> (bare path) -> 3, rc 0
+  ok   inliner table: serve=[-C inlining=y ] bench=[-C inlining=y ] mesh=[] run=[] test=[] 
+  ok   VS_INLINING=1 turns the run row on, VS_INLINING=0 the serve row off
+  ok   VS_INLINING=yes and --inline-flags edit are refused, rc 2
+  ok   VS_INLINING=1 --cli run -> 3, rc 0; -C inlining=y on the program's run only (8 wasmtime runs)
+  ok   p664: a throw caught in a defn whose handler calls string? / ex-message -> [boom: boom], rc 0
+  ok   run: let, str, = and a slurp against the working directory -> [ab true from-cwd], rc 0
+  ok   run: an uncaught throw -> [start], RUN-TRIP form 1 throw #error {  :cause "x"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "x"    :data {}}]  :trace  []}, rc 1
+  ok   run: a symbol nothing binds -> the compile's refusal, nothing run, rc 75
+  ok   run: the scratch directories are removed
+  ok   unknown option -> rc 2
+  ok   --cli run <not-a-file> -> rc 2
+  ok   unknown verb -> rc 2
+  ok   compile completes with 4 receipts and writes p.wasm (rc 0)
+  ok   the linked p.wasm runs -> 3, rc 0
+  ok   compile -o writes o.wasm and o.names there, nothing beside the source
+  ok   compile --debug: o.wasm's bytes, then a name section (the attach-names tool); it runs -> 3
+  ok   F25 over the core: a kept p.wasm and p.names survive `compile p.vs -o o1.wasm` byte for byte; o1.wasm runs -> 3
+  ok   F25 VS_LINK_CORE=0: a kept p.wasm and p.names survive `compile p.vs -o o2.wasm` byte for byte; o2.wasm runs -> 3
+  ok   F25 VS_COMPILE_WINDOW_BYTES=1 VS_COMPILE_WINDOW_SLICE=1: a kept p.wasm and p.names survive `compile p.vs -o o3.wasm` byte for byte; o3.wasm runs -> 3
+  ok   F25: nothing but the outputs lands beside the source
+  ok   F25: the compiles' scratch directories are removed
+  ok   F25: `compile p.vs -o p.wasm` writes p.wasm there (runs -> 3)
+  ok   F25: a compile that fails (rc 75, with and without -o) leaves bad.wasm, y.wasm and y.names as they were
+  ok   F25: `compile p.vs -o p.vs` is refused (rc 2), the source kept
+  ok   --print-argv compile shape (links against the artifact)
+  ok   trailing arguments reach the program as *command-line-args*
+  ok   -Sdescribe prints the describe EDN
+  ok   -Spath refuses by name (rc 2)
+  ok   -X refuses by name (rc 2)
+  ok   -M -e runs the native eval path
+  ok   absent artifact -> rc 3
+  ok   absent wasmtime -> rc 4
+  ok   -q -e '(+ 1 2)' -> 3
+  ok   -q -e '(println (+ 1 2))' -> 3 (the nil render line is dropped, bb-style)
+  FAIL -e (= 1 1): rc=77 out=[V 0 0 1377 vs.jit-wasm/emit-gap L 0 1 0 0]
+  ok   eval: the last value as the interpreter printed it -> [[2 s :k 1/3 {:a 1} 3]]
+  ok   eval: a def's value -> 5; a nil last value -> [a|nil]
+  ok   eval: the scratch directories are removed
+  ok   test: files=5 pass=1 fail=1 walled=3, rc 1 (a failing is -> FAIL; a compile stop and two run trips -> WALLED, named)
+  ok   test --jobs 3: the serial run's verdict lines and summary, in discovery order
+  ok   test --list: the five discovered files
+  ok   test --list: a file .vs-test-fixtures names is not discovered, its neighbour is
+  ok   test over a VS_TEST_DIR suite, no pattern: no legs (a stubbed-failing leg is never run; the summary has none)
+  ok   test --rebank with the legs off -> rc 2 (a bank carries both legs)
+  ok   test <pattern>: files=1 pass=1, rc 0
+  ok   test never writes the test tree
+  ok   test with no matching file -> rc 1 (never empty-green)
+  ok   windowed compile: 3 windows, the in-process receipts and bytes; below the threshold none
+  ok   the windowed w.wasm runs -> 42
+  ok   test, windowed: files=1 pass=1, rc 0
+  ok   the windows' scratch directories are removed
+  ok   compile links over the core (valuescript-core.wasm): p.wasm 348130 B runs -> 3
+  ok   VS_LINK_CORE=0 links over the builder in-process (450936 B; over the core 348130 B)
+  ok   a program naming a compiler namespace (vs.macros) links over the builder (U) -> [a.b.c], the builder's answer
+  ok   a vs.interop call with no require compiles behind vs.interop -> [java.lang.Long]
+  ok   the eval printer composes no prelude (--java-libs of a spliced eval program is empty)
+  ok   java-libs: instance? of a non-type -> [interop.vs ]; Long/parseLong (its require first), .getMessage (the file that registers it, not one that only calls it) -> [interop.vs Number.vs Long.vs Throwable.vs ]
+  ok   a method registered from another class's file: .toURI beside java.io.File loads java/net/URI.vs (its require first) -> [interop.vs File.vs URISyntaxException.vs URI.vs ]; with no File, nothing -> [interop.vs ]
+  ok   java-libs: .isEmpty / Object's methods load a built-in class's registration (never java.util.Deque's); a loaded File's toString stops the search, .hashCode still finds String's; a methods-only second registration (URI.vs adding File's toURI) makes no File live; a deftype's own method block loads none; a $ class requires as itself
+  ok   java-scan: the dot form's member, .. members and memfn's method are M findings; a -field is none
+  ok   no Java spelling (a served method, a catch class, a program-runtime arm, a field read): the argv is unchanged
+  ok   slurp / spit: alone, no prelude; beside a Java spelling, or of a literal that is no string (nil), clojure/java/io.vs loads -> [interop.vs File.vs io.vs ]
+  ok   --help rc 0
+  ok   --version -> [vs 0.0.1]
+  ok   edit with no file -> rc 2
+  ok   edit <a directory> -> rc 2
+  ok   edit with keys on a pipe: End b c C-q -> abc on disk, 2 saves, rc 0
+  ok   edit --debug: the cached editor's bytes, then a name section; keys on a pipe -> abc on disk, rc 0
+  ok   compile: the module carries its map; (+ x 2) maps to q.vs:2:3
+  FAIL user macro breadcrumb: rc=75 []
+  ok   --sourcemap round trip: detranspile gives the source back; its compile is the same bytes
+  ok   compile with a cold tool cache: the attach tool is built beside the link; the map lands
+  ok   VS_SOURCEMAP=0: no map; detranspile --map refuses it, rc 1
+  ok   vs dwarf: .debug_info / .debug_line appended -> [DWARF: /home/hatch/workspace/teavm-coord/sister-impl/lane-o/battery/work/tmp/tmp.GRimRxFzmB/sm/q.dwarf.wasm (9 rows, 3 subprograms, 1 files, 1187290 -> 1187621 B)]
+  ok   vs dwarf of a map-less module -> rc 1
+  ok   run: a trap's frames read through the map (rc 134)
+  ok   detranspile of a module with no map: wasm DSL, its data segment kept
+  ok   static: a top-level require aliases clojure.set; eval raises UnsupportedOperationException -> [(1 2) :static ]
+  ok   --repl: eval reads the program's defn by name -> [(1 2) 11 ]
+  ok   VS_REPL_ATTACH=1: a REPL on stdin after the program's forms -> [(1 2) 11 42 10 "(if a (do b))" ]

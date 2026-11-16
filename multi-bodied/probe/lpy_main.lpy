@@ -1,0 +1,68 @@
+(ns probe.lpy-main
+  "Multi-bodied cohost Phase 0a probe (basilisp body): separate basilisp
+   processes open the SAME Eve file domain at /tmp/mb-dom-lpy, read/write
+   one mmap atom 'mb/probe', print value + eve.atom/seal +
+   eve.digest/root-digest so cross-process agreement can be diffed.
+   (Lane copy of the probe agent's /tmp/mb-lpy-probe original.)"
+  (:refer-clojure :exclude [swap!])
+  (:require [eve.atom :as ea]
+            [eve.host :refer [swap!]]
+            [eve.digest :as dg]
+            [eve.deftype-proto.data :as d])
+  (:import sys))
+
+(println "MARK loaded") (flush)
+
+(def dom-path "/tmp/mb-dom-lpy")
+(def atom-name "mb/probe")
+
+(def initial
+  {:name    "mb-probe"
+   :count   41
+   :ratio   2.5
+   :tags    #{:alpha :beta}
+   :items   [10 20 30]
+   :seq     (list 1 2 3)
+   :nested  {:inner "x" :n 7}})
+
+(defn- report [label h]
+  (let [v @h]
+    (println label "VALUE" (pr-str v)) (flush)
+    (println label "SEAL" (pr-str (ea/seal h))) (flush)
+    (println label "DIGEST" (pr-str (dg/root-digest (d/-eve-sio v) (d/-root-header-off v) v))) (flush)))
+
+(defn -main [& [cmd]]
+  (println "MARK main" cmd) (flush)
+  (case cmd
+    "create"
+    (let [dom (ea/persistent-atom-domain dom-path)
+          _   (do (println "MARK domain-open") (flush))
+          h   (ea/lookup-or-create-mmap-atom! dom atom-name initial)
+          _   (do (println "MARK atom-created") (flush))]
+      (report "P1" h)
+      (ea/close-atom-domain! dom)
+      (println "P1 DONE") (flush))
+
+    "join-swap"
+    (let [dom (ea/persistent-atom-domain dom-path)
+          h   (ea/lookup-or-create-mmap-atom! dom atom-name nil)]
+      (report "P2-BEFORE" h)
+      (swap! h (fn [v] (-> v
+                           (assoc :touched-by "p2")
+                           (update :count inc))))
+      (report "P2-AFTER" h)
+      (ea/close-atom-domain! dom)
+      (println "P2 DONE") (flush))
+
+    "verify"
+    (let [dom (ea/persistent-atom-domain dom-path)
+          h   (ea/lookup-or-create-mmap-atom! dom atom-name nil)]
+      (report "P3" h)
+      (ea/close-atom-domain! dom)
+      (println "P3 DONE") (flush))
+
+    (do (println "usage: create | join-swap | verify")
+        (sys/exit 2))))
+
+(when (= *main-ns* 'probe.lpy-main)
+  (apply -main *command-line-args*))

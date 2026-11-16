@@ -1,0 +1,899 @@
+# 07-measure raw numbers — collected 2026-11-10 15:26–16:05 ET on this box (4 cores, 15 GB), Node v22.23.4 (V8 12.4.254.21-node.57), binaryen wasm-opt 132 (npm binaryen.js), wasm-tools 1.241.2, java 21.0.12
+# module: /home/user/w/m07/out-adv/classes.wasm built by multi-bodied/teavm/build.sh (OPT=2 ADVANCED, fast analysis), main ns bench2 (= bench.clj workloads, args: reps names...). Build wall 37.6 s.
+
+## A. binaryen variants (input classes.wasm 11,838,281 B; -g keeps names; features: gc,reference-types,exception-handling,bulk-memory,nontrapping-fptoint,sign-ext,mutable-globals,multivalue)
+o2 rc=0 44.466781029s size=6145426 load=1.25 1.28 1.12 args=-O2
+o3 rc=0 56.999997900s size=6273306 load=1.53 1.35 1.16 args=-O3
+cw-o3 rc=0 57.441877963s size=6296658 load=1.24 1.30 1.15 args=--closed-world -O3
+cw-gufa-o3 rc=0 473.565635615s size=6061404 load=2.13 1.97 1.54 args=--closed-world --type-ssa --gufa -O3 --type-merging --type-refining --remove-unused-types -O3
+o3-tnh rc=0 56s size=6202694 load=1.20 1.90 1.78 args=-tnh -O3
+NOTE: --all-features output (binaryen 132) fails to compile on Node 22: 'invalid heap type stringview_wtf16' after -O2; 'unknown import kind 0x7e' on plain roundtrip. cw-* (closed world) variants compile but trap: bench2::main_$caller$exported$0 body reduced to 'unreachable'. cw-gufa-o3-tnh run stopped (same closed-world defect).
+
+## B. timing matrix (each config: 3 node processes x 5 in-process reps per workload; cell = best of the 15; ms). (Nx) = speedup vs the column-1 baseline named in header
+| config | reduce-map-range·1e6 | vector-conj·1e6 | hash-map-assoc·1e5 | fib-25 | str-join·1e5 | sort·1e5 | lazy-filter·1e6 | atom-swap·1e5 | load1 max | fails |
+|---|---|---|---|---|---|---|---|---|---|---|
+| raw | 175.9 (0.96x) | 160.4 (0.87x) | 254.7 (1.13x) | 15.4 (1.10x) | 67.3 (0.96x) | 72.3 (1.08x) | 54.4 (0.77x) | 3.6 (0.64x) | 1.75 | 0 |
+| o2 | 201.0 (0.84x) | 145.3 (0.96x) | 279.1 (1.04x) | 14.1 (1.21x) | 59.3 (1.09x) | 67.1 (1.17x) | 35.2 (1.19x) | 1.9 (1.21x) | 2.53 | 0 |
+| o3 | 179.7 (0.94x) | 154.8 (0.90x) | 262.6 (1.10x) | 13.7 (1.24x) | 58.0 (1.12x) | 82.7 (0.95x) | 37.7 (1.11x) | 1.7 (1.35x) | 2.45 | 0 |
+| o2+inl | 225.8 (0.75x) | 157.6 (0.89x) | 294.1 (0.98x) | 14.1 (1.21x) | 56.8 (1.14x) | 77.9 (1.01x) | 43.4 (0.97x) | 2.4 (0.96x) | 2.70 | 0 |
+| o2+inl-big | 195.7 (0.86x) | 159.2 (0.88x) | 292.6 (0.99x) | 15.9 (1.07x) | 60.3 (1.08x) | 62.3 (1.26x) | 36.6 (1.15x) | 1.5 (1.53x) | 2.79 | 0 |
+| o2+noliftoff | — | — | — | — | — | — | — | — | 2.04 | 0 |
+| o2+tierbudget1e5 | 204.6 (0.82x) | 155.4 (0.90x) | 323.4 (0.89x) | 18.6 (0.91x) | 76.1 (0.85x) | 72.2 (1.08x) | 40.1 (1.05x) | 1.8 (1.28x) | 2.31 | 0 |
+| o2+semi64 | 225.2 (0.75x) | 167.0 (0.84x) | 227.7 (1.27x) | 13.4 (1.27x) | 25.5 (2.55x) | 75.7 (1.03x) | 46.7 (0.90x) | 2.2 (1.05x) | 2.24 | 0 |
+| o2+semi128 | 94.0 (1.79x) | 136.6 (1.02x) | 222.8 (1.30x) | 15.6 (1.09x) | 23.1 (2.81x) | 64.3 (1.22x) | 39.6 (1.06x) | 1.7 (1.35x) | 2.19 | 0 |
+| o2+turboshaft | 182.4 (0.92x) | 155.9 (0.90x) | 280.5 (1.03x) | 18.6 (0.91x) | 60.1 (1.08x) | 63.8 (1.23x) | 33.3 (1.26x) | 2.0 (1.15x) | 2.27 | 0 |
+| o2+assumecast | 200.7 (0.84x) | 131.2 (1.07x) | 281.9 (1.02x) | 13.4 (1.27x) | 58.6 (1.11x) | 62.7 (1.25x) | 27.6 (1.52x) | 1.5 (1.53x) | 2.25 | 0 |
+| o2+skipnull | 203.4 (0.83x) | 173.0 (0.81x) | 299.3 (0.97x) | 17.0 (1.00x) | 67.2 (0.97x) | 85.5 (0.92x) | 30.6 (1.37x) | 1.9 (1.21x) | 2.29 | 0 |
+| raw+inl | 236.6 (0.71x) | 171.0 (0.82x) | 291.7 (0.99x) | 17.8 (0.96x) | 63.0 (1.03x) | 75.9 (1.03x) | 55.1 (0.76x) | 2.8 (0.82x) | 2.49 | 0 |
+| o2+inl+semi64 | 216.0 (0.78x) | 146.4 (0.95x) | 304.3 (0.95x) | 16.2 (1.05x) | 26.6 (2.44x) | 73.4 (1.07x) | 44.7 (0.94x) | 1.8 (1.28x) | 2.64 | 0 |
+| o2-repeat | 202.1 (0.83x) | 152.2 (0.92x) | 273.6 (1.06x) | 13.2 (1.29x) | 63.4 (1.02x) | 82.6 (0.95x) | 28.7 (1.46x) | 1.6 (1.44x) | 2.79 | 0 |
+| o2-r2 | 168.5 | 139.8 | 288.9 | 17.0 | 64.9 | 78.3 | 42.0 | 2.3 | 2.82 | 0 |
+| o2+semi128-r2 | 97.3 (1.73x) | 130.9 (1.07x) | 226.1 (1.28x) | 16.2 (1.05x) | 25.7 (2.53x) | 84.0 (0.93x) | 41.7 (1.01x) | 1.8 (1.28x) | 3.01 | 0 |
+| o2+semi256 | 100.7 (1.67x) | 112.6 (1.24x) | 222.0 (1.30x) | 16.1 (1.06x) | 27.0 (2.40x) | 75.4 (1.04x) | 45.2 (0.93x) | 2.0 (1.15x) | 2.88 | 0 |
+| o3+semi128 | 84.4 (2.00x) | 130.7 (1.07x) | 238.0 (1.21x) | 16.5 (1.03x) | 24.7 (2.63x) | 86.0 (0.91x) | 40.6 (1.03x) | 1.7 (1.35x) | 2.73 | 0 |
+| raw+semi128 | 133.5 (1.26x) | 136.7 (1.02x) | 222.5 (1.30x) | 15.1 (1.13x) | 24.3 (2.67x) | 72.3 (1.08x) | 42.5 (0.99x) | 2.1 (1.10x) | 2.56 | 0 |
+| o2+semi32 | 188.1 (0.90x) | 155.5 (0.90x) | 257.1 (1.12x) | 15.0 (1.13x) | 62.0 (1.05x) | 70.6 (1.11x) | 45.5 (0.92x) | 2.0 (1.15x) | 2.40 | 0 |
+| o3-tnh | 188.1 (0.90x) | 165.8 (0.84x) | 264.3 (1.09x) | 15.1 (1.13x) | 67.2 (0.97x) | 72.3 (1.08x) | 28.5 (1.47x) | 1.6 (1.44x) | 1.18 | 0 |
+| o3-tnh+semi128 | 90.8 (1.86x) | 130.9 (1.07x) | 194.6 (1.48x) | 13.8 (1.23x) | 22.8 (2.85x) | 84.5 (0.93x) | 41.1 (1.02x) | 1.7 (1.35x) | 1.14 | 0 |
+o2+noliftoff: run1 timeout 180 s (no output); probe 2: timeout 170 s, atom-swap only, no output
+
+## B2. load ms (module compile+instantiate, from run-gc.js) per run
+o2  320.4ms main=5615.1ms 294.5ms main=5290.2ms 298.0ms main=5722.3ms
+o2+assumecast  396.5ms main=5722.8ms 388.0ms main=5906.6ms 310.3ms main=5384.8ms
+o2+inl  339.8ms main=5633.6ms 305.0ms main=5922.3ms 349.8ms main=6179.6ms
+o2+inl+semi64  309.9ms main=5246.7ms 371.5ms main=5455.0ms 365.8ms main=5577.8ms
+o2+inl-big  384.1ms main=5511.0ms 316.3ms main=6314.8ms 341.3ms main=5864.4ms
+o2+semi128  370.4ms main=5073.4ms 351.9ms main=4781.7ms 299.7ms main=4881.0ms
+o2+semi128-r2  325.0ms main=4831.2ms 333.8ms main=4463.9ms 348.4ms main=4302.2ms
+o2+semi256  315.6ms main=4459.0ms 312.1ms main=4493.5ms 344.9ms main=4542.5ms
+o2+semi32  305.5ms main=5285.0ms 319.9ms main=5131.5ms 338.8ms main=5496.4ms
+o2+semi64  311.5ms main=5127.8ms 351.6ms main=5721.4ms 346.3ms main=5604.2ms
+o2+skipnull  330.8ms main=5820.6ms 378.6ms main=6146.2ms 367.5ms main=5765.1ms
+o2+tierbudget1e5  391.2ms main=5953.9ms 338.3ms main=5969.0ms 352.1ms main=5927.2ms
+o2+turboshaft  308.0ms main=5517.9ms 393.7ms main=5875.2ms 367.3ms main=5482.8ms
+o2-r2  360.8ms main=5641.7ms 270.0ms main=5099.5ms 248.7ms main=5417.1ms
+o2-repeat  288.2ms main=5442.0ms 311.6ms main=5831.7ms 315.6ms main=6164.5ms
+o3  284.7ms main=5558.1ms 313.3ms main=5379.2ms 347.4ms main=5370.8ms
+o3+semi128  329.1ms main=4404.7ms 299.8ms main=4474.2ms 333.7ms main=4352.9ms
+o3-tnh  264.3ms main=5279.1ms 258.5ms main=5369.4ms 299.4ms main=5134.8ms
+o3-tnh+semi128  338.0ms main=4151.1ms 341.5ms main=4481.8ms 322.2ms main=4277.0ms
+raw  396.2ms main=5789.5ms 365.3ms main=5943.3ms 377.2ms main=6122.2ms
+raw+inl  376.3ms main=6499.0ms 453.6ms main=6281.8ms 432.6ms main=6040.9ms
+raw+semi128  372.1ms main=4474.1ms 446.8ms main=4697.7ms 398.9ms main=4661.0ms
+
+## B3. WebAssembly.compile() of o2.wasm (lazy): 
+COMPILE [] rc=0 .098326023s compiled load=2.18 2.33 1.90
+COMPILE [--no-liftoff] rc=0 .080871461s compiled load=2.18 2.33 1.90
+COMPILE [--liftoff-only] rc=0 .081359296s compiled load=2.18 2.33 1.90
+
+## C. static census
+### wasm-opt --metrics, Stage-1 artifact /home/user/w/tvm1/out/bench-adv classes.wasm (left) vs opt.wasm (-O2) (right)
+Metrics|Metrics
+total|total
+ [exports]:17      | [exports]:17      
+ [funcs]:85396   | [funcs]:18410   
+ [globals]:31477   | [globals]:31121   
+ [imports]:51      | [imports]:50      
+ [memories]:0       | [memories]:0       
+ [memory-data]:460951  | [memory-data]:460951  
+ [tables]:0       | [tables]:0       
+ [tags]:1       | [tags]:1       
+ [total]:1842485 | [total]:1079667 
+ [vars]:34353   | [vars]:21961   
+ ArrayCopy:102     | ArrayCopy:99      
+ ArrayGet:1373    | ArrayGet:1347    
+ ArrayLen:720     | ArrayLen:702     
+ ArrayNew:19      | ArrayNew:23      
+ ArrayNewFixed:1176    | ArrayNewFixed:1041    
+ ArraySet:25335   | ArraySet:25316   
+ Binary:19874   | Binary:20030   
+ Block:36377   | Block:24274   
+ BrOn:179     | BrOn:163     
+ Break:9703    | Break:6781    
+ Call:154096  | Call:83739   
+ CallRef:17779   | CallRef:19039   
+ Const:83255   | Const:88283   
+ Drop:5611    | Drop:9566    
+ GlobalGet:204799  | GlobalGet:205714  
+ GlobalSet:11177   | GlobalSet:10970   
+ I31Get:2       | I31Get:2       
+ If:20576   | If:19296   
+ Load:65      | Load:65      
+ LocalGet:757063  | LocalGet:135130  
+ LocalSet:63965   | LocalSet:49551   
+ Loop:1517    | Loop:1506    
+ MemoryCopy:1       | MemoryCopy:1       
+ MemoryGrow:1       | MemoryGrow:1       
+ Pop:496     | Pop:449     
+ RefAs:2       | RefAs:138     
+ RefCast:81113   | RefCast:19920   
+ RefEq:2558    | RefEq:2557    
+ RefFunc:89718   | RefFunc:89575   
+ RefI31:2       | RefI31:2       
+ RefIsNull:3938    | RefIsNull:3869    
+ RefNull:32666   | RefNull:57611   
+ RefTest:553     | RefTest:541     
+ Return:10324   | Return:8623    
+ Store:65      | Select:526     
+ StructGet:48171   | Store:65      
+ StructNew:39673   | StructGet:49502   
+ StructSet:106757  | StructNew:39081   
+ Switch:135     | StructSet:97015   
+ Throw:1680    | Switch:127     
+ Try:496     | Throw:1624    
+ Unary:9309    | Try:449     
+ Unreachable:64      | Unary:5016    
+| Unreachable:338     
+### WAT census of raw bench2 classes.wasm (wasm-tools print; awk)
+functions 85492 (incl imports); @caller vtable thunks 64976; @isSupertypes 3310; <clinit> 2296; @newInstance 3073
+call 154209; call_ref 17785 = class-init checks (global.get X@initializer; call_ref 0) 7879 + vtable/interface dispatch 9887 + other 19; call_indirect 0; tables 0
+ref.cast 81199 = in @caller thunks 64976 + on vtable (interface-merged VT) 9887 + other 6336; ref.test 553; br_on_cast 164; call X@isSupertypes 356
+call Long.valueOf 262, Double.valueOf 43, Integer.valueOf 2866, Numbers.num* 97; struct.new* in code 10141
+types: 11553 total = 2752 in 154 rec groups (largest 1352,253,186,183,89,54) + 8801 singleton groups; 3392 sub types, 0 final; 3382 struct, 19 array, 8215 func types; 180 VT<..> vtable types
+largest functions in o2.wasm (WAT lines):
+309300 $teavm@initializer
+84490 $clojure.core__init::<clinit>
+18189 $clojure.spec.alpha__init::<clinit>
+8833 $clojure.asm.ClassWriter::toByteArray
+6709 $clojure.java.io__init::<clinit>
+5223 $java.util.regex.AbstractCharClass$PredefinedCharacterClasses::<clinit>
+
+## D. CPU profiles (node --cpu-prof, 100 us; per workload, 10 reps; window = first..last sample under bench2$fn__*; GC and (program) samples in window included)
+### raw-all atom-swap-1e5 BENCH atom-swap-1e5 2.2 ms  all 23.2 10.6 23.5 2.2 2.6 4.4 4.9 4.5 4.4 4.4  value 100000 load=1.67 1.14 1.05
+# window 86.4 ms, 249 samples
+CAT  33.3% clojure runtime classes (clojure.lang.*)
+CAT  25.7% boxing/box ops
+CAT  12.9% teavm classlib/runtime
+CAT  11.6% bench code
+CAT   8.8% GC (allocation pressure)
+CAT   5.6% virtual/interface dispatch thunk (@caller)
+CAT   2.0% clojure.core fn classes
+SUB  25.7% boxing/box ops
+SUB  13.7% clj-rt clojure.lang.Numbers
+SUB  12.0% clj-rt clojure.lang.ARef
+SUB  11.6% bench code
+SUB   8.8% GC (allocation pressure)
+SUB   8.0% teavm classlib/runtime java.util.concurrent.atomic.AtomicReference
+SUB   5.6% clj-rt clojure.lang.Numbers$LongOps
+SUB   5.6% virtual/interface dispatch thunk (@caller)
+SUB   4.8% teavm classlib/runtime teavm@classObject
+SUB   2.0% clojure.core fn classes
+SUB   1.6% clj-rt clojure.lang.Atom
+SUB   0.4% clj-rt clojure.lang.Symbol
+FN   23.3% java.lang.Long::valueOf
+FN   13.3% clojure.lang.Numbers::inc_0
+FN   11.6% bench2$fn__27::invoke
+FN   11.2% clojure.lang.ARef::notifyWatches
+FN    8.8% (garbage collector)
+FN    8.0% java.util.concurrent.atomic.AtomicReference::compareAndSet
+FN    5.6% clojure.lang.Numbers$LongOps::inc
+FN    4.8% teavm@classObject
+FN    4.8% bench2$fn__27::invoke@caller
+FN    2.4% clojure.lang.Numbers::num
+FN    1.6% clojure.lang.Atom::swap_0
+FN    1.2% clojure.core$swap_BANG_::invokeStatic
+FN    0.8% clojure.lang.Numbers$LongOps::inc@caller
+FN    0.4% clojure.lang.Symbol::hashCode
+FN    0.4% clojure.core$inc::invoke
+### raw-all fib-25 BENCH fib-25 22.0 ms  all 63.5 27.5 22.0 26.1 22.8 22.9 24.9 26.5 25.2 26.3  value 75025 load=1.60 1.11 1.04
+# window 288.1 ms, 1472 samples
+CAT  32.8% clojure runtime classes (clojure.lang.*)
+CAT  22.1% bench code
+CAT  16.4% numeric type dispatch (Numbers.ops)
+CAT  15.6% boxing/box ops
+CAT   7.4% GC (allocation pressure)
+CAT   3.3% virtual/interface dispatch thunk (@caller)
+CAT   1.8% teavm classlib/runtime
+CAT   0.5% class-init check
+SUB  26.8% clj-rt clojure.lang.Numbers
+SUB  22.1% bench code
+SUB  16.4% numeric type dispatch (Numbers.ops)
+SUB  15.6% boxing/box ops
+SUB   7.4% GC (allocation pressure)
+SUB   6.0% clj-rt clojure.lang.Numbers$LongOps
+SUB   3.3% virtual/interface dispatch thunk (@caller)
+SUB   1.8% teavm classlib/runtime java.lang.Math
+SUB   0.5% class-init check
+SUB   0.1% teavm classlib/runtime java.lang.Object
+FN   21.9% bench2$fib::invokeStatic
+FN   16.4% clojure.lang.Numbers::ops
+FN   15.1% java.lang.Long::valueOf
+FN   13.5% clojure.lang.Numbers::minus
+FN    7.4% (garbage collector)
+FN    7.4% clojure.lang.Numbers::add_1
+FN    3.9% clojure.lang.Numbers::minus_2
+FN    3.5% clojure.lang.Numbers$LongOps::combine
+FN    3.1% bench2$fib::invoke@caller
+FN    2.2% clojure.lang.Numbers$LongOps::lt
+FN    1.8% java.lang.Math::addExact
+FN    1.6% clojure.lang.Numbers::minus_0
+FN    0.5% teavm@dummyInitializer
+FN    0.4% clojure.lang.Numbers::num
+FN    0.3% bench2$fib::invoke
+### raw-all hash-map-assoc-1e5 BENCH hash-map-assoc-1e5 377.7 ms  all 533.0 404.9 449.7 410.4 487.5 623.0 411.5 406.8 377.7 441.3  value 100000 load=1.60 1.11 1.04
+# window 4541.4 ms, 21573 samples
+CAT  30.4% clojure runtime classes (clojure.lang.*)
+CAT  19.7% teavm classlib/runtime
+CAT  15.2% JS boundary (WeakRef/strings)
+CAT  11.9% GC (allocation pressure)
+CAT  11.3% array alloc/clone helpers
+CAT   6.2% string ops (classlib)
+CAT   4.5% clojure.core fn classes
+CAT   0.4% virtual/interface dispatch thunk (@caller)
+CAT   0.3% class-init check
+CAT   0.1% bench code
+CAT   0.0% boxing/box ops
+SUB  19.4% teavm classlib/runtime java.util.concurrent.ConcurrentHashMap
+SUB  15.2% JS boundary (WeakRef/strings)
+SUB  13.7% clj-rt clojure.lang.PersistentHashMap$ArrayNode
+SUB  11.9% GC (allocation pressure)
+SUB  11.3% array alloc/clone helpers
+SUB  10.2% clj-rt clojure.lang.PersistentHashMap$BitmapIndexedNode
+SUB   6.2% string ops (classlib)
+SUB   4.5% clojure.core fn classes
+SUB   1.6% clj-rt clojure.lang.Util
+SUB   1.3% clj-rt clojure.lang.RT
+SUB   1.2% clj-rt clojure.lang.Keyword
+SUB   1.1% clj-rt clojure.lang.LongRange
+SUB   0.5% clj-rt clojure.lang.ArraySeq
+SUB   0.4% clj-rt clojure.lang.Symbol
+SUB   0.4% virtual/interface dispatch thunk (@caller)
+FN   18.9% java.util.concurrent.ConcurrentHashMap::getEntry_0
+FN   13.7% clojure.lang.PersistentHashMap$ArrayNode::assoc_0
+FN   11.9% (garbage collector)
+FN   11.5% deref
+FN   10.6% Array<java.lang.Object>::clone
+FN    9.9% clojure.lang.PersistentHashMap$BitmapIndexedNode::assoc_0
+FN    2.2% java.lang.AbstractStringBuilder::insert_8
+FN    2.1% createWeakRef
+FN    1.7% wasm-to-js
+FN    1.7% clojure.core$str::invokeStatic
+FN    1.5% clojure.lang.Util::hasheq
+FN    1.2% clojure.lang.Keyword::intern
+FN    1.1% clojure.lang.LongRange::reduce
+FN    1.1% clojure.lang.RT::assoc
+FN    1.1% java.lang.AbstractStringBuilder::insert_1
+### raw-all lazy-filter-1e6 BENCH lazy-filter-1e6 52.5 ms  all 242.5 85.9 65.9 52.5 56.0 62.2 59.6 54.8 57.1 59.2  value 500000 load=1.67 1.14 1.05
+# window 797.5 ms, 4114 samples
+CAT  37.6% clojure.core fn classes
+CAT  23.6% clojure runtime classes (clojure.lang.*)
+CAT  22.7% GC (allocation pressure)
+CAT   5.6% virtual/interface dispatch thunk (@caller)
+CAT   5.1% casts/instanceof
+CAT   2.2% boxing/box ops
+CAT   1.6% teavm classlib/runtime
+CAT   1.0% bench code
+CAT   0.4% class-init check
+CAT   0.1% array alloc/clone helpers
+SUB  37.6% clojure.core fn classes
+SUB  22.7% GC (allocation pressure)
+SUB   8.6% clj-rt clojure.lang.ChunkedCons
+SUB   7.0% clj-rt clojure.lang.RT
+SUB   5.7% clj-rt clojure.lang.ArrayChunk
+SUB   5.6% virtual/interface dispatch thunk (@caller)
+SUB   5.1% casts/instanceof
+SUB   2.2% boxing/box ops
+SUB   1.6% teavm classlib/runtime java.lang.Math
+SUB   1.0% bench code
+SUB   1.0% clj-rt clojure.lang.LazySeq
+SUB   0.8% clj-rt clojure.lang.LongRange
+SUB   0.4% class-init check
+SUB   0.3% clj-rt clojure.lang.Numbers
+SUB   0.1% array alloc/clone helpers
+FN   29.4% clojure.core$filter$fn__5981::invoke
+FN   22.7% (garbage collector)
+FN    8.3% clojure.lang.ChunkedCons::next
+FN    6.7% clojure.lang.RT::count
+FN    5.7% clojure.lang.ArrayChunk::dropFirst
+FN    5.3% clojure.core$filter$fn__5981::invoke@caller
+FN    5.1% clojure.lang.Counted@isSupertypes
+FN    4.6% clojure.core$chunk_append::invokeStatic
+FN    1.6% java.lang.Math::toIntExact
+FN    1.5% java.lang.Long::longValue
+FN    1.5% clojure.core$chunk_buffer::invokeStatic
+FN    1.0% bench2$fn__25::invoke
+FN    1.0% clojure.lang.LazySeq::seq
+FN    0.8% clojure.core$filter::invokeStatic
+FN    0.5% clojure.lang.LongRange::create
+### raw-all reduce-map-range-1e6 BENCH reduce-map-range-1e6 235.0 ms  all 379.9 351.3 405.5 254.1 239.3 297.0 326.7 317.5 286.2 235.0  value 500000500000 load=1.57 1.10 1.03
+# window 3093.2 ms, 15967 samples
+CAT  70.2% GC (allocation pressure)
+CAT  10.3% clojure.core fn classes
+CAT   8.3% clojure runtime classes (clojure.lang.*)
+CAT   5.3% boxing/box ops
+CAT   2.7% numeric type dispatch (Numbers.ops)
+CAT   2.1% virtual/interface dispatch thunk (@caller)
+CAT   0.5% casts/instanceof
+CAT   0.4% class-init check
+CAT   0.3% teavm classlib/runtime
+CAT   0.1% array alloc/clone helpers
+SUB  70.2% GC (allocation pressure)
+SUB  10.3% clojure.core fn classes
+SUB   5.4% clj-rt clojure.lang.ArrayChunk
+SUB   5.3% boxing/box ops
+SUB   2.7% numeric type dispatch (Numbers.ops)
+SUB   2.1% virtual/interface dispatch thunk (@caller)
+SUB   1.3% clj-rt clojure.lang.Numbers
+SUB   0.6% clj-rt clojure.lang.Numbers$LongOps
+SUB   0.5% casts/instanceof
+SUB   0.4% class-init check
+SUB   0.4% clj-rt clojure.lang.RT
+SUB   0.3% clj-rt clojure.lang.LongRange
+SUB   0.3% teavm classlib/runtime java.lang.Math
+SUB   0.2% clj-rt clojure.lang.LazySeq
+SUB   0.1% clj-rt clojure.lang.ChunkedCons
+FN   70.2% (garbage collector)
+FN    7.5% clojure.core$map$fn__5954::invoke
+FN    5.4% clojure.lang.ArrayChunk::reduce
+FN    2.7% clojure.lang.Numbers::ops
+FN    2.6% java.lang.Long::valueOf
+FN    2.2% clojure.lang.Numbers::num
+FN    1.6% clojure.core.protocols$fn__8270::invoke
+FN    0.8% clojure.core$map$fn__5954::invoke@caller
+FN    0.6% clojure.core$chunk_buffer::invokeStatic
+FN    0.6% clojure.lang.Numbers::add_0
+FN    0.6% clojure.lang.Numbers$LongOps::combine
+FN    0.6% clojure.lang.Numbers$LongOps::inc@caller
+FN    0.4% clojure.lang.Counted@isSupertypes
+FN    0.4% java.lang.Long::longValue@caller
+FN    0.4% clojure.lang.Numbers::inc
+### raw-all sort-1e5 BENCH sort-1e5 83.7 ms  all 183.5 95.5 83.7 89.0 88.3 126.8 128.0 119.3 99.4 127.1  value 0 load=1.64 1.13 1.04
+# window 1142.6 ms, 5819 samples
+CAT  34.0% teavm classlib/runtime
+CAT  28.0% clojure runtime classes (clojure.lang.*)
+CAT  18.6% GC (allocation pressure)
+CAT   5.9% numeric type dispatch (Numbers.ops)
+CAT   4.8% clojure.core fn classes
+CAT   4.5% virtual/interface dispatch thunk (@caller)
+CAT   2.5% boxing/box ops
+CAT   1.1% array alloc/clone helpers
+CAT   0.2% class-init check
+CAT   0.2% casts/instanceof
+CAT   0.1% bench code
+SUB  32.4% teavm classlib/runtime java.util.Arrays
+SUB  18.6% GC (allocation pressure)
+SUB  17.0% clj-rt clojure.lang.Numbers
+SUB   5.9% numeric type dispatch (Numbers.ops)
+SUB   4.8% clojure.core fn classes
+SUB   4.5% virtual/interface dispatch thunk (@caller)
+SUB   2.8% clj-rt clojure.lang.ChunkedCons
+SUB   2.6% clj-rt clojure.lang.RT
+SUB   2.6% clj-rt clojure.lang.AFunction
+SUB   2.5% boxing/box ops
+SUB   1.6% clj-rt clojure.lang.ArrayChunk
+SUB   1.1% array alloc/clone helpers
+SUB   1.0% teavm classlib/runtime teavm@classObject
+SUB   0.6% teavm classlib/runtime java.lang.Math
+SUB   0.5% clj-rt clojure.lang.Numbers$LongOps
+FN   32.4% java.util.Arrays::sort
+FN   18.6% (garbage collector)
+FN   14.9% clojure.lang.Numbers::compare
+FN    5.9% clojure.lang.Numbers::ops
+FN    3.1% clojure.core$map$fn__5954::invoke
+FN    2.6% clojure.lang.AFunction::compare
+FN    2.1% clojure.lang.ChunkedCons::next
+FN    2.1% clojure.lang.RT::seqToArray
+FN    2.0% clojure.lang.Numbers$LongOps::lt@caller
+FN    1.4% clojure.lang.ArrayChunk::dropFirst
+FN    1.2% java.lang.Integer::valueOf
+FN    1.2% java.lang.Long::valueOf
+FN    1.2% clojure.lang.Numbers::remainder
+FN    1.1% Array<java.lang.Object>@new
+FN    1.0% teavm@classObject
+### raw-all str-join-1e5 BENCH str-join-1e5 79.8 ms  all 137.9 98.9 103.8 91.0 136.5 148.2 79.8 92.9 92.6 96.9  value 588889 load=1.64 1.13 1.04
+# window 1078.8 ms, 5514 samples
+CAT  63.8% GC (allocation pressure)
+CAT  12.7% string ops (classlib)
+CAT   7.7% clojure runtime classes (clojure.lang.*)
+CAT   7.4% clojure.core fn classes
+CAT   6.3% virtual/interface dispatch thunk (@caller)
+CAT   1.3% array alloc/clone helpers
+CAT   0.3% boxing/box ops
+CAT   0.2% teavm classlib/runtime
+CAT   0.1% class-init check
+CAT   0.1% casts/instanceof
+CAT   0.0% bench code
+SUB  63.8% GC (allocation pressure)
+SUB  12.7% string ops (classlib)
+SUB   7.4% clojure.core fn classes
+SUB   6.3% virtual/interface dispatch thunk (@caller)
+SUB   5.0% clj-rt clojure.lang.RT
+SUB   1.6% clj-rt clojure.lang.LazySeq
+SUB   1.3% array alloc/clone helpers
+SUB   0.6% clj-rt clojure.lang.LongRange
+SUB   0.3% boxing/box ops
+SUB   0.2% clj-rt clojure.lang.Util
+SUB   0.2% clj-rt clojure.lang.Cons
+SUB   0.1% class-init check
+SUB   0.1% teavm classlib/runtime java.util.Objects
+SUB   0.1% clj-rt clojure.lang.Repeat
+SUB   0.1% casts/instanceof
+FN   63.8% (garbage collector)
+FN    6.6% java.lang.AbstractStringBuilder::insert_8
+FN    3.7% java.lang.AbstractStringBuilder::insert_1
+FN    2.5% clojure.core$str$fn__5550::invoke
+FN    1.8% clojure.core$interleave::invokeStatic
+FN    1.7% clojure.lang.RT::cons
+FN    1.5% clojure.lang.LazySeq::seq
+FN    1.3% clojure.core$interleave$fn__6320::invoke
+FN    1.3% Array<&C>@new
+FN    1.2% clojure.lang.RT::next
+FN    1.1% clojure.lang.RT::first
+FN    1.1% clojure.core$rest__5472::invokeStatic
+FN    1.1% clojure.lang.RT::seq
+FN    1.1% java.lang.AbstractStringBuilder::<init>_0
+FN    0.9% clojure.core$interleave$fn__6320::invoke@caller
+### raw-all vector-conj-1e6 BENCH vector-conj-1e6 171.2 ms  all 345.3 217.2 261.1 171.2 179.9 206.3 205.4 228.6 270.2 179.9  value 1000000 load=1.57 1.10 1.03
+# window 2267.3 ms, 9151 samples
+CAT  50.5% clojure runtime classes (clojure.lang.*)
+CAT  42.6% GC (allocation pressure)
+CAT   3.7% array alloc/clone helpers
+CAT   2.6% virtual/interface dispatch thunk (@caller)
+CAT   0.5% boxing/box ops
+CAT   0.0% clojure.core fn classes
+SUB  42.6% GC (allocation pressure)
+SUB  42.0% clj-rt clojure.lang.PersistentVector
+SUB   6.5% clj-rt clojure.lang.LongRange
+SUB   3.7% array alloc/clone helpers
+SUB   2.6% virtual/interface dispatch thunk (@caller)
+SUB   2.0% clj-rt clojure.lang.RT
+SUB   0.5% boxing/box ops
+SUB   0.1% clj-rt clojure.lang.PersistentVector$Node
+SUB   0.0% clojure.core fn classes
+FN   42.6% (garbage collector)
+FN   41.3% clojure.lang.PersistentVector::cons
+FN    6.5% clojure.lang.LongRange::reduce
+FN    3.2% Array<java.lang.Object>::clone
+FN    1.8% clojure.lang.RT::conj
+FN    1.8% clojure.lang.PersistentVector::cons@caller
+FN    0.6% clojure.lang.PersistentVector::pushTail
+FN    0.5% java.lang.Long::valueOf
+FN    0.5% clojure.lang.LongRange::reduce@caller
+FN    0.3% clojure.core$conj__5474::invoke@caller_1
+FN    0.3% teavm@getArrayClass
+FN    0.3% Array<java.lang.Object>@new
+FN    0.2% clojure.lang.RT::isReduced
+FN    0.1% clojure.lang.PersistentVector$Node::<init>
+FN    0.0% clojure.lang.PersistentVector::cons_0
+### o2 atom-swap-1e5 BENCH atom-swap-1e5 4.0 ms  all 12.7 6.4 10.2 4.3 4.1 4.3 5.6 4.1 4.2 4.0  value 100000 load=1.74 1.38 1.16
+# window 59.9 ms, 288 samples
+CAT  32.6% boxing/box ops
+CAT  24.3% virtual/interface dispatch thunk (@caller)
+CAT  23.6% clojure runtime classes (clojure.lang.*)
+CAT   6.9% clojure.core fn classes
+CAT   4.2% numeric type dispatch (Numbers.ops)
+CAT   4.2% GC (allocation pressure)
+CAT   3.8% teavm classlib/runtime
+CAT   0.3% class-init check
+SUB  32.6% boxing/box ops
+SUB  24.3% virtual/interface dispatch thunk (@caller)
+SUB  16.3% clj-rt clojure.lang.ARef
+SUB   6.9% clojure.core fn classes
+SUB   6.6% clj-rt clojure.lang.Numbers
+SUB   4.2% numeric type dispatch (Numbers.ops)
+SUB   4.2% GC (allocation pressure)
+SUB   2.8% teavm classlib/runtime java.util.concurrent.atomic.AtomicReference
+SUB   1.0% teavm classlib/runtime java.lang.Object
+SUB   0.7% clj-rt clojure.lang.Atom
+SUB   0.3% class-init check
+FN   30.6% java.lang.Long::valueOf
+FN   21.2% bench2$fn__27::invoke@caller
+FN   12.2% clojure.lang.ARef::notifyWatches
+FN    6.9% clojure.core$swap_BANG_::invokeStatic
+FN    5.9% clojure.lang.Numbers::inc_0
+FN    4.2% clojure.lang.Numbers::ops
+FN    4.2% (garbage collector)
+FN    3.8% clojure.lang.ARef::validate
+FN    2.8% java.util.concurrent.atomic.AtomicReference::compareAndSet
+FN    2.4% clojure.lang.Numbers$LongOps::inc@caller
+FN    2.1% clojure.lang.Numbers::num
+FN    1.0% java.lang.Object::getClass
+FN    0.7% clojure.core$inc::invoke@caller
+FN    0.7% clojure.lang.Numbers::inc
+FN    0.7% clojure.lang.Atom::deref
+### o2 fib-25 BENCH fib-25 15.8 ms  all 33.4 17.2 16.7 16.7 15.8 24.3 18.9 20.1 23.7 23.4  value 75025 load=1.63 1.35 1.15
+# window 209.5 ms, 1093 samples
+CAT  32.4% clojure runtime classes (clojure.lang.*)
+CAT  23.8% bench code
+CAT  14.8% numeric type dispatch (Numbers.ops)
+CAT  12.6% boxing/box ops
+CAT   7.9% virtual/interface dispatch thunk (@caller)
+CAT   6.9% GC (allocation pressure)
+CAT   1.5% teavm classlib/runtime
+CAT   0.2% class-init check
+SUB  32.4% clj-rt clojure.lang.Numbers
+SUB  23.8% bench code
+SUB  14.8% numeric type dispatch (Numbers.ops)
+SUB  12.6% boxing/box ops
+SUB   7.9% virtual/interface dispatch thunk (@caller)
+SUB   6.9% GC (allocation pressure)
+SUB   1.3% teavm classlib/runtime java.lang.Math
+SUB   0.2% class-init check
+SUB   0.1% teavm classlib/runtime teavm@classObject
+SUB   0.1% teavm classlib/runtime java.lang.Object
+FN   23.8% bench2$fib::invokeStatic
+FN   14.8% clojure.lang.Numbers::ops
+FN   14.5% clojure.lang.Numbers::minus
+FN   12.5% java.lang.Long::valueOf
+FN    8.7% clojure.lang.Numbers::minus_2
+FN    7.8% clojure.lang.Numbers::add_1
+FN    6.9% (garbage collector)
+FN    4.2% clojure.lang.Numbers$LongOps::lt@caller
+FN    2.6% bench2$fib::invoke@caller
+FN    1.3% java.lang.Math::addExact
+FN    1.2% clojure.lang.Numbers::minus_0
+FN    0.6% clojure.lang.Numbers$LongOps::add@caller
+FN    0.3% clojure.lang.Numbers$LongOps::negate@caller
+FN    0.2% teavm@dummyInitializer
+FN    0.1% teavm@classObject
+### o2 hash-map-assoc-1e5 BENCH hash-map-assoc-1e5 331.4 ms  all 680.9 373.0 355.0 347.5 394.7 382.4 372.3 331.4 364.9 376.8  value 100000 load=1.63 1.35 1.15
+# window 3979.0 ms, 19743 samples
+CAT  29.7% teavm classlib/runtime
+CAT  16.1% JS boundary (WeakRef/strings)
+CAT  15.6% virtual/interface dispatch thunk (@caller)
+CAT  15.5% clojure runtime classes (clojure.lang.*)
+CAT  11.4% GC (allocation pressure)
+CAT   6.0% string ops (classlib)
+CAT   4.0% clojure.core fn classes
+CAT   0.8% array alloc/clone helpers
+CAT   0.8% class-init check
+CAT   0.1% boxing/box ops
+SUB  19.9% teavm classlib/runtime java.util.concurrent.ConcurrentHashMap
+SUB  16.1% JS boundary (WeakRef/strings)
+SUB  15.6% virtual/interface dispatch thunk (@caller)
+SUB  11.4% GC (allocation pressure)
+SUB   9.6% teavm classlib/runtime java.lang.Object
+SUB   9.5% clj-rt clojure.lang.PersistentHashMap$BitmapIndexedNode
+SUB   6.0% string ops (classlib)
+SUB   4.0% clojure.core fn classes
+SUB   1.9% clj-rt clojure.lang.RT
+SUB   1.6% clj-rt clojure.lang.Util
+SUB   1.3% clj-rt clojure.lang.Keyword
+SUB   0.8% array alloc/clone helpers
+SUB   0.8% class-init check
+SUB   0.5% clj-rt clojure.lang.Symbol
+SUB   0.4% clj-rt clojure.lang.ArraySeq
+FN   19.2% java.util.concurrent.ConcurrentHashMap::getEntry_0
+FN   13.9% clojure.lang.PersistentHashMap$ArrayNode::assoc@caller_0
+FN   12.0% deref
+FN   11.4% (garbage collector)
+FN    9.6% java.lang.Object::clone
+FN    9.2% clojure.lang.PersistentHashMap$BitmapIndexedNode::assoc_0
+FN    2.4% createWeakRef
+FN    1.8% java.lang.AbstractStringBuilder::insert_5
+FN    1.7% wasm-to-js
+FN    1.7% clojure.core$str::invokeStatic_0
+FN    1.5% clojure.lang.Util::hasheq
+FN    1.3% java.lang.AbstractStringBuilder::<init>_1
+FN    1.3% clojure.lang.Keyword::intern
+FN    1.3% clojure.core$str::invokeStatic
+FN    1.3% java.lang.AbstractStringBuilder::insert_1
+### o2 lazy-filter-1e6 BENCH lazy-filter-1e6 43.0 ms  all 103.5 54.5 48.3 43.0 51.9 58.2 50.1 46.5 45.9 45.7  value 500000 load=1.74 1.38 1.16
+# window 545.6 ms, 2985 samples
+CAT  46.0% virtual/interface dispatch thunk (@caller)
+CAT  26.8% clojure runtime classes (clojure.lang.*)
+CAT   9.5% casts/instanceof
+CAT   9.3% clojure.core fn classes
+CAT   4.8% GC (allocation pressure)
+CAT   1.9% teavm classlib/runtime
+CAT   0.8% boxing/box ops
+CAT   0.4% array alloc/clone helpers
+CAT   0.4% class-init check
+SUB  46.0% virtual/interface dispatch thunk (@caller)
+SUB  17.6% clj-rt clojure.lang.RT
+SUB   9.5% casts/instanceof
+SUB   9.3% clojure.core fn classes
+SUB   6.7% clj-rt clojure.lang.LazySeq
+SUB   4.8% GC (allocation pressure)
+SUB   1.9% teavm classlib/runtime java.lang.Math
+SUB   0.9% clj-rt clojure.lang.LongRange
+SUB   0.8% boxing/box ops
+SUB   0.7% clj-rt clojure.lang.Numbers
+SUB   0.5% clj-rt clojure.lang.ArrayChunk
+SUB   0.4% array alloc/clone helpers
+SUB   0.4% class-init check
+SUB   0.4% clj-rt clojure.lang.ChunkedCons
+SUB   0.0% clj-rt clojure.lang.LongRange$LongChunk
+FN   40.9% clojure.core$filter$fn__5981::invoke@caller
+FN   16.8% clojure.lang.RT::count
+FN    9.5% clojure.lang.Counted@isSupertypes
+FN    6.4% clojure.lang.LazySeq::seq
+FN    4.8% (garbage collector)
+FN    3.3% clojure.core$chunk_append::invokeStatic
+FN    2.6% clojure.lang.ChunkedCons::next@caller
+FN    2.4% clojure.core$chunk_buffer::invokeStatic
+FN    1.8% java.lang.Math::toIntExact
+FN    1.3% bench2$fn__25::invoke@caller
+FN    1.0% clojure.core$filter::invokeStatic
+FN    0.8% clojure.lang.LongRange::create
+FN    0.7% clojure.core$chunk_rest::invokeStatic
+FN    0.6% clojure.lang.RT::seq
+FN    0.6% java.lang.Integer::valueOf
+### o2 reduce-map-range-1e6 BENCH reduce-map-range-1e6 164.0 ms  all 310.6 332.9 284.9 433.8 207.2 164.0 200.4 297.5 330.2 251.2  value 500000500000 load=1.18 1.26 1.12
+# window 2814.0 ms, 14760 samples
+CAT  72.1% GC (allocation pressure)
+CAT  16.2% virtual/interface dispatch thunk (@caller)
+CAT   4.4% boxing/box ops
+CAT   2.8% numeric type dispatch (Numbers.ops)
+CAT   2.3% clojure runtime classes (clojure.lang.*)
+CAT   1.0% clojure.core fn classes
+CAT   0.5% casts/instanceof
+CAT   0.4% teavm classlib/runtime
+CAT   0.3% class-init check
+CAT   0.1% array alloc/clone helpers
+SUB  72.1% GC (allocation pressure)
+SUB  16.2% virtual/interface dispatch thunk (@caller)
+SUB   4.4% boxing/box ops
+SUB   2.8% numeric type dispatch (Numbers.ops)
+SUB   1.1% clj-rt clojure.lang.LazySeq
+SUB   1.0% clojure.core fn classes
+SUB   0.6% clj-rt clojure.lang.Numbers
+SUB   0.5% casts/instanceof
+SUB   0.3% clj-rt clojure.lang.RT
+SUB   0.3% class-init check
+SUB   0.3% teavm classlib/runtime java.lang.Math
+SUB   0.2% clj-rt clojure.lang.LongRange
+SUB   0.1% array alloc/clone helpers
+SUB   0.0% clj-rt clojure.lang.ChunkedCons
+SUB   0.0% teavm classlib/runtime java.lang.Object
+FN   72.1% (garbage collector)
+FN    6.4% clojure.core$map$fn__5954::invoke@caller
+FN    5.4% clojure.lang.ArrayChunk::reduce@caller
+FN    4.2% java.lang.Long::valueOf
+FN    2.8% clojure.lang.Numbers::ops
+FN    2.0% clojure.core.protocols$fn__8270::invoke@caller
+FN    1.0% clojure.lang.LazySeq::seq
+FN    1.0% clojure.lang.Numbers$LongOps::inc@caller
+FN    0.7% java.lang.Long::longValue@caller
+FN    0.5% clojure.core$chunk_buffer::invokeStatic
+FN    0.5% clojure.lang.Numbers::add_0
+FN    0.4% clojure.lang.Counted@isSupertypes
+FN    0.3% teavm@dummyInitializer
+FN    0.3% java.lang.Math::toIntExact
+FN    0.2% clojure.lang.RT::count
+### o2 sort-1e5 BENCH sort-1e5 108.2 ms  all 177.8 131.7 124.9 129.2 123.0 123.4 126.7 125.6 108.2 117.4  value 0 load=1.74 1.38 1.16
+# window 1288.3 ms, 7036 samples
+CAT  37.5% teavm classlib/runtime
+CAT  26.8% clojure runtime classes (clojure.lang.*)
+CAT  16.4% GC (allocation pressure)
+CAT   9.3% virtual/interface dispatch thunk (@caller)
+CAT   5.5% numeric type dispatch (Numbers.ops)
+CAT   1.6% clojure.core fn classes
+CAT   1.5% boxing/box ops
+CAT   0.9% array alloc/clone helpers
+CAT   0.3% class-init check
+CAT   0.1% casts/instanceof
+SUB  34.3% teavm classlib/runtime java.util.Arrays
+SUB  20.2% clj-rt clojure.lang.Numbers
+SUB  16.4% GC (allocation pressure)
+SUB   9.3% virtual/interface dispatch thunk (@caller)
+SUB   5.5% numeric type dispatch (Numbers.ops)
+SUB   4.7% clj-rt clojure.lang.RT
+SUB   2.0% teavm classlib/runtime teavm@classObject
+SUB   1.6% clojure.core fn classes
+SUB   1.5% boxing/box ops
+SUB   1.0% teavm classlib/runtime java.lang.Math
+SUB   0.9% array alloc/clone helpers
+SUB   0.8% clj-rt clojure.lang.LazySeq
+SUB   0.6% clj-rt clojure.lang.ChunkedCons
+SUB   0.3% clj-rt clojure.lang.LongRange
+SUB   0.3% class-init check
+FN   34.3% java.util.Arrays::sort
+FN   17.7% clojure.lang.Numbers::compare
+FN   16.4% (garbage collector)
+FN    5.5% clojure.lang.Numbers::ops
+FN    3.4% clojure.core$map$fn__5954::invoke@caller
+FN    2.5% clojure.lang.AFunction::compare@caller
+FN    2.5% clojure.lang.RT::seqToArray
+FN    2.1% clojure.lang.RT::length
+FN    2.0% teavm@classObject
+FN    1.7% clojure.lang.Numbers::remainder
+FN    1.1% java.lang.Integer::valueOf
+FN    1.0% clojure.core$sort::invokeStatic_0
+FN    1.0% java.lang.Long::longValue@caller
+FN    0.9% Array<java.lang.Object>@new
+FN    0.8% java.lang.Math::multiplyExact
+### o2 str-join-1e5 BENCH str-join-1e5 100.2 ms  all 140.1 109.8 170.0 100.2 113.3 114.0 117.5 121.4 123.5 126.3  value 588889 load=1.63 1.35 1.15
+# window 1236.6 ms, 6369 samples
+CAT  64.4% GC (allocation pressure)
+CAT  11.9% string ops (classlib)
+CAT   8.7% clojure runtime classes (clojure.lang.*)
+CAT   8.0% virtual/interface dispatch thunk (@caller)
+CAT   4.4% clojure.core fn classes
+CAT   1.4% array alloc/clone helpers
+CAT   0.3% casts/instanceof
+CAT   0.3% boxing/box ops
+CAT   0.3% teavm classlib/runtime
+CAT   0.2% class-init check
+SUB  64.4% GC (allocation pressure)
+SUB  11.9% string ops (classlib)
+SUB   8.0% virtual/interface dispatch thunk (@caller)
+SUB   6.6% clj-rt clojure.lang.RT
+SUB   4.4% clojure.core fn classes
+SUB   2.0% clj-rt clojure.lang.LazySeq
+SUB   1.4% array alloc/clone helpers
+SUB   0.3% casts/instanceof
+SUB   0.3% boxing/box ops
+SUB   0.2% class-init check
+SUB   0.2% teavm classlib/runtime teavm@checkArrayCopy
+SUB   0.1% teavm classlib/runtime java.util.Objects
+SUB   0.0% clj-rt clojure.lang.Obj
+SUB   0.0% clj-rt clojure.lang.Numbers
+SUB   0.0% teavm classlib/runtime java.util.Arrays
+FN   64.4% (garbage collector)
+FN    4.9% java.lang.AbstractStringBuilder::insert_5
+FN    4.1% java.lang.AbstractStringBuilder::insert_1
+FN    2.1% clojure.core$str$fn__5550::invoke@caller
+FN    2.0% clojure.lang.RT::first
+FN    1.9% clojure.core$interleave::invokeStatic
+FN    1.9% clojure.lang.LazySeq::seq
+FN    1.9% clojure.core$interleave$fn__6320::invoke@caller
+FN    1.8% clojure.lang.RT::cons
+FN    1.8% clojure.lang.RT::next
+FN    1.5% clojure.core$rest__5472::invokeStatic
+FN    1.4% Array<&C>@new
+FN    1.1% java.lang.AbstractStringBuilder::<init>_0
+FN    1.1% clojure.lang.RT::seq
+FN    1.0% java.lang.AbstractStringBuilder::toString
+### o2 vector-conj-1e6 BENCH vector-conj-1e6 186.3 ms  all 270.1 245.5 199.4 279.5 223.2 202.3 186.3 217.9 223.0 202.7  value 1000000 load=1.25 1.27 1.13
+# window 2245.7 ms, 9019 samples
+CAT  42.1% clojure runtime classes (clojure.lang.*)
+CAT  41.4% GC (allocation pressure)
+CAT  10.1% virtual/interface dispatch thunk (@caller)
+CAT   5.4% array alloc/clone helpers
+CAT   0.6% clojure.core fn classes
+CAT   0.4% boxing/box ops
+CAT   0.0% teavm classlib/runtime
+CAT   0.0% class-init check
+SUB  41.8% clj-rt clojure.lang.PersistentVector
+SUB  41.4% GC (allocation pressure)
+SUB  10.1% virtual/interface dispatch thunk (@caller)
+SUB   5.4% array alloc/clone helpers
+SUB   0.6% clojure.core fn classes
+SUB   0.4% boxing/box ops
+SUB   0.3% clj-rt clojure.lang.RT
+SUB   0.0% clj-rt clojure.lang.PersistentVector$Node
+SUB   0.0% teavm classlib/runtime java.lang.Object
+SUB   0.0% class-init check
+FN   41.4% (garbage collector)
+FN   41.1% clojure.lang.PersistentVector::cons
+FN    8.0% clojure.lang.LongRange::reduce@caller
+FN    4.7% Array<java.lang.Object>::clone
+FN    1.8% clojure.lang.PersistentVector::cons@caller
+FN    0.6% clojure.lang.PersistentVector::pushTail
+FN    0.6% clojure.core$reduce::invokeStatic_0
+FN    0.5% teavm@getArrayClass
+FN    0.4% java.lang.Long::valueOf
+FN    0.2% clojure.core$conj__5474::invoke@caller_1
+FN    0.2% clojure.lang.RT::conj
+FN    0.1% Array<java.lang.Object>@new
+FN    0.1% clojure.lang.RT::isReduced
+FN    0.1% clojure.lang.PersistentVector::newPath
+FN    0.0% java.lang.Object::clone
+
+## E. GC trace, o2.wasm reduce-map-range-1e6 (2 reps) then lazy-filter-1e6: young-gen survival
+[11240:0x18d6d000]       66 ms: Scavenge 5.5 (5.9) -> 5.0 (6.9) MB, pooled: 0 MB, 1.05 / 0.00 ms  (average mu 
+[11240:0x18d6d000]       78 ms: Scavenge 6.0 (7.6) -> 5.8 (8.4) MB, pooled: 0 MB, 0.90 / 0.00 ms  (average mu 
+[11240:0x18d6d000]       95 ms: Scavenge 6.9 (8.6) -> 6.5 (11.4) MB, pooled: 0 MB, 0.80 / 0.00 ms  (average mu
+[11240:0x18d6d000]      152 ms: Scavenge 7.9 (11.4) -> 6.6 (11.4) MB, pooled: 0 MB, 0.46 / 0.00 ms  (average m
+[11240:0x18d6d000]      186 ms: Scavenge 10.4 (12.9) -> 9.4 (12.9) MB, pooled: 0 MB, 0.89 / 0.00 ms  (average 
+[11240:0x18d6d000]      190 ms: Scavenge 10.4 (12.9) -> 10.3 (18.6) MB, pooled: 0 MB, 2.59 / 0.00 ms  (average
+[11240:0x18d6d000]      411 ms: Scavenge 14.5 (19.1) -> 14.5 (20.1) MB, pooled: 0 MB, 7.43 / 0.00 ms  (average
+[11240:0x18d6d000]      430 ms: Scavenge (interleaved) 16.0 (20.7) -> 15.7 (31.9) MB, pooled: 0 MB, 10.38 / 0.
+[11240:0x18d6d000]      436 ms: Mark-Compact 16.0 (31.9) -> 15.5 (32.9) MB, pooled: 0 MB, 4.55 / 0.01 ms  (+ 0
+[11240:0x18d6d000]      568 ms: Scavenge 24.9 (34.0) -> 20.4 (34.0) MB, pooled: 0 MB, 6.08 / 0.00 ms  (average
+[11240:0x18d6d000]      589 ms: Scavenge 24.9 (34.0) -> 20.8 (53.3) MB, pooled: 0 MB, 4.46 / 0.00 ms  (average
+[11240:0x18d6d000]      637 ms: Scavenge 36.2 (53.4) -> 22.4 (54.0) MB, pooled: 0 MB, 2.50 / 0.00 ms  (average
+[11240:0x18d6d000]      675 ms: Scavenge 36.4 (54.0) -> 26.0 (55.3) MB, pooled: 0 MB, 8.06 / 0.00 ms  (average
+[11240:0x18d6d000]      696 ms: Scavenge 38.0 (55.3) -> 30.6 (59.3) MB, pooled: 0 MB, 13.15 / 0.00 ms  (averag
+[11240:0x18d6d000]      716 ms: Scavenge 41.7 (59.3) -> 34.9 (63.5) MB, pooled: 0 MB, 14.57 / 0.00 ms  (averag
+[11240:0x18d6d000]      735 ms: Scavenge 46.3 (63.5) -> 39.3 (68.0) MB, pooled: 0 MB, 14.27 / 0.00 ms  (averag
+[11240:0x18d6d000]      756 ms: Scavenge 50.6 (68.0) -> 43.7 (72.5) MB, pooled: 0 MB, 15.98 / 0.00 ms  (averag
+[11240:0x18d6d000]      777 ms: Scavenge 55.0 (72.5) -> 48.1 (76.8) MB, pooled: 0 MB, 14.33 / 0.00 ms  (averag
+[11240:0x18d6d000]      797 ms: Scavenge 59.4 (76.8) -> 52.5 (81.3) MB, pooled: 0 MB, 15.00 / 0.00 ms  (averag
+[11240:0x18d6d000]      817 ms: Scavenge 63.8 (81.3) -> 56.8 (85.8) MB, pooled: 0 MB, 14.09 / 0.00 ms  (averag
+[11240:0x18d6d000]      836 ms: Scavenge 68.2 (85.8) -> 61.2 (90.3) MB, pooled: 0 MB, 14.70 / 0.00 ms  (averag
+[11240:0x18d6d000]      855 ms: Scavenge 72.6 (90.3) -> 65.6 (94.8) MB, pooled: 0 MB, 13.52 / 0.00 ms  (averag
+[11240:0x18d6d000]      876 ms: Scavenge 77.0 (94.8) -> 70.0 (99.3) MB, pooled: 0 MB, 15.56 / 0.00 ms  (averag
+[11240:0x18d6d000]      894 ms: Scavenge 81.3 (99.3) -> 74.4 (103.5) MB, pooled: 0 MB, 12.27 / 0.00 ms  (avera
+[11240:0x18d6d000]      916 ms: Mark-Compact 85.3 (103.5) -> 27.1 (60.2) MB, pooled: 43 MB, 5.61 / 0.00 ms  (+
+[11240:0x18d6d000]      929 ms: Scavenge 42.8 (60.2) -> 33.1 (60.2) MB, pooled: 43 MB, 7.60 / 0.00 ms  (averag
+[11240:0x18d6d000]      942 ms: Scavenge 42.8 (60.2) -> 36.9 (66.2) MB, pooled: 37 MB, 9.05 / 0.00 ms  (averag
+[11240:0x18d6d000]      956 ms: Scavenge 48.9 (66.2) -> 41.5 (70.0) MB, pooled: 33 MB, 8.81 / 0.00 ms  (averag
+[11240:0x18d6d000]      968 ms: Scavenge 52.6 (70.0) -> 45.8 (74.7) MB, pooled: 28 MB, 7.71 / 0.00 ms  (averag
+[11240:0x18d6d000]      990 ms: Scavenge 57.2 (74.7) -> 50.2 (79.0) MB, pooled: 24 MB, 15.56 / 0.00 ms  (avera
+[11240:0x18d6d000]     1008 ms: Scavenge 61.5 (79.0) -> 54.6 (83.5) MB, pooled: 20 MB, 10.82 / 0.00 ms  (avera
+[11240:0x18d6d000]     1021 ms: Scavenge 65.9 (83.5) -> 59.0 (88.0) MB, pooled: 15 MB, 8.38 / 0.00 ms  (averag
+[11240:0x18d6d000]     1033 ms: Scavenge 70.3 (88.0) -> 63.4 (92.5) MB, pooled: 11 MB, 8.30 / 0.00 ms  (averag
+[11240:0x18d6d000]     1046 ms: Scavenge 74.7 (92.5) -> 67.7 (97.0) MB, pooled: 6 MB, 8.15 / 0.00 ms  (average
+[11240:0x18d6d000]     1058 ms: Scavenge 79.1 (97.0) -> 72.1 (101.2) MB, pooled: 2 MB, 7.78 / 0.00 ms  (averag
+[11240:0x18d6d000]     1072 ms: Scavenge 83.5 (101.2) -> 76.5 (105.7) MB, pooled: 0 MB, 9.79 / 0.00 ms  (avera
+BENCH reduce-map-range-1e6 171.3 ms  all 249.7 171.3  value 500000500000
+[11240:0x18d6d000]     1090 ms: Scavenge 87.9 (106.0) -> 77.7 (110.5) MB, pooled: 0 MB, 7.91 / 0.00 ms  (avera
+[11240:0x18d6d000]     1097 ms: Scavenge 92.3 (110.5) -> 77.7 (112.0) MB, pooled: 0 MB, 2.12 / 0.00 ms  (avera
+[11240:0x18d6d000]     1102 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.31 / 0.00 ms  (avera
+[11240:0x18d6d000]     1107 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.28 / 0.00 ms  (avera
+[11240:0x18d6d000]     1113 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.23 / 0.00 ms  (avera
+[11240:0x18d6d000]     1118 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.25 / 0.00 ms  (avera
+[11240:0x18d6d000]     1123 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.21 / 0.00 ms  (avera
+[11240:0x18d6d000]     1128 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.22 / 0.00 ms  (avera
+[11240:0x18d6d000]     1136 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.26 / 0.00 ms  (avera
+[11240:0x18d6d000]     1141 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.23 / 0.00 ms  (avera
+[11240:0x18d6d000]     1145 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.21 / 0.00 ms  (avera
+[11240:0x18d6d000]     1150 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.24 / 0.00 ms  (avera
+[11240:0x18d6d000]     1155 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.22 / 0.00 ms  (avera
+[11240:0x18d6d000]     1160 ms: Scavenge 93.4 (112.0) -> 77.7 (112.0) MB, pooled: 0 MB, 0.20 / 0.00 ms  (avera
+BENCH lazy-filter-1e6 37.3 ms  all 50.3 37.3  value 500000
+BENCH DONE
+scavenge count reduce-map-range 3 reps: default semi-space 47, --max-semi-space-size=128: 21; mark-compacts 2 / 2
+JVM (java 21) bench2 reduce-map-range-1e6 with -Xmx16m: 103.1 ms (C2), -Xint: 1338.0 ms -> completes in 16 MB heap
+
+## F. TeaVM precise dependency analysis (fast=false, SIMPLE) on bench2, -Xmx7g ParallelGC
+start 15:48:32 heap=7g load=1.48 1.91 1.63
+t=30s rss= 1820KB
+t=60s rss= 1820KB
+t=90s rss= 1820KB
+t=120s rss=KB
+exit=1 end 15:51:25
+OOM: java.lang.OutOfMemoryError: Java heap space at ~139 s (gc.log: Full GC 5576M->5575M(6372M))
+histogram t~52s:
+-------------------------------------------------------
+   1:        156510     1459394008  [I (java.base@21.0.12.1)
+   2:        782519       89510720  [Ljava.lang.Object; (java.base@21.0.12.1)
+   3:       1318003       42176096  org.teavm.dependency.Transition
+   4:        668632       26745280  java.util.LinkedHashMap$Entry (java.base@21.0.12.1)
+   5:        674298       21577536  org.teavm.model.Variable
+   6:        218084       17446720  org.teavm.dependency.DependencyNode
+   7:        123007       17057776  [Ljava.util.HashMap$Node; (java.base@21.0.12.1)
+   8:         17785       14796664  [J (java.base@21.0.12.1)
+   9:        390726       12503232  java.util.HashMap$Node (java.base@21.0.12.1)
+histogram t~78s:
+-------------------------------------------------------
+   1:        304388     2377226344  [I (java.base@21.0.12.1)
+   2:        784463      123019368  [Ljava.lang.Object; (java.base@21.0.12.1)
+   3:       2798797       89561504  org.teavm.dependency.Transition
+   4:       1043285       41731400  java.util.LinkedHashMap$Entry (java.base@21.0.12.1)
+   5:        185537       23728592  [Ljava.util.HashMap$Node; (java.base@21.0.12.1)
+   6:        674298       21577536  org.teavm.model.Variable
+   7:        218687       17494960  org.teavm.dependency.DependencyNode
+   8:         16039       12742760  [J (java.base@21.0.12.1)
+   9:        393121       12579872  java.util.HashMap$Node (java.base@21.0.12.1)
+
+## G. V8 flags present in this Node (wasm tiering/inlining)
+  --turboshaft-wasm (enable TurboFan's Turboshaft phases for wasm)
+        type: bool  default: --no-turboshaft-wasm
+  --wasm-tier-up (enable tier up to the optimizing compiler (requires --liftoff to have an effect))
+        type: bool  default: --wasm-tier-up
+  --wasm-dynamic-tiering (enable dynamic tier up to the optimizing compiler)
+        type: bool  default: --wasm-dynamic-tiering
+  --wasm-tiering-budget (budget for dynamic tiering (rough approximation of bytes executed)
+        type: int  default: --wasm-tiering-budget=13000000
+  --wasm-eager-tier-up-function (eagerly tier-up function with this index)
+        type: int  default: --wasm-eager-tier-up-function=-1
+  --liftoff (enable Liftoff, the baseline compiler for WebAssembly)
+        type: bool  default: --liftoff
+  --experimental-wasm-pgo-to-file (experimental: dump Wasm PGO information to a local file (for testing))
+        type: bool  default: --no-experimental-wasm-pgo-to-file
+  --experimental-wasm-pgo-from-file (experimental: read and use Wasm PGO data from a local file (for testing))
+        type: bool  default: --no-experimental-wasm-pgo-from-file
+  --experimental-wasm-assume-ref-cast-succeeds (enable assume ref.cast always succeeds and skip the related type check (unsafe) for Wasm (experimental))
+        type: bool  default: --no-experimental-wasm-assume-ref-cast-succeeds
+  --experimental-wasm-skip-null-checks (enable skip null checks for call.ref and array and struct operations (unsafe) for Wasm (experimental))
+        type: bool  default: --no-experimental-wasm-skip-null-checks
+  --experimental-wasm-shared (enable shared-everything threads for Wasm (experimental))
+        type: bool  default: --no-experimental-wasm-shared
+  --experimental-wasm-inlining (enable wasm-into-wasm inlining for Wasm)
+        type: bool  default: --no-experimental-wasm-inlining
+  --wasm-inlining-budget (maximum graph size (in TF nodes) that allows inlining more)
+        type: size_t  default: --wasm-inlining-budget=5000
+  --wasm-inlining-max-size (maximum function size (in wire bytes) that may be inlined)
+        type: size_t  default: --wasm-inlining-max-size=500
+  --wasm-inlining-factor (maximum multiple graph size (in TF nodes) in comparison to initial size)
+        type: size_t  default: --wasm-inlining-factor=3
+  --wasm-inlining-min-budget (minimum graph size budget (in TF nodes) for which the wasm_inlinining_factor does not apply)
+        type: size_t  default: --wasm-inlining-min-budget=50
+  --wasm-inlining-ignore-call-counts (Ignore call counts when considering inlining candidates. The flag is supposed to be used for fuzzing)
+        type: bool  default: --no-wasm-inlining-ignore-call-counts
+  --wasm-lazy-compilation (enable lazy compilation for all wasm modules)
+        type: bool  default: --wasm-lazy-compilation
+trace: --trace-wasm-inlining on o2: 32615 matching lines WITH --experimental-wasm-inlining (fib-25+lazy-filter), 32807 WITHOUT the flag (fib-25 only) -> inlining is on by default; with the flag (fib+lazy): 16807 'call_ref inlineable (monomorphic)', 194 'polymorphic'

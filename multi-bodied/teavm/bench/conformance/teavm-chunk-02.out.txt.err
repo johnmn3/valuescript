@@ -1,0 +1,13 @@
+FAIL JavaError: No matching ctor found for class clojure.test_clojure.generators$ednable_collection
+    at decorateException (/home/hatch/workspace/teavm-work/conformance/teavm-chunks/teavm-chunk-02/wasm-gc-runtime.js:375:9)
+    at java.lang.Throwable::fillInStackTrace (wasm://wasm/06293322:wasm-function[1484]:0x1b6b29)
+    at java.lang.Throwable::<init>_0 (wasm://wasm/06293322:wasm-function[117]:0x18115d)
+    at java.lang.IllegalArgumentException::<init> (wasm://wasm/06293322:wasm-function[281]:0x18fce0)
+    at clojure.lang.Reflector::invokeConstructor (wasm://wasm/06293322:wasm-function[594]:0x196be2)
+    at clojure.lang.LispReader$EvalReader::invoke (wasm://wasm/06293322:wasm-function[73643]:0x56ac7d)
+    at clojure.lang.LispReader$EvalReader::invoke@caller (wasm://wasm/06293322:wasm-function[73644]:0x56ad43)
+    at clojure.lang.LispReader$DispatchReader::invoke (wasm://wasm/06293322:wasm-function[73615]:0x56a78a)
+    at clojure.lang.LispReader$DispatchReader::invoke@caller (wasm://wasm/06293322:wasm-function[73616]:0x56a80f)
+    at clojure.lang.LispReader::read_0 (wasm://wasm/06293322:wasm-function[1521]:0x1ba6d7) {
+  Symbol(javaException): [Object: null prototype] {}
+}

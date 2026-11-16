@@ -1,0 +1,35 @@
+
+Testing clojure.test-clojure.agents
+CONFORM clojure.test-clojure.agents test=9 pass=19 fail=0 error=0
+
+Testing clojure.test-clojure.annotations
+CONFORM clojure.test-clojure.annotations test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.api
+CONFORM clojure.test-clojure.api test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.array-symbols
+CONFORM clojure.test-clojure.array-symbols test=2 pass=44 fail=0 error=0
+
+Testing clojure.test-clojure.atoms
+CONFORM clojure.test-clojure.atoms test=5 pass=23 fail=0 error=0
+
+Testing clojure.test-clojure.clearing
+CONFORM clojure.test-clojure.clearing test=3 pass=31 fail=0 error=0
+
+Testing clojure.test-clojure.clojure-set
+CONFORM clojure.test-clojure.clojure-set test=12 pass=111 fail=0 error=0
+
+Testing clojure.test-clojure.clojure-walk
+CONFORM clojure.test-clojure.clojure-walk test=8 pass=30 fail=0 error=0
+
+Testing clojure.test-clojure.clojure-xml
+CONFORM clojure.test-clojure.clojure-xml test=1 pass=1 fail=0 error=0
+
+Testing clojure.test-clojure.clojure-zip
+CONFORM clojure.test-clojure.clojure-zip test=0 pass=0 fail=0 error=0
+LOADFAIL clojure.test-clojure.compilation clojure.lang.Compiler$CompilerException "Syntax error compiling fn* at (clojure/test_clojure/compilation/examples.clj:9:1)."
+
+Testing clojure.test-clojure.compilation.examples
+CONFORM clojure.test-clojure.compilation.examples test=0 pass=0 fail=0 error=0
+CONFORM-DONE namespaces=12

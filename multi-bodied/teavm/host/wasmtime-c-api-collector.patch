@@ -1,0 +1,114 @@
+diff --git a/crates/c-api/include/wasmtime/config.h b/crates/c-api/include/wasmtime/config.h
+index d20b791..9e1d27d 100644
+--- a/crates/c-api/include/wasmtime/config.h
++++ b/crates/c-api/include/wasmtime/config.h
+@@ -21,6 +21,21 @@ extern "C" {
+  */
+ typedef uint8_t wasmtime_strategy_t;
+ 
++/**
++ * \brief Which garbage collector Wasmtime uses for Wasm GC objects.
++ *
++ * The default is #WASMTIME_COLLECTOR_AUTO, which currently selects the
++ * copying collector when it was compiled in.
++ */
++typedef uint8_t wasmtime_collector_t;
++
++enum wasmtime_collector_enum {
++  WASMTIME_COLLECTOR_AUTO,
++  WASMTIME_COLLECTOR_DEFERRED_REFERENCE_COUNTING,
++  WASMTIME_COLLECTOR_NULL,
++  WASMTIME_COLLECTOR_COPYING,
++};
++
+ /**
+  * \brief Different ways that Wasmtime can compile WebAssembly
+  *
+@@ -357,6 +372,32 @@ WASMTIME_CONFIG_PROP(void, wasm_stack_switching, bool)
+  */
+ WASMTIME_CONFIG_PROP(void, strategy, wasmtime_strategy_t)
+ 
++/**
++ * \brief Configures which garbage collector is used for Wasm GC.
++ *
++ * This is a binding over Rust `Config::collector`. The value is a
++ * #wasmtime_collector_t. The default is #WASMTIME_COLLECTOR_AUTO.
++ */
++WASM_API_EXTERN void wasmtime_config_collector_set(wasm_config_t *,
++                                                   wasmtime_collector_t);
++
++/**
++ * \brief Virtual-memory reservation for each store's GC heap, in bytes.
++ *
++ * Binding over Rust `Config::gc_heap_reservation`. Setting any GC-heap
++ * tunable stops the heap from inheriting `memory_reservation`.
++ */
++WASM_API_EXTERN void wasmtime_config_gc_heap_reservation_set(wasm_config_t *,
++                                                             uint64_t);
++
++/**
++ * \brief Initial size of each store's GC heap, in bytes.
++ *
++ * Binding over Rust `Config::gc_heap_initial_size`.
++ */
++WASM_API_EXTERN void
++wasmtime_config_gc_heap_initial_size_set(wasm_config_t *, uint64_t);
++
+ #endif // WASMTIME_FEATURE_COMPILER
+ 
+ #ifdef WASMTIME_FEATURE_PARALLEL_COMPILATION
+diff --git a/crates/c-api/src/config.rs b/crates/c-api/src/config.rs
+index e494f77..e8dd628 100644
+--- a/crates/c-api/src/config.rs
++++ b/crates/c-api/src/config.rs
+@@ -30,6 +30,15 @@ pub enum wasmtime_strategy_t {
+     WASMTIME_STRATEGY_WINCH,
+ }
+ 
++#[repr(u8)]
++#[derive(Clone)]
++pub enum wasmtime_collector_t {
++    WASMTIME_COLLECTOR_AUTO,
++    WASMTIME_COLLECTOR_DEFERRED_REFERENCE_COUNTING,
++    WASMTIME_COLLECTOR_NULL,
++    WASMTIME_COLLECTOR_COPYING,
++}
++
+ #[repr(u8)]
+ #[derive(Clone)]
+ pub enum wasmtime_opt_level_t {
+@@ -180,6 +189,34 @@ pub extern "C" fn wasmtime_config_strategy_set(
+     });
+ }
+ 
++#[unsafe(no_mangle)]
++#[cfg(feature = "gc")]
++pub extern "C" fn wasmtime_config_gc_heap_reservation_set(c: &mut wasm_config_t, bytes: u64) {
++    c.config.gc_heap_reservation(bytes);
++}
++
++#[unsafe(no_mangle)]
++#[cfg(feature = "gc")]
++pub extern "C" fn wasmtime_config_gc_heap_initial_size_set(c: &mut wasm_config_t, bytes: u64) {
++    c.config.gc_heap_initial_size(bytes);
++}
++
++#[unsafe(no_mangle)]
++#[cfg(feature = "gc")]
++pub extern "C" fn wasmtime_config_collector_set(
++    c: &mut wasm_config_t,
++    collector: wasmtime_collector_t,
++) {
++    use wasmtime::Collector;
++    use wasmtime_collector_t::*;
++    c.config.collector(match collector {
++        WASMTIME_COLLECTOR_AUTO => Collector::Auto,
++        WASMTIME_COLLECTOR_DEFERRED_REFERENCE_COUNTING => Collector::DeferredReferenceCounting,
++        WASMTIME_COLLECTOR_NULL => Collector::Null,
++        WASMTIME_COLLECTOR_COPYING => Collector::Copying,
++    });
++}
++
+ #[unsafe(no_mangle)]
+ #[cfg(feature = "parallel-compilation")]
+ pub extern "C" fn wasmtime_config_parallel_compilation_set(c: &mut wasm_config_t, enable: bool) {

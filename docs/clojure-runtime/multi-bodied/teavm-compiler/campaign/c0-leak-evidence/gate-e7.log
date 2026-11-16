@@ -1,0 +1,23 @@
+C0-leak fifth holder — gate run E7 (general scope, occurrence fix + loop veto)
+2026-11-10 21:25 ET, script run-gate-e7.sh (log captured from run output)
+node24=v24.22.1 node22=v22.21.0 load=3.07 3.32 3.06
+module: 12085485 bytes md5=dac70e64939b9b79c915fae89c656aa6
+=== (c) value-equality all rows (1 rep each, node24) ===
+ROW reduce-map-range 431.7 value 500000500000
+ROW vector-conj 529.2 value 1000000
+ROW hash-map-assoc 686.8 value 100000
+ROW fib-25 86.8 value 75025
+ROW str-join 184.9 value 588889
+ROW sort 272.9 value 0
+ROW lazy-filter 221.3 value 500000
+ROW atom-swap 15.3 value 100000
+=== (a) node24 --max-old-space-size=64 reduce-map-range x3 ===
+rep1 exit=134
+rep2 exit=134
+rep3 exit=134
+=== (a) node22 --max-old-space-size=64 reduce-map-range x3 ===
+rep1 exit=134
+rep2 exit=134
+rep3 exit=134
+Ladder (same module, node24): 72MB exit=0 ROW reduce-map-range 498.0 value 500000500000; 80MB exit=0 ROW 412.7 value 500000500000. Threshold unchanged from N2 (72 MB).
+GATE-E7-DONE 2026-11-10 21:25 ET

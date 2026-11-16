@@ -1,0 +1,12 @@
+clojure.test-clojure.compilation.line-number-examples
+clojure.test-clojure.control
+clojure.test-clojure.data
+clojure.test-clojure.data-structures
+clojure.test-clojure.data-structures-interop
+clojure.test-clojure.def
+clojure.test-clojure.delays
+clojure.test-clojure.edn
+clojure.test-clojure.errors
+clojure.test-clojure.evaluation
+clojure.test-clojure.fn
+clojure.test-clojure.for

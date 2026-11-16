@@ -1,0 +1,26 @@
+SIS1 PROBE START
+SIS1 CENSUS-java.lang.String OK methods=93 declared=151 ctors=15
+SIS1 CENSUS-java.lang.StringBuilder OK methods=100 declared=93 ctors=4
+SIS1 CENSUS-java.util.ArrayList OK methods=51 declared=65 ctors=3
+SIS1 CENSUS-clojure.lang.PersistentVector OK methods=116 declared=39 ctors=0
+SIS1 STR-REFL OK world
+SIS1 SB-REFL-CTOR OK abc
+SIS1 REFLECTOR-STR OK world
+SIS1 PV-REFL OK 3
+SIS1 AL-DIRECT OK 2
+SIS1 AL-REFL STEP forName OK class java.util.ArrayList
+SIS1 AL-REFL STEP getConstructor OK public java.util.ArrayList()
+SIS1 AL-REFL STEP newInstance OK []
+SIS1 AL-REFL STEP getMethod-add OK public boolean java.util.ArrayList.add(java.lang.Object)
+SIS1 AL-REFL STEP invoke-add OK true
+SIS1 AL-REFL STEP getMethod-size OK public int java.util.ArrayList.size()
+SIS1 AL-REFL STEP invoke-size OK 1
+SIS1 ZIP-REFL STEP forName OK class java.util.zip.CRC32
+SIS1 ZIP-REFL STEP getConstructor OK public java.util.zip.CRC32()
+SIS1 ZIP-REFL STEP newInstance OK java.util.zip.CRC32@7adf16aa
+SIS1 ZIP-REFL STEP getMethod-update OK public void java.util.zip.CRC32.update(int)
+SIS1 ZIP-REFL STEP invoke-update OK
+SIS1 ZIP-REFL STEP getMethod-getValue OK public long java.util.zip.CRC32.getValue()
+SIS1 ZIP-REFL STEP invoke-getValue OK 3554254475
+SIS1 PROBE END
+(stock JVM control: OpenJDK 25.0.5+8, Clojure 1.12.0, same AOT classes the image was built from; ALL arms pass)

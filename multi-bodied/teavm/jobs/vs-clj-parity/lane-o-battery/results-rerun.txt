@@ -1,0 +1,48 @@
+== N1 :: vs -e (+ 1 2)
+rc=0
+stdout: 3
+stderr: 
+== N2 :: vs run hello.vs
+rc=0
+stdout: hello
+stderr: 
+== N8 :: vs -e (throw (ex-info "boom" {}))
+rc=1
+stdout: 
+stderr: RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}|
+== C3 :: vs -M -e (+ 1 2)
+rc=0
+stdout: 3
+stderr: 
+== C4 :: vs run args.vs one two
+rc=0
+stdout: ("one" "two")
+stderr: 
+== C5 :: vs args.vs one two
+rc=0
+stdout: ("one" "two")
+stderr: 
+== C6 :: vs run args.vs -- one -x
+rc=0
+stdout: ("one" "-x")
+stderr: 
+== C7 :: vs -M args.vs one two
+rc=0
+stdout: ("one" "two")
+stderr: 
+== C1 :: vs 
+rc=0
+stdout: 42|\n
+stderr: 
+== C11 :: vs --repl
+rc=0
+stdout: 42|\n
+stderr: 
+== C12 :: vs -M -r
+rc=0
+stdout: 42|\n
+stderr: 
+== C24 :: vs 
+rc=0
+stdout: Syntax error compiling: Unable to resolve symbol: user-marker\n in this context
+stderr: 

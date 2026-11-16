@@ -1,0 +1,174 @@
+=== TOY PROOF — revendor driver miniature (make_toy fixtures) ===
+--- LEG A: clean run, policy=carry (target-carry)
+  | REVENDOR toy-carry manifest=/home/hatch/workspace/teavm-coord/revendor/manifests/toy-carry.json mode=FULL workdir=/home/hatch/workspace/teavm-coord/revendor/work/toy-carry
+  | STEP 0 preflight
+  |   pin eve = 5b6dafd7b94fe32a4fe1cd2201fc840bbcc4a9eded2a87145fdebc0ee0839985 (resolves)
+  |   pin cohost = b02cea84ccb9c82f0dad697c1a2459d598fcff2f742f630b259c2c70a3539154 (resolves)
+  |   pin eve-baseline = 66d189574ed8ffc35108bc9513a63d6a89b51a4b46652d9e12c1a7f3dc4f286f (resolves)
+  |   export set = 126 paths at ec2cec3d6c3e (policy reference)
+  |   target tip = 8c8403f75139249c20d8ca68ec07b2a926cbe5202a273ed0697b2f9c104da9ec (== manifest expected tip)
+  |   overlay: 2 files present at canonical source, SHAs == manifest
+  | STEP 1 stage: eve 128 files, cohost-src 4, baseline 126, target 133
+  | STEP 2 census (current copy vs recorded pin + overlay)
+  |   eve hosts.edn: patch step verified at EDN level (base equal modulo whitespace+comments, value == manifest)
+  |   eve: differ=0 missing=0 extra=0
+  |   cohost: differ=0 missing=0 extra=0
+  |   census CLEAN — current copy is exactly recorded pin + overlay
+  | PLAN: replaced=124 added=5 removed=2 (full list: /home/hatch/workspace/teavm-coord/revendor/work/toy-carry/plan.txt)
+  |   eve policy=carry: source files dropped by policy=0
+  |   counterfactual policy=exclude would drop 2 working-line files (export path set + exclude globs)
+  | STEP 3 write
+  |   local write: written=129 hash-skipped=7 deleted=2
+  | STEP 4 verify
+  |   VERIFY PASS — vendored roots == pin + overlay, blob for blob, both directions (136 files)
+  | STEP 4b skew check: SKIP — no skew pair named in manifest
+  | STEP 5 bank
+  |   BANKED (local bank record): post listing d098c7c08347e21e
+  | REVENDOR DONE
+LEG A carry: PASS checks 13/13 rc=0
+--- LEG B: planted non-overlay deltas (target-delta)
+  | REVENDOR toy-delta manifest=/home/hatch/workspace/teavm-coord/revendor/manifests/toy-delta.json mode=FULL workdir=/home/hatch/workspace/teavm-coord/revendor/work/toy-delta
+  | STEP 0 preflight
+  |   pin eve = 5b6dafd7b94fe32a4fe1cd2201fc840bbcc4a9eded2a87145fdebc0ee0839985 (resolves)
+  |   pin cohost = b02cea84ccb9c82f0dad697c1a2459d598fcff2f742f630b259c2c70a3539154 (resolves)
+  |   pin eve-baseline = 66d189574ed8ffc35108bc9513a63d6a89b51a4b46652d9e12c1a7f3dc4f286f (resolves)
+  |   export set = 126 paths at ec2cec3d6c3e (policy reference)
+  |   target tip = c2cd69ce08a0a8134e2c778458bfde2f3cdf99a38017362e36fe12971bc76826 (== manifest expected tip)
+  |   overlay: 2 files present at canonical source, SHAs == manifest
+  | STEP 1 stage: eve 128 files, cohost-src 4, baseline 126, target 133
+  | STEP 2 census (current copy vs recorded pin + overlay)
+  |   eve hosts.edn: patch step verified at EDN level (base equal modulo whitespace+comments, value == manifest)
+  |   eve: differ=1 missing=0 extra=0
+  |     DELTA eve differ: eve/src/eve/atom.cljc
+  |   cohost: differ=1 missing=0 extra=0
+  |     DELTA cohost differ: multi-bodied/route2-teavm/vendor/cohost/atom.cljc
+  | PLAN: replaced=125 added=5 removed=2 (full list: /home/hatch/workspace/teavm-coord/revendor/work/toy-delta/plan.txt)
+  |   eve policy=carry: source files dropped by policy=0
+  |   counterfactual policy=exclude would drop 2 working-line files (export path set + exclude globs)
+  | CENSUS STOP: non-overlay deltas over the recorded pins, named above — suspected marriage violations; disposition upstream first (spec §2.1/§5 step 0)
+LEG B delta-stop: PASS checks 5/5 rc=4 target-unchanged=True
+--- LEG C: clean run, policy=exclude (target-exclude)
+  | REVENDOR toy-exclude manifest=/home/hatch/workspace/teavm-coord/revendor/manifests/toy-exclude.json mode=FULL workdir=/home/hatch/workspace/teavm-coord/revendor/work/toy-exclude
+  | STEP 0 preflight
+  |   pin eve = 5b6dafd7b94fe32a4fe1cd2201fc840bbcc4a9eded2a87145fdebc0ee0839985 (resolves)
+  |   pin cohost = b02cea84ccb9c82f0dad697c1a2459d598fcff2f742f630b259c2c70a3539154 (resolves)
+  |   pin eve-baseline = 66d189574ed8ffc35108bc9513a63d6a89b51a4b46652d9e12c1a7f3dc4f286f (resolves)
+  |   export set = 126 paths at ec2cec3d6c3e (policy reference)
+  |   target tip = 8c8403f75139249c20d8ca68ec07b2a926cbe5202a273ed0697b2f9c104da9ec (== manifest expected tip)
+  |   overlay: 2 files present at canonical source, SHAs == manifest
+  | STEP 1 stage: eve 128 files, cohost-src 4, baseline 126, target 133
+  | STEP 2 census (current copy vs recorded pin + overlay)
+  |   eve hosts.edn: patch step verified at EDN level (base equal modulo whitespace+comments, value == manifest)
+  |   eve: differ=0 missing=0 extra=0
+  |   cohost: differ=0 missing=0 extra=0
+  |   census CLEAN — current copy is exactly recorded pin + overlay
+  | PLAN: replaced=124 added=3 removed=2 (full list: /home/hatch/workspace/teavm-coord/revendor/work/toy-exclude/plan.txt)
+  |   eve policy=exclude: source files dropped by policy=2
+  | STEP 3 write
+  |   local write: written=127 hash-skipped=7 deleted=2
+  | STEP 4 verify
+  |   VERIFY PASS — vendored roots == pin + overlay, blob for blob, both directions (134 files)
+  | STEP 4b skew check: SKIP — no skew pair named in manifest
+  | STEP 5 bank
+  |   BANKED (local bank record): post listing 945bf5788fe6de52
+  | REVENDOR DONE
+LEG C exclude: PASS checks 6/6 rc=0
+--- LEG D: wrong expected tip (target-stale)
+  | REVENDOR toy-stale manifest=/home/hatch/workspace/teavm-coord/revendor/manifests/toy-stale.json mode=FULL workdir=/home/hatch/workspace/teavm-coord/revendor/work/toy-stale
+  | STEP 0 preflight
+  |   pin eve = 5b6dafd7b94fe32a4fe1cd2201fc840bbcc4a9eded2a87145fdebc0ee0839985 (resolves)
+  |   pin cohost = b02cea84ccb9c82f0dad697c1a2459d598fcff2f742f630b259c2c70a3539154 (resolves)
+  |   pin eve-baseline = 66d189574ed8ffc35108bc9513a63d6a89b51a4b46652d9e12c1a7f3dc4f286f (resolves)
+  |   export set = 126 paths at ec2cec3d6c3e (policy reference)
+  |   target tip = 8c8403f75139249c20d8ca68ec07b2a926cbe5202a273ed0697b2f9c104da9ec
+  |   expected   = c2cd69ce08a0a8134e2c778458bfde2f3cdf99a38017362e36fe12971bc76826
+  | STOP: target tip moved since the manifest froze — re-freeze the manifest; pins never move under a running lane
+LEG D stale-tip: PASS checks 3/3 rc=6
+--- LEG E: --max-step 2, then full run (target-resume)
+  | REVENDOR toy-resume manifest=/home/hatch/workspace/teavm-coord/revendor/manifests/toy-resume.json mode=FULL workdir=/home/hatch/workspace/teavm-coord/revendor/work/toy-resume
+  | STEP 0 preflight
+  |   pin eve = 5b6dafd7b94fe32a4fe1cd2201fc840bbcc4a9eded2a87145fdebc0ee0839985 (resolves)
+  |   pin cohost = b02cea84ccb9c82f0dad697c1a2459d598fcff2f742f630b259c2c70a3539154 (resolves)
+  |   pin eve-baseline = 66d189574ed8ffc35108bc9513a63d6a89b51a4b46652d9e12c1a7f3dc4f286f (resolves)
+  |   export set = 126 paths at ec2cec3d6c3e (policy reference)
+  |   target tip = 8c8403f75139249c20d8ca68ec07b2a926cbe5202a273ed0697b2f9c104da9ec (== manifest expected tip)
+  |   overlay: 2 files present at canonical source, SHAs == manifest
+  | STEP 1 stage: eve 128 files, cohost-src 4, baseline 126, target 133
+  | STEP 2 census (current copy vs recorded pin + overlay)
+  |   eve hosts.edn: patch step verified at EDN level (base equal modulo whitespace+comments, value == manifest)
+  |   eve: differ=0 missing=0 extra=0
+  |   cohost: differ=0 missing=0 extra=0
+  |   census CLEAN — current copy is exactly recorded pin + overlay
+  | MAX-STEP 2 REACHED — stopping (resume-test hook)
+  | REVENDOR toy-resume manifest=/home/hatch/workspace/teavm-coord/revendor/manifests/toy-resume.json mode=FULL workdir=/home/hatch/workspace/teavm-coord/revendor/work/toy-resume
+  | STEP 0 preflight
+  |   pin eve = 5b6dafd7b94fe32a4fe1cd2201fc840bbcc4a9eded2a87145fdebc0ee0839985 (resolves)
+  |   pin cohost = b02cea84ccb9c82f0dad697c1a2459d598fcff2f742f630b259c2c70a3539154 (resolves)
+  |   pin eve-baseline = 66d189574ed8ffc35108bc9513a63d6a89b51a4b46652d9e12c1a7f3dc4f286f (resolves)
+  |   export set = 126 paths at ec2cec3d6c3e (policy reference)
+  |   target tip = 8c8403f75139249c20d8ca68ec07b2a926cbe5202a273ed0697b2f9c104da9ec (== manifest expected tip)
+  |   overlay: 2 files present at canonical source, SHAs == manifest
+  | STEP 1 stage SKIP (listings hash-correct from a previous run)
+  | STEP 2 census (current copy vs recorded pin + overlay)
+  |   eve hosts.edn: patch step verified at EDN level (base equal modulo whitespace+comments, value == manifest)
+  |   eve: differ=0 missing=0 extra=0
+  |   cohost: differ=0 missing=0 extra=0
+  |   census CLEAN — current copy is exactly recorded pin + overlay
+  | PLAN: replaced=124 added=5 removed=2 (full list: /home/hatch/workspace/teavm-coord/revendor/work/toy-resume/plan.txt)
+  |   eve policy=carry: source files dropped by policy=0
+  |   counterfactual policy=exclude would drop 2 working-line files (export path set + exclude globs)
+  | STEP 3 write
+  |   local write: written=129 hash-skipped=7 deleted=2
+  | STEP 4 verify
+  |   VERIFY PASS — vendored roots == pin + overlay, blob for blob, both directions (136 files)
+  | STEP 4b skew check: SKIP — no skew pair named in manifest
+  | STEP 5 bank
+  |   BANKED (local bank record): post listing d098c7c08347e21e
+  | REVENDOR DONE
+LEG E maxstep-resume: PASS checks 5/5 rc=0/0
+--- LEG F: kill -9 mid-write, then resume (target-kill)
+  | REVENDOR toy-kill manifest=/home/hatch/workspace/teavm-coord/revendor/manifests/toy-kill.json mode=FULL workdir=/home/hatch/workspace/teavm-coord/revendor/work/toy-kill
+  | STEP 0 preflight
+  |   pin eve = 5b6dafd7b94fe32a4fe1cd2201fc840bbcc4a9eded2a87145fdebc0ee0839985 (resolves)
+  |   pin cohost = b02cea84ccb9c82f0dad697c1a2459d598fcff2f742f630b259c2c70a3539154 (resolves)
+  |   pin eve-baseline = 66d189574ed8ffc35108bc9513a63d6a89b51a4b46652d9e12c1a7f3dc4f286f (resolves)
+  |   export set = 126 paths at ec2cec3d6c3e (policy reference)
+  |   target tip = 8c8403f75139249c20d8ca68ec07b2a926cbe5202a273ed0697b2f9c104da9ec (== manifest expected tip)
+  |   overlay: 2 files present at canonical source, SHAs == manifest
+  | STEP 1 stage: eve 128 files, cohost-src 4, baseline 126, target 133
+  | STEP 2 census (current copy vs recorded pin + overlay)
+  |   eve hosts.edn: patch step verified at EDN level (base equal modulo whitespace+comments, value == manifest)
+  |   eve: differ=0 missing=0 extra=0
+  |   cohost: differ=0 missing=0 extra=0
+  |   census CLEAN — current copy is exactly recorded pin + overlay
+  | PLAN: replaced=124 added=5 removed=2 (full list: /home/hatch/workspace/teavm-coord/revendor/work/toy-kill/plan.txt)
+  |   eve policy=carry: source files dropped by policy=0
+  |   counterfactual policy=exclude would drop 2 working-line files (export path set + exclude globs)
+  | STEP 3 write
+  kill delivered mid-write: True
+  | REVENDOR toy-kill manifest=/home/hatch/workspace/teavm-coord/revendor/manifests/toy-kill.json mode=FULL workdir=/home/hatch/workspace/teavm-coord/revendor/work/toy-kill
+  | STEP 0 preflight
+  |   pin eve = 5b6dafd7b94fe32a4fe1cd2201fc840bbcc4a9eded2a87145fdebc0ee0839985 (resolves)
+  |   pin cohost = b02cea84ccb9c82f0dad697c1a2459d598fcff2f742f630b259c2c70a3539154 (resolves)
+  |   pin eve-baseline = 66d189574ed8ffc35108bc9513a63d6a89b51a4b46652d9e12c1a7f3dc4f286f (resolves)
+  |   export set = 126 paths at ec2cec3d6c3e (policy reference)
+  |   target tip = c631f7cfdf3e4e57729bc9c315e587975a537af54a970244aedcf03a2b2e4d0e (frozen: 8c8403f75139249c20d8ca68ec07b2a926cbe5202a273ed0697b2f9c104da9ec)
+  |   RESUME: run-state shows census CLEAN + a write in progress for this exact manifest — re-entering; the write step hash-skips what already landed
+  |   overlay: 2 files present at canonical source, SHAs == manifest
+  | STEP 1 stage SKIP (listings hash-correct from a previous run)
+  | STEP 2 census (current copy vs recorded pin + overlay)
+  | STEP 2 census SKIP (verdict recorded CLEAN at the freeze; the copy is mid-write)
+  |   census CLEAN — current copy is exactly recorded pin + overlay
+  | PLAN: replaced=124 added=5 removed=2 (full list: /home/hatch/workspace/teavm-coord/revendor/work/toy-kill/plan.txt)
+  |   eve policy=carry: source files dropped by policy=0
+  |   counterfactual policy=exclude would drop 2 working-line files (export path set + exclude globs)
+  | STEP 3 write
+  |   local write: written=73 hash-skipped=63 deleted=2
+  | STEP 4 verify
+  |   VERIFY PASS — vendored roots == pin + overlay, blob for blob, both directions (136 files)
+  | STEP 4b skew check: SKIP — no skew pair named in manifest
+  | STEP 5 bank
+  |   BANKED (local bank record): post listing d098c7c08347e21e
+  | REVENDOR DONE
+LEG F kill-resume: PASS checks 6/6 rc=0 hash-skipped=63 tree==legA:True
+=== TOY-PROOF: 6/6 legs PASS ===

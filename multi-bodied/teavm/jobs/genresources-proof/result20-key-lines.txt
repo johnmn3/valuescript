@@ -1,0 +1,35 @@
+# RESULT #20 key lines — VERBATIM from heron's RESULT #20 (lane-m/heron-mailbox MAILBOX.md,
+# section '## RESULT #20 — 2026-11-14 21:33 ET'), both code blocks, unedited.
+# Absent lines (not printed by the run): forkjars rc= (resumed WORK), RUN2 gate line,
+# outlined= (heron's prose reports OUTLINER outlined=10), EXCHANGE-8 / CONTENTION /
+# SNAPSHOT-JOIN / digests, COHOST-ADAPTER, COHOST-EVAL, COHOST-BATTERY, EVJ1,
+# COHOST-RUNNER-RESULT, DRIVER-DONE. The driver printed LANE-U3-DISPATCH-DONE (exit 0)
+# despite exchange rc=1 / cohost rc=1.
+
+HEAD=c8d6b0e358453be3c7f02a33ac3a2dcca2b22175
+GENBLOB=fc53b6267a61 EXPECT=fc53b6267a61
+OUTLINERBLOB=9a81050b65f4 EXPECT=9a81050b65f4
+TARGETBLOB=3f0da329b676 EXPECT=3f0da329b676
+JVMBLOB=9e4152216656 EXPECT=9e4152216656
+PLUGINBLOB=0d97bcacad95 EXPECT=0d97bcacad95
+URLSBLOB=b02b80d47588 EXPECT=b02b80d47588
+gradle mirror route: GRADLE_USER_HOME=/root/lane-u6-heron/gradle-home init.d/mirror-init.gradle written
+RES-COUNT=108
+BUILD-MS 204818 classes 10019 severe 0
+RUN1-GATE-PASS
+BUILD-MS 556049 classes 12624 severe 0
+IMAGE sha256=4ef9c83f281475e347b6a974cb224f192a0a610797938d11cefa0f4b72eb680b bytes=64234812
+exchange rc=1
+cohost rc=1
+LANE-U3-DISPATCH-DONE
+MARK required
+EVE-SAB-CTRL 0
+FAIL Error: No matching method aset found taking 3 args
+    at decorateException (/root/lane-u6-heron/out-body/wasm-gc-runtime.js:375:9)
+    at clojure.lang.Reflector::invokeMatchingMethod_0 (wasm://wasm/0f5094f2:wasm-function[7565]:0x508a57)
+    at clojure.lang.Reflector::invokeMatchingMethod (wasm://wasm/0f5094f2:wasm-function[5268]:0x4716d7)
+    at clojure.lang.Reflector::invokeStaticMethod (wasm://wasm/0f5094f2:wasm-function[524]:0x3d121d)
+    at eve.mem$i32_pattern_bytes::invokeStatic (wasm://wasm/0f5094f2:wasm-function[2685]:0x424428)
+    at eve.mem$fn__2345::invoke (wasm://wasm/0f5094f2:wasm-function[429386]:0x151a472)
+    at eve.mem$fn__2345::invoke@caller (wasm://wasm/0f5094f2:wasm-function[429387]:0x151a6ad)
+    at eve.mem$fn__2323$G__2318__2334::invoke (wasm://wasm/0f5094f2:wasm-function[429273]:0x1519592)

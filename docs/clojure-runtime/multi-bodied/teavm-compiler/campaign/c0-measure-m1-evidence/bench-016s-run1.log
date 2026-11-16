@@ -1,0 +1,10 @@
+BENCH reduce-map-range-1e6 4243.7 ms  value 500000500000
+BENCH vector-conj-1e6 3199.7 ms  value 1000000
+BENCH hash-map-assoc-1e5 5602.1 ms  value 100000
+BENCH fib-25 87.5 ms  value 75025
+BENCH str-join-1e5 128.6 ms  value 588889
+BENCH sort-1e5 1210.1 ms  value 0
+BENCH lazy-filter-1e6 1570.8 ms  value 500000
+BENCH atom-swap-1e5 14.9 ms  value 100000
+BENCH DONE
+load 6580.6ms main 71201.6ms

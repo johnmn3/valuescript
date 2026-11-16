@@ -1,0 +1,19 @@
+bench3 isolation, E7-config build (all three mechanisms at general scope;
+tree = lane-m/teavm-c0-leak @ b5776bf3 + holder-6 probe shadow, probe env OFF),
+module out-b3q/classes.wasm 12,085,756 B, BUILD-EXIT 0, Node v24.22.1,
+--max-old-space-size=64, 1 rep each, 2026-11-10 ~21:5x ET, load1 ~2.
+bench3 rows manual-hold-head and manual-hold-head-caller added by holder 6
+(work-dir src/bench3/bench3.clj) as the head-holding discriminator.
+range-direct exit=0 ROW range-direct 104.7 value 499999500000
+seq-range exit=0 ROW seq-range 78.5 value 499999500000
+manual-walk exit=0 ROW manual-walk 177.3 value 500000500000
+manual-rest exit=0 ROW manual-rest 165.5 value 1000000
+manual-hold-head exit=0 ROW manual-hold-head 214.4 value 500000500000
+manual-hold-head-caller exit=134
+gate-row exit=134
+count-map exit=134
+seq-map exit=134
+DISCRIMINATOR: holding the head seq in a dead local of the WALKING frame
+(manual-hold-head) completes at 64 MB; holding it in a SUSPENDED CALLER
+frame (manual-hold-head-caller) aborts — the library shape. The binding
+retainer is a head-holding local in a suspended dispatch frame.

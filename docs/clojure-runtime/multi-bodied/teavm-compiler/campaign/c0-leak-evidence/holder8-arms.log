@@ -1,0 +1,23 @@
+=== ARM A: manual-walk ladder (bench3 out-b3n, Node24) ===
+manual-walk 16MB exit=134 :: 
+manual-walk 24MB exit=134 :: 
+manual-walk 32MB exit=134 :: 
+manual-walk 48MB exit=0 :: ROW manual-walk 191.6 value 500000500000 ROW DONE 
+manual-walk 64MB exit=0 :: ROW manual-walk 183.1 value 500000500000 ROW DONE 
+=== ARM A2: manual-rest ladder ===
+manual-rest 16MB exit=134 :: 
+manual-rest 24MB exit=134 :: 
+manual-rest 32MB exit=134 :: 
+manual-rest 48MB exit=0 :: ROW manual-rest 123.4 value 1000000 ROW DONE 
+=== ARM B: subject N2 reduce-map-range at --max-old-space-size=64 under GC flag variations (Node24) ===
+B[baseline] exit=134 :: 
+B[max-semi-space-size=16] exit=134 :: 
+B[max-semi-space-size=64] exit=134 :: 
+B[max-semi-space-size=128] exit=134 :: 
+B[min+max-semi=8] exit=134 :: 
+B[scavenger-max-new-space-capacity-mb=8] exit=134 :: 
+B[scavenger-max-new-space-capacity-mb=64] exit=134 :: 
+B[single-generation] exit=134 :: 
+B[memory-reducer (via expose? flag trace)] exit=134 :: 
+B[semi-growth-factor=4] exit=134 :: 
+ARMS DONE

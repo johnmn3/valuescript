@@ -1,0 +1,39 @@
+Route 2 three-body run 1 (2026-11-09): the basilisp body's first launch died at compile (an odd let binding in lpy_main.lpy); it was fixed and relaunched into the same running domain while the two JVM bodies waited. Exits: ldk=0 jvm=0 lpy=0 (relaunch).
+--- ldk.out ---
+ldk TAGS-OK=true
+ldk VALUE={:step 3, :trail [:jvm :ldk :lpy], :by {:jvm 42, :ldk 100, :lpy 7}}
+ldk DIGESTS={:seal {:ptr 21, :name-hash -923584863, :blocks 9, :digest -1799365711}, :sha256 [1557986079 -284492469 -576274814 1602758768 -1333648494 753578742 477415491 -324778963]}
+ldk CALL=42
+ldk SERVED=1
+ldk STATE={:dir "/home/user/w/r2/run1/domain", :registry? false, :shards [{:index 1, :path "/home/user/w/r2/run1/domain/prog-0001", :atoms 1}]}
+ldk DONE
+--- jvm.out ---
+jvm TAGS-OK=true
+jvm VALUE={:step 3, :trail [:jvm :ldk :lpy], :by {:jvm 42, :ldk 100, :lpy 7}}
+jvm DIGESTS={:seal {:ptr 21, :name-hash -923584863, :blocks 9, :digest -1799365711}, :sha256 [1557986079 -284492469 -576274814 1602758768 -1333648494 753578742 477415491 -324778963]}
+jvm CALL={:from-lpy 42}
+jvm SERVED=1
+jvm STATE={:dir "/home/user/w/r2/run1/domain", :registry? false, :shards [{:index 1, :path "/home/user/w/r2/run1/domain/prog-0001", :atoms 1}]}
+jvm DONE
+--- lpy.out ---
+lpy TAGS-OK= true
+lpy VALUE= {:step 3, :trail [:jvm :ldk :lpy], :by {:jvm 42, :lpy 7, :ldk 100}}
+lpy SEAL= {:digest -1799365711, :blocks 9, :name-hash -923584863, :ptr 21}
+lpy DIGESTS= {:seal {:digest -1799365711, :blocks 9, :name-hash -923584863, :ptr 21}, :sha256 [1557986079 -284492469 -576274814 1602758768 -1333648494 753578742 477415491 -324778963]}
+lpy CALL= 42
+lpy SERVED= 1
+lpy STATE= {:registry? false, :dir "/home/user/w/r2/run1/domain", :shards [{:index 1, :atoms 1, :path "/home/user/w/r2/run1/domain/prog-0001"}]}
+lpy DONE
+--- verdict ---
+== verdict ==
+PASS values-present
+PASS values-equal
+PASS value-shape
+PASS digests-ldk-jvm-equal
+PASS lpy-seal-eq-jvm-seal
+PASS lpy-sha256-eq-jvm-sha256
+PASS call-ldk-42
+PASS call-jvm-from-lpy
+PASS call-lpy-42
+ROUTE2-GATE: PASS
+== verdict ==

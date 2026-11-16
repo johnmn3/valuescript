@@ -1,0 +1,49 @@
+# output dir
+build
+/build-dir
+/build-cache
+
+# Upstream test sources and the binary blobs they sit beside.
+# multi-bodied/teavm/fetch-fork-upstream.sh restores them from tag 0.14.0.
+# The three tests below are ours and stay in git.
+tests/src/
+core/src/test/
+classlib/src/test/
+html4j/**/src/test/
+gradle/wrapper/gradle-wrapper.jar
+samples/gradle/wrapper/gradle-wrapper.jar
+classlib/src/main/resources/org/teavm/classlib/impl/unicode/cldr-json.zip
+classlib/src/main/resources/org/teavm/classlib/impl/tz/tzdata2026a.zip
+/deploy-with-env.sh
+/release-with-env.sh
+.gradle
+/relocated
+/samples/.gradle
+local.properties
+teavm-local.properties
+.kotlin
+node_modules
+
+# KDE
+.directory
+
+# Eclipse
+.project
+.settings
+.classpath
+.factorypath
+.checkstyle
+.cache-main
+.metadata
+
+# IntelliJ IDEA
+*.iml
+!/all-deps/all-deps.iml
+!/tools/idea/**/*.iml
+.idea/*
+!.idea/runConfigurations
+!.idea/scopes
+!.idea/inspectionProfies
+!.idea/codeStyles
+!.idea/copyright
+.intellijPlatform

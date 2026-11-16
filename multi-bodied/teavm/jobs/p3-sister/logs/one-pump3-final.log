@@ -1,0 +1,28 @@
+EXCHANGE-ASYNC PASS CALL1=42 CALL2={:doubled 42, :from-peer 6} CALLBACK={:callback 3}
+DIGESTS EQUAL sister={:seal {:ptr 15, :name-hash -923584863, :blocks 8, :digest -124156563}, :sha256 [363692509 -734251492 -1707630377 341101554 157917252 1347687318 71416816 -1856281035]} peer={:seal {:ptr 15, :name-hash -923584863, :blocks 8, :digest -124156563}, :sha256 [363692509 -734251492 -1707630377 341101554 157917252 1347687318 71416816 -1856281035]}
+EVJ1 ENGAGED files=1 magic=1
+CLAIM-WAIT 0 sister=0 peer=0
+CALL-COST PEER-CALL-MEDIAN-MS=112 PEER-CALL1-MS=111
+LOOPS PUMP-TURNS=31 SISTER-TURN-LINES=30 PUMP-ITERATIONS=381 RESUMES=0 OFFERS=1 HELD-BACKGROUND-OFFERS=1
+SLEEP-INTERLEAVE PARK-WINDOWS=0 (no park in this image form; the sister-pump sleep completed in-fiber)
+SISTER-LINES ["a SISTER-READY serve-turn=registered inbox=cohost.bodies/inbox- a  peer= :b","a SISTER-TURN served= 1 cum= 1","a SISTER-TURN served= 1 cum= 2","a SISTER-TURN served= 1 cum= 3","a SISTER-TURN served= 1 cum= 4","a SISTER-TURN served= 1 cum= 5","a SISTER-TURN served= 1 cum= 6","a SISTER-TURN served= 1 cum= 7","a SISTER-TURN served= 1 cum= 8","a SISTER-TURN served= 1 cum= 9","a SISTER-TURN served= 1 cum= 10","a SISTER-TURN served= 1 cum= 11","a SISTER-TURN served= 1 cum= 12","a SISTER-TURN served= 1 cum= 13","a SISTER-TURN served= 1 cum= 14","a SISTER-TURN served= 1 cum= 15","a SISTER-TURN served= 1 cum= 16","a SISTER-TURN served= 1 cum= 17","a SISTER-TURN served= 1 cum= 18","a SISTER-TURN served= 1 cum= 19","a SISTER-TURN served= 1 cum= 20","a SISTER-TURN served= 1 cum= 21","a SISTER-TURN served= 1 cum= 22","a SISTER-TURN served= 1 cum= 23","a SISTER-TURN served= 1 cum= 24","a SISTER-TURN served= 1 cum= 25","a SISTER-TURN served= 1 cum= 26","a SISTER-TURN served= 1 cum= 27","a SISTER-TURN served= 1 cum= 28","a SISTER-TURN served= 1 cum= 29","a SISTER-TURN served= 1 cum= 30","a VALUE= {:step 2, :trail [:b :a], :by {:a 7, :b 42}}","a SISTER-DONE"]
+P3-WAKE AT-ESCALATION TURNS-BEFORE-WAKE=0 READY-BEFORE-WAKE=no
+P3-LIB-A PASS {:upper "ABC", :len 4, :max 7}  ESCALATIONS= 0
+P3-LIB-B BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/no-applicable-method: java.util.zip.CRC32 <init> — no candidate fits the argument types by exact/box/Object name match (subtype congruence is not approximated); candidates seen: []
+P3-ARRAYLIST BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/no-applicable-method: java.util.ArrayList <init> — no candidate fits the argument types by exact/box/Object name match (subtype congruence is not approximated); candidates seen: []
+P3-STRINGBUILDER {:string "abcd", :handle "teavm-1-486641065"}
+P3-UUID BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/no-applicable-method: java.util.UUID randomUUID — no candidate fits the argument types by exact/box/Object name match (subtype congruence is not approximated); candidates seen: []
+P3-CENSUS {:packages 17, :classes 28, :live 2}
+P3-REFUSAL BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/out-of-set: java.util.stream.Collectors — package java.util.stream is outside the sister invoke set (tier-1 named packages + clojure.lang data classes); refused by name, not approx ...
+P3-RELEASE-STALE {:release {:released "teavm-3-534044160"}, :stale "cohost.teavm-sister/stale-handle: teavm-3-534044160 — no live object under this handle in this body (released, or the body that minted it has died)"}
+P3-DONE ESCALATIONS= 11
+P3-DIGESTS EQUAL sister={:seal {:ptr 29, :name-hash -923584863, :blocks 8, :digest -1987121785}, :sha256 [363692509 -734251492 -1707630377 341101554 157917252 1347687318 71416816 -1856281035]} peer={:seal {:ptr 29, :name-hash -923584863, :blocks 8, :digest -1987121785}, :sha256 [363692509 -734251492 -1707630377 341101554 157917252 1347687318 71416816 -1856281035]}
+P3-EVJ1 ENGAGED files=1 magic=1
+P3-CLAIM-WAIT 0 sister=0 peer=0
+P3-LOOPS PUMP-TURNS=12 RESUMES=0 HELD-BACKGROUND-OFFERS=1
+CONTENTION PASS sister-N=600 peer-N=600 of 600
+CONTENTION-DIGESTS EQUAL
+CONTENTION-CLAIM-WAIT 1 sister=0 peer=1
+CONTENTION-LOOPS PUMP-TURNS=7 RESUMES=0 HELD-BACKGROUND-OFFERS=1
+SNAPSHOT-JOIN PASS N=600 DIGESTS=EQUAL
+ONE-PUMP PASS

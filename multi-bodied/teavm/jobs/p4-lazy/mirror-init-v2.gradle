@@ -1,0 +1,19 @@
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2'
+def CENTRAL = ['repo.maven.apache.org', 'repo1.maven.org', 'repo.maven.org', 'repo-central.maven.org', 'central.maven.org']
+def hook = { repos ->
+  repos.maven { name = 'googleMirror'; url = MIRROR }
+  repos.all { repo ->
+    if (repo instanceof MavenArtifactRepository && CENTRAL.any { repo.url.toString().contains(it) }) {
+      repo.url = MIRROR
+    }
+  }
+}
+beforeSettings { settings ->
+  hook(settings.pluginManagement.repositories)
+  try { hook(settings.dependencyResolutionManagement.repositories) } catch (ignored) {}
+}
+allprojects { project ->
+  hook(project.buildscript.repositories)
+  hook(project.repositories)
+}

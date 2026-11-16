@@ -1,0 +1,38 @@
+SIS1 PROBE START
+SIS1 CENSUS-java.lang.String OK methods=80 declared=92 ctors=14
+SIS1 CENSUS-java.lang.StringBuilder OK methods=94 declared=84 ctors=4
+SIS1 CENSUS-java.util.ArrayList OK methods=63 declared=27 ctors=3
+SIS1 CENSUS-clojure.lang.PersistentVector OK methods=92 declared=39 ctors=0
+SIS1 STR-REFL OK world
+SIS1 SB-REFL-CTOR OK abc
+SIS1 REFLECTOR-STR OK world
+SIS1 PV-REFL OK 3
+SIS1 AL-DIRECT OK 2
+SIS1 AL-REFL STEP forName OK class java.util.ArrayList
+SIS1 AL-REFL STEP getConstructor OK public java.util.ArrayList()
+SIS1 AL-REFL STEP newInstance OK []
+SIS1 AL-REFL STEP getMethod-add OK public boolean java.util.Collection.add(java.lang.Object)
+SIS1 AL-REFL STEP invoke-add OK true
+SIS1 AL-REFL STEP getMethod-size OK public int java.util.Collection.size()
+SIS1 AL-REFL STEP invoke-size OK 1
+SIS1 AL-REFL-ONLY STEP forName OK class java.util.ArrayList
+SIS1 AL-REFL-ONLY STEP getConstructor OK public java.util.ArrayList()
+SIS1 AL-REFL-ONLY STEP newInstance OK []
+SIS1 AL-REFL-ONLY STEP getMethod-add OK public boolean java.util.Collection.add(java.lang.Object)
+SIS1 AL-REFL-ONLY STEP invoke-add OK true
+SIS1 AL-REFL-ONLY STEP invoke-add OK true
+SIS1 AL-REFL-ONLY STEP getMethod-ensureCapacity OK public void java.util.ArrayList.ensureCapacity(int)
+SIS1 AL-REFL-ONLY STEP invoke-ensureCapacity OK 
+SIS1 AL-REFL-ONLY STEP getMethod-trimToSize OK public void java.util.ArrayList.trimToSize()
+SIS1 AL-REFL-ONLY STEP invoke-trimToSize OK 
+SIS1 AL-REFL-ONLY STEP getMethod-size OK public int java.util.Collection.size()
+SIS1 AL-REFL-ONLY STEP invoke-size OK 2
+SIS1 ZIP-REFL STEP forName OK class java.util.zip.CRC32
+SIS1 ZIP-REFL STEP getConstructor OK public java.util.zip.CRC32()
+SIS1 ZIP-REFL STEP newInstance OK java.util.zip.CRC32@3d0b7018
+SIS1 ZIP-REFL STEP getMethod-update OK public void java.util.zip.Checksum.update(int)
+SIS1 ZIP-REFL STEP invoke-update OK 
+SIS1 ZIP-REFL STEP getMethod-getValue OK public long java.util.zip.Checksum.getValue()
+SIS1 ZIP-REFL STEP invoke-getValue OK 3554254475
+SIS1 PROBE END
+load 1184.2ms main 959.9ms

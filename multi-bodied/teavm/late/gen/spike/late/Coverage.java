@@ -1,0 +1,70 @@
+package spike.late;
+
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+import java.util.zip.*;
+
+/**
+ * JVM-side coverage of the 3a translator (LateCompiler is plain Java; only linking needs the
+ * image). Every Clojure-emitted class in the given jars/dirs is compiled exactly as the image
+ * would (inner classes before their outer class, each registered once compiled), against the
+ * bridge set in the classpath's spike.late.Bridges. Prints the refusal reasons, ranked.
+ * usage: Coverage <jar-or-dir>...   (classpath: late/src classes + a generated Bridges + clojure)
+ */
+public class Coverage {
+  public static void main(String[] a) throws Exception {
+    HashMap<String, Integer> m = new HashMap<>();
+    for (int i = 0; i < Bridges.KEYS.length; i++) m.put(Bridges.KEYS[i], i);
+    Late.bridgeIdx = m; Late.objIdx = Integer.getInteger("cov.objIdx", 0); Late.thrIdx = Integer.getInteger("cov.thrIdx", 1);
+    String dump = System.getProperty("cov.dump"); // write each late object for host/validate.mjs
+    if (dump != null) new File(dump).mkdirs();
+    TreeMap<String, byte[]> cls = new TreeMap<>();
+    for (String p : a) load(new File(p), cls);
+    List<String> order = new ArrayList<>(cls.keySet());
+    order.sort(Comparator.comparingInt((String n) -> -n.length() + 0).thenComparing(n -> n)); // longer (inner) names first
+    int ok = 0, bad = 0; long bytes = 0, t0 = System.nanoTime();
+    TreeMap<String, Integer> why = new TreeMap<>();
+    TreeMap<String, String> ex = new TreeMap<>();
+    for (String n : order) {
+      try {
+        LateCompiler c = new LateCompiler(cls.get(n));
+        WBuf w = c.compile();
+        bytes += w.n; ok++;
+        if (dump != null) { Files.write(Paths.get(dump, ok + ".blob"), Arrays.copyOf(w.b, w.n)); Files.write(Paths.get(dump, "index.txt"), (ok + " " + n + "\n").getBytes(), StandardOpenOption.CREATE, StandardOpenOption.APPEND); }
+        Late.byName.put(c.lc.name, c.lc);
+      } catch (Throwable t) {
+        bad++;
+        String r = String.valueOf(t.getMessage());
+        r = r.replaceAll("[a-z0-9_.]+\\$[A-Za-z0-9_$]+", "<cls>");
+        if (r.length() > 110) r = r.substring(0, 110);
+        r = t.getClass().getSimpleName() + ": " + r;
+        why.merge(r, 1, Integer::sum);
+        ex.putIfAbsent(r, n);
+      }
+    }
+    System.out.println("COVERAGE classes=" + cls.size() + " ok=" + ok + " refused=" + bad + " module-bytes=" + bytes + " ms=" + (System.nanoTime() - t0) / 1000000);
+    why.entrySet().stream().sorted((x, y) -> y.getValue() - x.getValue()).limit(40)
+        .forEach(e -> System.out.println(String.format("%6d  %s   e.g. %s", e.getValue(), e.getKey(), ex.get(e.getKey()))));
+  }
+  static boolean emitted(String internal) {
+    if (internal.startsWith("java/") || internal.startsWith("javax/") || internal.startsWith("clojure/lang/") || internal.startsWith("clojure/asm/")) return false;
+    return internal.contains("$") || internal.endsWith("__init");
+  }
+  static void load(File f, Map<String, byte[]> out) throws IOException {
+    if (f.isDirectory()) { File[] fs = f.listFiles(); if (fs != null) for (File c : fs) load(c, out); return; }
+    if (f.getName().endsWith(".jar")) {
+      try (ZipFile z = new ZipFile(f)) {
+        for (Enumeration<? extends ZipEntry> e = z.entries(); e.hasMoreElements();) {
+          ZipEntry ze = e.nextElement();
+          String n = ze.getName();
+          if (n.endsWith(".class") && emitted(n.substring(0, n.length() - 6))) try (InputStream in = z.getInputStream(ze)) { out.put(n.substring(0, n.length() - 6), in.readAllBytes()); }
+        }
+      }
+    } else if (f.getName().endsWith(".class")) {
+      byte[] b = Files.readAllBytes(f.toPath());
+      String n = new clojure.asm.ClassReader(b).getClassName();
+      if (emitted(n)) out.put(n, b);
+    }
+  }
+}
