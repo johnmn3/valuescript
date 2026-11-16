@@ -80,6 +80,13 @@ the compiled form under `~/.cache/vs-mesh/`; later runs map it.
 - The C host: `term/hosts/c/build` once (cc and the c-api tarball it fetches and checks; no Rust), then
   `term/hosts/c/vs-mesh <module> --workers N -- args`.
 
+On a Mac (`../mac/run-bars-mac.sh`): the Python host runs there as it is. The direct binding is off by default off
+Linux, where it has not been run, so the host takes the package path and still keeps the compiled module, makes the
+instances on one thread and reads the sidecar itself; `VS_MESH_DIRECT=1` asks for the binding. Under `python3 -S` in
+a venv the host calls `site` itself when the package is not on the path. bash 3.2 has no `$EPOCHREALTIME`, so the
+ladder's rows there stay `clock=python`. `term/hosts/c/build` fetches the Linux x86_64 c-api tarball only; the C host
+is not built on a Mac by it.
+
 ## What holds it
 
 `test-hosts/wasmtime/mesh_host_test.py`: the host's contract on hand-written modules — twelve ways a run ends or is
