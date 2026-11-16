@@ -152,3 +152,9 @@ The lane is no longer analysis-only. The operator's 18 points, as work:
   against the ledger's 347 s — 1.73x, with first-time tool compiles and two investigations sharing the box; the two-times stop is
   694 s, so the kernel fix's link runs with the box quiet. The standalone repository builds its own shipped builder on this box
   when its checkout directory is named `vs` under a parent.
+- Nov 16, 12:17 AM ET — CONTROL KERNEL REBUILD MEASURED (log `/home/user/kb/ctl-kernel.log`; tree `620dcabb8`, no dirty kernel source):
+  `KERNEL_KEYSTREAM=1 scripts/kernel-rebuild` in a fresh rebuild dir, window 160 — 1,715 function bodies, 11 windows, rc 0 in
+  324 s (12:12:14 → 12:17:38 AM ET; the ledger's row is 1,236 s, measured Oct 30 on an older, larger kernel); assembled with
+  `wat2wasm --enable-threads --enable-exceptions --enable-multi-memory`, VALID, `ks_lowered` present (K1).
+  **The rebuilt kernel is the committed kernel byte for byte** (sha256 `950b8a43a141e874a59be3ebce182b51e221aff7dccaa10e1579d398ca74f4b2`,
+  386,174 B, both). Both recipes the kernel fix needs are now proven on this box: a difference in the fixed kernel is the patch's.
