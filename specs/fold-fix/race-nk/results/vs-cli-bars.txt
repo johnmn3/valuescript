@@ -1,0 +1,12 @@
+vs-van-v500k-1w          best    106.1 ms    212.3 ns/row  med    113.7  n=9/9 hash=9259dd6c5f124c92 load1@best=0.92 minfold 31 medfold 32 | MAIN rows 500000 slurp-ms 2 split-ms 0 fold-ms 31 format-ms 24
+vs-van-v500k-4w          best     95.8 ms    191.7 ns/row  med    105.4  n=9/9 hash=9259dd6c5f124c92 load1@best=0.92 minfold 21 medfold 23 | MAIN rows 500000 slurp-ms 2 split-ms 0 fold-ms 21 format-ms 23
+vs-van-m5-1w             best    276.9 ms     55.4 ns/row  med    286.4  n=9/9 hash=4ca733e3dfa80073 load1@best=1.03 minfold 202 medfold 210 | MAIN rows 5000000 slurp-ms 2 split-ms 0 fold-ms 202 format-ms 24
+vs-van-m5-4w             best    162.6 ms     32.5 ns/row  med    181.2  n=9/9 hash=4ca733e3dfa80073 load1@best=0.92 minfold 82 medfold 98 | MAIN rows 5000000 slurp-ms 2 split-ms 0 fold-ms 82 format-ms 24
+vs-bs-v500k-1w           best     95.1 ms    190.1 ns/row  med    105.6  n=9/9 hash=9259dd6c5f124c92 load1@best=0.93 minfold 33 medfold 35 | MAIN rows 500000 open+spawn-ms 3 workers-ms 33 merge-ms 0 format-ms 13
+vs-bs-v500k-4w           best     80.0 ms    160.0 ns/row  med     87.2  n=9/9 hash=9259dd6c5f124c92 load1@best=1.03 minfold 16 medfold 20 | MAIN rows 500000 open+spawn-ms 3 workers-ms 16 merge-ms 0 format-ms 13
+vs-bs-m5-1w              best    381.7 ms     76.3 ns/row  med    397.6  n=9/9 hash=4ca733e3dfa80073 load1@best=1.03 minfold 315 medfold 333 | MAIN rows 5000000 open+spawn-ms 2 workers-ms 315 merge-ms 0 format-ms 15
+vs-bs-m5-4w              best    168.7 ms     33.7 ns/row  med    191.6  n=9/9 hash=4ca733e3dfa80073 load1@best=1.03 minfold 99 medfold 117 | MAIN rows 5000000 open+spawn-ms 5 workers-ms 99 merge-ms 0 format-ms 14
+cfast-v500k-1w           best     12.5 ms     25.0 ns/row  med     12.7  n=9/9 hash=9259dd6c5f124c92 load1@best=0.94 | 
+cfast-v500k-4w           best     11.0 ms     22.0 ns/row  med     12.8  n=9/9 hash=9259dd6c5f124c92 load1@best=1.03 | 
+cfast-m5-1w              best     98.3 ms     19.7 ns/row  med    105.7  n=9/9 hash=4ca733e3dfa80073 load1@best=1.03 | 
+cfast-m5-4w              best     34.3 ms      6.9 ns/row  med     44.7  n=9/9 hash=4ca733e3dfa80073 load1@best=1.03 | 

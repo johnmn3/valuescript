@@ -181,3 +181,30 @@ on the flat handle, the same reads on the persistent map, (= flat persistent).
 Verdict at this pin: flat values do not build in a VS program by either compile route — so no timing exists to compare
 with rt-row-map's 2.65 ms. What would move it: eve-deftype expansion on VS (the session compile carrying the macro) and
 the 65 refused loads. Not pursued further here (time box). Logs: flat-spike/compile-{plain,session}.log.
+
+## 2026-11-16 ~3:55 PM ET — BAR TABLE THROUGH `vs` (John 3:30 PM: "People use vs")
+Every run is `bin/vs mesh <file.vs> --workers N -- <data> …` from this branch's tree (pair R1 installed, 6a3d924fe):
+bin/vs (bash exec) → scripts/vs-wasm-leg's MESH RUN CACHE fast path (one stat) → `vs-embed mesh` (the C embedder,
+term/hosts/c/mesh.c). Programs: vanilla_stream.vs byte-identical (a1ff1a59…), bench_stream.vs as committed; each warmed
+once (its entry written) before timing. Best of 9, interleaved, load1 0.92–1.03, input set NK1; every hash = cfast's.
+(results/vs-cli-bars.txt)
+| row | best wall | ns/row | min fold (fold-ms / workers-ms over the 9) |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 106.1 / 95.8 | | 31 / 21 |
+| vanilla m5 1w / 4w | 276.9 / 162.6 | 55.4 / 32.5 | 202 / 82 |
+| bench_stream v500k 1w / 4w | 95.1 / 80.0 | | 33 / 16 |
+| bench_stream m5 1w / 4w | 381.7 / 168.7 | 76.3 / 33.7 | 315 / 99 |
+| cfast v500k 1w / 4w | 12.5 / 11.0 | | |
+| cfast m5 1w / 4w | 98.3 / 34.3 | 19.7 / 6.9 | |
+
+| bar | target | via `vs` | verdict | baseline (pair 13, vs-mesh python) |
+|---|---|---|---|---|
+| 1 | m5 ≤113 ns/row 1w, ≤30 4w | 55.4 / 32.5 (162.6 ms) | 1w PASS; 4w FAIL by 12.6 ms | 67.9 / 45.2 |
+| 2 | best fold ≤1.1× bench_stream | v500k 0.94× / 1.31×; m5 0.64× / 0.83× | 3 of 4 PASS; v500k 4w FAIL | v500k 1.11× / 1.67× |
+| 3 | cfast parity | m5 2.8× / 4.7× | FAIL | 3.4× / 6.4× |
+| 4 | — | not measured | — | — |
+The `vs` layer (bin/vs + the leg's fast path) costs ~9–14 ms against `vs-embed mesh` called directly (hello warm 40–45
+vs 29–36 ms under load 1.8; vanilla m5 4w best 162.6 here vs 148.6 direct an hour earlier — not interleaved, so the
+difference is indicative only).
+Bar 1 @4w needs 12.6 ms more. Where the m5 4w run's time goes (vs-embed mesh, VS_MESH_STATS): host to _start ≈ 2.5 ms;
+the program's boot ≈ 23 ms (hello's whole _start); fold 82 (best); format 23–24; the vs layer ≈ 9–14.
