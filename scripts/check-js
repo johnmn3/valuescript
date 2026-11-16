@@ -6,7 +6,7 @@
 # line is a node shebang — an extensionless launcher is JavaScript too (the census globbed extensions only and
 # never saw vs/bin/vs). JavaScript may live only:
 #
-#   vs/bin/                the CLI's Node entry shims (valuescript.js and the extensionless vs that loads it)
+#   vs/bin/                the CLI's launcher (bin/vs: a bash exec of vs-wasm-leg since 2026-11-16; the directory stays admitted)
 #   vs/bench/              the bench program: its harness and the JavaScript comparison entries VS is measured against
 #   vs/term/hosts/         the terminal layer's Node and browser hosts (2026-10-03: Node and a browser
 #                          run only JavaScript and wasm; each host is platform calls only)

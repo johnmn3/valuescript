@@ -298,6 +298,7 @@
 (declare rt-reader-meta-form rt-regex? rt-region-ctr rt-rethrow rt-rgxl rt-root-meta)
 (declare rt-root-with-meta rt-roster rt-scat rt-seal-eq rt-seq-from rt-seq-from-raw rt-seq-mark)
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
+(declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
 (declare rt-seqat rt-seqkind rt-seqn rt-seqview? rt-set-assoc rt-set-flag rt-tuple? rt-long?)
 (declare rt-set? rt-setof rt-shape-register rt-sort rt-sorted-by rt-sorted-cmp)
 (declare rt-sorted-compare rt-sorted-map0 rt-sorted-seek rt-sorted-set0 rt-sorted? rt-ssub)

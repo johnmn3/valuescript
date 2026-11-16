@@ -1,7 +1,9 @@
-/* vs-meshc — the C mesh host: vs/term/hosts/wasmtime/vs-mesh's protocol over the PREBUILT libwasmtime of wasmtime 45.0.1
- * (the c-api release tarball; no Rust build), with no interpreter in the hot path.
+/* mesh.c — `vs-embed mesh`: the worker mesh on the C embedder (THE MESH PROTOCOL of vs/wasm-threads/transform.py, the
+ * one vs/term/hosts/wasmtime/vs-mesh and wasm-threads/mesh.mjs also serve), over vs-embed's engine and the PREBUILT
+ * libwasmtime of wasmtime 45.0.1 (the c-api release tarball; no Rust build). No interpreter in the hot path.
  *
- *   vs-meshc <module.threads.wasm> [--workers N] [--no-alloc-id] [-- program args...]
+ *   vs-embed mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- program args...]
+ *   (`vs mesh <file.vs> --host embed`, scripts/vs-wasm-leg cli_mesh, compiles, transforms and runs it here)
  *
  * Same steps as vs-mesh, nothing a program means: ONE shared memory (the sidecar <module>.tcb.json's initial/maximum
  * pages, grown to hold the TCB) and ONE compiled module; N+1 OS threads, each its own store and instance over that
@@ -18,7 +20,7 @@
  * engine knobs — so a changed module, engine or knob is a different name, never a stale hit; a miss compiles and writes
  * the entry atomically (tmp + rename); a refused entry recompiles. The module is not hashed per run: a memo
  * <dir>/memo/<dev>-<ino>-<size>-<mtime ns> holds its sha256 (a rewritten file is a new key, THE DIGEST MEMO's rule).
- * VS_MESH_NO_CWASM=1 turns the store off; VS_MESH_CWASM_DIR overrides it (default ~/.cache/vs-meshc/cwasm).
+ * VS_MESH_NO_CWASM=1 turns the store off; VS_MESH_CWASM_DIR overrides it (default ~/.cache/vs-hosts/vs-embed-mesh).
  * VS_MESH_PRECOMPILE_ONLY=1 writes the entry and exits 0 (a build step's warm-up).
  * VS_MESH_STATS=1 prints one stderr line of phase times (ms since process start).
  */
@@ -29,6 +31,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
@@ -41,7 +44,7 @@
 #define GRACE_NS 2000000000LL
 #define MAXW 64
 
-static wasm_engine_t *engine;
+static wasm_engine_t *engine;   /* vs-embed's (make_engine: threads, shared memory, exceptions, the 64 MiB stack) */
 static wasmtime_module_t *module;
 static wasmtime_sharedmemory_t *shm;
 static int nworkers = 3, no_alloc = 0;
@@ -182,7 +185,7 @@ static void load_module(const char *path) {
   char dir[4096], memo[4400], cw[4400], sha[65] = {0};
   const char *home = getenv("HOME");
   snprintf(dir, sizeof dir, "%s", getenv("VS_MESH_CWASM_DIR") ? getenv("VS_MESH_CWASM_DIR") : "");
-  if (!dir[0]) snprintf(dir, sizeof dir, "%s/.cache/vs-meshc/cwasm", home ? home : "/tmp");
+  if (!dir[0]) snprintf(dir, sizeof dir, "%s/.cache/vs-hosts/vs-embed-mesh", home ? home : "/tmp");
   /* the engine knobs this host sets, named into the entry: wasmtime 45.0.1 c-api, threads, shared memory,
    * exceptions, the 64 MiB wasm stack, the default (speed) opt level */
   const char *fp = "w45.0.1-capi-thr-shm-exc-s64m-speed";
@@ -360,12 +363,14 @@ static pthread_t spawn_big(void *(*fn)(void *), void *arg) {
   return t;
 }
 static void usage(void) {
-  fprintf(stderr, "usage: vs-meshc <module.threads.wasm> [--workers N] [--no-alloc-id] [-- program args...]\n");
+  fprintf(stderr, "usage: vs-embed mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- program args...]\n");
   exit(2);
 }
 
-int main(int argc, char **argv) {
+/* argv[0] is "mesh"; the engine is vs-embed's own */
+int mesh_main_with(wasm_engine_t *eng, int argc, char **argv) {
   t_start = now_ns();
+  engine = eng;
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) usage();
   const char *path = argv[1];
   prog_argv = malloc(sizeof(char *) * (argc + 1));
@@ -379,13 +384,6 @@ int main(int argc, char **argv) {
   }
   if (nworkers < 1 || nworkers > MAXW) { fprintf(stderr, "vs-mesh: --workers must be 1..%d\n", MAXW); usage(); }
   load_sidecar(path);
-  wasm_config_t *c = wasm_config_new();
-  wasmtime_config_wasm_threads_set(c, true);
-  wasmtime_config_shared_memory_set(c, true);
-  wasmtime_config_wasm_exceptions_set(c, true);
-  wasmtime_config_max_wasm_stack_set(c, WASM_STACK);
-  wasmtime_config_async_stack_size_set(c, 2 * (size_t)WASM_STACK);
-  engine = wasm_engine_new_with_config(c);
   load_module(path);
   long long t_mod = now_ns();
   if (getenv("VS_MESH_PRECOMPILE_ONLY")) return 0;
@@ -399,6 +397,17 @@ int main(int argc, char **argv) {
   if (have < need) {
     uint64_t prev;
     if ((err = wasmtime_sharedmemory_grow(shm, (uint64_t)((need - have + 65535) / 65536), &prev))) die(1, "grow", err, NULL);
+  }
+  /* THP, OFF unless VS_MESH_THP=1: transparent huge pages over the whole reservation (wasmtime reserves the maximum
+   * as one anonymous mapping and grows it in place). MEASURED 2026-11-16 (race-nk LOG, vanilla R1, best of 7 A/B): m5 4w
+   * minor faults 12,873 -> 4,505 and sys 70 -> 35 ms, but best wall 151.2 -> 153.4 ms and min fold 82 -> 87 ms: no
+   * gain, so not the default. */
+  if (getenv("VS_MESH_THP") && !strcmp(getenv("VS_MESH_THP"), "1")) {
+    uint8_t *base = wasmtime_sharedmemory_data(shm);
+    size_t len = (size_t)mem_maximum * 65536;
+    uintptr_t a = (uintptr_t)base & ~(uintptr_t)(2 * 1024 * 1024 - 1);
+    if (madvise((void *)a, len + ((uintptr_t)base - a), MADV_HUGEPAGE) && getenv("VS_MESH_STATS"))
+      fprintf(stderr, "vs-embed mesh: madvise(MADV_HUGEPAGE) refused: %s\n", strerror(errno));
   }
   pthread_barrier_init(&ready, NULL, nworkers + 1);
   pthread_barrier_init(&go, NULL, nworkers + 1);
@@ -420,7 +429,7 @@ int main(int argc, char **argv) {
   }
   pthread_mutex_unlock(&done_mu);
   if (getenv("VS_MESH_STATS"))
-    fprintf(stderr, "vs-meshc: stats module %.1f inst+ready %.1f thread_init %.1f main_end %.1f exit %.1f ms workers=%d\n",
+    fprintf(stderr, "vs-embed mesh: stats module %.1f inst+ready %.1f thread_init %.1f main_end %.1f exit %.1f ms workers=%d\n",
             (t_mod - t_start) / 1e6, (t_inst - t_start) / 1e6, (t_init - t_start) / 1e6, (t_main_end - t_start) / 1e6,
             (now_ns() - t_start) / 1e6, nworkers);
   fflush(stdout);

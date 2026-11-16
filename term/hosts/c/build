@@ -17,10 +17,6 @@ if [ ! -f "$API/lib/libwasmtime.a" ]; then
   tar -C "$(dirname "$API")" -xf "$t/c-api.tar.xz"
   rm -rf "$t"
 fi
-cc -O2 -Wall -Wextra -Wno-unused-parameter -I"$API/include" -o "$HERE/vs-embed" "$HERE/vs-embed.c" "$HERE/bench.c" \
+cc -O2 -Wall -Wextra -Wno-unused-parameter -I"$API/include" -o "$HERE/vs-embed" "$HERE/vs-embed.c" "$HERE/bench.c" "$HERE/mesh.c" \
   "$API/lib/libwasmtime.a" -lpthread -ldl -lm
 echo "built $HERE/vs-embed against $API ($(sha256sum "$API/lib/libwasmtime.a" | cut -c1-16) libwasmtime.a)"
-# vs-meshc — the C mesh host (vs-mesh's protocol, no interpreter in the hot path; vs-meshc.c's header)
-cc -O2 -Wall -Wextra -Wno-unused-parameter -I"$API/include" -o "$HERE/vs-meshc" "$HERE/vs-meshc.c" "$API/lib/libwasmtime.a" \
-  -lpthread -ldl -lm
-echo "built $HERE/vs-meshc"

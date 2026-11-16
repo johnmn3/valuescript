@@ -2,6 +2,7 @@
  *
  *   vs-embed [--winch] [--cwasm <file>] --dir <host>::<guest> <image.wasm> <argv…>   run an image, serve the loader
  *   vs-embed bench [--winch]                                                         the engine microbench (ABI §8)
+ *   vs-embed mesh <module.threads.wasm> [--workers N] [-- args…]                     the worker mesh (mesh.c)
  *   vs-embed --repl --exec-load abi --dir <h>::/ <dev image> session exec lazy print session.vs
  *                    the plain REPL over THE SESSION (repl_loop below; model-migration U2.4)
  *   vs-embed --cli [--cwasm <file>] --dir <h>::<g> [--dir …] [--env N=V …] [-W <flag> …] <image.wasm> <argv…>
@@ -1781,8 +1782,13 @@ static int run_image(int argc, char **argv, const char *dir, const char *cwasm) 
 
 static const char *symtab_path;
 int bench_main_with(wasm_engine_t *engine);   /* bench.c: the engine microbench */
+int mesh_main_with(wasm_engine_t *engine, int argc, char **argv);   /* mesh.c: `vs-embed mesh`, the worker mesh */
 
 int main(int argc, char **argv) {
+  if (argc > 1 && !strcmp(argv[1], "mesh")) {   /* the worker mesh (mesh.c): its own argument shape after the verb */
+    make_engine(0, 1);
+    return mesh_main_with(engine, argc - 1, argv + 1);
+  }
   int winch = 0, i = 1;
   const char *dir = NULL, *cwasm = NULL;
   int bench = argc > 1 && !strcmp(argv[1], "bench");
