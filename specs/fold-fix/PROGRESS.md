@@ -347,3 +347,22 @@ eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
 7173432c); `specs/fold-fix/pair10c/MANIFEST.sha256` beside it (pair 9's layout), and a copy inside pair/ for a
 VS_PAIR_DIR consumer (run-bars-mac.sh only checks the MANIFEST on its default pair-9 path). Mac: VS_PAIR_DIR=
 ~/1brc-vs/specs/fold-fix/pair10c/pair. Land speed gate for 10c is still the uncalm 1.04 (re-run pending).
+
+## 2026-11-16 12:30 AM ET — PAIR 11 (4-worker fixed costs): profile, then lever 1 = THE PRECOMPILED MODULE
+**Profile** (pair 10c, box, load1 5-6; tprof host + wasmtime CLI guest profiler at 50 us through `pair11/prof/exitwrap.py`
+— proc_exit becomes a caught tag so the CLI writes the profile — and `kmap.py`, which names the program's kernel functions
+from the kernel rebuild's krb/fns order). m5 4w best run, ms: exec→python 12 · python+wasmtime import 28 · **Module() via
+wasmtime's cache 20-25** · instantiate 3 · **boot (_start→first form) 26-33** · fold 56 · **format 24** (entry strings 15,
+str/join 9) · tail 5-8. hello 4w = 94 ms of pure fixed cost. Boot: 61% under leg!intern (859 leaf re-interns, each a sealed
+HAMT path copy + CAS; 41% of boot is sha256 in seal_block). Format: diffuse (lazy-seq realisation, rt-try0, allocator);
+microbench `prof/fmtb.vs`: (str a b) ~1.1 us, 8-arity str 5.5 us, rt-scat ~1 us each.
+**Lever 1 (landed, host-only, no pair change):** `term/hosts/wasmtime/vs-mesh` load_module — a content-addressed serialized
+module store (`~/.cache/vs-mesh/cwasm/<sha256(wasm)>-<fp>.cwasm`, fp = wasmtime version + host knobs), mapped with
+Module.deserialize_file; miss = compile + atomic write; refusal = recompile. Module load 22-25 → 0.8 ms (modload.py). A/B,
+10 alternating reps each, same load: hello 4w min 85 → 73 (med 93 → 79.5); vanilla m5 4w 183 → 169 (193 → 178.5); m5 1w
+271 → 253. Hashes = cfast (feac625e). `pair7-ladder.sh build` now precompiles after TRANSFORM (only if the host has the
+knob), so the first timed run is warm: hello 1st run 73 ms (was ~115 cached / ~430 uncached compile). Off switches:
+VS_MESH_NO_CACHE / VS_MESH_NO_CWASM.
+**Lever 2 parked (applier written, not built):** `pair11/apply_bootintern.py` — kernel string.vs boot intern batch
+(transient table on the main thread, sealed once and CAS'd at eve_hold_reset). Kernel-only (10c recipe: kernel-rebuild +
+relink). Expected ~half of boot. Next after format per parent 12:26 AM.

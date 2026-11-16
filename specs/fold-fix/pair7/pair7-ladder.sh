@@ -26,6 +26,12 @@ build)
   python3 -I "$B/wasm-threads/transform.py" "$BIN/$tag.wasm" "$BIN/$tag.names" "$BIN/$tag.threads.wasm" > "$RUNS/transform-$tag.log" 2>&1
   rc=$?; echo "$(ts) TRANSFORM $tag rc=$rc threads=$(wc -c < "$BIN/$tag.threads.wasm" 2>/dev/null)"
   [ $rc = 0 ] || { echo "TRANSFORM log $RUNS/transform-$tag.log:"; cat "$RUNS/transform-$tag.log"; exit 1; }
+  # PRECOMPILE (pair 11): a host with THE PRECOMPILED MODULE writes the content-addressed serialized module now, so
+  # the first timed run maps it (no compile). Older hosts lack the knob and are skipped. Never fatal.
+  if grep -q VS_MESH_PRECOMPILE_ONLY "$B/term/hosts/wasmtime/vs-mesh" 2>/dev/null; then
+    ( cd "$BIN" && env -i PATH="$PATH" HOME="$HOME" ${VL_ENV:-} VS_MESH_PRECOMPILE_ONLY=1 timeout 600 python3 "$B/term/hosts/wasmtime/vs-mesh" "$BIN/$tag.threads.wasm" --workers 1 ) > "$RUNS/precompile-$tag.log" 2>&1
+    prc=$?; echo "$(ts) PRECOMPILE $tag rc=$prc"
+  fi
   ;;
 run)
   tag=$1; B=$2; data=$3; w=$4; shift 4

@@ -158,6 +158,50 @@ class Inst:
                 self.call(name, wid + 1 if name == "alloc_set_current_thread_id" else wid)
 
 
+def load_module(engine, wasm, path):
+    """THE PRECOMPILED MODULE (pair 11, box 2026-11-16; parent 12:26 AM: "Module caching and precompile ... also gives Bar
+    4 its content-addressed repeat"). MEASURED (pair 10c vanilla, 1.7 MB threads module, box): Module(engine, wasm)
+    through wasmtime's own cache 22-25 ms a warm run (it hashes, reads and decompresses its entry); a serialized module
+    mapped by Module.deserialize_file 0.8 ms. The store is CONTENT-ADDRESSED: <dir>/<sha256(wasm bytes)>-<fp>.cwasm,
+    fp = sha256 of the wasmtime package version and every engine knob this host sets, so a changed module, engine or knob
+    is a different name and never a stale hit. A miss compiles as before and writes the entry atomically (tmp + rename);
+    a deserialize that refuses (wasmtime checks its own version and flags) recompiles. Only this host ever writes the
+    directory (a serialized module is native code: never load one from elsewhere). Off: VS_MESH_NO_CACHE=1 (with the
+    engine cache) or VS_MESH_NO_CWASM=1; VS_MESH_CWASM_DIR overrides the store (default ~/.cache/vs-mesh/cwasm);
+    VS_MESH_PROFILER runs compile-only (a profiler wants its own code)."""
+    import hashlib
+    off = os.environ.get("VS_MESH_NO_CACHE") or os.environ.get("VS_MESH_NO_CWASM") or os.environ.get("VS_MESH_PROFILER")
+    target = None
+    if not off:
+        try:
+            import wasmtime as _wt
+            knobs = "|".join([getattr(_wt, "__version__", "?"), str(WASM_STACK), os.environ.get("VS_MESH_OPT", ""), sys.platform])
+            fp = hashlib.sha256(knobs.encode()).hexdigest()[:16]
+            d = os.environ.get("VS_MESH_CWASM_DIR") or os.path.join(os.path.expanduser("~"), ".cache", "vs-mesh", "cwasm")
+            target = os.path.join(d, f"{hashlib.sha256(wasm).hexdigest()}-{fp}.cwasm")
+            if os.path.isfile(target):
+                try:
+                    return Module.deserialize_file(engine, target)
+                except Exception:
+                    pass   # refused (another wasmtime / flags): recompile and rewrite below
+        except Exception:
+            target = None
+    try:
+        module = Module(engine, wasm)
+    except WasmtimeError as e:
+        die(1, f"cannot compile {path}: {trap_text(e)}")
+    if target:
+        try:
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            tmp = f"{target}.{os.getpid()}.tmp"
+            with open(tmp, "wb") as f:
+                f.write(module.serialize())
+            os.replace(tmp, target)
+        except Exception:
+            pass   # a store that cannot be written costs the next run a compile, nothing else
+    return module
+
+
 def trap_text(e):
     # the whole trap string, not its first line: a trap's backtrace rides in the
     # lines after the first, and truncating here is what left F1's backtrace
@@ -201,10 +245,10 @@ def main():
     if os.environ.get("VS_MESH_PROFILER"):
         cfg.profiler = os.environ["VS_MESH_PROFILER"]
     engine = Engine(cfg)
-    try:
-        module = Module(engine, wasm)
-    except WasmtimeError as e:
-        die(1, f"cannot compile {path}: {trap_text(e)}")
+    module = load_module(engine, wasm, path)
+    if os.environ.get("VS_MESH_PRECOMPILE_ONLY"):
+        # a build step's warm-up (pair7-ladder build): the content-addressed entry is written, nothing runs
+        sys.exit(0)
     shmem = SharedMemory(engine, MemoryType(Limits(side["mem_initial"], side["mem_maximum"]), shared=True))
     need = tcb_base + tcb_size
     have = shmem.data_len()
