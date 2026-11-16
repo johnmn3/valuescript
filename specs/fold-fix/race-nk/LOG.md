@@ -90,3 +90,6 @@ R1 change list (frozen before the build; appliers in r1/):
 Expected Bar 2 at v500k after both: ~33 ms vs bs 35 (1w), ~16 ms vs bs 18 (4w) — both ≤1.1×.
 Build inputs: universe mint of the 13 corpus files with the in-tree pair-13 builder b35b5bb0 (records/ at 4b90c246 is
 not pair 13's lineage), boot.vs re-encode (441/441 parity equal), program_runtime.vs re-encode with ROWMAP applied.
+- 2:23 PM ET diagnostic (a patched COPY of van13.threads.wasm, never a bar): the four leg wrappers runtime.ks-load32/64
+  and ks-store32/64 rewritten to one plain load/store each. m5 1w fold 218 vs 224 ms, 4w 166 vs 141 (load1 ~2.2, best of
+  4): no measurable gain. The keystream call chain is NOT what bounds the ROW scan; inlining it is not a lever.
