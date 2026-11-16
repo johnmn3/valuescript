@@ -86,3 +86,12 @@ Verdict so far: none yet on flat; the base is proven.
   reaches a deftype's interfaces"; "eve/deftype's expansion waits on a builder carrying EM4's held half".
 Current probe: shipped CLI, fresh dirs — a user macro; require eve.host; require eve.deftype; require eve.flat.chunk.
 Next: read each probe's own failure line; the boundary is where the first one stops.
+
+## 2026-11-16 7:40 PM ET — VERDICT WRITTEN: BLOCKED at the first user macro (VERDICT.md)
+
+Verdict: blocked. The shipped compiler on release/vs 1138a72d3 expands no user macro (probes/user_macro.vs, rc 75), so
+eve.host, eve.deftype and eve.flat.chunk do not load; nothing flat is reachable. Not a vendoring defect: eve/ is the
+pin, verified. Past the wall, measured without Eve: no definterface, no proxy, core does not reach a deftype's
+interfaces — and chunk.cljc has no VS arm.
+Current probe: none. Next step: the operator's ruling on the macro wall (land lane-m/vs-session-macros + the rest-args
+fix; the cons spin) — the separate loader mission; then this lane resumes at eve.flat.chunk's VS arm.
