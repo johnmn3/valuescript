@@ -202,18 +202,35 @@ public final class GenHosts {
         w.println("},");
       }
       w.println("  };");
+      // cls / make dispatch on the shape, then on the slot in a method of that shape: one switch over every host
+      // was a single function body that grows with the pools (measured: a 128-slot plain-object pool made
+      // Hosts::make 98,403 bytes, over the 65,536-byte function limit, and the outliner cannot split a switch)
       w.println("  static Class<?> cls(int s, int j) {");
-      w.println("    switch (BASE[s] + j) {");
-      for (int si = 0; si < shapes.size(); si++) for (int j = 0; j < pools.get(si); j++) w.println("      case " + (base[si] + j) + ": return S" + si + ".H" + j + ".class;");
+      w.println("    switch (s) {");
+      for (int si = 0; si < shapes.size(); si++) w.println("      case " + si + ": return cls" + si + "(j);");
       w.println("      default: return null;");
       w.println("    }");
       w.println("  }");
       w.println("  static LateObj make(int s, int j, LateClass lc) {");
-      w.println("    switch (BASE[s] + j) {");
-      for (int si = 0; si < shapes.size(); si++) for (int j = 0; j < pools.get(si); j++) w.println("      case " + (base[si] + j) + ": return new S" + si + ".H" + j + "(lc);");
+      w.println("    switch (s) {");
+      for (int si = 0; si < shapes.size(); si++) w.println("      case " + si + ": return make" + si + "(j, lc);");
       w.println("      default: return null;");
       w.println("    }");
       w.println("  }");
+      for (int si = 0; si < shapes.size(); si++) {
+        w.println("  static Class<?> cls" + si + "(int j) {");
+        w.println("    switch (j) {");
+        for (int j = 0; j < pools.get(si); j++) w.println("      case " + j + ": return S" + si + ".H" + j + ".class;");
+        w.println("      default: return null;");
+        w.println("    }");
+        w.println("  }");
+        w.println("  static LateObj make" + si + "(int j, LateClass lc) {");
+        w.println("    switch (j) {");
+        for (int j = 0; j < pools.get(si); j++) w.println("      case " + j + ": return new S" + si + ".H" + j + "(lc);");
+        w.println("      default: return null;");
+        w.println("    }");
+        w.println("  }");
+      }
       for (int i = 0; i < nIfaces; i++) w.println("  public interface I" + i + " {}");
       w.print("  static final Class<?>[] IFACES = {");
       for (int i = 0; i < nIfaces; i++) w.print((i > 0 ? ", " : "") + "I" + i + ".class");
