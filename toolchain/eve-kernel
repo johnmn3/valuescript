@@ -17,7 +17,10 @@
 set -uo pipefail
 VS="$(cd "$(dirname "$0")/.." && pwd)"
 R="${VS%/*}"
-E="$R/eve"
+# Eve's tree, by the launcher's rule (scripts/vs-wasm-leg eve_vs_roots): VS_EVE_ROOT, else VS's own copy vendor/eve,
+# else the tree beside vs/
+E="${VS_EVE_ROOT:-}"
+if [ -z "$E" ]; then if [ -f "$VS/vendor/eve/hosts.edn" ]; then E="$VS/vendor/eve"; else E="$R/eve"; fi; fi
 check=0; only=""
 while [ $# -gt 0 ]; do
   case "$1" in --check) check=1 ;; --set) shift; only="${1:-}" ;; esac
