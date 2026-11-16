@@ -148,5 +148,54 @@ What this batch establishes:
 - **wasmtime's inliner is worth 1.3–2× on every boxed row** and nothing on the rung rows. `vs run` and `vs test` leave
   it off (`scripts/vs-wasm-leg:332-352`); `VS_INLINING=1` turns it on.
 
-*(pending: §4 the clean per-operation table, §5 disassembly attributions and the fuel profile, §6 levers, §7 the ranked
+## 4. Batch 2 — struct fields (measured here, Nov 16 2026, 12:18–12:21 AM ET)
+
+Source `t3/fields.vs`, log `t3/batch2.log`, table `tables/batch2-fields.md`. One type per field name, no reserved
+name, unless the row says otherwise.
+
+| operation | ns/op | ns/op, `-C inlining=y` | B allocated/op | B kept/op |
+|---|---:|---:|---:|---:|
+| int32 field + sum (the inline rung read) | **11.2** | 7.5 | 0 | 0 |
+| int32 field, boxed and nil-tested (value 7: the table's box) | 25.8 | 17.1 | 0 | 0 |
+| int32 field holding 100,000 + sum | 11.4 | 8.0 | 0 | 0 |
+| int32 field holding 100,000, boxed and nil-tested (a fresh box) | 617 | 332 | 160 | 0 |
+| float64 field, boxed and nil-tested | 581 | 354 | 160 | 0 |
+| float64 field + double sum | 1,496 | 1,037 | 192 | 0 |
+| boolean field as an `if` test | 50.4 | 24.4 | 0 | 0 |
+| ref field, nil-tested | 37.1 | 24.4 | 0 | 0 |
+| `(:px r)` keyword read of a struct | 4,356 | 2,816 | 512 | 0 |
+| **int32 field NAMED `id`** + sum (phase 1's row) | **5,440** | 4,091 | 672 | 0 |
+| int32 field NAMED `id`, nil-tested | 4,145 | 2,888 | 512 | 0 |
+| float64 field named `score` + double sum (phase 1's row) | 1,475 | 1,021 | 192 | 0 |
+| int32 field whose name a second type shares (that one unhinted) + sum | 1,126 | 813 | 160 | 0 |
+| int32 field through a helper fn `(defn px-of [r] (.-px r))` + sum | 11.0 | 7.4 | 0 | 0 |
+| float64 field through a helper fn + double sum | 1,492 | 1,032 | 192 | 0 |
+| protocol method answering an int32 field, nil-tested | 630 | 449 | 128 | 0 |
+| protocol method answering an int32 field + sum | 1,486 | 1,172 | 160 | 0 |
+| protocol method answering a float64 field + double sum | 3,252 | 2,745 | 448 | 0 |
+| int32 field of `(nth v (bit-and i 1023))` + sum | 1,019 | 686 | 159 | 0 |
+| the same through the helper fn | 1,856 | 1,493 | 191 | 0 |
+| float64 field of `(nth v …)` + double sum | 2,319 | 1,746 | 223 | 0 |
+| `(Pt. 7 2.5 true nil 100000)` built and dropped (5 fields) | 6,058 | 4,275 | 1,152 | 0 |
+
+**CORRECTION to phase 1's table ("int32 field of one struct 5,375 ns, float64 field 1,498 ns").** The 5,375 ns is not
+the int32 read: it is the field's NAME. `id` is one of 56 property names the analyzer reserves for its own AST nodes
+(`src/vs/analyzer.vs:2919-2928` `host-get-served?`: `id name type value val vals keys k v length ns meta doc args body
+class fn form forms init items method op params rest slot target test then else expr fields template …`, and every
+name led by `_`), and `prop-get-node` tests that list BEFORE the struct field table (`:2952`). A reserved name compiles
+to `(if (prog-h-fieldable? r) (get r :id) (host property "id"))` — `t3/F-id-sum.txt`: `vs.core/prog-h-fieldable?`,
+`vs.core/prog--get--2`, a boxed `num-add/2` — three materialized scopes and 672 B a read. The same int32 field named
+`px` is 11.2 ns and 0 B: **485× faster**. The discriminator: `F-i32-sum` against `F-id-sum`, same type, same
+program, same run.
+
+What the inline int32 read is (`t3/F-i32-sum.txt`): the struct test (in the slab, word 0 zero, tag 26 at +256), the
+layout word at +8 compared with the layout keyword's leaf, then `i32.load` at +264 — four loads, four compares, no
+call. Its 11 ns is mostly the iteration's `r.so` / `r.sc` pair: a field read is not on the purity list, so the loop
+opens a scope it never uses.
+
+The float64 field is not inlined (`jit_wasm.vs:4817-4818` `w5-field-code-ok?`: int32 and ref only). Its loop is six
+calls an iteration (`r.so`, `box-i32` of the layout code, the `rt-field` row, `num-add/2`, `r.cy`, `r.sc`) and two
+fresh boxes: the row's `mk_dbl` and the sum's.
+
+*(pending: §5 the clean per-operation table, §6 disassembly attributions and the fuel profile, §7 levers, §8 the ranked
 change list)*
