@@ -225,6 +225,9 @@ step apply-ctime 120 python3 "$S7/fragments/ctime/apply_fix.py" "$V"
 step apply-core10 120 python3 "$S10/apply_core10.py" "$V"
 # IDXOF (battery red idiomatic_fold): analyzer.vs, before the mint
 step apply-idxof 120 python3 "$S10/apply_idxof.py" "$V"
+# FRFOLD (battery red file_range): core.vs, before the mint
+step apply-frfold 120 python3 "$S10/apply_frfold.py" "$V"
+grep -q 'FRFOLD (box 2026-11-15)' "$V/src/vs/core.vs" || die "FRFOLD splice absent from core.vs"
 grep -q 'IDXOF (box 2026-11-15)' "$V/src/vs/analyzer.vs" || die "IDXOF splice absent from analyzer.vs"
 grep -q ';; ══ PAIR10-CORE' "$V/src/vs/core.vs" || die "PAIR10-CORE splice absent from core.vs"
 # S2ALLSITES (box 2026-11-15): f6-pb-subst rewrites every ^{:combiner} reduce in a form, not the first (fold_par s2 row).
