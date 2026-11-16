@@ -70,3 +70,19 @@ the resolve, eve/ verified clean, then small probes on the deftype boundary.
 Options: (a) cohost's driver gains a git transport (its fix lands in cohost.cljc; VS bumps the pins);
 (b) a `dynamic_credentials` stand-in on this box that answers the driver's three reads from local git fetches — the
 driver's own hash verification still decides; (c) the lane runs on the seat that has the helper.
+
+## 2026-11-16 7:05 PM ET — STEP 0 PASSES on this seat
+
+Verdict so far: none yet on flat; the base is proven.
+- `python3 scripts/vendor.py` rc 0: eve/eve atom.broker@fcfe141f15d8 -> eve/ (1,153 files + EVE-PIN), cohost/cohost
+  cohost.cljc@f0961074bd61 -> vendor/cohost/ (57); "VERIFY PASS — vendored roots == pin + overlay, blob for blob, both
+  directions (1212 files)". Second run: PLAN replaced=0 added=0 removed=0, census CLEAN, VERIFY PASS.
+- What stood between: the machinery's transport is `dynamic_credentials` (another seat's helper). Installed here as a
+  stand-in that answers the driver's GitHub reads from git: docs/lane-m-vs-flat-validation/seat/dynamic_credentials.py
+  -> /opt/muse/skills/custom-connector-setup/bin/, with VENDOR_GIT_CLONES naming the local clones. The driver's own
+  blob-for-blob verification decided what landed. (Searched for a non-Python vendor verb: cohost release/cohost
+  a8702072 and lane-m/vendoring-auto 93614455 both run tools/vendoring.py; none found on origin.)
+- Eve's own statement of the VS seat's limit (eve/hosts.edn, the :vs row's comment, at the pin): "VS's core never
+  reaches a deftype's interfaces"; "eve/deftype's expansion waits on a builder carrying EM4's held half".
+Current probe: shipped CLI, fresh dirs — a user macro; require eve.host; require eve.deftype; require eve.flat.chunk.
+Next: read each probe's own failure line; the boundary is where the first one stops.
