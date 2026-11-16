@@ -406,3 +406,27 @@ Gap to 100 on Bar 2 v500k 4w: vanilla 15 vs bench_stream's best 12 (×1.1 = 13.2
 CORRECTION (my 3:45 PM spike entry): "65 X rows (refused loads/traps)" — the 65 rows were all `X 4 0 0 0`, the `quit`
 stage's teardown trap the session compile tolerates (scripts/vs-wasm-leg compile_session's note). The failure was the
 image's `unreachable` trap before any `D 3` dump row. To be re-derived on the eve branch (claude/nice-keller-r7n2fz).
+
+## 2026-11-16 ~6:10 PM ET — EVE IN VS, first measurements (branch claude/nice-keller-r7n2fz)
+Setup: release/vs's seven vendoring commits cherry-picked onto the lane (5815b56d2 a6dc8cb9a c18838c8c 7593df3e0
+fd37bea23 0397d5618 1138a72d3; two package.json conflicts kept the lane's bin/vs), eve/eve pinned to the release tip
+86bf95cb8 and materialized by `git archive` (eve/, gitignored), cohost f0961074 as before; R4 merged; scripts/vs-wasm-leg
+gains VS_SESSION_KEEP=1 (a failed session compile keeps its rows). Hosts installed for the cross-host rule: babashka
+1.12.200, the Clojure CLI 1.12.3 (the box's JVM).
+- flat1.vs (eve.flat.chunk; prelude 720 KB, 69 namespaces), VS_CLI_HOST=embed VS_CLI_COMPILE=session, R4 pair: 213 s,
+  742 prelude forms loaded through #'eve.host/defcore, 116 stage-5 E rows, then the image's `unreachable` trap. The E rows
+  are not import failures: each is a form that RAN and threw a VS exception whose text is a callee's name
+  (`L … ran-trapped thrown Wasm exception … text=atom`) — rt-def-set! 66, rt-kvmap-own 15, quot 9, atom 9, rt-dbl 6, …
+- The same failure without eve: s1.vs — (def a (atom 1)) (def q (quot 7 2)) a defmacro, a defn, (def k (f 2)) — every
+  value def throws (`atom`, `vs.core/num-quot`, then `vs.core/rt-var-of` / `rt-var-of-fn`); the macro and the fn are held.
+  RECONCILED on pair 13 (the clone, b35b5bb0, the same embedder, fresh scratch): identical rows — pre-existing in this
+  lineage, not R1–R4's. Cause, read: the records call by name (`u.d<n>`, the name last); the shipped `:direct` builder's
+  by-name path reaches only its own dispatcher arms (boot.vs THE CALLS: a program fn def, then the pair's
+  call-by-name-<N>), not the core's lib members nor runtime functions called by name, although the symtab holds kind-3
+  rows for them (rt-var-of f4635, rt-def-set! f3618).
+- The procedure names the route (docs/procedure.md §1 steps 1–2): THE SESSION runs in THE DEV IMAGE — the `:redef` link
+  of the tree's records (BYFORM_LINK_POLICY=redef vs/toolchain/byform-link), every cross-form call through the callee's
+  Var — not the shipped `:direct` pair; compile_session uses $ARTIFACT, which VALUESCRIPT_PATH overrides. Linking the R4
+  dev image now (/home/user/w/wt/dev4).
+CORRECTION (my 3:45 PM spike entry, re-derived): the "65 X rows (refused loads/traps)" were `X 4 0 0 0` — the quit
+stage's teardown, which compile_session tolerates. The failure was the session's value defs throwing, as above.
