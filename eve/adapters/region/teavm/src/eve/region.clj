@@ -80,10 +80,12 @@
   mem/IMemRegion
   (-byte-length [_] (alength bytes))
   (-load-i32 [_ off] (heap-load-i32 bytes (int off)))
-  (-store-i32! [_ off v] (heap-store-i32! bytes (int off) (int v)))
+  ;; bit patterns narrow through RegionBytes/bits: a word with bit 31 set (an allocation bitmap's last block) is an
+  ;; unsigned long here, and checked (int) threw ArithmeticException (cohost.memory-eve's fill, every Eve list alloc)
+  (-store-i32! [_ off v] (heap-store-i32! bytes (int off) (long v)))
   (-cas-i32! [_ off e d]
     (let [old (heap-load-i32 bytes (int off))]
-      (when (= (int old) (int e)) (heap-store-i32! bytes (int off) (int d)))
+      (when (= (RegionBytes/bits (long old)) (RegionBytes/bits (long e))) (heap-store-i32! bytes (int off) (long d)))
       old))
   (-add-i32! [_ off d]
     (let [old (heap-load-i32 bytes (int off))]
@@ -95,7 +97,7 @@
       old))
   (-exchange-i32! [_ off v]
     (let [old (heap-load-i32 bytes (int off))]
-      (heap-store-i32! bytes (int off) (int v))
+      (heap-store-i32! bytes (int off) (long v))
       old))
   (-load-i64 [_ off]
     (bit-or (heap-load-i32 bytes (int off))
@@ -116,7 +118,7 @@
       (mem/-store-i64! _ off (- old (long d)))
       old))
   (-wait-i32! [_ _ exp _]
-    (if (= (int exp) (heap-load-i32 bytes 0)) :timed-out :not-equal))
+    (if (= (RegionBytes/bits (long exp)) (RegionBytes/bits (long (heap-load-i32 bytes 0)))) :timed-out :not-equal))
   (-notify-i32! [_ _ _] 0)
   (-supports-watch? [_] false)
   (-read-bytes [_ off len]
