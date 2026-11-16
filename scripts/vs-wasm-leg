@@ -3506,8 +3506,14 @@ cli_mesh() {   # <file.vs> [--host wasmtime|node] [--workers N] [-- args…]
   python3 "$VSROOT/wasm-threads/transform.py" "$t/$stem.wasm" "$t/$stem.names" "$t/$stem.threads.wasm" \
     > "$t/transform.log" 2>&1 || { cat "$t/transform.log" >&2; die "mesh: the thread transform refused $file" 1; }
   case "$host" in
-    wasmtime) python3 "$VSROOT/term/hosts/wasmtime/vs-mesh" "$t/$stem.threads.wasm" --workers "$workers" \
-                ${args[@]+-- "${args[@]}"} ;;
+    # the C starter when it has been built (vs/term/hosts/c/build: the same host, 4 ms of start instead of 20;
+    # vs/specs/fold-fix/hostcost/README.md), else the Python one, which needs nothing built
+    wasmtime) if [ -x "$VSROOT/term/hosts/c/vs-mesh" ] && [ "${VS_MESH_HOST:-c}" = c ]; then
+                "$VSROOT/term/hosts/c/vs-mesh" "$t/$stem.threads.wasm" --workers "$workers" ${args[@]+-- "${args[@]}"}
+              else
+                python3 -S "$VSROOT/term/hosts/wasmtime/vs-mesh" "$t/$stem.threads.wasm" --workers "$workers" \
+                  ${args[@]+-- "${args[@]}"}
+              fi ;;
     node)     node "$VSROOT/wasm-threads/mesh.mjs" "$t/$stem.threads.wasm" --workers "$workers" \
                 ${args[@]+-- "${args[@]}"} ;;
   esac

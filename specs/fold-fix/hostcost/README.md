@@ -7,6 +7,31 @@ measured again. Branch `claude/1brc-fixed-costs-4xc6x4`, cut from `grok/1brc-fol
 
 Nothing here touches the pair: the host is tooling, and every figure below is on programs the pair already built.
 
+## The four bars on pair 9, with and without it
+
+Pair 9's landed files are banked on atom.broker `claude/upbeat-fermi-4xc6x4` (`specs/fold-fix/pair9/pair`: builder
+9bbdffd5, core dca2fa35, kernel b8e2bf4c). Installed in a work tree here, `vanilla_main.vs` and `bench_stream.vs`
+compiled with it, and timed by `ab.py` on this box (4 cores, load1 about 1, its own 500k- and 5M-row inputs — not the
+pinned files, which are not reproducible; every answer checked against cfast's on the same file). Best of 9, launch
+to exit; `bars-pair9-2026-11-15.txt` is the log.
+
+| vanilla | old host | Python host | C host | cfast |
+|---|---|---|---|---|
+| m5, 1 worker | 412.9 ms, 82.6 ns/row | 298.1, 59.6 | **271.6, 54.3** | 96.3 |
+| m5, 4 workers | 308.8 ms, 61.8 ns/row | 225.7, 45.1 | **201.3, 40.3** | 38.4 |
+| v500k, 1 worker | 238.8 ms | 165.0 | **147.4** | 11.0 |
+| v500k, 4 workers | 228.9 ms | 167.4 | **139.8** | 9.5 |
+
+| bar | on the C host, this box | |
+|---|---|---|
+| 1: at most 113 ns/row at 1 worker, 30 at 4 | m5: 54.3 and 40.3 | 1 worker passes; 4 workers does not (it was 61.8) |
+| 2: vanilla's fold at most 1.1 times bench_stream's | m5: 156 vs 242 ms at 1 worker, 78 vs 102 at 4; v500k: 31 vs 28, 27 vs 14 | passes at 5M rows; 1.11 and 1.9 times at 500k |
+| 3: C's speed at 5M rows | 271.6 vs 96.3 ms, 201.3 vs 38.4 | 2.8 and 5.2 times |
+| 4: a repeat faster than C cold | no reuse is in effect | no |
+
+Of the 201 ms at 4 workers, the fold is 78 and the host 5. A hello on the same pair is 40 ms, and vanilla's format
+phase reads 54–68 ms here on pair 9: start-up and formatting are about 90 ms of the 201.
+
 ## What was cut
 
 Measured 2026-11-15 on an idle 4-core box (load1 under 1), Python 3.13.18, wasmtime 45.0.0 (the wheel) and 45.0.1 (the
@@ -79,8 +104,8 @@ term/hosts/c/build
 VL_HOST=c PFX=10c bash specs/fold-fix/pair9/bars-p9v.sh
 ```
 
-`VL_HOST` reaches the ladder through the environment; without it the rows run on the Python host, which carries
-everything here but the interpreter's own start. Each row prints `host=` and `clock=`.
+The ladder takes the C host by itself once it is built (`VL_HOST=python` asks for the other); so does `vs mesh`
+(`VS_MESH_HOST=python`). Each row prints `host=` and `clock=`.
 
 ## How to use it
 

@@ -1,0 +1,41 @@
+ab.py 2026-11-15 23:42:00 EST reps=9 load1=1.10 python=3.13.18
+van9     m5.txt     1w  cfast   best    96.3 ms  median   102.4 ms    19.3 ns/row  hash e1037b4a65aad44a
+van9     m5.txt     1w  old     best   412.9 ms  median   426.8 ms    82.6 ns/row  fold 202 ms  good 9/9
+van9     m5.txt     1w  new -S  best   298.1 ms  median   318.0 ms    59.6 ns/row  fold 155 ms  good 9/9
+van9     m5.txt     1w  native  best   271.6 ms  median   290.6 ms    54.3 ns/row  fold 156 ms  good 9/9
+van9     m5.txt     4w  cfast   best    38.4 ms  median    40.0 ms     7.7 ns/row  hash e1037b4a65aad44a
+van9     m5.txt     4w  old     best   308.8 ms  median   324.1 ms    61.8 ns/row  fold 98 ms  good 9/9
+van9     m5.txt     4w  new -S  best   225.7 ms  median   241.8 ms    45.1 ns/row  fold 72 ms  good 9/9
+van9     m5.txt     4w  native  best   201.3 ms  median   225.2 ms    40.3 ns/row  fold 78 ms  good 9/9
+bs9      m5.txt     1w  cfast   best    92.1 ms  median    97.4 ms    18.4 ns/row  hash e1037b4a65aad44a
+bs9      m5.txt     1w  old     best   499.1 ms  median   536.0 ms    99.8 ns/row  fold 306 ms  good 9/9
+bs9      m5.txt     1w  new -S  best   385.2 ms  median   428.1 ms    77.0 ns/row  fold 258 ms  good 9/9
+bs9      m5.txt     1w  native  best   358.4 ms  median   378.0 ms    71.7 ns/row  fold 242 ms  good 9/9
+bs9      m5.txt     4w  cfast   best    38.6 ms  median    42.2 ms     7.7 ns/row  hash e1037b4a65aad44a
+bs9      m5.txt     4w  old     best   304.6 ms  median   347.0 ms    60.9 ns/row  fold 105 ms  good 9/9
+bs9      m5.txt     4w  new -S  best   241.9 ms  median   268.7 ms    48.4 ns/row  fold 114 ms  good 9/9
+bs9      m5.txt     4w  native  best   209.6 ms  median   235.2 ms    41.9 ns/row  fold 102 ms  good 9/9
+van9     v500k.txt  1w  cfast   best    11.0 ms  median    12.6 ms    22.0 ns/row  hash b8bc86228a959bc4
+van9     v500k.txt  1w  old     best   238.8 ms  median   253.7 ms   477.7 ns/row  fold 35 ms  good 9/9
+van9     v500k.txt  1w  new -S  best   165.0 ms  median   179.8 ms   330.1 ns/row  fold 32 ms  good 9/9
+van9     v500k.txt  1w  native  best   147.4 ms  median   165.0 ms   294.8 ns/row  fold 31 ms  good 9/9
+van9     v500k.txt  4w  cfast   best     9.5 ms  median    12.5 ms    19.0 ns/row  hash b8bc86228a959bc4
+van9     v500k.txt  4w  old     best   228.9 ms  median   251.5 ms   457.8 ns/row  fold 29 ms  good 9/9
+van9     v500k.txt  4w  new -S  best   167.4 ms  median   188.4 ms   334.9 ns/row  fold 30 ms  good 9/9
+van9     v500k.txt  4w  native  best   139.8 ms  median   157.1 ms   279.5 ns/row  fold 27 ms  good 9/9
+bs9      v500k.txt  1w  cfast   best    10.8 ms  median    12.0 ms    21.5 ns/row  hash b8bc86228a959bc4
+bs9      v500k.txt  1w  old     best   216.1 ms  median   235.3 ms   432.3 ns/row  fold 33 ms  good 9/9
+bs9      v500k.txt  1w  new -S  best   142.7 ms  median   158.7 ms   285.3 ns/row  fold 29 ms  good 9/9
+bs9      v500k.txt  1w  native  best   128.1 ms  median   142.4 ms   256.1 ns/row  fold 28 ms  good 9/9
+bs9      v500k.txt  4w  cfast   best    10.4 ms  median    11.2 ms    20.8 ns/row  hash b8bc86228a959bc4
+bs9      v500k.txt  4w  old     best   202.3 ms  median   230.5 ms   404.7 ns/row  fold 20 ms  good 9/9
+bs9      v500k.txt  4w  new -S  best   135.3 ms  median   149.8 ms   270.5 ns/row  fold 13 ms  good 9/9
+bs9      v500k.txt  4w  native  best   121.6 ms  median   129.6 ms   243.1 ns/row  fold 14 ms  good 9/9
+hello9   -          1w  old     best   117.7 ms  median   133.5 ms  good 9/9
+hello9   -          1w  new -S  best    59.6 ms  median    65.7 ms  good 9/9
+hello9   -          1w  native  best    39.2 ms  median    45.7 ms  good 9/9
+hello9   -          4w  old     best   121.3 ms  median   137.9 ms  good 9/9
+hello9   -          4w  new -S  best    54.0 ms  median    61.9 ms  good 9/9
+hello9   -          4w  native  best    40.7 ms  median    45.9 ms  good 9/9
+done load1=1.17
+exit=0

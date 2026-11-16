@@ -7,7 +7,9 @@
 one input and one worker count; every host runs it `reps` times (default 11), the hosts taking turns so drift lands
 on all of them alike. The wall clock is taken around the whole process, launch to exit, under the ladder's minimal
 environment (PATH and HOME). A run counts only when it exits 0 and its answer's hash equals cfast's for that input
-(hello: prints its line). One line per row and host: best and median, in ms and in ns/row.
+(hello: prints its line). One line per row and host: best and median, in ms and in ns/row, and the best of the
+program's own fold figure when its MAIN line carries one (vanilla's `fold-ms`, bench_stream's `workers-ms`).
+AB_HOSTS=old,new,native (any of old, new, new-S, native) picks the hosts; the default is all that exist.
 
 AB_NATIVE=<term/hosts/c/vs-mesh> adds the C host as a fourth.
 
@@ -19,6 +21,7 @@ Python 3 standard library.
 """
 import hashlib
 import os
+import re
 import subprocess
 import sys
 import time
@@ -30,6 +33,10 @@ ENV = {"PATH": os.environ["PATH"], "HOME": os.environ.get("HOME", "/")}
 HOSTS = [("old", ["python3", old]), ("new", ["python3", new]), ("new -S", ["python3", "-S", new])]
 if os.environ.get("AB_NATIVE"):
     HOSTS.append(("native", [os.environ["AB_NATIVE"]]))
+if os.environ.get("AB_HOSTS"):
+    want_hosts = [h.replace("new-S", "new -S") for h in os.environ["AB_HOSTS"].split(",")]
+    HOSTS = [h for h in HOSTS if h[0] in want_hosts]
+FOLD = re.compile(rb"(?:fold-ms|workers-ms) (\d+)")
 
 
 def answer(out):
@@ -76,6 +83,7 @@ for row in rows.split(","):
     else:
         args = [data, "250000", "phases"]
     times = {name: [] for name, _ in HOSTS}
+    folds = {name: [] for name, _ in HOSTS}
     bad = {name: 0 for name, _ in HOSTS}
     for _ in range(reps):
         for name, head in HOSTS:
@@ -83,6 +91,9 @@ for row in rows.split(","):
             ok = p.returncode == 0 and (answer(p.stdout) == want if data else p.stdout.strip() != b"")
             if ok:
                 times[name].append(ms)
+                f = FOLD.search(p.stdout)
+                if f:
+                    folds[name].append(int(f.group(1)))
             else:
                 bad[name] += 1
     for name, _ in HOSTS:
@@ -91,5 +102,6 @@ for row in rows.split(","):
             continue
         b, m = stats(times[name])
         per = f"  {b * 1e6 / nrows:6.1f} ns/row" if nrows else ""
-        print(f"{tag:8} {inp:10} {w}w  {name:7} best {b:7.1f} ms  median {m:7.1f} ms{per}  good {len(times[name])}/{reps}")
+        fold = f"  fold {min(folds[name])} ms" if folds[name] else ""
+        print(f"{tag:8} {inp:10} {w}w  {name:7} best {b:7.1f} ms  median {m:7.1f} ms{per}{fold}  good {len(times[name])}/{reps}")
 print(f"done load1={load1()}")

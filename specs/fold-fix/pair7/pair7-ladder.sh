@@ -6,9 +6,9 @@
 #   pair7-ladder.sh build <tag> <vs-tree> <prog.vs>            compile + thread-transform with <vs-tree>'s pair
 #   pair7-ladder.sh run   <tag> <vs-tree> <data> <workers> [args...]
 #   pair7-ladder.sh ref   <data> <workers>                     cfast on the same file ($PAIR7_BENCH/cfast)
-# VL_HOST picks the mesh host of a `run` row (specs/fold-fix/hostcost/README.md): `python` (default) is
-# term/hosts/wasmtime/vs-mesh started with -S; `c` is term/hosts/c/vs-mesh, built once by term/hosts/c/build. The row
-# says which. The clock is bash's own $EPOCHREALTIME where bash has one (5+): the python3 read it replaces put an
+# VL_HOST picks the mesh host of a `run` row (specs/fold-fix/hostcost/README.md): `c` is term/hosts/c/vs-mesh, built
+# once by term/hosts/c/build, and is the default when it has been built; `python` is term/hosts/wasmtime/vs-mesh
+# started with -S, the default otherwise. The row says which. The clock is bash's own $EPOCHREALTIME where bash has one (5+): the python3 read it replaces put an
 # interpreter's start, 8-12 ms, inside every row, cfast's included; bash 3.2 (macOS) still reads it through python3.
 # The row says which (clock=bash / clock=python), so rows timed either way are never compared unmarked.
 set -u -o pipefail
@@ -36,10 +36,11 @@ build)
 run)
   tag=$1; B=$2; data=$3; w=$4; shift 4
   name=$(basename "$data" .txt); row="$tag-$name-${w}w${VL_REP:+-r$VL_REP}"
-  case ${VL_HOST:-python} in
+  hk=${VL_HOST:-}; [ -n "$hk" ] || { if [ -x "$B/term/hosts/c/vs-mesh" ]; then hk=c; else hk=python; fi; }
+  case $hk in
     python) host=(python3 -S "$B/term/hosts/wasmtime/vs-mesh") ;;
     c) host=("$B/term/hosts/c/vs-mesh"); [ -x "${host[0]}" ] || { echo "$(ts) ROW $row FAILED: no C host at ${host[0]} (run $B/term/hosts/c/build)"; exit 3; } ;;
-    *) echo "VL_HOST is python or c, not '${VL_HOST}'"; exit 2 ;;
+    *) echo "VL_HOST is python or c, not '$hk'"; exit 2 ;;
   esac
   a=$(now)
   ( cd "$BIN" && env -i PATH="$PATH" HOME="$HOME" ${VL_ENV:-} timeout ${VL_RUN_CAP:-120} "${host[@]}" "$BIN/$tag.threads.wasm" --workers "$w" -- "$data" "$@" ) > "$RUNS/$row.out" 2> "$RUNS/$row.err"
@@ -49,7 +50,7 @@ run)
   if [ $rc != 0 ] || [ "$h" = e3b0c44298fc1c14 ] || [ "$trip" != 0 ]; then
     echo "$(ts) ROW $row FAILED rc=$rc hash=$h run-trips=$trip (no timing reported) wall=${wall}s"; tail -3 "$RUNS/$row.err" | cut -c1-300; exit 3
   fi
-  echo "$(ts) ROW $row wall=${wall}s ns/row=$(awk -v w="$wall" -v r="$rows" 'BEGIN{printf "%.0f", w*1e9/r}') rc=$rc hash=$(ans_hash "$RUNS/$row.out") load1=$(load1) host=${VL_HOST:-python} clock=$CLOCK | $(grep -am1 '^MAIN' "$RUNS/$row.out" | cut -c1-160)"
+  echo "$(ts) ROW $row wall=${wall}s ns/row=$(awk -v w="$wall" -v r="$rows" 'BEGIN{printf "%.0f", w*1e9/r}') rc=$rc hash=$(ans_hash "$RUNS/$row.out") load1=$(load1) host=$hk clock=$CLOCK | $(grep -am1 '^MAIN' "$RUNS/$row.out" | cut -c1-160)"
   [ $rc = 0 ] || tail -3 "$RUNS/$row.err" | cut -c1-300
   ;;
 ref)
