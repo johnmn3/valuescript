@@ -2318,10 +2318,26 @@ compile_session() {
       pl=vs-session-pre.vs
     fi
   fi
+  # THE SESSION'S IMAGE AND ITS LOADS. A defmacro's fn is loaded into the running compiler and called there, which takes
+  # two things the shipped pair's default does not give: a `:redef` link (every cross-form call through the callee's
+  # Var — docs/procedure.md §1.1, the dev image; on the `:direct` pair the load's call traps) and the C host's
+  # per-record loader (`--exec-load abi`; its default, `link`, re-links the image per load). MEASURED 2026-11-16 on
+  # release/vs 03afb7404, wasmtime 45.0.1, a three-form program (ns, defmacro, one call), fresh directory each:
+  #   the shipped pair, default loads      trap after 232 s (`X 4 0 0 0`, the image spinning to 2 GiB)
+  #   the shipped pair, --exec-load abi    `E 1 2 5 … mp.main/twice` (the load's call trapped)
+  #   the dev image,    default loads      `X 4 0 0 0`
+  #   the dev image,    --exec-load abi    rc 0 in 1 s, p.rec written
+  # So the session compile runs in VS_CLI_SESSION_IMAGE (a `:redef` link of the tree's records, its .symtab beside it:
+  # `BYFORM_LINK_POLICY=redef toolchain/byform-link <work> <stream>`), with the per-record loader. Unset, it runs in the
+  # artifact as before — and a `:direct` artifact still cannot expand a user macro: which builder the CLI runs is a
+  # landing decision this launcher does not make.
+  local img="${VS_CLI_SESSION_IMAGE:-$ARTIFACT}" cw
+  [ -f "$img" ] || die "VS_CLI_SESSION_IMAGE: no such image: $img" 3
+  cli_embed_cwasm > /dev/null; cw="${XDG_CACHE_HOME:-$HOME/.cache}/vs-hosts/vs-embed/$(sha256sum < "$img" | cut -c1-16).cwasm"
   n=$(printf '%s' "$stem.vs" | wc -c)
   { [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
     printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
-    | "$e" --cwasm "$(cli_embed_cwasm)" --dir "$ses::/" "$ARTIFACT" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
+    | "$e" --exec-load abi --cwasm "$cw" --dir "$ses::/" "$img" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
   # The dump's record stream is p.rec (boot.vs $pair_dump, written by the session's `dump` request); the
   # d<unit>.rec files beside it are ses_pub's per-unit DELTAS, not the compile's product. The session's `quit`
   # after a complete dump traps `unreachable`, rc 134 with a bare `X 4 0 0 0` — the dump is whole, the trap is
