@@ -3547,7 +3547,7 @@
       (= op 0) -1
       (= op 30) (if (w5-dbl-lit? node) 0xF3 -1)
       (= op 31) (if (w5-dbl-lit? node) 0xF2 -1)           ;; (vs.core/rt-lng-bits hi lo) of two i32 literals: a Long constant past i32
-      (and (>= op 1) (<= op 3)) (if (>= argc 2) (w5-rung-fold-mt node argc env) -1)
+      (and (>= op 1) (<= op 3)) (if (>= argc 1) (w5-rung-fold-mt node argc env) -1)
       (or (= op 4) (= op 5)) (if (= argc 1) (w5-rung-mt (call-arg node 0) env) -1)
       (and (>= op 6) (<= op 8)) (if (= argc 2) (w5-rung-long-n node 2 env) -1)
       (or (= op 9) (= op 10)) (if (= argc 1) (w5-rung-long-n node 1 env) -1)
@@ -3709,7 +3709,7 @@
                               (= op 30) (if (w5-dbl-lit? node) 0xF3 -1)
                               (= op 31) (if (w5-dbl-lit? node) 0xF2 -1)
                               (and (>= op 1) (<= op 3))
-                              (if (>= argc 2)
+                              (if (>= argc 1)
                                 (loop [i 0 cls 0xF2]
                                   (if (>= i argc)
                                     cls
@@ -5214,6 +5214,21 @@
           (recur (inc i) (w5-emit-fold-step mb node env op acc a (w5-rung-mt a env) i)))
         acc))))
 ;; inc (op 4) / dec (op 5): a +/- the constant 1 — checked for a long, a plain f64.add / f64.sub of 1.0 for a Double
+;; unary minus (op 2 at argc 1): 0 - x, checked for a long (n_neg mode 0's overflow throw on
+;; Long/MIN_VALUE), f64-neg for a Double — the rung form of prog:vs.core/num-sub/1
+;; (LOOPCALL lane, DIAGNOSIS.md §5 fragment 3; the checked tail is w5-emit-rung-step's own
+;; (w5-emit-long-checked mb node 2 1 -1 0) for op 2, and the stack order — constant 0 first,
+;; operand second — is what w5-emit-long-checked's s0/s1 pops compute as s0 - s1)
+(defn w5-emit-rung-neg [mb node env]
+  (let [a (call-arg node 0) c (w5-rung-mt a env)]
+    (if (= c 0xF2)
+      (do (w5-i64-const mb 0)
+          (w5-emit-rung mb a env c)
+          (if (w5-range-safe-env? node env)
+            (w5-op mb 0x7d)
+            (w5-emit-long-checked mb node 2 1 -1 0)))
+      (do (w5-emit-rung mb a env c) (w5-op mb 0x9a)))
+    c))
 (defn w5-emit-rung-step [mb node env op]
   (let [a (call-arg node 0) c (w5-rung-mt a env)]
     (w5-emit-rung mb a env c)
@@ -5422,6 +5437,7 @@
     (cond
       (= op 30) (w5-emit-dbl-lit mb node)
       (= op 31) (w5-emit-lng-lit mb node)
+      (and (= op 2) (= (ir-call-argc node) 1)) (w5-emit-rung-neg mb node env)
       (and (>= op 1) (<= op 3)) (w5-emit-rung-fold mb node env op)
       (or (= op 4) (= op 5)) (w5-emit-rung-step mb node env op)
       (and (>= op 62) (<= op 64)) (w5-emit-rung-divmod mb node env op)
