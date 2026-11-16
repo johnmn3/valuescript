@@ -797,7 +797,12 @@ lib_roots() {
   return 0
 }
 eve_vs_roots() {   # eve's src and its hosts.edn :vs adapter roots, absolute, one a line; nothing without an eve tree
-  local eve="${VS_EVE_ROOT:-$VSROOT/../eve}" r
+  # VS_EVE_ROOT wins; then the vendored tree in this repo (deps.edn's eve/eve, materialized by
+  # scripts/vendor_eve.py); then the tree beside vs/ (the monorepo arrangement). None when there is none.
+  local eve="${VS_EVE_ROOT:-}" r
+  if [ -z "$eve" ]; then
+    if [ -f "$VSROOT/eve/hosts.edn" ]; then eve="$VSROOT/eve"; else eve="$VSROOT/../eve"; fi
+  fi
   [ -f "$eve/hosts.edn" ] || return 0
   [ -d "$eve/src" ] && printf '%s\n' "$(cd "$eve" && pwd)/src"
   while IFS= read -r r; do
