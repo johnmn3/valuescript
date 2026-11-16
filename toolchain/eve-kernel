@@ -15,7 +15,8 @@
 #
 # Without --check each set's module is written in place. With --check each is regenerated into the work directory and
 # compared byte for byte with the committed file: `EVE-KERNEL <module> FRESH` or `STALE`; exit 1 on any STALE.
-# --set <name> runs one set (default: every set). Work files in vs/.work/eve-kernel (EVE_KERNEL_WORK); the module a
+# --set <name> runs one set (default: every set); EVE_KERNEL_TRIAL adds trial sets to a --check (below, at the table's
+# end). Work files in vs/.work/eve-kernel (EVE_KERNEL_WORK); the module a
 # --check regenerated stays there as regen-<set>.vs (a STALE one's difference is `diff` away). Needs wasmtime and wabt's
 # wasm2wat.
 set -uo pipefail
@@ -71,6 +72,13 @@ SETS=(
   # namespace the probe's pair compiles (eve.int32 left to the kernel host's rows, as in the shipped set), kept by reach from run
   "types eve-kernel-test.types,eve,eve.atom,eve.codec,eve.core,eve.deftype,eve.deftype-proto,eve.deftype-proto.alloc,eve.deftype-proto.coalesc,eve.deftype-proto.data,eve.deftype-proto.macros,eve.deftype-proto.proto-map,eve.deftype-proto.serialize,eve.deftype-proto.sio,eve.deftype-proto.vocab,eve.deftype.macros,eve.deftype.registry,eve.deftype.slab-runtime,eve.encoding,eve.hamt-util,eve.host,eve.mem,eve.platform,eve.process,eve.region,eve.slab-io,eve.tally,eve.types - eve-kernel-test.types/run vs.eve-kernel-test.eve-types test-kernels/types/vs/eve_kernel_test/eve_types.vs test-kernels/types/cljc eve-kernel-test.types"
 )
+# A TRIAL set (EVE_KERNEL_TRIAL: one row of the table above, or several a line each) — a measurement of what the
+# generator makes of more of eve today: taken only with --check, so a trial is regenerated and reported, never written
+# into the tree. `--set <its name>` runs it alone.
+if [ -n "${EVE_KERNEL_TRIAL:-}" ]; then
+  [ "$check" = 1 ] || { echo "EVE-KERNEL: FATAL a trial set (EVE_KERNEL_TRIAL) is taken only with --check"; exit 1; }
+  while IFS= read -r row; do [ -n "$row" ] && SETS+=("$row"); done <<< "$EVE_KERNEL_TRIAL"
+fi
 cp "$VS/toolchain/eve-kernel.vs" "$work/drv.vs"
 if ! "$VS/bin/vs" compile "$work/drv.vs" -o "$work/drv.wasm" > "$work/compile.log" 2>&1; then
   echo "EVE-KERNEL: FATAL compiling toolchain/eve-kernel.vs"; tail -5 "$work/compile.log"; exit 1

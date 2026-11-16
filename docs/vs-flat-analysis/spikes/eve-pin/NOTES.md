@@ -274,6 +274,10 @@ longer runs — against either Eve tree.**
   again `:17935-17936`). The macro evaluator was then deleted (the operator's D3-35, "G3 ONE COMPILER", `:12818`),
   and the shipped pair is `:direct` (`docs/procedure.md` §1 step 1: "The shipped pair stays `:direct`"). Eve's VS
   adapter is not among "the 14 test files and the 7 src files" that entry counted: it lives in the Eve tree.
+- The session compile itself works: the same posture on a program with NO macro — `(defn f [x] (+ x 1))` and a
+  `println` — compiles in 2 s and runs (`no macro 42`; `logs/c-session-nomacro.log`, 2:11 AM ET). And Eve's own
+  adapter under it ends the same way as the three-form program: a probe requiring only `eve.host` loads
+  `#'eve.host/defcore`, spins to 2 GiB and traps, rc 1 after 217 s (`logs/p-eve.host-session.log`).
 - So at this pin **a user macro has no working compile on the shipped CLI**: the default compile refuses it by rule,
   and the session compile needs a `:redef`-linked builder that is not installed (none on this box: the lane's control
   link reproduced the `:direct` builder; making one is a `byform-link`, excluded from this round). Not re-run on a
@@ -281,7 +285,29 @@ longer runs — against either Eve tree.**
 
 The other five sets: PENDING (queued).
 
-## 3. VS tests that need Eve roots — PENDING
+## 3. VS tests that need Eve roots
+
+### 3.1 Which tests those are (read)
+
+`tools/eve-tests.py` follows each test file's requires through VS's own `src/` and reports the namespaces that have no
+file there and start with `eve.` — they can only come from the Eve tree. **15 test files** compose Eve, through three
+VS namespaces:
+
+| VS namespace | Eve namespaces it requires | test files |
+|---|---|---|
+| `vs.net.blob-io` (and `vs.net.walk`, which requires it) | `eve.net.codec` | `blob_enc`, `merkle_diff`, `merkle_sorted`, `net_load`, `net_run`, `net_walk`, `tl_01b_blob_roundtrip`, `tl_01c_blob_sha_index`, `tl_01d_blob_missing_error` (9) |
+| `vs.net.remote-atom` | `eve.net.snapshot`, `eve.net.codec`, `eve.net.bytes` | `net_remote_atom`, `shape_int64`, `shape_list`, `shape_map`, `shape_vector` (5) |
+| `vs.eve-disk` | `eve.tally`, `eve.deftype-proto.alloc`, `eve.slab-io` | `eve_disk` (1) |
+
+(A sixteenth, `src_registry_test.vs`, requires `eve.text` — the `libs/eve-text` library beside a monorepo's `vs/`, not
+the Eve tree; there is no `libs/` beside this checkout.) None of the fifteen is in the suite's receipt
+(`.vs-test-receipt.json`: 117 files, measured Oct 4 2026), so no banked expectation exists for them. `eve_wire_test`,
+`net_snapshot_test` and `net_graft_test` compose no Eve namespace (`vs.net.eve-wire`, `vs.net.snapshot` and
+`vs.net.graft` are VS's own).
+
+### 3.2 The pass / fail table — PENDING
+
+### 3.3 The eve-kernel test sets' own checks — PENDING
 
 ## 4. Eve's own VS seat (`bb test:vs`) at the pin
 

@@ -1,0 +1,20 @@
+(ns jvmprobe.satisfies2
+  "satisfies? of ANOTHER namespace's protocol (eve.flat.source/IFieldSource, read from the eve tree), by how the type
+   came to implement it. The same-namespace cases are probes/jvm/satisfies.vs. A measurement probe (lane M eve-pin)."
+  (:require [eve.flat.source :as src]))
+(deftype A [m] src/IFieldSource (-field [_ kw] (get m kw)) (-field-map [_] m) (-source-bytes [_] nil))
+(deftype B [^:unsynchronized-mutable m] src/IFieldSource (-field [_ kw] (get m kw)) (-field-map [_] m) (-source-bytes [_] nil))
+(deftype C [m])
+(extend-type C src/IFieldSource (-field [x kw] (get (.-m x) kw)) (-field-map [x] (.-m x)) (-source-bytes [_] nil))
+(defrecord R [m] src/IFieldSource (-field [_ kw] (get m kw)) (-field-map [_] m) (-source-bytes [_] nil))
+(defn t [nm f] (println (str "SAT2 " nm " -> " (try (pr-str (f)) (catch Throwable e (str "THREW " (.getMessage e)))))))
+(t "inline, immutable deftype: (src/-field x :a)" (fn [] (src/-field (A. {:a 1}) :a)))
+(t "inline, immutable deftype: (satisfies? src/IFieldSource x)" (fn [] (satisfies? src/IFieldSource (A. {:a 1}))))
+(t "inline, mutable deftype: (src/-field x :a)" (fn [] (src/-field (B. {:a 1}) :a)))
+(t "inline, mutable deftype: (satisfies? src/IFieldSource x)" (fn [] (satisfies? src/IFieldSource (B. {:a 1}))))
+(t "extend-type deftype: (src/-field x :a)" (fn [] (src/-field (C. {:a 1}) :a)))
+(t "extend-type deftype: (satisfies? src/IFieldSource x)" (fn [] (satisfies? src/IFieldSource (C. {:a 1}))))
+(t "defrecord inline: (src/-field x :a)" (fn [] (src/-field (R. {:a 1}) :a)))
+(t "defrecord inline: (satisfies? src/IFieldSource x)" (fn [] (satisfies? src/IFieldSource (R. {:a 1}))))
+(t "not extended: (satisfies? src/IFieldSource 1)" (fn [] (satisfies? src/IFieldSource 1)))
+(println "SAT2 probe: reached the end")
