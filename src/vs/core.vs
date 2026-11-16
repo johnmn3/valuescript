@@ -1994,14 +1994,28 @@
           (let [ks (__vs-hmKeysArm coll)]
             (if (nil? ks)
               nil
-              (let [vs (__vs-hmValsArm coll)]   ;; PAIR10-CORE: values by index (hmKeysArm / hmValsArm walk one order)
-                (loop [i (- (alength ks) 1)
+              (let [vs (__vs-hmValsArm coll)   ;; PAIR10-CORE: values by index (hmKeysArm / hmValsArm walk one order)
+                    kn (alength ks)
+                    ;; PAIR14-SEQFIX (box 2026-11-16): two passes — build every
+                    ;; [k v] entry into a transient vector first, then cons the
+                    ;; chain from the finished vector (the tb-18 arm's shape).
+                    ;; Creating entries inside the consing loop interleaves
+                    ;; entry/cell allocation and the chain traverses ~6x slower
+                    ;; per step (pair-13 probes: 2,149 us vs 361 us over 413).
+                    entries (persistent!
+                              (loop [j 0
+                                     tv (transient [])]
+                                (if (= j kn)
+                                  tv
+                                  (recur (+ j 1)
+                                         (conj! tv (-c2-vector2 (aget ks j) (aget vs j)))))))]
+                (loop [i (- kn 1)
                        acc nil]
                   (if (< i 0)
                     acc
                     (recur (- i 1)
                            (cons-cell
-                             (-c2-vector2 (aget ks i) (aget vs i))
+                             (vector-nth-arm entries i)
                              acc)))))))
           ;; ArrayMap (0x16=22) arm. `am-seq-arm` returns an EAGER
           ;; `Cons` chain of `[k v]` map-entries in insertion order (nil
