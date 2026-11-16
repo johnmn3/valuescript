@@ -14,5 +14,5 @@ echo "== (3) race: vanilla m5 4w x10"
 bash $LAD build van10c $V $PR/vanilla_main.vs | tail -1
 for r in $(seq 1 10); do VL_REP=race$r bash $LAD run van10c $V $B/m5.txt 4 250000 phases | grep ROW | cut -c1-150; done
 echo "== (2) battery"
-PAIR7_W=$W PAIR7_D=$D bash $H/../pair7/pair7-battery-linux.sh 2>&1 | grep -E 'CONSUMER|VERDICT|CONSUMERS'
+PAIR7_W=$W PAIR7_D=$D PAIR7_INPUTS=$W/bench bash $H/../pair7/pair7-battery-linux.sh 2>&1 | grep -E 'CONSUMER|VERDICT|CONSUMERS'
 echo CHECKS-DONE
