@@ -268,3 +268,30 @@ eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
 - **idiomatic_fold, next producer** (pair 10, IDXOF cleared the RUN-TRIP): now traps `unreachable` in _start ->
   program/leg:def.set -> vars/vr-set -> vr_store -> func 844 (a guard `x == global 573 -> unreachable`). A top-level def
   publishes a value the vars store refuses. OPEN.
+
+## 2026-11-15 10:20 PM ET — parent's three checks on pair 10
+1. **kernel10 is in the landed pair.** kernel.wasm b8e2bf4c is the thread kernel and is unchanged by design;
+   program_runtime.vs is a kernel *port* whose re-encoded records link into the BUILDER (that is why the builder moved
+   9bbdffd5 -> 2a9643d0). In a program compiled by each pair (van7, same source): pcompare's string-leaf cid
+   (i64 -7523094288207667918) 11 -> 13 occurrences (the two new leaf checks), INT32 box tag (i32 -791621423)
+   1832 -> 1833 (pstr1's new test), 9562 -> 9572 functions. And format-ms fell 41 -> 26–29 ms (below).
+2. **No m5 1w regression.** Back to back, alternating, same load (load1 7.9–8.4), van7 from each battery:
+   | row | pair 9 (wvs) | pair 10 (wvs10) |
+   |---|---|---|
+   | m5 1w ns/row (3 reps) | 115 / 62 / 63 | 57 / 62 / 61 |
+   | m5 1w format-ms | 41 / 41 / 41 | 26 / 26 / 29 |
+   | m5 4w ns/row (3 reps) | 51 / 49 / 48 | 47 / 47 / 48 |
+   | m5 4w format-ms | 41 / 41 / 41 | 26 / 26 / 26 |
+   Every hash 3499125e (cfast's). The battery's 183 was load noise (the same ladder row put v500k 1w at 3326).
+3. **idiomatic_fold: STOPPED (failed the same way twice: empty hash). The cause, no further fix tried:**
+   bench/1brc/idiomatic_1brc_fold.vs line 92 does `(def stats-trans (->> lines ... (reduce ^{:combiner merge-stats}
+   add-sample (transient {}))))` and only calls `persistent!` in the NEXT def (line 99). A top-level `def` publishes its
+   value through vars.vs vr_store, which runs `tally_refuse_transient` — THE PUBLISH REFUSAL of the Act 5 transient owner
+   protocol (tally.vs ~1730: "a store that publishes v (an atom's slot or a var's root) traps when v is TRANSIENT").
+   The trap: _start -> program/leg:def.set -> vars/vr-set -> vr_store -> func 844 (`flags & 4096` = TALLY_F_TRANSIENT,
+   bit 12 -> unreachable), so the program dies before printing: empty output, hash e3b0c442. Before IDXOF the program
+   never got this far (RUN-TRIP vs.core/string? at compile/run of the .indexOf site), so IDXOF was correct and this is
+   the next producer underneath it. It is a conflict between the benchmark source and the kernel's designed refusal,
+   not a pair 10 regression. Options (John's call): (a) the benchmark persists inside the same def
+   (`(def stats (persistent! (->> ... (transient {})))))`), (b) the refusal admits a transient published by the thread
+   that owns it, or (c) `def` of a TRANSIENT throws a catchable error instead of trapping.
