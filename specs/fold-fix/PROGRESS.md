@@ -341,3 +341,9 @@ eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
   silently ran the rewritten test: try 1 read fold_par-original 68/0, agg-original 28/0); pair10c checks copy the pair-6K
   base-tree and orig-tests as REAL copies.
 - Race check 10c: vanilla m5 4w ×10 = 10/10 3499125e.
+
+## 2026-11-16 12:15 AM ET — pair 10c artifacts published (pinned set, like pair 9's on atom.broker)
+`specs/fold-fix/pair10c/pair/` holds the 11 landed files (builder cb5273a3, core dad0f761, kernel 60901193, runtime
+7173432c); `specs/fold-fix/pair10c/MANIFEST.sha256` beside it (pair 9's layout), and a copy inside pair/ for a
+VS_PAIR_DIR consumer (run-bars-mac.sh only checks the MANIFEST on its default pair-9 path). Mac: VS_PAIR_DIR=
+~/1brc-vs/specs/fold-fix/pair10c/pair. Land speed gate for 10c is still the uncalm 1.04 (re-run pending).
