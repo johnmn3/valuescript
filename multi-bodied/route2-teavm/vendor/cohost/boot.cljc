@@ -329,16 +329,30 @@
                              [nm (with-meta (symbol (str core) (str hs)) {:cohost/host true})])))))
                    shim-names))))
 
+(declare ensure-macro-wrapped!)
+
 (defn- head-resolver
   "(fn [sym]) -> the var sym names in the namespace being compiled, or nil:
    the codemod tells a core fn it may inline, and a macro whose expansion it
-   rewrites, from a namespace's own name."
+   rewrites, from a namespace's own name. A resolved macro the loader never
+   scan-wrapped (one interned by a host-native load \u2014 Eve's jank
+   completion, primed by cohost.cli through the host's own require \u2014 or
+   by an adapter's core-extras, or made by a library defmacro whose
+   setMacro step the shim fills as a meta mark) is wrapped here, on first
+   resolution, as scan-macros! would have wrapped it: on jank a library
+   macro's registration lives only in its var's meta (the host's Var has
+   no setMacro its analyzer resolves \u2014 measured: (. (var x) (setMacro))
+   is an unresolved C++ symbol there), so :cohost/wrapped must not depend
+   on which load path interned the var."
   []
   (let [resolve* (or (get (host/core-extras) 'ns-resolve)
                      (some-> (host/resolve-core 'ns-resolve) host/var-root))]
     (when resolve*
       (fn [sym]
-        (host/try-all (fn [] (let [v (resolve* (host/current-ns) sym)] (when (host/var?* v) v))))))))
+        (host/try-all (fn [] (let [v (resolve* (host/current-ns) sym)]
+                               (when (host/var?* v)
+                                 (ensure-macro-wrapped! v)
+                                 v))))))))
 
 (defn- var-meta*
   "A resolved var's metadata (a ClojureScript Var object carries its own)."
@@ -352,6 +366,25 @@
   (let [core (name core-ns)]
     (fn [v] (when (= core (let [x (host/var-ns v)] (str (if (host/namespace? x) (host/ns-name* x) x))))
               (symbol (name (host/var-sym v)))))))
+
+(defn- ensure-macro-wrapped!
+  "Wrap a macro var scan-macros! never reached, exactly as it would have:
+   under :root wrap-style the var's root becomes the codemod-wrapped macro
+   fn, and its meta gains :cohost/wrapped, so rewritten-macro? honors it.
+   A no-op for vars already wrapped, for the host's own vars, and for
+   non-macros. Called from head-resolver, the one place every macro head
+   the codemod judges passes through."
+  [v]
+  (let [m (var-meta* v)]
+    (when (and (:macro m) (not (:cohost/wrapped m)) (not (:cohost/host m)))
+      (let [ns-name (let [x (host/var-ns v)] (if (host/namespace? x) (host/ns-name* x) x))
+            macro-sym (symbol (str ns-name) (str (host/var-sym v)))]
+        (when (= :root (host/macro-wrap-style))
+          (when-let [c (ctx)]
+            (host/set-var-root! v (fn [f] (wrap-macro c f macro-sym)))))
+        (host/alter-var-meta! v assoc :cohost/wrapped true)
+        (when @snapshot-log (snap! {:op :scan :ns ns-name :sym (host/var-sym v)})))))
+  v)
 
 (defn- rewritten-macro?
   "Is v a macro whose expansion the codemod rewrites: one cohost wrapped
@@ -434,6 +467,7 @@
                 :current-ns host/current-ns
                 :host-type (host/host-type-fn)
                 :expand-macro (host/expand-macro-fn)
+                :expand-spec-heads? (host/expand-spec-heads?)
                 :per-arity-impls? (= :per-arity (host/protocol-impl-style))
                 :python-methods? (= :python (host/type-method-style))
                 :move-methods? (= :protocols (host/type-method-style))
@@ -976,6 +1010,47 @@
                                        ([a b c d] (cohost.shim/core-read+string a b c d))))]
    ['read-line '(def read-line (fn [] (cohost.io/read-line! *in*)))]])
 
+;; F1 print-loop: the previous in-core seat still used the shim's
+;; instance? (instance_fn / token-isa? / class-of) for every cond clause.
+;; IPersistentMap often missed, so {:a i} went through print-method /
+;; print-sequential (MultiFn on ~64% of ARM2 samples; instance_fn on
+;; ~43%). The seat is now host-compiled (JVM instanceof, append-text!);
+;; this wrapper only supplies the print flags and the print-method /
+;; print-dup fallback. Records, print-dup, *print-level*/length /
+;; qualified namespace-maps / meta still go to print-method.
+(def ^:private fast-pr-on-form
+  '(def pr-on
+     (fn [x w]
+       (cohost.io/pr-on-any! x w)
+       nil)))
+
+;; with-out-str setup was a top ARM1 leaf: booted (binding [*out* s#]) went
+;; through shimmed Var/pushThreadBindings → adapter cap (~25-29% of ARM1
+;; samples), and (new java.io.StringWriter) assoc-copied a state atom.
+;; The installed macro uses the host string-writer, host push/pop of
+;; cohost.core/*out*, and writer-string — no shim hops, no (str writer).
+(def ^:private fast-with-out-str-form
+  '(defmacro with-out-str
+     [& body]
+     `(let [s# (cohost.io/string-writer)]
+        (cohost.io/push-out! s#)
+        (try
+          ~@body
+          (cohost.io/writer-string s#)
+          (finally
+            (cohost.io/pop-out!))))))
+
+;; Stock prn is only variadic, so even (prn x) does (apply pr more). The
+;; booted apply path (_applyTo / shim$dot) sat on every ARM sample. A
+;; 1-arg arity calls pr-on directly, then a host newline + optional flush.
+(def ^:private fast-prn-form
+  '(def prn
+     (fn
+       ([] (cohost.io/prn0!))
+       ([x] (cohost.io/prn1! x))
+       ([x & more] (cohost.io/prn*! x more)))))
+
+
 (defn install-io-layer!
   "Give cohost.core's *out*, *err* and *in* their roots on a host with
    :io-handles: a writer over the host's out / err leaf, and stdin's reader
@@ -1349,6 +1424,13 @@
      (when (host/io-handles)
        (boot-print-file! ctx report (str root "/clojure/core_print.clj")))
      (install-io-layer! ctx report)
+     (when (host/io-handles)
+       (host/with-ns core-ns
+         (fn []
+           (io/install-print-vars!)
+           (eval-form! ctx report fast-pr-on-form 'pr-on :replaced)
+           (eval-form! ctx report fast-with-out-str-form 'with-out-str :replaced)
+           (eval-form! ctx report fast-prn-form 'prn :replaced))))
      (scan-macros! ctx)
      (install-host-reducers!)
      (install-eduction-reduce!)

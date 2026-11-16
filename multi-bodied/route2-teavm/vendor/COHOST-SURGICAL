@@ -1,3 +1,4 @@
 # Files mirrored from cohost.cljc main ahead of COHOST-PIN (the rest of vendor/cohost/ is COHOST-PIN's tree).
 # <path under src/>  <cohost.cljc commit>  <why>
-cohost/memory_eve.clj 12ad9f827993692671962d34b4b24788ad36c485 U pin22: eve.codec serializer at the 3 eve-mem sites (memory-eve loads; the :clj Eve fill registers)
+# (none: vs-cohost re-vendored COHOST-PIN = cohost.cljc main 60c6c3a60ad87ca0738d21e247ad584d138e414a, which contains pin22's
+#  cohost/memory_eve.clj from 12ad9f827993 unchanged)
