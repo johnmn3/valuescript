@@ -56,3 +56,44 @@ measured clock.
   int32 field 5,375 ns · map keyword 6,034 ns.
 - 11:10 PM ET — REPORT.md written (six answers, six ranked opportunities, eight rejections, sequence, appendix). STATUS: COMPLETE
   pending push and remote read-back.
+
+## Phase 2 — fixes, vendoring and measured spikes (operator direction received Nov 15 2026, ~11:30 PM ET)
+
+The lane is no longer analysis-only. The operator's 18 points, as work:
+
+| # | direction | unit |
+|---|---|---|
+| 1 | make flat objects 10x faster on VS | spikes: cost model, reader levels, compiler levers |
+| 2 | not a side library — flat is in-band | everything below goes through Eve-in-VS (`toolchain/eve-kernel`), never a side lib |
+| 3 | deftype generates two sister types | follows the Eve vendoring; VS deftype lowering |
+| 4, 7, 10 | flat at every deref incl. in-memory atoms; a pure flat heap space; construction outside an atom is flat | flat-heap design + measurement under load |
+| 5 | typed columns: yes | spike + measurement |
+| 6 | kernel block copier: yes | kernel unit |
+| 8 | measure "IR on a flat substrate" (current IR and a streamable/bytecode form) | IR census + flat-packing measurement |
+| 9 | flat features measured in 1BRC, allocator out of the pipeline | 1BRC baseline + flat variant |
+| 11 | fix the struct digest defect | kernel fix + regression test + probe pair |
+| 15 | fix `eve.flat/pack` | Eve release lineage |
+| 16 | a flat value may sit inside a VS collection: yes | design input |
+| 17 | "VS says no? Are you sure?" — strong Merkle equality is the intent | re-derive, then the defect fix makes equal-field instances `=` by digest |
+| 18 | VS vendors Eve from `release/eve-0.9.3.2` in atom.broker; all eve-deftype fixes come in | vendoring unit, measured |
+
+### Phase-2 provenance (measured Nov 15 2026, 11:35–11:50 PM ET)
+
+- `release/eve-0.9.3.2` on johnmn3/atom.broker: tip `67fbb79bfd1fff421aa3410d9eba2731fe4b06b0`, committed Nov 15 2026 11:27 PM ET — the
+  branch is MOVING (twelve commits on Nov 15). It is an Eve-only tree (no `vs/`), and it carries `src/eve/flat` (16 files) and
+  `doc/flat` (120 files). atom.broker `main` (`e8b087ce`) is the monorepo line; neither is an ancestor of the other within 300
+  commits (main has 73 commits the release lacks; the release 129 main lacks).
+- Work tree of the release tip: `/home/user/eve-0932`, on branch `claude/vibrant-brown-nkj1q4` (this session's atom.broker branch).
+- TeaVM: 50 branches named `lane-m/teavm-*` on atom.broker (plus `public-rescue/lane-m/eve-teavm-adapters`); none named teavm
+  among cohost's 165 branches (its integration branches are `release/cohost-on-eve-0932`, `release/eve-in-cohost`, …).
+- valuescript branches on the remote: `main` = `release/vs` = `e62199fce`; `release/vs-collation`; two live 1BRC branches
+  (`claude/1brc-fixed-costs-4xc6x4` tip Nov 15 11:24 PM ET, `grok/1brc-fold-fix` tip Nov 15 11:31 PM ET).
+- HOW VS GETS EVE (read, `scripts/vs-wasm-leg:762-775`, `toolchain/eve-kernel:1-50`): the Eve tree is the directory BESIDE the VS
+  tree (`<parent>/eve`, `VS_EVE_ROOT` overrides it in the launcher only); `toolchain/eve-kernel` compiles Eve's `.cljc` INTO
+  kernel modules (sets: shipped = `eve.hamt-util`; test sets xxh3, codec, coll, atom, types). On this box `<parent>/eve` is the
+  PUBLIC Eve at `4a92129`, which has no `eve.flat`. The README's dependency pin names that same public commit.
+- `scripts/check-procedure-current` reads `PROCEDURE UNKNOWN` in the standalone repo: it resolves the repository as the parent
+  directory (`REPO="$VS/.."`), which is not a git repository here. Tooling defect of the split, banked for a fix.
+- Box: 4 cores, 15 GB RAM. Build prices (toolchain/prices.tsv): kernel-rebuild 1,236 s, link 347 s, land 435 s, probe pair 360 s.
+- Helpers for this phase (outside the repos): `/home/user/lane-tools/bench.sh` (one exclusive lock for timing runs and heavy
+  builds), `/home/user/lane-tools/bank.sh` (serialized add + commit + push of named paths).
