@@ -187,6 +187,10 @@ public final class WasmFunctionOutliner {
                 + " skipped=" + outliner.skippedCount);
     }
 
+    /** The crossing-local cap of the pass in progress: MAX_OUTLINE_PARAMS (the wasmtime line's, tight: low arity keeps
+     *  stack maps small), or MAX_CROSSING for the second pass over a function the tight pass left over the budget. */
+    private int crossingCap = MAX_OUTLINE_PARAMS;
+
     private void segment(WasmFunction function, ArrayDeque<WasmFunction> work) {
         if (function.getBody().isEmpty() || function.getImportName() != null) {
             return;
@@ -204,42 +208,53 @@ public final class WasmFunctionOutliner {
         if (estimateList(function.getBody()) > BUDGET_NODES) {
             flattenOversized(function, work);
         }
-        var rejected = Collections.newSetFromMap(new IdentityHashMap<WasmExpression, Boolean>());
+        // Two passes. The first is the wasmtime line's: ranges of at most MAX_OUTLINE_PARAMS crossing locals, stopping
+        // when a split does not shrink the parent. A function it leaves over the budget is refused by the size limit
+        // (measured on the merged tree: clojure.core__init::load stopped after one split at 91,606 nodes and the build
+        // died "wasm function body exceeds 65536 bytes"; Bridges::call15/16 and Hosts::make failed all 8 tries), so
+        // the second pass is the REPL line's: up to MAX_CROSSING crossing locals, and it keeps splitting through a
+        // split that did not shrink, stopping after 8 of those in a row.
         var guard = 0;
         var failures = 0;
         var made = 0;
-        while (estimateList(function.getBody()) > BUDGET_NODES && guard++ < MAX_SPLITS) {
-            var before = estimateList(function.getBody());
-            var range = pickRange(function, rejected);
-            if (range == null) {
-                break;
-            }
-            if (TRACE) {
-                System.out.println("OUTLINER-TRACE " + function.getName() + " range=" + (range.to - range.from)
-                        + " of " + range.list.size() + " nodes=" + estimateList(range.list.subList(range.from, range.to))
-                        + " fn=" + estimateList(function.getBody()));
-            }
-            if (!outline(function, range, work)) {
-                rejected.add(range.list.get(range.from));
-                // A function whose ranges keep refusing is structural, not
-                // unlucky: stop after a few full analyses instead of burning
-                // the build heap on hundreds of retries.
-                if (++failures >= 8) {
+        for (var pass = 0; pass < 2 && estimateList(function.getBody()) > BUDGET_NODES; pass++) {
+            crossingCap = pass == 0 ? MAX_OUTLINE_PARAMS : Math.max(MAX_OUTLINE_PARAMS, MAX_CROSSING);
+            var rejected = Collections.newSetFromMap(new IdentityHashMap<WasmExpression, Boolean>());
+            var passFailures = 0;
+            var noShrink = 0;
+            while (estimateList(function.getBody()) > BUDGET_NODES && guard++ < MAX_SPLITS) {
+                var before = estimateList(function.getBody());
+                var range = pickRange(function, rejected);
+                if (range == null) {
                     break;
                 }
-            } else {
-                made++;
-                // A successful outline that does not shrink the parent is
-                // usually a writeback-heavy range (the call arity and
-                // writeback tail replace what was removed). Keep going
-                // only while the estimate shrinks; otherwise stop before
-                // the parent grows (measured: continuing produced 190 KB
-                // leftovers).
-                if (estimateList(function.getBody()) >= before) {
-                    break;
+                if (TRACE) {
+                    System.out.println("OUTLINER-TRACE " + function.getName() + " range=" + (range.to - range.from)
+                            + " of " + range.list.size() + " nodes="
+                            + estimateList(range.list.subList(range.from, range.to))
+                            + " fn=" + estimateList(function.getBody()));
+                }
+                if (!outline(function, range, work)) {
+                    rejected.add(range.list.get(range.from));
+                    failures++;
+                    // A function whose ranges keep refusing is structural, not unlucky: stop after a few full
+                    // analyses instead of burning the build heap on hundreds of retries.
+                    if (++passFailures >= 8) {
+                        break;
+                    }
+                } else {
+                    made++;
+                    if (estimateList(function.getBody()) >= before) {
+                        if (pass == 0 || ++noShrink >= 8) {
+                            break;
+                        }
+                    } else {
+                        noShrink = 0;
+                    }
                 }
             }
         }
+        crossingCap = MAX_OUTLINE_PARAMS;
         if (estimateList(function.getBody()) > BUDGET_NODES) {
             skippedCount++;
             System.out.println("OUTLINER: leftover " + function.getName()
@@ -708,7 +723,7 @@ public final class WasmFunctionOutliner {
                     crossingRefs.merge(local, 1, Integer::sum);
                 }
                 while (from <= to && (sumNodes + 2 * sumExits + 2 * writeRefs.size() + 64
-                        > RANGE_CAP_NODES || crossingRefs.size() > MAX_OUTLINE_PARAMS)) {
+                        > RANGE_CAP_NODES || crossingRefs.size() > crossingCap)) {
                     sumNodes -= elemNodes[from];
                     sumExits -= elemExits[from];
                     for (var local : elemWrites.get(from)) {
@@ -1185,7 +1200,7 @@ public final class WasmFunctionOutliner {
         // A range whose crossing locals exceed the cap is all plumbing (params in, globals out): refuse it and
         // let a smaller range win. The cap is the wasmtime line's (MAX_OUTLINE_PARAMS: wasmtime 50 rejects a type
         // over 1,000 params and high arity inflates stack maps), tighter than the 200 this line carried.
-        if (crossing.size() > MAX_OUTLINE_PARAMS) {
+        if (crossing.size() > crossingCap) {
             return false;
         }
         relaxNonDefaultable(function, crossing);
