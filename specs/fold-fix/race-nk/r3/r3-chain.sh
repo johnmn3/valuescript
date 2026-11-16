@@ -4,7 +4,7 @@
 L=/home/user/w/runs/chain-r3.log
 say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*" >> $L; }
 say "chain: r3-build.sh"
-bash /home/user/valuescript/specs/fold-fix/race-nk/r3/r3-build.sh
+[ "${SKIP_BUILD:-0}" = 1 ] || bash /home/user/valuescript/specs/fold-fix/race-nk/r3/r3-build.sh
 grep -q "R3-VERDICT: LANDED" /home/user/w/wt/r3/logs/driver.log || { say "DIE r3-build: $(grep -E 'DIE|VERDICT' /home/user/w/wt/r3/logs/driver.log | tail -2)"; exit 1; }
 say "$(grep 'PAIR R3 LANDED' /home/user/w/wt/r3/logs/driver.log)"
 B=/home/user/valuescript; K=$B/src/vs/kernel/wasm

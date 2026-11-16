@@ -60,7 +60,7 @@ rm -rf $V/records; cp -a $D/records $V/records; restore
 grep -q 'fold-cache-arm!' $V/src/vs/core_vars.vs || die "W12 roster row not restored"
 # 5. the source commit (local to the clone)
 cd $V; git add -A -- src test scripts records; for f in $PAIR_FILES kernel.wasm runtime.wasm; do git reset -q -- "src/vs/kernel/wasm/$f" 2>/dev/null; done
-git diff --cached --quiet || git -c user.name=race-nk -c user.email=race-nk@local commit -q -m "R1: ROWK1 + ROWMAP over pair-13 records (local)"; C=$(git rev-parse HEAD); say "source commit $C"
+git diff --cached --quiet || git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "R1: ROWK1 + ROWMAP over pair-13 records (local)"; C=$(git rev-parse HEAD); say "source commit $C"
 # 6. link and land
 rm -rf $D/stream $D/link
 step linkstream 300 bash -c 'cd "$1" && python3 vs/toolchain/records.py linkstream "$1/vs/records" "$2"' _ "$T" "$D/stream" || die linkstream
