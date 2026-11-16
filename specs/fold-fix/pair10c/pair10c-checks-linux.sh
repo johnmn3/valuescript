@@ -18,6 +18,9 @@ echo "== (2) battery"
 # a standalone pair dir has none -> "ladder vanilla build-or-cfast failed" (11:15 PM). A REAL copy of pair 10's baseline,
 # never a symlink: the ctime consumer cp -a's base-tree and installs pair 6 into the copy (a symlink would be written through).
 [ -d "$D/base-tree/vs" ] || { cp -a "$R/wvs10/pair10-delta/base-tree" "$D/base-tree" || { echo "FAIL base-tree copy"; exit 1; }; }
+# the "-original" consumers run the pre-rewrite tests from $D/orig-tests (the driver saves them pre-splice); without them
+# run_orig_test silently ran the REWRITTEN test (10c first battery: fold_par-original 68/0, agg-original 28/0 "fails")
+[ -d "$D/orig-tests" ] || cp -a "$R/wvs10/pair10-delta/orig-tests" "$D/orig-tests" || { echo "FAIL orig-tests copy"; exit 1; }
 echo "base-tree: builder $(sha256sum < $D/base-tree/vs/src/vs/kernel/wasm/valuescript.wasm | cut -c1-16) (pair 6K baseline)"
 PAIR7_W=$W PAIR7_D=$D PAIR7_INPUTS=$W/bench bash $H/../pair7/pair7-battery-linux.sh 2>&1 | grep -E 'CONSUMER|VERDICT|CONSUMERS'
 echo CHECKS-DONE

@@ -39,6 +39,7 @@ run_tree_test() { TLOG=$D/logs/consumer-test-$1.log
   ( cd "$V" && VS_TEST_TIMEOUT=900 timeout $LEASH_TEST ./bin/vs run "test/vs/$1" ) > "$TLOG" 2>&1; TRC=$?
   TFAILS=$(fails_of "$TLOG"); TSUM=$(sumline_of "$TLOG"); }
 run_orig_test() { mkdir -p "$D/rewritten-tests"; TLOG=$D/logs/consumer-orig-$2.log
+  [ -f "$D/orig-tests/$2" ] || { say "run_orig_test: NO $D/orig-tests/$2 (the pair driver saves it pre-splice) - row not run"; TRC=99; TFAILS=missing; TSUM="orig test missing"; return; }
   cp -a "$V/test/vs/$2" "$D/rewritten-tests/$2"; cp -a "$D/orig-tests/$2" "$V/test/vs/$2"
   ( cd "$V" && VS_TEST_TIMEOUT=900 timeout $LEASH_TEST ./bin/vs run "test/vs/$2" ) > "$TLOG" 2>&1; TRC=$?
   cp -a "$D/rewritten-tests/$2" "$V/test/vs/$2"
