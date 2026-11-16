@@ -1,4 +1,6 @@
 # Files mirrored from cohost.cljc main ahead of COHOST-PIN (the rest of vendor/cohost/ is COHOST-PIN's tree).
 # <path under src/>  <cohost.cljc commit>  <why>
-# (none: vs-cohost re-vendored COHOST-PIN = cohost.cljc main 60c6c3a60ad87ca0738d21e247ad584d138e414a, which contains pin22's
+# (vs-cohost re-vendored COHOST-PIN = cohost.cljc main 60c6c3a60ad87ca0738d21e247ad584d138e414a, which contains pin22's
 #  cohost/memory_eve.clj from 12ad9f827993 unchanged)
+# Our patches on the vendored tree (not mirrored from cohost.cljc):
+cohost/io.cljc  vs-cohost  Frame/TBox host split: a TeaVM AOT (marker: PRE class EveRegion on the classpath) pushes the with-out-str *out* frame with Var/pushThreadBindings and reads the print-flag bindings with Var/getThreadBindings (public API, Frame opaque) instead of 0e8f556's hidden-class accessors to Var$Frame.bindings / Var.threadBound / the TBox and Frame ctors (TeaVM: no runtime class definition, no reflection metadata for those private fields); a JVM keeps the direct path unchanged
