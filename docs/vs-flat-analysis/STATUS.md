@@ -123,3 +123,19 @@ The lane is no longer analysis-only. The operator's 18 points, as work:
      this lane's builds use the same convention (`<parent>/vs`).
 - 12:05 AM ET — round A running: seven investigations (cost-model, struct-defect, eve-flat, eve-pin, baselines-1brc, ir-census,
   flat-heap), two at a time, every timing run behind one lock. Notes land under `docs/vs-flat-analysis/spikes/<id>/`.
+- Nov 16, 12:12 AM ET — MERGED TO `release/vs` (fast-forward `e62199fce` → `620dcabb8`, read back with `git ls-remote`): the two
+  gate fixes (check-procedure-current, check-js). Nested behaviour unchanged: check-js reads `js-files=162 violations=1`
+  inside atom.broker main before AND after (`bench/fill-atom.js` at the parent's root — pre-existing, not this lane's).
+- PROVENANCE DRIFT measured on `release/vs`: `src/vs/kernel/wasm/kernel-provenance.json` names kernel `8a46f7a7…` (497,163 B)
+  and pair `ee761ffa` / `38e0f3cb`; the committed files are kernel `950b8a43…` (386,174 B, `ks_lowered` present), builder
+  `d96a5aa5…`, core `d05c7d28…` (the builder manifest's source commit is `498dadd0d`). The provenance file was not rewritten
+  by the landings after Oct 31. Banked as a finding; not changed here.
+- EVIDENCE for the operator's "VS says no? Are you sure?": yes, measured and coded. `src/vs/kernel/wasm/eve.vs:1141-1158`
+  (the seal-equality bits: "IDENT a value not imaged by its content") and `eve.vs:4223-4225` ("… a transient, an instance)
+  adds IDENT") make `=` walk and compare a deftype instance by identity; `test/vs/deftype_equals_test.vs` pins that as its
+  third assertion. Maps, vectors, sets, records and scalars ARE under Merkle equality; instances are the one carve-out, and the
+  map-key lookup does not honour the carve-out — that is the defect. The fix brings instances under Merkle equality.
+- 12:15 AM ET — queued behind the build lock, in `/home/user/kb/` (the checkout NAMED `vs` under a parent, the layout the link
+  driver expects): (1) a control probe-pair link of the unmodified `release/vs` tree — must reproduce the committed builder
+  `d96a5aa5…` byte for byte; (2) a control K1 kernel rebuild of the unmodified sources — must reproduce `950b8a43…`. They
+  prove the recipes on this box before the kernel fix's one build depends on them.
