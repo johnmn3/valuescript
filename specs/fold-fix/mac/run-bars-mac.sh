@@ -75,6 +75,7 @@ SELFTEST=0
 case "${1:-}" in
   --dry-run) DRY=1;;
   --self-test) SELFTEST=1;;
+  --lib) MAC_BARS_LIB=1;;
   -h|--help) sed -n '2,22p' "$0"; exit 0;;
 esac
 
@@ -101,6 +102,29 @@ sha() {
   fi
 }
 pin8() { printf '%s' "$1" | cut -c1-8; }
+
+# Sidecar cache key: one sha per input, space-separated. A missing sidecar or a
+# mismatch is a miss — never reuse an unkeyed artifact (John's d495a1eb8 run
+# rebuilt vans.wasm then reused a pre-fix vans.threads.wasm because transform
+# only checked that the file existed).
+cache_key() {
+  local f s out=""
+  for f in "$@"; do
+    if [ -s "$f" ]; then s=$(sha "$f"); else s=MISSING; fi
+    out="${out:+$out }$s"
+  done
+  printf '%s\n' "$out"
+}
+cache_hit() {
+  local side=$1; shift
+  [ -s "$side" ] || return 1
+  [ "$(cat "$side")" = "$(cache_key "$@")" ]
+}
+cache_write() {
+  local side=$1; shift
+  cache_key "$@" > "$side"
+}
+
 load1() {
   if [ -z "${FORCE_DARWIN:-}" ] && [ -f /proc/loadavg ]; then cut -d' ' -f1 /proc/loadavg
   else sysctl -n vm.loadavg 2>/dev/null | awk '{print $2}'; fi
@@ -486,9 +510,17 @@ if old not in t:
 open(dst, "w").write(t.replace(old, new, 1))
 PY
   cc=$(command -v clang || command -v cc)
+  if [ -x "$out" ] && cache_hit "$out.key" "$wrk" "$cc"; then
+    say "reuse $out ($(pin8 "$(sha "$out")") ; not the Linux 6d35feb5 pin)"
+    return 0
+  fi
+  if [ -x "$out" ]; then
+    say "stale or unkeyed $out; rebuilding cfast"
+  fi
   "$cc" -O3 -pthread -o "$out" "$wrk" || die "cfast compile failed"
   printf 'Hamburg;12.0\nBulawayo;8.9\n' > "$sm"
   "$out" "$sm" --workers 1 >/dev/null || die "cfast smoke run failed"
+  cache_write "$out.key" "$wrk" "$cc"
   say "cfast built with $cc -O3 -pthread ($(pin8 "$(sha "$out")") ; not the Linux 6d35feb5 pin)"
 }
 
@@ -574,10 +606,22 @@ ensure_1e9() {
   if [ "${avail:-0}" -lt 20971520 ]; then
     die "ROWS=1e9 needs ≥20 GB free on the filesystem of $BENCH; have ${avail:-0}K"
   fi
+  local key=$path.key want bytes
   if [ -f "$path" ] && [ ! -L "$path" ]; then
     n=$(wc -l < "$path" | tr -d " ")
+    bytes=$(wc -c < "$path" | tr -d " ")
+    want="rows=$ROWS_1B seed=$SEED_1B bytes=$bytes"
     if [ "$n" = "$ROWS_1B" ]; then
-      say "reuse $path ($n rows, $(wc -c < "$path" | tr -d " ") bytes, seed $SEED_1B)"
+      if [ -s "$key" ]; then
+        if [ "$(cat "$key")" = "$want" ]; then
+          say "reuse $path ($n rows, $bytes bytes, seed $SEED_1B)"
+          return 0
+        fi
+        die "existing $path key mismatch (want $want, have $(cat "$key"); move or delete $path and $key to regenerate)"
+      fi
+      # Legacy unkeyed file with the right row count: accept once and write the key.
+      printf "%s\n" "$want" > "$key"
+      say "reuse $path ($n rows, $bytes bytes, seed $SEED_1B; wrote cache key)"
       return 0
     fi
     die "existing $path has $n rows, want $ROWS_1B (move or delete it)"
@@ -589,7 +633,9 @@ ensure_1e9() {
   generate_seeded_n "$stations" "$path" "$ROWS_1B" "$SEED_1B"
   n=$(wc -l < "$path" | tr -d " ")
   [ "$n" = "$ROWS_1B" ] || die "generated $path has $n rows, want $ROWS_1B"
-  say "generated $path rows=$n bytes=$(wc -c < "$path" | tr -d " ") sha=$(pin8 "$(sha "$path")") seed=$SEED_1B"
+  bytes=$(wc -c < "$path" | tr -d " ")
+  printf "%s\n" "rows=$ROWS_1B seed=$SEED_1B bytes=$bytes" > "$key"
+  say "generated $path rows=$n bytes=$bytes sha=$(pin8 "$(sha "$path")") seed=$SEED_1B"
 }
 
 
@@ -660,52 +706,73 @@ calm_gate() {
 }
 
 compile_prog() {
-  local tag=$1 src=$2 a rc want got
-  want="$(sha "$src")"
-  if [ -s "$TREE/src/vs/kernel/wasm/valuescript.wasm" ]; then
-    want="$want $(sha "$TREE/src/vs/kernel/wasm/valuescript.wasm")"
+  local tag=$1 src=$2 a rc want
+  local wasm=$BENCH/bin/$tag.wasm
+  local key=$BENCH/bin/$tag.wasm.key
+  local legacy=$BENCH/bin/$tag.src.sha256
+  local pair=$TREE/src/vs/kernel/wasm/valuescript.wasm
+  want=$(cache_key "$src" "$pair")
+  # Hit if the new sidecar or the legacy src.sha256 matches. A missing sidecar
+  # is a miss, even when $tag.wasm is present (first run after this key was added).
+  if [ -s "$wasm" ] && { cache_hit "$key" "$src" "$pair" || { [ -s "$legacy" ] && [ "$(cat "$legacy")" = "$want" ]; }; }; then
+    [ -s "$key" ] || printf "%s\n" "$want" > "$key"
+    say "reuse $wasm ($(wc -c < "$wasm" | tr -d " ") bytes)"
+    return 0
   fi
-  if [ -s "$BENCH/bin/$tag.wasm" ] && [ -f "$BENCH/bin/$tag.src.sha256" ]; then
-    got=$(cat "$BENCH/bin/$tag.src.sha256")
-    if [ "$got" = "$want" ]; then
-      say "reuse $BENCH/bin/$tag.wasm ($(wc -c < "$BENCH/bin/$tag.wasm" | tr -d " ") bytes)"
-      return 0
-    fi
-    say "source or pair changed for $tag; rebuilding wasm"
-    rm -f "$BENCH/bin/$tag.wasm" "$BENCH/bin/$tag.threads.wasm" "$BENCH/bin/$tag.names"
-  fi
+  say "source or pair changed for $tag (or cache miss); rebuilding wasm"
+  # Always drop downstream artifacts when the input wasm is about to be rebuilt.
+  rm -f "$wasm" "$BENCH/bin/$tag.threads.wasm" "$BENCH/bin/$tag.threads.wasm.key" \
+        "$BENCH/bin/$tag.names" "$legacy" "$key"
   cp "$src" "$BENCH/bin/$tag.vs"
   a=$(python3 -c 'import time; print(time.time())')
   set +e
-  ( cd "$TREE" && VS_COMPILE_CACHE=0 timeout "${VL_COMPILE_CAP:-600}" ./bin/vs compile "$BENCH/bin/$tag.vs" -o "$BENCH/bin/$tag.wasm" ) > "$BENCH/runs/build-$tag.log" 2>&1
+  ( cd "$TREE" && VS_COMPILE_CACHE=0 timeout "${VL_COMPILE_CAP:-600}" ./bin/vs compile "$BENCH/bin/$tag.vs" -o "$wasm" ) > "$BENCH/runs/build-$tag.log" 2>&1
   rc=$?
   set -e
-  say "BUILD $tag compile rc=$rc wall=$(awk -v a="$a" -v b="$(python3 -c 'import time; print(time.time())')" 'BEGIN{printf "%.1f", b-a}')s wasm=$(wc -c < "$BENCH/bin/$tag.wasm" 2>/dev/null | tr -d " ")"
+  say "BUILD $tag compile rc=$rc wall=$(awk -v a="$a" -v b="$(python3 -c 'import time; print(time.time())')" 'BEGIN{printf "%.1f", b-a}')s wasm=$(wc -c < "$wasm" 2>/dev/null | tr -d " ")"
   if [ $rc != 0 ]; then
     say "BUILD failed; $BENCH/runs/build-$tag.log follows:"
     cat "$BENCH/runs/build-$tag.log"
     die "BUILD $tag failed (rc=$rc)"
   fi
-  printf "%s\n" "$want" > "$BENCH/bin/$tag.src.sha256"
+  printf "%s\n" "$want" > "$key"
+  printf "%s\n" "$want" > "$legacy"
 }
 
 transform_prog() {
   local tag=$1 rc
   local log=$BENCH/runs/transform-$tag.log
-  if [ -s "$BENCH/bin/$tag.threads.wasm" ]; then
-    say "reuse $BENCH/bin/$tag.threads.wasm"
+  local twasm=$BENCH/bin/$tag.threads.wasm
+  local key=$BENCH/bin/$tag.threads.wasm.key
+  local wasm=$BENCH/bin/$tag.wasm
+  local pair=$TREE/src/vs/kernel/wasm/valuescript.wasm
+  local xform=$TREE/wasm-threads/transform.py
+  local wabtbin
+  wabtbin=$(command -v wasm2wat || true)
+  [ -s "$wasm" ] || die "TRANSFORM $tag: missing $wasm"
+  [ -f "$xform" ] || xform=$VS_HOME/wasm-threads/transform.py
+  [ -f "$xform" ] || die "transform.py not found"
+  # Key = sha(fresh $tag.wasm) + pair + transform.py (+ wasm2wat when present).
+  # A missing key is a miss, so a rebuilt vans.wasm never reuses a stale threads.wasm.
+  if [ -s "$twasm" ] && cache_hit "$key" "$wasm" "$pair" "$xform" ${wabtbin:+"$wabtbin"}; then
+    say "reuse $twasm"
     return 0
   fi
+  if [ -s "$twasm" ]; then
+    say "stale or unkeyed $twasm; re-running TRANSFORM $tag"
+  fi
+  rm -f "$twasm" "$key"
   set +e
-  python3 -I "$TREE/wasm-threads/transform.py" "$BENCH/bin/$tag.wasm" "$BENCH/bin/$tag.names" "$BENCH/bin/$tag.threads.wasm" > "$log" 2>&1
+  python3 -I "$xform" "$wasm" "$BENCH/bin/$tag.names" "$twasm" > "$log" 2>&1
   rc=$?
   set -e
-  say "TRANSFORM $tag rc=$rc threads=$(wc -c < "$BENCH/bin/$tag.threads.wasm" 2>/dev/null | tr -d " ")"
+  say "TRANSFORM $tag rc=$rc threads=$(wc -c < "$twasm" 2>/dev/null | tr -d " ")"
   if [ $rc != 0 ]; then
     say "TRANSFORM failed; $log follows (wasm2wat/wat2wasm stderr included):"
     cat "$log"
     die "TRANSFORM $tag failed (rc=$rc)"
   fi
+  cache_write "$key" "$wasm" "$pair" "$xform" ${wabtbin:+"$wabtbin"}
 }
 
 build_progs() {
@@ -1109,6 +1176,12 @@ PY
   "$venvpy" -c "import importlib.metadata as m; v=m.version('wasmtime'); assert v.startswith('45.'), v"
   say "self-test PASS  sha shim ok, timeout shim ok, seeded pins dda738e7/9113e718, cfast smoke ok, venv wasmtime==45.0.0 ok"
 }
+
+# When sourced (MAC_BARS_LIB=1 or --lib), stop after defining helpers so a
+# Linux proof can call compile_prog / transform_prog / build_cfast directly.
+if [ "${MAC_BARS_LIB:-}" = 1 ]; then
+  return 0 2>/dev/null || exit 0
+fi
 
 # ----- main -----
 OS=$(uname -s)
