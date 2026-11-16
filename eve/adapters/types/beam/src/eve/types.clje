@@ -370,9 +370,19 @@
    :slab-define (fn [type-name fields forms] (clje-deftype type-name fields (parse-protocol-impls forms)))})
 
 (defn host-type
-  "A plain type written with the JVM's names (host-deftype)."
+  "A plain type written with the JVM's names (host-deftype). Runs the
+   same jvm-translate-protos pre-pass plain-type runs (trunk-numerics
+   consolidation, audit entry 6), so an IPrintWithWriter section in the
+   body is extracted to print-method/print-dup defmethods
+   (sio/print-method-form) instead of being emitted as a bare head
+   clojerl cannot resolve — the gap Fan-4's EveRatio/EveBigDec move
+   worked around with hand-written defmethods. JVM-named sections pass
+   through jvm-translate-protos unchanged, as they did raw."
   [_env type-name fields parsed]
-  `(do ~@(clje-deftype type-name fields parsed) ~type-name))
+  (let [{:keys [impls print]} (v/jvm-translate-protos parsed)]
+    `(do ~@(clje-deftype type-name fields impls)
+         ~@(when print [(sio/print-method-form type-name print)])
+         ~type-name)))
 
 (defn plain-type
   "A plain type (eve.deftype/deftype)."

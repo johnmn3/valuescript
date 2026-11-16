@@ -1,13 +1,13 @@
 (ns eve.bb-logical-protocol-test
   "SCI map-mode dispatch, deliberately isolated from e3's auto-registration tests."
   (:require [clojure.test :refer [deftest is]]
-            [eve.deftype :refer [deftype]]
+            [eve.deftype-proto.macros :refer [host-deftype]]
             [eve.deftype.registry :as registry]
             [eve.core :as e]))
 
 (declare ->MapLikeOne ->MapLikeTwo)
 
-(deftype MapLikeOne [v m]
+(host-deftype MapLikeOne [v m]
   clojure.lang.ILookup
   (valAt [_ k] (when (= k :v) v))
   (valAt [_ k nf] (if (= k :v) v nf))
@@ -21,7 +21,7 @@
   clojure.lang.IObj
   (withMeta [_ metadata] (->MapLikeOne v metadata)))
 
-(deftype MapLikeTwo [v m]
+(host-deftype MapLikeTwo [v m]
   clojure.lang.ILookup
   (valAt [_ k] (when (= k :v) v))
   (valAt [_ k nf] (if (= k :v) v nf))

@@ -181,7 +181,7 @@
 ;; the type's print-method.
 (declare va=)
 
-(edt/deftype ValueArray [sio off n]
+(pmac/host-deftype ValueArray [sio off n]
   IValueArray
   (-va-sio [_] sio) (-va-off [_] off) (-va-count [_] n)
   d/IEveRoot (-root-header-off [_] off)

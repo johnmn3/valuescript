@@ -9,5 +9,9 @@
             [eve.deftype-proto.serialize]
             [eve.codec]
             [eve.type-readers]
-            [eve.deftype.slab-runtime])
+            [eve.deftype.slab-runtime]
+            ;; the expansion registers every type's generated static
+            ;; sister here (eve.deftype.macros, lane H5) — as the JVM
+            ;; realization's requires carry it (src/eve/deftype.cljc)
+            [eve.flat.sister])
   (:require-macros [eve.deftype]))

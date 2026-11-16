@@ -43,6 +43,15 @@ and gets faster by supplying more.
 - **Encryption at rest, opt-in** (`eve.keyring`). Disk domains and network atoms are **plaintext by default**; read
   [SECURITY.md](SECURITY.md) for what the key ring and `:gak` do and do not protect.
 
+## The flat aspect
+
+Every eve persistent type also has a **flat aspect** (`eve.flat`): the same value laid out in one linear,
+append-only buffer — an image of its blocks for storage and atom-to-atom transfer, or 64 KiB columnar chunks
+for the wire and for dataframe-shaped payloads. `eve/deftype` generates the flat sister of a type together
+with the persistent kind, so your own types get one with no extra code. Flat values are not persistent — no
+structural sharing, no interior edits — they are the form a value takes when it leaves an atom domain, read
+in place on arrival, and placed back by a zip copy when it enters one. [doc/flat/FLAT.md](doc/flat/FLAT.md)
+
 ## Quick start
 
 From this directory. On babashka the classpath is `src` plus the host's adapter roots, which `bb classpath <host>`

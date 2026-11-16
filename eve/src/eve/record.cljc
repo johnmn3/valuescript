@@ -269,7 +269,7 @@
         sio (gensym "sio") m (gensym "map")]
     `(do
        (declare ~raw ~ctor-in ~mapctor ~mapctor-in)
-       (eve.deftype/eve-deftype ~type-name ~all-fields
+       (eve.deftype/deftype ~type-name ~all-fields
          IRecordData
          (~'-declared-keys [~this] ~ks)
          (~'-record-values [~this] [~@fs])
@@ -320,7 +320,13 @@
          (let [~@(mapcat (fn [f key] [f `(normalize ~sio ~f [~key])]) fs ks)]
            (binding [d/*domain-sio* ~sio ser/*shared-write* true]
              (~raw ~sio ~@fs (em/empty-hash-map ~sio) nil))))
-       (defn ~ctor [~@fs] (~ctor-in (alloc/current-sio) ~@fs))
+       ;; Rebind ->T with a NAMED fn, not a second defn: under Clojure AOT
+       ;; two defns of one var in one ns compile to the same class
+       ;; (ns$__GT_T), the later overwriting the earlier on disk, so the
+       ;; slab factory captured above (raw) would load as THIS 13-arity
+       ;; public fn ("Wrong number of args (16) passed to ->T").
+       (def ~(vary-meta ctor assoc :arglists (list 'quote (list fs)))
+         (fn ~(symbol (str type-name "__public-ctor")) [~@fs] (~ctor-in (alloc/current-sio) ~@fs)))
        (defn ~mapctor-in [~sio ~m]
          (assert-portable! ~sio ~m [:constructor])
          (binding [d/*domain-sio* ~sio ser/*shared-write* true]

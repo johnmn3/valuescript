@@ -157,21 +157,34 @@
   "IIndexed's nth as basilisp calls it: basilisp.lang.runtime/nth passes
    notfound by keyword always (IIndexed's NTH_SENTINEL when none was given),
    a call by name passes it positionally. The JVM arities, by the count of
-   the arguments given."
+   the arguments given. Straight-line: the positional arguments by index and
+   a keyword notfound as the next one — no (vec (butlast args)) rebuild per
+   call (that lazy seq was a third of every eve vector nth on basilisp under
+   py-spy, 2026-11-15)."
   [arities]
-  (let [args (gensym "args") kw (gensym "kw") nf (gensym "nf")
-        [_ [self _ rest-sym] dispatch] (lpy-dispatch 'nth arities)]
+  (let [self (gensym "self") args (gensym "args") n (gensym "n") pos (gensym "pos")
+        kw (gensym "kw") nf (gensym "nf")
+        sentinel '(.-NTH_SENTINEL basilisp.lang.interfaces/IIndexed)]
     (list (vary-meta 'nth assoc :kwargs :collect) [self '& args]
           (list 'clojure.core/let
-                [kw (list 'clojure.core/last args)
-                 nf (list 'clojure.core/get kw :notfound
-                          '(.-NTH_SENTINEL basilisp.lang.interfaces/IIndexed))
-                 rest-sym (list 'clojure.core/let [args (list 'clojure.core/vec (list 'clojure.core/butlast args))]
-                                (list 'if (list 'clojure.core/identical? nf
-                                                '(.-NTH_SENTINEL basilisp.lang.interfaces/IIndexed))
-                                      args
-                                      (list 'clojure.core/conj args nf)))]
-                dispatch))))
+                [n (list 'clojure.core/count args)
+                 pos (list 'clojure.core/dec n)
+                 kw (list 'clojure.core/nth args pos)
+                 nf (list 'clojure.core/get kw :notfound sentinel)]
+                (concat
+                 (list 'clojure.core/case
+                       (list 'if (list 'clojure.core/identical? nf sentinel) pos (list 'clojure.core/inc pos)))
+                 (mapcat (fn [{a :args body :body}]
+                           [(dec (count a))
+                            (list* 'clojure.core/let
+                                   (vec (concat [(first a) self]
+                                                (mapcat (fn [i s] [s (list 'if (list 'clojure.core/< i pos)
+                                                                           (list 'clojure.core/nth args i)
+                                                                           nf)])
+                                                        (range) (rest a))))
+                                   body)])
+                         (sort-by (comp count :args) arities))
+                 [(list 'throw (list 'python/TypeError "nth: wrong number of arguments"))])))))
 
 (defn- lpy-fold
   "A basilisp method (name [self & xs]) taking any number of step-argument
@@ -875,24 +888,28 @@
                           (lpy-protocol-arity-fixups type-name translated))))})
 
 (defn host-type
-  "A plain type written with the JVM's names (host-deftype)."
+  "A plain type written with the JVM's names (host-deftype). Runs the
+   jvm-translate-protos pre-pass plain-type runs, so an IPrintWithWriter
+   section in the body (eve.rseq's RSeq, eve.map-entry's) is realized as
+   the type's print-method (print-forms) instead of being emitted as a
+   bare head basilisp cannot resolve (\"unable to resolve symbol
+   'IPrintWithWriter'\" at macroexpansion). JVM-named sections pass
+   through unchanged, as they did raw."
   [_env type-name fields parsed]
-  (let [translated (lpy-translate-protos type-name parsed)
+  (let [{:keys [impls print]} (v/jvm-translate-protos parsed)
+        translated (lpy-translate-protos type-name impls)
         fixups (lpy-protocol-arity-fixups type-name translated)
-        carriers (lpy-carrier-forms translated)]
-    (if (seq carriers)
+        carriers (lpy-carrier-forms translated)
+        prints (print-forms type-name print)]
+    (if (or (seq carriers) (seq fixups) (seq prints))
       `(do ~@carriers
            (clojure.core/deftype ~type-name ~(mapv lpy-field fields)
              ~@(lpy-impls->forms translated))
            ~@fixups
+           ~@prints
            ~type-name)
-      (if (seq fixups)
-        `(do (clojure.core/deftype ~type-name ~(mapv lpy-field fields)
-               ~@(lpy-impls->forms translated))
-             ~@fixups
-             ~type-name)
-        `(clojure.core/deftype ~type-name ~(mapv lpy-field fields)
-           ~@(lpy-impls->forms translated))))))
+      `(clojure.core/deftype ~type-name ~(mapv lpy-field fields)
+         ~@(lpy-impls->forms translated)))))
 
 (defn plain-type
   "A plain type (eve.deftype/deftype): also the fields a member's name takes

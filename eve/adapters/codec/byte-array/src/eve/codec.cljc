@@ -90,13 +90,13 @@
 (defn- read-u8  [^bytes b ^long i]
   (bit-and (aget b i) 0xFF))
 
-(defn- read-u32-le  ^long [^bytes b ^long i]
+(defn- read-u32-le  [^bytes b ^long i]
   (bit-or (bit-and (long (aget b i)) 0xFF)
           (bit-shift-left (bit-and (long (aget b (+ i 1))) 0xFF) 8)
           (bit-shift-left (bit-and (long (aget b (+ i 2))) 0xFF) 16)
           (bit-shift-left (bit-and (long (aget b (+ i 3))) 0xFF) 24)))
 
-(defn- read-i32-le  ^long [^bytes b ^long i]
+(defn- read-i32-le  [^bytes b ^long i]
   (let [u (read-u32-le b i)]
     (if (>= u 0x80000000)
       (- u 0x100000000)
@@ -321,7 +321,7 @@
                   (recur (+ pos 4 elen) (inc i) (conj! v elem))))))
 
           ;; Any other tag — try the registered JVM type constructors
-          ;; (eve-deftype type-ids, e.g. Dataset, register here).
+          ;; (deftype type-ids, e.g. Dataset, register here).
           (let [ctor (ser/get-type-constructor tag)]
             (if ctor
               (ctor sio (read-i32-le b 3))
@@ -674,8 +674,14 @@
    before calling this function with collection values.
    Takes an explicit sio — no ambient context."
   ([sio v]
-  (let [writers @ser/coll-writers]
+  (let [writers @ser/coll-writers
+        flat-bs (when-let [embed @ser/flat-embed-fn] (embed sio v))]
     (cond
+      ;; A value carrying its own slab form (a flat heap
+      ;; handle, eve.flat): embedded as that form, never
+      ;; walked into plain blocks.
+      (some? flat-bs) flat-bs
+
       (or (nil? v) (boolean? v) (integer? v) (float? v) (string? v)
           (keyword? v) (symbol? v) (enc/host-char? v)
           (uuid? v) (enc/date? v) (enc/ratio? v) (enc/bigdec? v))

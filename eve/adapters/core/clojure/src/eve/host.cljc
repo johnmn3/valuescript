@@ -39,7 +39,12 @@
    the seat's core has one, a js/Uint8Array over the same values
    where it does not. Readers go through host aget + masking
    (hamt_util's ubyte), so the two representations are
-   indistinguishable to every caller."
+   indistinguishable to every caller. On let-go neither the :clj nor
+   the :cljs arm is read (its reader feature is :lg), so it carries
+   its own arm: without it the body reads empty, const-bytes returns
+   nil there, and everything built on it — hamt-util's xxh3 secret,
+   eve.codec's BYTES-NIL/TRUE/FALSE and small-int cache — is nil
+   with it (measured on :lg, eve-letgo jobs 47/48)."
   [values]
   ;; :default, not :clj — ClojureCLR's reader takes :cljr and basilisp's
   ;; :lpy, so a :clj/:cljs-only body read as EMPTY there and returned nil:
@@ -49,6 +54,7 @@
   ;; alength in value->scalar-block!; basilisp: TypeError len(None)) —
   ;; fix-for-release F4, ants d8-m6 cljr and lpy members, 2026-11-09.
   #?(:cljs    (js/Uint8Array. (clojure.core/into-array values))
+     :lg      (clojure.core/byte-array values)
      :default (clojure.core/byte-array values)))
 
 #?(:cljs

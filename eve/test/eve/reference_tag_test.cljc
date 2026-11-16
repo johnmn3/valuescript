@@ -100,7 +100,11 @@
 
 ;; Java object arrays are not Eve typed arrays. Query tuples and transaction
 ;; inputs may contain them; do not route them to the primitive-array writer.
-#?(:bb
+;; jank: no Java object arrays -- and its completion reads .cljc with
+;; #{:jank :clj} (first matching branch), so without its own arm jank read
+;; the :clj deftest and died at load on the unresolved `String`
+#?(:jank nil
+   :bb
    (deftest object-arrays-remain-references
      (doseq [v [(to-array [1 "two" nil]) (into-array String ["one" "two"])]]
        (is (identical? v (round-trip v)))

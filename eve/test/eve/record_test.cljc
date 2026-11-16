@@ -5,11 +5,14 @@
             #?(:cljs [cljs.reader :as reader] :default [clojure.edn :as reader])
             [eve.host :refer [swap!]]
             [eve.record :as r #?@(:cljs [:refer-macros [defrecord]] :default [:refer [defrecord]])]
-            [eve.deftype #?@(:cljs [:refer-macros [eve-deftype]] :default [:refer [eve-deftype]])]
+            [eve.deftype :as edt]
             [eve.core :as e]
             [eve.atom :as a]
             [eve.deftype-proto.alloc :as alloc]
             [eve.deftype-proto.data :as d]
+            ;; nbb cannot load eve.flat (chunk.cljc uses js*), and basilisp has no flat
+            ;; layer (chunk.cljc has no :lpy Buf/IBuf), so those hosts skip it.
+            #?@(:org.babashka/nbb [] :lpy [] :default [[eve.flat.chunk :as chunk]])
             [eve.deftype-proto.serialize :as ser]
             [eve.slab-io :as slab]
             [eve.map :as em]
@@ -137,7 +140,12 @@
       (is (r/record? p))
       (is (= "eve.record-test/Point" (r/type-key p)))
       (is (= {:items [1 2]} (field p :x)))
-      (is (satisfies? d/IEveRoot (field p :extra)))
+      ;; Delivery law: deref delivers the flat form, so the field value is a
+      ;; flat handle (eve.flat.chunk/IFlatHandle), not a slab root (IEveRoot).
+      ;; nbb has no flat layer (see the ns form), so there it stays a slab root.
+      #?(:org.babashka/nbb (is (satisfies? d/IEveRoot (field p :extra)))
+         :lpy (is (satisfies? d/IEveRoot (field p :extra)))
+         :default (is (satisfies? chunk/IFlatHandle (field p :extra))))
       (is (= #{3 4} (d/eve->clj (field p :extra))))
       (is (true? (e/get (e/meta p) :saved)))
       (let [started (proc/now-ms)]
@@ -157,7 +165,7 @@
                         (ex-message error)))]
       (is (and message (str/includes? message "functions can't be stored in Eve memory; pass them as call arguments"))))))
 
-(eve-deftype Gem [^:int32 x])
+(edt/deftype Gem [^:int32 x])
 (defrecord Bag [v])
 
 (deftest portable-field-values

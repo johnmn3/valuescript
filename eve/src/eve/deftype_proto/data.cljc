@@ -521,6 +521,14 @@
 (defprotocol ISabpType
   (-sabp-type-key [this]))
 
+(defn type-key-of
+  "The type key of an eve-deftype value, as a string — its persistent
+   form and its flat sister carry the same key (both implement
+   ISabpType) — or nil when x is not an eve-deftype value at all."
+  [x]
+  (when (satisfies? ISabpType x)
+    (-sabp-type-key x)))
+
 (defprotocol IsEve
   "Marker protocol for EVE types. Used by serialization to detect
    EVE objects without walking into their internals."
@@ -591,10 +599,13 @@
 
 ;; *domain-sio* is the slab domain a constructor allocates in while a swap!'s
 ;; f runs: the attempt's logging sio over the atom's domain (bound by
-;; eve.atom/swap-attempt!). Outside a swap it is nil and constructors THROW
-;; (construction law, 2026-11-11) — see eve.deftype-proto.alloc/current-sio.
-;; Users of deftype, eve-array, dataset, tensor and the collections never
-;; pass an sio; they construct inside a swap! or an explicit domain context.
+;; eve.atom/swap-attempt!). Outside a swap it is nil: eve-deftype, dataset
+;; and eve-array constructors then take the FLAT path and produce the type's
+;; flat variant (Nov 14 2026 — the construction law's no-domain throw,
+;; 2026-11-11, survives only for direct alloc/current-sio callers with no
+;; flat form). Users of deftype, eve-array, dataset, tensor and the
+;; collections never pass an sio; they construct inside a swap!, in an
+;; explicit domain context, or — outside both — as flat values.
 (def ^:dynamic *domain-sio* nil)
 
 ;;=============================================================================

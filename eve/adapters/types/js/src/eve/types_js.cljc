@@ -543,6 +543,16 @@
                      fields)]
     `(cljs.core/deftype ~type-name ~fields ~@(v/impls->forms impls))))
 
+(defn flat-type
+  "An eve-deftype's generated static sister on ClojureScript: not
+   realized at this pin (lane H5 is JVM-first; the ClojureScript image
+   is H4's). The expansion still registers the type's sister layout
+   (eve.flat.sister/register-sister! with no factory), so its packed
+   values read as records by their layout, and a later realization has
+   the registrations to build on. Answers nil: no forms."
+  [_ctx]
+  nil)
+
 (defn extend-eve-type
   "eve-extend-type on ClojureScript."
   [{:keys [type-name fields field-map parsed-protos has-volatile?]}]

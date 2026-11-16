@@ -1,5 +1,5 @@
 (ns eve.portable-type-fixture
   (:refer-clojure :exclude [deftype])
-  (:require [eve.deftype :refer [deftype]]))
-(deftype Variable [value])
-(deftype Constant [value])
+  (:require [eve.deftype-proto.macros :refer [host-deftype]]))
+(host-deftype Variable [value])
+(host-deftype Constant [value])

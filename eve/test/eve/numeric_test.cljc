@@ -5,6 +5,7 @@
    and is exercised lightly here. Source contains no 123N / 1/3 / 1.5M
    literals so the file loads on cljs / nbb."
   (:require [clojure.test :refer [deftest is testing]]
+            [eve.deftype.registry]
             [eve.numeric :as n]))
 
 (defn- N [s] (n/bigint s))
@@ -100,14 +101,13 @@
     (is (= 4 (n/scale (n/read-edn "#eve/M \"1.2300\""))))
     (is (n/equiv (n/read-edn "{:k #eve/ratio \"1/2\"}") {:k (R 1 2)})))
   (testing "tag readers live on eve.deftype.registry, not a parallel table"
-    (require 'eve.deftype.registry)
     (n/install!)
     (let [dr (eve.deftype.registry/data-readers)
           entry (eve.deftype.registry/lookup-type "eve.numeric/bigdec")]
       (is (fn? (get dr 'eve/N)))
       (is (fn? (get dr 'eve/ratio)))
       (is (fn? (get dr 'eve/M)))
-      (is (fn? (get dr 'eve.numeric/n)))
+      (is (fn? (get dr 'eve/n)))
       (is (= 'eve/M (get-in entry [:type-io :tag])))
       (is (= :custom (get-in entry [:type-io :print :mode]))))))
 

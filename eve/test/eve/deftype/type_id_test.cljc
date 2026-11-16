@@ -11,7 +11,7 @@
             [eve.deftype-proto.alloc :as alloc]
             [eve.deftype-proto.data :as d]
    [eve.host :refer [swap!]]
-   [eve.deftype #?@(:cljs [:refer-macros [eve-deftype]] :default [:refer [eve-deftype]])]
+   [eve.deftype :as edt]
    #?(:cljs [cljs.test :refer-macros [deftest testing is use-fixtures]]
       :default [clojure.test :refer [deftest testing is use-fixtures]])
    [eve.atom :as atom]
@@ -38,11 +38,11 @@
 (defprotocol IFruit
   (fruit [this]))
 
-(eve-deftype Apple [^:int32 n label]
+(edt/deftype Apple [^:int32 n label]
              IFruit
              (fruit [_] [:apple n label]))
 
-(eve-deftype Peach [^:int32 n label]
+(edt/deftype Peach [^:int32 n label]
              IFruit
              (fruit [_] [:peach n label]))
 

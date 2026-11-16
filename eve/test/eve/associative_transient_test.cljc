@@ -1,7 +1,8 @@
 (ns eve.associative-transient-test
   (:refer-clojure :exclude [deftype])
   (:require #?(:cljs [cljs.test :refer-macros [deftest is testing use-fixtures]] :default [clojure.test :refer [deftest is testing use-fixtures]])
-            [eve.deftype #?@(:cljs [:refer-macros [deftype eve-deftype]] :default [:refer [deftype eve-deftype]])]
+            [eve.deftype :as edt]
+            [eve.deftype-proto.macros :refer [host-deftype]]
             [eve.core :as ec]
             [eve.map :as emap]
             [eve.deftype-proto.alloc :as alloc]
@@ -9,7 +10,7 @@
 (declare ->DualCollection)
 
 ;; DataScript DB analogue: one type has both persistent and transient behavior.
-(deftype DualCollection [m]
+(host-deftype DualCollection [m]
   clojure.lang.Counted
   clojure.lang.Seqable
   (seq [_] (seq m))
@@ -53,7 +54,7 @@
 ;; transient groups on the slab path too — on clojerl that means the
 ;; expansion emits clojerl.IAssociative, with no extend-type patch.
 (declare ->SlabDual)
-(eve-deftype SlabDual [m]
+(edt/deftype SlabDual [m]
   clojure.lang.Seqable
   (seq [_] (ec/seq m))
   clojure.lang.ILookup

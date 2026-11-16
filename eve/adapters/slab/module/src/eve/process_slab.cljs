@@ -17,9 +17,9 @@
                      unsigned-bit-shift-right long double locking bytes shorts ints floats
                      doubles objects defdelay]]
    [eve.deftype-proto.alloc :as alloc
-    :refer [ISlabIO ISlabRegion NIL_OFFSET OVERFLOW_CLASS_IDX
+    :refer [ISlabIO ISlabRegion ISlabRunAlloc NIL_OFFSET OVERFLOW_CLASS_IDX
             decode-block-idx decode-class-idx encode-slab-offset
-            -sio-alloc! -sio-cas-i32! -sio-copy-block! -sio-free! -sio-mem-region
+            -sio-alloc! -sio-alloc-run! -sio-cas-i32! -sio-copy-block! -sio-free! -sio-mem-region
             -sio-read-bytes -sio-read-i32 -sio-read-u16 -sio-read-u8
             -sio-write-bytes! -sio-write-i32! -sio-write-u16! -sio-write-u8!]]
    [eve.deftype-proto.coalesc :as coalesc]
@@ -573,6 +573,86 @@
                        (grow-slab! class-idx))
               (recur (inc attempts)))))))))
 
+(defn- batch-alloc-run-once
+  "Single pass: claim a run of exactly n consecutive free blocks of
+   class-idx, or claim nothing. Returns the first block's slab-qualified
+   offset, or nil. This is the run claim (alloc/ISlabRunAlloc) built from
+   batch-alloc's machinery — the cursor scan, bitmap-find-free,
+   bitmap-alloc-cas!, and the one-shot cursor/free-count bookkeeping of
+   batch-alloc-once. A candidate run is verified free bit by bit (the
+   next free bit after each claimed position must be the next position);
+   a CAS lost mid-claim frees the claimed prefix before the scan moves
+   on, so a failed claim leaves the bitmap exactly as it found it."
+  [class-idx n]
+  (let [bm-offset  (aget slab-bitmap-offsets class-idx)
+        total-bits (aget slab-total-blocks class-idx)
+        inst       (wasm/get-slab-instance class-idx)
+        region     (:region inst)
+        cursor     (mem/load-i32 region d/SLAB_HDR_ALLOC_CURSOR)]
+    (when (<= n total-bits)
+      (loop [start-bit cursor wrapped? false]
+        (let [cand (wasm/bitmap-find-free class-idx bm-offset total-bits start-bit)]
+          (cond
+            ;; no free bit at or after start-bit: wrap once, then give up
+            (== cand -1)
+            (when (and (not wrapped?) (pos? cursor))
+              (recur 0 true))
+
+            ;; the run would run past the class: no run starts here or later
+            (> (+ cand n) total-bits)
+            (when (and (not wrapped?) (pos? cursor))
+              (recur 0 true))
+
+            :else
+            (let [run-end (+ cand n)
+                  ;; the whole run free? the next free bit after each
+                  ;; position of the run must be that next position
+                  free-run? (loop [k (inc cand)]
+                              (if (== k run-end)
+                                true
+                                (let [f (wasm/bitmap-find-free class-idx bm-offset total-bits k)]
+                                  (if (== f k)
+                                    (recur (inc k))
+                                    false))))
+                  next-start (wasm/bitmap-find-free class-idx bm-offset total-bits (inc cand))]
+              (if-not free-run?
+                ;; no run at cand; resume after the first gap (next-start
+                ;; is the first free bit past cand, -1 when none is left)
+                (cond (not= next-start -1) (recur next-start wrapped?)
+                      (and (not wrapped?) (pos? cursor)) (recur 0 true)
+                      :else nil)
+                ;; claim it, one CAS per bit; a lost CAS rolls the
+                ;; claimed prefix back and the scan resumes past it
+                (let [claimed (loop [k cand]
+                                (cond (== k run-end) run-end
+                                      (wasm/bitmap-alloc-cas! class-idx bm-offset k) (recur (inc k))
+                                      :else k))]
+                  (if (== claimed run-end)
+                    (do (mem/store-i32! region d/SLAB_HDR_ALLOC_CURSOR
+                                        (mod run-end total-bits))
+                        (mem/sub-i32! region d/SLAB_HDR_FREE_COUNT n)
+                        (encode-slab-offset class-idx cand))
+                    (do (dotimes [i (- claimed cand)]
+                          (wasm/bitmap-free! class-idx bm-offset (+ cand i)))
+                        (let [f (wasm/bitmap-find-free class-idx bm-offset total-bits (inc claimed))]
+                          (cond (not= f -1) (recur f wrapped?)
+                                (and (not wrapped?) (pos? cursor)) (recur 0 true)
+                                :else nil)))))))))))))
+
+(defn batch-alloc-run
+  "The run claim over the module slab: the slab-qualified offset of the
+   first of n consecutive blocks of class-idx, or nil when no free run
+   of n exists (nothing claimed). Grows the class and retries, as
+   batch-alloc does — a grown class's new territory is one free run."
+  [class-idx n]
+  (loop [attempts 0]
+    (let [first (batch-alloc-run-once class-idx n)]
+      (if (some? first)
+        first
+        (when (and (< attempts 20)
+                   (grow-slab! class-idx))
+          (recur (inc attempts)))))))
+
 ;; -----------------------------------------------------------------------
 ;; DataView-based Data Access  (CLJS hot path)
 ;; -----------------------------------------------------------------------
@@ -859,7 +939,9 @@
   (-sio-mem-region [_ slab-offset field-off]
     (when (some? domain-ks)
       (throw (js/Error. "eve: an encrypted domain's blocks are read through its slab I/O, never as a region")))
-    (resolve-slab-mem-region slab-offset field-off)))
+    (resolve-slab-mem-region slab-offset field-off))
+  ISlabRunAlloc
+  (-sio-alloc-run! [_ class-idx n] (batch-alloc-run class-idx n)))
 
 ;; The one module-slab token. CljsSlabIO is stateless (it reads the
 ;; module-level slab state), so one instance serves every caller.
@@ -1325,6 +1407,16 @@
   "The mmap domain at base-path as the module slabs: the slab files (created
    or opened), the module's own slabs saved first."
   [base-path {:keys [create? capacities] :or {capacities {}}}]
+  ;; The module slabs must exist before they are saved and replaced: the
+  ;; lazy init (ensure-init!, fired by the first allocation) re-registers
+  ;; SAB instances and layout caches unconditionally, so a domain bound
+  ;; before it has run is silently unbound by the first allocation inside
+  ;; the domain — its atoms then live in the process SABs while the atom
+  ;; table and journal record their ptrs as the domain's, and the slab
+  ;; files stay virgin (a fresh opener reads header tag 0). Running the
+  ;; init first makes the saved state the real SAB state and leaves no
+  ;; deferred init to fire under a live binding.
+  (ensure-init!)
   (save-module-slabs!)
   ;; plain until its key ring installs a keystream (eve.keyring)
   (set! domain-ks nil)

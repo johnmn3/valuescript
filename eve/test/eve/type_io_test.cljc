@@ -5,8 +5,8 @@
             [eve.deftype-proto.alloc :as alloc]
             [eve.deftype-proto.data :as d]
             #?(:cljs [cljs.reader :as edn] :default [clojure.edn :as edn])
-            [eve.deftype #?@(:cljs [:refer-macros [deftype eve-deftype]]
-                             :default [:refer [deftype eve-deftype]])]
+            [eve.deftype :as edt]
+            [eve.deftype-proto.macros :refer [host-deftype]]
             [eve.type-readers :as readers]
             [eve.deftype.registry :as registry]
             [eve.deftype.registry :as registry]
@@ -29,27 +29,27 @@
 
 (use-fixtures :each in-a-domain-of-its-own)
 
-(deftype Point [x y])
-(deftype LegacyPoint [x] {:tag example.LegacyPoint})
-(eve-deftype SharedPoint [^:int32 x y])
+(host-deftype Point [x y])
+(host-deftype LegacyPoint [x] {:tag example.LegacyPoint})
+(edt/deftype SharedPoint [^:int32 x y])
 ;; A declared field projection must not be emitted a second time by the
 ;; default-printer machinery (on either plain or slab-backed types).
-(eve-deftype ProjectedPoint [^:int32 x]
+(edt/deftype ProjectedPoint [^:int32 x]
   readers/ITypeFields
   (-type-fields [_] {:x x}))
 (defprotocol IMove (move! [value]))
-(eve-deftype MovingPoint [^:mutable ^:int32 x]
+(edt/deftype MovingPoint [^:mutable ^:int32 x]
   IMove
   (move! [_] (set! x (inc x))))
 
-(deftype Custom [x]
+(host-deftype Custom [x]
   {:tag example/custom
    :print (fn [v w _] (enc/write! w (str "#example/custom " (pr-str (readers/-type-fields v)))))
    :read (fn [v] (->Custom (:x v)))}
   readers/ITypeFields
   (-type-fields [_] {:x x}))
 
-(deftype ProtocolPrint [x]
+(host-deftype ProtocolPrint [x]
   {:tag example/protocol
    :read (fn [v] (->ProtocolPrint v))}
   IPrintWithWriter
@@ -58,7 +58,7 @@
   readers/ITypeFields
   (-type-fields [_] {:x x}))
 
-(deftype TaggedMap [m]
+(host-deftype TaggedMap [m]
   {:tag example/map
    :read (fn [data] (->TaggedMap data))}
   clojure.lang.ILookup

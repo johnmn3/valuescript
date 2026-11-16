@@ -38,14 +38,27 @@
   (:require [clojure.string :as str]
             #?(:cljs [eve.encoding :as enc]
                :clje [eve.encoding :as enc]
+               :jank [eve.encoding :as enc]
                :lpy [eve.encoding :as enc])
             #?(:cljs [cljs.reader :as cljs-reader]
                :bb [clojure.edn :as edn]
                :lpy [clojure.edn :as edn]
                :default [clojure.edn :as edn]))
-  ;; cljs uses cljs.core/deftype: eve.deftype requires eve.codec, which
-  ;; requires eve.numeric — a cycle. clje still uses Eve's deftype.
-  #?(:clje (:require [eve.deftype :refer [deftype]]))
+  ;; cljs uses cljs.core/deftype: eve.deftype-proto.macros requires
+  ;; eve.deftype.registry, which requires eve.codec — and the JS codec
+  ;; (adapters/codec/js) requires eve.numeric, closing a load cycle.
+  ;; The byte-array codec (clje's) and the jank codec carry no
+  ;; eve.numeric edge, so clje and jank require host-deftype here
+  ;; (trunk-numerics consolidation, audit entry 6).
+  #?(:clje (:require [eve.deftype-proto.macros :refer [host-deftype]])
+     :jank (:require [eve.deftype-proto.macros :refer [host-deftype]]))
+  ;; jank: the completion's deftype emits eve.core/IComparable and
+  ;; IPrintWithWriter UNQUOTED into this namespace's analysis, so
+  ;; eve.core must be loaded before the deftype block below is
+  ;; analyzed. Production chains load it via the coll stack; this
+  ;; namespace's own require chain must too. No cycle: eve.core
+  ;; requires only eve.host + eve.encoding (encoding already above).
+  #?(:jank (:require [eve.core]))
   #?(:lpy (:import fractions decimal io basilisp.lang.obj)))
 
 ;; ---------------------------------------------------------------------------
@@ -59,14 +72,14 @@
   "Low 32 bits as a signed int."
   [x]
   #?(:cljs (bit-or x 0)
-     :default (let [u (bit-and (long x) 0xFFFFFFFF)]
+     :default (let [u (bit-and #?(:clje x :default (long x)) 0xFFFFFFFF)]
                 (if (>= u 0x80000000) (- u 0x100000000) u))))
 
 (defn- imul
   "Java Math.imul / unchecked-multiply-int: low 32 bits of a*b."
   [a b]
   #?(:cljs (js/Math.imul a b)
-     :default (i32 (* (long a) (long b)))))
+     :default (i32 (* #?(:clje a :default (long a)) #?(:clje b :default (long b))))))
 
 (defn- long-low32
   "Low 32 bits of a signed 64-bit integer. JS bit shifts mask the count
@@ -86,6 +99,7 @@
                  b (js/BigInt (if (or (number? x) (string? x)) x (str x)))
                  u (if (< b (js/BigInt 0)) (+ b (js/BigInt "18446744073709551616")) b)]
              (i32 (js/Number (/ u mod32))))
+     :clje (i32 (bit-shift-right (bit-and x 0xFFFFFFFFFFFFFFFF) 32))
      :default (i32 (unsigned-bit-shift-right (long x) 32))))
 
 (defn- ushr32
@@ -93,8 +107,8 @@
    64-bit; masking first matches ClojureScript and Murmur3."
   [x n]
   (let [n (bit-and n 31)
-        u (bit-and (long (i32 x)) 0xFFFFFFFF)]
-    (i32 (unsigned-bit-shift-right u n))))
+        u (bit-and #?(:clje (i32 x) :default (long (i32 x))) 0xFFFFFFFF)]
+    (i32 #?(:clje (bit-shift-right u n) :default (unsigned-bit-shift-right u n)))))
 
 (defn- shl32 [x n]
   (i32 (bit-shift-left (i32 x) (bit-and n 31))))
@@ -147,7 +161,7 @@
 (defn- digit-abs-cmp
   "Compare the decimal absolute values of two integer strings (optional sign)."
   [a b]
-  (let [norm (fn [s] (let [s (if (or (identical? (first s) \+) (identical? (first s) \-)) (subs s 1) s)
+  (let [norm (fn [s] (let [s (if (or (= (first s) \+) (= (first s) \-)) (subs s 1) s)
                            s (or (second (re-matches #"^0+(.*)$" s)) s)]
                        (if (= s "") "0" s)))
         a (norm (str a))
@@ -162,9 +176,9 @@
   "True when the integer decimal string s (optional sign) fits in a signed long."
   [s]
   (let [s (str s)
-        neg? (identical? (first s) \-)
-        t (cond (identical? (first s) \-) (subs s 1)
-                (identical? (first s) \+) (subs s 1)
+        neg? (= (first s) \-)
+        t (cond (= (first s) \-) (subs s 1)
+                (= (first s) \+) (subs s 1)
                 :else s)
         t (or (second (re-matches #"^0+(.*)$" t)) t)
         t (if (= t "") "0" t)]
@@ -174,14 +188,14 @@
 
 (defn- parse-long-str [s]
   #?(:cljs (js/parseInt s 10)
-     :default (let [t (if (and (pos? (count s)) (identical? (first s) \+)) (subs s 1) (str s))]
-                #?(:lpy (python/int t) :clje (read-string t) :default (Long/parseLong t)))))
+     :default (let [t (if (and (pos? (count s)) (= (first s) \+)) (subs s 1) (str s))]
+                #?(:lpy (python/int t) :clje (read-string t) :jank (read-string t) :cljr (Int64/Parse t) :default (Long/parseLong t)))))
 
 ;; ---------------------------------------------------------------------------
 ;; Host-specific exact integer (the value inside a bigint).
 ;; ---------------------------------------------------------------------------
 
-#?@(:cljs [
+#?(:cljs (do
      (def ^:private BI-0 (js/BigInt 0))
      (def ^:private BI-1 (js/BigInt 1))
      (def ^:private BI-10 (js/BigInt 10))
@@ -210,7 +224,7 @@
        (cond
          (bi? x) x
          (number? x) (js/BigInt (js/Math.trunc x))
-         (string? x) (js/BigInt (if (and (pos? (count x)) (identical? (first x) \+)) (subs x 1) x))
+         (string? x) (js/BigInt (if (and (pos? (count x)) (= (first x) \+)) (subs x 1) x))
          :else (js/BigInt (str x))))
      (defn- bi-str [a] (.toString a 10))
      (defn- bi-gcd [a b]
@@ -233,15 +247,18 @@
                (vec acc)
                (recur (bi-quot n BI-MOD32)
                       (cons (js/Number (bi-rem n BI-MOD32)) acc)))))))
-     ])
+     ))
 
 #?(:cljs nil
    :default
    (do
      (defn- bi-from-string [s]
-       (let [t (if (and (pos? (count s)) (identical? (first s) \+)) (subs s 1) s)]
+       (let [t (if (and (pos? (count s)) (= (first s) \+)) (subs s 1) s)]
          #?(:lpy (python/int t)
             :clje (if (re-matches #"[+-]?\d+" (str s))
+                    (read-string t)
+                    (throw (ex-info (str "not an integer: " s) {})))
+            :jank (if (re-matches #"[+-]?\d+" (str s))
                     (read-string t)
                     (throw (ex-info (str "not an integer: " s) {})))
             :cljr (BigInteger. (str t))
@@ -250,7 +267,12 @@
        (cond
          (integer? x) x
          (string? x) (bi-from-string x)
-         :else #?(:clj (cond
+         :else #?(:jank (cond
+                          (= "ratio" (type x))
+                          (throw (ex-info "ratio has no integer value" {:value x}))
+                          (number? x) (bi-from #?(:clje x :default (long x)))
+                          :else (bi-from (str x)))
+                  :clj (cond
                          (instance? clojure.lang.BigInt x)
                          (.toBigInteger ^clojure.lang.BigInt x)
                          (instance? java.math.BigInteger x) x
@@ -258,7 +280,7 @@
                          (.toBigIntegerExact ^java.math.BigDecimal x)
                          (instance? clojure.lang.Ratio x)
                          (throw (ex-info "ratio has no integer value" {:value x}))
-                         (number? x) (BigInteger/valueOf (long x))
+                         (number? x) (BigInteger/valueOf #?(:clje x :default (long x)))
                          :else (BigInteger. (str x)))
                   :default (bi-from (str x)))))
      (defn- bi-str [a] (str a))
@@ -268,18 +290,25 @@
      ;; basilisp's unprimed + - * are checked long ops (an exact token
      ;; past a long threw ArithmeticException: integer overflow); its
      ;; primed ops promote, exactly as on :clj.
-     (defn- bi-abs [a] (if (neg? a) #?(:clj (-' a) :lpy (-' a) :default (- a)) a))
-     (defn- bi-neg [a] #?(:clj (-' a) :lpy (-' a) :default (- a)))
-     (defn- bi+ [a b] #?(:clj (+' a b) :lpy (+' a b) :default (+ a b)))
-     (defn- bi- [a b] #?(:clj (-' a b) :lpy (-' a b) :default (- a b)))
-     (defn- bi* [a b] #?(:clj (*' a b) :lpy (*' a b) :default (* a b)))
+     (defn- bi-abs [a] (if (neg? a) #?(:clj (-' a) :lpy (-' a) :jank (-' a) :default (- a)) a))
+     (defn- bi-neg [a] #?(:clj (-' a) :lpy (-' a) :jank (-' a) :default (- a)))
+     (defn- bi+ [a b] #?(:clj (+' a b) :lpy (+' a b) :jank (+' a b) :default (+ a b)))
+     (defn- bi- [a b] #?(:clj (-' a b) :lpy (-' a b) :jank (-' a b) :default (- a b)))
+     (defn- bi* [a b] #?(:clj (*' a b) :lpy (*' a b) :jank (*' a b) :default (* a b)))
      ;; basilisp's quot/rem are long ops: an unscaled value past a long
      ;; threw ArithmeticException: integer overflow (numeric-tags
      ;; decimals-round-trip). Python's floordiv/mod floor; Clojure's
      ;; quot truncates toward zero — adjust by one when a nonzero
      ;; remainder's sign differs from the dividend's.
      (defn- bi-quot [a b]
-       #?(:lpy (let [q (operator/floordiv a b)
+       #?(:jank (let [r (rem a b)]
+                  ;; jank's quot converts the quotient through an i64
+                  ;; ((quot 2^128 97) answers Long/MIN, measured); its rem
+                  ;; is exact, and the completion's / is exact and returns
+                  ;; an integer when the division is exact, so divide the
+                  ;; exactly divisible a - rem.
+                  (if (zero? r) (/ a b) (/ (- a r) b)))
+          :lpy (let [q (operator/floordiv a b)
                      r (operator/mod a b)]
                  (if (or (zero? r) (= (neg? a) (neg? b))) q (+' q 1)))
           :default (quot a b)))
@@ -293,13 +322,20 @@
          (if (bi-zero? b) a (recur b (bi-rem a b)))))
      (defn- bi-in-long? [a]
        (in-long-range-str? (str a)))
-     (defn- bi-long [a] (long a))
+     (defn- bi-long [a] #?(:clje a :default (long a)))
      (defn- bi-pow10 [k]
-       #?(:clj (.pow (BigInteger/TEN) (int k))
+       #?(:jank (loop [i 0 p (bi-from 1)] (if (< i k) (recur (inc i) (bi* p (bi-from 10))) p))
+          :clj (.pow (BigInteger/TEN) (int k))
           :lpy (python/pow 10 k)
           :default (loop [i 0 p 1] (if (< i k) (recur (inc i) (#?(:clj *' :default *) p 10)) p))))
      (defn- bi-limbs32 [n]
-       #?(:clj
+       #?(:jank
+          (loop [v (bi-abs n) acc ()]
+            (if (bi-zero? v)
+              (vec acc)
+              (let [q (bi-quot v 4294967296) r (bi-rem v 4294967296)]
+                (recur q (cons #?(:clje r :default (long r)) acc)))))
+          :clj
           (let [v (.abs ^java.math.BigInteger (bi-from n))
                 ba (.toByteArray v)]
             ;; Java toByteArray is two's complement; for abs value the first byte
@@ -323,7 +359,7 @@
             (if (bi-zero? v)
               (vec acc)
               (let [q (bi-quot v 4294967296) r (bi-rem v 4294967296)]
-                (recur q (cons (long r) acc)))))))
+                (recur q (cons #?(:clje r :default (long r)) acc)))))))
      ))
 
 (defn- bigint-jhash-from-limbs
@@ -332,8 +368,8 @@
   (if (or (nil? mag) (zero? (count mag)) (and (= 1 (count mag)) (zero? (nth mag 0))))
     0
     (let [h (reduce (fn [h limb]
-                      (i32 (clojure.core/+ (long (imul 31 h))
-                                           (long (bit-and limb 0xFFFFFFFF)))))
+                      (i32 (clojure.core/+ #?(:clje (imul 31 h) :default (long (imul 31 h)))
+                                           #?(:clje (bit-and limb 0xFFFFFFFF) :default (long (bit-and limb 0xFFFFFFFF))))))
                     0
                     mag)]
       (imul h sign))))
@@ -347,20 +383,20 @@
   "Java BigDecimal.hashCode of unscaled (fits in long) at scale."
   [unscaled scale]
   (let [is-neg? #?(:cljs (< (js/BigInt (str unscaled)) (js/BigInt 0))
-                   :default (neg? (long unscaled)))
+                   :default (neg? #?(:clje unscaled :default (long unscaled))))
         abs-n #?(:cljs (let [b (js/BigInt (str unscaled))] (if is-neg? (- b) b))
-                 :default (let [c (long unscaled)] (if (neg? c) (- c) c)))
-        temp (i32 (clojure.core/+ (long (imul (long-high32 abs-n) 31))
+                 :default (let [c #?(:clje unscaled :default (long unscaled))] (if (neg? c) (- c) c)))
+        temp (i32 (clojure.core/+ #?(:clje (imul (long-high32 abs-n) 31) :default (long (imul (long-high32 abs-n) 31)))
                                   (long-low32 abs-n)))
         signed (if is-neg? (- temp) temp)]
-    (i32 (clojure.core/+ (long (imul 31 signed)) (long scale)))))
+    (i32 (clojure.core/+ #?(:clje (imul 31 signed) :default (long (imul 31 signed))) #?(:clje scale :default (long scale))))))
 
 (defn- bigdec-jhash [unscaled scale]
   (if (bi-zero? unscaled)
     0
     (if (bi-in-long? unscaled)
       (compact-bd-hash (bi-long unscaled) scale)
-      (i32 (clojure.core/+ (long (imul 31 (bigint-jhash unscaled))) (long scale))))))
+      (i32 (clojure.core/+ #?(:clje (imul 31 (bigint-jhash unscaled)) :default (long (imul 31 (bigint-jhash unscaled)))) #?(:clje scale :default (long scale)))))))
 
 
 ;; ---------------------------------------------------------------------------
@@ -374,6 +410,8 @@
 (defn- host-ratio? [v]
   #?(:clj (instance? clojure.lang.Ratio v)
      :lpy (instance? fractions/Fraction v)
+     ;; jank's (type x) is the completion's type-key string
+     :jank (= "ratio" (type v))
      :default false))
 
 (defn- host-decimal? [v]
@@ -384,6 +422,8 @@
 (defn- host-bigint? [v]
   #?(:clj (or (instance? clojure.lang.BigInt v)
               (instance? java.math.BigInteger v))
+     ;; jank's (type x) is the completion's type-key string
+     :jank (= "big_integer" (type v))
      :default false))
 
 ;; ---------------------------------------------------------------------------
@@ -404,7 +444,7 @@
   (str "#" tag " " (pr-str (str payload))))
 
 
-#?@(:cljs [
+#?(:cljs (do
      (deftype EveBigInt [n]
        IEquiv
        (-equiv [_ other]
@@ -473,34 +513,131 @@
        (-pr-writer [_ w _opts] (enc/write! w (tagged-form "eve/M" (decimal-layout unscaled scale))))
        Object
        (toString [_] (decimal-layout unscaled scale)))
-     ])
+     ))
 
-#?(:clje
+;; ---------------------------------------------------------------------------
+;; EveRatio / EveBigDec — ONE definition per type (trunk consolidation,
+;; audit entry 6; the per-family forks that stood here and in the :jank
+;; block below are deleted). Every host whose number tower lacks ratio /
+;; decimal gets the same CLJ-API body through host-deftype; each family's
+;; adapter realizes the names: beam's clje-translate-protos pools
+;; hasheq/equals/toString, and beam host-type (since the trunk-numerics
+;; realization fix in adapters/types/beam) extracts the IPrintWithWriter
+;; section to print-method/print-dup defmethods — the defmethods Fan-4
+;; hand-wrote beside the old :clje fork are now generated from the
+;; section, identically worded. Jank's jank-translate-protos renames the
+;; sections onto eve.core's protocols (IComparable and IPrintWithWriter
+;; are in its eve-core-protocols set; java.lang.Comparable reaches it
+;; through the proto_map forward entry added with this consolidation).
+;; The gate: :jank is armed first because jank's reader features include
+;; :clj, so an unarmed :clj skip would catch it; :cljs/:clj/:lpy skip —
+;; cljs keeps its fork above (it cannot require eve.deftype-proto.macros:
+;; the JS codec closes a load cycle through eve.deftype.registry), the
+;; JVM family and basilisp use their host types; :clje and any other
+;; wrapping host take :default. The :jank and :default texts are
+;; byte-identical — reader conditionals have no OR; the :jank arm exists
+;; only to beat the :clj skip.
+;; D1 (audit census): the old clje fork had no compare. The unified body
+;; carries java.lang.Comparable (the cljs/jank forks' compare bodies,
+;; verbatim) — whether clojerl resolves that section is probe question
+;; Q-CLJE-COMPARABLE (dev/trunk-numerics/clje-probe/); if it cannot,
+;; compare is a beam host gap, not drift, and the section moves to a
+;; jank-only extend. Cljs print/equiv/hash formulas are unchanged; the
+;; cljs fork's js/Error throw in compare becomes ex-info (an ex-info IS
+;; a js/Error on cljs, so js/Error catches still catch it).
+;; ---------------------------------------------------------------------------
+#?(:jank
    (do
-     (deftype EveRatio [num den]
+     (host-deftype EveRatio [num den]
        clojure.lang.IHashEq
        (hasheq [_] (i32 (bit-xor (bigint-jhash num) (bigint-jhash den))))
+       java.lang.Comparable
+       (compareTo [_ other]
+         (if (instance? EveRatio other)
+           (bi-cmp (bi* num (.-num other)) (bi* (.-num other) den))
+           (throw (ex-info (str "Cannot compare ratio to " (pr-str other)) {:value other}))))
+       IPrintWithWriter
+       (-pr-writer [_ w _opts] (enc/write! w (tagged-form "eve/ratio" (str (bi-str num) "/" (bi-str den)))))
        java.lang.Object
        (equals [_ other]
          (and (instance? EveRatio other)
-              (= num (.-num other))
-              (= den (.-den other))))
-       (toString [_] (str num "/" den))
-       IPrintWithWriter
-       (-pr-writer [_ w _opts] (enc/write! w (tagged-form "eve/ratio" (str num "/" den)))))
-     (deftype EveBigDec [unscaled scale]
+              (bi= num (.-num other))
+              (bi= den (.-den other))))
+       (toString [_] (str (bi-str num) "/" (bi-str den))))
+     (host-deftype EveBigDec [unscaled scale]
        clojure.lang.IHashEq
        (hasheq [_] (let [[u s] (canonical-unscaled-scale unscaled scale)] (bigdec-jhash u s)))
+       java.lang.Comparable
+       (compareTo [_ other]
+         (if (instance? EveBigDec other)
+           (let [s (max scale (.-scale other))
+                 au (bi* unscaled (bi-pow10 (- s scale)))
+                 bu (bi* (.-unscaled other) (bi-pow10 (- s (.-scale other))))]
+             (bi-cmp au bu))
+           (throw (ex-info (str "Cannot compare decimal to " (pr-str other)) {:value other}))))
+       IPrintWithWriter
+       (-pr-writer [_ w _opts] (enc/write! w (tagged-form "eve/M" (decimal-layout unscaled scale))))
        java.lang.Object
        (equals [_ other]
          (if (instance? EveBigDec other)
            (let [a (canonical-unscaled-scale unscaled scale)
                  b (canonical-unscaled-scale (.-unscaled other) (.-scale other))]
-             (and (= (nth a 0) (nth b 0)) (= (nth a 1) (nth b 1))))
+             (and (bi= (nth a 0) (nth b 0)) (= (nth a 1) (nth b 1))))
            false))
-       (toString [_] (decimal-layout unscaled scale))
+       (toString [_] (decimal-layout unscaled scale))))
+   :cljs (do)
+   :clj (do)
+   :lpy (do)
+   :default
+   (do
+     (host-deftype EveRatio [num den]
+       clojure.lang.IHashEq
+       (hasheq [_] (i32 (bit-xor (bigint-jhash num) (bigint-jhash den))))
+       java.lang.Comparable
+       (compareTo [_ other]
+         (if (instance? EveRatio other)
+           (bi-cmp (bi* num (.-num other)) (bi* (.-num other) den))
+           (throw (ex-info (str "Cannot compare ratio to " (pr-str other)) {:value other}))))
        IPrintWithWriter
-       (-pr-writer [_ w _opts] (enc/write! w (tagged-form "eve/M" (decimal-layout unscaled scale)))))))
+       (-pr-writer [_ w _opts] (enc/write! w (tagged-form "eve/ratio" (str (bi-str num) "/" (bi-str den)))))
+       java.lang.Object
+       (equals [_ other]
+         (and (instance? EveRatio other)
+              (bi= num (.-num other))
+              (bi= den (.-den other))))
+       (toString [_] (str (bi-str num) "/" (bi-str den))))
+     (host-deftype EveBigDec [unscaled scale]
+       clojure.lang.IHashEq
+       (hasheq [_] (let [[u s] (canonical-unscaled-scale unscaled scale)] (bigdec-jhash u s)))
+       java.lang.Comparable
+       (compareTo [_ other]
+         (if (instance? EveBigDec other)
+           (let [s (max scale (.-scale other))
+                 au (bi* unscaled (bi-pow10 (- s scale)))
+                 bu (bi* (.-unscaled other) (bi-pow10 (- s (.-scale other))))]
+             (bi-cmp au bu))
+           (throw (ex-info (str "Cannot compare decimal to " (pr-str other)) {:value other}))))
+       IPrintWithWriter
+       (-pr-writer [_ w _opts] (enc/write! w (tagged-form "eve/M" (decimal-layout unscaled scale))))
+       java.lang.Object
+       (equals [_ other]
+         (if (instance? EveBigDec other)
+           (let [a (canonical-unscaled-scale unscaled scale)
+                 b (canonical-unscaled-scale (.-unscaled other) (.-scale other))]
+             (and (bi= (nth a 0) (nth b 0)) (= (nth a 1) (nth b 1))))
+           false))
+       (toString [_] (decimal-layout unscaled scale)))))
+
+;; jank: the bigint value is the host cpp_int (big_integer); Ratio and
+;; BigDecimal are the Eve types — now defined ONCE in the unified
+;; host-deftype block above (jank-translate-protos renames its CLJ-API
+;; sections onto eve.core's protocols; an Object group's equals/hashCode
+;; reach = and hash through the seat's equality hooks, as they did when
+;; this block spelled them in the completion's own vocabulary). Host
+;; ratio values (from the completion's /) are recognised by host-ratio?
+;; and unwrapped by numerator/denominator; a host big_decimal is NOT an
+;; Eve decimal (the completion's clj-bigdecimal? is false by Eve's
+;; stance).
 
 #?(:lpy
    (deftype EveBigInt [n]
@@ -524,18 +661,21 @@
 (defn- eve-ratio-type? [x]
   #?(:cljs (instance? EveRatio x)
      :clje (instance? EveRatio x)
+     :jank (instance? EveRatio x)
      :default false))
 
 (defn- eve-bigdec-type? [x]
   #?(:cljs (instance? EveBigDec x)
      :clje (instance? EveBigDec x)
+     :jank (instance? EveBigDec x)
      :default false))
 
 (defn- unwrap-bi [x]
   (cond
     (eve-bigint-type? x) #?(:cljs (.-n x) :lpy (.-n x) :clje (.-n x) :default x)
     (js-bigint? x) x
-    (host-bigint? x) #?(:clj (if (instance? clojure.lang.BigInt x)
+    (host-bigint? x) #?(:jank x
+                        :clj (if (instance? clojure.lang.BigInt x)
                                (or (.-bipart ^clojure.lang.BigInt x)
                                    (BigInteger/valueOf (.-lpart ^clojure.lang.BigInt x)))
                                x)
@@ -605,6 +745,7 @@
 (defn- wrap-bigint [n]
   #?(:cljs (EveBigInt. (if (bi? n) n (bi-from n)))
      :clj (clojure.core/bigint n)
+     :jank (clojure.core/bigint n)
      :lpy (if (instance? EveBigInt n) n (EveBigInt. (bi-from n)))
      :default n))
 
@@ -620,7 +761,14 @@
                    :default x)
     (string? x) (wrap-bigint (bi-from x))
     (decimal? x)
-    (wrap-bigint #?(:clj (.toBigIntegerExact ^java.math.BigDecimal x)
+    (wrap-bigint #?(:jank (let [u (.-unscaled x) s (.-scale x)]
+                            (if (zero? s) u
+                              (if (pos? s)
+                                (let [q (bi-quot u (bi-pow10 s)) r (bi-rem u (bi-pow10 s))]
+                                  (if (bi-zero? r) q
+                                    (throw (ex-info "Nonintegral decimal has no bigint value" {:value x}))))
+                                (bi* u (bi-pow10 (- s))))))
+                    :clj (.toBigIntegerExact ^java.math.BigDecimal x)
                     :cljs (let [u (.-unscaled x) s (.-scale x)]
                             (if (zero? s) u
                               (if (pos? s)
@@ -656,6 +804,11 @@
          :lpy (fractions/Fraction n d)
          :cljs (EveRatio. n d)
          :clje (EveRatio. n d)
+         ;; ClojureCLR, like the JVM, has host ratios: this namespace
+         ;; defines no EveRatio deftype for it (the deftype blocks above
+         ;; are only for hosts whose number tower lacks the type), so
+         ;; cljr takes the :clj arm's host construction.
+         :cljr (/ (clojure.core/bigint n) (clojure.core/bigint d))
          :default (EveRatio. n d)))))
 
 (defn ratio
@@ -672,7 +825,7 @@
   ([x]
    (cond
      (decimal? x) x
-     (string? x) (let [tok (if (and (pos? (count x)) (identical? (last x) \M)) (subs x 0 (dec (count x))) x)]
+     (string? x) (let [tok (if (and (pos? (count x)) (= (last x) \M)) (subs x 0 (dec (count x))) x)]
                    (read-bigdec-significand tok))
      (ratio? x) (divide (bigdec (numerator x)) (bigdec (denominator x)))
      (or (bigint? x) (integer? x) (js-bigint? x))
@@ -682,7 +835,14 @@
   ([unscaled scale]
    (make-bigdec (unwrap-bi unscaled) (int scale))))
 
-#?(:clj
+#?(:jank (defn- bi->biginteger
+           ":clj-only (its sole caller is make-bigdec's :clj arm). This
+            stub arm exists because a reader conditional that selects a
+            literal nil truncates jank's module loading at that form —
+            every later form in the file would never load (jank-equiv)."
+           [x]
+           (throw (ex-info "eve.numeric/bi->biginteger is :clj-only" {:x x})))
+   :clj
    (defn- bi->biginteger
      "unscaled as a java.math.BigInteger, whatever host integer reaches
       make-bigdec (a clojure.lang.BigInt from unscaled-value / +' sums —
@@ -693,17 +853,21 @@
        (instance? java.math.BigInteger x) x
        (instance? clojure.lang.BigInt x) (.toBigInteger ^clojure.lang.BigInt x)
        (instance? java.math.BigDecimal x) (.toBigIntegerExact ^java.math.BigDecimal x)
-       (number? x) (java.math.BigInteger/valueOf (long x))
+       (number? x) (java.math.BigInteger/valueOf #?(:clje x :default (long x)))
        :else (java.math.BigInteger. (str x)))))
 
 (defn- make-bigdec [unscaled scale]
   ;; The (BigInteger, scale) ctor, not movePointLeft: the scale IS the
   ;; value's (1E+2M is unscaled 1 at scale -2), and movePointLeft
   ;; normalizes a negative scale away (1E+2 came back as 100).
-  #?(:clj (java.math.BigDecimal. (bi->biginteger unscaled) (int scale))
+  #?(:jank (EveBigDec. unscaled (int scale))
+     :clj (java.math.BigDecimal. (bi->biginteger unscaled) (int scale))
      :lpy (decimal/Decimal (str unscaled "E" (- scale)))
      :cljs (EveBigDec. (bi-from unscaled) (int scale))
      :clje (EveBigDec. unscaled (int scale))
+     ;; ClojureCLR's decimal type is clojure.lang.BigDecimal, and Eve's
+     ;; own cljr encoding adapter constructs it by parsing the E form.
+     :cljr (clojure.lang.BigDecimal/Parse (str unscaled "E" (- scale)))
      :default (EveBigDec. unscaled (int scale))))
 
 (defn numerator
@@ -712,6 +876,7 @@
   [x]
   (cond
     (host-ratio? x) #?(:clj (clojure.core/numerator x)
+                       :jank (clojure.core/numerator x)
                        :lpy (.-numerator x)
                        :default x)
     (eve-ratio-type? x) #?(:cljs (wrap-bigint (.-num x))
@@ -726,6 +891,7 @@
   [x]
   (cond
     (host-ratio? x) #?(:clj (clojure.core/denominator x)
+                       :jank (clojure.core/denominator x)
                        :lpy (.-denominator x)
                        :default 1)
     (eve-ratio-type? x) #?(:cljs (wrap-bigint (.-den x))
@@ -741,7 +907,8 @@
    negative, as in 1E+2M). Not the canonical/wire scale."
   [x]
   (cond
-    (host-decimal? x) #?(:clj (.scale ^java.math.BigDecimal x)
+    (host-decimal? x) #?(:jank 0
+                         :clj (.scale ^java.math.BigDecimal x)
                          :lpy (- (.-exponent (.as-tuple x)))
                          :default 0)
     (eve-bigdec-type? x) (.-scale x)
@@ -755,7 +922,8 @@
   [x]
   (cond
     (host-decimal? x)
-    #?(:clj (clojure.core/bigint (.unscaledValue ^java.math.BigDecimal x))
+    #?(:jank x
+       :clj (clojure.core/bigint (.unscaledValue ^java.math.BigDecimal x))
        :lpy (let [t (.as-tuple x)
                   mag (reduce (fn [acc d] (clojure.core/+ (* acc 10) d)) 0 (.-digits t))]
               (if (= 1 (.-sign t)) (- mag) mag))
@@ -775,7 +943,7 @@
 (defn- floating? [x]
   (and (number? x) (not (integer? x)) (not (bigint? x)) (not (ratio? x)) (not (decimal? x))
        #?(:cljs (not (js-bigint? x)) :default true)
-       (or (float? x) (double? x)
+       (or (float? x) #?(:clje (float? x) :default (double? x))
            #?(:cljs true :default false))))
 
 (defn- integer-like? [x]
@@ -785,21 +953,23 @@
 
 (defn- as-double [x]
   (cond
-    (number? x) (double x)
+    (number? x) #?(:clje (float x) :default (double x))
     (bigint? x) #?(:cljs (js/Number (unwrap-bi x))
                    ;; basilisp: (double an EveBigInt) is float() of the
                    ;; wrapper, which is not a number; unwrap first.
                    :lpy (double (unwrap-bi x))
+                   :clje (float x)
                    :default (double x))
-    (js-bigint? x) #?(:cljs (js/Number x) :default (double x))
+    (js-bigint? x) #?(:cljs (js/Number x) :clje (float x) :default (double x))
     (ratio? x) (/ (as-double (numerator x)) (as-double (denominator x)))
-    (decimal? x) #?(:clj (double x)
+    (decimal? x) #?(:clje (float x)
+                    :clj (double x)
                     :cljs (let [u (.-unscaled x) s (.-scale x)]
                             (if (zero? s) (js/Number u)
                               (/ (js/Number u) (js/Number (bi-pow10 s)))))
                     :lpy (double (str x))
                     :default (double (str x)))
-    :else (double x)))
+    :else #?(:clje (float x) :default (double x))))
 
 (defn- as-bigdec [x]
   (cond
@@ -836,33 +1006,36 @@
         (bi-zero? (bi-rem d five)) (recur (bi-quot d five))
         :else d))))
 
+(defn- dec-div-portable [a b]
+  (let [ua (unwrap-bi (unscaled-value a))
+        ub (unwrap-bi (unscaled-value b))
+        sa (scale a) sb (scale b)
+        ;; a/b = (ua/ub) * 10^(sb-sa). Reduce ua/ub, then scale.
+        g (bi-gcd ua ub)
+        n (bi-quot ua g)
+        d (bi-quot ub g)
+        rem-d (factor-2-5 d)]
+    (when-not (bi= rem-d (bi-from 1))
+      (throw #?(:cljs (js/Error. "Non-terminating decimal expansion; no exact representable decimal result.")
+                :default (ex-info "Non-terminating decimal expansion; no exact representable decimal result."
+                                  {:eve.numeric/non-terminating true}))))
+    ;; multiply n by 2s and 5s so d becomes 10^k, then apply scale sb-sa
+    (let [two (bi-from 2) five (bi-from 5)]
+      (loop [n n d d k 0]
+        (if (bi= d (bi-from 1))
+          (let [scale (clojure.core/+ k (clojure.core/- sa sb))]
+            (make-bigdec n scale))
+          (if (bi-zero? (bi-rem d two))
+            (recur (bi* n five) (bi-quot d two) (inc k))
+            (recur (bi* n two) (bi-quot d five) (inc k))))))))
+
 (defn- dec-div [a b]
   (when (bi-zero? (unwrap-bi (unscaled-value b)))
     (throw #?(:cljs (js/Error. "Divide by zero")
               :default (ex-info "Divide by zero" {:eve.numeric/div-by-zero true}))))
-  #?(:clj (.divide ^java.math.BigDecimal a ^java.math.BigDecimal b)
-     :default
-     (let [ua (unwrap-bi (unscaled-value a))
-           ub (unwrap-bi (unscaled-value b))
-           sa (scale a) sb (scale b)
-           ;; a/b = (ua/ub) * 10^(sb-sa). Reduce ua/ub, then scale.
-           g (bi-gcd ua ub)
-           n (bi-quot ua g)
-           d (bi-quot ub g)
-           rem-d (factor-2-5 d)]
-       (when-not (bi= rem-d (bi-from 1))
-         (throw #?(:cljs (js/Error. "Non-terminating decimal expansion; no exact representable decimal result.")
-                   :default (ex-info "Non-terminating decimal expansion; no exact representable decimal result."
-                                     {:eve.numeric/non-terminating true}))))
-       ;; multiply n by 2s and 5s so d becomes 10^k, then apply scale sb-sa
-       (let [two (bi-from 2) five (bi-from 5)]
-         (loop [n n d d k 0]
-           (if (bi= d (bi-from 1))
-             (let [scale (clojure.core/+ k (clojure.core/- sa sb))]
-               (make-bigdec n scale))
-             (if (bi-zero? (bi-rem d two))
-               (recur (bi* n five) (bi-quot d two) (inc k))
-               (recur (bi* n two) (bi-quot d five) (inc k)))))))))
+  #?(:jank (dec-div-portable a b)
+     :clj (.divide ^java.math.BigDecimal a ^java.math.BigDecimal b)
+     :default (dec-div-portable a b)))
 
 (defn- rat-ops [op a b]
   (let [na (unwrap-bi (numerator a)) da (unwrap-bi (denominator a))
@@ -1045,7 +1218,7 @@
     (decimal? x)
     (let [[u s] (canonical-unscaled-scale (unwrap-bi (unscaled-value x)) (scale x))]
       (bigdec-jhash u s))
-    (integer-like? x) (murmur3-hash-long (long x))
+    (integer-like? x) (murmur3-hash-long #?(:clje x :default (long x)))
     :else (hash x)))
 
 (defn equiv
@@ -1117,6 +1290,11 @@
              (ratio? x) (tagged-form "eve/ratio" (str-number x))
              (decimal? x) (tagged-form "eve/M" (str-number x))
              :else (pr-str x))
+     :jank (cond
+             (or (bigint? x) (js-bigint? x)) (tagged-form "eve/N" (str-number x))
+             (ratio? x) (tagged-form "eve/ratio" (str-number x))
+             (decimal? x) (tagged-form "eve/M" (str-number x))
+             :else (pr-str x))
      :default (pr-number x)))
 
 (defn- char-code
@@ -1124,6 +1302,10 @@
   [ch]
   #?(:cljs (.charCodeAt (str ch) 0)
      :lpy (python/ord (str ch))
+     ;; clojerl: indexing a string answers a one-char string, and
+     ;; (int ch) on it is a badarg at erlang/trunc; the byte list of the
+     ;; string holds the code (the scan paths ask only about ASCII).
+     :clje (if (integer? ch) ch (first (erlang/binary_to_list (str ch))))
      :default (int ch)))
 
 (defn- digit-val [ch radix]
@@ -1157,11 +1339,11 @@
       (bi-long n))))
 
 (defn- parse-exponent [s]
-  (let [neg? (identical? (first s) \-)
-        pos? (identical? (first s) \+)
+  (let [neg? (= (first s) \-)
+        pos? (= (first s) \+)
         body (if (or neg? pos?) (subs s 1) s)]
     (when (re-matches #"\d+" body)
-      (let [v #?(:cljs (js/parseInt body 10) :lpy (python/int body) :clje (read-string body) :default (Long/parseLong body))]
+      (let [v #?(:cljs (js/parseInt body 10) :lpy (python/int body) :clje (read-string body) :jank (read-string body) :cljr (Int64/Parse body) :default (Long/parseLong body))]
         (if neg? (- v) v)))))
 
 (defn- split-decimal-significand
@@ -1189,9 +1371,9 @@
   "Read a BigDecimal significand with optional exponent (no trailing M)."
   [s]
   (let [s (str s)
-        neg? (identical? (first s) \-)
-        s (cond (identical? (first s) \-) (subs s 1)
-                (identical? (first s) \+) (subs s 1)
+        neg? (= (first s) \-)
+        s (cond (= (first s) \-) (subs s 1)
+                (= (first s) \+) (subs s 1)
                 :else s)
         e-idx (or (str/index-of s \e) (str/index-of s \E))]
     (if e-idx
@@ -1220,11 +1402,11 @@
     [16 (subs s 2)]
     (re-matches #"[0-9]+[rR].*" s)
     (let [[_ rs body] (re-matches #"([0-9]+)[rR](.*)" s)
-          r #?(:cljs (js/parseInt rs 10) :lpy (python/int rs) :clje (read-string rs) :default (Long/parseLong rs))]
+          r #?(:cljs (js/parseInt rs 10) :lpy (python/int rs) :clje (read-string rs) :jank (read-string rs) :cljr (Int64/Parse rs) :default (Long/parseLong rs))]
       (when (and (>= r 2) (<= r 36)) [r body]))
-    (and (> (count s) 1) (identical? (first s) \0)
+    (and (> (count s) 1) (= (first s) \0)
          (re-matches #"0[0-7]+N?" s))
-    [8 (let [t (if (identical? (last s) \N) (subs s 1 (dec (count s))) (subs s 1))]
+    [8 (let [t (if (= (last s) \N) (subs s 1 (dec (count s))) (subs s 1))]
          t)]
     :else nil))
 
@@ -1236,14 +1418,14 @@
   (let [s (str s)]
     (cond
       (ratio-token? s) (parse-ratio-token s)
-      (and (pos? (count s)) (identical? (last s) \M)
+      (and (pos? (count s)) (= (last s) \M)
            (re-matches #"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?M" s))
       (read-bigdec-significand (subs s 0 (dec (count s))))
       :else
-      (let [neg? (identical? (first s) \-)
-            plus? (identical? (first s) \+)
+      (let [neg? (= (first s) \-)
+            plus? (= (first s) \+)
             body (if (or neg? plus?) (subs s 1) s)
-            as-n? (and (pos? (count body)) (identical? (last body) \N))
+            as-n? (and (pos? (count body)) (= (last body) \N))
             int-body (if as-n? (subs body 0 (dec (count body))) body)]
         (cond
           ;; float / double (but not a bare integer)
@@ -1251,10 +1433,16 @@
                (re-matches #"(\d+\.\d*|\.\d+|\d+)([eE][+-]?\d+)" body))
           #?(:cljs (js/parseFloat (str (when neg? "-") body))
              :lpy (python/float (str (when neg? "-") body))
+             :jank (read-string (str (when neg? "-") body))
+             :clje (read-string (str (when neg? "-") body))
+             :cljr (Double/Parse (str (when neg? "-") body))
              :default (Double/parseDouble (str (when neg? "-") body)))
           (and (not as-n?) (re-matches #"(\d+\.\d*|\.\d+)" body))
           #?(:cljs (js/parseFloat (str (when neg? "-") body))
              :lpy (python/float (str (when neg? "-") body))
+             :jank (read-string (str (when neg? "-") body))
+             :clje (read-string (str (when neg? "-") body))
+             :cljr (Double/Parse (str (when neg? "-") body))
              :default (Double/parseDouble (str (when neg? "-") body)))
           :else
           (if-let [[radix digits] (radix-prefix int-body)]
@@ -1264,54 +1452,62 @@
             (when (re-matches #"\d+" int-body)
               (finish-int neg? (parse-int-body int-body 10) as-n?))))))))
 
+;; clojerl has no transients; its scan accumulator is a plain vector.
+(defn- tvec [v] #?(:clje v :default (transient v)))
+(defn- tconj [t x] #?(:clje (conj t x) :default (conj! t x)))
+(defn- tpersist [t] #?(:clje t :default (persistent! t)))
+
 (defn- scan-edn-numbers
-  "Replace number tokens outside strings with #eve.numeric/n \"TOKEN\", so a
-   host EDN reader can reconstruct them through read-number."
+  "Replace number tokens outside strings with #eve/n \"TOKEN\", so a
+   host EDN reader can reconstruct them through read-number. (The
+   tag's namespace is dotless on purpose: jolt's reader treats a
+   dotted tag as a record-constructor form and refuses it, however
+   the reader is registered.)"
   [s]
   (let [n (count s)]
-    (loop [i 0 in-str? false escaped? false acc (transient [])]
+    (loop [i 0 in-str? false escaped? false acc (tvec [])]
       (if (>= i n)
-        (apply str (persistent! acc))
+        (apply str (tpersist acc))
         (let [ch (nth s i)]
           (cond
-            escaped? (recur (inc i) in-str? false (conj! acc ch))
-            in-str? (recur (inc i) (if (identical? ch \") false true)
-                           (identical? ch \\) (conj! acc ch))
-            (identical? ch \") (recur (inc i) true false (conj! acc ch))
-            (identical? ch \;) (let [j (or (str/index-of s "\n" i) n)]
-                                 (recur j false false (conj! acc (subs s i j))))
-            (identical? ch \\) (recur (+ i 2) false false
-                                      (cond-> (conj! acc ch)
-                                        (< (inc i) n) (conj! (nth s (inc i)))))
-            (and (or (identical? ch \-) (identical? ch \+) (digit-val ch 10)
-                     (identical? ch \.))
+            escaped? (recur (inc i) in-str? false (tconj acc ch))
+            in-str? (recur (inc i) (if (= ch \") false true)
+                           (= ch \\) (tconj acc ch))
+            (= ch \") (recur (inc i) true false (tconj acc ch))
+            (= ch \;) (let [j (or (str/index-of s "\n" i) n)]
+                                 (recur j false false (tconj acc (subs s i j))))
+            (= ch \\) (recur (+ i 2) false false
+                                      (cond-> (tconj acc ch)
+                                        (< (inc i) n) (tconj (nth s (inc i)))))
+            (and (or (= ch \-) (= ch \+) (digit-val ch 10)
+                     (= ch \.))
                  (or (zero? i)
                      (let [p (nth s (dec i))]
-                       (or (identical? p \space) (identical? p \tab)
-                           (identical? p \newline) (identical? p \return)
-                           (identical? p \() (identical? p \[) (identical? p \{)
-                           (identical? p \,) (identical? p \")
-                           (identical? p \') (identical? p \`)
-                           (identical? p \@) (identical? p \~)
-                           (identical? p \^)))))
+                       (or (= p \space) (= p \tab)
+                           (= p \newline) (= p \return)
+                           (= p \() (= p \[) (= p \{)
+                           (= p \,) (= p \")
+                           (= p \') (= p \`)
+                           (= p \@) (= p \~)
+                           (= p \^)))))
             (let [tok (loop [j i]
                         (if (>= j n)
                           (subs s i j)
                           (let [c (nth s j)]
-                            (if (or (digit-val c 36) (identical? c \.)
-                                    (identical? c \/) (identical? c \+)
-                                    (identical? c \-) (identical? c \N)
-                                    (identical? c \M) (identical? c \e)
-                                    (identical? c \E) (identical? c \r)
-                                    (identical? c \R) (identical? c \x)
-                                    (identical? c \X))
+                            (if (or (digit-val c 36) (= c \.)
+                                    (= c \/) (= c \+)
+                                    (= c \-) (= c \N)
+                                    (= c \M) (= c \e)
+                                    (= c \E) (= c \r)
+                                    (= c \R) (= c \x)
+                                    (= c \X))
                               (recur (inc j))
                               (subs s i j)))))]
               (if (and (pos? (count tok)) (read-number tok))
                 (recur (+ i (count tok)) false false
-                       (conj! acc (str "#eve.numeric/n \"" tok "\"")))
-                (recur (inc i) false false (conj! acc ch))))
-            :else (recur (inc i) false false (conj! acc ch))))))))
+                       (tconj acc (str "#eve/n \"" tok "\"")))
+                (recur (inc i) false false (tconj acc ch))))
+            :else (recur (inc i) false false (tconj acc ch))))))))
 
 (defonce ^:private host-read-string* (atom nil))
 
@@ -1345,7 +1541,7 @@
   [["eve.numeric/bigint" 'eve/N read-tagged-N]
    ["eve.numeric/ratio" 'eve/ratio read-tagged-ratio]
    ["eve.numeric/bigdec" 'eve/M read-tagged-M]
-   ["eve.numeric/number-token" 'eve.numeric/n number-reader]])
+   ["eve.numeric/number-token" 'eve/n number-reader]])
 
 (def ^:private exact-print-info
   {:mode :custom :fn host-pr-number})
@@ -1367,6 +1563,7 @@
                          :type-io {:tag tag :read read-fn :print exact-print-info}}))))]
     #?(:cljs (when (find-ns 'eve.deftype.registry) (go!))
        :lpy (try (require 'eve.deftype.registry) (go!) (catch python/Exception _))
+       :cljr (try (require 'eve.deftype.registry) (go!) (catch Exception _))
        :default (try (require 'eve.deftype.registry) (go!) (catch Throwable _)))))
 
 (defn- exact-tag-readers
@@ -1384,7 +1581,7 @@
   "Read EDN s, honoring Clojure number tokens on every host. A single number
    token is read directly (what eve.db.ds serialize's [1 <EDN text>] thaw
    needs). A larger form is rewritten to tagged literals and handed to the
-   host EDN reader with an eve.numeric/n tag."
+   host EDN reader with an eve/n tag."
   ([s] (read-edn s {}))
   ([s opts]
    (let [s (str s)
@@ -1397,19 +1594,28 @@
        (let [rewritten (scan-edn-numbers s)
              readers (merge (exact-tag-readers)
                             (:readers opts)
-                            {'eve.numeric/n number-reader})
+                            {'eve/n number-reader})
              host @host-read-string*]
+         ;; clojerl's clj_edn read_tagged case-crashes on any reader
+         ;; supplied through :readers opts (it matches only nil/true);
+         ;; the core reader under a *data-readers* binding is the
+         ;; working tagged route on that host.
          (if host
            #?(:cljs (host (assoc opts :readers readers) rewritten)
               :lpy (host rewritten (assoc opts :readers readers))
+              :clje (binding [*data-readers* (merge default-data-readers readers)]
+                      (read-string rewritten))
               :default (host (assoc opts :readers readers) rewritten))
            #?(:cljs (cljs-reader/read-string (assoc opts :readers readers) rewritten)
               :lpy (edn/read-string rewritten (assoc opts :readers readers))
+              :clje (binding [*data-readers* (merge default-data-readers readers)]
+                      (read-string rewritten))
               :default (edn/read-string (assoc opts :readers readers) rewritten))))))))
 
 (defn- write-number-to [w x]
   #?(:cljs (enc/write! w (pr-number x))
      :clje (enc/write! w (pr-number x))
+     :jank (enc/write! w (pr-number x))
      :lpy (enc/write! w (pr-number x))
      :clj (.write ^java.io.Writer w ^String (pr-number x))
      :default nil))
@@ -1498,8 +1704,8 @@
        (do
          ;; JVM / bb already print and read these tokens natively. Still
          ;; register the tagged reader used by read-edn's rewrite path.
-         (when (resolve 'default-data-readers)
-           (alter-var-root (var default-data-readers) merge (exact-tag-readers)))
+         (when-let [ddr (resolve 'default-data-readers)]
+           (alter-var-root ddr merge (exact-tag-readers)))
          (alter-var-root #'*data-readers* merge (exact-tag-readers))
          (when (resolve 'clojure.edn/read-string)
            nil))))

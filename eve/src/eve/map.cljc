@@ -1279,6 +1279,8 @@
   ([] (empty-hash-map (default-sio)))
   ([sio] (make-hash-map sio 0 NIL_OFFSET)))
 
+(declare build-batch-map batch-map-entry)
+
 (defn hash-map
   "Create an Eve hash map from key-value pairs.
    If first arg satisfies ISlabIO, uses it as sio and rest as kvs.
@@ -1291,11 +1293,11 @@
         [sio kvs] (if (and (seq args) (satisfies? alloc/ISlabIO (first args)))
                     [(first args) (rest args)]
                     [sio-or-default args])]
-    ;; eve.core's assoc: an eve map is a value of eve.core's vocabulary on every host
-    ;; (clojure.core's does not reach an eve type on ValueScript)
-    (reduce (fn [m [k v]] (ecore/assoc m k v))
-            (empty-hash-map sio)
-            (partition 2 kvs))))
+    ;; one batch build, as a transient over the empty map does: reducing assoc kept
+    ;; every intermediate version allocated (reclaim-test a-constructor-keeps-only-its-tree)
+    (if (seq kvs)
+      (build-batch-map sio (mapv (fn [[k v]] (batch-map-entry sio k v)) (partition 2 kvs)))
+      (empty-hash-map sio))))
 
 (defn into-hash-map
   "Create an Eve hash map from a collection of [k v] entries.
@@ -1439,7 +1441,7 @@
            (set! pending nil))
          (get m k nf)))
      (defn ->transient-map [m]
-       (let [sio (alloc/scope-sio (d/-eve-sio m))]
+       (let [sio (alloc/transient-scope (d/-eve-sio m))]
          (->TransientEveHashMap (hash-map-from-header sio (d/-root-header-off m)) sio
                                 (when (zero? (count m)) (transient []))))))
 

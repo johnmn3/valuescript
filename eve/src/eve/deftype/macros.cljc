@@ -25,6 +25,8 @@
   (:require [eve.host :refer [field]]
             [eve.deftype.registry :as reg]
             [eve.deftype-proto :as proto]
+            [eve.deftype-proto.emission :as emission]
+            [eve.deftype-proto.type-io :as type-io]
             [eve.deftype-proto.vocab :as v]
             [eve.types :as t]))
 
@@ -32,81 +34,17 @@
 ;; deftype: a host type, written once
 ;;-----------------------------------------------------------------------------
 
-(defn- type-io-spec
-  "Optional EDN declaration immediately after the field vector. Existing
-   IPrintWithWriter implementations remain the portable override surface."
-  [type-name fields body]
-  (let [opts (if (map? (first body)) (first body) {})
-        body (if (map? (first body)) (next body) body)
-        tag (or (:tag opts) (symbol (str (ns-name *ns*)) (name type-name)))
-        _ (when-not (symbol? tag)
-            (throw (ex-info "Eve type :tag must be a symbol" {:tag tag})))
-        parsed (proto/parse-protocol-impls body)
-        fields? (some #(or (= 'eve.type-readers/ITypeFields (:protocol %))
-                           ;; A consumer can use an alias for this protocol.
-                           (= "ITypeFields" (name (:protocol %)))) parsed)
-        printer? (some #(= 'IPrintWithWriter (v/strip-cljs-core (:protocol %))) parsed)
-        _ (when (and printer? (:print opts))
-            (throw (ex-info "Use either :print or IPrintWithWriter, not both" {:type type-name})))
-        x (gensym "value") w (gensym "writer") o (gensym "opts")
-        pairs (mapcat (fn [f] [(keyword (name f))
-                               (symbol (name f))]) fields)
-        print-form (or (:print opts)
-                       (list 'fn [x w o]
-                             (list 'eve.type-readers/write-tagged! w (list 'quote tag)
-                                   (list 'eve.type-readers/-type-fields x)
-                                   (mapv (fn [f] (keyword (name f))) fields))))
-        body (if printer? body
-               (concat body (when-not (or (:print opts) fields?)
-                              ['eve.type-readers/ITypeFields
-                               (list '-type-fields [x] (cons 'array-map pairs))])
-                       ['IPrintWithWriter
-                             (list '-pr-writer [x w o] (list print-form x w o))]))]
-    {:body body :tag tag :read (:read opts)
-     :print-info {:mode (cond (:print opts) :custom printer? :protocol :else :field-map)
-                  :protocol 'IPrintWithWriter :method '-pr-writer}}))
-
-(defn- reader-form [type-name fields {:keys [tag read print-info]}]
-  ;; Capture the positional factory NOW: a record wrapper may subsequently
-  ;; rebind ->T to a public constructor hiding metadata/extmap fields.
-  (let [ctor (gensym "constructor") data (gensym "data")
-        factory (symbol (str "->" (name type-name)))
-        reader (or read (list 'fn [data]
-                              (list 'eve.type-readers/require-fields! (list 'quote tag) data)
-                              (cons ctor (map (fn [f] (list 'get data (keyword (name f)))) fields))))]
-    (list 'let [ctor factory]
-          (list 'eve.type-readers/register!
-                (str (ns-name *ns*) "/" (name type-name))
-                (list 'quote tag) reader (list 'quote print-info)))))
-
-(defn deftype*
-  "The expansion of eve.deftype/deftype (env: the macro's &env): a plain type
-   on the host — in the process's own memory, not in eve memory — written
-   once, with ClojureScript's protocol names (ICounted/-count, ...) or the
-   JVM's (clojure.lang.Counted/count, ...), for every host.
-
-   The host's eve.types realizes it: on ClojureScript cljs.core's deftype, JVM
-   names translated; on the JVM the interfaces ClojureScript's names stand
-   for, with the methods they also require derived, ^:mutable as
-   ^:unsynchronized-mutable, the field names the JVM reserves renamed
-   (__hash), and an IPrintWithWriter body the type's print-method; on each
-   other host its own types."
-  [env type-name fields body]
-  (let [io (type-io-spec type-name fields body)
-        type-key (reg/qualified-type-key env type-name)]
-    (list 'do
-          (t/plain-type env type-name fields (proto/parse-protocol-impls (:body io)))
-          (reader-form type-name fields io)
-          (reg/registration-form env type-name
-            {:type-key type-key :storage :process-local})
-          type-name)))
+;; The type-io machinery (type-io-spec / reader-form) lives in the proto
+;; layer, eve.deftype-proto.type-io (plan §8, slice R0): proto's
+;; host-deftype consumes it there too. This namespace's macro keeps
+;; calling it unchanged — same code, new home.
 
 ;;-----------------------------------------------------------------------------
 ;; eve-deftype macro
 ;;-----------------------------------------------------------------------------
 
 (defn eve-deftype*
-  "The expansion of eve.deftype/eve-deftype (env: the macro's &env).
+  "The expansion of eve.deftype/deftype (env: the macro's &env).
 
    A type that lives in eve memory: (->T field ...) allocates its block in the
    current eve domain (the running swap!'s, else the process's own) and writes
@@ -132,13 +70,13 @@
      ^:volatile-mutable — atomic via set!/cas! (cross-worker)
 
    Example:
-     (eve-deftype Counter [^:mutable ^:int32 count label]
+     (deftype Counter [^:mutable ^:int32 count label]
        ICounted
        (-count [this] count))"
   [env type-name fields body]
-  (let [io (type-io-spec type-name fields body)
+  (let [io (type-io/type-io-spec type-name fields body)
         body (:body io)
-        reader (reader-form type-name fields io)
+        reader (type-io/reader-form type-name fields io)
         ;; the field names the host reserves, renamed (the JVM's __hash)
         [fields body] (t/rename-fields env fields body)
         ;; Parse fields using registry (supports :serialized and :host)
@@ -186,9 +124,32 @@
         ;; an instance's own fields, as the constructor has them, and as an
         ;; instance read from eve memory has them (host-local ones nil)
         inst-vals (mapv #(symbol (:name %)) inst-fields)
-        provides? (fn [protos & ps] (some #(proto/user-provides-protocol? protos %) ps))]
+        provides? (fn [protos & ps] (some #(proto/user-provides-protocol? protos %) ps))
+        ;; the flat sister (lane H5): the field descriptors its
+        ;; registration carries — the slab fields as data, in declaration
+        ;; order (^:host fields are not among them: they are not written,
+        ;; FORMAT-V1 §6), projected by the shared proto-layer emission
+        ;; (eve.deftype-proto.emission, plan §4 M3) from THIS registry's
+        ;; layout — the projection is shared, the layout stays this
+        ;; engine's
+        sister-fields (emission/sister-fields slab-fields)
+        flat-name (symbol (str (name type-name) "__Flat"))
+        sister-name (symbol (str (name type-name) "__sister"))
+        ;; the sister's generation, where the host realizes one (its
+        ;; eve.types has flat-type); a host that does not registers the
+        ;; layout alone, and the packed reader answers the generic form
+        flat-forms (emission/flat-forms
+                     {:env env :type-name type-name :inst-fields inst-fields
+                      :live-fields live-fields :slab-fields slab-fields
+                      :field-map field-map :parsed-protos parsed-protos
+                      :type-key type-key :provides? provides?
+                      :flat-name flat-name :sister-name sister-name})
+        ;; the generated predicate: both forms answer to the type's
+        ;; name. Library authors wrap it under their own predicate
+        ;; name as they choose (eve.dataset/dataset? wraps Dataset?).
+        pred-form (emission/pred-form type-name type-key "eve-deftype")]
 
-    (list 'do
+    (apply list 'do
           (t/eve-type {:env env :type-name type-name :inst-fields inst-fields :live-fields live-fields
                        :slab-fields slab-fields :field-map field-map :parsed-protos parsed-protos
                        :type-key type-key :provides? provides? :has-volatile? has-volatile?
@@ -208,7 +169,8 @@
                                      :serialized [(:offset f) :value]
                                      :primitive (when (:pointer? f) [(:offset f) :ref])
                                      nil))
-                           slab-fields)))
+                           slab-fields))
+                total-size)
           ;; the fields that hold a reference, registered for eve.tally (serialize/type-refs): what the count
           ;; holds and drops for an instance — a ^:MyEveType field another instance's offset, a serialized field
           ;; the offset of its [len][EVE bytes] block
@@ -216,7 +178,31 @@
                 (vec (keep (fn [f]
                              (when-let [k (v/ref-kind f)] [(:offset f) k]))
                            slab-fields)))
-          reader)))
+          reader
+          pred-form
+          ;; the flat sister (lane H5): its generation, where the host
+          ;; realizes one, and its registration — the type key, the slab
+          ;; fields as data, and the generated factory — so a packed
+          ;; value of this type reads as its sister, and a slab instance
+          ;; packs by it (eve.flat.sister). Appended after the release's
+          ;; reader registration, the expansion's final act (reconciled
+          ;; with release/eve-0.9.3.2: every release emission keeps its
+          ;; relative order; the sister rides the same tail)
+          (concat (when flat-forms [flat-forms])
+                  [(emission/register-sister-form type-key sister-fields
+                         (when flat-forms sister-name))]
+                  ;; the generated freeze/thaw methods
+                  ;; (eve.flat.sister/IFreezeThaw): the pair is
+                  ;; TOTAL on both kinds — -freeze on the
+                  ;; persistent kind freezes it, on the sister
+                  ;; it freezes the flat value into a domain;
+                  ;; -thaw on the sister thaws it, on the
+                  ;; persistent kind it is the materialization —
+                  ;; so the dispatcher never calls a method a
+                  ;; kind does not have. Both pairs are built by
+                  ;; the shared proto-layer emission (plan §4 M3).
+                  (emission/freeze-thaw-forms type-name
+                                               (when flat-forms flat-name))))))
 
 ;;-----------------------------------------------------------------------------
 ;; eve-extend-type macro

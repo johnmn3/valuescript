@@ -10,7 +10,7 @@
             [eve.vec]
             [eve.map]))
 
-(edt/eve-deftype MapEntry [k v]
+(edt/deftype MapEntry [k v]
   clojure.lang.IMapEntry
   (key [_] k)
   (val [_] v)

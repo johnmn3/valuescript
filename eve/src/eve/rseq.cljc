@@ -5,9 +5,9 @@
   (:refer-clojure :exclude [RSeq ->RSeq])
   (:require [eve.core :as e]
             [eve.coll :as c]
-            [eve.deftype :as edt]))
+            [eve.deftype-proto.macros :as eve]))
 
-(edt/deftype RSeq [ci i mta]
+(eve/host-deftype RSeq [ci i mta]
   clojure.lang.IMeta
   (meta [_] mta)
   clojure.lang.IObj

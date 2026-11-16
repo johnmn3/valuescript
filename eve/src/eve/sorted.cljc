@@ -20,7 +20,8 @@
   (:refer-clojure :exclude [sorted-map sorted-map-by sorted-set sorted-set-by subseq rsubseq find
                             dissoc! disj! aclone bytes deftype])
   (:require
-   [eve.deftype :refer [deftype eve-deftype]]
+   [eve.deftype :as edt]
+            [eve.deftype-proto.macros :as eve]
    [eve.core :as e]
    [eve.host :refer [aclone bytes]]
    [eve.codec :as codec]
@@ -67,12 +68,12 @@
   (-ek [_] nil)
   (-ev [_] nil))
 
-(eve-deftype SortedEntry [k v]
+(edt/deftype SortedEntry [k v]
              ISortedEntry
              (-ek [_] k)
              (-ev [_] v))
 
-(eve-deftype SortedNode [^:int32 prio ^:int32 size ^:SortedNode left ^:SortedNode right ^:SortedEntry entry]
+(edt/deftype SortedNode [^:int32 prio ^:int32 size ^:SortedNode left ^:SortedNode right ^:SortedEntry entry]
              ISortedNode
              (-prio [_] prio)
              (-size [_] size)
@@ -390,7 +391,7 @@
 ;; The sorted map and the sorted set
 ;;-----------------------------------------------------------------------------
 
-(eve-deftype EveSortedMap [^:SortedNode root cmp mta]
+(edt/deftype EveSortedMap [^:SortedNode root cmp mta]
              ISortedColl
              (-root [_] root)
              (-cmp [_] cmp)
@@ -478,7 +479,7 @@
              (equals [this other] (map-equiv this other))
              (hashCode [this] (p/hash-unordered (or (entries this (nodes root true)) ()))))
 
-(eve-deftype EveSortedSet [^:SortedNode root cmp mta]
+(edt/deftype EveSortedSet [^:SortedNode root cmp mta]
              ISortedColl
              (-root [_] root)
              (-cmp [_] cmp)
@@ -612,7 +613,7 @@
     (alloc/stop-logging! sio)
     sc))
 
-(deftype TransientSortedMap [^:mutable root cmp ^:mutable live? sio]
+(eve/host-deftype TransientSortedMap [^:volatile-mutable root cmp ^:volatile-mutable live? sio]
   ISortedTransient
   (-tdissoc! [this k] (live! live?) (set! root (edit sio cmp root #(tree-dissoc % (cmp-of cmp) k))) this)
   (-tdisj! [_ _] (throw (ex-info "disj! of a transient sorted map" {})))
@@ -641,7 +642,7 @@
     this)
   (persistent [_] (live! live?) (set! live? false) (end! sio ->EveSortedMap root cmp)))
 
-(deftype TransientSortedSet [^:mutable root cmp ^:mutable live? sio]
+(eve/host-deftype TransientSortedSet [^:volatile-mutable root cmp ^:volatile-mutable live? sio]
   ISortedTransient
   (-tdissoc! [_ _] (throw (ex-info "dissoc! of a transient sorted set" {})))
   (-tdisj! [this x] (live! live?) (set! root (edit sio cmp root #(tree-dissoc % (cmp-of cmp) x))) this)

@@ -547,7 +547,7 @@
         ;; strip trailing zeros, then raise a negative scale to 0
         ten (js/BigInt 10)
         [u s] (loop [u u s s]
-                (if (and (not= u (js/BigInt 0)) (zero? (- u (* (/ u ten) ten))))
+                (if (and (not= u (js/BigInt 0)) (= (js/BigInt 0) (- u (* (/ u ten) ten))))
                   (recur (/ u ten) (dec s))
                   [u s]))
         [u s] (if (neg? s)
@@ -1201,7 +1201,7 @@
                     (recur (+ pos 4 elen) (inc i) (conj! v elem))))))
 
             :else
-            ;; Unknown tag — check registered constructors (eve-deftype types)
+            ;; Unknown tag — check registered constructors (deftype types)
             (let [ctor (get-type-constructor tag)]
               (when ctor
                 (let [dv (js/DataView. (.-buffer bytes) (.-byteOffset bytes) (.-byteLength bytes))
@@ -1543,3 +1543,9 @@
    namespace (nbb) can load eve.digest."
   [_v]
   (throw (ex-info "eve.codec: no flat form on this codec (value->eve-bytes)" {:codec :js})))
+
+(defn eve-bytes->value
+  "The inverse of value->eve-bytes: this codec has no flat form, so it throws. Declared so a host that resolves names
+   when it loads a namespace (nbb) can load eve.net.snapshot."
+  [& _]
+  (throw (ex-info "eve.codec: no flat form on this codec (eve-bytes->value)" {:codec :js})))

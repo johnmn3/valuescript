@@ -274,11 +274,68 @@
                                                                   (throw (java.util.NoSuchElementException.))))))]}]}))]
                      (if (some #(= 'clojure.lang.IPersistentMap (:protocol %)) kept)
                        kept
-                       (into [{:protocol 'clojure.lang.IPersistentMap :methods []}] kept))))]
+                       (into [{:protocol 'clojure.lang.IPersistentMap :methods []}] kept))))
+        ;; A type that declares clojure.lang.ILookup WITHOUT the full map
+        ;; signature (datascript's Entity: ILookup + Associative + IFn, no
+        ;; Counted group — its count rides the Associative group) is not a
+        ;; map and must not become a SciMap; but on the JVM, ILookup alone
+        ;; is what clojure.core's get and keyword lookup dispatch on. The
+        ;; eve.core translation of valAt is invisible to those fns on this
+        ;; seat (measured on bb 1.13.226: (:k e) and (get e :k) answered
+        ;; nil on an Entity whose datoms held the value, and on a bare
+        ;; eve.deftype probe type (satisfies? clojure.lang.ILookup p) was
+        ;; false), so an ILookup-only type ALSO keeps its ILookup group as
+        ;; written, beside the eve.core translation — the same coexistence
+        ;; map-kept establishes for full map types.
+        ;; The seat's own types are excluded, by three measured
+        ;; discriminators. (1) The kind-head test map-signature? uses,
+        ;; extended with the transient family. (2) A type whose method
+        ;; bodies assign a field with set! (TransientEveVector's
+        ;; transient ops, vec.cljc; EveArray's hash cache, array.cljc)
+        ;; fails sci's analysis when its ILookup group is kept as
+        ;; written ("Invalid assignment target" at the set! form).
+        ;; (3) A handle type (IDeref/IAtom: MmapAtom, MmapAtomDomain)
+        ;; treats its bb ILookup as inert BY DESIGN — atom.cljc's own
+        ;; comment: "on babashka, whose deftype takes ILookup only on a
+        ;; map type, it is domain-lookup" — and stamping the raw group
+        ;; onto it reclassifies its instances in the completion's
+        ;; presentation machinery (measured: persistent-atom-domain
+        ;; NPEs inside a stamped factory's apply, record-test).
+        ;; Such types' ILookup stays answered through eve.core only.
+        ;; Entity matches none of the three: a value type, no kind
+        ;; head, no set! (its cache mutates through volatiles), no
+        ;; deref/atom face.
+        ilookup-kept (let [ps (set (map :protocol parsed-protos))
+                           set!-body? (boolean
+                                        (some #(= 'set! %)
+                                              (tree-seq coll? seq
+                                                        (mapcat :body
+                                                                (mapcat :methods parsed-protos)))))]
+                       (when (and (not map-signature?)
+                                  (contains? ps 'clojure.lang.ILookup)
+                                  (not set!-body?)
+                                  (not-any? ps '#{clojure.lang.IPersistentVector
+                                                  clojure.lang.IPersistentSet
+                                                  clojure.lang.IPersistentList
+                                                  clojure.lang.IList
+                                                  clojure.lang.IPersistentStack
+                                                  clojure.lang.IPersistentQueue
+                                                  clojure.lang.Sequential
+                                                  clojure.lang.IEditableCollection
+                                                  clojure.lang.ITransientCollection
+                                                  clojure.lang.ITransientAssociative
+                                                  clojure.lang.ITransientVector
+                                                  clojure.lang.ITransientMap
+                                                  clojure.lang.ITransientSet
+                                                  clojure.lang.IDeref
+                                                  clojure.lang.IAtom}))
+                         (filterv #(= 'clojure.lang.ILookup (:protocol %))
+                                  parsed-protos)))]
     (mapv (fn [impl] (update impl :methods #(mapv rewrite %)))
           (into (conj translated
                       {:protocol 'Object :methods (vec (concat to-string equals hash-code))})
                 (concat map-kept
+                        ilookup-kept
                         ;; Every type this adapter defines is an Eve type:
                         ;; mark it with eve.deftype-proto.data/IsEve, as
                         ;; Eve's own collection types mark themselves in
@@ -433,9 +490,16 @@
    :slab-define define})
 
 (defn host-type
-  "A plain type written with the JVM's names (host-deftype)."
+  "A plain type written with the JVM's names (host-deftype). The fields and
+   bodies take plain-type's renames first (sio/plain-renames, as every other
+   host's host-type does through its shared realization): SCI's deftype
+   takes the JVM's mutability spellings, so a ClojureScript ^:mutable field
+   passed verbatim is inert there and a set! on it — eve.core/caching-hash's
+   on a type's __hash, eve.rrb-vector.rrbt's -hash the measured case — is
+   refused at analysis (\"Invalid assignment target\")."
   [_env type-name fields parsed]
-  `(clojure.core/deftype ~type-name ~fields ~@(impls->forms (bb-translate-protos parsed type-name))))
+  (let [[fields parsed] (sio/plain-renames fields parsed nil)]
+    `(clojure.core/deftype ~type-name ~fields ~@(impls->forms (bb-translate-protos parsed type-name)))))
 
 (defn plain-type
   "A plain type (eve.deftype/deftype) on eve.core's protocols."

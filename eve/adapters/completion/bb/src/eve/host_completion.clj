@@ -1183,6 +1183,59 @@
 (doseq [v [#'clojure.core/zipmap #'clojure.core/interleave]]
   (alter-var-root v coll-all-args))
 
+;; clojure.core's collection predicates are interface checks
+;; (sequential? is instance? of clojure.lang.Sequential, seqable?
+;; of Seqable, coll? of IPersistentCollection): on this seat they
+;; answer false for every SciType, though the value seqs, walks and
+;; reduces through the presented seq above. Code that branches on a
+;; predicate before walking — eve.db.ds's parser, whose
+;; collect-vars-acc gates on sequential? over a Pattern's :pattern
+;; field (an EveVector) — therefore reads an Eve collection as "not
+;; a collection" and drops its contents silently: every
+;; collection-find query ([:find [?e ...] :where [?e :name _]])
+;; parsed to "Query for unknown vars: [?e]" on bb while relation
+;; finds passed (PERF-4 diagnosis, measured: sequential?/seqable?/
+;; coll? all false on an EveVector whose seq walks fine). Present
+;; the three predicates for the seat's own types. sequential? is
+;; keyed on a positive list of the seat's sequential type names —
+;; it fails closed: a sequential type not named here keeps the
+;; seat's false, and no map, set or record can answer true by
+;; accident. seqable? is "eve.core's -seq answers" (a record seqs
+;; as its entries, as on the JVM); coll? is eve-typed? itself
+;; (records included, as IPersistentCollection covers them on the
+;; JVM). Host values keep the seat's own answers untouched.
+(def ^:private sci-sequential? @#'clojure.core/sequential?)
+(def ^:private sci-seqable? @#'clojure.core/seqable?)
+(def ^:private sci-coll? @#'clojure.core/coll?)
+
+(def ^:private eve-sequential-type-names
+  #{"eve.vec.EveVector"
+    "eve.list.EveList"
+    "eve.array.EveArray"
+    "eve.rseq.RSeq"
+    "eve.rrb_vector.rrbt.RRBChunkedSeq"
+    "me.tonsky.persistent-sorted-set.Iter"})
+
+(defn- eve-has-seq? [x]
+  (try (do ((eve-method '-seq) x) true)
+       (catch Throwable _ false)))
+
+(defn- presented-sequential? [x]
+  (boolean (or (sci-sequential? x)
+               (and (eve-typed? x)
+                    (contains? eve-sequential-type-names (str (type x)))))))
+
+(defn- presented-seqable? [x]
+  (boolean (or (sci-seqable? x)
+               (and (eve-typed? x) (eve-has-seq? x)))))
+
+(defn- presented-coll? [x]
+  (boolean (or (sci-coll? x) (eve-typed? x))))
+
+(alter-var-root #'clojure.core/sequential? (fn [_] presented-sequential?))
+(alter-var-root #'clojure.core/seqable? (fn [_] presented-seqable?))
+(alter-var-root #'clojure.core/coll? (fn [_] presented-coll?))
+
 ;; clojure.core's meta / with-meta, presented for the seat's own
 ;; types: SCI's with-meta on a SciType / SciMap keeps the map on
 ;; SCI's side of the value and never calls the type's IObj group,

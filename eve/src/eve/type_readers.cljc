@@ -4,9 +4,19 @@
    A custom printed representation must supply its inverse with :read."
   (:require [eve.encoding :as enc]
             [eve.deftype.registry :as registry]
-            #?(:cljs [cljs.reader :as reader]
-               :bb [clojure.edn :as edn]
-               :lpy [clojure.edn :as edn]))
+            ;; spliced, with a :default that contributes nothing: a host
+            ;; matching none of :cljs/:bb/:lpy must still be able to read
+            ;; this ns form. Squint takes :squint and gets NO cljs.reader:
+            ;; its reader module exports no tag-parser registry (only
+            ;; read-string), and its compiler cannot resolve cljs.reader
+            ;; when this namespace is loaded inside a macro chain — on
+            ;; squint the Eve registry alone is the installation, as on
+            ;; :clje (see register!).
+            #?@(:squint []
+                :cljs [[cljs.reader :as reader]]
+                :bb [[clojure.edn :as edn]]
+                :lpy [[clojure.edn :as edn]]
+                :default []))
   #?(:lpy (:import io sys basilisp.lang.obj basilisp.lang.reader)))
 
 (defprotocol ITypeFields
@@ -67,7 +77,16 @@
   [type-key tag read-fn print-info]
   (registry/register-type! type-key
     {:type-key type-key :type-io {:tag tag :read read-fn :print print-info}})
-  #?(:cljs (reader/register-tag-parser! tag read-fn)
+  #?(:squint nil
+     ;; squint's reader module (squint-cljs/src/squint/edn.js) exports
+     ;; only read-string — there is no tag-parser registry to install
+     ;; into. As on :clje below, the registration above IS the
+     ;; installation: Eve's own registry holds the tag, and every Eve
+     ;; read path consults it (reader-options / eve.edn), which is the
+     ;; only reader surface Eve controls there. Host read-string
+     ;; without explicit readers does not see Eve tags on squint — a
+     ;; named limitation of the host, not a branch in Eve's semantics.
+     :cljs (reader/register-tag-parser! tag read-fn)
      ;; clojerl var roots are backed by compiled module functions and
      ;; cannot be altered (its alter-var-root throws "unsupported").
      ;; On BEAM the registration above IS the installation: Eve's own

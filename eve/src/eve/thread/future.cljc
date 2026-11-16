@@ -8,7 +8,7 @@
    or the error is written there, out of band (P§5.3 items 5, 6) — never a host delay: clojerl runs every delay's
    body inside one shared gen_server (ET-0's finding, clojerl.Delay.erl:69, :108)."
   (:refer-clojure :exclude [promise deliver realized? future-cancel future-cancelled? future-done? future?])
-  (:require [eve.deftype :as edt]
+  (:require [eve.deftype-proto.macros :as eve]
             [eve.thread.cell :as c]
             [eve.thread.descriptor :as d]))
 
@@ -32,7 +32,7 @@
   (let [r (c/await! e ms)]
     (if (= r :eve.thread.cell/timeout) v (outcome r))))
 
-(edt/deftype Future [e]
+(eve/host-deftype Future [e]
   clojure.lang.IDeref
   (deref [_] (outcome (c/await! e -1)))
   clojure.lang.IPending
@@ -43,7 +43,7 @@
   (-cancel! [_] (c/cancel! e))
   (-deliver! [_ v] false))
 
-(edt/deftype Promise [e token]
+(eve/host-deftype Promise [e token]
   clojure.lang.IDeref
   (deref [_] (outcome (c/await! e -1)))
   clojure.lang.IPending

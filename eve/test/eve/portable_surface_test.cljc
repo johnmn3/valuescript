@@ -5,7 +5,8 @@
                :default [clojure.test :refer [deftest is testing use-fixtures]])
             [eve.deftype-proto.alloc :as alloc]
             [eve.deftype-proto.data :as d]
-            [eve.deftype :refer [deftype eve-deftype]]
+            [eve.deftype :as edt]
+            [eve.deftype-proto.macros :refer [host-deftype]]
             [eve.deftype.registry :as registry]
             [eve.deftype-proto.serialize :as serialize]
             [eve.deftype-proto.macros :as slab]
@@ -40,11 +41,11 @@
   (-value [x])
   (-missing [x y]))
 
-(deftype Partial [v]
+(host-deftype Partial [v]
   PartialProtocol
   (-value [_] v))
 
-(deftype MetaPartial [v m]
+(host-deftype MetaPartial [v m]
   PartialProtocol
   (-value [_] v)
   clojure.lang.IMeta
@@ -65,9 +66,9 @@
     (is (= :variable (condp = (t/type-token v) (t/token fixture/Variable) :variable :other)))
     (is (= :variable (case (t/type-token v) :eve.portable-type-fixture/Variable :variable :other)))))
 
-(deftype Variable [v])
+(host-deftype Variable [v])
 
-(eve-deftype RegisteredSlab [^:int32 n])
+(edt/deftype RegisteredSlab [^:int32 n])
 (slab/host-deftype RegisteredHost [n])
 
 (deftest existing-registry-is-the-only-identity-state
@@ -113,7 +114,7 @@
   (is (= 43 (-value (with-meta {} {'eve.portable-surface-test/-value (fn [_] 43)}))))
   (is (= 44 (-missing (with-meta {} {'eve.portable-surface-test/-missing (fn [_ x] x)}) 44))))
 
-(deftype Ordered [k]
+(host-deftype Ordered [k]
   c/IOrderKey
   (-order-key [_] k))
 

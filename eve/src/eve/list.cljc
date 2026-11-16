@@ -83,6 +83,20 @@
   [sio node-off]
   (slab/read-i32 sio node-off NODE_NEXT_OFFSET))
 
+(defn- list-seq
+  "A lazy host seq over the chain at off: one node read per step, and no
+   allocation in the list's domain. (EveVector's seq walks by index the
+   same way; a list walks by node offset.) An EveList is not its own seq:
+   the tail views next/more used to hand out each carried a fresh slab
+   header block, so every walk of an N-element list allocated N blocks
+   in its domain — a plain deref of a 50-element list took 50 blocks,
+   and a walk over a frozen view threw on the first step."
+  [sio off remaining]
+  (when (and (pos? remaining) (not= off NIL_OFFSET))
+    (lazy-seq
+     (cons (read-node-value sio off)
+           (list-seq sio (read-node-next sio off) (dec remaining))))))
+
 ;;=============================================================================
 ;; Header read/write
 ;;=============================================================================
@@ -143,7 +157,7 @@
   (count [_] (int cnt))
 
   clojure.lang.Seqable
-  (seq [this] (when (pos? cnt) this))
+  (seq [_] (when (pos? cnt) (list-seq sio__ head-off cnt)))
 
   clojure.lang.IMeta
   (meta [_] nil)
@@ -195,13 +209,11 @@
       (read-node-value sio__ head-off)))
   (more [_]
     (if (<= cnt 1)
-      (make-list sio__ 0 NIL_OFFSET)
-      (let [next-off (read-node-next sio__ head-off)]
-        (make-list sio__ (dec cnt) next-off))))
+      ()
+      (list-seq sio__ (read-node-next sio__ head-off) (dec cnt))))
   (next [_]
     (when (> cnt 1)
-      (let [next-off (read-node-next sio__ head-off)]
-        (make-list sio__ (dec cnt) next-off))))
+      (list-seq sio__ (read-node-next sio__ head-off) (dec cnt))))
 
   clojure.lang.IFn
   (invoke [_ n]

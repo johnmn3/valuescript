@@ -1,7 +1,9 @@
 (ns eve.hamt-batch
   "Bulk construction over already encoded HAMT entries [portable-hash key-bytes ...].
    No host hashing of values, slab reads, or intermediate path copies."
-  (:require [eve.hamt-util :as hu]
+  (:refer-clojure :exclude [long])
+  (:require [eve.host :refer [long]]
+            [eve.hamt-util :as hu]
             [eve.encoding :as enc]))
 
 (defn unique-entries

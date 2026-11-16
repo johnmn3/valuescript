@@ -1071,7 +1071,7 @@
            (set! pending nil))
          (alloc/stop-logging! sio) s))
      (defn ->transient-set [s]
-       (let [sio (alloc/scope-sio (d/-eve-sio s))]
+       (let [sio (alloc/transient-scope (d/-eve-sio s))]
          (->TransientEveHashSet (hash-set-from-header sio (d/-root-header-off s)) sio
                                 (when (zero? (ecore/count s)) (transient []))))))
 

@@ -29,7 +29,7 @@
    [eve.deftype-proto.data :as d]
    [eve.encoding :as enc]
    [eve.deftype-proto.serialize :as ser]
-   [eve.deftype :refer [eve-deftype]]
+   [eve.deftype :as edt]
    [eve.deftype-proto.alloc :as alloc]
    [eve.deftype.slab-runtime :as slab-rt]))
 
@@ -50,7 +50,7 @@
 ;; NDBuffer type — eve-deftype backed by slab memory
 ;;-----------------------------------------------------------------------------
 
-(eve-deftype NDBuffer [^:int32 elem-offset
+(edt/deftype NDBuffer [^:int32 elem-offset
                        data ;; serialized: backing EveArray
                        shape ;; serialized: vector of ints
                        strides] ;; serialized: vector of ints

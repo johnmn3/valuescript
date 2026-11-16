@@ -46,8 +46,7 @@
    [eve.batch2-validation-test :as batch2-test]
    [eve.batch3-validation-test :as batch3-test]
    [eve.batch4-validation-test :as batch4-test]
-   [eve.deftype.int-map-test :as int-map-test]
-   [eve.deftype.rb-tree-test :as rb-tree-test]
+   [eve.sorted-migration-test :as sorted-migration-test]
    [eve.numeric-tags-test :as numeric-tags-test]
    [eve.numeric-test :as numeric-test]
    [eve.overflow-test :as overflow-test]
@@ -200,18 +199,13 @@
 (defn- run-batch4! []
   (t/run-tests 'eve.batch4-validation-test))
 
-(defn- run-int-map! []
-  (t/run-tests 'eve.deftype.int-map-test))
-
-(defn- run-rb-tree! []
-  (t/run-tests 'eve.deftype.rb-tree-test))
+(defn- run-sorted-migration! []
+  (t/run-tests 'eve.sorted-migration-test))
 
 (defn- run-deftype! []
   (t/run-tests
     'eve.deftype-test
     'eve.type-io-test
-    'eve.deftype.int-map-test
-    'eve.deftype.rb-tree-test
     'eve.record-test
     'eve.deftype.type-id-test))
 
@@ -376,8 +370,7 @@
     'eve.batch2-validation-test
     'eve.batch3-validation-test
     'eve.batch4-validation-test
-    'eve.deftype.int-map-test
-    'eve.deftype.rb-tree-test
+    'eve.sorted-migration-test
     'eve.record-test
     'eve.portable-surface-test
     'eve.deftype.type-id-test
@@ -416,8 +409,7 @@
    "batch2"      run-batch2!
    "batch3"      run-batch3!
    "batch4"      run-batch4!
-   "int-map"     run-int-map!
-   "rb-tree"     run-rb-tree!
+   "sorted-migration" run-sorted-migration!
    "deftype"     run-deftype!
    "validation"  run-validation!
    "typed-array" run-typed-array!
@@ -468,7 +460,7 @@
 
 (def ^:private suite-names
   ["all" "core" "array" "slab" "slab-grow" "large-scale" "epoch-gc" "obj"
-   "deftype" "int-map" "rb-tree" "batch2" "batch3" "batch4" "validation"
+   "deftype" "sorted-migration" "batch2" "batch3" "batch4" "validation"
    "typed-array" "mem" "mmap" "mmap-slab" "mmap-atom" "mmap-atom-e2e"
    "mmap-domain" "conformance" "fuzz" "fixtures" "char-key" "em5" "hamt-util" "lustre" "lustre-bench"
    "dataset" "array-hosts" "tensor" "rrb-vector" "columnar-bench" "perf-audit" "perf" "perf-growable" "slab-leak" "net"

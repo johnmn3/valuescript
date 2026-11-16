@@ -5,11 +5,11 @@
   (:refer-clojure :exclude [deftype])
   (:require #?(:cljs [cljs.test :refer-macros [deftest is testing]]
                :default [clojure.test :refer [deftest is testing]])
-            [eve.deftype #?@(:cljs [:refer-macros [deftype]] :default [:refer [deftype]])]
+            [eve.deftype-proto.macros #?@(:cljs [:refer-macros [host-deftype]] :default [:refer [host-deftype]])]
             [eve.edn :as edn]
             [eve.numeric :as n]))
 
-(deftype EdnPoint [x y])
+(host-deftype EdnPoint [x y])
 
 (deftest plain-edn-reads-as-clojure
   (is (= {:a [1 2 3] :b #{:x} :c "s" :d nil :e true}

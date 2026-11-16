@@ -72,6 +72,19 @@
       (slab/write-i32! sio node-off (* i 4) NIL_OFFSET))
     node-off))
 
+(defn- write-node!
+  "A fresh node holding the i32 words offs (at most NODE_SIZE, the rest
+   NIL_OFFSET), written with ONE block write — not alloc-node!'s NODE_SIZE
+   NIL writes and then one write per word. Same bytes. (A PSS leaf insert
+   assembles its whole vector; on basilisp the per-word writes were most
+   of it, 2026-11-15.)"
+  [sio offs]
+  (let [node-off (slab/alloc! sio (* NODE_SIZE 4))
+        n (count offs)
+        words (if (< n NODE_SIZE) (into (vec offs) (repeat (- NODE_SIZE n) NIL_OFFSET)) (vec offs))]
+    (slab/write-bytes! sio node-off 0 (enc/i32s->bytes-le (eve.host/int-array words)))
+    node-off))
+
 ;; A published node's (or this thread's own transient node's) words: the hot read path's plain node read
 ;; (eve.deftype-proto.alloc/node-i32; jvm-heap-grade step 3).
 (defn node-get [sio node-off i]
@@ -655,7 +668,7 @@
 
      (defn ->transient-vec [v]
        ;; the vector read through a scope of its own over its domain: what its ops allocate is logged there
-       (let [sio (alloc/scope-sio (d/-eve-sio v))]
+       (let [sio (alloc/transient-scope (d/-eve-sio v))]
          (->TransientEveVector (vec-from-header sio (d/-root-header-off v)) sio))))
 
 ;;=============================================================================
@@ -843,46 +856,22 @@
   [sio val-offs]
   (let [cnt (count val-offs)]
     (if (zero? cnt)
-      (let [empty-tail (alloc-node! sio)]
+      (let [empty-tail (write-node! sio [])]
         (write-vec-header! sio 0 SHIFT_STEP NIL_OFFSET empty-tail 0))
       (let [toff     (tail-offset-calc cnt)
-            tail-off (let [t-off (alloc-node! sio)]
-                       (dorun (map-indexed
-                                (fn [i v-off]
-                                  (slab/write-i32! sio t-off (* i 4) v-off))
-                                (subvec val-offs toff cnt)))
-                       t-off)
+            tail-off (write-node! sio (subvec val-offs toff cnt))
             trie-val-offs (subvec val-offs 0 toff)
             [root sft]
             (if (empty? trie-val-offs)
               [NIL_OFFSET SHIFT_STEP]
-              (let [leaf-nodes
-                    (mapv (fn [chunk]
-                            (let [node-off (alloc-node! sio)]
-                              (dorun (map-indexed
-                                       (fn [i v-off]
-                                         (slab/write-i32! sio node-off (* i 4) v-off))
-                                       chunk))
-                              node-off))
-                          (partition-all NODE_SIZE trie-val-offs))]
+              (let [leaf-nodes (mapv (fn [chunk] (write-node! sio chunk))
+                                     (partition-all NODE_SIZE trie-val-offs))]
                 (loop [nodes leaf-nodes sh SHIFT_STEP]
                   (if (<= (count nodes) NODE_SIZE)
-                    (let [root-off (alloc-node! sio)]
-                      (dorun (map-indexed
-                               (fn [i child-off]
-                                 (slab/write-i32! sio root-off (* i 4) child-off))
-                               nodes))
-                      [root-off sh])
-                    (let [parent-nodes
-                          (mapv (fn [chunk]
-                                  (let [node-off (alloc-node! sio)]
-                                    (dorun (map-indexed
-                                             (fn [i child-off]
-                                               (slab/write-i32! sio node-off (* i 4) child-off))
-                                             chunk))
-                                    node-off))
-                                (partition-all NODE_SIZE nodes))]
-                      (recur parent-nodes (+ sh SHIFT_STEP)))))))]
+                    [(write-node! sio nodes) sh]
+                    (recur (mapv (fn [chunk] (write-node! sio chunk))
+                                 (partition-all NODE_SIZE nodes))
+                           (+ sh SHIFT_STEP))))))]
         (write-vec-header! sio cnt sft root tail-off (- cnt toff))))))
 
 (defn- -write-vec-coll!
@@ -910,15 +899,22 @@
   (let [sio (d/-eve-sio v)
         [cnt shift root tail _tail-len] (read-vec-header sio (d/-root-header-off v))
         toff (tail-offset-calc cnt)]
-    (mapv (fn [n]
-            (if (>= n toff)
-              (node-get sio tail (- n toff))
-              (loop [node-off root sh shift]
-                (let [idx (bit-and (unsigned-bit-shift-right n sh) MASK)]
-                  (if (zero? sh)
-                    (node-get sio node-off idx)
-                    (recur (node-get sio node-off idx) (- sh SHIFT_STEP)))))))
-          (range cnt))))
+    ;; one trie descent per leaf node, then its words in order (not a
+    ;; root-to-leaf descent per element)
+    (let [words (fn [acc node-off n]
+                  (loop [acc acc i 0]
+                    (if (< i n) (recur (conj acc (node-get sio node-off i)) (inc i)) acc)))
+          trie (reduce
+                 (fn [acc base]
+                   (let [leaf (loop [node-off root sh shift]
+                                (if (zero? sh)
+                                  node-off
+                                  (recur (node-get sio node-off (bit-and (unsigned-bit-shift-right base sh) MASK))
+                                         (- sh SHIFT_STEP))))]
+                     (words acc leaf (min NODE_SIZE (- toff base)))))
+                 []
+                 (range 0 toff NODE_SIZE))]
+      (words trie tail (- cnt toff)))))
 
 (defn build-vec
   "An EveVector whose elements are the EXISTING value blocks

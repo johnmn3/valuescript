@@ -4,9 +4,10 @@
    lookup is rewritten to eve.core/get."
   (:require [clojure.test :refer [deftest is]]
             [eve.deftype :as edt]
+            [eve.deftype-proto.macros :refer [host-deftype]]
             [eve.host-completion]))
 
-(edt/deftype LocalRec [m]
+(host-deftype LocalRec [m]
   clojure.lang.ILookup
   (valAt [_ k] (get m k))
   (valAt [_ k nf] (get m k nf))
@@ -70,7 +71,7 @@
         (is (true? (binding [*ns* (create-ns 'user)] (lookup)))
             "plain user/library namespaces still present")))))
 
-(edt/deftype LocalSeq [xs]
+(host-deftype LocalSeq [xs]
   clojure.lang.Seqable
   (seq [_] (seq xs)))
 
@@ -85,7 +86,7 @@
 
 ;; Map-shaped JVM declarations do not have to spell out Iterable. In SCI
 ;; map mode the adapter must supply it for native hash/set consumers.
-(edt/deftype MapWithoutIterator [m]
+(host-deftype MapWithoutIterator [m]
   clojure.lang.ILookup
   (valAt [_ k] (get m k))
   (valAt [_ k nf] (get m k nf))
@@ -105,7 +106,7 @@
       (is (= #{x} (hash-set x)))
       (is (= #{[:a 1] [:b 2]} (set x))))))
 
-(edt/deftype LookupOnly [m]
+(host-deftype LookupOnly [m]
   clojure.lang.ILookup
   (valAt [_ k] (get m k))
   (valAt [_ k nf] (get m k nf)))
