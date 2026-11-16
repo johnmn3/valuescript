@@ -197,5 +197,76 @@ The float64 field is not inlined (`jit_wasm.vs:4817-4818` `w5-field-code-ok?`: i
 calls an iteration (`r.so`, `box-i32` of the layout code, the `rt-field` row, `num-add/2`, `r.cy`, `r.sc`) and two
 fresh boxes: the row's `mk_dbl` and the sum's.
 
-*(pending: §5 the clean per-operation table, §6 disassembly attributions and the fuel profile, §7 levers, §8 the ranked
-change list)*
+## 5. Batch 3 — source-level levers on the flat-shaped read (measured here, Nov 16 2026, 12:20–12:23 AM ET)
+
+Source `t3/u16.vs` (a u16 offset slot of a 64,000-byte string, then the byte it names — every variant answers
+20,200,000), compiled twice: `VS_UNI_FRAME=bytes` (three runs, the minimum) and the default DSL backend (one run).
+Log `t4/batch3.log`, table `tables/batch3-hints-u16ab.md`. Three plain runs of the default backend with the inliner
+column are §6's batch 2b.
+
+| variant | ns/op, byte emitter | ns/op, DSL backend | B allocated/op |
+|---|---:|---:|---:|
+| the helper fn `u16-at`, called with a computed index (phase 1's row) | 1,067 | 1,196 | 192 |
+| **the same helper fn, its index argument a local** | **17.4** | 19.7 | 0 |
+| the same shape with a value under 4,096 (row calls, no fresh box) | 189 | 188 | 0 |
+| the helper's value let-bound inside it (computed raw, boxed once) | 510 | 523 | 160 |
+| a multi-arity helper (inlined all the same) | 1,056 | 1,054 | 192 |
+| the helper with `^long` / `^String` hints | **7,548** | 7,799 | 1,055 |
+| the helper with `unchecked-add` / `unchecked-multiply` / `unchecked-inc` | 1,047 | 1,110 | 192 |
+| written out as a macro would expand it (the index expression twice, no `let`) | 17.6 | 19.2 | 0 |
+| by hand, `let`s around the `recur` | 17.6 | 18.6 | 0 |
+| the helper fn called in a `let` around the `recur` | 17.6 | 17.7 | 0 |
+| `mmap/u16` then `mmap/u8` at the string's payload address, in place | **10.9** | 12.7 | 0 |
+| the memory arms behind two helper fns, nested | 2,475 | 2,543 | 320 |
+| the memory arms behind the helper fns, `let` around the `recur` | 11.2 | 11.0 | 0 |
+| `mmap/i32` + sum | 10.7 | 11.9 | 0 |
+| `mmap/i64` + sum | 10.3 | 10.5 | 0 |
+| `mmap/f64` + double sum | 2,759 | 3,172 | 335 |
+| `mmap/u16` / `mmap/u8` with the address a `let`-bound (boxed) local of the frame | 1,431 | 1,349 | 255 |
+
+- **The same one-line helper costs 1,067 ns or 17 ns — 61× — on how its call site is written.** A computed argument
+  makes THE INLINER wrap the copy in a `let`; the rung does not type that `let`; the copy compiles boxed (§2). Bind the
+  argument to a local first — in a `let` around the `recur` — and the inliner substitutes the local, there is no
+  wrapping `let`, and the whole read is inline. This is a lever a user can pull today.
+- **The memory arms are the floor: 11 ns, of which about 9 is the iteration's unused scope** (`r.so` / `r.sc`: a
+  memory arm is not on the purity list, `jit_wasm.vs:9393-9411`). u8, u16, i32 and i64 are inline loads. **`mmap/f64`
+  is not** (`w5-rung-opname`, `:3381-3384`: ops 40–47 are the integer arms only): 2,759 ns and 6.5 boxes a read — a
+  flat float64 column cannot be read unboxed today.
+- **The two emitters agree**: `VS_UNI_FRAME=bytes` and the default backend give the same bytes allocated on every row
+  and times inside the box's noise. `VS_UNI_FRAME=why` names one gap in the whole program, the `ns` form
+  (`UNI-GAP w5-emit-typed: type 1313755936`): no defn here fell off the typed frame. The slow rows are typed frames
+  compiling boxed code, not fallback frames.
+- **`defmacro` is refused by the default compile**: `X 2 0 1489 macroexpand: the macro cm.u16/u16m is not loaded — a
+  user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session
+  compile)`, rc 75 (`t3/u16.compile.err.macro-refused`). The "macro" row above is the expansion written by hand.
+
+**Type hints, casts, unchecked math, `definline`, `^:pure`** (source `t4/hints.vs`; every nth row carries the argument's
+box as well as the sum's — §3 point 2 — so read them against each other):
+
+| `(recur (inc i) (+ s (nth v (bit-and i 1023))))` and its variants | ns/op | `-C inlining=y` | B allocated/op |
+|---|---:|---:|---:|
+| plain | 1,632 | 1,282 | 191 |
+| `(long (nth …))` | 1,618 | 1,302 | 191 |
+| `^long (nth …)` | 1,589 | 1,261 | 191 |
+| `(let [x (long (nth …))] …)` around the recur | 1,601 | 1,224 | 191 |
+| `(let [^long x (nth …)] …)` around the recur | 1,560 | 1,149 | 191 |
+| `unchecked-add` | 1,724 | 1,302 | 191 |
+| `(int (nth …))` | 1,761 | 1,510 | 191 |
+| the add in a `definline` | 1,583 | 1,284 | 191 |
+| loop locals initialised `(long 0)` | 1,590 | 1,208 | 191 |
+| the add in a helper `(defn add-h ^long [^long s ^long x] (+ s x))` | **6,975** | 5,699 | 1,023 |
+| the sum kept under 1,024 (`bit-and`), so only the argument's box is fresh | 874 | 623 | 157 |
+| doubles: plain / `(double (nth …))` | 2,009 / 2,075 | 1,454 / 1,645 | 191 |
+| a real call of a `^:pure` fn / of the same fn unmarked | 23.5 / 23.7 | 16.1 / 15.7 | 0 |
+
+- **No hint, cast or unchecked op brings a boxed number into the rung.** Every variant allocates the same 191 B. The
+  rung has no producer that takes a boxed operand (`jit_wasm.vs:3444`: `long` is typed only over an operand that is
+  already a rung long; `double` has no arm).
+- **A `^long` hint costs 4–7×.** The analyzer lowers a parameter hint to `(loop [s (long s) x (long x)] body)` and a
+  return hint to `(unchecked-long (loop [s s x x] …))` (`analyzer.vs:1737-1785`): two loops with carried boxed locals
+  and three conversion rows a call — `t4/H-param.txt`: `num-long/1` ×2, `num-add/2`, `num-ulong/1`, `r.cy` ×5,
+  `r.so` ×4 — seven materialized scopes an iteration (class 5: 1,399,743 for 200,000 iterations).
+- `^:pure` changes nothing (the emitter's purity is its own proof, `w5-sc-pure?`); `definline` is a `defn`.
+
+*(pending: §6 the clean per-operation table and batch 2b, §7 disassembly attributions and the fuel profile, §8 the
+ranked change list)*
