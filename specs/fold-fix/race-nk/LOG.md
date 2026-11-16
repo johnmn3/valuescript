@@ -267,3 +267,29 @@ re-evaluated site reuses); (2) PAIR14-SEQFIX — r3/apply_seqfix.py, muse's appl
 stale → one serial mint of analyzer.vs + core.vs, check, link, land. r3/r3-build.sh, r3/r3-chain.sh (bars through `vs`).
 Not in R3, named: the 3 capture defs (~0.5 ms; the chunk path's cap registry shares their names); rt-row-map's
 vector seals (moving them to pending only moves them into the HAMT seal).
+
+## 2026-11-16 4:42 PM ET — Step 2 (half): THE BOOT-SNAPSHOT PROBE — hello 25–45 ms → 5–7 ms, vanilla hashes = cfast
+What a program's boot is (perf, hello.vs, `vs-embed mesh`, 20 kHz): the linked `_start` is a prologue + a try_table whose
+body is 851 leaf relocations (`leg!buf` · memory.init · `leg!intern` · global.set — the transform's image globals) and
+117 core-form `leg:def.set`s, then `run-begin`, the program's own forms (each followed by `form-end`), `at-exit`.
+Outermost-frame samples: leg!intern 40 %, def.set/vr-set 32 %, run-begin's hold-reset 7 %, the program's forms ~6 %;
+leaf w198 (SHA-256 compress, the seals) ~35 %.
+Probe (measuring aid; snap/snapgen.py — tooling — and `vs-embed mesh` VS_MESH_SNAP=<file>, off unless set):
+snapgen splits `_start` at the `call run-begin` statement into `vs_boot` (prologue, relocations, core forms, then every
+mutable global — 1,380 for hello, 1,933 for vanilla — stored into the 16 KiB gap between the last active data segment
+and the TCB) and `vs_run` (same prologue and handler, run-begin onward); `vs_restore` loads the globals back. The host,
+when the file exists: every instance built (READY), the file mapped MAP_PRIVATE | MAP_FIXED over the shared memory,
+vs_thread_init (its REGION_CTR bump is monotone; it rewrites the worker count), GO, vs_restore, vs_run. When it does
+not: vs_boot, the memory's non-zero 4 KiB pages written sparse (temp + rename), vs_run.
+- hello: plain main_end 24.9 / 26.4 / 26.4 / 33.5 / 45.2 ms; restored 5.2 / 5.2 / 5.2 / 7.0 / 10.3 ms (interleaved, 1w);
+  the map itself 0.06–0.08 ms; the image 50.6 MB logical, 3.9 MB allocated (4.4 MB for vanilla).
+- vanilla R2 v500k: full-output hash = cfast's (9259dd6c5f124c92) plain and restored at 1w and 4w; exit 83.6–118.3 ms
+  plain vs 64.4–81.5 restored at 4w, 87.9–101.0 vs 65.6–114.3 at 1w (UNDER the R3 link's load — indicative only).
+- What boot reads from the host: neither args nor env (a run with QQQARGQQQ7 / SNAPPROBE_ENV=ZZZENVZZZ9: neither string
+  in the image). Two boots of the same config differ in ~53 k bytes: offset 592 (0x250) is the kernel's PAGE-CID SALT
+  (boot.vs:277–281, 32 bytes of WASI random_get, L14 C3) and the ~3.5 k 15-byte runs are the salted page CIDs. A restored
+  run therefore carries the snapshot run's salt — the salt cannot be redrawn after restore (the image's page CIDs are
+  salted with it). Named property, not a defect: per-cache-entry salt instead of per-process.
+Productization path (Step 2's unit, not yet built): the split done by wasm-threads/transform.py on the binary (no WAT
+round trip — the probe's drops the name section), the image keyed beside THE MESH RUN CACHE's cwasm by the module's
+sha256 + host build, 0600 in the user's cache dir, written once on a miss.
