@@ -5,7 +5,9 @@
 #   git clone --single-branch --branch grok/1brc-fold-fix \
 #     https://github.com/johnmn3/valuescript.git ~/1brc-vs \
 #     && bash ~/1brc-vs/specs/fold-fix/mac/run-bars-mac.sh
-# Later runs: the same bash line; this script git-fetch + fast-forward-only (never pushes).
+# Later runs (clone already at ~/1brc-vs): fetch the updated script, then re-run; never pushes.
+#   git -C ~/1brc-vs fetch origin grok/1brc-fold-fix && git -C ~/1brc-vs merge --ff-only origin/grok/1brc-fold-fix \
+#     && bash ~/1brc-vs/specs/fold-fix/mac/run-bars-mac.sh
 #   SKIP_CALM=1 REPS=5 VS_BENCH=/path/to/official/inputs bash ~/1brc-vs/specs/fold-fix/mac/run-bars-mac.sh
 #   bash ... --dry-run      # prereqs and plan only
 #   bash ... --self-test    # shims, seeded-input pins, cfast smoke (safe on Linux too)
@@ -16,8 +18,15 @@
 #   3  C parity at 5M+ (m5 vanilla <= 1.1x cfast)
 #   4  past C cold, with content-addressed repeats
 #
+# Python/wasmtime is provisioned, not hinted: the ctime4 run-ctime5-mac.sh pattern
+# (a venv in the work dir + pip install wasmtime; Mac r3, 2026-11-14) plus
+# ladder-mac.sh's PATH prepend so pair7-ladder's python3, python3 -I, and env -i
+# all resolve to it. wasmtime==45.0.0 supports Python >= 3.9 (Apple 3.9.6 is fine).
+# Existing working interpreters (including ~/1brc-jobs/repro-pair6-mac/tree/vs/.venv)
+# are reused when they already import wasmtime.
+#
 # Env: VS_HOME (~ /1brc-vs)  VS_WORK (~ /1brc-jobs/mac-bars)  VS_BENCH  VS_PAIR_DIR
-#      VS_REPO  VS_BRANCH  REPS (3)  CALM_MAX (3)  CALM_WAIT (2700)  SKIP_CALM=1
+#      VS_REPO  VS_BRANCH  VS_PYTHON  REPS (3)  CALM_MAX (3)  CALM_WAIT (2700)  SKIP_CALM=1
 set -euo pipefail
 
 VS_HOME=${VS_HOME:-$HOME/1brc-vs}
@@ -133,6 +142,66 @@ SH
   say "shims: stat/timeout/sha256sum/nproc at $SHIMS"
 }
 
+# Select a Python that can `import wasmtime`, or build $VS_WORK/venv and pip-install
+# wasmtime==45.0.0 there. Pattern: ctime4/run-ctime5-mac.sh (venv in the work dir)
+# + ladder-mac.sh (venv bin first on PATH so pair7-ladder's python3 / python3 -I /
+# env -i all resolve to it). Never stop just to print a pip hint.
+py_wasmtime_ok() { "$1" -c "import wasmtime; from wasmtime import SharedMemory" >/dev/null 2>&1; }
+
+ensure_python() {
+  local p resolved base venv=$VS_WORK/venv ver
+  PY=""
+  mkdir -p "$VS_WORK"
+  for p in ${VS_PYTHON:+"$VS_PYTHON"} \
+           "$venv/bin/python3" \
+           "$HOME/1brc-jobs/repro-pair6-mac/tree/vs/.venv/bin/python3" \
+           "$HOME/pair6-src/vs/.venv/bin/python3" \
+           /opt/homebrew/bin/python3 /usr/local/bin/python3 \
+           python3.13 python3.12 python3.11 python3.10 python3.9 python3; do
+    [ -n "$p" ] || continue
+    if [ -x "$p" ]; then resolved=$p
+    elif command -v "$p" >/dev/null 2>&1; then resolved=$(command -v "$p")
+    else continue
+    fi
+    if py_wasmtime_ok "$resolved"; then
+      PY=$resolved
+      say "python: $PY already imports wasmtime"
+      break
+    fi
+  done
+  if [ -z "$PY" ]; then
+    base=""
+    for p in /opt/homebrew/bin/python3 /usr/local/bin/python3 \
+             python3.13 python3.12 python3.11 python3.10 python3.9 python3; do
+      command -v "$p" >/dev/null 2>&1 || continue
+      resolved=$(command -v "$p")
+      if "$resolved" -c "import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)" 2>/dev/null; then
+        base=$resolved; break
+      fi
+    done
+    [ -n "$base" ] || die "no python3 >= 3.9 found (wasmtime==45.0.0 requires it)"
+    if [ $DRY -eq 1 ]; then
+      say "would build venv at $venv from $base ($($base --version 2>&1)) and pip install wasmtime==45.0.0"
+      PY=$base
+    else
+      say "python wasmtime module missing; building venv at $venv from $base ($($base --version 2>&1))"
+      "$base" -m venv "$venv" || die "venv creation failed at $venv"
+      if ! "$venv/bin/python3" -m pip --version >/dev/null 2>&1; then
+        "$venv/bin/python3" -m ensurepip --upgrade || die "ensurepip failed in $venv"
+      fi
+      "$venv/bin/python3" -m pip install -q "wasmtime==45.0.0" || die "pip install wasmtime==45.0.0 failed"
+      py_wasmtime_ok "$venv/bin/python3" || die "venv wasmtime still unimportable after pip install"
+      PY="$venv/bin/python3"
+      say "python wasmtime module: installed wasmtime==45.0.0 in $venv"
+    fi
+  fi
+  local pydir
+  pydir=$(cd "$(dirname "$PY")" && pwd)
+  export PATH="$pydir:$PATH"
+  ver=$("$PY" -c "import importlib.metadata as m; print(m.version('wasmtime'))" 2>/dev/null || echo present)
+  say "python $($PY --version 2>&1) at $PY; wasmtime-py $ver"
+}
+
 prereq() {
   local miss=0
   hint() { say "  install: $1"; miss=1; }
@@ -141,21 +210,16 @@ prereq() {
   command -v node >/dev/null || hint "brew install node"
   if ! command -v clang >/dev/null && ! command -v cc >/dev/null; then hint "xcode-select --install   (clang for cfast)"; fi
   if ! command -v wasmtime >/dev/null; then hint "brew install wasmtime    (CLI; vs compile uses it)  — or: curl https://wasmtime.dev/install.sh -sSf | bash"; fi
-  if ! python3 -c 'import wasmtime' 2>/dev/null; then
-    say "wasmtime Python package is not importable (vs-mesh pins wasmtime==45.0.0)"
-    hint "python3 -m pip install --user 'wasmtime==45.0.0'"
-  else
-    ver=$(python3 -c 'import importlib.metadata as m; print(m.version("wasmtime"))' 2>/dev/null || echo unknown)
-    case "$ver" in 45.*) ;; *) say "WARN: wasmtime py is $ver, vs-mesh pins 45.0.0";; esac
-  fi
   if ! command -v sha256sum >/dev/null && ! command -v shasum >/dev/null; then hint "shasum (macOS) or sha256sum"; fi
   local free_k; free_k=$(df -k "$HOME" | awk 'END{print $4}')
   [ "${free_k:-0}" -ge 2000000 ] || say "WARN: ${free_k}K free in HOME; 2GB is a comfortable floor (repo + pair 9 + 75MB inputs)"
   command -v git >/dev/null && say "git $(git --version | awk '{print $3}')"
-  command -v python3 >/dev/null && say "python3 $(python3 -c 'import sys; print(".".join(map(str,sys.version_info[:3])))')"
+  command -v python3 >/dev/null && say "python3 $(python3 -c 'import sys; print(".".join(map(str,sys.version_info[:3])))') ($(command -v python3))"
   command -v node >/dev/null && say "node $(node --version 2>/dev/null)"
   command -v wasmtime >/dev/null && say "wasmtime CLI $(wasmtime --version 2>/dev/null | head -1)"
-  python3 -c 'import importlib.metadata as m; print("wasmtime py", m.version("wasmtime"))' 2>/dev/null || true
+  if command -v python3 >/dev/null && python3 -c 'import wasmtime' 2>/dev/null; then
+    python3 -c 'import importlib.metadata as m; print("wasmtime py", m.version("wasmtime"))' 2>/dev/null || true
+  fi
   say "host: $(uname -s) $(uname -m) ncpu=$(ncpu) load1=$(load1 2>/dev/null || echo '?')"
   [ $miss -eq 0 ] || die "missing prerequisites (install the hints above, then re-run)"
 }
@@ -592,7 +656,19 @@ PY
   "$cc" -O3 -pthread -o "$tmp/cfast" "$tmp/cfast.c" || die "self-test cfast compile failed"
   "$tmp/cfast" "$tmp/v500k.txt" --workers 1 >"$tmp/out" 2>"$tmp/err" || die "self-test cfast run failed"
   grep -q 'stations=407' "$tmp/out" || die "self-test cfast output missing stations=407"
-  say "self-test PASS  sha shim ok, timeout shim ok, seeded pins dda738e7/9113e718, cfast smoke ok"
+  # Exercise the ctime4 venv provision path even if system python already has wasmtime.
+  local base venvpy
+  base=$(command -v python3)
+  say "self-test: building venv at $tmp/venv from $base and pip installing wasmtime==45.0.0"
+  "$base" -m venv "$tmp/venv" || die "self-test venv creation failed"
+  if ! "$tmp/venv/bin/python3" -m pip --version >/dev/null 2>&1; then
+    "$tmp/venv/bin/python3" -m ensurepip --upgrade || die "self-test ensurepip failed"
+  fi
+  "$tmp/venv/bin/python3" -m pip install -q "wasmtime==45.0.0" || die "self-test pip install wasmtime==45.0.0 failed"
+  venvpy=$tmp/venv/bin/python3
+  py_wasmtime_ok "$venvpy" || die "self-test venv wasmtime unimportable"
+  "$venvpy" -c "import importlib.metadata as m; v=m.version('wasmtime'); assert v.startswith('45.'), v"
+  say "self-test PASS  sha shim ok, timeout shim ok, seeded pins dda738e7/9113e718, cfast smoke ok, venv wasmtime==45.0.0 ok"
 }
 
 # ----- main -----
@@ -611,6 +687,7 @@ fi
 say "1BRC bars for ValueScript   host=$OS $(uname -m)   VS_HOME=$VS_HOME   VS_WORK=$VS_WORK"
 if [ $DRY -eq 1 ]; then
   set +e
+  ensure_python
   prereq
   set -e
   sync_repo
@@ -623,6 +700,7 @@ if [ $DRY -eq 1 ]; then
   exit 0
 fi
 
+ensure_python
 prereq
 LOG=$LOGDIR/bars-$(stamp).log
 say "log $LOG"
