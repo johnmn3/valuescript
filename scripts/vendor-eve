@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# vendor-eve — VS's own copy of Eve: vendor/eve, exactly what VS reads of an Eve tree, at a recorded commit.
+#
+#   scripts/vendor-eve <eve-git-repository> [<rev>]   export <rev> (default HEAD) of that repository into vendor/eve
+#   scripts/vendor-eve --check                        hold vendor/eve to its manifest: EVE-VENDORED CURRENT, or DRIFT
+#                                                     / ABSENT with exit 1
+#
+# WHY. VS is one of Eve's hosts and composes Eve's namespaces (the launcher's eve_vs_roots: Eve's src and the roots of
+# its hosts.edn :vs row). Inside atom.broker Eve's tree stood beside vs/. The standalone repository has no "beside":
+# MEASURED 2026-11-16 at release/vs 03afb7404, `git ls-files | grep -c '/eve/.*\.cljc$'` = 0 — VS's new home was
+# created without its Eve, and its README named a public pin nothing checked. This puts the tree back, in the place
+# vendor/cljs already set the precedent for, with the commit it came from written down and checkable.
+#
+# WHAT IS COPIED: hosts.edn, src/, every root of hosts.edn's :vs row, and Eve's LICENSE / NOTICE / epl-v10.html — the
+# commit's bytes by `git archive`, never a working tree's. Nothing else of Eve: its tests, documents and the other
+# hosts' adapters stay in Eve's repository.
+#
+# THE MANIFEST, vendor/eve/VENDORED.edn: where the tree came from (EVE_REPOSITORY and EVE_BRANCH name them; the commit
+# and its date are read from the repository), the :vs row's roots as read, the file count, and ONE digest — sha256 over
+# the sorted `<sha256>  <path>` lines of every file but the manifest. --check recomputes the count and the digest; an
+# edit under vendor/eve reads DRIFT. To move the pin, run this again over the new commit: the whole directory is
+# replaced, so a file Eve deleted does not linger.
+set -euo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"; D="$VS/vendor/eve"; M="$D/VENDORED.edn"
+digest() { ( cd "$D" && find . -type f ! -name VENDORED.edn -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sed 's#  \./#  #' | sha256sum | cut -d' ' -f1 ); }
+count() { find "$D" -type f ! -name VENDORED.edn | wc -l | tr -d ' '; }
+field() { sed -n "s/^[ {]*:$1 *\"\{0,1\}\([^\"}]*\)\"\{0,1\}.*/\1/p" "$M" | head -1; }
+
+if [ "${1:-}" = --check ]; then
+  [ -f "$M" ] || { echo "EVE-VENDORED ABSENT: no vendor/eve/VENDORED.edn"; exit 1; }
+  want="$(field digest)"; n="$(field files)"; got="$(digest)"; c="$(count)"
+  if [ "$want" = "$got" ] && [ "$n" = "$c" ]; then
+    echo "EVE-VENDORED CURRENT: $(field branch) @ $(field commit | cut -c1-12) · $c files · digest ${got:0:16}"; exit 0
+  fi
+  echo "EVE-VENDORED DRIFT: digest ${got:0:16} (manifest ${want:0:16}) · files $c (manifest $n)"; exit 1
+fi
+
+[ $# -ge 1 ] || { sed -n '2,6p' "$0" >&2; exit 2; }
+SRC="$(cd "$1" && pwd)"; REV="${2:-HEAD}"
+commit="$(git -C "$SRC" rev-parse "$REV^{commit}")"
+roots="$(git -C "$SRC" show "$commit:hosts.edn" | sed -n '/^ *:vs /,/\]/p' | grep -o '"[^"]*"' | tr -d '"')"
+[ -n "$roots" ] || { echo "vendor-eve: hosts.edn at $commit has no :vs row" >&2; exit 1; }
+extras=(); for f in LICENSE NOTICE epl-v10.html; do git -C "$SRC" cat-file -e "$commit:$f" 2>/dev/null && extras+=("$f"); done
+t="$(mktemp -d)"
+# shellcheck disable=SC2086
+git -C "$SRC" archive "$commit" -- hosts.edn src $roots "${extras[@]}" | tar -x -C "$t"
+[ -f "$t/hosts.edn" ] && [ -d "$t/src" ] || { echo "vendor-eve: the export holds no hosts.edn or no src/" >&2; exit 1; }
+rm -rf "$D"; mkdir -p "$VS/vendor"; mv "$t" "$D"; chmod 755 "$D"
+{
+  echo ";; vendor/eve — VS's copy of Eve: what VS reads of Eve's tree, at one commit. Written by scripts/vendor-eve and"
+  echo ";; held by scripts/vendor-eve --check. Do not edit here: change Eve in its repository, then vendor the new commit."
+  echo "{:repository \"${EVE_REPOSITORY:-unnamed}\""
+  echo " :branch     \"${EVE_BRANCH:-unnamed}\""
+  echo " :commit     \"$commit\""
+  echo " :committed  \"$(git -C "$SRC" log -1 --format=%cI "$commit")\""
+  echo " :roots      [\"src\" $(printf '"%s" ' $roots | sed 's/ $//')]"
+  echo " :files      $(count)"
+  echo " :digest     \"$(digest)\"}"
+} > "$M"
+echo "vendor-eve: vendor/eve <- ${EVE_BRANCH:-$REV} @ ${commit:0:12} · $(count) files · digest $(field digest | cut -c1-16)"
