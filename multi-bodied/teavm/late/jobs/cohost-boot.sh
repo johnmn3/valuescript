@@ -29,7 +29,7 @@ cd $REPO
 GENBLOB=$(git rev-parse HEAD:multi-bodied/teavm/gen/spike/GenResources.java | cut -c1-12)
 OUTLINERBLOB=$(git rev-parse HEAD:multi-bodied/teavm/fork/core/src/main/java/org/teavm/backend/wasm/generate/WasmFunctionOutliner.java | cut -c1-12)
 TARGETBLOB=$(git rev-parse HEAD:multi-bodied/teavm/fork/core/src/main/java/org/teavm/backend/wasm/WasmGCTarget.java | cut -c1-12)
-JVMBLOB=$(git rev-parse HEAD:multi-bodied/route2-teavm/vendor/cohost/hosts/jvm.clj | cut -c1-12)
+JVMBLOB=$(git hash-object vendor/cohost/hosts/jvm.clj | cut -c1-12)   # vendored (deps.edn cohost/cohost): derived, not in HEAD
 PLUGINBLOB=$(git rev-parse HEAD:multi-bodied/teavm/plugin/spike/StubPlugin.java | cut -c1-12)
 URLSBLOB=$(git rev-parse HEAD:multi-bodied/teavm/plugin/spike/ResourceUrls.java | cut -c1-12)
 REFLBLOB=$(git rev-parse HEAD:multi-bodied/teavm/fork/core/src/main/java/org/teavm/reflection/ReflectionDependencyListener.java | cut -c1-12)

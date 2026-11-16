@@ -1,14 +1,45 @@
-# Vendored trees on vs-cohost
+# Vendored dependencies
 
-vs-cohost carries its dependencies in-tree (no git deps for these paths). Paths follow atom.broker's layout, so the
-TeaVM/cohost scripts find them as `$REPO/multi-bodied` and `$REPO/eve`.
+Eve and cohost are vendored through cohost's vendoring (cohost.cljc `tools/vendoring.py` over the re-vendor driver
+`tools/revendor.py`). `deps.edn` is the only place a pin is written.
 
-| Path | Source repo | Branch | Commit | Our patches on top |
-|---|---|---|---|---|
-| `multi-bodied/`, `docs/clojure-runtime/` | johnmn3/atom.broker | lane-m/teavm-u-repl-j6-pin25 | b4ff5be0a4d4dc9b3566750e55ebd3311d6dddf3 | (vs-cohost commits after the import) |
-| `multi-bodied/route2-teavm/vendor/cohost/` (= `src/cohost`; COHOST-PIN) | johnmn3/cohost.cljc | main | 60c6c3a60ad87ca0738d21e247ad584d138e414a | `cohost/io.cljc`: Frame/TBox host split — a TeaVM AOT pushes the with-out-str `*out*` frame with `Var/pushThreadBindings` and reads the print-flag bindings with `Var/getThreadBindings` (public API, Frame opaque) instead of 0e8f556's hidden-class accessors to Var internals; a JVM keeps the direct path (COHOST-SURGICAL) |
-| `eve/` (= repo root) | johnmn3/atom.broker | release/eve-0.9.3.2 | 420fbad0664c6666a5a4f9485f0c7330e2a81d77 | 1. TeaVM wasm-gc host seat (7 `adapters/*/teavm` + hosts.edn `:teavm`), replayed from c19cff0a4d4a, which the release removed in f0693941e; 2. TeavmHeap i32 ops by bit pattern (unsigned CAS), pin22's fix; 3. hosts.edn `:teavm` + `apps/network-atoms/src` and `adapters/crypto/portable/src` (0.9.3.2 moved `eve.net.*` there, as `:jvm`) |
+| Vendored root | Declared as | Source | What VS carries on top |
+|---|---|---|---|
+| `eve/` | `eve/eve` | johnmn3/atom.broker, the `release/eve-0.9.3.2` working line (tree = Eve's repository root) | the overlay in `vendor-overlay/` |
+| `vendor/cohost/` (= cohost's `src/cohost`) | `cohost/cohost` | johnmn3/cohost.cljc | nothing |
 
-Chosen 2026-11-16 by content and commit date. Candidates not taken:
-- cohost.cljc release/cohost-on-eve-0932 at 25001c3833164b725bc89d76f8cc4dc23e57d961: older side line (2026-11-14).
-- SeniorCareMarket/eve main at 4a921298168080c2af9f57fcfcdee2db570dec4c: 0.9.3.1 (2026-11-09).
+`multi-bodied/route2-teavm/vendor/cohost` is a link to `vendor/cohost`, so the TeaVM/cohost scripts keep their classpath
+root `multi-bodied/route2-teavm/vendor`. The recorded pins are `eve/EVE-PIN` and `vendor/cohost/COHOST-PIN`, written by
+the resolve.
+
+## Resolving
+
+```bash
+python3 scripts/vendor.py
+```
+
+It fetches cohost's two tools at blob hashes pinned in `scripts/vendor.py`, reads `deps.edn`, and materializes both roots:
+census (the current copy against its recorded pin), write, verify (every file equal to pin + overlay by blob hash). The
+roots are in `.gitignore`. A seat without the API credential helper reads the source repositories over plain git
+(`COHOST_VENDOR_TRANSPORT=git` forces it; `COHOST_VENDOR_GIT_REMOTES="owner/repo=<url or path>"` names another remote).
+
+Exit codes are the driver's: 0 current, 2 a pin does not resolve, 3 usage or I/O, 4 a local edit inside a vendored root
+(named), 5 verify failed.
+
+## The overlay: VS's TeaVM host seat on Eve
+
+`deps.edn` gives `eve/eve` `:cohost.vendor/overlay "vendor-overlay"`:
+
+- `vendor-overlay/eve/adapters/{crypto,http,http-server,journal-file,process,region,thread}/teavm/` — the seven TeaVM
+  wasm-gc adapters, carried into `eve/` at the same paths. Eve's release line does not carry them (removed there in
+  f0693941e).
+- `vendor-overlay/eve.hosts-row.edn` — the `:teavm` row of `eve/hosts.edn`, set by the driver's patch step.
+
+These are VS's files, in this repository's history. Everything else under `eve/` and `vendor/cohost/` is upstream's
+bytes: to change it, change it upstream (Eve on atom.broker `release/eve-0.9.3.2`, cohost on cohost.cljc) and bump the
+pin in `deps.edn`.
+
+## Imported from atom.broker
+
+`multi-bodied/` and `docs/clojure-runtime/` were imported from johnmn3/atom.broker `lane-m/teavm-u-repl-j6-pin25` at
+b4ff5be0a4d4dc9b3566750e55ebd3311d6dddf3 and are developed here since.

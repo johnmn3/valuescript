@@ -19,9 +19,25 @@
 ;; this file travels with the VS repo unchanged, and the private
 ;; repo's {:local/root} becomes its dep checkout of VS.
 ;;
-;; Eve and cohost are NOT git deps of this tree: both are vendored in-tree
-;; (eve/ and multi-bodied/route2-teavm/vendor/cohost/), and VENDORED.md records
-;; each one's source repo, branch, commit and our patches. That is why :deps
-;; names neither: the TeaVM/cohost builds put the vendored roots on their own
-;; classpaths (eve/hosts.edn :teavm, multi-bodied/teavm/late/*).
-{:paths []}
+;; The :deps below are VS's OWN vendored dependencies: the coordinate and the pinned sha are declared
+;; here and nowhere else, and `python3 scripts/vendor.py` (npm install's postinstall, `npm run vendor`)
+;; resolves the declaration into the tree through cohost's vendoring (cohost.cljc tools/vendoring.py over
+;; the one re-vendor driver; scripts/vendor.py only fetches those two files at pinned blob hashes and
+;; runs them). The sources are materialized as vendored code — eve/ and vendor/cohost/ — verified blob
+;; for blob against the pins, and read directly by the toolchain: scripts/vs-wasm-leg reads eve/ and its
+;; hosts.edn :vs row; the TeaVM/cohost builds read eve/ (hosts.edn :teavm) and vendor/cohost/ (through
+;; multi-bodied/route2-teavm/vendor/cohost, a link to it). They are never a classpath library.
+;;
+;; The vendored roots are derived state and are not committed. A fix to Eve or cohost is made upstream
+;; (Eve on atom.broker's release/eve-0.9.3.2 line; cohost on cohost.cljc) and the pin here is bumped: a
+;; local edit inside a vendored root stops the resolve, naming the file.
+;;
+;; :cohost.vendor/overlay names VS's own host seat on the vendored Eve: the files under
+;; vendor-overlay/eve/ (the seven TeaVM wasm-gc adapters) are carried into eve/ at the same paths, and
+;; vendor-overlay/eve.hosts-row.edn is the hosts.edn :teavm row. They live in this repository's history.
+{:paths []
+ :deps {eve/eve {:git/url "https://github.com/johnmn3/atom.broker"
+                 :git/sha "420fbad0664c6666a5a4f9485f0c7330e2a81d77"
+                 :cohost.vendor/overlay "vendor-overlay"}
+        cohost/cohost {:git/url "https://github.com/johnmn3/cohost.cljc"
+                       :git/sha "bc80d37a17e267db805ec8393c2f43773c80bf41"}}}

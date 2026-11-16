@@ -62,14 +62,14 @@ peak() { ps -o rss= -p $1 2>/dev/null; }
 # ---------- 1. default mini (stock TeaVM 0.14.1) ----------
 say "1. default mini"; heavy mini
 (M2=$M2 HEAP=$HEAP timeout 1500 bash $MINI/build-mini.sh $WORK/m) > $WORK/m.log 2>&1; echo "mini-build rc=$?"; grep -E "BUILD-MS|MINI-IMAGE" $WORK/m.log
-timeout 300 $NODEBIN $MINI/run.mjs $WORK/m/out/classes.wasm $WORK/m/out/wasm-gc-runtime.js > $WORK/m.run 2>&1; echo "mini-run rc=$?"
+timeout 300 $NODEBIN --experimental-wasm-exnref $MINI/run.mjs $WORK/m/out/classes.wasm $WORK/m/out/wasm-gc-runtime.js > $WORK/m.run 2>&1; echo "mini-run rc=$?"
 N=$(grep -c '^OK ' $WORK/m.run); grep -E '^FAIL|MINI-FAIL' $WORK/m.run | head -10
 gate "WIP25-MINI PASS ok=168" $(grep -q '^MINI-PASS' $WORK/m.run && [ "$N" = 168 ] && echo 1 || echo 0) "WIP25-MINI FAIL ok=$N"
 FNS $WORK/m mini; rm -rf $WORK/m
 # ---------- 2. strict Eve-fill mini ----------
 say "2. strict Eve-fill mini"; heavy evefill
 (M2=$M2 HEAP=$HEAP FORK_CP=$FORK_CP EVEFILL=1 MINI_JAVA_PROPS=-Dteavm.spike.strict=true timeout 1800 bash $MINI/build-mini.sh $WORK/e) > $WORK/e.log 2>&1; echo "evefill-build rc=$?"; grep -E "BUILD-MS|MINI-IMAGE|exceeds" $WORK/e.log
-EVE_SNAP=$WORK/snap-e timeout 600 $NODEBIN $MINI/run.mjs $WORK/e/out/classes.wasm $WORK/e/out/wasm-gc-runtime.js evefill > $WORK/e.fill 2>&1; echo "evefill-run rc=$?"
+EVE_SNAP=$WORK/snap-e timeout 600 $NODEBIN --experimental-wasm-exnref $MINI/run.mjs $WORK/e/out/classes.wasm $WORK/e/out/wasm-gc-runtime.js evefill > $WORK/e.fill 2>&1; echo "evefill-run rc=$?"
 grep -E 'EVEFILL [0-9]+ FAIL|EVEFILL-DONE' $WORK/e.fill | cut -c1-400
 gate "WIP25-EVEFILL PASS 13/13" $(grep -q '^EVEFILL-DONE ok=13/13$' $WORK/e.fill && echo 1 || echo 0) "WIP25-EVEFILL FAIL"
 NODEBIN=$NODEBIN bash $MINI/open-forms.sh $WORK/e > $WORK/e.open 2>&1; cat $WORK/e.open | cut -c1-400
@@ -81,7 +81,7 @@ FNS $WORK/e evefill-strict; DIVC $WORK/e evefill-strict; rm -rf $WORK/e $WORK/sn
 say "3. strict Eve-fill + COHOST mini"; heavy cohost
 (M2=$M2 HEAP=$HEAP FORK_CP=$FORK_CP EVEFILL=1 COHOST=1 MINI_JAVA_PROPS=-Dteavm.spike.strict=true timeout 1800 bash $MINI/build-mini.sh $WORK/c) > $WORK/c.log 2>&1; echo "cohost-build rc=$?"; grep -E "BUILD-MS|MINI-IMAGE|COHOST:|exceeds" $WORK/c.log
 FNS $WORK/c cohost-strict; DIVC $WORK/c cohost-strict
-(cd $MINI && EVE_SNAP=$WORK/snap-c timeout 1800 $NODEBIN run.mjs $WORK/c/out/classes.wasm $WORK/c/out/wasm-gc-runtime.js evefill cohost battery) > $WORK/c.run 2>&1 &
+(cd $MINI && EVE_SNAP=$WORK/snap-c timeout 1800 $NODEBIN --experimental-wasm-exnref run.mjs $WORK/c/out/classes.wasm $WORK/c/out/wasm-gc-runtime.js evefill cohost battery) > $WORK/c.run 2>&1 &
 CP=$!; PK=0; while kill -0 $CP 2>/dev/null; do r=$(ps -o rss= --ppid $CP 2>/dev/null | sort -n | tail -1); r=${r:-0}; [ "$r" -gt "$PK" ] && PK=$r; sleep 5; done; wait $CP; echo "cohost-run rc=$? peak-node-rss-kb=$PK"
 grep -E "MARK|COHOST|ADAPTER|STEP-FAIL|^  cause|^battery|RuntimeError" $WORK/c.run | head -30 | cut -c1-400; grep -A10 RuntimeError $WORK/c.run | sed 's/ (wasm.*//' | head -12
 gate "WIP25-COHOST-PAST-NS-EVAL YES" $(grep -q '^ADAPTER= ' $WORK/c.run && echo 1 || echo 0) "WIP25-COHOST-PAST-NS-EVAL NO"

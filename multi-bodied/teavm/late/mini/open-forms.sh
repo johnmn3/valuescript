@@ -27,7 +27,7 @@ java -cp "$CLJ:$SPEC" clojure.main -e "
         (spit \"$T/want\" (str (inc i) (char 9) (if (or (nil? w) (= val w)) \"ok\" (pr-str w)) (char 9) p \"\n\") :append true)))))" \
   || { echo "OPEN-MINI FAIL (jvm leg)"; exit 2; }
 mapfile -d '' A < "$T/args"
-rm -rf "$T/snap"; (cd "$HERE" && EVE_SNAP="$T/snap" timeout 900 ${NODEBIN:-node} run.mjs "$D/out/classes.wasm" "$D/out/wasm-gc-runtime.js" evefill "${A[@]}") > "$T/img" 2>&1
+rm -rf "$T/snap"; (cd "$HERE" && EVE_SNAP="$T/snap" timeout 900 ${NODEBIN:-node} --experimental-wasm-exnref run.mjs "$D/out/classes.wasm" "$D/out/wasm-gc-runtime.js" evefill "${A[@]}") > "$T/img" 2>&1
 echo "image rc=$?"; grep -A9 RuntimeError "$T/img" | sed 's/ (wasm.*//' | head -10
 python3 - "$T/want" "$T/img" "$TAG" <<'PY'
 import sys, re

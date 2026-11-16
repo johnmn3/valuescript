@@ -16,6 +16,13 @@ HEAD=$(git -C $REPO rev-parse HEAD)
 echo "HEAD=$HEAD PIN=$PIN"
 case "$HEAD" in "$PIN"*) echo PREFLIGHT-PIN-OK;; *) echo "PREFLIGHT-FAIL branch moved under the dispatch (HEAD $HEAD, filing pins $PIN) - stop and report"; exit 3;; esac
 
+# ---------- vendored deps: eve/ and vendor/cohost/ are derived from deps.edn (scripts/vendor.py) ----------
+if [ -f $REPO/scripts/vendor.py ]; then
+  python3 $REPO/scripts/vendor.py > $WORK/vendor.log 2>&1; vrc=$?; tail -1 $WORK/vendor.log
+  [ $vrc = 0 ] || { echo "PREFLIGHT-FAIL vendor rc=$vrc (log: $WORK/vendor.log)"; exit 3; }
+  echo "PREFLIGHT-VENDOR-OK eve=$(cat $REPO/eve/EVE-PIN) cohost=$(cat $REPO/vendor/cohost/COHOST-PIN)"
+fi
+
 # ---------- toolchain: JDK 21 + Node 24 (install what's missing) ----------
 JMAJOR=$(env -u JAVA_TOOL_OPTIONS javac -version 2>&1 | sed -E 's/^javac ([0-9]+).*/\1/')
 if [ "$JMAJOR" != "21" ]; then
