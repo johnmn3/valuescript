@@ -25,6 +25,12 @@
 # Existing working interpreters (including ~/1brc-jobs/repro-pair6-mac/tree/vs/.venv)
 # are reused when they already import wasmtime.
 #
+# wabt is pinned to 1.0.39 (the box's wasm2wat / the official GitHub release).
+# John's stock wasm2wat 1.0.42 no longer accepts --enable-exceptions (exceptions
+# are on by default there; the flag is --disable-exceptions) and exits 1, which
+# is the TRANSFORM failure. The official 1.0.39 tarball is installed into
+# $VS_WORK/tools and prepended to PATH, then preflighted with transform.py's flags.
+#
 # Env: VS_HOME (~ /1brc-vs)  VS_WORK (~ /1brc-jobs/mac-bars)  VS_BENCH  VS_PAIR_DIR
 #      VS_REPO  VS_BRANCH  VS_PYTHON  REPS (3)  CALM_MAX (3)  CALM_WAIT (2700)  SKIP_CALM=1
 set -euo pipefail
@@ -39,6 +45,11 @@ REPS=${REPS:-3}
 CALM_MAX=${CALM_MAX:-3}
 CALM_WAIT=${CALM_WAIT:-2700}
 PFX=${PFX:-9}
+# Box pin: wasm2wat 1.0.39 (official release; byte-identical to the box's /home/box/.local/bin/wasm2wat).
+WABT_VER=1.0.39
+WABT_SHA_LINUX_X64=1df1254b6639f5f1f89665907ee8cd0cd30114f40483515e583cccb86240840f
+WABT_SHA_MACOS_ARM64=168a83f22125a77d96ecb230341ed0e2b06b970aadb57eb89d2ed06f9b7f8aca
+WABT_REL=https://github.com/WebAssembly/wabt/releases/download/${WABT_VER}
 
 # Official box pins (generate.js is unseeded and cannot remake these). Prefer $VS_BENCH.
 PIN_OFF_V=384cedfea6c567e34c842c5a7986c7e6298bf535276421b107dee99fce225818
@@ -200,6 +211,52 @@ ensure_python() {
   export PATH="$pydir:$PATH"
   ver=$("$PY" -c "import importlib.metadata as m; print(m.version('wasmtime'))" 2>/dev/null || echo present)
   say "python $($PY --version 2>&1) at $PY; wasmtime-py $ver"
+}
+
+# Official wabt 1.0.39 into $VS_WORK/tools, first on PATH. 1.0.42 (John's Mac) rejects
+# --enable-exceptions, which transform.py always passes; the disassemble then exits 1.
+ensure_wabt() {
+  local os arch pkg sha dest bindir tarball gotver tmp
+  os=$(uname -s); arch=$(uname -m)
+  case "$os-$arch" in
+    Darwin-arm64) pkg=wabt-${WABT_VER}-macos-arm64.tar.gz; sha=$WABT_SHA_MACOS_ARM64 ;;
+    Linux-x86_64|Linux-amd64) pkg=wabt-${WABT_VER}-linux-x64.tar.gz; sha=$WABT_SHA_LINUX_X64 ;;
+    *) die "no official wabt ${WABT_VER} tarball for $os $arch (need macOS arm64 or Linux x64)" ;;
+  esac
+  dest=$VS_WORK/tools
+  bindir=$dest/wabt-${WABT_VER}/bin
+  mkdir -p "$dest"
+  if [ -x "$bindir/wasm2wat" ] && [ "$( "$bindir/wasm2wat" --version 2>/dev/null )" = "$WABT_VER" ]; then
+    say "wabt ${WABT_VER} already at $bindir"
+  elif [ $DRY -eq 1 ]; then
+    say "would download official $pkg into $dest and preflight transform.py flags"
+    return 0
+  else
+    tarball=$dest/$pkg
+    say "download official wabt ${WABT_VER}: $WABT_REL/$pkg"
+    curl -fsSL -o "$tarball" "$WABT_REL/$pkg" || die "failed to download $WABT_REL/$pkg"
+    got=$(sha "$tarball")
+    [ "$got" = "$sha" ] || die "wabt tarball sha mismatch want $(pin8 "$sha") got $(pin8 "$got")"
+    tar -xzf "$tarball" -C "$dest"
+    [ -x "$bindir/wasm2wat" ] || die "tarball did not contain $bindir/wasm2wat"
+  fi
+  export PATH="$bindir:$PATH"
+  gotver=$(command -v wasm2wat >/dev/null && wasm2wat --version 2>/dev/null || echo missing)
+  [ "$gotver" = "$WABT_VER" ] || die "wasm2wat on PATH is '$gotver' at $(command -v wasm2wat 2>/dev/null), want $WABT_VER (1.0.42 rejects --enable-exceptions)"
+  tmp=$dest/wabt-preflight
+  mkdir -p "$tmp"
+  printf '\000asm\001\000\000\000' > "$tmp/empty.wasm"
+  if ! wasm2wat --enable-threads --enable-exceptions --no-debug-names "$tmp/empty.wasm" -o "$tmp/empty.wat" 2>"$tmp/wasm2wat.err"; then
+    say "wasm2wat preflight stderr:"; cat "$tmp/wasm2wat.err"
+    die "wasm2wat $gotver rejected transform.py flags --enable-threads --enable-exceptions --no-debug-names"
+  fi
+  printf '(module)\n' > "$tmp/mod.wat"
+  if ! wat2wasm --enable-threads --enable-exceptions "$tmp/mod.wat" -o "$tmp/mod.wasm" 2>"$tmp/wat2wasm.err"; then
+    say "wat2wasm preflight stderr:"; cat "$tmp/wat2wasm.err"
+    die "wat2wasm $gotver rejected transform.py flags --enable-threads --enable-exceptions"
+  fi
+  command -v wasm-objdump >/dev/null || say "WARN: wasm-objdump not on PATH (transform falls back to assuming no active data)"
+  say "wabt $gotver at $bindir (wasm2wat/wat2wasm flags preflight ok; wasm-objdump=$(command -v wasm-objdump >/dev/null && echo ok || echo absent))"
 }
 
 prereq() {
@@ -435,14 +492,55 @@ calm_gate() {
   return 0
 }
 
+compile_prog() {
+  local tag=$1 src=$2 a rc
+  if [ -s "$BENCH/bin/$tag.wasm" ]; then
+    say "reuse $BENCH/bin/$tag.wasm ($(wc -c < "$BENCH/bin/$tag.wasm" | tr -d " ") bytes)"
+    return 0
+  fi
+  cp "$src" "$BENCH/bin/$tag.vs"
+  a=$(python3 -c 'import time; print(time.time())')
+  set +e
+  ( cd "$TREE" && VS_COMPILE_CACHE=0 timeout "${VL_COMPILE_CAP:-600}" ./bin/vs compile "$BENCH/bin/$tag.vs" -o "$BENCH/bin/$tag.wasm" ) > "$BENCH/runs/build-$tag.log" 2>&1
+  rc=$?
+  set -e
+  say "BUILD $tag compile rc=$rc wall=$(awk -v a="$a" -v b="$(python3 -c 'import time; print(time.time())')" 'BEGIN{printf "%.1f", b-a}')s wasm=$(wc -c < "$BENCH/bin/$tag.wasm" 2>/dev/null | tr -d " ")"
+  if [ $rc != 0 ]; then
+    say "BUILD failed; $BENCH/runs/build-$tag.log follows:"
+    cat "$BENCH/runs/build-$tag.log"
+    die "BUILD $tag failed (rc=$rc)"
+  fi
+}
+
+transform_prog() {
+  local tag=$1 rc
+  local log=$BENCH/runs/transform-$tag.log
+  if [ -s "$BENCH/bin/$tag.threads.wasm" ]; then
+    say "reuse $BENCH/bin/$tag.threads.wasm"
+    return 0
+  fi
+  set +e
+  python3 -I "$TREE/wasm-threads/transform.py" "$BENCH/bin/$tag.wasm" "$BENCH/bin/$tag.names" "$BENCH/bin/$tag.threads.wasm" > "$log" 2>&1
+  rc=$?
+  set -e
+  say "TRANSFORM $tag rc=$rc threads=$(wc -c < "$BENCH/bin/$tag.threads.wasm" 2>/dev/null | tr -d " ")"
+  if [ $rc != 0 ]; then
+    say "TRANSFORM failed; $log follows (wasm2wat/wat2wasm stderr included):"
+    cat "$log"
+    die "TRANSFORM $tag failed (rc=$rc)"
+  fi
+}
+
 build_progs() {
   local lad=$VS_HOME/specs/fold-fix/pair7/pair7-ladder.sh
   [ -f "$lad" ] || lad=$TREE/specs/fold-fix/pair7/pair7-ladder.sh
   [ -f "$lad" ] || die "pair7-ladder.sh not found"
   LAD=$lad
-  [ $DRY -eq 1 ] && { say "compile van$PFX + bs$PFX with $lad"; return 0; }
-  [ -f "$BENCH/bin/van$PFX.threads.wasm" ] || bash "$LAD" build "van$PFX" "$TREE" "$TREE/specs/fold-fix/probes/vanilla_main.vs"
-  [ -f "$BENCH/bin/bs$PFX.threads.wasm" ] || bash "$LAD" build "bs$PFX" "$TREE" "$TREE/bench/1brc/bench_stream.vs"
+  [ $DRY -eq 1 ] && { say "compile van$PFX + bs$PFX (reuse $BENCH/bin/*.wasm if present, then transform)"; return 0; }
+  compile_prog "van$PFX" "$TREE/specs/fold-fix/probes/vanilla_main.vs"
+  transform_prog "van$PFX"
+  compile_prog "bs$PFX" "$TREE/bench/1brc/bench_stream.vs"
+  transform_prog "bs$PFX"
 }
 
 run_bars() {
@@ -696,6 +794,7 @@ say "1BRC bars for ValueScript   host=$OS $(uname -m)   VS_HOME=$VS_HOME   VS_WO
 if [ $DRY -eq 1 ]; then
   set +e
   ensure_python
+  ensure_wabt
   prereq
   set -e
   sync_repo
@@ -709,6 +808,7 @@ if [ $DRY -eq 1 ]; then
 fi
 
 ensure_python
+ensure_wabt
 prereq
 LOG=$LOGDIR/bars-$(stamp).log
 say "log $LOG"

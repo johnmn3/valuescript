@@ -25,7 +25,7 @@ build)
   [ $rc = 0 ] || { tail -5 "$RUNS/build-$tag.log" | cut -c1-300; exit 1; }
   python3 -I "$B/wasm-threads/transform.py" "$BIN/$tag.wasm" "$BIN/$tag.names" "$BIN/$tag.threads.wasm" > "$RUNS/transform-$tag.log" 2>&1
   rc=$?; echo "$(ts) TRANSFORM $tag rc=$rc threads=$(wc -c < "$BIN/$tag.threads.wasm" 2>/dev/null)"
-  [ $rc = 0 ] || { tail -5 "$RUNS/transform-$tag.log" | cut -c1-300; exit 1; }
+  [ $rc = 0 ] || { echo "TRANSFORM log $RUNS/transform-$tag.log:"; cat "$RUNS/transform-$tag.log"; exit 1; }
   ;;
 run)
   tag=$1; B=$2; data=$3; w=$4; shift 4
