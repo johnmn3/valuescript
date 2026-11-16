@@ -34,6 +34,10 @@ vs/
   toolchain/                      the toolchain's programs: byform-link, byform-land, bake-cut, the records drivers, their fixtures
   scripts/                        the launcher, the gates, the independent checkers (scripts/the-link/)
   test/                           the .vs suite (test/vs/, test/src-editing/) and its fixtures
+  multi-bodied/                   the TeaVM :clj sister body, U REPL and cohost boot; cohost vendored at route2-teavm/vendor/cohost/
+  eve/                            Eve, vendored (VENDORED.md)
+  docs/clojure-runtime/           the Clojure-runtime notes that go with multi-bodied/
+  VENDORED.md                     what is vendored, from where, at which commit, and our patches
 ```
 
 ## The numbers
@@ -49,9 +53,13 @@ vs/
 
 ## Dependencies
 
-ValueScript develops against two sibling repositories, consumed as git deps at public release pins:
+ValueScript builds against two sibling projects, Eve and cohost. They are **vendored in-tree, not git deps**: each one's
+source repo, branch, commit and our patches on top are recorded in [`VENDORED.md`](./VENDORED.md).
 
 | | |
 |---|---|
-| [SeniorCareMarket/eve](https://github.com/SeniorCareMarket/eve) | Eve — the slab, STM and host substrate VS builds on. Pin: `4a921298168080c2af9f57fcfcdee2db570dec4c` |
-| [johnmn3/cohost.cljc](https://github.com/johnmn3/cohost.cljc) | cohost — the multi-runtime host layer (stock Clojure on clj* hosts). Pin: `3300201819b8ee1d5b2e77ea2e41d30880dcffcf` |
+| `eve/` | [Eve](https://github.com/SeniorCareMarket/eve) — the slab, STM and host substrate VS builds on. Vendored from release/eve-0.9.3.2 `420fbad0664c6666a5a4f9485f0c7330e2a81d77`, with the TeaVM wasm-gc host seat on top |
+| `multi-bodied/route2-teavm/vendor/cohost/` | [cohost](https://github.com/johnmn3/cohost.cljc) — the multi-runtime host layer (stock Clojure on clj* hosts). Vendored from main `60c6c3a60ad87ca0738d21e247ad584d138e414a` (COHOST-PIN; overlays in COHOST-SURGICAL) |
+
+`multi-bodied/` (the TeaVM `:clj` sister body, the U REPL, the cohost boot) and `docs/clojure-runtime/` come from atom.broker
+at the source shown in `VENDORED.md`; their scripts find Eve and cohost at the paths above.

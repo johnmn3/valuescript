@@ -18,4 +18,10 @@
 ;; classpaths, which is a surface VS does not offer. On split day
 ;; this file travels with the VS repo unchanged, and the private
 ;; repo's {:local/root} becomes its dep checkout of VS.
+;;
+;; Eve and cohost are NOT git deps of this tree: both are vendored in-tree
+;; (eve/ and multi-bodied/route2-teavm/vendor/cohost/), and VENDORED.md records
+;; each one's source repo, branch, commit and our patches. That is why :deps
+;; names neither: the TeaVM/cohost builds put the vendored roots on their own
+;; classpaths (eve/hosts.edn :teavm, multi-bodied/teavm/late/*).
 {:paths []}
