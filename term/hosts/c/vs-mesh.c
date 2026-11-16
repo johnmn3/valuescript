@@ -26,7 +26,9 @@
  * eve-mmap doorbell's MAP-RANGE), VS_MESH_STATS, VS_MESH_TALLY_STATS, VS_MESH_ALLOC_TRACE and VS_MESH_TIMES are the
  * Python host's, with its lines.
  *
- * This host's own: VS_MESH_PROFILE=<file> samples every thread's wasm stack with the engine's guest profiler and
+ * This host's own: a file the program opened to read is read by this host, straight into the program's memory
+ * (THE DIRECT READ, below; VS_MESH_DIRECT_READ=0 hands every read to the engine's WASI, as before).
+ * VS_MESH_PROFILE=<file> samples every thread's wasm stack with the engine's guest profiler and
  * writes main's profile to <file> and worker w's to <file>.w<w> (the Firefox profiler's JSON; vs/specs/fold-fix/
  * hostcost/profile_top.py prints it by function, named through the program's .names). VS_MESH_PROFILE_US is the
  * sampling interval in microseconds (default 100). A profiled run is compiled with the engine's epoch checks, so it
@@ -67,12 +69,17 @@ typedef struct {
   wasmtime_instance_t inst;
   wasmtime_guestprofiler_t *prof;   /* VS_MESH_PROFILE: this thread's samples */
   double prof_cpu;                  /* its thread's CPU clock at the last sample; < 0 before the first */
+  struct shadow *sh;                /* THE DIRECT READ: this store's files opened to read */
+  int nsh, wasi_known;
+  wasmtime_func_t w_path_open, w_fd_pread, w_fd_close, w_fd_filestat;   /* the engine's own, bound to this store */
 } inst_t;
 
 static wasm_engine_t *engine;
 static wasmtime_module_t *module;
 static wasmtime_sharedmemory_t *shm;
 static wasmtime_linker_t *linker;
+static wasmtime_linker_t *wasi_linker;   /* the engine's WASI alone: where a call this host does not serve is handed on */
+static int direct_read = 1;
 static uint8_t *base;
 static long long tcb_base, tcb_size, mem_initial, mem_maximum;
 static char **setters;
@@ -257,9 +264,9 @@ static char *aot_path(const char *path, const struct stat *st) {
   }
   return out;
 }
-/* keep the module's compiled form at `aot` (written whole, then renamed in), and tidy the directory: this <who>'s
- * forms of earlier stamps, a killed run's partial file, and any form nobody has read for AOT_OLD_S */
-static void aot_keep(const char *aot) {
+/* keep m's compiled form at `aot` (written whole, then renamed in), and tidy the directory: this <who>'s forms of
+ * earlier stamps, a killed run's partial file, and any form nobody has read for AOT_OLD_S */
+static void aot_keep(const char *aot, wasmtime_module_t *m) {
   char *dir = strdup(aot), *slash = strrchr(dir, '/');
   const char *leaf = strrchr(aot, '/') + 1;
   *slash = 0;
@@ -271,7 +278,7 @@ static void aot_keep(const char *aot) {
   }
   mkdir(dir, 0700);
   wasm_byte_vec_t ser;
-  wasmtime_error_t *err = wasmtime_module_serialize(module, &ser);
+  wasmtime_error_t *err = wasmtime_module_serialize(m, &ser);
   if (err) {
     wasmtime_error_delete(err);
     free(dir);
@@ -351,13 +358,275 @@ static void profile_write(inst_t *I, int wid) {
   free(path);
 }
 
+/* ── THE DIRECT READ ──────────────────────────────────────────────────────────────────────────────────
+ * The engine's WASI answers a read into a SHARED memory 64 KiB at a time, each through its blocking pool: reading
+ * m5.txt (68.5 MB) for the row fold was 1,046 pread64 calls of 65,536 bytes and 20,214 futex calls, 60 ms of a 204 ms
+ * fold (MEASURED 2026-11-15: strace, and the guest profile's `wasi/pread!`). fd_pread asks for bytes at an offset and
+ * nothing else, so this host can answer it itself, with one pread(2) for each buffer the program hands it.
+ *
+ * It answers only what it can prove is the same file. path_open is the engine's (handed on, its answer returned
+ * unchanged); when it opens a path under the preopen `/` with no open flags, the path is remembered against the fd
+ * the engine gave. The first fd_pread on that fd opens the same path here, read-only, and asks the engine's own
+ * fd_filestat_get about ITS fd: this host's file is used only if it is a regular file whose size and mtime (to the
+ * nanosecond) are the engine's — the stamp a program's own file-range trusts — else that fd is the engine's alone
+ * for good. (The engine's answer needs 64 bytes of the program's memory: the head of the buffer the program just
+ * handed over to be filled, saved and put back before the read.) Every other call on the fd, and every fd_pread
+ * this host declines or that fails here, is the engine's. fd_close is handed on and forgets the path.
+ * Each store has its own fds and its own table of them; nothing here is shared between threads.
+ *
+ * HANDING A CALL ON. The engine's WASI functions find the memory they write to through the wasm instance that called
+ * them (its export `memory`), so a host function cannot call one directly: "missing required memory export". Each
+ * store therefore gets one instance of RELAY below, a module of four functions that each call the engine's own, over
+ * the same shared memory, which it exports. A call is handed on by calling RELAY's function. Its compiled form is
+ * kept beside the modules' (relay_module). */
+#define WASI "wasi_snapshot_preview1"
+static const char RELAY[] =
+    "(module"
+    " (import \"env\" \"memory\" (memory 0 65536 shared))"
+    " (import \"" WASI "\" \"path_open\" (func $po (param i32 i32 i32 i32 i32 i64 i64 i32 i32) (result i32)))"
+    " (import \"" WASI "\" \"fd_pread\" (func $pr (param i32 i32 i32 i64 i32) (result i32)))"
+    " (import \"" WASI "\" \"fd_close\" (func $cl (param i32) (result i32)))"
+    " (import \"" WASI "\" \"fd_filestat_get\" (func $fs (param i32 i32) (result i32)))"
+    " (export \"memory\" (memory 0))"
+    " (func (export \"path_open\") (param i32 i32 i32 i32 i32 i64 i64 i32 i32) (result i32)"
+    "  local.get 0 local.get 1 local.get 2 local.get 3 local.get 4 local.get 5 local.get 6 local.get 7 local.get 8"
+    "  call $po)"
+    " (func (export \"fd_pread\") (param i32 i32 i32 i64 i32) (result i32)"
+    "  local.get 0 local.get 1 local.get 2 local.get 3 local.get 4 call $pr)"
+    " (func (export \"fd_close\") (param i32) (result i32) local.get 0 call $cl)"
+    " (func (export \"fd_filestat_get\") (param i32 i32) (result i32) local.get 0 local.get 1 call $fs))";
+static wasmtime_module_t *relay;
+struct shadow {
+  int32_t gfd;   /* the engine's fd */
+  int os;        /* ours: -1 not yet tried, -2 the engine's alone */
+  char *path;
+};
+
+static wasm_trap_t *trap_of(const char *why) { return wasmtime_trap_new(why, strlen(why)); }
+/* hand a call on to the engine's own function */
+static wasm_trap_t *pass(wasmtime_context_t *ctx, const wasmtime_func_t *f, const wasmtime_val_t *args, size_t nargs,
+                         wasmtime_val_t *results, size_t nresults) {
+  wasm_trap_t *trap = NULL;
+  wasmtime_error_t *err = wasmtime_func_call(ctx, f, args, nargs, results, nresults, &trap);
+  if (err) {
+    char *m = msg_of(err, NULL);
+    trap = trap_of(m);
+    free(m);
+  }
+  return trap;
+}
+static int relay_fn(wasmtime_context_t *ctx, wasmtime_instance_t *ri, const char *name, wasmtime_func_t *out) {
+  wasmtime_extern_t e;
+  if (!wasmtime_instance_export_get(ctx, ri, name, strlen(name), &e) || e.kind != WASMTIME_EXTERN_FUNC) return 0;
+  *out = e.of.func;
+  return 1;
+}
+/* the store's inst_t, its RELAY instance made at the first call that needs one */
+static inst_t *inst_of(wasmtime_context_t *ctx) {
+  inst_t *I = wasmtime_context_get_data(ctx);
+  if (!I->wasi_known) {
+    wasmtime_instance_t ri;
+    wasm_trap_t *trap = NULL;
+    wasmtime_error_t *err = wasmtime_linker_instantiate(wasi_linker, ctx, relay, &ri, &trap);
+    if (err || trap) {
+      free(msg_of(err, trap));
+      return NULL;
+    }
+    if (!relay_fn(ctx, &ri, "path_open", &I->w_path_open) || !relay_fn(ctx, &ri, "fd_pread", &I->w_fd_pread) ||
+        !relay_fn(ctx, &ri, "fd_close", &I->w_fd_close) || !relay_fn(ctx, &ri, "fd_filestat_get", &I->w_fd_filestat))
+      return NULL;
+    I->wasi_known = 1;
+  }
+  return I;
+}
+static struct shadow *shadow_of(inst_t *I, int32_t gfd) {
+  for (int i = 0; i < I->nsh; i++)
+    if (I->sh[i].gfd == gfd) return &I->sh[i];
+  return NULL;
+}
+static void shadow_drop(inst_t *I, int32_t gfd) {
+  struct shadow *s = shadow_of(I, gfd);
+  if (!s) return;
+  if (s->os >= 0) close(s->os);
+  free(s->path);
+  *s = I->sh[--I->nsh];
+}
+static wasm_trap_t *on_path_open(void *env, wasmtime_caller_t *caller, const wasmtime_val_t *args, size_t nargs,
+                                 wasmtime_val_t *results, size_t nresults) {
+  (void)env;
+  wasmtime_context_t *ctx = wasmtime_caller_context(caller);
+  inst_t *I = inst_of(ctx);
+  if (!I) return trap_of("vs-mesh: the relay to the engine's WASI could not be made");
+  wasm_trap_t *trap = pass(ctx, &I->w_path_open, args, nargs, results, nresults);
+  if (trap || results[0].of.i32 != 0) return trap;
+  /* (dirfd, dirflags, path, path_len, oflags, rights, inheriting, fdflags, &fd): fd 3 is the one preopen, `/` */
+  uint32_t path = (uint32_t)args[2].of.i32, n = (uint32_t)args[3].of.i32, out = (uint32_t)args[8].of.i32;
+  size_t msz = wasmtime_sharedmemory_data_size(shm);
+  if (args[0].of.i32 != 3 || args[4].of.i32 != 0 || n == 0 || n > 4096 || (size_t)path + n > msz ||
+      (size_t)out + 4 > msz)
+    return NULL;
+  int32_t gfd;
+  memcpy(&gfd, base + out, 4);
+  shadow_drop(I, gfd);
+  I->sh = realloc(I->sh, (size_t)(I->nsh + 1) * sizeof *I->sh);
+  struct shadow *s = &I->sh[I->nsh++];
+  s->gfd = gfd;
+  s->os = -1;
+  s->path = malloc((size_t)n + 2);
+  s->path[0] = '/';
+  memcpy(s->path + 1, base + path, n);
+  s->path[n + 1] = 0;
+  return NULL;
+}
+/* open the remembered path here and keep it only if it is the engine's file (see above); buf: 64 bytes of the
+ * program's memory this call may use and must leave as found */
+static void shadow_open(inst_t *I, wasmtime_context_t *ctx, struct shadow *s, uint32_t buf) {
+  struct stat sb;
+  uint8_t save[64];
+  uint64_t size, mtim;
+  int fd = open(s->path, O_RDONLY | O_CLOEXEC);
+  s->os = -2;
+  if (fd < 0) return;
+  if (fstat(fd, &sb) || !S_ISREG(sb.st_mode)) {
+    close(fd);
+    return;
+  }
+  memcpy(save, base + buf, 64);
+  wasmtime_val_t a[2], r[1];
+  a[0].kind = WASMTIME_I32;
+  a[0].of.i32 = s->gfd;
+  a[1].kind = WASMTIME_I32;
+  a[1].of.i32 = (int32_t)buf;
+  wasm_trap_t *trap = pass(ctx, &I->w_fd_filestat, a, 2, r, 1);
+  int ok = !trap && r[0].of.i32 == 0;
+  memcpy(&size, base + buf + 32, 8);   /* filestat: size at 32, mtim at 48 (ns) */
+  memcpy(&mtim, base + buf + 48, 8);
+  memcpy(base + buf, save, 64);
+  if (trap) wasm_trap_delete(trap);
+  if (ok && size == (uint64_t)sb.st_size &&
+      mtim == (uint64_t)sb.st_mtim.tv_sec * 1000000000ull + (uint64_t)sb.st_mtim.tv_nsec)
+    s->os = fd;
+  else
+    close(fd);
+}
+static wasm_trap_t *on_fd_pread(void *env, wasmtime_caller_t *caller, const wasmtime_val_t *args, size_t nargs,
+                                wasmtime_val_t *results, size_t nresults) {
+  (void)env;
+  wasmtime_context_t *ctx = wasmtime_caller_context(caller);
+  inst_t *I = inst_of(ctx);
+  if (!I) return trap_of("vs-mesh: the relay to the engine's WASI could not be made");
+  /* (fd, iovs, iovs_len, offset, &nread); an iovec is (ptr u32, len u32) */
+  uint32_t iovs = (uint32_t)args[1].of.i32, niov = (uint32_t)args[2].of.i32, nread = (uint32_t)args[4].of.i32;
+  int64_t off = args[3].of.i64;
+  size_t msz = wasmtime_sharedmemory_data_size(shm);
+  struct shadow *s = shadow_of(I, args[0].of.i32);
+  if (!s || s->os == -2 || niov == 0 || niov > 1024 || off < 0 || (size_t)iovs + 8 * (size_t)niov > msz ||
+      (size_t)nread + 4 > msz)
+    return pass(ctx, &I->w_fd_pread, args, nargs, results, nresults);
+  for (uint32_t i = 0; i < niov; i++) {   /* every buffer inside the memory, or the call is the engine's to refuse */
+    uint32_t p, n;
+    memcpy(&p, base + iovs + 8 * i, 4);
+    memcpy(&n, base + iovs + 8 * i + 4, 4);
+    if ((size_t)p + n > msz || (i == 0 && s->os == -1 && n < 64))
+      return pass(ctx, &I->w_fd_pread, args, nargs, results, nresults);
+  }
+  if (s->os == -1) {
+    uint32_t p0;
+    memcpy(&p0, base + iovs, 4);
+    shadow_open(I, ctx, s, p0);
+    if (s->os < 0) return pass(ctx, &I->w_fd_pread, args, nargs, results, nresults);
+  }
+  uint64_t total = 0;
+  for (uint32_t i = 0; i < niov; i++) {
+    uint32_t p, n;
+    memcpy(&p, base + iovs + 8 * i, 4);
+    memcpy(&n, base + iovs + 8 * i + 4, 4);
+    ssize_t got = n ? pread(s->os, base + p, n, off + (int64_t)total) : 0;
+    if (got < 0) {
+      if (total) break;
+      return pass(ctx, &I->w_fd_pread, args, nargs, results, nresults);   /* the engine names the error */
+    }
+    total += (uint64_t)got;
+    if ((uint32_t)got < n) break;
+  }
+  uint32_t t32 = (uint32_t)total;
+  memcpy(base + nread, &t32, 4);
+  results[0].kind = WASMTIME_I32;
+  results[0].of.i32 = 0;
+  return NULL;
+}
+static wasm_trap_t *on_fd_close(void *env, wasmtime_caller_t *caller, const wasmtime_val_t *args, size_t nargs,
+                                wasmtime_val_t *results, size_t nresults) {
+  (void)env;
+  wasmtime_context_t *ctx = wasmtime_caller_context(caller);
+  inst_t *I = inst_of(ctx);
+  if (!I) return trap_of("vs-mesh: the relay to the engine's WASI could not be made");
+  shadow_drop(I, args[0].of.i32);
+  return pass(ctx, &I->w_fd_close, args, nargs, results, nresults);
+}
+/* a function type from its parameters ('i' i32, 'I' i64) and one i32 result */
+static wasm_functype_t *ftype(const char *params) {
+  wasm_valtype_t *pv[16], *rv[1] = {wasm_valtype_new(WASM_I32)};
+  wasm_valtype_vec_t p, r;
+  size_t n = strlen(params);
+  for (size_t i = 0; i < n; i++) pv[i] = wasm_valtype_new(params[i] == 'I' ? WASM_I64 : WASM_I32);
+  wasm_valtype_vec_new(&p, n, pv);
+  wasm_valtype_vec_new(&r, 1, rv);
+  return wasm_functype_new(&p, &r);
+}
+/* RELAY compiled: mapped from its kept compiled form (the modules' directory, named by the engine and RELAY's text),
+ * else compiled and kept */
+static char *relay_module(void) {
+  wasmtime_error_t *err;
+  const char *xdg = getenv("XDG_CACHE_HOME"), *home = getenv("HOME");
+  char *kept = NULL;
+  uint64_t h = fnv64(fnv64(0xCBF29CE484222325ull, AOT_ENGINE), RELAY);
+  if (profile) h = fnv64(h, "|epoch");
+  if (!getenv("VS_MESH_NO_AOT") && ((xdg && *xdg) || (home && *home)) &&
+      asprintf(&kept, "%s%s/vs-mesh/relay-%016llx.cwasm", xdg && *xdg ? xdg : home, xdg && *xdg ? "" : "/.cache",
+               (unsigned long long)h) < 0)
+    kept = NULL;
+  if (kept && access(kept, R_OK) == 0 && !(err = wasmtime_module_deserialize_file(engine, kept, &relay))) return NULL;
+  relay = NULL;
+  wasm_byte_vec_t bin;
+  if ((err = wasmtime_wat2wasm(RELAY, strlen(RELAY), &bin))) return msg_of(err, NULL);
+  err = wasmtime_module_new(engine, (const uint8_t *)bin.data, bin.size, &relay);
+  wasm_byte_vec_delete(&bin);
+  if (err) return msg_of(err, NULL);
+  if (kept) aot_keep(kept, relay);
+  return NULL;
+}
+/* the three calls this host stands in front of, defined over the engine's own in `linker`; NULL, or why not */
+static char *direct_read_define(void) {
+  static const struct {
+    const char *name, *params;
+    wasmtime_func_callback_t cb;
+  } fns[] = {{"path_open", "iiiiiIIii", on_path_open}, {"fd_pread", "iiiIi", on_fd_pread}, {"fd_close", "i", on_fd_close}};
+  wasmtime_error_t *err;
+  char *why = relay_module();
+  if (why) return why;
+  wasmtime_extern_t me = {.kind = WASMTIME_EXTERN_SHAREDMEMORY, .of.sharedmemory = shm};
+  wasi_linker = wasmtime_linker_new(engine);
+  if ((err = wasmtime_linker_define_wasi(wasi_linker))) return msg_of(err, NULL);
+  if ((err = wasmtime_linker_define(wasi_linker, NULL, "env", 3, "memory", 6, &me))) return msg_of(err, NULL);
+  wasmtime_linker_allow_shadowing(linker, true);
+  for (size_t i = 0; i < sizeof fns / sizeof *fns; i++) {
+    wasm_functype_t *ty = ftype(fns[i].params);
+    err = wasmtime_linker_define_func(linker, WASI, strlen(WASI), fns[i].name, strlen(fns[i].name), ty, fns[i].cb,
+                                      NULL, NULL);
+    wasm_functype_delete(ty);
+    if (err) return msg_of(err, NULL);
+  }
+  return NULL;
+}
+
 /* ── instances and calls ────────────────────────────────────────────────────────────────────────────── */
 /* one thread's store and instance over the shared memory, its own WASI: stdio and environment inherited, `/`
  * preopened as `/`, `program` and the arguments after `--` as argv. NULL, or why not (malloc'd). */
 static char *make_inst(inst_t *I) {
   wasmtime_error_t *err;
   wasm_trap_t *trap = NULL;
-  I->store = wasmtime_store_new(engine, NULL, NULL);
+  I->store = wasmtime_store_new(engine, I, NULL);   /* the store's data is its inst_t (inst_of) */
   I->ctx = wasmtime_store_context(I->store);
   wasi_config_t *w = wasi_config_new();
   const char **av = malloc((size_t)(nprog + 1) * sizeof *av);
@@ -377,6 +646,8 @@ static char *make_inst(inst_t *I) {
   if (!linker) {   /* the one linker every instance is made from: WASI, and the shared memory as env.memory */
     linker = wasmtime_linker_new(engine);
     if ((err = wasmtime_linker_define_wasi(linker))) return msg_of(err, NULL);
+    char *why = direct_read ? direct_read_define() : NULL;
+    if (why) return why;
     wasmtime_extern_t me = {.kind = WASMTIME_EXTERN_SHAREDMEMORY, .of.sharedmemory = shm};
     if ((err = wasmtime_linker_define(linker, I->ctx, "env", 3, "memory", 6, &me))) return msg_of(err, NULL);
   }
@@ -777,6 +1048,7 @@ int main(int argc, char **argv) {
   wasmtime_config_max_wasm_stack_set(cfg, WASM_STACK);
   /* the C API refuses a max_wasm_stack above the async stack size (default 2 MiB) */
   wasmtime_config_async_stack_size_set(cfg, WASM_STACK * 2);
+  direct_read = strcmp(env_or("VS_MESH_DIRECT_READ", "1"), "0") != 0;
   profile = getenv("VS_MESH_PROFILE");
   if (profile && !*profile) profile = NULL;
   if (profile) {
@@ -822,7 +1094,7 @@ int main(int argc, char **argv) {
       die(1, "cannot compile %s: %s", path, msg_of(err, NULL));
     free(wasm);
     how = "compiled";
-    if (aot) aot_keep(aot);
+    if (aot) aot_keep(aot, module);
   }
   double t_module = now();
 

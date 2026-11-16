@@ -99,6 +99,29 @@ it for a file written a moment ago: a module younger than two seconds is compile
 not kept. Keeping a form removes this module's forms of earlier stamps, a killed run's partial file, and any form
 nobody has read for thirty days.
 
+## The direct read (the C host)
+
+Reading the input was the other cost that was the host's. The engine's WASI answers a read into a shared memory
+64 KiB at a time, each through its blocking pool: m5.txt (68.5 MB) took the row fold 1,046 `pread64` calls of 65,536
+bytes and 20,214 futex calls (strace), about 60 ms of a 204 ms one-worker fold. `fd_pread` asks for bytes at an
+offset and nothing else, so `term/hosts/c/vs-mesh` answers it itself, one `pread(2)` for each buffer the program
+hands it — for a file it can show is the same one: the path the engine's own `path_open` opened under the preopen,
+opened again here read-only, a regular file whose size and mtime to the nanosecond are what the engine's
+`fd_filestat_get` says of its fd. Anything else, and every other call, is the engine's, unchanged.
+`VS_MESH_DIRECT_READ=0` turns it off.
+
+On and off taking turns, best of 11, m5, every answer equal to cfast's (`ab-direct-read-2026-11-15.txt`):
+
+| program | workers | wall off | wall on | fold-ms off | fold-ms on |
+|---|---|---|---|---|---|
+| v2d8 (the scope-free row helpers, by hand, pair 8) | 1 | 303.4 | **278.1** | 194 | 158 |
+| | 4 | 210.2 | **182.9** | 95 | 66 |
+| vanls (pair 8's emitted path) | 1 | 447.7 | **407.2** | 320 | 285 |
+| | 4 | 256.2 | **233.4** | 140 | 110 |
+
+25–40 ms off every 5M-row run, at either worker count. It needs no pair: `wasi/pread!` is what the row fold and
+bench_stream already call.
+
 ## The bars' ladder
 
 `../pair7/pair7-ladder.sh run` takes `VL_HOST=python` (the default, now started with `-S`) or `VL_HOST=c`, and prints

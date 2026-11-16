@@ -12,6 +12,11 @@ writes the real ones) and checks one of those from the inside. Every case runs o
 (vs_wt's direct binding, and the `wasmtime` package's own layer, VS_MESH_DIRECT=0) and on the C host, term/hosts/c/
 vs-mesh, when it has been built (term/hosts/c/build) or `--native` names one.
 
+`pread` reads a file through WASI's path_open / fd_pread and writes what it read to stdout: a 150,000-byte read from
+the middle (more than the 64 KiB the engine hands a shared memory in one call, so the program's loop is exercised
+too), the last 100 bytes asked for as 4,096, and a read at the end that must answer zero. The C host answers
+fd_pread itself (its DIRECT READ); the bytes must be the file's on every host, and with VS_MESH_DIRECT_READ=0.
+
 The last cases are the kept compiled form (vs_mesh_host.load_module): not kept for a module written a moment ago,
 kept once it has settled, used on the next run, and never used for a module that changed under the same path.
 
@@ -91,6 +96,66 @@ MODULE = """(module
       (br $l))))
   (func (export "_start")
     %(main)s))
+"""
+
+# the file's path (relative to the preopen `/`) at 4096; fd at 8192, nread at 8196, one iovec at 8200, the buffer at
+# 16384. $all reads [off, off+want) with as many fd_pread calls as it takes and answers the count; $out writes the
+# buffer's first n bytes to stdout, again in a loop.
+PREAD = """(module
+  (import "wasi_snapshot_preview1" "proc_exit" (func $exit (param i32)))
+  (import "wasi_snapshot_preview1" "fd_write" (func $fd_write (param i32 i32 i32 i32) (result i32)))
+  (import "wasi_snapshot_preview1" "path_open"
+    (func $path_open (param i32 i32 i32 i32 i32 i64 i64 i32 i32) (result i32)))
+  (import "wasi_snapshot_preview1" "fd_pread" (func $fd_pread (param i32 i32 i32 i64 i32) (result i32)))
+  (import "wasi_snapshot_preview1" "fd_close" (func $fd_close (param i32) (result i32)))
+  (import "env" "memory" (memory 4 16 shared))
+  (export "memory" (memory 0))
+  (data (i32.const 4096) "%(path)s")
+  (func (export "vs_mesh_set_worker_id") (param i32))
+  (func (export "vs_thread_init") (param i32))
+  (func (export "vs_mesh_shutdown")
+    (i32.atomic.store (i32.const 65540) (i32.const 1))
+    (drop (memory.atomic.notify (i32.const 65540) (i32.const 64))))
+  (func (export "vs_worker_loop") (param i32 i32) (result i32)
+    (block $out (loop $l
+      (br_if $out (i32.atomic.load (i32.const 65540)))
+      (drop (memory.atomic.wait32 (i32.const 65540) (i32.const 0) (i64.const -1)))
+      (br $l)))
+    (i32.const 0))
+  (func $all (param $fd i32) (param $off i64) (param $want i32) (result i32)
+    (local $got i32) (local $n i32)
+    (block $done (loop $l
+      (br_if $done (i32.ge_u (local.get $got) (local.get $want)))
+      (i32.store (i32.const 8200) (i32.add (i32.const 16384) (local.get $got)))
+      (i32.store (i32.const 8204) (i32.sub (local.get $want) (local.get $got)))
+      (if (call $fd_pread (local.get $fd) (i32.const 8200) (i32.const 1)
+                          (i64.add (local.get $off) (i64.extend_i32_u (local.get $got))) (i32.const 8196))
+        (then (call $exit (i32.const 81))))
+      (local.set $n (i32.load (i32.const 8196)))
+      (br_if $done (i32.eqz (local.get $n)))
+      (local.set $got (i32.add (local.get $got) (local.get $n)))
+      (br $l)))
+    (local.get $got))
+  (func $out (param $n i32)
+    (local $done i32)
+    (block $end (loop $l
+      (br_if $end (i32.ge_u (local.get $done) (local.get $n)))
+      (i32.store (i32.const 8200) (i32.add (i32.const 16384) (local.get $done)))
+      (i32.store (i32.const 8204) (i32.sub (local.get $n) (local.get $done)))
+      (if (call $fd_write (i32.const 1) (i32.const 8200) (i32.const 1) (i32.const 8196))
+        (then (call $exit (i32.const 84))))
+      (local.set $done (i32.add (local.get $done) (i32.load (i32.const 8196))))
+      (br $l))))
+  (func (export "_start")
+    (local $fd i32)
+    (if (call $path_open (i32.const 3) (i32.const 1) (i32.const 4096) (i32.const %(plen)d) (i32.const 0)
+                         (i64.const 2) (i64.const 0) (i32.const 0) (i32.const 8192))
+      (then (call $exit (i32.const 80))))
+    (local.set $fd (i32.load (i32.const 8192)))
+    (call $out (call $all (local.get $fd) (i64.const 1234) (i32.const 150000)))
+    (call $out (call $all (local.get $fd) (i64.const %(tail)d) (i32.const 4096)))
+    (if (call $all (local.get $fd) (i64.const %(size)d) (i32.const 4096)) (then (call $exit (i32.const 82))))
+    (if (call $fd_close (local.get $fd)) (then (call $exit (i32.const 83))))))
 """
 
 SIDECAR = ('{"tcb_base": 65536, "tcb_size": 64, "mem_initial": 2, "mem_maximum": 16, "ks_sync": true, '
@@ -183,6 +248,27 @@ def main():
                 report(ok, name, how[0],
                        f"rc {p.returncode}" + ("" if ok else f" (want {rc}) stdout {p.stdout!r} stderr {err[-300:]!r}"))
 
+        if not only or only == "pread":
+            data = bytes((i * 7 + (i >> 8) * 13) & 255 for i in range(200000))
+            fpath = os.path.join(d, "pread.dat")
+            with open(fpath, "wb") as f:
+                f.write(data)
+            wat = os.path.join(d, "pread.wat")
+            wasm = os.path.join(d, "pread.threads.wasm")
+            with open(wat, "w") as f:
+                f.write(PREAD % {"path": fpath.lstrip("/"), "plen": len(fpath.lstrip("/")), "tail": len(data) - 100,
+                                 "size": len(data)})
+            subprocess.run(["wat2wasm", "--enable-threads", wat, "-o", wasm], check=True)
+            with open(wasm + ".tcb.json", "w") as f:
+                f.write('{"tcb_base": 65536, "tcb_size": 64, "mem_initial": 4, "mem_maximum": 16, "setters": []}\n')
+            want = data[1234:151234] + data[-100:]
+            for how in hosts + [(h[0] + "/wasi", h[1], dict(h[2], VS_MESH_DIRECT_READ="0")) for h in hosts
+                                if h[0] == "native"]:
+                p = run(how, wasm, ["--workers", "2"], env)
+                ok = p.returncode == 0 and p.stdout == want
+                report(ok, "pread", how[0], f"rc {p.returncode}, {len(p.stdout)} bytes"
+                       + ("" if ok else f" (want {len(want)}) stderr {p.stderr[-300:]!r}"))
+
         if not only or only == "sidecar":
             wasm = build(d, "nosidecar", "(call $check (i32.const 1))", "")
             os.unlink(wasm + ".tcb.json")
@@ -208,7 +294,8 @@ def main():
             tag = "kept/" + how[0]
 
             def count():
-                return len(os.listdir(kept)) if os.path.isdir(kept) else 0
+                """the kept forms of programs (the C host also keeps its relay's, under `relay-`)"""
+                return len([n for n in os.listdir(kept) if not n.startswith("relay-")]) if os.path.isdir(kept) else 0
 
             wasm = build(d, "kept", "(call $exit (i32.const 11))", "")
             p = run(how, wasm, ["--workers", "2"], tenv)

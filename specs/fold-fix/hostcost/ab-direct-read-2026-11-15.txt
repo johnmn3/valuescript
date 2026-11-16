@@ -1,0 +1,8 @@
+v2d8.threads.wasm m5.txt 1w direct_read=0 wall best 303.4 median 341.1 ms | fold-ms best 194 median 208 | hashes ['e1037b4a65aad44a']
+v2d8.threads.wasm m5.txt 1w direct_read=1 wall best 278.1 median 297.7 ms | fold-ms best 158 median 171 | hashes ['e1037b4a65aad44a']
+v2d8.threads.wasm m5.txt 4w direct_read=0 wall best 210.2 median 235.1 ms | fold-ms best 95 median 101 | hashes ['e1037b4a65aad44a']
+v2d8.threads.wasm m5.txt 4w direct_read=1 wall best 182.9 median 208.7 ms | fold-ms best 66 median 86 | hashes ['e1037b4a65aad44a']
+vanls.threads.wasm m5.txt 1w direct_read=0 wall best 447.7 median 468.8 ms | fold-ms best 320 median 345 | hashes ['e1037b4a65aad44a']
+vanls.threads.wasm m5.txt 1w direct_read=1 wall best 407.2 median 434.1 ms | fold-ms best 285 median 306 | hashes ['e1037b4a65aad44a']
+vanls.threads.wasm m5.txt 4w direct_read=0 wall best 256.2 median 298.6 ms | fold-ms best 140 median 170 | hashes ['e1037b4a65aad44a']
+vanls.threads.wasm m5.txt 4w direct_read=1 wall best 233.4 median 267.4 ms | fold-ms best 110 median 138 | hashes ['e1037b4a65aad44a']
