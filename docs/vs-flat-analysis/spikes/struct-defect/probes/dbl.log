@@ -1,0 +1,25 @@
+### 2026-11-15 23:55:49 ET START: /home/user/valuescript/bin/vs run dbl.vs
+DBL (= [0.0] [-0.0]) => true
+DBL (= (hash [0.0]) (hash [-0.0])) => false
+DBL (get {[0.0] :hit} [-0.0]) => :hit
+DBL (get {0.0 :hit} -0.0) => :hit
+DBL (= [##NaN] [##NaN]) => false
+DBL (get {[##NaN] :hit} [##NaN]) => :hit
+DBL (= [1.5] [1.5]) => true
+DBL (= [1] [1.0]) => false
+DBL (get {[1] :hit} [1.0]) => nil
+DBL (= [[1 2]] [(list 1 2)]) => true
+DBL (get {[[1 2]] :hit} [(list 1 2)]) => :hit
+DBL (= (R. 1 2) (R. 1 2)) => true
+DBL (= (R. 1 2) (R2. 1 2)) => false
+DBL (= (R. 1 2) {:a 1 :b 2}) => false
+DBL (= (hash (R. 1 2)) (hash (R. 1 2))) => true
+DBL (= (hash (R. 1 2)) (hash (R2. 1 2))) => false
+DBL (get {(R. 1 2) :hit} (R. 1 2)) => :hit
+DBL (get {(R. 1 2) :hit} (R2. 1 2)) => nil
+DBL (get {(R. 1 2) :hit} {:a 1 :b 2}) => nil
+DBL (get {[(R. 1 2)] :hit} [(R2. 1 2)]) => nil
+DBL (= [(R. 1 2)] [(R2. 1 2)]) => false
+DBL (contains? #{(R. 1 2)} {:a 1 :b 2}) => false
+DBL done
+### 2026-11-15 23:55:53 ET END rc=0

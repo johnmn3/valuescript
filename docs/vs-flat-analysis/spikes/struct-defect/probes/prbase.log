@@ -1,0 +1,10 @@
+### 2026-11-16 00:55:13 ET START: <scratch>/struct-defect/prbase/run.sh
+dsl-emit: KERNEL_KEYSTREAM=1 (K1: driver runs with --keystream)
+dsl-emit: .work/pr-base/program_runtime.vs plan (rescanned from the edit 266296:6260511:6249493) 15s (total 15s) (12:55:28 AM ET)
+dsl-emit: .work/pr-base/program_runtime.vs windows (88 emitted, 2806 of 2806 defns, 0 resumed) 176s (total 191s) (12:58:24 AM ET)
+dsl-emit: .work/pr-base/program_runtime.vs preamble 4s (total 195s) (12:58:28 AM ET)
+dsl-emit: .work/pr-base/program_runtime.vs exports 4s (total 199s) (12:58:32 AM ET)
+dsl-emit: .work/pr-base/program_runtime.vs stitch 4s (total 203s) (12:58:36 AM ET)
+windows=88 defns=2806/2806 ops=0
+base program runtime: 1262209 B sha256 57d6cccea30dcf3f in 203 s
+### 2026-11-16 00:58:36 ET END rc=0

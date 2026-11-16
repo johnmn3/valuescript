@@ -1,0 +1,8 @@
+KSBITS keystream OFF: 24/24 roots carry the expected FLAGS (a 0.0 vector 0x141, an int vector 0x1)
+KSBITS   FLAGS seen (0.0 vector, int vector): [('0x141', '0x1')]
+KSBITS   eve_seal_eq of two equal 0.0 vectors (expect -1: DBL walks): [-1] · of two equal int vectors (expect 1): [1]
+KSBITS keystream ON : 1/24 roots carry the expected FLAGS (a 0.0 vector 0x141, an int vector 0x1)
+KSBITS   FLAGS seen (0.0 vector, int vector): [('0x1', '0x1'), ('0x1', '0x101'), ('0x1', '0x181'), ('0x101', '0x301'), ('0x141', '0x1'), ('0x141', '0x301'), ('0x1c1', '0x2c1'), ('0x201', '0x1'), ('0x201', '0x1c1'), ('0x281', '0x2c1')] …
+KSBITS   eve_seal_eq of two equal 0.0 vectors (expect -1: DBL walks): [-1, 1] · of two equal int vectors (expect 1): [-1, 1]
+KSBITS done
+rc=0

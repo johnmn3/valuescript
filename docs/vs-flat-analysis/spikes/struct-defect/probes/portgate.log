@@ -1,0 +1,12 @@
+### 2026-11-16 00:42:05 ET START: <scratch>/struct-defect/portgate/run.sh
+dsl-port-gate: driver compiled in 2 s (3184352 B)
+dsl-emit: KERNEL_KEYSTREAM=1 (K1: driver runs with --keystream)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs plan 27s (total 27s) (12:42:35 AM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs windows (88 emitted, 2812 of 2812 defns, 0 resumed) 137s (total 164s) (12:44:52 AM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs preamble 4s (total 168s) (12:44:56 AM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs exports 4s (total 172s) (12:45:00 AM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs stitch 4s (total 176s) (12:45:04 AM ET)
+DSL-PORT program-runtime EMITTED 1263092 B sha256=6f1b8b4b3c8cf1c80ccdf804f74426aa2891efbb72fea60f3ff1d884f6dddc9f exports=1253 declared=799 port=6318139B windows=88 defns=2812/2812 ops=0 generated=CURRENT secs=177
+DSL-PORT: 1/1 emitted
+port-gate rc=0 in 179 s
+### 2026-11-16 00:45:04 ET END rc=0

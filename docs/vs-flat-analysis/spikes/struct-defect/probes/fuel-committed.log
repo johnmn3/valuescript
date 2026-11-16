@@ -1,0 +1,10 @@
+kernel kernel.wasm sha256 950b8a43a141e874
+FUEL reference: slot_store of an INT32 box 442
+FUEL reference: [1 2] built by two vec_conj_off 78348 · slot_store of that root 510
+FUEL P [^:int32 x ^:int32 y]: image 41 B (1 SHA-256 block(s)) · build 822 · first holder (slot_store) 429 · second holder 429 · eve_val_eq of two 2075 · tkr of one 11559
+FUEL Rec [^:int32 id ^:float64 score ^:boolean active name]: image 78 B (2 SHA-256 block(s)) · build 11070 · first holder (slot_store) 463 · second holder 463 · eve_val_eq of two 2143 · tkr of one 11539
+FUEL Q [a b] (an INT32 box and a 7-byte string): image 97 B (2 SHA-256 block(s)) · build 11421 · first holder (slot_store) 463 · second holder 463 · eve_val_eq of two 2143 · tkr of one 11539
+FUEL W8 (8 reference fields, INT32 boxes): image 289 B (5 SHA-256 block(s)) · build 4930 · first holder (slot_store) 463 · second holder 463 · eve_val_eq of two 2143 · tkr of one 11431
+FUEL I16 (16 int32 fields): image 97 B (2 SHA-256 block(s)) · build 2162 · first holder (slot_store) 463 · second holder 463 · eve_val_eq of two 2179 · tkr of one 12331
+FUEL done
+rc=0

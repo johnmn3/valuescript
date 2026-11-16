@@ -1,0 +1,14 @@
+### on the committed kernel
+size_to_class(10240) 14 size_to_class(10241) -1
+alloc_block(-1) -> -1
+shape of 160 ref fields -> 5315040 stride 10248
+struct_alloc -> -1
+155 ref fields: stride 9928 struct_alloc -> 11602000 address mod 16: 0
+five more, address mod 16: [0, 0, 0, 0, 0]
+### on the probe kernel
+size_to_class(10240) 14 size_to_class(10241) -1
+alloc_block(-1) -> -1
+shape of 160 ref fields -> 5315040 stride 10248
+struct_alloc -> -1
+155 ref fields: stride 9928 struct_alloc -> 11602000 address mod 16: 0
+five more, address mod 16: [0, 0, 0, 0, 0]

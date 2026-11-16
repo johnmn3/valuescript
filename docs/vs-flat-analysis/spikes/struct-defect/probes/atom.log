@@ -1,0 +1,18 @@
+### 2026-11-15 23:55:53 ET START: /home/user/valuescript/bin/vs run atom.vs
+ATM (identical? @a p) => true
+ATM (= @a p) => true
+ATM (.-y @a) => 2
+ATM (= @a (P. 1 2)) => false
+ATM (= @a [(P. 1 2) (Q. "s" [1 2])]) => false
+ATM (.-y (first @a)) => 2
+ATM (.-a (second @a)) => "s"
+ATM (compare-and-set! b [(P. 1 3)] :swapped) => false
+ATM @b after => "still the vector"
+ATM (compare-and-set! c (P. 1 3) :swapped) => false
+ATM @c after => "still the instance"
+ATM (compare-and-set! d {:k (P. 7 7)} :swapped) => false
+ATM @d after => "still the map"
+ATM (.-x (:j @e)) => 3
+ATM watch saw => [[2 3]]
+ATM done
+### 2026-11-15 23:55:57 ET END rc=0

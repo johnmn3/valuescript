@@ -1,0 +1,10 @@
+### 2026-11-16 01:10:48 ET START: /home/user/valuescript/bin/vs run walkrows.vs
+ROW root walk-all => "REFUSED BY NAME"
+ROW root value-key => "REFUSED BY NAME"
+ROW {:k (WkQ. …)} => "no throw"
+ROW {:p (WkP. 1 2) :s "station"} => "no throw"
+ROW keys apart for a field apart => false
+ROW one key for equal fields => true
+ROW control blocks => 7
+ROWS done
+### 2026-11-16 01:11:06 ET END rc=0

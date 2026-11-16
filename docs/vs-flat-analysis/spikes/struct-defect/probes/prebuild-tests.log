@@ -1,0 +1,29 @@
+### 2026-11-16 01:11:49 ET START: <scratch>/struct-defect/r18/run.sh
+=== struct_value_test.vs, less the five deftests that trap on the shipped pair (a struct key in get)
+cut 5 of 5 : an-instance-is-a-key-by-its-fields an-instance-is-a-member-by-its-fields a-key-built-apart-is-the-same-key a-round-trip-through-an-atom-keeps-equality a-sealed-instance-reads-as-before
+FAIL: (= {:vs-type "struct-value-test/Rec", :id 7, :score 1.5, :active true, :name "station"} {:vs-type "struct-value-test/Rec", :id 7, :score 1.5, :active true, :name "station"})
+FAIL: (= -989872847 554979277)
+FAIL: (not= (digest (Rec. 7 1.5 true "station")) (digest (Rec. 7 1.5 false "station")))
+43 passed, 44 failed
+=== vs test fixed_layout_struct_test
+  FAIL    vs/fixed_layout_struct_test.vs  (32 passed, 1 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+=== vs test merkle_eq_test
+  WALLED(compile rc 75: X 2 0 1601 macroexpand: the macro java.lang.Double/def-nan is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile ) vs/merkle_eq_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1
+=== vs test fin_u5_records_test
+  WALLED(compile rc 75: X 2 0 1809 macroexpand: the macro java.lang.Double/def-nan is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile ) vs/fin_u5_records_test.
+VS-TEST: files=1 pass=0 fail=0 walled=1
+=== vs test deftype_equals_test
+  FAIL    vs/deftype_equals_test.vs  (4 passed, 3 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+=== vs test fixed_layout_deftype_test
+VS-TEST: files=1 pass=1 fail=0 walled=0
+=== vs test struct_deftype_readers_test
+VS-TEST: files=1 pass=1 fail=0 walled=0
+=== vs test pkt_a6d_types_test
+  WALLED(compile rc 75: X 2 0 1857 macroexpand: the macro java.lang.Double/def-nan is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile ) vs/pkt_a6d_types_test.v
+VS-TEST: files=1 pass=0 fail=0 walled=1
+=== vs test type_word_test
+VS-TEST: files=1 pass=1 fail=0 walled=0
+### 2026-11-16 01:16:20 ET END rc=0

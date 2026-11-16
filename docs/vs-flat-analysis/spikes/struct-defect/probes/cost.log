@@ -1,0 +1,18 @@
+### 2026-11-16 00:40:50 ET START: /home/user/valuescript/bin/vs run cost.vs
+COST loop and add, nothing else: 1 ns each (min of 3 x 20000; runs 1 2 2; result 20000)
+COST construct (P. i j), 2 int32 fields: 3582 ns each (min of 3 x 20000; runs 3582 4174 4107; result 20000)
+COST construct (Rec. i 1.5 true), int32 + float64 + boolean: 4265 ns each (min of 3 x 20000; runs 4265 5271 6447; result 19999)
+COST construct (Q. i "station"), 2 reference fields: 4634 ns each (min of 3 x 20000; runs 5501 4634 4636; result 19999)
+COST construct [i j], a 2-element vector: 4170 ns each (min of 3 x 20000; runs 4267 4170 4220; result 2)
+COST construct {:x i :y j}, a 2-key map: 16857 ns each (min of 3 x 20000; runs 17016 16984 16857; result 2)
+COST conj an int onto a vector: 10655 ns each (min of 3 x 20000; runs 10690 10794 10655; result 20000)
+COST conj (P. i j) onto a vector: 16973 ns each (min of 3 x 20000; runs 16973 19871 18292; result 20000)
+COST conj! (P. i j) onto a transient vector: 5998 ns each (min of 3 x 20000; runs 6191 6151 5998; result 20000)
+COST conj [i j] onto a vector: 17739 ns each (min of 3 x 20000; runs 20230 17739 17794; result 20000)
+COST assoc an int into a map under an int key: 49350 ns each (min of 3 x 20000; runs 49350 50867 52075; result 20000)
+COST assoc (P. i j) into a map under an int key: 55228 ns each (min of 3 x 20000; runs 55228 56444 56658; result 20000)
+COST vs.crypto/sha256 of a 41-byte string: 2302 ns each (min of 3 x 20000; runs 2302 2334 2308; result 32)
+COST (= a b) of two equal-field instances: 137 ns each (min of 3 x 20000; runs 140 139 137; result 0)
+COST (hash a) of an instance: 1502 ns each (min of 3 x 20000; runs 1502 1525 1600; result 0)
+COST done
+### 2026-11-16 00:41:11 ET END rc=0

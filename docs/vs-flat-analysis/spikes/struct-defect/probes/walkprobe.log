@@ -1,0 +1,12 @@
+### 2026-11-16 01:09:06 ET START: /home/user/valuescript/bin/vs run walkprobe.vs
+WALK control [1 "station-string" [2 3]] => "THROWS walk: the image of block 41027968 hashes to 3eb5d468ae8d63a243428bbea2c422fc7f2b1a6ccb557a5e25f24d9e80244081, its SHA is 0000000000000000000000000000000000000000000000000000000000000000"
+WALK control ["station-string"] => "THROWS walk: the image of block 41050432 hashes to ea2212b2566b319b9dae0c6c90af4642ab5c514231115a61ee3559e6a784fa88, its SHA is 0000000000000000000000000000000000000000000000000000000000000000"
+WALK [(WkP. 1 2) "station-string"] => "THROWS walk: the image of block 41032000 hashes to e3cf927fb77274d7fd36e0325c18fff8ca5b24ce4c60915a14ee8c1dcc806fc5, its SHA is 0000000000000000000000000000000000000000000000000000000000000000"
+WALK [(WkP. 1 2)] => "THROWS walk: the image of block 41050432 hashes to c10293e9c85962b508acda53419a738a2e3358df50c23ddcb6d70d3b20ce3326, its SHA is 0000000000000000000000000000000000000000000000000000000000000000"
+WALK {:k (WkQ. "name-in-a-field" [1 2 3])} => {:blocks 2, :keys 2, :kinds {:map-root 1, :hamt-node 1}}
+WALK control {:k ["name-in-a-field" [1 2 3]]} => {:blocks 7, :keys 7, :kinds {:map-root 1, :hamt-node 1, :vec-root 2, :vec-node 2, :value 1}}
+WALK the instance itself (WkP. 1 2) => "THROWS walk: not portable — a fixed-layout deftype instance (block 25238064): its shape and layout are this slab's addresses"
+WALK value-key of the instance itself => "THROWS walk: not portable — a fixed-layout deftype instance (block 25238064): its shape and layout are this slab's addresses"
+WALK one root key for [(WkP. 1 2)] and [(WkP. 1 3)] => true
+WALK done
+### 2026-11-16 01:09:24 ET END rc=0

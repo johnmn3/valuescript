@@ -1,0 +1,8 @@
+### 2026-11-16 01:05:37 ET START: <scratch>/struct-defect/r15/run.sh
+=== base: /home/user/valuescript
+  WALLED(compile rc 75: X 2 0 1953 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded n) vs/net_walk_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1
+=== vs-kfix (edited vs.net.walk + the added deftest), the shipped pair
+  WALLED(compile rc 75: X 2 0 1969 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded n) vs/net_walk_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1
+### 2026-11-16 01:08:11 ET END rc=0

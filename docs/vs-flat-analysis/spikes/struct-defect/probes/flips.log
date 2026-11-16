@@ -1,0 +1,6 @@
+### 2026-11-16 01:19:20 ET START: /home/user/vs-kfix/bin/vs run flips.vs
+FAIL: (= {:vs-type "flips/T", :a 1} {:vs-type "flips/T", :a 1})
+FAIL: (= [{:vs-type "flips/T", :a 1}] [{:vs-type "flips/T", :a 1}])
+FAIL: (= {:vs-type "flips/Fu5T", :x 1} {:vs-type "flips/Fu5T", :x 1})
+14 passed, 3 failed
+### 2026-11-16 01:19:27 ET END rc=0

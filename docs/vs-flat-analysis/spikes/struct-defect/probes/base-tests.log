@@ -1,0 +1,21 @@
+### 2026-11-16 01:16:39 ET START: <scratch>/struct-defect/r18/base.sh
+base tree 30b7dcb33
+=== vs test merkle_eq_test (base)
+  WALLED(compile rc 75: X 2 0 1601 macroexpand: the macro java.lang.Double/def-nan is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this com
+VS-TEST: files=1 pass=0 fail=0 walled=1
+=== vs test fin_u5_records_test (base)
+  WALLED(compile rc 75: X 2 0 1809 macroexpand: the macro java.lang.Double/def-nan is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this com
+VS-TEST: files=1 pass=0 fail=0 walled=1
+=== vs test pkt_a6d_types_test (base)
+  WALLED(compile rc 75: X 2 0 1857 macroexpand: the macro java.lang.Double/def-nan is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this com
+VS-TEST: files=1 pass=0 fail=0 walled=1
+=== vs test fixed_layout_struct_test (base)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+=== vs test deftype_equals_test (base)
+  FAIL    vs/deftype_equals_test.vs  (3 passed, 1 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+=== vs test composite_key_test (base)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+=== vs test mm_g1_registry_atoms_test (base)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+### 2026-11-16 01:19:20 ET END rc=0

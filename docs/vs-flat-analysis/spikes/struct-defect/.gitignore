@@ -1,0 +1,2 @@
+# the repository ignores *.log; this lane's notes cite its probe logs by name, so they are kept here
+!*.log

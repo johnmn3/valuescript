@@ -1,0 +1,8 @@
+KSATT keystream OFF: of 24 records — FLAGS as seal_block_attested claims them 24 · two equal vectors attested in two epochs seal apart 24 · eve_hdr_flags reads the plain FLAGS 24 · eve_seal_verify 1: 24
+KSATT   of 24 roots — FLAGS as root_stamp claims them 24; rcs [(0, 0)] [0]
+KSATT   record FLAGS seen ['0xc07'] · root FLAGS seen ['0x40f']
+KSATT keystream ON : of 24 records — FLAGS as seal_block_attested claims them 0 · two equal vectors attested in two epochs seal apart 13 · eve_hdr_flags reads the plain FLAGS 0 · eve_seal_verify 1: 24
+KSATT   of 24 roots — FLAGS as root_stamp claims them 0; rcs [(-1, -1), (-1, 0), (0, -1), (0, 0)] [-1, 0]
+KSATT   record FLAGS seen ['0x101', '0x181', '0x1c1', '0x241', '0x281', '0x341', '0x381', '0x3c1'] · root FLAGS seen ['0x1', '0x141', '0x149', '0x181', '0x1c5', '0x201', '0x241', '0x281']
+KSATT done
+rc=0

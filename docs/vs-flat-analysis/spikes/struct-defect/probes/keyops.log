@@ -1,0 +1,50 @@
+### 2026-11-16 00:17:38 ET START: <scratch>/struct-defect/r7/run.sh
+compile rc=0
+OPS get-same => TRAP rc=134:     0:  0x80d1e - <unknown>!vs.core/-c2-get3     1:  0x98b18 - <unknown>!vs.core/prog--get--2     3: 0x10da92 - <unknown>!form6 
+OPS get-eq => TRAP rc=134:     0:  0x80d1e - <unknown>!vs.core/-c2-get3     1:  0x98b18 - <unknown>!vs.core/prog--get--2     3: 0x10da92 - <unknown>!form6 
+OPS get-other => TRAP rc=134:     0:  0x80d1e - <unknown>!vs.core/-c2-get3     1:  0x98b18 - <unknown>!vs.core/prog--get--2     3: 0x10da92 - <unknown>!form6 
+OPS contains-same => true
+OPS set-contains-same => true
+OPS set-contains-eq => false
+OPS set-contains-other => false
+OPS set-count-dup => 2
+OPS set-count-diff => 2
+OPS set-get => true
+OPS disj => 0
+OPS dissoc => 0
+OPS assoc-count => 2
+OPS invoke-map => TRAP rc=134:     0:  0x80d1e - <unknown>!vs.core/-c2-get3     7: 0x10da92 - <unknown>!form6     2: wasm trap: wasm `unreachable` instruction executed 
+OPS find => TRAP rc=134:     0:  0x80d1e - <unknown>!vs.core/-c2-get3     1:  0xb3dfc - <unknown>!vs.core/prog--find--2     3: 0x10da92 - <unknown>!form6 
+OPS keys => 2
+OPS update => TRAP rc=134:     0:  0x80d1e - <unknown>!vs.core/-c2-get3     1:  0xb5f19 - <unknown>!vs.core/prog--update--3     3: 0x10da92 - <unknown>!form6 
+OPS select-keys => TRAP rc=134:     0:  0x80d1e - <unknown>!vs.core/-c2-get3     1:  0xb7184 - <unknown>!vs.core/prog-h-coll-select-keys     2:  0xb6e2c - <unknown>!vs.core/prog--select-keys--2 
+OPS into-set => 2
+OPS merge => 2
+OPS distinct => 3
+OPS frequencies => TRAP rc=134:     0:  0x80d1e - <unknown>!vs.core/-c2-get3     1:  0xb4f5e - <unknown>!vs.core/prog--frequencies--1     3: 0x10da92 - <unknown>!form6 
+OPS group-by => 2
+OPS dedupe => 3
+OPS some-eq => false
+OPS index-of => TRAP rc=1: RUN-TRIP form 6 indexOf 
+OPS holder-get-other => :hit
+OPS holder-get-eq => :hit
+OPS holder-map-get => :hit
+OPS holder-assoc-count => 1
+OPS holder-assoc-read => :b
+OPS holder-set-count => 1
+OPS holder-set-contains => true
+OPS holder-keys => [1 5]
+OPS holder-distinct => 1
+OPS holder-frequencies => 1
+OPS holder-two-types => :hit
+OPS holder-eq-two-types => false
+OPS ref-eq => false
+OPS ref-holder-eq => false
+OPS ref-holder-ne => false
+OPS ref-holder-get => :hit
+OPS ref-nested-get => :hit
+OPS ref-holder-hash => true
+OPS f-eq-zero => false
+OPS f-holder-get => :hit
+OPS f-holder-eq => false
+### 2026-11-16 00:18:20 ET END rc=0

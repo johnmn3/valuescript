@@ -1,0 +1,44 @@
+### 2026-11-15 23:55:18 ET START: <scratch>/struct-defect/r6/run.sh
+7
+7
+7
+5944
+V 0 409 1393
+V 1 3278 1393
+V 2 342 1393
+V 3 829 1393
+V 4 361 1393
+V 5 383 1393
+V 6 342 1393
+S 0 0 0 0
+E 877 17820 0 0
+Z 6265 2570342 2834 9099
+I 723 1403 1458 14192
+B 911 1320 79 30295
+L 1226715 28 5 43
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-type-def!)
+compile rc=0
+total 1596
+drwxr-xr-x 2 root root    4096 Nov 16 04:55 .
+drwxr-xr-x 8 root root    4096 Nov 16 04:55 ..
+-rw-r--r-- 1 root root     465 Nov 16 04:55 key.log
+-rw-r--r-- 1 root root  200807 Nov 16 04:55 key.names
+-rw-r--r-- 1 root root     253 Nov 16 04:55 key.vs
+-rw-r--r-- 1 root root 1407717 Nov 16 04:55 key.wasm
+-rwxr-xr-x 1 root root     360 Nov 16 04:55 run.sh
+KEY literal map construction starts
+KEY map built, count 1
+Error: failed to run main module `key.wasm`
+
+Caused by:
+    0: failed to invoke command default
+    1: error while executing at wasm backtrace:
+    0:  0x7dfb5 - <unknown>!vs.core/-c2-get3
+    1:  0x92213 - <unknown>!vs.core/prog--get--2
+    2:  0xef7cf - <unknown>!form5
+    3:  0xf4a65 - <unknown>!_start
+    2: wasm trap: wasm `unreachable` instruction executed
+
+
+run rc=134
+### 2026-11-15 23:55:49 ET END rc=0

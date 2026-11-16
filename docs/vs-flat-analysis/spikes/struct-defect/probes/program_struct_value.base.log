@@ -1,0 +1,36 @@
+kernel /home/user/vs-kfix/src/vs/kernel/wasm/kernel.wasm sha256 950b8a43a141e874 · program-runtime /home/user/vs-kfix/.work/pr-base/out/dsl.wasm sha256 57d6cccea30dcf3f · runtime /home/user/vs-kfix/src/vs/kernel/wasm/runtime.wasm sha256 e425ed50e309f4ef
+CONTROL PASS
+EQ FAIL
+    equal fields, built apart: False, not True
+    strict: equal fields: False, not True
+    float64 1.5 / 1.5: False, not True
+    float64 0.0 / -0.0: False, not True
+    reference fields: a string and a number built apart: False, not True
+    a vector field, equal: False, not True
+    an instance in a field, equal: False, not True
+    a nil field in nil's two forms: False, not True
+    (= [a] [c]): False, not True
+    (= [1 a] [1 c]): False, not True
+HASH FAIL
+    equal fields built apart: 1539950080, not -624366282
+    float64 1.5 / 1.5: -445500345, not 2001005996
+    float64 NaN / NaN (one canonical NaN): -859877432, not -1203680912
+    reference fields built apart: -399935156, not 1371125302
+    an instance in a field, equal: 386908886, not 926695749
+    a nil field in nil's two forms: 452555437, not 258143394
+    (hash [a]) / (hash [b]): alike (-1515794879)
+KEY FAIL
+    found by an equal instance built apart: 7431312, not 7431280
+    the second key, built apart: 7431312, not 7431216
+    an equal key replaces, the count stays: 3, not 2
+    the replaced value, by the first key: 7431280, not 7431344
+    the key made the kernel seal the instance: its digest: 0000000000000000000000000000000000000000000000000000000000000000, not d9926ab395eb9093c86fcb56021da143f4479cb4ace43efc062375c7f591edbe
+    {(F. 0.0) v} read by (F. -0.0): 7431312, not 7431280
+    (F. -0.0) assoc'ed over (F. 0.0): one key: 2, not 1
+    reference fields built apart: one key: 7431312, not 7431280
+    a nil field in nil's other form: one key: 7431312, not 7431280
+    an instance in a field, equal: one key: 7431312, not 7431280
+    {[(P. 1 2)] v} read by [(P. 1 3)]: 7431280, not 7431312
+    [(P. 1 3)] assoc'ed beside [(P. 1 2)]: two keys: 1, not 2
+PROGRAM-STRUCT-VALUE: 1/4 PASS
+rc=1

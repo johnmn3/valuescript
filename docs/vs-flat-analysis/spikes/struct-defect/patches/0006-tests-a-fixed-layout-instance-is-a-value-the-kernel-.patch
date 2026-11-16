@@ -1,0 +1,1557 @@
+From c358893e4bdb7a4689cb47529f833ab03963a1a0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 16 Nov 2026 06:18:18 +0000
+Subject: [PATCH 6/6] =?UTF-8?q?tests:=20a=20fixed-layout=20instance=20is?=
+ =?UTF-8?q?=20a=20value=20=E2=80=94=20the=20kernel=20alone,=20the=20progra?=
+ =?UTF-8?q?m=20runtime=20alone,=20the=20language?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+New:
+  test/core-census/kernel_struct_seal.py    13 rows by direct kernel calls against an independent model of the image:
+                                            SHAPE PENDING SEAL EQUAL FIELDS F64 REF DEFER PARENT KEY VALEQ SET GUARD
+  test/core-census/kernel_flags_ks.py       BITS ATTEST STAMP STRUCT, each with the keystream off and on
+  test/core-census/program_struct_value.py  CONTROL EQ HASH KEY through the program runtime's own exports, the port's
+                                            K1 emit instantiated over the kernel (no link)
+  test/vs/struct_value_test.vs              17 deftests: the wrong key answers nil, the digest covers the type and the
+                                            fields, the pruned diff reports a changed instance, equal fields are =,
+                                            hash alike, are one key and one member, a reference field participates, a
+                                            float64 field follows the number rules, an atom round trip keeps =, a
+                                            sealed instance reads as before, the page writers refuse by name
+  test/vs/net_walk_test.vs                  + a-fixed-layout-instance-is-refused-by-name
+
+MEASURED (docs/vs-flat-analysis/spikes/struct-defect): on the committed kernel 1/13, 3/8 and (with 77ebaa7a8's program
+runtime) 1/4; on the probe kernel with the patched program runtime 13/13, 8/8, 4/4. struct_value_test.vs on the
+shipped pair, the five deftests that trap there cut: 43 passed, 44 failed — the defect's rows.
+
+Changed, each for the operator's ruling of 2026-11-15 ("We have strong equality in VS, with merkle hashing
+everywhere"), the row it replaces quoted beside it in the file:
+  fixed_layout_struct_test.vs  (is (not= p (Pt. 1 2)))                 -> (is (= p (Pt. 1 2)))
+  merkle_eq_test.vs            (is (false? (= (T. 1) (T. 1))))          -> (is (= (T. 1) (T. 1)))
+                               (is (false? (= [(T. 1)] [(T. 1)])))      -> (is (= [(T. 1)] [(T. 1)]))
+  fin_u5_records_test.vs       (is (not= t (->Fu5T 1)))                 -> (is (= t (->Fu5T 1)))
+  deftype_equals_test.vs       (is (not= (PlainBox. 1) (PlainBox. 1)))  -> (is (= (PlainBox. 1) (PlainBox. 1)))
+deftype_equals_test.vs still pins register #39 (a declared equals is not consulted): EqBox's rows now pass by the value
+rule, so the file gains EqKey, whose declared equals ignores a field — that row stays red until #39 is fixed.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4FVmf5iPFb8rPFnsaV
+---
+ test/core-census/kernel_flags_ks.py      | 280 ++++++++++++++
+ test/core-census/kernel_struct_seal.py   | 442 +++++++++++++++++++++++
+ test/core-census/program_struct_value.py | 317 ++++++++++++++++
+ test/vs/deftype_equals_test.vs           |  50 ++-
+ test/vs/fin_u5_records_test.vs           |   6 +-
+ test/vs/fixed_layout_struct_test.vs      |  13 +-
+ test/vs/merkle_eq_test.vs                |  13 +-
+ test/vs/net_walk_test.vs                 |  26 ++
+ test/vs/struct_value_test.vs             | 244 +++++++++++++
+ 9 files changed, 1370 insertions(+), 21 deletions(-)
+ create mode 100644 test/core-census/kernel_flags_ks.py
+ create mode 100644 test/core-census/kernel_struct_seal.py
+ create mode 100644 test/core-census/program_struct_value.py
+ create mode 100644 test/vs/struct_value_test.vs
+
+diff --git a/test/core-census/kernel_flags_ks.py b/test/core-census/kernel_flags_ks.py
+new file mode 100644
+index 000000000..f5c449ffc
+--- /dev/null
++++ b/test/core-census/kernel_flags_ks.py
+@@ -0,0 +1,280 @@
++#!/usr/bin/env python3
++"""kernel_flags_ks.py — A BLOCK'S ATOMIC HEADER WORDS UNDER THE KEYSTREAM (lane M struct-defect, 2026-11-16), by direct
++kernel calls. Tooling, not product code: python3 -I, the published `wasmtime` package and v3_layout.py's kernel loader.
++
++The K1 build lowers every plain load, store and copy of a block's bytes to a keystream-translating shim (ks.vs); an
++ATOMIC access is never lowered, so an atomic word inside a block must be read and written through ks_atomic_load32 /
++ks_atomic_cas32 / ks_atomic_load64 / ks_atomic_store64, or it reads and writes CIPHERTEXT while every plain reader of
++the same word reads the translated view. Two header words are atomic: FLAGS (the seal-equality bits, eve.vs
++_seal_bits_store; the attestation claims, attest.vs _ats_claim; eve_hdr_flags) and the SHA field's first word (THE
++STRUCT SEAL's pending / published signal, eve.vs _struct_sealed and _struct_seal_pending).
++
++MEASURED before the change (valuescript e62199fce, kernel.wasm 950b8a43…, the keystream ON —
++docs/vs-flat-analysis/spikes/struct-defect/probes/ksbits.log and ksattest.log): 1 of 24 vector roots carried the
++seal-equality bits its content raises, and eve_seal_eq answered 1 (sealed alike, no walk) for two [0.0] roots;
++seal_block_attested left the claimed FLAGS on 0 of 24 records, refused some with -1, and 11 of 24 pairs of equal
++vectors attested in two different epochs sealed ALIKE; root_stamp left its FLAGS on 0 of 24 roots; eve_hdr_flags read
++the plain FLAGS on 0 of 24. With the keystream OFF every one of those was 24 of 24. So on that kernel the three
++rows below pass OFF and fail ON; STRUCT fails in both (there was no struct seal).
++
++Every row runs twice, the keystream OFF and ON, in a fresh kernel instance each; every read and write of a block's
++bytes here goes through the kernel's own translating accessors (ks_load8 / ks_load32 / ks_store8 / …), which are the
++plain view in both modes.
++
++  BITS    a vector root of one double 0.0 carries ACTIVE | DBL | ALIAS and one of an INT32 ACTIVE alone, 24 roots each;
++          eve_seal_eq answers -1 (walk) for two equal [0.0] roots and 1 for two equal INT32 roots
++  ATTEST  seal_block_attested: rc 0, FLAGS ACTIVE | EXT | ATTESTED | HAS_EPOCH | HAS_SPEC_ID, eve_hdr_flags reads
++          them, eve_seal_verify 1, and two equal vectors attested in two epochs seal APART — 24 pairs
++  STAMP   root_stamp: rc 0, FLAGS ACTIVE | EXT | HAS_EPOCH | HAS_SPEC_ID | HAS_PREV — 24 roots
++  STRUCT  THE STRUCT SEAL: the shape record's digest; a built struct pending; the first holder's image is
++          SHA-256([0x1A] ‖ digest(shape) ‖ fields) in the slot and the header, published once; equal fields alike, a
++          field apart or another type apart; a 0.0 float64 field raises DBL; a struct in a reference field; vector
++          roots of structs under eve_seal_eq; the map key [4][digest]; eve_val_eq; a write after the seal traps
++
++usage: python3 -I vs/test/core-census/kernel_flags_ks.py [ROW…]   (default: all)
++       V3_KERNEL=<kernel.wasm> picks the kernel. Prints `<ROW>/<OFF|ON> PASS` or `FAIL` per run, then
++       `KERNEL-FLAGS-KS: <pass>/<runs> PASS`, and exits 0 only when every run passed."""
++import hashlib, importlib.util, os, re, struct, sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++_s = importlib.util.spec_from_file_location("v3_layout", os.path.join(HERE, "v3_layout.py"))
++L = importlib.util.module_from_spec(_s); _s.loader.exec_module(L)
++
++KDIR = os.path.join(L.VS, "src", "vs", "kernel", "wasm")
++_G = re.compile(r"\(wasm/global\s+([A-Za-z0-9_-]+)\s+(-?0x[0-9A-Fa-f]+|-?\d+)\s*\)")
++
++def module_globals(fname):
++    out = {}
++    with open(os.path.join(KDIR, fname), encoding="utf-8") as f:
++        for line in f:
++            for name, val in _G.findall(line.split(";", 1)[0]): out.setdefault(name, int(val, 0))
++    return out
++
++SS = module_globals("sstruct.vs")
++T_SSHAPE, T_SSTRUCT = SS["T_SSHAPE"], SS["T_SSTRUCT"]
++INT32, F64, BOOL, REF = SS["SS_T_INT32"], SS["SS_T_F64"], SS["SS_T_BOOL"], SS["SS_T_REF"]
++SEQ = L.EXTCID_F_SEQ_ALL
++ZERO32 = bytes(32)
++FLOAT64_CID = bytes([0xF6] * 8 + [0xF4] * 8)
++TRIALS = 24
++
++def sha256(b): return hashlib.sha256(b).digest()
++
++class View:
++    """a kernel instance and the plain view of its blocks: the keystream ON or OFF, every byte through the kernel's
++    own translating accessors"""
++    def __init__(self, ks_on):
++        self.k = L.fresh(); self.f = self.k.f
++        if ks_on:
++            key = self.f("alloc_block", 3)
++            self.put(key, b"0123456789abcdef0123456789abcdef")
++            rc = self.f("ks_enable", key); self.f("ks_sync")
++            assert rc == 1 and self.f("ks_enabled") == 1, f"ks_enable answered {rc}"
++    def put(self, off, data):
++        for i, c in enumerate(data): self.f("ks_store8", off + i, c)
++    def get(self, off, n): return bytes(self.f("ks_load8", off + i) & 255 for i in range(n))
++    def u32(self, off): return self.f("ks_load32", off) & 0xFFFFFFFF
++    def flags(self, b): return self.u32(b + L.EXTCID_FLAGS_OFF)
++    def sha(self, b): return self.get(b + L.EXTCID_SHA_OFF, L.EXTCID_SHA_SIZE)
++    def blk(self, n):
++        b = self.f("alloc_block", self.f("size_to_class", max(n, 4))); assert b > 0, b
++        return b
++    def ibox(self, v):
++        b = self.f("alloc_block", 3); self.f("eve_int32_cid", b); self.f("ks_store32", b + 16, v)
++        return b
++    def fbox(self, v):
++        b = self.f("alloc_block", 3); self.put(b, FLOAT64_CID)
++        self.f("ks_store64", b + 16, struct.unpack("<q", struct.pack("<d", v))[0])
++        return b
++    def vec1(self, x):
++        v = self.f("vec_conj_off", self.f("vec_create"), x); assert v > 0, v
++        return v
++
++def want(bad, what, got, exp):
++    if got != exp:
++        show = lambda x: x.hex() if isinstance(x, (bytes, bytearray)) else repr(x)
++        bad.append(f"{what}: {show(got)}, not {show(exp)}")
++
++def tally(bad, what, got, exp):
++    """got: one value per trial; every one must be exp"""
++    wrong = [g for g in got if g != exp]
++    if wrong:
++        seen = sorted({(hex(g) if isinstance(g, int) and g > 9 else repr(g)) for g in wrong})
++        bad.append(f"{what}: {len(got) - len(wrong)} of {len(got)} right (expected {hex(exp) if isinstance(exp, int) and exp > 9 else exp!r}; saw {', '.join(seen[:8])})")
++
++# ── the rows ──────────────────────────────────────────────────────────────────────────────────────────────────────────
++def r_bits(V):
++    bad, fz, fi, ez, ei = [], [], [], [], []
++    for _ in range(TRIALS):
++        vz, vi = V.vec1(V.fbox(0.0)), V.vec1(V.ibox(7))
++        fz.append(V.flags(vz) & 0xFFF); fi.append(V.flags(vi) & 0xFFF)
++        ez.append(V.f("eve_seal_eq", vz, V.vec1(V.fbox(0.0)), 1)); ei.append(V.f("eve_seal_eq", vi, V.vec1(V.ibox(7)), 1))
++    tally(bad, "FLAGS of a [0.0] root", fz, L.EXTCID_F_ACTIVE | L.EXTCID_F_DBL | L.EXTCID_F_ALIAS)
++    tally(bad, "FLAGS of an [INT32] root", fi, L.EXTCID_F_ACTIVE)
++    tally(bad, "eve_seal_eq of two equal [0.0] roots (DBL beneath: walk)", ez, -1)
++    tally(bad, "eve_seal_eq of two equal [INT32] roots", ei, 1)
++    return bad
++
++def _record(V, epoch):
++    c = V.blk(128); V.put(c, struct.pack("<Q", epoch) + bytes(120))
++    return c
++
++def r_attest(V):
++    bad, rcs, fl, hf, apart, ver = [], [], [], [], [], []
++    exp = L.EXTCID_F_ACTIVE | L.EXTCID_F_EXT | L.EXTCID_F_ATTESTED | L.EXTCID_F_HAS_EPOCH | L.EXTCID_F_HAS_SPEC_ID
++    for _ in range(TRIALS):
++        r1, r2 = V.vec1(V.ibox(7)), V.vec1(V.ibox(7))
++        rcs.append((V.f("seal_block_attested", r1, _record(V, 5), 0), V.f("seal_block_attested", r2, _record(V, 6), 0)))
++        fl.append(V.flags(r1) & 0xFFF); hf.append(V.f("eve_hdr_flags", r1) & 0xFFF)
++        apart.append(V.sha(r1) != V.sha(r2)); ver.append(V.f("eve_seal_verify", r1))
++    tally(bad, "seal_block_attested's answers for the pair", rcs, (0, 0))
++    tally(bad, "FLAGS of an attested record", fl, exp)
++    tally(bad, "eve_hdr_flags of it", hf, exp)
++    tally(bad, "two equal vectors attested in two epochs seal apart", apart, True)
++    tally(bad, "eve_seal_verify of the record", ver, 1)
++    return bad
++
++def r_stamp(V):
++    bad, rcs, fl = [], [], []
++    exp = L.EXTCID_F_ACTIVE | L.EXTCID_F_EXT | L.EXTCID_F_HAS_EPOCH | L.EXTCID_F_HAS_SPEC_ID | L.EXTCID_F_HAS_PREV
++    for _ in range(TRIALS):
++        r = V.vec1(V.ibox(7))
++        sp = V.blk(64); V.put(sp, bytes(range(48)))
++        rcs.append(V.f("root_stamp", r, 0, 9, sp, sp + 32)); fl.append(V.flags(r) & 0xFFF)
++    tally(bad, "root_stamp's answer", rcs, 0)
++    tally(bad, "FLAGS of a stamped root", fl, exp)
++    return bad
++
++# the struct seal's model (kernel_struct_seal.py's, over the fields this row stores)
++def shape_digest(sig): return sha256(bytes([T_SSHAPE]) + sig)
++
++class Val:
++    def __init__(self, blk, sig, types, vals): self.blk, self.sig, self.types, self.vals = blk, sig, types, vals
++
++def field_bytes(t, v):
++    if t == INT32: return struct.pack("<i", v)
++    if t == F64: return struct.pack("<d", v)
++    if t == BOOL: return bytes([1 if v else 0])
++    assert isinstance(v, Val), "this row stores structs alone in a reference field"
++    return digest(v)
++
++def digest(s):
++    return sha256(bytes([T_SSTRUCT]) + shape_digest(s.sig) + b"".join(field_bytes(t, v) for t, v in zip(s.types, s.vals)))
++
++def shape(V, sig, fields):
++    n = len(fields)
++    kb, sg, ko, to = V.blk(256), V.blk(len(sig)), V.blk(8 * n), V.blk(4 * n)
++    off, ents = 0, b""
++    for name, _t in fields:
++        V.put(kb + off, name); ents += struct.pack("<ii", kb + off, len(name)); off += len(name)
++    V.put(sg, sig); V.put(ko, ents); V.put(to, b"".join(struct.pack("<i", t) for _n, t in fields))
++    s = V.f("shape_register", sg, len(sig), n, ko, to); assert s > 0, s
++    return s
++
++def make(V, sh, sig, types, vals):
++    s = V.f("struct_alloc", sh); assert s > 0, s
++    for i, (t, v) in enumerate(zip(types, vals)):
++        if t == F64: V.f("struct_put_f64", s, i, v)
++        elif t == REF: V.f("struct_put", s, i, v.blk)
++        else: V.f("struct_put", s, i, int(v))
++    return Val(s, sig, types, vals)
++
++def image_of(V, b):
++    slot = V.blk(L.EXTCID_CORE)
++    V.f("slot_store", slot, b)
++    return V.get(slot + L.EXTCID_SHA_OFF, L.EXTCID_SHA_SIZE), V.flags(slot)
++
++def r_struct(V):
++    bad = []
++    w = L._wasmtime()
++    P_SIG, P2_SIG = b"t.kfk/P|x:1|y:1", b"t.kfk/P2|x:1|y:1"
++    P_F, PT = [(b"x", INT32), (b"y", INT32)], [INT32, INT32]
++    sh, sh2 = shape(V, P_SIG, P_F), shape(V, P2_SIG, P_F)
++    want(bad, "the shape record's SHA", V.sha(sh), shape_digest(P_SIG))
++    want(bad, "the other shape's SHA", V.sha(sh2), shape_digest(P2_SIG))
++    a, b, c = (make(V, sh, P_SIG, PT, v) for v in ([1, 2], [1, 3], [1, 2]))
++    d = make(V, sh2, P2_SIG, PT, [1, 2])
++    want(bad, "a built struct's SHA before any holder images it", V.sha(a.blk), ZERO32)
++    want(bad, "its FLAGS", V.flags(a.blk) & 0xFFF, L.EXTCID_F_ACTIVE)
++    want(bad, "eve_val_eq of two pending structs, equal fields", V.f("eve_val_eq", a.blk, c.blk), 1)
++    want(bad, "eve_val_eq, a field apart", V.f("eve_val_eq", a.blk, b.blk), 0)
++    want(bad, "eve_val_eq, another type", V.f("eve_val_eq", a.blk, d.blk), 0)
++    want(bad, "still pending after the walk", V.sha(a.blk), ZERO32)
++    ia, fa = image_of(V, a.blk)
++    want(bad, "the slot's image", ia, digest(a))
++    want(bad, "the header's SHA after the first image", V.sha(a.blk), digest(a))
++    want(bad, "the slot's seal-equality bits", fa & SEQ, 0)
++    want(bad, "the header's FLAGS after the seal", V.flags(a.blk) & 0xFFF, L.EXTCID_F_ACTIVE)
++    want(bad, "a second image", image_of(V, a.blk)[0], digest(a))
++    want(bad, "the fields after the seal", (V.f("struct_get", a.blk, 0), V.f("struct_get", a.blk, 1)), (1, 2))
++    ib, ic, idd = (image_of(V, x.blk)[0] for x in (b, c, d))
++    want(bad, "the image of a field apart", ib, digest(b))
++    want(bad, "the image of equal fields built apart", ic, ia)
++    want(bad, "the image of the other type", idd, digest(d))
++    if len({ia, ib, idd}) != 3: bad.append("a field apart or another type images alike")
++    # a float64 field: its bits are its image; 0.0 raises DBL in the slot and in the header, 1.5 raises nothing
++    fsig = b"t.kfk/F|d:2|ok:3"
++    fsh = shape(V, fsig, [(b"d", F64), (b"ok", BOOL)])
++    for v, bits in ((1.5, 0), (0.0, L.EXTCID_F_DBL)):
++        s = make(V, fsh, fsig, [F64, BOOL], [v, True])
++        img, fl = image_of(V, s.blk)
++        want(bad, f"the image of a float64 field {v}", img, digest(s))
++        want(bad, f"the slot's bits for {v}", fl & SEQ, bits)
++        want(bad, f"the header's bits for {v}", V.flags(s.blk) & SEQ, bits)
++    # a struct in a reference field: sealed by its holder's seal
++    qsig = b"t.kfk/Q|a:4|n:1"
++    qsh = shape(V, qsig, [(b"a", REF), (b"n", INT32)])
++    inner = make(V, sh, P_SIG, PT, [7, 8])
++    outer = make(V, qsh, qsig, [REF, INT32], [inner, 9])
++    want(bad, "a struct in a reference field", image_of(V, outer.blk)[0], digest(outer))
++    want(bad, "the inner struct's SHA after the outer's seal", V.sha(inner.blk), digest(inner))
++    outer2 = make(V, qsh, qsig, [REF, INT32], [make(V, sh, P_SIG, PT, [7, 8]), 9])
++    want(bad, "an equal inner struct built apart", image_of(V, outer2.blk)[0], digest(outer))
++    want(bad, "eve_val_eq through the inner struct", V.f("eve_val_eq", outer.blk, outer2.blk), 1)
++    # holders: vector roots
++    va, vb, vc = V.vec1(a.blk), V.vec1(b.blk), V.vec1(c.blk)
++    if V.sha(va) != V.sha(vc): bad.append("vector roots of equal instances seal apart")
++    if V.sha(va) == V.sha(vb): bad.append("vector roots of instances apart in a field seal alike")
++    want(bad, "eve_seal_eq of the equal roots", V.f("eve_seal_eq", va, vc, 1), 1)
++    want(bad, "eve_seal_eq of the roots a field apart", V.f("eve_seal_eq", va, vb, 1), 0)
++    for nm, v in (("a", va), ("b", vb)):
++        if V.flags(v) & L.EXTCID_F_IDENT: bad.append(f"the vector root of {nm} carries IDENT")
++    # the map key
++    ka, kb, kc = (V.f("tkr", x.blk) for x in (a, b, c))
++    leaf = lambda x: V.get(x + 24, V.u32(x + 16)) if x > 0 else b""
++    want(bad, "tkr(a)", leaf(ka), b"\x04" + digest(a))
++    want(bad, "tkr(c), equal fields", leaf(kc), leaf(ka))
++    want(bad, "tkr(b)", leaf(kb), b"\x04" + digest(b))
++    # a write after the seal
++    try:
++        V.f("struct_put", a.blk, 0, 99); bad.append("struct_put into a sealed struct did not trap")
++    except (w.Trap, w.WasmtimeError):
++        pass
++    want(bad, "the sealed struct's field after the refused write", V.f("struct_get", a.blk, 0), 1)
++    want(bad, "its SHA", V.sha(a.blk), digest(a))
++    return bad
++
++ROWS = {"BITS": r_bits, "ATTEST": r_attest, "STAMP": r_stamp, "STRUCT": r_struct}
++
++def main(argv):
++    names = [a.upper() for a in argv] or list(ROWS)
++    for n in names:
++        if n not in ROWS: print(f"unknown row {n}; rows: {' '.join(ROWS)}"); return 2
++    print(f"kernel {L.KERNEL_WASM} sha256 {hashlib.sha256(open(L.KERNEL_WASM, 'rb').read()).hexdigest()[:16]}", flush=True)
++    passed = runs = 0
++    for n in names:
++        for on in (0, 1):
++            runs += 1; label = f"{n}/{'ON' if on else 'OFF'}"
++            try: bad = ROWS[n](View(on))
++            except Exception as e: bad = [f"raised {type(e).__name__}: {e}"]
++            if bad:
++                print(f"{label} FAIL", flush=True)
++                for b in bad[:12]: print(f"    {b}", flush=True)
++                if len(bad) > 12: print(f"    … {len(bad) - 12} more", flush=True)
++            else:
++                print(f"{label} PASS", flush=True); passed += 1
++    print(f"KERNEL-FLAGS-KS: {passed}/{runs} PASS", flush=True)
++    return 0 if passed == runs else 1
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/test/core-census/kernel_struct_seal.py b/test/core-census/kernel_struct_seal.py
+new file mode 100644
+index 000000000..3d132daa1
+--- /dev/null
++++ b/test/core-census/kernel_struct_seal.py
+@@ -0,0 +1,442 @@
++#!/usr/bin/env python3
++"""kernel_struct_seal.py — THE STRUCT SEAL (lane M struct-defect, 2026-11-16), by direct kernel calls. Tooling, not
++product code: python3 -I, the published `wasmtime` package and v3_layout.py's kernel loader.
++
++A fixed-layout deftype instance — a kernel struct block (sstruct.vs) — is a value with a digest: the SHA-256 of THE
++STRUCT IMAGE (eve.vs _ser_struct), made on demand by the first holder that images the block (eve.vs _slot_image →
++_struct_seal_pending) and published once. Every expected digest below is recomputed HERE, from the values the row
++stored and from the format's text, never read back from the kernel:
++
++    digest(shape)  = SHA-256( [T_SSHAPE 0x1D] ‖ the shape's signature bytes )
++    digest(struct) = SHA-256( [T_SSTRUCT 0x1A] ‖ digest(shape) ‖ field_0 ‖ field_1 ‖ … )
++                     field: 1 int32 → 4 B little-endian · 2 float64 → 8 B IEEE-754 little-endian · 3 boolean → 1 B (0|1)
++                            · 4 ref → the child's 32-B image (a struct's: its digest; v3_layout.child_image for the rest)
++
++MEASURED before the change (valuescript e62199fce, kernel.wasm 950b8a43…): every struct's SHA was 32 zero bytes, a
++slot naming one carried zeros and IDENT, two vector roots holding structs apart in a field sealed alike (c10293e9…),
++eve_val_eq answered 1 for any two structs and tkr gave every struct the key [4][0×32]
++(docs/vs-flat-analysis/spikes/struct-defect/probes/kprobe.log). Each row below is red on that kernel.
++
++  SHAPE    the shape record's own SHA is digest(shape); one signature, one record; two signatures apart
++  PENDING  struct_alloc and the field writes hash nothing: the SHA field stays zero until a holder images the block
++  SEAL     slot_store seals: the slot's SHA and the header's are digest(struct); no IDENT in the slot or the header;
++           a second image is the same bytes (set once)
++  EQUAL    equal fields, equal digests; a field apart, a digest apart; two types of one field list, digests apart
++  FIELDS   every field kind in one shape, with the block's alignment gaps poisoned before the seal: the image holds
++           the fields and nothing between them
++  F64      a float64 field's bits are its image; ±0.0 and NaN raise DBL, a finite non-zero and an infinity do not;
++           eve_val_eq reads the value (0.0 = -0.0, NaN equals nothing)
++  REF      a reference field is its child's image — an INT32 box, a string, a vector root (XREP gathered), another
++           struct (sealed by the parent's seal); two parents with equal children built apart seal alike
++  DEFER    a reference slot written under the defer flag is folded on demand: the same digest as the eager build
++  PARENT   vector roots: holding equal instances they seal alike and eve_seal_eq answers 1; apart in a field they
++           seal apart and it answers 0 (no IDENT beneath: the seal decides); eve_val_eq agrees
++  KEY      kmap.vs tkr: [4][digest(struct)] — one key for equal fields, another for a field apart; fkr answers the
++           first interned block
++  VALEQ    eve_val_eq of two structs: field by field; another type, another kind: 0
++  SET      struct_set's copy is a fresh, pending block; its digest is the changed value's
++  GUARD    a field write into a sealed struct traps (sstruct.vs ss_unsealed), the field unchanged
++
++usage: python3 -I vs/test/core-census/kernel_struct_seal.py [ROW…]   (default: all)
++       V3_KERNEL=<kernel.wasm> picks the kernel (default vs/src/vs/kernel/wasm/kernel.wasm). Prints `<ROW> PASS` or
++       `<ROW> FAIL` per row, then `KERNEL-STRUCT-SEAL: <pass>/<rows> PASS`, and exits 0 only when every row passed."""
++import hashlib, importlib.util, os, re, struct, sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++_s = importlib.util.spec_from_file_location("v3_layout", os.path.join(HERE, "v3_layout.py"))
++L = importlib.util.module_from_spec(_s); _s.loader.exec_module(L)
++
++KDIR = os.path.join(L.VS, "src", "vs", "kernel", "wasm")
++_G = re.compile(r"\(wasm/global\s+([A-Za-z0-9_-]+)\s+(-?0x[0-9A-Fa-f]+|-?\d+)\s*\)")
++
++def module_globals(fname):
++    out = {}
++    with open(os.path.join(KDIR, fname), encoding="utf-8") as f:
++        for line in f:
++            for name, val in _G.findall(line.split(";", 1)[0]): out.setdefault(name, int(val, 0))
++    return out
++
++SS = module_globals("sstruct.vs")
++T_SSHAPE, T_SSTRUCT = SS["T_SSHAPE"], SS["T_SSTRUCT"]
++INT32, F64, BOOL, REF = SS["SS_T_INT32"], SS["SS_T_F64"], SS["SS_T_BOOL"], SS["SS_T_REF"]
++SEQ = L.EXTCID_F_SEQ_ALL
++ZERO32 = bytes(32)
++
++def sha256(b): return hashlib.sha256(b).digest()
++
++# ── the model ─────────────────────────────────────────────────────────────────────────────────────────────────────────
++def shape_digest(sig): return sha256(bytes([T_SSHAPE]) + sig)
++
++class Val:
++    """a struct the row built: its kernel block, and what the model needs to recompute its digest"""
++    def __init__(self, blk, sig, types, vals): self.blk, self.sig, self.types, self.vals = blk, sig, types, vals
++
++def field_bytes(k, t, v):
++    if t == INT32: return struct.pack("<i", v)
++    if t == F64: return struct.pack("<d", v) if not isinstance(v, bytes) else v
++    if t == BOOL: return bytes([1 if v else 0])
++    return model_digest(k, v) if isinstance(v, Val) else L.child_image(k, v)
++
++def model_image(k, s):
++    return bytes([T_SSTRUCT]) + shape_digest(s.sig) + b"".join(field_bytes(k, t, v) for t, v in zip(s.types, s.vals))
++
++def model_digest(k, s): return sha256(model_image(k, s))
++
++# ── the builders ──────────────────────────────────────────────────────────────────────────────────────────────────────
++def blk(k, n):
++    b = k.f("alloc_block", k.f("size_to_class", max(n, 4))); assert b > 0, b
++    return b
++
++def shape(k, sig, fields):
++    """register the shape of signature sig over fields [(name bytes, type code)] → its id"""
++    n = len(fields)
++    kb, sg, ko, to = blk(k, 256), blk(k, len(sig)), blk(k, 8 * n), blk(k, 4 * n)
++    off, ents = 0, b""
++    for name, _t in fields:
++        k.write(kb + off, name); ents += struct.pack("<ii", kb + off, len(name)); off += len(name)
++    k.write(sg, sig); k.write(ko, ents); k.write(to, b"".join(struct.pack("<i", t) for _n, t in fields))
++    s = k.f("shape_register", sg, len(sig), n, ko, to); assert s > 0, s
++    return s
++
++def make(k, sh, sig, types, vals):
++    """a struct of shape sh, every field written (a float64 given as 8 raw bytes is stored bit for bit)"""
++    s = k.f("struct_alloc", sh); assert s > 0, s
++    for i, (t, v) in enumerate(zip(types, vals)):
++        if t == F64:
++            if isinstance(v, bytes): k.f("struct_put_f64", s, i, 0.0); k.write(k.f("struct_field_addr", s, i), v)
++            else: k.f("struct_put_f64", s, i, v)
++        elif t == REF: k.f("struct_put", s, i, v.blk if isinstance(v, Val) else v)
++        else: k.f("struct_put", s, i, int(v))
++    return Val(s, sig, types, vals)
++
++def string(k, text):
++    b = blk(k, len(text)); k.write(b, text)
++    s = k.f("string_create", b, len(text)); assert s > 0, s
++    return s
++
++def image_of(k, v):
++    """(the 32-B image a fresh slot carries for the block v, the slot's FLAGS): slot_store into a scratch slot"""
++    slot = blk(k, L.EXTCID_CORE)
++    k.f("slot_store", slot, v)
++    c = k.core(slot)
++    return c["sha"], c["flags"]
++
++P_SIG, P2_SIG = b"t.kss/P|x:1|y:1", b"t.kss/P2|x:1|y:1"
++P_F = [(b"x", INT32), (b"y", INT32)]
++PT = [INT32, INT32]
++
++def row(name, bad):
++    """prints the row's verdict; bad: [] or the list of what failed. True when it passed"""
++    if bad:
++        print(f"{name} FAIL", flush=True)
++        for b in bad[:12]: print(f"    {b}", flush=True)
++        if len(bad) > 12: print(f"    … {len(bad) - 12} more", flush=True)
++        return False
++    print(f"{name} PASS", flush=True)
++    return True
++
++def want(bad, what, got, exp):
++    if got != exp:
++        show = lambda x: x.hex() if isinstance(x, (bytes, bytearray)) else repr(x)
++        bad.append(f"{what}: {show(got)}, not {show(exp)}")
++
++# ── the rows ──────────────────────────────────────────────────────────────────────────────────────────────────────────
++def r_shape(k):
++    bad = []
++    sh = shape(k, P_SIG, P_F)
++    want(bad, "the shape record's SHA", k.sha(sh), shape_digest(P_SIG))
++    want(bad, "the shape record's tag", k.tag(sh), T_SSHAPE)
++    want(bad, "a second registration of the signature", shape(k, P_SIG, P_F), sh)
++    sh2 = shape(k, P2_SIG, P_F)
++    if sh2 == sh: bad.append("two signatures share a shape record")
++    want(bad, "the other signature's SHA", k.sha(sh2), shape_digest(P2_SIG))
++    if k.sha(sh2) == k.sha(sh): bad.append("two signatures share a digest")
++    return bad
++
++def r_pending(k):
++    bad = []
++    sh = shape(k, P_SIG, P_F)
++    a = make(k, sh, P_SIG, PT, [1, 2])
++    want(bad, "a built struct's SHA before any holder images it", k.sha(a.blk), ZERO32)
++    want(bad, "its FLAGS", k.flags(a.blk), L.EXTCID_F_ACTIVE)
++    want(bad, "field 0", k.f("struct_get", a.blk, 0), 1)
++    want(bad, "field 1", k.f("struct_get", a.blk, 1), 2)
++    want(bad, "its SHA after the reads", k.sha(a.blk), ZERO32)
++    return bad
++
++def r_seal(k):
++    bad = []
++    sh = shape(k, P_SIG, P_F)
++    a = make(k, sh, P_SIG, PT, [1, 2])
++    exp = model_digest(k, a)
++    img, fl = image_of(k, a.blk)
++    want(bad, "the slot's image", img, exp)
++    want(bad, "the header's SHA after the first image", k.sha(a.blk), exp)
++    want(bad, "the slot's seal-equality bits", fl & SEQ, 0)
++    want(bad, "the header's seal-equality bits", k.flags(a.blk) & SEQ, 0)
++    if not k.flags(a.blk) & L.EXTCID_F_ACTIVE: bad.append("the seal dropped ACTIVE")
++    want(bad, "a second image", image_of(k, a.blk)[0], exp)
++    want(bad, "the header's SHA after the second", k.sha(a.blk), exp)
++    scratch = blk(k, L.EXTCID_CORE); k.f("eve_child_image", scratch, a.blk)
++    want(bad, "eve_child_image", k.read(scratch + L.EXTCID_SHA_OFF, 32), exp)
++    want(bad, "the fields after the seal", (k.f("struct_get", a.blk, 0), k.f("struct_get", a.blk, 1)), (1, 2))
++    return bad
++
++def r_equal(k):
++    bad = []
++    sh, sh2 = shape(k, P_SIG, P_F), shape(k, P2_SIG, P_F)
++    a, b, c = (make(k, sh, P_SIG, PT, v) for v in ([1, 2], [1, 3], [1, 2]))
++    d = make(k, sh2, P2_SIG, PT, [1, 2])
++    ia, ib, ic, idd = (image_of(k, x.blk)[0] for x in (a, b, c, d))
++    for nm, got, s in (("a", ia, a), ("b", ib, b), ("c", ic, c), ("d (the other type)", idd, d)):
++        want(bad, f"the image of {nm}", got, model_digest(k, s))
++    if ia != ic: bad.append("equal fields image apart")
++    if ia == ib: bad.append("a field apart images alike")
++    if ia == idd: bad.append("two types of one field list image alike")
++    if ia == ZERO32: bad.append("the image is 32 zero bytes")
++    return bad
++
++def r_fields(k):
++    bad = []
++    sig = b"t.kss/All|b:3|i:1|c:3|d:2|r:4"
++    types = [BOOL, INT32, BOOL, F64, REF]
++    sh = shape(k, sig, [(b"b", BOOL), (b"i", INT32), (b"c", BOOL), (b"d", F64), (b"r", REF)])
++    want(bad, "the field offsets (eve's layout over an 8-B header)",
++         [k.f("shape_field_off", sh, i) for i in range(5)], [8, 12, 16, 24, 32])
++    want(bad, "the stride", k.f("shape_stride", sh), 96)
++    def mk():
++        return make(k, sh, sig, types, [True, -7, False, 1.5, k.box(5)])
++    clean, dirty = mk(), mk()
++    # the alignment gaps and the tail a builder never writes (rule 12: a reused block's stale bytes): poisoned
++    for lo, hi in ((9, 12), (17, 24)):
++        k.write(dirty.blk + L.EXTCID_OWN + lo, b"\xa5" * (hi - lo))
++    exp = sha256(bytes([T_SSTRUCT]) + shape_digest(sig) + b"\x01" + struct.pack("<i", -7) + b"\x00"
++                 + struct.pack("<d", 1.5) + L.child_image(k, clean.vals[4]))
++    want(bad, "the model's own image of the instance", model_digest(k, clean), exp)
++    want(bad, "the clean instance's image", image_of(k, clean.blk)[0], exp)
++    img, fl = image_of(k, dirty.blk)
++    want(bad, "the instance with poisoned gaps", img, exp)
++    want(bad, "its seal-equality bits (an INT32 box and 1.5 raise none)", fl & SEQ, 0)
++    return bad
++
++def r_f64(k):
++    bad = []
++    sig = b"t.kss/F|d:2"
++    sh = shape(k, sig, [(b"d", F64)])
++    nan = struct.pack("<Q", 0x7FF8000000000000)
++    cases = [("1.5", 1.5, 0), ("0.0", 0.0, L.EXTCID_F_DBL), ("-0.0", -0.0, L.EXTCID_F_DBL),
++             ("NaN", nan, L.EXTCID_F_DBL), ("+inf", float("inf"), 0), ("-2.5", -2.5, 0)]
++    made = {}
++    for nm, v, bits in cases:
++        s = make(k, sh, sig, [F64], [v]); made[nm] = s
++        img, fl = image_of(k, s.blk)
++        want(bad, f"the image of {nm}", img, model_digest(k, s))
++        want(bad, f"the slot's bits for {nm}", fl & SEQ, bits)
++        want(bad, f"the header's bits for {nm}", k.flags(s.blk) & SEQ, bits)
++    if image_of(k, made["0.0"].blk)[0] == image_of(k, made["-0.0"].blk)[0]: bad.append("0.0 and -0.0 image alike (the image follows the bits)")
++    def veq(x, y): return k.f("eve_val_eq", made[x].blk, made[y].blk)
++    want(bad, "eve_val_eq 0.0 / -0.0", veq("0.0", "-0.0"), 1)
++    twin = make(k, sh, sig, [F64], [nan])
++    want(bad, "eve_val_eq NaN / another NaN", k.f("eve_val_eq", made["NaN"].blk, twin.blk), 0)
++    twin15 = make(k, sh, sig, [F64], [1.5])
++    want(bad, "eve_val_eq 1.5 / another 1.5", k.f("eve_val_eq", made["1.5"].blk, twin15.blk), 1)
++    want(bad, "eve_val_eq 1.5 / -2.5", veq("1.5", "-2.5"), 0)
++    zero2 = make(k, sh, sig, [F64], [0.0])
++    want(bad, "eve_val_eq 0.0 / another 0.0", k.f("eve_val_eq", made["0.0"].blk, zero2.blk), 1)
++    return bad
++
++def r_ref(k):
++    bad = []
++    psh = shape(k, P_SIG, P_F)
++    sig = b"t.kss/Q|a:4|b:4"
++    sh = shape(k, sig, [(b"a", REF), (b"b", REF)])
++    RT = [REF, REF]
++    # scalars and a string
++    q1 = make(k, sh, sig, RT, [k.box(1), string(k, b"station")])
++    q2 = make(k, sh, sig, RT, [k.box(1), string(k, b"station")])     # equal children, other blocks
++    q3 = make(k, sh, sig, RT, [k.box(1), string(k, b"stati0n")])
++    i1, f1 = image_of(k, q1.blk)
++    want(bad, "an INT32 box and a string", i1, model_digest(k, q1))
++    want(bad, "its bits (neither child raises one)", f1 & SEQ, 0)
++    want(bad, "equal children built apart", image_of(k, q2.blk)[0], i1)
++    if image_of(k, q3.blk)[0] == i1: bad.append("a string apart in one byte images alike")
++    want(bad, "eve_val_eq, equal children", k.f("eve_val_eq", q1.blk, q2.blk), 1)
++    want(bad, "eve_val_eq, a string apart", k.f("eve_val_eq", q1.blk, q3.blk), 0)
++    # another struct in a field: sealed by the parent's seal
++    inner = make(k, psh, P_SIG, PT, [1, 2])
++    outer = make(k, sh, sig, RT, [inner, k.box(9)])
++    io, fo = image_of(k, outer.blk)
++    want(bad, "a struct in a field", io, model_digest(k, outer))
++    want(bad, "the inner struct's SHA after the outer's seal", k.sha(inner.blk), model_digest(k, inner))
++    want(bad, "the outer's bits", fo & SEQ, 0)
++    inner2 = make(k, psh, P_SIG, PT, [1, 3])
++    outer2 = make(k, sh, sig, RT, [inner2, k.box(9)])
++    if image_of(k, outer2.blk)[0] == io: bad.append("an inner struct apart in a field leaves the outer's image alike")
++    inner3 = make(k, psh, P_SIG, PT, [1, 2])
++    outer3 = make(k, sh, sig, RT, [inner3, k.box(9)])
++    want(bad, "an equal inner struct built apart", image_of(k, outer3.blk)[0], io)
++    want(bad, "eve_val_eq through the inner struct, equal", k.f("eve_val_eq", outer.blk, outer3.blk), 1)
++    want(bad, "eve_val_eq through the inner struct, apart", k.f("eve_val_eq", outer.blk, outer2.blk), 0)
++    # a vector root in a field: its own SHA, and XREP gathered
++    v = k.f("vec_conj_off", k.f("vec_create"), k.box(7)); assert v > 0, v
++    qv = make(k, sh, sig, RT, [v, k.box(0)])
++    iv, fv = image_of(k, qv.blk)
++    want(bad, "a vector root in a field", iv, model_digest(k, qv))
++    want(bad, "the bits a vector root beneath raises", fv & SEQ, L.EXTCID_F_XREP)
++    # a reference field naming no block (nil's sentinel, the word 0): 32 zero bytes in the image, and IDENT — a NIL
++    # block images as its CID and `=` equates the two, so a seal comparison steps aside and walks
++    nil_img = sha256(bytes([T_SSTRUCT]) + shape_digest(sig) + ZERO32 + L.child_image(k, k.box(9)))
++    qn = make(k, sh, sig, RT, [0, k.box(9)])
++    im, fn = image_of(k, qn.blk)
++    want(bad, "a nil reference field: 32 zero bytes in the image", im, nil_img)
++    want(bad, "the slot's bits for it: IDENT", fn & SEQ, L.EXTCID_F_IDENT)
++    want(bad, "the header's", k.flags(qn.blk) & SEQ, L.EXTCID_F_IDENT)
++    prev = k.f("eve_defer_seal_set", 1)
++    qd = make(k, sh, sig, RT, [0, k.box(9)])                # the same under the defer flag, which writes no bit
++    k.f("eve_defer_seal_set", prev)
++    im, fn = image_of(k, qd.blk)
++    want(bad, "a nil reference field written under the defer flag", im, nil_img)
++    want(bad, "its bits: IDENT all the same", fn & SEQ, L.EXTCID_F_IDENT)
++    return bad
++
++def r_defer(k):
++    bad = []
++    sig = b"t.kss/Q|a:4|b:4"
++    sh = shape(k, sig, [(b"a", REF), (b"b", REF)])
++    kids = lambda: [k.box(3), string(k, b"deferred child")]
++    eager = make(k, sh, sig, [REF, REF], kids())
++    prev = k.f("eve_defer_seal_set", 1)
++    lazy = make(k, sh, sig, [REF, REF], kids())
++    k.f("eve_defer_seal_set", prev)
++    a0 = k.f("struct_field_addr", lazy.blk, 0)
++    want(bad, "a reference slot written under the defer flag", k.core(a0)["sha"], ZERO32)
++    want(bad, "the deferred build's image", image_of(k, lazy.blk)[0], model_digest(k, lazy))
++    want(bad, "the eager build's", image_of(k, eager.blk)[0], model_digest(k, lazy))
++    want(bad, "the deferred slot after the seal (the fold writes nothing back)", k.core(a0)["sha"], ZERO32)
++    # a PENDING struct under a deferred slot: sealed INSIDE the outer's seal walk — a nested seal, with its own stream
++    # state (eve.vs _seal_sha0) and its own seal-equality bits (_struct_seal_pending keeps the outer walk's)
++    psh = shape(k, P_SIG, P_F)
++    fsig = b"t.kss/F|d:2"
++    fsh = shape(k, fsig, [(b"d", F64)])
++    prev = k.f("eve_defer_seal_set", 1)
++    inner = make(k, psh, P_SIG, PT, [4, 5])
++    zero = make(k, fsh, fsig, [F64], [0.0])              # raises DBL in its own FLAGS, and so in its holder's
++    outer = make(k, sh, sig, [REF, REF], [inner, zero])
++    k.f("eve_defer_seal_set", prev)
++    want(bad, "an inner struct before its holder is imaged", (k.sha(inner.blk), k.sha(zero.blk)), (ZERO32, ZERO32))
++    img, fl = image_of(k, outer.blk)
++    want(bad, "a struct over two pending structs in deferred slots", img, model_digest(k, outer))
++    want(bad, "the first inner struct, sealed by the fold", k.sha(inner.blk), model_digest(k, inner))
++    want(bad, "the second, likewise", k.sha(zero.blk), model_digest(k, zero))
++    want(bad, "the holder's bits: the 0.0 beneath raises DBL, nothing else", fl & SEQ, L.EXTCID_F_DBL)
++    want(bad, "the first inner struct's bits: none (the nested seal's bits are its own)", k.flags(inner.blk) & SEQ, 0)
++    want(bad, "the second's: DBL", k.flags(zero.blk) & SEQ, L.EXTCID_F_DBL)
++    return bad
++
++def r_parent(k):
++    bad = []
++    sh = shape(k, P_SIG, P_F)
++    a, b, c = (make(k, sh, P_SIG, PT, v) for v in ([1, 2], [1, 3], [1, 2]))
++    va, vb, vc = (k.f("vec_conj_off", k.f("vec_create"), x.blk) for x in (a, b, c))
++    for nm, v in (("a", va), ("b", vb), ("c", vc)):
++        if v <= 0: return [f"vec_conj_off of {nm} answered {v}"]
++        want(bad, f"the vector of {nm}: its SHA against its own image", k.sha(v), sha256(L.image(k, v)[0]))
++        if k.flags(v) & L.EXTCID_F_IDENT: bad.append(f"the vector of {nm} carries IDENT")
++    if k.sha(va) != k.sha(vc): bad.append("vectors of equal instances seal apart")
++    if k.sha(va) == k.sha(vb): bad.append("vectors of instances apart in a field seal alike")
++    want(bad, "eve_seal_eq, equal instances", k.f("eve_seal_eq", va, vc, 1), 1)
++    want(bad, "eve_seal_eq, a field apart (strict)", k.f("eve_seal_eq", va, vb, 1), 0)
++    want(bad, "eve_val_eq, equal instances", k.f("eve_val_eq", va, vc), 1)
++    want(bad, "eve_val_eq, a field apart", k.f("eve_val_eq", va, vb), 0)
++    return bad
++
++def leaf(k, x):
++    return k.read(x + 24, k.ld(x + 16))
++
++def r_key(k):
++    bad = []
++    sh = shape(k, P_SIG, P_F)
++    a, b, c = (make(k, sh, P_SIG, PT, v) for v in ([1, 2], [1, 3], [1, 2]))
++    ka, kb, kc = (k.f("tkr", x.blk) for x in (a, b, c))
++    for nm, kx in (("a", ka), ("b", kb), ("c", kc)):
++        if kx <= 0: return [f"tkr of {nm} answered {kx}"]
++    want(bad, "tkr(a)", leaf(k, ka), b"\x04" + model_digest(k, a))
++    want(bad, "tkr(b)", leaf(k, kb), b"\x04" + model_digest(k, b))
++    want(bad, "tkr(c), equal fields", leaf(k, kc), leaf(k, ka))
++    if leaf(k, ka) == leaf(k, kb): bad.append("a field apart keys alike")
++    want(bad, "fkr of the equal key: the first interned block", k.f("fkr", kc), a.blk)
++    want(bad, "fkr of the other key", k.f("fkr", kb), b.blk)
++    return bad
++
++def r_valeq(k):
++    bad = []
++    sh, sh2 = shape(k, P_SIG, P_F), shape(k, P2_SIG, P_F)
++    a, b, c = (make(k, sh, P_SIG, PT, v) for v in ([1, 2], [1, 3], [1, 2]))
++    d = make(k, sh2, P2_SIG, PT, [1, 2])
++    want(bad, "itself", k.f("eve_val_eq", a.blk, a.blk), 1)
++    want(bad, "equal fields", k.f("eve_val_eq", a.blk, c.blk), 1)
++    want(bad, "a field apart", k.f("eve_val_eq", a.blk, b.blk), 0)
++    want(bad, "another type of the same fields", k.f("eve_val_eq", a.blk, d.blk), 0)
++    want(bad, "an INT32 box", k.f("eve_val_eq", a.blk, k.box(1)), 0)
++    want(bad, "an INT32 box, reversed", k.f("eve_val_eq", k.box(1), a.blk), 0)
++    v = k.f("vec_conj_off", k.f("vec_create"), k.box(1))
++    want(bad, "a vector", k.f("eve_val_eq", a.blk, v), 0)
++    want(bad, "pending structs stay pending (the walk reads no digest)", (k.sha(a.blk), k.sha(b.blk)), (ZERO32, ZERO32))
++    return bad
++
++def r_set(k):
++    bad = []
++    sh = shape(k, P_SIG, P_F)
++    a = make(k, sh, P_SIG, PT, [1, 2])
++    ia = image_of(k, a.blk)[0]
++    src = blk(k, 8); k.st(src, 9)
++    a2 = k.f("struct_set", a.blk, 1, src); assert a2 > 0, a2
++    want(bad, "struct_set's copy before any image", k.sha(a2), ZERO32)
++    v2 = Val(a2, P_SIG, PT, [1, 9])
++    want(bad, "the copy's image", image_of(k, a2)[0], model_digest(k, v2))
++    want(bad, "the source's SHA", k.sha(a.blk), ia)
++    want(bad, "the source's field", k.f("struct_get", a.blk, 1), 2)
++    return bad
++
++def r_guard(k):
++    bad = []
++    w = L._wasmtime()
++    sh = shape(k, P_SIG, P_F)
++    fsig = b"t.kss/G|d:2|x:1"
++    fsh = shape(k, fsig, [(b"d", F64), (b"x", INT32)])
++    a = make(k, sh, P_SIG, PT, [1, 2])
++    g = make(k, fsh, fsig, [F64, INT32], [1.5, 4])
++    k.f("struct_put", a.blk, 1, 5); a.vals[1] = 5          # a write before any seal is the builder's
++    want(bad, "a write before the seal", k.f("struct_get", a.blk, 1), 5)
++    image_of(k, a.blk); image_of(k, g.blk)
++    src = blk(k, 8); k.st(src, 77)
++    for nm, call in (("struct_put", lambda: k.f("struct_put", a.blk, 0, 9)),
++                     ("struct_put_f64", lambda: k.f("struct_put_f64", g.blk, 0, 2.5)),
++                     ("struct_set_mut", lambda: k.f("struct_set_mut", a.blk, 0, src))):
++        try:
++            call(); bad.append(f"{nm} into a sealed struct did not trap")
++        except (w.Trap, w.WasmtimeError):
++            pass
++    want(bad, "the sealed struct's fields", (k.f("struct_get", a.blk, 0), k.f("struct_get", a.blk, 1)), (1, 5))
++    want(bad, "its SHA", k.sha(a.blk), model_digest(k, a))
++    return bad
++
++ROWS = {"SHAPE": r_shape, "PENDING": r_pending, "SEAL": r_seal, "EQUAL": r_equal, "FIELDS": r_fields, "F64": r_f64,
++        "REF": r_ref, "DEFER": r_defer, "PARENT": r_parent, "KEY": r_key, "VALEQ": r_valeq, "SET": r_set, "GUARD": r_guard}
++
++def main(argv):
++    names = [a.upper() for a in argv] or list(ROWS)
++    for n in names:
++        if n not in ROWS: print(f"unknown row {n}; rows: {' '.join(ROWS)}"); return 2
++    print(f"kernel {L.KERNEL_WASM} sha256 {hashlib.sha256(open(L.KERNEL_WASM, 'rb').read()).hexdigest()[:16]}", flush=True)
++    passed = 0
++    for n in names:
++        k = L.fresh()
++        try: ok = row(n, ROWS[n](k))
++        except Exception as e: ok = row(n, [f"raised {type(e).__name__}: {e}"])
++        passed += 1 if ok else 0
++    print(f"KERNEL-STRUCT-SEAL: {passed}/{len(names)} PASS", flush=True)
++    return 0 if passed == len(names) else 1
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/test/core-census/program_struct_value.py b/test/core-census/program_struct_value.py
+new file mode 100644
+index 000000000..8319e3f22
+--- /dev/null
++++ b/test/core-census/program_struct_value.py
+@@ -0,0 +1,317 @@
++#!/usr/bin/env python3
++"""program_struct_value.py <program-runtime.wasm> [<runtime.wasm>] — THE STRUCT AS A VALUE in the program runtime
++(lane M struct-defect, 2026-11-16), by direct calls. Tooling, not product code: python3 -I, the published `wasmtime`
++package and v3_layout.py's kernel loader.
++
++A fixed-layout deftype instance is one kernel struct block (sstruct.vs). The program runtime
++(src/vs/kernel/wasm/program_runtime.vs) reads it as a value in three places: `=` ($eqv_m → $sst_eq: one type, then
++field by field), `hash` ($wide_of → $wide_struct: the type's digest and the fields' hashes) and the map key
++($k7tokey → $sst_canon → the kernel's `tkr` over the struct's digest). This drives those three through the module's own
++exported entry points — `prog:values-equal`, `prog:vs.core/num-equals/2`, `prog:hash`, `prog:vs.core/rt-map-assoc`,
++`k7hmget`, `k7cnt` — on struct blocks built by the kernel calls the constructor makes (shape_register, struct_alloc,
++struct_put, struct_put_f64), with no link and no compiled program: the module is instantiated over the kernel's shared
++memory exactly as test/ks-route/ks_route_direct.py binds it (kernel/* the kernel's exports, runtime/* the real
++runtime.wasm's, every other import a stub that raises naming itself — no row reaches one).
++
++<program-runtime.wasm> is the K1 emit of src/vs/kernel/wasm/program_runtime.vs, assembled — what
++`scripts/dsl-port-gate program-runtime` leaves at .work/dsl-port-gate/program-runtime/dsl.wasm (the default here).
++V3_KERNEL=<kernel.wasm> picks the kernel (default src/vs/kernel/wasm/kernel.wasm); <runtime.wasm> defaults to the
++committed src/vs/kernel/wasm/runtime.wasm.
++
++MEASURED before the change (kernel.wasm 950b8a43… with 77ebaa7a8's program runtime, emitted the same way): CONTROL
++passes and EQ, HASH and KEY fail — `=` and `hash` went by the block's address, and a struct key by its address.
++
++  CONTROL  values the change does not touch: numbers, strings and vectors under `=` and `hash`, a map keyed by a
++           number, a string and a vector — the harness's own soundness, green before and after
++  EQ       `=`: itself; equal fields built apart; a field apart; another type of the same fields; an instance against
++           a number, a string, a vector, nil (both orders); float64 fields (0.0 = -0.0, NaN equals nothing); reference
++           fields (a string, a number, a vector, another instance, nil's two forms); vectors holding instances; the
++           strict mode (num-equals); and no digest is made by any of it
++  HASH     `hash`: equal fields alike, a field apart and another type apart; float64 and reference fields; vectors
++           holding instances; the same number in a second kernel instance (another salt, other addresses)
++  KEY      a map keyed by an instance: found by an equal instance built apart, missed by a field apart and by another
++           type; a second equal key replaces the first; 0.0 / -0.0 one key; nil's two forms one key; a vector holding
++           an instance as a key; the key made the kernel seal the instance with the digest the format gives it
++
++Prints `<ROW> PASS` or `<ROW> FAIL` per row, then `PROGRAM-STRUCT-VALUE: <pass>/<rows> PASS`; exits 0 only when every
++row passed."""
++import hashlib, importlib.util, os, re, struct, sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++_s = importlib.util.spec_from_file_location("v3_layout", os.path.join(HERE, "v3_layout.py"))
++L = importlib.util.module_from_spec(_s); _s.loader.exec_module(L)
++w = L._wasmtime()
++
++KDIR = os.path.join(L.VS, "src", "vs", "kernel", "wasm")
++_G = re.compile(r"\(wasm/global\s+([A-Za-z0-9_-]+)\s+(-?0x[0-9A-Fa-f]+|-?\d+)\s*\)")
++
++def module_globals(fname):
++    out = {}
++    with open(os.path.join(KDIR, fname), encoding="utf-8") as f:
++        for line in f:
++            for name, val in _G.findall(line.split(";", 1)[0]): out.setdefault(name, int(val, 0))
++    return out
++
++SS = module_globals("sstruct.vs")
++T_SSHAPE, T_SSTRUCT = SS["T_SSHAPE"], SS["T_SSTRUCT"]
++INT32, F64, BOOL, REF = SS["SS_T_INT32"], SS["SS_T_F64"], SS["SS_T_BOOL"], SS["SS_T_REF"]
++ZERO32 = bytes(32)
++# a program value's typekey, the i32 at +0 of its block (program_runtime.vs $numk, $box_bool)
++TK_INT32, TK_TRUE, TK_FALSE = -791621423, -1414812757, -2004318072
++
++def sha256(b): return hashlib.sha256(b).digest()
++
++def boom(name):
++    def f(*_a): raise RuntimeError("stub called: " + name)
++    return f
++
++class World:
++    """one kernel instance, runtime.wasm and the program runtime over its memory"""
++    def __init__(self, eng, kmod, rmod, pmod):
++        k = self.k = L.Kern(engine=eng, module=kmod)
++        k.set_salt(); assert k.f("eve_bootstrap") == 1
++        if k.has("alloc_set_current_thread_id"): k.f("alloc_set_current_thread_id", 1)
++        kx = {e.name: k.ex[e.name] for e in kmod.exports}
++        self.missing = []
++        # runtime.wasm as the bake binds it: each function import the kernel export of its name, host.* a trap stub
++        args = []
++        for imp in rmod.imports:
++            if imp.module == "env" and imp.name == "memory": args.append(k.mem)
++            elif imp.name in kx: args.append(kx[imp.name])
++            else:
++                if imp.module != "host": self.missing.append(imp.module + "/" + imp.name)
++                args.append(w.Func(k.store, imp.type, boom(imp.module + "/" + imp.name)))
++        rx = w.Instance(k.store, rmod, args).exports(k.store)
++        self.R = {e.name: rx[e.name] for e in rmod.exports}
++        args = []
++        for imp in pmod.imports:
++            if imp.module == "env" and imp.name == "memory": args.append(k.mem); continue
++            src = {"kernel": kx, "runtime": self.R}.get(imp.module)
++            if src is not None and imp.name in src: args.append(src[imp.name]); continue
++            if imp.module in ("kernel", "runtime"): self.missing.append(imp.module + "/" + imp.name)
++            args.append(w.Func(k.store, imp.type, boom(imp.module + "/" + imp.name)))
++        px = w.Instance(k.store, pmod, args).exports(k.store)
++        self.P = {e.name: px[e.name] for e in pmod.exports}
++    def p(self, name, *a): return self.P[name](self.k.store, *a)
++    # the readers under test
++    def truth(self, r):
++        tk = self.k.ld(r) if r >= 65536 else None
++        return True if tk == TK_TRUE else False if tk == TK_FALSE else f"not a BOOL box ({r})"
++    def num(self, r):
++        if 0 <= r < 65536: return r
++        assert self.k.ld(r) == TK_INT32, f"not an INT32 box ({r})"
++        return self.k.ld(r + 16)
++    def eq(self, a, b): return self.truth(self.p("prog:values-equal", a, b))
++    def eqs(self, a, b): return self.truth(self.p("prog:vs.core/num-equals/2", a, b))
++    def hash(self, x): return self.num(self.p("prog:hash", x))
++    def hmap(self): return self.p("prog:hash-map/0")
++    def assoc(self, m, key, v): return self.p("prog:vs.core/rt-map-assoc", m, key, v)
++    def get(self, m, key, nf): return self.p("k7hmget", m, key, nf)
++    def count(self, m): return self.num(self.p("k7cnt", m))
++    # the builders: the kernel calls a constructor makes
++    def blk(self, n):
++        b = self.k.f("alloc_block", self.k.f("size_to_class", max(n, 4))); assert b > 0, b
++        return b
++    def box(self, v): return self.k.box(v)
++    def string(self, text):
++        b = self.blk(len(text)); self.k.write(b, text)
++        s = self.k.f("string_create", b, len(text)); assert s > 0, s
++        return s
++    def vec(self, *xs):
++        v = self.k.f("vec_create")
++        for x in xs: v = self.k.f("vec_conj_off", v, x); assert v > 0, v
++        return v
++    def nilbox(self):
++        b = self.R["runtime_box_nil"](self.k.store, 0); assert b > 0 and self.k.f("eve_is_nil", b), b
++        return b
++    def shape(self, sig, fields):
++        k, n = self.k, len(fields)
++        kb, sg, ko, to = self.blk(256), self.blk(len(sig)), self.blk(8 * n), self.blk(4 * n)
++        off, ents = 0, b""
++        for name, _t in fields:
++            k.write(kb + off, name); ents += struct.pack("<ii", kb + off, len(name)); off += len(name)
++        k.write(sg, sig); k.write(ko, ents); k.write(to, b"".join(struct.pack("<i", t) for _n, t in fields))
++        s = k.f("shape_register", sg, len(sig), n, ko, to); assert s > 0, s
++        return s
++    def make(self, sh, types, vals):
++        k = self.k
++        s = k.f("struct_alloc", sh); assert s > 0, s
++        for i, (t, v) in enumerate(zip(types, vals)):
++            if t == F64:
++                if isinstance(v, bytes): k.f("struct_put_f64", s, i, 0.0); k.write(k.f("struct_field_addr", s, i), v)
++                else: k.f("struct_put_f64", s, i, v)
++            else: k.f("struct_put", s, i, int(v))
++        return s
++
++P_SIG, P2_SIG = b"t.psv/P|x:1|y:1", b"t.psv/P2|x:1|y:1"
++P_F, PT = [(b"x", INT32), (b"y", INT32)], [INT32, INT32]
++F_SIG, F_F = b"t.psv/F|d:2", [(b"d", F64)]
++Q_SIG, Q_F, QT = b"t.psv/Q|a:4|b:4", [(b"a", REF), (b"b", REF)], [REF, REF]
++NAN = struct.pack("<Q", 0x7FF8000000000000)
++
++def want(bad, what, got, exp):
++    if got != exp:
++        show = lambda x: x.hex() if isinstance(x, (bytes, bytearray)) else repr(x)
++        bad.append(f"{what}: {show(got)}, not {show(exp)}")
++
++def apart(bad, what, a, b):
++    if a == b: bad.append(f"{what}: alike ({a!r})")
++
++# ── the rows ──────────────────────────────────────────────────────────────────────────────────────────────────────────
++def r_control(W):
++    bad = []
++    want(bad, "(= 7 7), two boxes", W.eq(W.box(7), W.box(7)), True)
++    want(bad, "(= 7 8)", W.eq(W.box(7), W.box(8)), False)
++    want(bad, '(= "ab" "ab"), two blocks', W.eq(W.string(b"ab"), W.string(b"ab")), True)
++    want(bad, '(= "ab" "ac")', W.eq(W.string(b"ab"), W.string(b"ac")), False)
++    want(bad, "(= [1 2] [1 2]), two roots", W.eq(W.vec(W.box(1), W.box(2)), W.vec(W.box(1), W.box(2))), True)
++    want(bad, "(= [1 2] [1 3])", W.eq(W.vec(W.box(1), W.box(2)), W.vec(W.box(1), W.box(3))), False)
++    want(bad, "(= (hash 7) (hash 7))", W.hash(W.box(7)), W.hash(W.box(7)))
++    want(bad, "(= (hash [1 2]) (hash [1 2]))", W.hash(W.vec(W.box(1), W.box(2))), W.hash(W.vec(W.box(1), W.box(2))))
++    apart(bad, "(hash [1 2]) and (hash [1 3])", W.hash(W.vec(W.box(1), W.box(2))), W.hash(W.vec(W.box(1), W.box(3))))
++    nf, v1, v2, v3 = W.box(-1), W.box(101), W.box(102), W.box(103)
++    m = W.assoc(W.assoc(W.assoc(W.hmap(), W.box(7), v1), W.string(b"key"), v2), W.vec(W.box(1), W.box(2)), v3)
++    want(bad, "a map of three keys counts", W.count(m), 3)
++    want(bad, "a number key", W.get(m, W.box(7), nf), v1)
++    want(bad, "a string key built apart", W.get(m, W.string(b"key"), nf), v2)
++    want(bad, "a vector key built apart", W.get(m, W.vec(W.box(1), W.box(2)), nf), v3)
++    want(bad, "a vector key apart in an element", W.get(m, W.vec(W.box(1), W.box(3)), nf), nf)
++    return bad
++
++def r_eq(W):
++    bad, k = [], W.k
++    sh, sh2, fsh, qsh = W.shape(P_SIG, P_F), W.shape(P2_SIG, P_F), W.shape(F_SIG, F_F), W.shape(Q_SIG, Q_F)
++    a, b, c, d = W.make(sh, PT, [1, 2]), W.make(sh, PT, [1, 3]), W.make(sh, PT, [1, 2]), W.make(sh2, PT, [1, 2])
++    want(bad, "(= a a)", W.eq(a, a), True)
++    want(bad, "equal fields, built apart", W.eq(a, c), True)
++    want(bad, "a field apart", W.eq(a, b), False)
++    want(bad, "another type of the same fields", W.eq(a, d), False)
++    for nm, x in (("an INT32 box", W.box(1)), ("a string", W.string(b"x")), ("a vector", W.vec(W.box(1), W.box(2))), ("nil", 0)):
++        want(bad, f"an instance against {nm}", W.eq(a, x), False)
++        want(bad, f"{nm} against an instance", W.eq(x, a), False)
++    want(bad, "strict: equal fields", W.eqs(a, c), True)
++    want(bad, "strict: a field apart", W.eqs(a, b), False)
++    f = lambda v: W.make(fsh, [F64], [v])
++    want(bad, "float64 1.5 / 1.5", W.eq(f(1.5), f(1.5)), True)
++    want(bad, "float64 1.5 / 2.5", W.eq(f(1.5), f(2.5)), False)
++    want(bad, "float64 0.0 / -0.0", W.eq(f(0.0), f(-0.0)), True)
++    want(bad, "float64 NaN / NaN", W.eq(f(NAN), f(NAN)), False)
++    q = lambda x, y: W.make(qsh, QT, [x, y])
++    want(bad, "reference fields: a string and a number built apart", W.eq(q(W.string(b"station"), W.box(1)), q(W.string(b"station"), W.box(1))), True)
++    want(bad, "a string field apart in a byte", W.eq(q(W.string(b"station"), W.box(1)), q(W.string(b"stati0n"), W.box(1))), False)
++    want(bad, "a number field apart", W.eq(q(W.string(b"station"), W.box(1)), q(W.string(b"station"), W.box(2))), False)
++    want(bad, "a vector field, equal", W.eq(q(W.vec(W.box(7)), 0), q(W.vec(W.box(7)), 0)), True)
++    want(bad, "a vector field apart", W.eq(q(W.vec(W.box(7)), 0), q(W.vec(W.box(8)), 0)), False)
++    want(bad, "an instance in a field, equal", W.eq(q(W.make(sh, PT, [1, 2]), W.box(9)), q(W.make(sh, PT, [1, 2]), W.box(9))), True)
++    want(bad, "an instance in a field, apart", W.eq(q(W.make(sh, PT, [1, 2]), W.box(9)), q(W.make(sh, PT, [1, 3]), W.box(9))), False)
++    want(bad, "a nil field in nil's two forms", W.eq(q(0, W.box(9)), q(W.nilbox(), W.box(9))), True)
++    want(bad, "a nil field against a value", W.eq(q(0, W.box(9)), q(W.box(0), W.box(9))), False)
++    want(bad, "no digest was made by any `=` above", (k.sha(a), k.sha(b), k.sha(c), k.sha(d)), (ZERO32,) * 4)
++    va, vb, vc = W.vec(a), W.vec(b), W.vec(c)
++    want(bad, "(= [a] [c])", W.eq(va, vc), True)
++    want(bad, "(= [a] [b])", W.eq(va, vb), False)
++    want(bad, "(= [a] [d]), another type", W.eq(va, W.vec(d)), False)
++    want(bad, "(= [1 a] [1 c])", W.eq(W.vec(W.box(1), a), W.vec(W.box(1), c)), True)
++    return bad
++
++def r_hash(W):
++    bad = []
++    sh, sh2, fsh, qsh = W.shape(P_SIG, P_F), W.shape(P2_SIG, P_F), W.shape(F_SIG, F_F), W.shape(Q_SIG, Q_F)
++    a, b, c, d = W.make(sh, PT, [1, 2]), W.make(sh, PT, [1, 3]), W.make(sh, PT, [1, 2]), W.make(sh2, PT, [1, 2])
++    want(bad, "(hash a) twice", W.hash(a), W.hash(a))
++    want(bad, "equal fields built apart", W.hash(c), W.hash(a))
++    apart(bad, "a field apart", W.hash(a), W.hash(b))
++    apart(bad, "another type of the same fields", W.hash(a), W.hash(d))
++    apart(bad, "the fields in the other order", W.hash(W.make(sh, PT, [2, 1])), W.hash(a))
++    f = lambda v: W.make(fsh, [F64], [v])
++    want(bad, "float64 1.5 / 1.5", W.hash(f(1.5)), W.hash(f(1.5)))
++    apart(bad, "float64 1.5 / 2.5", W.hash(f(1.5)), W.hash(f(2.5)))
++    want(bad, "float64 NaN / NaN (one canonical NaN)", W.hash(f(NAN)), W.hash(f(struct.pack("<Q", 0x7FF8000000000001))))
++    q = lambda x, y: W.make(qsh, QT, [x, y])
++    want(bad, "reference fields built apart", W.hash(q(W.string(b"station"), W.box(1))), W.hash(q(W.string(b"station"), W.box(1))))
++    apart(bad, "a string field apart", W.hash(q(W.string(b"station"), W.box(1))), W.hash(q(W.string(b"stati0n"), W.box(1))))
++    want(bad, "an instance in a field, equal", W.hash(q(W.make(sh, PT, [1, 2]), W.box(9))), W.hash(q(W.make(sh, PT, [1, 2]), W.box(9))))
++    apart(bad, "an instance in a field, apart", W.hash(q(W.make(sh, PT, [1, 2]), W.box(9))), W.hash(q(W.make(sh, PT, [1, 3]), W.box(9))))
++    want(bad, "a nil field in nil's two forms", W.hash(q(0, W.box(9))), W.hash(q(W.nilbox(), W.box(9))))
++    want(bad, "(hash [a]) / (hash [c])", W.hash(W.vec(a)), W.hash(W.vec(c)))
++    apart(bad, "(hash [a]) / (hash [b])", W.hash(W.vec(a)), W.hash(W.vec(b)))
++    W.seen = {"(hash 7)": W.hash(W.box(7)), "(hash (P. 1 2))": W.hash(a), "(hash [(P. 1 2)])": W.hash(W.vec(a)),
++              "(hash (Q. \"station\" 1))": W.hash(q(W.string(b"station"), W.box(1)))}
++    return bad
++
++def r_key(W):
++    bad, k = [], W.k
++    sh, sh2, fsh, qsh = W.shape(P_SIG, P_F), W.shape(P2_SIG, P_F), W.shape(F_SIG, F_F), W.shape(Q_SIG, Q_F)
++    a, b, c, d = W.make(sh, PT, [1, 2]), W.make(sh, PT, [1, 3]), W.make(sh, PT, [1, 2]), W.make(sh2, PT, [1, 2])
++    nf, v1, v2, v3 = W.box(-1), W.box(101), W.box(102), W.box(103)
++    m0 = W.hmap()
++    m1 = W.assoc(m0, a, v1)
++    want(bad, "a map of one instance key counts", W.count(m1), 1)
++    want(bad, "found by the key itself", W.get(m1, a, nf), v1)
++    want(bad, "found by an equal instance built apart", W.get(m1, c, nf), v1)
++    want(bad, "missed by a field apart", W.get(m1, b, nf), nf)
++    want(bad, "missed by another type of the same fields", W.get(m1, d, nf), nf)
++    m2 = W.assoc(m1, b, v2)
++    want(bad, "a second key, a field apart", W.count(m2), 2)
++    want(bad, "the second key, built apart", W.get(m2, W.make(sh, PT, [1, 3]), nf), v2)
++    m3 = W.assoc(m2, c, v3)
++    want(bad, "an equal key replaces, the count stays", W.count(m3), 2)
++    want(bad, "the replaced value, by the first key", W.get(m3, a, nf), v3)
++    want(bad, "the key made the kernel seal the instance: its digest",
++         k.sha(a), sha256(bytes([T_SSTRUCT]) + sha256(bytes([T_SSHAPE]) + P_SIG) + struct.pack("<ii", 1, 2)))
++    f = lambda v: W.make(fsh, [F64], [v])
++    mf = W.assoc(m0, f(0.0), v1)
++    want(bad, "{(F. 0.0) v} read by (F. -0.0)", W.get(mf, f(-0.0), nf), v1)
++    want(bad, "(F. -0.0) assoc'ed over (F. 0.0): one key", W.count(W.assoc(mf, f(-0.0), v2)), 1)
++    want(bad, "(F. 1.5) misses", W.get(mf, f(1.5), nf), nf)
++    q = lambda x, y: W.make(qsh, QT, [x, y])
++    mq = W.assoc(m0, q(W.string(b"station"), W.box(1)), v1)
++    want(bad, "reference fields built apart: one key", W.get(mq, q(W.string(b"station"), W.box(1)), nf), v1)
++    want(bad, "a string field apart: a miss", W.get(mq, q(W.string(b"stati0n"), W.box(1)), nf), nf)
++    mn = W.assoc(m0, q(0, W.box(9)), v1)
++    want(bad, "a nil field in nil's other form: one key", W.get(mn, q(W.nilbox(), W.box(9)), nf), v1)
++    mi = W.assoc(m0, q(W.make(sh, PT, [1, 2]), W.box(9)), v1)
++    want(bad, "an instance in a field, equal: one key", W.get(mi, q(W.make(sh, PT, [1, 2]), W.box(9)), nf), v1)
++    want(bad, "an instance in a field, apart: a miss", W.get(mi, q(W.make(sh, PT, [1, 3]), W.box(9)), nf), nf)
++    mh = W.assoc(m0, W.vec(W.make(sh, PT, [1, 2])), v1)
++    want(bad, "{[(P. 1 2)] v} read by [(P. 1 2)] built apart", W.get(mh, W.vec(W.make(sh, PT, [1, 2])), nf), v1)
++    want(bad, "{[(P. 1 2)] v} read by [(P. 1 3)]", W.get(mh, W.vec(W.make(sh, PT, [1, 3])), nf), nf)
++    want(bad, "[(P. 1 3)] assoc'ed beside [(P. 1 2)]: two keys", W.count(W.assoc(mh, W.vec(W.make(sh, PT, [1, 3])), v2)), 2)
++    return bad
++
++ROWS = {"CONTROL": r_control, "EQ": r_eq, "HASH": r_hash, "KEY": r_key}
++
++def main(argv):
++    prt = os.path.abspath(argv[0]) if argv else os.path.join(L.VS, ".work", "dsl-port-gate", "program-runtime", "dsl.wasm")
++    rtp = os.path.abspath(argv[1]) if len(argv) > 1 else os.path.join(KDIR, "runtime.wasm")
++    for p in (L.KERNEL_WASM, prt, rtp):
++        if not os.path.exists(p): print(f"no such module: {p}"); return 2
++    sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]
++    print(f"kernel {L.KERNEL_WASM} sha256 {sha(L.KERNEL_WASM)} · program-runtime {prt} sha256 {sha(prt)} · runtime {rtp} sha256 {sha(rtp)}", flush=True)
++    eng = L.mk_engine()
++    kmod, rmod, pmod = (w.Module.from_file(eng, p) for p in (L.KERNEL_WASM, rtp, prt))
++    passed, seen = 0, None
++    for n, fn in ROWS.items():
++        try:
++            W = World(eng, kmod, rmod, pmod)
++            bad = [f"the module imports a name this kernel or runtime lacks: {' '.join(sorted(set(W.missing))[:8])}"] if W.missing else fn(W)
++            if n == "HASH" and not bad:
++                # the same numbers in a second kernel instance: another salt, every block at another address
++                W2 = World(eng, kmod, rmod, pmod)
++                for _ in range(37): W2.box(0)
++                bad2 = r_hash(W2)
++                if bad2: bad.append(f"the second instance failed its own row: {bad2[0]}")
++                for what, h in W.seen.items(): want(bad, f"{what} in a second kernel instance", W2.seen[what], h)
++        except Exception as e:
++            bad = [f"raised {type(e).__name__}: {e}"]
++        if bad:
++            print(f"{n} FAIL", flush=True)
++            for b in bad[:14]: print(f"    {b}", flush=True)
++            if len(bad) > 14: print(f"    … {len(bad) - 14} more", flush=True)
++        else:
++            print(f"{n} PASS", flush=True); passed += 1
++    print(f"PROGRAM-STRUCT-VALUE: {passed}/{len(ROWS)} PASS", flush=True)
++    return 0 if passed == len(ROWS) else 1
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/test/vs/deftype_equals_test.vs b/test/vs/deftype_equals_test.vs
+index 1c7fa04b7..6340aa68c 100644
+--- a/test/vs/deftype_equals_test.vs
++++ b/test/vs/deftype_equals_test.vs
+@@ -6,17 +6,30 @@
+    its value equality with it. The declared method IS registered and
+    reachable — (.equals a b), (.toString a) and (hash a) all dispatch
+    to the declarations (measured) — but the equality walk (eqv_m in
+-   program_runtime.vs) answers a deftype pair by identity alone and
+-   never consults it, because the registration lives in the interop
+-   class registry (core-side data) where the wasm equality leg cannot
+-   reach it.
+-
+-   STATUS: this test FAILS on the shipped pair and on this branch —
+-   the fix needs a runtime-visible equals table (type-word indexed,
+-   the ptab machinery) filled at deftype registration and consulted by
+-   eqv_m for typed pairs, a dedicated substrate change dispositioned
+-   in the register entry for #39. It is banked here so the change has
+-   its regression test ready."
++   program_runtime.vs) never consults it, because the registration
++   lives in the interop class registry (core-side data) where the wasm
++   equality leg cannot reach it.
++
++   WHAT `=` ANSWERS WITHOUT A DECLARED equals (lane M struct-defect,
++   2026-11-16; the operator's ruling of 2026-11-15: \"We have strong
++   equality in VS, with merkle hashing everywhere\"): a deftype
++   instance is a value — two instances of one type with equal fields
++   are `=` (program_runtime.vs $sst_eq; test/vs/struct_value_test.vs
++   holds that rule's rows). Before that change eqv_m answered a deftype
++   pair by identity alone, and this file's third block pinned it:
++   `(is (not= (PlainBox. 1) (PlainBox. 1)))`. That row is now the
++   value rule's.
++
++   STATUS: #39 is still open, and this test still FAILS for it. With
++   the value rule the first two blocks pass — EqBox's declared equals
++   happens to be field equality — so they no longer tell whether the
++   declaration was consulted. The block that does is the third: EqKey
++   declares an equals that ignores a field, and `=` by fields answers
++   the opposite. The fix needs a runtime-visible equals table
++   (type-word indexed, the ptab machinery) filled at deftype
++   registration and consulted by eqv_m for typed pairs, a dedicated
++   substrate change dispositioned in the register entry for #39. It is
++   banked here so the change has its regression test ready."
+   (:require [clojure.test :refer [deftest testing is]]))
+ 
+ (deftype EqBox [v]
+@@ -24,6 +37,11 @@
+   (equals [this other] (and (instance? EqBox other) (= v (.-v other))))
+   (hashCode [this] (hash v)))
+ 
++(deftype EqKey [k note]
++  Object
++  (equals [this other] (and (instance? EqKey other) (= k (.-k other))))
++  (hashCode [this] (hash k)))
++
+ (deftype PlainBox [v])
+ 
+ (deftest declared-equals-is-consulted
+@@ -31,7 +49,13 @@
+     (is (= (EqBox. 1) (EqBox. 1))))
+   (testing "and the ones it calls unequal are not"
+     (is (not= (EqBox. 1) (EqBox. 2))))
+-  (testing "a deftype with no declared equals keeps identity equality"
++  (testing "a declared equals that ignores a field decides, not the fields (#39: fails until `=` consults it)"
++    (is (= (EqKey. 1 "a") (EqKey. 1 "b")))
++    (is (not= (EqKey. 1 "a") (EqKey. 2 "a")))))
++
++(deftest no-declared-equals-is-value-equality
++  (testing "a deftype with no declared equals compares by its type and its fields"
+     (let [p (PlainBox. 1)]
+       (is (= p p))
+-      (is (not= (PlainBox. 1) (PlainBox. 1))))))
++      (is (= (PlainBox. 1) (PlainBox. 1)))
++      (is (not= (PlainBox. 1) (PlainBox. 2))))))
+diff --git a/test/vs/fin_u5_records_test.vs b/test/vs/fin_u5_records_test.vs
+index a9e78b22f..a3a553a36 100644
+--- a/test/vs/fin_u5_records_test.vs
++++ b/test/vs/fin_u5_records_test.vs
+@@ -56,7 +56,11 @@
+     (is (not (coll? t)))
+     (is (= 1 (.-x t)))
+     (is (= t t))
+-    (is (not= t (->Fu5T 1)))))
++    ;; a deftype instance is a value (lane M struct-defect, 2026-11-16; the operator's ruling of 2026-11-15: "We have
++    ;; strong equality in VS, with merkle hashing everywhere"): equal fields are `=`. This row was
++    ;; (is (not= t (->Fu5T 1))), Clojure's Object.equals.
++    (is (= t (->Fu5T 1)))
++    (is (not= t (->Fu5T 2)))))
+ 
+ (deftest fu5-protocols
+   (extend String Fu5P {:fu5-m (fn [s] (str "s:" s))})
+diff --git a/test/vs/fixed_layout_struct_test.vs b/test/vs/fixed_layout_struct_test.vs
+index f47b27ead..ab360d73d 100644
+--- a/test/vs/fixed_layout_struct_test.vs
++++ b/test/vs/fixed_layout_struct_test.vs
+@@ -3,13 +3,16 @@
+    hinted ^:int32 ^:float64 ^:boolean ^:ref, none ^:mutable: ONE block of the kernel's struct genus, vs/docs/semantics.md
+    \"Deftype fields: layout hints and the fixed-layout block\") answers, beside the census count that
+    fixed_layout_deftype_test.vs pins: its fields by `.-f`, `get` and a method body's bare name, protocol dispatch and
+-   `instance?` over the type's key, identity equality, the refusal of `set!`, the printer, and the map representation a
++   `instance?` over the type's key, value equality, the refusal of `set!`, the printer, and the map representation a
+    type with a ^:mutable field keeps. Since L20 HOT-2 an un-hinted field is a ref field (code 4) and its type a struct
+    too (macros.vs -leg-slab?); the types still held as maps are a record, a deftype with a ^:mutable field (its cell is
+    a map entry's value) and the CLJS leg's deftype.
+ 
+    VSv1 contract: `runtime.js:6538-6610@1b37d45e` (V.defType fixed layout), `deftype_test.js:88-111`, `:215-230`
+-   (\"int32 and ref fields together\"). Clojure: `(= p (Pt. 1 2))` of two instances is false (Object.equals), `map?` false.
++   (\"int32 and ref fields together\"). `map?` false. Equality is the instance's VALUE (lane M struct-defect, 2026-11-16;
++   the operator's ruling of 2026-11-15: \"We have strong equality in VS, with merkle hashing everywhere\"): two instances
++   of one type with equal fields are `=`. This file pinned Clojure's Object.equals (`(= p (Pt. 1 2))` false) before;
++   test/vs/struct_value_test.vs holds the rule's rows.
+ 
+    Fails on a builder without macros.vs / analyzer.vs / core.vs / program_runtime.vs / kernel.wasm of this change (the
+    shape-register rows and the struct block do not exist there); the expected end state is every deftest PASS."
+@@ -57,10 +60,12 @@
+   (is (not (instance? Pt (Pt2. 1 2))))
+   (is (not (instance? Pt2 (Pt. 1 2)))))
+ 
+-(deftest identity-equality-and-no-map
++(deftest value-equality-and-no-map
+   (let [p (Pt. 1 2)]
+     (is (= p p))
+-    (is (not= p (Pt. 1 2)))
++    (is (= p (Pt. 1 2)))
++    (is (not= p (Pt. 1 3)))
++    (is (not= p (Pt2. 1 2)))
+     (is (not (map? p)))
+     (is (not (coll? p)))))
+ 
+diff --git a/test/vs/merkle_eq_test.vs b/test/vs/merkle_eq_test.vs
+index bf11067e5..7d35e655c 100644
+--- a/test/vs/merkle_eq_test.vs
++++ b/test/vs/merkle_eq_test.vs
+@@ -104,14 +104,21 @@
+ (defrecord R [a])
+ (deftype T [a])
+ 
+-;; a record and a deftype carry their kind outside the seal (the root's metadata word): never seal-decided, nested too
++;; a record carries its kind outside the seal (the root's metadata word): never seal-decided, nested too. A deftype
++;; instance (a fixed-layout struct block) is a value sealed by its type and its fields (lane M struct-defect,
++;; 2026-11-16; the operator's ruling of 2026-11-15: "We have strong equality in VS, with merkle hashing everywhere"):
++;; equal fields are `=`, a field apart is not — the two rows below pinned `false` for equal fields before.
+ (deftest records-and-deftypes
+   (is (= (->R 1) (->R 1)))
+   (is (false? (= (->R 1) {:a 1})))
+   (is (false? (= [(->R 1)] [{:a 1}])))
+   (is (= [(->R 1)] [(->R 1)]))
+-  (is (false? (= (T. 1) (T. 1))))
+-  (is (false? (= [(T. 1)] [(T. 1)]))))
++  (is (= (T. 1) (T. 1)))
++  (is (= [(T. 1)] [(T. 1)]))
++  (is (false? (= (T. 1) (T. 2))))
++  (is (false? (= [(T. 1)] [(T. 2)])))
++  (is (false? (= (T. 1) (->R 1))))
++  (is (false? (= [(T. 1)] [{:a 1}]))))
+ 
+ ;; set-defer-seal! defers the child images in a parent's slots; the roots are sealed all the same, so a deferred build
+ ;; is decided like any other — and a NaN beneath one still steps aside (its bit computed with the deferred image)
+diff --git a/test/vs/net_walk_test.vs b/test/vs/net_walk_test.vs
+index 4e085155f..8bf4afce3 100644
+--- a/test/vs/net_walk_test.vs
++++ b/test/vs/net_walk_test.vs
+@@ -84,3 +84,29 @@
+         (doseq [[k b] (:blocks w)] (blob-io/load-blob-into-slab nil k b))
+         (is (= 0 (vs.core/rt-check-canonical (vs.core/rt-block-lookup (:root w)))) "adopted, and canonical whole")
+         (is (= (:root w) (walk/value-key (vec (range 50 90)))) "its key is the conj-built vector's")))))
++
++;; ── a fixed-layout deftype instance has a digest and no wire form (lane M struct-defect, 2026-11-16) ────────────────
++;; MEASURED before (valuescript e62199fce, docs/vs-flat-analysis/spikes/struct-defect/probes/walkprobe.log): an
++;; instance's band in its holder's image was 32 zero bytes, which the walk reads as an empty slot —
++;; `(walk-all {:k (WkQ. "name-in-a-field" [1 2 3])})` answered 2 blocks, the map root and its node, where a vector in the
++;; instance's place answers 7: the instance and everything beneath it left out, without a word. The kernel now seals
++;; an instance (eve.vs THE STRUCT SEAL), so the band is its digest and the walk reaches the block: refused by name
++;; (refuse-struct!), as a root and beneath a holder. The rows beneath a holder fail on a pair without the kernel
++;; change; the root rows pass there too. The holders are maps: a map root is sealed when it is built.
++(deftype WkP [^:int32 x ^:int32 y])
++(deftype WkQ [a b])
++
++(deftest a-fixed-layout-instance-is-refused-by-name
++  (testing "as the root"
++    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"fixed-layout deftype instance"
++                          (walk/walk-all (WkP. 1 2) (fn [_] false))))
++    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"fixed-layout deftype instance" (walk/value-key (WkP. 1 2)))))
++  (testing "beneath a holder: never dropped without a word"
++    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"fixed-layout deftype instance"
++                          (walk/walk-all {:k (WkQ. "name-in-a-field" [1 2 3])} (fn [_] false))))
++    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"fixed-layout deftype instance"
++                          (walk/walk-all {:p (WkP. 1 2) :s "station"} (fn [_] false))))
++    (is (not= (walk/value-key {:k (WkP. 1 2)}) (walk/value-key {:k (WkP. 1 3)})) "a field apart, a holder's key apart")
++    (is (= (walk/value-key {:k (WkP. 1 2)}) (walk/value-key {:k (WkP. 1 2)})) "equal fields, one key"))
++  (testing "a value holding none walks as before"
++    (is (= 7 (count (:blocks (walk/walk-all {:k ["name-in-a-field" [1 2 3]]} (fn [_] false))))))))
+diff --git a/test/vs/struct_value_test.vs b/test/vs/struct_value_test.vs
+new file mode 100644
+index 000000000..a09409c85
+--- /dev/null
++++ b/test/vs/struct_value_test.vs
+@@ -0,0 +1,244 @@
++(ns struct-value-test
++  "A fixed-layout deftype instance is a VALUE (lane M struct-defect, 2026-11-16).
++
++   The operator's ruling of 2026-11-15: \"We have strong equality in VS, with merkle hashing everywhere, for super
++   fast filter and sort and compare\". An instance's digest covers its type's identity and its field values: two
++   instances of one type with equal fields are `=`, hash alike and are one map key and one set member; instances
++   apart in a field are apart in all three, and so are two types of one field list.
++
++   MEASURED before, on the shipped pair of valuescript e62199fce (docs/vs-flat-analysis/spikes/struct-defect): the
++   kernel never sealed a struct block, so its digest was 32 zero bytes and every digest above it was blind to it —
++   `(get {[(P. 1 2)] :hit} [(P. 1 3)])` answered :hit, `(count (assoc {[(P. 1 2)] :a} [(P. 1 3)] :b))` 1,
++   `(keys {[(P. 8 9)] :b})` another map's key, `(vs.merkle/diff-paths {:k (P. 1 2)} {:k (P. 1 3)})` [] — while
++   `(= (P. 1 2) (P. 1 2))` was false, `(hash p)` the block's address, and `(get {p :hit} p)` a trap in
++   vs.core/-c2-get3. The page writer wrote a struct block as an opaque value, its reference fields' blocks unwritten.
++
++   The change: kernel sstruct.vs (the shape's digest) and eve.vs (THE STRUCT SEAL, made on demand), program_runtime.vs
++   (`=`, `hash`, the key: THE STRUCT AS A VALUE), core.vs prog-h-ident-key?, and the refusals of vs.tier/write-pages
++   and vs.merkle/block-pages (vs.net.walk's are net_walk_test.vs's). Fails on a pair without them."
++  (:require [clojure.test :refer [deftest is testing]]
++            [vs.merkle :as vm]
++            [vs.tier :as tier]
++            [vs.net.bytes :as bytes]
++            [vs.crypto :as crypto]))
++
++(deftype P [^:int32 x ^:int32 y])
++(deftype P2 [^:int32 x ^:int32 y])
++(deftype Q [a b])
++(deftype F [^:float64 d])
++(deftype Rec [^:int32 id ^:float64 score ^:boolean active name])
++
++(defn- digest "the hex of v's 32-byte digest, as its reference carries it" [v]
++  (bytes/hex (vs.core/rt-ssub (bytes/from-b64 (tier/root-text v)) 32 64)))
++
++(def ^:private zeros "0000000000000000000000000000000000000000000000000000000000000000")
++
++;; ── the measured defect: a holder's digest sees the instance it holds ─────────────────────────────────────────────
++(deftest a-holder-finds-only-its-own-key
++  (testing "the wrong key answers nil"
++    (is (nil? (get {[(P. 1 2)] :hit} [(P. 1 3)])))
++    (is (nil? (get {{:k (P. 1 2)} :hit} {:k (P. 1 3)})))
++    (is (nil? (get {[(P. 1 2)] :hit} [(P2. 1 2)]))))
++  (testing "the equal key answers its entry"
++    (is (= :hit (get {[(P. 1 2)] :hit} [(P. 1 2)])))
++    (is (= :hit (get {{:k (P. 1 2)} :hit} {:k (P. 1 2)}))))
++  (testing "two keys apart in a field are two entries, two members"
++    (is (= 2 (count (assoc {[(P. 1 2)] :a} [(P. 1 3)] :b))))
++    (is (= :a (get (assoc {[(P. 1 2)] :a} [(P. 1 3)] :b) [(P. 1 2)])))
++    (is (= 2 (count (conj #{[(P. 1 2)]} [(P. 1 3)]))))
++    (is (not (contains? #{[(P. 1 2)]} [(P. 7 7)])))
++    (is (= 2 (count (distinct [[(P. 1 2)] [(P. 1 3)]]))))
++    (is (= 3 (count (frequencies [[(P. 1 2)] [(P. 1 3)] [(P. 4 4)]]))))))
++
++(deftest a-map-answers-its-own-key
++  (let [m1 {[(P. 5 6)] :a}
++        k2 (first (keys {[(P. 8 9)] :b}))]
++    (is (= 1 (count m1)))
++    (is (= 8 (.-x (first k2))))))
++
++(deftest the-digest-covers-the-type-and-the-fields
++  (is (= (digest [(P. 1 2)]) (digest [(P. 1 2)])))
++  (is (not= (digest [(P. 1 2)]) (digest [(P. 1 3)])))
++  (is (not= (digest [(P. 1 2)]) (digest [(P2. 1 2)])))
++  (is (= (digest (P. 1 2)) (digest (P. 1 2))))
++  (is (not= (digest (P. 1 2)) (digest (P. 1 3))))
++  (is (not= (digest (P. 1 2)) (digest (P2. 1 2))))
++  (is (not= zeros (digest (P. 1 2))))
++  (is (not= (digest {:k (Q. 1 "s")}) (digest {:k (Q. 1 "t")}))))
++
++(deftest the-pruned-diff-reports-an-instance-that-changed
++  (is (= [[:k]] (vm/diff-paths {:k (P. 1 2)} {:k (P. 1 3)})))
++  (is (= [] (vm/diff-paths {:k (P. 1 2)} {:k (P. 1 2)})))
++  (is (= #{[:k] [:j]} (set (vm/diff-paths {:k (P. 1 2) :j 1} {:k (P. 1 3) :j 2}))))
++  (is (= [[0]] (vm/diff-paths [(P. 1 2)] [(P. 1 3)]))))
++
++;; ── `=` ──────────────────────────────────────────────────────────────────────────────────────────────────────────
++(deftest equal-fields-are-equal
++  (is (= (P. 1 2) (P. 1 2)))
++  (is (not= (P. 1 2) (P. 1 3)))
++  (let [p (P. 1 2)] (is (= p p)))
++  (is (= [(P. 1 2)] [(P. 1 2)]))
++  (is (not= [(P. 1 2)] [(P. 1 3)]))
++  (is (= {:k (P. 1 2)} {:k (P. 1 2)}))
++  (is (not= {:k (P. 1 2)} {:k (P. 1 3)}))
++  (is (= (list (P. 1 2)) [(P. 1 2)])))
++
++(deftest two-types-of-one-field-list-are-apart
++  (is (not= (P. 1 2) (P2. 1 2)))
++  (is (not= [(P. 1 2)] [(P2. 1 2)]))
++  (is (not= (hash (P. 1 2)) (hash (P2. 1 2)))))
++
++(deftest an-instance-equals-nothing-but-an-instance
++  (is (not= (P. 1 2) {:x 1 :y 2}))
++  (is (not= (P. 1 2) [1 2]))
++  (is (not= (P. 1 2) nil))
++  (is (not= nil (P. 1 2)))
++  (is (not= (P. 1 2) 1)))
++
++;; ── `hash` ───────────────────────────────────────────────────────────────────────────────────────────────────────
++(deftest equal-fields-hash-alike
++  (is (= (hash (P. 1 2)) (hash (P. 1 2))))
++  (is (not= (hash (P. 1 2)) (hash (P. 1 3))))
++  (is (= (hash [(P. 1 2)]) (hash [(P. 1 2)])))
++  (is (not= (hash [(P. 1 2)]) (hash [(P. 1 3)])))
++  (is (= (hash {:k (P. 1 2)}) (hash {:k (P. 1 2)})))
++  (is (not= (hash {:k (P. 1 2)}) (hash {:k (P. 1 3)})))
++  (is (= (hash (Q. 1 "s")) (hash (Q. 1 "s"))))
++  (is (not= (hash (Q. 1 "s")) (hash (Q. 1 "t")))))
++
++;; ── a reference field ────────────────────────────────────────────────────────────────────────────────────────────
++(deftest a-reference-field-participates
++  (testing "a string, a vector, a map, a keyword, nil"
++    (is (= (Q. 1 "s") (Q. 1 "s")))
++    (is (not= (Q. 1 "s") (Q. 1 "t")))
++    (is (= (Q. "s" [1 2]) (Q. "s" [1 2])))
++    (is (not= (Q. "s" [1 2]) (Q. "s" [1 3])))
++    (is (= (Q. :k {:a [1 2]}) (Q. :k {:a [1 2]})))
++    (is (not= (Q. :k {:a [1 2]}) (Q. :j {:a [1 2]})))
++    (is (= (Q. 1 nil) (Q. 1 nil)))
++    (is (not= (Q. 1 nil) (Q. 1 false))))
++  (testing "another instance"
++    (is (= (Q. (P. 1 2) nil) (Q. (P. 1 2) nil)))
++    (is (not= (Q. (P. 1 2) nil) (Q. (P. 9 9) nil))))
++  (testing "inside a holder"
++    (is (= [(Q. "s" [1 2])] [(Q. "s" [1 2])]))
++    (is (not= [(Q. "s" [1 2])] [(Q. "t" [1 2])]))
++    (is (nil? (get {[(Q. 1 "s")] :hit} [(Q. 1 "t")])))
++    (is (= :hit (get {[(Q. 1 "s")] :hit} [(Q. 1 "s")])))
++    (is (nil? (get {[(Q. (P. 1 2) nil)] :hit} [(Q. (P. 9 9) nil)])))
++    (is (= :hit (get {[(Q. (P. 1 2) nil)] :hit} [(Q. (P. 1 2) nil)])))
++    (is (not= (hash {:k (Q. 1 "s")}) (hash {:k (Q. 1 "t")})))))
++
++;; ── a float64 field: the number rules a vector's double follows ─────────────────────────────────────────────────────
++(deftest a-float-field-follows-the-number-rules
++  (is (= (F. 1.5) (F. 1.5)))
++  (is (not= (F. 1.5) (F. 2.5)))
++  (testing "0.0 equals -0.0, as (= [0.0] [-0.0])"
++    (is (= (F. 0.0) (F. -0.0)))
++    (is (= [(F. 0.0)] [(F. -0.0)])))
++  (testing "NaN equals nothing, as (= [##NaN] [##NaN]) is false"
++    (is (not= (F. ##NaN) (F. ##NaN)))
++    (is (not= [(F. ##NaN)] [(F. ##NaN)])))
++  (is (= [(F. 1.5)] [(F. 1.5)]))
++  (is (not= [(F. 1.5)] [(F. 2.5)]))
++  (is (nil? (get {[(F. 1.5)] :hit} [(F. 2.5)])))
++  (is (= :hit (get {[(F. 1.5)] :hit} [(F. 1.5)]))))
++
++(deftest every-field-kind-in-one-type
++  (is (= (Rec. 7 1.5 true "station") (Rec. 7 1.5 true "station")))
++  (is (not= (Rec. 7 1.5 true "station") (Rec. 8 1.5 true "station")))
++  (is (not= (Rec. 7 1.5 true "station") (Rec. 7 2.5 true "station")))
++  (is (not= (Rec. 7 1.5 true "station") (Rec. 7 1.5 false "station")))
++  (is (not= (Rec. 7 1.5 true "station") (Rec. 7 1.5 true "other")))
++  (is (= (hash (Rec. 7 1.5 true "station")) (hash (Rec. 7 1.5 true "station"))))
++  (is (= (digest (Rec. 7 1.5 true "station")) (digest (Rec. 7 1.5 true "station"))))
++  (is (not= (digest (Rec. 7 1.5 true "station")) (digest (Rec. 7 1.5 false "station")))))
++
++;; ── an instance as a key and a member (`get` of one trapped before: vs.core/-c2-get3) ───────────────────────────────
++(deftest an-instance-is-a-key-by-its-fields
++  (is (= :hit (get {(P. 1 2) :hit} (P. 1 2))))
++  (is (nil? (get {(P. 1 2) :hit} (P. 1 3))))
++  (is (nil? (get {(P. 1 2) :hit} (P2. 1 2))))
++  (let [p (P. 1 2)] (is (= :hit (get {p :hit} p))))
++  (is (contains? {(P. 1 2) 1} (P. 1 2)))
++  (is (not (contains? {(P. 1 2) 1} (P. 1 3))))
++  (is (= 1 (count (assoc {(P. 1 2) 1} (P. 1 2) 2))))
++  (is (= 2 (get (assoc {(P. 1 2) 1} (P. 1 2) 2) (P. 1 2))))
++  (is (= 2 (count (assoc {(P. 1 2) 1} (P. 1 3) 2))))
++  (is (= 0 (count (dissoc {(P. 1 2) 1} (P. 1 2)))))
++  (is (= :hit ({(P. 1 2) :hit} (P. 1 2))))
++  (is (some? (find {(P. 1 2) :hit} (P. 1 2))))
++  (is (= 2 (get (update {(P. 1 2) 1} (P. 1 2) inc) (P. 1 2))))
++  (is (= 1 (count (select-keys {(P. 1 2) 1} [(P. 1 2)]))))
++  (is (= 1 (count (merge {(P. 1 2) 1} {(P. 1 2) 2}))))
++  (is (= 2 (.-y (first (keys {(P. 1 2) 1})))))
++  (is (= :hit (get {(Q. (P. 1 2) "s") :hit} (Q. (P. 1 2) "s"))))
++  (is (= :hit (get {(F. 1.5) :hit} (F. 1.5))))
++  (is (= :hit (get {(Rec. 7 1.5 true "station") :hit} (Rec. 7 1.5 true "station"))))
++  (is (nil? (get {(Rec. 7 1.5 true "station") :hit} (Rec. 7 1.5 false "station")))))
++
++(deftest an-instance-is-a-member-by-its-fields
++  (is (contains? #{(P. 1 2)} (P. 1 2)))
++  (is (not (contains? #{(P. 1 2)} (P. 1 3))))
++  (is (= 1 (count (conj #{(P. 1 2)} (P. 1 2)))))
++  (is (= 2 (count (conj #{(P. 1 2)} (P. 1 3)))))
++  (is (= 0 (count (disj #{(P. 1 2)} (P. 1 2)))))
++  (is (= 1 (count (into #{} [(P. 1 2) (P. 1 2)]))))
++  (is (= 2 (count (distinct [(P. 1 2) (P. 1 2) (P. 1 3)]))))
++  (is (= 2 (count (frequencies [(P. 1 2) (P. 1 2) (P. 1 3)]))))
++  (is (= 2 (get (frequencies [(P. 1 2) (P. 1 2) (P. 1 3)]) (P. 1 2))))
++  (is (= 1 (count (group-by identity [(P. 1 2) (P. 1 2)]))))
++  (is (= 2 (count (dedupe [(P. 1 2) (P. 1 2) (P. 1 3)])))))
++
++(deftest a-key-built-apart-is-the-same-key
++  (testing "a string built at run time, a double computed"
++    (let [built (str "a" (count [1]))]
++      (is (= (Q. 1 "a1") (Q. 1 built)))
++      (is (= :hit (get {(Q. 1 "a1") :hit} (Q. 1 built))))
++      (is (= :hit (get {[(Q. 1 "a1")] :hit} [(Q. 1 built)]))))
++    (is (= (Q. 1.5 nil) (Q. (+ 1.0 0.5) nil)))
++    (is (= :hit (get {(Q. 1.5 nil) :hit} (Q. (+ 1.0 0.5) nil)))))
++  (testing "0.0 and -0.0 in a float64 field are one key, as (get {[0.0] :hit} [-0.0]) is :hit"
++    (is (= :hit (get {(F. 0.0) :hit} (F. -0.0))))
++    (is (= :hit (get {[(F. 0.0)] :hit} [(F. -0.0)])))))
++
++;; ── an atom ──────────────────────────────────────────────────────────────────────────────────────────────────────
++(deftest a-round-trip-through-an-atom-keeps-equality
++  (let [a (atom nil)
++        p (P. 1 2)]
++    (reset! a p)
++    (is (= @a p))
++    (is (= @a (P. 1 2)))
++    (is (not= @a (P. 1 3)))
++    (is (= 2 (.-y @a)))
++    (reset! a [(P. 1 2) (Q. "s" [1 2])])
++    (is (= @a [(P. 1 2) (Q. "s" [1 2])]))
++    (is (not= @a [(P. 1 2) (Q. "t" [1 2])]))
++    (swap! a conj (P. 3 4))
++    (is (= (P. 3 4) (peek @a)))
++    (reset! a {(P. 1 2) :v})
++    (is (= :v (get @a (P. 1 2))))
++    (is (nil? (get @a (P. 1 3))))))
++
++;; ── reads are untouched by the seal ────────────────────────────────────────────────────────────────────────────────
++(deftest a-sealed-instance-reads-as-before
++  (let [p (P. 1 2)
++        r (Rec. 7 1.5 true "station")
++        _ [(hash p) (get {p 1} p) #{r} [p r]]]
++    (is (= 1 (.-x p)))
++    (is (= 2 (.-y p)))
++    (is (= 7 (.-id r)))
++    (is (= 1.5 (.-score r)))
++    (is (true? (.-active r)))
++    (is (= "station" (.-name r)))
++    (is (instance? P p))
++    (is (not (instance? P2 p)))))
++
++;; ── the wire refuses an instance by name (its shape and layout words are one slab's addresses) ──────────────────────
++(deftest the-page-writers-refuse-an-instance-by-name
++  (is (thrown-with-msg? clojure.lang.ExceptionInfo #"fixed-layout deftype instance is not written"
++                        (tier/write-pages {:r (Q. "name" [1 2 3])} #{} (crypto/sha256 "struct-value-test"))))
++  (is (thrown-with-msg? clojure.lang.ExceptionInfo #"fixed-layout deftype instance is not walked"
++                        (vm/block-pages {:r (Q. "name" [1 2 3])} (fn [_] false))))
++  (testing "a value holding none is written as before"
++    (is (pos? (:blocks (tier/write-pages {:r ["name" [1 2 3]]} #{} (crypto/sha256 "struct-value-test 2")))))))
+-- 
+2.43.0
+

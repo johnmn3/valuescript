@@ -1,0 +1,7 @@
+kernel <scratch>/struct-defect/kcheck/w2/kernel-probe.wasm sha256 16b90846bef0a6b6 · program-runtime /home/user/vs-kfix/.work/dsl-port-gate/program-runtime/dsl.wasm sha256 6f1b8b4b3c8cf1c8 · runtime /home/user/vs-kfix/src/vs/kernel/wasm/runtime.wasm sha256 e425ed50e309f4ef
+CONTROL PASS
+EQ PASS
+HASH PASS
+KEY PASS
+PROGRAM-STRUCT-VALUE: 4/4 PASS
+rc=0

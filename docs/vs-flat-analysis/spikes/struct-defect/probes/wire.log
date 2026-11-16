@@ -1,0 +1,16 @@
+### 2026-11-15 23:55:57 ET START: /home/user/valuescript/bin/vs run wire.vs
+WIRE digest [(P. 1 2)] => "c10293e9c85962b508acda53419a738a2e3358df50c23ddcb6d70d3b20ce3326"
+WIRE digest [(P. 1 3)] => "c10293e9c85962b508acda53419a738a2e3358df50c23ddcb6d70d3b20ce3326"
+WIRE digests equal => true
+WIRE digest of an instance itself (P. 1 2) => "0000000000000000000000000000000000000000000000000000000000000000"
+WIRE digest of an instance itself (P. 1 3) => "0000000000000000000000000000000000000000000000000000000000000000"
+WIRE (vm/diff-paths {:k (P. 1 2)} {:k (P. 1 3)}) => []
+WIRE (vm/diff-paths {:k (P. 1 2) :j 1} {:k (P. 1 3) :j 2}) => [[:j]]
+WIRE (vm/diff-paths [(P. 1 2)] [(P. 1 3)]) => []
+WIRE write-pages :blocks => 3
+WIRE write-pages pages => 1
+WIRE the ref field's string bytes are in a written page => false
+WIRE control (a vector in place of the instance) :blocks => 10
+WIRE control: the string bytes are in a written page => true
+WIRE done
+### 2026-11-15 23:56:59 ET END rc=0

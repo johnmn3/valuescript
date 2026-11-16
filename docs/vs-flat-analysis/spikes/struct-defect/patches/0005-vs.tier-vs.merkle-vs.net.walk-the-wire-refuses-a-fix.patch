@@ -1,0 +1,155 @@
+From 5be5821cc31edad6ff6feef2f9b0c48092aca9f7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 16 Nov 2026 06:11:25 +0000
+Subject: [PATCH 5/6] vs.tier / vs.merkle / vs.net.walk: the wire refuses a
+ fixed-layout instance by name
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A struct block has a digest (the commit before last) and no wire form: its block names its shape record, its layout
+keyword and its type's word by this process's values, and the kernel cuts no image of it (eve_block_image -1).
+
+MEASURED at valuescript e62199fce:
+  - vs.tier/write-pages laid a struct block out as an opaque value — 3 blocks for {:r (Q. "…" [11 22 33])} where a
+    vector in its place wrote 10, the field's string in no page (probes/wire.log);
+  - vs.net.walk walked a holder to a tree WITHOUT the instance and without a word — {:k (Q. "name-in-a-field" [1 2 3])}
+    to 2 blocks where a vector in the instance's place walks to 7 (its band in the holder was 32 zero bytes, which
+    walk-child! reads as an empty slot; probes/walkprobe.log).
+
+vs.tier -layout and vs.merkle pages-value! refuse the block by name; vs.net.walk refuse-struct! refuses it as a root
+(value-key, walk-block!) and — once the kernel seals an instance, so its band is its digest — beneath a holder.
+docs/semantics.md: a block's equality is its value; the wire posture.
+
+Library namespaces, compiled with the program. Executed on the shipped pair: the two page writers' refusals
+(test/vs/struct_value_test.vs the-page-writers-refuse-an-instance-by-name) and vs.net.walk's root refusals (through a
+copy of the namespace without upload!, whose vs.net.blob-io loads eve's codec: `vs test net_walk_test` is WALLED on
+this box at the base too — "the macro eve.host/defcore is not loaded"). The refusals beneath a holder need the
+kernel change and are read, not run.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4FVmf5iPFb8rPFnsaV
+---
+ docs/semantics.md  | 13 ++++++++++++-
+ src/vs/merkle.vs   |  5 +++++
+ src/vs/net/walk.vs | 20 +++++++++++++++++++-
+ src/vs/tier.vs     |  9 +++++++++
+ 4 files changed, 45 insertions(+), 2 deletions(-)
+
+diff --git a/docs/semantics.md b/docs/semantics.md
+index 4ea27a64a..8d64097f7 100644
+--- a/docs/semantics.md
++++ b/docs/semantics.md
+@@ -141,9 +141,20 @@ A `deftype` field may carry a layout hint, `^:int32`, `^:float64`, `^:boolean` o
+ - **A type with any un-hinted field, or any `^:mutable` one, keeps the map representation** (the typed map of the section
+   above, its `^:int32` / `^:boolean` fields narrowed at construction). The two representations coexist and answer alike:
+   `(.-f t)`, `(get t :f)`, `(:f t)` and a method body's bare field read the field; `(get t :vs-type)`, protocol dispatch,
+-  `instance?` and `satisfies?` read the type's key; `pr-str` / `str` print `{:vs-type "<ns>/<T>", :f v, …}`; `=` is identity;
++  `instance?` and `satisfies?` read the type's key; `pr-str` / `str` print `{:vs-type "<ns>/<T>", :f v, …}`;
+   `(set! (.-f t) v)` of a field of a block refuses (`IllegalArgumentException "Cannot set! immutable field <f> of
+   <ns>/<T>"`: a block's fields are immutable). The block is no map: `map?` false, `coll?` false.
++- **Equality.** A block is a VALUE (2026-11-16; the operator's ruling of 2026-11-15: "We have strong equality in VS, with
++  merkle hashing everywhere"): two instances of one type with equal fields are `=`, hash alike and are one map key and
++  one set member, built apart or not; an instance apart in a field, or of another type with the same fields, is apart in
++  all three. A `^:float64` field compares as a number does (`0.0` equals `-0.0`, a NaN equals nothing), a reference
++  field by `=`. Its digest covers the type's qualified name, its layout and its fields
++  (`docs/extcid-v3-format.md` §2.6, "A struct"), so a collection holding an instance seals, keys and diffs by the
++  instance's content. Clojure's deftype compares by `Object.equals` (identity) unless it declares `equals`; a declared
++  `equals` / `hashCode` is not consulted by `=` inside the runtime yet (register #39,
++  `test/vs/deftype_equals_test.vs`). The map representation — a type with a `^:mutable` field, whose cell is state —
++  still compares by identity. An instance has no wire form: `vs.tier/write-pages`, `vs.merkle/block-pages` and
++  `vs.net.walk` refuse it by name.
+ - **Limits, stated.** A block is read by `get` / `.-f` / the printer and held by the instance functions above; a function that
+   reads a deftype instance as a map entry-wise (`seq`, `keys`, `count`, `meta`, `with-meta`, `assoc`) is not taught the block
+   (Clojure refuses all of them on a deftype instance). The readers a program always links reach a block's code through three
+diff --git a/src/vs/merkle.vs b/src/vs/merkle.vs
+index a539cc444..859559867 100644
+--- a/src/vs/merkle.vs
++++ b/src/vs/merkle.vs
+@@ -588,6 +588,11 @@
+   "the slots of the value v's block: a map's or a set's HAMT, a vector's tail and trie; a value block holds none"
+   [px v]
+   (let [off (vs.core/rt-addr v)]
++    ;; a fixed-layout deftype instance (a kernel struct block) is refused by name, as vs.tier/write-pages refuses it: its
++    ;; page would travel with the block's shape and layout words — this slab's addresses — and without its reference
++    ;; fields' blocks, which this walk does not enter (lane M struct-defect, 2026-11-16)
++    (when (vs.core/prog-h-struct? v)
++      (throw (ex-info "vs.merkle/block-pages: a fixed-layout deftype instance is not walked" {:off off})))
+     (when (and (or (map? v) (set? v) (vector? v) (list? v)) (number? off) (>= off BASE) (enter! px off))
+       (let [tag (bytes/at (rd (+ off OWN) 1) 0)]
+         (cond
+diff --git a/src/vs/net/walk.vs b/src/vs/net/walk.vs
+index 3845e8044..15150f5e1 100644
+--- a/src/vs/net/walk.vs
++++ b/src/vs/net/walk.vs
+@@ -21,7 +21,8 @@
+    NOT PORTABLE (refused, the kind named): a value the kernel images by reference (tier 4: a string past one leaf — a
+    rope —, a fn, an atom, a regex, a big-integer literal box), a list node holding a collection (list.vs keeps a copy of
+    the element's root block inline, local offsets and all), a sorted map or set — at any depth, a cut included
+-   (refuse-sorted!, refuse-sorted-beneath!: its wire image is the hash collection's, and so is every ancestor's). `delta`
++   (refuse-sorted!, refuse-sorted-beneath!: its wire image is the hash collection's, and so is every ancestor's), a
++   fixed-layout deftype instance — a root or a child (refuse-struct!: it has a digest and no wire form). `delta`
+    names, between an old and a new
+    walk, the new tree's blocks, the blobs to upload and the retired keys; `upload!` PUTs blobs through
+    vs.net.blob-io (its HEAD dedup).
+@@ -245,6 +246,21 @@
+                 (let [inner (u32 (read! (+ off (nth sp 0) INNER-OFF) 4) 0)]
+                   (when (>= inner base) (refuse-sorted-beneath! inner (bytes/hex-at image b IMG))))))))))))
+ 
++;; A FIXED-LAYOUT DEFTYPE INSTANCE (a kernel struct block: sstruct.vs T_SSTRUCT, the tag below) is a value with a digest
++;; (eve.vs THE STRUCT SEAL: its type's identity and its fields) and NO WIRE FORM: its block names its shape record and
++;; its layout by this slab's addresses, and the kernel cuts no image of it (eve_block_image). It is refused by name — as
++;; a root (value-key, walk-block!) and as a child, whose band in its parent's image is its digest (lane M struct-defect,
++;; 2026-11-16). MEASURED before (valuescript e62199fce, docs/vs-flat-analysis/spikes/struct-defect/probes/walkprobe.log,
++;; this namespace less upload!): an instance's band was 32 zero bytes, which walk-child! reads as an empty slot, so a
++;; holder walked to a tree WITHOUT the instance and without a word — `{:k (Q. "name-in-a-field" [1 2 3])}` to 2 blocks,
++;; the map root and its node, where a vector in the instance's place walks to 7.
++(def T-STRUCT 0x1A)
++(defn- refuse-struct! [off]
++  (when (= T-STRUCT (bytes/at (read! (+ off OWN) 1) 0))
++    (throw (ex-info (str "walk: not portable — a fixed-layout deftype instance (block " off
++                         "): its shape and layout are this slab's addresses")
++                    {:off off :kind :struct}))))
++
+ (declare walk-block! walk-all)
+ 
+ (defn- walk-child!
+@@ -288,6 +304,7 @@
+ (defn walk-block!
+   "walks the collection block at off: its key; banks its image unless it is known"
+   [st known? off]
++  (refuse-struct! off)
+   (refuse-sorted! off)
+   (let [image (vs.core/rt-block-image off)]
+     (when (nil? image) (throw (ex-info (str "walk: not portable — the kernel cuts no image of block " off) {:off off})))
+@@ -317,6 +334,7 @@
+   "the key the collection value v is stored under: its block's SHA, a set root's XOR 0xEE…"
+   [v]
+   (let [off (root-off v)
++        _ (refuse-struct! off)
+         _ (refuse-sorted! off)
+         own (bytes/hex (read! (+ off SHA-OFF) IMG))
+         h (read! (+ off OWN) 1)]
+diff --git a/src/vs/tier.vs b/src/vs/tier.vs
+index ebe3c3cf8..055411948 100644
+--- a/src/vs/tier.vs
++++ b/src/vs/tier.vs
+@@ -245,6 +245,15 @@
+     (cond
+       (nil? kind)
+       (let [h (bytes/hex (vs.core/rt-ssub b 0 16))]
++        ;; a fixed-layout deftype instance — a kernel struct block (sstruct.vs): CID word 0, its own offset @INNER_OFFSET
++        ;; and the tag 0x1A where its body starts — is refused by name. Its shape word (@+260) and its layout word (@+8)
++        ;; are this slab's addresses of the shape record and the layout keyword, which no page carries and no reader
++        ;; rebases, and its reference fields are slots this walk does not know. MEASURED before (valuescript e62199fce,
++        ;; docs/vs-flat-analysis/spikes/struct-defect): the block was laid out as a value with no slot — written whole,
++        ;; its fields' blocks never written (3 blocks for {:r (Q. "…" [11 22 33])} where the vector in its place wrote
++        ;; 10, the string's bytes in no page), and read by another slab through addresses that are not its own.
++        (when (and (>= bs (+ o 8)) (zero? (-u32 b 0)) (= off (-u32 b -inner)) (= 26 (bytes/at b o)))
++          (-refuse "a fixed-layout deftype instance is not written (its shape and layout are this slab's addresses)" {:off off}))
+         {:kind :value :slots []
+          :extent (if (or (= h -str-cid) (contains? -text-heads (subs h 0 8))) (min bs (+ 24 (-u32 b 16))) bs)})
+       (= kind :list) (-refuse "a list is not written (vs.merkle/block-pages' rule)" {:off off})
+-- 
+2.43.0
+

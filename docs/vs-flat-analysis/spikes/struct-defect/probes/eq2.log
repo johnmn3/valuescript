@@ -1,0 +1,28 @@
+### 2026-11-15 23:54:35 ET START: /home/user/valuescript/bin/vs run eq2.vs
+EQ2 (= p p) => true
+EQ2 (identical? p p) => true
+EQ2 (= (P. 1 2) (P. 1 2)) => false
+EQ2 (= (P. 1 2) (P. 1 3)) => false
+EQ2 (= (hash p) (hash p)) => true
+EQ2 (= (hash (P. 1 2)) (hash (P. 1 2))) => false
+EQ2 (= (hash (P. 1 2)) (hash (P. 1 3))) => false
+EQ2 (= (hash [(P. 1 2)]) (hash [(P. 1 3)])) => false
+EQ2 (= (hash {:k (P. 1 2)}) (hash {:k (P. 1 3)})) => true
+Error: failed to run main module `/tmp/vs-run.vTz2fj/eq2.wasm`
+
+Caused by:
+    0: failed to invoke command default
+    1: error while executing at wasm backtrace:
+    0:  0x807e3 - <unknown>!<wasm function 4511>
+    1:  0x98930 - <unknown>!<wasm function 4871>
+    2:  0xfd8b7 - <unknown>!<wasm function 9133>
+    3: 0x104256 - <unknown>!<wasm function 9176>
+    2: wasm trap: wasm `unreachable` instruction executed
+
+
+vs: the trap's frames in the source:
+  0: - · vs.core/-c2-get3
+  1: - · vs.core/prog--get--2
+  2: eq2.vs:20:40 · form13
+  3: - · _start
+### 2026-11-15 23:55:18 ET END rc=134

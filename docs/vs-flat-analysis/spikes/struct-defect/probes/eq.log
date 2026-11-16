@@ -1,0 +1,10 @@
+### 2026-11-15 23:49:28 ET START: /home/user/valuescript/bin/vs run eq.vs
+FLATEQ struct = equal fields: false
+FLATEQ struct = different fields: false
+FLATEQ map holding struct, different fields, =: false
+FLATEQ vec holding struct, different fields, =: false
+FLATEQ hash equal for different fields: true
+FLATEQ unhinted struct = equal fields: false
+FLATEQ record = equal fields: true
+FLATEQ get from map keyed by struct-holding vec: :hit
+### 2026-11-15 23:49:34 ET END rc=0

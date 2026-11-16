@@ -1,0 +1,54 @@
+### 2026-11-16 00:49:29 ET START: <scratch>/struct-defect/kcheck/run2.sh
+kdriver: driver compiled + linked in 77 s (5002533 B)
+kdriver: 1722 function bodies (13 s)
+kdriver: skeleton 102810 B (9 s)
+kdriver: 1721 defns in the skeleton
+kdriver: _struct_p index 252 emitted 757 B (8 s)
+kdriver: _struct_sealed index 253 emitted 152 B (9 s)
+kdriver: _struct_seal_pending index 254 emitted 977 B (8 s)
+kdriver: _ser_struct index 355 emitted 1934 B (8 s)
+kdriver: _ser_walk index 356 emitted 4887 B (9 s)
+kdriver: _slot_image index 363 emitted 8325 B (8 s)
+kdriver: _seq_tier1_bits index 364 emitted 2017 B (9 s)
+kdriver: _veq_kind index 378 emitted 1667 B (8 s)
+kdriver: _veq_struct index 393 emitted 1253 B (8 s)
+kdriver: eve_val_eq index 394 emitted 1098 B (9 s)
+kdriver: _seal_bits_store index 241 emitted 467 B (8 s)
+kdriver: ss_shape_seal index 859 emitted 536 B (9 s)
+kdriver: shape_register_q index 860 emitted 7686 B (8 s)
+kdriver: ss_unsealed index 875 emitted 323 B (8 s)
+kdriver: struct_put index 876 emitted 1213 B (9 s)
+kdriver: struct_put_f64 index 877 emitted 470 B (8 s)
+kdriver: struct_set_mut index 879 emitted 347 B (8 s)
+kdriver: _ats_claim index 1629 emitted 478 B (9 s)
+kdriver: eve_hdr_flags index 1633 emitted 160 B (8 s)
+e84fcd2bd
+ M src/vs/kernel/wasm/attest.vs
+ M src/vs/kernel/wasm/eve.vs
+ M src/vs/kernel/wasm/program_runtime.vs
+?? test/core-census/kernel_flags_ks.py
+?? test/core-census/kernel_struct_seal.py
+KSPLICE committed kernel: 1715 functions, 856 globals · source (less the 7 new): 1714 defns, 856 globals
+KSPLICE exports: 927 functions checked against the source order, 0 out of place, 0 not in the source; 0 exported globals, 0 out of place; ks_lowered is function 1714
+KSPLICE replaced 12: _ats_claim _seal_bits_store _seq_tier1_bits _ser_walk _slot_image _veq_kind eve_hdr_flags eve_val_eq shape_register_q struct_put struct_put_f64 struct_set_mut
+KSPLICE appended 7: _struct_p _struct_sealed _struct_seal_pending _ser_struct _veq_struct ss_shape_seal ss_unsealed
+KSPLICE wrote <scratch>/struct-defect/kcheck/w2/kernel-probe.wasm (387065 B) · wasm-validate rc 0 
+16b90846bef0a6b6d271b1a62ed961d76dcc617dad23544018b6fa28afc6f64e  <scratch>/struct-defect/kcheck/w2/kernel-probe.wasm
+=== kernel_struct_seal.py over the probe kernel
+kernel <scratch>/struct-defect/kcheck/w2/kernel-probe.wasm sha256 16b90846bef0a6b6
+SHAPE PASS
+PENDING PASS
+SEAL PASS
+EQUAL PASS
+FIELDS PASS
+F64 PASS
+REF PASS
+DEFER PASS
+PARENT PASS
+KEY PASS
+VALEQ PASS
+SET PASS
+GUARD PASS
+KERNEL-STRUCT-SEAL: 13/13 PASS
+rc=0
+### 2026-11-16 00:53:54 ET END rc=0

@@ -1,0 +1,8 @@
+KSPLICE committed kernel: 1715 functions, 856 globals · source (less the 7 new): 1714 defns, 856 globals
+KSPLICE exports: 927 functions checked against the source order, 0 out of place, 0 not in the source; 0 exported globals, 0 out of place; ks_lowered is function 1714
+KSPLICE replaced 12: _seal_sha0 _ser_slot eve_seal_eq init_block_extcid seal_block shape_register slot_store struct_alloc struct_get struct_set tkr vec_seal_pending
+KSPLICE appended 0: 
+KSPLICE wrote null/kernel-null.wasm (386174 B) · wasm-validate rc 0 
+committed kernel       950b8a43a141e874 386174 B
+12 untouched replaced  950b8a43a141e874 386174 B
+NULL TEST: IDENTICAL to the committed kernel.wasm, byte for byte

@@ -1,0 +1,48 @@
+From de6feb66fde3f20b6b81def514c8548f3632dd6f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 16 Nov 2026 06:01:02 +0000
+Subject: [PATCH 4/6] core: a struct key reads through the map's own lookup
+ (prog-h-ident-key?)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+MEASURED at valuescript e62199fce: (get {p :hit} p) of a deftype instance p trapped in vs.core/-c2-get3 (the emitter's
+inline key classifier has no arm for a struct and ends in `unreachable`), and with it find, update, select-keys,
+frequencies and a map called as a fn (docs/vs-flat-analysis/spikes/struct-defect/probes/keyops.log). The predicate
+that routes a key to the map's own lookup (program-runtime $k7tokey) now answers true for a struct.
+
+A corpus form: its record is harvested at the build's mint of core.vs. Not proven by execution here — the form runs
+only in a linked pair; test/vs/struct_value_test.vs holds its rows (an-instance-is-a-key-by-its-fields,
+a-key-built-apart-is-the-same-key).
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4FVmf5iPFb8rPFnsaV
+---
+ src/vs/core.vs | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/src/vs/core.vs b/src/vs/core.vs
+index a8deba591..10d51c58b 100644
+--- a/src/vs/core.vs
++++ b/src/vs/core.vs
+@@ -19116,9 +19116,14 @@
+ (defn prog--mix-collection-hash--2 [h n] (rt-mix-coll-hash h n))
+ (defn prog--hash-combine--2 [x y] (rt-hash-combine x y))
+ 
+-;; a value a map keys by its identity (program-runtime $ident_key): a fn, an atom, a volatile, a Java array (UP1 finish 9)
++;; a key -c2-get3 reads through the map's own lookup (program-runtime $k7tokey), never through the emitter's inline key
++;; classifier (jit_wasm.vs w6k-emit-key-off), which has no arm for it and ends in `unreachable`: a value a map keys by
++;; its identity (program-runtime $ident_key: a fn, an atom, a volatile, a Java array — UP1 finish 9), and a fixed-layout
++;; deftype instance (a kernel struct block), which a map keys by its CONTENT — its type and its fields ($k7tokey's
++;; struct arm, lane M struct-defect 2026-11-16). MEASURED before (valuescript e62199fce): `(get {p :hit} p)` of an
++;; instance p trapped in -c2-get3, and with it find, update, select-keys, frequencies and a map called as a fn.
+ (defn prog-h-ident-key? [k]
+-  (if (rt-fn? k) true (if (-atom? k) true (if (-volatile? k) true (< 0 (rt-arr-kind k))))))
++  (if (rt-fn? k) true (if (-atom? k) true (if (-volatile? k) true (if (prog-h-struct? k) true (< 0 (rt-arr-kind k)))))))
+ 
+ ;; ══ UP1 FINISH, unit 8 — SORTED COLLECTIONS WITH A COMPARATOR · subseq / rsubseq ═════════════════════════════════════
+ ;; sorted-map-by / sorted-set-by: a sorted root carrying the program's comparator (program-runtime rt-sorted-by: an 'scmp'
+-- 
+2.43.0
+

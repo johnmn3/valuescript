@@ -1,0 +1,46 @@
+kernel /home/user/vs-kfix/src/vs/kernel/wasm/kernel.wasm sha256 950b8a43a141e874
+BITS/OFF PASS
+BITS/ON FAIL
+    FLAGS of a [0.0] root: 3 of 24 right (expected '0x141'; saw 0x101, 0x181, 0x1c1, 0x241, 0x281, 0x341, 0x381, 0x81)
+    FLAGS of an [INT32] root: 3 of 24 right (expected 1; saw 0x101, 0x181, 0x1c1, 0x201, 0x241, 0x281, 0x2c1, 0x341)
+    eve_seal_eq of two equal [INT32] roots: 1 of 24 right (expected 1; saw -1)
+ATTEST/OFF PASS
+ATTEST/ON FAIL
+    seal_block_attested's answers for the pair: 2 of 24 right (expected (0, 0); saw (-1, -1), (-1, 0), (0, -1))
+    FLAGS of an attested record: 0 of 24 right (expected '0xc07'; saw 0x101, 0x1c1, 0x201, 0x241, 0x281, 0x301, 0x3c1, 0x4c1)
+    eve_hdr_flags of it: 0 of 24 right (expected '0xc07'; saw 0x478, 0x566, 0x56a, 0x5ce, 0x607, 0x62c, 0x696, 0x761)
+    two equal vectors attested in two epochs seal apart: 9 of 24 right (expected True; saw False)
+STAMP/OFF PASS
+STAMP/ON FAIL
+    root_stamp's answer: 12 of 24 right (expected 0; saw -1)
+    FLAGS of a stamped root: 0 of 24 right (expected '0x40f'; saw 0x10b, 0x10d, 0x141, 0x181, 0x1c1, 0x241, 0x281, 0x301)
+STRUCT/OFF FAIL
+    the shape record's SHA: 0000000000000000000000000000000000000000000000000000000000000000, not 4fa61283e7b61f9f7806f6cd928991838062c98bda7865e5ea2fe6840d7805a3
+    the other shape's SHA: 0000000000000000000000000000000000000000000000000000000000000000, not 3f066f0585466ed24f50ae116c46bdd255a1489abc11f74d0dbb8a0fd6cef640
+    eve_val_eq, a field apart: 1, not 0
+    eve_val_eq, another type: 1, not 0
+    the slot's image: 0000000000000000000000000000000000000000000000000000000000000000, not 7b181bfb0063bce54c0f22bcf65c61b65a826924b19a316dcc3cd7b83767ccc9
+    the header's SHA after the first image: 0000000000000000000000000000000000000000000000000000000000000000, not 7b181bfb0063bce54c0f22bcf65c61b65a826924b19a316dcc3cd7b83767ccc9
+    the slot's seal-equality bits: 128, not 0
+    a second image: 0000000000000000000000000000000000000000000000000000000000000000, not 7b181bfb0063bce54c0f22bcf65c61b65a826924b19a316dcc3cd7b83767ccc9
+    the image of a field apart: 0000000000000000000000000000000000000000000000000000000000000000, not 72fa9b5ab6e6368a785e22ee128491048680b57a0ee9418ab5c65fd3bfea646f
+    the image of the other type: 0000000000000000000000000000000000000000000000000000000000000000, not 6c6308c928577226bd5aed89f3d579673cc2382138c5ccf541387200abc5d5be
+    a field apart or another type images alike
+    the image of a float64 field 1.5: 0000000000000000000000000000000000000000000000000000000000000000, not 0d513f335959432aed599469d63bddc355f2ec86b59c3315dbdb79deeeaea60f
+    … 17 more
+STRUCT/ON FAIL
+    the shape record's SHA: 0000000000000000000000000000000000000000000000000000000000000000, not 4fa61283e7b61f9f7806f6cd928991838062c98bda7865e5ea2fe6840d7805a3
+    the other shape's SHA: 0000000000000000000000000000000000000000000000000000000000000000, not 3f066f0585466ed24f50ae116c46bdd255a1489abc11f74d0dbb8a0fd6cef640
+    eve_val_eq, a field apart: 1, not 0
+    eve_val_eq, another type: 1, not 0
+    the slot's image: 0000000000000000000000000000000000000000000000000000000000000000, not 7b181bfb0063bce54c0f22bcf65c61b65a826924b19a316dcc3cd7b83767ccc9
+    the header's SHA after the first image: 0000000000000000000000000000000000000000000000000000000000000000, not 7b181bfb0063bce54c0f22bcf65c61b65a826924b19a316dcc3cd7b83767ccc9
+    the slot's seal-equality bits: 128, not 0
+    a second image: 0000000000000000000000000000000000000000000000000000000000000000, not 7b181bfb0063bce54c0f22bcf65c61b65a826924b19a316dcc3cd7b83767ccc9
+    the image of a field apart: 0000000000000000000000000000000000000000000000000000000000000000, not 72fa9b5ab6e6368a785e22ee128491048680b57a0ee9418ab5c65fd3bfea646f
+    the image of the other type: 0000000000000000000000000000000000000000000000000000000000000000, not 6c6308c928577226bd5aed89f3d579673cc2382138c5ccf541387200abc5d5be
+    a field apart or another type images alike
+    the image of a float64 field 1.5: 0000000000000000000000000000000000000000000000000000000000000000, not 0d513f335959432aed599469d63bddc355f2ec86b59c3315dbdb79deeeaea60f
+    … 16 more
+KERNEL-FLAGS-KS: 3/8 PASS
+rc=1

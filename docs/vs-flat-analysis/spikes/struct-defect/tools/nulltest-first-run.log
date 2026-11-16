@@ -1,0 +1,29 @@
+kdriver: 1722 function bodies (8 s)
+kdriver: skeleton 102810 B (10 s)
+kdriver: 1721 defns in the skeleton
+kdriver: init_block_extcid index 233 emitted 1195 B (8 s)
+kdriver: struct_alloc index 869 emitted 1446 B (9 s)
+kdriver: struct_get index 873 emitted 938 B (9 s)
+kdriver: struct_set index 878 emitted 918 B (8 s)
+kdriver: seal_block index 240 emitted 1189 B (9 s)
+kdriver: vec_seal_pending index 251 emitted 825 B (9 s)
+kdriver: _ser_slot index 263 emitted 1742 B (9 s)
+kdriver: tkr index 930 emitted 3217 B (10 s)
+kdriver: slot_store index 358 emitted 455 B (9 s)
+kdriver: eve_seal_eq index 377 emitted 3120 B (9 s)
+kdriver: _seal_sha0 index 243 emitted 1086 B (9 s)
+kdriver: shape_register index 858 emitted 422 B (10 s)
+Traceback (most recent call last):
+  File "<scratch>/struct-defect/kcheck/ksplice.py", line 42, in <module>
+    assert nf == len(old_names) + 1, "the binary is not the source's function list + ks_lowered"
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the binary is not the source's function list + ks_lowered
+KSPLICE committed kernel: 1715 functions, 856 globals · source (less the 0 new): 1721 defns, 856 globals
+committed kernel       950b8a43a141e874 386174 B
+committed, round trip  950b8a43a141e874 386174 B
+<scratch>/struct-defect/kcheck/nulltest.sh: line 17: <scratch>/struct-defect/kcheck/null/kernel-null.wasm: No such file or directory
+stat: cannot statx '<scratch>/struct-defect/kcheck/null/kernel-null.wasm': No such file or directory
+12 untouched replaced    B
+cmp: <scratch>/struct-defect/kcheck/null/kernel-null.wasm: No such file or directory
+NULL TEST: DIFFERENT
+rc=0
