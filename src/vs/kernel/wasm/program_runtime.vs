@@ -24528,15 +24528,34 @@
      ;; (main's :redef image b2ddf22c8ca7006c): the last arm published won, so `(defn mm ([a] …) ([a b c] …)) (mm 1)` entered
      ;; the 3-param arm's invoke.d1 and trapped on its capture guard, and every defmacro (its stamp arity + its own)
      ;; trapped at mx-var-fn's one-arg probe. A later unit's definition starts its own arms ("\x01ru:"<name>, the unit)
+     ;; THE REST ARM (2026-11-16): $masplit names a split defn's rest arm by the private leaf 0x01 "va" + name, so its
+     ;; record published under that leaf alone and the name's Var held the fixed arms only. MEASURED before (the :redef
+     ;; image 8fc477e7, `--exec-load abi`): `(defmacro m [& args] (cons 'clojure.core/inc args))` — the stamp arity + the
+     ;; rest arm — then `(m 1)` trapped (the stamp arm's invoke.d3) and a call of four or more arguments answered the
+     ;; STAMP (the stamp arm's packed invoke.d1); eve.host, whose core macros are all `[& args]`, spun the compile to its
+     ;; trap in 4 min. The leaf keeps its own publication (a static call packs and calls it by name, $va_call); the arm
+     ;; then joins the PUBLIC name's arms as $sv_afn's value path writes it: count -1 - its fixed params, the fn a 'vfn '
+     ;; over the row's closure, which packs a call's trailing args into the rest param.
      (wasm/defn- lr_publish {:return :none} [name r rk]
-       (wasm/let [k 0 v 0 a 0 uk 0 ik 0 it 0 p 0 n 0 i 0]
-         (wasm/set! k (intern_leaf name))
+       (wasm/let [k 0 v 0 a 0 uk 0 ik 0 it 0 p 0 n 0 i 0 nm 0]
+         (wasm/set! nm name)
+         (wasm/set! k (intern_leaf nm))
          (wasm/set! v (closures/clo0 r))
          (wasm/set! a (vars/vr-find-str (lr_key 979464705 rk)))   ;; "\x01ra:"
          (wasm/when a
-           (wasm/set! uk (intern_leaf (scat (mklit 980775425 0 4) name)))   ;; "\x01ru:"
-           (wasm/set! ik (intern_leaf (scat (mklit 980840961 0 4) name)))   ;; "\x01rv:"
            (wasm/set! a (wasm/- (runtime/runtime_unbox_i32 a) 64))
+           (wasm/when (wasm/> (kernel/string_length nm) 3)
+             (wasm/when (wasm/bit-and (wasm/= (pg_string_byte_at nm 0) 1)
+                          (wasm/bit-and (wasm/= (pg_string_byte_at nm 1) 118) (wasm/= (pg_string_byte_at nm 2) 97)))
+               (wasm/drop (vars/vr-set k v))
+               (redef_arm k v)
+               (wasm/when (wasm/< a 0) (wasm/set! a (wasm/- 0 a)))
+               (wasm/set! v (vfn_new v (cbox_i32 (wasm/- a 1))))
+               (wasm/set! a (wasm/- 0 a))
+               (wasm/set! nm (ssub nm 3 (kernel/string_length nm)))
+               (wasm/set! k (intern_leaf nm))))
+           (wasm/set! uk (intern_leaf (scat (mklit 980775425 0 4) nm)))   ;; "\x01ru:"
+           (wasm/set! ik (intern_leaf (scat (mklit 980840961 0 4) nm)))   ;; "\x01rv:"
            (wasm/set! p (wasm/if (us_is (vars/vr-find-str uk)) (vars/vr-find-str ik) 0))
            ;; this unit's arms so far, less one of the same count (the same request defining the name again: its new arm)
            (wasm/set! it (vec_create))
