@@ -2569,6 +2569,8 @@
      ;; run-begin hook, program_runtime.vs rt-hold-reset) — a slab image a previous run left carries counts of holders that
      ;; died with it (M3)
      (wasm/defn eve_hold_reset []
+       ;; BOOTINTERN (box 2026-11-16): a run's start closes the boot intern batch (string.vs) before its first form
+       (wasm/drop (string_intern_batch_close))
        (region_hold_reset))
 
      ;; eve_hold_mark() → this thread's hold-list depth: a unit's start (a top-level form, a task, a request) keeps it and
