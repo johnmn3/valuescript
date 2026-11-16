@@ -48,8 +48,10 @@
 # four units' records rewritten; the records check after reads "stale 0 · doubled 0".
 # core.vs / wasm/encode.vs / core_vars / kernel ports are census-asserted unchanged.
 # ── pair9v (valuescript port, 2026-11-15): pair9-delta-linux.sh re-laid for the johnmn3/valuescript layout.
-# The repo root IS the old vs/ dir, so the build clone carries a `vs -> .` symlink (git-excluded) and every
-# path the driver hands to git is prefixed with $VSP ("" here, "vs/" for atom.broker). BR = grok/1brc-fold-fix.
+# The repo root IS the old vs/ dir. The toolchain itself (mint-records, records.py, byform-link/land, ...) finds
+# its repo as <toolchain>/../.. and reads <that>/vs/..., so the clone must sit at a real path $W/tree/vs: $T is a
+# plain dir holding the clone (vs/) and `specs -> vs/specs`. Git runs in $GITD (= $V); every path handed to git is
+# prefixed with $VSP ("" here, "vs/" for atom.broker, where GITD = $T). BR = grok/1brc-fold-fix.
 # Everything else (ride order, pins, mint, SCAN re-encode, link, land, battery) is pair 9's, unchanged.
 set -uo pipefail
 # SNAPSHOT (box 2026-11-15): step 1 checks specs/fold-fix/pair7 out of FETCH_HEAD — over THIS script while bash is
@@ -108,8 +110,9 @@ step() { local name=$1 leash=$2; shift 2; local log="$D/logs/$name.log" s rc; s=
 
 # ── 0. the repro run's state must be the delta base ──────────────────────────
 T=$W/tree; V=$T/vs; K=$V/src/vs/kernel/wasm; P6=$T/specs/fold-fix/pair6
-[ -d "$T/.git" ] || die "no repro clone at $T (W=$W)"
-[ -n "$VSP" ] || [ "$(readlink "$T/vs")" = . ] || die "valuescript layout: $T/vs must be a symlink to . (setup-wvs.sh)"
+GITD=${PAIR7_GITD:-$V}
+[ -d "$GITD/.git" ] || die "no repro clone at $GITD (W=$W)"
+[ -d "$T/specs/fold-fix" ] || die "valuescript layout: $T/specs must reach the clone's specs (setup-wvs.sh)"
 [ -d "$W/records/vs.macros" ] || die "pair-6 records missing at $W/records"
 [ -d "$V/records" ] || die "pair-6 records not installed at tree/vs/records"
 for f in $PAIR_FILES; do [ -s "$W/link/land/$f" ] || die "pair-6 landed file missing: $W/link/land/$f"; done
@@ -117,11 +120,11 @@ for f in $PAIR_FILES; do [ -s "$W/link/land/$f" ] || die "pair-6 landed file mis
 free_k=$(df -k "$HOME" | tail -1 | awk '{print $4}'); [ "${free_k:-0}" -ge 10000000 ] || die "disk: ${free_k}K free in HOME < 10000000K (base-tree copy + records7 + link7)"
 for t in python3 node git wasmtime shasum; do command -v $t >/dev/null 2>&1 || die "toolchain: $t not on PATH"; done
 say "toolchain: python3 $(python3 --version 2>&1) - node $(node --version) - wasmtime $(wasmtime --version)"
-say "delta base: repro tree HEAD $(git -C "$T" rev-parse HEAD 2>/dev/null) (pair-6 sources, repro run's local commit)"
+say "delta base: repro tree HEAD $(git -C "$GITD" rev-parse HEAD 2>/dev/null) (pair-6 sources, repro run's local commit)"
 
 # ── 1. pull the pair7 staging from the branch ────────────────────────────────
-step git-fetch 600 git -C "$T" fetch origin "$BR"
-git -C "$T" checkout FETCH_HEAD -- specs/fold-fix/pair7 specs/fold-fix/pair9 || die "checkout specs/fold-fix/pair7 + pair9 from FETCH_HEAD failed"
+step git-fetch 600 git -C "$GITD" fetch origin "$BR"
+git -C "$GITD" checkout FETCH_HEAD -- specs/fold-fix/pair7 specs/fold-fix/pair9 || die "checkout specs/fold-fix/pair7 + pair9 from FETCH_HEAD failed"
 S7=$T/specs/fold-fix/pair7; S9=$T/specs/fold-fix/pair9
 for f in rowdefer/apply_rowdefer.py rowdefer/analyzer_rowdefer.vs rowdefer/row2_helpers.vs rowdefer/apply_frtest.py; do
   [ -f "$S9/$f" ] || die "pair9 staging incomplete: specs/fold-fix/pair9/$f missing"
@@ -139,7 +142,7 @@ for f in fragments/row/apply_row.py fragments/hints/apply_hints.py fragments/slu
          probes/probe_loopcall.vs probes/h4_hints.vs probes/m7_spell.vs pair7-ladder.sh; do
   [ -f "$S7/$f" ] || die "staging incomplete after pull: specs/fold-fix/pair7/$f missing"
 done
-say "staging pulled: specs/fold-fix/pair7 at FETCH_HEAD $(git -C "$T" rev-parse FETCH_HEAD)"
+say "staging pulled: specs/fold-fix/pair7 at FETCH_HEAD $(git -C "$GITD" rev-parse FETCH_HEAD)"
 
 # ── 2. tree must sit at pair-6 source state; install pair 6 as the lineage pair
 # A failed mint leaves the splices in the working tree. Put the committed
@@ -147,10 +150,10 @@ say "staging pulled: specs/fold-fix/pair7 at FETCH_HEAD $(git -C "$T" rev-parse 
 say "restoring pair-6 source pins before the splice"
 # the pins come from the repro run's own source commit (a previous pair-7 run's local commit sits on top of it and
 # carries SPLICED sources: restoring from the index then fails the drift check below — 7c, 13:58 ET)
-SRC_BASE=${PAIR7_SRC_BASE:-$(git -C "$T" log --format=%H --grep='^repro-pair6' -1)}
+SRC_BASE=${PAIR7_SRC_BASE:-$(git -C "$GITD" log --format=%H --grep='^repro-pair6' -1)}
 [ -n "$SRC_BASE" ] || die "no repro-pair6 source commit in $T"
 say "pin restore from source commit $SRC_BASE"
-git -C "$T" checkout "$SRC_BASE" -- \
+git -C "$GITD" checkout "$SRC_BASE" -- \
   ${VSP}src/vs/analyzer.vs ${VSP}src/vs/macros.vs ${VSP}src/vs/jit_wasm.vs ${VSP}src/vs/wasm/backend.vs \
   ${VSP}src/vs/core.vs ${VSP}src/vs/core_vars.vs ${VSP}src/vs/kernel/wasm/program_runtime.vs \
   ${VSP}scripts/vs-wasm-leg \
@@ -361,7 +364,7 @@ awk -F'\t' -v p="$GUARD_PRICE" '$1=="link"&&$2==p{l=1} $1=="land"&&$2==p{d=1} EN
 say "prices.tsv: link/land = ${GUARD_PRICE} (repriced by the repro run; guard stop = BYFORM_LEASH = ${BYFORM_LEASH})"
 
 # ── 6. source commit (pair-build2 st_commit recipe; binaries reset out) ──────
-cd "$T" || die "cd T"
+cd "$GITD" || die "cd GITD"
 git add -A -- ${VSP}src ${VSP}test ${VSP}scripts
 for f in $PAIR_FILES kernel.wasm runtime.wasm; do git reset -q -- "${VSP}src/vs/kernel/wasm/$f" 2>/dev/null; done
 if git diff --cached --quiet; then C=$(git rev-parse HEAD); else git -c user.name=pair7 -c user.email=pair7@local commit -q -m "pair7: pair6 sources + ROW/HINTS/SLURP/LITERAL/LOOPCALL/DEFECTS/D2SEMI/PSCRFIX/CTIME/SCAN/W12 splices (local, not pushed)" || die "git commit failed"; C=$(git rev-parse HEAD); fi
