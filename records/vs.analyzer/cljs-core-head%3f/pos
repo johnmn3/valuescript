@@ -10,7 +10,7 @@ vs-pos 1 relative
 774 2 3 8 3 53 vs.analyzer/cljs-core-alias?
 999 2 2 3 5 71 and
 1085 2 4 17 4 42
-1108 2 5 10 5 69 or
+1108 2 4 8 5 70
 1110 2 5 14 5 37 vs.analyzer/special-form-name?
 2214 2 5 10 5 69 or
 2303 2 5 49 5 66 vs.analyzer/lookup-macro

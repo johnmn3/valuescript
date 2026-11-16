@@ -1,17 +1,13 @@
 == fn
 vs-pos 1 relative
-341 2 -18 13 -18 69 vs.jit-wasm/w5-emit-as
-406 2 2 7 2 25 vs.jit-wasm/w2-str-lit?
-492 2 -30 13 -30 63 vs.jit-wasm/w5-emit-as
-508 2 -26 13 -26 49
-521 2 -30 13 -30 63 vs.jit-wasm/w5-emit-as
-727 2 2 7 2 25 vs.jit-wasm/w2-str-lit?
+341 2 2 7 2 25 vs.jit-wasm/w2-str-lit?
 811 2 2 3 4 35
 813 2 3 5 3 31 vs.jit-wasm/w1-emit-interned
 886 2 2 3 4 35
-887 2 -19 17 -19 27
-904 2 4 5 4 34 vs.jit-wasm/w5-emit-as
-1093 2 -27 11 -25 29 when
-1115 2 4 5 4 34 vs.jit-wasm/w5-emit-as
+887 2 -25 20 -25 27 vs.jit-wasm/w5-emit-as
+906 2 -31 17 -31 27
+1011 2 -25 20 -25 27 vs.jit-wasm/w5-emit-as
+1093 2 -27 17 -27 25
+1115 2 -25 20 -25 27 vs.jit-wasm/w5-emit-as
 1137 2 2 3 4 35
 1138 0 0 0 0 0

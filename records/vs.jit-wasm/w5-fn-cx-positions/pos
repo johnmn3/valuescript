@@ -10,8 +10,10 @@ vs-pos 1 relative
 1405 2 3 48 3 55
 1417 2 3 73 3 106
 1419 2 3 89 3 105 vs.jit-wasm/-vnth
-2212 2 -1 16 -1 25 vs.jit-wasm/-vempty
-2221 2 3 89 3 105 vs.jit-wasm/-vnth
+1658 2 -1 59 -1 91
+1662 2 3 89 3 105 vs.jit-wasm/-vnth
+2210 2 -1 27 -1 111
+2222 2 3 89 3 105 vs.jit-wasm/-vnth
 2367 2 3 73 3 106
 2374 2 3 60 3 107 vs.jit-wasm/w5-hold-mt?
 2574 2 3 56 3 123

@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-345 2 1 24 1 40 vs.jit-wasm/-acc-handle?
+345 2 -8 11 -8 38 vs.jit-wasm/-acc-handle?
 764 2 1 20 1 68
-766 2 1 41 1 56 vs.jit-wasm/-acc-conj
+766 2 -10 9 -10 80 vs.jit-wasm/-acc-conj
 1271 2 1 20 1 68
 1272 2 1 57 1 67
 1283 2 1 20 1 68

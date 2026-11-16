@@ -1,4 +1,4 @@
 == fn
 vs-pos 1 relative
-325 2 1 32 1 55
+325 2 -3 9 -3 25 vs.ir/defined?
 332 0 0 0 0 0

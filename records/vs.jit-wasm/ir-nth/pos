@@ -1,20 +1,34 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 18
-478 2 2 3 2 45
+410 2 -56 34 -56 53
+417 2 2 7 2 18
+436 2 -45 34 -45 53
+441 2 2 7 2 18
+478 2 -45 7 -45 24
 485 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-506 2 -1 9 -1 31 vs.jit-wasm/-ir-node-block?
-519 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-604 2 -3 7 -3 18
-616 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-640 2 -1 5 -1 66
-653 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-691 2 -1 9 -1 31 vs.jit-wasm/-ir-node-block?
-696 2 -1 32 -1 61 vs.jit-wasm/-ir-slab-get
-703 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-704 2 -3 3 -1 67
-716 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-913 2 -3 7 -3 18
-1099 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-1483 2 2 3 2 45
+496 2 -1 9 -1 31 vs.jit-wasm/-ir-node-block?
+579 2 -3 7 -3 18
+591 2 -45 7 -45 24
+603 2 -3 7 -3 18
+631 2 -1 9 -1 31 vs.jit-wasm/-ir-node-block?
+640 2 -55 28 -55 64
+655 2 -50 34 -50 53
+656 2 -1 9 -1 31 vs.jit-wasm/-ir-node-block?
+679 2 -50 7 -50 24
+704 2 -1 32 -1 61 vs.jit-wasm/-ir-slab-get
+709 2 -50 7 -50 24
+716 2 -1 5 -1 66
+721 2 -3 7 -3 18
+729 2 -50 25 -46 69
+731 2 -1 9 -1 31 vs.jit-wasm/-ir-node-block?
+833 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
+913 2 -56 7 -56 24
+1096 2 -49 28 -49 64 vs.jit-wasm/-u37-hash-i32-field
+1176 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
+1178 2 -42 7 -42 24
+1366 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
+1407 2 -54 34 -54 53
+1412 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
+1483 2 -45 7 -45 24
 1484 0 0 0 0 0

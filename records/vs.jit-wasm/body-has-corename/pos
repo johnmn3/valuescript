@@ -1,8 +1,4 @@
 == fn
 vs-pos 1 relative
-321 2 -28 37 -28 54
-325 2 -24 25 -24 63
-339 2 1 32 1 50 vs.jit-wasm/w8-body
-343 2 -25 33 -25 45 vs.jit-wasm/-ir-args
-347 2 1 32 1 50 vs.jit-wasm/w8-body
+325 2 1 32 1 50 vs.jit-wasm/w8-body
 354 0 0 0 0 0

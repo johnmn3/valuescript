@@ -2,13 +2,11 @@
 vs-pos 1 relative
 391 2 2 8 2 28
 410 2 2 3 2 95 and
-496 2 2 55 2 86
+496 2 -46 3 -43 90 vs.analyzer/form-slice
 505 2 2 34 2 93
-512 2 -38 72 -38 93
-515 2 2 29 2 94
-520 2 -36 72 -36 147 vs.analyzer/accumulator-1
-524 2 -46 3 -43 90 vs.analyzer/form-slice
-531 2 -36 72 -36 147 vs.analyzer/accumulator-1
-533 2 2 29 2 94
+512 2 -46 3 -43 90 vs.analyzer/accumulator-1
+520 2 -45 8 -43 89
+590 2 -46 3 -43 90 vs.analyzer/accumulator-1
+591 2 2 29 2 94
 593 2 2 3 2 95 and
 597 0 0 0 0 0

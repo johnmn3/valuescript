@@ -9,10 +9,10 @@ vs-pos 1 relative
 980 2 6 11 10 27
 982 2 8 17 10 26
 997 2 8 48 8 80 vs.wasm.backend/d-w6k-emit-lo-eq
-1484 2 -6 28 -6 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+1484 2 9 51 9 117
 1489 2 9 91 9 116 vs.wasm.backend/unbox-f64-inline-form
-1519 2 -6 28 -6 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
-1526 2 9 37 9 118
+1519 2 9 51 9 117
+1526 2 -2 37 -2 118
 1533 2 9 23 9 119 vs.wasm.backend/call-fi
 1557 2 8 17 10 26
 1568 2 6 11 10 27
