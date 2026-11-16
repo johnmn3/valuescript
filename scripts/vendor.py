@@ -17,10 +17,10 @@ bumping the pins below is how VS takes them.
 import base64, hashlib, json, os, subprocess, sys
 
 MACHINERY_REPO = "johnmn3/cohost.cljc"
-MACHINERY_REF = "e0527f085e06b590c41d0bbb0633167427ad0bd6"  # cohost lane-m/vendoring-auto tip (locator only)
+MACHINERY_REF = "936144556e04e9b1b025420e764d0fafd37ef141"  # cohost lane-m/vendoring-auto tip (locator only)
 FILES = {  # tools/<name> in the cohost repo -> pinned git blob sha
     "vendoring.py": "90d749de2b421c292a84b1632b30ff596e5d42a4",
-    "revendor.py": "b0c893a2d97eaa07a31d908d7759c05cdc5da4ff",
+    "revendor.py": "e2092fa7d3af679e30140ebf9635223b7e739717",
 }
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
