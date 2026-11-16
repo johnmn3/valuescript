@@ -1,0 +1,100 @@
+# The mesh host's own cost
+
+A mesh run's wall clock starts before the program does. On pair 9 the ledger put the host at 61 ms of a 221 ms
+m5/4w run (`../PROGRESS.md`, 8:05 PM ET entry: python boot 11, `import wasmtime` and config 18, `Module()` from the
+cache 21, instantiate and spawn 4, plus ~15 after `_start`). This directory is that cost taken apart, cut, and
+measured again. Branch `claude/1brc-fixed-costs-4xc6x4`, cut from `grok/1brc-fold-fix` at `ebad5194`.
+
+Nothing here touches the pair: the host is tooling, and every figure below is on programs the pair already built.
+
+## What was cut
+
+Measured 2026-11-15 on an idle 4-core box (load1 under 1), Python 3.13.18, wasmtime 45.0.0 (the wheel) and 45.0.1 (the
+c-api tarball), best of 12 unless a table says otherwise.
+
+| step | before | after | how |
+|---|---|---|---|
+| the engine's Python layer | `import wasmtime` 41 ms | 6.7 ms | `term/hosts/wasmtime/vs_wt.py` binds the wheel's own library directly: `import ctypes` 5.2 ms, the load 1.5 ms, the ~45 calls the host makes |
+| the compiled module | `Module()` through the compile cache, 15–21 ms | 0.8 ms | the module's compiled form mapped from a file the host keeps (`load_module`, `aot_path`) |
+| five instances | 5–9 ms, made by five threads at once | 2 ms | made and stamped one after another by main's thread, from one linker |
+| the sidecar | `import json` 8 ms | under 0.1 ms | `parse_sidecar` reads the flat object transform.py writes |
+| the host's own bytecode | 3.6 ms, compiled from source every run | 0.3 ms | the body is a module (`vs_mesh_host.py`); `vs-mesh` only starts it |
+| `threading` | 3.8 ms | 0 | plain locks |
+| `site` | 3.6 ms | 0 with `python3 -S` | the host finds the library without it |
+| the interpreter itself | 8 ms | 2 ms | `term/hosts/c/vs-mesh`: the same host in C, over the prebuilt libwasmtime, as `vs-embed` already is |
+
+The five-thread row is the one that is not obvious. Each instance costs 0.2–0.5 ms made alone. Made by five threads at
+once, each took 1.3–1.9 ms and its five id calls another 3.3–4.0 ms: every short call into the engine releases
+Python's lock, and with five threads doing sixty such calls each, every one of them waits for a turn to take it back.
+
+Two things looked like cost and were not:
+
+- **Teardown.** The host's own exit, from `_start` returning to the process ending, is 0.4–0.6 ms plus about 1.5 ms of
+  the kernel unmapping. The ledger's "~15 ms after `_start`" is mostly the ladder's clock: `pair7-ladder.sh` reads the
+  time with `python3 -c 'import time; print(time.time())'`, and the second read's interpreter start (8–12 ms) lands
+  inside every row, cfast's included. `ab.py` here times with one clock in one process.
+- **Thread spawn.** Four 128 MiB-stack threads are 0.3 ms.
+
+One was a dead end: the stock `wasmtime` CLI can run threads by itself (`-S threads`), which would need no host at
+all, but 45.0.1 prints that the flag "will be a hard error in Wasmtime 47.0.0". Not built on.
+
+## The result
+
+`ab.py`, whole runs launch to exit, the ladder's environment, hosts taking turns, a run counted only when it exits 0
+with the answer's hash equal to cfast's. Programs compiled by pair 8 (this box has no pair 9 or 10).
+`ab-python-host-2026-11-15.txt` and `ab-four-hosts-2026-11-15.txt` are the logs.
+
+| row | old host | Python host | Python host, `-S` | C host | cfast |
+|---|---|---|---|---|---|
+| hello 1w | 112.7 ms | 54.7 | 53.9 | **36.7** |  |
+| hello 4w | 115.4 ms | 57.9 | 53.5 | **38.7** |  |
+| vanilla v500k 1w | 250.7 ms | 177.3 | 178.4 | **157.8** | 11.6 |
+| vanilla v500k 4w | 234.2 ms | 167.9 | 156.6 | **148.5** | 10.8 |
+| vanilla m5 1w | 537.8 ms | 481.4 | 438.1 | **434.0** | 93.4 |
+| vanilla m5 4w | 344.6 ms | 250.4 | 258.1 | **260.9** | 32.3 |
+
+Best of 11, in ms. Against the old host the C host is 76–104 ms less on every row and the Python host 56–94. On
+m5 at 4 workers the two new hosts read the same (250–261): that row's own spread on this box (4 cores, about 2.4 of
+them real) is wider than the 15 ms between them, which the hello rows show cleanly.
+
+`VS_MESH_TIMES=1` prints where a run's host time went, on either host. A hello at 4 workers on the C host:
+
+```
+vs-mesh: times native workers=4 from=2.0 bind=0.0 engine=0.2 module[aot]=0.8 inst=1.0 run=37.4 end=0.4
+```
+
+`from` is the launcher's clock to `main` (given as `VS_MESH_T0=$EPOCHREALTIME`), `run` is `vs_thread_init` and
+`_start`. Four milliseconds of host, and 33–37 of a program that prints one line: what is left is the program's own
+start, which is the pair's.
+
+## How to use it
+
+Nothing changes for a caller: `python3 term/hosts/wasmtime/vs-mesh <module> --workers N -- args` is the same command,
+with the same exit codes and crash lines. The first run of a module that has sat for two seconds compiles it and keeps
+the compiled form under `~/.cache/vs-mesh/`; later runs map it.
+
+- `VS_MESH_DIRECT=0` — the `wasmtime` package's own layer instead of the direct binding (also what runs when the
+  installed library is not the pinned 45.0.0, and off Linux unless `VS_MESH_DIRECT=1`).
+- `VS_MESH_NO_AOT=1` — compile through the engine's cache every run, as before.
+- `python3 -S` — 3.6 ms less.
+- The C host: `term/hosts/c/build` once (cc and the c-api tarball it fetches and checks; no Rust), then
+  `term/hosts/c/vs-mesh <module> --workers N -- args`.
+
+## What holds it
+
+`test-hosts/wasmtime/mesh_host_test.py`: the host's contract on hand-written modules — twelve ways a run ends or is
+handed its ids, argv and stdout, a missing sidecar, a file that is no module, and the kept compiled form (not kept
+while young, kept once settled, reused, never used for a module rewritten under the same path, replaced, off). It runs
+every case on the direct binding, the package path and the C host. PASS on all three here; the host before this work
+passes the same protocol cases.
+
+## The kept compiled form
+
+A compiled module is native code, so the file is one the host wrote itself, in the user's cache directory, never one
+found beside the module. Its name is `<who>-<stamp>.cwasm`: `<who>` hashes the module's path, the engine and the
+settings that change code (so the two hosts, on two engine versions, never read or evict each other's); `<stamp>`
+hashes device, inode, size, mtime and ctime in nanoseconds. That stamp is what git's index trusts for "unchanged", and
+it has git's blind spot — two writes inside one timestamp tick carry one stamp — so, like git, the host does not trust
+it for a file written a moment ago: a module younger than two seconds is compiled through the engine's own cache and
+not kept. Keeping a form removes this module's forms of earlier stamps, a killed run's partial file, and any form
+nobody has read for thirty days.

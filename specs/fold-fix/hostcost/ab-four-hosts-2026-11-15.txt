@@ -1,0 +1,31 @@
+ab.py 2026-11-15 22:53:02 EST reps=11 load1=0.11 python=3.13.18
+hello    -          1w  old     best   112.7 ms  median   123.7 ms  good 11/11
+hello    -          1w  new     best    54.7 ms  median    60.5 ms  good 11/11
+hello    -          1w  new -S  best    53.9 ms  median    57.8 ms  good 11/11
+hello    -          1w  native  best    36.7 ms  median    42.8 ms  good 11/11
+hello    -          4w  old     best   115.4 ms  median   125.9 ms  good 11/11
+hello    -          4w  new     best    57.9 ms  median    66.6 ms  good 11/11
+hello    -          4w  new -S  best    53.5 ms  median    60.8 ms  good 11/11
+hello    -          4w  native  best    38.7 ms  median    44.1 ms  good 11/11
+vanls    v500k.txt  1w  cfast   best    11.6 ms  median    12.3 ms    23.3 ns/row  hash b8bc86228a959bc4
+vanls    v500k.txt  1w  old     best   250.7 ms  median   265.6 ms   501.4 ns/row  good 11/11
+vanls    v500k.txt  1w  new     best   177.3 ms  median   198.0 ms   354.6 ns/row  good 11/11
+vanls    v500k.txt  1w  new -S  best   178.4 ms  median   196.4 ms   356.9 ns/row  good 11/11
+vanls    v500k.txt  1w  native  best   157.8 ms  median   177.0 ms   315.6 ns/row  good 11/11
+vanls    v500k.txt  4w  cfast   best    10.8 ms  median    11.7 ms    21.7 ns/row  hash b8bc86228a959bc4
+vanls    v500k.txt  4w  old     best   234.2 ms  median   250.9 ms   468.4 ns/row  good 11/11
+vanls    v500k.txt  4w  new     best   167.9 ms  median   174.2 ms   335.8 ns/row  good 11/11
+vanls    v500k.txt  4w  new -S  best   156.6 ms  median   189.3 ms   313.3 ns/row  good 11/11
+vanls    v500k.txt  4w  native  best   148.5 ms  median   161.2 ms   297.0 ns/row  good 11/11
+vanls    m5.txt     1w  cfast   best    93.4 ms  median   102.1 ms    18.7 ns/row  hash e1037b4a65aad44a
+vanls    m5.txt     1w  old     best   537.8 ms  median   563.3 ms   107.6 ns/row  good 11/11
+vanls    m5.txt     1w  new     best   481.4 ms  median   512.6 ms    96.3 ns/row  good 11/11
+vanls    m5.txt     1w  new -S  best   438.1 ms  median   477.5 ms    87.6 ns/row  good 11/11
+vanls    m5.txt     1w  native  best   434.0 ms  median   462.2 ms    86.8 ns/row  good 11/11
+vanls    m5.txt     4w  cfast   best    32.3 ms  median    40.3 ms     6.5 ns/row  hash e1037b4a65aad44a
+vanls    m5.txt     4w  old     best   344.6 ms  median   390.1 ms    68.9 ns/row  good 11/11
+vanls    m5.txt     4w  new     best   250.4 ms  median   305.2 ms    50.1 ns/row  good 11/11
+vanls    m5.txt     4w  new -S  best   258.1 ms  median   288.4 ms    51.6 ns/row  good 11/11
+vanls    m5.txt     4w  native  best   260.9 ms  median   288.1 ms    52.2 ns/row  good 11/11
+done load1=1.46
+exit=0

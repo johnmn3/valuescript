@@ -9,6 +9,8 @@ on all of them alike. The wall clock is taken around the whole process, launch t
 environment (PATH and HOME). A run counts only when it exits 0 and its answer's hash equals cfast's for that input
 (hello: prints its line). One line per row and host: best and median, in ms and in ns/row.
 
+AB_NATIVE=<term/hosts/c/vs-mesh> adds the C host as a fourth.
+
 rows (default all): a comma list of tag:input:workers, input `-` for a program that takes none, e.g.
 `hello:-:4,van9v:m5.txt:1`. A van* tag is given the ladder's arguments (<input> 250000 phases), a bs* tag
 bench_stream's (<input> <workers> 8388608 phases).
@@ -26,6 +28,8 @@ reps = int(sys.argv[4]) if len(sys.argv) > 4 else 11
 rows = sys.argv[5] if len(sys.argv) > 5 else "hello:-:1,hello:-:4,vanls:v500k.txt:1,vanls:v500k.txt:4,vanls:m5.txt:1,vanls:m5.txt:4"
 ENV = {"PATH": os.environ["PATH"], "HOME": os.environ.get("HOME", "/")}
 HOSTS = [("old", ["python3", old]), ("new", ["python3", new]), ("new -S", ["python3", "-S", new])]
+if os.environ.get("AB_NATIVE"):
+    HOSTS.append(("native", [os.environ["AB_NATIVE"]]))
 
 
 def answer(out):

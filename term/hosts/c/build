@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# build — compile vs-embed against the PREBUILT libwasmtime of wasmtime 45.0.1 (the c-api release tarball; no Rust build).
-#   vs/term/hosts/c/build [<c-api dir>]     -> vs/term/hosts/c/vs-embed (gitignored)
+# build — compile vs-embed and vs-mesh against the PREBUILT libwasmtime of wasmtime 45.0.1 (the c-api release tarball;
+# no Rust build).
+#   vs/term/hosts/c/build [<c-api dir>]     -> vs/term/hosts/c/vs-embed, vs/term/hosts/c/vs-mesh (gitignored)
 # The c-api dir defaults to $WASMTIME_C_API, then ~/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api, which this
 # script fills from the release once (sha256 below, measured 2026-10-30).
 set -euo pipefail
@@ -19,4 +20,6 @@ if [ ! -f "$API/lib/libwasmtime.a" ]; then
 fi
 cc -O2 -Wall -Wextra -Wno-unused-parameter -I"$API/include" -o "$HERE/vs-embed" "$HERE/vs-embed.c" "$HERE/bench.c" \
   "$API/lib/libwasmtime.a" -lpthread -ldl -lm
-echo "built $HERE/vs-embed against $API ($(sha256sum "$API/lib/libwasmtime.a" | cut -c1-16) libwasmtime.a)"
+cc -O2 -Wall -Wextra -Wno-unused-parameter -I"$API/include" -o "$HERE/vs-mesh" "$HERE/vs-mesh.c" \
+  "$API/lib/libwasmtime.a" -lpthread -ldl -lm
+echo "built $HERE/vs-embed and $HERE/vs-mesh against $API ($(sha256sum "$API/lib/libwasmtime.a" | cut -c1-16) libwasmtime.a)"

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """mesh_host_test.py — vs-mesh's own contract, on modules small enough to read.
 
-    python3 test-hosts/wasmtime/mesh_host_test.py [--host <vs-mesh>] [--only <case>]
+    python3 test-hosts/wasmtime/mesh_host_test.py [--host <vs-mesh>] [--native <vs-mesh>] [--only <case>]
 
 A mesh run can end six ways (main returns, main leaves through proc_exit, main traps, a worker traps, a worker leaves
 through proc_exit, a worker answers a non-zero status), and the host owes each its exit code and, for the failures,
 its `vs-mesh: crash:` line. It also owes the program its argv and stdout, every worker its thread ids (the transform's
 setter and the sidecar's, `--no-alloc-id` holding back the allocator's alone), and `vs_thread_init` the worker count.
 Each case here is one hand-written module that exports the five names the protocol calls (wasm-threads/transform.py
-writes the real ones) and checks one of those from the inside. Every case runs on both of the host's engine paths:
-vs_wt's direct binding and the `wasmtime` package's own layer (VS_MESH_DIRECT=0).
+writes the real ones) and checks one of those from the inside. Every case runs on both of the host's engine paths
+(vs_wt's direct binding, and the `wasmtime` package's own layer, VS_MESH_DIRECT=0) and on the C host, term/hosts/c/
+vs-mesh, when it has been built (term/hosts/c/build) or `--native` names one.
 
 The last cases are the kept compiled form (vs_mesh_host.load_module): not kept for a module written a moment ago,
 kept once it has settled, used on the next run, and never used for a module that changed under the same path.
@@ -26,6 +27,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOST = os.path.join(HERE, "..", "..", "term", "hosts", "wasmtime", "vs-mesh")
+NATIVE = os.path.join(HERE, "..", "..", "term", "hosts", "c", "vs-mesh")
 TCB = 65536
 
 MODULE = """(module
@@ -130,25 +132,32 @@ def build(d, name, main, worker):
     return wasm
 
 
-def run(host, wasm, args, env, direct):
-    e = dict(env)
-    if not direct:
-        e["VS_MESH_DIRECT"] = "0"
-    return subprocess.run([sys.executable, host, wasm] + args, env=e, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                          timeout=60)
+def run(how, wasm, args, env):
+    """how: (its name, the command before the module, what it adds to the environment)"""
+    return subprocess.run(how[1] + [wasm] + args, env=dict(env, **how[2]), stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, timeout=60)
 
 
 def main():
-    host, only = HOST, None
+    host, native, only = HOST, NATIVE, None
     argv = sys.argv[1:]
     while argv:
         a = argv.pop(0)
         if a == "--host":
             host = argv.pop(0)
+        elif a == "--native":
+            native = argv.pop(0)
         elif a == "--only":
             only = argv.pop(0)
         else:
             sys.exit(__doc__)
+    direct = ("direct", [sys.executable, host], {})
+    package = ("package", [sys.executable, host], {"VS_MESH_DIRECT": "0"})
+    hosts = [direct, package]
+    if os.access(native, os.X_OK):
+        hosts.append(("native", [native], {}))
+    else:
+        print(f"note: no C host at {native} (term/hosts/c/build makes it); its cases are not run")
     if not shutil.which("wat2wasm"):
         sys.exit("mesh_host_test: wat2wasm (wabt) is not on the PATH")
     d = tempfile.mkdtemp(prefix="mesh-host-test.")
@@ -166,57 +175,62 @@ def main():
             if only and name != only:
                 continue
             wasm = build(d, name, body, worker)
-            for direct in (True, False):
-                p = run(host, wasm, args, env, direct)
+            for how in hosts:
+                p = run(how, wasm, args, env)
                 err = p.stderr.decode("utf-8", "replace")
                 ok = p.returncode == rc and p.stdout == out and (line is None or line in err) \
                     and (line is not None or "crash" not in err)
-                report(ok, name, "direct" if direct else "package",
+                report(ok, name, how[0],
                        f"rc {p.returncode}" + ("" if ok else f" (want {rc}) stdout {p.stdout!r} stderr {err[-300:]!r}"))
 
         if not only or only == "sidecar":
             wasm = build(d, "nosidecar", "(call $check (i32.const 1))", "")
             os.unlink(wasm + ".tcb.json")
-            for direct in (True, False):
-                p = run(host, wasm, ["--workers", "2"], env, direct)
+            for how in hosts:
+                p = run(how, wasm, ["--workers", "2"], env)
                 ok = p.returncode == 1 and b"vs-mesh: crash: missing TCB sidecar" in p.stderr
-                report(ok, "sidecar", "direct" if direct else "package", f"rc {p.returncode}")
+                report(ok, "sidecar", how[0], f"rc {p.returncode}")
 
         if not only or only == "not-wasm":
             wasm = build(d, "notwasm", "(call $check (i32.const 1))", "")
             with open(wasm, "wb") as f:
                 f.write(b"this is not a module")
-            for direct in (True, False):
-                p = run(host, wasm, ["--workers", "2"], env, direct)
+            for how in hosts:
+                p = run(how, wasm, ["--workers", "2"], env)
                 ok = p.returncode == 1 and b"vs-mesh: crash: cannot compile" in p.stderr
-                report(ok, "not-wasm", "direct" if direct else "package", f"rc {p.returncode}")
+                report(ok, "not-wasm", how[0], f"rc {p.returncode}")
 
-        if not only or only == "kept":
-            # the kept compiled form: one module path, first exiting 11, then rewritten to exit 12
+        for how in [h for h in hosts if h[0] != "package"] if not only or only == "kept" else []:
+            # the kept compiled form: one module path, first exiting 11, then rewritten to exit 12. Each engine keeps
+            # its own form of a module, so each host's run of these starts from an empty directory.
             shutil.rmtree(kept, ignore_errors=True)
             tenv = dict(env, VS_MESH_TIMES="1")
+            tag = "kept/" + how[0]
+
+            def count():
+                return len(os.listdir(kept)) if os.path.isdir(kept) else 0
+
             wasm = build(d, "kept", "(call $exit (i32.const 11))", "")
-            p = run(host, wasm, ["--workers", "2"], tenv, True)
-            n = len(os.listdir(kept)) if os.path.isdir(kept) else 0
-            report(p.returncode == 11 and n == 0, "kept", "young", f"rc {p.returncode}, {n} kept (want 0: just written)")
+            p = run(how, wasm, ["--workers", "2"], tenv)
+            report(p.returncode == 11 and count() == 0, tag, "young",
+                   f"rc {p.returncode}, {count()} kept (want 0: just written)")
             time.sleep(2.2)
-            p = run(host, wasm, ["--workers", "2"], tenv, True)
-            n = len(os.listdir(kept)) if os.path.isdir(kept) else 0
-            report(p.returncode == 11 and n == 1 and b"module[compiled]" in p.stderr, "kept", "settled",
-                   f"rc {p.returncode}, {n} kept (want 1, compiled this run)")
-            p = run(host, wasm, ["--workers", "2"], tenv, True)
-            report(p.returncode == 11 and b"module[aot]" in p.stderr, "kept", "reused", f"rc {p.returncode}")
-            p = run(host, wasm, ["--workers", "2"], tenv, False)
-            report(p.returncode == 11 and b"module[aot]" in p.stderr, "kept", "package", f"rc {p.returncode}")
+            p = run(how, wasm, ["--workers", "2"], tenv)
+            report(p.returncode == 11 and count() == 1 and b"module[compiled]" in p.stderr, tag, "settled",
+                   f"rc {p.returncode}, {count()} kept (want 1, compiled this run)")
+            p = run(how, wasm, ["--workers", "2"], tenv)
+            report(p.returncode == 11 and b"module[aot]" in p.stderr, tag, "reused", f"rc {p.returncode}")
+            if how[0] == "direct":
+                p = run(package, wasm, ["--workers", "2"], tenv)
+                report(p.returncode == 11 and b"module[aot]" in p.stderr, tag, "package", f"rc {p.returncode}")
             build(d, "kept", "(call $exit (i32.const 12))", "")
-            p = run(host, wasm, ["--workers", "2"], tenv, True)
-            report(p.returncode == 12, "kept", "rewritten", f"rc {p.returncode} (want 12: the module changed)")
+            p = run(how, wasm, ["--workers", "2"], tenv)
+            report(p.returncode == 12, tag, "rewritten", f"rc {p.returncode} (want 12: the module changed)")
             time.sleep(2.2)
-            p = run(host, wasm, ["--workers", "2"], tenv, True)
-            n = len(os.listdir(kept)) if os.path.isdir(kept) else 0
-            report(p.returncode == 12 and n == 1, "kept", "replaced", f"rc {p.returncode}, {n} kept (want 1)")
-            p = run(host, wasm, ["--workers", "2"], dict(tenv, VS_MESH_NO_AOT="1"), True)
-            report(p.returncode == 12 and b"module[compiled]" in p.stderr, "kept", "off", f"rc {p.returncode}")
+            p = run(how, wasm, ["--workers", "2"], tenv)
+            report(p.returncode == 12 and count() == 1, tag, "replaced", f"rc {p.returncode}, {count()} kept (want 1)")
+            p = run(how, wasm, ["--workers", "2"], dict(tenv, VS_MESH_NO_AOT="1"))
+            report(p.returncode == 12 and b"module[compiled]" in p.stderr, tag, "off", f"rc {p.returncode}")
     finally:
         shutil.rmtree(d, ignore_errors=True)
     print(f"mesh_host_test: {'PASS' if not failed else f'{failed} FAILED'}")
