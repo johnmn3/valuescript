@@ -17412,17 +17412,21 @@
       (if (= (file-range-size range) 0)
         (prog-h-fold-reduce reducef seed (prog--vector--1 ""))
         seed)
-      (let [fd (fr-open-stamped range)]
-        (try
-          (let [path (rt-struct-get range 0)
-                text (wasi/path-read path)
-                _ (if (rt-num? text) (fr-throw! path (rt-struct-get range 1) (rt-nil) (rt-nil) (rt-nil)) (rt-nil))
-                avail (rt-strlen text)
-                _ (if (< avail (+ off len)) (fr-throw! path (rt-struct-get range 1) (rt-nil) off (prog--max--2 0 (- avail off))) (rt-nil))
-                lines (rt-cs-split (bw-view text off (+ off len)) "\n" 1)]
-            (fr-restamp! range fd)
-            (prog-h-fold-reduce reducef seed lines))
-          (finally (wasi/close fd)))))))
+      ;; FRFOLD (box 2026-11-15): the bracket answers the slice's lines (its try closes over range off len fd);
+      ;; the fold runs after the finally. With reducef and seed inside, the try's closure had 7 slots and its
+      ;; environment went through vs-vector -> eve-vector-raw (unbound in a program): file_range's RUN-TRIP.
+      (let [fd (fr-open-stamped range)
+            lines (try
+                    (let [path (rt-struct-get range 0)
+                          text (wasi/path-read path)
+                          _ (if (rt-num? text) (fr-throw! path (rt-struct-get range 1) (rt-nil) (rt-nil) (rt-nil)) (rt-nil))
+                          avail (rt-strlen text)
+                          _ (if (< avail (+ off len)) (fr-throw! path (rt-struct-get range 1) (rt-nil) off (prog--max--2 0 (- avail off))) (rt-nil))
+                          ls (rt-cs-split (bw-view text off (+ off len)) "\n" 1)]
+                      (fr-restamp! range fd)
+                      ls)
+                    (finally (wasi/close fd)))]
+        (prog-h-fold-reduce reducef seed lines)))))
 ;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
 ;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
 ;; string wasi/path-read answers, with file-bytes' error contract
