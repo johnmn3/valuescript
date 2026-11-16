@@ -31,9 +31,9 @@ public class Coverage {
     Map<String, List<String>> refs = new HashMap<>();
     for (String n : seed) {
       LinkedHashSet<String> r = new LinkedHashSet<>();
-      new clojure.asm.ClassReader(cls.get(n)).accept(new clojure.asm.ClassVisitor(clojure.asm.Opcodes.ASM9) {
+      new clojure.asm.ClassReader(cls.get(n)).accept(new clojure.asm.ClassVisitor(clojure.asm.Opcodes.ASM5) {
         public clojure.asm.MethodVisitor visitMethod(int acc, String mn, String md, String sig, String[] ex) {
-          return new clojure.asm.MethodVisitor(clojure.asm.Opcodes.ASM9) {
+          return new clojure.asm.MethodVisitor(clojure.asm.Opcodes.ASM5) {
             public void visitMethodInsn(int op, String o, String name, String desc, boolean itf) { if (cls.containsKey(o) && !o.equals(n)) r.add(o); }
             public void visitFieldInsn(int op, String o, String name, String desc) { if (cls.containsKey(o) && !o.equals(n)) r.add(o); }
             public void visitTypeInsn(int op, String t) { if (cls.containsKey(t) && !t.equals(n)) r.add(t); }
