@@ -1,8 +1,20 @@
 vs-record 1
 name vs.core/prog--concat--2
 source src/vs/core.vs
-span sha256:9f12afc0b4945d092ff5bae82d570885df3715a4303fb1d352bc35821db146d8 48
-module fn fn.wasm sha256:1034a750d3aefac7d733f7441ee8e308ab87f6f2e0750db0e60d2fad2df83235 354 kind=1
-leaf fn 0 "vs.core/prog-h-lzcat2"
-layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+span sha256:7f51be811e635222ea9ebbe3dd96542e4f0fc64fe62b0b479ffee120f02f7a0b 133
+module fn fn.wasm sha256:99171679634b497fd696b2605a954933136e6e201f6d86516620d84ea6d1220d 1502 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/rt-sorted?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/-c2-get3"
+leaf fn 5 "vs.thread/AsyncIterable"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/prog--seq"
+leaf fn 8 "vs.core/prog-h-aiter-seq"
+leaf fn 9 "vs.core/prog-h-concat-async-wasm"
+leaf fn 10 "vs.core/prog-h-lzcat2"
+inline vs.core/async-iter-source
+inline vs.core/prog-h-concat-async?
+layout value
+minter 2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a cutoff=f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

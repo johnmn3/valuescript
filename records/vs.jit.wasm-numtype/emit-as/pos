@@ -2,4 +2,9 @@
 vs-pos 1 relative
 327 2 2 18 2 41
 340 2 2 3 4 12
+342 2 -4 5 -4 50 and
+361 2 -45 9 -45 53 vs.jit.wasm-numtype/args-all-pred?
+432 2 -4 5 -4 50 and
+466 2 -39 9 -39 53
+473 2 -4 5 -4 50 and
 651 0 0 0 0 0

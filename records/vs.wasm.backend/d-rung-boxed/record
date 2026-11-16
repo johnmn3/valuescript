@@ -1,0 +1,13 @@
+vs-record 1
+name vs.wasm.backend/d-rung-boxed
+source src/vs/wasm/backend.vs
+span sha256:680674ffa17c26c3a2223f569c9d37c4fd1fef414b9219e17f218eff3cfc5776 320
+module fn fn.wasm sha256:89486b577edcdaa495f760888fa4a942829168b6835be894bd3d40717f43450e 531 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "vs.wasm.backend/d-emit-rung"
+leaf fn 2 "vs.wasm.backend/d-box-rung"
+leaf fn 3 "vs.wasm.backend/host-type"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.compiler-utils/pair"
+layout none
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

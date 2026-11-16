@@ -1,0 +1,13 @@
++
+<
+=
+deref
+form-count
+form-nth
+nil?
+reset!
+vs.analyzer/f6-fwd-verdicts
+vs.analyzer/make-list
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.macros/defn-core

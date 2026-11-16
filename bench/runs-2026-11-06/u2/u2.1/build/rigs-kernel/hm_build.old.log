@@ -1,0 +1,5 @@
+RESULT build_413 NOT-YET kernel.wasm does not export `hm_build_entries` (hamt.vs has no hm_build_entries; PLAN.md §3 Unit 2 table: hamt.vs)
+RESULT build_10000 NOT-YET kernel.wasm does not export `hm_build_entries` (hamt.vs has no hm_build_entries; PLAN.md §3 Unit 2 table: hamt.vs)
+CONTROL canonical-413 generic chain: hm_check_canonical=0 count=413 unreadable=None sha=c85799fed0e8492a
+CONTROL canonical-10000 generic chain: hm_check_canonical=0 count=10000 unreadable=None sha=b4448a23083c2b26
+RESULT canonical NOT-YET no `hm_build_entries` export, so no built result to check (control over the generic chain printed above)

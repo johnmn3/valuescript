@@ -1,4 +1,5 @@
 =
+js/kr.runtime_deref
 quot
 vs.core/-c2-get3
 vs.core/prog-h-child-cache
@@ -6,7 +7,6 @@ vs.core/prog-h-child-ref
 vs.core/prog-h-kstat-bytes
 vs.core/prog-h-nonzero32?
 vs.core/prog-h-place-swap!
-vs.core/rt-atom-peek
 vs.core/rt-child-image
 vs.core/rt-extcid-sha-off
 vs.core/rt-kstat-at

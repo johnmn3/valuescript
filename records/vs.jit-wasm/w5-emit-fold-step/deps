@@ -5,6 +5,7 @@ vs.jit-wasm/w5-emit-rung
 vs.jit-wasm/w5-mul-k
 vs.jit-wasm/w5-mul-k-side
 vs.jit-wasm/w5-op
+vs.jit-wasm/w5-range-safe?
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

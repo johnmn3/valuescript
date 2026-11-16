@@ -1,14 +1,15 @@
 == fn
 vs-pos 1 relative
-376 2 -32 32 -32 77
-380 2 -37 22 -37 60 vs.analyzer/wit-match
-463 2 -44 47 -44 56
-475 2 -37 22 -37 60 vs.analyzer/wit-match
-500 2 -38 11 -38 45 vs.analyzer/wit-at?
-505 2 -37 22 -37 60 vs.analyzer/wit-match
-517 2 2 11 2 32 vs.analyzer/accumulator-count
+380 2 2 11 2 32 vs.analyzer/accumulator-count
+394 2 -43 22 -43 39 vs.analyzer/wit-parse-pos
+401 2 2 11 2 32 vs.analyzer/accumulator-count
+534 2 -44 47 -44 56
+543 2 -32 32 -32 77
+561 2 -38 11 -38 45 vs.analyzer/wit-at?
+566 2 -32 32 -32 77
+607 2 2 11 2 32 vs.analyzer/accumulator-count
 609 2 2 3 6 15
-611 2 3 5 6 14
+611 2 -39 22 -39 53 vs.analyzer/wit-match
 616 2 3 20 3 38
 623 2 3 5 6 14
 644 2 4 11 4 18
@@ -17,16 +18,8 @@ vs-pos 1 relative
 658 2 5 24 5 66
 660 2 5 47 5 65
 662 2 5 50 5 64
-696 2 -39 22 -39 53 vs.analyzer/wit-match
-698 2 -42 11 -42 43 vs.analyzer/wit-at?
-707 2 -39 22 -39 53 vs.analyzer/wit-match
-708 2 5 50 5 64
-730 2 -33 21 -33 41 vs.analyzer/wit-token
-734 2 5 50 5 64
 743 2 5 47 5 65
 745 2 5 24 5 66
 752 2 4 7 6 13
-772 2 -36 22 -36 58
-774 2 4 7 6 13
 786 2 3 5 6 14
 787 0 0 0 0 0

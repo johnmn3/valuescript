@@ -1,0 +1,6 @@
+ANSWER 1 compile-us=33005 load-us=3883 -
+ANSWER 2 compile-us=56969 load-us=1928 E:vs.core/rt-afn-probe
+ANSWER 3 compile-us=4723 load-us=0 E:Unable to resolve symbol: class in this context
+ANSWER 4 compile-us=25769 load-us=1681 E:vs.core/rt-afn-probe-time
+ANSWER 5 compile-us=25989 load-us=1827 E:vs.core/rt-fnval-probe-time
+ses.sh: done (11 requests sent; rows in /home/user/atom.broker/vs/.work/ses-afn/rows, stderr in /home/user/atom.broker/vs/.work/ses-afn/err)

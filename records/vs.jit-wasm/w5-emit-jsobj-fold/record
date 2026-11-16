@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-jsobj-fold
 source src/vs/jit_wasm.vs
 span sha256:78da1da09cac72d9b39d88f8f7136d68be564ecade162b23718ae049e0516b4d 1406
-module fn fn.wasm sha256:276d11d247853fbe30d1080bfbb0c8a23985c0e101414a0774f72a1e16ca3804 1721 kind=1
+module fn fn.wasm sha256:fcb05e1d8d7e840e33e0849dc0ed4f91b042fa9e2bda3aeb07b26942dbb33506 1673 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -19,4 +19,4 @@ inline vs.jit-wasm/w5-emit-dcall
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

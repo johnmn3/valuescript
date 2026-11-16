@@ -1,0 +1,611 @@
+(in-ns (quote vs.core))
+
+(in-ns (quote vs.core))
+(declare -atom-or-volatile? -atom? -c2-get3 -volatile? char-code-at-0 coll-print-str-rest coll-print-str-symbol js-typeof lazy-cell lazy-cell? lazy-seq* lazy-seq? lazy-tag line-range-eol line-range-line line-range-of line-range-reduce line-range? print-lazy print-scalar prog--apply--2 prog--apply--3 prog--cat--1 prog--completing--1 prog--completing--2 prog--conj prog--conj!--2 prog--contains?--2 prog--ensure-reduced--1 prog--first prog--halt-when--1 prog--halt-when--2 prog--into--3 prog--map--1 prog--meta--1 prog--next prog--nth--3 prog--persistent!--1 prog--reduce--2 prog--reduce--3 prog--reduce-kv prog--reduced--1 prog--reduced?--1 prog--rem--2 prog--rest prog--seq prog--sequence--2 prog--string?--1 prog--transduce--3 prog--transduce--4 prog--transient--1 prog--unreduced--1 prog--with-meta--2 prog--zero? prog-h-arr-class prog-h-cat-step prog-h-class-name prog-h-conj-rf prog-h-delay-force prog-h-delay? prog-h-ea? prog-h-editable? prog-h-exc-isa? prog-h-fmt-hex32 prog-h-future-deref prog-h-fxpull prog-h-fxrb prog-h-fxseq prog-h-halt-rf prog-h-hof-bump prog-h-hof-stages prog-h-hof-xfb3 prog-h-hof-xfb4 prog-h-hof-xfcat prog-h-hof-xfdone prog-h-hof-xfprep prog-h-hof-xfstep prog-h-hof-xfstep-t prog-h-host-obj? prog-h-host-unseqable? prog-h-into-rf prog-h-kv-map? prog-h-lzchunk prog-h-lzclass prog-h-lzk prog-h-lzstep prog-h-lzxf prog-h-lzxfpull prog-h-pr-reduced prog-h-pred-seq? prog-h-pred-vec? prog-h-promise-val prog-h-promise? prog-h-reduce-map prog-h-reduced? prog-h-struct-call prog-h-struct? prog-h-throwable prog-h-transduce prog-h-txn-deref prog-h-typed-cname prog-h-vfuture? prog-h-xf-face prog-h-xf-run prog-h-xf-stepfn prog-h-xf-tuple rt-acc-set rt-accnew rt-accpush rt-accvec rt-addr rt-arr-kind rt-array-map? rt-bool? rt-call0 rt-call1 rt-call2 rt-call3 rt-cell-first rt-cell-rest rt-cell? rt-ch-pr rt-char? rt-cons? rt-count rt-fn? rt-hof-at rt-hof-len rt-items rt-klist? rt-kw-str rt-kw? rt-lazy? rt-list0 rt-lix rt-map-assoc rt-map-entry rt-map-entry? rt-map-has? rt-map-keys rt-map-vals rt-map0 rt-map? rt-mnum-pr rt-mnum? rt-nil rt-nil? rt-nkind rt-ns-text rt-ns? rt-num? rt-passoc rt-regex? rt-scat rt-seqat rt-seqkind rt-seqn rt-set? rt-sorted-set0 rt-sorted? rt-struct-get rt-sym? rt-transient? rt-truthy? rt-txn rt-typed-kind rt-var-find rt-var-get rt-var-text rt-var? rt-vec0 rt-vec? rt-vfn rt-xf-callable rt-xf-new rt-xf? rt-xnum-pr rt-xnum? ses-frame-create ses-rt-afn set-defer-seal! strict-equal? vs-json-escape-str vs-pr-str)
+
+(in-ns (quote vs.core))
+(defn ses-frame-create [tk n] (let [b (lazy-cell nil nil)] (frame-set-slot-int b -6 tk) (frame-set-slot-int b -4 (bit-xor tk -1)) (frame-set-slot-int b -2 n) (frame-set-slot-offset b 0 nil) b))
+(str (lazy-tag (ses-frame-create 1145259090 1)))
+
+(in-ns (quote vs.core))
+(defn prog-h-reduced? [x] (= (lazy-tag x) 1145259090))
+(str (prog-h-reduced? 1))
+
+(in-ns (quote vs.core))
+(defn prog--reduced--1 [x] (frame-set-slot-offset (ses-frame-create 1145259090 1) 0 x))
+(str (prog-h-reduced? (prog--reduced--1 4)))
+
+(in-ns (quote vs.interop))
+(def builtin-text
+  "the built-in classes, one a line: <class> <superclass or -> <interface,… or -> [i: an interface]; a name's prefix
+   L. is clojure.lang., J. java.lang., U. java.util., C. java.util.concurrent., R. java.util.regex., I. java.io.
+   (texts read once on the first lookup: cheaper to compile in front of every program than the map they read as;
+   several, each under 4 KB — MEASURED: a string literal of 4,100 bytes faults the linked program, 4,000 runs)"
+  ["J.Object - -
+J.Class J.Object I.Serializable
+J.Throwable J.Object I.Serializable
+J.Exception J.Throwable -
+J.Error J.Throwable -
+J.RuntimeException J.Exception -
+L.ExceptionInfo J.RuntimeException L.IExceptionInfo
+J.Number J.Object I.Serializable
+J.Long J.Number J.Comparable
+J.Double J.Number J.Comparable
+J.Boolean J.Object I.Serializable,J.Comparable
+J.String J.Object I.Serializable,J.Comparable,J.CharSequence
+L.Keyword J.Object L.IFn,J.Comparable,L.Named,I.Serializable,L.IHashEq
+L.Symbol L.AFn L.IObj,J.Comparable,L.Named,I.Serializable,L.IHashEq
+L.AFn J.Object L.IFn
+L.AFunction L.AFn L.IObj,U.Comparator,L.Fn,I.Serializable
+L.Obj J.Object L.IObj,I.Serializable
+L.ASeq L.Obj L.ISeq,L.Sequential,U.List,I.Serializable,L.IHashEq
+L.APersistentVector L.AFn L.IPersistentVector,J.Iterable,U.List,U.RandomAccess,J.Comparable,I.Serializable,L.IHashEq
+L.PersistentVector L.APersistentVector L.IObj,L.IEditableCollection,L.IReduce,L.IKVReduce
+L.APersistentMap L.AFn L.IPersistentMap,U.Map,J.Iterable,I.Serializable,L.MapEquivalence,L.IHashEq
+L.PersistentArrayMap L.APersistentMap L.IObj,L.IEditableCollection,L.IMapIterable,L.IKVReduce
+L.PersistentHashMap L.APersistentMap L.IEditableCollection,L.IObj,L.IMapIterable,L.IKVReduce
+L.PersistentTreeMap L.APersistentMap L.IObj,L.Reversible,L.Sorted,L.IKVReduce
+L.APersistentSet L.AFn L.IPersistentSet,U.Collection,U.Set,I.Serializable,L.IHashEq
+L.PersistentHashSet L.APersistentSet L.IObj,L.IEditableCollection"
+  "L.PersistentTreeSet L.APersistentSet L.IObj,L.Reversible,L.Sorted
+L.PersistentList L.ASeq L.IPersistentList,L.IReduce,U.List,L.Counted
+L.PersistentList$EmptyList L.Obj L.IPersistentList,U.List,L.ISeq,L.Counted,L.IHashEq
+L.LazySeq L.Obj L.ISeq,L.Sequential,U.List,L.IPending,L.IHashEq
+L.Cons L.ASeq I.Serializable
+L.AReference J.Object L.IReference
+L.ARef L.AReference L.IRef
+L.Atom L.ARef L.IAtom2
+L.Volatile J.Object L.IDeref
+L.Delay J.Object L.IDeref,L.IPending
+L.Reduced J.Object L.IDeref
+L.BigInt J.Number L.IHashEq
+L.Ratio J.Number J.Comparable,L.IHashEq
+java.math.BigDecimal J.Number J.Comparable
+R.Pattern J.Object I.Serializable
+L.IFn - C.Callable,J.Runnable i
+L.IObj - L.IMeta i
+L.IMeta - - i
+L.Fn - - i
+L.Named - - i
+L.IHashEq - - i
+L.Seqable - - i
+L.IPersistentCollection - L.Seqable i
+L.ISeq - L.IPersistentCollection i
+L.Sequential - - i
+L.Counted - - i
+L.ILookup - - i
+L.Associative - L.IPersistentCollection,L.ILookup i
+L.IPersistentStack - L.IPersistentCollection i
+L.Reversible - - i
+L.Indexed - L.Counted i
+L.IPersistentVector - L.Associative,L.Sequential,L.IPersistentStack,L.Reversible,L.Indexed i
+L.IPersistentMap - J.Iterable,L.Associative,L.Counted i
+L.IPersistentSet - L.IPersistentCollection,L.Counted i
+L.IPersistentList - L.Sequential,L.IPersistentStack i
+L.IEditableCollection - - i
+L.IReduceInit - - i
+L.IReduce - L.IReduceInit i
+L.IKVReduce - - i
+L.IMapIterable - - i
+L.MapEquivalence - - i
+L.Sorted - - i
+L.IPending - - i
+L.IDeref - - i
+L.IRef - L.IDeref i
+L.IReference - L.IMeta i
+L.IAtom - - i
+L.IAtom2 - L.IAtom i
+L.IExceptionInfo - - i
+J.Comparable - - i
+J.CharSequence - - i"
+  "J.Iterable - - i
+J.Runnable - - i
+I.Serializable - - i
+C.Callable - - i
+U.Comparator - - i
+U.RandomAccess - - i
+U.Collection - J.Iterable i
+U.List - U.Collection i
+U.Set - U.Collection i
+U.Map - - i
+J.IllegalArgumentException J.RuntimeException -
+J.NumberFormatException J.IllegalArgumentException -
+J.IllegalStateException J.RuntimeException -
+J.UnsupportedOperationException J.RuntimeException -
+J.IndexOutOfBoundsException J.RuntimeException -
+J.ArrayIndexOutOfBoundsException J.IndexOutOfBoundsException -
+J.StringIndexOutOfBoundsException J.IndexOutOfBoundsException -
+J.ArithmeticException J.RuntimeException -
+J.ClassCastException J.RuntimeException -
+J.NullPointerException J.RuntimeException -
+J.NegativeArraySizeException J.RuntimeException -
+J.ArrayStoreException J.RuntimeException -
+J.SecurityException J.RuntimeException -
+J.InterruptedException J.Exception -
+J.CloneNotSupportedException J.Exception -
+J.ReflectiveOperationException J.Exception -
+J.ClassNotFoundException J.ReflectiveOperationException -
+J.NoSuchFieldException J.ReflectiveOperationException -
+J.NoSuchMethodException J.ReflectiveOperationException -
+J.AssertionError J.Error -
+J.VirtualMachineError J.Error -
+J.StackOverflowError J.VirtualMachineError -
+J.OutOfMemoryError J.VirtualMachineError -
+L.ArityException J.IllegalArgumentException -
+L.LispReader$ReaderException J.RuntimeException -
+L.EdnReader$ReaderException J.RuntimeException -
+L.Compiler$CompilerException J.RuntimeException L.IExceptionInfo
+L.Settable - - i
+L.Var L.ARef L.IFn,L.IRef,L.Settable,I.Serializable
+L.Var$Unbound L.AFn -
+L.Var$TBox J.Object -
+L.Namespace L.AReference I.Serializable
+L.Ref L.ARef L.IFn,J.Comparable,L.IRef
+L.Agent L.ARef -
+J.LinkageError J.Error -
+J.IncompatibleClassChangeError J.LinkageError -
+J.IllegalAccessError J.IncompatibleClassChangeError -"])
+(str (count builtin-text))
+
+(in-ns (quote vs.interop))
+(reset! -builtin nil)
+(reset! -chains {})
+(str (class-info "clojure.lang.Reduced"))
+
+(in-ns (quote vs.interop))
+(defn class-name-of
+  "the fully-qualified class name of `x`'s class, nil for nil"
+  [x]
+  (cond
+    (nil? x) nil
+    (and (vs.core/-atom? x) (= (vs.core/rt-atom-meta-get x "kind") "array"))
+    "[Ljava.lang.Object;"  ; an eventually-linear array (L09 C11): an atom of kind "array" (core.vs prog-h-ea?; spelled over rows every builder has) -- first: the arms below read an atom's value
+    (vs.core/rt-var? x) "clojure.lang.Var"  ; a var, a namespace (UP1 A5 values; UP1 D1)
+    (vs.core/rt-ns? x) "clojure.lang.Namespace"
+    (vs.core/prog-h-reduced? x) "clojure.lang.Reduced"  ; the RDCD one-slot frame (U2.1 K3c, reduced-census interop.vs:256): one typekey load; no :vs-type map stand-in any more; class-info's Reduced row gives it IDeref for instance? / supers
+    (-typed-host? x) (type-key->class-name (get x :vs-type))  ; an ExceptionInfo, a deftype instance (UP1 finish 13)
+    (map? x)
+    (let [t (get x :vs-type)]
+      (cond
+        (= t "clojure.core/Delay") "clojure.lang.Delay"  ; vs.core's delay is a record-style map
+        (string? t) (type-key->class-name t)  ; an ex-info too: {:vs-type "clojure.lang.ExceptionInfo" …} (UP1 A3)
+        (sorted? x) "clojure.lang.PersistentTreeMap"
+        (vs.core/rt-array-map? x) "clojure.lang.PersistentArrayMap"  ; insertion-ordered (UP1 finish unit 11)
+        :else "clojure.lang.PersistentHashMap"))
+    (boolean? x) "java.lang.Boolean"
+    (= (type x) "bigint") "clojure.lang.BigInt"  ; `type` is core's here: vs.* is outside the Java lowering
+    (vs.core/rt-ratio? x) "clojure.lang.Ratio"  ; the exact numbers (UP1 A2)
+    (vs.core/rt-bigdec? x) "java.math.BigDecimal"
+    ;; a Long or a Double by the value's CLASS (UP1 A2 slice 2, program-runtime.wat $nkind): 1.0 is a Double, an
+    ;; integral FLOAT64 the emitter's arithmetic boxed a Long
+    (number? x)
+    (if (= (vs.core/rt-nkind x) 1) "java.lang.Double" "java.lang.Long")
+    (keyword? x) "clojure.lang.Keyword"
+    (symbol? x) "clojure.lang.Symbol"
+    (char? x) "java.lang.Character"
+    (string? x) "java.lang.String"
+    (< 0 (vs.core/rt-arr-kind x)) (vs.core/prog-h-arr-class x)  ; a Java array (UP1 finish unit 7)
+    (vs.core/rt-map-entry? x) "clojure.lang.MapEntry"  ; UP1 finish unit 12
+    (vector? x) "clojure.lang.PersistentVector"
+    (set? x)
+    (if (sorted? x)
+      "clojure.lang.PersistentTreeSet"
+      "clojure.lang.PersistentHashSet")
+    (vs.core/rt-cons? x) "clojure.lang.Cons"  ; what cons makes onto a collection (UP1 finish)
+    (list? x)
+    (if (empty? x)
+      "clojure.lang.PersistentList$EmptyList"
+      "clojure.lang.PersistentList")
+    (vs.core/prog-h-lzclass x) (vs.core/prog-h-lzclass x)  ; a specialized seq class, carried by the value (UP1 seq-class unit)
+    (seq? x) "clojure.lang.LazySeq"
+    (fn? x) "clojure.lang.AFunction"
+    (vs.core/rt-regex? x) "java.util.regex.Pattern"
+    (vs.core/prog-h-ref? x) "clojure.lang.Ref"  ; a ref, an agent: atom blocks of a kind (UP1 C6)
+    (vs.core/prog-h-agent? x) "clojure.lang.Agent"
+    (vs.core/-atom? x) "clojure.lang.Atom"
+    (vs.core/-volatile? x) "clojure.lang.Volatile"
+    ;; a fixed-layout deftype instance (L11 C12): one block of the kernel's struct genus, no typed map — its class is its
+    ;; type's, the key core.vs prog-h-vs-type reads back from the shape registry. Last, so no other value pays for the test
+    (and (vs.core/prog-h-struct? x) (string? (vs.core/prog-h-vs-type x)))
+    (type-key->class-name (vs.core/prog-h-vs-type x)) :else
+    "java.lang.Object"))
+(str (class-name-of (vs.core/prog--reduced--1 3)))
+
+(in-ns (quote vs.interop))
+(def registry (atom {}))
+(str "registry")
+
+(in-ns (quote vs.interop))
+(def -chains (atom {}))
+(str "-chains")
+
+(in-ns (quote vs.interop))
+(def -methods (atom {}))
+(str "-methods")
+
+(in-ns (quote vs.interop))
+(def -object-ids (atom 0))
+(str "-object-ids")
+
+(in-ns (quote vs.interop))
+(def builtin-text
+  "the built-in classes, one a line: <class> <superclass or -> <interface,… or -> [i: an interface]; a name's prefix
+   L. is clojure.lang., J. java.lang., U. java.util., C. java.util.concurrent., R. java.util.regex., I. java.io.
+   (texts read once on the first lookup: cheaper to compile in front of every program than the map they read as;
+   several, each under 4 KB — MEASURED: a string literal of 4,100 bytes faults the linked program, 4,000 runs)"
+  ["J.Object - -
+J.Class J.Object I.Serializable
+J.Throwable J.Object I.Serializable
+J.Exception J.Throwable -
+J.Error J.Throwable -
+J.RuntimeException J.Exception -
+L.ExceptionInfo J.RuntimeException L.IExceptionInfo
+J.Number J.Object I.Serializable
+J.Long J.Number J.Comparable
+J.Double J.Number J.Comparable
+J.Boolean J.Object I.Serializable,J.Comparable
+J.String J.Object I.Serializable,J.Comparable,J.CharSequence
+L.Keyword J.Object L.IFn,J.Comparable,L.Named,I.Serializable,L.IHashEq
+L.Symbol L.AFn L.IObj,J.Comparable,L.Named,I.Serializable,L.IHashEq
+L.AFn J.Object L.IFn
+L.AFunction L.AFn L.IObj,U.Comparator,L.Fn,I.Serializable
+L.Obj J.Object L.IObj,I.Serializable
+L.ASeq L.Obj L.ISeq,L.Sequential,U.List,I.Serializable,L.IHashEq
+L.APersistentVector L.AFn L.IPersistentVector,J.Iterable,U.List,U.RandomAccess,J.Comparable,I.Serializable,L.IHashEq
+L.PersistentVector L.APersistentVector L.IObj,L.IEditableCollection,L.IReduce,L.IKVReduce
+L.APersistentMap L.AFn L.IPersistentMap,U.Map,J.Iterable,I.Serializable,L.MapEquivalence,L.IHashEq
+L.PersistentArrayMap L.APersistentMap L.IObj,L.IEditableCollection,L.IMapIterable,L.IKVReduce
+L.PersistentHashMap L.APersistentMap L.IEditableCollection,L.IObj,L.IMapIterable,L.IKVReduce
+L.PersistentTreeMap L.APersistentMap L.IObj,L.Reversible,L.Sorted,L.IKVReduce
+L.APersistentSet L.AFn L.IPersistentSet,U.Collection,U.Set,I.Serializable,L.IHashEq
+L.PersistentHashSet L.APersistentSet L.IObj,L.IEditableCollection"
+  "L.PersistentTreeSet L.APersistentSet L.IObj,L.Reversible,L.Sorted
+L.PersistentList L.ASeq L.IPersistentList,L.IReduce,U.List,L.Counted
+L.PersistentList$EmptyList L.Obj L.IPersistentList,U.List,L.ISeq,L.Counted,L.IHashEq
+L.LazySeq L.Obj L.ISeq,L.Sequential,U.List,L.IPending,L.IHashEq
+L.Cons L.ASeq I.Serializable
+L.AReference J.Object L.IReference
+L.ARef L.AReference L.IRef
+L.Atom L.ARef L.IAtom2
+L.Volatile J.Object L.IDeref
+L.Delay J.Object L.IDeref,L.IPending
+L.Reduced J.Object L.IDeref
+L.BigInt J.Number L.IHashEq
+L.Ratio J.Number J.Comparable,L.IHashEq
+java.math.BigDecimal J.Number J.Comparable
+R.Pattern J.Object I.Serializable
+L.IFn - C.Callable,J.Runnable i
+L.IObj - L.IMeta i
+L.IMeta - - i
+L.Fn - - i
+L.Named - - i
+L.IHashEq - - i
+L.Seqable - - i
+L.IPersistentCollection - L.Seqable i
+L.ISeq - L.IPersistentCollection i
+L.Sequential - - i
+L.Counted - - i
+L.ILookup - - i
+L.Associative - L.IPersistentCollection,L.ILookup i
+L.IPersistentStack - L.IPersistentCollection i
+L.Reversible - - i
+L.Indexed - L.Counted i
+L.IPersistentVector - L.Associative,L.Sequential,L.IPersistentStack,L.Reversible,L.Indexed i
+L.IPersistentMap - J.Iterable,L.Associative,L.Counted i
+L.IPersistentSet - L.IPersistentCollection,L.Counted i
+L.IPersistentList - L.Sequential,L.IPersistentStack i
+L.IEditableCollection - - i
+L.IReduceInit - - i
+L.IReduce - L.IReduceInit i
+L.IKVReduce - - i
+L.IMapIterable - - i
+L.MapEquivalence - - i
+L.Sorted - - i
+L.IPending - - i
+L.IDeref - - i
+L.IRef - L.IDeref i
+L.IReference - L.IMeta i
+L.IAtom - - i
+L.IAtom2 - L.IAtom i
+L.IExceptionInfo - - i
+J.Comparable - - i
+J.CharSequence - - i"
+  "J.Iterable - - i
+J.Runnable - - i
+I.Serializable - - i
+C.Callable - - i
+U.Comparator - - i
+U.RandomAccess - - i
+U.Collection - J.Iterable i
+U.List - U.Collection i
+U.Set - U.Collection i
+U.Map - - i
+J.IllegalArgumentException J.RuntimeException -
+J.NumberFormatException J.IllegalArgumentException -
+J.IllegalStateException J.RuntimeException -
+J.UnsupportedOperationException J.RuntimeException -
+J.IndexOutOfBoundsException J.RuntimeException -
+J.ArrayIndexOutOfBoundsException J.IndexOutOfBoundsException -
+J.StringIndexOutOfBoundsException J.IndexOutOfBoundsException -
+J.ArithmeticException J.RuntimeException -
+J.ClassCastException J.RuntimeException -
+J.NullPointerException J.RuntimeException -
+J.NegativeArraySizeException J.RuntimeException -
+J.ArrayStoreException J.RuntimeException -
+J.SecurityException J.RuntimeException -
+J.InterruptedException J.Exception -
+J.CloneNotSupportedException J.Exception -
+J.ReflectiveOperationException J.Exception -
+J.ClassNotFoundException J.ReflectiveOperationException -
+J.NoSuchFieldException J.ReflectiveOperationException -
+J.NoSuchMethodException J.ReflectiveOperationException -
+J.AssertionError J.Error -
+J.VirtualMachineError J.Error -
+J.StackOverflowError J.VirtualMachineError -
+J.OutOfMemoryError J.VirtualMachineError -
+L.ArityException J.IllegalArgumentException -
+L.LispReader$ReaderException J.RuntimeException -
+L.EdnReader$ReaderException J.RuntimeException -
+L.Compiler$CompilerException J.RuntimeException L.IExceptionInfo
+L.Settable - - i
+L.Var L.ARef L.IFn,L.IRef,L.Settable,I.Serializable
+L.Var$Unbound L.AFn -
+L.Var$TBox J.Object -
+L.Namespace L.AReference I.Serializable
+L.Ref L.ARef L.IFn,J.Comparable,L.IRef
+L.Agent L.ARef -
+J.LinkageError J.Error -
+J.IncompatibleClassChangeError J.LinkageError -
+J.IllegalAccessError J.IncompatibleClassChangeError -"])
+(str "builtin-text")
+
+(in-ns (quote vs.interop))
+(defn -class-name [a]
+  (cond (clojure.string/starts-with? a "L.") (str "clojure.lang." (subs a 2))
+        (clojure.string/starts-with? a "J.") (str "java.lang." (subs a 2))
+        (clojure.string/starts-with? a "U.") (str "java.util." (subs a 2))
+        (clojure.string/starts-with? a "C.") (str "java.util.concurrent." (subs a 2))
+        (clojure.string/starts-with? a "R.") (str "java.util.regex." (subs a 2))
+        (clojure.string/starts-with? a "I.") (str "java.io." (subs a 2))
+        :else a))
+(str "-class-name")
+
+(in-ns (quote vs.interop))
+(defn -read-builtin
+  "builtin-text as the table: fqcn -> {:super :interfaces [:interface]}; java.lang.Object's :ctor — (Object.), a
+   fresh object, equal to no other (Clojure's sentinel idiom)"
+  []
+  (loop [ls (mapcat clojure.string/split-lines builtin-text) m {}]
+    (if (empty? ls)
+      (assoc-in m ["java.lang.Object" :ctor] (fn [] {:vs-type "java.lang.Object" :id (swap! -object-ids inc)}))
+      (let [fs (clojure.string/split (first ls) #" ")
+            sup (nth fs 1)
+            ifs (nth fs 2)
+            info {:super (if (= sup "-") nil (-class-name sup))
+                  :interfaces (if (= ifs "-") [] (mapv -class-name (clojure.string/split ifs #",")))}]
+        (recur (rest ls)
+               (assoc m (-class-name (first fs)) (if (> (count fs) 3) (assoc info :interface true) info)))))))
+(str "-read-builtin")
+
+(in-ns (quote vs.interop))
+(def -builtin (atom nil))
+(str "-builtin")
+
+(in-ns (quote vs.interop))
+(defn builtin
+  "the built-in classes' table (builtin-text, read on first use): the classes ValueScript's values belong to and the
+   Throwable classes of java.lang / clojure.lang, so catch, instance? and construct know them with no shim loaded"
+  []
+  (let [t (deref -builtin)]
+    (if (nil? t) (reset! -builtin (-read-builtin)) t)))
+(str "builtin")
+
+(in-ns (quote vs.interop))
+(defn class-info
+  "the registered info of class `fqcn` — the registry's entry over the built-in one — or nil"
+  [fqcn]
+  (let [b (get (builtin) fqcn)
+        r (get (deref registry) fqcn)]
+    (cond (nil? r) b
+          (nil? b) r
+          :else (merge b r))))
+(str "class-info")
+
+(in-ns (quote vs.interop))
+(defn class-for
+  "the Class value of `fqcn`: what a class symbol (String, java.io.File, an imported File) evaluates to"
+  [fqcn]
+  {:vs-type "java.lang.Class" :name fqcn})
+(str "class-for")
+
+(in-ns (quote vs.interop))
+(defn class?*
+  "is `x` a Class value: class-for's plain map, which is also what a deftype's type object is (vs.core/prog-h-type-object
+   interns it and `T` is bound to it, L11 C13). instance-of?, bases, supers, cast and class? read it here."
+  [x]
+  (and (map? x) (= (get x :vs-type) "java.lang.Class")))
+(str "class?*")
+
+(in-ns (quote vs.interop))
+(defn type-key->class-name
+  "a :vs-type key as a class name: \"java.io/File\" -> \"java.io.File\" (a deftype's <ns>/<T>), an fqcn as itself"
+  [k]
+  (let [i (clojure.string/last-index-of k "/")]
+    (if (nil? i) k (str (subs k 0 i) "." (subs k (+ i 1))))))
+(str "type-key->class-name")
+
+(in-ns (quote vs.interop))
+(defn -typed-host?
+  "is x a typed value vs.core marks no map? — a deftype instance, an ExceptionInfo (program-runtime $typed_kind 2)"
+  [x]
+  (< 1 (vs.core/rt-typed-kind x)))
+(str "-typed-host?")
+
+(in-ns (quote vs.interop))
+(defn class-name-of
+  "the fully-qualified class name of `x`'s class, nil for nil"
+  [x]
+  (cond
+    (nil? x) nil
+    (and (vs.core/-atom? x) (= (vs.core/rt-atom-meta-get x "kind") "array"))
+    "[Ljava.lang.Object;"  ; an eventually-linear array (L09 C11): an atom of kind "array" (core.vs prog-h-ea?; spelled over rows every builder has) -- first: the arms below read an atom's value
+    (vs.core/rt-var? x) "clojure.lang.Var"  ; a var, a namespace (UP1 A5 values; UP1 D1)
+    (vs.core/rt-ns? x) "clojure.lang.Namespace"
+    (vs.core/prog-h-reduced? x) "clojure.lang.Reduced"  ; the RDCD one-slot frame (U2.1 K3c, reduced-census interop.vs:256): one typekey load; no :vs-type map stand-in any more; class-info's Reduced row gives it IDeref for instance? / supers
+    (-typed-host? x) (type-key->class-name (get x :vs-type))  ; an ExceptionInfo, a deftype instance (UP1 finish 13)
+    (map? x)
+    (let [t (get x :vs-type)]
+      (cond
+        (= t "clojure.core/Delay") "clojure.lang.Delay"  ; vs.core's delay is a record-style map
+        (string? t) (type-key->class-name t)  ; an ex-info too: {:vs-type "clojure.lang.ExceptionInfo" …} (UP1 A3)
+        (sorted? x) "clojure.lang.PersistentTreeMap"
+        (vs.core/rt-array-map? x) "clojure.lang.PersistentArrayMap"  ; insertion-ordered (UP1 finish unit 11)
+        :else "clojure.lang.PersistentHashMap"))
+    (boolean? x) "java.lang.Boolean"
+    (= (type x) "bigint") "clojure.lang.BigInt"  ; `type` is core's here: vs.* is outside the Java lowering
+    (vs.core/rt-ratio? x) "clojure.lang.Ratio"  ; the exact numbers (UP1 A2)
+    (vs.core/rt-bigdec? x) "java.math.BigDecimal"
+    ;; a Long or a Double by the value's CLASS (UP1 A2 slice 2, program-runtime.wat $nkind): 1.0 is a Double, an
+    ;; integral FLOAT64 the emitter's arithmetic boxed a Long
+    (number? x)
+    (if (= (vs.core/rt-nkind x) 1) "java.lang.Double" "java.lang.Long")
+    (keyword? x) "clojure.lang.Keyword"
+    (symbol? x) "clojure.lang.Symbol"
+    (char? x) "java.lang.Character"
+    (string? x) "java.lang.String"
+    (< 0 (vs.core/rt-arr-kind x)) (vs.core/prog-h-arr-class x)  ; a Java array (UP1 finish unit 7)
+    (vs.core/rt-map-entry? x) "clojure.lang.MapEntry"  ; UP1 finish unit 12
+    (vector? x) "clojure.lang.PersistentVector"
+    (set? x)
+    (if (sorted? x)
+      "clojure.lang.PersistentTreeSet"
+      "clojure.lang.PersistentHashSet")
+    (vs.core/rt-cons? x) "clojure.lang.Cons"  ; what cons makes onto a collection (UP1 finish)
+    (list? x)
+    (if (empty? x)
+      "clojure.lang.PersistentList$EmptyList"
+      "clojure.lang.PersistentList")
+    (vs.core/prog-h-lzclass x) (vs.core/prog-h-lzclass x)  ; a specialized seq class, carried by the value (UP1 seq-class unit)
+    (seq? x) "clojure.lang.LazySeq"
+    (fn? x) "clojure.lang.AFunction"
+    (vs.core/rt-regex? x) "java.util.regex.Pattern"
+    (vs.core/prog-h-ref? x) "clojure.lang.Ref"  ; a ref, an agent: atom blocks of a kind (UP1 C6)
+    (vs.core/prog-h-agent? x) "clojure.lang.Agent"
+    (vs.core/-atom? x) "clojure.lang.Atom"
+    (vs.core/-volatile? x) "clojure.lang.Volatile"
+    ;; a fixed-layout deftype instance (L11 C12): one block of the kernel's struct genus, no typed map — its class is its
+    ;; type's, the key core.vs prog-h-vs-type reads back from the shape registry. Last, so no other value pays for the test
+    (and (vs.core/prog-h-struct? x) (string? (vs.core/prog-h-vs-type x)))
+    (type-key->class-name (vs.core/prog-h-vs-type x)) :else
+    "java.lang.Object"))
+(str "class-name-of")
+
+(in-ns (quote vs.interop))
+(defn class-of
+  "the Class of `x` — `(class x)`; nil for nil"
+  [x]
+  (let [q (vs.core/prog-h-vs-type x)]
+    (if (and (string? q) (clojure.string/includes? q "/")
+             (or (< 0 (vs.core/rt-typed-kind x)) (vs.core/prog-h-struct? x)))
+      ;; a deftype instance (map or fixed-layout representation) or a record (kind 1): its Class is the type
+      ;; object, the one interned Class value the type's name holds, so (= (class (T. 1)) T) and identical? hold
+      ;; (L11 C13), for a defrecord's R as on the JVM ((class (R. 1 2)) is R)
+      (vs.core/prog-h-type-object q)
+      (let [n (class-name-of x)]
+        (if (nil? n) nil (class-for n))))))
+(str "class-of")
+
+(in-ns (quote vs.interop))
+(defn direct-supers
+  "the superclass and interfaces `fqcn` declares, superclass first; [\"java.lang.Object\"] for an undeclared class"
+  [fqcn]
+  (let [info (class-info fqcn)]
+    (cond
+      (nil? info) (if (= fqcn "java.lang.Object") [] ["java.lang.Object"])
+      (nil? (get info :super)) (vec (get info :interfaces))
+      :else (vec (cons (get info :super) (get info :interfaces))))))
+(str "direct-supers")
+
+(in-ns (quote vs.interop))
+(defn linearize*
+  "`fqcn` then every class it extends or implements, each once — breadth first, so the superclass chain is
+   searched before the interfaces it implements"
+  [fqcn]
+  (loop [queue [fqcn] seen #{} out []]
+    (if (empty? queue)
+      out
+      (let [c (first queue)]
+        (if (contains? seen c)
+          (recur (vec (rest queue)) seen out)
+          (recur (vec (concat (rest queue) (direct-supers c))) (conj seen c) (conj out c)))))))
+(str "linearize*")
+
+(in-ns (quote vs.interop))
+(defn linearize
+  "linearize*, computed once per class (the -chains cache)"
+  [fqcn]
+  (let [hit (get (deref -chains) fqcn)]
+    (if (nil? hit)
+      (let [lin (linearize* fqcn)]
+        (swap! -chains assoc fqcn lin)
+        lin)
+      hit)))
+(str "linearize")
+
+(in-ns (quote vs.interop))
+(defn supers-of
+  "every class `fqcn` extends or implements, transitively (not itself)"
+  [fqcn]
+  (vec (rest (linearize fqcn))))
+(str "supers-of")
+
+(in-ns (quote vs.interop))
+(defn subclass?
+  "is class `child` (an fqcn) `parent` (an fqcn) or one of its subclasses / implementors"
+  [parent child]
+  (if (= parent child)
+    true
+    (loop [cs (linearize child)]
+      (cond (empty? cs) false
+            (= (first cs) parent) true
+            :else (recur (rest cs))))))
+(str "subclass?")
+
+(in-ns (quote vs.interop))
+(defn instance-of?
+  "`(instance? c x)`: is `x` an instance of class `c` (a Class value or an fqcn string). nil is no instance."
+  [c x]
+  (let [want (if (class?* c) (get c :name) c)
+        have (class-name-of x)]
+    (if (nil? have) false (subclass? want have))))
+(str "instance-of?")
+
+(in-ns (quote vs.interop))
+(str "class-name-of reduced " (pr-str (class-name-of (vs.core/prog--reduced--1 3))))
+
+(in-ns (quote vs.interop))
+(str "instance? IDeref " (pr-str (instance-of? "clojure.lang.IDeref" (vs.core/prog--reduced--1 3))))
+
+(in-ns (quote vs.interop))
+(str "instance? IFn " (pr-str (instance-of? "clojure.lang.IFn" (vs.core/prog--reduced--1 3))))
+
+(in-ns (quote vs.interop))
+(str "instance? Object " (pr-str (instance-of? "java.lang.Object" (vs.core/prog--reduced--1 3))))
+
+(in-ns (quote vs.interop))
+(str "supers-of " (pr-str (supers-of "clojure.lang.Reduced")))
+
+(in-ns (quote vs.interop))
+(str "direct-supers " (pr-str (direct-supers "clojure.lang.Reduced")))
+
+(in-ns (quote vs.interop))
+(str "class-of name " (pr-str (get (class-of (vs.core/prog--reduced--1 3)) :name)))
+
+(in-ns (quote vs.interop))
+(str "controls " (pr-str [(class-name-of 1) (class-name-of [1]) (class-name-of {:a 1}) (class-name-of nil) (class-name-of "s") (class-name-of :k) (class-name-of (atom 1)) (class-name-of (quote (1)))]))
+
+(in-ns (quote vs.interop))
+(str "Delay row intact " (pr-str (direct-supers "clojure.lang.Delay")))
+
+(in-ns (quote vs.interop))
+(str "controls " (pr-str [(class-name-of 1) (class-name-of [1]) (class-name-of {:a 1}) (class-name-of nil) (class-name-of "s") (class-name-of :k) (class-name-of (atom 1)) (class-name-of 1.5)]))

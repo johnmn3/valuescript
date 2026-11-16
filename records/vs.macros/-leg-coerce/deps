@@ -6,3 +6,4 @@ vs.macros/-list2
 vs.macros/-sym
 vs.macros/-val-eq
 vs.macros/defn-core
+vs.reader-host/sym

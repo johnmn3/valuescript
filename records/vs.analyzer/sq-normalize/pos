@@ -1,45 +1,37 @@
 == fn
 vs-pos 1 relative
-376 2 -23 11 -23 32
+376 2 3 10 3 21
 385 2 3 5 3 22
 546 2 2 3 8 60 cond
-551 2 4 5 4 19 vs.analyzer/sq-nested?
-743 2 -10 29 -10 49
-749 2 4 5 4 19 vs.analyzer/sq-nested?
-866 2 -10 50 -10 74
-871 2 4 5 4 19 vs.analyzer/sq-nested?
-906 2 -10 75 -10 98
-917 2 -10 50 -10 74
-922 2 -10 75 -10 98
-962 2 -10 50 -10 74
-967 2 -10 75 -10 98
-1004 2 -10 50 -10 74
-1009 2 -10 75 -10 98
-1035 2 4 5 4 19 vs.analyzer/sq-nested?
-1508 2 -20 33 -20 164 vs.analyzer/mx-acc-onto
+551 2 -31 5 -31 22 vs.analyzer/sq-splice?
+584 2 4 5 4 19 vs.analyzer/sq-nested?
+670 2 -33 7 -9 77 cond
+756 2 4 5 4 19 vs.analyzer/sq-nested?
+1239 2 -15 61 -15 103
+1249 2 4 5 4 19 vs.analyzer/sq-nested?
+1508 2 2 3 8 60 cond
 1510 2 4 31 4 45
 1545 2 4 20 4 72
 1551 2 4 53 4 71
 1558 2 4 20 4 72
-1565 2 -20 33 -20 164 vs.analyzer/mx-acc-onto
-1566 2 5 5 5 19
-1679 2 -20 33 -20 164 vs.analyzer/mx-acc-onto
-1681 2 5 31 5 54
-1692 2 5 20 5 55
-1699 2 -20 33 -20 164 vs.analyzer/mx-acc-onto
+1565 2 2 3 8 60 cond
+1566 2 -24 5 -24 24
+1679 2 -32 24 -32 41
+1681 2 -3 55 -3 105
+1692 2 -26 35 -26 63
+1699 2 -32 24 -32 41
 1700 2 6 5 6 21
-1816 2 -15 33 -15 164 vs.analyzer/mx-acc-onto
+1816 2 -32 24 -32 41
 1818 2 6 35 6 58
-1829 2 -16 20 -15 166 vs.analyzer/accumulator-2
-1836 2 -15 33 -15 164 vs.analyzer/mx-acc-onto
+1829 2 6 22 6 59
+1836 2 -32 24 -32 41
 1837 2 7 5 7 18
-1953 2 -15 33 -15 164 vs.analyzer/mx-acc-onto
+1953 2 -32 24 -32 41
 1955 2 7 31 7 54
 1966 2 7 19 7 55 vs.analyzer/reader-map
-1977 2 -15 33 -15 164 vs.analyzer/mx-acc-onto
+1977 2 -32 24 -32 41
 1978 2 8 35 8 58
 1989 2 8 11 8 59
-1996 2 -15 33 -15 164 vs.analyzer/mx-acc-onto
-1998 2 -20 33 -20 164 vs.analyzer/mx-acc-onto
-2000 2 2 3 8 60 cond
+1996 2 -32 24 -32 41
+1999 2 2 3 8 60 cond
 2001 0 0 0 0 0

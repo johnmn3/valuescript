@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/lazy-seq-gen-w
+source src/vs/core.vs
+span sha256:361f9990b23b8d68ae3fe16060d8ebef0d896da6bfe5586717d23b3b040a141b 804
+module fn fn.wasm sha256:d22853f1f0062facfd5333cd1d3153f2763c67e9d02efc0a11efce99983cc4cb 1947 kind=1
+module clo-2d75ab0faad7f52f clo-2d75ab0faad7f52f.wasm sha256:aba90a92248d669b7ab4ccb6b4ddfced575f308eee954801977e7a78e45a53da 349 kind=1 cid=clo-2d75ab0faad7f52f capc=2 argc=0
+leaf fn 0 "vs.core/frame-create"
+leaf fn 1 "vs.core/rt-u1-lazy-off"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-atom-new"
+leaf fn 4 "identity"
+leaf fn 5 "clo-2d75ab0faad7f52f"
+leaf fn 6 "vs.core/rt-addr"
+leaf clo-2d75ab0faad7f52f 0 "vs.core/lazy-force"
+inline vs.core/prog-h-gen-force
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

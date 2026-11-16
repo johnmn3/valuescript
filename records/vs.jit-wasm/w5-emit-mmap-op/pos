@@ -14,8 +14,8 @@ vs-pos 1 relative
 491 2 2 3 10 90 cond
 492 2 4 5 4 14
 585 2 2 3 10 90 cond
-587 2 4 19 4 56
-604 2 4 15 4 73
+587 2 -13 7 -13 16
+604 2 -17 12 -17 22
 605 2 4 57 4 72 vs.jit-wasm/w5-op
 619 2 2 3 10 90 cond
 620 2 5 5 5 14
@@ -30,7 +30,7 @@ vs-pos 1 relative
 771 2 2 3 10 90 cond
 772 2 6 5 6 14
 865 2 2 3 10 90 cond
-867 2 6 19 6 34 vs.jit-wasm/w5-op
+867 2 -21 22 -21 32 vs.jit-wasm/w5-op
 880 2 6 15 6 77
 881 2 6 35 6 47 vs.jit-wasm/w5-op
 894 2 6 15 6 77
@@ -42,7 +42,7 @@ vs-pos 1 relative
 1017 2 2 3 10 90 cond
 1019 2 7 19 7 34 vs.jit-wasm/w5-op
 1032 2 7 15 7 61
-1033 2 7 35 7 47 vs.jit-wasm/w5-op
+1033 2 -23 11 -23 19 vs.jit-wasm/w5-op
 1046 2 7 15 7 61
 1047 2 7 48 7 60 vs.jit-wasm/w5-op
 1060 2 2 3 10 90 cond
@@ -52,9 +52,9 @@ vs-pos 1 relative
 1170 2 8 15 8 77
 1171 2 8 35 8 50 vs.jit-wasm/w5-op
 1184 2 8 15 8 77
-1185 2 -25 3 -12 25 vs.jit-wasm/w5-op
+1185 2 8 51 8 63 vs.jit-wasm/w5-op
 1198 2 8 15 8 77
-1199 2 8 64 8 76 vs.jit-wasm/w5-op
+1199 2 -20 7 -20 34 vs.jit-wasm/w5-op
 1212 2 2 3 10 90 cond
 1213 2 9 5 9 14
 1306 2 2 3 10 90 cond
@@ -66,7 +66,7 @@ vs-pos 1 relative
 1351 2 9 15 9 93
 1352 2 9 64 9 76 vs.jit-wasm/w5-op
 1365 2 9 15 9 93
-1366 2 9 77 9 92 vs.jit-wasm/w5-op
+1366 2 -23 7 -23 29 vs.jit-wasm/w5-op
 1380 2 2 3 10 90 cond
 1381 2 10 15 10 30 vs.jit-wasm/w5-op
 1395 2 10 11 10 89

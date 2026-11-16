@@ -1483,6 +1483,87 @@
          (wasm/drop (eve_defer_seal_set prev))
          (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS bits)))
 
+     ;; ── THE PENDING STRUCT SEAL (c-speed U2.1 K6b; PLAN.md §2.B 2 "Content address" and B-1.0) ──────────────────────
+     ;; No seal ever ran over a slab struct (sstruct.vs: init_block_extcid writes its SHA field as 32 zero bytes, and no
+     ;; builder seals), so _slot_image's tier 1 copied the zero SHA into every parent slot: every struct, and every tuple,
+     ;; carried ONE digest — an atom CAS compared equal digests across different values (a lost update), and a hash memo
+     ;; keyed by digest collided. MEASURED (u2/rigs/k6a.log): two structs of different content imaged A == B == zero. A
+     ;; struct is now sealed at its first image read, once, as a pending vector is (vec_seal_pending): a T_SSTRUCT block
+     ;; whose SHA field is all zero is PENDING. Its digest is THE SEAL IMAGE of its body (_ser_walk's T_SSTRUCT arm,
+     ;; _ser_struct): [tag][flags][pad][shape] and each field's own bytes in the shape's order, a REF field as its slot's
+     ;; 32-byte image — the alignment gaps and the tail padding to the stride, which no builder writes (rule 12: stale
+     ;; bytes, never zeroed), left out. So equal content seals equal and different content apart. The in-place writers
+     ;; (sstruct.vs struct_put*, struct_set_mut) are the builder's, before the block is published and imaged; a write
+     ;; after the first image read is not re-sealed. Two threads sealing one pending struct write the same bytes.
+     ;; _sst_is_pending(blk) → 1 iff blk is a slab struct (sstruct.vs: CID word 0, its own offset @+16 — tally.vs tl_edges'
+     ;; test — tag T_SSTRUCT @+256, an allocation of at least 288 B: tier 1's own bound) whose SHA's FIRST WORD reads zero.
+     ;; On every image read (_slot_image), so the cheapest test leads: CID word 0 is non-zero for every collection, box,
+     ;; string and FORM frame, one load (blk + 288 inside the memory, proved first, covers every word read here).
+     ;; THE PUBLISHED SEAL (K2, STATUS-CLOJURE-RUNTIME entry 5 B (2)): word 0 is read with one atomic load, and the seal
+     ;; (_sst_seal_publish) stores it LAST, after words 1..3 — so a struct whose word 0 is zero is pending whatever its tail
+     ;; holds, and a non-zero word 0 means the whole digest is in place. Before, the test was _sha32_zero over all four
+     ;; words and the seal 32 plain byte stores: a reader on another thread between the first store and the last took the
+     ;; half-written digest for sealed and copied it (kernel_direct_sstruct_seal_publish.py p1). The SHA field is a
+     ;; class-(d) word (ks.vs: block bytes under the keystream; atomics are never lowered), so the atomic load and store
+     ;; are ks.vs's ks_atomic_load64 / ks_atomic_store64, which translate the domain as the lowered plain accesses do.
+     (wasm/defn- _sst_is_pending [blk]
+       (wasm/when (wasm/<u blk (wasm/global-get HEADER_SIZE)) (wasm/return 0))
+       (wasm/when (wasm/>u blk (wasm/- (wasm/* (wasm/memory-size) 65536) 288)) (wasm/return 0))
+       (wasm/when (wasm/i32-load blk :memory data) (wasm/return 0))
+       (wasm/when (wasm/not= (wasm/i32-load (wasm/+ blk 16) :memory data) blk) (wasm/return 0))
+       (wasm/when (wasm/not= (read_block_type_tag blk) (wasm/global-get T_SSTRUCT)) (wasm/return 0))
+       (wasm/when (wasm/<u (eve_block_alloc_size blk) 288) (wasm/return 0))
+       (wasm/= (ks_atomic_load64 (wasm/+ blk (wasm/global-get EXTCID_SHA_OFF))) 0N))
+     ;; _sst_seal_publish(blk, payload_size) — seal_block's general arm for a pending struct, the digest PUBLISHED (K2):
+     ;; THE SEAL IMAGE is hashed as _seal_sha0 hashes it (the stream state call-local, F12's reserve on exhaustion) but
+     ;; finalized into the stream state's own first 32 bytes — sha256_stream_final reads each state word before it writes
+     ;; that word's bytes, so the state is its own output — then stored into the block's SHA field: words 1..3 first,
+     ;; word 0 LAST with one atomic store (ks_atomic_store64: the field is keystreamed block bytes, ks.vs class (d)).
+     ;; _sst_is_pending's atomic load of word 0 (ks_atomic_load64) pairs with it: a reader that sees word 0
+     ;; non-zero sees the three words stored before it; one that sees zero seals the block itself and writes the same
+     ;; bytes (two threads sealing one pending struct still write the same bytes). The seal-equality bits are stored as
+     ;; seal_block stores them (_seal_bits_store), after the digest. A struct is never deferred and never a T_VEC, so
+     ;; seal_block's two other arms do not apply here.
+     (wasm/defn- _sst_seal_publish {:return :none} [blk payload_size]
+       (wasm/let [w :- :i32 (rt_alloc_manual (size_to_class (wasm/global-get SER_W_SHA)))
+               emerg :- :i32 0
+               sha :- :i32 (wasm/+ blk (wasm/global-get EXTCID_SHA_OFF))]
+         (wasm/when (wasm/< w 0)
+           (wasm/set! w (_seal_emerg_m))
+           (wasm/set! emerg 1))
+         (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS 0)
+         (sha256_stream_init w)
+         (_ser_walk w 1 blk payload_size)
+         (wasm/when (wasm/bit-and (wasm/i32-load (wasm/+ blk (wasm/global-get EXTCID_FLAGS_OFF)) :memory data)
+                                  (wasm/global-get EXTCID_F_ATTESTED))
+           (sha256_stream_update w (wasm/+ blk (wasm/global-get EXTCID_ATTEST_OFF)) (wasm/global-get EXTCID_ATTEST_SIZE)))
+         (sha256_stream_final w w)
+         (wasm/i64-store (wasm/+ sha 8) (wasm/i64-load (wasm/+ w 8) :memory data) :memory data)
+         (wasm/i64-store (wasm/+ sha 16) (wasm/i64-load (wasm/+ w 16) :memory data) :memory data)
+         (wasm/i64-store (wasm/+ sha 24) (wasm/i64-load (wasm/+ w 24) :memory data) :memory data)
+         (ks_atomic_store64 sha (wasm/i64-load w :memory data))
+         (wasm/if emerg
+           (wasm/global-set ThreadUnsafe_EVE_SEAL_EMERG_M 0)
+           (wasm/drop (free_block_off w)))
+         (_seal_bits_store blk)))
+     ;; sstruct_seal_pending(blk) — a pending slab struct sealed now (_sst_seal_publish over its body: payload stride − 1
+     ;; bytes past the tag), with the defer flag off and the walk's seal-equality accumulator kept across it, as
+     ;; vec_seal_pending (this seal may run inside another block's seal walk). A body the block cannot hold (a stride
+     ;; past its allocation) is left unsealed. Any other block: nothing.
+     (wasm/defn sstruct_seal_pending {:return :none} [blk]
+       (wasm/let [prev :- :i32 0
+               bits :- :i32 0
+               stride :- :i32 0]
+         (wasm/when (wasm/zero? (_sst_is_pending blk)) (wasm/return))
+         (wasm/set! stride (shape_stride (struct_shape blk)))
+         (wasm/when (wasm/<u stride 8) (wasm/return))
+         (wasm/when (wasm/>u (wasm/+ 256 stride) (eve_block_alloc_size blk)) (wasm/return))
+         (wasm/set! bits (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS))
+         (wasm/set! prev (eve_defer_seal_set 0))
+         (_sst_seal_publish blk (wasm/- stride 1))
+         (wasm/drop (eve_defer_seal_set prev))
+         (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS bits)))
+
      ;; _vec_leaf_hash(node, from, to) — the one vec node digest: [tag+flags+pad:9] then each occupied slot's image
      ;; (_ser_slot over the stream state alone: SHA only, no out cursor — a deferred slot's image computed on demand).
      ;; The stream resumes from the record when it holds m = from or from − 1 slots (m even, m > 0) of THIS node (its tag
@@ -2355,6 +2436,51 @@
          (wasm/when (wasm/>u (wasm/+ off (wasm/+ (wasm/global-get HOLD_CLO_HDR) (wasm/shl n 2))) end) (wasm/return -1))
          n))
 
+     ;; THE SCRATCH BACKSTOP (c-speed U2.1 K5; PLAN.md §2.A "Backstops", vs/bench/runs-2026-11-05/cspeed/PLAN.md:85-183). A
+     ;; per-thread scratch run (vs.ThreadUnsafePscr) is claimed and marked exactly like an mm_reserve window — every region
+     ;; recorded foreign (region_foreign_mark), a non-page tombstone at every later region base, the run count @+4, 'PSCR'
+     ;; @+8 and 'FRGN' @+0 stored last — and holds no value: no address in it may become a value word (rule 12 (b)). So a
+     ;; scratch address that reaches a counted store (tally.vs tl_hold_d / tl_hold_d_u0, tally_hold's d = 0 arms), a
+     ;; permanent hold (tally_permanent) or a region bind (_hold_bind_at below) TRAPS here instead of being "held
+     ;; nothing". Each caller reaches it only for a word it does not describe. Bounds first, tl_desc's own guards in its
+     ;; order: at least HEADER_SIZE (the base below cannot wrap), 4-aligned (no block address is otherwise), v + 32 inside
+     ;; the memory; then the region base is v's own (a mask: region-aligned and 64 KiB-aligned, so its +0..+11 lie inside
+     ;; the memory) and only its +0 and +8 are read — the words tl_desc and region_adopted_base already read there (a
+     ;; non-page region base is raw under the keystream: ks.vs class (b)). A foreign run without 'PSCR' (an mm_reserve
+     ;; window, _pt_refuse's region) answers as before: nothing traps.
+     ;; THE LATER REGIONS OF A RUN (K2, STATUS-CLOJURE-RUNTIME entry 5 B (4)): past a run's first MiB every region base
+     ;; holds the -1 tombstone, not 'FRGN', and the backstop read only v's own base — an address in a grown run's second
+     ;; region or beyond answered "held nothing" like any garbage word (vs/wasm-threads/tests/kernel_direct_pscr_backstop.py
+     ;; b7 is the pin). Now a -1 base is followed back: only a region the foreign record names can be a run's, so the
+     ;; record is asked first (no byte read), then the walk steps back one region at a time over the tombstones to the
+     ;; first base holding another word, which must be the run's own — 'FRGN', 'PSCR', and a region count (+4) that
+     ;; reaches v. A -1 that is a window's data, or a foreign region past a run's count, answers as before (b8).
+     (wasm/defn- _pscr_backstop {:return :none} [v]
+       (wasm/let [region :- :i32 0]
+         (wasm/when (wasm/<u v (wasm/global-get HEADER_SIZE)) (wasm/return))
+         (wasm/when (wasm/bit-and v 3) (wasm/return))
+         (wasm/when (wasm/>u v (wasm/- (wasm/shl (wasm/memory-size) 16) 32)) (wasm/return))
+         (wasm/set! region (wasm/+ (wasm/global-get HEADER_SIZE)
+                                   (wasm/bit-and (wasm/- v (wasm/global-get HEADER_SIZE))
+                                                 (wasm/- 0 (wasm/global-get REGION_SIZE)))))
+         (wasm/when (wasm/= (wasm/i32-load region :memory data) -1)
+           (wasm/when (wasm/zero? (region_in_foreign_run v)) (wasm/return))
+           (wasm/block found
+             (wasm/loop back
+               (wasm/when (wasm/<=u region (wasm/global-get HEADER_SIZE)) (wasm/return))
+               (wasm/set! region (wasm/- region (wasm/global-get REGION_SIZE)))
+               (wasm/br-if found (wasm/not= (wasm/i32-load region :memory data) -1))
+               (wasm/br back)))
+           (wasm/when (wasm/not= (wasm/i32-load region :memory data) 1313296966) (wasm/return))              ;; 'FRGN'
+           (wasm/when (wasm/not= (wasm/i32-load (wasm/+ region 8) :memory data) 1380143952) (wasm/return))   ;; 'PSCR'
+           (wasm/when (wasm/>=u v (wasm/+ region (wasm/* (wasm/i32-load (wasm/+ region 4) :memory data)
+                                                        (wasm/global-get REGION_SIZE))))
+             (wasm/return))                                                                                  ;; past the run
+           (wasm/unreachable))
+         (wasm/when (wasm/not= (wasm/i32-load region :memory data) 1313296966) (wasm/return))              ;; 'FRGN'
+         (wasm/when (wasm/not= (wasm/i32-load (wasm/+ region 8) :memory data) 1380143952) (wasm/return))   ;; 'PSCR'
+         (wasm/unreachable)))
+
      (wasm/defn- _hold_bind_at [off depth]
        (wasm/let [b :- :i32 (_hold_region off)
                n :- :i32 0
@@ -2364,6 +2490,9 @@
            (wasm/when (wasm/< (region_hold_add b 1) 0) (wasm/return 0))
            (_hold_push b)
            (wasm/return 1))
+         ;; no adopted page: a scratch address (the bound word, or a closure's capture) traps (K5), before any byte of the
+         ;; run is read as a closure
+         (_pscr_backstop off)
          (wasm/when (wasm/>=u depth (wasm/global-get HOLD_CLO_DEPTH)) (wasm/return 0))
          (wasm/set! n (_hold_clo_capc off))
          (wasm/when (wasm/< n 0) (wasm/return 0))
@@ -3810,6 +3939,32 @@
      ;; children then kv values; HAMT collision kv values; one slot for T_LIST / T_MAP / T_SET / t-rb-root and a list
      ;; node's value region; two for T_RB_NODE), then the rest of the sealed range as content. Every position is its
      ;; owner's global.
+     ;; _ser_struct(w, ps, blk, cur, end) → the cursor at end: a slab struct's image (c-speed U2.1 K6b, THE PENDING STRUCT
+     ;; SEAL): its header [tag][flags][pad][shape] (blk + 256 .. + 264, every byte struct_alloc writes), then each field of
+     ;; its shape in order — a REF field (type 4) its slot imaged by _ser_slot (the child's 32-byte image, the head left
+     ;; out), any other its own ss_type_size bytes raw. The gap before a field (its alignment) and the tail after the last
+     ;; one (the stride's rounding) are passed over: no builder writes them, so their stale bytes never reach a digest.
+     (wasm/defn- _ser_struct [w ps blk cur end]
+       (wasm/let [sh :- :i32 (struct_shape blk)
+               n :- :i32 0
+               i :- :i32 0
+               t :- :i32 0
+               a :- :i32 0]
+         (wasm/set! n (shape_count sh))
+         (wasm/set! cur (_ser_raw_to w ps cur (wasm/+ blk 264) end))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! t (shape_field_type sh i))
+             (wasm/set! a (struct_field_addr blk i))
+             (wasm/set! cur (_ser_skip_to cur a end))
+             (wasm/if (wasm/= t 4)
+               (wasm/set! cur (_ser_slot w ps cur a end))
+               (wasm/set! cur (_ser_raw_to w ps cur (wasm/+ a (ss_type_size t)) end)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (_ser_skip_to cur end end)))
+
      (wasm/defn- _ser_walk {:return :none} [w ps blk payload_size]
        (wasm/let [tag :- :i32 (read_block_type_tag blk)
                end :- :i32 (wasm/+ blk (wasm/+ (wasm/global-get EVE_BLOCK_PAYLOAD_OFF) payload_size))
@@ -3866,6 +4021,9 @@
          (wasm/when (wasm/= tag (wasm/global-get T_RB_NODE))
            (wasm/set! cur (_ser_slot w ps cur (wasm/+ blk (wasm/global-get RB_LEFT_OFF)) end))    ;; left
            (wasm/set! cur (_ser_slot w ps cur (wasm/+ blk (wasm/global-get RB_RIGHT_OFF)) end)))   ;; right
+         ;; a slab struct (c-speed U2.1 K6b): its header and its fields, the gaps and the tail left out (_ser_struct)
+         (wasm/when (wasm/= tag (wasm/global-get T_SSTRUCT))
+           (wasm/set! cur (_ser_struct w ps blk cur end)))
          (wasm/drop (_ser_raw_to w ps cur end end))))
 
      ;; ============================================================
@@ -4024,8 +4182,8 @@
      ;; construction, not by avoiding the caller.**
      ;;
      ;; Full-init: every one of the 32 image bytes is written on every
-     ;; call (rule 12 — the explicit zero pads are field init, the
-     ;; lazy_stage_local pattern, not a scrub). No scratch, no new
+     ;; call (rule 12 — the explicit zero pads are field init, as
+     ;; slot_store writes every byte of a slot, not a scrub). No scratch, no new
      ;; state; reads only child bytes the guard proved mapped.
      ;;
      ;; THE SLOT STORE (IMPL-PLAN.md §2.1, R-A1.1). Every slot writer (vec.vs, list.vs, hamt.vs write_extcid_local and
@@ -4133,6 +4291,8 @@
            (wasm/return (wasm/global-get EXTCID_F_IDENT)))
          ;; THE PENDING VECTOR SEAL (U1): a pending T_VEC child is sealed now, once, before its image is read
          (vec_seal_pending child_block)
+         ;; THE PENDING STRUCT SEAL (c-speed U2.1 K6b): so is a pending slab struct, so tier 1 copies its content's SHA
+         (sstruct_seal_pending child_block)
          (wasm/set! asize (eve_block_alloc_size child_block))
          (wasm/set! cid_lo (wasm/i64-load child_block :memory data))
          (wasm/set! cid_hi (wasm/i64-load (wasm/+ child_block 8) :memory data))

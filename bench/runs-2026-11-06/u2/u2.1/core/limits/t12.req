@@ -1,0 +1,14 @@
+(in-ns (quote vs.core))
+
+(declare rt-call2 rt-seqat set-defer-seal! prog--reduce--3)
+
+(defn sp-out [g f init c] (str g (prog--reduce--3 (fn [acc x] (rt-call2 f acc x)) init c)))
+(sp-out "" (fn [a x] (+ a x)) 0 [1 2 3])
+
+(defn sp-in3 [f init c] (let [p (set-defer-seal! true)] (try (str (prog--reduce--3 (fn [acc x] (rt-call2 f acc x)) init c)) (finally (set-defer-seal! p)))))
+(sp-in3 (fn [a x] (+ a x)) 0 [1 2 3])
+
+(defn sp-in4 [g f init c] (let [p (set-defer-seal! true)] (try (str g (prog--reduce--3 (fn [acc x] (rt-call2 f acc x)) init c)) (finally (set-defer-seal! p)))))
+(sp-in4 "" (fn [a x] (+ a x)) 0 [1 2 3])
+
+(str (set-defer-seal! false))

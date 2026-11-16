@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/line-view-grow-once!
+source src/vs/core.vs
+span sha256:dbae355c77f4cfc06a441f11ad7a1855b8aea4a06618bab9e33cd3d189802195 225
+module fn fn.wasm sha256:0dedb121e5ce751c0aba903ddddc080432a5b670c3bc5a5b197d10a5e441a84c 887 kind=1
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "js/kr.runtime_deref"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-vcount"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/line-view-offs-grow"
+leaf fn 6 "vs.core/lazy-cas!"
+inline vs.core/line-view-offs-done?
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

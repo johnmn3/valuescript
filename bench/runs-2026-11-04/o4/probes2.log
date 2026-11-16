@@ -1,0 +1,7 @@
+# O4 array-store probes, 19:54 ET, pair d96a5aa51e72963b
+PROBE arr_big n=1000000 {"rc": 0, "wall_s": 1.25, "user_s": 1.1979, "sys_s": 0.052, "maxrss_mb": 93.9, "timed_out": false} out=1004999 
+PROBE arr_big n=2000000 {"rc": 0, "wall_s": 2.6603, "user_s": 2.5321, "sys_s": 0.0638, "maxrss_mb": 144.0, "timed_out": false} out=2004999 
+PROBE arr_big n=4000000 {"rc": 0, "wall_s": 4.9739, "user_s": 4.8516, "sys_s": 0.0718, "maxrss_mb": 243.9, "timed_out": false} out=4004999 
+PROBE box_let n=1000000 {"rc": 0, "wall_s": 0.305, "user_s": 0.2727, "sys_s": 0.0154, "maxrss_mb": 34.6, "timed_out": false} out=1004999 
+PROBE box_let n=2000000 {"rc": 0, "wall_s": 0.5411, "user_s": 0.528, "sys_s": 0.0119, "maxrss_mb": 34.5, "timed_out": false} out=2004999 
+PROBE box_let n=4000000 {"rc": 0, "wall_s": 1.041, "user_s": 1.0245, "sys_s": 0.016, "maxrss_mb": 34.5, "timed_out": false} out=4004999 

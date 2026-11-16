@@ -1,33 +1,33 @@
 vs-record 1
 name vs.core/prog-h-halt-rf
 source src/vs/core.vs
-span sha256:9c9ae08c1b8d17d6fdbf36e66cfaf8c8b1441ff317464e74f0f62abbd852bb52 863
-module fn fn.wasm sha256:c3fce92930f35b8fde901e759e6970507eb9910b9df7ed57848dccb7bcd75fbf 432 kind=1
-module clo-25cce24db9d1fb49 clo-25cce24db9d1fb49.wasm sha256:309e472cb9c8995f3d7dc1832e80c20dde490a9ed32bde20b3e8cf1fd9df957f 1443 kind=1 cid=clo-25cce24db9d1fb49 capc=3 argc=1
-leaf fn 0 "clo-25cce24db9d1fb49"
-leaf fn 1 "vs.core/rt-vfn"
-leaf clo-25cce24db9d1fb49 0 "vs.core/prog-h-count-any"
-leaf clo-25cce24db9d1fb49 1 "values-equal"
-leaf clo-25cce24db9d1fb49 2 "vs.core/rt-call0"
-leaf clo-25cce24db9d1fb49 3 "vs.core/prog--first"
-leaf clo-25cce24db9d1fb49 4 "vs.core/rt-map?"
-leaf clo-25cce24db9d1fb49 5 "\x02:clojure.core/halt"
-leaf clo-25cce24db9d1fb49 6 "vs.core/prog--contains?--2"
-leaf clo-25cce24db9d1fb49 7 "vs.core/rt-nil"
-leaf clo-25cce24db9d1fb49 8 "vs.core/-c2-get3"
-leaf clo-25cce24db9d1fb49 9 "vs.core/rt-call1"
-leaf clo-25cce24db9d1fb49 10 "vs.core/prog--next"
-leaf clo-25cce24db9d1fb49 11 "vs.core/rt-truthy?"
-leaf clo-25cce24db9d1fb49 12 "vs.core/rt-map0"
-leaf clo-25cce24db9d1fb49 13 "vs.core/rt-nil?"
-leaf clo-25cce24db9d1fb49 14 "vs.core/rt-call2"
-leaf clo-25cce24db9d1fb49 15 "vs.core/rt-passoc"
-leaf clo-25cce24db9d1fb49 16 "\x02:vs-type"
-leaf clo-25cce24db9d1fb49 17 "clojure.lang.Reduced"
-leaf clo-25cce24db9d1fb49 18 "\x02:val"
+span sha256:286bc9abcc5e6f3ceaf700c4c62eb4a5cb57513ea6767e0f1678965f5e35768e 861
+module fn fn.wasm sha256:2d0f6e46cad08eab29cf07d79f7926a0caf59020447349cdd06e9b07e18bb046 596 kind=1
+module clo-ee2983d5dcad2f34 clo-ee2983d5dcad2f34.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-ee2983d5dcad2f34 capc=1 argc=0
+module clo-61c5a1a52479fdd6 clo-61c5a1a52479fdd6.wasm sha256:507ca6f2d70be65c52ddb560acc67c5f1bfc1e3569d9cc99f7354b4205c49cae 683 kind=1 cid=clo-61c5a1a52479fdd6 capc=1 argc=1
+module clo-81f96b54f04b0587 clo-81f96b54f04b0587.wasm sha256:fd8650b21377206c927c81bc6779786ad699e6610b190eacb1357a613de38f13 923 kind=1 cid=clo-81f96b54f04b0587 capc=1 argc=2
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "identity"
+leaf fn 2 "clo-ee2983d5dcad2f34"
+leaf fn 3 "clo-61c5a1a52479fdd6"
+leaf fn 4 "clo-81f96b54f04b0587"
+leaf fn 5 "vs.core/rt-afn"
+leaf clo-ee2983d5dcad2f34 0 "vs.core/rt-call0"
+leaf clo-61c5a1a52479fdd6 0 "vs.core/rt-map?"
+leaf clo-61c5a1a52479fdd6 1 "\x02:clojure.core/halt"
+leaf clo-61c5a1a52479fdd6 2 "vs.core/prog--contains?--2"
+leaf clo-61c5a1a52479fdd6 3 "vs.core/rt-nil"
+leaf clo-61c5a1a52479fdd6 4 "vs.core/-c2-get3"
+leaf clo-61c5a1a52479fdd6 5 "vs.core/rt-call1"
+leaf clo-81f96b54f04b0587 0 "vs.core/rt-seqat"
+leaf clo-81f96b54f04b0587 1 "vs.core/rt-call1"
+leaf clo-81f96b54f04b0587 2 "vs.core/rt-truthy?"
+leaf clo-81f96b54f04b0587 3 "vs.core/rt-map0"
+leaf clo-81f96b54f04b0587 4 "\x02:clojure.core/halt"
+leaf clo-81f96b54f04b0587 5 "vs.core/rt-nil?"
+leaf clo-81f96b54f04b0587 6 "vs.core/rt-call2"
+leaf clo-81f96b54f04b0587 7 "vs.core/rt-passoc"
+leaf clo-81f96b54f04b0587 8 "vs.core/frame-create"
 inline vs.core/prog--reduced--1
-inline vs.core/prog-h-rf-a
-inline vs.core/prog-h-rf-b
-inline vs.core/prog-h-rf-n
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

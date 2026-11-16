@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-recur
 source src/vs/wasm/backend.vs
 span sha256:d6fd669cc49e24462e3f0c6b12c02dede09a8bf7ba5c5e7e80e2787262cead55 3038
-module fn fn.wasm sha256:817a2e184799af2bd01bfbe390aab46424e63f50d1ab9a8013e4b59fe2a6f4fb 3588 kind=1
+module fn fn.wasm sha256:dccde9ec3f0a7c22bbbc9a190ea744cfc7efb23da9e8a780785709f5de08d071 3793 kind=1
 module clo-c09980b82735b5fe clo-c09980b82735b5fe.wasm sha256:06a6dc5e43b385384873ebd0bd8064595a0a2d8bc1f6c4212f6b40c8ed6413e5 454 kind=1 cid=clo-c09980b82735b5fe capc=2 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "identity"
@@ -62,4 +62,4 @@ inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/d-sc-close-neutral-all
 inline vs.wasm.backend/lsym
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

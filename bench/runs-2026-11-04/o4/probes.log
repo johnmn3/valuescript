@@ -1,0 +1,10 @@
+# O4 boxing probes, 19:53 ET, pair d96a5aa51e72963b, load 0.43
+PROBE box_big n=1000000 {"rc": 0, "wall_s": 0.3003, "user_s": 0.28, "sys_s": 0.02, "maxrss_mb": 34.8, "timed_out": false} out=1000000 
+PROBE box_big n=2000000 {"rc": 0, "wall_s": 0.5989, "user_s": 0.5585, "sys_s": 0.016, "maxrss_mb": 34.6, "timed_out": false} out=2000000 
+PROBE box_big n=4000000 {"rc": 0, "wall_s": 1.0984, "user_s": 1.0667, "sys_s": 0.0239, "maxrss_mb": 34.6, "timed_out": false} out=4000000 
+PROBE box_small n=1000000 {"rc": 0, "wall_s": 0.0367, "user_s": 0.0202, "sys_s": 0.0162, "maxrss_mb": 34.2, "timed_out": false} out=1000000 
+PROBE box_small n=2000000 {"rc": 0, "wall_s": 0.0386, "user_s": 0.0247, "sys_s": 0.0142, "maxrss_mb": 34.2, "timed_out": false} out=2000000 
+PROBE box_small n=4000000 {"rc": 0, "wall_s": 0.0383, "user_s": 0.0345, "sys_s": 0.0043, "maxrss_mb": 34.6, "timed_out": false} out=4000000 
+PROBE arr_small n=1000000 {"rc": 0, "wall_s": 0.1522, "user_s": 0.1364, "sys_s": 0.0161, "maxrss_mb": 49.2, "timed_out": false} out=1000000 
+PROBE arr_small n=2000000 {"rc": 0, "wall_s": 0.2744, "user_s": 0.2427, "sys_s": 0.0187, "maxrss_mb": 49.2, "timed_out": false} out=2000000 
+PROBE arr_small n=4000000 {"rc": 0, "wall_s": 0.4583, "user_s": 0.4304, "sys_s": 0.0262, "maxrss_mb": 49.1, "timed_out": false} out=4000000 

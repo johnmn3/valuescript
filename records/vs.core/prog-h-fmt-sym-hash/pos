@@ -2,7 +2,7 @@
 vs-pos 1 relative
 327 2 2 28 2 54
 336 2 2 3 2 102 vs.core/prog-h-fmt-hash-combine
-338 2 2 59 2 71
+338 2 -32 44 -32 75 vs.core/prog-h-fmt-i32
 427 2 2 55 2 101
 434 2 2 74 2 100
 443 2 2 55 2 101

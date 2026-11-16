@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzhofstep
 source src/vs/core.vs
 span sha256:088bc75b50e95a52d92dbc03a9b87e7e34d0f2cd695aa50b02ef35742d3cc889 1042
-module fn fn.wasm sha256:bb43194e72e59596cb5ed2286badded7e5e2d25e07c2e87544dce73d0dd8c422 4487 kind=1
+module fn fn.wasm sha256:853058bfba8ddc62af9b88295f4cbd1da5b25b174fae8174e6d6bdd80ed78459 4948 kind=1
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -26,15 +26,19 @@ leaf fn 19 "vs.core/rt-map?"
 leaf fn 20 "vs.core/rt-items"
 leaf fn 21 "vs.core/prog-h-ea?"
 leaf fn 22 "vs.core/prog-h-ea-snapshot"
-leaf fn 23 "java.lang.IllegalArgumentException"
-leaf fn 24 "Don't know how to create ISeq from: "
-leaf fn 25 "vs.core/prog-h-class-name"
-leaf fn 26 "vs.core/rt-scat"
-leaf fn 27 "vs.core/prog-h-throwable"
-leaf fn 28 "throw-error"
-leaf fn 29 "vs.core/rt-lix"
-leaf fn 30 "vs.core/rt-accpush"
-leaf fn 31 "vs.core/prog-h-lzhofix"
+leaf fn 23 "vs.core/line-range?"
+leaf fn 24 " vs-line-range-lines"
+leaf fn 25 "vs.core/prog-h-struct-call"
+leaf fn 26 "vs.core/line-view?"
+leaf fn 27 "java.lang.IllegalArgumentException"
+leaf fn 28 "Don't know how to create ISeq from: "
+leaf fn 29 "vs.core/prog-h-class-name"
+leaf fn 30 "vs.core/rt-scat"
+leaf fn 31 "vs.core/prog-h-throwable"
+leaf fn 32 "throw-error"
+leaf fn 33 "vs.core/rt-lix"
+leaf fn 34 "vs.core/rt-accpush"
+leaf fn 35 "vs.core/prog-h-lzhofix"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzcall
 inline vs.core/prog-h-lzchunk
@@ -45,4 +49,4 @@ inline vs.core/prog-h-lzk
 inline vs.core/prog-h-lzst
 inline vs.core/prog-h-lzval
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

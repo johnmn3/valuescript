@@ -1,0 +1,10 @@
+(ns rr)
+(let [r (reduced (reduced [1 2 3]))]
+  (println "A" (reduced? r) (reduced? @r) (reduced? @@r))
+  (println "B" (deref (deref r)))
+  (let [x @r] (println "C" (reduced? x) @x (deref x)))
+  (println "D" (unreduced (unreduced r)))
+  (dotimes [_ 3000] (vec (range 20)))
+  (println "E" (reduced? @r) (reduced? @@r) @@r))
+(let [r2 (reduced 7)] (println "F" @r2 (deref r2)))
+(let [r3 (reduced (reduced 7))] (println "G" @@r3 (deref @r3)))

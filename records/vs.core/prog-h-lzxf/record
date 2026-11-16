@@ -3,7 +3,7 @@ name vs.core/prog-h-lzxf
 source src/vs/core.vs
 span sha256:9435a7c5d8584134a0c22922181a83bf0506393f68587cc1a1f9e0e4d4479d5e 668
 module fn fn.wasm sha256:d7f4807b5f9a2538d3ab3e655a2dd17f51b71e4590d48c7104bd6347ee49efb9 431 kind=1
-module clo-070c880c51cc6dd2 clo-070c880c51cc6dd2.wasm sha256:ac2b57cae7d8d436b171c4d19e9be18085a7cb7fad6a2c136704b63ee1ed3c5d 2479 kind=1 cid=clo-070c880c51cc6dd2 capc=3 argc=0
+module clo-070c880c51cc6dd2 clo-070c880c51cc6dd2.wasm sha256:ba057454a1eec190e39d106c5ce23ed18b16e56797472a6b5a93bb5ea2661bca 2713 kind=1 cid=clo-070c880c51cc6dd2 capc=3 argc=0
 leaf fn 0 "clo-070c880c51cc6dd2"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-070c880c51cc6dd2 0 "vs.core/rt-hof-at"
@@ -14,15 +14,16 @@ leaf clo-070c880c51cc6dd2 4 "vs.core/prog-h-lzstep"
 leaf clo-070c880c51cc6dd2 5 "vs.core/rt-nil?"
 leaf clo-070c880c51cc6dd2 6 "vs.core/prog-h-hof-xfdone"
 leaf clo-070c880c51cc6dd2 7 "vs.core/rt-cell-first"
-leaf clo-070c880c51cc6dd2 8 "vs.core/prog-h-hof-xfpush"
-leaf clo-070c880c51cc6dd2 9 "vs.core/rt-cell-rest"
-leaf clo-070c880c51cc6dd2 10 "identity"
-leaf clo-070c880c51cc6dd2 11 "vs.core/rt-nil"
-leaf clo-070c880c51cc6dd2 12 "vs.core/rt-accnew"
-leaf clo-070c880c51cc6dd2 13 "vs.core/rt-accpush"
-leaf clo-070c880c51cc6dd2 14 "vs.core/prog-h-lzxf"
-leaf clo-070c880c51cc6dd2 15 "vs.core/frame-create"
+leaf clo-070c880c51cc6dd2 8 "vs.core/prog-h-hof-xfstep"
+leaf clo-070c880c51cc6dd2 9 "values-equal"
+leaf clo-070c880c51cc6dd2 10 "vs.core/rt-cell-rest"
+leaf clo-070c880c51cc6dd2 11 "identity"
+leaf clo-070c880c51cc6dd2 12 "vs.core/rt-nil"
+leaf clo-070c880c51cc6dd2 13 "vs.core/rt-accnew"
+leaf clo-070c880c51cc6dd2 14 "vs.core/rt-accpush"
+leaf clo-070c880c51cc6dd2 15 "vs.core/prog-h-lzxf"
+leaf clo-070c880c51cc6dd2 16 "vs.core/frame-create"
 inline vs.core/prog-h-lzchunk
 inline vs.core/prog-h-lzxfpull
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

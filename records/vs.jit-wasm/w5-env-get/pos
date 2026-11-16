@@ -10,8 +10,6 @@ vs-pos 1 relative
 1936 2 5 9 5 72
 1938 2 5 47 5 54
 1944 2 5 36 5 55 vs.jit-wasm/-vnth
-2605 2 -246 41 -246 58 vs.jit-wasm/call-arg
-2837 2 5 36 5 55 vs.jit-wasm/-vnth
 2906 2 5 9 5 72
 2907 2 5 63 5 70
 2913 2 5 9 5 72

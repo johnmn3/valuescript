@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/lit-typed-form
+source src/vs/analyzer.vs
+span sha256:86c6861176697e6681abbf83fe90fcc6f35e40007fc0ae7a822a41cbce57e256 1058
+module fn fn.wasm sha256:b6332eb30171575a0f5081aee74d902dc16ed0f48237614f4616cc164cf7580e 2392 kind=1
+leaf fn 0 "vs.analyzer/reader-form-meta-form"
+leaf fn 1 "vs.analyzer/lit-tag-sym"
+leaf fn 2 "vs.analyzer-scope/nsc-name"
+leaf fn 3 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 4 "/"
+leaf fn 5 "str"
+leaf fn 6 "vs.analyzer/lit-typed-fields"
+leaf fn 7 "js-nth"
+leaf fn 8 "form-count"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.analyzer/lit-elem-ok?"
+leaf fn 11 "vs.analyzer/lit-typed-build"
+layout value
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

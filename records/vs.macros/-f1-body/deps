@@ -1,0 +1,17 @@
++
+<
+vs.form-runtime/formCount
+vs.macros/-core-sym
+vs.macros/-f1-apply
+vs.macros/-f1-t
+vs.macros/-f1-tj
+vs.macros/-fnth
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-list4
+vs.macros/-sym
+vs.macros/-val-eq
+vs.macros/-vec1
+vs.macros/-vec2
+vs.macros/cond-core
+vs.macros/defn-core

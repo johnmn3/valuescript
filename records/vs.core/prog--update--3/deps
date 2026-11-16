@@ -1,4 +1,6 @@
 vs.core/-c2-get3
+vs.core/line-view-vec
+vs.core/line-view?
 vs.core/rt-call1
 vs.core/rt-nil
 vs.core/rt-passoc

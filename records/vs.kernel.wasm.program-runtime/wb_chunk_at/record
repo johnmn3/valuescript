@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/wb_chunk_at
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:09a60fb5fd6d51c81e9a44b46bf7c3f4a38d4716958faceabfcd8a8d2e02e246 400
-module kbody k1.body sha256:59a66e2cbf592ec6a6326f7444751bdb3fa93b0005476bafdcff03a1228134d6 62 mode=k1
+module kbody k1.body sha256:ee61259aab28ad9ee611f92fcf7075711c87b8c1635f3704dc47badfb7be44e8 62 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272

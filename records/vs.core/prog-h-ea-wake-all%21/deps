@@ -2,9 +2,9 @@
 <
 =
 js/kr.runtime_cas_BANG
+js/kr.runtime_deref
 vs.core/prog-h-ea-parked
 vs.core/prog-h-ea-wake1
-vs.core/rt-atom-peek
 vs.core/rt-nil
 vs.core/rt-seqat
 vs.core/rt-vcount

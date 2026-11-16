@@ -1,0 +1,10 @@
+ROW defn-multi/2 n=1000 ns_per_call=142 classes(allocs/frees)=c3=11/9 c4=11/10 c5=15/15 c7=5/7 c9=1/0 c10=1/1 c11=0/1 c12=1/1
+ROW local-arity2-second/2 n=1000 ns_per_call=6404 classes(allocs/frees)=c3=6/5 c4=4/4 c5=5007/5007 c7=5004/5006 c10=0/1
+ROW local-arity2-first/2 n=1000 ns_per_call=1760 classes(allocs/frees)=c3=6/5 c4=4/4 c5=1007/1007 c7=1004/1006 c10=0/1
+ROW local-arity3-third/2 n=1000 ns_per_call=13053 classes(allocs/frees)=c3=6/5 c4=4/4 c5=11007/11007 c7=11004/11006 c10=0/1
+ROW local-second/1 n=1000 ns_per_call=1565 classes(allocs/frees)=c3=6/5 c4=4/4 c5=1007/1007 c7=1004/1006 c10=0/1
+ROW local-rest/2 n=1000 ns_per_call=7558 classes(allocs/frees)=c3=1006/1005 c4=1004/1004 c5=5007/5007 c7=5004/5006 c10=0/1
+TYPE clojure.lang.AFunction true true
+ROW build-local n=1000 ns_per_call=22943 classes(allocs/frees)=c3=6/5 c4=3004/3001 c5=10008/10007 c7=9004/9001 c10=0/1
+DONE
+rc=0

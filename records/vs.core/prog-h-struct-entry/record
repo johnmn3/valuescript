@@ -1,14 +1,14 @@
 vs-record 1
 name vs.core/prog-h-struct-entry
 source src/vs/core.vs
-span sha256:21f02bead6af4ea45b3a25ada7fb05d3918010875e26974beb3caf06b93f4a3c 162
-module fn fn.wasm sha256:ad3e98a5f2697fdcbc3693eb87414dda6d1e2ca544b0b95c36a9d4bb3d3dc20b 610 kind=1
+span sha256:89de32b80264cf6e77e2f1bb2ca44ff6cc29b7634f3d9c93fd394ffd7cba2e5e 169
+module fn fn.wasm sha256:4b318404d9b6f6f59da2179c2270a921ad60704e520ff5f1cce72c3299f970be 609 kind=1
 leaf fn 0 " vs-struct-types"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 "vs.core/rt-atom-peek"
+leaf fn 4 "js/kr.runtime_deref"
 leaf fn 5 "vs.core/rt-struct-shape"
 leaf fn 6 "vs.core/-c2-get3"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

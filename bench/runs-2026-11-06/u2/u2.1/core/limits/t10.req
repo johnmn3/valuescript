@@ -1,0 +1,8 @@
+(in-ns (quote user))
+
+(defn my-inc [x] (+ x 1))
+(pr-str (vec (sequence (map my-inc) (range 70))))
+
+(pr-str (count (vec (sequence (map my-inc) (range 40)))))
+
+(pr-str (count (vec (sequence (map my-inc) (vec (range 70))))))

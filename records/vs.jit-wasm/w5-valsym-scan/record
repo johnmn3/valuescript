@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-valsym-scan
 source src/vs/jit_wasm.vs
 span sha256:3d3c9a0855ad8ccdd42114b74ca7598eecd76383d418b548f791cead78b59ea3 3867
-module fn fn.wasm sha256:a5df88313c7be1c7597c25719ee9720e1768ecbad8c06f065892ed9152817f39 7254 kind=1
+module fn fn.wasm sha256:3fadb7bcad3fa47331179e1b14cb4dca72041439d2db8c5e5efe62d9c37925e1 6764 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -47,4 +47,4 @@ inline vs.jit-wasm/recur-argc
 inline vs.jit-wasm/set-item
 inline vs.jit-wasm/vec-item
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

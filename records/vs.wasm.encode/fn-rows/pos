@@ -19,5 +19,5 @@ vs-pos 1 relative
 826 2 2 71 2 137
 833 2 2 63 2 138
 840 2 2 8 2 143
-882 2 0 38 0 40 vs.wasm.encode/lst
+882 2 0 46 0 63 vs.wasm.encode/lst
 1082 0 0 0 0 0

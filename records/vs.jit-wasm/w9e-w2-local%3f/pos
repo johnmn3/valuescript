@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
-339 2 -3 19 -3 28 vs.jit-wasm/-wsrn
-578 2 -7 11 -7 24 vs.jit-wasm/w9e-none?
-582 2 -3 19 -3 28 vs.jit-wasm/-wsrn
-583 2 -24 13 -24 85
-664 2 -3 19 -3 28 vs.jit-wasm/-wsrn
-757 2 1 28 1 43 vs.jit-wasm/ir-type-key
-835 2 -26 11 -24 86
+339 2 0 29 0 42 vs.jit-wasm/w9e-none?
+476 2 1 28 1 43 vs.jit-wasm/ir-type-key
+478 2 0 3 0 50
+482 2 1 28 1 43 vs.jit-wasm/ir-type-key
+583 2 -2 13 -2 55
+675 2 1 28 1 43 vs.jit-wasm/ir-type-key
+835 2 1 25 1 55
 852 0 0 0 0 0

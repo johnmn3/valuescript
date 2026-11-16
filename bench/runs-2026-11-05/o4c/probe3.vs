@@ -1,0 +1,6 @@
+(ns probe3 (:require [vs.memstat :as m]))
+(defn- live-blocks [] (reduce + (:live (:classes (m/snapshot)))))
+(defn- store-loop [n] (let [a (make-array 1)] (loop [i 0] (if (< i n) (do (aset a 0 (+ 5000 i)) (recur (inc i))) (aget a 0)))))
+(def b0 (live-blocks))
+(def r (store-loop 100000))
+(println "after-form" r (- (live-blocks) b0))

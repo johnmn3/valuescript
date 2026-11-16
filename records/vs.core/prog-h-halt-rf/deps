@@ -1,10 +1,7 @@
-=
 vs.core/-c2-get3
 vs.core/prog--contains?--2
 vs.core/prog--reduced--1
-vs.core/prog-h-rf-a
-vs.core/prog-h-rf-b
-vs.core/prog-h-rf-n
+vs.core/rt-afn
 vs.core/rt-call0
 vs.core/rt-call1
 vs.core/rt-call2
@@ -13,6 +10,6 @@ vs.core/rt-map?
 vs.core/rt-nil
 vs.core/rt-nil?
 vs.core/rt-passoc
+vs.core/rt-seqat
 vs.core/rt-truthy?
-vs.core/rt-vfn
 vs.macros/defn-core

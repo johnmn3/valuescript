@@ -1,0 +1,12 @@
++
+<
+=
+vs.core/prog-h-tuple-build
+vs.core/prog-h-tuple-shape
+vs.core/rt-long?
+vs.core/rt-nkind
+vs.core/rt-seqat
+vs.core/rt-vcount
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

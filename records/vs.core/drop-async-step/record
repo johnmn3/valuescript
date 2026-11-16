@@ -3,26 +3,25 @@ name vs.core/drop-async-step
 source src/vs/core.vs
 span sha256:970df462f4477fd0fac45cc4bbcfbb8563339417d5eed39f5a26b7a7c75deca5 404
 module fn fn.wasm sha256:504ec73fcef5b44bc4188abb1a74b36ad384726e061f05569f9094d073611e10 472 kind=1
-module clo-a3ce3c0b1576e514 clo-a3ce3c0b1576e514.wasm sha256:9faa4fa26880099865c843386510dd41a81173183cec2717fcfb1bc1744e3f10 1002 kind=1 cid=clo-a3ce3c0b1576e514 capc=1 argc=1
+module clo-a3ce3c0b1576e514 clo-a3ce3c0b1576e514.wasm sha256:5d864bdaf1b98a42c9bdabf6c63b64e079699d327b31d81925ac1d48028ccb92 1976 kind=1 cid=clo-a3ce3c0b1576e514 capc=1 argc=1
 leaf fn 0 "vs.core/async-iter-next"
 leaf fn 1 "clo-a3ce3c0b1576e514"
 leaf fn 2 "vs.core/prog-h-vfuture-then"
 leaf clo-a3ce3c0b1576e514 0 "\x02:done"
 leaf clo-a3ce3c0b1576e514 1 "vs.core/rt-nil"
 leaf clo-a3ce3c0b1576e514 2 "vs.core/-c2-get3"
-leaf clo-a3ce3c0b1576e514 3 "vs.core/strict-equal?"
-leaf clo-a3ce3c0b1576e514 4 "vs.core/rt-atom-peek"
-leaf clo-a3ce3c0b1576e514 5 "\x02:d"
-leaf clo-a3ce3c0b1576e514 6 "vs.core/rt-passoc"
-leaf clo-a3ce3c0b1576e514 7 "vs.core/rt-atom-write!"
-leaf clo-a3ce3c0b1576e514 8 "vs.core/rt-map0"
-leaf clo-a3ce3c0b1576e514 9 "\x02:value"
-leaf clo-a3ce3c0b1576e514 10 "\x02:i"
+leaf clo-a3ce3c0b1576e514 3 "vs.core/rt-ident?"
+leaf clo-a3ce3c0b1576e514 4 "\x02:d"
+leaf clo-a3ce3c0b1576e514 5 "vs.core/async-st-put!"
+leaf clo-a3ce3c0b1576e514 6 "vs.core/rt-map0"
+leaf clo-a3ce3c0b1576e514 7 "vs.core/rt-passoc"
+leaf clo-a3ce3c0b1576e514 8 "\x02:value"
+leaf clo-a3ce3c0b1576e514 9 "\x02:i"
+leaf clo-a3ce3c0b1576e514 10 "vs.core/async-st-get"
 leaf clo-a3ce3c0b1576e514 11 "\x02:n"
 leaf clo-a3ce3c0b1576e514 12 "vs.core/drop-async-step"
 leaf clo-a3ce3c0b1576e514 13 "vs.core/async-iter-yield"
 inline vs.core/async-iter-end
-inline vs.core/async-st-get
-inline vs.core/async-st-put!
+inline vs.core/strict-equal?
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

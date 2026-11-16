@@ -1,29 +1,39 @@
 vs-record 1
 name vs.core/prog--thread-pmap--2
 source src/vs/core.vs
-span sha256:553a9931d48fdc47d585af5df4a4745ec48ef08969b2be83ae76ab7b80cb944b 1091
-module fn fn.wasm sha256:90eb44c6cc628049b7318d516d338a6dced344ef22718c22121431da0d0bb4d4 1900 kind=1
-module clo-cc891833ed6542a6 clo-cc891833ed6542a6.wasm sha256:87b48c1b82b4387a93a041a45e73c649f695a4e1868505813481072ae669cca8 426 kind=1 cid=clo-cc891833ed6542a6 capc=1 argc=1
-leaf fn 0 "vs.core/prog--take--2"
-leaf fn 1 "vs.core/rt-count"
-leaf fn 2 "vs.core/prog--available-processors--0"
-leaf fn 3 "vs.core/rt-num"
-leaf fn 4 "vs.core/rt-nan?"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/prog-h-div0"
-leaf fn 7 "vs.core/rt-trunc-div"
-leaf fn 8 "vs.core/prog-h-quot-finite"
-leaf fn 9 "vs.core/prog--partition-all--2"
-leaf fn 10 "vs.core/prog-h-worker?"
-leaf fn 11 "clo-cc891833ed6542a6"
-leaf fn 12 "vs.core/prog--mapcat--2"
-leaf fn 13 "vs.core/rt-vec0"
-leaf fn 14 "vs.core/prog-h-lzpmap"
-leaf clo-cc891833ed6542a6 0 "vs.core/prog-h-par-stat!"
-leaf clo-cc891833ed6542a6 1 "vs.core/prog-h-hof-each"
-leaf clo-cc891833ed6542a6 2 "vs.core/rt-accvec"
-inline vs.core/prog--mapv
+span sha256:6d85ec53691596ea5b7ebbbee274454bd29de17ff83fa69230d4c61d164ad6a2 1298
+module fn fn.wasm sha256:21a71070a8dda3c5ba9a4bf1e787e10fee2c3260f41dd2d295d78bf783d8d080 2566 kind=1
+module clo-b9b10f1d27e05901 clo-b9b10f1d27e05901.wasm sha256:23d996f2090cc90c5a495551e678aed3c817e4a7823bdecf310d09871e410e1f 679 kind=1 cid=clo-b9b10f1d27e05901 capc=1 argc=1
+leaf fn 0 "vs.core/line-view?"
+leaf fn 1 "vs.core/line-view-count"
+leaf fn 2 "vs.core/rt-vec?"
+leaf fn 3 "vs.core/rt-vcount"
+leaf fn 4 "vs.core/prog--seq"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/prog--next"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/prog--available-processors--0"
+leaf fn 9 "vs.core/rt-num"
+leaf fn 10 "vs.core/rt-nan?"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.core/prog-h-div0"
+leaf fn 13 "vs.core/rt-trunc-div"
+leaf fn 14 "vs.core/prog-h-quot-finite"
+leaf fn 15 "vs.core/prog-h-pmap-chunks"
+leaf fn 16 "vs.core/prog-h-worker?"
+leaf fn 17 "clo-b9b10f1d27e05901"
+leaf fn 18 "vs.core/prog--mapcat--2"
+leaf fn 19 "vs.core/rt-vec0"
+leaf fn 20 "vs.core/prog-h-lzpmap"
+leaf clo-b9b10f1d27e05901 0 "vs.core/prog-h-par-stat!"
+leaf clo-b9b10f1d27e05901 1 "vs.core/rt-vcount"
+leaf clo-b9b10f1d27e05901 2 "vs.core/rt-vec0"
+leaf clo-b9b10f1d27e05901 3 "vs.core/rt-seqat"
+leaf clo-b9b10f1d27e05901 4 "vs.core/rt-call1"
+leaf clo-b9b10f1d27e05901 5 "vs.core/rt-vconj-lin"
 inline vs.core/prog--max--2
 inline vs.core/prog--quot--2
+inline vs.core/prog-h-pmap-count
+inline vs.core/prog-h-pmap-run
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

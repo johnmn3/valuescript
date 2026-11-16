@@ -3,12 +3,12 @@ name vs.core/prog--clojure-pprint--print-table--2
 source src/vs/core.vs
 span sha256:2b39fed39b013f376da0247256c671a07b68862306cff42242de6522161d07e9 1291
 module fn fn.wasm sha256:137e196c297c8ff5a67da8f6b8cfeabba3c5847a48fa26e67277462c06dee789 1383 kind=1
-module clo-ea491171ffb27786 clo-ea491171ffb27786.wasm sha256:8224654c6ed8eb23f95ccbaaad6fb4ead2d40d57a6eb1fd718a525b196887a98 1405 kind=1 cid=clo-ea491171ffb27786 capc=1 argc=1
-module clo-87196be9c3343c1d clo-87196be9c3343c1d.wasm sha256:0a0c056b71606a560df792cfd2aaf591e6ddce64c30a1d002ce63e4cfa1b250b 1388 kind=1 cid=clo-87196be9c3343c1d capc=1 argc=2
+module clo-ea491171ffb27786 clo-ea491171ffb27786.wasm sha256:6988031a0dd3340b07cf766df0c44e67556d4f4183549409f3acf0ca9795208c 487 kind=1 cid=clo-ea491171ffb27786 capc=1 argc=1
+module clo-87196be9c3343c1d clo-87196be9c3343c1d.wasm sha256:cb40c4ea5df7755bdd7f5173e314ae1fa07f9b7cee447426a377f5318bfc8b3a 508 kind=1 cid=clo-87196be9c3343c1d capc=1 argc=2
 module clo-bc3fcc8170d029e0 clo-bc3fcc8170d029e0.wasm sha256:52ec99b918aabe1dc53d049be78d9f89a483bb8fbe9e0f00702ad3367a203ea3 852 kind=1 cid=clo-bc3fcc8170d029e0 capc=2 argc=1
-module clo-ccf344ef76ef86d5 clo-ccf344ef76ef86d5.wasm sha256:d75b6f1e4b7345b33ced37f0d3a293e87055222adfc50fef3cd237db15bf88d9 1270 kind=1 cid=clo-ccf344ef76ef86d5 capc=0 argc=1
+module clo-ccf344ef76ef86d5 clo-ccf344ef76ef86d5.wasm sha256:6a9dfc9ee99d49a2723dc538771b8363c182016c1ae0cf9bd3536f683e3f6049 350 kind=1 cid=clo-ccf344ef76ef86d5 capc=0 argc=1
 module clo-a74b33b67c8f8e19 clo-a74b33b67c8f8e19.wasm sha256:d7cdcff8cdc92d958c94e075e530917a3c482f0463ccc6016b60e94260cc1e66 546 kind=1 cid=clo-a74b33b67c8f8e19 capc=2 argc=1
-module clo-823f31b284ac8205 clo-823f31b284ac8205.wasm sha256:53c24ba2872734e74c0058768367c1e0b5e44f69c9312e0d4477d8a7571c02ee 1284 kind=1 cid=clo-823f31b284ac8205 capc=1 argc=1
+module clo-823f31b284ac8205 clo-823f31b284ac8205.wasm sha256:2cb603b7c98a4ebfd0baf709bd84de73b64f925706690e0533da3fb80fc71344 402 kind=1 cid=clo-823f31b284ac8205 capc=1 argc=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -33,39 +33,13 @@ leaf fn 20 "-|"
 leaf fn 21 "clo-a74b33b67c8f8e19"
 leaf fn 22 "vs.core/prog--run!--2"
 leaf clo-ea491171ffb27786 0 "clo-87196be9c3343c1d"
-leaf clo-ea491171ffb27786 1 "vs.core/rt-map?"
-leaf clo-ea491171ffb27786 2 "vs.core/prog-h-uuid?"
-leaf clo-ea491171ffb27786 3 "\x02:uuid"
-leaf clo-ea491171ffb27786 4 "vs.core/rt-nil"
-leaf clo-ea491171ffb27786 5 "vs.core/-c2-get3"
-leaf clo-ea491171ffb27786 6 "vs.core/prog-h-str-object"
-leaf clo-ea491171ffb27786 7 "vs.core/rt-nil?"
-leaf clo-ea491171ffb27786 8 "vs.core/prog-h-hier-class?"
-leaf clo-ea491171ffb27786 9 "class "
-leaf clo-ea491171ffb27786 10 "\x02:name"
-leaf clo-ea491171ffb27786 11 "vs.core/rt-str1"
-leaf clo-ea491171ffb27786 12 "vs.core/rt-scat"
-leaf clo-ea491171ffb27786 13 "vs.core/prog-h-struct?"
-leaf clo-ea491171ffb27786 14 " vs-struct-print"
-leaf clo-ea491171ffb27786 15 "vs.core/prog-h-struct-call"
-leaf clo-ea491171ffb27786 16 "count"
-leaf clo-ea491171ffb27786 17 "vs.core/prog--reduce--3"
+leaf clo-ea491171ffb27786 1 "vs.core/prog-h-str1"
+leaf clo-ea491171ffb27786 2 "count"
+leaf clo-ea491171ffb27786 3 "vs.core/prog--reduce--3"
 leaf clo-87196be9c3343c1d 0 "vs.core/rt-nil"
 leaf clo-87196be9c3343c1d 1 "vs.core/-c2-get3"
-leaf clo-87196be9c3343c1d 2 "vs.core/rt-map?"
-leaf clo-87196be9c3343c1d 3 "vs.core/prog-h-uuid?"
-leaf clo-87196be9c3343c1d 4 "\x02:uuid"
-leaf clo-87196be9c3343c1d 5 "vs.core/prog-h-str-object"
-leaf clo-87196be9c3343c1d 6 "vs.core/rt-nil?"
-leaf clo-87196be9c3343c1d 7 "vs.core/prog-h-hier-class?"
-leaf clo-87196be9c3343c1d 8 "class "
-leaf clo-87196be9c3343c1d 9 "\x02:name"
-leaf clo-87196be9c3343c1d 10 "vs.core/rt-str1"
-leaf clo-87196be9c3343c1d 11 "vs.core/rt-scat"
-leaf clo-87196be9c3343c1d 12 "vs.core/prog-h-struct?"
-leaf clo-87196be9c3343c1d 13 " vs-struct-print"
-leaf clo-87196be9c3343c1d 14 "vs.core/prog-h-struct-call"
-leaf clo-87196be9c3343c1d 15 "count"
+leaf clo-87196be9c3343c1d 2 "vs.core/prog-h-str1"
+leaf clo-87196be9c3343c1d 3 "count"
 leaf clo-bc3fcc8170d029e0 0 "| "
 leaf clo-bc3fcc8170d029e0 1 " | "
 leaf clo-bc3fcc8170d029e0 2 ""
@@ -74,21 +48,7 @@ leaf clo-bc3fcc8170d029e0 4 "vs.core/rt-seqat"
 leaf clo-bc3fcc8170d029e0 5 "count"
 leaf clo-bc3fcc8170d029e0 6 " "
 leaf clo-bc3fcc8170d029e0 7 " |"
-leaf clo-ccf344ef76ef86d5 0 "vs.core/rt-map?"
-leaf clo-ccf344ef76ef86d5 1 "vs.core/prog-h-uuid?"
-leaf clo-ccf344ef76ef86d5 2 "\x02:uuid"
-leaf clo-ccf344ef76ef86d5 3 "vs.core/rt-nil"
-leaf clo-ccf344ef76ef86d5 4 "vs.core/-c2-get3"
-leaf clo-ccf344ef76ef86d5 5 "vs.core/prog-h-str-object"
-leaf clo-ccf344ef76ef86d5 6 "vs.core/rt-nil?"
-leaf clo-ccf344ef76ef86d5 7 "vs.core/prog-h-hier-class?"
-leaf clo-ccf344ef76ef86d5 8 "class "
-leaf clo-ccf344ef76ef86d5 9 "\x02:name"
-leaf clo-ccf344ef76ef86d5 10 "vs.core/rt-str1"
-leaf clo-ccf344ef76ef86d5 11 "vs.core/rt-scat"
-leaf clo-ccf344ef76ef86d5 12 "vs.core/prog-h-struct?"
-leaf clo-ccf344ef76ef86d5 13 " vs-struct-print"
-leaf clo-ccf344ef76ef86d5 14 "vs.core/prog-h-struct-call"
+leaf clo-ccf344ef76ef86d5 0 "vs.core/prog-h-str1"
 leaf clo-a74b33b67c8f8e19 0 "clo-823f31b284ac8205"
 leaf clo-a74b33b67c8f8e19 1 "vs.core/prog-h-hof-each"
 leaf clo-a74b33b67c8f8e19 2 "vs.core/rt-accvec"
@@ -98,23 +58,10 @@ leaf clo-a74b33b67c8f8e19 5 "vs.core/rt-scat"
 leaf clo-a74b33b67c8f8e19 6 "vs.core/rt-write"
 leaf clo-823f31b284ac8205 0 "vs.core/rt-nil"
 leaf clo-823f31b284ac8205 1 "vs.core/-c2-get3"
-leaf clo-823f31b284ac8205 2 "vs.core/rt-map?"
-leaf clo-823f31b284ac8205 3 "vs.core/prog-h-uuid?"
-leaf clo-823f31b284ac8205 4 "\x02:uuid"
-leaf clo-823f31b284ac8205 5 "vs.core/prog-h-str-object"
-leaf clo-823f31b284ac8205 6 "vs.core/rt-nil?"
-leaf clo-823f31b284ac8205 7 "vs.core/prog-h-hier-class?"
-leaf clo-823f31b284ac8205 8 "class "
-leaf clo-823f31b284ac8205 9 "\x02:name"
-leaf clo-823f31b284ac8205 10 "vs.core/rt-str1"
-leaf clo-823f31b284ac8205 11 "vs.core/rt-scat"
-leaf clo-823f31b284ac8205 12 "vs.core/prog-h-struct?"
-leaf clo-823f31b284ac8205 13 " vs-struct-print"
-leaf clo-823f31b284ac8205 14 "vs.core/prog-h-struct-call"
+leaf clo-823f31b284ac8205 2 "vs.core/prog-h-str1"
 inline vs.core/prog--mapv
 inline vs.core/prog-h-pp-dashes
 inline vs.core/prog-h-pp-rpad
 inline vs.core/prog-h-pp-w
-inline vs.core/prog-h-str1
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

@@ -1,0 +1,62 @@
+(in-ns (quote vs.core))
+
+(in-ns (quote vs.core))
+(declare rt-vec0 rt-vconj rt-vcount rt-try0 rt-thrown? rt-rethrow rt-nil rt-nil? prog-h-par-stat! prog-h-convey prog-h-future-spawn prog-h-future-join prog--vec--1 prog--take--2 prog--nth--2 prog--drop--2 prog--into)
+
+(in-ns (quote vs.core))
+(def pd-joins (atom 0))
+(def pd-log (atom []))
+
+(in-ns (quote vs.core))
+(defn prog-h-future-join [x] (do (reset! pd-joins (+ (deref pd-joins) 1)) x))
+(str "double")
+
+(defn prog-h-par-dispatch [f cs]
+  ;; f is applied to each UNIT of cs (a chunk of pmap / =>>, a slice of pmap-sync's elements), one future per unit,
+  ;; 32 outstanding: the answer is one result per unit in input order, the same vector the serial branch's
+  ;; (mapv f cs) answers (an earlier body applied f to the chunk's ELEMENTS and spliced the results, so three chunks
+  ;; or more threw "Don't know how to create ISeq from: java.lang.Long" under =>> / pmap-sync). The join is CALLED, never
+  ;; passed as a value: a prog-h-* helper row (a name no public fn names) used as a fn VALUE answers nil through a link --
+  ;; MEASURED 2026-10-14 12:59 AM ET through a member link over chain15's gen2: `(mapv prog-h-future-join [1 2])`
+  ;; NullPointerException, the same with `(mapv (fn [x] (prog-h-future-join x)) [1 2])` [1 2]; every pmap-sync over two
+  ;; or more units threw. The spawn and the join are called from this row's OWN body (two loops), not from a lambda
+  ;; handed to mapv: a (fn ...) lifts to its own clo-* function, and transform.py's inlined_hooks() asks whether the
+  ;; CALLER'S OWN body calls its hook (HOOK_CALLERS), so a hook called only inside a lambda reads as inlined (L06 round 3,
+  ;; B1: the audit's FATAL "inlined 1 mesh hook(s): prog-h-par-dispatch -> prog-h-future-spawn"). The order is the
+  ;; mapv's: spawn the batch's units first to last, then join them first to last.
+  (loop [bs cs acc (rt-vec0)]
+    (let [batch (prog--vec--1 (prog--take--2 32 bs))
+          k (rt-vcount batch)]
+      (if (= k 0)
+        acc
+        (let [futs (loop [i 0 fs (rt-vec0)]
+                     (if (< i k)
+                       (let [b (prog--nth--2 batch i)]
+                         (recur (+ i 1)
+                                (rt-vconj fs (do (prog-h-par-stat! 0)
+                                                 (prog-h-future-spawn (prog-h-convey (fn [] (f b))))))))
+                       fs))
+              ;; U2.1 PD: EVERY future of the batch is joined before the first exception is rethrown. A join that throws
+              ;; (the mesh's vs_thread_join rethrows the task's stored payload) used to leave the batch's later futures
+              ;; unjoined: their mesh slots were never claimed and stayed held for the life of the process. Each join runs
+              ;; under rt-try0 (a program exception answers its marker, a trip goes on as it came — try-runtime's own
+              ;; boundary); the first marker is kept, the rest of the batch is joined, then the first is rethrown. The join is
+              ;; still CALLED from this row (the thunk below is its caller; check-mesh-hooks' HOOK_CALLERS names the row).
+              parts (loop [i 0 ps (rt-vec0) bad (rt-nil)]
+                      (if (< i k)
+                        (let [fut (prog--nth--2 futs i)
+                              r (rt-try0 (fn [] (prog-h-future-join fut)))]
+                          (if (rt-thrown? r)
+                            (recur (+ i 1) ps (if (rt-nil? bad) r bad))
+                            (recur (+ i 1) (rt-vconj ps r) bad)))
+                        (if (rt-nil? bad) ps (rt-rethrow bad))))]
+          (recur (prog--drop--2 32 bs)
+                 (prog--into acc parts)))))))
+(str "loaded")
+
+(in-ns (quote vs.core))
+(declare prog--thread-pmap-chunks--2 prog--pmap-sync--2 prog--mapv)
+(str (try (prog--thread-pmap-chunks--2 (fn [u] (if (= (nth u 0) 0) (throw "unit-0") (* 2 (nth u 0)))) [[0] [1] [2] [3]]) (catch :default e e)) " " (prog--thread-pmap-chunks--2 (fn [u] (* 2 (nth u 0))) [[0] [1] [2] [3]]))
+
+(in-ns (quote vs.core))
+(str (try (prog--pmap-sync--2 (fn [i] (if (= i 0) (throw "unit-0") i)) (loop [i 0 v []] (if (< i 100) (recur (+ i 1) (conj v i)) v))) (catch :default e e)) " " (count (prog--pmap-sync--2 (fn [i] i) (loop [i 0 v []] (if (< i 100) (recur (+ i 1) (conj v i)) v)))))

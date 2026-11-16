@@ -1,0 +1,7 @@
+reader-keyword?
+vs.macros/-core-sym
+vs.macros/-fnth
+vs.macros/-list3
+vs.macros/-val-eq
+vs.macros/cond-core
+vs.macros/defn-core

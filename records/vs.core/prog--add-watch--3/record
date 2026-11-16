@@ -3,7 +3,7 @@ name vs.core/prog--add-watch--3
 source src/vs/core.vs
 span sha256:332cbdb748033c2593ad8c9d57a89f0a4f10aaa45fd7c1640ad5558de4c1a156 797
 module fn fn.wasm sha256:f7077f62c5f22086cb2e7547e9f52a749156d9899ee57b3260c40c4c04d713f8 933 kind=1
-module clo-86852395c369cdf7 clo-86852395c369cdf7.wasm sha256:0f36431b3ccff90d4ef45141b827aae72c807ade146d2ecdaa7a8906184128b6 1630 kind=1 cid=clo-86852395c369cdf7 capc=0 argc=3
+module clo-86852395c369cdf7 clo-86852395c369cdf7.wasm sha256:5aab91e338893cb034778793d9d8209710513e29b022d4d6940a805329e225e3 1869 kind=1 cid=clo-86852395c369cdf7 capc=0 argc=3
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-add-watch"
 leaf fn 2 "vs.core/-volatile?"
@@ -22,18 +22,20 @@ leaf clo-86852395c369cdf7 2 "vs.core/rt-hm-get3"
 leaf clo-86852395c369cdf7 3 "vs.core/rt-map?"
 leaf clo-86852395c369cdf7 4 "vs.core/rt-map0"
 leaf clo-86852395c369cdf7 5 "watch-order"
-leaf clo-86852395c369cdf7 6 "vs.core/rt-kvec?"
-leaf clo-86852395c369cdf7 7 "vs.core/rt-vecform?"
-leaf clo-86852395c369cdf7 8 "vs.core/rt-acc?"
-leaf clo-86852395c369cdf7 9 "vs.core/rt-seqview?"
-leaf clo-86852395c369cdf7 10 "vs.core/rt-vec0"
-leaf clo-86852395c369cdf7 11 "vs.core/rt-passoc"
-leaf clo-86852395c369cdf7 12 "vs.core/rt-vcount"
-leaf clo-86852395c369cdf7 13 "vs.core/rt-seqat"
-leaf clo-86852395c369cdf7 14 "values-equal"
-leaf clo-86852395c369cdf7 15 "vs.core/rt-vconj"
+leaf clo-86852395c369cdf7 6 "vs.core/line-view?"
+leaf clo-86852395c369cdf7 7 "vs.core/prog-h-tuple?"
+leaf clo-86852395c369cdf7 8 "vs.core/rt-kvec?"
+leaf clo-86852395c369cdf7 9 "vs.core/rt-vecform?"
+leaf clo-86852395c369cdf7 10 "vs.core/rt-acc?"
+leaf clo-86852395c369cdf7 11 "vs.core/rt-seqview?"
+leaf clo-86852395c369cdf7 12 "vs.core/rt-vec0"
+leaf clo-86852395c369cdf7 13 "vs.core/rt-passoc"
+leaf clo-86852395c369cdf7 14 "vs.core/rt-vcount"
+leaf clo-86852395c369cdf7 15 "vs.core/rt-seqat"
+leaf clo-86852395c369cdf7 16 "values-equal"
+leaf clo-86852395c369cdf7 17 "vs.core/rt-vconj"
 inline vs.core/prog-h-iref-check
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-state-order-has?
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

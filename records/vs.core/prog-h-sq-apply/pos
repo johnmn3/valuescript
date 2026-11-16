@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-327 2 2 14 2 35 vs.core/prog-h-sq-c
+327 2 -3 31 -3 75 vs.core/prog-h-rd-head?
 344 2 2 3 2 111 vs.core/prog-h-l3
 346 2 2 36 2 54 vs.core/prog-h-sq-c
 360 2 2 3 2 111 vs.core/prog-h-l3
@@ -8,11 +8,8 @@ vs-pos 1 relative
 379 2 2 55 2 110 vs.core/prog-h-l2
 381 2 2 86 2 109
 392 2 2 55 2 110 vs.core/prog-h-l2
-403 2 -12 79 -12 87
-414 2 2 55 2 110 vs.core/prog-h-l2
-415 2 -4 17 -4 32
-426 2 2 55 2 110 vs.core/prog-h-l2
+394 2 -3 25 -1 88 cond
+403 2 -6 11 -6 22
+414 2 -3 25 -1 88 cond
 436 2 2 3 2 111 vs.core/prog-h-l3
-438 2 -8 19 -8 41 vs.core/prog-h-sq-c
-445 2 2 3 2 111 vs.core/prog-h-l3
 492 0 0 0 0 0

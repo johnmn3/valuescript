@@ -82,10 +82,11 @@
 (deftest maps
   (is (= "2" (run1 "(count {:a 1 :b 2})")))
   (is (= "1" (run1 "(get {:a 1 :b 2} :a)")))
-  ;; VS's `keys` / `vals` answer vectors (a compiled program prints [:a :b] too — a language divergence from
-  ;; Clojure's seqs, vs/repl/REPL-DECISIONS.md §5); the REPL shows the language as it is
-  (is (= "[:a :b]" (run1 "(keys {:a 1 :b 2})")))
-  (is (= "[1 2]" (run1 "(vals {:a 1 :b 2})")))
+  ;; `keys` / `vals` answer Clojure's seqs. These rows pinned vectors while VS's answered them (2026-10-22, a
+  ;; divergence then: vs/repl/REPL-DECISIONS.md §5); measured 2026-11-10 (D72), a compiled program and the REPL both
+  ;; print `(:a :b)`, Clojure's answer, so the rows pin it
+  (is (= "(:a :b)" (run1 "(keys {:a 1 :b 2})")))
+  (is (= "(1 2)" (run1 "(vals {:a 1 :b 2})")))
   (is (= "true" (run1 "(= '(:a :b) (keys {:a 1 :b 2}))")))
   (is (= "{:a 1, :b 2}" (run1 "(assoc {:a 1} :b 2)")))
   (is (= "{:b 2}" (run1 "(dissoc {:a 1 :b 2} :a)"))))

@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
 352 2 4 39 4 49 vs.wasm.backend/cx-mb
-365 2 4 20 4 50
-372 2 -11 5 -6 103
+365 2 -6 11 -6 100 vs.wasm.backend/dcall-form
+372 2 4 17 4 53
 406 2 4 11 4 54 vs.wasm.backend/lsym
 480 2 4 3 24 25
 482 2 4 62 4 84

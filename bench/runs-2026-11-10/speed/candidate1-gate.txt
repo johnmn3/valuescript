@@ -1,0 +1,21 @@
+RUN link START HEAD 1c883d687b68a builder 756da5f952c5649d load 1.07 1.11 0.87 (06:14:27 ET)
+byform VALID: 15286054 B sha ee517eef6219b2df
+unresolved callees rc=0: UNRESOLVED-CALLEES: sites=1064 names=52 allowed=1064 stale=0 -> CLEAN
+arm check rc=0: ARM-CHECK: sites=15264 names=60 arms=562 unserved=10 -> CLEAN
+RUN byform-link rc=0 wall=532.758s (06:23:23 ET)
+RUN candidate builder ee517eef6219b2df (06:23:23 ET)
+RUN vanilla compile rc=0 wall=6.052s add-row__agg names=2 (06:23:29 ET)
+RUN pair 1: old f43829e4791bc3f2 MAIN rows 500000 slurp-ms 52 split-ms 2252 fold-ms 5867 format-ms 350 | new rc=0 f43829e4791bc3f2 MAIN rows 500000 slurp-ms 45 split-ms 974 fold-ms 2114 format-ms 60 err=[] (06:23:42 ET)
+RUN pair 2: old f43829e4791bc3f2 MAIN rows 500000 slurp-ms 77 split-ms 2312 fold-ms 6155 format-ms 442 | new rc=0 f43829e4791bc3f2 MAIN rows 500000 slurp-ms 49 split-ms 928 fold-ms 2449 format-ms 56 err=[] (06:23:55 ET)
+RUN agg-fire compile rc=0 run out=[:all-pass ] (06:24:15 ET)
+RUN agg-consts compile rc=0 out=[:all-pass ] (06:24:26 ET)
+TEST split_lines_contract_test: PASS    vs/split_lines_contract_test.vs  (92 passed, 0 failed) 
+TEST partition_all_window_test: PASS    vs/partition_all_window_test.vs  (45 passed, 0 failed) 
+TEST subs_call_route_test: PASS    vs/subs_call_route_test.vs  (51 passed, 0 failed) 
+TEST agg_stage_splice_test: PASS    vs/agg_stage_splice_test.vs  (119 passed, 0 failed) 
+TEST swap_non_atom_pin_test: PASS    vs/swap_non_atom_pin_test.vs  (11 passed, 0 failed) 
+RUN candidate d56 row: d56-unpinned-peek-race                                  PASS      29.6 total 1 in 30s: PASS=1  (06:27:26 ET)
+RUN CANDIDATE GATE PASS (06:27:26 ET)
+RUN link DONE HEAD 1c883d687b68a builder 756da5f952c5649d (06:27:26 ET)
+
+[exited with code 0]

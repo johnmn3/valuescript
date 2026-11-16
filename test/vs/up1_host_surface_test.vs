@@ -47,6 +47,14 @@
   (is (= 4 (.lastIndexOf "abcabc" "c" 4)))
   (is (= -1 (.lastIndexOf "abcabc" "c" -1))))
 
+(deftest string-index-of-two-arg-counts-chars
+  ;; D69: the 2-arg dot forms count chars, as the 3-arg forms (c6244) and .substring (c6283) do — the
+  ;; host leg's byte index (2 for "-") is not Clojure's answer (1)
+  (is (= 1 (.indexOf "é-b" "-")))
+  (is (= 1 (.lastIndexOf "é-b" "-")))
+  (is (= -1 (.indexOf "é-b" "z")))
+  (is (= "-b" (.substring "é-b" (.indexOf "é-b" "-")))))
+
 (deftest substring-out-of-range-throws
   ;; c6283: String.substring's bounds are the JVM's — a fault is StringIndexOutOfBoundsException,
   ;; never the JS clamp's shortened string

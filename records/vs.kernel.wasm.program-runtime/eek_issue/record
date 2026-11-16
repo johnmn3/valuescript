@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/eek_issue
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:e71a99c8eace399676102b39f44d8fc8826a33d2627806e2a42bb2ef801e91ed 2139
-module kbody k1.body sha256:b3d57ae285fddd9109570249f4a50fe14d610ec16e33ec1a8813c03cbd1bf089 217 mode=k1
+span sha256:3f9fcd0bb89e68c924993f201e05e260d80d411406e4873fdaeada39a1cb4ded 4430
+module kbody k1.body sha256:82532e25d374cd87755032a3615c91fcc019c05ed0e9fe0ed2724a2613805ac7 272 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272

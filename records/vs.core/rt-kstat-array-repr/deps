@@ -1,5 +1,5 @@
+js/kr.runtime_deref
 vs.core/prog-h-ea?
 vs.core/prog-h-throwable
-vs.core/rt-atom-peek
 vs.core/rt-map?
 vs.macros/defn-core

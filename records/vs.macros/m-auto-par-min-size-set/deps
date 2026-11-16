@@ -1,5 +1,0 @@
->=
-vs.macros/-finite-num?
-vs.macros/-macro-state-put!
-vs.macros/-throw-err
-vs.macros/defn-core

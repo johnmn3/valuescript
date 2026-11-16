@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-let-value
 source src/vs/wasm/backend.vs
-span sha256:45430f2208a25e8aa2a0ddce08c849058c2e015bd3e82ef95819dddf4db45d7d 1751
-module fn fn.wasm sha256:6b70a3ed13391bb71d295437b0ce352acb0053b702f7cf54eae0c0cf805b6aab 3561 kind=1
+span sha256:e2e1e0a2c6ad3a3b42ca7829ea9f8b4a33794f8586f62ec214742b661eb5754f 1780
+module fn fn.wasm sha256:a1924a3dbd9c1b0b20a6dd644a2132a97c21660a05463480d182fcc692108cf5 3476 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/nbinds"
 leaf fn 2 "vs.jit-wasm/w5-sc-open?"
@@ -32,26 +32,25 @@ leaf fn 25 "vs.wasm.backend/d-emit-as-boxed"
 leaf fn 26 "vs.compiler-utils/pair-form"
 leaf fn 27 "vs.jit-wasm/w5-hold-fi"
 leaf fn 28 "vs.jit-wasm/w5-env-put"
-leaf fn 29 "vs.jit-wasm/w5-bool-init-kind"
-leaf fn 30 "vs.jit-wasm/w5-boollocal-kind"
-leaf fn 31 "values-equal"
-leaf fn 32 "greater-than"
-leaf fn 33 "vs.jit-wasm/w5-boolmark"
-leaf fn 34 "vs.jit-wasm/w5-nummark-env"
-leaf fn 35 "vs.jit-wasm/w5-typekey-call?"
-leaf fn 36 "vs.jit-wasm/w5-typekey-marker"
-leaf fn 37 "vs.jit-wasm/windex"
-leaf fn 38 "vs.compiler-utils/form-conj"
-leaf fn 39 "vs.jit-wasm/-vconj"
-leaf fn 40 "vs.wasm.backend/d-emit-typed"
-leaf fn 41 "vs.compiler-utils/pair-mt"
-leaf fn 42 "vs.wasm.backend/d-rel-all"
-leaf fn 43 "vs.wasm.backend/d-sc-close-all"
-leaf fn 44 "\x01wasm\x00do"
+leaf fn 29 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 30 "values-equal"
+leaf fn 31 "greater-than"
+leaf fn 32 "vs.jit-wasm/w5-boolmark"
+leaf fn 33 "vs.jit-wasm/w5-nummark-env"
+leaf fn 34 "vs.jit-wasm/w5-typekey-call?"
+leaf fn 35 "vs.jit-wasm/w5-typekey-marker"
+leaf fn 36 "vs.jit-wasm/windex"
+leaf fn 37 "vs.compiler-utils/form-conj"
+leaf fn 38 "vs.jit-wasm/-vconj"
+leaf fn 39 "vs.wasm.backend/d-emit-typed"
+leaf fn 40 "vs.compiler-utils/pair-mt"
+leaf fn 41 "vs.wasm.backend/d-rel-all"
+leaf fn 42 "vs.wasm.backend/d-sc-close-all"
+leaf fn 43 "\x01wasm\x00do"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/d-sc-open
 inline vs.wasm.backend/lsym
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

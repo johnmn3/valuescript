@@ -14,8 +14,15 @@ vs.core/coll-first-rest
 vs.core/coll-lazy?
 vs.core/coll-node-first
 vs.core/coll-node?
+vs.core/line-range?
+vs.core/line-view-first
+vs.core/line-view?
 vs.core/list-count
 vs.core/list-peek-arm
+vs.core/prog-h-struct-call
+vs.core/prog-h-tuple?
+vs.core/rt-seqat
+vs.core/rt-seqn
 vs.core/vector-count
 vs.core/vector-nth-arm
 vs.macros/defn-core

@@ -1,0 +1,4 @@
+SNAP split regions 62 live-bytes 11525684 live (0 0 0 9679 52442 262 6 1658 78 46 34 29 1731 46 34)
+SNAP after-new-mapv-vec regions 68 live-bytes 12317940 live (0 0 0 9685 63414 602 6 1730 80 46 36 29 1731 46 34)
+SNAP next-form regions 68 live-bytes 12320180 live (0 0 0 9687 63415 605 6 1733 80 46 36 29 1731 46 34)
+RESULT new-mapv-vec 50000

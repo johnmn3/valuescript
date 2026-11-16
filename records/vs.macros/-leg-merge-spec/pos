@@ -5,12 +5,8 @@ vs-pos 1 relative
 376 2 2 34 2 75
 385 2 2 15 2 78
 394 2 2 3 2 79 vs.macros/-make-list
-586 2 -1 32 -1 50 vs.macros/-acc-from
-595 2 -2 7 -2 48
-604 2 -1 32 -1 50 vs.macros/-acc-from
-675 2 -5 11 -5 18 vs.macros/-acc-onto
-677 2 -5 7 -5 97
-735 2 -5 11 -5 18 vs.macros/-acc-onto
-742 2 -1 32 -1 50 vs.macros/-acc-from
-777 2 2 3 2 79 vs.macros/-make-list
+669 2 -5 34 -5 76 vs.macros/-make-list
+675 2 2 3 2 79 vs.macros/-make-list
+765 2 -15 32 -15 84 vs.macros/-make-vector
+775 2 2 3 2 79 vs.macros/-make-list
 788 0 0 0 0 0

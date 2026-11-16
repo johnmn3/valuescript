@@ -1,18 +1,18 @@
 vs-record 1
 name vs.core/prog-h-ea-skipped+!
 source src/vs/core.vs
-span sha256:733c1a316935d9aaf64c03da0a300649f1b703cc83131acfc39a22b385bcfa1c 308
-module fn fn.wasm sha256:0643f88e86af6ca77266680adf887ddbc9dec31a09b3e76c347191232a7b2639 1279 kind=1
+span sha256:e4b36ca99aa4236edcc20d7907e1a48bb65a58eaefd23990da7bb44c480c83d5 322
+module fn fn.wasm sha256:62d774a0068b1a674bd60aa8dce1b3ee3f6faada65274eb3fad5ac4e51cf2d99 1278 kind=1
 leaf fn 0 " vs-arr-skip-lo"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-atom-new"
 leaf fn 4 "vs.core/rt-var-put-absent!"
-leaf fn 5 "vs.core/rt-atom-peek"
+leaf fn 5 "js/kr.runtime_deref"
 leaf fn 6 " vs-arr-skip-hi"
 leaf fn 7 "vs.core/rt-atom-write!"
 leaf fn 8 "vs.core/rt-nil"
 inline vs.core/prog-h-ea-skip-hi
 inline vs.core/prog-h-ea-skip-lo
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

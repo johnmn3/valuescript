@@ -1,0 +1,7 @@
+SNAP split regions 62 live-bytes 11525684 live (0 0 0 9679 52442 262 6 1658 78 46 34 29 1731 46 34)
+SNAP part-made regions 62 live-bytes 11575668 live (0 0 0 9685 52480 288 6 1726 80 46 36 29 1731 46 34)
+SNAP walked-once regions 68 live-bytes 15322100 live (0 0 0 9709 107420 1915 6 1746 84 46 40 29 1731 46 34)
+SNAP walked-twice regions 68 live-bytes 15378676 live (0 0 0 9733 107672 1979 6 1766 88 46 44 29 1731 46 35)
+SNAP after-new-held-walk regions 68 live-bytes 12583892 live (0 0 0 9684 67346 714 6 1730 80 46 36 29 1731 46 34)
+SNAP next-form regions 68 live-bytes 11579604 live (0 0 0 9686 52472 291 6 1733 80 46 36 29 1731 46 34)
+RESULT new-held-walk 50000

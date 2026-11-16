@@ -1,4 +1,4 @@
+js/kr.runtime_deref
 vs.core/-c2-get3
-vs.core/rt-atom-peek
 vs.core/rt-nil
 vs.macros/defn-core

@@ -1,0 +1,25 @@
+land: the by-form artifact as valuescript.* (14323179 B, sha 585c332b087d2a59)
+land: source tree at e405475d0e274c1bfea2e71b4fbeb52fac4b558c + members
+land: wrote valuescript.manifest.json: 14323179 B sha 585c332b087d2a59 method=by-form kept=0 orphans=0 dropped=0 members=5962 imports={'wasi_snapshot_preview1': 21}
+land: CORE-MODULES: 17077 functions · template roots 8084 · whole names: 344 rows kept + 597 lib functions they and the roots reach, 790001 B of code · drop lib 1949 rx 18 · rx reached by 26 named functions · leaves 3307
+land: the core's walk E 6779 262767 0 0 (no coarse fallback)
+land: core wrote valuescript-core.manifest.json: 2962820 B sha 374521b383a8f6b6 builder 585c332b087d2a59 functions=6755 rows=3899 code=2499424 data=441137 imports={'wasi_snapshot_preview1': 21}
+land: SYMTAB-VERIFY: valuescript.wasm 585c332b087d2a59 · 8827 rows · flags none -> OK
+land: SYMTAB-VERIFY: valuescript-core.wasm 374521b383a8f6b6 · 3899 rows · flags none -> OK
+land: SPEED-GATE: new 585c332b087d2a59 7.12 s · previous 3261508d85821993 7.13 s · ratio 1.00 (tolerance 1.034) -> PASS
+BYFORM-LAND DONE: nine files in /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork/land
+15499 valuescript-core.manifest.json
+182920 valuescript-core.modules
+129468 valuescript-core.names
+181268 valuescript-core.symtab
+181216 valuescript-core.vimg
+2962820 valuescript-core.wasm
+204966 valuescript.manifest.json
+431283 valuescript.names
+456052 valuescript.symtab
+456000 valuescript.vimg
+14323179 valuescript.wasm
+land: PRIME image valuescript.wasm -> /root/.cache/vs-session/images/585c332b087d2a59fe5c11bf333ba695b29f41c15b353a250d7ffc3979be61e2-45.0.1-83166ba31-x86_64.cwasm (12.4 s)
+land: PRIME image valuescript-core.wasm -> /root/.cache/vs-session/images/374521b383a8f6b64999551702428b6f596ee749580821925cbd11a1b80f96d0-45.0.1-83166ba31-x86_64.cwasm (1.0 s)
+land: PRIME tool attach-sourcemap -> /root/.cache/vs-tools/attach-sourcemap-e06a464a8e757428.wasm (30.6 s)
+land: PRIME image attach-sourcemap-e06a464a8e757428.wasm -> /root/.cache/vs-session/images/9ddc6dd5bfd5c93367d8e8a116d675d974e590096518f42626bc2b9429631c67-45.0.1-83166ba31-x86_64.cwasm

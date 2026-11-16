@@ -2,15 +2,10 @@ vs-record 1
 name vs.core/prog--prn--8
 source src/vs/core.vs
 span sha256:2ab42a6428081b27ec1cdd799b308a54a41cf5fc42815ac4f3c1bfca37d2cf14 104
-module fn fn.wasm sha256:62bd4f09ca7b05949f6e3beec7322d5e907acc004d7759521de5c5c9dddda509 1205 kind=1
-leaf fn 0 "vs.core/prog-h-pctl"
-leaf fn 1 "vs.core/rt-nil?"
-leaf fn 2 "vs.core/prog-h-pr-join0"
-leaf fn 3 "vs.core/rt-seqat"
-leaf fn 4 "vs.core/prog-h-cpr-join"
-leaf fn 5 "\x0a"
-leaf fn 6 "vs.core/rt-scat"
-leaf fn 7 "vs.core/rt-write"
-inline vs.core/prog-h-pr-join
-layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+module fn fn.wasm sha256:81dd9fcb38830b833c01a153cea9e40f7c592cc99325b6cc831f0c8d875c6cc2 488 kind=1
+leaf fn 0 "vs.core/prog-h-pr-join"
+leaf fn 1 "\x0a"
+leaf fn 2 "vs.core/rt-scat"
+leaf fn 3 "vs.core/rt-write"
+layout none
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

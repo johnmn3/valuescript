@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/prog--fold--4
+source src/vs/core.vs
+span sha256:a2d4f7c9480d67b224d4d8796509c1a78540c1234c79c7cf5436487924969759 999
+module fn fn.wasm sha256:735eb1b6dbdb51267e789edca575ae0251774c1c0d4f37dfa6eab6a8df53e80c 559 kind=1
+module clo-0eb677d322509b1d clo-0eb677d322509b1d.wasm sha256:a222f948dad5302933798fe4cd93684acec03937a0c9cdcf68388efab9cbbf09 387 kind=1 cid=clo-0eb677d322509b1d capc=2 argc=1
+module clo-1b912d9b89a23ab5 clo-1b912d9b89a23ab5.wasm sha256:280e89deacf0b9d312bca62e05a686a2ec1aa57829f74f31cbfec972010b280a 414 kind=1 cid=clo-1b912d9b89a23ab5 capc=4 argc=0
+leaf fn 0 "vs.core/rt-call0"
+leaf fn 1 "identity"
+leaf fn 2 "clo-0eb677d322509b1d"
+leaf fn 3 "vs.core/prog-h-fold-slices-of"
+leaf fn 4 "clo-1b912d9b89a23ab5"
+leaf fn 5 "vs.core/prog-h-fold-slices"
+leaf clo-0eb677d322509b1d 0 "vs.core/rt-call0"
+leaf clo-0eb677d322509b1d 1 "vs.core/prog-h-fold-reduce"
+leaf clo-1b912d9b89a23ab5 0 "vs.core/rt-call0"
+leaf clo-1b912d9b89a23ab5 1 "vs.core/prog--reduce--3"
+leaf clo-1b912d9b89a23ab5 2 "vs.core/rt-call2"
+layout none
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

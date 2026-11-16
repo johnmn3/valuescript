@@ -1,0 +1,29 @@
+vs-record 1
+name vs.macros/-agg-combiner
+source src/vs/macros.vs
+span sha256:ace0662a9d6cb1864c91663ecd3d8f53e80cfa97f45dabe6083ba7330ddc3ed3 1275
+module fn fn.wasm sha256:4945bbafaeff3b8c385e16b5800586c431c85bd0592f7b83d0aa7006d12589ec 7719 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "values-equal"
+leaf fn 4 "inc"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "dec"
+leaf fn 7 "vs.macros/-agg-old-ref"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "min"
+leaf fn 13 "+"
+leaf fn 14 "max"
+leaf fn 15 "unchecked-add"
+leaf fn 16 "bit-or"
+leaf fn 17 "bit-and"
+leaf fn 18 "vs.macros/-agg-operand"
+inline vs.macros/-agg-head
+inline vs.macros/-val-eq
+inline vs.macros/-vec2
+layout value
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

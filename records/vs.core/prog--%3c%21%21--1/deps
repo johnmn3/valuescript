@@ -1,4 +1,6 @@
 <
+js/kr.runtime_deref
+vs.core/-atom-or-volatile?
 vs.core/prog--swap-vals!--2
 vs.core/prog--vfuture--0
 vs.core/prog--vfuture-resolve--2

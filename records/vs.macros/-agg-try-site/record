@@ -1,0 +1,55 @@
+vs-record 1
+name vs.macros/-agg-try-site
+source src/vs/macros.vs
+span sha256:592ab51227c72c2890e2593e4f094b42bc66240b581e852b1ad7c81170a005cd 8671
+module fn fn.wasm sha256:d564f8b6e2ce6ef0bd5a39c97f3aa5afb91de804c5aaf2cf429b7a2a161fc44a 17265 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "values-equal"
+leaf fn 3 "go"
+leaf fn 4 "vs.reader-host/keyword"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.macros/-strict-eq"
+leaf fn 11 "vs.macros/-agg-resolve-qname"
+leaf fn 12 "vs.macros/-agg-decompose"
+leaf fn 13 "transient"
+leaf fn 14 "vs.macros/-agg-core-ok?"
+leaf fn 15 "vs.macros/-agg-core-shadowed?"
+leaf fn 16 "core-shadowed"
+leaf fn 17 "vs.macros/-agg-init-kind"
+leaf fn 18 "p2"
+leaf fn 19 "vs.macros/-agg-seed-refusal"
+leaf fn 20 "vs.macros/-agg-vec-push"
+leaf fn 21 "vs.macros/-vec6"
+leaf fn 22 "vs.macros/-agg-stage-pure?"
+leaf fn 23 "reduce"
+leaf fn 24 "vs.macros/agg-recognise"
+leaf fn 25 "stop"
+leaf fn 26 "p1"
+leaf fn 27 "vs.macros/-kw-is?"
+leaf fn 28 "vs.macros/-agg-splice-of"
+leaf fn 29 "__agg"
+leaf fn 30 "__aggmerge"
+leaf fn 31 "str"
+leaf fn 32 "__aggcap"
+leaf fn 33 "vs.macros/-agg-helper-defn"
+leaf fn 34 "vs.macros/-agg-merge-defn"
+leaf fn 35 "vs.macros/-agg-cap-defn"
+leaf fn 36 "lowered"
+leaf fn 37 "vs.macros/agg-emit-site"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-acc1
+inline vs.macros/-acc5
+inline vs.macros/-agg-in-strs?
+inline vs.macros/-agg-local?
+inline vs.macros/-kw
+inline vs.macros/-make-vector
+inline vs.macros/-val-eq
+inline vs.macros/-vec3
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

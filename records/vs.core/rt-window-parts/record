@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/rt-window-parts
+source src/vs/core.vs
+span sha256:9b5706cf642f87b77e57a55288e3369caa4d7e2253c4ecf6e13cc0f8e7645fd1 200
+module fn fn.wasm sha256:6dded0ac113807cfa50b97778f778549e65b0a86ba0a0db3f3f898b3addec990 1319 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/num-long"
+leaf fn 2 "vs.core/rt-vec?"
+leaf fn 3 "vs.core/rt-vcount"
+inline vs.core/prog-h-gen-kind
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

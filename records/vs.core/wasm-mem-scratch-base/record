@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/wasm-mem-scratch-base
 source src/vs/core.vs
-span sha256:f01b960e8f887481de589bd3866b1b7f7c57b240855fbd922bb0f6f4f8a903a6 703
-module fn fn.wasm sha256:923d75b08741e2d0875911429c9af2c14b506f4908e4b023a95ad44fb92c6f2a 1174 kind=1
+span sha256:c1ffb2467275993745ff67972b070e378028614b111b51a27393b35ecca1f5c3 710
+module fn fn.wasm sha256:4baa8f7b6882bda5156d9eda4c0e231ea91d11872d34fbef6530d43a5d5190de 1173 kind=1
 module clo-55c6d77ec25b8b3f clo-55c6d77ec25b8b3f.wasm sha256:d6b89345b7cfb1a0b2b5e699e382d35828971e4a388af803610f87534fc2799e 434 kind=1 cid=clo-55c6d77ec25b8b3f capc=1 argc=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 " vs-wasm-mem-scratch"
@@ -10,7 +10,7 @@ leaf fn 2 "vs.core/rt-var-find"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-atom-new"
 leaf fn 5 "vs.core/rt-var-put-absent!"
-leaf fn 6 "vs.core/rt-atom-peek"
+leaf fn 6 "js/kr.runtime_deref"
 leaf fn 7 "mmap/reserve!"
 leaf fn 8 "identity"
 leaf fn 9 "vs.core/rt-map0"
@@ -26,4 +26,4 @@ leaf clo-55c6d77ec25b8b3f 0 "vs.core/rt-nil?"
 inline vs.core/prog-h-place
 inline vs.core/prog-h-throwable
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

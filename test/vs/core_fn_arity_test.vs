@@ -8,9 +8,10 @@
 ;; 2026-10-04) every value call below trapped — the chain tail's `unreachable` in invoke/d<k>, rc 134 — and every by-name
 ;; call tripped naming the fn, `RUN-TRIP form <k> <name>`, rc 1. THE LINK now reads each core name's declared arity set,
 ;; its `arity` row (core.vs `;;@arity`, Clojure's own arities; vs/docs/abi.md): a count outside the set is the arity
-;; error. A count the set holds that VS does not implement — `(into)` — is an
+;; error. A count the set holds that VS does not implement is an
 ;; unimplemented call: it stays a trip, never this error, so `thrown?` never passes on it (rt-try0's rule);
-;; `a-declared-arity-nothing-serves-stays-a-trip` holds that through `vs.core/rt-try-any` / `rt-trip?`. Only arities
+;; `a-declared-arity-nothing-serves-stays-a-trip` held that through `vs.core/rt-try-any` / `rt-trip?` on
+;; `(into)`, its last pin, until D71 served `(into)` / `(into to)` and the pin was restated below. Only arities
 ;; Clojure ALSO lacks are asserted as errors. Thunks are `(fn [] …)`, never `#(…)`, so the file does not lean on F17's
 ;; reader fix.
 
@@ -47,9 +48,12 @@
     (is (= (wrong 0) (arity-msg (fn [] (call0 count)))))
     (is (= (wrong 1) (arity-msg (fn [] (call1 subs)))))
     (is (= (wrong 1) (arity-msg (fn [] (call1 get)))))
+    (is (= (wrong 0) (arity-msg (fn [] (call0 get)))))
     (is (= (wrong 0) (arity-msg (fn [] (call0 map)))))
     (is (= (wrong 0) (arity-msg (fn [] (call0 str/upper-case)))))
-    (is (= (wrong 2) (arity-msg (fn [] (call2 str/blank?))))))
+    (is (= (wrong 2) (arity-msg (fn [] (call2 str/blank?)))))
+    (is (= (wrong 1) (arity-msg (fn [] (call1 nth)))))
+    (is (= (wrong 1) (arity-msg (fn [] (call1 get-in))))))
   (testing "apply, comp and the core HOFs calling a core fn with the wrong count"
     (is (= (wrong 0) (arity-msg (fn [] (apply inc [])))))
     (is (= (wrong 2) (arity-msg (fn [] (apply inc [1 2])))))
@@ -67,6 +71,9 @@
     (is (= (wrong 0) (arity-msg (fn [] (count)))))
     (is (= (wrong 1) (arity-msg (fn [] (subs "abc")))))
     (is (= (wrong 1) (arity-msg (fn [] (get {:a 1})))))
+    (is (= (wrong 0) (arity-msg (fn [] (get)))))
+    (is (= (wrong 1) (arity-msg (fn [] (nth [1 2])))))
+    (is (= (wrong 1) (arity-msg (fn [] (get-in {:a 1})))))
     (is (= (wrong 0) (arity-msg (fn [] (str/upper-case)))))
     (is (= (wrong 3) (arity-msg (fn [] (str/includes? "abc" "b" 1)))))))
 
@@ -92,13 +99,20 @@
 
 (deftest a-declared-arity-nothing-serves-stays-a-trip
   (testing "a Clojure arity VS does not implement, by name: a trip, never the arity error"
-    ;; `(max 5)` stood here until the F24 follow-up served it (`max`'s spread row; direct_core_variadic_test.vs)
-    (is (trip? (fn [] (into)))))
+    ;; `(max 5)` stood here until the F24 follow-up served it (`max`'s spread row; direct_core_variadic_test.vs).
+    ;; `(into)` stood here as the block's last trip pin until D71 served it (core.vs prog--into--0 /
+    ;; prog--into--1: Clojure 1.7+ answers [] and to); with no unserved declared arity left to pin, the
+    ;; trip assertion is retired with it — a future unserved arity restates it the same way.
+    )
   (testing "an arity served since it stood above"
     ;; `(str/index-of s v from)` stood in the trips until CLJSJ served it (core.vs clojure.string/index-of/3, the CLJS
     ;; libraries' arity: docs/cljs-compat/design.md section 10)
     (is (= 3 (str/index-of "abcb" "b" 2)))
     (is (nil? (str/index-of "abcb" "z" 1)))
+    ;; `(into)` stood in the trips until D71 served it (core.vs prog--into--0 / prog--into--1)
+    (is (= [] (into)))
+    (is (= [1] (into [1])))
+    (is (= {:a 1} (into {:a 1})))
     ;; `(conj)` stood in the trips until UP1 B3 served it (core.vs prog--conj--0: Clojure's [])
     (is (= [] (conj)))
     ;; `(interpose sep)` stood in the trips until UP1 B3 served it (core.vs prog--interpose--1: Clojure's transducer)

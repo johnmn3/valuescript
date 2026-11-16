@@ -1,12 +1,12 @@
 >=
 vs.core/prog--first
-vs.core/prog--mapv
 vs.core/prog--next
 vs.core/prog--seq
 vs.core/prog--vector--2
 vs.core/prog-h-convey
 vs.core/prog-h-future-spawn
 vs.core/prog-h-par-stat!
+vs.core/prog-h-pmap-run
 vs.core/rt-nil?
 vs.core/rt-vconj
 vs.core/rt-vcount

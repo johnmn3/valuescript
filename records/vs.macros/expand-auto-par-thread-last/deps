@@ -1,5 +1,0 @@
-vs.macros/-gate-fires?
-vs.macros/defn-core
-vs.macros/path-thread
-vs.macros/transducify-auto-par
-vs.macros/transducify-thread

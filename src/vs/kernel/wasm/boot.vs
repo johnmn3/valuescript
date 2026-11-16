@@ -668,6 +668,13 @@
          (wasm/when (wasm/bit-and (wasm/not= why -1)
                       (wasm/bit-and (wasm/i32-load stg :offset 4016) (wasm/not= (def_fn_name nd) 0)))
            (wasm/set! mb (program/wbnew)) (wasm/drop (kernel/tally_hold mb))
+           ;; the def's nameId into the record's 'WBUF' slot 49 `_selfNameOff` (+24 + 4·49), as runtime_abi.vs def-module-for
+           ;; stamps it for arm (3): jit_wasm.vs uni-self-name-off reads it — VS_RUNG=why's frame name (w5-why-def-set!) and the
+           ;; by-name self capture of w5-emit-mkclo, uni-map, uni-reduce, arrmap and their backend twins. Before, this arm framed
+           ;; every fn def with slot 49 at 0: every why line read `fn/<arity>` (MEASURED, U2.1 K8: u2.1/k8/a_loop_why_dev.log).
+           ;; The leaf is held as program-runtime $wb_put holds a block it stores into the record (the store rule at construction)
+           (wasm/i32-store mb (def_fn_name nd) :offset 220)
+           (wasm/drop (kernel/tally_hold (def_fn_name nd)))
            (wasm/set! why
              (wasm/block gappedF :- :i32
                (wasm/try-table :- :i32 [[:catch gap gappedF]]
@@ -2068,11 +2075,14 @@
                  (wasm/when (wasm/bit-and (wasm/>= fi 0) (wasm/< fi nT))
                    (wasm/i32-store e (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 620) (wasm/shl fi 2)))
                      :offset 8))
-                 ;; `:redef` (U2.3, ABI §3): the u.d0-8 leg rows name the members ($lk_dredef, made after $lk_dpatch) — a
-                 ;; loaded record's call-direct import (name LAST) binds there, never to the name-first u.f<n> (D0-32: u.d4-8
-                 ;; too, which kept the template's u.f4-6 binding or none)
-                 (wasm/when (wasm/bit-and (lk_redef L)
-                              (wasm/bit-and (wasm/= (wasm/i32-load8-u r :offset 6) 5) (wasm/= (wasm/i32-load16-u r :offset 4) 4)))
+                 ;; EVERY pair link (U2.3's `:redef` and, since 2026-11-09, `:direct` too; ABI §3): the u.d0-8 leg rows name the
+                 ;; members ($lk_dredef, made after $lk_dpatch) — a loaded record's call-direct import (name LAST) binds there,
+                 ;; never to the name-first u.f<n> (D0-32: u.d4-8 too, which kept the template's u.f4-6 binding or none).
+                 ;; MEASURED 2026-11-09 (wf_49aa75d6-51d): behind (lk_redef L) the shipped `:direct` pair's rows named
+                 ;; leg:utility.call-by-name-<n> (u.f<n>'s function: fi 4619 control pair, 4727 finisher pair 3), so every
+                 ;; loaded direct call threw its first ARGUMENT — a defmacro's def record its own name — and no user macro was
+                 ;; ever callable in THE SESSION. No member (a template without the legs: -1) leaves the row as it is
+                 (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load8-u r :offset 6) 5) (wasm/= (wasm/i32-load16-u r :offset 4) 4))
                    (wasm/set! k (wasm/i32-load (st_kp L r)))
                    (wasm/when (wasm/= (wasm/bit-and k 16777215) 6565493)   ;; "u.d"
                      (wasm/set! k (wasm/- (wasm/shr-u k 24) 48))
@@ -3135,9 +3145,9 @@
          (wasm/set! m (wasm/i32-load L :offset 1016))
          (wasm/when (wasm/zero? m) (wasm/return 0))
          (wasm/= (wasm/i32-load8-u (wasm/+ m i)) 2)))
-     ;; the Var-routed adapters' cache (L+1012), which $lk_dinit makes for a `:redef` link only: an opted def in any other
-     ;; link makes it at its first routed site — so a program with no opted def makes none (its link unchanged). Its empty
-     ;; word is the cache's own "not made yet" (0), as $lk_dinit's
+     ;; the Var-routed adapters' cache (L+1012), which $lk_dinit makes for every pair link (before 2026-11-09 a `:redef`
+     ;; link's only): an opted def in a `program` link makes it at its first routed site — so a program with no opted def
+     ;; makes none (its link unchanged). Its empty word is the cache's own "not made yet" (0), as $lk_dinit's
      (wasm/defn- lk_dvcache {:return :none :raw-memory true} [L]
        (wasm/when (wasm/zero? (wasm/i32-load L :offset 1012))
          (wasm/i32-store L (lk_alloc L 32840) :offset 1012)
@@ -4394,14 +4404,16 @@
          (wasm/when (wasm/i32-load stg :offset 4112)
            (wasm/i32-store L (lk_alloc L 32768) :offset 648)
            (wasm/memory-fill (wasm/i32-load L :offset 648) 0 32768))
-         ;; … and a `:redef` link's Var-routed adapters ($lk_dredef): one per stream def (8,192, L+348's cap) and the nine
+         ;; … and the Var-routed adapters' cache ($lk_dredef) of EVERY pair link (stg+4040; never a DELTA. Before 2026-11-09 a
+         ;; `:redef` link's only, stg+4168 — so a `:direct` pair made no u.d<n> member, ABI §3): one per stream def (8,192,
+         ;; L+348's cap) and the nine
          ;; u.d<n> members (n = 0 … 8) after them at +32768, at L+1012 — a word of its own (L+648 is THE DELTA's cache AND a
          ;; pair link's re-point counter, $lk_repoint: MEASURED, the FP-CUT probe B, a cache kept there was shifted a byte per
          ;; kept-old member); then, at +32804, the nine members' region-base placeholders (producer 5: $lk_dredef,
          ;; $lk_region). Nine, not four (D0-32): a loaded record's u.d4–u.d8 import is (a0 … an-1, name) like u.d0–u.d3's, and
          ;; with no member it kept the template's binding — the name-first u.f4–u.f6 (the name read from a0: MEASURED on the
          ;; dev image d5b8d09f, `(str "a" "b" "c" "d")` threw `text=a`) or none at 7 and 8 (`LEG!u.d7`, `LEG!u.d8`)
-         (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load stg :offset 4112)) (wasm/not= (wasm/i32-load stg :offset 4168) 0))
+         (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load stg :offset 4112)) (wasm/not= (wasm/i32-load stg :offset 4040) 0))
            (wasm/i32-store L (lk_alloc L 32840) :offset 1012)
            (wasm/memory-fill (wasm/i32-load L :offset 1012) 0 32840))
          ;; every recorded closure's row, keyed by its cid's text, in the stream's order (the records of one cid share it)
@@ -11491,6 +11503,31 @@
          (wasm/i32-store stg (wasm/if r (wasm/i32-load r) 0) :offset 4116)))
      (wasm/defn- clo_tab_off [stg]
        (wasm/if (wasm/i32-load stg :offset 4072) 4088 4032))
+     ;; THE CLOSURE TABLE grows by blocks (vs-cohost, 2026-11-07): one 64 KB coalesc block holds 4094 rows of 16 bytes
+     ;; after a 16-byte header — +0 the count (the first block's only), +4 the next block (0 at the chain's end; stored
+     ;; at creation, so it is never read unwritten). A row's address is clo_row's walk down the chain. MEASURED before
+     ;; (main's pair d96a5aa51e72963b): a compile of cohost (its shim, rewrite and boot) with the REPL engine passed 4094
+     ;; lifted closures and died `(die 122)` after 28 minutes with nothing printed; the table was one block.
+     (wasm/defn- clo_blk_new []
+       (wasm/let [pg 0 b 0]
+         (wasm/set! pg (kernel/alloc_coalesc_page 0))
+         (wasm/when (wasm/< pg 0) (die 70))
+         (wasm/set! b (kernel/coalesc_alloc_in_page pg 65536))
+         (wasm/when (wasm/< b 0) (die 70))
+         (wasm/i32-store b 0)
+         (wasm/i32-store b 0 :offset 4)
+         b))
+     (wasm/defn- clo_row [r i]
+       (wasm/let [k 0 b 0]
+         (wasm/set! k (wasm/div-u i 4094))
+         (wasm/set! b r)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/zero? k))
+             (wasm/set! b (wasm/i32-load b :offset 4))
+             (wasm/set! k (wasm/- k 1))
+             (wasm/br l)))
+         (wasm/+ b (wasm/+ 16 (wasm/shl (wasm/rem-u i 4094) 4)))))
      (wasm/defn- clo_seen [stg cid]
        (wasm/let [r 0 i 0]
          (wasm/set! r (wasm/i32-load (wasm/+ stg (clo_tab_off stg))))
@@ -11499,27 +11536,32 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i (wasm/i32-load r)))
-             (wasm/when (wasm/= (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4)))) cid)
+             (wasm/when (wasm/= (wasm/i32-load (clo_row r i)) cid)
                (wasm/return 1))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          0))
      (wasm/defn- clo_add {:return :none} [stg cid capc argc]
-       (wasm/let [r 0 pg 0 e 0]
+       (wasm/let [r 0 n 0 b 0 e 0]
          (wasm/set! r (wasm/i32-load (wasm/+ stg (clo_tab_off stg))))
          (wasm/when (wasm/zero? r)
-           (wasm/set! pg (kernel/alloc_coalesc_page 0))
-           (wasm/when (wasm/< pg 0) (die 70))
-           (wasm/set! r (kernel/coalesc_alloc_in_page pg 65536))
-           (wasm/when (wasm/< r 0) (die 70))
-           (wasm/i32-store r 0)
+           (wasm/set! r (clo_blk_new))
            (wasm/i32-store (wasm/+ stg (clo_tab_off stg)) r))
-         (wasm/when (wasm/>=u (wasm/i32-load r) 4094) (die 122))
-         (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl (wasm/i32-load r) 4))))
+         (wasm/set! n (wasm/i32-load r))
+         ;; the last block full: the next one is made and linked at the chain's end
+         (wasm/when (wasm/bit-and (wasm/zero? (wasm/rem-u n 4094)) (wasm/not= n 0))
+           (wasm/set! b r)
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/zero? (wasm/i32-load b :offset 4)))
+               (wasm/set! b (wasm/i32-load b :offset 4))
+               (wasm/br l)))
+           (wasm/i32-store b (clo_blk_new) :offset 4))
+         (wasm/set! e (clo_row r n))
          (wasm/i32-store e cid)
          (wasm/i32-store e capc :offset 4)
          (wasm/i32-store e argc :offset 8)
-         (wasm/i32-store r (wasm/+ (wasm/i32-load r) 1))))
+         (wasm/i32-store r (wasm/+ n 1))))
      (wasm/defn- clo_scan {:return :none} [x stg top]
        (wasm/let [tk 0 n 0 i 0 cid 0 d 0 b 0]
          (wasm/when (wasm/<=u x 65535) (wasm/return))
@@ -11823,7 +11865,8 @@
      ;; def i's site, n 0 … 8 (apply-value-n is the value's call; past 3 the PACKED call below — D9-16; before, -1 past 3) —
      ;; (a0 … an-1, name) -> `v = redef-var(name); v ? apply-value-n(v, a…) : <def i's body>(a…)`; called for a `:redef`
      ;; link's sites and, in any link, an opted def's (^:dynamic / ^:redef, $lk_defvar). $i < 0: the u.d<n> MEMBER a
-     ;; loaded record's call-direct import binds to (ABI §3), n 0 … 8 — the fallback the pair's name-first dispatcher
+     ;; loaded record's call-direct import binds to (ABI §3), n 0 … 8, made in EVERY pair link ($link; since 2026-11-09 the
+     ;; `:direct` pair too, which hosts THE SESSION's loaded records) — the fallback the pair's name-first dispatcher
      ;; (dispatch-<n>; at 7 and 8, where the pair has none, throw-<n>, $lk_dadapt). Past 3 the member's Var route is the
      ;; PACKED one (D0-32, the image's one convention for a 4-8-param fn, program-runtime $calln): `v = redef-var(name); v ?
      ;; apply-value-1(v, redef-pack(n, a…, 0…)) : …` — a session fn of four to eight params is reached through its row's
@@ -11876,9 +11919,15 @@
                          (wasm/bit-and (wasm/bit-and (wasm/>= rv 0) (wasm/>= w 0)) (wasm/bit-or (wasm/<=u n 3) (wasm/>= pk 0)))))
          ;; D9-16: a stream def's site with no Var route (no redef-pack leg past 3) keeps `:direct` — its caller reports it
          (wasm/when (wasm/bit-and (wasm/>= i 0) (wasm/zero? vr)) (wasm/return -1))
-         ;; the member in a PAIR link (stg+4040): its by-name route's `fn-fi` leg (program-runtime, producers 5 and 7); no
-         ;; leg (an older template): the member is as before
-         (wasm/when (wasm/bit-and (wasm/< i 0) (wasm/not= (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4040) 0))
+         ;; the member in a `:redef` PAIR link (stg+4040 and $lk_redef): its by-name route's `fn-fi` leg (program-runtime,
+         ;; producers 5 and 7); no leg (an older template): the member is as before. The route applies its hit through THE
+         ;; DENSE REGION ($lk_region: table 0 slot T + f for every function of the output, ~25k slots), which a `:direct` pair
+         ;; does not carry (operator, 2026-11-09: gratuitous in every shipped image) — so since 2026-11-09, when every pair
+         ;; link makes the nine members, a `:direct` pair's member takes no `fn-fi` leg and records no placeholder
+         ;; ($lk_region reads none and sizes no region): its order is the Var route, the canonical name, then the pair's
+         ;; name-first dispatcher (dispatch-<n>; throw-<n> at 7 and 8, $lk_dadapt)
+         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/< i 0) (lk_redef L))
+                      (wasm/not= (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4040) 0))
            (wasm/i32-store k 1714253414)   ;; "fn-f"
            (wasm/i32-store8 k 105 :offset 4)   ;; "i"
            (wasm/set! ff (lk_legfi L k 5)))
@@ -12736,9 +12785,12 @@
          ;; §5.3a: every direct-call site resolved now that every def is known — `call F`, or an adapter's (the
          ;; rest packers above serve the shaping ones) — and each patched body compacted
          (lk_dpatch L)
-         ;; `:redef` (U2.3): the nine u.d<n> members a loaded record's call-direct imports bind to ($st_succ's leg rows),
-         ;; made here, before $lk_region sizes the dense region from their placeholders (D0-32: n 4 … 8 too)
-         (wasm/when (lk_redef L)
+         ;; EVERY pair link (U2.3's `:redef` and, since 2026-11-09, `:direct` too — the shipped pair hosts THE SESSION's loaded
+         ;; records, compile_session's `--exec-load abi`): the nine u.d<n> members a loaded record's call-direct imports bind
+         ;; to ($st_succ's leg rows), made here, before $lk_region sizes the dense region from their placeholders (D0-32:
+         ;; n 4 … 8 too). Nine functions; a `:redef` link's members alone ask `fn-fi` and record a placeholder ($lk_dredef),
+         ;; so THE DENSE REGION stays a `:redef` link's (operator, 2026-11-09: ~25k slots in every shipped image, gratuitous)
+         (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load stg :offset 4112)) (wasm/not= (wasm/i32-load stg :offset 4040) 0))
            (wasm/drop (lk_dredef L -1 0))
            (wasm/drop (lk_dredef L -1 1))
            (wasm/drop (lk_dredef L -1 2))
@@ -13616,12 +13668,114 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          (wasm/= (wasm/i32-load8-u (wasm/+ e n)) 61)))
+     ;; ── THE SWITCHES (1BRC Unit 1, bench/runs-2026-11-05/b1/PLANS.md; operator 2026-11-05: "try it both ways and let me
+     ;; know the tradeoffs") — runtime-armed, so one kernel build measures every combination. enc-policy!'s environ walk
+     ;; arms them (one environ read per boot), boot-init's only caller, before any worker exists:
+     ;;   VS_TALLY_FLUSH=batched        -> TALLY_FLUSH_MODE_OFF (960) 1; anything else, or unset, 0 (strict, the default)
+     ;;   VS_TALLY_FLUSH_T=<1..65535>   -> TALLY_FLUSH_T_OFF (964); unset, 0 or not a decimal: 1024; past 65535: 65535
+     ;;   VS_EEK=skip-when-ks-off       -> EEK_MODE_OFF (968) 1; anything else, or unset, 0 (draw as today, the default)
+     ;;   VS_TALLY_STATS=1              -> TALLY_STATS_ARM_OFF (800) 1; anything else, or unset, leaves the cell (set-only:
+     ;;                                    the tally's observation-only counters, tally.vs tally_stats_arm's word)
+     ;;   VS_U1_OFF=<item>[,<item>…]    -> U1_OFF (972), THE SPIKE's leave-one-out mask (operator 2026-11-05: "spike out that
+     ;;                                    plan" -> "measure each piece"): each comma-separated token that is EXACTLY one of
+     ;;                                    lazy (bit 1) · flushgate (2) · handover (4) · logstage (8) · derive (16) sets its
+     ;;                                    bit, and a set bit runs that Unit 1 item's pre-Unit-1 behaviour (22f1b1c132^);
+     ;;                                    an unknown or empty token, any spacing or case difference, sets nothing; unset: 0,
+     ;;                                    every item ON (the default, Unit 1 as written). Reset to 0 on every boot.
+     ;; and the seven counters (896..920) start at 0. Every cell is written on every boot, so no run reads a mode or a count
+     ;; an image or an earlier run left. Nothing is printed: a program's stdout and stderr stay byte-identical.
+     ;; T's default, 1024: the batched mode exists to amortise the flush's fixed per-call work (PLANS.md Area 2: the
+     ;; non-round part of tl_flush_run, 1.18% of the profiled run, and the +2 epoch moves per round that push EEK pool
+     ;; batches out of their 64-epoch window) over many zeros. 1024 makes that fixed work ~1/1024 per zero; it holds back at
+     ;; most ~1024 parked blocks (128 KB at the ≤ 128-B classes the 1BRC intermediates fill); and it sits far under the
+     ;; strict trigger's queue pressure, TALLY_ZQ_CAP/2 = 65,535 entries, so pressure never decides for it.
+     ;; 1 when the n bytes at v equal the n bytes at lit and v's next byte is the value's NUL
+     (wasm/defn- env_val_eq [v lit n]
+       (wasm/let [i 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ v i)) (wasm/i32-load8-u (wasm/+ lit i)))
+               (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/zero? (wasm/i32-load8-u (wasm/+ v n)))))
+     ;; the NUL-terminated decimal at v, capped at 65535; 0 when empty or when a byte is not a digit
+     (wasm/defn- env_dec [v]
+       (wasm/let [i 0 c 0 n 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/set! c (wasm/i32-load8-u (wasm/+ v i)))
+             (wasm/br-if d (wasm/zero? c))
+             (wasm/when (wasm/>u (wasm/- c 48) 9) (wasm/return 0))
+             (wasm/set! n (wasm/+ (wasm/* n 10) (wasm/- c 48)))
+             (wasm/when (wasm/>u n 65535) (wasm/set! n 65535))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         n))
+     ;; 1 when the n bytes at v are exactly the ln bytes at lit (a token of a list value: no terminator is read)
+     (wasm/defn- env_tok_eq [v n lit ln]
+       (wasm/let [i 0]
+         (wasm/when (wasm/not= n ln) (wasm/return 0))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ v i)) (wasm/i32-load8-u (wasm/+ lit i)))
+               (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         1))
+     ;; the U1_OFF bit of the n-byte token at v: the item whose staged name (stg+2176..2221, enc-policy!) it equals
+     ;; exactly, 0 for any other token
+     (wasm/defn- u1_bit [v n stg]
+       (wasm/if (env_tok_eq v n (wasm/+ stg 2176) 4) 1                     ;; lazy
+         (wasm/if (env_tok_eq v n (wasm/+ stg 2184) 9) 2                   ;; flushgate
+           (wasm/if (env_tok_eq v n (wasm/+ stg 2200) 8) 4                 ;; handover
+             (wasm/if (env_tok_eq v n (wasm/+ stg 2208) 8) 8               ;; logstage
+               (wasm/if (env_tok_eq v n (wasm/+ stg 2216) 6) 16 0))))))    ;; derive
+     ;; the U1_OFF mask of the NUL-terminated value at v: the bits of its comma-separated tokens, or'd
+     (wasm/defn- u1_mask [v stg]
+       (wasm/let [s 0 i 0 c 0 m 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/set! c (wasm/i32-load8-u (wasm/+ v i)))
+             (wasm/when (wasm/bit-or (wasm/zero? c) (wasm/= c 44))          ;; NUL or ',' ends a token
+               (wasm/set! m (wasm/bit-or m (u1_bit (wasm/+ v s) (wasm/- i s) stg)))
+               (wasm/br-if d (wasm/zero? c))
+               (wasm/set! s (wasm/+ i 1)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         m))
+     ;; one environ entry e against the five switch names (staged at stg+2096: "VS_TALLY_FLUSH_T", then "VS_EEK",
+     ;; "batched", "skip-when-ks-off", at stg+2144 "VS_TALLY_STATS", at stg+2160 "VS_U1_OFF"); a match writes its header cell
+     (wasm/defn- switch-env! {:return :none} [e stg]
+       (wasm/let [t 0]
+         (wasm/when (enc_env_eq e (wasm/+ stg 2096) 14)                       ;; VS_TALLY_FLUSH=
+           (wasm/i32-store 960 (env_val_eq (wasm/+ e 15) (wasm/+ stg 2120) 7)))  ;; "batched" -> 1, else 0
+         (wasm/when (enc_env_eq e (wasm/+ stg 2096) 16)                       ;; VS_TALLY_FLUSH_T=
+           (wasm/set! t (env_dec (wasm/+ e 17)))
+           (wasm/i32-store 964 (wasm/select t 1024 (wasm/> t 0))))
+         (wasm/when (enc_env_eq e (wasm/+ stg 2112) 6)                        ;; VS_EEK=
+           (wasm/i32-store 968 (env_val_eq (wasm/+ e 7) (wasm/+ stg 2128) 16)))  ;; "skip-when-ks-off" -> 1, else 0
+         ;; VS_TALLY_STATS=1 -> TALLY_STATS_ARM_OFF (800) 1 (tally.vs; T1 item 7). It only ever SETS the cell: any other
+         ;; value, or unset, leaves it as it is, so an arm a host wrote before _start (vs-mesh under VS_MESH_TALLY_STATS=1)
+         ;; or a rig's tally_stats_arm survives the boot. The arm is observation only (no decision reads it), the one
+         ;; switch not reset per boot (header-map.vs row 800)
+         (wasm/when (enc_env_eq e (wasm/+ stg 2144) 14)                       ;; VS_TALLY_STATS=
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load8-u (wasm/+ e 15)) 49)
+                                    (wasm/zero? (wasm/i32-load8-u (wasm/+ e 16))))  ;; exactly "1"
+             (wasm/i32-store 800 1)))
+         ;; VS_U1_OFF=<items> -> U1_OFF (972), the mask u1_mask reads (a later entry of the same name replaces it)
+         (wasm/when (enc_env_eq e (wasm/+ stg 2160) 9)                        ;; VS_U1_OFF=
+           (wasm/i32-store 972 (u1_mask (wasm/+ e 10) stg)))))
      (wasm/defn- enc-policy! {:return :none} []
        (wasm/let [stg 0 cnt 0 sz 0 i 0 e 0 sw 0 door 0 cachep 0 root 0 st 0 r 0]
          (wasm/set! sw -1)
          (wasm/set! stg (alloc_or_die 8192))
          ;; staging layout: +0 environ count · +4 environ byte size · +16 pointer array (≤ 2032 B) ·
-         ;; +2048/+2064/+2080 the three names · +3072 the fresh GAK · +3104 the read-back GAK ·
+         ;; +2048/+2064/+2080 the three names · +2096..+2223 THE SWITCHES' names and values (switch-env!; +2160..+2223
+         ;; VS_U1_OFF and its five item names, u1_bit) ·
+         ;; +3072 the fresh GAK · +3104 the read-back GAK ·
          ;; +4112 the environ strings (≤ 4080 B)
          (wasm/i64-store (wasm/+ stg 2048) (wasm/i64-const "0x5f42414c535f5356"))   ;; "VS_SLAB_"
          (wasm/i64-store (wasm/+ stg 2056) (wasm/i64-const "0x0054505952434e45"))   ;; "ENCRYPT"
@@ -13629,6 +13783,39 @@
          (wasm/i64-store (wasm/+ stg 2072) (wasm/i64-const "0x004c4c4542524f4f"))   ;; "OORBELL"
          (wasm/i64-store (wasm/+ stg 2080) (wasm/i64-const "0x45484341435f5356"))   ;; "VS_CACHE"
          (wasm/i64-store (wasm/+ stg 2088) (wasm/i64-const "0x000000485441505f"))   ;; "_PATH"
+         ;; THE SWITCHES (above switch-env!): their names and values, then every cell at its default before the walk
+         (wasm/i64-store (wasm/+ stg 2096) (wasm/i64-const "0x594c4c41545f5356"))   ;; "VS_TALLY"
+         (wasm/i64-store (wasm/+ stg 2104) (wasm/i64-const "0x545f4853554c465f"))   ;; "_FLUSH_T"
+         (wasm/i64-store (wasm/+ stg 2112) (wasm/i64-const "0x00004b45455f5356"))   ;; "VS_EEK"
+         (wasm/i64-store (wasm/+ stg 2120) (wasm/i64-const "0x0064656863746162"))   ;; "batched"
+         (wasm/i64-store (wasm/+ stg 2128) (wasm/i64-const "0x6568772d70696b73"))   ;; "skip-whe"
+         (wasm/i64-store (wasm/+ stg 2136) (wasm/i64-const "0x66666f2d736b2d6e"))   ;; "n-ks-off"
+         (wasm/i64-store (wasm/+ stg 2144) (wasm/i64-const "0x594c4c41545f5356"))   ;; "VS_TALLY"
+         (wasm/i64-store (wasm/+ stg 2152) (wasm/i64-const "0x000053544154535f"))   ;; "_STATS"
+         (wasm/i64-store (wasm/+ stg 2160) (wasm/i64-const "0x464f5f31555f5356"))   ;; "VS_U1_OF"
+         (wasm/i64-store (wasm/+ stg 2168) (wasm/i64-const "0x0000000000000046"))   ;; "F"
+         (wasm/i64-store (wasm/+ stg 2176) (wasm/i64-const "0x00000000797a616c"))   ;; "lazy"      (bit 1)
+         (wasm/i64-store (wasm/+ stg 2184) (wasm/i64-const "0x7461676873756c66"))   ;; "flushgat"
+         (wasm/i64-store (wasm/+ stg 2192) (wasm/i64-const "0x0000000000000065"))   ;; "e"         (bit 2)
+         (wasm/i64-store (wasm/+ stg 2200) (wasm/i64-const "0x7265766f646e6168"))   ;; "handover"  (bit 4)
+         (wasm/i64-store (wasm/+ stg 2208) (wasm/i64-const "0x6567617473676f6c"))   ;; "logstage"  (bit 8)
+         (wasm/i64-store (wasm/+ stg 2216) (wasm/i64-const "0x0000657669726564"))   ;; "derive"    (bit 16)
+         ;; U1_OFF (972): 0, every Unit 1 item ON, on every boot — an image's or an adopted slab's mask is never read.
+         ;; Nothing before this point of boot-init reaches a gated item: salt! allocates nothing, and the one allocation
+         ;; above (the staging block) runs with no scope materialized and no log open (tally.vs tl_log_note returns at
+         ;; ThreadUnsafe_TALLY_LOG = 0), no carrier, no hold; the mask is final before enc-policy! returns, before the
+         ;; first top-level form and before any worker exists (header-map.vs row 972)
+         (wasm/i32-store 972 0)
+         (wasm/i32-store 960 0)       ;; TALLY_FLUSH_MODE_OFF: strict
+         (wasm/i32-store 964 1024)    ;; TALLY_FLUSH_T_OFF
+         (wasm/i32-store 968 0)       ;; EEK_MODE_OFF: draw as today
+         (wasm/i32-store 896 0)       ;; TALLY_CNT_FLUSH_CALLS_OFF
+         (wasm/i32-store 900 0)       ;; TALLY_CNT_FLUSH_EMPTY_OFF
+         (wasm/i32-store 904 0)       ;; EEK_CNT_ISSUE_OFF
+         (wasm/i32-store 908 0)       ;; EEK_CNT_FILL_OFF
+         (wasm/i32-store 912 0)       ;; EEK_CNT_RING_BUSY_OFF
+         (wasm/i32-store 916 0)       ;; EEK_CNT_NOKEY_OFF
+         (wasm/i32-store 920 0)       ;; EEK_CNT_SKIPPED_OFF
          (wasm/when (wasm/zero? (wasi_snapshot_preview1/environ_sizes_get stg (wasm/+ stg 4)))
            (wasm/set! cnt (wasm/i32-load stg))
            (wasm/set! sz (wasm/i32-load (wasm/+ stg 4)))
@@ -13645,6 +13832,7 @@
                      (wasm/set! door 1))
                    (wasm/when (enc_env_eq e (wasm/+ stg 2080) 13)
                      (wasm/set! cachep 1))
+                   (switch-env! e stg)
                    (wasm/set! i (wasm/+ i 1))
                    (wasm/br sl))))))
          (wasm/when (wasm/< sw 0)

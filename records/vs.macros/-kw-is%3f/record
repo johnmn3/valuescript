@@ -1,0 +1,10 @@
+vs-record 1
+name vs.macros/-kw-is?
+source src/vs/macros.vs
+span sha256:bc2ace535a94baf726eaf4cc90b37b9efa03f1b1d90ce59438e9deded56c33b9 79
+module fn fn.wasm sha256:c393ec62c1ba12a983c9f7e0676f695681ea628a2e4d5ffd85b9df56fa17f71e 800 kind=1
+leaf fn 0 "name"
+leaf fn 1 "vs.macros/-strict-eq"
+inline vs.macros/-val-eq
+layout value
+minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272 cutoff=756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

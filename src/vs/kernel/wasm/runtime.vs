@@ -2578,10 +2578,16 @@
 
      ;; runtime_cas_BANG(atom_off, expected_val_off, new_val_off) → RAW 0/1 —
      ;; `compare-and-set!` at the VALUE level: commits iff the atom's current
-     ;; inner-offset is expected_val_off. The expected slot is re-minted from
+     ;; slot carries expected_val_off's IMAGE. The expected slot is re-minted from
      ;; expected_val_off exactly as runtime_atom / runtime_reset_BANG mint
-     ;; theirs (eve.vs slot_store_root, never deferred), so
-     ;; byte-equality of the 64 B ⇔ equality of the inner offsets. Two
+     ;; theirs (eve.vs slot_store_root, never deferred), and atom_cas (atom.vs)
+     ;; compares only the 32-B digest band, bytes 32..63 (_slot_image's image) —
+     ;; NOT the INNER_OFFSET. So the compare is by CONTENT where the value images
+     ;; by content (_slot_image tiers 1-3b: a sealed block's SHA, a scalar, a
+     ;; string — an equal-but-distinct expected value matches) and by IDENTITY
+     ;; only where it images by its offset (tier 4: a frame, a regex, a fn, an
+     ;; atom). (A linked program runs js/kr.runtime_cas_BANG as
+     ;; program_runtime.vs kcas, its u.f3 row, over the same atom_cas.) Two
      ;; class-4 staging slots, forgotten (Invariant A — the
      ;; runtime_reset_BANG posture). ONE attempt: the retry (re-deref,
      ;; re-apply the transform) is the caller's loop (core.vs swap!).

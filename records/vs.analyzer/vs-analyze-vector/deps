@@ -4,10 +4,16 @@ deref
 form-count
 form-nth
 reset!
+vs.analyzer/accumulator-2
 vs.analyzer/form-vec
+vs.analyzer/make-list
 vs.analyzer/make-vector-node
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/rtail
+vs.analyzer/tuple-force-skip
+vs.analyzer/tuple-force?
+vs.analyzer/vs-analyze
 vs.analyzer/vs-analyze-child
 vs.macros/defn-core
+vs.reader-host/sym

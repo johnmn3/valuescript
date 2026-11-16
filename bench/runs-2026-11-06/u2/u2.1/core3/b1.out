@@ -1,0 +1,106 @@
+ANSWER 1 compile-us=38368 load-us=4028 -
+ANSWER 2 compile-us=885541 load-us=0 -
+ANSWER 3 compile-us=173021 load-us=5232 1 1145259090
+ANSWER 4 compile-us=136919 load-us=5739 5
+ANSWER 5 compile-us=299255 load-us=10311 0 lap
+ANSWER 6 compile-us=111905 load-us=4209 false
+ANSWER 7 compile-us=123682 load-us=4405 true
+ANSWER 8 compile-us=129284 load-us=4614 true
+ANSWER 9 compile-us=116999 load-us=5021 5
+ANSWER 10 compile-us=138057 load-us=5217 6true
+ANSWER 11 compile-us=133541 load-us=4575 #object[clojure.lang.Reduced 0x5cc69c0 {:status :ready, :val 3}]
+ANSWER 12 compile-us=136369 load-us=5092 truefalsefalse
+ANSWER 13 compile-us=228665 load-us=8401 3
+ANSWER 14 compile-us=286930 load-us=11430 6
+ANSWER 15 compile-us=210981 load-us=7655 6
+ANSWER 16 compile-us=321937 load-us=12768 3
+ANSWER 17 compile-us=190418 load-us=6994 1
+ANSWER 18 compile-us=183138 load-us=5927 7
+ANSWER 19 compile-us=213029 load-us=7783 clojure.lang.Reduced
+ANSWER 20 compile-us=131659 load-us=4956 false
+ANSWER 21 compile-us=168030 load-us=8706 3
+ANSWER 22 compile-us=134247 load-us=6887 6
+ANSWER 23 compile-us=703519 load-us=20347 3
+ANSWER 24 compile-us=223816 load-us=8949 6
+ANSWER 25 compile-us=175751 load-us=7309 7
+ANSWER 26 compile-us=128323 load-us=4608 2
+ANSWER 27 compile-us=574161 load-us=13111 3
+ANSWER 28 compile-us=164010 load-us=13627 2
+ANSWER 29 compile-us=132018 load-us=7153 true
+ANSWER 30 compile-us=408620 load-us=10113 5
+ANSWER 31 compile-us=304809 load-us=9556 5
+ANSWER 32 compile-us=207247 load-us=9015 2
+ANSWER 33 compile-us=197261 load-us=8568 false
+ANSWER 34 compile-us=175437 load-us=8656 3
+ANSWER 35 compile-us=154002 load-us=4906 truefalsefalsetrue
+ANSWER 36 compile-us=131457 load-us=7966 []
+ANSWER 37 compile-us=125216 load-us=8957 [1]
+ANSWER 38 compile-us=141722 load-us=12465 4
+ANSWER 39 compile-us=127559 load-us=6175 9
+ANSWER 40 compile-us=184698 load-us=10605 9
+ANSWER 41 compile-us=162799 load-us=11743 9
+ANSWER 42 compile-us=146637 load-us=7163 [2 3 4]
+ANSWER 43 compile-us=158173 load-us=7699 [2 3]
+ANSWER 44 compile-us=130830 load-us=9994 3
+ANSWER 45 compile-us=145183 load-us=8736 6
+ANSWER 46 compile-us=139068 load-us=10498 3
+ANSWER 47 compile-us=178627 load-us=13016 2
+ANSWER 48 compile-us=141203 load-us=8482 2
+ANSWER 49 compile-us=136119 load-us=7092 2
+ANSWER 50 compile-us=42913 load-us=2885 -
+ANSWER 51 compile-us=2030794 load-us=54962 [[] 3 true 2]
+ANSWER 52 compile-us=96010 load-us=10166 [:F1 [[1 2] [3]] :F2 5 :F3 [[1 2] [3]]]
+ANSWER 53 compile-us=176205 load-us=9605 [:F4 [(1 2) (3)] false true :F5 0 :F6 7]
+ANSWER 54 compile-us=82796 load-us=6137 [:F7 5 0]
+ANSWER 55 compile-us=183203 load-us=6810 [:F8 {:m 1} [2] :F9 (3 2 1) :F10 #{2 3} true]
+ANSWER 56 compile-us=142869 load-us=7897 [:H1 5 :H2 1 :H3 [[2 4] 5] :H4 3]
+ANSWER 57 compile-us=87257 load-us=5583 [:UP84 [6] [3]]
+ANSWER 58 compile-us=69489 load-us=2238 [:UP88 [] [2] [2]]
+ANSWER 59 compile-us=105582 load-us=5984 [:UP92 [1] true [1 2] true [1 2]]
+ANSWER 60 compile-us=311774 load-us=11475 [:CNT [2 3 4] 1 [1] 1 [1 2 3] 0 3 0 [[1 2] [3]] 1]
+ANSWER 61 compile-us=236801 load-us=13689 [:CNTX [1 2 3] 1 [2 3 4] 1 [1] 1]
+ANSWER 62 compile-us=149891 load-us=9244 [:PA-RUN [nil [(1 2) (3)]] :HW-T 3 :PA-T [[1 2] [3]]]
+ANSWER 63 compile-us=107927 load-us=3559 [:NOINIT 0 5 8]
+ANSWER 64 compile-us=363433 load-us=19337 [:RED 3 [1 2] [nil 2] [true 1] 5 true 6 1 :stop 0 2]
+ANSWER 65 compile-us=159505 load-us=3104 [:PRED false false false false false false false false false false 2 "clojure.lang.Reduced"]
+ANSWER 66 compile-us=30302 load-us=1807 "#object[clojure.lang.Reduced 0x68615c0 {:status :ready, :val 3}]"
+ANSWER 67 compile-us=169215 load-us=11565 [:CAT [1 2 3] [1 2 3 4] [0 1 2] [1 2]]
+ANSWER 68 compile-us=150758 load-us=4272 [:COMPL 9 10 3 7 0]
+ANSWER 69 compile-us=230471 load-us=24100 [:XF [2 4 6] [[1 3] [2 4]] [1 0 2 0 3] [1 2 1] [1 2 3] [1 3 5] [:b :d]]
+ANSWER 70 compile-us=317961 load-us=25171 [:XF2 [1 2] [[0 4] [1 5] [2 6]] [[1 2]] [[1 2 3]] [[1 2]] [[1 3] [2 4] [5]] [[1]] [1 5]]
+ANSWER 71 compile-us=207230 load-us=12574 [:INTO-MAP {1 1, 2 4, 3 9} #{2 3} (3 2) {:k 2} {1 1, 2 2, 3 3} [2 3 10]]
+ANSWER 72 compile-us=164143 load-us=4510 [:MULTI [1] [3] [3] [15]]
+ANSWER 73 compile-us=190550 load-us=12448 [:RKV [[:a 1] [:b 2]] [[0 :x] [1 :y]] 0 [:a] :stop [[1 :a] [2 :b]]]
+ANSWER 74 compile-us=138666 load-us=3998 [:MAP-NOT-REDUCED {:vs-type "clojure.lang.Reduced", :val 9} false :IDENT false true]
+ANSWER 75 compile-us=302101 load-us=10753 [(1 2) (1 2)]
+ANSWER 76 compile-us=241373 load-us=27796 [:SEQ (2 3) ([1 2] [3]) (1 2 3) (1 2) (1 2 3) () ([1 1 2] [2 3 3] [4 4]) [3 4 5]]
+ANSWER 77 compile-us=87399 load-us=2626 [:NR-VEC 6 true]
+ANSWER 78 compile-us=203707 load-us=9400 [:NR-MAP [[:a 1] [:b 2]] true [true true] [[:a 1] [:b 2]] 0 7]
+ANSWER 79 compile-us=163904 load-us=74375 [:NR-MAP100 100 true true]
+ANSWER 80 compile-us=103257 load-us=3304 [:NR-LIST [1 2 3] true]
+ANSWER 81 compile-us=93104 load-us=5601 [:NR-STR [\a \é \€ \😀] true "ab"]
+ANSWER 82 compile-us=192070 load-us=9888 [:NR-RANGE 45 45 18 30 true 10]
+ANSWER 83 compile-us=196007 load-us=6036 [:NR-SORTED [1 2 3] [[1 :a] [3 :c]] true :NR-SET true]
+ANSWER 84 compile-us=101202 load-us=6561 [:NR-LR ["a" "b" "c"] ["a"] "xy"]
+ANSWER 85 compile-us=229758 load-us=10469 [:NR-GEN 10 [:x :x :x] [1 2 1 2 1] [7 7] 10 [:y :y :y]]
+ANSWER 86 compile-us=199813 load-us=10945 [:RKV [[:a 1] [:b 2]] [[0 :x] [1 :y]] 0 [:a] :stop [[1 :a] [2 :b]]]
+ANSWER 87 compile-us=476931 load-us=11903 [:REC [[:a 1] [:b 2]]]
+ANSWER 88 compile-us=148156 load-us=18366 [:A4 1 3 5 3]
+ANSWER 89 compile-us=312042 load-us=11601 E:throw #error { :cause "count not supported on this type: function" :via [{:type java.lang.UnsupportedOperationException   :message "count not supported on this type: function"}] :trace []}
+ANSWER 90 compile-us=45184 load-us=10761463 [:T-RANGE-1E5 "us=10699857 B=286033600 r=0"]
+ANSWER 91 compile-us=43385 load-us=4598 E:throw #error { :cause "Don't know how to create ISeq from: function" :via [{:type java.lang.IllegalArgumentException   :message "Don't know how to create ISeq from: function"}] :trace []}
+ANSWER 92 compile-us=47689 load-us=10730522 [:T-RANGE-1E5-B "us=10664643 B=286033344 r=0"]
+ANSWER 93 compile-us=47840 load-us=4431 E:throw #error { :cause "Don't know how to create ISeq from: function" :via [{:type java.lang.IllegalArgumentException   :message "Don't know how to create ISeq from: function"}] :trace []}
+ANSWER 94 compile-us=46084 load-us=10736968 [:T-RANGE2-1E5 "us=10678999 B=286104832 r=0"]
+ANSWER 95 compile-us=50926 load-us=39254104 [:T-ITER-1E5 "us=39111358 B=1397726816 r=0"]
+ANSWER 96 compile-us=172005 load-us=39272353 [:T-COUNTFROM-1E5 "us=39105624 B=1400783040 r=0"]
+ANSWER 97 compile-us=191637 load-us=35678427 [:T-CYCLE-VEC-1E5 "us=35672503 B=1074533184 r=0"]
+ANSWER 98 compile-us=62051 load-us=4176 E:vs.core/prog--map--2
+ANSWER 99 compile-us=47867 load-us=36111064 [:T-REPEAT-1E5 "us=36105649 B=1074525248 r=0"]
+ANSWER 100 compile-us=49650 load-us=13641101 [:T-TAKE-CELLS-1E5 "us=13494610 B=687864224 r=0"]
+ANSWER 101 compile-us=174957 load-us=4257 E:vs.core/prog--map--2
+ANSWER 102 compile-us=51896 load-us=5306364 [:T-MAPCAT-XF-1E4 "us=5299157 B=184218304 r=0"]
+ANSWER 103 compile-us=61675 load-us=5728000 [:T-CAT-XF-1E4 "us=5720577 B=191286080 r=0"]
+ANSWER 104 compile-us=63222 load-us=2797050 [:T-XF-1E4 "us=2791249 B=80310656 r=0"]
+ANSWER 105 compile-us=87137 load-us=2607943 [:T-USER-XF-1E4 "us=2596399 B=70470912 r=0"]
+ses.sh: done (211 requests sent; rows in /home/user/atom.broker/vs/.work/core3/b1/rows, stderr in /home/user/atom.broker/vs/.work/core3/b1/err)

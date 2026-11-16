@@ -4,12 +4,15 @@
 vs.jit-wasm/emit-gap
 vs.jit-wasm/w5-emit-dbl-lit
 vs.jit-wasm/w5-emit-lng-lit
+vs.jit-wasm/w5-emit-rung-addr
 vs.jit-wasm/w5-emit-rung-bit
 vs.jit-wasm/w5-emit-rung-count
 vs.jit-wasm/w5-emit-rung-divmod
 vs.jit-wasm/w5-emit-rung-field
 vs.jit-wasm/w5-emit-rung-fold
 vs.jit-wasm/w5-emit-rung-int
+vs.jit-wasm/w5-emit-rung-length
+vs.jit-wasm/w5-emit-rung-minmax
 vs.jit-wasm/w5-emit-rung-mmap
 vs.jit-wasm/w5-emit-rung-step
 vs.jit-wasm/w5-emit-rung-unchecked

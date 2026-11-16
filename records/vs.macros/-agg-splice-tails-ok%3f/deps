@@ -1,0 +1,12 @@
+-
+=
+>
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-agg-head
+vs.macros/-fnth
+vs.macros/-val-eq
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

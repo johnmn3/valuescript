@@ -1,13 +1,13 @@
 == fn
 vs-pos 1 relative
-345 2 1 32 1 99
-347 2 -6 88 -6 100
-356 2 1 32 1 99
+345 2 -3 13 -3 24 vs.wasm.encode/od-leaf
+347 2 -10 12 -10 29
+356 2 -3 13 -3 24 vs.wasm.encode/od-leaf
 358 2 1 50 1 66
-367 2 1 32 1 99
+367 2 -3 13 -3 24 vs.wasm.encode/od-leaf
 369 2 1 67 1 85 vs.wasm.encode/od-byte-str
-406 2 1 32 1 99
-408 2 -5 50 -5 121
-417 2 1 32 1 99
+406 2 -3 13 -3 24 vs.wasm.encode/od-leaf
+408 2 -6 75 -6 87
+417 2 -3 13 -3 24 vs.wasm.encode/od-leaf
 419 2 1 26 1 100 vs.wasm.encode/bcat
 836 0 0 0 0 0

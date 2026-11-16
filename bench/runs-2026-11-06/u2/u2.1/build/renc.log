@@ -1,0 +1,28 @@
+2026-11-06 22:04:47 ET RENC start · encoder (minter) 3261508d85821993 · load 0.94 0.88 0.69
+2026-11-06 22:04:58 ET RENC kernel-encode.wasm 30cf98d526e18b53 11 s
+2026-11-06 22:04:59 ET RENC wat-port.wasm e3d88bea31b32c0a 1 s
+2026-11-06 22:07:36 ET RENC program_runtime K1 reference 8bcdffd44aa545cb 1264242 B · 157 s
+2026-11-06 22:15:00 ET RENC program_runtime KERNEL-CENSUS: src/vs/kernel/wasm/program_runtime.vs k1 · defns 2819 · written 2819 · refused 0 · failed 0 · 444 s
+2026-11-06 22:15:00 ET RENC program_runtime KERNEL-ENCODE-PARITY: 2819/2819 equal · 0 refused · 0 differ (wabt code entries 2820)
+2026-11-06 22:15:00 ET RENC KERNEL-RECORDS: vs.kernel.wasm.program-runtime 2819 defns + context · .work/u2.1-renc/out
+2026-11-06 22:15:17 ET RENC boot K1 reference 6b7c87b1df2dc97e 126455 B · 17 s
+2026-11-06 22:15:45 ET RENC boot KERNEL-CENSUS: src/vs/kernel/wasm/boot.vs k1 · defns 439 · written 439 · refused 0 · failed 0 · 28 s
+2026-11-06 22:15:45 ET RENC boot KERNEL-ENCODE-PARITY: 439/439 equal · 0 refused · 0 differ (wabt code entries 440)
+2026-11-06 22:15:45 ET RENC KERNEL-RECORDS: vs.kernel.wasm.boot 439 defns + context · .work/u2.1-renc/out
+2026-11-06 22:15:50 ET RENC RECORDS-CHECK-KERNEL: 3318 kernel-port records · layout kernel · minter 3261508d85821993 3260 e91d30315ce9f4b9 58 · RECORDS-CHECK: definitions 9410 · stale 3400 · doubled 0 · layout value 4456 collection 97 none 1636 · untagged 0 · unpriced 0 · minte
+RECORDS-STALE vs.kernel.wasm.boot/alloc_or_die: kernel minter 3261508d85821993 is no builder sha256
+RECORDS-STALE vs.kernel.wasm.boot/alloc_sized: kernel minter 3261508d85821993 is no builder sha256
+RECORDS-STALE vs.kernel.wasm.boot/alloc_staging: kernel minter 3261508d85821993 is no builder sha256
+RECORDS-STALE vs.kernel.wasm.boot/boot-init: kernel minter 3261508d85821993 is no builder sha256
+RECORDS-STALE vs.kernel.wasm.boot/clo_add: kernel minter 3261508d85821993 is no builder sha256
+2026-11-06 22:15:50 ET RENC RENC-DONE (the corpus files' records are re-minted by the corpus mint; their staleness is expected until then)
+2026-11-06 22:16:33 ET RENC records rewritten with the full minter sha256 (the first pass passed its 16-hex prefix: 'kernel minter … is no builder sha256' on 3,260 records); kernel records stale 0; corpus stale 140 (core 138, jit_wasm 1, backend 1) until the corpus mint
+2026-11-07 01:24:15 ET RENC start · encoder (minter) 3261508d85821993 · load 0.50 0.79 0.76
+2026-11-07 01:24:16 ET RENC kernel-encode.wasm 30cf98d526e18b53 1 s
+2026-11-07 01:24:18 ET RENC wat-port.wasm e3d88bea31b32c0a 2 s
+2026-11-07 01:24:40 ET RENC program_runtime K1 reference 52c451c0a4fb34fd 1264316 B · 22 s
+2026-11-07 01:32:31 ET RENC program_runtime KERNEL-CENSUS: src/vs/kernel/wasm/program_runtime.vs k1 · defns 2819 · written 2819 · refused 0 · failed 0 · 471 s
+2026-11-07 01:32:31 ET RENC program_runtime KERNEL-ENCODE-PARITY: 2819/2819 equal · 0 refused · 0 differ (wabt code entries 2820)
+2026-11-07 01:32:32 ET RENC KERNEL-RECORDS: vs.kernel.wasm.program-runtime 2819 defns + context · .work/u2.1-renc/out
+2026-11-07 01:32:37 ET RENC RECORDS-CHECK-KERNEL: 3318 kernel-port records · layout kernel · minter 3261508d85821993 3260 e91d30315ce9f4b9 58 · RECORDS-CHECK: definitions 9343 · stale 3 · doubled 0 · layout value 4414 collection 87 none 1611 · untagged 0 · unpriced 0 · minter c
+2026-11-07 01:32:37 ET RENC RENC-DONE (the corpus files' records are re-minted by the corpus mint; their staleness is expected until then)

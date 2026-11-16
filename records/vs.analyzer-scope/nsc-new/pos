@@ -1,18 +1,22 @@
 == fn
 vs-pos 1 relative
 341 2 2 11 2 38
-364 2 2 3 8 7
+364 2 -4 15 -4 56 vs.analyzer-scope/sc-closed-over-add!
 366 2 3 5 3 61
+386 2 -4 38 -4 55 vs.analyzer-scope/bind-slot
+391 2 3 5 3 61
 443 2 3 36 3 47
-580 2 3 32 3 60
+580 2 -7 29 -7 41
 591 2 3 5 3 61
-614 2 2 3 8 7
+614 2 -4 15 -4 56 vs.analyzer-scope/sc-closed-over-add!
 615 2 5 7 7 25 when
-626 2 5 13 5 21
+626 2 -7 19 -5 57 and
 632 2 5 7 7 25 when
 634 2 6 9 6 38
+748 2 -13 14 -13 25
+752 2 6 9 6 38
 855 2 5 7 7 25 when
 856 2 7 16 7 23
 862 2 5 7 7 25 when
-884 2 2 3 8 7
+884 2 -4 15 -4 56 vs.analyzer-scope/sc-closed-over-add!
 887 0 0 0 0 0

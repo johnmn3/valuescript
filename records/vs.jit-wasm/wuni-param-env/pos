@@ -1,83 +1,33 @@
 == fn
 vs-pos 1 relative
-337 2 -106 62 -106 77 vs.jit-wasm/ir-lit-int
-341 2 -137 84 -137 113
-398 2 -137 54 -137 83
-401 2 2 11 2 38 vs.jit-wasm/-w39-memo-get
-449 2 -134 15 -134 41
-454 2 2 11 2 38 vs.jit-wasm/-w39-memo-get
-511 2 -133 12 -133 22
-524 2 -133 23 -133 126 or
-582 2 2 11 2 38 vs.jit-wasm/-w39-memo-get
-664 2 -133 27 -133 57
-684 2 -133 58 -133 91
-696 2 -133 27 -133 57
-739 2 2 11 2 38 vs.jit-wasm/-w39-memo-get
-806 2 -133 92 -133 125
-816 2 2 11 2 38 vs.jit-wasm/-w39-memo-get
-1047 2 -127 16 -127 39 vs.jit-wasm/w5-i32-scratch
-1072 2 2 11 2 38 vs.jit-wasm/-w39-memo-get
-1078 2 -127 12 -127 42
-1093 2 2 11 2 38 vs.jit-wasm/-w39-memo-get
-1164 2 2 3 5 119
-1166 2 -446 11 -446 56 vs.jit-wasm/ir-self-slot
-1274 2 -122 11 -122 29
-1279 2 -446 11 -446 56 vs.jit-wasm/ir-self-slot
-1303 2 -259 26 -259 45 vs.jit-wasm/call-fn-node
-1305 2 4 18 5 115
-1307 2 -112 59 -112 89
-1311 2 4 18 5 115
-1317 2 4 93 4 117 vs.jit-wasm/w5-body-rung-frame?
-1528 2 4 67 4 118 vs.jit-wasm/-wuni-param-env-build
-1618 2 -112 41 -112 58 vs.jit-wasm/w5-sc-depth
-1623 2 4 67 4 118 vs.jit-wasm/-wuni-param-env-build
-1651 2 -112 71 -112 88 vs.jit-wasm/call-arg
-1667 2 4 67 4 118 vs.jit-wasm/-wuni-param-env-build
-1734 2 -112 18 -112 90
-1736 2 4 67 4 118 vs.jit-wasm/-wuni-param-env-build
-1750 2 -109 11 -109 48
-1762 2 -107 15 -107 75 and
-1767 2 -109 11 -109 48
-1787 2 -110 44 -110 61 vs.jit-wasm/call-arg
-1792 2 -110 11 -110 66
-1799 2 -109 11 -109 48
-1801 2 -108 11 -108 48
-1802 2 4 67 4 118 vs.jit-wasm/-wuni-param-env-build
-1806 2 -107 20 -107 51
-1810 2 4 67 4 118 vs.jit-wasm/-wuni-param-env-build
-1860 2 -107 23 -107 39
-1872 2 4 67 4 118 vs.jit-wasm/-wuni-param-env-build
-1989 2 -107 52 -107 74
-2014 2 -107 55 -107 71 vs.jit-wasm/ir-lit-kind
-2039 2 -107 52 -107 74
-2041 2 4 67 4 118 vs.jit-wasm/-wuni-param-env-build
-2060 2 4 131 4 143 vs.jit-wasm/ir-body
-2074 2 4 119 4 144
-2081 2 4 56 4 145
-2088 2 4 45 5 114 vs.jit-wasm/w5-sc-env
-2090 2 5 70 5 82 vs.jit-wasm/ir-body
-2104 2 5 58 5 83
-2111 2 -272 5 -20 23 cond
-2141 2 5 88 5 107
-2158 2 -107 15 -107 75 and
-2171 2 5 88 5 107
-2176 2 -105 17 -105 49
-2201 2 -102 17 -102 49
-2213 2 -106 51 -106 79
-2228 2 5 88 5 107
-2230 2 -220 7 -215 24
-2238 2 -272 5 -20 23 cond
-2240 2 4 45 5 114 vs.jit-wasm/w5-sc-env
-2250 2 -99 17 -99 49
-2265 2 -106 17 -106 80
-2267 2 -106 57 -106 78
-2270 2 -106 17 -106 80
-2284 2 -103 17 -103 53
-2299 2 -104 17 -104 57
-2302 2 -103 17 -103 53
-2310 2 -99 17 -99 49
-2317 2 4 45 5 114 vs.jit-wasm/w5-sc-env
-2321 2 4 18 5 115
-2328 2 -259 26 -259 45 vs.jit-wasm/call-fn-node
-2332 2 -106 62 -106 77 vs.jit-wasm/ir-lit-int
-2336 0 0 0 0 0
+341 2 2 11 2 38 vs.jit-wasm/-w39-memo-get
+1164 2 2 3 9 10
+1166 2 -1 14 -1 73 vs.jit-wasm/w5-rung-why?
+1504 2 2 3 9 10
+1506 2 0 7 0 45 vs.jit-wasm/w5-why-def-set!
+1587 2 2 3 9 10
+1588 2 -62 7 -62 47 and
+1600 2 4 66 4 83 vs.jit-wasm/w5-why-frame
+1951 2 -62 7 -62 47 and
+1958 2 2 3 9 10
+1961 2 5 9 5 17
+2098 2 -259 11 -259 63 vs.jit-wasm/w5-emit-as
+2100 2 6 11 6 34
+2109 2 4 5 4 85 when
+2110 2 7 11 8 109
+2122 2 7 86 7 110 vs.jit-wasm/w5-body-rung-frame?
+2333 2 7 60 7 111 vs.jit-wasm/-wuni-param-env-build
+2865 2 7 124 7 136 vs.jit-wasm/ir-body
+2879 2 7 112 7 137
+2886 2 -195 7 -195 65 and
+2893 2 7 38 8 108 vs.jit-wasm/w5-sc-env
+2895 2 8 64 8 76 vs.jit-wasm/ir-body
+2909 2 8 52 8 77
+2916 2 8 49 8 107
+2946 2 8 82 8 101
+3035 2 8 78 8 106
+3043 2 8 49 8 107
+3045 2 7 38 8 108 vs.jit-wasm/w5-sc-env
+3126 2 7 11 8 109
+3133 2 -259 11 -259 63 vs.jit-wasm/w5-emit-as
+3137 0 0 0 0 0

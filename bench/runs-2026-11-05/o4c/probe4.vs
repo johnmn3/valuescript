@@ -1,0 +1,6 @@
+(ns probe4 (:require [vs.memstat :as m]))
+(defn- store-loop [n] (let [a (make-array 1)] (loop [i 0] (if (< i n) (do (aset a 0 (+ 5000 i)) (recur (inc i))) (aget a 0)))))
+(println "keys" (keys (m/snapshot)))
+(println "before" (dissoc (m/snapshot) :classes))
+(store-loop 100000)
+(println "after" (dissoc (m/snapshot) :classes))

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-leg-slab-body
 source src/vs/macros.vs
-span sha256:19a09662a44e5e7adbee8840414d9b73577db59628c674dbf8f287201338f858 685
-module fn fn.wasm sha256:06d959472ebadca01be59ed3b5e8c81165b90bb17673f90d0004ece78348d1a4 3157 kind=1
+span sha256:51b027227e3d8b33780215c155865d92a56efc45a1b01738ac473eeb2c78a6a5 1078
+module fn fn.wasm sha256:6a875068700ef47a48cfcc0b9501151383c3fa3cefce615e1c764454ee1930d3 3276 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "s__"
 leaf fn 2 "vs.reader-host/sym"
@@ -24,10 +24,11 @@ inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-acc2
+inline vs.macros/-acc5
 inline vs.macros/-list4
 inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-vec2
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

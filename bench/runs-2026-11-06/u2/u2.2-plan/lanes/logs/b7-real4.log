@@ -1,0 +1,17 @@
+PASS b7: fixture assembled (wat2wasm --debug-names)
+PASS b7: name section resolves the ThreadUnsafe_ global's index  [{0: 'ThreadUnsafe_THW_PSCR_TOP', 1: 'plain_top', 2: 'mixed_g'}]
+PASS b7: ThreadUnsafe_ global set only in _start is EXCLUDED from the image  [img=[1] excluded=[0]]
+PASS b7: ordinary _start-only global is still adopted  [img=[1]]
+PASS b7: mixed global (set in _start and elsewhere) still lands in mixed  [mixed=[2]]
+PASS b7: report invariant — no excluded index is in the image
+PASS b7: WAT-carried names exclude the ThreadUnsafe_ global too  [img=[1] mixed=[2] excluded=[0]]
+PASS b7-real: the builder compiled a real program (p.wasm + p.names)
+PASS b7-real: transform.py runs the real module end to end  [ 'sarr_set_current_thread_id', 'alloc_set_current_thread_id']; real: ['vec_set_current_thread_id', 'vec_transient_set_current_thread_id', 'sarr_set_current_thread_id', 'alloc_set_current_thread_id']
+transform: wabt wat2wasm unavailable or aborted (CalledProcessError); assembled by wasmtime.wat2wasm
+]
+PASS b7-real: the report names the globals image size  [vec_transient_set_current_thread_id', 'sarr_set_current_thread_id', 'alloc_set_current_thread_id']
+transform: wabt wat2wasm unavailable or aborted (CalledProcessError); assembled by wasmtime.wat2wasm
+]
+PASS b7-real: independent read agrees with the transform's report  [report=732 read=732]
+PASS b7-real: no ThreadUnsafe_ global in the real module's image  [excluded=[]]
+B7-IMAGE-GLOBALS: PASS

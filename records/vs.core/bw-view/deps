@@ -1,0 +1,4 @@
+vs.core/line-range?
+vs.core/rt-ssub
+vs.core/rt-struct-get
+vs.macros/defn-core

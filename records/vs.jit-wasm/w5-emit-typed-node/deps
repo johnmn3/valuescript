@@ -30,6 +30,7 @@ vs.jit-wasm/w5-emit-map
 vs.jit-wasm/w5-emit-mkclo
 vs.jit-wasm/w5-emit-mmap-load
 vs.jit-wasm/w5-emit-mmap-store
+vs.jit-wasm/w5-emit-rung-boxed
 vs.jit-wasm/w5-emit-set
 vs.jit-wasm/w5-emit-set-bang
 vs.jit-wasm/w5-emit-vector
@@ -40,6 +41,7 @@ vs.jit-wasm/w5-host-frame?
 vs.jit-wasm/w5-mmap-load?
 vs.jit-wasm/w5-mmap-store?
 vs.jit-wasm/w5-nilbool-node?
+vs.jit-wasm/w5-rung-boxed?
 vs.jit-wasm/w5-rung-type?
 vs.jit-wasm/w5-uni-env?
 vs.jit-wasm/w6-emit-interop

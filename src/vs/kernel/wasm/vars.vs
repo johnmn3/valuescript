@@ -210,7 +210,8 @@
                 ;; atom. -> the Var with bit 31 CLEAR when this call made it (v is its ROOT now), the existing Var with bit 31
                 ;; SET when the name was there (v is not stored). The caller has pinned (the map this builds on is read under
                 ;; the pin, kwrite's write window). A lost swap leaves its Var to the tally with the 2-vector it rode in (the
-                ;; lost value is released into the open scope by kcas) and retries from the fresh value with a fresh Var.
+                ;; lost value is released into the open scope by kcas; the lost Var's atom, kept by the scope katom made it
+                ;; in, releases v when it is freed) and retries from the fresh value with a fresh Var.
                 (wasm/defn- vr_intern [k v]
                   (wasm/let [a 0
                              r 0
@@ -250,10 +251,18 @@
                                   (wasm/when (wasm/< n 0) (wasm/unreachable))
                                   ;; kcas answers its cached INT32 0 / 1 box (payload @+16)
                                   (wasm/br-if won (wasm/i32-load (program/kcas a r n) :offset 16))
-                                  ;; lost: the key's hold this Var took is given back (the caller's still), and the lost Var's atom
-                                  ;; gives back its slot's hold of v (kcas's lost-candidate release); the atom block is its scope's
+                                  ;; lost: the key's hold this Var took is given back (the caller's still: a Var block is a leaf to
+                                  ;; the tally, so nothing else returns it). v is NOT released here: the lost Var's atom is kept
+                                  ;; only by the scope katom made it in, and the atom's free releases its slot's hold of v (tally.vs
+                                  ;; tl_edges, the atom arm: "released with the atom block"). D54 (2026-11-10): a second release
+                                  ;; here dropped v once more than it was held — every lost registry CAS (two threads making ANY
+                                  ;; two vars at once) under-counted the loser's value, which vr_store then installed as the
+                                  ;; Var's root and the flush freed under it. MEASURED on pair ef1da003 (scratchpad
+                                  ;; landing/d54/stress/vi.vs: 16 tasks × 600 distinct rt-var-set! of strings, read back): 4
+                                  ;; workers 4/4 corrupt (crashes; 1,185/9,600 wrong values; unheld up to 71,482), 1 worker clean;
+                                  ;; with this call removed, 5/5 clean, unheld 0. At depth 0 (the run's scope, which never
+                                  ;; tosses) the lost atom and v stay kept for the run — a leak, never a free (rule 12)
                                   (wasm/drop (kernel/tally_release k 0))
-                                  (wasm/drop (kernel/tally_release v 0))
                                   (wasm/br again)))
                     ;; the Var and its atom live for the run
                     (wasm/drop (kernel/tally_permanent b))

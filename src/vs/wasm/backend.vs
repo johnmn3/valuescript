@@ -861,7 +861,9 @@
         (let [a (jw/call-arg node i) ci (jw/w5-rung-mt a env)]
           (cond
             (and (= ca 0xF2) (= ci 0xF2)) (let [ks (jw/w5-mul-k-side node op i)]
-                                            (recur (inc i) (d-long-checked cx node op acc (d-emit-rung cx a env 0xF2) 2 ks (jw/w5-mul-k node i ks))
+                                            (recur (inc i) (if (jw/w5-range-safe? node)   ;; F3r: overflow ruled out — the bare i64 op
+                                                             (cu/dsl-list3 (cond (= op 1) 'wasm/+ (= op 2) 'wasm/- :else 'wasm/*) acc (d-emit-rung cx a env 0xF2))
+                                                             (d-long-checked cx node op acc (d-emit-rung cx a env 0xF2) 2 ks (jw/w5-mul-k node i ks)))
                                                    0xF2))
             (= ca 0xF2) (recur (inc i) (d-dbl-op op (cu/dsl-list2 'wasm/f64-convert-i64 acc) (d-emit-rung cx a env 0xF3)) 0xF3)
             (= ci 0xF2) (recur (inc i) (d-dbl-op op acc (cu/dsl-list2 'wasm/f64-convert-i64 (d-emit-rung cx a env 0xF2))) 0xF3)
@@ -873,7 +875,9 @@
   [cx node env op]
   (let [a (jw/call-arg node 0) c (jw/w5-rung-mt a env) x (d-emit-rung cx a env c)]
     (if (= c 0xF2)
-      (d-long-checked cx node (if (= op 4) 1 2) x 1 1 -1 0)
+      (if (jw/w5-range-safe? node)                                     ;; F3r: overflow ruled out — the bare i64 add / sub
+        (cu/dsl-list3 (if (= op 4) 'wasm/+ 'wasm/-) x 1)
+        (d-long-checked cx node (if (= op 4) 1 2) x 1 1 -1 0))
       (cu/dsl-list3 (if (= op 4) 'wasm/+ 'wasm/-) x (cu/dsl-list2 'wasm/f64-const "1")))))
 
 (defn d-rung-unchecked
@@ -903,8 +907,16 @@
   (cu/dsl-list2 (cond (= op 35) 'wasm/i64-ctz (= op 36) 'wasm/i64-popcnt :else 'wasm/i64-clz)
                 (d-emit-rung cx (jw/call-arg node 0) env 0xF2)))
 
+(declare d-rung-int-long d-rung-long-door)
 (defn d-rung-int
-  "w5-emit-rung-int: the int casts (32 long · 33 unchecked-int · 34 unchecked-multiply-int) — a long itself; its low 32 bits sign-extended;
+  "w5-emit-rung-int: (long x) of an operand the rung does not class long is THE LONG BINDING EDGE (F3f, d-rung-long-door); else
+   d-rung-int-long"
+  [cx node env op]
+  (if (and (= op 32) (not (= (jw/w5-rung-mt (jw/call-arg node 0) env) 0xF2)))
+    (d-rung-long-door cx node env)
+    (d-rung-int-long cx node env op)))
+(defn d-rung-int-long
+  "w5-emit-rung-int-long: the int casts (32 long · 33 unchecked-int · 34 unchecked-multiply-int) — a long itself; its low 32 bits sign-extended;
    both operands in the int range (set-all! into s0 s1) then i32.mul of the low words sign-extended, else both boxed into the same row
    followed by `unreachable`"
   [cx node env op]
@@ -1054,16 +1066,27 @@
                                               (cu/form-nth (d-mmap-vals-raw cx node env 1 wide) 0))
                              0)
                host-type)
-      (let [t (lsym (jw/w5-mmap-scratch (cx-mb cx))) noff (jw/-wcoff node)]
+      (let [t (lsym (jw/w5-mmap-scratch (cx-mb cx))) noff (jw/-wcoff node)
+            sp (jw/w5-store-spill? node env) s0 (rung-s cx 0)]   ;; F3c (jit_wasm.vs w5-store-spill?): the value once, raw, into s0
         (when (< noff 0) (gap! "w5-emit-mmap-store: the callee leaf"))
-        (cu/pair (cu/dsl-list4 'wasm/do
-                               (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx a env host-type)))
-                               (cu/dsl-list6 'wasm/if :- :none (d-mmap-addr-test t)
-                                             (d-mmap-store-op op (d-mmap-addr t) (cu/form-nth (d-mmap-vals-raw cx node env 1 wide) 0))
-                                             (cu/dsl-list2 'wasm/drop (dcall-form cx (cu/form-concat (cu/dsl-list1 t) (d-mmap-vals-boxed cx node env 1))
-                                                                                  noff (jw/wu-fi-d2))))
-                               0)
-                 host-type)))))
+        ;; under F3c the value into s0 BEFORE set-t, built first as the byte twin emits it (jit_wasm.vs w5-store-spill?: a value
+        ;; can write t; the address is then a local or a literal, so the reorder is unobservable)
+        (let [set-s0 (when sp (cu/dsl-list3 'wasm/set! s0 (d-emit-rung cx (jw/call-arg node 1) env 0xF2)))
+              set-t (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx a env host-type)))
+              st (cu/dsl-list6 'wasm/if :- :none (d-mmap-addr-test t)
+                               (d-mmap-store-op op (d-mmap-addr t)
+                                                (if sp
+                                                  (if wide s0 (cu/dsl-list2 'wasm/i32-wrap-i64 s0))
+                                                  (cu/form-nth (d-mmap-vals-raw cx node env 1 wide) 0)))
+                               (cu/dsl-list2 'wasm/drop (dcall-form cx (cu/form-concat (cu/dsl-list1 t)
+                                                                                       (if sp
+                                                                                         (cu/dsl-list1 (d-box-local cx s0 0xF2))
+                                                                                         (d-mmap-vals-boxed cx node env 1)))
+                                                                    noff (jw/wu-fi-d2))))]
+          (cu/pair (if sp
+                     (cu/dsl-list5 'wasm/do set-s0 set-t st 0)
+                     (cu/dsl-list4 'wasm/do set-t st 0))
+                   host-type))))))
 
 (defn d-field-slow
   "w5-emit-field-slow: the row by name over the boxed operands, the x in local t then the rest"
@@ -1195,6 +1218,7 @@
                                                                                   (cu/dsl-list3 'wasm/= (cu/dsl-list3 'wasm/> s0 0) (cu/dsl-list3 'wasm/> s1 0)))
                                                                     s2 (cu/dsl-list3 'wasm/+ s2 s1))))))))
 
+(declare d-rung-minmax d-rung-length d-rung-boxed-long d-rung-addr)
 (defn d-rung-call
   "w5-emit-rung-call"
   [cx node env]
@@ -1211,6 +1235,9 @@
       (and (>= op 62) (<= op 64)) (d-rung-divmod cx node env op)
       (and (>= op 40) (<= op 47)) (d-rung-mmap cx node env op)
       (or (= op 60) (= op 61)) (d-rung-field cx node env)
+      (or (= op 65) (= op 66)) (d-rung-minmax cx node env op)   ;; F3d
+      (= op 67) (d-rung-length cx node env)                     ;; F3h: THE LENGTH READ IN THE RUNG
+      (= op 68) (d-rung-addr cx node env)                         ;; OP68: rt-addr IN THE RUNG
       :else (gap! "w5-emit-rung-call: an op the rung does not carry"))))
 
 (defn d-emit-rung
@@ -1224,13 +1251,34 @@
         (= tn 0x4e43414c) (d-rung-call cx node env)
         (and (= tn 0x4e494620) (jw/w5-charcode-dispatch-str? node env)) (d-rung-charcode cx (jw/ir-if-else node) env)   ;; THE STRING EDGE
         (= tn 0x4e494620) (cu/dsl-list6 'wasm/if :- (vt-kw (jw/w6-valtype target)) (d-emit-test cx (jw/ir-if-test node) env)
-                                        (d-emit-rung cx (jw/ir-if-then node) env target)
+                                        (if (= (jw/w5-rung-mt (jw/ir-if-then node) env) target)
+                                          (d-emit-rung cx (jw/ir-if-then node) env target)
+                                          (d-rung-boxed-long cx (jw/ir-if-then node) env))   ;; THE SERVED SHAPE IN THE RUNG (F3h)
                                         (d-emit-rung cx (jw/ir-if-else node) env target))
         (= tn 0x4e4c4554) (d-rung-let cx node env target)   ;; jw/w5-emit-rung-let: an elided let
         (= tn 0x4e494e54) (d-rung-charcode cx node env)     ;; jw/w5-emit-rung-charcode: (.charCodeAt s i)
         (= tn 0x4e4c5020) (cu/pair-form (d-emit-loop-at cx node env target))   ;; jw/w5-loop-rung-mt: a loop of rung exits
         :else (gap! "w5-emit-rung: a node the rung does not carry")))
     (gap! "w5-emit-rung: the operand's class is not the target's")))
+
+(defn d-box-rung
+  "jw/w5-emit-box-rung: the rung value form v of class et as a slab offset — a Double by r.bf then vs.core/num-double (v read once);
+   a long set into the i64 scratch s0 and boxed from it (d-box-local)"
+  [cx v et]
+  (if (= et 0xF3)
+    (let [noff (jw/wasm-intern-str "vs.core/num-double")]
+      (if (< noff 0)
+        (gap! "w5-emit-box-rung: the num-double leaf")
+        (dcall-form cx (cu/dsl-list1 (call-fi cx (jw/wh-fi-box-f64) (cu/dsl-list1 v))) noff (jw/wu-fi-d1))))
+    (let [s0 (rung-s cx 0)]
+      (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! s0 v) (d-box-local cx s0 0xF2)))))
+
+(defn d-rung-boxed
+  "jw/w5-emit-rung-boxed (K8, c-speed U2.1): a rung value op met where a slab offset is wanted (jw/w5-rung-boxed?) — raw at its class,
+   its answer boxed once -> [form host]"
+  [cx node env]
+  (let [c (jw/w5-rung-mt node env)]
+    (cu/pair (d-box-rung cx (d-emit-rung cx node env c) c) host-type)))
 
 (declare d-guard-test-one)
 (defn- d-unbox-q "jw/w5-emit-unbox-q: the i32 local q's Long as an i64 (q passed $i32p)" [lq]
@@ -1270,6 +1318,75 @@
                     (cu/dsl-list3 'wasm/set! s0 (cu/dsl-list2 'wasm/i64-extend-i32-u (d-host-operand cx (jw/ir-interop-target node) env)))
                     (cu/dsl-list6 'wasm/if :- :i64 fast? byte slow)))))
 
+(defn d-rung-minmax
+  "w5-emit-rung-minmax: F3d — (min a b) 65 / (max a b) 66 over two longs: set-all! into s0 s1, then one select (a when a < b / a > b,
+   else b)"
+  [cx node env op]
+  (let [s0 (rung-s cx 0) s1 (rung-s cx 1)]
+    (cu/dsl-list3 'wasm/do
+                  (cu/dsl-list4 'wasm/set-all! (cu/vec-form (cu/dsl-list2 s0 s1))
+                                (d-emit-rung cx (jw/call-arg node 0) env 0xF2) (d-emit-rung cx (jw/call-arg node 1) env 0xF2))
+                  (cu/dsl-list4 'wasm/select s0 s1 (cu/dsl-list3 (if (= op 65) 'wasm/< 'wasm/>) s0 s1)))))
+
+(defn d-rung-length
+  "w5-emit-rung-length: F3h, THE LENGTH READ IN THE RUNG (jit_wasm.vs) — (count x) at a rung target: the row by name over the boxed
+   operand, its answer read as the long"
+  [cx node env]
+  (let [t (lsym (jw/w5-mmap-scratch (cx-mb cx)))
+        noff (jw/-wcoff node)]
+    (if (< noff 0)
+      (gap! "w5-emit-rung-length: the callee leaf")
+      (cu/dsl-list3 (quote wasm/do)
+                    (cu/dsl-list3 (quote wasm/set!) t
+                                  (dcall-form cx (cu/dsl-list1 (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 0) env host-type)))
+                                              noff (jw/wu-fi-d1)))
+                    (d-lng-of t)))))
+
+(defn d-rung-addr
+  "w5-emit-rung-addr: OP68, rt-addr IN THE RUNG (jit_wasm.vs) — (vs.core/rt-addr x) at a rung target: the row by name
+   over the boxed operand, its answer read as the long"
+  [cx node env]
+  (let [t (lsym (jw/w5-mmap-scratch (cx-mb cx)))
+        noff (jw/-wcoff node)]
+    (if (< noff 0)
+      (gap! "w5-emit-rung-addr: the callee leaf")
+      (cu/dsl-list3 (quote wasm/do)
+                    (cu/dsl-list3 (quote wasm/set!) t
+                                  (dcall-form cx (cu/dsl-list1 (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 0) env host-type)))
+                                              noff (jw/wu-fi-d1)))
+                    (d-lng-of t)))))
+
+(defn d-rung-boxed-long
+  "w5-emit-rung-boxed-long: THE SERVED SHAPE IN THE RUNG (F3h, jit_wasm.vs w5-served-long-if?) — a boxed node's answer held to a Long
+   (vs.core/rt-long-of) and read as the long"
+  [cx node env]
+  (let [t (lsym (jw/w5-mmap-scratch (cx-mb cx)))
+        noff (jw/wasm-intern-str "vs.core/rt-long-of")]
+    (if (< noff 0)
+      (gap! "w5-emit-rung-boxed-long: the rt-long-of leaf")
+      (cu/dsl-list3 (quote wasm/do)
+                    (cu/dsl-list3 (quote wasm/set!) t
+                                  (dcall-form cx (cu/dsl-list1 (cu/pair-form (d-emit-as-boxed cx node env host-type)))
+                                              noff (jw/wu-fi-d1)))
+                    (d-lng-of t)))))
+
+(defn d-rung-long-door
+  "w5-emit-rung-long-door: F3f, THE LONG BINDING EDGE — (vs.core/num-long x) over an operand the rung does not class long: x boxed into
+   the derived i32 scratch; a Long in i32 ($i32p) unboxed in place, else the num-long row by name over the box and its Long answer read
+   as the long"
+  [cx node env]
+  (let [ti (jw/w5-mmap-scratch (cx-mb cx)) t (lsym ti)
+        noff (jw/-wcoff node)]
+    (if (< noff 0)
+      (gap! "w5-emit-rung-long-door: the callee leaf")
+      (cu/dsl-list3 (quote wasm/do)
+                    (cu/dsl-list3 (quote wasm/set!) t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 0) env host-type)))
+                    (cu/dsl-list6 'wasm/if :- :i64 (d-guard-test-one ti)
+                                  (d-unbox-q t)
+                                  (cu/dsl-list3 (quote wasm/do)
+                                                (cu/dsl-list3 (quote wasm/set!) t (dcall-form cx (cu/dsl-list1 t) noff (jw/wu-fi-d1)))
+                                                (d-lng-of t)))))))
+
 (defn d-rung-let
   "jw/w5-emit-rung-let: an elided let as a rung value — each binding set at its own type, then the body raw at target"
   [cx node env target]
@@ -1307,10 +1424,17 @@
       (cu/dsl-list3 (cond (= op 17) 'wasm/= (= op 18) 'wasm/> :else 'wasm/<) x (cu/dsl-list2 'wasm/f64-const "0")))))
 
 (defn d-rung-test
-  "w5-emit-rung-test: the fused test's raw 0/1 i32 form"
+  "w5-emit-rung-test: the fused test's raw 0/1 i32 form — F3f's nil? / reduced? of a rung number its operand dropped, then 0;
+   OP68's int? of a rung long its operand dropped, then 1"
   [cx test env]
-  (let [op (jw/w5-rung-op test)]
-    (if (<= op 16) (d-rung-cmp cx test env op) (d-rung-pred cx test env op))))
+  (if (jw/w5-rung-nilfold? test env)
+    (let [a (jw/call-arg test 0)]
+      (cu/dsl-list3 'wasm/do (cu/dsl-list2 'wasm/drop (d-emit-rung cx a env (jw/w5-rung-mt a env))) 0))
+    (if (jw/w5-rung-intfold? test env)
+      (let [a (jw/call-arg test 0)]
+        (cu/dsl-list3 'wasm/do (cu/dsl-list2 'wasm/drop (d-emit-rung cx a env (jw/w5-rung-mt a env))) 1))
+      (let [op (jw/w5-rung-op test)]
+        (if (<= op 16) (d-rung-cmp cx test env op) (d-rung-pred cx test env op))))))
 
 
 ;; ══ REGION the parameter edge (jit_wasm.vs THE PARAMETER EDGE — emission; this is its DSL twin, form for form) ═════════════════
@@ -1538,7 +1662,7 @@
               v (cu/pair-form (d-emit-as cx init e mt))
               v (if h (d-hold-form cx e v) v)
               e1 (jw/w5-env-put e slot mt)
-              bk (let [d (jw/w5-bool-init-kind init)] (if (> d 0) d (jw/w5-boollocal-kind e init)))
+              bk (jw/w5-nilbool-kind init e)   ;; seen through a let / do / if init (jw/w5-let-boolmark-env, THE INLINER's copy)
               e1b (jw/w5-nummark-env (if (and (= mt 0x7f) (> bk 0)) (jw/w5-env-put e1 (jw/w5-boolmark slot) bk) e1)
                                       slot mt init e)]   ;; a number init marks the slot (jw/w5-num-node?)
           (recur (inc i)
@@ -1705,7 +1829,7 @@
         ;; L24: the ITERATION's scope opens at the loop head (inside the loop: every recur's br re-enters it), one above the
         ;; carry scope when the loop carries; a recur closes the iteration with no value, a leaf down to the loop's base
         envi (if cxl (jw/w5-sc-open-env env) env)
-        sc (jw/w5-sc-open? mb node envi)
+        sc (jw/w5-sc-open-loop? mb node envi)                          ;; VS_RUNG=why names a rung loop that still opens
         d1 (jw/w5-sc-depth envi)
         eb (if sc (jw/w5-sc-loop-env (jw/w5-sc-open-env eb) lid d0) eb)
         lbl (cu/fresh-label "L")
@@ -1896,6 +2020,7 @@
                           (jw/w5-mmap-store? node env) (d-mmap-store cx node env)
                           (jw/w5-mmap-load? (cx-mb cx) node env) (d-mmap-load cx node env)
                           (jw/w5-field? (cx-mb cx) node env) (d-emit-field cx node env)
+                          (jw/w5-rung-boxed? node env) (d-rung-boxed cx node env)   ;; K8: a rung op where an offset is wanted
                           :else (d-emit-call-ah cx node env))
       (= tn 0x4e494620) (d-emit-if-value cx node env)
       (= tn 0x4e444f20) (d-emit-do-value cx node env)
@@ -1995,7 +2120,7 @@
                   v (cu/pair-form (d-emit-as cx init e mt))
                   v (if h (d-hold-form cx e v) v)
                   e1 (jw/w5-env-put e slot mt)
-                  bk (let [d (jw/w5-bool-init-kind init)] (if (> d 0) d (jw/w5-boollocal-kind e init)))
+                  bk (jw/w5-nilbool-kind init e)   ;; seen through a let / do / if init (jw/w5-let-boolmark-env, THE INLINER's copy)
                   e1a (jw/w5-nummark-env (if (and (= mt 0x7f) (> bk 0)) (jw/w5-env-put e1 (jw/w5-boolmark slot) bk) e1)
                                           slot mt init e)   ;; a number init marks the slot (jw/w5-num-node?)
                   e1b (if h (jw/w5-env-put e1a (jw/w5-holdmark slot) (- -1 lid)) e1a)]   ;; a held slot: its scope is the loop's tail walk
@@ -2053,7 +2178,15 @@
             (let [x (cu/pair-form (d-emit-as cx a0 env opmt))
                   y (cu/pair-form (d-emit-as cx a1 env opmt))]
               (cu/pair (d-emit-compare name x y) 0x7f))))
-        (jw/w5-rung-test? node env) (d-rung-test cx node env)
+        ;; a rung-frame compare / predicate in VALUE position: the fused test's raw 0/1 IS the value, an i32 pair
+        ;; (jit_wasm.vs w5-emit-call-cmp: (do (w5-emit-rung-test mb node env) 0x7f)); d-rung-test returns a bare form
+        ;; (not F3f's nil? / reduced? fold: test position only, d-emit-test — jit_wasm.vs w5-call-mt-num). The pair is
+        ;; the form with its machine type — what every caller of this walk reads (d-emit-as-boxed takes the form and
+        ;; the type; jit_wasm.vs's arm answers 0x7f after emitting the test). MEASURED before (2026-11-06, main's
+        ;; builder): the bare form was read as a pair, d-coerce matched no arm and gapped the frame — `(let [t (> i 6)] …)`
+        ;; or an `or` in a loop that holds a closure (the UNI frame was the only frame for it) compiled to no module
+        ;; (docs/vs-cohost/STATUS.md, the emitter defect)
+        (and (jw/w5-rung-test? node env) (not (jw/w5-rung-nilfold? node env)) (not (jw/w5-rung-intfold? node env))) (cu/pair (d-rung-test cx node env) 0x7f)
         (and (= argc 2) (or (= name "=") (= name "not="))
              (or (jw/host-abi mb) (jw/host-call-abi mb) (jw/uni-flag mb))
              (jw/w5-typename-eq? node env))

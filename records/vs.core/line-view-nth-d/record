@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/line-view-nth-d
+source src/vs/core.vs
+span sha256:dadc08e0954cf8d0451c1bd86ac55e3ec378e63b1037e12e3e0aedc4e8e9eef2 528
+module fn fn.wasm sha256:41a74f15a71d4e368ba162683793dfeaf8179b108c9bfc8bf2a73e141cd9213e 1748 kind=1
+leaf fn 0 "vs.core/line-view-entry"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "vs.core/rt-struct-get"
+leaf fn 3 "js/kr.runtime_deref"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-vcount"
+leaf fn 6 "less-than"
+leaf fn 7 "vs.core/line-view-line-at"
+leaf fn 8 "less-or-equal"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.core/line-view-grow-once!"
+inline vs.core/line-view-offs-count
+inline vs.core/line-view-past?
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

@@ -177,3 +177,27 @@ rows the newer surfaces add:
 
 **The rule.** A change that moves a digest for any reason but §2.6's one re-mint is a defect, and a new surface that
 carries a value adds its `-EQ` row in the change that adds the surface.
+
+## 3. U2.2 ledger entries — slab struct layout, seqkind, the persistent scratch (2026-11-07)
+
+*Home (PLAN §8.2 LV-7, settled by lookup + scope check, L-TOOL): U2.2-CHANGES §1e names "eve FORMAT.md", which
+matches no file. The candidates were `eve/doc/unification/FORMAT-DECISIONS.md` and this file. FORMAT-DECISIONS.md
+is the authority for **Eve's on-disk file format** (the coop `.slab`/`.root` files, flat-collection tags, eve-deftype
+type ids); it records no sstruct field codes, no seqkind kinds and no VS slab block layout, so its scope does not
+cover slab struct layout. The entries below are VS slab-format facts, so they live here, in the VS block format's
+normative ledger.*
+
+- **sstruct field code 5 = a 64-bit integer (i64) field**: size 8, align 7 (`-leg-size(5)` = 8 is part of the
+  contract; the typed-literal door refuses field codes 1 (int32) and 3 (boolean) in U2.2, code 5 is the widening
+  arm). The int64 store is checked (`num-long` semantics: throws on out-of-range and on fractional values).
+- **seqkind kind 4 = tuple; kind 5 = line view** — fixed for every consumer (`seqkind`, `seqn`, `seqat`, `cnt`,
+  `pitems`, `eqv_m`, `coll_hash`, `hc_kind`, `wide_of`, `kcanon`→promote). The tuple test is the one row both
+  `seqkind` and `prog-h-tuple?` call.
+- **The tuple body is a struct block layout from +256**: tag 26 at +256, **flags byte at +257** — `0x80|n` uniform
+  (test 0x80 first, n ≤ 127), `0x40` typed, `0` a plain struct. The tuple test reads +257.
+- **The persistent-scratch run header** (F5's `vs.ThreadUnsafePscr` runs, rule 12's per-thread scratch in eve
+  shape): `'FRGN'` at +0 (1313296966), the run count at +4, `'PSCR'` at +8 (1380143952). A run not in exactly
+  this shape is not a run the backstop and the tally agree on.
+- **The line-view typekey is a slab struct, not a frame**: the view is a struct of the type-byte 26 genus with its
+  own shape (LV-0 decided, `vs/bench/runs-2026-11-06/u2/u2.2-plan/LV0-DECISION.md`); the census's typekey-frame
+  assumption (type-byte −1) is superseded. seqkind kind 5 stands.

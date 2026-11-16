@@ -1,0 +1,8 @@
+=
+vs.core/frame-slot-int
+vs.core/prog-h-reduce-count
+vs.core/prog-h-reduce-cycle
+vs.core/prog-h-reduce-iterate
+vs.core/prog-h-reduce-range
+vs.core/prog-h-reduce-window
+vs.macros/defn-core

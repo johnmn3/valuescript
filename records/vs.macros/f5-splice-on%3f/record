@@ -1,0 +1,15 @@
+vs-record 1
+name vs.macros/f5-splice-on?
+source src/vs/macros.vs
+span sha256:5387a718d206794a961729da6304753789575e72314b1db3f6cb9e750e514496 197
+module fn fn.wasm sha256:09f47315221fcab87e9e4c4a4e3e0e8d4a34240276b48e987154d205dbe82aca 691 kind=1
+leaf fn 0 "vs.macros/f5-splice-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F5_SPLICE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

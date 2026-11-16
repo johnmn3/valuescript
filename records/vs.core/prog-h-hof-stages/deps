@@ -3,4 +3,6 @@ vs.core/rt-accnew
 vs.core/rt-accpush
 vs.core/rt-xf-arg
 vs.core/rt-xf-kind
+vs.core/rt-xf-new
+vs.core/rt-xf?
 vs.macros/defn-core

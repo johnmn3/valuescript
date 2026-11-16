@@ -1,0 +1,10 @@
+ANSWER 1 compile-us=43775 load-us=3156 -
+ANSWER 2 compile-us=26021 load-us=1812 E:vs.core/strict-equal?
+ANSWER 3 compile-us=139740 load-us=6564 [0 1 3]
+ANSWER 4 compile-us=29351 load-us=1528 E:vs.core/sp-a4
+ANSWER 5 compile-us=53270 load-us=1394 [0 1 3]
+ANSWER 6 compile-us=38369 load-us=1623 (2 3 4)
+ANSWER 7 compile-us=47159 load-us=1788 E:conj
+ANSWER 8 compile-us=45676 load-us=1738 E:vs.core/num-add
+ANSWER 9 compile-us=43215 load-us=2005 [2 3 4]
+ses.sh: done (19 requests sent; rows in /home/user/atom.broker/vs/.work/core-lane/lim-t3/rows, stderr in /home/user/atom.broker/vs/.work/core-lane/lim-t3/err)

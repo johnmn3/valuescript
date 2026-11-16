@@ -1,0 +1,25 @@
+vs-record 1
+name vs.macros/-agg-cap-defn
+source src/vs/macros.vs
+span sha256:3efef4b477af796a8d32a57a08165712a287b5858a382881d8727033a1d289c7 158
+module fn fn.wasm sha256:75065e07282c6b77a88b18d8676e3ae6c013b60ad18955a9af6c6cef776eafee 1905 kind=1
+leaf fn 0 "def"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "__aggcap"
+leaf fn 3 "str"
+leaf fn 4 "deref"
+leaf fn 5 "clojure.core"
+leaf fn 6 "var"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "vs.macros/-fnth"
+leaf fn 13 "vs.form-runtime/makeList"
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-sym
+layout value
+minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272 cutoff=756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

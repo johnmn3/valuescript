@@ -1,0 +1,13 @@
+<
+=
+vs.compiler-utils/dsl-list1
+vs.compiler-utils/dsl-list3
+vs.jit-wasm/wasm-intern-str
+vs.jit-wasm/wh-fi-box-f64
+vs.jit-wasm/wu-fi-d1
+vs.macros/defn-core
+vs.wasm.backend/call-fi
+vs.wasm.backend/d-box-local
+vs.wasm.backend/dcall-form
+vs.wasm.backend/gap!
+vs.wasm.backend/rung-s

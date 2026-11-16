@@ -47,7 +47,6 @@ vs.macros/expand-assert
 vs.macros/expand-auto-defn
 vs.macros/expand-auto-explain
 vs.macros/expand-auto-ns
-vs.macros/expand-auto-par-thread-last
 vs.macros/expand-auto-thread-first
 vs.macros/expand-auto-thread-last
 vs.macros/expand-auto-walk

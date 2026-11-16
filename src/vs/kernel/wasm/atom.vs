@@ -282,7 +282,57 @@
              (wasm/br scan)))
          1))
 
-     (wasm/defn atom_cas [atom_off expected_extcid_off new_extcid_off]
+     ;; extcid_addr_equal(a_off, b_off) -> 1 if the two ExtCIDs' ADDRESSING bands (bytes 0..21: page CID +
+     ;; INNER_OFFSET, atom.vs layout note) match byte-for-byte, else 0. Identity, not content (D75 E2).
+     (wasm/defn- extcid_addr_equal [a_off b_off]
+       (wasm/let [i :- :i32 0
+               ba :- :i32 0
+               bb :- :i32 0]
+         (wasm/block diff
+           (wasm/loop scan
+             (wasm/br-if diff (wasm/>=u i 22))
+             (wasm/set! ba (wasm/i32-load8-u (wasm/+ a_off i) :memory data))
+             (wasm/set! bb (wasm/i32-load8-u (wasm/+ b_off i) :memory data))
+             (wasm/when (wasm/not= ba bb) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br scan)))
+         1))
+
+     ;; atom_cas_id(atom_off, expected, new, out) -> committed? (D75 E2): atom_cas_x's phases with Phase 2
+     ;; comparing the ADDRESSING band instead of the digest band, so an equal-but-not-identical expected block
+     ;; loses. The displaced report is E1's, so the caller gets displaced-drop accounting for free.
+     (wasm/defn atom_cas_id [atom_off expected_extcid_off new_extcid_off out_extcid_off]
+       (wasm/let [ver_ptr    :- :i32 (wasm/+ atom_off (wasm/global-get ATOM_VERSION_OFF))
+               cur_extcid :- :i32 (wasm/+ atom_off (wasm/global-get ATOM_EXTCID_OFF))
+               v          :- :i32 0
+               wip        :- :i32 0
+               prev       :- :i32 0
+               commit     :- :i32 0]
+         (wasm/drop (tally_refuse_transient (wasm/i32-load (wasm/+ new_extcid_off (wasm/global-get EXTCID_INNER_OFF)) :memory data)))
+         (wasm/set! v (ks_atomic_load32 ver_ptr))
+         (wasm/when (wasm/bit-and v (wasm/global-get ATOM_WIP_BIT)) (wasm/return 0))
+         (wasm/when (wasm/zero? (extcid_addr_equal cur_extcid expected_extcid_off))
+           (wasm/return 0))
+         (wasm/set! wip (wasm/bit-or v (wasm/global-get ATOM_WIP_BIT)))
+         (wasm/set! prev (ks_atomic_cas32 ver_ptr v wip))
+         (wasm/when (wasm/not= prev v) (wasm/return 0))
+         (wasm/when (wasm/not= out_extcid_off 0)
+           (wasm/memory-copy out_extcid_off cur_extcid
+                          (wasm/global-get EXTCID_CORE)
+                          :memory data))
+         (wasm/memory-copy cur_extcid new_extcid_off
+                        (wasm/global-get EXTCID_CORE)
+                        :memory data)
+         (wasm/set! commit (wasm/+ v 2))
+         (wasm/set! prev (ks_atomic_cas32 ver_ptr wip commit))
+         (wasm/when (wasm/not= prev wip) (wasm/return 0))
+         1))
+
+     ;; atom_cas_x(atom_off, expected, new, out) -> committed? (D57 E1): atom_cas's phases, except that after
+     ;; Phase 3 (WIP acquired, this writer exclusive) and BEFORE Phase 4 overwrites the slot, the slot's current
+     ;; 64 B are copied to `out` -- the DISPLACED version, read under WIP. Callers release the word at out+16 on a
+     ;; win, never their expected block. out 0 = no report wanted. On a 0 answer `out` is meaningless (S1).
+     (wasm/defn atom_cas_x [atom_off expected_extcid_off new_extcid_off out_extcid_off]
        (wasm/let [ver_ptr    :- :i32 (wasm/+ atom_off (wasm/global-get ATOM_VERSION_OFF))
                cur_extcid :- :i32 (wasm/+ atom_off (wasm/global-get ATOM_EXTCID_OFF))
                v          :- :i32 0
@@ -301,6 +351,11 @@
          (wasm/set! wip (wasm/bit-or v (wasm/global-get ATOM_WIP_BIT)))
          (wasm/set! prev (ks_atomic_cas32 ver_ptr v wip))
          (wasm/when (wasm/not= prev v) (wasm/return 0))
+         ;; Phase 3.5 (D57 E1): the displaced slot, copied out under WIP before Phase 4 overwrites it.
+         (wasm/when (wasm/not= out_extcid_off 0)
+           (wasm/memory-copy out_extcid_off cur_extcid
+                          (wasm/global-get EXTCID_CORE)
+                          :memory data))
          ;; Phase 4: we own WIP — overwrite the 64-byte slot.
          ;; Concurrent readers will either see v (pre-WIP, copy-then-
          ;; check fails → retry) or v|WIP (skip copy, retry). No
@@ -317,6 +372,10 @@
          ;; up; swap_and_retry bounds the retry count.
          (wasm/when (wasm/not= prev wip) (wasm/return 0))
          1))
+
+     ;; atom_cas keeps its signature (D57 E1): a thin wrapper over atom_cas_x with no displaced report (out 0).
+     (wasm/defn atom_cas [atom_off expected_extcid_off new_extcid_off]
+       (atom_cas_x atom_off expected_extcid_off new_extcid_off 0))
 
      ;; ============================================================
      ;; Exports — public atom surface.

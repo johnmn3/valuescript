@@ -1,0 +1,30 @@
+PASS pre: the atom committed three times, version_seq 6 in memory  [6]
+PASS pre: a block's publish word CAS-published (the box table's shape)
+PASS pre: an i64 word seeded and stepped (rand's +32808 shape)
+PASS pre: a 64-entry map answers every key
+PASS ks_enable over the live slab answers 1, the flag on  [1]
+PASS E1 the atom's version word is ciphertext in memory (the migration ran over its block)  [0xacd1f52a]
+PASS E2 ks_atomic_load32 reads the plaintext version 6  [6]
+PASS E3 atom.vs atom_read_epoch reads the epoch 0 through the keystream  [0]
+PASS E4 atom.vs atom_deref over the migrated atom answers 1 and the last committed value  [(1, 91088, 91088)]
+PASS E5 atom.vs atom_cas commits over the migrated version
+PASS E6 the commit advanced the version by 2 in the plaintext domain (6 -> 8)  [8]
+PASS E7 atom_deref answers the value committed under the keystream  [(1, 90992, 90992)]
+PASS E8 an atom born under the keystream: its version reads 0 translated, ciphertext in memory  [(0, '0x9bcfd7e2')]
+PASS E9 atom_deref of the atom born under the keystream  [(1, 91024, 91024)]
+PASS E10 the block's publish word reads back plaintext through ks_atomic_load32
+PASS E11 ...and is ciphertext in memory  [0x3f19c930]
+PASS E12 the i64 word reads back plaintext through ks_atomic_load64
+PASS E13 ks_atomic_add64 steps it in the plaintext domain (answers the old value)
+PASS E14 ks_atomic_cas64 swaps in the plaintext domain
+PASS E15 the map answers every key through the keystream
+PASS E16 32 assocs under the keystream, every key of the new map answers
+PASS ks_disable answers 1, the flag off  [1]
+PASS D1 the atom's version is plaintext 8 in memory again  [8]
+PASS D2 the atom born under the keystream holds plaintext version 0  [0]
+PASS D3 atom_deref after the disable answers the value  [(1, 90992)]
+PASS D4 atom_cas after the disable commits (8 -> 10)  [10]
+PASS D5 the publish word is plaintext in memory
+PASS D6 the i64 word is plaintext in memory
+PASS D7 both maps answer every key
+KS-FLIP-DIRECT: 29 passed, 0 failed, 0 skipped (kernel.wasm)

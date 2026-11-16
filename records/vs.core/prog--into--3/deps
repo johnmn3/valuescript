@@ -1,11 +1,10 @@
-*
-+
 <
-vs.core/prog--conj
+vs.core/prog--meta--1
 vs.core/prog--transduce--4
+vs.core/prog--transient--1
 vs.core/prog-h-conj-rf
-vs.core/prog-h-hof-xfrun
-vs.core/rt-hof-at
-vs.core/rt-hof-len
-vs.core/rt-xf?
+vs.core/prog-h-editable?
+vs.core/prog-h-into-rf
+vs.core/prog-h-pred-vec?
+vs.core/rt-count
 vs.macros/defn-core

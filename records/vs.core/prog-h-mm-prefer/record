@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-mm-prefer
 source src/vs/core.vs
 span sha256:b44b9301b85df6b4126d5d99a2d0207ceb26448df3125a06eaa4ba7350f41fe3 475
-module fn fn.wasm sha256:e290bd0b72c2199f66f699ce633a8e2354b90fbb1f4abeab85cca9d587e62b7e 1440 kind=1
+module fn fn.wasm sha256:e253acad4f0fc53104ada326eaa7c9ee1e5d18f480a8b9ce130e76875a6807e0 1597 kind=1
 leaf fn 0 "vs.core/prog--nth--2"
 leaf fn 1 "vs.core/prog-h-mm-prefers?"
 leaf fn 2 "vs.core/vs-pr-str"
@@ -21,15 +21,17 @@ leaf fn 14 "vs.core/rt-nil"
 leaf fn 15 "vs.core/rt-setof"
 leaf fn 16 "vs.core/-c2-get3"
 leaf fn 17 "vs.core/rt-set-assoc"
-leaf fn 18 "vs.core/rt-map?"
-leaf fn 19 "vs.core/rt-set?"
-leaf fn 20 "java.lang.ClassCastException"
-leaf fn 21 "class "
-leaf fn 22 "vs.core/prog-h-class-name"
-leaf fn 23 " cannot be cast to class clojure.lang.Associative"
-leaf fn 24 "vs.core/prog-h-throwable"
+leaf fn 18 "vs.core/line-view?"
+leaf fn 19 "vs.core/line-view-vec"
+leaf fn 20 "vs.core/rt-map?"
+leaf fn 21 "vs.core/rt-set?"
+leaf fn 22 "java.lang.ClassCastException"
+leaf fn 23 "class "
+leaf fn 24 "vs.core/prog-h-class-name"
+leaf fn 25 " cannot be cast to class clojure.lang.Associative"
+leaf fn 26 "vs.core/prog-h-throwable"
 inline vs.core/prog--assoc--3
 inline vs.core/prog--str--6
 inline vs.core/prog-h-throwable
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

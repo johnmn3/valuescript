@@ -1,0 +1,15 @@
+<
+=
+js/kr.runtime_deref
+vs.core/lazy-cas!
+vs.core/line-range-eol
+vs.core/line-range-line
+vs.core/line-view-vec-put
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-seqat
+vs.core/rt-strlen
+vs.core/rt-struct-get
+vs.core/rt-vcount
+vs.core/rt-vec0
+vs.macros/defn-core

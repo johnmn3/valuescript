@@ -1,0 +1,15 @@
+-
+>
+count
+reader-symbol-name
+reader-symbol?
+subs
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-acc-from
+vs.macros/-fnth
+vs.macros/-make-vector
+vs.macros/-val-eq
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

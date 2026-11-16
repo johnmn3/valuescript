@@ -1,0 +1,21 @@
+cfast-1w                                 v1k=3ms v500k=11ms m5=85ms  marginal(500k->5M)=16 ns/row  m5-minus-1k=16 ns/row
+cfast-4w                                 v1k=9ms v500k=11ms m5=33ms  marginal(500k->5M)=5 ns/row  m5-minus-1k=5 ns/row
+v2-mmap-1w                               v1k=174ms v500k=201ms m5=449ms  marginal(500k->5M)=55 ns/row  m5-minus-1k=55 ns/row
+v2-mmap-4w                               v1k=188ms v500k=200ms m5=281ms  marginal(500k->5M)=18 ns/row  m5-minus-1k=19 ns/row
+js-baseline-1t                           v1k=65ms v500k=222ms m5=1597ms  marginal(500k->5M)=306 ns/row  m5-minus-1k=306 ns/row
+js-parallel-1w                           v1k=134ms v500k=247ms m5=1045ms  marginal(500k->5M)=177 ns/row  m5-minus-1k=182 ns/row
+js-parallel-4w                           v1k=173ms v500k=251ms m5=556ms  marginal(500k->5M)=68 ns/row  m5-minus-1k=77 ns/row
+js-parallel_fast-1w                      v1k=139ms v500k=181ms m5=376ms  marginal(500k->5M)=43 ns/row  m5-minus-1k=47 ns/row
+js-parallel_fast-4w                      v1k=194ms v500k=214ms m5=266ms  marginal(500k->5M)=12 ns/row  m5-minus-1k=14 ns/row
+js-parallel_swar-1w                      v1k=135ms v500k=174ms m5=391ms  marginal(500k->5M)=48 ns/row  m5-minus-1k=51 ns/row
+js-parallel_swar-4w                      v1k=195ms v500k=248ms m5=272ms  marginal(500k->5M)=5 ns/row  m5-minus-1k=15 ns/row
+js-jsref-4w                              v1k=189ms v500k=231ms m5=390ms  marginal(500k->5M)=35 ns/row  m5-minus-1k=40 ns/row
+v1-a7d939d1-bench_parallel-1w            v1k=1837ms v500k=2109ms m5=4862ms  marginal(500k->5M)=612 ns/row  m5-minus-1k=605 ns/row
+v1-a7d939d1-bench_parallel-4w            v1k=2908ms v500k=2787ms m5=4060ms  marginal(500k->5M)=283 ns/row  m5-minus-1k=230 ns/row
+v1-a6141930-bench_parallel_slab-1w       v1k=1921ms v500k=2070ms m5=5555ms  marginal(500k->5M)=774 ns/row  m5-minus-1k=727 ns/row
+v1-a6141930-bench_parallel_slab-4w       v1k=3049ms v500k=2868ms m5=4960ms  marginal(500k->5M)=465 ns/row  m5-minus-1k=382 ns/row
+v1-a6141930-bench_parallel-1w            v1k=2043ms v500k=2251ms m5=6206ms  marginal(500k->5M)=879 ns/row  m5-minus-1k=833 ns/row
+v1-a6141930-bench_parallel-4w            v1k=3423ms v500k=3143ms m5=5345ms  marginal(500k->5M)=489 ns/row  m5-minus-1k=384 ns/row
+v1-b6295207-bench_parallel-4w            v1k=1574ms v500k=1377ms m5=1553ms  marginal(500k->5M)=39 ns/row  m5-minus-1k=-4 ns/row
+v2-vanilla-default-1w                    v1k=27885ms
+v2-vanilla-best-1w                       v1k=27274ms

@@ -1,14 +1,17 @@
 vs-record 1
 name vs.core/prog-h-coll-count-from
 source src/vs/core.vs
-span sha256:b12c323dcc512b13390b178a29d97447cdad360088560d2cb15986a7251921a1 128
-module fn fn.wasm sha256:e44b419f1dfbd548c87f4100403ef19c8db6ea1e900a8d9f652319be29d12a4c 446 kind=1
+span sha256:10da9a76a5af61da7f8e01bb13950b7e6bfb726fd50bd036b909502be7779306 260
+module fn fn.wasm sha256:b83290823d07baf466b15594d1898da883a43f56fd631e458ac42d0779b404a1 682 kind=1
 module clo-7f859bdf85715e49 clo-7f859bdf85715e49.wasm sha256:7391a86647277cee852b46106feeb0288ab0e8244fb24e075f9cf8c028e610a7 698 kind=1 cid=clo-7f859bdf85715e49 capc=1 argc=0
-leaf fn 0 "clo-7f859bdf85715e49"
-leaf fn 1 "clojure.lang.Iterate"
-leaf fn 2 "vs.core/lazy-seq-named"
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "clo-7f859bdf85715e49"
+leaf fn 2 "clojure.lang.Iterate"
+leaf fn 3 "vs.core/lazy-seq-gen"
+leaf fn 4 "vs.core/lazy-seq-named"
 leaf clo-7f859bdf85715e49 0 "vs.core/prog-h-coll-count-from"
 leaf clo-7f859bdf85715e49 1 "vs.core/frame-create"
 inline vs.core/lazy-cell
+inline vs.core/prog-h-i32?
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

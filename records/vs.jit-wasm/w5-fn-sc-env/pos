@@ -2,21 +2,19 @@
 vs-pos 1 relative
 339 2 2 3 6 10
 423 2 3 5 5 50
-451 2 -2 50 -2 112
-476 2 -2 42 -2 49
-481 2 3 5 5 50
+435 2 -2 50 -2 112
+437 2 -6 3 -6 67 and
+444 2 3 5 5 50
 507 2 4 63 4 84 vs.jit-wasm/w5-sc-open-env
-509 2 -2 23 -2 116
-607 2 -3 11 -3 23 vs.jit-wasm/-vcount
-609 2 -2 5 -2 117
-619 2 -3 11 -3 23 vs.jit-wasm/-vcount
-620 2 -2 23 -2 116
-768 2 4 63 4 84 vs.jit-wasm/w5-sc-open-env
-779 2 -2 27 -2 34
+524 2 -3 11 -3 23 vs.jit-wasm/-vcount
+602 2 4 63 4 84 vs.jit-wasm/w5-sc-open-env
+611 2 -2 5 -2 117
+618 2 4 63 4 84 vs.jit-wasm/w5-sc-open-env
+768 2 -3 3 -2 118
+772 2 4 63 4 84 vs.jit-wasm/w5-sc-open-env
+779 2 -14 11 -14 27 vs.jit-wasm/-vcount
 1053 2 4 31 4 90 vs.jit-wasm/w5-sc-loop-env
 1079 2 4 20 4 95 vs.jit-wasm/w5-cx-env
-1083 2 -3 3 -2 118
-1091 2 4 20 4 95 vs.jit-wasm/w5-cx-env
 1105 2 4 7 4 106
 1116 2 3 5 5 50
 1117 2 5 23 5 44 vs.jit-wasm/w5-sc-open-env

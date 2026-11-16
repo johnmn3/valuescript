@@ -1,0 +1,29 @@
+vs-record 1
+name vs.macros/-agg-splice-scope-ok?
+source src/vs/macros.vs
+span sha256:fc0ffecbb2fb7a65ddcc794c61c46c7208e67307b6c779c6f7e7a0aa784a8de8 1947
+module fn fn.wasm sha256:64af612a7f2bc8289bf179c33524706bf8f99b4a1a4023bf819122c33fb8d6a9 7962 kind=1
+leaf fn 0 "indexOf"
+leaf fn 1 "__agg"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "vs.macros/-agg-splice-free-ok?"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.reader-host/isSet"
+leaf fn 9 "quote"
+leaf fn 10 "let"
+leaf fn 11 "let*"
+leaf fn 12 "vs.macros/-agg-splice-plain-let?"
+leaf fn 13 "vs.macros/-agg-splice-scope-ok?"
+leaf fn 14 ""
+leaf fn 15 "vs.macros/-agg-vec-push"
+leaf fn 16 "values-equal"
+inline vs.macros/-agg-head
+inline vs.macros/-agg-in-strs?
+inline vs.macros/-coll-form?
+inline vs.macros/-val-eq
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

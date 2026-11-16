@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/rt-range-parts
+source src/vs/core.vs
+span sha256:ee0fbcb3c3163dc9d16ecefda2f16d6dce198839c02a24083304d88e6d9a1d0d 170
+module fn fn.wasm sha256:e767ce0b429220c63e7aabf0c6b5c2f35c8ceb1a4ce0e4eed7116af2233aa642 1171 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/num-long"
+inline vs.core/prog-h-gen-kind
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

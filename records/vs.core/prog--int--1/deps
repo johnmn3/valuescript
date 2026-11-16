@@ -1,6 +1,6 @@
+vs.core/num-int
 vs.core/rt-ch-code
 vs.core/rt-char-code
 vs.core/rt-char?
 vs.core/rt-str?
-vs.core/rt-trunc
 vs.macros/defn-core

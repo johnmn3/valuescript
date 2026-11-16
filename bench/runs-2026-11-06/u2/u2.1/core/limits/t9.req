@@ -1,0 +1,11 @@
+(in-ns (quote vs.core))
+
+(declare rt-call2 set-defer-seal!)
+
+(defn sp-try1 [x] (try (str (+ x 1)) (finally nil)))
+(sp-try1 1)
+
+(defn sp-try2 [x] (let [p (set-defer-seal! true)] (try (str (+ x 1)) (finally (set-defer-seal! p)))))
+(sp-try2 1)
+
+(str (set-defer-seal! false) (set-defer-seal! false))

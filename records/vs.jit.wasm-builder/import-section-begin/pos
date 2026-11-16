@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-348 2 3 18 3 41 vs.jit.wasm-builder/wasm-buffer-length
+348 2 -11 43 -11 53 vs.jit.wasm-builder/wasm-buffer-length
 420 2 3 3 7 33
 443 2 5 25 5 48 vs.jit.wasm-builder/wasm-buffer-length
 515 2 5 5 7 32

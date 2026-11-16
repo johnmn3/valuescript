@@ -14,7 +14,7 @@ vs-pos 1 relative
 1797 2 12 11 12 47 vs.jit.wasm-numtype/args-all-pred?
 2132 2 12 7 12 64
 2146 2 4 5 37 22 cond
-2147 2 16 7 16 21
+2147 2 -42 10 -42 41 vs.jit.wasm-numtype/infer-type
 2241 2 4 5 37 22 cond
 2243 2 17 11 17 49 vs.jit.wasm-numtype/args-all-pred?
 2578 2 17 7 17 68
@@ -31,8 +31,8 @@ vs-pos 1 relative
 3870 2 4 5 37 22 cond
 3872 2 30 14 30 52 vs.jit.wasm-numtype/args-all-pred?
 4127 2 30 9 30 53
-4288 2 29 7 32 63 cond
+4288 2 22 7 25 63 cond
 4296 2 31 9 31 53 vs.jit.wasm-numtype/args-all-pred?
-4631 2 29 7 32 63 cond
+4631 2 22 7 25 63 cond
 4646 2 4 5 37 22 cond
 4657 0 0 0 0 0

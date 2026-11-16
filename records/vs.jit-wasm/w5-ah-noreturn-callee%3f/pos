@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-325 2 -4 5 -4 71 vs.jit-wasm/uni-callee-name
-346 2 -4 9 -4 29
+325 2 1 62 1 84 vs.jit-wasm/uni-callee-name
+346 2 1 40 1 85
 353 2 1 37 1 100
 365 0 0 0 0 0

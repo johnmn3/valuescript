@@ -1,0 +1,12 @@
++
+<
+=
+form-count
+form-list?
+form-map?
+form-nth
+nil?
+reader-keyword?
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

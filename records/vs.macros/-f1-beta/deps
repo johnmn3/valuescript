@@ -1,0 +1,17 @@
+>
+form-map?
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-f1-amp?
+vs.macros/-f1-has-recur?
+vs.macros/-fnth
+vs.macros/-val-eq
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

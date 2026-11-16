@@ -1,0 +1,5 @@
+ROW reduced?-long n=1000000 hits=0 ns/call=958 alloc/call=31
+ROW reduced?-vec n=1000000 hits=0 ns/call=1208 alloc/call=31
+ROW unreduced-long n=1000000 hits=1000000 ns/call=1654 alloc/call=63
+ROW nil?-long n=1000000 hits=0 ns/call=828 alloc/call=31
+DONE

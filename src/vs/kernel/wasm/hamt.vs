@@ -2433,14 +2433,21 @@
        (wasm/when (wasm/zero? (_ser_is_ref v)) (wasm/return 0))
        (rt_slot_off v))
 
-     ;; THE SUPERSEDED OWNED NODE IS FREED AT THE WRITE (2026-10-25, the transient-build remainder of ExtCID v3 Phase C,
-     ;; C1's R-C1.1: a 100k-key transient build left 153,966,464 B of dead nodes beside the map's 30,713,536 B, one old
-     ;; node per rebuild). Four arms rebuild an OWNED node into a fresh stamped one (a value of another length, the two
-     ;; splits, an added entry): the old node is this transient's own, thread-confined and unpublished — it is TRANSIENT and
-     ;; this thread's, and an owned node's ancestors are all owned, so after the parent's in-place slot write nothing names it —
-     ;; exactly the buf / hash temporaries hm_assoc frees. CLAUDE.md rule 12: the writer reclaims what it superseded AT THE
-     ;; WRITE; no reader can be pinned on an unpublished node, so no epoch queue — the lost-CAS arm, not the committed-write
-     ;; arm. A node that was NOT owned (copied on write) belongs to the persistent value and is never freed here; its
+     ;; THE SUPERSEDED OWNED NODE IS RELEASED EXACTLY ONCE, BY ITS PARENT (2026-10-25, the transient-build remainder of
+     ;; ExtCID v3 Phase C, C1's R-C1.1: a 100k-key transient build left 153,966,464 B of dead nodes beside the map's
+     ;; 30,713,536 B, one old node per rebuild; D55, re-derived 2026-11-10 — the round-1 text at landing/kunit was not
+     ;; located, see vs/bench/runs-2026-11-10/kunit-recovery/). Four arms rebuild an OWNED node into a fresh stamped one
+     ;; (a value of another length, the two splits, an added entry): the old node is this transient's own, thread-confined
+     ;; and unpublished — it is TRANSIENT and this thread's, and an owned node's ancestors are all owned, so after the
+     ;; parent's slot write nothing names it. CLAUDE.md rule 12: the writer reclaims what it superseded AT THE WRITE; no
+     ;; reader can be pinned on an unpublished node, so no epoch queue — the lost-CAS arm, not the committed-write arm.
+     ;; THE RELEASE (D55): the rebuild arms below do NOT free the old node. Its parent releases it, once: the parent's
+     ;; tally_store drops it when the parent is counted (tally_store's counted arm, which answers 1); when tally_store
+     ;; answers 0 the parent is uncounted and no drop happened, so the parent frees the old node directly — with
+     ;; owned-ness captured BEFORE the descent (after a rebuild the old node's descriptor no longer answers for it).
+     ;; Before D55 the arms freed it at the write AND a counted parent's tally_store dropped it again: the double
+     ;; release of MASTER-PLAN D55 (STATUS entry 28(a): the transient growth path drops a node, counted unheld).
+     ;; A node that was NOT owned (copied on write) belongs to the persistent value and is never freed here; its
      ;; reclamation is the retire walk's when the atom's root moves.
      (wasm/defn- node_assoc_mut
          [node kh key_off key_len val_off val_len shift added_flag_off]
@@ -2454,6 +2461,7 @@
                ci :- :i32 0
                di :- :i32 0
                child_off :- :i32 0
+               child_owned :- :i32 0
                new_child :- :i32 0
                stored_hash_off :- :i32 0
                kv_base :- :i32 0
@@ -2476,6 +2484,7 @@
            (wasm/set! ci (get_index node_bm bit))
            (wasm/set! child_off (read_child_off node ci))
            (wasm/when (wasm/zero? child_off) (wasm/return -1))
+           (wasm/set! child_owned (tally_transient_own child_off))   ;; D55: BEFORE the descent (see the note above)
            (wasm/set! new_child
              (node_assoc_mut child_off kh key_off key_len val_off val_len
                              (wasm/+ shift (wasm/global-get SHIFT_STEP))
@@ -2485,7 +2494,10 @@
            (wasm/when owned
              ;; L24: the store rule (tally.vs tally_store, K6) — the owned node holds the new child and lets the old go;
              ;; a raw write left a child the step's scope had logged to be freed under the transient (q12)
-             (wasm/drop (tally_store node child_off new_child))
+             (wasm/when (wasm/zero? (tally_store node child_off new_child))
+              ;; D55: answer 0 = uncounted parent, no drop of the old child happened — free the superseded
+              ;; OWNED child here, exactly once (a not-owned child is the persistent value's, never freed)
+              (wasm/when child_owned (wasm/drop (free_block_off child_off))))
              (write_extcid_local
                (wasm/+ node (wasm/+ (wasm/global-get NODE_CHILDREN_OFF)
                               (wasm/* ci (wasm/global-get EXTCID_CORE))))
@@ -2525,7 +2537,7 @@
                               node cc dc di val_off val_len))
                  (wasm/when (wasm/< nb 0) (wasm/return nb))
                  (hm_own_node nb)
-                 (wasm/when owned (wasm/drop (free_block_off node)))   ;; the superseded owned node: dead at this write (see the note above node_assoc_mut)
+                 ;; D55: NOT freed here — the parent releases the superseded owned node exactly once (see the note above node_assoc_mut)
                  (wasm/return nb))))
            (wasm/when (wasm/bit-or (wasm/>u (wasm/+ shift (wasm/global-get SHIFT_STEP))
                                    (wasm/global-get MAX_SHIFT))
@@ -2543,7 +2555,7 @@
                             node data_bm node_bm cc dc bit di coll_node))
                (wasm/when (wasm/< nb 0) (wasm/return nb))
                (hm_own_node nb)
-               (wasm/when owned (wasm/drop (free_block_off node)))   ;; the superseded owned node: dead at this write (see the note above node_assoc_mut)
+               ;; D55: NOT freed here — the parent releases the superseded owned node exactly once (see the note above node_assoc_mut)
                (wasm/return nb)))
            (wasm/let [stored_val_block :- :i32
                      (wasm/+ stored_key_off stored_key_len)
@@ -2561,7 +2573,7 @@
                           node data_bm node_bm cc dc bit di sub_node))
              (wasm/when (wasm/< nb 0) (wasm/return nb))
              (hm_own_node nb)
-             (wasm/when owned (wasm/drop (free_block_off node)))   ;; the superseded owned node: dead at this write (see the note above node_assoc_mut)
+             ;; D55: NOT freed here — the parent releases the superseded owned node exactly once (see the note above node_assoc_mut)
              (wasm/return nb)))
          ;; Slot empty at this shift: add inline entry (size changes, so
          ;; the node is rebuilt even when owned — eve does the same).
@@ -2570,7 +2582,7 @@
                                               kh key_off key_len val_off val_len))
          (wasm/when (wasm/< nb 0) (wasm/return nb))
          (hm_own_node nb)
-         (wasm/when owned (wasm/drop (free_block_off node)))   ;; the superseded owned node: dead at this write (see the note above node_assoc_mut)
+         ;; D55: NOT freed here — the parent releases the superseded owned node exactly once (see the note above node_assoc_mut)
          nb))
 
      ;; hm_assoc_mut(t, kh_off, key_off, key_len, val_off, val_len,
@@ -2582,9 +2594,12 @@
          [root key_hash_off key_data_off key_data_len
           val_data_off val_data_len added_flag_off]
        (wasm/let [old_child :- :i32 0
+               old_owned :- :i32 0
+               store_ans :- :i32 0
                new_child :- :i32 0]
          (wasm/drop (tally_transient_guard root))   ;; THE OWNER GUARD: root is this thread's live transient, else trap
          (wasm/set! old_child (read_root_child root))
+         (wasm/when old_child (wasm/set! old_owned (tally_transient_own old_child)))   ;; D55: BEFORE the descent
          (wasm/i32-store added_flag_off 0 :memory data)
          (wasm/if (wasm/zero? old_child)
            (wasm/do
@@ -2607,7 +2622,10 @@
                            (wasm/i32-load added_flag_off :memory data))
                       :memory data)
          (wasm/when (wasm/not= new_child old_child)
-           (wasm/drop (tally_store root old_child new_child))   ;; L24: the store rule, as node_assoc_mut's owned arm
+           (wasm/set! store_ans (tally_store root old_child new_child))   ;; L24: the store rule, as node_assoc_mut's owned arm
+          ;; D55: answer 0 = uncounted root, no drop happened — free the superseded OWNED child here, once
+          (wasm/when (wasm/zero? store_ans)
+            (wasm/when old_owned (wasm/drop (free_block_off old_child))))
            (write_extcid_local (wasm/+ root (wasm/global-get ROOT_CHILD_OFF))
                                new_child))
          root))
@@ -3011,6 +3029,333 @@
          (wasm/when (wasm/zero? root_child) (wasm/return vec_root))
          (wasm/return (node_collect root_child vec_root 1))
          (wasm/unreachable)))
+
+     ;; ============================================================
+     ;; hm_build_entries — THE ONE-PASS BUILD (c-speed U2.1 K6c; PLAN.md §3 Unit 2's hamt.vs row, vs/bench/runs-2026-11-05/
+     ;; cspeed/PLAN.md): a map made from N entries in one call, never an assoc per entry.
+     ;;
+     ;;   hm_build_entries(pairs, n) → a new map root (T_MAP), or a negative allocation sentinel
+     ;;
+     ;;   pairs : n × [key_off:i32][val_off:i32] — each key an INT32 or STRING key block, each value a block, exactly as
+     ;;           hm_assoc_off takes them; a key given more than once keeps its LAST value (the assoc chain's answer).
+     ;;
+     ;; THE CANONICAL FORM, built directly: the map is the one the hm_assoc_off chain over the same pairs makes, node for
+     ;; node, so its root SHA is that chain's and hm_check_canonical answers 0. At a node of shift s the keys that reached
+     ;; it fall into runs by their slice at s (mask_hash): a run of one key is an inline entry; a run whose keys share one
+     ;; full 128-bit hash is a collision bucket, its keys in key-byte order (coll_key_before — ONE CONTENT, ONE BUCKET);
+     ;; any other run is a child node at s + SHIFT_STEP (node_assoc's and make_two_entry_node's shapes: a key whose slice
+     ;; another key shares goes one level down, two keys of one hash meet in a bucket where they first share a slot).
+     ;; Inline entries and children lie in bit order (rebuild_with_added_entry / rebuild_data_to_child). Every node is
+     ;; built whole, its children first, and sealed once (seal_block); every slot — a child's, a value's — is written by
+     ;; slot_store (write_extcid_local), byte for byte the slots the chain's staging copies in.
+     ;;
+     ;; HOW: each key is hashed once (xxh3_128 over key_canonical_span, hm_assoc_off's own) into a 24-B record [hash:16]
+     ;; [input index:4] (its last 4 bytes never written, never read); the records are heap-sorted by the hash in SLICE
+     ;; order — the slice at shift 0 first, as the descent reads them, so every subtree's keys are one contiguous range
+     ;; whose runs ascend by bit — then equal hashes by key bytes, equal keys by input index (the last one wins); one
+     ;; recursive pass over the ranges then builds the nodes bottom-up. The records are one call-local work block,
+     ;; written before they are read and freed before the answer (rule 12: nothing kept, as hm_assoc_off's staging
+     ;; slots). When the work block cannot be had (an n past what one coalescing page's data region holds — 989,600 B,
+     ;; 41,233 records — or the slab full), or the build fails (a node past node_class's 65,535 B), the map is built by
+     ;; the assoc chain instead (PLAN.md: "a node past 65,535 B falls back to the generic build"): the same map — or the
+     ;; chain's own failure — its superseded paths left to the caller's log.
+     ;; ============================================================
+     (wasm/defn- _hb_rec [w i]
+       (wasm/+ w (wasm/* i 24)))
+     ;; _hb_span(pairs, r) → key_canonical_span of record r's key
+     (wasm/defn- _hb_span {:return :i64} [pairs r]
+       (key_canonical_span (wasm/i32-load (wasm/+ pairs (wasm/shl (wasm/i32-load (wasm/+ r 16) :memory data) 3)) :memory data)))
+     ;; _hb_same_key(pairs, a, b) → 1 iff records a and b name one key: one hash, and one span's bytes
+     (wasm/defn- _hb_same_key [pairs a b]
+       (wasm/let [sa :- :i64 0N
+               sb :- :i64 0N]
+         (wasm/when (wasm/zero? (hashes_equal a b)) (wasm/return 0))
+         (wasm/set! sa (_hb_span pairs a))
+         (wasm/set! sb (_hb_span pairs b))
+         (wasm/when (wasm/not= (wasm/i32-wrap-i64 sa) (wasm/i32-wrap-i64 sb)) (wasm/return 0))
+         (bytes_equal (wasm/i32-wrap-i64 (wasm/shr-u sa 32)) (wasm/i32-wrap-i64 (wasm/shr-u sb 32)) (wasm/i32-wrap-i64 sa))))
+     ;; _hb_lt(pairs, a, b) → 1 iff record a sorts before record b: the hashes by the first slice they differ in (the
+     ;; lowest differing bit p lies in slice p / 5, every slice below it equal), then the key bytes, then the input index
+     (wasm/defn- _hb_lt [pairs a b]
+       (wasm/let [d :- :i64 (wasm/bit-xor (wasm/i64-load a :memory data) (wasm/i64-load b :memory data))
+               p :- :i32 128
+               sa :- :i64 0N
+               sb :- :i64 0N]
+         (wasm/if (wasm/not= d 0N)
+           (wasm/set! p (wasm/i32-wrap-i64 (wasm/i64-ctz d)))
+           (wasm/do
+             (wasm/set! d (wasm/bit-xor (wasm/i64-load (wasm/+ a 8) :memory data) (wasm/i64-load (wasm/+ b 8) :memory data)))
+             (wasm/when (wasm/not= d 0N) (wasm/set! p (wasm/+ 64 (wasm/i32-wrap-i64 (wasm/i64-ctz d)))))))
+         (wasm/when (wasm/<u p 128)
+           (wasm/set! p (wasm/* 5 (wasm/div-u p 5)))
+           (wasm/return (wasm/<u (mask_hash a p) (mask_hash b p))))
+         (wasm/set! sa (_hb_span pairs a))
+         (wasm/set! sb (_hb_span pairs b))
+         (wasm/when (coll_key_before (wasm/i32-wrap-i64 (wasm/shr-u sa 32)) (wasm/i32-wrap-i64 sa)
+                                     (wasm/i32-wrap-i64 (wasm/shr-u sb 32)) (wasm/i32-wrap-i64 sb))
+           (wasm/return 1))
+         (wasm/when (coll_key_before (wasm/i32-wrap-i64 (wasm/shr-u sb 32)) (wasm/i32-wrap-i64 sb)
+                                     (wasm/i32-wrap-i64 (wasm/shr-u sa 32)) (wasm/i32-wrap-i64 sa))
+           (wasm/return 0))
+         (wasm/<u (wasm/i32-load (wasm/+ a 16) :memory data) (wasm/i32-load (wasm/+ b 16) :memory data))))
+     ;; _hb_swap(a, b) — two records' written words exchanged (the hash, the index)
+     (wasm/defn- _hb_swap {:return :none} [a b]
+       (wasm/let [x :- :i64 (wasm/i64-load a :memory data)
+               y :- :i64 (wasm/i64-load (wasm/+ a 8) :memory data)
+               z :- :i32 (wasm/i32-load (wasm/+ a 16) :memory data)]
+         (wasm/i64-store a (wasm/i64-load b :memory data) :memory data)
+         (wasm/i64-store (wasm/+ a 8) (wasm/i64-load (wasm/+ b 8) :memory data) :memory data)
+         (wasm/i32-store (wasm/+ a 16) (wasm/i32-load (wasm/+ b 16) :memory data) :memory data)
+         (wasm/i64-store b x :memory data)
+         (wasm/i64-store (wasm/+ b 8) y :memory data)
+         (wasm/i32-store (wasm/+ b 16) z :memory data)))
+     ;; _hb_sift / _hb_sort — the heap sort (in place, no second buffer) of the n records at w by _hb_lt, ascending
+     (wasm/defn- _hb_sift {:return :none} [pairs w i n]
+       (wasm/let [l :- :i32 0
+               m :- :i32 0]
+         (wasm/block d
+           (wasm/loop s
+             (wasm/set! l (wasm/+ (wasm/* i 2) 1))
+             (wasm/br-if d (wasm/>=u l n))
+             (wasm/set! m l)
+             (wasm/when (wasm/<u (wasm/+ l 1) n)
+               (wasm/when (_hb_lt pairs (_hb_rec w l) (_hb_rec w (wasm/+ l 1)))
+                 (wasm/set! m (wasm/+ l 1))))
+             (wasm/br-if d (wasm/zero? (_hb_lt pairs (_hb_rec w i) (_hb_rec w m))))
+             (_hb_swap (_hb_rec w i) (_hb_rec w m))
+             (wasm/set! i m)
+             (wasm/br s)))))
+     (wasm/defn- _hb_sort {:return :none} [pairs w n]
+       (wasm/let [i :- :i32 (wasm/shr-u n 1)
+               e :- :i32 n]
+         (wasm/block hd
+           (wasm/loop hl
+             (wasm/br-if hd (wasm/zero? i))
+             (wasm/set! i (wasm/- i 1))
+             (_hb_sift pairs w i n)
+             (wasm/br hl)))
+         (wasm/block xd
+           (wasm/loop xl
+             (wasm/br-if xd (wasm/<=u e 1))
+             (wasm/set! e (wasm/- e 1))
+             (_hb_swap w (_hb_rec w e))
+             (_hb_sift pairs w 0 e)
+             (wasm/br xl)))))
+     ;; _hb_run_end(w, lo, hi, shift) → the end of the run at lo: the records of [lo, hi) after it whose slice at shift is
+     ;; its slice (sorted: one contiguous run)
+     (wasm/defn- _hb_run_end [w lo hi shift]
+       (wasm/let [b :- :i32 (mask_hash (_hb_rec w lo) shift)
+               e :- :i32 (wasm/+ lo 1)]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u e hi))
+             (wasm/br-if d (wasm/not= (mask_hash (_hb_rec w e) shift) b))
+             (wasm/set! e (wasm/+ e 1))
+             (wasm/br l)))
+         e))
+     ;; _hb_run_kind(pairs, w, lo, e) → 1: one key (an inline entry: the run's last record, a key given more than once
+     ;; keeping its last value) · 2: two or more keys of one full hash (a bucket) · 3: keys of two or more hashes (a child
+     ;; node one level down). Sorted, so one hash at both ends is one hash throughout, and one key at both ends one key
+     (wasm/defn- _hb_run_kind [pairs w lo e]
+       (wasm/let [a :- :i32 (_hb_rec w lo)
+               z :- :i32 (_hb_rec w (wasm/- e 1))]
+         (wasm/when (wasm/= (wasm/+ lo 1) e) (wasm/return 1))
+         (wasm/when (wasm/zero? (hashes_equal a z)) (wasm/return 3))
+         (wasm/if (_hb_same_key pairs a z) 1 2)))
+     ;; _hb_key_last(pairs, w, r, e) → the last record of [r, e) naming r's key (equal keys sort adjacent, by input index)
+     (wasm/defn- _hb_key_last [pairs w r e]
+       (wasm/let [x :- :i32 r]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u (wasm/+ x 1) e))
+             (wasm/br-if d (wasm/zero? (_hb_same_key pairs (_hb_rec w r) (_hb_rec w (wasm/+ x 1)))))
+             (wasm/set! x (wasm/+ x 1))
+             (wasm/br l)))
+         x))
+     ;; _hb_entry_len(pairs, r) → the bytes of record r's kv tuple: [klen:4][key][vlen:4][the value's 64-B slot]
+     (wasm/defn- _hb_entry_len [pairs r]
+       (wasm/+ (wasm/+ 8 (wasm/global-get EXTCID_CORE)) (wasm/i32-wrap-i64 (_hb_span pairs r))))
+     ;; _hb_put_entry(pairs, dst, r) → the offset past record r's kv tuple, written at dst: its key's canonical bytes and
+     ;; its value's slot, written in place by slot_store (hm_assoc_off stages the same slot and copies it in)
+     (wasm/defn- _hb_put_entry [pairs dst r]
+       (wasm/let [s :- :i64 (_hb_span pairs r)
+               kl :- :i32 0
+               ix :- :i32 (wasm/i32-load (wasm/+ r 16) :memory data)]
+         (wasm/set! kl (wasm/i32-wrap-i64 s))
+         (wasm/i32-store dst kl :memory data)
+         (wasm/memory-copy (wasm/+ dst 4) (wasm/i32-wrap-i64 (wasm/shr-u s 32)) kl :memory data)
+         (wasm/i32-store (wasm/+ dst (wasm/+ 4 kl)) (wasm/global-get EXTCID_CORE) :memory data)
+         (write_extcid_local (wasm/+ dst (wasm/+ 8 kl))
+                             (wasm/i32-load (wasm/+ pairs (wasm/+ (wasm/shl ix 3) 4)) :memory data))
+         (wasm/+ dst (wasm/+ 8 (wasm/+ kl (wasm/global-get EXTCID_CORE))))))
+     ;; _hb_bucket(pairs, w, lo, e) → the collision node of the run [lo, e) (one full hash): its distinct keys in key-byte
+     ;; order, each with its last value — make_collision_node_kv's / collision_assoc's layout — sealed
+     (wasm/defn- _hb_bucket [pairs w lo e]
+       (wasm/let [r :- :i32 lo
+               x :- :i32 0
+               cnt :- :i32 0
+               kvt :- :i32 0
+               blk :- :i32 0
+               dst :- :i32 0]
+         (wasm/block cd
+           (wasm/loop cl
+             (wasm/br-if cd (wasm/>=u r e))
+             (wasm/set! x (_hb_key_last pairs w r e))
+             (wasm/set! cnt (wasm/+ cnt 1))
+             (wasm/set! kvt (wasm/+ kvt (_hb_entry_len pairs (_hb_rec w x))))
+             (wasm/set! r (wasm/+ x 1))
+             (wasm/br cl)))
+         (wasm/when (wasm/>u cnt 255) (wasm/return -1))   ;; the bucket's count is one byte
+         (wasm/set! blk (alloc_collision_shell cnt (_hb_rec w lo) kvt))
+         (wasm/when (wasm/< blk 0) (wasm/return blk))
+         (wasm/set! dst (wasm/+ blk (wasm/global-get HAMTK_COLL_ENTRIES_OFF)))
+         (wasm/set! r lo)
+         (wasm/block wd
+           (wasm/loop wl
+             (wasm/br-if wd (wasm/>=u r e))
+             (wasm/set! x (_hb_key_last pairs w r e))
+             (wasm/set! dst (_hb_put_entry pairs dst (_hb_rec w x)))
+             (wasm/set! r (wasm/+ x 1))
+             (wasm/br wl)))
+         (seal_block blk (wasm/+ (wasm/global-get HAMTK_COLL_HEADER_PAYLOAD) kvt))
+         blk))
+     ;; _hb_node(pairs, w, lo, hi, shift) → the bitmap node of the records [lo, hi) — every one agreeing with the others on
+     ;; the slices below shift — sealed, or a negative sentinel. Two passes over the runs: the shape (bitmaps, counts,
+     ;; kv_total), then, into the node so sized, each run in bit order: an inline entry's hash and tuple, a bucket's or a
+     ;; child's slot (the child built first: slot_store copies its seal)
+     (wasm/defn- _hb_node [pairs w lo hi shift]
+       (wasm/let [r :- :i32 lo
+               e :- :i32 0
+               b :- :i32 0
+               k :- :i32 0
+               dbm :- :i32 0
+               nbm :- :i32 0
+               cc :- :i32 0
+               dc :- :i32 0
+               kvt :- :i32 0
+               total :- :i32 0
+               class :- :i32 0
+               blk :- :i32 0
+               ci :- :i32 0
+               di :- :i32 0
+               kv :- :i32 0
+               c :- :i32 0]
+         ;; past MAX_SHIFT every slice is fixed, so a run there is one full hash (a bucket or an entry), never a node
+         (wasm/when (wasm/>u shift (wasm/global-get MAX_SHIFT)) (wasm/unreachable))
+         (wasm/block sd
+           (wasm/loop sl
+             (wasm/br-if sd (wasm/>=u r hi))
+             (wasm/set! e (_hb_run_end w r hi shift))
+             (wasm/set! b (wasm/shl 1 (mask_hash (_hb_rec w r) shift)))
+             (wasm/if (wasm/= (_hb_run_kind pairs w r e) 1)
+               (wasm/do (wasm/set! dbm (wasm/bit-or dbm b))
+                        (wasm/set! dc (wasm/+ dc 1))
+                        (wasm/set! kvt (wasm/+ kvt (_hb_entry_len pairs (_hb_rec w (wasm/- e 1))))))
+               (wasm/do (wasm/set! nbm (wasm/bit-or nbm b))
+                        (wasm/set! cc (wasm/+ cc 1))))
+             (wasm/set! r e)
+             (wasm/br sl)))
+         (wasm/set! total (node_total_size cc dc kvt))
+         (wasm/set! class (node_class total))
+         (wasm/when (wasm/< class 0) (wasm/return -1))
+         (wasm/set! blk (alloc_node class total))
+         (wasm/when (wasm/< blk 0) (wasm/return blk))
+         (write_node_header blk dbm nbm kvt)
+         (wasm/set! kv (kv_start blk cc dc))
+         (wasm/set! r lo)
+         (wasm/block fd
+           (wasm/loop fl
+             (wasm/br-if fd (wasm/>=u r hi))
+             (wasm/set! e (_hb_run_end w r hi shift))
+             (wasm/set! k (_hb_run_kind pairs w r e))
+             (wasm/if (wasm/= k 1)
+               (wasm/do
+                 (wasm/memory-copy (read_key_hash_off blk cc di) (_hb_rec w (wasm/- e 1)) (wasm/global-get HASH_SIZE) :memory data)
+                 (wasm/set! kv (_hb_put_entry pairs kv (_hb_rec w (wasm/- e 1))))
+                 (wasm/set! di (wasm/+ di 1)))
+               (wasm/do
+                 (wasm/set! c (wasm/if (wasm/= k 2)
+                                (_hb_bucket pairs w r e)
+                                (_hb_node pairs w r e (wasm/+ shift (wasm/global-get SHIFT_STEP)))))
+                 (wasm/when (wasm/< c 0) (wasm/return c))
+                 (write_extcid_local (wasm/+ blk (wasm/+ (wasm/global-get NODE_CHILDREN_OFF)
+                                                         (wasm/* ci (wasm/global-get EXTCID_CORE))))
+                                     c)
+                 (wasm/set! ci (wasm/+ ci 1))))
+             (wasm/set! r e)
+             (wasm/br fl)))
+         (seal_block blk (node_payload_size cc dc kvt))
+         blk))
+     ;; _hb_count(pairs, w, n) → the distinct keys of the n sorted records (equal keys are adjacent): the root's count
+     (wasm/defn- _hb_count [pairs w n]
+       (wasm/let [i :- :i32 1
+               c :- :i32 1]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (wasm/zero? (_hb_same_key pairs (_hb_rec w (wasm/- i 1)) (_hb_rec w i)))
+               (wasm/set! c (wasm/+ c 1)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         c))
+     ;; _hb_chain(pairs, n) → the same map by the assoc chain (hm_assoc_off per pair from hm_create): the build's answer
+     ;; when its work block cannot be had
+     (wasm/defn- _hb_chain [pairs n]
+       (wasm/let [root :- :i32 (hm_create)
+               i :- :i32 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/br-if d (wasm/< root 0))
+             (wasm/set! root (hm_assoc_off root
+                                           (wasm/i32-load (wasm/+ pairs (wasm/shl i 3)) :memory data)
+                                           (wasm/i32-load (wasm/+ pairs (wasm/+ (wasm/shl i 3) 4)) :memory data)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         root))
+     (wasm/defn hm_build_entries [pairs n]
+       (wasm/let [size :- :i32 0
+               cls :- :i32 0
+               w :- :i32 0
+               i :- :i32 0
+               r :- :i32 0
+               s :- :i64 0N
+               node :- :i32 0
+               root :- :i32 0]
+         (wasm/when (wasm/<= n 0) (wasm/return (hm_create)))
+         ;; the work block: a bitmap class's block, else one class-15 block (alloc_node's protocol, any size its page holds)
+         (wasm/when (wasm/>u n 44739242) (wasm/return (_hb_chain pairs n)))   ;; 24 n past 2^30: no block, no overflow
+         (wasm/set! size (wasm/* n 24))
+         (wasm/set! cls (size_to_class size))
+         (wasm/set! w (wasm/if (wasm/>= cls 0)
+                        (alloc_block cls)
+                        (alloc_node (wasm/global-get OVERFLOW_CLASS) size)))
+         (wasm/when (wasm/< w 0) (wasm/return (_hb_chain pairs n)))
+         ;; each key hashed once: the record's index first (_hb_span reads it), then its hash
+         (wasm/block hd
+           (wasm/loop hl
+             (wasm/br-if hd (wasm/>=u i n))
+             (wasm/set! r (_hb_rec w i))
+             (wasm/i32-store (wasm/+ r 16) i :memory data)
+             (wasm/set! s (_hb_span pairs r))
+             (xxh3_128 (wasm/i32-wrap-i64 (wasm/shr-u s 32)) (wasm/i32-wrap-i64 s) r)
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br hl)))
+         (_hb_sort pairs w n)
+         (wasm/set! node (_hb_node pairs w 0 n 0))
+         (wasm/when (wasm/< node 0)
+           (wasm/drop (free_block_off w))
+           (wasm/return (_hb_chain pairs n)))
+         (wasm/set! root (alloc_block 7))   ;; class 7 = 576 B, hm_assoc's root
+         (wasm/when (wasm/< root 0)
+           (wasm/drop (free_block_off w))
+           (wasm/return root))
+         (init_map_root_block root)
+         (wasm/i32-store (wasm/+ root (wasm/global-get ROOT_COUNT_OFF)) (_hb_count pairs w n) :memory data)
+         (write_extcid_local (wasm/+ root (wasm/global-get ROOT_CHILD_OFF)) node)
+         (seal_block root (wasm/global-get ROOT_PAYLOAD_SIZE))
+         (wasm/drop (free_block_off w))
+         root))
    ])
 
 ;; ================================================================

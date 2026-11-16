@@ -1,6 +1,4 @@
-vs.core/prog-h-rf-reduce
-vs.core/prog-h-xf-transduce
-vs.core/rt-call1
-vs.core/rt-xf?
+vs.core/prog-h-transduce
+vs.core/rt-seqat
 vs.core/set-defer-seal!
 vs.macros/defn-core

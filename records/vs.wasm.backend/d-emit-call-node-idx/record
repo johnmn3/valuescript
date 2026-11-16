@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-node-idx
 source src/vs/wasm/backend.vs
 span sha256:9d6f40b4529845d9db065340981d2b373f4f1480adc2adfaa11d86ddebd4ba80 1894
-module fn fn.wasm sha256:b23386ac96b370f488de10d3e80e61ec5e6c4bafc0b13db9eb58685ed0eb5b81 8465 kind=1
+module fn fn.wasm sha256:91559965c855525253fc27e6b0f244fb1eb1ffd4823fe63bd5a8f4b89bdbc639 8465 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
 leaf fn 2 "call-arg"
@@ -53,4 +53,4 @@ inline vs.wasm.backend/elem-addr-form
 inline vs.wasm.backend/ld32
 inline vs.wasm.backend/slab-guard-form
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

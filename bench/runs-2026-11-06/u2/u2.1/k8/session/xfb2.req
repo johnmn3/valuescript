@@ -1,0 +1,10 @@
+(ns k8xfb2s)
+
+(defn lap3 [] (let [s (vs.core/rt-alloc-track-stop) v (loop [k 0 acc []] (if (< k 32) (recur (inc k) (conj acc (vs.core/rt-kstat-at s k))) acc))] (vs.core/rt-kstat-free s) (vs.core/rt-alloc-track-start) v))
+(str (count (lap3)))
+
+(defn v-loop-fnval [n] (let [f +] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (even? i) (f acc (inc i)) acc)) acc))))
+(defn lap-of [g] (let [a (lap3) t0 (System/nanoTime) r (g) t (- (System/nanoTime) t0) b (lap3)] [:c3 (nth b 3) (nth b 19) :c4 (nth b 4) :c5 (nth b 5) :ms (quot t 1000000) :r r]))
+(str (v-loop-fnval 10))
+
+(str "v-loop-fnval " (lap-of (fn [] (v-loop-fnval 1000000))))

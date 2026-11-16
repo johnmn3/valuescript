@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/prog-h-reduce-gen
+source src/vs/core.vs
+span sha256:09bd3c62f8f52282f39f662ab79130d9d87ac6f0c9379d274ff841c5693d0fa9 396
+module fn fn.wasm sha256:10a7ac2cd3432993ec8dc1a17949a1e3d717b7967630e6ef4ef539da5f38d2e5 3003 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/prog-h-reduce-range"
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/rt-call2"
+leaf fn 4 "vs.core/prog-h-reduced?"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/prog-h-reduce-window"
+leaf fn 7 "vs.core/prog--next"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/prog--first"
+inline vs.core/prog-h-reduce-count
+inline vs.core/prog-h-reduce-cycle
+inline vs.core/prog-h-reduce-iterate
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

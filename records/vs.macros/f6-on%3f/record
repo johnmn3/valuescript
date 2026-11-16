@@ -1,0 +1,15 @@
+vs-record 1
+name vs.macros/f6-on?
+source src/vs/macros.vs
+span sha256:933f8692846924119ffe8bac8b64928c968590e173a9d3ec63c69bed60488c99 175
+module fn fn.wasm sha256:f7bbe8dbf79721e421883ee5acb395b87d541719e8644070a36dd580b4a9e9c9 772 kind=1
+leaf fn 0 "vs.macros/f6-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F6"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

@@ -1,9 +1,11 @@
 vs-record 1
 name vs.core/prog-h-par-dispatch
 source src/vs/core.vs
-span sha256:2f67716921405022c117e4a417e58b633b7272578ebf1a86612119466baa95cf 2214
-module fn fn.wasm sha256:11d933d19c40c1cac6aee8ea173dde83e8d64a96183d30023bd45020a48bed8e 1343 kind=1
+span sha256:20a098e0653ddb5b2811857b1fc935f0eeb560e41747afcac9f511c64adf1f3f 3755
+module fn fn.wasm sha256:13008eb44c0253b1c87b3646e7ef2dc2a8912df7d8b169dd572486b242c0b523 1871 kind=1
 module clo-5416c60e283e3ffa clo-5416c60e283e3ffa.wasm sha256:239f5cd3fdaa9ab92b61112a1c34f89e333bd56ed07914611eb661a18fc497ec 353 kind=1 cid=clo-5416c60e283e3ffa capc=2 argc=0
+module clo-14150aa2a4bb8ca1 clo-14150aa2a4bb8ca1.wasm sha256:7298b74c437668a0e0f11a09935625f61d40ad196a2faea51026da022c940696 389 kind=1 cid=clo-14150aa2a4bb8ca1 capc=2 argc=0
+module clo-099c6e3cb2a8c1c7 clo-099c6e3cb2a8c1c7.wasm sha256:0d5f30590807cd7a1727cec5365e9129c9ba6df5c42b6e2e00a11ac6b09a64ae 459 kind=1 cid=clo-099c6e3cb2a8c1c7 capc=2 argc=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/prog--take--2"
 leaf fn 2 "vs.core/prog--vec--1"
@@ -16,8 +18,18 @@ leaf fn 8 "clo-5416c60e283e3ffa"
 leaf fn 9 "vs.core/prog-h-convey"
 leaf fn 10 "vs.core/prog-h-future-spawn"
 leaf fn 11 "vs.core/rt-vconj"
-leaf fn 12 "vs.core/prog-h-future-join"
-leaf fn 13 "vs.core/prog--drop--2"
-leaf fn 14 "vs.core/prog--into"
+leaf fn 12 "vs.core/rt-nil"
+leaf fn 13 "vs.core/prog--atom--1"
+leaf fn 14 "clo-14150aa2a4bb8ca1"
+leaf fn 15 "clo-099c6e3cb2a8c1c7"
+leaf fn 16 "try-runtime"
+leaf fn 17 "vs.core/rt-ident?"
+leaf fn 18 "vs.core/deref"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.core/prog--drop--2"
+leaf fn 21 "vs.core/prog--into"
+leaf clo-14150aa2a4bb8ca1 0 "vs.core/prog--nth--2"
+leaf clo-14150aa2a4bb8ca1 1 "vs.core/prog-h-future-join"
+leaf clo-099c6e3cb2a8c1c7 0 "vs.core/prog--reset!--2"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

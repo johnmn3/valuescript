@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# install-git-hooks — wire the fast vs/ gates as a git pre-commit hook: check-wasm-ratchet, check-intern-table and
-# check-js (each a few seconds, none compiles). For a checkout where vs/ is the repository root.
+# install-git-hooks — wire the fast vs/ gates as a git pre-commit hook: check-wasm-ratchet, check-intern-table,
+# check-member-arity and check-js (each a few seconds, none compiles). For a checkout where vs/ is the repository root.
 # Run once after a fresh clone. Idempotent.
 #
 # Nested in a larger repository there is one .git, and that repository's own scripts/install-git-hooks writes the
@@ -24,8 +24,9 @@ set -eu
 TOP="$(git rev-parse --show-toplevel)"
 "$TOP/scripts/check-wasm-ratchet" --installed-as-hook
 "$TOP/scripts/check-intern-table"
+"$TOP/scripts/check-member-arity"
 if [ -f "$TOP/scripts/check-js" ]; then "$TOP/scripts/check-js"; else echo "check-js skipped: not in this export"; fi
 EOF
 
 chmod +x "$HOOK"
-echo "installed pre-commit hook at $HOOK (check-wasm-ratchet, check-intern-table, check-js)"
+echo "installed pre-commit hook at $HOOK (check-wasm-ratchet, check-intern-table, check-member-arity, check-js)"

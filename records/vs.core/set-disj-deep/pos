@@ -5,7 +5,7 @@ vs-pos 1 relative
 449 2 2 7 2 26
 480 2 2 3 4 67
 485 2 4 42 4 53
-496 2 4 20 4 54 vs.core/set-disj-deep-one
+496 2 -1 5 -1 44 vs.core/set-disj-deep-one
 1219 2 4 5 4 66
 1221 2 4 58 4 65
 1255 2 4 5 4 66

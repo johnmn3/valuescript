@@ -1,0 +1,2 @@
+  WALLED(run: form 11 vs.core/strict-equal?) vs/par_dispatch_drain_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1

@@ -1,0 +1,8 @@
+=
+vs.core/line-view?
+vs.core/prog--partition-all--2
+vs.core/prog-h-fold-slices-of
+vs.core/prog-h-gen-kind
+vs.core/rt-nil
+vs.core/rt-vec?
+vs.macros/defn-core

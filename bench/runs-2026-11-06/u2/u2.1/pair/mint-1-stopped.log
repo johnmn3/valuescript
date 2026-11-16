@@ -1,0 +1,3 @@
+MINT-RECORDS: builder /home/user/atom.broker/vs/src/vs/kernel/wasm/valuescript.wasm sha256 3261508d8582… · 3 file(s) · jobs 4 · mode serial
+SERIAL src/vs/core.vs: rc 0 · wall 166.3s · E rows 1
+serial session failed for src/vs/core.vs

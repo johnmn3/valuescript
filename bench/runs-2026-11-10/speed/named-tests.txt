@@ -1,0 +1,42 @@
+RUN tests START HEAD 66c7760768f68 builder c0ed2a399106c023 load 1.26 2.12 1.99 (08:01:51 ET)
+TEST split_lines_contract_test: PASS    vs/split_lines_contract_test.vs  (92 passed, 0 failed) 
+TEST partition_all_window_test: PASS    vs/partition_all_window_test.vs  (45 passed, 0 failed) 
+TEST subs_call_route_test: PASS    vs/subs_call_route_test.vs  (51 passed, 0 failed) 
+TEST agg_stage_splice_test: PASS    vs/agg_stage_splice_test.vs  (119 passed, 0 failed) 
+TEST swap_non_atom_pin_test: PASS    vs/swap_non_atom_pin_test.vs  (11 passed, 0 failed) 
+TEST clojure_string_test: PASS    vs/clojure_string_test.vs  (39 passed, 0 failed) 
+TEST line_view_test: PASS    vs/line_view_test.vs  (78 passed, 0 failed) 
+TEST line_range_seq_test: PASS    vs/line_range_seq_test.vs  (253 passed, 0 failed) 
+TEST bytewin_test: PASS    vs/bytewin_test.vs  (92 passed, 0 failed) 
+TEST pkt_a1_values_test: FAIL    vs/pkt_a1_values_test.vs  (163 passed, 2 failed) 
+TEST numerics_strings_test: PASS    vs/numerics_strings_test.vs  (60 passed, 0 failed) 
+TEST pkt_a6a_string_test: PASS    vs/pkt_a6a_string_test.vs  (41 passed, 0 failed) 
+TEST core_fn_arity_test: FAIL    vs/core_fn_arity_test.vs  (56 passed, 3 failed) 
+TEST nth_errors_test: PASS    vs/nth_errors_test.vs  (93 passed, 0 failed) 
+TEST fold_fusion_test: PASS    vs/fold_fusion_test.vs  (163 passed, 0 failed) 
+TEST partition_all_slice_test: PASS    vs/partition_all_slice_test.vs  (56 passed, 0 failed) 
+TEST pmap_release_test: PASS    vs/pmap_release_test.vs  (28 passed, 0 failed) 
+TEST pscr_run_reuse_test: PASS    vs/pscr_run_reuse_test.vs  (20 passed, 0 failed) 
+TEST pscr_log_growth_test: PASS    vs/pscr_log_growth_test.vs  (4 passed, 0 failed) 
+TEST pscr_large_key_test: PASS    vs/pscr_large_key_test.vs  (10 passed, 0 failed) 
+TEST pscr_promote_pad_test: PASS    vs/pscr_promote_pad_test.vs  (19 passed, 0 failed) 
+TEST collate_a4a3dsl_test: PASS    vs/collate_a4a3dsl_test.vs  (52 passed, 0 failed) 
+TEST hi_repl_vocab_current_test: PASS    vs/hi_repl_vocab_current_test.vs  (3 passed, 0 failed) 
+RUN named tests: 2 red (08:13:44 ET)
+RUN REPL suite (session, output): PASS    output_test.vs  (121 passed, 0 failed) FAIL    session_test.vs  (177 passed, 4 failed) VS-TEST: files=2 pass=1 fail=1 walled=0  (08:16:36 ET)
+RUN run.py rows: (08:18:03 ET)
+[PASS] u22-lv-concurrent-nth (13.0s)
+    C18 4 workers nth one split-lines view concurrently; all reads identical? to main's: printed 'PASS' (rc=0, wall=0.7s); expected 'PASS'
+[PASS] d54-var-intern-race (15.0s)
+[PASS] f5-mesh-pscr-flat (21.2s)
+[PASS] l07-atom-swap-contention-converges (14.0s)
+[PASS] d56-unpinned-peek-race (23.3s)
+u22-lv-concurrent-nth                                   PASS      13.0
+d54-var-intern-race                                     PASS      15.0
+f5-mesh-pscr-flat                                       PASS      21.2
+l07-atom-swap-contention-converges                      PASS      14.0
+d56-unpinned-peek-race                                  PASS      23.3
+total 5 in 87s: PASS=5
+RUN tests DONE HEAD 66c7760768f68 builder c0ed2a399106c023 (08:18:03 ET)
+
+[exited with code 0]

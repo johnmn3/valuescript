@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/auto-walk-list
 source src/vs/macros.vs
-span sha256:8794db9b12f6c1e09ba422896d3d568f50b9a771d9ee51f6c306b16409843959 2067
-module fn fn.wasm sha256:6389a7811d864b77ae802df1d7997b346d5c9e5f9b21e0a435b4c9081fac191f 8847 kind=1
+span sha256:758eaea0cd3afa60877346609a2522a2c893ee9304a5970f8eca3d9eecb2a4a5 2072
+module fn fn.wasm sha256:d09e490495e2512f871ead2023b0d88df0d565c4965b09542ee106d23775dcbd 9397 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "quote"
@@ -10,17 +10,17 @@ leaf fn 3 "vs.macros/-strict-eq"
 leaf fn 4 "no-fuse"
 leaf fn 5 "syntax-quote"
 leaf fn 6 "->>"
-leaf fn 7 "vs.macros/auto-walk-form"
-leaf fn 8 "vs.macros/-auto-walk-range"
-leaf fn 9 "vs.macros/expand-auto-par-thread-last*"
-leaf fn 10 "->"
-leaf fn 11 "auto>"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "vs.kernel-collections/reader_accum_new"
-leaf fn 14 "vs.kernel-collections/reader_accum_push"
-leaf fn 15 "vs.form-runtime/isVector"
-leaf fn 16 "vs.form-runtime/isList"
-leaf fn 17 "vs.form-runtime/makeList"
+leaf fn 7 "auto>>"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.macros/auto-walk-form"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.macros/-auto-walk-range"
+leaf fn 13 "vs.form-runtime/isVector"
+leaf fn 14 "vs.form-runtime/isList"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "->"
+leaf fn 17 "auto>"
 leaf fn 18 "defn"
 leaf fn 19 "defn-"
 leaf fn 20 "vs.macros/auto-walk-defn"
@@ -46,4 +46,4 @@ inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

@@ -1,0 +1,6 @@
+r1 false true
+r2 false true false
+g9 false true
+f0 false
+r10 false
+top false false true

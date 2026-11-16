@@ -2,6 +2,8 @@
 <
 =
 vs.core/-atom?
+vs.core/line-view-vec
+vs.core/line-view?
 vs.core/prog-h-lzitems
 vs.core/rt-accvec
 vs.core/rt-items

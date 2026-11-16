@@ -1,6 +1,0 @@
-+
->=
-aget
-vs.core/cons-cell
-vs.core/vs-seq
-vs.macros/defn-core

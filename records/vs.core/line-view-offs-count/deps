@@ -1,0 +1,3 @@
+vs.core/rt-nil?
+vs.core/rt-vcount
+vs.macros/defn-core

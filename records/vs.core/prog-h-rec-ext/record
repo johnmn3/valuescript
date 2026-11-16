@@ -2,29 +2,26 @@ vs-record 1
 name vs.core/prog-h-rec-ext
 source src/vs/core.vs
 span sha256:de74d224dd9452b08b166aa8778c7a42fbf5fcc6aa6d9c841b4898087c1a4cb2 301
-module fn fn.wasm sha256:f70803bd252d511c46e5361bd55388a32ebc10f1da7f18d03aa0c1d4fc13d59f 3646 kind=1
+module fn fn.wasm sha256:0e34911ed27e05d1b9ce71400288db803de534de027a5adb8aff39fd989471b3 1548 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog--seq"
 leaf fn 2 "vs.core/prog--first"
 leaf fn 3 "vs.core/prog--next"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/vector-nth2"
-leaf fn 6 "js-array?"
-leaf fn 7 "vs.core/coll-nth-total"
-leaf fn 8 "vs.core/lazy-nth"
-leaf fn 9 "vs.core/rt-map?"
-leaf fn 10 "vs.core/rt-set?"
-leaf fn 11 "java.lang.ClassCastException"
-leaf fn 12 "class "
-leaf fn 13 "vs.core/prog-h-class-name"
-leaf fn 14 "vs.core/rt-scat"
-leaf fn 15 " cannot be cast to class clojure.lang.Associative"
-leaf fn 16 "vs.core/prog-h-throwable"
-leaf fn 17 "throw-error"
-leaf fn 18 "vs.core/rt-passoc"
-leaf fn 19 "identity"
-leaf fn 20 "vs.core/prog--with-meta--2"
-inline vs.core/-c2-nth2
+leaf fn 4 "vs.core/-c2-nth2"
+leaf fn 5 "vs.core/line-view?"
+leaf fn 6 "vs.core/line-view-vec"
+leaf fn 7 "vs.core/rt-passoc"
+leaf fn 8 "vs.core/rt-map?"
+leaf fn 9 "vs.core/rt-set?"
+leaf fn 10 "java.lang.ClassCastException"
+leaf fn 11 "class "
+leaf fn 12 "vs.core/prog-h-class-name"
+leaf fn 13 "vs.core/rt-scat"
+leaf fn 14 " cannot be cast to class clojure.lang.Associative"
+leaf fn 15 "vs.core/prog-h-throwable"
+leaf fn 16 "throw-error"
+leaf fn 17 "identity"
+leaf fn 18 "vs.core/prog--with-meta--2"
 inline vs.core/prog--assoc--3
-layout value collection
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+layout value
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

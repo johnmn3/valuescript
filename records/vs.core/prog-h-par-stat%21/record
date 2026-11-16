@@ -3,7 +3,7 @@ name vs.core/prog-h-par-stat!
 source src/vs/core.vs
 span sha256:85f1a70c003140e4414af219e5a85afdc10cadf8039391a07c77b2e1db9f313c 128
 module fn fn.wasm sha256:87dc5bd548352920caa467c0e6c25476df010f5d71d9265a5db04976d4dc943e 730 kind=1
-module clo-20f0692088c3e679 clo-20f0692088c3e679.wasm sha256:074e12cee6433decd9e0a7680c79503114850570b968c6110286056b4f2ef683 941 kind=1 cid=clo-20f0692088c3e679 capc=1 argc=1
+module clo-20f0692088c3e679 clo-20f0692088c3e679.wasm sha256:16b7c7870677b9aa9f001edb4cd5ebeece87454d6c283156595881ac04c32fe7 1143 kind=1 cid=clo-20f0692088c3e679 capc=1 argc=1
 leaf fn 0 " vs-par-stats"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,17 +14,19 @@ leaf fn 6 "vs.core/rt-var-put-absent!"
 leaf fn 7 "clo-20f0692088c3e679"
 leaf fn 8 "vs.core/prog-h-place-swap!"
 leaf clo-20f0692088c3e679 0 "vs.core/prog--nth--2"
-leaf clo-20f0692088c3e679 1 "vs.core/rt-map?"
-leaf clo-20f0692088c3e679 2 "vs.core/rt-set?"
-leaf clo-20f0692088c3e679 3 "java.lang.ClassCastException"
-leaf clo-20f0692088c3e679 4 "class "
-leaf clo-20f0692088c3e679 5 "vs.core/prog-h-class-name"
-leaf clo-20f0692088c3e679 6 "vs.core/rt-scat"
-leaf clo-20f0692088c3e679 7 " cannot be cast to class clojure.lang.Associative"
-leaf clo-20f0692088c3e679 8 "vs.core/prog-h-throwable"
-leaf clo-20f0692088c3e679 9 "throw-error"
-leaf clo-20f0692088c3e679 10 "vs.core/rt-passoc"
+leaf clo-20f0692088c3e679 1 "vs.core/line-view?"
+leaf clo-20f0692088c3e679 2 "vs.core/line-view-vec"
+leaf clo-20f0692088c3e679 3 "vs.core/rt-passoc"
+leaf clo-20f0692088c3e679 4 "vs.core/rt-map?"
+leaf clo-20f0692088c3e679 5 "vs.core/rt-set?"
+leaf clo-20f0692088c3e679 6 "java.lang.ClassCastException"
+leaf clo-20f0692088c3e679 7 "class "
+leaf clo-20f0692088c3e679 8 "vs.core/prog-h-class-name"
+leaf clo-20f0692088c3e679 9 "vs.core/rt-scat"
+leaf clo-20f0692088c3e679 10 " cannot be cast to class clojure.lang.Associative"
+leaf clo-20f0692088c3e679 11 "vs.core/prog-h-throwable"
+leaf clo-20f0692088c3e679 12 "throw-error"
 inline vs.core/prog--assoc--3
 inline vs.core/prog-h-par-place
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

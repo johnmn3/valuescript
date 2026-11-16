@@ -1,8 +1,8 @@
+js/kr.runtime_deref
 mmap/reserve!
 vs.core/prog-h-place
 vs.core/prog-h-place-swap!
 vs.core/prog-h-throwable
-vs.core/rt-atom-peek
 vs.core/rt-nil
 vs.core/rt-nil?
 vs.macros/defn-core

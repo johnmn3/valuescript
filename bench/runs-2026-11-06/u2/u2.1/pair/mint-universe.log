@@ -1,0 +1,44 @@
+MINT-RECORDS: builder /home/user/atom.broker/vs/src/vs/kernel/wasm/valuescript.wasm sha256 61a516abcfb7… · 13 file(s) · jobs 4 · mode serial
+SERIAL src/vs/analyzer.vs: rc 0 · wall 116.6s · E rows 0
+SERIAL src/vs/analyzer_scope.vs: rc 0 · wall 13.4s · E rows 0
+SERIAL src/vs/compiler_utils.vs: rc 0 · wall 1.3s · E rows 0
+SERIAL src/vs/core.vs: rc 0 · wall 169.5s · E rows 0
+SERIAL src/vs/ir.vs: rc 0 · wall 14.2s · E rows 0
+SERIAL src/vs/jit/runtime_abi.vs: rc 0 · wall 10.1s · E rows 0
+SERIAL src/vs/jit/wasm_builder.vs: rc 0 · wall 8.1s · E rows 0
+SERIAL src/vs/jit/wasm_numtype.vs: rc 0 · wall 3.9s · E rows 0
+SERIAL src/vs/jit_wasm.vs: rc 0 · wall 132.1s · E rows 0
+SERIAL src/vs/macros.vs: rc 0 · wall 119.1s · E rows 0
+SERIAL src/vs/reader.vs: rc 0 · wall 12.1s · E rows 0
+SERIAL src/vs/wasm/backend.vs: rc 0 · wall 52.2s · E rows 0
+SERIAL src/vs/wasm/encode.vs: rc 0 · wall 28.1s · E rows 0
+RECORDS-WRITE: units 122 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/reader.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 103 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/ir.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 164 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/analyzer_scope.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 400 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/macros.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 809 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/analyzer.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 2526 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/core.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 49 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/jit/wasm_numtype.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 134 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/jit/wasm_builder.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 1106 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/jit_wasm.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 176 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/jit/runtime_abi.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 32 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/compiler_utils.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 247 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/wasm/backend.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 158 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/wasm/encode.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-STAMPS: 27177 stamps over 9344 definitions
+RECORDS-CHECK-KERNEL: 3318 kernel-port records · layout kernel · minter 3261508d85821993 3260 e91d30315ce9f4b9 58
+RECORDS-CHECK: definitions 9344 · stale 0 · doubled 0 · layout value 4350 collection 87 none 1676 · untagged 0 · unpriced 0 · minter ca2aa188bc68f25a 6026 (shown equivalent per file: 0ce8bb996ea7e2dc 2ca3f37beffe6dbc 3261508d85821993 3593378239516c4f 4ad65be39530a754 690665cd560eb724 6dfaae213161917f 7ef0932c706badf9 b0bb278c7f0c6ec0 c3b47e11c89b6c6a e91d30315ce9f4b9 ee761ffad561d490)
+MINT-RECORDS-SERIAL: wall 712.3s · tree at /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/rec-u · session wall-sum 680.8s

@@ -43,6 +43,16 @@
         (swap! namespaces assoc nm c)
         ;; the analyzer's registry of namespaces (UP1 C2): a later `:refer :all` / `use` of nm refers its defs
         (vs.analyzer-scope/nsc-register! c)
+        ;; ONE REGISTRY (vs-cohost unit 1): the program's namespace table knows the session's namespace from its
+        ;; first use, so the program's find-ns / the-ns / ns-resolve / ns-interns answer for it (MEASURED before:
+        ;; `(ns-resolve 'cohost.core 'y)` after `(eval '(in-ns 'cohost.core))` threw "No namespace: cohost.core")
+        ;; — and, the other way, a namespace the program already interned (a compiled library's) gives the context
+        ;; every name of its table, not only the def / defn heads the launcher listed: a defrecord's ->Rec / map->Rec,
+        ;; a runtime intern (MEASURED before: `cohost.adapter/->SB` resolved program-side and the session's analyzer
+        ;; refused it, "Unable to resolve symbol")
+        (if (vs.core/prog-h-ns-known? nm)
+          (doseq [k (keys (ns-interns (symbol nm)))] (vs.analyzer-scope/nsc-add-def! c (str k)))
+          (vs.core/prog-h-ns-create! nm))
         c)))
 
 (def default-output-limit
@@ -296,8 +306,11 @@
 (defn- r-refer [ns-sym & filters]
   (let [nm (str ns-sym)
         fs (apply hash-map filters)
-        pubs (publics-of nm)]
-    (when-not (or (contains? @loaded nm) (contains? @namespaces nm) (seq pubs))
+        pubs (publics-of nm)
+        ;; the core's publics are its roster, which no key of globals / program-vars / vocab spells with its namespace: a
+        ;; name referred from vs.core / clojure.core resolves at use (the analyzer's core arm), so the check is skipped
+        core? (or (= nm "vs.core") (= nm "clojure.core"))]
+    (when-not (or (contains? @loaded nm) (contains? @namespaces nm) (seq pubs) core?)
       (throw (vs.core/prog-h-throwable "java.lang.Exception" (str "No namespace: " nm))))
     (let [nsc (nsc-for (ev/current-ns))
           rename (or (:rename fs) {})
@@ -306,7 +319,7 @@
       (doseq [x to-do]
         (let [s (str x)]
           (when-not (contains? exclude s)
-            (when-not (contains? pubs s)
+            (when-not (or core? (contains? pubs s))
               (throw (vs.core/prog-h-throwable "java.lang.IllegalAccessError" (str s " does not exist"))))
             (vs.analyzer-scope/nsc-add-refer! nsc (str (get rename (symbol s) s)) (str nm "/" s)))))
       nil)))
@@ -389,6 +402,10 @@
    "println" r-println "print" r-print "prn" r-prn "pr" r-pr "newline" r-newline
    "pr-str" r-pr-str "prn-str" r-prn-str "print-str" r-print-str "println-str" r-println-str
    "read-string" r-read-string "require" r-require "in-ns" r-in-ns "load-file" r-load-file
+   ;; ONE REGISTRY (vs-cohost unit 1): the program's own namespace reads and interns, now that the session's namespaces
+   ;; and defs are in the program's table — names repl/gen-vocab.py leaves out as "the REPL provides its own"
+   "find-ns" (fn [a] (find-ns a)) "intern" (fn ([a b] (intern a b)) ([a b c] (intern a b c)))
+   "ns-publics" (fn [a] (ns-publics a)) "all-ns" (fn [] (all-ns))
    "refer" r-refer "use" r-use "alias" r-alias "clojure.core/refer" r-refer "clojure.core/use" r-use
    "clojure.core/alias" r-alias
    ;; `binding`'s expansion (vs.repl.eval: per-evaluation frames; OUTPUT-CONTROL.md §7)
@@ -403,10 +420,12 @@
    ;; a var (vs.repl.eval var-mark): @#'x and (var-get #'x) read it, var? knows it
    "deref" (fn ([x] (if (ev/var-mark? x) (ev/resolve-var (ev/var-mark-name x)) (deref x)))
                ([x ms v] (deref x ms v)))
-   "var-get" (fn [x] (ev/resolve-var (ev/var-mark-name x)))
-   "var?" (fn [x] (ev/var-mark? x))
+   ;; ONE REGISTRY (vs-cohost unit 1): `(var x)` of a def the program's table holds is the program's Var
+   ;; (vs.repl.eval program-var) — every var verb below takes a mark as the REPL's, anything else as the runtime's
+   "var-get" (fn [x] (if (ev/var-mark? x) (ev/resolve-var (ev/var-mark-name x)) (var-get x)))
+   "var?" (fn [x] (if (ev/var-mark? x) true (var? x)))
    ;; `(set! v x)` of a var is (var-set (var v) x) (analyzer.vs, UP1 A5): a setting's set!, else the session's value
-   "var-set" (fn [v x] (ev/set-var-mark! v x))
+   "var-set" (fn [v x] (if (ev/var-mark? v) (ev/set-var-mark! v x) (var-set v x)))
    ;; a var's metadata, root and bindings (UP1 A5 — vs.repl.eval var-mark-meta …): the REPL's own over its vars, the
    ;; runtime's over anything else
    "meta" (fn [x] (if (ev/var-mark? x) (ev/var-mark-meta x) (meta x)))
@@ -415,10 +434,19 @@
                    (if (ev/var-mark? r)
                      (ev/reset-var-mark-meta! r (ev/invoke f (vec (cons (ev/var-mark-meta r) args))))
                      (reset-meta! r (ev/invoke f (vec (cons (meta r) args))))))
-   "bound?" (fn [& vs] (loop [xs vs] (cond (empty? xs) true (ev/var-mark-bound? (first xs)) (recur (rest xs)) :else false)))
+   "bound?" (fn [& vs] (loop [xs vs] (cond (empty? xs) true
+                                           (if (ev/var-mark? (first xs)) (ev/var-mark-bound? (first xs)) (bound? (first xs)))
+                                           (recur (rest xs))
+                                           :else false)))
    "thread-bound?" (fn [& vs] (loop [xs vs]
-                                (cond (empty? xs) true (ev/var-mark-thread-bound? (first xs)) (recur (rest xs)) :else false)))
-   "alter-var-root" (fn [v f & args] (ev/set-var-mark-root! v (ev/invoke f (vec (cons (ev/var-mark-root v) args)))))
+                                (cond (empty? xs) true
+                                      (if (ev/var-mark? (first xs)) (ev/var-mark-thread-bound? (first xs)) (thread-bound? (first xs)))
+                                      (recur (rest xs))
+                                      :else false)))
+   "alter-var-root" (fn [v f & args]
+                      (if (ev/var-mark? v)
+                        (ev/set-var-mark-root! v (ev/invoke f (vec (cons (ev/var-mark-root v) args))))
+                        (alter-var-root v (fn [r] (ev/invoke f (vec (cons r args)))))))
    "with-redefs-fn" (fn [m f] (ev/with-redefs-var-marks m f))
    "get-thread-bindings" (fn [] (ev/var-mark-bindings))
    "with-bindings*" (fn [m f & args] (ev/push-bindings! m) (try (ev/invoke f (vec args)) (finally (ev/pop-bindings!))))
@@ -507,6 +535,27 @@
 
 ;; ── evaluating ──────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn- unported-what
+  "the form name in the analyzer's not-handled refusal, else nil. Two wordings: analyzer.vs vs-unported-throw's
+   `vs-analyze: unsupported form <name> (the analyzer has no rule for this form yet)` and the older `vs-analyze: unported
+   form <name>`. MEASURED (D72, pair c0ed2a39 and 756da5f9): reading only the older wording, `(let [a])` printed the raw
+   refusal, `Syntax error compiling: vs-analyze: unsupported form let (the analyzer has no rule for this form yet)`."
+  [s]
+  (when (string? s)
+    (let [p "vs-analyze: unsupported form " sfx " (the analyzer has no rule for this form yet)" p0 "vs-analyze: unported form "
+          w (cond (and (str/starts-with? s p) (str/ends-with? s sfx)) (subs s (count p) (- (count s) (count sfx)))
+                  (str/starts-with? s p0) (subs s (count p0))
+                  :else nil)]
+      (when (and (string? w) (seq w) (not (str/includes? w " "))) w))))
+
+(defn- refusal-text
+  "a refusal of the form named `what`: a special form's own head is malformed input; any other head is a symbol the
+   analyzer could not resolve"
+  [what]
+  (if (contains? #{"let" "fn" "if" "def" "loop" "do" "quote" "try" "letfn" "recur" "throw" "var" "set!" "new"} what)
+    (str "Syntax error compiling: malformed " what " form")
+    (str "Syntax error compiling: Unable to resolve symbol: " what " in this context")))
+
 (defn- err-text
   "the printed form of a caught failure: a trip (a name) or a thrown value"
   [stage r]
@@ -514,14 +563,13 @@
         frames (ev/frames)
         tr (if (seq frames) (apply str (map (fn [f] (str "\n    at " f)) frames)) "")]
     (if (vs.core/rt-trip? r)
-      (let [v (str v) p "vs-analyze: unported form "]
-        (if (and (= stage :analyze) (str/starts-with? v p) (not (str/includes? (subs v (count p)) " ")))
-          (let [what (subs v (count p))]
-            (if (contains? #{"let" "fn" "if" "def" "loop" "do" "quote" "try" "letfn" "recur" "throw" "var" "set!" "new"} what)
-              (str "Syntax error compiling: malformed " what " form")
-              (str "Syntax error compiling: Unable to resolve symbol: " what " in this context")))
+      (let [v (str v) what (when (= stage :analyze) (unported-what v))]
+        (if what
+          (refusal-text what)
           (str (if (= stage :analyze) "Syntax error compiling: " "Execution error: ") v tr)))
-      (let [msg (ex-message v) data (ex-data v)]
+      (let [msg (ex-message v) data (ex-data v) what (when (= stage :analyze) (unported-what msg))]
+        (if what
+          (refusal-text what)
         (str (if (= stage :analyze) "Syntax error compiling: " "Execution error: ")
              (if (string? msg) msg (printed v))
              ;; ex-data through the bounded printer: `(ex-info "x" {:s (range)})` must not hang the error path. The
@@ -534,7 +582,7 @@
                       (not (and (= stage :analyze) (= data {:type :reader-exception}))))
                (str "\n" (printed data))
                "")
-             tr)))))
+             tr))))))
 
 (defn- caught? [r] (or (vs.core/rt-thrown? r) (vs.core/rt-trip? r)))
 
@@ -557,6 +605,7 @@
     (doseq [o (concat (ev/all-own-names) (get @pending-defs nm) had)] (vs.analyzer-scope/nsc-add-def! c o))
     (swap! namespaces assoc nm c)
     (vs.analyzer-scope/nsc-register! c)
+    (vs.core/prog-h-ns-create! nm)          ;; ONE REGISTRY (vs-cohost unit 1): see nsc-for
     (swap! ev/ctx assoc :ns nm)
     ;; the namespace is loaded now — Clojure's `ns` adds it to *loaded-libs* — so a later `(require 'nm)` finds it
     ;; instead of searching the classpath (UP1 C2: `(load-string "(ns a) (def x 5) (ns b (:require [a])) a/x")`
@@ -680,14 +729,22 @@
    of its elements' forms, nil, a boolean, a number, a string, a keyword, a symbol or a char its printed text, any
    other value — a fn, an atom, a regex, a record, a sorted collection … — a constant (const-ref), the value itself"
   [x]
-  (cond
-    (or (nil? x) (true? x) (false? x) (number? x) (string? x) (keyword? x) (symbol? x) (char? x)) (pr-str x)
-    (seq? x) (str "(" (forms-text x) ")")
-    (vector? x) (str "[" (forms-text x) "]")
-    (and (map? x) (not (typed-map? x)) (not (sorted? x)))
-    (str "{" (str/join " " (map (fn [e] (str (form-text (key e)) " " (form-text (val e)))) x)) "}")
-    (and (set? x) (not (sorted? x))) (str "#{" (forms-text x) "}")
-    :else (const-ref x)))
+  (let [t (cond
+            (or (nil? x) (true? x) (false? x) (number? x) (string? x) (keyword? x) (symbol? x) (char? x)) (pr-str x)
+            (seq? x) (str "(" (forms-text x) ")")
+            (vector? x) (str "[" (forms-text x) "]")
+            (and (map? x) (not (typed-map? x)) (not (sorted? x)))
+            (str "{" (str/join " " (map (fn [e] (str (form-text (key e)) " " (form-text (val e)))) x)) "}")
+            (and (set? x) (not (sorted? x))) (str "#{" (forms-text x) "}")
+            :else nil)]
+    (if (nil? t)
+      (const-ref x)
+      ;; a symbol's or collection's metadata rides as reader metadata, so the reader hands the compiler x as it was
+      ;; (Clojure's eval keeps it: the form is data to the end). MEASURED before (vs-cohost, 2026-11-07): the codemod
+      ;; marks a host alias `^{:cohost/host true} clojure.core/nth`; stripped here, the macro output's second pass
+      ;; restocked it to cohost.core/nth — the stock nth calling itself until the stack was gone
+      (let [m (if (or (symbol? x) (seq? x) (vector? x) (map? x) (set? x)) (meta x) nil)]
+        (if (and m (not (empty? m))) (str "^" (form-text m) " " t) t)))))
 
 (defn- compiler-exception
   "Clojure's CompilerException for an analysis failure: the REPL's text its message, the failure itself (that text

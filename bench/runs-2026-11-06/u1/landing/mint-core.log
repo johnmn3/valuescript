@@ -1,0 +1,114 @@
+MINT-RECORDS: builder /home/user/wt-1brc/vs/src/vs/kernel/wasm/valuescript.wasm sha256 6dfaae213161… · 1 file(s) · jobs 4 · mode serial
+SERIAL src/vs/core.vs: rc 0 · wall 186.3s · E rows 0
+RECORDS-WRITE: units 2598 · records changed 73 · diverged 0
+RECORDS-CHANGED vs.core/vs-first
+RECORDS-CHANGED vs.core/prog-h-pred-seq?
+RECORDS-CHANGED vs.core/prog--seq?--1
+RECORDS-CHANGED vs.core/prog--sequential?--1
+RECORDS-CHANGED vs.core/prog--coll?--1
+RECORDS-CHANGED vs.core/prog--seqable?--1
+RECORDS-CHANGED vs.core/prog-h-lzitems
+RECORDS-CHANGED vs.core/prog-h-lzstep
+RECORDS-CHANGED vs.core/prog-h-lzhofstep
+RECORDS-CHANGED vs.core/prog-h-pmap-count
+RECORDS-CHANGED vs.core/prog-h-pmap-chunks
+RECORDS-CHANGED vs.core/prog-h-pmap-run
+RECORDS-CHANGED vs.core/prog-h-lzpmap-fill
+RECORDS-CHANGED vs.core/prog--thread-pmap--2
+RECORDS-CHANGED vs.core/prog--reduce--3
+RECORDS-CHANGED vs.core/prog--reduce--2
+RECORDS-CHANGED vs.core/prog-h-coll-empty
+RECORDS-CHANGED vs.core/prog--sequence--1
+RECORDS-CHANGED vs.core/prog-h-lzpvcells
+RECORDS-CHANGED vs.core/prog-h-lzpartvec
+RECORDS-CHANGED vs.core/prog--vec--1
+RECORDS-CHANGED vs.core/prog-h-meta-side?
+RECORDS-CHANGED vs.core/prog--with-meta--2
+RECORDS-CHANGED vs.core/prog--meta--1
+RECORDS-CHANGED vs.core/prog--vary-meta--2
+RECORDS-CHANGED vs.core/prog--vary-meta--3
+RECORDS-CHANGED vs.core/prog--vary-meta--4
+RECORDS-CHANGED vs.core/prog--vary-meta--5
+RECORDS-CHANGED vs.core/prog--vary-meta--6
+RECORDS-CHANGED vs.core/prog--ns-publics--1
+RECORDS-CHANGED vs.core/prog-h-intern
+RECORDS-CHANGED vs.core/char-count
+RECORDS-CHANGED vs.core/prog-h-proto-key
+RECORDS-CHANGED vs.core/prog-h-pm-type-key
+RECORDS-CHANGED vs.core/prog-h-cpr-coll?
+RECORDS-CHANGED vs.core/prog-h-cpr-meta
+RECORDS-CHANGED vs.core/prog--shuffle--1
+RECORDS-CHANGED vs.core/prog--set--1
+RECORDS-CHANGED vs.core/prog--vary-meta--&
+RECORDS-CHANGED vs.core/prog-h-fmt-hashcode
+RECORDS-CHANGED vs.core/prog-h-class-name
+RECORDS-CHANGED vs.core/prog--clojure-set--project
+RECORDS-CHANGED vs.core/prog--clojure-set--rename
+RECORDS-CHANGED vs.core/prog-h-walk-node
+RECORDS-CHANGED vs.core/prog-h-walk-kids
+RECORDS-CHANGED vs.core/prog-h-edn-meta
+RECORDS-CHANGED vs.core/prog--test--1
+RECORDS-CHANGED vs.core/prog-h-keep-meta
+RECORDS-CHANGED vs.core/prog-h-struct-print
+RECORDS-CHANGED vs.core/prog-h-struct-install!
+RECORDS-CHANGED vs.core/line-range-qname
+RECORDS-CHANGED vs.core/line-range-shape
+RECORDS-CHANGED vs.core/line-range?
+RECORDS-CHANGED vs.core/line-range
+RECORDS-CHANGED vs.core/line-range-leaf?
+RECORDS-CHANGED vs.core/rt-text-bytes
+RECORDS-CHANGED vs.core/line-range-lim
+RECORDS-CHANGED vs.core/line-range-of
+RECORDS-CHANGED vs.core/bw-view
+RECORDS-CHANGED vs.core/line-range-eol
+RECORDS-CHANGED vs.core/line-range-line
+RECORDS-CHANGED vs.core/line-range-reduce
+RECORDS-CHANGED vs.core/line-range-lines
+RECORDS-CHANGED vs.core/line-range-count
+RECORDS-CHANGED vs.core/line-range-first
+RECORDS-CHANGED vs.core/rt-indexed?
+RECORDS-CHANGED vs.core/prog-h-ds-pmap
+RECORDS-CHANGED vs.core/prog-h-repl-doc
+RECORDS-CHANGED vs.core/prog-h-rd-keep-meta
+RECORDS-CHANGED vs.core/prog-h-sq0
+RECORDS-CHANGED vs.core/prog-h-sq
+RECORDS-CHANGED vs.core/prog--count--1
+RECORDS-CHANGED vs.core/par-xf-apply
+RECORDS-SKIPPED src/vs/core.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-STAMPS: 26666 stamps over 9275 definitions
+RECORDS-STALE vs.analyzer/auto-walk-analyze: its span matches no form of the current source
+RECORDS-STALE vs.analyzer/auto-walk-eligible?: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-call-mt-num: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-demote-type: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-emit-call-cmp: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-emit-fold-step: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-emit-loop-at: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-emit-mmap-store: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-emit-rung: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-emit-rung-call: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-emit-rung-int: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-emit-rung-step: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-emit-rung-test: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-guard-install: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-guard-try: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-hold-scalar-node?: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-rung-call-mt: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-rung-if-mt: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-rung-mt-static: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-rung-num-op?: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-rung-opname: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-rung-test?: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/w5-sc-pure?: its span matches no form of the current source
+RECORDS-STALE vs.jit-wasm/wuni-param-env: its span matches no form of the current source
+RECORDS-STALE vs.wasm.backend/d-emit-call-cmp: its span matches no form of the current source
+RECORDS-STALE vs.wasm.backend/d-emit-loop-at: its span matches no form of the current source
+RECORDS-STALE vs.wasm.backend/d-emit-rung: its span matches no form of the current source
+RECORDS-STALE vs.wasm.backend/d-mmap-store: its span matches no form of the current source
+RECORDS-STALE vs.wasm.backend/d-rung-call: its span matches no form of the current source
+RECORDS-STALE vs.wasm.backend/d-rung-fold: its span matches no form of the current source
+RECORDS-STALE vs.wasm.backend/d-rung-int: its span matches no form of the current source
+RECORDS-STALE vs.wasm.backend/d-rung-step: its span matches no form of the current source
+RECORDS-STALE vs.wasm.backend/d-rung-test: its span matches no form of the current source
+RECORDS-CHECK-KERNEL: 3306 kernel-port records · layout kernel · minter 7ef0932c706badf9 3248 e91d30315ce9f4b9 58
+RECORDS-CHECK: definitions 9275 · stale 33 · doubled 0 · layout value 4348 collection 97 none 1621 · untagged 0 · unpriced 0 · minter ca2aa188bc68f25a 5969 (shown equivalent per file: 0ce8bb996ea7e2dc 2ca3f37beffe6dbc 3593378239516c4f 4ad65be39530a754 690665cd560eb724 6dfaae213161917f 7ef0932c706badf9 c3b47e11c89b6c6a e91d30315ce9f4b9 ee761ffad561d490)
+serial tree check failed

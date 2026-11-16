@@ -143,6 +143,27 @@ temporary's block, a worklist chunk kept aside) is allowed when it
 
 Anything that needs the tally, the epoch, or a free list to know about it is an arena and is not built.
 
+**The rule-12 reading for a compiler-made stats table: the persistent scratch (U2.2, 2026-11-07; U2.2-CHANGES
+§1e's ledger line, brief §2.6 — "it is not left implicit").** The F5 aggregation table lives in rule 12's
+per-thread scratch, and its shape is Q1's (fastpath RULINGS-2026-11-05, operator, verbatim):
+
+> "I'm thinking we can have "persistent scratches," where the object we're creating outside of eve memory is being
+> made in a shape that, should it end up in eve memory, copied in, it's already in the shame it needs to be to quickly
+> be allocated and zipped into place.
+>
+> So, if we need some append log that is multi-thread safe, that could be a certain kind of deftype of a very efficient
+> kind, but object it produces doesn't have to be allocated from the main allocator. It could be from an allocator that
+> makes throwaway memory. But we'd have to be extra careful to make those threadsafe. But the point is that it should be
+> making memory that, if not thrown away, is already in the eve shape."
+
+So the scratch is throwaway memory from a separate allocator, laid out exactly as eve blocks: outside the tally's
+and the main allocator's lifetime rules while it is scratch — clauses (a)–(d) above hold of it unchanged — and, if
+it escapes, copied in ("allocated and zipped into place") with no reshaping. What crosses out of it is narrow:
+**the only word that leaves a `vs.ThreadUnsafePscr/*` row is a boxed-Long handle.** The handle is an ordinary
+counted reference — the box is what the tally counts — and a Long is a scalar to the tally: the tally reads no
+scalar's contents and holds no opinion about the number inside the box. No scratch address itself ever becomes a
+value word (the scratch backstop traps one that reaches a counted store).
+
 ## THE TALLY — the one sanctioned count (ruled 2026-10-20)
 
 The operator ruled `reclaim/atom-domains.md` §4.1 on 2026-10-20: "you have to tally it". Inside the runtime domain

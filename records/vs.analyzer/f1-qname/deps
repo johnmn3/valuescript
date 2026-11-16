@@ -1,0 +1,11 @@
+=
+nil?
+reader-symbol-name
+reader-symbol-ns
+str
+vs.analyzer-scope/nsc-core-referred?
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/nsc-name
+vs.analyzer-scope/nsc-resolve-alias
+vs.analyzer-scope/nsc-resolve-refer
+vs.macros/defn-core

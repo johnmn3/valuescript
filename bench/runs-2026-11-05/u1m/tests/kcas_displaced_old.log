@@ -1,0 +1,2 @@
+  WALLED(run: form 45 throw {:vs-type "java.lang.IllegalStateException", :message "page 0200000000000000077aba8205d39d90 is not resident and no tier serves it"}) vs/kcas_displaced_old_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1

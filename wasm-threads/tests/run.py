@@ -436,8 +436,36 @@ L05_ROWS = [
     # Unfixed: RUN-TRIP ClassCastException (Object read as Number) ~2/14 runs.
     ("fix-boxcache-publication-stress", "C17", "boxcache_race_stress", 4, r"stress=\s*(.*)$", "PASS 3954626416",
      "4 workers race first-use boxing/interning on the shared box caches; checksums = serial golden", "pass", ()),
+    # c-speed U2.2 LV (L-CORE pair 1): four workers nth ONE split-lines view concurrently,
+    # each over its own band; the view's cache entry is claimed/published by CAS in core.vs,
+    # so every worker must read the ONE cached string per line, identical? to main's reads.
+    # Marked for the pair/mesh run: needs the pair-1 builder (L-CORE core.vs; seq answers
+    # ride L-SEQPORT's seqkind 5) -- a serial vs test cannot carry this row.
+    ("u22-lv-concurrent-nth", "C18", "u22_lv_concurrent_nth", 4, r"lv=\s*(\S+)", "PASS",
+     "4 workers nth one split-lines view concurrently; all reads identical? to main's", "pass", ()),
+    # D54 (2026-11-10): concurrent var CREATION with heap values. vars.vs vr_intern's lost registry CAS released the
+    # value once more than it held it, so a loser's value was installed under-counted and freed under its Var. MEASURED
+    # on pair ef1da003 before the fix: 3/3 runs bad (a ClassCastException; 2,263 and 2,252 of 2,400); with the release
+    # removed (the compiled module patched), 3/3 `vals-ok= 2400 missing= 0`, tally unheld 0.
+    ("d54-var-intern-race", "C13", "var_intern_race", 4, r"vals-ok=\s*(.*)$", "2400 missing= 0",
+     "4 workers intern 600 vars each holding fresh strings while the others do; after a churn every value reads back", "pass", ()),
 ]
 for _name, _c, _prog, _w, _pat, _exp, _what, _expect, _needs in L05_ROWS:
+    test(_name, "C", _expect)(want_line(_prog, _w, _pat, _exp, f"{_c} {_what}", needs=_needs))
+
+
+# U2.2 F5-MESH (L-PSCR, the wave-3 mesh leg; u2.2-plan PLAN.md SS1 L-PSCR +
+# cspeed PLAN.md SS2.D): tables under the mesh. The program opens a
+# vs.ThreadUnsafePscr table per task on the task's own thread -- the rows are
+# prog: exports of program_runtime.vs (F5p), so this row judges only on a pair
+# whose link carried them (the collated U2.2 pair; the finisher's pair-3 leg).
+# Claimed regions stay flat because close! restores TOP and the next open!
+# bumps the same run again: one claim per worker thread, ever, at this size.
+F5_MESH_ROWS = [
+    ("f5-mesh-pscr-flat", "F5", "f5_pscr_mesh", 4, r"tasks=\s*(.*)$", "200 maxregions= 1 bad= 0",
+     "200 tasks (4 workers x 50) each open a PSCR table, add through the fused row with a nested-future payload, promote, close; every thread's claimed-region count still 1", "pass", ()),
+]
+for _name, _c, _prog, _w, _pat, _exp, _what, _expect, _needs in F5_MESH_ROWS:
     test(_name, "C", _expect)(want_line(_prog, _w, _pat, _exp, f"{_c} {_what}", needs=_needs))
 
 
@@ -1396,6 +1424,29 @@ def t_l07_atoms(fx):
                        f"(rc={rc}, wall={wall:.1f}s)")
         if rc != 0:
             details[-1] += f"; stderr tail: {se[-300:]}"
+    return (ok, "; ".join(details), {})
+
+
+@test("d56-unpinned-peek-race", "L", "pass")
+def t_d56_unpinned_peek(fx):
+    """D56 and its class (2026-11-10): a runtime read of an atom another thread writes takes a pin before it reads, so
+    no scope keeps a version a writer has already freed. 4 workers x 3000 per mode, three runs each: memo
+    (prog-h-memo-call's cache reads) and note (prog-h-type-note!'s swap! through prog-h-state-swap-loop!, whose operand
+    check peeked the registry unpinned). Each run must print `ok= true` and the tally must count unheld=0.
+    MEASURED on pair 756da5f9 before the fix: memo unheld=1 in 2 of 3 runs, note 0 of 3 (the swap-loop site shows in
+    the vanilla 1BRC 5M/4w probe instead: unheld=1 in 3 of 10)."""
+    tw = fx.transform("unpinned_peek_race")
+    details, ok = [], True
+    for mode in ("memo", "note"):
+        for i in range(3):
+            rc, so, se, wall = fx.run_mesh(tw, 4, args=(mode, "3000"), timeout=300,
+                                           env_extra={"VS_MESH_TALLY_STATS": "1", "VS_MESH_STATS": "1"})
+            res = _last(r"RESULT\s+\S+\s+ok=\s*(\S+)", so)
+            uh = _last(r"unheld=(\d+)", se)
+            good = rc == 0 and res == "true" and uh == "0"
+            ok = ok and good
+            details.append(f"{mode} #{i + 1}: ok={res} unheld={uh} (rc={rc}, wall={wall:.1f}s)"
+                           + ("" if rc == 0 else f"; stderr tail: {se[-200:]!r}"))
     return (ok, "; ".join(details), {})
 
 

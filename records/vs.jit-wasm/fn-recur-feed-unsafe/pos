@@ -1,9 +1,14 @@
 == fn
 vs-pos 1 relative
-337 2 -42 49 -42 69 vs.jit-wasm/w9e-w2-int-lit?
 341 2 2 14 2 37
 355 2 2 3 3 58
 357 2 3 9 3 25 vs.jit-wasm/w9e-none?
+424 2 -1 41 -1 73
+426 2 3 9 3 25 vs.jit-wasm/w9e-none?
+465 2 -1 37 -1 95
+470 2 3 9 3 25 vs.jit-wasm/w9e-none?
+477 2 -3 39 -3 47
+482 2 3 9 3 25 vs.jit-wasm/w9e-none?
 696 2 3 5 3 57
 703 2 3 32 3 56
 712 2 3 5 3 57

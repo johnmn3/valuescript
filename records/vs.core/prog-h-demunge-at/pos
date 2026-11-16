@@ -3,8 +3,8 @@ vs-pos 1 relative
 339 2 3 5 3 45 vs.core/prog-h-demunge-is?
 783 2 2 3 26 20 cond
 791 2 4 5 4 45 vs.core/prog-h-demunge-is?
-1235 2 2 3 26 20 cond
-1243 2 -1 98 -1 117 vs.core/prog-h-demunge-is?
+1235 2 -1 98 -1 117
+1243 2 5 5 5 43 vs.core/prog-h-demunge-is?
 1687 2 -1 98 -1 117
 1695 2 6 5 6 41 vs.core/prog-h-demunge-is?
 2139 2 -1 98 -1 117
@@ -41,13 +41,13 @@ vs-pos 1 relative
 8927 2 22 5 22 37 vs.core/prog-h-demunge-is?
 9371 2 -1 98 -1 117
 9379 2 23 5 23 36 vs.core/prog-h-demunge-is?
-9823 2 -1 55 -1 80
+9823 2 -1 98 -1 117
 9831 2 24 5 24 36 vs.core/prog-h-demunge-is?
-10275 2 -1 55 -1 80
+10275 2 -1 98 -1 117
 10283 2 25 5 25 36 vs.core/prog-h-demunge-is?
 10727 2 -1 55 -1 80
 10735 2 26 11 26 19
 10742 2 -1 55 -1 80
-10745 2 -1 98 -1 117
-10763 2 2 3 26 20 cond
+10743 2 -1 98 -1 117
+10764 2 2 3 26 20 cond
 10765 0 0 0 0 0

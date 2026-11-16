@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung
 source src/vs/jit_wasm.vs
-span sha256:0d6c7544164c8c9316bc276d3643194965c8412cf8776eb7d58f2abe95a6a3e9 1379
-module fn fn.wasm sha256:0739112b744609d1eae35b53108be86a28b0563c52914f633f1b815b8b54d935 2760 kind=1
+span sha256:41d805474d19d7f2434181e4ffa2ce6d4f7e4219a4a69a3907e846a60e3c3c03 1621
+module fn fn.wasm sha256:8ae009269eb9cb74f4d6c534175f3f0f9e6221506d7a46401ff602464f7ea5da 3353 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "values-equal"
 leaf fn 2 "value"
@@ -26,16 +26,25 @@ leaf fn 19 "vs.jit-wasm/w6-valtype"
 leaf fn 20 "vs.jit.wasm-builder/if-result"
 leaf fn 21 "then"
 leaf fn 22 "vs.jit-wasm/w5-emit-rung"
-leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 25 "vs.jit-wasm/w5-emit-rung-let"
-leaf fn 26 "vs.jit-wasm/w5-emit-loop-at"
-leaf fn 27 "vs.jit-wasm/emit-gap"
+leaf fn 23 "vs.core/rt-long-of"
+leaf fn 24 "vs.jit-wasm/wasm-intern-str"
+leaf fn 25 "vs.jit-wasm/emit-gap"
+leaf fn 26 "vs.jit-wasm/w6-mt-host"
+leaf fn 27 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 28 "vs.jit-wasm/wu-fi-d1"
+leaf fn 29 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 30 "vs.jit.wasm-builder/local-set"
+leaf fn 31 "vs.jit-wasm/w5-emit-lng-of"
+leaf fn 32 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 33 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 34 "vs.jit-wasm/w5-emit-rung-let"
+leaf fn 35 "vs.jit-wasm/w5-emit-loop-at"
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/w5-emit-rung-boxed-long
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-local-index
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter 6dfaae213161917faaab6382969c11bce09b663fb3d5448845aebfee5944530e cutoff=b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

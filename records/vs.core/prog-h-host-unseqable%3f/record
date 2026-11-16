@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-host-unseqable?
 source src/vs/core.vs
-span sha256:27078f376a36d0a8c628fcdc52a64f1828e35a04ee98e8c8aa5420a39ffae5d6 477
-module fn fn.wasm sha256:57a1e8ab14ae208430622ad58086ce144c0e99f3b36c6c236b8819147fabb05a 2603 kind=1
+span sha256:f82d4131f11694219573c9dae3414421768df7ae5338b6045634b753c8b4662d 443
+module fn fn.wasm sha256:c41fcbfd06215cae36d2901019beccbb066c13e827da7b372ed4296386d7074a 2481 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "vs.core/rt-set?"
@@ -22,10 +22,9 @@ leaf fn 15 "java.lang.Throwable"
 leaf fn 16 "vs.core/prog-h-exc-isa?"
 leaf fn 17 "java.util.UUID"
 leaf fn 18 "clojure.core.Promise"
-leaf fn 19 "clojure.lang.Reduced"
-leaf fn 20 "clojure.lang.TaggedLiteral"
-leaf fn 21 "java.lang.Class"
-leaf fn 22 "clojure.lang.ReaderConditional"
+leaf fn 19 "clojure.lang.TaggedLiteral"
+leaf fn 20 "java.lang.Class"
+leaf fn 21 "clojure.lang.ReaderConditional"
 inline vs.core/prog-h-host-obj?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

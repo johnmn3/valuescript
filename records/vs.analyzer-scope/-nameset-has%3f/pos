@@ -4,9 +4,12 @@ vs-pos 1 relative
 438 2 7 3 7 76
 445 2 7 26 7 74
 449 2 7 31 7 73
-515 2 7 52 7 72 vs.analyzer-scope/-nameset-probe
+515 2 -1 15 -1 44
+589 2 -1 15 -1 44 vs.analyzer-scope/-nameset-probe
+591 2 -4 7 -1 77
+600 2 -1 15 -1 44 vs.analyzer-scope/-nameset-probe
 1309 2 7 31 7 73
 1430 2 7 26 7 74
-1437 2 7 21 7 75
+1437 2 -3 13 -3 42
 1518 2 7 3 7 76
 1519 0 0 0 0 0

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/prog--alter-var-root--&
+source src/vs/core.vs
+span sha256:7002c144120ddf8146c710081aa3d97569d78867ffd467657d5f267454979e48 211
+module fn fn.wasm sha256:aed45cb3e917ef9fa45c8c4f07533ef9f76ce51f10ed6179fd4aff9aa7fa3462 649 kind=1
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "vs.core/rt-var?"
+leaf fn 2 "vs.core/prog-h-cast-error"
+leaf fn 3 "vs.core/rt-vcount"
+leaf fn 4 "vs.core/rt-vslice"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/prog-h-var-swap!"
+inline vs.core/prog-h-var-check
+layout value
+minter 2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a cutoff=f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

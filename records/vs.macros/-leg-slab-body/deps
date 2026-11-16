@@ -6,6 +6,7 @@ vs.macros/-acc-into
 vs.macros/-acc-push
 vs.macros/-acc0
 vs.macros/-acc2
+vs.macros/-acc5
 vs.macros/-fnth
 vs.macros/-leg-coerce
 vs.macros/-list4

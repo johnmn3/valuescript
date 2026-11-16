@@ -1,0 +1,44 @@
+SIZE 10000
+ROW loop n=10000 result=25000000 ms=0 alloc=69216 freed=6240 kept=62976 pages=785
+ROW transduce n=10000 result=25000000 ms=46 alloc=2895584 freed=2218080 kept=677504 pages=817
+ROW into-xf n=10000 result=5000 ms=60 alloc=15216640 freed=15208224 kept=8416 pages=817
+ROW filterv-mapv n=10000 result=5000 ms=23 alloc=4283296 freed=4285888 kept=-2592 pages=817
+ROW eduction n=10000 result=25000000 ms=82 alloc=4593184 freed=4427008 kept=166176 pages=817
+ROW sequence n=10000 result=25000000 ms=78 alloc=4587104 freed=4421760 kept=165344 pages=817
+ROW thread-last n=10000 result=25000000 ms=158 alloc=12633152 freed=12196800 kept=436352 pages=817
+ROW thread-last-nofuse n=10000 result=25000000 ms=60 alloc=3152064 freed=2744032 kept=408032 pages=817
+ROW lazy-nested n=10000 result=25000000 ms=41 alloc=2875104 freed=2218080 kept=657024 pages=817
+ROW seq-walk n=10000 result=10000 ms=49 alloc=2492928 freed=1835584 kept=657344 pages=817
+ROW vec-lazy n=10000 result=5000 ms=59 alloc=4984032 freed=4575968 kept=408064 pages=817
+ROW hold-head n=10000 result=50000000 ms=76 alloc=3360832 freed=2952800 kept=408032 pages=817
+ROW iterate-take-xf n=10000 result=49995000 ms=216 alloc=19524480 freed=15812224 kept=3712256 pages=897
+ROW iterate-take-lazy n=10000 result=49995000 ms=343 alloc=31537024 freed=24299200 kept=7237824 pages=961
+SIZE 100000
+ROW loop n=100000 result=2500000000 ms=0 alloc=69248 freed=6272 kept=62976 pages=961
+ROW transduce n=100000 result=2500000000 ms=518 alloc=36428128 freed=26067424 kept=10360704 pages=1105
+ROW into-xf n=100000 result=50000 ms=654 alloc=156322944 freed=153245664 kept=3077280 pages=1281
+ROW filterv-mapv n=100000 result=50000 ms=247 alloc=49303072 freed=46236704 kept=3066368 pages=1473
+ROW eduction n=100000 result=2500000000 ms=929 alloc=52155968 freed=44169568 kept=7986400 pages=1537
+ROW sequence n=100000 result=2500000000 ms=900 alloc=52150720 freed=44164320 kept=7986400 pages=1617
+ROW thread-last n=100000 result=2500000000 ms=1582 alloc=127330112 freed=118204704 kept=9125408 pages=1713
+ROW thread-last-nofuse n=100000 result=2500000000 ms=650 alloc=36810176 freed=24393728 kept=12416448 pages=1825
+ROW lazy-nested n=100000 result=2500000000 ms=422 alloc=36264288 freed=26067456 kept=10196832 pages=1857
+ROW seq-walk n=100000 result=100000 ms=530 alloc=29492000 freed=16225952 kept=13266048 pages=2017
+ROW vec-lazy n=100000 result=50000 ms=633 alloc=57562272 freed=45145792 kept=12416480 pages=2065
+ROW hold-head n=100000 result=5000000000 ms=713 alloc=38908864 freed=26492416 kept=12416448 pages=2145
+ROW iterate-take-xf n=100000 result=4999950000 ms=2153 alloc=200964480 freed=159812256 kept=41152224 pages=2737
+ROW iterate-take-lazy n=100000 result=4999950000 ms=3259 alloc=322417024 freed=243179232 kept=79237792 pages=3553
+SIZE 1000000
+ROW loop n=1000000 result=250000000000 ms=1 alloc=3712 freed=6304 kept=-2592 pages=3553
+ROW transduce n=1000000 result=250000000000 ms=4469 alloc=370164288 freed=264567456 kept=105596832 pages=4849
+ROW into-xf n=1000000 result=500000 ms=6092 alloc=1596317568 freed=1548516224 kept=47801344 pages=6993
+ROW filterv-mapv n=1000000 result=500000 ms=1764 alloc=555717664 freed=507804352 kept=47913312 pages=9585
+ROW eduction n=1000000 result=250000000000 ms=8691 alloc=527805248 freed=443272928 kept=84532320 pages=11089
+ROW sequence n=1000000 result=250000000000 ms=8778 alloc=527800000 freed=443267680 kept=84532320 pages=12577
+ROW thread-last n=1000000 result=250000000000 ms=15520 alloc=1274707040 freed=1183475584 kept=91231456 pages=14129
+ROW thread-last-nofuse n=1000000 result=250000000000 ms=6588 alloc=373410176 freed=242193728 kept=131216448 pages=15313
+ROW lazy-nested n=1000000 result=250000000000 ms=4607 alloc=370164288 freed=264567456 kept=105596832 pages=15969
+ROW seq-walk n=1000000 result=1000000 ms=5387 alloc=299492000 freed=162025952 kept=137466048 pages=17777
+ROW vec-lazy n=1000000 result=500000 ms=5917 alloc=611425888 freed=480175104 kept=131250784 pages=18545
+ROW hold-head n=1000000 result=500000000000 ms=6961 alloc=394408864 freed=263192416 kept=131216448 pages=19937
+ROW iterate-take-xf n=1000000 result=499999500000 ms=21497 alloc=2015364480 freed=1599812256 kept=415552224 pages=26017

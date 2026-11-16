@@ -1,0 +1,19 @@
+(ns k8after)
+
+(defn call-small [f n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (f (bit-and i 63) 1)) acc)))
+(str (call-small + 10000))
+
+(defn call-big [f n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (f acc (inc i))) acc)))
+(str (call-big + 10000))
+
+(defn call-dbl [f n] (loop [i 0 acc 0.0] (if (< i n) (recur (inc i) (f acc (* 0.5 i))) acc)))
+(str (call-dbl + 1000))
+
+(defn tail-str [n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (+ s i)) (str (* s 3) "," (inc s) "," (quot s 7) "," (bit-xor s 5)))))
+(str (tail-str 100000))
+
+(defn door [v n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (+ s i)) (str (long v) "," s))))
+(str (door 7.5 10))
+
+(defn ovf [f n] (loop [i 9223372036854775800 acc 0] (if (< acc n) (recur (inc i) (f acc (inc i))) acc)))
+(str (try (ovf (fn [a x] (inc a)) 100) (catch Exception e (str "caught:" (.getMessage e)))))

@@ -3,9 +3,9 @@ name vs.core/prog-h-struct-install!
 source src/vs/core.vs
 span sha256:655d357821fe6b1f834e07d65ddb28ff84162c0deb43faf0efa3efeabdec8d46 320
 module fn fn.wasm sha256:2043dfa8619a2fddb65242648874774169b39cfc35d1957c177e359bdc50ad90 718 kind=1
-module clo-9e0f3103de4ff1ad clo-9e0f3103de4ff1ad.wasm sha256:b254826fda758c338d90cfd4af88f2afe60dbba4dde0b3b2f4fb63b2632bf64d 1009 kind=1 cid=clo-9e0f3103de4ff1ad capc=0 argc=3
-module clo-1d446712ed2cd006 clo-1d446712ed2cd006.wasm sha256:52300f2cb9ce9bc3abe3018af6d3beedd90b3b980656f1f1bb7d74b027a3adb6 357 kind=1 cid=clo-1d446712ed2cd006 capc=0 argc=1
-module clo-a07a8a3fe3a3205a clo-a07a8a3fe3a3205a.wasm sha256:134f6005952cb010a9f1e17d15b9b6b4a87bbb541cb734e8859653ea880757b1 523 kind=1 cid=clo-a07a8a3fe3a3205a capc=0 argc=1
+module clo-9e0f3103de4ff1ad clo-9e0f3103de4ff1ad.wasm sha256:099932521990f2d368c3910fc54f877d2f6883c54417ee7de481c45a347c10f8 1138 kind=1 cid=clo-9e0f3103de4ff1ad capc=0 argc=3
+module clo-1d446712ed2cd006 clo-1d446712ed2cd006.wasm sha256:5ed5d194c1f7e4be3be95aa9241f332db61df4151a85040bf11f7d2c8c9379e5 531 kind=1 cid=clo-1d446712ed2cd006 capc=0 argc=1
+module clo-a07a8a3fe3a3205a clo-a07a8a3fe3a3205a.wasm sha256:236dc7525592987d045e9cc7700adfc3521972b5b8774fcdd969f4ea837afd91 777 kind=1 cid=clo-a07a8a3fe3a3205a capc=0 argc=1
 leaf fn 0 " vs-struct-get"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -18,20 +18,28 @@ leaf fn 8 "clo-a07a8a3fe3a3205a"
 leaf fn 9 "vs.core/rt-nil"
 leaf clo-9e0f3103de4ff1ad 0 "\x02:vs-type"
 leaf clo-9e0f3103de4ff1ad 1 "values-equal"
-leaf clo-9e0f3103de4ff1ad 2 "vs.core/prog-h-struct-type"
-leaf clo-9e0f3103de4ff1ad 3 "vs.core/rt-str?"
-leaf clo-9e0f3103de4ff1ad 4 "vs.core/rt-kw?"
-leaf clo-9e0f3103de4ff1ad 5 "vs.core/prog--name--1"
-leaf clo-9e0f3103de4ff1ad 6 "vs.core/rt-nil"
-leaf clo-9e0f3103de4ff1ad 7 "vs.core/rt-nil?"
-leaf clo-9e0f3103de4ff1ad 8 "vs.core/rt-struct-index"
-leaf clo-9e0f3103de4ff1ad 9 "vs.core/rt-struct-get"
-leaf clo-1d446712ed2cd006 0 "vs.core/prog-h-struct-type"
-leaf clo-a07a8a3fe3a3205a 0 "vs.core/prog-h-struct-map"
-leaf clo-a07a8a3fe3a3205a 1 "vs.core/rt-nil?"
-leaf clo-a07a8a3fe3a3205a 2 "#object[struct]"
-leaf clo-a07a8a3fe3a3205a 3 "vs.core/vs-pr-str"
+leaf clo-9e0f3103de4ff1ad 2 "vs.core/prog-h-struct-entry"
+leaf clo-9e0f3103de4ff1ad 3 "vs.core/rt-nil?"
+leaf clo-9e0f3103de4ff1ad 4 "vs.core/rt-nil"
+leaf clo-9e0f3103de4ff1ad 5 "vs.core/-c2-nth2"
+leaf clo-9e0f3103de4ff1ad 6 "vs.core/rt-str?"
+leaf clo-9e0f3103de4ff1ad 7 "vs.core/rt-kw?"
+leaf clo-9e0f3103de4ff1ad 8 "vs.core/prog--name--1"
+leaf clo-9e0f3103de4ff1ad 9 "vs.core/rt-struct-index"
+leaf clo-9e0f3103de4ff1ad 10 "vs.core/rt-struct-get"
+leaf clo-1d446712ed2cd006 0 "vs.core/prog-h-struct-entry"
+leaf clo-1d446712ed2cd006 1 "vs.core/rt-nil?"
+leaf clo-1d446712ed2cd006 2 "vs.core/rt-nil"
+leaf clo-1d446712ed2cd006 3 "vs.core/-c2-nth2"
+leaf clo-a07a8a3fe3a3205a 0 "vs.core/line-range?"
+leaf clo-a07a8a3fe3a3205a 1 "vs.core/prog--seq"
+leaf clo-a07a8a3fe3a3205a 2 "vs.core/rt-nil?"
+leaf clo-a07a8a3fe3a3205a 3 "()"
+leaf clo-a07a8a3fe3a3205a 4 "vs.core/vs-pr-str"
+leaf clo-a07a8a3fe3a3205a 5 "vs.core/prog-h-struct-map"
+leaf clo-a07a8a3fe3a3205a 6 "#object[struct]"
 inline vs.core/prog-h-struct-get
 inline vs.core/prog-h-struct-print
+inline vs.core/prog-h-struct-type
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

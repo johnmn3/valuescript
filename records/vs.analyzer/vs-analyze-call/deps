@@ -1,11 +1,17 @@
+-
+=
 deref
+polymorphic-count
 polymorphic-nth
 reader-symbol?
 reset!
+vs.analyzer/call-head-argc
 vs.analyzer/make-call-node
 vs.analyzer/object-assign
 vs.analyzer/rtail
 vs.analyzer/vs-analyze
 vs.analyzer/vs-analyze-children
 vs.analyzer/vs-child-opts
+vs.macros/and-core
 vs.macros/defn-core
+vs.macros/or-core

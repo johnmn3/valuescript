@@ -348,24 +348,31 @@
                    (wasm/bit-or (wasm/shl (ks_byte (wasm/+ ptr 2)) 16)
                              (wasm/shl (ks_byte (wasm/+ ptr 3)) 24)))))
 
-     (wasm/defn- ks_on {:raw-memory true} [ptr]
-       (wasm/if (wasm/zero? (wasm/global-get KS_ON_G))
-         0
-         (ks_class ptr)))
+     ;; The four scalar shims below (ks_load8/32, ks_store8/32) test this
+     ;; instance's KS_ON_G inline and, when it is 0, do the raw access with no
+     ;; further call; when it is set they classify with ks_class and xor with
+     ;; ks_byte / ks_word_any exactly as before. (This was a private `ks_on`
+     ;; helper — `KS_ON_G == 0 ? 0 : ks_class(ptr)` — whose call level was 1.87%
+     ;; self in the 2026-11-05 1BRC profile; inlined per bench/runs-2026-11-05/
+     ;; b1/PLANS.md Area 4 O3-C1. It had no other caller.)
 
      ;; ── loads ──
      (wasm/defn ks_load8 {:export true :raw-memory true} [ptr]
        (wasm/let [raw :- :i32 (wasm/i32-load8-u ptr :memory data)]
-         (wasm/if (wasm/zero? (ks_on ptr)) raw (wasm/bit-xor raw (ks_byte ptr)))))
+         (wasm/if (wasm/zero? (wasm/global-get KS_ON_G))
+           raw
+           (wasm/if (wasm/zero? (ks_class ptr)) raw (wasm/bit-xor raw (ks_byte ptr))))))
 
      (wasm/defn ks_load16 {:export true :raw-memory true} [ptr]
        (wasm/bit-or (ks_load8 ptr) (wasm/shl (ks_load8 (wasm/+ ptr 1)) 8)))
 
      (wasm/defn ks_load32 {:export true :raw-memory true} [ptr]
        (wasm/let [raw :- :i32 (wasm/i32-load ptr :memory data)]
-         (wasm/if (wasm/zero? (ks_on ptr))
+         (wasm/if (wasm/zero? (wasm/global-get KS_ON_G))
            raw
-           (wasm/bit-xor raw (ks_word_any ptr)))))
+           (wasm/if (wasm/zero? (ks_class ptr))
+             raw
+             (wasm/bit-xor raw (ks_word_any ptr))))))
 
      (wasm/defn ks_load64 {:export true :return :i64 :raw-memory true} [ptr]
        (wasm/bit-or (wasm/i64-extend-i32-u (ks_load32 ptr))
@@ -379,18 +386,22 @@
 
      ;; ── stores ──
      (wasm/defn ks_store8 {:export true :return :none :raw-memory true} [ptr v]
-       (wasm/if (wasm/zero? (ks_on ptr))
+       (wasm/if (wasm/zero? (wasm/global-get KS_ON_G))
          (wasm/i32-store8 ptr v :memory data)
-         (wasm/i32-store8 ptr (wasm/bit-xor v (ks_byte ptr)) :memory data)))
+         (wasm/if (wasm/zero? (ks_class ptr))
+           (wasm/i32-store8 ptr v :memory data)
+           (wasm/i32-store8 ptr (wasm/bit-xor v (ks_byte ptr)) :memory data))))
 
      (wasm/defn ks_store16 {:export true :return :none :raw-memory true} [ptr v]
        (ks_store8 ptr v)
        (ks_store8 (wasm/+ ptr 1) (wasm/shr-u v 8)))
 
      (wasm/defn ks_store32 {:export true :return :none :raw-memory true} [ptr v]
-       (wasm/if (wasm/zero? (ks_on ptr))
+       (wasm/if (wasm/zero? (wasm/global-get KS_ON_G))
          (wasm/i32-store ptr v :memory data)
-         (wasm/i32-store ptr (wasm/bit-xor v (ks_word_any ptr)) :memory data)))
+         (wasm/if (wasm/zero? (ks_class ptr))
+           (wasm/i32-store ptr v :memory data)
+           (wasm/i32-store ptr (wasm/bit-xor v (ks_word_any ptr)) :memory data))))
 
      (wasm/defn ks_store64 {:export true :return :none :raw-memory true} [ptr :- :i32 v :- :i64]
        (ks_store32 ptr (wasm/i32-wrap-i64 v))

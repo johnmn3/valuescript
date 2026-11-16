@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/f1-has?
+source src/vs/analyzer.vs
+span sha256:5866354ca9948359dcf6d5819849850aba4c32691370392e053b56de235a8513 815
+module fn fn.wasm sha256:b7cbabb96e59175367e472530cec5e8e98eb7a0c4c831202b2f77d2aac327bed 2857 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "->>"
+leaf fn 3 "values-equal"
+leaf fn 4 "greater-than"
+leaf fn 5 "vs.analyzer/f1-thread-last-expand"
+leaf fn 6 "vs.analyzer/f1-has?"
+leaf fn 7 "reduce"
+leaf fn 8 "transduce"
+leaf fn 9 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 10 "comment"
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

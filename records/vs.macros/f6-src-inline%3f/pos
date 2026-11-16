@@ -1,0 +1,75 @@
+== fn
+vs-pos 1 relative
+371 2 3 5 3 35
+466 2 2 3 19 17 cond
+473 2 4 5 4 18
+568 2 2 3 19 17 cond
+575 2 5 5 5 33
+670 2 2 3 19 17 cond
+672 2 6 13 6 26
+685 2 6 5 18 43
+687 2 7 13 7 44
+696 2 6 5 18 43
+698 2 9 13 9 36 vs.macros/f6-sym-named?
+751 2 -20 15 -20 61 and
+839 2 -11 15 -11 22
+866 2 -8 7 -6 38 or
+1122 2 -14 7 -14 31 vs.macros/f6-sym-named?
+1186 2 -8 7 -6 38 or
+1187 2 -5 23 -5 38
+1191 2 -8 7 -6 38 or
+1193 2 -11 15 -11 22
+1197 2 9 13 9 36 vs.macros/f6-sym-named?
+1410 2 -8 7 -6 38 or
+1414 2 9 13 9 36 vs.macros/f6-sym-named?
+1415 2 -16 11 -16 26
+1562 2 9 13 9 36 vs.macros/f6-sym-named?
+1564 2 -15 5 -4 13 cond
+1625 2 9 13 9 36 vs.macros/f6-sym-named?
+1633 2 9 9 10 65 or
+1635 2 -7 11 -7 37 vs.macros/f6-sym-named?
+1728 2 9 37 9 64 vs.macros/f6-sym-named?
+2663 2 -7 11 -7 37 vs.macros/f6-sym-named?
+2758 2 10 13 10 38 vs.macros/f6-sym-named?
+3693 2 -7 11 -7 37 vs.macros/f6-sym-named?
+3788 2 10 39 10 64 vs.macros/f6-sym-named?
+4723 2 -7 11 -7 37 vs.macros/f6-sym-named?
+4726 2 9 9 10 65 or
+4812 2 8 7 18 42 cond
+4819 2 12 13 12 36 vs.macros/f6-sym-named?
+5320 2 -265 50 -265 92
+5754 2 12 9 16 38 or
+5852 2 12 37 12 63 vs.macros/f6-sym-named?
+6787 2 12 9 16 38 or
+6790 2 -57 9 -57 35 vs.macros/f6-sym-named?
+6879 2 -49 17 -46 43 cond
+6885 2 13 13 13 39 vs.macros/f6-sym-named?
+7820 2 -49 17 -46 43 cond
+7918 2 -47 19 -47 38 vs.macros/f6-sym-named?
+8853 2 -49 17 -46 43 cond
+8855 2 -26 12 -25 52
+8948 2 14 13 14 39 vs.macros/f6-sym-named?
+9883 2 -26 12 -25 52
+9978 2 14 40 14 68 vs.macros/f6-sym-named?
+10913 2 -26 12 -25 52
+11008 2 15 13 15 41 vs.macros/f6-sym-named?
+11943 2 -26 12 -25 52
+11945 2 -88 9 -88 33 vs.macros/f6-sym-named?
+12038 2 15 42 15 66 vs.macros/f6-sym-named?
+12973 2 -88 9 -88 33 vs.macros/f6-sym-named?
+13068 2 16 13 16 37 vs.macros/f6-sym-named?
+14003 2 -88 9 -88 33 vs.macros/f6-sym-named?
+14005 2 -26 12 -25 52
+14008 2 -49 17 -46 43 cond
+14010 2 12 9 16 38 or
+14097 2 8 7 18 42 cond
+14099 2 17 25 17 44
+14101 2 17 36 17 43
+14135 2 17 25 17 44
+14196 2 17 9 17 45
+14203 2 8 7 18 42 cond
+14204 2 18 12 18 33
+14217 2 18 9 18 41
+14229 2 8 7 18 42 cond
+14231 2 2 3 19 17 cond
+14239 0 0 0 0 0

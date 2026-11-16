@@ -35,10 +35,13 @@ in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product do
   its dependencies, its layout family and its minter are unchanged. Plan corpus edits as a landing.
 - **The kernel modules are assembled from their `.vs` ports, not the hand WATs.** `bake-cut` emits each of
   `boot.vs`, `slab_io.vs`, `vars.vs`, `program_runtime.vs` and `closures.vs` through `toolchain/dsl-emit` and
-  assembles that (bake-cut:7-12, 30-37); the hand-written `*.wat` files are the mirrors the ports were generated from,
-  held byte-equal by `scripts/dsl-port-gate`. A fix written only into a hand WAT reaches no artifact (the 2026-10-11
-  JIT lane did exactly that — `docs/port-gap-analysis/gap-fix-audit.md` §4). Edit the `.vs`, then re-mirror the WAT so
-  the port gate reads IDENTICAL. There is no frozen pair on this tree: `vs1_node.wasm`, its manifest,
+  assembles that (bake-cut:7-12, 30-37). The hand-written `*.wat` mirrors the ports were generated from are deleted
+  (`src/vs/kernel/wasm` holds no `.wat`, measured 2026-11-10): they were no build's input, and `scripts/dsl-port-gate`
+  now checks what the port EMITS — each module's DSL → WAT by `toolchain/dsl-emit`, assembled by bake-cut's own wabt
+  call, its exports a superset of the port's declared `{:export …}` names (the gate's header, "mirrors after
+  retarget"). A port fix is an edit of the `.vs` and nothing else; it reaches an artifact through the port's re-encode
+  (census k1, `kernel-encode-parity`, `kernel-records`) and the landing.
+  There is no frozen pair on this tree: `vs1_node.wasm`, its manifest,
   `vs1_node.records`, `ground.json` and `leg-names.json` are gone (removed with (A)(ii), 2026-10-31), and the link
   builds its template from the records (procedure.md §3; U4.4 (i)); do not reintroduce them.
 - **The kernel's imports are layered.** The memory ← `kernel.wasm` ← `runtime.wasm` ← the kernel WATs ← the corpus ←
@@ -83,7 +86,11 @@ use JS. For wastime, we don't want to pay the rust build/confusion cost."). On w
 stock CLI wrapped (`term/hosts/wasmtime/vs-term`, `repl/vs-nrepl`) or the published `wasmtime` package, which embeds
 the same engine's C library with no Rust build; on Node, the browser and Cloudflare Workers and Durable Objects it is
 a JavaScript wrapper ("we need a JS wrapper for the Worker and DO hosts"). A wrapper supplies imports and moves bytes;
-it decides nothing a program means. `docs/port-gap-analysis/hosts.md` (repository root) has the measurements.
+it decides nothing a program means. The `u.d<n>` calling convention of a loaded record's call-direct import — the name
+LAST — is the image's, never an embedder adapter: THE LINK writes the nine name-last `u.d0`–`u.d8` members into every pair,
+`:direct` included, and the embedder binds the import to the row's function index, nothing more (operator ruling
+2026-11-09 ~1:30 AM ET, quoted verbatim in `docs/dynamic-link-abi.md` §3; a measured embedder-side argument rotation was
+rejected with it). `docs/port-gap-analysis/hosts.md` (repository root) has the measurements.
 
 Where a frame can carry the capability, it is an op of the **`vs.host` bridge** rather than an import group
 (`src/vs/host.vs`, `docs/architecture.md` §Host capabilities): sockets, HTTP in and out, KV, SQL, timers and Durable

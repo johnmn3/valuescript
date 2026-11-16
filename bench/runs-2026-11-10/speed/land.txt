@@ -1,0 +1,20 @@
+RUN land START HEAD 15c3d95204cfb builder 756da5f952c5649d load 1.13 1.03 1.05 (07:30:55 ET)
+land: SPEED-GATE: new c0ed2a399106c023 6.95 s · previous 756da5f952c5649d 7.09 s · ratio 0.98 (tolerance 1.034) -> PASS
+RUN byform-land rc=0 wall=296.901s (07:35:52 ET)
+  c0ed2a399106c023 valuescript.wasm
+  a03cdb39f3990b48 valuescript.symtab
+  47aab081fede88a0 valuescript.names
+  5b82d4e7eac1e221 valuescript.manifest.json
+  46690e6e8733ca30 valuescript-core.wasm
+  f4fb6c641832adf6 valuescript-core.symtab
+  09f179f11cf459f4 valuescript-core.names
+  988434f844e24b37 valuescript-core.manifest.json
+  33c30e4dad7d699d valuescript-core.modules
+UNRESOLVED-CALLEES: sites=1064 names=52 allowed=1064 stale=0 -> CLEAN
+IMPORT-DAG: the memory ← kernel.wasm ← runtime.wasm ← the kernel WATs ← the corpus ← the driver · 7 modules, 791 imports · upward 0 (kept 0) · feat
+RECORDS-CHECK: definitions 9663 · stale 0 · doubled 0 · layout value 4570 collection 73 none 1701 · untagged 0 · un
+RUN committed 65dc1bbaca344 (07:37:25 ET)
+RUN pushed 65dc1bbaca344 (07:38:05 ET)
+RUN land DONE HEAD 65dc1bbaca344 builder c0ed2a399106c023 (07:38:05 ET)
+
+[exited with code 0]

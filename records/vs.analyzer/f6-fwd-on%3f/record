@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/f6-fwd-on?
+source src/vs/analyzer.vs
+span sha256:d8b065f680d45222f662c8c28311a3634cf38d6cb12d4a312bd818389c369251 40
+module fn fn.wasm sha256:4c5d0f88af587c02f6eb1ca69d5bd5404faef9317018dd1b190e762aad231cda 814 kind=1
+leaf fn 0 "vs.analyzer/f6-fwd-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F6_FWD"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "why"
+leaf fn 8 "reset!"
+leaf fn 9 "greater-than"
+inline vs.analyzer/f6-fwd-read
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

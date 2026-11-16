@@ -1,3 +1,5 @@
+vs.core/line-view-count
+vs.core/line-view?
 vs.core/prog-h-coll-subvec
 vs.core/prog-h-int-cast
 vs.core/rt-vcount

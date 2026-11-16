@@ -14,6 +14,8 @@ vs.jit-wasm/w5-call-mt-pred
 vs.jit-wasm/w5-compare?
 vs.jit-wasm/w5-cursor-fi
 vs.jit-wasm/w5-mul-rt-n
+vs.jit-wasm/w5-rung-intfold?
+vs.jit-wasm/w5-rung-nilfold?
 vs.jit-wasm/w5-rung-test?
 vs.jit-wasm/w5-unary-rt
 vs.jit-wasm/w5-uni-env?

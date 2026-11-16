@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-objmodel-arm
 source src/vs/wasm/backend.vs
 span sha256:f5925395f820746af400d3c588eeba57c8e51c4fc373da7e72526b46e3ef5e53 2852
-module fn fn.wasm sha256:28036bc44b1d3cda6b2b29e446ec4f5f20c293576b7466087c8ba3ba0db03404 4400 kind=1
+module fn fn.wasm sha256:6ccf4b365e8ddf44fc397df73c9c2c31b8496a8d8a6b30d8aa046989a949848d 4400 kind=1
 module clo-bd6aa53fab67a4b6 clo-bd6aa53fab67a4b6.wasm sha256:df818bb1979644ec7e4c1804dcbb66a6baeeef9fd8350fc987014983d046de24 491 kind=1 cid=clo-bd6aa53fab67a4b6 capc=3 argc=1
 module clo-ad060d9c8bc1b980 clo-ad060d9c8bc1b980.wasm sha256:88bec3613664202687998410517274b3c60770f8ffe115ca9f15d56cb4e2cccd 402 kind=1 cid=clo-ad060d9c8bc1b980 capc=0 argc=3
 module clo-ddf58eeb8ae85915 clo-ddf58eeb8ae85915.wasm sha256:4bbf9e281ec7e0b67e91695c3103e99b1c18425875405fc1299ef789d9a7eeca 695 kind=1 cid=clo-ddf58eeb8ae85915 capc=3 argc=0
@@ -102,4 +102,4 @@ inline vs.wasm.backend/d-objmodel-emit-veckey-int-off
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

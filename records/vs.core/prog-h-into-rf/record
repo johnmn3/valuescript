@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-into-rf
+source src/vs/core.vs
+span sha256:56d1414e32efdaaea4d33eecc4ab818baec4ae43d2887132da7b947fdb73c8ef 176
+module fn fn.wasm sha256:4c85e6516aff6809ff662facba40d6a949c20303ebf0ead2ccec2c25d2801949 458 kind=1
+module clo-29ed1e985611a12d clo-29ed1e985611a12d.wasm sha256:a2a2c8a1da7874e10f083e84d4c782a9610dc4a9301634aa0f920e198446f516 516 kind=1 cid=clo-29ed1e985611a12d capc=1 argc=1
+module clo-37613b175edf38f7 clo-37613b175edf38f7.wasm sha256:a99b89eff6ea8a7008c69287e2d88610f440b435e4db5a9ca0fd1f91ef58cc1b 355 kind=1 cid=clo-37613b175edf38f7 capc=0 argc=2
+leaf fn 0 "clo-29ed1e985611a12d"
+leaf fn 1 "clo-37613b175edf38f7"
+leaf fn 2 "vs.core/rt-afn"
+leaf clo-29ed1e985611a12d 0 "vs.core/prog--persistent!--1"
+leaf clo-29ed1e985611a12d 1 "vs.core/rt-nil?"
+leaf clo-29ed1e985611a12d 2 "vs.core/prog--with-meta--2"
+leaf clo-37613b175edf38f7 0 "vs.core/prog--conj!--2"
+layout value
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

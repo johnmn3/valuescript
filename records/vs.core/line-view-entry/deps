@@ -1,0 +1,10 @@
+js/kr.runtime_deref
+vs.core/lazy-cas!
+vs.core/line-view-entry-find
+vs.core/rt-atom-new
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-struct-get
+vs.core/rt-var-find
+vs.core/rt-vconj
+vs.macros/defn-core

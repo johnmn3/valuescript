@@ -83,6 +83,7 @@ L.ARef L.AReference L.IRef
 L.Atom L.ARef L.IAtom2
 L.Volatile J.Object L.IDeref
 L.Delay J.Object L.IDeref,L.IPending
+L.Reduced J.Object L.IDeref
 L.BigInt J.Number L.IHashEq
 L.Ratio J.Number J.Comparable,L.IHashEq
 java.math.BigDecimal J.Number J.Comparable
@@ -262,6 +263,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     "[Ljava.lang.Object;"  ; an eventually-linear array (L09 C11): an atom of kind "array" (core.vs prog-h-ea?; spelled over rows every builder has) -- first: the arms below read an atom's value
     (vs.core/rt-var? x) "clojure.lang.Var"  ; a var, a namespace (UP1 A5 values; UP1 D1)
     (vs.core/rt-ns? x) "clojure.lang.Namespace"
+    (vs.core/prog-h-reduced? x) "clojure.lang.Reduced"  ; the RDCD one-slot frame (U2.1 K3c, reduced-census interop.vs:256): one typekey load; no :vs-type map stand-in any more; class-info's Reduced row gives it IDeref for instance? / supers
     (-typed-host? x) (type-key->class-name (get x :vs-type))  ; an ExceptionInfo, a deftype instance (UP1 finish 13)
     (map? x)
     (let [t (get x :vs-type)]

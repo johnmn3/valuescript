@@ -11,46 +11,54 @@ vs-pos 1 relative
 441 2 2 15 4 31
 443 2 2 96 2 114
 459 2 2 15 4 31
-461 2 -27 23 -27 56 vs.macros/-list2
+461 2 3 16 3 38
 477 2 2 15 4 31
-479 2 3 39 3 59
+479 2 -19 24 -19 46 vs.macros/-core-sym
 495 2 2 15 4 31
-497 2 3 60 3 80
+497 2 -25 27 -23 110 vs.macros/-list4
 513 2 2 15 4 31
 515 2 3 81 3 95
 531 2 2 15 4 31
 533 2 3 96 3 112
 549 2 2 15 4 31
-551 2 -29 28 -19 71 vs.macros/-acc-push
+551 2 4 16 4 30
 567 2 2 15 4 31
-569 2 -17 72 -13 85 vs.macros/-acc-push
+569 2 2 3 19 45
 571 2 8 5 19 44
 576 2 9 67 9 80 vs.macros/-sym
-592 2 9 60 9 81 vs.macros/-acc1
+592 2 -21 24 -21 45 vs.macros/-acc1
 610 2 9 49 10 122 vs.macros/-acc-push
 612 2 10 68 10 115
 629 2 10 60 10 121 vs.macros/-list2
+631 2 -6 36 -6 97
+638 2 -29 14 -19 72 vs.macros/-make-vector
+658 2 -18 12 -11 83 vs.macros/-acc-into
+667 2 -32 12 -32 25 vs.macros/-sym
+669 2 -6 5 -5 23
+751 2 -6 13 -6 25
+766 2 -32 12 -32 25 vs.macros/-sym
+846 2 -29 14 -19 72 vs.macros/-make-vector
 1050 2 9 49 10 122 vs.macros/-acc-push
 1063 2 9 38 11 111 vs.macros/-acc-push
-1065 2 -30 23 -30 44 vs.macros/-acc1
+1065 2 11 57 11 104
 1082 2 11 49 11 110 vs.macros/-list2
 1503 2 9 38 11 111 vs.macros/-acc-push
 1516 2 9 27 12 71 vs.macros/-acc-push
-1518 2 -6 36 -6 97 vs.macros/-core-sym
+1518 2 12 46 12 64 vs.macros/-core-sym
 1535 2 12 38 12 70 vs.macros/-list2
 1956 2 9 27 12 71 vs.macros/-acc-push
 1969 2 9 16 13 33 vs.macros/-acc-push
 1985 2 8 5 19 44
-2006 2 -5 7 -5 22
-2008 2 -10 12 -7 69
-2017 2 -5 7 -5 22
+2006 2 14 11 14 30
+2008 2 14 16 14 29
+2017 2 14 11 14 30
 2048 2 14 7 19 43
 2050 2 15 16 15 23
 2056 2 15 74 15 87
-2114 2 -29 61 -20 53 vs.macros/-acc-push
+2114 2 15 69 15 90
 2125 2 15 58 15 91 vs.macros/-core-sym
 2141 2 15 50 15 97 vs.macros/-list2
-2562 2 15 35 15 98 vs.macros/-acc-push
+2562 2 -17 50 -12 83 vs.macros/-acc-push
 2575 2 15 24 15 121 vs.macros/-acc-push
 2577 2 15 104 15 117
 2635 2 15 99 15 120
@@ -65,8 +73,6 @@ vs-pos 1 relative
 3167 2 16 32 18 56 vs.macros/-acc-push
 3180 2 16 21 19 41 vs.macros/-acc-push
 3196 2 16 9 19 42 vs.macros/-make-list
-3397 2 -25 55 -25 70 vs.macros/-core-sym
-3406 2 16 9 19 42 vs.macros/-make-list
 3598 2 14 7 19 43
 3599 2 8 5 19 44
 3600 0 0 0 0 0

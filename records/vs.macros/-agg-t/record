@@ -1,0 +1,11 @@
+vs-record 1
+name vs.macros/-agg-t
+source src/vs/macros.vs
+span sha256:a76acdfba43a8fc78aa8a3da30c74feebe544fbf69ae761bf82f56644a9e2654 53
+module fn fn.wasm sha256:0433125475b536b798dd794a1eff3ca62a56cb8f959c4f0188d46438f84b1ee8 401 kind=1
+leaf fn 0 "__agg"
+leaf fn 1 "str"
+leaf fn 2 "vs.reader-host/sym"
+inline vs.macros/-sym
+layout none
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

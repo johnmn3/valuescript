@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-repl--dir-fn--1
 source src/vs/core.vs
 span sha256:89140ba3b50a72b8ef6bffebf31ede7a2aa88d6bdd79bec6507b6d5a1df4d002 326
-module fn fn.wasm sha256:b15aea8ca75af6c2df4cde45d25d14585ff4100a6970691066dface0e59539e0 2346 kind=1
+module fn fn.wasm sha256:c439f77ae44a611ab5fedc5d36a8632ab89cb93882dc3db0b854bcdda9a2e96d 1488 kind=1
 module clo-0d725711668d9348 clo-0d725711668d9348.wasm sha256:e85d7bde54b0d23372343f342e8f0f50cce3d12637c96ef4379e69a6d264e544 406 kind=1 cid=clo-0d725711668d9348 capc=0 argc=1
 leaf fn 0 "vs.core/rt-ns?"
 leaf fn 1 "vs.core/rt-nil"
@@ -19,32 +19,20 @@ leaf fn 11 "vs.core/prog-h-throwable"
 leaf fn 12 "throw-error"
 leaf fn 13 "vs.core/rt-ns-name"
 leaf fn 14 "vs.core/rt-mksym2"
-leaf fn 15 "vs.core/rt-map?"
-leaf fn 16 "vs.core/prog-h-uuid?"
-leaf fn 17 "\x02:uuid"
-leaf fn 18 "vs.core/-c2-get3"
-leaf fn 19 "vs.core/prog-h-str-object"
-leaf fn 20 "vs.core/prog-h-hier-class?"
-leaf fn 21 "class "
-leaf fn 22 "\x02:name"
-leaf fn 23 "vs.core/rt-str1"
-leaf fn 24 "vs.core/prog-h-struct?"
-leaf fn 25 " vs-struct-print"
-leaf fn 26 "vs.core/prog-h-struct-call"
-leaf fn 27 "vs.core/prog-h-doc-names"
-leaf fn 28 "vs.core/rt-vcount"
-leaf fn 29 "clo-0d725711668d9348"
-leaf fn 30 "vs.core/prog-h-hof-each"
-leaf fn 31 "vs.core/rt-accvec"
-leaf fn 32 "vs.core/prog--ns-publics--1"
-leaf fn 33 "vs.core/prog-h-kv"
-leaf fn 34 "vs.core/prog--sort--1"
+leaf fn 15 "vs.core/prog-h-str1"
+leaf fn 16 "vs.core/prog-h-doc-names"
+leaf fn 17 "vs.core/rt-vcount"
+leaf fn 18 "clo-0d725711668d9348"
+leaf fn 19 "vs.core/prog-h-hof-each"
+leaf fn 20 "vs.core/rt-accvec"
+leaf fn 21 "vs.core/prog--ns-publics--1"
+leaf fn 22 "vs.core/prog-h-kv"
+leaf fn 23 "vs.core/prog--sort--1"
 leaf clo-0d725711668d9348 0 "vs.core/rt-nil"
 leaf clo-0d725711668d9348 1 "vs.core/rt-seqat"
 leaf clo-0d725711668d9348 2 "vs.core/rt-mksym2"
 inline vs.core/prog--keys--1
 inline vs.core/prog--mapv
 inline vs.core/prog--ns-name--1
-inline vs.core/prog-h-str1
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

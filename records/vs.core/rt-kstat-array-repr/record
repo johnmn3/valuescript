@@ -1,14 +1,14 @@
 vs-record 1
 name vs.core/rt-kstat-array-repr
 source src/vs/core.vs
-span sha256:5c4287ccf5d5ee7254b7f015186e37474e26985fe72036368dd2e3893043b230 230
-module fn fn.wasm sha256:e60238dc0b4e96bc97778c34dd8d874a1af6c6baff8832184a3c646225fb6a1d 1005 kind=1
+span sha256:6dd1f9a96662c9951eb1546457e8d0f8ad95a204d5be94000e659082aaaf0704 237
+module fn fn.wasm sha256:cfff58530d61de914490867b101c5238ed9bdc034565c601463ac673e69a6e37 1004 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
 leaf fn 3 "array"
 leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/rt-atom-peek"
+leaf fn 5 "js/kr.runtime_deref"
 leaf fn 6 "vs.core/rt-map?"
 leaf fn 7 "\x02:persistent"
 leaf fn 8 "\x02:linear"
@@ -22,4 +22,4 @@ leaf fn 15 "throw-error"
 inline vs.core/prog-h-ea?
 inline vs.core/prog-h-throwable
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

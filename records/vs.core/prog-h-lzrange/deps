@@ -3,7 +3,7 @@
 -
 <
 >=
-vs.core/lazy-seq-named
 vs.core/prog-h-lzc
+vs.core/prog-h-range-seq
 vs.core/rt-nil
 vs.macros/defn-core

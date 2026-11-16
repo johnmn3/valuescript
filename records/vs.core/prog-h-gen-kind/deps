@@ -1,0 +1,5 @@
+>
+vs.core/frame-count
+vs.core/frame-slot-int
+vs.core/lazy-seq?
+vs.macros/defn-core

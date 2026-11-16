@@ -1631,6 +1631,65 @@
                                      rtail_len rtail)))))
            (wasm/unreachable))))
 
+     ;; ── vec_from_slots (c-speed U2.1 K6d; PLAN.md §3 Unit 2's vec.vs row, vs/bench/runs-2026-11-05/cspeed/PLAN.md) ──
+     ;; vec_from_slots(slots, n) — a fresh vector of the n element SLOTS at slots, slots + EXTCID_CORE, … (each an
+     ;; element's 64-B core as eve.vs slot_store writes it: the slot names the element's block, its image the element's
+     ;; — invariant J, an element is always a block), built in one call in THE CANONICAL RE-PACK's strict shape (vec_pack):
+     ;; the tail its last ((n − 1) & 31) + 1 elements, the trie the rest, vec_strict_shift(T) levels deep, every node
+     ;; left-packed — the shape the vec_conj chain over the same elements makes, so the same seals. Each leaf is fresh
+     ;; (alloc_vec_leaf: its slots copied in, as vec_copy_run copies a source leaf's, its digest made over them), each
+     ;; interior node built after its children and sealed after its slots (vec_build_strict's order), the root by
+     ;; write_vec_root. n ≤ 0: an empty vector. A negative answer is the allocator's failure.
+     ;; _vfs_leaf(src, cnt) → a leaf holding the cnt slots at src, its digest made (vec_strict_leaf's fresh arm)
+     (wasm/defn- _vfs_leaf [src cnt]
+       (wasm/let [lf :- :i32 (alloc_vec_leaf cnt)]
+         (wasm/when (wasm/< lf 0) (wasm/return lf))
+         (wasm/memory-copy (vec_slot_addr lf 0) src (wasm/* cnt (wasm/global-get EXTCID_CORE)) :memory data)
+         (vec_leaf_hash lf 0 cnt)
+         lf))
+     ;; _vfs_build(src, sh, cnt) → the strict subtree at shift sh of the cnt slots at src: a leaf at shift 0, else a fresh
+     ;; node whose children, packed from slot 0, hold 2^sh elements each (the last the rest) — vec_build_strict's walk
+     ;; over a flat source
+     (wasm/defn- _vfs_build [src sh cnt]
+       (wasm/let [node :- :i32 0
+               per :- :i32 0
+               i :- :i32 0
+               c :- :i32 0
+               child :- :i32 0]
+         (wasm/when (wasm/zero? sh) (wasm/return (_vfs_leaf src cnt)))
+         (wasm/set! node (alloc_vec_node))
+         (wasm/when (wasm/< node 0) (wasm/return node))
+         (wasm/set! per (wasm/shl 1 sh))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/<= cnt 0))
+             (wasm/set! c (wasm/if (wasm/< cnt per) cnt per))
+             (wasm/set! child (_vfs_build src (wasm/- sh 5) c))
+             (wasm/when (wasm/< child 0) (wasm/return child))
+             (slot_store (vec_slot_addr node i) child)
+             (wasm/set! src (wasm/+ src (wasm/* c (wasm/global-get EXTCID_CORE))))
+             (wasm/set! cnt (wasm/- cnt c))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (seal_block node (wasm/global-get VEC_NODE_PAYLOAD))
+         node))
+     (wasm/defn vec_from_slots [slots n]
+       (wasm/let [tl :- :i32 0
+               t :- :i32 0
+               sh :- :i32 0
+               tail :- :i32 0
+               trie :- :i32 0]
+         (wasm/when (wasm/<= n 0) (wasm/return (vec_create)))
+         (wasm/set! tl (wasm/+ (wasm/bit-and (wasm/- n 1) 31) 1))
+         (wasm/set! t (wasm/- n tl))
+         (wasm/set! tail (_vfs_leaf (wasm/+ slots (wasm/* t (wasm/global-get EXTCID_CORE))) tl))
+         (wasm/when (wasm/< tail 0) (wasm/return tail))
+         (wasm/when (wasm/zero? t) (wasm/return (write_vec_root n 0 tl tail 0)))
+         (wasm/set! sh (vec_strict_shift t))
+         (wasm/set! trie (_vfs_build slots sh t))
+         (wasm/when (wasm/< trie 0) (wasm/return trie))
+         (write_vec_root n sh tl tail trie)))
+
    ])
 
 ;; ================================================================

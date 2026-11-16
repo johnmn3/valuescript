@@ -1,0 +1,17 @@
++
+<
+=
+>
+form-count
+form-list?
+form-map?
+form-nth
+form-vector?
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/agg-quoted-head?
+vs.analyzer/form-set?
+vs.macros/defn-core
+vs.macros/or-core

@@ -7,11 +7,11 @@ vs-pos 1 relative
 472 2 3 18 3 38 vs.analyzer/accumulator-1
 488 2 3 5 3 39
 495 2 2 3 10 72
-496 2 -2 71 -2 95
+496 2 4 13 4 31
 593 2 4 5 10 71
 595 2 5 13 5 25
 630 2 4 5 10 71
-632 2 -6 3 0 10
+632 2 6 16 6 28
 667 2 4 5 10 71
 669 2 7 33 7 57 vs.analyzer/cljs-seq-sym
 686 2 7 18 10 69 vs.analyzer/accumulator-3

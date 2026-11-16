@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-loop-at
 source src/vs/jit_wasm.vs
-span sha256:d602f20436af528cab16bfe31de49c813143f7ecca746359cef09c54a416dddc 3043
-module fn fn.wasm sha256:a024d4ce6f742ffcda378cb25e71e113d86095a1ea1d1d42f07fbc2d8d51bc0b 12600 kind=1
+span sha256:1490afad66f73b79875e84a1f21eb4d6458746c7391475fa52054e95c5886ae4 3116
+module fn fn.wasm sha256:8185d62726f33cbcf2f4da861d89a02f85a09b3f7ba1ccde71f8d53a9079ec9c 13035 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -40,7 +40,7 @@ leaf fn 33 "vs.jit-wasm/w5-ah-k"
 leaf fn 34 "vs.jit-wasm/w5-emit-cx-keep-ps"
 leaf fn 35 "vs.jit-wasm/w6-valtype"
 leaf fn 36 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 37 "vs.jit-wasm/w5-sc-open?"
+leaf fn 37 "vs.jit-wasm/w5-sc-open-loop?"
 leaf fn 38 "identity"
 leaf fn 39 "vs.jit-wasm/w5-cx-marks"
 leaf fn 40 "vs.jit-wasm/w5-emit-tail"
@@ -65,4 +65,4 @@ inline vs.jit-wasm/w5-sc-depth
 inline vs.jit-wasm/w5-sc-loop-env
 inline vs.jit-wasm/w5-sc-open-env
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

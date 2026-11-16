@@ -1,0 +1,12 @@
++
+<
+vs.core/prog-h-hof-stages
+vs.core/prog-h-hof-xfprep
+vs.core/prog-h-xf-fnstage-before
+vs.core/prog-h-xf-segfn
+vs.core/rt-accpush
+vs.core/rt-call1
+vs.core/rt-seqat
+vs.core/rt-seqn
+vs.core/rt-xf-arg
+vs.macros/defn-core

@@ -1,0 +1,19 @@
+vs-record 1
+name vs.macros/-agg-promote-form
+source src/vs/macros.vs
+span sha256:1efa25f1477019e1f82fc80fe9518c6f0214c15cea2bb978bc488fe23e6787ca 75
+module fn fn.wasm sha256:07b8494be7e885fb0807277458d25d5966d1d7bb7b0a583d4730f14b01c9c8c3 1038 kind=1
+leaf fn 0 "to-persistent!"
+leaf fn 1 "vs.ThreadUnsafePscr"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "vs.form-runtime/makeList"
+inline vs.macros/-agg-pscr
+inline vs.macros/-list2
+layout value
+minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272 cutoff=756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

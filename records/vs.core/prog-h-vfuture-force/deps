@@ -1,5 +1,7 @@
 =
+js/kr.runtime_deref
 not=
+vs.core/-atom-or-volatile?
 vs.core/deref
 vs.core/prog-h-bind-depth
 vs.core/prog-h-throwable

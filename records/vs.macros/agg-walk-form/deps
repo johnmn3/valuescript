@@ -1,0 +1,9 @@
+vs.macros/-acc-push
+vs.macros/-acc0
+vs.macros/-acc1
+vs.macros/-agg-walk
+vs.macros/-fnth
+vs.macros/-make-vector
+vs.macros/-vec4
+vs.macros/-vec6
+vs.macros/defn-core

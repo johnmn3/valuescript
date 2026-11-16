@@ -1,0 +1,9 @@
+ANSWER 1 compile-us=34393 load-us=2849 -
+ANSWER 2 compile-us=8627 load-us=0 -
+ANSWER 3 compile-us=122200 load-us=6566 6
+ANSWER 4 compile-us=127578 load-us=6044 -
+ANSWER 5 compile-us=136069 load-us=6168 -
+ANSWER 6 compile-us=138326 load-us=6531 -
+ANSWER 7 compile-us=42509 load-us=2682 -
+ANSWER 8 compile-us=122812 load-us=6114 -
+ses.sh: done (17 requests sent; rows in /home/user/atom.broker/vs/.work/core-lane/lim-t8/rows, stderr in /home/user/atom.broker/vs/.work/core-lane/lim-t8/err)

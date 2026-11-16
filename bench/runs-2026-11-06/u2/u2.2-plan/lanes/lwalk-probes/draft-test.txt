@@ -1,0 +1,209 @@
+canonical_form_test.vs — create the file, then insert these forms via vs src!.
+Sites sit in top-level defns (the walk does not enter is/are/assert), as fold_fusion_test.vs.
+
+;; ── header ──
+;; canonical_form_test.vs — U2.2 L-WALK: THE CANONICAL FORM (PLAN §2 C-1/C-2, U2.2-CHANGES §1a
+;; rows CF/ARM/ST). Every spelling of a fusion site — a nested chain under reduce (4- and
+;; 3-arity), transduce, into/4, run!, mapv/filterv, a doseq binding, a decomposed
+;; sequence/eduction or partition-all or (range …) source — is the canonical form
+;; (rt-reduce CTX SRC XF RF INIT): auto-explain prints it with :vs/dispatch CTX, and the fused
+;; walk answers exactly what the unfused Clojure form answers, completions counted. The sites
+;; sit in top-level defns, not inside `is`: the walk does not enter is / are / assert.
+(ns canonical-form-test
+  (:require [clojure.test :refer [deftest is testing]]))
+
+;; ── auto-explain: every spelling's CTX and canonical print ──
+(deftest canonical-prints
+  (is (= :reduce (:vs/dispatch (meta (auto-explain (reduce + 0 (map inc xs)))))))
+  (is (= '(rt-reduce :reduce xs (map inc) + 0) (auto-explain (reduce + 0 (map inc xs)))))
+  (is (= '(rt-reduce :reduce xs (comp (filter odd?) (map inc)) + 0)
+         (auto-explain (reduce + 0 (map inc (filter odd? xs))))) "element order: the innermost stage first in comp")
+  (is (= '(rt-reduce :reduce xs (map inc) + acc-unset) (auto-explain (reduce + (map inc xs)))) "the no-init spelling")
+  (is (= :transduce (:vs/dispatch (meta (auto-explain (transduce (map inc) + 0 xs))))))
+  (is (= '(rt-reduce :transduce xs (map inc) + 0) (auto-explain (transduce (map inc) + 0 xs))))
+  (is (= '(rt-reduce :transduce xs (map inc) + (+)) (auto-explain (transduce (map inc) + xs))) "3-arity: INIT is (F)")
+  (is (= :into (:vs/dispatch (meta (auto-explain (into [] (map inc) xs))))))
+  (is (= '(rt-reduce :into xs (map inc) conj []) (auto-explain (into [] (map inc) xs))))
+  (is (= :run (:vs/dispatch (meta (auto-explain (run! prn (map inc xs)))))))
+  (is (= '(rt-reduce :run xs (map inc) prn nil) (auto-explain (run! prn (map inc xs)))))
+  (is (= '(rt-reduce :into xs (map inc) conj []) (auto-explain (mapv inc xs))))
+  (is (= '(rt-reduce :into xs (filter odd?) conj []) (auto-explain (filterv odd? xs))))
+  (is (= :run (:vs/dispatch (meta (auto-explain (doseq [x (map inc xs)] (prn x)))))))
+  (is (= '(rt-reduce :reduce xs (comp (map inc) (map double)) + 0)
+         (auto-explain (reduce + 0 (sequence (map double) (map inc xs))))) "a sequence source decomposed, its stages first")
+  (is (= '(rt-reduce :reduce xs (partition-all 2) conj [])
+         (auto-explain (reduce conj [] (partition-all 2 xs))))))
+
+;; ── spellings: answers ──
+(defn c-reduce-chain [v] (reduce + 0 (map inc (filter odd? v))))
+(defn c-reduce-no-init [v] (reduce + (map inc v)))
+(defn c-reduce-no-init-one [v] (reduce + (filter odd? v)))
+(defn c-transduce [v] (transduce (comp (map inc) (filter even?)) conj [] v))
+(defn c-transduce3 [v] (transduce (map inc) + v))
+(defn c-into [v] (into [] (map inc) v))
+(defn c-into-list [v] (into '(1) (map inc) v))
+(defn c-into-set [v] (into #{} (map inc) v))
+(defn c-into-map [v] (into {} (map (fn [x] [x (inc x)])) v))
+(defn c-into-meta [v] (into (with-meta [] {:m 1}) (map inc) v))
+(defn c-mapv [v] (mapv inc v))
+(defn c-filterv [v] (filterv odd? v))
+(defn c-mapv-meta [v] (meta (mapv inc v)))
+
+(deftest spelling-answers
+  (is (= 9 (c-reduce-chain [1 2 3 4])))
+  (is (= 9 (c-reduce-no-init [1 2 3])))
+  (is (= 5 (c-reduce-no-init-one [2 4 5])))
+  (is (= 0 (c-reduce-no-init [])) "no item ever reaches the terminal: (+) is the answer")
+  (is (= [2 4] (c-transduce [1 2 3])))
+  (is (= 9 (c-transduce3 [1 2 3])))
+  (is (= [2 3 4] (c-into [1 2 3])))
+  (is (= '(3 2 1) (c-into-list [1 2])))
+  (is (= #{2 3} (c-into-set [1 2])))
+  (is (= {1 2, 2 3} (c-into-map [1 2])))
+  (is (= {:m 1} (meta (c-into-meta [1 2]))) "the target's meta survives the completion")
+  (is (= [2 3] (c-into-meta [1 2])))
+  (is (= [2 3 4] (c-mapv [1 2 3])))
+  (is (= [1 3] (c-filterv [1 2 3])))
+  (is (= nil (c-mapv-meta [1 2]))))
+
+;; ── the stage set: one fixture per descriptor kind ──
+(defn st-take [v] (transduce (take 2) conj [] v))
+(defn st-drop [v] (transduce (drop 2) conj [] v))
+(defn st-take-while [v] (transduce (take-while #(< % 3)) conj [] v))
+(defn st-drop-while [v] (transduce (drop-while #(< % 3)) conj [] v))
+(defn st-mapcat [v] (transduce (mapcat (fn [x] [x (* 10 x)])) conj [] v))
+(defn st-cat [v] (transduce cat conj [] v))
+(defn st-map-indexed [v] (transduce (map-indexed (fn [i x] (+ i x))) conj [] v))
+(defn st-keep-indexed [v] (transduce (keep-indexed (fn [i x] (when (odd? i) (* 10 x)))) conj [] v))
+(defn st-take-nth [v] (transduce (take-nth 2) conj [] v))
+(defn st-interpose [v] (transduce (interpose 0) conj [] v))
+(defn st-partition-all [v] (transduce (partition-all 2) conj [] v))
+(defn st-partition-by [v] (transduce (partition-by odd?) conj [] v))
+(defn st-dedupe [v] (transduce (dedupe) conj [] v))
+(defn st-chain-take [v] (reduce conj [] (take 2 (map inc v))))
+(defn st-chain-partition [v] (reduce conj [] (partition-all 2 (map inc v))))
+(defn st-chain-dedupe [v] (reduce conj [] (dedupe (map inc v))))
+(defn st-take-then-partition [v] (transduce (comp (take 3) (partition-all 2)) conj [] v))
+(defn st-partition-then-map [v] (transduce (comp (partition-all 2) (map first)) conj [] v))
+(defn st-partition-then-mapcat [v] (transduce (comp (partition-all 2) (mapcat identity)) conj [] v))
+(defn st-mapcat-then-take [v] (transduce (comp (mapcat (fn [x] [x x])) (take 3)) conj [] v))
+(defn st-interpose-chain [v] (reduce conj [] (interpose 0 (map inc v))))
+
+(deftest stage-answers
+  (is (= [1 2] (st-take [1 2 3 4])))
+  (is (= [3 4] (st-drop [1 2 3 4])))
+  (is (= [1 2] (st-take-while [1 2 3 1])))
+  (is (= [3 1] (st-drop-while [1 2 3 1])))
+  (is (= [1 10 2 20] (st-mapcat [1 2])))
+  (is (= [1 2 3] (st-cat [[1 2] [3]])))
+  (is (= [1 3 5] (st-map-indexed [1 2 3])) "i is the items this stage has seen: 0+1 1+2 2+3")
+  (is (= [20 40] (st-keep-indexed [1 2 3 4])))
+  (is (= [1 3 5] (st-take-nth [1 2 3 4 5])))
+  (is (= [1 0 2 0 3] (st-interpose [1 2 3])))
+  (is (= [] (st-interpose [])))
+  (is (= [1] (st-interpose [1])))
+  (is (= [[1 2] [3]] (st-partition-all [1 2 3])) "§2.1: the transducer path's chunks are vectors")
+  (is (= [[1 2] [3]] (st-chain-partition [0 1 2])) "the chain spelling, chunks vectors on the fused path")
+  (is (= [[1 3] [2 4] [5]] (st-partition-by [1 3 2 4 5])) "runs of odd?, of even?, of odd?")
+  (is (= [1 2 1] (st-dedupe [1 1 2 2 1])))
+  (is (= [nil 1] (transduce (dedupe) conj [] [nil nil 1])) "dedupe's first item passes even when nil")
+  (is (= [2 3] (st-chain-take [1 2 3 4])))
+  (is (= [2 3 4] (st-chain-dedupe [1 1 2 3 3])))
+  (is (= [[1 2] [3]] (st-take-then-partition [1 2 3 4])) "the completion flushes the open chunk even after take's stop")
+  (is (= [1 3] (st-partition-then-map [1 2 3])))
+  (is (= [1 2 3] (st-partition-then-mapcat [1 2 3])) "a chunk flushed through a mapcat below it")
+  (is (= [1 1 2] (st-mapcat-then-take [1 2 3])) "a reduced from below stops the expansion's walk")
+  (is (= [2 0 3 0 4] (st-interpose-chain [1 2 3]))))
+
+;; ── distinct refused, two injectors refused: the site is left as written ──
+(defn rf-distinct-xf [v] (transduce (distinct) conj [] v))
+(defn rf-distinct-chain [v] (reduce conj [] (map inc (distinct v))))
+(defn rf-two-mapcat [v] (transduce (comp (mapcat (fn [x] [x x])) (mapcat (fn [x] [x]))) conj [] v))
+
+(deftest refusals-keep-stock-answers
+  (is (= [1 2] (rf-distinct-xf [1 1 2 2])))
+  (is (= [2 2 3] (rf-distinct-chain [1 1 2])))
+  (is (= [1 2] (rf-two-mapcat [1 2]))))
+
+;; ── sources: one per arm ──
+(defn src-range [v] (reduce + 0 (map inc (range 5))))
+(defn src-range-step [v] (reduce + 0 (map inc (range 0 10 3))))
+(defn src-range-down [v] (reduce conj [] (map inc (range 5 0 -1))))
+(defn src-range-frac [v] (reduce + 0 (map inc (range 0 1 0.5))))
+(defn src-range-sym [n] (reduce + 0 (map inc (range n))))
+(defn src-list [v] (reduce + 0 (map inc v)))
+(defn src-seq-view [v] (reduce + 0 (map inc (sequence (map double) v))))
+(defn src-eduction [v] (reduce + 0 (eduction (map inc) v)))
+(defn src-held [v] (let [s (sequence (map inc) v)] [(realized? s) (identical? (first s) (first s)) (reduce + 0 (map double s))]))
+(defn src-partition-of-vector [v] (reduce conj [] (map first (partition-all 2 v))))
+(defn src-carrier [v] (let [p (first (partition-all 2 v))] (reduce + 0 (map inc p))))
+
+(deftest source-arms
+  (is (= 15 (src-range nil)) "arm (c): 1+2+3+4+5")
+  (is (= 22 (src-range-step nil)) "1+4+7+10")
+  (is (= [6 5 4 3 2] (src-range-down nil)) "a negative step counts down")
+  (is (= 2.5 (src-range-frac nil)) "a fractional range is no integer door: it falls through and keeps Clojure's answer")
+  (is (= 15 (src-range-sym 5)))
+  (is (= 9 (src-list '(1 2 3))) "arm (d)")
+  (is (= 15 (src-seq-view [1 2 3])) "a decomposed sequence: double then inc (3+5+7), the view never built")
+  (is (= 9 (src-eduction [1 2 3])))
+  (is (= [true true 18] (src-held [1 2 3])) "a held sequence is walked, never decomposed or re-run: (2 3 4) doubled, summed")
+  (is (= [1 3] (src-partition-of-vector [1 2 3])) "the partition's parent is the seed: arm (b) over the vector")
+  (is (= 5 (src-carrier [1 2 3 4])) "an F-C1a carrier read by the walk: (inc 1) + (inc 2)"))
+
+;; arm (a): a LineRange seed and a partition of it
+(defn src-linerange [lr] (reduce conj [] (partition-all 2 (map identity lr))))
+(defn src-linerange-sum [lr] (reduce + 0 (map count lr)))
+
+(deftest arm-a-sources
+  (is (= [["a" "b"] ["c"]] (src-linerange (vs.core/line-range-of "a\nb\nc"))))
+  (is (= 6 (src-linerange-sum (vs.core/line-range-of "a\nbb\nccc")))))
+
+;; ── run contexts: run! and doseq ──
+(defn run-basic [v] (let [a (atom [])] (run! (fn [x] (swap! a conj x)) (map inc v)) @a))
+(defn run-plain [v] (let [a (atom [])] (run! (fn [x] (swap! a conj x)) v) @a))
+(defn dq-basic [v] (let [a (atom [])] (doseq [x (map inc v)] (swap! a conj x)) @a))
+(defn dq-plain [v] (let [a (atom [])] (doseq [x v] (swap! a conj x)) @a))
+(defn dq-two-forms [v] (let [a (atom [])] (doseq [x (filter odd? v)] (swap! a conj x) (swap! a conj (* 10 x))) @a))
+
+(deftest run-contexts
+  (is (= [2 3 4] (run-basic [1 2 3])))
+  (is (= [1 2] (run-plain [1 2])))
+  (is (= [2 3 4] (dq-basic [1 2 3])))
+  (is (= [1 2] (dq-plain [1 2])))
+  (is (= [1 10 3 30] (dq-two-forms [1 2 3]))))
+
+;; ── completions counted ──
+(defn cc-transduce [v] (let [c (atom 0)]
+                         [(transduce (map inc) (fn ([a] (swap! c inc) (* a 10)) ([a x] (+ a x))) 0 v) @c]))
+(defn cc-transduce-reduced [v] (let [c (atom 0)]
+                                 [(transduce (map inc) (fn ([a] (swap! c inc) a) ([a x] (if (> a 3) (reduced a) (+ a x)))) 0 v) @c]))
+(defn cc-reduce [v] (let [c (atom 0)]
+                      [(reduce (fn ([a] (swap! c inc) a) ([a x] (+ a x))) 0 (map inc v)) @c]))
+(defn cc-no-init-empty [v] (let [c (atom 0)]
+                             [(reduce (fn ([a] (swap! c inc) :zero) ([a x] (+ a x))) (map inc v)) @c]))
+(defn cc-into-flush [v] (into [] (partition-all 2) v))
+
+(deftest completions-counted
+  (is (= [90 1] (cc-transduce [1 2 3])) "transduce's completion runs exactly once")
+  (is (= [5 1] (cc-transduce-reduced [1 2 3 4])) "and once on an early stop")
+  (is (= [9 0] (cc-reduce [1 2 3])) "reduce never calls its fn's 1-arity")
+  (is (= [:zero 1] (cc-no-init-empty [])) "the no-init run with no item calls (F) once")
+  (is (= [[1 2] [3]] (cc-into-flush [1 2 3])) "into's completion flushes the open chunk")
+
+;; ── the CF-D4 gate: an impure stage fn in a run/into site keeps the chunked order ──
+(defn gate-printing [n]
+  (let [g (fn [x] (print "g" x "") x)]
+    (with-out-str (doseq [x (map g (range n))] (print "F" x "")))))
+
+(deftest purity-gate-chunk-order
+  (is (= (apply str (concat (map #(str "g " % " ") (range 32)) (map #(str "F " % " ") (range 32))
+                            (map #(str "g " % " ") (range 32 40)) (map #(str "F " % " ") (range 32 40))))
+         (gate-printing 40))
+      "the stage fn is impure, so the doseq site is refused and the chunked order stands"))
+
+;; ── a local named like a stage is not rewritten ──
+(defn loc-map [v] (let [map (fn [f xs] [:mine])] (reduce conj [] (map inc v))))
+
+(deftest locals-are-not-stages
+  (is (= [:mine] (loc-map [1 2]))))

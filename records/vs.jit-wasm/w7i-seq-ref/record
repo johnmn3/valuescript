@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w7i-seq-ref
 source src/vs/jit_wasm.vs
 span sha256:d87a5fc487093054d70d9c01c6ddf5625d3965e3a4bab0e479448a31118915c8 422
-module fn fn.wasm sha256:d93e21cac841385d37f450178ad7e7c26126b674ace5cbb049e12f691ae7e6e6 1979 kind=1
+module fn fn.wasm sha256:1a7ebdf5acb69e24c11bcc36db98651ff1d01bc3f082e5b0ea3e13e717aec0c6 1979 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "keys"
 leaf fn 2 "vals"
@@ -14,4 +14,4 @@ leaf fn 7 "forms"
 leaf fn 8 "catches"
 leaf fn 9 ""
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

@@ -1,0 +1,5 @@
+2026-11-06 21:59:54 ET BEGIN kernel leg · HEAD 0d6676bb2 (+ the working tree's kernel sources) · builder 3261508d85821993 · load 0.86 0.50 0.52
+2026-11-06 22:03:46 ET kernel-rebuild rc=0 wall_ms=232195 kernel-rebuild: 1767 function bodies (8 s per fragment run) kernel-rebuild: wrote /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/krb/kernel.wat (3076798 B, 12 windows) i
+2026-11-06 22:03:46 ET kernel.wasm 1a625b5a39bc7401 394731 B · census ks_lowered=1 (K1)
+2026-11-06 22:04:29 ET runtime leg rc=0 wall_ms=42606 16263 B · ks_lowered=1 · same as installed: yes
+2026-11-06 22:04:29 ET DONE kernel leg

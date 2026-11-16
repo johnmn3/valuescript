@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/agg-shift-refers!
+source src/vs/analyzer.vs
+span sha256:de1f3c0d6bbbf64b7c9a2b8573d1d37d8a6cb765365c289b65788bfb9a7022ca 121
+module fn fn.wasm sha256:6ad72c62ba49d19d4f37ae7faa9f1f86176b55f449321ef4a3c48f13a3753e00 537 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-refers-text"
+leaf fn 1 "values-equal"
+leaf fn 2 ""
+leaf fn 3 "vs.analyzer/agg-shift-note!"
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

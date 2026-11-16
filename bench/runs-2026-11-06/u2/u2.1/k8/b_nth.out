@@ -1,0 +1,7 @@
+KIND list? false seq? true count 4 clojure.lang.Cons
+ROW nth-0 n=1000 classes(allocs/frees)=c3=6010/6013 c4=2006/2006 c5=8/7 c7=2004/2006 c10=0/1
+ROW nth-1 n=1000 classes(allocs/frees)=c3=6010/6014 c4=2006/2006 c5=8/7 c7=2004/2006 c10=0/1
+ROW nth-2 n=1000 classes(allocs/frees)=c3=6010/6014 c4=2006/2006 c5=8/7 c7=2004/2006 c10=0/1
+ROW nth-3 n=1000 classes(allocs/frees)=c3=6010/6014 c4=2006/2006 c5=8/7 c7=2004/2006 c10=0/1
+DONE
+rc=0

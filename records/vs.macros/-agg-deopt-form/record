@@ -1,0 +1,31 @@
+vs-record 1
+name vs.macros/-agg-deopt-form
+source src/vs/macros.vs
+span sha256:ad178176cc0ffc82696057d5f7d8d2717f00f5d8a8ddf70d35c13246a83a3838 677
+module fn fn.wasm sha256:c9b47e79831d243323ecd730d39de6adf35c6c2d967d7496d279fea378e53e03 4912 kind=1
+leaf fn 0 "p__agg"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "let"
+leaf fn 3 "to-persistent!"
+leaf fn 4 "vs.ThreadUnsafePscr"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/formCount"
+leaf fn 10 "vs.macros/-fnth"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "vs.form-runtime/makeVector"
+leaf fn 13 "no-fuse"
+leaf fn 14 "persistent!"
+leaf fn 15 "reduce"
+leaf fn 16 "transient"
+leaf fn 17 "vs.macros/-agg-chain-form"
+inline vs.macros/-agg-promote-form
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec2
+layout value
+minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272 cutoff=756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

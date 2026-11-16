@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/f5-on?
+source src/vs/analyzer.vs
+span sha256:4e50632974650aead06eec7c1ecc869dc4225b50c5fc9be7824b4a64b265c09e 179
+module fn fn.wasm sha256:9a87c81591aa163eab2c10db4b120b999998e9dd536668e84ddff97cbb6b1a0d 689 kind=1
+leaf fn 0 "vs.analyzer/f5-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F5"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+layout value
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

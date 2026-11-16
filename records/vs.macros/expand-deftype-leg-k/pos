@@ -1,14 +1,33 @@
 == fn
 vs-pos 1 relative
-384 2 2 52 2 102
-401 2 2 3 2 103 vs.macros/expand-deftype-leg-k*
-435 2 -44 36 -43 135 vs.macros/-acc-push
-517 2 2 3 2 103 vs.macros/expand-deftype-leg-k*
-614 2 -56 33 -56 47
-621 2 -54 15 -54 98 vs.macros/-leg-slab?
-705 2 -48 15 -48 44 vs.macros/-sym
-763 2 -54 15 -54 98 vs.macros/-leg-slab?
-793 2 -2 93 -2 105 vs.macros/-sym
-803 2 -54 15 -54 98 vs.macros/-leg-slab?
-805 2 2 3 2 103 vs.macros/expand-deftype-leg-k*
-823 0 0 0 0 0
+380 2 -35 36 -35 48 vs.macros/-sym
+384 2 -31 26 -19 126 vs.macros/-acc-push
+401 2 -35 49 -35 113 vs.macros/-list2
+403 2 2 3 2 103 vs.macros/expand-deftype-leg-k*
+415 2 -2 9 -2 134
+424 2 -56 33 -56 47
+435 2 -22 78 -22 95 vs.macros/-leg-syms
+445 2 -55 15 -55 48
+447 2 -49 45 -49 62
+449 2 -56 15 -56 48
+457 2 -55 15 -55 48
+458 2 -4 5 -1 16
+463 2 -53 24 -53 55
+475 2 -53 15 -53 60
+487 2 -35 15 -35 114 vs.macros/-list3
+488 2 -68 18 -68 36 vs.macros/-acc-push
+493 2 -54 15 -54 98 vs.macros/-leg-slab?
+500 2 -77 12 -77 24 vs.macros/-sym
+505 2 -49 15 -49 67
+512 2 -31 15 -17 106 vs.macros/-acc-push
+513 2 -12 15 -5 23
+514 2 -3 7 -1 15
+515 2 -4 5 -1 16
+516 2 -22 78 -22 95 vs.macros/-leg-syms
+532 2 -56 33 -56 47
+534 2 -11 17 -6 46
+542 2 -47 15 -42 24
+552 2 -11 17 -6 46
+816 2 2 3 2 103 vs.macros/expand-deftype-leg-k*
+823 2 -35 23 -35 35 vs.macros/-sym
+827 0 0 0 0 0

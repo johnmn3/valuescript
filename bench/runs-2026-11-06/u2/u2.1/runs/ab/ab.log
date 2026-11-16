@@ -1,0 +1,5 @@
+2026-11-07 03:56:28 ET AB compiled new 1346744 old 1340366 · load 0.71 0.92 1.02
+2026-11-07 03:56:40 ET AB old run1 rc=0 wall_ms=12333 maxrss_kb=280684 check=IDENTICAL | MAIN rows 500000 slurp-ms 49 split-ms 992 fold-ms 10343 format-ms 311
+2026-11-07 03:56:52 ET AB new run1 rc=0 wall_ms=11255 maxrss_kb=195080 check=IDENTICAL | MAIN rows 500000 slurp-ms 50 split-ms 948 fold-ms 9861 format-ms 323
+2026-11-07 03:57:03 ET AB old run2 rc=0 wall_ms=11121 maxrss_kb=197596 check=IDENTICAL | MAIN rows 500000 slurp-ms 48 split-ms 894 fold-ms 9787 format-ms 323
+2026-11-07 03:57:14 ET AB new run2 rc=0 wall_ms=11480 maxrss_kb=195132 check=IDENTICAL | MAIN rows 500000 slurp-ms 46 split-ms 939 fold-ms 10124 format-ms 303

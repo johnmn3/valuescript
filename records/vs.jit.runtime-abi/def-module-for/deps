@@ -18,6 +18,8 @@ vs.jit-wasm/set-def-store-funcidx
 vs.jit-wasm/w3-root-host-call?
 vs.jit-wasm/w4-params-dense?
 vs.jit-wasm/w5-body-has-valuefn
+vs.jit-wasm/w5-rung-why?
+vs.jit-wasm/w5-why-def-set-id!
 vs.jit.runtime-abi/body-has-arrmap?
 vs.jit.runtime-abi/body-has-mapcap?
 vs.jit.runtime-abi/body-has-mcn?

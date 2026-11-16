@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-type-object-key
 source src/vs/core.vs
-span sha256:c9690a4dec257221b5334f8d7afb4b08382aa0c2f894f364efe8f83028be57d6 532
-module fn fn.wasm sha256:56c17c620291248302d87c0162620247442d4bba5b95e0b12d85e88265147887 1759 kind=1
+span sha256:c599c7a85aad01738ad1f9e7de54ddd1209c53c3e4bddc34a7149922e4dab340 539
+module fn fn.wasm sha256:c7863eaea328b8c58b55fa9cfc0896e643f71b3b9e1fda274cea6ece36dceba9 1758 kind=1
 leaf fn 0 "."
 leaf fn 1 "vs.core/rt-str-find-last"
 leaf fn 2 "vs.core/rt-nil?"
@@ -18,9 +18,9 @@ leaf fn 11 "vs.core/rt-str-find"
 leaf fn 12 "javax."
 leaf fn 13 "clojure.lang"
 leaf fn 14 "values-equal"
-leaf fn 15 "vs.core/rt-atom-peek"
+leaf fn 15 "js/kr.runtime_deref"
 leaf fn 16 "vs.core/rt-nil"
 leaf fn 17 "vs.core/-c2-get3"
 inline vs.core/prog-h-host-pkg?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

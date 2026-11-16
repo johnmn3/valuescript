@@ -1,0 +1,7 @@
+vs.core/prog--reduce--3
+vs.core/prog-h-fold-reduce
+vs.core/prog-h-fold-slices
+vs.core/prog-h-fold-slices-of
+vs.core/rt-call0
+vs.core/rt-call2
+vs.macros/defn-core

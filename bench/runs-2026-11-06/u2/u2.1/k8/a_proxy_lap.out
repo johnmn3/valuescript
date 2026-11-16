@@ -1,0 +1,22 @@
+SIZE 1000000
+ROW call-small(+) n=1000000 ns_per_iter=644 allocB_per_iter=31.93 classes(allocs/frees)=c3=995910/995909 c4=7/6 c5=8/8 c7=4/6 c10=0/1
+ROW call-small-proxy(+) n=1000000 ns_per_iter=255 allocB_per_iter=0.0 classes(allocs/frees)=c3=6/5 c4=6/6 c5=8/8 c7=4/6 c10=0/1
+ANS 64 64
+ROW call-big(+) n=1000000 ns_per_iter=1619 allocB_per_iter=95.8 classes(allocs/frees)=c3=2991725/2991723 c4=6/6 c5=9/8 c7=4/6 c10=0/1
+ROW call-big-proxy(+) n=1000000 ns_per_iter=1332 allocB_per_iter=63.87 classes(allocs/frees)=c3=1995821/1995819 c4=6/6 c5=9/8 c7=4/6 c10=0/1
+ANS 500000500000 500000500000
+ROW loop-fnval(+,even) n=1000000 ns_per_iter=831 allocB_per_iter=47.87 classes(allocs/frees)=c3=1495847/1495845 c4=6/6 c5=9/8 c7=4/6 c10=0/1
+ROW loop-fnval-proxy(+,even) n=1000000 ns_per_iter=675 allocB_per_iter=31.93 classes(allocs/frees)=c3=997895/997893 c4=6/6 c5=9/8 c7=4/6 c10=0/1
+ANS 250000000000 250000000000
+SIZE 1000000
+ROW call-small(+) n=1000000 ns_per_iter=644 allocB_per_iter=31.87 classes(allocs/frees)=c3=995910/995909 c4=6/6 c5=8/8 c7=4/6 c10=0/1
+ROW call-small-proxy(+) n=1000000 ns_per_iter=242 allocB_per_iter=0.0 classes(allocs/frees)=c3=6/5 c4=6/6 c5=8/8 c7=4/6 c10=0/1
+ANS 64 64
+ROW call-big(+) n=1000000 ns_per_iter=1566 allocB_per_iter=95.73 classes(allocs/frees)=c3=2991725/2991723 c4=6/6 c5=9/8 c7=4/6 c10=0/1
+ROW call-big-proxy(+) n=1000000 ns_per_iter=1370 allocB_per_iter=63.87 classes(allocs/frees)=c3=1995821/1995819 c4=6/6 c5=9/8 c7=4/6 c10=0/1
+ANS 500000500000 500000500000
+ROW loop-fnval(+,even) n=1000000 ns_per_iter=841 allocB_per_iter=47.87 classes(allocs/frees)=c3=1495847/1495845 c4=6/6 c5=9/8 c7=4/6 c10=0/1
+ROW loop-fnval-proxy(+,even) n=1000000 ns_per_iter=662 allocB_per_iter=31.93 classes(allocs/frees)=c3=997895/997893 c4=6/6 c5=9/8 c7=4/6 c10=0/1
+ANS 250000000000 250000000000
+DONE
+rc=0

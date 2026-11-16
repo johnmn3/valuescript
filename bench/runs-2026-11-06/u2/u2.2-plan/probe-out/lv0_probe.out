@@ -1,0 +1,10 @@
+TEXT bytes=6407294
+ROW frame-x1 k=1 build-ms=0 us-per-build=34 pages 897->897 regions 56->56 check=true/true
+ROW frame-x1 after-drop pages=897 regions=56
+ROW frame-x1000 k=1000 build-ms=25 us-per-build=25 pages 897->897 regions 56->56 check=true
+ROW frame-x1000 after-drop pages=897 regions=56
+ROW struct-x1 k=1 build-ms=114 us-per-build=114597 pages 897->897 regions 56->56 check=Hamburg;18.4
+ROW struct-x1 after-drop pages=897 regions=56
+ROW struct-x1000 k=1000 build-ms=345111 us-per-build=345111 pages 897->897 regions 56->56 check=Hamburg;18.4
+ROW struct-x1000 after-drop pages=897 regions=56
+DONE

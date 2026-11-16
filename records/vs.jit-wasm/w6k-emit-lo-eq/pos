@@ -1,6 +1,7 @@
 == fn
 vs-pos 1 relative
+325 2 -2 37 -2 53 vs.jit-wasm/w6k-scratch
 443 2 3 3 3 43
-454 0 0 0 0 0
+454 2 -2 37 -2 53 vs.jit-wasm/w6k-scratch
 455 2 4 3 4 34
 464 0 0 0 0 0

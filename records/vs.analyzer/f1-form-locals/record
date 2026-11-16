@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/f1-form-locals
+source src/vs/analyzer.vs
+span sha256:5702b4a8389171dfab6eca8f60f80946444e46d86a4afeb26223e99489152ac7 2404
+module fn fn.wasm sha256:354789d61936c9d4b7e3bd79207fa72eea5699f1ee4781cc471e6ae6fb12454d 3964 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 ""
+leaf fn 3 "fn"
+leaf fn 4 "values-equal"
+leaf fn 5 "fn*"
+leaf fn 6 "defn"
+leaf fn 7 "defn-"
+leaf fn 8 "letfn"
+leaf fn 9 "vs.macros/add-binding-locals"
+leaf fn 10 "greater-than"
+leaf fn 11 "catch"
+leaf fn 12 "as->"
+leaf fn 13 "areduce"
+leaf fn 14 "amap"
+layout value
+minter 15b0b325c1af122abe743827cfc56e655df81efc565a947498dc38b6e3fd3604 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

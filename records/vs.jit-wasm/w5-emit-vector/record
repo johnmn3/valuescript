@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-vector
 source src/vs/jit_wasm.vs
 span sha256:56b7e1bff0523776b7fe474cd528e1f8e94e2660e9c31fb1a12a07f0c238a546 1013
-module fn fn.wasm sha256:1bfb25e8e8755f538e2edb69f2f6fbd4b24fa765497793edcac480fc725c9068 1190 kind=1
+module fn fn.wasm sha256:fbdcbde4c051958c74d225c2286e49e3cac604454c6fa46563258fc8a9175fb1 1194 kind=1
 leaf fn 0 "vs.jit-wasm/host-call-abi"
 leaf fn 1 "vs.jit-wasm/coll-base"
 leaf fn 2 "values-equal"
@@ -17,4 +17,4 @@ inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
 inline vs.jit-wasm/w5-coll-root-mt
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

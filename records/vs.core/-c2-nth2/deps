@@ -5,6 +5,11 @@ vs.core/coll-nth-total
 vs.core/lazy-cell?
 vs.core/lazy-nth
 vs.core/lazy-seq?
+vs.core/line-view-nth
+vs.core/line-view?
+vs.core/prog-h-tuple?
+vs.core/rt-num?
+vs.core/tuple-nth
 vs.core/vector-nth2
 vs.macros/defn-core
 vs.macros/or-core

@@ -1,0 +1,6 @@
+deref
+nil?
+println
+vs.analyzer/f1-walk-q
+vs.analyzer/f1-why?
+vs.macros/defn-core

@@ -1,0 +1,8 @@
+vs.macros/-acc-push
+vs.macros/-acc1
+vs.macros/-agg-pscr
+vs.macros/-fnth
+vs.macros/-list3
+vs.macros/-make-list
+vs.macros/defn-core
+vs.reader-host/sym

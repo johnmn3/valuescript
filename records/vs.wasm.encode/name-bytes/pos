@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
-349 2 1 39 1 48
-358 2 0 40 0 51 vs.wasm.encode/od-leaf
+349 2 0 18 0 146
+358 2 0 65 0 140 when
 365 2 1 23 1 61 vs.wasm.encode/bcat
 374 2 1 50 1 59 vs.wasm.encode/ascii
 633 2 1 23 1 61 vs.wasm.encode/bcat
-642 2 1 29 1 60
+642 2 0 71 0 78
 652 2 1 23 1 61 vs.wasm.encode/bcat
 1069 0 0 0 0 0

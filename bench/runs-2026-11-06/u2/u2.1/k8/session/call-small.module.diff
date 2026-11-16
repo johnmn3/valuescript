@@ -1,0 +1,54 @@
+161a162,166
+>           i32.const 63
+>           i64.extend_i32_s
+>           i64.and
+>           local.set 8
+>           local.get 8
+164c169
+<           local.get 4
+---
+>           local.get 8
+167c172
+<             local.get 4
+---
+>             local.get 8
+171c176
+<             local.get 4
+---
+>             local.get 8
+176c181
+<             local.get 4
+---
+>             local.get 8
+182,185d186
+<           i32.const 63
+<           call 0
+<           i32.const 19550272
+<           call 11
+335a337,341
+>           i32.const 63
+>           i64.extend_i32_s
+>           i64.and
+>           local.set 8
+>           local.get 8
+338c344
+<           local.get 2
+---
+>           local.get 8
+341c347
+<             local.get 2
+---
+>             local.get 8
+345c351
+<             local.get 2
+---
+>             local.get 8
+350c356
+<             local.get 2
+---
+>             local.get 8
+356,359d361
+<           i32.const 63
+<           call 0
+<           i32.const 19550272
+<           call 11

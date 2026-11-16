@@ -1,0 +1,5 @@
+(in-ns (quote user))
+
+(defn bump! [a] (swap! a (fn [n] (+ n 1))))
+(defn a4-count [build] (let [a (atom 0) g (fn [x] (bump! a) x)] (build g) @a))
+(pr-str [(a4-count (fn [g] (first (sequence (map g) (range 100))))) (a4-count (fn [g] (sequence (map g) (range 100)))) (a4-count (fn [g] (first (map g (range 100)))))])

@@ -1,18 +1,19 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-fold-step
 source src/vs/jit_wasm.vs
-span sha256:dd97f240ee27658e6c104114bdca3ebda18d744fe43e6e4113c479b6c25ee3fc 525
-module fn fn.wasm sha256:d747bc1924482b1e0f83010b7b65836291a1d51b678f5b7d0d7973d774dcce4a 1976 kind=1
+span sha256:ec18efc957f6428f38a2c42284c53244c6cc3fcede8ca8e38de9eeb4b88929af 825
+module fn fn.wasm sha256:cff7b90fcdce525684dee2a4f566a7d8abbc05b177ddd98bdf3974882d1eaf91 2308 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-mul-k-side"
 leaf fn 2 "vs.jit-wasm/w5-emit-rung"
-leaf fn 3 "args"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "value"
-leaf fn 6 "vs.jit-wasm/w5-emit-long-checked"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 3 "vs.jit-wasm/w5-range-safe?"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 5 "args"
+leaf fn 6 "vs.jit-wasm/ir-get"
+leaf fn 7 "value"
+leaf fn 8 "vs.jit-wasm/w5-emit-long-checked"
 inline vs.jit-wasm/w5-emit-dbl-op
 inline vs.jit-wasm/w5-mul-k
 inline vs.jit-wasm/w5-op
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

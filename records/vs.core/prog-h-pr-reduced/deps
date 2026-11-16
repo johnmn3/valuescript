@@ -1,0 +1,6 @@
+vs.core/frame-slot-offset
+vs.core/prog-h-fmt-hex32
+vs.core/rt-addr
+vs.core/rt-scat
+vs.core/vs-pr-str
+vs.macros/defn-core

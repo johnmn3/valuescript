@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-lzpvcells
+source src/vs/core.vs
+span sha256:6ca27bd94d51a8e3ada054251ba1c5e89564cfa8c8af9256c36a8be44dcc08ee 308
+module fn fn.wasm sha256:6dbca67230cbaa56bfb3b483f6a41912acaad888b5bca6e720d043a90dc8ce5b 1141 kind=1
+module clo-38c346a327890dec clo-38c346a327890dec.wasm sha256:b4500c7e1e6c8b95144275b33d08a7d7ba9cb53bd7173f779b238d299877853c 359 kind=1 cid=clo-38c346a327890dec capc=3 argc=0
+leaf fn 0 "identity"
+leaf fn 1 "clo-38c346a327890dec"
+leaf fn 2 "vs.core/lazy-seq*"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/rt-hof-at"
+leaf fn 5 "vs.core/frame-create"
+leaf clo-38c346a327890dec 0 "vs.core/prog-h-lzpvcells"
+inline vs.core/lazy-cell
+layout value
+minter 6dfaae213161917faaab6382969c11bce09b663fb3d5448845aebfee5944530e cutoff=b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

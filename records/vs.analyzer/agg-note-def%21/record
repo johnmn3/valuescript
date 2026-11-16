@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/agg-note-def!
+source src/vs/analyzer.vs
+span sha256:72a7ffe44069334e585ace4560e7e3020a4dc244ec4fac9b8b976517969450d4 3982
+module fn fn.wasm sha256:41703f8c97d13d91c9f664290e606f15432c164e74ebafe31f3fea91b6dcaf19 5951 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "defn"
+leaf fn 3 "values-equal"
+leaf fn 4 "defn-"
+leaf fn 5 "def"
+leaf fn 6 "defmacro"
+leaf fn 7 "vs.analyzer-scope/nsc-name"
+leaf fn 8 "/"
+leaf fn 9 "str"
+leaf fn 10 "vs.analyzer/agg-defs"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "identity"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/agg-flags"
+leaf fn 17 "vs.analyzer/f1-verdicts"
+leaf fn 18 "vs.analyzer/accumulator-4"
+leaf fn 19 "vs.analyzer/make-vector"
+leaf fn 20 "reset!"
+leaf fn 21 "vs.analyzer/agg-defn-expansion?"
+leaf fn 22 "\x02:twice-defined"
+leaf fn 23 "unknown"
+inline vs.analyzer/agg-verdict-of
+inline vs.analyzer/f1-acc-from
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

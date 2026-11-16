@@ -1,0 +1,25 @@
+vs-record 1
+name vs.jit-wasm/w5-rung-nilfold?
+source src/vs/jit_wasm.vs
+span sha256:f05e4b7caf83bc6201bbfdc914adda21458a0cfc85970fe41eb39b1f0ba27905 275
+module fn fn.wasm sha256:f64c28a9019c299bf628b39e1021cefce2269e26ecdab34ceb38b101edbf2eed 1706 kind=1
+leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 4 "reset!"
+leaf fn 5 "values-equal"
+leaf fn 6 "args"
+leaf fn 7 "vs.jit-wasm/ir-get"
+leaf fn 8 "vs.jit-wasm/ir-count"
+leaf fn 9 "vs.jit-wasm/-u5-core-name"
+leaf fn 10 "nil?"
+leaf fn 11 "reduced?"
+leaf fn 12 "vs.jit-wasm/w5-rung-mt"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-f3f?
+inline vs.jit-wasm/w5-rung-type?
+layout value
+minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

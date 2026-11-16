@@ -1,0 +1,32 @@
+SCOPE-OPEN fn/2 loop first-impure=call:vs.core/num-addp
+SCOPE-OPEN fn/2 loop first-impure=call:vs.core/num-addp
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/num-usub
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/num-usub
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/num-usub
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/num-usub
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/num-usub
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/num-usub
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/num-addp
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/num-addp
+SCOPE-OPEN fn/0 loop first-impure=call:vs.core/num-addp
+V 0 690 1409
+V 1 690 1409
+V 2 723 1409
+V 3 891 1409
+V 4 941 1409
+V 5 965 1409
+V 6 850 1409
+V 7 409 1409
+V 8 2473 1409
+V 9 2469 1409
+V 10 2359 1409
+V 11 2355 1409
+V 12 4974 1457
+V 13 2305 1457
+S 0 0 0 0
+E 758 16664 0 0
+Z 6053 2394823 2957 9010
+I 729 1403 1466 13889
+B 908 1239 77 25959
+L 1271929 119 5 91
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-var!)

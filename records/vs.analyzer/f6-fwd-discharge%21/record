@@ -1,0 +1,36 @@
+vs-record 1
+name vs.analyzer/f6-fwd-discharge!
+source src/vs/analyzer.vs
+span sha256:9ca725d3cd79c9ebde613945d82ce946ebe15bc15cd3872cab64bdddd3c86d76 1325
+module fn fn.wasm sha256:74e9d7b78d73df796b46c2e9ba26e8cbcca4899c652d4c1aaa56c7ef46a5cd31 7434 kind=1
+leaf fn 0 "vs.analyzer/f6-fwd-unit"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/f6-fwd-table"
+leaf fn 4 "form-count"
+leaf fn 5 "js-nth"
+leaf fn 6 "def"
+leaf fn 7 "values-equal"
+leaf fn 8 "defn"
+leaf fn 9 "rebind"
+leaf fn 10 "fold"
+leaf fn 11 "greater-than"
+leaf fn 12 "read"
+leaf fn 13 "vs.analyzer/f6-fwd-verdicts"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "reset!"
+leaf fn 18 "vs.analyzer/f6-fwd-mode"
+leaf fn 19 "VS_F6_FWD"
+leaf fn 20 "System/getenv"
+leaf fn 21 "0"
+leaf fn 22 "why"
+leaf fn 23 "F6-FWD"
+leaf fn 24 "println"
+inline vs.analyzer/f1-acc-from
+inline vs.analyzer/f6-fwd-count
+inline vs.analyzer/f6-fwd-read
+inline vs.analyzer/f6-fwd-unprove!
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

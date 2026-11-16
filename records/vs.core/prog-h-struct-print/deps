@@ -1,3 +1,5 @@
+vs.core/line-range?
+vs.core/prog--seq
 vs.core/prog-h-struct-map
 vs.core/rt-nil?
 vs.core/vs-pr-str

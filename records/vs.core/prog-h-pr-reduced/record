@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/prog-h-pr-reduced
+source src/vs/core.vs
+span sha256:b988de0ca3320cda63d14c2f5319b06e2e2a0c715c33de27f6466d3c62aab7bf 233
+module fn fn.wasm sha256:13ad76dcc7f69dfd7e037e313f6a13b6eebd4456f0990b1fe157543902fdd499 596 kind=1
+leaf fn 0 "#object[clojure.lang.Reduced 0x"
+leaf fn 1 "vs.core/rt-addr"
+leaf fn 2 "vs.core/prog-h-fmt-hex32"
+leaf fn 3 "vs.core/rt-scat"
+leaf fn 4 " {:status :ready, :val "
+leaf fn 5 "vs.core/vs-pr-str"
+leaf fn 6 "}]"
+layout value
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

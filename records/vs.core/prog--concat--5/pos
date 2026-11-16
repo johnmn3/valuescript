@@ -1,6 +1,26 @@
 == fn
 vs-pos 1 relative
-327 2 1 50 1 69
-338 2 1 70 1 91 vs.core/prog--list--3
-392 2 1 35 1 92
-399 0 0 0 0 0
+341 2 2 11 2 37 vs.core/prog-h-concat-async?
+432 2 -2 43 -2 69 vs.core/prog-h-concat-async?
+521 2 2 11 2 37 vs.core/prog-h-concat-async?
+747 2 0 20 0 39
+836 2 0 40 0 59 vs.core/prog--list--2
+843 2 -2 3 0 61
+877 2 0 40 0 59 vs.core/prog--list--2
+878 2 2 11 2 37 vs.core/prog-h-concat-async?
+965 2 2 7 2 107
+972 2 2 47 2 73 vs.core/prog-h-concat-async?
+1596 2 2 43 2 106
+1603 2 2 79 2 105 vs.core/prog-h-async-iterable?
+1831 2 2 43 2 106
+1832 2 2 7 2 107
+1913 2 2 3 4 63
+1915 2 3 31 3 52 vs.core/async-iter-source
+2245 2 -6 7 -6 70
+2260 2 3 5 3 79
+2267 2 2 3 4 63
+2268 2 4 20 4 39
+2279 2 4 40 4 61 vs.core/prog--list--3
+2333 2 -2 11 -2 37 vs.core/prog-h-concat-async?
+2340 2 2 3 4 63
+2341 0 0 0 0 0

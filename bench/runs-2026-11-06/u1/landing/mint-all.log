@@ -1,0 +1,189 @@
+MINT-RECORDS: builder /home/user/wt-1brc/vs/src/vs/kernel/wasm/valuescript.wasm sha256 6dfaae213161… · 5 file(s) · jobs 4 · mode serial
+SERIAL src/vs/analyzer.vs: rc 0 · wall 107.3s · E rows 0
+SERIAL src/vs/core.vs: rc 0 · wall 169.9s · E rows 0
+SERIAL src/vs/jit_wasm.vs: rc 0 · wall 125.4s · E rows 0
+SERIAL src/vs/macros.vs: rc 0 · wall 106.9s · E rows 0
+SERIAL src/vs/wasm/backend.vs: rc 0 · wall 48.5s · E rows 0
+RECORDS-WRITE: units 2598 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/core.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 809 · records changed 50 · diverged 0
+RECORDS-CHANGED vs.analyzer/f1-mode
+RECORDS-CHANGED vs.analyzer/f1-on?
+RECORDS-CHANGED vs.analyzer/f1-verdicts
+RECORDS-CHANGED vs.analyzer/f1-helpers
+RECORDS-CHANGED vs.analyzer/f1-sites
+RECORDS-CHANGED vs.analyzer/f1-acc-from
+RECORDS-CHANGED vs.analyzer/f1-locals0
+RECORDS-CHANGED vs.analyzer/f1-local?
+RECORDS-CHANGED vs.analyzer/f1-join
+RECORDS-CHANGED vs.analyzer/f1-core-head?
+RECORDS-CHANGED vs.analyzer/f1-qname
+RECORDS-CHANGED vs.analyzer/f1-hof?
+RECORDS-CHANGED vs.analyzer/f1-core-extra-pure?
+RECORDS-CHANGED vs.analyzer/f1-string-pure?
+RECORDS-CHANGED vs.analyzer/f1-core-verdict
+RECORDS-CHANGED vs.analyzer/f1-verdict-find
+RECORDS-CHANGED vs.analyzer/f1-verdict-of
+RECORDS-CHANGED vs.analyzer/f1-verdict!
+RECORDS-CHANGED vs.analyzer/f1-qverdict
+RECORDS-CHANGED vs.analyzer/f1-struct-name?
+RECORDS-CHANGED vs.analyzer/f1-fn-literal?
+RECORDS-CHANGED vs.analyzer/f1-kids-purity
+RECORDS-CHANGED vs.analyzer/f1-fn-purity
+RECORDS-CHANGED vs.analyzer/f1-let-purity
+RECORDS-CHANGED vs.analyzer/f1-struct-purity
+RECORDS-CHANGED vs.analyzer/f1-call-purity
+RECORDS-CHANGED vs.analyzer/f1-purity
+RECORDS-CHANGED vs.analyzer/f1-fn-builder?
+RECORDS-CHANGED vs.analyzer/f1-arg-purity
+RECORDS-CHANGED vs.analyzer/f1-meta-rebind?
+RECORDS-CHANGED vs.analyzer/f1-walk-q
+RECORDS-CHANGED vs.analyzer/f1-top-name
+RECORDS-CHANGED vs.analyzer/f1-note-def!
+RECORDS-CHANGED vs.analyzer/f1-has?
+RECORDS-CHANGED vs.analyzer/f1-step-kind
+RECORDS-CHANGED vs.analyzer/f1-step-pure?
+RECORDS-CHANGED vs.analyzer/f1-rev
+RECORDS-CHANGED vs.analyzer/f1-site
+RECORDS-CHANGED vs.analyzer/f1-form-locals
+RECORDS-CHANGED vs.analyzer/f1-walk-kids
+RECORDS-CHANGED vs.analyzer/f1-walk-or
+RECORDS-CHANGED vs.analyzer/f1-direct?
+RECORDS-CHANGED vs.analyzer/f1-bare-ok?
+RECORDS-CHANGED vs.analyzer/f1-emit-names-ok?
+RECORDS-CHANGED vs.analyzer/f1-emit
+RECORDS-CHANGED vs.analyzer/f1-walk
+RECORDS-CHANGED vs.analyzer/f1-walk-top
+RECORDS-CHANGED vs.analyzer/auto-walk-eligible?
+RECORDS-CHANGED vs.analyzer/auto-walk-analyze
+RECORDS-CHANGED vs.analyzer/vs-analyze
+RECORDS-SKIPPED src/vs/analyzer.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 400 · records changed 16 · diverged 0
+RECORDS-CHANGED vs.macros/-f1-t
+RECORDS-CHANGED vs.macros/-f1-tj
+RECORDS-CHANGED vs.macros/-f1-has-recur?
+RECORDS-CHANGED vs.macros/-f1-amp?
+RECORDS-CHANGED vs.macros/-f1-beta
+RECORDS-CHANGED vs.macros/-f1-pairs
+RECORDS-CHANGED vs.macros/-f1-apply
+RECORDS-CHANGED vs.macros/-f1-body
+RECORDS-CHANGED vs.macros/-f1-arm2
+RECORDS-CHANGED vs.macros/-f1-arm3
+RECORDS-CHANGED vs.macros/-f1-lr-field
+RECORDS-CHANGED vs.macros/-f1-byte-at
+RECORDS-CHANGED vs.macros/-f1-helper
+RECORDS-CHANGED vs.macros/-f1-put
+RECORDS-CHANGED vs.macros/-f1-bindings
+RECORDS-CHANGED vs.macros/auto-walk-fold
+RECORDS-SKIPPED src/vs/macros.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 1099 · records changed 88 · diverged 0
+RECORDS-CHANGED vs.jit-wasm/w5-f3-mask-memo
+RECORDS-CHANGED vs.jit-wasm/w5-f3-on-bit
+RECORDS-CHANGED vs.jit-wasm/w5-f3-read-mask
+RECORDS-CHANGED vs.jit-wasm/w5-f3-mask
+RECORDS-CHANGED vs.jit-wasm/w5-f3-bit?
+RECORDS-CHANGED vs.jit-wasm/w5-f3a?
+RECORDS-CHANGED vs.jit-wasm/w5-f3b?
+RECORDS-CHANGED vs.jit-wasm/w5-f3c?
+RECORDS-CHANGED vs.jit-wasm/w5-f3d?
+RECORDS-CHANGED vs.jit-wasm/w5-f3e?
+RECORDS-CHANGED vs.jit-wasm/w5-f3f?
+RECORDS-CHANGED vs.jit-wasm/w5-f3h?
+RECORDS-CHANGED vs.jit-wasm/w5-f3r?
+RECORDS-CHANGED vs.jit-wasm/w5-rung-why?
+RECORDS-CHANGED vs.jit-wasm/w5-why-def
+RECORDS-CHANGED vs.jit-wasm/w5-why-frame
+RECORDS-CHANGED vs.jit-wasm/w5-why-def-set!
+RECORDS-CHANGED vs.jit-wasm/w5-why-line
+RECORDS-CHANGED vs.jit-wasm/w5-rung-undemote-key
+RECORDS-CHANGED vs.jit-wasm/w5-rung-undemote?
+RECORDS-CHANGED vs.jit-wasm/w5-demote-type
+RECORDS-CHANGED vs.jit-wasm/w5-call-mt-num
+RECORDS-CHANGED vs.jit-wasm/w5-let-env
+RECORDS-CHANGED vs.jit-wasm/w5-loop-join
+RECORDS-CHANGED vs.jit-wasm/w5-collect-pairs
+RECORDS-CHANGED vs.jit-wasm/w5-binding-mt
+RECORDS-CHANGED vs.jit-wasm/w5-rung-opname
+RECORDS-CHANGED vs.jit-wasm/w5-rung-call-mt
+RECORDS-CHANGED vs.jit-wasm/w5-rung-if-mt
+RECORDS-CHANGED vs.jit-wasm/w5-served-long-if?
+RECORDS-CHANGED vs.jit-wasm/w5-rung-mt
+RECORDS-CHANGED vs.jit-wasm/w5-rung-nilfold?
+RECORDS-CHANGED vs.jit-wasm/w5-rung-test?
+RECORDS-CHANGED vs.jit-wasm/w5-rung-mt-static
+RECORDS-CHANGED vs.jit-wasm/w5-rung-num-op?
+RECORDS-CHANGED vs.jit-wasm/w5-rung-scan
+RECORDS-CHANGED vs.jit-wasm/w5-why-veto-seq
+RECORDS-CHANGED vs.jit-wasm/w5-why-veto-kids
+RECORDS-CHANGED vs.jit-wasm/w5-why-veto
+RECORDS-CHANGED vs.jit-wasm/w5-why-frame-check
+RECORDS-CHANGED vs.jit-wasm/w5-guard-scan
+RECORDS-CHANGED vs.jit-wasm/w5-guard-try-env
+RECORDS-CHANGED vs.jit-wasm/w5-guard-try
+RECORDS-CHANGED vs.jit-wasm/w5-guard-install
+RECORDS-CHANGED vs.jit-wasm/w5-let-boolmark-env
+RECORDS-CHANGED vs.jit-wasm/w5-rng-cap
+RECORDS-CHANGED vs.jit-wasm/w5-rng-mk
+RECORDS-CHANGED vs.jit-wasm/w5-rng-within?
+RECORDS-CHANGED vs.jit-wasm/w5-rng-lit
+RECORDS-CHANGED vs.jit-wasm/w5-rng-add
+RECORDS-CHANGED vs.jit-wasm/w5-rng-sub
+RECORDS-CHANGED vs.jit-wasm/w5-rng-mul
+RECORDS-CHANGED vs.jit-wasm/w5-rng-band
+RECORDS-CHANGED vs.jit-wasm/w5-rng-ushr
+RECORDS-CHANGED vs.jit-wasm/w5-rng-shr
+RECORDS-CHANGED vs.jit-wasm/w5-rng-rem
+RECORDS-CHANGED vs.jit-wasm/w5-rng-call
+RECORDS-CHANGED vs.jit-wasm/w5-rng
+RECORDS-CHANGED vs.jit-wasm/w5-range-safe?
+RECORDS-CHANGED vs.jit-wasm/w5-emit-fold-step
+RECORDS-CHANGED vs.jit-wasm/w5-emit-rung-step
+RECORDS-CHANGED vs.jit-wasm/w5-emit-rung-int
+RECORDS-CHANGED vs.jit-wasm/w5-emit-rung-int-long
+RECORDS-CHANGED vs.jit-wasm/w5-emit-rung-call
+RECORDS-CHANGED vs.jit-wasm/w5-store-spill?
+RECORDS-CHANGED vs.jit-wasm/w5-emit-mmap-store
+RECORDS-CHANGED vs.jit-wasm/w5-emit-rung-minmax
+RECORDS-CHANGED vs.jit-wasm/w5-emit-rung-length
+RECORDS-CHANGED vs.jit-wasm/w5-emit-rung-boxed-long
+RECORDS-CHANGED vs.jit-wasm/w5-emit-rung-long-door
+RECORDS-CHANGED vs.jit-wasm/w5-emit-rung
+RECORDS-CHANGED vs.jit-wasm/w5-emit-rung-let
+RECORDS-CHANGED vs.jit-wasm/w5-emit-rung-test
+RECORDS-CHANGED vs.jit-wasm/w5-emit-call-cmp
+RECORDS-CHANGED vs.jit-wasm/w5-emit-test-node
+RECORDS-CHANGED vs.jit-wasm/w5-sc-numeric-call?
+RECORDS-CHANGED vs.jit-wasm/w5-sc-mem-pure?
+RECORDS-CHANGED vs.jit-wasm/w5-sc-pure?
+RECORDS-CHANGED vs.jit-wasm/w5-sc-elide?
+RECORDS-CHANGED vs.jit-wasm/w5-why-impure-n
+RECORDS-CHANGED vs.jit-wasm/w5-why-impure
+RECORDS-CHANGED vs.jit-wasm/w5-why-cur
+RECORDS-CHANGED vs.jit-wasm/w5-sc-open-loop?
+RECORDS-CHANGED vs.jit-wasm/w5-emit-let-value
+RECORDS-CHANGED vs.jit-wasm/w5-emit-loop-at
+RECORDS-CHANGED vs.jit-wasm/w5-emit-tail-node
+RECORDS-CHANGED vs.jit-wasm/wuni-param-env
+RECORDS-CHANGED vs.jit-wasm/w5-hold-scalar-node?
+RECORDS-SKIPPED src/vs/jit_wasm.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 245 · records changed 15 · diverged 0
+RECORDS-CHANGED vs.wasm.backend/d-rung-fold
+RECORDS-CHANGED vs.wasm.backend/d-rung-step
+RECORDS-CHANGED vs.wasm.backend/d-rung-int
+RECORDS-CHANGED vs.wasm.backend/d-rung-int-long
+RECORDS-CHANGED vs.wasm.backend/d-mmap-store
+RECORDS-CHANGED vs.wasm.backend/d-rung-call
+RECORDS-CHANGED vs.wasm.backend/d-emit-rung
+RECORDS-CHANGED vs.wasm.backend/d-rung-minmax
+RECORDS-CHANGED vs.wasm.backend/d-rung-length
+RECORDS-CHANGED vs.wasm.backend/d-rung-boxed-long
+RECORDS-CHANGED vs.wasm.backend/d-rung-long-door
+RECORDS-CHANGED vs.wasm.backend/d-rung-test
+RECORDS-CHANGED vs.wasm.backend/d-emit-loop-at
+RECORDS-CHANGED vs.wasm.backend/d-emit-call-cmp
+RECORDS-CHANGED vs.wasm.backend/d-emit-test-node
+RECORDS-SKIPPED src/vs/wasm/backend.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-STAMPS: 27403 stamps over 9395 definitions
+RECORDS-CHECK-KERNEL: 3306 kernel-port records · layout kernel · minter 7ef0932c706badf9 3248 e91d30315ce9f4b9 58
+RECORDS-CHECK: definitions 9395 · stale 0 · doubled 0 · layout value 4452 collection 97 none 1637 · untagged 0 · unpriced 0 · minter ca2aa188bc68f25a 6089 (shown equivalent per file: 0ce8bb996ea7e2dc 2ca3f37beffe6dbc 3593378239516c4f 4ad65be39530a754 690665cd560eb724 6dfaae213161917f 7ef0932c706badf9 c3b47e11c89b6c6a e91d30315ce9f4b9 ee761ffad561d490)
+MINT-RECORDS-SERIAL: wall 582.5s · tree at /home/user/u1b-work/rec · session wall-sum 558.1s

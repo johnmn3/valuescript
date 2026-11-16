@@ -1,0 +1,16 @@
++
+<
+deref
+form-count
+form-nth
+nil?
+str
+vs.analyzer-scope/nsc-name
+vs.analyzer/accumulator-2
+vs.analyzer/agg-has-redefs?
+vs.analyzer/agg-shifts
+vs.analyzer/f1-on?
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.macros/defn-core

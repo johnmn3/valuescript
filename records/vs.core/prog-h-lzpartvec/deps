@@ -2,7 +2,7 @@
 <
 vs.core/lazy-cell
 vs.core/lazy-seq*
+vs.core/lazy-seq-gen-w
+vs.core/prog-h-lzpvcells
 vs.core/rt-nil
-vs.core/rt-seq-from
-vs.core/rt-vslice
 vs.macros/defn-core

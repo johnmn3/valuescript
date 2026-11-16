@@ -164,9 +164,15 @@
      ;; count @+16, slots @+24+4i — raw slab offsets): a builder's DATA block 'vec ' (1986356000; fill is the count, cap @+20 is zeroed once it is sealed
      ;; into a FORM), a builder HANDLE 'ACCB' (element kind @+12, data block @+24, len @+28), a lazy seq 'LZSQ' (thunk, realized flag, value) and a
      ;; cons cell 'CONS' (first, rest); an atom / volatile cell is told by the i64 @+0 (program_runtime.vs katom / rt-volatile-new)
+     ;; A lazy seq's STATE 'LZST' (core.vs lazy-seq* / lazy-force / lazy-run, 1BRC b1 PLANS.md Area 1 Option A): the value its
+     ;; carrier's atom holds — slot 0 f or v (its one reference), slot 1 the tag (0 pending · 1 claimed · 2 realized, a raw
+     ;; int), slot 2 the claiming thread's id (a raw int). Imaged by identity (eve.vs _slot_image tier 4: no CID, no flat
+     ;; kind), so its atom's CAS is an identity CAS. Its head [0x54535A4C][FORM][~tk] matches no _tier2_span CID, no
+     ;; _val_kind CID and no _slot_flat_kind key.
      (wasm/global RT_TK_VEC_FORM 1986356000)
      (wasm/global RT_TK_ACCB     1111704385)
      (wasm/global RT_TK_LZSQ     1364417100)
+     (wasm/global RT_TK_LZST     1414748748)   ;; 'LZST' 0x54535A4C
      (wasm/global RT_TK_CONS     1397641027)
      (wasm/global RT_FORM_COUNT_OFF 16)
      (wasm/global RT_FORM_SLOTS_OFF 24)

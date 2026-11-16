@@ -1,0 +1,26 @@
+vs-record 1
+name vs.macros/-agg-def-fold-p1?
+source src/vs/macros.vs
+span sha256:cffc58f18018a4d6421aa61e83b4a1201bb1aa9cb11e39b5bcaf355df63c979e 3039
+module fn fn.wasm sha256:b339fff611065a74911bf9381af74ffe32d567c346281376799aa1bab1defb94 3208 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.macros/-agg-find-site"
+leaf fn 2 "vs.macros/-agg-resolve-qname"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/makeVector"
+leaf fn 9 "vs.macros/-agg-decompose"
+leaf fn 10 "vs.macros/-agg-stage-pure?"
+leaf fn 11 "reduce"
+leaf fn 12 "vs.macros/agg-recognise"
+leaf fn 13 "p1"
+leaf fn 14 "vs.macros/-kw-is?"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-acc1
+inline vs.macros/-make-vector
+layout value
+minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272 cutoff=756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

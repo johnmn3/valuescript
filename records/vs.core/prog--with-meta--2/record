@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--with-meta--2
 source src/vs/core.vs
 span sha256:419c39f169c1bd10c1cf41dbcf17bcf788a79f1fd819723c90a4d13678b925d7 1426
-module fn fn.wasm sha256:c3194871288cff56c6aa88bbb9222ebc1ac22f4f2ffe564d0be3793c17e40f0c 4602 kind=1
+module fn fn.wasm sha256:b04f3c8b7704a3f7d9fac1bb24b7a49564426d107bb50056397da9a18170986f 4864 kind=1
 module clo-148e03ad05ea9add clo-148e03ad05ea9add.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-148e03ad05ea9add capc=1 argc=0
 leaf fn 0 "vs.core/rt-kroot?"
 leaf fn 1 "vs.core/rt-transient?"
@@ -29,19 +29,22 @@ leaf fn 21 "vs.core/rt-fn-copy"
 leaf fn 22 "vs.core/rt-klist?"
 leaf fn 23 "vs.core/rt-seqview?"
 leaf fn 24 "vs.core/rt-lazy?"
-leaf fn 25 "vs.core/prog--seq"
-leaf fn 26 "identity"
-leaf fn 27 "clo-148e03ad05ea9add"
-leaf fn 28 "vs.core/lazy-seq*"
-leaf fn 29 "vs.core/rt-accnew"
-leaf fn 30 "vs.core/rt-acc-cat"
-leaf fn 31 "vs.core/rt-seq-from-raw"
-leaf fn 32 "vs.core/rt-seq-from"
-leaf fn 33 "vs.core/rt-cons-mark!"
-leaf fn 34 "vs.core/rt-kvec?"
-leaf fn 35 "vs.core/rt-vecform?"
-leaf fn 36 "vs.core/rt-acc?"
-leaf fn 37 "vs.core/prog--vec--1"
+leaf fn 25 "vs.core/line-range?"
+leaf fn 26 "vs.core/prog--seq"
+leaf fn 27 "identity"
+leaf fn 28 "clo-148e03ad05ea9add"
+leaf fn 29 "vs.core/lazy-seq*"
+leaf fn 30 "vs.core/rt-accnew"
+leaf fn 31 "vs.core/rt-acc-cat"
+leaf fn 32 "vs.core/rt-seq-from-raw"
+leaf fn 33 "vs.core/rt-seq-from"
+leaf fn 34 "vs.core/rt-cons-mark!"
+leaf fn 35 "vs.core/line-view?"
+leaf fn 36 "vs.core/prog-h-tuple?"
+leaf fn 37 "vs.core/rt-kvec?"
+leaf fn 38 "vs.core/rt-vecform?"
+leaf fn 39 "vs.core/rt-acc?"
+leaf fn 40 "vs.core/prog--vec--1"
 inline vs.core/prog-h-meta-cce
 inline vs.core/prog-h-meta-list
 inline vs.core/prog-h-meta-same?
@@ -49,4 +52,4 @@ inline vs.core/prog-h-meta-side
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

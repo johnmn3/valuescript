@@ -1,0 +1,26 @@
+vs-record 1
+name vs.macros/-agg-splice-forbidden?
+source src/vs/macros.vs
+span sha256:96dd4a10c1fa30819ed0156ef04dc1ea043646ae78d3fc69febcc1490fcc53ed 577
+module fn fn.wasm sha256:b01b95169f7681a1f56835843ebd31a83db197443d1e4b8cf57f7c4c57490c59 5434 kind=1
+leaf fn 0 "recur"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "loop"
+leaf fn 3 "loop*"
+leaf fn 4 "fn"
+leaf fn 5 "fn*"
+leaf fn 6 "letfn"
+leaf fn 7 "letfn*"
+leaf fn 8 "try"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.reader-host/isSet"
+leaf fn 12 "vs.form-runtime/formCount"
+leaf fn 13 "vs.macros/-fnth"
+leaf fn 14 "quote"
+leaf fn 15 "vs.macros/-agg-splice-forbidden?"
+inline vs.macros/-agg-head
+inline vs.macros/-coll-form?
+inline vs.macros/-val-eq
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

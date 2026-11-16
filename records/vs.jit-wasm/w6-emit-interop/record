@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-interop
 source src/vs/jit_wasm.vs
 span sha256:98ac1f238c9f5ecfceb66d893b3130e219fd513281aeec4c77bdd29e98426f19 3891
-module fn fn.wasm sha256:3077d29455dbd3fed8f3201436e1b47e20e0393f842d0cdfe420d76fa2c740f5 4869 kind=1
+module fn fn.wasm sha256:14304fd258b3aa33e9b14e3c5b57b7e26f23fef1b082f731df40e030fc0682b2 4777 kind=1
 leaf fn 0 "vs.jit-wasm/host-abi"
 leaf fn 1 "vs.jit-wasm/emit-gap"
 leaf fn 2 "vs.jit-wasm/uni-flag"
@@ -47,4 +47,4 @@ inline vs.jit-wasm/wh-fi-ic1
 inline vs.jit-wasm/wh-fi-ic2
 inline vs.jit-wasm/wh-fi-ig
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

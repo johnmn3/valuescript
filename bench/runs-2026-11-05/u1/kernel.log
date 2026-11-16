@@ -1,0 +1,4 @@
+kernel-rebuild: KERNEL_KEYSTREAM=1 (kernel leg — K1: fragments run with --keystream)
+kernel-rebuild: driver compiled + linked in 98 s (5024387 B)
+kernel-rebuild: 1741 function bodies (16 s per fragment run)
+kernel-rebuild: wrote /home/user/u1-work/kernel.wat (3054824 B, 44 windows) in /home/user/u1-work/krebuild

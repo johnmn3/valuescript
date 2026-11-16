@@ -1,0 +1,9 @@
+UP84 [6] [3]
+UP88 [[] [2] [2]]
+UP92 [[1] {:vs-type "clojure.lang.Reduced", :val [1 2]} [1 2]] false
+F [[[1 2] [3]] 5 [[1 2] [3]] [(1 2) (3)] 0 7 5 {:m 1} (3 2 1) #{2 3}]
+H [5 1 [[2 4] 5]]
+S [(1 2 3) [1 2 3] (3 5) [1 2]]
+ST (\a \é \€ \😀) [\a \é \€ \😀] 4
+RK [[:a 1] [:b 2]] [[:a 1] [:b 2]] [[0 :x] [1 :y]]
+PR {:vs-type "clojure.lang.Reduced", :val 3} clojure.lang.Reduced false false false 2

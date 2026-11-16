@@ -1,0 +1,7 @@
+ANSWER 1 compile-us=33647 load-us=2896 -
+ANSWER 2 compile-us=78283 load-us=4082 decl
+ANSWER 3 compile-us=169854 load-us=11026 4950
+ANSWER 4 compile-us=285493 load-us=45524 499500 32956us
+ANSWER 5 compile-us=152174 load-us=24242 499500 14867us
+ANSWER 6 compile-us=105874 load-us=17629289 c32 4999950000 3377733us c256 4999950000 3231887us c1024 4999950000 3144762us c4096 4999950000 3209183us c32768 4999950000 3182499us plain 4999950000 1478717us
+ses.sh: done (13 requests sent; rows in /home/user/atom.broker/vs/.work/core2/k7c/rows, stderr in /home/user/atom.broker/vs/.work/core2/k7c/err)

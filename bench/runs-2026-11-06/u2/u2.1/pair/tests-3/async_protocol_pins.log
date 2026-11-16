@@ -1,0 +1,2 @@
+  WALLED(run: form 12 vs.core/strict-equal?) vs/async_protocol_pins_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1

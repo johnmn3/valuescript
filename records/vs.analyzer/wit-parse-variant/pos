@@ -12,7 +12,7 @@ vs-pos 1 relative
 540 2 4 5 15 91
 570 2 5 15 5 45 vs.analyzer/wit-at?
 1080 2 5 11 5 75 or
-1169 2 5 46 5 74 vs.analyzer/wit-at?
+1169 2 -15 7 -15 37 vs.analyzer/wit-at?
 1677 2 5 11 5 75 or
 1758 2 5 7 15 90
 1760 2 6 27 6 63 vs.analyzer/accumulator-3
@@ -32,7 +32,7 @@ vs-pos 1 relative
 2646 2 10 22 10 58
 2702 2 10 13 13 103
 2704 2 11 24 11 76
-2706 2 -1 49 -1 98 vs.analyzer/wit-parse-pos
+2706 2 11 41 11 59 vs.analyzer/wit-parse-pos
 2741 2 11 24 11 76
 2760 2 10 13 13 103
 2762 2 12 24 12 57 vs.analyzer/wit-match

@@ -44,7 +44,7 @@ differs from it; after an edge changes, `--write-doc` rewrites the block.
 |---:|---|---|---|---|
 | 1 | `kernel.wasm` | `env` | the memory | ↓ 0 |
 | 2 | `runtime.wasm` | `env` | the memory | ↓ 0 |
-| 2 | `runtime.wasm` | `alloc` `atom` `eve` `hamt` `kernel` `list` `sha256` `string` `vec` | `kernel.wasm`, by name | ↓ 1 |
+| 2 | `runtime.wasm` | `alloc` `atom` `eve` `hamt` `kernel` `list` `string` `vec` | `kernel.wasm`, by name | ↓ 1 |
 | 2 | `runtime.wasm` | `host` | the host: no body of the cut may reach it | host |
 | 3 | `slab-io.wat` | `env` | the memory | ↓ 0 |
 | 3 | `slab-io.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
@@ -62,8 +62,6 @@ differs from it; after an edge changes, `--write-doc` rewrites the block.
 | 3 | `program-runtime.wat` | `bake` | bake-time constants: interned names' offsets | const |
 | 3 | `closures.wat` | `env` | the memory | ↓ 0 |
 | 3 | `closures.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
-| 4 | `vs1_node.wasm` | `env` | the memory | ↓ 0 |
-| 4 | `vs1_node.wasm` | `h` `k` `u` | host legs: a layer 1–3 body, a dispatcher or a trap stub | ↓ 1–3 |
 | 5 | `boot.wat` | `env` | the memory | ↓ 0 |
 | 5 | `boot.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
 | 5 | `boot.wat` | `runtime` | `runtime.wasm` | ↓ 2 |

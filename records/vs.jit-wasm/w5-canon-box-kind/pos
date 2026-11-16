@@ -4,7 +4,7 @@ vs-pos 1 relative
 420 2 2 7 2 56
 422 2 2 22 2 44 vs.jit-wasm/w5-nil-literal?
 602 2 2 7 2 56
-603 2 -4 13 -4 56 vs.jit-wasm/w5-boolmark-kind
+603 2 2 45 2 55
 616 2 2 7 2 56
 697 2 2 3 4 63
 699 2 3 5 3 61

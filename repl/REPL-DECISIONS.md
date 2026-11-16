@@ -247,7 +247,7 @@ Each was measured in a compiled program (not only through the REPL) unless noted
 | a fixed arity n beside `[n-params & more]` | `(fn ([x y z] 1) ([x y z & m] …))` with 3 args runs the variadic arm | the evaluator never emits that shape |
 | a `def`'d 5-arm fn under `reduce` | "Wrong number of args (2) passed to a fn" (the same shape inside a map works) | not hit by the REPL |
 | `parse-long` trips | `(parse-long "4")` | the journal reads digits itself; a user call is a printed error |
-| `keys` / `vals` answer vectors | `(pr-str (keys {:a 1}))` → `[:a]` | shown as the language does; the old engine's case pinned to it |
+| ~~`keys` / `vals` answer vectors~~ CLOSED: they answer Clojure's seqs (measured 2026-11-10, pairs c0ed2a39 and 756da5f9: `(keys {:a 1 :b 2})` → `(:a :b)`, `(seq? (keys …))` → true, compiled and in the REPL) | `(pr-str (keys {:a 1}))` → `[:a]` (2026-10-03) | shown as the language does; session_test's case now pins Clojure's `(:a :b)` (D72) |
 | integer division by zero through `/`'s value traps | `(/ 10 0)` via the value | the REPL's `/`, `quot`, `rem`, `mod` call directly; a zero integer divisor is `Divide by zero` |
 | `assoc` value above 3 args, `(apply max …)` | §1.4 | REPL functions |
 | the reader traps on malformed input; `pr-str` re-encodes bytes ≥ 0x80 (D2a: landed 2026-10-04, §4) | §4 D2c, D2a | E6; recorded |

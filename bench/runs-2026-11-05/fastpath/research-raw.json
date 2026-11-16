@@ -1,0 +1,1185 @@
+{
+ "measure": {
+  "table": [
+   {
+    "variant": "C reference: cfast.c (gcc -O3 -march=native)",
+    "rows": "500k",
+    "workers": "1",
+    "wall": "11 ms (median of 3)",
+    "maxrss": "12.7 MiB",
+    "identical": "yes, byte-identical (it is the reference)",
+    "command": "/home/user/b1work/cfast /home/user/b1work/data/v500k.txt --workers 1"
+   },
+   {
+    "variant": "C reference: cfast.c",
+    "rows": "500k",
+    "workers": "4",
+    "wall": "11 ms",
+    "maxrss": "12.7 MiB",
+    "identical": "yes",
+    "command": "/home/user/b1work/cfast <v500k> --workers 4"
+   },
+   {
+    "variant": "C reference: cfast.c",
+    "rows": "5M",
+    "workers": "1",
+    "wall": "85 ms (about 16 ns a row)",
+    "maxrss": "67.7 MiB",
+    "identical": "yes",
+    "command": "/home/user/b1work/cfast /home/user/b1work/data/m5.txt --workers 1"
+   },
+   {
+    "variant": "C reference: cfast.c",
+    "rows": "5M",
+    "workers": "4",
+    "wall": "33 ms (about 5 ns a row)",
+    "maxrss": "69.4 MiB",
+    "identical": "yes",
+    "command": "cfast <m5> --workers 4"
+   },
+   {
+    "variant": "VSv2 hand-tuned: bench_mmap.vs (one print form wrapped in a defn, see notes) on wasmtime vs-mesh, pair 6dfaae213161917f",
+    "rows": "500k",
+    "workers": "1",
+    "wall": "201 ms (worker loop 22 ms, about 44 ns a row; output formatting 45 ms)",
+    "maxrss": "52.3 MiB",
+    "identical": "yes, byte-identical",
+    "command": "cd /home/user/b1work/fastpath && env -i PATH=$PATH HOME=$HOME VS_MESH_MMAP=1 python3 /home/user/wt-1brc/vs/term/hosts/wasmtime/vs-mesh bench_mmap_p.threads.wasm --workers 1 -- /home/user/b1work/data/v500k.txt 1 8388608 phases"
+   },
+   {
+    "variant": "VSv2 hand-tuned: bench_mmap.vs",
+    "rows": "500k",
+    "workers": "4",
+    "wall": "200 ms (workers 7-18 ms each)",
+    "maxrss": "55.5 MiB",
+    "identical": "yes",
+    "command": "same as above, with --workers 4 -- <v500k> 4 8388608 phases"
+   },
+   {
+    "variant": "VSv2 hand-tuned: bench_mmap.vs",
+    "rows": "5M",
+    "workers": "1",
+    "wall": "449 ms (worker loop 220-249 ms, about 44-50 ns a row; +55 ns a row at the margin from 500k to 5M)",
+    "maxrss": "54.1 MiB",
+    "identical": "yes",
+    "command": "same, -- /home/user/b1work/data/m5.txt 1 8388608 phases"
+   },
+   {
+    "variant": "VSv2 hand-tuned: bench_mmap.vs",
+    "rows": "5M",
+    "workers": "4",
+    "wall": "281 ms (workers 57-111 ms; about 18 ns a row at the margin)",
+    "maxrss": "81.1 MiB",
+    "identical": "yes",
+    "command": "same, --workers 4 -- <m5> 4 8388608 phases"
+   },
+   {
+    "variant": "VSv2 vanilla_1brc.vs, default settings (u1m's v.wasm on pair 6dfaae21)",
+    "rows": "500k",
+    "workers": "1",
+    "wall": "27,885 ms (1 run; about 56 us a row, about 2,500x C)",
+    "maxrss": "959.6 MiB",
+    "identical": "yes",
+    "command": "cd /home/user/b1work/u1m && wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /home/user/b1work/data::/ v.wasm /v500k.txt 250000"
+   },
+   {
+    "variant": "VSv2 vanilla_1brc.vs, best setting (inliner + VS_TALLY_FLUSH=batched + VS_EEK=skip-when-ks-off)",
+    "rows": "500k",
+    "workers": "1",
+    "wall": "27,274 ms (1 run; included the inliner's first compile)",
+    "maxrss": "1,961 MiB (first-compile peak)",
+    "identical": "yes",
+    "command": "same, plus -C inlining=y --env VS_TALLY_FLUSH=batched --env VS_EEK=skip-when-ks-off"
+   },
+   {
+    "variant": "VSv1 a7d939d1 bench_parallel.vlj (heap make-array table; the commit that says 'correct output verified')",
+    "rows": "500k",
+    "workers": "1",
+    "wall": "2,109 ms (start-up alone is 1,837 ms at 1k rows)",
+    "maxrss": "261 MiB",
+    "identical": "aggregation correct; 23 means differ by double rounding in the bench's own formatter",
+    "command": "cd /home/user/v1-a7d939d1/valscript && node bin/valjean.js bench/1brc/bench_parallel.vlj -- /home/user/b1work/data/v500k.txt 1"
+   },
+   {
+    "variant": "VSv1 a7d939d1 bench_parallel.vlj",
+    "rows": "500k",
+    "workers": "4",
+    "wall": "2,787 ms",
+    "maxrss": "741 MiB",
+    "identical": "aggregation correct; double rounding only",
+    "command": "same, ... -- <v500k> 4"
+   },
+   {
+    "variant": "VSv1 a7d939d1 bench_parallel.vlj (FASTEST VSv1 that runs correctly)",
+    "rows": "5M",
+    "workers": "1",
+    "wall": "4,862 ms (about 605 ns a row at the margin)",
+    "maxrss": "449.5 MiB",
+    "identical": "aggregation correct; 26 means differ by double rounding",
+    "command": "same, ... -- /home/user/b1work/data/m5.txt 1"
+   },
+   {
+    "variant": "VSv1 a7d939d1 bench_parallel.vlj",
+    "rows": "5M",
+    "workers": "4",
+    "wall": "4,060 ms (about 230-283 ns a row at the margin)",
+    "maxrss": "1,294 MiB",
+    "identical": "aggregation correct; double rounding only",
+    "command": "same, ... -- <m5> 4"
+   },
+   {
+    "variant": "VSv1 a61419300 bench_parallel_slab.vlj (deftype Slot ^:int32 ^:mutable + typed-array, JIT field fusion)",
+    "rows": "500k",
+    "workers": "1 / 4",
+    "wall": "2,070 ms / 2,868 ms",
+    "maxrss": "275 / 811 MiB",
+    "identical": "aggregation correct; double rounding only",
+    "command": "cd /home/user/v1-a6141930/valscript && node bin/valjean.js bench/1brc/bench_parallel_slab.vlj -- <v500k> N"
+   },
+   {
+    "variant": "VSv1 a61419300 bench_parallel_slab.vlj",
+    "rows": "5M",
+    "workers": "1",
+    "wall": "5,555 ms (about 727-774 ns a row at the margin)",
+    "maxrss": "545 MiB",
+    "identical": "aggregation correct; double rounding only",
+    "command": "same, -- <m5> 1"
+   },
+   {
+    "variant": "VSv1 a61419300 bench_parallel_slab.vlj",
+    "rows": "5M",
+    "workers": "4",
+    "wall": "4,960 ms (about 380-465 ns a row at the margin)",
+    "maxrss": "1,785 MiB",
+    "identical": "aggregation correct; double rounding only",
+    "command": "same, -- <m5> 4"
+   },
+   {
+    "variant": "VSv1 a61419300 bench_parallel.vlj (heap)",
+    "rows": "500k / 5M",
+    "workers": "1",
+    "wall": "2,251 ms / 6,206 ms",
+    "maxrss": "311 / 584 MiB",
+    "identical": "aggregation correct; double rounding only",
+    "command": "cd /home/user/v1-a6141930/valscript && node bin/valjean.js bench/1brc/bench_parallel.vlj -- <file> 1"
+   },
+   {
+    "variant": "VSv1 a61419300 bench_parallel.vlj (heap)",
+    "rows": "500k / 5M",
+    "workers": "4",
+    "wall": "3,143 ms / 5,345 ms",
+    "maxrss": "968 / 1,948 MiB",
+    "identical": "aggregation correct; double rounding only",
+    "command": "same, -- <file> 4"
+   },
+   {
+    "variant": "VSv1 b6295207 bench_parallel.vlj (the commit claiming '100M rows, 4 workers, 2.0 s')",
+    "rows": "500k / 5M",
+    "workers": "4",
+    "wall": "1,377 ms / 1,553 ms: no rows processed",
+    "maxrss": "182 / 241 MiB",
+    "identical": "NO: prints '{}'. Every worker throws RangeError: defTypeArray: count must be a positive integer; the error is swallowed and each future returns nil",
+    "command": "cd /home/user/v1-wt/valscript && node bin/valjean.js bench/1brc/bench_parallel.vlj -- <file> 4 (diagnosed with /home/user/b1work/fastpath/v1-b629-dbg.vlj)"
+   },
+   {
+    "variant": "JS baseline.js (readFileSync, parseFloat, JS Map)",
+    "rows": "500k / 5M",
+    "workers": "1",
+    "wall": "222 ms / 1,597 ms (about 306 ns a row)",
+    "maxrss": "71 / 130 MiB",
+    "identical": "same values; sort order differs (localeCompare)",
+    "command": "cd /home/user/v1-a6141930/valscript/bench/1brc && node baseline.js <file>"
+   },
+   {
+    "variant": "JS parallel_fast.js (mmap addon, FNV, open addressing, integer tenths)",
+    "rows": "500k / 5M",
+    "workers": "1",
+    "wall": "181 ms / 376 ms (about 43-47 ns a row)",
+    "maxrss": "89 / 148 MiB",
+    "identical": "aggregation correct; double rounding only",
+    "command": "cd /home/user/v1-a6141930/valscript/bench/1brc && node parallel_fast.js <file> --workers 1"
+   },
+   {
+    "variant": "JS parallel_fast.js",
+    "rows": "500k / 5M",
+    "workers": "4",
+    "wall": "214 ms / 266 ms (about 12-14 ns a row)",
+    "maxrss": "142 / 208 MiB",
+    "identical": "aggregation correct; double rounding only",
+    "command": "same, --workers 4"
+   },
+   {
+    "variant": "JS parallel_swar.js",
+    "rows": "500k / 5M",
+    "workers": "1 / 4",
+    "wall": "500k 174 / 248 ms; 5M 391 / 272 ms",
+    "maxrss": "89-148 / 146-207 MiB",
+    "identical": "aggregation correct; double rounding only",
+    "command": "cd /home/user/v1-a6141930/valscript/bench/1brc && node parallel_swar.js <file> --workers N"
+   },
+   {
+    "variant": "JS parallel.js (mmap, parseFloat, JS object)",
+    "rows": "500k / 5M",
+    "workers": "1 / 4",
+    "wall": "500k 247 / 251 ms; 5M 1,045 / 556 ms",
+    "maxrss": "94-152 / 155-223 MiB",
+    "identical": "same values; sort order differs",
+    "command": "same dir, node parallel.js <file> --workers N"
+   },
+   {
+    "variant": "JS jsref.mjs (repo's JS reference of record, fs range reads)",
+    "rows": "500k / 5M",
+    "workers": "4",
+    "wall": "231 ms / 390 ms",
+    "maxrss": "158 / 228 MiB",
+    "identical": "yes, byte-identical",
+    "command": "cd /home/user/wt-1brc/vs/bench/1brc && node jsref.mjs <file> --workers 4"
+   }
+  ],
+  "notes": "Everything below is measured here unless marked otherwise. Box: 4 vCPU Intel Xeon @ 2.10 GHz, 15 GB, Node v24.22.1, wasmtime 45.0.1, gcc 13.3. The VSv2 pair is 6dfaae213161917f (the installed u1m \"new\" pair). Runs went one at a time on 2026-11-05 between 8:14 and 8:22 PM ET. Each wall time is the median of 3 runs after a warm-up, timed by rss.py. I checked every output against cfast with /home/user/b1work/fastpath/check2.py. Logs are in /home/user/b1work/fastpath/: run-v500k.log, run2.log, summary.txt, marginal.txt, and the v500k/, m5/, v1k/ and vanilla/ folders. \"Margin\" means the extra time per row going from 500k to 5M rows, which takes start-up out. One overlap: my b6295207 debug probe ran during the a61419300 heap 1-worker 5M run3 (8:21 PM ET); that run, 5,903 ms, is in line with the other two.\n\nHEADLINE: VSv1's fast results were never close to C on this box. Its best program that gives correct output is a7d939d1 bench_parallel.vlj: 5M rows in 4.86 s on 1 worker (about 605 ns a row) and 4.06 s on 4 workers (about 230-280 ns a row).\n- VSv2's hand-tuned bench_mmap does the same rows at about 44-55 ns a row on 1 worker and 18 ns a row on 4 workers. That is about 11x faster than VSv1 and within about 3x of cfast (16 / 5 ns a row) and parallel_fast.js (43 / 12 ns a row).\n- VSv2's vanilla program is about 56 us a row: about 1,000x slower than VSv2 hand-tuned and about 90x slower than VSv1's hand-written bench.\n- So the gap to close is vanilla to the hand-tuned shape. VSv1 has no faster architecture to copy.\n\nTHE '2.0 s / 100M rows' VSv1 CLAIM DOES NOT REPRODUCE. I checked out its commit, b6295207 (git fetch --depth=1 into /home/user/v1-wt, because the wt-1brc clone is shallow). It prints '{}' at 1k, 500k and 5M rows.\n- Each worker throws \"RangeError: defTypeArray: count must be a positive integer\". The worker-side (typed-array Slot_ TABLE-SIZE) does not see TABLE-SIZE. thread-future swallows the error, the future returns nil, and the merge's (when result ...) skips it.\n- The 1.4-1.6 s it takes is start-up with no rows processed.\n- So the commit's 2.0 s is very likely a timing of workers that did nothing. That matches a7d939d1, which reverted to known-good code 1 h 50 min later. This is inference from a reproduction on this box; I cannot see the original box's state.\n- I also tried --no-cache: \"($.process_chunk || $ns.user/process-chunk) is not a function\" on the worker.\n\nVSv1's verified historical numbers agree with this box. a61419300's commit message says 10M rows on 1 thread took 9.0 s, about 900 ns a row. Here: 727-879 ns a row on 1 worker.\n\nHOW VSv1 WAS 'FAST' (read from source):\n- Its JIT emitted plain JS that V8 optimised. loop/recur became a while(true) inside an immediately-invoked function (a61419300 jit.js:1352). aget and arithmetic became JS operators (_INTRINSICS_BINOP jit.js:799).\n- (.-f (typed-array-nth arr i)) was fused to $.slabArrayGet/Set (jit.js:1553-1590). That is one Int32Array index with cached stride and offsets (core.js:3331).\n- The bench itself was hand-written: a byte loop over a Buffer, FNV hash, integer tenths, a 4096-slot open-addressing table, one thread-future per byte range, and names decoded only on first sight.\n- On this box the slab struct-array version is SLOWER than the heap version at a7d939d1 (727 vs 605 ns a row on 1 worker) and uses more memory (each worker readFileSyncs the whole file; maxrss reaches 1.3-1.9 GB at 4 workers).\n\nHOW VSv2 HAND-TUNED IS FAST (bench_mmap.vs:68-160):\n- One flat loop/recur state machine. Every piece of state (p, h, idx, temp, namelen, cpk, ntop) is an unboxed loop scalar on the 1-ns side of the boxing cliff (perf-1brc-revive-STATUS.md:832-837).\n- An 8-byte SWAR scan for ';', a branchless digit parse, and raw mmap/i32 loads and stores into a 32-byte-stride table. Nothing is allocated per row.\n- At 500k, wall time is mostly host start-up (about 170 ms at 1k rows) plus 45 ms of formatting in the language.\n\nWHAT TO AUTOMATE (inference, not measured):\n- The vanilla program's cost is the per-row [name t] and [min sum max cnt] vectors (about 1.3 KB a row: perf-1brc-vanilla-2026-10-25.md:95-98), the lazy cells, and the tally scopes. The program's own work is under 5% (runs-2026-11-05/b1/ANALYSIS.md).\n- The compiler must do what the hand-tuned author did:\n  1. scalar-replace the per-row tuple;\n  2. lay a stable-shape accumulator literal out as a fixed-stride slot in a flat open-addressing table keyed by name bytes, instead of a HAMT of vectors;\n  3. lower split-lines/index-of/subs/parse-long over a slurped file to byte-range loops on the rung;\n  4. turn pmap over partition-all into one byte range per worker.\n- VSv1 automated none of these. Its auto-par-fuse peaked at 27 us a row (afec2d19, per the reader findings).\n\nPROBLEMS FOUND (not fixed; this task was read-only):\n1. bench_mmap.vs and bench_stream.vs do not compile on the installed pair or the old pair. vs-wasm-leg exits 77 at form 71, vs.jit-wasm/emit-gap. The 10-28 pair e207ce8bf1 names it as \"G 71 NDO brc-mmap/entries\", i.e. top-level (def entries (sort (window->strings dst))) at bench_mmap.vs:290. VS_UNI_FRAME=why prints \"UNI-GAP w5-emit-typed: type 1313755936\" ('NNS '). I ran /home/user/b1work/fastpath/bench_mmap_p.vs, which wraps the three output lines in (defn print-out [w] ...). The hot path is unchanged, and the output is byte-identical to C at 500k and 5M.\n2. bench_mmap at 4 workers on the 1k-row file (/home/user/b1work/data/v1k.txt, 13,725 B) gives the right numbers but 184 of 375 station names are NUL bytes (fastpath/v1k/v2-mmap-4w-*.out, 3 of 3 runs). The 1-worker run, and the 500k and 5M runs at 4 workers, are identical to C.\n3. The rounding formula in VSv1's bench, parallel_fast.js and parallel_swar.js, (Math.round(sum*10/count)/100).toFixed(1), rounds twice. At 500k, 23 station means come out 0.1 low; check2.py confirms the aggregation itself is exact.\n4. Unexplained: the VSv2 vanilla default ran 27.9 s here against u1m's 33.1-33.5 s with the same v.wasm and pair (vs/bench/runs-2026-11-05/u1m/run.log). The best setting gave 27.3 s, matching u1m's 27.4 s.\n\nSETUP (outside the repo; /home/user/wt-1brc is unchanged):\n- I created the repo /home/user/v1-wt (b6295207) and its worktrees /home/user/v1-a7d939d1 and /home/user/v1-a6141930.\n- I built VSv1's eve.atom mmap_cas native addon with node-gyp --nodedir=/opt/node24, because the headers download got ECONNREFUSED. It was copied into each worktree.\n- valjean auto-ran npm install there."
+ },
+ "check": {
+  "errors": [
+   {
+    "claim": "\u00a75 Step 0: the three hand-written intermediate programs vanilla_fused_1brc.vs, vanilla_rung_1brc.vs and vanilla_inplace_1brc.vs (perf-1brc-revive-STATUS.md:814-816) were planned and 'None was written.'",
+    "problem": "Contradicted by the next ledger entry. perf-1brc-revive-STATUS.md:818-823 (2026-10-25 10:55 PM ET) records all three applied by hand and measured, every output identical to C. The serial fold per 100k / 200k rows went from vanilla 2,222 / 5,482 ms to fused 1,954 / 3,820, then rung-parse 1,707 / 3,321, then in-place 1,354 / 2,764. Its headline is 'The three passes the lane named, hand-applied, buy 1.6\u20132\u00d7 together, not 1,000\u00d7', and its conclusion is 'the gap is per-operation cost, not shape; the rung is a 500\u00d7 cliff'. The .vs files are not in the tree (only the banked revive2/variants-*.txt are named), but the measurement exists.",
+    "correction": "Say the variants were written and measured on 2026-10-25 (on an older pair), and that they bought only 1.6\u20132\u00d7. The report's thesis that 'the program's shape has to change' and its F1\u2013F5 ceiling of ~45 ns a row have to be weighed against that measured result. Re-running the variants on today's pair is the real Step 0."
+   },
+   {
+    "claim": "The speed came from 'flat integer storage plus a call-free byte loop, not from the struct type itself'. Evidence: the slab version (a6141930, ~727 ns a row) is slower than the heap version (a7d939d1, ~605 ns a row). F5 repeats this ('heap 605 vs slab 727').",
+    "problem": "This compares across commits with different runtimes. At the same commit a6141930, the struct-array slab bench is FASTER than the heap bench. On 1 worker it is 727\u2013774 ns a row against 833\u2013879 for heap; on 4 workers 382\u2013465 against 384\u2013489 (marginal.txt). The same holds for wall time: 5,555 vs 6,206 ms at 5M, 1 worker (summary.txt). The commit message for a61419300b reports slab at parity or faster as well. Also, the a7d939d1 'heap table' is not flat integer storage. It is an array of 4,096 small JS arrays, each `(make-array 0 999999 -999999 0 0 nil)` with a name in slot 5 (a7d939d1:valscript/bench/1brc/bench_parallel.vlj:9-12).",
+    "correction": "At the same commit, the struct array matched or beat the heap array. The 605 vs 727 gap reflects the runtime change between a7d939d1 and a61419300, not the storage layout. No measurement here separates 'flat integer storage' from the struct type."
+   },
+   {
+    "claim": "The struct-array version 'also uses more memory: 1.3\u20131.9 GB at 4 workers'.",
+    "problem": "In summary.txt, the slab bench's 4-worker maxrss is 811 MiB at 500k and 1,785 MiB at 5M. The 1.3 GB figure belongs to the a7d939d1 heap bench (1,294 MiB), and 1.9 GB to the a6141930 heap bench (1,948 MiB). At the same commit, heap uses more memory than slab (968 / 1,948 MiB vs 811 / 1,785 MiB).",
+    "correction": "At 4 workers the slab bench uses 0.8\u20131.8 GB. Every VSv1 bench uses a lot of memory because each worker calls file-bytes on the whole file (bench_parallel_slab.vlj:80, :91). The struct type is not the cause."
+   },
+   {
+    "claim": "Summary of what VSv1 did right: 'a flat 4096-slot open-addressing table of integer fields'.",
+    "problem": "This is true of the slab benches only. The fastest correct VSv1 bench (a7d939d1) uses an array of 4,096 heterogeneous JS arrays that include a name string (bench_parallel.vlj:6-12). Both versions use (hash, length) probing with no name compare. The merge and formatting use js/Map, js/Array and .toString interop (bench_parallel_slab.vlj:17, 53, 68-72, 94-106).",
+    "correction": "Describe the fast VSv1 bench as a hand-written byte loop over a Node Buffer with a 4,096-slot table: an array of small arrays in a7d939d1, or a deftype struct array in a6141930. Results cross threads as JS arrays and are merged in a js/Map, so this was not pure ValueScript."
+   },
+   {
+    "claim": "Lineage A: the loop/recur emission means 'V8 keeps loop integers unboxed in registers and allocates nothing per row'.",
+    "problem": "No V8 evidence (an optimisation trace or allocation profile) supports this. The cited source points the other way. emitRecur builds a fresh array per iteration, `_recurArgs = [ ... ]` (a61419300b:valscript/src/val/jit.js:1406-1410). Every loop and let is emitted as an immediately invoked `(function() { ... })()` (:1239, :1365), so the inner per-row loops create a closure on every row. Whether V8 escape-analyses these away is unmeasured. The cited jit.js:110-119 is _jitCacheGet (the slab JIT cache), not the loop emitter.",
+    "correction": "Mark the claim as inference. The emitter allocates a recur-argument array per iteration and an IIFE per nested loop or let. Whether V8 removes them is unknown. Drop the :110-119 citation."
+   },
+   {
+    "claim": "Struct-array field access is 'fused into one Int32Array index'.",
+    "problem": "The fused form is a call, `$.slabArrayGet(arr, i, \"field\")` (jit.js:1553-1590). It reads arr._slabMeta, looks up `meta.offsets[fieldName]` by string, and then does one Int32Array index (a61419300b core.js:3331-3363). It falls back to defTypeNth when the field is not int32.",
+    "correction": "Say it became one runtime call doing a cached-metadata and field-name lookup plus one Int32Array access. It removed the wrapper and getter allocation, but it is not a single index."
+   },
+   {
+    "claim": "Lineage B: `_emitFoldReduce`, effect '100k rows 24.4 \u2192 5.9 s (pool-sized chunks)' (67a2cd0d4e).",
+    "problem": "In the 67a2cd0d4e commit message, 24.4 s is the SERIAL pipe and 5.9 s is the PARALLEL pipe, both after the fix ('100k parallel: pipe=5.9s serial: pipe=24.4s speedup 4.1\u00d7'). It is not a before/after of pool-sized chunks. The run used 6 warmed workers on a 4-core sandbox. The commit puts total fold time before the fix at about 12 s.",
+    "correction": "At 67a2cd0d4e, parallel was 5.9 s against 24.4 s serial at 100k (6 workers). The pool-size fix itself took fold time from about 12 s to about 6 s, as the commit describes it."
+   },
+   {
+    "claim": "Auto-deftype: 'Allocating the stats map: 31 \u00b5s \u2192 1.25 \u00b5s' (cited to 8bae1d24c3 and repeated in F5).",
+    "problem": "The 8bae1d24c3 commit message has no such figure. Its numbers are serial ~30 \u2192 ~14 s and parallel ~7.6 \u2192 ~6.8 s at 100k, credited to auto-deftype taking the W4b TransientMap fast path. No local doc has the 31 \u2192 1.25 \u00b5s figure either. The only per-literal figure found is '23-\u00b5s/literal slab allocation into a ~2-\u00b5s JS-object allocation' (docs/auto-par-fuse/phase-8-auto-deftype.md:12). Commit 739a3fd74e measured auto-deftype alone at 1.0\u20131.1\u00d7 on 1BRC.",
+    "correction": "Remove the 31 \u2192 1.25 \u00b5s figure or cite its real source. The measured effect is serial 100k ~30 \u2192 ~14 s, combined with W4b (8bae1d24c3), and 1.0\u20131.1\u00d7 for auto-deftype alone (739a3fd74e)."
+   },
+   {
+    "claim": "'Fusion alone was worth ~10\u201330% in VSv1 (perf-1brc-revive-STATUS.md:836-837)'.",
+    "problem": "The ~10\u201330% in STATUS:836-837 comes from the VSv2 hand-applied variants of 2026-10-25 (fused 1,954 vs vanilla 2,222 ms, and 3,820 vs 5,482 ms). It is not a VSv1 measurement.",
+    "correction": "Say: 'Hand-applied fusion on VSv2 was worth ~10\u201330% (STATUS 2026-10-25 10:55 PM ET)'."
+   },
+   {
+    "claim": "\u00a73 Technique 1: the vanilla profile is tally 33.7%, allocator 20.3%, SHA 10.9% and keystream 10.5%, and 'the program's own work is 4.6%'. Scope work is '38.7% inclusive (b1/ANALYSIS.md:44-48)'.",
+    "problem": "The 4.6% row is 'the program and vs.core together' (ANALYSIS.md:39), not the program alone. The 38.7% figure is at ANALYSIS.md:52, not :44-48. The whole profile was taken on the OLD pair (d96a5aa51e72963b, pre-Unit-1; ANALYSIS.md:9), in a profiled run of 71.3 s. Epoch sampling over-weights leaf calls (b1/plans-raw.json, 'PROFILER CAVEAT'). \u00a74 calls the evidence the cost 'on VSv2 today'. Also, per plans-raw.json, the keystream is OFF in that run, so the '10.5% keystream' is mostly shim-call overhead plus eek_pool_fill.",
+    "correction": "Say 4.6% is the program plus vs.core, from a pre-Unit-1 profile on pair d96a5aa5. Cite ANALYSIS.md:52 for the 38.7%. Note that the leaf percentages are upper bounds."
+   },
+   {
+    "claim": "\u00a74 profile bound: '4.6% of 52.8 s \u2248 2.4 s, ~5 \u00b5s a row'. F7 is 'bounded at ~5 \u00b5s a row', and \u00a76 Q3 repeats this.",
+    "problem": "It combines the pre-Unit-1 pair's minimum unprofiled wall time (52.8 s, from a 52.8\u201355.9 s range) with a self-time share from a different, profiled run. Self-time attribution of 'the program and vs.core' does not bound what remains once memory management is removed: vs.core's own boxing and calls stay. The report labels it inference in \u00a74, then uses it as a hard bound in \u00a75 and \u00a76.",
+    "correction": "Call it a rough estimate from a pre-Unit-1 sampled profile, not a bound, and drop 'bounded at ~5 \u00b5s' from F7 and Q3."
+   },
+   {
+    "claim": "\u00a74: overflow checks on + and * are handled by 'Unchecked arithmetic, or overflow proved impossible \u2014 Exists in source (E1, jit_wasm.vs w5-emit-ovf-flag)'.",
+    "problem": "E1 is 'the checked `*` without the division' (perf-1brc-emitter-2026-10-25.md:23). It keeps the overflow check and makes it cheaper. It does not make arithmetic unchecked or prove overflow impossible. w5-emit-ovf-flag does exist (jit_wasm.vs:4468).",
+    "correction": "E1 (in source) removes the i64.div_s from the checked multiply. Making arithmetic unchecked automatically, or proving overflow impossible, is missing. The program has to write unchecked-* by hand."
+   },
+   {
+    "claim": "\u00a73 hand rules: 'Rule (a) alone: 6,563 ms vs 12 ms of worker time at 500k rows' (e2-alloc-gate.txt).",
+    "problem": "6,563 \u2192 12 ms is builder A vs builder C on the same 'direct' program. It is the before/after of the compiler fix E2, 'guard a parameter the body reads in a memory arm' (perf-1brc-emitter-2026-10-25.md:24, \u00a73). It is not the cost of a hand rule on today's emitter. E2 already automated that rule on the emitter lane's builder. The report never says whether E2 is in today's shipped pair.",
+    "correction": "Say this rule was automated by E2 (6,563 \u2192 12 ms of worker CPU, builder A vs C, 2026-10-25). Check whether E2 is in pair 6dfaae21 before listing it as a hand rule."
+   },
+   {
+    "claim": "\u00a75 F6: 'Vanilla 500k on 4 mesh workers: 3,161 ms fold (perf-1brc-HANDOFF.md:16-17) vs hand-tuned 4 workers at 5M: 281 ms total (measured here)'.",
+    "problem": "The two figures differ in pair (2026-10-25 vk3 vs 6dfaae21), row count (500k vs 5M) and metric (fold phase vs whole-process wall). HANDOFF:16 also records the later landed figure, 3,794\u20133,897 ms.",
+    "correction": "Compare like with like, or label the mismatch. HANDOFF also gives the landed vanilla 500k 4-worker time as 3.8\u20133.9 s."
+   },
+   {
+    "claim": "Header: 'Each figure is the median of 3 runs after a warm-up'.",
+    "problem": "summary.txt shows n=1 for both b6295207 rows and both VSv2 vanilla rows. run.sh does a warm-up run only for the v2-mmap and v1 rows. cfast, baseline.js, parallel*.js and jsref.mjs had no warm-up.",
+    "correction": "State that vanilla and b6295207 are single runs, and that the C and JS rows are medians of 3 with no warm-up."
+   },
+   {
+    "claim": "\u00a71 table: 'VSv2 vanilla, default / best setting 27,885 / 27,274 ms', next to the Unit 1 row '33.23 s, everything on; 27.39 s, batched flush + inliner'.",
+    "problem": "(a) The 27.39 s row is batched flush + key-draw skip + inliner (u1m/RESULT.md, 'Best measured setting'), not batched + inliner. (b) Today's default run (27.9 s, 1 run) disagrees with u1m's median of 3 (33.23 s) on the same v.wasm and pair by 5.3 s. The measurement notes call this unexplained, but the report's table does not flag it. (c) The '~55 \u00b5s' per-row figure is wall time divided by rows, start-up included, not the marginal figure the column defines.",
+    "correction": "Name all three switches. Flag the 27.9 vs 33.2 s default discrepancy as unexplained. Mark the vanilla per-row figure as wall time over rows."
+   },
+   {
+    "claim": "Defect 4: 'At 500k, 23 means come out 0.1 low'.",
+    "problem": "Re-checking v500k/v1-a7d939d1-bench_parallel-1w-1.out against ref-v500k.txt, the 23 differing means differ by both \u22120.1 and +0.1. Also, the live 500k run log (run-v500k.log) labels these runs DIFFERS, because it used the older checker. They classify as DOUBLE-ROUNDING-ONLY only when check2.py is re-run, and summary.txt still shows DIFFERS for them.",
+    "correction": "Say: 23 means differ by \u00b10.1 from double rounding (check2.py, re-run). Note that summary.txt's 500k column still shows DIFFERS from the earlier checker."
+   },
+   {
+    "claim": "\u00a76 and F1/F6 propose porting VSv1's fold-with-combiner emitter and automatic ->> fusion, citing L06-auto-parallel.md:60-62 only for ':combiner is accepted and ignored'.",
+    "problem": "L06:60-62 actually says 'APF-1 is *by ruling* (a8f515179, operator 2026-08-06) \u2026 this lane restores no automatic rewrite of `->>` and no tree-reduce/fold-with-combiner emitter'. evidence-ten-readers.md:661 names a8f515179 'D1 CLOSES: retire the auto-par-fuse fusor'. The current analyzer (analyzer.vs:3807) says 'No operator ruling retired it' and has re-added the hook. Repo sources conflict on whether a ruling forbids this work, and the report says nothing about it. core.vs:7422-7425 is the 3-arity pmap-sync ignoring its combiner argument, not reduce's ^{:combiner}.",
+    "correction": "Add the APF-1 / a8f515179 ruling question to \u00a76 as an open operator question before F6 is planned, and quote both conflicting sources."
+   },
+   {
+    "claim": "VSv1's 'best automatic result: 1M rows in 27 s on 4 workers, 27 \u00b5s a row'.",
+    "problem": "The number matches the source (afec2d19d2; perf-tracking.md:40-46). But that run needed the ^{:combiner merge-stats} annotation, a ^:pure parse-line hint (perf-tracking.md:21) and the opt-in VS_AUTO_DEFTYPE=1, on idiomatic_1brc_fold.vs. '4-core sandbox' comes from perf-tracking.md:7 and 8bae1d24c3, not from the afec2d19d2 commit message as stated.",
+    "correction": "Call it 'best annotated, opt-in result' and cite perf-tracking.md for the 4-core sandbox."
+   },
+   {
+    "claim": "Summary: VSv1's own automation 'was limited to lowering operators to JS (2.3\u00d7 faster) and fusing struct-field access'.",
+    "problem": "The report's own Lineage A table lists larger automatic or runtime wins: the $.name var emission (11\u00d7 at 100k, 26cab6eafe) and the encrypt:false slab (7.4\u00d7, 9c5ad18e1f).",
+    "correction": "Include the $.name emission and encrypt:false in the summary."
+   },
+   {
+    "claim": "Corrections to the premise: on this box VSv1 was never close to C; the only 'near C' VSv1 claim is b6295207's 100M in 2.0 s.",
+    "problem": "The report does not address another fast VSv1 claim: 0e5f275557 '10M 1BRC 4W: 4.4s \u2192 1.5s', about 150 ns a row. It was not reproduced. a7d939d1's message says the slab-native path on workers 'needs the pre-shared page approach before it can work', which suggests that figure may also have timed broken workers. That is unverified.",
+    "correction": "List 0e5f275557's 1.5 s claim as unverified and possibly the same failure. Also note that b6295207 was measured on a rebuilt native addon (node-gyp, Node 24) with an automatic npm install. The worker exception is reproduced here, but the original box's state is unknown."
+   },
+   {
+    "claim": "\u00a74 HAMT row evidence: 'get + assoc! \u2026 two walks, a key hash, a sealed chain' cites opt5-batchable-fraction-2026-10-19.md:31-35.",
+    "problem": "Those lines are about SHA-256 batching at hm_persistent (persistent!) and its tiny saving. They do not show two walks or a sealed chain per row. The per-op costs are in perf-1brc-revive-STATUS.md:824-829: (get tm name) ~1,230 ns, (assoc! \u2026) ~1,320 ns.",
+    "correction": "Cite the STATUS price list (STATUS:824-829) instead."
+   },
+   {
+    "claim": "Defect 1: bench_mmap.vs fails because 'vs-wasm-leg exits 77 at form 71'. The fix 'wraps the three print forms in a defn'.",
+    "problem": "The compile logs show 'V 71 0 \u2026 vs.jit-wasm/emit-gap' and 'G 71 NDO brc-mmap/entries' but record no exit code, so 77 is unverified. The diff shows the def plus two println forms replaced by one defn and a call (bench_mmap_p.vs). The measurement notes say 'one print form wrapped in a defn', which contradicts the report.",
+    "correction": "Remove the exit code or give its receipt. Describe the edit as replacing `(def entries \u2026)` and its two println forms with `(defn print-out [w] \u2026)` plus `(print-out dst)`."
+   },
+   {
+    "claim": "Lineage A spans '2026-04-12 to 04-14'. The VSv1 merge handles '~413 tuples'.",
+    "problem": "The cited commits run from 2026-04-12 7:08 PM ET (9c5ad18e1f) to 2026-04-13 1:24 PM ET (a61419300b). No 04-14 commit is cited. The data has 407 stations (stations=407 in every run), and no source for 413 was found.",
+    "correction": "Write '2026-04-12 to 04-13' and '~407 tuples', or cite the sources for 04-14 and 413."
+   }
+  ],
+  "verdict": "The same-box measurements hold up. I checked summary.txt, marginal.txt, the run logs and the phase output: the C, hand-tuned VSv2, JS and VSv1 timings match. I also confirmed three results myself. b6295207 prints {} because every worker throws a swallowed RangeError. The 1k-row, 4-worker bench_mmap output has 184 of 375 names as NUL bytes. Re-running check2.py classifies the VSv1 and parallel_fast outputs as double rounding only, with correct aggregation.\n\nThe interpretation has serious errors.\n\n1. **The slab vs heap conclusion compares across commits.** At the same commit (a6141930), the struct-array bench is faster than the heap bench: 727\u2013774 vs 833\u2013879 ns a row. The fastest heap bench is not flat integer storage either. So \"flat integer storage, not the struct type\" has no support.\n2. **Step 0's \"none was written\" is contradicted by the ledger.** perf-1brc-revive-STATUS.md (2026-10-25, 10:55 PM ET) records the three intermediate variants written by hand and measured. Together they bought only 1.6\u20132\u00d7, and the ledger concludes the gap is per-operation cost (the 500\u00d7 rung cliff), not shape. That undercuts the report's main thesis and its F1\u2013F5 ceiling of ~45 ns a row.\n3. **Several citations do not say what is claimed.**\n   - 8bae1d24c3 has no \"31 \u2192 1.25 \u00b5s\".\n   - 67a2cd0d4e's 24.4 \u2192 5.9 s is serial vs parallel, not a before/after of pool-sized chunks.\n   - STATUS:836-837's \"10\u201330%\" comes from VSv2 variants, not VSv1.\n   - The 6,563 \u2192 12 ms figure is compiler fix E2, not a hand rule.\n   - E1 makes the checked multiply cheaper; it does not make arithmetic unchecked.\n   - The 4.6% profile share is the program plus vs.core, on the pre-Unit-1 pair.\n4. **The ~5 \u00b5s a row \"bound\" is an estimate, not a bound.** It is built from a sampled profile on an older pair and should not cap F7.\n5. **Smaller issues.**\n   - The header's \"median of 3 after a warm-up\" is false for several rows.\n   - The 27.39 s Unit 1 setting omits the key-draw skip.\n   - Today's 27.9 s vanilla default disagrees with u1m's 33.2 s, and the report does not flag it.\n   - The rounding differences go both ways (\u00b10.1), not always low.\n6. **Omissions.**\n   - The report proposes porting the fold-with-combiner emitter without mentioning the APF-1 / a8f515179 ruling, on which the repo's own sources conflict.\n   - It leaves out the unverified 0e5f275557 \"10M rows, 4 workers, 1.5 s\" claim.\n\n**Supported:** VSv1 on this box was ~600 ns a row, not near C. The hand-tuned VSv2 bench is 18\u201355 ns a row and byte-identical at 500k and 5M. VSv1's language-level automation peaked at 27 \u00b5s a row with hints and opt-in flags. The near-C program of that era was the plain-JS parallel_fast.js."
+ },
+ "reads": [
+  {
+   "key": "v1-results",
+   "findings": {
+    "summary": "VSv1's fast 1BRC results came from hand-written code, not idiomatic code. Every number below was found in commit messages on GitHub johnmn3/atom.broker. The local clone is shallow: the earliest commit is 40ff8857e 2026-10-28, and older commits such as 19371a631 do not resolve locally. All of these runs were recorded by one Claude session, 01Kv6JpDvZrPCS8pZv5iCTje, on 2026-04-12/13 ET, on a box its own commits describe as \"4 CPUs\" or \"4 cores\" (a6141930, b9bd3e8e). The CPU model is never stated.\n\nFASTEST VSv1 RESULT: commit b6295207 (2026-04-13 1:00 AM ET), program valscript/bench/1brc/bench_parallel.vlj as it stood at that commit. Command, from the file's usage line: `vlj bench/1brc/bench_parallel.vlj -- <file> 4` (node valscript/bin/valjean.js). Commit message: \"100M rows (1.3GB) with 4 workers: 2.0s (vs JS parallel_fast 1.7s)\". That is about 50M rows/s, or about 20 ns a row of wall time, against plain JS at about 59M rows/s on the same run. So VSv1's best was about 0.85x the speed of hand-written V8 JavaScript (1.7 s / 2.0 s), not of C.\n\nTwo caveats on that number:\n- Neither b6295207 nor the 10M-row 1.5 s run before it (0e5f2755) says the output was checked.\n- About 1 h 50 min later, a7d939d1 (2:49 AM ET) \"Reverted to 028385a source code (last known-good state for parallel workers)\" and recorded \"10M 4W: 4.6s (correct output verified)\". The best verified 10M result after that is a6141930 (1:24 PM ET): slab 9.0 s on 1 thread / 4.9 s on 4 workers, heap 9.2 s / 5.3 s.\n\nTrajectory of the hand-tuned line, 2026-04-12/13, 4-core box:\n- solution.vlj, 1 thread: >120 s at 1M rows, with the encrypted slab.\n- encrypt:false: 22 s at 1M rows.\n- Emitting `$.name` for vars: 5.4 s at 1M rows.\n- bench_parallel at 10M rows, 1 thread / 4 workers:\n  - 39.0 s / 9.1 s at first;\n  - JIT intrinsics: 16.9 s / 4.3 s;\n  - a typed-array-nth cursor: 8.6 s on 1 thread;\n  - fused field access: 1.5 s on 4 workers;\n  - workers memory-mapping the file: 2.0 s at 100M rows.\n- Then the rollback.\n\nThe automated line (idiomatic `->>`, auto-par-fuse, VS_AUTO_DEFTYPE=1, 2026-04-29/30) peaked at 1M rows in 27 s with 4 workers (about 37k rows/s, 27 \u00b5s a row; afec2d19). That is about 1,350x slower per row than the hand-tuned 2.0 s/100M run.\n\nThe transducer line (xduce_st, 2026-04-14) peaked at about 20k rows/s on one thread (100k in 5.06 s, 9579d90b).\n\nPlain-JS references measured on 2026-04-12 (60682813, cdb5e11d):\n- baseline.js: 318 ms at 1M rows and 3052 ms at 10M rows (one thread).\n- parallel.js: 715 ms at 10M rows.\n- parallel_fast.js: 262 ms at 10M rows, with the default of cpus-1 workers (3 on that box; the commit's \"on 3 cores\" agrees); 1.7 s at 100M rows (b6295207).\n- parallel_swar.js: no timing recorded. d9d7a91f is titled \"no JS SWAR gain\".\n\nFor comparison, VSv2's hand-tuned bench is already much faster per row than any VSv1 run. These were different boxes, so read the ratio loosely: 1B rows with 4 workers in 6.04-6.17 s against cfast at 5.36-6.13 s in the same window (perf-1brc-emitter-2026-10-25.md:15 and lines 139-152), which is about 165M rows/s. In the same configuration, VSv1's hand-tuned best was about 50M rows/s and its automated best about 37k rows/s. VSv1's speed came from hand-written struct arrays, byte loops and byte-range chunks that the JIT turned into near-plain V8 code. Its language-level automation never got close.",
+    "measured": [
+     {
+      "what": "JS parallel_fast.js (mmap + worker_threads, integer tenths, FNV-1a open-addressing table, no strings in hot loop)",
+      "rows": "10M",
+      "workers": "default cpus-1 = 3 on that box (from parallel_fast.js:30 and the commit's '3 cores' extrapolation; worker count not printed in the message)",
+      "wall": "262 ms",
+      "rows_per_s": "~38.2M",
+      "host": "Node, not stated; same session's box reported as 4 cores",
+      "source": "commit 60682813ac (2026-04-12 2:22 PM ET author / 7:08 PM ET commit) message; file valscript/bench/1brc/parallel_fast.js (now vs/bench/1brc/parallel_fast.js)"
+     },
+     {
+      "what": "JS parallel.js (mmap + workers, parseFloat, JS Object)",
+      "rows": "10M",
+      "workers": "default cpus-1 (3 inferred)",
+      "wall": "715 ms",
+      "rows_per_s": "~14.0M",
+      "host": "not stated",
+      "source": "commit 60682813ac message"
+     },
+     {
+      "what": "JS baseline.js (readFileSync, byte parse, JS Map)",
+      "rows": "10M",
+      "workers": "1",
+      "wall": "3052 ms",
+      "rows_per_s": "~3.3M",
+      "host": "not stated",
+      "source": "commit 60682813ac message (also perf-impl-plan.md 'JS baseline 10M 1T 3.05s' at a61419300:valscript/docs/perf-impl-plan.md)"
+     },
+     {
+      "what": "JS baseline.js",
+      "rows": "1M",
+      "workers": "1",
+      "wall": "318 ms",
+      "rows_per_s": "~3.1M",
+      "host": "not stated",
+      "source": "commit cdb5e11dd7 (2026-04-12 2:13 PM ET) message"
+     },
+     {
+      "what": "JS parallel_fast.js",
+      "rows": "100M (1.3 GB)",
+      "workers": "not stated",
+      "wall": "1.7 s",
+      "rows_per_s": "~59M",
+      "host": "not stated (same run as the VSv1 2.0 s row)",
+      "source": "commit b629520739 (2026-04-13 1:00 AM ET) message"
+     },
+     {
+      "what": "VSv1 FASTEST: bench_parallel.vlj with deftype Slot ^:int32 ^:mutable fields in a typed-array (4096-slot open addressing), int-array sums, byte loop over a Buffer, thread-future per byte range, each worker calling file-mmap on the file",
+      "rows": "100M (1.3 GB)",
+      "workers": "4",
+      "wall": "2.0 s",
+      "rows_per_s": "~50M",
+      "host": "Node; box '4 CPUs' per same-session a61419300; model not stated",
+      "source": "commit b629520739 message; program b629520739:valscript/bench/1brc/bench_parallel.vlj. Correctness not stated; code state rolled back at a7d939d1"
+     },
+     {
+      "what": "VSv1 bench_parallel.vlj after JIT fusion of (.-f (typed-array-nth arr i)) into $.slabArrayGet/slabArraySet",
+      "rows": "10M",
+      "workers": "4",
+      "wall": "4.4 s -> 1.5 s",
+      "rows_per_s": "~6.7M",
+      "host": "not stated",
+      "source": "commit 0e5f275557 (2026-04-13 12:40 AM ET) message. Correctness not stated"
+     },
+     {
+      "what": "VSv1 bench_parallel.vlj restored to the known-good heap-array baseline (after the rollback)",
+      "rows": "10M",
+      "workers": "4",
+      "wall": "4.6 s (correct output verified)",
+      "rows_per_s": "~2.2M",
+      "host": "not stated",
+      "source": "commit a7d939d1ba (2026-04-13 2:49 AM ET) message"
+     },
+     {
+      "what": "VSv1 slab struct-array (bench_parallel_slab/v2) vs heap bench, after let-bound typed-array-nth fusion + Int32Array view",
+      "rows": "10M",
+      "workers": "1 / 4",
+      "wall": "slab 9.0 s / 4.9 s; heap 9.2 s / 5.3 s (before: slab 13.3/5.8, heap 9.0/4.5)",
+      "rows_per_s": "~1.1M (1T) / ~2.0M (4W)",
+      "host": "'4 CPUs'",
+      "source": "commit a61419300b (2026-04-13 1:24 PM ET) message"
+     },
+     {
+      "what": "VSv1 10M trajectory steps, bench_parallel.vlj (heap) and its single-thread run",
+      "rows": "10M",
+      "workers": "1 / 4",
+      "wall": "JIT intrinsics 39.0->16.9 s (1T), 9.1->4.3 s (4W); truth_ elision + BlockAddr interning 16.4 s / 3.9 s; slab typed arrays 14.5 s 1T (heap 17.7); shared prototype 12.9->10.1 s 1T; typed-array-nth cursor 10.2->8.6 s 1T",
+      "rows_per_s": "0.26M -> 1.16M (1T); 1.1M -> 2.6M (4W)",
+      "host": "4 cores (3af2525602)",
+      "source": "commits 635267c777 (Apr 12 8:14 PM ET), 028385abc0 (8:19 PM ET), ef0da1eadf (8:51 PM ET), deb8aecfa4 (10:09 PM ET), 4fd3e4aa5e (11:03 PM ET); 1a9d586496 doc says 10M 1T 10.2 s, 10M 4W 4.4-5.2 s"
+     },
+     {
+      "what": "VSv1 mmap slab workers (first parallel run)",
+      "rows": "1M",
+      "workers": "1 / 2",
+      "wall": "4.29 s / 3.01 s (warm)",
+      "rows_per_s": "~233k / ~332k",
+      "host": "4 cores",
+      "source": "commit b9bd3e8e85 (2026-04-12 7:49 PM ET) message"
+     },
+     {
+      "what": "VSv1 solution.vlj single-thread: encrypted slab -> encrypt:false -> $.name var emission",
+      "rows": "100K / 1M",
+      "workers": "1",
+      "wall": "100K: 25 s -> 3.4 s -> 1.4 s; 1M: >120 s -> 22 s -> 5.4 s",
+      "rows_per_s": "1M: ~8k -> ~45k -> ~185k",
+      "host": "not stated",
+      "source": "commits 9c5ad18e1f (Apr 12 3:38 PM ET), 26cab6eafe (4:52 PM ET)"
+     },
+     {
+      "what": "VSv1 solution.vlj single-thread, all slab-backed",
+      "rows": "1M / 10M",
+      "workers": "1",
+      "wall": "2.3 s / 21.3 s",
+      "rows_per_s": "~435k / ~469k",
+      "host": "not stated",
+      "source": "commit bf17fb8076 (2026-04-13 5:01 PM ET) message"
+     },
+     {
+      "what": "VSv1 xduce_st.vlj (transducer, chunked lazy seq, transient HAMT), best of 3",
+      "rows": "5k / 20k / 50k / 100k / 250k",
+      "workers": "1",
+      "wall": "0.32 / 1.06 / 2.59 / 5.06 / 23.4 s (original 2.1 / 5.5 / 13.5 / 32.4 / 128 s)",
+      "rows_per_s": "peak ~20k (100k)",
+      "host": "not stated",
+      "source": "commit 9579d90bd6 (2026-04-14 2:44 PM ET) message; verified in atom-broker/archive/bench-perf-history/history-verified.json"
+     },
+     {
+      "what": "VSv1 xduce_par.vlj (chunked thread-pmap), best of 5",
+      "rows": "50k / 100k / 250k",
+      "workers": "1 / 2 / 4",
+      "wall": "50k: 13.5 s (n=1), 6.4 s (n=2), 3.5 s (n=4); 100k n=2 15.8 s; 250k n=4 94 s",
+      "rows_per_s": "~14.3k (50k, n=4)",
+      "host": "not stated",
+      "source": "commit c90c427935 (2026-04-14 12:20 PM ET) message"
+     },
+     {
+      "what": "VSv1 bench_xduce.vlj (transient map + Int32Array stats)",
+      "rows": "5k",
+      "workers": "script default 2",
+      "wall": "16.7 s -> 13.2 s (chunked) -> 9.4 s; 'vs 3.9s slab imperative'",
+      "rows_per_s": "~530",
+      "host": "not stated",
+      "source": "commits 5697ed9d53 (Apr 13 2:44 PM ET), 2207bbb397 (3:13 PM ET)"
+     },
+     {
+      "what": "VSv1 idiomatic_1brc.vs serial (->> + transducers, auto-par-fuse)",
+      "rows": "1k / 10k / 100k",
+      "workers": "1",
+      "wall": "1k 1741->479 ms, 10k 81.5->4.07 s, 100k 55.2 s after the allocator cursor fix; 100k later 17.2 s (#js tuple), ~15.0 s (W4), ~13.8 s (W4b)",
+      "rows_per_s": "~7.2k at best (100k)",
+      "host": "4-core sandbox (perf-tracking.md:7)",
+      "source": "commits 3aa0c73c78 (2026-04-29 6:10 PM ET), 0210e4e9ec (10:13 PM ET), 8f4baddb3f (10:29 PM ET), 0d649bd95c (10:44 PM ET); docs/auto-par-fuse/perf-tracking.md:11-23; vs/bench/1brc/PERF_INVESTIGATION.md:203-210"
+     },
+     {
+      "what": "VSv1 idiomatic_1brc_fold.vs (^{:combiner}, auto-fold + VS_AUTO_DEFTYPE=1, pmap-sync, --no-cache)",
+      "rows": "10k / 100k / 1M",
+      "workers": "4 (pool sized to cores)",
+      "wall": "0.66 s / 3.1 s / 27 s (plain serial 2.6 s / 30 s / 381 s)",
+      "rows_per_s": "~32k (100k), ~37k (1M)",
+      "host": "4-core sandbox",
+      "source": "commit afec2d19d2 (2026-04-30 6:39 PM ET) message; docs/auto-par-fuse/perf-tracking.md:25-41; docs/auto-par-fuse/README.md:18-23"
+     },
+     {
+      "what": "VSv1 idiomatic fold, pool-sized partitions",
+      "rows": "100k",
+      "workers": "6 warmed",
+      "wall": "5.9 s par vs 24.4 s ser (--no-cache); 6.7 vs 23.7 s (mmap)",
+      "rows_per_s": "~17k",
+      "host": "Node 24, 4-core sandbox",
+      "source": "commit 67a2cd0d4e (2026-04-30 3:40 PM ET) message"
+     },
+     {
+      "what": "VSv1 re-run in October: xduce_st on trunk 1b37d45e vs apr14 9579d90b, 5 reps",
+      "rows": "50k",
+      "workers": "1",
+      "wall": "v1 (1b37d45e) median 19.84 s, ms=18875; apr14 median 5.52 s",
+      "rows_per_s": "~2.5k / ~9k (wall)",
+      "host": "Intel Xeon @ 2.80 GHz, 4 cores, Node v24.21.0",
+      "source": "atom-broker/archive/bench-perf-history/2026-10/compare/summary.tsv:35-36 and compare/meta.txt (2026-10-08 12:35-1:17 AM ET)"
+     },
+     {
+      "what": "Context, VSv2 hand-tuned: bench_mmap / ctz bench on wasmtime vs cfast",
+      "rows": "1B",
+      "workers": "4",
+      "wall": "VS C ctz bench 6.04 / 6.17 s; cfast 6.13 / 5.36 s; rsfast 5.58 / 8.83 s",
+      "rows_per_s": "~165M",
+      "host": "4 vCPU Xeon @ 2.1 GHz (perf-1brc-revive-STATUS.md:17-19)",
+      "source": "docs/port-gap-closure/coordination/reports/perf-1brc-emitter-2026-10-25.md:15 and lines 139-152 (2026-10-25)"
+     },
+     {
+      "what": "Context, VSv2 bench_mmap at 5M",
+      "rows": "5M",
+      "workers": "1 / 4",
+      "wall": "1w 0.29-0.31 s (worker 150-164 ms); 4w 0.20-0.21 s (workers 61-65 ms); cfast 1w 103-107 ms, 4w 39-62 ms",
+      "rows_per_s": "~25M whole-process at 4w",
+      "host": "fresh 4-vCPU Xeon @ 2.10 GHz",
+      "source": "docs/port-gap-closure/coordination/reports/perf-1brc-revive-STATUS.md:802-804 (2026-10-25 10:20 PM ET entry)"
+     }
+    ],
+    "mechanisms": [
+     {
+      "name": "Struct arrays: deftype with typed, mutable fields laid out as a fixed-stride slab block",
+      "how_it_works": "`(deftype Slot [^:int32 ^:mutable hash ^:int32 ^:mutable mn ...])` plus `(typed-array Slot 4096)` builds one contiguous block: a 12-byte header, then N elements of `stride` bytes. The program uses it as an open-addressing hash table keyed by (hash, name length). Sums go in a separate `int-array`. Per worker, the only heap value is a js/Map of station names, written once per new station.",
+      "why_it_was_fast": "No HAMT, no per-row allocation and no pointer chasing. An update is a few int32 reads and writes at a computed offset. The station name becomes a string only on first sight (`.toString buf \"utf8\"`).",
+      "evidence": "b629520739:valscript/bench/1brc/bench_parallel.vlj (deftype Slot, typed-array, int-array sums, names js/Map); 7e6c4984f7 message: before field fusion, the typed-array-nth wrapper cost 19 s per 100K rows against 3.4 s for the JS-Map version; ef0da1eadf: 10M 1T slab 14.5 s vs heap 17.7 s"
+     },
+     {
+      "name": "The JIT turns struct-field access into direct byte reads",
+      "how_it_works": "jit.js emitInterop and emitSetBang recognise `(.-f (typed-array-nth arr i))` and `(set! (.-f (typed-array-nth arr i)) v)` and emit `$.slabArrayGet(arr,i,\"f\")` / `$.slabArraySet(...)`. These read the stride from the header, look up the field offset, and read or write the region's bytes in place. a61419300 extended this to let-bound `(let [slot (typed-array-nth t i)] (.-f slot))` and used a region Int32Array view, one op per access.",
+      "why_it_was_fast": "No wrapper object, no Object.defineProperty getter chain and no BlockAddr or Ref per access. The microbenchmark went 588 ms -> 196 ms for 4M reads.",
+      "evidence": "0e5f275557 full patch (core.js slabArrayGet/slabArraySet, jit.js _isTypedArrayNthCall): '10M 1BRC 4W: 4.4s -> 1.5s'; a61419300b: slab reached parity with heap (9.0 s / 4.9 s); earlier steps 4fd3e4aa5e (zero-alloc cursor, 10.2 -> 8.6 s 1T) and deb8aecfa4 (shared prototype, 12.9 -> 10.1 s)"
+     },
+     {
+      "name": "JIT intrinsics and direct var references: hot-loop forms compile to plain JS operators",
+      "how_it_works": "aget becomes a[i], aset becomes a[i]=v, and +, -, *, bit ops, comparisons, zero? and similar become JS operators. `$.truth_` is dropped when a test is a boolean intrinsic. Vars become `$.name` instead of a $ns Proxy lookup.",
+      "why_it_was_fast": "The byte loop over a Node Buffer compiles to code V8 optimises the same way it optimises parallel_fast.js. That is why VSv1 got to about 0.85x of the hand-written JS reference.",
+      "evidence": "635267c777 '10M ... Single-thread 39.0s -> 16.9s, Parallel 4W 9.1s -> 4.3s'; 028385abc0 (truth_ elision: 16.4 s / 3.9 s); 26cab6eafe '100K rows: 16s -> 1.4s (11.4x)'"
+     },
+     {
+      "name": "Chunking by byte range: one chunk per worker, a private table each, a small merge",
+      "how_it_works": "chunk-size = ceil(len / nworkers). Each `thread-future` gets [start, end), skips to the line after the first newline, and scans in place. Each worker returns at most about 413 small tuples (name, mn, sum, mx, count) as a JS array. Main merges them into a js/Map, then formats and sorts. The pool size is the CPU count, not CPUs-1, and the pool is pre-warmed.",
+      "why_it_was_fast": "Nothing is shared or contended on the hot path, and data crosses threads once per worker, not once per row. 3af2525602 reports '4W on 4 cores ... 4.3x speedup vs single-thread'.",
+      "evidence": "b629520739:valscript/bench/1brc/bench_parallel.vlj (chunk-size, futures loop, merge); 3af2525602 (pool = cpus); 21c52943fd (pre-warm: first-call latency 504 -> 206 ms)"
+     },
+     {
+      "name": "Each worker memory-maps the input file",
+      "how_it_works": "`file-mmap` maps the file through the native addon. Each worker maps the same file itself, so the kernel page cache is shared and nothing is copied across threads. The fallback is readFileSync.",
+      "why_it_was_fast": "There is no per-worker copy of the 1.3 GB input and no structured-clone of the buffer. This is the step at which the 100M-row run reached 2.0 s.",
+      "evidence": "b629520739 full patch (runtime.js 'file-mmap'; bench line 96 calls (file-mmap fpath) inside the future)"
+     },
+     {
+      "name": "The slab is not encrypted on local runs",
+      "how_it_works": "V.init({encrypt:false}) for local slabs. history-verified.json records this as the CLI default at 2132188eb:valscript/bin/valjean.js:366; I did not check the file at b6295207.",
+      "why_it_was_fast": "Encryption was the largest profiled cost, 22.8% (docs/struct-arrays/perf-analysis.md:7). Turning it off gave 7.4x.",
+      "evidence": "9c5ad18e1f '100K rows: 25s -> 3.4s (7.4x)'"
+     },
+     {
+      "name": "What VSv1 automated, and how far it got",
+      "how_it_works": "auto-par-fuse turns `->>` chains into fused transducers. `^{:combiner}` reduces become a chunked pmap-sync fold with a merge on main. VS_AUTO_DEFTYPE=1 turns stable-shape map literals into fixed-layout deftypes. The transient-HAMT path cache rewrites same-length values in place. One tuple was converted by hand: `#js [name temp]`. The automatic rewrite for that tuple (W1) was never implemented.",
+      "why_it_was_fast": "It changed the pipeline's shape and its parallelism, but not the cost of each operation. Every row still paid for HAMT probes, boxed values and seq cells. The best automated result was 27 \u00b5s a row, against about 20 ns a row of wall time for the hand-tuned run.",
+      "evidence": "docs/auto-par-fuse/perf-tracking.md:25-41 and its W1 status (the auto-rewriter 'is not implemented'); afec2d19d2; perf-1brc-revive-STATUS.md:809-813 and 836-837 (VSv1 auto-par-fuse '27 \u00b5s a row ... fusion is worth ~10-30 %')"
+     }
+    ],
+    "open_questions": "1. Was the fastest VSv1 output correct? b629520739 (100M rows, 4 workers, 2.0 s) and 0e5f275557 (10M rows, 4 workers, 1.5 s) never say the output was checked. a7d939d1 (2026-04-13 2:49 AM ET) then reverted to 028385a as the \"last known-good state for parallel workers\", after 5931d8db and 899075116 found that worker-side deftype allocation created slab pages other threads could not see. The best VSv1 result with checked output is 10M rows on 4 workers in 4.6 s (a7d939d1); a61419300 later recorded 4.9 s slab / 5.3 s heap, but its message states no correctness check. Re-running b629520739's tree at 100M rows with a cmp against jsref would settle this.\n\n2. Unknowns about the machine and the JS reference. The CPU model, the input file path, and how many workers parallel_fast.js used in the 1.7 s / 100M run are never recorded. For the 262 ms / 10M run the default is cpus-1, so 3. No timing was ever recorded for parallel_swar.js (d9d7a91f: \"no JS SWAR gain\").\n\n3. How far the search reached. Commit messages were read through the GitHub API for main's history: the valscript/bench/1brc and bench/1brc path logs, and the windows 2026-04-12 6:00 PM UTC to 2026-04-14 8:00 PM UTC and 2026-04-17 onward. I did not read every branch. The archive's finder (atom-broker/archive/bench-perf-history/history-raw-unverified.json) did search all branches, but only for 9 benchmark programs; it has no rows for bench_parallel*, solution*, or parallel_fast. No VSv1 hand-tuned run at 1B rows was found. Run receipts may survive on side branches.\n\n4. The CPU-count figures disagree. The struct-arrays docs (phase-6 and phase-7 \"NOT STARTED\", targets such as \"1B in ~4s\") are plans, never updated, and none of their targets has a recorded result. perf-analysis.md:149's \"250s (vs 1M)\" was an encrypted-slab figure.\n\n5. Mismatched lines in the current tree. vs/bench/1brc/bench_parallel.vs is the VSv2 port: no deftype, an int-array file-bytes at line 84, file-bytes rather than file-mmap at line 103. So the VSv1 fast program now exists only at b629520739:valscript/bench/1brc/bench_parallel.vlj and at a61419300:valscript/bench/1brc/bench_parallel_slab.vlj.\n\n6. What to automate. VSv1's fast shape was hand-written in every part:\n   - struct arrays declared with deftype, read through fused field access;\n   - the input read as a byte buffer with aget;\n   - one chunk per worker with a private table each;\n   - names decoded only at merge.\n\n   VSv1 automated none of these for idiomatic code. Automating them would mean two things:\n   - inferring a fixed-layout record from a stable-shape accumulator, and storing it in a flat open-addressing table instead of a HAMT;\n   - lowering line and string operations on a slurped input to byte-range reads.\n\n   That is inference from these sources, not a measured result."
+   }
+  },
+  {
+   "key": "v1-mechanism",
+   "findings": {
+    "summary": "VSv1 had two separate 1BRC lineages, and they are easy to mix up. Only one of them was fast.\n\n(A) The fast one is the hand-written \"vlj\" struct-array benches of 2026-04-12 to 04-14 (bench_parallel.vlj, bench_parallel_slab.vlj, solution*.vlj). Each worker runs a loop/recur scan over raw file bytes: FNV hash, integer-tenths temperatures, an open-addressing table built from `deftype Slot [^:int32 ^:mutable ...]` plus `typed-array` and `int-array`. Byte ranges go out by explicit `thread-future`, and main merges the workers' tuples in a `js/Map`.\n- Best recorded result: 10M rows, 4 workers, 1.5 s, which is about 150 ns per row (commit 0e5f275557 message, 2026-04-13 00:40 ET).\n- The same-day commit a61419300b reports 4.9 s for slab and 5.3 s for heap at 10M with 4 threads. The 1.5 s figure is therefore unreconciled: the commit message does not name the program it timed.\n- It was fast because VSv1's JIT (jit.js) emitted plain JavaScript source:\n  - core ops became native JS operators (`aget` \u2192 `buf[i]`, `+ * bit-xor >>>` \u2192 JS operators);\n  - `loop`/`recur` became a `while(true)` inside an IIFE (an immediately-invoked function);\n  - vars became `$.name` property reads;\n  - `(.-field (typed-array-nth arr i))`, including when the slot is let-bound, was fused into `$.slabArrayGet/Set`. That is a single Int32Array index into the struct array's contiguous block.\n- V8 then did the near-C part: it specialised every integer as an unboxed small int, inlined the loop, and allocated nothing per row. Station names were made only on first sight (`.toString buf \"utf8\"`).\n- The programmer wrote every fast shape by hand. The compiler automated only operator lowering and struct-field fusion.\n\n(B) The auto-par-fuse lineage of 2026-04-29 to 04-30 (idiomatic_1brc.vs and idiomatic_1brc_fold.vs) is the \"automatic\" one.\n- How it works: `->>` is auto-walked into transducers. Purity is inferred. `(reduce ^{:combiner merge-stats} add-sample (transient {}))` becomes a fold that partitions the input into one chunk per processor, sends each chunk to a worker with `pmap-sync` (blocking on SharedArrayBuffer and Atomics), runs `transduce` per chunk and merges on main. Auto-deftype (opt-in with VS_AUTO_DEFTYPE=1) turns `{:min :max :sum :count}` literals into fixed-layout deftypes. There were also transient-map path caches, deferred SHA sealing and allocator cursor fixes. Lines were JS strings from `.split`, parsed with `.indexOf`, `.slice` and `parseFloat`.\n- Best recorded result: 1M rows in 27 s with 4 workers, which is 27 \u00b5s per row (b4c20695ed / afec2d19d2, 2026-04-30). That is slower per row than today's VSv2 vanilla program on 4 mesh workers.\n\nSo the \"near C on Node\" memory matches lineage A. Its speed came from V8 unboxing hand-written loops over a byte buffer and a typed struct array. It did not come from the auto-par-fuse rewriter.\n\nVSv2 has no V8. The equivalent lever is the unboxed \"rung\", where the same loop measures 1 ns per iteration against 500 ns once a value is boxed (perf-1brc-revive-STATUS.md, 2026-10-25 22:55 ET). The hand-tuned VSv2 bench_mmap already gets there: at 5M rows and 4 workers its workers take 61\u201365 ms against C's 39 ms.\n\nAutomating this at the language level means doing by compiler inference what lineage A's author did by hand:\n1. Keep loop scalars unboxed across var, let and call boundaries.\n2. Turn a string/byte read in the loop into a raw memory load.\n3. Scalar-replace the per-row `[name temp]` tuple.\n4. Lay stable-shape map literals out as fixed-layout struct-array slots. VSv1's phase-8 shape collector shows how to detect them, but VSv1 put them in a JS object.\n5. Lower per-key `assoc!` into a flat open-addressing table keyed by a byte range. VSv1 never automated this step; in lineage A it was always hand-written.\n\nAll five are recommendations from reading the source. None has been measured.",
+    "measured": [
+     {
+      "what": "VSv1 lineage A: parallel struct-array bench after the 'fused typed-array-nth field access' JIT change (program not named in the message; bench_parallel.vlj at that commit is the deftype Slot + typed-array version)",
+      "rows": "10M",
+      "workers": "4",
+      "wall": "1.5 s (was 4.4 s before the change)",
+      "rows_per_s": "~6.7M/s (~150 ns/row)",
+      "source": "commit 0e5f275557 message, 2026-04-13 00:40 ET (files: valscript/src/val/{core,jit,runtime}.js); program at 0e5f275557:valscript/bench/1brc/bench_parallel.vlj. UNRECONCILED with a61419300b the same day (next row)",
+      "host": "not stated in the message; the sibling commit a61419300b says '4 CPUs' (CC-on-web sandbox, Node)"
+     },
+     {
+      "what": "VSv1 lineage A: bench_parallel_slab.vlj (deftype Slot + typed-array, let-bound field fusion + Int32Array view) vs bench_parallel.vlj (make-array heap table)",
+      "rows": "10M",
+      "workers": "1 and 4",
+      "wall": "slab 9.0 s (1T) / 4.9 s (4T); heap 9.2 s / 5.3 s (before the fix: slab 13.3 / 5.8, heap 9.0 / 4.5)",
+      "rows_per_s": "~2.0M/s at 4T (~490 ns/row)",
+      "source": "commit a61419300b message, 2026-04-13 13:24 ET; program a61419300b:valscript/bench/1brc/bench_parallel_slab.vlj",
+      "host": "'4 CPUs' (per the message)"
+     },
+     {
+      "what": "VSv1 lineage A: the 1BRC vlj solution before and after JIT intrinsics (core ops emitted as native JS operators)",
+      "rows": "10M",
+      "workers": "1 and 4",
+      "wall": "1T 39.0 \u2192 16.9 s; 4W 9.1 \u2192 4.3 s",
+      "rows_per_s": "~2.3M/s at 4W",
+      "source": "commit 635267c777 message, 2026-04-12 20:14 ET",
+      "host": "not stated"
+     },
+     {
+      "what": "VSv1 lineage A: the parallel 1BRC bench (raw byte parsing into a make-array table)",
+      "rows": "100M (also 1M)",
+      "workers": "not stated (the bench takes nworkers as an argument; its default is 2)",
+      "wall": "100M: 29.4 s before / 29.7 s after the AES-NI change; 1M: 0.7 s / 1.4 s cold",
+      "rows_per_s": "~3.4M/s at 100M",
+      "source": "commit 505a242458 message, 2026-04-14 11:28 ET (table 'xduce / 1BRC throughput')",
+      "host": "not stated"
+     },
+     {
+      "what": "VSv1 lineage A: single-threaded slab solutions, re-measured by the April perf snapshot (bench_parallel.vs returned {} that day: BROKEN_OUTPUT)",
+      "rows": "1M (solution.vs also 10M)",
+      "workers": "1",
+      "wall": "solution_slab.vs 1,585 ms; solution.vs 3,580 ms (1M) / 28,588 ms (10M); includes VS startup",
+      "rows_per_s": "~0.63M/s (solution_slab, 1M)",
+      "source": "vs/bench/RESULTS_2026-04-27.md:36-39 (trunk 1b37d45e, 2026-04-27)",
+      "host": "Intel Xeon @ 2.10 GHz, 4 logical cores, Node v24.15.0 (RESULTS_2026-04-27.md:5-16)"
+     },
+     {
+      "what": "VSv1 transducer line: xduce_st.vs ([name temp] literal per row, transient HAMT)",
+      "rows": "50k",
+      "workers": "1",
+      "wall": "2,590 ms best of 3 (04-14); re-run 2026-10-03 on the same box class: median 2,504 ms, best 2,339 ms",
+      "rows_per_s": "~20k/s",
+      "source": "commit 9579d90bd6 message (2026-04-14 14:44 ET); vs/bench/HIGH_WATER.json key 1brc.xduce_st.vs.50k; vs/bench/VS-PERF-HISTORY.md same-box table",
+      "host": "Xeon 2.10 GHz, 4 CPUs (survey box)"
+     },
+     {
+      "what": "VSv1 lineage B: idiomatic_1brc_fold.vs (->> + ^{:combiner} fold + VS_AUTO_DEFTYPE=1 + pmap-sync), best recorded",
+      "rows": "1M (also 100k, 10k)",
+      "workers": "4",
+      "wall": "1M: 27 s (30 s before transduce-direct); 100k: 3.15 s; 10k: 0.66 s. Plain serial: 1M 381 s, 100k 30 s",
+      "rows_per_s": "~37k/s (27 \u00b5s/row)",
+      "source": "commits b4c20695ed (2026-04-30 18:09 ET) and fedf6e06fa (17:43 ET) messages; docs/auto-par-fuse/perf-tracking.md:42-46",
+      "host": "'4-core sandbox', Node 24 (per the messages)"
+     },
+     {
+      "what": "VSv1 lineage B serial: idiomatic_1brc.vs after the allocator cursor + transients + bulk ArrayMap fixes",
+      "rows": "1k / 10k / 100k",
+      "workers": "1",
+      "wall": "216 ms / 2,270 ms / 24,111 ms (100k was 55,221 ms after the slab fix alone, ~8000 s extrapolated before it)",
+      "rows_per_s": "~4k/s at 100k",
+      "source": "commit 736c748576 message (2026-04-29 18:32 ET); vs/bench/1brc/PERF_INVESTIGATION.md 'Measured impact'",
+      "host": "not stated"
+     },
+     {
+      "what": "NOT VS, pure Node: parallel_fast.js (mmap + worker_threads, integer tenths, FNV open addressing) and baseline.js",
+      "rows": "10M",
+      "workers": "not stated (extrapolation text says '3 cores')",
+      "wall": "parallel_fast 262 ms; parallel.js 715 ms; baseline.js 3,052 ms",
+      "rows_per_s": "~38M/s (parallel_fast)",
+      "source": "commit 60682813ac message, 2026-04-12 19:08 ET",
+      "host": "not stated"
+     },
+     {
+      "what": "VSv2 hand-tuned bench_mmap.vs (unboxed rung, SWAR ';' scan, branchless parse, window table) vs cfast",
+      "rows": "5M",
+      "workers": "1 and 4",
+      "wall": "bench_mmap: 1w 0.29\u20130.31 s wall (worker 150\u2013164 ms), 4w 0.20\u20130.21 s wall (workers 61\u201365 ms); cfast: 1w 103\u2013107 ms, 4w 39/62/49 ms",
+      "rows_per_s": "~80M/s inside the workers at 4w",
+      "source": "docs/port-gap-closure/coordination/reports/perf-1brc-revive-STATUS.md, entry '2026-10-25 22:20 ET'",
+      "host": "fresh 4-vCPU VM, Xeon @ 2.10 GHz, 15 GB, wasmtime 45.0.1"
+     },
+     {
+      "what": "VSv2 vanilla_1brc.vs serial (context for comparison)",
+      "rows": "500k",
+      "workers": "1",
+      "wall": "33.23 s on the new pair with everything on (27.4 s with batched flush + inliner per the task context; I did not locate that row myself)",
+      "rows_per_s": "~15k/s",
+      "source": "vs/bench/runs-2026-11-05/u1m/RESULT.md:16",
+      "host": "per that RESULT.md"
+     }
+    ],
+    "mechanisms": [
+     {
+      "name": "A1. The JIT compiles Clojure to JavaScript source, and V8 does the rest (lineage A, automatic)",
+      "how_it_works": "jit.js emits a JS string per form and runs it with `new Function('$','$ns',...)` (a61419300b:valscript/src/val/jit.js:110-119, 223). `loop` becomes `(function(){ var l0=..; while(true){ var _r = body; if(!_recur0) return _r; ... } })()` and `recur` assigns `_recurArgs` (jit.js:1352-1416). Locals are JS `var lN`. Numbers are plain JS numbers.",
+      "why_it_was_fast": "V8's optimizing tier speculates on types: loop integers become unboxed small ints in registers, the IIFE (immediately-invoked function) is inlined, the `_recurArgs` array is escape-analysed away, and Buffer reads become bounds-checked byte loads. No VS runtime code sits on the per-byte path. This is the whole 'close to C' effect, and it was V8's work, not VS's.",
+      "evidence": "a61419300b:valscript/src/val/jit.js:1352-1416 (emitLoop/emitRecur). The 2.3\u00d7 gain from intrinsics alone is in 635267c777's message (10M 1T 39.0 \u2192 16.9 s)."
+     },
+     {
+      "name": "A2. JIT intrinsics: core ops become native JS operators (automatic when the callee is a core symbol)",
+      "how_it_works": "`_tryEmitIntrinsic` maps `+ - * / mod < > <= >= bit-and bit-or bit-xor bit-shift-* unsigned-bit-shift-right` to infix JS operators (_INTRINSICS_BINOP, jit.js:799-845). It also maps `aget` \u2192 `a[i]`, `aset` \u2192 `(a[i] = v)`, `alength` \u2192 `.length`, `inc`/`dec`, `zero?`/`nil?`/`pos?`, `=` and `not=` (919-935), `int` \u2192 `|0` (937), and `min`/`max` \u2192 Math (951).",
+      "why_it_was_fast": "It removes the `$.fn(args)` call and its varargs/coercion per operation, so V8 sees `(h ^ buf[p]) * 0x01000193 >>> 0` directly. Measured 2.3\u00d7 serial and 2.1\u00d7 at 4W on 10M rows.",
+      "evidence": "a61419300b:valscript/src/val/jit.js:799-960; commit 635267c777 message. Trigger: the program writes `(aget buf p)`, `(bit-xor h ...)` etc. on a Node Buffer from `file-bytes` (runtime.js:4193 \u2192 `readFileSync`). The byte-level loop itself was hand-written."
+     },
+     {
+      "name": "A3. Direct var access: `$.name` instead of the $ns Proxy (automatic)",
+      "how_it_works": "The JIT emits `$.munged` for namespace vars (jit.js:780-781). `_nsSet` mirrors every def onto `$[munge(shortName)]` (a61419300b:valscript/src/val/runtime.js:871-877).",
+      "why_it_was_fast": "It removes a Proxy trap, `_nsGet`, and a slab HAMT walk on every var reference inside the hot loop (`TABLE-MASK`, user fns). Measured 11.4\u00d7 at 100k and 4\u00d7 at 1M on the vlj solution.",
+      "evidence": "commit 26cab6eafe message (2026-04-12 19:09 ET): 100K 16 s \u2192 1.4 s."
+     },
+     {
+      "name": "A4. Struct arrays: `deftype` with typed fields plus `typed-array`, and JIT field fusion (programmer writes the types; compiler fuses access automatically)",
+      "how_it_works": "`(deftype Slot [^:int32 ^:mutable hash ^:int32 ^:mutable mn ...])` builds a fixed-layout type. `(typed-array Slot 4096)` allocates N slots back to back in one slab block (header 12 B, then N \u00d7 stride). The JIT recognises `(.-f (typed-array-nth arr i))`, and a local let-bound to `(typed-array-nth arr i)` (the binding is not even emitted), and rewrites reads and `set!` to `$.slabArrayGet(arr, i, \"f\")` / `$.slabArraySet(...)` (jit.js:1236-1250, 1491-1520, 1553-1575). Those helpers cache `{i32 view, dataStart4, stride4, field offsets}` on the array and do `i32[dataStart4 + i*stride4 + foff]` (core.js:3331-3395; field index built at 3601). `int-array` gives a slab Int32Array for sums.",
+      "why_it_was_fast": "There is no wrapper object, no BlockAddr/Ref allocation, and no getter chain per access: one cached Map lookup plus an Int32Array load or store. Measured: microbench 4M field reads 588 \u2192 196 ms; the 4W bench 4.4 \u2192 1.5 s (0e5f275557); slab reached parity with plain JS arrays (a61419300b). Per its own commit message the slab path was at most at parity with the heap table, so the speed came from typed integer storage in contiguous memory, not from the slab as such.",
+      "evidence": "a61419300b:valscript/src/val/{jit.js:1236-1250,1491-1590; core.js:3331-3395,3601}; commits 0e5f275557, 4fd3e4aa5e, a61419300b; docs/struct-arrays/master-plan.md (design: contiguous slots, defTypeNth never allocates). Program: a61419300b:valscript/bench/1brc/bench_parallel_slab.vlj:8-16,45-60."
+     },
+     {
+      "name": "A5. The per-row algorithm in the bench itself (hand-written, not compiler work)",
+      "how_it_works": "Per worker: the file is re-read with `(file-bytes fpath)` (a Node Buffer). The worker skips to the first newline after `start`, then for each row: an FNV-1a hash is folded while scanning for `;` (0x3B); the temperature is parsed from bytes as integer tenths with `-`/`.` branches; the newline is found; the table is probed linearly (mask 4095), keyed by (hash, name length). min/max/count live in the struct slot and the sum in an int-array. The name string is made only on first sight (`.toString buf \"utf8\" lstart p`). Results go back as `js/Array` tuples [name mn sum mx count].",
+      "why_it_was_fast": "Zero per-row allocation. No strings in the hot loop. Integer arithmetic only. A 4096-slot table fits in cache. This is exactly the shape of parallel_fast.js and cfast.c.",
+      "evidence": "a61419300b:valscript/bench/1brc/bench_parallel_slab.vlj:15-75 (identical algorithm in bench_parallel.vlj:14-73 with make-array slots); the phase-6 design is docs/struct-arrays/phase-6-1brc-parallel.md."
+     },
+     {
+      "name": "A6. Explicit chunking with `thread-future` per byte range (hand-written)",
+      "how_it_works": "Main splits the file length into nworkers ranges and pushes `(thread-future (fn [] (process-chunk (file-bytes fpath) start end-pos)))` (bench_parallel_slab.vlj:80-91). `thread-future` dispatches through thread.js `future`/`inWorker` (a61419300b:valscript/src/val/runtime.js:4075-4110; thread.js:286-330): the fn goes across as `{cid, fnSource: f.toString(), closure: [...]}`, and the worker rebuilds it with `new Function` (thread.js:921-955). Results are plain JS arrays (structured clone). Main merges into a `js/Map` of int-arrays (:94-106).",
+      "why_it_was_fast": "One message per worker, coarse chunks, results of only ~400 small tuples per worker, and every worker reading the file independently, so there is no shared-data contention.",
+      "evidence": "a61419300b:valscript/src/val/thread.js:286-376,921-955; runtime.js:4075-4110,4193."
+     },
+     {
+      "name": "A7. Plaintext slab: `encrypt:false` (runtime option)",
+      "how_it_works": "V.init({encrypt:false}) leaves the slab's gak null, so sio read/write skip `keystreamByteByCID`. The vlj binary used this in --no-cache mode.",
+      "why_it_was_fast": "Encryption had been 22.8% of JS time. The vlj solution went from 25 s to 3.4 s at 100k and from over 120 s to 22 s at 1M.",
+      "evidence": "commit 9c5ad18e1f message (2026-04-12 19:08 ET); docs/struct-arrays/perf-analysis.md Category A."
+     },
+     {
+      "name": "B1. Whole-program auto-walk of `->>` into fused transducers, with cost gate and purity inference (lineage B, automatic)",
+      "how_it_works": "analyzeProgram runs `autoWalkForm` on every top-level form (460b929477; afec2d19d2:src/vs/analyzer.js:1442-1488). `_classifySteps` (macros.js:2328) groups steps as par, xf or other. Purity comes from PURE_BUILTINS (macros.js:1848, which includes a pure-interop whitelist for .indexOf/.slice/js/parseFloat, e3bfe925bc) plus a W6 pre-pass that infers purity for every top-level defn (659982ae6b). `_rewindGroups` (macros.js:3323) applies the phase-1 cost gate: AUTO_PAR_MIN_SIZE=1024 (macros.js:1165), and only when the seed size is known at compile time.",
+      "why_it_was_fast": "It fuses `filter`/`map`/`reduce` into one pass with no intermediate seqs. That gives the 'parallel shape'. By itself it removed none of the per-row cost: PERF_INVESTIGATION.md says 'Auto-par-fuse can't fix this case. The slow op runs once per element.'",
+      "evidence": "afec2d19d2:src/vs/macros.js:1165,1848,2328,3323-3440; vs/bench/1brc/PERF_INVESTIGATION.md 'What auto-par-fuse did'."
+     },
+     {
+      "name": "B2. Fold-with-combiner (`_emitFoldReduce`), triggered by the `^{:combiner merge-stats}` annotation (programmer)",
+      "how_it_works": "`_recognizeFoldReducer` (macros.js:2849-2881) matches `(reduce ^{:combiner m} f init)`, with the metadata on the fn var or the call site. `_emitFoldReduce` (3046-3190) emits `(let [__fold_reducer__ f __fold_combiner__ m __fold_seed__ seed <free user fns bound to themselves>] (reduce __fold_combiner__ init (pmap-sync (fn [chunk] (persistent!? (transduce xf __fold_reducer__ ((fn [] init)) chunk))) (partition-all (max 1024 (quot (+ (count seed) (dec P)) P)) seed))))`. Here P = available-processors, so the input is split ceil-div into exactly one partition per worker (fedf6e06fa). Each partition runs one `transduce` (b4c20695ed). User fns are captured as closure slots so they travel as source.",
+      "why_it_was_fast": "It makes a non-associative per-row reducer parallel through a per-chunk local accumulator plus a merge on main of only P partials. Pool-sized partitions cut main-side merges from 98 to 4 (67a2cd0d4e: 100k 24.4 \u2192 5.9 s). Ceil-div removed a 1-row straggler partition (100k 6.3 \u2192 3.2 s, 1M 91 \u2192 30 s).",
+      "evidence": "afec2d19d2:src/vs/macros.js:2834-2881,3046-3190; commits 25b240526c, 67a2cd0d4e, fedf6e06fa, b4c20695ed; program afec2d19d2:bench/1brc/idiomatic_1brc_fold.vs:92-96."
+     },
+     {
+      "name": "B3. Tree-reduce and split-merge emitters (automatic for registered associative reducers and for distinct/dedupe/take)",
+      "how_it_works": "`_emitTreeReduce` (macros.js:2962-2997) emits `(reduce f init (pmap-sync (fn [c] (reduce f (sequence xf c))) (partition-all N seed)))` for reducers in the associative registries (or `into`). `_emitSplitMerge` (3242-3321) runs prefix + stateful xform per chunk, then a sequential merger (`distinct` / `(sequence (dedupe) ...)` / `take`). A non-associative reducer without a combiner takes the transduce-direct path `(transduce xf f init coll)` (b6d001dac2; 3386-3420).",
+      "why_it_was_fast": "Not on the 1BRC path: the 1BRC reducer is not associative, so it uses the fold or transduce-direct path.",
+      "evidence": "afec2d19d2:src/vs/macros.js:2962-2997,3242-3321,3386-3420."
+     },
+     {
+      "name": "B4. `pmap-sync`: synchronous worker dispatch over SharedArrayBuffer and Atomics (automatic, emitted by B2/B3)",
+      "how_it_works": "thread.js `pmapSync` (afec2d19d2:src/vs/thread.js:1415-1600):\n- materialises the partition seq once into a JS Array;\n- builds min(n, poolSize) JS-array chunks;\n- pushes a page-sync transferConfig snapshot to every worker;\n- sends each chunk with a wrapper fn source and the user fn serialised as `__fn:cid + __fnSource + __closure + __closureSlots` (660-661; worker rebuild at 2041; built-ins short-circuit through `host:clojure.core/X` at 1979-1990);\n- blocks main in `Atomics.wait` on a 4-byte SAB counter (1567);\n- drains the results with `receiveMessageOnPort`.\nIt runs inline when n == 1 or there is no pool (87d6a221ea).",
+      "why_it_was_fast": "Real parallelism with a synchronous result, so ordinary `reduce` can consume it. Inputs are structured-cloned JS strings (a copy), not shared. Measured 100k: 30 s serial \u2192 7.6 s parallel without auto-deftype (8bae1d24c3).",
+      "evidence": "afec2d19d2:src/vs/thread.js:1415-1600,1979-1990,2041; commits 0cc11c980c, 87d6a221ea, 943994fa69, 8bae1d24c3; docs/auto-par-fuse/cross-thread-contract.md."
+     },
+     {
+      "name": "B5. Auto-deftype for stable-shape map literals (opt-in with VS_AUTO_DEFTYPE=1, otherwise automatic)",
+      "how_it_works": "Pre-pass `_walkForShapes` and `_collectMapShape` (macros.js:1301-1375) register keyword-only map literals with 1\u20138 keys. `_synthDeftypeForms` (1376) emits `(deftype __auto_shape_N__ [^:float64 ...])` for shapes used at least twice. `_rewriteMapLiteral` (1419) replaces the literal with `(Name. v...)` in canonical field order. The analyzer gates it on the env var (afec2d19d2:src/vs/analyzer.js:1405-1418). Field accessors live once on the prototype (d825905b7f). Because the serialized size of the value is fixed, the transient map's in-place update (W4b) fires on every row.",
+      "why_it_was_fast": "Allocating `{:min :max :sum :count}` went from 31 \u00b5s (ArrayMap) to 1.25 \u00b5s, after first being 79 \u00b5s because of per-instance defineProperty. Fixed-size values let `assoc!` overwrite bytes in place with no tree walk. Serial 100k went from ~30 s to ~14 s; parallel 100k from 7.6 to 6.8 s (8bae1d24c3).",
+      "evidence": "afec2d19d2:src/vs/macros.js:1301-1460; analyzer.js:1405-1418; commits 0caea640af, e72a44d535, 739a3fd74e, d825905b7f; docs/auto-par-fuse/phase-8-auto-deftype.md \u00a711 (table at :248)."
+     },
+     {
+      "name": "B6. Transient HAMT fast paths and deferred sealing (automatic runtime)",
+      "how_it_works": "`TransientMap` caches the last key and value (W4, 8f4baddb3f) and the leaf path (`hmGetPath` \u2192 `hmTryUpdateInPlace`, W4b, 0d649bd95c; afec2d19d2:src/vs/core.js:1061-1182, eve/hamt.js:499,570). Opening a transient sets `slab._deferSeal`, so stored values get zero-SHA ExtCIDs and are sealed lazily (c09d9fe0bd; core.js:1113-1165). Core aggregation fns use transients internally (9e33a83ba1).",
+      "why_it_was_fast": "It removed a SHA-256 per `assoc!` (37.7% of CPU) and the second tree walk of the get-then-assoc! idiom (readKvPairs 40% \u2192 8.4%).",
+      "evidence": "afec2d19d2:src/vs/core.js:1061-1182,1300-1303; eve/hamt.js:499-620; commit messages c09d9fe0bd, 8f4baddb3f, 0d649bd95c."
+     },
+     {
+      "name": "B7. ChunkedCons and chunked seqs (automatic; mostly off the 1BRC fold path)",
+      "how_it_works": "CHUNK_SIZE = 64 (afec2d19d2:src/vs/core.js:2908; raised from 32 in 9579d90bd6). ChunkedCons implements IReduce by indexed walk (91f8089537). map/filter/take/drop/concat/keep detect chunked input and loop per chunk (7690b7c028).",
+      "why_it_was_fast": "`(reduce + 0 chunked)` over 100k takes ~15 ms. The take/filter/map microbench went 318 \u2192 55 ms. On the 1BRC fold path it did not matter, because the rewrite uses `transduce` over a JS array (7690b7c028 says 1BRC at 100k was unchanged).",
+      "evidence": "afec2d19d2:src/vs/core.js:2908-2960; commits 91f8089537, 9579d90bd6, 7690b7c028."
+     },
+     {
+      "name": "B8. eve slab allocator scan fixes (automatic runtime)",
+      "how_it_works": "Sized classes: a `page.knownFull` flag plus a `_liveStart[cls]` cursor that skips leading full pages, reset on free, drain, grow or adopt (2132188eb1; afec2d19d2:src/vs/eve/thread_alloc.js:142-237,486-594). Overflow class: `_overflowPageCursor`, so `_allocOverflow` drains and allocates from the cursor forward, reset to 0 on a foreign free (3aa0c73c78; thread_alloc.js:349-395,491). Underneath, `coalescAlloc` and `findZeroedSlot` still scan descriptors linearly (eve/coalesc.js:77,136).",
+      "why_it_was_fast": "It turned O(pages \u00d7 maxDesc) per allocation into amortised O(1): per-allocation iterations went 1545 \u2192 15. Idiomatic 1BRC at 10k went 81.5 s \u2192 4.1 s, and scaling became linear. It fixes a pathology. It does not make allocation cheap.",
+      "evidence": "afec2d19d2:src/vs/eve/thread_alloc.js:349-395; vs/bench/1brc/PERF_INVESTIGATION.md (profile + instrumentation tables); commits 2132188eb1, 3aa0c73c78."
+     },
+     {
+      "name": "B9. Strings and lines in lineage B (programmer's choice, plus the `#js` tuple)",
+      "how_it_works": "`(slurp file)` then `(.split text \"\\n\")` gives a JS Array of V8 strings. `parse-line` uses `.indexOf`/`.slice`/`js/parseFloat` (float temperatures, not tenths) and returns `#js [name temp]`, a plain JS array chosen by hand (W1, 0210e4e9ec) instead of a slab vector. The station map is a transient slab HAMT keyed by JS-string name, with auto-deftype records as values.",
+      "why_it_was_fast": "V8-native string slicing and no slab vector per row: vecCreateSmall had been 20.8% of CPU, and dropping it was 1.33\u00d7 at 10k. The planned automatic version, phase 9 (auto-detecting ephemeral tuples), never landed.",
+      "evidence": "afec2d19d2:bench/1brc/idiomatic_1brc_fold.vs:12-17,81-82; commit 0210e4e9ec; docs/auto-par-fuse/perf-tracking.md W1 (:90-125)."
+     }
+    ],
+    "open_questions": "1. The single best VSv1 number (10M rows, 4 workers, 1.5 s; 0e5f275557, 2026-04-13 00:40 ET) is unreconciled. The same day, a61419300b reports 4.9 s (slab) and 5.3 s (heap) at 10M with 4 threads, and 635267c777 reports 4.3 s. The 0e5f message names neither the program nor the input. It could have been bench_parallel.vlj at that commit, or a different file or row count. I found no rerun of it. On the April 27 trunk (1b37d45e) bench_parallel.vs printed `{}` (RESULTS_2026-04-27.md:39), so lineage A's parallel result was never re-measured once the perf survey started. Re-running 0e5f275557 and a61419300b on one box, the way VS-PERF-HISTORY.md re-ran 9579d90bd and f5c4e4282, would settle it.\n\n2. Several April numbers lack row or worker counts or the host: 505a242458's 100M / 29.4 s does not state workers, and 60682813ac's parallel_fast.js does not state cores. Every April figure is taken from a commit message (\"they report\"). None was re-measured here, because the task was read-only with no builds.\n\n3. Local clones are shallow (/home/user/wt-1brc and /home/user/atom.broker; e3acd6dad, 1b37d45e and 19371a631 do not resolve). I read every VSv1 source through the GitHub API at 0e5f275557, a61419300b and afec2d19d2, into /tmp/claude-0/-home-user/9af5d6a8-f113-5985-9b97-de4ee9b266f0/scratchpad/v1/. Paths at April 12\u201314 were valscript/src/val/*.js and valscript/bench/1brc/*.vlj; by April 30 they were src/vs/*.js and bench/1brc/*.vs. I did not read the code at 19371a631 (the last src/vs commit) or e3acd6dad. Rule 11's description of _emitFoldReduce, _emitTreeReduce and _emitSplitMerge matches afec2d19d2.\n\n4. The parts that would carry over to VSv2 automatically are all my own inference from reading the code; none is measured:\n   - scalar unboxing across var, let and call boundaries (the rung \"boxed operand\" work started in perf-1brc-revive2);\n   - byte reads as rung loads;\n   - scalar replacement of the per-row tuple;\n   - stable-shape records laid out as struct-array slots with Int32/Int64 fields, i.e. VSv1 phase-8 detection plus phase-0 struct-array layout instead of a JS object;\n   - lowering a per-key `assoc!` aggregation into a flat open-addressing table keyed by byte range.\n\n   VSv1 never automated the last two for idiomatic code: its fast table was always hand-written.\n\n5. I did not check whether today's VSv2 analyzer.vs auto-walk (said to port auto-par>>, per the perf-1brc-revive-STATUS 22:20 ET entry) also ports `_emitFoldReduce`'s `^{:combiner}` path and auto-deftype."
+   }
+  },
+  {
+   "key": "v2-handtuned",
+   "findings": {
+    "summary": "The VSv2 \"hand-tuned\" 1BRC is vs/bench/1brc/bench_mmap.vs (on wasmtime) and bench_stream.vs (the same loop with `wasi/pread!` instead of mmap, used on node). It is not idiomatic VS. Each worker gets a raw memory window: a run of slab regions claimed by `(mmap/reserve! n)` and marked foreign, so no allocator and no tally ever touches it (program_runtime.vs:419-423, :21472-21481). That window holds four things:\n- the input block, mmap'd over it from the page cache or pread into it;\n- a 4096-slot open-addressing table of 32-byte slots;\n- a names area;\n- a header.\n\nAll the per-row work is one self-recursive `loop` in `scan-rows` (bench_mmap.vs:70-135). It has 12 locals, and every one is an unboxed i64 on the emitter's \"unboxed rung\" (jit_wasm.vs:3294-3313). It reads and writes the window only through the inlined `mmap/*` memory arms (jit_wasm.vs:4669-4690), which compile to single wasm load/store instructions. The arithmetic is `unchecked-*` and `bit-*` throughout. In the hot loop the program makes no calls, no strings, no vectors, no maps and no lazy seqs, and every slot field is updated in place. Workers are `thread-future`s over newline-cut byte ranges. Each returns a 4-element vector once. Main merges the windows with a second loop of the same kind (`merge-window`, :185-232) and builds strings only for the ~407 output entries.\n\n**Measured results (4-vCPU Xeon @ 2.10 GHz VM, wasmtime 45; outputs `cmp`-identical to cfast):**\n- **1B rows, 4 workers, 2026-10-24 23:49 ET** (emitter lane's scratch builder C, timing-final-window.txt):\n  - bench_mmap as committed: 6.39 / 7.19 s.\n  - ctz variant: 6.04 / 6.17 s; at 8 workers 5.84 / 5.95 s.\n  - In the same window: cfast (C) 6.13 / 5.36 s, rsfast (Rust) 5.58 / 8.83 s.\n- **Per row** (cachegrind): 147.6 instructions committed, 136.7 ctz variant, against C's 127.3. About 41 cycles a row per worker against C's ~40.\n- **Before those emitter fixes** (K1 core, bench_mmap without MAP_POPULATE): 8.50 / 8.31 s at 4 workers, 8.05 s at 8.\n- **Node** (bench_stream, 4 workers): 7.95 s.\n- **500k rows, 1 worker, builder C:** 65 ms wall, 11 ms of worker CPU (allocator trace on, which may inflate it). Measured this week, the vanilla program on 500k serial: 52.8\u201355.9 s; C: 20 ms.\n\n**Why the hand-tuned version is fast and the vanilla one is not.** This week's profile of the vanilla program (b1/ANALYSIS.md) puts the tally at 33.7%, the allocator at 20.3%, SHA sealing at 10.9%, the keystream at 10.5%, and the program itself plus vs.core at 4.6%. The hand-tuned program pays none of these per row, for four reasons:\n1. Its storage is a foreign window outside eve's memory model.\n2. Its row loop makes no calls, so there are no per-row scope opens or closes and no tally flush.\n3. Its numbers stay in wasm i64 locals, so nothing is boxed.\n4. It has no persistent or lazy structures, so nothing is sealed or hashed.\n\n**Gaps:**\n- The 1B \"\u2248 C\" result was measured on the emitter lane's scratch builder. E1/E2/E4/E7 are in jit_wasm.vs source (:9161 `w5-emit-stmt`, :4599 `w5-emit-rung-count`, :3655-3660 the E2 guard), but I did not check whether this week's shipped pair carries them.\n- The ctz variant's source is not in the tree. I found only its receipts.\n- The hand-tuned table matches stations on (hash, name length) only, without comparing the names, so it does less work than cfast's `memcmp` (cfast.c:75).\n- The hand-tuned code had to be written to the rung's undocumented rules (\u00a7 mechanisms).\n\n**Making this automatic means compiling the vanilla constructs into these shapes.** Mainly:\n- fusing per-row work into one call-free unboxed loop;\n- recognising a reduce into a map of fixed-arity numeric tuples as an in-place open-addressing struct table in untracked memory;\n- replacing `line-seq`, `split-lines` and `subs` with byte-offset views over a mapped block;\n- turning `pmap` over `partition-all` into range-split futures with a window merge.\n\nNone of these automations has been built or measured.",
+    "measured": [
+     {
+      "what": "bench_mmap.vs as committed (\"loop of record\"), emitter builder C (E1+E2+E4+E7), mapped window, wasmtime",
+      "rows": "1,000,000,000",
+      "workers": "4",
+      "wall": "6.39 s, 7.19 s (two reps); worker CPU 5.13-5.85 s",
+      "source": "docs/port-gap-closure/coordination/reports/perf-1brc-emitter-data/timing-final-window.txt (2026-10-24 23:49:57 ET, caches dropped); perf-1brc-emitter-2026-10-25.md:146",
+      "host": "4-vCPU cloud VM, Xeon @ 2.10 GHz, 15 GB, wasmtime 45.0.1 via the Python vs-mesh host",
+      "rows_per_s": "~139-156 M rows/s"
+     },
+     {
+      "what": "bench_mmap ctz variant (Long/numberOfTrailingZeros -> i64.ctz), builder C. Its source is NOT in the tree: `git log --all` shows no such file; receipts only",
+      "rows": "1,000,000,000",
+      "workers": "4",
+      "wall": "6.04 s, 6.17 s; worker CPU 4.67-5.15 s",
+      "source": "perf-1brc-emitter-data/timing-final-window.txt:6,12; perf-1brc-emitter-2026-10-25.md:147",
+      "host": "same 4-vCPU VM, wasmtime 45.0.1",
+      "rows_per_s": "~162-166 M rows/s"
+     },
+     {
+      "what": "bench_mmap ctz variant, builder C",
+      "rows": "1,000,000,000",
+      "workers": "8",
+      "wall": "5.84 s, 5.95 s",
+      "source": "perf-1brc-emitter-data/timing-final-window.txt:7,13",
+      "host": "same VM (4 vCPUs, so 8 workers oversubscribe it)",
+      "rows_per_s": "~168-171 M rows/s"
+     },
+     {
+      "what": "cfast.c (C control: mmap, pthreads, SWAR + ctz, full-name memcmp), gcc -O3 -march=native, same window as above",
+      "rows": "1,000,000,000",
+      "workers": "4",
+      "wall": "6.13 s, 5.36 s",
+      "source": "perf-1brc-emitter-data/timing-final-window.txt:2,8",
+      "host": "same VM, native",
+      "rows_per_s": "~163-187 M rows/s"
+     },
+     {
+      "what": "rsfast.rs (Rust control), same window",
+      "rows": "1,000,000,000",
+      "workers": "4",
+      "wall": "5.58 s, 8.83 s",
+      "source": "perf-1brc-emitter-data/timing-final-window.txt:3,9",
+      "host": "same VM, native"
+     },
+     {
+      "what": "bench_mmap before the emitter fixes (builder A = main's emitter at that time), same window",
+      "rows": "1,000,000,000",
+      "workers": "4",
+      "wall": "9.88 s, 9.42 s; worker CPU 7.5-8.3 s",
+      "source": "perf-1brc-emitter-data/timing-final-window.txt:4,10",
+      "host": "same VM"
+     },
+     {
+      "what": "Instructions per row of JIT code (cachegrind, differenced 500k->1M rows, 1 worker): VS A 361.7, VS C 147.6, VS C ctz 136.7, cfast 127.3 (scan 107 + memcmp 20)",
+      "rows": "500k and 1M",
+      "workers": "1",
+      "wall": "n/a (count). Branches per row: VS C 12.2, C 13.9. Mispredicts per row: VS 0.60, C 0.90",
+      "source": "perf-1brc-emitter-data/cachegrind-per-row.txt; perf-1brc-emitter-2026-10-25.md:54-56,127,136",
+      "host": "same VM, valgrind cachegrind"
+     },
+     {
+      "what": "bench_mmap on the K1 core, mapped without MAP_POPULATE (pre-emitter-fix builder)",
+      "rows": "1,000,000,000",
+      "workers": "4 / 8",
+      "wall": "4w 8.50 s, 8.31 s; 8w 8.05 s; worker CPU 7.2-7.7 s (4w)",
+      "source": "perf-1brc-revive-data/stream/shootout-1b-followups-nopopulate-optlevels.txt:3,7,11; perf-1brc-stream-2026-10-25.md:305-313",
+      "host": "same VM, wasmtime 45.0.1",
+      "rows_per_s": "~118-124 M rows/s"
+     },
+     {
+      "what": "bench_stream.vs (pread! into the window) on node",
+      "rows": "1,000,000,000",
+      "workers": "4",
+      "wall": "7.95 s",
+      "source": "perf-1brc-stream-2026-10-25.md:286 (shootout-1b-single-process.txt, 21:17-21:20 ET 2026-10-24)",
+      "host": "same VM, Node 24.22.1"
+     },
+     {
+      "what": "bench_mmap without populate, K1 core",
+      "rows": "20,000,000",
+      "workers": "4",
+      "wall": "0.25-0.26 s (C 0.19 s, Rust 0.255 s)",
+      "source": "perf-1brc-stream-2026-10-25.md:306; shootout-1b-followups-nopopulate-optlevels.txt:19,27",
+      "host": "same VM, wasmtime"
+     },
+     {
+      "what": "bench_stream / bench_mmap, K1 core",
+      "rows": "5,000,000",
+      "workers": "4 (and 1)",
+      "wall": "bench_stream 0.15 s (1w 0.28 s); bench_mmap 0.16-0.17 s (1w 0.23-0.24 s); cfast 0.054 s (1w 0.090 s). Main's merge 2 ms, format 20-35 ms",
+      "source": "perf-1brc-stream-2026-10-25.md:232-243",
+      "host": "same VM, wasmtime"
+     },
+     {
+      "what": "bench_mmap, 1 worker, builder C, allocator trace ON",
+      "rows": "500,000",
+      "workers": "1",
+      "wall": "65 ms process wall; worker CPU 11 ms; 90,160 allocator events for the whole run (start-up included)",
+      "source": "perf-1brc-emitter-data/e2-alloc-gate.txt (\"C mmap\" line)",
+      "host": "same VM, wasmtime",
+      "rows_per_s": "~45 M rows/s on worker CPU"
+     },
+     {
+      "what": "bench_parallel_wasm.vs (fix4: slurp on main, rt-addr + mmap arms over the string leaf, checked ops, byte loop)",
+      "rows": "500,000",
+      "workers": "serial",
+      "wall": "0.17 s (baseline Oct-18-style program 10.70 s); scan alone 39 ms; allocator events 56.5 M -> 83,806",
+      "source": "perf-1brc-revive-2026-10-24.md:16-17,108-114",
+      "host": "same VM, wasmtime"
+     },
+     {
+      "what": "CONTRAST: vanilla_1brc.vs on main's pair this week (valuescript.wasm d96a5aa51e72963b, core d05c7d289148e479)",
+      "rows": "500,000",
+      "workers": "serial",
+      "wall": "55.88 s, 53.87 s, 52.81 s; maxrss ~1.17-1.28 GB; C (gcc -O3, 1 worker) 20 ms",
+      "source": "vs/bench/runs-2026-11-05/b1/ANALYSIS.md:12-18",
+      "host": "wasmtime run -W threads,shared-memory,exceptions (this week's box)",
+      "rows_per_s": "~9.5 k rows/s"
+     },
+     {
+      "what": "CONTRAST: vanilla after Unit 1 / batched flush + key skip + inliner",
+      "rows": "500,000",
+      "workers": "serial",
+      "wall": "33.23 s (new pair, everything on); 27.39 s (batched flush, key draw skipped, inliner on); start 50.78 s",
+      "source": "vs/bench/runs-2026-11-05/u1m/RESULT.md:16,81,91",
+      "host": "this week's box, wasmtime",
+      "rows_per_s": "~18 k rows/s at 27.39 s"
+     },
+     {
+      "what": "CONTRAST: vanilla on the Oct-25 lane's scratch pair (chainH)",
+      "rows": "500,000",
+      "workers": "4 (mesh) / serial",
+      "wall": "4w 5.48 s; serial 13.12 s",
+      "source": "perf-1brc-vanilla-2026-10-25.md:72-78",
+      "host": "same 4-vCPU VM, wasmtime mesh"
+     }
+    ],
+    "mechanisms": [
+     {
+      "name": "Raw memory window outside eve's memory model (replaces: transient {} / persistent maps, the [min sum max count] vectors, String keys, and the slurped text)",
+      "how_it_works": "Each worker gets one `(mmap/reserve! (+ DATA (+ block-size 65536)))` (bench_mmap.vs:61-63, reserved on main; bench_stream.vs:262 reserves on the worker, which K1's claim_regions made safe). mm_reserve claims k consecutive regions in one atomic add and marks them a FOREIGN RUN (program_runtime.vs:419-423, :21472-21481). The layout is fixed by hand (bench_stream.vs:15-17):\n- the table at @0: 4096 slots x 32 B (hash@0, min@4, max@8, count@12, namelen@16, nameoff@20, sum i64@24);\n- the header at @131072 (the names top);\n- the names area at @131088;\n- the data block at @262144.\nThe struct is expressed as integer offsets, not as deftype or record.",
+      "why_it_was_fast": "Nothing in the window is a value. It has no ExtCID, no seal, no SHA, no keystream, no tally hold or drop, and no free list. The allocator never touches a foreign run. The vanilla program's per-row vectors, map nodes and strings are all tracked slab blocks: 72 allocator events a row (perf-1brc-vanilla-2026-10-25.md:97), and each kernel vector reference slot is 256 B (:95-96). Across the whole program, its memory management is more than half the run.",
+      "evidence": "program_runtime.vs:21427-21481; perf-1brc-emitter-data/e2-alloc-gate.txt: 90,160 allocator events for the entire 500k-row bench_mmap run vs 56.5 M for the boxed baseline (perf-1brc-revive-2026-10-24.md:112); b1/ANALYSIS.md:29-38: tally 33.7%, allocator 20.3%, SHA 10.9%, keystream 10.5%, program 4.6%"
+     },
+     {
+      "name": "Zero-copy input: mmap MAP-RANGE or pread! straight into the window, 8 MiB blocks (replaces: slurp + str/split-lines)",
+      "how_it_works": "bench_mmap: `map-range!` rings the eve-mmap doorbell page (0x7FFF0000; op 10) and the vs-mesh host mmaps the file's page-aligned range MAP_PRIVATE|MAP_FIXED over the window's data area (bench_mmap.vs:36-60, :158-181). bench_stream instead calls `wasi/pread!` into the window (bench_stream.vs:147-173; K1 kernel unit, perf-1brc-stream \u00a74.1). Each block is cut at its last newline (`last-newline`) and the remainder is carried to the next block. `scan-rows` is called on (b-8, 8, lim+8), so offsets are relative to the block.",
+      "why_it_was_fast": "The bytes land once, in place, and only an address flows downstream. That follows the operator's principle quoted in perf-1brc-stream \u00a74. Vanilla's split-lines builds one string block per line plus a vector of 256-B slots. Before L1 and U1 that cost 8.7 KB a line (867 of 995 regions at 100k), and it still holds the whole input's cells on main: 5M rows exhausts the slab (perf-1brc-vanilla-2026-10-25.md:49-51,79,101-105).",
+      "evidence": "perf-1brc-stream-2026-10-25.md:255-256: mmap vs pread! is ~10% (a 30 ms copy at 5M rows, 1 worker); :302-306: no-populate 1B 4w 11.1 -> 8.3 s. Per-row parse cost for the vanilla program is not separately measured; only its totals are."
+     },
+     {
+      "name": "One call-free self-recursive loop on the unboxed rung (replaces: parse-line / parse-tenths / add-row as separate defns, reduce over (map parse-line lines), and boxed tower arithmetic)",
+      "how_it_works": "`scan-rows` is a single `loop` with 12 locals: lstart, p, h, rows, b, w, idx, temp, namelen, nl, cpk, ntop. A `cond` runs it as a small state machine:\n- `idx >= 0`: probe a slot;\n- `cpk >= 0`: copy a new name byte;\n- `lstart >= end`: done;\n- otherwise: SWAR scan the next word.\nEvery binding is a provable long, so the emitter keeps it as a wasm i64 local (THE UNBOXED RUNG, jit_wasm.vs:3294-3313). Parameters are tested once at frame entry and aliased into i64 locals (THE PARAMETER EDGE, :3315-3330, guard scan :3655-3662). A frame qualifies only as a 'user numeric frame' (w5-body-rung-frame?, :3650).",
+      "why_it_was_fast": "The per-row path makes no calls, so it has no scope open or close and no `leg:r.sc` tally_scope_close/toss/flush. In the vanilla profile those are 38.7% inclusive at add-row, parse-line, lazy-force and char-subs (b1/ANALYSIS.md:44-48). There is also no boxing: before the rung engaged, `runtime.box-i32` was 45.9% inclusive and the loop allocated 85 blocks a row (perf-1brc-revive-2026-10-24.md:71-76). One non-long feed demotes the whole frame, for example an aget or `.charCodeAt` result, or nth of a vector. That is exactly what the vanilla shape is made of (`(nth s 0)`, `(get acc name)`).",
+      "evidence": "perf-1brc-revive-2026-10-24.md:87-90 (p0: pure hash loop 10M iterations in 0.4 s; adding one aget operand exhausts the 2 GiB slab); :108-114 (F2: 500k serial 10.70 s -> 0.17 s, scan 39 ms)"
+     },
+     {
+      "name": "Unchecked integer arithmetic and bit ops (replaces: checked +, *, inc, min, max through vs.core/num-*)",
+      "how_it_works": "`unchecked-add`, `-subtract`, `-multiply` and `-inc`, `bit-and/or/xor`, `bit-shift-left/right` and `unsigned-bit-shift-right` throughout. On the rung the unchecked rows are bare i64 ops (jit_wasm.vs:3309). The checked `*` used to emit an i64.div_s per multiply as its overflow test (perf-1brc-stream-2026-10-25.md:48-53). min and max are written as compare-and-store, not as min/max calls.",
+      "why_it_was_fast": "There is no overflow test, no bignum arm and no division. E1 later made the checked `*` cheap whenever the operands fall in a provable window (jit_wasm.vs w5-emit-ovf-flag; perf-1brc-emitter-2026-10-25.md:68-72). That is the step that lets idiomatic `*` approach unchecked speed.",
+      "evidence": "perf-1brc-stream-2026-10-25.md:59-60: scan 461 -> 226 ms serial at 5M rows (unchecked rows alone); perf-1brc-emitter-2026-10-25.md:84-88: fix4 checked program 1,398 -> 878 instructions a row with E1 + E7"
+     },
+     {
+      "name": "SWAR 8-byte scan, word hash, and branchless temperature parse (replaces: str/index-of \";\", subs, parse-long, and the String station key)",
+      "how_it_works": "The scan loads 8 bytes with `(mmap/i64 (+ b p))`, XORs the word with 0x3B3B... and applies the has-zero-byte test ((x - 0x0101...) & ~x & 0x8080...) (bench_mmap.vs:120-121). While the word has no ';', it folds the whole word into the hash with one multiply (:123). Once the ';' is found:\n1. Its byte index comes from the lowest set bit via a multiply and shift; the ctz variant uses `Long/numberOfTrailingZeros` -> i64.ctz instead (:124-125).\n2. The partial word is masked into the hash, and the hash is folded to 32 bits (`hk`) (:126-127).\n3. The temperature word is read once; the decimal point's position comes from ~tw & 0x10101000 and the digits are gathered by one multiply by 1678376961 (Quan Anh Mai's trick) (:128-134).\n4. The result is `temp` in integer tenths, with the sign applied branch-free.",
+      "why_it_was_fast": "There are no per-line String blocks, no substring, no parse-long call, and no xxh3 key mint per `get`. The cost is ~8 ALU ops per 8 name bytes and a constant number for the temperature.",
+      "evidence": "perf-1brc-stream-2026-10-25.md:61-63: SWAR scan 226 -> 136 ms serial at 5M rows (504 MB/s a core); perf-1brc-emitter-2026-10-25.md:130-136: ctz 147.6 -> 136.7 instructions a row, 1B 4w worker CPU 5.95 -> 5.12 s"
+     },
+     {
+      "name": "Packed key plus an open-addressing table in an int-addressed window (replaces: (get acc name) / assoc! on a transient HAMT keyed by String, and the [t t t 1] vectors)",
+      "how_it_works": "The key is (32-bit word hash `hk`, name length). The start index is hk & 4095, with linear probing `(bit-and (unchecked-inc idx) 4095)` (bench_mmap.vs:83-110).\n- Empty slot (count 0): write all fields and record the name offset; then the `cpk` state copies the name's bytes once into the names area (:111-116).\n- Hit (hash and length equal): compare-and-store min and max, then add to count (i32) and sum (i64) in place (:98-108).\nThe stores sit in `do` statement position; E7 removed the box-nil that their nil arms used to cost (jit_wasm.vs:9155-9161).",
+      "why_it_was_fast": "The update is O(1) and done in place, with no allocation, no hashing of a String and no path copy. The vanilla `add-row` allocates a fresh 4-element vector on every row (`assoc! acc name [(min ...) ...]`, vanilla_1brc.vs:29-32). CAVEAT: there is NO full-name compare, so two stations with the same (hash, length) would silently merge. cfast does a memcmp (cfast.c:75), which is 20 of its 127 instructions a row (cachegrind-per-row.txt). The '~3% of C per row' therefore compares unequal work.",
+      "evidence": "perf-1brc-emitter-2026-10-25.md:48-51 (box-nil was 29.5% of the worker before E7); :127-128 (E7: 361.7 -> 147.6 instructions a row, 1B 4w worker CPU 8.96 -> 5.77 s)"
+     },
+     {
+      "name": "Byte-range parallelism with thread-future, and a merge of windows in the rung (replaces: pmap over partition-all chunks of lines, and reduce merge-stats over persistent maps)",
+      "how_it_works": "Main computes chunk-size = ceil(fsize/N). Each worker i finds its row boundaries by mapping two pages around i*chunk and (i+1)*chunk and seeking a newline (`row-start`, bench_mmap.vs:137-147). It then streams its range block by block (`process-range`, :160-181). Futures are created with `thread-future` (vs.thread, mesh-transformed to separate wasm instances on one shared memory) and joined in order (:263-279). The only thing returned is `[w rows blocks ms]`. Main then:\n1. folds windows 2..N into window 1 with `merge-window`, a loop of the same rung shape that probes by (hash, length) and copies new names (:185-232);\n2. formats only the ~407 entries (`window->strings`, :246-260).",
+      "why_it_was_fast": "There are no lazy cells. In vanilla every lazy-seq cell is an atom, and realizing it is a sealed kcas: SHA-256 seal plus keystream, 16.4% inclusive (b1/ANALYSIS.md:40-43). Workers exchange no persistent values: one tiny vector per worker, held across its unit by U0. Main's merge takes 2 ms at 5M rows, against a 196 ms boxed merge before.",
+      "evidence": "perf-1brc-stream-2026-10-25.md:246-249 (4w 5M: 0.53 -> 0.15 s, merge 2 ms); perf-1brc-vanilla-2026-10-25.md:52-53,60 (pmap ran everything in one future until L2)"
+     },
+     {
+      "name": "Coding to the rung's rules: the manual discipline the hand-tuned code needed (the part automation must absorb)",
+      "how_it_works": "Rules the bench obeys, each found by a probe:\n- (a) Carry addresses `b` and `w` as loop locals, not parameters. Before E2 a parameter read only inside a memory arm went unguarded, which cost 64 allocator events a row. E2 now fixes this in jit_wasm.vs:3655-3660.\n- (b) Bind a memory read as `(bit-or (mmap/i64 ...) 0)` or `(bit-xor (mmap/i64 ...) K)`, because a let whose value is a bare memory-arm read is HELD (boxed) (bench_mmap.vs:113,120,128; perf-1brc-stream-2026-10-25.md:66-67). This is open item (d), not built.\n- (c) Let-bind a store's compound value (perf-1brc-revive-2026-10-24.md:105).\n- (d) No aget, `.charCodeAt`, nth or nested-loop value may feed a loop local, because one such feed demotes the whole frame (:87-90, :104).\n- (e) Avoid 0 parameters (bench_stream.vs:54-58). E3 later found this did not reproduce (perf-1brc-emitter-2026-10-25.md:115-120).\n- (f) Reserve windows on main before futures exist (pre-K1).",
+      "why_it_was_fast": "Every one of these keeps the whole frame on the i64 rung. Break one and the frame silently falls back to the boxed body, which costs one to three orders of magnitude: 6,563 ms vs 12 ms at 500k rows for rule (a).",
+      "evidence": "perf-1brc-emitter-data/e2-alloc-gate.txt (A direct: 32,302,994 events, 6,563 ms worker CPU; C direct: 90,104 events, 12 ms); perf-1brc-revive-2026-10-24.md:99-106, :130-131"
+     }
+    ],
+    "open_questions": "1. **Does the shipped pair have the emitter fixes?** E1, E2, E4 and E7 are in jit_wasm.vs source (w5-emit-stmt :9161, w5-emit-rung-count :4599, E2 guard text :3655-3660). The \"\u2248 C at 1B\" figures came from the emitter lane's scratch builder C (records cb9442cf86, perf-1brc-emitter-2026-10-25.md:3-10). I did not check whether this week's main pair (core d05c7d289148e479) carries them, and nobody has rerun bench_mmap on this week's pair. Its current number is unknown until it is run.\n2. **The ctz variant's source is missing.** The fastest receipt (6.04 / 6.17 s) comes from it, but `git log --all` finds no copy in the tree. Only its WAT census and timings survive (census-benches.txt, timing-final-window.txt).\n3. **The comparison with C is not like for like.**\n   - The hand-tuned table matches on (32-bit hash, length) without comparing names. cfast does a memcmp (cfast.c:75; 20 of its 127.3 instructions a row).\n   - C's rep-to-rep spread in the same window is wide: 6.13 vs 5.36 s, and Rust 5.58 vs 8.83 s.\n   - The \u00b110% drift of the box (perf-1brc-stream-2026-10-25.md:323) means that \"within ~3% of C per row\" rests on one perf-stat pair.\n4. **The hand-tuned 500k number is not directly comparable to the vanilla 52.8 s.** The 65 ms wall / 11 ms worker CPU (e2-alloc-gate.txt) is the Oct-25 builder with the allocator trace on. The vanilla figure is this week's pair, serial, run under plain wasmtime.\n5. **Automation targets (plans, not measured).** Each is drawn from the mapping above:\n   - **Fusion and escape:** inline parse-line, parse-tenths and add-row into a single call-free loop, so no per-row scope closes or tally flushes. Prove that the `[name t]` and `[min sum max count]` tuples and the `subs` strings never escape, so they become i64 locals rather than tracked blocks.\n   - **Typed numeric slots:** have `nth`, `get` and `min`/`max` over fixed-arity numeric tuples feed the rung, instead of demoting the frame.\n   - **Map lowering:** recognise `reduce` into a transient map whose values are fixed-arity numeric tuples, and lower it to an open-addressing struct table in an untracked, foreign-run-style per-worker window with in-place updates, plus a window merge for `reduce merge-stats`.\n   - **Lines as views:** make `str/split-lines`, `line-seq` and `subs` byte-offset views over a mapped or pread block, rather than string leaves and lazy atom cells.\n   - **Range-split pmap:** turn `pmap` over `partition-all` of lines into byte-range thread-futures over the file.\n   - **Fold the manual rung rules into the emitter:** open item (d), a let of a memory-arm read or of an `if` becoming a rung local (perf-1brc-stream-2026-10-25.md:349-350), and a `^long` hint for parameters (emitter plan E3(a)).\n   \n   None of these has an implementation or a measurement in the tree. Also, rule 12 of CLAUDE.md constrains any untracked window: it must not become an arena that the tally or epoch must know about. Whether a compiler-introduced per-worker table that a reduce owns and throws away can be built as a sanctioned per-thread scratch under that rule is an open design question.\n6. **This report covers only the VSv2 hand-tuned side.** The VSv1 (Node/JS) benches the operator remembers were not part of this question. They should be read from git history (e.g. 19371a631, bench/1brc/idiomatic_1brc_fold.vs and src/vs/macros.js _emitFoldReduce) to see how their chunking and special types compare with the window and table shape above."
+   }
+  },
+  {
+   "key": "v2-capability",
+   "findings": {
+    "summary": "I inventoried the VSv2 compiler and runtime at HEAD 27bd2be0d (2026-11-05 7:45 PM ET). This was read-only: no builds and no runs. Every number below is quoted from repo files with its source. The VSv1 source commits (19371a631, 1b37d45e, 67a2cd0d4) are not in this clone, which is shallow (`git rev-parse --is-shallow-repository` returns true in both /home/user/wt-1brc and /home/user/atom.broker). So VSv1 is described only from in-tree docs and citations.\n\nFIRST, A CORRECTION TO THE PREMISE. VSv1's *automatic* path was never close to C. Its best recorded idiomatic result was 1M rows in 27 s on 4 cores (docs/auto-par-fuse/perf-tracking.md:28-46). That is slower than today's VSv2 vanilla on the mesh: 500k rows in about 3.2\u20133.9 s at 4 workers.\n\nVSv1's fast results came from HAND-WRITTEN slab programs:\n- solution_slab.vs: 1M rows in 1,585 ms on 1 thread (docs/perf-2026-04-27-round-5-close.md:33,173).\n- 10M rows: 10.2 s on 1 thread and 4.4\u20135.2 s on 4 workers, against Node JS at 3.05 s / 0.31 s (docs/perf-impl-plan.md:24-30, 2026-04-13).\nThat is about 1 \u00b5s per row. VSv2's hand-tuned bench_mmap.vs is already far ahead of it: about 12.6 ns per row on the worker, and 1B rows at 4 workers in 8.31\u20138.50 s against C at 5.2 s.\n\nThe VSv1 fast shape (vs/bench/1brc/solution_slab.vs) is:\n- a byte buffer from `file-bytes`;\n- a hash loop over that buffer;\n- an open-addressed `(typed-array Slot 4096)` of a `deftype` whose fields are `^:int32 ^:mutable`, written in place with `set!`;\n- an `int-array` for the sums.\n\nWHAT VSv2 HAS TODAY:\n1. **Unboxed long/double locals and loop typing: works, but only inside user numeric frames, and parameters need an entry guard.** This is the \"unboxed rung\", jit_wasm.vs:3294-3340 and 3650. It is where the hand-tuned loop's speed comes from. Two related pieces also work:\n   - raw memory reads and writes (`mmap/*`) inline in that path (jit_wasm.vs:3370-3384);\n   - reading a string's byte with `.charCodeAt` inline (jit_wasm.vs:5057-5113).\n   The header of wasm_numtype.vs:13-28 is stale: it still describes the old all-doubles number model.\n2. **Struct deftype: exists, but only for immutable types.**\n   - Every native deftype with no `^:mutable` field is a single slab block. Its int32 fields are stored raw and read in place (macros.vs:1928-1939, analyzer.vs:2633-2690, jit_wasm.vs:4807-4830).\n   - A deftype with a `^:mutable` field, and every defrecord, falls back to the map representation (macros.vs:1932-1935).\n   - There is no `typed-array`/`typed-array-nth` (arrays of structs) anywhere in the sources. The only mention is a name in intern.vs:289, and the evidence report records it as missing (JIT-11, docs/port-gap-analysis/evidence-ten-readers.md:139).\n3. **int-array / long-array / double-array: exist, but are not unboxed storage.** They are general word-slot builders (core.vs:9700-9770, 19131-19170). Each `aset` goes through the reference counter (\"the tally\": it takes a hold on the new value and keeps the old one until the run's scope closes). 100k stores leave 100,004 live blocks (vs/bench/runs-2026-11-05/o4c/FINDINGS.md; b1/ANALYSIS.md \"The O4 memory question\"). `file-bytes` pushes one slot per byte (core.vs:19431-19446).\n4. **Transients: exist.** The trie nodes are mutated in place (hamt.vs:2576-2614). But each `assoc!` still seals a chain (opt5-batchable-fraction-2026-10-19.md:31-35). In vanilla, each row also builds a new 4-element stats vector.\n5. **Chunked seqs: exist.** They step 32 at a time (core.vs:5934-5937, 7507-7545). But every lazy cell is an atom, and realizing one went through a sealed CAS (b1/ANALYSIS.md \u00a71). Unit 1 moved lazy-seq state into a frame and saved 10.1 s at 500k (u1m/RESULT.md).\n6. **Fusion macros: exist and are wired automatically, but only for `->>` / `->`.**\n   - `auto>>`, `auto-par>>`, `auto-ns` and `auto-defn` are present (macros.vs:2636-2834, 3021-3040, 4377).\n   - Since L11 C3, a whole-program hook rewrites every top-level `->>` into `auto-par>>` (analyzer.vs:3803-3830).\n   - The parallel fused form is `partition-all` \u2192 `pmap-sync` \u2192 `apply concat`, with chunks of 1024 (macros.vs:2582-2592).\n   - Still missing: the VSv1 fold-with-combiner, tree-reduce and transduce-direct emitters. L06 says so (docs/port-gap-closure/lanes/L06-auto-parallel.md:60-62, ruling a8f515179). The `:combiner` argument is accepted and ignored (core.vs:7422-7425).\n   - vanilla_1brc.vs contains no `->>`, so none of this fires on it (perf-1brc-revive-STATUS.md:811-813).\n   - The docs disagree about whether a ruling covers this. The evidence report and L06 cite APF-1 \"retired-by-ruling\" at a8f515179. analyzer.vs:3807-3808 says \"No operator ruling retired it\" and restored the `->>` walk. The fold emitter is missing either way.\n7. **Purity: exists.** `^:pure`/`^:impure` and the purity inferer are at macros.vs:3857-3994 and analyzer.vs:6758. Automatic deftype shape detection (\"auto-deftype\", `shape-walk`, macros.vs:4090-4235) exists as code but nothing calls it: its only caller in the tree is the macros.vs export list, and its shape-cache arms were deleted (macros.vs:3435-3436).\n8. **pmap / thread-future on vs-mesh: works.**\n   - The dispatch engine is core.vs:7258-7420 (lazy pmap with a lookahead of workers+2; pmap-sync split into slices).\n   - thread-future and thread-join are at vs/src/vs/thread.vs:115-182.\n   - Measured: 500k rows at 4 workers, fold in 3,161 ms (HANDOFF:17).\n   - Main is the limiter: it slurps, splits the lines and builds `partition-all` serially, and frees almost nothing it consumes (HANDOFF:160-166).\n9. **String operations allocate.**\n   - `subs` copies into a new leaf after a scan that converts character positions to byte positions (program_runtime.vs:22140-22160).\n   - `split-lines` builds a vector of copied leaves (cs_split, program_runtime.vs:23839-23880).\n   - There are no byte-window views.\n10. **Escape and last-use frees: exist.** The analyzer pass L21/EM7 marks fresh values (A3), drops a binding after its last read (A1), frees superseded collections at `recur` (A2) and drops fresh values in statement position (C2) (analyzer.vs:10217-10260; memory-model.md:78-86). It does not do scalar replacement, so the `[name t]` and `[min sum max count]` tuples are still built.\n11. **The inliner exists** (program_runtime.vs:15502), and wasmtime's `-C inlining` gave \u22129.2% (u1m/RESULT.md).\n\nMEASURED OVERHEAD. In the vanilla program, managing memory dominates the profile:\n- the tally is 33.7%;\n- the allocator is 20.3%;\n- SHA-256 sealing is 10.9%;\n- the program plus vs.core together are 4.6% (b1/ANALYSIS.md).\n\nWHAT A COMPILER PASS COULD DO WITH TODAY'S RUNTIME:\n- (a) Fuse `(reduce add-row (transient {}) (map parse-line lines))` into one loop with no lazy cells. That is the missing transduce-direct emitter, extended from `->>` to nested reduce/map.\n- (b) Inline `parse-line` into `add-row` and scalar-replace the `[name t]` tuple.\n- (c) Lower `(parse-long (subs s a b))` and `str/index-of` into a byte loop in the unboxed rung, using `.charCodeAt` or `mmap/u8`.\n- (d) Make the rung the default inside such fused loops.\n- (e) Rewrite `merge-stats` over `pmap` results into a combiner fold.\nThese remove the per-row lazy cells, the tuple vectors, the substring copies and the number boxes.\n\nWHAT NEEDS A RUNTIME CAPABILITY FIRST:\n- (1) An in-place, unboxed mutable record or struct array for the stats. Today a mutable deftype becomes a map, typed-array of structs is missing, and `aset` costs a tally hold plus a kept block per store.\n- (2) A map get/assoc keyed by a byte window (pointer and length), so there is no new name string per row. The kernel's `hm_assoc_mut` already takes raw key bytes; no core row exposes it.\n- (3) Worker-side reads of the input by range, replacing main's slurp/split/partition-all. pread! and the mmap MAP-RANGE doorbell exist, but only the hand-tuned bench uses them.\n- (4) A cheaper tally and allocator for whatever allocation remains, plus freeing on main.\n\nThe pass-pricing variants planned in STATUS:814-816 were never written or measured: vanilla_fused_1brc.vs, vanilla_rung_1brc.vs and vanilla_inplace_1brc.vs. They do not exist in the tree.",
+    "measured": [
+     {
+      "what": "VSv2 vanilla_1brc.vs, old pair 7ef0932c706badf9 (median of 3, inliner off)",
+      "rows": "500,000",
+      "workers": "1 (serial wasmtime)",
+      "wall": "50.78 s, 1138 MiB",
+      "source": "vs/bench/runs-2026-11-05/u1m/RESULT.md (2026-11-05 7:12\u20137:38 PM ET, quiet box); C cfast 20 ms on the same input per b1/ANALYSIS.md",
+      "host": "session container, 4 cores"
+     },
+     {
+      "what": "VSv2 vanilla, Unit 1 pair 6dfaae213161917f, everything on (inliner off)",
+      "rows": "500,000",
+      "workers": "1",
+      "wall": "33.23 s, 874 MiB",
+      "source": "vs/bench/runs-2026-11-05/u1m/RESULT.md",
+      "host": "session container"
+     },
+     {
+      "what": "VSv2 vanilla, Unit 1 + batched flush + key draw skipped + inliner on (best measured)",
+      "rows": "500,000",
+      "workers": "1",
+      "wall": "27.39 s, 0.88 GiB (~1,370x C)",
+      "source": "vs/bench/runs-2026-11-05/u1m/RESULT.md",
+      "host": "session container"
+     },
+     {
+      "what": "VSv2 vanilla on main pair d96a5aa51e72963b, profiled: tally 33.7%, allocator 20.3%, SHA-256 10.9%, program+vs.core 4.6%",
+      "rows": "500,000",
+      "workers": "1",
+      "wall": "52.8\u201355.9 s; C (gcc -O3) 20 ms",
+      "source": "vs/bench/runs-2026-11-05/b1/ANALYSIS.md (2026-11-05)",
+      "host": "session container"
+     },
+     {
+      "what": "VSv2 vanilla on the mesh, fold phase after vk3 (best of 3)",
+      "rows": "500,000",
+      "workers": "4 (vs-mesh)",
+      "wall": "3,161 ms fold; lane landing 3,794\u20133,897 ms",
+      "source": "docs/port-gap-closure/coordination/reports/perf-1brc-HANDOFF.md:16-17 (2026-10-25, 8:15\u20139:15 PM ET)",
+      "host": "4-core box"
+     },
+     {
+      "what": "VSv2 hand-tuned bench_mmap.vs (SWAR, unboxed rung loop, 32-byte-slot open-addressed table in raw memory, mmap MAP-RANGE)",
+      "rows": "5,000,000",
+      "workers": "1 / 4",
+      "wall": "1w 0.29\u20130.31 s wall (worker 150\u2013164 ms); 4w 0.20\u20130.21 s wall (workers 61\u201365 ms); cfast 1w 103\u2013107 ms, 4w 39\u201362 ms",
+      "source": "docs/port-gap-closure/coordination/reports/perf-1brc-revive-STATUS.md:798-807 (2026-10-25)",
+      "host": "4-core box"
+     },
+     {
+      "what": "VSv2 hand-tuned bench_mmap.vs, 1B rows in one process, VS_MESH_MMAP_POPULATE=0",
+      "rows": "1,000,000,000 (13.7 GB)",
+      "workers": "4 / 8",
+      "wall": "4w 8.31\u20138.50 s, 8w 8.05 s; C 5.2 s, Rust 5.1 s",
+      "source": "perf-1brc-revive-STATUS.md:529-539 (2026-10-24 9:25 PM ET)",
+      "host": "4-core box, 15 GB RAM"
+     },
+     {
+      "what": "VSv1 (Node) idiomatic_1brc_fold.vs with auto-fold + auto-deftype (the automatic path)",
+      "rows": "10k / 100k / 1M",
+      "workers": "worker pool, 4-core sandbox",
+      "wall": "0.66 s / 3.1 s / 27 s",
+      "source": "docs/auto-par-fuse/perf-tracking.md:28-46 (date not given in the table)",
+      "host": "4-core sandbox, Node"
+     },
+     {
+      "what": "VSv1 (Node) solution_slab.vs (deftype Slot ^:int32 ^:mutable in typed-array + int-array, hand-written)",
+      "rows": "1,000,000",
+      "workers": "1",
+      "wall": "1,585 ms",
+      "source": "docs/perf-2026-04-27-round-5-close.md:33,173 (2026-04-27)",
+      "host": "VSv1 sandbox, Node"
+     },
+     {
+      "what": "VSv1 (Node) 1BRC 'current' tuned impl (program not named in the table; round-5 close could not reproduce it with solution.vs: 28,588 ms)",
+      "rows": "10,000,000",
+      "workers": "1 / 2 / 4",
+      "wall": "1T 10.2 s, 2W 6.4 s, 4W 4.4\u20135.2 s; JS baseline 3.05 s (1T) / 0.31 s (4W)",
+      "source": "docs/perf-impl-plan.md:24-30 (2026-04-13); docs/perf-2026-04-27-round-5-close.md:25-30",
+      "host": "VSv1 sandbox, Node"
+     },
+     {
+      "what": "VSv2 aset store-loop into (make-array 1): live blocks after the form",
+      "rows": "100,000 stores",
+      "workers": "1",
+      "wall": "n/a \u2014 delta 100,025 live blocks (same on old and new pair)",
+      "source": "vs/bench/runs-2026-11-05/o4c/FINDINGS.md (2026-11-05)",
+      "host": "session container"
+     }
+    ],
+    "mechanisms": [
+     {
+      "name": "Unboxed rung (i64/f64 let and loop locals) \u2014 EXISTS, WORKS, OPT-IN",
+      "how_it_works": "In a user numeric frame, provably-Long/Double bindings live in wasm i64/f64 locals. Long + - * inc dec are i64 with an exact overflow test that falls back to the checked tower; unchecked-* are bare i64. Parameters are guarded once at frame entry and unboxed into alias locals. mmap/* memory arms and .charCodeAt read bytes inline as rung producers.",
+      "why_it_was_fast": "It is what the hand-tuned bench_mmap loop runs on: no number boxes, no tally traffic per row.",
+      "evidence": "jit_wasm.vs:3294-3340 (the rung), 3650-3652 (w5-body-rung-frame?), 3370-3384 (memory arms 40-55), 5057-5113 (char code in the rung). wasm_numtype.vs:13-28 is stale (it still describes the all-f64 model; JIT-05 in evidence-ten-readers.md:137 records the Clojure tower ruling). vanilla's add-row reads its operands through nth/destructuring, so the rung does not reach them."
+     },
+     {
+      "name": "Struct deftype (fixed-layout slab block, raw int32 fields) \u2014 PARTIAL",
+      "how_it_works": "A native deftype with no ^:mutable field is one struct-genus block. Int32 fields are stored raw and read inline (rt-field/rt-field2); in a rung frame a field read is a long producer. A ^:mutable deftype and every defrecord stay maps whose mutable fields are cells. There is no typed-array of structs (VSv1's typed-array/typed-array-nth).",
+      "why_it_was_fast": "VSv1 solution_slab.vs's Slot table (^:int32 ^:mutable fields written with set!) was its 1,585 ms/1M shape. VSv2 can read such fields in place but cannot write them in place or hold an array of them.",
+      "evidence": "macros.vs:1928-1939 (-leg-slab?: mutable \u2192 map); analyzer.vs:2633-2690 (field hints, field table), 2716-2724 (mutable fields \u2192 cells); jit_wasm.vs:3451, 4807-4830 (field read inline). typed-array-nth appears only in intern.vs:289; JIT-11 in docs/port-gap-analysis/evidence-ten-readers.md:139."
+     },
+     {
+      "name": "Primitive arrays (int-array/long-array/double-array/make-array, file-bytes) \u2014 EXIST, BOXED, COUNTED",
+      "how_it_works": "Arrays are kernel accumulator builders of word slots. aset \u2192 rt-acc-set \u2192 pstore takes the tally's counted tail (hold new, release old into the run's scope). file-bytes pushes one slot per byte.",
+      "why_it_was_fast": "In VSv1 int-array was a real Int32Array (packed, no GC per store). In VSv2 it is not packed and every store leaks a block until exit.",
+      "evidence": "core.vs:9700-9770, 19131-19170, 19431-19446; o4c/FINDINGS.md (100k stores \u2192 100,025 live blocks); b1/ANALYSIS.md 'The O4 memory question' (pstore releases into tl_keep_run)."
+     },
+     {
+      "name": "Transients \u2014 EXIST, PARTLY CHEAP",
+      "how_it_works": "hm_transient/hm_assoc_mut mutate owned trie nodes in place, behind an owner guard, and free superseded owned nodes. Keys and values are passed as data/length; the root child store goes through tally_store.",
+      "why_it_was_fast": "VSv1 gained ~14% + ~8% from its TransientMap last-key and path caches (perf-tracking.md:25-26). In VSv2, each assoc! still seals a chain (89.3% of seal work in the 100k builder).",
+      "evidence": "kernel/wasm/hamt.vs:2560-2614; core.vs:13692-13714; docs/optimization/opt5-batchable-fraction-2026-10-19.md:13-35."
+     },
+     {
+      "name": "Chunked seqs \u2014 EXIST",
+      "how_it_works": "The seq of a vector/builder/range is its 32-item chunk cells; map/filter over it batch by 32; lazy HOFs ride prog-h-lzhof.",
+      "why_it_was_fast": "VSv1's W2 ChunkedCons gave 5.8x on a lazy-seq microbench but nothing on 1BRC (perf-tracking.md:24). In VSv2, lazy cells were atoms realized by a sealed CAS until Unit 1 (worth 10.1 s at 500k).",
+      "evidence": "core.vs:5934-5937, 7180-7247, 7507-7545; b1/ANALYSIS.md \u00a71; u1m/RESULT.md leave-one-out table."
+     },
+     {
+      "name": "auto-par-fuse threading rewrite (auto>>, auto-par>>, auto-ns, whole-program ->> hook) \u2014 EXISTS; fold/combiner emitter MISSING",
+      "how_it_works": "Consecutive transducible steps fuse into (sequence (comp \u2026)). Par-safe groups become (partition-all 1024) \u2192 (pmap-sync (fn [chunk] (vec (sequence xf chunk)))) \u2192 (apply concat). Stateful steps split-merge. The analyzer walks every top-level form holding ->> or -> into auto-par>> / auto>. There is no tree-reduce, no fold-with-combiner and no transduce-direct; pmap-sync's combiner is ignored.",
+      "why_it_was_fast": "VSv1's 9.7\u201314x over its own serial idiomatic version came from _emitFoldReduce (chunk-local reduce with a transient + combiner merge) plus auto-deftype \u2014 still 27 s/1M. vanilla_1brc.vs has no ->>, so nothing fires.",
+      "evidence": "macros.vs:2582-2592, 2636-2834, 3021-3040, 4377; analyzer.vs:3803-3830; core.vs:7422-7425; L06-auto-parallel.md:60-62 (no tree-reduce/fold-with-combiner emitter, APF-1 ruling a8f515179); perf-1brc-revive-STATUS.md:811-813."
+     },
+     {
+      "name": "Purity inference and auto-deftype \u2014 PURITY EXISTS, AUTO-DEFTYPE UNWIRED",
+      "how_it_works": "^:pure/^:impure metadata and the purity-infer roster join verdicts. The shape-walk (auto-deftype) is defined but no analyzer/core caller was found, and its shape-cache arms were deleted.",
+      "why_it_was_fast": "VSv1's VS_AUTO_DEFTYPE turned {:min :max :sum :count} into a fixed-layout SType (24 s \u2192 19.8 s at 100k serial, perf-tracking.md:20).",
+      "evidence": "macros.vs:3434-3436, 3849, 3857-3994, 4090-4235; analyzer.vs:6758; grep shows shape-walk only in macros.vs."
+     },
+     {
+      "name": "pmap / thread-future on vs-mesh \u2014 EXISTS, WORKS",
+      "how_it_works": "pmap is a lazy seq over 1024-chunks (or ceil(n/4W) for few elements) with workers+2 futures in flight. pmap-sync splits into min(n, 4W) slices; prog-h-par-dispatch keeps 32 futures in flight; bindings are conveyed. thread-future/thread-join/thread-worker-loop are in vs.thread. vs-mesh runs the workers; VS_MESH_MMAP=1 adds the MAP-RANGE doorbell.",
+      "why_it_was_fast": "The hand-tuned bench reads per-worker ranges, so there is no main-side split. Vanilla's main does slurp/split-lines/partition-all serially and is the 4w limiter.",
+      "evidence": "core.vs:7258-7425; vs/src/vs/thread.vs:115-182; bench_mmap.vs:1-60; perf-1brc-HANDOFF.md:16-17, 160-166 (main the limiter, frees nothing it consumes)."
+     },
+     {
+      "name": "String ops \u2014 ALLOCATING",
+      "how_it_works": "subs = str_csub: a character-to-byte position scan, then leaf_of_buf copies a new leaf. split-lines = cs_split: one copied leaf per line into a linear vector. index-of returns a character index. There are no byte-window views.",
+      "why_it_was_fast": "The hand-tuned loop never makes a string per row: it hashes bytes and copies a name only on a station's first sighting.",
+      "evidence": "kernel/wasm/program_runtime.vs:22140-22160 (rt-text-subs3), 23839-23880 (cs_split), 8442 (slice_str); core.vs:12865-12889."
+     },
+     {
+      "name": "Last-use frees / escape analysis (L21/EM7) \u2014 EXISTS; no scalar replacement",
+      "how_it_works": "A3 marks defns returning fresh literals; A1 drops a fresh let binding after its last read; A2 rewrites a loop's recur of assoc/conj into rt-supersede; C2 drops fresh statements; C3 frees literal input vectors; C4 uses callee read-summaries. The kernel's retire.vs frame-local positional diff (mode 2) frees only uncounted blocks.",
+      "why_it_was_fast": "This frees temporaries but still builds them; the tuples are still allocated per row.",
+      "evidence": "analyzer.vs:10217-10260; vs/docs/memory-model.md:12, 78-86."
+     },
+     {
+      "name": "Tally / allocator cost floor \u2014 the measured bottleneck",
+      "how_it_works": "Every hold and drop updates per-block counts; scope closes flush; the allocator path reads page headers.",
+      "why_it_was_fast": "It is why vanilla is ~1,370x C even after Unit 1: the program's own work is under 5% of the profile.",
+      "evidence": "b1/ANALYSIS.md (tally 33.7%, allocator 20.3%, SHA 10.9%, program 4.6%); u1m/RESULT.md (holds 13.73M, drops 31.87M for 500k rows)."
+     }
+    ],
+    "open_questions": "1. The VSv1 sources cannot be read here. The clone is shallow, and 19371a631, 1b37d45e, 67a2cd0d4 and a8f515179 are absent in both worktrees. So VSv1's _emitFoldReduce / typed-array / slab field fusion is described only through in-tree citations: macros.vs comments, perf-tracking.md, perf-impl-plan.md, and evidence-ten-readers.md JIT-11. Reading them needs a full fetch.\n2. It is unknown which program produced the VSv1 \"10M 1T 10.2 s / 4W 4.4\u20135.2 s\" figure (perf-impl-plan.md:24-30). The round-5 close measured solution.vs at 28.6 s and says the tuned impl may be a different file.\n3. The docs conflict. L06 and the evidence report say APF-1 (the automatic ->> fusion / fold rewriter) was retired by operator ruling a8f515179. analyzer.vs:3807-3808 says \"No operator ruling retired it\" and re-enabled the ->> walk. The ruling text is in the missing commit. Before building a fold/combiner emitter, someone should read that ruling.\n4. The three pass-pricing variants were planned but never written or measured (perf-1brc-revive-STATUS.md:814-816): vanilla_fused_1brc.vs (fusion + inlining + tuple scalar-replaced), vanilla_rung_1brc.vs (+ byte parse in the rung) and vanilla_inplace_1brc.vs (+ stats in a long-array). They are the direct way to price each compiler pass before building it. The inplace variant will hit the aset tally retention defect (o4c FINDINGS: aset_retention_test red, 4 passed, 1 failed) unless that is fixed first.\n5. Whether the rung can reach vanilla-shaped code is unmeasured: values arrive through nth/destructuring, and parameters are guarded only when they are used as rung operands.\n6. Whether a kernel row that looks up a map by byte window could reuse hm_assoc_mut's (key_data_off, key_len) interface without staging blocks: hm_assoc_mut_off stages and frees three blocks per call (hamt.vs:2615-2620). Not verified.\n7. The u1m open item: batched flush frees 1.9M fewer blocks with the same peak memory, unexplained.\n8. wasm_numtype.vs's header is stale against the rung and the Clojure numeric tower."
+   }
+  }
+ ]
+}

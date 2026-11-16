@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/print-seq-items
 source src/vs/core.vs
-span sha256:c7c625a3a127ba5b7a172347d9a04a3ae7c7f32eeede464896d08741bc430d0a 1283
-module fn fn.wasm sha256:7430fe58abb6a8709bccae0da21ef86bced8c8ef51d535e2416f7c2f7dcec73b 5128 kind=1
+span sha256:ece14566a62d03cbb11d0bbef8f540a090cb531838e86ca519bb58a26fe176d5 1365
+module fn fn.wasm sha256:766cb10e0da3dbc75fda2245041e7d3a4f4d3d7e71ee40abfeb00dbb3c98c0df 5289 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/vector-count"
 leaf fn 2 ""
@@ -18,7 +18,9 @@ leaf fn 11 "vs.core/__vs-hmKeysArm"
 leaf fn 12 "["
 leaf fn 13 "vs.core/hash-map-get-arm"
 leaf fn 14 "]"
-leaf fn 15 "js-array?"
+leaf fn 15 "vs.core/line-view?"
+leaf fn 16 "vs.core/line-view-print-items"
+leaf fn 17 "js-array?"
 inline vs.core/print-array-items
 layout value collection
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

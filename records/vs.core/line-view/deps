@@ -1,0 +1,5 @@
+vs.core/line-view-bundle
+vs.core/rt-seqat
+vs.core/rt-struct-alloc-t
+vs.core/rt-struct-set-mut
+vs.macros/defn-core

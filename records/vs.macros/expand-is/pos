@@ -1,25 +1,19 @@
 == fn
 vs-pos 1 relative
-369 2 2 7 2 34 vs.macros/m08-thrown-msg-head?
-486 2 -34 36 -34 85 vs.macros/-acc-into
-570 2 -8 28 -8 43 vs.macros/-kw
-583 2 -34 36 -34 85 vs.macros/-acc-into
-599 2 -8 28 -8 43 vs.macros/-kw
-612 2 -34 36 -34 85 vs.macros/-acc-into
-622 2 -8 28 -8 43 vs.macros/-kw
-635 2 -34 36 -34 85 vs.macros/-acc-into
-642 2 -8 28 -8 43 vs.macros/-kw
-655 2 -34 36 -34 85 vs.macros/-acc-into
-667 2 -37 11 -37 25
-749 2 -34 36 -34 85 vs.macros/-acc-into
-751 2 -10 11 -10 23 vs.macros/-sym
-764 2 -34 36 -34 85 vs.macros/-acc-into
-780 2 -10 11 -10 23 vs.macros/-sym
-793 2 -34 36 -34 85 vs.macros/-acc-into
-1298 2 2 7 2 34 vs.macros/m08-thrown-msg-head?
-1382 2 2 3 15 54
+369 2 -6 40 -6 69 vs.macros/m08-pr-str
+378 2 2 7 2 34 vs.macros/m08-thrown-msg-head?
+380 2 -6 9 -5 65
+667 2 -8 28 -8 43 vs.macros/-kw
+749 2 -8 13 -8 27 vs.macros/-sym
+751 2 -8 44 -8 58 vs.macros/-sym
+798 2 -10 11 -10 23 vs.macros/-sym
+892 2 -8 44 -8 58 vs.macros/-sym
+1290 2 -8 13 -8 27 vs.macros/-sym
+1294 2 -6 9 -5 65
+1302 2 2 7 2 34 vs.macros/m08-thrown-msg-head?
+1382 2 -24 38 -24 58
 1384 2 3 4 3 30
-1393 2 2 3 15 54
+1393 2 -24 38 -24 58
 1394 2 4 7 4 30
 1483 2 4 3 15 53
 1485 2 5 55 5 69
@@ -52,7 +46,7 @@ vs-pos 1 relative
 2406 2 9 5 15 52
 2407 2 11 16 11 45
 2416 2 11 11 13 48 and
-2502 2 12 25 12 57
+2502 2 -27 15 -27 29 vs.macros/-sym
 2511 2 12 16 12 60 vs.macros/-val-eq
 2818 2 11 11 13 48 and
 2904 2 13 32 13 46
@@ -65,7 +59,7 @@ vs-pos 1 relative
 2989 2 13 16 13 47
 2999 2 11 11 13 48 and
 3087 2 11 7 15 51
-3089 2 14 20 14 42
+3089 2 -5 49 -5 63 vs.macros/-sym
 3100 2 14 9 14 48
 3109 2 11 7 15 51
 3110 2 15 20 15 44
@@ -73,5 +67,5 @@ vs-pos 1 relative
 3130 2 11 7 15 51
 3131 2 9 5 15 52
 3132 2 4 3 15 53
-3133 2 2 3 15 54
+3133 2 -24 38 -24 58
 3134 0 0 0 0 0

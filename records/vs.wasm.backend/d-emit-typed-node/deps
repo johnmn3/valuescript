@@ -21,6 +21,7 @@ vs.jit-wasm/w5-mmap-load?
 vs.jit-wasm/w5-mmap-store?
 vs.jit-wasm/w5-nil-literal?
 vs.jit-wasm/w5-nilbool-node?
+vs.jit-wasm/w5-rung-boxed?
 vs.jit-wasm/w5-rung-type?
 vs.jit-wasm/w5-uni-env?
 vs.jit-wasm/w6-string-literal?
@@ -46,6 +47,7 @@ vs.wasm.backend/d-emit-vector
 vs.wasm.backend/d-interned
 vs.wasm.backend/d-mmap-load
 vs.wasm.backend/d-mmap-store
+vs.wasm.backend/d-rung-boxed
 vs.wasm.backend/d-w6-emit-interop
 vs.wasm.backend/d-w6-emit-new
 vs.wasm.backend/gap!

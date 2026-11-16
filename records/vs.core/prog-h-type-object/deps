@@ -1,8 +1,8 @@
+js/kr.runtime_deref
 vs.core/-c2-get3
 vs.core/prog--swap!--2
 vs.core/prog-h-make-type-object
 vs.core/rt-atom-new
-vs.core/rt-atom-peek
 vs.core/rt-map0
 vs.core/rt-nil
 vs.core/rt-nil?

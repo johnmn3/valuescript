@@ -1,0 +1,19 @@
+(ns k8lap)
+
+(defn lap3 [] (let [s (vs.core/rt-alloc-track-stop) v (loop [k 0 acc []] (if (< k 32) (recur (inc k) (conj acc (vs.core/rt-kstat-at s k))) acc))] (vs.core/rt-kstat-free s) (vs.core/rt-alloc-track-start) v))
+(str (count (lap3)))
+
+(defn call-small [f n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (f (bit-and i 63) 1)) acc)))
+(defn call-big [f n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (f acc (inc i))) acc)))
+(defn call-even [f n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (even? i) (f acc (inc i)) acc)) acc)))
+(defn b-small [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ (bit-and i 63) 1)) acc)))
+(defn lap-of [g] (let [a (lap3) t0 (System/nanoTime) r (g) t (- (System/nanoTime) t0) b (lap3)] [:c3 (nth b 3) (nth b 19) :c4 (nth b 4) :c5 (nth b 5) :c7 (nth b 7) :ms (quot t 1000000) :r r]))
+(str (call-small + 10) (call-big + 10) (call-even + 10) (b-small 10))
+
+(str "call-small " (lap-of (fn [] (call-small + 1000000))))
+
+(str "call-big " (lap-of (fn [] (call-big + 1000000))))
+
+(str "loop-fnval " (lap-of (fn [] (call-even + 1000000))))
+
+(str "b-small " (lap-of (fn [] (b-small 1000000))))

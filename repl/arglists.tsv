@@ -69,6 +69,7 @@ bit-xor	[["x" "y"] ["x" "y" "&" "more"]]
 boolean	[["x"]]
 boolean-array	[["size-or-seq"] ["size" "init-val-or-seq"]]
 boolean?	[["x"]]
+booleans	[["xs"]]
 bound-fn*	[["f"]]
 bound?	[["&" "vars"]]
 bounded-count	[["n" "coll"]]
@@ -83,6 +84,7 @@ char-array	[["size-or-seq"] ["size" "init-val-or-seq"]]
 char-escape-string	-
 char-name-string	-
 char?	[["x"]]
+chars	[["xs"]]
 chunk	[["b"]]
 chunk-append	[["b" "x"]]
 chunk-buffer	[["capacity"]]
@@ -205,6 +207,7 @@ extenders	-
 extends?	[["protocol" "atype"]]
 false?	[["x"]]
 ffirst	[["x"]]
+file-seq	[["dir"]]
 filter	[["pred"] ["pred" "coll"]]
 filterv	[["pred" "coll"]]
 find	[["map" "key"]]
@@ -261,6 +264,7 @@ integer?	[["n"]]
 interleave	[[] ["c1"] ["c1" "c2"] ["c1" "c2" "&" "colls"]]
 interpose	[["sep"] ["sep" "coll"]]
 into	[[] ["to"] ["to" "from"] ["to" "xform" "from"]]
+ints	[["xs"]]
 isa?	[["child" "parent"] ["h" "child" "parent"]]
 iterate	[["f" "x"]]
 iterator-seq	[["iter"]]
@@ -272,10 +276,6 @@ keys	[["map"]]
 keyword	[["name"] ["ns" "name"]]
 keyword-identical?	-
 keyword?	[["x"]]
-ks_disable	-
-ks_enable	-
-ks_enabled	-
-ks_sync	-
 last	[["coll"]]
 list	[["&" "items"]]
 list*	[["args"] ["a" "args"] ["a" "b" "args"] ["a" "b" "c" "args"] ["a" "b" "c" "d" "&" "more"]]
@@ -284,6 +284,7 @@ load-file	-
 load-string	[["s"]]
 long	[["x"]]
 long-array	[["size-or-seq"] ["size" "init-val-or-seq"]]
+longs	[["xs"]]
 macroexpand	[["form"]]
 macroexpand-1	[["form"]]
 make-hierarchy	[[]]
@@ -336,6 +337,7 @@ num	[["x"]]
 number?	[["x"]]
 numerator	[["r"]]
 object-array	[["size-or-seq"]]
+object?	-
 odd?	[["n"]]
 offer!	-
 parents	[["tag"] ["h" "tag"]]
@@ -454,6 +456,7 @@ set-validator!	[["iref" "validator-fn"]]
 set?	[["x"]]
 short	[["x"]]
 short-array	[["size-or-seq"] ["size" "init-val-or-seq"]]
+shorts	[["xs"]]
 shuffle	[["coll"]]
 shutdown-agents	[[]]
 simple-ident?	[["x"]]
@@ -468,8 +471,10 @@ sort	[["coll"] ["comp" "coll"]]
 sort-by	[["keyfn" "coll"] ["keyfn" "comp" "coll"]]
 sorted-map	[["&" "keyvals"]]
 sorted-map-by	[["comparator" "&" "keyvals"]]
+sorted-map?	-
 sorted-set	[["&" "keys"]]
 sorted-set-by	[["comparator" "&" "keys"]]
+sorted-set?	-
 sorted?	[["coll"]]
 special-symbol?	[["s"]]
 spit	[["f" "content" "&" "options"]]
@@ -531,6 +536,7 @@ unchecked-remainder-int	[["x" "y"]]
 unchecked-short	[["x"]]
 unchecked-subtract	[["x" "y"]]
 unchecked-subtract-int	[["x" "y"]]
+undefined?	-
 underive	[["tag" "parent"] ["h" "tag" "parent"]]
 unreduced	[["x"]]
 unsigned-bit-shift-right	[["x" "n"]]
@@ -559,6 +565,8 @@ vfuture-resolve	-
 vfuture?	-
 volatile!	[["val"]]
 volatile?	[["x"]]
+vr-row-alloc	-
+vr-row-record	-
 vreset!	[["vol" "newval"]]
 vswap!	-
 wait-all	-

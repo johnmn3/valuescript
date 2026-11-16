@@ -1,4 +1,6 @@
 +
 vs.core/lazy-cell
+vs.core/lazy-seq-gen
 vs.core/lazy-seq-named
+vs.core/prog-h-i32?
 vs.macros/defn-core

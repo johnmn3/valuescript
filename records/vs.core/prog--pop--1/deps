@@ -1,5 +1,8 @@
 =
+vs.core/line-view-pop
+vs.core/line-view?
 vs.core/prog--str--2
+vs.core/prog--vec--1
 vs.core/prog-h-not-stack
 vs.core/prog-h-throwable
 vs.core/rt-jstype

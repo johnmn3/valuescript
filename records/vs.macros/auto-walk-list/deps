@@ -19,5 +19,4 @@ vs.macros/auto-walk-for
 vs.macros/auto-walk-form
 vs.macros/auto-walk-let
 vs.macros/defn-core
-vs.macros/expand-auto-par-thread-last*
 vs.macros/or-core

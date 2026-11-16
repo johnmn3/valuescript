@@ -1,0 +1,30 @@
+vs-record 1
+name vs.macros/f6-classify
+source src/vs/macros.vs
+span sha256:9cfcdb626ac6c8e1fc62e6bed421fd5d449bcbabcdf0cf1c4d773abe096987af 1172
+module fn fn.wasm sha256:5ecf89d17e6888c0ee8534fb55009ff6626674f52f14b8e2e7feb1da2b3ff3ae 4323 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "name"
+leaf fn 4 "nil"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "vs.macros/f6-src-decompose"
+leaf fn 7 "vs.macros/f6-hint"
+leaf fn 8 "run"
+leaf fn 9 "vs.macros/f6-stage-veto"
+leaf fn 10 "vs.macros/f6-stage-purity"
+leaf fn 11 "vs.macros/f6-src-inline?"
+leaf fn 12 "reduce"
+leaf fn 13 "transduce"
+leaf fn 14 "vs.macros/f6-combiner-op"
+leaf fn 15 "\x02:stateless"
+leaf fn 16 "vs.macros/f6-stage-recipe"
+leaf fn 17 "vs.macros/f6-combiner-decision"
+leaf fn 18 "vs.macros/f6-emit"
+inline vs.macros/f6-xf-purity
+inline vs.macros/f6-xf-recipe
+inline vs.macros/f6-xf-veto
+inline vs.macros/sym-named?
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

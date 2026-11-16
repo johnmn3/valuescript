@@ -9,8 +9,8 @@ vs-pos 1 relative
 404 2 6 3 9 42
 406 2 8 20 8 38
 415 2 6 3 9 42
-418 2 -1 5 -1 34 vs.core/prog-h-state-notify
-507 2 -8 3 -8 30 vs.core/prog-h-state-validate
+418 2 -2 5 -2 24
+507 2 9 5 9 41
 509 2 9 24 9 38
-518 2 -8 3 -8 30 vs.core/prog-h-state-validate
+518 2 9 5 9 41
 522 0 0 0 0 0

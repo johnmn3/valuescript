@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/lit-meta-wrap
 source src/vs/analyzer.vs
-span sha256:545b36552a9805454661fdfd96cd7b2ad2991121f31a832cc11175514bc2892f 439
-module fn fn.wasm sha256:e502663007dfbdd919f189cd8801d9fa99bd366dc0c58f3ee64813a122309db0 1742 kind=1
+span sha256:520335ae3efc01a663dc19c35b61a9ce24c63ceb9461ca2381f93c00234194d0 719
+module fn fn.wasm sha256:181af2a9ee516304eed4af791b8e8daf2c67c47389f2dce81f3d32641355a8e2 2051 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "vs.analyzer-scope/nsc-lang?"
@@ -11,12 +11,13 @@ leaf fn 4 "vs.analyzer/lit-meta-skip"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
 leaf fn 7 "reset!"
-leaf fn 8 "with-meta"
-leaf fn 9 "clojure.core"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "vs.analyzer/meta-tag-quoted"
-leaf fn 12 "vs.analyzer/accumulator-3"
-leaf fn 13 "vs.analyzer/make-list"
+leaf fn 8 "vs.analyzer/lit-typed-form"
+leaf fn 9 "with-meta"
+leaf fn 10 "clojure.core"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.analyzer/meta-tag-quoted"
+leaf fn 13 "vs.analyzer/accumulator-3"
+leaf fn 14 "vs.analyzer/make-list"
 inline vs.analyzer/user-def-meta?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

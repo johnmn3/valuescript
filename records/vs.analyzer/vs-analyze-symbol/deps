@@ -1,11 +1,13 @@
 =
 >
+deref
 make-interop-method-symbol-node
 make-interop-prop-symbol-node
 nil?
 not
 reader-symbol-name
 reader-symbol-ns
+reset!
 str
 string-concat-3
 string-length
@@ -27,6 +29,7 @@ vs.analyzer-scope/nsc-resolve-alias
 vs.analyzer/__vs-internId
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
+vs.analyzer/call-head-argc
 vs.analyzer/class-value-node
 vs.analyzer/cljs-cell-local
 vs.analyzer/cljs-cell-read
@@ -47,6 +50,7 @@ vs.analyzer/core-dyn-kind
 vs.analyzer/core-dyn-read-form
 vs.analyzer/core-value-fn
 vs.analyzer/core-var?
+vs.analyzer/dots-only?
 vs.analyzer/java-class-symbol
 vs.analyzer/java-core-name
 vs.analyzer/java-dotted-class?
@@ -64,6 +68,7 @@ vs.analyzer/num-full-name
 vs.analyzer/reader-symbol
 vs.analyzer/scope-local
 vs.analyzer/starts-with
+vs.analyzer/subs-call-name
 vs.analyzer/text-core-name
 vs.analyzer/text-full-name
 vs.analyzer/unknown-alias?

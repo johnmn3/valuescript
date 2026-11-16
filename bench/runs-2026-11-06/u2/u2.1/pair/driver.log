@@ -1,0 +1,335 @@
+2026-11-07 00:15:13 ET BEGIN U2.1 pair · HEAD 494e9dc81 · installed pair 3261508d85821993 · load 0.35 0.23 0.09
+2026-11-07 00:15:13 ET START procedure: bash scripts/check-procedure-current
+2026-11-07 00:15:14 ET END procedure rc=0 wall_ms=990 load=0.35 0.23 0.09
+2026-11-07 00:15:15 ET START mint: python3 toolchain/mint-records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/mint /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/rec --into-existing --serial /home/user/atom.broker/vs/src/vs/core.vs=src/vs/core.vs /home/user/atom.broker/vs/src/vs/jit_wasm.vs=src/vs/jit_wasm.vs /home/user/atom.broker/vs/src/vs/wasm/backend.vs=src/vs/wasm/backend.vs
+2026-11-07 00:20:58 ET END mint rc=1 wall_ms=342956 load=1.00 0.88 0.46
+2026-11-07 00:20:58 ET STOP at mint rc=1: MINT-RECORDS: builder /home/user/atom.broker/vs/src/vs/kernel/wasm/valuescript.wasm sha256 3261508d8582… · 3 file(s) · jobs 4 · mode serial|SERIAL src/vs/core.vs: rc 0 · wall 166.3s · E rows 1|serial session failed for src/vs/core.vs|
+2026-11-07 00:28:29 ET BEGIN U2.1 pair · HEAD a0899cfbd · installed pair 3261508d85821993 · load 0.31 0.52 0.43
+2026-11-07 00:28:29 ET START procedure: bash scripts/check-procedure-current
+2026-11-07 00:28:29 ET END procedure rc=0 wall_ms=413 load=0.31 0.52 0.43
+2026-11-07 00:28:40 ET START mint: python3 toolchain/mint-records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/mint /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/rec --into-existing --serial /home/user/atom.broker/vs/src/vs/core.vs=src/vs/core.vs /home/user/atom.broker/vs/src/vs/jit_wasm.vs=src/vs/jit_wasm.vs /home/user/atom.broker/vs/src/vs/wasm/backend.vs=src/vs/wasm/backend.vs
+2026-11-07 00:34:42 ET END mint rc=0 wall_ms=362235 load=1.07 0.95 0.68
+SERIAL src/vs/core.vs: rc 0 · wall 168.3s · E rows 0
+SERIAL src/vs/jit_wasm.vs: rc 0 · wall 127.4s · E rows 0
+SERIAL src/vs/wasm/backend.vs: rc 0 · wall 49.8s · E rows 0
+RECORDS-WRITE: units 2525 · records changed 71 · diverged 0
+RECORDS-WRITE: units 1106 · records changed 5 · diverged 0
+RECORDS-WRITE: units 247 · records changed 3 · diverged 0
+RECORDS-CHECK: definitions 9343 · stale 0 · doubled 0 · layout value 4414 collection 87 none 1611 · untagged 0 · unpriced 0 · minter ca2aa188bc68f25a 6025 (shown equivalent per file: 0ce8bb996ea
+2026-11-07 00:34:48 ET START records-check: python3 toolchain/records.py check /home/user/atom.broker/vs/records
+2026-11-07 00:34:53 ET END records-check rc=0 wall_ms=4494 load=1.48 1.05 0.71
+2026-11-07 00:34:53 ET kernel.wasm installed for the link: 1a625b5a39bc7401 (K1, ks_lowered 1)
+2026-11-07 00:35:16 ET committed d14a38853: c-speed U2.1: corpus records minted (core.vs, jit_wasm.vs, wasm/backend.vs in one mint call); the rebuilt kernel 1a625b5a installed as the link's input; records.py check stale 0
+2026-11-07 00:35:16 ET PAUSE after the mint (PAIR_PHASE=mint): the link waits for the review
+2026-11-07 00:49:14 ET BEGIN U2.1 pair · HEAD d569210c6 · installed pair 3261508d85821993 · load 0.00 0.22 0.42
+2026-11-07 00:49:14 ET START procedure: bash scripts/check-procedure-current
+2026-11-07 00:49:15 ET END procedure rc=0 wall_ms=607 load=0.00 0.22 0.42
+2026-11-07 00:49:15 ET START records-check: python3 toolchain/records.py check /home/user/atom.broker/vs/records
+2026-11-07 00:49:19 ET END records-check rc=0 wall_ms=4538 load=0.08 0.23 0.42
+2026-11-07 00:49:19 ET START linkstream: python3 toolchain/records.py linkstream /home/user/atom.broker/vs/records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 00:49:22 ET END linkstream rc=0 wall_ms=2917 load=0.08 0.23 0.42
+2026-11-07 00:49:22 ET START link: bash toolchain/byform-link /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 00:49:31 ET END link rc=1 wall_ms=8226 load=0.70 0.36 0.46
+2026-11-07 00:49:31 ET STOP at link rc=1: preflight: bytes layer EQUAL|KERNEL_KEYSTREAM=1 · kernel.wasm sha 1a625b5a39bc7401|FATAL the template (logs/template.log)|
+2026-11-07 00:52:09 ET BEGIN U2.1 pair · HEAD e405475d0 · installed pair 3261508d85821993 · load 0.08 0.22 0.38
+2026-11-07 00:52:09 ET START procedure: bash scripts/check-procedure-current
+2026-11-07 00:52:09 ET END procedure rc=0 wall_ms=373 load=0.08 0.22 0.38
+2026-11-07 00:52:09 ET START records-check: python3 toolchain/records.py check /home/user/atom.broker/vs/records
+2026-11-07 00:52:13 ET END records-check rc=0 wall_ms=4433 load=0.15 0.23 0.39
+2026-11-07 00:52:14 ET START linkstream: python3 toolchain/records.py linkstream /home/user/atom.broker/vs/records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 00:52:17 ET END linkstream rc=0 wall_ms=2887 load=0.15 0.23 0.39
+2026-11-07 00:52:17 ET START link: bash toolchain/byform-link /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 00:56:34 ET END link rc=0 wall_ms=257236 load=1.30 0.83 0.60
+2026-11-07 00:56:34 ET START land: bash toolchain/byform-land /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork e405475d0e274c1bfea2e71b4fbeb52fac4b558c
+2026-11-07 01:00:57 ET END land rc=0 wall_ms=263509 load=1.21 1.03 0.75
+2026-11-07 01:00:57 ET landed pair 585c332b087d2a59 core 374521b383a8f6b6 · land: SPEED-GATE: new 585c332b087d2a59 7.12 s · previous 3261508d85821993 7.13 s · ratio 1.00 (tolerance 1.034) -> PAS
+2026-11-07 01:01:28 ET TEST step_protocol rc=0 wall_ms=30522 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:01:55 ET TEST native_reduce rc=1 wall_ms=26915   FAIL    vs/native_reduce_test.vs  (101 passed, 3 failed) VS-TEST: files=1 pass=0 fail=1 walled=0 
+2026-11-07 01:02:10 ET TEST builder_first_push_release rc=0 wall_ms=15131 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:02:25 ET TEST lazy_carrier_custody_long rc=0 wall_ms=15179 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:02:30 ET TEST par_dispatch_drain rc=0 wall_ms=5035 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:02:49 ET TEST reduced_tag_tally rc=1 wall_ms=18509   FAIL    vs/reduced_tag_tally_test.vs  (33 passed, 1 failed) VS-TEST: files=1 pass=0 fail=1 walled=0 
+2026-11-07 01:03:01 ET TEST pmap_release rc=0 wall_ms=12036 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:03:17 ET TEST pkt_c5_misc rc=0 wall_ms=16179 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:03:32 ET TEST up1_value_model rc=1 wall_ms=14834   WALLED(run: form 82 vs.core/strict-equal?) vs/up1_value_model_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+2026-11-07 01:04:03 ET TEST pkt_a4_lazy rc=0 wall_ms=30854 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:04:07 ET TEST comp_transducers rc=0 wall_ms=4169 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:04:18 ET TEST fin_u1_core_names rc=0 wall_ms=10874 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:04:39 ET TEST injest rc=0 wall_ms=20849 VS-TEST: files=3 pass=3 fail=0 walled=0 
+2026-11-07 01:04:54 ET TEST pkt_b3_bodies rc=1 wall_ms=15472   WALLED(compile rc 75: X 2 0 1649 macroexpand: the macro java.lang.Double/def-nan is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CL
+2026-11-07 01:07:08 ET RESUME U2.1 tests after the container restart · landed 585c332b087d2a59 · installed (control) 3261508d85821993 · load 1.50 0.67 0.25
+2026-11-07 01:07:44 ET CONTROL native_reduce rc=1 wall_ms=36110 PRE-EXISTING ·   FAIL    vs/native_reduce_test.vs  (100 passed, 4 failed) VS-TEST: files=1 pass=0 fail=1 walled=0 
+2026-11-07 01:08:04 ET CONTROL reduced_tag_tally rc=1 wall_ms=19887 PRE-EXISTING ·   FAIL    vs/reduced_tag_tally_test.vs  (26 passed, 8 failed) VS-TEST: files=1 pass=0 fail=1 walled=0 
+2026-11-07 01:08:20 ET CONTROL up1_value_model rc=1 wall_ms=16032 PRE-EXISTING ·   WALLED(run: form 82 vs.core/strict-equal?) vs/up1_value_model_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+2026-11-07 01:08:37 ET CONTROL pkt_b3_bodies rc=1 wall_ms=16326 PRE-EXISTING ·   WALLED(compile rc 75: X 2 0 1681 macroexpand: the macro java.lang.Double/def-nan is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile)
+2026-11-07 01:09:48 ET TEST collate_a4a3dsl rc=0 wall_ms=70736 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:10:43 ET TEST fold_fusion rc=0 wall_ms=55031 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:10:52 ET TEST line_range_seq rc=0 wall_ms=9781 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:11:11 ET TEST partition_all_slice rc=0 wall_ms=18941 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:11:20 ET TEST carry_custody rc=0 wall_ms=9093 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:11:35 ET TEST swap_escape rc=0 wall_ms=14333 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:11:45 ET TEST retire_escape rc=0 wall_ms=10352 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:11:49 ET TEST gap_coll_parity_transients rc=0 wall_ms=4257 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:12:05 ET TEST lazy_atom rc=0 wall_ms=15157 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:12:10 ET TEST lazy_seq rc=0 wall_ms=5929 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:12:24 ET TEST lazy_map_filter rc=0 wall_ms=13424 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:12:29 ET TEST gap_value_def rc=0 wall_ms=5222 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:12:39 ET TEST rung_range rc=0 wall_ms=10065 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:12:49 ET TEST rung_minmax rc=0 wall_ms=10030 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:12:55 ET TEST async_protocol_pins rc=1 wall_ms=5655   WALLED(run: form 12 vs.core/strict-equal?) vs/async_protocol_pins_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+2026-11-07 01:13:01 ET CONTROL async_protocol_pins rc=1 wall_ms=5601 PRE-EXISTING ·   WALLED(run: form 12 vs.core/strict-equal?) vs/async_protocol_pins_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+2026-11-07 01:13:30 ET TEST pkt_a6c_regex rc=0 wall_ms=29332 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:14:16 ET TEST pkt_c4_regex rc=0 wall_ms=45663 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:16:13 ET TEST regex rc=0 wall_ms=117071 VS-TEST: files=8 pass=8 fail=0 walled=0 
+2026-11-07 01:16:16 ET TEST regex_char_class_s rc=0 wall_ms=3297 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:16:28 ET TEST regex_n_name rc=0 wall_ms=12533 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:16:34 ET TEST regex_refusals_supported rc=0 wall_ms=5079 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:16:40 ET TEST replace_regex rc=0 wall_ms=6184 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:16:46 ET TEST split_regex rc=0 wall_ms=6462 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:16:55 ET TEST fin_u6_semantics rc=0 wall_ms=8898 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:17:02 ET TEST transient_owner rc=0 wall_ms=6665 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:18:24 ET TEST lazy_carriers_outermost_scope rc=0 wall_ms=82367 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:18:30 ET TEST rung_store_spill rc=0 wall_ms=5496 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:18:38 ET TEST rung_door_long rc=0 wall_ms=8539 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:18:47 ET TEST rung_scope_elide rc=0 wall_ms=8487 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:18:55 ET TEST rung_undemote rc=0 wall_ms=7847 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 01:18:55 ET DONE U2.1 tests: 5 red on the landed pair; INTRODUCED: 
+2026-11-07 01:33:10 ET BEGIN U2.1 pair · HEAD 702ef62b9 · installed pair 3261508d85821993 · load 0.65 1.01 0.97
+2026-11-07 01:33:10 ET START procedure: bash scripts/check-procedure-current
+2026-11-07 01:33:11 ET END procedure rc=0 wall_ms=1270 load=0.65 1.01 0.97
+2026-11-07 01:33:16 ET START mint: python3 toolchain/mint-records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/mint /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/rec --into-existing --serial /home/user/atom.broker/vs/src/vs/core.vs=src/vs/core.vs
+2026-11-07 01:36:25 ET END mint rc=0 wall_ms=188809 load=1.26 1.16 1.05
+SERIAL src/vs/core.vs: rc 0 · wall 175.9s · E rows 0
+RECORDS-WRITE: units 2525 · records changed 5 · diverged 0
+RECORDS-CHECK: definitions 9343 · stale 0 · doubled 0 · layout value 4414 collection 87 none 1611 · untagged 0 · unpriced 0 · minter ca2aa188bc68f25a 6025 (shown equivalent per file: 0ce8bb996ea
+2026-11-07 01:36:33 ET START records-check: python3 toolchain/records.py check /home/user/atom.broker/vs/records
+2026-11-07 01:36:38 ET END records-check rc=0 wall_ms=4627 load=1.52 1.22 1.07
+2026-11-07 01:36:38 ET kernel.wasm installed for the link: 1a625b5a39bc7401 (K1, ks_lowered 1)
+2026-11-07 01:36:57 ET committed 5a8062b56: c-speed U2.1: corpus records minted (core.vs in one mint call); the rebuilt kernel 1a625b5a the link's input; records.py check stale 0
+2026-11-07 01:36:57 ET START linkstream: python3 toolchain/records.py linkstream /home/user/atom.broker/vs/records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 01:37:00 ET END linkstream rc=0 wall_ms=3086 load=1.52 1.25 1.08
+2026-11-07 01:37:00 ET START link: bash toolchain/byform-link /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 01:41:20 ET END link rc=0 wall_ms=260114 load=1.18 1.23 1.10
+2026-11-07 01:41:20 ET START land: bash toolchain/byform-land /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork 5a8062b56517efea507be3172785b1445ac1e868
+2026-11-07 01:44:41 ET END land rc=0 wall_ms=201044 load=1.41 1.26 1.13
+2026-11-07 01:44:41 ET landed pair 08ea20e572e9eacb core 2bded3571c3e5abe · land: SPEED-GATE: new 08ea20e572e9eacb 7.37 s · previous 3261508d85821993 7.28 s · ratio 1.01 (tolerance 1.034) -> PAS
+2026-11-07 01:45:13 ET TEST step_protocol rc=1 wall_ms=31389   WALLED(run: form 115 long) vs/step_protocol_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+2026-11-07 01:49:27 ET BEGIN U2.1 pair · HEAD 21f2d124f · installed pair 3261508d85821993 · load 0.18 0.73 0.94
+2026-11-07 01:49:27 ET START procedure: bash scripts/check-procedure-current
+2026-11-07 01:49:28 ET END procedure rc=0 wall_ms=416 load=0.18 0.73 0.94
+2026-11-07 01:49:38 ET START mint: python3 toolchain/mint-records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/mint /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/rec --into-existing --serial /home/user/atom.broker/vs/src/vs/core.vs=src/vs/core.vs
+2026-11-07 01:52:43 ET END mint rc=0 wall_ms=185268 load=0.97 0.87 0.96
+SERIAL src/vs/core.vs: rc 0 · wall 172.9s · E rows 0
+RECORDS-WRITE: units 2525 · records changed 3 · diverged 0
+RECORDS-CHECK: definitions 9343 · stale 0 · doubled 0 · layout value 4414 collection 87 none 1611 · untagged 0 · unpriced 0 · minter ca2aa188bc68f25a 6025 (shown equivalent per file: 0ce8bb996ea
+2026-11-07 01:52:51 ET START records-check: python3 toolchain/records.py check /home/user/atom.broker/vs/records
+2026-11-07 01:52:56 ET END records-check rc=0 wall_ms=4676 load=1.20 0.92 0.97
+2026-11-07 01:52:56 ET kernel.wasm installed for the link: 1a625b5a39bc7401 (K1, ks_lowered 1)
+2026-11-07 01:53:25 ET committed a4cf34800: c-speed U2.1: corpus records minted (core.vs in one mint call); the rebuilt kernel 1a625b5a the link's input; records.py check stale 0
+2026-11-07 01:53:26 ET START linkstream: python3 toolchain/records.py linkstream /home/user/atom.broker/vs/records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 01:53:29 ET END linkstream rc=0 wall_ms=3054 load=1.67 1.06 1.02
+2026-11-07 01:53:29 ET START link: bash toolchain/byform-link /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 01:57:55 ET END link rc=0 wall_ms=266472 load=1.23 1.14 1.05
+2026-11-07 01:57:55 ET START land: bash toolchain/byform-land /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork a4cf348009c4c52a4ff7e5ae0dc397d1024db8db
+2026-11-07 02:01:15 ET END land rc=0 wall_ms=199394 load=1.52 1.28 1.12
+2026-11-07 02:01:15 ET landed pair 8ce22d33be6fec9a core 5b8df393af8b7e44 · land: SPEED-GATE: new 8ce22d33be6fec9a 7.33 s · previous 3261508d85821993 7.46 s · ratio 0.98 (tolerance 1.034) -> PAS
+2026-11-07 02:01:46 ET TEST step_protocol rc=0 wall_ms=30957 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:02:14 ET TEST native_reduce rc=0 wall_ms=28404 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:02:30 ET TEST builder_first_push_release rc=0 wall_ms=15809 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:02:45 ET TEST lazy_carrier_custody_long rc=0 wall_ms=15261 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:02:50 ET TEST par_dispatch_drain rc=0 wall_ms=4911 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:03:09 ET TEST reduced_tag_tally rc=0 wall_ms=19258 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:03:21 ET TEST pmap_release rc=0 wall_ms=11793 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:03:37 ET TEST pkt_c5_misc rc=0 wall_ms=16080 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:03:52 ET TEST up1_value_model rc=1 wall_ms=15041   WALLED(run: form 82 vs.core/strict-equal?) vs/up1_value_model_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+2026-11-07 02:04:24 ET TEST pkt_a4_lazy rc=0 wall_ms=31186 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:04:28 ET TEST comp_transducers rc=0 wall_ms=4336 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:04:39 ET TEST fin_u1_core_names rc=0 wall_ms=11366 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:05:01 ET TEST injest rc=0 wall_ms=21850 VS-TEST: files=3 pass=3 fail=0 walled=0 
+2026-11-07 02:05:17 ET TEST pkt_b3_bodies rc=1 wall_ms=16172   WALLED(compile rc 75: X 2 0 1649 macroexpand: the macro java.lang.Double/def-nan is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CL
+2026-11-07 02:06:26 ET TEST collate_a4a3dsl rc=0 wall_ms=68647 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:07:20 ET TEST fold_fusion rc=0 wall_ms=53818 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:07:29 ET TEST line_range_seq rc=0 wall_ms=9410 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:07:48 ET TEST partition_all_slice rc=0 wall_ms=18461 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:07:57 ET TEST carry_custody rc=0 wall_ms=9082 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:08:11 ET TEST swap_escape rc=0 wall_ms=13817 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:08:20 ET TEST retire_escape rc=0 wall_ms=9847 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:08:24 ET TEST gap_coll_parity_transients rc=0 wall_ms=4075 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:08:40 ET TEST lazy_atom rc=0 wall_ms=15261 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:08:46 ET TEST lazy_seq rc=0 wall_ms=6039 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:08:59 ET TEST lazy_map_filter rc=0 wall_ms=13410 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:09:04 ET TEST gap_value_def rc=0 wall_ms=5106 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:09:14 ET TEST rung_range rc=0 wall_ms=9564 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:09:23 ET TEST rung_minmax rc=0 wall_ms=9552 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:09:29 ET TEST async_protocol_pins rc=1 wall_ms=5462   WALLED(run: form 12 vs.core/strict-equal?) vs/async_protocol_pins_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+2026-11-07 02:09:58 ET TEST pkt_a6c_regex rc=0 wall_ms=28731 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:10:43 ET TEST pkt_c4_regex rc=0 wall_ms=45685 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:12:40 ET TEST regex rc=0 wall_ms=116944 VS-TEST: files=8 pass=8 fail=0 walled=0 
+2026-11-07 02:12:44 ET TEST regex_char_class_s rc=0 wall_ms=3261 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:12:56 ET TEST regex_n_name rc=0 wall_ms=12144 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:13:01 ET TEST regex_refusals_supported rc=0 wall_ms=4908 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:13:07 ET TEST replace_regex rc=0 wall_ms=5990 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:13:13 ET TEST split_regex rc=0 wall_ms=6358 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:13:22 ET TEST fin_u6_semantics rc=0 wall_ms=9119 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:13:29 ET TEST transient_owner rc=0 wall_ms=6657 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:14:50 ET TEST lazy_carriers_outermost_scope rc=0 wall_ms=81053 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:14:55 ET TEST rung_store_spill rc=0 wall_ms=5538 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:15:03 ET TEST rung_door_long rc=0 wall_ms=8128 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:15:12 ET TEST rung_scope_elide rc=0 wall_ms=8028 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:15:19 ET TEST rung_undemote rc=0 wall_ms=7276 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:15:23 ET COMPILE vanilla_1brc rc=0 wall_ms=4689 size=1356103 gaps=0
+2026-11-07 02:15:35 ET COMPILE bench_mmap rc=0 wall_ms=11787 size=1426254 gaps=0
+2026-11-07 02:15:41 ET COMPILE line_fold_probe rc=0 wall_ms=5795 size=1372014 gaps=0
+2026-11-07 02:15:49 ET COMPILE xf_bench rc=0 wall_ms=8303 size=1462166 gaps=0
+2026-11-07 02:15:57 ET COMPILE xf_bench2 rc=0 wall_ms=7649 size=1417894 gaps=0
+2026-11-07 02:16:11 ET COMPILE xf_bench3 rc=0 wall_ms=13790 size=1555736 gaps=0
+2026-11-07 02:22:24 ET K1-GUARD rc=1 GUARD: kernel-rebuild PENDING 0-of-1 needs --rebuild-dir <KERNEL_REBUILD_DIR of the unit's rebuild> (+ --rebuild-out <wat>) or --rebuild GUARD: refused-hold PASS 3-of-3 kernel=1a625b5a39bc7401 fails=[] GUARD: tally-t1-t9 FAIL 0-of-3 agree=yes runs=[FAIL FAIL FAIL] 1: rc=0 got="TALLY: 10/10 PASS" kernel=1a625b5a39bc7401 pr=52c451c0a4fb34fd runtime=e425ed50e309f4ef fails=[] | 2: rc=0 got="TALLY: 10/
+2026-11-07 02:22:24 ET DONE U2.1 pair (not installed): /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork/land
+2026-11-07 02:31:11 ET BEGIN U2.1 pair · HEAD 48a8f4143 · installed pair 3261508d85821993 · load 0.10 0.56 0.92
+2026-11-07 02:31:11 ET START procedure: bash scripts/check-procedure-current
+2026-11-07 02:31:12 ET END procedure rc=0 wall_ms=559 load=0.10 0.56 0.92
+2026-11-07 02:31:16 ET START mint: python3 toolchain/mint-records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/mint /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/rec --into-existing --serial /home/user/atom.broker/vs/src/vs/core.vs=src/vs/core.vs
+2026-11-07 02:34:14 ET END mint rc=1 wall_ms=177438 load=1.22 0.83 0.96
+2026-11-07 02:34:14 ET STOP at mint rc=1: MINT-RECORDS: builder /home/user/atom.broker/vs/src/vs/kernel/wasm/valuescript.wasm sha256 3261508d8582… · 1 file(s) · jobs 4 · mode serial|SERIAL src/vs/core.vs: rc 0 · wall 177.1s · E rows 1|serial session failed for src/vs/core.vs|
+2026-11-07 02:36:22 ET BEGIN U2.1 pair · HEAD e5f5f5651 · installed pair 3261508d85821993 · load 0.60 0.73 0.90
+2026-11-07 02:36:22 ET START procedure: bash scripts/check-procedure-current
+2026-11-07 02:36:22 ET END procedure rc=0 wall_ms=387 load=0.60 0.73 0.90
+2026-11-07 02:36:39 ET START mint: python3 toolchain/mint-records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/mint /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/rec --into-existing --serial /home/user/atom.broker/vs/src/vs/core.vs=src/vs/core.vs
+2026-11-07 02:39:47 ET END mint rc=0 wall_ms=188345 load=1.16 1.03 1.00
+SERIAL src/vs/core.vs: rc 0 · wall 175.2s · E rows 0
+RECORDS-WRITE: units 2526 · records changed 129 · diverged 0
+RECORDS-CHECK: definitions 9344 · stale 0 · doubled 0 · layout value 4350 collection 87 none 1676 · untagged 0 · unpriced 0 · minter ca2aa188bc68f25a 6026 (shown equivalent per file: 0ce8bb996ea
+2026-11-07 02:39:56 ET START records-check: python3 toolchain/records.py check /home/user/atom.broker/vs/records
+2026-11-07 02:40:01 ET END records-check rc=0 wall_ms=5135 load=1.44 1.09 1.02
+2026-11-07 02:40:01 ET kernel.wasm installed for the link: 1a625b5a39bc7401 (K1, ks_lowered 1)
+2026-11-07 02:40:31 ET committed 2ff0cf08f: c-speed U2.1: corpus records minted (core.vs in one mint call); the rebuilt kernel 1a625b5a the link's input; records.py check stale 0
+2026-11-07 02:40:31 ET START linkstream: python3 toolchain/records.py linkstream /home/user/atom.broker/vs/records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 02:40:35 ET END linkstream rc=0 wall_ms=3599 load=1.40 1.13 1.04
+2026-11-07 02:40:35 ET START link: bash toolchain/byform-link /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 02:45:00 ET END link rc=0 wall_ms=265444 load=1.36 1.21 1.08
+2026-11-07 02:45:00 ET START land: bash toolchain/byform-land /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork 2ff0cf08f1839d23fc57306f14ecabc206665420
+2026-11-07 02:48:19 ET END land rc=0 wall_ms=198419 load=1.47 1.22 1.11
+2026-11-07 02:48:19 ET landed pair fbf10b32cc243aab core 18129d6590733da6 · land: SPEED-GATE: new fbf10b32cc243aab 7.23 s · previous 3261508d85821993 7.25 s · ratio 1.00 (tolerance 1.034) -> PAS
+2026-11-07 02:48:47 ET TEST step_protocol rc=0 wall_ms=28782 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:49:16 ET TEST native_reduce rc=0 wall_ms=28280 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:49:31 ET TEST builder_first_push_release rc=0 wall_ms=15509 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:49:47 ET TEST lazy_carrier_custody_long rc=0 wall_ms=15539 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:49:52 ET TEST par_dispatch_drain rc=1 wall_ms=4866   WALLED(run: form 11 vs.core/strict-equal?) vs/par_dispatch_drain_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+2026-11-07 02:50:11 ET TEST reduced_tag_tally rc=0 wall_ms=19134 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:50:22 ET TEST pmap_release rc=1 wall_ms=11601   WALLED(run: form 42 vs.core/strict-equal?) vs/pmap_release_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+2026-11-07 02:50:38 ET TEST pkt_c5_misc rc=0 wall_ms=15941 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 02:51:32 ET BEGIN U2.1 pair · HEAD 3ce78a61b · installed pair 3261508d85821993 · load 0.64 1.17 1.12
+2026-11-07 02:51:32 ET START procedure: bash scripts/check-procedure-current
+2026-11-07 02:51:32 ET END procedure rc=0 wall_ms=564 load=0.67 1.16 1.12
+2026-11-07 02:51:36 ET START mint: python3 toolchain/mint-records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/mint /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/rec --into-existing --serial /home/user/atom.broker/vs/src/vs/core.vs=src/vs/core.vs
+2026-11-07 02:54:41 ET END mint rc=0 wall_ms=184482 load=1.07 1.12 1.10
+SERIAL src/vs/core.vs: rc 0 · wall 171.4s · E rows 0
+RECORDS-WRITE: units 2526 · records changed 1 · diverged 0
+RECORDS-CHECK: definitions 9344 · stale 0 · doubled 0 · layout value 4350 collection 87 none 1676 · untagged 0 · unpriced 0 · minter ca2aa188bc68f25a 6026 (shown equivalent per file: 0ce8bb996ea
+2026-11-07 02:54:49 ET START records-check: python3 toolchain/records.py check /home/user/atom.broker/vs/records
+2026-11-07 02:54:53 ET END records-check rc=0 wall_ms=4656 load=1.48 1.21 1.13
+2026-11-07 02:54:53 ET kernel.wasm installed for the link: 1a625b5a39bc7401 (K1, ks_lowered 1)
+2026-11-07 02:55:25 ET committed 21071a899: c-speed U2.1: corpus records minted (core.vs in one mint call); the rebuilt kernel 1a625b5a the link's input; records.py check stale 0
+2026-11-07 02:55:26 ET START linkstream: python3 toolchain/records.py linkstream /home/user/atom.broker/vs/records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 02:55:29 ET END linkstream rc=0 wall_ms=3135 load=1.43 1.23 1.14
+2026-11-07 02:55:29 ET START link: bash toolchain/byform-link /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/stream
+2026-11-07 03:00:02 ET END link rc=0 wall_ms=273081 load=1.24 1.23 1.17
+2026-11-07 03:00:02 ET START land: bash toolchain/byform-land /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork 21071a899e3bcfbcb2707fe7521e714f8770e94f
+2026-11-07 03:03:24 ET END land rc=0 wall_ms=202336 load=1.53 1.34 1.22
+2026-11-07 03:03:24 ET landed pair 61a516abcfb768a3 core 18129d6590733da6 · land: SPEED-GATE: new 61a516abcfb768a3 7.53 s · previous 3261508d85821993 7.50 s · ratio 1.00 (tolerance 1.034) -> PAS
+2026-11-07 03:03:55 ET TEST step_protocol rc=0 wall_ms=30391 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:04:21 ET TEST native_reduce rc=0 wall_ms=26407 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:04:36 ET TEST builder_first_push_release rc=0 wall_ms=14741 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:04:51 ET TEST lazy_carrier_custody_long rc=0 wall_ms=14688 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:04:55 ET TEST par_dispatch_drain rc=0 wall_ms=4834 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:05:14 ET TEST reduced_tag_tally rc=0 wall_ms=18394 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:05:26 ET TEST pmap_release rc=0 wall_ms=11787 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:05:41 ET TEST pkt_c5_misc rc=0 wall_ms=15403 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:05:56 ET TEST up1_value_model rc=1 wall_ms=15382   WALLED(run: form 82 vs.core/strict-equal?) vs/up1_value_model_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+2026-11-07 03:06:28 ET TEST pkt_a4_lazy rc=0 wall_ms=32138 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:06:33 ET TEST comp_transducers rc=0 wall_ms=4432 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:06:44 ET TEST fin_u1_core_names rc=0 wall_ms=11380 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:07:06 ET TEST injest rc=0 wall_ms=21474 VS-TEST: files=3 pass=3 fail=0 walled=0 
+2026-11-07 03:07:22 ET TEST pkt_b3_bodies rc=1 wall_ms=16227   WALLED(compile rc 75: X 2 0 1649 macroexpand: the macro java.lang.Double/def-nan is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CL
+2026-11-07 03:08:31 ET TEST collate_a4a3dsl rc=0 wall_ms=69025 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:09:23 ET TEST fold_fusion rc=0 wall_ms=52181 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:09:33 ET TEST line_range_seq rc=0 wall_ms=9405 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:09:51 ET TEST partition_all_slice rc=0 wall_ms=18336 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:10:00 ET TEST carry_custody rc=0 wall_ms=8935 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:10:13 ET TEST swap_escape rc=0 wall_ms=13477 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:10:24 ET TEST retire_escape rc=0 wall_ms=10098 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:10:28 ET TEST gap_coll_parity_transients rc=0 wall_ms=4026 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:10:42 ET TEST lazy_atom rc=0 wall_ms=13958 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:10:47 ET TEST lazy_seq rc=0 wall_ms=5893 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:11:00 ET TEST lazy_map_filter rc=0 wall_ms=12865 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:11:06 ET TEST gap_value_def rc=0 wall_ms=5229 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:11:15 ET TEST rung_range rc=0 wall_ms=9667 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:11:25 ET TEST rung_minmax rc=0 wall_ms=9385 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:11:30 ET TEST async_protocol_pins rc=1 wall_ms=5409   WALLED(run: form 12 vs.core/strict-equal?) vs/async_protocol_pins_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+2026-11-07 03:11:59 ET TEST pkt_a6c_regex rc=0 wall_ms=28809 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:12:43 ET TEST pkt_c4_regex rc=0 wall_ms=44357 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:14:38 ET TEST regex rc=0 wall_ms=114962 VS-TEST: files=8 pass=8 fail=0 walled=0 
+2026-11-07 03:14:41 ET TEST regex_char_class_s rc=0 wall_ms=3262 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:14:54 ET TEST regex_n_name rc=0 wall_ms=12406 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:14:59 ET TEST regex_refusals_supported rc=0 wall_ms=4981 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:15:05 ET TEST replace_regex rc=0 wall_ms=6091 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:15:11 ET TEST split_regex rc=0 wall_ms=6526 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:15:21 ET TEST fin_u6_semantics rc=0 wall_ms=9670 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:15:28 ET TEST transient_owner rc=0 wall_ms=6590 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:16:49 ET TEST lazy_carriers_outermost_scope rc=0 wall_ms=81781 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:16:55 ET TEST rung_store_spill rc=0 wall_ms=5512 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:17:03 ET TEST rung_door_long rc=0 wall_ms=8305 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:17:12 ET TEST rung_scope_elide rc=0 wall_ms=8712 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:17:20 ET TEST rung_undemote rc=0 wall_ms=7655 VS-TEST: files=1 pass=1 fail=0 walled=0 
+2026-11-07 03:17:25 ET COMPILE vanilla_1brc rc=0 wall_ms=4929 size=1346744 gaps=0
+2026-11-07 03:17:37 ET COMPILE bench_mmap rc=0 wall_ms=12093 size=1416867 gaps=0
+2026-11-07 03:17:43 ET COMPILE line_fold_probe rc=0 wall_ms=5874 size=1362671 gaps=0
+2026-11-07 03:17:51 ET COMPILE xf_bench rc=0 wall_ms=8446 size=1454807 gaps=0
+2026-11-07 03:17:59 ET COMPILE xf_bench2 rc=0 wall_ms=7858 size=1408969 gaps=0
+2026-11-07 03:18:13 ET COMPILE xf_bench3 rc=0 wall_ms=14240 size=1547959 gaps=0
+2026-11-07 03:18:13 ET K1-GUARD rc=2 
+2026-11-07 03:18:13 ET DONE U2.1 pair (not installed): /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/linkwork/land
+2026-11-07 03:26:20 ET K1-GUARD rc=1 GUARD: kernel-rebuild FAIL 0-of-1 no exports.txt/preamble.txt/count.txt in /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/krb/dir (kernel-rebuild:143-145 writes them last) GUARD: refused-hold PASS 3-of-3 kernel=1a625b5a39bc7401 fails=[] GUARD: tally-t1-t9 PASS 3-of-3 kernel=1a625b5a39bc7401 pr=52c451c0a4fb34fd runtime=e425ed50e309f4ef fails=[] GUARD: carry-custody PASS 3-of-3  GUARD: swap-escape PASS 3-of-3  GUARD: lazy-carrier-custody-long PASS 3-of-3  GUARD: l06-serial-cat-1025 PASS 3-of-3 cat n=1025 ok=true present=1/1/1 (one run per column) GUARD: l06-serial-
+2026-11-07 03:29:50 ET K1-GUARD (kernel-rebuild, l06-mesh re-run) rc=0 GUARD: kernel-rebuild PASS 1-of-1 read from /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/krb/dir: 1767 bodies, 12 windows, 0 failed-and-split, exports.txt present, /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/krb/kernel.wat assembles GUARD: l06-mesh PASS 3-of-3 verdict=PASS load=0.33 C1 63 cases serial; spawned serial/2w/4w = 103/143/245; walls 5.3s/5.1s/4.1s 
+2026-11-07 03:30:18 ET installed: pair 61a516abcfb768a3 core 18129d6590733da6 (replaces 3261508d85821993 / fbf4220942e867ca)
+2026-11-07 03:30:19 ET settled .unresolved-callees: 10 STALE lines off
+2026-11-07 03:30:19 ET START unresolved: bash scripts/check-unresolved-callees
+2026-11-07 03:30:50 ET END unresolved rc=0 wall_ms=31732 load=0.97 0.97 1.17
+2026-11-07 03:33:36 ET freshness rc=0 ARTIFACT-FRESHNESS: gen=3261508d8 source=bd99b2160 2026-11-06 01:06 PM ET corpus-drift files=3 defs=189 kept=0 kept-changed=0 orphans-changed=0 core=ok sidecars
+2026-11-07 03:33:44 ET committed 1eccd734b: c-speed U2.1: landed pair 61a516abcfb768a3 installed over kernel 1a625b5a (K1) — link, land, the unit's tests on the landed pair before install; kernel-provenance.json (three fields); callees CLEAN
+2026-11-07 03:33:51 ET START mint-universe: python3 toolchain/mint-records /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/mint-u /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/rec-u --into-existing --serial universe
+2026-11-07 03:45:43 ET END mint-universe rc=0 wall_ms=712395 load=1.00 1.00 1.07
+MINT-RECORDS: builder /home/user/atom.broker/vs/src/vs/kernel/wasm/valuescript.wasm sha256 61a516abcfb7… · 13 file(s) · jobs 4 · mode serial
+SERIAL src/vs/analyzer.vs: rc 0 · wall 116.6s · E rows 0
+SERIAL src/vs/analyzer_scope.vs: rc 0 · wall 13.4s · E rows 0
+SERIAL src/vs/compiler_utils.vs: rc 0 · wall 1.3s · E rows 0
+SERIAL src/vs/core.vs: rc 0 · wall 169.5s · E rows 0
+SERIAL src/vs/ir.vs: rc 0 · wall 14.2s · E rows 0
+SERIAL src/vs/jit/runtime_abi.vs: rc 0 · wall 10.1s · E rows 0
+SERIAL src/vs/jit/wasm_builder.vs: rc 0 · wall 8.1s · E rows 0
+SERIAL src/vs/jit/wasm_numtype.vs: rc 0 · wall 3.9s · E rows 0
+SERIAL src/vs/jit_wasm.vs: rc 0 · wall 132.1s · E rows 0
+SERIAL src/vs/macros.vs: rc 0 · wall 119.1s · E rows 0
+SERIAL src/vs/reader.vs: rc 0 · wall 12.1s · E rows 0
+SERIAL src/vs/wasm/backend.vs: rc 0 · wall 52.2s · E rows 0
+SERIAL src/vs/wasm/encode.vs: rc 0 · wall 28.1s · E rows 0
+RECORDS-WRITE: units 122 · records changed 0 · diverged 0
+RECORDS-WRITE: units 103 · records changed 0 · diverged 0
+RECORDS-WRITE: units 164 · records changed 0 · diverged 0
+RECORDS-WRITE: units 400 · records changed 0 · diverged 0
+RECORDS-WRITE: units 809 · records changed 0 · diverged 0
+RECORDS-WRITE: units 2526 · records changed 0 · diverged 0
+RECORDS-WRITE: units 49 · records changed 0 · diverged 0
+RECORDS-WRITE: units 134 · records changed 0 · diverged 0
+RECORDS-WRITE: units 1106 · records changed 0 · diverged 0
+RECORDS-WRITE: units 176 · records changed 0 · diverged 0
+RECORDS-WRITE: units 32 · records changed 0 · diverged 0
+RECORDS-WRITE: units 247 · records changed 0 · diverged 0
+RECORDS-WRITE: units 158 · records changed 0 · diverged 0
+RECORDS-CHECK: definitions 9344 · stale 0 · doubled 0 · layout value 4350 collection 87 none 1676 · untagged 0 · unpriced 0 · minter ca2aa188bc68f25a 6026 (shown equivalent per file: 0ce8bb996ea7e2dc 2ca3f37beffe6d
+MINT-RECORDS-SERIAL: wall 712.3s · tree at /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/pairwork/rec-u · session wall-sum 680.8s
+2026-11-07 03:45:51 ET records changed by the universe re-mint:       3 ??    9314 M 
+2026-11-07 03:45:51 ET START records-check-u: python3 toolchain/records.py check /home/user/atom.broker/vs/records
+2026-11-07 03:45:56 ET END records-check-u rc=0 wall_ms=4644 load=1.49 1.11 1.11
+2026-11-07 03:46:33 ET committed 9e45b85fe: c-speed U2.1: universe re-mint on the landed pair 61a516abcfb768a3 (RULINGS-2026-11-06 §5 Q2); records.py check stale 0
+2026-11-07 03:46:33 ET DONE U2.1 install

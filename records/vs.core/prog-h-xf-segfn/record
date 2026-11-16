@@ -1,0 +1,27 @@
+vs-record 1
+name vs.core/prog-h-xf-segfn
+source src/vs/core.vs
+span sha256:de9c61995a97f09981207da546d043a389647d59728eb68dce988993349e4b53 343
+module fn fn.wasm sha256:2159a4996aa8ecf7e55d9945bdc0e9bf6c239c34169f2742d30010ff6d7458f8 568 kind=1
+module clo-6f17d59c7c7a6ede clo-6f17d59c7c7a6ede.wasm sha256:4e96f65499f4bd70b473c9a188a764bf8e8704b0c785762d6b21cdb7e040c882 488 kind=1 cid=clo-6f17d59c7c7a6ede capc=1 argc=0
+module clo-2c89384140fda10f clo-2c89384140fda10f.wasm sha256:8184cf1044c01f721b2c03762b1fad26bc380d53ff04e84559cb18c4d0f572fe 527 kind=1 cid=clo-2c89384140fda10f capc=1 argc=1
+module clo-c539b444a863e309 clo-c539b444a863e309.wasm sha256:607c271e75d8f952ba1093bd318e01fee29aaba7d7c93414f8b16baf4fb997e4 364 kind=1 cid=clo-c539b444a863e309 capc=1 argc=2
+module clo-55378e7568e26939 clo-55378e7568e26939.wasm sha256:b56aef0d66cbe99d4224a7844f47bd0b06223db9e1587b49b073ccba79cd44f9 399 kind=1 cid=clo-55378e7568e26939 capc=1 argc=2
+leaf fn 0 "clo-6f17d59c7c7a6ede"
+leaf fn 1 "clo-2c89384140fda10f"
+leaf fn 2 "clo-c539b444a863e309"
+leaf fn 3 "clo-55378e7568e26939"
+leaf fn 4 "vs.core/rt-vfn"
+leaf fn 5 "vs.core/rt-afn"
+leaf clo-6f17d59c7c7a6ede 0 "vs.core/rt-hof-len"
+leaf clo-6f17d59c7c7a6ede 1 "vs.core/rt-seqat"
+leaf clo-6f17d59c7c7a6ede 2 "vs.core/rt-call0"
+leaf clo-2c89384140fda10f 0 "vs.core/rt-hof-len"
+leaf clo-2c89384140fda10f 1 "vs.core/rt-seqat"
+leaf clo-2c89384140fda10f 2 "vs.core/prog-h-hof-xfdone"
+leaf clo-2c89384140fda10f 3 "vs.core/rt-call1"
+leaf clo-c539b444a863e309 0 "vs.core/prog-h-hof-xfstep"
+leaf clo-55378e7568e26939 0 "vs.core/prog-h-xf-tuple"
+leaf clo-55378e7568e26939 1 "vs.core/prog-h-hof-xfstep-t"
+layout value
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

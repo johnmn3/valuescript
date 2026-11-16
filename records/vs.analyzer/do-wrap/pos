@@ -5,10 +5,10 @@ vs-pos 1 relative
 516 2 3 9 3 16
 550 2 3 5 5 24
 552 2 4 11 4 38
-556 2 -25 11 -25 40 vs.analyzer/accumulator-count
+556 2 4 16 4 37 vs.analyzer/accumulator-count
 785 2 4 11 4 38
 874 2 4 7 4 82
-876 2 -24 24 -24 42
+876 2 4 39 4 53
 911 2 4 7 4 82
 912 2 4 54 4 81
 921 2 4 68 4 80

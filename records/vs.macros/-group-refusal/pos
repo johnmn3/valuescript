@@ -1,24 +1,27 @@
 == fn
 vs-pos 1 relative
 345 2 2 11 2 42
-354 2 -2 35 -2 42
+354 2 2 3 7 47
 356 2 3 11 3 34 vs.macros/-group-par-prefix
-413 2 -4 28 -4 47 vs.macros/arr-push
-718 2 -2 19 -2 27
-738 2 -3 13 -2 55
-746 2 -2 19 -2 27
-747 2 3 11 3 34 vs.macros/-group-par-prefix
-801 2 -2 35 -2 42
-803 2 4 9 4 22 vs.macros/-val-eq
-1040 2 -7 11 -7 18
-1097 2 4 9 4 22 vs.macros/-val-eq
-1184 2 -2 43 -2 50 vs.macros/-vec0
+473 2 -4 28 -4 47 vs.macros/arr-push
+638 2 3 11 3 34 vs.macros/-group-par-prefix
+801 2 2 3 7 47
+803 2 -1 9 -1 29
+894 2 4 9 4 22 vs.macros/-val-eq
+901 2 -46 15 -46 33 vs.macros/-sym
+1098 2 -6 9 -2 57
+1102 2 -46 15 -46 33 vs.macros/-sym
+1103 2 4 9 4 22 vs.macros/-val-eq
+1184 2 4 5 7 46
 1191 2 6 33 6 46
 1202 2 6 16 6 47
 1209 2 6 7 7 45
-1211 2 -46 3 -29 72 vs.macros/-vec0
-1312 2 -9 3 -1 32
-1449 2 -46 3 -29 72 vs.macros/-vec0
+1211 2 -9 11 -9 44
+1305 2 7 13 7 36 vs.macros/-split-merge-head?
+1312 2 -8 5 -1 31
+1517 2 7 13 7 36 vs.macros/-split-merge-head?
 2388 2 7 9 7 44
-2398 2 -2 43 -2 50 vs.macros/-vec0
+2390 2 -38 13 -33 55
+2394 2 7 9 7 44
+2398 2 4 5 7 46
 2399 0 0 0 0 0

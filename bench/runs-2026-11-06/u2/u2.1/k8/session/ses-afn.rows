@@ -1,0 +1,6 @@
+R 1 0 0 21848 2 0 -
+R 3 2 21782944 21860 3 1 32
+E 5 5 5 0 0 0 vs.core/strict-equal?
+R 7 16 22319200 21916 3 9 session-defn-afn(vector arms) [:c3 4 :c4 20016 :c5 10011 :c7 0 :us 95589 :r 3]
+E 9 19 5 0 0 0 vs.core/strict-equal?
+R 11 21 22322528 21936 3 10 plain-fn [:c3 4 :c4 20012 :c5 10008 :c7 0 :us 92598 :r 3]

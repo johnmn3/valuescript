@@ -1,0 +1,736 @@
+L-WALK macros.vs replacement forms (SPEC v2) — feed via vs src! file-scoped, then save.
+Order: SPEC comment block (replace the block above -f1-t), -f1-stage-states (new),
+-f1-konts (new), -f1-injector (new), -f1-body (replace), -f1-head (new), -f1-completion (new),
+-f1-feed (new), -f1-finish (new), -f1-wrap (new), -f1-loop-binds (new), -f1-arm2 (replace),
+-f1-arm3 (replace), -f1-armr (new), -f1-helper (replace), -f1-bindings (replace),
+auto-walk-fold (replace), -f1-canon-xf (new), -f1-canon-chain (new), -f1-explain-canon (new),
+expand-auto-explain (replace).
+cx = [kinds callees betas k names skip exit ctx fform noinit mode], indices 0..10.
+
+=== SPEC comment block (replace) ===
+;; ── the fused walk (U2.1 F1, U2.2 canonical form) ─────────────────────
+;;
+;; The analyzer (vs.analyzer/f1-site) reads a fusion site in any of its spellings — a nested chain
+;; under reduce / run! / mapv / filterv / a doseq binding, a transducer under transduce / into —
+;; and hands this a SPEC, a vector form
+;; [ctx F INIT kinds args X direct k helper temp noinit rng]:
+;;   ctx     "reduce" | "transduce" | "into" | "run" — the canonical context; the site IS the
+;;           canonical form (rt-reduce ctx X XF F INIT) the walk below expands (auto-explain
+;;           prints it; there is no rt-reduce anywhere at runtime, CF-D1);
+;;   F       the reducing fn's form (false for into, whose reducing fn is conj), INIT its init
+;;           form (into's target; nil for the no-init reduce and for run);
+;;   kinds   the stages' C-10 descriptor numbers, args their argument forms, both in the order an
+;;           element meets them (a chain's innermost step first, a comp's first transducer first);
+;;   X       the seed form; temp true when X is a decomposed sequence/eduction collection (the
+;;           view is never built); rng the seed's [lo hi st] argument forms when it is a
+;;           (range …) call, else false;
+;;   direct  a boolean per fn, F first then the stages: a symbol no local binds, so a call of it
+;;           is a call of its var by name — the call THE INLINER inlines (program_runtime.vs
+;;           il_root: direct calls in a def root);
+;;   k       the site's number, which names its temps (<name>__f<k>, <name>__f<k>_<j>);
+;;   helper  arm (a)'s defn name, a symbol, or false for no arm (a) helper.
+;; It answers [site helper-defn], helper-defn false when there is none. The site:
+;;   (let [<the temps, in Clojure's order of evaluation>]
+;;     (if (integer? lo) (if (integer? hi) (if (integer? st) ARM-C ARM)) ARM)   ;; when rng
+;;   ARM:
+;;     (if (vs.core/line-range? s) ARM-A
+;;       (if (vs.core/rt-lineview? s) ARM-A
+;;         (if (vs.core/rt-indexed? s) ARM-B ARM-D)))
+;;   ARM-A   a LineRange or a line view (C-2: a view or its partition never falls to (b)/(d)):
+;;           the helper defn's call, or, with no helper, the index loop of ARM-B over the view;
+;;           the helper dispatches inside — a LineRange walks its byte window, a view by index.
+;;   ARM-B   (let [n (count s)] (loop [i 0 acc init <state>] (if (< i n) (let [x (nth s i)] BODY)
+;;           PACK)) — an indexed source, its items by index.
+;;   ARM-C   (loop [i lo acc init <state>] (if <i in bounds> BODY PACK)) — an integer range,
+;;           the counter the item.
+;;   ARM-D   (loop [c (seq s) acc init <state>] (if c (let [x (first c)] BODY) PACK)) — the seq
+;;           walk, the universal fallback.
+;; ORDER. reduce evaluates F, INIT, then the steps outermost first, then X; transduce the xf's
+;; stages in order, F, INIT, X; into its target, the xf's stages, X; run its proc, X. A symbol
+;; and a fn literal evaluate to nothing observable, so only INIT, X and a fn written as any other
+;; expression are bound, each once, in that order. Count arguments are bound through (long …),
+;; as the descriptor path reads them (prog-h-hof-xfprep); into's editable? and meta are read
+;; from its target there too.
+;; BODY: the element through each stage in turn, then the terminal. A stateless stage rewrites
+;; the item or drops it (the skip is the loop's continue); a stateful stage's state is a loop
+;; local mirroring its run-record slots (the count lo/hi as ONE long), and the stage binds its
+;; updated temps — the same names, let-shadowed — before the rest of the chain, so every recur
+;; carries exactly the updates of the stages that ran and every exit discards them. mapcat's
+;; expansion and interpose's separator are not walked inline: they re-enter at the loop head
+;; (the pending seq psq, the pend slot with its phase ph), below the stage that produced them,
+;; with the cursor unmoved. At most one such stage per site (the analyzer refuses a second).
+;; The terminal: the reducing call — a reduced answer leaves the loop, unreduced, as its packed
+;; answer (vector acc <state…>) — into's conj (conj! while the target's seed is the transient),
+;; run's proc called for effect, and the no-init reduce's acc-unset reading: the first item IS
+;; the accumulator and no call is made; if no item ever reaches it, the completion calls (F).
+;; FINISH. The arm wraps its loop: the packed answer is destructured and finished — each
+;; partition stage's open chunk, in stage order, through the stages after it (a queue of feed
+;; entries, as vs.core's prog-h-hof-xfdone carries it; an early stop in a feed is unreduced and
+;; the flush continues), then the context's completion: transduce (F r), into's
+;; (with-meta (persistent! r) meta) over an editable target, the no-init reduce's (F) when the
+;; run saw no item, the plain answer otherwise.
+;; BETA. A fn literal of one fixed arity — unnamed, no `&`, no pre/post map, no `recur` anywhere
+;; in it — is written into the site's arms as (let [params args] body…). The helper defn sits at
+;; the top level, where the site's locals are not, so every fn but a direct symbol reaches it as
+;; an argument and is called as a value there (an into site's helper also takes its ed/meta).
+;; ARM (a)'s helper walks a LineRange's lines (core.vs THE LINE RANGE, [leaf lo hi lim], no
+;; address stored): the fields read by vs.core/rt-field against the type's layout (-leg-layout
+;; of "vs.core/LineRange" leaf:ref lo:int32 hi:int32 lim:int32 — the read a field binding
+;; compiles to, core.vs's lid and aks), lo and the bounds read once before the loop, the leaf's
+;; byte base computed once at loop entry, (long (+ (vs.core/rt-addr leaf) 24)) (a STRING_LEAF's
+;; bytes at +24, string.vs:10-17; core.vs line-range-leaf? admitted the leaf and its length is
+;; below 2^31), each line's end found by a byte scan, and the line made by vs.core/bw-view
+;; (THE WINDOW's materialization; F4, Unit 2, removes it where it does not escape). The line
+;; rule is core.vs line-range-eol / line-range-line's: the line [p, le) ends at the first \n at
+;; or past p before hi, else at hi, and a \r before that \n is not in it; the next line starts
+;; at le + 1.
+
+=== -f1-cx (new) ===
+;; a body context: [kinds callees betas k names skip exit ctx fform noinit mode] — konts is
+;; [skip exit] (the finish's context carries its recur in both slots)
+(defn- -f1-cx [kinds callees betas k names konts ctx f noinit mode]
+  (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc1 kinds)
+    callees) betas) k) names) (-fnth konts 0)) (-fnth konts 1)) ctx) f) noinit) mode)))
+
+=== -f1-stage-states (new) ===
+;; a stage's loop-local state, as [name init] pairs in binding order: the fused loop's locals
+;; mirror vs.core's run record (prog-h-hof-xfprep's five slots per stage — kind, argument, state,
+;; count lo, count hi) with the count as ONE loop-local long
+(defn- -f1-stage-states [k j kind]
+  (cond (= kind 4) (-vec1 (-vec2 (-f1-tj "c" k j) 0))
+        (= kind 5) (-vec1 (-vec2 (-f1-tj "c" k j) 0))
+        (= kind 9) (-vec1 (-vec2 (-f1-tj "dw" k j) false))
+        (= kind 11) (-vec2 (-vec2 (-f1-tj "ch" k j) nil) (-vec2 (-f1-tj "cf" k j) 0))
+        (= kind 12) (-vec1 (-vec2 (-f1-tj "ix" k j) 0))
+        (= kind 13) (-vec1 (-vec2 (-f1-tj "ix" k j) 0))
+        (= kind 14) (-vec1 (-vec2 (-f1-tj "st" k j) false))
+        (= kind 15) (-vec2 (-vec2 (-f1-tj "ch" k j) nil) (-vec2 (-f1-tj "ky" k j) nil))
+        (= kind 16) (-vec2 (-vec2 (-f1-tj "pv" k j) nil) (-vec2 (-f1-tj "sn" k j) false))
+        :else (-vec0)))
+
+=== -f1-konts (new) ===
+;; a loop's continuations as emitter fns over its local names (in binding order after acc):
+;; skip [nxt acc] is (recur nxt acc <names…>) — every state temp is referenced by name, so a
+;; let's same-name shadowing of a temp is exactly the state update the recur carries; exit [acc]
+;; is the loop's packed answer, (vector acc <names…>), which -f1-wrap destructures to finish
+(defn- -f1-konts [names]
+  (-vec2 (fn [nxt acc] (-make-list (-acc-into (-acc3 (-sym "recur") nxt acc) names)))
+         (fn [acc] (-make-vector (-acc-into (-acc1 acc) names)))))
+
+=== -f1-injector (new) ===
+;; the site's item-injecting stage as [index kind] (mapcat 7, interpose 14), or false — the
+;; analyzer's f1-one-injector? has bounded the site to at most one
+(defn- -f1-injector [kinds]
+  (let [n (vs.form-runtime/formCount kinds)]
+    (loop [j 0]
+      (if (< j n)
+        (let [kd (-fnth kinds j)] (if (or (= kd 7) (= kd 14)) (-vec2 j kd) (recur (+ j 1))))
+        false))))
+
+=== -f1-body (replace) ===
+;; BODY for the element v at stage j. cx = [kinds callees betas k names skip exit ctx fform
+;; noinit mode]: callees / betas per fn, F at 0, stage j's argument at j + 1 (a count stage's
+;; slot is its count value, interpose's its separator); skip / exit the loop's continuations
+;; (in the finish, mode "done", both are the finish loop's recur and the injector stages queue
+;; their items as feed entries instead of re-entering at a head). Stage semantics mirror
+;; vs.core's step protocol exactly (prog-h-hof-xfstep / xfb3 / xfb4): take passes while its
+;; count is short and the walk stops after the item that reaches it; partition-all's chunk
+;; fills under (long n) — an n below 1 never fills, the chunk waits for the finish; dedupe's
+;; previous item is set before the test, so a dropped item still becomes the previous
+(defn- -f1-body [cx j v acc nxt]
+  (let [kinds (-fnth cx 0) callees (-fnth cx 1) betas (-fnth cx 2) k (-fnth cx 3)
+        skip (-fnth cx 5) exit (-fnth cx 6) ctx (-fnth cx 7) noinit (-fnth cx 9) mode (-fnth cx 10)
+        n (vs.form-runtime/formCount kinds)]
+    (if (< j n)
+      (let [kind (-fnth kinds j) A (-fnth callees (+ j 1)) bA (-fnth betas (+ j 1)) y (-f1-tj "y" k j)]
+        (cond
+          (= kind 1)
+            (-list3 (-sym "let") (-vec2 y (-f1-apply A bA (-vec1 v))) (-f1-body cx (+ j 1) y acc nxt))
+          (= kind 2)
+            (-list4 (-sym "if") (-f1-apply A bA (-vec1 v)) (-f1-body cx (+ j 1) v acc nxt) (skip nxt acc))
+          (= kind 3)
+            (-list4 (-sym "if") (-f1-apply A bA (-vec1 v)) (skip nxt acc) (-f1-body cx (+ j 1) v acc nxt))
+          (= kind 4)
+            (let [c (-f1-tj "c" k j)]
+              (-list4 (-sym "if") (-list3 (-sym "<") c A)
+                      (-list3 (-sym "let") (-vec2 c (-list2 (-sym "inc") c)) (-f1-body cx (+ j 1) v acc nxt))
+                      (exit acc)))
+          (= kind 5)
+            (let [c (-f1-tj "c" k j)]
+              (-list4 (-sym "if") (-list3 (-sym "<") c A)
+                      (-list3 (-sym "let") (-vec2 c (-list2 (-sym "inc") c)) (skip nxt acc))
+                      (-f1-body cx (+ j 1) v acc nxt)))
+          (= kind 6)
+            (-list3 (-sym "let") (-vec2 y (-f1-apply A bA (-vec1 v)))
+                    (-list4 (-sym "if") (-list2 (-core-sym "nil?") y) (skip nxt acc) (-f1-body cx (+ j 1) y acc nxt)))
+          (= kind 7)
+            (if (-val-eq mode "loop")
+              (-list3 (-sym "let") (-vec2 y (-f1-apply A bA (-vec1 v)))
+                      (-list3 (-sym "let") (-vec2 (-f1-t "psq" k) (-list2 (-core-sym "seq") y)) (skip nxt acc)))
+              (let [sq (-f1-tj "sq" k j)]
+                (-list3 (-sym "let") (-vec2 y (-f1-apply A bA (-vec1 v)))
+                        (-list3 (-sym "let") (-vec2 sq (-list2 (-core-sym "seq") y))
+                                (-list4 (-sym "if") sq
+                                        (skip (-list3 (-core-sym "conj") nxt (-vec3 (+ j 1) 2 sq)) acc)
+                                        (skip nxt acc))))))
+          (= kind 8)
+            (-list4 (-sym "if") (-f1-apply A bA (-vec1 v)) (-f1-body cx (+ j 1) v acc nxt) (exit acc))
+          (= kind 9)
+            (let [dw (-f1-tj "dw" k j)]
+              (-list4 (-sym "if") dw (-f1-body cx (+ j 1) v acc nxt)
+                      (-list4 (-sym "if") (-f1-apply A bA (-vec1 v)) (skip nxt acc)
+                              (-list3 (-sym "let") (-vec2 dw true) (-f1-body cx (+ j 1) v acc nxt)))))
+          (= kind 11)
+            (let [ch (-f1-tj "ch" k j) cf (-f1-tj "cf" k j) run (-f1-tj "run" k j)]
+              (-list3 (-sym "let")
+                      (-vec4 ch (-list4 (-sym "if") ch (-list3 (-core-sym "conj!") ch v)
+                                        (-list3 (-core-sym "conj!") (-list2 (-core-sym "transient") (-vec0)) v))
+                             cf (-list2 (-sym "inc") cf))
+                      (-list4 (-sym "if") (-list4 (-sym "if") (-list3 (-sym "<") A 1) true (-list3 (-sym "<") cf A))
+                              (skip nxt acc)
+                              (-list3 (-sym "let") (-vec6 run (-list2 (-core-sym "persistent!") ch) ch nil cf 0)
+                                      (-f1-body cx (+ j 1) run acc nxt)))))
+          (= kind 12)
+            (let [ix (-f1-tj "ix" k j)]
+              (-list3 (-sym "let") (-vec2 y (-f1-apply A bA (-vec2 ix v)))
+                      (-list3 (-sym "let") (-vec2 ix (-list2 (-sym "inc") ix)) (-f1-body cx (+ j 1) y acc nxt))))
+          (= kind 13)
+            (let [ix (-f1-tj "ix" k j) o (-f1-tj "o" k j)]
+              (-list3 (-sym "let") (-vec2 o ix)
+                      (-list3 (-sym "let") (-vec2 ix (-list2 (-sym "inc") ix))
+                              (-list4 (-sym "if") (-list2 (-core-sym "zero?") (-list3 (-core-sym "rem") o A))
+                                      (-f1-body cx (+ j 1) v acc nxt) (skip nxt acc)))))
+          (= kind 14)
+            (let [st (-f1-tj "st" k j)]
+              (if (-val-eq mode "loop")
+                (-list4 (-sym "if") st
+                        (-list3 (-sym "let") (-vec4 (-f1-t "pend" k) v (-f1-t "ph" k) 1) (skip nxt acc))
+                        (-list3 (-sym "let") (-vec2 st true) (-f1-body cx (+ j 1) v acc nxt)))
+                (-list4 (-sym "if") st
+                        (skip (-list3 (-core-sym "conj") (-list3 (-core-sym "conj") nxt (-vec3 (+ j 1) 1 v)) (-vec3 (+ j 1) 1 A)) acc)
+                        (-list3 (-sym "let") (-vec2 st true) (-f1-body cx (+ j 1) v acc nxt)))))
+          (= kind 15)
+            (let [ch (-f1-tj "ch" k j) ky (-f1-tj "ky" k j) k2 (-f1-tj "k2" k j) run (-f1-tj "run" k j)]
+              (-list3 (-sym "let") (-vec2 k2 (-f1-apply A bA (-vec1 v)))
+                      (-list4 (-sym "if") ch
+                              (-list4 (-sym "if") (-list3 (-sym "=") k2 ky)
+                                      (-list3 (-sym "let") (-vec2 ch (-list3 (-core-sym "conj!") ch v)) (skip nxt acc))
+                                      (-list3 (-sym "let")
+                                              (-vec6 run (-list2 (-core-sym "persistent!") ch)
+                                                     ch (-list3 (-core-sym "conj!") (-list2 (-core-sym "transient") (-vec0)) v)
+                                                     ky k2)
+                                              (-f1-body cx (+ j 1) run acc nxt)))
+                              (-list3 (-sym "let")
+                                      (-vec4 ch (-list3 (-core-sym "conj!") (-list2 (-core-sym "transient") (-vec0)) v) ky k2)
+                                      (skip nxt acc)))))
+          (= kind 16)
+            (let [pv (-f1-tj "pv" k j) sn (-f1-tj "sn" k j) opv (-f1-tj "opv" k j) osn (-f1-tj "osn" k j)]
+              (-list3 (-sym "let") (-vec4 opv pv osn sn)
+                      (-list3 (-sym "let") (-vec4 pv v sn true)
+                              (-list4 (-sym "if") (-list4 (-sym "if") osn (-list3 (-sym "=") opv v) false)
+                                      (skip nxt acc) (-f1-body cx (+ j 1) v acc nxt)))))
+          :else ;; 18 keep-indexed
+            (let [ix (-f1-tj "ix" k j)]
+              (-list3 (-sym "let") (-vec2 y (-f1-apply A bA (-vec2 ix v)))
+                      (-list3 (-sym "let") (-vec2 ix (-list2 (-sym "inc") ix))
+                              (-list4 (-sym "if") (-list2 (-core-sym "nil?") y) (skip nxt acc) (-f1-body cx (+ j 1) y acc nxt)))))))
+      ;; the terminal: the context's reducing step
+      (let [F (-fnth callees 0) bF (-fnth betas 0) a (-f1-t "a" k)]
+        (cond
+          (-val-eq ctx "run")
+            (-list3 (-sym "let") (-vec2 (-f1-t "ig" k) (-f1-apply F bF (-vec1 v))) (skip nxt acc))
+          (-val-eq ctx "into")
+            (skip nxt (-list4 (-sym "if") (-f1-t "ed" k) (-list3 (-core-sym "conj!") acc v) (-list3 (-core-sym "conj") acc v)))
+          noinit
+            (-list4 (-sym "if") (-f1-t "has" k)
+                    (-list3 (-sym "let") (-vec2 a (-f1-apply F bF (-vec2 acc v)))
+                            (-list4 (-sym "if") (-list2 (-core-sym "reduced?") a) (exit (-list2 (-core-sym "unreduced") a)) (skip nxt a)))
+                    (-list3 (-sym "let") (-vec2 (-f1-t "has" k) true) (skip nxt v)))
+          :else
+            (-list3 (-sym "let") (-vec2 a (-f1-apply F bF (-vec2 acc v)))
+                    (-list4 (-sym "if") (-list2 (-core-sym "reduced?") a) (exit (-list2 (-core-sym "unreduced") a)) (skip nxt a))))))))
+
+=== -f1-head (new) ===
+;; an arm's loop head over its source branch src: the site's item-injecting stage, if any, is
+;; fed first — mapcat's pending seq item by item, interpose's separator then its delayed item —
+;; each entering below the stage that produced it, the cursor unmoved (its item was consumed
+;; when it produced them)
+(defn- -f1-head [cx cursor src]
+  (let [kinds (-fnth cx 0) k (-fnth cx 3) acc (-f1-t "acc" k) inj (-f1-injector kinds)]
+    (if (= inj false)
+      src
+      (let [j (-fnth inj 0) kind (-fnth inj 1)]
+        (if (= kind 7)
+          (let [psq (-f1-t "psq" k) v (-f1-t "v" k)]
+            (-list4 (-sym "if") psq
+                    (-list3 (-sym "let") (-vec4 v (-list2 (-core-sym "first") psq) psq (-list2 (-core-sym "next") psq))
+                            (-f1-body cx (+ j 1) v acc cursor))
+                    src))
+          (let [ph (-f1-t "ph" k) pend (-f1-t "pend" k) sep (-fnth (-fnth cx 1) (+ j 1))]
+            (-list4 (-sym "if") (-list3 (-sym "=") ph 1)
+                    (-list3 (-sym "let") (-vec2 ph 2) (-f1-body cx (+ j 1) sep acc cursor))
+                    (-list4 (-sym "if") (-list3 (-sym "=") ph 2)
+                            (-list3 (-sym "let") (-vec2 ph 0) (-f1-body cx (+ j 1) pend acc cursor))
+                            src))))))))
+
+=== -f1-completion (new) ===
+;; the context's completion over the finished accumulator (C-1's completion table)
+(defn- -f1-completion [cx acc]
+  (let [k (-fnth cx 3) ctx (-fnth cx 7) F (-fnth (-fnth cx 1) 0) fform (-fnth cx 8) noinit (-fnth cx 9)]
+    (cond
+      (-val-eq ctx "transduce") (-f1-apply F (not (nil? (-f1-beta fform 1))) (-vec1 acc))
+      (-val-eq ctx "into") (-list3 (-core-sym "with-meta")
+                                   (-list4 (-sym "if") (-f1-t "ed" k) (-list2 (-core-sym "persistent!") acc) acc)
+                                   (-f1-t "meta" k))
+      (and (-val-eq ctx "reduce") noinit)
+        (-list4 (-sym "if") (-f1-t "has" k) acc (-f1-apply F (not (nil? (-f1-beta fform 0))) (-vec0)))
+      :else acc)))
+
+=== -f1-feed (new) ===
+;; a finish queue entry's feed: BODY entered at the entry's stage st (the terminal at the last)
+(defn- -f1-feed [cx st v acc nxt]
+  (let [n (vs.form-runtime/formCount (-fnth cx 0))]
+    (loop [m (- n 1) out (-f1-body cx n v acc nxt)]
+      (if (< 0 m)
+        (recur (- m 1) (-list4 (-sym "if") (-list3 (-sym "=") st m) (-f1-body cx m v acc nxt) out))
+        out))))
+
+=== -f1-finish (new) ===
+;; the finish over a loop's destructured answer acc: with no partition stage, the completion
+;; alone; with partition stages, a loop over a queue of feed entries — [stage 0 nil] flushes
+;; that stage's open chunk (the entries queued in stage order), [stage 1 v] feeds v below that
+;; stage, [stage 2 s] feeds the items of seq s below it — the flush prog-h-hof-xfdone carries:
+;; each chunk through the stages after its own, an early stop unreduced and the flush continued
+(defn- -f1-finish [cx acc]
+  (let [kinds (-fnth cx 0) k (-fnth cx 3) n (vs.form-runtime/formCount kinds) skip (-fnth cx 5)
+        parts (loop [j 0 a (-acc0)]
+                (if (< j n)
+                  (recur (+ j 1) (let [kd (-fnth kinds j)] (if (or (= kd 11) (= kd 15)) (-acc-push a j) a)))
+                  a))
+        np (vs.form-runtime/formCount parts)]
+    (if (= np 0)
+      (-f1-completion cx acc)
+      (let [q (-f1-t "q" k) e (-f1-t "e" k) st (-f1-t "st" k) kd (-f1-t "kd" k) val (-f1-t "val" k)
+            names (-fnth cx 4)
+            q0 (-make-list (loop [i 0 a (-acc0)]
+                             (if (< i np) (recur (+ i 1) (-acc-push a (-vec3 (-fnth parts i) 0 nil))) a)))
+            flush (loop [i (- np 1) out (skip q acc)]
+                    (if (< i 0)
+                      out
+                      (recur (- i 1)
+                             (let [j (-fnth parts i) ch (-f1-tj "ch" k j) run (-f1-tj "run" k j)]
+                               (-list4 (-sym "if") (-list3 (-sym "=") st j)
+                                       (-list4 (-sym "if") ch
+                                               (-list3 (-sym "let")
+                                                       (if (= (-fnth kinds j) 15)
+                                                         (-vec6 run (-list2 (-core-sym "persistent!") ch) ch nil (-f1-tj "ky" k j) nil)
+                                                         (-vec4 run (-list2 (-core-sym "persistent!") ch) ch nil))
+                                                       (-f1-body cx (+ j 1) run acc q))
+                                               (skip q acc))
+                                       out)))))
+            feed (-list4 (-sym "if") (-list3 (-sym "=") kd 2)
+                         (-list4 (-sym "if") val
+                                 (-f1-feed cx st (-list2 (-core-sym "first") val) acc
+                                           (-list4 (-sym "if") (-list2 (-core-sym "next") val)
+                                                   (-list3 (-core-sym "conj") q (-vec3 st 2 (-list2 (-core-sym "next") val)))
+                                                   q))
+                                 (skip q acc))
+                         (-f1-feed cx st val acc q))
+            pop (-list3 (-sym "let")
+                        (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc0)
+                                        e) (-list2 (-core-sym "first") q)) q) (-list2 (-core-sym "rest") q)) st) (-list3 (-core-sym "nth") e 0)) kd) (-list3 (-core-sym "nth") e 1)) val) (-list3 (-core-sym "nth") e 2)))
+                        (-list4 (-sym "if") (-list3 (-sym "=") kd 0) flush feed))
+            binds (-make-vector (loop [i 0 a (-acc4 q q0 acc acc)]
+                                  (if (< i (vs.form-runtime/formCount names))
+                                    (recur (+ i 1) (-acc-push (-acc-push a (-fnth names i)) (-fnth names i)))
+                                    a)))]
+        (-list3 (-sym "loop") binds (-list4 (-sym "if") q pop (-f1-completion cx acc)))))))
+NOTE: the pop bindings [e (first q) q (rest q) st (nth e 0) kd (nth e 1) val (nth e 2)] are
+built with -acc-push x10 above (no -vec5 exists).
+
+=== -f1-wrap (new) ===
+;; a fused loop finished: its packed answer destructured (the accumulator, then every state
+;; local) and the finish run over it. fcx is the site's cx with the finish loop's continuations
+(defn- -f1-wrap [cx fcx loopform]
+  (let [k (-fnth cx 3) r (-f1-t "r" k) acc (-f1-t "acc" k) names (-fnth fcx 4) nn (vs.form-runtime/formCount names)]
+    (-list3 (-sym "let") (-vec2 r loopform)
+            (-list3 (-sym "let")
+                    (-make-vector (loop [i 0 a (-acc2 acc (-list3 (-core-sym "nth") r 0))]
+                                    (if (< i nn)
+                                      (recur (+ i 1) (-acc-push (-acc-push a (-fnth names i)) (-list3 (-core-sym "nth") r (+ i 1))))
+                                      a)))
+                    (-f1-finish fcx acc)))))
+
+=== -f1-loop-binds (new) ===
+;; an arm's loop bindings: the cursor and its init, the accumulator and its init, then every
+;; loop local's init — the stages' state, the no-init flag, the injecting stage's slots
+(defn- -f1-loop-binds [cx cursor cursor-init acc init]
+  (let [kinds (-fnth cx 0) k (-fnth cx 3) n (vs.form-runtime/formCount kinds)
+        pairs (loop [j 0 a (-acc0)]
+                (if (< j n)
+                  (recur (+ j 1) (let [ps (-f1-stage-states k j (-fnth kinds j)) m (vs.form-runtime/formCount ps)]
+                                   (loop [t 0 a2 a]
+                                     (if (< t m)
+                                       (recur (+ t 1) (-acc-push (-acc-push a2 (-fnth (-fnth ps t) 0)) (-fnth (-fnth ps t) 1)))
+                                       a2))))
+                  a))
+        pairs2 (if (-fnth cx 9) (-acc-push (-acc-push pairs (-f1-t "has" k)) false) pairs)
+        inj (-f1-injector kinds)
+        pairs3 (if (= inj false)
+                 pairs2
+                 (if (= (-fnth inj 1) 7)
+                   (-acc-push (-acc-push pairs2 (-f1-t "psq" k)) nil)
+                   (-acc-push (-acc-push (-acc-push (-acc-push pairs2 (-f1-t "pend" k)) nil) (-f1-t "ph" k)) 0)))]
+    (-make-vector (-acc-into (-acc4 cursor cursor-init acc init) pairs3))))
+
+=== -f1-arm2 (replace) ===
+;; ARM (b): an indexed source, its count hoisted, its items by index. Arm (a)'s loop over a
+;; line view has this same shape (a view is counted and read by nth) when the site has no
+;; helper defn
+(defn- -f1-arm2 [cx fcx s init]
+  (let [k (-fnth cx 3) n (-f1-t "n" k) i (-f1-t "i" k) acc (-f1-t "acc" k) x (-f1-t "x" k)
+        binds (-f1-loop-binds cx i 0 acc init)
+        src (-list4 (-sym "if") (-list3 (-sym "<") i n)
+                    (-list3 (-sym "let") (-vec2 x (-list3 (-core-sym "nth") s i))
+                            (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
+                    ((-fnth cx 6) acc))]
+    (-list3 (-sym "let") (-vec2 n (-list2 (-core-sym "count") s))
+            (-f1-wrap cx fcx (-list3 (-sym "loop") binds (-f1-head cx i src))))))
+
+=== -f1-arm3 (replace) ===
+;; ARM (d): the seq walk, Clojure's reduce over seq / first / next — the universal fallback
+(defn- -f1-arm3 [cx fcx s init]
+  (let [k (-fnth cx 3) c (-f1-t "c" k) acc (-f1-t "acc" k) x (-f1-t "x" k)
+        binds (-f1-loop-binds cx c (-list2 (-core-sym "seq") s) acc init)
+        src (-list4 (-sym "if") c
+                    (-list3 (-sym "let") (-vec2 x (-list2 (-core-sym "first") c))
+                            (-f1-body cx 0 x acc (-list2 (-core-sym "next") c)))
+                    ((-fnth cx 6) acc))]
+    (-f1-wrap cx fcx (-list3 (-sym "loop") binds (-f1-head cx c src)))))
+
+=== -f1-armr (new) ===
+;; ARM (c): an integer range seed walked arithmetically, the counter the item; the bounds test
+;; follows the step's sign (a zero step walks nothing)
+(defn- -f1-armr [cx fcx lo hi st init]
+  (let [k (-fnth cx 3) i (-f1-t "i" k) acc (-f1-t "acc" k)
+        binds (-f1-loop-binds cx i lo acc init)
+        bound (-list4 (-sym "if") (-list3 (-sym "<") 0 st) (-list3 (-sym "<") i hi)
+                      (-list4 (-sym "if") (-list3 (-sym "<") st 0) (-list3 (-sym "<") hi i) false))
+        src (-list4 (-sym "if") bound (-f1-body cx 0 i acc (-list3 (-sym "+") i st)) ((-fnth cx 6) acc))]
+    (-f1-wrap cx fcx (-list3 (-sym "loop") binds (-f1-head cx i src)))))
+
+=== -f1-helper (replace) ===
+;; (vs.core/rt-field lr <lid> <ak of field i> :<nm>) — a LineRange's field i, read against its layout lay = [lid aks]
+(defn- -f1-lr-field [lr lay i nm]
+  (-make-list (-acc5 (vs.reader-host/sym "rt-field" "vs.core") lr (-fnth lay 0) (-fnth (-fnth lay 1) i) (-kw nm))))
+;; (mmap/u8 (+ base off)) — the leaf's byte at off
+(defn- -f1-byte-at [base off] (-list2 (vs.reader-host/sym "u8" "mmap") (-list3 (-sym "+") base off)))
+;; ARM (a)'s defn: (defn <helper> [lr acc0 fp…] …), cx's callees the helper's view (a direct
+;; symbol, else its param). The helper dispatches on the seed inside: a LineRange walks its
+;; byte window, a line view walks by index — the door's other arms never see either
+(defn- -f1-helper [cx fcx helper params]
+  (let [k (-fnth cx 3)
+        lay (-leg-layout "vs.core/LineRange" (-vec4 "leaf" "lo" "hi" "lim") (-vec4 "ref" "int32" "int32" "int32"))
+        lr (-f1-t "lr" k) acc0 (-f1-t "acc0" k) leaf (-f1-t "leaf" k) hi (-f1-t "hi" k) lim (-f1-t "lim" k)
+        base (-f1-t "base" k) p (-f1-t "p" k) acc (-f1-t "acc" k) q (-f1-t "q" k) le (-f1-t "le" k)
+        ce (-f1-t "ce" k) x (-f1-t "x" k) nv (-f1-t "n" k) i (-f1-t "i" k)
+        scan (-list3 (-sym "loop") (-vec2 q p)
+                     (-list4 (-sym "if") (-list3 (-sym "<") q hi)
+                             (-list4 (-sym "if") (-list3 (-sym "=") (-f1-byte-at base q) 10) q (-list2 (-sym "recur") (-list2 (-sym "inc") q)))
+                             hi))
+        cr (-list4 (-sym "if") (-list3 (-sym "<") le hi)
+                   (-list4 (-sym "if") (-list3 (-sym "<") p le)
+                           (-list4 (-sym "if") (-list3 (-sym "=") (-f1-byte-at base (-list2 (-sym "dec") le)) 13) (-list2 (-sym "dec") le) le)
+                           le)
+                   le)
+        lines-binds (-f1-loop-binds cx p (-f1-lr-field lr lay 1 "lo") acc acc0)
+        lines-src (-list4 (-sym "if") (-list3 (-sym "<") p lim)
+                          (-list3 (-sym "let")
+                                  (-vec6 le scan ce cr x (-list4 (vs.reader-host/sym "bw-view" "vs.core") leaf p ce))
+                                  (-f1-body cx 0 x acc (-list2 (-sym "inc") le)))
+                          ((-fnth cx 6) acc))
+        lines (-list3 (-sym "let")
+                      (-make-vector (-acc-push (-acc-push (-acc6 leaf (-f1-lr-field lr lay 0 "leaf")
+                                                                 hi (-f1-lr-field lr lay 2 "hi")
+                                                                 lim (-f1-lr-field lr lay 3 "lim"))
+                                                           base)
+                                                (-list2 (-sym "long") (-list3 (-sym "+")
+                                                                              (-list2 (vs.reader-host/sym "rt-addr" "vs.core") leaf)
+                                                                              24))))
+                      (-f1-wrap cx fcx (-list3 (-sym "loop") lines-binds (-f1-head cx p lines-src))))
+        view-binds (-f1-loop-binds cx i 0 acc acc0)
+        view-src (-list4 (-sym "if") (-list3 (-sym "<") i nv)
+                         (-list3 (-sym "let") (-vec2 x (-list3 (-core-sym "nth") lr i))
+                                 (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
+                         ((-fnth cx 6) acc))
+        view (-list3 (-sym "let") (-vec2 nv (-list2 (-core-sym "count") lr))
+                     (-f1-wrap cx fcx (-list3 (-sym "loop") view-binds (-f1-head cx i view-src))))]
+    (-list4 (-sym "defn") helper (-make-vector (-acc-into (-acc2 lr acc0) params))
+            (-list4 (-sym "if") (-list2 (vs.reader-host/sym "line-range?" "vs.core") lr) lines view))))
+
+=== -f1-put (keep, unchanged) ===
+
+=== -f1-bindings (replace) ===
+;; the site's let bindings in Clojure's order of evaluation (SPEC, ORDER): tb holds [temp form]
+;; or false per fn (F at 0, the stages after); extra holds ready [name form] pairs — the range
+;; temps, into's editable? and meta — placed just before the seed binding
+(defn- -f1-bindings [ctx tb init-t init s-t x extra]
+  (let [n (vs.form-runtime/formCount tb)
+        stages-asc (loop [j 1 acc (-acc0)] (if (< j n) (recur (+ j 1) (-f1-put tb acc j)) acc))
+        stages-desc (loop [j (- n 1) acc (-acc0)] (if (> j 0) (recur (- j 1) (-f1-put tb acc j)) acc))
+        fp (-f1-put tb (-acc0) 0)
+        ex (loop [i 0 acc (-acc0)]
+             (if (< i (vs.form-runtime/formCount extra))
+               (recur (+ i 1) (-acc-push (-acc-push acc (-fnth (-fnth extra i) 0)) (-fnth (-fnth extra i) 1)))
+               acc))
+        seed (-acc2 s-t x)]
+    (-make-vector
+      (cond
+        (-val-eq ctx "transduce")
+          (-acc-into (-acc-into (-acc-into (-acc-into stages-asc fp) (-acc2 init-t init)) ex) seed)
+        (-val-eq ctx "into")
+          (-acc-into (-acc-into (-acc-into (-acc2 init-t init) stages-asc) ex) seed)
+        (-val-eq ctx "run")
+          (-acc-into (-acc-into fp ex) seed)
+        :else ;; reduce: F, INIT, the steps outermost first (the last an element meets first), X
+          (-acc-into (-acc-into (-acc-into (-acc-into fp (-acc2 init-t init)) stages-desc) ex) seed)))))
+
+=== auto-walk-fold (replace) ===
+(defn auto-walk-fold [spec]
+  (let [ctx (-fnth spec 0) f (-fnth spec 1) init (-fnth spec 2) kinds (-fnth spec 3) args (-fnth spec 4)
+        x (-fnth spec 5) direct (-fnth spec 6) k (-fnth spec 7) helper (-fnth spec 8)
+        temp (-fnth spec 9) noinit (-fnth spec 10) rng (-fnth spec 11)
+        nk (vs.form-runtime/formCount kinds)
+        n (+ nk 1)
+        allf (-make-vector (-acc-into (-acc1 f) args))
+        init-t (-f1-t "init" k)
+        s-t (-f1-t "s" k)
+        ;; per fn j (F at 0): the site's callee and beta flag, its temp binding, the helper's
+        ;; callee, param and argument. A fn argument beta-reduces at its arity — F's by the
+        ;; context (2, run's proc 1), a stage's by its kind (map-indexed / keep-indexed 2, the
+        ;; rest 1); a value argument (a count, interpose's separator) is never called: it is
+        ;; bound once when it is a form, and a count's binding reads (long …) as the descriptor
+        ;; path reads it. dedupe's argument is nil and takes no slot anywhere
+        views (loop [j 0 sc (-acc0) sb (-acc0) tb (-acc0) hc (-acc0) hp (-acc0) ha (-acc0)]
+                (if (< j n)
+                  (let [g (-fnth allf j)
+                        d (if (-fnth direct j) true false)
+                        kd (if (= j 0) 0 (-fnth kinds (- j 1)))
+                        fnkind (if (= j 0) (not (-val-eq ctx "into"))
+                                 (or (= kd 1) (= kd 2) (= kd 3) (= kd 6) (= kd 7) (= kd 8) (= kd 9) (= kd 12) (= kd 15) (= kd 18)))
+                        arity (if (= j 0) (if (-val-eq ctx "run") 1 2) (if (or (= kd 12) (= kd 18)) 2 1))
+                        sym? (reader-symbol? g)
+                        beta (if (and fnkind (not sym?)) (not (nil? (-f1-beta g arity))) false)
+                        temp? (if (nil? g) false (if sym? false (if beta false (if fnkind true (-coll-form? g)))))
+                        tsym (-f1-tj "g" k j)
+                        tform (if (and temp? (or (= kd 4) (= kd 5) (= kd 11) (= kd 13))) (-list2 (-sym "long") g) g)
+                        scal (if temp? tsym g)
+                        psym (-f1-tj "fp" k j)]
+                    (recur (+ j 1) (-acc-push sc scal) (-acc-push sb beta)
+                           (-acc-push tb (if temp? (-vec2 tsym tform) false))
+                           (-acc-push hc (if (nil? g) nil (if d g psym)))
+                           (if (or d (nil? g)) hp (-acc-push hp psym))
+                           (if (or d (nil? g)) ha (-acc-push ha scal))))
+                  (-vec6 (-make-vector sc) (-make-vector sb) (-make-vector tb)
+                         (-make-vector hc) (-make-vector hp) (-make-vector ha))))
+        ;; the loops' local names in binding order: the stages' state, the no-init flag, the
+        ;; injecting stage's slots (the finish loop's names end before the injector's)
+        state-names (loop [j 0 a (-acc0)]
+                      (if (< j nk)
+                        (recur (+ j 1) (let [ps (-f1-stage-states k j (-fnth kinds j)) m (vs.form-runtime/formCount ps)]
+                                         (loop [t 0 a2 a] (if (< t m) (recur (+ t 1) (-acc-push a2 (-fnth (-fnth ps t) 0))) a2))))
+                        a))
+        has-name (if noinit (-vec1 (-f1-t "has" k)) (-vec0))
+        inj (-f1-injector kinds)
+        inj-names (if (= inj false) (-vec0)
+                    (if (= (-fnth inj 1) 7) (-vec1 (-f1-t "psq" k)) (-vec2 (-f1-t "pend" k) (-f1-t "ph" k))))
+        names-fin (-make-vector (-acc-into (-acc-into (-acc0) state-names) has-name))
+        names-site (-make-vector (-acc-into (-acc-into (-acc0) names-fin) inj-names))
+        konts-site (-f1-konts names-site)
+        konts-fin (-f1-konts names-fin)
+        fin-konts (-vec2 (-fnth konts-fin 0) (-fnth konts-fin 0))
+        false-betas (-make-vector (loop [j 0 a (-acc0)] (if (< j n) (recur (+ j 1) (-acc-push a false)) a)))
+        cx (-f1-cx kinds (-fnth views 0) (-fnth views 1) k names-site konts-site ctx f noinit "loop")
+        fcx (-f1-cx kinds (-fnth views 0) (-fnth views 1) k names-fin fin-konts ctx f noinit "done")
+        hcx (-f1-cx kinds (-fnth views 3) false-betas k names-site konts-site ctx f noinit "loop")
+        hfcx (-f1-cx kinds (-fnth views 3) false-betas k names-fin fin-konts ctx f noinit "done")
+        ;; the arms' init: into's accumulator is its target's transient when editable, run's a
+        ;; dummy nil, the rest the init temp
+        ed-t (-f1-t "ed" k) meta-t (-f1-t "meta" k)
+        init-form (cond (-val-eq ctx "into") (-list4 (-sym "if") ed-t (-list2 (-core-sym "transient") init-t) init-t)
+                        (-val-eq ctx "run") (-sym "nil")
+                        :else init-t)
+        lo-t (-f1-t "lo" k) hi-t (-f1-t "hi" k) st-t (-f1-t "stp" k)
+        extra (-make-vector
+                (let [a0 (if (-val-eq ctx "into")
+                           (-acc-push (-acc-push (-acc0) (-vec2 ed-t (-list2 (vs.reader-host/sym "prog-h-editable?" "vs.core") init-t)))
+                                      (-vec2 meta-t (-list2 (-core-sym "meta") init-t)))
+                           (-acc0))]
+                  (if (= rng false)
+                    a0
+                    (-acc-push (-acc-push (-acc-push a0 (-vec2 lo-t (-fnth rng 0))) (-vec2 hi-t (-fnth rng 1))) (-vec2 st-t (-fnth rng 2))))))
+        has-helper (reader-symbol? helper)
+        ;; an into helper takes the site's ed/meta as its last params, under their own names —
+        ;; its finish reads them there
+        hp2 (if (and has-helper (-val-eq ctx "into")) (-make-vector (-acc-push (-acc-push (-acc-into (-acc0) (-fnth views 4)) ed-t) meta-t)) (-fnth views 4))
+        ha2 (if (and has-helper (-val-eq ctx "into")) (-make-vector (-acc-push (-acc-push (-acc-into (-acc0) (-fnth views 5)) ed-t) meta-t)) (-fnth views 5))
+        mk-arm-a (fn [] (if has-helper
+                          (-make-list (-acc-into (-acc3 helper s-t init-form) ha2))
+                          (-f1-arm2 cx fcx s-t init-form)))
+        mk-arms (fn [] (-list4 (-sym "if") (-list2 (vs.reader-host/sym "line-range?" "vs.core") s-t) (mk-arm-a)
+                               (-list4 (-sym "if") (-list2 (vs.reader-host/sym "rt-lineview?" "vs.core") s-t) (mk-arm-a)
+                                       (-list4 (-sym "if") (-list2 (vs.reader-host/sym "rt-indexed?" "vs.core") s-t)
+                                               (-f1-arm2 cx fcx s-t init-form)
+                                               (-f1-arm3 cx fcx s-t init-form)))))
+        fold (if (= rng false)
+               (mk-arms)
+               (-list4 (-sym "if") (-list3 (-core-sym "integer?") lo-t)
+                       (-list4 (-sym "if") (-list3 (-core-sym "integer?") hi-t)
+                               (-list4 (-sym "if") (-list3 (-core-sym "integer?") st-t)
+                                       (-f1-armr cx fcx lo-t hi-t st-t init-form) (mk-arms))
+                               (mk-arms))
+                       (mk-arms)))
+        site (-list3 (-sym "let") (-f1-bindings ctx (-fnth views 2) init-t init s-t x extra) fold)
+        hdef (if has-helper (-f1-helper hcx hfcx helper hp2) false)]
+    (-vec2 site hdef)))
+
+NOTE: cx is built by the -f1-cx helper above. Its mode slot holds the host string
+loop or done, which the body compares with -val-eq.
+
+=== -f1-canon-xf (new) ===
+;; a transducer form's printed stages: [stage-forms] in element order (a comp's in written
+;; order), or nil when the form does not decompose structurally
+(defn- -f1-canon-xf [xf]
+  (let [h (-form-head-name xf) n (if (vs.form-runtime/isList xf) (vs.form-runtime/formCount xf) 0)]
+    (cond
+      (and h (= n 1) (or (-val-eq h "dedupe") (-val-eq h "cat") (-val-eq h "distinct")))
+        (-vec1 xf)
+      (and h (= n 2) (or (-val-eq h "map") (-val-eq h "filter") (-val-eq h "remove") (-val-eq h "take")
+                         (-val-eq h "drop") (-val-eq h "keep") (-val-eq h "mapcat") (-val-eq h "take-while")
+                         (-val-eq h "drop-while") (-val-eq h "partition-all") (-val-eq h "map-indexed")
+                         (-val-eq h "take-nth") (-val-eq h "interpose") (-val-eq h "partition-by")
+                         (-val-eq h "keep-indexed")))
+        (-vec1 xf)
+      (and h (-val-eq h "comp"))
+        (loop [i 1 a (-acc0) bad false]
+          (if (< i n)
+            (let [ss (-f1-canon-xf (-fnth xf i))]
+              (if (nil? ss) (recur (+ i 1) a true) (recur (+ i 1) (-acc-into a ss) bad)))
+            (if bad nil (-make-vector a))))
+      :else nil)))
+
+=== -f1-canon-chain (new) ===
+;; a nested chain's printed decomposition: [stage-forms X] — the stages in element order (the
+;; innermost first), X the seed; a sequence/eduction seed decomposes (its stages prepended), a
+;; (partition-all n INNER) seed is a stage over INNER. nil when a view's transducer is held
+(defn- -f1-canon-chain [c]
+  (loop [c c stages (-acc0)]
+    (let [h (-form-head-name c) n (if (vs.form-runtime/isList c) (vs.form-runtime/formCount c) 0)]
+      (cond
+        (and h (= n 3) (or (-val-eq h "map") (-val-eq h "filter") (-val-eq h "remove") (-val-eq h "take")
+                           (-val-eq h "drop") (-val-eq h "keep") (-val-eq h "mapcat") (-val-eq h "take-while")
+                           (-val-eq h "drop-while") (-val-eq h "partition-all") (-val-eq h "map-indexed")
+                           (-val-eq h "take-nth") (-val-eq h "interpose") (-val-eq h "partition-by")
+                           (-val-eq h "keep-indexed")))
+          (recur (-fnth c 2) (-acc-push stages (-list2 (-fnth c 0) (-fnth c 1))))
+        (and h (= n 2) (-val-eq h "dedupe"))
+          (recur (-fnth c 1) (-acc-push stages (-list1 (-fnth c 0))))
+        (and h (= n 2) (-val-eq h "distinct"))
+          (recur (-fnth c 1) (-acc-push stages (-list1 (-fnth c 0))))
+        (and h (= n 3) (or (-val-eq h "sequence") (-val-eq h "eduction")))
+          (let [ss (-f1-canon-xf (-fnth c 1))]
+            (if (nil? ss)
+              nil
+              (recur (-fnth c 2) (loop [i (- (vs.form-runtime/formCount ss) 1) a stages]
+                                   (if (< i 0) a (recur (- i 1) (-acc-push a (-fnth ss i))))))))
+        :else (let [sv (-make-vector stages) m (vs.form-runtime/formCount sv)]
+                (-vec2 (-make-vector (loop [i (- m 1) a (-acc0)]
+                                       (if (< i 0) a (recur (- i 1) (-acc-push a (-fnth sv i))))))
+                       c))))))
+
+=== -f1-canon-print (new) ===
+;; the printed canonical form for [ctx src stages rf init]: (rt-reduce :ctx src XF rf init),
+;; XF the stages as a comp (a single stage bare, none as identity)
+(defn- -f1-canon-print [ctx src stages rf init]
+  (let [ns (vs.form-runtime/formCount stages)
+        xf (cond (= ns 0) (-sym "identity")
+                 (= ns 1) (-fnth stages 0)
+                 :else (-make-list (-acc-into (-acc1 (-sym "comp")) stages)))]
+    (-make-list (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc1 (-sym "rt-reduce")) (-kw ctx)) src) xf) rf) init))))
+
+=== -f1-explain-canon (new) ===
+;; a fusion site's spelling read structurally for auto-explain: [ctx printed-form], or nil when
+;; the form is no spelling. The macro layer has no analyzer locals, so a local shadowing a
+;; stage head can fool this print; the fusion itself is the analyzer's call, never this one's
+(defn- -f1-explain-canon [e]
+  (let [h (-form-head-name e) n (if (vs.form-runtime/isList e) (vs.form-runtime/formCount e) 0)]
+    (cond
+      (and h (= n 4) (-val-eq h "reduce"))
+        (let [ch (-f1-canon-chain (-fnth e 3))]
+          (if (nil? ch) nil (-vec2 "reduce" (-f1-canon-print "reduce" (-fnth ch 1) (-fnth ch 0) (-fnth e 1) (-fnth e 2)))))
+      (and h (= n 3) (-val-eq h "reduce"))
+        (let [ch (-f1-canon-chain (-fnth e 2))]
+          (if (nil? ch) nil (-vec2 "reduce" (-f1-canon-print "reduce" (-fnth ch 1) (-fnth ch 0) (-fnth e 1) (-sym "acc-unset")))))
+      (and h (= n 5) (-val-eq h "transduce"))
+        (let [xs (-f1-canon-xf (-fnth e 1)) ch (-f1-canon-chain (-fnth e 4))]
+          (if (or (nil? xs) (nil? ch)) nil
+            (-vec2 "transduce" (-f1-canon-print "transduce" (-fnth ch 1)
+                                                (-make-vector (-acc-into (-acc-into (-acc0) (-fnth ch 0)) xs))
+                                                (-fnth e 2) (-fnth e 3)))))
+      (and h (= n 4) (-val-eq h "transduce"))
+        (let [xs (-f1-canon-xf (-fnth e 1)) ch (-f1-canon-chain (-fnth e 3))]
+          (if (or (nil? xs) (nil? ch)) nil
+            (-vec2 "transduce" (-f1-canon-print "transduce" (-fnth ch 1)
+                                                (-make-vector (-acc-into (-acc-into (-acc0) (-fnth ch 0)) xs))
+                                                (-fnth e 2) (-list1 (-fnth e 2))))))
+      (and h (= n 4) (-val-eq h "into"))
+        (let [xs (-f1-canon-xf (-fnth e 2)) ch (-f1-canon-chain (-fnth e 3))]
+          (if (or (nil? xs) (nil? ch)) nil
+            (-vec2 "into" (-f1-canon-print "into" (-fnth ch 1)
+                                           (-make-vector (-acc-into (-acc-into (-acc0) (-fnth ch 0)) xs))
+                                           (-sym "conj") (-fnth e 1)))))
+      (and h (= n 3) (-val-eq h "run!"))
+        (let [ch (-f1-canon-chain (-fnth e 2))]
+          (if (nil? ch) nil (-vec2 "run" (-f1-canon-print "run" (-fnth ch 1) (-fnth ch 0) (-fnth e 1) (-sym "nil")))))
+      (and h (= n 3) (-val-eq h "mapv"))
+        (let [ch (-f1-canon-chain (-fnth e 2))]
+          (if (nil? ch) nil (-vec2 "into" (-f1-canon-print "into" (-fnth ch 1)
+                                                           (-make-vector (-acc-push (-acc-into (-acc0) (-fnth ch 0)) (-list2 (-fnth e 0) (-fnth e 1))))
+                                                           (-sym "conj") (-vec0)))))
+      (and h (= n 3) (-val-eq h "filterv"))
+        (let [ch (-f1-canon-chain (-fnth e 2))]
+          (if (nil? ch) nil (-vec2 "into" (-f1-canon-print "into" (-fnth ch 1)
+                                                           (-make-vector (-acc-push (-acc-into (-acc0) (-fnth ch 0)) (-list2 (-fnth e 0) (-fnth e 1))))
+                                                           (-sym "conj") (-vec0)))))
+      (and h (-val-eq h "doseq"))
+        (let [bv (-fnth e 1)]
+          (if (and (vs.form-runtime/isVector bv) (= (vs.form-runtime/formCount bv) 2) (reader-symbol? (-fnth bv 0)))
+            (let [ch (-f1-canon-chain (-fnth bv 1))
+                  nb (- n 2)
+                  body (if (= nb 1) (-fnth e 2)
+                         (-make-list (loop [i 2 a (-acc1 (-sym "do"))]
+                                       (if (< i n) (recur (+ i 1) (-acc-push a (-fnth e i))) a))))
+                  rf (-list3 (-sym "fn") (-vec1 (-fnth bv 0)) body)]
+              (if (nil? ch) nil (-vec2 "run" (-f1-canon-print "run" (-fnth ch 1) (-fnth ch 0) rf (-sym "nil")))))
+            nil))
+      :else nil)))
+
+=== expand-auto-explain (replace) ===
+(defn expand-auto-explain [e]
+  (let [canon (if (> (vs.form-runtime/formCount e) 1) (-f1-explain-canon (-fnth e 1)) nil)]
+    (if (nil? canon)
+      (let [head (-form-head-name e)
+            rewritten (if (and (-truthy? head) (builtin-macro-name? head) (builtin-macro-form? head e))
+                        (expand-by-name head e)
+                        e)
+            q (-list2 (-sym "quote") rewritten)]
+        (if (or (vs.form-runtime/isList rewritten) (vs.form-runtime/isVector rewritten)
+                (form-map? rewritten) (vs.reader-host/isSet rewritten))
+          (let [dm (-explain-meta e)]
+            (-list3 (vs.reader-host/sym "with-meta" "clojure.core") q
+                    (-make-map (-vec4 (vs.reader-host/keyword "dispatch" "vs") (-kw (-fnth dm 0))
+                                      (vs.reader-host/keyword "warning" "vs") (-fnth dm 1)))))
+          q))
+      (-list3 (vs.reader-host/sym "with-meta" "clojure.core") (-list2 (-sym "quote") (-fnth canon 1))
+              (-make-map (-vec4 (vs.reader-host/keyword "dispatch" "vs") (-kw (-fnth canon 0))
+                                (vs.reader-host/keyword "warning" "vs") nil))))))

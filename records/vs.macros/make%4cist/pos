@@ -1,21 +1,9 @@
 == fn
 vs-pos 1 relative
-341 2 -45 5 -45 31 vs.macros/-val-eq
-345 2 -37 5 -37 28 vs.macros/-val-eq
-356 2 -43 5 -43 26 vs.macros/-val-eq
-384 2 -37 5 -37 28 vs.macros/-val-eq
-436 2 -43 5 -43 26 vs.macros/-val-eq
-453 2 -37 5 -37 28 vs.macros/-val-eq
-461 2 -59 67 -59 88 vs.macros/-val-eq
-479 2 -59 42 -59 93
-531 2 -59 67 -59 88 vs.macros/-val-eq
-532 2 -37 5 -37 28 vs.macros/-val-eq
+345 2 -34 5 -34 25 vs.macros/-val-eq
+384 2 -44 5 -44 29 vs.macros/-val-eq
+435 2 -34 5 -34 25 vs.macros/-val-eq
+504 2 -37 5 -37 28 vs.macros/-val-eq
+516 2 -34 5 -34 25 vs.macros/-val-eq
 533 2 1 22 1 38 vs.macros/-make-list
-535 2 -46 5 -46 28 vs.macros/-val-eq
-542 2 1 22 1 38 vs.macros/-make-list
-544 2 -59 67 -59 88
-555 2 1 22 1 38 vs.macros/-make-list
-714 2 -23 28 -23 50
-724 2 1 22 1 38 vs.macros/-make-list
-737 2 -45 5 -45 31 vs.macros/-val-eq
-741 0 0 0 0 0
+737 0 0 0 0 0

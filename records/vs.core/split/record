@@ -1,0 +1,22 @@
+vs-record 1
+name vs.core/split
+source src/vs/core.vs
+span sha256:83961d341d752349add62fc362f4606ef387a945220a5605e9bc5c0258041f27 1905
+module fn fn.wasm sha256:c654c4e64c67981fdb0afe27ba1405243711a21c4ea81c6a89bdc271a2564a51 3679 kind=1
+leaf fn 0 "vs.core/line-view?"
+leaf fn 1 "vs.core/line-view-count"
+leaf fn 2 "vs.core/rt-vec0"
+leaf fn 3 "vs.core/rt-num"
+leaf fn 4 "vs.core/rt-nan?"
+leaf fn 5 "vs.core/prog-h-coll-subvec"
+leaf fn 6 "vs.core/rt-vconj"
+leaf fn 7 "vs.core/rt-vcount"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.core/prog--vector--1"
+leaf fn 10 "vs.core/rt-vec?"
+leaf fn 11 "vs.core/prog-h-gen-kind"
+leaf fn 12 "vs.core/num-long"
+leaf fn 13 "vs.core/prog-h-coll-range"
+inline vs.core/prog--min--2
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

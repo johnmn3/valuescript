@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/line-view-entry
+source src/vs/core.vs
+span sha256:8d43498febfa89944b97f131640bec77a3aae8e433d4545abfda710d453b34a7 507
+module fn fn.wasm sha256:8b57c6ff4da5a2a244bba68d1840e14f037498277d968a067f03b17bc63632fb 927 kind=1
+leaf fn 0 "vs.core/rt-struct-get"
+leaf fn 1 " vs-line-view-caches"
+leaf fn 2 "vs.core/rt-var-find"
+leaf fn 3 "js/kr.runtime_deref"
+leaf fn 4 "vs.core/line-view-entry-find"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/rt-atom-new"
+leaf fn 8 "vs.core/rt-vconj"
+leaf fn 9 "vs.core/lazy-cas!"
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

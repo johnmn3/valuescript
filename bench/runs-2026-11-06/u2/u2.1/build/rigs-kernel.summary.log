@@ -1,0 +1,22 @@
+22:05:22 ET BEGIN kernel rigs · new 1a625b5a39bc7401 · old 66390dd728ff6593
+22:05:25 ET RIG pscr_backstop new rc=0 · KERNEL-PSCR-BACKSTOP: 7/7 PASS (0 NOT-YET)
+22:05:28 ET RIG pscr_backstop old rc=1 · KERNEL-PSCR-BACKSTOP: 2/7 PASS (1 NOT-YET)
+22:05:29 ET RIG sstruct_tuple new rc=1 · KERNEL-SSTRUCT-TUPLE: 2 GREEN, 1 RED, 1 NOT-YET
+22:05:31 ET RIG sstruct_tuple old rc=1 · KERNEL-SSTRUCT-TUPLE: 1 GREEN, 2 RED, 1 NOT-YET
+22:05:36 ET RIG hm_build new rc=0 · RESULT canonical GREEN hm_check_canonical = 0 at 413 and 10,000; the root SHA (+32) equal to the generic chain's at both
+22:05:39 ET RIG hm_build old rc=1 · RESULT canonical NOT-YET no `hm_build_entries` export, so no built result to check (control over the generic chain printed above)
+22:05:56 ET RIG veclin new rc=1 · KERNEL-VEC-LIN: 24/30 PASS
+22:06:13 ET RIG veclin old rc=1 · KERNEL-VEC-LIN: 24/30 PASS
+22:06:16 ET RIG veclin_from_slots new rc=0 · RESULT from_slots GREEN 413: count 413, unreadable_from None, vec_check_canonical 0, sha 7aae50fab9259f3e == chain's True; 10000: count 10000, unreadable_from N
+22:06:18 ET RIG veclin_from_slots old rc=1 · RESULT from_slots NOT-YET kernel.wasm does not export `vec_from_slots` (vec.vs has no vec_from_slots; PLAN.md §3 Unit 2 table: vec.vs)
+22:06:20 ET RIG refused_hold new rc=0 · KERNEL-REFUSED-HOLD: 5/5 PASS
+22:06:22 ET RIG refused_hold old rc=0 · KERNEL-REFUSED-HOLD: 5/5 PASS
+22:06:25 ET RIG transient_owner new rc=0 · KERNEL-TRANSIENT-OWNER: 21/21 PASS (kernel kernel.wasm)
+22:06:28 ET RIG transient_owner old rc=0 · KERNEL-TRANSIENT-OWNER: 21/21 PASS (kernel kernel.wasm)
+22:06:31 ET RIG ks_flip_direct new rc=0 · KS-FLIP-DIRECT: 29 passed, 0 failed, 0 skipped (kernel.wasm)
+22:06:33 ET RIG ks_flip_direct old rc=0 · KS-FLIP-DIRECT: 29 passed, 0 failed, 0 skipped (kernel.wasm)
+22:06:34 ET RIG ks_runtime_direct new rc=0 · KS-RUNTIME-DIRECT: 17 passed, 0 failed (runtime.wasm)
+22:06:34 ET RIG ks_runtime_direct old rc=0 · KS-RUNTIME-DIRECT: 17 passed, 0 failed (runtime.wasm)
+22:06:38 ET RIG ks_route_direct new rc=0 · KS-ROUTE-DIRECT: 20 passed, 0 failed (kernel.wasm)
+22:06:41 ET RIG ks_route_direct old rc=0 · KS-ROUTE-DIRECT: 20 passed, 0 failed (kernel.wasm)
+22:06:41 ET DONE kernel rigs

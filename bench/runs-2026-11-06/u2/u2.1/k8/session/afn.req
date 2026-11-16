@@ -1,0 +1,16 @@
+(ns k8afn)
+
+(defn lap3 [] (let [s (vs.core/rt-alloc-track-stop) v (loop [k 0 acc []] (if (< k 32) (recur (inc k) (conj acc (vs.core/rt-kstat-at s k))) acc))] (vs.core/rt-kstat-free s) (vs.core/rt-alloc-track-start) v))
+(str (count (lap3)))
+
+(defn call2 [f n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (f 1 2)) acc)))
+(defn multi ([x] x) ([x y] (+ x y)))
+(defn mk-second [] (fn ([a] a) ([a x] (+ a x))))
+(defn lap-of [g] (let [a (lap3) t0 (System/nanoTime) r (g) t (- (System/nanoTime) t0) b (lap3)] [:c3 (nth b 3) :c4 (nth b 4) :c5 (nth b 5) :c7 (nth b 7) :us (quot t 1000) :r r]))
+(str (call2 multi 3) (call2 (mk-second) 3))
+
+(str "session-defn-afn(vector arms) " (lap-of (fn [] (call2 multi 10000))))
+
+(str "local-afn(list arms) " (let [s (mk-second)] (lap-of (fn [] (call2 s 10000)))))
+
+(str "plain-fn " (let [s (fn [a x] (+ a x))] (lap-of (fn [] (call2 s 10000)))))

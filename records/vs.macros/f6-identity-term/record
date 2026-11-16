@@ -1,0 +1,25 @@
+vs-record 1
+name vs.macros/f6-identity-term
+source src/vs/macros.vs
+span sha256:d228fb34574271f5c86095bcb29f99ea2149aca8a38f540d28afdf1393b4108e 259
+module fn fn.wasm sha256:ea732118918c1b2f70c1b6bbbaa1dfb1e3fcc8b43842e6857c075c1894799ca8 2924 kind=1
+leaf fn 0 "var-get"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "var"
+leaf fn 4 "identical?"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/formCount"
+leaf fn 10 "vs.macros/-fnth"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "__f6cap"
+leaf fn 13 "str"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-sym
+inline vs.macros/f6-capture-sym
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

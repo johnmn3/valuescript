@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/f6-fwd-note-form!
+source src/vs/analyzer.vs
+span sha256:0dc4516525b599f066764c9162a1eb6a164ec7b08d15184cdc3d4550f65689f2 1759
+module fn fn.wasm sha256:df8c52078da5a30e03158c6643ed3d28ed2c05a3417621d5f37e081120e8cab9 3640 kind=1
+leaf fn 0 "vs.analyzer/f6-fwd-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F6_FWD"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "why"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer-scope/nsc-name"
+leaf fn 10 "form-count"
+leaf fn 11 "js-nth"
+leaf fn 12 "ns"
+leaf fn 13 "in-ns"
+leaf fn 14 "vs.analyzer/f6-fwd-discharge!"
+leaf fn 15 "vs.analyzer/f6-fwd-unit"
+leaf fn 16 "vs.analyzer/f1-top-name"
+leaf fn 17 "vs.analyzer/reader-accum-new"
+leaf fn 18 "vs.analyzer/make-vector"
+leaf fn 19 "vs.analyzer/f6-fwd-walk"
+leaf fn 20 "/"
+leaf fn 21 "str"
+leaf fn 22 "def"
+leaf fn 23 "defn"
+leaf fn 24 "vs.analyzer/f6-fwd-bump!"
+leaf fn 25 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 26 "vs.analyzer/f1-meta-rebind?"
+leaf fn 27 "rebind"
+leaf fn 28 "vs.analyzer/f1-form-locals"
+inline vs.analyzer/f1-locals0
+inline vs.analyzer/f6-fwd-on?
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

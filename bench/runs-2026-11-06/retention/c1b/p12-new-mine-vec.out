@@ -1,0 +1,4 @@
+SNAP split regions 62 live-bytes 11525684 live (0 0 0 9679 52442 262 6 1658 78 46 34 29 1731 46 34)
+SNAP after-new-mine-vec regions 69 live-bytes 13799476 live (0 0 0 9689 85300 1232 6 1731 80 46 37 28 1731 46 34)
+SNAP next-form regions 69 live-bytes 13801588 live (0 0 0 9691 85301 1234 6 1734 80 46 37 28 1731 46 34)
+RESULT new-mine-vec 50000

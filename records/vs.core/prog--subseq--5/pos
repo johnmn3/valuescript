@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-376 2 -2 7 -2 27 vs.core/prog-h-sc-up?
-385 2 2 27 2 66 vs.core/prog-h-sc-from
+376 2 2 43 2 57
+385 2 0 5 0 80 vs.core/prog-h-sc-from
 418 2 2 11 2 76 vs.core/prog-h-sc-head
 769 2 2 3 3 91
 771 2 3 9 3 20

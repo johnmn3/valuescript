@@ -1,10 +1,13 @@
 *
 +
+-
 <
 =
-vs.core/prog-h-hof-xfpush
+vs.core/prog--unreduced--1
+vs.core/prog-h-hof-xfstep
 vs.core/rt-acc-set
 vs.core/rt-accvec
+vs.core/rt-hof-len
 vs.core/rt-nil
 vs.core/rt-nil?
 vs.core/rt-seqat

@@ -1,0 +1,9 @@
++
+<
+reader-keyword?
+vs.core/rt-int32?
+vs.form-runtime/formCount
+vs.macros/-fnth
+vs.macros/-kw-is?
+vs.macros/-val-eq
+vs.macros/defn-core

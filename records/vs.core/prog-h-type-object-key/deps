@@ -1,8 +1,8 @@
 +
+js/kr.runtime_deref
 vs.core/-c2-get3
 vs.core/prog-h-class-key
 vs.core/prog-h-host-pkg?
-vs.core/rt-atom-peek
 vs.core/rt-nil
 vs.core/rt-nil?
 vs.core/rt-scat

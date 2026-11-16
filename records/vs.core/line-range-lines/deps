@@ -1,0 +1,9 @@
++
+<
+vs.core/line-range-eol
+vs.core/line-range-line
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-accvec
+vs.core/rt-struct-get
+vs.macros/defn-core

@@ -1,0 +1,8 @@
+*
+nth
+vs.jit-wasm/w5-rng-max
+vs.jit-wasm/w5-rng-min
+vs.jit-wasm/w5-rng-mk
+vs.jit-wasm/w5-rng-within?
+vs.macros/and-core
+vs.macros/defn-core

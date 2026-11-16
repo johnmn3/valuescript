@@ -1,0 +1,7 @@
+kernel /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/krb/kernel.wasm
+PASS h0 the producer: tally_hold of a freed block answers 0, one refusal counted, nothing counted  [answer 0, unheld +1, count -1, free True]
+PASS h1 tally_keep_set: a refused carry value is not recorded (the block later at its address stays held)  [after the replacement: count 2 free False; after the toss: count 1 free False]
+PASS h2 tl_keep_in (tally_scope_keep): a refused keep is not recorded (the scope's toss leaves the block held)  [after the toss: count 1 free False]
+PASS h3 tally_scope_close: refused twice (its hold, the parent's keep), no drop of a hold never taken, nothing recorded (the parent's toss leaves the block held)  [answer True, unheld +2, after the parent's toss: count 1 free False]
+PASS h4 tally_side_put: a refused value answers 0 and is no row (the row's replacement leaves the block held)  [answer 0, row 0, after the replacement: count 1 free False]
+KERNEL-REFUSED-HOLD: 5/5 PASS

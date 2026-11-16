@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
 376 2 2 31 2 47
-386 2 0 36 0 90 vs.core/prog--some
+386 2 2 19 2 71 vs.core/prog--some
 388 2 2 48 2 70 vs.core/prog-h-struct-keys
-410 2 0 36 0 90 vs.core/prog--some
+410 2 2 19 2 71 vs.core/prog--some
 1248 2 2 7 2 72
 1335 2 2 3 4 91
 1337 2 3 5 3 37

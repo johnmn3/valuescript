@@ -1,0 +1,241 @@
+family	site	form	disposition
+seqkind	src/vs/kernel/wasm/program_runtime.vs:9983	(wasm/set! k (seqkind x))	promote: kcanon canonicalises kind 1/2 keys only; a tuple key must key as the vector of its fields
+seqkind	src/vs/kernel/wasm/program_runtime.vs:13317	(wasm/when (wasm/= (seqkind x) 1) (wasm/return 2))	none: hc_kind: kind 4 is neither 1 nor 2, answers 0 = never memoised, the required answer
+seqkind	src/vs/kernel/wasm/program_runtime.vs:13318	(wasm/when (wasm/= (seqkind x) 2) (wasm/return 3))	none: same fn, same fall-through to 0 for kind 4
+seqkind	src/vs/kernel/wasm/program_runtime.vs:13523	(wasm/set! ek (seqkind e))	none: e passed mentp (tag 18, +404 = 1): a MapEntry vector, never a tuple
+seqkind	src/vs/kernel/wasm/program_runtime.vs:13595	(wasm/set! k (seqkind x))	tuple arm: kind 4 enters wide_seq: the ordered fold over the boxed fields, equal to the vector hash
+seqkind	src/vs/kernel/wasm/program_runtime.vs:18603	(wasm/set! k (seqkind it))	promote: kind 4 takes the generic loop (vjl of seqat): a fresh kernel vector of the fields
+seqkind	src/vs/kernel/wasm/program_runtime.vs:19034	(wasm/when (wasm/= (seqkind l) 2) (wasm/return (accvec (lix l))))	none: a list row (kind-2 test only); no caller in the port routes a tuple here
+seqkind	src/vs/kernel/wasm/program_runtime.vs:19058	(wasm/set! k (seqkind c))	tuple arm: served by kind 4: seqn/seqat read the last field boxed
+seqkind	src/vs/kernel/wasm/program_runtime.vs:19068	(wasm/set! k (seqkind c))	tuple arm: served by kind 4: seqn/seqat read the second field boxed
+seqkind	src/vs/kernel/wasm/program_runtime.vs:19977	(wasm/when (seqkind c) (wasm/return c))	tuple arm: kind 4 passes the tuple through as a vector passes; callers walk it by seqn/seqat
+seqkind	src/vs/kernel/wasm/program_runtime.vs:20008	(wasm/when (wasm/not= (seqkind it) 2) (wasm/return it))	none: lix rebuilds kind 2 (a list) only; a tuple passes through unchanged
+seqkind	src/vs/kernel/wasm/program_runtime.vs:20037	(wasm/set! k (seqkind it))	tuple arm: served by kind 4: the reducing step sees each boxed field
+seqkind	src/vs/kernel/wasm/program_runtime.vs:20066	(wasm/set! k (seqkind it))	tuple arm: served by kind 4: apply spreads the boxed fields as arguments
+seqkind	src/vs/kernel/wasm/program_runtime.vs:20247	(wasm/set! k (seqkind it))	tuple arm: served by kind 4: the fields are pushed into the builder (also the promotion copy)
+seqkind	src/vs/kernel/wasm/program_runtime.vs:21584	(wasm/set! k (seqkind it))	tuple arm: served by kind 4: take/drop over the fields through the builder
+seqkind	src/vs/kernel/wasm/program_runtime.vs:21729	(wasm/set! k (seqkind it))	none: inside the mapp branch: pitems of a map, never a tuple
+seqkind	src/vs/kernel/wasm/program_runtime.vs:22193	(wasm/set! k (seqkind it))	none: push-thread-bindings map read as entries; a tuple is not a map
+seqkind	src/vs/kernel/wasm/program_runtime.vs:22390	(wasm/set! k (seqkind it))	none: the fn object's own arity table at +24, runtime-built; never a tuple
+seqkind	src/vs/kernel/wasm/program_runtime.vs:22526	(wasm/set! k (seqkind fs))	none: juxt's fn vector at +24, runtime-built; never a tuple
+seqkind	src/vs/kernel/wasm/program_runtime.vs:22559	(seqat st (seqkind st) 0)))	none: a multimethod's method map, runtime-built; never a tuple
+seqkind	src/vs/kernel/wasm/program_runtime.vs:22602	(wasm/set! k (seqkind fs))	none: juxt's fn vector at +24 again; never a tuple
+seqkind	src/vs/kernel/wasm/program_runtime.vs:23061	(wasm/when (wasm/bit-or (wasm/<=u r 65535) (wasm/not= (seqkind r) 1)) (wasm/return r))	none: r is seq_from_raw's own list or vector; c's kind 4 is served inside seq_from_raw by seqn/seqat
+seqkind	src/vs/kernel/wasm/program_runtime.vs:23142	(wasm/set! k (seqkind it))	tuple arm: served by kind 4: (seq tuple) is seq_from over the boxed fields; the kind-2 shortcut does not apply
+seqkind	src/vs/kernel/wasm/program_runtime.vs:23383	(wasm/set! ka (seqkind a))	tuple arm: served by kind 4: count by seqn, fields by seqat, element-wise = against vector/tuple/list/builder
+seqkind	src/vs/kernel/wasm/program_runtime.vs:23384	(wasm/set! kb (seqkind b))	tuple arm: same walk for b; the kind-1 seal fast path is skipped, correct since no seal decides a tuple
+seqkind	src/vs/kernel/wasm/program_runtime.vs:23684	(wasm/set! k (seqkind c))	tuple arm: served by kind 4: str/join renders each boxed field
+seqkind	src/vs/kernel/wasm/program_runtime.vs:25005	(wasm/defn f1080 {:export "prog:vs.core/rt-seqkind"} [it] (cbox_i32 (seqkind it)))	tuple arm: the export hands kind 4 to core.vs: every rt-seqkind consumer (family rt-seqkind) sees it
+seqkind	src/vs/kernel/wasm/program_runtime.vs:25193	(wasm/set! k (seqkind it))	tuple arm: served by kind 4: the HOF walk's length is the arity
+seqkind	src/vs/kernel/wasm/program_runtime.vs:25197	(seqat it (seqkind it) (wasm/+ (wasm/shl (uzp hi) 12) (uzp lo))))	tuple arm: served by kind 4: the HOF walk reads boxed fields
+seqkind	src/vs/kernel/wasm/program_runtime.vs:25409	(wasm/defn f1148 {:export "prog:vs.core/rt-vec?"} [x] (box_bool (wasm/= (seqkind x) 1)))	none: rt-vec? is the kernel-VEC-root test (kind 1), stays false; its 6 core.vs callers decide (family rt-vec?)
+seqkind	src/vs/kernel/wasm/program_runtime.vs:27985	(wasm/when (wasm/= (seqkind it) 2) (wasm/set! it (lix it)))	none: the kind-2 (list) rebuild only; a tuple passes
+seqkind	src/vs/kernel/wasm/program_runtime.vs:27986	(wasm/set! k (seqkind it))	tuple arm: served by kind 4: sort reads the fields by seqat into its item table
+seqkind	src/vs/kernel/wasm/program_runtime.vs:85824	(cbox_i32 (coll_hash it (seqkind it)))))	tuple arm: served by kind 4: coll_hash folds the fields; hash-ordered-coll equals the vector's
+seqkind	src/vs/kernel/wasm/program_runtime.vs:85830	(wasm/drop (wide_items_unord it (seqkind it) s))	tuple arm: served by kind 4: hash-unordered-coll over the fields
+seqkind	src/vs/kernel/wasm/program_runtime.vs:86682	(wasm/set! k (seqkind it))	tuple arm: served by kind 4: a redef'd fn's rest arg spreads the boxed fields
+kvecp	src/vs/kernel/wasm/program_runtime.vs:3581	(wasm/when (kvecp x)	tuple arm: class name in a message: a tuple names clojure.lang.PersistentVector, not its struct class
+kvecp	src/vs/kernel/wasm/program_runtime.vs:5322	(wasm/when (kvecp x)	none: Array.isArray semantics: a tuple is no kernel VEC, answers 0; the core js-array? readers arm themselves
+kvecp	src/vs/kernel/wasm/program_runtime.vs:9024	(wasm/when (kvecp x)   ;; kernel T_VEC	none: typeof: a tuple falls to the block arm and answers "object", the vector's own answer
+kvecp	src/vs/kernel/wasm/program_runtime.vs:10341	(wasm/when (wasm/zero? (kvecp coll)) (wasm/unreachable))	none: vector-nth2's row traps on a non-VEC; its callers guard with type-byte 18, a tuple never reaches it
+kvecp	src/vs/kernel/wasm/program_runtime.vs:12013	(wasm/when (wasm/zero? (kvecp v)) (wasm/return 0))   ;; not a kernel T_VEC either	none: aget on a kernel VEC only; isarr answers 0 for a tuple so no core path sends one here
+kvecp	src/vs/kernel/wasm/program_runtime.vs:17199	(wasm/when (kvecp v)	none: a push from the runtime's own rows (rt-accpush) into a builder or VEC; a tuple is never the receiver
+kvecp	src/vs/kernel/wasm/program_runtime.vs:19191	(wasm/when (kvecp x) (wasm/return 6))	tuple arm: compare: a tuple ranks 6 as a vector; today rank 7 makes (compare tuple [1 2]) throw Cannot compare
+kvecp	src/vs/kernel/wasm/program_runtime.vs:25152	(wasm/defn f1106 {:export "prog:vs.core/rt-kvec?"} [x] (box_bool (kvecp x)))	none: the kernel-VEC-root export stays false; prog-h-pred-vec? gets its own tuple test (core.vs:6532)
+k7_tag18	src/vs/kernel/wasm/program_runtime.vs:9841	(wasm/= (k7_tag x) 18))	none: kvecp means a kernel VEC root (CID 0x5555, tag 18); a tuple is CID 0 tag 26 and stays 0 by design
+k7_tag18	src/vs/kernel/wasm/program_runtime.vs:10285	(wasm/when (wasm/not= (k7_tag coll) 18) (wasm/unreachable))	none: kernel vector nth, traps on a non-VEC; guarded by the core type-byte-18 arms
+k7_tag18	src/vs/kernel/wasm/program_runtime.vs:10368	(wasm/when (wasm/not= (k7_tag coll) 18) (wasm/unreachable))	none: kernel vector has-index; same guard
+k7_tag18	src/vs/kernel/wasm/program_runtime.vs:19972	(wasm/when (wasm/not= (k7_tag x) 18) (wasm/return 0))	none: a MapEntry is a VEC with +404 = 1; a tuple is never a MapEntry
+k7_tag18	src/vs/kernel/wasm/program_runtime.vs:21613	(wasm/when (wasm/bit-and (k7_kncrootp m) (wasm/= (k7_tag m) 18))	promote: (assoc tuple i v): promote to a vector then pvassoc; today it falls to the map arm and throws ClassCastException
+k7_tag18	src/vs/kernel/wasm/program_runtime.vs:22802	(wasm/when (wasm/= (k7_tag x) 18) (wasm/return 404))	none: no meta slot on a struct: (meta tuple) is nil as a fresh vector's; with-meta promotes (core.vs:10109)
+k7_tag18	src/vs/kernel/wasm/program_runtime.vs:23340	(wasm/when (wasm/= (k7_tag x) 18) (wasm/return 1))	tuple arm: the kind-4 row of seqkind: after the knc-root tests, a CID-0 tag-26 block whose +257 flags mark a tuple answers 4
+k7_tag18	src/vs/kernel/wasm/program_runtime.vs:24071	(wasm/bit-or (wasm/= (k7_tag f) 237) (wasm/= (k7_tag f) 18)))	tuple arm: a tuple is an IFn as a vector is (arity error, not not-callable); the call itself is vs1_get3 -> -c2-get3 tag-26 arm
+arm	src/vs/kernel/wasm/program_runtime.vs:13315	(wasm/defn- hc_kind [x]	tuple arm: answers 0 for kind 4 (today by fall-through): a tuple's hash is never memoised; the K6 rig pins it
+arm	src/vs/kernel/wasm/program_runtime.vs:13540	(wasm/defn- wide_of [x out]	tuple arm: kind 4 -> wide_seq: the ordered fold over the boxed fields, byte-equal to the vector's wide hash
+arm	src/vs/kernel/wasm/program_runtime.vs:13600	(wasm/defn- coll_hash [it k]	tuple arm: called with kind 4: wide_seq folds the fields; hash-ordered-coll equals the vector's
+arm	src/vs/kernel/wasm/program_runtime.vs:19974	(wasm/defn- pitems [c]	tuple arm: kind 4 returns the tuple itself as a sequential; every caller walks it by seqn/seqat
+arm	src/vs/kernel/wasm/program_runtime.vs:23375	(wasm/defn- eqv_m [a b strict]	tuple arm: kind 4 enters the sequential walk: n by seqn, fields by seqat; = across tuple, vector, list, builder
+arm	src/vs/kernel/wasm/program_runtime.vs:23343	(wasm/defn- seqn [x k]	tuple arm: kind 4 answers the arity (flags 0x80|n, or the typed shape's field count)
+arm	src/vs/kernel/wasm/program_runtime.vs:23346	(wasm/defn- seqat [x k i]	tuple arm: kind 4 answers field i boxed: mk_lng for code 5, mk_dbl for code 2, as sst_read answers
+_seq_root_kind	src/vs/kernel/wasm/eve.vs:4544	(wasm/defn- _seq_root_kind [x]	tuple arm: answers 0 for a tuple (tag T_SSTRUCT, CID 0; today by fall-through); K6 rig seq_root_kind_tuple pins it
+_seq_root_kind	src/vs/kernel/wasm/eve.vs:4567	(wasm/when (_seq_root_kind a)	none: _att_differ: 0 for a tuple, no ATTESTED flag read; a tuple is never attested
+_seq_root_kind	src/vs/kernel/wasm/eve.vs:4570	(wasm/when (_seq_root_kind b)	none: same for side b
+_seq_root_kind	src/vs/kernel/wasm/eve.vs:4596	(wasm/let [ka :- :i32 (_seq_root_kind a)	none: eve_seal_eq: ka 0 -> -1, the caller (eqv_m) walks the fields; no tuple is seal-decided
+_seq_root_kind	src/vs/kernel/wasm/eve.vs:4600	(wasm/when (wasm/not= ka (_seq_root_kind b)) (wasm/return -1))	none: same for side b: a tuple against a vector root is -1, walk
+_seq_root_kind	src/vs/kernel/wasm/attest.vs:61	(wasm/when (wasm/zero? (_seq_root_kind block)) (wasm/return -2))	none: seal_block_attested refuses a tuple with -2 as it refuses any struct; not a root to attest
+_seq_root_kind	src/vs/kernel/wasm/attest.vs:87	(wasm/when (wasm/zero? (_seq_root_kind block)) (wasm/return -2))	none: root_stamp refuses a tuple with -2 as it refuses any struct; a bare tuple is no atom root today either
+pred-vec?	src/vs/core.vs:6532	(defn prog-h-pred-vec? [x]	tuple arm: add the third test (prog-h-tuple? x) -> true: the one core.vs reader of +257, tested before the struct hooks
+pred-vec?	src/vs/core.vs:6548	(defn prog-h-pred-uvec? [x] (if (prog-h-pred-vec? x) (= 0 (rt-arr-kind x)) false))	none: served by the arm; rt-arr-kind reads a builder's +12 only (acc_is first), a tuple answers 0 -> true
+pred-vec?	src/vs/core.vs:6549	(defn prog--sequential?--1 [x] (if (< 0 (rt-arr-kind x)) false (if (prog-h-pred-vec? x) true (prog-h	none: sequential?: served by the arm; arr-kind 0 for a tuple
+pred-vec?	src/vs/core.vs:6569	(if (prog-h-pred-vec? x) true (if (rt-klist? x) (not (rt-cons? x)) (prog-h-coll-map? x))))))	none: counted?: served by the arm
+pred-vec?	src/vs/core.vs:6575	(if (prog-h-pred-vec? x) true (if (prog-h-pred-seq? x) true (if (rt-map? x) (if (prog-h-host-unseqab	none: seqable?: served by the arm
+pred-vec?	src/vs/core.vs:6587	(if (prog-h-pred-vec? x)	none: ifn?: served by the arm; the call path arms separately (leg_ifnp, -c2-get3 tag-26 arm)
+pred-vec?	src/vs/core.vs:7708	(if (prog-h-pred-vec? x)	none: served: (empty tuple) answers [] as (empty [1 2]) does
+pred-vec?	src/vs/core.vs:9167	(if (prog-h-pred-vec? m)	none: served: reduce-kv walks (seq m) by index; (seq tuple) is pseq's kind-4 walk
+pred-vec?	src/vs/core.vs:9494	(if (prog-h-pred-vec? m)	none: served: find reads rt-seqkind 4 and rt-seqat; (find tuple 1) is [1 field]
+pred-vec?	src/vs/core.vs:10109	(if (prog-h-pred-vec? x)	promote: (prog--vec--1 x) copies a kind-4 source into a fresh vector (core.vs:9328 loop); the meta goes on that vector
+pred-vec?	src/vs/core.vs:10980	(if (prog-h-pred-vec? x) (rt-win-fresh? (rt-seqat x 1 1) q0 q1 q2) true))	tuple arm: x a 2-tuple conj'd onto a map: read (rt-seqat x (rt-seqkind x) 1), not literal kind 1 (a struct read as a VEC)
+pred-vec?	src/vs/core.vs:11288	o (if (prog-h-pred-vec? o0) o0 (rt-vec0))]	none: watch-order is the runtime's own vector, never a tuple
+pred-vec?	src/vs/core.vs:11307	(if (prog-h-pred-vec? o0) (prog-h-state-order-del o0 key1) (rt-vec0))))	none: same
+pred-vec?	src/vs/core.vs:13239	(prog-h-pred-vec? x) "vector"	none: served: a tuple dispatches as "vector"; rt-map? is false for it and no struct test precedes
+pred-vec?	src/vs/core.vs:13607	(if (prog-h-pred-vec? x) true (prog-h-pred-seq? x))))	none: served: the printer treats a tuple as a collection
+pred-vec?	src/vs/core.vs:13648	(if (prog-h-pred-vec? x)	none: served: prints [..] over (prog--seq x), the kind-4 walk
+pred-vec?	src/vs/core.vs:13782	(if (prog-h-pred-vec? c)	promote: (prog-h-cat (rt-accnew) c): pcat copies the fields into a builder = the transient vector
+pred-vec?	src/vs/core.vs:13994	(if (prog-h-pred-vec? c)	promote: nth reads the fields; prog--assoc--3 on the tuple promotes at the first replacement (passoc)
+pred-vec?	src/vs/core.vs:14056	(if (if (prog-h-pred-vec? c) true (if (prog-h-pred-seq? c) true (if (rt-map? c) (if (rt-set? c) (if 	none: served: hof-cat copies the fields; the shuffle is over the builder
+pred-vec?	src/vs/core.vs:14185	(if (if (prog-h-pred-vec? parent) (prog-h-pred-vec? child) false)	none: served: count and nth over the fields (nth's arm, core.vs:6263)
+pred-vec?	src/vs/core.vs:15762	(prog-h-pred-vec? x) "clojure.lang.PersistentVector"	none: served: "clojure.lang.PersistentVector" is answered before the prog-h-struct? arm two lines down
+pred-vec?	src/vs/core.vs:17672	(if (prog-h-pred-vec? b)	none: b is a destructuring binding form (syntax), never a runtime tuple
+pred-vec?	src/vs/core.vs:17986	(if (prog-h-pred-vec? x)	none: served: pprint prints [..] over (prog--seq x)
+pred-uvec?	src/vs/core.vs:238	(declare prog-h-pr-object0 prog-h-pr-reader-obj prog-h-pred-uvec? prog-h-print-text? prog-h-promise-	none: a declare line
+pred-uvec?	src/vs/core.vs:6545	(defn prog--vector?--1 [x] (prog-h-pred-uvec? x))	none: vector?: served by the pred-vec? arm
+pred-uvec?	src/vs/core.vs:6548	(defn prog-h-pred-uvec? [x] (if (prog-h-pred-vec? x) (= 0 (rt-arr-kind x)) false))	none: the def: served by pred-vec?; rt-arr-kind is 0 for a tuple (acc_is false)
+pred-uvec?	src/vs/core.vs:6555	(if (prog-h-pred-uvec? x) true (if (prog-h-pred-seq? x) true (prog-h-coll-map? x))))	none: coll?: served
+pred-uvec?	src/vs/core.vs:6559	(defn prog--indexed?--1 [x] (prog-h-pred-uvec? x))	none: indexed?: served
+pred-uvec?	src/vs/core.vs:6560	(defn prog--reversible?--1 [x] (if (prog-h-pred-uvec? x) true (if (rt-map? x) (rt-sorted? x) false))	none: reversible?: served; rseq itself needs the rt-vec? arm at core.vs:7789
+pred-uvec?	src/vs/core.vs:6562	(if (prog-h-pred-uvec? x) true (if (rt-map? x) (if (rt-set? x) false (prog-h-coll-map? x)) false)))	none: associative?: served
+pred-uvec?	src/vs/core.vs:17414	(defn rt-indexed? [x] (prog-h-pred-uvec? x))	tuple arm: F1 arm-2 door, NEW since PLAN (Unit 1): true only with count's (cnt :8862) and nth's (:6263) tuple arms, else arm 2 walls
+type-byte18/26	src/vs/core.vs:276	(declare rt-kstat-slot rt-kstat-tally rt-kstat-unit-reclaimed rt-kstat-unit-scan-visits rt-ktag rt-k	none: a declare line
+type-byte18/26	src/vs/core.vs:306	(declare rt-vcount rt-vec-in? rt-vec0 rt-vec? rt-vecform? rt-vfn)	none: a declare line
+type-byte18/26	src/vs/core.vs:735	(if (= (type-byte x) 18)	tuple arm: as-host-array: pass a tuple through as a VEC is passed (its readers vs-count/-c2-nth2 arm); today wrapped in a cons cell
+type-byte18/26	src/vs/core.vs:1734	(if (= (type-byte v) 18)	tuple arm: (conj {} 2-tuple) is an entry: read fields 0/1 by -c2-nth3 as for a VEC; today conj-fallback
+type-byte18/26	src/vs/core.vs:1753	(if (= (type-byte v) 18)	tuple arm: same for the HAMT conj helper
+type-byte18/26	src/vs/core.vs:4286	;; A kernel VEC (type-byte 18) is read first, whole, by `vector-nth2` (ground.json -> program-runtim	none: a comment line; the code sites are -c2-get3's tb arms (4278/4280, family tb-local) and -c2-nth2 (4290)
+type-byte18/26	src/vs/core.vs:4290	(if (= (type-byte coll) 18)	tuple arm: -c2-nth2: nth by field index, boxed (PLAN §2.B.3 generic nth); today coll-nth-total refuses tag 26 (:5456)
+type-byte18/26	src/vs/core.vs:5046	(let [vals2 (if (and (= (type-byte vals) 18) (not (= tb 18)))	promote: vals is runtime-built; the RECEIVER (tb 26 tuple) promotes to a vector before conj-slab-arm, whose accconj traps on a non-VEC
+type-byte18/26	src/vs/core.vs:5396	(if (= (type-byte m) 18)	tuple arm: a 2-tuple conj'd onto a map is an entry (count-2 check, fields 0/1); today "Don't know how to conj"
+type-byte18/26	src/vs/core.vs:6239	(if (if (if (rt-kvec? c) true (rt-vecform? c)) (if (rt-num? n) (> n 2147483647) false) false)	none: only gates the >2^31 indexed drop; a tuple takes the lazy arm, which walks it by seq
+type-byte18/26	src/vs/core.vs:6263	(if (if (= (type-byte c) 18) (rt-int32? i) false)	tuple arm: (nth tuple i): field i boxed; add the tuple test beside the VEC fast path or before prog-h-nth-method
+type-byte18/26	src/vs/core.vs:6275	(if (= (type-byte c) 18)	tuple arm: same site's generic chain: a tuple must be read before prog-h-nth-method / coll-nth-checked (tag 26 refused)
+type-byte18/26	src/vs/core.vs:6286	(if (if (= (type-byte c) 18) (rt-int32? i) false)   ;; a kernel VEC at an INT32 index first (as prog	none: nth-3: served past the VEC fast path by (rt-seqkind c) 4 -> rt-seqat with the not-found bound check (:6301-6318)
+type-byte18/26	src/vs/core.vs:6533	(if (rt-kvec? x)	none: stays the kernel-VEC test; the tuple test is the third arm of this defn (:6532)
+type-byte18/26	src/vs/core.vs:6535	(if (rt-vecform? x)	none: stays the FORM test; same
+type-byte18/26	src/vs/core.vs:17194	(defn prog-h-struct? [x] (= (type-byte x) 26))	tuple arm: prog-h-struct? must answer false for a tuple ((= tb 26) and not tuple) so no struct hook (get by name, print, nth-unsupported) sees one
+raw+256==18	src/vs/kernel/wasm/program_runtime.vs:5153	(wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ x 256)) 18)	none: flen: the compiler's length over FORMs and its own VECs; count never routes a tag-26 block here (cnt :8862 refuses first)
+raw+256==18	src/vs/kernel/wasm/program_runtime.vs:8545	(wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ v 256)) 18)	none: seq_count: FORM/VEC domain of the compiler's seq rows; nothing routes a tuple here
+raw+256==18	src/vs/kernel/wasm/program_runtime.vs:8831	(wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ x 256)) 18)	none: len_any: reached by cnt only after its own tag-26 refusal (:8862), so the tuple arm sits there, not here
+raw+256==18	src/vs/kernel/wasm/program_runtime.vs:17223	(wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ v 256)) 18) (wasm/unreachable))	promote: accconj traps on tag != 18: (conj tuple x) must promote the receiver to a vector before this (the core conj dispatch)
+k7tb0==26	src/vs/kernel/wasm/program_runtime.vs:8770	(wasm/if (wasm/= (k7tb0 x) 26)	none: a refusal message's type name; unreachable for a tuple once count and nth arm first
+k7tb0==26	src/vs/kernel/wasm/program_runtime.vs:8862	(wasm/when (wasm/= (k7tb0 x) 26) (pthrow_nocount_t x))	tuple arm: cnt, the program's count: a tuple answers its arity before the struct refusal "count not supported on this type"
+key/compare	src/vs/kernel/wasm/program_runtime.vs:9924	(wasm/when (k7_collrootp x)	promote: k7tokey: a tuple is no collection root, falls to ident_key (keys by identity, apart from the equal vector); key the promoted vector
+key/compare	src/vs/kernel/wasm/program_runtime.vs:19330	(wasm/set! n (kernel/vec_count a))	tuple arm: pcompare's vector arm reads vec_count/fnthr (VEC-only); once cmp_class ranks a tuple 6, read by seqn/seqat
+tb-local	src/vs/core.vs:429	(if (= tb 18) (vector-count coll)      ;; 0x12 T_VEC	tuple arm: vs-count (8 internal callers): add a tb-26 tuple arm answering the arity; today falls to coll-count-rest, which walls
+tb-local	src/vs/core.vs:431	(if (= tb 19) (list-count coll) ;; 0x13 T_LIST	none: the list arm
+tb-local	src/vs/core.vs:547	(if (= tb 18) (vector-has-index-arm coll k)	none: vs-contains?: 1 internal caller; (contains? tuple i) goes prog--contains?--2, served by kind 4 (:6521)
+tb-local	src/vs/core.vs:1783	(if (= tb 18) (vector-peek-arm coll)	none: vs-peek: dead VSv1 row (0 callers at HEAD); U2.1's vs-* deletion
+tb-local	src/vs/core.vs:1784	(if (= tb 19) (list-peek-arm coll)	none: vs-peek: dead VSv1 row (0 callers)
+tb-local	src/vs/core.vs:1792	(if (= tb 18) (vector-pop-arm coll)	none: vs-pop: dead VSv1 row (0 callers)
+tb-local	src/vs/core.vs:1793	(if (= tb 19) (list-pop-arm coll)	none: vs-pop: dead VSv1 row (0 callers)
+tb-local	src/vs/core.vs:1890	(= tb 18)))	none: subvec-3: 2 internal callers; a program's subvec is prog-h-coll-subvec (:9782, family rt-vec?)
+tb-local	src/vs/core.vs:1920	(if (= tb 18)	none: vs-first: the VEC arm
+tb-local	src/vs/core.vs:1922	(if (= tb 19)	none: vs-first: the list arm
+tb-local	src/vs/core.vs:1936	(if (= tb 26)	tuple arm: vs-first's tag-26 arm (35 callers; prog--first's fallback lands here): a tuple's first is field 0 boxed, before line-range?
+tb-local	src/vs/core.vs:1976	(if (= tb 18)	none: vs-seq (37 internal callers): the VEC arm; a program's seq is prog--seq, served by kind 4
+tb-local	src/vs/core.vs:2008	(if (= tb 19)	none: vs-seq: the list arm
+tb-local	src/vs/core.vs:2186	(if (or (= tb 18) (= tb 19) (= tb 22) (= tb 237) (= tb 238))	none: finite-rep?: 2 internal callers of the VSv1 take/drop rows (vs-take/vs-drop have 0 callers)
+tb-local	src/vs/core.vs:2201	(if (or (= tb 19) (= tb 22) (= tb 237) (= tb 238))	none: finite-nonvec-coll?: same
+tb-local	src/vs/core.vs:2697	(if (= tb 18)	none: vs-take: dead VSv1 row (0 callers)
+tb-local	src/vs/core.vs:2732	(if (= tb 18)	none: vs-drop: dead VSv1 row (0 callers)
+tb-local	src/vs/core.vs:3564	(if (= tb 18)	none: print-seq-items: 1 internal caller inside the VSv1 printer; a program's pr-str is prog-h-cpr (served)
+tb-local	src/vs/core.vs:3572	(if (= tb 19)	none: same, the list arm
+tb-local	src/vs/core.vs:3602	(if (= tb 18)                              ; T_VEC	none: vs-pr-str (48 callers): the VEC arm
+tb-local	src/vs/core.vs:3626	(if (= tb 19)                      ; T_LIST	none: vs-pr-str: the list arm
+tb-local	src/vs/core.vs:3632	(if (= tb 26)                 ; a fixed-layout deftype instance prints as the map instance does (L11	tuple arm: vs-pr-str's tag-26 arm: a tuple prints [..] (the VEC arm's loop over its fields) before the struct printer
+tb-local	src/vs/core.vs:3719	[tb] (if (= tb 18) true (= tb 19)))	none: sequential-type?: 1 internal caller (the VSv1 printer)
+tb-local	src/vs/core.vs:3725	(if (= tb 18) true	none: known-collection-type?: 1 internal caller (the VSv1 printer)
+tb-local	src/vs/core.vs:3726	(if (= tb 19) true	none: same, the list arm
+tb-local	src/vs/core.vs:3787	(if (= tb 18) (vector-count x) (list-count x)))	none: seq-count: 2 internal callers in the VSv1 seq rows
+tb-local	src/vs/core.vs:3789	(if (= tb 18) (vector-nth-arm x i) (aget arr i)))	none: seq-nth: 1 internal caller in the VSv1 seq rows
+tb-local	src/vs/core.vs:4278	(if (= tb 18) (vector-get-arm coll k not-found)	none: -c2-get3: the VEC arm (vector-get-arm); a tuple's get is the tb-26 arm below
+tb-local	src/vs/core.vs:4280	(if (= tb 26) (struct-get-arm coll k not-found)	tuple arm: -c2-get3 tag-26 arm: (get tuple i) and (tuple i) are an index get, before struct-get-arm (by field name -> not-found)
+tb-local	src/vs/core.vs:4302	(if (= tb 18)	tuple arm: -c2-nth3's chain: a tuple reads field idx boxed with not-found; today coll-nth-total refuses tag 26
+tb-local	src/vs/core.vs:4304	(if (= tb 19)	none: -c2-nth3: the list arm
+tb-local	src/vs/core.vs:5214	(if (= tb 18) true (if (= tb 238) true (= tb 19)))))	none: coll-count-rest, the count fallback that walls on tag 26: unreachable for a tuple once vs-count (:429) arms
+tb-local	src/vs/core.vs:5456	(if (if (= tb 18) true (= tb 19))	none: coll-nth-total: unreachable for a tuple once -c2-nth2/-c2-nth3 arm first; else it refuses tag 26
+tb-local	src/vs/core.vs:5486	(if (if (= tb 18) true (= tb 19))	none: coll-nth-checked: same
+tb-local	src/vs/core.vs:17146	(if (= tb 26) (struct-get-arm inst k (rt-nil)) (rt-nil))))))	none: (.-f tuple): a tuple has no named field; struct-get-arm answers nil as for any unknown field
+type-26-arm	src/vs/core.vs:12810	(if (prog-h-struct? x)   ;; a fixed-layout deftype instance (L11 C12)	tuple arm: prog-h-str1: (str tuple) prints [..]: test the tuple before the struct print hook, else rt-str1 of a struct
+type-26-arm	src/vs/core.vs:14426	(if (rt-char? c) true (if (-atom? c) true (if (-volatile? c) true (prog-h-struct? c))))))))))	tuple arm: prog-h-nth-unsupported?: a tuple is nth-able; exclude it (or arm nth before this is asked)
+type-26-arm	src/vs/core.vs:14435	(if (if (rt-map? c) (< 0 (rt-typed-kind c)) (prog-h-struct? c))	none: prog-h-nth-method: asks the deftype nth registry; a tuple is excluded upstream by nth's arm, nil anyway
+type-26-arm	src/vs/core.vs:15764	(prog-h-struct? x) (prog-h-typed-cname x)   ;; a fixed-layout deftype instance: its type's class, as	none: prog-h-class-name: the pred-vec? line above answers PersistentVector first
+type-26-arm	src/vs/core.vs:17196	(defn prog-h-fieldable? [x] (if (rt-map? x) true (prog-h-struct? x)))	none: prog-h-fieldable?: (.-f tuple) has no named field; nil as today; not a vector operation
+type-26-arm	src/vs/core.vs:17313	(if (prog-h-struct? x)	none: line-range?: the hook compares the shape id; a tuple's shape is never LineRange's -> false
+type-26-arm	src/vs/core.vs:19007	(if (prog-h-struct? x) (prog-h-struct-call " vs-struct-type" x) (rt-nil))))   ;; a fixed-layout inst	none: protocol key: a tuple's shape is never noted in " vs-struct-types" (nothing through prog-h-type-note!) -> nil -> proto-key "vector"
+rt-vec?	src/vs/core.vs:7415	(if (rt-vec? c)	none: pmap-count: a tuple takes the seq walk (prog--seq, kind 4); the rt-vcount fast path is VEC-only
+rt-vec?	src/vs/core.vs:7789	(if (if (rt-vec? c) true (rt-sorted? c))	tuple arm: (rseq tuple): admit the tuple (prog-h-reversed walks by rt-seqkind); today ClassCastException
+rt-vec?	src/vs/core.vs:8442	(if (if (rt-vec? c) (if (= k j) (< 0 k) false) false)	none: partition-all: a tuple takes prog-h-lzpartition (generic); the lzpartvec fast path is VEC-only
+rt-vec?	src/vs/core.vs:9323	(if (rt-vec? c)	promote: (vec tuple): the else arm copies kind 4 by rt-seqat into a fresh vector (:9328-9335), the promotion itself
+rt-vec?	src/vs/core.vs:9546	(if (rt-vec? b)	tuple arm: a 2-tuple b is a pair: read (rt-seqat b 4 0/1); today "Don't know how to create ISeq from"
+rt-vec?	src/vs/core.vs:9782	(if (rt-vec? v)	promote: (subvec tuple a b): promote to a vector then rt-vslice; today ClassCastException
+rt-seqkind	src/vs/core.vs:3478	(let [k (rt-seqkind o)] (if (= k 0) "" (rt-str-all o k (rt-seqn o k)))))	none: o is the row's own builder
+rt-seqkind	src/vs/core.vs:5985	k (if (rt-nil? it) 0 (rt-seqkind it))]	none: prog--seq: served by kind 4 (typed_kind is 0 for a struct: meta_off 0), prog-h-seq-plain walks it
+rt-seqkind	src/vs/core.vs:6006	k (rt-seqkind it)]	tuple arm: prog--first: no seqkind path for a non-map; a tuple falls to vs-first's tag-26 arm (:1936) -- arm there, or test kind 4 here
+rt-seqkind	src/vs/core.vs:6030	(let [k (rt-seqkind c)]	none: prog--rest: served, kind 4 -> rt-seq-from c 4 1 (seq_from_raw over seqn/seqat)
+rt-seqkind	src/vs/core.vs:6043	(let [k (rt-seqkind c)]	none: prog--next: served likewise
+rt-seqkind	src/vs/core.vs:6054	k (rt-seqkind it)	none: prog-h-cat: served, pushes seqat fields
+rt-seqkind	src/vs/core.vs:6070	(let [k (rt-seqkind c)]	none: prog--cons: served, kind 4 -> rt-seq-from-raw c 4 0, a list of the fields with x consed
+rt-seqkind	src/vs/core.vs:6081	(if (if (rt-lazy? s) true (not (= (rt-seqkind s) 0)))	none: inside the kind-0 branch (s is a seq), never a tuple
+rt-seqkind	src/vs/core.vs:6087	(if (= (rt-seqkind r0) 2)	none: r0 is seq_from_raw's own list or vector
+rt-seqkind	src/vs/core.vs:6105	(if (if (rt-seqview? c0) (not (= (rt-seqkind c) 2)) false)	none: c0 is a seq view or lazy; a tuple is no seq view
+rt-seqkind	src/vs/core.vs:6125	(if (= (rt-seqkind x) 1)	tuple arm: (conj map 2-tuple): the kind-1 pair test must admit kind 4 (rt-seqn/rt-seqat with the kind)
+rt-seqkind	src/vs/core.vs:6190	k (rt-seqkind it)	none: takedrop-finite: served
+rt-seqkind	src/vs/core.vs:6301	(let [k (rt-seqkind c)]	none: nth-3: served (:6301-6318)
+rt-seqkind	src/vs/core.vs:6323	k (rt-seqkind it)	none: last: served
+rt-seqkind	src/vs/core.vs:6330	k (rt-seqkind it)	none: butlast: served
+rt-seqkind	src/vs/core.vs:6349	(let [k (rt-seqkind it)] (if (= k 0) 0 (rt-seqn it k))))	none: seq-count: served, kind 4's arity
+rt-seqkind	src/vs/core.vs:6439	(let [k (rt-seqkind x)]	none: empty?: served
+rt-seqkind	src/vs/core.vs:6458	(let [k (rt-seqkind c)]	tuple arm: (peek tuple) is the last field: the (= k 1) last-vs-first choice must treat kind 4 as a vector, else answers field 0
+rt-seqkind	src/vs/core.vs:6469	(let [k (rt-seqkind c)]	promote: (pop tuple): kind 4 takes the vector branch over a promoted copy; it must not take the list arm
+rt-seqkind	src/vs/core.vs:6521	(let [sk (rt-seqkind c)]	none: contains?: served, index in range by rt-seqn
+rt-seqkind	src/vs/core.vs:7125	(defn prog-h-lzchunked? [c] (let [k (rt-seqkind c)] (if (= k 1) true (= k 3))))	tuple arm: lzchunked?: admit kind 4 beside 1 and 3 so map/filter read a tuple in chunks (rt-hof-at serves kind 4); the per-step path answers correctly without it
+rt-seqkind	src/vs/core.vs:7132	(if (< 0 (rt-seqkind s))	none: lzitems: served, (< 0 4) -> rt-items hands the tuple through
+rt-seqkind	src/vs/core.vs:7777	k (rt-seqkind it)	none: reversed: served
+rt-seqkind	src/vs/core.vs:8566	(rt-str-all o (rt-seqkind o) n)	none: o is the row's own builder
+rt-seqkind	src/vs/core.vs:8744	(let [b (rt-bytes-all it (rt-seqkind it) n)]	none: (apply bytes tuple): served, pbytes_all reads by seqat with the kind
+rt-seqkind	src/vs/core.vs:9328	k (rt-seqkind it)]	promote: prog--vec--1: the k != 3 loop copies kind 4 into a fresh vector by rt-seqat (the promotion)
+rt-seqkind	src/vs/core.vs:9463	k (rt-seqkind it)	none: cycle: served
+rt-seqkind	src/vs/core.vs:9497	kk (rt-seqkind m)]	none: find: served
+rt-seqkind	src/vs/core.vs:9517	(if (if (rt-str? b) true (not (= (rt-seqkind b) 0)))	none: error-message choice for a non-map b only
+rt-seqkind	src/vs/core.vs:9685	(let [kk (rt-seqkind ks)	promote: pathn encodes kind 2 as a negative count and everything else as kind 1 (pathk :9688): a tuple key path promotes first
+rt-seqkind	src/vs/core.vs:9723	kk (rt-seqkind ks)	none: get-in path: served, kk used directly
+rt-seqkind	src/vs/core.vs:9764	kk (rt-seqkind ks)	none: select-keys: served
+rt-seqkind	src/vs/core.vs:11465	(let [k (rt-seqkind args)	none: args is the runtime's packed arg builder
+rt-seqkind	src/vs/core.vs:11930	(rt-vfn (fn [self args] (prog-h-promise-deliver c self (rt-seqat args (rt-seqkind args) 0))) -1)))	none: args is the vfn's packed args
+rt-seqkind	src/vs/core.vs:13821	(if (= (rt-seqkind x) 1)	tuple arm: (conj! tmap 2-tuple): admit kind 4 beside the kind-1 pair test
+rt-seqkind	src/vs/core.vs:13831	(if (if (= (rt-seqkind e) 1) (= (rt-seqn e 1) 2) false)	tuple arm: a 2-tuple element is a Map$Entry: admit kind 4
+rt-seqkind	src/vs/core.vs:14567	(if (if (= (rt-seqkind e) 1) (= (rt-seqn e 1) 2) false)	tuple arm: same for the persistent map conj walk
+rt-seqkind	src/vs/core.vs:15746	(rt-klist? x) (if (= (rt-seqn x (rt-seqkind x)) 0) "clojure.lang.PersistentList$EmptyList" "clojure.	none: the rt-klist? arm of class-name
+rt-seqkind	src/vs/core.vs:15868	(let [k (rt-seqkind o)] (if (= k 0) "" (rt-str-all o k (rt-seqn o k)))))	none: o is the row's own builder
+rt-seqkind	src/vs/core.vs:16230	(let [kk (rt-seqkind o)	none: walk: o is its own builder; a tuple form is rebuilt as (into (empty form) ..) = a vector, as Clojure's walk does
+rt-seqkind	src/vs/core.vs:16452	tn (rt-seqn tv (rt-seqkind tv))]	none: the edn reader's own builder
+rt-seqkind	src/vs/core.vs:16489	(let [kk (rt-seqkind o)	none: the edn reader's own builder
+rt-seqkind	src/vs/core.vs:16508	:else (let [kk (rt-seqkind o)	none: the edn reader's own builder
+rt-seqkind	src/vs/core.vs:16563	kk (rt-seqkind o)	none: the edn reader's own builder
+rt-seqkind	src/vs/core.vs:16795	(if (< 0 (rt-seqkind x))	none: ws-collection?: served
+# ---- counts per family at HEAD e202678a3 (tuple arm / promote / none) ----
+# seqkind 35 (19 tuple arm / 2 promote / 14 none)
+# kvecp 8 (2 tuple arm / 0 promote / 6 none)
+# k7_tag18 8 (2 tuple arm / 1 promote / 5 none)
+# arm 7 (7 tuple arm / 0 promote / 0 none)
+# _seq_root_kind 7 (1 tuple arm / 0 promote / 6 none)
+# pred-vec? 23 (2 tuple arm / 3 promote / 18 none)
+# pred-uvec? 8 (1 tuple arm / 0 promote / 7 none)
+# type-byte18/26 16 (8 tuple arm / 1 promote / 7 none)
+# raw+256==18 4 (0 tuple arm / 1 promote / 3 none)
+# k7tb0==26 2 (1 tuple arm / 0 promote / 1 none)
+# key/compare 2 (1 tuple arm / 1 promote / 0 none)
+# tb-local 35 (5 tuple arm / 0 promote / 30 none)
+# type-26-arm 7 (2 tuple arm / 0 promote / 5 none)
+# rt-vec? 6 (2 tuple arm / 2 promote / 2 none)
+# rt-seqkind 45 (7 tuple arm / 3 promote / 35 none)
+# TOTAL 213 (60 tuple arm / 14 promote / 139 none)
+# ---- PLAN.md:705-725 (grep at 70adb1a5dd) against this re-grep at HEAD e202678a3 ----
+# program_runtime.vs, eve.vs, attest.vs, vec.vs, hamt.vs, sstruct.vs, tally.vs, closures.vs: unchanged since 70adb1a5dd (git diff --stat: only core.vs, +270/-26), so every kernel line of PLAN is current.
+# seqkind 35 = 35 (same lines) · kvecp 8 = 8 · k7_tag18 8 = 8 · arms 5 = 5 named (+2 here: seqn :23343 and seqat :23346, which PLAN §2.B names as the kind-4 readers but its arm list omits).
+# _seq_root_kind: PLAN gives no count; HEAD has the def + 4 eve.vs callers (_att_differ :4567/:4570, eve_seal_eq :4596/:4600) + attest.vs :61/:87 = 7 lines.
+# pred-vec? 23 = 23 (core.vs lines shifted +6..+244 by Unit 1's landing: 6526->6532 .. 17742->17986).
+# pred-uvec? 7 -> 8: DRIFT +1, rt-indexed? core.vs:17414 (F1's arm-2 door, added in the Unit 1 hunk @@ -17168 +17260,158); PLAN's 7 map to 238, 6545, 6548, 6555, 6559, 6560, 6562.
+# type-byte18/26 16 = 16 (shifted; 276/306 are declares and 4286 a comment in both lists, as PLAN counted them).
+# DRIFT, families PLAN's greps could not see (listed above as rows): raw+256==18 4 · k7tb0==26 2 (cnt :8862 is the program's count, refusing a tag-26 block) · key/compare 2 (k7tokey :9924 keys a tuple by identity; pcompare :19330 reads VEC-only) · tb-local 35 (core.vs (= tb 18)/(= tb 26) on a type-byte local; 6 of them dead VSv1 rows with 0 callers (vs-peek, vs-pop, vs-take, vs-drop)) · type-26-arm 7 (callers of prog-h-struct?) · rt-vec? 6 · rt-seqkind 45 (every consumer of the kind export sees kind 4; 10 of them need an arm or a promote).
+# Dispositions: "tuple arm" = the site needs a native kind-4 / tag-26 arm; "promote" = copy to a kernel vector first; "none" = the site cannot see a tuple, or is served once seqkind 4 + seqn/seqat + prog-h-pred-vec? land.
+# Written 2026-11-06 (ET) by c-speed U2.0 PRODUCT 7a; every line read at HEAD e202678a3; the form column is the line's own text.

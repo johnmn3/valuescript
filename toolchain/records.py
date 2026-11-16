@@ -186,7 +186,12 @@ def calls_to(module, names):
 # be priced by family). A C3 change to a family re-emits exactly the records tagged with it (`family`).
 # Provenance lines say how a record was produced, not what it links: `record_digest` — the digest a `built/` stamp
 # and a seal name — leaves them out, so adding or changing one moves no dependent's stamp.
-LAYOUT_VALUE = (0, 4, 16, 24, 28)
+# 8 and 12 (c-speed Unit 1, 2026-11-06): the LONG box's two class words, which F3f's long door compares before it reads
+# the i64 payload at 24 (jit_wasm.vs w5-emit-lng-of: @8 = 843141205, @12 = 543649388; vs.wasm.backend's twin) — words of
+# the value representation's header, so the value family. MEASURED: the first universe re-mint on the Unit 1 pair
+# b0bb278c7f0c6ec0 read vs.core/prog--rand-nth--1 `layout value other=8,12` (stale 1 · unpriced 1) and refused the tree
+# (vs/bench/runs-2026-11-06/u1/relink/mint-universe.log).
+LAYOUT_VALUE = (0, 4, 8, 12, 16, 24, 28)
 LAYOUT_COLLECTION = (256, 325, 32)
 PROVENANCE = ('layout ', 'minter ')
 

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-rung-length
+source src/vs/jit_wasm.vs
+span sha256:b16f68b5b7a6ac4e8352003954920d7bcf5755c4d5219df900e67d032bbc85a9 331
+module fn fn.wasm sha256:f1a8e7d9bd09517452076cd3b88743e47e1c4a2247fcb223b91cab120e40a163 915 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.jit-wasm/-wcoff"
+leaf fn 2 "vs.jit-wasm/emit-gap"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/w6-mt-host"
+leaf fn 6 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 7 "vs.jit-wasm/wu-fi-d1"
+leaf fn 8 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 9 "vs.jit.wasm-builder/local-set"
+leaf fn 10 "vs.jit-wasm/w5-emit-lng-of"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-mmap-scratch
+layout value
+minter 6dfaae213161917faaab6382969c11bce09b663fb3d5448845aebfee5944530e cutoff=b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

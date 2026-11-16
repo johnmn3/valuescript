@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/f1-premark-redefs!
+source src/vs/analyzer.vs
+span sha256:a5041887bf5c97b9981b633ad4fd1993a8db9b64a5a8ec9cb79ab8c6bf864015 1448
+module fn fn.wasm sha256:e8f6e0ae012d5c99993aad38cd38dbcc4d2b52a89aa4ce948c507a966c08ef1a 4254 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 ""
+leaf fn 3 "quote"
+leaf fn 4 "values-equal"
+leaf fn 5 "comment"
+leaf fn 6 "clojure.core"
+leaf fn 7 "syntax-quote"
+leaf fn 8 "with-redefs"
+leaf fn 9 "var"
+leaf fn 10 "vs.analyzer/reader-symbol"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "vs.analyzer/mark-redef-vars!"
+leaf fn 14 "with-redefs-fn"
+leaf fn 15 "vs.analyzer/f1-premark-redefs!"
+leaf fn 16 "vs.analyzer/form-set?"
+inline vs.analyzer/agg-quoted-head?
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

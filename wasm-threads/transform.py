@@ -127,7 +127,11 @@ HOOK_CALLERS = {
     # each caller below calls its hook in its OWN body (inlined_hooks() reads the caller's wasm body, and a (fn ...) inside the
     # caller is a lifted clo-* function, not that body): a hook called only from a lambda must not be named here (L06 round 3, B1)
     'vs.core/prog-h-future-spawn': ['vs.core/prog-h-par-dispatch', 'vs.core/prog-h-lzpmap-fill'],   # the =>> pipeline and pmap's window (L06 M1)
-    'vs.core/prog-h-future-join': ['vs.core/prog-h-par-dispatch'],
+    # prog-h-future-join: NO caller named (c-speed U2.1 PD, 2026-11-07): prog-h-par-dispatch joins every future of a batch
+    # before rethrowing the first exception, each join inside a try, and core.vs's try lowers its body into lifted clo-*
+    # functions — the join is called only from those (MEASURED on pair 61a516ab: callers of the hook are clo-eb4996dc… and
+    # clo-c8d0c4ec…), so by the rule above par-dispatch may not be named; the rewire by name still reaches the hook
+    'vs.core/prog-h-future-join': [],
     'vs.core/prog-h-worker?': ['vs.core/prog--thread-pmap-chunks--2', 'vs.core/prog--thread-pmap--2'],
     # rewired by name (below) though not a PRIM_HOOK: the pool size the engine's slices, pmap's lookahead window and
     # thread-warm-pool! read -- listed so check-mesh-hooks and the harness par-hooks check see it inlined (L06, N4)
@@ -260,10 +264,77 @@ def is_stub(wat, fidx, spans=None):
     return code_lines(b) in (['unreachable)'], ['unreachable', ')'])
 
 
-def image_globals(wat, spans):
+def _uleb(data, i):
+    r = s = 0
+    while True:
+        b = data[i]
+        i += 1
+        r |= (b & 0x7F) << s
+        s += 7
+        if not b & 0x80:
+            return r, i
+
+
+def global_names_from_wasm(path):
+    """{global index: name} from the module's name section (the global-names subsection, id 7) — the kernel's
+    name channel (filewindow-2 B7: indices resolved from the kernel's name section or the link map; the .names
+    sidecar carries function names only, by design, L05). {} when the module carries no name section."""
+    try:
+        with open(path, 'rb') as f:
+            data = f.read()
+    except OSError:
+        return {}
+    if data[:4] != b'\0asm':
+        return {}
+    i = 8
+    while i < len(data):
+        sid = data[i]
+        i += 1
+        size, i = _uleb(data, i)
+        body, nxt = data[i:i + size], i + size
+        if sid == 0:
+            nlen, j = _uleb(body, 0)
+            if body[j:j + nlen] == b'name':
+                k = j + nlen
+                while k < len(body):
+                    sub = body[k]
+                    k += 1
+                    sz, k = _uleb(body, k)
+                    if sub == 7:  # global names: a name map (index, name)*
+                        out, cnt, p = {}, *_uleb(body, k)
+                        for _ in range(cnt):
+                            idx, p = _uleb(body, p)
+                            ln, p = _uleb(body, p)
+                            out[idx] = body[p:p + ln].decode('utf-8', 'replace')
+                            p += ln
+                        return out
+                    k += sz
+        i = nxt
+    return {}
+
+
+def global_names_from_wat(wat):
+    """{global index: name} from names carried on the WAT's global declarations, in either order
+    (`(global $name ...)` or `(global (;i;) $name ...)`); an unnamed declaration takes its ordinal index."""
+    out = {}
+    for ordinal, m in enumerate(re.finditer(
+            r'^  \(global (?:\(;(\d+);\) )?(\$[^\s()]+)?', wat, re.M)):
+        idx = int(m.group(1)) if m.group(1) is not None else ordinal
+        if m.group(2):
+            out[idx] = m.group(2)[1:]
+    return out
+
+
+def image_globals(wat, spans, names=None):
     """The relocated-leaf globals: mutable i32 globals whose every `global.set` is inside `_start`. Returns
-    (sorted list of global indices, start func index, mixed). A mutable global `_start` sets AND another function sets
-    is per-thread state seeded by init, not an image member (reported in `mixed`)."""
+    (sorted list of global indices, start func index, mixed, excluded). A mutable global `_start` sets AND another function sets
+    is per-thread state seeded by init, not an image member (reported in `mixed`).
+
+    B7 (filewindow-2, BLOCKING): a `ThreadUnsafe_` global is per-instance state by definition and must never be
+    adopted from main's image — if a tier-2 inline ever puts its only set inside `_start`, index-only selection
+    would adopt it and every worker would share main's copy. Names come from `names` (the caller resolves them
+    from the module's name section) merged over any names the WAT itself carries; a `ThreadUnsafe_`-named global
+    that would enter the image is EXCLUDED instead and reported in `excluded`."""
     m = re.search(r'\(export "_start" \(func (\d+)\)\)', wat)
     if not m:
         print('FATAL: no _start export', file=sys.stderr)
@@ -274,9 +345,10 @@ def image_globals(wat, spans):
         for g in re.findall(r'global\.set (\d+)', wat[s:e]):
             sets.setdefault(int(g), set()).add(fi)
     types = {}
-    for mm in re.finditer(r'^  \(global \(;(\d+);\) (\(mut )?(\w+)\)?', wat, re.M):
+    for mm in re.finditer(r'^  \(global \(;(\d+);\) (?:\$[^\s()]+ )?(\(mut )?(\w+)\)?', wat, re.M):
         types[int(mm.group(1))] = (bool(mm.group(2)), mm.group(3))
-    img, mixed = [], []
+    names = {**global_names_from_wat(wat), **(names or {})}
+    img, mixed, excluded = [], [], []
     for g, fs in sets.items():
         if start not in fs:
             continue
@@ -289,8 +361,11 @@ def image_globals(wat, spans):
                   f'mutable i32 globals only; refusing a module whose workers would run with a wrong copy',
                   file=sys.stderr)
             sys.exit(2)
+        if names.get(g, '').startswith('ThreadUnsafe_'):
+            excluded.append(g)
+            continue
         img.append(g)
-    return sorted(img), start, sorted(mixed)
+    return sorted(img), start, sorted(mixed), sorted(excluded)
 
 
 def orig_nparams(wat, fidx):
@@ -1020,10 +1095,14 @@ def main():
         wat = f.read()
     spans = func_spans(wat)
 
-    img, start_idx, mixed = image_globals(wat, spans)
+    img, start_idx, mixed, excluded = image_globals(wat, spans, global_names_from_wasm(wasm_path))
     if mixed:
         print(f'note: {len(mixed)} global(s) set by _start AND by other functions are per-thread state, not image '
               f'members: {mixed[:12]}', file=sys.stderr)
+    if excluded:
+        print(f'B7: excluded {len(excluded)} ThreadUnsafe_ global(s) from the globals image (per-instance state, '
+              f'never adopted): {excluded[:12]}', file=sys.stderr)
+    assert not (set(excluded) & set(img)), 'B7: a ThreadUnsafe_ global entered the globals image'
     print(f'globals image: {len(img)} relocated-leaf globals (set only by _start, func {start_idx})', file=sys.stderr)
 
     tcb_base, bump_target, max_end, size = place_tcb(wasm_path, len(img))
@@ -1263,7 +1342,21 @@ def main():
 
     with open(wat_path, 'w') as f:
         f.write(wat)
-    subprocess.run(['wat2wasm', '--enable-threads', '--enable-exceptions', wat_path, '-o', out_path], check=True)
+    # wabt's wat2wasm (the pinned 1.0.39) first; when it is absent or aborts — the npm package's Emscripten build aborts
+    # on a whole program's WAT (`RuntimeError: Aborted()` at 15 MB, MEASURED 2026-11-06 on a 100,000-row pmap program;
+    # toolchain/dsl-backend-parity names the same limit past ~140 nested folded if/else) — the wasmtime package's own
+    # assembler (`wasmtime.wat2wasm`, the engine's `wat` crate: 0.2 s on that WAT) assembles it. The bytes may encode
+    # differently (LEB widths); the module is the same, and vs-mesh only instantiates it. Named on stderr when it runs.
+    try:
+        subprocess.run(['wat2wasm', '--enable-threads', '--enable-exceptions', wat_path, '-o', out_path], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:
+        import wasmtime
+        with open(wat_path, 'r') as f:
+            binary = wasmtime.wat2wasm(f.read())
+        with open(out_path, 'wb') as f:
+            f.write(binary)
+        print(f'transform: wabt wat2wasm unavailable or aborted ({type(e).__name__}); assembled by wasmtime.wat2wasm', file=sys.stderr)
     os.unlink(wat_path)
 
     sidecar = {'tcb_base': tcb_base,

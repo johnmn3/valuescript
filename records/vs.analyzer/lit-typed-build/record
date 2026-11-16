@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/lit-typed-build
+source src/vs/analyzer.vs
+span sha256:04ece65d90c8a591b02dabe87dcd171fa9393fd001f35dcdcac584acfa1ec707 1848
+module fn fn.wasm sha256:faa327594a5ccdaedb7cb2c476d7d53566eae22e666cc907b9a92a7b7f7cf613 1644 kind=1
+leaf fn 0 "["
+leaf fn 1 "str"
+leaf fn 2 "vs.analyzer/lit-hints-of"
+leaf fn 3 "vs.macros/-leg-layout"
+leaf fn 4 "js-nth"
+leaf fn 5 "form-count"
+leaf fn 6 "|"
+leaf fn 7 ":"
+leaf fn 8 "rt-shape-register"
+leaf fn 9 "vs.core"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.analyzer/accumulator-4"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "s__"
+leaf fn 14 "vs.analyzer/reader-symbol"
+leaf fn 15 "rt-struct-alloc-t"
+leaf fn 16 "vs.analyzer/accumulator-5"
+leaf fn 17 "vs.analyzer/reader-accum-new"
+leaf fn 18 "let"
+leaf fn 19 "vs.analyzer/reader-accum-push"
+leaf fn 20 "vs.analyzer/accumulator-2"
+leaf fn 21 "vs.analyzer/make-vector"
+leaf fn 22 "rt-struct-set-mut"
+layout value
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

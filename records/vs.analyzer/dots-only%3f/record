@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/dots-only?
+source src/vs/analyzer.vs
+span sha256:82ab678a535d470d928a567c680fff3853b239c918be4f20a8b427275c5adc6b 142
+module fn fn.wasm sha256:a92931244d356e6da1b3ea450c043a3622ee958bbdb9b05c4015e20e16e10d2e 611 kind=1
+leaf fn 0 "charCodeAt"
+leaf fn 1 "values-equal"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a cutoff=e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

@@ -1,0 +1,21 @@
+vanilla-1w                               v1k=153ms v500k=10597ms(n=3) m5=104108ms(n=1)  marginal=20780.2 ns/row
+vanilla-4w                               v1k=201ms v500k=7303ms(n=3) m5=56635ms(n=1)  marginal=10962.7 ns/row
+vanilla_fuseonly_1brc-1w                 v1k=722ms v500k=10934ms(n=3) m5=106271ms(n=1)  marginal=21186.0 ns/row
+line_fold_probe-1w                       v1k=691ms v500k=8887ms(n=3) m5=89046ms(n=1)  marginal=17813.1 ns/row
+cfast-1w                                 v1k=3ms v500k=12ms(n=3) m5=92ms(n=3)  marginal=17.8 ns/row
+cfast-4w                                 v1k=9ms v500k=17ms(n=3) m5=34ms(n=3)  marginal=3.8 ns/row
+bench_mmap-1w                            v1k=146ms v500k=172ms(n=3) m5=427ms(n=3)  marginal=56.7 ns/row
+bench_mmap-4w                            v1k=164ms v500k=186ms(n=3) m5=254ms(n=3)  marginal=15.1 ns/row
+bench_mmap_plain-1w                      v1k=157ms v500k=181ms(n=3) m5=490ms(n=3)  marginal=68.7 ns/row
+bench_mmap_plain-4w                      v1k=167ms v500k=202ms(n=3) m5=290ms(n=3)  marginal=19.6 ns/row
+bench_mmap_p-1w                          v1k=147ms v500k=171ms(n=3) m5=380ms(n=3)  marginal=46.4 ns/row
+bench_mmap_p-4w                          v1k=160ms v500k=178ms(n=3) m5=237ms(n=3)  marginal=13.1 ns/row
+# 5M failed (slab ceiling) or absent: substitute per-row figures at 500k -- (wall_500k - wall_1k)/499,000 and fold-ms/500,000
+vanilla_f1off-1w-v500k                   v1k=754ms(n=1) v500k=23481ms(n=3)  (500k-1k)/row=45545 ns  fold/row=44350 ns
+vanilla_f3aoff-1w-v500k                  v1k=Nonems(n=0) v500k=11146ms(n=1)  (500k-1k)/row=nan ns  fold/row=18484 ns
+vanilla_f3boff-1w-v500k                  v1k=Nonems(n=0) v500k=10850ms(n=1)  (500k-1k)/row=nan ns  fold/row=18214 ns
+vanilla_f3coff-1w-v500k                  v1k=Nonems(n=0) v500k=10315ms(n=1)  (500k-1k)/row=nan ns  fold/row=18144 ns
+vanilla_f3doff-1w-v500k                  v1k=Nonems(n=0) v500k=10432ms(n=1)  (500k-1k)/row=nan ns  fold/row=18326 ns
+vanilla_f3foff-1w-v500k                  v1k=Nonems(n=0) v500k=11195ms(n=1)  (500k-1k)/row=nan ns  fold/row=18692 ns
+vanilla_f3hoff-1w-v500k                  v1k=Nonems(n=0) v500k=10465ms(n=1)  (500k-1k)/row=nan ns  fold/row=18314 ns
+vanilla_f3roff-1w-v500k                  v1k=Nonems(n=0) v500k=10669ms(n=1)  (500k-1k)/row=nan ns  fold/row=18688 ns

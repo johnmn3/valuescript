@@ -1,24 +1,6 @@
 == fn
 vs-pos 1 relative
-327 2 2 26 2 45
-338 2 2 3 2 46 vs.jit-wasm/w5-demote-type
-340 2 -46 46 -46 53
-440 2 -49 31 -49 38
-442 2 -49 72 -49 89 vs.jit-wasm/vec-item
-479 2 -87 48 -87 83
-511 2 -49 31 -49 38
-542 2 -46 46 -46 53
-546 2 2 3 2 46 vs.jit-wasm/w5-demote-type
-572 2 -49 46 -49 53
-584 2 2 3 2 46 vs.jit-wasm/w5-demote-type
-657 2 -75 25 -75 42 vs.jit-wasm/ir-if-else
-700 2 -38 11 -38 87
-712 2 -75 25 -75 42 vs.jit-wasm/ir-if-else
-728 2 2 3 2 46 vs.jit-wasm/w5-demote-type
-733 2 -70 72 -70 90 vs.jit-wasm/forms-nth
-768 2 2 3 2 46 vs.jit-wasm/w5-demote-type
-863 2 -42 95 -42 111 vs.jit-wasm/map-key
-888 2 -48 7 -48 24
-913 2 -42 95 -42 111 vs.jit-wasm/map-key
-915 2 2 3 2 46 vs.jit-wasm/w5-demote-type
-931 0 0 0 0 0
+325 2 2 3 2 46
+329 2 2 26 2 45
+340 2 2 3 2 46
+347 0 0 0 0 0

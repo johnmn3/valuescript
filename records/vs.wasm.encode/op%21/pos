@@ -4,8 +4,12 @@ vs-pos 1 relative
 441 2 2 3 2 108
 443 2 2 25 2 70
 457 2 2 16 2 71 vs.wasm.encode/refuse!
+641 2 -15 51 -15 65
+653 2 2 16 2 71 vs.wasm.encode/refuse!
 725 2 2 3 2 108
 726 2 2 93 2 103 vs.wasm.encode/st-mb
-739 2 -3 50 -3 64
+728 2 -3 50 -3 64
+732 2 2 93 2 103 vs.wasm.encode/st-mb
+739 2 2 72 2 107
 748 2 2 3 2 108
 749 0 0 0 0 0

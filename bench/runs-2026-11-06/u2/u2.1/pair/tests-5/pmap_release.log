@@ -1,0 +1,2 @@
+  WALLED(run: form 42 vs.core/strict-equal?) vs/pmap_release_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1

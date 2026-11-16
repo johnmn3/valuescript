@@ -1,0 +1,46 @@
+vs-record 1
+name vs.macros/-agg-row
+source src/vs/macros.vs
+span sha256:22f5f5b92cfe89e9abf3422189fee48e1d06ef68b7bebdd69476ebb77dbb0f36 1616
+module fn fn.wasm sha256:27f9eacc29a45e4f2c64212edd9d27e92f1242c0c7ba1b3b68d8a5a314879481 10340 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.kernel-collections/reader_accum_new"
+leaf fn 3 "vs.kernel-collections/reader_accum_push"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vs.form-runtime/makeList"
+leaf fn 7 "y__agg"
+leaf fn 8 "_"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "map"
+leaf fn 12 "vs.macros/-strict-eq"
+leaf fn 13 "values-equal"
+leaf fn 14 "let"
+leaf fn 15 "vs.form-runtime/makeVector"
+leaf fn 16 "k"
+leaf fn 17 "__agg"
+leaf fn 18 "v"
+leaf fn 19 "vs.macros/-agg-row-step"
+leaf fn 20 "vs.macros/-agg-splice-tails"
+leaf fn 21 "vs.macros/-agg-row"
+leaf fn 22 "filter"
+leaf fn 23 "if"
+leaf fn 24 "remove"
+leaf fn 25 "nil?"
+leaf fn 26 "clojure.core"
+leaf fn 27 "nth"
+inline vs.macros/-acc-push
+inline vs.macros/-acc1
+inline vs.macros/-agg-t
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec2
+layout value
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

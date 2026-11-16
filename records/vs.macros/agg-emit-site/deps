@@ -1,0 +1,16 @@
+reader-symbol-name
+str
+vs.macros/-agg-loop
+vs.macros/-agg-open-call
+vs.macros/-agg-pscr
+vs.macros/-agg-t
+vs.macros/-agg-var-check
+vs.macros/-core-sym
+vs.macros/-fnth
+vs.macros/-kw-is?
+vs.macros/-list2
+vs.macros/-list3
+vs.macros/-list4
+vs.macros/-sym
+vs.macros/-vec2
+vs.macros/defn-core

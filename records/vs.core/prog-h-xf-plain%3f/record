@@ -1,0 +1,19 @@
+vs-record 1
+name vs.core/prog-h-xf-plain?
+source src/vs/core.vs
+span sha256:6c415fd0f34326d846c2fc575d6a716b17157d0f18a5ff4a3d64010e3567e128 146
+module fn fn.wasm sha256:5524bbe26cdf2aaa32517acc61e31b5b59702dfc20d3c542fd6cc7f52e0ead04 1186 kind=1
+leaf fn 0 "vs.core/rt-xf?"
+leaf fn 1 "vs.core/rt-xf-kind"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-xf-arg"
+leaf fn 4 "vs.core/rt-accnew"
+leaf fn 5 "vs.core/rt-accpush"
+leaf fn 6 "vs.core/rt-xf-new"
+leaf fn 7 "vs.core/rt-seqn"
+leaf fn 8 "vs.core/rt-seqat"
+leaf fn 9 "less-than"
+inline vs.core/prog-h-hof-stages
+inline vs.core/prog-h-xf-fnstage-before
+layout value
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

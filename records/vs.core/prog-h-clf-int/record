@@ -2,40 +2,26 @@ vs-record 1
 name vs.core/prog-h-clf-int
 source src/vs/core.vs
 span sha256:1c30412679b70341376940aa0188cedffde5d5d69c64df6b13dfd0e3f29ea547 784
-module fn fn.wasm sha256:f3e6880313faea39f9a6fecb010cf9e29be3d9114825a2516c6ea8a67cd65665 3258 kind=1
+module fn fn.wasm sha256:d31372216482692237b0560584c375792c382cae45991cb7c1b5381cc47f1554 2363 kind=1
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-map?"
-leaf fn 3 "vs.core/prog-h-uuid?"
-leaf fn 4 "\x02:uuid"
-leaf fn 5 "vs.core/rt-nil"
-leaf fn 6 "vs.core/-c2-get3"
-leaf fn 7 "vs.core/prog-h-str-object"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/prog-h-hier-class?"
-leaf fn 10 "class "
-leaf fn 11 "\x02:name"
-leaf fn 12 "vs.core/rt-str1"
-leaf fn 13 "vs.core/rt-scat"
-leaf fn 14 "vs.core/prog-h-struct?"
-leaf fn 15 " vs-struct-print"
-leaf fn 16 "vs.core/prog-h-struct-call"
-leaf fn 17 ""
-leaf fn 18 "vs.core/prog-h-div0"
-leaf fn 19 "vs.core/rt-trunc-div"
-leaf fn 20 "vs.core/prog-h-quot-finite"
-leaf fn 21 "vs.core/rt-int"
-leaf fn 22 "0123456789abcdefghijklmnopqrstuvwxyz"
-leaf fn 23 "vs.core/rt-ssub"
-leaf fn 24 "identity"
-leaf fn 25 "vs.core/rt-strlen"
-leaf fn 26 "-"
-leaf fn 27 "+"
+leaf fn 2 "vs.core/prog-h-str1"
+leaf fn 3 ""
+leaf fn 4 "vs.core/prog-h-div0"
+leaf fn 5 "vs.core/rt-trunc-div"
+leaf fn 6 "vs.core/prog-h-quot-finite"
+leaf fn 7 "vs.core/rt-int"
+leaf fn 8 "0123456789abcdefghijklmnopqrstuvwxyz"
+leaf fn 9 "vs.core/rt-ssub"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "identity"
+leaf fn 12 "vs.core/rt-strlen"
+leaf fn 13 "-"
+leaf fn 14 "+"
 inline vs.core/prog-----1
 inline vs.core/prog--neg?
 inline vs.core/prog--quot--2
 inline vs.core/prog--rem--2
 inline vs.core/prog--zero?
-inline vs.core/prog-h-str1
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

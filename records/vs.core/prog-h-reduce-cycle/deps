@@ -1,0 +1,6 @@
+vs.core/frame-slot-offset
+vs.core/prog--first
+vs.core/prog-h-cycle-next
+vs.core/prog-h-reduced?
+vs.core/rt-call2
+vs.macros/defn-core

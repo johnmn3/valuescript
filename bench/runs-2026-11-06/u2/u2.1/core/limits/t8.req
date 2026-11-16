@@ -1,0 +1,20 @@
+(in-ns (quote vs.core))
+
+(declare rt-call1 rt-call2)
+
+(defn sp-c2 [a b] (fn [x] (+ a b x)))
+(str (rt-call1 (sp-c2 1 2) 3))
+
+(defn sp-c3 [a b c] (fn [x] (+ a b c x)))
+(str (rt-call1 (sp-c3 1 2 3) 4))
+
+(defn sp-c3b [a b c] (fn [x y] (+ a b c x y)))
+(str (rt-call2 (sp-c3b 1 2 3) 4 5))
+
+(defn sp-c4 [a b c d] (fn [x] (+ a b c d x)))
+(str (rt-call1 (sp-c4 1 2 3 4) 5))
+
+(in-ns (quote user))
+
+(defn sp-u3 [a b c] (fn [x] (+ a b c x)))
+(pr-str ((sp-u3 1 2 3) 4))

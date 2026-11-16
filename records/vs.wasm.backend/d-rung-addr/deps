@@ -1,0 +1,16 @@
+<
+vs.compiler-utils/dsl-list1
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/pair-form
+vs.jit-wasm/-wcoff
+vs.jit-wasm/call-arg
+vs.jit-wasm/w5-mmap-scratch
+vs.jit-wasm/wu-fi-d1
+vs.macros/defn-core
+vs.wasm.backend/cx-mb
+vs.wasm.backend/d-emit-as-boxed
+vs.wasm.backend/d-lng-of
+vs.wasm.backend/dcall-form
+vs.wasm.backend/gap!
+vs.wasm.backend/host-type
+vs.wasm.backend/lsym

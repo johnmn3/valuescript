@@ -1,9 +1,13 @@
 == fn
 vs-pos 1 relative
 339 2 2 7 2 33 vs.core/prog-h-async-iterable?
+430 2 -15 19 -15 97 vs.core/lazy-cell
+519 2 2 7 2 33 vs.core/prog-h-async-iterable?
+526 2 -21 13 -21 25
+548 2 2 7 2 33 vs.core/prog-h-async-iterable?
 647 2 2 3 2 88
 649 2 2 34 2 64
 660 2 2 3 2 88
-661 2 2 65 2 87
+661 2 -14 43 -14 50
 680 2 2 3 2 88
 681 0 0 0 0 0

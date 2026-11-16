@@ -1,5 +1,9 @@
+vs.core/line-view-vec
+vs.core/line-view?
+vs.core/prog--vec--1
 vs.core/prog-h-cat
 vs.core/prog-h-conj-seqv
+vs.core/prog-h-tuple?
 vs.core/rt-acclist
 vs.core/rt-accnew
 vs.core/rt-accpush

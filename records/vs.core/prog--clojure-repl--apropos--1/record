@@ -3,9 +3,9 @@ name vs.core/prog--clojure-repl--apropos--1
 source src/vs/core.vs
 span sha256:ca4f83db11bad643e2b6965f1a67cb8507e9e4f95521023dd7ac5a633e403dc9 649
 module fn fn.wasm sha256:98e81b2a80fcc0ec7fd587b676097b9a5e76410e5d5f6c4b1ad5700630da8e0a 661 kind=1
-module clo-ef39a9d240caffe4 clo-ef39a9d240caffe4.wasm sha256:4254ab5768184ee5cc48aa7dda57a89aa592b9c4d40110a8d3c52d64c867646c 566 kind=1 cid=clo-ef39a9d240caffe4 capc=2 argc=1
+module clo-ef39a9d240caffe4 clo-ef39a9d240caffe4.wasm sha256:dc981ffc835c0e00a4bec4c0e9e5480b76e646c74af82a0752e01d001a479b6b 891 kind=1 cid=clo-ef39a9d240caffe4 capc=2 argc=1
 module clo-3fac15bc2c29bed4 clo-3fac15bc2c29bed4.wasm sha256:af3c20378f0a157c1a2b4f84a099707439a99a3e3df86d5e6ada82556e876b58 724 kind=1 cid=clo-3fac15bc2c29bed4 capc=2 argc=1
-module clo-598139e29d69b47a clo-598139e29d69b47a.wasm sha256:64ed0d455f9dccd259eb49817c3155a53dbdd48570abf34c4650ca5f4ae2b7d6 2067 kind=1 cid=clo-598139e29d69b47a capc=3 argc=1
+module clo-598139e29d69b47a clo-598139e29d69b47a.wasm sha256:b23d94b282a8e3ba280bca8a67c6669307817c66376298f4abd24843660cfa6c 841 kind=1 cid=clo-598139e29d69b47a capc=3 argc=1
 leaf fn 0 ""
 leaf fn 1 "vs.core/prog-h-doc-names"
 leaf fn 2 "vs.core/rt-accnew"
@@ -17,9 +17,14 @@ leaf fn 7 "vs.core/prog--all-ns--0"
 leaf fn 8 "vs.core/rt-accvec"
 leaf fn 9 "vs.core/prog--sort--1"
 leaf clo-ef39a9d240caffe4 0 "vs.core/rt-seqat"
-leaf clo-ef39a9d240caffe4 1 "vs.core/prog-h-repl-match?"
-leaf clo-ef39a9d240caffe4 2 "vs.core/rt-mksym2"
-leaf clo-ef39a9d240caffe4 3 "vs.core/rt-accpush"
+leaf clo-ef39a9d240caffe4 1 "vs.core/rt-regex?"
+leaf clo-ef39a9d240caffe4 2 "vs.core/rt-re-find"
+leaf clo-ef39a9d240caffe4 3 "vs.core/rt-truthy?"
+leaf clo-ef39a9d240caffe4 4 "vs.core/prog-h-str1"
+leaf clo-ef39a9d240caffe4 5 "vs.core/rt-str-find"
+leaf clo-ef39a9d240caffe4 6 "vs.core/rt-nil?"
+leaf clo-ef39a9d240caffe4 7 "vs.core/rt-mksym2"
+leaf clo-ef39a9d240caffe4 8 "vs.core/rt-accpush"
 leaf clo-3fac15bc2c29bed4 0 "vs.core/rt-ns-name"
 leaf clo-3fac15bc2c29bed4 1 "identity"
 leaf clo-3fac15bc2c29bed4 2 "/"
@@ -31,25 +36,15 @@ leaf clo-3fac15bc2c29bed4 7 "clo-598139e29d69b47a"
 leaf clo-3fac15bc2c29bed4 8 "vs.core/prog--ns-publics--1"
 leaf clo-3fac15bc2c29bed4 9 "vs.core/prog-h-kv"
 leaf clo-3fac15bc2c29bed4 10 "vs.core/prog--run!--2"
-leaf clo-598139e29d69b47a 0 "vs.core/rt-map?"
-leaf clo-598139e29d69b47a 1 "vs.core/prog-h-uuid?"
-leaf clo-598139e29d69b47a 2 "\x02:uuid"
-leaf clo-598139e29d69b47a 3 "vs.core/rt-nil"
-leaf clo-598139e29d69b47a 4 "vs.core/-c2-get3"
-leaf clo-598139e29d69b47a 5 "vs.core/prog-h-str-object"
-leaf clo-598139e29d69b47a 6 "vs.core/rt-nil?"
-leaf clo-598139e29d69b47a 7 "vs.core/prog-h-hier-class?"
-leaf clo-598139e29d69b47a 8 "class "
-leaf clo-598139e29d69b47a 9 "\x02:name"
-leaf clo-598139e29d69b47a 10 "vs.core/rt-str1"
-leaf clo-598139e29d69b47a 11 "vs.core/rt-scat"
-leaf clo-598139e29d69b47a 12 "vs.core/prog-h-struct?"
-leaf clo-598139e29d69b47a 13 " vs-struct-print"
-leaf clo-598139e29d69b47a 14 "vs.core/prog-h-struct-call"
-leaf clo-598139e29d69b47a 15 "vs.core/prog-h-repl-match?"
-leaf clo-598139e29d69b47a 16 "vs.core/rt-mksym2"
-leaf clo-598139e29d69b47a 17 "vs.core/rt-accpush"
+leaf clo-598139e29d69b47a 0 "vs.core/prog-h-str1"
+leaf clo-598139e29d69b47a 1 "vs.core/rt-regex?"
+leaf clo-598139e29d69b47a 2 "vs.core/rt-re-find"
+leaf clo-598139e29d69b47a 3 "vs.core/rt-truthy?"
+leaf clo-598139e29d69b47a 4 "vs.core/rt-str-find"
+leaf clo-598139e29d69b47a 5 "vs.core/rt-nil?"
+leaf clo-598139e29d69b47a 6 "vs.core/rt-mksym2"
+leaf clo-598139e29d69b47a 7 "vs.core/rt-accpush"
 inline vs.core/prog--keys--1
-inline vs.core/prog-h-str1
+inline vs.core/prog-h-repl-match?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

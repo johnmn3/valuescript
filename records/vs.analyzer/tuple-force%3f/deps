@@ -1,0 +1,13 @@
+<
+<=
+=
+System/getenv
+deref
+form-count
+nil?
+not
+vs.analyzer/reader-form-meta-form
+vs.analyzer/tuple-force-skip
+vs.analyzer/user-def-meta?
+vs.macros/and-core
+vs.macros/defn-core

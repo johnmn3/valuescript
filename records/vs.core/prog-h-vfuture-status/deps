@@ -1,3 +1,5 @@
+js/kr.runtime_deref
+vs.core/-atom-or-volatile?
 vs.core/prog-h-vfuture-cell
 vs.core/rt-atom-peek
 vs.core/rt-seqat

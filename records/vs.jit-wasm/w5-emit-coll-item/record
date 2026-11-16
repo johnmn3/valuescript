@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-coll-item
 source src/vs/jit_wasm.vs
 span sha256:1618ebd34f5d557e0b475ed207334c3ee52428b55466eb432ec25f363722a077 2068
-module fn fn.wasm sha256:91207126d87c84320b6377d6213485d0a15be690d73026e575d1f2009691e4d0 2835 kind=1
+module fn fn.wasm sha256:065c4b64e25031cfa28e72a302c46e925377017e9a264d676e027ea17861356e 2835 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/rt-pos-enter"
 leaf fn 2 "vs.jit-wasm/w5-emit-typed-node"
@@ -25,4 +25,4 @@ inline vs.jit-wasm/w2-str-lit?
 inline vs.jit-wasm/w5-canon-box-kind
 inline vs.jit-wasm/w5-emit-typed
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

@@ -11,6 +11,8 @@ vs.core/__vs-listSeqArm
 vs.core/__vs-setSeqArm
 vs.core/__vs-strConcat
 vs.core/coll-print-str-rest
+vs.core/line-view-pr
+vs.core/line-view?
 vs.core/print-array-map
 vs.core/print-elems
 vs.core/print-hash-map
@@ -18,6 +20,8 @@ vs.core/print-scalar
 vs.core/prog-h-pr-object0
 vs.core/prog-h-rgx-text
 vs.core/prog-h-struct-call
+vs.core/prog-h-tuple-pr
+vs.core/prog-h-tuple?
 vs.core/rt-nil?
 vs.core/rt-regex?
 vs.core/vector-count

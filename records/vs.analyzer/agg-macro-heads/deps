@@ -1,0 +1,4 @@
+vs.analyzer/agg-macro-heads-into
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.macros/defn-core

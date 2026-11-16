@@ -1,0 +1,15 @@
+RUN recheck START HEAD 15c3d95204cfb builder 756da5f952c5649d load 0.66 0.91 1.04 (07:26:13 ET)
+RUN candidate builder c0ed2a399106c023 (refreshed: vs-wasm-leg, agg_stage_splice_test) (07:26:13 ET)
+TEST split_lines_contract_test: PASS    vs/split_lines_contract_test.vs  (92 passed, 0 failed) 
+TEST partition_all_window_test: PASS    vs/partition_all_window_test.vs  (45 passed, 0 failed) 
+TEST subs_call_route_test: PASS    vs/subs_call_route_test.vs  (51 passed, 0 failed) 
+TEST agg_stage_splice_test: PASS    vs/agg_stage_splice_test.vs  (119 passed, 0 failed) 
+TEST swap_non_atom_pin_test: PASS    vs/swap_non_atom_pin_test.vs  (11 passed, 0 failed) 
+TEST agg_stage_splice_test (VS_F5_SPLICE=1, recorded): FAIL    vs/agg_stage_splice_test.vs  (118 passed, 1 failed) 
+RUN splice-on vanilla compile rc=0 (VS_F5_SPLICE reaches the guest now: 3 mentions in the leg) (07:30:12 ET)
+RUN D delta pair 1: off f43829e4791bc3f2 fold-ms 3362 | on f43829e4791bc3f2 fold-ms 2050 (07:30:21 ET)
+RUN D delta pair 2: off f43829e4791bc3f2 fold-ms 3423 | on f43829e4791bc3f2 fold-ms 2169 (07:30:29 ET)
+RUN CANDIDATE RECHECK PASS (07:30:29 ET)
+RUN recheck DONE HEAD 15c3d95204cfb builder 756da5f952c5649d (07:30:29 ET)
+
+[exited with code 0]

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.macros/-agg-core-ok?
+source src/vs/macros.vs
+span sha256:27e109cead2c212e9da4d95c0c80fd2c89ee9c83ad66da9317067cb0d9b301e6 178
+module fn fn.wasm sha256:6ead583eb1e6870b0deeea6f0658d6b0e0673795f47bd535a994c3e6a0be099a 2651 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "str"
+inline vs.macros/-agg-defs-name?
+inline vs.macros/-agg-in-strs?
+inline vs.macros/-agg-local?
+layout value
+minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272 cutoff=756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

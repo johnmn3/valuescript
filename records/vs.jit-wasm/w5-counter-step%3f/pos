@@ -1,17 +1,17 @@
 == fn
 vs-pos 1 relative
 341 2 2 12 2 29 vs.jit-wasm/call-arg
-398 2 3 5 4 71 or
+398 2 2 3 4 72
 400 2 2 33 2 50 vs.jit-wasm/call-arg
-457 2 3 5 4 71 or
+457 2 2 3 4 72
 459 2 3 14 3 40 vs.jit-wasm/w5-fold-safe-int-lit?
 861 2 3 9 3 70 and
 947 2 3 41 3 69 vs.jit-wasm/w5-counter-operand?
 1206 2 3 9 3 70 and
 1210 2 3 5 4 71 or
-1212 2 4 9 4 70 and
 1299 2 4 14 4 40 vs.jit-wasm/w5-fold-safe-int-lit?
 1701 2 4 9 4 70 and
 1787 2 4 41 4 69 vs.jit-wasm/w5-counter-operand?
 2046 2 4 9 4 70 and
+2050 2 3 5 4 71 or
 2051 0 0 0 0 0

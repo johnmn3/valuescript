@@ -5,6 +5,7 @@ vs.compiler-utils/dsl-list1
 vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list3
 vs.compiler-utils/dsl-list4
+vs.compiler-utils/dsl-list5
 vs.compiler-utils/dsl-list6
 vs.compiler-utils/form-concat
 vs.compiler-utils/form-nth
@@ -15,10 +16,12 @@ vs.jit-wasm/call-arg
 vs.jit-wasm/w5-mmap-scratch
 vs.jit-wasm/w5-rung-mt
 vs.jit-wasm/w5-rung-op
+vs.jit-wasm/w5-store-spill?
 vs.jit-wasm/wu-fi-d2
 vs.macros/defn-core
 vs.macros/when-core
 vs.wasm.backend/cx-mb
+vs.wasm.backend/d-box-local
 vs.wasm.backend/d-emit-as-boxed
 vs.wasm.backend/d-emit-rung
 vs.wasm.backend/d-mmap-addr
@@ -30,3 +33,4 @@ vs.wasm.backend/dcall-form
 vs.wasm.backend/gap!
 vs.wasm.backend/host-type
 vs.wasm.backend/lsym
+vs.wasm.backend/rung-s

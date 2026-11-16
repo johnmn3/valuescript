@@ -51,6 +51,7 @@ class K:
         self.base = ctypes.cast(self.mem.data_ptr(), ctypes.c_void_p).value
         for i in range(32): ctypes.c_uint8.from_address(self.base + 592 + i).value = os.urandom(1)[0]   # the slab's salt
         self.f("alloc_set_current_thread_id", 1)
+        self.f("tally_stats_arm", 1)   # 1BRC Unit 1 T1 item 7: the observation-only counters armed before any stats read
     def f(self, n, *a): return self.ex[n](self.store, *a)
     def ld(self, off): return ctypes.c_int32.from_address(self.base + off).value
     def box(self, v, cls=3):

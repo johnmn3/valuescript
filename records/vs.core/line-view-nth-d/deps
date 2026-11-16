@@ -1,0 +1,11 @@
++
+<
+js/kr.runtime_deref
+vs.core/line-view-entry
+vs.core/line-view-grow-once!
+vs.core/line-view-line-at
+vs.core/line-view-offs-count
+vs.core/line-view-past?
+vs.core/rt-seqat
+vs.core/rt-struct-get
+vs.macros/defn-core

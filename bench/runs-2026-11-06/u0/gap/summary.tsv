@@ -1,0 +1,16 @@
+probe	what	compile rc	gap row (V <form> 0 …)	log
+p0_control.vs	HEAD bench_mmap.vs, unchanged	77	V 71 0 1505 vs.jit-wasm/emit-gap	p0_control.compile.log:75
+p1_redef.vs	P1: (defn ^:redef window->strings …)	0	-	p1_redef.compile.log:75-84
+p2_nosort.vs	P2: (def entries (window->strings dst)), no sort	77	V 71 0 1505 vs.jit-wasm/emit-gap	p2_nosort.compile.log:75
+p3_zeroarg.vs	P3: the loop in (defn dst-strings [] …), (def entries (sort (dst-strings)))	77	V 72 0 1505 vs.jit-wasm/emit-gap (form 71, the defn, emitted 1796 B)	p3_zeroarg.compile.log:75-76
+mini/n4_fmt_only.vs	window->strings' loop conj'ing only (fmt-tenths (mmap/i32 …)), inlined into a def	77	V 5 0 1393 vs.jit-wasm/emit-gap	mini/summary2.log
+mini/n6_cnt_only.vs	the same loop conj'ing cnt (no fmt-tenths/round-div)	0	-	mini/summary2.log
+mini/n2_full_defn_caller.vs	full body, (defn g [] (ws dst)) then (def e (g)): g emits, the def gaps	77	V 6 0 1393 vs.jit-wasm/emit-gap	mini/summary2.log
+mini/o2_tmpl_in_def.vs	(def e (fmt-tenths 5))	77	V 1 0 1393 vs.jit-wasm/emit-gap	mini/summary3.log
+mini/r2_let_zero.vs	(def e (let [b (zero? 5)] b))	77	V 0 0 1377 vs.jit-wasm/emit-gap; VS_UNI_FRAME=why: UNI-GAP w5-coerce #object[] -> 127	mini/r2_let_zero.why.log
+mini/r2_let_zero.vs (VS_UNI_FRAME=bytes)	the same through the byte emitter	0	-	mini/r2_let_zero.bytes.log
+mini/r5_let_pred_unused.vs	(def e (let [b (neg? 5)] 1))	77	V 0 0 1377 vs.jit-wasm/emit-gap	mini/summary5.log
+mini/r1_def_pred.vs	(def e (neg? 5)), no let	0	-	mini/summary5.log
+mini/r8_let_pred_of_var.vs	(def x 5) (def e (let [b (neg? x)] b)): an untyped operand, no rung test	0	-	mini/summary5.log
+mini/r9_defn_let_pred.vs	(defn g [] (let [b (neg? 5)] b)): UNI gaps the same way, def-module-for frames it	0	-	mini/r9_defn_let_pred.why.log
+mini/ra_println_let_pred.vs	(println (let [b (neg? 5)] b)): UNI gaps the same way, wxc frames it	0	-	mini/ra_println_let_pred.why.log

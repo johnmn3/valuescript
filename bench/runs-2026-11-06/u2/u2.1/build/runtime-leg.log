@@ -1,0 +1,2 @@
+KERNEL-MODULE runtime: K1 (KERNEL_KEYSTREAM=1: the cut's input, lowered to the ks.vs shims)
+KERNEL-MODULE runtime: wrote /tmp/claude-0/-home-user/2b6d9dec-31e8-56ec-aff2-43aa014210c0/scratchpad/u2.1/krb/runtime.wasm (16263 B)

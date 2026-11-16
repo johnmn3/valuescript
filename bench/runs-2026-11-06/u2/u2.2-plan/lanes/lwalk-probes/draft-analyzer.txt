@@ -1,0 +1,403 @@
+L-WALK analyzer.vs replacement forms (SPEC v2) — feed via vs src! file-scoped, then save.
+Order: f1-has? (replace), f1-kind-num (new, beside f1-step-kind's slot), f1-stage-chain (new),
+f1-stage-xf (new), f1-step-kind (REMOVE — replaced), f1-xf-stages (new), f1-push-rev (new),
+f1-view-source? (new), f1-range-call? (new), f1-range-args (new), f1-chain (new), f1-seed (new),
+f1-gate? (new), f1-one-injector? (new), f1-cat-vec (new), f1-join-stages (new), f1-add-stage (new),
+f1-build-site (new), f1-doseq-site (new), f1-site (replace), f1-emit (replace), f1-walk (replace),
+f1-emit-names-ok? (replace).
+
+=== f1-has? (replace) ===
+;; does the form hold a fusion site (a reduce / transduce / into / run! / mapv / filterv / doseq
+;; call) outside a quoted / no-fuse / auto-explain form — the cheap test; the walk decides
+(defn f1-has? [form]
+  (if (form-list? form)
+    (let [n (form-count form)
+          h (if (> n 0) (form-nth form 0) nil)
+          hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) nil)]
+      (if (if (nil? hn) false
+            (or (if (= hn "reduce") (> n 2) false)
+                (if (= hn "transduce") (> n 3) false)
+                (if (= hn "into") (> n 3) false)
+                (if (= hn "run!") (> n 2) false)
+                (if (= hn "mapv") (> n 2) false)
+                (if (= hn "filterv") (> n 2) false)
+                (if (= hn "doseq") (> n 2) false)))
+        true
+        (if (if (nil? hn) false (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "auto-explain")) false))
+          false
+          (loop [i 0] (if (< i n) (if (f1-has? (form-nth form i)) true (recur (+ i 1))) false)))))
+    (if (form-vector? form)
+      (let [n (form-count form)]
+        (loop [i 0] (if (< i n) (if (f1-has? (form-nth form i)) true (recur (+ i 1))) false)))
+      false)))
+
+=== f1-kind-num (new) ===
+;; a stage head's name to its C-10 descriptor number (vs.core's step protocol, prog-h-hof-xfprep);
+;; -1 for distinct, whose run has no fused lowering (CF-D2); nil for no stage of that name
+(defn f1-kind-num [nm]
+  (cond (= nm "map") 1 (= nm "filter") 2 (= nm "remove") 3 (= nm "take") 4 (= nm "drop") 5
+        (= nm "keep") 6 (= nm "mapcat") 7 (= nm "take-while") 8 (= nm "drop-while") 9
+        (= nm "partition-all") 11 (= nm "map-indexed") 12 (= nm "take-nth") 13
+        (= nm "interpose") 14 (= nm "partition-by") 15 (= nm "dedupe") 16
+        (= nm "distinct") -1 (= nm "keep-indexed") 18 (= nm "cat") 7
+        :else nil))
+
+=== f1-stage-chain (new) ===
+;; [kind arg] for a stage call in CHAIN position — a (stage … coll) call, the collection counted in:
+;; len 3 with the argument at 1 (dedupe is len 2, its argument nil); kind the C-10 number, -1 for
+;; distinct (the site is refused, never decomposed); nil when c is no stage call — it is the seed
+(defn f1-stage-chain [c locals ns]
+  (if (form-list? c)
+    (let [n (form-count c)
+          h (if (> n 0) (form-nth c 0) nil)
+          nm (if (reader-symbol? h) (reader-symbol-name h) "")]
+      (cond
+        (= n 3)
+          (let [kd (f1-kind-num nm)]
+            (if (if (nil? kd) false (if (= kd 16) false (if (= nm "cat") false true)))
+              (if (f1-core-head? h nm locals ns) (make-vector (accumulator-2 kd (form-nth c 1))) nil)
+              nil))
+        (= n 2)
+          (cond (= nm "dedupe") (if (f1-core-head? h nm locals ns) (make-vector (accumulator-2 16 nil)) nil)
+                (= nm "distinct") (if (f1-core-head? h nm locals ns) (make-vector (accumulator-2 -1 nil)) nil)
+                :else nil)
+        :else nil))
+    nil))
+
+=== f1-stage-xf (new) ===
+;; [kind arg] for a stage in TRANSDUCER position — a (stage arg) call, len 2 (dedupe and cat are
+;; len 1, cat's argument the identity fn it expands to); kind -1 for distinct, as f1-stage-chain
+(defn f1-stage-xf [c locals ns]
+  (if (form-list? c)
+    (let [n (form-count c)
+          h (if (> n 0) (form-nth c 0) nil)
+          nm (if (reader-symbol? h) (reader-symbol-name h) "")]
+      (cond
+        (= n 2)
+          (let [kd (f1-kind-num nm)]
+            (if (if (nil? kd) false (if (= kd 16) false (if (= nm "cat") false true)))
+              (if (f1-core-head? h nm locals ns) (make-vector (accumulator-2 kd (form-nth c 1))) nil)
+              nil))
+        (= n 1)
+          (cond (= nm "dedupe") (if (f1-core-head? h nm locals ns) (make-vector (accumulator-2 16 nil)) nil)
+                (= nm "cat") (if (f1-core-head? h nm locals ns) (make-vector (accumulator-2 7 (vs.reader-host/sym "identity" nil))) nil)
+                (= nm "distinct") (if (f1-core-head? h nm locals ns) (make-vector (accumulator-2 -1 nil)) nil)
+                :else nil)
+        :else nil))
+    nil))
+
+=== f1-xf-stages (new) ===
+;; a transducer form decomposed: [kinds args] in the order an element meets them (a comp's first
+;; transducer first); nil when any stage does not decompose or is distinct
+(defn f1-xf-stages [xf locals ns]
+  (let [one (f1-stage-xf xf locals ns)]
+    (if (nil? one)
+      (if (if (form-list? xf) (if (> (form-count xf) 0) (f1-core-head? (form-nth xf 0) "comp" locals ns) false) false)
+        (let [nx (form-count xf)]
+          (loop [i 1 ks (reader-accum-new) gs (reader-accum-new) bad false]
+            (if (< i nx)
+              (let [st (f1-stage-xf (form-nth xf i) locals ns)]
+                (if (if (nil? st) true (= (form-nth st 0) -1))
+                  (recur (+ i 1) ks gs true)
+                  (recur (+ i 1) (reader-accum-push ks (form-nth st 0)) (reader-accum-push gs (form-nth st 1)) bad)))
+              (if bad nil (make-vector (accumulator-2 (make-vector ks) (make-vector gs)))))))
+        nil)
+      (if (= (form-nth one 0) -1)
+        nil
+        (make-vector (accumulator-2 (make-vector (accumulator-1 (form-nth one 0)))
+                                    (make-vector (accumulator-1 (form-nth one 1)))))))))
+
+=== f1-push-rev (new) ===
+;; acc with the vector form v's elements pushed last-first (a descent accumulator, read back
+;; reversed, holds v in its own order)
+(defn f1-push-rev [acc v]
+  (let [n (form-count v)]
+    (loop [i (- n 1) a acc] (if (< i 0) a (recur (- i 1) (reader-accum-push a (form-nth v i)))))))
+
+=== f1-view-source? (new) ===
+;; is c a (sequence xf coll) / (eduction xf coll) call of clojure.core — the fused-temporary source
+;; spellings (§2.4: the view is decomposed and never built; the multi-collection forms are not
+;; sources and stay held values)
+(defn f1-view-source? [c locals ns]
+  (if (form-list? c)
+    (if (= (form-count c) 3)
+      (let [h (form-nth c 0) nm (if (reader-symbol? h) (reader-symbol-name h) "")]
+        (if (or (= nm "sequence") (= nm "eduction")) (f1-core-head? h nm locals ns) false))
+      false)
+    false))
+
+=== f1-range-call? (new) ===
+;; is c a (range …) call of clojure.core (one to three arguments)
+(defn f1-range-call? [c locals ns]
+  (if (form-list? c)
+    (let [n (form-count c)]
+      (if (if (> n 1) (< n 5) false)
+        (f1-core-head? (form-nth c 0) "range" locals ns)
+        false))
+    false))
+
+=== f1-range-args (new) ===
+;; a (range …) call's [lo hi st] argument forms, Clojure's defaults filled in
+(defn f1-range-args [c]
+  (let [n (form-count c)]
+    (cond (= n 2) (make-vector (accumulator-3 0 (form-nth c 1) 1))
+          (= n 3) (make-vector (accumulator-3 (form-nth c 1) (form-nth c 2) 1))
+          :else (make-vector (accumulator-3 (form-nth c 1) (form-nth c 2) (form-nth c 3))))))
+
+=== f1-chain (new) ===
+;; the nested chain under c, walked from its outermost call down: [kinds args X temp rng] — kinds
+;; the C-10 numbers and args their forms, both in the order an element meets them (the innermost
+;; stage first); X the seed the chain bottoms out at; temp true when a sequence/eduction seed was
+;; decomposed (its stages prepended, the view never built); rng the seed's [lo hi st] forms when
+;; the seed is a (range …) call, else false. nil on a CF-D2 refusal (distinct, or a view whose
+;; transducer does not decompose)
+(defn f1-chain [c locals ns]
+  (loop [c c ks (reader-accum-new) gs (reader-accum-new) temp false]
+    (let [st (f1-stage-chain c locals ns)]
+      (if (nil? st)
+        (if (f1-view-source? c locals ns)
+          (let [xs (f1-xf-stages (form-nth c 1) locals ns)]
+            (if (nil? xs)
+              nil
+              (recur (form-nth c 2) (f1-push-rev ks (form-nth xs 0)) (f1-push-rev gs (form-nth xs 1)) true)))
+          (make-vector (accumulator-5 (f1-rev (make-vector ks)) (f1-rev (make-vector gs)) c temp
+                                      (if (f1-range-call? c locals ns) (f1-range-args c) false))))
+        (if (= (form-nth st 0) -1)
+          nil
+          (recur (form-nth c (if (= (form-nth st 0) 16) 1 2))
+                 (reader-accum-push ks (form-nth st 0)) (reader-accum-push gs (form-nth st 1)) temp))))))
+
+=== f1-seed (new) ===
+;; a transduce / into collection read as a source: the [kinds args X temp rng] of its decomposable
+;; source spellings alone — a (partition-all n INNER) call is a kind-11 stage over INNER, a
+;; sequence/eduction view's stages are prepended (temp), a (range …) seed fills rng; any other
+;; value is the seed itself with an empty decomposition. nil on a CF-D2 refusal
+(defn f1-seed [x locals ns]
+  (loop [x x ks (reader-accum-new) gs (reader-accum-new) temp false]
+    (cond
+      (f1-view-source? x locals ns)
+        (let [xs (f1-xf-stages (form-nth x 1) locals ns)]
+          (if (nil? xs) nil (recur (form-nth x 2) (f1-push-rev ks (form-nth xs 0)) (f1-push-rev gs (form-nth xs 1)) true)))
+      (if (form-list? x) (if (= (form-count x) 3) (f1-core-head? (form-nth x 0) "partition-all" locals ns) false) false)
+        (recur (form-nth x 2) (reader-accum-push ks 11) (reader-accum-push gs (form-nth x 1)) temp)
+      :else (make-vector (accumulator-5 (f1-rev (make-vector ks)) (f1-rev (make-vector gs)) x temp
+                                        (if (f1-range-call? x locals ns) (f1-range-args x) false))))))
+
+=== f1-gate? (new) ===
+;; the CF-D4 purity gate: every fn-valued stage argument pure (its chunked evaluation order is
+;; then unobservable); count and separator arguments are not fns and are not gated
+(defn f1-gate? [kinds args locals ns]
+  (let [n (form-count kinds)]
+    (loop [i 0]
+      (if (< i n)
+        (let [kd (form-nth kinds i)]
+          (if (if (or (= kd 1) (= kd 2) (= kd 3) (= kd 6) (= kd 7) (= kd 8) (= kd 9) (= kd 12) (= kd 15) (= kd 18))
+                (f1-step-pure? (form-nth args i) locals ns)
+                true)
+            (recur (+ i 1))
+            false))
+        true))))
+
+=== f1-one-injector? (new) ===
+;; at most one item-injecting stage (mapcat 7, interpose 14) in a site: an injector's items
+;; re-enter the walk at the loop head, and two injectors' pending items have no feed order the
+;; lowering can derive from the forms alone — a second leaves the site unfused (the stock path,
+;; correct answers), beside CF-D2's refusal
+(defn f1-one-injector? [kinds]
+  (let [n (form-count kinds)]
+    (loop [i 0 seen false]
+      (if (< i n)
+        (let [kd (form-nth kinds i)]
+          (if (or (= kd 7) (= kd 14))
+            (if seen false (recur (+ i 1) true))
+            (recur (+ i 1) seen)))
+        true))))
+
+=== f1-cat-vec (new) ===
+;; the vector form of a's elements followed by b's
+(defn f1-cat-vec [a b]
+  (let [na (form-count a) nb (form-count b)]
+    (make-vector (loop [i 0 acc (reader-accum-new)]
+                   (if (< i na)
+                     (recur (+ i 1) (reader-accum-push acc (form-nth a i)))
+                     (loop [j 0 acc2 acc] (if (< j nb) (recur (+ j 1) (reader-accum-push acc2 (form-nth b j))) acc2)))))))
+
+=== f1-join-stages (new) ===
+;; a source decomposition sd and a head's own stages xs joined: the source's stages run first
+(defn f1-join-stages [sd xs]
+  (make-vector (accumulator-5 (f1-cat-vec (form-nth sd 0) (form-nth xs 0))
+                              (f1-cat-vec (form-nth sd 1) (form-nth xs 1))
+                              (form-nth sd 2) (form-nth sd 3) (form-nth sd 4))))
+
+=== f1-add-stage (new) ===
+;; a source decomposition sd with one more stage (mapv's map, filterv's filter) appended
+(defn f1-add-stage [sd kd arg]
+  (make-vector (accumulator-5 (f1-cat-vec (form-nth sd 0) (make-vector (accumulator-1 kd)))
+                              (f1-cat-vec (form-nth sd 1) (make-vector (accumulator-1 arg)))
+                              (form-nth sd 2) (form-nth sd 3) (form-nth sd 4))))
+
+=== f1-build-site (new) ===
+;; assemble a site, or nil when it does not qualify: a site needs a stage, a decomposed view, a
+;; range seed, or a run context; the injector bound; and, where gated, CF-D4's gate. The site:
+;; [ctx F INIT kinds args X temp noinit rng] (SPEC v2 in macros.vs) — F false for into, INIT nil
+;; for the no-init reduce (the form (reduce f coll) carries no init form)
+(defn f1-build-site [ctx f init ch gated noinit locals ns]
+  (if (nil? ch)
+    nil
+    (let [kinds (form-nth ch 0) args (form-nth ch 1) x (form-nth ch 2) temp (form-nth ch 3) rng (form-nth ch 4)]
+      (if (if (or (> (form-count kinds) 0) temp (if (= rng false) false true) (= ctx "run")) false true)
+        nil
+        (if (f1-one-injector? kinds)
+          (if (if gated (f1-gate? kinds args locals ns) true)
+            (make-vector (reader-accum-push (reader-accum-push (accumulator-7 ctx f init kinds args x temp) noinit) rng))
+            nil)
+          nil)))))
+
+=== f1-doseq-site (new) ===
+;; a doseq site (CF-D8's pre-expansion exception): a single plain binding [x SRC] whose body
+;; becomes the run context's reducing fn, (fn [x] body…) — the walk rewrites inside that fn, so
+;; the body sees the fused stages; any other doseq shape is left to its expansion
+(defn f1-doseq-site [f locals ns]
+  (let [bv (form-nth f 1)]
+    (if (if (form-vector? bv) (= (form-count bv) 2) false)
+      (let [x (form-nth bv 0)]
+        (if (reader-symbol? x)
+          (let [nb (- (form-count f) 2)
+                body (if (= nb 1)
+                       (form-nth f 2)
+                       (make-list (loop [i 2 a (reader-accum-push (reader-accum-new) (vs.reader-host/sym "do" nil))]
+                                    (if (< i (form-count f)) (recur (+ i 1) (reader-accum-push a (form-nth f i))) a))))
+                rf (make-list (accumulator-3 (vs.reader-host/sym "fn" nil) (make-vector (accumulator-1 x)) body))]
+            (f1-build-site "run" rf nil (f1-chain (form-nth bv 1) locals ns) true false locals ns))
+          nil))
+      nil)))
+
+=== f1-site (replace) ===
+;; a site: [ctx F INIT kinds args X temp noinit rng] (SPEC v2 in macros.vs), else nil. The
+;; spellings: a nested chain under reduce (3- and 4-arity), run!, mapv/filterv (an into over []),
+;; or a doseq's single binding; a transducer under transduce (3- and 4-arity) and into/4, whose
+;; collection is read as a source (f1-seed). Everywhere the seed may itself be a decomposed
+;; sequence/eduction view or a (range …) call
+(defn f1-site [f locals ns]
+  (let [n (form-count f)
+        h (form-nth f 0)]
+    (cond
+      (if (= n 3) (f1-core-head? h "reduce" locals ns) false)
+        (f1-build-site "reduce" (form-nth f 1) nil (f1-chain (form-nth f 2) locals ns) true true locals ns)
+      (if (= n 4) (f1-core-head? h "reduce" locals ns) false)
+        (f1-build-site "reduce" (form-nth f 1) (form-nth f 2) (f1-chain (form-nth f 3) locals ns) true false locals ns)
+      (if (= n 4) (f1-core-head? h "transduce" locals ns) false)
+        (let [xs (f1-xf-stages (form-nth f 1) locals ns)
+              sd (if (nil? xs) nil (f1-seed (form-nth f 3) locals ns))]
+          (if (if (nil? xs) true (nil? sd)) nil
+            (f1-build-site "transduce" (form-nth f 2) (make-list (accumulator-1 (form-nth f 2)))
+                           (f1-join-stages sd xs) false false locals ns)))
+      (if (= n 5) (f1-core-head? h "transduce" locals ns) false)
+        (let [xs (f1-xf-stages (form-nth f 1) locals ns)
+              sd (if (nil? xs) nil (f1-seed (form-nth f 4) locals ns))]
+          (if (if (nil? xs) true (nil? sd)) nil
+            (f1-build-site "transduce" (form-nth f 2) (form-nth f 3) (f1-join-stages sd xs) false false locals ns)))
+      (if (= n 4) (f1-core-head? h "into" locals ns) false)
+        (let [xs (f1-xf-stages (form-nth f 2) locals ns)
+              sd (if (nil? xs) nil (f1-seed (form-nth f 3) locals ns))]
+          (if (if (nil? xs) true (nil? sd)) nil
+            (f1-build-site "into" false (form-nth f 1) (f1-join-stages sd xs) true false locals ns)))
+      (if (= n 3) (f1-core-head? h "run!" locals ns) false)
+        (f1-build-site "run" (form-nth f 1) nil (f1-chain (form-nth f 2) locals ns) true false locals ns)
+      (if (= n 3) (f1-core-head? h "mapv" locals ns) false)
+        (let [sd (f1-seed (form-nth f 2) locals ns)]
+          (if (nil? sd) nil (f1-build-site "into" false (make-vector (reader-accum-new)) (f1-add-stage sd 1 (form-nth f 1)) true false locals ns)))
+      (if (= n 3) (f1-core-head? h "filterv" locals ns) false)
+        (let [sd (f1-seed (form-nth f 2) locals ns)]
+          (if (nil? sd) nil (f1-build-site "into" false (make-vector (reader-accum-new)) (f1-add-stage sd 2 (form-nth f 1)) true false locals ns)))
+      (if (> n 2) (f1-core-head? h "doseq" locals ns) false)
+        (f1-doseq-site f locals ns)
+      :else nil)))
+
+=== f1-emit (replace) ===
+;; a site rewritten: its parts walked first (an inner site is its own), then vs.macros/auto-walk-fold;
+;; arm 1's defn noted. top is the name of the top-level def being walked, nil for any other top-level
+;; form (no arm 1 there: its helper's name must be fixed by the form alone, and only a def's name is)
+(defn f1-emit [site locals ns top]
+  (let [ctx (form-nth site 0)
+        f0 (form-nth site 1)
+        f (if (if (nil? f0) true (= f0 false)) f0 (f1-walk-or f0 locals ns top))
+        init (if (form-nth site 7) nil (f1-walk-or (form-nth site 2) locals ns top))
+        args0 (form-nth site 4)
+        na (form-count args0)
+        args (make-vector (loop [i 0 a (reader-accum-new)]
+                            (if (< i na)
+                              (recur (+ i 1) (reader-accum-push a (let [g (form-nth args0 i)] (if (nil? g) nil (f1-walk-or g locals ns top)))))
+                              a)))
+        x (f1-walk-or (form-nth site 5) locals ns top)
+        rng0 (form-nth site 8)
+        rng (if (= rng0 false) false
+              (make-vector (loop [i 0 a (reader-accum-new)]
+                             (if (< i 3) (recur (+ i 1) (reader-accum-push a (f1-walk-or (form-nth rng0 i) locals ns top))) a))))
+        direct (make-vector (loop [i 0 a (reader-accum-push (reader-accum-new) (if (if (nil? f) true (= f false)) false (f1-direct? f locals ns)))]
+                              (if (< i na)
+                                (recur (+ i 1) (reader-accum-push a (let [g (form-nth args i)] (if (nil? g) false (f1-direct? g locals ns)))))
+                                a)))
+        k (+ (deref f1-sites) 1)
+        _ (reset! f1-sites k)
+        ;; arm 1 only where the seed can be a LineRange: a symbol or a call, not a literal (PLAN §2.C F1); and only in a
+        ;; top-level def, whose name with k (numbered per top-level form) names the helper the same in every compile
+        helper (if (nil? top)
+                 false
+                 (if (or (reader-symbol? x) (form-list? x)) (vs.reader-host/sym (str top "__line-fold" k) nil) false))
+        spec (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+                    (accumulator-7 ctx f init (form-nth site 3) args x direct) k) helper) (form-nth site 6)) (form-nth site 7)) rng))
+        r (vs.macros/auto-walk-fold spec)
+        hdef (form-nth r 1)]
+    (if (form-list? hdef)
+      (let [cur (deref f1-helpers)
+            a (if (nil? cur)
+                (reader-accum-push (reader-accum-new) (vs.reader-host/sym "do" nil))
+                (f1-acc-from cur 0 (form-count cur)))]
+        (reset! f1-helpers (make-list (reader-accum-push a hdef))))
+      nil)
+    (form-nth r 0)))
+
+=== f1-emit-names-ok? (replace) ===
+(defn f1-emit-names-ok? [locals ns]
+  (and (f1-bare-ok? "<" locals ns) (f1-bare-ok? "inc" locals ns) (f1-bare-ok? "dec" locals ns)
+       (f1-bare-ok? "=" locals ns) (f1-bare-ok? "+" locals ns) (f1-bare-ok? "long" locals ns)
+       (f1-bare-ok? "let" locals ns) (f1-bare-ok? "loop" locals ns) (f1-bare-ok? "defn" locals ns)
+       (f1-bare-ok? "if" locals ns) (f1-bare-ok? "recur" locals ns)
+       (f1-bare-ok? "fn" locals ns) (f1-bare-ok? "do" locals ns)))
+
+=== f1-walk (replace) ===
+;; f walked: the rewritten form, nil when nothing in it changed. Not entered: a quoted / no-fuse / ns
+;; form (auto-walk-skip-head?), a comment, a call of a user macro (it receives its arguments as data,
+;; so a rewritten site would change what it reads), an auto-explain form (its argument is a quoting
+;; diagnostic — expand-auto-explain prints the canonical form from the form as written), and is / are
+;; / assert (they print their form on failure). A doseq is the one macro whose site is recognised
+;; before expansion (CF-D8): f1-site reads its single plain binding or leaves the form alone.
+(defn f1-walk [f locals ns top]
+  (cond
+    (form-list? f)
+      (let [n (form-count f)
+            h (if (> n 0) (form-nth f 0) nil)
+            hn (if (if (nil? h) false (reader-symbol? h)) (if (nil? (reader-symbol-ns h)) (reader-symbol-name h) nil) nil)]
+        (if (= hn "auto-explain")
+          nil
+          (if (= hn "doseq")
+            (let [site0 (f1-site f locals ns)
+                  site (if (nil? site0) nil (if (f1-emit-names-ok? locals ns) site0 nil))]
+              (if (nil? site) nil (f1-emit site locals ns top)))
+            (if (or (= n 0)
+                    (if (nil? hn)
+                      false
+                      (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "is") (= hn "are") (= hn "assert")))
+                    (if (reader-symbol? h) (not (nil? (mx-macro-for-head h ns))) false))
+              nil
+              (let [site0 (f1-site f locals ns)
+                    site (if (nil? site0) nil (if (f1-emit-names-ok? locals ns) site0 nil))]
+                (if (nil? site)
+                  (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
+                    (if (nil? acc) nil (make-list acc)))
+                  (f1-emit site locals ns top)))))))
+    (form-vector? f)
+      (let [acc (f1-walk-kids f locals ns top)]
+        (if (nil? acc) nil (make-vector acc)))
+    :else nil))

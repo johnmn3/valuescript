@@ -1,0 +1,19 @@
+vs-record 1
+name vs.macros/f6-stage-veto
+source src/vs/macros.vs
+span sha256:c6506771d31b5049d9ec4669427c609ebcf64c083be258a628970b3539581a90 489
+module fn fn.wasm sha256:e021eb91b4f20fbe8540900d4c257d2bd12ab0ffc5b71f4007a4af1b128876f7 4736 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "take"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "take-while"
+leaf fn 7 "halt-when"
+leaf fn 8 "comp"
+leaf fn 9 "vs.form-runtime/formCount"
+leaf fn 10 "vs.macros/f6-stage-veto"
+inline vs.macros/f6-sym-named?
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

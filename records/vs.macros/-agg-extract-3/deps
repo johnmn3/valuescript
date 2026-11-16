@@ -1,0 +1,16 @@
+=
+nil?
+not
+vs.form-runtime/formCount
+vs.form-runtime/isVector
+vs.macros/-acc-push
+vs.macros/-acc1
+vs.macros/-agg-assoc-val
+vs.macros/-agg-entry-inis
+vs.macros/-agg-extract-inis
+vs.macros/-agg-value-fields
+vs.macros/-fnth
+vs.macros/-kw
+vs.macros/-make-vector
+vs.macros/cond-core
+vs.macros/defn-core

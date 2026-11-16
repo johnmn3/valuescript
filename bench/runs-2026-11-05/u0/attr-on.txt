@@ -1,0 +1,113 @@
+SELF top 40 (with top caller)
+ 5.84% 192:kernel:sha_compress  <-  196:kernel:sha256_stream_final  4.22%, 264:kernel:_ser_raw_to  1.85%
+ 4.30% 2025:?  <-  2035:program/kcas  4.30%
+ 4.06% 769:kernel:tl_hold_one_d  <-  770:kernel:tally_hold  4.75%, 768:kernel:tl_hold_one  1.42%
+ 3.48% 131:kernel:free_block_off  <-  786:kernel:tl_flush_round  2.93%, 795:kernel:alloc_domain_of_id  2.82%
+ 3.15% 70:kernel:alloc_block_owned  <-  72:kernel:alloc_block  1.52%, 2094:program/leg:k.vc  0.82%
+ 2.43% 731:kernel:tl_word  <-  773:kernel:tally_drop  0.66%, 771:kernel:tl_drop_y  0.57%
+ 2.40% 786:kernel:tl_flush_round  <-  788:kernel:tally_flush 13.17%
+ 2.03% 184:kernel:read_be32  <-  192:kernel:sha_compress  2.03%
+ 1.85% 142:kernel:free_on_owned_page  <-  131:kernel:free_block_off  3.86%, 1372:?  0.00%
+ 1.63% 770:kernel:tally_hold  <-  2941:program/leg:r.sc  3.23%, 827:kernel:tl_keep_in  2.34%
+ 1.60% 733:kernel:tl_count_word  <-  825:kernel:tl_keep_skip  0.74%, 2941:program/leg:r.sc  0.53%
+ 1.48% 2881:?  <-  2096:program/leg:k.vp  5.16%, 1787:program/vjl  0.37%
+ 1.46% 141:kernel:bitmap_free_in_page_plain  <-  142:kernel:free_on_owned_page  1.46%
+ 1.37% 718:kernel:tl_cnt  <-  771:kernel:tl_drop_y  0.43%, 773:kernel:tally_drop  0.42%
+ 1.32% 734:kernel:tl_ccas  <-  773:kernel:tally_drop  0.46%, 771:kernel:tl_drop_y  0.38%
+ 1.32% 720:kernel:tl_desc  <-  793:kernel:tl_log_note  0.59%, 786:kernel:tl_flush_round  0.42%
+ 1.29% 721:kernel:tl_page_of_desc  <-  791:kernel:tl_forget  1.02%, 786:kernel:tl_flush_round  0.27%
+ 1.28% 185:kernel:write_be32  <-  196:kernel:sha256_stream_final  1.28%
+ 1.25% 737:kernel:tl_take_flag  <-  795:kernel:alloc_domain_of_id  1.25%
+ 1.21% 761:kernel:tl_edges  <-  786:kernel:tl_flush_round  2.89%, 770:kernel:tally_hold  2.49%
+ 1.20% 622:kernel:ks_fill  <-  356:kernel:slot_store  0.58%, 2094:program/leg:k.vc  0.41%
+ 1.13% 748:kernel:tl_push  <-  749:kernel:tl_push_ref  0.71%, 760:kernel:tl_slots  0.33%
+ 1.13% 2052:program/leg:runtime.box-i32  <-  5247:vs.core/prog--sorted-map--&  0.52%, 8879:ROW/clo-0  0.40%
+ 1.07% 28:kernel:read_class_idx  <-  131:kernel:free_block_off  0.69%, 791:kernel:tl_forget  0.37%
+ 1.03% 749:kernel:tl_push_ref  <-  761:kernel:tl_edges  1.75%
+ 1.02% 773:kernel:tally_drop  <-  2941:program/leg:r.sc  1.56%, 831:kernel:tally_scope_toss  0.52%
+ 1.01% 177:kernel:alloc_kstat_page_extent  <-  769:kernel:tl_hold_one_d  1.01%
+ 0.93% 795:kernel:alloc_domain_of_id  <-  831:kernel:tally_scope_toss  7.60%
+ 0.93% 793:kernel:tl_log_note  <-  985:?  0.61%, 2523:?  0.45%
+ 0.88% 788:kernel:tally_flush  <-  831:kernel:tally_scope_toss 14.04%, 2931:program/prog:vs.core/rt-unit-end  0.02%
+ 0.88% 726:kernel:tl_col_pg  <-  791:kernel:tl_forget  0.60%, 786:kernel:tl_flush_round  0.28%
+ 0.85% 831:kernel:tally_scope_toss  <-  2941:program/leg:r.sc 26.73%, 5255:vs.core/prog--merge-with--&  0.01%
+ 0.80% 621:kernel:ks_copy  <-  361:kernel:_slot_image  0.23%, 263:kernel:_ser_raw  0.14%
+ 0.78% 727:kernel:tl_word_pg  <-  791:kernel:tl_forget  0.73%, 786:kernel:tl_flush_round  0.06%
+ 0.78% 2941:program/leg:r.sc  <-  9113:vanilla-1brc/parse-line  7.24%, 8795:ROW/clo-0  5.44%
+ 0.77% 771:kernel:tl_drop_y  <-  795:kernel:alloc_domain_of_id  1.36%, 832:kernel:tl_free_private  1.20%
+ 0.74% 791:kernel:tl_forget  <-  131:kernel:free_block_off  4.00%
+ 0.72% 74:kernel:bitmap_alloc_in_page  <-  66:kernel:alloc_from_my_page  0.68%, 67:kernel:alloc_from_my_dir  0.04%
+ 0.71% 722:kernel:tl_col  <-  769:kernel:tl_hold_one_d  0.38%, 766:kernel:tl_park_stamp  0.33%
+ 0.70% 267:kernel:_ser_slot  <-  354:kernel:_ser_walk 11.72%, 259:kernel:_vec_leaf_hash  9.58%
+
+INCLUSIVE top 70
+100.00% self  0.00% 9180:_start
+97.55% self  0.00% 9140:form17
+97.55% self  0.07% 5339:vs.core/prog--list--5
+95.04% self  0.08% 2363:?
+95.04% self  0.04% 2547:program/leg:utility.apply-value-0
+94.93% self  0.11% 4205:vs.core/vs-conj
+94.92% self  0.09% 8795:ROW/clo-0
+94.88% self  0.06% 4820:vs.core/prog--vs-core--num-mulp--1
+94.62% self  0.00% 5281:clo-b72b0808f1e0a499
+94.62% self  0.00% 8885:ROW/clo-0
+94.54% self  0.00% 5277:vs.core/prog--apply--&
+88.57% self  0.00% 8740:vs.core/prog-h-future-spawn
+88.55% self  0.05% 2549:program/leg:utility.apply-value-1
+88.53% self  0.00% 8884:ROW/clo-0
+88.51% self  0.00% 5210:vs.core/prog--apply--4
+88.48% self  0.00% 9119:vanilla-1brc/fold-chunk
+88.48% self  0.00% 9177:ROW/fnv-1
+69.64% self  0.06% 4828:vs.core/prog--vs-core--num-min--&
+38.01% self  0.78% 2941:program/leg:r.sc
+35.23% self  0.09% 8879:ROW/clo-0
+33.77% self  0.03% 5247:vs.core/prog--sorted-map--&
+26.74% self  0.85% 831:kernel:tally_scope_toss
+19.72% self  0.05% 9166:ROW/fnv-2
+17.03% self  0.14% 2035:program/kcas
+16.32% self  0.21% 247:kernel:seal_block
+16.18% self  0.10% 250:kernel:_seal_sha0
+15.90% self  0.39% 361:kernel:_slot_image
+15.11% self  0.02% 2632:program/prog:vs.core/rt-call1
+14.97% self  0.03% 9169:ROW/fnv-1
+14.97% self  0.20% 357:kernel:slot_store_root
+14.95% self  0.08% 9113:vanilla-1brc/parse-line
+14.14% self  0.34% 258:kernel:vec_seal_pending
+14.06% self  0.88% 788:kernel:tally_flush
+13.17% self  2.40% 786:kernel:tl_flush_round
+12.85% self  0.70% 267:kernel:_ser_slot
+12.45% self  0.20% 354:kernel:_ser_walk
+12.35% self  3.48% 131:kernel:free_block_off
+11.88% self  0.09% 4189:vs.core/lazy-unpin
+10.54% self  1.63% 770:kernel:tally_hold
+10.17% self  0.31% 266:kernel:_ser_deferred
+ 9.18% self  0.06% 2034:?
+ 9.17% self  0.03% 4207:vs.core/vs-peek
+ 8.95% self  0.21% 259:kernel:_vec_leaf_hash
+ 7.91% self  5.84% 192:kernel:sha_compress
+ 7.60% self  0.93% 795:kernel:alloc_domain_of_id
+ 6.31% self  1.21% 761:kernel:tl_edges
+ 6.16% self  4.06% 769:kernel:tl_hold_one_d
+ 6.13% self  0.04% 2812:program/prog:vs.core/rt-atom-new
+ 5.85% self  0.00% 8905:ROW/clo-0
+ 5.85% self  0.00% 5456:vs.core/prog-h-coll-pathn
+ 5.83% self  0.00% 8911:ROW/clo-0
+ 5.83% self  0.00% 5500:vs.core/prog--int-array--1
+ 5.74% self  0.57% 824:kernel:tally_scope_keep
+ 5.71% self  0.21% 196:kernel:sha256_stream_final
+ 5.53% self  1.48% 2881:?
+ 5.36% self  0.20% 2096:program/leg:k.vp
+ 5.29% self  0.01% 7214:vs.core/prog--assoc!--3
+ 5.01% self  3.15% 70:kernel:alloc_block_owned
+ 4.52% self  0.00% 2468:?
+ 4.52% self  0.01% 2469:?
+ 4.52% self  0.00% 2619:program/prog:vs.core/rt-seq-from
+ 4.48% self  0.07% 4872:vs.core/prog--vs-core--num-band--4
+ 4.30% self  4.30% 2025:?
+ 4.23% self  0.00% 2522:?
+ 4.23% self  0.20% 2873:?
+ 4.12% self  0.01% 4512:vs.core/map-transducer
+ 4.00% self  0.74% 791:kernel:tl_forget
+ 3.86% self  1.85% 142:kernel:free_on_owned_page
+ 3.73% self  0.47% 832:kernel:tl_free_private
+ 3.64% self  0.08% 2716:program/prog:vs.core/rt-transient-assoc

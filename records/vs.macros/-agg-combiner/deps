@@ -1,0 +1,15 @@
+=
+nil?
+not
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-agg-head
+vs.macros/-agg-old-ref
+vs.macros/-agg-operand
+vs.macros/-fnth
+vs.macros/-val-eq
+vs.macros/-vec2
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

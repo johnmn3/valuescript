@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/prog-h-hof-xfstep-t
+source src/vs/core.vs
+span sha256:b475fd2a22c5b5ef0eec69634b8eb20c72470529c2ea4248f9699eb2b34fdb64 2183
+module fn fn.wasm sha256:03db24d2e32d2207efa2054c48bd17f1c12616f5d5dbcd7387de56a395de7287 6752 kind=1
+leaf fn 0 "vs.core/rt-hof-len"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/prog--apply--2"
+leaf fn 4 "vs.core/prog-h-hof-xfstep"
+leaf fn 5 "vs.core/rt-truthy?"
+leaf fn 6 "vs.core/prog-h-hof-xfstep-t"
+leaf fn 7 "vs.core/frame-create"
+leaf fn 8 "vs.core/rt-acc-set"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "vs.core/prog-h-hof-xfcat"
+leaf fn 11 "vs.core/prog--apply--3"
+leaf fn 12 "java.lang.UnsupportedOperationException"
+leaf fn 13 "a multi-input step over a stateful transducer stage"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+inline vs.core/prog--ensure-reduced--1
+inline vs.core/prog--reduced--1
+inline vs.core/prog-h-hof-bump
+layout value
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

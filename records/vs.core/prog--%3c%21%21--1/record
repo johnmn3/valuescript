@@ -1,10 +1,10 @@
 vs-record 1
 name vs.core/prog--<!!--1
 source src/vs/core.vs
-span sha256:a0f89380e40668889184c7870359b0d780c62b5a5d98ae5ccf1821bdbe979ece 1842
-module fn fn.wasm sha256:6f4f7af7428a8725fe2f1487eb01e1dc1179e894971856c5414e7afde58c4fab 2077 kind=1
+span sha256:69366d5ade9ee0b7fbb218d26bad22272fe4d486b68f82ebbd9e141c10360f70 1900
+module fn fn.wasm sha256:26efdd30927c14427ae8a67629ed3598048208764fbd0a762231426ba00ac9b8 2332 kind=1
 module clo-8ef0ae9c7a480afd clo-8ef0ae9c7a480afd.wasm sha256:98aa6d001ab08fe065c2aeb4cd05056d4173cd525b9d7565cc4ce7f98b3e426f 832 kind=1 cid=clo-8ef0ae9c7a480afd capc=0 argc=1
-module clo-98888141d0290856 clo-98888141d0290856.wasm sha256:5f9771e363a894ccaa7b8b5120c562d3c974b8e25a6ad8a2d689467720d32123 757 kind=1 cid=clo-98888141d0290856 capc=1 argc=1
+module clo-49bba6761f3996d3 clo-49bba6761f3996d3.wasm sha256:5f9771e363a894ccaa7b8b5120c562d3c974b8e25a6ad8a2d689467720d32123 757 kind=1 cid=clo-49bba6761f3996d3 capc=1 argc=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -18,23 +18,26 @@ leaf fn 9 "\x02:message"
 leaf fn 10 "not a stream"
 leaf fn 11 "throw-error"
 leaf fn 12 "\x02:state"
-leaf fn 13 "vs.core/rt-atom-peek"
-leaf fn 14 "\x02:putters"
-leaf fn 15 "vs.core/rt-vcount"
-leaf fn 16 "clo-8ef0ae9c7a480afd"
-leaf fn 17 "vs.core/prog-h-state-swap-loop!"
-leaf fn 18 "vs.core/rt-seqat"
-leaf fn 19 "identity"
-leaf fn 20 "\x02:vs.thread/ack"
-leaf fn 21 "vs.core/prog--vfuture-resolve--2"
-leaf fn 22 "\x02:closed"
-leaf fn 23 "vs.core/rt-truthy?"
-leaf fn 24 "vs.core/prog-h-mesh-active?"
-leaf fn 25 "vs.core/prog--vfuture--0"
-leaf fn 26 "clo-98888141d0290856"
-leaf fn 27 "vs.core/prog-h-future-deref"
-leaf fn 28 "java.lang.IllegalStateException"
-leaf fn 29 "<!!: no putter is parked on the stream and one thread cannot rendezvous with itself"
+leaf fn 13 "vs.core/-atom?"
+leaf fn 14 "vs.core/-volatile?"
+leaf fn 15 "js/kr.runtime_deref"
+leaf fn 16 "vs.core/rt-atom-peek"
+leaf fn 17 "\x02:putters"
+leaf fn 18 "vs.core/rt-vcount"
+leaf fn 19 "clo-8ef0ae9c7a480afd"
+leaf fn 20 "vs.core/prog-h-state-swap-loop!"
+leaf fn 21 "vs.core/rt-seqat"
+leaf fn 22 "\x02:vs.thread/ack"
+leaf fn 23 "vs.core/prog--vfuture-resolve--2"
+leaf fn 24 "\x02:closed"
+leaf fn 25 "vs.core/rt-truthy?"
+leaf fn 26 "vs.core/prog-h-mesh-active?"
+leaf fn 27 "vs.core/prog--vfuture--0"
+leaf fn 28 "identity"
+leaf fn 29 "clo-49bba6761f3996d3"
+leaf fn 30 "vs.core/prog-h-future-deref"
+leaf fn 31 "java.lang.IllegalStateException"
+leaf fn 32 "<!!: no putter is parked on the stream and one thread cannot rendezvous with itself"
 leaf clo-8ef0ae9c7a480afd 0 "\x02:putters"
 leaf clo-8ef0ae9c7a480afd 1 "vs.core/rt-nil"
 leaf clo-8ef0ae9c7a480afd 2 "vs.core/-c2-get3"
@@ -46,16 +49,17 @@ leaf clo-8ef0ae9c7a480afd 7 "\x02:takers"
 leaf clo-8ef0ae9c7a480afd 8 "vs.core/rt-vslice"
 leaf clo-8ef0ae9c7a480afd 9 "vs.core/rt-map0"
 leaf clo-8ef0ae9c7a480afd 10 "vs.core/rt-passoc"
-leaf clo-98888141d0290856 0 "\x02:closed"
-leaf clo-98888141d0290856 1 "vs.core/rt-nil"
-leaf clo-98888141d0290856 2 "vs.core/-c2-get3"
-leaf clo-98888141d0290856 3 "vs.core/rt-truthy?"
-leaf clo-98888141d0290856 4 "\x02:putters"
-leaf clo-98888141d0290856 5 "vs.core/rt-vcount"
-leaf clo-98888141d0290856 6 "\x02:takers"
-leaf clo-98888141d0290856 7 "vs.core/rt-vconj"
-leaf clo-98888141d0290856 8 "vs.core/rt-map0"
-leaf clo-98888141d0290856 9 "vs.core/rt-passoc"
+leaf clo-49bba6761f3996d3 0 "\x02:closed"
+leaf clo-49bba6761f3996d3 1 "vs.core/rt-nil"
+leaf clo-49bba6761f3996d3 2 "vs.core/-c2-get3"
+leaf clo-49bba6761f3996d3 3 "vs.core/rt-truthy?"
+leaf clo-49bba6761f3996d3 4 "\x02:putters"
+leaf clo-49bba6761f3996d3 5 "vs.core/rt-vcount"
+leaf clo-49bba6761f3996d3 6 "\x02:takers"
+leaf clo-49bba6761f3996d3 7 "vs.core/rt-vconj"
+leaf clo-49bba6761f3996d3 8 "vs.core/rt-map0"
+leaf clo-49bba6761f3996d3 9 "vs.core/rt-passoc"
+inline vs.core/-atom-or-volatile?
 inline vs.core/prog--swap-vals!--2
 inline vs.core/prog-h-stream-cell
 inline vs.core/prog-h-stream-check
@@ -66,4 +70,4 @@ inline vs.core/prog-h-stream-state
 inline vs.core/prog-h-stream-takers
 inline vs.core/prog-h-throwable
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

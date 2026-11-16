@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/shape-walk-inner
 source src/vs/macros.vs
 span sha256:e09ead6fd41413296b1c87cfa013217f929a44bd1f8202012e123322c1f24592 1946
-module fn fn.wasm sha256:be2e72494508e55982f46a183063d92818b1af56d01b4e322351c94ebc5d370e 10121 kind=1
+module fn fn.wasm sha256:d9f7615ec83ceca9c96aee70877d518c305984ddc40f3efcfb0602dbff85378b 10138 kind=1
 leaf fn 0 "vs.macros/-defined?"
 leaf fn 1 "fn?"
 leaf fn 2 "vs.form-runtime/isNumberForm"
@@ -51,4 +51,4 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec0
 inline vs.macros/arr-push
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

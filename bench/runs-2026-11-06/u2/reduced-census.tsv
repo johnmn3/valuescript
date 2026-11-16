@@ -1,0 +1,94 @@
+file:line	line (<= 100 chars)	disposition for a RDCD one-slot FORM frame
+src/vs/core.vs:7674	(defn prog-h-reduced? [x]	becomes the one-load typekey test (= (lazy-tag x) 1145259090); the map, sorted, count and :vs-type reads go
+src/vs/core.vs:7680	(if (rt-map? x) (if (rt-sorted? x) false (if (= (rt-count x) 2) (= (-c2-get3 x :vs-type (rt-nil)) "c	deleted: the sorted / count-2 / :vs-type probe (MEASURED 5% of the fold) is the first red's cause
+src/vs/core.vs:7681	(defn prog--reduced--1 [x] (rt-passoc (rt-passoc (rt-map0) :vs-type "clojure.lang.Reduced") :val x))	mints (frame-set-slot-offset (frame-create 1145259090 1) 0 x): a one-slot RDCD FORM frame, identity =
+src/vs/core.vs:7682	(defn prog--reduced?--1 [x] (prog-h-reduced? x))	unchanged: delegates to the one-load test
+src/vs/core.vs:7683	(defn prog--unreduced--1 [x] (if (prog-h-reduced? x) (-c2-get3 x :val (rt-nil)) x))	(frame-slot-offset x 0) replaces the :val read after the one-load test
+src/vs/core.vs:7684	(defn prog--ensure-reduced--1 [x] (if (prog-h-reduced? x) x (prog--reduced--1 x)))	unchanged: composes the two rows above
+src/vs/core.vs:1431	(defn lazy-seq? [x] (= (lazy-tag x) 1364417100))    ;; 'LZSQ'	the model: reduced? becomes (= (lazy-tag x) 1145259090), 'RDCD' 0x44434452, one guarded load
+src/vs/core.vs:1192	(if (prog-h-reduced? atm)	deref: the one-load RDCD typekey test replaces prog-h-reduced?'s map probe; the arm answers slot 0
+src/vs/core.vs:1193	(-c2-get3 atm :val (rt-nil))                ;; @(reduced x) is x	(frame-slot-offset atm 0) replaces the :val map read: deref answers the slot
+src/vs/core.vs:1206	(defn prog-h-derefable? [x]	unchanged by K3: a Reduced is not among @@'s second-level derefables today either; pre-existing, noted open
+src/vs/core.vs:7636	(if (prog-h-reduced? r) (-c2-get3 r :val (rt-nil)) (recur (prog--next s) r)))	(frame-slot-offset r 0) replaces the :val get; the test is the one-load typekey test
+src/vs/core.vs:7638	(if (prog-h-reduced? r)	unchanged call: prog-h-reduced? carries the one-load test
+src/vs/core.vs:7639	(-c2-get3 r :val (rt-nil))	(frame-slot-offset r 0) replaces the :val get
+src/vs/core.vs:7649	(if (prog-h-reduced? r)	unchanged call: prog-h-reduced? carries the one-load test
+src/vs/core.vs:7650	(-c2-get3 r :val (rt-nil))	(frame-slot-offset r 0) replaces the :val get
+src/vs/core.vs:7664	(if (prog-h-reduced? r)	unchanged call: prog-h-reduced? carries the one-load test; the first red's answering site
+src/vs/core.vs:7665	(-c2-get3 r :val (rt-nil))	(frame-slot-offset r 0) replaces the :val get: the line that answered 9 in the first red
+src/vs/core.vs:8022	(rt-call1 rf (prog--unreduced--1 (prog-h-xf-fold rf (prog-h-rf-a xs) out))))	unchanged: unreduced through the row; no field read here
+src/vs/core.vs:8025	(prog--reduced--1 acc)	unchanged: mints through the row; no field read here
+src/vs/core.vs:8030	(if (prog-h-reduced? acc2)	unchanged: tests through the helper; no field read here
+src/vs/core.vs:8032	(if stop (do (rt-acc-set stopped 0 true) (prog--reduced--1 acc2)) acc2)))	unchanged: mints through the row; no field read here
+src/vs/core.vs:8039	(if (prog-h-reduced? acc2)	unchanged: tests through the helper; no field read here
+src/vs/core.vs:8041	(if stop (do (rt-acc-set stopped 0 true) (prog--reduced--1 acc2)) acc2)))))))))))	unchanged: mints through the row; no field read here
+src/vs/core.vs:8049	(if (prog-h-reduced? a2) a2 (recur (+ i 1) a2)))	unchanged: tests through the helper; no field read here
+src/vs/core.vs:8057	(if (prog-h-reduced? a2) a2 (recur (+ i 1) a2)))	unchanged: tests through the helper; no field read here
+src/vs/core.vs:8262	(if (prog-h-reduced? (if (< m -1)	unchanged: tests through the helper; no field read here
+src/vs/core.vs:9172	(if (prog-h-reduced? r) (-c2-get3 r :val (rt-nil)) (recur (prog--next s) (+ i 1) r)))))	reduce-kv: (frame-slot-offset r 0) replaces the :val get; the test is the one-load test
+src/vs/core.vs:9178	(if (prog-h-reduced? r) (-c2-get3 r :val (rt-nil)) (recur (prog--next s) r))))))))	reduce-kv: (frame-slot-offset r 0) replaces the :val get
+src/vs/core.vs:13960	(if (prog-h-reduced? init)	reductions: unchanged, tests through the helper
+src/vs/core.vs:13961	(prog--list--1 (prog--unreduced--1 init))	reductions: unchanged, unreduced through the row
+src/vs/core.vs:14286	(if (prog-h-reduced? r) (prog--unreduced--1 r) (recur (prog--next s) r)))))	transduce's walk: unchanged, tests and unreduces through the rows
+src/vs/core.vs:14299	(if (prog-h-reduced? v) (rt-call1 f (prog--unreduced--1 v)) (recur x (+ j 1) v)))	the xf fold: unchanged, tests and unreduces through the rows
+src/vs/core.vs:14340	(if (prog-h-reduced? r) r (recur (prog--next s) r))))))	cat: unchanged, tests through the helper; a reduced stays reduced
+src/vs/core.vs:14363	(prog--reduced--1 (rt-passoc (rt-map0) :clojure.core/halt	halt-when: unchanged; its {:clojure.core/halt …} map rides in the frame's slot 0
+src/vs/core.vs:17386	(if (prog-h-reduced? r) (-c2-get3 r :val (rt-nil)) (recur (+ le 1) r)))	line-range-reduce: (frame-slot-offset r 0) replaces the :val get
+src/vs/core.vs:2565	(defn vs-reduced [val]	VSv1 stand-in (js-obj _reduced _value): deleted with the map row, brief K3 and rule 13
+src/vs/core.vs:2572	(defn vs-isReduced [x]	VSv1 duck test on _reduced: deleted; unreachable from a program (vs-reduce is no prog row)
+src/vs/core.vs:2281	(if (vs-isReduced nxt)	VSv1 reduce-carrier's early stop: deleted with vs-isReduced; no program reaches it
+src/vs/core.vs:2315	(if (vs-isReduced nxt)	VSv1 vs-reduce's early stop: deleted with vs-isReduced; no program reaches it
+src/vs/core.vs:4760	(vs-reduced r)	VSv1 take-transducer mints the duck-typed stand-in: deleted with vs-reduced
+src/vs/core.vs:4763	(if (> t2 n) (vs-reduced r) (rf r x))))))))))	VSv1 take-transducer's second mint: deleted with vs-reduced
+src/vs/core.vs:14608	(defn prog-h-host-obj? [x]	unchanged: a frame is no map; a Reduced never reaches the :vs-type host-object table again
+src/vs/core.vs:14627	(= t "clojure.lang.Reduced") true (= t "clojure.lang.TaggedLiteral") true (= t "java.lang.Class") tr	delete the "clojure.lang.Reduced" row: a frame never reaches prog-h-host-unseqable?; seqable? false by fallthrough
+src/vs/core.vs:6558	(defn prog-h-coll-map? [x] (if (rt-map? x) (if (< 1 (rt-typed-kind x)) false (if (prog-h-host-obj? x	unchanged: an RDCD frame is no rt-map?, so coll? associative? counted? answer false, Clojure's answers
+src/vs/core.vs:6575	(if (prog-h-pred-vec? x) true (if (prog-h-pred-seq? x) true (if (rt-map? x) (if (prog-h-host-unseqab	unchanged: nil? str? vec? seq? map? all false for the frame; seqable? false as RT.canSeq's
+src/vs/core.vs:6590	(if (prog-h-host-obj? x) (= (-c2-get3 x :vs-type (rt-nil)) "clojure.core.Promise") true)	unchanged: rt-map? false for the frame, ifn? false as Clojure's (a Reduced is no IFn)
+src/vs/core.vs:18780	(defn prog-h-type-is? [x t] (if (prog-h-host-obj? x) (= (-c2-get3 x :vs-type (rt-nil)) t) false))	unchanged: the :vs-type test for reader objects is never asked of a frame
+src/vs/core.vs:19002	(defn prog-h-vs-type [x]	unchanged: rt-map? and prog-h-struct? both false for the frame → nil; class-of falls to class-name-of
+src/vs/core.vs:15734	(defn prog-h-class-name [x]	add an RDCD arm "clojure.lang.Reduced" before :else; today the map arm names the stand-in PersistentArrayMap
+src/vs/core.vs:6498	(defn prog--type--1 [x] (rt-jstype x))	unchanged: jstype (program_runtime.vs:9000) has no Reduced arm; its total arm answers "object" for the frame
+src/vs/core.vs:3613	(let [o (prog-h-pr-object0 x)]         ; an instant, a record, a throwable, a Java object (UP1 D5)	today's printer path for the stand-in (3613 / 3619): prog-h-pr-object0 has no Reduced row, so the map printed
+src/vs/core.vs:3631	(print-scalar x)              ; non-Ref scalar	the frame takes this tb<0 fall-through into print-scalar; its RDCD arm sits beside the lazy test (3537)
+src/vs/core.vs:3537	(if (or (lazy-seq? x) (lazy-cell? x))	add the RDCD arm beside this lazy test: #object[clojure.lang.Reduced 0x<hex offset> {:status :ready, :val <pr slot 0>}]
+src/vs/core.vs:3539	(coll-print-str-rest x))))))))))))))	the fall-through an unarmed frame takes today: coll-print-str-rest (5669) prints #<Ref off>
+src/vs/core.vs:5669	(defn coll-print-str-rest [x]	today's end for an unarmed frame: #<Ref off> (5689); never reached once the 3537 arm exists
+src/vs/core.vs:13426	(defn prog-h-pr-object [x]	unchanged: no Reduced row exists to delete; a frame never reaches the map printers
+src/vs/core.vs:13452	(defn prog-h-pr-object0 [x]	unchanged: no Reduced row; the :vs-type read is never asked of a frame
+src/vs/interop.vs:256	(defn class-name-of	add an RDCD arm "clojure.lang.Reduced" before the map arm; class, instance? and supers read it
+src/vs/interop.vs:270	(string? t) (type-key->class-name t)  ; an ex-info too: {:vs-type "clojure.lang.ExceptionInfo" …} 	today's class row for the stand-in (measured: clojure.lang.Reduced); the frame no longer takes it
+src/vs/interop.vs:312	(defn class-of	unchanged: prog-h-vs-type nil for the frame, so class-name-of's new arm answers; class-for interns it
+src/vs/interop.vs:400	(defn instance-of?	through class-name-of's new arm; add a class-info row Reduced → [clojure.lang.IDeref] so (instance? IDeref r) holds
+src/vs/interop.vs:346	(defn direct-supers	direct-supers answers [java.lang.Object] for a class without class-info: register Reduced's IDeref interface
+src/vs/kernel/wasm/program_runtime.vs:23375	(wasm/defn- eqv_m [a b strict]	identity: 23377 answers a=b; two frames fall through lzfam_p, arr_kind, seqkind, mapp (all 0) to eq_raw → 0
+src/vs/kernel/wasm/program_runtime.vs:23377	(wasm/when (wasm/= a b) (wasm/return (wasm/zero? (nanbox a))))	the identity arm: (= r r) true; two distinct Reduced frames never reach a structural arm
+src/vs/kernel/wasm/program_runtime.vs:1936	(wasm/defn- eq_raw [a b]	two distinct frames: not nil, number, string, keyword, char or BOOL → 0 at 1978; identity = holds
+src/vs/kernel/wasm/program_runtime.vs:23336	(wasm/defn- seqkind [x]	0 for a frame: no builder, no knc root (k7_kncrootp's CID test 9854-9860); no sequential arm
+src/vs/kernel/wasm/program_runtime.vs:23349	(wasm/defn- mapp [x]	0 for a frame (k7_kncrootp's CID test); eqv_m's map arm never sees a Reduced
+src/vs/kernel/wasm/program_runtime.vs:23172	(wasm/defn- lzfam_p [x]	0 for a frame: typekey 'RDCD' is neither 'LZSQ' nor 'CONS'; no realise-whole arm
+src/vs/kernel/wasm/program_runtime.vs:13540	(wasm/defn- wide_of [x out]	hash: no typekey arm matches; falls to wide_ident (13598), the identity hash, Clojure's Object.hashCode
+src/vs/kernel/wasm/program_runtime.vs:13598	(wide_ident x out)))	the identity-hash tail an RDCD frame takes: xxh3 of its block offset (13363)
+src/vs/kernel/wasm/program_runtime.vs:13315	(wasm/defn- hc_kind [x]	0 for a frame: no memoised hash word written; hash_raw (13615) folds wide_of on each call
+src/vs/kernel/wasm/program_runtime.vs:13600	(wasm/defn- coll_hash [it k]	never reached by a Reduced: rt-hash-ordered (85821) calls pitems first, which throws at 19999 as Clojure's
+src/vs/kernel/wasm/program_runtime.vs:85821	(wasm/defn f1301g {:export "prog:vs.core/rt-hash-ordered"} [x]	rt-hash-ordered: pitems refuses the frame before coll_hash, as Clojure's hash-ordered-coll refuses a Reduced
+src/vs/kernel/wasm/program_runtime.vs:19974	(wasm/defn- pitems [c]	a Reduced is no seq, lazy, text or map: pthrow_iseq (19999), Clojure's 'Don't know how to create ISeq'
+src/vs/kernel/wasm/program_runtime.vs:22873	(wasm/defn- typed_kind [x]	0 for a frame: meta_off (22800) is 0 off a knc root; the record and deftype marks never fire
+src/vs/kernel/wasm/program_runtime.vs:9000	(wasm/defn jstype [x]	no Reduced arm; the total arm answers "object" for the frame (9037), as for the stand-in map today
+src/vs/kernel/wasm/program_runtime.vs:11721	(wasm/defn irtk [node]	the irtk row answers 0 off irshape's table (11471); the program's ir-type-key reads @+0 as core.vs:1554's LZST test shows
+src/vs/kernel/wasm/program_runtime.vs:9570	(wasm/defn f384 {:export "prog:frame-create/2"} [tk n]	the mint: typekey @0, FORM mark @4, complement @8, count 1 @16, slot 0 @24, nil-initialised
+src/vs/kernel/wasm/eve.vs:4112	(wasm/defn- _slot_image	tier 0 no (in slab), tier 1 no (asize 32 < 288), tier 2 span -1, _val_kind 0: tier 4
+src/vs/kernel/wasm/eve.vs:4214	;; Tier 4 tail — block_off + explicit zero pad.	identity image: offset @+16, zeros, EXTCID_F_IDENT — as LZST (retire.vs:169); a Reduced seals by identity
+src/vs/kernel/wasm/eve.vs:4101	(wasm/defn- _slot_flat_kind [tk]	no RDCD here: a Reduced is not a flat-bytes value; it stays tier 4
+src/vs/kernel/wasm/eve.vs:2625	(wasm/defn- _val_kind [v]	0 for the frame: not STRING_LEAF, not KEYWORD, not a flat kind
+src/vs/kernel/wasm/eve.vs:3112	(wasm/defn- _tier2_span [lo :- :i64 hi :- :i64]	-1: the frame's words @0..15 are no scalar CID
+src/vs/kernel/wasm/tally.vs:755	(wasm/defn- tl_value_form [lo]	add (wasm/= lo 1145259090) 'RDCD' to the list: tl_formp then reads the frame as a value form
+src/vs/kernel/wasm/tally.vs:766	(wasm/defn- tl_formp [b lo]	with the row: mark @+4, complement @+8, n=1 @+16, slots in range → 1; the frame's slot is read
+src/vs/kernel/wasm/tally.vs:776	(wasm/defn- tl_rawformp [b lo]	today's reading of an unlisted 'RDCD': a raw frame, walked when held, never freed (a silent leak)
+src/vs/kernel/wasm/tally.vs:814	(wasm/defn- tl_freeable [b]	freeable through 864 (tl_formp) once listed; today refused as a raw frame — the leak the row removes
+src/vs/kernel/wasm/tally.vs:864	(tl_formp b lo)))	the arm that frees a listed value form: an RDCD frame reaches it with the row
+src/vs/kernel/wasm/tally.vs:898	(wasm/defn- tl_slots [mode wl v from to]	walks the frame's one slot as an edge through 1065-1066; slot 0 pushed by tl_push_ref
+src/vs/kernel/wasm/tally.vs:990	(wasm/when (wasm/= lo (wasm/global-get RT_TK_LZST))	no RDCD arm needed here: slot 0 is a value, no raw-int slot to skip (contrast LZST, 986-991)
+src/vs/kernel/wasm/tally.vs:1065	(wasm/when (tl_formp b lo)	the generic FORM arm: n=1 slot walked, so slot 0 is an edge for the HOLD and DROP walks
+src/vs/kernel/wasm/tally.vs:1074	(wasm/when (tl_rawformp b lo)	today's arm for the unlisted typekey: walked, but tl_freeable refuses it
+src/vs/kernel/wasm/retire.vs:175	(wasm/global RT_TK_LZST     1414748748)   ;; 'LZST' 0x54535A4C	add RT_TK_RDCD 1145259090 beside it if a kernel arm names the key; tl_value_form spells 'vsx ' as a literal

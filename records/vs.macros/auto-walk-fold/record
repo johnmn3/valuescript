@@ -1,0 +1,58 @@
+vs-record 1
+name vs.macros/auto-walk-fold
+source src/vs/macros.vs
+span sha256:38a911c5d5dab6a7fe9e7d2dd172b3b41e14c81aa0ec47d2111554b6bd83891c 2964
+module fn fn.wasm sha256:1f2a17893034af1e7d43deeda759c8a42b968b770c3a723b4f2bb877a4bd14e8 15910 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.kernel-collections/reader_accum_new"
+leaf fn 3 "vs.kernel-collections/reader_accum_push"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vs.form-runtime/makeVector"
+leaf fn 7 "init"
+leaf fn 8 "__f"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "s"
+leaf fn 12 "rp"
+leaf fn 13 "vs.macros/-strict-eq"
+leaf fn 14 "vs.macros/-f1-beta"
+leaf fn 15 "g"
+leaf fn 16 "_"
+leaf fn 17 "fp"
+leaf fn 18 "vs.macros/-vec6"
+leaf fn 19 "if"
+leaf fn 20 "rt-indexed?"
+leaf fn 21 "vs.core"
+leaf fn 22 "vs.form-runtime/makeList"
+leaf fn 23 "vs.macros/-f1-arm2"
+leaf fn 24 "let"
+leaf fn 25 "rt-range-parts"
+leaf fn 26 "vs.macros/-f1-armc"
+leaf fn 27 "vs.macros/-f1-arm3"
+leaf fn 28 "line-range?"
+leaf fn 29 "r"
+leaf fn 30 "transduce"
+leaf fn 31 "vs.macros/-f1-apply"
+leaf fn 32 "vs.macros/-f1-bindings"
+leaf fn 33 "vs.macros/-f1-helper"
+inline vs.macros/-acc-into
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-acc1
+inline vs.macros/-acc3
+inline vs.macros/-f1-t
+inline vs.macros/-f1-tj
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-make-list
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec1
+inline vs.macros/-vec2
+inline vs.macros/-vec4
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

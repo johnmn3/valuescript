@@ -1,0 +1,12 @@
+SCOPE-OPEN fn/6 loop first-impure=call:nth
+SCOPE-OPEN fn/3 loop first-impure=call:nth
+V 0 409 1409
+V 1 4307 1409
+V 2 2339 1409
+S 0 0 0 0
+E 731 15272 0 0
+Z 6056 2402273 2854 8910
+I 730 1403 1466 13865
+B 908 1239 77 25959
+L 1220666 19 5 30
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-meta!)

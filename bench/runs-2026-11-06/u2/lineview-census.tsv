@@ -1,0 +1,261 @@
+# u2/lineview-census.tsv — the cheap line view's census (brief §2.4, K4), re-grepped at HEAD e202678a3 on claude/vs-1brc-o4c, 2026-11-06 02:45 PM ET. Columns: family / file:line / line text (<=100 chars) / stratum → landing / disposition — why.
+family	file:line	line text	stratum → landing	disposition — why
+seqkind	program_runtime.vs:9983	(wasm/set! k (seqkind x))	port → U2.2	promote — a map key is stored by its canonical seal image; a view key promotes to a vector before k7tokey
+seqkind	program_runtime.vs:13317	(wasm/when (wasm/= (seqkind x) 1) (wasm/return 2))	port → U2.2	native arm — answer 0 for the view: no root digest keys hmemo, so hash folds the lines on each call
+seqkind	program_runtime.vs:13318	(wasm/when (wasm/= (seqkind x) 2) (wasm/return 3))	port → U2.2	native arm — the list test; a view is neither kind, so hc_kind answers 0 and nothing memoises it
+seqkind	program_runtime.vs:13523	(wasm/set! ek (seqkind e))	port → U2.2	native arm — an entry-shaped item: seqat over kind 5 reads lines 0 and 1 as a 2-vector would; inherits seqat's arm
+seqkind	program_runtime.vs:13595	(wasm/set! k (seqkind x))	port → U2.2	native arm — kind 5 reaches wide_seq, which folds the lines through seqn/seqat: hash equals the vector of lines
+seqkind	program_runtime.vs:18603	(wasm/set! k (seqkind it))	port → U2.2	promote — items as a kernel VEC is the promotion itself: kind 5 takes the generic vjl loop over seqat
+seqkind	program_runtime.vs:19034	(wasm/when (wasm/= (seqkind l) 2) (wasm/return (accvec (lix l))))	port → U2.2	native arm — reached only from core.vs's T_LIST arm (type-byte 19); a view (type-byte -1) never arrives; no edit
+seqkind	program_runtime.vs:19058	(wasm/set! k (seqkind c))	port → U2.2	native arm — last = line n-1 through seqn/seqat's view arm; inherits
+seqkind	program_runtime.vs:19068	(wasm/set! k (seqkind c))	port → U2.2	native arm — second = line 1 through seqat's view arm; inherits
+seqkind	program_runtime.vs:19977	(wasm/when (seqkind c) (wasm/return c))	port → U2.2	native arm — the view is its own items: a nonzero kind returns c and every walker indexes it by seqat
+seqkind	program_runtime.vs:20008	(wasm/when (wasm/not= (seqkind it) 2) (wasm/return it))	port → U2.2	native arm — not kind 2: the view comes back as itself; nothing to copy
+seqkind	program_runtime.vs:20037	(wasm/set! k (seqkind it))	port → U2.2	native arm — reduce over kind 5 walks the lines by seqat; U2.2's native line-by-line reduce (brief §2.2) replaces the loop
+seqkind	program_runtime.vs:20066	(wasm/set! k (seqkind it))	port → U2.2	native arm — apply spreads the lines as arguments through seqat; inherits
+seqkind	program_runtime.vs:20247	(wasm/set! k (seqkind it))	port → U2.2	native arm — concat reads every line in order through seqat; inherits
+seqkind	program_runtime.vs:21584	(wasm/set! k (seqkind it))	port → U2.2	native arm — take/drop read the first n lines through seqat; inherits
+seqkind	program_runtime.vs:21729	(wasm/set! k (seqkind it))	port → U2.2	native arm — first = line 0 through seqat's view arm; inherits
+seqkind	program_runtime.vs:22193	(wasm/set! k (seqkind it))	port → U2.2	native arm — the binding-pairs vector is never a view; the seqat walk is generic either way; no edit
+seqkind	program_runtime.vs:22390	(wasm/set! k (seqkind it))	port → U2.2	native arm — the arity table is never a view; the generic seqat walk needs nothing
+seqkind	program_runtime.vs:22526	(wasm/set! k (seqkind fs))	port → U2.2	native arm — the juxt fn vector is never a view (lines are strings); generic walk; no edit
+seqkind	program_runtime.vs:22559	(seqat st (seqkind st) 0)))	port → U2.2	native arm — the multimethod state vector is never a view; generic seqat; no edit
+seqkind	program_runtime.vs:22602	(wasm/set! k (seqkind fs))	port → U2.2	native arm — the vfn arities vector is never a view; generic seqat; no edit
+seqkind	program_runtime.vs:23061	(wasm/when (wasm/bit-or (wasm/<=u r 65535) (wasm/not= (seqkind r) 1)) (wasm/return r))	port → U2.2	native arm — kind 5 is no kind-1 vector: seq_from_raw's seqn/seqat walk builds the list of lines; inherits
+seqkind	program_runtime.vs:23142	(wasm/set! k (seqkind it))	port → U2.2	native arm — pitems answers the view, kind 5 nonzero; seqn then seq_from walk the lines; inherits
+seqkind	program_runtime.vs:23383	(wasm/set! ka (seqkind a))	port → U2.2	native arm — ka 5 skips the two-vector seal path; equal count then the positional seqat walk equal the vector of lines
+seqkind	program_runtime.vs:23384	(wasm/set! kb (seqkind b))	port → U2.2	native arm — kb 5: positional walk against a vector, list, builder or view, as Clojure's = across sequential kinds
+seqkind	program_runtime.vs:23684	(wasm/set! k (seqkind c))	port → U2.2	native arm — join renders each line through seqat; lix leaves kind 5 as is; inherits
+seqkind	program_runtime.vs:25005	(wasm/defn f1080 {:export "prog:vs.core/rt-seqkind"} [it] (cbox_i32 (seqkind it)))	port → U2.2	native arm — exports kind 5 to core.vs; corpus sites testing k=1 for vector-only behaviour get their own rows (core-row)
+seqkind	program_runtime.vs:25193	(wasm/set! k (seqkind it))	port → U2.2	native arm — the line count through seqn's view arm (the offsets cache); inherits
+seqkind	program_runtime.vs:25197	(seqat it (seqkind it) (wasm/+ (wasm/shl (uzp hi) 12) (uzp lo))))	port → U2.2	native arm — line i through seqat's view arm; inherits
+seqkind	program_runtime.vs:25409	(wasm/defn f1148 {:export "prog:vs.core/rt-vec?"} [x] (box_bool (wasm/= (seqkind x) 1)))	port → U2.2	native arm — stays the kernel-root test (false): its core callers (vec, subvec, rseq, pmap-count) use root ops and get view rows
+seqkind	program_runtime.vs:27985	(wasm/when (wasm/= (seqkind it) 2) (wasm/set! it (lix it)))	port → U2.2	native arm — not kind 2: the items are read by seqat into the work array; inherits
+seqkind	program_runtime.vs:27986	(wasm/set! k (seqkind it))	port → U2.2	native arm — kind 5: seqn/seqat fill the item array; the answer is a builder SEQ, as for a vector
+seqkind	program_runtime.vs:85824	(cbox_i32 (coll_hash it (seqkind it)))))	port → U2.2	native arm — coll_hash(it, 5) runs wide_seq over the lines: equals the vector's hash-ordered-coll
+seqkind	program_runtime.vs:85830	(wasm/drop (wide_items_unord it (seqkind it) s))	port → U2.2	native arm — wide_items_unord over kind 5 reads through seqn/seqat; inherits
+seqkind	program_runtime.vs:86682	(wasm/set! k (seqkind it))	port → U2.2	native arm — the rest arguments spread through seqat; a view as rest args is legal; inherits
+kvecp	program_runtime.vs:3581	(wasm/when (kvecp x)	port → U2.2	native arm — class name: add the view's typekey beside kvecp so nclass answers clojure.lang.PersistentVector
+kvecp	program_runtime.vs:5322	(wasm/when (kvecp x)	port → U2.2	native arm — kvecp 0 and k7_kncrootp 0 lead to the TOTAL tail's 0: a view is no array; no edit
+kvecp	program_runtime.vs:9024	(wasm/when (kvecp x) ;; kernel T_VEC	port → U2.2	native arm — kvecp 0 falls to the TOTAL tail's "object", what a vector answers; no edit
+kvecp	program_runtime.vs:10341	(wasm/when (wasm/zero? (kvecp coll)) (wasm/unreachable))	port → U2.2	native arm — the trap guard stays: core.vs routes to k7nthv only at type-byte 18; the view's nth arm is prog--nth--2's
+kvecp	program_runtime.vs:12013	(wasm/when (wasm/zero? (kvecp v)) (wasm/return 0)) ;; not a kernel T_VEC either	port → U2.2	native arm — 0 for a non-VEC: aget of a view is no array read, as Clojure refuses it; no edit
+kvecp	program_runtime.vs:17199	(wasm/when (kvecp v)	port → U2.2	promote — a push onto a view: conj promotes to a kernel VEC first (brief), then vec_conj; vjl never sees a view
+kvecp	program_runtime.vs:19191	(wasm/when (kvecp x) (wasm/return 6))	port → U2.2	native arm — answer class 6 for the view so compare orders it as a vector; the element compare walks seqat
+kvecp	program_runtime.vs:25152	(wasm/defn f1106 {:export "prog:vs.core/rt-kvec?"} [x] (box_bool (kvecp x)))	port → U2.2	native arm — stays strict (false): prog-h-pred-vec? gains the view test beside rt-kvec?/rt-vecform? (core.vs:6533)
+k7_tag-18	program_runtime.vs:9841	(wasm/= (k7_tag x) 18))	port → U2.2	native arm — the strict kernel-VEC test: the view's typekey is no root CID; stays false; no edit
+k7_tag-18	program_runtime.vs:10285	(wasm/when (wasm/not= (k7_tag coll) 18) (wasm/unreachable))	port → U2.2	native arm — the non-VEC trap stays; the view never arrives (core.vs dispatches type-byte 18 first)
+k7_tag-18	program_runtime.vs:10368	(wasm/when (wasm/not= (k7_tag coll) 18) (wasm/unreachable))	port → U2.2	native arm — contains? reaches k7vhi only at type-byte 18; the view answers through prog--contains?--2's rt-seqkind/rt-seqn
+k7_tag-18	program_runtime.vs:19972	(wasm/when (wasm/not= (k7_tag x) 18) (wasm/return 0))	port → U2.2	native arm — a view is never a MapEntry: the non-18 tag answers 0; no edit
+k7_tag-18	program_runtime.vs:21613	(wasm/when (wasm/bit-and (k7_kncrootp m) (wasm/= (k7_tag m) 18))	port → U2.2	promote — assoc on a view: promote to a kernel VEC (items_vec) before pvassoc; otherwise pthrow_cast refuses it
+k7_tag-18	program_runtime.vs:22802	(wasm/when (wasm/= (k7_tag x) 18) (wasm/return 404))	port → U2.2	native arm — no root slot → 0: meta of a view is nil; with-meta promotes through prog--vec--1 first
+k7_tag-18	program_runtime.vs:23340	(wasm/when (wasm/= (k7_tag x) 18) (wasm/return 1))	port → U2.2	native arm — THE KEYSTONE: add the view typekey → kind 5 after the tag tests; seqn/seqat get the arms (count, line i)
+k7_tag-18	program_runtime.vs:24071	(wasm/bit-or (wasm/= (k7_tag f) 237) (wasm/= (k7_tag f) 18)))	port → U2.2	native arm — a vector is callable: add the view's typekey so (lines i) answers line i
+_seq_root_kind	eve.vs:4544	(wasm/defn- _seq_root_kind [x]	kernel-source → U2.1 rebuild	native arm — answers 0: the view has no VEC_ROOT_CID and no seal; = falls to eqv_m's walk (K6 rig seq_root_kind_lineview)
+_seq_root_kind	eve.vs:4567	(wasm/when (_seq_root_kind a)	kernel-source → U2.1 rebuild	native arm — 0 → the view carries no ATTESTED band; the attest compare is skipped; inherits
+_seq_root_kind	eve.vs:4570	(wasm/when (_seq_root_kind b)	kernel-source → U2.1 rebuild	native arm — same for the right side; inherits the 0
+_seq_root_kind	eve.vs:4596	(wasm/let [ka :- :i32 (_seq_root_kind a)	kernel-source → U2.1 rebuild	native arm — ka 0 → -1: a seal never decides a view's =; the caller walks the lines
+_seq_root_kind	eve.vs:4600	(wasm/when (wasm/not= ka (_seq_root_kind b)) (wasm/return -1))	kernel-source → U2.1 rebuild	native arm — a vector against a view: kinds differ → -1 → the positional walk; inherits
+_seq_root_kind	attest.vs:61	(wasm/when (wasm/zero? (_seq_root_kind block)) (wasm/return -2))	kernel-source → U2.1 rebuild	promote — -2 for a non-root stands: a view is attested only after promotion to a vector root
+_seq_root_kind	attest.vs:87	(wasm/when (wasm/zero? (_seq_root_kind block)) (wasm/return -2))	kernel-source → U2.1 rebuild	promote — root_stamp refuses the view (-2) as any non-root; stamp the promoted vector
+arm	program_runtime.vs:13315	(wasm/defn- hc_kind [x]	port → U2.2	native arm — hc_kind 0 for the view: no root digest keys the memo; the hash is recomputed over the cached offsets
+arm	program_runtime.vs:13540	(wasm/defn- wide_of [x out]	port → U2.2	native arm — the lzfam/seqkind dispatch reaches wide_seq with kind 5; nothing else changes: hash = the vector's
+arm	program_runtime.vs:13600	(wasm/defn- coll_hash [it k]	port → U2.2	native arm — wide_seq(it, 5) then fold_wide: the ordered fold over the lines
+arm	program_runtime.vs:19974	(wasm/defn- pitems [c]	port → U2.2	native arm — the view is its own items (seqkind nonzero → c); the walkers index it by seqat
+arm	program_runtime.vs:23375	(wasm/defn- eqv_m [a b strict]	port → U2.2	native arm — ka/kb 5: equal counts then the positional walk; = holds against a vector or list of the same lines
+prog-h-pred-vec?	core.vs:6532	(defn prog-h-pred-vec? [x]	corpus → U2.2	native arm — add the view's typekey test (rt-lineview?) beside rt-kvec?/rt-vecform?/rt-acc?: every predicate below then answers
+prog-h-pred-vec?	core.vs:6549	(defn prog--sequential?--1 [x] (if (< 0 (rt-arr-kind x)) false (if (prog-h-pred-vec? x) true (prog-h	corpus → U2.2	native arm — inherits true: arr-kind 0, pred-vec? true
+prog-h-pred-vec?	core.vs:6569	(if (prog-h-pred-vec? x) true (if (rt-klist? x) (not (rt-cons? x)) (prog-h-coll-map? x))))))	corpus → U2.2	native arm — counted? inherits pred-vec? true; the count is the cached line count
+prog-h-pred-vec?	core.vs:6575	(if (prog-h-pred-vec? x) true (if (prog-h-pred-seq? x) true (if (rt-map? x) (if (prog-h-host-unseqab	corpus → U2.2	native arm — seqable? inherits pred-vec? true; seq walks the lines
+prog-h-pred-vec?	core.vs:6587	(if (prog-h-pred-vec? x)	corpus → U2.2	native arm — inherits true; the call itself needs leg_ifnp's view arm (program_runtime.vs:24071)
+prog-h-pred-vec?	core.vs:7708	(if (prog-h-pred-vec? x)	corpus → U2.2	native arm — (empty lines) answers [] with no walk; inherits
+prog-h-pred-vec?	core.vs:9167	(if (prog-h-pred-vec? m)	corpus → U2.2	native arm — index/line pairs through rt-seqat's view arm; U2.2's native reduce (brief §2.2) covers it
+prog-h-pred-vec?	core.vs:9494	(if (prog-h-pred-vec? m)	corpus → U2.2	native arm — [i (nth lines i)] through rt-seqn/rt-seqat; inherits
+prog-h-pred-vec?	core.vs:10109	(if (prog-h-pred-vec? x)	corpus → U2.2	promote — with-meta promotes (brief): prog--vec--1 builds the vector of lines, then rt-root-with-meta
+prog-h-pred-vec?	core.vs:10980	(if (prog-h-pred-vec? x) (rt-win-fresh? (rt-seqat x 1 1) q0 q1 q2) true))	corpus → U2.2	native arm — passes kind 1 literally to rt-seqat; read rt-seqkind instead so a view (never atom state) cannot misread
+prog-h-pred-vec?	core.vs:11288	o (if (prog-h-pred-vec? o0) o0 (rt-vec0))]	corpus → U2.2	native arm — the atom's watch-order vector is internal; a view never reaches it; no edit
+prog-h-pred-vec?	core.vs:11307	(if (prog-h-pred-vec? o0) (prog-h-state-order-del o0 key1) (rt-vec0))))	corpus → U2.2	native arm — the same internal watch-order vector; no edit
+prog-h-pred-vec?	core.vs:13239	(prog-h-pred-vec? x) "vector"	corpus → U2.2	native arm — the protocol dispatch key "vector": inherits pred-vec? true, so vector impls extend to the view
+prog-h-pred-vec?	core.vs:13607	(if (prog-h-pred-vec? x) true (prog-h-pred-seq? x))))	corpus → U2.2	native arm — inherits true: the printer treats the view as a collection
+prog-h-pred-vec?	core.vs:13648	(if (prog-h-pred-vec? x)	corpus → U2.2	native arm — prints [ … ] over (prog--seq x): the seq walks the lines; inherits
+prog-h-pred-vec?	core.vs:13782	(if (prog-h-pred-vec? c)	corpus → U2.2	promote — transient promotes (brief): prog-h-cat pushes the lines into a builder, which is the promotion
+prog-h-pred-vec?	core.vs:13994	(if (prog-h-pred-vec? c)	corpus → U2.2	native arm — replace over a vector answers a vector: walk the lines by rt-seqat into a fresh vector
+prog-h-pred-vec?	core.vs:14056	(if (if (prog-h-pred-vec? c) true (if (prog-h-pred-seq? c) true (if (rt-map? c) (if (rt-set? c) (if 	corpus → U2.2	native arm — items through rt-items (pitems: the view itself), then the Fisher-Yates builder; inherits
+prog-h-pred-vec?	core.vs:14185	(if (if (prog-h-pred-vec? parent) (prog-h-pred-vec? child) false)	corpus → U2.2	native arm — isa? over vectors: the element-wise walk goes through rt-seqat; inherits
+prog-h-pred-vec?	core.vs:15762	(prog-h-pred-vec? x) "clojure.lang.PersistentVector"	corpus → U2.2	native arm — clojure.lang.PersistentVector: inherits; the earlier arms (klist, lzclass, seq?, map?, arr-kind, map-entry) answer false
+prog-h-pred-vec?	core.vs:17672	(if (prog-h-pred-vec? b)	corpus → U2.2	native arm — destructuring a binding form: a view is never a binding vector; generic; no edit
+prog-h-pred-vec?	core.vs:17986	(if (prog-h-pred-vec? x)	corpus → U2.2	native arm — pprint [ … ] over (prog--seq x); inherits
+prog-h-pred-uvec?	core.vs:238	(declare prog-h-pr-object0 prog-h-pr-reader-obj prog-h-pred-uvec? prog-h-print-text? prog-h-promise-	corpus → U2.2	native arm — a declare of the predicate; nothing dispatches here; no edit
+prog-h-pred-uvec?	core.vs:6545	(defn prog--vector?--1 [x] (prog-h-pred-uvec? x))	corpus → U2.2	native arm — vector? inherits pred-uvec? true: pred-vec? true and arr-kind 0
+prog-h-pred-uvec?	core.vs:6548	(defn prog-h-pred-uvec? [x] (if (prog-h-pred-vec? x) (= 0 (rt-arr-kind x)) false))	corpus → U2.2	native arm — pred-vec? true and rt-arr-kind 0 (arr_kind tests acc_is first; a view is no builder) → true; also PLAN's pred-vec? line
+prog-h-pred-uvec?	core.vs:6555	(if (prog-h-pred-uvec? x) true (if (prog-h-pred-seq? x) true (prog-h-coll-map? x))))	corpus → U2.2	native arm — coll? inherits pred-uvec? true; nothing else to add
+prog-h-pred-uvec?	core.vs:6559	(defn prog--indexed?--1 [x] (prog-h-pred-uvec? x))	corpus → U2.2	native arm — indexed? inherits pred-uvec? true; nth by index answers lines
+prog-h-pred-uvec?	core.vs:6560	(defn prog--reversible?--1 [x] (if (prog-h-pred-uvec? x) true (if (rt-map? x) (rt-sorted? x) false))	corpus → U2.2	native arm — inherits true; rseq itself needs prog--rseq--1's view test (core-row 7789)
+prog-h-pred-uvec?	core.vs:6562	(if (prog-h-pred-uvec? x) true (if (rt-map? x) (if (rt-set? x) false (prog-h-coll-map? x)) false)))	corpus → U2.2	native arm — associative? inherits pred-uvec? true; get by index answers lines
+prog-h-pred-uvec?	core.vs:17414	(defn rt-indexed? [x] (prog-h-pred-uvec? x))	corpus → U2.2	native arm — NEW at HEAD. F1's arm-2 door: true is right, but U2.2's door tests the view for arm (a) first
+type-byte	core.vs:276	(declare rt-kstat-slot rt-kstat-tally rt-kstat-unit-reclaimed rt-kstat-unit-scan-visits rt-ktag rt-k	corpus → U2.2	native arm — a declare of rt-kvec?; nothing dispatches here
+type-byte	core.vs:306	(declare rt-vcount rt-vec-in? rt-vec0 rt-vec? rt-vecform? rt-vfn)	corpus → U2.2	native arm — a declare of rt-vecform?; nothing dispatches here
+type-byte	core.vs:735	(if (= (type-byte x) 18)	corpus → U2.2	native arm — as-host-array: a view (type-byte -1) wraps as the Cons (x); pass it through beside 18 once vs-count/-c2-nth2 have view arms
+type-byte	core.vs:1734	(if (= (type-byte v) 18)	corpus → U2.2	native arm — a 2-line view [k v] element skips this arm (tb -1); add the view test so -c2-nth3 destructures it
+type-byte	core.vs:1753	(if (= (type-byte v) 18)	corpus → U2.2	native arm — the HAMT sibling: add the view test so the entry destructures through -c2-nth3
+type-byte	core.vs:4286	;; A kernel VEC (type-byte 18) is read first, whole, by `vector-nth2` (ground.json -> program-runtim	corpus → U2.2	native arm — a comment on -c2-nth2's VEC arm; the arm's row is 4290
+type-byte	core.vs:4290	(if (= (type-byte coll) 18)	corpus → U2.2	native arm — add the view arm beside the VEC fast path: nth = line idx from offsets cache; the tail throws unsupported
+type-byte	core.vs:5046	(let [vals2 (if (and (= (type-byte vals) 18) (not (= tb 18)))	corpus → U2.2	promote — conj onto a view promotes (brief): route tb -1 receivers to the promotion before conj-slab-arm; vals is never a view
+type-byte	core.vs:5396	(if (= (type-byte m) 18)	corpus → U2.2	native arm — a 2-line view [k v] entry conj'd onto a map: add the view test so it destructures through -c2-nth3
+type-byte	core.vs:6239	(if (if (if (rt-kvec? c) true (rt-vecform? c)) (if (rt-num? n) (> n 2147483647) false) false)	corpus → U2.2	native arm — IDrop's int-range check for a vector: include the view (vector? true) so drop checks n as a vector's
+type-byte	core.vs:6263	(if (if (= (type-byte c) 18) (rt-int32? i) false)	corpus → U2.2	native arm — add the view arm beside the VEC fast path: nth = line i (cached string), bounds from the offsets
+type-byte	core.vs:6275	(if (= (type-byte c) 18)	corpus → U2.2	native arm — the same arm; without it the tail throws nth: unsupported collection type
+type-byte	core.vs:6286	(if (if (= (type-byte c) 18) (rt-int32? i) false) ;; a kernel VEC at an INT32 index first (as prog--	corpus → U2.2	native arm — the not-found arity inherits rt-seqkind/rt-seqn/rt-seqat's view arm; the VEC fast path stays
+type-byte	core.vs:6533	(if (rt-kvec? x)	corpus → U2.2	native arm — rt-kvec? stays strict; the view test is added as a sibling (rt-lineview?) in this defn
+type-byte	core.vs:6535	(if (rt-vecform? x)	corpus → U2.2	native arm — rt-vecform? is the 'vec ' FORM test; the view's typekey differs; the sibling test covers it
+type-byte	core.vs:17194	(defn prog-h-struct? [x] (= (type-byte x) 26))	corpus → U2.2	native arm — type-byte 26 is a struct (Unit 1's LineRange); the view is no struct: answers false; no edit
+core-row	core.vs:429	(if (= tb 18) (vector-count coll) ;; 0x12 T_VEC	corpus → U2.2	native arm — count: a view (type-byte -1) falls to count-nonslab → coll-count-rest, which walls; add the arm (cached line count)
+core-row	core.vs:19969	(defn prog--count--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (if (line-range? x) (prog-h-struct	corpus → U2.2	native arm — the entry: line-range? false, (count x) → vs-count's switch, which gets the view arm (429)
+core-row	core.vs:4278	(if (= tb 18) (vector-get-arm coll k not-found)	corpus → U2.2	native arm — get by index: tb -1 falls to coll-get-rest's ordinary miss (not-found); add the view arm (line k)
+core-row	core.vs:5985	k (if (rt-nil? it) 0 (rt-seqkind it))]	corpus → U2.2	native arm — seq: rt-items answers the view, kind 5 → prog-h-seq-plain over rt-seqat; the cells hold the cached line strings
+core-row	core.vs:6539	(defn prog-h-pred-seq? [x]	corpus → U2.2	native arm — prog-h-pred-seq?: none of its four tests sees the view; seq? false and seqable? true, as a vector's
+core-row	core.vs:6541	(defn prog--seq?--1 [x] (prog-h-pred-seq? x))	corpus → U2.2	native arm — seq? answers false by construction: the view is no klist, seqview, lazy carrier or LineRange; pin it
+core-row	core.vs:6544	(defn prog--list?--1 [x] (if (rt-klist? x) (not (rt-cons? x)) false))	corpus → U2.2	native arm — list? answers false: rt-klist? is false for the view; pin it
+core-row	core.vs:6458	(let [k (rt-seqkind c)]	corpus → U2.2	native arm — peek: the k=1 test picks the LAST item; kind 5 takes the vector branch (last line), not the list's first
+core-row	core.vs:6469	(let [k (rt-seqkind c)]	corpus → U2.2	promote — pop promotes (brief): the vector without its last; promote to a vector first
+core-row	core.vs:6132	(defn prog--conj [c0 x]	corpus → U2.2	promote — conj promotes (brief): prog-h-conj-seqv's rt-kroot?/ktag tests refuse a view; promote through prog--vec--1 then rt-vconj
+core-row	core.vs:7789	(if (if (rt-vec? c) true (rt-sorted? c))	corpus → U2.2	native arm — rseq gates on rt-vec? (false for a view): add the view test; prog-h-reversed walks by rt-seqat
+core-row	core.vs:9323	(if (rt-vec? c)	corpus → U2.2	promote — vec IS the promotion: rt-vec? false → the rt-items/rt-seqat loop builds the vector of lines (rt-vconj-lin)
+core-row	core.vs:9482	(defn prog--compare--2 [a b] (rt-compare a b))	corpus → U2.2	native arm — compare → rt-compare → cmp_class (program_runtime.vs:19191 answers 6) then the element walk; inherits
+core-row	core.vs:9782	(if (rt-vec? v)	corpus → U2.2	native arm — subvec gates on rt-vec?: add the view arm, a narrower view over lines [a,b) from the offsets cache; no copy
+core-row	core.vs:10144	(defn prog--meta--1 [x]	corpus → U2.2	native arm — rt-kroot? false → nil: a fresh view carries no metadata; with-meta promotes
+core-row	core.vs:3602	(if (= tb 18) ; T_VEC	corpus → U2.2	native arm — pr-str reaches vs-pr-str via prog-h-pr1 with no print control bound: tb -1 prints #<Ref>; add the [lines] arm
+core-row	core.vs:3564	(if (= tb 18)	corpus → U2.2	native arm — the items printer: tb -1 prints the view as one element through vs-pr-str; add the view arm beside 18 (lines)
+core-row	core.vs:12800	(defn prog-h-str1 [x]	corpus → U2.2	native arm — str of a view: rt-str1 → pstr1 → cv_prstr (vs-pr-str); the 3602 arm covers it; inherits
+# ── counts per family (rows above) ──
+# seqkind: 35 rows (33 native arm, 2 promote)
+# kvecp: 8 rows (7 native arm, 1 promote)
+# k7_tag-18: 8 rows (7 native arm, 1 promote)
+# _seq_root_kind: 7 rows (5 native arm, 2 promote)
+# arm: 5 rows (5 native arm, 0 promote)
+# prog-h-pred-vec?: 22 rows (20 native arm, 2 promote)
+# prog-h-pred-uvec?: 8 rows (8 native arm, 0 promote)
+# type-byte: 16 rows (15 native arm, 1 promote)
+# core-row: 18 rows (15 native arm, 3 promote)
+# total: 127 rows (115 native arm, 12 promote)
+# ── against PLAN.md:712-721's frozen counts (grep at 70adb1a5dd) ──
+# seqkind 35 = PLAN's 35 (every line number unchanged at HEAD; the defn at :23336 is counted under k7_tag-18 as :23340, its keystone line).
+# kvecp 8 = PLAN's 8. k7_tag-18 8 = PLAN's 8. arms 5 = PLAN's 5 (hc_kind :13315, wide_of :13540, coll_hash :13600, pitems :19974, eqv_m :23375).
+# _seq_root_kind: the def :4544 + 4 callers in eve.vs (:4567 :4570 _att_differ, :4596 :4600 eve_seal_eq) + attest.vs:61 :87 = 7 rows; attest.vs is kernel source (it calls eve.vs's private defn) and rides U2.1's rebuild with eve.vs.
+# prog-h-pred-vec?: PLAN's 23 lines are at HEAD 6532 6548 6549 6569 6575 6587 7708 9167 9494 10109 10980 11288 11307 13239 13607 13648 13782 13994 14056 14185 15762 17672 17986 (+6/+84/+89/+244 shifts); 6548 is listed once, under prog-h-pred-uvec? (it is that family's defn), so 22 rows here + 1 there = 23.
+# prog-h-pred-uvec?: PLAN's 7 (238 6545 6548 6555 6559 6560 6562 at HEAD) + 1 NEW at HEAD: 17414 rt-indexed? (F1's arm-2 door) = 8 rows.
+# type-byte / rt-kvec? / rt-vecform?: PLAN's 16 = HEAD 276 306 735 1734 1753 4286 4290 5046 5396 6239 6263 6275 6286 6533 6535 17194 (pattern: type-byte … 18) / 26), rt-kvec?, rt-vecform?; 3 are declares/comments and say so).
+# core-row: 18 rows beyond the frozen families — the core predicates and printers the task adds (seq? list? prog-h-pred-seq?, vs-pr-str, print-seq-items, prog-h-str1) and the rows brief §2.4 names that no family line reaches (count, get, seq, peek, pop, conj, rseq, vec, compare, subvec, meta).
+# ── the design every disposition assumes (brief §2.4; decided here for the census, U2.2 may restate it) ──
+# D1. The view is a typekey frame, not a kernel root: k7_kncrootp, kvecp, mapp, acc_is, is_form (its four tags), lzfam_p, textp and _seq_root_kind all answer 0 for it, so every strict kernel-root test stays as it is (type-byte -1).
+# D2. program_runtime.vs seqkind answers a NEW kind 5 for the view (the tuple took 4, PLAN.md:712 'seqkind 4'); seqn(x,5) = the cached line count, seqat(x,5,i) = line i materialised through the per-chunk cache (identical? holds). Every site that only reads seqkind→seqn/seqat is 'native arm — inherits'. The native walk itself is rt-cs-split's rule (program_runtime.vs:27803, cs_split :23839, crlf 1) over [lo, lim) of the leaf.
+# D3. 'promote' = the site needs a kernel VEC root (a write: conj/assoc/pop/with-meta/transient; a canonical key; a seal/attest; items_vec/prog--vec--1 are the promotion itself). 'native arm' = the site reads and the walk over the lines answers as the vector of lines does.
+# D4. If U2.2 instead makes seqkind answer 1 for the view (arms inside fcr/fnthr), the k=1 sites change: core.vs 6125 (conj-seqv pair test), 6458 (peek), 9323 (vec, rt-vec? false still), 13821/13831/14567 (tr-conj/map-conj pair tests), program_runtime.vs 9983 (kcanon), 23061 (seq_from), 23383-23384 (the seal path); this census would then be re-walked for those rows.
+# A site found after U2.2's freeze that this census does not list is a named rule-22 miss (brief §2.4).
+
+# ── AMENDMENT (L-CORE, pair 1, 2026-11-07, at HEAD 5869fd311e49) ─────────────────────────────
+# The 93 tuple-census sites this census lacked, carried from tuple-census.tsv at ITS numbering
+# (file:line as tuple-census.tsv cites them; the enclosing form is named in each disposition),
+# each with its kind-5 disposition written by L-CORE from the kind-4 disposition and the LV
+# design (core arms are L-CORE's pair-1 delivery; port seqkind/seqn/seqat arms are L-SEQPORT's).
+# Plus the PLAN-named sites pcompare :19341 and leg_collp :24330, prog--into--3 / prog-h-editable?
+# (at HEAD numbering :7064 / :7082), and corrections to the pfirst and peek rows.
+arm	src/vs/kernel/wasm/program_runtime.vs:23343	(wasm/defn- seqn [x k]	port → U2.2	view arm — seqn kind 5 answers the line count (the offsets scan; no strings materialised) (L-SEQPORT pair 1, per C-3)
+arm	src/vs/kernel/wasm/program_runtime.vs:23346	(wasm/defn- seqat [x k i]	port → U2.2	view arm — seqat kind 5 answers line i through the core hook " vs-line-view-line" (the one cached string) (L-SEQPORT pair 1, per C-3)
+raw+256==18	src/vs/kernel/wasm/program_runtime.vs:5153	(wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ x 256)) 18)	port → U2.2	none — flen is the compiler's length op over FORM/VEC domains; a view never reaches it (core answers count first)
+raw+256==18	src/vs/kernel/wasm/program_runtime.vs:8545	(wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ v 256)) 18)	port → U2.2	none — seq_count's FORM/VEC domain; a view's count is seqn kind 5 / the core count hook
+raw+256==18	src/vs/kernel/wasm/program_runtime.vs:8831	(wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ x 256)) 18)	port → U2.2	none — len_any is reached by cnt only on a VEC; kind 5's count is seqn's
+raw+256==18	src/vs/kernel/wasm/program_runtime.vs:17223	(wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ v 256)) 18) (wasm/unreachable))	port → U2.2	promote — a view enters a builder as its lines (seqat kind 5), never as a raw block copy
+k7tb0==26	src/vs/kernel/wasm/program_runtime.vs:8770	(wasm/if (wasm/= (k7tb0 x) 26)	port → U2.2	none — a refusal message's type-name row; a view is named as its vector (the core print arms)
+k7tb0==26	src/vs/kernel/wasm/program_runtime.vs:8862	(wasm/when (wasm/= (k7tb0 x) 26) (pthrow_nocount_t x))	port → U2.2	view arm — cnt, the program's count: kind 5 answers through seqn (L-SEQPORT pair 1); core-side, prog--count--1's line-view arm (L-CORE)
+key/compare	src/vs/kernel/wasm/program_runtime.vs:9924	(wasm/when (k7_collrootp x)	port → U2.2	promote — a view is no collection root; it keys as the vector of its lines (the core promotion, prog--vec--1's arm, answers before kcanon keying)
+key/compare	src/vs/kernel/wasm/program_runtime.vs:19330	(wasm/set! n (kernel/vec_count a))	port → U2.2	view arm — pcompare's vector arm walks kind 5 by seqat (L-SEQPORT pair 1); a view compares as the vector of its lines (see also the :19341 row below)
+tb-local	src/vs/core.vs:431	(if (= tb 19) (list-count coll) ;; 0x13 T_LIST	corpus → U2.2	none — vs-count's list arm; a view (tb 26) falls to vs-count's tail, where the line-view-count arm (L-CORE) answers
+tb-local	src/vs/core.vs:547	(if (= tb 18) (vector-has-index-arm coll k)	corpus → U2.2	none — vs-contains?'s VEC arm; a view is no kernel VEC, and (contains? view i) is prog--contains?--2's by seqn kind 5 (L-SEQPORT)
+tb-local	src/vs/core.vs:1783	(if (= tb 18) (vector-peek-arm coll)	corpus → U2.2	none — vs-peek's tb-18 arm is a dead VSv1 row (0 callers); a program's peek is prog--peek--1 (L-CORE view arm)
+tb-local	src/vs/core.vs:1784	(if (= tb 19) (list-peek-arm coll)	corpus → U2.2	none — vs-peek's list arm, the same dead row
+tb-local	src/vs/core.vs:1792	(if (= tb 18) (vector-pop-arm coll)	corpus → U2.2	none — vs-pop's tb-18 arm is a dead VSv1 row (0 callers); a program's pop is prog--pop--1 (L-CORE view arm)
+tb-local	src/vs/core.vs:1793	(if (= tb 19) (list-pop-arm coll)	corpus → U2.2	none — vs-pop's list arm, the same dead row
+tb-local	src/vs/core.vs:1890	(= tb 18)))	corpus → U2.2	none — subvec-3's internal test (2 callers in the VSv1 rows); a program's subvec is prog-h-coll-subvec (L-CORE view arm)
+tb-local	src/vs/core.vs:1920	(if (= tb 18)	corpus → U2.2	none — vs-first's VEC arm; a view takes vs-first's tb-26 arm (L-CORE)
+tb-local	src/vs/core.vs:1922	(if (= tb 19)	corpus → U2.2	none — vs-first's list arm; a view takes the tb-26 arm
+tb-local	src/vs/core.vs:1936	(if (= tb 26)	corpus → U2.2	view arm — vs-first's tb-26 arm tests line-view? after line-range? and answers line-view-first (L-CORE)
+tb-local	src/vs/core.vs:1976	(if (= tb 18)	corpus → U2.2	none — vs-seq's internal VEC arm; a program's seq is prog--seq by kind 5
+tb-local	src/vs/core.vs:2008	(if (= tb 19)	corpus → U2.2	none — vs-seq's internal list arm; same
+tb-local	src/vs/core.vs:2186	(if (or (= tb 18) (= tb 19) (= tb 22) (= tb 237) (= tb 238))	corpus → U2.2	none — finite-rep? is a VSv1 take/drop helper (2 internal callers); its walks never route a view
+tb-local	src/vs/core.vs:2201	(if (or (= tb 19) (= tb 22) (= tb 237) (= tb 238))	corpus → U2.2	none — finite-nonvec-coll?, the same helper family
+tb-local	src/vs/core.vs:2697	(if (= tb 18)	corpus → U2.2	none — vs-take's tb-18 arm is a dead VSv1 row (0 callers)
+tb-local	src/vs/core.vs:2732	(if (= tb 18)	corpus → U2.2	none — vs-drop's tb-18 arm is a dead VSv1 row (0 callers)
+tb-local	src/vs/core.vs:3572	(if (= tb 19)	corpus → U2.2	none — the printer's list arm; a view prints by vs-pr-str's tb-26 arm (L-CORE)
+tb-local	src/vs/core.vs:3626	(if (= tb 19)                      ; T_LIST	corpus → U2.2	none — vs-pr-str's list arm; a view takes its tb-26 arm
+tb-local	src/vs/core.vs:3632	(if (= tb 26)                 ; a fixed-layout deftype instance prints as the map instance does (L11	corpus → U2.2	view arm — vs-pr-str's tb-26 arm answers line-view-pr before the struct-print hook (L-CORE)
+tb-local	src/vs/core.vs:3719	[tb] (if (= tb 18) true (= tb 19)))	corpus → U2.2	none — sequential-type? is a VSv1-printer helper (1 internal caller); a view's sequential? is prog-h-pred-vec?'s row
+tb-local	src/vs/core.vs:3725	(if (= tb 18) true	corpus → U2.2	none — known-collection-type?'s VEC arm, the same helper family
+tb-local	src/vs/core.vs:3726	(if (= tb 19) true	corpus → U2.2	none — known-collection-type?'s list arm, the same
+tb-local	src/vs/core.vs:3787	(if (= tb 18) (vector-count x) (list-count x)))	corpus → U2.2	none — seq-count's arms serve the VSv1 seq rows (2 internal callers); a program's count is prog--count--1 / vs-count (L-CORE arms)
+tb-local	src/vs/core.vs:3789	(if (= tb 18) (vector-nth-arm x i) (aget arr i)))	corpus → U2.2	none — seq-nth, the same VSv1 rows; a program's nth is prog--nth--2/-3 and -c2-nth2/3 (L-CORE arms)
+tb-local	src/vs/core.vs:4280	(if (= tb 26) (struct-get-arm coll k not-found)	corpus → U2.2	view arm — -c2-get3 tests line-view? first and answers line-view-get, ahead of the tb-26 struct arm (L-CORE)
+tb-local	src/vs/core.vs:4302	(if (= tb 18)	corpus → U2.2	view arm — -c2-nth3 tests line-view? first (line-view-nth-d, else the not-found) (L-CORE); this row's tb-18 arm stays the vector's
+tb-local	src/vs/core.vs:4304	(if (= tb 19)	corpus → U2.2	none — -c2-nth3's list arm; the view arm sits ahead of the whole chain (the :4302 row)
+tb-local	src/vs/core.vs:5214	(if (= tb 18) true (if (= tb 238) true (= tb 19)))))	corpus → U2.2	none — coll-count-rest is vs-count's seq-walk fallback; unreachable for a view, whose count the tail's line-view-count arm answers first (L-CORE)
+tb-local	src/vs/core.vs:5456	(if (if (= tb 18) true (= tb 19))	corpus → U2.2	view arm — coll-nth-total's ref-instance branch tests line-view? (line-view-nth, or nth-d with the not-found) (L-CORE)
+tb-local	src/vs/core.vs:5486	(if (if (= tb 18) true (= tb 19))	corpus → U2.2	view arm — coll-nth-checked's ref-instance branch, the same line-view arms (L-CORE)
+tb-local	src/vs/core.vs:17146	(if (= tb 26) (struct-get-arm inst k (rt-nil)) (rt-nil))))))	corpus → U2.2	none — (.-f view): a view has no named field; struct-get-arm answers nil, as for a tuple
+type-26-arm	src/vs/core.vs:12810	(if (prog-h-struct? x)   ;; a fixed-layout deftype instance (L11 C12)	corpus → U2.2	view arm — prog-h-str1's struct arm: (str view) prints its lines as a vector's (str) does; the print rows are vs-pr-str's tb-26 arm (line-view-pr) and print-seq-items' view arm (L-CORE)
+type-26-arm	src/vs/core.vs:14426	(if (rt-char? c) true (if (-atom? c) true (if (-volatile? c) true (prog-h-struct? c))))))))))	corpus → U2.2	view arm — prog-h-nth-u's struct arm is behind prog--nth--2's line-view arm, which answers first (L-CORE); the arm itself needs no kind-5 case
+type-26-arm	src/vs/core.vs:14435	(if (if (rt-map? c) (< 0 (rt-typed-kind c)) (prog-h-struct? c))	corpus → U2.2	none — prog-h-nth-method asks the deftype nth registry; a view is no deftype and prog--nth--2's view arm answers before it
+type-26-arm	src/vs/core.vs:15764	(prog-h-struct? x) (prog-h-typed-cname x)   ;; a fixed-layout deftype instance: its type's class, as	corpus → U2.2	none — prog-h-class-name's struct arm answers a deftype's typed class name; a view's class is clojure.lang.PersistentVector through the pred-vec? routing, as a vector's is
+type-26-arm	src/vs/core.vs:17196	(defn prog-h-fieldable? [x] (if (rt-map? x) true (prog-h-struct? x)))	corpus → U2.2	none — prog-h-fieldable? as for a tuple: a view presents no named field, and (.-f view) answers nil through struct-get-arm (the :17146 row)
+type-26-arm	src/vs/core.vs:17313	(if (prog-h-struct? x)	corpus → U2.2	none — line-range? compares the shape id; a view's shape is never LineRange's → false (the view's own test is line-view?)
+type-26-arm	src/vs/core.vs:19007	(if (prog-h-struct? x) (prog-h-struct-call " vs-struct-type" x) (rt-nil))))   ;; a fixed-layout inst	corpus → U2.2	none — a view registers no protocol implementation; the struct-call answers nil and dispatch falls to the vector/default arms prog-h-pred-vec? routes
+rt-vec?	src/vs/core.vs:7415	(if (rt-vec? c)	corpus → U2.2	view arm — prog-h-pmap-count tests line-view? and answers line-view-count capped at lim (L-CORE)
+rt-vec?	src/vs/core.vs:8442	(if (if (rt-vec? c) (if (= k j) (< 0 k) false) false)	corpus → U2.2	none — partition-all's rt-vec? fast path stays VEC-only; a view partitions through the chunked generic path (lzchunked? kind 5)
+rt-vec?	src/vs/core.vs:9546	(if (rt-vec? b)	corpus → U2.2	inherits — a 2-line view reads as a map-conj pair through seqat kind 5 (rt-seqat b 5 0/1), as a 2-vector does (L-SEQPORT)
+rt-seqkind	src/vs/core.vs:3478	(let [k (rt-seqkind o)] (if (= k 0) "" (rt-str-all o k (rt-seqn o k)))))	corpus → U2.2	none — o is the row's own string builder (rt-str-all over its own items), never a view
+rt-seqkind	src/vs/core.vs:6006	k (rt-seqkind it)]	corpus → U2.2	inherits — prog--first has no seqkind path for a non-map; a view falls to vs-first's tb-26 arm (line-view-first, L-CORE), as a tuple falls to the same arm
+rt-seqkind	src/vs/core.vs:6030	(let [k (rt-seqkind c)]	corpus → U2.2	inherits — served, kind 5 → rt-seq-from c 5 1 over seqn/seqat (L-SEQPORT pair 1)
+rt-seqkind	src/vs/core.vs:6043	(let [k (rt-seqkind c)]	corpus → U2.2	inherits — served likewise, kind 5's seq walk
+rt-seqkind	src/vs/core.vs:6054	k (rt-seqkind it)	corpus → U2.2	inherits — served, prog-h-cat pushes seqat lines (kind 5, L-SEQPORT)
+rt-seqkind	src/vs/core.vs:6070	(let [k (rt-seqkind c)]	corpus → U2.2	inherits — served, kind 5 → rt-seq-from-raw c 5 0, the lines with x consed
+rt-seqkind	src/vs/core.vs:6081	(if (if (rt-lazy? s) true (not (= (rt-seqkind s) 0)))	corpus → U2.2	none — inside the kind-0 branch s is a seq, never a view
+rt-seqkind	src/vs/core.vs:6087	(if (= (rt-seqkind r0) 2)	corpus → U2.2	none — r0 is seq_from_raw's own list or vector
+rt-seqkind	src/vs/core.vs:6105	(if (if (rt-seqview? c0) (not (= (rt-seqkind c) 2)) false)	corpus → U2.2	none — c0 is a seq view or a lazy carrier; a view is neither
+rt-seqkind	src/vs/core.vs:6125	(if (= (rt-seqkind x) 1)	corpus → U2.2	none — the conj pair test stays kind-1-only; a view conjed onto a map walks as a seq of lines (kind 5), each a non-entry, which is Clojure's answer for a vector of non-entries
+rt-seqkind	src/vs/core.vs:6190	k (rt-seqkind it)	corpus → U2.2	inherits — takedrop-finite served by seqn kind 5 (L-SEQPORT)
+rt-seqkind	src/vs/core.vs:6301	(let [k (rt-seqkind c)]	corpus → U2.2	view arm — prog--nth--3 tests line-view? before its seqkind walk and answers line-view-nth-d (L-CORE)
+rt-seqkind	src/vs/core.vs:6323	k (rt-seqkind it)	corpus → U2.2	inherits — last served by kind 5 (the seq walk; the last line is peek's answer)
+rt-seqkind	src/vs/core.vs:6330	k (rt-seqkind it)	corpus → U2.2	inherits — butlast served by kind 5
+rt-seqkind	src/vs/core.vs:6349	(let [k (rt-seqkind it)] (if (= k 0) 0 (rt-seqn it k))))	corpus → U2.2	inherits — seq-count served, kind 5's seqn (the offsets scan; no strings materialised)
+rt-seqkind	src/vs/core.vs:6439	(let [k (rt-seqkind x)]	corpus → U2.2	inherits — empty? served (seqn kind 5 = 0)
+rt-seqkind	src/vs/core.vs:6521	(let [sk (rt-seqkind c)]	corpus → U2.2	inherits — contains? served, the index in range by seqn kind 5
+rt-seqkind	src/vs/core.vs:7125	(defn prog-h-lzchunked? [c] (let [k (rt-seqkind c)] (if (= k 1) true (= k 3))))	corpus → U2.2	view arm — prog-h-lzchunked? admits kind 5 beside kinds 1/3 (L-CORE)
+rt-seqkind	src/vs/core.vs:7132	(if (< 0 (rt-seqkind s))	corpus → U2.2	view arm — prog-h-lzitems answers a view itself; its items are read through rt-hof-at/seqat kind 5 (L-CORE)
+rt-seqkind	src/vs/core.vs:7777	k (rt-seqkind it)	corpus → U2.2	inherits — reversed served by kind 5
+rt-seqkind	src/vs/core.vs:8566	(rt-str-all o (rt-seqkind o) n)	corpus → U2.2	none — o is the row's own builder (rt-str-all over its own items)
+rt-seqkind	src/vs/core.vs:8744	(let [b (rt-bytes-all it (rt-seqkind it) n)]	corpus → U2.2	inherits — (apply bytes view) served, pbytes_all reads by seqat with kind 5
+rt-seqkind	src/vs/core.vs:9328	k (rt-seqkind it)]	corpus → U2.2	view arm — prog--vec--1 tests line-view? first and answers line-view-vec, the cached strings (L-CORE)
+rt-seqkind	src/vs/core.vs:9463	k (rt-seqkind it)	corpus → U2.2	inherits — cycle served by kind 5
+rt-seqkind	src/vs/core.vs:9497	kk (rt-seqkind m)]	corpus → U2.2	inherits — find served (a view found through its get/seq arms)
+rt-seqkind	src/vs/core.vs:9517	(if (if (rt-str? b) true (not (= (rt-seqkind b) 0)))	corpus → U2.2	none — an error-message choice for a non-map b only; unchanged for a view
+rt-seqkind	src/vs/core.vs:9685	(let [kk (rt-seqkind ks)	corpus → U2.2	view arm — a view as an assoc-in/get-in PATH: as-host-array passes it through (L-CORE), and the walk reads it by vs-count / -c2-nth2's arms
+rt-seqkind	src/vs/core.vs:9723	kk (rt-seqkind ks)	corpus → U2.2	inherits — the get-in path walk served, the path's kind used directly (kind 5 for a view path)
+rt-seqkind	src/vs/core.vs:9764	kk (rt-seqkind ks)	corpus → U2.2	inherits — select-keys' path walk served likewise
+rt-seqkind	src/vs/core.vs:11465	(let [k (rt-seqkind args)	corpus → U2.2	none — args is the runtime's packed arg builder, never a view
+rt-seqkind	src/vs/core.vs:11930	(rt-vfn (fn [self args] (prog-h-promise-deliver c self (rt-seqat args (rt-seqkind args) 0))) -1)))	corpus → U2.2	none — args is the vfn arg pack, never a view
+rt-seqkind	src/vs/core.vs:13821	(if (= (rt-seqkind x) 1)	corpus → U2.2	view arm owed — prog-h-tr-conj's pair test (= (rt-seqkind x) 1) does not admit kind 5, so (conj! tmap 2-line-view) walks the seq path and refuses, where Clojure assoc's the pair; the kind-5 pair arm (a 2-line view read by the core nth) is a named pair-2 remainder, owner L-CORE pair 2
+rt-seqkind	src/vs/core.vs:13831	(if (if (= (rt-seqkind e) 1) (= (rt-seqn e 1) 2) false)	corpus → U2.2	view arm owed — the same pair-test family in the transient assoc walk (a 2-line view as a Map$Entry): pair-2 remainder, owner L-CORE pair 2 (the :13821 row)
+rt-seqkind	src/vs/core.vs:14567	(if (if (= (rt-seqkind e) 1) (= (rt-seqn e 1) 2) false)	corpus → U2.2	view arm owed — the persistent map-conj walk's pair test, the :13821 family: pair-2 remainder, owner L-CORE pair 2
+rt-seqkind	src/vs/core.vs:15746	(rt-klist? x) (if (= (rt-seqn x (rt-seqkind x)) 0) "clojure.lang.PersistentList$EmptyList" "clojure.	corpus → U2.2	none — the class-name walk's list row: a view answers its class through the vector branch (prog-h-pred-vec?), never this rt-klist? row
+rt-seqkind	src/vs/core.vs:15868	(let [k (rt-seqkind o)] (if (= k 0) "" (rt-str-all o k (rt-seqn o k)))))	corpus → U2.2	none — o is the row's own builder (rt-str-all over its own items)
+rt-seqkind	src/vs/core.vs:16230	(let [kk (rt-seqkind o)	corpus → U2.2	none — walk's o is its own builder form; a view is data, never a form under walk
+rt-seqkind	src/vs/core.vs:16452	tn (rt-seqn tv (rt-seqkind tv))]	corpus → U2.2	none — the edn reader's own builder (tv), never a view
+rt-seqkind	src/vs/core.vs:16489	(let [kk (rt-seqkind o)	corpus → U2.2	none — the edn reader's own builder, the same
+rt-seqkind	src/vs/core.vs:16508	:else (let [kk (rt-seqkind o)	corpus → U2.2	none — the edn reader's own builder, the same
+rt-seqkind	src/vs/core.vs:16563	kk (rt-seqkind o)	corpus → U2.2	none — the edn reader's own builder, the same
+rt-seqkind	src/vs/core.vs:16795	(if (< 0 (rt-seqkind x))	corpus → U2.2	inherits — ws-collection? served ((< 0 (rt-seqkind x)) is true for kind 5)
+seqkind	program_runtime.vs:19341	(wasm/set! c (pcompare (fnthr a i) (fnthr b i)))	port → U2.2	view arm — pcompare (defn :19319; the PLAN-named site :19341 is its element loop): kind 5 walks by seqat (L-SEQPORT pair 1), so a view compares as the vector of its lines, element by element through fnthr/seqat
+seqkind	program_runtime.vs:24330	(wasm/defn- leg_collp [f] (wasm/let [k (litkind f)]	port → U2.2	none — leg_collp decides VS1 legacy collection-ness by litkind of a FORM frame (LV-10a read 4: a FORM frame answers "empty"/"other", never a collection kind); a view is a slab struct, never a FORM frame, and its collection answers ride kind 5 in the seqkind rows, not this legacy test
+core-row	core.vs:7064	(defn prog--into--3 [to xf from]	corpus → U2.2	none — into over a view FROM: the source is read by the transducer run over kind 5 (seqat); into INTO a view is the :7052 row (HEAD :7082)
+core-row	core.vs:7082	(defn prog-h-editable? [x]	corpus → U2.2	none — editable? stays false for a view (it is no builder); (into view …) therefore takes the conj path, and conj promotes the view to its vector first (L-CORE prog--conj arm) — Clojure's answer
+correction	program_runtime.vs:21743	(wasm/defn- pfirst [c] … (cv_first c))	port → U2.2	CORRECTS the seqkind row at program_runtime.vs:21729 ("first = line 0 through seqat's view arm; inherits"): at HEAD pfirst is :21743 and, for a non-lazy non-map value, falls to (cv_first c) — a view's first is answered by CORE (prog--first → vs-first's tb-26 arm, line-view-first, L-CORE), not by a seqat inherit. The answer (line 0) was right; the mechanism was wrong
+correction	core.vs:5221	(defn prog--peek--1 [c] (prog-h-not-stack c) (let [k (rt-seqkind c)]	corpus → U2.2	CORRECTS the core-row at core.vs:6458 ("peek: kind 5 takes the vector branch (last line)"): at HEAD :6458 is prog-h-reduce-cycle's territory — no peek lives there. Peek is prog--peek--1 (HEAD :5221), whose generic seqkind body would answer (rt-seqat c k 0), the FIRST line, for kind 5; L-CORE's arm there answers line-view-peek, the LAST line. The :6458 row's disposition is superseded by this one

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/f6-fwd-unprove!
+source src/vs/analyzer.vs
+span sha256:6ad7f4d1a52e1ff56b12d4e29b3f0ce4316a0e0a26312bbe372caadacb93efa0 425
+module fn fn.wasm sha256:9ceee9138a1ffa6f884b6d5f7caf2226544e0a342f23878c620770c8a4447bca 1158 kind=1
+leaf fn 0 "vs.analyzer/f6-fwd-verdicts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "js-nth"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "reset!"
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

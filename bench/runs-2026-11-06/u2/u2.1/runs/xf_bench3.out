@@ -1,0 +1,36 @@
+SIZE 100000 (map, string, early termination, buffering, user lazy-seq)
+ROW map-reduce-kv n=100000 result=4999950000 ms=502 alloc=210870368 freed=210629344 kept=241024 pages=2129
+ROW map-reduce-entries n=100000 result=4999950000 ms=673 alloc=325836800 freed=325829280 kept=7520 pages=2145
+ROW map-transduce-vals n=100000 result=4999950000 ms=2102 alloc=650187360 freed=481513888 kept=168673472 pages=5953
+ROW map-lazy-vals n=100000 result=4999950000 ms=1930 alloc=650187360 freed=481513888 kept=168673472 pages=5953
+ROW str-lazy-count n=100000 result=100000 ms=1907 alloc=163387104 freed=125304064 kept=38083040 pages=6609
+ROW str-transduce-count n=100000 result=100000 ms=615 alloc=36332800 freed=29204896 kept=7127904 pages=6609
+ROW take10-lazy n=100000000 result=45 ms=0 alloc=27456 freed=30112 kept=-2656 pages=6609
+ROW take10-xf n=100000000 result=45 ms=0 alloc=10496 freed=13024 kept=-2528 pages=6609
+ROW first-filter-lazy n=100000000 result=101 ms=0 alloc=30848 freed=33568 kept=-2720 pages=6609
+ROW first-filter-xf n=100000000 result=101 ms=0 alloc=24960 freed=26944 kept=-1984 pages=6609
+ROW juxt-first-sequence-mapcat n=100000 result=0 ms=744 alloc=49684928 freed=46617856 kept=3067072 pages=6609
+ROW juxt-first-lazy-mapcat n=100000 result=0 ms=72 alloc=3115072 freed=48896 kept=3066176 pages=6689
+ROW lz-nats-take-reduce n=10000 result=49995000 ms=381 alloc=33776928 freed=26539072 kept=7237856 pages=6689
+ROW lz-nats-take-reduce n=100000 result=4999950000 ms=3884 alloc=345919712 freed=266681888 kept=79237824 pages=7537
+SIZE 100000
+ROW vec-reduce-plain n=100000 result=4999950000 ms=198 alloc=7503968 freed=7506656 kept=-2688 pages=7537
+ROW vec-lazy n=100000 result=2500000000 ms=198 alloc=7922336 freed=7925056 kept=-2720 pages=7537
+ROW vec-transduce n=100000 result=2500000000 ms=356 alloc=19373248 freed=19375968 kept=-2720 pages=7537
+ROW vec-into-xf n=100000 result=50000 ms=402 alloc=41472576 freed=41475296 kept=-2720 pages=7569
+ROW vec-sequence-twice n=100000 result=5000000000 ms=1107 alloc=70345728 freed=65433728 kept=4912000 pages=7569
+ROW mapcat-lazy n=100000 result=9999900000 ms=7815 alloc=721055392 freed=641504064 kept=79551328 pages=7601
+ROW mapcat-xf n=100000 result=9999900000 ms=1352 alloc=203415520 freed=203417984 kept=-2464 pages=7601
+ROW cat-xf n=100000 result=9999900000 ms=1533 alloc=203428384 freed=203430304 kept=-1920 pages=7601
+ROW partition-all-lazy n=100000 result=100000 ms=707 alloc=54553696 freed=49863520 kept=4690176 pages=7713
+ROW partition-all-xf n=100000 result=100000 ms=378 alloc=41973632 freed=37906688 kept=4066944 pages=7793
+SIZE 1000000
+ROW vec-reduce-plain n=1000000 result=499999500000 ms=2343 alloc=93903968 freed=93906656 kept=-2688 pages=9761
+ROW vec-lazy n=1000000 result=250000000000 ms=2400 alloc=94322336 freed=94325056 kept=-2720 pages=9761
+ROW vec-transduce n=1000000 result=250000000000 ms=4395 alloc=220972992 freed=220975712 kept=-2720 pages=9761
+ROW vec-into-xf n=1000000 result=500000 ms=4249 alloc=445833792 freed=429891808 kept=15941984 pages=11025
+ROW vec-sequence-twice n=1000000 result=500000000000 ms=11561 alloc=735444800 freed=682782176 kept=52662624 pages=11521
+ROW mapcat-xf n=1000000 result=999999000000 ms=14039 alloc=2075415520 freed=2075417984 kept=-2464 pages=11521
+ROW partition-all-lazy n=1000000 result=1000000 ms=6932 alloc=547753696 freed=494463520 kept=53290176 pages=12689
+ROW partition-all-xf n=1000000 result=1000000 ms=3698 alloc=420873568 freed=379006688 kept=41866880 pages=13489
+DONE

@@ -11,6 +11,8 @@ vs.core/__vs-listSeqArm
 vs.core/__vs-setSeqArm
 vs.core/__vs-strConcat
 vs.core/hash-map-get-arm
+vs.core/line-view-print-items
+vs.core/line-view?
 vs.core/print-array-items
 vs.core/vector-count
 vs.core/vector-nth-arm

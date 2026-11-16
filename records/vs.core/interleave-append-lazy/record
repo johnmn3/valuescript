@@ -1,11 +1,11 @@
 vs-record 1
 name vs.core/interleave-append-lazy
 source src/vs/core.vs
-span sha256:42668cfb7f863d60d5c2621840664a790062bbfb19ab44f1f424c325ce311135 537
-module fn fn.wasm sha256:3f3a6300491e45f5b1d88c3d5fd78d0dac4b243c95eaab3aaf1dc9bb97f6dcc3 439 kind=1
+span sha256:b58fc59864574ae89bd950dd2e8bcb64c1e4a8fb48c38d8de4455696c62fc40d 542
+module fn fn.wasm sha256:c9d1de70a787155c27d3064828b2267c22484825518f76708759a43292519641 435 kind=1
 module clo-18b9b514495ac1ec clo-18b9b514495ac1ec.wasm sha256:6dc0639861c9dfc1df68c9fcd404614a9bafc4639ab8b120feb5a8c958dcb9ad 2051 kind=1 cid=clo-18b9b514495ac1ec capc=2 argc=0
 leaf fn 0 "clo-18b9b514495ac1ec"
-leaf fn 1 "vs.core/host-lazy-seq"
+leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-18b9b514495ac1ec 0 "vs.core/vs-seq"
 leaf clo-18b9b514495ac1ec 1 "vs.core/rt-var?"
 leaf clo-18b9b514495ac1ec 2 "next"
@@ -24,4 +24,4 @@ leaf clo-18b9b514495ac1ec 14 "vs.core/cons-cell"
 inline vs.core/node-seq
 inline vs.core/vs-lazy-seq
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a cutoff=f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

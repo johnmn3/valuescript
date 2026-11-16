@@ -1,0 +1,9 @@
+<
+<=
+vs.core/coll-nth-oob
+vs.core/line-view-count
+vs.core/line-view-nth-d
+vs.core/rt-nan?
+vs.core/rt-nil
+vs.core/rt-trunc
+vs.macros/defn-core

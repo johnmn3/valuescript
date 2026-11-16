@@ -1,0 +1,130 @@
+ANSWER 1 compile-us=34360 load-us=3201 -
+ANSWER 2 compile-us=991880 load-us=0 -
+ANSWER 3 compile-us=153282 load-us=6605 8 1145259090
+ANSWER 4 compile-us=147432 load-us=6360 5
+ANSWER 5 compile-us=312107 load-us=11924 0 lap
+ANSWER 6 compile-us=281245 load-us=10127 8 2 true
+ANSWER 7 compile-us=110835 load-us=3012 gf
+ANSWER 8 compile-us=271648 load-us=11957 E:vs.core/strict-equal?
+ANSWER 9 compile-us=158987 load-us=7343 200
+ANSWER 10 compile-us=243670 load-us=10607 45 30
+ANSWER 11 compile-us=190946 load-us=9170 -
+ANSWER 12 compile-us=195455 load-us=10830 -
+ANSWER 13 compile-us=114920 load-us=3354 cn
+ANSWER 14 compile-us=197281 load-us=10619 -
+ANSWER 15 compile-us=175037 load-us=8589 45
+ANSWER 16 compile-us=109651 load-us=4587 false
+ANSWER 17 compile-us=116273 load-us=8137 true
+ANSWER 18 compile-us=112691 load-us=4822 true
+ANSWER 19 compile-us=115921 load-us=4662 5
+ANSWER 20 compile-us=132070 load-us=5665 6true
+ANSWER 21 compile-us=124400 load-us=4437 #object[clojure.lang.Reduced 0x5ee1500 {:status :ready, :val 3}]
+ANSWER 22 compile-us=136628 load-us=4647 truefalsefalse
+ANSWER 23 compile-us=225478 load-us=8187 3
+ANSWER 24 compile-us=290127 load-us=12524 6
+ANSWER 25 compile-us=220356 load-us=8277 6
+ANSWER 26 compile-us=327202 load-us=12537 3
+ANSWER 27 compile-us=180386 load-us=6557 1
+ANSWER 28 compile-us=183964 load-us=5976 7
+ANSWER 29 compile-us=223768 load-us=9051 clojure.lang.Reduced
+ANSWER 30 compile-us=133023 load-us=5186 false
+ANSWER 31 compile-us=166750 load-us=8638 3
+ANSWER 32 compile-us=159748 load-us=6115 1 19
+ANSWER 33 compile-us=179031 load-us=6448 truefalse
+ANSWER 34 compile-us=234410 load-us=7876 5
+ANSWER 35 compile-us=156156 load-us=7927 0
+ANSWER 36 compile-us=193696 load-us=7591 6
+ANSWER 37 compile-us=149123 load-us=6646 truefalse
+ANSWER 38 compile-us=676633 load-us=19560 3
+ANSWER 39 compile-us=224123 load-us=10575 6
+ANSWER 40 compile-us=179932 load-us=8323 7
+ANSWER 41 compile-us=125812 load-us=5622 2
+ANSWER 42 compile-us=575406 load-us=13655 3
+ANSWER 43 compile-us=176593 load-us=13514 2
+ANSWER 44 compile-us=159285 load-us=7309 2
+ANSWER 45 compile-us=131560 load-us=7278 true
+ANSWER 46 compile-us=408585 load-us=11450 5
+ANSWER 47 compile-us=292736 load-us=10519 5
+ANSWER 48 compile-us=209135 load-us=8862 2
+ANSWER 49 compile-us=202994 load-us=8610 false
+ANSWER 50 compile-us=179286 load-us=11539 3
+ANSWER 51 compile-us=170751 load-us=12518 2
+ANSWER 52 compile-us=162985 load-us=5628 truefalsefalsetrue
+ANSWER 53 compile-us=127767 load-us=8396 []
+ANSWER 54 compile-us=119366 load-us=9405 [1]
+ANSWER 55 compile-us=146583 load-us=13343 4
+ANSWER 56 compile-us=137498 load-us=6319 9
+ANSWER 57 compile-us=196704 load-us=10844 9
+ANSWER 58 compile-us=173013 load-us=13384 9
+ANSWER 59 compile-us=141213 load-us=7436 [2 3 4]
+ANSWER 60 compile-us=161831 load-us=7518 [2 3]
+ANSWER 61 compile-us=125825 load-us=9081 3
+ANSWER 62 compile-us=136226 load-us=8368 3
+ANSWER 63 compile-us=181503 load-us=12756 2
+ANSWER 64 compile-us=141692 load-us=8651 2
+ANSWER 65 compile-us=138201 load-us=7123 2
+ANSWER 66 compile-us=127639 load-us=5003 truefalsetrue
+ANSWER 67 compile-us=144230 load-us=5512 truefalse
+ANSWER 68 compile-us=166639 load-us=6466 10
+ANSWER 69 compile-us=204736 load-us=14916 1 45
+ANSWER 70 compile-us=340961 load-us=13964 1 32 8 284
+ANSWER 71 compile-us=150166 load-us=6624 20
+ANSWER 72 compile-us=154243 load-us=8513 3 5
+ANSWER 73 compile-us=210468 load-us=10373 E:vs.core/prog--map--2
+ANSWER 74 compile-us=42493 load-us=3154 -
+ANSWER 75 compile-us=2071610 load-us=57458 [[] 3 true 2]
+ANSWER 76 compile-us=98026 load-us=12124 [:F1 [[1 2] [3]] :F2 5 :F3 [[1 2] [3]]]
+ANSWER 77 compile-us=198536 load-us=11393 [:F4 [(1 2) (3)] false true :F5 0 :F6 7]
+ANSWER 78 compile-us=83075 load-us=6118 [:F7 5 0]
+ANSWER 79 compile-us=178910 load-us=7359 [:F8 {:m 1} [2] :F9 (3 2 1) :F10 #{2 3} true]
+ANSWER 80 compile-us=144900 load-us=7985 [:H1 5 :H2 1 :H3 [[2 4] 5] :H4 3]
+ANSWER 81 compile-us=99438 load-us=6380 [:UP84 [6] [3]]
+ANSWER 82 compile-us=72978 load-us=2628 [:UP88 [] [2] [2]]
+ANSWER 83 compile-us=111073 load-us=5851 [:UP92 [1] true [1 2] true [1 2]]
+ANSWER 84 compile-us=321569 load-us=12608 [:CNT [2 3 4] 1 [1] 1 [1 2 3] 0 3 0 [[1 2] [3]] 1]
+ANSWER 85 compile-us=252653 load-us=15457 [:CNTX [1 2 3] 1 [2 3 4] 1 [1] 1]
+ANSWER 86 compile-us=150769 load-us=10340 [:PA-RUN [nil [(1 2) (3)]] :HW-T 3 :PA-T [[1 2] [3]]]
+ANSWER 87 compile-us=110563 load-us=3568 [:NOINIT 0 5 8]
+ANSWER 88 compile-us=377732 load-us=18747 [:RED 3 [1 2] [nil 2] [true 1] 5 true 6 1 :stop 0 2]
+ANSWER 89 compile-us=148322 load-us=2975 [:PRED false false false false false false false false false false 2 "clojure.lang.Reduced"]
+ANSWER 90 compile-us=30174 load-us=1743 "#object[clojure.lang.Reduced 0x72ab440 {:status :ready, :val 3}]"
+ANSWER 91 compile-us=165629 load-us=13803 [:CAT [1 2 3] [1 2 3 4] [0 1 2] [1 2]]
+ANSWER 92 compile-us=141233 load-us=4436 [:COMPL 9 10 3 7 0]
+ANSWER 93 compile-us=228821 load-us=24282 [:XF [2 4 6] [[1 3] [2 4]] [1 0 2 0 3] [1 2 1] [1 2 3] [1 3 5] [:b :d]]
+ANSWER 94 compile-us=315899 load-us=26412 [:XF2 [1 2] [[0 4] [1 5] [2 6]] [[1 2]] [[1 2 3]] [[1 2]] [[1 3] [2 4] [5]] [[1]] [1 5]]
+ANSWER 95 compile-us=202102 load-us=13165 [:INTO-MAP {1 1, 2 4, 3 9} #{2 3} (3 2) {:k 2} {1 1, 2 2, 3 3} [2 3 10]]
+ANSWER 96 compile-us=167634 load-us=5249 [:MULTI [1] [3] [3] [15]]
+ANSWER 97 compile-us=186740 load-us=11674 [:RKV [[:a 1] [:b 2]] [[0 :x] [1 :y]] 0 [:a] :stop [[1 :a] [2 :b]]]
+ANSWER 98 compile-us=140420 load-us=4042 [:MAP-NOT-REDUCED {:vs-type "clojure.lang.Reduced", :val 9} false :IDENT false true]
+ANSWER 99 compile-us=301311 load-us=11074 [(1 2) (1 2)]
+ANSWER 100 compile-us=249233 load-us=38296 [:SEQ (2 3) ([1 2] [3]) (1 2 3) (1 2) (1 2 3) () ([1 1 2] [2 3 3] [4 4]) [3 4 5]]
+ANSWER 101 compile-us=99583 load-us=3114 [:NR-VEC 6 true]
+ANSWER 102 compile-us=210494 load-us=9582 [:NR-MAP [[:a 1] [:b 2]] true [true true] [[:a 1] [:b 2]] 0 7]
+ANSWER 103 compile-us=172487 load-us=71878 [:NR-MAP100 100 true true]
+ANSWER 104 compile-us=103229 load-us=3008 [:NR-LIST [1 2 3] true]
+ANSWER 105 compile-us=99050 load-us=6031 [:NR-STR [\a \é \€ \😀] true "ab"]
+ANSWER 106 compile-us=187633 load-us=9019 [:NR-RANGE 45 45 18 30 true 10]
+ANSWER 107 compile-us=231906 load-us=8449 [:NR-SORTED [1 2 3] [[1 :a] [3 :c]] true :NR-SET true]
+ANSWER 108 compile-us=135382 load-us=7432 [:NR-LR ["a" "b" "c"] ["a"] "xy"]
+ANSWER 109 compile-us=229366 load-us=12099 [:NR-GEN 10 [:x :x :x] [1 2 1 2 1] [7 7] 10 [:y :y :y]]
+ANSWER 110 compile-us=201649 load-us=10812 [:RKV [[:a 1] [:b 2]] [[0 :x] [1 :y]] 0 [:a] :stop [[1 :a] [2 :b]]]
+ANSWER 111 compile-us=458347 load-us=11681 [:REC [[:a 1] [:b 2]]]
+ANSWER 112 compile-us=141248 load-us=18012 [:A4 1 3 5 3]
+ANSWER 113 compile-us=309736 load-us=13834 E:throw #error { :cause "count not supported on this type: function" :via [{:type java.lang.UnsupportedOperationException   :message "count not supported on this type: function"}] :trace []}
+ANSWER 114 compile-us=46435 load-us=4762878 [:T-RANGE-1E5 "us=4753948 B=134281792 r=0"]
+ANSWER 115 compile-us=44178 load-us=4092 E:throw #error { :cause "Don't know how to create ISeq from: function" :via [{:type java.lang.IllegalArgumentException   :message "Don't know how to create ISeq from: function"}] :trace []}
+ANSWER 116 compile-us=44498 load-us=4757807 [:T-RANGE-1E5-B "us=4752196 B=134281280 r=0"]
+ANSWER 117 compile-us=43270 load-us=4733 E:throw #error { :cause "Don't know how to create ISeq from: function" :via [{:type java.lang.IllegalArgumentException   :message "Don't know how to create ISeq from: function"}] :trace []}
+ANSWER 118 compile-us=50047 load-us=4698046 [:T-RANGE2-1E5 "us=4692176 B=134347744 r=0"]
+ANSWER 119 compile-us=56862 load-us=30278940 [:T-ITER-1E5 "us=30272862 B=908173568 r=0"]
+ANSWER 120 compile-us=48862 load-us=30752611 [:T-COUNTFROM-1E5 "us=30746472 B=911241344 r=0"]
+ANSWER 121 compile-us=51813 load-us=37347164 [:T-CYCLE-VEC-1E5 "us=37340731 B=1074579680 r=0"]
+ANSWER 122 compile-us=59069 load-us=4355 E:vs.core/prog--map--2
+ANSWER 123 compile-us=51749 load-us=37438514 [:T-REPEAT-1E5 "us=37432834 B=1074565600 r=0"]
+ANSWER 124 compile-us=51365 load-us=14673078 [:T-TAKE-CELLS-1E5 "us=14527234 B=687876768 r=0"]
+ANSWER 125 compile-us=177215 load-us=4496 E:vs.core/prog--map--2
+ANSWER 126 compile-us=57984 load-us=4572018 [:T-MAPCAT-XF-1E4 "us=4564704 B=169181088 r=0"]
+ANSWER 127 compile-us=64273 load-us=5877395 [:T-CAT-XF-1E4 "us=5869496 B=208254272 r=0"]
+ANSWER 128 compile-us=58203 load-us=2212749 [:T-XF-1E4 "us=2207069 B=65285376 r=0"]
+ANSWER 129 compile-us=91051 load-us=1940053 [:T-USER-XF-1E4 "us=1927886 B=55430816 r=0"]
+ses.sh: done (259 requests sent; rows in /home/user/atom.broker/vs/.work/core3/t1/rows, stderr in /home/user/atom.broker/vs/.work/core3/t1/err)

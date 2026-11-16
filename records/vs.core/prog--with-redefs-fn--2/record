@@ -2,9 +2,9 @@ vs-record 1
 name vs.core/prog--with-redefs-fn--2
 source src/vs/core.vs
 span sha256:b902d85021ca436d47015d10ccbfbbe0996f45fb83acb027c85c2d44b170a18a 371
-module fn fn.wasm sha256:bdbcdfc4414d7d2ead07e8264cb4508237eb58a0860d3a06b5092c49dc9ede21 1432 kind=1
+module fn fn.wasm sha256:d654e9d0c34c1ab630baac34e15536017904ef4672136ae9824de8588ea48448 1401 kind=1
 module clo-ee2983d5dcad2f34 clo-ee2983d5dcad2f34.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-ee2983d5dcad2f34 capc=1 argc=0
-module clo-5f80135cbfb7796c clo-5f80135cbfb7796c.wasm sha256:b5ca734e3a527970979a9c7000167027482bbbbaca0bce6c6a78e2ce2381f2c6 738 kind=1 cid=clo-5f80135cbfb7796c capc=3 argc=0
+module clo-52924f9b060b7c44 clo-52924f9b060b7c44.wasm sha256:b5ca734e3a527970979a9c7000167027482bbbbaca0bce6c6a78e2ce2381f2c6 738 kind=1 cid=clo-52924f9b060b7c44 capc=3 argc=0
 leaf fn 0 "vs.core/rt-map-keys"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/rt-count"
@@ -19,14 +19,14 @@ leaf fn 10 "vs.core/rt-var-root!"
 leaf fn 11 "vs.core/rt-drop-own"
 leaf fn 12 "clo-ee2983d5dcad2f34"
 leaf fn 13 "vs.core/rt-nil"
-leaf fn 14 "clo-5f80135cbfb7796c"
+leaf fn 14 "clo-52924f9b060b7c44"
 leaf fn 15 "vs.core/prog--try-runtime"
 leaf clo-ee2983d5dcad2f34 0 "vs.core/rt-call0"
-leaf clo-5f80135cbfb7796c 0 "vs.core/rt-seqat"
-leaf clo-5f80135cbfb7796c 1 "vs.core/rt-var?"
-leaf clo-5f80135cbfb7796c 2 "vs.core/prog-h-cast-error"
-leaf clo-5f80135cbfb7796c 3 "vs.core/rt-var-root!"
+leaf clo-52924f9b060b7c44 0 "vs.core/rt-seqat"
+leaf clo-52924f9b060b7c44 1 "vs.core/rt-var?"
+leaf clo-52924f9b060b7c44 2 "vs.core/prog-h-cast-error"
+leaf clo-52924f9b060b7c44 3 "vs.core/rt-var-root!"
 inline vs.core/prog-h-redef-set
 inline vs.core/prog-h-var-check
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

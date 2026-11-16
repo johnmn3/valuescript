@@ -5,9 +5,9 @@ vs-pos 1 relative
 459 2 2 34 2 55
 465 2 2 12 2 56
 541 2 2 3 18 9
-543 2 3 16 3 41 vs.jit.wasm-builder/-wasm-buffer-absent?
+543 2 -15 32 -15 45 vs.jit.wasm-builder/-wasm-buffer-absent?
 783 2 3 12 3 133
-785 2 3 50 3 74 vs.jit.wasm-builder/-wasm-buffer-set-new
+785 2 -2 15 -2 47 vs.jit.wasm-builder/-wasm-buffer-set-new
 897 2 3 42 3 129
 899 2 3 76 3 126
 969 2 3 110 3 120
@@ -32,7 +32,7 @@ vs-pos 1 relative
 2129 2 8 28 8 64 vs.jit.wasm-builder/-wasm-buffer-set-new
 2289 2 8 19 14 24
 2291 2 10 23 12 41 when
-2302 2 10 29 10 37
+2302 2 -32 3 -13 9
 2308 2 10 23 12 41 when
 2310 2 11 25 11 109
 2380 2 11 56 11 65
@@ -43,9 +43,10 @@ vs-pos 1 relative
 2549 2 11 87 11 107
 2555 2 11 69 11 108
 2631 2 11 25 11 109
-2637 2 10 23 12 41 when
+2637 2 -31 12 -31 133
 2638 2 12 32 12 39
-2650 2 10 23 12 41 when
+2650 2 -31 12 -31 133
+2661 2 10 23 12 41 when
 2672 2 8 19 14 24
 2673 2 13 21 13 72
 2743 2 13 55 13 65

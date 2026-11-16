@@ -1,10 +1,13 @@
 == fn
 vs-pos 1 relative
+341 2 -13 35 -13 48
+343 0 0 0 0 0
 345 2 2 11 2 19 vs.analyzer-scope/-nx
-419 2 2 3 8 9
+356 2 -5 5 -5 40 when
+419 2 6 5 6 42 when
 421 2 3 15 3 35 vs.analyzer-scope/-truthy-str?
 741 2 3 11 3 46
-751 2 2 3 8 9
+751 2 6 5 6 42 when
 753 2 4 5 5 116
 830 2 4 50 4 73
 902 2 4 32 5 115 vs.analyzer-scope/-list-append-off
@@ -12,9 +15,9 @@ vs-pos 1 relative
 1299 2 5 50 5 114 vs.analyzer-scope/-nsmod-tail
 2166 2 4 32 5 115 vs.analyzer-scope/-list-append-off
 3045 2 4 5 5 116
-3068 2 2 3 8 9
+3068 2 6 5 6 42 when
 3153 2 6 13 6 41 vs.analyzer-scope/nsc-add-alias!
-3421 2 2 3 8 9
+3421 2 6 5 6 42 when
 3424 2 7 5 7 39
-3437 2 2 3 8 9
+3437 2 6 5 6 42 when
 3449 0 0 0 0 0

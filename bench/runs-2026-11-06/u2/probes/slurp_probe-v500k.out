@@ -1,0 +1,7 @@
+ROW path-read bytes=6853314 ms=20 ns/byte=3 alloc=69792 kept=63008
+ROW slurp bytes=6853314 ms=13 ns/byte=1 alloc=4000 kept=-2560
+ROW path-read bytes=6853314 ms=14 ns/byte=2 alloc=4000 kept=-2560
+ROW slurp bytes=6853314 ms=10 ns/byte=1 alloc=4000 kept=-2560
+ROW path-read bytes=6853314 ms=13 ns/byte=1 alloc=4000 kept=-2560
+ROW slurp bytes=6853314 ms=10 ns/byte=1 alloc=4000 kept=-2560
+DONE

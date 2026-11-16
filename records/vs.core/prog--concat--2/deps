@@ -1,2 +1,5 @@
+vs.core/async-iter-source
+vs.core/prog-h-concat-async-wasm
+vs.core/prog-h-concat-async?
 vs.core/prog-h-lzcat2
 vs.macros/defn-core

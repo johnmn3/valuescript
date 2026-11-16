@@ -1,4 +1,6 @@
 == fn
 vs-pos 1 relative
+321 2 -47 17 -47 50 vs.jit-wasm/ir-local-slot
+323 0 0 0 0 0
 325 2 1 35 1 82
 336 0 0 0 0 0

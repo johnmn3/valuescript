@@ -206,6 +206,8 @@
      (wasm/import runtime/runtime_atom [:i32])
      (wasm/import kernel/atom_alloc [:i32])   ;; Unit D: $katom_mint
      (wasm/import kernel/atom_cas [:i32 :i32 :i32])
+     (wasm/import kernel/atom_cas_x [:i32 :i32 :i32 :i32])   ;; D57 E1: displaced-block report
+     (wasm/import kernel/atom_cas_id [:i32 :i32 :i32 :i32])   ;; D75 E2: addressing-band (identity) CAS
      (wasm/import kernel/hm_create [] :as k_hm_create)
      ;; the raw kernel HAMT string_intern runs on (string.vs): the keyword table ($kw_intern)
      (wasm/import kernel/hm_get [:i32 :i32 :i32 :i32 :i32] :as k_hm_get)
@@ -343,12 +345,14 @@
      (wasm/import kernel/shape_count [:i32])
      (wasm/import kernel/shape_field_type [:i32 :i32])
      (wasm/import kernel/shape_index_of [:i32 :i32 :i32])
-     (wasm/import kernel/struct_alloc [:i32])
+     (wasm/import kernel/struct_alloc [:i32 :i32])   ;; [shape flags] (c-speed U2.1 K6a: the flags byte at +257; 0 = a plain struct)
      (wasm/import kernel/struct_shape [:i32])
      (wasm/import kernel/struct_get [:i32 :i32] :as k_struct_get)
      (wasm/import kernel/struct_get_f64 [:i32 :i32] :- :f64)
      (wasm/import kernel/struct_put [:i32 :i32 :i32] :- :none)
      (wasm/import kernel/struct_put_f64 [:i32 :i32 :f64] :- :none)
+     (wasm/import kernel/struct_get_i64 [:i32 :i32] :- :i64)   ;; (c-speed U2.2 TUP: the code-5 field read)
+     (wasm/import kernel/struct_put_i64 [:i32 :i32 :i64] :- :none)
      ;; the vec builder pair, for the ONE row whose host leg answers a
      ;; two-element JS ARRAY (ir.vs vs-float64-to-int32-pair).
      (wasm/import kernel/vec_create [] :as kk_veccreate)
@@ -421,6 +425,22 @@
      (wasm/import kernel/region_foreign_mark [:i32 :i32])
      (wasm/import kernel/region_in_foreign_run [:i32])
      (wasm/import kernel/claim_regions [:i32])   ;; a run of consecutive regions in ONE claim ($alloc_sized, $mm_reserve)
+     (wasm/import kernel/thw_pscr_head [])
+     (wasm/import kernel/thw_pscr_head_set [:i32] :- :none)
+     (wasm/import kernel/thw_pscr_run [])
+     (wasm/import kernel/thw_pscr_run_set [:i32] :- :none)
+     (wasm/import kernel/thw_pscr_top [])
+     (wasm/import kernel/thw_pscr_top_set [:i32] :- :none)
+     (wasm/import kernel/thw_pscr_end [])
+     (wasm/import kernel/thw_pscr_end_set [:i32] :- :none)
+     (wasm/import kernel/thw_pscr_frame [])
+     (wasm/import kernel/thw_pscr_frame_set [:i32] :- :none)
+     (wasm/import kernel/thw_pscr_regions [])
+     (wasm/import kernel/thw_pscr_regions_set [:i32] :- :none)
+     (wasm/import kernel/thw_pscr_peak [])
+     (wasm/import kernel/thw_pscr_peak_set [:i32] :- :none)
+     (wasm/import kernel/hm_build_entries [:i32 :i32])
+     (wasm/import kernel/vec_from_slots [:i32 :i32])
      (wasm/import kernel/list_head_off [:i32] :as k_list_head_off)   ;; $lix's walk
      (wasm/import kernel/list_node_next [:i32] :as k_list_node_next)
      (wasm/import kernel/list_node_ref [:i32])   ;; $lix: a reference node's block
@@ -507,6 +527,7 @@
      (wasm/import kernel/tally_drop [:i32])
      (wasm/import kernel/tally_store [:i32 :i32 :i32])
      (wasm/import kernel/tally_release [:i32 :i32])
+     (wasm/import kernel/tally_drop_ruled [:i32])   ;; arm (C): an overwrite gives back the hold the uncounted store rule recorded
      (wasm/import kernel/tally_permanent [:i32])
      (wasm/import kernel/tally_flush [])
      (wasm/import kernel/tally_flush_gated [])   ;; the write path's flush and the sweep row: never moves the epoch
@@ -526,9 +547,13 @@
      (wasm/import kernel/tally_pin_enter [])
      (wasm/import kernel/tally_pin_leave [])
      (wasm/import kernel/tally_handout [:i32])
+     (wasm/import kernel/tally_scope_keep_strict [:i32])   ;; D58 E9: 1 kept / 0 refused
+     (wasm/import kernel/tally_handout_strict [:i32])   ;; D58 E9/E11
      (wasm/import kernel/tally_side_put [:i32 :i32])
      (wasm/import kernel/tally_side_get [:i32])
      (wasm/import kernel/tally_scope_current [])   ;; Unit E: the memos fill outside every scope only
+     (wasm/import kernel/tally_stats [:i32])       ;; THE SWITCHES' receipt (rk_tally): THE TALLY's fourteen counters
+     (wasm/import kernel/tally_knobs [:i32])       ;; THE SWITCHES' receipt (rk_tally): the modes and their ten counters
      (wasm/import kernel/rt_kstat_header_u32 [:i32])   ;; L02 observability: the u32 at a region-0 cell (rk_header_u32)
      (wasm/import kernel/rt_kstat_page_owner [:i32])   ;; L02 observability: the PHV2_OWNER of a block's page (rk_page_owner)
      (wasm/import kernel/atom_deref [:i32 :i32])
@@ -3575,6 +3600,12 @@
                               (mklit 7106402 0 3))))   ;; clojure.lang.Symbol
          (wasm/when (kernel/string_is_string x)
            (wasm/return (mklit (wasm/i64-const "0x6e616c2e6176616a") (wasm/i64-const "0x676e697274532e67") 16)))   ;; java.lang.String
+        (wasm/when (lvp x)
+          (wasm/return (scat (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x7265502e676e616c") 16)
+                             (mklit (wasm/i64-const "0x56746e6574736973") (wasm/i64-const "0x726f746365") 13))))   ;; clojure.lang.PersistentVector — a line view's class (census :3581)
+        (wasm/when (tupp x)
+          (wasm/return (scat (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x7265502e676e616c") 16)
+                             (mklit (wasm/i64-const "0x56746e6574736973") (wasm/i64-const "0x726f746365") 13))))   ;; clojure.lang.PersistentVector — a tuple's class (census :3581)
          (wasm/when (kvecp x)
            (wasm/return (scat (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x7265502e676e616c") 16)
                               (mklit (wasm/i64-const "0x56746e6574736973") (wasm/i64-const "0x726f746365") 13))))   ;; clojure.lang.PersistentVector
@@ -8856,7 +8887,10 @@
        ;; nor is a deftype instance held as a struct block (type byte 26; every native deftype since L20 HOT-2): refused
        ;; naming its type, as the typed map is. MEASURED on main's builder 9e1619396: a fixed-layout T's refusal read
        ;; "count not supported on this type: object" ($len_any's jstype)
-       (wasm/when (wasm/= (k7tb0 x) 26) (pthrow_nocount_t x))
+       ;; a line view (a struct block, type byte 26) IS counted: its line count (the offsets scan)
+      (wasm/when (tupp x) (wasm/return (cbox_i32 (seqn x 4))))
+      (wasm/when (lvp x) (wasm/return (cbox_i32 (seqn x 5))))
+      (wasm/when (wasm/= (k7tb0 x) 26) (pthrow_nocount_t x))
        (len_any x))
      ;; str, 1-arg — c5_str/-c5-str1: nil -> "", a string itself, a number its
      ;; String(n) ($num_leaf's INT32 / integral-FLOAT64 domain; a fractional
@@ -9892,6 +9926,7 @@
          (wasm/when (wasm/<u x 65536)
            (wasm/return (kernel/tkn (wasm/f64-convert-i32-u x))))
          (wasm/when (k7_handlep x) (wasm/unreachable))
+         (wasm/when (tupp x) (wasm/return (k7tokey (tup_items x))))   ;; a tuple keys as the vector of its fields (census :9924)
          (wasm/set! tk (wasm/i32-load x))
          (wasm/when (wasm/= tk -791621423)   ;; INT32
            (wasm/return (kernel/tkn (wasm/f64-convert-i32 (wasm/i32-load (wasm/+ x 16))))))
@@ -9909,12 +9944,15 @@
          (wasm/when (wasm/= tk 544366966) (wasm/return (var_key x)))   ;; a VAR (UP1 A5)
          (wasm/when (kernel/string_is_string x)
            (wasm/set! span (kernel/string_canonical_span x))
-           ;; K6 (ExtCID v3 Phase B, B0's build): a text whose $str_key bytes pass kmap.vs tks's 8,192 (its trap) keys
-           ;; CONTENT-addressed, as a collection does — the kernel's `tkr` leaf [4][sha32], the SHA-256 of the string's
-           ;; canonical bytes read where they lie (eve.vs _slot_image tier 3, _val_canon_sha: no copy, no buffer), the
-           ;; string interned under it ($k7_fromkey's kind-5 arm answers it back). A key's bytes sit inline in a HAMT
-           ;; node (hamt.vs: a node is at most 65,535 B), so a long text keys by its 33-byte digest; every shorter key
-           ;; keeps its [1][text] bytes and hash.
+           ;; K6 (ExtCID v3 Phase B, B0's build): a long text keys CONTENT-addressed, as a collection does — the kernel's
+           ;; `tkr` leaf [4][sha32], the SHA-256 of the string's canonical bytes read where they lie (eve.vs _slot_image
+           ;; tier 3, _val_canon_sha: no copy, no buffer), the string interned under it ($k7_fromkey's kind-5 arm answers
+           ;; it back); every shorter key keeps its [1][text] bytes and hash. THE LINE is the HAMT's ($str_key_long, K3):
+           ;; a key's bytes sit inline in a node, hamt.vs node_class builds no node past 65,535 B, and a node may hold 32
+           ;; inline entries of 16 + 8 + klen + 64 B over its 269-B header — so inline keys end at 1,950 canonical bytes
+           ;; (269 + 32 · (88 + 1,951) = 65,517). K6 drew the line at kmap.vs tks's 8,192 (its trap) instead, and fifty
+           ;; 8,000-byte keys left the root's nine-plus singleton entries no node to build: the assoc chain threw slab_full
+           ;; "a map", PSCR promotion handed back hm_build_entries' negative sentinel (vs/test/vs/pscr_large_key_test.vs).
            (wasm/when (str_key_long (wasm/i32-wrap-i64 (wasm/shr-u span 32)) (wasm/i32-wrap-i64 span))
              (wasm/return (pg_tkr x)))
            (wasm/return (str_key (wasm/i32-wrap-i64 (wasm/shr-u span 32)) (wasm/i32-wrap-i64 span))))
@@ -9978,6 +10016,11 @@
      (wasm/defn- kcanon [x own]
        (wasm/let [k 0 n 0 i 0 ch 0 r 0 ks 0 vs 0]
          (wasm/set! k (seqkind x))
+        ;; a view as a key promotes to the vector of its lines (census :9983: a map key is stored by its
+        ;; canonical seal image; the view's image is its lines' vector)
+        (wasm/when (wasm/= k 5) (wasm/return (lv_items x)))
+        ;; a tuple as a key promotes to the vector of its fields (census :9983, the kcanon row of family seqkind)
+        (wasm/when (wasm/= k 4) (wasm/return (tup_items x)))
          (wasm/when (wasm/bit-or (wasm/= k 1) (wasm/= k 2))
            (wasm/set! ch (wasm/bit-and own (wasm/not= (wasm/i32-load x :offset 16) x)))
            (wasm/set! n (seqn x k))
@@ -10464,7 +10507,7 @@
              (wasm/set! e (kk_vnth src i))
              (wasm/when (wasm/zero? vals)
                (wasm/set! e (k7_fromkey e)))
-             (wasm/set! out (kk_vecconj out e))
+             (wasm/set! out (pg_vec_conj_lin out e))   ;; linear: `out` is this call's fresh vector (c-speed U2.1, below)
              (wasm/when (wasm/< out 0) (oom_vec))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br L)))
@@ -10517,11 +10560,11 @@
        (wasm/let [v 0]
          (wasm/set! v (kk_veccreate))
          (wasm/when (wasm/< v 0) (oom_vec))
-         (wasm/set! v (kk_vecconj v a))
+         (wasm/set! v (pg_vec_conj_lin v a))   ;; linear: v is this call's fresh vector (c-speed U2.1)
          (wasm/when (wasm/< v 0) (oom_vec))
-         (wasm/set! v (kk_vecconj v b))
+         (wasm/set! v (pg_vec_conj_lin v b))
          (wasm/when (wasm/< v 0) (oom_vec))
-         (wasm/set! v (kk_vecconj v c))
+         (wasm/set! v (pg_vec_conj_lin v c))
          (wasm/when (wasm/< v 0) (oom_vec))
          v))
      ;; ---- end `vector` at three operands ----------------------------------------
@@ -12482,6 +12525,7 @@
          (wasm/drop (wide_lam a))   ;; D10-60: a wide fn value re-framed six-plus-rest, then wrapped by $sv_vlam
          (wasm/when (sv_vlam a) (wasm/set! v (wasm/i32-load a)))
          (wasm/when (sv_alam a) (wasm/set! v (wasm/i32-load a)))
+         (wasm/when (sv_varfnv a) (wasm/return))   ;; D61: the var of a name whose read is wrapped takes that read
          (wasm/when (sv_callv a) (wasm/set! v (wasm/i32-load a)))
          ;; a NUMSTR literal (IRLiteral kind 8: an integral double with 2^31 < |d| < 2^53, its value the interned
          ;; decimal text $irlitempty rendered) is FOLDED here, at compile time, to a LIT_FLOAT (kind 6: the double's
@@ -12966,6 +13010,77 @@
          (wasm/when (wasm/not= (vars/vr-find-str (rd_key nm)) 0) (wasm/return 0))
          (wasm/when (wasm/not= (vars/vr-find-str (rp_key nm)) 0) (wasm/return 0))
          nm))
+     ;; D61 — THE VAR OF A NAME WHOSE READ IS WRAPPED. $sv_fix's IRSymRef arm reads a rest-param defn as `(make-variadic-fn
+     ;; (make-fn-value "<name>") <fixed>)` and a split one with a rest or wide arm as $sv_afn's `(make-arity-fn …)`: the
+     ;; name's by-name closure ($fnval's clo0(name)) takes the rest PACKED, as its one def's last param ($va_mark clears
+     ;; the rest flag), so it is no value of the name. The var of such a name — `(vs.core/rt-var-of-fn "<name>")` or
+     ;; `(vs.core/rt-var-of "<name>")`, analyzer.vs vs-var-of — becomes `(vs.core/rt-var-of-fnv "<name>" <the read>)`, the
+     ;; read written by that same arm, so the var derefs to what the name reads as. A user namespace's defn takes its var at
+     ;; its def (analyzer.vs vs-def-core: `(prog-h-def-meta! (var f) …)`, the root after the def's, whose $va_mark has
+     ;; run), so var-get, deref, apply, a call through the var, alter-var-root and with-redefs' saved root all read the
+     ;; complete fn. Not under THE SESSION's loader flavor ($ses_flavor): there the Var holds the loader's published row
+     ;; closure ($lr_publish), which $va_varc's call-site pack serves. MEASURED before (2026-11-10, pair 756da5f952c5649d):
+     ;; the var held clo0(name) — `((var-get (var f)) 1)` answered [:f 1] for `(defn f [& a] [:f a])`, 0 / 2 / 3 args
+     ;; threw "Wrong number of args", `(@#'f 1 2)` and `(apply #'f [1 2])` threw, and after a `(with-redefs [f …] …)` —
+     ;; whose restore stores the root it read, and whose mark sends every later call of f through var-get — `(f 1 2)`
+     ;; threw; a split defn's var call packed its rest as a vector (`[:hr 1 [2 3]]`)
+     (wasm/defn- sv_varfnv [a]
+       (wasm/let [v 0 h 0 hn 0 hl 0 as 0 s 0 nm 0 sym 0 l 0]
+         (wasm/set! v (wasm/i32-load a))
+         (wasm/when (wasm/zero? (pw_ok v)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load v) 1313030476) (wasm/return 0))   ;; IRCall
+         (wasm/set! h (wasm/i32-load (wasm/+ v 24)))
+         (wasm/when (wasm/zero? (pw_ok h)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load h) 1314085197) (wasm/return 0))   ;; IRSymRef
+         (wasm/set! hn (wasm/i32-load (wasm/+ h 24)))
+         (wasm/when (wasm/<=u hn 65535) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string hn)) (wasm/return 0))
+         (wasm/set! hl (kernel/string_length hn))
+         (wasm/when (wasm/bit-and (wasm/not= hl 20) (wasm/not= hl 17)) (wasm/return 0))
+         ;; "vs.core/r…" — the byte test first, so another call of a 17- or 20-byte name builds no compare string
+         (wasm/when (wasm/not= (pg_string_byte_at hn 0) 118) (wasm/return 0))   ;; 'v'
+         (wasm/when (wasm/not= (pg_string_byte_at hn 7) 47) (wasm/return 0))   ;; '/'
+         (wasm/when (wasm/not= (pg_string_byte_at hn 8) 114) (wasm/return 0))   ;; 'r'
+         (wasm/when (wasm/= hl 20)
+           (wasm/when (wasm/zero?   ;; "vs.core/rt-var-of-fn"
+                        (str_content_eq hn
+                          (scat (mklit (wasm/i64-const "0x2f65726f632e7376") 0 8)
+                                (mklit (wasm/i64-const "0x6f2d7261762d7472") 1852190054 12))))
+             (wasm/return 0)))
+         (wasm/when (wasm/= hl 17)
+           (wasm/when (wasm/zero?   ;; "vs.core/rt-var-of"
+                        (str_content_eq hn
+                          (scat (mklit (wasm/i64-const "0x2f65726f632e7376") 0 8)
+                                (mklit (wasm/i64-const "0x6f2d7261762d7472") 102 9))))
+             (wasm/return 0)))
+         (wasm/set! as (wasm/i32-load (wasm/+ v 28)))
+         (wasm/when (wasm/zero? (irlist_p as)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load (wasm/+ as 16)) 1) (wasm/return 0))
+         (wasm/set! s (wasm/i32-load (wasm/+ as 24)))
+         (wasm/when (wasm/zero? (irnode_p s)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load s) 1313622356) (wasm/return 0))   ;; IRLiteral
+         (wasm/when (wasm/not= (wasm/i32-load (wasm/+ s 28)) 4) (wasm/return 0))   ;; a string
+         (wasm/set! nm (wasm/i32-load (wasm/+ s 24)))
+         (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+         ;; the name's read as $sv_fix's IRSymRef arm writes it, taken only where that arm WRAPS it: no rd: mark (the var
+         ;; then holds the value leg:def.set stored) and a va: or fw: row
+         (wasm/set! sym (ppblk 1314085197 1))   ;; IRSymRef [name]
+         (wasm/i32-store (wasm/+ sym 24) nm)
+         (wasm/when (rd_has sym) (wasm/return 0))
+         (wasm/when (wasm/zero? (wasm/bit-or (wasm/> (va_n sym) 0) (wasm/> (uzp1 (vars/vr-find-str (fw_key nm))) 0)))
+           (wasm/return 0))
+         (wasm/when (ses_flavor) (wasm/return 0))
+         (wasm/set! l (ppblk 1818850164 2))
+         (wasm/i32-store (wasm/+ l 24) s)
+         (wasm/i32-store (wasm/+ l 28) sym)
+         (sv_fix (wasm/+ l 28))   ;; the IRSymRef arm: the read in sym's place
+         ;; "vs.core/rt-var-of-fnv"
+         (wasm/i32-store a
+           (mkcallv (scat (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x6f2d7261762d7472") 16)
+                          (mklit 508658330982 0 5))
+                    l))
+         1))
      ;; ... and a call THROUGH a fn value with four or more args — `(g a b c d)`, g a local or a computed fn — becomes
      ;; `(apply g [a b c d])`: the invoke's static entries stop at three args (clo-invoke0-3, the u.W legs), and `apply`
      ;; spreads any count ($calln). MEASURED: `(defn h [g] (g 1 2 3 4))` gapped at stage 4 (`V 0 0 1697
@@ -13309,6 +13424,8 @@
      ;; MEASURED before (D2-37 unit 2, /tmp/u2/b20.vs on pair 690665cd): first `hash` of a 1,000-item vector 1.0 ms, map
      ;; 2.5 ms, list 1.64 s; a cached `hash` 1.3 µs / 3.9 µs / 8 µs, of which the call itself is ~1.4 µs (100k calls of a
      ;; 3-vector's cached hash: 167 ms) — the memo's probe (one table index, four 8-byte compares) is under that.
+     ;; A LineRange (c-speed U2.1 K4p) answers 0 here — no knc root, no builder — so its hash ($wide_lr, its lines' fold)
+     ;; is folded at every call and never memoised: it gets no seqkind, so this stays true by construction (read 2026-11-07).
      (wasm/defn- hc_kind [x]
        (wasm/when (mapp x) (wasm/return 1))
        (wasm/when (wasm/= (seqkind x) 1) (wasm/return 2))
@@ -13589,15 +13706,18 @@
            (wasm/return out))
          (wasm/when (arr_kind x) (wasm/return (wide_ident x out)))   ;; a Java array: its identity
          (wasm/when (lzfam_p x) (wasm/set! x (lzall x)))
-         (wasm/set! k (seqkind x))
+         (wasm/when (lvp x) (wasm/return (wide_lr x out)))   ;; a line view: the fold over its lines, walked in place (c-speed U2.2 LVp)
+        (wasm/set! k (seqkind x))
          (wasm/when k (wasm/return (wide_seq x k out)))   ;; sequential
          (wasm/when (mapp x) (wasm/return (wide_map x out)))   ;; a map · a set
+         (wasm/when (lrp x) (wasm/return (wide_lr x out)))   ;; a LineRange: the seq of its lines (c-speed U2.1 K4p)
          (wide_ident x out)))
-     ;; hash-ordered-coll of a sequential: the fold of its wide hash
+     ;; hash-ordered-coll of a sequential: the fold of its wide hash — a LineRange's over its lines, walked in place
+     ;; ($wide_lr; c-speed U2.1 K4p: rt-hash-ordered hands it over unrealized)
      (wasm/defn- coll_hash [it k]
        (wasm/let [s 0 r 0]
          (wasm/set! s (alloc_sized 16))
-         (wasm/drop (wide_seq it k s))
+         (wasm/drop (wasm/if (wasm/bit-or (lrp it) (lvp it)) (wide_lr it s) (wide_seq it k s)))
          (wasm/set! r (fold_wide s))
          (free_sized s 16)
          r))
@@ -14276,6 +14396,10 @@
          ;; 8d56df71, with this deferral: :two, [:rest [3]]). Past three args such a var call goes by name ($sv_callv's
          ;; $sv_varnm rewrite: the name carries fa: and va: rows), where $va_call packs it once
          (wasm/when (wasm/not= (vars/vr-find-str (vn_key nm)) 0) (wasm/return 0))
+         ;; D61: outside THE SESSION's loader flavor the var itself holds the complete fn ($sv_varfnv), so a call through
+         ;; it passes its args as written; a pack here packed them twice (MEASURED with the var holding the name's read:
+         ;; (#'f 1 2) → [:f ((1 2))], (#'g 1) → [:g 1 (nil)], (#'f 1 2 3 4) → [:f ((1 2 3 4))])
+         (wasm/when (wasm/zero? (ses_flavor)) (wasm/return 0))
          (uzp1 (vars/vr-find-str (va_key nm)))))
      ;; pack the args of a var call of a single-arity rest defn as va_call packs a by-name call (the rest as the
      ;; `(seq-rest …)` list, nil when none); the callee stays the var. Called from sv_callv (before its four-arg
@@ -15981,7 +16105,1023 @@
      ;; ... and the ROOT itself can be rewritten (a top-level `(try …)` / `(throw …)` / bare name — MEASURED:
      ;; a deftest's `(try (throw 1) (catch :default e nil))` unrolled to a root IRTry and gapped): it rides a
      ;; one-slot holder so $sv_fix rewrites it like any child, and the (possibly new) root is returned.
-     (wasm/defn clobox [root]
+     (wasm/defn- uq_lookup [env s]
+  (wasm/let [i 0 n 0]
+    (wasm/set! n (kernel/vec_count env))
+    (wasm/set! i (wasm/- n 2))
+    (wasm/block d
+      (wasm/loop l
+        (wasm/br-if d (wasm/< i 0))
+        (wasm/when (wasm/= (uzp1 (vnth env i)) s)
+          (wasm/return (uzp1 (vnth env (wasm/+ i 1)))))
+        (wasm/set! i (wasm/- i 2))
+        (wasm/br l)))
+    s))
+(wasm/defn- uq_has [taken s]
+  (wasm/let [i 0 n 0]
+    (wasm/set! n (kernel/vec_count taken))
+    (wasm/block d
+      (wasm/loop l
+        (wasm/br-if d (wasm/>= i n))
+        (wasm/when (wasm/= (uzp1 (vnth taken i)) s) (wasm/return 1))
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br l)))
+    0))
+;; the fn frame's seed: taken = the param slots (+ selfSlot when >= 0)
+(wasm/defn- uq_fn_taken [n]
+  (wasm/let [p 0 c 0 i 0 v 0 s 0 taken 0]
+    (wasm/set! taken (vec_create))
+    (wasm/set! s (wasm/i32-load (wasm/+ n 36)))
+    (wasm/when (wasm/>= s 0) (wasm/set! taken (vjl taken (cbox_i32 s))))
+    (wasm/set! p (wasm/i32-load (wasm/+ n 24)))
+    (wasm/when (irlist_p p)
+      (wasm/set! c (wasm/i32-load (wasm/+ p 16)))
+      (wasm/block d
+        (wasm/loop l
+          (wasm/br-if d (wasm/>= i c))
+          (wasm/set! v (wasm/i32-load (wasm/+ (wasm/+ p 24) (wasm/shl i 2))))
+          (wasm/when (irnode_p v)
+            (wasm/when (wasm/= (wasm/i32-load v) 1313623875)
+              (wasm/set! s (wasm/i32-load (wasm/+ v 24)))
+              (wasm/when (wasm/>= s 0) (wasm/set! taken (vjl taken (cbox_i32 s))))))
+          (wasm/set! i (wasm/+ i 1))
+          (wasm/br l))))
+    taken))
+;; the fn frame's env: the outer env + an identity entry per param, so a
+;; param shadows an outer rename of the same slot number
+(wasm/defn- uq_fn_env [n env]
+  (wasm/let [p 0 c 0 i 0 v 0 s 0]
+    (wasm/set! p (wasm/i32-load (wasm/+ n 24)))
+    (wasm/when (irlist_p p)
+      (wasm/set! c (wasm/i32-load (wasm/+ p 16)))
+      (wasm/block d
+        (wasm/loop l
+          (wasm/br-if d (wasm/>= i c))
+          (wasm/set! v (wasm/i32-load (wasm/+ (wasm/+ p 24) (wasm/shl i 2))))
+          (wasm/when (irnode_p v)
+            (wasm/when (wasm/= (wasm/i32-load v) 1313623875)
+              (wasm/set! s (wasm/i32-load (wasm/+ v 24)))
+              (wasm/when (wasm/>= s 0)
+                (wasm/set! env (vjl (vjl env (cbox_i32 s)) (cbox_i32 s))))))
+          (wasm/set! i (wasm/+ i 1))
+          (wasm/br l))))
+    env))
+;; an IRFn's captures, rewritten by the OUTER env before the frame switch:
+;; the meta's closedOver value is a kernel VEC of doubly-boxed slots
+;; ($irfnmeta's $kvec_from_form_i32 — $w4co's read) or, from the session
+;; side, a FORM whose words are raw slots or INT32 boxes ($w4ca_raw's read).
+;; A replaced vec is held (it is stored into the meta, a raw keeper —
+;; the U1.1 rule: leak over use-after-free).
+(wasm/defn- uq_closedover {:return :none} [n env]
+  (wasm/let [m 0 v 0 mc 0 c 0 i 0 j 0 s 0 ns 0 w 0 nv 0 ch 0 e 0 bx 0]
+    (wasm/set! m (irunboxn (wasm/i32-load (wasm/+ n 32))))
+    (wasm/when (wasm/<= m 65535) (wasm/return))
+    (wasm/when (wasm/not= (wasm/i32-load m) 1835102240) (wasm/return))
+    (wasm/set! mc (wasm/i32-load (wasm/+ m 16)))
+    (wasm/block done
+      (wasm/loop L
+        (wasm/br-if done (wasm/>= (wasm/+ i 1) mc))
+        (wasm/when (irfeq (wasm/i32-load (wasm/+ (wasm/+ m 24) (wasm/shl i 2))) (bake/closedOver))
+          (wasm/set! v (irunboxn (wasm/i32-load (wasm/+ (wasm/+ m 28) (wasm/shl i 2)))))
+          (wasm/when (is_form v)
+            (wasm/set! c (wasm/i32-load (wasm/+ v 16)))
+            (wasm/set! j 0)
+            (wasm/block d2
+              (wasm/loop l2
+                (wasm/br-if d2 (wasm/>= j c))
+                (wasm/set! w (wasm/i32-load (wasm/+ (wasm/+ v 24) (wasm/shl j 2))))
+                (wasm/set! s w)
+                (wasm/set! bx 0)
+                (wasm/when (wasm/bit-and (wasm/>u w 65535) (wasm/<=u (wasm/+ w 20) (slab_bytes)))
+                  (wasm/when (wasm/= (wasm/i32-load w) -791621423)
+                    (wasm/set! s (wasm/i32-load (wasm/+ w 16)))
+                    (wasm/set! bx 1)))
+                (wasm/set! ns (uq_lookup env s))
+                (wasm/when (wasm/not= ns s)
+                  (wasm/if bx
+                    (wasm/do
+                      (wasm/set! nv (cbox_i32 ns))
+                      (wasm/drop (kernel/tally_hold nv))
+                      (wasm/i32-store (wasm/+ (wasm/+ v 24) (wasm/shl j 2)) nv))
+                    (wasm/i32-store (wasm/+ (wasm/+ v 24) (wasm/shl j 2)) ns)))
+                (wasm/set! j (wasm/+ j 1))
+                (wasm/br l2))))
+          (wasm/when (k7_kncrootp v)
+            (wasm/set! nv (vec_create))
+            (wasm/set! c (kernel/vec_count v))
+            (wasm/set! j 0)
+            (wasm/block d3
+              (wasm/loop l3
+                (wasm/br-if d3 (wasm/>= j c))
+                (wasm/set! e (vnth v j))
+                (wasm/set! s (uzp1 (uzp1 e)))
+                (wasm/set! ns (uq_lookup env s))
+                (wasm/when (wasm/not= ns s) (wasm/set! ch 1))
+                (wasm/set! nv (vjl nv (wasm/if (wasm/not= ns s) (cbox_i32 (cbox_i32 ns)) e)))
+                (wasm/set! j (wasm/+ j 1))
+                (wasm/br l3)))
+            (wasm/when ch
+              (wasm/drop (kernel/tally_hold nv))
+              (wasm/i32-store (wasm/+ (wasm/+ m 28) (wasm/shl i 2)) nv))))
+        (wasm/set! i (wasm/+ i 2))
+        (wasm/br L)))))
+(wasm/defn- uq_walk [a env taken]
+  (wasm/let [x 0 tk 0 n 0 i 0 b 0 v 0 s 0 ns 0 e2 0 t2 0]
+    (wasm/set! x (wasm/i32-load a))
+    (wasm/when (wasm/<=u x 65535) (wasm/return taken))
+    (wasm/set! tk (wasm/i32-load x))
+    ;; a 'list' FORM block: every element is a child slot
+    (wasm/when (wasm/= tk 1818850164)
+      (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+      (wasm/set! i 0)
+      (wasm/block d
+        (wasm/loop lp
+          (wasm/br-if d (wasm/>= i n))
+          (wasm/set! taken (uq_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) env taken))
+          (wasm/set! i (wasm/+ i 1))
+          (wasm/br lp)))
+      (wasm/return taken))
+    (wasm/when (wasm/zero? (irnode_p x)) (wasm/return taken))
+    ;; an IRLocal: a use — renamed by the env. Binding positions never reach
+    ;; here: bindings lists and params are consumed by their owning arms.
+    (wasm/when (wasm/= tk 1313623875)
+      (wasm/i32-store (wasm/+ x 24) (uq_lookup env (wasm/i32-load (wasm/+ x 24))))
+      (wasm/return taken))
+    ;; the leaf kinds: raw fields only (IRQuote holds reader data)
+    (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= tk 1313952800) (wasm/= tk 1313622356))
+                  (wasm/bit-or (wasm/= tk 1314085197) (wasm/bit-or (wasm/= tk 1314280006) (wasm/= tk 1313755936))))
+      (wasm/return taken))
+    ;; an IRFn: captures by the outer env, then its own frame
+    (wasm/when (wasm/= tk 1313230368)
+      (uq_closedover x env)
+      (wasm/set! e2 (uq_fn_env x env))
+      (wasm/set! t2 (uq_fn_taken x))
+      (wasm/set! t2 (uq_walk (wasm/+ x 28) e2 t2))
+      (wasm/return taken))
+    ;; IRLet / IRLoop: bindings [IRLocal init]… at +24, the body at +28. Each
+    ;; init is walked before its binding is pushed (sequential semantics);
+    ;; a binding whose slot the frame already bound is renamed fresh.
+    (wasm/when (wasm/bit-or (wasm/= tk 1313621332) (wasm/= tk 1313624096))
+      (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+      (wasm/when (irlist_p b)
+        (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+        (wasm/set! i 0)
+        (wasm/block d3
+          (wasm/loop l3
+            (wasm/br-if d3 (wasm/>= (wasm/+ i 1) n))
+            (wasm/set! taken (uq_walk (wasm/+ (wasm/+ b 28) (wasm/shl i 2)) env taken))
+            (wasm/set! v (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2))))
+            (wasm/when (irnode_p v)
+              (wasm/when (wasm/= (wasm/i32-load v) 1313623875)
+                (wasm/set! s (wasm/i32-load (wasm/+ v 24)))
+                (wasm/when (wasm/>= s 0)
+                  (wasm/if (uq_has taken s)
+                    (wasm/do
+                      (wasm/set! ns (sv_fresh))
+                      (wasm/i32-store (wasm/+ v 24) ns)
+                      (wasm/set! env (vjl (vjl env (cbox_i32 s)) (cbox_i32 ns)))
+                      (wasm/set! taken (vjl taken (cbox_i32 ns))))
+                    (wasm/do
+                      (wasm/set! env (vjl (vjl env (cbox_i32 s)) (cbox_i32 s)))
+                      (wasm/set! taken (vjl taken (cbox_i32 s))))))))
+            (wasm/set! i (wasm/+ i 2))
+            (wasm/br l3))))
+      (wasm/return (uq_walk (wasm/+ x 28) env taken)))
+    ;; IRLetfn: every binding is in scope for every init — bind all first
+    (wasm/when (wasm/= tk 1313621582)
+      (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+      (wasm/when (irlist_p b)
+        (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+        (wasm/set! i 0)
+        (wasm/block d4
+          (wasm/loop l4
+            (wasm/br-if d4 (wasm/>= (wasm/+ i 1) n))
+            (wasm/set! v (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2))))
+            (wasm/when (irnode_p v)
+              (wasm/when (wasm/= (wasm/i32-load v) 1313623875)
+                (wasm/set! s (wasm/i32-load (wasm/+ v 24)))
+                (wasm/when (wasm/>= s 0)
+                  (wasm/if (uq_has taken s)
+                    (wasm/do
+                      (wasm/set! ns (sv_fresh))
+                      (wasm/i32-store (wasm/+ v 24) ns)
+                      (wasm/set! env (vjl (vjl env (cbox_i32 s)) (cbox_i32 ns)))
+                      (wasm/set! taken (vjl taken (cbox_i32 ns))))
+                    (wasm/do
+                      (wasm/set! env (vjl (vjl env (cbox_i32 s)) (cbox_i32 s)))
+                      (wasm/set! taken (vjl taken (cbox_i32 s))))))))
+            (wasm/set! i (wasm/+ i 2))
+            (wasm/br l4)))
+        (wasm/set! i 0)
+        (wasm/block d5
+          (wasm/loop l5
+            (wasm/br-if d5 (wasm/>= (wasm/+ i 1) n))
+            (wasm/set! taken (uq_walk (wasm/+ (wasm/+ b 28) (wasm/shl i 2)) env taken))
+            (wasm/set! i (wasm/+ i 2))
+            (wasm/br l5))))
+      (wasm/return (uq_walk (wasm/+ x 28) env taken)))
+    ;; an IRCatch: its bindSlot (+24, a raw i32) is a binding over the body
+    (wasm/when (wasm/= tk 1313030484)
+      (wasm/set! s (wasm/i32-load (wasm/+ x 24)))
+      (wasm/when (wasm/>= s 0)
+        (wasm/if (uq_has taken s)
+          (wasm/do
+            (wasm/set! ns (sv_fresh))
+            (wasm/i32-store (wasm/+ x 24) ns)
+            (wasm/set! env (vjl (vjl env (cbox_i32 s)) (cbox_i32 ns)))
+            (wasm/set! taken (vjl taken (cbox_i32 ns))))
+          (wasm/do
+            (wasm/set! env (vjl (vjl env (cbox_i32 s)) (cbox_i32 s)))
+            (wasm/set! taken (vjl taken (cbox_i32 s))))))
+      (wasm/return (uq_walk (wasm/+ x 28) env taken)))
+    ;; IRDef / IRNew: the child at +28 only (+24 is a name / class id)
+    (wasm/when (wasm/bit-or (wasm/= tk 1313097030) (wasm/= tk 1313752407))
+      (wasm/return (uq_walk (wasm/+ x 28) env taken)))
+    ;; IRInterop: the target at +28, the args at +36 (kind +24, name id +32 raw)
+    (wasm/when (wasm/= tk 1313427028)
+      (wasm/set! taken (uq_walk (wasm/+ x 28) env taken))
+      (wasm/return (uq_walk (wasm/+ x 36) env taken)))
+    ;; IRRecur: the args list at +24 only ($sv_fix re-frames it; mirrors $cb_walk)
+    (wasm/when (wasm/= tk 1314014531)
+      (wasm/return (uq_walk (wasm/+ x 24) env taken)))
+    ;; else the first 1–3 ref fields (IRCall, IRIf, IRDo's forms, IRTry,
+    ;; IRSetBang, IRVector / IRSet items, IRMap keys / vals, IRThrow, …)
+    (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+    (wasm/when (wasm/> n 3) (wasm/set! n 3))
+    (wasm/set! i 0)
+    (wasm/block d6
+      (wasm/loop l6
+        (wasm/br-if d6 (wasm/>= i n))
+        (wasm/set! taken (uq_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) env taken))
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br l6)))
+    taken))
+(wasm/defn- uq_root {:return :none} [hold]
+  (wasm/drop (uq_walk (wasm/+ hold 24) (vec_create) (vec_create))))
+(wasm/defn- sr_name [nm :- :i32 lo :- :i64 hi :- :i64 len :- :i32]
+  (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+  (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+  (wasm/= nm (intern_leaf (mklit lo hi len))))
+;; PROBE-PENDING spelling words (lo hi len per name) — to be fixed from the
+;; IR dump before this pass is declared:
+;;   nth / get / count / first / second: analyzer-resolved callee names
+;;   rt-drop-own (11 bytes) · rt-supersede (12 bytes): the analyzer's inserts
+;;     spell (vs.reader-host/sym "rt-drop-own" "vs.core") pre-analysis; the
+;;     IRSymRef name may be bare or qualified — probe decides.
+(wasm/defn- sr_bad [sites]
+  (vjl (vjl (vjl sites (cbox_i32 0)) (cbox_i32 99)) (cbox_i32 0)))
+(wasm/defn- sr_site [sites a kind k]
+  (vjl (vjl (vjl sites (cbox_i32 a)) (cbox_i32 kind)) (cbox_i32 k)))
+
+;; is $x an IRLocal of slot $s?
+(wasm/defn- sr_isloc [x s]
+  (wasm/when (wasm/<=u x 65535) (wasm/return 0))
+  (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
+  (wasm/when (wasm/not= (wasm/i32-load x) 1313623875) (wasm/return 0))
+  (wasm/= (wasm/i32-load (wasm/+ x 24)) s))
+
+;; does IRFn $n capture slot $s? (the $uq_closedover read, as a predicate)
+(wasm/defn- sr_captures [n s]
+  (wasm/let [m 0 v 0 mc 0 i 0 j 0 c 0 w 0]
+    (wasm/set! m (irunboxn (wasm/i32-load (wasm/+ n 32))))
+    (wasm/when (wasm/<= m 65535) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load m) 1835102240) (wasm/return 0))
+    (wasm/set! mc (wasm/i32-load (wasm/+ m 16)))
+    (wasm/block done
+      (wasm/loop L
+        (wasm/br-if done (wasm/>= (wasm/+ i 1) mc))
+        (wasm/when (irfeq (wasm/i32-load (wasm/+ (wasm/+ m 24) (wasm/shl i 2))) (bake/closedOver))
+          (wasm/set! v (irunboxn (wasm/i32-load (wasm/+ (wasm/+ m 28) (wasm/shl i 2)))))
+          (wasm/when (is_form v)
+            (wasm/set! c (wasm/i32-load (wasm/+ v 16)))
+            (wasm/set! j 0)
+            (wasm/block d2
+              (wasm/loop l2
+                (wasm/br-if d2 (wasm/>= j c))
+                (wasm/set! w (wasm/i32-load (wasm/+ (wasm/+ v 24) (wasm/shl j 2))))
+                (wasm/when (wasm/>u w 65535)
+                  (wasm/when (wasm/= (wasm/i32-load w) -791621423)
+                    (wasm/set! w (wasm/i32-load (wasm/+ w 16)))))
+                (wasm/when (wasm/= w s) (wasm/return 1))
+                (wasm/set! j (wasm/+ j 1))
+                (wasm/br l2))))
+          (wasm/when (k7_kncrootp v)
+            (wasm/set! c (kernel/vec_count v))
+            (wasm/set! j 0)
+            (wasm/block d3
+              (wasm/loop l3
+                (wasm/br-if d3 (wasm/>= j c))
+                (wasm/when (wasm/= (uzp1 (uzp1 (vnth v j))) s) (wasm/return 1))
+                (wasm/set! j (wasm/+ j 1))
+                (wasm/br l3)))))
+        (wasm/set! i (wasm/+ i 2))
+        (wasm/br L)))
+    0))
+
+;; $sr_scan [a s pos n sites]: classify every use of slot $s in the subtree
+;; at address $a. $pos: 1 in statement position (an IRDo non-last form),
+;; else 0. $n: the candidate's item count (the in-range boundary).
+(wasm/defn- sr_scan [a s pos n sites]
+  (wasm/let [x 0 tk 0 cn 0 i 0 f 0 nm 0 args 0 ac 0 a0 0 lit 0 k 0]
+    (wasm/set! x (wasm/i32-load a))
+    (wasm/when (wasm/<=u x 65535) (wasm/return sites))
+    (wasm/set! tk (wasm/i32-load x))
+    (wasm/when (wasm/= tk 1818850164)
+      (wasm/set! cn (wasm/i32-load (wasm/+ x 16)))
+      (wasm/set! i 0)
+      (wasm/block d
+        (wasm/loop lp
+          (wasm/br-if d (wasm/>= i cn))
+          (wasm/set! sites (sr_scan (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) s 0 n sites))
+          (wasm/set! i (wasm/+ i 1))
+          (wasm/br lp)))
+      (wasm/return sites))
+    (wasm/when (wasm/zero? (irnode_p x)) (wasm/return sites))
+    ;; a bare use of the tuple: disqualifying
+    (wasm/when (wasm/= tk 1313623875)
+      (wasm/when (wasm/= (wasm/i32-load (wasm/+ x 24)) s)
+        (wasm/set! sites (sr_bad sites)))
+      (wasm/return sites))
+    (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= tk 1313952800) (wasm/= tk 1313622356))
+                  (wasm/bit-or (wasm/= tk 1314085197) (wasm/bit-or (wasm/= tk 1314280006) (wasm/= tk 1313755936))))
+      (wasm/return sites))
+    ;; a nested fn: a capture of $s escapes; its own frame is not entered
+    (wasm/when (wasm/= tk 1313230368)
+      (wasm/when (sr_captures x s) (wasm/set! sites (sr_bad sites)))
+      (wasm/return sites))
+    ;; calls: the extractor / drop / supersede shapes intercept here
+    (wasm/when (wasm/= tk 1313030476)
+      (wasm/set! f (wasm/i32-load (wasm/+ x 24)))
+      (wasm/set! args (wasm/i32-load (wasm/+ x 28)))
+      (wasm/when (wasm/bit-and (irnode_p f) (wasm/= (wasm/i32-load f) 1314085197))
+        (wasm/set! nm (wasm/i32-load (wasm/+ f 24)))
+        (wasm/set! ac (wasm/if (irlist_p args) (wasm/i32-load (wasm/+ args 16)) 0))
+        (wasm/when (wasm/> ac 0)
+          (wasm/set! a0 (wasm/i32-load (wasm/+ args 24))))
+        ;; nth / get with a constant index
+        (wasm/when (wasm/bit-and (sr_isloc a0 s)
+                      (wasm/bit-or (sr_name nm (wasm/i64-const "0x697468") 0 3) (sr_name nm (wasm/i64-const "0x676f6c") 0 3)))
+          (wasm/when (wasm/bit-or (wasm/= ac 2) (wasm/= ac 3))
+            (wasm/set! lit (wasm/i32-load (wasm/+ args 28)))
+            (wasm/if (wasm/bit-and (irnode_p lit)
+                         (wasm/bit-and (wasm/= (wasm/i32-load lit) 1313622356)
+                           (wasm/= (wasm/i32-load (wasm/+ lit 28)) 0)))
+              (wasm/do
+                (wasm/set! k (wasm/i32-load (wasm/+ lit 24)))
+                (wasm/set! sites (sr_site sites a (wasm/if (wasm/bit-and (wasm/>= k 0) (wasm/< k n)) 1 2) k)))
+              (wasm/set! sites (sr_bad sites)))
+            ;; the remaining args evaluate too: scan them for other uses
+            (wasm/set! i 1)
+            (wasm/block da
+              (wasm/loop la
+                (wasm/br-if da (wasm/>= i ac))
+                (wasm/set! sites (sr_scan (wasm/+ (wasm/+ args 24) (wasm/shl i 2)) s 0 n sites))
+                (wasm/set! i (wasm/+ i 1))
+                (wasm/br la)))
+            (wasm/return sites)))
+        ;; count
+        (wasm/when (wasm/bit-and (sr_isloc a0 s) (sr_name nm (wasm/i64-const "0x746e756f63") 0 5))
+          (wasm/when (wasm/= ac 1)
+            (wasm/set! sites (sr_site sites a 3 n))
+            (wasm/return sites)))
+        ;; first / second
+        (wasm/when (wasm/bit-and (sr_isloc a0 s)
+                      (wasm/bit-or (sr_name nm (wasm/i64-const "0x7473726966") 0 5) (sr_name nm (wasm/i64-const "0x646e6f636573") 0 6)))
+          (wasm/when (wasm/= ac 1)
+            (wasm/set! sites (sr_site sites a 4 (wasm/if (sr_name nm (wasm/i64-const "0x7473726966") 0 5) 0 1)))
+            (wasm/return sites)))
+        ;; rt-drop-own: a statement-position drop of the tuple itself
+        (wasm/when (wasm/bit-and (sr_isloc a0 s) (sr_name nm (wasm/i64-const "0x2d706f72642d7472") (wasm/i64-const "0x6e776f") 11))
+          (wasm/when (wasm/= ac 1)
+            (wasm/if pos
+              (wasm/set! sites (sr_site sites a 5 0))
+              (wasm/set! sites (sr_bad sites)))
+            (wasm/return sites)))
+        ;; rt-supersede: answers its second argument; the tuple is freed
+        (wasm/when (wasm/bit-and (sr_isloc a0 s) (sr_name nm (wasm/i64-const "0x72657075732d7472") (wasm/i64-const "0x65647573") 12))
+          (wasm/when (wasm/= ac 2)
+            (wasm/set! sites (sr_site sites a 6 0))
+            (wasm/set! sites (sr_scan (wasm/+ args 28) s 0 n sites))
+            (wasm/return sites))))
+      ;; any other call: descend into the callee and every argument
+      (wasm/set! sites (sr_scan (wasm/+ x 24) s 0 n sites))
+      (wasm/return (sr_scan (wasm/+ x 28) s 0 n sites)))
+    ;; IRDo: non-last forms are statements, the last inherits $pos
+    (wasm/when (wasm/= tk 1313099552)
+      (wasm/set! f (wasm/i32-load (wasm/+ x 24)))
+      (wasm/when (irlist_p f)
+        (wasm/set! cn (wasm/i32-load (wasm/+ f 16)))
+        (wasm/set! i 0)
+        (wasm/block dd
+          (wasm/loop ld
+            (wasm/br-if dd (wasm/>= i cn))
+            (wasm/set! sites (sr_scan (wasm/+ (wasm/+ f 24) (wasm/shl i 2)) s (wasm/if (wasm/< i (wasm/- cn 1)) 1 pos) n sites))
+            (wasm/set! i (wasm/+ i 1))
+            (wasm/br ld))))
+      (wasm/return sites))
+    ;; IRLet / IRLoop / IRLetfn bindings inside the region: a re-binding of
+    ;; $s cannot occur after F3e — treat as disqualifying if seen; the inits
+    ;; and body are region like everything else
+    (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= tk 1313621332) (wasm/= tk 1313624096)) (wasm/= tk 1313621582))
+      (wasm/set! f (wasm/i32-load (wasm/+ x 24)))
+      (wasm/when (irlist_p f)
+        (wasm/set! cn (wasm/i32-load (wasm/+ f 16)))
+        (wasm/set! i 0)
+        (wasm/block db
+          (wasm/loop lb
+            (wasm/br-if db (wasm/>= (wasm/+ i 1) cn))
+            (wasm/set! a0 (wasm/i32-load (wasm/+ (wasm/+ f 24) (wasm/shl i 2))))
+            (wasm/when (wasm/bit-and (irnode_p a0)
+                          (wasm/bit-and (wasm/= (wasm/i32-load a0) 1313623875)
+                            (wasm/= (wasm/i32-load (wasm/+ a0 24)) s)))
+              (wasm/set! sites (sr_bad sites)))
+            (wasm/set! sites (sr_scan (wasm/+ (wasm/+ f 28) (wasm/shl i 2)) s 0 n sites))
+            (wasm/set! i (wasm/+ i 2))
+            (wasm/br lb))))
+      (wasm/return (sr_scan (wasm/+ x 28) s pos n sites)))
+    ;; an IRCatch binding $s: likewise impossible after F3e; its body is region
+    (wasm/when (wasm/= tk 1313030484)
+      (wasm/when (wasm/= (wasm/i32-load (wasm/+ x 24)) s)
+        (wasm/set! sites (sr_bad sites)))
+      (wasm/return (sr_scan (wasm/+ x 28) s pos n sites)))
+    (wasm/when (wasm/bit-or (wasm/= tk 1313097030) (wasm/= tk 1313752407))
+      (wasm/return (sr_scan (wasm/+ x 28) s 0 n sites)))
+    (wasm/when (wasm/= tk 1313427028)
+      (wasm/set! sites (sr_scan (wasm/+ x 28) s 0 n sites))
+      (wasm/return (sr_scan (wasm/+ x 36) s 0 n sites)))
+    (wasm/when (wasm/= tk 1314014531)
+      (wasm/return (sr_scan (wasm/+ x 24) s 0 n sites)))
+    (wasm/set! cn (wasm/i32-load (wasm/+ x 16)))
+    (wasm/when (wasm/> cn 3) (wasm/set! cn 3))
+    (wasm/set! i 0)
+    (wasm/block dg
+      (wasm/loop lg
+        (wasm/br-if dg (wasm/>= i cn))
+        (wasm/set! sites (sr_scan (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) s 0 n sites))
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br lg)))
+    sites))
+
+;; ── F2 Phase B: rewrite the recorded sites ───────────────────────────────
+(wasm/defn- sr_local [slot]
+  (wasm/let [b 0]
+    (wasm/set! b (ppblk 1313623875 1))
+    (wasm/i32-store (wasm/+ b 24) slot)
+    b))
+(wasm/defn- sr_vecof [E n]
+  (wasm/let [v 0 items 0 i 0]
+    (wasm/set! items (ppblk 1818850164 n))
+    (wasm/set! i 0)
+    (wasm/block d
+      (wasm/loop l
+        (wasm/br-if d (wasm/>= i n))
+        (wasm/i32-store (wasm/+ (wasm/+ items 24) (wasm/shl i 2)) (sr_local (uzp1 (vnth E i))))
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br l)))
+    (wasm/set! v (ppblk 1314276675 1))
+    (wasm/i32-store (wasm/+ v 24) items)
+    v))
+(wasm/defn- sr_apply {:return :none} [sites E n]
+  (wasm/let [cnt 0 i 0 a 0 kind 0 k 0 call 0 args 0 ac 0 d 0 forms 0]
+    (wasm/set! cnt (kernel/vec_count sites))
+    (wasm/set! i 0)
+    (wasm/block done
+      (wasm/loop L
+        (wasm/br-if done (wasm/>= i cnt))
+        (wasm/set! a (uzp1 (vnth sites i)))
+        (wasm/set! kind (uzp1 (vnth sites (wasm/+ i 1))))
+        (wasm/set! k (uzp1 (vnth sites (wasm/+ i 2))))
+        ;; 1: an in-range extractor — the element local; a 3-arg call's
+        ;; notfound argument still evaluates, ahead of the read (an IRDo)
+        (wasm/when (wasm/= kind 1)
+          (wasm/set! call (wasm/i32-load a))
+          (wasm/set! args (wasm/i32-load (wasm/+ call 28)))
+          (wasm/set! ac (wasm/i32-load (wasm/+ args 16)))
+          (wasm/if (wasm/= ac 3)
+            (wasm/do
+              (wasm/set! forms (ppblk 1818850164 2))
+              (wasm/i32-store (wasm/+ forms 24) (wasm/i32-load (wasm/+ args 32)))
+              (wasm/i32-store (wasm/+ forms 28) (sr_local (uzp1 (vnth E k))))
+              (wasm/set! d (ppblk 1313099552 1))
+              (wasm/i32-store (wasm/+ d 24) forms)
+              (wasm/i32-store a d))
+            (wasm/i32-store a (sr_local (uzp1 (vnth E k))))))
+        ;; 2: an out-of-range extractor — the original call, its first
+        ;; argument rebuilt as a vector of the element locals
+        (wasm/when (wasm/= kind 2)
+          (wasm/set! call (wasm/i32-load a))
+          (wasm/set! args (wasm/i32-load (wasm/+ call 28)))
+          (wasm/i32-store (wasm/+ args 24) (sr_vecof E n)))
+        ;; 3: count — the literal
+        (wasm/when (wasm/= kind 3)
+          (wasm/i32-store a (irlit n 0 0)))
+        ;; 4: first / second — the element local, or nil past the end
+        (wasm/when (wasm/= kind 4)
+          (wasm/if (wasm/< k n)
+            (wasm/i32-store a (sr_local (uzp1 (vnth E k))))
+            (wasm/i32-store a (irlitnull))))
+        ;; 5: a statement-position drop — deleted (an empty IRDo)
+        (wasm/when (wasm/= kind 5)
+          (wasm/set! d (ppblk 1313099552 1))
+          (wasm/i32-store (wasm/+ d 24) (ppblk 1818850164 0))
+          (wasm/i32-store a d))
+        ;; 6: a supersede — it answers its second argument
+        (wasm/when (wasm/= kind 6)
+          (wasm/set! call (wasm/i32-load a))
+          (wasm/set! args (wasm/i32-load (wasm/+ call 28)))
+          (wasm/i32-store a (wasm/i32-load (wasm/+ args 28))))
+        (wasm/set! i (wasm/+ i 3))
+        (wasm/br L)))))
+
+;; ── F2 at one IRLet: try each binding in turn (the list is rebuilt by a
+;; successful rewrite, so pairs are visited in the list's current shape) ──
+(wasm/defn- sr_let {:return :none} [a]
+  (wasm/let [x 0 b 0 cnt 0 w 0 s 0 T 0 tk 0 IL 0 n 0 FL 0 fn 0 last 0 hoist 0 hcnt 0
+             sites 0 bad 0 i 0 j 0 E 0 newb 0 t 0 d 0 forms 0 wrap 0 did 0]
+    (wasm/set! x (wasm/i32-load a))
+    (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+    (wasm/when (irlist_p b)
+      (wasm/set! cnt (wasm/i32-load (wasm/+ b 16)))
+      (wasm/set! w 0)
+      (wasm/block pairs
+        (wasm/loop pl
+          (wasm/br-if pairs (wasm/>= (wasm/+ w 1) cnt))
+          (wasm/set! s -1)
+          (wasm/set! n -1)
+          (wasm/set! hoist 0)
+          (wasm/set! hcnt 0)
+          (wasm/set! IL 0)
+          (wasm/set! did 0)
+          (wasm/set! t (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl w 2))))
+          (wasm/when (irnode_p t)
+            (wasm/when (wasm/= (wasm/i32-load t) 1313623875)
+              (wasm/set! s (wasm/i32-load (wasm/+ t 24)))))
+          (wasm/when (wasm/>= s 0)
+            (wasm/set! T (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl w 2))))
+            (wasm/when (irnode_p T)
+              (wasm/set! tk (wasm/i32-load T))
+              (wasm/when (wasm/= tk 1314276675)
+                (wasm/set! IL (wasm/i32-load (wasm/+ T 24)))
+                (wasm/when (irlist_p IL) (wasm/set! n (wasm/i32-load (wasm/+ IL 16)))))
+              (wasm/when (wasm/= tk 1313099552)
+                (wasm/set! FL (wasm/i32-load (wasm/+ T 24)))
+                (wasm/when (irlist_p FL)
+                  (wasm/set! fn (wasm/i32-load (wasm/+ FL 16)))
+                  (wasm/when (wasm/> fn 0)
+                    (wasm/set! last (wasm/i32-load (wasm/+ (wasm/+ FL 24) (wasm/shl (wasm/- fn 1) 2))))
+                    (wasm/when (irnode_p last)
+                      (wasm/when (wasm/= (wasm/i32-load last) 1314276675)
+                        (wasm/set! IL (wasm/i32-load (wasm/+ last 24)))
+                        (wasm/when (irlist_p IL)
+                          (wasm/set! n (wasm/i32-load (wasm/+ IL 16)))
+                          (wasm/set! hoist FL)
+                          (wasm/set! hcnt (wasm/- fn 1))))))))))
+          (wasm/when (wasm/bit-and (wasm/>= n 0) (wasm/<= n 8))
+            (wasm/set! sites (vec_create))
+            (wasm/set! j (wasm/+ w 2))
+            (wasm/block ra
+              (wasm/loop rl
+                (wasm/br-if ra (wasm/>= (wasm/+ j 1) cnt))
+                (wasm/set! sites (sr_scan (wasm/+ (wasm/+ b 28) (wasm/shl j 2)) s 0 n sites))
+                (wasm/set! j (wasm/+ j 2))
+                (wasm/br rl)))
+            (wasm/set! sites (sr_scan (wasm/+ x 28) s 0 n sites))
+            (wasm/set! bad 0)
+            (wasm/set! i 0)
+            (wasm/block ba
+              (wasm/loop bl
+                (wasm/br-if ba (wasm/>= i (kernel/vec_count sites)))
+                (wasm/when (wasm/= (uzp1 (vnth sites (wasm/+ i 1))) 99) (wasm/set! bad 1))
+                (wasm/set! i (wasm/+ i 3))
+                (wasm/br bl)))
+            (wasm/when (wasm/zero? bad)
+              (wasm/set! did 1)
+              (wasm/set! E (vec_create))
+              (wasm/set! i 0)
+              (wasm/block ea
+                (wasm/loop el
+                  (wasm/br-if ea (wasm/>= i n))
+                  (wasm/set! E (vjl E (cbox_i32 (sv_fresh))))
+                  (wasm/set! i (wasm/+ i 1))
+                  (wasm/br el)))
+              (sr_apply sites E n)
+              (wasm/set! newb (ppblk 1818850164 (wasm/+ cnt (wasm/* (wasm/- n 1) 2))))
+              (wasm/set! t 0)
+              (wasm/block ca
+                (wasm/loop cl
+                  (wasm/br-if ca (wasm/>= t w))
+                  (wasm/i32-store (wasm/+ (wasm/+ newb 24) (wasm/shl t 2)) (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl t 2))))
+                  (wasm/set! t (wasm/+ t 1))
+                  (wasm/br cl)))
+              (wasm/set! j w)
+              (wasm/set! i 0)
+              (wasm/block ia
+                (wasm/loop il
+                  (wasm/br-if ia (wasm/>= i n))
+                  (wasm/i32-store (wasm/+ (wasm/+ newb 24) (wasm/shl j 2)) (sr_local (uzp1 (vnth E i))))
+                  (wasm/set! wrap (wasm/i32-load (wasm/+ (wasm/+ IL 24) (wasm/shl i 2))))
+                  (wasm/when (wasm/bit-and (wasm/zero? i) (wasm/> hcnt 0))
+                    (wasm/set! forms (ppblk 1818850164 (wasm/+ hcnt 1)))
+                    (wasm/set! t 0)
+                    (wasm/block ha
+                      (wasm/loop hl
+                        (wasm/br-if ha (wasm/>= t hcnt))
+                        (wasm/i32-store (wasm/+ (wasm/+ forms 24) (wasm/shl t 2)) (wasm/i32-load (wasm/+ (wasm/+ hoist 24) (wasm/shl t 2))))
+                        (wasm/set! t (wasm/+ t 1))
+                        (wasm/br hl)))
+                    (wasm/i32-store (wasm/+ (wasm/+ forms 24) (wasm/shl hcnt 2)) wrap)
+                    (wasm/set! d (ppblk 1313099552 1))
+                    (wasm/i32-store (wasm/+ d 24) forms)
+                    (wasm/set! wrap d))
+                  (wasm/i32-store (wasm/+ (wasm/+ newb 28) (wasm/shl j 2)) wrap)
+                  (wasm/set! j (wasm/+ j 2))
+                  (wasm/set! i (wasm/+ i 1))
+                  (wasm/br il)))
+              (wasm/set! t (wasm/+ w 2))
+              (wasm/block ta
+                (wasm/loop tl
+                  (wasm/br-if ta (wasm/>= t cnt))
+                  (wasm/i32-store (wasm/+ (wasm/+ newb 24) (wasm/shl j 2)) (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl t 2))))
+                  (wasm/set! t (wasm/+ t 1))
+                  (wasm/set! j (wasm/+ j 1))
+                  (wasm/br tl)))
+              ;; a 0-item candidate with hoisted statements: they ride the
+              ;; next binding's init, or the body when there is none
+              (wasm/when (wasm/bit-and (wasm/zero? n) (wasm/> hcnt 0))
+                (wasm/set! forms (ppblk 1818850164 (wasm/+ hcnt 1)))
+                (wasm/set! t 0)
+                (wasm/block hb
+                  (wasm/loop hl2
+                    (wasm/br-if hb (wasm/>= t hcnt))
+                    (wasm/i32-store (wasm/+ (wasm/+ forms 24) (wasm/shl t 2)) (wasm/i32-load (wasm/+ (wasm/+ hoist 24) (wasm/shl t 2))))
+                    (wasm/set! t (wasm/+ t 1))
+                    (wasm/br hl2)))
+                (wasm/set! d (ppblk 1313099552 1))
+                (wasm/i32-store (wasm/+ d 24) forms)
+                (wasm/if (wasm/< (wasm/+ w 1) cnt)
+                  (wasm/do
+                    (wasm/i32-store (wasm/+ (wasm/+ forms 24) (wasm/shl hcnt 2)) (wasm/i32-load (wasm/+ (wasm/+ newb 28) (wasm/shl w 2))))
+                    (wasm/i32-store (wasm/+ (wasm/+ newb 28) (wasm/shl w 2)) d))
+                  (wasm/do
+                    (wasm/i32-store (wasm/+ (wasm/+ forms 24) (wasm/shl hcnt 2)) (wasm/i32-load (wasm/+ x 28)))
+                    (wasm/i32-store (wasm/+ x 28) d))))
+              (wasm/i32-store (wasm/+ x 24) newb)
+              (wasm/set! b newb)
+              (wasm/set! cnt (wasm/+ cnt (wasm/* (wasm/- n 1) 2)))
+              (wasm/set! w (wasm/+ w (wasm/* n 2)))))
+          (wasm/when (wasm/zero? did) (wasm/set! w (wasm/+ w 2)))
+          (wasm/br pl)))
+      ;; nested candidates in the inits and the body
+      (wasm/set! j 0)
+      (wasm/block na
+        (wasm/loop nl
+          (wasm/br-if na (wasm/>= (wasm/+ j 1) cnt))
+          (sr_walk (wasm/+ (wasm/+ b 28) (wasm/shl j 2)))
+          (wasm/set! j (wasm/+ j 2))
+          (wasm/br nl)))
+      (sr_walk (wasm/+ x 28)))))
+
+;; ── F2's structural walk: find the lets ──────────────────────────────────
+(wasm/defn- sr_walk {:return :none} [a]
+  (wasm/let [x 0 tk 0 n 0 i 0 b 0]
+    (wasm/set! x (wasm/i32-load a))
+    (wasm/when (wasm/<=u x 65535) (wasm/return))
+    (wasm/set! tk (wasm/i32-load x))
+    (wasm/when (wasm/= tk 1818850164)
+      (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+      (wasm/set! i 0)
+      (wasm/block d
+        (wasm/loop lp
+          (wasm/br-if d (wasm/>= i n))
+          (sr_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)))
+          (wasm/set! i (wasm/+ i 1))
+          (wasm/br lp)))
+      (wasm/return))
+    (wasm/when (wasm/zero? (irnode_p x)) (wasm/return))
+    (wasm/when (wasm/= tk 1313621332)
+      (sr_let a)
+      (wasm/return))
+    (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= tk 1313623875) (wasm/= tk 1313952800))
+                  (wasm/bit-or (wasm/= tk 1313622356) (wasm/bit-or (wasm/= tk 1314085197)
+                    (wasm/bit-or (wasm/= tk 1314280006) (wasm/= tk 1313755936)))))
+      (wasm/return))
+    (wasm/when (wasm/= tk 1313230368)
+      (sr_walk (wasm/+ x 28))
+      (wasm/return))
+    (wasm/when (wasm/bit-or (wasm/= tk 1313624096) (wasm/= tk 1313621582))
+      (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+      (wasm/when (irlist_p b)
+        (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+        (wasm/set! i 0)
+        (wasm/block d2
+          (wasm/loop l2
+            (wasm/br-if d2 (wasm/>= (wasm/+ i 1) n))
+            (sr_walk (wasm/+ (wasm/+ b 28) (wasm/shl i 2)))
+            (wasm/set! i (wasm/+ i 2))
+            (wasm/br l2))))
+      (sr_walk (wasm/+ x 28))
+      (wasm/return))
+    (wasm/when (wasm/= tk 1313030484)
+      (sr_walk (wasm/+ x 28))
+      (wasm/return))
+    (wasm/when (wasm/bit-or (wasm/= tk 1313097030) (wasm/= tk 1313752407))
+      (sr_walk (wasm/+ x 28))
+      (wasm/return))
+    (wasm/when (wasm/= tk 1313427028)
+      (sr_walk (wasm/+ x 28))
+      (sr_walk (wasm/+ x 36))
+      (wasm/return))
+    (wasm/when (wasm/= tk 1314014531)
+      (sr_walk (wasm/+ x 24))
+      (wasm/return))
+    (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+    (wasm/when (wasm/> n 3) (wasm/set! n 3))
+    (wasm/set! i 0)
+    (wasm/block d3
+      (wasm/loop l3
+        (wasm/br-if d3 (wasm/>= i n))
+        (sr_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)))
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br l3)))))
+(wasm/defn- sr_root {:return :none} [hold]
+  (sr_walk (wasm/+ hold 24)))
+(wasm/defn- bw_name [nm :- :i32 lo :- :i64 hi :- :i64 len :- :i32]
+  (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+  (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+  (wasm/= nm (intern_leaf (mklit lo hi len))))
+(wasm/defn- bw_local [slot]
+  (wasm/let [b 0]
+    (wasm/set! b (ppblk 1313623875 1))
+    (wasm/i32-store (wasm/+ b 24) slot)
+    b))
+;; the window a base slot names: wins is a flat vec of boxed (base leaf)
+;; pairs, innermost last; the leaf slot of $base, or -1
+(wasm/defn- bw_winleaf [wins base]
+  (wasm/let [i 0 n 0]
+    (wasm/set! n (kernel/vec_count wins))
+    (wasm/set! i (wasm/- n 2))
+    (wasm/block d
+      (wasm/loop l
+        (wasm/br-if d (wasm/< i 0))
+        (wasm/when (wasm/= (uzp1 (vnth wins i)) base)
+          (wasm/return (uzp1 (vnth wins (wasm/+ i 1)))))
+        (wasm/set! i (wasm/- i 2))
+        (wasm/br l)))
+    -1))
+;; a call's callee name id (the IRSymRef's interned leaf), or 0
+(wasm/defn- bw_callname [x]
+  (wasm/let [f 0]
+    (wasm/set! f (wasm/i32-load (wasm/+ x 24)))
+    (wasm/when (wasm/zero? (irnode_p f)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load f) 1314085197) (wasm/return 0))
+    (wasm/i32-load (wasm/+ f 24))))
+(wasm/defn- bw_argc [x]
+  (wasm/let [args 0]
+    (wasm/set! args (wasm/i32-load (wasm/+ x 28)))
+    (wasm/if (irlist_p args) (wasm/i32-load (wasm/+ args 16)) -1)))
+(wasm/defn- bw_arg [x i]
+  (wasm/let [args 0]
+    (wasm/set! args (wasm/i32-load (wasm/+ x 28)))
+    (wasm/if (irlist_p args) (wasm/i32-load (wasm/+ (wasm/+ args 24) (wasm/shl i 2))) 0)))
+;; the leaf slot a window intro binds, or -1: (+ (rt-addr LEAF) 24) with
+;; LEAF an IRLocal, under an optional (long …) wrap. PROBE: the exact
+;; spellings of +, long and rt-addr at the dump; the constant sets below
+;; carry the bare and vs.core spellings (each <= 16 bytes for mklit).
+(wasm/defn- bw_intro [T]
+  (wasm/let [a0 0 a1 0 leaf 0]
+    (wasm/when (wasm/zero? (irnode_p T)) (wasm/return -1))
+    (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load T) 1313030476)
+                  (wasm/bit-or (bw_name (bw_callname T) (wasm/i64-const "0x676e6f6c") 0 4)
+                    (bw_name (bw_callname T) (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x676e6f6c") 12)))
+      (wasm/when (wasm/= (bw_argc T) 1)
+        (wasm/set! T (bw_arg T 0))
+        (wasm/when (wasm/zero? (irnode_p T)) (wasm/return -1))))
+    (wasm/when (wasm/not= (wasm/i32-load T) 1313030476) (wasm/return -1))
+    (wasm/when (wasm/not= (bw_argc T) 2) (wasm/return -1))
+    (wasm/when (wasm/bit-or (bw_name (bw_callname T) (wasm/i64-const "0x2b") 0 1)
+                  (bw_name (bw_callname T) (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x2b") 9))
+      (wasm/set! a0 (bw_arg T 0))
+      (wasm/set! a1 (bw_arg T 1))
+      (wasm/when (wasm/zero? (irnode_p a0)) (wasm/return -1))
+      (wasm/when (wasm/not= (wasm/i32-load a0) 1313030476) (wasm/return -1))
+      (wasm/when (wasm/not= (bw_argc a0) 1) (wasm/return -1))
+      (wasm/when (wasm/bit-or (bw_name (bw_callname a0) (wasm/i64-const "0x726464612d7472") 0 7)
+                      (bw_name (bw_callname a0) (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x726464612d7472") 15))
+        (wasm/set! leaf (bw_arg a0 0))
+        (wasm/when (wasm/zero? (irnode_p leaf)) (wasm/return -1))
+        (wasm/when (wasm/not= (wasm/i32-load leaf) 1313623875) (wasm/return -1))
+        (wasm/when (wasm/zero? (irnode_p a1)) (wasm/return -1))
+        (wasm/when (wasm/not= (wasm/i32-load a1) 1313622356) (wasm/return -1))
+        (wasm/when (wasm/not= (wasm/i32-load (wasm/+ a1 28)) 0) (wasm/return -1))
+        (wasm/when (wasm/not= (wasm/i32-load (wasm/+ a1 24)) 24) (wasm/return -1))
+        (wasm/return (wasm/i32-load (wasm/+ leaf 24)))))
+    -1))
+;; the scan shape at address $a, fused when it matches: an IRLoop of one
+;; binding [q init] whose body is (if (< q B) (if (= (u8 (+ base q)) C) q
+;; (recur (inc q))) B) with base a tracked window slot. Answers 1 fused.
+(wasm/defn- bw_scan [a wins]
+  (wasm/let [x 0 b 0 cnt 0 ql 0 qs 0 init 0 body 0 test 0 thn 0 els 0 t2 0 th2 0 el2 0
+             bs 0 base 0 leaf 0 rd 0 plus 0 rec 0 args 0 call 0 fn 0 C 0]
+    (wasm/set! x (wasm/i32-load a))
+    (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load x) 1313624096) (wasm/return 0))
+    (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+    (wasm/when (wasm/zero? (irlist_p b)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load (wasm/+ b 16)) 2) (wasm/return 0))
+    (wasm/set! ql (wasm/i32-load (wasm/+ b 24)))
+    (wasm/when (wasm/zero? (irnode_p ql)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load ql) 1313623875) (wasm/return 0))
+    (wasm/set! qs (wasm/i32-load (wasm/+ ql 24)))
+    (wasm/set! init (wasm/i32-load (wasm/+ b 28)))
+    (wasm/set! body (wasm/i32-load (wasm/+ x 28)))
+    (wasm/when (wasm/zero? (irnode_p body)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load body) 1313424928) (wasm/return 0))
+    (wasm/set! test (wasm/i32-load (wasm/+ body 24)))
+    (wasm/set! thn (wasm/i32-load (wasm/+ body 28)))
+    (wasm/set! els (wasm/i32-load (wasm/+ body 32)))
+    (wasm/when (wasm/zero? (irnode_p test)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load test) 1313030476) (wasm/return 0))
+    (wasm/when (wasm/not= (bw_argc test) 2) (wasm/return 0))
+    (wasm/when (wasm/bit-or (bw_name (bw_callname test) (wasm/i64-const "0x3c") 0 1)
+                  (bw_name (bw_callname test) (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x3c") 9))
+      (wasm/set! t2 (bw_arg test 0))
+      (wasm/when (wasm/zero? (irnode_p t2)) (wasm/return 0))
+      (wasm/when (wasm/not= (wasm/i32-load t2) 1313623875) (wasm/return 0))
+      (wasm/when (wasm/not= (wasm/i32-load (wasm/+ t2 24)) qs) (wasm/return 0))
+      (wasm/set! t2 (bw_arg test 1))
+      (wasm/when (wasm/zero? (irnode_p t2)) (wasm/return 0))
+      (wasm/when (wasm/not= (wasm/i32-load t2) 1313623875) (wasm/return 0))
+      (wasm/set! bs (wasm/i32-load (wasm/+ t2 24)))
+      (wasm/when (wasm/zero? (irnode_p els)) (wasm/return 0))
+      (wasm/when (wasm/not= (wasm/i32-load els) 1313623875) (wasm/return 0))
+      (wasm/when (wasm/not= (wasm/i32-load (wasm/+ els 24)) bs) (wasm/return 0))
+      (wasm/when (wasm/zero? (irnode_p thn)) (wasm/return 0))
+      (wasm/when (wasm/not= (wasm/i32-load thn) 1313424928) (wasm/return 0))
+      (wasm/set! t2 (wasm/i32-load (wasm/+ thn 24)))
+      (wasm/set! th2 (wasm/i32-load (wasm/+ thn 28)))
+      (wasm/set! el2 (wasm/i32-load (wasm/+ thn 32)))
+      (wasm/when (wasm/zero? (irnode_p t2)) (wasm/return 0))
+      (wasm/when (wasm/not= (wasm/i32-load t2) 1313030476) (wasm/return 0))
+      (wasm/when (wasm/not= (bw_argc t2) 2) (wasm/return 0))
+      (wasm/when (wasm/bit-or (bw_name (bw_callname t2) (wasm/i64-const "0x3d") 0 1)
+                      (bw_name (bw_callname t2) (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x3d") 9))
+        (wasm/set! rd (bw_arg t2 0))
+        (wasm/set! t2 (bw_arg t2 1))
+        (wasm/when (wasm/zero? (irnode_p t2)) (wasm/return 0))
+        (wasm/when (wasm/not= (wasm/i32-load t2) 1313622356) (wasm/return 0))
+        (wasm/when (wasm/not= (wasm/i32-load (wasm/+ t2 28)) 0) (wasm/return 0))
+        (wasm/set! C (wasm/i32-load (wasm/+ t2 24)))
+        (wasm/when (wasm/zero? (irnode_p rd)) (wasm/return 0))
+        (wasm/when (wasm/not= (wasm/i32-load rd) 1313030476) (wasm/return 0))
+        (wasm/when (wasm/not= (bw_argc rd) 1) (wasm/return 0))
+        (wasm/when (bw_name (bw_callname rd) (wasm/i64-const "0x0038752f70616d6d") 0 7)
+          (wasm/set! plus (bw_arg rd 0))
+          (wasm/when (wasm/zero? (irnode_p plus)) (wasm/return 0))
+          (wasm/when (wasm/not= (wasm/i32-load plus) 1313030476) (wasm/return 0))
+          (wasm/when (wasm/not= (bw_argc plus) 2) (wasm/return 0))
+          (wasm/when (wasm/bit-or (bw_name (bw_callname plus) (wasm/i64-const "0x2b") 0 1)
+                          (bw_name (bw_callname plus) (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x2b") 9))
+            (wasm/set! t2 (bw_arg plus 0))
+            (wasm/when (wasm/zero? (irnode_p t2)) (wasm/return 0))
+            (wasm/when (wasm/not= (wasm/i32-load t2) 1313623875) (wasm/return 0))
+            (wasm/set! base (wasm/i32-load (wasm/+ t2 24)))
+            (wasm/set! t2 (bw_arg plus 1))
+            (wasm/when (wasm/zero? (irnode_p t2)) (wasm/return 0))
+            (wasm/when (wasm/not= (wasm/i32-load t2) 1313623875) (wasm/return 0))
+            (wasm/when (wasm/not= (wasm/i32-load (wasm/+ t2 24)) qs) (wasm/return 0))
+            (wasm/set! leaf (bw_winleaf wins base))
+            (wasm/when (wasm/< leaf 0) (wasm/return 0))
+            (wasm/when (wasm/zero? (irnode_p th2)) (wasm/return 0))
+            (wasm/when (wasm/not= (wasm/i32-load th2) 1313623875) (wasm/return 0))
+            (wasm/when (wasm/not= (wasm/i32-load (wasm/+ th2 24)) qs) (wasm/return 0))
+            (wasm/when (wasm/zero? (irnode_p el2)) (wasm/return 0))
+            (wasm/when (wasm/not= (wasm/i32-load el2) 1314014531) (wasm/return 0))
+            (wasm/set! rec (wasm/i32-load (wasm/+ el2 24)))
+            (wasm/when (wasm/zero? (irlist_p rec)) (wasm/return 0))
+            (wasm/when (wasm/not= (wasm/i32-load (wasm/+ rec 16)) 1) (wasm/return 0))
+            (wasm/set! rec (wasm/i32-load (wasm/+ rec 24)))
+            (wasm/when (wasm/zero? (irnode_p rec)) (wasm/return 0))
+            (wasm/when (wasm/not= (wasm/i32-load rec) 1313030476) (wasm/return 0))
+            (wasm/when (wasm/not= (bw_argc rec) 1) (wasm/return 0))
+            (wasm/when (wasm/bit-or (bw_name (bw_callname rec) (wasm/i64-const "0x636e69") 0 3)
+                            (bw_name (bw_callname rec) (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x636e69") 11))
+              (wasm/set! t2 (bw_arg rec 0))
+              (wasm/when (wasm/zero? (irnode_p t2)) (wasm/return 0))
+              (wasm/when (wasm/not= (wasm/i32-load t2) 1313623875) (wasm/return 0))
+              (wasm/when (wasm/not= (wasm/i32-load (wasm/+ t2 24)) qs) (wasm/return 0))
+              ;; fused: (vs.core/rt-wfind LEAF init B C)
+              (wasm/set! args (ppblk 1818850164 4))
+              (wasm/i32-store (wasm/+ args 24) (bw_local leaf))
+              (wasm/i32-store (wasm/+ args 28) init)
+              (wasm/i32-store (wasm/+ args 32) (bw_local bs))
+              (wasm/i32-store (wasm/+ args 36) (irlit C 0 0))
+              (wasm/set! fn (ppblk 1314085197 1))
+              (wasm/i32-store (wasm/+ fn 24)
+                (intern_leaf (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x646e6966772d7472") 16)))
+              (wasm/set! call (ppblk 1313030476 2))
+              (wasm/i32-store (wasm/+ call 24) fn)
+              (wasm/i32-store (wasm/+ call 28) args)
+              (wasm/i32-store a call)
+              (wasm/return 1)))))))
+    (wasm/return 0))
+(wasm/defn- bw_walk {:return :none} [a wins]
+  (wasm/let [x 0 tk 0 n 0 i 0 b 0 s 0 leaf 0 v 0]
+    (wasm/set! x (wasm/i32-load a))
+    (wasm/when (wasm/<=u x 65535) (wasm/return))
+    (wasm/set! tk (wasm/i32-load x))
+    (wasm/when (wasm/= tk 1818850164)
+      (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+      (wasm/set! i 0)
+      (wasm/block d
+        (wasm/loop lp
+          (wasm/br-if d (wasm/>= i n))
+          (bw_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) wins)
+          (wasm/set! i (wasm/+ i 1))
+          (wasm/br lp)))
+      (wasm/return))
+    (wasm/when (wasm/zero? (irnode_p x)) (wasm/return))
+    (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= tk 1313623875) (wasm/= tk 1313952800))
+                  (wasm/bit-or (wasm/= tk 1313622356) (wasm/bit-or (wasm/= tk 1314085197)
+                    (wasm/bit-or (wasm/= tk 1314280006) (wasm/= tk 1313755936)))))
+      (wasm/return))
+    ;; a let: register window intros in order, walking as they accrue
+    (wasm/when (wasm/= tk 1313621332)
+      (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+      (wasm/when (irlist_p b)
+        (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+        (wasm/set! i 0)
+        (wasm/block d2
+          (wasm/loop l2
+            (wasm/br-if d2 (wasm/>= (wasm/+ i 1) n))
+            (bw_walk (wasm/+ (wasm/+ b 28) (wasm/shl i 2)) wins)
+            (wasm/set! v (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2))))
+            (wasm/when (irnode_p v)
+              (wasm/when (wasm/= (wasm/i32-load v) 1313623875)
+                (wasm/set! s (wasm/i32-load (wasm/+ v 24)))
+                (wasm/when (wasm/>= s 0)
+                  (wasm/set! leaf (bw_intro (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2)))))
+                  (wasm/when (wasm/>= leaf 0)
+                    (wasm/set! wins (vjl (vjl wins (cbox_i32 s)) (cbox_i32 leaf)))))))
+            (wasm/set! i (wasm/+ i 2))
+            (wasm/br l2))))
+      (bw_walk (wasm/+ x 28) wins)
+      (wasm/return))
+    ;; a loop: the scan shape fuses here; anything else is walked through
+    (wasm/when (wasm/= tk 1313624096)
+      (wasm/when (wasm/zero? (bw_scan a wins))
+        (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+        (wasm/when (irlist_p b)
+          (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+          (wasm/set! i 0)
+          (wasm/block d3
+            (wasm/loop l3
+              (wasm/br-if d3 (wasm/>= (wasm/+ i 1) n))
+              (bw_walk (wasm/+ (wasm/+ b 28) (wasm/shl i 2)) wins)
+              (wasm/set! i (wasm/+ i 2))
+              (wasm/br l3))))
+        (bw_walk (wasm/+ x 28) wins))
+      (wasm/return))
+    (wasm/when (wasm/= tk 1313230368)
+      (bw_walk (wasm/+ x 28) wins)
+      (wasm/return))
+    (wasm/when (wasm/= tk 1313621582)
+      (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+      (wasm/when (irlist_p b)
+        (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+        (wasm/set! i 0)
+        (wasm/block d4
+          (wasm/loop l4
+            (wasm/br-if d4 (wasm/>= (wasm/+ i 1) n))
+            (bw_walk (wasm/+ (wasm/+ b 28) (wasm/shl i 2)) wins)
+            (wasm/set! i (wasm/+ i 2))
+            (wasm/br l4))))
+      (bw_walk (wasm/+ x 28) wins)
+      (wasm/return))
+    (wasm/when (wasm/= tk 1313030484)
+      (bw_walk (wasm/+ x 28) wins)
+      (wasm/return))
+    (wasm/when (wasm/bit-or (wasm/= tk 1313097030) (wasm/= tk 1313752407))
+      (bw_walk (wasm/+ x 28) wins)
+      (wasm/return))
+    (wasm/when (wasm/= tk 1313427028)
+      (bw_walk (wasm/+ x 28) wins)
+      (bw_walk (wasm/+ x 36) wins)
+      (wasm/return))
+    (wasm/when (wasm/= tk 1314014531)
+      (bw_walk (wasm/+ x 24) wins)
+      (wasm/return))
+    (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+    (wasm/when (wasm/> n 3) (wasm/set! n 3))
+    (wasm/set! i 0)
+    (wasm/block d5
+      (wasm/loop l5
+        (wasm/br-if d5 (wasm/>= i n))
+        (bw_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) wins)
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br l5)))))
+(wasm/defn- bw_root {:return :none} [hold]
+  (bw_walk (wasm/+ hold 24) (vec_create)))
+(wasm/defn clobox [root]
        (wasm/let [acc 0 hold 0 setacc 0 cells 0 i 0 n 0 s 0]
          (wasm/set! hold (ppblk 1818850164 1))
          (wasm/i32-store (wasm/+ hold 24) root)
@@ -15992,6 +17132,9 @@
          ;; THE INLINER (above): a def root's calls to earlier small defns of its namespace become their bodies, before
          ;; any other rewrite here; the root, when small, becomes a template for the roots after it
          (il_root root)
+         (uq_root hold)
+         (sr_root hold)
+         (bw_root hold)
          (sv_walk hold)
          (wasm/set! root (wasm/i32-load (wasm/+ hold 24)))
          ;; C1 (JIT-02): cell slots = captured ∩ set!-assigned.
@@ -17147,14 +18290,21 @@
      ;; append x as element n: in place when d is a live 'vec ' data block whose fill is exactly
      ;; n with room left; else into a copy of the first n slots (doubled). Answers the data block
      ;; that now holds n+1 elements.
+     ;; THE STORE RULE FIRST (c-speed U2.1 K1), as $pstore orders it: d holds x BEFORE slot n and the fill are written.
+     ;; An uncounted block a log noted (a fresh data block, a doubling copy) is published by that store (tally.vs
+     ;; tally_store's K6 arm: its fill slots walked as its edges, then x held). Written first, x already sat in the walked
+     ;; fill and was held twice, and the block's free gave one back: the first element of every fresh data block kept one
+     ;; count for ever (MEASURED, u2/k1-coverage.md §0, rig B/D: p12-b1, n-vec-count1, n-mapv-direct, e-count each kept a
+     ;; whole partition). With the fill still n the publish walks slots 0..n-1 and x is held once; the counted arm and
+     ;; the U4 arm (an unlogged block) do the same in either order.
      (wasm/defn- acc_append [d n x]
        (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load d) 1986356000)
                     (wasm/bit-or (wasm/not= (wasm/i32-load (wasm/+ d 16)) n)
                       (wasm/>=u n (wasm/i32-load (wasm/+ d 20)))))
          (wasm/set! d (acc_data_copy d n (acc_cap_for (wasm/+ n 1)))))
+       (wasm/drop (kernel/tally_store d 0 x))   ;; THE TALLY: d holds what is appended to it, before the slot is written
        (wasm/i32-store (wasm/+ (wasm/+ d 24) (wasm/shl n 2)) x)
        (wasm/i32-store (wasm/+ d 16) (wasm/+ n 1))
-       (wasm/drop (kernel/tally_store d 0 x))   ;; THE TALLY: a counted block holds what is appended to it (a fresh copy: no-op)
        d)
      ;; conj onto a sealed 'vec ' FORM (count@+16 · slots@+24): a fresh builder over a copy of
      ;; its count slots, then the append — the FORM is never written
@@ -17694,6 +18844,9 @@
      ;; (eek_pool_block < 0) keys no epoch this time either.
      (wasm/defn- eek_issue {:return :none} [epoch]
        (wasm/let [root 0 b 0 base 0 nh 0 st 0 ms 0]
+         ;; THE SWITCHES' EEK counters (1BRC Unit 1, header-map.vs 904..920; read by kernel tally_knobs): one atomic add per
+         ;; call — one per won CAS — on the counters' own 64-B line; the ring-wrap branch's two below are rare
+         (wasm/drop (wasm/atomic-rmw-add :i32 904 1))                                          ;; EEK_CNT_ISSUE_OFF
          (wasm/set! root (kernel/enc_root))
          (wasm/when (wasm/<= root 0) (wasm/return))
          (wasm/set! base (wasm/+ root 64))                                                   ;; enc.vs ENC_BASE_OFF
@@ -17705,11 +18858,29 @@
          (wasm/set! nh (wasm/rem-u (wasm/+ (wasm/atomic-load :i32 (wasm/+ base 64)) 1) 64))   ;; the slot eek_alloc will take (ENC_EEK_RING_HEAD, EEK_MAX_ENTRIES)
          (wasm/set! st (wasm/i32-load (wasm/+ (wasm/+ base 72) (wasm/+ (wasm/* nh 60) 4))))   ;; its EEK_STATUS (ENC_EEK_RING_START, EEK_ENTRY_SIZE)
          (wasm/when (wasm/bit-or (wasm/= st 1) (wasm/= st 2))
+           (wasm/drop (wasm/atomic-rmw-add :i32 912 1))                                        ;; EEK_CNT_RING_BUSY_OFF
            (wasm/set! ms (kernel/retire_min_safe_epoch))
            (wasm/drop (kernel/eek_drain root (wasm/- ms 2)))
            (wasm/drop (kernel/retire_set_last_swept ms))
            (wasm/set! st (wasm/i32-load (wasm/+ (wasm/+ base 72) (wasm/+ (wasm/* nh 60) 4))))
-           (wasm/when (wasm/bit-or (wasm/= st 1) (wasm/= st 2)) (wasm/return)))
+           (wasm/when (wasm/bit-or (wasm/= st 1) (wasm/= st 2))
+             (wasm/drop (wasm/atomic-rmw-add :i32 916 1))                                      ;; EEK_CNT_NOKEY_OFF
+             (wasm/return)))
+         ;; THE SWITCHES' EEK MODE (1BRC Unit 1; header-map.vs EEK_MODE_OFF 968, written once by boot.vs switch-env! from
+         ;; VS_EEK=skip-when-ks-off before any worker exists, read-only after: a plain load). 0, the default: the draw below
+         ;; runs as it always has. 1: while the slab's keystream is off -- kernel ks_enabled, the atomic read of header slot
+         ;; 480 (ks.vs KS_ENABLED_OFF), the shared flag every instance's KS_ON_G mirrors -- the key draw is skipped: no pool
+         ;; slice served, no batch area claimed, no random_get, no eek_pool_fill, so this epoch gets no key (as a failed
+         ;; draw or a busy ring leaves one). Nothing is skipped that reclamation reads: the epoch advance is this call's
+         ;; ARGUMENT (kcas / kwrite evaluate retire_epoch_inc before entering), and the ring-wrap drain above (eek_drain +
+         ;; the sweep floor) has already run. The test is the shared flag, not this instance's mirror, so a worker whose
+         ;; mirror has not yet been synced (ks_sync) over a keyed slab still draws. Nothing in the slab consumes the key
+         ;; (above); a pool batch left unserved stays bound by eek_pool_issue's serve-time 64-epoch check (enc.vs) once
+         ;; draws resume. One atomic add per skip (EEK_CNT_SKIPPED_OFF), on the line the 904 add above already wrote.
+         (wasm/when (wasm/i32-load 968)                                                      ;; EEK_MODE_OFF: 1 skip while the keystream is off
+           (wasm/when (wasm/zero? (kernel/ks_enabled))
+             (wasm/drop (wasm/atomic-rmw-add :i32 920 1))                                    ;; EEK_CNT_SKIPPED_OFF
+             (wasm/return)))
          (wasm/when (kernel/eek_pool_issue root epoch) (wasm/return))                        ;; a slice of the batch: no host call
          (wasm/set! b (kernel/eek_pool_block))                                                ;; the next batch: an area of the key ring's region
          (wasm/when (wasm/< b 0) (wasm/return))
@@ -17786,10 +18957,12 @@
      ;; write in statement position and return the new value themselves, so none reads this answer; the
      ;; setters that DO answer the replaced value ($pm_tier_set, $pm_policy_set) now take it from here.
      (wasm/defn- kwrite [a v]
-       (wasm/let [e 0 n 0 old 0]
+       (wasm/let [e 0 n 0 d 0 old 0]
          (wasm/set! n (k_extcid v))
          (wasm/when (wasm/< n 0) (oom_atom))
          (wasm/set! e (kernel/alloc_block 4))   ;; 64 B: atom_deref's copy of the atom's slot
+         (wasm/set! d (kernel/alloc_block 4))   ;; D57 E4: the displaced slot's staging (atom_cas_x's out)
+         (wasm/when (wasm/< d 0) (oom_atom))
          (wasm/when (wasm/< e 0) (oom_atom))
          ;; the hold ledger (C10): v is held BEFORE the CAS that publishes it, so a retire on another thread cannot
          ;; slip between the publish and the hold; the first write of an atom the ledger has not seen registers
@@ -17801,14 +18974,15 @@
              (wasm/when (wasm/zero? (kernel/atom_deref a e)) (deref_wedged e))
              ;; a won CAS advances the epoch exactly once (VSv1 incrementEpoch,
              ;; epoch.js:144-146 -- RE-M4); the retire stamps with the new epoch
-             (wasm/when (kernel/atom_cas a e n)
+             (wasm/when (kernel/atom_cas_x a e n d)
                (eek_issue (kernel/retire_epoch_inc))
-               (wasm/set! old (wasm/i32-load e :offset 16))   ;; the value this CAS replaced
+               (wasm/set! old (wasm/i32-load d :offset 16))   ;; D57 E4: the value the winning CAS DISPLACED (was: e's pre-CAS copy)
                ;; the value the write replaced is released, on the write's own epoch
                (wasm/drop (kernel/tally_drop old))
                (wasm/br d))
              (wasm/br l)))
          (wasm/drop (kernel/free_block_off e))
+         (wasm/drop (kernel/free_block_off d))
          (wasm/drop (kernel/free_block_off n))
          (store_bump)
          old))
@@ -17828,19 +19002,23 @@
      ;; only to a write from inside its own swap fn. A won CAS marks nothing (L04 round 6): the protocol marks what it
      ;; hands out (core.vs), after the retire of the version this write replaced.
      (wasm/defn kcas [a old new]
-       (wasm/let [e 0 n 0 r 0]
+       (wasm/let [e 0 n 0 d 0 dw 0 r 0]
          (wasm/set! e (k_extcid old))
          (wasm/when (wasm/< e 0) (wasm/return (cbox_i32 0)))
          (wasm/set! n (k_extcid new))
          (wasm/when (wasm/< n 0) (wasm/return (cbox_i32 0)))
          (wasm/drop (kernel/tally_hold new))   ;; THE TALLY: the slot's hold, BEFORE the CAS publishes `new`
-         (wasm/set! r (kernel/atom_cas a e n))
+         (wasm/set! d (kernel/alloc_block 4))   ;; D57 E3: the displaced slot's staging
+         (wasm/when (wasm/< d 0) (wasm/return (cbox_i32 0)))
+         (wasm/set! r (kernel/atom_cas_x a e n d))
+         (wasm/when r (wasm/set! dw (wasm/i32-load d :offset 16)))   ;; the DISPLACED block (E1's report)
          (wasm/drop (kernel/free_block_off e))
          (wasm/drop (kernel/free_block_off n))
+         (wasm/drop (kernel/free_block_off d))
          ;; won: the replaced version loses the slot's hold (a reader that was handed it is kept by its scope); lost: the
          ;; candidate did not land — a swap loop retries, compare-and-set!'s caller still holds it: released into the scope
          (wasm/if r
-           (wasm/drop (kernel/tally_drop old))
+           (wasm/drop (kernel/tally_drop dw))   ;; D57 E3: the displaced block, never `old`
            (wasm/drop (kernel/tally_release new 0)))
          (wasm/when r
            ;; L04 C3: every won CAS advances the epoch exactly once (VSv1
@@ -17854,6 +19032,30 @@
          ;; every earlier hand-out only while it never moves past the version being retired). The protocol marks
          ;; what it hands out itself, after the retire (core.vs prog-h-state-commit-loop!, prog-h-state-swap-pair!).
          (cbox_i32 r)))   ;; EM7: the cached 0 / 1 box, as $katomp
+     ;; kcas_id (D75 E5): kcas's body with the identity CAS -- hold-before-publish, drop-the-displaced on a win,
+     ;; release-candidate on a loss, epoch advance on a win only. The compare lives in the kernel, under WIP:
+     ;; no corpus-level identical? pre-check (that would reopen a check->CAS window for a content-equal stranger).
+     (wasm/defn kcas_id [a old new]
+       (wasm/let [e 0 n 0 d 0 dw 0 r 0]
+         (wasm/set! e (k_extcid old))
+         (wasm/when (wasm/< e 0) (wasm/return (cbox_i32 0)))
+         (wasm/set! n (k_extcid new))
+         (wasm/when (wasm/< n 0) (wasm/return (cbox_i32 0)))
+         (wasm/set! d (kernel/alloc_block 4))
+         (wasm/when (wasm/< d 0) (wasm/return (cbox_i32 0)))
+         (wasm/drop (kernel/tally_hold new))   ;; THE TALLY: the slot's hold, BEFORE the CAS publishes `new`
+         (wasm/set! r (kernel/atom_cas_id a e n d))
+         (wasm/when r (wasm/set! dw (wasm/i32-load d :offset 16)))
+         (wasm/drop (kernel/free_block_off e))
+         (wasm/drop (kernel/free_block_off n))
+         (wasm/drop (kernel/free_block_off d))
+         (wasm/if r
+           (wasm/drop (kernel/tally_drop dw))
+           (wasm/drop (kernel/tally_release new 0)))
+         (wasm/when r
+           (eek_issue (kernel/retire_epoch_inc))
+           (store_bump))
+         (cbox_i32 r)))
      ;; the value an atom holds right now: atom_deref's seqlocked copy of its 64-B slot into a fresh class-4
      ;; block, the INNER_OFFSET @+16 read, the block released (runtime_deref keeps its staging block)
      (wasm/defn- katom_now [a]
@@ -18687,7 +19889,16 @@
      ;; $irquotefromenc's), a keyword the string ":name" / ":ns/name" (prog:keyword/1). MEASURED:
      ;; vs.wasm.transpile's restore-w-prefixes `(symbol "wasm" (name h))` and `(namespace h)` tripped.
      (wasm/defn- ssub [s a b]
-       (wasm/let [buf 0 i 0]
+       (wasm/let [buf 0 i 0 la 0 g 0 r 0]
+         ;; SPEED-UNIT-2 item K (split F3): a leaf's bytes are copied in one leaf_of_buf under one pin
+         ;; (LEAF FAST PATHS, slice_str's arm) — no staging block, no guarded read per byte
+         (wasm/set! la (leaf_addr s))
+         (wasm/when (wasm/not= la 0)
+           (wasm/set! g (pm_enter))
+           (wasm/set! r (leaf_of_buf (wasm/+ la a) (wasm/- b a)))
+           (pm_unpin g)
+           (wasm/when (wasm/< r 0) (oom_str))
+           (wasm/return r))
          (wasm/set! buf (alloc_sized (wasm/+ (wasm/- b a) 1)))
          (wasm/block d
            (wasm/loop l
@@ -19164,7 +20375,9 @@
          (wasm/set! tk (wasm/i32-load x))
          (wasm/when (wasm/bit-or (wasm/= tk -1414812757) (wasm/= tk -2004318072))
            (wasm/return 5))   ;; BOOL_TRUE · BOOL_FALSE
-         (wasm/when (kvecp x) (wasm/return 6))
+         (wasm/when (lvp x) (wasm/return 6))   ;; a line view orders as a vector
+         (wasm/when (tupp x) (wasm/return 6))   ;; a tuple orders as a vector (census :19191)
+        (wasm/when (kvecp x) (wasm/return 6))
          7))
      ;; the UTF-8 text [pa, pa+na) against [pb, pb+nb) as Java's String.compareTo answers (Clojure's compare on strings,
      ;; and on keyword / symbol namespaces and names): at the first differing UTF-16 code unit, the difference of the two
@@ -19303,7 +20516,21 @@
          (wasm/when (wasm/= ca 8)   ;; chars: by code point
            (wasm/return (wasm/- (wasm/>u (wasm/i32-load a :offset 20) (wasm/i32-load b :offset 20))
                                 (wasm/<u (wasm/i32-load a :offset 20) (wasm/i32-load b :offset 20)))))
-         (wasm/set! n (kernel/vec_count a))
+         ;; a line view on either side (class 6, kind 5): counts and elements through $seqn/$seqat — the view
+        ;; has no kernel vec_count; the other side is a vector (kind 1), a view (kind 5) or a tuple (kind 4)
+        (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= (seqkind a) 5) (wasm/= (seqkind b) 5)) (wasm/bit-or (wasm/= (seqkind a) 4) (wasm/= (seqkind b) 4)))
+          (wasm/set! n (seqn a (seqkind a)))
+          (wasm/set! m (seqn b (seqkind b)))
+          (wasm/when (wasm/not= n m) (wasm/return (wasm/select -1 1 (wasm/< n m))))
+          (wasm/block d
+            (wasm/loop l
+              (wasm/br-if d (wasm/>= i n))
+              (wasm/set! c (pcompare (seqat a (seqkind a) i) (seqat b (seqkind b) i)))
+              (wasm/when c (wasm/return c))
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br l)))
+          (wasm/return 0))
+        (wasm/set! n (kernel/vec_count a))
          (wasm/set! m (kernel/vec_count b))
          (wasm/when (wasm/not= n m)
            (wasm/return (wasm/select -1 1 (wasm/< n m))))
@@ -19491,7 +20718,8 @@
      (wasm/defn- sx_walk [t out]
        (wasm/when (wasm/zero? t) (wasm/return out))
        (wasm/set! out (sx_walk (wasm/i32-load t :offset 4) out))
-       (wasm/set! out (vj! out (wasm/i32-load t :offset 12)))
+       (wasm/set! out (pg_vec_conj_lin out (wasm/i32-load t :offset 12)))   ;; linear: every caller hands a fresh vector
+       (wasm/when (wasm/< out 0) (oom_vec))
        (sx_walk (wasm/i32-load t :offset 8) out))
      ;; the 'scmp' box of the sorted root c [meta cmp idx] (0: none — an empty default-comparator root has none until its
      ;; first key), and the index root it holds (0: the empty tree)
@@ -19856,7 +21084,7 @@
              (wasm/when (wasm/< hit 0)
                (free_sized fs (wasm/shl (wasm/+ n 1) 2))
                (wasm/return (hamt_enum root vals)))
-             (wasm/set! out (kk_vecconj out (wasm/if vals (kk_vnth vs hit) (k7_fromkey (kk_vnth ks hit)))))
+             (wasm/set! out (pg_vec_conj_lin out (wasm/if vals (kk_vnth vs hit) (k7_fromkey (kk_vnth ks hit)))))   ;; linear: fresh
              (wasm/when (wasm/< out 0) (oom_vec))
              (wasm/set! j (wasm/+ j 1))
              (wasm/br lj)))
@@ -19900,7 +21128,8 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>= i n))
-             (wasm/set! out (vj! out (sx_val root (fnthr ks i))))
+             (wasm/set! out (pg_vec_conj_lin out (sx_val root (fnthr ks i))))   ;; linear: `out` is fresh
+             (wasm/when (wasm/< out 0) (oom_vec))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          out))
@@ -19938,9 +21167,17 @@
      ;; slot (+404) holds 1: no metadata to root_meta (which reads 1 as none), the mark key / val / map-entry? and a
      ;; class read. A write of it (conj, assoc, pop) is a fresh vector, as MapEntry's is. MEASURED before (570ba338):
      ;; (key [:a 1]) answered :a — no entry told apart from a vector (c2069 c2070)
+     ;; built in place (c-speed U2.1): the entry is this call's fresh vector, so its two slots are linear conjs — a
+     ;; persistent conj copies the root and tail a step. MEASURED (u2/u2.1/probe/nr_class3.vs, the landed pair 585c332b):
+     ;; rt-map-entry 3,523 B an entry (c7 ×5), against (vector k v)'s 1,155 B
      (wasm/defn- ment [k v]
        (wasm/let [e 0]
-         (wasm/set! e (vj! (vj! (vec_create) k) v))
+         (wasm/set! e (vec_create))
+         (wasm/when (wasm/< e 0) (oom_vec))
+         (wasm/set! e (pg_vec_conj_lin e k))
+         (wasm/when (wasm/< e 0) (oom_vec))
+         (wasm/set! e (pg_vec_conj_lin e v))
+         (wasm/when (wasm/< e 0) (oom_vec))
          (wasm/i32-store e 1 :offset 404)
          e))
      (wasm/defn- mentp [x]
@@ -19968,10 +21205,12 @@
                (wasm/set! sk 0)
                (wasm/when vk (wasm/set! sk (eq_raw (fnthr ks i) vk)))
                (wasm/when (wasm/zero? sk)
-                 (wasm/set! v (vj! v (ment (fnthr ks i) (fnthr vs i)))))   ;; a MapEntry (UP1 finish unit 12)
+                 (wasm/set! v (pg_vec_conj_lin v (ment (fnthr ks i) (fnthr vs i))))   ;; a MapEntry (UP1 finish unit 12); linear: v is fresh
+                 (wasm/when (wasm/< v 0) (oom_vec)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return v))
+         (wasm/when (lrp c) (wasm/return (lr_items c)))   ;; a LineRange: its lines (c-speed U2.1 K4p)
          (pthrow_iseq c)   ;; (UP1 A3) a trap before
          (wasm/unreachable)))
      ;; the items of a kernel LIST as a builder of its node values, walked ONCE (list_head_off → list_node_next,
@@ -20440,15 +21679,25 @@
      ;; Java's non-ASCII Unicode digits (nil here).
      ;; MEASURED before (FIXES-sf3-f16.md F16): a roster name with no body — `(parse-long "1")` RUN-TRIP form 0 ?.
      (wasm/defn f870 {:export "prog:parse-long"} [s]
+       (wasm/let [n 0]
+         (wasm/when (wasm/zero? (pparse_strp s)) (pthrow_str (pparse_err s)))
+         (parse_long_range s 0 (kernel/string_length s))))
+     ;; SPEED-UNIT-2 item F (parse fix 3): parse-long over the byte range [a, b) of s, with no substring
+     ;; materialised — f870's body with its indices offset by a. Out-of-range [a, b) answers nil (0); the
+     ;; fold's callers pass indices taken from the string itself (index-of / length), which are in range.
+     (wasm/defn- parse_long_range [s a b]
        (wasm/let [n 0 i 0 c 0 neg 0 la 0 v :- :i64 0 lim :- :i64 0 mm :- :i64 0 d :- :i64 0]
          (wasm/when (wasm/zero? (pparse_strp s)) (pthrow_str (pparse_err s)))
-         (wasm/set! n (kernel/string_length s))
+         (wasm/when (wasm/bit-or (wasm/< a 0) (wasm/bit-or (wasm/> a b) (wasm/> b (kernel/string_length s)))) (wasm/return 0))
+         (wasm/set! n b)
+         (wasm/set! i a)
          (wasm/set! la (leaf_addr s))   ;; a leaf's digits are read directly (LEAF FAST PATHS; the page served by leaf_addr)
-         (wasm/when (wasm/> n 0)
-           (wasm/set! c (wasm/if la (wasm/i32-load8-u la) (pg_string_byte_at s 0)))
+         (wasm/when (wasm/not= la 0) (wasm/set! la (wasm/+ la a)))
+         (wasm/when (wasm/> n i)
+           (wasm/set! c (wasm/if la (wasm/i32-load8-u la) (pg_string_byte_at s i)))
            (wasm/when (wasm/bit-or (wasm/= c 43) (wasm/= c 45))
              (wasm/set! neg (wasm/= c 45))
-             (wasm/set! i 1)))
+             (wasm/set! i (wasm/+ i 1))))
          (wasm/when (wasm/>= i n) (wasm/return 0))   ;; no digit
          (wasm/set! lim
            (wasm/select (wasm/i64-const "0x8000000000000000") (wasm/i64-const "-9223372036854775807") neg))
@@ -20456,7 +21705,7 @@
          (wasm/block dn
            (wasm/loop l
              (wasm/br-if dn (wasm/>= i n))
-             (wasm/set! c (wasm/- (wasm/if la (wasm/i32-load8-u (wasm/+ la i)) (pg_string_byte_at s i)) 48))
+             (wasm/set! c (wasm/- (wasm/if la (wasm/i32-load8-u (wasm/+ la (wasm/- i a))) (pg_string_byte_at s i)) 48))
              (wasm/when (wasm/>u c 9) (wasm/return 0))
              (wasm/set! d (wasm/i64-extend-i32-u c))
              (wasm/when (wasm/< v mm) (wasm/return 0))   ;; past the range
@@ -20466,6 +21715,9 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          (mk_lng (wasm/if neg v (wasm/- 0 v)))))
+     ;; rt-parse-long-sub [s a b]: the range row for callers that hold indices, not substrings
+     (wasm/defn f870sub {:export "prog:vs.core/rt-parse-long-sub"} [s a b]
+       (parse_long_range s (uzp a) (uzp b)))
      ;; `parse-boolean` [s] (Clojure 1.11): exactly "true" -> true, exactly "false" -> false, any other string nil; a
      ;; non-string throws as parse-double's does. MEASURED before (FIXES-sf3-f16.md F16): `(parse-boolean "1")` RUN-TRIP.
      (wasm/defn f871 {:export "prog:parse-boolean"} [s]
@@ -21588,6 +22840,7 @@
          (wasm/when (nilp m) (wasm/set! m (khm0)))
          (wasm/when (wasm/bit-and (k7_kncrootp m) (wasm/= (k7_tag m) 18))
            (wasm/return (pvassoc m k v)))
+         (wasm/when (tupp m) (wasm/return (pvassoc (tup_items m) k v)))   ;; (assoc tuple i v): the promoted vector's assoc (census :21613)
          (wasm/when (wasm/zero? (mapp m)) (pthrow_cast m))   ;; (UP1 A3) a trap before
          (wasm/set! k (scanon m k))   ;; a sorted map keeps the key that compares 0 (UP1 A2 slice 6)
          (wasm/set! x (k7tokey k))
@@ -21917,13 +23170,18 @@
      ;; a ':'-led key back as the canonical keyword, so a string that key could spell keys apart ($str_key)
      (wasm/defn- kw_key [k]
        (kernel/tks (wasm/+ k 24) (wasm/i32-load k :offset 16)))
-     ;; str_key_long(p, n) → 1 iff $str_key would hand kmap.vs tks more than its 8,192 bytes for the text [p, p+n): past
-     ;; 8,192 bytes, or exactly 8,192 led by a byte $str_key escapes (one byte more) — the texts $k7tokey keys by content
-     ;; instead (K6, B0's build). Every text it answers 0 for keys exactly as before.
+     ;; str_key_long(p, n) → 1 iff the text [p, p+n) keys by CONTENT ($k7tokey's tkr arm): its canonical key — the text,
+     ;; one byte more when it leads with a byte $str_key escapes — would pass THE INLINE LINE, 1,950 canonical bytes (a
+     ;; 1,951-byte [1][…] leaf). The line is hamt.vs's: node_class builds no node past 65,535 B, and a node may hold 32
+     ;; inline entries of HASH_SIZE 16 + 4 + klen + 4 + EXTCID_CORE 64 B over NODE_CHILDREN_OFF 269 — 269 + 32 · (88 +
+     ;; 1,951) = 65,517 fits, 1,952 does not (65,549). K6 (B0's build) drew the line at kmap.vs tks's 8,192 bytes, its
+     ;; trap, and nine same-level singleton keys of 8,000 B had no node: `(assoc m k v)` threw slab_full "a map" and a
+     ;; PSCR promotion answered a negative sentinel as the map (K3; vs/test/vs/pscr_large_key_test.vs). Every text it
+     ;; answers 0 for keys exactly as before; a text it now answers 1 for keyed inline before, where its map could fail.
      (wasm/defn- str_key_long [p n]
        (wasm/let [c 0]
-         (wasm/when (wasm/>u n 8192) (wasm/return 1))
-         (wasm/when (wasm/<u n 8192) (wasm/return 0))
+         (wasm/when (wasm/>u n 1950) (wasm/return 1))
+         (wasm/when (wasm/<u n 1950) (wasm/return 0))
          (wasm/set! c (wasm/i32-load8-u p))
          (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
                       (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))))
@@ -22129,12 +23387,30 @@
      (wasm/defn f1103j {:export "prog:vs.core/rt-text-count"} [x]
        (cbox_i32 (str_ccount x)))
      (wasm/defn f1103k {:export "prog:vs.core/rt-text-subs2"} [s b]
+       (wasm/when (nilp b)
+         (pthrow_cls (cls_npe) 0)   ;; D63: a nil begin: the JDK's NullPointerException, not the bounds fault
+         (wasm/unreachable))
        (str_csub s b 0))
      (wasm/defn f1103l {:export "prog:vs.core/rt-text-subs3"} [s b e]
+       (wasm/when (nilp b)
+         (pthrow_cls (cls_npe) 0)   ;; D63: a nil begin: the JDK's NullPointerException, not the bounds fault
+         (wasm/unreachable))
        (wasm/when (nilp e)
          (pthrow_cls (cls_npe) 0)   ;; a nil end: the JDK's NullPointerException (UP1 A3)
          (wasm/unreachable))
        (str_csub s b e))
+(wasm/defn f1103p {:export "prog:vs.core/rt-wfind"} [s from to c]
+  (wasm/let [a 0 g 0 i 0 nb 0 f 0 t 0]
+    (wasm/set! f (uzp from))
+    (wasm/set! t (uzp to))
+    (wasm/set! a (leaf_addr s))
+    (wasm/when (wasm/zero? a) (wasm/return (cbox_i32 t)))
+    (wasm/when (wasm/< f 0) (wasm/set! f 0))
+    (wasm/set! nb (intern_leaf (mklit (wasm/i64-extend-i32-u (uzp c)) 0 1)))
+    (wasm/set! g (pm_enter))
+    (wasm/set! i (lf_find a t (wasm/+ nb 24) 1 f))
+    (pm_unpin g)
+    (cbox_i32 (wasm/if (wasm/< i 0) t i))))
      (wasm/defn f1103m {:export "prog:vs.core/rt-str-cidx"} [s bi]
        (wasm/let [p 0 n 0 k 0 i 0 c 0]
          (wasm/set! k (uzp bi))
@@ -22360,10 +23636,43 @@
          (wasm/set! b (mkblk 544106081 1))   ;; 'afn ' [arities]
          (wasm/i32-store b (pitems ar) :offset 24)
          b))
+     ;; (vs.core/rt-afn ar) — the same 'afn ' for core.vs's rows (c-speed U2.1, the step protocol's fixed-arity reducing
+     ;; fns): `make-arity-fn` resolves only as the lowering of a multi-arity fn passed as a value (analyzer.vs:8063), so a
+     ;; row naming it answers `Unable to resolve symbol: make-arity-fn` (MEASURED, U2.0-RESULT §2 (b)). This is f940's body
+     ;; under a name a row can call, as prog:vs.core/rt-vfn is prog:make-variadic-fn/2's: ar the same
+     ;; (count fn count fn …) list, a variadic arity's count -1 - its fixed params ($afn_pick)
+     (wasm/defn f940a {:export "prog:vs.core/rt-afn"} [ar]
+       (f940 ar))
      (wasm/defn- afn_pick [b n]
-       (wasm/let [it 0 k 0 m 0 i 0 c 0 v 0]
+       (wasm/let [it 0 k 0 m 0 i 0 c 0 v 0 nd 0]
          (wasm/set! it (wasm/i32-load b :offset 24))
          (wasm/set! k (seqkind it))
+         ;; K8 (c-speed U2.1): a kernel LIST of arms — $sv_alam's `(cons <count> (cons <fn> …))`, the lowering of a LOCAL
+         ;; multi-arity fn — is walked by its nodes, once, as $lix walks one: $seqat of a list is runtime_nth from the head
+         ;; (runtime.vs rt_list_nth, a list_rest a step), so picking the arm at index j cost j steps of one 128-B and one 576-B
+         ;; block. MEASURED (U2.1 K8, u2.1/k8/b_probe.out): 1, 5 and 11 of each a call for the arm picked 1st, 2nd and 3rd;
+         ;; 7,141 ns and 3,552 B a call (u2/k8/fnval_lap.out) where an 'afn ' over a VECTOR of arms (rt-afn's rows, a session
+         ;; defn's $lr_publish) reads them by $fnthr and allocates nothing (u2.1/k8/session/ses-afn.rows). The pick's rule is
+         ;; the indexed walk's below, node for element
+         (wasm/when (wasm/= k 2)
+           (wasm/set! m (kernel/cnt it))
+           (wasm/set! nd (pg_list_head it))
+           (wasm/block ld
+             (wasm/loop ll
+               (wasm/br-if ld (wasm/>= (wasm/+ i 1) m))
+               (wasm/when (wasm/<= nd 0) (wasm/unreachable))
+               (wasm/set! c (uzp (kernel/list_node_ref nd)))
+               (wasm/set! nd (pg_list_next nd))
+               (wasm/when (wasm/<= nd 0) (wasm/unreachable))
+               (wasm/when (wasm/= c n)
+                 (wasm/return (kernel/list_node_ref nd)))
+               (wasm/when (wasm/bit-and (wasm/< c 0) (wasm/<= (wasm/- -1 c) n))
+                 (wasm/set! v (kernel/list_node_ref nd)))
+               (wasm/set! nd (pg_list_next nd))
+               (wasm/set! i (wasm/+ i 2))
+               (wasm/br ll)))
+           (wasm/when (wasm/zero? v) (wasm/drop (arity_throw n)))
+           (wasm/return v))
          (wasm/set! m (wasm/if k (seqn it k) 0))
          (wasm/block d
            (wasm/loop l
@@ -22470,7 +23779,7 @@
            (wasm/when (wasm/= (wasm/i32-load f) 544502627) (wasm/return (wasm/i32-load f :offset 24)))   ;; constantly
            (wasm/when (wasm/= (wasm/i32-load f) 544106093) (wasm/return (mfn_calln f o)))   ;; 'mfn '
            (wasm/when (wasm/= (wasm/i32-load f) 544106082) (wasm/return (bfn_calln f o)))   ;; 'bfn '
-           (wasm/when (wasm/= (wasm/i32-load f) 544503906) (wasm/return (jxt_calln f o)))   ;; 'jxt '
+           (wasm/when (wasm/= (wasm/i32-load f) 544503906) (wasm/return (jxt_calln f o)))   ;; 'bxt '
            (wasm/when (wasm/= (wasm/i32-load f) 543385208) (wasm/return (arity_throw n))))   ;; 'xfc ': its one arity (the rf) is the pcall1 arm's, never a pack's
          ;; the tail, Clojure's split (L07 C12): a CALLABLE no arm above serves (a closure past eight args — four to
          ;; eight are the packed entries' to classify — any other fn object), a keyword or a collection (an IFn of one
@@ -22730,6 +24039,28 @@
            (wasm/when (wasm/not= (kernel/ks_atomic_cas32 (wasm/+ v 36) 0 f) 0)
              (wasm/drop (kernel/tally_release f 0)))))
        v)
+     ;; D61: v's fn value GIVEN — what a read of the name answers, which the stage-4 pre-pass passes for a name whose read
+     ;; it wraps ($sv_varfnv: a rest-param defn's `(make-variadic-fn (make-fn-value name) n)`, a split defn's
+     ;; `(make-arity-fn …)`). Set by a CAS as $var_fn sets +36: from var_mk's 0, or ONCE from the by-name closure an
+     ;; earlier `(var x)` of the name minted ($var_fn's clo0(name): a declare's, which runs before the def) — that closure
+     ;; takes the packed rest as one argument, so it is no value of the name. The block it replaces stays held by the var
+     ;; as $var_fn took it (a CLO block is never released: $fnval), so a reader that loaded it reads a live block; the value
+     ;; set here is no capture-free name closure, so +36 moves at most once. Won — the var holds f for its life; lost — f
+     ;; is released into the scope (kcas's lost-CAS release). Answers v
+     (wasm/defn- var_fnv [v f]
+       (wasm/let [c 0 up 0]
+         (wasm/when (wasm/zero? f) (wasm/return v))
+         (wasm/set! c (kernel/ks_atomic_load32 (wasm/+ v 36)))
+         (wasm/set! up (wasm/zero? c))
+         (wasm/when (closures/clo-is c)
+           (wasm/when (wasm/zero? (wasm/i32-load c :offset 16))
+             (wasm/set! up (leafeq (wasm/i32-load c :offset 20) (wasm/i32-load v :offset 24)))))
+         (wasm/when up
+           ;; THE TALLY: the var holds its fn value for its life
+           (wasm/drop (kernel/tally_hold f))
+           (wasm/when (wasm/not= (kernel/ks_atomic_cas32 (wasm/+ v 36) c f) c)
+             (wasm/drop (kernel/tally_release f 0))))
+         v))
      ;; a var's text, #'ns/name — a bare name (a core fn's) under clojure.core; a LOCAL var (flags 16: with-local-vars',
      ;; UP1 D1) Clojure's #<Var: --unnamed-->
      (wasm/defn- var_text [v]
@@ -23300,6 +24631,290 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          v))
+     ;; ── THE LINE RANGE AS A SEQ (c-speed U2.1 K4p) ── A LineRange (core.vs `line-range-of`, c-speed Unit 1) is the lines
+     ;; of one STRING_LEAF's byte range: `(deftype LineRange [leaf ^:int32 lo ^:int32 hi ^:int32 lim])`, a struct block (CID
+     ;; word 0, T_SSTRUCT 0x1a @+256) that core.vs `line-range` builds with rt-struct-alloc-t, so its type's word sits @+4.
+     ;; It is a seq (Clojure's ISeq): `=` and `hash` read it as the seq of its lines ($eqv_m, $wide_of, $coll_hash) and its
+     ;; items are its lines ($pitems). Before, $eqv_m and $wide_of read the struct as itself and $pitems threw (MEASURED:
+     ;; line_range_seq_test.vs red 238/15, its `line-range-equals-its-lines`; `(= ["a" "b"] (line-range-of "a\nb"))` false).
+     ;; THE LINES, by $cs_split's rule (crlf 1) over [lo, lim) — core.vs line-range-eol / line-range-line, the same lines:
+     ;; a line starts at p while p < lim; it ends at the first \n at or past p before hi, else at hi; a \r before that \n
+     ;; is not in it (a line hi ends keeps its \r); the next line starts past the \n. Walked natively: the leaf's bytes are
+     ;; read in place, under a pin, as $cs_find reads them — no line is made for `=` or `hash`, and nothing calls the corpus.
+     ;; $lrp, the test: a struct holding the word of "vs.core/LineRange" ($tw_name: 478718277, MEASURED 2026-11-07 as
+     ;; (vs.core/rt-tw-of (vs.core/line-range-of "a\nb")) on the installed pair) over the shape leaf:4 lo:1 hi:1 lim:1. A
+     ;; second type of that word throws at its claim (core.vs prog-h-type-claim!); the shape is read only on a word match.
+     (wasm/defn- lrp [x]
+       (wasm/let [sh 0]
+         (wasm/when (wasm/<u x 65536) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ x 264) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/i32-load x) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load x :offset 4) 478718277) (wasm/return 0))
+         (wasm/when (wasm/not= (k7_tag x) 26) (wasm/return 0))
+         (wasm/set! sh (kernel/struct_shape x))
+         ;; the shape id names a shape record (T_SSHAPE 0x1d @+256; four 16-B fields end at +329) before it is read
+         (wasm/when (wasm/<u sh 65536) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ sh 329) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/not= (k7_tag sh) 29) (wasm/return 0))
+         (wasm/when (wasm/not= (kernel/shape_count sh) 4) (wasm/return 0))
+         (wasm/bit-and (wasm/bit-and (wasm/= (kernel/shape_field_type sh 0) 4) (wasm/= (kernel/shape_field_type sh 1) 1))
+                       (wasm/bit-and (wasm/= (kernel/shape_field_type sh 2) 1) (wasm/= (kernel/shape_field_type sh 3) 1)))))
+     ;; ── THE LINE VIEW AS A SEQ (c-speed U2.2 LVp, pair 1) ── A LineView (core.vs LV-1, beside the LINE RANGE) is the
+     ;; lines of one STRING_LEAF's byte range held as a slab struct of the SAME shape as a LineRange (leaf:4 lo:1 hi:1
+     ;; lim:1, type-byte 26 genus) under its own shape and the word of "vs.core/LineView" ($tw_name: -254797750, MEASURED
+     ;; 2026-11-07 as (vs.core/rt-type-word "vs.core/LineView") on the installed pair; the method read LineRange's word
+     ;; back as its banked 478718277). It is seqkind 5 (PLAN C-3): $seqn is its line count, $seqat line i, through the
+     ;; caches core.vs keeps in its registry (LV-1) so a line is the SAME string object on every walker. The K4p walkers
+     ;; ($lr_leaf/$lr_eol/$lr_tend/$lr_eqs/$lr_eq2/$wide_lr) read fields 0-3 generically and serve the view unchanged;
+     ;; only the test differs from $lrp. $lvp, the test:
+     (wasm/defn- lvp [x]
+       (wasm/let [sh 0]
+         (wasm/when (wasm/<u x 65536) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ x 264) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/i32-load x) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load x :offset 4) -254797750) (wasm/return 0))
+         (wasm/when (wasm/not= (k7_tag x) 26) (wasm/return 0))
+         (wasm/set! sh (kernel/struct_shape x))
+         (wasm/when (wasm/<u sh 65536) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ sh 329) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/not= (k7_tag sh) 29) (wasm/return 0))
+         (wasm/when (wasm/not= (kernel/shape_count sh) 4) (wasm/return 0))
+         (wasm/bit-and (wasm/bit-and (wasm/= (kernel/shape_field_type sh 0) 4) (wasm/= (kernel/shape_field_type sh 1) 1))
+                       (wasm/bit-and (wasm/= (kernel/shape_field_type sh 2) 1) (wasm/= (kernel/shape_field_type sh 3) 1)))))
+     ;; the registry keys of core.vs's LV hooks, installed at the first view build (names no program spells)
+     (wasm/defn- lv_line_key [] (scat (mklit (wasm/i64-const "0x656e696c2d737620") (wasm/i64-const "0x696c2d776569762d") 16) (mklit (wasm/i64-const "0x656e") 0 2)))
+     (wasm/defn- lv_count_key [] (scat (mklit (wasm/i64-const "0x656e696c2d737620") (wasm/i64-const "0x6f632d776569762d") 16) (mklit (wasm/i64-const "0x746e75") 0 3)))
+     ;; a view's line count: core's count hook (the offsets scan; no string materialised), else the native
+     ;; walk of $lr_eol over [lo, lim)
+     (wasm/defn- lv_count [x]
+       (wasm/let [h 0 lf 0 p 0 hi 0 lim 0 n 0]
+         (wasm/set! h (vars/vr-find-str (lv_count_key)))
+         (wasm/when h (wasm/return (uzp (pcall1 h x))))
+         (wasm/set! lf (lr_leaf x))
+         (wasm/set! p (pg_struct_get x 1))
+         (wasm/set! hi (pg_struct_get x 2))
+         (wasm/set! lim (pg_struct_get x 3))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= p lim))
+             (wasm/set! p (wasm/+ (lr_eol lf p hi) 1))
+             (wasm/set! n (wasm/+ n 1))
+             (wasm/br l)))
+         n))
+     ;; line i of a view: core's line hook (the per-chunk cache — the SAME string object core's own walkers
+     ;; answer, so identical? holds across the port and core walkers), else the line sliced natively
+     (wasm/defn- lv_at [x i]
+       (wasm/let [h 0 lf 0 p 0 hi 0 lim 0 le 0 j 0]
+         (wasm/set! h (vars/vr-find-str (lv_line_key)))
+         (wasm/when h (wasm/return (pcall2 h x (cbox_i32 i))))
+         (wasm/set! lf (lr_leaf x))
+         (wasm/set! p (pg_struct_get x 1))
+         (wasm/set! hi (pg_struct_get x 2))
+         (wasm/set! lim (pg_struct_get x 3))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= p lim))
+             (wasm/set! le (lr_eol lf p hi))
+             (wasm/when (wasm/= j i) (wasm/return (slice_str lf p (lr_tend lf p le hi))))
+             (wasm/set! p (wasm/+ le 1))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br l)))
+         0))
+     ;; a view's items as a fresh kernel vector of its lines (the promote; $lr_items' walk over the view's fields)
+     (wasm/defn- lv_items [x]
+       (wasm/let [lf 0 p 0 hi 0 lim 0 le 0 v 0]
+         (wasm/set! lf (lr_leaf x))
+         (wasm/set! p (pg_struct_get x 1))
+         (wasm/set! hi (pg_struct_get x 2))
+         (wasm/set! lim (pg_struct_get x 3))
+         (wasm/set! v (vec_create))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= p lim))
+             (wasm/set! le (lr_eol lf p hi))
+             (wasm/set! v (vjl v (slice_str lf p (lr_tend lf p le hi))))
+             (wasm/set! p (wasm/+ le 1))
+             (wasm/br l)))
+         v))
+     ;; a LineRange's leaf, its fields checked first against core.vs `line-range`'s invariants (a STRING_LEAF; 0 <= lo;
+     ;; 0 <= lim <= hi <= the leaf's byte length): a block that breaks them is corrupt and traps (loud, never a guess)
+     (wasm/defn- lr_leaf [x]
+       (wasm/let [lf 0 hi 0 lim 0]
+         (wasm/set! lf (pg_struct_get x 0))
+         (wasm/set! hi (pg_struct_get x 2))
+         (wasm/set! lim (pg_struct_get x 3))
+         (wasm/when (wasm/zero? (leaf_addr lf)) (wasm/unreachable))
+         (wasm/when (wasm/< (pg_struct_get x 1) 0) (wasm/unreachable))
+         (wasm/when (wasm/bit-or (wasm/< lim 0) (wasm/>u lim hi)) (wasm/unreachable))
+         (wasm/when (wasm/>u hi (kernel/string_length lf)) (wasm/unreachable))
+         lf))
+     ;; the end of the line that starts at p (p < hi): the first \n at or past p before hi, else hi
+     (wasm/defn- lr_eol [lf p hi]
+       (wasm/let [a 0 g 0]
+         (wasm/set! a (leaf_addr lf))
+         (wasm/set! g (pm_enter))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= p hi))
+             (wasm/br-if d (wasm/= (wasm/i32-load8-u (wasm/+ a p)) 10))
+             (wasm/set! p (wasm/+ p 1))
+             (wasm/br l)))
+         (pm_unpin g)
+         p))
+     ;; the end of that line's text: le, less one \r before a \n at le
+     (wasm/defn- lr_tend [lf p le hi]
+       (wasm/when (wasm/bit-and (wasm/< le hi) (wasm/< p le))
+         (wasm/when (wasm/= (pg_string_byte_at lf (wasm/- le 1)) 13) (wasm/return (wasm/- le 1))))
+       le)
+     ;; are the n bytes of leaf la at pa the n bytes of leaf lb at pb (both leaves served, then read in place under a pin)
+     (wasm/defn- lr_bytes_eq [la pa lb pb n]
+       (wasm/let [a 0 b 0 g 0 i 0 r 1]
+         (wasm/set! a (leaf_addr la))
+         (wasm/set! b (leaf_addr lb))
+         (wasm/set! g (pm_enter))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ a (wasm/+ pa i))) (wasm/i32-load8-u (wasm/+ b (wasm/+ pb i))))
+               (wasm/set! r 0)
+               (wasm/br d))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (pm_unpin g)
+         r))
+     ;; is v `=` to the line [p, p+n) of leaf lf: what $eqv_m answers for a string of those bytes and v — v a string
+     ;; ($eq_raw's arm: kernel string_is_string, a symbol's marker string included) of the same n bytes
+     (wasm/defn- lr_line_eq [lf p n v]
+       (wasm/let [i 0]
+         (wasm/when (wasm/<u v 65536) (wasm/return 0))   ;; nil, a raw Long: no string
+         (wasm/when (wasm/>=u v (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string v)) (wasm/return 0))
+         (wasm/when (wasm/not= (kernel/string_length v) n) (wasm/return 0))
+         (wasm/when (leaf_addr v) (wasm/return (lr_bytes_eq lf p v 0 n)))
+         ;; a string that is no leaf (a rope): $str_content_eq's guarded reads
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/when (wasm/not= (pg_string_byte_at lf (wasm/+ p i)) (pg_string_byte_at v i)) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         1))
+     ;; `=` of a LineRange x and a sequential o of kind k ($seqkind): o's items against x's lines in order, as $eqv_m walks
+     ;; two sequentials (a list iterated, the others indexed); equal when both end together
+     (wasm/defn- lr_eqs [x o k]
+       (wasm/let [lf 0 p 0 hi 0 lim 0 le 0 n 0 i 0 c 0]
+         (wasm/set! lf (lr_leaf x))
+         (wasm/set! p (pg_struct_get x 1))
+         (wasm/set! hi (pg_struct_get x 2))
+         (wasm/set! lim (pg_struct_get x 3))
+         (wasm/set! n (seqn o k))
+         (wasm/set! c o)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/when (wasm/>= p lim) (wasm/return 0))   ;; the lines ended first
+             (wasm/set! le (lr_eol lf p hi))
+             (wasm/when (wasm/zero? (lr_line_eq lf p (wasm/- (lr_tend lf p le hi) p)
+                                      (wasm/if (wasm/= k 2) (pg_rt_first c) (seqat o k i))))
+               (wasm/return 0))
+             (wasm/when (wasm/= k 2) (wasm/set! c (pg_rt_rest c)))
+             (wasm/set! p (wasm/+ le 1))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/>= p lim)))   ;; o ended: equal when the lines did too
+     ;; `=` of two LineRanges: line by line, by their bytes
+     (wasm/defn- lr_eq2 [x y]
+       (wasm/let [lx 0 px 0 hx 0 mx 0 ly 0 py 0 hy 0 my 0 ex 0 ey 0 tx 0 ty 0]
+         (wasm/set! lx (lr_leaf x))
+         (wasm/set! px (pg_struct_get x 1))
+         (wasm/set! hx (pg_struct_get x 2))
+         (wasm/set! mx (pg_struct_get x 3))
+         (wasm/set! ly (lr_leaf y))
+         (wasm/set! py (pg_struct_get y 1))
+         (wasm/set! hy (pg_struct_get y 2))
+         (wasm/set! my (pg_struct_get y 3))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/bit-or (wasm/>= px mx) (wasm/>= py my)))
+             (wasm/set! ex (lr_eol lx px hx))
+             (wasm/set! ey (lr_eol ly py hy))
+             (wasm/set! tx (lr_tend lx px ex hx))
+             (wasm/set! ty (lr_tend ly py ey hy))
+             (wasm/when (wasm/not= (wasm/- tx px) (wasm/- ty py)) (wasm/return 0))
+             (wasm/when (wasm/zero? (lr_bytes_eq lx px ly py (wasm/- tx px))) (wasm/return 0))
+             (wasm/set! px (wasm/+ ex 1))
+             (wasm/set! py (wasm/+ ey 1))
+             (wasm/br l)))
+         (wasm/bit-and (wasm/>= px mx) (wasm/>= py my))))   ;; equal when both ended together
+     ;; the wide hash of the line [p, p+n) of leaf lf, at out: $wide_of's string arm (eve.codec STRING_SHORT / _LONG) over
+     ;; its bytes read in place; a line led by the byte 0x01 (a symbol's marker, $is_sym_marker) is made and given to
+     ;; $wide_of, so every line hashes exactly as that string does
+     (wasm/defn- wide_line {:return :none} [lf p n out]
+       (wasm/let [buf 0 a 0 g 0]
+         (wasm/when (wasm/> n 0)
+           (wasm/when (wasm/= (pg_string_byte_at lf p) 1)
+             (wasm/drop (wide_of (slice_str lf p (wasm/+ p n)) out))
+             (wasm/return)))
+         (wasm/set! buf (alloc_sized (wasm/+ n 8)))
+         (wasm/i32-store8 buf 238)
+         (wasm/i32-store8 (wasm/+ buf 1) 219)
+         (wasm/set! a (leaf_addr lf))
+         (wasm/set! g (pm_enter))
+         (wasm/if (wasm/<= n 255)
+           (wasm/do
+             (wasm/i32-store8 (wasm/+ buf 2) 5)
+             (wasm/i32-store8 (wasm/+ buf 3) n)
+             (copy_bytes (wasm/+ buf 4) (wasm/+ a p) n)
+             (kernel/xxh3_128 buf (wasm/+ n 4) out))
+           (wasm/do
+             (wasm/i32-store8 (wasm/+ buf 2) 6)
+             (wasm/i32-store (wasm/+ buf 3) n)
+             (copy_bytes (wasm/+ buf 7) (wasm/+ a p) n)
+             (kernel/xxh3_128 buf (wasm/+ n 7) out)))
+         (pm_unpin g)
+         (free_sized buf (wasm/+ n 8))))
+     ;; a LineRange's wide hash, at out: $wide_seq's ordered fold over its lines — the hash of the seq (and of the vector)
+     ;; of its lines; never memoised ($hc_kind answers 0 for it)
+     (wasm/defn- wide_lr [x out]
+       (wasm/let [lf 0 p 0 hi 0 lim 0 le 0 n 0 s 0]
+         (wasm/set! lf (lr_leaf x))
+         (wasm/set! p (pg_struct_get x 1))
+         (wasm/set! hi (pg_struct_get x 2))
+         (wasm/set! lim (pg_struct_get x 3))
+         (wasm/set! s (alloc_sized 48))
+         (dom_digest 0 s)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= p lim))
+             (wasm/set! le (lr_eol lf p hi))
+             (wide_line lf p (wasm/- (lr_tend lf p le hi) p) (wasm/+ s 16))
+             (hash_pair s (wasm/+ s 16) (wasm/+ s 32))
+             (copy16 s (wasm/+ s 32))
+             (wasm/set! n (wasm/+ n 1))
+             (wasm/set! p (wasm/+ le 1))
+             (wasm/br l)))
+         (copy16 (wasm/+ s 16) s)
+         (wasm/i64-store (wasm/+ s 32) (wasm/i64-extend-i32-u n))
+         (kernel/xxh3_128 (wasm/+ s 16) 24 out)
+         (free_sized s 48)
+         out))
+     ;; a LineRange's items ($pitems): its lines as a fresh kernel vector of fresh strings — $cs_split's parts, built as
+     ;; $cs_split builds them ($vjl on a fresh root, $slice_str a part)
+     (wasm/defn- lr_items [x]
+       (wasm/let [lf 0 p 0 hi 0 lim 0 le 0 v 0]
+         (wasm/set! lf (lr_leaf x))
+         (wasm/set! p (pg_struct_get x 1))
+         (wasm/set! hi (pg_struct_get x 2))
+         (wasm/set! lim (pg_struct_get x 3))
+         (wasm/set! v (vec_create))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= p lim))
+             (wasm/set! le (lr_eol lf p hi))
+             (wasm/set! v (vjl v (slice_str lf p (lr_tend lf p le hi))))
+             (wasm/set! p (wasm/+ le 1))
+             (wasm/br l)))
+         v))
      ;; ── `=` for a LINKED PROGRAM — Clojure's structural equality. The link resolves a
      ;; program's call-by-name `=` to `prog:=` ahead of the GROUND row (boot.wat $lk_resolve); the
      ;; pair's own `=` stays $eq, the reader body whose header scopes it to scalars (collections -> false),
@@ -23309,17 +24924,41 @@
      ;; of one — its stored canonical key block — present in the other with an equal value), a SET never
      ;; equal to a MAP (knc-flag-set, sim-fixes-3 F13c); anything
      ;; else by the reader's $eq (numbers across reps, string / keyword / symbol content, BOOLs, nil).
+     ;; a tuple's count: a uniform tuple's arity is its +257 flags byte's low 7 bits (0x80|n); a typed tuple's
+     ;; is its shape's field count (PLAN §3 C-3)
+     (wasm/defn- tup_count [x]
+       (wasm/let [f 0]
+         (wasm/set! f (wasm/i32-load8-u (wasm/+ x 257)))
+         (wasm/if (wasm/bit-and f 128) (wasm/bit-and f 127) (kernel/shape_count (kernel/struct_shape x)))))
+     ;; a tuple's items: a fresh kernel vector of its boxed fields — the promote copy (kcanon, (vec t), assoc/conj)
+     (wasm/defn- tup_items [x]
+       (wasm/let [n 0 i 0 v 0]
+         (wasm/set! n (tup_count x))
+         (wasm/set! v (vec_create))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! v (vjl v (sst_get x (cbox_i32 i))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         v))
      (wasm/defn- seqkind [x]
        (wasm/when (wasm/<u x 65536) (wasm/return 0))
        (wasm/when (acc_is x) (wasm/return 3))
        (wasm/when (k7_kncrootp x)
          (wasm/when (wasm/= (k7_tag x) 18) (wasm/return 1))
          (wasm/when (wasm/= (k7_tag x) 19) (wasm/return 2)))
+       (wasm/when (tupp x) (wasm/return 4))
+        (wasm/when (lvp x) (wasm/return 5))
        0)
      (wasm/defn- seqn [x k]
+      (wasm/when (wasm/= k 4) (wasm/return (tup_count x)))
+      (wasm/when (wasm/= k 5) (wasm/return (lv_count x)))
        (wasm/when (wasm/= k 2) (wasm/return (kernel/cnt x)))
        (fcr x))
      (wasm/defn- seqat [x k i]
+      (wasm/when (wasm/= k 4) (wasm/return (sst_get x (cbox_i32 i))))
+      (wasm/when (wasm/= k 5) (wasm/return (lv_at x i)))
        (wasm/when (wasm/= k 2) (wasm/return (pg_rt_nth x (cbox_i32 i))))   ;; EM7: the cached index box (a read's operand)
        (fnthr x i))
      (wasm/defn- mapp [x]
@@ -23359,8 +24998,16 @@
          (wasm/set! ka (seqkind a))
          (wasm/set! kb (seqkind b))
          (wasm/when (wasm/bit-or ka kb)
-           (wasm/when (wasm/bit-or (wasm/zero? ka) (wasm/zero? kb)) (wasm/return 0))
-           (wasm/when (wasm/bit-and (wasm/= ka 1) (wasm/= kb 1))   ;; two vectors: their seals, where they decide
+           (wasm/when (wasm/bit-or (wasm/zero? ka) (wasm/zero? kb))
+             ;; a LineRange against a sequential (c-speed U2.1 K4p): its lines against the items, walked natively
+             (wasm/when (wasm/zero? ka) (wasm/when (lrp a) (wasm/return (lr_eqs a b kb))))
+             (wasm/when (wasm/zero? kb) (wasm/when (lrp b) (wasm/return (lr_eqs b a ka))))
+             (wasm/return 0))
+           ;; a line view (kind 5): its lines against the other side's items, walked NATIVELY over the leaf
+          ;; ($lr_eqs / $lr_eq2) — never through $seqat, which would cache every line for one `=`
+          (wasm/when (wasm/= ka 5) (wasm/return (wasm/if (wasm/= kb 5) (lr_eq2 a b) (lr_eqs a b kb))))
+          (wasm/when (wasm/= kb 5) (wasm/return (lr_eqs b a ka)))
+          (wasm/when (wasm/bit-and (wasm/= ka 1) (wasm/= kb 1))   ;; two vectors: their seals, where they decide
              (wasm/set! r (kernel/eve_seal_eq a b strict))
              (wasm/when (wasm/>= r 0) (wasm/return r)))
            (wasm/set! n (seqn a ka))
@@ -23415,7 +25062,10 @@
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return 1))
-         (wasm/if strict (peq a b) (eq_raw a b))))   ;; two numbers by Numbers.equal (UP1 A2 slices 4, 5)
+         (wasm/set! r (wasm/if strict (peq a b) (eq_raw a b)))   ;; two numbers by Numbers.equal (UP1 A2 slices 4, 5)
+         ;; two LineRanges (c-speed U2.1 K4p): line by line; a struct is otherwise `=` to itself only
+         (wasm/when (wasm/zero? r) (wasm/when (lrp a) (wasm/when (lrp b) (wasm/return (lr_eq2 a b)))))
+         r))
      (wasm/defn- eqv_raw [a b] (eqv_m a b 0))
      (wasm/defn fa5eq {:export "prog:vs.core/num-equals/2"} [a b] (box_bool (eqv_m a b 1)))
      (wasm/defn fa5neq {:export "prog:vs.core/num-not-equals/2"} [a b] (box_bool (wasm/zero? (eqv_m a b 1))))
@@ -23812,12 +25462,74 @@
        (pbytes_all it (uzp k) (uzp n)))
      ;; the parts of `s` between matches of the string `sep` [from, to), as a kernel vector with Java's
      ;; String.split trailing-empty rule: no match -> [s]; else trailing empty parts dropped
+     ;; SPEED-UNIT-2 item L (split F2): cs_split's LEAF arm — s and sep both leaves: every scan is $lf_find
+     ;; over the leaf's own bytes and every byte read a direct load, all under ONE pin, and the parts are
+     ;; built in one vec_from_slots over a slots array (vec.vs _vfs_leaf / vec_from_slots, the leaf builder)
+     ;; instead of a $vjl conj per part. The strip, the trailing-empty rule and the crlf trim are cs_split's
+     ;; own, read for read. A part the allocator refuses is oom_str, as slice_str's leaf arm answers.
+     (wasm/defn- cs_split_leaf [s sep crlf la lb]
+       (wasm/let [n 0 ml 0 from 0 i 0 v 0 e 0 n2 0 cnt 0 j 0 slots 0 part 0 g 0]
+         (wasm/set! n (kernel/string_length s))
+         (wasm/set! ml (kernel/string_length sep))
+         (wasm/set! v (vec_create))
+         (wasm/when (wasm/bit-or (wasm/zero? ml) (wasm/< (cs_find s sep 0) 0))
+           (wasm/return (vec_conj v s)))
+         (wasm/set! g (pm_enter))
+         (wasm/set! n2 n)
+         (wasm/block sd
+           (wasm/loop sl
+             (wasm/br-if sd (wasm/< n2 ml))
+             (wasm/br-if sd (wasm/not= (lf_find la n lb ml (wasm/- n2 ml)) (wasm/- n2 ml)))
+             (wasm/set! n2 (wasm/- n2 ml))
+             (wasm/when (wasm/bit-and crlf (wasm/> n2 0))
+               (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ la (wasm/- n2 1))) 13) (wasm/set! n2 (wasm/- n2 1))))
+             (wasm/br sl)))
+         (wasm/when (wasm/zero? n2) (pm_unpin g) (wasm/return v))
+         ;; pass 1: count the parts (the matches inside [0, n2), plus the tail)
+         (wasm/set! cnt 1)
+         (wasm/set! from 0)
+         (wasm/block cd
+           (wasm/loop cl
+             (wasm/set! i (lf_find la n lb ml from))
+             (wasm/br-if cd (wasm/bit-or (wasm/< i 0) (wasm/>= i n2)))
+             (wasm/set! cnt (wasm/+ cnt 1))
+             (wasm/set! from (wasm/+ i ml))
+             (wasm/br cl)))
+         (wasm/set! slots (alloc_sized (wasm/* cnt 64)))
+         ;; pass 2: the same walk, each part one leaf_of_buf into its slot
+         (wasm/set! j 0)
+         (wasm/set! from 0)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/set! i (lf_find la n lb ml from))
+             (wasm/when (wasm/>= i n2) (wasm/set! i -1))
+             (wasm/set! e (wasm/if (wasm/< i 0) n2 i))
+             (wasm/when (wasm/bit-and crlf (wasm/>= i 0))
+               (wasm/when (wasm/> e from)
+                 (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ la (wasm/- e 1))) 13)
+                   (wasm/set! e (wasm/- e 1)))))
+             (wasm/set! part (leaf_of_buf (wasm/+ la from) (wasm/- e from)))
+             (wasm/when (wasm/< part 0) (pm_unpin g) (oom_str))
+             (kernel/slot_store (wasm/+ slots (wasm/* j 64)) part)
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br-if d (wasm/< i 0))
+             (wasm/set! from (wasm/+ i ml))
+             (wasm/br l)))
+         (pm_unpin g)
+         (wasm/set! v (kernel/vec_from_slots slots cnt))
+         (free_sized slots (wasm/* cnt 64))
+         (wasm/when (wasm/< v 0) (wasm/unreachable))
+         v))
      (wasm/defn- cs_split [s sep crlf]
-       (wasm/let [n 0 ml 0 from 0 i 0 v 0 e 0 n2 0 la 0]
+       (wasm/let [n 0 ml 0 from 0 i 0 v 0 e 0 n2 0 la 0 lb 0]
          (cs_str s)
          (cs_str sep)
          (wasm/set! n (kernel/string_length s))
          (wasm/set! ml (kernel/string_length sep))
+         (wasm/set! la (leaf_addr s))
+         (wasm/set! lb (leaf_addr sep))
+         (wasm/when (wasm/bit-and (wasm/not= la 0) (wasm/not= lb 0))
+           (wasm/return (cs_split_leaf s sep crlf la lb)))
          (wasm/set! v (vec_create))
          (wasm/when (wasm/bit-or (wasm/zero? ml) (wasm/< (cs_find s sep 0) 0))
            (wasm/return (vec_conj v s)))
@@ -24042,6 +25754,8 @@
      ;; and a lookup with a not-found); a list is no fn. Called with none or with three, Clojure's arity error — before, the
      ;; refusal of a value that is no fn (leg!not-callable's ClassCastException)
      (wasm/defn- leg_ifnp [f]
+      (wasm/when (lvp f) (wasm/return 1))   ;; a line view is a fn of one arg: (lines i) — the call rides $vs1_get3 into core's -c2-get3 kind-5 arm
+      (wasm/when (tupp f) (wasm/return 1))   ;; a tuple is a fn of one arg: (t i) — the call rides $vs1_get3 into core's -c2-get3 tag-26 arm (census :24071)
        (wasm/when (leg_kwp f) (wasm/return 1))
        (wasm/when (wasm/zero? (k7_kncrootp f)) (wasm/return 0))
        (wasm/bit-or (wasm/= (k7_tag f) 237) (wasm/= (k7_tag f) 18)))
@@ -24217,10 +25931,14 @@
      ;; … or THE MACROS POSTURE's load (boot.vs ses_exm, U2.4 K1): 01 "exm" holds 1 only while a defmacro's records load, so
      ;; that load emits the loader's flavor and every other form of the compile the link's — per load, never process-wide
      (wasm/defn ses_execq {:export "prog:__vs-session-exec?"} []
+       (box_bool (ses_flavor)))
+     ;; the same two marks, raw 1 / 0 — for the stage-4 pre-pass too ($va_varc, $sv_varfnv: under this flavor a defn's Var
+     ;; holds the loader's published row closure, $lr_publish, which takes the packed rest)
+     (wasm/defn- ses_flavor []
        (wasm/let [e 0]
-         (wasm/when (vars/vr-find-str (mklit 1936484609 0 4)) (wasm/return (box_bool 1)))
+         (wasm/when (vars/vr-find-str (mklit 1936484609 0 4)) (wasm/return 1))
          (wasm/set! e (vars/vr-find-str (mklit 1836606721 0 4)))
-         (box_bool (wasm/bit-and (wasm/not= e 0) (wasm/= (runtime/runtime_unbox_i32 e) 1)))))
+         (wasm/bit-and (wasm/not= e 0) (wasm/= (runtime/runtime_unbox_i32 e) 1))))
      ;; THE MEMBER BY NAME (model-migration U2.3 producers 5 and 7; ABI §3): the function the running image's symbol table
      ;; (root cell 65508, a generation's own: vs/docs/abi.md) names for string $name's text S at $n args, in THE LINK's own
      ;; order for a program's call ($st_resolve, a program link: a loaded record is program code over the pair):
@@ -25237,11 +26955,20 @@
          (wasm/i32-store (wasm/+ (wasm/+ (acc_data b) 24) (wasm/shl j 2)) x)
          x))
      ;; THE STORE RULE for an in-place store into a slot a program may have read (tally.vs): when c is counted it holds
-     ;; new (tally_store answers 1), and old, which the program may still hold uncounted, is released into the form's scope
+     ;; new (tally_store answers 1), and old, which the program may still hold uncounted, is released into the RUN's scope
+     ;; (tally_release bottom 1 → tally.vs tl_keep_rel → tl_keep_run: kept until the run ends), not the form's. A callee's
+     ;; store may let go of a value its caller still holds uncounted across the call (the emitter holds no arguments for a
+     ;; core-arithmetic callee); a keep in the storing form's scope would free it at that scope's toss, under the caller —
+     ;; 1BRC b1 PLANS.md Area 3, rejected T3, read from the source, not run. Whether the run scope rather than a narrower
+     ;; one was chosen deliberately is open (PLANS.md operator question 4); its cost is O4 retention, 52 B per store.
+     ;; When c is uncounted and unlogged (tally_store answers 0: a frame's local array) the store's hold on new is recorded,
+     ;; and an overwrite gives back exactly the hold the store that placed old took (arm (C), DO-7; tally_drop_ruled does
+     ;; nothing when no such record stands, so a slot filled by no store keeps its occupant's holds)
      (wasm/defn- pstore {:return :none} [c old new]
        (wasm/when (wasm/not= old new)
-         (wasm/when (kernel/tally_store c 0 new)
-           (wasm/drop (kernel/tally_release old 1)))))
+         (wasm/if (kernel/tally_store c 0 new)
+           (wasm/drop (kernel/tally_release old 1))
+           (wasm/drop (kernel/tally_drop_ruled old)))))
      ;; THE FN OBJECTS `constantly` and `juxt` answer ($fobjp's blocks, which $fobj_call invokes): 'cst ' [x] · 'jxt '
      ;; [a vector of the fns]
      (wasm/defn f1132 {:export "prog:vs.core/rt-fobj-cst"} [x]
@@ -25596,6 +27323,19 @@
          (wasm/when (wasm/< s 0) (oom_blk))
          (wasm/memory-fill s 0 24)
          (wasm/drop (kernel/retire_diff_count old new keep s))
+         s))
+     ;; THE SWITCHES' receipt (1BRC Unit 1, bench/runs-2026-11-05/b1/PLANS.md; read by vs.memstat/tally) -- a class-5 block
+     ;; (128 B >= 24 x 4), every word read written: @0 kernel tally_stats's fourteen i32 (holds · drops · zeros · taken back ·
+     ;; freed · overflow · unheld · lost-attempt frees · unknown kinds · made counted · forgotten · flush rounds · 0 · queue
+     ;; entries), @56 kernel tally_knobs's ten (flush mode · T · EEK mode · advancing flush calls · of them freed nothing ·
+     ;; eek_issue calls · eek_pool_fill calls · ring-wrap entries · of them no key · draws skipped); read with rt-kstat-at,
+     ;; released with rt-kstat-free.
+     (wasm/defn rk_tally {:export "prog:vs.core/rt-kstat-tally"} []
+       (wasm/let [s 0]
+         (wasm/set! s (kernel/alloc_block 5))   ;; 128 B >= 24 x 4
+         (wasm/when (wasm/< s 0) (oom_blk))
+         (wasm/drop (kernel/tally_stats s))
+         (wasm/drop (kernel/tally_knobs (wasm/+ s 56)))
          s))
      ;; L04: the epoch counters' row (js/kr.retire_counters) -- a class-4 block,
      ;; (kernel/retire_counters s) writes the ten i32s, answers the block.
@@ -26093,7 +27833,34 @@
      ;; ($katom_now: the kept `prog:js/kr.atom_peek/1` row's body, the pair's own swap protocol's read)
      ;; THE TALLY (tally.vs tally_handout): outside the writer's pin the value is kept by the open scope (a later write drops
      ;; the version; the flush would free it under the reader); inside the pin the pin holds it back
-     (wasm/defn f1170 {:export "prog:vs.core/rt-atom-peek"} [a] (kernel/tally_handout (katom_now (katom_ref a))))
+     ;; D57 E11: a refused handout re-derefs -- the version was claimed between deref and keep, and the atom's
+     ;; current version is the only value a peek may serve. (The loop is unbounded, as kwrite's CAS loop is;
+     ;; a wedged claim surfaces through katom_now's own deref backstop.)
+     ;; D60 KERNEL PIN (composed with E11 by one hand, per D57-KERNEL-DESIGN-R2 S5 and lane 5's reconciliation
+     ;; rule; re-derived 2026-11-10 -- the round-1 text at landing/kunit was not located, see
+     ;; vs/bench/runs-2026-11-10/kunit-recovery/): the epoch pin wraps each attempt's deref -- entered once per
+     ;; attempt, BEFORE katom_now, and ended AFTER the strict handout, exactly the kderef / tally_deref protocol
+     ;; (tally.vs tally_deref; kderef above). While the pin stands, a version a writer replaces and drops cannot
+     ;; be freed under this reader (the flush frees only blocks parked 2+ epochs behind the oldest pinned
+     ;; reader); once the strict keep lands, the scope's hold -- not the pin -- protects v, and the pin ends.
+     ;; The tally pin (tally_pin_enter) is NOT taken here: tally_handout_strict inside it answers 1 without
+     ;; keeping, and a peek's caller holds no pin after this row returns. katom_ref stays outside the pin (its
+     ;; cast refusal must not leak one, the D64 rule). D57-KERNEL-DESIGN-R2 S5's "pin entered once, loop inside
+     ;; it" is NOT followed: a pin held across an unbounded re-deref loop would hold back the epoch -- and with
+     ;; it every other thread's flush -- for the loop's whole life; lane 5's rule (wrap the loop body's
+     ;; katom_now call, entered once per attempt) is the one composed here.
+     (wasm/defn f1170 {:export "prog:vs.core/rt-atom-peek"} [a]
+       (wasm/let [r 0 v 0 e 0 k 0]
+         (wasm/set! r (katom_ref a))
+         (wasm/block done
+           (wasm/loop again
+             (wasm/set! e (kernel/retire_begin_read))
+             (wasm/set! v (katom_now r))
+             (wasm/set! k (kernel/tally_handout_strict v))
+             (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
+             (wasm/br-if done (wasm/not= k 0))
+             (wasm/br again)))
+         v))
      (wasm/defn f1171 {:export "prog:vs.core/rt-atom-write!"} [a v] (kwrite a v))
      (wasm/defn f1172 {:export "prog:vs.core/rt-atom-retire!"} [a old new]
        (wasm/drop (aretire a old new))
@@ -26109,11 +27876,17 @@
      (wasm/defn f1173 {:export "prog:vs.core/rt-atom-mark!"} [a v]
        ;; THE TALLY (tally.vs): a value the protocol hands out (the version a swap fn is given, the version written, a
        ;; validator's candidate) is kept by the open scope — no escape mark
-       (wasm/drop (kernel/tally_scope_keep v))
+       ;; D58 MOVE 3 (E10): the STRICT keep. On refusal v was a dead version -- fall back to the version the
+       ;; atom holds NOW (this row's documented semantics: the mark names the version the atom holds); a
+       ;; second refusal is a broken invariant and traps (the D11 posture), never silently served.
+       (wasm/when (wasm/zero? (kernel/tally_scope_keep_strict v))
+         (wasm/when (wasm/zero? (kernel/tally_scope_keep_strict (katom_now (katom_ref a))))
+           (wasm/unreachable)))
        0)
      (wasm/defn f1174 {:export "prog:vs.core/rt-atom-meta"} [a] (kameta (katom_ref a)))
      (wasm/defn f1175 {:export "prog:vs.core/rt-atom-meta-set!"} [a m] (kamset a m))
      (wasm/defn f1175c {:export "prog:vs.core/rt-atom-cas-meta!"} [a old new] (kamcas (katom_ref a) old new))
+     (wasm/defn f1175d {:export "prog:vs.core/rt-atom-cas-id!"} [a old new] (kcas_id (katom_ref a) old new))
      (wasm/defn f1176 {:export "prog:vs.core/rt-atom-meta-get"} [a k] (ameta_get (katom_ref a) k))
      (wasm/defn f1177 {:export "prog:vs.core/rt-volatile-new"} [v]
        (wasm/let [a 0]
@@ -26241,6 +28014,14 @@
      ;; global, set once by its host — as the cached small-int box. core.vs lazy-force names a lazy seq's realize claim by it:
      ;; a force on another thread waits for the claim, a force on the claiming thread is a thunk forcing its own seq
      (wasm/defn f1182c {:export "prog:vs.core/rt-thread-id"} [] (cbox_i32 (kernel/alloc_current_thread_id)))
+     ;; THE SPIKE's `lazy` bit (1BRC Unit 1 leave-one-out, operator 2026-11-05; header-map.vs U1_OFF 972, bit 1) for core.vs
+     ;; lazy-seq* / lazy-seq-named: 1 when VS_U1_OFF names `lazy` (the carrier is born with the pre-Unit-1 sealed-vector
+     ;; state), else 0 (the LZST frame). A plain load of the mode line by literal (this module is global-free): boot.vs
+     ;; enc-policy! writes 972 on every boot before the first top-level form and before any worker, and nothing writes it
+     ;; after, so every instance on every thread reads one value for the whole run. 0 and 1 are below cbox_i32's 4096
+     ;; bound: the cached small-int box, no allocation. Called once per carrier made, never by the protocol fns (they read
+     ;; the state's own type key)
+     (wasm/defn f1182u {:export "prog:vs.core/rt-u1-lazy-off"} [] (cbox_i32 (wasm/bit-and (wasm/i32-load 972) 1)))
      (wasm/defn f1183 {:export "prog:vs.core/rt-bfn-new"} [snap f]
        (wasm/let [b 0]
          (wasm/set! b (mkblk 544106082 2))   ;; 'bfn ' [snapshot, f]
@@ -85288,6 +87069,9 @@
      (wasm/defn f1290 {:export "prog:vs.core/rt-var-of"} [s] (var_fn (var_of_str s) s))
      (wasm/defn f1291 {:export "prog:vs.core/rt-var-of-fn"} [s]
        (var_flags_swap (var_fn (var_of_str s) s) 1 0))
+     ;; rt-var-of-fnv [s f]: rt-var-of-fn's var (MAYBE-FN set), its fn value f — the name's read ($var_fnv; D61, $sv_varfnv)
+     (wasm/defn f1291v {:export "prog:vs.core/rt-var-of-fnv"} [s f]
+       (var_flags_swap (var_fnv (var_of_str s) f) 1 0))
      ;; rt-var-of-as [s f]: the var named s, its fn value minted from the name f — a core fn a user namespace reads under
      ;; another name (UP1 A2's tower, A1's chars: `>` is vs.core/num-gt there, `count` vs.core/char-count), so
      ;; @#'clojure.core/> is the value `>` reads as (analyzer.vs var-routed-name; the A5+A2+source-map collation)
@@ -85374,7 +87158,7 @@
          (free_sized tt (wasm/+ (wasm/shl n 2) 8))
          (cbox_i32 id)))
      (wasm/defn sst_alloc {:export "prog:vs.core/rt-struct-alloc"} [shape]
-       (kernel/struct_alloc (uzp shape)))
+       (kernel/struct_alloc (uzp shape) 0))
      (wasm/defn sst_shape {:export "prog:vs.core/rt-struct-shape"} [s]
        (cbox_i32 (kernel/struct_shape s)))
      (wasm/defn sst_index {:export "prog:vs.core/rt-struct-index"} [s nm]
@@ -85387,6 +87171,7 @@
          (wasm/set! t (kernel/shape_field_type sh x))
          (wasm/when (wasm/= t 1) (wasm/return (cbox_i32 (pg_struct_get s x))))
          (wasm/when (wasm/= t 2) (wasm/return (mk_dbl (kernel/struct_get_f64 s x))))
+         (wasm/when (wasm/= t 5) (wasm/return (mk_lng (kernel/struct_get_i64 s x))))
          (wasm/when (wasm/= t 3) (wasm/return (box_bool (pg_struct_get s x))))
          (pg_struct_get s x)))
      ;; Clojure's int cast of a program number v (the int32 slot's store, matching the constructor's emitted
@@ -85423,6 +87208,13 @@
      ;; field the number (a non-number is Clojure's ClassCastException, nil its NullPointerException), a boolean field
      ;; v's truthiness, a ref field the value word itself. For the builder, before the instance is published; an index
      ;; the shape has not is a caller bug and traps.
+     ;; the checked num-long door (TUP-3 default): a value of the integer category (lngp: a category-0 number, an
+     ;; integral Double in i64 range, a BigInt that fits) stores its i64 exactly; anything else — fractional, out
+     ;; of range, a non-number — is the cast refusal. No silent truncation, ever.
+     (wasm/defn- sst_lng {:return :i64} [v]
+       (wasm/when (lngp v) (wasm/return (lngv v)))
+       (pthrow_cast v)
+       (wasm/unreachable))
      (wasm/defn sst_put {:export "prog:vs.core/rt-struct-set-mut"} [s i v]
        (wasm/let [x 0 sh 0 t 0]
          (wasm/set! x (uzp i))
@@ -85442,6 +87234,9 @@
            (pthrow_cast v))
          (wasm/when (wasm/= t 3)
            (kernel/struct_put s x (ctruthy v))
+           (wasm/return s))
+         (wasm/when (wasm/= t 5)
+           (kernel/struct_put_i64 s x (sst_lng v))
            (wasm/return s))
          (wasm/when (wasm/= t 4)
            (wasm/drop (kernel/tally_store s 0 v))   ;; THE TALLY: a counted struct holds a ref field's value
@@ -85702,9 +87497,9 @@
      ;; the keyword constant it names — no literal is boxed per read (MEASURED before: a 32-bit layout id was boxed by
      ;; leg:runtime.box-i32 at every read, the larger part of the read). The block's type-CID words 1 and 2, past CID word 0
      ;; (k7tb0's test, still 0).
-     (wasm/defn sst_alloc_t {:export "prog:vs.core/rt-struct-alloc-t"} [shape w lay]
+     (wasm/defn sst_alloc_t {:export "prog:vs.core/rt-struct-alloc-t"} [shape w lay flags]
        (wasm/let [b 0]
-         (wasm/set! b (kernel/struct_alloc (uzp shape)))
+         (wasm/set! b (kernel/struct_alloc (uzp shape) (uzp flags)))
          (wasm/when (wasm/< b 0) (oom_blk))
          (wasm/i32-store b (uzp w) :offset 4)
          (wasm/i32-store b lay :offset 8)
@@ -85715,8 +87510,22 @@
        (wasm/when (wasm/= t 4) (wasm/return (pg_slot_child (wasm/+ x a))))
        (wasm/when (wasm/= t 1) (wasm/return (cbox_i32 (wasm/i32-load (wasm/+ x a)))))
        (wasm/when (wasm/= t 2) (wasm/return (mk_dbl (wasm/f64-load (wasm/+ x a)))))
+       (wasm/when (wasm/= t 5) (wasm/return (mk_lng (wasm/i64-load (wasm/+ x a)))))
        (box_bool (wasm/i32-load8-u (wasm/+ x a))))
      ;; is x a struct of layout lid (the layout keyword's offset, rt-struct-alloc-t)
+     ;; a tuple: a struct block (tag 26, CID word 0) whose +257 flags byte marks it — 0x40 a TYPED tuple (its
+     ;; shape is the ^T deftype's shape; fields stored by the shape's codes) or 0x80|n a UNIFORM tuple (n = the
+     ;; arity, n ≤ 127; its shape the per-arity ref shape, fields stored as refs) (PLAN §3 C-3/C-6). THE one
+     ;; tuple test: seqkind's kind-4 row and core.vs's prog-h-tuple? (through the rt-tuple? export) both read it.
+     (wasm/defn- tupp [x]
+       (wasm/when (wasm/<u x 65536) (wasm/return 0))
+       (wasm/when (k7_handlep x) (wasm/return 0))
+       (wasm/when (wasm/i32-load x) (wasm/return 0))
+       (wasm/when (wasm/not= (k7_tag x) 26) (wasm/return 0))
+       (wasm/bit-and (wasm/i32-load8-u (wasm/+ x 257)) 192))
+     (wasm/defn rt_tuplep {:export "prog:vs.core/rt-tuple?"} [x] (box_bool (tupp x)))
+     ;; (vs.core/rt-long? v) — v is a value of the integer category whose value is a long (lngp) (TUP-1's door check)
+     (wasm/defn rt_longp {:export "prog:vs.core/rt-long?"} [x] (box_bool (lngp x)))
      (wasm/defn- sst_lidp [x lid]
        (wasm/when (wasm/<u x 65536) (wasm/return 0))
        (wasm/when (k7_handlep x) (wasm/return 0))
@@ -85766,7 +87575,7 @@
      ;; Util.hashCombine of a seed and the Java hashCode of a value (unchanged: a host contract)
      (wasm/defn f1301g {:export "prog:vs.core/rt-hash-ordered"} [x]
        (wasm/let [it 0]
-         (wasm/set! it (pitems x))
+         (wasm/set! it (wasm/if (lrp x) x (pitems x)))   ;; a LineRange is folded in place ($coll_hash), its lines unmade
          (cbox_i32 (coll_hash it (seqkind it)))))
      (wasm/defn f1301h {:export "prog:vs.core/rt-hash-unordered"} [x]
        (wasm/let [it 0 s 0 r 0]
@@ -86108,6 +87917,15 @@
        (wasm/let [w 0]
          (wasm/set! w (wasm/bit-and (uzp f) 4095))
          (var_flags_swap v w (wasm/bit-xor w -1))))
+(wasm/defn rt_text_ascii_base {:export "prog:vs.core/rt-text-ascii-base"} [x]
+  (wasm/let [n 0]
+    (wasm/when (wasm/<=u x 65535) (wasm/return (cbox_i32 0)))
+    (wasm/when (wasm/zero? (six_leafp x)) (wasm/return (cbox_i32 0)))
+    (wasm/set! n (kernel/string_length x))
+    (wasm/when (wasm/<=u n 10216) (wasm/return (cbox_i32 0)))
+    (wasm/if (wasm/= (kernel/ks_atomic_load32 (wasm/+ x 20)) 1)
+      (cbox_i32 (wasm/+ x 24))
+      (cbox_i32 0))))
      (wasm/defn f1330b {:export "prog:vs.core/rt-var-flags-swap!"} [v sb cb]
        (var_flags_swap v (wasm/bit-and (uzp sb) 4095) (uzp cb)))
      (wasm/defn f1331 {:export "prog:vs.core/rt-core-var?"} [s] (box_bool (iscv s)))
@@ -86704,7 +88522,894 @@
          (wasm/i32-store (wasm/+ f 28) let)
          (wasm/i32-store (wasm/+ f 32) (meta_rest7 (irunboxn (wasm/i32-load (wasm/+ f 32)))))
          (wasm/i32-store (wasm/+ f 40) 1)
-         1)))
+         1))
+     ;; ════════════════════════════════════════════════════════════════════════════════
+     ;; vs.ThreadUnsafePscr/* — U2.2 F5p (u2.2-plan PLAN.md §1 L-PSCR + §3 C-8;
+     ;; cspeed PLAN.md §2.A + §2.D). The ThreadUnsafe scratch table: memory-model.md
+     ;; rule 12's sanctioned exception — raw memory inside ONE frame on ONE thread.
+     ;; The only word that leaves a row is a boxed-Long handle (mk_lng of the table
+     ;; base); no tally op names the table on any path. PSCR state lives in the
+     ;; kernel's thw_pscr_* thread words (head/run/top/end/frame + the two stats
+     ;; counters), never in a side structure.
+     ;;
+     ;; Run (one per claim, never freed): 'FRGN' i32 at +0 stored LAST
+     ;; (1313296966), region count at +4, 'PSCR' at +8 (1380143952), live-frame
+     ;; count at +12, owner allocator id at +44 = 0 (the id this port passes
+     ;; kernel/alloc_coalesc_page for its own pages; read_page_owner's slot,
+     ;; PHV2_OWNER 44). A non-page tombstone (-1) is stored at EVERY region base
+     ;; before anything else. The head run's first 64 KiB holds the chain:
+     ;; pair count at +16, up to 32 [base][regions] pairs at +64. Tables start
+     ;; 64 KiB into a run, as in mm_reserve's window.
+     ;; THE LIVE COUNT (K2, STATUS-CLOJURE-RUNTIME entry 5 B (1)): a run's +12
+     ;; counts every OPEN frame that has bumped into it — the run its header
+     ;; landed in (open!) and every run RUN moved to while the frame was the
+     ;; live frame (pscr_bump's reuse or claim, pscr_note_run). The frame's
+     ;; window (the 64 KiB below B: base .. B) lists the runs it counted —
+     ;; +0 the count, +4+4i run i, the home first — so close! drops each.
+     ;; Reuse (pscr_bump try 1) takes only a run that counts 0. Before, only
+     ;; the header's run was counted, and the key records a frame bumped after
+     ;; an overflow switch lay in runs counting 0: the next overflow reused
+     ;; one under the open frame and overwrote them (the pin
+     ;; vs/test/vs/pscr_run_reuse_test.vs).
+     ;;
+     ;; Table header, 128 B at the table base B (= frame base + PSCR_WIN):
+     ;;   +0 'PTAB' (1111577680)  +4 cap  +8 mask  +12 count  +16 nf  +20 stride
+     ;;   +24 shape  +28 flags (bit0: typed values; bit1: vector values)
+     ;;   +32 ctrl  +36 slots  +40 log  +44 logcap (= cap: pscr_grow moves the log with the slots, K3)
+     ;;   +48 saved RUN  +52 saved TOP  +56 saved END  +60 saved FRAME
+     ;;   +64 combiner spec, fields 0..7 (one byte per field)  +72 fields 8..15
+     ;;   +80 FBUF (staged field values, nf i64s)  +84 CANON (canonical key scratch)
+     ;;   +88 PEND slot  +92 PEND kind (0 none, 1 hit, 2 miss)
+     ;;   +96 home run (informational since K2: close! drops the counts through the window's list)  +100 window offset  +104 first record
+     ;;   +108 PEND record  +112 PEND h32  +116 PEND ctrl index  +120 OLDBUF
+     ;;   +124 growth count
+     ;; Combiner ops (C-8, one byte per field, never a value word): 0 min,
+     ;; 1 checked +, 2 max, 3 unchecked-add, 4 bit-or, 5 bit-and.
+     ;; Ctrl: cap+8 bytes, 0x80 = empty, else the key's tag (h32 >> 25); open!
+     ;; writes all of them. Slot (64 B; stride 128 when nf > 5): +0 h32,
+     ;; +4 canonical key bytes address (inside the key record), +8 canonical
+     ;; key length, +12 entry (log) index, +16 tag 0x1A, +17 flags (0x84
+     ;; uniform / 0x40 typed), +20 shape, +24+8i field i. The fields from
+     ;; slot +24 are byte-for-byte a struct block's fields from +264 on, so
+     ;; promotion copies them (the header is struct_alloc's; slot +18/+19
+     ;; are never written). Log: [record:i32][slot:i32] per insert,
+     ;; insertion order, cap entries — grown with the slots (pscr_grow; the
+     ;; count reaches cap before the next growth). Key record: [xxh3_128 : 16 B over the canonical key]
+     ;; [klen : i32][0x01][canonical bytes] padding + 8 B slack. The canonical
+     ;; key is str_key's: the text itself, or 0x03 ++ text when the text's
+     ;; first byte is one str_key escapes. h32: word-at-a-time multiply hash
+     ;; over the canonical bytes — FNV-1a 32 (seed 2166136261, prime 16777619)
+     ;; over the two i32 halves of each full 8-byte word, then the tail
+     ;; bytes; final xor-fold >> 16. (This row defines the algorithm; the
+     ;; tier-2 inline copy mirrors it.)
+     (wasm/defn- pscr_hash [p n]
+       (wasm/let [h :- :i64 2166136261N i :- :i32 0 w :- :i64 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/> (wasm/+ i 8) n))
+             (wasm/set! w (wasm/i64-extend-i32-u (wasm/i32-load (wasm/+ p i))))
+             (wasm/set! h (wasm/bit-and (wasm/* (wasm/bit-xor h w) 16777619N) 4294967295N))
+             (wasm/set! w (wasm/i64-extend-i32-u (wasm/i32-load (wasm/+ p i) :offset 4)))
+             (wasm/set! h (wasm/bit-and (wasm/* (wasm/bit-xor h w) 16777619N) 4294967295N))
+             (wasm/set! i (wasm/+ i 8))
+             (wasm/br l)))
+         (wasm/block d2
+           (wasm/loop l2
+             (wasm/br-if d2 (wasm/>= i n))
+             (wasm/set! h (wasm/bit-and (wasm/* (wasm/bit-xor h (wasm/i64-extend-i32-u (wasm/i32-load8-u (wasm/+ p i)))) 16777619N) 4294967295N))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l2)))
+         (wasm/i32-wrap-i64 (wasm/bit-xor h (wasm/shr-u h 16N)))))
+     ;; full word-by-word compare, the last word masked (§2.D step 2); both
+     ;; sides carry at least 8 B of slack past n (records by construction,
+     ;; CANON by its sizing), so the masked final load never leaves the frame
+     (wasm/defn- pscr_memeq [a b n]
+       (wasm/let [i :- :i32 0 r :- :i32 0 m :- :i64 0 t :- :i32 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/> (wasm/+ i 8) n))
+             (wasm/when (wasm/not= (wasm/i64-load (wasm/+ a i)) (wasm/i64-load (wasm/+ b i))) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 8))
+             (wasm/br l)))
+         (wasm/set! r (wasm/- n i))
+         (wasm/when (wasm/zero? r) (wasm/return 1))
+         (wasm/set! t 0)
+         (wasm/block d3
+           (wasm/loop l3
+             (wasm/br-if d3 (wasm/>= t r))
+             (wasm/set! m (wasm/+ (wasm/* m 256N) 255N))
+             (wasm/set! t (wasm/+ t 1))
+             (wasm/br l3)))
+         (wasm/= (wasm/bit-and (wasm/i64-load (wasm/+ a i)) m) (wasm/bit-and (wasm/i64-load (wasm/+ b i)) m))))
+     ;; claim one run of at least bytes, register it in the head run's chain,
+     ;; count it behind stats; answers the run base or 0 (§2.A claiming)
+     (wasm/defn- pscr_claim_run [bytes]
+       (wasm/let [k :- :i32 0 first :- :i32 0 i :- :i32 0 head :- :i32 0 c :- :i32 0]
+         (wasm/set! k (wasm/i32-wrap-i64 (wasm/shr-u (wasm/+ (wasm/i64-extend-i32-s bytes) 1048575N) 20N)))
+         (wasm/when (wasm/< k 1) (wasm/set! k 1))
+         (wasm/set! first (kernel/claim_regions k))
+         (wasm/when (wasm/< first 0) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/region_foreign_mark first k)) (wasm/return 0))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i k))
+             (wasm/atomic-store :i32 (wasm/+ first (wasm/* i 1048576)) -1)
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/i32-store first 1380143952 :offset 8)
+         (wasm/i32-store first 0 :offset 12)
+         (wasm/i32-store first 0 :offset 44)
+         (wasm/i32-store first k :offset 4)
+         (wasm/atomic-store :i32 first 1313296966)
+         (wasm/set! head (kernel/thw_pscr_head))
+         (wasm/when (wasm/zero? head)
+           (kernel/thw_pscr_head_set first)
+           (wasm/i32-store first 1 :offset 16)
+           (wasm/i32-store first first :offset 64)
+           (wasm/i32-store first k :offset 68))
+         (wasm/when (wasm/not= head 0)
+           (wasm/set! c (wasm/i32-load head :offset 16))
+           (wasm/when (wasm/< c 32)
+             (wasm/i32-store (wasm/+ head (wasm/+ 64 (wasm/* c 8))) first)
+             (wasm/i32-store (wasm/+ head (wasm/+ 68 (wasm/* c 8))) k)
+             (wasm/i32-store head (wasm/+ c 1) :offset 16)))
+         (kernel/thw_pscr_regions_set (wasm/+ (kernel/thw_pscr_regions) 1))
+         first))
+     ;; the live frame bumps into run b for the first time (RUN moved to it):
+     ;; b counts the frame live (+12) and the frame's window lists b, so
+     ;; pscr_doclose drops the count. No frame live (a top-level open!'s own
+     ;; bump): nothing — the frame being opened counts its home itself.
+     (wasm/defn- pscr_note_run {:return :none} [b]
+       (wasm/let [F :- :i32 0 win :- :i32 0 n :- :i32 0]
+         (wasm/set! F (kernel/thw_pscr_frame))
+         (wasm/when (wasm/zero? F) (wasm/return))
+         (wasm/set! win (wasm/- F 65536))
+         (wasm/set! n (wasm/i32-load win))
+         (wasm/when (wasm/>= n 16383) (wasm/unreachable))
+         (wasm/i32-store (wasm/+ win (wasm/* n 4)) b :offset 4)
+         (wasm/i32-store win (wasm/+ n 1))
+         (wasm/i32-store b (wasm/+ (wasm/i32-load b :offset 12) 1) :offset 12)))
+     ;; bump n bytes from the current run; on overflow reuse the first
+     ;; chained run that is large enough and counts no live frame (THE LIVE
+     ;; COUNT above), else claim a new run at least twice the current run's
+     ;; size (§2.A growth); answers the address or 0. Updates the peak counter
+     ;; behind stats.
+     (wasm/defn- pscr_bump [n]
+       (wasm/let [try :- :i32 0 top :- :i32 0 head :- :i32 0 c :- :i32 0 i :- :i32 0
+                  b :- :i32 0 sz :- :i32 0 nb :- :i32 0 cur :- :i32 0 pk :- :i32 0]
+         (wasm/block done
+           (wasm/loop outer
+             (wasm/br-if done (wasm/> try 2))
+             (wasm/set! top (kernel/thw_pscr_top))
+             (wasm/when (wasm/<= (wasm/+ top n) (kernel/thw_pscr_end))
+               (kernel/thw_pscr_top_set (wasm/+ top n))
+               (wasm/set! pk (wasm/- (wasm/+ top n) (kernel/thw_pscr_run)))
+               (wasm/when (wasm/> pk (kernel/thw_pscr_peak)) (kernel/thw_pscr_peak_set pk))
+               (wasm/return top))
+             (wasm/set! try (wasm/+ try 1))
+             (wasm/when (wasm/= try 1)
+               (wasm/set! head (kernel/thw_pscr_head))
+               (wasm/when (wasm/not= head 0)
+                 (wasm/set! c (wasm/i32-load head :offset 16))
+                 (wasm/set! i 0)
+                 (wasm/block sd
+                   (wasm/loop sl
+                     (wasm/br-if sd (wasm/>= i c))
+                     (wasm/set! b (wasm/i32-load (wasm/+ head (wasm/+ 64 (wasm/* i 8)))))
+                     (wasm/set! sz (wasm/* (wasm/i32-load (wasm/+ head (wasm/+ 68 (wasm/* i 8)))) 1048576))
+                     (wasm/when (wasm/bit-and (wasm/not= b (kernel/thw_pscr_run))
+                                               (wasm/bit-and (wasm/zero? (wasm/i32-load b :offset 12))
+                                                             (wasm/>= sz (wasm/+ n 65536))))
+                       (kernel/thw_pscr_run_set b)
+                       (kernel/thw_pscr_top_set (wasm/+ b 65536))
+                       (kernel/thw_pscr_end_set (wasm/+ b sz))
+                       (pscr_note_run b)
+                       (wasm/br sd))
+                     (wasm/set! i (wasm/+ i 1))
+                     (wasm/br sl)))))
+             (wasm/when (wasm/= try 2)
+               (wasm/set! cur (kernel/thw_pscr_run))
+               (wasm/set! sz 1048576)
+               (wasm/when (wasm/not= cur 0) (wasm/set! sz (wasm/* (wasm/i32-load cur :offset 4) 1048576)))
+               (wasm/set! sz (wasm/* sz 2))
+               (wasm/when (wasm/> (wasm/+ n 65536) sz) (wasm/set! sz (wasm/+ n 65536)))
+               (wasm/set! nb (pscr_claim_run sz))
+               (wasm/when (wasm/zero? nb) (wasm/return 0))
+               (kernel/thw_pscr_run_set nb)
+               (kernel/thw_pscr_top_set (wasm/+ nb 65536))
+               (kernel/thw_pscr_end_set (wasm/+ nb (wasm/* (wasm/i32-load nb :offset 4) 1048576)))
+               (pscr_note_run nb))
+             (wasm/br outer)))
+         0))
+     ;; double the table's cap, re-inserting by walking the log (§2.D): fresh ctrl, slots AND log of ncap entries. The
+     ;; log indexes by the count, which reaches cap before the next growth — K3: pscr_open sized it cap*8 and growth left
+     ;; it, so the 4,097th distinct key's entry was written over FBUF, OBUF, CANON and then the key records; finish! read
+     ;; key text as record addresses at 4,200 keys, add! at 20,000 (the pin vs/test/vs/pscr_log_growth_test.vs). The cnt
+     ;; entries are copied first and the walk rewrites each one's slot word in the new log; an entry past cnt is written by
+     ;; the commit that uses it before anything reads it (rule 12: nothing zeroed; the old arrays stay dead bytes of the
+     ;; run). Answers 1, or 0 when the run cannot supply the new arrays
+     (wasm/defn- pscr_grow [B]
+       (wasm/let [cap :- :i32 0 ncap :- :i32 0 nmask :- :i32 0 stride :- :i32 0 nf :- :i32 0
+                  nctrl :- :i32 0 nslots :- :i32 0 nlog :- :i32 0 log :- :i32 0 cnt :- :i32 0
+                  i :- :i32 0 j :- :i32 0 e :- :i32 0 os :- :i32 0 ns :- :i32 0
+                  h :- :i32 0 idx :- :i32 0]
+         (wasm/set! cap (wasm/i32-load B :offset 4))
+         (wasm/set! ncap (wasm/* cap 2))
+         (wasm/when (wasm/> ncap 1048576) (wasm/return 0))
+         (wasm/set! stride (wasm/i32-load B :offset 20))
+         (wasm/set! nf (wasm/i32-load B :offset 16))
+         (wasm/set! nctrl (pscr_bump (wasm/+ ncap 8)))
+         (wasm/when (wasm/zero? nctrl) (wasm/return 0))
+         (wasm/set! nslots (pscr_bump (wasm/* ncap stride)))
+         (wasm/when (wasm/zero? nslots) (wasm/return 0))
+         (wasm/set! nlog (pscr_bump (wasm/* ncap 8)))
+         (wasm/when (wasm/zero? nlog) (wasm/return 0))
+         (wasm/set! i 0)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/> i ncap))
+             (wasm/i32-store8 (wasm/+ nctrl i) 128)
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/set! nmask (wasm/- ncap 1))
+         (wasm/set! log (wasm/i32-load B :offset 40))
+         (wasm/set! cnt (wasm/i32-load B :offset 12))
+         (wasm/memory-copy nlog log (wasm/* cnt 8))
+         (wasm/set! j 0)
+         (wasm/block d2
+           (wasm/loop l2
+             (wasm/br-if d2 (wasm/>= j cnt))
+             (wasm/set! e (wasm/+ nlog (wasm/* j 8)))
+             (wasm/set! os (wasm/i32-load e :offset 4))
+             (wasm/set! h (wasm/i32-load os))
+             (wasm/set! idx (wasm/bit-and h nmask))
+             (wasm/block pd
+               (wasm/loop pl
+                 (wasm/br-if pd (wasm/= (wasm/i32-load8-u (wasm/+ nctrl idx)) 128))
+                 (wasm/set! idx (wasm/bit-and (wasm/+ idx 1) nmask))
+                 (wasm/br pl)))
+             (wasm/set! ns (wasm/+ nslots (wasm/* idx stride)))
+             (wasm/memory-copy ns os (wasm/+ 24 (wasm/* nf 8)))
+             (wasm/i32-store8 (wasm/+ nctrl idx) (wasm/i32-wrap-i64 (wasm/shr-u (wasm/i64-extend-i32-u h) 25N)))
+             (wasm/i32-store e ns :offset 4)
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br l2)))
+         (wasm/i32-store B ncap :offset 4)
+         (wasm/i32-store B nmask :offset 8)
+         (wasm/i32-store B nctrl :offset 32)
+         (wasm/i32-store B nslots :offset 36)
+         (wasm/i32-store B nlog :offset 40)
+         (wasm/i32-store B ncap :offset 44)
+         (wasm/i32-store B (wasm/+ (wasm/i32-load B :offset 124) 1) :offset 124)
+         1))
+     ;; the FRAME check every row runs: the handle must name the live frame
+     (wasm/defn- pscr_frameof [tab]
+       (wasm/let [B :- :i32 0]
+         (wasm/set! B (wasm/i32-wrap-i64 (lngv tab)))
+         (wasm/when (wasm/not= B (kernel/thw_pscr_frame)) (wasm/unreachable))
+         B))
+     ;; close!'s body over a checked frame base: RUN/TOP/END/FRAME restored,
+     ;; and every run the frame counted live (its window's list, the home
+     ;; first) drops the count
+     (wasm/defn- pscr_doclose {:return :none} [B]
+       (wasm/let [win :- :i32 0 n :- :i32 0 i :- :i32 0 r :- :i32 0]
+         (kernel/thw_pscr_run_set (wasm/i32-load B :offset 48))
+         (kernel/thw_pscr_top_set (wasm/i32-load B :offset 52))
+         (kernel/thw_pscr_end_set (wasm/i32-load B :offset 56))
+         (kernel/thw_pscr_frame_set (wasm/i32-load B :offset 60))
+         (wasm/set! win (wasm/- B 65536))
+         (wasm/set! n (wasm/i32-load win))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! r (wasm/i32-load (wasm/+ win (wasm/* i 4)) :offset 4))
+             (wasm/i32-store r (wasm/- (wasm/i32-load r :offset 12) 1) :offset 12)
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))))
+     ;; one field's combiner (C-8 spec byte): 0 min, 1 checked +, 2 max,
+     ;; 3 unchecked-add, 4 bit-or, 5 bit-and; checked + traps on overflow
+     (wasm/defn- pscr_combine {:return :i64} [op :- :i32 old :- :i64 inn :- :i64]
+       (wasm/let [r :- :i64 0]
+         (wasm/when (wasm/= op 0)
+           (wasm/set! r old)
+           (wasm/when (wasm/< inn old) (wasm/set! r inn))
+           (wasm/return r))
+         (wasm/when (wasm/= op 1)
+           (wasm/set! r (wasm/+ old inn))
+           (wasm/when (wasm/< (wasm/bit-and (wasm/bit-xor old r) (wasm/bit-xor inn r)) 0N) (wasm/unreachable))
+           (wasm/return r))
+         (wasm/when (wasm/= op 2)
+           (wasm/set! r old)
+           (wasm/when (wasm/> inn old) (wasm/set! r inn))
+           (wasm/return r))
+         (wasm/when (wasm/= op 3) (wasm/return (wasm/+ old inn)))
+         (wasm/when (wasm/= op 4) (wasm/return (wasm/bit-or old inn)))
+         (wasm/when (wasm/= op 5) (wasm/return (wasm/bit-and old inn)))
+         (wasm/unreachable)))
+     ;; pscr_key_over(p, n) → 1 iff the text [p, p+n) is past what a frame stores: its canonical key — one byte more when
+     ;; the text leads with a byte $str_key escapes — over 8,192 bytes, CANON's sizing (8,208 B with its slack) and kmap.vs
+     ;; tks's trap. This was $str_key_long's body until K3 moved the codec's line to the HAMT's node bound (1,950 canonical
+     ;; bytes): a key between the two lines is stored here as before and keyed by content at promotion ($pscr_key_leaf),
+     ;; as $k7tokey keys it.
+     (wasm/defn- pscr_key_over [p n]
+       (wasm/let [c 0]
+         (wasm/when (wasm/>u n 8192) (wasm/return 1))
+         (wasm/when (wasm/<u n 8192) (wasm/return 0))
+         (wasm/set! c (wasm/i32-load8-u p))
+         (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
+                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))))
+     ;; the one probe (§2.D steps 1-2 + the reserve half of step 3): hash the
+     ;; canonical key, walk ctrl tag → h32 → length → word compare. Answers
+     ;; 1 = hit (the slot's fields are in OLDBUF; PEND kind 1), 0 = miss with
+     ;; the key record written and the slot reserved (PEND kind 2), 2 = deopt
+     ;; (nothing stored). The frame's key bound ($pscr_key_over) is tested here.
+     (wasm/defn- pscr_probe [B name]
+       (wasm/let [p :- :i32 0 n :- :i32 0 esc :- :i32 0 klen :- :i32 0 canon :- :i32 0
+                  h :- :i32 0 tag :- :i32 0 cap :- :i32 0 mask :- :i32 0 ctrl :- :i32 0
+                  slots :- :i32 0 stride :- :i32 0 nf :- :i32 0 idx :- :i32 0
+                  c :- :i32 0 s :- :i32 0 i :- :i32 0 j :- :i32 0 rec :- :i32 0
+                  rsz :- :i32 0 fbuf :- :i32 0 obuf :- :i32 0 v :- :i64 0]
+         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/unreachable))
+         (wasm/set! p (str_flat name))
+         (wasm/set! n (kernel/string_length name))
+         (wasm/when (wasm/= (pscr_key_over p n) 1) (wasm/return 2))
+         (wasm/set! canon (wasm/i32-load B :offset 84))
+         (wasm/when (wasm/> n 0)
+           (wasm/set! c (wasm/i32-load8-u p))
+           (wasm/when (wasm/= c 58) (wasm/set! esc 1))
+           (wasm/when (wasm/= c 3) (wasm/set! esc 1))
+           (wasm/when (wasm/= c 4) (wasm/set! esc 1))
+           (wasm/when (wasm/= c 5) (wasm/set! esc 1))
+           (wasm/when (wasm/= c 6) (wasm/set! esc 1))
+           (wasm/when (wasm/= c 7) (wasm/set! esc 1)))
+         (wasm/set! klen n)
+         (wasm/when (wasm/= esc 1)
+           (wasm/i32-store8 canon 3)
+           (wasm/set! klen (wasm/+ n 1)))
+         (wasm/memory-copy (wasm/+ canon esc) p n)
+         (wasm/set! h (pscr_hash canon klen))
+         (wasm/set! tag (wasm/i32-wrap-i64 (wasm/shr-u (wasm/i64-extend-i32-u h) 25N)))
+         (wasm/set! stride (wasm/i32-load B :offset 20))
+         (wasm/set! nf (wasm/i32-load B :offset 16))
+         (wasm/set! fbuf (wasm/i32-load B :offset 80))
+         (wasm/set! obuf (wasm/i32-load B :offset 120))
+         (wasm/block again-d
+           (wasm/loop again
+             (wasm/set! cap (wasm/i32-load B :offset 4))
+             (wasm/set! mask (wasm/i32-load B :offset 8))
+             (wasm/set! ctrl (wasm/i32-load B :offset 32))
+             (wasm/set! slots (wasm/i32-load B :offset 36))
+             (wasm/set! idx (wasm/bit-and h mask))
+             (wasm/set! i 0)
+             (wasm/block scan-d
+               (wasm/loop scan
+                 (wasm/set! c (wasm/i32-load8-u (wasm/+ ctrl idx)))
+                 (wasm/when (wasm/= c 128)
+                   (wasm/set! rsz (wasm/bit-and (wasm/+ (wasm/+ 28 klen) 7) -8))
+                   (wasm/set! rec (pscr_bump rsz))
+                   (wasm/when (wasm/zero? rec) (wasm/return 2))
+                   ;; xxh3_128 [data_off len out_off]: the canonical key's 16-byte digest into the record's head (K2, found
+                   ;; by measurement: the row called it (rec canon klen) — data the record, len the CANON address, out klen —
+                   ;; and every first add! trapped; vs/test/vs/pscr_run_reuse_test.vs surface-binds is the pin)
+                   (kernel/xxh3_128 canon klen rec)
+                   (wasm/i32-store rec klen :offset 16)
+                   (wasm/i32-store8 (wasm/+ rec 20) 1)
+                   (wasm/memory-copy (wasm/+ rec 21) canon klen)
+                   (wasm/when (wasm/zero? (wasm/i32-load B :offset 104)) (wasm/i32-store B rec :offset 104))
+                   (wasm/i32-store B rec :offset 108)
+                   (wasm/i32-store B h :offset 112)
+                   (wasm/i32-store B idx :offset 116)
+                   (wasm/i32-store B (wasm/+ slots (wasm/* idx stride)) :offset 88)
+                   (wasm/i32-store B 2 :offset 92)
+                   (wasm/return 0))
+                 (wasm/when (wasm/= c tag)
+                   (wasm/set! s (wasm/+ slots (wasm/* idx stride)))
+                   (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load s) h)
+                                             (wasm/bit-and (wasm/= (wasm/i32-load s :offset 8) klen)
+                                                           (wasm/= (pscr_memeq (wasm/i32-load s :offset 4) canon klen) 1)))
+                     (wasm/set! j 0)
+                     (wasm/block cd
+                       (wasm/loop cl
+                         (wasm/br-if cd (wasm/>= j nf))
+                         (wasm/set! v (wasm/i64-load (wasm/+ (wasm/+ s 24) (wasm/* j 8))))
+                         (wasm/i64-store (wasm/+ obuf (wasm/* j 8)) v)
+                         (wasm/set! j (wasm/+ j 1))
+                         (wasm/br cl)))
+                     (wasm/i32-store B s :offset 88)
+                     (wasm/i32-store B 1 :offset 92)
+                     (wasm/return 1)))
+                 (wasm/set! idx (wasm/bit-and (wasm/+ idx 1) mask))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/when (wasm/> i cap)
+                   (wasm/when (wasm/>= cap 1048576) (wasm/return 2))
+                   (wasm/when (wasm/zero? (pscr_grow B)) (wasm/return 2))
+                   (wasm/br again))
+                 (wasm/br scan)))
+             (wasm/br again)))
+         2))
+     ;; commit!'s body: on a miss, write the slot body from FBUF, the log
+     ;; entry, and the ctrl tag LAST; on a hit, overwrite the fields only
+     (wasm/defn- pscr_doccommit {:return :none} [B]
+       (wasm/let [kind :- :i32 0 s :- :i32 0 nf :- :i32 0 fbuf :- :i32 0
+                  j :- :i32 0 rec :- :i32 0 h :- :i32 0 idx :- :i32 0
+                  cnt :- :i32 0 le :- :i32 0 fb :- :i32 0]
+         (wasm/set! kind (wasm/i32-load B :offset 92))
+         (wasm/when (wasm/zero? kind) (wasm/unreachable))
+         (wasm/set! s (wasm/i32-load B :offset 88))
+         (wasm/set! nf (wasm/i32-load B :offset 16))
+         (wasm/set! fbuf (wasm/i32-load B :offset 80))
+         (wasm/when (wasm/= kind 2)
+           (wasm/set! rec (wasm/i32-load B :offset 108))
+           (wasm/set! h (wasm/i32-load B :offset 112))
+           (wasm/set! idx (wasm/i32-load B :offset 116))
+           (wasm/set! cnt (wasm/i32-load B :offset 12))
+           (wasm/i32-store s h)
+           (wasm/i32-store s (wasm/+ rec 21) :offset 4)
+           (wasm/i32-store s (wasm/i32-load rec :offset 16) :offset 8)
+           (wasm/i32-store s cnt :offset 12)
+           (wasm/i32-store8 (wasm/+ s 16) 26)
+           (wasm/set! fb (wasm/bit-or 128 nf))
+           (wasm/when (wasm/not= (wasm/bit-and (wasm/i32-load B :offset 28) 1) 0) (wasm/set! fb 64))
+           (wasm/i32-store8 (wasm/+ s 17) fb)
+           (wasm/i32-store s (wasm/i32-load B :offset 24) :offset 20)
+           (wasm/set! le (wasm/+ (wasm/i32-load B :offset 40) (wasm/* cnt 8)))
+           (wasm/i32-store le rec)
+           (wasm/i32-store le s :offset 4))
+         (wasm/set! j 0)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= j nf))
+             (wasm/i64-store (wasm/+ (wasm/+ s 24) (wasm/* j 8)) (wasm/i64-load (wasm/+ fbuf (wasm/* j 8))))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br l)))
+         (wasm/when (wasm/= kind 2)
+           (wasm/i32-store B (wasm/+ cnt 1) :offset 12)
+           (wasm/i32-store8 (wasm/+ (wasm/i32-load B :offset 32) idx)
+                            (wasm/i32-wrap-i64 (wasm/shr-u (wasm/i64-extend-i32-u h) 25N))))
+         (wasm/i32-store B 0 :offset 92)))
+     ;; a hit's staged merge: FBUF (incoming) combined with OLDBUF (the
+     ;; slot's current fields) per the header's spec bytes, back into FBUF
+     (wasm/defn- pscr_merge_staged {:return :none} [B]
+       (wasm/let [nf :- :i32 0 fbuf :- :i32 0 obuf :- :i32 0 i :- :i32 0
+                  op :- :i32 0 spec :- :i64 0]
+         (wasm/set! nf (wasm/i32-load B :offset 16))
+         (wasm/set! fbuf (wasm/i32-load B :offset 80))
+         (wasm/set! obuf (wasm/i32-load B :offset 120))
+         (wasm/set! i 0)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i nf))
+             (wasm/set! spec (wasm/i64-load B :offset 64))
+             (wasm/when (wasm/>= i 8) (wasm/set! spec (wasm/i64-load B :offset 72)))
+             (wasm/set! op (wasm/i32-wrap-i64 (wasm/bit-and (wasm/shr-u spec (wasm/* (wasm/i64-extend-i32-s (wasm/bit-and i 7)) 8N)) 255N)))
+             (wasm/i64-store (wasm/+ fbuf (wasm/* i 8))
+                             (pscr_combine op (wasm/i64-load (wasm/+ obuf (wasm/* i 8))) (wasm/i64-load (wasm/+ fbuf (wasm/* i 8)))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))))
+     ;; D17 (step 5a): the checked merge — pscr_merge_staged with the checked-+ arm taken inline: an overflow
+     ;; answers 1 and stores NOTHING (the merged fields live only in FBUF until doccommit, so a caller that
+     ;; answers deopt here has stored nothing and the generic step redoes the row and throws its catchable
+     ;; exception, where pscr_combine's op-1 arm traps). Every other op goes through pscr_combine as before.
+     (wasm/defn- pscr_merge_staged_chk [B]
+       (wasm/let [nf :- :i32 0 fbuf :- :i32 0 obuf :- :i32 0 i :- :i32 0
+                  op :- :i32 0 spec :- :i64 0 old :- :i64 0 inn :- :i64 0 r :- :i64 0]
+         (wasm/set! nf (wasm/i32-load B :offset 16))
+         (wasm/set! fbuf (wasm/i32-load B :offset 80))
+         (wasm/set! obuf (wasm/i32-load B :offset 120))
+         (wasm/set! i 0)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i nf))
+             (wasm/set! spec (wasm/i64-load B :offset 64))
+             (wasm/when (wasm/>= i 8) (wasm/set! spec (wasm/i64-load B :offset 72)))
+             (wasm/set! op (wasm/i32-wrap-i64 (wasm/bit-and (wasm/shr-u spec (wasm/* (wasm/i64-extend-i32-s (wasm/bit-and i 7)) 8N)) 255N)))
+             (wasm/set! old (wasm/i64-load (wasm/+ obuf (wasm/* i 8))))
+             (wasm/set! inn (wasm/i64-load (wasm/+ fbuf (wasm/* i 8))))
+             (wasm/if (wasm/= op 1)
+               (wasm/do
+                 (wasm/set! r (wasm/+ old inn))
+                 (wasm/when (wasm/< (wasm/bit-and (wasm/bit-xor old r) (wasm/bit-xor inn r)) 0N) (wasm/return 1))
+                 (wasm/i64-store (wasm/+ fbuf (wasm/* i 8)) r))
+               (wasm/i64-store (wasm/+ fbuf (wasm/* i 8)) (pscr_combine op old inn)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         0))
+     ;; F5p-1: claim a run (§2.A) — answers the run base as a handle, or 0
+     (wasm/defn pscr_claim {:export "prog:vs.ThreadUnsafePscr/claim"} [nv]
+       (wasm/let [b :- :i32 0]
+         (wasm/set! b (pscr_claim_run (wasm/i32-wrap-i64 (lngv nv))))
+         (wasm/when (wasm/zero? b) (wasm/return 0))
+         (mk_lng (wasm/i64-extend-i32-s b))))
+     ;; F5p-2: open a frame — claim on first use, bump the window + the
+     ;; table's fixed parts in the current run, write the header and every
+     ;; ctrl byte; answers the table handle, or 0 when the claim fails
+     (wasm/defn pscr_open {:export "prog:vs.ThreadUnsafePscr/open!"} [nfv shapev flagsv slo shi]
+       (wasm/let [nf :- :i32 0 shape :- :i32 0 flags :- :i32 0 stride :- :i32 0
+                  cap :- :i32 4096 fixed :- :i32 0 base :- :i32 0 B :- :i32 0
+                  ctrl :- :i32 0 slots :- :i32 0 log :- :i32 0 fbuf :- :i32 0
+                  obuf :- :i32 0 canon :- :i32 0 i :- :i32 0
+                  srun :- :i32 0 stop :- :i32 0 send :- :i32 0 sframe :- :i32 0
+                  run :- :i32 0 nb :- :i32 0]
+         (wasm/set! nf (wasm/i32-wrap-i64 (lngv nfv)))
+         (wasm/set! shape (wasm/i32-wrap-i64 (lngv shapev)))
+         (wasm/set! flags (wasm/i32-wrap-i64 (lngv flagsv)))
+         (wasm/when (wasm/bit-or (wasm/< nf 1) (wasm/> nf 16)) (wasm/return 0))
+         (wasm/set! stride 64)
+         (wasm/when (wasm/> nf 5) (wasm/set! stride 128))
+         (wasm/set! srun (kernel/thw_pscr_run))
+         (wasm/set! stop (kernel/thw_pscr_top))
+         (wasm/set! send (kernel/thw_pscr_end))
+         (wasm/set! sframe (kernel/thw_pscr_frame))
+         ;; a run is claimed only when the thread has none: with RUN = 0 and a head run, pscr_bump's try 1 reuses a run of the
+         ;; head's list whose live count is 0 (close! dropped it). MEASURED 2026-11-09 (F5 review): claiming whenever RUN = 0
+         ;; took a fresh 1 MiB region on every top-level open!, and a thread trapped near 1,990 calls of a lowered fold.
+         (wasm/when (wasm/bit-and (wasm/zero? srun) (wasm/zero? (kernel/thw_pscr_head)))
+           (wasm/set! nb (pscr_claim_run 1048576))
+           (wasm/when (wasm/zero? nb) (wasm/return 0))
+           (kernel/thw_pscr_run_set nb)
+           (kernel/thw_pscr_top_set (wasm/+ nb 65536))
+           (kernel/thw_pscr_end_set (wasm/+ nb (wasm/* (wasm/i32-load nb :offset 4) 1048576))))
+         (wasm/set! fixed (wasm/+ 128 (wasm/+ (wasm/+ cap 8) (wasm/+ (wasm/* cap stride) (wasm/+ (wasm/* cap 8) (wasm/+ (wasm/* nf 16) 8208))))))
+         (wasm/set! base (pscr_bump (wasm/+ 65536 fixed)))
+         (wasm/when (wasm/zero? base) (wasm/return 0))
+         (wasm/set! B (wasm/+ base 65536))
+         (wasm/set! run (kernel/thw_pscr_run))
+         ;; the window's run list: the home run, counted live at the end of this row (THE LIVE COUNT)
+         (wasm/i32-store base 1)
+         (wasm/i32-store base run :offset 4)
+         (wasm/set! ctrl (wasm/+ B 128))
+         (wasm/set! slots (wasm/+ ctrl (wasm/+ cap 8)))
+         (wasm/set! log (wasm/+ slots (wasm/* cap stride)))
+         (wasm/set! fbuf (wasm/+ log (wasm/* cap 8)))
+         (wasm/set! obuf (wasm/+ fbuf (wasm/* nf 8)))
+         (wasm/set! canon (wasm/+ obuf (wasm/* nf 8)))
+         (wasm/i32-store B 1111577680)
+         (wasm/i32-store B cap :offset 4)
+         (wasm/i32-store B (wasm/- cap 1) :offset 8)
+         (wasm/i32-store B 0 :offset 12)
+         (wasm/i32-store B nf :offset 16)
+         (wasm/i32-store B stride :offset 20)
+         (wasm/i32-store B shape :offset 24)
+         (wasm/i32-store B flags :offset 28)
+         (wasm/i32-store B ctrl :offset 32)
+         (wasm/i32-store B slots :offset 36)
+         (wasm/i32-store B log :offset 40)
+         (wasm/i32-store B cap :offset 44)
+         (wasm/i32-store B srun :offset 48)
+         (wasm/i32-store B stop :offset 52)
+         (wasm/i32-store B send :offset 56)
+         (wasm/i32-store B sframe :offset 60)
+         (wasm/i64-store B (lngv slo) :offset 64)
+         (wasm/i64-store B (lngv shi) :offset 72)
+         (wasm/i32-store B fbuf :offset 80)
+         (wasm/i32-store B canon :offset 84)
+         (wasm/i32-store B -1 :offset 88)
+         (wasm/i32-store B 0 :offset 92)
+         (wasm/i32-store B run :offset 96)
+         (wasm/i32-store B 65536 :offset 100)
+         (wasm/i32-store B 0 :offset 104)
+         (wasm/i32-store B 0 :offset 108)
+         (wasm/i32-store B 0 :offset 112)
+         (wasm/i32-store B 0 :offset 116)
+         (wasm/i32-store B obuf :offset 120)
+         (wasm/i32-store B 0 :offset 124)
+         (wasm/set! i 0)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/> i (wasm/+ cap 7)))
+             (wasm/i32-store8 (wasm/+ ctrl i) 128)
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/i32-store run (wasm/+ (wasm/i32-load run :offset 12) 1) :offset 12)
+         (kernel/thw_pscr_frame_set B)
+         (mk_lng (wasm/i64-extend-i32-s B))))
+     ;; F5p-2: close the frame — traps unless the handle names the live
+     ;; frame (the out-of-order close), restores RUN/TOP/END/FRAME
+     (wasm/defn pscr_close {:export "prog:vs.ThreadUnsafePscr/close!"} [tab]
+       (pscr_doclose (pscr_frameof tab))
+       0)
+     ;; F5p-3, the probe half: answers 0 = miss reserved (stage INI in
+     ;; FBUF, then commit!), 1 = hit (the slot's fields staged in FBUF —
+     ;; evaluate UPD over them, write back, then commit!), 2 = deopt
+     (wasm/defn pscr_reserve {:export "prog:vs.ThreadUnsafePscr/reserve!"} [tab name]
+       (wasm/let [B :- :i32 0 k :- :i32 0 nf :- :i32 0 fbuf :- :i32 0
+                  obuf :- :i32 0 j :- :i32 0]
+         (wasm/set! B (pscr_frameof tab))
+         (wasm/set! k (pscr_probe B name))
+         (wasm/when (wasm/= k 1)
+           (wasm/set! nf (wasm/i32-load B :offset 16))
+           (wasm/set! fbuf (wasm/i32-load B :offset 80))
+           (wasm/set! obuf (wasm/i32-load B :offset 120))
+           (wasm/set! j 0)
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/>= j nf))
+               (wasm/i64-store (wasm/+ fbuf (wasm/* j 8)) (wasm/i64-load (wasm/+ obuf (wasm/* j 8))))
+               (wasm/set! j (wasm/+ j 1))
+               (wasm/br l))))
+         (cbox_i32 k)))
+     ;; F5p-3, the store half: fields written, ctrl tag last, log committed
+     (wasm/defn pscr_commit {:export "prog:vs.ThreadUnsafePscr/commit!"} [tab]
+       (pscr_doccommit (pscr_frameof tab))
+       tab)
+     ;; F5p-3 fused: the caller stages the incoming field values in FBUF
+     ;; (via the frame's staging writes); on a hit the header's combiner
+     ;; spec is applied in the row; answers 0, or 2 = deopt
+     (wasm/defn pscr_add {:export "prog:vs.ThreadUnsafePscr/add!"} [tab name]
+       (wasm/let [B :- :i32 0 k :- :i32 0]
+         (wasm/set! B (pscr_frameof tab))
+         (wasm/set! k (pscr_probe B name))
+         (wasm/when (wasm/= k 2) (wasm/return (cbox_i32 2)))
+         (wasm/when (wasm/= k 1)
+           (wasm/when (wasm/not= (pscr_merge_staged_chk B) 0)
+             (wasm/i32-store B 0 :offset 92)
+             (wasm/return (cbox_i32 2))))
+         (pscr_doccommit B)
+         (cbox_i32 0)))
+     ;; SPEED-UNIT-2 item E (step 5a): the FUSED row — add! with the field values carried as arguments, so a
+     ;; lowered row pays one call instead of nf stage! calls (each a frameof check, a bounds check and a store)
+     ;; plus add!. v0..v6 are the fields' incoming operands (-agg-admit caps nf at 7); slots past nf are never
+     ;; read, so the caller pads them with anything. The values are staged into FBUF AFTER the probe: the probe
+     ;; never reads FBUF, and on a deopt (k = 2, or a D17 checked-+ overflow on a hit) nothing is staged and
+     ;; nothing is stored — the PEND word is cleared and the answer is add!'s 2, exactly as add! answers.
+     (wasm/defn pscr_add_row {:export "prog:vs.ThreadUnsafePscr/add-row!"} [tab name v0 v1 v2 v3 v4 v5 v6]
+       (wasm/let [B :- :i32 0 k :- :i32 0 nf :- :i32 0 fbuf :- :i32 0]
+         (wasm/set! B (pscr_frameof tab))
+         (wasm/set! k (pscr_probe B name))
+         (wasm/when (wasm/= k 2) (wasm/return (cbox_i32 2)))
+         (wasm/set! nf (wasm/i32-load B :offset 16))
+         (wasm/set! fbuf (wasm/i32-load B :offset 80))
+         (wasm/when (wasm/> nf 0) (wasm/i64-store fbuf (lngv v0)))
+         (wasm/when (wasm/> nf 1) (wasm/i64-store (wasm/+ fbuf 8) (lngv v1)))
+         (wasm/when (wasm/> nf 2) (wasm/i64-store (wasm/+ fbuf 16) (lngv v2)))
+         (wasm/when (wasm/> nf 3) (wasm/i64-store (wasm/+ fbuf 24) (lngv v3)))
+         (wasm/when (wasm/> nf 4) (wasm/i64-store (wasm/+ fbuf 32) (lngv v4)))
+         (wasm/when (wasm/> nf 5) (wasm/i64-store (wasm/+ fbuf 40) (lngv v5)))
+         (wasm/when (wasm/> nf 6) (wasm/i64-store (wasm/+ fbuf 48) (lngv v6)))
+         (wasm/when (wasm/= k 1)
+           (wasm/when (wasm/not= (pscr_merge_staged_chk B) 0)
+             (wasm/i32-store B 0 :offset 92)
+             (wasm/return (cbox_i32 2))))
+         (pscr_doccommit B)
+         (cbox_i32 0)))
+     ;; FBUF staging rows: the caller's field-value channel. stage! writes
+     ;; one incoming field value (its raw i64 payload) into the frame's
+     ;; staging buffer; staged reads one back (reserve!'s hit staging is
+     ;; read this way for the UPD evaluation). Values cross only as words.
+     (wasm/defn pscr_stage {:export "prog:vs.ThreadUnsafePscr/stage!"} [tab iv v]
+       (wasm/let [B :- :i32 0 i :- :i32 0]
+         (wasm/set! B (pscr_frameof tab))
+         (wasm/set! i (wasm/i32-wrap-i64 (lngv iv)))
+         (wasm/when (wasm/bit-or (wasm/< i 0) (wasm/>= i (wasm/i32-load B :offset 16))) (wasm/unreachable))
+         (wasm/i64-store (wasm/+ (wasm/i32-load B :offset 80) (wasm/* i 8)) (lngv v))
+         tab))
+     (wasm/defn pscr_staged {:export "prog:vs.ThreadUnsafePscr/staged"} [tab iv]
+       (wasm/let [B :- :i32 0 i :- :i32 0]
+         (wasm/set! B (pscr_frameof tab))
+         (wasm/set! i (wasm/i32-wrap-i64 (lngv iv)))
+         (wasm/when (wasm/bit-or (wasm/< i 0) (wasm/>= i (wasm/i32-load B :offset 16))) (wasm/unreachable))
+         (mk_lng (wasm/i64-load (wasm/+ (wasm/i32-load B :offset 80) (wasm/* i 8))))))
+     ;; the KEY leaf of a record, by the codec $k7tokey gives the same text: [1][canonical bytes] (kmap.vs tks) while the
+     ;; canonical length keeps a node of 32 such entries under hamt.vs's 65,535-B node bound — 1,950 bytes, $str_key_long's
+     ;; line — else the content key, kmap.vs tkr's [4][sha32] over a fresh leaf of the TEXT (the 0x03 escape dropped: the
+     ;; digest is the string's own bytes, as $k7tokey digests the program's string), the leaf interned so `keys` answers
+     ;; it; a leaf the registry already held under that digest is let go (the first interned block wins, kmap.vs tkr).
+     ;; Before (K3): every record went through tks, and fifty 8,000-byte keys built no map — hm_build_entries' _hb_node has
+     ;; no node for nine same-level singletons of 8,089 B, its assoc-chain fallback answered the negative sentinel, and
+     ;; promotion handed it back as the map: `(count m)` read 0xffffffff (the pin vs/test/vs/pscr_large_key_test.vs).
+     (wasm/defn- pscr_key_leaf [rec]
+       (wasm/let [p :- :i32 0 klen :- :i32 0 esc :- :i32 0 leaf :- :i32 0 kb :- :i32 0]
+         (wasm/set! p (wasm/+ rec 21))
+         (wasm/set! klen (wasm/i32-load rec :offset 16))
+         (wasm/when (wasm/<=u klen 1950) (wasm/return (kernel/tks p klen)))
+         (wasm/when (wasm/= (wasm/i32-load8-u p) 3) (wasm/set! esc 1))
+         (wasm/set! leaf (leaf_of_buf (wasm/+ p esc) (wasm/- klen esc)))
+         (wasm/when (wasm/< leaf 0) (oom_str))
+         (wasm/set! kb (pg_tkr leaf))
+         (wasm/when (wasm/< kb 0) (oom_map))
+         (wasm/set! p (pg_fkr kb))
+         (wasm/when (wasm/bit-and (wasm/not= p 0) (wasm/not= p leaf)) (wasm/drop (kernel/free_block_off leaf)))
+         kb))
+     ;; F5p-5: promotion. Mode 2 builds the persistent map with
+     ;; kernel/hm_build_entries over the log's insertion order (the result
+     ;; is node-for-node the assoc chain's map); keys are the codec's leaves
+     ;; over the record's canonical bytes ($pscr_key_leaf: tks inline to
+     ;; 1,950 bytes, tkr by content past it), mints freed once the build
+     ;; has copied their spans, as every assoc site frees its own; a
+     ;; negative root (the slab) throws "a map" as assoc does. Uniform values are a
+     ;; memory.copy of the slot's fields into a fresh struct block whose
+     ;; header struct_alloc wrote (its seal stays pending, the runtime's
+     ;; lazy discipline); the VS_STAB_VEC arm
+     ;; (read here, at promotion time) or the table's flags bit1 builds a vector per entry instead.
+     ;; Order replay for n <= 8 writes the root's +336 count and the
+     ;; fingerprints at +337+3j; a duplicate fingerprint or the 9th key
+     ;; leaves the order off. Modes 0/1 wrap the mode-2 result via
+     ;; tr_new / tr_persist (mode 1 = tr_persist over tr_new).
+     (wasm/defn- pscr_promote_core [B mode]
+       (wasm/let [n :- :i32 0 nf :- :i32 0 log :- :i32 0 pairs :- :i32 0
+                  j :- :i32 0 i :- :i32 0 e :- :i32 0 rec :- :i32 0 s :- :i32 0
+                  kb :- :i32 0 vb :- :i32 0 root :- :i32 0 vecarm :- :i32 0
+                  buf :- :i32 0 dup :- :i32 0 f 0 ev 0]
+         (wasm/set! n (wasm/i32-load B :offset 12))
+         (wasm/set! nf (wasm/i32-load B :offset 16))
+         (wasm/set! log (wasm/i32-load B :offset 40))
+         (wasm/set! ev (getenv (mklit (wasm/i64-const "0x5f424154535f5356") (wasm/i64-const "0x434556") 11)))
+         (wasm/when (wasm/not= ev 0)
+           (wasm/when (wasm/> (kernel/string_length ev) 0)
+             (wasm/when (wasm/not= (wasm/i32-load8-u (str_flat ev)) 48)
+               (wasm/set! vecarm 1))))
+         ;; a table opened with flags bit1 promotes to vectors of Longs: F5's lowering opens with it, so its answers carry
+         ;; exactly the generic step's values (a tuple is not yet a full vector — rseq, subvec, a vector-keyed lookup)
+         (wasm/when (wasm/not= (wasm/bit-and (wasm/i32-load B :offset 28) 2) 0) (wasm/set! vecarm 1))
+         (wasm/set! pairs (alloc_sized (wasm/* n 8)))
+         (wasm/set! j 0)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= j n))
+             (wasm/set! e (wasm/+ log (wasm/* j 8)))
+             (wasm/set! rec (wasm/i32-load e))
+             (wasm/set! s (wasm/i32-load e :offset 4))
+             (wasm/set! kb (pscr_key_leaf rec))
+             (wasm/when (wasm/= vecarm 1)
+               (wasm/set! buf (alloc_sized (wasm/* nf 64)))
+               (wasm/set! i 0)
+               (wasm/block d2
+                 (wasm/loop l2
+                   (wasm/br-if d2 (wasm/>= i nf))
+                   (kernel/slot_store (wasm/+ buf (wasm/* i 64)) (mk_lng (wasm/i64-load (wasm/+ (wasm/+ s 24) (wasm/* i 8)))))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br l2)))
+               (wasm/set! vb (kernel/vec_from_slots buf nf))
+               (free_sized buf (wasm/* nf 64))
+               (wasm/when (wasm/< vb 0) (wasm/unreachable)))
+             (wasm/when (wasm/zero? vecarm)
+               ;; the struct's header (tag, flags, pad, shape) is struct_alloc's, every byte of it written there; only the
+               ;; nf fields are copied from the slot (+24 → +264). Slot bytes +18/+19 are written by no PSCR row, and the
+               ;; seal digests the header's pad (eve.vs _ser_struct: blk+256..264), so copying the slot from +16 put whatever
+               ;; the scratch held there — another stride's field bytes — into equal tuples' digests (K2,
+               ;; STATUS-CLOJURE-RUNTIME entry 5 B (3); the pin vs/test/vs/pscr_promote_pad_test.vs)
+               (wasm/set! vb (kernel/struct_alloc (wasm/i32-load B :offset 24) (wasm/i32-load8-u (wasm/+ s 17))))
+               (wasm/memory-copy (wasm/+ vb 264) (wasm/+ s 24) (wasm/* nf 8)))
+             (wasm/i32-store (wasm/+ pairs (wasm/* j 8)) kb)
+             (wasm/i32-store (wasm/+ pairs (wasm/* j 8)) vb :offset 4)
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br l)))
+         (wasm/set! root (kernel/hm_build_entries pairs n))
+         (wasm/when (wasm/< root 0) (oom_map))   ;; the slab's sentinel is no map: thrown here, never handed back (K3)
+         (wasm/when (wasm/bit-and (wasm/> n 0) (wasm/<= n 8))
+           (wasm/set! dup 0)
+           (wasm/set! j 0)
+           (wasm/block d3
+             (wasm/loop l3
+               (wasm/br-if d3 (wasm/>= j n))
+               (wasm/set! f (kfp (wasm/i32-load (wasm/+ pairs (wasm/* j 8)))))
+               (wasm/set! i 0)
+               (wasm/block d4
+                 (wasm/loop l4
+                   (wasm/br-if d4 (wasm/>= i j))
+                   (wasm/when (wasm/= (kfp (wasm/i32-load (wasm/+ pairs (wasm/* i 8)))) f) (wasm/set! dup 1))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br l4)))
+               (wasm/when (wasm/= dup 1) (wasm/br d3))
+               (wasm/set! j (wasm/+ j 1))
+               (wasm/br l3)))
+           (wasm/when (wasm/zero? dup)
+             (aord_on root n)
+             (wasm/set! j 0)
+             (wasm/block d5
+               (wasm/loop l5
+                 (wasm/br-if d5 (wasm/>= j n))
+                 (aord_put root j (kfp (wasm/i32-load (wasm/+ pairs (wasm/* j 8)))))
+                 (wasm/set! j (wasm/+ j 1))
+                 (wasm/br l5)))))
+         ;; the key mints are dead: the build copied their spans (L08 C7, as every assoc site frees its own)
+         (wasm/set! j 0)
+         (wasm/block d6
+           (wasm/loop l6
+             (wasm/br-if d6 (wasm/>= j n))
+             (wasm/drop (kernel/free_block_off (wasm/i32-load (wasm/+ pairs (wasm/* j 8)))))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br l6)))
+         (free_sized pairs (wasm/* n 8))
+         (wasm/when (wasm/= mode 0) (wasm/return (tr_new root)))
+         (wasm/when (wasm/= mode 1) (wasm/return (tr_persist (tr_new root))))
+         root))
+     (wasm/defn pscr_promote {:export "prog:vs.ThreadUnsafePscr/pscr_promote"} [tab modev]
+       (pscr_promote_core (pscr_frameof tab) (wasm/i32-wrap-i64 (lngv modev))))
+     ;; deopt-by-promotion (F5p-6): the table promoted to a live transient
+     ;; equal to the generic accumulator after the same rows
+     (wasm/defn pscr_to_transient {:export "prog:vs.ThreadUnsafePscr/to-transient!"} [tab]
+       (pscr_promote_core (pscr_frameof tab) 0))
+     (wasm/defn pscr_to_persistent {:export "prog:vs.ThreadUnsafePscr/to-persistent!"} [tab]
+       (pscr_promote_core (pscr_frameof tab) 2))
+     ;; finish! [tab mode]: promote, then close the frame; answers the value
+     (wasm/defn pscr_finish {:export "prog:vs.ThreadUnsafePscr/finish!"} [tab modev]
+       (wasm/let [B :- :i32 0 v 0]
+         (wasm/set! B (pscr_frameof tab))
+         (wasm/set! v (pscr_promote_core B (wasm/i32-wrap-i64 (lngv modev))))
+         (pscr_doclose B)
+         v))
+     ;; F5p-6: absorb! — a whole map merged into the table, all-or-nothing
+     ;; per map: pass 1 validates every key (a string the table can key)
+     ;; and every value (nf fields by the table's declared layout) and
+     ;; pre-grows the capacity, before pass 2 stores anything. Values are
+     ;; read as tuple bodies (tag 0x1A + the table's shape at +256/+260,
+     ;; fields at +264+8i) or, when the table's flags declare vector
+     ;; values (bit1), as vectors of nf Longs. A validation failure answers
+     ;; deopt (0) instead of trapping (O1.2, step 5a).
+     (wasm/defn pscr_absorb {:export "prog:vs.ThreadUnsafePscr/absorb!"} [tab m]
+       (wasm/let [B :- :i32 0 nf :- :i32 0 shape :- :i32 0 flags :- :i32 0
+                  ks 0 vs 0 cnt :- :i32 0 j :- :i32 0 i :- :i32 0
+                  key 0 val 0 vb :- :i32 0 k :- :i32 0 fbuf :- :i32 0]
+         (wasm/set! B (pscr_frameof tab))
+         (wasm/set! nf (wasm/i32-load B :offset 16))
+         (wasm/set! shape (wasm/i32-load B :offset 24))
+         (wasm/set! flags (wasm/i32-load B :offset 28))
+         (wasm/set! fbuf (wasm/i32-load B :offset 80))
+         (wasm/set! ks (k_hm_keys m))
+         (wasm/set! vs (k_hm_vals m))
+         (wasm/set! cnt (kernel/vec_count ks))
+         (wasm/block gd
+           (wasm/loop gl
+             (wasm/br-if gd (wasm/>= (wasm/i32-load B :offset 4) (wasm/+ (wasm/i32-load B :offset 12) cnt)))
+             (wasm/when (wasm/zero? (pscr_grow B)) (wasm/unreachable))
+             (wasm/br gl)))
+         (wasm/set! j 0)
+         (wasm/block vd
+           (wasm/loop vl
+             (wasm/br-if vd (wasm/>= j cnt))
+             (wasm/set! key (k_vnth ks j))
+             ;; O1.2 (step 5a): a value the table cannot read answers deopt — 0, open!'s failure answer —
+             ;; instead of trapping; pass 1 has stored nothing, so the merge stays all-or-nothing and the
+             ;; generic merge redoes the map (and throws whatever it throws) from the site.
+             (wasm/when (wasm/zero? (kernel/string_is_string key)) (wasm/return 0))
+             (wasm/when (wasm/= (pscr_key_over (str_flat key) (kernel/string_length key)) 1) (wasm/return 0))
+             (wasm/set! val (k_vnth vs j))
+             (wasm/set! vb val)
+             (wasm/when (wasm/zero? (wasm/bit-and flags 2))
+               (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ vb 256)) 26) (wasm/return 0))
+               (wasm/when (wasm/not= (wasm/i32-load vb :offset 260) shape) (wasm/return 0)))
+             (wasm/when (wasm/not= (wasm/bit-and flags 2) 0)
+               (wasm/when (wasm/not= (kernel/vec_count vb) nf) (wasm/return 0)))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br vl)))
+         (wasm/set! j 0)
+         (wasm/block sd
+           (wasm/loop sl
+             (wasm/br-if sd (wasm/>= j cnt))
+             (wasm/set! key (k_vnth ks j))
+             (wasm/set! val (k_vnth vs j))
+             (wasm/set! vb val)
+             (wasm/set! i 0)
+             (wasm/block fd
+               (wasm/loop fl
+                 (wasm/br-if fd (wasm/>= i nf))
+                 (wasm/when (wasm/zero? (wasm/bit-and flags 2))
+                   (wasm/i64-store (wasm/+ fbuf (wasm/* i 8)) (wasm/i64-load (wasm/+ (wasm/+ vb 264) (wasm/* i 8)))))
+                 (wasm/when (wasm/not= (wasm/bit-and flags 2) 0)
+                   (wasm/i64-store (wasm/+ fbuf (wasm/* i 8)) (lngv (k_vnth vb i))))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br fl)))
+             (wasm/set! k (pscr_probe B key))
+             (wasm/when (wasm/= k 2) (wasm/unreachable))
+             (wasm/when (wasm/= k 1) (pscr_merge_staged B))
+             (pscr_doccommit B)
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br sl)))
+         tab))
+     ;; F5p-7: stats — [regions claimed, peak TOP − run base] on this thread
+     ;; (K2, found by measurement: declared :return :i64 over an i32 vector answer, so a caller's module did not validate —
+     ;; `expected i32, found i64`)
+     (wasm/defn pscr_stats {:export "prog:vs.ThreadUnsafePscr/stats"} []
+       (wasm/let [buf :- :i32 0 v :- :i32 0]
+         (wasm/set! buf (alloc_sized 128))
+         (kernel/slot_store buf (mk_lng (wasm/i64-extend-i32-s (kernel/thw_pscr_regions))))
+         (kernel/slot_store (wasm/+ buf 64) (mk_lng (wasm/i64-extend-i32-s (kernel/thw_pscr_peak))))
+         (wasm/set! v (kernel/vec_from_slots buf 2))
+         (free_sized buf 128)
+         (wasm/when (wasm/< v 0) (wasm/unreachable))
+         v))
+))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
 

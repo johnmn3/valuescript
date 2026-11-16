@@ -8,19 +8,21 @@ vs-pos 1 relative
 526 2 3 5 5 54 cond
 527 2 4 11 4 20
 621 2 3 5 5 54 cond
-623 2 4 21 4 53
+623 2 -58 11 -58 49 vs.jit.wasm-numtype/args-all-pred?
 632 2 3 5 5 54 cond
 633 2 5 21 5 53
 642 2 3 5 5 54 cond
 644 2 6 5 8 54 cond
 645 2 6 11 6 20
-739 2 6 5 8 54 cond
+739 2 -71 5 -38 22 cond
 741 2 6 21 6 53
-750 2 6 5 8 54 cond
+750 2 -71 5 -38 22 cond
 751 2 7 11 7 20
-845 2 6 5 8 54 cond
-847 2 7 21 7 53
-856 2 6 5 8 54 cond
-857 2 8 21 8 53
-866 2 6 5 8 54 cond
+845 2 -68 7 -68 28 vs.jit.wasm-numtype/ordered-compare?
+847 2 -63 7 -63 64
+856 2 -68 7 -68 28 vs.jit.wasm-numtype/ordered-compare?
+857 2 -73 14 -73 28 vs.jit.wasm-numtype/call-fn
+866 2 -68 7 -68 28 vs.jit.wasm-numtype/ordered-compare?
+867 2 -71 5 -38 22 cond
+868 2 6 5 8 54 cond
 869 0 0 0 0 0

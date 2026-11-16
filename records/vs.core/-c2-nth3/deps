@@ -3,8 +3,15 @@ type-byte
 vs.core/coll-lazy?
 vs.core/coll-node?
 vs.core/coll-nth-total
+vs.core/line-view-nth-d
+vs.core/line-view?
 vs.core/nth-carrier
 vs.core/nth-list
+vs.core/prog-h-tuple?
+vs.core/rt-nan?
+vs.core/rt-num?
+vs.core/rt-trunc
+vs.core/tuple-nth3
 vs.core/vector-nth-arm
 vs.macros/defn-core
 vs.macros/or-core

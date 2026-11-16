@@ -1,14 +1,14 @@
 == fn
 vs-pos 1 relative
-348 2 -6 11 -4 15
+348 2 -5 27 -5 128 vs.wasm.backend/d-sc-close-neutral-all
 353 2 4 40 4 65
 362 2 4 28 4 128 vs.wasm.backend/call-fi
-364 2 -9 27 -9 49
-389 2 4 66 4 127
+364 2 4 80 4 89 vs.wasm.backend/lsym
+389 2 -6 15 -6 24
 391 2 4 109 4 119 vs.wasm.backend/cx-mb
-404 2 4 98 4 125
+404 2 -6 11 -4 15
 413 2 4 92 4 126 vs.wasm.backend/lsym
-440 2 4 66 4 127
+440 2 -6 15 -6 24
 447 2 4 28 4 128 vs.wasm.backend/call-fi
-469 2 -6 11 -4 15
+469 2 -5 27 -5 128 vs.wasm.backend/d-sc-close-neutral-all
 476 0 0 0 0 0

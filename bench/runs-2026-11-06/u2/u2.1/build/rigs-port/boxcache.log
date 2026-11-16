@@ -1,0 +1,11 @@
+INFO unit reclaimed +0; small box 3465328, big box 4728096, true box 4728000
+PASS b1 the small INT32 box the cache answers is an intact 3007  [3465328 (was 3465328)]
+PASS b2 the $bdm box the cache answers is an intact 123457  [4856064 (was 4728096)]
+PASS b3 the BOOL box the cache answers is an intact true  [4728000 (was 4728000)]
+PASS b4 the cache answers no block the allocator handed out in the churn  [reused []]
+INFO K7: live class-3 blocks before 12196, after 143268, grew 131072 for 131072 boxes minted (memo allowance 65536)
+FAIL b5 the run's live 32-B blocks grew by no more than the memo's entries  [grew 131072 of 131072 minted: 32.00 B per element]
+PASS b6 the box the memo answers for the last value minted is an intact INT32 box  [15683648 (minted 15683648)]
+INFO K7 control: scope depth 1; live class-3 before 143268, after the toss 143268, grew 0 for 131072 boxes
+PASS b7 control: the same mints inside one tally scope leave no growth after its toss  [grew 0]
+BOXCACHE-UNIT: 6/7 PASS

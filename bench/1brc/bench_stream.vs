@@ -51,9 +51,7 @@
 (def chunk-size (quot (+ fsize (dec nworkers)) nworkers))
 
 ;; the rows of [start, end) of the data at b, scanned into the table at w; answers the row count, the names top kept in
-;; the window's header. NO PARAMETER MAY BE 0: the rung's edge guard reads a 0 parameter as nil (program_runtime.vs $i32p
-;; — "0 (nil) no"), the call takes the BOXED body, and that body allocates per row until the 2 GiB ceiling (MEASURED,
-;; bench_mmap: worker trapped in alloc after ~1.2 M rows) — so the caller passes b - 8 and start 8. Every byte offset is relative to b (the block), so a new station's name is copied into the
+;; the window's header. Every byte offset is relative to b (the block), so a new station's name is copied into the
 ;; names area as its slot is made (the `cpk` state).
 (defn scan-rows [b0 start end w0]
   (loop [lstart start
@@ -69,6 +67,8 @@
          cpk -1
          ntop (bit-or (mmap/i32 (unchecked-add w 131072)) 0)]
     (cond
+      ;; the probe of slot idx; cpk is the key-compare offset here (the cond reads idx first, so cpk is free while
+      ;; idx >= 0): 0 on entry to each slot, + 8 per matching word
       (>= idx 0)
       (if (= (mmap/i32 (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 12)) 0)
         (do
@@ -82,20 +82,32 @@
           (recur lstart p h rows b w -1 temp namelen nl 0 ntop))
         (if (= (bit-and (mmap/i32 (unchecked-add w (bit-shift-left idx 5))) 0xFFFFFFFF) h)
           (if (= (mmap/i32 (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 16)) namelen)
-            (do
-              (if (< temp (mmap/i32 (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 4)))
-                (mmap/i32! (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 4) temp)
-                nil)
-              (if (> temp (mmap/i32 (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 8)))
-                (mmap/i32! (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 8) temp)
-                nil)
-              (let [c1 (unchecked-add (mmap/i32 (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 12)) 1)
-                    sm (unchecked-add (mmap/i64 (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 24)) temp)]
-                (mmap/i32! (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 12) c1)
-                (mmap/i64! (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 24) sm)
-                (recur (unchecked-inc nl) (unchecked-inc nl) 0 (unchecked-inc rows) b w -1 0 0 0 -1 ntop)))
-            (recur lstart p h rows b w (bit-and (unchecked-inc idx) 4095) temp namelen nl -1 ntop))
-          (recur lstart p h rows b w (bit-and (unchecked-inc idx) 4095) temp namelen nl -1 ntop)))
+            ;; the full key compare: the word at key offset cpk of the row's name against the slot's stored name; the
+            ;; last word (rk <= 8 bytes left) masked by two left shifts of 4·(8-rk) bits each (one shift of 64 would be
+            ;; a shift of 0)
+            (let [d (bit-xor (mmap/i64 (unchecked-add b (unchecked-add lstart cpk)))
+                             (mmap/i64 (unchecked-add (unchecked-add w 131088) (unchecked-add (mmap/i32 (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 20)) cpk))))
+                  rk (unchecked-subtract namelen cpk)]
+              (if (> rk 8)
+                (if (= d 0)
+                  (recur lstart p h rows b w idx temp namelen nl (unchecked-add cpk 8) ntop)
+                  (recur lstart p h rows b w (bit-and (unchecked-inc idx) 4095) temp namelen nl 0 ntop))
+                (if (= (bit-shift-left (bit-shift-left d (bit-shift-left (unchecked-subtract 8 rk) 2)) (bit-shift-left (unchecked-subtract 8 rk) 2)) 0)
+                  (do
+                    (if (< temp (mmap/i32 (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 4)))
+                      (mmap/i32! (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 4) temp)
+                      nil)
+                    (if (> temp (mmap/i32 (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 8)))
+                      (mmap/i32! (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 8) temp)
+                      nil)
+                    (let [c1 (unchecked-add (mmap/i32 (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 12)) 1)
+                          sm (unchecked-add (mmap/i64 (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 24)) temp)]
+                      (mmap/i32! (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 12) c1)
+                      (mmap/i64! (unchecked-add (unchecked-add w (bit-shift-left idx 5)) 24) sm)
+                      (recur (unchecked-inc nl) (unchecked-inc nl) 0 (unchecked-inc rows) b w -1 0 0 0 -1 ntop)))
+                  (recur lstart p h rows b w (bit-and (unchecked-inc idx) 4095) temp namelen nl 0 ntop))))
+            (recur lstart p h rows b w (bit-and (unchecked-inc idx) 4095) temp namelen nl 0 ntop))
+          (recur lstart p h rows b w (bit-and (unchecked-inc idx) 4095) temp namelen nl 0 ntop)))
       (>= cpk 0)
       (if (< cpk namelen)
         (do
@@ -120,7 +132,7 @@
                 sg (bit-shift-right (bit-shift-left (bit-xor tw -1) 59) 63)
                 digits (bit-and (bit-shift-left (bit-and tw (bit-xor (bit-and sg 0xFF) -1)) (unchecked-subtract 28 dsp)) 64425496320)
                 av (bit-and (unsigned-bit-shift-right (unchecked-multiply digits 1678376961) 32) 0x3FF)]
-            (recur lstart p hk rows b w (bit-and hk 4095) (unchecked-subtract (bit-xor av sg) sg) (unchecked-subtract (unchecked-add p pos) lstart) (unchecked-add (unchecked-add p pos) (unchecked-add (unsigned-bit-shift-right dsp 3) 3)) -1 ntop)))))))
+            (recur lstart p hk rows b w (bit-and hk 4095) (unchecked-subtract (bit-xor av sg) sg) (unchecked-subtract (unchecked-add p pos) lstart) (unchecked-add (unchecked-add p pos) (unchecked-add (unsigned-bit-shift-right dsp 3) 3)) 0 ntop)))))))
 
 ;; the offset of the byte after the first newline at or after `at` in the file (a row's start): 256 bytes read at `at`
 ;; into the window's data block (a row is at most ~107 bytes)
@@ -180,6 +192,8 @@
          cpk -1
          ntop (bit-or (mmap/i32 (unchecked-add dst 131072)) 0)]
     (cond
+      ;; the probe of dst's slot idx for src's slot i; cpk is the key-compare offset here, as in scan-rows. A new slot
+      ;; leaves the probe (idx -1) with cpk 0, so the (>= cpk 0) arm copies its name before i moves on
       (>= idx 0)
       (if (= (mmap/i32 (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 12)) 0)
         (do
@@ -190,23 +204,33 @@
           (mmap/i32! (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 16) (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 16)))
           (mmap/i32! (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 20) ntop)
           (mmap/i64! (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 24) (mmap/i64 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 24)))
-          (recur i dst src idx 0 ntop))
+          (recur i dst src -1 0 ntop))
         (if (= (mmap/i32 (unchecked-add dst (bit-shift-left idx 5))) (mmap/i32 (unchecked-add src (bit-shift-left i 5))))
           (if (= (mmap/i32 (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 16)) (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 16)))
-            (do
-              (if (< (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 4)) (mmap/i32 (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 4)))
-                (mmap/i32! (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 4) (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 4)))
-                nil)
-              (if (> (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 8)) (mmap/i32 (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 8)))
-                (mmap/i32! (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 8) (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 8)))
-                nil)
-              (let [c1 (unchecked-add (mmap/i32 (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 12)) (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 12)))
-                    sm (unchecked-add (mmap/i64 (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 24)) (mmap/i64 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 24)))]
-                (mmap/i32! (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 12) c1)
-                (mmap/i64! (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 24) sm)
-                (recur (unchecked-inc i) dst src -1 -1 ntop)))
-            (recur i dst src (bit-and (unchecked-inc idx) 4095) -1 ntop))
-          (recur i dst src (bit-and (unchecked-inc idx) 4095) -1 ntop)))
+            ;; the full key compare, as scan-rows': dst's stored name against src's, word cpk, the last word masked
+            (let [d (bit-xor (mmap/i64 (unchecked-add (unchecked-add dst 131088) (unchecked-add (mmap/i32 (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 20)) cpk)))
+                             (mmap/i64 (unchecked-add (unchecked-add src 131088) (unchecked-add (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 20)) cpk))))
+                  rk (unchecked-subtract (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 16)) cpk)]
+              (if (> rk 8)
+                (if (= d 0)
+                  (recur i dst src idx (unchecked-add cpk 8) ntop)
+                  (recur i dst src (bit-and (unchecked-inc idx) 4095) 0 ntop))
+                (if (= (bit-shift-left (bit-shift-left d (bit-shift-left (unchecked-subtract 8 rk) 2)) (bit-shift-left (unchecked-subtract 8 rk) 2)) 0)
+                  (do
+                    (if (< (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 4)) (mmap/i32 (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 4)))
+                      (mmap/i32! (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 4) (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 4)))
+                      nil)
+                    (if (> (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 8)) (mmap/i32 (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 8)))
+                      (mmap/i32! (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 8) (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 8)))
+                      nil)
+                    (let [c1 (unchecked-add (mmap/i32 (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 12)) (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 12)))
+                          sm (unchecked-add (mmap/i64 (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 24)) (mmap/i64 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 24)))]
+                      (mmap/i32! (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 12) c1)
+                      (mmap/i64! (unchecked-add (unchecked-add dst (bit-shift-left idx 5)) 24) sm)
+                      (recur (unchecked-inc i) dst src -1 -1 ntop)))
+                  (recur i dst src (bit-and (unchecked-inc idx) 4095) 0 ntop))))
+            (recur i dst src (bit-and (unchecked-inc idx) 4095) 0 ntop))
+          (recur i dst src (bit-and (unchecked-inc idx) 4095) 0 ntop)))
       (>= cpk 0)
       (if (< cpk (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 16)))
         (do
@@ -219,7 +243,7 @@
       :else
       (if (= (mmap/i32 (unchecked-add (unchecked-add src (bit-shift-left i 5)) 12)) 0)
         (recur (unchecked-inc i) dst src -1 -1 ntop)
-        (recur i dst src (bit-and (mmap/i32 (unchecked-add src (bit-shift-left i 5))) 4095) -1 ntop)))))
+        (recur i dst src (bit-and (mmap/i32 (unchecked-add src (bit-shift-left i 5))) 4095) 0 ntop)))))
 
 (defn fmt-tenths [v]
   (let [neg (neg? v)
@@ -277,9 +301,11 @@
         (recur (rest rs)))))
 (def t-merge (System/nanoTime))
 
-(def entries (sort (window->strings dst)))
-(println (str "{" (clojure.string/join ", " entries) "}"))
-(println (str "stations=" (count entries)))
+(defn print-out [w]
+  (let [entries (sort (window->strings w))]
+    (println (str "{" (clojure.string/join ", " entries) "}"))
+    (println (str "stations=" (count entries)))))
+(print-out dst)
 (when phases
   (loop [rs results i 0]
     (if (empty? rs)

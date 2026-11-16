@@ -393,6 +393,13 @@
 #                             (runtime_abi.vs wuni-module-for-bytes) instead of the IR -> DSL backend — the A/B;
 #                             forwarded to the artifact with wasmtime's --env (an artifact before the flip ignores it);
 #                             `why`: the backend frames as by default and prints `UNI-GAP <why>` at each of its gaps
+#   VS_F1, VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r, VS_RUNG,
+#   VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD
+#                             THE COMPILER'S SWITCHES (VS_F5_SPLICE=1 turns ON O6.2's F5-site splice, macros.vs
+#                             f5-splice-on?, off by default until its admission is sound) (c-speed Unit 1; the second line is U2.2 §1e): `0` turns off F1's fused loop (analyzer.vs f1-on?)
+#                             or that F3 rung rule (jit_wasm.vs w5-f3-read-mask); VS_RUNG=why prints RUNG-OFF / SCOPE-OPEN
+#                             lines on stderr at compile. Read inside the guest with System/getenv, so each one that is set
+#                             is forwarded with wasmtime's --env (guest_env_args), and the compile cache is keyed on them
 #   TMPDIR                    scratch: `-e`'s source, compile, run and test copies, preludes, windows, symbol tables
 #                             (default /tmp)
 #   VS_JAVA_SRC               THE JAVA PRELUDE's class tree (default <vsroot>/src; the self-test's fixture)
@@ -502,6 +509,23 @@ mod_args() {
 }
 
 die() { echo "vs: $1" >&2; exit "${2:-2}"; }
+# ── PORTABLE realpath ────────────────────────────────────────────────────────
+# GNU realpath's -m and --relative-to are not BSD/macOS flags (macOS answers
+# `realpath: illegal option -- m`). rpath_abs mirrors `realpath -m <p>` — an
+# absolute, canonical path, no component required to exist — and rpath_rel
+# mirrors `realpath -m --relative-to=<dir> <p>`; each uses realpath where it
+# takes the flags and python3's os.path (realpath / relpath: the same
+# canonicalisation — symlinks resolved, a missing tail lexical) where it does
+# not. Detected once, here.
+_rp_gnu=0
+if realpath -m / >/dev/null 2>&1 && realpath -m --relative-to=/ / >/dev/null 2>&1; then _rp_gnu=1; fi
+rpath_abs() {   # <path> -> `realpath -m <path>`
+  if [ "$_rp_gnu" = 1 ]; then realpath -m "$1"; else python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$1"; fi
+}
+rpath_rel() {   # <from-dir> <path> -> `realpath -m --relative-to=<from-dir> <path>`
+  if [ "$_rp_gnu" = 1 ]; then realpath -m --relative-to="$1" "$2"; else python3 -c 'import os,sys; print(os.path.relpath(os.path.realpath(sys.argv[2]), os.path.realpath(sys.argv[1])))' "$1" "$2"; fi
+}
+
 
 # inline_flags <mode> — THE INLINER's wasmtime words for a program run in <mode> (header: the table), one a line;
 # nothing when the row is off. VS_INLINING 1 / 0 turns every row on / off; any other value is refused here, at the
@@ -668,7 +692,15 @@ program_defs() {
            if (!match(rest, /^[^ \t\n()\[\]{}"^\047]+/)) return
            nm = substr(rest, RSTART, RLENGTH)
            if (h == "ns" || h == "in-ns") { ns = nm; return }
-           if (h == "def" || h == "defonce" || h == "defmulti") printf "\"%s/%s\" \"value\" ", ns, nm
+           # a def whose init is a fn literal, (def x (fn ...)), is a fn definition to the compiler (its value is the
+           # link s, by name, like a defn s; no registry row): listed as one, so the REPL reads it there. MEASURED
+           # before (vs-cohost, 2026-11-07): cohost.shim s (def PersistentHashMap-create (fn [kvs] ...)) read as a value
+           # def answered nil at the REPL: nil cannot be called as a function
+           if (h == "def" || h == "defonce" || h == "defmulti") {
+             rest = substr(rest, RSTART + RLENGTH); sub(/^[ \t\n]+/, "", rest)
+             if (h == "def" && rest ~ /^\(fn[ \t\n*\[]/) printf "\"%s/%s\" \"fn\" ", ns, nm
+             else printf "\"%s/%s\" \"value\" ", ns, nm
+           }
            else if (h == "defn" || h == "defn-") printf "\"%s/%s\" \"fn\" ", ns, nm
          }
          { line=$0; n=split(line,c,""); o=""
@@ -968,7 +1000,7 @@ git_fetch_root() {   # <repo> <pin> -> the source root of the fetched tree, on s
   local repo="$1" pin="$2" home name dir tmp rc
   home="${VS_HOME:-${HOME:-/tmp}/.valuescript}/gitlibs"
   case "$repo" in
-    ./*|../*|.|..) repo="$(realpath -m "${VS_SOURCE_DIR:-$PWD}/$repo")" ;;
+    ./*|../*|.|..) repo="$(rpath_abs "${VS_SOURCE_DIR:-$PWD}/$repo")" ;;
   esac
   name="$(basename "${repo%/}")"; name="${name%.git}"; name="$(printf '%s' "$name" | tr -c 'A-Za-z0-9._-' '_')"
   # the cache key is the repository and the pin: two repositories of one name never share a directory
@@ -1290,7 +1322,11 @@ java_roots() {
   [ -n "$findings" ] || return 0
   java_tables
   local want
-  want="$(printf '%s\n' "$findings" | LC_ALL=C awk -v jl="$JAVA_LANG" -v served="$HOST_SERVED" -v arms="$JAVA_ARMS" -v bare="$BARE_CLASSES" '
+   # VS_JAVA_QUOTED=0: a class named only inside a string or a quoted form (a Q finding) composes nothing — a program
+   # whose quoted class names are its own tokens (cohost's shim: 933 Q findings, every clojure.lang / java interface as
+   # a symbol in its class tables) otherwise composes ~50 java.* namespaces it never calls (MEASURED 2026-11-07: 848
+   # closures of the prelude's 3802, past the builder's per-compile closure table, boot.vs `die 122`)
+  want="$(printf '%s\n' "$findings" | LC_ALL=C awk -v jl="$JAVA_LANG" -v served="$HOST_SERVED" -v arms="$JAVA_ARMS" -v bare="$BARE_CLASSES" -v quoted="${VS_JAVA_QUOTED:-1}" '
     BEGIN { n = split(jl, a, /[ \t\n]+/)
             for (i = 1; i <= n; i++) if (a[i] != "") { k = index(a[i], "=")
               if (k) lang[substr(a[i], 1, k - 1)] = substr(a[i], k + 1); else lang[a[i]] = "java.lang." a[i] }
@@ -1306,7 +1342,7 @@ java_roots() {
     $1 == "B" { blk[$2] = 1; next }
     $1 == "P" { inst[++ni] = $2; next }
     $1 == "F" || $1 == "I" { interop = 1; cls($2); next }
-    $1 == "Q" { cls($2); next }
+    $1 == "Q" { if (quoted != "0") cls($2); next }
     $1 == "S" { if (($2 "/" $3) in arm) next
                 if ($2 in lang) { interop = 1; cls(lang[$2]) }
                 else if ($2 in barecls) { interop = 1; cls(barecls[$2]) }
@@ -1578,6 +1614,15 @@ foreign_dirs() {
 }
 
 
+# guest_env_args — the --env pairs of the switches the guest reads with System/getenv (ENVIRONMENT), one word a line,
+# each only when set: VS_UNI_FRAME, then THE COMPILER'S SWITCHES in GUEST_SWITCHES' order
+GUEST_SWITCHES=(VS_F1 VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_RUNG VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD)
+guest_env_args() {
+  local n
+  [ -n "${VS_UNI_FRAME:-}" ] && printf '%s\n' --env "VS_UNI_FRAME=$VS_UNI_FRAME"
+  for n in "${GUEST_SWITCHES[@]}"; do [ -n "${!n:-}" ] && printf '%s\n' --env "$n=${!n}"; done
+  return 0
+}
 # compose_argv <mode> <abs-file> — the invocation, one word a line. `compile` LINKS: the artifact's own
 # directory is the second preopen and `link <its basename>` names the running artifact's bytes (the link's
 # template); a source with a prelude (COMPILE CONTRACT above) preopens the prelude's directory as well and reads it
@@ -1728,7 +1773,7 @@ compose_argv() {
     fi
     while IFS= read -r l; do extra+=("$l"); done < <(foreign_dirs)
   fi
-  local envs=(); [ -n "${VS_UNI_FRAME:-}" ] && envs=(--env "VS_UNI_FRAME=$VS_UNI_FRAME")   # the UNI frame's path (ENVIRONMENT)
+  local envs=(); while IFS= read -r l; do envs+=("$l"); done < <(guest_env_args)   # the guest's switches (ENVIRONMENT)
   local mod=(); while IFS= read -r l; do mod+=("$l"); done < <(mod_args "$ARTIFACT")   # THE IMAGE
   local host=("$WASMTIME" run)
   if [ "${VS_CLI_HOST:-}" = embed ]; then   # THE C EMBEDDER (below): the same words, the builder under vs-embed --cli
@@ -1828,6 +1873,88 @@ window_argv() {
     esac
   done
 }
+# ── THE RECEIPTS, RENDERED (a display layer over the guest's rows) ──────────
+# The guest's compile/link receipts are a raw row protocol (boot.vs print_v /
+# print_x4 / lk_unres_row, all on stderr): `V <form> <bytes> <pages>` a form,
+# one-letter aggregates (U S E Z I B L, and N P R Y D), `unresolved callee
+# <leaf>, called in <caller>` a site. The rows are MACHINE-READ — this leg
+# awk's the U row out of link.err and the V rows' $3/$4, the test harness
+# greps `^(L 0 |X |V [0-9]+ 0 )` and counts `^unresolved callee ` — so the raw
+# stream is never altered where it is captured or parsed. stats_render
+# re-renders it ONLY at print time, and only for a human at a terminal
+# ([ -t 2 ]) or under VS_STATS_PRETTY=1: a receipt block collapses into a
+# compact table (the V rows to one summary line, gapped forms named), the
+# unresolved callees become a list, and every other line passes through in
+# order. VS_STATS_RAW=1 forces the raw stream anywhere; piped or captured
+# output is never a terminal, so the harness and the drivers keep the raw
+# rows byte-identical.
+stats_pretty_on() {
+  [ "${VS_STATS_RAW:-0}" = 1 ] && return 1
+  [ "${VS_STATS_PRETTY:-0}" = 1 ] && return 0
+  [ -t 2 ]
+}
+stats_render() {   # [label] — stdin -> stdout (callers redirect to stderr)
+  stats_pretty_on || { cat; return 0; }
+  awk -v label="${1:-receipts}" '
+    function gloss(l) {
+      if (l == "U") return "names the template does not carry"
+      if (l == "L") return "bytes written · functions linked · legs unarmed · data segments"
+      if (l == "E") return "elide: arms · bytes saved"
+      if (l == "Z") return "live: stubs · stub bytes · live fns · total fns"
+      if (l == "I") return "init trim"
+      if (l == "B") return "program data: kept · leaves · runs · bytes trimmed"
+      if (l == "S") return "pairlink"
+      if (l == "N") return "typeid counts"
+      if (l == "P") return "pair receipt"
+      if (l == "R") return "pairlink: re-pointed · kept-old · new names · dropped"
+      if (l == "Y") return "successor table: rows · aliases · image bytes · new rows"
+      if (l == "D") return "dropped"
+      return ""
+    }
+    function flush(   i, j, fmt, g, x) {
+      if (!open) return
+      print "  ── " label " ──"
+      if (vcount) printf "  V   %d forms · %d module bytes · peak %d pages\n", vcount, vbytes, vpeak
+      for (i = 1; i <= ngaps; i++) print "      " gaps[i]
+      for (i = 1; i <= nrows; i++) {
+        printf "  %s  ", rl[i]
+        for (j = 1; j <= 4; j++) { fmt = "%" w[j] "s"; printf fmt, rf[i, j]; if (j < 4) printf " " }
+        g = gloss(rl[i]); if (g != "") printf "  — %s", g
+        if (rx[i] != "") printf "  %s", rx[i]
+        print ""
+      }
+      if (nunres) {
+        print "  unresolved callees (" nunres "):"
+        for (i = 1; i <= nunres; i++) print "    - " unres[i]
+      }
+      open = 0; vcount = 0; vbytes = 0; vpeak = 0; ngaps = 0; nrows = 0; nunres = 0
+      w[1] = w[2] = w[3] = w[4] = 0
+    }
+    /^V [0-9]+ [0-9]+ [0-9]+/ {
+      open = 1; vcount++; vbytes += $3; if ($4 > vpeak) vpeak = $4
+      if ($3 == 0) {
+        g = "gap: form " $2 " — 0 bytes"
+        if (NF > 4) { g = g " — " $5; for (i = 6; i <= NF; i++) g = g " " $i }
+        gaps[++ngaps] = g
+      }
+      next
+    }
+    /^G / { open = 1; gaps[++ngaps] = $0; next }
+    /^unresolved callee / { open = 1; unres[++nunres] = substr($0, 19); next }
+    /^[USEZIBL] [0-9]/ || /^[NPRYD] [0-9]/ {
+      open = 1; nrows++; rl[nrows] = $1
+      for (j = 1; j <= 4; j++) {
+        v = (j + 1 <= NF) ? $(j + 1) : ""
+        rf[nrows, j] = v; if (length(v) > w[j]) w[j] = length(v)
+      }
+      x = ""; for (j = 6; j <= NF; j++) x = x (j > 6 ? " " : "") $j
+      rx[nrows] = x
+      next
+    }
+    { flush(); print; next }
+    END { flush() }
+  '
+}
 # link_stream <dir> <stem> — <dir>/<stem>.rec (run i's modules in <dir>/r<i>/) linked into <dir>/<stem>.wasm and .names:
 # over the core when core_usable, and over the builder otherwise or when the core's link leaves names unserved (`U <n>`,
 # THE MINIMAL CORE above); the link's receipts on stderr, then `LINK-TEMPLATE <file>`. <dir>/link.err is the last link's.
@@ -1843,12 +1970,11 @@ window_argv() {
 unres_policy() {
   local err="$1" rc="$2" wasm="$3" names="$4"
   if [ "$rc" = 0 ] && [ "${VS_UNRESOLVED:-warn}" = strict ] && grep -q '^unresolved callee ' "$err"; then
-    grep -v '^unresolved callee ' "$err" >&2
-    sed -n 's/^unresolved callee \(.*\), called in \(.*\)$/X 5 0 0 \1: cannot link: unresolved callee, called in \2/p' "$err" >&2
+    { grep -v '^unresolved callee ' "$err"; sed -n 's/^unresolved callee \(.*\), called in \(.*\)$/X 5 0 0 \1: cannot link: unresolved callee, called in \2/p' "$err"; } | stats_render "link · $(basename "$3")" >&2
     rm -f "$wasm" "$names"
     return 75
   fi
-  cat "$err" >&2
+  stats_render "link · $(basename "$3")" < "$err" >&2
   return "$rc"
 }
 # link_err_policy <dir> <stem> <rc> — unres_policy over <dir>/link.err and <dir>/<stem>.wasm / .names (link_stream's)
@@ -1905,7 +2031,7 @@ link_stream() {
       [ "$rc" = 0 ] && echo "LINK-TEMPLATE $(basename "$tmpl")${mods:+ (the $mods module the core leaves out: $need)}" >&2
       return "$rc"
     fi
-    grep '^U ' "$lk/link.err" >&2                                    # the core's verdict, then the builder's link
+    grep '^U ' "$lk/link.err" | stats_render "core link" >&2                                    # the core's verdict, then the builder's link
     rm -f "$lk/$stem.wasm" "$lk/$stem.names"
     why=" (the core does not carry $u name(s) this program names: U $u)"
   elif [ -n "$mods" ]; then
@@ -2071,7 +2197,7 @@ compile_windowed() {
     for wc in "${wins[@]}"; do
       s="${wc%%:*}"
       if grep -q '^X ' "$lk/s$s/err.txt" 2>/dev/null; then
-        cat "$lk/s$s/out.txt"; grep -E '^(V|X) ' "$lk/s$s/err.txt" >&2; return "$(cat "$lk/s$s/rc.txt")"
+        cat "$lk/s$s/out.txt"; grep -E '^(V|X) ' "$lk/s$s/err.txt" | stats_render "compile · $stem" >&2; return "$(cat "$lk/s$s/rc.txt")"
       fi
     done
     # a window that died (a trap, the slab's end: no stream) runs again as two halves, down to one form
@@ -2083,8 +2209,8 @@ compile_windowed() {
       if [ "$single" = 1 ] || [ $(( e - s )) -le 1 ]; then   # one form the slab cannot hold: the in-process compile's own failure
         rc="$(cat "$lk/s$s/rc.txt" 2>/dev/null)"
         [ "$single" = 1 ] && cat "$lk/s$s/out.txt"
-        for x in "${wins[@]}"; do [ "${x%%:*}" -lt "$s" ] && grep -h '^V ' "$lk/s${x%%:*}/err.txt" >&2; done
-        grep -vE '^(W|P|N) ' "$lk/s$s/err.txt" >&2
+        for x in "${wins[@]}"; do [ "${x%%:*}" -lt "$s" ] && grep -h '^V ' "$lk/s${x%%:*}/err.txt" | stats_render "compile · $stem" >&2; done
+        grep -vE '^(W|P|N) ' "$lk/s$s/err.txt" | stats_render "compile · $stem" >&2
         return "${rc:-1}"
       fi
       m=$(( s + (e - s) / 2 ))
@@ -2095,18 +2221,22 @@ compile_windowed() {
   # the receipts, in form order: read · analyze · ir (the same in every window), emit = the windows' sum
   local outs=() errs=()
   for wc in "${wins[@]}"; do outs+=("$lk/s${wc%%:*}/out.txt"); errs+=("$lk/s${wc%%:*}/err.txt"); done
-  sed -n '1,3p' "${outs[0]}"
+  # a window's stdout is its four receipts and, under VS_RUNG=why, the why lines its emit stage prints between receipt 1
+  # and receipt 2 (jit_wasm.vs w5-why-line): the receipts are read from the numeric lines only, and the why lines go to
+  # stderr whole (c-speed U2.1 review, k8: positional reads took the why lines for receipts and dropped all after the second)
+  grep -hE '^(RUNG-OFF|SCOPE-OPEN|UNI-GAP) ' "${outs[@]}" >&2
+  grep -E '^[0-9]+$' "${outs[0]}" | sed -n '1,3p'
   grep -h '^V ' "${errs[@]}" > "$lk/v.txt"
   # a gapped form links nothing, exactly as in-process: the V rows through the first gap, `L 0 1 0 0`, rc 77
   local gap; gap="$(awk '$3 == 0 { print NR; exit }' "$lk/v.txt")"
   if [ -n "$gap" ]; then
     awk -v g="$gap" 'NR <= g { s += $3 } END { print s + 0 }' "$lk/v.txt"
-    head -n "$gap" "$lk/v.txt" >&2; echo "L 0 1 0 0" >&2
+    { head -n "$gap" "$lk/v.txt"; echo "L 0 1 0 0"; } | stats_render "compile · $stem" >&2
     return 77
   fi
-  awk 'FNR == 4 { s += $1 } END { print s + 0 }' "${outs[@]}"
-  cat "$lk/v.txt" >&2
-  [ "$single" = 1 ] || echo "WINDOWED ${#wins[@]} forms=$(head -1 "${outs[0]}") bytes=$total peak=$(awk '$4 > p { p = $4 } END { print p + 0 }' "$lk/v.txt")" >&2
+  awk '/^[0-9]+$/ { n[FILENAME]++; if (n[FILENAME] == 4) s += $1 } END { print s + 0 }' "${outs[@]}"
+  stats_render "compile · $stem" < "$lk/v.txt" >&2
+  [ "$single" = 1 ] || echo "WINDOWED ${#wins[@]} forms=$(grep -m1 -E '^[0-9]+$' "${outs[0]}") bytes=$total peak=$(awk '$4 > p { p = $4 } END { print p + 0 }' "$lk/v.txt")" >&2
   # the link: each window's directory becomes r<i>/ (run i of the stream reads its modules there)
   : > "$lk/$stem.rec"; i=0
   for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; cat "$lk/r$i/p.rec" >> "$lk/$stem.rec"; i=$((i + 1)); done
@@ -2224,11 +2354,38 @@ compile_session() {
   n=$(printf '%s' "$stem.vs" | wc -c)
   { [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
     printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
-    | "$e" --cwasm "$(cli_embed_cwasm)" --dir "$ses::/" "$ARTIFACT" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
-  if [ "$rc" != 0 ] || grep -qE '^(E|X) ' "$rows" || [ ! -f "$ses/p.rec" ]; then
-    grep -E '^(V|E|X|D) ' "$rows" >&2; grep -v '^W ' "$lk/err" >&2; rm -rf "$lk"; return 1
+    | "$e" --exec-load abi --cwasm "$(cli_embed_cwasm)" --dir "$ses::/" "$ARTIFACT" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
+  # THE STREAM IS p.rec, THE WHOLE TABLE — pair_dump's, written by the `dump` request (its `D 3 …` row on stdout). A
+  # `d<id>.rec` beside it is ONE request's delta (ses_wrec: the records a request asks the host to install) and is never
+  # this compile's stream: linked, it gave the 2026-11-08 inert REPL artifact (vs-cohost bank 10: 36 defs, no form, exit 0,
+  # no output). Why it was there at all: without `--exec-load abi` the embedder answers a request's delta frame with a
+  # child pairlink + an install into the compiler's own store, and the REPL prelude's 36 pending defs aborted that install
+  # (rc 134) before the file's request ran — the old check then read the child's stderr `D` row as "dump complete" and
+  # fell back to d5.rec. MEASURED 2026-11-08 (coordinator, probe-repl-mini.sh): with the ABI loader the session completes
+  # every request (D 5 / D 1 / D 2 / D 3), the embedder exits 0, p.rec carries 4,174 records, the artifact runs.
+  local rec="$ses/p.rec"
+  # the S / D / X rows of the session's own stages are on stderr (the embedder's), the forms' rows on stdout
+  # Completion = the dump request's own D row (stdout, `D 3 …`) and p.rec present, with NO E row of any stage on either
+  # stream and no X of stages 0-3 (the `quit` after a whole dump traps in the teardown, rc 134 with a bare `X 4`: the dump
+  # is whole). NO STAGE-5 TOLERANCE: an E row of stage 5 is a def whose publication failed under the ABI load — its record
+  # is in the dump, but the def never interned its Var, so a macro so published is never callable and a fn so published is
+  # reached by no caller. The tolerance that let a compile with stage-5 rows complete (bank 11) MASKED the u.d<n>
+  # name-first misbinding across the REPL prelude's 106 defs (STATUS-CLOJURE-RUNTIME.md entry 4, 2026-11-09): every E row
+  # fails the compile, each quoted on stderr.
+  if grep -qE '^D 3 ' "$rows" && [ -f "$rec" ] && ! grep -qhE '^(E |X [0-3] )' "$rows" "$lk/err"; then rc=0; fi
+  if [ "$rc" != 0 ] || grep -qhE '^E ' "$rows" "$lk/err" || [ ! -f "$rec" ]; then
+    grep -hE '^E ' "$rows" "$lk/err" | sed 's/^/vs: compile: session: E row fails the compile: /' >&2
+    grep -E '^(V|E|X|D) ' "$rows" | stats_render "compile · session" >&2; grep -v '^W ' "$lk/err" | stats_render "compile · session" >&2; rm -rf "$lk"; return 1
   fi
-  cp "$ses/p.rec" "$lk/$stem.rec" || { rm -rf "$lk"; return 1; }
+  cp "$rec" "$lk/$stem.rec" || { rm -rf "$lk"; return 1; }
+  # the session's dump is a DELTA stream (boot.vs $lk_delta): each record's module is m<base+k>.wasm, the base
+  # carried by its tag-5 rows, while link_stream's program link reads the run's modules positionally
+  # (r0/m<rk>.wasm) and ignores the bases — untranslated, pairlink's size check dies 97 on the first record
+  # (MEASURED 2026-11-08, cohost-vs probes 4-6: the preserved dump decodes byte-exact under the delta rule,
+  # every record mismatched under the program rule; with the renumber, the link over the core template
+  # succeeds). Renumber the session dir's modules into program positions before the link; the stream
+  # itself is untouched (its tag 3/5/6/7 rows are read and ignored by the program reader).
+  python3 "$VSROOT/scripts/vs-session-renumber" "$lk/$stem.rec" "$ses" || { rm -rf "$lk"; return 1; }
   VS_SOURCEMAP=0 link_stream "$lk" "$stem"; rc=$?
   [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && mv -f "$lk/$stem.wasm" "$(dirname "$src")/$stem.wasm"
   rm -rf "$lk"; return "$rc"
@@ -2418,7 +2575,7 @@ run_program() {
   # the compile never reads the program's stdin
   compile_here "$src" < /dev/null > "$RUN_TMP/compile.out" 2> "$RUN_TMP/compile.err"; rc=$?
   if [ "$rc" != 0 ] || [ ! -f "$RUN_TMP/$stem.wasm" ]; then
-    cat "$RUN_TMP/compile.err" >&2
+    stats_render "compile" < "$RUN_TMP/compile.err" >&2
     [ "$rc" = 0 ] && die "run: the compile completed (rc 0) but wrote no $stem.wasm — the compile contract (scripts/vs-wasm-leg --help) is unmet by this artifact" 65
     exit "$rc"
   fi
@@ -2441,8 +2598,8 @@ trap_frames() {
   grep -q 'wasm backtrace' "$err" 2>/dev/null || return 0
   grep -aq 'sourceMappingURL' "$m" 2>/dev/null || return 0
   tool="$(vs_tool detranspile 2>/dev/null)" || return 0
-  args=("$(realpath -m "$m")" --trace "$(realpath -m "$err")")
-  [ -n "$names" ] && [ -f "$names" ] && args+=(--names "$(realpath -m "$names")")
+  args=("$(rpath_abs "$m")" --trace "$(rpath_abs "$err")")
+  [ -n "$names" ] && [ -f "$names" ] && args+=(--names "$(rpath_abs "$names")")
   out="$("$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /::/ \
           "$tool" "${args[@]}" 2>/dev/null)" || return 0
   [ -n "$out" ] && { echo "vs: the trap's frames in the source:"; printf '%s\n' "$out" | sed 's/^/  /'; } >&2
@@ -2527,6 +2684,9 @@ compile_cache_key() {
       "$smap" "$debug" "$validate" "${VS_REPL:-}" "${VS_LINK_CORE:-1}" "${VS_SOURCEMAP:-1}" \
       "${VS_UNI_FRAME:-}" "${VS_COMPILE_WINDOW_BYTES:-}" "${VS_COMPILE_WINDOW_SLICE:-}" "${VS_COMPILE_JOBS:-}" \
       "${VS_UNRESOLVED:-warn}"
+    # THE COMPILER'S SWITCHES change the emitted module (F1's fused loop, each F3 rung rule) or its stderr (VS_RUNG=why):
+    # an entry compiled under one setting must never answer a compile under another
+    local n; printf 'switches'; for n in "${GUEST_SWITCHES[@]}"; do printf ' %s=%s' "$n" "${!n:-}"; done; printf '\n'
     # unres is in the key because a cache serve runs no link and so applies no unresolved-callee policy: an
     # entry compiled under the default policy must never answer a VS_UNRESOLVED=strict compile (measured: the
     # silent-link suite's (m2) — VS_LINK_CORE=0 strict served (m)'s default entry, rc 0 with a module, where a
@@ -2597,7 +2757,7 @@ cli_compile() {   # <file.vs> [-o <out.wasm>] [--aot] [--sourcemap] [--debug] [-
   dest="${out:-$dir/$stem.wasm}"; names="${dest%.wasm}.names"
   for w in "$dest" "$names"; do [ "$w" -ef "$FILE" ] && die "compile: the output $w is the source $FILE" 2; done
   local smsrc ckey=""
-  smsrc="$(realpath -m --relative-to="$(dirname "$(realpath -m "$dest")")" "$dir/$base" 2>/dev/null)"
+  smsrc="$(rpath_rel "$(dirname "$(rpath_abs "$dest")")" "$dir/$base" 2>/dev/null)"
   # VS_SOURCE_DIR is set BEFORE the cache key is computed, not after: the key's lib_chain walks the roots
   # (lib_roots reads VS_SOURCE_DIR), and a key computed without it hashes NONE of the program's own-directory
   # libraries — two programs with the same text but different libraries beside them then share an entry, and
@@ -2686,10 +2846,10 @@ cli_detranspile() {
   [ ${#rest[@]} -eq 1 ] || die "detranspile: one module (\`vs detranspile <module.wasm> [-o <out>] [--map | --mappings | --dsl]\`)" 2
   [ -f "${rest[0]}" ] || die "no such module: ${rest[0]}" 2
   check_env
-  at="$(realpath -m "${rest[0]}")"
+  at="$(rpath_abs "${rest[0]}")"
   if [ "$mode" != --dsl ]; then
     tool="$(vs_tool detranspile)" || exit 1
-    local args=("$at") o rc; [ -n "$out" ] && args+=(-o "$(realpath -m "$out")"); [ -n "$mode" ] && args+=("$mode")
+    local args=("$at") o rc; [ -n "$out" ] && args+=(-o "$(rpath_abs "$out")"); [ -n "$mode" ] && args+=("$mode")
     if [ -n "$mode" ]; then
       exec "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /::/ \
         "$tool" "${args[@]}"
@@ -2775,8 +2935,8 @@ cli_dwarf() {
   [ -f "${rest[0]}" ] || die "no such module: ${rest[0]}" 2
   check_env
   tool="$(vs_tool dwarf)" || exit 1
-  args=("$(realpath -m "${rest[0]}")")
-  [ -n "$out" ] && args+=(-o "$(realpath -m "$out")")
+  args=("$(rpath_abs "${rest[0]}")")
+  [ -n "$out" ] && args+=(-o "$(rpath_abs "$out")")
   [ -n "$cdir" ] && args+=(--comp-dir "$cdir")
   exec "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /::/ \
     "$tool" "${args[@]}"
@@ -3573,7 +3733,7 @@ self_test() {
 
   # 1. the composed argv is THE INVOCATION (header), exactly
   got="$(VS_IMAGE=0 compose_argv run "$t/p.vs" | tr '\n' ' ')"   # THE IMAGE off: the documented .wasm argv
-  want="$WASMTIME run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 ${VS_UNI_FRAME:+--env VS_UNI_FRAME=$VS_UNI_FRAME }--dir $t::/ $ARTIFACT run p.vs "
+  want="$WASMTIME run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 $(guest_env_args | tr '\n' ' ')--dir $t::/ $ARTIFACT run p.vs "
   [ "$got" = "$want" ] && ok "argv is the documented invocation" \
     || no "argv drift: got [$got] want [$want]"
 
@@ -4055,6 +4215,20 @@ self_test() {
   [ "$got" = "3 " ] && [ "$out" = ":static " ] \
     && ok "^{:vs/repl true} compiles with the REPL -> [$got]; --no-repl removes it -> [$out]" \
     || no "ns metadata / --no-repl: with=[$got] without=[$out]"
+
+  # 17. THE U2.2 SWITCHES (§1e SW; PLAN §8.3 TOOL-4): a set switch reaches the composed compile argv as
+  #     --env NAME=value and changes the compile cache key. Case 1 cannot catch a missing GUEST_SWITCHES
+  #     member (it builds its expectation from guest_env_args itself, so it stays green either way) — this
+  #     case names VS_F5 literally, so dropping it from the array fails here, not silently in a probe pair.
+  got="$(VS_F5=1 "$0" --print-argv compile "$t/p.vs" | tr '\n' ' ')"
+  case "$got" in *"--env VS_F5=1 "*) ok "VS_F5=1 set: --print-argv compile shows --env VS_F5=1" ;;
+    *) no "VS_F5=1 set: --print-argv compile lacks --env VS_F5=1: [$got]" ;; esac
+  local kset kunset
+  kset="$( (FILE="$t/p.vs" smap=0 debug=0 validate=1 smsrc= VS_F5=1 compile_cache_key) 2>/dev/null)"
+  kunset="$( (FILE="$t/p.vs" smap=0 debug=0 validate=1 smsrc=; unset VS_F5; compile_cache_key) 2>/dev/null)"
+  [ -n "$kset" ] && [ -n "$kunset" ] && [ "$kset" != "$kunset" ] \
+    && ok "compile cache key changes with VS_F5 set ($kunset -> $kset)" \
+    || no "compile cache key: unset=[$kunset] VS_F5=1=[$kset]"
 
   echo "VS-WASM-LEG SELF-TEST: $([ $fails = 0 ] && echo PASS || echo "FAIL ($fails)")"
   return $fails

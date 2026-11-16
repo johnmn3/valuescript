@@ -3,6 +3,8 @@
 =
 >=
 js/kr.runtime_cas_BANG
+not
+vs.core/-atom-or-volatile?
 vs.core/prog-h-state-cap-exhausted
 vs.core/prog-h-state-pinned-apply
 vs.core/prog-h-state-tail

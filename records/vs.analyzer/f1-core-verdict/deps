@@ -1,0 +1,5 @@
+=
+vs.analyzer/f1-core-extra-pure?
+vs.macros/defn-core
+vs.macros/purity-sym
+vs.reader-host/sym

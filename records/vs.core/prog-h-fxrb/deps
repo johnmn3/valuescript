@@ -1,7 +1,4 @@
-=
-vs.core/prog-h-rf-a
-vs.core/prog-h-rf-b
-vs.core/prog-h-rf-n
 vs.core/rt-accpush
-vs.core/rt-vfn
+vs.core/rt-afn
+vs.core/rt-nil
 vs.macros/defn-core

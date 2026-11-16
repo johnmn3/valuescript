@@ -231,7 +231,21 @@ def main():
         libc.mmap.restype = ctypes.c_void_p
         libc.mmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_long]
         PROT_RW = 3
-        MAP_PRIVATE, MAP_FIXED, MAP_ANON, MAP_POPULATE = 0x02, 0x10, 0x20, 0x8000
+        # The mmap flag values are the HOST KERNEL's, not the protocol's. The literals in the
+        # else branch are Linux's. Darwin (macOS) differs in exactly two: MAP_ANON is 0x1000
+        # (Linux's 0x20 is MAP_RENAME there) and MAP_POPULATE does not exist — 0x8000 there
+        # makes the file map fail with ENOMEM (measured on a Mac, 2026-11-13: every MAP-RANGE
+        # died at its first call while the identical invocation ran clean on Linux). Darwin
+        # population is the POPULATE=0 mode — pages fault in on the worker's own thread — a
+        # first-class measured configuration of this doorbell (see the note below).
+        if sys.platform == "darwin":
+            MAP_PRIVATE, MAP_FIXED, MAP_ANON, MAP_POPULATE = 0x02, 0x10, 0x1000, 0
+        else:
+            MAP_PRIVATE, MAP_FIXED, MAP_ANON, MAP_POPULATE = 0x02, 0x10, 0x20, 0x8000
+        try:
+            HOST_PAGE = os.sysconf("SC_PAGE_SIZE")
+        except (ValueError, OSError, AttributeError):
+            HOST_PAGE = 4096
         # VS_MESH_MMAP_POPULATE=0: no MAP_POPULATE — the pages fault in on the worker's own thread, in parallel across
         # workers, instead of being populated by this one thread while the worker waits (MEASURED at 1B rows, 4w: the
         # populate of 1,676 8 MiB blocks serialized through the doorbell left each worker ~3 s off CPU)
@@ -245,6 +259,12 @@ def main():
         def cell64(off):
             return ctypes.c_int64.from_address(base_addr + DOORBELL + off)
 
+        def mapfail(where, at, len_, flags_, fd_, off_, err):
+            # A failed host call is reported with its full shape, always: the errno alone
+            # ("map-range errno 12") does not say which call, which flags, or how much was
+            # asked for — and those are what separate a flags bug from a limits bug.
+            sys.stderr.write(f"vs-mesh: MAP-RANGE FAIL {where} addr={at:#x} len={len_} flags={flags_:#x} fd={fd_} off={off_} errno={err} ({os.strerror(err)})\n")
+
         def serve(op):
             addr = cell32(8).value & 0xFFFFFFFF
             length = cell64(16).value
@@ -252,7 +272,11 @@ def main():
                 sys.stderr.write(f"vs-mesh: doorbell op={op} addr={addr:#x} len={length} off={cell64(24).value} pathlen={cell32(48).value}\n")
             if op == 4:
                 r = libc.mmap(base_addr + addr, length, PROT_RW, MAP_PRIVATE | MAP_FIXED | MAP_ANON, -1, 0)
-                return (0 if r != ctypes.c_void_p(-1).value else ctypes.get_errno()), 0
+                if r == ctypes.c_void_p(-1).value:
+                    e = ctypes.get_errno()
+                    mapfail("unmap-anon", base_addr + addr, length, MAP_PRIVATE | MAP_FIXED | MAP_ANON, -1, 0, e)
+                    return e, 0
+                return 0, 0
             off = cell64(24).value
             n = cell32(48).value
             path = ctypes.string_at(base_addr + DOORBELL + 64, n).decode()
@@ -260,20 +284,43 @@ def main():
                 try:
                     fds[path] = os.open(path, os.O_RDONLY)
                 except OSError as e:
+                    sys.stderr.write(f"vs-mesh: MAP-RANGE OPEN FAIL path={path!r} errno={e.errno} ({e.strerror})\n")
                     return e.errno, 0
             fd = fds[path]
             size = os.fstat(fd).st_size
             file_len = 0
             if off < size:
                 file_len = min(length, (size - off + 4095) & ~4095)
-                r = libc.mmap(base_addr + addr, file_len, PROT_RW, MAP_PRIVATE | MAP_FIXED | MAP_POPULATE, fd, off)
-                if r == ctypes.c_void_p(-1).value:
-                    return ctypes.get_errno(), size
+                if off % HOST_PAGE:
+                    # The doorbell contract is 4 KiB alignment for off; a host whose page is
+                    # larger (Darwin on Apple Silicon: 16 KiB) refuses such an mmap with
+                    # EINVAL — measured: bench_mmap's row-start maps (len 8192 at a 4 KiB-only
+                    # aligned offset) died on every multi-worker run while off=0 maps passed.
+                    # Serve the range by copying the file's bytes into the window instead;
+                    # op 10's consumers read bytes, and the bytes are identical. On a 4 KiB-page
+                    # host the contract offsets are always aligned and this never runs.
+                    data = os.pread(fd, file_len, off)
+                    ctypes.memmove(base_addr + addr, data, len(data))
+                    if len(data) < file_len: # the rounded tail past EOF reads as zeros, as a map would show
+                        ctypes.memset(base_addr + addr + len(data), 0, file_len - len(data))
+                    if not serve.copy_noted:
+                        serve.copy_noted = True
+                        sys.stderr.write(f"vs-mesh: MAP-RANGE via copy (off={off} not {HOST_PAGE}-aligned; pread into the window) — later ones silent\n")
+                else:
+                    r = libc.mmap(base_addr + addr, file_len, PROT_RW, MAP_PRIVATE | MAP_FIXED | MAP_POPULATE, fd, off)
+                    if r == ctypes.c_void_p(-1).value:
+                        e = ctypes.get_errno()
+                        mapfail("file", base_addr + addr, file_len, MAP_PRIVATE | MAP_FIXED | MAP_POPULATE, fd, off, e)
+                        return e, size
             if file_len < length:
                 r = libc.mmap(base_addr + addr + file_len, length - file_len, PROT_RW, MAP_PRIVATE | MAP_FIXED | MAP_ANON, -1, 0)
                 if r == ctypes.c_void_p(-1).value:
-                    return ctypes.get_errno(), size
+                    e = ctypes.get_errno()
+                    mapfail("tail-anon", base_addr + addr + file_len, length - file_len, MAP_PRIVATE | MAP_FIXED | MAP_ANON, -1, 0, e)
+                    return e, size
             return 0, size
+
+        serve.copy_noted = False
 
         def doorbell():
             state = cell32(0)
@@ -293,6 +340,18 @@ def main():
         cell32(52).value = 1
         os.environ["VS_EVE_DOORBELL"] = str(DOORBELL)
         threading.Thread(target=doorbell, daemon=True).start()
+
+    # boot.vs enc-policy! reads the environ only when it fits its staging block (boot.vs:13769: <= 508 entries,
+    # <= 4080 B of "K=V\0" strings); every instance inherits this process's environment (Inst: inherit_env), so a
+    # larger one makes boot read none of its switches (VS_SLAB_ENCRYPT, VS_EVE_DOORBELL, VS_CACHE_PATH,
+    # VS_TALLY_FLUSH[_T], VS_EEK, VS_TALLY_STATS, VS_U1_OFF) and run every default, silently. Said here, on stderr
+    # (stdout stays the program's), when any kernel switch is set; the program still sees its whole environment
+    env_sz = sum(len(os.fsencode(k)) + len(os.fsencode(v)) + 2 for k, v in os.environ.items())
+    env_sw = sorted(k for k in os.environ if k.startswith("VS_") and not k.startswith("VS_MESH_"))
+    if env_sw and (env_sz > 4080 or len(os.environ) > 508):
+        say(f"warning: the guest environment is {env_sz} B in {len(os.environ)} entries, over boot's staging cap "
+            f"(4080 B, 508 entries): the kernel reads none of {', '.join(env_sw)}; run under a smaller environment "
+            f"(env -i, or bench/1brc/matrix.py's minimal one)")
 
     ready = threading.Barrier(nworkers + 1)
     go = threading.Barrier(nworkers + 1)
@@ -346,6 +405,13 @@ def main():
                 # header cell 53312; default-inert, allocates nothing, same memory layout) so the stats line can report
                 # the allocator's event count (cell 53316: every bitmap/coalesc alloc and free, every region claim)
                 ctypes.c_uint32.from_address(base_addr + 53312).value = 1
+            if os.environ.get("VS_MESH_TALLY_STATS") == "1":
+                # 1BRC Unit 1 T1 item 7 (bench/runs-2026-11-05/b1/PLANS.md Area 3): arm the tally's observation-only
+                # counters (header cell 800, tally.vs TALLY_STATS_ARM_OFF; tally_stats_arm's word) before _start, so
+                # holds..flushes and the private free's share of freed count for the whole run. Unarmed they stay 0.
+                # The kernel's own switch, VS_TALLY_STATS=1 (boot.vs switch-env!), only ever sets the cell, never
+                # clears it, so this arm survives the boot
+                ctypes.c_int32.from_address(base_addr + 800).value = 1
             go.wait()
         except threading.BrokenBarrierError:
             die(1, "a worker failed to start")
@@ -377,14 +443,21 @@ def main():
         # one line: wall, each thread's CPU, and the write window's clock (slab header 53320, i64, +65536 a store) as
         # a count of bumps -- mesh.mjs prints the same line (L05 C17's measurement)
         clock = ctypes.c_int64.from_address(base_addr + 53320).value // 65536
+        # u1off=: header cell 972, THE SPIKE's U1_OFF mask as boot.vs enc-policy! wrote it (lazy 1 · flushgate 2 ·
+        # handover 4 · logstage 8 · derive 16; header-map.vs row 972) — always printed, so a leave-one-out cell shows
+        # the mode it ran, not the one it was labelled with (bench/1brc/matrix.py checks it against the request). On a
+        # kernel before the spike the cell is not U1_OFF and the number means nothing
+        u1off = ctypes.c_uint32.from_address(base_addr + 972).value
         say(f"stats host=wasmtime wall_ms={int((time.time() - t0) * 1000)} workers={nworkers} clock_bumps={clock} "
-            + " ".join(f"cpu_ms[{i}]={int(cpu[i] * 1000)}" for i in sorted(cpu)))
+            + " ".join(f"cpu_ms[{i}]={int(cpu[i] * 1000)}" for i in sorted(cpu)) + f" u1off={u1off}")
         if os.environ.get("VS_MESH_TALLY_STATS") == "1":
             # perf-1brc (2026-10-25): the tally's process-wide counters, header cells 816..860 (tally.vs TALLY_CNT_*):
-            # a counted block freed by another path (forgot) or a hold of a freed block (unheld) names a hold the tally lost
-            names = ["holds", "drops", "zeros", "taken", "freed", "ovf", "unheld", "lostfree", "unknown", "published",
+            # a counted block freed by another path (forgot) or a hold of a freed block (unheld) names a hold the tally lost.
+            # holds, drops, zeros, taken, published, forgot, flushes and the private free's share of freed count only
+            # while cell 800 is armed (armed above, before _start); armed= says which
+            names =["holds", "drops", "zeros", "taken", "freed", "ovf", "unheld", "lostfree", "unknown", "published",
                      "forgot", "flushes"]
-            say("tally " + " ".join(f"{n}={ctypes.c_uint32.from_address(base_addr + 816 + 4 * i).value}"
+            say(f"tally armed={ctypes.c_uint32.from_address(base_addr + 800).value} " + " ".join(f"{n}={ctypes.c_uint32.from_address(base_addr + 816 + 4 * i).value}"
                                     for i, n in enumerate(names)))
             unk = ctypes.c_uint32.from_address(base_addr + 848).value
             for k in range(min(unk, 64)):

@@ -1,0 +1,198 @@
+check-artifact-freshness: rev=7cc2306cb artifact=vs/src/vs/kernel/wasm/valuescript.wasm sha=3261508d85821993 (14428496 B)
+  by-form: no generation claim (records 6546; the currency checks are records.py check / verify)
+  corpus by definition (6092 records of the landing 1bffceb9a, 13 files): DRIFT in vs/src/vs/core.vs vs/src/vs/jit_wasm.vs vs/src/vs/wasm/backend.vs: 189 definitions
+    CHANGED-DEF vs.core/array-some-async (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/async-iter-close (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/concat-async (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/concat-async-step (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/concat-dispatch (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/concat-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/count-arg (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/deref (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/drop-from-cons (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/drop-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/drop-transducer (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/filter-transducer (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/finite-nonvec-coll? (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/finite-rep? (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/interleave-advance (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/interleave-append-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/interleave-cons-of-args (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/interleave-cursors (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/interleave-prepend-firsts (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/interleave-reverse (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/line-range-reduce (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/loose-nil? (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/map-transducer (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/partition-drop (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/partition-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/partition-take (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/print-scalar (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--cat--1 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--completing--2 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--cycle--1 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--halt-when--2 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--into--3 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--iterate--2 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--reduce--2 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--reduce--3 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--reduce-kv (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--reduced--1 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--sequence--& (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--sequence--2 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--transduce--4 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog--unreduced--1 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-cat-step (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-class-name (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-coll-count-from (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-coll-range (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-conj-rf (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-derefable? (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-fxrb (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-halt-rf (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-comp (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-stages (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-xfb3 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-xfb4 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-xfcat (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-xfdone (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-xfitems (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-xflazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-xfprep (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-xfpush (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-xfpush-t (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-hof-xfrun (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-host-unseqable? (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-lzrange (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-lzxfpull (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-par-dispatch (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-print1 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-reduced? (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-rf-a (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-rf-b (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-rf-n (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-rf-reduce (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-str1 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-xf-fold (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-xf-fold-t (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-xf-stepfn (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/prog-h-xf-transduce (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/reduce-carrier (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/seq-realize-into-cons (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/subvec-3 (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/subvec-coerce (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/take-empty? (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/take-from-cons (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/take-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/take-nil-error (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/take-transducer (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-_asIFn (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-_isAsyncIterable (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-_seqFromIterable (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-asyncToArray (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-chunk (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-chunk-append (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-chunk-buffer (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-chunk-cons (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-chunk-first (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-chunk-rest (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-chunked-seq? (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-concat (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-cycle--walk (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-cycle_ (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-distinct (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-distinct-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-doall (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-drop (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-drop-while (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-drop-while-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-filter (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-filter-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-filterv (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-interleave (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-interpose (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-interpose-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-into (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-isReduced (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-isSeq (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-iterate_ (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-keep (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-keep-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-map (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-map-indexed (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-map-indexed-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-map-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-map-multi (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-mapv (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-partition (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-peek (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-range--bounded (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-range_ (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-reduce (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-reduceKv (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-reduced (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-repeat--inf (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-repeat--n (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-repeat_ (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-repeatedly (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-repeatedly--inf (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-repeatedly--n (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-seq (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-subvec (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-take (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-take-while (vs/src/vs/core.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.core/vs-take-while-lazy (vs/src/vs/core.vs): its form is not in the source at this rev
+    NEW-FORM vs/src/vs/core.vs: (declare coll-rest-empty coll-tag coll-vals-heap coll-vector
+    NEW-FORM vs/src/vs/core.vs: (declare conj-fallback conj-slab-arm cons-cell cons-rest cou
+    NEW-FORM vs/src/vs/core.vs: (declare drop-while-async eve-hamt-empty eve-hash-set-raw ev
+    NEW-FORM vs/src/vs/core.vs: (declare filter-async hm-dissoc-arm host-chunk host-chunk-co
+    NEW-FORM vs/src/vs/core.vs: (declare map-async map-multi-seqs print-lazy print-seq-items
+    NEW-FORM vs/src/vs/core.vs: (declare prog-h-hof-mapnx prog-h-hof-nth prog-h-hof-xfb3 pro
+    NEW-FORM vs/src/vs/core.vs: (declare prog-h-rec-plain prog-h-record-lit prog-h-reduced? 
+    NEW-FORM vs/src/vs/core.vs: (declare prog-h-walk-rec prog-h-xf-face prog-h-xf-stepfn pro
+    NEW-FORM vs/src/vs/core.vs: (declare rt-accpush rt-accvec rt-addr rt-afn rt-aget1 rt-all
+    NEW-FORM vs/src/vs/core.vs: (declare strict-equal? struct-get-arm take-async)
+    NEW-FORM vs/src/vs/core.vs: (declare take-while-async thread-pcalls thread-shutdown to-n
+    NEW-FORM vs/src/vs/core.vs: (declare vs-apply vs-equal vs-first vs-lazy-seq vs-next)
+    NEW-FORM vs/src/vs/core.vs: (defn lazy-seq-gen [thunk cname kind p q r]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-gen-force [a u v] (lazy-force a))
+    NEW-FORM vs/src/vs/core.vs: (defn lazy-seq-gen-v [thunk cname kind u v]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-gen-kind [c] (if (lazy-seq? c) (if (> (frame-co
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-reduce-range [f init c seeded]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-reduce-count [f init c seeded]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-reduce-iterate [f init c seeded]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-cycle-next [s s0] (let [t (prog--next s)] (if (
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-reduce-cycle [f init c seeded]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-reduce-gen [f init c seeded]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-kv-map? [c]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-reduce-map [f m seeded init]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-pr-reduced [x]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-print-reduced [x]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-xf-run [d rf]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-xf-fnstage-before [sg j]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-xf-plain? [xf]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-hof-xfstep [r i0 acc x0]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-xf-segfn [r]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-xf-tuple [more]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-hof-xfstep-t [r i acc tup]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-editable? [x]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-into-rf [tm]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-i32? [x] (if (< x 2147483648) (>= x -2147483648
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-range-i32? [a s n]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-range-seq [thunk a s n]
+    NEW-FORM vs/src/vs/core.vs: (defn prog-h-transduce [xf f init c]
+    CHANGED-DEF vs.jit-wasm/w5-emit-typed-node (vs/src/vs/jit_wasm.vs): its form is not in the source at this rev
+    CHANGED-DEF vs.jit-wasm/w5-why-line (vs/src/vs/jit_wasm.vs): its form is not in the source at this rev
+    NEW-FORM vs/src/vs/jit_wasm.vs: (defn w5-rung-boxed-op? [op]
+    NEW-FORM vs/src/vs/jit_wasm.vs: (defn w5-rung-boxed? [node env]                       ;; a f
+    NEW-FORM vs/src/vs/jit_wasm.vs: (defn w5-emit-box-rung [mb et]
+    NEW-FORM vs/src/vs/jit_wasm.vs: (defn w5-emit-rung-boxed [mb node env]
+    CHANGED-DEF vs.wasm.backend/d-emit-typed-node (vs/src/vs/wasm/backend.vs): its form is not in the source at this rev
+    NEW-FORM vs/src/vs/wasm/backend.vs: (defn d-box-rung
+    NEW-FORM vs/src/vs/wasm/backend.vs: (defn d-rung-boxed
+  kept template members: 0 (bodies from pair ?); source changed since: 0
+  orphans (template members with no record): 0; source changed or deleted since the pair: 0
+  sidecars: valuescript.symtab b286a4c6ec931ded (8974 rows) and valuescript.names ed233da5ba79ebaf are the recorded ones; `symtab verify` OK
+  core: valuescript-core.wasm fbf4220942e867ca (3101122 B, 7004 functions) is the builder's own — re-derived from the artifact byte for byte, .names too; sidecars recorded; `symtab verify` OK
+ARTIFACT-FRESHNESS-RED: corpus(files=3,defs=189)
+ARTIFACT-FRESHNESS: gen=3261508d8 source=bd99b2160 2026-11-06 01:06 PM ET corpus-drift files=3 defs=189 kept=0 kept-changed=0 orphans-changed=0 core=ok sidecars=ok -> STALE

@@ -3,6 +3,8 @@ vs.core/prog-h-hof-lzmapn
 vs.core/prog-h-hof-lzsrcs
 vs.core/prog-h-hof-stages
 vs.core/prog-h-sr-args
+vs.core/prog-h-xf-plain?
+vs.core/prog-h-xf-stepfn
 vs.core/prog-h-xfseqn
 vs.core/rt-seqat
 vs.core/rt-vcount

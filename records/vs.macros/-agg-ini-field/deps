@@ -1,0 +1,5 @@
+reader-symbol?
+vs.macros/-agg-sym-is?
+vs.macros/-finite-num?
+vs.macros/-kw
+vs.macros/defn-core

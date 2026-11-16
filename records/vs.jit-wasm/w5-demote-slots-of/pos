@@ -1,9 +1,12 @@
 == fn
 vs-pos 1 relative
 349 2 2 11 2 26 vs.jit-wasm/-vcount
+667 2 -1 11 -1 103 and
+679 2 2 11 2 26 vs.jit-wasm/-vcount
 855 2 2 3 9 13
 857 2 3 5 9 12
-862 2 3 18 3 27 vs.jit-wasm/-vempty
+862 2 -2 9 -2 30
+874 2 3 18 3 27 vs.jit-wasm/-vempty
 1349 2 3 5 9 12
 1370 2 4 11 4 18
 1403 2 4 7 9 11
@@ -17,15 +20,25 @@ vs-pos 1 relative
 4097 2 6 35 6 88 or
 4186 2 6 75 6 86 vs.jit-wasm/-vnth
 5044 2 6 60 6 87 vs.jit-wasm/w5-rung-type?
+5149 2 -1 78 -1 93 vs.jit-wasm/-vnth
+5163 2 6 60 6 87 vs.jit-wasm/w5-rung-type?
 5164 2 6 35 6 88 or
 5165 2 6 30 7 92 and
 5251 2 7 35 7 91
 5255 2 7 78 7 89 vs.jit-wasm/-vnth
+6000 2 -1 71 -1 96 vs.jit-wasm/-vnth
+6019 2 7 78 7 89 vs.jit-wasm/-vnth
 6113 2 7 66 7 90
 6120 2 7 35 7 91
 6127 2 6 30 7 92 and
 6211 2 6 26 8 43
 6213 2 8 28 8 40 vs.jit-wasm/-vconj
+6357 2 -16 41 -16 69 vs.jit-wasm/w5-counter-operand?
+6551 2 8 28 8 40 vs.jit-wasm/-vconj
+6810 2 -1 56 -1 101
+7139 2 8 28 8 40 vs.jit-wasm/-vconj
+7140 2 -16 9 -16 70 and
+7151 2 8 28 8 40 vs.jit-wasm/-vconj
 7152 2 6 26 8 43
 7156 2 5 9 8 45
 7178 2 4 7 9 11

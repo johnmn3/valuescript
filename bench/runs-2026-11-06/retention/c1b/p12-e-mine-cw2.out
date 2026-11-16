@@ -1,0 +1,4 @@
+SNAP split regions 62 live-bytes 11538740 live (0 0 0 9685 52517 262 6 1672 78 46 34 29 1731 46 34)
+SNAP after-e-mine-cw2 regions 69 live-bytes 13828980 live (0 0 0 9695 85383 1240 6 1770 80 46 36 29 1731 46 34)
+SNAP next-form regions 69 live-bytes 13831604 live (0 0 0 9697 85384 1242 6 1773 80 46 35 30 1731 46 34)
+RESULT e-mine-cw2 50000

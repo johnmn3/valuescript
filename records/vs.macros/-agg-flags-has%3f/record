@@ -1,0 +1,15 @@
+vs-record 1
+name vs.macros/-agg-flags-has?
+source src/vs/macros.vs
+span sha256:9193c0bbdd5b39915ab87e2b4e144cf536b5f503affe938778b282b3fa33dea5 529
+module fn fn.wasm sha256:f08c3679d68f6e2ed06c529ad0cb729f226d901b7ec8241087e3e96e24338d35 1119 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "name"
+leaf fn 3 "vs.macros/-kw-is?"
+leaf fn 4 "str"
+leaf fn 5 ":"
+leaf fn 6 "vs.macros/-strict-eq"
+inline vs.macros/-val-eq
+layout value
+minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272 cutoff=756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

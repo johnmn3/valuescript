@@ -1,8 +1,0 @@
-vs.core/prog-h-hof-xfpush
-vs.core/rt-cell-first
-vs.core/rt-cell-rest
-vs.core/rt-cell?
-vs.core/rt-lzv
-vs.core/rt-nil
-vs.core/rt-nil?
-vs.macros/defn-core

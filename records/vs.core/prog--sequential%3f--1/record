@@ -2,15 +2,18 @@ vs-record 1
 name vs.core/prog--sequential?--1
 source src/vs/core.vs
 span sha256:6473e10ec7feafab4a0a01033dc278122d27f36fe8fe0e0fdd8b2272b0aad49c 116
-module fn fn.wasm sha256:f3d6158ea863c6c1b3579bcfba115af003a29d45b71a5007335e41f8722dda11 1300 kind=1
+module fn fn.wasm sha256:c46fc53e2ef9bb0547615e52829b86e1a807b554768cf58df5a97e36d688ee1c 1566 kind=1
 leaf fn 0 "vs.core/rt-arr-kind"
-leaf fn 1 "vs.core/rt-kvec?"
-leaf fn 2 "vs.core/rt-vecform?"
-leaf fn 3 "vs.core/rt-acc?"
-leaf fn 4 "vs.core/rt-seqview?"
-leaf fn 5 "vs.core/rt-klist?"
-leaf fn 6 "vs.core/rt-lazy?"
+leaf fn 1 "vs.core/line-view?"
+leaf fn 2 "vs.core/prog-h-tuple?"
+leaf fn 3 "vs.core/rt-kvec?"
+leaf fn 4 "vs.core/rt-vecform?"
+leaf fn 5 "vs.core/rt-acc?"
+leaf fn 6 "vs.core/rt-seqview?"
+leaf fn 7 "vs.core/rt-klist?"
+leaf fn 8 "vs.core/rt-lazy?"
+leaf fn 9 "vs.core/line-range?"
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

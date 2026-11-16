@@ -1,0 +1,12 @@
+ANSWER 1 compile-us=36681 load-us=3463 -
+ANSWER 2 compile-us=101329 load-us=3153 -
+ANSWER 3 compile-us=146501 load-us=8686 -
+ANSWER 4 compile-us=152948 load-us=8019 double
+ANSWER 5 compile-us=169820 load-us=9962 loaded
+ANSWER 6 compile-us=174099 load-us=28171 70 joins=70
+ANSWER 7 compile-us=123141 load-us=10587 J-1 joins=1
+ANSWER 8 compile-us=128006 load-us=10023 J-2 joins=2
+ANSWER 9 compile-us=145974 load-us=17527 J-1 joins=6
+ANSWER 10 compile-us=113214 load-us=7468 [10 12 14] joins=3
+ANSWER 11 compile-us=103812 load-us=10299 F [7 8]
+ses.sh: done (23 requests sent; rows in /home/user/atom.broker/vs/.work/core2/pd0/rows, stderr in /home/user/atom.broker/vs/.work/core2/pd0/err)

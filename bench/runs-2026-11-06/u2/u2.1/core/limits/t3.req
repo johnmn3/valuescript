@@ -1,0 +1,18 @@
+(in-ns (quote user))
+
+(pr-str (cons 1 nil))
+
+(defn sp-m ([] 0) ([a] a) ([a x] (+ a x)))
+(pr-str [(sp-m) (sp-m 1) (sp-m 1 2)])
+
+(pr-str (vs.core/sp-a4 sp-m))
+
+(pr-str (let [f sp-m] [(f) (f 1) (f 1 2)]))
+
+(pr-str (map inc [1 2 3]))
+
+(pr-str (transduce (map inc) conj [1 2 3]))
+
+(pr-str (transduce (map inc) + [1 2 3]))
+
+(pr-str (into [] (map inc) [1 2 3]))

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-call
 source src/vs/jit_wasm.vs
-span sha256:c028109aa59111f23f15d178f05352490e1d4ac032bf3eddba73f332e988960c 801
-module fn fn.wasm sha256:c7170b4711088216efcb6fffc7b7ebf43ef680de5d5565e800897d4289ecff83 3820 kind=1
+span sha256:a1c8bb8c398781180eeac54c8d3ed02881ad61d8dbc60930dd5394a8b9569820 1083
+module fn fn.wasm sha256:df234772c53371d1e5ca4a231a93aa45699fd48a61ff85e0513bfd0a546418ca 4769 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -19,14 +19,20 @@ leaf fn 12 "vs.jit-wasm/w5-emit-rung-step"
 leaf fn 13 "vs.jit-wasm/w5-emit-rung-divmod"
 leaf fn 14 "vs.jit-wasm/w5-emit-rung-unchecked"
 leaf fn 15 "vs.jit-wasm/w5-emit-rung-bit"
-leaf fn 16 "vs.jit-wasm/w5-emit-rung-int"
-leaf fn 17 "vs.jit-wasm/w5-emit-rung"
-leaf fn 18 "vs.jit-wasm/w5-emit-rung-mmap"
-leaf fn 19 "vs.jit-wasm/w5-emit-rung-field"
-leaf fn 20 "vs.jit-wasm/emit-gap"
+leaf fn 16 "vs.jit-wasm/w5-rung-mt"
+leaf fn 17 "vs.jit-wasm/w5-emit-rung-long-door"
+leaf fn 18 "vs.jit-wasm/w5-emit-rung-int-long"
+leaf fn 19 "vs.jit-wasm/w5-emit-rung"
+leaf fn 20 "vs.jit-wasm/w5-emit-rung-mmap"
+leaf fn 21 "vs.jit-wasm/w5-emit-rung-field"
+leaf fn 22 "vs.jit-wasm/w5-emit-rung-minmax"
+leaf fn 23 "vs.jit-wasm/w5-emit-rung-length"
+leaf fn 24 "vs.jit-wasm/w5-emit-rung-addr"
+leaf fn 25 "vs.jit-wasm/emit-gap"
 inline vs.jit-wasm/w5-emit-dbl-lit
 inline vs.jit-wasm/w5-emit-lng-lit
 inline vs.jit-wasm/w5-emit-rung-count
+inline vs.jit-wasm/w5-emit-rung-int
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a

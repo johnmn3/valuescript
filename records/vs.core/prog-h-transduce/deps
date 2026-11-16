@@ -1,0 +1,10 @@
+-
+vs.core/prog--reduce--3
+vs.core/prog-h-hof-xfdone
+vs.core/prog-h-hof-xfstep
+vs.core/prog-h-xf-run
+vs.core/rt-call1
+vs.core/rt-hof-len
+vs.core/rt-seqat
+vs.core/rt-xf?
+vs.macros/defn-core

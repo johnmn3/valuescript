@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/bw-view
+source src/vs/core.vs
+span sha256:4000432b7473243e9f412fd87a57b79f3700fe52e8641e9efb687a81ab33cee7 85
+module fn fn.wasm sha256:0dcb65bdc3db05b81456dec1ccc7d220354c832d4e1ecb023ea4ed1572e5994e 1210 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/prog-h-tuple?"
+leaf fn 2 " vs-line-range?"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-truthy?"
+leaf fn 7 "vs.core/rt-struct-get"
+leaf fn 8 "vs.core/rt-ssub"
+inline vs.core/line-range?
+layout value collection
+minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

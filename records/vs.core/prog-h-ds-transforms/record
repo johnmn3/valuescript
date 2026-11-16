@@ -5,7 +5,7 @@ span sha256:89586d2075113b624ae037f0184bd54f46a06e83308f07b4acb128379b78935d 868
 module fn fn.wasm sha256:d464cbb036f076a4ebdcafef3c414cf9d94e4a682c7d4b1a75fb81969dae20f5 1400 kind=1
 module clo-41366bcee676d15f clo-41366bcee676d15f.wasm sha256:7275eebf841b2b1646884d8cb24ce62d6819f8203a57f4e9af67c5454161e62e 1317 kind=1 cid=clo-41366bcee676d15f capc=1 argc=1
 module clo-ec518a0e16e60199 clo-ec518a0e16e60199.wasm sha256:b3b2ebba7e8e9a5a7fe2177d611439e6c9b021805dc360269d8789796734b85b 1132 kind=1 cid=clo-ec518a0e16e60199 capc=1 argc=1
-module clo-cf055d2dd0eabaef clo-cf055d2dd0eabaef.wasm sha256:d75b6f1e4b7345b33ced37f0d3a293e87055222adfc50fef3cd237db15bf88d9 1270 kind=1 cid=clo-cf055d2dd0eabaef capc=0 argc=1
+module clo-cf055d2dd0eabaef clo-cf055d2dd0eabaef.wasm sha256:6a9dfc9ee99d49a2723dc538771b8363c182016c1ae0cf9bd3536f683e3f6049 350 kind=1 cid=clo-cf055d2dd0eabaef capc=0 argc=1
 leaf fn 0 "vs.core/prog-h-kv"
 leaf fn 1 "vs.core/prog--seq"
 leaf fn 2 "vs.core/rt-map0"
@@ -52,25 +52,10 @@ leaf clo-ec518a0e16e60199 10 "throw-error"
 leaf clo-ec518a0e16e60199 11 "vs.core/rt-accnew"
 leaf clo-ec518a0e16e60199 12 "vs.core/rt-accpush"
 leaf clo-ec518a0e16e60199 13 "vs.core/rt-acclist"
-leaf clo-cf055d2dd0eabaef 0 "vs.core/rt-map?"
-leaf clo-cf055d2dd0eabaef 1 "vs.core/prog-h-uuid?"
-leaf clo-cf055d2dd0eabaef 2 "\x02:uuid"
-leaf clo-cf055d2dd0eabaef 3 "vs.core/rt-nil"
-leaf clo-cf055d2dd0eabaef 4 "vs.core/-c2-get3"
-leaf clo-cf055d2dd0eabaef 5 "vs.core/prog-h-str-object"
-leaf clo-cf055d2dd0eabaef 6 "vs.core/rt-nil?"
-leaf clo-cf055d2dd0eabaef 7 "vs.core/prog-h-hier-class?"
-leaf clo-cf055d2dd0eabaef 8 "class "
-leaf clo-cf055d2dd0eabaef 9 "\x02:name"
-leaf clo-cf055d2dd0eabaef 10 "vs.core/rt-str1"
-leaf clo-cf055d2dd0eabaef 11 "vs.core/rt-scat"
-leaf clo-cf055d2dd0eabaef 12 "vs.core/prog-h-struct?"
-leaf clo-cf055d2dd0eabaef 13 " vs-struct-print"
-leaf clo-cf055d2dd0eabaef 14 "vs.core/prog-h-struct-call"
+leaf clo-cf055d2dd0eabaef 0 "vs.core/prog-h-str1"
 inline vs.core/prog--keys--1
 inline vs.core/prog--keyword--2
 inline vs.core/prog--list--2
 inline vs.core/prog--symbol--2
-inline vs.core/prog-h-str1
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

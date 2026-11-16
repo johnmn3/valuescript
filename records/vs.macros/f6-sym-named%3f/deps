@@ -1,0 +1,5 @@
+vs.macros/-val-eq
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/sym-named?
+vs.reader-host/sym

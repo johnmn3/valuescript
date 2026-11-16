@@ -153,12 +153,16 @@
   ;; The def's nameId — the name's canonical STRING_LEAF offset — goes into 'WBUF' slot 49 `_selfNameOff` for
   ;; jit_wasm.vs's uni-self-name-off (the self-capture arms of w5-emit-mkclo / uni-map / uni-reduce / arrmap),
   ;; when the record has that slot.
-  (when (if (.-_wbSlab mb) (> (frame-count mb) 49) false)
-    (let [nid (vs.jit-wasm/def-name-id node)]
-      (when (if (nil? nid) false (> nid 0))
-        (frame-set-slot-offset mb 49 nid))))
+  (let [nid (vs.jit-wasm/def-name-id node)]
+    ;; the nameId also goes, under VS_RUNG=why, into jit_wasm's w5-why-def atom directly
+    ;; (w5-why-def-set-id!): the why lines' frame name (DEC EMIT-6 route (b) — the slot
+    ;; stamp alone left every program-compile why line `fn/<arity>`, L-EMIT EMIT-6 bank).
+    (when (if (nil? nid) false (> nid 0))
+      (when (if (.-_wbSlab mb) (> (frame-count mb) 49) false)
+        (frame-set-slot-offset mb 49 nid))
+      (when (vs.jit-wasm/w5-rung-why?) (vs.jit-wasm/w5-why-def-set-id! nid))))
   (let [init (vs.jit-wasm/def-init node)]
-    (if (if init (= (vs.jit-wasm/ir-type-key init) 0x4e464e20) false)   ;; 'NFN ': the fn IS the module
+    (if (if init (= (vs.jit-wasm/ir-type-key init) 0x4e464e20) false)  ;; 'NFN ': the fn IS the module
       ;; Routing an 'NFN ' init. A gap here is a trap (there is no try-the-next-frame
       ;; fallback), so the route is decided up front from the fn's shape: an
       ;; arity-dispatch fn (params == nil) goes to the multi-arity frame; a returned
@@ -168,67 +172,66 @@
       ;; module.
       ;;
       (if (vs.jit-wasm/ir-params-nil? init)
-        (vs.jit.runtime-abi/wmulti-module-for mb init)                       ;; arity-dispatch → the multi frame
-      ;; A fixed-arity fn whose BODY is a returned closure `(fn …)` — the wretclo
-      ;; frame, under its own admission (exactly one capture, a param, oarity 1–4,
-      ;; dense params). wretclo's $clo is (i32)→i32 over the lone capture in an
-      ;; import-FREE module, so the only closure body it serves is that capture
-      ;; returned (vs-constantly's); a closure whose body calls, uses an inner param or
-      ;; nests a fn takes the uni frame below, which builds it with u.C<n> (mkclo).
-      (if (let [inner (ir-body init) oarity (param-count init)]
-            (and (= (vs.jit-wasm/ir-type-key inner) 0x4e464e20)
-                 (= (vs.jit-wasm/ir-type-key (ir-body inner)) 0x4e4c4f43)   ;; a capture-return body ('NLOC')
-                 (= (vs.jit-wasm/closed-count inner) 1)
-                 (>= oarity 1) (<= oarity 4)
-                 (< (vs.jit-wasm/closed-at inner 0) oarity)
-                 (vs.jit-wasm/w4-params-dense? init)))
-        (vs.jit.runtime-abi/wretclo-module-for mb init)
-        ;; A body carrying one of the five uni-only host-HOF shapes —
-        ;; (map-array arr (fn …)) / an interop .map with a named sibling / a prop-eq
-        ;; predicate call / a composed reduce / a capturing .map — is served ONLY by
-        ;; w5-emit-uni-call's arms under the uni frame (its u.mcN / u.pc / u.r1 / u.mc
-        ;; imports); wext has no such import, and its generic host-call path cannot
-        ;; pass the lambda OPERAND.
-        ;; A body holding a VALUE-position closure anywhere — `(fn …)` / `#(…)` as an
-        ;; argument, a branch value, a let init — is served only by the uni frame: it
-        ;; imports u.C0..C4 exactly when `w5-body-has-valuefn` says so (its cl?), and
-        ;; w5-emit-typed's IRFn arm is gated on the uni frame + mkclo-fi ≥ 0.
-        ;; The recognizers are the predicates the uni frame's import decisions use, so
-        ;; the route is exact and decidable up front; wretclo's narrower admission
-        ;; above still wins first.
-        (if (or (body-has-arrmap? init)
-                (body-has-mcn? init)
-                (body-has-predcall? init)
-                (body-has-reduce? init)
-                (body-has-mapcap? init)
-                (vs.jit-wasm/w5-body-has-valuefn init)
-                ;; A call on a fn-valued PARAM/LOCAL ((f acc x), (pred t)) — w5-emit-uni-call's
-                ;; u.W<argc> arm under the uni frame (imported iff this recognizer says so: the frame's wc?);
-                ;; in wext the same call has no callee NAME to call.
-                (vs.jit-wasm/body-has-paramcall init))
-          (vs.jit.runtime-abi/wuni-module-for mb init)                      ;; uni-only shape → the uni frame
-          ;; A body that BUILDS a collection (a `{}` / `[]` / `#{}` literal anywhere in it) takes the wxc frame — the
-          ;; host-call frame WITH the collection ABI appended, as the boot driver frames such ROOTS; the wext frame
-          ;; has no hm_create / vec_create. So does a body with a call past u.d8 that does not fold (sim-fixes-3 F20):
-          ;; its spread packs the arguments through that ABI (jit_wasm.vs w5-emit-spread).
-          (if (or (vs.jit-wasm/body-has-coll init) (vs.jit-wasm/body-has-spread-call init))
-            (vs.jit.runtime-abi/wxc-module-for mb init)
-            (vs.jit.runtime-abi/wext-module-for mb init)))))                 ;; fixed-arity → the wext fn frame
-      (if (vs.jit-wasm/w3-root-host-call? init)                                  ;; a non-intrinsic CALL init → the wext-def frame
+        (vs.jit.runtime-abi/wmulti-module-for mb init)  ;; arity-dispatch → the multi frame
+        ;; A fixed-arity fn whose BODY is a returned closure `(fn …)` — the wretclo
+        ;; frame, under its own admission (exactly one capture, a param, oarity 1–4,
+        ;; dense params). wretclo's $clo is (i32)→i32 over the lone capture in an
+        ;; import-FREE module, so the only closure body it serves is that capture
+        ;; returned (vs-constantly's); a closure whose body calls, uses an inner param or
+        ;; nests a fn takes the uni frame below, which builds it with u.C<n> (mkclo).
+        (if (let [inner (ir-body init)
+                  oarity (param-count init)]
+              (and (= (vs.jit-wasm/ir-type-key inner) 0x4e464e20)
+                   (= (vs.jit-wasm/ir-type-key (ir-body inner)) 0x4e4c4f43)  ;; a capture-return body ('NLOC')
+                   (= (vs.jit-wasm/closed-count inner) 1) (>= oarity 1)
+                   (<= oarity 4) (< (vs.jit-wasm/closed-at inner 0) oarity)
+                   (vs.jit-wasm/w4-params-dense? init)))
+          (vs.jit.runtime-abi/wretclo-module-for mb init)
+          ;; A body carrying one of the five uni-only host-HOF shapes —
+          ;; (map-array arr (fn …)) / an interop .map with a named sibling / a prop-eq
+          ;; predicate call / a composed reduce / a capturing .map — is served ONLY by
+          ;; w5-emit-uni-call's arms under the uni frame (its u.mcN / u.pc / u.r1 / u.mc
+          ;; imports); wext has no such import, and its generic host-call path cannot
+          ;; pass the lambda OPERAND.
+          ;; A body holding a VALUE-position closure anywhere — `(fn …)` / `#(…)` as an
+          ;; argument, a branch value, a let init — is served only by the uni frame: it
+          ;; imports u.C0..C4 exactly when `w5-body-has-valuefn` says so (its cl?), and
+          ;; w5-emit-typed's IRFn arm is gated on the uni frame + mkclo-fi ≥ 0.
+          ;; The recognizers are the predicates the uni frame's import decisions use, so
+          ;; the route is exact and decidable up front; wretclo's narrower admission
+          ;; above still wins first.
+          (if (or (body-has-arrmap? init) (body-has-mcn? init)
+                  (body-has-predcall? init) (body-has-reduce? init)
+                  (body-has-mapcap? init) (vs.jit-wasm/w5-body-has-valuefn init)
+                  ;; A call on a fn-valued PARAM/LOCAL ((f acc x), (pred t)) — w5-emit-uni-call's
+                  ;; u.W<argc> arm under the uni frame (imported iff this recognizer says so: the frame's wc?);
+                  ;; in wext the same call has no callee NAME to call.
+                  (vs.jit-wasm/body-has-paramcall init))
+            (vs.jit.runtime-abi/wuni-module-for mb init)  ;; uni-only shape → the uni frame
+            ;; A body that BUILDS a collection (a `{}` / `[]` / `#{}` literal anywhere in it) takes the wxc frame — the
+            ;; host-call frame WITH the collection ABI appended, as the boot driver frames such ROOTS; the wext frame
+            ;; has no hm_create / vec_create. So does a body with a call past u.d8 that does not fold (sim-fixes-3 F20):
+            ;; its spread packs the arguments through that ABI (jit_wasm.vs w5-emit-spread).
+            (if (or (vs.jit-wasm/body-has-coll init)
+                    (vs.jit-wasm/body-has-spread-call init))
+              (vs.jit.runtime-abi/wxc-module-for mb init)
+              (vs.jit.runtime-abi/wext-module-for mb init)))))  ;; fixed-arity → the wext fn frame
+      (if (vs.jit-wasm/w3-root-host-call? init)  ;; a non-intrinsic CALL init → the wext-def frame
         (vs.jit.runtime-abi/wext-def-module-for mb node)
-      (do
-        (vs.jit.wasm-builder/header mb)
-        (vs.jit.wasm-builder/type-section-many mb (def-functypes))
-        (let [ipos (vs.jit.wasm-builder/import-section-begin mb 1)]
-          (vs.jit.wasm-builder/import-func mb (def-name-bytes) (def-store-bytes) 1)  ;; funcidx 0 = def_store T1
-          (vs.jit.wasm-builder/import-section-end mb ipos))
-        (vs.jit.wasm-builder/func-section-one mb)          ;; $entry : typeidx 0 (()→i32)
-        (vs.jit.wasm-builder/export-func-at mb 1)          ;; $entry funcidx = 1 (after 1 func import)
-        (vs.jit-wasm/set-def-store-funcidx mb 0)    ;; tell emit-wat-def the def_store funcidx ('WBUF' slot 12)
-        (let [positions (vs.jit.wasm-builder/code-begin mb 0)]
-          (vs.jit-wasm/emit-wat-def mb node 0)              ;; body → i32.const nameId; <init>; call def_store
-          (vs.jit.wasm-builder/code-end mb positions))
-        :emitted)))))
+        (do
+          (vs.jit.wasm-builder/header mb)
+          (vs.jit.wasm-builder/type-section-many mb (def-functypes))
+          (let [ipos (vs.jit.wasm-builder/import-section-begin mb 1)]
+            (vs.jit.wasm-builder/import-func mb (def-name-bytes)
+                                             (def-store-bytes) 1)  ;; funcidx 0 = def_store T1
+            (vs.jit.wasm-builder/import-section-end mb ipos))
+          (vs.jit.wasm-builder/func-section-one mb)  ;; $entry : typeidx 0 (()→i32)
+          (vs.jit.wasm-builder/export-func-at mb 1)  ;; $entry funcidx = 1 (after 1 func import)
+          (vs.jit-wasm/set-def-store-funcidx mb 0)  ;; tell emit-wat-def the def_store funcidx ('WBUF' slot 12)
+          (let [positions (vs.jit.wasm-builder/code-begin mb 0)]
+            (vs.jit-wasm/emit-wat-def mb node 0)  ;; body → i32.const nameId; <init>; call def_store
+            (vs.jit.wasm-builder/code-end mb positions))
+          :emitted)))))
 
 ;; The DECLARE root — `(do (def a) (def b) …)` with no inits (jit_wasm.vs -u41-declare-root?):
 ;; the def_store frame def-module-for's plain def root uses, one `i32.const nameId · i32.const 0 · call def_store` per name
@@ -1326,10 +1329,26 @@
 
 ;; argc dispatch: nested (if (i32.eq argc pc_i) <arity_i body> <else>); a trailing
 ;; unreachable traps an argc matching no arity.
-(defn wmulti-emit-arm [mb fn i n gvfi curfi eqfi hfi k scb]
+;; AT MOST 7 FIXED PARAMS (2026-11-09): a compiler member past 7 params is re-framed
+;; as six plus a rest and every call packs its trailing args through a by-name `cons`
+;; (program_runtime.vs wide_def / va_call) — this member's record carried the `cons` /
+;; `seq-rest` leaves for its own self-call; inside the builder that `cons` reaches
+;; vs-seq → strict-equal? (the L-AGG defect, macros.vs -agg-extract-3's note; the gate
+;; scripts/check-member-arity). So the six invariant frame args ride ONE vector
+;; cx = [gvfi curfi eqfi hfi k scb] — a vector literal built once by wmulti-module-for,
+;; read by index with `nth`, this file's own idiom (wmulti-vec-set, wmulti-local-bytes;
+;; compiler-members.md: a vector literal and `nth` are member-safe) — and the self-call
+;; passes it through. Body otherwise unchanged.
+(defn wmulti-emit-arm [mb fn i n cx]
   (if (< i n)
     (let [arity (arity-nth fn i)
-          pc    (param-count arity)]
+          pc    (param-count arity)
+          gvfi  (nth cx 0)
+          curfi (nth cx 1)
+          eqfi  (nth cx 2)
+          hfi   (nth cx 3)
+          k     (nth cx 4)
+          scb   (nth cx 5)]
       (vs.jit.wasm-builder/local-get mb 0)                  ;; argc
       (vs.jit.wasm-builder/i32-const mb pc)
       (vs.jit.wasm-builder/i32-eq mb)
@@ -1344,7 +1363,7 @@
         (vs.jit-wasm/w5-emit-as mb (ir-body arity) env (vs.jit-wasm/w6-mt-host))
         (when sc (vs.jit-wasm/w5-emit-sc-close-all mb env 1 0 (vs.jit-wasm/w6-mt-host))))
       (vs.jit.wasm-builder/wasm-buffer-else mb)
-      (wmulti-emit-arm mb fn (inc i) n gvfi curfi eqfi hfi k scb)
+      (wmulti-emit-arm mb fn (inc i) n cx)
       (vs.jit.wasm-builder/wasm-buffer-end mb)
       :ok)
     (vs.jit.wasm-builder/wasm-buffer-byte mb 0x00)))                 ;; unreachable — argc matched no arity
@@ -1445,7 +1464,7 @@
           (vs.jit-wasm/mark-numbox-scratch mb (+ maxslot 2))
           ;; L24: the scope block [f64 park, i32, i64 park, K handles] after the numbox pair (wasm maxSlot+4)
           (let [positions (vs.jit-wasm/wuni-code-begin mb (vs.jit-wasm/wext-sc-local-bytes (wmulti-local-bytes fn maxa maxslot) sck))]
-            (wmulti-emit-arm mb fn 0 (arity-count fn) -1 -1 -1 hfi sck (+ maxslot 4))   ;; standalone frame — no getvar/cursor/eq import
+            (wmulti-emit-arm mb fn 0 (arity-count fn) [-1 -1 -1 hfi sck (+ maxslot 4)])   ;; cx = [gvfi curfi eqfi hfi k scb]: standalone frame — no getvar/cursor/eq import
             (vs.jit-wasm/wuni-code-end mb positions))
           :emitted)))))
 

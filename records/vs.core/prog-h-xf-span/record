@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog-h-xf-span
+source src/vs/core.vs
+span sha256:398a2efd067c985192a3e96b623b0b32c17caf2d5e042f1803ed26f05792f417 387
+module fn fn.wasm sha256:93b60ae8ce0f54c7cc4aa8b82865604c14f709bcbd1eb41937f781cb1cabca1d 689 kind=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "vs.core/prog-h-hof-comp"
+layout value
+minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65

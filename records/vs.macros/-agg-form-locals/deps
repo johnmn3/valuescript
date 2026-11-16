@@ -1,0 +1,16 @@
++
+<
+>
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-fnth
+vs.macros/-val-eq
+vs.macros/add-binding-locals
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core
