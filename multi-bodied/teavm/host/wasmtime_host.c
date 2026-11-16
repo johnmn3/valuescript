@@ -779,6 +779,40 @@ static wasm_trap_t *cb(void *env, wasmtime_caller_t *caller,
         results[0].of.i32 = 1;
         return NULL;
     }
+    if (strcmp(mod, "teavmJso") == 0 && strcmp(name, "isPrimitive") == 0 && nresults) {
+        /* Node: `(value, type) => typeof value === type || value === null`. Strict-mode images check every value
+         * they take from the host this way (the guest's args: getProperty, wrapObject, isPrimitive(v, "string")). */
+        Obj *a = nargs > 0 && args[0].kind == WASMTIME_EXTERNREF ? obj_from_extern(cx, &args[0].of.externref) : NULL;
+        Obj *t = nargs > 1 && args[1].kind == WASMTIME_EXTERNREF ? obj_from_extern(cx, &args[1].of.externref) : NULL;
+        int is_null = nargs > 0 && args[0].kind == WASMTIME_EXTERNREF &&
+                      (wasmtime_externref_is_null(&args[0].of.externref) || (a && a->tag == TAG_NULL));
+        const char *ty = "object";
+        if (a) switch (a->tag) {
+            case TAG_STR: ty = "string"; break;
+            case TAG_NUM: ty = "number"; break;
+            case TAG_BOOL: ty = "boolean"; break;
+            case TAG_FN: ty = "function"; break;
+            case TAG_UNDEF: ty = "undefined"; break;
+            default: ty = "object"; break;
+        }
+        const char *want = t && t->tag == TAG_STR && t->utf8 ? t->utf8 : "";
+        results[0].kind = WASMTIME_I32;
+        results[0].of.i32 = (is_null || strcmp(ty, want) == 0) ? 1 : 0;
+        return NULL;
+    }
+    if (strcmp(mod, "teavmJso") == 0 && strcmp(name, "defineMethod") == 0) {
+        /* Node: cls.prototype[name] = a function calling fn(this, ...). This host keeps one member table per class
+         * (class_put, as defineStaticMethod): an instance method is found there by name. The result is void. */
+        Obj *cls = nargs > 0 && args[0].kind == WASMTIME_EXTERNREF ? obj_from_extern(cx, &args[0].of.externref) : NULL;
+        Obj *nm = nargs > 1 && args[1].kind == WASMTIME_EXTERNREF ? obj_from_extern(cx, &args[1].of.externref) : NULL;
+        if (cls && nm && nm->tag == TAG_STR && nargs > 2 && args[2].kind == WASMTIME_FUNCREF &&
+            !wasmtime_funcref_is_null(&args[2].of.funcref)) {
+            Obj *fn = obj_new(TAG_FN);
+            record_fn(cx, &fn->fn, &args[2].of.funcref);
+            class_put(cls, nm, fn);
+        }
+        return NULL;
+    }
     if (strcmp(mod, "teavmJso") == 0 && strcmp(name, "isUndefined") == 0 && nresults) {
         /* Node: `(o) => typeof o === "undefined"`. A null externref is JS null. */
         Obj *a = nargs > 0 && args[0].kind == WASMTIME_EXTERNREF ? obj_from_extern(cx, &args[0].of.externref) : NULL;
