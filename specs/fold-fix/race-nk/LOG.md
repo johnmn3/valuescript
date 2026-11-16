@@ -245,3 +245,25 @@ interleaved, load1 0.99–1.23 at the best runs, input set NK1, every hash = cfa
 | 2 | best fold ≤1.1× bench_stream | v500k 0.69× / 1.12×; m5 0.50× / 0.44× | 3 of 4 PASS; v500k 4w 1.12× (0.3 ms over) | v500k 1.11× / 1.67× |
 | 3 | cfast parity | m5 2.33× / 3.39× | FAIL | 3.4× / 6.4× |
 | 4 | — | not measured | — | — |
+
+## 2026-11-16 4:30 PM ET — Step 1: where the v500k 4w fold's last ms go; R3 change list (frozen)
+- Phase timing (probe p7: R2 helpers verbatim, main-thread marks; worker clocks are per-instance, only their durations
+  are comparable): from the site, 0.6 ms prelude (take + tail), 4 units of 5–12 ms (125k rows each; the spread is the
+  box), ~1 ms dispatch, merge 0.25 ms, rt-row-map 3.2 ms, give 0.16 ms.
+- perf (vanilla R2, v500k 4w, 20 kHz, VS_MESH_PROFILER=perfmap): the site form's main-thread samples split ~half
+  helper/capture defs (prog-h-def-meta! → def-var! → ns-intern! → ns-update! → place-swap! → rt-passoc / hm_assoc_off;
+  merge, kvmap-own, list for the defn meta) and half __row-try (rt-row-map 97 of 151: vec_from_slots 52 → seal_block /
+  SHA-256). Leaf w198 (SHA-256 compress) is ~19 % of the site form.
+- The 16 ROW helpers are a constant text (rd-helper-text) the analyzer emits INTO each site form as defns, so every fold
+  interns 16 vars through the namespace db inside its own window. Probe p8a/p8b (R2 pair, v500k 4w, 7 interleaved runs,
+  output hash equal): defs inside the window min 18 / median 18 ms; the same helpers bound by one `let`, min 12 / median
+  16. m5: 1w 162–178 (defs) vs 154–162 (let); 4w 52–80 vs 57–75 — the scan is no slower as a closure.
+- muse's pair 14 (origin/1brc 0090a5d17, PAIR14-SEQFIX: vs-seq's HAMT arm in two passes; their fmtp2 medians seq-only
+  2,305 → 1,609 µs, walk-keys 16,094 → 10,560) merged into this branch (553fec550) at the operator's word.
+R3 change list (frozen): (1) ROWLET — r3/apply_rowlet_an.py: rd-site-form-row binds every helper but __row-pool as a
+local of the site's def (`(def S (let [<helpers>] <guarded fast path>))`; __row-pool stays a var, the window pool a
+re-evaluated site reuses); (2) PAIR14-SEQFIX — r3/apply_seqfix.py, muse's applier verbatim. Precheck in the clone
+(R2's records, core_vars pinned): stale 2 (vs.analyzer/rd-site-form-row, vs.core/vs-seq), doubled 0, no kernel-port
+stale → one serial mint of analyzer.vs + core.vs, check, link, land. r3/r3-build.sh, r3/r3-chain.sh (bars through `vs`).
+Not in R3, named: the 3 capture defs (~0.5 ms; the chunk path's cap registry shares their names); rt-row-map's
+vector seals (moving them to pending only moves them into the HAMT seal).
