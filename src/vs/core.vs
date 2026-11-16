@@ -297,6 +297,7 @@
 (declare rt-re-groups rt-re-matcher rt-re-matches rt-re-pattern rt-re-seq rt-read-mark)
 (declare rt-reader-meta-form rt-regex? rt-region-ctr rt-rethrow rt-rgxl rt-root-meta)
 (declare rt-root-with-meta rt-roster rt-scat rt-seal-eq rt-seq-from rt-seq-from-raw rt-seq-mark)
+(declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
 (declare rt-seqat rt-seqkind rt-seqn rt-seqview? rt-set-assoc rt-set-flag rt-tuple? rt-long?)
 (declare rt-set? rt-setof rt-shape-register rt-sort rt-sorted-by rt-sorted-cmp)
 (declare rt-sorted-compare rt-sorted-map0 rt-sorted-seek rt-sorted-set0 rt-sorted? rt-ssub)
@@ -12335,12 +12336,13 @@
 (defn prog-h-str1n [x] (if (rt-num? x) (rt-str1 x) (prog-h-str1 x)))
 (defn prog--str--1 [a] (if (rt-text? a) a (if (rt-num? a) (rt-str1 a) (if (deferred-text? a) (materialise-text! a) (prog-h-str1 a)))))
 (defn prog--str--2 [a b] (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))))
-(defn prog--str--3 [a b c] (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))))
-(defn prog--str--4 [a b c d] (rt-scat (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))) (if (rt-text? d) d (prog-h-str1n d))))
-(defn prog--str--5 [a b c d e] (rt-scat (rt-scat (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))) (if (rt-text? d) d (prog-h-str1n d))) (if (rt-text? e) e (prog-h-str1n e))))
-(defn prog--str--6 [a b c d e f] (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))) (if (rt-text? d) d (prog-h-str1n d))) (if (rt-text? e) e (prog-h-str1n e))) (if (rt-text? f) f (prog-h-str1n f))))
-(defn prog--str--7 [a b c d e f g] (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))) (if (rt-text? d) d (prog-h-str1n d))) (if (rt-text? e) e (prog-h-str1n e))) (if (rt-text? f) f (prog-h-str1n f))) (if (rt-text? g) g (prog-h-str1n g))))
-(defn prog--str--8 [a b c d e f g h] (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))) (if (rt-text? c) c (prog-h-str1n c))) (if (rt-text? d) d (prog-h-str1n d))) (if (rt-text? e) e (prog-h-str1n e))) (if (rt-text? f) f (prog-h-str1n f))) (if (rt-text? g) g (prog-h-str1n g))) (if (rt-text? h) h (prog-h-str1n h))))
+;; PAIR12-STRN (box 2026-11-16): str/3..8 are ONE rt-scatn (one staging buffer, one leaf); see pair12/apply_strn_core.py
+(defn prog--str--3 [a b c] (rt-scatn (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b)) (if (rt-text? c) c (prog-h-str1n c)) "" "" "" "" ""))
+(defn prog--str--4 [a b c d] (rt-scatn (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b)) (if (rt-text? c) c (prog-h-str1n c)) (if (rt-text? d) d (prog-h-str1n d)) "" "" "" ""))
+(defn prog--str--5 [a b c d e] (rt-scatn (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b)) (if (rt-text? c) c (prog-h-str1n c)) (if (rt-text? d) d (prog-h-str1n d)) (if (rt-text? e) e (prog-h-str1n e)) "" "" ""))
+(defn prog--str--6 [a b c d e f] (rt-scatn (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b)) (if (rt-text? c) c (prog-h-str1n c)) (if (rt-text? d) d (prog-h-str1n d)) (if (rt-text? e) e (prog-h-str1n e)) (if (rt-text? f) f (prog-h-str1n f)) "" ""))
+(defn prog--str--7 [a b c d e f g] (rt-scatn (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b)) (if (rt-text? c) c (prog-h-str1n c)) (if (rt-text? d) d (prog-h-str1n d)) (if (rt-text? e) e (prog-h-str1n e)) (if (rt-text? f) f (prog-h-str1n f)) (if (rt-text? g) g (prog-h-str1n g)) ""))
+(defn prog--str--8 [a b c d e f g h] (rt-scatn (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b)) (if (rt-text? c) c (prog-h-str1n c)) (if (rt-text? d) d (prog-h-str1n d)) (if (rt-text? e) e (prog-h-str1n e)) (if (rt-text? f) f (prog-h-str1n f)) (if (rt-text? g) g (prog-h-str1n g)) (if (rt-text? h) h (prog-h-str1n h))))
 ;; a Java object's rendering in `str` is its toString, as Clojure's str reads any object (UP1 D5): a Throwable's
 ;; "<class>: <message>" (an ex-info's data after it), and any other object of a class a shim registers a toString
 ;; for, that toString — through vs.interop (" vs-str-object", installed at its load), the reading its own java-str
