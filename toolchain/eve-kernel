@@ -10,14 +10,23 @@
 # The analysis roots are eve's `:vs` host row (eve/hosts.edn, read below) — eve's own adapters for ValueScript — then
 # eve's shared code (eve/src).
 #
+# THE EVE TREE is the directory beside vs/ (<parent>/eve), or the one VS_EVE_ROOT names — the launcher's own rule
+# (scripts/vs-wasm-leg eve_vs_roots), so a set is generated from the tree every `vs compile` / `vs test` reads.
+#
 # Without --check each set's module is written in place. With --check each is regenerated into the work directory and
 # compared byte for byte with the committed file: `EVE-KERNEL <module> FRESH` or `STALE`; exit 1 on any STALE.
-# --set <name> runs one set (default: every set). Work files in vs/.work/eve-kernel (EVE_KERNEL_WORK). Needs wasmtime
-# and wabt's wasm2wat.
+# --set <name> runs one set (default: every set). Work files in vs/.work/eve-kernel (EVE_KERNEL_WORK); the module a
+# --check regenerated stays there as regen-<set>.vs (a STALE one's difference is `diff` away). Needs wasmtime and wabt's
+# wasm2wat.
 set -uo pipefail
 VS="$(cd "$(dirname "$0")/.." && pwd)"
 R="${VS%/*}"
-E="$R/eve"
+# the eve tree: beside vs/ unless VS_EVE_ROOT names one (header). Absolute and EXPORTED: the launcher composes each
+# set's compile (--print-argv below) and appends its own eve roots after VS_CLJ_ROOTS, so unexported a namespace this
+# tree's roots do not hold would be read from the tree beside vs/ — two eve trees in one module.
+E="${VS_EVE_ROOT:-$R/eve}"
+[ -d "$E" ] && E="$(cd "$E" && pwd)"
+export VS_EVE_ROOT="$E"
 check=0; only=""
 while [ $# -gt 0 ]; do
   case "$1" in --check) check=1 ;; --set) shift; only="${1:-}" ;; esac
@@ -29,9 +38,11 @@ case "$work" in "$R"/*) ;; *) echo "EVE-KERNEL: FATAL the work directory must li
 rel() { echo "${1#"$R"/}"; }
 # VS is one more host of eve (the operator, 2026-10-28: eve's cljc is parsed and run as-is, "using VS adapters where
 # necessary — like the rest of the eve languages do"): the analysis roots are eve's own `:vs` host row in eve/hosts.edn —
-# the adapter roots eve ships for ValueScript, in eve's order — then eve's shared code (eve/src). Nothing is chosen here.
+# the adapter roots eve ships for ValueScript, in eve's order — then eve's shared code (eve/src). Nothing is chosen here:
+# EVERY root of the row is read, as the launcher reads it (eve_vs_roots) — release/eve-0.9.3.2's row opens with
+# "apps/network-atoms/src", where eve.net's codec, snapshot and atom live there (they were under eve/src before).
 host_roots() {
-  sed -n '/^ *:vs  *\[/,/\]/p' "$E/hosts.edn" | grep -o '"adapters/[^"]*"' | tr -d '"' | sed "s|^|$E/|" | paste -sd:
+  sed -n '/^ *:vs  *\[/,/\]/p' "$E/hosts.edn" | grep -o '"[^"]*"' | tr -d '"' | sed "s|^|$E/|" | paste -sd:
 }
 HR="$(host_roots)"
 [ -n "$HR" ] || { echo "EVE-KERNEL: FATAL no :vs host row in $(rel "$E/hosts.edn")"; exit 1; }
@@ -89,7 +100,7 @@ for s in "${SETS[@]}"; do
     wasm2wat --enable-threads --enable-exceptions --generate-names --fold-exprs "$m" -o "${m%.wasm}.wat" \
       || { echo "EVE-KERNEL: FATAL $set: wasm2wat $(basename "$m")"; exit 1; }
   done
-  mkdir -p "$(dirname "$VS/$out")"
+  [ "$check" = 1 ] || mkdir -p "$(dirname "$VS/$out")"   # a --check writes nothing in the tree
   fail() { echo "EVE-KERNEL: FATAL $set: $(grep -m1 -E 'eve-kernel:|RUN-TRIP|out of memory|trap' "$1" | cut -c1-300)"; exit 1; }
   # the records it emits, then their forms a batch of 8 a process (one process cannot read them all: eve-kernel.vs's
   # header), then the module: the forms in plan order and the dispatch
@@ -113,6 +124,7 @@ for s in "${SETS[@]}"; do
   { [ $? -eq 0 ] && [ -s "$work/out.vs" ]; } || fail "$work/emit-$set.log"
   if [ "$check" = 1 ]; then
     if cmp -s "$work/out.vs" "$VS/$out"; then echo "EVE-KERNEL $out FRESH"; else echo "EVE-KERNEL $out STALE"; bad=1; fi
+    cp "$work/out.vs" "$work/regen-$set.vs"
   else
     cp "$work/out.vs" "$VS/$out"; echo "EVE-KERNEL wrote $out ($(tail -1 "$work/emit-$set.log"))"
   fi

@@ -1,0 +1,31 @@
+| namespace | files composed | from eve | bytes from eve | absent namespaces (required by) |
+|---|---:|---:|---:|---|
+| `eve.flat` | 1 | 1 | 3,955 | — |
+| `eve.flat.source` | 1 | 1 | 1,222 | — |
+| `eve.flat.sio` | 16 | 14 | 318,599 | — |
+| `eve.flat.contract` | 1 | 1 | 7,028 | — |
+| `eve.flat.image` | 72 | 68 | 1,270,361 | — |
+| `eve.flat.chunk` | 26 | 24 | 373,874 | — |
+| `eve.flat.check` | 19 | 17 | 145,480 | — |
+| `eve.flat.build` | 61 | 57 | 1,068,445 | — |
+| `eve.flat.place` | 33 | 30 | 472,973 | — |
+| `eve.flat.freeze` | 70 | 66 | 1,251,987 | — |
+| `eve.flat.sister` | 37 | 34 | 638,062 | — |
+| `eve.flat.column` | 1 | 1 | 37,309 | — |
+| `eve.flat.container` | 5 | 4 | 41,900 | — |
+| `eve.flat.io` | 28 | 26 | 421,556 | — |
+| `eve.flat.stream` | 74 | 70 | 1,369,897 | — |
+| `eve.flat.transfer` | 73 | 69 | 1,322,910 | — |
+| `eve.flat.transit` | 71 | 67 | 1,256,617 | — |
+| `eve.deftype` | 49 | 45 | 785,295 | — |
+| `eve.dataset` | 54 | 50 | 869,849 | — |
+| `eve.array` | 52 | 48 | 849,253 | — |
+| `eve.atom` | 69 | 65 | 1,219,802 | — |
+| `eve.map` | 56 | 52 | 953,608 | — |
+| `eve.set` | 53 | 49 | 872,243 | — |
+| `eve.hamt-util` | 5 | 4 | 40,082 | — |
+| `eve.net.codec` | 19 | 17 | 176,443 | — |
+| `eve.net.snapshot` | 23 | 21 | 210,111 | — |
+| `eve.tally` | 18 | 16 | 371,876 | — |
+| `eve.deftype-proto.alloc` | 15 | 13 | 310,450 | — |
+| `eve.host` | 2 | 1 | 6,198 | — |

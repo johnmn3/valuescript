@@ -10,15 +10,19 @@ ns="$1"; eve="${2:-/home/user/eve-0932-pin}"; label="${3:-default}"
 S="${PROBE_SCRATCH:-/tmp/claude-0/-home-user/ea8fc796-f5aa-5712-9a6c-5cecab4dd24f/scratchpad/eve-pin/probes}"
 d="$S/$(printf '%s' "$ns" | tr './' '__')-$label-$(date +%s%N | cut -c1-13)"
 mkdir -p "$d" && cd "$d" || exit 1
-if [ -n "${PROBE_BODY:-}" ]; then printf '%s\n' "$PROBE_BODY" > probe.vs
+if [ -n "${PROBE_FILE:-}" ]; then cp "$PROBE_FILE" probe.vs
+elif [ -n "${PROBE_BODY:-}" ]; then printf '%s\n' "$PROBE_BODY" > probe.vs
 else printf '(ns flatprobe.main (:require [%s]))\n(println "LOADED %s")\n' "$ns" "$ns" > probe.vs; fi
 t0=$(date +%s)
-VS_EVE_ROOT="$eve" timeout "${PROBE_TIMEOUT:-1200}" "$VS/bin/vs" compile probe.vs -o probe.wasm > compile.out 2> compile.err; rc=$?
+# PROBE_ENV: more environment for the compile, space-separated NAME=value words (the session posture:
+#   PROBE_ENV="VS_CLI_HOST=embed VS_CLI_COMPILE=session"); PROBE_ROOTS: VS_CLJ_ROOTS for it (a test root read before eve's)
+# shellcheck disable=SC2086
+env ${PROBE_ENV:-} ${PROBE_ROOTS:+VS_CLJ_ROOTS=$PROBE_ROOTS} VS_EVE_ROOT="$eve" timeout "${PROBE_TIMEOUT:-1200}" "$VS/bin/vs" compile probe.vs -o probe.wasm > compile.out 2> compile.err; rc=$?
 t1=$(date +%s)
 sz=0; [ -f probe.wasm ] && sz=$(wc -c < probe.wasm)
 echo "PROBE ns=$ns label=$label eve=$(git -C "$eve" rev-parse --short HEAD 2>/dev/null) vs=$(git -C "$VS" rev-parse --short HEAD) compile-rc=$rc wall=$((t1-t0))s wasm=${sz}B dir=$d ${PROBE_ENV:+env=[$PROBE_ENV]}"
 echo "  receipts(stdout): $(tr '\n' ' ' < compile.out | cut -c1-200)"
-first="$(grep -n -m1 -E '^(X|V|G|E) |trap|TRIP|out of memory|FATAL|vs: |error' compile.err | cut -c1-900)"
+first="$(grep -n -m1 -E '^(X|G) |^V [0-9]+ 0 |trap|TRIP|out of memory|FATAL|^vs: |rror' compile.err | cut -c1-900)"
 [ -n "$first" ] && echo "  FIRST-REFUSAL: $first"
 nx=$(grep -c -E '^X ' compile.err); nv=$(grep -c -E '^V [0-9]+ 0 ' compile.err); nu=$(grep -c 'unresolved callee' compile.err)
 echo "  rows: X=$nx V-gapped=$nv unresolved-callee=$nu; stderr lines=$(wc -l < compile.err)"

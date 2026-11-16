@@ -103,8 +103,8 @@ def read_form(s, i, feats):
         # tagged literal / symbolic value (##Inf) / #:ns{}
         m = re.match(r'#[#:A-Za-z0-9_\-./]*', s[i:])
         tag = m.group(0); j = i + len(tag)
-        if tag.startswith('##'): 
-            t, j = read_form(s, j, feats); return (tag + (t or ''), j)
+        if tag.startswith('##'):   # a symbolic value (##Inf, ##NaN): complete by itself
+            return (tag, j)
         t, j = read_form(s, j, feats); return (tag + ' ' + (t or ''), j)
     m = re.match(r'[^\s,()\[\]{}";]+', s[i:])
     return (m.group(0), i + len(m.group(0)))

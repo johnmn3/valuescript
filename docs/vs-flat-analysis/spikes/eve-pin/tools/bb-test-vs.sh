@@ -11,6 +11,12 @@ cp -r "$src" "$S/eve" || exit 1
 rm -rf "$S/eve/.git"   # a worktree's .git pointer file: the copy is a plain tree
 cd "$S/eve" || exit 1
 export PATH="$VS/bin:$PATH"
+# BB_EXTRA_LIB_ROOTS (colon-separated, relative to the copy): more roots for the launcher (VS_LIB_ROOTS) — a DIAGNOSTIC
+# run past a namespace the task's own roots do not hold; the task's VS_CLJ_ROOTS are untouched
+if [ -n "${BB_EXTRA_LIB_ROOTS:-}" ]; then
+  VS_LIB_ROOTS="$(printf '%s' "$BB_EXTRA_LIB_ROOTS" | tr : '\n' | sed "s|^|$S/eve/|" | paste -sd:)"; export VS_LIB_ROOTS
+  echo "BB-TEST-VS diagnostic: VS_LIB_ROOTS=$VS_LIB_ROOTS"
+fi
 echo "BB-TEST-VS label=$label source=$src ($(git -C "$src" rev-parse --short HEAD)) copy=$S/eve vs=$(command -v vs) ($(git -C "$VS" rev-parse --short HEAD)) bb=$(bb --version) wasmtime=$(wasmtime --version)"
 t0=$(date +%s)
 VS_EVE_ROOT="$S/eve" timeout "${BB_TIMEOUT:-2400}" bb test:vs; rc=$?
