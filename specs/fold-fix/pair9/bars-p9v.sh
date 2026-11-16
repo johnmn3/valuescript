@@ -11,7 +11,7 @@ echo "inputs pinned: v500k 384cedfe m5 d28af308 cfast 6d35feb5 · pair $(sha256s
 [ -f $B/bin/van$P.threads.wasm ] || bash $LAD build van$P $V $PR/vanilla_main.vs
 [ -f $B/bin/bs$P.threads.wasm ] || bash $LAD build bs$P $V $V/bench/1brc/bench_stream.vs
 for p in van bs; do echo "PROGRAM $p: pair9 $(sha256sum < $O/${p}9.threads.wasm 2>/dev/null|cut -c1-16) this $(sha256sum < $B/bin/$p$P.threads.wasm|cut -c1-16)"; done
-bash $H/calm-gate.sh ${CALM_WAIT:-2700}
+bash $H/calm-gate.sh ${CALM_WAIT:-2700} bars-$P
 for r in $(seq 1 $REPS); do for d in m5 v500k; do for w in 1 4; do
   echo "load1=$(cut -d' ' -f1 /proc/loadavg) rep=$r"
   VL_REP=$r bash $LAD ref $B/$d.txt $w
