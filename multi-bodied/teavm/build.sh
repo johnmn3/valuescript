@@ -162,7 +162,7 @@ if [ "${LATE:-1}" = 1 ] || [ "${LATE_PARTS:-0}" != 0 ]; then
   # open world (C2 G2.4): the host pool run-time deftype / reify / defrecord classes rebadge
   # (one shape per exact base-interface set in late/shapes.txt) and the run-time interface pool
   $JC -d "$WORK/c/lategen" -cp "$CLJ" "$HERE/late/gen/spike/late/GenHosts.java"
-  $J -cp "$WORK/c/lategen:$WORK/c/app:$CLJ" spike.late.GenHosts "$WORK/c/lategen" "${LATE_POOL:-32}" "${LATE_IFACES:-64}" "$HERE/late/shapes.txt" "$WORK/c/lategen/host-shapes.txt"
+  $J -cp "$WORK/c/lategen:$WORK/c/app:$CLJ" spike.late.GenHosts "$WORK/c/lategen" "${LATE_POOL:-$([ "${LATE_PARTS:-0}" != 0 ] && echo 128 || echo 32)}" "${LATE_IFACES:-64}" "$HERE/late/shapes.txt" "$WORK/c/lategen/host-shapes.txt"
   # BridgesX: bytecode bridges (ASM) for base types Java source cannot name (default package, shadowed package)
   mkdir -p "$WORK/c/app/spike/late" && cp "$WORK/c/lategen/spike/late/BridgesX.class" "$WORK/c/app/spike/late/"
   $JC -d "$WORK/c/app" -cp "$WORK/c/stubs:$WORK/c/app:$CLJ:$FORK_CP" \
@@ -244,6 +244,34 @@ if [ "${LATE_PARTS:-0}" != 0 ] && [ -z "${LATE_EXCLUDE:-}" ]; then
     done > "$LATE_EXCLUDE"
   fi
   say "LATE_EXCLUDE generated $(wc -l < "$LATE_EXCLUDE") classes from $CLS (kept $MAIN_CLASS)"
+fi
+# A class leaves the core only if the late compiler takes it. The candidates are compiled here, before the core is
+# emitted (acceptance needs the bridge census and the host shapes, not the core), and every class it refuses stays in
+# the core; a class that named a refused one is refused on the next round (no bridge reaches a core class the census
+# never saw), so the rounds repeat until nothing is refused. Measured on base-compare's domain image, round 1: 3,829
+# of 3,870 taken; the 41 were eve.flat.chunk's proxies (a run-time class cannot extend APersistentMap), what names
+# them, and namespace loaders past the host pool (LATE_POOL, below).
+if [ "${LATE_PARTS:-0}" != 0 ] && [ -n "${LATE_EXCLUDE:-}" ] && [ -s "$LATE_EXCLUDE" ] && [ -z "${LATE_EXCLUDE_ASIS:-}" ]; then
+  CLS=${LATE_AOT_CLASSES:-$WORK/c/app}
+  COVC=$WORK/c/covcheck; rm -rf "$COVC" && mkdir -p "$COVC"
+  $JC --release 21 -d "$COVC" "$HERE/late/preflight/src/org/teavm/classlib/java/lang/TLateOverlay.java"
+  $JC --release 21 -cp "$COVC:$WORK/c/app:$WORK/c/stubs:$CLJ:$FORK_CP" -d "$COVC" "$HERE"/late/src/spike/late/*.java "$HERE/late/gen/spike/late/Coverage.java"
+  for round in 1 2 3 4 5 6 7 8; do
+    SET=$WORK/c/covset; rm -rf "$SET" && mkdir -p "$SET"
+    while IFS= read -r name; do
+      [ -z "$name" ] && continue
+      rel=${name//./\/}.class
+      [ -f "$CLS/$rel" ] && { mkdir -p "$SET/$(dirname "$rel")"; cp -l "$CLS/$rel" "$SET/$rel" 2>/dev/null || cp "$CLS/$rel" "$SET/$rel"; }
+    done < "$LATE_EXCLUDE"
+    $J -Xmx2g -Dcov.refused="$WORK/late-refused.txt" -cp "$COVC:$WORK/c/app:$WORK/c/stubs:$CLJ:$FORK_CP" spike.late.Coverage "$SET" | head -1
+    R=$(wc -l < "$WORK/late-refused.txt")
+    say "LATE_EXCLUDE round $round: $(wc -l < "$LATE_EXCLUDE") candidates, $R refused"
+    [ "$R" = 0 ] && break
+    grep -vxFf "$WORK/late-refused.txt" "$LATE_EXCLUDE" > "$LATE_EXCLUDE.next" || true
+    mv "$LATE_EXCLUDE.next" "$LATE_EXCLUDE"
+    [ "$round" = 8 ] && { say "BUILD-INCOMPLETE: LATE_EXCLUDE still refusing after 8 rounds"; exit 3; }
+  done
+  rm -rf "$SET"
 fi
 if [ -n "${LATE_EXCLUDE:-}" ]; then EXCLUDE_PROP="-Dspike.late.exclude=$LATE_EXCLUDE"; fi
 # The entry class must exist under its MUNGED name (gen-class munges

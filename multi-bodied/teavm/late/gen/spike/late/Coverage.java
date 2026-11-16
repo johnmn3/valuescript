@@ -60,6 +60,7 @@ public class Coverage {
       }
     }
     int ok = 0, bad = 0; long bytes = 0, t0 = System.nanoTime();
+    List<String> refused = new ArrayList<>();   // cov.refused=<file>: the classes the late compiler did not take, one binary name a line
     TreeMap<String, Integer> why = new TreeMap<>();
     TreeMap<String, String> ex = new TreeMap<>();
     for (String n : order) {
@@ -77,6 +78,7 @@ public class Coverage {
         if (lc.kind == LateClass.OBJ && lc.name.startsWith(Late.STUB) && (Arrays.asList(lc.ifaces).contains("clojure/lang/IType") || Arrays.asList(lc.ifaces).contains("clojure/lang/IRecord"))) Late.declareForward(lc);
       } catch (Throwable t) {
         bad++;
+        refused.add(n.replace('/', '.'));
         String r = String.valueOf(t.getMessage());
         r = r.replaceAll("[a-z0-9_.]+\\$[A-Za-z0-9_$]+", "<cls>");
         if (r.length() > 110) r = r.substring(0, 110);
@@ -85,6 +87,7 @@ public class Coverage {
         ex.putIfAbsent(r, n);
       }
     }
+    if (System.getProperty("cov.refused") != null) Files.write(Paths.get(System.getProperty("cov.refused")), refused);
     System.out.println("COVERAGE classes=" + cls.size() + " ok=" + ok + " refused=" + bad + " module-bytes=" + bytes + " ms=" + (System.nanoTime() - t0) / 1000000);
     why.entrySet().stream().sorted((x, y) -> y.getValue() - x.getValue()).limit(40)
         .forEach(e -> System.out.println(String.format("%6d  %s   e.g. %s", e.getValue(), e.getKey(), ex.get(e.getKey()))));
