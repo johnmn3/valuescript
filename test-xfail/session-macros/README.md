@@ -18,3 +18,11 @@ What is known about the open one: `cons` called from code loaded for a defmacro 
 through a helper `defn` the macro calls. `list*`, `concat`, `list`, `vec`, `count` in the same position work; `cons` in
 a value def's init (`(def c (count (cons 1 nil)))`) works. Cause not found. eve.host's core macros are
 `(cons 'clojure.core/<name> args)`, so a program requiring eve.host spins the compile to its trap (260 s).
+
+## The route around (2026-11-16)
+
+`eve-vehicle <out-dir>` writes a scratch copy of vendor/eve whose eve.host avoids both open defects (its macros spelled
+out as top-level defmacros; `list*` for `cons`), read through `VS_EVE_ROOT=<out-dir>`. MEASURED on image f3dbd994:
+`eve_host_loads.vs` (a program requiring eve.host) prints `loaded 3`, rc 0, 71 s. Over vendor/eve itself it spins to a
+trap (260 s). A third shape seen on the way, not isolated further: a defmacro written by another macro's expansion
+(`(defcore)` -> `(do (defmacro …) …)`), once one of the written macros is used, spins the compile.

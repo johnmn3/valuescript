@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# eve-vehicle <out-dir> — a scratch copy of vendor/eve the session compile can load today (2026-11-16), for measuring
+# Eve on VS past the two open macro defects (README.md here). vendor/eve is never edited; the launcher reads the copy
+# through VS_EVE_ROOT=<out-dir>. Each change is the workaround of a named defect and nothing else:
+#   1. eve.host's `defcore` (a macro whose expansion is a `do` of defmacros) spelled out as its expansion: a
+#      macro-written defmacro, once used, spins the compile.
+#   2. `cons` in those macro bodies written `list*` / `concat`: cons in a loaded macro body spins.
+set -euo pipefail
+VS="$(cd "$(dirname "$0")/../.." && pwd)"; O="$1"
+rm -rf "$O"; cp -r "$VS/vendor/eve" "$O"
+python3 -I - "$O/adapters/core/vs/src/eve/host.vs" <<'PY'
+import sys
+p = sys.argv[1]; s = open(p).read()
+a = s.index('(defmacro ^:private defcore []'); b = s.index('(defcore)') + len('(defcore)')
+blk = s[a:b]; i = blk.index("'[") + 2; names = blk[i:blk.index(']', i)].split()
+out = [';; VEHICLE: defcore spelled out, list* for cons (test-xfail/session-macros/eve-vehicle)']
+out += ["(defmacro %s [& args] (list* 'clojure.core/%s args))" % (n, n) for n in names]
+out += ["(defmacro token [] (list 'clojure.core/volatile! nil))",
+        "(defmacro const-bytes [& args] (list* 'clojure.core/byte-array args))",
+        "(defmacro const-objects [& args] (list* 'clojure.core/object-array args))",
+        "(defmacro defdelay [nm & body] (list 'clojure.core/defonce nm (list* 'clojure.core/delay body)))",
+        "(defmacro vswap! [v f & more] (let [sym (gensym \"vol\")] (list 'let [sym v] (list 'clojure.core/vreset! sym"
+        " (list* f (list 'clojure.core/deref sym) more)))))"]
+s = s[:a] + '\n'.join(out) + s[b:]
+s = s.replace("(concat impls (cons 'Object impls))", "(concat impls (list 'Object) impls)")
+s = s.replace("(list 'try (cons 'do body)", "(list 'try (list* 'do body)")
+assert '(defcore)' not in s and "(cons '" not in s
+open(p, 'w').write(s)
+PY
+echo "eve-vehicle: $O (VS_EVE_ROOT=$O)"
