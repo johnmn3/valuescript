@@ -4,7 +4,8 @@
 # ValueScript source, no artifact and no compiler. It is a shell exec, not a Node process: MEASURED 2026-11-16 (race-nk
 # LOG), the Node launcher it replaces cost ~50 ms a call before vs-wasm-leg started (bin/vs --version 88 ms against
 # vs-wasm-leg --version 36 ms, node -e 0 35 ms). Resolved relative to this file (symlinks followed, as npm links bin/),
-# so `vs` works from any directory.
+# so `vs` works from any directory; no subshell unless the path is a symlink (each costs ~1 ms, MEASURED).
 src="${BASH_SOURCE[0]}"
 while [ -L "$src" ]; do d="$(cd -P "$(dirname "$src")" && pwd)"; src="$(readlink "$src")"; case "$src" in /*) ;; *) src="$d/$src" ;; esac; done
-exec bash "$(cd -P "$(dirname "$src")/.." && pwd)/scripts/vs-wasm-leg" --cli "$@"
+case "$src" in */*) d="${src%/*}" ;; *) d=. ;; esac
+exec bash "$d/../scripts/vs-wasm-leg" --cli "$@"
