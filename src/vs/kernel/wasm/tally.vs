@@ -1746,7 +1746,8 @@
      ;;   tally_transient_clear b  persistent!'s half: TRANSIENT off (the caller has guarded b)
      ;;   tally_transient_p b      1 when b's FLAGS say TRANSIENT, whoever owns it
      ;;   tally_refuse_transient v THE PUBLISH REFUSAL: a store that publishes v (an atom's slot — atom.vs atom_cas — or a
-     ;;                            var's root — vars.vs vr_store) traps when v is TRANSIENT
+     ;;                            var's root — vars.vs vr_store) traps when v is TRANSIENT and another thread's
+     ;;                            (TRANSFIX: the owner may publish its own transient)
      ;;   tally_linear_guard r     the LINEAR conj's guard (vec.vs vec_conj_lin_0, no TRANSIENT: its root is sealed every push):
      ;;                            a root another thread allocated traps; one on a shared owner-0 page passes (no one to
      ;;                            attribute it to — as the retired claim-on-first-write stamp let an unclaimed 0 pass)
@@ -1773,8 +1774,12 @@
          1))
      (wasm/defn tally_transient_p {:export true} [b]
        (tl_has b (wasm/global-get TALLY_F_TRANSIENT)))
+     ;; TRANSFIX (box 2026-11-15, John: "Clojure allows a transient in a def"): the owner thread may publish its own
+     ;; transient (a def / an atom slot holding it); a transient another thread owns still traps. Owner-only mutation
+     ;; (tally_transient_guard) and persistent!'s clear are unchanged.
      (wasm/defn tally_refuse_transient {:export true} [v]
-       (wasm/when (tl_has v (wasm/global-get TALLY_F_TRANSIENT)) (wasm/unreachable))
+       (wasm/when (tl_has v (wasm/global-get TALLY_F_TRANSIENT))
+         (wasm/when (wasm/zero? (tl_owner_is_me v)) (wasm/unreachable)))
        1)
      (wasm/defn tally_linear_guard [r]
        (wasm/let [ow :- :i32 (read_page_owner (page_of r))]
