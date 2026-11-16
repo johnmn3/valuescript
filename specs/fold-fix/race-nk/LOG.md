@@ -330,3 +330,19 @@ defs + __row-pool) ~0.7 ms, prelude 0.6, merge 0.25. Even both cuts named (paral
 ~0.7) leave ~15 vs 13: they ride the next pair, not a pair of their own.
 - Doorbell nap A/B (`vs-embed mesh` probe binary, VS_MESH_DB_NAP_US; vanilla R3 v500k 4w, 12 interleaved runs): cap 1 ms
   17 20 20 20 22 23 26 28 … (min 17, median 21); cap 50 µs min 20, median 23 — no gain; reverted, not committed.
+
+## 2026-11-16 5:20 PM ET — Step 2 (other half): THE SCAN-CEILING PROBE — same algorithm, hand-shaped wasm: ~10–15 % at 1w
+ceiling/ceilgen.py (tooling; a measuring aid): the ROW scan the builder emits is one `loop` state machine of ten
+loop-carried i64 values (wasm2wat of vanilla R2: 2,998 lines, every address i64 then wrapped). The probe keeps the
+algorithm byte for byte — the SWAR `;`/newline words, the word hash, the branchless tenths parse, open addressing over
+the same 32-byte slots, the same answers (rows, -1, -2) — written as nested row / word / probe / compare loops with i32
+addresses (`$scan_ceiling`), and routes the typed __row-scan entry (func 9470, after its four-long unbox, locals
+107–110) to it; the generic entry and the rest of the module are untouched.
+- m5 output = cfast's (4ca733e3dfa80073) through the probe.
+- m5 fold ms, 7 interleaved runs each, `vs-embed mesh`, load1 ≤0.63: compiled 1w 160 162 162 165 166 194 200 (min 160,
+  median 165) vs hand-shaped 138 145 146 152 156 166 167 (min 138, median 152); 4w compiled 68 71 72 73 75 82 84 vs
+  hand-shaped 47 55 61 62 65 66 72.
+Reading: the compiled scan sits within ~10–15 % (1w) of the same algorithm's hand-shaped wasm — codegen is not where
+Bar 3's 2.3× lives. The hand version is 27.6 ns/row at 1w (138 ms / 5M) against cfast's 19.9 ns/row TOTAL. What is
+left for Bar 3: the fixed costs (boot ~20 ms → the snapshot; format 25–29 ms; the vs layer ~6 ms) and the scan's
+algorithm (16-byte SIMD delimiter search, fewer mispredicted word-loop exits), not its codegen.
