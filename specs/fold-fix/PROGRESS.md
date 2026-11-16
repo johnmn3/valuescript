@@ -246,3 +246,25 @@ Battery reds (each traced to its producer; every one reproduces on the pair-6 ba
 OPEN producer (not fixed): any core `try` closing over 7+ locals trips eve-vector-raw the same way (FRRANGE's
 "core try whose body is a closure" note is this). A source fix belongs in the try lowering or in defining
 eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
+
+## 2026-11-15 10:08 PM ET — PORT PROVEN; PAIR 10 LANDED; batteries
+- **Port = pair 9, byte for byte**: wvs (this branch) landed builder 9bbdffd5, core dca2fa35, kernel b8e2bf4c; all 11 pair
+  files equal BANKED.sha256's pair9/pair. Two layout producers fixed at the source on the way:
+  - toolchain LAYOUT (d29818bbb): byform-land/chain/fast-loop/speed-gate read git as `REPO/vs/...` (monorepo); here the
+    git root IS vs/ -> "FATAL no committed manifest". Helper toolchain/git-layout (GITR + gp) serves both layouts.
+  - pair9v SETUP (0ca450bf5): bench inputs were symlinks outside the wasi preopen (errno 63); now hardlinked + pin-checked.
+  - First land's speed gate: 5.69 vs 5.46 s, ratio 1.04 STOP at load1 9.5 (same bytes passed 1.01 for pair 9). Re-run
+    on the same bytes queued behind the calm gate (sequence-linux.sh).
+- **Pair 10 landed** (wvs10): builder 2a9643d0, core 1917e936, kernel b8e2bf4c (program_runtime changes ride the builder's
+  kernel-port records). Land speed gate 5.98 vs 6.28 s, ratio 0.95 PASS. Mint (macros, analyzer, core scoped, jit_wasm,
+  backend) stale 0 · doubled 0, 780 s. Includes PAIR10-CORE, PAIR10-KERNEL, IDXOF. FRFOLD missed the launch (driver read
+  before staging) -> pair10b-frfold-linux.sh: scoped core.vs re-mint over pair 10, link, land, file_range.
+- **Batteries** (both 17/26; same consumer set):
+  pair9v standalone and pair 10: fold_par 61/6 (expected), rewrites 68/0, fold_site 30/0, agg 26/1 (expected) + 28/0,
+  pscr_cce (expected stop), split_lines 92/0, bytewin_d 126/0, edge 64/64, fold_fusion 163/0, comp_transducers 6/0,
+  **loopcall now fires** (A 11–12 ms, B/C 12, D ~580; b==c b==d a==-b true), **canonical_form rc 0** (66/17).
+  Still red: file_range (FRFOLD in 10b), idiomatic_fold, hint_h4 (r1/r2 units 0), pscr_agg rc=1, ctime-v4 (standalone
+  battery has no pair-6 base-tree: "PAIR HASH MISMATCH builder 53fdfd67 want fff078ba" — harness, not the pair).
+- **idiomatic_fold, next producer** (pair 10, IDXOF cleared the RUN-TRIP): now traps `unreachable` in _start ->
+  program/leg:def.set -> vars/vr-set -> vr_store -> func 844 (a guard `x == global 573 -> unreachable`). A top-level def
+  publishes a value the vars store refuses. OPEN.
