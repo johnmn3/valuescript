@@ -33,10 +33,11 @@ A measurement and reading unit: no product source of the tree is changed. Every 
    - *in the rung* (raw i64 / f64 in the frame): a loop iteration 0.9 ns; an inline byte, int32-field or memory-arm
      read 11 ns, about 9 of which is a scope the iteration opens and never uses;
    - *boxed, no block made*: a leg or row call is about 5 ns; a vector `nth` 175 ns, an `aget` 95 ns, a real call 24 ns;
-   - *the iteration makes or keeps one block*: **+480 ns and 160 B** — a number box past 4,095, any double, a value
-     read out of a `def` (477 ns), a stored element returned by a compiled row (605 ns for a double out of an array).
-     A fresh box RETURNED across a real call costs 1,755 ns; an atom `deref` 2,006 ns; a keyword `get` of a 4-key map
-     4,585 ns and 992 B.
+   - *the iteration makes or keeps one block*: **+480 to +520 ns and 160 B**, each further box +290 ns — a number
+     box past 4,095, any double, a value read out of a `def` (477 ns), a stored element returned by a compiled row
+     (605 ns for a double out of an array). A fresh box RETURNED across a real call costs 1,755 ns; an atom `deref`
+     2,006 ns; a keyword `get` of a 4-key map 4,585 ns and 992 B. A loop that hands its counter to a call runs
+     22.6× slower from its 4,097th iteration on.
 3. **Where those 480 ns go** (fuel-sampling profile, 32 samples a loop): 56–69 % of the executed instructions are the
    close of the iteration's scope, 22–47 % are `free_block_off`, 9–22 % `alloc_block`; the read itself is 12–22 %.
    At least 8,000 wasm instructions an iteration.
@@ -162,6 +163,20 @@ toss frees it was not measured.
   3. *a var or an atom is read* and its value is a counted block — a `def` read 477 ns / 128 B against 94 ns
      (`vars.vs:506-516`: the read keeps the value under a pin); a protocol call reads its method table from a var
      (`t2`, `cm.calls/area`: `prog:lookup-value` then `rt-ptab-call1`) and pays it on every call, 644 ns / 128 B.
+- **What one box costs** (`t8/marg.vs`: a real call handed 0 to 4 `let`-bound longs past 4,095; Nov 16, 12:41 AM ET):
+
+  | fresh boxes an iteration | 0 | 1 | 2 | 3 | 4 |
+  |---|---:|---:|---:|---:|---:|
+  | ns | 24.5 | 547 | 844 | 1,139 | 1,414 |
+  | ns, `-C inlining=y` | 16.3 | 327 | 496 | 655 | 800 |
+  | B allocated | 0 | 160 | 192 | 224 | 256 |
+
+  The first box is **+523 ns** (its own alloc and free, and the scope: the frame, the log's 128-B chunk, the flush);
+  each further box **+275 to +297 ns**. So about 290 ns is one 32-byte block made, noted and freed, and about 230 ns
+  is the scope's fixed part.
+- **The cliff at 4,096.** The same loop passing its own counter to a real call: 50 runs of 4,000 iterations, 24.4 ns
+  an iteration; one run of 200,000, 552 ns — **22.6×**, from the 4,097th iteration on. And the SAME number
+  (100,000) boxed every iteration is a fresh block every time, 563 ns: the box memo is not consulted inside a scope.
 - A materialized scope is a frame pushed and a log opened — the log's first chunk is a fresh 128-byte block
   (`tally.vs:165`, `:1885-1896`) — and the recur's `r.sc` closes the log, frees the chunk, pops the frame and runs the
   flush (`:1606-1661`, `:2207-2250`).
@@ -279,7 +294,7 @@ well as the sum's, so read them against each other):
 | wasmtime's inliner, `-C inlining=y` (`VS_INLINING=1`; off for `vs run` and `vs test`, `scripts/vs-wasm-leg:332-352`) | 1.3–2× on every boxed row (§3's second column), nothing on the rung rows |
 | `VS_UNI_FRAME=bytes` (the byte emitter against the default DSL backend) | the same bytes allocated on every row, times inside the noise: not a lever |
 | `VS_UNI_FRAME=why` | one gap in the whole program, the `ns` form (`UNI-GAP w5-emit-typed: type 1313755936`): no defn fell off the typed frame — the slow rows are typed frames compiling boxed code |
-| `--aot` (`wasmtime compile` once, `--allow-precompiled`) | PENDING-7 |
+| `--aot` (`wasmtime compile` once, `--allow-precompiled`) | the whole process, three runs each of a 1.45 MB module: 1.30 / 1.32 / 1.40 s plain, 1.24 / 1.36 / 1.36 s precompiled (`t8/batch7.log`). The loops run the same machine code: not a lever for a read |
 | a user `defmacro` | refused by the default compile, rc 75 (§2). Under `VS_CLI_HOST=embed VS_CLI_COMPILE=session` (the launcher's session compile, `scripts/vs-wasm-leg:2205-2235`) the 12-line probe `t3m/u16m.vs` ran 3 min 43 s and ended rc 1: `X 4 0 0 0`, `vs-embed: image trapped: wasm trap: wasm unreachable instruction executed` (`t3m/ses.err.tail`; one attempt, fresh scratch, not root-caused). So a macro is not a lever reachable from the CLI at this pin; its expansion written by hand is the "macro" row above |
 
 What the levers say:
@@ -354,7 +369,7 @@ built. Every emitter change has two homes, the byte arms in `src/vs/jit_wasm.vs`
 | # | change | where | removes (measured) | expected (measured stand-in) | proof | reach |
 |---:|---|---|---|---|---|---|
 | 1 | **Type the inliner's `let` in the rung** — a `let` whose body is rung-typed under its bindings is a rung value, elided or not. (c) | `jit_wasm.vs:3510-3511` `w5-rung-let-mt`; `:5022-5031` `w5-emit-rung-let`; `wasm/backend.vs:1273-1284` `d-rung-let`. `w5-sc-elide?` (`:9415-9426`) stays the scope's proof | the boxed compile of a copied helper whose argument is computed: 15 row calls, 2 boxes, a materialized scope | the same helper with a local argument: 1,032 → 17.7 ns, 192 → 0 B (**58×**); memory-arm helpers 2,394 → 10.9 ns (**220×**) | `test/vs/inline_test.vs`, `rung_charcode_test.vs`: `(.charCodeAt s (u16-at s (* 2 (bit-and i 1023))))` over 10,000 iterations allocates 0 class-3 and 0 class-5 blocks and equals the written-out form | corpus → landing. Risk low–medium: in a frame with scopes a `let` takes no hold and opens no scope (`:9221-9226`, `:9431-9435`), so its temporaries ride the iteration's scope as today |
-| 2 | **Box once at a boxed sink** — a rung-typed call / `if` / `let` in a boxed position is computed raw, then boxed. (a) | `jit_wasm.vs:4374-4391` `w5-emit-as-boxed` with `w5-emit-box-local` `:4405-4427`; `wasm/backend.vs:533-544`, `:781-797`; then `w5-emit-guarded` `:5269` answers a rung body's result the same way and `w5-guard-scan` `:3688-3745` may count the result as consumed (EM1's remainder 4; EM1 changed the scan without the emit and reverted — *cited*, EM1 report §3.2) | operand boxes and row calls for every computed argument, result and collection item; the cliff at 4,096 (PENDING-7-CLIFF) | computed index 723 ns / 157 B → the local-index row's 175 / 0; closure call 656 → 52.9; `(identity (+ i 100000))` three boxes → one | a loop past 4,096 iterations: `(kid (bit-and i 1023))` allocates 0 blocks an iteration; `(kid (+ i 100000))` exactly 1 class-3 block (today 3) | corpus → landing. Risk medium: one more scratch local of each raw type a frame |
+| 2 | **Box once at a boxed sink** — a rung-typed call / `if` / `let` in a boxed position is computed raw, then boxed. (a) | `jit_wasm.vs:4374-4391` `w5-emit-as-boxed` with `w5-emit-box-local` `:4405-4427`; `wasm/backend.vs:533-544`, `:781-797`; then `w5-emit-guarded` `:5269` answers a rung body's result the same way and `w5-guard-scan` `:3688-3745` may count the result as consumed (EM1's remainder 4; EM1 changed the scan without the emit and reverted — *cited*, EM1 report §3.2) | operand boxes and row calls for every computed argument, result and collection item; and the cliff at 4,096 where it is the expression's OPERAND that is past it | computed index 723 ns / 157 B → the local-index row's 175 / 0; closure call 656 → 52.9; `(identity (+ i 100000))` three boxes → one | a loop past 4,096 iterations: `(kid (bit-and i 1023))` allocates 0 blocks an iteration; `(kid (+ i 100000))` exactly 1 class-3 block (today 3) | corpus → landing. Risk medium: one more scratch local of each raw type a frame |
 | 3 | **A declared struct field beats a reserved property name** | `analyzer.vs:2952` (the `(not (host-get-served? k))` conjunct), `:2919-2928`. The miss arm stays today's lowering for a non-struct target | three compiled frames and three materialized scopes a read | 5,440 → 11.2 ns, 672 → 0 B (**485×**) | `test/vs/struct_deftype_readers_test.vs`: `(deftype R [^:int32 id ^:float64 value])`, `(.-id r)` in a loop: 0 blocks | corpus → landing. TODAY: do not name a field any of the 56 names |
 | 4 | **float64 and boolean struct fields inline; a float64 field a Double producer; a flat-field arm beside them.** (d) | `jit_wasm.vs:4817-4818` `w5-field-code-ok?`; `:4841-4850`; `:3451`, `:3565` (the field arm of `w5-rung-call-mt`); `:4906-4968`; `wasm/backend.vs:1092-1197`; for the flat arm the analyzer's field table, `analyzer.vs:2653-2691`, `:2952-2960` | the `rt-field` row, its `mk_dbl` box, and in a sum the boxed accumulate | float64 field + sum 1,496 ns / 192 B → the int32 field's 11.2 / 0 (**134×**); boolean 50.4 → about 12. A flat read as an offset-slot load then a typed load: the memory-arm chain is 11.0 ns today | `test/vs/fixed_layout_struct_test.vs`: a float64 field summed over 10,000 structs allocates 0 blocks | corpus → landing |
 | 5 | **f64 / f32 memory arms in the rung** | `jit_wasm.vs:3381-3384`, `:3448`, `:4680-4689`, `:4788-4806`; `wasm/backend.vs:1017-1091`. The rows exist: `program_runtime.vs:21480-21490` | a row call over a boxed address and a boxed Double answer | `mmap/f64` + sum 2,709 ns / 335 B → `mmap/i64`'s 10.9 / 0 (**250×**) | `test/vs/mmap_arms_test.vs`: the f64 sum loop allocates 0 blocks | corpus → landing |
