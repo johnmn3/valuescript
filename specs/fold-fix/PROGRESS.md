@@ -309,3 +309,22 @@ eve-vector-raw for programs; FRFOLD only removes the one site on the fold path.
   form 34 + row 14 FWD, vm-cedar #23 ctime-v4 harness pinned to pair 6. ember/cedar mailboxes alias vm-ember/vm-cedar.
 - **Bars**: pair9v speed-gate rerun -> bars-p9v -> pair 10b bars, each behind the calm gate (load1 < 3 ×3; waits logged to
   RUNLOG every 5 min; 45-min cap then fallback with load on every row). Box load 7–70 from other agents' java/basilisp.
+
+## 2026-11-15 11:20 PM ET — PAIR 10c (TRANSFIX) — John 10:45 PM, option 2
+- **TRANSFIX** (a7d1b3507 source, 65cae47eb applier/driver): tally_refuse_transient traps only when the transient is
+  ANOTHER thread's (`tl_owner_is_me` = page owner vs alloc_current_thread_id); the owner may publish its own (def / atom
+  slot). Owner-only mutation (tally_transient_guard) and persistent!'s clear unchanged.
+- tally.vs is a thread-kernel source (kernel.wasm), not a records port, so the scoped mint is empty (records = pair 10b's).
+  Kernel rebuilt by the sanctioned recipe (scripts/kernel-rebuild, ARTIFACT c0ed2a39, KERNEL_KEYSTREAM=1, window 160):
+  **kernel 60901193**, ks_lowered 3; WAT diff vs 6K's kernel-fix.wat = only the new owner check (9 tokens). Runtime
+  7173432c unchanged. Relinked: **builder cb5273a3, core dad0f761**. Land speed gate 5.69 vs 5.46 s = 1.04 STOP at load1 ~19
+  under nice 10 (uncalm; needs a calm re-run like pair9v's).
+- **idiomatic_fold now runs** (rc 0, 1w and 4w, pinned v500k): hash **2aea9fb2** vs cfast **0dbaefdd**. All 407 stations'
+  min/mean/max are identical; the only difference is ORDER of one prefix pair: idiomatic prints `Porto` before
+  `Porto Alegre`, cfast prints `Porto Alegre` first. Cause: the benchmark sorts by station NAME (`sort-by first`,
+  line 106), which is Clojure/Java order (a prefix sorts first; `(compare "Porto" "Porto Alegre")` = -7, Java's
+  compareTo exactly). vanilla_main and cfast sort the formatted ENTRY strings (`"Porto Alegre=…"` < `"Porto=…"` since
+  ' ' 0x20 < '=' 0x3d), so both give the other order. **Not the pair-10 pcompare leaf**: pair 9 (9bbdffd5) and pair 10c
+  (cb5273a3) give identical compare/sort results on literals, dynamic strings, sort and sort-by (fmt/srt.vs). The fix, if
+  wanted, is in the benchmark (sort the entry strings as the reference does) — John's call.
+- Race check on 10c: vanilla m5 4 workers ×10 = **10/10 hash 3499125e** (cfast's).
