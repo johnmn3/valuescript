@@ -19116,9 +19116,14 @@
 (defn prog--mix-collection-hash--2 [h n] (rt-mix-coll-hash h n))
 (defn prog--hash-combine--2 [x y] (rt-hash-combine x y))
 
-;; a value a map keys by its identity (program-runtime $ident_key): a fn, an atom, a volatile, a Java array (UP1 finish 9)
+;; a key -c2-get3 reads through the map's own lookup (program-runtime $k7tokey), never through the emitter's inline key
+;; classifier (jit_wasm.vs w6k-emit-key-off), which has no arm for it and ends in `unreachable`: a value a map keys by
+;; its identity (program-runtime $ident_key: a fn, an atom, a volatile, a Java array — UP1 finish 9), and a fixed-layout
+;; deftype instance (a kernel struct block), which a map keys by its CONTENT — its type and its fields ($k7tokey's
+;; struct arm, lane M struct-defect 2026-11-16). MEASURED before (valuescript e62199fce): `(get {p :hit} p)` of an
+;; instance p trapped in -c2-get3, and with it find, update, select-keys, frequencies and a map called as a fn.
 (defn prog-h-ident-key? [k]
-  (if (rt-fn? k) true (if (-atom? k) true (if (-volatile? k) true (< 0 (rt-arr-kind k))))))
+  (if (rt-fn? k) true (if (-atom? k) true (if (-volatile? k) true (if (prog-h-struct? k) true (< 0 (rt-arr-kind k)))))))
 
 ;; ══ UP1 FINISH, unit 8 — SORTED COLLECTIONS WITH A COMPARATOR · subseq / rsubseq ═════════════════════════════════════
 ;; sorted-map-by / sorted-set-by: a sorted root carrying the program's comparator (program-runtime rt-sorted-by: an 'scmp'
