@@ -1,0 +1,84 @@
+diff --git a/src/vs/analyzer.vs b/src/vs/analyzer.vs
+index aaabc1c3c..e0d185a24 100644
+--- a/src/vs/analyzer.vs
++++ b/src/vs/analyzer.vs
+@@ -6557,6 +6557,9 @@
+       (= m 2))))
+ 
+ ;; ── ROW v2 + DEFER — THE STREAMED ROW FOLD AND THE DEFERRED FILE VARS (the race lane, 2026-11-15) ───────────────────
++;; Size/offset are 64-bit end to end: __row-try takes the fd's wasi/file-size (i64 filestat @32),
++;; not file-range-size / the FileRange len field, which were assembled and stored as i32 before the
++;; core.vs fr-u64 + type-5 fix (a 13.7 GiB file truncated to size mod 2^32, MAIN rows 59866292).
+ ;; WHAT IT REPLACES. Pair 7's SLURP lane made every (slurp f) answer a deferred text and its split-lines a file-range,
+ ;; two struct values no string or vector row but three reads; and ROW v1 fired on no program whose chunk fn names its
+ ;; parameter after the lines var. MEASURED on pair 5e80a2b4 (2026-11-15, vanilla 500,000 rows): 17.6 s on one worker
+@@ -6600,9 +6603,9 @@
+ (def rd-tpl-15 "(mmap/i64 (+ src 40))) snames (+ src (mmap/i64 (+ src 48))) n (mmap/i64 (+ src 16)) cmax (bit-shift-left 1 31)] (loop [j 0] (if (< j n) (let [ss (+ stb (* 32 (mmap/i32 (+ sents (* 4 j))))) h (mmap/i32 ss) len (mmap/i32 (+ ss 16)) sn (+ snames (mmap/i32 (+ ss 20))) di (loop [i (bit-and h mask)] (if (= (mmap/i32 (+ (+ dtb (* 32 i)) 12)) 0) i (if (if (= (mmap/i32 (+ dtb (* 32 i))) h) (= (mmap/i32 (+ (+ dtb (* 32 i)) 16)) len) false) (if (= 1 (loop [c 0] (if (< c len) (if (= (mmap/u8 (+ (+ dnames (mmap/i32 (+ (+ dtb (* 32 i)) 20))) c)) (mmap/u8 (+ sn c))) (recur (inc c)) 0) 1))) i (recur (bit-and ")
+ (def rd-tpl-16 "(inc i) mask))) (recur (bit-and (inc i) mask))))) ds (+ dtb (* 32 di))] (if (= (mmap/i32 (+ ds 12)) 0) (let [ne (mmap/i64 (+ dst 16)) ntop (mmap/i64 (+ dst 8))] (if (if (< ne ecap) (< (+ ntop len) ncap) false) (do (mmap/i32! ds h) (mmap/i32! (+ ds 4) (mmap/i32 (+ ss 4))) (mmap/i32! (+ ds 8) (mmap/i32 (+ ss 8))) (mmap/i32! (+ ds 12) (mmap/i32 (+ ss 12))) (mmap/i32! (+ ds 16) len) (mmap/i32! (+ ds 20) ntop) (mmap/i64! (+ ds 24) (mmap/i64 (+ ss 24))) (loop [c 0] (if (< c len) (do (mmap/u8! (+ (+ dnames ntop) c) (mmap/u8 (+ sn c))) (recur (inc c))) nil)) (mmap/i32! (+ dents (* 4 ne)) di) ")
+ (def rd-tpl-17 "(mmap/i64! (+ dst 16) (inc ne)) (mmap/i64! (+ dst 8) (+ ntop len)) (recur (inc j))) -2)) (let [c (+ (mmap/i32 (+ ds 12)) (mmap/i32 (+ ss 12)))] (if (< c cmax) (do (if (< (mmap/i32 (+ ss 4)) (mmap/i32 (+ ds 4))) (mmap/i32! (+ ds 4) (mmap/i32 (+ ss 4))) nil) (if (< (mmap/i32 (+ ds 8)) (mmap/i32 (+ ss 8))) (mmap/i32! (+ ds 8) (mmap/i32 (+ ss 8))) nil) (mmap/i32! (+ ds 12) c) (mmap/i64! (+ ds 24) (+ (mmap/i64 (+ ds 24)) (mmap/i64 (+ ss 24)))) (recur (inc j))) -1)))) 0)))) (defn __row-map [w m0] (let [tb (+ w 128) ents (+ w (mmap/i64 (+ w 40))) names (+ w (mmap/i64 (+ w 48))) n (mmap/i64 (+ w ")
+-(def rd-tpl-18 "16))] (loop [j 0 m (transient m0)] (if (< j n) (let [s (+ tb (* 32 (mmap/i32 (+ ents (* 4 j)))))] (recur (inc j) (assoc! m (mmap/bytes (+ names (mmap/i32 (+ s 20))) (mmap/i32 (+ s 16))) [(mmap/i32 (+ s 4)) (mmap/i64 (+ s 24)) (mmap/i32 (+ s 8)) (mmap/i32 (+ s 12))]))) (persistent! m))))) (defn __row-try [fr m0 kb] (let [nw (vs.core/prog--available-processors--0) k0 (if (< nw 2) 1 (* 2 nw)) bs (max 262144 (min 8388608 (quot 268435456 k0))) w0 (__row-take kb bs) fd (vs.core/fr-open-stamped fr) e (__row-tail fd (vs.core/file-range-size fr) w0)] (wasi/close fd) (__row-give w0) (if (< e 1) -1 (let ")
++(def rd-tpl-18 "16))] (loop [j 0 m (transient m0)] (if (< j n) (let [s (+ tb (* 32 (mmap/i32 (+ ents (* 4 j)))))] (recur (inc j) (assoc! m (mmap/bytes (+ names (mmap/i32 (+ s 20))) (mmap/i32 (+ s 16))) [(mmap/i32 (+ s 4)) (mmap/i64 (+ s 24)) (mmap/i32 (+ s 8)) (mmap/i32 (+ s 12))]))) (persistent! m))))) (defn __row-try [fr m0 kb] (let [nw (vs.core/prog--available-processors--0) k0 (if (< nw 2) 1 (* 2 nw)) bs (max 262144 (min 8388608 (quot 268435456 k0))) w0 (__row-take kb bs) fd (vs.core/fr-open-stamped fr) e (__row-tail fd (wasi/file-size fd) w0)] (wasi/close fd) (__row-give w0) (if (< e 1) -1 (let ")
+ (def rd-tpl-19 "[k (if (< e (* k0 65536)) 1 k0) idxs (loop [i 0 v []] (if (< i k) (recur (inc i) (conj v i)) v)) rs (vs.core/prog--thread-pmap-chunks--2 (fn [i] (let [w (__row-take kb bs) c (__row-unit fr e i k w)] (if (= c 0) w (do (__row-give w) c)))) idxs) worst (loop [j 0 b 0] (if (< j k) (let [x (nth rs j)] (recur (inc j) (if (< x 0) (if (= x -1) -1 (if (= b -1) -1 -2)) b))) b))] (if (< worst 0) (do (loop [j 0] (if (< j k) (do (if (< 0 (nth rs j)) (__row-give (nth rs j)) nil) (recur (inc j))) nil)) worst) (let [dst (nth rs 0) mc (loop [j 1] (if (< j k) (let [c (__row-merge dst (nth rs j))] (if (< c 0) c ")
+-(def rd-tpl-20 "(recur (inc j)))) 0)) out (if (< mc 0) mc (__row-map dst m0))] (loop [j 0] (if (< j k) (do (__row-give (nth rs j)) (recur (inc j))) nil)) out)))))) (defn __row-run [fr m0] (if (if (= (vs.core/rt-struct-get fr 2) 0) (= (vs.core/rt-struct-get fr 3) (vs.core/file-range-size fr)) false) (let [r (__row-try fr m0 12)] (if (number? r) (if (= r -2) (let [r2 (__row-try fr m0 16)] (if (number? r2) nil r2)) nil) r)) nil))")
++(def rd-tpl-20 "(recur (inc j)))) 0)) out (if (< mc 0) mc (__row-map dst m0))] (loop [j 0] (if (< j k) (do (__row-give (nth rs j)) (recur (inc j))) nil)) out)))))) (defn __row-run [fr m0] (if (= (vs.core/rt-struct-get fr 2) 0) (let [r (__row-try fr m0 12)] (if (number? r) (if (= r -2) (let [r2 (__row-try fr m0 16)] (if (number? r2) nil r2)) nil) r)) nil))")
+ (defn rd-cat4 [a b c d] (str a b c d))
+ (defn rd-helper-text [] (rd-cat4 (rd-cat4 (rd-cat4 rd-tpl-0 rd-tpl-1 rd-tpl-2 rd-tpl-3) (rd-cat4 rd-tpl-4 rd-tpl-5 rd-tpl-6 rd-tpl-7) (rd-cat4 rd-tpl-8 rd-tpl-9 rd-tpl-10 rd-tpl-11) (rd-cat4 rd-tpl-12 rd-tpl-13 rd-tpl-14 rd-tpl-15)) (rd-cat4 (rd-cat4 rd-tpl-16 rd-tpl-17 rd-tpl-18 rd-tpl-19) (rd-cat4 rd-tpl-20 "" "" "") "" "") "" ""))
+ 
+diff --git a/src/vs/core.vs b/src/vs/core.vs
+index c422d4b99..b00efa598 100644
+--- a/src/vs/core.vs
++++ b/src/vs/core.vs
+@@ -17180,30 +17180,44 @@
+         m (if (rt-nil? pos) m (rt-passoc (rt-passoc m :pos pos) :got got))]
+     (throw (prog--ex-info--2 "file-range stamp mismatch" m))))
+ 
+-;; an i64 from 8 bytes of a filestat byte string, little-endian (rt-str-byte-at reads)
++;; an i64 from 8 bytes of a filestat byte string, little-endian (rt-str-byte-at reads).
++;; Built by *256 + byte (the numeric tower), never bit-shift-left / bit-or: those rows are
++;; ToInt32 with a shift count mod 32 (core.vs prog--bit-shift-left--2), which drops the high
++;; 32 bits of a u64. MEASURED (2026-11-16, John's M5, a 13,705,407,689-byte 1e9-row file):
++;; the stamp size became 820505801 (= size mod 2^32) and the ROW fold reported MAIN rows
++;; 59866292 — the rows in that truncated prefix. file-stamp-of-fd also prefers wasi/file-size
++;; (kernel i64-load at filestat offset 32) for the size field, so a 64-bit size does not
++;; depend on this reconstruction.
+ (defn fr-u64 [s off]
+-  (loop [i 0 acc 0]
+-    (if (< i 8)
+-      (recur (+ i 1) (prog--bit-or--2 acc (prog--bit-shift-left--2 (rt-str-byte-at s (+ off i)) (* i 8))))
+-      acc)))
++  (loop [i 7 acc 0]
++    (if (< i 0)
++      acc
++      (recur (- i 1) (+ (* acc 256) (rt-str-byte-at s (+ off i)))))))
+ 
+ ;; the stamp of an open fd: [dev ino size mtim] from wasi/fd-filestat's 64-byte record
+-;; (dev @0, ino @8, size @32, mtim @48), or nil when the row fails
++;; (dev @0, ino @8, size @32, mtim @48), or nil when the row fails. Size is wasi/file-size
++;; (kernel i64-load @32, mk_lng) so it is exact past 4 GiB; dev/ino/mtim still come from
++;; fr-u64 over the same record (stamp equality only).
+ (defn file-stamp-of-fd [fd]
+   (let [s (wasi/fd-filestat fd)]
+     (if (rt-nil? s)
+       (rt-nil)
+-      (prog--vector--4 (fr-u64 s 0) (fr-u64 s 8) (fr-u64 s 32) (fr-u64 s 48)))))
++      (let [sz (wasi/file-size fd)
++            sz (if (rt-nil? sz) (fr-u64 s 32) sz)]
++        (prog--vector--4 (fr-u64 s 0) (fr-u64 s 8) sz (fr-u64 s 48))))))
+ 
+ (defn file-range-qname [] "vs.core/FileRange")
+ ;; the shape id, registering it — and the layout keyword, the type's word and the hooks
+-;; beside it — on the first call; the shape test is installed last (line-range-shape's order)
++;; beside it — on the first call; the shape test is installed last (line-range-shape's order).
++;; off and len are type 5 (int64, sstruct.vs), not type 1 (int32): a 4+ GiB file's length
++;; stored as int32 wraps to size mod 2^32 (sst_i32 / i32.wrap_i64), and __row-run's
++;; "whole-file" check then agrees with a truncated file-range-size.
+ (defn file-range-shape []
+   (let [id (rt-var-find " vs-file-range-shape")]
+     (if (rt-nil? id)
+       (let [q (file-range-qname)
+             names ["path" "stamp" "off" "len"]
+-            types [4 4 1 1]
++            types [4 4 5 5]
+             sh (prog-h-type-shape! q names types)]
+         (rt-var-set! " vs-file-range-word" (prog-h-type-claim! q))
+         (rt-var-set! " vs-file-range-lay"
