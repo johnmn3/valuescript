@@ -158,3 +158,25 @@ The lane is no longer analysis-only. The operator's 18 points, as work:
   `wat2wasm --enable-threads --enable-exceptions --enable-multi-memory`, VALID, `ks_lowered` present (K1).
   **The rebuilt kernel is the committed kernel byte for byte** (sha256 `950b8a43a141e874a59be3ebce182b51e221aff7dccaa10e1579d398ca74f4b2`,
   386,174 B, both). Both recipes the kernel fix needs are now proven on this box: a difference in the fixed kernel is the patch's.
+
+### Nov 16 2026, 3:03 AM ET — round A ended; everything stopped on the operator's cost concern
+
+Nothing is running. No further agents are launched in this session without the operator's word.
+
+How the seven investigations ended (read from the run's journal and each transcript's last entry):
+
+| investigation | ran (ET) | how it ended | what is on disk |
+|---|---|---|---|
+| cost-model | 11:49 PM – 1:10 AM | finished | `spikes/cost-model/NOTES.md`, tables, proposed tests |
+| struct-defect | 11:49 PM – 1:24 AM | finished | patch (6 commits, 19 files) in `spikes/struct-defect/patches/`; tree `/home/user/vs-kfix`; NOT built into a pair, NOT merged |
+| eve-flat | 1:13 AM – 2:34 AM | killed by a server error (529 Overloaded) | two commits pushed to atom.broker `claude/vibrant-brown-nkj1q4` (`676922f23`, `dbe719244`); notes cover the fix and the baseline only |
+| eve-pin | 1:24 AM – 2:35 AM | killed by the same server error | `spikes/eve-pin/NOTES.md` through §6; two rows of §6.2 still say PENDING |
+| baselines-1brc | 2:34 AM | killed by the same error in its first minute | nothing |
+| ir-census | 2:35 AM | killed by the same error in its first minute | nothing |
+| flat-heap | 2:36 AM – 3:00 AM | stopped by the lane | three probes and their tables under `spikes/flat-heap/`; no write-up |
+
+Token use, measured (every transcript of this session on the box, one row per model call, summed):
+1,749 model calls, 855,098,096 tokens since the session began at 10:56 PM ET Nov 15 — 847,220,629 cached re-reads,
+5,725,398 cache writes, 2,148,584 output, 3,485 fresh input. By who: eve-pin 233.9 M, cost-model 191.5 M,
+struct-defect 185.7 M, eve-flat 139.4 M, flat-heap 37.2 M, the lane's own loop 67.4 M. The agents each re-read a
+context of 390,000–540,000 tokens on every one of 93–430 calls; that is where the tokens went.
