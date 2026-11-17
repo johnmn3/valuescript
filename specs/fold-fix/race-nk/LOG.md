@@ -1270,3 +1270,10 @@ change what the compile route loads. Open, as measured: (a) needs a builder-safe
 never run as the builder's own seq); (b)'s effect on compile_session is unproven — the next unit reads which load rule
 compile_session applies (it may not reach ses-load-now? at all); (b'), the variadic user macro, is still ahead of it.
 Kept rows: /home/user/w/runs/r9-flat1/tmp/vs-session-compile.hRdJPE.
+
+## 2026-11-17 2:55 PM ET — R9D upstreamed to 1brc (operator: "Yup, get your work upstreamed to 1brc.")
+Merge 61a700e84 on 1brc (parents 2307e2859, the other lane's pair-17 claim + edit script for rd-tpl-9/10, and this branch
+at 8f95d6169): no file changed on both sides, no conflict; src/vs/analyzer.vs, core.vs, program_runtime.vs, eve.vs and
+the installed pair (valuescript.wasm, valuescript-core.wasm, kernel.wasm) byte-identical to this branch's. Pushed as a
+fast-forward of 1brc: 2307e2859..61a700e84. Coop note for pair 17: R9D's analyzer changed rd-tpl-vsf (now split, + the
+new rd-tpl-vsf2), rd-tpl-19, rd-tpl-20 — not rd-tpl-9 / rd-tpl-10, which pair 17 claims (1brc 08910ca6c).
