@@ -380,3 +380,24 @@ mint core.vs ~3 min · records check stale 0 doubled 0 · byform-link 8 min 27 s
 6fa537d0 5.38 s · ratio 1.02 (tolerance 1.034) PASS. **CP3 = builder 6b1f181abbe7b849, core 8dc5c17d841d004b** (kernel,
 runtime unchanged). Installed on this branch (cp3/pair/MANIFEST.sha256). Its gate (probes/nsmeta.vs) and the boot program
 rebuilt on it run in chain-cp3.sh.
+
+## 2026-11-16 11:09 PM-11:59 PM ET — CP3 gate passed; vanilla through cohost reaches its ns form; the doseq defect
+- CP3 gate (probes/nsmeta.vs): `ALTER {:k 1} · READ 1 · RESET {:doc "d"} d · CAUGHT caught java.lang.ClassCastException`.
+- Boot program on CP3: BUILD rc 0 1185 s. record-emit3: core boot 0 errors (29.0 s); vanilla's eval-str THREW "Don't know how
+  to create ISeq from: clojure.lang.Keyword" at 1567 ms; emitted modules cohost.core 657 + "vanilla-1brc" 21 — but those 21
+  are clojure/string.clj's defs (reverse, replace, split-lines, index-of …) recorded under vanilla-1brc.
+- lib-probe.repl: cohost's per-library report — `clojure.string -> cohost.string (loaded): 21 forms evaluated, 6 errors`,
+  first `ns: Don't know how to create ISeq from: clojure.lang.Keyword` (so the namespace never switched, the :import never
+  ran: Matcher / LazilyPersistentVector unresolved in 4 more). ns-probe.repl: the VS adapter's set-current-ns! / with-ns /
+  current-ns behave as designed. nsstep probes: every ns form with a clause throws; refer-core! / import! / require! alone
+  pass; `(doseq [[k & args] '((:a 1 2) (:b 3))] …)` throws "ISeq from: java.lang.Long" in the session.
+- **The producer, measured in plain VS (probes/doseq_destr.vs, CP3 6b1f181a, no cohost):** A `doseq [[k & a]]` over lists
+  THREW · B `doseq [[k v]]` ok · C `doseq [[k & a]]` over vectors THREW · D `doseq x` + `let [[k & a] x]` ok · E `for
+  [[k & a]]` ok · F `let [[k & a]]` ok. Cause read at the source: macros.vs build-for-loops binds the loop's seq as
+  `seq__<depth>` (0 first) and the analyzer's & destructuring walk (ed-seq-walk) binds `seq__<c>` (0 first) too, so the
+  destructured item shadows the loop seq and the recur walks the item. cohost.boot/ns! is `(doseq [[k & args] clauses] …)`.
+  probes/or_collide.vs: the `or` macro's or__ vs destructuring's or__ default does NOT misbehave (7, 2); nested doseq does.
+- **CP4 change list, frozen: macros.vs build-for-loops's temp `doseq_seq__<d>`.** Also (no build): emit-cp.repl's mx-all
+  no longer descends into a syntax-quote template (the 5 EMIT-FAILs: if-let, if-some, with-open, def-aset, definline).
+- Logged, not yet fixed: the REPL session refuses to call a Var as a fn (`(#'cohost.boot/ns! …)` → "cannot be called as a
+  function"; Clojure's Var is an IFn).

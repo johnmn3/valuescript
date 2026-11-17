@@ -1474,7 +1474,12 @@
             (build-for-loops bindings (+ i 2) inner depth))
           ;; regular binding: sym coll
           (let [coll    (-fnth bindings (+ i 1))
-                seq-sym (tmp-sym "seq__" depth)
+                ;; doseq_seq__, not seq__: the analyzer's & destructuring walk (ed-seq-walk) binds seq__<c> from 0, so a
+                ;; destructured binding — (doseq [[k & a] coll] …) — shadowed the loop's seq__0 and the recur walked the
+                ;; ITEM: MEASURED (2026-11-16, pair CP3 6b1f181a, specs/fold-fix/cohost-parfuse/probes/doseq_destr.vs)
+                ;; (doseq [[k & a] '((:a 1 2) (:b 3))] …) threw "Don't know how to create ISeq from: java.lang.Long",
+                ;; and every ns clause cohost's loader reads (cohost.boot/ns!) with it; `for` (its own temps) answered
+                seq-sym (tmp-sym "doseq_seq__" depth)
                 n       (vs.form-runtime/formCount bindings)
                 ;; :while clauses that IMMEDIATELY follow gate the recur, so
                 ;; they can terminate the loop — not just the body

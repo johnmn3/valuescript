@@ -1,0 +1,6 @@
+;; the `or` macro's temp (or__<d>) against map destructuring's :or default temp (or__<c>)
+(ns or-collide)
+(defn row [label thunk] (println label (try (pr-str (thunk)) (catch Throwable e (str "THREW " (ex-message e))))))
+(row "G :or default with (or …)" (fn [] (let [{:keys [a] :or {a (or nil 7)}} {}] a)))
+(row "H (or …) over a destructured local" (fn [] (let [{:keys [a b] :or {b 2}} {:a nil}] (or a b))))
+(row "I nested doseq [[k & a]]" (fn [] (let [o (atom [])] (doseq [[k & a] [[:a 1] [:b 2 3]] [x & y] [[k 9]]] (swap! o conj [k a x y])) @o)))

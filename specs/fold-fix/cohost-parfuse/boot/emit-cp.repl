@@ -56,6 +56,9 @@
 (defn mx-all [f]
   (cond
     (and (seq? f) (= 'quote (first f))) f
+    ;; a syntax-quote TEMPLATE is data too: its unquoted holes are bound only when the macro runs (MEASURED: descending
+    ;; into stock if-let's template expanded `(if-let (unquote bindings) …)` and threw "if-let requires a vector")
+    (and (seq? f) (contains? #{'clojure.core/syntax-quote 'syntax-quote} (first f))) f
     (seq? f) (let [h (first f)
                    f' (if (and (symbol? h) (= "cohost.core" (namespace h))) (with-meta (cons (symbol (name h)) (rest f)) (meta f)) f)
                    mv (let [h' (first f')]
