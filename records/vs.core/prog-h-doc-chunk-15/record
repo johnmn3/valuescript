@@ -8,4 +8,4 @@ leaf fn 1 "s the\x0a  result of applying f to val and the first item in coll, th
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "this directly.\x1f\x1f\x1eclojure.core/refer-clojure\x1fm\x1f([& filters])\x1fSame as (refer 'clojure.core <filters>)\x1f\x1f"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

@@ -1,13 +1,15 @@
 vs-record 1
 name vs.core/prog-h-ref-meta
 source src/vs/core.vs
-span sha256:60e09ab75e4bd0e30a9d0778598d354721801b2ffc252c33e4c63535d5186e1d 118
-module fn fn.wasm sha256:fcb9a05fe38217c5bd788a86f6ea8dd34c108b1afc1d0100f8abbfcf1f2f6062 649 kind=1
+span sha256:c5cabd5b4a3a2c08e75c59542fbc79cf91ae315d644ce94ffc03d98fb6f0a816 150
+module fn fn.wasm sha256:43839e7a53bee804e16656e28839a00ad6bf78c17f1ac956daeac55f0c99e218 790 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-meta"
 leaf fn 2 "vs.core/-atom?"
 leaf fn 3 "meta"
 leaf fn 4 "vs.core/rt-atom-meta-get"
-leaf fn 5 "vs.core/rt-nil"
+leaf fn 5 "vs.core/rt-ns?"
+leaf fn 6 "vs.core/rt-side-get"
+leaf fn 7 "vs.core/rt-nil"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

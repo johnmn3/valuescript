@@ -5,4 +5,4 @@ span sha256:d45e425f7173238c6581a017a5a514a69fba6dfad16b1b211e69223dc6251aa5 46
 module fn fn.wasm sha256:1ebef0ab67596c0db538f19a21190068a5c95a43d50172bd9eefc500f61b9643 350 kind=1
 leaf fn 0 "vs.core/rt-fobj-cst"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

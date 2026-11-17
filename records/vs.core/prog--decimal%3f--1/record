@@ -5,4 +5,4 @@ span sha256:b55e8c9aa0551cf8908a9a95fb666b02b7d108a0c0678e1ca9244763a3bef2da 43
 module fn fn.wasm sha256:0cc0ba8fd84124ae1bd5707ae73bb5e2a01c1b07345b8a74537d7a7685121ece 349 kind=1
 leaf fn 0 "vs.core/rt-bigdec?"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

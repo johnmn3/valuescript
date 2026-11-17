@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-walk-kids
 source src/vs/core.vs
 span sha256:b4207591abe854c70867e4d4625d97bab0d72c35332034c5d23dfd4834ef094d 878
-module fn fn.wasm sha256:ca7f46b191875de7c4978ad4433566f6a083bd9c1ea8d01fa37322249e72c428 7500 kind=1
+module fn fn.wasm sha256:2bc25a072f8ca7170460297a7a35cb8cf80d67813cae41fde416864acad6f8c8 7802 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 "vs.core/rt-kvec?"
@@ -36,31 +36,32 @@ leaf fn 29 "meta"
 leaf fn 30 "vs.core/rt-atom-meta-get"
 leaf fn 31 "vs.core/rt-sym?"
 leaf fn 32 "vs.core/rt-fn?"
-leaf fn 33 "vs.core/rt-side-get"
-leaf fn 34 "vs.core/prog--with-meta--2"
-leaf fn 35 "vs.core/rt-list0"
-leaf fn 36 "vs.core/rt-accvec"
-leaf fn 37 "vs.core/rt-map?"
-leaf fn 38 "vs.core/rt-set?"
-leaf fn 39 "\x02:vs-type"
-leaf fn 40 "vs.core/-c2-get3"
-leaf fn 41 "vs.core/rt-raw?"
-leaf fn 42 "vs.core/rt-str?"
-leaf fn 43 "vs.core/rt-seqat"
-leaf fn 44 "vs.core/prog--conj"
-leaf fn 45 "vs.core/rt-typed-kind"
-leaf fn 46 "java.lang.UnsupportedOperationException"
-leaf fn 47 "Can't create empty: "
-leaf fn 48 "vs.core/prog-h-class-name"
-leaf fn 49 "vs.core/rt-scat"
-leaf fn 50 "vs.core/prog-h-throwable"
-leaf fn 51 "throw-error"
-leaf fn 52 "vs.core/prog-h-coll-empty"
-leaf fn 53 "vs.core/rt-meta-carry"
-leaf fn 54 "vs.core/rt-items"
-leaf fn 55 "vs.core/rt-lix"
-leaf fn 56 "vs.core/rt-hof-len"
-leaf fn 57 "vs.core/rt-hof-at"
+leaf fn 33 "vs.core/rt-ns?"
+leaf fn 34 "vs.core/rt-side-get"
+leaf fn 35 "vs.core/prog--with-meta--2"
+leaf fn 36 "vs.core/rt-list0"
+leaf fn 37 "vs.core/rt-accvec"
+leaf fn 38 "vs.core/rt-map?"
+leaf fn 39 "vs.core/rt-set?"
+leaf fn 40 "\x02:vs-type"
+leaf fn 41 "vs.core/-c2-get3"
+leaf fn 42 "vs.core/rt-raw?"
+leaf fn 43 "vs.core/rt-str?"
+leaf fn 44 "vs.core/rt-seqat"
+leaf fn 45 "vs.core/prog--conj"
+leaf fn 46 "vs.core/rt-typed-kind"
+leaf fn 47 "java.lang.UnsupportedOperationException"
+leaf fn 48 "Can't create empty: "
+leaf fn 49 "vs.core/prog-h-class-name"
+leaf fn 50 "vs.core/rt-scat"
+leaf fn 51 "vs.core/prog-h-throwable"
+leaf fn 52 "throw-error"
+leaf fn 53 "vs.core/prog-h-coll-empty"
+leaf fn 54 "vs.core/rt-meta-carry"
+leaf fn 55 "vs.core/rt-items"
+leaf fn 56 "vs.core/rt-lix"
+leaf fn 57 "vs.core/rt-hof-len"
+leaf fn 58 "vs.core/rt-hof-at"
 inline vs.core/prog--coll?--1
 inline vs.core/prog--empty--1
 inline vs.core/prog--into
@@ -68,4 +69,4 @@ inline vs.core/prog--meta--1
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-walk-record?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

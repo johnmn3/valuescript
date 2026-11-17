@@ -6,4 +6,4 @@ module fn fn.wasm sha256:e4b57b38a26038d45bf540ea6a595e17b6230406244f1e5dbe0eb5d
 leaf fn 0 "vs.core/rt-bytes"
 inline vs.core/prog--bytes--4
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

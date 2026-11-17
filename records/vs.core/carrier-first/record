@@ -6,4 +6,4 @@ module fn fn.wasm sha256:15e2f8e6b3e7f295ad59665b22fbe6edc288d24e41ac83eb338fffd
 leaf fn 0 "vs.core/coll-node?"
 leaf fn 1 "vs.core/coll-node-first"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

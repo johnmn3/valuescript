@@ -6,4 +6,4 @@ module fn fn.wasm sha256:9498d008b8043417bf90eda85b07664c07f3d4ce202c4e5f9313247
 leaf fn 0 "vs.core/prog-h-hof-each"
 leaf fn 1 "vs.core/rt-accvec"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

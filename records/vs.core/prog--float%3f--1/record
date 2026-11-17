@@ -5,4 +5,4 @@ span sha256:d617d0da450cff9e26704b5429d1d8ecb8ee0cb3123fb38b855c4e8a575dc958 40
 module fn fn.wasm sha256:0920a0c7cc70b800ae05aa09c25dbebc07388c30c75f46e3757af07b8a8bb9c8 348 kind=1
 leaf fn 0 "vs.core/rt-float?"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

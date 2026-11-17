@@ -2,5 +2,7 @@ vs.core/-atom?
 vs.core/prog-h-var-meta
 vs.core/rt-atom-meta-get
 vs.core/rt-nil
+vs.core/rt-ns?
+vs.core/rt-side-get
 vs.core/rt-var?
 vs.macros/defn-core

@@ -6,4 +6,4 @@ module fn fn.wasm sha256:5ca433a7a5951a44d8c202184c1641dda45bfe9c5b78bab8d2e2e0d
 leaf fn 0 "values-equal"
 inline vs.core/lazy-tag
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

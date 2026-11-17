@@ -5,4 +5,4 @@ span sha256:2a48466a8e4e289f69e23c61039b502ff4494b243a41db0711c46bbbc964f357 62
 module fn fn.wasm sha256:a1c0c33f86a3c8a4e149dd17b24447dc6c20b8a7e6a5c8635699c742f0443483 358 kind=1
 leaf fn 0 "vs.core/rt-kstat-reader-units"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

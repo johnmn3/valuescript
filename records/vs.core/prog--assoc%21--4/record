@@ -6,4 +6,4 @@ module fn fn.wasm sha256:ffc2b7a1b2812a854ad85da12bbdd1be8cc36f42282f61ba3f67eec
 leaf fn 0 "vs.core/prog-h-assoc!"
 leaf fn 1 "vs.core/rt-nil"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

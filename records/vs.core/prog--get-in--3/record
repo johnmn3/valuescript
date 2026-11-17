@@ -5,4 +5,4 @@ span sha256:22a94fc6effdc6a062142f6158459a6256922517b325edaacd0e1d0dea22b524 60
 module fn fn.wasm sha256:9e90d914ecdb4b9ce659799a67c043f6c259d7281a7149a6fd153051e3f7dc87 360 kind=1
 leaf fn 0 "vs.core/prog-h-coll-getin"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

@@ -86,10 +86,10 @@ vs-pos 1 relative
 5331 2 23 58 23 77 vs.core/prog-h-edn-tb
 5521 2 23 39 23 78 vs.core/prog-h-edn-digval
 5810 2 23 27 24 126
-5811 2 -107 42 -105 80
+5811 2 24 32 24 78
 5814 2 24 57 24 76 vs.core/prog-h-edn-tb
 6004 2 24 38 24 77 vs.core/prog-h-edn-digval
-6293 2 -107 42 -105 80
+6293 2 24 32 24 78
 6294 2 24 115 24 122
 6301 2 24 98 24 123 vs.core/prog-h-edn-tb
 6535 2 24 79 24 124 vs.core/prog-h-edn-digval

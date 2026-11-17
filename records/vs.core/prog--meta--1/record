@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--meta--1
 source src/vs/core.vs
 span sha256:b188eaccf432b93574b30f3709e924dbd197809ab489b643977961b2648bf29c 231
-module fn fn.wasm sha256:0f2657bc4d13f604182bb018712a4426a5ef2ebcfda0a3d2c449b98afa02ae40 1535 kind=1
+module fn fn.wasm sha256:8f8d80c0a9222c527149b2bc9399c22d46ae3d38fe9e6a8cdfc6fc4f4f2e4632 1649 kind=1
 leaf fn 0 "vs.core/rt-kroot?"
 leaf fn 1 "vs.core/rt-root-meta"
 leaf fn 2 "vs.core/rt-var?"
@@ -12,12 +12,13 @@ leaf fn 5 "meta"
 leaf fn 6 "vs.core/rt-atom-meta-get"
 leaf fn 7 "vs.core/rt-sym?"
 leaf fn 8 "vs.core/rt-fn?"
-leaf fn 9 "vs.core/rt-klist?"
-leaf fn 10 "vs.core/rt-seqview?"
-leaf fn 11 "vs.core/rt-lazy?"
-leaf fn 12 "vs.core/line-range?"
-leaf fn 13 "vs.core/rt-side-get"
-leaf fn 14 "vs.core/rt-nil"
+leaf fn 9 "vs.core/rt-ns?"
+leaf fn 10 "vs.core/rt-klist?"
+leaf fn 11 "vs.core/rt-seqview?"
+leaf fn 12 "vs.core/rt-lazy?"
+leaf fn 13 "vs.core/line-range?"
+leaf fn 14 "vs.core/rt-side-get"
+leaf fn 15 "vs.core/rt-nil"
 inline vs.core/prog-h-meta-side?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

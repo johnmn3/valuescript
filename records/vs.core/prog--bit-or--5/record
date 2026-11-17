@@ -5,4 +5,4 @@ span sha256:d96841e48529e34ccb844aa4e8df774dd7de6258e00471d422f7eaf7556d95f8 116
 module fn fn.wasm sha256:93b2d5aa9e574c9f93f1719397125a9f209f041298801b6c8bd089a04e4351b8 374 kind=1
 leaf fn 0 "vs.core/prog--bit-or--2"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

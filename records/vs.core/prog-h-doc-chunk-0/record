@@ -8,4 +8,4 @@ leaf fn 1 " form AFTER it has been read\x0a  as a normal Clojure data structure 
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "ace-maps*\x1fd\x1f\x1f*print-namespace-maps* controls whether the printer will print\x0a  namespace map literal syntax. It defaults to false, but the REPL binds\x0a  to true.\x1f\x1f\x1eclojure.core/*print-readably*\x1ff\x1f\x1fWhen set to logical false, strings and characters will be printed with\x0a  non-alphanumeric characters converted to the appropriate escape sequences.\x0a\x0a  Defaults to true\x1f\x1f"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

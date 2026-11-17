@@ -5,4 +5,4 @@ span sha256:90a3942a75bc45e50cd6c39c4d6a4df48cd9654c0a2bd5e0b0e25bfaf28699f1 64
 module fn fn.wasm sha256:f9e5c09a9e11702fc2b4a8e1dba8377cdd5879bf504f081a283a209576db5982 357 kind=1
 leaf fn 0 "vs.core/rt-mix-coll-hash"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

@@ -1,5 +1,8 @@
 vs.core/-atom?
 vs.core/prog-h-atom-meta-assoc!
+vs.core/prog-h-cast-error
+vs.core/rt-ns?
+vs.core/rt-side-put!
 vs.core/rt-var-meta!
 vs.core/rt-var?
 vs.macros/defn-core

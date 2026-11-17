@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-intern
 source src/vs/core.vs
 span sha256:fd641b32c1e46ae0069a51bd05e95c7ac71994d55857effaaecbe22e311a4067 185
-module fn fn.wasm sha256:c2157fd7fb56158007dd76aa2e47563569c13db9d1d9b1448e02ced449d89f48 2309 kind=1
+module fn fn.wasm sha256:9946961c43112b826dc6e95b9381339d036c05f01189b51b439c2848af8be9a8 2403 kind=1
 leaf fn 0 "vs.core/rt-ns?"
 leaf fn 1 "vs.core/prog--find-ns--1"
 leaf fn 2 "vs.core/rt-nil?"
@@ -35,4 +35,4 @@ leaf fn 28 "vs.core/rt-var-meta!"
 inline vs.core/prog--meta--1
 inline vs.core/prog--the-ns--1
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

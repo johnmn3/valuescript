@@ -6,4 +6,4 @@ module fn fn.wasm sha256:577f0b76b787c7e3bd40e19798def61602653eb2fde92c42f26c0bb
 leaf fn 0 "vs.core/rt-char?"
 leaf fn 1 "vs.core/rt-char-of-code"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-meta
 source src/vs/core.vs
 span sha256:5338a13d8756a5a3f2c858ed90ba69d244226dd7deafec79c57123fd2fa8c6ae 866
-module fn fn.wasm sha256:3712e2eabe8322ef7fa4b9e9435d6bb8497589ed754d366f1bf0157571061c40 5539 kind=1
+module fn fn.wasm sha256:06069af8b5eb24f8e25f4c3808783e3b6d17f1989a148ad17cc44d9b97fdf5f5 5653 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-edn-read"
 leaf fn 2 "vs.core/prog--nth--3"
@@ -47,12 +47,13 @@ leaf fn 40 "vs.core/-atom?"
 leaf fn 41 "meta"
 leaf fn 42 "vs.core/rt-atom-meta-get"
 leaf fn 43 "vs.core/rt-fn?"
-leaf fn 44 "vs.core/rt-side-get"
-leaf fn 45 "vs.core/prog--merge--2"
-leaf fn 46 "vs.core/prog--with-meta--2"
-leaf fn 47 "vs.core/rt-vec0"
-leaf fn 48 "vs.core/rt-vconj-lin"
-leaf fn 49 "Metadata can only be applied to IMetas"
+leaf fn 44 "vs.core/rt-ns?"
+leaf fn 45 "vs.core/rt-side-get"
+leaf fn 46 "vs.core/prog--merge--2"
+leaf fn 47 "vs.core/prog--with-meta--2"
+leaf fn 48 "vs.core/rt-vec0"
+leaf fn 49 "vs.core/rt-vconj-lin"
+leaf fn 50 "Metadata can only be applied to IMetas"
 inline vs.core/prog--assoc--3
 inline vs.core/prog--coll?--1
 inline vs.core/prog--meta--1
@@ -60,4 +61,4 @@ inline vs.core/prog--string?--1
 inline vs.core/prog--vector--3
 inline vs.core/prog-h-throwable
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f

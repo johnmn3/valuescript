@@ -5,4 +5,4 @@ span sha256:a5d20e2f52532e782712165df6bfadd92b01d4a29e585a9d7e173d38a3a9fd92 97
 module fn fn.wasm sha256:ddc138e91c84a6fa57a667bb724da5d3f74294f98fc14415052b0efb8d90132b 356 kind=1
 leaf fn 0 "vs.core/host-slab-struct?"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
