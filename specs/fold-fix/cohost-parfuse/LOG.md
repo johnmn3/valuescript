@@ -289,3 +289,21 @@ by-name apply instead of the arity error — a kernel-port edit (re-encode + lan
   | m5 4w | 84.2 / 89.2 ms · 47 / 49 | 84.9 / 94.5 ms · 48 / 59 |
   No regression (every median within the other's spread). CP1 installed on this branch (valuescript.wasm 1a796d99,
   valuescript-core.wasm 2f9ff7fb; cp1/pair/MANIFEST.sha256).
+
+## 2026-11-16 9:38-9:55 PM ET — the boot route, step 1: the boot program's compile; CP2 frozen
+- Miniature on CP1 (one cohost ns, REPL attached): BUILD rc 0 in 359 s (15.9 MB); run: `VS-COHOST-MINI: policy true`,
+  the attached session's `SESSION 3 true`. The route runs on CP1.
+- The boot program (vs_cohost_repl.vs: cohost.hosts.vs, adapter, policy, rewrite, shim, boot, vs.reader; cohost
+  4cfcdb788): `BUILD rc=75 1011s`, `X 2 0 7105 macroexpand: the macro cohost.io/on-frame-host is not loaded`. Cause read
+  at the source: cohost.io's `#?(:clj (do (defmacro ^:private on-frame-host …) …))` (cohost 89474c6, 11-16, the TeaVM AOT's
+  frame split) is the JVM's own code; VS reads a .cljc with :clj, so it compiles a JVM macro it cannot load. RECONCILE: the
+  collation lane (valuescript claude/pensive-einstein-3n121g) measured exactly this on ce1145cd ("rc 75, 16 min 36 s")
+  and fixed it at the producer: eac6bb1b5 (launcher read_dialect + VS_HOST_ROOTS; the reader's #vs/dialect learns "vs"),
+  landed there as 81635ea82.
+- What this lane took from that line, measured, not assumed: a whole-line merge of 81635ea82 conflicts in 13 source files
+  incl. two kernel ones (the release line's struct seal vs the 1brc line's int64 struct fields) — not taken. Cherry-picks:
+  eac6bb1b5 → 06ad18b14 (clean); 85cfc483d (the collated VS-on-cohost fixes) applied with HEAD preferred changes NOTHING:
+  the 1brc line already holds every hunk (alloc.vs and boot.vs included), so no kernel rebuild; c9deceb26 → 413296292
+  (session_prelude_filter + scripts/vs-session-merge; the conflicting hunk kept the 1brc line's evolved compile_session).
+- **CP2 change list, frozen: the reader's `vs` dialect (one reader.vs form). Records-only landing over CP1.**
+  boot.sh now exports VS_HOST_ROOTS=<cohost src>.
