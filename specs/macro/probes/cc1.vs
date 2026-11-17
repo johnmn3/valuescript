@@ -1,0 +1,7 @@
+(ns cc1.main)
+(defmacro m1 [] 1)
+(def c1 (.charCodeAt "abc" 1))
+(defn f [s] (.charCodeAt s 0))
+(def c2 (f "z"))
+(defmacro cm [] (f "A"))
+(println "CC" c1 c2 (cm))
