@@ -192,6 +192,14 @@
     (vs.core/rt-var-get (vs.core/rt-var-of-fn qn))
     (let [pv (program-var qn)] (if (nil? pv) (vs.core/rt-var-find qn) (vs.core/rt-var-get pv)))))
 
+(defn- table-var
+  "the program's own Var for qn when its namespace table holds the name, else nil (no session mirror asked)"
+  [qn]
+  (let [[nsp base] (split-name qn)]
+    (if (and nsp (vs.core/prog-h-ns-known? nsp))
+      (let [pv (vs.core/prog-h-ns-own nsp base)] (if (or (nil? pv) (vs.core/rt-nil? pv)) nil pv))
+      nil)))
+
 (defn- lookup-key
   "where a namespace-qualified name lives: [:g key] a REPL var, [:v value key] a runtime function, [:p key] a compiled
    program's var, nil"
@@ -202,6 +210,11 @@
         ;; ONE REGISTRY (vs-cohost unit 1): a var the program interned at run time (clojure.core/intern, a host
         ;; adapter's intern!) lives in the var registry only; the session reads it there as a program var
         (not (vs.core/rt-nil? (vs.core/rt-var-find qn))) [:p qn]
+        ;; a name the program's namespace table holds and neither list above does: what a compiled defrecord /
+        ;; deftype interns beside its type (->T, map->T, T) — the launcher lists def / defn heads only. MEASURED
+        ;; before: loading cohost.shim at run time stopped with "Unable to resolve symbol: cohost.adapter/->SB"
+        ;; while (ns-interns 'cohost.adapter) held ->SB
+        (table-var qn) [:t qn]
         :else nil))
 
 (defn resolve-key
@@ -225,6 +238,7 @@
         (cond (nil? r) nil
               (= :g (nth r 0)) [true (get @globals (nth r 1))]
               (= :p (nth r 0)) [true (program-value (nth r 1))]
+              (= :t (nth r 0)) [true (vs.core/rt-var-get (table-var (nth r 1)))]
               :else [true (nth r 1)]))))
 
 (defn resolve-var [nm]
@@ -482,6 +496,7 @@
                                            v))
                                        (get @globals k))))
           (= :p (nth r 0)) (let [k (nth r 1)] (fn [_] (program-value k)))  ;; the program's var: its current value
+          (= :t (nth r 0)) (let [k (nth r 1)] (fn [_] (vs.core/rt-var-get (table-var k))))  ;; the namespace table's Var
           :else (let [v (nth r 1)] (fn [_] v)))))))
 
 ;; ── fn ──────────────────────────────────────────────────────────────────────────────────────────────────────
