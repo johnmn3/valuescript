@@ -15,7 +15,7 @@ vs-pos 1 relative
 448 2 -15 26 -15 104 and
 452 2 4 20 4 35
 460 2 4 11 4 39 vs.macros/-val-eq
-524 2 -25 21 -25 64 vs.macros/-list2
+524 2 -51 15 -49 134 vs.macros/-list2
 536 2 4 11 4 39 vs.macros/-val-eq
 560 2 -12 22 -12 48 vs.macros/m08-thrown-operands
 619 2 4 11 4 39 vs.macros/-val-eq

@@ -5,4 +5,4 @@ span sha256:1b79e96be7f017988a5b56df374ffd5f5b58c809bf1c805fda2fe9ce11b89b1c 78
 module fn fn.wasm sha256:243a155f0eb1763b9abd20e4bdb39991bbfd2a2f6f1099a6316b6f288453c6b6 381 kind=1
 leaf fn 0 "vs.macros/-leg-field-arity-l"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac

@@ -3,14 +3,14 @@ vs-pos 1 relative
 429 2 2 12 4 51
 433 2 2 38 2 45 vs.macros/-acc0
 440 2 2 24 2 46 vs.macros/-make-vector
-860 2 -240 14 -240 26
+860 2 2 61 2 68 vs.macros/-acc0
 867 2 2 47 2 69 vs.macros/-make-vector
-1080 2 -71 27 -71 47
-1276 2 2 47 2 69 vs.macros/-make-vector
 1287 2 3 36 3 43 vs.macros/-acc0
 1294 2 3 22 3 44 vs.macros/-make-vector
-1498 2 -55 27 -55 54
-1505 2 3 22 3 44 vs.macros/-make-vector
+1507 2 -172 31 -172 85
+1549 2 -68 62 -68 69
+1582 2 -172 31 -172 85
+1703 2 3 22 3 44 vs.macros/-make-vector
 1714 2 3 59 3 66 vs.macros/-acc0
 1721 2 3 45 3 67 vs.macros/-make-vector
 2141 2 4 36 4 43 vs.macros/-acc0
@@ -21,26 +21,33 @@ vs-pos 1 relative
 2583 2 5 84 5 91 vs.macros/-acc0
 2590 2 5 70 5 92 vs.macros/-make-vector
 3010 2 5 39 5 93 vs.macros/-vec4
-3475 2 6 108 6 115 vs.macros/-acc0
+3310 2 -65 28 -65 95 vs.macros/-agg-head-core-ok?
+3463 2 5 39 5 93 vs.macros/-vec4
+3475 2 -64 55 -64 66
 3482 2 6 94 6 116 vs.macros/-make-vector
-3484 2 -172 31 -172 85
-3895 2 6 94 6 116 vs.macros/-make-vector
+3495 2 -29 47 -29 58
+3598 2 6 94 6 116 vs.macros/-make-vector
 3902 2 6 87 6 117 vs.macros/-vec1
-4340 2 -11 47 -11 69 vs.macros/-acc0
-4347 2 6 118 6 140 vs.macros/-make-vector
+4210 2 -42 30 -42 51 vs.macros/-vec3
+4216 2 6 87 6 117 vs.macros/-vec1
+4340 2 -55 27 -55 54 vs.macros/-acc0
+4347 2 -10 59 -10 66 vs.macros/-make-vector
+4742 2 -61 28 -61 90 vs.macros/-agg-head-core-ok?
+4754 2 -10 59 -10 66 vs.macros/-make-vector
 4767 2 6 75 6 141
-4774 2 -10 45 -10 67 vs.macros/-acc0
+4774 2 6 156 6 163 vs.macros/-acc0
 4781 2 6 142 6 164 vs.macros/-make-vector
-5195 2 -82 22 -82 30
-5208 2 6 142 6 164 vs.macros/-make-vector
 5221 2 6 63 6 165
 5228 2 6 51 6 168
 5239 2 6 39 6 172
 5250 2 5 27 6 173
 5257 2 7 36 7 43 vs.macros/-acc0
 5264 2 7 22 7 44 vs.macros/-make-vector
+5267 2 -64 28 -64 110 vs.macros/-agg-head-core-ok?
+5280 2 -46 55 -46 66
+5386 2 -64 28 -64 110 vs.macros/-agg-head-core-ok?
 5710 2 5 11 8 33
 5727 2 2 3 9 27
-5729 2 9 12 9 23
-5742 2 9 5 9 26
+5729 2 -10 22 -10 44 vs.macros/-make-vector
+5742 2 -11 3 -4 46
 5753 0 0 0 0 0

@@ -2,6 +2,10 @@
 vs-pos 1 relative
 394 2 2 21 2 35
 407 2 2 12 2 45 vs.macros/-val-eq
+478 2 -132 25 -132 56
+505 2 2 12 2 45 vs.macros/-val-eq
+591 2 -93 45 -91 77 vs.macros/-val-eq
+598 2 2 12 2 45 vs.macros/-val-eq
 736 2 -8 17 -8 32
 909 2 2 3 67 82
 911 2 3 5 3 24 vs.macros/-vec3
@@ -13,6 +17,8 @@ vs-pos 1 relative
 1402 2 6 17 6 31
 1415 2 4 5 67 81
 1417 2 7 15 7 42 vs.macros/-agg-defs-find
+1759 2 -128 34 -128 69
+1765 2 7 15 7 42 vs.macros/-agg-defs-find
 2064 2 4 5 67 81
 2066 2 9 9 9 19
 2213 2 8 7 67 80 cond
@@ -25,6 +31,8 @@ vs-pos 1 relative
 2814 2 8 7 67 80 cond
 2816 2 11 20 11 40 vs.macros/-kw
 2832 2 11 9 11 45 vs.macros/-vec3
+3129 2 -122 42 -122 55 vs.macros/-agg-head
+3159 2 11 9 11 45 vs.macros/-vec3
 3292 2 8 7 67 80 cond
 3293 2 12 26 12 39
 3306 2 12 40 12 61 vs.macros/-kw

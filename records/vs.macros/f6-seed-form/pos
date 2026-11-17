@@ -12,8 +12,6 @@ vs-pos 1 relative
 1572 2 7 47 7 80 vs.macros/-list3
 1574 2 7 66 7 77
 1581 2 7 47 7 80 vs.macros/-list3
-1583 2 -11 9 -11 44 vs.macros/-vec2
-1619 2 7 47 7 80 vs.macros/-list3
 2013 2 7 28 7 93 vs.macros/-list3
 2015 2 7 81 7 92
 2022 2 7 28 7 93 vs.macros/-list3
@@ -32,6 +30,6 @@ vs-pos 1 relative
 3756 2 2 3 10 19 cond
 3757 2 9 9 9 28 vs.macros/-val-eq
 4144 2 2 3 10 19 cond
-4146 2 9 29 9 36 vs.macros/-vec0
+4146 2 -23 13 -23 39 vs.macros/-vec0
 4547 2 2 3 10 19 cond
 4557 0 0 0 0 0

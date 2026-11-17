@@ -8,7 +8,7 @@ vs-pos 1 relative
 443 2 2 3 17 37
 445 2 5 14 5 26
 458 2 2 3 17 37
-460 2 -33 22 -33 29
+460 2 6 15 6 27
 473 2 2 3 17 37
 475 2 7 14 7 26
 488 2 2 3 17 37
@@ -16,39 +16,40 @@ vs-pos 1 relative
 503 2 2 3 17 37
 505 2 9 12 9 26 vs.macros/-agg-t
 539 2 2 3 17 37
-541 2 10 12 10 26 vs.macros/-agg-t
+541 2 -47 12 -47 27 vs.macros/-agg-t
 575 2 2 3 17 37
 577 2 11 11 11 25 vs.macros/-agg-t
 611 2 2 3 17 37
 613 2 12 9 12 25 vs.macros/-val-eq
-652 2 -10 45 -10 56 vs.macros/-sym
-703 2 12 9 12 25 vs.macros/-val-eq
-866 2 -9 53 -9 68 vs.macros/-core-sym
-876 2 12 9 12 25 vs.macros/-val-eq
 998 2 12 5 17 36
 1000 2 13 7 13 65
 1023 2 12 5 17 36
 1024 2 14 15 14 27 vs.macros/-sym
 1040 2 14 7 17 35 vs.macros/-list3
-1042 2 -40 47 -40 76 vs.macros/-sym
-1076 2 14 37 14 62 vs.macros/-list4
-1098 2 -168 81 -166 85
-1103 2 14 37 14 62 vs.macros/-list4
-1112 2 -206 42 -206 55
-1119 2 14 37 14 62 vs.macros/-list4
-1185 2 -28 49 -28 71
-1194 2 14 37 14 62 vs.macros/-list4
+1042 2 14 37 14 62 vs.macros/-list4
+1221 2 -38 56 -38 74 vs.macros/-agg-pscr
+1226 2 14 37 14 62 vs.macros/-list4
 1479 2 14 28 14 63 vs.macros/-vec2
+1481 2 -21 68 -21 89 vs.macros/-core-sym
+1497 2 14 28 14 63 vs.macros/-vec2
 1900 2 14 7 17 35 vs.macros/-list3
 1902 2 15 23 15 34 vs.macros/-sym
 1918 2 15 15 17 34 vs.macros/-list4
 1920 2 16 31 16 46 vs.macros/-core-sym
 1937 2 16 23 16 51 vs.macros/-list3
-1939 2 -38 48 -38 86 vs.macros/-list4
-1964 2 16 23 16 51 vs.macros/-list3
+2111 2 -28 43 -28 72 vs.macros/-sym
+2136 2 16 23 16 51 vs.macros/-list3
+2167 2 -25 82 -25 92 vs.macros/-acc1
+2217 2 -24 90 -24 112 vs.macros/-core-sym
+2229 2 -25 82 -25 92 vs.macros/-acc1
+2358 2 16 23 16 51 vs.macros/-list3
 2369 2 15 15 17 34 vs.macros/-list4
-2416 2 -21 60 -20 71 vs.macros/-list2
-2801 2 15 15 17 34 vs.macros/-list4
+2437 2 -38 48 -38 86 vs.macros/-list4
+2508 2 15 15 17 34 vs.macros/-list4
+2550 2 -25 71 -23 94 vs.macros/-acc-push
+2601 2 15 15 17 34 vs.macros/-list4
 2808 2 14 7 17 35 vs.macros/-list3
+2857 2 -24 82 -23 93 vs.macros/-list2
+2861 2 14 7 17 35 vs.macros/-list3
 3238 2 12 5 17 36
 3239 0 0 0 0 0

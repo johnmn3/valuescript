@@ -3,14 +3,11 @@ vs-pos 1 relative
 341 2 2 13 2 41
 352 2 2 3 10 12
 354 2 3 14 3 28 vs.macros/-truthy?
-462 2 -9 29 -9 53 vs.macros/-val-eq
-474 2 -7 62 -7 88 vs.macros/-val-eq
-486 2 3 14 3 28 vs.macros/-truthy?
 498 2 -13 21 -13 80 or
 591 2 3 14 3 28 vs.macros/-truthy?
+698 2 -6 66 -6 93 vs.macros/-val-eq
+811 2 3 14 3 28 vs.macros/-truthy?
 814 2 3 9 8 53 and
-844 2 -5 66 -5 91 vs.macros/-val-eq
-869 2 3 9 8 53 and
 900 2 4 19 4 40
 911 2 4 14 4 41
 992 2 3 9 8 53 and
@@ -24,8 +21,6 @@ vs-pos 1 relative
 1420 2 -39 28 -39 43 vs.macros/-js-obj?
 1529 2 -21 31 -21 52
 1618 2 -21 53 -21 78
-1971 2 -7 32 -5 92 or
-1975 2 -21 53 -21 78
 1977 2 -39 28 -39 43 vs.macros/-js-obj?
 1986 2 -11 23 -11 48 vs.macros/-val-eq
 1988 2 -10 21 -10 51
@@ -35,6 +30,10 @@ vs-pos 1 relative
 2216 2 -22 22 -22 36
 2309 2 -32 21 -29 30
 2316 2 -37 9 -37 53 vs.macros/-val-eq
+2337 2 -7 62 -7 88 vs.macros/-val-eq
+2355 2 -9 29 -9 53 vs.macros/-val-eq
+2406 2 -7 62 -7 88 vs.macros/-val-eq
+2408 2 -37 9 -37 53 vs.macros/-val-eq
 2411 2 -34 17 -34 49
 2415 2 -37 9 -37 53 vs.macros/-val-eq
 2416 2 -33 19 -29 31
@@ -42,11 +41,17 @@ vs-pos 1 relative
 2530 2 -32 21 -29 30
 2531 2 -35 11 -35 42
 2532 2 -20 17 -20 46 vs.macros/-val-eq
+2544 2 -5 36 -5 65 vs.macros/-val-eq
+2557 2 -20 17 -20 46 vs.macros/-val-eq
 2618 2 -24 13 -24 48
 2755 2 -22 11 -2 66
 2777 2 7 14 7 47 vs.macros/-truthy?
 2779 2 -39 7 -39 45 or
 2916 2 -37 5 -2 69
+3023 2 -7 32 -5 92 or
+3039 2 -37 5 -2 69
+3118 2 -7 32 -5 92 or
+3122 2 -37 5 -2 69
 3239 2 -20 17 -20 46 vs.macros/-val-eq
 3325 2 8 29 8 50 vs.macros/-js-get
 3484 2 8 19 8 51 vs.macros/-truthy?

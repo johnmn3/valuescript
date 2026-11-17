@@ -29,7 +29,7 @@ vs-pos 1 relative
 2956 2 20 19 24 34
 2957 2 -6 9 -4 61 vs.macros/-truthy?
 3417 2 22 25 22 72 and
-3419 2 -6 13 -6 42 vs.macros/-truthy?
+3419 2 -58 47 -58 58 vs.macros/-truthy?
 3501 2 22 25 22 72 and
 3503 2 22 47 22 71 vs.macros/-cache-has?
 3983 2 22 25 22 72 and

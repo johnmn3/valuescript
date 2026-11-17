@@ -4,18 +4,20 @@ vs-pos 1 relative
 479 2 3 3 35 48
 481 2 4 11 4 38 vs.macros/for-next-group
 980 2 3 3 35 48
-982 2 -17 13 -17 34
+982 2 5 14 5 32
 993 2 3 3 35 48
 995 2 6 11 6 28 vs.macros/tmp-sym
 1024 2 3 3 35 48
 1026 2 7 12 7 30 vs.macros/tmp-sym
 1055 2 3 3 35 48
-1057 2 -12 15 -12 46 vs.macros/tmp-sym
+1057 2 -9 17 -9 28 vs.macros/tmp-sym
 1086 2 3 3 35 48
 1088 2 9 22 9 34 vs.macros/-sym
 1104 2 9 14 10 61 vs.macros/-list3
-1106 2 -20 15 -20 33 vs.macros/-core-sym
-1123 2 9 47 9 78 vs.macros/-list2
+1106 2 9 55 9 74 vs.macros/-core-sym
+1123 2 -15 11 -11 53 vs.macros/-list2
+1125 2 -5 20 -5 120 vs.macros/-list2
+1132 2 -15 11 -11 53 vs.macros/-list2
 1570 2 9 35 9 79 vs.macros/-vec2
 2017 2 9 14 10 61 vs.macros/-list3
 2019 2 10 16 10 60
@@ -37,14 +39,16 @@ vs-pos 1 relative
 2816 2 17 18 30 25 vs.macros/-list4
 2819 2 17 46 17 67 vs.macros/-sym
 2835 2 17 38 17 71 vs.macros/-list2
+2864 2 -5 46 -5 119 vs.macros/-list2
+3275 2 17 38 17 71 vs.macros/-list2
 3282 2 17 18 30 25 vs.macros/-list4
 3285 2 18 28 18 40 vs.macros/-sym
 3301 2 18 20 29 90 vs.macros/-list3
 3304 2 18 58 18 78 vs.macros/-sym
 3320 2 18 50 18 82 vs.macros/-list2
-3551 2 0 94 0 112 vs.macros/tmp-sym
-3756 2 18 50 18 82 vs.macros/-list2
 3767 2 18 41 18 83 vs.macros/-vec2
+4213 2 -3 23 -3 38 vs.macros/-sym
+4226 2 18 41 18 83 vs.macros/-vec2
 4240 2 18 20 29 90 vs.macros/-list3
 4243 2 19 30 19 42 vs.macros/-sym
 4259 2 19 22 29 89 vs.macros/-list3
@@ -56,6 +60,8 @@ vs-pos 1 relative
 5248 2 20 24 29 88 vs.macros/-list3
 5251 2 20 62 20 83 vs.macros/-sym
 5267 2 20 54 20 89 vs.macros/-list2
+5564 2 -2 17 -2 93 vs.macros/-list2
+5729 2 20 54 20 89 vs.macros/-list2
 5742 2 20 45 20 90 vs.macros/-vec2
 6217 2 20 24 29 88 vs.macros/-list3
 6220 2 21 34 21 45 vs.macros/-sym
@@ -107,8 +113,6 @@ vs-pos 1 relative
 15305 2 31 13 31 24 vs.macros/-sym
 15321 2 31 5 35 47
 15323 2 31 28 31 37 vs.macros/-vec1
-15559 2 -48 62 -48 74 vs.macros/-sym
-15773 2 31 28 31 37 vs.macros/-vec1
 15785 2 32 15 32 32 vs.macros/-sym
 15801 2 33 17 33 30 vs.macros/-sym
 15817 2 33 31 33 42 vs.macros/-vec2

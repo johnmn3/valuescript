@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/build-for-loops
 source src/vs/macros.vs
-span sha256:346f4768b7368ceaeadc0fc91f5e6efb12825f19aad4e2fee864a13e8d3c3538 2151
-module fn fn.wasm sha256:1011cef9f855e59f163f792a5bd7ce95d042f77bac8f51bf2d5ccb88d5fbf851 10577 kind=1
+span sha256:87f3c4d8fe2c205b86ef314c2dbc5487a8cb68791d0f596f4a16175c5f679d68 2763
+module fn fn.wasm sha256:c10dc3f6e7b2d163ba57b3b33d8c1c39fe52b393c9056cb11320a28d1c772960 10583 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "when"
@@ -16,7 +16,7 @@ leaf fn 9 "vs.form-runtime/isVector"
 leaf fn 10 "vs.form-runtime/isList"
 leaf fn 11 "vs.form-runtime/makeList"
 leaf fn 12 "let"
-leaf fn 13 "seq__"
+leaf fn 13 "doseq_seq__"
 leaf fn 14 "str"
 leaf fn 15 "vs.form-runtime/makeVector"
 leaf fn 16 "less-than"
@@ -43,4 +43,4 @@ inline vs.macros/-vec2
 inline vs.macros/arr-push
 inline vs.macros/tmp-sym
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac

@@ -5,4 +5,4 @@ span sha256:c95012b6d7fb4f366503397cb56c09016373075325d1157e13ac5a7bbc095698 90
 module fn fn.wasm sha256:da94c8c6ec498747611a5bf674ed5cb735d7cb96dc6abd6b5eb1419001c86e6c 359 kind=1
 leaf fn 0 "vs.macros/defmethod-core"
 layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac

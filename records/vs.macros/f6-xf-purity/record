@@ -5,4 +5,4 @@ span sha256:98265a499c135eb70d299b474eaaec0e7cbf487091c137c018edd2c1f981971b 67
 module fn fn.wasm sha256:ea944bb17cc166a6d5adee7123fa86d929a8c2ddc6c4fdab297c9bc2915d11a3 517 kind=1
 leaf fn 0 "vs.macros/f6-stage-purity"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6b1f181abbe7b849eaf99a9a2897fd14f5aff51e489bc0183d666dc36cc209ac
