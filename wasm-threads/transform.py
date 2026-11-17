@@ -49,6 +49,7 @@ SLOT_SIZE = 16
 QCAP = 1024               # handles queued per worker
 QENT = 8
 TCB_PAD = 16384           # slack between max data end and the TCB
+SNAP_SPARE = 64           # snapshot slots past the module's own mutable globals: the transform's own ($vs_tid, ...)
 
 T_NW, T_SHUT, T_RR, T_IMG, T_CUR, T_IMGN = 0, 4, 8, 12, 16, 24
 CTRL = 64
@@ -180,8 +181,13 @@ def inlined_hooks(wat, names_path, spans):
     return out
 
 
-def tcb_size(n_image):
-    return IMAGE + 4 * n_image
+def snap_offset(n_image):
+    """THE BOOT SNAPSHOT's globals area: after the image, 8-aligned, one 8-byte slot per mutable global."""
+    return (IMAGE + 4 * n_image + 7) & ~7
+
+
+def tcb_size(n_image, n_snap=0):
+    return snap_offset(n_image) + 8 * n_snap if n_snap else IMAGE + 4 * n_image
 
 
 def max_data_end(wasm_path):
@@ -200,14 +206,14 @@ def max_data_end(wasm_path):
     return best
 
 
-def place_tcb(wasm_path, n_image):
+def place_tcb(wasm_path, n_image, n_snap=0):
     """Returns (tcb_base, bump_target, max_end, size).
 
     tcb_base is 16-aligned at max(HEADER_SIZE, max_end) + TCB_PAD, so no active data segment can reach it.
     bump_target is one past the highest 1MB region the TCB touches; vs_thread_init raises REGION_CTR to at least
     that, fencing the TCB off from the allocator."""
     e = max_data_end(wasm_path)
-    size = tcb_size(n_image)
+    size = tcb_size(n_image, n_snap)
     base = (max(e, HEADER_SIZE) + TCB_PAD + 15) & ~15
     idx_hi = max(0, (base + size - 1 - HEADER_SIZE) // REGION_SIZE)
     target = idx_hi + 1
@@ -1084,6 +1090,63 @@ def resolve_release(wat, names_path, spans):
     return None, None
 
 
+def boot_split(wat, names_path, area, cap):
+    """THE BOOT SNAPSHOT (race-nk, 2026-11-17; probe specs/fold-fix/race-nk/snap/snapgen.py). A linked `_start` is a
+    prologue, a try_table whose body is the leaf relocations and the core forms, then `call run-begin`, the program's own
+    forms and at-exit, and the handler. Two exports over the same prologue and handler split it at that call: `vs_boot`
+    (everything before run-begin, then every mutable global stored at `area`, 8 bytes a slot) and `vs_run` (run-begin
+    onward); `vs_restore` loads the globals back. `_start` is untouched. A host that maps a post-boot memory image over a
+    fresh instance, calls vs_thread_init, vs_restore and vs_run, runs the program without its boot. MEASURED on the
+    probe: hello 25-45 -> 5-7 ms; vanilla_stream v500k output = cfast's at 1 and 4 workers; the boot reads no
+    argument and no environment variable (marker strings absent from the image); two boots differ only by the kernel's
+    page-CID salt (boot.vs: 32 bytes of random_get) and the CIDs salted with it, so a snapshot carries its run's salt.
+    Returns (wat, sidecar entry); a _start of any other shape is left as it is (entry None)."""
+    rb = None
+    for l in open(names_path):
+        a = l.rstrip('\n').split('\t')
+        if len(a) == 2 and a[0].isdigit() and a[1] == 'vs.core/prog--vs--run-begin--0':
+            rb = int(a[0]); break
+    m = re.search(r'\(export "_start" \(func (\d+)\)\)', wat)
+    if rb is None or not m:
+        print('boot snapshot: no run-begin or no _start export — not split', file=sys.stderr)
+        return wat, None
+    si = int(m.group(1))
+    L = wat.split('\n')
+    s = next((i for i, l in enumerate(L) if l.startswith(f'  (func (;{si};) ')), None)
+    if s is None:
+        return wat, None
+    e = next(i for i in range(s + 1, len(L)) if L[i].startswith('  ('))
+    body = L[s:e]
+    sp = [i for i, l in enumerate(body) if l == f'        call {rb}']
+    cat = [i for i, l in enumerate(body) if l.strip().startswith('(catch ')]
+    if len(sp) != 1 or len(cat) != 1 or not body[1].strip().startswith('(local'):
+        print(f'boot snapshot: _start is not the linked shape (run-begin calls {len(sp)}) — not split', file=sys.stderr)
+        return wat, None
+    sp, cat = sp[0], cat[0]
+    tend = next((i for i in range(sp, len(body)) if body[i] == '      end'), None)
+    if tend is None:
+        return wat, None
+    gl = [(m.group(1), m.group(2)) for m in re.finditer(r'^  \(global (\(;\d+;\)|\$\S+) \(mut (i32|i64|f32|f64)\)', wat, re.M)]
+    if len(gl) > cap:
+        print(f'boot snapshot: {len(gl)} mutable globals past the {cap} slots reserved — not split', file=sys.stderr)
+        return wat, None
+    ref = lambda g: g[2:-2] if g.startswith('(;') else g
+    sv, ld = [], []
+    for k, (g, ty) in enumerate(gl):
+        a = area + 8 * k
+        sv.append(f'    ({ty}.store (i32.const {a}) (global.get {ref(g)}))')
+        ld.append(f'    (global.set {ref(g)} ({ty}.load (i32.const {a})))')
+    fn = (['  (func $vs_snap_save', *sv, '  )', '  (func $vs_snap_load', *ld, '  )',
+           '  (func $vs_restore (export "vs_restore") (call $vs_snap_load))',
+           '  (func $vs_boot (export "vs_boot")', body[1], *body[2:sp],
+           '        call $vs_snap_save', '        return', *body[tend:]] +
+          ['  (func $vs_run (export "vs_run")', body[1], *body[2:cat + 1], *body[sp:]])
+    last = max(i for i, l in enumerate(L) if l.strip())
+    L = L[:last] + [L[last].rstrip()[:-1]] + fn + [')']
+    print(f'boot snapshot: _start {si} split at run-begin ({rb}); {len(gl)} mutable globals at {area}', file=sys.stderr)
+    return '\n'.join(L), {'globals': len(gl), 'area': area, 'exports': ['vs_boot', 'vs_run', 'vs_restore']}
+
+
 def main():
     wasm_path, names_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
     workdir = os.path.dirname(os.path.abspath(out_path))
@@ -1105,7 +1168,8 @@ def main():
     assert not (set(excluded) & set(img)), 'B7: a ThreadUnsafe_ global entered the globals image'
     print(f'globals image: {len(img)} relocated-leaf globals (set only by _start, func {start_idx})', file=sys.stderr)
 
-    tcb_base, bump_target, max_end, size = place_tcb(wasm_path, len(img))
+    n_snap = len(re.findall(r'^  \(global (?:\(;\d+;\)|\$\S+) \(mut ', wat, re.M)) + SNAP_SPARE
+    tcb_base, bump_target, max_end, size = place_tcb(wasm_path, len(img), n_snap)
     print(f'max active data end: {max_end}; TCB_BASE={tcb_base} (+{tcb_base - max_end}); TCB_SIZE={size}; '
           f'REGION_CTR bump target={bump_target}', file=sys.stderr)
 
@@ -1340,6 +1404,8 @@ def main():
     spans = func_spans(wat)
     real_setters = check_setter_exports(wat, spans)
 
+    wat, snap = boot_split(wat, names_path, tcb_base + snap_offset(len(img)), n_snap)
+
     with open(wat_path, 'w') as f:
         f.write(wat)
     # wabt's wat2wasm (the pinned 1.0.39) first; when it is absent or aborts — the npm package's Emscripten build aborts
@@ -1369,7 +1435,10 @@ def main():
                'setters': real_setters,
                'queue_capacity': QCAP,
                'max_workers': MAX_WORKERS,
-               'ks_sync': ks_idx is not None}
+               'ks_sync': ks_idx is not None,
+               'snap': snap,
+               'header_size': HEADER_SIZE,
+               'region_size': REGION_SIZE}
     with open(out_path + '.tcb.json', 'w') as f:
         json.dump(sidecar, f)
     print(f'ok: {out_path} (sidecar: {out_path}.tcb.json)')
