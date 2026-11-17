@@ -24079,10 +24079,37 @@
      ;; (vr-find-str: this thread's binding, the identity pass, then content), no fn value minted — $var_or_fnval's miss path
      ;; walks the registry (vr-get-tail) and mints, which a per-call route cannot pay. Leg row `redef-var` (the bake's rule:
      ;; a `leg:` export leg-names.json does not list is a program leg of its own name).
+     ;; A BARE name's Var is no route when THE LINK's order resolves the name (fn-fi at some arity 0 … 8): a bare name in a
+     ;; loaded record is a core name a program link binds ($st_resolve (0)/(0b)/(1)), and the Var a bare read finds is
+     ;; var_or_fnval's tail cache — a LANGUAGE namespace's fn value, cached under the bare name by the image's own value reads
+     ;; (vr-get-tail, above), carrying the COMPILER's meaning. MEASURED (2026-11-17, the macro lane, :redef dev image
+     ;; 3f25b89b, a defmacro's body in THE SESSION): `(conj (list 1) 2)` and `(conj nil 2)` took this route to a CLO whose
+     ;; invoke.d2 is the pair's ground row `accconj` and trapped `unreachable` (VS_EMBED_TRAP_TRACE: accconj <- invoke/d2 <-
+     ;; clo-invoke2 <- apply-value-2 <- DIRECT/redef-2 <- the macro's fn); `vs.core/prog--conj` answered `(2 1)`. A
+     ;; QUALIFIED name (a session def, a redefined `vs.` form) keeps its Var first, so a redefinition still reaches every
+     ;; loaded caller; a miss costs what it did.
      (wasm/defn redef_var {:export "leg:redef-var"} [name]
-       (wasm/let [v 0]
+       (wasm/let [v 0 i 0 l 0 b 0]
          (wasm/set! v (vars/vr-find-str name))
          (wasm/when (wasm/zero? v) (wasm/return 0))
+         (wasm/when (kernel/string_is_string name)
+           (wasm/set! b (kernel/string_bytes_off name))
+           (wasm/set! l (kernel/string_length name))
+           (wasm/set! i 0)
+           (wasm/block qd
+             (wasm/loop ql
+               (wasm/br-if qd (wasm/>=u i l))
+               (wasm/br-if qd (wasm/= (wasm/i32-load8-u (wasm/+ b i)) 47))   ;; '/'
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br ql)))
+           (wasm/when (wasm/>=u i l)   ;; bare
+             (wasm/set! i 0)
+             (wasm/block ad
+               (wasm/loop al
+                 (wasm/br-if ad (wasm/>u i 8))
+                 (wasm/when (wasm/>= (fn_fi name i) 0) (wasm/return 0))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br al)))))
          (wasm/when (closures/clo-is v) (wasm/return v))
          (wasm/when (wasm/bit-and (fobjp v) (wasm/zero? (varp v))) (wasm/return v))
          0))
