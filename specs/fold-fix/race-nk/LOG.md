@@ -859,3 +859,10 @@ feature, eve.flat-io (chunk bytes, reads, in-place key compare, writer, typed tu
 (eve's byte layer moved out of chunk.cljc's 131 reader conditionals), flat-io/jvm, flat-io/js, flat-io/vs; eve's
 handles and sisters over it; units 0 (R7) → 1 (VS full API) → 2 (eve.flat-io, JVM + Node fast) → 3 (eve flat on VS,
 needs task 13) → 4 (deftype / defrecord flat sisters, field reads as loads).
+
+## 2026-11-17 12:28 AM ET — PAIR R7 LANDED (VSF): builder 0a1d9cd18e607d71, core 1d88cf323c1f4324; SPEED-GATE 5.10 vs 5.11 s, 1.00 PASS
+Run 2 (12:10–12:28 AM ET): reenc program_runtime 5 min, mint analyzer + core 5.5 min (records check: definitions 10,216,
+stale 0, doubled 0), link 4:18, land 2:57. Kernel 533eb891 and runtime 7173432c unchanged (no kernel-rebuild). Pair
+published at r7/pair and installed in this branch. Its correctness tests (flatsem twins vs the R6 baselines, the
+analyzer's own trace on vanilla) run now; its repeat / cold tables (r7/r7-bars.sh) run on a quiet box, after the wave-1
+lanes — four cores are shared by three lanes and this session, and a table taken under that load is not a measurement.

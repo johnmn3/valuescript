@@ -25,6 +25,8 @@ cd $W/bin
 VS_ROW_TRACE=1 VS_MESH_FOLD=0 timeout 900 $B/bin/vs mesh vanilla_stream.vs --workers 4 -- $V 250000 phases > $W/runs/r7-trace.out 2>&1
 say "TRACE (VSF / force lines): $(grep -E 'VSF|force' $W/runs/r7-trace.out | sort | uniq -c | tr '\n' '|' | cut -c1-900)"
 say "vanilla cold v500k 4w: $(grep MAIN $W/runs/r7-trace.out | cut -c1-120) hash $(grep -E '^\{|^stations=' $W/runs/r7-trace.out | sha256sum | cut -c1-16) (cfast 9259dd6c5f124c92 by bars.py's own hash rule)"
+# the tables need a quiet box: BARS=0 skips them (the lanes share these four cores); r7-bars.sh runs them alone
+[ "${BARS:-1}" = 0 ] && { say "AFTER-R7 (correctness) DONE; tables deferred to r7-bars.sh"; exit 0; }
 ROWS=( "vs-van-v500k-1w|1|$V|vs:$B:vanilla_stream|250000 phases" "vs-van-v500k-4w|4|$V|vs:$B:vanilla_stream|250000 phases"
        "vs-van-m5-1w|1|$M|vs:$B:vanilla_stream|250000 phases" "vs-van-m5-4w|4|$M|vs:$B:vanilla_stream|250000 phases" )
 CF=( "cfast-v500k-1w|1|$V|cfast" "cfast-v500k-4w|4|$V|cfast" "cfast-m5-1w|1|$M|cfast" "cfast-m5-4w|4|$M|cfast" )
