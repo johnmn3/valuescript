@@ -420,14 +420,54 @@ static long long t_inst, t_init, t_main_end;
 /* ── THE BOOT SNAPSHOT (race-nk, 2026-11-17; wasm-threads/transform.py boot_split) ───────────────────────────────────
  * A module the transform split exports vs_boot / vs_run / vs_restore (its sidecar's "snap"). The snapshot is the memory
  * after vs_boot — the leaf relocations and the core forms, every mutable global stored in the TCB's snapshot area — keyed
- * by the module's sha256 beside the compiled module (<dir>/<sha256>-snap1.snap, mode 0600, sparse). A hit: every instance
- * built (READY: the active data segments written), the file mapped MAP_PRIVATE | MAP_FIXED over the shared memory,
- * vs_thread_init (REGION_CTR's bump is monotone; it rewrites the worker count), GO, vs_restore, vs_run. A miss: vs_boot,
- * the memory's non-zero pages up to the allocator's high-water (header + REGION_CTR regions, the sidecar's geometry)
- * written (temp + rename), vs_run. VS_MESH_SNAP=0 runs _start as before; VS_MESH_SNAP=<file> names the file. MEASURED
- * (probe): hello 25-45 -> 5-7 ms; the boot reads no argument and no environment; the image carries its run's page-CID
- * salt (boot.vs, 32 bytes of random_get), so restored runs share it — a per-cache-entry salt, not per-process. */
+ * by the module's sha256 and the boot's environment beside the compiled module (<dir>/<sha256>-snap2-<env16>.snap, mode
+ * 0600, sparse). A hit: every instance built (READY: the active data segments written), the file mapped MAP_PRIVATE |
+ * MAP_FIXED over the shared memory, vs_thread_init (REGION_CTR's bump is monotone; it rewrites the worker count), GO,
+ * vs_restore, vs_run. A miss: vs_boot, the memory's non-zero pages up to the allocator's high-water (header + REGION_CTR
+ * regions, the sidecar's geometry) written (temp + rename), vs_run. VS_MESH_SNAP=0 runs _start as before;
+ * VS_MESH_SNAP=<file> names the file. MEASURED (probe): hello 25-45 -> 5-7 ms. The boot reads no argument, but it DOES
+ * read the environment (boot.vs enc-policy! and switch-env!, inside vs_boot): VS_SLAB_ENCRYPT, VS_EVE_DOORBELL,
+ * VS_CACHE_PATH and THE SWITCHES (VS_TALLY_FLUSH, VS_TALLY_FLUSH_T, VS_EEK, VS_TALLY_STATS, VS_U1_OFF). So:
+ *   - <env16> is the first 16 hex of the sha256 of the guest's VS_* entries (VS_MESH_* excepted: this host's own knobs,
+ *     read by no guest), sorted, NUL-separated. A changed switch is a different file and a fresh boot, never the
+ *     image of a run that booted under other values (MEASURED 2026-11-16 8:16 PM ET, env -i: a run with VS_U1_OFF=derive
+ *     VS_TALLY_FLUSH_T=77 wrote the image, and the next run without them restored cells 972 = 16 and 964 = 77).
+ *   - a boot that turns slab encryption on (boot_encrypts, below) never snapshots, explicit file or not: the image
+ *     would hold the key ring's GAK on disk and every restored run would reuse one key.
+ * The image carries its run's page-CID salt (boot.vs, 32 bytes of random_get), so restored runs share it — a
+ * per-cache-entry salt, not per-process. */
 static double t_snap_ms = -1;
+/* 1 when boot.vs enc-policy! turns the keystream on for this environment, its rule exactly: the last VS_SLAB_ENCRYPT
+ * whose value starts '0' (off) or '1' (on) decides; else on iff VS_EVE_DOORBELL and VS_CACHE_PATH are both present */
+extern char **environ;
+static int boot_encrypts(void) {
+  int sw = -1, door = 0, cachep = 0;
+  for (char **e = environ; *e; e++) {
+    if (!strncmp(*e, "VS_SLAB_ENCRYPT=", 16)) sw = (*e)[16] == '0' ? 0 : (*e)[16] == '1' ? 1 : sw;
+    else if (!strncmp(*e, "VS_EVE_DOORBELL=", 16)) door = 1;
+    else if (!strncmp(*e, "VS_CACHE_PATH=", 14)) cachep = 1;
+  }
+  if (sw < 0) sw = door && cachep;
+  return sw == 1;
+}
+static int env_cmp(const void *a, const void *b) { return strcmp(*(char *const *)a, *(char *const *)b); }
+/* the first 16 hex of sha256 over the sorted guest VS_* entries (VS_MESH_* excepted), each followed by a NUL */
+static void boot_env_key(char out[17]) {
+  size_t n = 0, len = 0;
+  for (char **e = environ; *e; e++)
+    if (!strncmp(*e, "VS_", 3) && strncmp(*e, "VS_MESH_", 8)) { n++; len += strlen(*e) + 1; }
+  char **v = malloc((n + 1) * sizeof *v), *buf = malloc(len + 1), hex[65];
+  if (!v || !buf) die(1, "snapshot: out of memory", NULL, NULL);
+  n = 0;
+  for (char **e = environ; *e; e++)
+    if (!strncmp(*e, "VS_", 3) && strncmp(*e, "VS_MESH_", 8)) v[n++] = *e;
+  qsort(v, n, sizeof *v, env_cmp);
+  len = 0;
+  for (size_t i = 0; i < n; i++) { size_t k = strlen(v[i]) + 1; memcpy(buf + len, v[i], k); len += k; }
+  sha256_hex((const uint8_t *)buf, len, hex);
+  memcpy(out, hex, 16); out[16] = 0;
+  free(v); free(buf);
+}
 static int snap_map(const char *path) {
   int fd = open(path, O_RDONLY);
   if (fd < 0) return 0;
@@ -472,11 +512,13 @@ static void *run_main(void *arg) {
   t_inst = now_ns();
   const char *snap = getenv("VS_MESH_SNAP");
   char snapp[4400];
-  if (snap && !strcmp(snap, "0")) snap = NULL;
+  if ((snap && !strcmp(snap, "0")) || boot_encrypts()) snap = NULL;
   else if (!(snap && *snap)) {
     snap = NULL;
     if (module_sha[0] && cache_dir[0] && mkdirs(cache_dir)) {
-      snprintf(snapp, sizeof snapp, "%s/%s-snap1.snap", cache_dir, module_sha);
+      char ek[17];
+      boot_env_key(ek);
+      snprintf(snapp, sizeof snapp, "%s/%s-snap2-%s.snap", cache_dir, module_sha, ek);
       snap = snapp;
     }
   }
