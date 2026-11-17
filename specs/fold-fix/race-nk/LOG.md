@@ -640,3 +640,19 @@ COLD (results/r6-cold-bars.txt; VS_MESH_FOLD=0; load1 1.38-1.45 — my warm comp
 vanilla v500k 49.7 / 46.5 · m5 165.5 / 87.2 (33.1 / 17.4 ns/row) · bench_stream v500k 60.2 / 43.5 · cfast m5 85.8 / 33.1.
 REPEAT (results/r6-repeat-bars.txt; load1 1.27-1.32): vanilla v500k 35.6 / 35.9 · m5 36.3 / 35.7 (format-ms 10, was 12) ·
 cfast v500k 10.8 / 9.6 · m5 87.8 / 31.5. Bar 4 repeats: m5 1w BEATS C 2.4×; m5 4w 1.13× off; v500k 3.3× off.
+
+## 2026-11-16 9:24 PM ET — run-begin moved into the snapshot: −2.5 ms median a run; m5 repeat 4w 32.4 vs C 28.1 (medians 34.7 / 34.5)
+WHERE A REPEAT'S TIME GOES (perf over 25 m5 4w repeat runs, R6 pair, the cached module with VS_MESH_PROFILER=perfmap —
+wasmtime writes the map on load; NO_CWASM drowned the run in compile, 0.26% wasm samples): of vs_run, inclusive —
+the format form 25% · the tally's scope close (leg:r.sc → kernel frees) 27% across everything · def interning
+(prog-h-def-var! → ns-intern! → ns-assoc-in!) 13% · __row-cget 12% (rt-row-map's map build 10%) · run-begin 11%
+(rt-hold-reset 8.8%: kernel eve_hold_reset writes every region's hold count 0).
+FIX (wasm-threads/transform.py boot_split): the split is AFTER `call run-begin` + its drop when the linked shape has
+them. run-begin reads no argument, environment or clock, and nothing runs between it and the snapshot, so the image
+holds exactly the zeros a restored run would write. A/B on one compiled program (van6.wasm, R6 builder; the old and new
+transform; 15 interleaved runs each, main_end − thread_init): before 27.5 best / 27.9 median, after 22.1 / 25.4 ms.
+Also: term/hosts/c/mesh.c computes the module's sha256 under VS_MESH_NO_CWASM too (a profiled run had no snapshot and
+no fold store, so it profiled a different run).
+REPEAT (results/r6b-repeat-bars.txt; best of 9 interleaved, load1 0.33-0.38): vanilla v500k 32.0 / 31.7 · m5 31.6 / 32.4
+(median 32.2 / 34.7) · cfast v500k 10.7 / 8.8 · m5 84.9 / 28.1 (median 87.3 / 34.5). Bar 4 repeats: m5 1w beats C 2.7×;
+m5 4w 1.15× off on best, level on median; v500k 3.0× off.

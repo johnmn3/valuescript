@@ -1126,6 +1126,12 @@ def boot_split(wat, names_path, area, cap):
         print(f'boot snapshot: _start is not the linked shape (run-begin calls {len(sp)}) — not split', file=sys.stderr)
         return wat, None
     sp, cat = sp[0], cat[0]
+    # the run-begin call itself goes into vs_boot when its result is dropped (the linked shape): run-begin is
+    # rt-hold-reset (every region hold count written 0, kernel eve_hold_reset) and the mesh rows' no-op hold/take of nil —
+    # it reads no argument, no environment and no clock, and nothing runs between it and the snapshot, so the image holds
+    # the zeros a restored run would write. MEASURED (race-nk 2026-11-16, perf over 25 m5 repeat runs): run-begin was 11%
+    # of the program's wasm time on every run.
+    cut = sp + 2 if sp + 1 < len(body) and body[sp + 1].strip() == 'drop' else sp
     tend = next((i for i in range(sp, len(body)) if body[i] == '      end'), None)
     if tend is None:
         return wat, None
@@ -1141,12 +1147,12 @@ def boot_split(wat, names_path, area, cap):
         ld.append(f'    (global.set {ref(g)} ({ty}.load (i32.const {a})))')
     fn = (['  (func $vs_snap_save', *sv, '  )', '  (func $vs_snap_load', *ld, '  )',
            '  (func $vs_restore (export "vs_restore") (call $vs_snap_load))',
-           '  (func $vs_boot (export "vs_boot")', body[1], *body[2:sp],
+           '  (func $vs_boot (export "vs_boot")', body[1], *body[2:cut],
            '        call $vs_snap_save', '        return', *body[tend:]] +
-          ['  (func $vs_run (export "vs_run")', body[1], *body[2:cat + 1], *body[sp:]])
+          ['  (func $vs_run (export "vs_run")', body[1], *body[2:cat + 1], *body[cut:]])
     last = max(i for i, l in enumerate(L) if l.strip())
     L = L[:last] + [L[last].rstrip()[:-1]] + fn + [')']
-    print(f'boot snapshot: _start {si} split at run-begin ({rb}); {len(gl)} mutable globals at {area}', file=sys.stderr)
+    print(f'boot snapshot: _start {si} split {"after" if cut > sp else "at"} run-begin ({rb}); {len(gl)} mutable globals at {area}', file=sys.stderr)
     return '\n'.join(L), {'globals': len(gl), 'area': area, 'exports': ['vs_boot', 'vs_run', 'vs_restore']}
 
 
