@@ -1067,3 +1067,21 @@ block_sizes … not allowed", a bb one-liner) and reads `(.-block-sizes ^JvmSlab
 reflection (one-liner under *warn-on-reflection*); 3 sites (stream ×2, transfer). After it: bb 6 / 45, 0 F, 0 E (= the
 JVM's 45); JVM 6 / 45 again. eve COLLATION.md has the table. Open (a format decision, not taken): a record-valued MAP
 is written as record nodes, not a struct column — a field read on a map value is a node-slot lookup in eve.
+
+## 2026-11-17 10:12 AM ET — CLAIM (coop rule 2): R9's forms outside this lane's list, posted before minting (U4b, a record-valued ROW fold)
+Merged flat-u4b (9 commits on f9845254b) into 1brc-race-nice-keller: 80279cd6e. The forms R9 will mint that sit in the
+fold's area (the other lane's by rule 2), exactly:
+- analyzer.vs ROW helper text: `rd-tpl-vsf` (__row-flat writes the record's type key into the chunk's type table),
+  `rd-tpl-19` (__row-map: a record's rows built with __row-mk, rt-row-map skipped for a record), `rd-tpl-20` (the
+  vector literal's `]` → `)`), `rd-helper-forms` (takes the row type), NEW `rd-row-prelude`, `rd-names-free?`
+  (+ __row-tk, __row-mk). rt-row-map and every other rd-tpl-* unchanged.
+- analyzer.vs fold recognition: `f1-qverdict` (F1's purity verdict: vs.core/rt-typed-t pure — a record's constructor),
+  `f6-row-assoc?` `f6-row-seed?` `f6-row-slot?` `f6-row-step?` `f6-row-sum?` (the ROW shape accepts (->T a b c d)
+  with (:f s) / (.-f s) / (get s :f) slot reads), `rd-merge?` `rd-merge-assoc?` `rd-merge-fn?` `rd-nth-pair?`.
+- Also changed, this lane's own (VSF / rd-* site machinery): rd-site-form(-row/-chunk), rd-site-plan-row/-plan2,
+  rd-record!, rd-fc-*; NEW rd-record-e!, rd-fc-rt, rd-fc-fcol, rd-fc-geo, rd-row-get? rd-row-kw? rd-row-slot
+  rd-row-trace! rd-row-type rd-row-val? rd-row-vars rd-step-rt. core.vs: flat-map-geom, flat-map-row-g; NEW
+  flat-map-rec, flat-map-type-key.
+Checked against 1brc's tail (fetched now, cc1bfe290, last entry ~00:40 ET): no claim names these forms; its pair-17 list
+(slot-indexed chunk fold, key-hash mix, parallel merge finalize in __row-try) is frozen but not landed there. If pair 17
+mints rd-tpl-19 / rd-tpl-20 first, R9 takes its records and re-applies U4b's edits over them (rule 2: first poster mints).
