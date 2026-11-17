@@ -56,18 +56,22 @@ if [ -s $D/runtime.ok ] && [ "$(cat $D/runtime.ok)" = "$RK" ] && [ -s $D/runtime
 fi
 rc_=$(wasm-objdump -x -j Export "$K/runtime.wasm" 2>/dev/null | grep -c ks_lowered); [ "$rc_" -ge 1 ] || die "runtime.wasm is PLAINTEXT"
 say "runtime CP5 $(sha $K/runtime.wasm | cut -c1-16) (R8's $(sha $D/runtime.r8.wasm | cut -c1-16)) ks_lowered=$rc_"
+# core_vars pinned to its repro-pair6 text from here to the check (r8-build.sh's rule) — BEFORE the re-encodes: the vars
+# port's module-form names its roster source (core_vars.vs), so a port encoded over the unpinned text reads STALE in
+# the mint's tree check (MEASURED, CP5 run 3: "vs.kernel.wasm.vars/module-form: its roster source src/vs/core_vars.vs
+# changed since its records were written")
+cp -a $V/src/vs/core_vars.vs $D/core_vars.keep.vs
+SB=$(git -C $V log --format=%H --grep='^repro-pair6' -1); [ -n "$SB" ] || die "no repro-pair6 commit"
+git -C $V show "$SB:src/vs/core_vars.vs" > $V/src/vs/core_vars.vs || die "core_vars pin"
 # 2. the port re-encodes
 for pn in program_runtime:vs.kernel.wasm.program-runtime vars:vs.kernel.wasm.vars boot:vs.kernel.wasm.boot; do
-  P=${pn%%:*}; NS=${pn#*:}; PK=$(key $K/$P.vs $K/valuescript.wasm)
+  P=${pn%%:*}; NS=${pn#*:}; PK=$(key $K/$P.vs $K/valuescript.wasm $V/src/vs/core_vars.vs)
   if [ -s $D/reenc-$P.ok ] && [ "$(cat $D/reenc-$P.ok)" = "$PK" ] && [ -d $D/renc/renc-$P/$NS ]; then say "reenc $P: reused"; continue; fi
   step reenc-$P 3600 bash $H/tools/reenc.sh $P $NS $V $D/renc || die "reenc $P: $(grep -a DIE $D/renc/reenc-$P.log | tail -1)"
   grep -aq "REENC-DONE $P" $D/renc/reenc-$P.log || die "reenc $P not done"
   echo "$PK" > $D/reenc-$P.ok
 done
 # 3. the mint (core_vars pinned)
-cp -a $V/src/vs/core_vars.vs $D/core_vars.keep.vs
-SB=$(git -C $V log --format=%H --grep='^repro-pair6' -1); [ -n "$SB" ] || die "no repro-pair6 commit"
-git -C $V show "$SB:src/vs/core_vars.vs" > $V/src/vs/core_vars.vs || die "core_vars pin"
 MK=$(key $V/src/vs/core.vs $V/src/vs/analyzer.vs $V/src/vs/jit_wasm.vs $D/reenc-*.ok)
 if [ -s $D/mint.ok ] && [ "$(cat $D/mint.ok)" = "$MK" ] && [ -d $D/records ]; then say "mint: reused"; else
   rm -rf $D/records $D/mint-work; cp -a $V/records $D/records
