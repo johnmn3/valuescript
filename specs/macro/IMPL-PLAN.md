@@ -225,7 +225,7 @@ loaded (`N:held row=`, `0:ran`, `0:ran-trapped … text=`) · `E <req> <form> 2 
 
 ## 4. Box, build loop, tests
 
-### 4.0 A fresh box (added 2026-11-17 ~3:10 AM ET, after the next session opened on one)
+### 4.0 A fresh box (added 2026-11-17 ~2:45 AM ET, after the next session opened on one)
 
 Nothing of §4.1 survives a new box: the repository clone, `/home/user/vsroot`, `/home/user/w` and every dev image
 are per-box. The lane's tree is **`johnmn3/valuescript`, branch `claude/tender-cori-vvq56x`** (`1f4e3a31` when this
