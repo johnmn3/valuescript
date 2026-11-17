@@ -127,8 +127,11 @@
         (= h 'clojure.core/syntax-quote) (with-meta (apply list h (map (fn [y] (fwd-uq y loc bad)) (rest x))) (meta x))
         (contains? fwd-fn-heads h)
         (let [nm (when (symbol? (second x)) (second x)) rest0 (if nm (drop 2 x) (rest x)) l2 (if nm (conj loc nm) loc)]
+          ;; the form's own shape kept: a single arity stays (fn name? [params] body…) — re-wrapped as ([params] body…)
+          ;; it reached VS's letfn as a multi-arity spec, which its rule refuses (MEASURED: `vs-analyze: unsupported form
+          ;; letfn`, map-indexed's mapi, rc 75)
           (with-meta (apply list (concat [h] (if nm [nm] [])
-                                         (if (vector? (first rest0)) [(fwd-arity rest0 l2 bad)] (map (fn [a] (if (seq? a) (fwd-arity a l2 bad) a)) rest0))))
+                                         (if (vector? (first rest0)) (fwd-arity rest0 l2 bad) (map (fn [a] (if (seq? a) (fwd-arity a l2 bad) a)) rest0))))
                      (meta x)))
         (and (contains? fwd-let-heads h) (vector? (second x)))
         (let [bs (second x)
