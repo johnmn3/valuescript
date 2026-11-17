@@ -1,0 +1,26 @@
+vs-record 1
+name vs.macros/-agg-splice-barrier?
+source src/vs/macros.vs
+span sha256:c467844b69545ca5919ca2a57bfbb09e91e027f6eb9c7d5e97e8ca2b19f9ab9d 1143
+module fn fn.wasm sha256:71dd33b3640d4c5dbfae1abb906b0fa0da467b4496353b5fb45d9a0a4d9ee2a2 3135 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "str"
+leaf fn 2 "def"
+leaf fn 3 "vs.macros/-agg-census-event"
+leaf fn 4 "vs.form-runtime/formCount"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "identity"
+leaf fn 7 "vs.macros/-form-conj"
+leaf fn 8 "vs.macros/-agg-splice-spine-ok?"
+leaf fn 9 "spine-meta"
+leaf fn 10 "vs.reader-host/keyword"
+leaf fn 11 "vs.macros/-agg-flags-has?"
+leaf fn 12 "vs.macros/-agg-splice-heads-ok?"
+leaf fn 13 "vs.macros/-agg-barrier-census-ok?"
+leaf fn 14 "vs.macros/-agg-barrier-interval-ok?"
+leaf fn 15 "vs.macros/-agg-barrier-unit-ok?"
+leaf fn 16 "vs.macros/-agg-barrier-value-ok?"
+inline vs.macros/-agg-epochs-lookup
+inline vs.macros/-kw
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

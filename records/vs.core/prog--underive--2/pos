@@ -1,9 +1,15 @@
 == fn
 vs-pos 1 relative
 376 2 2 19 2 37 vs.core/prog-h-hier-atom
+481 2 -21 7 -21 123
+486 2 -2 20 -1 107
+560 2 -21 7 -21 123
+567 2 2 19 2 37 vs.core/prog-h-hier-atom
 571 2 2 3 2 88 vs.core/prog--swap!--4
 573 2 2 38 2 76
 581 2 2 3 2 88 vs.core/prog--swap!--4
+690 2 -5 19 -5 35
+779 2 2 3 2 88 vs.core/prog--swap!--4
 1228 0 0 0 0 0
 1229 2 3 3 3 11
 1236 0 0 0 0 0

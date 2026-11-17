@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/f6-apar-uses
+source src/vs/analyzer.vs
+span sha256:b29ac2aa94ae8c0b1ee68b5d3d7e101df24f3d4df8b4be2a5ce9eafebb075924 763
+module fn fn.wasm sha256:3f062d823266d944361489f2244327ad8afa8da768b10ffe30ccc7b26bfbb173 3401 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/f6-direct-head"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "fn"
+leaf fn 5 "fn*"
+leaf fn 6 "defn"
+leaf fn 7 "defn-"
+leaf fn 8 "let"
+leaf fn 9 "let*"
+leaf fn 10 "loop"
+leaf fn 11 "binding"
+leaf fn 12 "vs.analyzer/f6-apar-binder-binds?"
+leaf fn 13 "form-count"
+leaf fn 14 "vs.analyzer/f6-apar-uses"
+inline vs.analyzer/f6-apar-uses-children
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

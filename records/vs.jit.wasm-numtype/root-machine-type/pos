@@ -4,9 +4,8 @@ vs-pos 1 relative
 329 2 2 11 2 40 vs.jit.wasm-numtype/infer-type
 905 2 2 3 3 50
 907 2 3 9 3 26 vs.jit.wasm-numtype/numeric-type?
-1026 2 -6 11 -6 54
-1108 2 -8 25 -8 62
-1128 2 3 9 3 26 vs.jit.wasm-numtype/numeric-type?
+1010 2 -8 25 -8 62
+1024 2 3 9 3 26 vs.jit.wasm-numtype/numeric-type?
 1209 2 3 5 3 49
 1211 2 3 27 3 43 vs.jit.wasm-numtype/machine-type
 1316 2 3 5 3 49

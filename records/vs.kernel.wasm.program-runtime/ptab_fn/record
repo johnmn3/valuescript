@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ptab_fn
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:50e183fdb91eb4ce3c679abb139bfaa52a16a76e6b2f58a5d1ad146b863d069c 421
-module kbody k1.body sha256:098f3270accf2fe5edf6dd4f73df9bbb0f170d377407eb57686a3e1767106f30 70 mode=k1
+module kbody k1.body sha256:b3b4bdc4cdbfed4fd9464906c92ff91cff1ffee002f41c45f4b189dcb57bdb59 70 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-ptab-fn"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/rd-tpl-20
+source src/vs/analyzer.vs
+span sha256:f77d692a8f942c0115a47819f6ef1e8f06abea1c112ec5322d1649d177aeb3e0 616
+module value value.wasm sha256:7e9abfa5acc3721128d996d79039b109f4c7c964c3fc0ca72eb1d04ce41fe21e 918 kind=2
+leaf value 0 "(mmap/i32 (+ s 12))]))) (persistent! m))))))) (defn __row-try [fr m0 kb] (let [nw (vs.core/prog--available-processors--0) k0 (if (< nw 2) 1 nw) bs (max 262144 (min 8388608 (quot 268435456 k0))) w0 (__row-take kb bs) fd (vs.core/fr-open-stamped fr) e (__row-tail fd (wasi/file-size fd) w0)] (wasi/close fd) (__row-give w0) (if (< e 1) -1 (let [k (if (< e (* k0 65536)) 1 k0) idxs (loop [i 0 v []] (if (< i k) (recur (inc i) (conj v i)) v)) rs (vs.core/prog--thread-pmap-chunks--2 (fn [i] (let [w (__row-take kb bs) c (__row-unit fr e i k w)] (if (= c 0) w (do (__row-give w) c)))) idxs) worst (loop "
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

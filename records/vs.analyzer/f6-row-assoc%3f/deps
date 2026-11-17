@@ -1,0 +1,11 @@
+=
+form-count
+form-list?
+form-nth
+form-vector?
+reader-symbol-name
+vs.analyzer/f6-direct-is-sym?
+vs.analyzer/f6-row-call?
+vs.analyzer/f6-row-slot?
+vs.analyzer/f6-row-sum?
+vs.macros/defn-core

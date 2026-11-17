@@ -1,0 +1,10 @@
+vs-record 1
+name vs.macros/f6-descriptor-u
+source src/vs/macros.vs
+span sha256:5fb2b3d5da917f348121bc06a9bf2471bc6eb08796145ccac62d71132408ae0f 400
+module fn fn.wasm sha256:c869877f958b3db131edefa8151c30a5ef87353213337ad585e40c88ff509042 395 kind=1
+leaf fn 0 "\x02:step"
+leaf fn 1 "\x02:combiner"
+leaf fn 2 "vs.core/rt-kvmap-own"
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

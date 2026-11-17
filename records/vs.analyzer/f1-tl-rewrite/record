@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/f1-tl-rewrite
+source src/vs/analyzer.vs
+span sha256:329c9015893bb6640f15f46006b8d289972248f7617edaa13bab23bb416ecec1 1172
+module fn fn.wasm sha256:0f161e5bff55caf6299aad11ddaa5e292c892d63a63a400ab0fd9072ecce4d5d 3265 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "assoc!"
+leaf fn 3 "values-equal"
+leaf fn 4 "assoc"
+leaf fn 5 "conj!"
+leaf fn 6 "conj"
+leaf fn 7 "dissoc!"
+leaf fn 8 "dissoc"
+leaf fn 9 "disj!"
+leaf fn 10 "disj"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "vs.analyzer/f1-core-head?"
+leaf fn 14 "clojure.core"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "vs.analyzer/f1-tl-rewrite"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf fn 18 "vs.analyzer/make-list"
+inline vs.analyzer/f1-locals0
+inline vs.analyzer/f1-tl-mut-name
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

@@ -1,15 +1,39 @@
 == fn
 vs-pos 1 relative
-350 2 5 5 7 33 cond
-361 2 5 11 5 20
+350 2 -22 11 -22 56 and
+361 2 -252 11 -252 23 vs.wasm.encode/b!
+363 2 -235 9 -235 26
+375 2 -252 11 -252 23 vs.wasm.encode/b!
+377 2 -56 57 -56 93
+385 2 -252 11 -252 23 vs.wasm.encode/b!
 394 2 5 5 7 33 cond
 396 2 5 21 5 46 vs.wasm.encode/refuse!
+436 2 -269 11 -269 23 vs.wasm.encode/b!
+446 2 5 21 5 46 vs.wasm.encode/refuse!
+477 2 -235 9 -235 26
+489 2 -261 9 -261 23
+501 2 -235 9 -235 26
+502 2 5 21 5 46 vs.wasm.encode/refuse!
+508 2 -254 9 -251 13
+525 2 -216 9 -216 49 and
+527 2 -219 73 -219 107
+534 2 -216 9 -216 49 and
+535 2 -254 9 -251 13
+595 2 -218 57 -218 103
+597 2 -250 49 -250 59 vs.wasm.encode/st-mb
+615 2 -218 57 -218 103
+617 2 5 21 5 46 vs.wasm.encode/refuse!
+642 2 -273 9 -273 35
+654 2 5 21 5 46 vs.wasm.encode/refuse!
+683 2 -254 17 -254 37
+700 2 5 21 5 46 vs.wasm.encode/refuse!
 766 2 5 5 7 33 cond
-767 2 6 18 6 38
+767 2 -263 11 -263 103 vs.wasm.encode/b!
 825 2 6 11 6 50 vs.wasm.encode/head?
+972 2 -270 11 -270 50
+977 2 6 11 6 50 vs.wasm.encode/head?
 1141 2 5 5 7 33 cond
-1143 2 -24 28 -24 71 vs.wasm.encode/refuse!
-1151 2 5 5 7 33 cond
 1152 2 7 24 7 31
 1164 2 5 5 7 33 cond
+1177 2 -22 11 -22 56 and
 1178 0 0 0 0 0

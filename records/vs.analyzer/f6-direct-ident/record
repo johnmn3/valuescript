@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/f6-direct-ident
+source src/vs/analyzer.vs
+span sha256:3915a9c12dc750b6cc19362e75c9cbcfcf497aa52cf9fd4d9c594b7ec599786b 277
+module fn fn.wasm sha256:e72f1ca34ee86c23cc76a58462c3da96e501a13658cc5e9fe76fc906956e84cd 671 kind=1
+leaf fn 0 "identical?"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "deref"
+leaf fn 4 "var"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "__f6cap"
+leaf fn 8 "str"
+leaf fn 9 "vs.analyzer/accumulator-3"
+inline vs.analyzer/f6-direct-l2
+inline vs.analyzer/f6-direct-l3
+inline vs.analyzer/f6-direct-sym
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

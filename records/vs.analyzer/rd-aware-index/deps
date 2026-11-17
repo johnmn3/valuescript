@@ -1,0 +1,9 @@
++
+<
+=
+form-count
+form-nth
+vs.analyzer/rd-count
+vs.analyzer/rd-def-head?
+vs.analyzer/rd-lines-def?
+vs.macros/defn-core

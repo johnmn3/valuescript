@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/auto-walk-eligible?
 source src/vs/analyzer.vs
-span sha256:5d8df43fdc212d12ce9d7f499e973c65714d2f23287041f43122962298f424bd 1388
-module fn fn.wasm sha256:4343df300d160fcb36df84bd5fb31fd1ef3ff57da923a6e171d4a9da6429704a 2762 kind=1
+span sha256:53103413e3e06343dc961a5fd7812624b519e3d8d6becaa87799d7022d427389 1427
+module fn fn.wasm sha256:04e5f1bb95019a723d29dd11afe1606fe6f362df323a31a37ee1deda2cbb8906 2834 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-parent"
 leaf fn 1 "vs.analyzer/opt-allow-unresolved"
 leaf fn 2 "vs.analyzer-scope/nsc-name"
@@ -10,23 +10,25 @@ leaf fn 3 "vs."
 leaf fn 4 "vs.analyzer/f1-note-def!"
 leaf fn 5 "vs.analyzer/agg-note-def!"
 leaf fn 6 "vs.analyzer/agg-shift-root!"
-leaf fn 7 "vs.analyzer/f6-fwd-note-form!"
-leaf fn 8 "vs.analyzer/auto-walk-busy"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "vs.analyzer/auto-walk-has?"
-leaf fn 12 "vs.analyzer/f1-mode"
-leaf fn 13 "values-equal"
-leaf fn 14 "VS_F1"
-leaf fn 15 "System/getenv"
-leaf fn 16 "0"
-leaf fn 17 "reset!"
-leaf fn 18 "vs.analyzer/f1-has?"
-leaf fn 19 "vs.analyzer/f5-mode"
-leaf fn 20 "VS_F5"
-leaf fn 21 "vs.analyzer/agg-has?"
-leaf fn 22 "vs.analyzer/auto-walk-off?"
+leaf fn 7 "vs.analyzer/agg-census-root!"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf fn 9 "vs.analyzer/f6-fwd-note-form!"
+leaf fn 10 "vs.analyzer/auto-walk-busy"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.analyzer/auto-walk-has?"
+leaf fn 14 "vs.analyzer/f1-mode"
+leaf fn 15 "values-equal"
+leaf fn 16 "VS_F1"
+leaf fn 17 "System/getenv"
+leaf fn 18 "0"
+leaf fn 19 "reset!"
+leaf fn 20 "vs.analyzer/f1-has?"
+leaf fn 21 "vs.analyzer/f5-mode"
+leaf fn 22 "VS_F5"
+leaf fn 23 "vs.analyzer/agg-has?"
+leaf fn 24 "vs.analyzer/auto-walk-off?"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 layout value
-minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

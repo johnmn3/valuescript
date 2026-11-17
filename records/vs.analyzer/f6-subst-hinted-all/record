@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/f6-subst-hinted-all
+source src/vs/analyzer.vs
+span sha256:705e42742ab77ff76d2343a1c2191819767c888953499471c2092faea2dc21bd 990
+module fn fn.wasm sha256:1fe2cb177a35ad353b71b72cb9e4a5511191bee4205b274f7264ffbb444ec751 3299 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "quote"
+leaf fn 3 "values-equal"
+leaf fn 4 "comment"
+leaf fn 5 "reduce"
+leaf fn 6 "clojure.core"
+leaf fn 7 "cljs.core"
+leaf fn 8 "cohost.core"
+leaf fn 9 "vs.macros/f6-hint"
+leaf fn 10 "vs.macros/f6-source-reduce-fused"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/f6-subst-hinted-all"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "vs.analyzer/make-vector"
+inline vs.analyzer/f6-hinted-head?
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

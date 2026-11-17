@@ -1,0 +1,16 @@
+vs-record 1
+name vs.macros/-f1-let-covered?
+source src/vs/macros.vs
+span sha256:47ad6fcdc864d2675052c1bae645c7efcfd05160ee473d58ba94962997186b56 1053
+module fn fn.wasm sha256:8b6e7b886b7e6caf1835cf159f54725d9e9f97199d8f96d07d120eb50f55e276 2810 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.form-runtime/isVector"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "vs.macros/-f1-covered?"
+leaf fn 5 "vs.macros/-f1-mentions?"
+leaf fn 6 "values-equal"
+inline vs.macros/-f1-even?
+inline vs.macros/-val-eq
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

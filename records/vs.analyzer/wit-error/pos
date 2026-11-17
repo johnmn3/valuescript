@@ -6,4 +6,6 @@ vs-pos 1 relative
 439 2 2 80 2 97 vs.analyzer/wit-token-col
 474 2 2 22 2 108
 488 2 2 3 2 109 vs.analyzer/vs-compile-error!
+490 2 -11 74 -11 81
+494 2 2 3 2 109 vs.analyzer/vs-compile-error!
 503 0 0 0 0 0

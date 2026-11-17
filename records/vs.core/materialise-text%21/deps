@@ -1,0 +1,8 @@
+vs.core/deferred-text-range
+vs.core/fr-materialise-text
+vs.core/prog--compare-and-set!--3
+vs.core/prog--string?--1
+vs.core/rt-atom-peek
+vs.core/rt-nil
+vs.core/rt-struct-get
+vs.macros/defn-core

@@ -3,16 +3,8 @@ vs-pos 1 relative
 341 2 2 11 2 28 vs.jit-wasm/call-arg
 462 2 2 3 3 72
 464 2 3 9 3 29
-483 2 0 41 0 57 vs.jit-wasm/w5-bitwise?
-493 2 3 9 3 29
 553 2 3 5 3 71
 555 2 3 35 3 63
-566 2 0 5 0 95 or
-568 2 3 30 3 64
-576 2 0 9 0 23 vs.jit-wasm/w5-arith?
-586 2 3 30 3 64
-617 2 0 24 0 40 vs.jit-wasm/w5-compare?
-622 2 3 30 3 64
+566 2 3 30 3 64
 647 2 3 5 3 71
-653 2 -1 12 -1 33 vs.jit-wasm/call-core-name
-657 0 0 0 0 0
+653 0 0 0 0 0

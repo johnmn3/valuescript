@@ -1,27 +1,12 @@
 == fn
 vs-pos 1 relative
 355 2 2 28 2 49 vs.jit-wasm/w5-hold-loop-id
-566 2 2 11 2 50 vs.jit-wasm/w5-cx-depth
+566 2 -8 93 -8 105 vs.jit-wasm/-vnth
 708 2 2 3 2 96
 710 2 2 56 2 64
 716 2 2 52 2 95
 718 2 2 65 2 72
 730 2 2 52 2 95
 731 2 2 73 2 94 vs.jit-wasm/w5-sc-loop-base
-748 2 -2 34 -2 49 vs.jit-wasm/-vnth
-750 2 -2 96 -2 111 vs.jit-wasm/-vnth
-804 2 -2 34 -2 49 vs.jit-wasm/-vnth
-811 2 2 73 2 94 vs.jit-wasm/w5-sc-loop-base
-1005 2 -2 67 -2 112 vs.jit-wasm/w5-emit-cx-keep
-1017 2 2 73 2 94 vs.jit-wasm/w5-sc-loop-base
-1041 2 -2 17 -2 50 vs.jit-wasm/w5-cx-index
-1044 2 -2 58 -2 66
-1075 2 2 73 2 94 vs.jit-wasm/w5-sc-loop-base
-1089 2 -2 52 -2 113 when
-1096 2 -1 16 -1 23
-1098 2 -2 52 -2 113 when
-1104 2 2 73 2 94 vs.jit-wasm/w5-sc-loop-base
-1258 2 -3 13 -3 20
-1270 2 2 73 2 94 vs.jit-wasm/w5-sc-loop-base
 1284 2 2 52 2 95
 1285 0 0 0 0 0

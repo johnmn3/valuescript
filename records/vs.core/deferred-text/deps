@@ -1,0 +1,5 @@
+vs.core/deferred-text-shape
+vs.core/rt-struct-alloc-t
+vs.core/rt-struct-set-mut
+vs.core/rt-var-find
+vs.macros/defn-core

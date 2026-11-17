@@ -1,0 +1,24 @@
+vs-record 1
+name vs.macros/-agg-splice-spine-ok?
+source src/vs/macros.vs
+span sha256:7816b408d64db3f4d7fc30e6508f042ce770e16acdc88342974756ced8602c24 960
+module fn fn.wasm sha256:2b1e24f37e5690d4bc9eb834ef55833f0c452486234f81764949f729fc7536cc 6468 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "defn"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "defn-"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/rt-reader-meta-form"
+leaf fn 8 ""
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "def"
+leaf fn 11 "fn"
+leaf fn 12 "fn*"
+inline vs.macros/-agg-head
+inline vs.macros/-agg-sym-meta
+inline vs.macros/-truthy?
+inline vs.macros/-val-eq
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

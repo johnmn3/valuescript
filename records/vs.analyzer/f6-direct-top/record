@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/f6-direct-top
+source src/vs/analyzer.vs
+span sha256:bd2d57ec2b0cc5259a5541bbdea7c9543df5bf68791d4787e6d26b20b75b50e5 877
+module fn fn.wasm sha256:f4e7626ebfd39db7a9774bd663b7f2a4a084dc536baa486b40f7da8fbba67dc7 1281 kind=1
+leaf fn 0 "vs.macros/f6-on?"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "vs.analyzer/make-vector"
+leaf fn 3 "vs.analyzer/accumulator-2"
+leaf fn 4 "atom"
+leaf fn 5 "vs.analyzer/agg-defs"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.analyzer/f6-walk-ns"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.analyzer-scope/nsc-name"
+leaf fn 11 "/"
+leaf fn 12 "str"
+leaf fn 13 "vs.analyzer/accumulator-6"
+leaf fn 14 "vs.analyzer/f6-direct-walk"
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

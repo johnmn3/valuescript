@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-field-set!
 source src/vs/core.vs
 span sha256:bb47145703824bbdfaf3cbf183c337947e62d29994b380657b28fa9414f05432 320
-module fn fn.wasm sha256:231b520e65b911e81ab8df5c48e93573af60da7be07b530b4de5aae16869a818 2927 kind=1
+module fn fn.wasm sha256:f4e7add5db415a049a111b675c9f2ffac56e4d1af4b6a1d3382da3900e0e5aae 2879 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amContains"
 leaf fn 2 "vs.core/__vs-amGetArm"
@@ -14,20 +14,18 @@ leaf fn 7 "vs-field-cell"
 leaf fn 8 "vs.core/rt-atom-meta-get"
 leaf fn 9 "vs.core/rt-nil?"
 leaf fn 10 "vs.core/prog--reset!--2"
-leaf fn 11 "vs.core/prog-h-vs-type"
-leaf fn 12 "Cannot set! immutable field "
-leaf fn 13 "vs.core/prog-h-str1"
-leaf fn 14 "vs.core/rt-scat"
-leaf fn 15 " of "
-leaf fn 16 "vs.core/rt-map0"
-leaf fn 17 "\x02:vs-type"
-leaf fn 18 "java.lang.IllegalArgumentException"
-leaf fn 19 "vs.core/rt-passoc"
-leaf fn 20 "\x02:message"
-leaf fn 21 "throw-error"
-inline vs.core/prog--str--4
+leaf fn 11 "Cannot set! immutable field "
+leaf fn 12 " of "
+leaf fn 13 "vs.core/prog-h-vs-type"
+leaf fn 14 "vs.core/prog--str--4"
+leaf fn 15 "vs.core/rt-map0"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "java.lang.IllegalArgumentException"
+leaf fn 18 "vs.core/rt-passoc"
+leaf fn 19 "\x02:message"
+leaf fn 20 "throw-error"
 inline vs.core/prog-h-field-cell?
 inline vs.core/prog-h-raw-get
 inline vs.core/prog-h-throwable
 layout value collection
-minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

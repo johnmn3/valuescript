@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa5ge
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f0626d15bcc81aa7e2d2b0efc62f5babacfad74bf620e9fa65ce118718c55ae0 71
-module kbody k1.body sha256:2344e2d37be14f626b6d7eacfc98f0c911fa5e712b05f8c3a90e8882a0c244c4 11 mode=k1
+module kbody k1.body sha256:988b7733e156329219f38a0c2b95c158a649443944b5ad22064ce51c96f88909 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-ge/2"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

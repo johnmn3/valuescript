@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-subset?
+source src/vs/jit_wasm.vs
+span sha256:bdd23f58675e52d7cecbd1ee7a540be49b6f89dcf4bfa2b2872f63bf98431c17 113
+module fn fn.wasm sha256:f62da27118f3874034481de8746af79b4dc9cfe3eea8c6bbf16f3e0be456304c 981 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "less-or-equal"
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

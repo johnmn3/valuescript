@@ -12,6 +12,7 @@ vs.jit-wasm/w4-param-env
 vs.jit-wasm/w4-scalar-native?
 vs.jit-wasm/w5-emit-as
 vs.jit-wasm/w5-env-put
+vs.jit-wasm/w5-rng-door-env
 vs.jit-wasm/w5-value-mt
 vs.jit.wasm-builder/code-section-begin
 vs.jit.wasm-builder/code-section-end

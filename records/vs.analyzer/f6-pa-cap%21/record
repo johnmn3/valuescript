@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/f6-pa-cap!
+source src/vs/analyzer.vs
+span sha256:2419b3c349d7ca9101b18fd1ea399809373bdd5483b6f3c5a61d4db3bdab81fe 1362
+module fn fn.wasm sha256:87112d598593aac4e595e392eb72e496d494df236629cd457f4088500ba55cc4 2118 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "/"
+leaf fn 2 "__f6cap"
+leaf fn 3 "str"
+leaf fn 4 "vs.analyzer/f6-pa-emitted"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "reset!"
+leaf fn 14 "vs.analyzer/f1-helpers"
+leaf fn 15 "do"
+leaf fn 16 "vs.reader-host/sym"
+leaf fn 17 "identity"
+leaf fn 18 "vs.macros/f6-cap-defn"
+leaf fn 19 "vs.analyzer/make-list"
+inline vs.analyzer/f1-acc-from
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

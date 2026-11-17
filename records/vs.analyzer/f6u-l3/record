@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/f6u-l3
+source src/vs/analyzer.vs
+span sha256:62331284761807f65bde4edff67d77c41e15a075c5df7e0f6cfd1ed99d45d0c7 55
+module fn fn.wasm sha256:10f27f67cce5ad25cede011871d69d8454d7eae22dc7a7dfb7c78098a0510c5f 391 kind=1
+leaf fn 0 "vs.analyzer/accumulator-3"
+leaf fn 1 "vs.analyzer/make-list"
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

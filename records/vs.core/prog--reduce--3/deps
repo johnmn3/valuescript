@@ -1,6 +1,7 @@
 *
 +
 <
+vs.core/file-range?
 vs.core/frame-slot-offset
 vs.core/line-range?
 vs.core/prog--first

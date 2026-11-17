@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/prog--vs-core--num-div--7
+source src/vs/core.vs
+span sha256:6bb142a2b543a2c35eae4a4782316ff995f9266630ebabf72671edba0f3d1eae 124
+module fn fn.wasm sha256:ec19f9b3c46f32dc4c10a8026f0a2e926604b61b88bc3bf51f362ae49dd48173 378 kind=1
+leaf fn 0 "vs.core/num-div"
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

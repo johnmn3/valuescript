@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/rd-aware-index
+source src/vs/analyzer.vs
+span sha256:8cb233782ede537ea15cb70c303ecc3b00a7496376e20219ea0d00aa0666758c 377
+module fn fn.wasm sha256:b6c03276131fb406c71b2e3a9013881ce1b6cf779661328b4a106029d93df79f 2506 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "text"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/rd-lines-def?"
+leaf fn 5 "def"
+leaf fn 6 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 7 "vs.analyzer/f1-meta-rebind?"
+leaf fn 8 "vs.analyzer/rd-count"
+inline vs.analyzer/rd-def-head?
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

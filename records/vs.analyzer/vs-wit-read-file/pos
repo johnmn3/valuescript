@@ -2,10 +2,24 @@
 vs-pos 1 relative
 341 2 2 11 2 26
 350 2 2 3 6 10
-352 2 -13 28 -13 88 or
-357 2 3 9 3 17
+352 2 -39 3 -31 75 vs.analyzer/wit-at?
+362 2 -33 16 -33 25
+375 2 -17 13 -16 87
+380 2 -24 55 -24 101 vs.analyzer/wit-match
+392 2 -26 18 -26 52 vs.analyzer/wit-at?
+397 2 -31 22 -31 51 vs.analyzer/wit-parse-node
+404 2 -24 55 -24 101 vs.analyzer/wit-match
+405 2 -17 13 -16 87
+406 2 -39 3 -31 75 vs.analyzer/wit-at?
+407 2 3 9 3 17
+419 2 -19 9 -5 80 cond
+429 2 3 9 3 17
+435 2 -20 9 -20 59 vs.analyzer/accumulator-3
+440 2 -34 15 -34 33 vs.analyzer/wit-at?
+447 2 -25 24 -25 54
+460 2 3 9 3 17
 489 2 3 5 6 9
-491 2 4 26 5 97
+491 2 -5 53 -5 71 vs.analyzer/wit-token-text
 517 2 4 7 5 98 vs.analyzer/vs-compile-error!
 532 2 3 5 6 9
 536 0 0 0 0 0

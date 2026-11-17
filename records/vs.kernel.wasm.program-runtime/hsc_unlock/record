@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/hsc_unlock
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fa642a840cb534f5c30e726b29e79d81e6beb9ddc8aa7e49acf44e5efe2641ce 75
-module kbody k1.body sha256:86432a77db9c028a5eb933c6821d24674b6cf356c1e9072ead5860d1279598a2 5 mode=k1
+module kbody k1.body sha256:b8aecebab020187e0b19bde6b3f9f99b775da36549a61fea1dcc233a23340d72 5 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

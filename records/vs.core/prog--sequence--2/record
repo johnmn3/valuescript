@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--sequence--2
 source src/vs/core.vs
 span sha256:8f8db2de4178731f10667b7db1439d7c91a56addace22c86b289eaf6353548ab 489
-module fn fn.wasm sha256:4fb61fd5529f77b86058a73d81a6c726baf90a1193270fe4f95cebdd1519c5e4 2015 kind=1
+module fn fn.wasm sha256:54e28869a6e68328f462c56c2202df7c22d54b46e065f704e6dad06fca668d15 1329 kind=1
 module clo-491c6749669248c8 clo-491c6749669248c8.wasm sha256:bafcffd7661f0e1b832d75bc706281b38aaf3b6905040af13131e3f8c404d5cf 351 kind=1 cid=clo-491c6749669248c8 capc=0 argc=2
 module clo-6295b5b063ff08e7 clo-6295b5b063ff08e7.wasm sha256:1dc58c42559d11b66023e6f3210cb824472d30c9d136a3d78efbfc18280802cf 511 kind=1 cid=clo-6295b5b063ff08e7 capc=1 argc=1
 leaf fn 0 "vs.core/prog-h-xf-plain?"
@@ -16,24 +16,18 @@ leaf fn 7 "vs.core/rt-xf-new"
 leaf fn 8 "vs.core/rt-seqn"
 leaf fn 9 "clo-491c6749669248c8"
 leaf fn 10 "vs.core/prog-h-xf-run"
-leaf fn 11 "vs.core/rt-hof-len"
-leaf fn 12 "vs.core/prog-h-lzstep"
-leaf fn 13 "vs.core/rt-nil?"
-leaf fn 14 "vs.core/prog-h-hof-xfdone"
-leaf fn 15 "vs.core/rt-cell-first"
-leaf fn 16 "vs.core/prog-h-hof-xfstep"
-leaf fn 17 "vs.core/rt-cell-rest"
-leaf fn 18 "vs.core/rt-list0"
-leaf fn 19 "vs.core/prog-h-lzxf"
-leaf fn 20 "clo-6295b5b063ff08e7"
-leaf fn 21 "vs.core/prog-h-fxseq"
+leaf fn 11 "vs.core/prog-h-lzxfpull"
+leaf fn 12 "vs.core/rt-hof-len"
+leaf fn 13 "vs.core/rt-list0"
+leaf fn 14 "vs.core/prog-h-lzxf"
+leaf fn 15 "clo-6295b5b063ff08e7"
+leaf fn 16 "vs.core/prog-h-fxseq"
 leaf clo-491c6749669248c8 0 "vs.core/rt-accpush"
 leaf clo-6295b5b063ff08e7 0 "vs.core/prog-h-xf-run"
 leaf clo-6295b5b063ff08e7 1 "vs.core/rt-hof-len"
 leaf clo-6295b5b063ff08e7 2 "vs.core/rt-seqat"
 leaf clo-6295b5b063ff08e7 3 "vs.core/prog-h-xf-segfn"
 inline vs.core/prog-h-hof-stages
-inline vs.core/prog-h-lzxfpull
 inline vs.core/prog-h-xf-stepfn
 layout value
-minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

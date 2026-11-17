@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-env-get
+source src/vs/jit_wasm.vs
+span sha256:8f99e04a51089b9c68b2012e3ffd82648d6959a094a2b272089398e30bd1904e 299
+module fn fn.wasm sha256:5b9c8bd8388b26fcb96c743109c478d4289656c5d103ceda5e124bc08a55c12f 1027 kind=1
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "vs.jit-wasm/w5-env-get"
+leaf fn 2 "values-equal"
+inline vs.jit-wasm/w5-rng-has-key
+inline vs.jit-wasm/w5-rng-hi-key
+inline vs.jit-wasm/w5-rng-lo-key
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

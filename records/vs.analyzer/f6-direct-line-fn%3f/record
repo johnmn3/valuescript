@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/f6-direct-line-fn?
+source src/vs/analyzer.vs
+span sha256:95da2e6a158004c4a678e1601c30ff63a9cf6a6efd8e04efa6f33e1a045818f1 1698
+module fn fn.wasm sha256:9d2a0ec0ef6c9eccd2c11ae3c421e688d81f65a4b16899ed15fa56edb67c1dfd 3994 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 ""
+leaf fn 4 "defn"
+leaf fn 5 "values-equal"
+leaf fn 6 "defn-"
+leaf fn 7 "&"
+leaf fn 8 "vs.analyzer/f6-apar-uses"
+leaf fn 9 "vs.analyzer/accumulator-1"
+leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 11 "vs.analyzer/f6-direct-seqpos?"
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

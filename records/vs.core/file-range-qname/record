@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/file-range-qname
+source src/vs/core.vs
+span sha256:796f6e08d560345e704f78a344eadc168e57a68f5eb4627dc54e5f44726fb1f4 46
+module fn fn.wasm sha256:3dcd4785833a576ddbf7166bec735d833d645415dc6bd16ec09fd27565e04f20 336 kind=1
+leaf fn 0 "vs.core/FileRange"
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

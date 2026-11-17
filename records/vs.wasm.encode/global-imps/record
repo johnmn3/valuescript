@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/global-imps
 source src/vs/wasm/encode.vs
 span sha256:bcfd28799dcf06976cc66458e57f102114600753f2e54c0331d9e887156a561c 496
-module fn fn.wasm sha256:f5f82245d737f92498505b49be906676db7b0e775bd8ea1ced585df6175b83d5 3584 kind=1
+module fn fn.wasm sha256:fcadc91fb250451e19d2885c62b1c35bf3b99750ec11cda5a6167a479946f3db 3728 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "count"
 leaf fn 2 "\x01wasm\x00global"
@@ -31,14 +31,15 @@ leaf fn 24 "\x02:i32"
 leaf fn 25 "\x02:i64"
 leaf fn 26 "\x02:f32"
 leaf fn 27 "\x02:f64"
-leaf fn 28 "kernel-onedefn: value type "
-leaf fn 29 "map?"
-leaf fn 30 "\x02:mut"
-leaf fn 31 "get"
-leaf fn 32 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 33 "vs.wasm.encode/__vs-rt-strput"
-leaf fn 34 "I global g "
-leaf fn 35 "conj"
+leaf fn 28 "\x02:v128"
+leaf fn 29 "kernel-onedefn: value type "
+leaf fn 30 "map?"
+leaf fn 31 "\x02:mut"
+leaf fn 32 "get"
+leaf fn 33 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 34 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 35 "I global g "
+leaf fn 36 "conj"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/global-mut?
 inline vs.wasm.encode/global-type
@@ -47,4 +48,4 @@ inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/qual
 inline vs.wasm.encode/vt
 layout value
-minter 2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0 cutoff=b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

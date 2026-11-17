@@ -1,0 +1,28 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-geo-feeds?
+source src/vs/jit_wasm.vs
+span sha256:4d513cf1d221345b65442f54b4f9b973153e58e1ae0d44702b3131a467951c9c 667
+module fn fn.wasm sha256:c3ead93133e1626f6d217a2dc4378267eb3841031bad57d5c2df8dee65bb7d2a 2726 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "vs.jit-wasm/emit-gap"
+leaf fn 5 "nth"
+leaf fn 6 "vs.jit-wasm/w5-recur-arg"
+leaf fn 7 "vs.jit-wasm/w5-rng-geo-feed?"
+leaf fn 8 "then"
+leaf fn 9 "vs.jit-wasm/ir-get"
+leaf fn 10 "vs.jit-wasm/w5-rng-geo-feeds?"
+leaf fn 11 "else"
+leaf fn 12 "forms"
+leaf fn 13 "vs.jit-wasm/ir-count"
+leaf fn 14 "body"
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-then
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

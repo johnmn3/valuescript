@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3mulx
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b1c8a2eefb57d468a3fafb0415c5e4494ed193cf22a6767c87e6dd0793a223ce 79
-module kbody k1.body sha256:ba3289037c71e4363388ae8092a4538687ed242d4c4875d06839d395e8caf1a8 13 mode=k1
+module kbody k1.body sha256:5240f2ab19222267771c608d668c668fde3b5bbdaa9ed63c32c61358339a1325 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-mulx/2"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

@@ -1,4 +1,7 @@
 == value
 vs-pos 1 relative
-325 2 1 14 1 23
-336 0 0 0 0 0
+321 2 -34 26 -33 73 vs.analyzer/f1-why-off!
+325 2 -26 36 -26 51
+329 2 1 14 1 23
+336 2 -34 26 -33 73 vs.analyzer/f1-why-off!
+340 0 0 0 0 0

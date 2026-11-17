@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-lo-key
+source src/vs/jit_wasm.vs
+span sha256:db0c145f8eeaf90adf0f1041c1c640cfd50de5a39a9aa1e4f69fbeee9703ca5b 40
+module fn fn.wasm sha256:f647214c4a1d482fd4d5f0e03464fa77efda11d0850c69469b1fe42deea75b47 403 kind=1
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

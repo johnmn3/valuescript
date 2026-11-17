@@ -1,0 +1,9 @@
+vs-record 1
+name vs.core/prog-h-fold-cache
+source src/vs/core.vs
+span sha256:53dbebfe499a73d855ad9fe333c1a35e095ec489c592e9ce1aa797a47851dcbf 48
+module value value.wasm sha256:989ea7629dd8dc6d732ea6a43c42d881d9a999e4fb85c05bc97bd0425fd56a7f 374 kind=2
+leaf value 0 "vs.core/rt-nil"
+leaf value 1 "vs.core/prog--atom--1"
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

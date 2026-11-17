@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/agg-census-shift-like?
+source src/vs/analyzer.vs
+span sha256:437ff93e09672177476d606a60da97bfe6a780ccdc8839172f1279fd10a8d32e 324
+module fn fn.wasm sha256:b1a1292b88661a19f81f80dcb4faa635371fc28357a6b345c95916d884376fbc 1932 kind=1
+leaf fn 0 "ns"
+leaf fn 1 "values-equal"
+leaf fn 2 "in-ns"
+leaf fn 3 "refer"
+leaf fn 4 "require"
+leaf fn 5 "use"
+leaf fn 6 "import"
+leaf fn 7 "with-redefs"
+leaf fn 8 "with-redefs-fn"
+leaf fn 9 "binding"
+leaf fn 10 "with-bindings"
+leaf fn 11 "alter-var-root"
+leaf fn 12 "alter-meta!"
+leaf fn 13 "intern"
+leaf fn 14 "create-ns"
+leaf fn 15 "ns-unmap"
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

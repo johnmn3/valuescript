@@ -1,0 +1,7 @@
+deref
+reset!
+vs.analyzer/rd-busy
+vs.analyzer/rd-pending
+vs.analyzer/rd-slurp-arm
+vs.analyzer/vs-analyze
+vs.macros/defn-core

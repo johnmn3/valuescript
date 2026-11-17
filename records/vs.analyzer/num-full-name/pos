@@ -6,10 +6,8 @@ vs-pos 1 relative
 832 2 3 5 10 18 cond
 834 2 5 25 5 49
 849 2 5 15 5 50 vs.analyzer/num-name
-851 2 -6 12 -6 51
-945 2 5 15 5 50 vs.analyzer/num-name
-1463 2 -4 19 -4 31 vs.analyzer/num-ns?
-1557 2 5 15 5 50 vs.analyzer/num-name
+953 2 -6 12 -6 51
+1889 2 5 15 5 50 vs.analyzer/num-name
 1890 2 5 7 6 23
 1892 2 6 9 6 22
 1982 2 3 5 10 18 cond

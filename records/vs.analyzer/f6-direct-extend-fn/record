@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/f6-direct-extend-fn
+source src/vs/analyzer.vs
+span sha256:62900ef4f386330c28d2123c747ab3e2e1cb3ffc708f22c25d6a18dd681a88cf 528
+module fn fn.wasm sha256:0f95f1052c2878c06195fcdf5a1b17028357c52b2b3cf3eaa2bd2e2f955125bb 1668 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/f6-direct-syms"
+leaf fn 5 "greater-than"
+leaf fn 6 "vs.analyzer/make-vector"
+inline vs.analyzer/f1-acc-from
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

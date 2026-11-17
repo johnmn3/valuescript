@@ -1,0 +1,74 @@
+== fn
+vs-pos 1 relative
+376 2 2 14 2 31
+411 2 -31 58 -31 103
+413 2 3 13 3 30
+448 2 -31 58 -31 103
+450 2 4 15 4 32
+485 2 -31 58 -31 103
+487 2 -32 37 -32 131 vs.analyzer/rd-trace!
+522 2 -31 58 -31 103
+524 2 6 13 6 31
+559 2 -31 58 -31 103
+561 2 7 11 7 34 vs.analyzer/f6-direct-sym
+577 2 -31 58 -31 103
+579 2 8 11 8 34 vs.analyzer/f6-direct-sym
+595 2 -31 58 -31 103
+597 2 9 12 9 36 vs.analyzer/f6-direct-sym
+613 2 -31 58 -31 103
+615 2 10 17 10 38 vs.analyzer/f6-direct-sym
+631 2 -31 58 -31 103
+633 2 11 16 11 36 vs.analyzer/f6-direct-sym
+649 2 -31 58 -31 103
+651 2 12 15 12 29 vs.analyzer/f6-lines-on?
+1002 2 12 11 12 62
+1004 2 12 30 12 57
+1015 2 12 11 12 62
+1021 2 -31 58 -31 103
+1023 2 13 19 13 27
+1160 2 -33 64 -33 78
+1167 2 13 54 13 81
+1178 2 13 34 13 82
+1185 2 -33 64 -33 78
+1186 2 -31 58 -31 103
+1188 2 14 5 34 45
+1272 2 16 18 16 45
+1285 2 16 7 27 86
+1287 2 17 39 17 64
+1300 2 17 26 17 65
+1307 2 -32 62 -32 76
+1316 2 16 7 27 86
+1324 2 19 36 26 73
+1330 2 20 75 20 96 vs.analyzer/f6-direct-ident
+1498 2 20 54 26 72 vs.analyzer/f6-direct-l4
+1500 2 21 89 21 108 vs.analyzer/f6-direct-ident
+1668 2 21 68 25 86 vs.analyzer/f6-direct-l4
+1670 2 22 103 22 124 vs.analyzer/f6-direct-ident
+1838 2 22 82 24 100 vs.analyzer/f6-direct-l4
+1840 2 23 110 23 152 vs.analyzer/f6-direct-core
+1857 2 23 96 23 157 vs.analyzer/f6-direct-l3
+1879 2 22 82 24 100 vs.analyzer/f6-direct-l4
+1905 2 21 68 25 86 vs.analyzer/f6-direct-l4
+1931 2 20 54 26 72 vs.analyzer/f6-direct-l4
+1957 2 19 36 26 73
+1964 2 19 23 26 74
+1971 2 18 9 27 85 vs.analyzer/f6-direct-l3
+1973 2 27 47 27 78 vs.analyzer/f6-direct-engine
+2284 2 27 23 27 84 vs.analyzer/f6-direct-l4
+2308 2 18 9 27 85 vs.analyzer/f6-direct-l3
+2330 2 14 5 34 45
+2331 2 29 18 29 43
+2344 2 29 7 34 44
+2346 2 31 36 31 65
+2361 2 31 23 31 66
+2368 2 30 9 34 43 vs.analyzer/f6-direct-l3
+2370 2 32 58 32 97 vs.analyzer/f6-direct-core
+2387 2 32 44 32 100 vs.analyzer/f6-direct-l2
+2407 2 32 23 34 42 vs.analyzer/f6-direct-l4
+2409 2 33 74 33 92
+2444 2 33 60 33 97 vs.analyzer/f6-direct-l3
+2466 2 33 37 33 103 vs.analyzer/f6-direct-engine
+2779 2 32 23 34 42 vs.analyzer/f6-direct-l4
+2803 2 30 9 34 43 vs.analyzer/f6-direct-l3
+2825 2 14 5 34 45
+2826 0 0 0 0 0

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--reduce--3
 source src/vs/core.vs
-span sha256:b8cc84ab3285206a09772d5513eaf91c92fccd97ac9c8eb164ffd84585ca01b3 2025
-module fn fn.wasm sha256:fe941fd9663ddb55e4ff573188fea01cd049cf972edb0cedc21d013f0125b15a 2972 kind=1
+span sha256:0c01365b7434ada9bdcf79ea2deda61752505983ef625b8ef50a32debff344f9 2122
+module fn fn.wasm sha256:141f0d7aed4de227165af61eb871bac1f2d1e63c4826e288fd2cb9a406e9993a 3130 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/prog-h-reduce-gen"
@@ -15,17 +15,19 @@ leaf fn 8 "vs.core/prog-h-reduced?"
 leaf fn 9 "vs.core/prog--next"
 leaf fn 10 "vs.core/rt-cell-first"
 leaf fn 11 "vs.core/rt-cell-rest"
-leaf fn 12 "vs.core/line-range?"
-leaf fn 13 " vs-line-range-reduce"
+leaf fn 12 "vs.core/file-range?"
+leaf fn 13 " vs-file-range-reduce"
 leaf fn 14 "vs.core/rt-var-find"
 leaf fn 15 "vs.core/rt-call3"
-leaf fn 16 "vs.core/prog-h-kv-map?"
-leaf fn 17 "vs.core/prog-h-reduce-map"
-leaf fn 18 "vs.core/rt-items"
-leaf fn 19 "vs.core/rt-lix"
-leaf fn 20 "vs.core/rt-hof-len"
-leaf fn 21 "vs.core/rt-hof-at"
+leaf fn 16 "vs.core/line-range?"
+leaf fn 17 " vs-line-range-reduce"
+leaf fn 18 "vs.core/prog-h-kv-map?"
+leaf fn 19 "vs.core/prog-h-reduce-map"
+leaf fn 20 "vs.core/rt-items"
+leaf fn 21 "vs.core/rt-lix"
+leaf fn 22 "vs.core/rt-hof-len"
+leaf fn 23 "vs.core/rt-hof-at"
 inline vs.core/prog-h-gen-kind
 inline vs.core/prog-h-lzk
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

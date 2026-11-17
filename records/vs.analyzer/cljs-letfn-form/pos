@@ -1,32 +1,30 @@
 == fn
 vs-pos 1 relative
-360 2 -5 9 -1 88
-395 2 2 3 6 97
-397 2 -24 14 -21 20
+360 2 -11 79 -10 129
+395 2 -2 89 -2 111 vs.analyzer/cljs-letfn-cell
+397 2 3 21 3 39
 483 2 3 18 3 42
-576 2 -2 63 -2 88
-578 2 4 54 4 72
-613 2 -2 48 -1 84 vs.analyzer/accumulator-3
-617 2 4 54 4 72
-652 2 -2 48 -1 84 vs.analyzer/accumulator-3
-665 2 4 54 4 72
-700 2 -2 48 -1 84 vs.analyzer/accumulator-3
+576 2 3 14 5 58
+578 2 -16 25 -9 88
+613 2 4 44 4 75
+617 2 -16 25 -9 88
+652 2 4 44 4 75
+665 2 -16 25 -9 88
+700 2 4 44 4 75
 712 2 4 29 4 111 vs.analyzer/accumulator-2
 714 2 4 91 4 109
 749 2 4 76 4 110
 756 2 4 29 4 111 vs.analyzer/accumulator-2
-758 2 -29 70 -29 87
-774 2 4 29 4 111 vs.analyzer/accumulator-2
 783 2 4 16 4 112
-790 2 -2 63 -2 88
+790 2 3 14 5 58
 791 2 5 29 5 56
-800 2 5 16 5 57
-807 2 -2 63 -2 88
-808 2 2 3 6 97
+800 2 -3 18 -1 86
+807 2 3 14 5 58
+808 2 -2 89 -2 111 vs.analyzer/cljs-letfn-cell
 810 2 6 46 6 68
 822 2 6 31 6 74 vs.analyzer/accumulator-2
 849 2 6 16 6 95 vs.analyzer/__vs-jsConcat
 851 2 6 75 6 94 vs.analyzer/form-slice
 1254 2 6 16 6 95 vs.analyzer/__vs-jsConcat
-1761 2 -18 27 -18 45
+1761 2 -24 14 -21 20
 1768 0 0 0 0 0

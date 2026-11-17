@@ -3,7 +3,7 @@ vs-pos 1 relative
 327 2 2 11 2 26 vs.jit.wasm-numtype/node-tag
 340 2 2 8 2 36
 352 2 2 3 2 62 and
-438 2 -3 7 -3 19 vs.jit.wasm-numtype/lit-type
+438 2 2 40 2 55 vs.jit.wasm-numtype/lit-type
 451 2 2 37 2 61
 463 2 2 3 2 62 and
 467 0 0 0 0 0

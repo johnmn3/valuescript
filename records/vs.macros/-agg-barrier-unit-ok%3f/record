@@ -1,0 +1,16 @@
+vs-record 1
+name vs.macros/-agg-barrier-unit-ok?
+source src/vs/macros.vs
+span sha256:092b1ed00a4bedcf87f542f766b8e1ce8ab65b6cbd5bd8d5d60e877ab1acfa0f 310
+module fn fn.wasm sha256:b13b12acea8f945f956d2ca5995b5b5f7f248efbe57e712879bd99b729a24cd8 1249 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "macro"
+leaf fn 3 "vs.macros/-kw-is?"
+leaf fn 4 "str"
+leaf fn 5 ":"
+leaf fn 6 "vs.macros/-strict-eq"
+leaf fn 7 "less-or-equal"
+inline vs.macros/-agg-kind-is?
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

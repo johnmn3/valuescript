@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa5gt
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:40b0a512609ec82a777ebecf5bd6b72e492c27457b8ea07d7cb7da63daf22c7d 71
-module kbody k1.body sha256:ad2a020537fb1e9e319f97559db0e9b94675173550d2e26a72fa12860e65476d 11 mode=k1
+module kbody k1.body sha256:00c7d471de5688e6ae657989a6d4d463b12b44e5ad439332cad01aaafbdb14e5 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-gt/2"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

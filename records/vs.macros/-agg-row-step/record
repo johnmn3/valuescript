@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-agg-row-step
 source src/vs/macros.vs
-span sha256:274aee98c4c09e57d2e2248699ebacf67e7e355bfdcca4b75664473ff18fd9d5 558
-module fn fn.wasm sha256:b97fed6579c271dc9ef76996fe750bf1a96f6245518898f461b2ec3c35673f4a 3410 kind=1
+span sha256:65687afd9c76f4e2938bd3618af28d405755e2199b9776df66e2f2bfb66df619 565
+module fn fn.wasm sha256:be17d7dfc4bc01fd2c86586535f2d01ceb1870558695bc8e43c3499851adea7f 3412 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "k"
 leaf fn 2 "__agg"
@@ -31,4 +31,4 @@ inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/-vec2
 layout value
-minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

@@ -6,14 +6,14 @@ vs-pos 1 relative
 617 2 2 3 35 16
 619 2 4 12 4 29 vs.jit-wasm/w5-sc-depth
 826 2 2 3 35 16
-828 2 -3 41 -3 55 vs.jit-wasm/ir-body
-910 2 5 13 5 102
+828 2 -2 54 -2 85
+910 2 -2 87 -2 103
 912 2 5 51 5 70 vs.jit-wasm/w5-sc-base
 1076 2 5 48 5 74
 1079 2 5 24 5 75 vs.jit-wasm/w5-emit-sc-open
-1291 2 -2 18 -2 108
+1291 2 5 20 5 97
 1292 2 5 76 5 96 vs.jit-wasm/w5-sc-open-env
-1564 2 5 13 5 102
+1564 2 -2 87 -2 103
 1568 2 2 3 35 16
 1570 2 6 5 35 15
 1579 2 6 27 6 36 vs.jit-wasm/-vempty

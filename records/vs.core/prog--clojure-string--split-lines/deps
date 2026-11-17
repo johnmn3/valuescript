@@ -1,2 +1,5 @@
+vs.core/deferred-text-range
+vs.core/deferred-text?
+vs.core/file-range?
 vs.core/rt-cs-split
 vs.macros/defn-core

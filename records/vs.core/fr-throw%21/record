@@ -1,0 +1,28 @@
+vs-record 1
+name vs.core/fr-throw!
+source src/vs/core.vs
+span sha256:53f9c7067fc606c0535c668e5609af66398cdaa2992a5b7d9d9e3327e6a60844 363
+module fn fn.wasm sha256:a4391d6294ef4596ebbbdde54ffc42004fb0e42aa6a3dba23420a329a9afccae 1200 kind=1
+leaf fn 0 "vs.core/rt-map0"
+leaf fn 1 "\x02:name"
+leaf fn 2 "\x02:file-range/stamp-mismatch"
+leaf fn 3 "vs.core/rt-passoc"
+leaf fn 4 "\x02:path"
+leaf fn 5 "\x02:expected"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "\x02:found"
+leaf fn 8 "\x02:pos"
+leaf fn 9 "\x02:got"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/prog-h-pr-install!"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "clojure.lang.ExceptionInfo"
+leaf fn 14 "\x02:message"
+leaf fn 15 "file-range stamp mismatch"
+leaf fn 16 "\x02:data"
+leaf fn 17 "\x02:cause"
+leaf fn 18 "vs.core/rt-typed"
+leaf fn 19 "throw-error"
+inline vs.core/prog--ex-info--2
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

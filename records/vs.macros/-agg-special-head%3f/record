@@ -1,0 +1,33 @@
+vs-record 1
+name vs.macros/-agg-special-head?
+source src/vs/macros.vs
+span sha256:c7d72edabf312bf5ec67de71d8cd38471eeb8107ecff0272fcca9f388d892f44 546
+module fn fn.wasm sha256:0b9e26a86d57719efe857ef4a02d8d144214dbf8f9bb9d5f3e7454c87c18e5cd 9829 kind=1
+leaf fn 0 "def"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "defn"
+leaf fn 3 "defn-"
+leaf fn 4 "defmacro"
+leaf fn 5 "defonce"
+leaf fn 6 "declare"
+leaf fn 7 "let"
+leaf fn 8 "let*"
+leaf fn 9 "if"
+leaf fn 10 "do"
+leaf fn 11 "fn"
+leaf fn 12 "fn*"
+leaf fn 13 "loop"
+leaf fn 14 "loop*"
+leaf fn 15 "recur"
+leaf fn 16 "try"
+leaf fn 17 "catch"
+leaf fn 18 "finally"
+leaf fn 19 "quote"
+leaf fn 20 "var"
+leaf fn 21 "set!"
+leaf fn 22 "throw"
+leaf fn 23 "new"
+leaf fn 24 "."
+inline vs.macros/-val-eq
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

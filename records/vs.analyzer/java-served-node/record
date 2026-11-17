@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/java-served-node
 source src/vs/analyzer.vs
-span sha256:2b6a9c60d91bebc9bfc5c12788c6ad3fe2f0c42c8326a20821978d3d83031a66 3649
-module fn fn.wasm sha256:3280f38c4735e9c13940316c16c0e9e3c94b601717492fb2746cc6a5d16e40f6 5565 kind=1
+span sha256:a7ad09d95782adcd62278e11282f055afa0cfd047d7f6ad6b240f060048bd04c 5492
+module fn fn.wasm sha256:928f2e71e6d7630aa9af272f86860f42a2702f7403e1360917c8207c2b868085 7458 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "if"
 leaf fn 2 "vs.analyzer/reader-symbol"
@@ -29,11 +29,16 @@ leaf fn 22 "vs.analyzer/vs-child-opts"
 leaf fn 23 "vs.analyzer-scope/form-vec-from-acc"
 leaf fn 24 "substring"
 leaf fn 25 "vs.core/char-subs"
-leaf fn 26 "js-length"
-leaf fn 27 "vs.analyzer/form-vec"
-leaf fn 28 "let"
-leaf fn 29 "java-o__"
-leaf fn 30 "vs.analyzer/make-vector"
+leaf fn 26 "indexOf"
+leaf fn 27 "lastIndexOf"
+leaf fn 28 "prog--string?--1"
+leaf fn 29 "vs.core/prog-h-jindex-of"
+leaf fn 30 "vs.core/prog-h-jlast-index-of"
+leaf fn 31 "js-length"
+leaf fn 32 "vs.analyzer/form-vec"
+leaf fn 33 "let"
+leaf fn 34 "java-o__"
+leaf fn 35 "vs.analyzer/make-vector"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -43,4 +48,4 @@ inline vs.analyzer/form-vec
 inline vs.analyzer/vs-analyze-child
 inline vs.analyzer/vs-analyze-children
 layout value
-minter 15b0b325c1af122abe743827cfc56e655df81efc565a947498dc38b6e3fd3604 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

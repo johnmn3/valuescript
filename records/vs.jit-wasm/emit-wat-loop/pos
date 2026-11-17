@@ -1,6 +1,7 @@
 == fn
 vs-pos 1 relative
-327 2 -34 13 -34 23
-600 2 -12 18 -12 36 vs.jit-wasm/w5-env-empty
+327 2 -54 38 -54 84
+368 2 -67 56 -67 72
+378 2 -54 38 -54 84
 814 2 2 3 2 46 vs.jit-wasm/w5-emit-loop-value
 833 0 0 0 0 0

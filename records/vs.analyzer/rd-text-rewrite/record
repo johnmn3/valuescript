@@ -1,0 +1,45 @@
+vs-record 1
+name vs.analyzer/rd-text-rewrite
+source src/vs/analyzer.vs
+span sha256:f75f5f4b78f9902ea3722425d17366efd4f4b21143c8324bc70336f6aab4a6a0 519
+module fn fn.wasm sha256:bacbdb2fd516c8b8474963452495ef6755ce53396ba12b20d844c9a39494b19d 3071 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 2 "fn"
+leaf fn 3 "defn"
+leaf fn 4 "defn-"
+leaf fn 5 "let"
+leaf fn 6 "vs.analyzer/rd-ok4?"
+leaf fn 7 "loop"
+leaf fn 8 "vs.analyzer-scope/nsc-excluded?"
+leaf fn 9 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.analyzer/mx-macro-for-head"
+leaf fn 12 "vs.analyzer/rd-forms"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "count"
+leaf fn 16 "nth"
+leaf fn 17 "vs.analyzer/rd-reads?"
+leaf fn 18 "vs.analyzer/rd-dyn?"
+leaf fn 19 "text def "
+leaf fn 20 ": read eagerly (an earlier form may read the name, or the name is taken)"
+leaf fn 21 "str"
+leaf fn 22 "vs.analyzer/rd-trace-mode"
+leaf fn 23 "values-equal"
+leaf fn 24 "VS_ROW_TRACE"
+leaf fn 25 "System/getenv"
+leaf fn 26 "1"
+leaf fn 27 "reset!"
+leaf fn 28 "VS_ROW_TRACE "
+leaf fn 29 "println"
+leaf fn 30 "text"
+leaf fn 31 "vs.analyzer-scope/nsc-name"
+leaf fn 32 "vs.analyzer/rd-record!"
+leaf fn 33 "vs.analyzer/rd-slurp-arm"
+leaf fn 34 ": deferred"
+inline vs.analyzer/rd-binders-ok?
+inline vs.analyzer/rd-earlier-reads?
+inline vs.analyzer/rd-trace!
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

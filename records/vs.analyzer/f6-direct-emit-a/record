@@ -1,0 +1,53 @@
+vs-record 1
+name vs.analyzer/f6-direct-emit-a
+source src/vs/analyzer.vs
+span sha256:6cb06b9c345bd7798580d7c59b01e859c501ada2ff019df465ce05fd695e17b3 2162
+module fn fn.wasm sha256:9513d5a3a06193ede88b5a73a3b06759f568c1e52d0d45e31becf17708bb29b5 3161 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "n__f6"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "s__f6"
+leaf fn 4 "cs__f6"
+leaf fn 5 "let"
+leaf fn 6 "if"
+leaf fn 7 "vs.analyzer/f6-lines-mode"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "values-equal"
+leaf fn 11 "VS_F6_LINES"
+leaf fn 12 "System/getenv"
+leaf fn 13 "1"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.analyzer/f6-direct-lines-of"
+leaf fn 16 "vs.analyzer/f6-direct-unit-def"
+leaf fn 17 "vs.analyzer/f6-direct-line-fn?"
+leaf fn 18 "vs.analyzer/f6-direct-orig"
+leaf fn 19 "vs.analyzer/accumulator-3"
+leaf fn 20 "vs.analyzer/make-vector"
+leaf fn 21 "vs.analyzer/f6-direct-caps!"
+leaf fn 22 "vs.core/rt-drop-own"
+leaf fn 23 "identical?"
+leaf fn 24 "clojure.core"
+leaf fn 25 "var"
+leaf fn 26 "vs.analyzer/accumulator-2"
+leaf fn 27 "vs.analyzer/make-list"
+leaf fn 28 "__f6cap"
+leaf fn 29 "str"
+leaf fn 30 "prog-h-fold-line-chunks"
+leaf fn 31 "vs.core"
+leaf fn 32 "vs.analyzer/accumulator-4"
+leaf fn 33 "fn"
+leaf fn 34 "prog-h-fold-site"
+leaf fn 35 "vs.analyzer/reader-accum-new"
+leaf fn 36 "vs.analyzer/accumulator-6"
+leaf fn 37 "prog-h-fold-counted?"
+inline vs.analyzer/f6-direct-core
+inline vs.analyzer/f6-direct-engine
+inline vs.analyzer/f6-direct-ident
+inline vs.analyzer/f6-direct-l2
+inline vs.analyzer/f6-direct-l3
+inline vs.analyzer/f6-direct-l4
+inline vs.analyzer/f6-direct-sym
+inline vs.analyzer/f6-lines-on?
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

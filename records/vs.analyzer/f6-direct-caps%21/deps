@@ -1,0 +1,11 @@
++
+<
+deref
+form-count
+form-nth
+reader-symbol-name
+str
+vs.analyzer/f6-direct-bound?
+vs.analyzer/f6-direct-pushv
+vs.macros/defn-core
+vs.macros/f6-cap-defn

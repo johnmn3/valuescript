@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog-h-fold-slice-key
+source src/vs/core.vs
+span sha256:fcd95368a1fc34ef222d8776d74482100dcc735ed36074f743ed12c3f7535360 404
+module fn fn.wasm sha256:d88c84d2b7a88a83fb364f7662a6bb8c4f7cbd52b25150b5146159b7ff8e4ba4 1114 kind=1
+leaf fn 0 "vs.core/line-range?"
+leaf fn 1 "\x02:line-view"
+leaf fn 2 "vs.core/rt-struct-get"
+leaf fn 3 "vs.core/rt-addr"
+leaf fn 4 "vs.core/rt-vec?"
+leaf fn 5 "\x02:vector"
+leaf fn 6 "vs.core/prog-h-gen-kind"
+leaf fn 7 "values-equal"
+leaf fn 8 "\x02:range"
+leaf fn 9 "vs.core/rt-nil"
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

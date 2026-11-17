@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/f6-lines-on?
+source src/vs/analyzer.vs
+span sha256:202118fcb4ed1395e6339448da27bfbc50bddbe11186e65baa917a881b83db0b 193
+module fn fn.wasm sha256:f7e5fa3f1c813762cfd8a3ad67994fb9066864a63ab1eb559a3cfb74f4c1a354 691 kind=1
+leaf fn 0 "vs.analyzer/f6-lines-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F6_LINES"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

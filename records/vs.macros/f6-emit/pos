@@ -1,27 +1,21 @@
 == fn
 vs-pos 1 relative
-353 2 -22 13 -22 44
+353 2 2 18 2 27
 490 2 2 14 2 46
 495 2 2 31 2 45 vs.macros/-list2
+522 2 -8 32 -8 50 vs.macros/-val-eq
+531 2 2 31 2 45 vs.macros/-list2
+712 2 -3 27 -3 46 vs.macros/-val-eq
+721 2 -4 23 -4 52 vs.macros/-vec2
+730 2 -5 31 -5 48
+803 2 -4 15 -1 59 vs.macros/-list2
+861 2 -5 31 -5 48
+903 2 2 31 2 45 vs.macros/-list2
 914 2 2 14 2 46
-915 2 2 3 4 31
-917 2 3 27 3 40 vs.macros/-sym
-933 2 3 19 3 52 vs.macros/-list4
-935 2 -45 11 -45 26
-978 2 3 19 3 52 vs.macros/-list4
-1218 2 -34 23 -34 38
-1251 2 3 19 3 52 vs.macros/-list4
-1259 2 -20 9 -19 65 or
-1326 2 3 19 3 52 vs.macros/-list4
-1372 2 2 3 4 31
-1374 2 -24 5 -24 33
-1408 2 4 5 4 30 vs.macros/-list3
-1600 2 -5 20 -5 48 vs.macros/f6-sym-named?
-1609 2 -4 19 -4 50
-1618 2 -5 20 -5 48 vs.macros/f6-sym-named?
-1648 2 -5 16 -5 78 or
-1681 2 -5 20 -5 48 vs.macros/f6-sym-named?
-1779 2 -3 10 -3 23
-1789 2 -5 20 -5 48 vs.macros/f6-sym-named?
-1791 2 4 5 4 30 vs.macros/-list3
-1802 0 0 0 0 0
+915 2 2 3 4 61
+917 2 3 14 3 34
+926 2 2 3 4 61
+928 2 4 31 4 44 vs.macros/-sym
+944 2 4 23 4 59 vs.macros/-list4
+1383 2 4 5 4 60 vs.macros/-list3
+1813 0 0 0 0 0

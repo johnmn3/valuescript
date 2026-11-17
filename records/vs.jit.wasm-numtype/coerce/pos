@@ -2,11 +2,14 @@
 vs-pos 1 relative
 327 2 3 5 3 24
 418 2 2 3 6 15 cond
-426 2 4 10 4 29
+426 2 -37 9 -37 53 vs.jit.wasm-numtype/args-all-pred?
 440 2 4 5 4 50 and
+442 2 -59 3 -24 23
 526 2 4 30 4 49
-540 2 4 5 4 50 and
-624 2 2 3 6 15 cond
+540 2 -59 3 -24 23
+544 2 4 5 4 50 and
+624 2 -54 7 -54 28 vs.jit.wasm-numtype/ordered-compare?
 626 2 5 5 5 47
-635 2 2 3 6 15 cond
+635 2 -54 7 -54 28 vs.jit.wasm-numtype/ordered-compare?
+642 2 2 3 6 15 cond
 643 0 0 0 0 0

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/agg-walk-form
 source src/vs/macros.vs
-span sha256:c26c7c090a37d0ed3509f0b936fa03d3754366bcae2bf55955280967aca8a0be 550
-module fn fn.wasm sha256:7d3c29ff05799ac55527e4e6adf6a91122d270e7db1469f78cf5463a6dd778f8 3806 kind=1
+span sha256:e74e053777f4892867768192c42e7b097d9dfd33f95ae2e9568eda6d2a0c592a 597
+module fn fn.wasm sha256:53d76f7dab319a11bd0b584c65a36a984897b867e67910a55e485b0d3075f9b4 3888 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.form-runtime/isList"
@@ -10,12 +10,13 @@ leaf fn 3 "vs.form-runtime/formCount"
 leaf fn 4 "vs.macros/-fnth"
 leaf fn 5 "vs.kernel-collections/reader_accum_push"
 leaf fn 6 "vs.form-runtime/makeVector"
-leaf fn 7 "vs.macros/-vec6"
-leaf fn 8 "vs.macros/-agg-walk"
+leaf fn 7 "vs.macros/-agg-st7"
+leaf fn 8 "vs.macros/-form-conj"
+leaf fn 9 "vs.macros/-agg-walk"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-acc1
 inline vs.macros/-make-vector
 inline vs.macros/-vec4
 layout value
-minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

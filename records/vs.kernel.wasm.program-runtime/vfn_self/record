@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/vfn_self
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:764fbb09a45f6b9d46722d96f8254ac7ecae623daabb73323d13dcfa9805b862 496
-module kbody k1.body sha256:8b0689800155f6f0615afdb00262a7c7c3368db194729f591800f12f991c8b86 86 mode=k1
+module kbody k1.body sha256:5edc5860a83a744c33064bf71c005306f5361892527ee84f63cd850a9c40c0a3 86 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

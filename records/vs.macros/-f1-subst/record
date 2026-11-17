@@ -1,0 +1,27 @@
+vs-record 1
+name vs.macros/-f1-subst
+source src/vs/macros.vs
+span sha256:6e5c9a8dd39327372a812f0853e36d78ebdec3435caf51b094880a2c8664a414 892
+module fn fn.wasm sha256:8e5335adf02c98369b5c917b8a3b215dbbab98e09e442e987614d1bbc885a09c 6384 kind=1
+leaf fn 0 "vs.macros/-strict-eq"
+leaf fn 1 "vs.form-runtime/isList"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "quote"
+leaf fn 5 "let"
+leaf fn 6 "let*"
+leaf fn 7 "loop"
+leaf fn 8 "loop*"
+leaf fn 9 "if-let"
+leaf fn 10 "when-let"
+leaf fn 11 "if-some"
+leaf fn 12 "when-some"
+leaf fn 13 "vs.macros/-f1-subst-let"
+leaf fn 14 "fn"
+leaf fn 15 "fn*"
+leaf fn 16 "vs.macros/-f1-fn-binds?"
+leaf fn 17 "vs.macros/-f1-map-subst"
+leaf fn 18 "vs.form-runtime/isVector"
+inline vs.macros/-val-eq
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

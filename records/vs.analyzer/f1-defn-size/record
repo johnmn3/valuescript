@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/f1-defn-size
+source src/vs/analyzer.vs
+span sha256:954699484aa59cdc2bea0c650f69f2441a407f8e2e210a0112dd65231ce749bf 1189
+module fn fn.wasm sha256:15acf90e8ab8fc625b6a8cb512fe3ac40e91f717c235fd1a6bfce69f46afb232 2851 kind=1
+leaf fn 0 "js"
+leaf fn 1 "values-equal"
+leaf fn 2 "recur"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "quote"
+leaf fn 6 "indexOf"
+leaf fn 7 "."
+leaf fn 8 "greater-or-equal"
+leaf fn 9 "vs.analyzer/f1-defn-size"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

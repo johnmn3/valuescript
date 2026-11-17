@@ -1,0 +1,9 @@
+=
+vs.core/frame-slot-int
+vs.core/line-range?
+vs.core/prog-h-gen-kind
+vs.core/rt-addr
+vs.core/rt-nil
+vs.core/rt-struct-get
+vs.core/rt-vec?
+vs.macros/defn-core

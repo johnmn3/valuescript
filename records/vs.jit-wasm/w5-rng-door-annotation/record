@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-door-annotation
+source src/vs/jit_wasm.vs
+span sha256:c62b251dcb2fbedc8b54e82ff202bec40fd31350ce4c36ca6648d3592004c6d2 111
+module fn fn.wasm sha256:3de891bba5c88b69d47c66ce09dcc17ac911d595004a4cf78e46cadb38964846 558 kind=1
+leaf fn 0 "meta"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "rngParams"
+leaf fn 3 "get"
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

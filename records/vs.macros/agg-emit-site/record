@@ -1,19 +1,19 @@
 vs-record 1
 name vs.macros/agg-emit-site
 source src/vs/macros.vs
-span sha256:fbbd1e67a264f009da5e566629573819760fac023d656c6ddbee36085cc95a6d 2499
-module fn fn.wasm sha256:09d93c31ce68a5522b7bd8119e00c9f83632c9a89741d781eff9976f553d920b 11590 kind=1
+span sha256:4cdc0b294c906711bcd602840d422fbf10660450d45ab588b888f86d066ad48a 3028
+module fn fn.wasm sha256:fb5ea1e3586f85883589a1d2714f4d04428f3a9767a4dff665ff3cc2e281fedf 12401 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "__aggcap"
 leaf fn 2 "str"
 leaf fn 3 "vs.reader-host/sym"
 leaf fn 4 "if"
 leaf fn 5 "vs.macros/-agg-var-check"
-leaf fn 6 "vs.kernel-collections/reader_accum_new"
-leaf fn 7 "vs.kernel-collections/reader_accum_push"
-leaf fn 8 "vs.form-runtime/isVector"
-leaf fn 9 "vs.form-runtime/isList"
-leaf fn 10 "vs.form-runtime/formCount"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
 leaf fn 11 "vs.form-runtime/makeList"
 leaf fn 12 "p1"
 leaf fn 13 "vs.macros/-kw-is?"
@@ -45,4 +45,4 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec2
 layout value
-minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

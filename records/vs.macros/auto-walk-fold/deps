@@ -1,5 +1,6 @@
 +
 <
+>
 nil?
 not
 reader-symbol?
@@ -15,7 +16,9 @@ vs.macros/-f1-arm3
 vs.macros/-f1-armc
 vs.macros/-f1-beta
 vs.macros/-f1-bindings
+vs.macros/-f1-expansions
 vs.macros/-f1-helper
+vs.macros/-f1-source
 vs.macros/-f1-t
 vs.macros/-f1-tj
 vs.macros/-fnth

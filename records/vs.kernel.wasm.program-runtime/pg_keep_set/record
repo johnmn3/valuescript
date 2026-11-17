@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pg_keep_set
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fb96ede16202c274d09f97ab2243c016cc0e724b188eb1484ff541c33851749e 82
-module kbody k1.body sha256:3e4aa9c0e42878a1bd552ec1dea83f88590a6c0f1f090953ce6b219f741bb1c9 11 mode=k1
+module kbody k1.body sha256:e3a352add143d8bd25772846e247e4d5eefa430f22bb73678e1845339509d039 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:r.cy"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

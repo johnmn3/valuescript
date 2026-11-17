@@ -1,5 +1,8 @@
+-
+<
 reader-symbol-name
 str
+vs.form-runtime/formCount
 vs.macros/-agg-loop
 vs.macros/-agg-open-call
 vs.macros/-agg-pscr

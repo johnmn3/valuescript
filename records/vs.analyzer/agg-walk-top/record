@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/agg-walk-top
 source src/vs/analyzer.vs
-span sha256:50e906fa6ed81f413336b0c8e46eb15086a4bb381d20fc39507813b79583b8fc 1705
-module fn fn.wasm sha256:63ca0fe473ee8839050c9ece3c715679f80e4bd81c143fb0c5f6d6088e789f1a 3606 kind=1
+span sha256:daf4b31bb3e1978d2cee3062bb53733d44b63706aee991e290cf4f23030fa9cc 1845
+module fn fn.wasm sha256:7886bbc2d46e8d84f81d5306dbe9d6f87b1a6c1019bda3430e088feb562178a5 5060 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/make-vector"
 leaf fn 2 "vs.analyzer/agg-emit-names-ok?"
@@ -14,27 +14,36 @@ leaf fn 7 "/"
 leaf fn 8 "str"
 leaf fn 9 "vs.analyzer/agg-macro-heads-into"
 leaf fn 10 "vs.analyzer/agg-walk-shifts"
-leaf fn 11 "vs.macros/agg-walk-form"
-leaf fn 12 "js-nth"
-leaf fn 13 "vs.analyzer/agg-emitted"
-leaf fn 14 "form-count"
-leaf fn 15 "vs.analyzer/reader-accum-push"
-leaf fn 16 "vs.analyzer/agg-fresh-defs"
-leaf fn 17 "reset!"
-leaf fn 18 "VS_F5_TRACE"
-leaf fn 19 "System/getenv"
-leaf fn 20 "VS_F5_TRACE "
-leaf fn 21 " tier "
-leaf fn 22 "println"
-leaf fn 23 "identity"
-leaf fn 24 "values-equal"
-leaf fn 25 "do"
-leaf fn 26 "vs.reader-host/sym"
-leaf fn 27 "vs.analyzer/make-list"
-leaf fn 28 "vs.analyzer/f6-s1-top"
+leaf fn 11 "vs.analyzer/agg-census"
+leaf fn 12 "vs.analyzer/agg-def-epochs"
+leaf fn 13 "vs.analyzer/agg-mark-epochs"
+leaf fn 14 "vs.analyzer/agg-mark-epoch"
+leaf fn 15 "vs.analyzer/agg-root-count"
+leaf fn 16 "vs.analyzer/accumulator-5"
+leaf fn 17 "vs.macros/agg-walk-form"
+leaf fn 18 "js-nth"
+leaf fn 19 "vs.analyzer/f6-direct-top"
+leaf fn 20 "vs.analyzer/f6-pb-subst"
+leaf fn 21 "vs.analyzer/agg-emitted"
+leaf fn 22 "form-count"
+leaf fn 23 "vs.analyzer/reader-accum-push"
+leaf fn 24 "vs.analyzer/agg-fresh-defs"
+leaf fn 25 "reset!"
+leaf fn 26 "VS_F5_TRACE"
+leaf fn 27 "System/getenv"
+leaf fn 28 "VS_F5_TRACE "
+leaf fn 29 " tier "
+leaf fn 30 "println"
+leaf fn 31 "identity"
+leaf fn 32 "values-equal"
+leaf fn 33 "do"
+leaf fn 34 "vs.reader-host/sym"
+leaf fn 35 "vs.analyzer/make-list"
+leaf fn 36 "vs.analyzer/f6-s1-top"
+inline vs.analyzer/agg-census-pack
 inline vs.analyzer/agg-join-defs
 inline vs.analyzer/agg-macro-heads
 inline vs.analyzer/agg-trace!
 inline vs.analyzer/f1-locals0
 layout value
-minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

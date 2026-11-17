@@ -4,9 +4,7 @@ vs-pos 1 relative
 339 2 2 3 6 10
 341 2 3 9 3 20
 430 2 3 5 6 9
-432 2 -20 27 -20 34
+432 2 5 32 5 150
 446 2 4 14 5 151 vs.core/prog-h-throwable
-448 2 -21 26 -21 66 vs.core/prog--assoc--3
-473 2 4 14 5 151 vs.core/prog-h-throwable
 488 2 3 5 6 9
 499 0 0 0 0 0

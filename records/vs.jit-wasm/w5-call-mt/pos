@@ -1,26 +1,15 @@
 == fn
 vs-pos 1 relative
-341 2 -15 96 -15 108
-355 2 2 12 2 33 vs.jit-wasm/call-self-slot
-357 2 -123 45 -123 52
-425 2 2 12 2 33 vs.jit-wasm/call-self-slot
-430 2 -24 65 -24 85 vs.jit-wasm/ir-local-slot
-443 2 2 12 2 33 vs.jit-wasm/call-self-slot
-520 2 -37 7 -37 115 and
-525 2 -24 49 -24 86
-554 2 2 12 2 33 vs.jit-wasm/call-self-slot
-559 2 -24 7 -24 48 and
-563 2 2 12 2 33 vs.jit-wasm/call-self-slot
+341 2 2 12 2 33 vs.jit-wasm/call-self-slot
 570 2 2 3 13 45
-572 2 -36 7 -36 48 and
-584 2 3 9 3 17
-606 2 3 5 13 44
-608 2 10 7 10 26
-619 2 3 5 13 44
+572 2 3 9 3 17
+606 2 -24 7 -24 48 and
+608 2 -10 7 -10 24
+619 2 -24 7 -24 48 and
 620 2 11 18 11 39 vs.jit-wasm/call-core-name
-629 2 -16 12 -16 29
+629 2 -24 49 -24 86
 631 2 11 43 11 55
-640 2 -16 12 -16 29
+640 2 -24 49 -24 86
 642 2 13 9 13 42
-657 2 3 5 13 44
+657 2 -24 7 -24 48 and
 658 0 0 0 0 0

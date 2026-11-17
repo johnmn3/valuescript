@@ -13,8 +13,10 @@ vs-pos 1 relative
 995 2 5 51 5 90
 1082 2 5 47 5 108
 1096 2 2 3 6 29 cond
-1097 2 6 11 6 28 vs.analyzer/f1-verdict-of
+1097 2 -6 44 -6 61
+1116 2 -2 61 -2 120
 1262 2 -2 40 -2 121
-1647 2 6 11 6 28 vs.analyzer/f1-verdict-of
+1647 2 -2 61 -2 120
+1655 2 6 11 6 28 vs.analyzer/f1-verdict-of
 1805 2 2 3 6 29 cond
 1808 0 0 0 0 0

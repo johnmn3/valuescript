@@ -1,10 +1,5 @@
 == fn
 vs-pos 1 relative
 362 2 1 43 1 74
-372 2 -2 32 -2 43
-374 2 -2 46 -2 83 vs.core/prog--assoc--3
+372 2 1 29 1 75 vs.core/prog--map--1
 394 0 0 0 0 0
-== clo-4fc2946006f909c0
-vs-pos 1 relative
-641 2 -3 11 -2 86
-661 0 0 0 0 0

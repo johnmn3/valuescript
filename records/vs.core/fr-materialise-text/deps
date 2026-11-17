@@ -1,0 +1,15 @@
++
+-
+<
+vs.core/bw-view
+vs.core/fr-open-stamped
+vs.core/fr-restamp!
+vs.core/fr-throw!
+vs.core/prog--max--2
+vs.core/rt-nil
+vs.core/rt-num?
+vs.core/rt-strlen
+vs.core/rt-struct-get
+vs.macros/defn-core
+wasi/close
+wasi/path-read

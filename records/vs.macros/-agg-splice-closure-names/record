@@ -1,0 +1,23 @@
+vs-record 1
+name vs.macros/-agg-splice-closure-names
+source src/vs/macros.vs
+span sha256:4b7e155452a0673f3ef28bd62f2b32aa3979e70065785fb266d0929da5fade44 497
+module fn fn.wasm sha256:4f1252ff774c89d23d2285891d456aabd0977263f3b65f8ef18d14cb215e9323 3434 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.kernel-collections/reader_accum_new"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "str"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "vs.form-runtime/isVector"
+leaf fn 7 "vs.form-runtime/isList"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/makeVector"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-agg-defs-index
+inline vs.macros/-agg-in-strs?
+inline vs.macros/-make-vector
+inline vs.macros/-val-eq
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

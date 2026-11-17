@@ -1,0 +1,26 @@
+vs-record 1
+name vs.macros/f6-source-reduce-fused
+source src/vs/macros.vs
+span sha256:e24dd50d22be6762297e5218abbfad7a9e5126450892b2fff1338bbb70cf4eef 984
+module fn fn.wasm sha256:f9cdb0e0fa7e5981519c916435b522a526b00a7ccf39c41694ac312c14a0c96b 2080 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "rt-reduce"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "reduce"
+leaf fn 4 "vs.reader-host/keyword"
+leaf fn 5 "vs.macros/-list6"
+leaf fn 6 "vs.macros/-defined?"
+leaf fn 7 "fn?"
+leaf fn 8 "vs.form-runtime/isNumberForm"
+leaf fn 9 "vs.macros/-strict-eq"
+leaf fn 10 "_meta"
+leaf fn 11 "aget"
+leaf fn 12 "aset"
+leaf fn 13 "vs.macros/f6-walk-top"
+inline vs.macros/-js-get
+inline vs.macros/-js-obj?
+inline vs.macros/-kw
+inline vs.macros/-obj-set
+inline vs.macros/-sym
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

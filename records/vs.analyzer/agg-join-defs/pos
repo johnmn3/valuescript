@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
-356 2 -23 38 -23 68 vs.analyzer/f1-bare-ok?
+356 2 -8 17 -8 38
 442 2 2 3 9 28
 444 2 3 12 3 26
 530 2 2 3 9 28
-532 2 -8 17 -8 38 vs.analyzer/f1-acc-from
+532 2 4 13 4 33 vs.analyzer/f1-acc-from
 704 2 2 3 9 28
 706 2 5 18 9 26
 734 2 7 24 7 32

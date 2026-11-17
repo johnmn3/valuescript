@@ -11,14 +11,18 @@ vs-pos 1 relative
 597 2 4 18 4 36
 728 2 4 14 6 20
 730 2 5 26 5 46
-753 2 5 20 5 47
+753 2 -114 38 -114 60 vs.macros/-val-eq
+806 2 5 20 5 47
 888 2 5 16 5 75
 890 2 5 48 5 70
 913 2 5 16 5 75
 919 2 4 14 6 20
 925 2 3 5 13 14
 927 2 7 11 11 56 and
-1015 2 8 20 8 38 vs.macros/-val-eq
+931 2 -5 13 -5 57 vs.macros/-agg-defs-name?
+1013 2 7 11 11 56 and
+1015 2 -114 15 -114 37 vs.macros/-val-eq
+1032 2 8 20 8 38 vs.macros/-val-eq
 1322 2 8 16 9 62 or
 1411 2 8 39 8 60 vs.macros/-val-eq
 1718 2 8 16 9 62 or
@@ -31,10 +35,15 @@ vs-pos 1 relative
 3137 2 10 16 10 45
 3218 2 7 11 11 56 and
 3304 2 10 51 10 80 vs.macros/-agg-in-strs?
+3668 2 -119 31 -119 51 vs.macros/-val-eq
+3681 2 10 51 10 80 vs.macros/-agg-in-strs?
 3842 2 10 46 10 81
 3923 2 7 11 11 56 and
 4009 2 11 21 11 54 vs.macros/-agg-defs-name?
+4079 2 -117 38 -117 61 vs.macros/-val-eq
+4454 2 11 21 11 54 vs.macros/-agg-defs-name?
 4761 2 11 16 11 55
 4842 2 7 11 11 56 and
+4938 2 7 7 13 13
 4948 2 2 3 14 9
 4954 0 0 0 0 0

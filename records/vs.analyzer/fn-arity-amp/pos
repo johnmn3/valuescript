@@ -6,5 +6,9 @@ vs-pos 1 relative
 578 2 1 44 1 74
 591 2 1 54 1 71
 688 2 1 44 1 74
-700 2 -100 43 -100 73 vs.analyzer/fn-params-amp
+700 2 1 29 1 75 vs.analyzer/fn-params-amp
+715 2 -3 3 0 34
+801 2 1 29 1 75 vs.analyzer/fn-params-amp
+1044 2 -121 28 -121 55
+1051 2 1 29 1 75 vs.analyzer/fn-params-amp
 1195 0 0 0 0 0

@@ -1,0 +1,60 @@
+vs-record 1
+name vs.analyzer/rd-site-form-row
+source src/vs/analyzer.vs
+span sha256:e47fc19b00e9a7c577e0492e5b2cd002f65ea8435639cae714f6d13e4a3d9bfe 1950
+module fn fn.wasm sha256:74be45cf7265506fdaf25e6dabf76e11b66e54c3798db0a24fe63a2f3109fe02 3111 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/accumulator-3"
+leaf fn 2 "vs.analyzer/make-vector"
+leaf fn 3 "s__f6"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "fb__row"
+leaf fn 6 "m__row"
+leaf fn 7 "if"
+leaf fn 8 "let"
+leaf fn 9 "vs.analyzer/accumulator-1"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "file-range?"
+leaf fn 12 "vs.core"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/rd-idents"
+leaf fn 15 "__row-run"
+leaf fn 16 "nil?"
+leaf fn 17 "vs.analyzer/accumulator-4"
+leaf fn 18 "fn"
+leaf fn 19 "vs.analyzer/reader-accum-new"
+leaf fn 20 "vs.analyzer-scope/nsc-name"
+leaf fn 21 "vs.analyzer/rd-force-form"
+leaf fn 22 "vs.analyzer/rd-helper-text"
+leaf fn 23 "vs.reader/read-string-all"
+leaf fn 24 "form-count"
+leaf fn 25 "do"
+leaf fn 26 "vs.analyzer/reader-accum-push"
+leaf fn 27 "vs.macros/f6-cap-defn"
+leaf fn 28 "__row-pool"
+leaf fn 29 "values-equal"
+leaf fn 30 "site: "
+leaf fn 31 " takes the streamed row fold over "
+leaf fn 32 " (per-row, "
+leaf fn 33 " helper forms, bound as locals)"
+leaf fn 34 "str"
+leaf fn 35 "vs.analyzer/rd-trace-mode"
+leaf fn 36 "lookup-value"
+leaf fn 37 "deref"
+leaf fn 38 "VS_ROW_TRACE"
+leaf fn 39 "System/getenv"
+leaf fn 40 "1"
+leaf fn 41 "reset!"
+leaf fn 42 "VS_ROW_TRACE "
+leaf fn 43 "println"
+leaf fn 44 "vs.analyzer/rd-helper-let"
+inline vs.analyzer/f6-direct-core
+inline vs.analyzer/f6-direct-l2
+inline vs.analyzer/f6-direct-l3
+inline vs.analyzer/f6-direct-l4
+inline vs.analyzer/f6-direct-sym
+inline vs.analyzer/rd-helper-forms
+inline vs.analyzer/rd-helper-kept?
+inline vs.analyzer/rd-trace!
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/rd-reads-fn?
+source src/vs/analyzer.vs
+span sha256:9c80717095f51903b86279b9a2abbae989866ec804098f4ab3ec076516c72912 757
+module fn fn.wasm sha256:4f938022377b096784eb0d34e5d305b503588bae9e415b5b468fd0a3f3505d34 3215 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/rd-binds"
+leaf fn 4 "vs.analyzer/rd-reads?"
+inline vs.analyzer/rd-reads-arity?
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

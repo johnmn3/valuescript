@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/f6-row-sum?
+source src/vs/analyzer.vs
+span sha256:ac36d35f0b367bd60421412609fbbf63d7ace39537166c89af442d37ed24c85a 265
+module fn fn.wasm sha256:11f622a7129bfe4a083286236c392961aa2ee609711a8aef84611c42986fd221 1822 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "greater-than"
+leaf fn 3 "js-nth"
+leaf fn 4 "+"
+leaf fn 5 "vs.analyzer/f1-core-head?"
+leaf fn 6 "vs.analyzer/f6-row-nth?"
+inline vs.analyzer/f6-direct-is-sym?
+inline vs.analyzer/f6-row-call?
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

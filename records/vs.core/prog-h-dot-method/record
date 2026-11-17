@@ -11,4 +11,4 @@ leaf fn 4 "js/kr.runtime_deref"
 leaf fn 5 "vs.core/prog-h-proto-key"
 leaf fn 6 "vs.core/-c2-get3"
 layout value
-minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

@@ -1,0 +1,33 @@
+vs-record 1
+name vs.macros/f6-combiner-form
+source src/vs/macros.vs
+span sha256:da11ad48f7edb983b3e6bcf8f933446860db48b06436f887413c1b380ceaeb2b 711
+module fn fn.wasm sha256:0f4896e8a651373bb72ce7285ca81b5c305d9e68473853c92f45f024b27d91d6 4858 kind=1
+leaf fn 0 "vs.macros/f6-combiner-op"
+leaf fn 1 "add"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "mul"
+leaf fn 4 "fn"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/formCount"
+leaf fn 10 "vs.macros/-fnth"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.form-runtime/makeVector"
+leaf fn 13 "vs.macros/f6-seed-form"
+leaf fn 14 "vs.form-runtime/makeList"
+leaf fn 15 "a"
+leaf fn 16 "p"
+leaf fn 17 "conj"
+leaf fn 18 "reduce"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec0
+inline vs.macros/-vec2
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

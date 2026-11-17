@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pg_keep_flush
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:69bf27d34f24a9fa83f1c4f579467040b30bfe1a03beb297b6d567b42de3393c 152
-module kbody k1.body sha256:e681f90997474379db7dda7b99dc74adfefddb006023e289ec4160cebe5f188e 18 mode=k1
+module kbody k1.body sha256:ec75696d7743c986e128cf74b3ab55c4e9a25563240bb9b5da2a5b3cab26b86e 18 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:r.cf"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

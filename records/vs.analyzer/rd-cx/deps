@@ -1,0 +1,9 @@
+deref
+nil?
+str
+vs.analyzer-scope/nsc-name
+vs.analyzer/accumulator-6
+vs.analyzer/agg-defs
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.macros/defn-core

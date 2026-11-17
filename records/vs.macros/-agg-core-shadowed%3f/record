@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-agg-core-shadowed?
 source src/vs/macros.vs
-span sha256:489b6184606d309248a9595b4ac9c7dd9817f7ac405c34614710d950b72c67fb 408
-module fn fn.wasm sha256:1ea247362f32d15f76d68bdec6e5b00207fde49118bf09939b44cad2561b68d1 1700 kind=1
+span sha256:0ea4169672773f0083b9ce84b1eb17a1d1c23983b35490ec77943d42a49d2134 423
+module fn fn.wasm sha256:eedf17770a022a7afb3e4d044161b55f154e8fd7c2d3e484fbbe874d291b2dd1 1736 kind=1
 leaf fn 0 "min"
 leaf fn 1 "max"
 leaf fn 2 "+"
@@ -22,10 +22,13 @@ leaf fn 15 "map"
 leaf fn 16 "filter"
 leaf fn 17 "remove"
 leaf fn 18 "keep"
-leaf fn 19 "vs.form-runtime/formCount"
-leaf fn 20 "vs.macros/-fnth"
-leaf fn 21 "str"
-leaf fn 22 "vs.macros/-strict-eq"
+leaf fn 19 "long"
+leaf fn 20 "<"
+leaf fn 21 "="
+leaf fn 22 "vs.form-runtime/formCount"
+leaf fn 23 "vs.macros/-fnth"
+leaf fn 24 "str"
+leaf fn 25 "vs.macros/-strict-eq"
 inline vs.macros/-agg-defs-name?
 layout value
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272 cutoff=756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

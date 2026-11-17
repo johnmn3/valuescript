@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/f6-fwd-discharge!
 source src/vs/analyzer.vs
-span sha256:9ca725d3cd79c9ebde613945d82ce946ebe15bc15cd3872cab64bdddd3c86d76 1325
-module fn fn.wasm sha256:74e9d7b78d73df796b46c2e9ba26e8cbcca4899c652d4c1aaa56c7ef46a5cd31 7434 kind=1
+span sha256:c3ce37b95fed8154621a94a07bd1e3ac61d79c5c57250c25d2dc8fffded69b8a 4379
+module fn fn.wasm sha256:118015f9392b743047b0362374e77bcbd87f6b0c22df7be6e644e9c500b92424 17193 kind=1
+module clo-e2307ac8f8c4bfa2 clo-e2307ac8f8c4bfa2.wasm sha256:5f674523bcf3f89add50d66d0661151df701936d0570bdd6ae7f2af4ad8514e8 839 kind=1 cid=clo-e2307ac8f8c4bfa2 capc=1 argc=1
 leaf fn 0 "vs.analyzer/f6-fwd-unit"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -28,9 +29,29 @@ leaf fn 21 "0"
 leaf fn 22 "why"
 leaf fn 23 "F6-FWD"
 leaf fn 24 "println"
+leaf fn 25 "vs.analyzer/f6-fwd-unprove!"
+leaf fn 26 "vs.analyzer/f6-fwd-forms"
+leaf fn 27 "identity"
+leaf fn 28 "clo-e2307ac8f8c4bfa2"
+leaf fn 29 "split-lines"
+leaf fn 30 "/"
+leaf fn 31 "str"
+leaf fn 32 "vs.analyzer/f6-fwd-count-sym"
+leaf fn 33 "slurp"
+leaf fn 34 "clojure.core"
+leaf fn 35 "cljs.core"
+leaf fn 36 "cohost.core"
+leaf fn 37 "vs.analyzer/f6-fwd-chains"
+leaf fn 38 "vs.analyzer/accumulator-2"
+leaf fn 39 "vs.analyzer/make-vector"
+leaf clo-e2307ac8f8c4bfa2 0 "form-count"
+leaf clo-e2307ac8f8c4bfa2 1 "js-nth"
+leaf clo-e2307ac8f8c4bfa2 2 "values-equal"
 inline vs.analyzer/f1-acc-from
+inline vs.analyzer/f1-core-ns-name?
 inline vs.analyzer/f6-fwd-count
+inline vs.analyzer/f6-fwd-forms-get
+inline vs.analyzer/f6-fwd-head-name?
 inline vs.analyzer/f6-fwd-read
-inline vs.analyzer/f6-fwd-unprove!
 layout value
-minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

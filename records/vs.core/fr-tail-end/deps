@@ -1,0 +1,12 @@
+=
+vs.core/file-range-size
+vs.core/fr-open-stamped
+vs.core/fr-restamp!
+vs.core/fr-tail-of-text
+vs.core/fr-throw!
+vs.core/rt-nil
+vs.core/rt-num?
+vs.core/rt-struct-get
+vs.macros/defn-core
+wasi/close
+wasi/path-read

@@ -1,0 +1,26 @@
+vs-record 1
+name vs.macros/f6-xf-spell
+source src/vs/macros.vs
+span sha256:d6481779cd61e388af84fe526c4bc951501a0cf8b73f924a55104127a9c8b3d6 666
+module fn fn.wasm sha256:a22a53e1cf99ee9509fec83e974866d0235ff821172d682ad08707e7abeff797 1870 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "values-equal"
+leaf fn 2 "none"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "vs.macros/f6-xf-stage-spell"
+leaf fn 6 "refuse"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "comp"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.form-runtime/isList"
+leaf fn 12 "vs.form-runtime/makeList"
+inline vs.macros/-acc-into
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-acc1
+inline vs.macros/-make-list
+inline vs.macros/-sym
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

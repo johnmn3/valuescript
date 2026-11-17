@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/f6-pa-emitted
+source src/vs/analyzer.vs
+span sha256:84bfd71d79f9e755f83d4130f848f5fbac98c42428f6e81cff938066ac6e5151 30
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

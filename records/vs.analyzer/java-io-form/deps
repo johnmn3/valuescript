@@ -10,6 +10,7 @@ vs.analyzer/accumulator-4
 vs.analyzer/form-slice
 vs.analyzer/make-list
 vs.analyzer/make-vector
+vs.analyzer/rd-slurp-head
 vs.analyzer/reader-symbol
 vs.macros/defn-core
 vs.reader-host/sym

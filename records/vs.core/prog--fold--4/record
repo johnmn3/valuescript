@@ -1,20 +1,22 @@
 vs-record 1
 name vs.core/prog--fold--4
 source src/vs/core.vs
-span sha256:a2d4f7c9480d67b224d4d8796509c1a78540c1234c79c7cf5436487924969759 999
-module fn fn.wasm sha256:735eb1b6dbdb51267e789edca575ae0251774c1c0d4f37dfa6eab6a8df53e80c 559 kind=1
-module clo-0eb677d322509b1d clo-0eb677d322509b1d.wasm sha256:a222f948dad5302933798fe4cd93684acec03937a0c9cdcf68388efab9cbbf09 387 kind=1 cid=clo-0eb677d322509b1d capc=2 argc=1
+span sha256:065963000efefdbe4f5208f8c7b210f6600fca3887a000320d69d310593b3c01 1136
+module fn fn.wasm sha256:e40502d1578d05521beced36cfb65f1822d27b355a1a787b0ae8e483be56dc06 559 kind=1
+module clo-d7eb74d44fbf3129 clo-d7eb74d44fbf3129.wasm sha256:9515f002c00c2ae8536d68af4b3f9cf2dc4651bb1cb300ac4afdd41670632296 559 kind=1 cid=clo-d7eb74d44fbf3129 capc=2 argc=1
 module clo-1b912d9b89a23ab5 clo-1b912d9b89a23ab5.wasm sha256:280e89deacf0b9d312bca62e05a686a2ec1aa57829f74f31cbfec972010b280a 414 kind=1 cid=clo-1b912d9b89a23ab5 capc=4 argc=0
 leaf fn 0 "vs.core/rt-call0"
 leaf fn 1 "identity"
-leaf fn 2 "clo-0eb677d322509b1d"
+leaf fn 2 "clo-d7eb74d44fbf3129"
 leaf fn 3 "vs.core/prog-h-fold-slices-of"
 leaf fn 4 "clo-1b912d9b89a23ab5"
 leaf fn 5 "vs.core/prog-h-fold-slices"
-leaf clo-0eb677d322509b1d 0 "vs.core/rt-call0"
-leaf clo-0eb677d322509b1d 1 "vs.core/prog-h-fold-reduce"
+leaf clo-d7eb74d44fbf3129 0 "vs.core/file-slice-desc?"
+leaf clo-d7eb74d44fbf3129 1 "vs.core/rt-call0"
+leaf clo-d7eb74d44fbf3129 2 "vs.core/prog-h-file-slice-fold"
+leaf clo-d7eb74d44fbf3129 3 "vs.core/prog-h-fold-reduce"
 leaf clo-1b912d9b89a23ab5 0 "vs.core/rt-call0"
 leaf clo-1b912d9b89a23ab5 1 "vs.core/prog--reduce--3"
 leaf clo-1b912d9b89a23ab5 2 "vs.core/rt-call2"
-layout none
-minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-geo-feed?
+source src/vs/jit_wasm.vs
+span sha256:53c880331605d2633a2362185f5396af4f1d58d9d1c61bd24f844f6529aa7c83 824
+module fn fn.wasm sha256:62958635dc60024df9284016edfaa4bc1fb96923f5d328f9f782f4a3c0f4e36e 3071 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-rng-geo-form?"
+leaf fn 4 "vs.jit-wasm/uni-callee-name"
+leaf fn 5 "vs.jit-wasm/w5-rung-opname"
+leaf fn 6 "args"
+leaf fn 7 "vs.jit-wasm/ir-count"
+leaf fn 8 "vs.jit-wasm/w5-rng-env"
+leaf fn 9 "nth"
+leaf fn 10 "greater-or-equal"
+leaf fn 11 "less-or-equal"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-lzitems
 source src/vs/core.vs
-span sha256:bf6af7c89ee99bd4a113c07f16b2f5d5c88c117884c8cfaac402513bcd54dd3a 904
-module fn fn.wasm sha256:44c2cda1aac66063b220783c9f0e412300769a6e2a13666e9041b252989bd4b7 1549 kind=1
+span sha256:b37d31748ed94d6fe5e1db4ee3666287fb33de9b17a257a85e260928df37b56b 1095
+module fn fn.wasm sha256:7e99495b7807c4a6f4a771da2a54d557cac9258ccace29fe19e26af6330e7f4f 1861 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-seqkind"
 leaf fn 2 "vs.core/rt-text?"
@@ -11,15 +11,19 @@ leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "vs.core/rt-items"
 leaf fn 6 "vs.core/prog-h-ea?"
 leaf fn 7 "vs.core/prog-h-ea-snapshot"
-leaf fn 8 "vs.core/line-range?"
-leaf fn 9 " vs-line-range-lines"
-leaf fn 10 "vs.core/prog-h-struct-call"
-leaf fn 11 "vs.core/line-view?"
-leaf fn 12 "java.lang.IllegalArgumentException"
-leaf fn 13 "Don't know how to create ISeq from: "
-leaf fn 14 "vs.core/prog-h-class-name"
-leaf fn 15 "vs.core/rt-scat"
-leaf fn 16 "vs.core/prog-h-throwable"
-leaf fn 17 "throw-error"
+leaf fn 8 "vs.core/deferred-text?"
+leaf fn 9 "vs.core/materialise-text!"
+leaf fn 10 "vs.core/file-range?"
+leaf fn 11 " vs-file-range-lines"
+leaf fn 12 "vs.core/prog-h-struct-call"
+leaf fn 13 "vs.core/line-range?"
+leaf fn 14 " vs-line-range-lines"
+leaf fn 15 "vs.core/line-view?"
+leaf fn 16 "java.lang.IllegalArgumentException"
+leaf fn 17 "Don't know how to create ISeq from: "
+leaf fn 18 "vs.core/prog-h-class-name"
+leaf fn 19 "vs.core/rt-scat"
+leaf fn 20 "vs.core/prog-h-throwable"
+leaf fn 21 "throw-error"
 layout value
-minter 61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

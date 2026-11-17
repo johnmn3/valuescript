@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/deferred-text-range
+source src/vs/core.vs
+span sha256:1f373f5d3116b13329dacc2470cf0ec747326405654ef420988111402c35e0ed 128
+module fn fn.wasm sha256:6e803cacdaea1ef7108b25845d8a534d28a7898938370e0bae4f1aac18e41bba 672 kind=1
+leaf fn 0 "vs.core/rt-struct-get"
+leaf fn 1 "vs.core/prog--nth--2"
+leaf fn 2 "vs.core/file-range-shape"
+leaf fn 3 " vs-file-range-word"
+leaf fn 4 "vs.core/rt-var-find"
+leaf fn 5 " vs-file-range-lay"
+leaf fn 6 "vs.core/rt-struct-alloc-t"
+leaf fn 7 "vs.core/rt-struct-set-mut"
+inline vs.core/file-range
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

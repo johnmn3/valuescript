@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/f6-direct-orig
+source src/vs/analyzer.vs
+span sha256:3afecb0193784be85a5ac0623306f38eedf77367c0464f5d05d5139adf945056 309
+module fn fn.wasm sha256:a43e7d0df767f52581eba3b1608bad90189bd1b881c82d1c78ae595fbae4af8e 751 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/accumulator-3"
+leaf fn 2 "vs.analyzer/make-list"
+leaf fn 3 "vs.analyzer/accumulator-4"
+inline vs.analyzer/f6-direct-l3
+inline vs.analyzer/f6-direct-l4
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

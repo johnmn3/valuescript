@@ -1,20 +1,16 @@
 == fn
 vs-pos 1 relative
-353 2 -1 7 -1 64 vs.macros/-make-list
 357 2 2 11 2 34 vs.macros/-sym
-373 2 -3 13 -3 36 vs.macros/-sym
-375 2 -8 15 -4 24
+373 2 2 3 2 95 vs.macros/-list3
+375 2 2 67 2 78 vs.macros/-sym
 391 2 2 60 2 87 vs.macros/-acc2
 393 2 2 79 2 86 vs.macros/-vec0
 794 2 2 60 2 87 vs.macros/-acc2
 821 2 2 49 2 93 vs.macros/-acc-into
-834 2 -9 3 -1 66
-839 2 2 49 2 93 vs.macros/-acc-into
-903 2 -26 57 -26 64
-970 2 2 49 2 93 vs.macros/-acc-into
+993 2 -21 7 -15 53 vs.macros/-make-list
+1003 2 2 49 2 93 vs.macros/-acc-into
 1005 2 2 37 2 94 vs.macros/-make-list
-1399 2 -3 5 -1 65 vs.macros/-list3
-1401 2 2 3 2 95 vs.macros/-list3
-1555 2 -9 15 -9 51
-1557 2 2 3 2 95 vs.macros/-list3
+1007 2 -31 17 -31 53 vs.macros/-list3
+1392 2 2 37 2 94 vs.macros/-make-list
+1399 2 2 3 2 95 vs.macros/-list3
 1829 0 0 0 0 0

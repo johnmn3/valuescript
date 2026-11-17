@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/f6-find-hinted-reduce
+source src/vs/analyzer.vs
+span sha256:28c6f80abf9b442f10351bbe4c3e751259523bcafdfd5a8ed63e1a2e0204ec71 834
+module fn fn.wasm sha256:efb35c0ec7727ff2a44c46a469ab20969b9ccaccabb00a4fd1383c1b31d0ccc3 3205 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "quote"
+leaf fn 3 "values-equal"
+leaf fn 4 "comment"
+leaf fn 5 "reduce"
+leaf fn 6 "clojure.core"
+leaf fn 7 "cljs.core"
+leaf fn 8 "cohost.core"
+leaf fn 9 "vs.macros/f6-hint"
+leaf fn 10 "vs.analyzer/f6-find-hinted-reduce"
+inline vs.analyzer/f6-hinted-head?
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

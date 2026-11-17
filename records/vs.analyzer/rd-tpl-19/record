@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/rd-tpl-19
+source src/vs/analyzer.vs
+span sha256:2a70b7b05ba0ce44a84b24af286d3ee7a9305a9b9b773f401c05c06c38ccb7d1 615
+module value value.wasm sha256:95343f5030ad80ef843ebf28e1cb4ae7619a8f5e559c01d9e099a1ea19c026be 917 kind=2
+leaf value 0 "(+ ds 8) (mmap/i32 (+ ss 8))) nil) (mmap/i32! (+ ds 12) c) (mmap/i64! (+ ds 24) (+ (mmap/i64 (+ ds 24)) (mmap/i64 (+ ss 24)))) (recur (inc j))) -1)))) 0)))) (defn __row-map [w m0] (let [r (if (= (count m0) 0) (vs.core/rt-row-map w) nil)] (if (map? r) r (let [tb (+ w 128) ents (+ w (mmap/i64 (+ w 40))) names (+ w (mmap/i64 (+ w 48))) n (mmap/i64 (+ w 16))] (loop [j 0 m (transient m0)] (if (< j n) (let [s (+ tb (* 32 (mmap/i32 (+ ents (* 4 j)))))] (recur (inc j) (assoc! m (mmap/bytes (+ names (mmap/i32 (+ s 20))) (mmap/i32 (+ s 16))) [(mmap/i32 (+ s 4)) (mmap/i64 (+ s 24)) (mmap/i32 (+ s 8)) "
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

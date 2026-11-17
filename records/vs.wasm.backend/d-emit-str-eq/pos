@@ -1,13 +1,10 @@
 == fn
 vs-pos 1 relative
-327 2 -34 13 -34 132
-409 2 4 26 4 56
-423 2 -43 11 -40 103
-459 2 -33 9 -33 45 vs.wasm.backend/d-emit-str-operand
-552 2 -114 99 -114 119
-561 2 -33 9 -33 45 vs.wasm.backend/d-emit-str-operand
-714 2 5 33 5 53
-750 2 -52 22 -52 45 vs.wasm.backend/d-emit-str-operand
-1005 2 -39 9 -39 60 and
-1012 2 -54 14 -54 24
+327 2 4 26 4 56
+423 2 4 80 4 100
+459 2 4 57 4 105 vs.wasm.backend/d-emit-str-operand
+714 2 -15 19 -15 30
+750 2 5 10 5 58 vs.wasm.backend/d-emit-str-operand
+1005 2 4 12 5 59
+1012 2 4 3 5 65
 1024 0 0 0 0 0

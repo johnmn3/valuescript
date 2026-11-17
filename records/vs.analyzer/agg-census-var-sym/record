@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/agg-census-var-sym
+source src/vs/analyzer.vs
+span sha256:296f7a80dccd9fa135089642e5f3d5ab87e8666a8635c95644df63aad986dc87 291
+module fn fn.wasm sha256:52b853a91021584512105b91b2a3eee120492bb70d6827375ce709773808b8bc 1361 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "var"
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

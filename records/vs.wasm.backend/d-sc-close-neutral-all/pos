@@ -11,12 +11,12 @@ vs-pos 1 relative
 480 2 7 24 7 137
 482 2 7 42 7 136
 487 2 7 79 7 102
-496 2 7 67 7 135 vs.wasm.backend/call-fi
+496 2 0 3 0 66 vs.wasm.backend/call-fi
 498 2 7 103 7 134
 502 2 7 125 7 132
 535 2 7 119 7 133 vs.wasm.backend/lsym
 609 2 7 103 7 134
-616 2 7 67 7 135 vs.wasm.backend/call-fi
+616 2 0 3 0 66 vs.wasm.backend/call-fi
 638 2 7 42 7 136
 645 2 7 24 7 137
 652 2 6 7 8 13
