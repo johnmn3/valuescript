@@ -16588,12 +16588,16 @@
          (print_dec stg (program/uzp1 (program/fc acc)))
          (wasi_snapshot_preview1/proc_exit 0)))
      ;; ── THE MACROS POSTURE: A BLOCK OF FN DEFINITIONS (the macro lane, 2026-11-17; $ses_unit's load decision) ──
-     ;; Is analyzed root $nd a top-level `do` (IRDo 'NDO ', forms @+24) whose every form is a FN DEFINITION — an IRDef
-     ;; ('NDEF') whose init (@+28) is an IRFn ('NFN '), or such a block itself — one at least? Clojure unrolls a top-level
-     ;; `do`: its forms are top-level forms, each loaded before the next form compiles. A `defmacro` analyzes to the def of
-     ;; its fn (analyzer.vs mx-defmacro!), which the IR does not tell from a `defn`'s; a fn def's load publishes its fn
-     ;; and runs nothing, so the block is loaded whole. A `declare` (defs with no init), a value def and a block holding
-     ;; any other form answer 0: the reader form's rule (vs.analyzer/ses-load-now?) stays theirs.
+     ;; Is analyzed root $nd a top-level `do` (IRDo 'NDO ', forms @+24) that only DEFINES FNS? Clojure unrolls a top-level
+     ;; `do`: its forms are top-level forms, each loaded before the next form compiles. Two shapes answer 1:
+     ;;   THE DEFMACRO'S OWN — analyzer.vs vs-analyze-defmacro analyzes `(do (def name (fn …)) name (var name))`: three
+     ;;   forms, the first an IRDef ('NDEF') whose init (@+28) is an IRFn ('NFN '), the second the read of the name (an
+     ;;   IRSymRef 'NSYM'; the var follows). The IR does not tell a macro's def from a defn's otherwise;
+     ;;   A BLOCK — every form such a def, a defmacro's own shape, or a block.
+     ;; A fn def's load publishes its fn and runs nothing, so the block is loaded whole. A `declare` (defs with no init), a
+     ;; value def and a block holding any other form answer 0: the reader form's rule (vs.analyzer/ses-load-now?) stays
+     ;; theirs. MEASURED (dev image cd94907d, this defn's first text — every form an IRDef, which no defmacro is):
+     ;; specs/macro/probes/mwm1.vs's `(defcore)` was not loaded (no K / L rows after its V row).
      (wasm/defn- ses_fnblock_p [nd]
        (wasm/let [forms 0 n 0 k 0 c 0 init 0]
          (wasm/when (wasm/<=u nd 65535) (wasm/return 0))
@@ -16601,6 +16605,18 @@
          (wasm/set! forms (wasm/i32-load nd :offset 24))
          (wasm/set! n (program/uzp1 (program/ircount forms)))
          (wasm/when (wasm/<= n 0) (wasm/return 0))
+         ;; the defmacro's own shape
+         (wasm/when (wasm/= n 3)
+           (wasm/set! c (program/irnth forms 0))
+           (wasm/when (wasm/>u c 65535)
+             (wasm/when (wasm/= (wasm/i32-load c) 1313097030)   ;; 'NDEF' — IRDef
+               (wasm/set! init (wasm/i32-load c :offset 28))
+               (wasm/when (wasm/>u init 65535)
+                 (wasm/when (wasm/= (wasm/i32-load init) 1313230368)   ;; 'NFN ' — IRFn
+                   (wasm/set! c (program/irnth forms 1))
+                   (wasm/when (wasm/>u c 65535)
+                     (wasm/when (wasm/= (wasm/i32-load c) 1314085197) (wasm/return 1))))))))   ;; 'NSYM' — IRSymRef
+         ;; a block
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>= k n))

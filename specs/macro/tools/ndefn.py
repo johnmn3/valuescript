@@ -29,7 +29,7 @@ def texts(VS, K, port, *want):
                 # between two defns is comments, which the reader drops); the port's last: through the module's close
                 oa = old.index(first(i)); j = i + 1
                 while j < len(sp) and first(j) not in old: j += 1
-                ob = old.index(first(j), oa) if j < len(sp) else old.index(b'\n     )\n', oa)
+                ob = old.index(first(j), oa) if j < len(sp) else old.index(b'\n     )', oa)
                 open('%s/t-%d-old.vs' % (K, i), 'wb').write(b'[' + old[oa:ob] + b'\n]')
         jobs.append('%d %s %s' % (i, dn, mode))
         print('defn', dn, 'index', i, 'of', len(sp), mode, '· new text', len(t), 'B')
