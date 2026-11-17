@@ -53,5 +53,5 @@ ValueScript develops against two sibling repositories, consumed as git deps at p
 
 | | |
 |---|---|
-| [SeniorCareMarket/eve](https://github.com/SeniorCareMarket/eve) | Eve — the slab, STM and host substrate VS builds on. Pin: `4a921298168080c2af9f57fcfcdee2db570dec4c` |
+| [SeniorCareMarket/eve](https://github.com/SeniorCareMarket/eve) | Eve — the slab, STM and host substrate VS builds on. Pin: `e6cddc906da3620b912287f30046ffb67058ac4e` (tag `v0.9.3.2`) |
 | [johnmn3/cohost.cljc](https://github.com/johnmn3/cohost.cljc) | cohost — the multi-runtime host layer (stock Clojure on clj* hosts). Pin: `3300201819b8ee1d5b2e77ea2e41d30880dcffcf` |
