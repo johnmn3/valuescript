@@ -91097,8 +91097,14 @@
      ;; its body in the module's index space) and import nothing new: every kernel row they call was already bound for
      ;; the L11 C12 rows.
      ;; $sst_p: is x a struct block — CID word 0 and the T_SSTRUCT tag ($k7tb0's 26: the type-byte core.vs reads)
+     ;; ON THIS LINE A TUPLE IS NO STRUCT INSTANCE (CP5, 2026-11-17): the 1brc line's U2.2 tuples are struct blocks of the
+     ;; same genus (tag 26) whose +257 flags mark them ($tupp), and they are SEQUENTIAL values — seqkind 4, `=`, hash and a
+     ;; key as the vector of their fields. The vs-cohost line has no tuples, so its $sst_p was the genus test alone, and
+     ;; $kcanon_elt asks it before its seqkind row: a tuple inside a key went to $sst_canon. MEASURED with the genus test
+     ;; (CP5 runs 4-5, probe A): the builder's link stage traps in the kernel (memory fault 0x64656b63).
      (wasm/defn- sst_p [x]
-       (wasm/= (k7tb0 x) 26))
+       (wasm/when (wasm/not= (k7tb0 x) 26) (wasm/return 0))
+       (wasm/zero? (tupp x)))
      ;; THE STRUCT `=` — a and b two struct blocks. One shape: the kernel's registry gives a signature
      ;; ("<qname>|<field>:<code>|…") one record, so one shape id is one type and one layout, and two types of one field
      ;; list are two shapes. Then field by field in declaration order: an int32 or a boolean by its value, a float64
