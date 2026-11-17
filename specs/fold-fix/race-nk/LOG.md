@@ -507,3 +507,19 @@ NK1, every hash = cfast's):
 | 4 | — | not measured (next: content-addressed repeats) | — |
 The other lane's pair 16 (1brc 4953ad42a) is this lane's R4 pair verbatim (builder e818d4d4, core 49fd72fe); its
 heron numbers (m5 1w 154 ms wall, fold 115) are that venue's, not different code.
+
+## 2026-11-16 7:42 PM ET — v500k anatomy WITH the snapshot: of a 58 ms run, 22 is the fold
+`VS_MESH_STATS=1 bin/vs mesh vanilla_stream.vs --workers N -- v500k.txt 250000 phases`, 6 runs each, NK1, load1 ≤0.35
+(R4 pair + 12a7f4e6d). Typical 1w run (wall 58 ms by the shell's clock):
+| span | ms | where |
+|---|---|---|
+| shell → embedder start | ~12 | `bin/vs` → `vs-wasm-leg` → THE MESH RUN CACHE check → exec vs-embed (a run that throws at form 13 still walls 19–20 ms with the embedder exiting at ~9) |
+| embedder start → thread_init | 1.8–2.5 | module map 0.9–1.3 + instantiate + snapshot map 0.06 (boot gone: it was ~24) |
+| slurp + split | 2–3 | |
+| fold | 21–23 (4w 19–22) | |
+| format | 12–15 | the same 12 at m5: a per-station-set cost, not per-row |
+| main, un-phased | ~8 | inside main_end, outside the four named phases |
+So the non-fold residue at v500k is ~34 ms (CLI ~12, un-phased ~8, format ~12, host ~2), against cfast's 11.2 ms
+whole run. The other lane's "~29 ms of module load, boot and mesh setup" is a pre-snapshot figure (their pair 16 has
+no 12a7f4e6d); with it, load+instantiate+boot is ~2 ms and the residue has moved to the CLI wrapper, format and the
+un-phased part of main.
