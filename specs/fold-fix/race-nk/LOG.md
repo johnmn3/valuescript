@@ -1202,3 +1202,13 @@ records + source → builder 2930da42a9a4776f → core verb PASSES and the land 
 the fault is R9's ANALYZER records (U4b's rd-* / f1 / f6 forms and/or U3 (b)'s ses-* forms). Not the cause, measured:
 section counts (data 8,823 → 8,848, globals 9,513 → 9,538; no power-of-two crossed); rd-tpl-vsf 15,453 → 16,137 B (no
 16 KiB crossing). Run u3b (r9/r9-rbisect-u3b.sh): R9c with only U3 (b) undone (source + 4 record dirs).
+
+## 2026-11-17 12:51 PM ET — U3 (b) CLEARED: U4b's analyzer side convicted; form-level bisect
+Run u3b (12:42–12:49): R9c with U3 (b) undone (source + the 4 record dirs) → builder 01d7a0fc26a367bf → core verb FAULTS.
+U3 (b) cleared; the fault rides U4b's analyzer forms. Read and ruled out (static): boot.vs lk_canon_build's baked-leaf
+index takes only leaves ≤ 4,096 B (lk_leafp), so rd-tpl-vsf's growth is not read there. Tools for the narrowing:
+r9/tools/splice_forms.py (R9c's analyzer with named defs put back to R8's form text, or deleted) and
+r9/r9-rbisect-forms.sh (with each def's record dir from R8's tree; link + land; clone restored on any exit). Groups of
+U4b's 41 analyzer forms: G2 the helper text (rd-tpl-vsf/19/20, rd-helper-forms, rd-row-prelude, rd-names-free?) ·
+G1 the cursor sites (rd-fc-*, rd-step-rt) · G3 the ROW plan / F1 (f1-qverdict, f6-row-*, rd-merge*, rd-row-*,
+rd-site-*). G2 running.
