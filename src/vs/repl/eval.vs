@@ -856,7 +856,13 @@
         [kn vs] (loop [i 0 kn {} vs []]
                   (if (< i (count es))
                     (let [e (nth es i) k (nth e 0) v (nth e 1)
-                          nm (if (var-mark? k) (var-mark-name k) (str k))
+                          ;; a key may be the PROGRAM's Var (ONE REGISTRY: `(var x)` of a mirrored session def is
+                          ;; the program's own), which prints #'ns/name — MEASURED: cohost.rewrite's (binding
+                          ;; [*inline?* false] …), loaded at run time, refused "Unable to resolve var:
+                          ;; #'cohost.rewrite/*inline?*" at every stock form
+                          nm (cond (var-mark? k) (var-mark-name k)
+                                   (vs.core/rt-var? k) (let [t (str k)] (if (= "#'" (subs t 0 2)) (subs t 2) t))
+                                   :else (str k))
                           base (nth (split-name nm) 1)]
                       (if (contains? knobs base)
                         (recur (inc i) (assoc kn (get knobs base) (knob-value base v)) vs)
@@ -865,9 +871,14 @@
                             (recur (inc i) kn (conj vs [(nth r 1) v]))
                             (throw (ex-info (str "Unable to resolve var: " nm " in this context") {:vs.repl/unresolved nm}))))))
                     [kn vs]))
-        saved (mapv (fn [qv] (let [qn (nth qv 0) old [qn (get @globals qn) (get @fn-cells qn)]]
+        ;; a mirrored def is READ from the var registry first (c-sym's :g arm), so the binding and its pop write
+        ;; the row too; the row's own old value is what the pop restores there
+        saved (mapv (fn [qv] (let [qn (nth qv 0)
+                                   row (if @mirror-defs? (vs.core/rt-var-find qn) nil)
+                                   old [qn (get @globals qn) (get @fn-cells qn) row]]
                                (swap! globals assoc qn (nth qv 1))
                                (swap! fn-cells dissoc qn)
+                               (when @mirror-defs? (vs.core/rt-var-set! qn (nth qv 1)))
                                old))
                     vs)]
     (swap! bind-frames conj {:knobs kn :vars saved})
@@ -884,6 +895,7 @@
             (let [o (nth vs i) qn (nth o 0) cell (nth o 2)]
               (swap! globals assoc qn (nth o 1))
               (if cell (swap! fn-cells assoc qn cell) (swap! fn-cells dissoc qn))
+              (when @mirror-defs? (vs.core/rt-var-set! qn (let [row (nth o 3 nil)] (if (or (nil? row) (vs.core/rt-nil? row)) (nth o 1) row))))
               (recur (dec i)))))
         (reset! bind-frames (subvec fs 0 (dec n))))))
   nil)
