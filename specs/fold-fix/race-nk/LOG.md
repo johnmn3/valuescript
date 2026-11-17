@@ -866,3 +866,18 @@ stale 0, doubled 0), link 4:18, land 2:57. Kernel 533eb891 and runtime 7173432c 
 published at r7/pair and installed in this branch. Its correctness tests (flatsem twins vs the R6 baselines, the
 analyzer's own trace on vanilla) run now; its repeat / cold tables (r7/r7-bars.sh) run on a quiet box, after the wave-1
 lanes — four cores are shared by three lanes and this session, and a table taken under that load is not a measurement.
+
+## 2026-11-17 12:41 AM ET — CORRECTION: R7's flat path never ran in the product; R7.1 (one analyzer condition) building
+Direction of the error: R7 was reported as landing the flat map; in the product it built none. Provenance: valuescript
+1brc-race-nice-keller 7dcf7bccb (R7 pair 0a1d9cd1 / 1d88cf32 installed), `bin/vs` through the C host.
+- Phases on store hits stayed R6's (vanilla v500k 4w: fold 7–8, format 8 ms; the gate probe's flat path: fold 2–3).
+- A runtime diagnostic (r7/vsfdiag.vs: two cursor-readable mapvs over stats; the flat cursor makes fresh keys, a HAMT
+  hands back its own): identical? true — a HAMT.
+- A traced compile (the leg's stdout filter widened to VS_ROW_TRACE for one run, reverted, never committed): "site:
+  stats takes the streamed row fold over lines (20 helper forms)" — rd-site-form-CHUNK's message — and no "VSF:" line.
+CAUSE: vanilla's fold site takes the chunk plan; rd-fc-record! armed only the per-row plan ((= (form-count plan) 7)),
+so the helpers got __row-flat's nil twin and stats was never recorded flat. Both site forms bind the helpers and answer
+__row-run's map. FIX (R7.1): on = (not (rd-earlier-reads? nm)) for every planned site. CONSEQUENCE: R7's "flatsem 6 of
+6 byte-equal" was vacuous (no flat map existed to differ); the R7 gate missed it because it built the site by hand,
+not through the analyzer's plan choice. U1 told (its done bar depends on it). R7.1 = mint analyzer, link, land
+(r7/r71-build.sh), then vsfdiag (expect identical? false), flatsem vs the R6 baselines, the phases.

@@ -21,8 +21,11 @@
     false))
 ;; a ROW site's def: recorded flat (and its helpers given the flat builder) when no earlier form may read its name
 (defn rd-fc-record! [form plan nsn]
+  ;; R7.1: every planned ROW site — the per-row plan (rd-site-form-row) and the chunk plan (rd-site-form-chunk, the one
+  ;; vanilla's fold takes) both bind the helpers and answer __row-run's map (R7 armed the per-row plan only: MEASURED,
+  ;; the product never built a flat map — race-nk LOG "CORRECTION: R7's flat path never ran")
   (let [nm (reader-symbol-name (form-nth form 1))
-        on (if (= (form-count plan) 7) (not (rd-earlier-reads? nm)) false)]
+        on (not (rd-earlier-reads? nm))]
     (reset! rd-fc-on on)
     (if on
       (do (rd-record! nm "flat" nsn)
