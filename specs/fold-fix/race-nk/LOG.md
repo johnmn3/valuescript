@@ -1105,3 +1105,19 @@ flat/u4b/rec-v500k.chunk: count 407, = its persistent copy, every get equal, ans
 rows read as vectors (type table fingerprint 0, no field entries — U4b's own statement).
 Its open risk, named by the lane: recognition reads the deftype expansion's ->T / T--vs-new from agg-defs and the
 census, which only the landed analyzer runs — u4b-after.sh step 1 (a traced compile, ~6 s) shows it first.
+
+## 2026-11-17 10:49 AM ET — eve pushed to release/eve-0.9.3.2; valuescript already in 1brc (operator's instruction)
+Operator (this session): "Get your changes pushed to the release branch of eve on the atom.broker repo - 0.9.3.2. And get your
+changes merged into the 1brc branch."
+- EVE: release/eve-0.9.3.2 had moved 10 commits past this lane's base (to bbc78f5ff5, incl. W1b 84bfc7c817 flat handles
+  for the clj family). Merged claude/nice-keller-r7n2fz onto it (bdfc8f2dc5): one conflict, chunk.cljc's map-handle
+  factory and FlatSet (W1b: proxy → deftype; ours: -chunk-bytes reads bs, the host bytes, not b, the flat-io chunk) —
+  resolved as W1b's deftypes with our read. Verified on the merged tree before pushing: JVM conformance 11/264 and
+  chunk + contract + sister + proto-types 28/380, bb conformance 11/264 and sister 6/45, Node conformance 11/264 and
+  sister 4/30 — all 0 F, 0 E. Pushed as fast-forwards: bbc78f5ff5..bdfc8f2dc5..f6e4d4b964 (the collation note);
+  claude/nice-keller-r7n2fz = the release tip.
+- VALUESCRIPT: nothing to push — the other lane merged this branch into 1brc at 10:19 AM ET (330415106, read back in
+  059032f0e); 1brc-race-nice-keller (ad30b5702) is an ancestor of 1brc, and src/ scripts/ toolchain/ term/ bin/
+  wasm-threads/ are byte-identical between the two tips (the installed R8 pair included). Note: 1brc therefore carries
+  R9's unlanded sources ($hc_kind, eve.vs slot_store, U4b's analyzer + core) ahead of the installed R8 pair, as this
+  branch does; R9's landing makes them the pair.
