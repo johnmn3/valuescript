@@ -52,6 +52,7 @@ static int nworkers = 3, no_alloc = 0;
 static int prog_argc;
 static const char **prog_argv;
 static long long tcb_base, tcb_size, mem_initial, mem_maximum;
+static long long snap_header = 65536, snap_region = 0;   /* THE BOOT SNAPSHOT: the sidecar's allocator geometry (0: unknown) */
 static char setters[16][96];
 static int nsetters;
 static pthread_barrier_t ready, go;
@@ -156,6 +157,8 @@ static void load_sidecar(const char *path) {
   int f1, f2, f3, f4;
   tcb_base = json_int(j, "tcb_base", &f1);
   tcb_size = json_int(j, "tcb_size", &f2);
+  { int g1 = 0, g2 = 0; long long hs = json_int(j, "header_size", &g1), rs = json_int(j, "region_size", &g2);
+    if (g1 && g2 && hs > 0 && rs > 0) { snap_header = hs; snap_region = rs; } }
   mem_initial = json_int(j, "mem_initial", &f3);
   mem_maximum = json_int(j, "mem_maximum", &f4);
   if (!(f1 && f2 && f3 && f4)) { fprintf(stderr, "vs-mesh: crash: sidecar %s lacks a TCB key\n", side); _exit(1); }
@@ -181,6 +184,7 @@ static int mkdirs(const char *d) {
   for (char *p = t + 1; *p; p++) if (*p == '/') { *p = 0; mkdir(t, 0755); *p = '/'; }
   return mkdir(t, 0755) == 0 || errno == EEXIST;
 }
+static char module_sha[65], cache_dir[4096];   /* the module's content key and the store's directory (THE BOOT SNAPSHOT's too) */
 static void load_module(const char *path) {
   const char *off = getenv("VS_MESH_NO_CWASM");
   char dir[4096], memo[4400], cw[4400], sha[65] = {0};
@@ -200,6 +204,7 @@ static void load_module(const char *path) {
     if (m) { if (fscanf(m, "%64s", sha) != 1) sha[0] = 0; fclose(m); }
     if (sha[0]) {
       snprintf(cw, sizeof cw, "%s/%s-%s.cwasm", dir, sha, fp);
+      memcpy(module_sha, sha, 65); snprintf(cache_dir, sizeof cache_dir, "%s", dir);
       if (stat(cw, &st) == 0 && !(err = wasmtime_module_deserialize_file(engine, cw, &module)) && module) return;
       if (err) { wasmtime_error_delete(err); err = NULL; }
     }
@@ -210,6 +215,7 @@ static void load_module(const char *path) {
   if (!off) {
     sha256_hex(b, n, sha);
     snprintf(cw, sizeof cw, "%s/%s-%s.cwasm", dir, sha, fp);
+    memcpy(module_sha, sha, 65); snprintf(cache_dir, sizeof cache_dir, "%s", dir);
     if (stat(cw, &st) == 0 && !(err = wasmtime_module_deserialize_file(engine, cw, &module)) && module) goto memo_out;
     if (err) { wasmtime_error_delete(err); err = NULL; }
   }
@@ -411,12 +417,16 @@ static void *worker(void *arg) {
   return NULL;
 }
 static long long t_inst, t_init, t_main_end;
-/* ── THE BOOT-SNAPSHOT PROBE (race-nk Step 2, a measuring aid; off unless VS_MESH_SNAP=<file>) ──────────────────────────
- * A module snapgen.py split exports vs_boot / vs_run / vs_restore. With VS_MESH_SNAP=<file> and those exports: when the
- * file exists, main maps it MAP_PRIVATE | MAP_FIXED over the shared memory (every instance is built: the active data
- * segments are written), runs vs_thread_init (monotone REGION_CTR bump, the worker count), vs_restore (every mutable
- * global back), then vs_run; when it does not, main runs vs_boot, writes the memory's non-zero 4 KiB pages to the file
- * (sparse, temp + rename), then vs_run. Any module without the exports runs _start as before. */
+/* ── THE BOOT SNAPSHOT (race-nk, 2026-11-17; wasm-threads/transform.py boot_split) ───────────────────────────────────
+ * A module the transform split exports vs_boot / vs_run / vs_restore (its sidecar's "snap"). The snapshot is the memory
+ * after vs_boot — the leaf relocations and the core forms, every mutable global stored in the TCB's snapshot area — keyed
+ * by the module's sha256 beside the compiled module (<dir>/<sha256>-snap1.snap, mode 0600, sparse). A hit: every instance
+ * built (READY: the active data segments written), the file mapped MAP_PRIVATE | MAP_FIXED over the shared memory,
+ * vs_thread_init (REGION_CTR's bump is monotone; it rewrites the worker count), GO, vs_restore, vs_run. A miss: vs_boot,
+ * the memory's non-zero pages up to the allocator's high-water (header + REGION_CTR regions, the sidecar's geometry)
+ * written (temp + rename), vs_run. VS_MESH_SNAP=0 runs _start as before; VS_MESH_SNAP=<file> names the file. MEASURED
+ * (probe): hello 25-45 -> 5-7 ms; the boot reads no argument and no environment; the image carries its run's page-CID
+ * salt (boot.vs, 32 bytes of random_get), so restored runs share it — a per-cache-entry salt, not per-process. */
 static double t_snap_ms = -1;
 static int snap_map(const char *path) {
   int fd = open(path, O_RDONLY);
@@ -433,9 +443,14 @@ static void snap_write(const char *path) {
   uint8_t *base = wasmtime_sharedmemory_data(shm);
   size_t n = wasmtime_sharedmemory_data_size(shm), last = 0;
   if (db_on && n > DOORBELL) n = DOORBELL;   /* the doorbell page is the host's, never the image's */
-  char tmp[4200];
+  /* the allocator's high-water: its header and REGION_CTR (header cell 0) regions above it, or the TCB's end */
+  uint32_t ctr = __atomic_load_n((uint32_t *)base, __ATOMIC_ACQUIRE);
+  size_t hw = (size_t)snap_header + (size_t)ctr * (size_t)snap_region, tend = (size_t)(tcb_base + tcb_size);
+  if (hw < tend) hw = tend;
+  if (snap_region > 0 && hw < n) n = (hw + 4095) & ~(size_t)4095;
+  char tmp[4500];
   snprintf(tmp, sizeof tmp, "%s.tmp.%d", path, (int)getpid());
-  int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0600);
   if (fd < 0) { fprintf(stderr, "vs-embed mesh: snapshot write failed: errno %d\n", errno); return; }
   static const uint8_t zero[4096];
   for (size_t off = 0; off < n; off += 4096) {
@@ -456,8 +471,17 @@ static void *run_main(void *arg) {
   int32_t n = nworkers;
   t_inst = now_ns();
   const char *snap = getenv("VS_MESH_SNAP");
+  char snapp[4400];
+  if (snap && !strcmp(snap, "0")) snap = NULL;
+  else if (!(snap && *snap)) {
+    snap = NULL;
+    if (module_sha[0] && cache_dir[0] && mkdirs(cache_dir)) {
+      snprintf(snapp, sizeof snapp, "%s/%s-snap1.snap", cache_dir, module_sha);
+      snap = snapp;
+    }
+  }
   wasmtime_func_t sf;
-  int split = snap && *snap && inst_func(&in, "vs_boot", &sf) && inst_func(&in, "vs_run", &sf) && inst_func(&in, "vs_restore", &sf);
+  int split = snap && inst_func(&in, "vs_boot", &sf) && inst_func(&in, "vs_run", &sf) && inst_func(&in, "vs_restore", &sf);
   int restored = 0;
   if (split) { long long a = now_ns(); restored = snap_map(snap); if (restored) t_snap_ms = (now_ns() - a) / 1e6; }
   if (inst_call(&in, "vs_thread_init", &n, 1, NULL, 0, &trap, &err, &code)) die(1, "main: vs_thread_init", err, trap);
