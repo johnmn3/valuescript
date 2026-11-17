@@ -13,7 +13,8 @@ say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }
 case "${1:-}" in
 build)
   VR=$2; CS=$(cd "$3" && pwd); OUT=$4; PROG=${5:-$H/vs_cohost_repl.vs}
-  export VS_CLJ_ROOTS=$CS VS_COMPILE_WINDOW_BYTES=${VS_COMPILE_WINDOW_BYTES:-120000} VS_JAVA_QUOTED=${VS_JAVA_QUOTED:-0}
+  # VS_HOST_ROOTS: cohost's sources read as :vs, never :clj (06ad18b14 / eac6bb1b5): their :clj branches are the JVM's
+  export VS_HOST_ROOTS=$CS VS_CLJ_ROOTS=$CS VS_COMPILE_WINDOW_BYTES=${VS_COMPILE_WINDOW_BYTES:-120000} VS_JAVA_QUOTED=${VS_JAVA_QUOTED:-0}
   say "BUILD prog=$(basename $PROG) vs=$(git -C $VR rev-parse --short=9 HEAD) builder=$(sha256sum $VR/src/vs/kernel/wasm/valuescript.wasm | cut -c1-16) cohost=$(git -C $CS rev-parse --short=9 HEAD) load=$(cut -d' ' -f1 /proc/loadavg)"
   cd "$(dirname "$PROG")"; s=$(date +%s)
   $VR/bin/vs compile --repl --debug "$(basename $PROG)" -o "$OUT" > "$OUT.log" 2>&1; rc=$?
