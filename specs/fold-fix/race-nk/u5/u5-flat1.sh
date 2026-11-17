@@ -3,6 +3,8 @@
 # (U3.md 2:41 AM ET; LOG.md 2:36 PM ET): VS_CLI_HOST=embed VS_CLI_COMPILE=session VS_COMPILE_WINDOW_BYTES=1
 # VALUESCRIPT_PATH=<image> VS_SESSION_KEEP=1, this worktree's launcher, a fresh TMPDIR and a fresh cwasm cache
 # (XDG_CACHE_HOME per run: the shared cache keyed by the image sha alone was rewritten once by a debug embedder, U3.md).
+# On the merged launcher (the macro lane's compile_session) the image is VS_CLI_SESSION_IMAGE and the prelude is staged
+# whole by VS_SESSION_PRELUDE=whole (the race launcher stages it whole and reads neither variable).
 # Writes /home/user/w/runs/u5/<label>/{flat1.log,summary}; the kept session dir is under tmp/.
 set -u
 LBL=$1; IMG=$2; EVE=${3:-/home/user/w/eve-u5}
@@ -13,7 +15,8 @@ say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*" >> "$S"; }
 say "image $IMG sha $(sha256sum "$IMG" | cut -c1-16) · embedder $(sha256sum $U5/term/hosts/c/vs-embed | cut -c1-16) · tree $(git -C $U5 rev-parse --short HEAD) · eve $(git -C "$EVE" rev-parse --short HEAD) · $(wasmtime --version)"
 t0=$(date +%s)
 (cd $U5/specs/fold-fix/race-nk/eve && TMPDIR=$X/tmp XDG_CACHE_HOME=$X/cache VS_EVE_ROOT="$EVE" VS_CLI_HOST=embed \
-  VS_CLI_COMPILE=session VS_COMPILE_WINDOW_BYTES=1 VALUESCRIPT_PATH="$IMG" VS_SESSION_KEEP=1 ${U5_EXTRA_ENV:-} \
+  VS_CLI_COMPILE=session VS_COMPILE_WINDOW_BYTES=1 VALUESCRIPT_PATH="$IMG" VS_CLI_SESSION_IMAGE="$IMG" VS_SESSION_PRELUDE=whole \
+  VS_SESSION_KEEP=1 env ${U5_EXTRA_ENV:-} \
   timeout 1800 bash $U5/scripts/vs-wasm-leg --cli compile flat1.vs -o $X/flat1.wasm) > $X/flat1.log 2>&1; rc=$?
 K=$(ls -td $X/tmp/vs-session-compile.* 2>/dev/null | head -1)
 say "rc=$rc in $(( $(date +%s) - t0 )) s · kept $K"
