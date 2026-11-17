@@ -112,6 +112,9 @@
                   (case (:op e)
                     :form (form-src-safe (decode (:form e)))
                     :host (str "(cohost.boot/snap-take! (quote " (:sym e) "))")
+                    ;; a native (adapter :natives): the stock def replaced by the host's own fn of the same lib and name
+                    ;; (cohost.boot intern-native!) — the host's spelling of it, as a plain def in the booted lib's ns
+                    :native (str "(def " (name (:sym e)) " " (:lib e) "/" (name (:sym e)) ")")
                     nil)))
         ev))
 (def bodies (into {} (map (fn [n] [n (vec (mod-body n))]) mod-order)))

@@ -410,3 +410,36 @@ program on it run in chain-cp4.sh.
 - 12:19:43 AM ET — **CP4 gate PASS** (probes/doseq_destr.vs on CP4, rc 0): rows A–F all answer the right value, none
   THREW — A `doseq [[k & a]]` over a list of lists `[[:a (1 2)] [:b (3)]]` (on CP3: "Don't know how to create ISeq from:
   Keyword"), C the same over vectors, D/E/F the let/for controls. The boot program builds on CP4 next (chain-cp4.sh).
+
+## 2026-11-17 12:42 AM ET — cohost on VS (CP4): the ns forms load; the next wall is regex
+chain-cp4 (one log, scratch boot/chain4.log): boot program on CP4 rc 0 in 1222 s (24,339,122 B). Stock core.clj boot
+{:ok 500 :replaced 61 :host 111 :native 0 :skipped 138 :error 0} in 29.1 s, rewrite-misses {}. vanilla_stream through
+cohost.boot/eval-str (v2k, 2,000 rows): the ns forms load now (CP4's doseq fix) — modules recorded cohost.core 657,
+vanilla-1brc 14, cohost.string 25; emit failures 0. eval-str then THREW `cohost: this host provides no :re-find-at`
+({:cohost/unsupported :re-find-at}): vanilla's 15th form, `(str/split-lines text)` — stock clojure.string splits by
+`#"\r?\n"` through cohost.shim's java.util.regex.Matcher over the adapter's :re-find-at (shim.cljc:3485-3497), and
+hosts/vs.vs declares none of :re-find-at / :re-match-full / :re-group-count (adapter.cljc:477-479, the defaults).
+The fix is in cohost, not VS (the regex is VS's; the adapter never handed it over): VS serves clojure.string's regex
+verbs and clojure.core's regex fns itself — its split-lines is moreover THE FOLD'S LINE SOURCE (core.vs:12664, the
+deferred text / file range F1's door reads), which stock's regex split would hide from the walk. Mechanism already in
+cohost: the adapter's :natives ("the host's own implementation of a stock fn, opted into one at a time",
+adapter.cljc:150; boot.cljc native-of / intern-native!) for clojure.string, and the policy's :vs :host takes for
+clojure.core's re-* (as the seq verbs). Proven first in miniature (record-emit5.repl: the same maps patched in the
+session on boot4.wasm), then the source edit + boot rebuild.
+
+## 2026-11-17 12:50 AM ET — "Rebase on the latest claude/pensive-einstein-3n121g": cohost merged; VS measured, not merged
+- **cohost.cljc:** merged 45aa6bc (81fc434 + 45aa6bc: the Eve hosting require names its lib at run time) into the lane
+  branch → **2e031aa**, pushed. Clean (their side: boot.cljc only). Merged, not rebased: the lane branch is pushed, and a
+  rebase is a force-push.
+- **valuescript:** NOT merged — procedure.md §2.1 ("where both sides changed the same behavior, that is a semantic
+  conflict — stop and report it"). Trial merge in the build clone (aborted, nothing committed), lane head d2e878e82 ×
+  pensive 15c0c6d48, base e62199fce: theirs 71 commits, ours 149 (the 1brc line: pair 6, ROW v2, F1, the fold — none of
+  which pensive carries: f1-core-head? / __row-run / rt-row-map / __line-fold all 0 there). Conflicts: 13 source files /
+  21 hunks + the nine pair files + **9,451 records** (9,340 content, 102 modify/delete, 9 add/add — each side minted its
+  own universe). The semantic one: **two independent struct seals in the kernel** — ours eve.vs "THE PENDING STRUCT
+  SEAL" (c-speed U2.1 K6b + K2's published seal, sstruct.vs struct_get_i64), theirs eve.vs/sstruct.vs "THE STRUCT SEAL"
+  (lane M struct-defect 2026-11-16, ss_unsealed). Others compose (core.vs's swap! cast: ours D56 is theirs refined;
+  analyzer.vs: our subs route beside their edit). Landing price if collated: kernel-rebuild 1,236 + mint-universe 469 +
+  link 533 + land 435 s (prices.tsv) after the kernel-seal decision. pensive's VS-side cohost fixes (a Var's root write
+  is a reset 9a3d77013; reader sentinels e32dcdb50; the emitter's sentinel arm eba8a8af1) are cherry-pickable onto this
+  line without the collation.
