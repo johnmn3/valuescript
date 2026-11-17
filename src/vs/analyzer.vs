@@ -8261,7 +8261,7 @@
       (let [s (rd-fc-site x ns nm)]
         (if (nil? s)
           (if (rd-em-opaque? x ns) x (rd-fc-map-kids x (fn [k] (rd-fc-walk k ns nm cnt))))
-          (do (swap! cnt inc) s))))
+          (do (reset! cnt (+ (deref cnt) 1)) s))))   ;; R7.2: no core fn as a value (the builder reaches core lib members only by call: X 2 … inc)
     (form-vector? x) (rd-fc-map-kids x (fn [k] (rd-fc-walk k ns nm cnt)))
     :else x))
 ;; form with every read of the flat def nm a cursor site, rewritten; nil when some read is no site

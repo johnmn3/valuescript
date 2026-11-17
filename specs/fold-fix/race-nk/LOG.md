@@ -885,3 +885,15 @@ not through the analyzer's plan choice. U1 told (its done bar depends on it). R7
 ## 2026-11-17 12:52 AM ET — PAIR R7.1 LANDED: builder 8b81095c1b03c55d, core 1d88cf323c1f4324 (unchanged); SPEED-GATE 5.30 vs 5.37 s, 0.99 PASS
 Mint analyzer 5 min (stale 0, doubled 0), link 4:30, land 3:08 — under the wave-1 lanes' load; the gate alternates the
 two pairs, and read 0.99. Published at r7/pair71, installed in this branch. Its checks (r7/r71-after.sh) running.
+
+## 2026-11-17 12:55 AM ET — R7.1's checks: every program with a cursor site fails to compile (X 2 … inc); R7.2 = the fix, building
+With the flat path armed (R7.1), the analyzer threw while rewriting the first cursor site: vsfdiag's compile report
+"V 17 126268 1873 · X 2 0 1873 inc" (form 17 the site, 126 KB with the builder; form 18 the first reader), and flatsem's
+outputs are the same report. CAUSE (read): rd-fc-walk counted sites with (swap! cnt inc) — core's inc passed as a VALUE;
+the shipped builder reaches core library members only by call (this lane's 11-16 ~6:10 PM entry: "the shipped :direct
+builder's by-name path reaches only its own dispatcher arms"). The only such use in the VSF analyzer code (checked:
+no other core fn in value position; closures are used in 85 analyzer places). FIX (R7.2): (reset! cnt (+ (deref cnt)
+1)). Second defect the R7 gate could not see, for the same reason: it never ran the analyzer. R7.1 stays installed
+until R7.2 lands (it cannot compile vanilla-shaped programs); r7/r72-build.sh, then r7/r72-after.sh.
+LOST TIME, charged to this lane: two landings (R7.1 ~15 min, R7.2 ~15 min) for defects an analyzer-path test would have
+caught before R7 — the gate's design gap (it tested the emitted shapes by hand, never the analyzer's rewrite).
