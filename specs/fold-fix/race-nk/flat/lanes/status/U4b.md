@@ -109,3 +109,16 @@ Re-run (9:55–9:57 AM ET, R8, the twin in flatsem-rec's namespace): r8-flatsem-
 r8-flatsem-rec-{5,50,3000}.out (9 lines each). These six files are the "HAMT program" baselines u4b-after.sh holds the
 landed flat path to: R8 runs the as-written fold (a HAMT of records), so after the landing flatsem-rec (raw flat def)
 and its forced twin must each print these bytes — order, rows as records, hashes and printing included.
+
+## 2026-11-17 10:00 AM ET — THE TYPED CHUNK, read as eve's header door reads it: accepted
+Provenance: flat-u4b 68f41bb56 (gen_u4bprobe.py rec with its dump mode), R8, `vs mesh u4brec3.vs --workers 1 --
+v500k.txt dump <file>` (fresh compile 182 s, load1 ~4), then `python3 flat/u4b/chunkcheck.py <file>`.
+The chunk the record fold builds (flat/u4b/rec-v500k.chunk, committed): 22,008 bytes = its header's length (the vector
+chunk of the VSF probe: 21,976 — the type table and its pad are the 32 bytes more); version 1, kind 0, flags 0x4 (TYPES,
+no WIDE, no required-feature bits), root 21969 (tag 0x27, KMAP), symtab / shapetab 0, typetab 21976:
+`type 0: key 'u4bprobe/Stats' fingerprint 0 fields []`, the table ending at 22001 inside the chunk → ACCEPTED.
+chunkcheck.py is eve's header-ctx / parse-typetab (chunk.cljc at eve 036644a5c8) restated in Python, not eve's reader:
+eve's JVM reader over this file (r7-era xp/vsfread.clj) is NOT run here — eve is not this lane's repo (U4a's); the file
+is committed for it. Expected there: the chunk opens (TYPES is an optional bit, the table is offset-addressed), the map
+reads as before, and its rows read as VECTORS — the rows are i64 COL tuples, not typed MAP nodes; eve answers records
+only for typed nodes (FORMAT-V1 §6). Named, not built: rows as eve-typed nodes (see NOT DONE).
