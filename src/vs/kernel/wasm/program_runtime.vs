@@ -91079,7 +91079,6 @@
          (free_sized buf 128)
          (wasm/when (wasm/< v 0) (wasm/unreachable))
          v))
-))
      ;; ── THE STRUCT AS A VALUE (lane M struct-defect, 2026-11-16) ── begin
      ;; A fixed-layout deftype instance — ONE kernel struct block (sstruct.vs; L11 C12, L20's rows above) — is a value:
      ;; two instances of one type with equal fields are `=`, hash alike and are one map key and one set member, and an
@@ -91230,8 +91229,9 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l2)))
          r))
-     ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
-     )
+     ;; ── THE STRUCT AS A VALUE ── end (the module's and the def's close follow; both sections inside the module-form,
+     ;; collated 2026-11-17 — this line's PSCR section closed the module before it, which left the struct defns outside)
+))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
 
