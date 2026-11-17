@@ -3,7 +3,7 @@ vs-pos 1 relative
 376 2 3 10 3 21
 385 2 3 5 3 22
 546 2 2 3 8 60 cond
-551 2 2 3 8 60 vs.analyzer/sq-nested?
+551 2 -3 96 -3 103 vs.analyzer/sq-nested?
 1508 2 2 3 8 60 cond
 1510 2 4 31 4 45
 1545 2 4 20 4 72

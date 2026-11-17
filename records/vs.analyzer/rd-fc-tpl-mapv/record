@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/rd-fc-tpl-mapv
+source src/vs/analyzer.vs
+span sha256:965db723e0b85af71045085c3f16bc9c1b751722c98bb112de9733146714f3dc 567
+module fn fn.wasm sha256:3ccc6b6b7eccf61bb7051136700ac7feb86115d2dd266ad6ef0f24aaa3cbdd04 980 kind=1
+leaf fn 0 "(let [c__fc M__fc] (if (vs.core/flat-map? c__fc) (let ["
+leaf fn 1 "vs.analyzer/rd-fc-tpl-geo"
+leaf fn 2 "lookup-value"
+leaf fn 3 "] (loop [j__fc 0 out__fc (transient [])] "
+leaf fn 4 "(if (< j__fc n__fc) (let ["
+leaf fn 5 "vs.analyzer/rd-fc-tpl-row"
+leaf fn 6 " a__fc (long (mmap/i32 (unchecked-add ko__fc (bit-shift-left i__fc 2)))) "
+leaf fn 7 "K__fc (mmap/bytes (unchecked-add kb__fc a__fc) (unchecked-subtract (long (mmap/i32 (unchecked-add ko__fc (bit-shift-left (unchecked-inc i__fc) 2)))) a__fc)) "
+leaf fn 8 "V__fc ROW__fc] (recur (unchecked-inc j__fc) (conj! out__fc BODY__fc))) (persistent! out__fc)))) (mapv F__fc c__fc)))"
+leaf fn 9 "str"
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

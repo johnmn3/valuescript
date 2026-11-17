@@ -1,15 +1,17 @@
 vs-record 1
 name vs.core/prog-h-coll-updin2
 source src/vs/core.vs
-span sha256:c3d6b4c83fed638999db9d29baf2f254b74da2e5d5afbcade739b04be91945b9 285
-module fn fn.wasm sha256:d794373dca2b77f7808b574e126d87443187ca1d46a02cb776f46bd9406c5750 846 kind=1
-leaf fn 0 "vs.core/rt-seqat"
-leaf fn 1 "vs.core/rt-nil"
-leaf fn 2 "vs.core/-c2-get3"
-leaf fn 3 "vs.core/rt-call2"
-leaf fn 4 "vs.core/prog-h-coll-updin2"
-leaf fn 5 "vs.core/rt-passoc"
+span sha256:a1f2147b7694e2532199094dc6aac751cdd86f72fa6157b255560942921161a7 393
+module fn fn.wasm sha256:e21c50eb1aa6ad424bfed56dc4dfdb43700a2460e3cc3decfe624a0291aa5aab 993 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/flat-promote"
+leaf fn 2 "vs.core/rt-seqat"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/-c2-get3"
+leaf fn 5 "vs.core/rt-call2"
+leaf fn 6 "vs.core/prog-h-coll-updin2"
+leaf fn 7 "vs.core/rt-passoc"
 inline vs.core/prog-h-coll-pathk
 inline vs.core/prog-h-coll-pathlast?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

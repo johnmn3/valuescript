@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-sq
 source src/vs/core.vs
 span sha256:858071b5b88fe5bafd0e024f4095eb2b0545ca2fb6aa60900a5761b8e050b7a8 393
-module fn fn.wasm sha256:f1ea3ce4f337f7ca976b4cea951d2eac993f034f90ac88ac8528186114093e20 4051 kind=1
+module fn fn.wasm sha256:1625e43c2da5f89ac8afcf0a299f66466db6e9fab54786294626785269511e19 2742 kind=1
 leaf fn 0 "vs.core/prog-h-sq0"
 leaf fn 1 "vs.core/rt-sym?"
 leaf fn 2 "vs.core/rt-map?"
@@ -23,32 +23,21 @@ leaf fn 16 "vs.core/line-range?"
 leaf fn 17 "vs.core/rt-side-get"
 leaf fn 18 "vs.core/rt-nil"
 leaf fn 19 "vs.core/rt-nil?"
-leaf fn 20 "vs.core/rt-set?"
-leaf fn 21 "\x02:line"
-leaf fn 22 "vs.core/rt-coll-map-dissoc"
-leaf fn 23 "vs.core/rt-typed-kind"
+leaf fn 20 "\x02:line"
+leaf fn 21 "vs.core/prog--dissoc--2"
+leaf fn 22 "\x02:column"
+leaf fn 23 "vs.core/rt-count"
 leaf fn 24 "values-equal"
-leaf fn 25 "vs.core/prog-h-rec-dissoc"
-leaf fn 26 "java.lang.ClassCastException"
-leaf fn 27 "class "
-leaf fn 28 "vs.core/prog-h-class-name"
-leaf fn 29 "vs.core/rt-scat"
-leaf fn 30 " cannot be cast to class clojure.lang.IPersistentMap"
-leaf fn 31 "vs.core/prog-h-throwable"
-leaf fn 32 "throw-error"
-leaf fn 33 "\x02:column"
-leaf fn 34 "vs.core/rt-count"
-leaf fn 35 "clojure.core"
-leaf fn 36 "with-meta"
-leaf fn 37 "vs.core/rt-mksym2"
-leaf fn 38 "vs.core/prog-h-sq"
-leaf fn 39 "vs.core/rt-accnew"
-leaf fn 40 "vs.core/rt-accpush"
-leaf fn 41 "vs.core/rt-acclist"
-inline vs.core/prog--dissoc--2
+leaf fn 25 "clojure.core"
+leaf fn 26 "with-meta"
+leaf fn 27 "vs.core/rt-mksym2"
+leaf fn 28 "vs.core/prog-h-sq"
+leaf fn 29 "vs.core/rt-accnew"
+leaf fn 30 "vs.core/rt-accpush"
+leaf fn 31 "vs.core/rt-acclist"
 inline vs.core/prog--meta--1
 inline vs.core/prog--vector?--1
 inline vs.core/prog-h-l3
 inline vs.core/prog-h-sq-c
 layout value
-minter 6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

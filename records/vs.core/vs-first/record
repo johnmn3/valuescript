@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/vs-first
 source src/vs/core.vs
-span sha256:d5387cd4a08a5d37d26c56b091f5ef2c40e4af5c89000228ac936338fd0446dc 2065
-module fn fn.wasm sha256:5a7b862f07b2df866f9c587526ce577e90e7a572ddcd8b4f405a457029ddacc7 4812 kind=1
+span sha256:47aec954fef20ed502306985ff065a39c75de9c9873197fb3d6bdb46f0a679f1 2156
+module fn fn.wasm sha256:0c1d9dbb7ed81d08590e8f0172e77929aa44b3aa85ac170018f116354bbe5697 4959 kind=1
 leaf fn 0 "vs.core/coll-node?"
 leaf fn 1 "vs.core/coll-node-first"
 leaf fn 2 "vs.core/coll-lazy?"
@@ -31,7 +31,9 @@ leaf fn 24 "vs.core/line-range?"
 leaf fn 25 " vs-line-range-first"
 leaf fn 26 "vs.core/line-view?"
 leaf fn 27 "vs.core/line-view-first"
-leaf fn 28 "vs.core/coll-first-rest"
+leaf fn 28 "vs.core/flat-map?"
+leaf fn 29 "vs.core/flat-map-first"
+leaf fn 30 "vs.core/coll-first-rest"
 inline vs.core/carrier-head
 layout value collection
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

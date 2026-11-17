@@ -27,15 +27,13 @@ vs-pos 1 relative
 2183 2 8 13 8 70 vs.analyzer/f6-direct-is-sym?
 2185 2 8 47 8 69
 2208 2 8 13 8 70 vs.analyzer/f6-direct-is-sym?
-2210 2 -27 66 -27 83
-2547 2 8 13 8 70 vs.analyzer/f6-direct-is-sym?
 2627 2 8 9 10 17
-2629 2 -6 11 -6 68 vs.analyzer/f6-direct-is-sym?
+2629 2 -104 7 -57 93
 2664 2 9 11 9 46
 2677 2 8 9 10 17
 2683 2 7 7 11 15
 2689 2 6 5 12 13
-2690 2 -6 11 -6 68 vs.analyzer/f6-direct-is-sym?
+2690 2 -104 7 -57 93
 2694 2 6 5 12 13
 2695 2 2 3 12 14
 2696 0 0 0 0 0

@@ -1,6 +1,7 @@
 == fn
 vs-pos 1 relative
-327 2 2 7 2 25 vs.jit-wasm/w2-str-lit?
+327 2 -2 7 -2 25 vs.jit-wasm/w2-str-lit?
+392 2 2 7 2 25 vs.jit-wasm/w2-str-lit?
 717 2 2 3 3 58 or
 719 2 -35 17 -35 27
 801 2 2 3 3 58 or

@@ -9,7 +9,7 @@ vs-pos 1 relative
 633 2 3 5 10 58
 636 2 6 9 9 30
 647 2 7 17 7 30
-649 2 -117 16 -117 28 vs.jit-wasm/w5-emit-test
+649 2 -120 13 -120 40 vs.jit-wasm/w5-emit-test
 683 2 7 17 7 30
 684 2 7 11 9 29 when
 686 2 8 13 8 53

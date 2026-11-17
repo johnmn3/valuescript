@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/rd-fc-tpl-reduce
+source src/vs/analyzer.vs
+span sha256:36c9d38ffee7f0b142f0ca517a53afff2757046b20689bb85614c23a2676ee5e 399
+module fn fn.wasm sha256:d4b627d9e2f27bf296edeb7a5b86db873743bc45eaf9c3dad80f34d58c5fe56c 811 kind=1
+leaf fn 0 "(let [f__fc F__fc init__fc INIT__fc c__fc M__fc] (if (vs.core/flat-map? c__fc) (let ["
+leaf fn 1 "vs.analyzer/rd-fc-tpl-geo"
+leaf fn 2 "lookup-value"
+leaf fn 3 "] "
+leaf fn 4 "(loop [j__fc 0 acc__fc init__fc] (if (< j__fc n__fc) (let ["
+leaf fn 5 "vs.analyzer/rd-fc-tpl-row"
+leaf fn 6 " V__fc ROW__fc r__fc (f__fc acc__fc X__fc)] "
+leaf fn 7 "(if (reduced? r__fc) (deref r__fc) (recur (unchecked-inc j__fc) r__fc))) acc__fc))) (reduce f__fc init__fc COLL__fc)))"
+leaf fn 8 "str"
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

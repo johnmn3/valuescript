@@ -11,7 +11,7 @@ vs-pos 1 relative
 1111 2 -9 13 -9 115
 1113 2 4 53 4 92
 1209 2 4 33 4 103
-1221 2 -32 12 -32 27 vs.analyzer/accumulator-2
+1221 2 -61 33 -61 56 vs.analyzer/accumulator-2
 1223 2 5 37 5 44
 1318 2 -27 24 -27 31
 1325 2 5 75 5 93
@@ -19,9 +19,9 @@ vs-pos 1 relative
 1334 2 -17 75 -17 99
 1501 2 5 49 5 104
 1508 2 -27 24 -27 31
-1509 2 -32 12 -32 27 vs.analyzer/accumulator-2
+1509 2 -61 33 -61 56 vs.analyzer/accumulator-2
 1511 2 -9 101 -9 114
-1518 2 -32 12 -32 27 vs.analyzer/accumulator-2
+1518 2 -61 33 -61 56 vs.analyzer/accumulator-2
 1536 2 4 7 5 107
 1543 2 2 3 6 9
 1544 2 -12 13 -12 33

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/flat-off-at
+source src/vs/core.vs
+span sha256:8f32e788e915c04e403a295a833e5a1c04845b13873c90926221250b1cff9fe7 65
+module fn fn.wasm sha256:0797e6a8a7fd15fa040cf6bce17977362c5906850ae8bce90070bec54a02fda1 641 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "mmap/i32"
+leaf fn 2 "mmap/u16"
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

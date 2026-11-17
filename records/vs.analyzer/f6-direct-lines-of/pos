@@ -7,7 +7,7 @@ vs-pos 1 relative
 533 2 -13 23 -8 31
 833 2 3 31 3 53 vs.analyzer/f6-direct-def-init
 1005 2 -19 21 -8 32
-1028 2 -60 13 -60 27
+1028 2 -59 14 -59 32
 1163 2 3 31 3 53 vs.analyzer/f6-direct-def-init
 1165 2 -25 19 -25 26
 1188 2 3 31 3 53 vs.analyzer/f6-direct-def-init
@@ -21,9 +21,9 @@ vs-pos 1 relative
 1714 2 6 72 6 90
 1721 2 6 59 6 91
 1728 2 6 45 6 95 vs.analyzer/f6-direct-cx
-1730 2 -25 15 -25 66
+1730 2 -57 15 -57 22
 1732 2 -20 19 -7 27
-1767 2 -25 15 -25 66
+1767 2 -57 15 -57 22
 1914 2 6 45 6 95 vs.analyzer/f6-direct-cx
 1921 2 6 13 6 96
 1928 2 4 11 6 97

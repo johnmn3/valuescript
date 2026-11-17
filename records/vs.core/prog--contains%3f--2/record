@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--contains?--2
 source src/vs/core.vs
-span sha256:170f576b612bf6943e95c38343e34625f5ad18a174b646910ba9a5e60802eeca 679
-module fn fn.wasm sha256:c8e5b838edb167a2f2444b1f0c26b0161c8f69252797cf8eb9b042626d09bd5f 1421 kind=1
+span sha256:eb57c533a350c9bf1712d283ab6388e40d2e7104849e379ec955b88d127966bd 763
+module fn fn.wasm sha256:457071f0fd3f881bf37c58f8c668dd167c5b84c64216abef5183639d1df627b6 1574 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-map-has?"
 leaf fn 2 "vs.core/rt-text?"
@@ -16,8 +16,10 @@ leaf fn 9 "vs.core/prog-h-throwable"
 leaf fn 10 "throw-error"
 leaf fn 11 "vs.core/rt-seqkind"
 leaf fn 12 "values-equal"
-leaf fn 13 "vs.core/rt-raw?"
-leaf fn 14 "vs.core/rt-int"
-leaf fn 15 "vs.core/rt-seqn"
+leaf fn 13 "vs.core/flat-map?"
+leaf fn 14 "vs.core/flat-map-contains?"
+leaf fn 15 "vs.core/rt-raw?"
+leaf fn 16 "vs.core/rt-int"
+leaf fn 17 "vs.core/rt-seqn"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

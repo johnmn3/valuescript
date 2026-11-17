@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--replace--2
 source src/vs/core.vs
 span sha256:4bce6394d48d7bb3f52c0d5ed6d442ea1763742d88e7c7edf769f73b793cc857 343
-module fn fn.wasm sha256:3122c9100ead5a8a9ae05fc22ed8b1efebdb1ee208f008bc5762b8c11f2bad3a 3521 kind=1
+module fn fn.wasm sha256:bee07630ddde9001745009b3d6b17796908e2f942202ce49eb5f779c77292e2e 3604 kind=1
 module clo-a565ef0055484966 clo-a565ef0055484966.wasm sha256:35a6fb7eb0e1f8929e01ca1febe2114408146d3e6e2777955d4e104078a74933 904 kind=1 cid=clo-a565ef0055484966 capc=1 argc=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
@@ -36,13 +36,14 @@ leaf fn 28 "class "
 leaf fn 29 "vs.core/prog-h-class-name"
 leaf fn 30 "vs.core/rt-scat"
 leaf fn 31 " cannot be cast to class clojure.lang.Associative"
-leaf fn 32 "clo-a565ef0055484966"
-leaf fn 33 "vs.core/rt-sorted?"
-leaf fn 34 "\x02:vs-type"
-leaf fn 35 "vs.core/-c2-get3"
-leaf fn 36 "vs.thread/AsyncIterable"
-leaf fn 37 "vs.core/prog-h-map-async-wasm"
-leaf fn 38 "vs.core/prog-h-lzhof"
+leaf fn 32 "vs.core/flat-promote"
+leaf fn 33 "clo-a565ef0055484966"
+leaf fn 34 "vs.core/rt-sorted?"
+leaf fn 35 "\x02:vs-type"
+leaf fn 36 "vs.core/-c2-get3"
+leaf fn 37 "vs.thread/AsyncIterable"
+leaf fn 38 "vs.core/prog-h-map-async-wasm"
+leaf fn 39 "vs.core/prog-h-lzhof"
 leaf clo-a565ef0055484966 0 "vs.core/prog--find--2"
 leaf clo-a565ef0055484966 1 "vs.core/rt-nil?"
 leaf clo-a565ef0055484966 2 "java.lang.NullPointerException"
@@ -60,4 +61,4 @@ inline vs.core/prog-h-coll-count
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-replace1
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

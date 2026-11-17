@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--reduce--3
 source src/vs/core.vs
-span sha256:0c01365b7434ada9bdcf79ea2deda61752505983ef625b8ef50a32debff344f9 2122
-module fn fn.wasm sha256:141f0d7aed4de227165af61eb871bac1f2d1e63c4826e288fd2cb9a406e9993a 3130 kind=1
+span sha256:a67ecc45fbd08950580818ff88254a3083c4928903a2f6b64ed5534166db950f 2247
+module fn fn.wasm sha256:c0b236c170fbd9b6660ebabd21619d84dc23677f1ba6e9f1d749af0ef338502b 3286 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/prog-h-reduce-gen"
@@ -23,11 +23,13 @@ leaf fn 16 "vs.core/line-range?"
 leaf fn 17 " vs-line-range-reduce"
 leaf fn 18 "vs.core/prog-h-kv-map?"
 leaf fn 19 "vs.core/prog-h-reduce-map"
-leaf fn 20 "vs.core/rt-items"
-leaf fn 21 "vs.core/rt-lix"
-leaf fn 22 "vs.core/rt-hof-len"
-leaf fn 23 "vs.core/rt-hof-at"
+leaf fn 20 "vs.core/flat-map?"
+leaf fn 21 "vs.core/flat-map-reduce"
+leaf fn 22 "vs.core/rt-items"
+leaf fn 23 "vs.core/rt-lix"
+leaf fn 24 "vs.core/rt-hof-len"
+leaf fn 25 "vs.core/rt-hof-at"
 inline vs.core/prog-h-gen-kind
 inline vs.core/prog-h-lzk
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.vars/module-form
 source src/vs/kernel/wasm/vars.vs
-span sha256:92029935d5aa80113bf6d96fed3b05878dbfe80f864fa44eb659ca0df586a5c9 3565
-module kcontext context sha256:92029935d5aa80113bf6d96fed3b05878dbfe80f864fa44eb659ca0df586a5c9 3565
-port sha256:77de758a85a8ec338a71f2402b9124e3f7e62d1e8b9b929c88e243dbf1ba7a7d
+span sha256:f4c44ac058640a172963f7d925c70fbd1d21bf4f310f97b08635028b38dc048b 3606
+module kcontext context sha256:f4c44ac058640a172963f7d925c70fbd1d21bf4f310f97b08635028b38dc048b 3606
+port sha256:4e878de967159a51ae3463235e4bc5fbcceb1792290ec34c6c20e6de89c25ca1
 link kernel-context   # the module items every defn body of this port is written against
 roster-source src/vs/core_vars.vs sha256:13a2abe57b892aed051f5f6862a4344d1cddfb01ef63f2bf97dcbf5ef4c48782
 roster-source src/vs/intern.vs sha256:43d59d4fc1333167cacf9e05ebadd47ea407582721f5a9f35057dd6ef1bea1fe

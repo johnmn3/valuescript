@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_tally
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4dfe02028c9c640590e2a977c7ae86216aba9358f3f3e861c1766d7ec93ce8e8 309
-module kbody k1.body sha256:15abe3cdcb3985a89e0e23ee2e18956d29bb3f636c4959380c27972185878d92 38 mode=k1
+module kbody k1.body sha256:3d821818d0b79f8f44ebe985797db996ffc4b312e9375e1e347244edb80d2c1d 38 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-tally"
 layout kernel

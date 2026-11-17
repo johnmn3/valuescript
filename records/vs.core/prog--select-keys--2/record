@@ -1,9 +1,11 @@
 vs-record 1
 name vs.core/prog--select-keys--2
 source src/vs/core.vs
-span sha256:a5aaf9710119742f78b43011e13421333717176459a2eaf4df235f86463284c3 85
-module fn fn.wasm sha256:4cc5047591bd92b28fc95f358bd57430ce10f704b943c6577f314b93858c73d1 397 kind=1
-leaf fn 0 "vs.core/prog-h-coll-select-keys"
-leaf fn 1 "vs.core/rt-meta-carry"
-layout none
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+span sha256:3f103b3c5e4f016692938eabc2a92a3eb5e26bdb1d4464e4081f7f41d0c39f42 135
+module fn fn.wasm sha256:8ddd0a568c1a48ff8931edae6d378cc3487fb79393a9a506cf8784385e944d3b 548 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/flat-promote"
+leaf fn 2 "vs.core/prog-h-coll-select-keys"
+leaf fn 3 "vs.core/rt-meta-carry"
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

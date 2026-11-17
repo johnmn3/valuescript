@@ -2,28 +2,22 @@ vs-record 1
 name vs.core/prog-h-mm-rm
 source src/vs/core.vs
 span sha256:c72ea4a53d413f23106e60c7c6956f9a999abbe4b6a3a9e7a16ca4bbc3a385a5 85
-module fn fn.wasm sha256:173b69fdd519532bce2e61c24c8c318be8f3d8ec0a96e0a2e31e01fd69f85144 1748 kind=1
+module fn fn.wasm sha256:d994fecb625cccb910501483355a45bb40fbc521f9c959cbfa7d14f9816aedfe 1080 kind=1
 leaf fn 0 "vs.core/prog--nth--2"
-leaf fn 1 "vs.core/rt-nil?"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/rt-map?"
-leaf fn 4 "vs.core/rt-set?"
-leaf fn 5 "vs.core/rt-coll-map-dissoc"
-leaf fn 6 "vs.core/rt-typed-kind"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/prog-h-rec-dissoc"
-leaf fn 9 "java.lang.ClassCastException"
-leaf fn 10 "class "
-leaf fn 11 "vs.core/prog-h-class-name"
-leaf fn 12 "vs.core/rt-scat"
-leaf fn 13 " cannot be cast to class clojure.lang.IPersistentMap"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
-leaf fn 16 "vs.core/line-view?"
-leaf fn 17 "vs.core/line-view-vec"
-leaf fn 18 "vs.core/rt-passoc"
-leaf fn 19 " cannot be cast to class clojure.lang.Associative"
+leaf fn 1 "vs.core/prog--dissoc--2"
+leaf fn 2 "vs.core/line-view?"
+leaf fn 3 "vs.core/line-view-vec"
+leaf fn 4 "vs.core/rt-passoc"
+leaf fn 5 "vs.core/rt-map?"
+leaf fn 6 "vs.core/rt-set?"
+leaf fn 7 "java.lang.ClassCastException"
+leaf fn 8 "class "
+leaf fn 9 "vs.core/prog-h-class-name"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 " cannot be cast to class clojure.lang.Associative"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/flat-promote"
 inline vs.core/prog--assoc--3
-inline vs.core/prog--dissoc--2
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

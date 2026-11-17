@@ -1,4 +1,7 @@
+deref
+str
 vs.analyzer/rd-cat4
+vs.analyzer/rd-fc-on
 vs.analyzer/rd-tpl-0
 vs.analyzer/rd-tpl-1
 vs.analyzer/rd-tpl-10
@@ -22,4 +25,6 @@ vs.analyzer/rd-tpl-6
 vs.analyzer/rd-tpl-7
 vs.analyzer/rd-tpl-8
 vs.analyzer/rd-tpl-9
+vs.analyzer/rd-tpl-vsf
+vs.analyzer/rd-tpl-vsf-off
 vs.macros/defn-core

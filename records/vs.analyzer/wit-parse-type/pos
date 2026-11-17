@@ -3,14 +3,8 @@ vs-pos 1 relative
 391 2 2 11 2 31 vs.analyzer/wit-token
 488 2 2 3 22 66
 490 2 3 17 3 35 vs.analyzer/wit-token-kind
-513 2 -53 75 -53 82
-517 2 3 17 3 35 vs.analyzer/wit-token-kind
 525 2 3 14 3 44
 537 2 3 9 3 45
-628 2 -36 38 -36 45
-630 2 3 9 3 45
-644 2 -43 81 -43 88
-656 2 3 9 3 45
 698 2 3 5 22 65
 700 2 4 24 4 100
 705 2 4 51 4 69 vs.analyzer/wit-token-kind
@@ -18,8 +12,6 @@ vs-pos 1 relative
 745 2 4 76 4 94 vs.analyzer/wit-token-text
 780 2 4 24 4 100
 792 2 4 7 4 101 vs.analyzer/wit-error
-857 2 -35 72 -35 86
-862 2 4 7 4 101 vs.analyzer/wit-error
 910 2 3 5 22 65
 911 2 5 16 5 34 vs.analyzer/wit-token-text
 946 2 5 7 22 64
@@ -38,15 +30,11 @@ vs-pos 1 relative
 1700 2 10 22 10 77
 1719 2 8 11 19 90
 1721 2 11 23 11 47 vs.analyzer/accumulator-count
-1863 2 -50 30 -50 37
-1949 2 11 23 11 47 vs.analyzer/accumulator-count
 1950 2 8 11 19 90
 1952 2 12 24 12 35
 1957 2 12 20 12 58
 1959 2 12 36 12 53
 1994 2 12 20 12 58
-1995 2 -50 75 -50 82
-1999 2 12 20 12 58
 2000 2 8 11 19 90
 2002 2 13 24 13 35
 2007 2 13 20 13 58

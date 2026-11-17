@@ -4,7 +4,7 @@ vs-pos 1 relative
 440 2 5 3 20 65
 449 2 6 11 6 31
 485 2 5 3 20 65
-494 2 7 14 7 60 vs.wasm.backend/d-eq-emit-host-leg
+494 2 -1 14 -1 74 vs.wasm.backend/d-eq-emit-host-leg
 779 2 5 3 20 65
 781 2 8 13 8 57
 794 2 5 3 20 65

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/rd-force-form
 source src/vs/analyzer.vs
-span sha256:ef51796d19114fc21c9a315577a380d51de86b3da47143e37d9f0f7d3717fdd8 961
-module fn fn.wasm sha256:c36df9b919b8273fed0d4b582677a7b3b4667e820295432a8e9a8cd7be73b8b2 955 kind=1
+span sha256:684887f29f2846a2a2547e0ea176ffc473f7202557c2bc7ea9d85540e36bbe87 1301
+module fn fn.wasm sha256:cf02453f5eab6e18ea3851df2608720c64c42c1c81637afc02a030dd32cab74d 1055 kind=1
 leaf fn 0 "x__row"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "if"
@@ -18,8 +18,10 @@ leaf fn 11 "vs.core"
 leaf fn 12 "materialise-text!"
 leaf fn 13 "file-range?"
 leaf fn 14 "fr-materialise-lines"
-leaf fn 15 "vs.analyzer/accumulator-4"
-leaf fn 16 "vs.analyzer/accumulator-3"
+leaf fn 15 "flat-map?"
+leaf fn 16 "flat-map->map"
+leaf fn 17 "vs.analyzer/accumulator-4"
+leaf fn 18 "vs.analyzer/accumulator-3"
 inline vs.analyzer/f6-direct-core
 inline vs.analyzer/f6-direct-l2
 inline vs.analyzer/f6-direct-l3

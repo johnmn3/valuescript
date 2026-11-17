@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/rd-tpl-vsf-off
+source src/vs/analyzer.vs
+span sha256:512af1cf7409f5ec6f434a916441689d26dbcefb43f0e8a896b4fd7fddc48500 50
+module value value.wasm sha256:d6c9f177ace3d4ddfeaf3f190986bcc313b5c69f61ceb39fd19a6f70349f5822 346 kind=2
+leaf value 0 "(defn __row-flat [w0] nil) "
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

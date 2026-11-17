@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/rd-fc-loads
+source src/vs/analyzer.vs
+span sha256:49ca7ed0d104eab9d3e0e002ce70dd49519d5f07ede9c5fdb99418e94dc97045 657
+module fn fn.wasm sha256:a2d43bee3a94ecda6c14defdf27a721b7be39c40c8c115e2b8b36097262e6d6a 5074 kind=1
+module clo-02175714b5bb8fe1 clo-02175714b5bb8fe1.wasm sha256:d0bae8058966949a816b8f9fd444c667a8f9b37dea6d6d4e1e90af5975bfbf2b 358 kind=1 cid=clo-02175714b5bb8fe1 capc=2 argc=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/f1-qname"
+leaf fn 4 "clojure.core/nth"
+leaf fn 5 "vs.analyzer/__vs-isNumberForm"
+leaf fn 6 "str"
+leaf fn 7 "less-or-equal"
+leaf fn 8 "identity"
+leaf fn 9 "(if (< "
+leaf fn 10 " nc__fc) (mmap/i64 (unchecked-add d__fc "
+leaf fn 11 ")) (nth (vs.core/flat-map-row-g i__fc g__fc) "
+leaf fn 12 "))"
+leaf fn 13 "vs.reader/read-string-all"
+leaf fn 14 "clojure.core/quote"
+leaf fn 15 "clo-02175714b5bb8fe1"
+leaf fn 16 "vs.analyzer/reader-accum-new"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "vs.analyzer/make-vector"
+leaf clo-02175714b5bb8fe1 0 "vs.analyzer/rd-fc-loads"
+inline vs.analyzer/f6-direct-is-sym?
+inline vs.analyzer/rd-fc-jlit
+inline vs.analyzer/rd-fc-map-kids
+inline vs.analyzer/rd-fc-qh
+inline vs.analyzer/rd-fc-read
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

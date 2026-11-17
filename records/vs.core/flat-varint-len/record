@@ -1,0 +1,7 @@
+vs-record 1
+name vs.core/flat-varint-len
+source src/vs/core.vs
+span sha256:73398a29dc02d01ffdb323df8e207b58126dd733d1fd919c903ca21ad1fb0f2a 64
+module fn fn.wasm sha256:96d769cfc1f1b8c95f9bd9615f4b202c0fba821637cac9c7f082db47130b5e21 420 kind=1
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

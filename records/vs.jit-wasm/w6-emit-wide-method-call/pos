@@ -26,10 +26,9 @@ vs-pos 1 relative
 1253 2 3 37 6 52 cond
 1307 2 -38 7 -38 32 vs.jit-wasm/w6-string-literal?
 1308 2 7 18 7 36
-1397 2 3 37 6 52 cond
+1397 2 -38 7 -38 32 vs.jit-wasm/w6-string-literal?
 1399 2 7 37 7 55 vs.jit-wasm/wext-d-funcidx
-2715 2 3 37 6 52 cond
-2719 2 -38 7 -38 32 vs.jit-wasm/w6-string-literal?
+2715 2 -38 7 -38 32 vs.jit-wasm/w6-string-literal?
 2722 2 15 11 17 29 when
 2724 2 9 9 9 17
 2758 2 9 5 23 23

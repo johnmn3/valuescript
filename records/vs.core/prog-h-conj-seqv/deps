@@ -1,6 +1,9 @@
 =
 nil?
 not
+vs.core/flat-map->map
+vs.core/flat-map?
+vs.core/prog--conj
 vs.core/prog--cons
 vs.core/prog--merge--2
 vs.core/prog--str--2

@@ -11,7 +11,7 @@ vs-pos 1 relative
 628 2 6 7 12 40 cond
 630 2 -13 15 -1 117 vs.analyzer/wit-parse-result
 663 2 6 7 12 40 cond
-664 2 -37 53 -37 81 vs.analyzer/wit-token
+664 2 -17 17 -17 37 vs.analyzer/wit-token
 678 2 8 9 8 38 and
 764 2 8 28 8 37
 778 2 8 9 8 38 and

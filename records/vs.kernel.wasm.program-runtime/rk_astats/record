@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_astats
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:64254c827cdc9b19332328c033367fd91912315454fc7d81230edff86bda69ed 248
-module kbody k1.body sha256:47607b6d6d8aa58737409325367a8b5f37dc5c54be8cecf6a0ccbcd03c9487d3 28 mode=k1
+module kbody k1.body sha256:31975e169e813b91e49a47aefc70bc58dc482552c15178e91b129434bf5727b0 28 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-alloc"
 layout kernel

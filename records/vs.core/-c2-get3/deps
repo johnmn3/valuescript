@@ -4,6 +4,8 @@ vs.core/__vs-amContains
 vs.core/__vs-amGetArm
 vs.core/__vs-setGetArm
 vs.core/coll-get-rest
+vs.core/flat-map-get
+vs.core/flat-map?
 vs.core/hash-map-get-arm
 vs.core/line-view-get
 vs.core/line-view?

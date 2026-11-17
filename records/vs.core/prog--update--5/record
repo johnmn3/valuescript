@@ -1,14 +1,16 @@
 vs-record 1
 name vs.core/prog--update--5
 source src/vs/core.vs
-span sha256:0d37cb9955b84e328b64ec9ac4a0905867a140051aa126ba904493576b850975 155
-module fn fn.wasm sha256:f6d120cd1eff4576107e93cfd1ba274ca33864dacb7ea6ba0336967e318b35ca 626 kind=1
+span sha256:8a13508f24893fd1ba06fadf9fea1344d12bad77b0244a75650e0c74e2b98c39 207
+module fn fn.wasm sha256:be9c054158059fa1dbeafd274cbb1050e9963f94b6df4bc068d7470d3b8817eb 775 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-vec"
 leaf fn 2 "vs.core/prog--update--5"
-leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 "vs.core/-c2-get3"
-leaf fn 5 "vs.core/rt-call3"
-leaf fn 6 "vs.core/rt-passoc"
+leaf fn 3 "vs.core/rt-map?"
+leaf fn 4 "vs.core/flat-promote"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/-c2-get3"
+leaf fn 7 "vs.core/rt-call3"
+leaf fn 8 "vs.core/rt-passoc"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

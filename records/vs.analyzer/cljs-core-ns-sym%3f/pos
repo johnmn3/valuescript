@@ -1,20 +1,18 @@
 == fn
 vs-pos 1 relative
 341 2 2 8 2 33 vs.analyzer/cljs-core-alias?
-368 2 -103 5 -101 47 and
-375 2 2 8 2 33 vs.analyzer/cljs-core-alias?
-490 2 -139 63 -139 135 vs.analyzer/accumulator-2
-515 2 2 8 2 33 vs.analyzer/cljs-core-alias?
-527 2 -139 52 -139 136
-539 2 2 8 2 33 vs.analyzer/cljs-core-alias?
+407 2 -101 10 -101 46
+412 2 2 8 2 33 vs.analyzer/cljs-core-alias?
+472 2 -142 45 -142 74
+485 2 2 8 2 33 vs.analyzer/cljs-core-alias?
 564 2 2 3 2 90 and
+619 2 -103 5 -101 47 and
+631 2 2 3 2 90 and
 650 2 2 49 2 71
 661 2 2 43 2 72
-669 2 -105 13 -105 49
-682 2 2 43 2 72
-716 2 -79 17 -79 105
-754 2 -138 37 -138 56 vs.analyzer/form-slice
-759 2 -79 17 -79 105
+716 2 2 38 2 73
+724 2 -158 77 -158 111 vs.analyzer/cljs-path-form
+737 2 2 38 2 73
 797 2 2 34 2 89 or
 886 2 2 74 2 88
 895 2 2 34 2 89 or

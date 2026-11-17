@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/rd-names-free?
 source src/vs/analyzer.vs
-span sha256:969344d1cf559f9b2b6afe77d3f0abcf4741153034fd0e64811c45ee989617bc 351
-module fn fn.wasm sha256:a69d8bc45eada2ec9cb87bcfe5d4d0dd72d3027a6c91cf56aee6ae5f4c254d5f 930 kind=1
+span sha256:76fbb1a398bf0eaf81256823dbc3c1434f10cc9431b85cb3362cb125e0069506 447
+module fn fn.wasm sha256:135ae8ee28d34d66e8f64df4fbab0f736915f8c3f5e5c3d6a1f3ee9a0a637b2b 1096 kind=1
 leaf fn 0 "__row-pool"
 leaf fn 1 "__row-zero"
 leaf fn 2 "__row-window"
@@ -20,5 +20,9 @@ leaf fn 13 "__row-try"
 leaf fn 14 "__row-run"
 leaf fn 15 "n__f6"
 leaf fn 16 "s__f6"
+leaf fn 17 "__row-dbop"
+leaf fn 18 "__row-cget"
+leaf fn 19 "__row-mapc"
+leaf fn 20 "__row-flat"
 layout value
 minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

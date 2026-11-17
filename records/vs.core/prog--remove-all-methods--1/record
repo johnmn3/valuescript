@@ -3,7 +3,7 @@ name vs.core/prog--remove-all-methods--1
 source src/vs/core.vs
 span sha256:5ac6db2f63e3ff0b43eac75ce2c5363a7598478b4507c8618164b1b0a0b58612 142
 module fn fn.wasm sha256:1e781da0a7843d474524d71b5e92b1d68c1f20c4acb1e29f497cc70d5e230df4 1047 kind=1
-module clo-f901ac52a0aff661 clo-f901ac52a0aff661.wasm sha256:24c28e3ed901c3f2b4f88191bd0a738481b6c5ba68c7a2e99f6b18e4b5b18c56 1010 kind=1 cid=clo-f901ac52a0aff661 capc=0 argc=1
+module clo-f901ac52a0aff661 clo-f901ac52a0aff661.wasm sha256:13db2bde309e2e06bc99c5e2974dd4b75e87f98b7adfbe81e21be3b73ee4689c 1034 kind=1 cid=clo-f901ac52a0aff661 capc=0 argc=1
 leaf fn 0 "vs.core/rt-mfn?"
 leaf fn 1 "java.lang.ClassCastException"
 leaf fn 2 "class "
@@ -31,9 +31,10 @@ leaf clo-f901ac52a0aff661 9 "vs.core/rt-scat"
 leaf clo-f901ac52a0aff661 10 " cannot be cast to class clojure.lang.Associative"
 leaf clo-f901ac52a0aff661 11 "vs.core/prog-h-throwable"
 leaf clo-f901ac52a0aff661 12 "throw-error"
+leaf clo-f901ac52a0aff661 13 "vs.core/flat-promote"
 inline vs.core/prog--assoc--3
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-mfn-check
 inline vs.core/prog-h-mm-atom
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

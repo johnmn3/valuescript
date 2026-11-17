@@ -1,0 +1,31 @@
+vs-record 1
+name vs.core/flat-map-equiv
+source src/vs/core.vs
+span sha256:76802a59e85c548d50cd96a31ca2b427269238302fb2f012e227a58db541bd3c 581
+module fn fn.wasm sha256:29ddc1090c117d89e5d516948d315b5b4c4c991457aba05facb65202b2500175 3663 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/prog-h-tuple?"
+leaf fn 2 " vs-flat-map?"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-truthy?"
+leaf fn 7 "vs.core/rt-map?"
+leaf fn 8 "vs.core/rt-set?"
+leaf fn 9 "vs.core/rt-typed-kind"
+leaf fn 10 "vs.core/flat-map-geom"
+leaf fn 11 "vs.core/rt-seqat"
+leaf fn 12 "vs.core/flat-map-n"
+leaf fn 13 "vs.core/rt-count"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "vs.core/rt-struct-get"
+leaf fn 16 "vs.core/rt-ssub"
+leaf fn 17 "vs.core/-c2-get3"
+leaf fn 18 "vs.core/rt-ident?"
+leaf fn 19 "vs.core/flat-map-row-g"
+leaf fn 20 "vs.core/num-equals"
+inline vs.core/flat-map-key
+inline vs.core/flat-map?
+inline vs.core/prog-h-kv-map?
+layout value collection
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

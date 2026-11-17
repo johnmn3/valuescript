@@ -1,6 +1,8 @@
 <
 vs.core/deferred-text?
 vs.core/file-range?
+vs.core/flat-map-items
+vs.core/flat-map?
 vs.core/line-range?
 vs.core/line-view?
 vs.core/materialise-text!

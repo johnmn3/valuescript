@@ -2,8 +2,10 @@
 vs-pos 1 relative
 341 2 2 13 2 30 vs.jit-wasm/ir-if-else
 355 2 2 3 8 51
-357 2 -9 52 -9 69 vs.jit-wasm/call-arg
-361 2 3 9 3 19
+357 2 3 9 3 19
+397 2 -9 52 -9 69 vs.jit-wasm/call-arg
+402 2 -9 40 -9 74
+409 2 3 9 3 19
 494 2 3 5 8 50
 501 2 5 27 5 44 vs.jit-wasm/ir-if-then
 515 2 5 15 5 49

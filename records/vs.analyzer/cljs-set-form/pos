@@ -1,23 +1,22 @@
 == fn
 vs-pos 1 relative
-438 2 2 11 2 28
+438 2 -35 43 -35 125
 473 2 2 3 33 18
 475 2 3 11 3 28
 510 2 2 3 33 18
 512 2 5 12 5 30
-563 2 -37 43 -37 71 vs.analyzer/cljs-sym
+563 2 5 7 5 106 and
 649 2 5 37 5 57
-672 2 5 31 5 58
-727 2 -20 5 -20 83 and
-729 2 -30 59 -30 131 vs.analyzer/cljs-strings-vector
-811 2 -20 5 -20 83 and
+672 2 -37 43 -37 71 vs.analyzer/cljs-sym
+727 2 -40 10 -40 61 or
+729 2 -44 47 -44 60
 813 2 5 59 5 105
-815 2 5 82 5 104
+815 2 -30 59 -30 131 vs.analyzer/cljs-strings-vector
 838 2 5 59 5 105
-845 2 -20 5 -20 83 and
-849 2 -37 43 -37 71 vs.analyzer/cljs-sym
+845 2 -44 47 -44 60
+849 2 5 7 5 106 and
 933 2 4 5 33 17 cond
-935 2 6 35 6 57 vs.analyzer/cljs-sym
+935 2 -26 18 -25 125 vs.analyzer/cljs-sym
 952 2 6 20 6 117 vs.analyzer/accumulator-3
 954 2 6 78 6 100
 977 2 6 73 6 113
@@ -25,25 +24,22 @@ vs-pos 1 relative
 996 2 6 20 6 117 vs.analyzer/accumulator-3
 1032 2 6 9 6 118
 1039 2 4 5 33 17 cond
-1040 2 7 12 7 30
+1040 2 -38 15 -38 38
 1091 2 7 7 7 117 and
-1093 2 -37 17 -37 114
-1175 2 7 7 7 117 and
-1177 2 7 39 7 59
+1177 2 -30 7 -30 133
 1200 2 7 36 7 65
-1212 2 7 31 7 66
-1293 2 -37 43 -37 71 vs.analyzer/cljs-sym
-1295 2 -26 18 -25 125 vs.analyzer/accumulator-2
+1212 2 -39 15 -39 32
+1293 2 -85 33 -85 69
 1379 2 7 92 7 114
-1402 2 7 73 7 115 vs.analyzer/scope-local
-1673 2 7 67 7 116
-1728 2 -26 18 -25 125 vs.analyzer/accumulator-2
+1402 2 -44 7 -43 70 vs.analyzer/scope-local
+1673 2 -44 18 -43 69 vs.analyzer/accumulator-3
+1728 2 -85 33 -85 69
 1732 2 7 7 7 117 and
 1816 2 4 5 33 17 cond
 1818 2 8 35 8 56 vs.analyzer/cljs-sym
-1835 2 -21 57 -21 74 vs.analyzer/accumulator-3
+1835 2 8 20 8 80 vs.analyzer/accumulator-3
 1837 2 8 57 8 77
-1848 2 -21 57 -21 74 vs.analyzer/accumulator-3
+1848 2 8 20 8 80 vs.analyzer/accumulator-3
 1884 2 8 9 8 81
 1891 2 4 5 33 17 cond
 1892 2 9 12 9 26
@@ -69,7 +65,7 @@ vs-pos 1 relative
 2596 2 10 33 10 68
 2599 2 10 12 10 74
 2606 2 9 7 10 75 and
-2698 2 -25 33 -25 124 vs.analyzer/cljs-strings-vector
+2698 2 4 5 33 17 cond
 2700 2 11 35 11 57 vs.analyzer/cljs-sym
 2717 2 11 20 11 130 vs.analyzer/accumulator-4
 2719 2 11 58 11 72
@@ -81,7 +77,7 @@ vs-pos 1 relative
 2845 2 11 73 11 127
 2856 2 11 20 11 130 vs.analyzer/accumulator-4
 2901 2 11 9 11 131
-2908 2 -25 33 -25 124 vs.analyzer/cljs-strings-vector
+2908 2 4 5 33 17 cond
 2909 2 13 12 13 26
 2942 2 13 7 16 93 and
 2944 2 7 7 7 117 and
@@ -161,7 +157,7 @@ vs-pos 1 relative
 5601 2 16 12 16 92
 5608 2 7 7 7 117 and
 5632 2 13 7 16 93 and
-5712 2 -25 33 -25 124 vs.analyzer/cljs-strings-vector
+5712 2 4 5 33 17 cond
 5714 2 17 17 17 31
 5800 2 17 9 23 102
 5802 2 18 25 18 32
@@ -201,7 +197,7 @@ vs-pos 1 relative
 6341 2 23 37 23 97
 6352 2 22 22 23 100 vs.analyzer/accumulator-4
 6397 2 22 11 23 101
-6404 2 -25 33 -25 124 vs.analyzer/cljs-strings-vector
+6404 2 4 5 33 17 cond
 6405 2 24 12 24 26
 6438 2 24 7 25 80 and
 6524 2 24 43 24 57
@@ -228,7 +224,7 @@ vs-pos 1 relative
 7210 2 25 62 25 76
 7296 2 25 59 25 79
 7309 2 24 7 25 80 and
-7405 2 -25 33 -25 124 vs.analyzer/cljs-strings-vector
+7405 2 4 5 33 17 cond
 7407 2 26 35 26 55 vs.analyzer/cljs-sym
 7424 2 26 20 26 88 vs.analyzer/accumulator-4
 7426 2 26 56 26 70
@@ -236,13 +232,13 @@ vs-pos 1 relative
 7463 2 26 71 26 85
 7498 2 26 20 26 88 vs.analyzer/accumulator-4
 7543 2 26 9 26 89
-7550 2 -25 33 -25 124 vs.analyzer/cljs-strings-vector
+7550 2 4 5 33 17 cond
 7551 2 27 12 27 30
 7602 2 27 7 27 61 and
 7688 2 27 34 27 54
 7711 2 27 31 27 60
 7723 2 27 7 27 61 and
-7807 2 -25 33 -25 124 vs.analyzer/cljs-strings-vector
+7807 2 -88 5 -62 17 cond
 7809 2 28 31 28 53
 7832 2 28 20 28 54 vs.analyzer/cljs-dots
 8489 2 28 9 32 116
@@ -267,6 +263,6 @@ vs-pos 1 relative
 9080 2 32 24 32 113 vs.analyzer/accumulator-4
 9125 2 32 13 32 114
 9132 2 30 11 32 115
-9133 2 -25 33 -25 124 vs.analyzer/cljs-strings-vector
-9142 2 4 5 33 17 cond
+9133 2 -88 5 -62 17 cond
+9139 2 4 5 33 17 cond
 9144 0 0 0 0 0

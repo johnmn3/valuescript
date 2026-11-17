@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/rd-flat-var?
+source src/vs/analyzer.vs
+span sha256:cbfd55d3bb539a65bdd7765766ccba6a2d8e22d7f0200205853c6fc325104ba4 70
+module fn fn.wasm sha256:03f78677a2dcff3d2c94c66c88ae05b8ad82c7a32b671da419dfaaa228a6ae7c 682 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "flat"
+leaf fn 2 "values-equal"
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

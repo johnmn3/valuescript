@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-mm-prefer
 source src/vs/core.vs
 span sha256:b44b9301b85df6b4126d5d99a2d0207ceb26448df3125a06eaa4ba7350f41fe3 475
-module fn fn.wasm sha256:3b810f31f4861748a75b33b9d0f93b319dfc4885016c16ad4c67687ccbd10ccd 1546 kind=1
+module fn fn.wasm sha256:0c21131e458e308ef6b67428979783c9de1ce9500a493c95dc13d1562b2010ee 1570 kind=1
 leaf fn 0 "vs.core/prog--nth--2"
 leaf fn 1 "vs.core/prog-h-mm-prefers?"
 leaf fn 2 "Preference conflict in multimethod '"
@@ -30,7 +30,8 @@ leaf fn 23 "vs.core/prog-h-class-name"
 leaf fn 24 "vs.core/rt-scat"
 leaf fn 25 " cannot be cast to class clojure.lang.Associative"
 leaf fn 26 "vs.core/prog-h-throwable"
+leaf fn 27 "vs.core/flat-promote"
 inline vs.core/prog--assoc--3
 inline vs.core/prog-h-throwable
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

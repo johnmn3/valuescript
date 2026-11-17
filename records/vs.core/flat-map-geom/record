@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/flat-map-geom
+source src/vs/core.vs
+span sha256:344e0e64757b211900095eda2cc890716d24bea39c997505257729d8c2c898ad 625
+module fn fn.wasm sha256:f75679bdb2329219a0018b34bd0a6cefb0c29e65d6503beaa73ca201fc819ef3 3953 kind=1
+leaf fn 0 "vs.core/rt-struct-get"
+leaf fn 1 "vs.core/rt-blob-off"
+leaf fn 2 "mmap/u16"
+leaf fn 3 "values-equal"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "mmap/u8"
+inline vs.core/flat-off-at
+inline vs.core/flat-varint-at
+inline vs.core/flat-varint-len
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

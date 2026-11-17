@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--empty?--1
 source src/vs/core.vs
-span sha256:314d1cfaafa447144c2b8bc744c10d93bc9c55a67783ad9f39d620ee1346fe65 568
-module fn fn.wasm sha256:657109903d140ec6bc611e292c75c40b519ddba2a8f773e5c01a56ff220f16ec 1756 kind=1
+span sha256:bc436c861a9ee783d4889d5ec48564b8c9ea58680d56552a03365e000282344c 705
+module fn fn.wasm sha256:56eb484c5b1fe1b68b37f0721c8567c9ad8de4255f0e7d24432cf1ff1df96903 1945 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-lazy?"
 leaf fn 2 "vs.core/prog--seq"
@@ -13,12 +13,14 @@ leaf fn 6 "values-equal"
 leaf fn 7 "vs.core/rt-map?"
 leaf fn 8 "vs.core/rt-count"
 leaf fn 9 "vs.core/rt-seqkind"
-leaf fn 10 "java.lang.IllegalArgumentException"
-leaf fn 11 "Don't know how to create ISeq from: "
-leaf fn 12 "vs.core/rt-jstype"
-leaf fn 13 "vs.core/prog--str--2"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
-leaf fn 16 "vs.core/rt-seqn"
+leaf fn 10 "vs.core/flat-map?"
+leaf fn 11 "vs.core/flat-map-n"
+leaf fn 12 "java.lang.IllegalArgumentException"
+leaf fn 13 "Don't know how to create ISeq from: "
+leaf fn 14 "vs.core/rt-jstype"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "vs.core/prog-h-throwable"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/rt-seqn"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

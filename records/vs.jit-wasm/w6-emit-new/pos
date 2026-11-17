@@ -37,7 +37,7 @@ vs-pos 1 relative
 1069 2 17 40 17 56 vs.jit-wasm/new-arg
 1083 2 17 15 17 61 vs.jit-wasm/w6-emit-host-operand
 1102 2 16 13 18 31 when
-1103 2 18 22 18 29
+1103 2 -58 16 -58 29
 1115 2 16 13 18 31 when
 1127 2 -13 19 -11 37 when
 1135 2 16 13 18 31 when

@@ -15,7 +15,6 @@ vs-pos 1 relative
 537 2 10 45 10 47
 539 2 -11 15 -11 30 vs.jit-wasm/-vcount
 541 2 -7 59 -7 84 vs.jit-wasm/-vnth
-555 2 -7 23 -7 107
 566 2 -29 39 -29 57 vs.jit-wasm/catch-count
 587 2 -6 22 -6 24
 600 2 -10 9 -10 17

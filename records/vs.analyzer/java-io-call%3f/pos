@@ -25,6 +25,8 @@ vs-pos 1 relative
 1530 2 5 50 5 78 and
 1534 2 5 16 5 79 or
 1535 2 -14 13 -14 25 vs.analyzer/num-name
+1537 2 5 50 5 78 and
+1619 2 -14 13 -14 25 vs.analyzer/num-name
 1621 2 6 22 6 44 vs.analyzer/scope-local
 1890 2 6 16 6 45
 1945 2 -14 13 -14 25 vs.analyzer/num-name

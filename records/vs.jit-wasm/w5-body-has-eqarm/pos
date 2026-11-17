@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-325 2 2 19 2 30 vs.jit-wasm/ir-body
-339 2 -18 29 -14 37
+325 2 -11 27 -7 41 vs.jit-wasm/ir-body
+339 2 2 3 2 31
 346 0 0 0 0 0

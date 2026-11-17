@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ks_rt_enable_refused
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e6b8284c887ecc95828450e3c03af2eb5b8f846cf1658787fc447eeeb1ff0fe9 118
-module kbody k1.body sha256:9a8788aa019bc0d3fae0e3dc598ae92eb8ad7779de8190992a15b809892ba9ea 7 mode=k1
+module kbody k1.body sha256:e6d5155926fcc52fe1a6cca3aa96efdae8be6b11002ff3555a72c3b6d78cb2d0 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:runtime.ks-enable-refused"
 layout kernel

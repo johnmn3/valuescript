@@ -11,6 +11,8 @@ vs.core/__vs-listSeqArm
 vs.core/__vs-setSeqArm
 vs.core/__vs-strConcat
 vs.core/coll-print-str-rest
+vs.core/flat-map-pr
+vs.core/flat-map?
 vs.core/line-view-pr
 vs.core/line-view?
 vs.core/print-array-map

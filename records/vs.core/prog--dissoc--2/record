@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--dissoc--2
 source src/vs/core.vs
-span sha256:70093ebafacdfb4f944bc34c8890dc5b845311ae9bab66378af7139d21c4e14e 561
-module fn fn.wasm sha256:772bd163becfd853ee073c3061bff04e603566f148cd34cfecafdf849e14d5db 1249 kind=1
+span sha256:f95f7a3272ad60d10e68ddf17e2b5065ed99fd049bc96bef50fd3d3aa0e27b51 695
+module fn fn.wasm sha256:897c02518392a74b5354309b8ab897832fed8cf5ef92ecafc87ab17207269dba 1430 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-map?"
@@ -11,12 +11,15 @@ leaf fn 4 "vs.core/rt-coll-map-dissoc"
 leaf fn 5 "vs.core/rt-typed-kind"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.core/prog-h-rec-dissoc"
-leaf fn 8 "java.lang.ClassCastException"
-leaf fn 9 "class "
-leaf fn 10 "vs.core/prog-h-class-name"
-leaf fn 11 "vs.core/rt-scat"
-leaf fn 12 " cannot be cast to class clojure.lang.IPersistentMap"
-leaf fn 13 "vs.core/prog-h-throwable"
-leaf fn 14 "throw-error"
+leaf fn 8 "vs.core/flat-map?"
+leaf fn 9 "vs.core/flat-map->map"
+leaf fn 10 "vs.core/prog--dissoc--2"
+leaf fn 11 "java.lang.ClassCastException"
+leaf fn 12 "class "
+leaf fn 13 "vs.core/prog-h-class-name"
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 " cannot be cast to class clojure.lang.IPersistentMap"
+leaf fn 16 "vs.core/prog-h-throwable"
+leaf fn 17 "throw-error"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

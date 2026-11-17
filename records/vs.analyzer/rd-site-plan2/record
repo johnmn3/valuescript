@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-site-plan2
 source src/vs/analyzer.vs
 span sha256:f7eae7ab2eff1b13fe4c683d62e5abdc8dea78e0ed13f8ded622c8195f463cde 1840
-module fn fn.wasm sha256:a99a55e59bbd3c0c920f4470cdcaf0262d7ede0846351f591ba0885ba632945d 8056 kind=1
+module fn fn.wasm sha256:3560323483f5fecedfbfefe4a64c75c3494b75f948ab440f60193b3ecbd8517a 8222 kind=1
 leaf fn 0 "vs.analyzer/f6-direct-unit-def"
 leaf fn 1 "vs.analyzer/rd-trace-mode"
 leaf fn 2 "lookup-value"
@@ -45,15 +45,19 @@ leaf fn 38 "__row-try"
 leaf fn 39 "__row-run"
 leaf fn 40 "n__f6"
 leaf fn 41 "s__f6"
-leaf fn 42 "site: a helper name is taken"
-leaf fn 43 "vs.analyzer/rd-core-ok?"
-leaf fn 44 "site: a core name the emission spells is shadowed"
-leaf fn 45 "vs.analyzer/accumulator-5"
-leaf fn 46 "vs.analyzer/make-vector"
-leaf fn 47 "form-count"
-leaf fn 48 "vs.analyzer/f6-direct-shift-after?"
-leaf fn 49 "site: a meaning shift follows one of the five defs"
-leaf fn 50 "vs.analyzer/accumulator-6"
+leaf fn 42 "__row-dbop"
+leaf fn 43 "__row-cget"
+leaf fn 44 "__row-mapc"
+leaf fn 45 "__row-flat"
+leaf fn 46 "site: a helper name is taken"
+leaf fn 47 "vs.analyzer/rd-core-ok?"
+leaf fn 48 "site: a core name the emission spells is shadowed"
+leaf fn 49 "vs.analyzer/accumulator-5"
+leaf fn 50 "vs.analyzer/make-vector"
+leaf fn 51 "form-count"
+leaf fn 52 "vs.analyzer/f6-direct-shift-after?"
+leaf fn 53 "site: a meaning shift follows one of the five defs"
+leaf fn 54 "vs.analyzer/accumulator-6"
 inline vs.analyzer/f6-row-no-shift?
 inline vs.analyzer/rd-names-free?
 inline vs.analyzer/rd-trace!

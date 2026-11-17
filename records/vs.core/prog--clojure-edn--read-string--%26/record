@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-edn--read-string--&
 source src/vs/core.vs
 span sha256:f2457c5a211248652840315f936463c2bdc51c595f20ce62fe6421578527a719 473
-module fn fn.wasm sha256:daaac009da1c199fa93b0f3ce4ae601453eebcc822998fa3ae931deaf70fbaed 2704 kind=1
+module fn fn.wasm sha256:c1a2d983b3dd8a80e347c55cbb52304d8160633adbb2ec4ecb95f9902800854a 2740 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-count"
@@ -25,23 +25,24 @@ leaf fn 18 "vs.core/rt-scat"
 leaf fn 19 " cannot be cast to class clojure.lang.Associative"
 leaf fn 20 "vs.core/prog-h-throwable"
 leaf fn 21 "throw-error"
-leaf fn 22 "vs.core/prog--nth--3"
-leaf fn 23 "vs.core/prog-h-cs-text"
-leaf fn 24 "vs.core/rt-strlen"
-leaf fn 25 "vs.core/rt-accnew"
-leaf fn 26 "vs.core/rt-ssub"
-leaf fn 27 "vs.core/rt-first-char"
-leaf fn 28 "vs.core/rt-char-code"
-leaf fn 29 "vs.core/rt-accpush"
-leaf fn 30 "vs.core/rt-accvec"
-leaf fn 31 "vs.core/prog--contains?--2"
-leaf fn 32 "vs.core/rt-text?"
-leaf fn 33 "vs.core/rt-str-char-at"
-leaf fn 34 "vs.core/-c2-get3"
-leaf fn 35 "vs.core/prog-h-edn-read"
+leaf fn 22 "vs.core/flat-promote"
+leaf fn 23 "vs.core/prog--nth--3"
+leaf fn 24 "vs.core/prog-h-cs-text"
+leaf fn 25 "vs.core/rt-strlen"
+leaf fn 26 "vs.core/rt-accnew"
+leaf fn 27 "vs.core/rt-ssub"
+leaf fn 28 "vs.core/rt-first-char"
+leaf fn 29 "vs.core/rt-char-code"
+leaf fn 30 "vs.core/rt-accpush"
+leaf fn 31 "vs.core/rt-accvec"
+leaf fn 32 "vs.core/prog--contains?--2"
+leaf fn 33 "vs.core/rt-text?"
+leaf fn 34 "vs.core/rt-str-char-at"
+leaf fn 35 "vs.core/-c2-get3"
+leaf fn 36 "vs.core/prog-h-edn-read"
 inline vs.core/prog--assoc--3
 inline vs.core/prog--get--3
 inline vs.core/prog-h-cset-count
 inline vs.core/prog-h-edn-cps
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

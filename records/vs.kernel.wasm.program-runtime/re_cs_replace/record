@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/re_cs_replace
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:42f7fc0c4ed2d56a24ea5cf7b0a7fe27f576db4011099e518a94577e3f35f642 102
-module kbody k1.body sha256:a7386b7f5ce5103bbc87bb72959d964d3fe4da1117f28b31d1e2711312c0adaf 13 mode=k1
+module kbody k1.body sha256:39ff2865465e86dfb84eb2903c85437cdbbf9b9c5f508138f12abcf446d9795a 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:clojure.string/replace"
 layout kernel

@@ -1,25 +1,26 @@
 vs-record 1
 name vs.core/prog-h-cpr
 source src/vs/core.vs
-span sha256:8b46f977113a46effc3f64c6fd5fa0f5f78e9173c0c6e1571d984fb0e1bc2cef 370
-module fn fn.wasm sha256:955cba11479487d58f523860684167f0ad9fba24008c57ddbc0f95790f955edf 1433 kind=1
-leaf fn 0 "vs.core/rt-seqat"
-leaf fn 1 "vs.core/rt-nil?"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 " vs-pm-cpr"
-leaf fn 4 "vs.core/rt-var-find"
-leaf fn 5 "vs.core/rt-call2"
-leaf fn 6 "vs.core/prog-h-cpr-meta"
-leaf fn 7 "vs.core/prog-h-cpr-coll?"
-leaf fn 8 "vs.core/prog-h-cpr-coll"
-leaf fn 9 "vs.core/rt-regex?"
-leaf fn 10 "#\""
-leaf fn 11 "vs.core/rt-str1"
-leaf fn 12 "\""
-leaf fn 13 "vs.core/rt-scat"
-leaf fn 14 "vs.core/vs-pr-str"
-leaf fn 15 "vs.core/rt-char?"
-leaf fn 16 "vs.core/prog-h-print1"
+span sha256:1a3cfa20580c8287b320e01a5068795dbed0b009dae8943f7ac697db34c78316 487
+module fn fn.wasm sha256:d08625073e732ced0adb43e6f7fccb240fa4ed6a6bc52a7d5c14dae54334dd8c 1467 kind=1
+leaf fn 0 "vs.core/flat-promote"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 " vs-pm-cpr"
+leaf fn 5 "vs.core/rt-var-find"
+leaf fn 6 "vs.core/rt-call2"
+leaf fn 7 "vs.core/prog-h-cpr-meta"
+leaf fn 8 "vs.core/prog-h-cpr-coll?"
+leaf fn 9 "vs.core/prog-h-cpr-coll"
+leaf fn 10 "vs.core/rt-regex?"
+leaf fn 11 "#\""
+leaf fn 12 "vs.core/rt-str1"
+leaf fn 13 "\""
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 "vs.core/vs-pr-str"
+leaf fn 16 "vs.core/rt-char?"
+leaf fn 17 "vs.core/prog-h-print1"
 inline vs.core/prog-h-cpr-leaf
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

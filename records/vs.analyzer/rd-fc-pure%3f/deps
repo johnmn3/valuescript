@@ -1,0 +1,15 @@
++
+<
+=
+form-count
+form-list?
+form-map?
+form-nth
+form-vector?
+nil?
+vs.analyzer/form-set?
+vs.analyzer/rd-fc-pure-head?
+vs.analyzer/rd-fc-qh
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

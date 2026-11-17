@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--seqable?--1
 source src/vs/core.vs
-span sha256:0c34337f09ec688645adf0f64ed3d6e0b7aa1deee52014ebfedd4749c9925a29 222
-module fn fn.wasm sha256:be3c064e7f06bcbac9bcd4c6f3183cd309483a94c8f4083f3f5965ab0f394be8 2060 kind=1
+span sha256:3b6cc411bba062d95eeb31dfcc4be4c48e3def5b483191f3cde2a4757d19f86b 230
+module fn fn.wasm sha256:cf5029c3df3ef1477a0d93d6c14cca5021afceb740643208245c089d590e4a8c 2085 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-str?"
 leaf fn 2 "vs.core/line-view?"
@@ -16,7 +16,8 @@ leaf fn 9 "vs.core/rt-lazy?"
 leaf fn 10 "vs.core/line-range?"
 leaf fn 11 "vs.core/rt-map?"
 leaf fn 12 "vs.core/prog-h-host-unseqable?"
+leaf fn 13 "vs.core/flat-map?"
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

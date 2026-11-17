@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--underive--3
 source src/vs/core.vs
 span sha256:f25fc170bab7b8105481db908a9337e296e88dd370c082371c6b19d1ae0c4bc7 854
-module fn fn.wasm sha256:9e00f29caa3f7770ad534632e1b2f038d42ca84669989c26918e9ffc71244950 3382 kind=1
+module fn fn.wasm sha256:23ca621db5bf64322f3e0a8b01e1f99d64246ca3cfc8bf9fa8d8405878cac8cc 2803 kind=1
 leaf fn 0 "\x02:parents"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
@@ -20,28 +20,25 @@ leaf fn 13 "disj: not a set: "
 leaf fn 14 "vs.core/rt-jstype"
 leaf fn 15 "vs.core/prog--str--2"
 leaf fn 16 "vs.core/prog--seq"
-leaf fn 17 "vs.core/rt-typed-kind"
-leaf fn 18 "values-equal"
-leaf fn 19 "vs.core/prog-h-rec-dissoc"
-leaf fn 20 "class "
-leaf fn 21 "vs.core/prog-h-class-name"
-leaf fn 22 "vs.core/rt-scat"
-leaf fn 23 " cannot be cast to class clojure.lang.IPersistentMap"
-leaf fn 24 "vs.core/line-view?"
-leaf fn 25 "vs.core/line-view-vec"
-leaf fn 26 "vs.core/rt-passoc"
-leaf fn 27 " cannot be cast to class clojure.lang.Associative"
-leaf fn 28 "vs.core/prog--contains?--2"
-leaf fn 29 "vs.core/rt-map0"
-leaf fn 30 "\x02:descendants"
-leaf fn 31 "\x02:ancestors"
-leaf fn 32 "vs.core/prog--first"
-leaf fn 33 "vs.core/prog--nth--2"
-leaf fn 34 "vs.core/prog--next"
-leaf fn 35 "vs.core/prog--derive--3"
+leaf fn 17 "vs.core/prog--dissoc--2"
+leaf fn 18 "vs.core/line-view?"
+leaf fn 19 "vs.core/line-view-vec"
+leaf fn 20 "vs.core/rt-passoc"
+leaf fn 21 "class "
+leaf fn 22 "vs.core/prog-h-class-name"
+leaf fn 23 "vs.core/rt-scat"
+leaf fn 24 " cannot be cast to class clojure.lang.Associative"
+leaf fn 25 "vs.core/flat-promote"
+leaf fn 26 "vs.core/prog--contains?--2"
+leaf fn 27 "vs.core/rt-map0"
+leaf fn 28 "\x02:descendants"
+leaf fn 29 "\x02:ancestors"
+leaf fn 30 "vs.core/prog--first"
+leaf fn 31 "vs.core/prog--nth--2"
+leaf fn 32 "vs.core/prog--next"
+leaf fn 33 "vs.core/prog--derive--3"
 inline vs.core/prog--assoc--3
 inline vs.core/prog--disj--2
-inline vs.core/prog--dissoc--2
 inline vs.core/prog--make-hierarchy--0
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

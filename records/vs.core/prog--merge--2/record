@@ -1,25 +1,26 @@
 vs-record 1
 name vs.core/prog--merge--2
 source src/vs/core.vs
-span sha256:cdd0ea6f26bebd9596f3f218046087080d1a7363c43e40a83194661e6745057e 762
-module fn fn.wasm sha256:ae6b3691a3dd83da90849637adf4ee71a5f5fbb69c0478984fd86ce87ed7852b 1603 kind=1
-leaf fn 0 "vs.core/prog-h-rec-plain"
-leaf fn 1 "vs.core/rt-nil?"
-leaf fn 2 "vs.core/rt-map?"
-leaf fn 3 "vs.core/rt-map-keys"
-leaf fn 4 "vs.core/rt-map-vals"
-leaf fn 5 "vs.core/rt-count"
-leaf fn 6 "vs.core/rt-seqat"
-leaf fn 7 "vs.core/rt-passoc"
-leaf fn 8 "vs.core/rt-vec?"
-leaf fn 9 "vs.core/rt-vcount"
-leaf fn 10 "values-equal"
-leaf fn 11 "java.lang.IllegalArgumentException"
-leaf fn 12 "Vector arg to map conj must be a pair"
-leaf fn 13 "vs.core/prog-h-throwable"
-leaf fn 14 "throw-error"
-leaf fn 15 "Don't know how to create ISeq from: "
-leaf fn 16 "vs.core/rt-jstype"
-leaf fn 17 "vs.core/prog--str--2"
+span sha256:a572e475ed7470bad9746532d877932ee71fbba8aee91460c9dab36659efd1bb 916
+module fn fn.wasm sha256:b445eb9dfa4bee309b301dff03c1a526f4905915820c829ff37073fef83d572c 1825 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/flat-promote"
+leaf fn 2 "vs.core/prog-h-rec-plain"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-map-keys"
+leaf fn 5 "vs.core/rt-map-vals"
+leaf fn 6 "vs.core/rt-count"
+leaf fn 7 "vs.core/rt-seqat"
+leaf fn 8 "vs.core/rt-passoc"
+leaf fn 9 "vs.core/rt-vec?"
+leaf fn 10 "vs.core/rt-vcount"
+leaf fn 11 "values-equal"
+leaf fn 12 "java.lang.IllegalArgumentException"
+leaf fn 13 "Vector arg to map conj must be a pair"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+leaf fn 16 "Don't know how to create ISeq from: "
+leaf fn 17 "vs.core/rt-jstype"
+leaf fn 18 "vs.core/prog--str--2"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

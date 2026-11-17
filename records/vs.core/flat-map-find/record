@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/flat-map-find
+source src/vs/core.vs
+span sha256:29e94660b5d3e2f286c7b48af24394229f9666599fc62a0fae2cca136e6629be 143
+module fn fn.wasm sha256:a18b95a0dbe50e4d1e8c51c78e4b93cb94252a6e073874e7d0d9577f216a7183 1317 kind=1
+leaf fn 0 "vs.core/flat-map-geom"
+leaf fn 1 "vs.core/flat-map-index-g"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/rt-struct-get"
+leaf fn 6 "vs.core/rt-ssub"
+leaf fn 7 "vs.core/flat-map-row-g"
+leaf fn 8 "vs.core/rt-map-entry"
+inline vs.core/flat-map-entry-g
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

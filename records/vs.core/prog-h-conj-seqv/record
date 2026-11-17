@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-conj-seqv
 source src/vs/core.vs
-span sha256:1d71ebb5201af898b99bb93963738a2a592925b6a520af20af761bc213f84ec1 1992
-module fn fn.wasm sha256:df30ef5d05406a887ebdfddef927e0ef9102aff04ac7a5cbdb995260550552b3 4033 kind=1
+span sha256:3f3f1e1036d4dc5e3afc73580786e47378bb546dde07fc0a64004ecf6c3879d7 2133
+module fn fn.wasm sha256:36c76d176acfabcd02ddb9c8404f03c697690fa88399ee784fd093299f6fb273 4209 kind=1
 leaf fn 0 "vs.core/rt-seqview?"
 leaf fn 1 "vs.core/rt-seq-from-raw"
 leaf fn 2 "vs.core/rt-cons-mark!"
@@ -38,6 +38,9 @@ leaf fn 31 "java.lang.ClassCastException"
 leaf fn 32 "conj: not a collection: "
 leaf fn 33 "vs.core/rt-jstype"
 leaf fn 34 "vs.core/prog--str--2"
+leaf fn 35 "vs.core/flat-map?"
+leaf fn 36 "vs.core/flat-map->map"
+leaf fn 37 "vs.core/prog--conj"
 inline vs.core/prog-h-cat
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

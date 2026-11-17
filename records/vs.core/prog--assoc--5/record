@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--assoc--5
 source src/vs/core.vs
 span sha256:6795fed04bb985b82f1bae7c40c04daff26f2059e7697b96f162198169311358 81
-module fn fn.wasm sha256:02abc657b5d98b0e57150d4bff9ef19d6a029ee9c986a4e7df4f9e592acc7b74 1307 kind=1
+module fn fn.wasm sha256:4bb51c2ec304cb0baf0fae560a98fd295ba197f9544d668c43aeaa7765fc1106 1339 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-vec"
 leaf fn 2 "vs.core/rt-passoc"
@@ -15,6 +15,7 @@ leaf fn 8 "vs.core/rt-scat"
 leaf fn 9 " cannot be cast to class clojure.lang.Associative"
 leaf fn 10 "vs.core/prog-h-throwable"
 leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/flat-promote"
 inline vs.core/prog--assoc--3
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

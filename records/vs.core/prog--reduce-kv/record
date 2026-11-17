@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--reduce-kv
 source src/vs/core.vs
-span sha256:0d051435cf7b182d3b5d92ac5cb743a3a9b79ce87ab1a017aad86fd1a906f580 1845
-module fn fn.wasm sha256:83c35a17a2e59bb0c5e6eb7d1ea779659c98b6e6bf935433b6f4dfab4e41135d 4087 kind=1
+span sha256:f22f3bb52844aab3140a834f9ae307d82d6bd1b866dc3a46ce48ba5ccb8bff69 1980
+module fn fn.wasm sha256:5d83ce867b2298e584b60756d348e1d3f41bf4a41c8ea1b66b256c57bbc23699 4242 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/line-view?"
 leaf fn 2 "vs.core/prog-h-tuple?"
@@ -22,13 +22,15 @@ leaf fn 15 "vs.core/rt-typed-kind"
 leaf fn 16 "vs.core/rt-count"
 leaf fn 17 "vs.core/rt-map-keys"
 leaf fn 18 "vs.core/rt-map-vals"
-leaf fn 19 "vs.core/prog--seq"
-leaf fn 20 "vs.core/prog--first"
-leaf fn 21 "vs.core/rt-nil"
-leaf fn 22 "vs.core/prog--nth--3"
-leaf fn 23 "vs.core/prog--next"
+leaf fn 19 "vs.core/flat-map?"
+leaf fn 20 "vs.core/flat-map-reduce-kv"
+leaf fn 21 "vs.core/prog--seq"
+leaf fn 22 "vs.core/prog--first"
+leaf fn 23 "vs.core/rt-nil"
+leaf fn 24 "vs.core/prog--nth--3"
+leaf fn 25 "vs.core/prog--next"
 inline vs.core/prog-h-kv-map?
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-reduced?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

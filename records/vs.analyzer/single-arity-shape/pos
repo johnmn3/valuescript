@@ -39,8 +39,7 @@ vs-pos 1 relative
 1345 2 11 40 11 89
 1346 2 11 30 12 97
 1348 2 -19 81 -19 111 vs.analyzer/vs-suffix-sym
-1352 2 -24 106 -24 131
-1434 2 -15 59 -15 81
+1352 2 -15 59 -15 81
 1436 2 -15 82 -15 112 vs.analyzer/vs-suffix-sym
 1487 2 -15 59 -15 81
 1491 2 -19 81 -19 111 vs.analyzer/vs-suffix-sym

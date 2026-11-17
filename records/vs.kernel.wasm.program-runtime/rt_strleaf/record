@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_strleaf
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c6aabbcdbb7119b15cbba5e45f5bde0d59d353a361da47caaf3a7fef789c3f2a 78
-module kbody k1.body sha256:98b359901e5d4d1e8680d03ddd0adb4e2910692a8fd21534a24050df9d3180cb 10 mode=k1
+module kbody k1.body sha256:62180f576d7f9057616e6368937d5434632c69fad3c22c76bad8f51dc57fa662 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-rt-strleaf"
 layout kernel

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rec-ext
 source src/vs/core.vs
 span sha256:de74d224dd9452b08b166aa8778c7a42fbf5fcc6aa6d9c841b4898087c1a4cb2 301
-module fn fn.wasm sha256:0e34911ed27e05d1b9ce71400288db803de534de027a5adb8aff39fd989471b3 1548 kind=1
+module fn fn.wasm sha256:0cf0dcccdeccdd1425d32c6f48318107791a62817ca8128e0e6b849801f843f1 1570 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog--seq"
 leaf fn 2 "vs.core/prog--first"
@@ -20,8 +20,9 @@ leaf fn 13 "vs.core/rt-scat"
 leaf fn 14 " cannot be cast to class clojure.lang.Associative"
 leaf fn 15 "vs.core/prog-h-throwable"
 leaf fn 16 "throw-error"
-leaf fn 17 "identity"
-leaf fn 18 "vs.core/prog--with-meta--2"
+leaf fn 17 "vs.core/flat-promote"
+leaf fn 18 "identity"
+leaf fn 19 "vs.core/prog--with-meta--2"
 inline vs.core/prog--assoc--3
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

@@ -7,7 +7,7 @@ vs-pos 1 relative
 1506 2 4 26 4 46 vs.jit-wasm/w5-why-def-set!
 1587 2 2 3 9 10
 1588 2 4 47 4 84
-1600 2 4 66 4 83 vs.jit-wasm/w5-why-frame
+1600 2 -32 7 -20 22 vs.jit-wasm/w5-why-frame
 1951 2 4 47 4 84
 1958 2 2 3 9 10
 1961 2 5 9 5 17

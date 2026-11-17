@@ -5,5 +5,7 @@ vs-pos 1 relative
 352 2 2 39 2 47
 489 2 2 35 2 67
 496 2 2 52 2 66 vs.jit-wasm/w7i-pc-cap
+640 2 -146 15 -125 99 vs.jit-wasm/ir-interop-kind
+834 2 2 52 2 66 vs.jit-wasm/w7i-pc-cap
 1354 2 2 35 2 67
 1355 0 0 0 0 0

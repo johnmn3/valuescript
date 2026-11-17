@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-set--map-invert
 source src/vs/core.vs
 span sha256:a9df60fb78d8961d6bf00be859b04f24df302ead8da4298fa2fdfec3d5970616 246
-module fn fn.wasm sha256:744fab849d46b44e5b5e4306f5ee56cf7fd3c6d89ccdbebe3be3d9fc57f3093c 1359 kind=1
+module fn fn.wasm sha256:f15497b35448efef782116996a9b2f0e625ba26ef2081bafa92f04eed9b6c446 1381 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "vs.core/rt-nil?"
@@ -22,6 +22,7 @@ leaf fn 15 "vs.core/rt-scat"
 leaf fn 16 " cannot be cast to class clojure.lang.Associative"
 leaf fn 17 "vs.core/prog-h-throwable"
 leaf fn 18 "throw-error"
+leaf fn 19 "vs.core/flat-promote"
 inline vs.core/prog--assoc--3
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

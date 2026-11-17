@@ -1,6 +1,7 @@
 == fn
 vs-pos 1 relative
-349 2 2 12 2 30 vs.jit-wasm/ir-type-key
+349 2 -31 5 -31 84 or
+767 2 2 12 2 30 vs.jit-wasm/ir-type-key
 845 2 2 3 14 20
 847 2 4 7 4 24
 946 2 3 5 14 19 cond

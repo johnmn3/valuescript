@@ -1,0 +1,28 @@
+vs-record 1
+name vs.core/flat-map-hooks!
+source src/vs/core.vs
+span sha256:e5fb395578b623dd2819026c0bebcc2d0cf66a0dea35e51bdd836dac6155d4dc 263
+module fn fn.wasm sha256:0d2854c727eaa3556ea4d3f1a3b2643b68326b665d82b5b2957911e3761b2fb8 558 kind=1
+module clo-16b4206894ae499f clo-16b4206894ae499f.wasm sha256:56f5bdfebffddecde4801e26f6218f935e3a99856132b1a91fa0002a2fc30377 353 kind=1 cid=clo-16b4206894ae499f capc=0 argc=1
+module clo-7bb2a1529b90ebcd clo-7bb2a1529b90ebcd.wasm sha256:253722dbd056bb3d015c0333f2d1419d5d62c4a9242b42fe9028abb39fed445f 349 kind=1 cid=clo-7bb2a1529b90ebcd capc=0 argc=1
+module clo-83b5af2ac2f72d9d clo-83b5af2ac2f72d9d.wasm sha256:244d0effb140dbb582cf28f9a66d090695cd46d787e9daf51b6c913ee9543f18 1188 kind=1 cid=clo-83b5af2ac2f72d9d capc=0 argc=3
+leaf fn 0 " vs-flat-map-items"
+leaf fn 1 "clo-16b4206894ae499f"
+leaf fn 2 "vs.core/rt-var-set!"
+leaf fn 3 " vs-flat-map-count"
+leaf fn 4 "clo-7bb2a1529b90ebcd"
+leaf fn 5 " vs-flat-map-eq"
+leaf fn 6 "clo-83b5af2ac2f72d9d"
+leaf clo-16b4206894ae499f 0 "vs.core/flat-map-items"
+leaf clo-7bb2a1529b90ebcd 0 "vs.core/flat-map-n"
+leaf clo-83b5af2ac2f72d9d 0 "values-equal"
+leaf clo-83b5af2ac2f72d9d 1 "vs.core/prog-h-tuple?"
+leaf clo-83b5af2ac2f72d9d 2 " vs-flat-map?"
+leaf clo-83b5af2ac2f72d9d 3 "vs.core/rt-var-find"
+leaf clo-83b5af2ac2f72d9d 4 "vs.core/rt-nil?"
+leaf clo-83b5af2ac2f72d9d 5 "vs.core/rt-call1"
+leaf clo-83b5af2ac2f72d9d 6 "vs.core/rt-truthy?"
+leaf clo-83b5af2ac2f72d9d 7 "vs.core/flat-map-equiv"
+inline vs.core/flat-map?
+layout value collection
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

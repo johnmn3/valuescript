@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--associative?--1
 source src/vs/core.vs
-span sha256:bb41e422ad70fc356cda0771bbfa531bf5cc27cd888d3b0e9fc7b5e3b44316d4 133
-module fn fn.wasm sha256:7c25f6135cacc8b2f8a8969c9bd9eb1593c1ec02c69036e84112e1a04d2156fc 1807 kind=1
+span sha256:ea82efb590c2022862f898298e1a57083e9cdd897a3fd74b4cbb89868f06a20a 141
+module fn fn.wasm sha256:7dbdd2ecbd2f36d6c0f9cdb9b749f431f0d2de464286747de6abc1749da0df9f 1834 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 "vs.core/rt-kvec?"
@@ -15,7 +15,8 @@ leaf fn 8 "vs.core/rt-map?"
 leaf fn 9 "vs.core/rt-set?"
 leaf fn 10 "vs.core/rt-typed-kind"
 leaf fn 11 "vs.core/prog-h-host-obj?"
+leaf fn 12 "vs.core/flat-map?"
 inline vs.core/prog-h-coll-map?
 inline vs.core/prog-h-pred-uvec?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

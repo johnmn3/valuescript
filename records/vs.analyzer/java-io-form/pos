@@ -24,7 +24,7 @@ vs-pos 1 relative
 970 2 11 65 11 82
 1005 2 11 48 11 83 vs.analyzer/accumulator-2
 1032 2 10 46 12 104
-1033 2 -14 40 -14 48
+1033 2 12 65 12 82
 1068 2 12 48 12 103 vs.analyzer/accumulator-4
 1070 2 12 85 12 102
 1105 2 12 48 12 103 vs.analyzer/accumulator-4
@@ -34,24 +34,24 @@ vs-pos 1 relative
 1160 2 13 59 13 79
 1172 2 13 44 16 143 vs.analyzer/accumulator-4
 1174 2 14 85 14 110
-1186 2 -5 21 -5 35 vs.analyzer/accumulator-2
+1186 2 14 70 14 113 vs.analyzer/accumulator-2
 1213 2 14 59 14 114
 1220 2 13 44 16 143 vs.analyzer/accumulator-4
 1222 2 15 74 15 88
-1316 2 -14 20 -14 49 and
+1316 2 15 70 15 153
 1318 2 15 104 15 124 vs.analyzer/rd-slurp-head
 1464 2 15 89 15 127 vs.analyzer/accumulator-2
-1491 2 -14 20 -14 49 and
-1492 2 15 128 15 152 vs.analyzer/accumulator-3
-1526 2 -14 20 -14 49 and
+1491 2 15 70 15 153
+1492 2 -7 18 -7 96 vs.analyzer/accumulator-3
+1526 2 15 70 15 153
 1527 2 15 59 15 154
 1534 2 13 44 16 143 vs.analyzer/accumulator-4
-1536 2 -17 34 -17 64
-1630 2 16 70 16 141
+1536 2 16 74 16 88
+1630 2 -14 50 -14 78 and
 1632 2 16 89 16 113 vs.analyzer/accumulator-2
-1657 2 16 70 16 141
+1657 2 -14 50 -14 78 and
 1658 2 16 114 16 140 vs.analyzer/accumulator-3
-1692 2 16 70 16 141
+1692 2 -14 50 -14 78 and
 1693 2 16 59 16 142
 1700 2 13 44 16 143 vs.analyzer/accumulator-4
 1745 2 13 33 16 144
@@ -64,9 +64,9 @@ vs-pos 1 relative
 1927 2 18 35 18 75 vs.analyzer/accumulator-2
 1954 2 17 33 19 94
 1955 2 19 57 19 74
-1990 2 -15 14 -15 31 vs.analyzer/accumulator-3
+1990 2 19 35 19 93 vs.analyzer/accumulator-3
 1992 2 19 75 19 92
-2027 2 -15 14 -15 31 vs.analyzer/accumulator-3
+2027 2 19 35 19 93 vs.analyzer/accumulator-3
 2063 2 17 33 19 94
 2064 2 17 18 21 100 vs.analyzer/__vs-jsConcat
 2066 2 20 89 20 115

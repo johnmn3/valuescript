@@ -10,9 +10,14 @@ str
 vs.analyzer-scope/nsc-name
 vs.analyzer/f6-direct-sym
 vs.analyzer/make-list
+vs.analyzer/make-vector
 vs.analyzer/rd-aware-index
 vs.analyzer/rd-dyn?
 vs.analyzer/rd-eager-root
+vs.analyzer/rd-fc-aware
+vs.analyzer/rd-fc-in?
+vs.analyzer/rd-fc-record!
+vs.analyzer/rd-flat-var?
 vs.analyzer/rd-force-form
 vs.analyzer/rd-reads?
 vs.analyzer/rd-record!

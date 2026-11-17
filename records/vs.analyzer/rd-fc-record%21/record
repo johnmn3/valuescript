@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/rd-fc-record!
+source src/vs/analyzer.vs
+span sha256:c1a2dabaefab3fc0b99ab4c2c01be0aa3ac252e16d0414571f18e5ed530436b6 682
+module fn fn.wasm sha256:1bc0857b9e2811a3b036fbfe735e9456bb4ca384f1e2d6b5d80ef266459ab29d 1814 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/rd-forms"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "count"
+leaf fn 5 "nth"
+leaf fn 6 "vs.analyzer/rd-reads?"
+leaf fn 7 "vs.analyzer/rd-dyn?"
+leaf fn 8 "vs.analyzer/rd-fc-on"
+leaf fn 9 "reset!"
+leaf fn 10 "flat"
+leaf fn 11 "vs.analyzer/rd-record!"
+leaf fn 12 "VSF: "
+leaf fn 13 " is a flat def (the ROW site answers a flat map; its readers are cursor sites or force it)"
+leaf fn 14 "str"
+leaf fn 15 "vs.analyzer/rd-trace-mode"
+leaf fn 16 "values-equal"
+leaf fn 17 "VS_ROW_TRACE"
+leaf fn 18 "System/getenv"
+leaf fn 19 "1"
+leaf fn 20 "VS_ROW_TRACE "
+leaf fn 21 "println"
+inline vs.analyzer/rd-earlier-reads?
+inline vs.analyzer/rd-trace!
+layout value
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

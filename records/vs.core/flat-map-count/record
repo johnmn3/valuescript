@@ -1,0 +1,9 @@
+vs-record 1
+name vs.core/flat-map-count
+source src/vs/core.vs
+span sha256:405c37d2ecd645b88868f07c1c7b8bbdc54a143c84aa67a32f3818ebc4b83cb8 60
+module fn fn.wasm sha256:622f371bd7d814bb697cda8a5ed78e81e0e15295b68c18d3aaa756df0a2d4ec0 386 kind=1
+leaf fn 0 "vs.core/flat-map-geom"
+leaf fn 1 "vs.core/rt-seqat"
+layout none
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

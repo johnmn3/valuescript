@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-line-at
 source src/vs/core.vs
 span sha256:ca4f660251206a70c33722a87131b33707df8b8c24ce54c0bcef07d6f497b4f4 612
-module fn fn.wasm sha256:e616d36b26962047811792d75c9e4c61a2ab244b3ca3e91ab866b89516821c34 2680 kind=1
+module fn fn.wasm sha256:e324568733ea7eacb97421ee284bdbeed96bfb8dc133b3e8a2d7f4b6842b46d2 2724 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-struct-get"
 leaf fn 2 "js/kr.runtime_deref"
@@ -29,9 +29,10 @@ leaf fn 22 "vs.core/rt-scat"
 leaf fn 23 " cannot be cast to class clojure.lang.Associative"
 leaf fn 24 "vs.core/prog-h-throwable"
 leaf fn 25 "throw-error"
-leaf fn 26 "vs.core/lazy-cas!"
+leaf fn 26 "vs.core/flat-promote"
+leaf fn 27 "vs.core/lazy-cas!"
 inline vs.core/line-range-eol
 inline vs.core/line-range-line
 inline vs.core/line-view-vec-put
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

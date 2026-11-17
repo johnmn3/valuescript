@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--counted?--1
 source src/vs/core.vs
 span sha256:ba84d986a3c7a5304c708850bb19f6b15e7e285890aece3d2a92dcba1643c3f2 331
-module fn fn.wasm sha256:4b7c89b6cd15e4b7e8b59409f3e8de034f342ac21f13ef051ead6c1beadaf9de 1957 kind=1
+module fn fn.wasm sha256:db7b289a5a41861390883dd8cb2af9f96278961fc105e044f1a26d9714c79145 1982 kind=1
 leaf fn 0 "vs.core/rt-arr-kind"
 leaf fn 1 "vs.core/rt-cell?"
 leaf fn 2 "values-equal"
@@ -17,7 +17,8 @@ leaf fn 10 "vs.core/rt-cons?"
 leaf fn 11 "vs.core/rt-map?"
 leaf fn 12 "vs.core/rt-typed-kind"
 leaf fn 13 "vs.core/prog-h-host-obj?"
+leaf fn 14 "vs.core/flat-map?"
 inline vs.core/prog-h-coll-map?
 inline vs.core/prog-h-pred-vec?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

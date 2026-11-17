@@ -7,7 +7,7 @@ module clo-28c8901af02825a9 clo-28c8901af02825a9.wasm sha256:0df7693a0a588f54ac3
 module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:8291a7a0dd7e634c66f41edb2100fb296e132871e001468ed9de5b60033f1f0c 363 kind=1 cid=clo-2cf8bce5e31ddba1 capc=2 argc=0
 module clo-9b7790a347cb854f clo-9b7790a347cb854f.wasm sha256:b3552e30ba037d397b4e648a2e123711ce456e1b94960a4d48a45fd465a3ab45 730 kind=1 cid=clo-9b7790a347cb854f capc=0 argc=1
 module clo-1c15f8f47b70d389 clo-1c15f8f47b70d389.wasm sha256:dd61a018e89796e1b0d0afd83ea25d1a90b218efe4498fa86596158e87d7fc7d 2140 kind=1 cid=clo-1c15f8f47b70d389 capc=2 argc=1
-module clo-68b3ee99eca64bd8 clo-68b3ee99eca64bd8.wasm sha256:aeed76912b2d0611de4d43aa38ba06a4da8b7649e8ed047b12ff176a5c8e1cd2 1017 kind=1 cid=clo-68b3ee99eca64bd8 capc=2 argc=1
+module clo-68b3ee99eca64bd8 clo-68b3ee99eca64bd8.wasm sha256:e69c28fae4e2ee10ad8e7ba534c4e40cb6e82f4c4832c6aaf7146f382008b39d 1039 kind=1 cid=clo-68b3ee99eca64bd8 capc=2 argc=1
 leaf fn 0 "clo-28c8901af02825a9"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/prog-h-fold-cache"
@@ -70,10 +70,11 @@ leaf clo-68b3ee99eca64bd8 9 "vs.core/rt-scat"
 leaf clo-68b3ee99eca64bd8 10 " cannot be cast to class clojure.lang.Associative"
 leaf clo-68b3ee99eca64bd8 11 "vs.core/prog-h-throwable"
 leaf clo-68b3ee99eca64bd8 12 "throw-error"
+leaf clo-68b3ee99eca64bd8 13 "vs.core/flat-promote"
 inline vs.core/prog--assoc--3
 inline vs.core/prog--get--2
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-fold-slice-key
 inline vs.core/prog-h-reduced?
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=6fa537d001dfd69c6b8fe2af0c81b2bd53f0fc42e545591bf1212fc39a256d3f
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af

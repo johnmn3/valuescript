@@ -7,7 +7,7 @@ vs-pos 1 relative
 612 2 4 23 4 41 vs.jit-wasm/w5-compare?
 938 2 4 7 4 42 and
 1022 2 3 5 123 53 cond
-1024 2 4 7 4 42 vs.jit-wasm/call-arg
+1024 2 9 16 9 33 vs.jit-wasm/call-arg
 1081 2 9 7 32 14
 1083 2 10 16 10 33 vs.jit-wasm/call-arg
 1140 2 9 7 32 14

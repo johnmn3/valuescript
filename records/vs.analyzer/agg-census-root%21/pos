@@ -13,7 +13,8 @@ vs-pos 1 relative
 517 2 2 3 11 9
 519 2 6 5 9 86
 531 2 7 13 9 85
-536 2 -13 44 -13 137
+536 2 -16 30 -16 48
+593 2 -13 44 -13 137
 673 2 -17 24 -17 138 vs.analyzer/agg-vec-append
 675 2 8 50 8 68
 682 2 -21 26 -19 32
@@ -25,16 +26,14 @@ vs-pos 1 relative
 728 2 9 60 9 79
 809 2 9 42 9 80 vs.analyzer/agg-vec-append
 811 2 -31 22 -31 47 vs.analyzer/agg-census-def-like?
-929 2 -16 30 -16 48
-934 2 -31 22 -31 47 vs.analyzer/agg-census-def-like?
+840 2 -16 30 -16 48
 988 2 -1 11 -1 96
-1074 2 -31 22 -31 47 vs.analyzer/agg-census-def-like?
+1074 2 -16 30 -16 48
 1198 2 -5 5 -5 54 or
-1208 2 -31 22 -31 47 vs.analyzer/agg-census-def-like?
+1208 2 -16 30 -16 48
+1209 2 -31 22 -31 47 vs.analyzer/agg-census-def-like?
 1219 2 9 42 9 80 vs.analyzer/agg-vec-append
 1226 2 -17 44 -17 137
-1230 2 -16 30 -16 48
-1239 2 -17 44 -17 137
 1260 2 7 13 9 85
 1261 2 6 5 9 86
 1268 2 2 3 11 9
@@ -42,5 +41,4 @@ vs-pos 1 relative
 1281 2 10 28 10 38
 1315 2 10 5 10 39
 1369 2 2 3 11 9
-1374 2 -6 82 -6 93
-1378 0 0 0 0 0
+1374 0 0 0 0 0
