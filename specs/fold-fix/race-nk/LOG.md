@@ -778,3 +778,38 @@ Defect caught by that check before it shipped: the first build wrote the COL tup
 cursor never reads the kind, eve's reader would have refused it; fixed (23 04 0A) before the dump.
 Next: the semantic question the product must answer before stage 2 is designed — Clojure keeps one map value's
 keys/vals/seq in one order; a cursor in key-byte order and a forced HAMT in hash order would show two.
+
+## 2026-11-16 11:36 PM ET — VSF: iteration order settled (exact, offline), and the change list FROZEN (rule 22; coop rule 2)
+ORDER. Clojure keeps one map value's keys / vals / seq in one order. A cursor in eve's key order and a forced HAMT in
+hash order would show two orders for one value (e.g. names from an aware mapv zipped with a forced (vals m)). VS's HAMT
+is canonical (hamt.vs hm_build_entries: "the map is the one the hm_assoc_off chain over the same pairs makes, node for
+node"), so its order is a function of the keys: the hash is kernel xxh3_128 over the STORED key — a string key is
+[0x01][utf-8 bytes] (kmap.vs tks) — and a node lists its single-key slices first, then its children, in bit order
+(node_dump_kv / hm_keys), slices 5 bits from the 16-byte digest (mask_hash: the last byte read alone), a full-hash
+collision bucket in key-byte order. MEASURED: flat/probe/champ_order.py (kernel.wasm's own exported xxh3_128 under the
+Python wasmtime package, the repo's SharedMemory override) predicts a real VS map's (keys m) order EXACTLY on five key
+sets — NK1's 407 stations and random 9 / 12 / 50 / 3,000-key sets with multi-byte UTF-8 (hord.vs dumps; 7 and 10 root
+singletons in the small sets). So the cursor walks rows in the HAMT's own order, and the flat map is invisible: every
+answer equals the HAMT's, order included. xxh3_128 is not reachable from .vs today (only an aegis-side .vs port in
+atom.broker), so the unit gains ONE program_runtime export — a kernel-port landing.
+OWNERSHIP. The other lane's pair-17 list (PROGRESS.md, 10:20 PM ET, posted before this lane's 11:11 PM claim) owns the
+__row-* helpers and rt-row-map. This unit's footprint in those forms is exactly three token edits, listed below as R1-R3;
+whichever pair lands second carries the other's edit (coop rule 2: first poster mints, the other takes the record).
+FROZEN CHANGE LIST (pair R7, one landing; kernel-port re-encode of program_runtime only, no kernel-rebuild):
+- program_runtime.vs P1: export prog:vs.core/rt-xxh3-128! [addr len out] — kernel/xxh3_128 over the span into 16 bytes.
+- core.vs (new forms only): C1 the FlatMap shape (fields chunk, order; the deferred-text registry pattern) · C2
+  flat-map? · C3 flat-map (constructor) · C4 flat-map->map (the force: a transient build in the order leaf's order) ·
+  C5 flat-map-row (row i as the vector the HAMT held) · C6 flat-map-get (binary search in eve key order).
+- analyzer.vs: H1 new helper text (my forms) — __row-flat [w]: the merged window → the EVS1 chunk leaf + the order leaf
+  (n u32, the HAMT's order) → a FlatMap; nil for n <= 8 (an array map's insertion order is kept by the HAMT path); no
+  helper calls itself (an explicit stack walks the CHAMP order). H2 rd-helper-text puts it first. R1 rd-tpl-19 __row-map:
+  ask (__row-flat w) before rt-row-map. R2 rd-tpl-19 and R3 rd-tpl-21: the (map? r) / (map? c) checks also take a
+  FlatMap. A1 rd-names-free?: the new names. A2 rd-rewrite: a ROW site's def recorded as deferred kind "flat"; a later
+  form whose every read of it is a cursor site reads it raw (no force). A3 rd-force-form: the flat arm (flat-map->map).
+  A4 rd-fc-* (new): the cursor sites — (mapv F m) with F (fn [[k v]] …) (EAGERMAP's mapv included); (reduce F init
+  (vals m)) and (reduce F init (map G (vals m))) with G a one-parameter fn literal of pure core calls; (count m);
+  (get m k) / (get m k nf). (nth v J) of a row with an integer literal J is one load; any other use of v gets the row
+  vector. reduce honours reduced. Every site keeps the form as written as its arm for a var that is not flat.
+Tests the change names (run after the landing): flatsem (a program and its early-forced twin print identical output —
+orders, values, get/count, reduced); vanilla v500k / m5 at 1w and 4w, repeat and cold, hashes = cfast; eve's JVM
+reader over the landed chunk (xp/vsfread.clj).

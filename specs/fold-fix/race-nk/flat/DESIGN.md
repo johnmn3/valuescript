@@ -53,3 +53,13 @@ key bytes. Cold and repeat runs both take it; the fold store's bytes can be the 
 - rt-row-map's share of a repeat run (11.6% today) under 1%; the phases form (11.3%) under 1% after stage 2.
 - the semantics probe (bin/tupsem.vs's checks, extended to a flat map: get, find, keys, vals, seq, =, hash, print,
   assoc → promotes) all ok.
+
+## Revised 2026-11-16 after the probe (supersedes "The value" / "Reads" above where they differ)
+- The chunk IS eve's EVS1 packed chunk (FORMAT-V1), not a VS-only "VSF1" layout: KMAP root, a utf-8 key COL (n+1 u32
+  offsets), a VEC of i64 COL tuples, keys in eve's key-byte order (string scalar bytes [0x05][len][utf-8]: length first).
+  Eve's JVM reader reads it (LOG, probe entry). A second leaf holds the HAMT iteration order (n u32).
+- No read arms across core: the flat map lives only in a deferred def (the analyzer's rd machinery — slurp's deferred
+  text and the file-range lines use it today). A form whose every read is a cursor site reads it raw; any other read is
+  preceded by the force (rd-force-form), which builds the HAMT. So nothing outside the analyzer's sight ever sees it.
+- Cursor order = the HAMT's order exactly (kernel xxh3_128 over [0x01][bytes], CHAMP walk) — measured exact on five
+  key sets. The frozen change list is in LOG.md.
