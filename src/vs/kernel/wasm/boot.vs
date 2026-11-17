@@ -14541,6 +14541,15 @@
              (wasm/set! t0 (ses_now ss))
              (wasm/set! pg0 (wasm/memory-size))
              (wasm/set! pf (program/fnth acc pfi))
+             ;; A FORM, OR THE REQUEST STOPS NAMED (the macro lane U4, 2026-11-17): an element no block can be — negative,
+             ;; or past the memory's end — is an E row `E <id> <form> 6 <element> <forms> <unrolls> -`, and the request's
+             ;; forms end there. MEASURED before (image 0531c38e, VS_EMBED_NO_SIGNALS=1): eve.flat.chunk's whole prelude
+             ;; trapped "out of bounds memory access" in ses_defhead's first load of the form after the last one compiled
+             ;; (frames session → ses_unit → ses_defhead → the K1 load); without the knob, wasmtime's own assertion
+             ;; `fault.is_none()`, a panic that names nothing
+             (wasm/when (wasm/bit-or (wasm/< pf 0) (wasm/>=u pf (wasm/shl (wasm/memory-size) 16)))
+               (ses_row ss 69 id pfi 6 pf pnf nu 0)
+               (wasm/br fd))
              ;; THE TOP-LEVEL FORM (Clojure's Compiler.eval; analyzer.vs ses-top-forms, where the rule and its measurement
              ;; are): before a form's stage 2 the analyzer is asked for the forms that take its place — a top-level `do`'s
              ;; own forms, a macro call's one expansion — and they are spliced into the request's forms, so each is compiled
