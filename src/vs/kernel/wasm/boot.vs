@@ -195,7 +195,6 @@
      ;; since the per-form compile arm (Branch A): the marks come from the def-index.
      (wasm/import program/premark1 [:i32] :- :none)
      (wasm/import program/defindex [:i32])   ;; Branch A: every def's name marks from the unit's reader forms, set before its first form emits (the emit aid $premark's whole-file IR walk used to provide; a program sibling, not a compiler import — the frozen pair exports no such analyzer entry)
-     (wasm/import program/defmarks [:i32])   ;; the def-index's MARK pass alone: THE TOP-LEVEL FORM's re-index after an unroll (ses_unit)
      (wasm/import program/unitnext [])
      (wasm/import program/leg:fn-fi [:i32 :i32])   ;; THE SESSION: does the image define a name (a member, at an arity) — ses_imgp (U2.2, D4-71 (iii)); program-runtime exports fn_fi as leg:fn-fi only
      (wasm/import program/defsetwrap [:i32 :i32])   ;; THE SESSION'S VALUE DEF (D9-58): `(vs.core/rt-def-set! "<name>" init)`
@@ -14687,7 +14686,8 @@
      (wasm/defn- ses_unit {:return :none} [stg ss id src name load]
        (wasm/let [acc 0 why 0 pnf 0 pfi 0 pf 0 pct 0 pnode 0 pir 0 prn 0 prj 0 nd 0 len 0 prc 0 m0 0 nerr 0 dcl 0 r0 0
                   t0 :- :i64 0 t1 :- :i64 0 t2 :- :i64 0 tr :- :i64 0 pg0 0 pg1 0 pg2 0
-                  nsp 0 sb 0 ck 0 ce 0 hd 0 rec0 0 deps 0 nerr0 0 k 0 inl 0 ii 0 un 0 nu 0 ldn 0]
+                  nsp 0 sb 0 ck 0 ce 0 hd 0 rec0 0 deps 0 nerr0 0 k 0 inl 0 ii 0 un 0 nu 0 ldn 0
+                  udo 0 sl 0 sj 0 sk 0]
          (wasm/set! tr (ses_now ss))
          (wasm/drop (program/srcbegin name 0 src 0))
          (wasm/set! why
@@ -14755,28 +14755,30 @@
                          (wasm/i32-load ss :offset 1404)))
                      -1)))
                (wasm/when (wasm/bit-and (wasm/= why -1) (wasm/not= un acc))
-                 ;; THE UNROLL'S ROW (the macro lane U4 diagnostic): `U <id> <form> <unrolls> <forms before> <forms after> 0
-                 ;; <the form's head>`, so a bad element names the unroll that put it there (ses_wdump's W rows)
-                 (ses_row ss 85 id pfi nu pnf (program/uzp1 (program/fc un)) 0
-                   (wasm/if (wasm/bit-and (wasm/>u pf 65535) (wasm/<u (wasm/+ pf 28) (wasm/shl (wasm/memory-size) 16)))
-                     (wasm/if (wasm/= (wasm/i32-load pf) 1818850164)   ;; 'list' (nested: bit-and reads both sides)
-                       (wasm/if (wasm/>u (wasm/i32-load pf :offset 24) 65535)
-                         (wasm/if (kernel/string_is_string (wasm/i32-load pf :offset 24)) (wasm/i32-load pf :offset 24) 0)
-                         0)
-                       0)
-                     0))
                  (wasm/set! nu (wasm/+ nu 1))
+                 ;; THE DEF-INDEX COUNTS A FORM ONCE (the macro lane, 2026-11-17): its first pass marks a name seen (rs:) and,
+                 ;; seen again, DEFINED TWICE (rp:) — which lifts the def's body under a private name and leaves earlier
+                 ;; direct calls of the name bound to nothing. It walked every reader form already, descending into a `do`;
+                 ;; so a `do`'s unroll indexes nothing again, and a macro's unroll indexes only the forms its expansion put in
+                 ;; (new text). MEASURED before (image 6b2f7ccc): defindex ran over the whole list after each of eve's 23
+                 ;; unrolls, every eve.flat.chunk def became `hb<name>#<site>`, and the linked flat1 named 163 unresolved
+                 ;; callees (buf-u8, read-value …) and trapped out of bounds; cut: `(declare f) (defn g [] (f 1 2))
+                 ;; (do (defn- f [a b] …))` — RUN-TRIP dc.lib/f, where JVM Clojure runs it
+                 (wasm/set! udo (ses_do_form_p pf))
+                 (wasm/set! sk (wasm/- (program/uzp1 (program/fc un)) pnf))   ;; forms inserted, less the one replaced
                  (wasm/set! acc un)
                  (wasm/set! pnf (program/uzp1 (program/fc acc)))
                  (wasm/set! nsp -1)
-                 ;; the spliced forms' def marks — the MARK pass alone ($defmarks), never the count pass again: the request's
-                 ;; defs were counted once, at its start, and a second count in one unit makes every fn def of the request
-                 ;; "defined twice" (program_runtime $dfcount: rs: then rp:), lifted to its var while the first pass's fn:
-                 ;; mark still links its calls by name. MEASURED before (race-nk flat U5, merged dev image ec39179583eaa712,
-                 ;; u5/probes/dcl2.vs): `(declare f) (do (defn- g [x] (f x)) (defn- f [x] (inc x)))` dumped g and f as
-                 ;; lifted bodies (`hbdcl2/f#…`) and the linked program tripped `RUN-TRIP form 5 dcl2/f` (an unresolved
-                 ;; callee) — eve.flat.chunk's #?(:clj (do … (defn- scan! …))): flat1's `RUN-TRIP … eve.flat.chunk/scan!`
-                 (wasm/drop (program/defmarks acc))
+                 (wasm/when (wasm/zero? udo)
+                   (wasm/set! sl (program/accnew))
+                   (wasm/set! sj pfi)
+                   (wasm/block sd
+                     (wasm/loop slp
+                       (wasm/br-if sd (wasm/bit-or (wasm/> sj (wasm/+ pfi sk)) (wasm/>= sj pnf)))
+                       (wasm/set! sl (program/accpush sl (program/fnth acc sj)))
+                       (wasm/set! sj (wasm/+ sj 1))
+                       (wasm/br slp)))
+                   (wasm/drop (program/defindex sl)))
                  (wasm/br fl)))
              ;; THE MACROS POSTURE is a compile (U2.4 K1): a declare compiles as the compile compiles it, a nil var's record —
              ;; MEASURED before: macros_by_name_test's `(declare m9-declared-a)` read back a fn by name, `(nil? #object[fn])`
@@ -16888,4 +16890,20 @@
              (ses_row ss 87 id j e w0 w16 0 tx)
              (wasm/set! j (wasm/+ j 1))
              (wasm/br l)))))
+     ;; a reader form that is `(do …)` — its head the symbol `do`, bare or clojure.core's / cljs.core's (analyzer.vs
+     ;; ses-top-forms' rule) — 1, else 0
+     (wasm/defn- ses_do_form_p [pf]
+       (wasm/let [h 0 nm 0]
+         (wasm/when (wasm/<=u pf 65535) (wasm/return 0))
+         (wasm/when (wasm/>=u (wasm/+ pf 28) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load pf) 1818850164) (wasm/return 0))   ;; 'list'
+         (wasm/when (wasm/< (wasm/i32-load pf :offset 16) 1) (wasm/return 0))
+         (wasm/set! h (wasm/i32-load pf :offset 24))
+         (wasm/when (wasm/<=u h 65535) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string h)) (wasm/return 0))
+         (wasm/when (wasm/not= (sbyte h 0) 1) (wasm/return 0))   ;; a symbol
+         (wasm/set! nm (runtime/runtime_sym_name h))
+         (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+         (wasm/when (wasm/not= (kernel/string_length nm) 2) (wasm/return 0))
+         (wasm/bit-and (wasm/= (sbyte nm 0) 100) (wasm/= (sbyte nm 1) 111))))   ;; "do"
      ))

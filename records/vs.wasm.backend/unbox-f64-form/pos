@@ -17,8 +17,10 @@ vs-pos 1 relative
 537 2 8 40 8 111
 542 2 8 64 8 99
 558 2 8 100 8 110 vs.wasm.backend/slab-end
-788 2 -93 82 -93 102
-813 2 8 100 8 110 vs.wasm.backend/slab-end
+774 2 -93 82 -93 102
+781 2 8 100 8 110 vs.wasm.backend/slab-end
+926 2 -140 56 -140 68
+951 2 8 100 8 110 vs.wasm.backend/slab-end
 1003 2 8 40 8 111
 1010 2 9 15 9 54
 1024 2 10 15 14 68

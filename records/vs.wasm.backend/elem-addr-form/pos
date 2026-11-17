@@ -1,7 +1,9 @@
 == fn
 vs-pos 1 relative
+321 2 -22 45 -22 86 vs.wasm.backend/ld32
+323 0 0 0 0 0
 325 2 4 3 4 89
 330 2 4 25 4 54
-346 2 -6 11 -6 58 or
+346 2 -3 22 -3 99 vs.wasm.backend/slab-guard-form
 362 2 4 3 4 89
 369 0 0 0 0 0

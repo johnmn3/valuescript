@@ -19,6 +19,8 @@ vs-pos 1 relative
 744 2 8 7 8 50 and
 824 2 5 5 22 71 cond
 826 2 8 51 8 75 vs.wasm.backend/d-rung-neg
+877 2 1 1 22 73 defn
+892 2 8 51 8 75 vs.wasm.backend/d-rung-neg
 1152 2 5 5 22 71 cond
 1153 2 9 12 9 21
 1166 2 9 7 9 32 and

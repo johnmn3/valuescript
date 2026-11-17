@@ -330,24 +330,24 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
   [x]
   (or (get (meta x) :type) (class-of x)))
 
-;; THE ARRAY CLASSES (race-nk flat U5, 2026-11-17). A Java array's class is named by its JVM descriptor — "[B" a byte[],
-;; "[J" a long[], "[Ljava.lang.String;" a String[], "[[I" an int[][] — and ValueScript's arrays answer exactly those
-;; names (class-name-of below → vs.core/prog-h-arr-class), so Class/forName knows a descriptor whose component it knows,
-;; as the JVM's does; any other "[…" name stays ClassNotFoundException. MEASURED before (eve's flat1.vs on the merged dev
-;; image ec39179583eaa712, eve 7d31693870): eve.flat.chunk/host-bytes? — `(instance? (Class/forName "[B") x)`, the :clj
-;; arm a .cljc read takes — threw `java.lang.ClassNotFoundException "[B"` at the program's first fc/pack (RUN-TRIP form 5).
-(declare known-class?)
-(def array-primitive-descriptors #{"B" "S" "I" "J" "F" "D" "C" "Z"})
+(defn known-class?
+  "is `fqcn` a class this runtime knows: a built-in one or a registered one"
+  [fqcn]
+  (not (nil? (class-info fqcn))))
+
 (defn array-descriptor?
-  "is `n` the name of an array class whose component this runtime knows: a primitive's (\"[B\" … \"[Z\"), a known
-   class's (\"[L<fqcn>;\"), or another such array's (\"[[I\")"
-  [n]
-  (and (string? n) (clojure.string/starts-with? n "[")
-       (let [c (subs n 1)]
-         (or (contains? array-primitive-descriptors c)
-             (and (clojure.string/starts-with? c "L") (clojure.string/ends-with? c ";")
-                  (known-class? (subs c 1 (- (count c) 1))))
-             (array-descriptor? c)))))
+  "is `nm` a JVM array class name, as Class/forName takes one: `[` then a primitive's code (B S I J F D C Z), `L<a known
+   class>;`, or another array's name — `[B` (byte[]), `[[I`, `[Ljava.lang.String;`. class-name-of names an array so
+   (vs.core/prog-h-arr-class)."
+  [nm]
+  (and (string? nm) (> (count nm) 1) (= (subs nm 0 1) "[")
+       (let [r (subs nm 1)
+             n (count r)]
+         (or (contains? #{"B" "S" "I" "J" "F" "D" "C" "Z"} r)
+             (and (> n 2) (= (subs r 0 1) "L") (= (subs r (dec n)) ";") (known-class? (subs r 1 (dec n))))
+             (array-descriptor? r)))))
+
+;; Class.getComponentType's name (race-nk flat U5, java.lang.Class getComponentType reads it)
 (defn array-component-name
   "Class.getComponentType's name for an array descriptor — a primitive's name, a class's fqcn, an inner array's
    descriptor — nil for a name that is no array class"
@@ -359,17 +359,15 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
             (clojure.string/starts-with? c "[") c
             :else (subs c 1 (- (count c) 1))))))
 
-(defn known-class?
-  "is `fqcn` a class this runtime knows: a built-in one, a registered one, or an array of a component it knows"
-  [fqcn]
-  (or (not (nil? (class-info fqcn))) (array-descriptor? fqcn)))
-
 (defn for-name
-  "`(Class/forName name)`: the Class of a known class (built-in or registered), else java.lang.ClassNotFoundException; a nil name is the JVM's NullPointerException"
+  "`(Class/forName name)`: the Class of a known class (built-in or registered) or of an array (array-descriptor?), else
+   java.lang.ClassNotFoundException; a nil name is the JVM's NullPointerException. MEASURED before (the macro lane,
+   2026-11-17): `(instance? (Class/forName \"[B\") (byte-array 2))` threw ClassNotFoundException `[B` (JVM: true) —
+   eve.flat.chunk's byte-array test on the :clj arm, the first throw of eve's flat1 once it linked"
   [nm]
   (if (nil? nm)
     (throw! "java.lang.NullPointerException" "")
-    (if (and (string? nm) (known-class? nm))
+    (if (and (string? nm) (or (known-class? nm) (array-descriptor? nm)))
       (class-for nm)
       (throw! "java.lang.ClassNotFoundException" (str nm)))))
 

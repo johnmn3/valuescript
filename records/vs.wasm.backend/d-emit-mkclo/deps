@@ -5,7 +5,9 @@
 >=
 true?
 vs.compiler-utils/dsl-list1
+vs.compiler-utils/dsl-list3
 vs.compiler-utils/dsl-list4
+vs.compiler-utils/dsl-list6
 vs.compiler-utils/form-concat
 vs.compiler-utils/form-range
 vs.compiler-utils/pair

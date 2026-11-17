@@ -5,6 +5,8 @@ vs-pos 1 relative
 386 2 7 13 7 88
 473 2 7 62 7 82
 509 2 7 27 7 87 vs.wasm.backend/d-w6-emit-host-operand-unboxed
+590 2 -24 101 -24 117
+594 2 7 27 7 87 vs.wasm.backend/d-w6-emit-host-operand-unboxed
 729 2 7 13 7 88
 730 2 6 3 10 131
 732 2 8 17 8 36

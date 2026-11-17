@@ -11,7 +11,8 @@
 #      merge removed dropped;
 #   4. records.py check of the result (stale 0 · doubled 0 wanted), then the records copied back into the worktree.
 # One log per step under /home/user/w/runs/u5/mint/ (U5_MINT_DIR); every failure writes a DIE line. Nothing detached.
-# U5_PORTS (the "<port>:<ns>" list to re-encode) and U5_CORPUS=0 (no corpus mint) scope a later unit's re-mint.
+# U5_PORTS (the "<port>:<ns>" list to re-encode), U5_CORPUS_FILES (the corpus files of the one serial mint) and
+# U5_CORPUS=0 (no corpus mint) scope a later unit's re-mint.
 set -uo pipefail
 U5=/home/user/w/wt/u5; M=/home/user/w/wt/u5mint; D=${U5_MINT_DIR:-/home/user/w/runs/u5/mint}
 mkdir -p $D; LOG=$D/driver.log; exec >>$LOG 2>&1
@@ -65,7 +66,9 @@ for name in ['mx-stamp', 'mx-stamp-arity', 'ses-load-now-form?', 'ses-mx-registe
     hit = [e for e in os.listdir(os.path.join(root, 'vs.analyzer')) if urllib.parse.unquote(e) == name]
     for h in hit: shutil.rmtree(os.path.join(root, 'vs.analyzer', h)); print('dropped vs.analyzer/' + h)
 PY
-step mint-corpus 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/analyzer.vs=src/vs/analyzer.vs src/vs/analyzer_scope.vs=src/vs/analyzer_scope.vs src/vs/core.vs=src/vs/core.vs src/vs/reader.vs=src/vs/reader.vs' _ "$M" "$D/mint-work" "$D/records" || die "mint corpus: $(grep -a 'E \|Unable\|FAIL\|refused' $D/mint-corpus.log | head -3 | tr '\n' '|' | cut -c1-400)"
+CORPUS_FILES="${U5_CORPUS_FILES:-src/vs/analyzer.vs src/vs/analyzer_scope.vs src/vs/core.vs src/vs/reader.vs}"; specs=(); for f in $CORPUS_FILES; do specs+=("$f=$f"); done
+say "corpus mint: $CORPUS_FILES"
+step mint-corpus 3600 bash -c 'r=$1 w=$2 t=$3; shift 3; cd "$r" && python3 vs/toolchain/mint-records "$w" "$t" --into-existing --serial "$@"' _ "$M" "$D/mint-work" "$D/records" "${specs[@]}" || die "mint corpus: $(grep -a 'E \|Unable\|FAIL\|refused' $D/mint-corpus.log | head -3 | tr '\n' '|' | cut -c1-400)"
 grep -aE 'RECORDS-WRITE|MINT-RECORDS-SERIAL|RECORDS-SKIPPED' $D/mint-corpus.log | cut -c1-200 | head -6
 else say "corpus mint skipped (U5_CORPUS=0: no corpus file changed)"; fi
 step records-check 600 bash -c 'cd "$1" && python3 vs/toolchain/records.py check "$2"' _ "$M" "$D/records"

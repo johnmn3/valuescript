@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-mkclo
 source src/vs/wasm/backend.vs
-span sha256:a25dbbccf60d4c5bc967cc7374861da335ff3df4c043275c39338f810d9bacce 3203
-module fn fn.wasm sha256:638386d83468a895ab13963d30228b73ecd06eacdfa56a3de762ec1e20ef8baa 2509 kind=1
+span sha256:bbd737737c8dbda424243be42074bec94827936ab13d33406657dadcd9d8753b 4098
+module fn fn.wasm sha256:6156001b7fb712b4f72fb795fc2690e45e2568bf8eb4ed4271b3213ce9961ede 2652 kind=1
 module clo-88e779cb131f595d clo-88e779cb131f595d.wasm sha256:2e9438fe6dcbd8aafafce590ebcda9cffdef3e9abf4b987154a6d4955bdb9375 1911 kind=1 cid=clo-88e779cb131f595d capc=4 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "identity"
@@ -32,16 +32,22 @@ leaf fn 24 "vs.jit-wasm/w5-getvar-fi"
 leaf fn 25 "greater-or-equal"
 leaf fn 26 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 27 "true?"
-leaf fn 28 "\x01wasm\x00i32-load"
-leaf fn 29 "vs.compiler-utils/dsl-list1"
-leaf fn 30 "vs.wasm.backend/callee"
-leaf fn 31 "vs.compiler-utils/dsl-list*"
-leaf fn 32 "\x02:offset"
-leaf fn 33 "vs.compiler-utils/dsl-list4"
-leaf fn 34 "vs.jit-wasm/mkclo-fi"
-leaf fn 35 "vs.compiler-utils/form-concat"
-leaf fn 36 "vs.wasm.backend/host-type"
-leaf fn 37 "vs.compiler-utils/pair"
+leaf fn 28 "\x01wasm\x00if"
+leaf fn 29 "\x02:-"
+leaf fn 30 "\x02:i32"
+leaf fn 31 "\x01wasm\x00<u"
+leaf fn 32 "vs.compiler-utils/dsl-list3"
+leaf fn 33 "\x01wasm\x00i32-load"
+leaf fn 34 "vs.compiler-utils/dsl-list1"
+leaf fn 35 "vs.wasm.backend/callee"
+leaf fn 36 "vs.compiler-utils/dsl-list*"
+leaf fn 37 "\x02:offset"
+leaf fn 38 "vs.compiler-utils/dsl-list4"
+leaf fn 39 "vs.compiler-utils/dsl-list6"
+leaf fn 40 "vs.jit-wasm/mkclo-fi"
+leaf fn 41 "vs.compiler-utils/form-concat"
+leaf fn 42 "vs.wasm.backend/host-type"
+leaf fn 43 "vs.compiler-utils/pair"
 leaf clo-88e779cb131f595d 0 "vs.jit-wasm/closed-at"
 leaf clo-88e779cb131f595d 1 "vs.jit-wasm/uni-self-name-off"
 leaf clo-88e779cb131f595d 2 "vs.jit-wasm/uni-self-slot"

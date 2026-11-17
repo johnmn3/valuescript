@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
 348 2 2 3 2 106
-353 2 -54 11 -54 35 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+353 2 -20 15 -20 26 vs.wasm.backend/d-w6k-emit-operand-to-scratch
 358 2 -6 3 -1 84
-405 2 -54 11 -54 35 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+405 2 -20 15 -20 26 vs.wasm.backend/d-w6k-emit-operand-to-scratch
 429 2 2 73 2 105
 438 2 2 3 2 106
 445 0 0 0 0 0

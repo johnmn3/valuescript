@@ -1695,8 +1695,23 @@
          (wasm/when (wasm/< v 0)
            (wasm/return (wasm/- 0 v)))
          v))
-     (wasm/defn eofs [] (sbox (runtime/runtime_eof_sentinel)))
-     (wasm/defn skips [] (sbox (runtime/runtime_skip_sentinel)))
+     ;; THE SENTINELS RUN-KEPT (the macro lane U4, 2026-11-17; docs/memory-model.md "Compile data is RUN-KEPT at
+     ;; creation"; splw below is the same rule): each call mints a fresh class-3 block the reader passes up through its
+     ;; frames and then tests (eofp / skipp), and nothing held it — so a block freed on the way was reused, the test read
+     ;; another value and the reader pushed the "sentinel" as a form. MEASURED before (image 20e8ab61, ses_unit's W
+     ;; rows): eve.flat.chunk's four top-level #?(:bb/:glj/:jank/:cljs (do …)) blocks, each read under suppression,
+     ;; became four forms — negated 4–5-byte name strings `defn` `bytes` `&` `ns` at the sentinels' addresses — and
+     ;; the session's next load of a form trapped out of bounds (wasmtime's `fault.is_none()` panic: the plan's U4)
+     (wasm/defn eofs []
+       (wasm/let [s 0]
+         (wasm/set! s (runtime/runtime_eof_sentinel))
+         (wasm/when (wasm/> s 0) (wasm/drop (kernel/tally_hold s)))
+         (sbox s)))
+     (wasm/defn skips []
+       (wasm/let [s 0]
+         (wasm/set! s (runtime/runtime_skip_sentinel))
+         (wasm/when (wasm/> s 0) (wasm/drop (kernel/tally_hold s)))
+         (sbox s)))
      (wasm/defn eofp [x]
        (rt_bool (runtime/runtime_eof_sentinel_p (sunbox x))))
      (wasm/defn skipp [x]
@@ -91444,30 +91459,7 @@
          (wasm/set! n (kernel/string_length a))
          (wasm/when (wasm/not= n (kernel/string_length b)) (wasm/return 0))
          (wasm/zero? (ffi_cmp (kernel/string_bytes_off a) n (kernel/string_bytes_off b) n))))
-     ;; ── THE STRUCT AS A VALUE ── end
-     ;; $defmarks — $defindex's MARK pass (pass 2) alone over a unit's forms, never its count pass: THE SESSION's top-level
-     ;; unroll (boot.vs ses_unit: a `do`'s forms, a macro call's expansion spliced in a form's place) re-marks the request's
-     ;; forms so the spliced defs take their fn: / vd: / mf: marks, while each def stays counted ONCE — by the $defindex the
-     ;; request began with. A second count in one unit stamp turned every liftable fn def of the request into a name
-     ;; "defined twice" ($dfcount: rs:, then rp:): its def lifted to its var while the first pass's fn: mark still linked
-     ;; its calls by name, so a call compiled before the lift (a declared name) named a def the dump no longer carries.
-     ;; MEASURED (race-nk flat U5, merged dev image ec39179583eaa712): u5/probes/dcl2.vs → `RUN-TRIP form 5 dcl2/f`;
-     ;; eve's flat1.vs → `RUN-TRIP form 5 eve.flat.chunk/scan!`. A def that only an expansion writes takes its marks and no
-     ;; count (as before the unroll existed: an expansion was never indexed).
-     (wasm/defn defmarks [forms]
-       (wasm/let [raw 0 n 0 i 0 nsname 0]
-         (wasm/set! raw (uzp forms))
-         (wasm/set! n (wasm/if (acc_is raw) (acc_len raw)
-                        (wasm/if (is_form raw) (wasm/i32-load (wasm/+ raw 16)) (kernel/vec_count raw))))
-         (wasm/set! nsname (mklit (wasm/i64-const "0x72657375") (wasm/i64-const "0x0") 4))   ;; "user"
-         (wasm/block fd
-           (wasm/loop fl
-             (wasm/br-if fd (wasm/>= i n))
-             (wasm/set! nsname (dfs_walk (fnthr raw i) nsname 2))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br fl)))
-         0))
-     ;; (the module's close follows)
+     ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
