@@ -26,3 +26,61 @@ the merge's values `(->Stats …)`, every `(nth s J)` spelled `(:field s)` (diff
   | vanilla v500k 4w (repeat) | 46 ms | 7 | 10 | 9259dd6c5f124c92 |
   The record variant is correct and ~600x slower than vanilla's flat path: ~61 µs a row in the as-written transient
   fold of typed maps (no ROW, no fold store, no parallel arm — workers make no difference).
+
+## 2026-11-17 2:35 AM ET — THE CHANGE (45ce1f70c): a record row on the ROW plan, its type in the chunk, its rows read as the record
+Design read from the code first: a defrecord's instance is a TYPED MAP, `(vs.core/rt-typed-t {:vs-type "<ns>/T" :f f …}
+1 <word>)` (macros.vs expand-deftype-leg-kh*, kind 1), its fields registered in order under " vs-record <ns>/T"
+(defrecord-core); `(->T …)` is the unit defn `(defn ->T [f…] (T--vs-new f…))`. The ROW kernel keeps [min sum max count]
+per key; the record's declared fields, in declaration order, are the tuple's columns (the brief's plan).
+analyzer.vs (source; the coordinator mints):
+- F1's gate: f1-qverdict reads vs.core/rt-typed-t "pure" — the measured refusal (F1-OFF ? purity fold-chunk).
+- rd-row-type: (->T a b c d) is a record row when ->T is that unit defn of a defrecord of this namespace (its
+  --vs-record/T mark); rt = [qname fields ctor]. rd-row-get? reads slot k as (:f s) / (.-f s) / (get s :f), f the k-th
+  field (as (nth s k) for the vector); rd-row-val? / rd-row-slot the value form. f6-row-slot? / -sum? / -assoc? / -seed?
+  / -step?, rd-nth-pair? / rd-merge-assoc? / rd-merge-fn? / rd-merge? take rt; rd-step-rt reads it off STEP's seed. Both
+  plans end in rt (chunk plan 7 elements, per-row plan 8; rd-site-form dispatches on 8 — it read 7 before); the record's
+  factory joins the C-9 vars and the no-shift check (rd-row-vars); rd-row-trace! prints "U4b: the fold's value is the
+  record …".
+- The helpers get a prelude (rd-row-prelude via rd-helper-forms rt): (def __row-tk "<ns>/T") (def __row-mk ->T), or for
+  the vector (def __row-tk nil) (def __row-mk (fn [a b c d] [a b c d])); rd-names-free? names the two.
+- The flat def's entry carries rt ([nm "flat" ns rt], rd-record-e!); rd-fc-aware sets rd-fc-rt per def; rd-fc-loads reads
+  a record row's field read as the row's load at its column (rd-fc-fcol), guarded by nt__fc — the tuple width when the
+  chunk's type key is the site's record, else 0 (rd-fc-geo, one compare a site); (nth v J) of a record row is left as
+  written (a record answers no nth); rd-fc-pure? takes (:k x) / (.-f x) as pure (MAIN rows' #(:ct %)).
+- HELPER TEXT (FORMS TO POST, below): rd-tpl-vsf — __row-flat writes the record's type key into the chunk's TYPE TABLE,
+  eve FORMAT-V1 §6's bytes (flags bit 2, the table's offset @28: [1][key length varint][key][fingerprint i64 = 0][0
+  fields]), after the root; rd-tpl-19/20 — __row-map's HAMT path builds each row with (__row-mk …) and skips
+  rt-row-map (vectors only) for a record.
+core.vs: flat-map-type-key (the type table's key, nil without one); flat-map-geom answers [b n ko kb vo ow ob nc tk fs
+tw] (the record's key, its registered field keywords, its word — nil ×3 for the vector); flat-map-rec builds
+{:vs-type key f0 v0 …} in declaration order and marks it a record of the word (rt-typed-t m 1 w) — what ->T builds;
+flat-map-row-g answers it for a typed chunk. Every FlatMap read (U1's arms, the force) reaches rows through row-g.
+No program_runtime change, no kernel change.
+
+## 2026-11-17 2:33 AM ET — THE PROBE (rec): the record fold on the flat path answers cfast's on v500k and m5; every row reads as the record the as-written fold builds; the twins agree
+Provenance: flat-u4b 45ce1f70c (the probe generated from its analyzer.vs / core.vs), R8 installed (builder
+8b8f14079a8fdafc, core ebc7432b8ba95e7e), wasmtime 45.0.1, wabt 1.0.39, `vs mesh --workers 1` (C embedder), a fresh
+compile of the generated program (2.5 min), load1 3.6–4.6 (three lanes running).
+Route (U1 brief "How to test without a landing", r7/gen_r7probe.py's): flat/u4b/gen_u4bprobe.py rec <src/vs> builds ONE
+program — the ROW helpers as rd-helper-forms emits them for a record site (rd-row-prelude: (def __row-tk
+"u4bprobe/Stats") (def __row-mk ->Stats), then rd-tpl-vsf + rd-tpl-0..22, let-bound as the R7 gate did), core's FlatMap
+section as edited (28 forms) as program defns x-<name>, vanilla_record's format form and MAIN rows' reduce instantiated
+from rd-fc-tpl-mapv / rd-fc-tpl-reduce under rd-fc-geo with every (:f s) the load rd-fc-loads writes.
+Command: `python3 gen_u4bprobe.py rec src/vs > u4brec.vs; vs mesh u4brec.vs --workers 1 -- <input> [ref|twins|-]`.
+- v500k: answer hash 9259dd6c5f124c92 = cfast's; U4BCHECK flat? true, type "u4bprobe/Stats" [:mn :sm :mx :ct] (read
+  back from the chunk's type table + the registry), width 4, count 407, order= true (cursor order = the HAMT's), gets=
+  true (407), miss= true, nonstr= true, rows 500000 = 500000; a row prints #u4bprobe.Stats{:mn -32, :sm 331586, :mx 657,
+  :ct 1263}, class u4bprobe.Stats. Probe phases on a repeat: fold-ms 4, fmt-ms 8.
+- m5: hash 4ca733e3dfa80073 = cfast's (wall 288 ms).
+- REF (the record HAMT the as-written fold builds — vanilla_record.vs's defns, in the same program — against the flat
+  answer's rows; 21 checks a row: =, hash, class, pr-str, str, seq, keys, vals, (:mn r), (.-mn r), (get r :ct), record?,
+  instance? Stats, map?, count, assoc, into {}, meta, dissoc, type, (= (->Stats …) r)): v500k 407 rows all pass, map=
+  hash= pr-str= true (ref fold 31.6 s); sem50 50 rows all pass; sem3000 3000 rows all pass.
+- TWINS (flatsem's lines: T = the cursor sites as the analyzer reads them + the replicas, F = the same expressions over
+  (x-flat-map->map M) through the pair's own ops): sem50 7 of 7 lines SAME, sem3000 7 of 7 SAME (A1–A8, B, C — B prints
+  the whole map, C first / find / contains? / items). sem50's A1 / A2 hash / A3 / A4 equal the vector flatsem's
+  (r7/sem/r72-flatsem-50.out): the same fold, the same order.
+- sem5 (5 stations): the answer printed right (n <= 8: __row-flat answers nil and __row-map builds the HAMT of records
+  through __row-mk, the format site's guard reads it as written), then the PROBE'S OWN CHECK trapped (rc 134, out of
+  bounds): it called x-flat-map-geom on that HAMT. The probe's defect, not the product's (core's arms ask flat-map? first);
+  gen_u4bprobe.py now guards its checks and twins by flat-map? as core does. Rerun below.

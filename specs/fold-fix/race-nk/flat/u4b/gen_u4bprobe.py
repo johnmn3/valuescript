@@ -188,13 +188,17 @@ out.append(f'(def entries (sort {fmt_site}))\n')
 out.append('(println (str "{" (str/join ", " entries) "}"))\n(println (str "stations=" (count entries)))\n')
 out.append(f'(def rows-cursor {rows_site})\n(def t-fmt (System/nanoTime))\n')
 out.append(r'''
-(def g (x-flat-map-geom stats))
-(def forced (x-flat-map->map stats))
-(def cursor-keys (let [n (nth g 1) ob (nth g 6)] (mapv (fn [j] (x-flat-map-key stats (mmap/i32 (+ ob (* 4 j))) g)) (range n))))
-(println "U4BCHECK flat?" (vs.core/flat-map? stats) "type" (pr-str (nth g 8)) (pr-str (nth g 9)) "width" (nth g 7) "count" (count forced)
+;; a ROW answer of n <= 8 stations is the HAMT (__row-flat answers nil): the checks then read it as it is (the replicas
+;; stand where core's arms do, so each is asked only of a flat map — as core's flat-map? arms ask)
+(def flat (vs.core/flat-map? stats))
+(def g (if flat (x-flat-map-geom stats) [0 0 0 0 0 0 0 0 nil nil nil]))
+(def forced (if flat (x-flat-map->map stats) stats))
+(defn xget [m k nf] (if (vs.core/flat-map? m) (x-flat-map-get m k nf) (get m k nf)))
+(def cursor-keys (if flat (let [n (nth g 1) ob (nth g 6)] (mapv (fn [j] (x-flat-map-key stats (mmap/i32 (+ ob (* 4 j))) g)) (range n))) (vec (keys stats))))
+(println "U4BCHECK flat?" flat "type" (pr-str (nth g 8)) (pr-str (nth g 9)) "width" (nth g 7) "count" (count forced)
          "order=" (= cursor-keys (vec (keys forced)))
-         "gets=" (every? (fn [k] (= (x-flat-map-get stats k :nf) (get forced k))) (keys forced))
-         "miss=" (= :nf (x-flat-map-get stats "no such station" :nf)) "nonstr=" (= :nf (x-flat-map-get stats :kw :nf))
+         "gets=" (every? (fn [k] (= (xget stats k :nf) (get forced k))) (keys forced))
+         "miss=" (= :nf (xget stats "no such station" :nf)) "nonstr=" (= :nf (xget stats :kw :nf))
          "rows=" rows-cursor (reduce + 0 (map (fn [r] (if (map? r) (:ct r) (nth r 3))) (vals forced)))
          "fold-ms" (quot (- t-fold t0) 1000000) "fmt-ms" (quot (- t-fmt t-fold) 1000000))
 (println "U4BROW" (pr-str (first forced)) (pr-str (class (val (first forced)))))
@@ -248,11 +252,11 @@ out.append(f'''
         a2 {mapv("M", "(fn [[k v]] k)", "k", "v", "false", "k")}
         a3 {reduce_('+', '0', 'M', '%', 'false', load('ct'), f'(map (fn [%1] (let [% %1] {FLD("ct", "%")})) (vals c__fc))')}
         a4 {reduce_(f'(fn [acc v] (if (> (count acc) 5) (reduced acc) (conj acc {FLD("mn", "v")})))', '[]', 'M', 'v__fc', ROW, 'v__fc', '(vals c__fc)')}
-        a5 (x-flat-map-count M)
-        a6 [(x-flat-map-get M (first a2) nil) (x-flat-map-get M "nope" nil) (x-flat-map-get M "nope" :d) (x-flat-map-get M :kw :d)]
+        a5 (if flat (x-flat-map-count M) (count M))
+        a6 [(xget M (first a2) nil) (xget M "nope" nil) (xget M "nope" :d) (xget M :kw :d)]
         a7 {mapv("M", f"(fn [[k v]] {a7_row})", "k", "v", ROW, a7_row)}
         a8 {reduce_('max', '-100000', 'M', '%', 'false', load('mx'), f'(map (fn [%1] (let [% %1] {FLD("mx", "%")})) (vals c__fc))')}
-        b1 (vec (x-flat-map-kv-v M 0))
+        b1 (vec (if flat (x-flat-map-kv-v M 0) (keys M)))
         H forced
         f1 (sort (map {a1_F} H))
         f2 (mapv (fn [[k v]] k) H)
@@ -273,9 +277,9 @@ out.append(f'''
     (println "F6" (pr-str f6))
     (println "T7" (count a7) (first a7) (hash a7) "A8" a8)
     (println "F7" (count f7) (first f7) (hash f7) "A8" f8)
-    (println "TB" (= a2 b1) (= (mapv first a7) b1) (hash b1) (x-flat-map-n M) (x-flat-map-pr M false) (x-flat-map-hash M))
+    (println "TB" (= a2 b1) (= (mapv first a7) b1) (hash b1) (if flat (x-flat-map-n M) (count (seq M))) (if flat (x-flat-map-pr M false) (pr-str M)) (if flat (x-flat-map-hash M) (hash M)))
     (println "FB" (= f2 g1) (= (mapv first f7) g1) (hash g1) (count (seq H)) (pr-str H) (hash H))
-    (println "TC" (x-flat-map-equiv M H false) (x-flat-map-equiv M (into {{}} (map (fn [[k v]] [k v]) H)) true) (pr-str (x-flat-map-first M)) (pr-str (x-flat-map-find M (first a2))) (x-flat-map-contains? M (first a2)) (pr-str (take 2 (x-flat-map-items M))))
+    (println "TC" (if flat (x-flat-map-equiv M H false) (= M H)) (if flat (x-flat-map-equiv M (into {{}} (map (fn [[k v]] [k v]) H)) true) (= M (into {{}} (map (fn [[k v]] [k v]) H)))) (pr-str (if flat (x-flat-map-first M) (first M))) (pr-str (if flat (x-flat-map-find M (first a2)) (find M (first a2)))) (if flat (x-flat-map-contains? M (first a2)) (contains? M (first a2))) (pr-str (take 2 (if flat (x-flat-map-items M) (seq M)))))
     (println "FC" (= H H) (= H (into {{}} (map (fn [[k v]] [k v]) H))) (pr-str (first H)) (pr-str (find H (first f2))) (contains? H (first f2)) (pr-str (take 2 (seq H))))))
 (println "DONE")
 ''')
