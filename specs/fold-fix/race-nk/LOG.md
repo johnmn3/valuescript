@@ -692,3 +692,26 @@ keep path and the helpers they call); a kernel source change, so a kernel landin
 Bound by rule 12 and the 2026-10-17/20 rulings: no reachability scan, no visit budget, no journal reclaim, no collector, no
 arena; the walk, the counts and the epoch gate unchanged — only the cost of doing the same thing. docs/memory-model.md read
 first. The other lane: if pair 17 touches tally.vs, post it; this lane merges.
+
+## 2026-11-16 10:16 PM ET — TATWD (transducers all the way down): what reached this tree, read from the history (operator's ask)
+Provenance: atom.broker origin (16 tatwd/* branches + lane-m/tatwd-mint-repro fetched), the vs seed 1669cc96c8
+(valuescript's "merge atom.broker vs/ … onto release/vs"), valuescript 1brc-race-nice-keller 3899208f8.
+- The design: docs/transducers-from-the-ground-up.md (2026-11-05), units U0-U6 (§7).
+- U1 (step protocol) + U2 (native reduce per representation, generators/range as unfolds, the fn stage): landed as
+  c-speed U2.1, pair 61a516ab (2026-11-07 8:03 AM ET, SPEED-GATE 1.00; done-bar: prog-h-rf-n 0, the deleted transducer
+  names 0, xf_bench's 1M pass prints DONE). Its own named gaps: string cursor, list by nodes, re-seq cursor
+  (bench/runs-2026-11-06/u2/u2.1/core3.md @ 494e9dc81a). c-speed U2.2 (line views, tuples, split) after it. Both are
+  ancestors of the vs seed. Here: prog-h-rf-n 0, prog-h-xf-transduce 0, prog-h-hof-xfrun 0, vs-reduced 0.
+- U4/U5 (the fold engine and the auto-par pass): the fold-fix campaign (2026-11-14: "the direct fold walk … rewrite to
+  the fold engine"; "the auto-par pass … classify via stage recipe + purity") — the line the 1BRC ROW fold rides.
+- The tatwd/* branches (2026-11-10/11) were a different set under the same name: kernel D57/D59/D60/D61/D55,
+  speed-unit-2, arity fixes, the F5 splice barrier (27 patches, tatwd/build-assembly). Their own build was refused at
+  the speed gate (1.10-1.11, tatwd/build-result), but tatwd/build-assembly is an ancestor of the vs seed, so the sources
+  are in this tree and the 1brc pairs since pair 13 carry them (kernel.wasm here exports D57's atom_cas_x).
+- NOT DONE: U3 (the lazy seq as a cached view over a cursor and a transducer run; prog-h-lzxf 8, prog-h-lzpmap 6,
+  prog-h-lzcycle 3, prog-h-lzrange 5 still here); a general cursor protocol (§5.2 "every source offers a cursor") —
+  the only cursors in core.vs are VSv1's interleave arms; U5's auto-par>> shape (9 in macros.vs); U6's cleanup bars
+  (chunk 295 vs < 60, js/Array.of 11 vs ≤ 8).
+- Measured tonight on this runtime, why cursors matter here: (reduce f 0 m) over a 407-entry map 2.8 µs an entry,
+  (seq m) 8.7 µs (a MapEntry minted and sealed per step); (count (vals m)) 1.1 µs; the U2.2 tuple builds at 3,649 µs
+  per 407 against a vector's 2,212 and reads at 2.1× a vector's nth.
