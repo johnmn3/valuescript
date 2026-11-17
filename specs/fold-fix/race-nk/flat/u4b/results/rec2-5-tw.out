@@ -1,0 +1,18 @@
+stations=5
+U4BCHECK flat? false type nil nil width 0 count 5 order= true gets= true miss= true nonstr= true rows= 500 500 fold-ms 6 fmt-ms 0
+U4BROW ["aférÄfquoñsbegzgs" #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98}] u4bprobe.Stats
+T1 5 aférÄfquoñsbegzgs=-980/-9026/946/98 éÜñmlñèlgÜtjf-cz=-974/-8759/993/105
+F1 5 aférÄfquoñsbegzgs=-980/-9026/946/98 éÜñmlñèlgÜtjf-cz=-974/-8759/993/105
+T2 5 ("aférÄfquoñsbegzgs" "ebanndèyzÄemrv" "tvaÄ") 1144277211
+F2 5 ("aférÄfquoñsbegzgs" "ebanndèyzÄemrv" "tvaÄ") 1144277211
+T3 500 A4 [-980 -999 -977 -974 -980] A5 5
+F3 500 A4 [-980 -999 -977 -974 -980] A5 5
+T6 [#u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98} nil :d :d]
+F6 [#u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98} nil :d :d]
+T7 5 ["aférÄfquoñsbegzgs" -980 -9026 946 98] 451722534 A8 993
+F7 5 ["aférÄfquoñsbegzgs" -980 -9026 946 98] 451722534 A8 993
+TB true true 1144277211 5 {"aférÄfquoñsbegzgs" #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98}, "ebanndèyzÄemrv" #u4bprobe.Stats{:mn -999, :sm -4383, :mx 984, :ct 105}, "tvaÄ" #u4bprobe.Stats{:mn -977, :sm -5625, :mx 987, :ct 95}, "éÜñmlñèlgÜtjf-cz" #u4bprobe.Stats{:mn -974, :sm -8759, :mx 993, :ct 105}, "ka edcmpbéuÜm os" #u4bprobe.Stats{:mn -980, :sm -1914, :mx 972, :ct 97}} 2090749362
+FB true true 1144277211 5 {"aférÄfquoñsbegzgs" #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98}, "ebanndèyzÄemrv" #u4bprobe.Stats{:mn -999, :sm -4383, :mx 984, :ct 105}, "tvaÄ" #u4bprobe.Stats{:mn -977, :sm -5625, :mx 987, :ct 95}, "éÜñmlñèlgÜtjf-cz" #u4bprobe.Stats{:mn -974, :sm -8759, :mx 993, :ct 105}, "ka edcmpbéuÜm os" #u4bprobe.Stats{:mn -980, :sm -1914, :mx 972, :ct 97}} 2090749362
+TC true true ["aférÄfquoñsbegzgs" #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98}] ["aférÄfquoñsbegzgs" #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98}] true (["aférÄfquoñsbegzgs" #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98}] ["ebanndèyzÄemrv" #u4bprobe.Stats{:mn -999, :sm -4383, :mx 984, :ct 105}])
+FC true true ["aférÄfquoñsbegzgs" #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98}] ["aférÄfquoñsbegzgs" #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98}] true (["aférÄfquoñsbegzgs" #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98}] ["ebanndèyzÄemrv" #u4bprobe.Stats{:mn -999, :sm -4383, :mx 984, :ct 105}])
+DONE
