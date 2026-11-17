@@ -374,3 +374,9 @@ the launcher's eve_vs_roots reads VS_EVE_ROOT else $VSROOT/../eve = /home/user/e
 - emit-only.repl (fresh boot + the saved recording): **657 forms, 128 dispatchers, 0 failures, 289,307 B** in 128 s —
   stock core.clj as cohost's codemod rewrote it on VS today (cohost 4cfcdb788), the 11-07 twin's successor. The emitter
   now names each failing form (EMIT-FAIL, cause chain) instead of hiding it.
+
+## 2026-11-16 11:08 PM ET — PAIR CP3 LANDED (CP2 + a namespace is a reference)
+mint core.vs ~3 min · records check stale 0 doubled 0 · byform-link 8 min 27 s · SPEED-GATE new 6b1f181a 5.49 s · previous
+6fa537d0 5.38 s · ratio 1.02 (tolerance 1.034) PASS. **CP3 = builder 6b1f181abbe7b849, core 8dc5c17d841d004b** (kernel,
+runtime unchanged). Installed on this branch (cp3/pair/MANIFEST.sha256). Its gate (probes/nsmeta.vs) and the boot program
+rebuilt on it run in chain-cp3.sh.
