@@ -14584,26 +14584,35 @@
                (wasm/set! pfi (wasm/+ pfi 1))
                (wasm/br fl))
              (wasm/set! prn (program/uzp1 (program/fc pir)))
-             ;; THE DEFINITION BLOCK (the load decision below; $ses_fnblock_p, the module's last defn): do this form's IR
-             ;; roots only define fns, one of them at least a block — a defmacro's own shape, or a `do` of such? Read
-             ;; HERE, on stage 3's roots and before the def transforms and stage 4's pre-pass (which re-roots a
-             ;; multi-arity fn def as an IRDo of its arms). A root that is a plain fn def ($def_fn_name) passes without
-             ;; making the form one; any other root makes it none. MEASURED (dev image a9f5ca06, d90b556d's text): the test
-             ;; read `pnode`, the ANALYZER's node, which carries none of the IR's kinds — mwm1.vs's `(defcore)` was not
-             ;; loaded (no K / L rows after its V row).
+             ;; THE DEFINITION BLOCK (the load decision below): do this form's IR roots only DEFINE FNS AND READ THEM — the
+             ;; roots a defmacro leaves? analyzer.vs vs-analyze-defmacro analyzes `(do (def name (fn …)) name (var name))`
+             ;; and stage 3 hands a top-level `do`'s forms back as roots of their own, so one defmacro is three roots: an
+             ;; IRDef whose init is an IRFn ($def_fn_name), an IRSymRef (the read of the name), an IRVarRef (#'name) — and
+             ;; a macro that writes N macros leaves 3N of them. `dr` gathers bit 0 for a fn def, bit 1 for a read, and the
+             ;; form is a definition block when both were seen and no other kind of root was (a block still nested as an
+             ;; IRDo, $ses_fnblock_p, counts as both). Read HERE, before the def transforms and stage 4's pre-pass, which
+             ;; re-root. A lone `defn` (one fn def, no read) is not one: the reader form's rule stays its. MEASURED: on the
+             ;; dev image a9f5ca06 the test read `pnode`, the ANALYZER's node; on 59997165 it asked every root to be a fn
+             ;; def or an IRDo — and a loaded defmacro's rows show three form records (`L … 0:ran` x3: def, read, var).
+             ;; Both left mwm1.vs's `(defcore)` unloaded (no K / L rows after its V row).
              (wasm/set! dr 0)
              (wasm/set! prj 0)
              (wasm/block bd
                (wasm/loop bl
                  (wasm/br-if bd (wasm/>= prj prn))
                  (wasm/set! nd (program/fnth pir prj))
+                 (wasm/when (wasm/<=u nd 65535) (wasm/set! dr 0) (wasm/br bd))
                  (wasm/if (ses_fnblock_p nd)
-                   (wasm/set! dr 1)
-                   (wasm/when (wasm/if (wasm/<=u nd 65535) 1 (wasm/zero? (def_fn_name nd)))
-                     (wasm/set! dr 0)
-                     (wasm/br bd)))
+                   (wasm/set! dr (wasm/bit-or dr 3))
+                   (wasm/if (def_fn_name nd)
+                     (wasm/set! dr (wasm/bit-or dr 1))
+                     (wasm/if (wasm/bit-or (wasm/= (wasm/i32-load nd) 1314085197)   ;; IRSymRef (a var read)
+                                (wasm/= (wasm/i32-load nd) 1314280006))   ;; IRVarRef (#'x)
+                       (wasm/set! dr (wasm/bit-or dr 2))
+                       (wasm/do (wasm/set! dr 0) (wasm/br bd)))))
                  (wasm/set! prj (wasm/+ prj 1))
                  (wasm/br bl)))
+             (wasm/set! dr (wasm/= dr 3))
              ;; the def transforms over this form's roots before any of them emits ($premark1)
              (wasm/set! prj 0)
              (wasm/block pd
