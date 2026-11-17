@@ -459,3 +459,21 @@ in-process compile, which loads no macro.) flat1.vs in the dev image: 746 prelud
 `unreachable` trap while compiling form 749, eve.host's lock-slot (adapters/core/vs) — which compiles alone in 4 s
 (session) and 41 s (plain): the trap is the session's state after 748 forms (its answers had reached ~272 MB of
 addresses), not the form. Next on VS: the cons-cell name and the 749 trap's resource.
+
+## 2026-11-17 ~12:35 AM ET — EVE: image reads 31–120x on the JVM (atom.broker f6de687cd); chunk fixes ad9c5937a
+atom.broker branch claude/nice-keller-r7n2fz (on release/eve-0.9.3.2's tip 86bf95cb8, pushed; never the release branch):
+- ad9c5937a flat/chunk — JVM fc/pack 67.6 → 13.7 ms (the 12 hinted buf-* accessors; flat-handle? / map-source? in
+  place of per-value satisfies?). Flat tests (JVM, -A:jvm-test classpath; chunk build check column container contract
+  image list): 39 tests, 10,326 assertions, 2 failures — both image-read-speed, RECONCILED pre-existing at the release
+  tip unmodified (map 169.5x, vector 29.6x on this box).
+- f6de687cd flat/sio — FlatSio's b / offs / szs typed under :clj (#?@ in the field metadata), put-i32-at! and view-sio
+  hinted: sio.cljc reflection warnings 22 → 0. image-read-speed (50,000 random reads, best of 7): map 10k image
+  1,841 → 15.3 ms (slab 12.3; ratio 152 → 1.25), vector 100k 316 → 10.3 ms (ratio 30.1 → 0.81). Flat tests on it:
+  39 tests, 10,327 assertions, 1 failure — image-read-speed's map arm, ratio 1.89 on that run (1.25 on the one before;
+  bound 1.2). The vector arm passes (1.04).
+Gap named: the map arm's remaining cost is key comparison — on the JVM a FlatSio compares a key through
+slab/bytes-equal-at?'s fallback, (bytes= (-sio-read-bytes …) b): a fresh array per comparison. Next cut: an in-place
+compare FlatSio answers (its byte array is -sio-bytes), reached without satisfies?'s supers walk.
+Still open on this unit: bb's fc/pack 836 ms (sci interpretation — less work per element in shared code); chunk.cljc's
+~60 remaining JVM reflection warnings; on VS, eve's prelude in THE SESSION hits the compiler-image core
+(vs.compiler-utils' documented member trips: vs.core/cons-cell) and the form-749 trap.
