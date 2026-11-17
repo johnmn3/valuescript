@@ -36,6 +36,7 @@ if [ ! -s $D/r8/valuescript.wasm ]; then mkdir -p $D/r8; for f in $PAIR_FILES; d
 if [ ! -s $D/p16/valuescript.wasm ]; then mkdir -p $D/p16; for f in $PAIR_FILES; do git -C $V show 4953ad42a:src/vs/kernel/wasm/$f > $D/p16/$f || die "p16 $f"; done; fi
 [ "$(sha $D/p16/valuescript.wasm | cut -c1-8)" = e818d4d4 ] || die "pair 16's builder is not e818d4d4"
 install $D/p16
+[ "${CP5_DRY:-0}" = 1 ] && { install $D/r8; say "DRY-OK: both builders verified and swapped"; exit 0; }
 # 1. the kernel leg
 KK=$(key $K/attest.vs $K/eve.vs $K/sstruct.vs $K/alloc.vs $K/tally.vs $K/ks.vs $K/kernel.vs 2>/dev/null)
 if [ -s $D/kernel.ok ] && [ "$(cat $D/kernel.ok)" = "$KK" ] && [ -s $D/kernel.wasm ]; then say "kernel: reused $(sha $D/kernel.wasm | cut -c1-16)"; else
