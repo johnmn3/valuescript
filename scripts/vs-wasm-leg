@@ -817,12 +817,17 @@ lib_roots() {
   for d in ${VS_LIB_ROOTS:-}; do [ -n "$d" ] && [ -d "$d" ] && printf '%s\n' "${d%/}"; done
   # last, EVE (VS is one of eve's hosts: eve/hosts.edn, which every eve launcher reads): eve's src, then its :vs row's
   # adapter roots — what eve.net's codec and snapshot read (vs.net.remote-atom reads and writes the wire through them;
-  # work EM6). The tree beside vs/ (VS_EVE_ROOT overrides it); none when there is none.
+  # work EM6). Which tree: VS_EVE_ROOT when it is set; else the vendored tree in this repo (deps.edn's eve/eve,
+  # materialized by the vendoring resolve, scripts/vendor.py); else the tree beside vs/, as inside atom.broker; none
+  # when there is none.
   eve_vs_roots
   return 0
 }
 eve_vs_roots() {   # eve's src and its hosts.edn :vs adapter roots, absolute, one a line; nothing without an eve tree
-  local eve="${VS_EVE_ROOT:-$VSROOT/../eve}" r
+  local eve="${VS_EVE_ROOT:-}" r
+  if [ -z "$eve" ]; then
+    if [ -f "$VSROOT/eve/hosts.edn" ]; then eve="$VSROOT/eve"; else eve="$VSROOT/../eve"; fi
+  fi
   [ -f "$eve/hosts.edn" ] || return 0
   [ -d "$eve/src" ] && printf '%s\n' "$(cd "$eve" && pwd)/src"
   while IFS= read -r r; do
@@ -2438,6 +2443,9 @@ session_prelude_filter() {
 # compile_windowed, so compile, run, test and -e all take it. Named, not made: a compile's foreign --dirs (java libs,
 # :require-wasm modules) are not preopened here.
 # A stage's E row or a trapped image is the compile's failure: its rows on stderr, rc 1.
+# session_done <dir> — the session compile's scratch dir removed, or, under VS_SESSION_KEEP=1, kept and named on stderr
+# (its rows, the embedder's stderr, the staged sources, p.rec: a failed session's trap is read from them)
+session_done() { if [ "${VS_SESSION_KEEP:-0}" = 1 ]; then echo "vs: compile: session: kept $1" >&2; else rm -rf "$1"; fi; }
 compile_session() {
   local src="$1" stem lk ses e rows rc
   stem="$(basename "${src%.*}")"
@@ -2483,9 +2491,9 @@ compile_session() {
   if grep -qE '^D 3 ' "$rows" && [ -f "$rec" ] && ! grep -qhE '^(E |X [0-3] )' "$rows" "$lk/err"; then rc=0; fi
   if [ "$rc" != 0 ] || grep -qhE '^E ' "$rows" "$lk/err" || [ ! -f "$rec" ]; then
     grep -hE '^E ' "$rows" "$lk/err" | sed 's/^/vs: compile: session: E row fails the compile: /' >&2
-    grep -E '^(V|E|X|D) ' "$rows" | stats_render "compile · session" >&2; grep -v '^W ' "$lk/err" | stats_render "compile · session" >&2; rm -rf "$lk"; return 1
+    grep -E '^(V|E|X|D) ' "$rows" | stats_render "compile · session" >&2; grep -v '^W ' "$lk/err" | stats_render "compile · session" >&2; session_done "$lk"; return 1
   fi
-  cp "$rec" "$lk/$stem.rec" || { rm -rf "$lk"; return 1; }
+  cp "$rec" "$lk/$stem.rec" || { session_done "$lk"; return 1; }
   # the session's dump is a DELTA stream (boot.vs $lk_delta): each record's module is m<base+k>.wasm, the base
   # carried by its tag-5 rows, while link_stream's program link reads the run's modules positionally
   # (r0/m<rk>.wasm) and ignores the bases — untranslated, pairlink's size check dies 97 on the first record
@@ -2493,10 +2501,10 @@ compile_session() {
   # every record mismatched under the program rule; with the renumber, the link over the core template
   # succeeds). Renumber the session dir's modules into program positions before the link; the stream
   # itself is untouched (its tag 3/5/6/7 rows are read and ignored by the program reader).
-  python3 "$VSROOT/scripts/vs-session-renumber" "$lk/$stem.rec" "$ses" || { rm -rf "$lk"; return 1; }
+  python3 "$VSROOT/scripts/vs-session-renumber" "$lk/$stem.rec" "$ses" || { session_done "$lk"; return 1; }
   VS_SOURCEMAP=0 link_stream "$lk" "$stem"; rc=$?
   [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && mv -f "$lk/$stem.wasm" "$(dirname "$src")/$stem.wasm"
-  rm -rf "$lk"; return "$rc"
+  session_done "$lk"; return "$rc"
 }
 compile_here() {
   local src="$1" argv=() w e rc stem
