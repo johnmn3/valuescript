@@ -967,3 +967,10 @@ lives in prog-h-conj-seqv, the form just before (defn prog--conj …), and core 
 flat-map-* names at core.vs:304; prog--conj had no declare). The mint's only E row. Fix: (declare prog--conj) before
 prog-h-conj-seqv. Run 2 reuses run 1's program_runtime re-encode (its key unchanged). LOST TIME: the 5.5-min mint
 (run 1), charged to the collation — a per-file mint-check before the landing would have caught it.
+
+## 2026-11-17 1:49 AM ET — wave 1: eve COLLATED (U2a + U2b → claude/nice-keller-r7n2fz), verified on JVM, bb and Node
+Re-derived on the merged tree (atom.broker doc/flat/lanes/status/COLLATION.md): JVM — the fast root loaded
+(eve/flat_io.clj), conformance + fast 23 tests / 63,153 assertions and chunk + contract 12 / 252, 0 failures; bb —
+portable, conformance 11 / 264, 0 failures; Node — shadow-cljs compiled the fast root (eve/flat_io.cljs, from the
+build's source map), conformance 11 / 264, 0 failures. U2b's bb finding fixed at the producer (portable writer's bb arm:
+aset-byte): bb pack 789,959 → 377,520 µs. U2a's lookup: JVM get ×407 933 → 258 µs interleaved, bb 86,265 → 23,670 µs.
