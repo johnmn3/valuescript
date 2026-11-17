@@ -1,0 +1,16 @@
+;; emit-only7.repl — record-emit6.repl's patches and boot, then the emitter over the SAVED recording /w/cp6/vanilla-events6.edn (no eval-str)
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(cohost.adapter/install! (update (cohost.adapter/current) :natives merge
+                                 {(quote clojure.string/split-lines) clojure.string/split-lines
+                                  (quote clojure.string/split) clojure.string/split
+                                  (quote clojure.string/replace) clojure.string/replace
+                                  (quote clojure.string/replace-first) clojure.string/replace-first}))
+(alter-var-root (var cohost.policy/host-overrides) update-in [:vs :host] into
+                (quote [re-find re-seq re-matches re-matcher re-groups re-pattern]))
+(println "PATCH natives" (count (cohost.adapter/natives)) "host-names has re-find?"
+         (contains? (set (:host-names (cohost.policy/lists :vs false false))) (quote re-find)))
+(def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {:record? true}))
+(def ev (read-string (slurp "/w/cp6/vanilla-events6.edn")))
+(println "STAGE events read" (count ev))
+(def emit-out "/w/cp6/cohost_vanilla7.vs")
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/emit-cp.repl")

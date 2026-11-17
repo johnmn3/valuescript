@@ -258,6 +258,18 @@
                                               :else nil)))
                            (rest cl))))
           (directive-of nsn)))
+;; REFER TAKES PUBLICS ONLY. Clojure's refer refuses a private var with IllegalAccessError "<name> does not exist", and the
+;; analyzer checks it (analyzer_scope.vs register-refers, nsc-private?). Stock core.clj keeps privates (*loaded-libs*,
+;; reduce1, spread, …: defn-, ^:private, {:private true}); cohost's loader refers the booted core's publics. A name is
+;; private when its LAST def in cohost.core says :private true (a defonce re-defs: *loaded-libs* is first a plain placeholder,
+;; then stock's private def). MEASURED before (cohost_vanilla6.vs, CP5c, 11-17 5:0x PM ET): all 11 compile windows rc 1 —
+;; `RUN-TRIP form 0 … "*loaded-libs* does not exist" {:type :reader-exception}`, the library and program ns forms referring it.
+(def core-private
+  (let [txt (clojure.string/join "\n" (get bodies "cohost.core"))
+        heads (re-seq #"\(def (\^\{(?:[^{}]|\{[^{}]*\})*\} )?([^\s()\[\]{}\"]+)" txt)]
+    (set (keep (fn [[k v]] (when v k))
+               (reduce (fn [m [_ meta nm]] (assoc m nm (boolean (and meta (re-find #":private true" meta))))) {} heads)))))
+(println "EMIT: cohost.core privates (kept out of every :refer)" (count core-private) (pr-str (sort core-private)))
 (defn mod-text [nsn]
   (let [body (clojure.string/join "\n" (map wrap-src (get bodies nsn)))]
     (if (= nsn "cohost.core")
@@ -273,7 +285,7 @@
       ;; cohost_vanilla5.vs: `(:require [cohost.core] [cohost.string])` — str/split-lines unaliased, bare `subs` VS's)
       (let [own (set (mod-defined nsn))
             own-core (filter (fn [s] (ns-resolve 'clojure.core s)) own)
-            refs (remove own core-defined)
+            refs (remove (fn [x] (contains? core-private (str x))) (remove own core-defined))
             specs (map pr-m (require-specs nsn))]
         (str "\n\n;; ── " nsn " (recorded) ──\n(ns " nsn
              "\n  (:refer-clojure :exclude [" (clojure.string/join " " (map str (distinct (concat core-defined own-core)))) "])"
