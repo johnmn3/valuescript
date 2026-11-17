@@ -25,18 +25,17 @@ cp -a $V/src/vs/core_vars.vs $D/core_vars.keep.vs
 SB=$(git -C $V log --format=%H --grep='^repro-pair6' -1); [ -n "$SB" ] || die "no repro-pair6 commit"
 git -C $V show "$SB:src/vs/core_vars.vs" > $V/src/vs/core_vars.vs || die "core_vars pin"
 restore(){ cp -a $D/core_vars.keep.vs $V/src/vs/core_vars.vs; }
-MK="$(sha $V/src/vs/analyzer.vs) $(sha $V/src/vs/core.vs)"
-if [ -s $D/mint.ok ] && [ "$(cat $D/mint.ok)" = "$MK" ]; then say "mint-an-core: reused"; else
-rm -rf $D/records $D/mint.ok; cp -a $V/records $D/records
-step mint-an-core 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/analyzer.vs=src/vs/analyzer.vs src/vs/core.vs=src/vs/core.vs' _ "$T" "$D/mint-work" "$D/records" || { restore; grep -a '^E ' $D/mint-work/serial/*/ses.out 2>/dev/null | tail -5; die "mint analyzer+core"; }
-echo "$MK" > $D/mint.ok; fi
+# the port first: the mint's own tree check reads every record, the program-runtime port's included (R7 run 1 died
+# there, 12:06 AM ET: "RECORDS-STALE vs.kernel.wasm.program-runtime/module-form … re-encode the port")
 RK="$(sha $K/program_runtime.vs)"
 if [ -s $D/reenc.ok ] && [ "$(cat $D/reenc.ok)" = "$RK" ]; then say "reenc-pr: reused"; else
 step reenc-pr 3600 bash $H/tools/reenc.sh program_runtime vs.kernel.wasm.program-runtime || { restore; die "reenc program_runtime: $(grep DIE $RN/reenc-program_runtime.log | tail -1)"; }
 grep -q "REENC-DONE program_runtime" $RN/reenc-program_runtime.log || { restore; die "reenc program_runtime not done"; }
 echo "$RK" > $D/reenc.ok; fi
+rm -rf $D/records $D/mint-work; cp -a $V/records $D/records
 rm -rf $D/records/vs.kernel.wasm.program-runtime
 cp -a $RN/renc-program_runtime/vs.kernel.wasm.program-runtime $D/records/ || { restore; die "copy program-runtime"; }
+step mint-an-core 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/analyzer.vs=src/vs/analyzer.vs src/vs/core.vs=src/vs/core.vs' _ "$T" "$D/mint-work" "$D/records" || { restore; grep -a '^E ' $D/mint-work/serial/*/ses.out 2>/dev/null | tail -5; die "mint analyzer+core"; }
 step records-check 600 bash -c 'cd "$1" && python3 vs/toolchain/records.py check "$2"' _ "$T" "$D/records"
 grep -a "^RECORDS-CHECK:" $D/logs/records-check.log | cut -c1-200
 grep -aq "stale 0" $D/logs/records-check.log && grep -aq "doubled 0" $D/logs/records-check.log || { restore; grep -a "STALE" $D/logs/records-check.log | head -8; die "records check not clean"; }

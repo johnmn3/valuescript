@@ -844,3 +844,18 @@ serial mint of analyzer.vs + core.vs (minter b35b5bb0), the program_runtime re-e
 linkstream, byform-link, byform-land (SPEED-GATE). Expected ~31 min (receipts in the driver's header). One log:
 /home/user/w/wt/r7/logs/driver.log. Tests the change names, after it lands: flatsem + flatsem-forced vs their R6
 baselines (r7/sem, all six outputs recorded), vanilla v500k / m5 1w / 4w repeat and cold, eve's JVM reader.
+
+## 2026-11-17 12:09 AM ET — R7 run 1 died at the mint (my script's order); run 2 relaunched · OPERATOR DIRECTION: the full flat API on three hosts
+R7 run 1 (12:01–12:06 AM ET): the mint wrote every new core record (RECORDS-CHANGED vs.core/flat-map-* …), then its
+own serial tree check refused the tree — "RECORDS-STALE vs.kernel.wasm.program-runtime/module-form: its port … changed
+since its records were written … re-encode the port". r7-build.sh re-encoded the port AFTER the mint (R6's script did
+it first). Fixed: re-encode, swap its records in, then mint. LOST TIME, charged to this lane's script: 5.5 min.
+Run 2 started at 12:09 AM ET (driver.run1.log kept).
+Operator, 2026-11-17 (verbatim): "I'd like to get the full api built out. And the full flat api needs to be built out.
+And it needs to be integrated into deftype, like in eve. … Maybe put some low level adapters into eve, letting you plug
+in the low level primitives like tuples, with the eve impl living over it. Then we can plug in the similar low level
+features in CLJ/JVM and CLJS/JS. And try to get it going fast on all 3 hosts." Plan: flat/PLAN.md — a new eve adapter
+feature, eve.flat-io (chunk bytes, reads, in-place key compare, writer, typed tuples, cursors), with flat-io/portable
+(eve's byte layer moved out of chunk.cljc's 131 reader conditionals), flat-io/jvm, flat-io/js, flat-io/vs; eve's
+handles and sisters over it; units 0 (R7) → 1 (VS full API) → 2 (eve.flat-io, JVM + Node fast) → 3 (eve flat on VS,
+needs task 13) → 4 (deftype / defrecord flat sisters, field reads as loads).
