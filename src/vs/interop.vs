@@ -333,12 +333,27 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
   [fqcn]
   (not (nil? (class-info fqcn))))
 
+(defn array-descriptor?
+  "is `nm` a JVM array class name, as Class/forName takes one: `[` then a primitive's code (B S I J F D C Z), `L<a known
+   class>;`, or another array's name — `[B` (byte[]), `[[I`, `[Ljava.lang.String;`. class-name-of names an array so
+   (vs.core/prog-h-arr-class)."
+  [nm]
+  (and (string? nm) (> (count nm) 1) (= (subs nm 0 1) "[")
+       (let [r (subs nm 1)
+             n (count r)]
+         (or (contains? #{"B" "S" "I" "J" "F" "D" "C" "Z"} r)
+             (and (> n 2) (= (subs r 0 1) "L") (= (subs r (dec n)) ";") (known-class? (subs r 1 (dec n))))
+             (array-descriptor? r)))))
+
 (defn for-name
-  "`(Class/forName name)`: the Class of a known class (built-in or registered), else java.lang.ClassNotFoundException; a nil name is the JVM's NullPointerException"
+  "`(Class/forName name)`: the Class of a known class (built-in or registered) or of an array (array-descriptor?), else
+   java.lang.ClassNotFoundException; a nil name is the JVM's NullPointerException. MEASURED before (the macro lane,
+   2026-11-17): `(instance? (Class/forName \"[B\") (byte-array 2))` threw ClassNotFoundException `[B` (JVM: true) —
+   eve.flat.chunk's byte-array test on the :clj arm, the first throw of eve's flat1 once it linked"
   [nm]
   (if (nil? nm)
     (throw! "java.lang.NullPointerException" "")
-    (if (and (string? nm) (known-class? nm))
+    (if (and (string? nm) (or (known-class? nm) (array-descriptor? nm)))
       (class-for nm)
       (throw! "java.lang.ClassNotFoundException" (str nm)))))
 
