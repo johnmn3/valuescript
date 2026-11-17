@@ -1310,6 +1310,16 @@ static void *session_main(void *arg) {
   } else if (trap) {
     char *m = msg_of(NULL, trap);
     fprintf(stderr, "vs-embed: image trapped: %s\n", m);
+    /* VS_EMBED_TRAP_TRACE=1: the trap's frames, innermost first — `T <depth> <func index> <module offset>` — read
+       against the image's .names (a diagnostic: the frames are wasmtime's, the embedder decides nothing from them) */
+    const char *tt = getenv("VS_EMBED_TRAP_TRACE");
+    if (tt && tt[0] == '1') {
+      wasm_frame_vec_t fr;
+      wasm_trap_trace(trap, &fr);
+      for (size_t i = 0; i < fr.size && i < 64; i++)
+        fprintf(stderr, "vs-embed: T %zu %u %zu\n", i, wasm_frame_func_index(fr.data[i]), wasm_frame_module_offset(fr.data[i]));
+      wasm_frame_vec_delete(&fr);
+    }
     code = 134;
   }
   pthread_mutex_lock(&rows_mu);
