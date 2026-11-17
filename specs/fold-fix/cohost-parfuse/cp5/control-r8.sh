@@ -27,7 +27,13 @@ step linkstream 300 bash -c 'cd "$1" && python3 vs/toolchain/records.py linkstre
 step link 1500 bash -c 'cd "$1" && KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$2" "$3"' _ "$T" "$W/link" "$W/stream" || die link
 [ -s $W/link/byform.wasm ] || die "no byform.wasm"
 mkdir -p $W/core; cp -a $W/link/byform.wasm $W/core/valuescript.wasm
-cp -a /tmp/claude-0/-home-user/80335d8d-c012-516c-8279-624e398d1037/scratchpad/cp5w/link/land/core/core.drop $W/core/ || die "no core.drop"
+# THIS builder's core.drop, derived as byform-land derives it (core-modules over the builder and toolchain/core-set.tsv):
+# a drop list is per builder — the first probes reused CP5's, so their verdicts were not clean evidence
+( cd $T && . toolchain/tool-pair && c=$(tool_wasm core-modules $W/core-modules-compile.log) && \
+  wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /::/ "$c" \
+    $W/core/valuescript.wasm $T/toolchain/core-set.tsv $W/core/valuescript-core.modules ) > $W/core-modules.log 2>&1 || die "core-modules"
+awk -F'\t' '$1 == "drop" { print $3 "\t" $4 }' $W/core/valuescript-core.modules > $W/core/core.drop
+[ -s $W/core/core.drop ] || die "core-modules wrote no drop list"
 ( cd $W/core && timeout 300 wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$W/core::/" valuescript.wasm core drop core.drop valuescript.wasm > core.out 2> core.err ); crc=$?
 say "core verb rc=$crc $(grep -a -m1 -oE 'memory fault at wasm address 0x[0-9a-f]+|wasm trap: [a-z ]+' $W/core/core.err)"
 if [ $crc = 0 ] && [ -s $W/core/valuescript-core.wasm ]; then echo "CONTROL-VERDICT: CORE-OK (origin/1brc relinked; builder $(sha256sum $W/link/byform.wasm | cut -c1-16))"; else echo "CONTROL-VERDICT: CORE-TRAPS (origin/1brc relinked; rc $crc)"; fi
