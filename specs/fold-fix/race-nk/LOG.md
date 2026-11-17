@@ -1170,7 +1170,7 @@ core verb`, the same `S 0 0 0 0` then the trap. So the fault is in R9's records,
 73d0e46c in the clone). Prime suspect U3 (a) (vs-seq / vs-rest / vs-next / vs-cons → prog--seq / prog--rest / prog--next /
 prog--cons, VSv1's Cons-carrier arms deleted: the compiler image's OWN seq family now answers program-core seqs).
 Withdrawn on the branch (d9d6c120b: those four defns back to R8's text; nothing else); r9/r9c-build.sh re-mints core over
-run 2's records and links + lands (started 12:04 PM ET). A land that passes convicts (a); (a) then returns as its own
+run 2's records and links + lands (started 12:02 PM ET). A land that passes convicts (a); (a) then returns as its own
 unit — a fix that leaves the image's own Cons-carrier arms in place and routes only what the session's Vars hand it.
 LOST TIME (charged to the collation): R9 run 2's link + land (~12 min) and the bisect (~7 min); (a) was checked per form
 in THE SESSION and never as the builder's own seq — a probe of the shipped builder's verbs before the mint would have
