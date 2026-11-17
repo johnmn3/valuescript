@@ -21,10 +21,10 @@ for t in test/vs/struct_value_test.vs test/vs/struct_value_digest_test.vs test/v
   [ -f $t ] || { say "TEST $t absent"; continue; }
   timeout 600 bin/vs test $t > /tmp/cp5t.out 2>&1; rc=$?
   say "TEST $(basename $t) rc=$rc $(grep -aE 'VS-TEST:|passed|failed|FAIL' /tmp/cp5t.out | tail -2 | tr '\n' '|' | cut -c1-200)"
-  [ $rc = 0 ] || say "DIE test $(basename $t) rc=$rc"
+  [ $rc = 0 ] || { say "DIE test $(basename $t) rc=$rc"; grep -aE 'FAIL|expected|actual|Error|rror|trap|WALL|wall' /tmp/cp5t.out | head -8 | cut -c1-240 | sed 's/^/    /'; cp /tmp/cp5t.out /tmp/cp5t-$(basename $t).out; }
 done
 # 2 + 3. the doseq gate; U1's probe
-G=$(mktemp -d); cp $PR/doseq_destr.vs $PR/probe_q.vs $G/; cd $G
+G=$(mktemp -d); cp $PR/doseq_destr.vs $PR/probe_q.vs $G/; mkdir -p $G/cohost; cp $PR/p1_cohost_core.vs $G/cohost/core.vs; cd $G   # probe_q requires its cohost.core stub (cp1-gate.sh)
 timeout 300 $H/bin/vs run doseq_destr.vs > d.out 2>&1; say "GATE doseq rc=$? $(tr '\n' '|' < d.out | cut -c1-300)"
 VS_COMPILE_CACHE=0 VS_RUNG=why timeout 600 $H/bin/vs compile probe_q.vs -o probe_q.wasm > q.out 2> q.err; rc=$?
 h=$(grep -c -E '__line-fold|__row-' probe_q.names 2>/dev/null); r=$(wasmtime run -W threads=y -W shared-memory=y -W exceptions=y probe_q.wasm 2>&1 | head -1)
