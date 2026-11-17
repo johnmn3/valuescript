@@ -676,7 +676,7 @@ ports (the reader's sentinel tests then compile through the new arm; 808b22d4 be
 re-mint would record `diverged=` against e818d4d4 and read STALE); (4) check, link, land (SPEED-GATE against CP5c).
 Tests: reader_cond_vs_feature_test, reader_skip_runtime_test, the doseq gate, U1's probe, vanilla mesh = cfast.
 
-## 2026-11-17 ~5:00 PM ET — CORRECTION: reader_cond's wall is not the reader sentinel; localized
+## 2026-11-17 4:40–4:45 PM ET — CORRECTION: reader_cond's wall is not the reader sentinel; localized
 The 4:45 entry attributed reader_cond_vs_feature_test's wall to e32dcdb50's sentinel defect. That died under RECONCILE:
 CP4's tree (14256f303) carries the same `sbox` negation (program_runtime.vs:1689) and the same tally.vs, and CP4 passes. The
 discriminator is elsewhere. CP6 as frozen at 4:45 is WITHDRAWN (it would fix a defect this test does not show).
@@ -692,3 +692,17 @@ Localized on CP5c (builder 808b22d4, `vs run`, VS_COMPILE_CACHE=0, ~2 s each; pr
   nested encode reaches is not a live closure. Shape: a block let go under a reader of it (the first sibling's encode
   frees something the splice-built vector's encode still names). Owner of the cause: the R5–R8 delta (CP4 passes, R8 fails).
   Not yet root-caused; it is off the cohost path unless a quoted form of this shape appears in what cohost compiles.
+
+## 2026-11-17 4:47–4:52 PM ET — routes for the emitted program on CP5c
+- **The session compile does not fit a program.** `VS_CLI_HOST=embed VS_CLI_COMPILE=session vs compile vanilla_stream.vs`
+  (a1ff1a59, CP5c): rc 1 in 92 s — E at form 23 `java.io.FileNotFoundException: session`, then three casts: the session
+  LOADS top-level defs, so `(def text (slurp file))` ran at compile time with the session's own argv. The emitted cohost
+  program has the same top-level effects; it compiles windowed, as `vs mesh` compiles it.
+- **The emitted program had no arguments.** cohost_vanilla5.vs's cohost.core keeps stock's `(def ^:dynamic
+  *command-line-args* nil)`; clojure.main is what binds it, and the recorded session did it by hand. Emitter fix
+  (emit-cp.repl): the program module's first form gives cohost's var the run's arguments. Miniature (scratchpad cla/):
+  two namespaces, the var written through alter-var-root and read through a refer — `:args ("/x/v500k.txt" "250000"
+  "phases")`. Re-record + re-emit: record-emit6.repl on boot4.wasm → /w/cp6/cohost_vanilla6.vs.
+- cp6/mesh-run.sh: one warm `vs mesh` call compiles (VS_RUNG=why + VS_ROW_TRACE=1: the census), then v500k / m5 at 1 and 4
+  workers, 3 runs each, COLD (VS_MESH_FOLD=0, the fold store off), best + median, hash = cfast, load on every row. First
+  on plain vanilla_stream.vs — the baseline the cohost program is compared to.

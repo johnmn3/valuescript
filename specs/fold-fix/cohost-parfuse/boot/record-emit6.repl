@@ -1,0 +1,30 @@
+;; record-emit6.repl — record-emit5.repl (outputs under /w/cp6; the emitter now starts the program as clojure.main does). record-emit5 was record-emit.repl with the :vs host's regex surface served by VS (the session patch that cohost's
+;; source carries next: hosts/vs.vs :natives for clojure.string's regex verbs, policy :vs :host for clojure.core's). Proves
+;; the change in miniature on the CP4 boot program before the source edit + boot rebuild. / is /home/user.
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(cohost.adapter/install! (update (cohost.adapter/current) :natives merge
+                                 {(quote clojure.string/split-lines) clojure.string/split-lines
+                                  (quote clojure.string/split) clojure.string/split
+                                  (quote clojure.string/replace) clojure.string/replace
+                                  (quote clojure.string/replace-first) clojure.string/replace-first}))
+(alter-var-root (var cohost.policy/host-overrides) update-in [:vs :host] into
+                (quote [re-find re-seq re-matches re-matcher re-groups re-pattern]))
+(println "PATCH natives" (count (cohost.adapter/natives)) "host-names has re-find?"
+         (contains? (set (:host-names (cohost.policy/lists :vs false false))) (quote re-find)))
+(def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {:record? true}))
+(check "reduce" (quote (reduce + (map inc (range 10)))))
+(stock (quote (alter-var-root (var *command-line-args*) (constantly ["/w/nk1/v2k.txt" "250000" "phases"]))))
+(println "STAGE eval-str start")
+(def t0 (cohost.adapter/nano-time))
+(def v (try (cohost.boot/eval-str (slurp "/valuescript/specs/fold-fix/probes/vanilla_stream.vs"))
+            (catch Throwable e (println "EVAL-STR THREW" (pr-str e)) :threw)))
+(println "STAGE eval-str done ms" (quot (- (cohost.adapter/nano-time) t0) 1000000) "value" (pr-str v))
+(def ev (cohost.boot/snapshot-stop!))
+(println "STAGE record events" (count ev) (pr-str (frequencies (map :op ev))))
+(println "STAGE natives recorded" (pr-str (map (juxt :lib :sym) (filter (fn [e] (= :native (:op e))) ev))))
+(spit "/w/cp6/vanilla-events6.edn" (pr-str ev))
+(def emit-out "/w/cp6/cohost_vanilla6.vs")
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/emit-cp.repl")
+(def pv (try (cohost.boot/eval-str "(ns rx-probe (:require [clojure.string :as s])) [(re-find #\"[0-9]+\" \"ab12c\") (re-seq #\"a.\" \"axbyaz\") (s/split-lines \"a\\r\\nb\\nc\") (s/split \"a,b,,c\" #\",\") (s/replace \"a-b-c\" #\"-\" \"+\")]")
+             (catch Throwable e (println "PROBE THREW" (pr-str e)) :threw)))
+(println "PROBE regex" (pr-str pv))

@@ -279,6 +279,15 @@
              "\n  (:refer-clojure :exclude [" (clojure.string/join " " (map str (distinct (concat core-defined own-core)))) "])"
              "\n  (:require [cohost.core :refer [" (clojure.string/join " " (map str refs)) "]]"
              (if (seq specs) (str " " (clojure.string/join " " specs)) "") "))\n"
+             ;; THE PROGRAM STARTS AS clojure.main STARTS IT: stock core.clj defines *command-line-args* nil and
+             ;; clojure.main binds it to the run's arguments; the recorded session set it with alter-var-root, and the
+             ;; replay is the program's own run, so its module's first form gives cohost's var the run's arguments (VS's
+             ;; *command-line-args*). MEASURED before (cohost_vanilla5.vs): cohost.core's def was the program's only
+             ;; source of args — (first args) nil, (slurp nil). Proven in miniature (scratchpad cla/cla.vs, `vs run … --
+             ;; /x/v500k.txt 250000 phases` → :args ("/x/v500k.txt" "250000" "phases")).
+             (if (and (= nsn (last mod-order)) (contains? (set (map str core-defined)) "*command-line-args*"))
+               "(clojure.core/alter-var-root (var cohost.core/*command-line-args*) (clojure.core/constantly (clojure.core/seq clojure.core/*command-line-args*)))\n"
+               "")
              (clojure.string/replace body #"cohost\.shim/((?:dot|is|cast)\$)" "cohost.core/$1"))))))
 (def emit-text (clojure.string/join "" (map mod-text mod-order)))
 (spit emit-out emit-text)
