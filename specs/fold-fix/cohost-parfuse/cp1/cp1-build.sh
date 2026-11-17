@@ -10,7 +10,7 @@
 # records check stale 0 · doubled 0, the local source commit, linkstream, byform-link (KERNEL_KEYSTREAM=1), byform-land
 # (its SPEED-GATE against the committed pair 16 — run alone on an idle box).
 #
-# FROZEN CHANGE LIST (rule 22): records refresh + U1 (fe2e2a544). Nothing else rides this pair.
+# FROZEN CHANGE LIST (rule 22): records refresh + U1 (fe2e2a544, amended 770fc7da4 before the build started: cohost.string). Nothing else rides this pair.
 #
 # usage: cp1-build.sh <clone> <work>      (clone: a worktree of the branch at fe2e2a544 or later, with vs -> .)
 #        CP1_MINI=1 cp1-build.sh …        the miniature: preconditions, the pins, a one-file mint (reader.vs), one
