@@ -2261,7 +2261,7 @@
      ;; caller keeps its loud wall. Digits are staged least-significant first into a 24-byte scratch
      ;; and copied out in order.
      (wasm/defn- num_leaf [x]
-       (wasm/let [tk 0 d :- :f64 0 v :- :i64 0 neg 0 sc 0 n 0 stg 0 i 0]
+       (wasm/let [tk 0 d :- :f64 0 v :- :i64 0 u :- :i64 0 neg 0 sc 0 n 0 stg 0 i 0]
          (wasm/when (wasm/<u x 65536) (wasm/return -1))
          (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return -1))
          (wasm/set! tk (wasm/i32-load x))
@@ -2281,27 +2281,27 @@
              (wasm/set! v (wasm/i64-trunc-f64 d))))
          (wasm/set! neg (wasm/< v 0))
          (wasm/when neg (wasm/set! v (wasm/- 0 v)))
-         (wasm/set! sc (alloc_sized 24))
-         (wasm/set! n 0)
+         ;; STRLEAF F2 (race-nk R6): the digits counted, then written from the end into one leaf of their exact size
+         (wasm/set! u v)
+         (wasm/set! n 1)
+         (wasm/block c0
+           (wasm/loop C0
+             (wasm/set! u (wasm/div-u u 10))
+             (wasm/br-if c0 (wasm/zero? u))
+             (wasm/set! n (wasm/+ n 1))
+             (wasm/br C0)))
+         (wasm/set! i (wasm/+ n neg))
+         (wasm/set! stg (leaf_new i))
+         (wasm/when neg (wasm/i32-store8 (wasm/+ stg 24) 45))
+         (wasm/set! sc (wasm/+ (wasm/+ stg 24) i))
          (wasm/block d0
            (wasm/loop L0
-             (wasm/i32-store8 (wasm/+ sc n) (wasm/+ 48 (wasm/i32-wrap-i64 (wasm/rem-u v 10))))
-             (wasm/set! n (wasm/+ n 1))
+             (wasm/set! sc (wasm/- sc 1))
+             (wasm/i32-store8 sc (wasm/+ 48 (wasm/i32-wrap-i64 (wasm/rem-u v 10))))
              (wasm/set! v (wasm/div-u v 10))
              (wasm/br-if d0 (wasm/zero? v))
              (wasm/br L0)))
-         (wasm/set! stg (alloc_sized (wasm/+ n 2)))
-         (wasm/set! i 0)
-         (wasm/when neg (wasm/i32-store8 stg 45) (wasm/set! i 1))
-         (wasm/block d1
-           (wasm/loop L1
-             (wasm/br-if d1 (wasm/zero? n))
-             (wasm/set! n (wasm/- n 1))
-             (wasm/i32-store8 (wasm/+ stg i) (wasm/i32-load8-u (wasm/+ sc n)))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br L1)))
-         (free_sized sc 24)
-         (leaf_of_stg stg i (wasm/+ i 2))))
+         stg))
      (wasm/defn st [a b]
        (wasm/let [r 0]
          ;; each operand is rendered as 1-arg `str` renders it ($st1: nil "", a string itself, a keyword or char its text,
@@ -8997,17 +8997,11 @@
          ;; a result past the largest bitmap class is ONE leaf with both pieces copied
          ;; straight in; a smaller one is string_create's copy of a staging buffer, which is then released —
          ;; every `str` kept its staging buffer (and a long result a second, empty, leaf)
-         (wasm/when (wasm/>u (wasm/+ (wasm/+ n m) 24) 10240)
-           (wasm/set! stg (leaf_big (wasm/+ n m)))
-           (wasm/set! w (put_str (wasm/+ stg 24) 0 sa n))
-           (wasm/drop (put_str (wasm/+ stg 24) w sb m))
-           (wasm/return (leaf_seal stg)))
-         (wasm/set! stg (alloc_sized (wasm/+ (wasm/+ n m) 1)))
-         (wasm/set! w (rpl_put 1 stg 0 sa 0 n))
-         (wasm/set! w (rpl_put 1 stg w sb 0 m))
-         (wasm/set! sa (leaf_of_buf stg w))
-         (free_sized stg (wasm/+ (wasm/+ n m) 1))
-         sa))
+         ;; STRLEAF F1 (race-nk R6): one leaf of the exact size at every size, the pieces put straight in
+         (wasm/set! stg (leaf_new (wasm/+ n m)))
+         (wasm/set! w (put_str (wasm/+ stg 24) 0 sa n))
+         (wasm/drop (put_str (wasm/+ stg 24) w sb m))
+         (leaf_seal stg)))
      ;; __vs-substr — `(s,i) => s.slice(i)` (intern.vs): the h.c1 slice body
      ;; behind a receiver guard the name-keyed u.f2 dispatch does not carry.
      (wasm/defn subs [s i]
@@ -26688,6 +26682,17 @@
      ;; length @+16, the pad @+20 (written: never zero on reuse) — the caller writes the bytes @+24. It replaces the empty
      ;; leaf $leaf_of_buf minted as a header template (and kept) per long string, and lets a concatenation
      ;; copy its pieces straight into the result instead of through a staging buffer of the same size.
+     ;; STRLEAF (race-nk R6): a STRING_LEAF of `len` payload bytes at any size, its header written as string_create writes
+     ;; it (the CID, the length @+16, the index word @+20 = 0); the caller writes every payload byte @+24
+     (wasm/defn- leaf_new [len]
+       (wasm/let [r 0]
+         (wasm/when (wasm/>u (wasm/+ len 24) 10240) (wasm/return (leaf_big len)))
+         (wasm/set! r (alloc_sized (wasm/+ len 24)))
+         (wasm/i64-store r (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+         (wasm/i64-store r (wasm/i64-const "-6148914691236517206") :offset 8)   ;; STRING_LEAF_CID_HI
+         (wasm/i32-store r len :offset 16)
+         (wasm/i32-store r 0 :offset 20)
+         r))
      (wasm/defn- leaf_big [len]
        (wasm/let [r 0]
          (wasm/set! r (alloc_sized (wasm/+ len 24)))
@@ -30848,8 +30853,8 @@
          (wasm/set! sh (coerce_str h))
          (wasm/set! lh (kernel/string_length sh))
          (wasm/set! n (wasm/+ (wasm/+ (wasm/+ (wasm/+ (wasm/+ (wasm/+ (wasm/+ la lb) lc) ld) le) lf) lg) lh))
-         (wasm/when (wasm/>u (wasm/+ n 24) 10240)
-           (wasm/set! stg (leaf_big n))
+         ;; STRLEAF F1 (race-nk R6): one leaf of the exact size at every size, the pieces put straight in
+         (wasm/set! stg (leaf_new n))
            (wasm/set! w (put_str (wasm/+ stg 24) w sa la))
            (wasm/set! w (put_str (wasm/+ stg 24) w sb lb))
            (wasm/set! w (put_str (wasm/+ stg 24) w sc lc))
@@ -30858,19 +30863,7 @@
            (wasm/set! w (put_str (wasm/+ stg 24) w sf lf))
            (wasm/set! w (put_str (wasm/+ stg 24) w sg lg))
            (wasm/set! w (put_str (wasm/+ stg 24) w sh lh))
-           (wasm/return (leaf_seal stg)))
-         (wasm/set! stg (alloc_sized (wasm/+ n 1)))
-         (wasm/set! w (rpl_put 1 stg w sa 0 la))
-         (wasm/set! w (rpl_put 1 stg w sb 0 lb))
-         (wasm/set! w (rpl_put 1 stg w sc 0 lc))
-         (wasm/set! w (rpl_put 1 stg w sd 0 ld))
-         (wasm/set! w (rpl_put 1 stg w se 0 le))
-         (wasm/set! w (rpl_put 1 stg w sf 0 lf))
-         (wasm/set! w (rpl_put 1 stg w sg 0 lg))
-         (wasm/set! w (rpl_put 1 stg w sh 0 lh))
-         (wasm/set! r (leaf_of_buf stg w))
-         (free_sized stg (wasm/+ n 1))
-         r))
+           (leaf_seal stg)))
      ;; nil as the rows answer it: the 0 sentinel, `__vs-rt-nil` above (a `nil` literal in core.vs mints a
      ;; NIL block per evaluation)
      ;; a string's bytes: is byte i the byte c (a BOOL; one string_byte_at — family PRED's `__vs-rt-str-byte?`, the same

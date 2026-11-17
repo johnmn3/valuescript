@@ -592,7 +592,7 @@ link 8:42-8:47, land 8:47-8:51, SPEED-GATE 6.80 s vs 6.66 s = 1.02 PASS (toleran
 7173432c unchanged.
 CORRECTION (my chain's own bug): r5-chain.sh ran its "cold" table with VS_MESH_FOLD=0, but tools/bars.py runs every
 command under a fresh PATH+HOME environment, so the knob never reached the host and the "cold" vanilla rows were store
-hits (fold 8-10 ms at m5). bars.py now passes VS_MESH_* through; the cold table below was re-run at 8:58 PM ET. (Every
+hits (fold 8-10 ms at m5). bars.py now passes VS_MESH_* through; the cold table below was re-run, written at 8:54 PM ET. (Every
 earlier bar table ran under that small environment too, so boot read its switches — at their defaults.)
 COLD (results/r5-cold-bars.txt; VS_MESH_FOLD=0, every run folds; load1 ≤0.98):
 | row | best wall | ns/row | min / median fold · workers-ms |
