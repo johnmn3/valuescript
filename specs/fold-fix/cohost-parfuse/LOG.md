@@ -335,3 +335,15 @@ the launcher's eve_vs_roots reads VS_EVE_ROOT else $VSROOT/../eve = /home/user/e
   is data, not a require of the file; the ns-requires cache key gains `require-quoted:data:1`. Miniature
   (probes/quoted_require.clj): before `zz.quoted zz.real zz.infn`; after `zz.real zz.infn` (a top-level require and a
   require in a fn body still compose).
+
+## 2026-11-16 10:47 PM ET — COHOST ON VS RUNS AGAIN (CP2 + the launcher fix)
+- Composition with the quoted-require fix: prelude 1,887,713 B (was 3,057,143), Eve namespaces 0, cohost.memory-eve 0.
+- `boot.sh build` (vs_cohost_repl.vs, REPL attached, VS_HOST_ROOTS=cohost src, cohost 4cfcdb788, CP2 6fa537d0,
+  tree abcd9bb8c): **BUILD rc=0 1219 s, 24,332,285 B**.
+- `boot.sh run … smoke40.repl` (stock core.clj forms 0-39 sliced by the 11-07 slice.py): `VS-COHOST: host :vs`, cohost's
+  shim 886 publics; **`BOOT: {:ok 29, :replaced 60, :host 17, :native 0, :skipped 28, :error 0} ms 1650`**,
+  rewrite-misses {}; `(list 1 2 3)` and `(assoc {:a 1} :b 2)` answer through cohost.core; run 4 s.
+- Session note: the REPL session resolves no Java static (`System/nanoTime` → "Unable to resolve symbol"); the session
+  scripts time with cohost.adapter/nano-time.
+- Next (running): record-vanilla.repl — the whole core.clj (723 forms) booted with :record? true, then the plain
+  vanilla_stream.vs through cohost.boot/eval-str on NK1's first 2,000 rows.

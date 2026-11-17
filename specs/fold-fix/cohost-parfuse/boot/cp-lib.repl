@@ -5,10 +5,10 @@
 (println "REPL: cohost.boot loaded; boot! fn?" (fn? cohost.boot/boot!) "rewrite?" (fn? cohost.rewrite/rewrite)
          "shim publics" (count (ns-publics 'cohost.shim)) "host" (cohost.adapter/host-name))
 (defn boot-root [root opts]
-  (let [t0 (System/nanoTime)
+  (let [t0 (cohost.adapter/nano-time)
         r (cohost.boot/boot! (merge {:root root} opts))]
     (println "BOOT:" root (pr-str (select-keys r [:ok :replaced :host :native :skipped :error]))
-             "ms" (quot (- (System/nanoTime) t0) 1000000))
+             "ms" (quot (- (cohost.adapter/nano-time) t0) 1000000))
     (doseq [e (:entries r)] (when (= :error (:status e)) (println "BOOT: error" (pr-str e))))
     (println "BOOT: rewrite-misses" (pr-str (:rewrite-misses r)))
     r))

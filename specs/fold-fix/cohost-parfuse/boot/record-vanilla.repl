@@ -8,9 +8,9 @@
 ;; program's references go
 (stock (quote (alter-var-root (var *command-line-args*) (constantly ["/w/nk1/v2k.txt" "250000" "phases"]))))
 (println "STAGE eval-str start")
-(def t0 (System/nanoTime))
+(def t0 (cohost.adapter/nano-time))
 (def v (cohost.boot/eval-str (slurp "/valuescript/specs/fold-fix/probes/vanilla_stream.vs")))
-(println "STAGE eval-str done ms" (quot (- (System/nanoTime) t0) 1000000))
+(println "STAGE eval-str done ms" (quot (- (cohost.adapter/nano-time) t0) 1000000))
 (def ev (cohost.boot/snapshot-stop!))
 (println "STAGE record events" (count ev) (pr-str (frequencies (map :op ev))))
 (println "STAGE user-ns events" (count (filter (fn [e] (= "vanilla-1brc" (str (:ns e)))) ev)))
