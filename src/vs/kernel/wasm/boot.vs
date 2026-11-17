@@ -14576,6 +14576,16 @@
                          (wasm/i32-load ss :offset 1404)))
                      -1)))
                (wasm/when (wasm/bit-and (wasm/= why -1) (wasm/not= un acc))
+                 ;; THE UNROLL'S ROW (the macro lane U4 diagnostic): `U <id> <form> <unrolls> <forms before> <forms after> 0
+                 ;; <the form's head>`, so a bad element names the unroll that put it there (ses_wdump's W rows)
+                 (ses_row ss 85 id pfi nu pnf (program/uzp1 (program/fc un)) 0
+                   (wasm/if (wasm/bit-and (wasm/>u pf 65535) (wasm/<u (wasm/+ pf 28) (wasm/shl (wasm/memory-size) 16)))
+                     (wasm/if (wasm/= (wasm/i32-load pf) 1818850164)   ;; 'list' (nested: bit-and reads both sides)
+                       (wasm/if (wasm/>u (wasm/i32-load pf :offset 24) 65535)
+                         (wasm/if (kernel/string_is_string (wasm/i32-load pf :offset 24)) (wasm/i32-load pf :offset 24) 0)
+                         0)
+                       0)
+                     0))
                  (wasm/set! nu (wasm/+ nu 1))
                  (wasm/set! acc un)
                  (wasm/set! pnf (program/uzp1 (program/fc acc)))
@@ -16665,7 +16675,7 @@
          (print_dec stg (program/uzp1 (program/fc acc)))
          (wasi_snapshot_preview1/proc_exit 0)))
      ;; THE NEIGHBOURS OF A BAD FORM (the macro lane U4 diagnostic, 2026-11-17; ses_unit's E 6 / E 7 row): elements i-3
-     ;; … i+3 of the request's forms, a row each, `W <id> <j> <element> <word @0> <word @16> 0 <text>` — the text a string
+     ;; … the last of the request's forms, a row each, `W <id> <j> <element> <word @0> <word @16> 0 <text>` — the text a string
      ;; leaf's own, or a list's head when that is a string leaf (a symbol); words 0 for an element no block can be.
      ;; MEASURED before: eve.flat.chunk's prelude element 1932 of 1,966 is a negated 4-byte string `defn`, at the same
      ;; address on three images (4005f69a, the next two) — deterministic, not a reused slot (holding the list changed nothing)
@@ -16675,7 +16685,7 @@
          (wasm/when (wasm/< j 0) (wasm/set! j 0))
          (wasm/block d
            (wasm/loop l
-             (wasm/br-if d (wasm/bit-or (wasm/>= j n) (wasm/> j (wasm/+ i 3))))
+             (wasm/br-if d (wasm/>= j n))
              (wasm/set! e (program/fnth acc j))
              (wasm/set! b (wasm/if (wasm/< e 0) (wasm/- 0 e) e))
              (wasm/set! w0 0)
