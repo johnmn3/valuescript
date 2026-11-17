@@ -1225,3 +1225,13 @@ limit itself — a string constant somewhere above 15,453 B faulting `valuescrip
 R9d (r9/r9d-build.sh, started 1:12 PM ET): the helper text as two constants, rd-tpl-vsf (8,069 source chars) + rd-tpl-vsf2
 (8,068), joined in rd-helper-text — the text byte-identical — re-minting analyzer over R9c's records; the probe
 generators read both halves. A core verb that passes confirms SIZE as the trigger and lands R9 (without U3 (a)).
+
+## 2026-11-17 1:26 PM ET — PAIR R9D LANDED: builder ca77a0ff5753226d · core 415d528009e91a6c · kernel 73d0e46ccd993205
+r9/r9d-build.sh (13:12–13:26): mint analyzer 3:44 (RECORDS-CHECK definitions 10,260 · stale 0 · doubled 0) · source
+commit 0625311c4a (clone) · link 5:52 · land 4:09 — the core verb PASSES (core 3,166,206 B, rows 4,073), SPEED-GATE new
+7.28 s · previous 7.19 s · ratio 1.01 -> PASS (runs: new 8.01 7.28 7.55, previous 7.19 7.71 7.58). SIZE confirmed as the
+trigger: the same helper text as two constants lands. R9D carries: $hc_kind (sets take no digest-keyed hash memo) ·
+eve.vs slot_store (the nil child imaged eagerly under the defer flag; KERNEL) · U4b (the record-valued flat fold) · U3 (b)
+(ses-load-now? loads a macro-registering form's expansion) · rd-tpl-vsf split. NOT in it: U3 (a) (withdrawn d9d6c120b:
+cleared of this fault, but never run as the builder's own seq — it returns as its own unit with a builder-verb check).
+Installing and running the named tests (r9-after.sh, R9DIR=r9d).
