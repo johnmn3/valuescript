@@ -97,7 +97,8 @@
           (recur (+ j 1) (rt-vconj ks (flat-map-key fm i g)) (rt-vconj vs (flat-map-row-g i g))))
         (rt-hash-zipmap ks vs)))))
 ;; eve's key-byte order of two strings ([0x05][len u8][bytes] below 256 bytes, [0x06][len u32 LE][bytes] from 256):
-;; is length la before lb · the compare of the key at address p (pl bytes) with string k (kl bytes): -1, 0, 1
+;; (a loop whose every exit is a comparison answers the raw 0/1 as a number on this JIT — LOG 2026-11-17 JIT-LOOPBOOL — so
+;; each comparison exit is spelled (if c true false)) · is length la before lb · the compare of the key at address p (pl bytes) with string k (kl bytes): -1, 0, 1
 (defn flat-len-lt? [la lb]
   (if (< la 256)
     (if (< lb 256) (< la lb) true)
@@ -106,7 +107,7 @@
       (loop [s 0]
         (let [x (bit-and (unsigned-bit-shift-right la s) 255)
               y (bit-and (unsigned-bit-shift-right lb s) 255)]
-          (if (= x y) (recur (+ s 8)) (< x y)))))))
+          (if (= x y) (recur (+ s 8)) (if (< x y) true false))))))))
 (defn flat-key-cmp [p pl k kl]
   (if (= pl kl)
     (loop [i 0]

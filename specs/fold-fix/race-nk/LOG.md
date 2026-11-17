@@ -813,3 +813,24 @@ FROZEN CHANGE LIST (pair R7, one landing; kernel-port re-encode of program_runti
 Tests the change names (run after the landing): flatsem (a program and its early-forced twin print identical output —
 orders, values, get/count, reduced); vanilla v500k / m5 at 1w and 4w, repeat and cold, hashes = cfast; eve's JVM
 reader over the landed chunk (xp/vsfread.clj).
+
+## 2026-11-16 11:58 PM ET — R7 fast-path gate: two defects caught before the build; one is the JIT's (JIT-LOOPBOOL), measured and named
+Provenance: valuescript 1brc-race-nice-keller (R6 pair 572b9cd1 / 97316668 installed), `bin/vs mesh` through the C host,
+NK1 v500k, 1 worker. Gate: r7/gen_r7probe.py builds a program from the APPLIED sources (a dry-run copy) — the helper
+text rd-helper-text answers for a flat site, core's FlatMap forms as program defns, the kernel hash stood in by
+kernel.wasm's own xxh3_128 (r7hash.tsv), vanilla's format / phases forms instantiated from the analyzer's cursor
+templates — and checks cursor order = (keys (flat-map->map fm)), every get, a miss, a keyword key, the row sum.
+- Run 1: NPE in the stand-in hash (the probe's own hex decode: parse-long reads no "0x"). The probe's defect; fixed.
+- Run 2: answer hash 9259dd6c5f124c92 = cfast's, flat? / count / gets / miss / keyword / rows all right, ORDER WRONG.
+  Debug run: the hash records held the right bytes (Jos = 17 64 c2 …), but after nine merge passes both record-sort
+  buffers were the identity — the slice comparator always kept the left element. MEASURED (r7/jit-loopbool-repro.vs):
+  (defn f1 [a0 b0] (let [a (long a0) b (long b0)] (loop [s 0] (if (< s 1) (< a b) (<= a b)))))  (f1 2 1) ;=> 0, a
+  java.lang.Long (truthy). Correct without the long hints (f3), without the loop (f2), and when one exit is a literal
+  true (f5). MECHANISM (read): jit_wasm.vs types a comparison in value position as a raw i32 0/1 (w5-call-mt-num:
+  "(and (= argc 2) (w5-compare? name)) 0x7f", by design for a bool let), and a loop's result type is the join of its
+  exits (w5-tail-result-mt) — a loop whose exits are all comparisons answers that raw 0/1, which the return path then
+  boxes as an integer. NAMED JIT-LOOPBOOL; NOT FIXED in R7, reason: the fix changes the result typing of every corpus
+  loop whose exits are all comparisons (the compiler's own code included) — a whole-corpus landing with its own speed
+  gate, not a change to slip into R7's frozen list. R7 spells each such exit (if c true false) (the builder's two
+  comparators, core's flat-len-lt?), which types as a boxed boolean (f5). The JIT fix is the next unit after R7.
+- Run 3 (the fix): in flight at this entry.

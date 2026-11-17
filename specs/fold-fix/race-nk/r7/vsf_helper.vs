@@ -22,7 +22,7 @@
                                              (loop [c 0] (if (< c lx) (let [u (long (mmap/u8 (unchecked-add px c))) v (long (mmap/u8 (unchecked-add py c)))] (if (= u v) (recur (unchecked-inc c)) (< u v))) true)))
                                            (if (< lx 256) (if (< ly 256) (< lx ly) true)
                                              (if (< ly 256) false
-                                               (loop [s 0] (let [u (bit-and (bit-shift-right lx s) 255) v (bit-and (bit-shift-right ly s) 255)] (if (= u v) (recur (unchecked-add s 8)) (< u v))))))))
+                                               (loop [s 0] (let [u (bit-and (bit-shift-right lx s) 255) v (bit-and (bit-shift-right ly s) 255)] (if (= u v) (recur (unchecked-add s 8)) (if (< u v) true false))))))))
                                        true)
                                      false)
                                  (do (mmap/i32! (unchecked-add dst (bit-shift-left k 2)) (mmap/i32 (unchecked-add src (bit-shift-left i 2)))) (recur (unchecked-inc i) j (unchecked-inc k)))
@@ -60,8 +60,8 @@
                                                  ca (if (>= bi 15) (long (mmap/u8 (unchecked-add ha 15))) (bit-or (long (mmap/u8 (unchecked-add ha bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add ha bi) 1))) 8)))
                                                  cb (if (>= bi 15) (long (mmap/u8 (unchecked-add hb 15))) (bit-or (long (mmap/u8 (unchecked-add hb bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add hb bi) 1))) 8)))
                                                  ma (bit-and (bit-shift-right ca bo) 31) mb (bit-and (bit-shift-right cb bo) 31)]
-                                             (if (= ma mb) (recur (unchecked-add s 5)) (< ma mb)))
-                                           (<= ri rj))))
+                                             (if (= ma mb) (recur (unchecked-add s 5)) (if (< ma mb) true false)))
+                                           (if (<= ri rj) true false))))
                                      true)
                                    false)
                                (do (mmap/i32! (unchecked-add dst (bit-shift-left k 2)) (mmap/i32 (unchecked-add src (bit-shift-left i 2)))) (recur (unchecked-inc i) j (unchecked-inc k)))
