@@ -8067,8 +8067,13 @@
       (and (= argc 1) (= cn "ref-instance?") (w6k-arm-ok? mb))
       (w6k-emit-is-ref mb (call-arg node 0) env)
       (and (= argc 1)
-           (or (= cn "cons-instance?") (= cn "lazy-seq-instance?")
-               (= cn "eof-sentinel?") (= cn "skip-sentinel?") (= cn "splice-marker?"))
+           ;; NOT the reader sentinels (eof-sentinel? / skip-sentinel? / splice-marker?): they are slab blocks now
+           ;; (runtime_eof_sentinel / runtime_skip_sentinel, a pinned CID), so "in-slab answers false" is wrong for
+           ;; them — the note above said this arm must stop serving them when the rep moved. MEASURED with them here:
+           ;; (read-string "[1 #_2 3]") trapped at run time and an unselected #? was never dropped (the reader's
+           ;; loops read `(skip-sentinel? form)` as false). They take the ordinary call: the ground rows skipp / eofp
+           ;; / splp compare the pinned CID.
+           (or (= cn "cons-instance?") (= cn "lazy-seq-instance?"))
            (uni-flag mb)
            (str-idem-arg? (call-arg node 0)))
       (w5-emit-heapclass-pred mb node env)
@@ -8974,8 +8979,7 @@
        (uni-flag mb)
        (str-idem-arg? (call-arg test 0))
        (let [cn (-wcnm test)]
-         (or (= cn "cons-instance?") (= cn "lazy-seq-instance?")
-             (= cn "eof-sentinel?") (= cn "skip-sentinel?") (= cn "splice-marker?")))
+         (or (= cn "cons-instance?") (= cn "lazy-seq-instance?")))   ;; not the reader sentinels: slab blocks (above)
        (>= (-wcoff test) 0)))
 (defn w5-eq-test-fusible? [mb test env]
   (and (= (ir-type-key test) 0x4e43414c)

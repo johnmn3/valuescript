@@ -2687,11 +2687,10 @@
         (and (= argc 1) (= cn "ref-instance?") (jw/w6k-arm-ok? mb))
           (d-w6k-emit-is-ref cx (jw/call-arg node 0) env)
         (and (= argc 1)
+          ;; not the reader sentinels: they are slab blocks, so the in-slab arm's false is wrong for them (jit_wasm.vs,
+          ;; the same arm); they take the ordinary call
           (or (= cn "cons-instance?")
-            (= cn "lazy-seq-instance?")
-            (= cn "eof-sentinel?")
-            (= cn "skip-sentinel?")
-            (= cn "splice-marker?"))
+            (= cn "lazy-seq-instance?"))
           (jw/uni-flag mb)
           (jw/str-idem-arg? (jw/call-arg node 0)))
           (d-emit-heapclass-pred-x cx node env false)
