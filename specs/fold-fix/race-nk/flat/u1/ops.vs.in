@@ -1,0 +1,97 @@
+;; U1 ops (gen_u1probe.py appends this): every op of the brief's steps 1-2, run over M (the raw FlatMap) and H (the
+;; HAMT of the same entries, (vs.core/flat-map->map M)); each line prints both answers and whether they print alike.
+;; The X-* names are the mode's prelude: base = the installed pair's own ops; x = the U1 core arms as program defns.
+(def K (first (keys H)))
+(def K2 (second (keys H)))
+(defn show [x]
+  (let [s (pr-str x)]
+    (if (< 200 (count s)) (str (subs s 0 120) " ...#" (count s) ":" (hash s)) s)))
+(defn try-show [f] (try (show (f)) (catch :default e (str "THROWS " (ex-message e)))))
+(def ops
+  [["count" (fn [m] (X-count m))]
+   ["get2" (fn [m] (X-get m K))]
+   ["get3-miss" (fn [m] (X-get3 m "nope" :d))]
+   ["get3-kw" (fn [m] (X-get3 m :kw :d))]
+   ["get2-nil" (fn [m] (X-get m nil))]
+   ["contains?" (fn [m] [(X-contains? m K) (X-contains? m "nope") (X-contains? m :kw)])]
+   ["find" (fn [m] [(X-find m K) (X-find m "nope")])]
+   ["find-entry?" (fn [m] (let [e (X-find m K)] [(key e) (val e) (vector? e) (map-entry? e)]))]
+   ["seq-take2" (fn [m] (take 2 (X-seq m)))]
+   ["seq-count" (fn [m] (count (X-seq m)))]
+   ["seq-all" (fn [m] (vec (X-seq m)))]
+   ["first" (fn [m] (X-first m))]
+   ["first-entry" (fn [m] (let [e (X-first m)] [(key e) (val e) (map-entry? e)]))]
+   ["next" (fn [m] [(count (X-next m)) (first (X-next m))])]
+   ["rest" (fn [m] [(count (X-rest m)) (first (X-rest m))])]
+   ["keys" (fn [m] (vec (X-keys m)))]
+   ["vals" (fn [m] (vec (X-vals m)))]
+   ["keys-seq?" (fn [m] [(seq? (X-keys m)) (count (X-keys m))])]
+   ["reduce3" (fn [m] (X-reduce (fn [a e] (+ a (nth (val e) 3))) 0 m))]
+   ["reduce3-destr" (fn [m] (X-reduce (fn [a [k v]] (conj a k)) [] m))]
+   ["reduce3-reduced" (fn [m] (X-reduce (fn [a [k v]] (if (< 2 (count a)) (reduced a) (conj a k))) [] m))]
+   ["reduce2" (fn [m] (X-reduce2 (fn [a b] a) m))]
+   ["reduce-kv" (fn [m] (X-reduce-kv (fn [a k v] (+ a (nth v 3))) 0 m))]
+   ["reduce-kv-order" (fn [m] (X-reduce-kv (fn [a k v] (conj a k)) [] m))]
+   ["reduce-kv-reduced" (fn [m] (X-reduce-kv (fn [a k v] (if (< 2 (count a)) (reduced a) (conj a k))) [] m))]
+   ["empty?" (fn [m] [(X-empty? m) (X-not-empty? m)])]
+   ["empty" (fn [m] (let [e (X-empty m)] [e (map? e) (count e)]))]
+   ["meta" (fn [m] (X-meta m))]
+   ["with-meta" (fn [m] (let [w (X-with-meta m {:a 1})] [(meta w) (count w) (get w K)]))]
+   ["=self" (fn [m] (X-= m m))]
+   ["=hamt" (fn [m] [(X-= m H) (X-= H m)])]
+   ["=other" (fn [m] [(X-= m {}) (X-= m (assoc H "zz" 1)) (X-= m (keys H)) (X-= m nil)])]
+   ["hash" (fn [m] (X-hash m))]
+   ["pr-str" (fn [m] (X-pr-str m))]
+   ["str" (fn [m] (X-str m))]
+   ["print-str" (fn [m] (X-print-str m))]
+   ["preds" (fn [m] [(X-map? m) (X-coll? m) (X-associative? m) (X-seqable? m) (X-counted? m) (X-ifn? m)
+                     (vector? m) (seq? m) (sequential? m) (set? m)])]
+   ["ifn2" (fn [m] (m K))]
+   ["ifn3" (fn [m] [(m "nope" :d) (m K2 :d)])]
+   ["destr-keys" (fn [m] (let [{:keys [nope] :as all} m] [nope (count all)]))]
+   ["destr-strs" (fn [m] (let [{x K} m] x))]
+   ["assoc" (fn [m] (let [r (X-assoc m "zz" [1 2 3 4])] [(map? r) (count r) (get r "zz") (get r K)]))]
+   ["assoc-existing" (fn [m] (let [r (X-assoc m K 7)] [(count r) (get r K) (= (dissoc r K) (dissoc H K))]))]
+   ["assoc-seq" (fn [m] (vec (keys (X-assoc m "zz" 1))))]
+   ["dissoc" (fn [m] (let [r (X-dissoc m K)] [(map? r) (count r) (get r K) (vec (keys r))]))]
+   ["conj" (fn [m] (let [r (X-conj m ["zz" [1]])] [(count r) (get r "zz")]))]
+   ["merge" (fn [m] [(count (X-merge m {"zz" 1})) (X-= (X-merge {} m) H) (count (X-merge {"zz" 1} m))])]
+   ["merge-with" (fn [m] (let [r (X-merge-with (fn [a b] (+ (nth a 3) (nth b 3))) m H)] [(count r) (get r K)]))]
+   ["into" (fn [m] [(= (X-into {} m) H) (count (X-into m {"zz" 1})) (count (X-into [] m))])]
+   ["update" (fn [m] (let [r (X-update m K count)] [(count r) (get r K)]))]
+   ["update-in" (fn [m] (get (X-update-in m [K 0] inc) K))]
+   ["assoc-in" (fn [m] (get (X-assoc-in m [K 0] 0) K))]
+   ["get-in" (fn [m] [(X-get-in m [K 0]) (X-get-in3 m ["nope" 0] :d)])]
+   ["transient" (fn [m] (let [r (persistent! (assoc! (X-transient m) "zz" 1))] [(count r) (get r "zz") (get r K)]))]
+   ["select-keys" (fn [m] (X-select-keys m [K "nope"]))]
+   ["sort-keys" (fn [m] (take 3 (sort (keys m))))]
+   ["mapv-entries" (fn [m] (mapv (fn [[k v]] [k (nth v 3)]) m))]
+   ["map-key" (fn [m] (vec (map key m)))]
+   ["filter" (fn [m] (count (filter (fn [[k v]] (< 0 (nth v 3))) m)))]
+   ["vec" (fn [m] (vec m))]
+   ["into-vec" (fn [m] (into [] m))]
+   ["zipmap" (fn [m] (= (zipmap (keys m) (vals m)) H))]
+   ["some" (fn [m] (some (fn [[k v]] (if (= k K) v nil)) m))]
+   ["doseq" (fn [m] (let [a (atom 0)] (doseq [[k v] m] (swap! a + (nth v 3))) (deref a)))]
+   ["for" (fn [m] (vec (for [[k v] m] k)))]
+   ["apply-concat" (fn [m] (count (apply concat m)))]
+   ["frequencies-keys" (fn [m] (count (frequencies (map first m))))]
+   ["group-by" (fn [m] (count (group-by (fn [e] (count (key e))) m)))]
+   ["set-keys" (fn [m] (count (set (keys m))))]
+   ["map-of-maps" (fn [m] [(= {:a m} {:a H}) (= [m] [H]) (hash [m])])]
+   ["as-key" (fn [m] (get {H 1} m :miss))]
+   ])
+(def start U1START)
+(loop [i start]
+  (if (< i (count ops))
+    (let [[nm f] (nth ops i)]
+      (println "OP" i nm)
+      (flush)
+      (let [a (try-show (fn [] (f M)))
+            b (try-show (fn [] (f H)))]
+        (println "  flat" a)
+        (println "  hamt" b)
+        (println "  SAME" (= a b))
+        (flush))
+      (recur (inc i)))
+    (println "DONE" (count ops))))

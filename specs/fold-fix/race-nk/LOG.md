@@ -866,3 +866,242 @@ stale 0, doubled 0), link 4:18, land 2:57. Kernel 533eb891 and runtime 7173432c 
 published at r7/pair and installed in this branch. Its correctness tests (flatsem twins vs the R6 baselines, the
 analyzer's own trace on vanilla) run now; its repeat / cold tables (r7/r7-bars.sh) run on a quiet box, after the wave-1
 lanes — four cores are shared by three lanes and this session, and a table taken under that load is not a measurement.
+
+## 2026-11-17 12:41 AM ET — CORRECTION: R7's flat path never ran in the product; R7.1 (one analyzer condition) building
+Direction of the error: R7 was reported as landing the flat map; in the product it built none. Provenance: valuescript
+1brc-race-nice-keller 7dcf7bccb (R7 pair 0a1d9cd1 / 1d88cf32 installed), `bin/vs` through the C host.
+- Phases on store hits stayed R6's (vanilla v500k 4w: fold 7–8, format 8 ms; the gate probe's flat path: fold 2–3).
+- A runtime diagnostic (r7/vsfdiag.vs: two cursor-readable mapvs over stats; the flat cursor makes fresh keys, a HAMT
+  hands back its own): identical? true — a HAMT.
+- A traced compile (the leg's stdout filter widened to VS_ROW_TRACE for one run, reverted, never committed): "site:
+  stats takes the streamed row fold over lines (20 helper forms)" — rd-site-form-CHUNK's message — and no "VSF:" line.
+CAUSE: vanilla's fold site takes the chunk plan; rd-fc-record! armed only the per-row plan ((= (form-count plan) 7)),
+so the helpers got __row-flat's nil twin and stats was never recorded flat. Both site forms bind the helpers and answer
+__row-run's map. FIX (R7.1): on = (not (rd-earlier-reads? nm)) for every planned site. CONSEQUENCE: R7's "flatsem 6 of
+6 byte-equal" was vacuous (no flat map existed to differ); the R7 gate missed it because it built the site by hand,
+not through the analyzer's plan choice. U1 told (its done bar depends on it). R7.1 = mint analyzer, link, land
+(r7/r71-build.sh), then vsfdiag (expect identical? false), flatsem vs the R6 baselines, the phases.
+
+## 2026-11-17 12:52 AM ET — PAIR R7.1 LANDED: builder 8b81095c1b03c55d, core 1d88cf323c1f4324 (unchanged); SPEED-GATE 5.30 vs 5.37 s, 0.99 PASS
+Mint analyzer 5 min (stale 0, doubled 0), link 4:30, land 3:08 — under the wave-1 lanes' load; the gate alternates the
+two pairs, and read 0.99. Published at r7/pair71, installed in this branch. Its checks (r7/r71-after.sh) running.
+
+## 2026-11-17 12:55 AM ET — R7.1's checks: every program with a cursor site fails to compile (X 2 … inc); R7.2 = the fix, building
+With the flat path armed (R7.1), the analyzer threw while rewriting the first cursor site: vsfdiag's compile report
+"V 17 126268 1873 · X 2 0 1873 inc" (form 17 the site, 126 KB with the builder; form 18 the first reader), and flatsem's
+outputs are the same report. CAUSE (read): rd-fc-walk counted sites with (swap! cnt inc) — core's inc passed as a VALUE;
+the shipped builder reaches core library members only by call (this lane's 11-16 ~6:10 PM entry: "the shipped :direct
+builder's by-name path reaches only its own dispatcher arms"). The only such use in the VSF analyzer code (checked:
+no other core fn in value position; closures are used in 85 analyzer places). FIX (R7.2): (reset! cnt (+ (deref cnt)
+1)). Second defect the R7 gate could not see, for the same reason: it never ran the analyzer. R7.1 stays installed
+until R7.2 lands (it cannot compile vanilla-shaped programs); r7/r72-build.sh, then r7/r72-after.sh.
+LOST TIME, charged to this lane: two landings (R7.1 ~15 min, R7.2 ~15 min) for defects an analyzer-path test would have
+caught before R7 — the gate's design gap (it tested the emitted shapes by hand, never the analyzer's rewrite).
+
+## 2026-11-17 12:58 AM ET — third defect (U1's measurement): core's flat-map-get traps on every string key (RUN-TRIP … quot); R7.2 restarted carrying it
+U1 (flat-u1 9ce362d22, probe specs/fold-fix/race-nk/flat/u1/u1x.vs over r7/sem/sem50.txt, the R7 pair): (vs.core/flat-map-get
+M "Ülu" nil) on a real FlatMap → RUN-TRIP form 370 quot; a keyword key (answered before the loop) passes; the same search
+as a program defn answers right. Re-derived here (TREE): core.vs:17558 `(let [mid (quot (+ lo hi) 2)` — core spells
+division num-quot, a bare quot in vs.core is a call by name no row serves; every other operator in the VSF core forms
+is one core uses (checked: *, +, -, <, =, bit-and, unsigned-bit-shift-right, the rt-* rows). FIX: (unsigned-bit-shift-right
+(+ lo hi) 1). The R7.2 build (started 12:55 AM ET, in its mint) was stopped and restarted carrying it (rule 22: a change
+found mid-build restarts the build); R7.2 now mints analyzer + core. The killed run had left the clone's core_vars.vs on
+the pinned roster (the driver restores it only on its own exits) — restored from its saved copy before the restart.
+Noted, not this lane's: core.vs:20745 `(quot (rt-extcid-sha-off) 4)` in the child-image cache is the same latent trip.
+
+## 2026-11-17 1:13 AM ET — PAIR R7.2 LANDED: builder 654a25a17042a502 (core 1d88cf32 unchanged); SPEED-GATE 5.52 vs 6.09 s, 0.91 PASS
+Mint analyzer + core 4:50 (RECORDS-CHANGED vs.analyzer/rd-fc-walk, vs.core/flat-map-get; stale 0, doubled 0), link
+5:01, land 3:10, under the lanes' load. The core artifact's hash is unchanged because flat-map-* are core LIBRARY
+members, linked into each program from the builder's lib template (core-set.tsv lists the core module's own); the
+builder's hash carries them. Published r7/pair72, installed. Checks (r7/r72-after.sh) running.
+
+## 2026-11-17 1:23 AM ET — R7.2 VERIFIED: the flat path runs end to end · CORRECTION to my diagnostic's premise
+CORRECTION (direction: my key-identity diagnostic could not tell the two paths apart; its R7 verdict stands on other
+evidence): r7/idchk.vs — VS's identical? compares STRINGS by content (two mmap/bytes strings at addresses 32004480 and
+32004544: identical? true) and vectors by object (two equal vectors: false). So "identical-keys true" said nothing. R7's
+"never flat" rests on its traced compile (rd-site-form-chunk's message, no VSF line) and its phases — both stand.
+R7.2 (builder 654a25a1, installed), provenance: valuescript 1brc-race-nice-keller at this entry, `bin/vs` via the C host:
+- traced compile of r7/vsfdiag.vs (the leg's filter widened for one run, reverted): "VSF: stats is a flat def …",
+  "site: stats takes the streamed row fold over lines (20 helper forms)", "VSF: stats read by cursor sites, no force" ×2.
+- r7/vsfdiag2.vs (the chunk plan's helpers are top-level defns, so a later form can call them): (__row-try fr {} 12) and
+  (__row-cget fr {}) both answer flat-map? true; an empty window's __row-flat answers nil (n <= 8).
+- r7/vsfdiag.vs on ROWS (a HAMT hands back its stored row, the cursor a fresh one): identical-rows false, rows equal;
+  its force-first twin (r7/vsfdiag-forced.vs: (vec (keys stats)) first): identical-rows true — the diagnostic discriminates.
+- flatsem + flatsem-forced on 5 / 50 / 3,000 stations: 6 of 6 byte-equal to the R6 baselines — now with flat maps under
+  the cursor reads and the HAMT the force builds under the later ones, B's (= cursor-order keys) true included.
+- vanilla v500k 4w hash 9259dd6c5f124c92 = cfast's. Phases under load1 4.27 (three lanes running): store hits fold 5–7,
+  format 7–8 ms — not a measurement; the repeat / cold tables run on a quiet box (r7/r7-bars.sh) after wave 1.
+
+## 2026-11-17 1:29 AM ET — wave 1: U2b reported DONE (eve flat-u2b, 7 commits on 3b656fea20, ledger doc/flat/lanes/status/U2b.md)
+Its claims, to be re-derived at collation (merged with U2a, at the merge's own commit): the JVM root (a static class
+emitted with clojure.asm making exact VarHandle calls — Clojure cannot call a VarHandle's get/set itself; Arrays
+compares; an IPersistentVector tuple view) and the ClojureScript root (DataView reads, a fixed-arity fromCharCode for
+short ASCII utf8 — 18–19 ns vs TextDecoder's 80–84 — and a DataView-backed tuple; a typed-array view measured no
+faster and costs 15 ns to make); contract tests 12 / 11 tests, 62,889 / 69,906 assertions, 0 failures (JVM / Node), and
+U2a's conformance test 264 assertions, 0 failures, over both roots. Seam micro-bench (ns/op, portable / fast, load1
+3.8–5.2, indicative): JVM i64 read 10.7 / 5.1, tuple reduce 25.2 / 9.7 per element, tuple make+nth 158.7 / 10.5;
+Node i64 77.5 / 29.4, key-cmp search 2,380 / 432 per key, tuple reduce 24.3 / 2.6. flatx end to end (µs, through U2a's
+chunk.cljc): unchanged by the fast roots on both hosts (JVM get ×407 1,000 / 1,025, pack 7,031 / 6,709) — the time is
+in digesting and chunk.cljc's own reflection, not the byte layer; that is the next eve target. Findings for collation:
+bb's portable writer pays 13–16 µs a byte in aset (aset-byte 47 ns: one call), nbb / scittle cannot load the js root
+(SCI's deftype takes no cljs core protocol), the U+FEFF and surrogate decode differences JDK vs TextDecoder (pinned).
+
+## 2026-11-17 1:30 AM ET — wave 1: U1 reported DONE (steps 1–4 as source; step 5 not started); merged d3058b9ca; PAIR R8 BUILD started
+U1 (flat-u1, 14 commits on 7dcf7bccb, ledger flat/lanes/status/U1.md): core.vs — FlatMap arms at each dispatch point
+(get via -c2-get3's struct arm, contains?, find, first, seq / rest / next, keys / vals, reduce 2/3, reduce-kv, empty? /
+empty, coll? counted? associative? seqable? ifn?, pr / print / str) and promoting writes (assoc … with-meta);
+program_runtime.vs — $fmp (the vs.core/FlatMap type word -1434574442 and its two-field shape) armed in $pitems $cnt
+$eqv_m $wide_of and the program-facing rows mapq / collq (internal $mapp untouched, so no runtime dispatch hands a
+flat map to HAMT code — read in the diff before merging); analyzer.vs — no force for kind "flat". Its evidence is
+program-level (52 changed core defns as program defns over a real FlatMap: 51/51 routed ops = the HAMT on sem50 and
+sem3000, 71/71 on sem5; dsl-port-gate program-runtime EMITTED) — nothing ran on a pair carrying it. Its stated
+remaining differences: (class m) answers vs.core.FlatMap; a FlatMap as a key of a kernel map traps in key
+canonicalisation (as on R7). Merge: clean (U1 made the three R7.1/R7.2 lines byte-identical to this branch's).
+R8 = R7.2 + U1: re-encode program_runtime, mint analyzer + core, link, land (r8/r8-build.sh). After it: U1's
+u1-after.sh (base probe ×3, the flatsem2 twins requiring FLAT? true / false, 17 map test files via vs test), vsfdiag
+and its forced twin, flatsem vs R6.
+
+## 2026-11-17 1:45 AM ET — R8 run 1 died at the core mint: one forward reference in U1's arms (prog--conj); declared; run 2
+"serial session failed for src/vs/core.vs · E 1 … Unable to resolve symbol: prog--conj in this context" — U1's conj arm
+lives in prog-h-conj-seqv, the form just before (defn prog--conj …), and core compiles form by form (U1 declared its own
+flat-map-* names at core.vs:304; prog--conj had no declare). The mint's only E row. Fix: (declare prog--conj) before
+prog-h-conj-seqv. Run 2 reuses run 1's program_runtime re-encode (its key unchanged). LOST TIME: the 5.5-min mint
+(run 1), charged to the collation — a per-file mint-check before the landing would have caught it.
+
+## 2026-11-17 1:49 AM ET — wave 1: eve COLLATED (U2a + U2b → claude/nice-keller-r7n2fz), verified on JVM, bb and Node
+Re-derived on the merged tree (atom.broker doc/flat/lanes/status/COLLATION.md): JVM — the fast root loaded
+(eve/flat_io.clj), conformance + fast 23 tests / 63,153 assertions and chunk + contract 12 / 252, 0 failures; bb —
+portable, conformance 11 / 264, 0 failures; Node — shadow-cljs compiled the fast root (eve/flat_io.cljs, from the
+build's source map), conformance 11 / 264, 0 failures. U2b's bb finding fixed at the producer (portable writer's bb arm:
+aset-byte): bb pack 789,959 → 377,520 µs. U2a's lookup: JVM get ×407 933 → 258 µs interleaved, bb 86,265 → 23,670 µs.
+
+## 2026-11-17 2:03 AM ET — R8 run 2: SPEED-GATE STOP at land (1.05) — a PHANTOM, re-derived; land re-run over the same link
+The STOP (link/logs/land-speed-gate.log): new 8b8f14079a8fdafc runs 5.79 / 5.54 / 5.73 s, previous b35b5bb0056b7b04
+5.28 / 5.54 / 5.56 s; fastest of 3 → 5.54 / 5.28 = 1.05 > 1.034. RE-DERIVED (provenance: clone /home/user/w/wt/tree at
+d661233cc "R8: U1 …", the gate's own two modules link/speed/probe-{new,previous}.wasm, wasmtime from ~/.local/bin, the
+gate's input, box quiet — load 0.7): five alternating rounds, every digest = the input's sha256 —
+new 5.37 5.42 5.63 5.52 5.37 · previous 5.50 5.43 5.67 5.48 5.33 → fastest 5.37 / 5.33 = 1.01 (PASS under the gate's
+rule). STATIC, the same answer: the probe's hot loop is .charCodeAt / int-array aget-aset / bit ops / recur, and U1 touched
+none of those rows; its core arms sit after each form's existing dispatch (the struct arm of -c2-get3, the fall-through
+of seq / conj / reduce / find …), and in program_runtime $cnt's $fmp test sits after the VEC / LIST / tuple / line-view
+arms (program_runtime.vs:8897), $pitems' and $wide_of's on their non-collection paths. CORRECTION: the STOP was the gate's
+single-run spread (1.085 measured, D4-13) landing on one fast previous run (5.28), not a slower pair; the discriminator
+is the re-timing of the same two modules. Nothing in the link or the sources changed, so only the land runs again
+(r8/r8-reland.sh: byform-land over link/, commit d661233cc).
+
+## 2026-11-17 2:05 AM ET — PAIR R8 LANDED (re-land over the same link): builder 8b8f14079a8fdafc, core ebc7432b8ba95e7e
+r8/r8-reland.sh, byform-land over run 2's link/ at source commit d661233cc: SPEED-GATE new 5.40 s · previous 5.40 s ·
+ratio 1.00 -> PASS (runs: new 5.40 5.41 5.86, previous 5.40 5.72 5.74 — the single-run spread again, 5.40 → 5.86 on one
+pair); SYMTAB-VERIFY OK both; core walk E 7580 293487 0 0; kernel 533eb89131d4cc57 and runtime 7173432cf1c34fae unchanged.
+Land 3:11 (02:02:33 → 02:05:44). Installing and running the change's named tests (r8/r8-after.sh → /home/user/w/runs/after-r8.log).
+
+## 2026-11-17 2:12 AM ET — R8 after-tests: VSFDIAG false (flat) as wanted; VSFDIAG-FORCED false — the twin's premise, not R8
+vsfdiag-forced.vs forced stats IMPLICITLY — `(def early-force (vec (keys stats)))`, a non-site read R7.2's analyzer
+preceded with flat-map->map. R8 drops that force for kind "flat" by design (U1 step 4: a non-site read reads the FlatMap
+itself, every core arm answering as the HAMT would), so on R8 the twin keeps the flat map and identical-rows reads false:
+the expected R8 answer, and evidence the force is gone. The twin now forces EXPLICITLY (alter-var-root … flat-map->map,
+as flat/u1/sem/flatsem2-forced.vs does); re-run after r8-after.sh finishes (heavy jobs alone).
+
+## 2026-11-17 2:28 AM ET — R8's named tests: PASS but three pre-existing reds, re-derived; two defects pinned (not U1's)
+r8-after.sh (/home/user/w/runs/after-r8.log, flat/u1/after/after.log), R8 installed (8b8f1407 / ebc7432b):
+- VSFDIAG false (the flat map under stats, as wanted) · VSFDIAG-FORCED false: the twin's premise (entry 2:12 AM).
+- FLATSEM 6 of 6 outputs byte-equal to R6's (flatsem + flatsem-forced × sem5 / sem50 / sem3000).
+- U1's probe: 70 of 71 ops SAME on sem50 and sem3000, 71 of 71 on sem5; the one difference is `as-key` (a FlatMap as a
+  key of a kernel map traps in key canonicalisation) — U1's named open item, on R7 as well.
+- U1's twins: equal line for line (289 lines, 70 SAME) on all three inputs; flatsem2 FLAT? true on sem50 / sem3000,
+  false on sem5; the forced twin FLAT? false on all three — exactly the wanted answers, so the pass is not vacuous.
+- 17 map test files: 14 pass; fin_u15_hash_test (53 / 1 fail), assoc_odd_args_test (8 / 1 fail), shape_map_test WALLED
+  (compile rc 75: `the macro eve.host/defcore is not loaded` — the test requires eve; the session route, task 13).
+RECONCILED: both fails reproduce identically on R7.2 (r7/pair72 via VALUESCRIPT_PATH / VALUESCRIPT_CORE_PATH, same
+counts) — pre-existing, not U1's. The failing assertions, found by per-assertion probes (r8/pre/*.vs, R8 pair):
+(1) HASH MEMO, SET vs MAP: `(hash #{})` answers 209040359 (the empty MAP's) when `(hash {})` ran earlier in the program
+    (r8/pre/hs.vs; alone, hs2.vs: -1299206271, right). General, not the empty case: in one program `(hash {1 1})` and
+    `(hash #{1})` both answer 1452270355 (nil2.vs S1); in a fresh one `(hash #{1})` is -888658941 (nil3.vs).
+    Cause, read: program_runtime.vs $hash_raw memoizes a root's word per thread in the kernel's hmemo, KEYED BY THE ROOT'S
+    OWN DIGEST (EXTCID_SHA, hmemo.vs hmemo_has / _hmemo_same) — and a set IS a map root told apart only by the flag at
+    +325 bit 0, which the root's digest does not carry (eve.vs _slot_image images a SET root's SHA XOR 0xEE… as a CHILD,
+    but the root's own SHA is the map's). So a set and the map of the same entries share one memo entry; whichever hashes
+    first answers for both. Producer fix (program_runtime.vs $hc_kind): a set root takes no memo (its word folded every
+    time), until the memo key carries the domain.
+(2) TRANSIENT assoc! WITH A DANGLING KEY: `(persistent! (assoc! (transient {}) :a 1 :b))` prints {:a 1, :b nil}, same
+    hash, (get m :b) nil, (contains? m :b) true — and is not `=` to {:a 1 :b nil} nor to (assoc! … :b nil)'s map
+    (r8/pre/aob.vs). core.vs prog--assoc!--4 stores `(rt-nil)`, the rows' 0 sentinel, where a program's nil is a NIL
+    block (program_runtime.vs:28416 names the two nils); the PERSISTENT writes of the 0 sentinel all compare equal
+    (nil2.vs: assoc / hash-map / zipmap / into / update / merge of `(get {} :q)` = {:x nil}, all true). Narrowing to the
+    transient store (deferred slot vs eager — eve.vs slot_store; tier 0 images child 0 as 32 zero bytes either way) next.
+
+## 2026-11-17 2:35 AM ET — R8: the explicit forced twin true; transient-nil narrowed and fixed at the kernel (rides R9); U3 launched
+- vsfdiag-forced.vs with the explicit force, R8: `DIAG identical-rows true … n 407 rows-equal true` (r8/vsfdiag-forced-r8.out)
+  — the HAMT under stats when forced; the unforced twin false (flat). Both answers as wanted.
+- r8/pre/nil4.vs (R8): A `(= (persistent! (assoc! (transient {}) :x (get {} :q))) {:x nil})` false — the defect reaches
+  PROGRAMS, not only core's dangling key; B two such maps = each other true; C/D/F false (a persistent assoc on top keeps
+  it); E `(into {} m)` true (a rebuild); G false; H (assoc! … :b nil) true. Cause, read (eve.vs): under the defer flag
+  slot_store writes FLAGS = ACTIVE alone and a seal fills the bits later via _ser_deferred — but _slot_sha_deferred
+  answers 0 for inner 0, so the rows' nil (child 0) never gets tier 0's IDENT bit; the parent root's SEQ bits then miss
+  it, and eve_seal_eq decides the two maps by unequal SHAs (0) instead of -1 (walk). The eager store of the same 0
+  carries IDENT (the persistent writes in nil2.vs all walk and answer true). FIX (27a67560a, eve.vs slot_store): child 0
+  is imaged eagerly under the flag (tier 0 reads no child byte). A KERNEL input: R9 rebuilds the kernel
+  (r9/CHANGES.md, price kernel-rebuild 1,236 s). The kernel rebuild waits for wave 2's change list (U3 may change a
+  kernel source; one rebuild carries all — rule 22).
+- U3 launched 2:33 AM ET on the R8 dev image /home/user/w/wt/dev8/byform.wasm (5f6c8ea42d65870b; redef link 5:13,
+  ARM-CHECK CLEAN, UNRESOLVED-CALLEES CLEAN). Wave 2 running: U3, U4a, U4b.
+
+## 2026-11-17 9:55 AM ET — wave 2 paused by the account's usage limit (~2:45–9:50 AM ET); the three lanes resumed
+All three wave-2 agents stopped on an API rate limit (reset 9:50 UTC / 4:50 AM ET); the box survived (worktrees, dev8,
+the installed R8 pair intact; no lane process left running). Banked before the pause: U4b 45ce1f70c 34f7df850 a868116ad
+(a record-valued ROW fold, probe results: answers = cfast on v500k / m5 / sem50 / sem3000); U4a … a43dc13b61 (sisters on
+three hosts in progress; flatx-rec); U3 af9684db6 (vs-wasm-leg VS_SESSION_KEEP scratch). Resumed 9:53 AM ET with
+instructions to re-check `ps` and re-run anything partial. Cause of the pause: the account's 5-hour limit — named, not a
+box fault.
+
+## 2026-11-17 10:00 AM ET — wave 2: U4a COLLATED (eve sisters on three hosts) + its one bb red fixed at the producer
+U4a (eve flat-u4a, 8 commits, ledger doc/flat/lanes/status/U4a.md): the sister realized on bb (flat-type in bb's
+eve.types) and ClojureScript (flat-type, the writer's type table, a BigInt 64-bit fingerprint); field reads column[row]
+through eve.flat-io on every host; sister_test a .cljc on three hosts; `=` on a flat map of sisters (threw on the JVM at
+the base); the rep converter's satisfies? per value (pack 34 → 3.4–5.0 ms with sisters loaded); flatx-rec measured on
+three hosts (vector vs record values, the same answers; before it, the record run died on all three).
+Merged into atom.broker claude/nice-keller-r7n2fz (3d0dd2c232), re-derived there: JVM 6 / 45 · bb 6 / 37 with 1 E ·
+Node 4 / 30. The bb error (boundary-conversion: transfer! → eve.flat.stream:69 `sci.lang.Type cannot be cast to
+java.lang.Class`) fixed at the producer, 59217afaca: babashka refuses `(.-block_sizes x)` on a sci type ("Method
+block_sizes … not allowed", a bb one-liner) and reads `(.-block-sizes ^JvmSlabCtx x)`, which the JVM reads with no
+reflection (one-liner under *warn-on-reflection*); 3 sites (stream ×2, transfer). After it: bb 6 / 45, 0 F, 0 E (= the
+JVM's 45); JVM 6 / 45 again. eve COLLATION.md has the table. Open (a format decision, not taken): a record-valued MAP
+is written as record nodes, not a struct column — a field read on a map value is a node-slot lookup in eve.
+
+## 2026-11-17 10:12 AM ET — CLAIM (coop rule 2): R9's forms outside this lane's list, posted before minting (U4b, a record-valued ROW fold)
+Merged flat-u4b (9 commits on f9845254b) into 1brc-race-nice-keller: 80279cd6e. The forms R9 will mint that sit in the
+fold's area (the other lane's by rule 2), exactly:
+- analyzer.vs ROW helper text: `rd-tpl-vsf` (__row-flat writes the record's type key into the chunk's type table),
+  `rd-tpl-19` (__row-map: a record's rows built with __row-mk, rt-row-map skipped for a record), `rd-tpl-20` (the
+  vector literal's `]` → `)`), `rd-helper-forms` (takes the row type), NEW `rd-row-prelude`, `rd-names-free?`
+  (+ __row-tk, __row-mk). rt-row-map and every other rd-tpl-* unchanged.
+- analyzer.vs fold recognition: `f1-qverdict` (F1's purity verdict: vs.core/rt-typed-t pure — a record's constructor),
+  `f6-row-assoc?` `f6-row-seed?` `f6-row-slot?` `f6-row-step?` `f6-row-sum?` (the ROW shape accepts (->T a b c d)
+  with (:f s) / (.-f s) / (get s :f) slot reads), `rd-merge?` `rd-merge-assoc?` `rd-merge-fn?` `rd-nth-pair?`.
+- Also changed, this lane's own (VSF / rd-* site machinery): rd-site-form(-row/-chunk), rd-site-plan-row/-plan2,
+  rd-record!, rd-fc-*; NEW rd-record-e!, rd-fc-rt, rd-fc-fcol, rd-fc-geo, rd-row-get? rd-row-kw? rd-row-slot
+  rd-row-trace! rd-row-type rd-row-val? rd-row-vars rd-step-rt. core.vs: flat-map-geom, flat-map-row-g; NEW
+  flat-map-rec, flat-map-type-key.
+Checked against 1brc's tail (fetched now, cc1bfe290, last entry ~00:40 ET): no claim names these forms; its pair-17 list
+(slot-indexed chunk fold, key-hash mix, parallel merge finalize in __row-try) is frozen but not landed there. If pair 17
+mints rd-tpl-19 / rd-tpl-20 first, R9 takes its records and re-applies U4b's edits over them (rule 2: first poster mints).
+
+## 2026-11-17 10:13 AM ET — wave 2: U4b COLLATED (merge 80279cd6e); its chunk re-derived through eve's own reader
+U4b (flat-u4b, 9 commits, ledger flat/lanes/status/U4b.md) — measured on R8 BEFORE any change: the record-valued
+vanilla takes NO ROW site (`F1-OFF ? purity fold-chunk`: F1 has no verdict for vs.core/rt-typed-t, the record ctor's
+body); as written v500k 30.4 s and m5 ~311 s at 1w (answers = cfast's). The change (analyzer + core, as source): F1
+pure on rt-typed-t; the ROW plan accepts (->T a b c d) with (:f s) / (.-f s) / (get s :f) slots, fields in declaration
+order = the tuple's columns; plan size 8 (the row type); the record ctor joins the identity-capture / no-shift check;
+__row-flat writes the type key into the chunk's type table (FORMAT-V1 §6); a typed chunk's row reads whole as the
+record; a cursor site's field read is the row's load behind one compare (nt__fc). FlatMap keeps its two-field shape
+( unchanged), so no program_runtime and no kernel change.
+Its evidence (probe route, R8 pair — the analyzer's own rewrite is NOT yet run; that is the landing's): answers = cfast's
+(v500k 9259dd6c5f124c92, m5 4ca733e3dfa80073); 21 checks a row = the HAMT program's records on every row (v500k 407,
+sem50 50, sem3000 3000, sem5 5) and whole-map =, hash, pr-str; twins 7 of 7 on sem5 / sem50 / sem3000; the vector path
+through the changed helpers unchanged. Field read on a cursor row ~4.9 µs vs ~24.8 µs through the HAMT (4000 passes over
+407 rows).
+RE-DERIVED here: eve's JVM reader (atom.broker 59217afaca+, fc/open-checked, xp/vsfread.clj) opens U4b's
+flat/u4b/rec-v500k.chunk: count 407, = its persistent copy, every get equal, answer hash 9259dd6c5f124c92 = cfast's;
+rows read as vectors (type table fingerprint 0, no field entries — U4b's own statement).
+Its open risk, named by the lane: recognition reads the deftype expansion's ->T / T--vs-new from agg-defs and the
+census, which only the landed analyzer runs — u4b-after.sh step 1 (a traced compile, ~6 s) shows it first.

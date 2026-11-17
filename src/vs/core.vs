@@ -300,6 +300,10 @@
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
 (declare rt-xxh3-128!)   ;; RACE-NK VSF (box 2026-11-16): the ROW helpers' key hash for the flat map's order (race-nk/r7)
+(declare rt-typed-t)   ;; RACE-NK FLAT U4b (2026-11-17): a typed flat map's row read whole as its record (flat-map-rec)
+;; RACE-NK FLAT U1 (2026-11-17): the flat map's arms at the dispatch points below name its forms (the FlatMap section)
+(declare flat-map? flat-map->map flat-map-get flat-map-n flat-map-contains? flat-map-find flat-map-first
+         flat-map-items flat-map-kv-v flat-map-reduce flat-map-reduce-kv flat-map-equiv flat-map-pr flat-promote)
 (declare rt-seqat rt-seqkind rt-seqn rt-seqview? rt-set-assoc rt-set-flag rt-tuple? rt-long?)
 (declare rt-set? rt-setof rt-shape-register rt-sort rt-sorted-by rt-sorted-cmp)
 (declare rt-sorted-compare rt-sorted-map0 rt-sorted-seek rt-sorted-set0 rt-sorted? rt-ssub)
@@ -1944,7 +1948,7 @@
                       (if (or (nil? arr) (= (alength arr) 0)) nil (aget arr 0)))
                     ;; a struct block (0x1A) that is a LineRange: its first line (c-speed Unit 1)
                     (if (= tb 26)
-                      (if (prog-h-tuple? coll) (if (= (rt-seqn coll 4) 0) nil (rt-seqat coll 4 0)) (if (file-range? coll) (prog-h-struct-call " vs-file-range-first" coll) (if (line-range? coll) (prog-h-struct-call " vs-line-range-first" coll) (if (line-view? coll) (line-view-first coll) (coll-first-rest coll)))))
+                      (if (prog-h-tuple? coll) (if (= (rt-seqn coll 4) 0) nil (rt-seqat coll 4 0)) (if (file-range? coll) (prog-h-struct-call " vs-file-range-first" coll) (if (line-range? coll) (prog-h-struct-call " vs-line-range-first" coll) (if (line-view? coll) (line-view-first coll) (if (flat-map? coll) (flat-map-first coll) (coll-first-rest coll))))))   ;; RACE-NK FLAT U1: a flat map's first entry
                       (coll-first-rest coll)))))))))))
 
 ;; ─── seq + iteration core ────────────────────────────────────
@@ -2651,7 +2655,7 @@
                 (if (< tb 0)
                   (print-scalar x)              ; non-Ref scalar
                   (if (= tb 26)                 ; a fixed-layout deftype instance prints as the map instance does (L11 C12)
-                    (if (prog-h-tuple? x) (prog-h-tuple-pr x) (if (line-view? x) (line-view-pr x) (let [t (prog-h-struct-call " vs-struct-print" x)] (if (rt-nil? t) (coll-print-str-rest x) t))))
+                    (if (prog-h-tuple? x) (prog-h-tuple-pr x) (if (line-view? x) (line-view-pr x) (if (flat-map? x) (flat-map-pr x false) (let [t (prog-h-struct-call " vs-struct-print" x)] (if (rt-nil? t) (coll-print-str-rest x) t)))))   ;; RACE-NK FLAT U1: a flat map as its HAMT prints
                     (coll-print-str-rest x)))))))))))  ; deftype / unknown Ref type
 
 (defn vs-str
@@ -3367,7 +3371,7 @@
        (if (= tb 22) (if (__vs-amContains coll k) (__vs-amGetArm coll k) not-found)
          (if (= tb 18) (vector-get-arm coll k not-found)
            (if (= tb 238) (__vs-setGetArm coll k not-found)
-             (if (= tb 26) (struct-get-arm coll k not-found)
+             (if (= tb 26) (if (flat-map? coll) (flat-map-get coll k not-found) (struct-get-arm coll k not-found))   ;; RACE-NK FLAT U1
                (coll-get-rest coll k not-found))))))))))
 
 ;; a delayed carrier / cell walks its index: a linked program's 2-arg `nth` lands HERE (the link aliases the
@@ -4944,7 +4948,12 @@
                   ;; a map's or set's seq carries its Clojure class (UP1
                   ;; seq-class unit): the plain walk, unchanged, named
                   (lazy-seq-named (fn [] (prog-h-seq-plain it k c)) (prog-h-map-seq-class c))
-                  (prog-h-seq-plain it k c))))))))))
+                  (if (prog-h-struct? c)
+                    (if (flat-map? c)
+                      ;; RACE-NK FLAT U1: a flat map's seq as its HAMT's (prog-h-lzitems' arm gave its entries)
+                      (lazy-seq-named (fn [] (rt-seq-from it k 0)) "clojure.lang.PersistentHashMap$NodeSeq")
+                      (prog-h-seq-plain it k c))
+                    (prog-h-seq-plain it k c)))))))))))
 (defn prog--first [c0]
   (let [lz (rt-lazy? c0)
         c (if lz (rt-lzv c0) c0)]
@@ -5051,6 +5060,7 @@
 ;; set (merge's 2-operand rule) and nothing of nil (Clojure's APersistentMap.cons); a delayed seq prepends unforced
 ;; (Clojure's conj onto a seq). Anything else walls. A value a kernel list node cannot hold (a string past 8,192 B —
 ;; measured: `(conj (list 1) s)` traps on a list node) prepends as prog--cons does it, onto a seq.
+(declare prog--conj)   ;; R8 collation: prog-h-conj-seqv's flat-map arm (U1) calls it before its defn (core mint: "Unable to resolve symbol: prog--conj")
 (defn prog-h-conj-seqv [c0 x]   ;; prog--conj past a delayed seq and a LIST view
   (let [c (if (rt-seqview? c0) (rt-cons-mark! (rt-seq-from-raw c0 3 0)) c0)]   ;; a seq's conj is a Cons
     (if (if (rt-seqview? c0) (not (= (rt-seqkind c) 2)) false)
@@ -5079,7 +5089,9 @@
                           (throw (prog-h-throwable "java.lang.IllegalArgumentException" "Vector arg to map conj must be a pair")))
                         (if (if (rt-map? x) (not (rt-set? x)) false) (prog--merge--2 c x) (prog-h-map-conj-seq c x)))))
                   (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "conj: not a collection: " (rt-jstype c))))))))
-          (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "conj: not a collection: " (rt-jstype c)))))))))
+          (if (flat-map? c)
+            (prog--conj (flat-map->map c) x)   ;; RACE-NK FLAT U1: conj onto a flat map is conj onto its HAMT
+            (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "conj: not a collection: " (rt-jstype c))))))))))
 (defn prog--conj [c0 x]
   (if (prog-h-tuple? c0)
     (prog--conj (prog--vec--1 c0) x)
@@ -5412,7 +5424,9 @@
             (if (= (rt-count x) 0) true false)
             (let [k (rt-seqkind x)]
               (if (= k 0)
-                (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype x))))
+                (if (flat-map? x)
+                  (if (< 0 (flat-map-n x)) false true)   ;; RACE-NK FLAT U1: a flat map by its rows
+                  (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype x)))))
                 (if (= (rt-seqn x k) 0) true false)))))))))
 ;; peek: a vector's last, a list's (or builder's) first, nil for nil or empty · pop: a list's rest (a kernel
 ;; list's, or a LIST view's — the builder `list` answers when an item cannot sit in a list node), a vector
@@ -5496,7 +5510,7 @@
         (throw (prog-h-throwable "java.lang.IllegalArgumentException" "contains? not supported on type: java.lang.String")))
       (let [sk (rt-seqkind c)]
         (if (= sk 0)
-          false
+          (if (flat-map? c) (flat-map-contains? c k) false)   ;; RACE-NK FLAT U1: a flat map by key
           (if (rt-raw? k)
             false
             (let [i (rt-int k)]
@@ -5535,11 +5549,11 @@
   (if (prog-h-pred-uvec? x) true (if (prog-h-pred-seq? x) true (prog-h-coll-map? x))))
 ;; a map Clojure's collection predicates read as one: no host object, no deftype instance or ExceptionInfo ($typed_kind
 ;; 2; UP1 finish unit 5 / 13 — MEASURED on bake 8: (coll? (->T 1)) true)
-(defn prog-h-coll-map? [x] (if (rt-map? x) (if (< 1 (rt-typed-kind x)) false (if (prog-h-host-obj? x) false true)) false))
+(defn prog-h-coll-map? [x] (if (rt-map? x) (if (< 1 (rt-typed-kind x)) false (if (prog-h-host-obj? x) false true)) (flat-map? x)))   ;; RACE-NK FLAT U1: a flat map is one
 (defn prog--indexed?--1 [x] (prog-h-pred-uvec? x))
 (defn prog--reversible?--1 [x] (if (prog-h-pred-uvec? x) true (if (rt-map? x) (rt-sorted? x) false)))
 (defn prog--associative?--1 [x]
-  (if (prog-h-pred-uvec? x) true (if (rt-map? x) (if (rt-set? x) false (prog-h-coll-map? x)) false)))
+  (if (prog-h-pred-uvec? x) true (if (rt-map? x) (if (rt-set? x) false (prog-h-coll-map? x)) (flat-map? x))))   ;; RACE-NK FLAT U1
 (defn prog--counted?--1 [x]
   (if (< 0 (rt-arr-kind x))
    false                                   ;; a Java array is no Counted (UP1 finish unit 7)
@@ -5552,7 +5566,7 @@
     true
     (if (rt-str? x)
       true
-      (if (prog-h-pred-vec? x) true (if (prog-h-pred-seq? x) true (if (rt-map? x) (if (prog-h-host-unseqable? x) false true) false))))))
+      (if (prog-h-pred-vec? x) true (if (prog-h-pred-seq? x) true (if (rt-map? x) (if (prog-h-host-unseqable? x) false true) (flat-map? x)))))))   ;; RACE-NK FLAT U1
 (defn prog--ifn?--1 [x]
   (if (rt-raw? x)
     false
@@ -5568,7 +5582,7 @@
               true
               (if (rt-map? x)
                 (if (prog-h-host-obj? x) (= (-c2-get3 x :vs-type (rt-nil)) "clojure.core.Promise") true)
-                false))))))))
+                (flat-map? x)))))))))   ;; RACE-NK FLAT U1: a flat map is a fn of its keys
 ;; the number predicates over this leg's reps: a NUMBER is a raw sub-64K scalar, an INT32 or FLOAT64 box, a
 ;; BIGINT, a RATIO or a BIGDEC (UP1 A2: the exact numbers are values — program-runtime.wat $xkind); an INTEGER is a
 ;; raw scalar, an INT32, a FLOAT64 whose value is finite and integral, or a BIGINT; `int?` is the fixed-precision
@@ -6236,9 +6250,11 @@
           (rt-items (prog-h-struct-call " vs-line-range-lines" s))
             (if (line-view? s)
               s
-              (throw (prog-h-throwable "java.lang.IllegalArgumentException"
-                                     (rt-scat "Don't know how to create ISeq from: "
-                                              (prog-h-class-name s)))))))))))
+              (if (flat-map? s)
+                (flat-map-items s)   ;; RACE-NK FLAT U1: a flat map's entries in its order, as $pitems answers the HAMT's
+                (throw (prog-h-throwable "java.lang.IllegalArgumentException"
+                                       (rt-scat "Don't know how to create ISeq from: "
+                                                (prog-h-class-name s))))))))))))
 ;; THE CELL VIEW of a non-lazy source's items it[j..n): a chunk of up to 32 a step when it is chunked (ch), one cell
 ;; a step when not; nil past the end. Reading them runs no fn.
 (defn prog-h-lzix [it j n ch]
@@ -7110,6 +7126,8 @@
         (rt-call3 (rt-var-find " vs-line-range-reduce") f init c)
         (if (prog-h-kv-map? c)
           (prog-h-reduce-map f c true init)
+        (if (flat-map? c)
+          (flat-map-reduce f c true init)   ;; RACE-NK FLAT U1: a flat map's entries in its order
         (let [it (rt-lix (rt-items c))
               n (rt-hof-len it)]
           (loop [hi 0 lo 0 acc init]
@@ -7118,7 +7136,7 @@
                 (if (prog-h-reduced? r)
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-              acc))))))))
+              acc)))))))))
 (defn prog--reduce--2 [f c]
   (if (rt-lazy? c)
     (if (< 0 (prog-h-gen-kind c))
@@ -7127,6 +7145,8 @@
         (if (rt-nil? s) (rt-call0 f) (prog--reduce--3 f (prog--first s) (prog--rest s)))))
     (if (prog-h-kv-map? c)
       (prog-h-reduce-map f c false (rt-nil))
+      (if (flat-map? c)
+        (flat-map-reduce f c false (rt-nil))   ;; RACE-NK FLAT U1: a flat map's entries in its order
       (let [it (rt-lix (rt-items (if (line-range? c) (prog-h-struct-call " vs-line-range-lines" c) c)))   ;; a LineRange: its lines (c-speed Unit 1)
             n (rt-hof-len it)]
         (if (< n 1)
@@ -7137,7 +7157,7 @@
                 (if (prog-h-reduced? r)
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-              acc)))))))
+              acc))))))))
 ;; a map whose seq is its entries as the map holds them — no set (its seq is its members), no record or deftype
 ;; instance (pitems leaves their :vs-type entry out) — reduced, or reduce-kv'd, by its key and value vectors
 (defn prog-h-kv-map? [c]
@@ -7217,7 +7237,7 @@
         (if (rt-nil? (-c2-get3 x :vs-type (rt-nil))) (rt-map0) (rt-nil))))
     (if (prog-h-pred-vec? x)
       (rt-vec0)
-      (if (prog-h-pred-seq? x) (rt-list0) (rt-nil)))))
+      (if (prog-h-pred-seq? x) (rt-list0) (if (flat-map? x) (rt-map0) (rt-nil))))))   ;; RACE-NK FLAT U1: a flat map's is {}
 ;; into at 0 / 1 arguments (D71): Clojure 1.7+ answers [] and to. The ;;@arity row declares into 0,1,2,3
 ;; but no row served 0 or 1, so both threw the arity error; prog--conj--0 / prog--conj--1 are the shape.
 (defn prog--into--0 [] (rt-vec0))
@@ -8753,13 +8773,15 @@
                       (frame-slot-offset r 0)
                       (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
                   acc)))))
+        (if (flat-map? m)
+          (flat-map-reduce-kv f init m)   ;; RACE-NK FLAT U1: a flat map's rows in its order, no entry made
         ;; a record or deftype instance, a seq of entries: the entries its seq walks (pitems leaves :vs-type out)
         (loop [s (prog--seq m) acc init]
           (if (rt-nil? s)
             acc
             (let [e (prog--first s)
                   r (rt-call3 f acc (prog--nth--3 e 0 (rt-nil)) (prog--nth--3 e 1 (rt-nil)))]
-              (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (prog--next s) r)))))))))
+              (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (prog--next s) r))))))))))
 
 (defn prog-h-trampoline [r]
   (loop [r r] (if (rt-fn? r) (recur (rt-call0 r)) r)))
@@ -9128,10 +9150,13 @@
                 kk (rt-seqkind m)]
             (if (if (< i 0) false (< i (rt-seqn m kk))) (rt-map-entry k (rt-seqat m kk i)) (rt-nil)))
           (rt-nil))
-        (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "find not supported on type: " (prog-h-class-name m))))))))
+        (if (flat-map? m)
+          (flat-map-find m k)   ;; RACE-NK FLAT U1: a flat map's entry
+          (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "find not supported on type: " (prog-h-class-name m)))))))))
 ;; merge-with: each later map's entries into the first non-nil map, a key present in both taking (f old new), left to
 ;; right; nil maps add nothing, and all-nil maps answer nil (Clojure's `(when (some identity maps) …)`)
-(defn prog-h-coll-merge-with [f a b]
+(defn prog-h-coll-merge-with [f a0 b0]
+  (let [a (if (rt-map? a0) a0 (flat-promote a0)) b (if (rt-map? b0) b0 (flat-promote b0))]   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
   (if (rt-nil? b)
     a
     (if (rt-map? b)
@@ -9147,7 +9172,7 @@
             m)))
       (if (if (rt-str? b) true (not (= (rt-seqkind b) 0)))
         (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "merge-with: not a map entry in: " (rt-jstype b))))
-        (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype b))))))))
+        (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype b)))))))))
 (defn prog--merge-with--1 [f] (rt-nil))
 (defn prog--merge-with--2 [f a] a)
 (defn prog--merge-with--3 [f a b] (prog-h-coll-merge-with f a b))
@@ -9160,8 +9185,9 @@
 ;; order) assoc'd onto a; a nil side is the other. b that is no map is conj'd as Clojure's merge conjs it (UP1 A3; a
 ;; trap before): a [k v] vector its entry, any other vector IllegalArgumentException "Vector arg to map conj must be
 ;; a pair", anything else IllegalArgumentException "Don't know how to create ISeq from: <kind>"
-(defn prog--merge--2 [a b0]
-  (let [b (prog-h-rec-plain b0)]
+(defn prog--merge--2 [a0 b0]
+  (let [a (if (rt-map? a0) a0 (flat-promote a0))   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
+        b (prog-h-rec-plain (if (rt-map? b0) b0 (flat-promote b0)))]
   (if (rt-nil? b)
     a
     (if (rt-nil? a)
@@ -9300,14 +9326,17 @@
   ;; nil, `(vary-meta [1] assoc :b 2)` — read as a set)
   (if (line-view? m)
     (rt-passoc (line-view-vec m) k v)
-    (if (if (rt-map? m) (rt-set? m) false)
-    (throw (prog-h-throwable "java.lang.ClassCastException"
-                             (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.Associative")))
-    (rt-passoc m k v))))
+    (if (rt-map? m)
+      (if (rt-set? m)
+        (throw (prog-h-throwable "java.lang.ClassCastException"
+                                 (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.Associative")))
+        (rt-passoc m k v))
+      (rt-passoc (flat-promote m) k v))))   ;; RACE-NK FLAT U1: a flat map is written as its HAMT
 (defn prog--assoc--5 [m k v k2 v2] (prog--assoc--3 (prog--assoc--3 m k v) k2 v2))
-(defn prog--update--3 [m k f] (if (line-view? m) (prog--update--3 (line-view-vec m) k f) (rt-passoc m k (rt-call1 f (-c2-get3 m k (rt-nil))))))
-(defn prog--update--4 [m k f x] (if (line-view? m) (prog--update--4 (line-view-vec m) k f x) (rt-passoc m k (rt-call2 f (-c2-get3 m k (rt-nil)) x))))
-(defn prog--update--5 [m k f x y] (if (line-view? m) (prog--update--5 (line-view-vec m) k f x y) (rt-passoc m k (rt-call3 f (-c2-get3 m k (rt-nil)) x y))))
+;; RACE-NK FLAT U1: a flat map is updated as its HAMT (flat-promote)
+(defn prog--update--3 [m0 k f] (if (line-view? m0) (prog--update--3 (line-view-vec m0) k f) (let [m (if (rt-map? m0) m0 (flat-promote m0))] (rt-passoc m k (rt-call1 f (-c2-get3 m k (rt-nil)))))))
+(defn prog--update--4 [m0 k f x] (if (line-view? m0) (prog--update--4 (line-view-vec m0) k f x) (let [m (if (rt-map? m0) m0 (flat-promote m0))] (rt-passoc m k (rt-call2 f (-c2-get3 m k (rt-nil)) x)))))
+(defn prog--update--5 [m0 k f x y] (if (line-view? m0) (prog--update--5 (line-view-vec m0) k f x y) (let [m (if (rt-map? m0) m0 (flat-promote m0))] (rt-passoc m k (rt-call3 f (-c2-get3 m k (rt-nil)) x y)))))
 ;; a key path's walk: its length n and how it is read at i — the path's own kind (a kernel list by its nodes, a
 ;; vector / builder by slot). Carried as ONE number sn (n, or -n for a kernel list) so the walks' calls stay within
 ;; six operands. A path that is not a sequential, or an empty one, traps (the rows' "empty path: unmeasured"). A
@@ -9322,14 +9351,16 @@
 (defn prog-h-coll-pathlast? [sn i] (>= (+ i 1) (if (< sn 0) (- sn) sn)))
 ;; update-in: core's get down the path (nil below a missing key), f applied at its end (with x or without), each
 ;; level rebuilt by the write
-(defn prog-h-coll-updin1 [m ks sn i f]
-  (let [k (prog-h-coll-pathk ks sn i)
+(defn prog-h-coll-updin1 [m0 ks sn i f]
+  (let [m (if (rt-map? m0) m0 (flat-promote m0))   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
+        k (prog-h-coll-pathk ks sn i)
         old (-c2-get3 m k (rt-nil))]
     (rt-passoc m k (if (prog-h-coll-pathlast? sn i)
                           (rt-call1 f old)
                           (prog-h-coll-updin1 old ks sn (+ i 1) f)))))
-(defn prog-h-coll-updin2 [m ks sn i f x]
-  (let [k (prog-h-coll-pathk ks sn i)
+(defn prog-h-coll-updin2 [m0 ks sn i f x]
+  (let [m (if (rt-map? m0) m0 (flat-promote m0))   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
+        k (prog-h-coll-pathk ks sn i)
         old (-c2-get3 m k (rt-nil))]
     (rt-passoc m k (if (prog-h-coll-pathlast? sn i)
                           (rt-call2 f old x)
@@ -9339,8 +9370,9 @@
 (defn prog--update-in--4 [m ks0 f x]
   (let [ks (prog-h-coll-lzpath ks0)] (prog-h-coll-updin2 m ks (prog-h-coll-pathn ks) 0 f x)))
 ;; assoc-in: the write down the path, a missing level a fresh map (the write's nil -> {})
-(defn prog-h-coll-associn [m ks sn i v]
-  (let [k (prog-h-coll-pathk ks sn i)]
+(defn prog-h-coll-associn [m0 ks sn i v]
+  (let [m (if (rt-map? m0) m0 (flat-promote m0))   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
+        k (prog-h-coll-pathk ks sn i)]
     (if (prog-h-coll-pathlast? sn i)
       (rt-passoc m k v)
       (rt-passoc m k (prog-h-coll-associn (if (rt-nil? m) (rt-nil) (-c2-get3 m k (rt-nil)))
@@ -9374,8 +9406,10 @@
     (if (if (rt-map? m) (if (rt-set? m) false true) false)
       (let [r (rt-coll-map-dissoc m k)]
         (if (= (rt-typed-kind m) 0) r (prog-h-rec-dissoc m k r)))   ;; a record's declared field (UP1 finish unit 5)
-      (throw (prog-h-throwable "java.lang.ClassCastException"
-                               (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.IPersistentMap"))))))
+      (if (flat-map? m)
+        (prog--dissoc--2 (flat-map->map m) k)   ;; RACE-NK FLAT U1: a flat map loses the key as its HAMT
+        (throw (prog-h-throwable "java.lang.ClassCastException"
+                                 (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.IPersistentMap")))))))
 ;; disj: the same removal, the SET flag carried to the new root (a miss answers the set itself, already flagged)
 (defn prog--disj--2 [c x]
   (if (rt-nil? c)
@@ -9390,7 +9424,7 @@
 ;; `(RT/find map key)`: a vector (a transient one too) selects its indices in range, and a set, a string … throws
 ;; find's refusal at the first key (UP1 A3; a trap before). The selection carries m's metadata, as Clojure's
 ;; select-keys does (UP1 A5)
-(defn prog--select-keys--2 [m ks0] (rt-meta-carry m (prog-h-coll-select-keys m ks0)))
+(defn prog--select-keys--2 [m0 ks0] (let [m (if (rt-map? m0) m0 (flat-promote m0))] (rt-meta-carry m (prog-h-coll-select-keys m ks0))))   ;; RACE-NK FLAT U1
 (defn prog-h-coll-select-keys [m ks0]
   (let [r0 (prog-h-coll-map0)]
     (if (rt-nil? m)
@@ -9747,7 +9781,9 @@
                   (rt-root-with-meta (rt-cons-mark! l) m)))))   ;; a LazySeq's / a ChunkedSeq's conj is a Cons's (UP1 A5)
           (if (prog-h-pred-vec? x)
             (rt-root-with-meta (prog--vec--1 x) m)
-            (prog-h-meta-cce x)))))))
+            (if (flat-map? x)
+              (prog--with-meta--2 (flat-map->map x) m)   ;; RACE-NK FLAT U1: a flat map carries metadata as its HAMT
+              (prog-h-meta-cce x))))))))
 ;; a var of a namespace the core carries (clojure.core, clojure.string …) takes its :arglists, :doc, :macro, :dynamic (and a
 ;; special form's :special-form / :forms) from THE DOC TABLE, JVM Clojure 1.12.0's own (UP1 finish unit 2; MEASURED
 ;; before: (:arglists (meta #'when)) and (:doc (meta #'map)) nil, c0356 c0363–c0367)
@@ -12488,7 +12524,7 @@
     (if (prog-h-tuple? x)
       (vs-pr-str x)
       (if (prog-h-struct? x)   ;; a fixed-layout deftype instance (L11 C12)
-      (let [t (prog-h-struct-call " vs-struct-print" x)] (if (rt-nil? t) (rt-str1 x) t))
+      (if (flat-map? x) (flat-map-pr x false) (let [t (prog-h-struct-call " vs-struct-print" x)] (if (rt-nil? t) (rt-str1 x) t)))   ;; RACE-NK FLAT U1
       ;; a Reduced is Object.toString's "clojure.lang.Reduced@<hash in hex>", as Clojure's str reads it — the printer's
       ;; #object[…] form is pr / print's (MEASURED before on 8ce22d33: (str (reduced 1)) answered the #object form; the
       ;; U2.1 review, misc)
@@ -12875,9 +12911,11 @@
       (rt-str1 x)
       (if (rt-char? x)
         (rt-str1 x)
+        (if (flat-map? x)
+          (flat-map-pr x true)   ;; RACE-NK FLAT U1: print's rendering of its HAMT (string keys bare)
         (if (if (prog-h-cpr-coll? x) (prog-h-print-text? x) false)
           (prog-h-cpr x [(rt-nil) (rt-nil) false false] 0)
-          (if (prog-h-reduced? x) (prog-h-print-reduced x) (prog-h-pr1 x)))))))
+          (if (prog-h-reduced? x) (prog-h-print-reduced x) (prog-h-pr1 x))))))))
 ;; print / println render a collection as *print-readably* nil does (UP1 C6: Clojure's print binds it): a string or a
 ;; char in it bare (prog-h-cpr under [nil nil false false]) — taken only for a collection that holds one at any depth
 ;; (this walk), every other one printing as pr prints it, by the native printer
@@ -13366,8 +13404,9 @@
     (prog-h-pr1 x)
     (if (rt-char? x) (rt-str1 x) (prog-h-print1 x))))
 ;; a value a program's print-method method takes prints as that method writes it (prog-h-pm-call), nested ones too
-(defn prog-h-cpr [x st d]
-  (let [pmt (rt-seqat st 1 5)
+(defn prog-h-cpr [x0 st d]
+  (let [x (flat-promote x0)   ;; RACE-NK FLAT U1: a flat map prints under *print-length* / print-method as its HAMT
+        pmt (rt-seqat st 1 5)
         h (if (rt-nil? pmt) (rt-nil) (rt-var-find " vs-pm-cpr"))     ;; prog-h-pm-mfn installs it
         r (if (rt-nil? h) (rt-nil) (rt-call2 h pmt x))]
     (if (rt-nil? r)
@@ -13500,8 +13539,10 @@
         (rt-transient c))
       (if (rt-nil? c)
         (throw (prog-h-throwable "java.lang.NullPointerException" (rt-nil)))
-        (throw (prog-h-throwable "java.lang.ClassCastException"
-                                 (rt-scat (rt-scat "class " (prog-h-class-name c)) " cannot be cast to class clojure.lang.IEditableCollection")))))))
+        (if (flat-map? c)
+          (rt-transient (flat-map->map c))   ;; RACE-NK FLAT U1: a flat map's transient is its HAMT's
+          (throw (prog-h-throwable "java.lang.ClassCastException"
+                                   (rt-scat (rt-scat "class " (prog-h-class-name c)) " cannot be cast to class clojure.lang.IEditableCollection"))))))))
 (defn prog--persistent!--1 [t]
   (if (rt-acc? t)
     (if (prog-h-tr-spent? t) (prog-h-tr-done) (let [v (rt-accvec t)] (rt-arr-kind! t -1) v))
@@ -14133,12 +14174,14 @@
   ;; a record's / deftype instance's keys and vals through its seq, which leaves its :vs-type out (UP1 finish unit 5)
   (let [r (if (if (rt-map? c) (if (rt-set? c) false (= (rt-typed-kind c) 0)) false)
             (if (= col 0) (vs-keys c) (vs-vals c))
+            (if (flat-map? c)
+              (flat-map-kv-v c col)   ;; RACE-NK FLAT U1: a flat map's keys / rows in its order (nil when empty)
             (let [s (prog--seq c)]
               (if (rt-nil? s)
                 (rt-nil)
                 (if (= col 0)
                   (prog--map (fn [e] (prog--key--1 (prog-h-kv-entry e))) s)
-                  (prog--map (fn [e] (prog--val--1 (prog-h-kv-entry e))) s)))))]
+                  (prog--map (fn [e] (prog--val--1 (prog-h-kv-entry e))) s))))))]
     ;; the result carries its Clojure class (UP1 seq-class unit): a KeySeq /
     ;; ValSeq over exactly the value the arms above answer
     (if (rt-nil? r)
@@ -17459,8 +17502,15 @@
       (if (rt-nil? h) false (rt-truthy? (rt-call1 h x))))
     false))
 ;; the builder: one struct block, both fields written before it is answered (the leaves are __row-flat's, whole)
+;; RACE-NK FLAT U1: the hooks program_runtime's rows call for a flat map ($pitems and $wide_of its items, $cnt its rows,
+;; $eqv_m its =), installed by the builder whenever they are absent, so every flat map that exists has them
+(defn flat-map-hooks! []
+  (rt-var-set! " vs-flat-map-items" (fn [x] (flat-map-items x)))
+  (rt-var-set! " vs-flat-map-count" (fn [x] (flat-map-n x)))
+  (rt-var-set! " vs-flat-map-eq" (fn [a b s] (if (flat-map? a) (flat-map-equiv a b s) (flat-map-equiv b a s)))))
 (defn flat-map [chunk order]
-  (let [sh (flat-map-shape)
+  (let [_ (if (rt-nil? (rt-var-find " vs-flat-map-eq")) (flat-map-hooks!) (rt-nil))
+        sh (flat-map-shape)
         s (rt-struct-alloc-t sh (rt-var-find " vs-flat-map-word") (rt-var-find " vs-flat-map-lay") 0)]
     (rt-struct-set-mut s 0 chunk)
     (rt-struct-set-mut s 1 order)
@@ -17477,10 +17527,27 @@
           (+ (bit-and x0 127) (* 128 x1))
           (+ (+ (bit-and x0 127) (* 128 (bit-and x1 127))) (* 16384 (mmap/u8 (+ p 2)))))))))
 (defn flat-varint-len [v] (if (< v 128) 1 (if (< v 16384) 2 3)))
+;; RACE-NK FLAT U4b: THE ROW TYPE. A ROW fold whose value is a RECORD (analyzer.vs rd-row-type: (->T a b c d), its
+;; declared fields the tuple's columns in declaration order) writes the record's type key "<ns>/T" into the chunk's TYPE
+;; TABLE, as eve FORMAT-V1 §6 lays one (header flags bit 2 TYPES, the table's offset @28: [types varint][key length
+;; varint][key utf-8][layout fingerprint i64][field count varint] — the fingerprint 0 and no field entries: the rows are
+;; i64 COL tuples, not typed MAP nodes, and the field names are the record's own registration, " vs-record <key>"
+;; (macros.vs defrecord-core)). Its rows then read whole as the record (flat-map-row-g): the record's map, {:vs-type key
+;; f0 v0 …} in declaration order, under the record mark and the type's word — what (->T v0 v1 v2 v3) builds
+;; (expand-deftype-leg-kh*'s T--vs-new). nil for a chunk with no type table (the slot vector's rows).
+(defn flat-map-type-key [chunk b]
+  (if (= 4 (bit-and (mmap/u16 (+ b 6)) 4))
+    (let [tt (mmap/i32 (+ b 28))
+          kl (flat-varint-at (+ (+ b tt) 1))
+          k0 (+ (+ tt 1) (flat-varint-len kl))]
+      (rt-ssub chunk k0 (+ k0 kl)))
+    (rt-nil)))
 ;; THE GEOMETRY, read from the chunk's own header and root (the cursor sites' one call a site):
 ;; [b n ko kb vo ow ob nc] — the chunk payload's address, the row count, the key COL's offset table and key bytes
 ;; (addresses), the VEC's offset table (address) and its offset width, the order leaf's payload address, the tuple width.
 ;; Alignment is from the chunk's start (FORMAT-V1 §5), so it is computed on chunk-relative offsets.
+;; RACE-NK FLAT U4b: then [tk fs tw] — the row type's key (nil: the slot vector), its declared field keywords and its
+;; word (both nil for the vector), so a row read makes the record with no further lookup
 (defn flat-map-geom [fm]
   (let [chunk (rt-struct-get fm 0)
         b (rt-blob-off chunk)
@@ -17493,25 +17560,40 @@
         ko (bit-and (+ (+ kc (+ 2 nv)) 3) -4)
         kb (+ ko (* 4 (+ n 1)))
         vo (+ vc (+ 1 nv))
-        nc (if (< 0 n) (mmap/u8 (+ (+ b (flat-off-at (+ b vo) ow)) 1)) 0)]
-    [b n (+ b ko) (+ b kb) (+ b vo) ow (rt-blob-off (rt-struct-get fm 1)) nc]))
+        nc (if (< 0 n) (mmap/u8 (+ (+ b (flat-off-at (+ b vo) ow)) 1)) 0)
+        tk (flat-map-type-key chunk b)]
+    (if (rt-nil? tk)
+      [b n (+ b ko) (+ b kb) (+ b vo) ow (rt-blob-off (rt-struct-get fm 1)) nc (rt-nil) (rt-nil) (rt-nil)]
+      [b n (+ b ko) (+ b kb) (+ b vo) ow (rt-blob-off (rt-struct-get fm 1)) nc tk
+       (rt-var-find (rt-scat " vs-record " tk)) (rt-type-word tk)])))
 (defn flat-map-count [fm] (rt-seqat (flat-map-geom fm) 1 1))
 ;; row i (key order) of fm under its geometry g: its key, a fresh string of the key's bytes (rt-ssub over the chunk) ·
-;; its tuple, the vector of its nc longs — what the HAMT holds at that key
+;; its tuple, the vector of its nc longs — what the HAMT holds at that key; of a typed chunk, the record of them
+;; (flat-map-rec, RACE-NK FLAT U4b)
 (defn flat-map-key [fm i g]
   (let [b (rt-seqat g 1 0)
         ko (rt-seqat g 1 2)
         kb (- (rt-seqat g 1 3) b)
         a (mmap/i32 (+ ko (* 4 i)))]
     (rt-ssub (rt-struct-get fm 0) (+ kb a) (+ kb (mmap/i32 (+ ko (* 4 (+ i 1))))))))
+;; the record of the tuple at d: {:vs-type key f0 v0 …} in declaration order, marked a record (kind 1) of the type's word
+(defn flat-map-rec [g d]
+  (let [fs (rt-seqat g 1 9)
+        n (rt-vcount fs)]
+    (loop [j 0 m (rt-passoc (rt-map0) :vs-type (rt-seqat g 1 8))]
+      (if (< j n)
+        (recur (+ j 1) (rt-passoc m (rt-seqat fs 1 j) (mmap/i64 (+ d (* 8 j)))))
+        (rt-typed-t m 1 (rt-seqat g 1 10))))))
 (defn flat-map-row-g [i g]
   (let [b (rt-seqat g 1 0)
         vo (rt-seqat g 1 4)
         ow (rt-seqat g 1 5)
         nc (rt-seqat g 1 7)
         d (+ (+ b (flat-off-at (+ vo (* ow i)) ow)) 8)]
-    (loop [j 0 v []]
-      (if (< j nc) (recur (+ j 1) (rt-vconj v (mmap/i64 (+ d (* 8 j))))) v))))
+    (if (rt-nil? (rt-seqat g 1 8))
+      (loop [j 0 v []]
+        (if (< j nc) (recur (+ j 1) (rt-vconj v (mmap/i64 (+ d (* 8 j))))) v))
+      (flat-map-rec g d))))
 (defn flat-map-row [fm i] (flat-map-row-g i (flat-map-geom fm)))
 ;; THE FORCE: the HAMT of fm's entries (the map the ROW path built before the flat map; equal, and — the HAMT being
 ;; canonical — iterating in the order the cursor sites walked)
@@ -17555,7 +17637,7 @@
           kl (rt-strlen k)]
       (loop [lo 0 hi n]
         (if (< lo hi)
-          (let [mid (quot (+ lo hi) 2)
+          (let [mid (unsigned-bit-shift-right (+ lo hi) 1)   ;; R7.2: core spells division num-quot; a bare quot is an unserved call here (U1, RUN-TRIP … quot)
                 a (mmap/i32 (+ ko (* 4 mid)))
                 c (flat-key-cmp (+ kb a) (- (mmap/i32 (+ ko (* 4 (+ mid 1)))) a) k kl)]
             (if (= c 0)
@@ -17563,6 +17645,128 @@
               (if (< c 0) (recur (+ mid 1) hi) (recur lo mid))))
           nf)))
     nf))
+;; ── RACE-NK FLAT U1: THE FLAT MAP AS A CITIZEN (race-nk/flat/lanes/U1-vs-full-api.md) ──────────────────────────────
+;; Every read a program makes of a map answers from the two leaves, as the HAMT of the same entries answers it, order
+;; included (the ORDER leaf is that HAMT's iteration order): an arm at each dispatch point (the LineView pattern) calls
+;; these. A row is the vector of its nc longs and an entry the MapEntry rt-map-entry makes, as $pitems makes the HAMT's.
+;; Every write answers what it answers on (flat-map->map m) (flat-promote). program_runtime's rows reach the same forms
+;; through the hooks flat-map-shape installs (" vs-flat-map-items" / "-count" / "-eq": $pitems, $cnt, $eqv_m, $wide_of).
+;; the row count (the KMAP root's varint), without the geometry
+(defn flat-map-n [fm]
+  (let [b (rt-blob-off (rt-struct-get fm 0))]
+    (flat-varint-at (+ (+ b (mmap/i32 (+ b 12))) 1))))
+;; the row (key order) whose key is k under geometry g, -1 when none: the binary search flat-map-get makes; only a
+;; string can equal a string key
+(defn flat-map-index-g [g k]
+  (if (prog--string?--1 k)
+    (let [n (rt-seqat g 1 1)
+          ko (rt-seqat g 1 2)
+          kb (rt-seqat g 1 3)
+          kl (rt-strlen k)]
+      (loop [lo 0 hi n]
+        (if (< lo hi)
+          (let [mid (unsigned-bit-shift-right (+ lo hi) 1)
+                a (mmap/i32 (+ ko (* 4 mid)))
+                c (flat-key-cmp (+ kb a) (- (mmap/i32 (+ ko (* 4 (+ mid 1)))) a) k kl)]
+            (if (= c 0) mid (if (< c 0) (recur (+ mid 1) hi) (recur lo mid))))
+          -1)))
+    -1))
+;; row i as a map entry [k v]
+(defn flat-map-entry-g [fm i g] (rt-map-entry (flat-map-key fm i g) (flat-map-row-g i g)))
+;; the j-th row of the map's order (the ORDER leaf's j-th row index)
+(defn flat-map-ord [g j] (mmap/i32 (+ (rt-seqat g 1 6) (* 4 j))))
+;; THE ITEMS: the entries in the map's order, a fresh kernel vector — what $pitems answers for the HAMT
+(defn flat-map-items [fm]
+  (let [g (flat-map-geom fm)
+        n (rt-seqat g 1 1)]
+    (loop [j 0 o (rt-accnew)]
+      (if (< j n)
+        (recur (+ j 1) (rt-accpush o (flat-map-entry-g fm (flat-map-ord g j) g)))
+        (rt-accvec o)))))
+;; its keys (col 0) or its rows (col 1) in the map's order, a fresh kernel vector; nil when it has none (vs-keys)
+(defn flat-map-kv-v [fm col]
+  (let [g (flat-map-geom fm)
+        n (rt-seqat g 1 1)]
+    (if (< n 1)
+      (rt-nil)
+      (loop [j 0 o (rt-accnew)]
+        (if (< j n)
+          (let [i (flat-map-ord g j)]
+            (recur (+ j 1) (rt-accpush o (if (= col 0) (flat-map-key fm i g) (flat-map-row-g i g)))))
+          (rt-accvec o))))))
+;; contains? · find (the entry, nil for a key it has not)
+(defn flat-map-contains? [fm k] (if (< (flat-map-index-g (flat-map-geom fm) k) 0) false true))
+(defn flat-map-find [fm k]
+  (let [g (flat-map-geom fm)
+        i (flat-map-index-g g k)]
+    (if (< i 0) (rt-nil) (flat-map-entry-g fm i g))))
+;; first: the first entry of its order (nil when empty)
+(defn flat-map-first [fm]
+  (let [g (flat-map-geom fm)]
+    (if (< 0 (rt-seqat g 1 1)) (flat-map-entry-g fm (flat-map-ord g 0) g) (rt-nil))))
+;; reduce over its entries in order (prog-h-reduce-map's contract: seeded false is reduce/2 — the first entry the
+;; accumulator uncalled, an empty map (f)); a reduced value ends the walk
+(defn flat-map-reduce [f fm seeded init]
+  (let [g (flat-map-geom fm)
+        n (rt-seqat g 1 1)]
+    (if (< n 1)
+      (if seeded init (rt-call0 f))
+      (loop [j (if seeded 0 1)
+             acc (if seeded init (flat-map-entry-g fm (flat-map-ord g 0) g))]
+        (if (< j n)
+          (let [r (rt-call2 f acc (flat-map-entry-g fm (flat-map-ord g j) g))]
+            (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (+ j 1) r)))
+          acc)))))
+;; reduce-kv: (f acc k v) over its rows in order, no entry made; a reduced value ends the walk
+(defn flat-map-reduce-kv [f init fm]
+  (let [g (flat-map-geom fm)
+        n (rt-seqat g 1 1)]
+    (loop [j 0 acc init]
+      (if (< j n)
+        (let [i (flat-map-ord g j)
+              r (rt-call3 f acc (flat-map-key fm i g) (flat-map-row-g i g))]
+          (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (+ j 1) r)))
+        acc))))
+;; = : x a plain map ($eqv_m's map arm: no set, no record or deftype instance — prog-h-kv-map?) or a flat map, of its
+;; count, holding every row's key with an equal value; strict, a user namespace's = (num-equals: Numbers.equal, so
+;; [1] is not [1.0]); fm itself is the miss sentinel (no map holds a FlatMap as a value of these keys' rows)
+(defn flat-map-equiv [fm x strict]
+  (if (if (flat-map? x) true (prog-h-kv-map? x))
+    (let [g (flat-map-geom fm)
+          n (rt-seqat g 1 1)]
+      (if (= n (if (flat-map? x) (flat-map-n x) (rt-count x)))
+        (loop [i 0]
+          (if (< i n)
+            (let [v (-c2-get3 x (flat-map-key fm i g) fm)]
+              (if (rt-ident? v fm)
+                false
+                (if (rt-truthy? (if strict (num-equals (flat-map-row-g i g) v) (= (flat-map-row-g i g) v)))
+                  (recur (+ i 1))
+                  false)))
+            true))
+        false))
+    false))
+;; hash: the HAMT's — $wide_map's fold equals $wide_items_unord's over the map's entries (the map domain, each entry
+;; xxh3-128(wide k ‖ wide v) XORed, the same finish), which rt-hash-unordered answers for an items vector
+(defn flat-map-hash [fm] (rt-hash-unordered (flat-map-items fm)))
+;; its printed form: pr's (print? false: print-hash-map's "{k v, k v}", each key and row as vs-pr-str prints it) or
+;; print's (print? true: a string key bare, as prog-h-cpr prints one under *print-readably* nil; a row of longs prints
+;; alike in both)
+(defn flat-map-pr [fm print?]
+  (let [g (flat-map-geom fm)
+        n (rt-seqat g 1 1)]
+    (if (< n 1)
+      "{}"
+      (loop [j 0 acc "{"]
+        (if (< j n)
+          (let [i (flat-map-ord g j)
+                k (flat-map-key fm i g)]
+            (recur (+ j 1)
+                   (rt-scat (rt-scat (rt-scat (if (= j 0) acc (rt-scat acc ", ")) (if print? k (vs-pr-str k))) " ")
+                            (vs-pr-str (flat-map-row-g i g)))))
+          (rt-scat acc "}"))))))
+;; a write's operand: a flat map as its HAMT (the writes answer what they answer on (flat-map->map m)), else itself
+(defn flat-promote [x] (if (flat-map? x) (flat-map->map x) x))
 
 ;; the worker/caller bracket open: fd of the range's path, its stamp re-read from the fd
 ;; and compared before any byte is read; a file that is gone, no longer regular, or no
