@@ -50,3 +50,14 @@ Other probes on a0888723: `rest_arg_macro.vs` `u3 1` · `cons_in_macro_body.vs` 
   (a0888723). Syntax-quote's splice expands to `(seq (apply clojure.core/concat (list …)))` (analyzer.vs `sq-concat`),
   a value read of `concat`: `` `(foo ~@[2 3]) `` spins; the same written `(seq (concat (list 'foo) [2 3]))` answers.
   `inc`, `odd?`, `pos?`, `+` as values answer.
+
+## Eve (2026-11-16 ~9:30 PM ET) — image a0888723, eve = atom.broker `release/eve-0.9.3.2` @ 84bfc7c81 (worktree, `VS_EVE_ROOT`)
+
+| probe | result |
+|---|---|
+| `lk1.vs` | `LK true true`, rc 0, 2.6 s |
+| `flat1.vs`, prelude filtered (c9deceb26's default) | compiles through THE SESSION in 323 s; links with 1 unresolved callee; runs its first line (`persistent map x407 … 5207 us`) then `RUN-TRIP form 5 eve.flat.chunk/pack` — the file's own requires dropped from the prelude never reach the dump |
+| `flat1.vs`, `VS_SESSION_PRELUDE=whole` (29c115dfa) | past `eve.host/defcore` and its first invocation (`eve.host/aget`, 67 s), through form 803 `eve.host/lock-table`, then `unreachable` at form 804 (`lock-slot`, the plan's "form 749" — now 804, image pages 3137 ≈ 196 MB). Frames (VS_EMBED_TRAP_TRACE, innermost first): f1048 · f1098 · f367 · f2891 · program/kcas · f1751 · vars/vr-set · program/unrarm · f1707 · f1737 · f1739 · _start — kernel functions with no name in .names or the name section |
+
+Next (S3): name f1048 / f1098 / f367 / f2891 (the template's assembly map), and read whether the trap is an allocation
+refusal (every vars.vs / kernel `alloc_block` < 0 is `unreachable`) or a registry write.
