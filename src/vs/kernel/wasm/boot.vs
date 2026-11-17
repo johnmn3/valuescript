@@ -233,7 +233,7 @@
      (wasm/import compiler/vs.analyzer/ns-add-def [:i32 :i32])   ;; THE CACHE: a C-answered def binds its name (ses_unit)
      (wasm/import compiler/vs.analyzer/form-vec [:i32])
      (wasm/import compiler/vs.analyzer/ses-load-now? [:i32])   ;; THE MACROS POSTURE: is this reader form loaded before the next? (Lane D's rule, U2.5)
-     (wasm/import compiler/vs.analyzer/ses-top-unroll [:i32 :i32 :i32 :i32])   ;; THE TOP-LEVEL FORM: the request's forms with form i replaced by its `do`'s forms / its macro call's expansion, else nil (Clojure's Compiler.eval)
+     (wasm/import compiler/vs.analyzer/ses-top-unroll [:i32 :i32 :i32 :i32])   ;; THE TOP-LEVEL FORM: the request's forms with form i replaced by its `do`'s forms / its macro call's expansion, else the forms themselves (Clojure's Compiler.eval)
      (wasm/import vars/vr-find-root [:i32])   ;; THE CACHE: an entry, a generation (ses_hit, ses_gen)
      ;; var-registry seeds for boot-init (moved from interpreter.vs, convergence step 2)
      (wasm/import vars/vr-set [:i32 :i32])
@@ -14520,7 +14520,7 @@
              ;; spans (one per READER form) no longer index the forms: the rest of the request compiles without the cache.
              ;; A trip of the expansion is left to stage 2, which meets the same call and writes its E row. `nu` bounds
              ;; the splices of one request: a macro that expands to its own call would otherwise never reach stage 2.
-             (wasm/set! un 0)
+             (wasm/set! un acc)   ;; the analyzer answers `acc` itself for a form that stands: identity, never a nil to test
              (wasm/when (wasm/<u nu 1048576)
                (wasm/set! why
                  (wasm/block xu :- :i32
@@ -14529,7 +14529,7 @@
                        (compiler/vs.analyzer/ses-top-unroll acc pfi (wasm/i32-load ss :offset 1400)
                          (wasm/i32-load ss :offset 1404)))
                      -1)))
-               (wasm/when (wasm/bit-and (wasm/= why -1) (ses_truthy un))
+               (wasm/when (wasm/bit-and (wasm/= why -1) (wasm/not= un acc))
                  (wasm/set! nu (wasm/+ nu 1))
                  (wasm/set! acc un)
                  (wasm/set! pnf (program/uzp1 (program/fc acc)))

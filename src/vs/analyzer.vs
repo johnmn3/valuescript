@@ -9535,13 +9535,16 @@
                                                   form hn)))
         :else nil))
     nil))
-;; the request's forms with form i replaced by the forms that take its place, else nil (form i stands)
+;; the request's forms with form i replaced by the forms that take its place; `acc` ITSELF when form i stands — the
+;; caller tells the two by identity, so no nil crosses to boot.vs (MEASURED, dev image 1bce21e3: this answered nil for
+;; a standing form, boot's ses_truthy read the nil block as true — it tells false and the nil it mints itself — and the
+;; request's forms became that block: `D 1 3503345872 …`, no V row, an empty program, rc 0)
 (defn ses-top-unroll [acc i scope ns]
   (do
     (reset! ses-saw-defmacro false)
     (let [repl (ses-top-forms (form-nth acc i) scope ns)]
       (if (nil? repl)
-        nil
+        acc
         (let [n (form-count acc)
               k (form-count repl)]
           (loop [j 0 a (reader-accum-new)]
