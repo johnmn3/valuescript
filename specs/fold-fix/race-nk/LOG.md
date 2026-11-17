@@ -881,3 +881,7 @@ __row-run's map. FIX (R7.1): on = (not (rd-earlier-reads? nm)) for every planned
 6 byte-equal" was vacuous (no flat map existed to differ); the R7 gate missed it because it built the site by hand,
 not through the analyzer's plan choice. U1 told (its done bar depends on it). R7.1 = mint analyzer, link, land
 (r7/r71-build.sh), then vsfdiag (expect identical? false), flatsem vs the R6 baselines, the phases.
+
+## 2026-11-17 12:52 AM ET — PAIR R7.1 LANDED: builder 8b81095c1b03c55d, core 1d88cf323c1f4324 (unchanged); SPEED-GATE 5.30 vs 5.37 s, 0.99 PASS
+Mint analyzer 5 min (stale 0, doubled 0), link 4:30, land 3:08 — under the wave-1 lanes' load; the gate alternates the
+two pairs, and read 0.99. Published at r7/pair71, installed in this branch. Its checks (r7/r71-after.sh) running.
