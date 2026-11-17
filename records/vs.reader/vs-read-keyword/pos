@@ -8,8 +8,6 @@ vs-pos 1 relative
 670 2 5 7 5 35
 764 2 4 5 10 40
 765 2 6 19 6 41 vs.reader/vs-read-token
-862 2 -831 1 -793 55 defn
-874 2 6 19 6 41 vs.reader/vs-read-token
 1675 2 6 7 10 39
 1677 2 7 19 7 41 vs.reader/vs-token-slash
 1992 2 6 7 10 39
