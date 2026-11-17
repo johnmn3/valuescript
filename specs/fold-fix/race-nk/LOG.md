@@ -1277,3 +1277,24 @@ at 8f95d6169): no file changed on both sides, no conflict; src/vs/analyzer.vs, c
 the installed pair (valuescript.wasm, valuescript-core.wasm, kernel.wasm) byte-identical to this branch's. Pushed as a
 fast-forward of 1brc: 2307e2859..61a700e84. Coop note for pair 17: R9D's analyzer changed rd-tpl-vsf (now split, + the
 new rd-tpl-vsf2), rd-tpl-19, rd-tpl-20 — not rd-tpl-9 / rd-tpl-10, which pair 17 claims (1brc 08910ca6c).
+
+## 2026-11-17 3:01 PM ET — the other lane crashed out: its action items taken over (operator); eve on VS: U5 integrates the macro lane
+Operator: "The other lane crashed out. You're going to have to finish their action items." · "Also, let's get this
+knocked out while we're at it: (a) … (b) … (b') … Eve-side VS adapter …" · "You can check
+claude/optimistic-cray-i901zo for more recent macro fixes they're working on too".
+THE OTHER LANE'S ITEMS (read from 1brc: PROGRESS.md 08910ca6c, specs/fold-fix/pair17/DESIGN.md + edit_pair17.py
+2307e2859): (1) PAIR 17 — hash at the delimiter (rd-tpl-9's scan fast path stops the per-word h multiply; rd-tpl-10
+recomputes h over the name's full words at the ';' — bit-identical hk, so identical slots and answers); acceptance: speed
+gate + NK1 hashes = cfast; expected ~6–8 ns/row off the ~30 ns/row cold fold (their estimate; the Bar 3 1w lever). Their
+own correction: the edit was never compiled into anything (probe compiles use the baked pair), so it is unproven. (2)
+Parallel merge finalize in __row-try (rd-tpl-21) — unpriced; a merge-share measurement first. (3) A fresh bar table on
+the current lineage. Taken over as R10 here. Step 1 (running): the edit applies to R9D's analyzer (PAIR17-EDIT-OK,
+count-checked); A/B probe — the ROW helpers as gen_u4bprobe.py vec emits them, from R9D's analyzer and from the edited
+one (r10/p17-base.vs vs r10/p17-edit.vs, differing only by the edit), cold, 1w, interleaved ×7 on m5 and v500k.
+EVE ON VS: the macro lane (another session, valuescript claude/optimistic-cray-i901zo, active — tip ffaa7d6d7 2:59 PM
+ET) is far past U3 on the same wall: its dev18 runs eve flat1 with 0 E rows (19 → 4 → 0, 1,929 V rows) and a wasmtime
+panic left (its U4, being bisected); its "a def that makes or unmakes a macro loads before the next form" supersedes our
+(b). Lane U5 (agent; worktrees wt/u5 flat-u5 at 4249d48f3, eve-u5 flat-u5 at 7d31693870) merges that branch into the race
+lineage (macro/session mechanisms: theirs win), reproduces 0 E rows on a merged probe image, keeps (a) only if still
+needed and builder-safe (the builder's own `core` verb as the check R9 lacked), measures (b'), and runs eve's flat-io
+conformance on VS when the prelude loads (the gate for eve's release).
