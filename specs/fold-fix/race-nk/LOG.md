@@ -1139,3 +1139,13 @@ Merged valuescript flat-u3 → 3a347f8d4 (clean; analyzer 1,165 forms, core 3,03
 R9 change list FROZEN 11:10 AM ET (r9/CHANGES.md): $hc_kind · eve.vs slot_store (KERNEL) · U4b · U3 (a)+(b); (b') named
 out (no fix written; R9 is the act that makes (a)/(b) measurable). r9/r9-build.sh started 11:10 AM ET, box quiet
 (load1 0.04): kernel leg K1 → runtime leg → reenc program_runtime → mint analyzer+core → link → land.
+
+## 2026-11-17 11:20 AM ET — R9 run 1 STOPPED by its own census check (a phantom); run 2 reuses the kernel
+Run 1 (11:11): kernel-rebuild K1 rc 0 in 8:32 (1,794 bodies, 45 windows; driver compiled 71 s) — well under its 1,236 s
+price row — wat2wasm rc 0, then `DIE kernel census: no ks_lowered`. RE-DERIVED: `wasm-objdump -x | grep -c ks_lowered`
+reads 3 on BOTH the new kernel (73d0e46ccd993205) and R8's (533eb89131d4cc57); the driver's `… | grep -q` under
+`set -o pipefail` exits at its first match, SIGPIPEs wasm-objdump (141) and fails the pipeline. CORRECTION banked: the
+kernel was K1; the stop was the check. Fix (r9-build.sh): the census reads the binary (`grep -aq ks_lowered`, as the
+runtime census and bake-cut do), and a finished rebuild is reused by its sources' stamp (kernel/wasm/*.vs + the builder).
+Run 2 started 11:20 AM ET: kernel reused (stamp written from run 1's unchanged inputs), runtime leg onward.
+LOST TIME: ~1 min (the census failed after the rebuild finished; the rebuild itself is reused).
