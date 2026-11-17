@@ -27,6 +27,7 @@
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
+#include <math.h>
 #include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -184,7 +185,7 @@ static int mkdirs(const char *d) {
   for (char *p = t + 1; *p; p++) if (*p == '/') { *p = 0; mkdir(t, 0755); *p = '/'; }
   return mkdir(t, 0755) == 0 || errno == EEXIST;
 }
-static char module_sha[65], cache_dir[4096];   /* the module's content key and the store's directory (THE BOOT SNAPSHOT's too) */
+static char module_sha[65], cache_dir[4096];   /* the module's content key and the store's directory (THE BOOT SNAPSHOT's and THE FOLD STORE's too) */
 static void load_module(const char *path) {
   const char *off = getenv("VS_MESH_NO_CWASM");
   char dir[4096], memo[4400], cw[4400], sha[65] = {0};
@@ -253,8 +254,16 @@ memo_out:
  * file's size; state 2). Ops served: 10 MAP-RANGE (+8 addr, 64 KiB aligned · +16 len · +24 the file offset, a 4 KiB
  * multiple · +48/+64 the path) — the file's pages mapped MAP_PRIVATE | MAP_FIXED over the window, no populate (the pages
  * fault in on the reading worker's own thread; VS_MESH_MMAP_POPULATE=1 asks for MAP_POPULATE), the range past the file's
- * last page mapped anonymous so a word read past the data never faults; 4 UNMAP (an anonymous mapping again). Any other
- * op answers ENOTSUP (95). On by default here (VS_MESH_MMAP=0 turns it off): the memory is grown to its maximum so the
+ * last page mapped anonymous so a word read past the data never faults; 4 UNMAP (an anonymous mapping again);
+ * THE FOLD STORE (race-nk 2026-11-16, Bar 4's repeats; the ROW helpers' __row-cget / __row-mapc): 12 GET (+8 addr,
+ * 64 KiB aligned · +16 the room · +24 the guest stamp's size · +56 its mtime, f64 · +48/+64 the INPUT's path) — the
+ * stored merged window for that input (db_fold_entry: keyed by the module's sha256 and the input's REAL stat) mapped
+ * MAP_PRIVATE | MAP_FIXED at addr as MAP-RANGE maps, its size answered (+40); none: ENOENT (2), past the room: EFBIG (27),
+ * the input changed since the guest stamped it: ESTALE (116). 11 PUT (+8 addr · +16 len · the same input fields) — the
+ * bytes [addr, addr+len) written as that entry (temp + rename, mode 0600, <cache dir>/fold 0700), only when it is the
+ * entry this run's GET missed (else EAGAIN, 11: the file changed between the GET and the fold's end). A boot that
+ * encrypts the slab (boot_encrypts) is answered ENOTSUP on both: its derived plaintext never reaches the disk;
+ * VS_MESH_FOLD=0 answers ENOTSUP too (no store: every run folds). Any other op answers ENOTSUP (95). On by default here (VS_MESH_MMAP=0 turns it off): the memory is grown to its maximum so the
  * page exists, as vs-mesh does. */
 #define DOORBELL 0x7FFF0000u
 static int db_on = 0, db_populate = 0;
@@ -268,6 +277,77 @@ static int db_fd_of(const char *path) {
   if (db_nfds < 16) { snprintf(db_fds[db_nfds].path, sizeof db_fds[0].path, "%s", path); db_fds[db_nfds++].fd = fd; }
   return fd;
 }
+static int boot_encrypts(void);
+/* THE FOLD STORE's entry for the input file named at db+64 (n bytes at db+48; a relative name is the guest's, under the
+ * "/" preopen), into out; its real stat into *st. The guest's stamp rides with it (+24 size, +56 mtime as an f64): WASI's
+ * filestat reports a virtual dev/ino and no ctime (MEASURED 2026-11-16 8:55 PM ET: dev 1, ino 10060029187671430000 for
+ * inode 583982, "ctim" the file's birth), so an in-place rewrite that restores mtime is invisible to the guest. The
+ * key is the host's: sha256 of the module's sha256, the format tag "row1" and the REAL dev, ino, size, mtime ns and ctime
+ * ns — ctime cannot be set back by utime, so that rewrite is a different key. A file whose real size or mtime is not
+ * the guest's stamp (changed since the guest stamped it) answers ESTALE (116): the guest folds, and its own stamp
+ * check decides. Errors are errno values. */
+static int db_fold_entry(const uint8_t *db, char *out, size_t cap, struct stat *st, int mk) {
+  int32_t n = *(volatile int32_t *)(db + 48);
+  if (n < 1 || n > 4000 || !cache_dir[0] || !module_sha[0]) return 22;
+  char path[4100];
+  int k = 0;
+  if (db[64] != '/') path[k++] = '/';
+  memcpy(path + k, db + 64, (size_t)n);
+  path[k + n] = 0;
+  if (stat(path, st)) return errno;
+  if (!S_ISREG(st->st_mode)) return 22;
+  int64_t gsize = *(volatile int64_t *)(db + 24);
+  double gmt = *(volatile double *)(db + 56);
+  long double mt = (long double)st->st_mtim.tv_sec * 1e9L + (long double)st->st_mtim.tv_nsec;
+  if (gsize != (int64_t)st->st_size || fabsl(mt - (long double)gmt) > 4096.0L) return 116;
+  char buf[512], hex[65];
+  int m = snprintf(buf, sizeof buf, "%s|row1|%llu|%llu|%lld|%lld.%09ld|%lld.%09ld", module_sha,
+                   (unsigned long long)st->st_dev, (unsigned long long)st->st_ino, (long long)st->st_size,
+                   (long long)st->st_mtim.tv_sec, st->st_mtim.tv_nsec, (long long)st->st_ctim.tv_sec, st->st_ctim.tv_nsec);
+  sha256_hex((const uint8_t *)buf, (size_t)m, hex);
+  snprintf(out, cap, "%s/fold", cache_dir);
+  if (mk && mkdir(out, 0700) && errno != EEXIST) return errno;
+  snprintf(out, cap, "%s/fold/%s.row", cache_dir, hex);
+  return 0;
+}
+static char db_miss[4400];   /* the entry a GET missed: the one PUT this process may write (a PUT under another stat is refused) */
+static void db_fold(uint8_t *base, int32_t op, uint32_t addr, int64_t len, int32_t *err, int64_t *size) {
+  uint8_t *db = base + DOORBELL;
+  char path[4400];
+  struct stat st;
+  const char *off = getenv("VS_MESH_FOLD");   /* VS_MESH_FOLD=0: no store (the cold bar tables: every run folds) */
+  if (boot_encrypts() || (off && !strcmp(off, "0"))) { *err = 95; return; }
+  if (len < 0 || (uint64_t)addr + (uint64_t)len > DOORBELL) { *err = 22; return; }
+  int e = db_fold_entry(db, path, sizeof path, &st, op == 11);
+  if (e) { *err = e; return; }
+  if (op == 11) {
+    if (strcmp(path, db_miss)) { *err = 11; return; }   /* EAGAIN: the file is not what this run's GET saw */
+    char tmp[4500];
+    snprintf(tmp, sizeof tmp, "%s.tmp.%d", path, (int)getpid());
+    int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+    if (fd < 0) { *err = errno; return; }
+    for (int64_t w = 0; w < len;) {
+      ssize_t k = write(fd, base + addr + w, (size_t)(len - w));
+      if (k <= 0) { *err = k < 0 ? errno : 5; close(fd); unlink(tmp); return; }
+      w += k;
+    }
+    if (close(fd) || rename(tmp, path)) { *err = errno; unlink(tmp); return; }
+    db_miss[0] = 0;
+    *size = len;
+    return;
+  }
+  int fd = open(path, O_RDONLY);
+  if (fd < 0) { *err = errno; if (errno == ENOENT) snprintf(db_miss, sizeof db_miss, "%s", path); return; }
+  struct stat cs;
+  if (fstat(fd, &cs)) { *err = errno; close(fd); return; }
+  if (cs.st_size > len) { *err = 27; close(fd); return; }
+  int64_t flen = (cs.st_size + 4095) & ~(int64_t)4095;
+  if (flen > 0 && mmap(base + addr, (size_t)flen, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED, fd, 0) == MAP_FAILED) {
+    *err = errno; close(fd); return;
+  }
+  close(fd);   /* the mapping holds the file */
+  *size = cs.st_size;
+}
 static void db_serve(uint8_t *base, int32_t *err, int64_t *size) {
   uint8_t *db = base + DOORBELL;
   int32_t op = *(volatile int32_t *)(db + 4);
@@ -278,6 +358,7 @@ static void db_serve(uint8_t *base, int32_t *err, int64_t *size) {
     if (mmap(base + addr, (size_t)len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0) == MAP_FAILED) *err = errno;
     return;
   }
+  if (op == 11 || op == 12) { db_fold(base, op, addr, len, err, size); return; }
   if (op != 10) { *err = 95; return; }
   int64_t off = *(volatile int64_t *)(db + 24);
   int32_t n = *(volatile int32_t *)(db + 48);
@@ -308,7 +389,10 @@ static void db_serve(uint8_t *base, int32_t *err, int64_t *size) {
 static void *db_thread(void *arg) {
   uint8_t *base = wasmtime_sharedmemory_data(shm);
   volatile int32_t *state = (volatile int32_t *)(base + DOORBELL);
-  long nap = 20000;   /* 20 µs, doubling to 1 ms while idle (NOTES.md) */
+  long nap = 20000;   /* 20 µs, doubling to 50 µs while the program is active and to 1 ms only past 250 ms without a
+                        * request (NOTES.md's 1 ms backoff alone made a request after a quiet 10 ms wait up to 1 ms:
+                        * MEASURED, the fold store's GET 0.6-1.5 ms on a hit) */
+  long long quiet = now_ns();
   while (!db_stop) {
     if (__atomic_load_n(state, __ATOMIC_ACQUIRE) == 1) {
       int32_t e; int64_t sz;
@@ -317,11 +401,13 @@ static void *db_thread(void *arg) {
       *(volatile int64_t *)(base + DOORBELL + 40) = sz;
       __atomic_store_n(state, 2, __ATOMIC_RELEASE);
       nap = 20000;
+      quiet = now_ns();
       continue;
     }
     struct timespec ts = {0, nap};
     nanosleep(&ts, NULL);
-    if (nap < 1000000) nap *= 2;
+    long cap = now_ns() - quiet > 250000000LL ? 1000000 : 50000;
+    nap = nap * 2 < cap ? nap * 2 : cap;
   }
   return NULL;
 }
