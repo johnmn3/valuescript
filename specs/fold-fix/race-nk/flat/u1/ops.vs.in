@@ -79,8 +79,9 @@
    ["group-by" (fn [m] (count (group-by (fn [e] (count (key e))) m)))]
    ["set-keys" (fn [m] (count (set (keys m))))]
    ["map-of-maps" (fn [m] [(= {:a m} {:a H}) (= [m] [H]) (hash [m])])]
-   ["as-key" (fn [m] (get {H 1} m :miss))]])
-(def start (parse-long (or (second args) "0")))
+   ["as-key" (fn [m] (get {H 1} m :miss))]
+   ])
+(def start U1START)
 (loop [i start]
   (if (< i (count ops))
     (let [[nm f] (nth ops i)]

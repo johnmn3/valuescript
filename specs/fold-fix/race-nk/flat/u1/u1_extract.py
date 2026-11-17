@@ -23,7 +23,7 @@ NOT_SELECTED = {'flat-map-shape'}   # its change installs the runtime hooks; the
 SIM = {'rt-items': 'x--rt-items', '-c2-get3': 'x---c2-get3', 'vs-first': 'x--vs-first', 'vs-pr-str': 'x--vs-pr-str'}
 SIM_DEFS = r''';; the arms U1 put in forms a program may not spell (a reserved runtime name in their bodies), as written:
 ;; -c2-get3's struct arm, vs-first's struct arm, vs-pr-str's struct arm
-(defn x---c2-get3 [c k nf] (if (vs.core/flat-map? c) (vs.core/flat-map-get c k nf) (vs.core/-c2-get3 c k nf)))
+(defn x---c2-get3 [c k nf] (if (vs.core/flat-map? c) (x--flat-map-get c k nf) (vs.core/-c2-get3 c k nf)))
 (defn x--vs-first [c] (if (vs.core/flat-map? c) (x--flat-map-first c) (vs.core/vs-first c)))
 (defn x--vs-pr-str [x] (if (vs.core/flat-map? x) (x--flat-map-pr x false) (vs.core/vs-pr-str x)))
 ;; the runtime arms (program_runtime, applied at the landing): $pitems, $eqv_m, $wide_of, mapq

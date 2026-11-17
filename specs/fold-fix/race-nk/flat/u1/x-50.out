@@ -1,0 +1,285 @@
+U1PROBE flat? true n 50
+OP 0 count
+  flat 50
+  hamt 50
+  SAME true
+OP 1 get2
+  flat [-947 4099 996 100]
+  hamt [-947 4099 996 100]
+  SAME true
+OP 2 get3-miss
+  flat :d
+  hamt :d
+  SAME true
+OP 3 get3-kw
+  flat :d
+  hamt :d
+  SAME true
+OP 4 get2-nil
+  flat nil
+  hamt nil
+  SAME true
+OP 5 contains?
+  flat [true false false]
+  hamt [true false false]
+  SAME true
+OP 6 find
+  flat [["Ülu" [-947 4099 996 100]] nil]
+  hamt [["Ülu" [-947 4099 996 100]] nil]
+  SAME true
+OP 7 find-entry?
+  flat ["Ülu" [-947 4099 996 100] true true]
+  hamt ["Ülu" [-947 4099 996 100] true true]
+  SAME true
+OP 8 seq-take2
+  flat (["Ülu" [-947 4099 996 100]] ["çktutzetéexeigzéhÜ" [-997 -188 997 108]])
+  hamt (["Ülu" [-947 4099 996 100]] ["çktutzetéexeigzéhÜ" [-997 -188 997 108]])
+  SAME true
+OP 9 seq-count
+  flat 50
+  hamt 50
+  SAME true
+OP 10 seq-all
+  flat [["Ülu" [-947 4099 996 100]] ["çktutzetéexeigzéhÜ" [-997 -188 997 108]] ["bçÖñÜq" [-993 -821 916 83]] ["rlpñsrx" [-992 - ...#1818:-1242749493
+  hamt [["Ülu" [-947 4099 996 100]] ["çktutzetéexeigzéhÜ" [-997 -188 997 108]] ["bçÖñÜq" [-993 -821 916 83]] ["rlpñsrx" [-992 - ...#1818:-1242749493
+  SAME true
+OP 11 first
+  flat ["Ülu" [-947 4099 996 100]]
+  hamt ["Ülu" [-947 4099 996 100]]
+  SAME true
+OP 12 first-entry
+  flat ["Ülu" [-947 4099 996 100] true]
+  hamt ["Ülu" [-947 4099 996 100] true]
+  SAME true
+OP 13 next
+  flat [49 ["çktutzetéexeigzéhÜ" [-997 -188 997 108]]]
+  hamt [49 ["çktutzetéexeigzéhÜ" [-997 -188 997 108]]]
+  SAME true
+OP 14 rest
+  flat [49 ["çktutzetéexeigzéhÜ" [-997 -188 997 108]]]
+  hamt [49 ["çktutzetéexeigzéhÜ" [-997 -188 997 108]]]
+  SAME true
+OP 15 keys
+  flat ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "çgèwÄÄsçéÄÖhh" "iféeÜ ...#720:-1594531291
+  hamt ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "çgèwÄÄsçéÄÖhh" "iféeÜ ...#720:-1594531291
+  SAME true
+OP 16 vals
+  flat [[-947 4099 996 100] [-997 -188 997 108] [-993 -821 916 83] [-992 -10995 970 101] [-978 -3937 975 80] [-940 13590 990 10 ...#999:-797069548
+  hamt [[-947 4099 996 100] [-997 -188 997 108] [-993 -821 916 83] [-992 -10995 970 101] [-978 -3937 975 80] [-940 13590 990 10 ...#999:-797069548
+  SAME true
+OP 17 keys-seq?
+  flat [true 50]
+  hamt [true 50]
+  SAME true
+OP 18 reduce3
+  flat 5000
+  hamt 5000
+  SAME true
+OP 19 reduce3-destr
+  flat ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "çgèwÄÄsçéÄÖhh" "iféeÜ ...#720:-1594531291
+  hamt ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "çgèwÄÄsçéÄÖhh" "iféeÜ ...#720:-1594531291
+  SAME true
+OP 20 reduce3-reduced
+  flat ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq"]
+  hamt ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq"]
+  SAME true
+OP 21 reduce2
+  flat ["Ülu" [-947 4099 996 100]]
+  hamt ["Ülu" [-947 4099 996 100]]
+  SAME true
+OP 22 reduce-kv
+  flat 5000
+  hamt 5000
+  SAME true
+OP 23 reduce-kv-order
+  flat ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "çgèwÄÄsçéÄÖhh" "iféeÜ ...#720:-1594531291
+  hamt ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "çgèwÄÄsçéÄÖhh" "iféeÜ ...#720:-1594531291
+  SAME true
+OP 24 reduce-kv-reduced
+  flat ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq"]
+  hamt ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq"]
+  SAME true
+OP 25 empty?
+  flat [false true]
+  hamt [false true]
+  SAME true
+OP 26 empty
+  flat [{} true 0]
+  hamt [{} true 0]
+  SAME true
+OP 27 meta
+  flat nil
+  hamt nil
+  SAME true
+OP 28 with-meta
+  flat [{:a 1} 50 [-947 4099 996 100]]
+  hamt [{:a 1} 50 [-947 4099 996 100]]
+  SAME true
+OP 29 =self
+  flat true
+  hamt true
+  SAME true
+OP 30 =hamt
+  flat [true true]
+  hamt [true true]
+  SAME true
+OP 31 =other
+  flat [false false false false]
+  hamt [false false false false]
+  SAME true
+OP 32 hash
+  flat 1871790735
+  hamt 1871790735
+  SAME true
+OP 33 pr-str
+  flat "{\"Ülu\" [-947 4099 996 100], \"çktutzetéexeigzéhÜ\" [-997 -188 997 108], \"bçÖñÜq\" [-993 -821 916 83], \"rlpñsrx\" [- ...#1869:-709705423
+  hamt "{\"Ülu\" [-947 4099 996 100], \"çktutzetéexeigzéhÜ\" [-997 -188 997 108], \"bçÖñÜq\" [-993 -821 916 83], \"rlpñsrx\" [- ...#1869:-709705423
+  SAME true
+OP 34 str
+  flat "{\"Ülu\" [-947 4099 996 100], \"çktutzetéexeigzéhÜ\" [-997 -188 997 108], \"bçÖñÜq\" [-993 -821 916 83], \"rlpñsrx\" [- ...#1869:-709705423
+  hamt "{\"Ülu\" [-947 4099 996 100], \"çktutzetéexeigzéhÜ\" [-997 -188 997 108], \"bçÖñÜq\" [-993 -821 916 83], \"rlpñsrx\" [- ...#1869:-709705423
+  SAME true
+OP 35 print-str
+  flat "{Ülu [-947 4099 996 100], çktutzetéexeigzéhÜ [-997 -188 997 108], bçÖñÜq [-993 -821 916 83], rlpñsrx [-992 -10995 970 1 ...#1669:1388038661
+  hamt "{Ülu [-947 4099 996 100], çktutzetéexeigzéhÜ [-997 -188 997 108], bçÖñÜq [-993 -821 916 83], rlpñsrx [-992 -10995 970 1 ...#1669:1388038661
+  SAME true
+OP 36 preds
+  flat [true true true true true true false false false false]
+  hamt [true true true true true true false false false false]
+  SAME true
+OP 37 ifn2
+  flat nil
+  hamt [-947 4099 996 100]
+  SAME false
+OP 38 ifn3
+  flat [:d :d]
+  hamt [:d [-997 -188 997 108]]
+  SAME false
+OP 39 destr-keys
+  flat THROWS count not supported on this type: FlatMap
+  hamt [nil 50]
+  SAME false
+OP 40 destr-strs
+  flat nil
+  hamt [-947 4099 996 100]
+  SAME false
+OP 41 assoc
+  flat [true 51 [1 2 3 4] [-947 4099 996 100]]
+  hamt [true 51 [1 2 3 4] [-947 4099 996 100]]
+  SAME true
+OP 42 assoc-existing
+  flat [50 7 true]
+  hamt [50 7 true]
+  SAME true
+OP 43 assoc-seq
+  flat ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "iféeÜ e ca" "uÄé" "Äm ...#725:651138574
+  hamt ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "iféeÜ e ca" "uÄé" "Äm ...#725:651138574
+  SAME true
+OP 44 dissoc
+  flat [true 49 nil ["çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "çgèwÄÄsçéÄÖhh" ...#728:-1749703891
+  hamt [true 49 nil ["çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "çgèwÄÄsçéÄÖhh" ...#728:-1749703891
+  SAME true
+OP 45 conj
+  flat [51 [1]]
+  hamt [51 [1]]
+  SAME true
+OP 46 merge
+  flat [51 true 51]
+  hamt [51 true 51]
+  SAME true
+OP 47 merge-with
+  flat [50 200]
+  hamt [50 200]
+  SAME true
+OP 48 into
+  flat [true 51 50]
+  hamt [true 51 50]
+  SAME true
+OP 49 update
+  flat [50 4]
+  hamt [50 4]
+  SAME true
+OP 50 update-in
+  flat [-946 4099 996 100]
+  hamt [-946 4099 996 100]
+  SAME true
+OP 51 assoc-in
+  flat [0 4099 996 100]
+  hamt [0 4099 996 100]
+  SAME true
+OP 52 get-in
+  flat [-947 :d]
+  hamt [-947 :d]
+  SAME true
+OP 53 transient
+  flat [51 1 [-947 4099 996 100]]
+  hamt [51 1 [-947 4099 996 100]]
+  SAME true
+OP 54 select-keys
+  flat {"Ülu" [-947 4099 996 100]}
+  hamt {"Ülu" [-947 4099 996 100]}
+  SAME true
+OP 55 sort-keys
+  flat THROWS Don't know how to create ISeq from: vs.core.FlatMap
+  hamt ("bçÖñÜq" "cj yhzlv iqpvdcj" "djlanjifwr gèéf-ñtb")
+  SAME false
+OP 56 mapv-entries
+  flat THROWS Don't know how to create ISeq from: object
+  hamt [["Ülu" 100] ["çktutzetéexeigzéhÜ" 108] ["bçÖñÜq" 83] ["rlpñsrx" 101] ["sdmuwèbl" 80] ["nciçijé capÄ" 106] ["yè" 112] [" ...#997:-165760001
+  SAME false
+OP 57 map-key
+  flat THROWS Don't know how to create ISeq from: object
+  hamt ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "çgèwÄÄsçéÄÖhh" "iféeÜ ...#720:-1594531291
+  SAME false
+OP 58 filter
+  flat THROWS Don't know how to create ISeq from: vs.core.FlatMap
+  hamt 50
+  SAME false
+OP 59 vec
+  flat THROWS Don't know how to create ISeq from: object
+  hamt [["Ülu" [-947 4099 996 100]] ["çktutzetéexeigzéhÜ" [-997 -188 997 108]] ["bçÖñÜq" [-993 -821 916 83]] ["rlpñsrx" [-992 - ...#1818:-1242749493
+  SAME false
+OP 60 into-vec
+  flat THROWS Don't know how to create ISeq from: object
+  hamt [["Ülu" [-947 4099 996 100]] ["çktutzetéexeigzéhÜ" [-997 -188 997 108]] ["bçÖñÜq" [-993 -821 916 83]] ["rlpñsrx" [-992 - ...#1818:-1242749493
+  SAME false
+OP 61 zipmap
+  flat THROWS Don't know how to create ISeq from: vs.core.FlatMap
+  hamt true
+  SAME false
+OP 62 some
+  flat THROWS Don't know how to create ISeq from: object
+  hamt [-947 4099 996 100]
+  SAME false
+OP 63 doseq
+  flat THROWS Don't know how to create ISeq from: vs.core.FlatMap
+  hamt 5000
+  SAME false
+OP 64 for
+  flat THROWS Don't know how to create ISeq from: vs.core.FlatMap
+  hamt ["Ülu" "çktutzetéexeigzéhÜ" "bçÖñÜq" "rlpñsrx" "sdmuwèbl" "nciçijé capÄ" "yè" "qçfñkyqpkçé" "Äwa" "çgèwÄÄsçéÄÖhh" "iféeÜ ...#720:-1594531291
+  SAME false
+OP 65 apply-concat
+  flat THROWS Don't know how to create ISeq from: object
+  hamt 100
+  SAME false
+OP 66 frequencies-keys
+  flat THROWS Don't know how to create ISeq from: vs.core.FlatMap
+  hamt 50
+  SAME false
+OP 67 group-by
+  flat THROWS Don't know how to create ISeq from: object
+  hamt 20
+  SAME false
+OP 68 set-keys
+  flat THROWS Don't know how to create ISeq from: vs.core.FlatMap
+  hamt 50
+  SAME false
+OP 69 map-of-maps
+  flat [false false -815642962]
+  hamt [true true 634127970]
+  SAME false
+OP 70 as-key
+  DIED rc=134     wasm trap: wasm `unreachable` instruction executed
+U1PROBE flat? true n 50
+DONE 71

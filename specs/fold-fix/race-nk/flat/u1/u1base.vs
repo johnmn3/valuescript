@@ -226,6 +226,7 @@
   (let [m (__row-run fr {})] (if (nil? m) (throw (ex-info "u1probe: the ROW path refused" {})) m))))
 (def H (if (vs.core/flat-map? M) (vs.core/flat-map->map M) M))
 (println "U1PROBE flat?" (vs.core/flat-map? M) "n" (count (keys H)))
+(def U1START (parse-long (or (second args) "0")))
 ;; U1 ops (gen_u1probe.py appends this): every op of the brief's steps 1-2, run over M (the raw FlatMap) and H (the
 ;; HAMT of the same entries, (vs.core/flat-map->map M)); each line prints both answers and whether they print alike.
 ;; The X-* names are the mode's prelude: base = the installed pair's own ops; x = the U1 core arms as program defns.
@@ -307,8 +308,9 @@
    ["group-by" (fn [m] (count (group-by (fn [e] (count (key e))) m)))]
    ["set-keys" (fn [m] (count (set (keys m))))]
    ["map-of-maps" (fn [m] [(= {:a m} {:a H}) (= [m] [H]) (hash [m])])]
-   ["as-key" (fn [m] (get {H 1} m :miss))]])
-(def start (parse-long (or (second args) "0")))
+   ["as-key" (fn [m] (get {H 1} m :miss))]
+   ])
+(def start U1START)
 (loop [i start]
   (if (< i (count ops))
     (let [[nm f] (nth ops i)]
