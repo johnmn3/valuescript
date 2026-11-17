@@ -2979,9 +2979,27 @@
      ;; RELOCATED — given a global the linked `_start` sets by re-interning its bytes (THE LINK). A
      ;; constant in the compile heap that is NOT a leaf is counted (L+408, the L receipt's last number):
      ;; the relocation's premise is that the emitted code holds no other heap address.
+     ;; THE STREAM'S LITERALS (the macro lane, 2026-11-18; L+960, set by $pair_dump alone — a link's L is zero-filled): a
+     ;; constant that addresses a canonical KEYWORD ('kwlf') or CHAR ('chlf') block — STRING_LEAF's layout under its own
+     ;; typekey (program-runtime $kw_mk / $ch_mk: length @+16, text @+24) — is a leaf of the stream too. A record emitted
+     ;; in the loader's flavor (THE SESSION's exec; THE MACROS POSTURE's load) holds a keyword literal as that block's
+     ;; address, the value the loaded module needs; THE LINK reads a stream, so the writer names it as the marked leaf a
+     ;; link-flavored record carries and the linked `_start` re-interns it (leg!intern). MEASURED before (dev image
+     ;; 69c49c56): a fn the macro load framed ran in the linked program with its keyword an unrelocated session address —
+     ;; `(defn hq [x] [(keyword? :lit) (pr-str :lit)])` called from a macro's fn at run time answered [false "#object[]"].
      (wasm/defn- lk_note {:raw-memory true} [L v]
-       (wasm/let [i 0 a 0]
-         (wasm/when (wasm/zero? (lk_leafp L v))
+       (wasm/let [i 0 a 0 lf 0]
+         (wasm/set! lf (lk_leafp L v))
+         (wasm/when (wasm/zero? lf)
+           (wasm/when (wasm/i32-load L :offset 960)
+             (wasm/when (wasm/bit-and (wasm/>=u v 65536) (wasm/zero? (wasm/bit-and v 3)))
+               (wasm/when (wasm/<u v (wasm/i32-load L :offset 8))
+                 (wasm/when (wasm/<=u (wasm/+ v 28) (wasm/i32-load L :offset 8))
+                   (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load v) 1802988646) (wasm/= (wasm/i32-load v) 1667787878))
+                     (wasm/when (wasm/<=u (wasm/i32-load v :offset 16) 4096)
+                       (wasm/set! lf (wasm/<=u (wasm/+ (wasm/+ v 24) (wasm/i32-load v :offset 16))
+                                              (wasm/i32-load L :offset 8))))))))))
+         (wasm/when (wasm/zero? lf)
            (wasm/when (wasm/bit-and (wasm/>=u v (wasm/i32-load L :offset 404))
                         (wasm/<u v (wasm/i32-load L :offset 8)))
              (wasm/i32-store L (wasm/+ (wasm/i32-load L :offset 408) 1) :offset 408)
@@ -7428,6 +7446,7 @@
          (wasm/i32-store L (wasm/+ L 1024))
          (wasm/i32-store L (wasm/+ snap (wasm/shl pages 16)) :offset 4)
          (wasm/i32-store L snap :offset 8)   ;; the heap bound: every leaf lies below it
+         (wasm/i32-store L 1 :offset 960)   ;; THE STREAM'S LITERALS: a canonical keyword / char constant is a leaf too ($lk_note)
          (wasm/i32-store L 16777216 :offset 404)   ;; the non-leaf count starts above the baked data (16 MB; no template here)
          (wasm/i32-store L (lk_alloc L 65536) :offset 24)   ;; the output buffer
          (wasm/i32-store L (lk_alloc L 131072) :offset 304)   ;; the K-list
@@ -7534,8 +7553,17 @@
                  (wasm/br-if kd (wasm/>=u j (wasm/i32-load L :offset 308)))
                  (wasm/set! v (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 304) (wasm/shl j 2))))
                  (o_u L v)
-                 (o_u L (wasm/i32-load v :offset 16))
-                 (o_bytes L (wasm/+ v 24) (wasm/i32-load v :offset 16))
+                 ;; a STRING_LEAF as it stands; a canonical keyword ('kwlf') or char ('chlf') block — a literal a record
+                 ;; emitted in the loader's flavor holds ($lk_note) — as the MARKED leaf a link-flavored record carries for
+                 ;; it: the emitter's mark (0x02 a keyword, 0x04 a char; one ULEB byte), then the block's text
+                 (wasm/if (wasm/= (wasm/i32-load v) 2610732338)
+                   (wasm/do
+                     (o_u L (wasm/i32-load v :offset 16))
+                     (o_bytes L (wasm/+ v 24) (wasm/i32-load v :offset 16)))
+                   (wasm/do
+                     (o_u L (wasm/+ (wasm/i32-load v :offset 16) 1))
+                     (o_u L (wasm/select 2 4 (wasm/= (wasm/i32-load v) 1802988646)))
+                     (o_bytes L (wasm/+ v 24) (wasm/i32-load v :offset 16))))
                  (wasm/set! j (wasm/+ j 1))
                  (wasm/br kl)))
              (o_u L len)
@@ -14480,7 +14508,7 @@
      (wasm/defn- ses_unit {:return :none} [stg ss id src name load]
        (wasm/let [acc 0 why 0 pnf 0 pfi 0 pf 0 pct 0 pnode 0 pir 0 prn 0 prj 0 nd 0 len 0 prc 0 m0 0 nerr 0 dcl 0 r0 0
                   t0 :- :i64 0 t1 :- :i64 0 t2 :- :i64 0 tr :- :i64 0 pg0 0 pg1 0 pg2 0
-                  nsp 0 sb 0 ck 0 ce 0 hd 0 rec0 0 deps 0 nerr0 0 k 0 inl 0 ii 0 un 0 nu 0]
+                  nsp 0 sb 0 ck 0 ce 0 hd 0 rec0 0 deps 0 nerr0 0 k 0 inl 0 ii 0 un 0 nu 0 ldn 0]
          (wasm/set! tr (ses_now ss))
          (wasm/drop (program/srcbegin name 0 src 0))
          (wasm/set! why
@@ -14526,7 +14554,7 @@
                  (wasm/block xu :- :i32
                    (wasm/try-table :- :i32 [[:catch gap xu]]
                      (wasm/set! un
-                       (compiler/vs.analyzer/ses-top-unroll acc pfi (wasm/i32-load ss :offset 1400)
+                       (compiler/vs.analyzer/ses-top-unroll acc (runtime/runtime_box_i32 pfi) (wasm/i32-load ss :offset 1400)
                          (wasm/i32-load ss :offset 1404)))
                      -1)))
                (wasm/when (wasm/bit-and (wasm/= why -1) (wasm/not= un acc))
@@ -14619,6 +14647,20 @@
              ;; stage 4, root by root: a V row with its record, an N row for a root with none, an E row for a gap — after
              ;; the cache's dependency record of a cacheable form takes the vars its IR reads (ses_deps)
              (wasm/set! rec0 (ses_nrec stg))
+             ;; THE FORM THAT LOADS IS EMITTED FOR THE LOADER (the macro lane, 2026-11-18). Under THE MACROS POSTURE the
+             ;; analyzer's rule is asked HERE, after the form's stage 2 (which sets what the rule reads) and before its
+             ;; stage 4: a form that loads before the next has its own records — its statements, not only the fn defs the
+             ;; load frames — emitted in the loader's flavor (01 "exm"), so a literal in them is the value a linked `_start`
+             ;; makes of it (backend.vs d-interned). MEASURED before (dev image d0c716d0): a loaded statement's keyword was
+             ;; its marked STRING — `(def p (keyword? :a))` loaded false, a Var's metadata was keyed "\u0002:macro", and the
+             ;; analyzer's `:macro` read of a macro's Var missed (vs.analyzer/mx-var-flag?: every macro call compiled as a
+             ;; fn call). The stream a dump writes carries such a constant as the marked leaf THE LINK takes ($pair_dump).
+             (wasm/set! ldn 0)
+             (wasm/when (wasm/i32-load ss :offset 1500)
+               (wasm/when (wasm/i32-load ss :offset 1504)
+                 (wasm/when (wasm/< (wasm/+ pfi 1) pnf)
+                   (wasm/set! ldn (ses_truthy (compiler/vs.analyzer/ses-load-now? pf))))))
+             (wasm/when ldn (ses_exm stg ss 1))
              (wasm/when ck (ses_deps pir deps))
              ;; THE TEMPLATE EDGE: the templates this form's roots inline, named by THE INLINER as it inlines them
              ;; (program-runtime $il_note) — taken back after the last root, written as J rows below
@@ -14657,6 +14699,7 @@
                  (wasm/set! prc (wasm/+ prc 1))
                  (wasm/set! prj (wasm/+ prj 1))
                  (wasm/br el)))
+             (wasm/when ldn (ses_exm stg ss 0))
              ;; `J <first record> 0 0 0 0 0 <template>`: one per template a root of this form inlined (repeats kept; a form
              ;; with no record writes none) — records.py writes them as the record's `inline` lines (U3.2)
              (wasm/set! inl (program/ilarm 0))
@@ -14698,7 +14741,7 @@
                ;; defmacro, a value def a macro may read); a session's eval keeps the defmacro test
                (wasm/when (wasm/bit-and
                             (wasm/if (wasm/i32-load ss :offset 1504)
-                              (ses_truthy (compiler/vs.analyzer/ses-load-now? pf))
+                              ldn
                               (ses_defmacro_p pf))
                             (wasm/< (wasm/+ pfi 1) pnf))
                  (wasm/i32-store ss prc :offset 1412)
