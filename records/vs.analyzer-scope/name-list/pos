@@ -1,7 +1,23 @@
 == fn
 vs-pos 1 relative
-380 2 1 25 1 41
-496 2 1 21 1 65
-498 2 1 42 1 62 vs.analyzer-scope/collect-refers
-924 2 1 21 1 65
+380 2 -28 22 -28 74
+384 2 -28 27 -28 73 and
+391 2 -28 22 -28 74
+416 2 -281 20 -281 39
+479 2 -286 17 -286 34
+491 2 -281 20 -281 39
+496 2 -2 28 -2 35
+498 2 -8 14 -8 37
+551 2 -27 26 -27 36
+556 2 -8 14 -8 37
+586 2 -281 16 -281 73 vs.analyzer-scope/collect-refers
+591 2 -285 17 -285 51
+595 2 -281 16 -281 73 vs.analyzer-scope/collect-refers
+616 2 -252 23 -252 43
+622 2 -281 16 -281 73 vs.analyzer-scope/collect-refers
+626 2 -286 7 -284 66
+629 2 -281 16 -281 73 vs.analyzer-scope/collect-refers
+643 2 -284 40 -284 57
+649 2 -281 16 -281 73 vs.analyzer-scope/collect-refers
+924 2 -2 28 -2 35
 930 0 0 0 0 0

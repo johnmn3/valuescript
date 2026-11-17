@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# mint1.sh <corpus file, e.g. src/vs/analyzer.vs> [--drop <ns>/<def>]... — the lane's harvest of one edited corpus file
+# mint1.sh <corpus file, e.g. src/vs/analyzer.vs>... [--drop <ns>/<def>]... — the lane's harvest of the edited corpus files
 # (docs/procedure.md §1.5): the file minted by the shipped pair into a copy of the records tree, the copy diffed against
 # the tree, and what differs installed — the edited defs' records, dependents' records and `built/` stamps, and the
 # records whose only change is their `minter … cutoff=` line (the evidence the pair reproduces the tree). `--drop` names a
@@ -7,12 +7,23 @@
 # Prints what changed by kind, then `records.py check`'s line. Run through the nested layout: MINT_ROOT (default
 # /home/user/vsroot) holds `vs -> <this repository>`; the scratch is MINT_W (default /home/user/w/mint1).
 set -euo pipefail
-f=$1; shift; drops=()
-while [ $# -gt 0 ]; do [ "$1" = --drop ] && { drops+=("$2"); shift 2; } || { echo "usage: mint1.sh <file> [--drop ns/def]..." >&2; exit 2; }; done
+files=(); drops=()
+while [ $# -gt 0 ]; do if [ "$1" = --drop ]; then drops+=("$2"); shift 2; else files+=("$1"); shift; fi; done
+[ ${#files[@]} -gt 0 ] || { echo "usage: mint1.sh <file>... [--drop ns/def]..." >&2; exit 2; }
 R=${MINT_ROOT:-/home/user/vsroot}; W=${MINT_W:-/home/user/w/mint1}; cd "$R"
 rm -rf "$W/root"; mkdir -p "$W"; cp -r vs/records "$W/root"
+# every edited file in ONE mint (the mint checks the whole tree it wrote: a file edited and not minted reads stale), a
+# removed def's directory gone from the copy before it (its span matches no form: stale too)
+for d in "${drops[@]+"${drops[@]}"}"; do
+  python3 -I -c 'import os,shutil,sys,urllib.parse
+root,d=sys.argv[1:3]; ns,name=d.split("/",1)
+hit=[e for e in os.listdir(os.path.join(root,ns)) if urllib.parse.unquote(e)==name]
+assert hit, "no record directory for "+d
+shutil.rmtree(os.path.join(root,ns,hit[0]))' "$W/root" "$d"
+done
+specs=(); for f in "${files[@]}"; do specs+=("vs/$f=$f"); done
 s=$(date +%s)
-python3 vs/toolchain/mint-records "$W/work" "$W/root" --into-existing --serial "vs/$f=$f" > "$W/mint.log" 2>&1 || { tail -5 "$W/mint.log" >&2; exit 1; }
+python3 vs/toolchain/mint-records "$W/work" "$W/root" --into-existing --serial "${specs[@]}" > "$W/mint.log" 2>&1 || { tail -5 "$W/mint.log" | cut -c1-300 >&2; exit 1; }
 grep -E 'RECORDS-WRITE|MINT-RECORDS-SERIAL|RECORDS-SKIPPED|E |X ' "$W/mint.log" | cut -c1-200 | head -8
 python3 -I - "$R/vs/records" "$W/root" "${drops[@]+"${drops[@]}"}" <<'PY'
 import filecmp, os, shutil, sys, urllib.parse
@@ -42,8 +53,7 @@ for rel in sorted(dirs):
             if not os.path.exists(os.path.join(new, r2, x)): os.remove(os.path.join(dp, x)); gone += 1
 for d in drops:
     ns, name = d.split('/', 1)
-    p = os.path.join(tree, urllib.parse.quote(ns, safe='.-_'), urllib.parse.quote(name, safe='.-_'))
-    cands = [p] + [os.path.join(tree, ns, e) for e in os.listdir(os.path.join(tree, ns)) if urllib.parse.unquote(e) == name]
+    cands = [os.path.join(tree, ns, e) for e in os.listdir(os.path.join(tree, ns)) if urllib.parse.unquote(e) == name]
     hit = [c for c in cands if os.path.isdir(c)]
     assert hit, 'no record directory for ' + d
     shutil.rmtree(hit[0]); print('dropped', os.path.relpath(hit[0], tree))

@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-350 2 2 7 2 18
+350 2 -105 7 -105 26
 487 2 2 3 5 49
 494 2 4 13 4 35 vs.analyzer-scope/-meta-index
 819 2 4 5 5 48

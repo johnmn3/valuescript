@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-expand
 source src/vs/analyzer.vs
 span sha256:18526285d470fe1f2bc2171fbd60527fe00c20cb962f7f234608fcf9df5d3f62 731
-module fn fn.wasm sha256:ed6e1f3e79df327b14b1328bf345f8947250a17aa56ef4e3ae99023e991dbafb 2219 kind=1
+module fn fn.wasm sha256:96f6b21fba73d1fe483d4402aa7c8bd031f9bec878d43fcc4dcd3ae5b40c806f 1657 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/mx-macro-ref-for-head"
 leaf fn 2 "vs.analyzer/rt-macro-edge"
@@ -15,15 +15,8 @@ leaf fn 8 " loaded into the running compiler (THE SESSION; the CLI's session com
 leaf fn 9 " loaded none"
 leaf fn 10 "str"
 leaf fn 11 "vs.reader/reader-error!"
-leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 "vs.reader-host/makeMap"
-leaf fn 14 "vs.analyzer-scope/sc-local-names"
-leaf fn 15 "vs.analyzer-scope/sc-names-count"
-leaf fn 16 "vs.analyzer-scope/sc-names-at"
-leaf fn 17 "vs.reader-host/sym"
-leaf fn 18 "vs.analyzer/reader-accum-push"
-leaf fn 19 "vs.analyzer/mx-call-loaded"
-inline vs.analyzer/mx-env-map
+leaf fn 12 "vs.analyzer/mx-env-map"
+leaf fn 13 "vs.analyzer/mx-call-loaded"
 inline vs.analyzer/vs-compile-error!
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

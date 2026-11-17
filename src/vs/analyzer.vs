@@ -9444,13 +9444,20 @@
 ;; the call sits in (vs.analyzer-scope/sc-local-names) to nil — Clojure's maps it to the local's binding, which no form
 ;; spells ──
 (defn mx-env-map [scope]
-  (if (nil? scope)
-    (reader-map (reader-accum-new))
-    (let [names (vs.analyzer-scope/sc-local-names scope)
-          n (vs.analyzer-scope/sc-names-count names)]
+  ;; &env AS Compiler.macroexpand1 PASSES IT (LOCAL_ENV; the macro lane, 2026-11-17): nil where no local is in scope —
+  ;; the top level, a fn of no params — else a map of each local's SYMBOL to its binding, a value that is TRUE:
+  ;; `(&env 'x)` and `(get &env 'x)` test a local as `contains?` does. Clojure's value is its compiler's LocalBinding;
+  ;; here it is the map {:name x}. MEASURED before (specs/macro/sem/env1.vs, JVM Clojure 1.12.0 against dev image
+  ;; ae8b9e05): at the top level `(map? &env)` true for false, and `(if (get &env 'x) …)` false for a local x — every
+  ;; value was nil.
+  (let [names (if (nil? scope) nil (vs.analyzer-scope/sc-local-names scope))
+        n (if (nil? names) 0 (vs.analyzer-scope/sc-names-count names))]
+    (if (= n 0)
+      nil
       (reader-map (loop [i 0 a (reader-accum-new)]
                     (if (< i n)
-                      (recur (+ i 1) (reader-accum-push (reader-accum-push a (vs.reader-host/sym (vs.analyzer-scope/sc-names-at names i) nil)) nil))
+                      (let [s (vs.reader-host/sym (vs.analyzer-scope/sc-names-at names i) nil)]
+                        (recur (+ i 1) (reader-accum-push (reader-accum-push a s) (kw-map-form "name" s))))
                       a))))))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
@@ -9743,8 +9750,6 @@
 (defn sq-unquote? [x] (sq-marker? x "unquote"))
 (defn sq-splice? [x] (sq-marker? x "unquote-splicing"))
 (defn sq-nested? [x] (sq-marker? x "syntax-quote"))
-(defn sq-any-splice? [f]
-  (let [n (form-count f)] (loop [i 0] (if (< i n) (if (sq-splice? (form-nth f i)) true (recur (+ i 1))) false))))
 (defn sq-parts [f scope ns gs]                    ;; Clojure's sqExpandList: (list <x>) per element, a splice its form
   (let [n (form-count f)]
     (loop [i 0 a (reader-accum-new)]
@@ -9754,13 +9759,9 @@
                                                   (form-nth x 1)
                                                   (make-list (accumulator-2 (vs.reader-host/sym "list" "clojure.core") (sq-expand x scope ns gs)))))))
         a))))
-(defn sq-concat [f scope ns gs]                   ;; (seq (apply concat (list parts…))): realized as it is built (UP1 A4)
+(defn sq-concat [f scope ns gs]                   ;; (seq (concat part…)): LispReader.syntaxQuote's own form
   (make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core")
-    (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "concat" "clojure.core")
-      (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) (make-list (sq-parts f scope ns gs)) 0 (form-count f))))))))
-(defn sq-each [f scope ns gs]                     ;; each element's expansion, as an accumulator
-  (let [n (form-count f)]
-    (loop [i 0 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (reader-accum-push a (sq-expand (form-nth f i) scope ns gs))) a))))
+    (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "concat" "clojure.core")) (make-list (sq-parts f scope ns gs)) 0 (form-count f))))))
 ;; a syntax-quote template's def names, interned as the template is processed
 ;; (sq-intern!, called from sq-expand): Clojure's syntax-quote interns the name
 ;; of a def form inside the template, so the var exists — unbound — when the
@@ -9789,24 +9790,23 @@
     (sq-splice? form) (mx-err "splice not in list")
     (sq-nested? form) (sq-expand (sq-expand (form-nth form 1) scope ns (reader-accum-new)) scope ns gs)
     (reader-symbol? form) (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) (sq-symbol form scope ns gs)))
+    ;; THE COLLECTIONS, AS CLOJURE'S READER WRITES THEM (LispReader.SyntaxQuoteReader.syntaxQuote, 1.12.0 :1089-1117; the
+    ;; macro lane, 2026-11-17): a list is `(seq (concat part…))` — every element its own `(list x)` part, a splice its
+    ;; form (sqExpandList) — and never a `(list …)` call, so its value is a seq as Clojure's is; a vector `(apply vector
+    ;; (seq (concat …)))`, a set `(apply hash-set (seq (concat …)))`, a map `(apply hash-map (seq (concat …)))` over its
+    ;; keys and values in order; the empty list `(list)`. MEASURED before (specs/macro/sem/sq1.vs against JVM Clojure
+    ;; 1.12.0, dev image ae8b9e05): '`(foo ~x ~@ys) read `(seq (apply concat (list (list 'ns/foo) (list x) ys)))`, a
+    ;; spliceless list `(list …)`, a vector `(vec …)`, a set `(set (list …))`, a map a map literal.
     (form-list? form)
-      (cond (= 0 (form-count form)) (make-list (accumulator-1 (vs.reader-host/sym "list" "clojure.core")))
-            (sq-any-splice? form) (sq-concat form scope ns gs)
-            :else (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) (make-list (sq-each form scope ns gs)) 0 (form-count form))))
+      (if (= 0 (form-count form))
+        (make-list (accumulator-1 (vs.reader-host/sym "list" "clojure.core")))
+        (sq-concat form scope ns gs))
     (form-vector? form)
-      (if (sq-any-splice? form)
-        (make-list (accumulator-2 (vs.reader-host/sym "vec" "clojure.core") (sq-concat form scope ns gs)))
-        (make-list (accumulator-2 (vs.reader-host/sym "vec" "clojure.core")
-                     (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) (make-list (sq-each form scope ns gs)) 0 (form-count form))))))
+      (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "vector" "clojure.core") (sq-concat form scope ns gs)))
     (form-set? form)
-      (if (sq-any-splice? form)
-        (make-list (accumulator-2 (vs.reader-host/sym "set" "clojure.core") (sq-concat form scope ns gs)))
-        (make-list (accumulator-2 (vs.reader-host/sym "set" "clojure.core")
-                     (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) (make-list (sq-each form scope ns gs)) 0 (form-count form))))))
+      (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-set" "clojure.core") (sq-concat form scope ns gs)))
     (form-map? form)
-      (if (sq-any-splice? form)
-        (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-map" "clojure.core") (sq-concat form scope ns gs)))
-        (reader-map (sq-each form scope ns gs)))
+      (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-map" "clojure.core") (sq-concat form scope ns gs)))
     (or (string-form? form) (keyword-form? form) (__vs-isNumberForm form) (vs.core/rt-char? form)) form
     :else (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) form)))))
 ;; does x hold a syntax-quote anywhere (so sq-normalize has something to expand)

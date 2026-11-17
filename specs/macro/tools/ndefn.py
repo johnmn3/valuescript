@@ -8,9 +8,10 @@ def records(VS):
     R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R); return R
 
 def texts(VS, K, port, *want):
-    ctl = []; edit = []; it = iter(want)
+    ctl = []; edit = []; it = iter(want); allm = False
     for w in it:
         if w == '--control': ctl.append(next(it))
+        elif w == '--all': allm = True
         else: edit.append(w)
     new = open(VS + '/' + port, 'rb').read()
     old = subprocess.run(['git', '-C', VS, 'show', 'HEAD:' + port], capture_output=True, check=True).stdout
@@ -19,6 +20,13 @@ def texts(VS, K, port, *want):
     open(K + '/names', 'w').write('\n'.join(names) + '\n')
     first = lambda k: new[sp[k][0]:new.index(b'\n', sp[k][0])]   # a defn's opening line
     jobs = []
+    if allm:
+        # every defn of the port: the index space moved (an import added, a defn removed), so no HEAD text can be a control
+        for i, dn in enumerate(names):
+            a, b = sp[i]
+            open('%s/t-%d-new.vs' % (K, i), 'wb').write(b'[' + new[a:b] + b'\n]')
+            jobs.append('%d %s all' % (i, dn))
+        open(K + '/jobs', 'w').write('\n'.join(jobs) + '\n'); print('all', len(names), 'defns'); return
     for dn in edit + ctl:
         i = names.index(dn); a, b = sp[i]; t = new[a:b]; mode = 'control' if dn in ctl else 'edit'
         open('%s/t-%d-new.vs' % (K, i), 'wb').write(b'[' + t + b'\n]')
@@ -47,6 +55,8 @@ def bodies(VS, K, ns):
         i, dn, mode = j.split(); i = int(i)
         tp = os.path.join(VS, 'records', R.esc(ns), R.esc(dn), 'k1.body')
         nb = kline('%s/enc-%d.out' % (K, i))
+        if mode == 'all':
+            newb[dn] = nb; continue
         if mode == 'new':
             assert not os.path.exists(tp), dn + ' has a tree record but HEAD has no such defn'
             print('NEW %s: body %d B' % (dn, len(nb) // 2)); newb[dn] = nb; continue
@@ -80,10 +90,12 @@ def diff(VS, K, ns):
 
 def install(VS, K, ns):
     R = records(VS); a = os.path.join(VS, 'records', R.esc(ns)); b = os.path.join(K, 'root', R.esc(ns))
+    n = 0
     for d in open(K + '/changed').read().split('\n'):
         if not d: continue
-        assert os.path.isdir(os.path.join(b, d)), d + ': only the tree has it (a removed defn is not this tool\'s case)'
         if os.path.isdir(os.path.join(a, d)): shutil.rmtree(os.path.join(a, d))
-        shutil.copytree(os.path.join(b, d), os.path.join(a, d)); print('installed', d)
+        if not os.path.isdir(os.path.join(b, d)): print('removed', d); continue   # a defn the edit removed
+        shutil.copytree(os.path.join(b, d), os.path.join(a, d)); n += 1
+    print('installed', n, 'record directories')
 
 {'texts': texts, 'bodies': bodies, 'diff': diff, 'install': install}[sys.argv[1]](*sys.argv[2:])

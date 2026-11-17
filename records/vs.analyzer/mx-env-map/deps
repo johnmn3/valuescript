@@ -1,9 +1,11 @@
 +
 <
+=
 nil?
 vs.analyzer-scope/sc-local-names
 vs.analyzer-scope/sc-names-at
 vs.analyzer-scope/sc-names-count
+vs.analyzer/kw-map-form
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/reader-map
