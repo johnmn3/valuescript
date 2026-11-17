@@ -279,3 +279,13 @@ by-name apply instead of the arity error — a kernel-port edit (re-encode + lan
 - The vanilla no-regression rows: the first gate run died on a harness defect — every `vs mesh` run on BOTH pairs rc 1
   (`wasm-threads/transform.py` runs native `wasm2wat`, not on the gate's PATH; and `vs mesh` reads the data path as given,
   so it is passed absolute). Fixed in cp1-gate.sh; miniature on CP1: 2,000 rows, stations=405. Re-run in progress.
+- **CP1 GATE PASS (9:14 PM ET).** vanilla_stream.vs (a1ff1a59…) through `vs mesh` on NK1, CP1 and pair 16 interleaved,
+  best of 5, load1 0.66-0.71, EVERY hash = cfast's (no DIE):
+  | row | CP1 best / median wall · fold | pair 16 best / median wall · fold |
+  |---|---|---|
+  | v500k 1w | 54.5 / 56.1 ms · 20 / 22 | 51.5 / 58.2 ms · 18 / 22 |
+  | v500k 4w | 53.3 / 57.7 ms · 18 / 21 | 57.0 / 59.5 ms · 18 / 19 |
+  | m5 1w | 166.8 / 175.8 ms · 130 / 137 | 163.4 / 177.3 ms · 126 / 134 |
+  | m5 4w | 84.2 / 89.2 ms · 47 / 49 | 84.9 / 94.5 ms · 48 / 59 |
+  No regression (every median within the other's spread). CP1 installed on this branch (valuescript.wasm 1a796d99,
+  valuescript-core.wasm 2f9ff7fb; cp1/pair/MANIFEST.sha256).
