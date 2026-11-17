@@ -170,10 +170,10 @@ dev image beside the pair (`valuescript-dev.wasm` + `.symtab`: 14.4 MB + 0.45 MB
 85 s of the 310 s measured here) — the launcher already prefers it; that is a landing-procedure change, the operator's.
 (3) the cache key reads the records tree at HEAD: uncommitted record edits are not seen (a lane names its image).
 
-## Open — a macro that writes macros (`mwm1.vs`; eve.host's `(defcore)`), NOT FIXED at 9d0b221d
+## A macro that writes macros (`mwm1.vs`; eve.host's `(defcore)`) — loaded at bb6eac12, by a stopgap
 
-The rule that must load such a form is `boot.vs ses_unit`'s `dr` (3dbc297a … 9d0b221d). Four texts, four images, none
-loads `(defcore)` (no K / L rows after its V row; the use still answers `macroexpand: the macro … is not loaded`):
+The rule that loads such a form is `boot.vs ses_unit`'s `dr` (3dbc297a … bb6eac12). Four texts on four images did not
+load `(defcore)` (no K / L rows after its V row; the use answered `macroexpand: the macro … is not loaded`); the fifth does:
 
 | image | tree | the text | why it could not fire (read after the run) |
 |---|---|---|---|
@@ -182,4 +182,15 @@ loads `(defcore)` (no K / L rows after its V row; the use still answers `macroex
 | 64d66573 | fdf90279 | stage 3's roots: fn def / read / block | — (the form's six emitted records are all FORM records: two x def, read, var) |
 | 4b4abffa | 9d0b221d | the fn def told by kind alone | — unknown; a receipt of the roots' kinds is the next step, not a fifth text |
 
-Builds charged to this rule: 332 s + 617 s + 310 s + 306 s.
+| b1feda5b, 0cd042ee | (uncommitted receipts) | — | two diagnostic images printed stage 3's roots: every form is ONE root; a defmacro is NDO of 3 = [NDO of 2 = (NDEF, NCAL), NSYM, NCAL]; `(defcore)` is an NDO of two such |
+| **ae8b9e05** | **bb6eac12** | the receipt's shape (`ses_fnblock_p`) | **loads**: `mwm1.vs` -> `MWM1 2`, rc 0; s1 `S1 1 3 5 3`, c4 `CJ (2 1)`, u1 `SU (su1.main/foo 2 3)` unchanged; link 311 s, unresolved callees CLEAN, arm check CLEAN |
+
+Builds charged to this rule: 332 + 617 + 310 + 306 s for four texts written from assumptions, 310 + 309 s for the two
+receipts, 311 s for the text that works. The lesson is in the commit messages: the first receipt should have come
+before the first text.
+
+**It is a stopgap.** `specs/macro/CLOJURE-MACROS.md` §2: Clojure has no rule for which forms to load — `Compiler.eval`
+macroexpands the top-level form, unrolls a `do`, and compiles and runs each subform before the next. The shape test
+loads the block AFTER the whole form compiled: a block whose second macro uses its first, or one that holds any other
+form beside its defmacros, is still not served. The Clojure-shaped fix (unroll at the form level, in the session's
+per-form loop) needs an `analyzer.vs` entry and so a compiler-file mint; put to the operator 2026-11-16 ~11:40 PM ET.
