@@ -2414,6 +2414,50 @@ cli_file_verb() {   # <mode> <args…>
 # past the threshold, else THE MINIMAL CORE's (one window, linked over the core) when the core links, else in-process.
 # <stem>.wasm and <stem>.names land beside <src>; the receipts go to stdout and stderr; the compile's rc. The windowed
 # compile runs in a subshell, so its own traps remove its windows' directory without replacing the caller's.
+# session_prelude_filter <pre> <src> <out> — the staged prelude for a session compile (bank 18, fix (b)):
+# the composed prelude's pieces that the file's own require chain names (lib_chain) are DROPPED. The
+# session's lazy loader installs those libraries through the file's requires, in the compile posture;
+# the prelude's exec (macros-posture) load EXECUTES their top-level macro-generating forms instead —
+# eve.host's (defcore) invocation traps unreachable in the first delta child-instantiate of the macro's
+# execution, the session dies mid-prelude, and no dump is ever reached (MEASURED 2026-11-14, cohost-vs
+# banks 17-18; the same session with eve.host removed from the prelude completes end-to-end, the
+# consumer lazy-loading it through its require). What the file's analysis cannot pull itself STAYS:
+# the spelling-driven Java / CLJS prelude pieces, clojure.test's runtime, and the map's <prelude> tail
+# (carried data, the REPL start, `(ns user)`). Pieces are the pre.map's: each is validated against its
+# labeled file (its first line at the piece's start, an optional #vs/dialect line before it, its line
+# count the file's + the separator) before any is dropped — a prelude whose pieces do not validate is
+# staged whole (rc 1), never sliced on a guess. rc 2: every piece dropped — the caller stages no
+# prelude load at all (the no-prelude shape, measured sound).
+session_prelude_filter() {
+  local pre="$1" src="$2" out="$3" map="${1%.vs}.map"
+  [ -f "$map" ] || return 1
+  local drops=" " l
+  while IFS= read -r l; do [ -n "$l" ] && drops="$drops$l "; done < <(lib_chain "$src")
+  local starts=() labels=() s lab
+  while IFS=$'\t' read -r s lab; do [ -n "$s" ] && { starts+=("$s"); labels+=("$lab"); }; done < "$map"
+  [ ${#starts[@]} -gt 0 ] || return 1
+  local total; total=$(wc -l < "$pre")
+  : > "$out" || return 1
+  local n=${#starts[@]} i a b f fl first l1 cnt d1 kept=0
+  for (( i=0; i<n; i++ )); do
+    a=${starts[$i]}
+    if [ $((i+1)) -lt "$n" ]; then b=$(( ${starts[$((i+1))]} - 1 )); else b=$total; fi
+    lab="${labels[$i]}"
+    if [ "$lab" = "<prelude>" ]; then sed -n "${a},${b}p" "$pre" >> "$out"; kept=1; continue; fi
+    case "$lab" in /*) f="$lab" ;; *) f="$VSROOT/$lab" ;; esac
+    [ -f "$f" ] || return 1
+    fl=$(wc -l < "$f"); first=$(sed -n '1p' "$f"); l1=$(sed -n "${a}p" "$pre")
+    if [ "$l1" = "$first" ]; then d1=0
+    elif [ "${l1#\#vs/dialect}" != "$l1" ] && [ "$(sed -n "$((a+1))p" "$pre")" = "$first" ]; then d1=1
+    else return 1; fi
+    cnt=$(( b - a + 1 ))
+    if [ "$cnt" != $(( fl + d1 )) ] && [ "$cnt" != $(( fl + 1 + d1 )) ] && [ "$cnt" != $(( fl + 2 + d1 )) ]; then return 1; fi
+    case "$drops" in *" $f "*) continue ;; esac
+    sed -n "${a},${b}p" "$pre" >> "$out"; kept=1
+  done
+  [ "$kept" = 1 ] || return 2
+  return 0
+}
 # compile_session <src> — THE SESSION AS THE COMPILE (model-migration U2.4 K1): under VS_CLI_HOST=embed VS_CLI_COMPILE=session,
 # <src> is compiled by the builder as THE SESSION in THE MACROS POSTURE (boot.vs: `session lazy macros <name>` — each defmacro
 # loaded before the forms after it, every other form emitted as a compile emits it), `load` → `emit` → `dump` under
@@ -2432,7 +2476,18 @@ compile_session() {
   local n argv=() w pre="" pl=""
   while IFS= read -r w; do argv+=("$w"); done < <(compose_argv compile "$src")
   pre="$(prelude_of "${argv[@]}")"
-  if [ -n "$pre" ] && [ -f "$pre" ]; then cp "$pre" "$ses/vs-session-pre.vs" || die "compile: cannot stage $pre" 1; pl=vs-session-pre.vs; fi
+  if [ -n "$pre" ] && [ -f "$pre" ]; then
+    # the prelude is staged through session_prelude_filter (bank 18, fix (b), above): the pieces the
+    # file's own requires name are dropped — the session's lazy loader installs them in the compile
+    # posture, and the prelude's exec load is the (defcore) trap's blast radius. rc 2 = filtered to
+    # nothing: no prelude load at all. rc 1 = the pieces did not validate: the prelude is staged whole.
+    session_prelude_filter "$pre" "$src" "$ses/vs-session-pre.vs"; local frc=$?
+    if [ "$frc" = 2 ]; then pl=""
+    else
+      [ "$frc" = 1 ] && { cp "$pre" "$ses/vs-session-pre.vs" || die "compile: cannot stage $pre" 1; }
+      pl=vs-session-pre.vs
+    fi
+  fi
   n=$(printf '%s' "$stem.vs" | wc -c)
   { [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
     printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
