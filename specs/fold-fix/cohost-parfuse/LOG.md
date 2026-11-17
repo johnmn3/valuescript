@@ -197,3 +197,30 @@ its `vs_core_fns.vs` still carries the `"alter-meta!"` row behind the twin's tri
 analyzer.vs: `f1-core-head?`, `f1-qname`, a new `f1-core-ns-name?` / `f1-core-ns?` beside them, `f6-direct-head`,
 `rd-text-def?` — F1's and the ROW site's identity checks, none a `__row-*` helper. Final list after the P3 census.
 Checked 8:15 PM ET: none of these names appears in 1brc PROGRESS.md / COOP.md or race-nk LOG.md.
+
+## 2026-11-16 ~8:30 PM ET — U1 written; the records refresh; CP1 frozen and launched
+- cohost's codemod spells a stock reference `cohost.core/<name>` (rewrite.cljc `restock`) and, on `:vs`, a host-taken
+  name `clojure.core/<name>` (f1e6ade's take-aliases, 25 names). So the qualified arm is the one cohost-loaded code
+  reaches; the bare-referred arm covers cohost's other emission shape (a namespace referring cohost.core, jank's
+  snapshot modules). An honest emission of vanilla needs cohost running on VS with `eval` (boot.cljc `eval-top` →
+  stock macroexpansion → `rewrite` → `host/eval-form`): the recorder, which waits on the macro work the operator says is
+  on `claude/tender-cori-vvq56x`.
+- **U1 (fe2e2a544, analyzer.vs only, 9 edits):** `f1-core-ns-name?` / `f1-core-ns?` / `f1-core-qnorm` (new, beside
+  `f1-core-head?`); `f1-core-head?` (qualified head through any core namespace; a bare refer is core's only when it names a
+  core namespace's nm — a library's refer of `reduce` is no longer read as core's); `f1-qname` (normalized);
+  `f1-step-body`; `f6-hinted-head?`; `f6-direct-head`; `f6-fwd-discharge!`'s thread head; `rd-text-def?`
+  (`cohost.core/slurp`). `mx-core-ns?` untouched (it also decides defmacro and the macro table).
+- **The lineage's records are not its pair's** (`records.py check`, core_vars at its repro-pair6 pin, U1 set aside):
+  `definitions 9663 · stale 121 · doubled 0` — the 121 race-nk measured at 4b90c246. This branch's records equal
+  1brc's byte for byte (`git diff HEAD origin/1brc -- records`: empty); both were last written at the seed 6ef1d7ca0.
+  Every 1brc pair since 13 was linked from records refreshed in a build clone; none were committed.
+- **CP1 frozen change list (rule 22): the records refresh + U1. Nothing else.** `cp1/cp1-build.sh` = race-nk's
+  refresh recipe (universe mint, serial, with the installed pair-16 builder; boot / program_runtime / vars re-encoded;
+  records check stale 0 · doubled 0) carrying U1 in the same mint, then linkstream, byform-link (KERNEL_KEYSTREAM=1),
+  byform-land (SPEED-GATE vs pair 16). Miniature MINI-OK (reader.vs mint 12.1 s, minter e818d4d4; kernel-encode 17 s).
+  Prices: universe mint 1,178 s (race-nk LOG, pair 13 builder); link row 1500 (prices.tsv; race-nk measured ~6 min);
+  land row 435. Chained to start when P3 ends; monitor on both logs.
+- **CP1's gate, named before it lands:** P1 on CP1 — `probe_q` fold helpers ≥ 1 with `SUM 500500`, `probe_c` unchanged;
+  no regression — vanilla_stream.vs through `vs mesh` on NK1 v500k / m5, hash = cfast, ROW armed; `amprobe` unchanged.
+  Expected scoreboard delta of CP1 itself on the four bars: 0 (U1 changes no clojure.core-spelled site). Its delta is
+  on the cohost path: sites spelled `cohost.core/…` arm (P1), measured once the recorder exists.
