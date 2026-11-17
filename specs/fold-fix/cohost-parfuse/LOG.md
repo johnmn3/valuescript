@@ -734,3 +734,12 @@ Localized on CP5c (builder 808b22d4, `vs run`, VS_COMPILE_CACHE=0, ~2 s each; pr
 - emit-only over the saved EDN (cohost_vanilla7.vs, 317,714 B) is LOSSY and discarded: a printed `(clojure.core/syntax-quote
   …)` re-reads through read-string as backquote and expands to seq/concat in the reading session — 234 lines differ from the
   one-session emit. Re-recorded instead: record-emit8.repl (record + emit in one session) → /w/cp6/cohost_vanilla8.vs.
+
+## 2026-11-17 5:16–5:2x PM ET — STOOD DOWN (operator: "Stand down until the new macro fixes land.")
+State at stand-down: cohost_vanilla8.vs (274,644 B; one-session record + emit on boot4.wasm, public-only refers; bodies =
+cohost_vanilla6.vs) under `cp6/mesh-run.sh` on CP5c — its warm compile's first 4 of 11 windows (s0 s275 s694 s1074)
+returned rc 0 (the private-refer failure is gone); the run was stopped mid-compile, no timing rows. Plain vanilla's cold
+baseline on CP5c stands (4:51 PM ET entry). Resume: re-run `cp6/mesh-run.sh /home/user/w/cp6/cohost_vanilla8.vs <nk1>`
+on the pair that carries the macro fixes (re-record + re-emit first if the boot program changes), then compare to the
+plain baseline re-measured on the same pair. Open on that path: pensive's #?@ splice fix (f23a4033d, kernel
+program_runtime splw) is in no landed pair yet.
