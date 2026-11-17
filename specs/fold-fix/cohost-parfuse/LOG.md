@@ -164,3 +164,10 @@ Sources: `probes/` beside this log (run.sh, p1_cohost_core.vs, probe_c.vs, probe
   `probe_q` (heads `cohost.core/reduce|map|range`, the stand-in's defs naming clojure.core's): no fold helper —
   NOT fused. The why channel (`VS_RUNG=why`) prints no `F1-OFF` line for it (SCOPE-OPEN rows do print): the refusal
   is silent today. The gate is exactly the identity predicate; nothing else differs between the two files.
+
+## 2026-11-17 — vs-cohost re-checked (operator: "check the vs-cohost branch again")
+origin/vs-cohost ffe13a7d7 → 7524121ba: 6 commits (11-16 9:05-9:25 PM), all TeaVM sister work under
+`multi-bodied/teavm/` (wasmtime_host.c, build.sh, base-compare.sh, late/Coverage.java, late/GenHosts.java). No change
+to `deps.edn` (cohost f1e6ade6, Eve 62711d4b), `scripts/`, `src/cohost/` or `src/vs/`: nothing new for this lane to
+pull; 6c6baf121's pull is current. cohost.cljc: no branch moved past f1e6ade (claude/pensive-einstein-3n121g tip);
+its `vs_core_fns.vs` still carries the `"alter-meta!"` row behind the twin's trip.
