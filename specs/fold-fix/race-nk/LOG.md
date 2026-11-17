@@ -914,3 +914,20 @@ Mint analyzer + core 4:50 (RECORDS-CHANGED vs.analyzer/rd-fc-walk, vs.core/flat-
 5:01, land 3:10, under the lanes' load. The core artifact's hash is unchanged because flat-map-* are core LIBRARY
 members, linked into each program from the builder's lib template (core-set.tsv lists the core module's own); the
 builder's hash carries them. Published r7/pair72, installed. Checks (r7/r72-after.sh) running.
+
+## 2026-11-17 1:23 AM ET — R7.2 VERIFIED: the flat path runs end to end · CORRECTION to my diagnostic's premise
+CORRECTION (direction: my key-identity diagnostic could not tell the two paths apart; its R7 verdict stands on other
+evidence): r7/idchk.vs — VS's identical? compares STRINGS by content (two mmap/bytes strings at addresses 32004480 and
+32004544: identical? true) and vectors by object (two equal vectors: false). So "identical-keys true" said nothing. R7's
+"never flat" rests on its traced compile (rd-site-form-chunk's message, no VSF line) and its phases — both stand.
+R7.2 (builder 654a25a1, installed), provenance: valuescript 1brc-race-nice-keller at this entry, `bin/vs` via the C host:
+- traced compile of r7/vsfdiag.vs (the leg's filter widened for one run, reverted): "VSF: stats is a flat def …",
+  "site: stats takes the streamed row fold over lines (20 helper forms)", "VSF: stats read by cursor sites, no force" ×2.
+- r7/vsfdiag2.vs (the chunk plan's helpers are top-level defns, so a later form can call them): (__row-try fr {} 12) and
+  (__row-cget fr {}) both answer flat-map? true; an empty window's __row-flat answers nil (n <= 8).
+- r7/vsfdiag.vs on ROWS (a HAMT hands back its stored row, the cursor a fresh one): identical-rows false, rows equal;
+  its force-first twin (r7/vsfdiag-forced.vs: (vec (keys stats)) first): identical-rows true — the diagnostic discriminates.
+- flatsem + flatsem-forced on 5 / 50 / 3,000 stations: 6 of 6 byte-equal to the R6 baselines — now with flat maps under
+  the cursor reads and the HAMT the force builds under the later ones, B's (= cursor-order keys) true included.
+- vanilla v500k 4w hash 9259dd6c5f124c92 = cfast's. Phases under load1 4.27 (three lanes running): store hits fold 5–7,
+  format 7–8 ms — not a measurement; the repeat / cold tables run on a quiet box (r7/r7-bars.sh) after wave 1.
