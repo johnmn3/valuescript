@@ -1,13 +1,10 @@
 == fn
 vs-pos 1 relative
 355 2 2 3 2 31
-449 2 -1 68 -1 87
+449 0 0 0 0 0
 450 2 3 3 3 34 vs.reader/vs-read-unicode-escape
-547 2 -2 12 -2 39
-726 2 3 3 3 34 vs.reader/vs-read-unicode-escape
-728 2 -1 8 -1 92
-817 2 -14 13 -14 20
-833 2 -3 8 -3 41
-846 2 -14 13 -14 20
-888 2 3 3 3 34 vs.reader/vs-read-unicode-escape
+728 2 -1 18 -1 91
+817 2 3 3 3 34 vs.reader/vs-read-unicode-escape
+819 2 -3 11 -3 36
+832 2 3 3 3 34 vs.reader/vs-read-unicode-escape
 895 0 0 0 0 0
