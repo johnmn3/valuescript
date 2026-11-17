@@ -593,3 +593,10 @@ compile with no trap. So the reading works and the image's link walk dies in the
   Probe F (every CP5 source change from origin/1brc at once — the tree's sources then equal R8's — records assembled from
   probes E, C, A) is running: CORE-TRAPS there means the trap lives in the method (the records of files no source change
   touched, or the link's inputs), not in any source this integration changed.
+- 2:54 PM ET — **probe F → CORE-TRAPS**: with EVERY source this integration changed back at origin/1brc's text (the tree's
+  sources equal R8's, R8's kernel and runtime), the linked builder still traps (0x64656b63). So the trap is not in any
+  source change of the integration — it is in the method. The one method difference found: byform-link's tools (the
+  template's cutters, toolchain/tool-pair) are compiled by the INSTALLED builder, and every CP5 link and probe installed
+  R8's builder; R8's own link ran with the race lane's minter installed, CP4's with CP3's. Probe G: probe F's records
+  linked with pair 16's builder installed — running (a detached launch of it at 2:55 was killed at once and the clone
+  restored; relaunched tracked).
