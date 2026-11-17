@@ -4245,6 +4245,23 @@
   (let [n (form-count locals)]
     (loop [i 0] (if (< i n) (if (= (form-nth locals i) nm) true (recur (+ i 1))) false))))
 (defn f1-join [a b] (vs.macros/purity-join a b))
+;; THE CORE NAMESPACES of the fold's identity: the namespaces whose vars ARE clojure.core's — clojure.core; cljs.core
+;; (ClojureScript's spelling); cohost.core, where cohost boots Clojure's own core.clj (cohost.cljc src/cohost/boot.cljc:20
+;; `core-ns`; :579-588 `stock-ns`: "clojure.core is cohost.core") and the namespace its codemod spells every stock
+;; reference into (rewrite.cljc `restock`). F1's walk and the ROW site only: mx-core-ns? also decides defmacro and the
+;; macro table, where cohost.core's names stay cohost's. MEASURED before (2026-11-16, specs/fold-fix/cohost-parfuse
+;; probes P1, pair e818d4d4): (cohost.core/reduce + 0 (cohost.core/map inc (cohost.core/range n))) compiled as written,
+;; no fold, where the same site spelled clojure.core/ fused (probe-c/sw__line-fold1).
+(defn f1-core-ns-name? [t] (or (= t "clojure.core") (= t "cljs.core") (= t "cohost.core")))
+(defn f1-core-ns? [sn ns]
+  (let [r (vs.analyzer-scope/nsc-resolve-alias ns sn)]
+    (f1-core-ns-name? (if (nil? r) sn r))))
+;; a qualified name "<ns>/<name>" with a core namespace's prefix, as clojure.core's: "cohost.core/get" -> "clojure.core/get"
+(defn f1-core-qnorm [q]
+  (cond
+    (string-starts-with? q "cohost.core/") (str "clojure.core/" (substring-from q 12))
+    (string-starts-with? q "cljs.core/") (str "clojure.core/" (substring-from q 10))
+    :else q))
 ;; is the symbol h clojure.core's nm (THE SYMBOL CHECK above)
 (defn f1-core-head? [h nm locals ns]
   (if (reader-symbol? h)
@@ -4252,9 +4269,14 @@
       (if (nil? (reader-symbol-ns h))
         (and (not (f1-local? locals nm))
              (not (vs.analyzer-scope/nsc-defs-has? ns nm))
-             (vs.analyzer-scope/nsc-core-referred? ns nm)
+             ;; a refer names the var: core's only when it names a core namespace's nm (a bare name a library refers
+             ;; is that library's, not core's; cohost refers cohost.core into a namespace it loads)
+             (let [r (vs.analyzer-scope/nsc-resolve-refer ns nm)]
+               (if (nil? r)
+                 (vs.analyzer-scope/nsc-core-referred? ns nm)
+                 (= (f1-core-qnorm r) (str "clojure.core/" nm))))
              (nil? (mx-macro-for-head h ns)))
-        (mx-core-ns? (reader-symbol-ns h) ns))
+        (f1-core-ns? (reader-symbol-ns h) ns))
       false)
     false))
 ;; the qualified name the symbol s names at the root of ns: this namespace's def, a refer's target, an alias's, or
@@ -4268,12 +4290,12 @@
         (let [r (vs.analyzer-scope/nsc-resolve-refer ns nm)]
           (if (nil? r)
             (if (vs.analyzer-scope/nsc-core-referred? ns nm) (str "clojure.core/" nm) nil)
-            r)))
+            (f1-core-qnorm r))))
       (if (= sn "js")
         nil
         (let [a (vs.analyzer-scope/nsc-resolve-alias ns sn)
               t (if (nil? a) sn a)]
-          (str (if (= t "cljs.core") "clojure.core" t) "/" nm))))))
+          (str (if (f1-core-ns-name? t) "clojure.core" t) "/" nm))))))
 ;; clojure.core fns that call their fn arguments: an argument of one is pure only when it is a pure fn by itself
 (defn f1-hof? [nm]
   (or (= nm "map") (= nm "mapv") (= nm "filter") (= nm "filterv") (= nm "remove") (= nm "keep") (= nm "keep-indexed")
@@ -4964,7 +4986,7 @@
     (let [q (reader-symbol-ns g)
           nm (reader-symbol-name g)
           own (vs.analyzer-scope/nsc-name ns)]
-      (if (or (= q "clojure.core") (= q "vs.core"))
+      (if (or (f1-core-ns-name? q) (= q "vs.core"))
         false
         (let [cur (deref agg-defs)]
           (if (nil? cur)
@@ -5939,7 +5961,7 @@
 (defn f6-hinted-head? [h]
   (and (reader-symbol? h)
        (= (reader-symbol-name h) "reduce")
-       (let [n (reader-symbol-ns h)] (or (nil? n) (= n "clojure.core")))))
+       (let [n (reader-symbol-ns h)] (or (nil? n) (f1-core-ns-name? n)))))
 
 (defn f6-find-hinted-reduce [form]
   (cond
@@ -6070,7 +6092,7 @@
       (if (reader-symbol? h)
         (make-vector (accumulator-2 (reader-symbol-name h)
                                     (let [n (reader-symbol-ns h)]
-                                      (or (nil? n) (= n "clojure.core")))))
+                                      (or (nil? n) (f1-core-ns-name? n)))))
         (make-vector (accumulator-2 nil false))))
     (make-vector (accumulator-2 nil false))))
 
@@ -7388,13 +7410,15 @@
     (let [init (form-nth form 2)]
       (if (if (form-list? init) (= (form-count init) 2) false)
         (let [sh (form-nth init 0)]
-          (if (if (reader-symbol? sh) (if (nil? (reader-symbol-ns sh)) (= (reader-symbol-name sh) "slurp") false) false)
+          (if (if (reader-symbol? sh) (= (reader-symbol-name sh) "slurp") false)
             (if (java-lowering? ns)
-              (if (nil? (scope-local scope "slurp"))
-                (if (nil? (vs.analyzer-scope/nsc-resolve ns "slurp"))
-                  (not (vs.analyzer-scope/nsc-defs-has? ns "slurp"))
+              (if (nil? (reader-symbol-ns sh))
+                (if (nil? (scope-local scope "slurp"))
+                  (if (nil? (vs.analyzer-scope/nsc-resolve ns "slurp"))
+                    (not (vs.analyzer-scope/nsc-defs-has? ns "slurp"))
+                    false)
                   false)
-                false)
+                (f1-core-ns? (reader-symbol-ns sh) ns))   ;; cohost.core/slurp — the core's (THE CORE NAMESPACES)
               false)
             false))
         false))
@@ -8278,7 +8302,7 @@
                              (= (f6-fwd-count tq "read") 1)
                              (= (f6-fwd-count-sym init (reader-symbol-name t)) 1)
                              (f6-fwd-head-name? tinit "slurp")
-                             (if (nil? th) false (if (reader-symbol? th) (or (nil? (reader-symbol-ns th)) (= (reader-symbol-ns th) "clojure.core")) false)))
+                             (if (nil? th) false (if (reader-symbol? th) (or (nil? (reader-symbol-ns th)) (f1-core-ns-name? (reader-symbol-ns th))) false)))
                       (do (reset! f6-fwd-verdicts
                                   (make-list (reader-accum-push (f1-acc-from (deref f6-fwd-verdicts) 0 (form-count (deref f6-fwd-verdicts))) tq)))
                           (reset! f6-fwd-chains
