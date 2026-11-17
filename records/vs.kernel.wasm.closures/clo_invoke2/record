@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.closures/clo_invoke2
 source src/vs/kernel/wasm/closures.vs
-span sha256:28d1bf2c047f16fc98ea2caedb7b1ab8cb4323a84474e3949e684ec2bb7c7bdf 363
-module kbody k1.body sha256:ba7c6b1d0f9f8a0681dbefed484dc0134507f64d0c2208a7ce190b9c0d70f96d 62 mode=k1
+span sha256:45ed4f61c7b75691ec00a23c30f43388175ab4623e85fae3e125639f485f88af 554
+module kbody k1.body sha256:0fab889b0ddc1decaf07ec2adc0eb6b923fecae3fa31ff1cfaa40f44649fb185 102 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "clo-invoke2"
 layout kernel
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

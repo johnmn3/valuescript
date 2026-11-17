@@ -22511,8 +22511,12 @@
      (wasm/defn f944 {:export "prog:vs.core/rt-calln"} [f o] (calln f o))
      ;; a CORE fn value: a capture-free closure whose cid is the fn's name leaf (a program fn value's and a lifted closure's
      ;; cid is its dispatcher row, below 65536) — its invoke.d1 entry is the fn's one-param arity, never a packed call
+     ;; … or THE LOADED READER'S fn value by name ($ld_value: one capture, the cid itself): a core fn value too
      (wasm/defn- clo_core [f]
-       (wasm/when (wasm/i32-load f :offset 16) (wasm/return 0))
+       (wasm/when (wasm/i32-load f :offset 16)
+         (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load f :offset 16) 1)
+                      (wasm/not= (wasm/i32-load f :offset 24) (wasm/i32-load f :offset 20)))
+           (wasm/return 0)))
        (kernel/string_is_string (wasm/i32-load f :offset 20)))
      (wasm/defn- afnp [x]
        (wasm/when (wasm/<=u x 65535) (wasm/return 0))
@@ -24447,6 +24451,11 @@
              (wasm/set! k (wasm/i32-load8-u r :offset 6))
              (wasm/when (wasm/bit-and (wasm/= k 3)
                           (wasm/bit-and (wasm/= (wasm/i32-load8-u r :offset 14) n) (wasm/zero? (wasm/i32-load8-u r :offset 15))))
+               ;; (0L) THE LOADED TWIN of an override row (the macro lane, 2026-11-17): the override row keyed `S/L` at n —
+               ;; what S means to a LOADED record, which only this route asks (THE LINK's $st_resolve reads `S` and `S/<n>`,
+               ;; never `S/L`, so an image's own sites and a linked program keep S). `prog:lookup-value/L` is the one twin.
+               (wasm/set! x (ffi_find3 t kp kl 76 n))
+               (wasm/when (wasm/>= x 0) (wasm/return x))
                (wasm/return (wasm/i32-load r :offset 8)))
              (wasm/when (wasm/bit-and (wasm/bit-and (wasm/= k 1) (wasm/< m 0))
                           (wasm/bit-and (wasm/>u kl 3) (wasm/= (wasm/bit-and (wasm/i32-load kp) 16777215) 3044214)))   ;; "vs."
@@ -25311,9 +25320,14 @@
      ;; ($pstr_all)
      (wasm/defn f1134 {:export "prog:vs.core/rt-vfn?"} [f] (box_bool (vfnp f)))
      (wasm/defn f1135 {:export "prog:vs.core/rt-vfn-call"} [f o] (vfn_acc f o))
+     ;; (THE LOADED READER'S fn value by name carries its name the same way, with the one capture that is its cid: $ld_value)
      (wasm/defn f1136 {:export "prog:vs.core/rt-clo-name"} [f]
        (wasm/when (wasm/zero? (closures/clo-is f)) (wasm/return 0))
-       (wasm/when (wasm/i32-load f :offset 16) (wasm/return 0))
+       (wasm/when (wasm/i32-load f :offset 16)
+         (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load f :offset 16) 1)
+                      (wasm/not= (wasm/i32-load f :offset 24) (wasm/i32-load f :offset 20)))
+           (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string (wasm/i32-load f :offset 20))) (wasm/return 0)))
        (wasm/i32-load f :offset 20))
      ;; (vs.core/rt-known-swap-fn? f) — D10-50 (1): is f a swap fn the protocol knows (core.vs prog-h-state-known?: the pure
      ;; path-copy fns assoc dissoc conj disj pop assoc-in inc dec + - * max min, by their own name or their vs.core/num-*
@@ -86906,6 +86920,40 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l2)))
          r))
+     ;; ── THE LOADED READER'S VALUE READ (the macro lane, 2026-11-17) ──────────────────────────────────────────────────────
+     ;; `lookup-value` [name] as a LOADED record asks it: the override row `lookup-value/L`, which only the member's by-name
+     ;; route resolves ($fn_fi (0L)) — an image's own value reads and a linked program's bind `prog:lookup-value`. A loaded
+     ;; record is program code over the pair ($fn_fi's rule), so a name read as a value means what THE LINK's order for a
+     ;; program gives it, as its call already does ($redef_var; boot.vs $lk_dredef):
+     ;;   a QUALIFIED name's registry value first (a session def, a redefined form: vr-find-str, as $redef_var reads it);
+     ;;   then a name the image binds to a function at some arity ($img_fnp: fn-fi, 0 … 8) is THE FN VALUE BY NAME of a
+     ;;   loaded reader — clo1(name, name), one capture that IS the cid — which closures.vs clo-invoke<k> hands to THE
+     ;;   CHAIN'S SERVICE ARM (boot.vs $lk_clofill) and so to `DIRECT/redef-<k>(a…, name)`: the name called as the record
+     ;;   itself would call it. `rt-clo-name` and $clo_core read it as the core fn value it is, so `apply`'s by-name spread
+     ;;   and $calln's arity rule answer as they do in a linked program;
+     ;;   anything else is `prog:lookup-value`'s answer.
+     ;; A BARE name's registry row is not asked first: it is var_or_fnval's tail cache, the image's own meaning ($redef_var's
+     ;; note). MEASURED before (dev image a0888723, a defmacro's body in THE SESSION): the bare read answered clo0(name),
+     ;; applied through the pair's own value arm — `(let [f conj] (f (list 1) 2))` trapped in `accconj`; syntax-quote's
+     ;; splice, `(seq (apply concat (list …)))`, spun in the builder's concat. The cid is the export's own param, forwarded
+     ;; (the mint rule, as `prog:make-fn-value/1`'s name is to $fnval's clo0). Each read mints its block: two reads of one
+     ;; name are not `identical?` here ($fnval's per-thread table serves capture-free blocks only).
+     (wasm/defn ld_value {:export "prog:lookup-value/L"} [name]
+       (wasm/let [v 0 i 1 l 0 b 0]
+         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return (f1024 name)))
+         (wasm/set! b (kernel/string_bytes_off name))
+         (wasm/set! l (kernel/string_length name))
+         (wasm/block qd
+           (wasm/loop ql
+             (wasm/br-if qd (wasm/>=u i l))
+             (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ b i)) 47)   ;; a `/` past the first byte: qualified ($fn_fi's test)
+               (wasm/set! v (vars/vr-find-str name))
+               (wasm/br qd))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br ql)))
+         (wasm/when v (wasm/return v))
+         (wasm/when (img_fnp name) (wasm/return (closures/clo1 name name)))
+         (f1024 name)))
      ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
      )
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)

@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+# ndefn.py — ndefn.sh's steps: texts (each named defn's new text, and HEAD's when HEAD has it) · bodies (the controls,
+# then the port's K lines) · diff (the scratch root against the tree) · install (copy the changed record directories).
+import filecmp, importlib.util, os, re, shutil, subprocess, sys
+
+def records(VS):
+    spec = importlib.util.spec_from_file_location('records', VS + '/toolchain/records.py')
+    R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R); return R
+
+def texts(VS, K, port, *want):
+    ctl = []; edit = []; it = iter(want)
+    for w in it:
+        if w == '--control': ctl.append(next(it))
+        else: edit.append(w)
+    new = open(VS + '/' + port, 'rb').read()
+    old = subprocess.run(['git', '-C', VS, 'show', 'HEAD:' + port], capture_output=True, check=True).stdout
+    sp = [tuple(map(int, l.split())) for l in open(K + '/defns')]
+    names = [re.match(rb'\(wasm/defn-?\s+([^\s\[{]+)', new[a:b].lstrip()).group(1).decode() for a, b in sp]
+    open(K + '/names', 'w').write('\n'.join(names) + '\n')
+    first = lambda k: new[sp[k][0]:new.index(b'\n', sp[k][0])]   # a defn's opening line
+    jobs = []
+    for dn in edit + ctl:
+        i = names.index(dn); a, b = sp[i]; t = new[a:b]; mode = 'control' if dn in ctl else 'edit'
+        open('%s/t-%d-new.vs' % (K, i), 'wb').write(b'[' + t + b'\n]')
+        if mode == 'edit':
+            if first(i) not in old: mode = 'new'
+            else:
+                # HEAD's text of the defn: its opening line through the start of the next defn HEAD also has (the text
+                # between two defns is comments, which the reader drops); the port's last: through the module's close
+                oa = old.index(first(i)); j = i + 1
+                while j < len(sp) and first(j) not in old: j += 1
+                ob = old.index(first(j), oa) if j < len(sp) else old.index(b'\n     )\n', oa)
+                open('%s/t-%d-old.vs' % (K, i), 'wb').write(b'[' + old[oa:ob] + b'\n]')
+        jobs.append('%d %s %s' % (i, dn, mode))
+        print('defn', dn, 'index', i, 'of', len(sp), mode, '· new text', len(t), 'B')
+    open(K + '/jobs', 'w').write('\n'.join(jobs) + '\n')
+
+def kline(p):
+    l = [x for x in open(p) if x.startswith('K ')]
+    assert l, 'encode wrote no K line: ' + p
+    return l[0].rstrip('\n').split(' ', 3)[3]
+
+def bodies(VS, K, ns):
+    R = records(VS); names = open(K + '/names').read().split(); newb = {}
+    for j in open(K + '/jobs').read().split('\n'):
+        if not j: continue
+        i, dn, mode = j.split(); i = int(i)
+        tp = os.path.join(VS, 'records', R.esc(ns), R.esc(dn), 'k1.body')
+        nb = kline('%s/enc-%d.out' % (K, i))
+        if mode == 'new':
+            assert not os.path.exists(tp), dn + ' has a tree record but HEAD has no such defn'
+            print('NEW %s: body %d B' % (dn, len(nb) // 2)); newb[dn] = nb; continue
+        tree = open(tp, 'rb').read().hex()
+        if mode == 'control':
+            print('CONTROL (unedited) %s: its text under the new context == tree k1.body: %s (%d B)' % (dn, nb == tree, len(tree) // 2))
+            assert nb == tree, 'CONTROL FAILED for ' + dn; continue
+        ob = kline('%s/enc-%d-old.out' % (K, i))
+        print('CONTROL %s: HEAD text under the new context == tree k1.body: %s (%d B) · new body %d B' % (dn, ob == tree, len(tree) // 2, len(nb) // 2))
+        assert ob == tree, 'CONTROL FAILED for ' + dn
+        newb[dn] = nb
+    out = []
+    for k, nm in enumerate(names):
+        out.append('K %d %s %s' % (k, nm, newb[nm] if nm in newb else open(os.path.join(VS, 'records', R.esc(ns), R.esc(nm), 'k1.body'), 'rb').read().hex()))
+    open(K + '/bodies', 'w').write('\n'.join(out) + '\n')
+
+def diff(VS, K, ns):
+    R = records(VS); a = os.path.join(VS, 'records', R.esc(ns)); b = os.path.join(K, 'root', R.esc(ns)); ch = []
+    for d in sorted(set(os.listdir(a)) | set(os.listdir(b))):
+        if not (os.path.isdir(os.path.join(a, d)) and os.path.isdir(os.path.join(b, d))):
+            print('ONLY-ONE-SIDE', d, '(tree)' if os.path.isdir(os.path.join(a, d)) else '(new)'); ch.append(d); continue
+        for f in sorted(set(os.listdir(os.path.join(a, d))) | set(os.listdir(os.path.join(b, d)))):
+            pa, pb = os.path.join(a, d, f), os.path.join(b, d, f)
+            if not (os.path.exists(pa) and os.path.exists(pb)): print('ONLY-ONE-SIDE', d, f); ch.append(d); continue
+            if f == 'record':
+                la = [l for l in open(pa, encoding='utf-8') if not l.startswith('minter')]
+                lb = [l for l in open(pb, encoding='utf-8') if not l.startswith('minter')]
+                if la != lb: print('DIFF', d, f); ch.append(d)
+            elif not filecmp.cmp(pa, pb, shallow=False): print('DIFF', d, f); ch.append(d)
+    open(K + '/changed', 'w').write('\n'.join(sorted(set(ch))) + '\n')
+
+def install(VS, K, ns):
+    R = records(VS); a = os.path.join(VS, 'records', R.esc(ns)); b = os.path.join(K, 'root', R.esc(ns))
+    for d in open(K + '/changed').read().split('\n'):
+        if not d: continue
+        assert os.path.isdir(os.path.join(b, d)), d + ': only the tree has it (a removed defn is not this tool\'s case)'
+        if os.path.isdir(os.path.join(a, d)): shutil.rmtree(os.path.join(a, d))
+        shutil.copytree(os.path.join(b, d), os.path.join(a, d)); print('installed', d)
+
+{'texts': texts, 'bodies': bodies, 'diff': diff, 'install': install}[sys.argv[1]](*sys.argv[2:])

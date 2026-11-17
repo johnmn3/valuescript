@@ -3729,7 +3729,7 @@
                      (wasm/+ (wasm/i32-load L :offset 352) (wasm/i32-load L :offset 308)) 0))
                  (wasm/set! b
                    (lk_alloc L
-                     (wasm/+ (wasm/+ (wasm/+ bl 8)
+                     (wasm/+ (wasm/+ (wasm/+ bl 40)   ;; 8, and the service arm's 32 (20 B at k = 3)
                                (wasm/*
                                  (wasm/+ (wasm/+ nc (wasm/i32-load L :offset 352)) (wasm/i32-load L :offset 308)) 192))
                        pkb)))
@@ -3841,6 +3841,36 @@
                  (wasm/i32-store L 0 :offset 428)   ;; back to i32.eq (trampolines)
                  ;; then the template's own arms, then its tail
                  (wasm/set! ts d)   ;; the tail starts
+                 ;; THE CHAIN'S SERVICE ARM (the macro lane, 2026-11-17), a `:redef` link's, at the tail's head — before the row
+                 ;; prologue, which would apply cid 0 as row 0, the chain itself: `local.get 0 · i32.eqz · if · local.get 2 …
+                 ;; k+1 · local.get 1 · call DIRECT/redef-<k> · return · end`. closures.vs clo-invoke<k> comes here with cid
+                 ;; 0 and the NAME in the block parameter for THE LOADED READER'S FN VALUE BY NAME (program-runtime
+                 ;; `prog:lookup-value/L`: a core name a loaded record read as a value), and the member answers it as the
+                 ;; record's own call of that name does — the Var route, then THE LINK's order for a program's call (fn-fi),
+                 ;; then the pair dispatcher. Cid 0 passes every arm above (no leaf is below 65536: leafeq answers 0, the
+                 ;; bucketed body's STRING_LEAF guard leaves for the tail). MEASURED before (dev image a0888723): the value's
+                 ;; name met the pair's own value arm — `conj` the ground row `accconj` (trap), `concat` the builder's (spin).
+                 (wasm/when (lk_redef L)
+                   (wasm/set! mfi (lk_dredef L -1 k))
+                   (wasm/when (wasm/>= mfi 0)
+                     (wasm/i32-store d 71630880)   ;; local.get 0 · i32.eqz · if (no result): 20 00 45 04 40
+                     (wasm/i32-store8 d 64 :offset 4)
+                     (wasm/set! d (wasm/+ d 5))
+                     (wasm/set! i 0)
+                     (wasm/block sad
+                       (wasm/loop sal
+                         (wasm/br-if sad (wasm/>=u i k))
+                         (wasm/i32-store8 d 32)   ;; local.get 2 + i: an arg
+                         (wasm/i32-store8 d (wasm/+ i 2) :offset 1)
+                         (wasm/set! d (wasm/+ d 2))
+                         (wasm/set! i (wasm/+ i 1))
+                         (wasm/br sal)))
+                     (wasm/i32-store16 d 288)   ;; local.get 1: the name
+                     (wasm/i32-store8 d 16 :offset 2)   ;; call the member
+                     (wasm/set! d (put_u (wasm/+ d 3) mfi))
+                     (wasm/i32-store16 d 2831)   ;; return · end: 0f 0b
+                     (wasm/set! d (wasm/+ d 2))
+                     (wasm/set! narms (wasm/+ narms 1))))
                  ;; §5.6b: the row prologue opens the tail — a row (< 65536) passes every program arm (no leaf
                  ;; is below 65536, leafeq answers 0 there) and, bucketed, fails the STRING_LEAF guard straight to here
                  (wasm/set! d

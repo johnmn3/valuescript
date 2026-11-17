@@ -1319,6 +1319,16 @@ static void *session_main(void *arg) {
       for (size_t i = 0; i < fr.size && i < 64; i++)
         fprintf(stderr, "vs-embed: T %zu %u %zu\n", i, wasm_frame_func_index(fr.data[i]), wasm_frame_module_offset(fr.data[i]));
       wasm_frame_vec_delete(&fr);
+      /* … and the memory's state at the trap: `M <pages> <region counter>` — the size in 64 KiB pages and the
+         allocator's region counter (alloc.vs REGION_CTR_OFF, the word at 0: regions claimed, 1 MB each, refused past
+         LAST_SOUND_REGION_SLOT 2046). A counter far past pages / 16 names a claim that reserved without growing. */
+      if (shm) {
+        const uint8_t *mem = wasmtime_sharedmemory_data(shm);
+        size_t msz = wasmtime_sharedmemory_data_size(shm);
+        uint32_t rc = 0;
+        if (mem && msz >= 4) memcpy(&rc, mem, 4);
+        fprintf(stderr, "vs-embed: M %zu %u\n", msz >> 16, rc);
+      }
     }
     code = 134;
   }
