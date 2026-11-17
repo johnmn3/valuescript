@@ -1,0 +1,90 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=43241 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Downloading: org/clojure/clojure/1.12.0/clojure-1.12.0.pom from central
+Downloading: org/clojure/clojure/1.12.0/clojure-1.12.0.jar from central
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=43241 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Reflection warning, eve/flat/chunk.cljc:338:71 - reference to field raw can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:339:71 - reference to field pos can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:340:83 - call to method seek can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:341:75 - call to method u8 can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:342:79 - call to method u16 can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:343:79 - call to method u32 can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:344:79 - call to method i64 can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:345:79 - call to method f64 can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:346:91 - call to method varint can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:347:128 - call to method putBytes can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:348:79 - call to method off can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:349:111 - call to method patchU32 can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:679:36 - call to method get can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:1016:46 - call to static method alength on clojure.lang.RT can't be resolved (argument types: unknown).
+Reflection warning, eve/flat/chunk.cljc:1017:43 - call to static method alength on clojure.lang.RT can't be resolved (argument types: java.lang.Object).
+Reflection warning, eve/flat/chunk.cljc:1017:43 - call to static method alength on clojure.lang.RT can't be resolved (argument types: unknown).
+Reflection warning, eve/flat/chunk.cljc:1307:27 - call to static method aset on clojure.lang.RT can't be resolved (argument types: java.lang.Object, int, byte).
+Reflection warning, eve/flat/chunk.cljc:1307:27 - call to static method aset on clojure.lang.RT can't be resolved (argument types: java.lang.Object, int, byte).
+chunk.cljc:1374 recur arg for primitive local: from is not matching primitive, had: Object, needed: long
+Auto-boxing loop arg: from
+chunk.cljc:1372 recur arg for primitive local: lo is not matching primitive, had: Object, needed: long
+Auto-boxing loop arg: lo
+Reflection warning, eve/flat/chunk.cljc:1887:11 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:1900:46 - reference to field shapes can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:1919:55 - reference to field wide_QMARK_ can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:1921:49 - reference to field wide_QMARK_ can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:1929:26 - reference to field root can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:1929:47 - reference to field rdigest can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:1931:9 - reference to field rdigest can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:1972:11 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:1974:55 - reference to field wide_QMARK_ can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:1975:59 - reference to field wide_QMARK_ can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2447:15 - reference to field b on java.lang.Object can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2448:15 - reference to field b on java.lang.Object can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2449:15 - reference to field b on java.lang.Object can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2450:15 - reference to field b on java.lang.Object can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2480:15 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2480:15 - reference to field count can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2480:15 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2480:15 - reference to field hasheq can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2480:15 - call to method containsKey can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:2480:15 - call to static method aset on clojure.lang.RT can't be resolved (argument types: [Ljava.lang.Object;, int, long).
+Reflection warning, eve/flat/chunk.cljc:2489:15 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2489:15 - reference to field count can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2489:15 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2489:15 - reference to field hasheq can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2489:15 - call to method containsKey can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:2489:15 - call to static method aset on clojure.lang.RT can't be resolved (argument types: [Ljava.lang.Object;, int, long).
+Reflection warning, eve/flat/chunk.cljc:2499:15 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2499:15 - reference to field count can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2499:15 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2499:15 - reference to field hasheq can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2499:15 - call to method containsKey can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:2499:15 - call to static method aset on clojure.lang.RT can't be resolved (argument types: [Ljava.lang.Object;, int, long).
+Reflection warning, eve/flat/chunk.cljc:2509:15 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2509:15 - reference to field count can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2509:15 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2509:15 - reference to field hasheq can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2509:15 - call to method containsKey can't be resolved (target class is unknown).
+Reflection warning, eve/flat/chunk.cljc:2509:15 - call to static method aset on clojure.lang.RT can't be resolved (argument types: [Ljava.lang.Object;, int, long).
+Reflection warning, eve/flat/chunk.cljc:2549:24 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2561:27 - reference to field count can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2548:24 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2533:20 - reference to field hasheq can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:2537:55 - call to static method aset on clojure.lang.RT can't be resolved (argument types: [Ljava.lang.Object;, int, long).
+Reflection warning, eve/flat/chunk.cljc:4964:47 - reference to field shapes can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:4970:56 - reference to field b can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:4970:93 - reference to field wide_QMARK_ can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:4993:21 - reference to field root can't be resolved.
+Reflection warning, eve/flat/chunk.cljc:5000:21 - reference to field root can't be resolved.
+WARNING: bytes already refers to: #'clojure.core/bytes in namespace: eve.flat.chunk, being replaced by: #'eve.flat.chunk/bytes
+Reflection warning, eve/flat/chunk.cljc:5099:23 - call to static method aget on clojure.lang.RT can't be resolved (argument types: unknown, int).
+Reflection warning, eve/flat/chunk.cljc:5099:44 - call to static method aget on clojure.lang.RT can't be resolved (argument types: unknown, int).
+Reflection warning, eve/flat/chunk.cljc:5100:23 - call to static method aget on clojure.lang.RT can't be resolved (argument types: unknown, int).
+Reflection warning, eve/flat/chunk.cljc:5100:44 - call to static method aget on clojure.lang.RT can't be resolved (argument types: unknown, int).
+Reflection warning, eve/flat/chunk.cljc:5105:14 - reference to field decodes can't be resolved.
+X persistent-map-x407 first-us 272 best-us 131
+X fc-pack first-us 322850 best-us 67626
+X count 407 get [-5 5000 55 12] [-5 5000 55 12]
+X seq-walk-flat first-us 1243 best-us 173
+X seq-walk-persistent first-us 72 best-us 40
+X get-x407-flat first-us 12876 best-us 9763
+X get-x407-persistent first-us 266 best-us 202
+X format-flat first-us 1463 best-us 764
+X format-persistent first-us 874 best-us 385
+X equal? true

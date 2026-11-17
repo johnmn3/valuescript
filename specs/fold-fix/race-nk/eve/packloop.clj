@@ -1,0 +1,6 @@
+(ns packloop (:require [eve.flat.chunk :as fc]))
+(def ks (vec (for [i (range 407)] (str "Station-" i))))
+(def m (persistent! (reduce (fn [t i] (assoc! t (nth ks i) [(- i) (* 1000 i) (+ i 50) (+ i 7)])) (transient {}) (range 407))))
+(def f (fc/pack m))
+(let [t (System/nanoTime)] (dotimes [_ 150] (fc/pack m)) (println "pack-loop-ms" (quot (- (System/nanoTime) t) 1000000)))
+(let [t (System/nanoTime)] (dotimes [_ 300] (loop [i 0 a 0] (if (< i 407) (recur (inc i) (+ a (nth (get f (nth ks i)) 3))) a))) (println "get-loop-ms" (quot (- (System/nanoTime) t) 1000000)))

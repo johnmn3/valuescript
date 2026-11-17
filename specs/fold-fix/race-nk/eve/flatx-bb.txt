@@ -1,0 +1,10 @@
+X persistent-map-x407 first-us 5497 best-us 5250
+X fc-pack first-us 972498 best-us 836376
+X count 407 get [-5 5000 55 12] [-5 5000 55 12]
+X seq-walk-flat first-us 1273 best-us 1209
+X seq-walk-persistent first-us 79 best-us 73
+X get-x407-flat first-us 132992 best-us 127870
+X get-x407-persistent first-us 294 best-us 261
+X format-flat first-us 25610 best-us 24318
+X format-persistent first-us 587 best-us 545
+X equal? true
