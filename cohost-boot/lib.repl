@@ -1,0 +1,9 @@
+(defn boot-root [root]
+  (let [r (cohost.boot/boot! {:root root})]
+    (println "BOOT:" root (pr-str (select-keys r [:ok :replaced :host :native :skipped :error])))
+    (doseq [e (:entries r)] (when (= :error (:status e)) (println "BOOT: error" (:name e) (subs (str (:error e)) 0 (min 160 (count (str (:error e))))))))
+    (println "BOOT: rewrite-misses" (pr-str (:rewrite-misses r)))
+    nil))
+(defn stock [form] (cohost.adapter/with-ns 'cohost.core (fn [] (eval form))))
+(defn check [label form] (println "CHECK:" label "=>" (try (pr-str (stock form)) (catch :default e (str "ERR " (ex-message e))))))
+(println "REPL: lib ready")
