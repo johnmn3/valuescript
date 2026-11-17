@@ -705,7 +705,7 @@ ns_requires() {
   [ -f "$f" ] || { ns_requires_raw "$f"; return 0; }
   d="${TMPDIR:-/tmp}/vs-wasm-leg-nsreq"
   # the key: the file, its dialect, scripts/cljs-ns, and the rules ns_requires_raw adds of its own (the :require-wit tag)
-  key="$( { file_dialect "$f"; printf 'require-wit:vs.wasm.cabi:2\n'; cat "$f" "$VSROOT/scripts/cljs-ns"; } | sha256sum | cut -c1-40)" || key=""
+  key="$( { read_dialect "$f"; printf 'require-wit:vs.wasm.cabi:2\n'; cat "$f" "$VSROOT/scripts/cljs-ns"; } | sha256sum | cut -c1-40)" || key=""
   [ -n "$key" ] || { ns_requires_raw "$f"; return 0; }
   c="$d/$key"
   if [ -f "$c" ]; then cat "$c"; return 0; fi
@@ -724,7 +724,7 @@ ns_requires_raw() {
   # token of the ns form as a lib - (:refer-clojure :exclude [my.lib]) and
   # [my.lib :refer [foo]]'s [foo] became bogus requires (NF3). Prefix lists,
   # bare symbols and reader-conditionals read correctly too.
-  py="$(python3 "$VSROOT/scripts/cljs-ns" requires "$1" "$(file_dialect "$1")")" || rc=$?
+  py="$(python3 "$VSROOT/scripts/cljs-ns" requires "$1" "$(read_dialect "$1")")" || rc=$?
   {
   printf '%s\n' "$py"
   # every require / use form of the file's text outside strings and comments, then the libs it quotes
@@ -802,6 +802,27 @@ lib_path() {   # <ns> [<requirer's dialect>] -> the first file that defines it, 
     done
   done < <(lib_roots)
   return 0
+}
+# read_dialect <file> -> vs | cljs | clj — THE READ's dialect: the feature a #? in the file selects beside :default
+# (the `#vs/dialect` directive written before it, and the ns scanner's feature). A file under a VS_HOST_ROOTS directory
+# (colon-separated) is a portable source written for many hosts — cohost's: its :clj branches are the JVM's own code
+# (clojure.asm, MethodHandles, Var's frames) and its :vs branches ValueScript's — so it is read as `vs`: :vs and
+# :default, never :clj. Every other file reads as file_dialect says (a .cljc is :clj, the ruling of 2026-10-11), with
+# :vs holding too (vs.reader rc-feature?). file_dialect still decides the LOWERING and the preludes (cljs or not).
+# MEASURED before: the cohost boot program's compile read cohost/io.cljc's #?(:clj …) block and stopped on its macro
+# (`the macro cohost.io/on-frame-host is not loaded`).
+read_dialect() {
+  local d f r
+  if [ -n "${VS_HOST_ROOTS:-}" ]; then
+    f="$(cd "$(dirname "$1")" 2>/dev/null && pwd)/$(basename "$1")"
+    local IFS=:
+    for r in $VS_HOST_ROOTS; do
+      [ -n "$r" ] && [ -d "$r" ] || continue
+      d="$(cd "$r" && pwd)"
+      case "$f" in "$d"/*) echo vs; return 0 ;; esac
+    done
+  fi
+  file_dialect "$1"
 }
 file_dialect() {   # <file> -> cljs | clj
   case "$1" in *.cljs) echo cljs; return 0 ;; esac
@@ -975,7 +996,7 @@ missing_ns_row() {
 # (colon-separated, exported by git_prefetch). The names the spec records are the ones
 # scripts/cljs-ns gitdeps prints, `<ns> <TAB> <repo> <TAB> <pin>` a line.
 git_deps() {   # <file> -> its git dependencies, one `<ns>\t<repo>\t<pin>` a line
-  python3 "$VSROOT/scripts/cljs-ns" gitdeps "$1" "$(file_dialect "$1")"
+  python3 "$VSROOT/scripts/cljs-ns" gitdeps "$1" "$(read_dialect "$1")"
 }
 git_fetch_root() {   # <repo> <pin> -> the source root of the fetched tree, on stdout; rc 3 with the reason on stderr
   local repo="$1" pin="$2" home name dir tmp rc
@@ -1670,6 +1691,10 @@ compose_argv() {
     # shims its spellings need come first, and each composed file — then the program — is preceded by its dialect
     # (`#vs/dialect "cljs"` / "clj", read by the reader and the analyzer), when the artifact reads dialects
     local clibs=() dial=0
+    # a host-root file among them (read_dialect: vs) needs the directives too
+    if [ -n "${VS_HOST_ROOTS:-}" ] && cljs_supported; then
+      for l in "${libs[@]}" "$file"; do [ -f "$l" ] && [ "$(read_dialect "$l")" = vs ] && dial=1; done
+    fi
     if [ -f "$file" ]; then
       while IFS= read -r l; do [ -n "$l" ] && clibs+=("$l"); done < <(cljs_libs "$file" "${libs[@]}")
       if [ ${#clibs[@]} -gt 0 ]; then
@@ -1717,13 +1742,13 @@ compose_argv() {
       # file has no `ns` form, `(ns user)`: its forms stay in `user`, not in the last library's ns
       pre="$( { if grep -q 'clojure\.test' "$file"; then cat "$VSROOT/src/vs/kernel/wasm/vs1_clojure_test.vs"; fi
                 for l in "${libs[@]}"; do
-                  [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(file_dialect "$l")"
+                  [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(read_dialect "$l")"
                   cat "$l"; printf '\n'
                 done
                 [ -n "$data" ] && printf '%s\n' "$data"
                 [ -n "$rstart" ] && printf '%s\n' "$rstart"
                 [ "$nsuser" = 1 ] && printf '(ns user)\n'
-                [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(file_dialect "$file")"; } )"
+                [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(read_dialect "$file")"; } )"
       d="${TMPDIR:-/tmp}/vs1-prelude-$(printf '%s' "$pre" | cksum | cut -d' ' -f1)"
       [ -f "$d/pre.vs" ] || { mkdir -p "$d" && printf '%s\n' "$pre" > "$d/pre.vs.$$" && mv "$d/pre.vs.$$" "$d/pre.vs"; }
       # the prelude's pieces, `<first line>\t<label>` a line (THE SOURCE MAP reads a prelude line through them): each
