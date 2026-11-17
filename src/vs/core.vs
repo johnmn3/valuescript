@@ -17601,7 +17601,7 @@
           kl (rt-strlen k)]
       (loop [lo 0 hi n]
         (if (< lo hi)
-          (let [mid (quot (+ lo hi) 2)
+          (let [mid (bit-shift-right (+ lo hi) 1)   ;; not quot: vs.core serves no `quot` row (RUN-TRIP, race-nk flat U1)
                 a (mmap/i32 (+ ko (* 4 mid)))
                 c (flat-key-cmp (+ kb a) (- (mmap/i32 (+ ko (* 4 (+ mid 1)))) a) k kl)]
             (if (= c 0)
@@ -17629,7 +17629,7 @@
           kl (rt-strlen k)]
       (loop [lo 0 hi n]
         (if (< lo hi)
-          (let [mid (quot (+ lo hi) 2)
+          (let [mid (bit-shift-right (+ lo hi) 1)   ;; not quot: vs.core serves no `quot` row (RUN-TRIP, race-nk flat U1)
                 a (mmap/i32 (+ ko (* 4 mid)))
                 c (flat-key-cmp (+ kb a) (- (mmap/i32 (+ ko (* 4 (+ mid 1)))) a) k kl)]
             (if (= c 0) mid (if (< c 0) (recur (+ mid 1) hi) (recur lo mid))))
