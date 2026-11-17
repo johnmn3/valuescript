@@ -1107,7 +1107,7 @@ Its open risk, named by the lane: recognition reads the deftype expansion's ->T 
 census, which only the landed analyzer runs — u4b-after.sh step 1 (a traced compile, ~6 s) shows it first.
 
 ## 2026-11-17 10:49 AM ET — eve pushed to release/eve-0.9.3.2; valuescript already in 1brc (operator's instruction)
-Operator, 10:30 AM ET: "Get your changes pushed to the release branch of eve on the atom.broker repo - 0.9.3.2. And get your
+Operator (this session): "Get your changes pushed to the release branch of eve on the atom.broker repo - 0.9.3.2. And get your
 changes merged into the 1brc branch."
 - EVE: release/eve-0.9.3.2 had moved 10 commits past this lane's base (to bbc78f5ff5, incl. W1b 84bfc7c817 flat handles
   for the clj family). Merged claude/nice-keller-r7n2fz onto it (bdfc8f2dc5): one conflict, chunk.cljc's map-handle
