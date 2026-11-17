@@ -47,7 +47,9 @@
 (defn X-select-keys [m ks] (select-keys m ks))
 (def __row-pool (atom []))
 (def fr (vs.core/file-range-of file))
-(def M (let [__row-flat (fn [w0] (let [w (long w0) n (long (mmap/i64 (unchecked-add w 16)))]
+(def M (let [__row-tk nil
+  __row-mk (fn [a b c d] [a b c d])
+  __row-flat (fn [w0] (let [w (long w0) n (long (mmap/i64 (unchecked-add w 16)))]
  (if (<= n 8) nil
   (let [tb (unchecked-add w 128) ents (unchecked-add w (long (mmap/i64 (unchecked-add w 40)))) names (unchecked-add w (long (mmap/i64 (unchecked-add w 48))))
         xa (bit-and (unchecked-add (unchecked-add w (long (mmap/i64 (unchecked-add w 56)))) 15) -16) xb (unchecked-add xa (bit-shift-left n 2))

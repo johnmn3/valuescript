@@ -1235,3 +1235,24 @@ eve.vs slot_store (the nil child imaged eagerly under the defer flag; KERNEL) ·
 (ses-load-now? loads a macro-registering form's expansion) · rd-tpl-vsf split. NOT in it: U3 (a) (withdrawn d9d6c120b:
 cleared of this fault, but never run as the builder's own seq — it returns as its own unit with a builder-verb check).
 Installing and running the named tests (r9-after.sh, R9DIR=r9d).
+
+## 2026-11-17 2:20 PM ET — R9D's named tests: the two R8 reds GREEN, U4b end to end on the pair, the rest as R8
+/home/user/w/runs/after-r9.log (+ flat/u1/after, flat/u4b/after), R9D installed (ca77a0ff / 415d5280 / kernel 73d0e46c):
+- UNRESOLVED-CALLEES CLEAN (sites 1,106 · stale 0 — U3 (a) withdrawn, so its four lines stay).
+- fin_u15_hash_test PASS · assoc_odd_args_test PASS (both failed on R7.2 and R8). Probes: hs.vs P2–P7 = -1299206271 (the
+  set's own; R8 the empty map's 209040359); nil2.vs S1 1452270355 / -888658941, S2 -195441178 / 646270252 (a set and the
+  map of its entries now differ, the set = its fresh-program value); nil4.vs A–H all true (R8: A C D F G false).
+- VSFDIAG false · VSFDIAG-FORCED true (the explicit force). U1's twins equal, FLAT? as wanted on all three inputs;
+  map tests 16 / 17 (R8: 14 / 17) — shape_map_test WALLED (requires eve: task 13). U1's probe DIED at compile (`Unable to
+  resolve symbol: __row-tk`): the PROBE's defect — its generator predated U4b's prelude; fixed (gen_u1probe.py writes
+  rd-row-prelude's vector arm first), re-run below.
+- U4b on the pair: the traced compile of vanilla_record names "U4b: the fold's value is the record vanilla-1brc/Stats (4
+  fields …; factory ->Stats)", "VSF: stats is a flat def", "site: stats takes the streamed row fold" (R8: no ROW site).
+  Every run's hash = cfast's (v500k 9259dd6c5f124c92, m5 4ca733e3dfa80073). Cold (VS_MESH_FOLD=0) wall, record vs
+  vanilla: v500k 1w 54 / 53 ms, m5 1w 218 / 225 ms — the record at the vector's speed (R8 as written: 30,397 ms and
+  310,707 ms). Twins: flatsem-rec = its forced twin = R8's HAMT program's output on sem5 / sem50 / sem3000; vector
+  flatsem / forced = R6's on all three. vs test: 17 of 25 pass, 0 fail, 8 WALLED — RECONCILED on the R8 pair, every one
+  walls IDENTICALLY there (pre-existing, not R9D's): compile timeouts at the runner's 60 s (fold_fusion_test,
+  fin_u5_records_test, pkt_a6d_types_test, pkt_d5_literals_inst_test, pkt_d5_printer_test, vsfmt_compiled_test) and two
+  run traps (fin_u4_reader_test: vs.core/prog-h-misc-form-val0; up1_value_model_test: vs.core/num-range) — named here as
+  open reds with their repro (`bin/vs test test/vs/<file>`), not this lane's change.
