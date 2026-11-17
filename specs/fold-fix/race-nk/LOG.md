@@ -1045,3 +1045,11 @@ counts) — pre-existing, not U1's. The failing assertions, found by per-asserti
   kernel source; one rebuild carries all — rule 22).
 - U3 launched 2:33 AM ET on the R8 dev image /home/user/w/wt/dev8/byform.wasm (5f6c8ea42d65870b; redef link 5:13,
   ARM-CHECK CLEAN, UNRESOLVED-CALLEES CLEAN). Wave 2 running: U3, U4a, U4b.
+
+## 2026-11-17 9:55 AM ET — wave 2 paused by the account's usage limit (~2:45–9:50 AM ET); the three lanes resumed
+All three wave-2 agents stopped on an API rate limit (reset 9:50 UTC / 4:50 AM ET); the box survived (worktrees, dev8,
+the installed R8 pair intact; no lane process left running). Banked before the pause: U4b 45ce1f70c 34f7df850 a868116ad
+(a record-valued ROW fold, probe results: answers = cfast on v500k / m5 / sem50 / sem3000); U4a … a43dc13b61 (sisters on
+three hosts in progress; flatx-rec); U3 af9684db6 (vs-wasm-leg VS_SESSION_KEEP scratch). Resumed 9:53 AM ET with
+instructions to re-check `ps` and re-run anything partial. Cause of the pause: the account's 5-hour limit — named, not a
+box fault.
