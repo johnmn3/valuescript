@@ -1,6 +1,7 @@
 ;; race-nk flat U4b: r7/sem/flatsem.vs with the station value a Stats RECORD (vanilla_record.vs's shape), each (nth s J)
 ;; its field read, and two lines more (D: one row whole as the record; E: the map's hash and printing). Its twin
 ;; flatsem-rec-forced.vs reads the whole map first, so every later read is a HAMT's (U1: no force of a flat def).
+;; (The twin keeps flatsem-rec's namespace: a record's type key is "<ns>/Stats", and it prints and hashes by it.)
 ;; 1BRC — the VANILLA program: what a Clojure programmer writes first. Slurp the file, split it into
 ;; lines, parse each line, fold chunks into a map of station -> [min sum max count] in integer tenths,
 ;; merge, format. No arrays, no windows, no threads: partition-all is the chunking, and the compiler
@@ -9,7 +10,7 @@
 ;; round-half-away-from-zero over tenths.
 ;;
 ;;   vs-mesh vanilla_stream.threads.wasm --workers N -- <file> [<chunk-lines> [phases]]
-(ns flatsem-rec-forced
+(ns flatsem-rec
   (:require [clojure.string :as str]))
 
 (defrecord Stats [mn sm mx ct])

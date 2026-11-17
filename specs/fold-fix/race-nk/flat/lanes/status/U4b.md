@@ -84,3 +84,28 @@ Command: `python3 gen_u4bprobe.py rec src/vs > u4brec.vs; vs mesh u4brec.vs --wo
   through __row-mk, the format site's guard reads it as written), then the PROBE'S OWN CHECK trapped (rc 134, out of
   bounds): it called x-flat-map-geom on that HAMT. The probe's defect, not the product's (core's arms ask flat-map? first);
   gen_u4bprobe.py now guards its checks and twins by flat-map? as core does. Rerun below.
+
+## 2026-11-17 2:35–2:41 AM ET — THE PROBE, the rest: sem5 (a HAMT answer) and the VECTOR path unchanged
+Provenance: as the 2:33 entry (flat-u4b 34f7df850's gen_u4bprobe.py, the probe guarding its checks by flat-map?), R8,
+wasmtime 45.0.1, `vs mesh --workers 1`, fresh compiles (load1 4.3–5.8).
+- rec sem5 (5 stations, n <= 8): flat? false (__row-flat answers nil; __row-map builds the HAMT through __row-mk = ->Stats),
+  answer printed by the format site's as-written arm; U4BREF 5 rows, all 21 checks pass, map= hash= pr-str= true; twins
+  7 of 7 SAME.
+- rec sem3000 twins (rerun on the guarded probe): 7 of 7 SAME.
+- VEC (gen_u4bprobe.py vec: the helpers with the vector prelude — (def __row-tk nil) (def __row-mk (fn [a b c d] [a b c
+  d])) — i.e. vanilla's path through this change's helper text and core): v500k hash 9259dd6c5f124c92 = cfast's, m5
+  4ca733e3dfa80073 = cfast's; U4BCHECK flat? true, type nil nil (no type table), width 4, order/gets/miss/nonstr true,
+  rows 500000 / 5000000; twins sem50 7/7, sem3000 7/7, sem5 7/7 SAME; sem50's lines equal the record run's but for the
+  rows' printing (vectors) — A1–A5, A7, A8, B's hashes identical.
+
+## 2026-11-17 2:41–2:43 AM ET (runs) · 9:55 AM ET (read) — CORRECTION: flatsem-rec's twins "differed" on R8 — my twin's defect (its namespace), not the product's
+The R8 baselines (r8base: `vs mesh sem/flatsem-rec{,-forced}.vs --workers 1 -- r7/sem/semN.txt 250000`, 9 lines each,
+complete) differed on every input — only in the lines that print or hash a record (A6, B, D, E): #flatsem_rec.Stats vs
+#flatsem_rec_forced.Stats. Discriminator: a record's type key is "<ns>/Stats", and the forced twin had its own namespace
+(flatsem-rec-forced, copied from r7/sem's vector twins, where the namespace changes no value). Fixed at the twin: both
+programs are (ns flatsem-rec); the forced twin's R8 baselines re-run (the session's usage pause, 2:43 → 9:53 AM ET,
+killed nothing of mine: every output file was complete).
+Re-run (9:55–9:57 AM ET, R8, the twin in flatsem-rec's namespace): r8-flatsem-rec-forced-{5,50,3000}.out byte-equal to
+r8-flatsem-rec-{5,50,3000}.out (9 lines each). These six files are the "HAMT program" baselines u4b-after.sh holds the
+landed flat path to: R8 runs the as-written fold (a HAMT of records), so after the landing flatsem-rec (raw flat def)
+and its forced twin must each print these bytes — order, rows as records, hashes and printing included.
