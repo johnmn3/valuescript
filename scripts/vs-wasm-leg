@@ -2260,6 +2260,7 @@ cli_file_verb() {   # <mode> <args…>
 # prelude load at all (the no-prelude shape, measured sound).
 session_prelude_filter() {
   local pre="$1" src="$2" out="$3" map="${1%.vs}.map"
+  [ "${VS_SESSION_PRELUDE:-}" = whole ] && return 1   # a measurement switch: the prelude staged whole, nothing dropped
   [ -f "$map" ] || return 1
   local drops=" " l
   while IFS= read -r l; do [ -n "$l" ] && drops="$drops$l "; done < <(lib_chain "$src")
