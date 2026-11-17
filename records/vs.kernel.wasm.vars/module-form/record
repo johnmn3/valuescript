@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.vars/module-form
 source src/vs/kernel/wasm/vars.vs
-span sha256:92029935d5aa80113bf6d96fed3b05878dbfe80f864fa44eb659ca0df586a5c9 3565
-module kcontext context sha256:92029935d5aa80113bf6d96fed3b05878dbfe80f864fa44eb659ca0df586a5c9 3565
-port sha256:dfb401b73a2fbbfd5b598740762fd93d5e26d038d968cbc751696bdd10493b61
+span sha256:f4c44ac058640a172963f7d925c70fbd1d21bf4f310f97b08635028b38dc048b 3606
+module kcontext context sha256:f4c44ac058640a172963f7d925c70fbd1d21bf4f310f97b08635028b38dc048b 3606
+port sha256:f6436d251963f5e8fb117121e84520bb3c18c52a28d6a9a9d15e22ef6defb268
 link kernel-context   # the module items every defn body of this port is written against
 roster-source src/vs/core_vars.vs sha256:d9d6da4a1c75be66ad2c0014bbaadb3a547395f79e4086a98e98808d3e6cfff6
 roster-source src/vs/intern.vs sha256:43d59d4fc1333167cacf9e05ebadd47ea407582721f5a9f35057dd6ef1bea1fe
@@ -735,4 +735,4 @@ link roster xml-seq
 link roster yield
 link roster zipmap
 layout kernel
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39
+minter 36f8b8e6c59e192372757470655855aeed9432798daf7681817df6ad22eb9c24
