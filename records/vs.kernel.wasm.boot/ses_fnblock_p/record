@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.boot/ses_fnblock_p
 source src/vs/kernel/wasm/boot.vs
-span sha256:8d8a4d9f38afe54d4fbee6b0607707e84c016843390bb94596e90fc603e9598b 1789
-module kbody k1.body sha256:856420aeb7b99ee597cc826abe2a6b421b3bcd604350963c4102eb14952d75c6 281 mode=k1
+span sha256:987fb67f4c82d95c7012f728498b1098c1d918180ac64a69df8417bded44bd0c 1626
+module kbody k1.body sha256:a6e796bf024369d5672cbf54dc29dfed15356e216a700e9ca1582973ce8c9c81 247 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
