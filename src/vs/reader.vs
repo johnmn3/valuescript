@@ -1611,8 +1611,13 @@
 (defn rc-feature-in? [fs nm]
   (let [n (if (nil? fs) 0 (count fs))]
     (loop [i 0] (if (< i n) (if (= (nth fs i) nm) true (recur (+ i 1))) false))))
+;; :vs is this platform's own feature, as :clj is Clojure's and :cljs ClojureScript's: it holds in every read, beside the
+;; file's dialect, so a portable source reaches ValueScript-specific code with #?(:vs …) (cohost's host branches; the
+;; branches are tried in the order written, as Clojure tries them). MEASURED before: no read selected :vs, and
+;; cohost.adapter's :vs arm of :refer! fell to :default ("Unable to resolve symbol: refer", the boot program's compile).
 (defn rc-feature? [nm]     ;; :allow — Clojure's platform feature :clj always, then the option's (LispReader.hasFeature)
   (or (= nm "default")
+      (= nm "vs")
       (if (= (deref rc-mode) "allow")
         (or (= nm "clj") (rc-feature-in? (deref rc-features) nm))
         (= nm (let [d (deref rc-dialect)] (if (nil? d) "clj" d))))))
