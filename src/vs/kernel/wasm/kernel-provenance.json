@@ -22,12 +22,12 @@
   "bytes": 387777,
   "builtFrom": {
    "method": "scripts/kernel-rebuild with KERNEL_KEYSTREAM=1 in a fresh rebuild dir, window 160",
-   "sources": "lane-m/vs-struct-value @ 384279cc3"
+   "sources": "claude/pensive-einstein-3n121g @ 290ad05ce"
   },
   "replaces": {
-   "sha256": "950b8a43a141e874a59be3ebce182b51e221aff7dccaa10e1579d398ca74f4b2"
+   "sha256": "f1ec74f69c3c0d8d (sha16; the struct value kernel of release/vs e9cee618e)"
   },
-  "verified": "KERNEL-STRUCT-SEAL 13/13; KERNEL-FLAGS-KS 8/8; PROGRAM-STRUCT-VALUE 4/4; KS-FLIP-DIRECT 29/0/0; KS-ROUTE-DIRECT 20/0; ATTEST-X PASS (2026-11-16 3:57 AM ET)"
+  "verified": "wasm-validate VALID; ks_lowered exported; the pair linked over it VALID with the speed gate PASS 1.02 (2026-11-16 7:03 PM ET). The struct-seal / keystream kernel checks of the previous landing have not been re-run on this kernel."
  },
  "pair": {
   "builder": {
