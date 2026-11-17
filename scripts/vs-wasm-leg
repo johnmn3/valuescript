@@ -783,7 +783,7 @@ ns_requires() {
   [ -f "$f" ] || { ns_requires_raw "$f"; return 0; }
   d="${TMPDIR:-/tmp}/vs-wasm-leg-nsreq"
   # the key: the file, its dialect, scripts/cljs-ns, and the rules ns_requires_raw adds of its own (the :require-wit tag)
-  key="$( { read_dialect "$f"; printf 'require-wit:vs.wasm.cabi:2\n'; cat "$f" "$VSROOT/scripts/cljs-ns"; } | sha256sum | cut -c1-40)" || key=""
+  key="$( { read_dialect "$f"; printf 'require-wit:vs.wasm.cabi:2\nrequire-quoted:data:1\n'; cat "$f" "$VSROOT/scripts/cljs-ns"; } | sha256sum | cut -c1-40)" || key=""
   [ -n "$key" ] || { ns_requires_raw "$f"; return 0; }
   c="$d/$key"
   if [ -f "$c" ]; then cat "$c"; return 0; fi
@@ -805,9 +805,15 @@ ns_requires_raw() {
   py="$(python3 "$VSROOT/scripts/cljs-ns" requires "$1" "$(read_dialect "$1")")" || rc=$?
   {
   printf '%s\n' "$py"
-  # every require / use form of the file's text outside strings and comments, then the libs it quotes
+  # every require / use form of the file's text outside strings and comments, then the libs it quotes — but not a
+  # require form that is itself QUOTED ('(require …)): that is data handed to something (an eval at run time), not a
+  # require of this file. MEASURED before (2026-11-16, valuescript claude/magical-gauss-0qufu3, the cohost boot program
+  # on pair CP2): cohost/boot.cljc's `(host/eval-form '(require (quote cohost.memory-eve)))` — evaluated only on the
+  # JVM seat, `(= :clj (host/host-name))` — composed cohost/memory_eve.clj, a JVM-only file, and through it 60-odd Eve
+  # namespaces; the compile then stopped at `the macro eve.host/defcore is not loaded` (rc 75, 1340 s)
   code_text "$1" | tr '\n' ' ' \
-    | { grep -oE '\((clojure\.core/)?(require|use)[[:space:]]([^()]|\([^()]*\))*\)' || true; } \
+    | { grep -oE "(^|.)\((clojure\.core/)?(require|use)[[:space:]]([^()]|\([^()]*\))*\)" || true; } \
+    | { grep -v "^'" || true; } \
     | { grep -oE "('|\(quote[[:space:]]+)\[?[a-zA-Z][a-zA-Z0-9.*+!?_\$-]*" || true; } | sed -E "s/^('|\(quote[[:space:]]+)\[?//"
   # a :require-wit clause's bindings call vs.wasm.cabi, the Canonical ABI (vs.analyzer vs-wit-binding): the file composes
   # it as a (:require [vs.wasm.cabi]) would. grep reads a process substitution, not a pipe: `code_text | grep -q` under

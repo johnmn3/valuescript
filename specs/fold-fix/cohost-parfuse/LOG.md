@@ -323,3 +323,15 @@ eve.slab-io, hence eve.host) for any composed file that SPELLS `vs.eve-disk/…`
 The composed argv (`vs-wasm-leg --print-argv compile`) is being printed to name the file that brings it in. Eve root note:
 the launcher's eve_vs_roots reads VS_EVE_ROOT else $VSROOT/../eve = /home/user/eve (SeniorCareMarket/eve 4a92129,
 0.9.3.1), not the vendored eve/ (atom.broker 62711d4b).
+
+## 2026-11-16 ~10:30 PM ET — the eve.host wall's cause, and its producer fix (the launcher)
+- `vs-wasm-leg --print-argv compile vs_cohost_repl.vs` (87 s): one prelude of 3,057,143 B; after cohost.shim it composes
+  vs.thread, eve.host … 60-odd Eve namespaces … eve.atom, then **cohost.memory-eve** (cohost/memory_eve.clj, "JVM-only
+  (.clj) … loaded only where Eve's CLJC sources are on the classpath"), then cohost.boot. Nothing requires
+  cohost.memory-eve in code: cohost/boot.cljc:1374 holds `(host/eval-form '(require (quote cohost.memory-eve)))`, quoted
+  data evaluated only on the JVM seat. The launcher's ns_requires_raw composes the libs of EVERY `(require …)` in the
+  file's code text, quoted data included.
+- Fix (scripts/vs-wasm-leg ns_requires_raw, tooling — no pair): a require form that is itself quoted (`'(require …)`)
+  is data, not a require of the file; the ns-requires cache key gains `require-quoted:data:1`. Miniature
+  (probes/quoted_require.clj): before `zz.quoted zz.real zz.infn`; after `zz.real zz.infn` (a top-level require and a
+  require in a fn body still compose).
