@@ -988,3 +988,9 @@ arms (program_runtime.vs:8897), $pitems' and $wide_of's on their non-collection 
 single-run spread (1.085 measured, D4-13) landing on one fast previous run (5.28), not a slower pair; the discriminator
 is the re-timing of the same two modules. Nothing in the link or the sources changed, so only the land runs again
 (r8/r8-reland.sh: byform-land over link/, commit d661233cc).
+
+## 2026-11-17 2:05 AM ET — PAIR R8 LANDED (re-land over the same link): builder 8b8f14079a8fdafc, core ebc7432b8ba95e7e
+r8/r8-reland.sh, byform-land over run 2's link/ at source commit d661233cc: SPEED-GATE new 5.40 s · previous 5.40 s ·
+ratio 1.00 -> PASS (runs: new 5.40 5.41 5.86, previous 5.40 5.72 5.74 — the single-run spread again, 5.40 → 5.86 on one
+pair); SYMTAB-VERIFY OK both; core walk E 7580 293487 0 0; kernel 533eb89131d4cc57 and runtime 7173432cf1c34fae unchanged.
+Land 3:11 (02:02:33 → 02:05:44). Installing and running the change's named tests (r8/r8-after.sh → /home/user/w/runs/after-r8.log).
