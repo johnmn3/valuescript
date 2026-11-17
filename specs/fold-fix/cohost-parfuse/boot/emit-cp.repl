@@ -281,10 +281,13 @@
              (if (seq specs) (str " " (clojure.string/join " " specs)) "") "))\n"
              ;; THE PROGRAM STARTS AS clojure.main STARTS IT: stock core.clj defines *command-line-args* nil and
              ;; clojure.main binds it to the run's arguments; the recorded session set it with alter-var-root, and the
-             ;; replay is the program's own run, so its module's first form gives cohost's var the run's arguments (VS's
-             ;; *command-line-args*). MEASURED before (cohost_vanilla5.vs): cohost.core's def was the program's only
-             ;; source of args — (first args) nil, (slurp nil). Proven in miniature (scratchpad cla/cla.vs, `vs run … --
-             ;; /x/v500k.txt 250000 phases` → :args ("/x/v500k.txt" "250000" "phases")).
+             ;; replay is the program's own run, so when the program reads cohost's var (cohost.core defines it and the
+             ;; program's ns excludes clojure.core's), its module's first form gives that var the run's arguments (VS's
+             ;; *command-line-args*). Proven in miniature (scratchpad cla/cla.vs, `vs run … -- /x/v500k.txt 250000
+             ;; phases` → :args ("/x/v500k.txt" "250000" "phases")). On the 11-17 recording the guard is FALSE: the
+             ;; session's (ns-resolve 'clojure.core '*command-line-args*) is nil, so core-defined omits it, the program's
+             ;; ns neither excludes nor refers it, and its bare *command-line-args* is VS's own — the run's arguments
+             ;; already. (The 4:5x PM ET LOG entry's "the emitted program had no arguments" was inferred, not measured.)
              (if (and (= nsn (last mod-order)) (contains? (set (map str core-defined)) "*command-line-args*"))
                "(clojure.core/alter-var-root (var cohost.core/*command-line-args*) (clojure.core/constantly (clojure.core/seq clojure.core/*command-line-args*)))\n"
                "")

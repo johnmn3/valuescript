@@ -706,3 +706,18 @@ Localized on CP5c (builder 808b22d4, `vs run`, VS_COMPILE_CACHE=0, ~2 s each; pr
 - cp6/mesh-run.sh: one warm `vs mesh` call compiles (VS_RUNG=why + VS_ROW_TRACE=1: the census), then v500k / m5 at 1 and 4
   workers, 3 runs each, COLD (VS_MESH_FOLD=0, the fold store off), best + median, hash = cfast, load on every row. First
   on plain vanilla_stream.vs — the baseline the cohost program is compared to.
+
+## 2026-11-17 4:50–4:56 PM ET — the plain baseline, cold, through vs mesh; the re-emit; a correction
+- **Plain vanilla_stream.vs (a1ff1a59) on CP5c, cold (VS_MESH_FOLD=0), through `vs mesh`, N=3, every hash = cfast:**
+  v500k w1 best 46 / median 50 ms (fold-ms 20–23), w4 46 / 47; m5 w1 158 / 165 (fold-ms 131–142), w4 92 / 95 (fold-ms
+  64–67); load 0.97–2.90. Warm call (compile + first run) 76 s. For scale, race-nk's R9D cold bars (their seat, N=9):
+  m5 1w 179.0, 4w 88.3 ms — R9D folds vanilla no faster than CP5c on this evidence; its gains are elsewhere (U4b records,
+  R8's two reds). The census lines (VS_ROW_TRACE / VS_RUNG=why) do not surface through `vs mesh`'s compile.
+- **Re-record (record-emit6.repl on boot4.wasm, 184 s):** boot {:ok 495 :replaced 61 :host 116 :native 0 :skipped 138
+  :error 0} 32.7 s; vanilla through cohost.boot/eval-str (v2k) 17.0 s, 836 events, the 4 natives; emit 274,684 B, 0
+  failures, modules ("cohost.core" "cohost.string" "vanilla-1brc"); the regex probe answers the JVM's.
+- **CORRECTION (4:5x entry):** "the emitted program had no arguments" was inferred from cohost.core's `(def ^:dynamic
+  *command-line-args* nil)`, not measured. The emit shows the guard false: the session's `(ns-resolve 'clojure.core
+  '*command-line-args*)` is nil, so the emitter neither excludes nor refers the name, and the program's bare
+  `*command-line-args*` is VS's own. cohost_vanilla6.vs = cohost_vanilla5.vs byte for byte (but the final newline). The
+  emitter keeps the guarded line for a recording where the program does read cohost's var; its comment now says so.
