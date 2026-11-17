@@ -305,3 +305,41 @@ Open, in order: question A (the operator's) · the image as a whole runtime (`cc
 cut to a probe first · question B · items 3–5 of the list above (the prelude filter, the image's first link, a landing
 and its SPEED-GATE, eve's `:vs` row).
 
+
+## Session 4 (2026-11-17, from ~10:15 AM ET) — U2, U3's first defects, U5; branch `claude/optimistic-cray-i901zo`
+
+A fresh box. The tree at `378a5041` (+ the tip `0760a01a`) linked to **013a4daf** — byte-identical to session 3's dev14,
+so the tree reproduces. eve = atom.broker `release/eve-0.9.3.2` @ **bbc78f5ff** (newer than 84bfc7c81): `flat1` on
+013a4daf gave the same 19 E rows at the same form numbers, so the newer head moved nothing.
+
+| image | sha | carries | scoreboard (sem, JVM 1.12.0) | eve `flat1` (whole prelude) |
+|---|---|---|---|---|
+| dev15 | `013a4daf` | the handoff's tree | 7 OK of 12 (+ new `di1` DIFF) | 19 E rows + panic, 466.5 s |
+| dev16 | `4ed2e503` | `88698bd4`: U2 text arms, `definterface`, U5 | **9 OK of 13** (`di1`, `spec1` new) | — |
+| dev17 | `ada4c932` | `f23a4033`: `splw` RUN-KEPT | — | **4 E rows** + panic, 497.7 s |
+
+- **U2 — done bar met** (dev16): `cc1` prints `CC 98 122 65`; a loaded `.charCodeAt` (literal and built receiver),
+  `.indexOf`, `.toLowerCase`, `.substring` all `0:ran` (`/home/user/w/probes/cc4.vs`). The fix: a host leg's
+  dispatcher (bake.vs `dispatcher-body`) repeats its arms comparing the name by TEXT (`leg:text-eq`,
+  program_runtime.vs `leaf_text_eq`) after the identity arms, before the trap; a linked program is taken by an
+  identity arm. eve's three `charCodeAt` rows are gone on dev17.
+- **`definterface`** (U3's `IBuf` rows): the class `<munged ns>.Name` imported, as Clojure's expansion does.
+  `sem/di1` OK; eve's two `IBuf` rows gone.
+- **U5 — done bar met**: `(defmacro if …)` allowed — Clojure's true special forms are no Vars. `sem/spec1` OK.
+  Measured first: the same macro in a `java.*` namespace (already free) compiled, `:special` at both call sites.
+- **The splice use-after-free** (U3's `unsupported form ?` ×10, `catch` ×1, `t` ×3): a `#?@` branch's form and
+  wrapper were compile data held by nothing; a spliced element's block was reused (`Unable to resolve symbol:
+  rs:rq4.lib/e1` — an `$rs_key` string at its address; deterministic over two runs). `splw` holds both once
+  (memory-model.md: compile data is RUN-KEPT at creation). `probes/sp1` (`lib/sp1`) prints `SP1 3 1 2 0` on dev17,
+  JVM's answer; all 14 rows gone from `flat1`.
+- Regression on dev16: `mt.sh` 52 OK of 53 + `try`; `cases-value.tsv` 20 of 20 — unchanged.
+- **Corrections banked**: (1) "cc1 still fails on dev16" — my run-directory pick (`ls -d … | tail -1`) sorts by
+  name, not time; it read dev15's run. Pick with `ls -td … | head -1`. (2) `sp1`'s expected line was first written
+  from memory (`SP1 2 1 2 1`); JVM printed `SP1 3 1 2 0`, now in the probe.
+- The link's price STOP (dev15, 694 s against 2 × 347): VALID at 665 s; the template was 352 s of it, 162 s of that
+  compiling the toolchain programs on a cold box. The next link's template took 143 s.
+
+**Open, measured on dev17** (eve `flat1`): four rows at form 1915, `Can't have 2 overloads with same arity` — the
+first use of `defseqhandle` / `defmaphandle`, two macros eve defines inside a top-level `#?@(:bb … :glj … :clj
+[(defmacro …)])`, whose V rows print the names garbled (`#'vaeve.flat.chunk/defseqhandle`; a plain defmacro prints
+`#'cc4.main/m1`). Next: cut it to a probe like `sp1`. Then the wasmtime panic (U4), then U1.
