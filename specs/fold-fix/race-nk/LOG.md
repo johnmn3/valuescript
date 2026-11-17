@@ -1030,7 +1030,7 @@ counts) — pre-existing, not U1's. The failing assertions, found by per-asserti
     (nil2.vs: assoc / hash-map / zipmap / into / update / merge of `(get {} :q)` = {:x nil}, all true). Narrowing to the
     transient store (deferred slot vs eager — eve.vs slot_store; tier 0 images child 0 as 32 zero bytes either way) next.
 
-## 2026-11-17 2:50 AM ET — R8: the explicit forced twin true; transient-nil narrowed and fixed at the kernel (rides R9); U3 launched
+## 2026-11-17 2:35 AM ET — R8: the explicit forced twin true; transient-nil narrowed and fixed at the kernel (rides R9); U3 launched
 - vsfdiag-forced.vs with the explicit force, R8: `DIAG identical-rows true … n 407 rows-equal true` (r8/vsfdiag-forced-r8.out)
   — the HAMT under stats when forced; the unforced twin false (flat). Both answers as wanted.
 - r8/pre/nil4.vs (R8): A `(= (persistent! (assoc! (transient {}) :x (get {} :q))) {:x nil})` false — the defect reaches
