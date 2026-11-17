@@ -8,6 +8,10 @@
 # ONE log on stdout; every failure writes DIE. Tooling, not product code.
 set -uo pipefail
 C=$(cd "$1" && pwd); P=$(cd "$2" && pwd); N=$(cd "$3" && pwd); R=${4:-5}
+# vs mesh runs wasm-threads/transform.py, which runs native wabt (wasm2wat): MEASURED 9:13 PM ET, without it on PATH every
+# mesh run died rc 1 (FileNotFoundError: wasm2wat) on BOTH pairs
+export PATH=/root/.local/opt/wabt-1.0.39/bin:$PATH
+command -v wasm2wat >/dev/null || { echo "DIE wasm2wat not on PATH"; exit 1; }
 H=/home/user/valuescript; PR=$H/specs/fold-fix/cohost-parfuse/probes; VAN=$H/specs/fold-fix/probes/vanilla_stream.vs
 say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }
 sha(){ sha256sum "$1" 2>/dev/null | cut -c1-16; }
@@ -17,7 +21,8 @@ for f in valuescript.wasm valuescript.symtab valuescript.names valuescript.manif
   [ -s $P/$f ] || { say "DIE pair file $f missing"; exit 1; }; cp -a $P/$f $K/$f; done
 say "GATE CP1 builder $(sha $K/valuescript.wasm) core $(sha $K/valuescript-core.wasm) · control pair 16 builder $(sha $H/src/vs/kernel/wasm/valuescript.wasm) · wasmtime $(wasmtime --version | cut -d' ' -f2) · load $(cut -d' ' -f1 /proc/loadavg)"
 # 1 + 2: the miniatures on CP1
-G=$(mktemp -d); mkdir -p $G/cohost; cp $PR/probe_c.vs $PR/probe_q.vs $PR/amprobe.vs $G/; cp $PR/p1_cohost_core.vs $G/cohost/core.vs
+G=$(mktemp -d)
+if [ "${GATE_SKIP_P1:-0}" != 1 ]; then mkdir -p $G/cohost; cp $PR/probe_c.vs $PR/probe_q.vs $PR/amprobe.vs $G/; cp $PR/p1_cohost_core.vs $G/cohost/core.vs
 cd $G; export VS_COMPILE_CACHE=0
 for p in probe_c probe_q; do
   s=$(date +%s.%N); VS_RUNG=why $C/bin/vs compile $p.vs -o $p.wasm > $p.out 2> $p.err; rc=$?; e=$(date +%s.%N)
@@ -26,6 +31,7 @@ for p in probe_c probe_q; do
   say "P1 $p rc=$rc $(python3 -c "print(round($e-$s,1))")s fold-helpers=$h run=$r F1-OFF=$(cat $p.out $p.err | grep -c F1-OFF) $v"
 done
 $C/bin/vs run amprobe.vs > am.out 2>&1; say "AMPROBE rc=$? $(grep -E 'AM-|RUN-TRIP' am.out | cut -c1-120 | tr '\n' '|')"
+fi
 unset VS_COMPILE_CACHE
 # 3: vanilla through vs mesh, CP1 vs pair 16, interleaved
 cd $N
@@ -35,11 +41,11 @@ print(hashlib.sha256(''.join(l+'\n' for l in out.split('\n') if l.startswith('{'
 for d in v500k.txt m5.txt; do [ -s $d ] || { say "SKIP $d (absent)"; continue; }
   want=$([ $d = v500k.txt ] && echo 9259dd6c5f124c92 || echo 4ca733e3dfa80073)
   for w in 1 4; do
-    for side in cp1 p16; do VSB=$([ $side = cp1 ] && echo $C/bin/vs || echo $H/bin/vs); $VSB mesh $VAN --workers $w -- $d 250000 phases > /dev/null 2>&1; done   # warm (compile + mesh cache)
+    for side in cp1 p16; do VSB=$([ $side = cp1 ] && echo $C/bin/vs || echo $H/bin/vs); $VSB mesh $VAN --workers $w -- $N/$d 250000 phases > /dev/null 2>&1; done   # warm (compile + mesh cache)
     for side in cp1 p16; do : > $G/$side.$d.$w; done
     for i in $(seq 1 $R); do for side in cp1 p16; do
       VSB=$([ $side = cp1 ] && echo $C/bin/vs || echo $H/bin/vs)
-      s=$(date +%s%N); $VSB mesh $VAN --workers $w -- $d 250000 phases > $G/out 2>&1; rc=$?; e=$(date +%s%N)
+      s=$(date +%s%N); $VSB mesh $VAN --workers $w -- $N/$d 250000 phases > $G/out 2>&1; rc=$?; e=$(date +%s%N)
       hh=$(hashof $G/out); fm=$(grep -o 'fold-ms [0-9]*' $G/out | cut -d' ' -f2)
       [ $rc = 0 ] && [ "$hh" = "$want" ] || say "DIE $side $d w$w run $i rc=$rc hash=$hh"
       echo "$(( (e - s) / 1000 )) $fm $(cut -d' ' -f1 /proc/loadavg)" >> $G/$side.$d.$w

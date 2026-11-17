@@ -264,3 +264,18 @@ by-name apply instead of the arity error — a kernel-port edit (re-encode + lan
 - records check over the assembled tree: 10,166 definitions · stale 0 · doubled 0; kernel-port records 3,488 (minter
   e818d4d4 3,466, e91d3031 22). The branch's records now ARE a lineage: the stale-121 state every 1brc pair carried
   since the seed is gone from this branch (c327685f9, 20,449 files). The 1BRC lanes can take it by merging records.
+
+## 2026-11-16 9:11 PM ET — PAIR CP1 LANDED; U1 PROVEN on P1
+- byform-link rc 0 in 7 min 39 s (unresolved callees CLEAN, arm check CLEAN); byform-land SPEED-GATE new 1a796d99 5.74 s ·
+  previous e818d4d4 6.19 s · ratio 0.93 PASS (load 1.09 at start). **CP1 = builder 1a796d99619a1675, core
+  2f9ff7fbd48fd866, kernel 533eb89131d4cc57, runtime 7173432cf1c34fae** (cp1/pair in the scratch work dir; installed in the
+  build clone; this branch's records are its lineage, c327685f9).
+- Gate on CP1 (wasmtime 45.0.1, load 0.93):
+  | probe | pair 16 (e818d4d4) | CP1 (1a796d99) |
+  |---|---|---|
+  | P1 probe_c (`clojure.core/` heads) | fold helpers 2, SUM 500500 | fold helpers 2, SUM 500500 (3.2 s compile) |
+  | P1 probe_q (`cohost.core/` heads) | fold helpers 0, SUM 500500 | **fold helpers 2, SUM 500500** (4.1 s) |
+  | amprobe | ArityException (4) via the value | unchanged (not in CP1) |
+- The vanilla no-regression rows: the first gate run died on a harness defect — every `vs mesh` run on BOTH pairs rc 1
+  (`wasm-threads/transform.py` runs native `wasm2wat`, not on the gate's PATH; and `vs mesh` reads the data path as given,
+  so it is passed absolute). Fixed in cp1-gate.sh; miniature on CP1: 2,000 rows, stations=405. Re-run in progress.
