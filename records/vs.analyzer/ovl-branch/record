@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/ovl-branch
+source src/vs/analyzer.vs
+span sha256:4176938ac20b7039aa297e98224289090700ad09b5bdeb06da78c14003d92fc9 337
+module fn fn.wasm sha256:d065f27d3cd37360f7b2aa8423f8753d349fbf7d11871ff73632a32afb5eca46 1778 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 5 "let"
+leaf fn 6 "vs.analyzer/reader-symbol"
+leaf fn 7 "vs.analyzer/make-list"
+inline vs.analyzer/__vs-jsConcat
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/form-slice
+layout value
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

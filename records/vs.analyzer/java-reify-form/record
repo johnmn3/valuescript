@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/java-reify-form
 source src/vs/analyzer.vs
-span sha256:ed7872e045475fbee71ef5ce85a50f7c950ff3eeb485821c92aecb9f8f7dee41 462
-module fn fn.wasm sha256:724215fc587d40576a3ad180f4f067d4ddd040e6b22435c68bba9524e5fd6d6b 1117 kind=1
+span sha256:072075aa156ae9bdc2a4128adada73c0889c7224d270c1ffa92fdb2bda8b40f7 485
+module fn fn.wasm sha256:8d33bdcdf51cb493447418f8abdccc9e13f71c41e7315e91471410f033ee8bcd 1159 kind=1
 leaf fn 0 "--vs-reify/"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
@@ -12,7 +12,8 @@ leaf fn 5 "vs.analyzer/java-type-part"
 leaf fn 6 "--vs-java"
 leaf fn 7 "/reify__"
 leaf fn 8 ".reify__"
-leaf fn 9 "vs.macros/expand-reify-leg"
+leaf fn 9 "vs.analyzer/java-merge-overloads"
+leaf fn 10 "vs.macros/expand-reify-leg"
 inline vs.analyzer/java-reify-site!
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/ovl-merge
+source src/vs/analyzer.vs
+span sha256:52f04e13b10f86cfbce45e89c302fb7be4c0f2fb9b60f2e5aac1e1f27cdfe3e6 772
+module fn fn.wasm sha256:49c9baaba98dcc9213f650d634b16ee71addef0a4b29727712ecef9fe177a271 1934 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "ovl__"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/reader-symbol"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/ovl-test"
+leaf fn 9 "vs.analyzer/ovl-branch"
+leaf fn 10 "values-equal"
+leaf fn 11 "if"
+leaf fn 12 "vs.analyzer/make-list"
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/accumulator-4
+layout value
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

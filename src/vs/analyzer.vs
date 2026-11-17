@@ -8122,6 +8122,78 @@
                      any)
             :else (recur (+ i 1) java acc any)))))))
 
+;; THE OVERLOADS BY TYPE (the macro lane U3, 2026-11-17). A Java interface may declare one method name at one arity
+;; twice, told apart by parameter type — java.util.List's remove(int) / remove(Object) — and a deftype or reify
+;; implements both, each hinted (Clojure requires it: "Must hint overloaded method"). One value model has one fn per
+;; name and arity, so the specs of a name and arity are merged into ONE spec whose body picks the overload at run time
+;; as Java's resolution does for these types: a spec whose parameters carry a primitive hint (^int ^long ^short ^byte
+;; ^double ^float → number?, ^char → char?, ^boolean → boolean?) is taken when its hinted arguments are of that kind,
+;; tried in the order written; the first spec with no primitive hint (an Object, a class) is the rest, else the last.
+;; Each branch is (let [<its params> <the merged params>] <its body>). MEASURED before (image ada4c932): sem/ov1 — "Can't
+;; have 2 overloads with same arity"; eve.flat.chunk's four defseqhandle handles (java.util.List) the same, four rows
+(defn ovl-simple? [s]
+  (and (form-list? s) (> (form-count s) 1) (reader-symbol? (form-nth s 0)) (form-vector? (form-nth s 1))))
+(defn ovl-key [s] (str (reader-symbol-name (form-nth s 0)) "/" (form-count (form-nth s 1))))
+(defn ovl-prim-pred [p]
+  (let [m (if (reader-symbol? p) (reader-symbol-meta p) nil)
+        t (if m (vs.analyzer-scope/meta-get m "tag") nil)
+        nm (cond (reader-symbol? t) (reader-symbol-name t) (js-string? t) t :else nil)]
+    (cond (nil? nm) nil
+          (or (= nm "int") (= nm "long") (= nm "short") (= nm "byte") (= nm "double") (= nm "float")) "number?"
+          (= nm "char") "char?"
+          (= nm "boolean") "boolean?"
+          :else nil)))
+;; the spec's test over the merged params ps: (and (number? ovl__1) …) of its primitive-hinted params, nil when none
+(defn ovl-test [s ps]
+  (let [pv (form-nth s 1) n (form-count pv)]
+    (loop [i 0 acc (reader-accum-new) k 0]
+      (if (< i n)
+        (let [pr (ovl-prim-pred (form-nth pv i))]
+          (if (nil? pr)
+            (recur (+ i 1) acc k)
+            (recur (+ i 1) (reader-accum-push acc (make-list (accumulator-2 (reader-symbol pr) (form-nth ps i)))) (+ k 1))))
+        (cond (= k 0) nil
+              (= k 1) (form-nth acc 0)
+              :else (make-list (__vs-jsConcat (accumulator-1 (reader-symbol "and")) acc)))))))
+(defn ovl-branch [s ps]
+  (let [pv (form-nth s 1) n (form-count pv)
+        bv (loop [i 0 a (reader-accum-new)]
+             (if (< i n) (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth pv i)) (form-nth ps i))) (make-vector a)))]
+    (make-list (__vs-jsConcat (accumulator-2 (reader-symbol "let") bv) (form-slice s 2)))))
+(defn ovl-merge [grp]
+  (let [s0 (form-nth grp 0)
+        n (form-count grp)
+        np (form-count (form-nth s0 1))
+        ps (loop [i 0 a (reader-accum-new)] (if (< i np) (recur (+ i 1) (reader-accum-push a (reader-symbol (str "ovl__" i)))) (make-vector a)))
+        dflt (loop [i 0] (cond (>= i n) (- n 1) (nil? (ovl-test (form-nth grp i) ps)) i :else (recur (+ i 1))))
+        body (loop [i (- n 1) acc (ovl-branch (form-nth grp dflt) ps)]
+               (if (< i 0)
+                 acc
+                 (let [t (if (= i dflt) nil (ovl-test (form-nth grp i) ps))]
+                   (recur (- i 1) (if (nil? t) acc (make-list (accumulator-4 (reader-symbol "if") t (ovl-branch (form-nth grp i) ps) acc)))))))]
+    (make-list (accumulator-3 (form-nth s0 0) ps body))))
+;; the method specs (a vector form) with each name-and-arity group of two or more merged, at its first spec's place
+(defn java-merge-overloads [specs]
+  (let [n (form-count specs)]
+    (loop [i 0 acc (reader-accum-new)]
+      (if (>= i n)
+        (make-vector acc)
+        (let [s (form-nth specs i)]
+          (if (not (ovl-simple? s))
+            (recur (+ i 1) (reader-accum-push acc s))
+            (let [k (ovl-key s)
+                  seen (loop [j 0] (cond (>= j i) false
+                                         (let [t (form-nth specs j)] (and (ovl-simple? t) (= (ovl-key t) k))) true
+                                         :else (recur (+ j 1))))]
+              (if seen
+                (recur (+ i 1) acc)
+                (let [grp (loop [j i g (reader-accum-new)]
+                            (if (>= j n)
+                              (make-vector g)
+                              (let [t (form-nth specs j)]
+                                (recur (+ j 1) (if (and (ovl-simple? t) (= (ovl-key t) k)) (reader-accum-push g t) g)))))]
+                  (recur (+ i 1) (reader-accum-push acc (if (= (form-count grp) 1) s (ovl-merge grp)))))))))))))
+
 ;; (deftype T [f …] …) with a Java block → (do <the deftype of its protocol blocks> (vs.interop/register-class! …))
 (defn java-deftype-form [form type-name ns mut]
   (let [nsn   (vs.analyzer-scope/nsc-name ns)
@@ -8131,7 +8203,7 @@
     (make-list (accumulator-3 (reader-symbol "do")
                               (vs.macros/expand-deftype-leg-k (str nsn "/" type-name) type-name pform mut kind)
                               (vs.macros/expand-java-type-leg (str nsn "." type-name) (java-type-part form 3 ns 1)
-                                                              (form-nth form 2) (java-type-part form 3 ns 2) mut)))))
+                                                              (form-nth form 2) (java-merge-overloads (java-type-part form 3 ns 2)) mut)))))
 
 ;; (reify …) — a bare `reify` no local, def or refer of this ns names
 (defn java-reify-form? [head scope ns]
@@ -8153,7 +8225,7 @@
     (if java? (vs.analyzer-scope/nsc-add-def! ns "--vs-java") nil)
     (vs.macros/expand-reify-leg (str nsn "/reify__" k) (str nsn ".reify__" k)
                                 (java-type-part form 1 ns 0) (java-type-part form 1 ns 1)
-                                (java-type-part form 1 ns 2) java?)))
+                                (java-merge-overloads (java-type-part form 1 ns 2)) java?)))
 
 ;; (C/.m x args…): Clojure 1.12's qualified instance method — the method m of class C on x, as (.m x args…) calls it
 ;; (one value model: the class names no other dispatch). MEASURED before (UP1 finish, the b9 builder): (String/.length

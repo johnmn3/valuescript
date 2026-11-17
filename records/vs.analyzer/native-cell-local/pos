@@ -15,5 +15,14 @@ vs-pos 1 relative
 1233 2 2 3 6 9
 1235 2 5 24 5 44
 1249 2 5 5 5 45 vs.analyzer/scope-local
+1292 2 -127 41 -127 61
+1304 2 -127 35 -127 62
+1317 2 5 5 5 45 vs.analyzer/scope-local
+1372 2 -127 63 -127 113
+1384 2 5 5 5 45 vs.analyzer/scope-local
+1408 2 -127 84 -127 106
+1432 2 5 5 5 45 vs.analyzer/scope-local
+1480 2 -125 51 -125 73
+1505 2 5 5 5 45 vs.analyzer/scope-local
 1520 2 2 3 6 9
 1526 0 0 0 0 0

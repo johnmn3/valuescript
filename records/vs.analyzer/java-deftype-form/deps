@@ -5,6 +5,7 @@ vs.analyzer/__vs-jsConcat
 vs.analyzer/accumulator-3
 vs.analyzer/deftype-kind
 vs.analyzer/form-slice
+vs.analyzer/java-merge-overloads
 vs.analyzer/java-type-part
 vs.analyzer/make-list
 vs.analyzer/reader-symbol
