@@ -577,3 +577,13 @@ compile with no trap. So the reading works and the image's link walk dies in the
   two halves together — the same symptom as CP5's builder (traps at the link stage of a 2-form compile).
 - **Run 7:** pair 16's builder mints again (CP5_MINTER=p16, CP5_MINT=files: core, analyzer, jit_wasm, wasm/backend), the
   emitter's two halves together, $sst_p excluding tuples, R8's kernel and runtime.
+- 2:15 PM ET — **run 7** (pair 16's builder minting core / analyzer / jit_wasm / backend, the emitter's two halves
+  together, $sst_p without tuples, R8's kernel and runtime): ports re-encoded, mint 648 s, check 10,267 · stale 0 ·
+  doubled 0, link 319 s — land FATAL, the `core` verb traps at the same address 0x64656b63. So the emitter halves are not it.
+- **Baseline re-derived on this box (phantom rule):** R8's committed builder 8b8f1407 runs the `core` verb with an empty
+  drop list (rc 0, valuescript-core.wasm 5,315,031 B); run 7's builder traps on it with an EMPTY drop list too (rc 134,
+  0x64656b63) — so the drop list was never the cause and probes A-C's verdicts stand: with R8's kernel AND R8's ports
+  (probe C) the trap remains. The defect is in the corpus sources (CP5's vs R8's).
+- **Corpus probes** (probe-corpus.sh: chosen corpus files from a ref, minted over CP5's checked records, linked, the core
+  verb with an empty drop list). Probe D: core.vs from origin/1brc (drops this lane's CP3 and the struct-key line) —
+  running 2:17 PM ET.
