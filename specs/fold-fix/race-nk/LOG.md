@@ -897,3 +897,14 @@ no other core fn in value position; closures are used in 85 analyzer places). FI
 until R7.2 lands (it cannot compile vanilla-shaped programs); r7/r72-build.sh, then r7/r72-after.sh.
 LOST TIME, charged to this lane: two landings (R7.1 ~15 min, R7.2 ~15 min) for defects an analyzer-path test would have
 caught before R7 — the gate's design gap (it tested the emitted shapes by hand, never the analyzer's rewrite).
+
+## 2026-11-17 12:58 AM ET — third defect (U1's measurement): core's flat-map-get traps on every string key (RUN-TRIP … quot); R7.2 restarted carrying it
+U1 (flat-u1 9ce362d22, probe specs/fold-fix/race-nk/flat/u1/u1x.vs over r7/sem/sem50.txt, the R7 pair): (vs.core/flat-map-get
+M "Ülu" nil) on a real FlatMap → RUN-TRIP form 370 quot; a keyword key (answered before the loop) passes; the same search
+as a program defn answers right. Re-derived here (TREE): core.vs:17558 `(let [mid (quot (+ lo hi) 2)` — core spells
+division num-quot, a bare quot in vs.core is a call by name no row serves; every other operator in the VSF core forms
+is one core uses (checked: *, +, -, <, =, bit-and, unsigned-bit-shift-right, the rt-* rows). FIX: (unsigned-bit-shift-right
+(+ lo hi) 1). The R7.2 build (started 12:55 AM ET, in its mint) was stopped and restarted carrying it (rule 22: a change
+found mid-build restarts the build); R7.2 now mints analyzer + core. The killed run had left the clone's core_vars.vs on
+the pinned roster (the driver restores it only on its own exits) — restored from its saved copy before the restart.
+Noted, not this lane's: core.vs:20745 `(quot (rt-extcid-sha-off) 4)` in the child-image cache is the same latent trip.
