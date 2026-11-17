@@ -233,3 +233,4 @@ flat-map-row-g; new flat-map-type-key, flat-map-rec; (declare rt-typed-t).
   ({:keys [mn]}) take no ROW site (rd-row-type and rd-row-get? read exactly the 1BRC shape); they run as written.
 - Not measured: flat-map-geom's cost on a typed chunk per call (a registry find and the type word on each get through
   U1's arms) — the cursor sites pay it once a site.
+CORRECTION (10:11 AM ET): the heading above says 10:35 AM ET; it was written at 10:10 AM ET (`TZ=America/New_York date`).
