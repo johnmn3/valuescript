@@ -931,3 +931,17 @@ R7.2 (builder 654a25a1, installed), provenance: valuescript 1brc-race-nice-kelle
   the cursor reads and the HAMT the force builds under the later ones, B's (= cursor-order keys) true included.
 - vanilla v500k 4w hash 9259dd6c5f124c92 = cfast's. Phases under load1 4.27 (three lanes running): store hits fold 5–7,
   format 7–8 ms — not a measurement; the repeat / cold tables run on a quiet box (r7/r7-bars.sh) after wave 1.
+
+## 2026-11-17 1:29 AM ET — wave 1: U2b reported DONE (eve flat-u2b, 7 commits on 3b656fea20, ledger doc/flat/lanes/status/U2b.md)
+Its claims, to be re-derived at collation (merged with U2a, at the merge's own commit): the JVM root (a static class
+emitted with clojure.asm making exact VarHandle calls — Clojure cannot call a VarHandle's get/set itself; Arrays
+compares; an IPersistentVector tuple view) and the ClojureScript root (DataView reads, a fixed-arity fromCharCode for
+short ASCII utf8 — 18–19 ns vs TextDecoder's 80–84 — and a DataView-backed tuple; a typed-array view measured no
+faster and costs 15 ns to make); contract tests 12 / 11 tests, 62,889 / 69,906 assertions, 0 failures (JVM / Node), and
+U2a's conformance test 264 assertions, 0 failures, over both roots. Seam micro-bench (ns/op, portable / fast, load1
+3.8–5.2, indicative): JVM i64 read 10.7 / 5.1, tuple reduce 25.2 / 9.7 per element, tuple make+nth 158.7 / 10.5;
+Node i64 77.5 / 29.4, key-cmp search 2,380 / 432 per key, tuple reduce 24.3 / 2.6. flatx end to end (µs, through U2a's
+chunk.cljc): unchanged by the fast roots on both hosts (JVM get ×407 1,000 / 1,025, pack 7,031 / 6,709) — the time is
+in digesting and chunk.cljc's own reflection, not the byte layer; that is the next eve target. Findings for collation:
+bb's portable writer pays 13–16 µs a byte in aset (aset-byte 47 ns: one call), nbb / scittle cannot load the js root
+(SCI's deftype takes no cljs core protocol), the U+FEFF and surrogate decode differences JDK vs TextDecoder (pinned).
