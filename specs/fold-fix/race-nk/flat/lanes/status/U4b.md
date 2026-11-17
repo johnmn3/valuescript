@@ -122,3 +122,21 @@ eve's JVM reader over this file (r7-era xp/vsfread.clj) is NOT run here — eve 
 is committed for it. Expected there: the chunk opens (TYPES is an optional bit, the table is offset-addressed), the map
 reads as before, and its rows read as VECTORS — the rows are i64 COL tuples, not typed MAP nodes; eve answers records
 only for typed nodes (FORMAT-V1 §6). Named, not built: rows as eve-typed nodes (see NOT DONE).
+
+## 2026-11-17 10:05 AM ET — TIMING round 1 (probes WITH their checks): the answer's phases equal, the wall is the checks'
+Provenance: R8, flat-u4b b1ee24f8f's probes u4brec.vs / u4bvec.vs (cached compiles), `VS_MESH_FOLD=<1|0> vs mesh
+<probe> --workers W -- <in> -`, 3 interleaved rounds, load1 1.75–1.85 (quiet for this box). Every hash = cfast's.
+Best of 3 (ms): wall · fold-ms · fmt-ms (the probe's own phases, as vanilla's MAIN line times them)
+| row | rec | vec |
+|---|---|---|
+| v500k 1w repeat | 222 · 5 · 15 | 125 · 4 · 8 |
+| v500k 1w cold | 201 · 20 · 12 | 135 · 19 · 8 |
+| v500k 4w repeat | 178 · 4 · 8 | 122 · 4 · 8 |
+| v500k 4w cold | 247 · 17 · 8 | 175 · 18 · 9 |
+| m5 1w repeat | 192 · 4 · 9 | 144 · 5 · 9 |
+| m5 1w cold | 311 · 134 · 8 | 266 · 136 · 9 |
+| m5 4w repeat | 208 · 4 · 9 | 127 · 5 · 9 |
+| m5 4w cold | 281 · 72 · 8 | 191 · 65 · 10 |
+fold and format equal within a millisecond (v500k 1w's format aside: 12–15 vs 8, re-measured below); the wall's 50–80 ms
+is the probe's CHECK section, which in rec mode builds a record per get / per forced row (x-flat-map->map, 407 gets each
+with its geometry) — not the answer path. So round 2 measures the answer alone (lean) and the load itself (micro).
