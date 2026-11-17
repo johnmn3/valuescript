@@ -731,3 +731,15 @@ loops of exactly what the rewrite would emit: vs-keys / vs-vals arrays, inline b
   the var lookup are the cost. A cursor that keeps the CONTAINER NODE once and reads its elements raw (the node holds
   them; the guard once per node) is what removes it — a change to the keep-on-read rule, the operator's call. The
   var-read cache (resolve the var once per site, read its root after) changes no memory rule.
+
+## 2026-11-16 11:01 PM ET — CORRECTION (direction: I blamed the wrong cost; the operator approved a change on it)
+The 10:53 PM entry said each element READ keeps the element into the reading scope (0.85 µs a read). Wrong. The probe
+loop read a TOP-LEVEL def (v) on every iteration; with v bound to a local first (bin/varmb.vs, 100 ops of 407, R6 pair):
+nth-only 318 → 107 µs (0.78 → 0.26 µs an element); nth of nth 152; a long-hinted sum 152; a boxed sum 408. So: an
+element read is ~0.26 µs and keeps nothing; a top-level var reference costs ~0.5 µs (lookup-value by name + the deref's
+keep, which materializes the iteration's scope each time); boxing a growing sum ~0.6 µs a step. vec_nth_off (vec.vs)
+confirms it: a trie walk and eve_slot_child, no keep.
+CONSEQUENCE: the "borrowed reads under a kept node" change the operator approved at 10:59 PM ET targets a cost that is
+not there; it is NOT built. In vanilla's repeat run var reads are 0.2% (lookup-value) / 1.5% (rt-var-of) — not that run's
+lever either (perf rep3, 30 runs). Its residue is allocation-driven: format's str building, boxing, the map build
+(rt-row-map 11.6%: value vectors 47%, HAMT 21%), def interning (~15%), each paying THE TALLY's scope cycle.
