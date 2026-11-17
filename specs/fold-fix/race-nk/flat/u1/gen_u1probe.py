@@ -13,7 +13,8 @@ Modes (argv[1]):
          dispatch form renamed x--<name>; every new flat-* form x--<name>; every other core name it calls reached as
          vs.core/<name>, which the installed pair serves), so the arms U1 adds are run, text as written, before a landing.
 
-   python3 gen_u1probe.py base|x <src/vs dir> > probe.vs
+   python3 gen_u1probe.py base <src/vs dir> > probe.vs
+   python3 gen_u1probe.py x <src/vs dir> <R7's core.vs> > probe.vs
    vs mesh probe.vs --workers 1 -- <input.txt> [<first op index>]"""
 import re, sys, os
 MODE, S = sys.argv[1], sys.argv[2]
@@ -83,11 +84,22 @@ BASE = {
 }
 X = {}
 if MODE == 'x':
+    # the core forms U1 added or changed: top-level defns of <src>/core.vs whose text differs from argv[3]'s (R7's core)
     sys.path.insert(0, HERE)
     import u1_extract
-    xforms, X = u1_extract.extract(core)
+    old = open(sys.argv[3], encoding='utf-8').read()
+    def dtexts(t):
+        d = {}
+        for f in u1_extract.top_forms(t):
+            nm = u1_extract.defname(f)
+            if nm and nm not in d: d[nm] = t[f.a:f.b]
+        return d
+    dn, do = dtexts(core), dtexts(old)
+    changed = [n for n in dn if dn[n] != do.get(n)]
+    xforms, X, skipped, prefixed = u1_extract.extract(core, changed=changed)
+    sys.stderr.write(f'x mode: {len(changed)} changed core defns; not carried: {skipped}\nprefixed vs.core/: {prefixed}\n')
     out.append(';; ── U1 core forms as program defns (u1_extract.py) ──\n')
-    out.extend(f + '\n' for f in xforms)
+    out.extend(xforms)
 pre = dict(BASE)
 pre.update(X)
 for nm, body in pre.items():

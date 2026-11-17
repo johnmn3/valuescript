@@ -17489,10 +17489,6 @@
                      (prog--keyword--1 (prog--str--2 "vs-lay-" (rt-str-hash32 (prog-h-shape-sig q names types)))))
         (rt-var-set! " vs-flat-map-shape" sh)
         (rt-var-set! " vs-flat-map?" (fn [x] (= (rt-struct-shape x) sh)))
-        ;; RACE-NK FLAT U1: the hooks program_runtime's rows call for a flat map ($pitems, $cnt, $eqv_m, $wide_of)
-        (rt-var-set! " vs-flat-map-items" (fn [x] (flat-map-items x)))
-        (rt-var-set! " vs-flat-map-count" (fn [x] (flat-map-n x)))
-        (rt-var-set! " vs-flat-map-eq" (fn [a b s] (if (flat-map? a) (flat-map-equiv a b s) (flat-map-equiv b a s))))
         sh)
       id)))
 ;; is x a FlatMap: a struct block of its shape (false before any was built)
@@ -17502,8 +17498,15 @@
       (if (rt-nil? h) false (rt-truthy? (rt-call1 h x))))
     false))
 ;; the builder: one struct block, both fields written before it is answered (the leaves are __row-flat's, whole)
+;; RACE-NK FLAT U1: the hooks program_runtime's rows call for a flat map ($pitems and $wide_of its items, $cnt its rows,
+;; $eqv_m its =), installed by the builder whenever they are absent, so every flat map that exists has them
+(defn flat-map-hooks! []
+  (rt-var-set! " vs-flat-map-items" (fn [x] (flat-map-items x)))
+  (rt-var-set! " vs-flat-map-count" (fn [x] (flat-map-n x)))
+  (rt-var-set! " vs-flat-map-eq" (fn [a b s] (if (flat-map? a) (flat-map-equiv a b s) (flat-map-equiv b a s)))))
 (defn flat-map [chunk order]
-  (let [sh (flat-map-shape)
+  (let [_ (if (rt-nil? (rt-var-find " vs-flat-map-eq")) (flat-map-hooks!) (rt-nil))
+        sh (flat-map-shape)
         s (rt-struct-alloc-t sh (rt-var-find " vs-flat-map-word") (rt-var-find " vs-flat-map-lay") 0)]
     (rt-struct-set-mut s 0 chunk)
     (rt-struct-set-mut s 1 order)

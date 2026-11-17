@@ -8282,6 +8282,10 @@
               (recur (+ i 1) f ix)))
           (make-vector (accumulator-2 (make-vector ix) f)))))
     (make-vector (accumulator-2 (make-vector (reader-accum-new)) form))))
+;; RACE-NK FLAT U1: is vars[i] a flat def — a FlatMap is a full citizen of vs.core (every read answers as the HAMT of its
+;; entries, every write promotes), so the force is no longer needed for correctness and a flat def is never forced; its
+;; cursor sites stay, the fast path
+(defn rd-flat-var? [vars i] (= (form-nth (form-nth vars i) 1) "flat"))
 (defn rd-fc-in? [ixs i]
   (loop [j 0] (if (< j (form-count ixs)) (if (= (form-nth ixs j) i) true (recur (+ j 1))) false)))
 
@@ -8309,7 +8313,9 @@
                         k
                         (if (rd-fc-in? fix i)
                           k
-                          (if (if dyn true (rd-reads? form (form-nth (form-nth vars i) 0) false)) (+ k 1) k))))
+                          (if (rd-flat-var? vars i)
+                            k   ;; RACE-NK FLAT U1: a flat def is never forced — every read of a FlatMap answers as its HAMT
+                            (if (if dyn true (rd-reads? form (form-nth (form-nth vars i) 0) false)) (+ k 1) k)))))
                k))
         base (cond
                (not (nil? plan)) (do (rd-fc-record! form plan nsn) (rd-site-form form plan ns (form-nth (form-nth vars ai) 0)))
@@ -8326,7 +8332,7 @@
                       (recur (+ i 1)
                              (if (= i ai)
                                a
-                               (if (rd-fc-in? fix i)
+                               (if (if (rd-fc-in? fix i) true (rd-flat-var? vars i))   ;; RACE-NK FLAT U1: no force of a flat def
                                  a
                                  (if (if dyn true (rd-reads? form (form-nth e 0) false))
                                    (do (rd-trace! (str "force " (form-nth e 2) "/" (form-nth e 0) " before a form that may read it"))
