@@ -650,3 +650,28 @@ emitters), this lane's U1 (F1's identity of cohost.core), CP2 (the reader's vs d
 (doseq hygiene), the launcher's quoted-require rule. Held out: the 1brc line's post-R8 delta (U4b, 27a67560a, 68a42064c —
 race-nk's R9) and the vs-cohost line's kernel fixes (FLAGS keystream, shape seal) and its sentinel-negation drop.
 Next: the tests the change names, then cohost on CP5c.
+
+## 2026-11-17 4:36–4:45 PM ET — CP5c's named tests
+Harness defects fixed first (mine): term/hosts/c/vs-embed was a pre-merge binary (built 1:21 AM) without `vs-embed mesh
+--cache-entry`, which the launcher's mesh run cache calls — every `vs mesh` exited 2 in ~6 ms (no answer, not a wrong one);
+rebuilt from the current sources (term/hosts/c/build). probe_q needs its cohost.core stub beside it (cp1-gate.sh copies it).
+- swap_non_atom_pin_test PASS · struct_value_digest_test PASS · CP4's doseq gate rows A-F right · **U1 probe_q: F1 arms on
+  cohost.core's spelling — fold-helpers 2, SUM 500500 OK.**
+- **vanilla_stream through vs mesh, every answer hash = cfast's:** v500k w1 best 35 / median 40 ms, w4 33 / 33; m5 w1 33 / 34,
+  w4 34 / 36 (load 1.2). These are REPEAT runs — the fold store serves them (m5: `MAIN rows 5000000 … fold-ms 7`); cold
+  numbers are the par/fuse measurement's, with the cache off.
+- struct_value_test 118/119: FAIL `(not= (hash (P. 1 2)) (hash (P2. 1 2)))` — two types of one field list hash alike: the
+  shape digest that seeds $wide_struct (sstruct.vs ss_shape_seal) is in the deferred kernel unit. `=` tells them apart.
+- **reader_cond_vs_feature_test WALLED** (compile rc 134: trap in vs.analyzer/vs-analyze-literal). Re-derived: R8's own
+  builder 8b8f1407 walls identically; CP4's 7176f6ca passes. So CP5c inherited it from R8 — the reader-sentinel defect the
+  vs-cohost line measured (e32dcdb50: tally.vs Unit E made the sentinels' kinds freeable; a negated sentinel word is no block
+  to a scope's keep, so the toss frees it under the reader — an unselected #? or a #_ breaks reading). Cohost's sources are
+  full of #?(:vs …): the boot program would meet it.
+
+### CP6 — the second half of the sentinel sequence, CHANGE LIST FROZEN (rule 22)
+CP5c's builder already carries eba8a8af1's emitter arm in both emitters (the first half, the vs-cohost line's 6235484725
+landing). CP6: (1) program_runtime.vs drops the negation (e32dcdb50's $sbox: the plain offset); (2) the port re-encoded,
+CP5c's builder 808b22d4 installed; (3) the UNIVERSE re-minted by CP5c's builder into a fresh root seeded with the kernel
+ports (the reader's sentinel tests then compile through the new arm; 808b22d4 becomes the builder of record — a per-file
+re-mint would record `diverged=` against e818d4d4 and read STALE); (4) check, link, land (SPEED-GATE against CP5c).
+Tests: reader_cond_vs_feature_test, reader_skip_runtime_test, the doseq gate, U1's probe, vanilla mesh = cfast.
