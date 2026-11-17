@@ -96,6 +96,23 @@ ANALYZER_EMITTED = {
     "prog-h-field-get": [["inst", "k"]], "prog-h-field-set!": [["inst", "k", "nm", "v"]], "prog-h-raw-get": [["inst", "k"]],
     "prog-h-fieldable?": [["x"]], "prog-h-field-cell": [["v"]], "prog-h-cell-get": [["c"]], "prog-h-cell-put!": [["c", "v"]],
     "prog-h-io!": [["msg"]], "prog-h-clojure-version": [[]], "prog-h-loaded-libs": [[]], "prog-h-local-var": [[]],
+    # cohost on the VS kernel (2026-11-17): the rest of the same set difference on this tree — the rows a deftype /
+    # defrecord / defprotocol / extend expansion and a record's field read emit (macros.vs expand-deftype*, the
+    # protocol tables), `ns` / `use`'s loads and the typed-struct rows. MEASURED without them: the in-program REPL's
+    # `(require 'cohost.io)` stopped with `Unable to resolve symbol: vs.core/prog-h-type-def!` (a defrecord), a map
+    # dissoc with `vs.core/rt-drop-own`. Arities are core.vs's defns and program_runtime.vs's `prog:vs.core/` exports.
+    "core-proto-extend!": [["p", "tk", "mname", "f"]], "prog-h-in-ns": [["nm"]], "prog-h-lift-install!": [[]],
+    "prog-h-ns-load!": [["nm", "aliases", "excl", "refers", "onlys"]], "prog-h-ns-load-libs!": [["names"]],
+    "prog-h-pp-formatter": [["fmt"]], "prog-h-pp-formatter-out": [["fmt"]], "prog-h-pr-install!": [[]],
+    "prog-h-proto-find": [["t", "x"]], "prog-h-proto-type!": [["p", "tk", "inline"]],
+    "prog-h-ptab-put!": [["p", "mn", "tk", "f"]], "prog-h-ptab-reg!": [["p", "mn", "tab"]],
+    "prog-h-rec-ext": [["r", "m", "e"]], "prog-h-rec-extmap": [["r"]], "prog-h-set-prop!": [["o", "k", "v"]],
+    "prog-h-sr-nokv": [["k"]], "prog-h-type-def!": [["qname"]], "prog-h-type-key": [["t"]],
+    "prog-h-type-shape!": [["qname", "names", "types"]], "prog-h-use!": [["cur", "target", "onlys", "excludes"]],
+    "rt-drop-own": [["v"]], "rt-field": [["x", "lid", "ak", "kw"]], "rt-field2": [["x", "l1", "a1", "l2", "a2", "kw"]],
+    "rt-ns-cur": [["s"]], "rt-ns-of": [["s"]], "rt-ptab-fn": [["tab", "x"]], "rt-stream-std": [["k"]],
+    "rt-struct-alloc-t": [["shape", "w", "lay"]], "rt-struct-set-mut": [["s", "i", "v"]],
+    "rt-supersede": [["old", "new"]], "rt-typed-t": [["m", "k", "w"]],
     "num-even?": [["x"]], "num-odd?": [["x"]], "num-zero?": [["x"]], "num-pos?": [["x"]], "num-neg?": [["x"]],
     "num-float?": [["x"]], "num-integer?": [["x"]], "num-nat-int?": [["x"]], "num-neg-int?": [["x"]],
     "num-pos-int?": [["x"]], "num-rational?": [["x"]],
