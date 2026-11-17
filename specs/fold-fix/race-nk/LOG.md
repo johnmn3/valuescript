@@ -1212,3 +1212,16 @@ r9/r9-rbisect-forms.sh (with each def's record dir from R8's tree; link + land; 
 U4b's 41 analyzer forms: G2 the helper text (rd-tpl-vsf/19/20, rd-helper-forms, rd-row-prelude, rd-names-free?) ·
 G1 the cursor sites (rd-fc-*, rd-step-rt) · G3 the ROW plan / F1 (f1-qverdict, f6-row-*, rd-merge*, rd-row-*,
 rd-site-*). G2 running.
+
+## 2026-11-17 1:12 PM ET — bisect to ONE def: U4b's rd-tpl-vsf (16,137 B) makes the builder's core verb fault; R9d splits it
+G2 (13:01): U4b's helper-text forms at R8 → core verb PASSES (land rc 0). vsf (13:10): ONLY rd-tpl-vsf at R8's text
+(15,453 B) → core verb PASSES (the land then stopped at its speed gate, 7.11 / 6.80 s = 1.05, the box's run-to-run band —
+not this defect). Measured, not the trigger: the word "cked" (the fault address 0x64656b63) sits at the same aligned
+offsets in R8's and R9's text (`unchecked-add`), so the CONTENT of the text is not what differs — its SIZE is
+(rd-tpl-vsf is the corpus's only string literal over 12 KB). Read and ruled out: lk_leafp's baked-leaf index (≤ 4,096 B
+leaves), lk_rowadd's and the segment list's 16,384 capacity checks (each `die`s, never a silent overrun). The builder's
+limit itself — a string constant somewhere above 15,453 B faulting `valuescript.wasm core` — is NAMED as its own unit
+(repro: the R9c builder /home/user/w/wt/r9c/link/land/core/valuescript.wasm, plain `core valuescript.wasm`, rc 134).
+R9d (r9/r9d-build.sh, started 1:12 PM ET): the helper text as two constants, rd-tpl-vsf (8,069 source chars) + rd-tpl-vsf2
+(8,068), joined in rd-helper-text — the text byte-identical — re-minting analyzer over R9c's records; the probe
+generators read both halves. A core verb that passes confirms SIZE as the trigger and lands R9 (without U3 (a)).
