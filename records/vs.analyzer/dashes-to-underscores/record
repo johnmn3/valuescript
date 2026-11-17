@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/dashes-to-underscores
+source src/vs/analyzer.vs
+span sha256:d036083a740433a865059ecad2028baae77d2ad4a3e35b0038731cbcdcf35806 268
+module fn fn.wasm sha256:cbd3ee07d33f670efdea1d4f4c997263b3c2fc41e78f811be56067056dcd6c74 723 kind=1
+leaf fn 0 ""
+leaf fn 1 "subs"
+leaf fn 2 "-"
+leaf fn 3 "values-equal"
+leaf fn 4 "_"
+leaf fn 5 "str"
+layout value
+minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39

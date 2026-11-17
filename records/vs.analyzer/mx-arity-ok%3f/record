@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/mx-arity-ok?
+source src/vs/analyzer.vs
+span sha256:7f697e405790384910188c553c5691e0380d683b2395b98e50a7bbd3ee4edf61 456
+module fn fn.wasm sha256:b62602076642b8cb5752660f46607ff2bb0526cee381628c3061be0327e9c846 1665 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "&"
+leaf fn 3 "values-equal"
+leaf fn 4 "greater-or-equal"
+inline vs.analyzer/mx-sym-named?
+layout value
+minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39

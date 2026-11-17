@@ -1,8 +1,10 @@
 == fn
 vs-pos 1 relative
 393 2 2 11 2 29 vs.analyzer/str-last-slash
-442 2 -4 62 -4 75
-647 2 2 11 2 29 vs.analyzer/str-last-slash
+438 2 -4 62 -4 75
+440 2 2 11 2 29 vs.analyzer/str-last-slash
+628 2 0 43 0 66
+645 2 2 11 2 29 vs.analyzer/str-last-slash
 648 2 2 3 3 106
 650 2 -10 76 -10 89
 656 2 -5 7 -5 17

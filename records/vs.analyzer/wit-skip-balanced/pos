@@ -5,7 +5,7 @@ vs-pos 1 relative
 876 2 3 9 3 55 or
 878 2 -8 13 -8 31 vs.analyzer/wit-token-text
 960 2 -28 94 -28 112 vs.analyzer/wit-token-text
-965 2 -26 15 -14 117 cond
+965 2 -10 13 -10 33 vs.analyzer/wit-token
 1025 2 -28 94 -28 112 vs.analyzer/wit-token-text
 1026 2 3 9 3 55 or
 1106 2 3 5 10 74

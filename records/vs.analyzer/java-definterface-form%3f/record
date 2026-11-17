@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/java-definterface-form?
+source src/vs/analyzer.vs
+span sha256:67c55be920e913fe75f7daf4ae93ac95be0f2b1d044cff28217cbb89cf65635c 438
+module fn fn.wasm sha256:4b0dc1a86156cb17d6ef42d53c1204a392ea577e6cdc9684c92a999b1d882c11 2348 kind=1
+leaf fn 0 "definterface"
+leaf fn 1 "values-equal"
+leaf fn 2 "form-count"
+leaf fn 3 "greater-than"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer-scope/sc-lookup"
+leaf fn 6 "vs.analyzer-scope/bind-scope"
+leaf fn 7 "local"
+leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 9 "vs.analyzer-scope/nsc-resolve"
+inline vs.analyzer/scope-local
+layout value
+minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39

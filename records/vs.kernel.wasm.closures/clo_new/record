@@ -6,4 +6,4 @@ module kbody k1.body sha256:a4f7dc3f317cab31a1410f144463be8fe5b6ea25cbcfa6c5382b
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "clo-new"
 layout kernel
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39
+minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39

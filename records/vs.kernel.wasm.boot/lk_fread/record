@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_fread
 source src/vs/kernel/wasm/boot.vs
 span sha256:d5657b7df12bfd9494cc8c6bd0cd7bcb05cb51217958ee61dbc097fa8e1ce986 2068
-module kbody k1.body sha256:5c5043fcbba15b20dd5d727230273787cc237122ab136b7d226f352f6fd5c9ee 286 mode=k1
+module kbody k1.body sha256:96a2c2b7de0b697f0ab1a79f812b630aaa4cd4477cb68ea313a5fc341f647304 286 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39

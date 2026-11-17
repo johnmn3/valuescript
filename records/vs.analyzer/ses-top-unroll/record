@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/ses-top-unroll
+source src/vs/analyzer.vs
+span sha256:e2134021aba8ba89f7d5d1a87146af6d7e2f3bb0ba6f4ce759ac22f65ce0013f 609
+module fn fn.wasm sha256:3c70d49e8123425d074e607d27aad051dfb3a48bcc9f0681fa26ad22f8646d66 1634 kind=1
+leaf fn 0 "vs.analyzer/ses-saw-defmacro"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/ses-top-forms"
+leaf fn 5 "form-count"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "values-equal"
+layout value
+minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39

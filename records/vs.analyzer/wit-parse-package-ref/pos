@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 334 2 2 3 12 42
-418 2 -13 15 -1 117 cond
+418 2 3 13 3 33 vs.analyzer/wit-token
 458 2 3 5 12 41
 460 2 4 13 4 31 vs.analyzer/wit-token-kind
 495 2 3 5 12 41
@@ -9,7 +9,7 @@ vs-pos 1 relative
 532 2 3 5 12 41
 534 2 7 9 7 20
 628 2 6 7 12 40 cond
-630 2 7 21 7 45 vs.analyzer/wit-parse-result
+630 2 -20 27 -20 45
 663 2 6 7 12 40 cond
 664 2 -11 42 -11 59 vs.analyzer/wit-parse-pos
 678 2 -6 33 -5 116
@@ -18,7 +18,7 @@ vs-pos 1 relative
 778 2 -4 63 -4 72
 782 2 -6 33 -5 116
 862 2 6 7 12 40 cond
-864 2 -20 5 -1 122
+864 2 8 39 8 63 vs.analyzer/wit-parse-result
 897 2 6 7 12 40 cond
 898 2 9 14 9 27
 912 2 9 9 9 45 and

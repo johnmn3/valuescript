@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 14
-434 2 2 3 8 67
+434 2 -3 29 -3 42 vs.analyzer-scope/bind-type
 440 2 4 13 4 28
 509 2 4 5 8 66
 511 2 5 7 8 65
@@ -14,5 +14,5 @@ vs-pos 1 relative
 845 2 8 11 8 63
 857 2 6 9 8 64
 858 2 5 7 8 65
-859 2 2 3 8 67
+859 2 -3 29 -3 42 vs.analyzer-scope/bind-type
 860 0 0 0 0 0

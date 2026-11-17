@@ -1,15 +1,20 @@
 vs-record 1
 name vs.analyzer/mx-env-map
 source src/vs/analyzer.vs
-span sha256:f66f8afd4a3a3c75f353047ca2cb30b009a6fd3e3f6079ab3a0f32403c279424 452
-module fn fn.wasm sha256:b79905337e68100e743bfff169c150406284dcf30f9f9bc0aecce6fe8a80b292 933 kind=1
-leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "vs.reader-host/makeMap"
-leaf fn 2 "vs.analyzer-scope/sc-local-names"
-leaf fn 3 "vs.analyzer-scope/sc-names-count"
+span sha256:d8be624fbf3234c2abfd7eda82350a4c2215b4da054ff63067af7f24067eac0f 1126
+module fn fn.wasm sha256:5a76e9f100d755b9de1dd004cb03b2e7b76696cd057341042c465ff7819dfafe 1292 kind=1
+leaf fn 0 "vs.analyzer-scope/sc-local-names"
+leaf fn 1 "vs.analyzer-scope/sc-names-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "vs.analyzer-scope/sc-names-at"
 leaf fn 5 "vs.reader-host/sym"
 leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "name"
+leaf fn 8 "vs.analyzer/accumulator-2"
+leaf fn 9 "vs.analyzer/reader-map"
+leaf fn 10 "vs.reader-host/makeMap"
+inline vs.analyzer/kw-map-form
 inline vs.analyzer/reader-map
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39

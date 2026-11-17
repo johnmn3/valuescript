@@ -28,7 +28,8 @@ vs-pos 1 relative
 2015 2 -19 49 -19 68
 2198 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
 2224 2 -23 9 -23 23
-2236 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
+2236 2 -21 49 -21 72
+2249 2 2 32 2 86 vs.analyzer/cljs-reserved-in?
 2524 2 -1 13 -1 23
 2528 2 2 7 2 87 and
 2608 2 2 3 2 109

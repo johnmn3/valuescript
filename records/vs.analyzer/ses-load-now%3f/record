@@ -1,17 +1,20 @@
 vs-record 1
 name vs.analyzer/ses-load-now?
 source src/vs/analyzer.vs
-span sha256:23b35f4f6b047ad3a04fa973a0835b3424a9328ca9f0bda691528ea6538669b2 763
-module fn fn.wasm sha256:2a6ed95ab343bb7c82ee9aa35b1ff04a3f6f282748490a899cadc6c080597707 3038 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
-leaf fn 2 "js-nth"
-leaf fn 3 "clojure.core"
-leaf fn 4 "values-equal"
-leaf fn 5 "cljs.core"
-leaf fn 6 "defmacro"
-leaf fn 7 "def"
-leaf fn 8 "fn"
-leaf fn 9 "fn*"
+span sha256:e3af767301109942265e444373ad85432ed78eba48180140ee5533253331afee 956
+module fn fn.wasm sha256:7d61a1f9049700806cddef6bf12212292933baeb96605487ba76a574437d9862 3199 kind=1
+leaf fn 0 "vs.analyzer/ses-saw-defmacro"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "greater-than"
+leaf fn 5 "js-nth"
+leaf fn 6 "clojure.core"
+leaf fn 7 "values-equal"
+leaf fn 8 "cljs.core"
+leaf fn 9 "defmacro"
+leaf fn 10 "def"
+leaf fn 11 "fn"
+leaf fn 12 "fn*"
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39

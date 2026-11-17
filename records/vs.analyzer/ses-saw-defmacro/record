@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/ses-saw-defmacro
+source src/vs/analyzer.vs
+span sha256:02deb4f0edb7c7d28388de67d03010e4cc9feccaff436bc17131fb4e1c96dbab 35
+module value value.wasm sha256:ada3040e45cbbaeb997be49ab5af9ce3fbadcf5e0087b070953355d2374de9b9 351 kind=2
+leaf value 0 "atom"
+layout none
+minter a15d96443f1e6ac3a26aba5b46b2d385a7b385ae2289dfee9ecb29580fe64e39
