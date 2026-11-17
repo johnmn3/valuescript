@@ -1666,8 +1666,23 @@
          (wasm/when (wasm/< v 0)
            (wasm/return (wasm/- 0 v)))
          v))
-     (wasm/defn eofs [] (sbox (runtime/runtime_eof_sentinel)))
-     (wasm/defn skips [] (sbox (runtime/runtime_skip_sentinel)))
+     ;; THE SENTINELS RUN-KEPT (the macro lane U4, 2026-11-17; docs/memory-model.md "Compile data is RUN-KEPT at
+     ;; creation"; splw below is the same rule): each call mints a fresh class-3 block the reader passes up through its
+     ;; frames and then tests (eofp / skipp), and nothing held it — so a block freed on the way was reused, the test read
+     ;; another value and the reader pushed the "sentinel" as a form. MEASURED before (image 20e8ab61, ses_unit's W
+     ;; rows): eve.flat.chunk's four top-level #?(:bb/:glj/:jank/:cljs (do …)) blocks, each read under suppression,
+     ;; became four forms — negated 4–5-byte name strings `defn` `bytes` `&` `ns` at the sentinels' addresses — and
+     ;; the session's next load of a form trapped out of bounds (wasmtime's `fault.is_none()` panic: the plan's U4)
+     (wasm/defn eofs []
+       (wasm/let [s 0]
+         (wasm/set! s (runtime/runtime_eof_sentinel))
+         (wasm/when (wasm/> s 0) (wasm/drop (kernel/tally_hold s)))
+         (sbox s)))
+     (wasm/defn skips []
+       (wasm/let [s 0]
+         (wasm/set! s (runtime/runtime_skip_sentinel))
+         (wasm/when (wasm/> s 0) (wasm/drop (kernel/tally_hold s)))
+         (sbox s)))
      (wasm/defn eofp [x]
        (rt_bool (runtime/runtime_eof_sentinel_p (sunbox x))))
      (wasm/defn skipp [x]

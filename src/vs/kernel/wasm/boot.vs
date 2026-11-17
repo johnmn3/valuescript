@@ -14576,16 +14576,6 @@
                          (wasm/i32-load ss :offset 1404)))
                      -1)))
                (wasm/when (wasm/bit-and (wasm/= why -1) (wasm/not= un acc))
-                 ;; THE UNROLL'S ROW (the macro lane U4 diagnostic): `U <id> <form> <unrolls> <forms before> <forms after> 0
-                 ;; <the form's head>`, so a bad element names the unroll that put it there (ses_wdump's W rows)
-                 (ses_row ss 85 id pfi nu pnf (program/uzp1 (program/fc un)) 0
-                   (wasm/if (wasm/bit-and (wasm/>u pf 65535) (wasm/<u (wasm/+ pf 28) (wasm/shl (wasm/memory-size) 16)))
-                     (wasm/if (wasm/= (wasm/i32-load pf) 1818850164)   ;; 'list' (nested: bit-and reads both sides)
-                       (wasm/if (wasm/>u (wasm/i32-load pf :offset 24) 65535)
-                         (wasm/if (kernel/string_is_string (wasm/i32-load pf :offset 24)) (wasm/i32-load pf :offset 24) 0)
-                         0)
-                       0)
-                     0))
                  (wasm/set! nu (wasm/+ nu 1))
                  (wasm/set! acc un)
                  (wasm/set! pnf (program/uzp1 (program/fc acc)))
