@@ -1193,3 +1193,12 @@ program-runtime among them) from the CLONE's records — its builder came out by
 Fixed (the clone's namespace swapped too, restored after the link). Run pr2: R8's vs.kernel.wasm.program-runtime records
 → builder f5b3ea68d10544f6 (differs, so the swap took) → core verb FAULTS. $hc_kind cleared. Remaining: vs.analyzer
 (U4b + U3 (b)) and vs.core (U4b). Run `an` (R8's vs.analyzer records) started.
+
+## 2026-11-17 12:42 PM ET — records bisect: the ANALYZER convicted; U3 (b) vs U4b next
+Run an (12:31) died at linkstream (28 records STALE against the clone's R9 analyzer source — a corpus namespace's records
+are checked against its source) and exited before restoring the clone; repaired by hand (the clone's vs.analyzer = R9c's,
+diff clean) and the tool fixed (the source swaps with the records; restore on ANY exit). Run an2: R8's vs.analyzer
+records + source → builder 2930da42a9a4776f → core verb PASSES and the land completes (rc 0, speed gate included). So
+the fault is R9's ANALYZER records (U4b's rd-* / f1 / f6 forms and/or U3 (b)'s ses-* forms). Not the cause, measured:
+section counts (data 8,823 → 8,848, globals 9,513 → 9,538; no power-of-two crossed); rd-tpl-vsf 15,453 → 16,137 B (no
+16 KiB crossing). Run u3b (r9/r9-rbisect-u3b.sh): R9c with only U3 (b) undone (source + 4 record dirs).
