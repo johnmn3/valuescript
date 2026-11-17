@@ -685,3 +685,10 @@ THE LEVER that is left is the per-operation constant factor of the runtime, chie
 a cycle, K1 INLINE's own measurement: "a scope cycle 1,269 -> 2,296" ns), paid by every call that allocates. It is the
 memory model's core (rule 12, the 2026-10-17/20 rulings); a change there is its own unit with docs/memory-model.md read
 first, not an opportunistic edit from this lane.
+
+## 2026-11-16 10:02 PM ET — CLAIM (coop rule 2, operator's pick): THE TALLY's scope cycle — its per-cycle cost, not its algorithm
+The operator chose this unit for this lane (10:01 PM ET). Files: src/vs/kernel/wasm/tally.vs (the scope open/close/toss/
+keep path and the helpers they call); a kernel source change, so a kernel landing (prices.tsv landing-kernel 2,208 s).
+Bound by rule 12 and the 2026-10-17/20 rulings: no reachability scan, no visit budget, no journal reclaim, no collector, no
+arena; the walk, the counts and the epoch gate unchanged — only the cost of doing the same thing. docs/memory-model.md read
+first. The other lane: if pair 17 touches tally.vs, post it; this lane merges.
