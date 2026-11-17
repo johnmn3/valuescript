@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
-  "bytes": 16926154,
-  "sha256": "654a25a17042a502b901af106619c82a18c2b6d784eabf829cd4370fdab6342c",
+  "bytes": 16970113,
+  "sha256": "8b8f14079a8fdafcd3906beb86ee2faf7d0442409b6030943530351b62592467",
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,18 +16,18 @@
     "count": 2,
     "start": true,
     "memory": true,
-    "published": 28114
+    "published": 28184
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "8a3ed9ce84c39f7ad5d728bd537af42be2b744e0926f926ad7d18ccadf73fe6a",
-    "rows": 9548,
-    "bytes": 496192,
-    "sigSourceDefault": 6346
+    "sha256": "92bbed9d6c0221cc63019995ade783957dec945ccfcb6f0615418d8c94a5b0cd",
+    "rows": 9569,
+    "bytes": 497296,
+    "sigSourceDefault": 6363
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript.names",
-    "sha256": "d38e6d6109580aa5e827999f111cc733d8f579b4f6087926b1a2cc3afd20f11e"
+    "sha256": "113e6a91de54638b306b30ff5c24e2d7549b32b550ef6f0012edbf0191a06178"
   },
   "memberNames": [
     "vs.analyzer-scope/-git-pin",
@@ -820,6 +820,7 @@
     "vs.analyzer/rd-fc-unalias",
     "vs.analyzer/rd-fc-vals-of?",
     "vs.analyzer/rd-fc-walk",
+    "vs.analyzer/rd-flat-var?",
     "vs.analyzer/rd-force-form",
     "vs.analyzer/rd-form-kids=?",
     "vs.analyzer/rd-form=?",
@@ -1394,16 +1395,32 @@
     "vs.core/flat-len-lt?",
     "vs.core/flat-map",
     "vs.core/flat-map->map",
+    "vs.core/flat-map-contains?",
     "vs.core/flat-map-count",
+    "vs.core/flat-map-entry-g",
+    "vs.core/flat-map-equiv",
+    "vs.core/flat-map-find",
+    "vs.core/flat-map-first",
     "vs.core/flat-map-geom",
     "vs.core/flat-map-get",
+    "vs.core/flat-map-hash",
+    "vs.core/flat-map-hooks!",
+    "vs.core/flat-map-index-g",
+    "vs.core/flat-map-items",
     "vs.core/flat-map-key",
+    "vs.core/flat-map-kv-v",
+    "vs.core/flat-map-n",
+    "vs.core/flat-map-ord",
+    "vs.core/flat-map-pr",
     "vs.core/flat-map-qname",
+    "vs.core/flat-map-reduce",
+    "vs.core/flat-map-reduce-kv",
     "vs.core/flat-map-row",
     "vs.core/flat-map-row-g",
     "vs.core/flat-map-shape",
     "vs.core/flat-map?",
     "vs.core/flat-off-at",
+    "vs.core/flat-promote",
     "vs.core/flat-varint-at",
     "vs.core/flat-varint-len",
     "vs.core/fold-cache-arm!",
@@ -6633,14 +6650,14 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "f06cb017873fa156dedd617c9ae6dd4559542df0",
+    "sourceCommit": "d661233cc4d547a7b331b8e1dcf6d14169814bec",
     "corpus": {
       "vs/src/vs/reader.vs": "9b596e64d6f597c3b5a26b1cc6cd72d9235f0df92881a79fc9f3f56c7be28647",
       "vs/src/vs/ir.vs": "2e6ffef80c98d99df994aa2a39321e816f859d6db2682c38543d7737f3aa9919",
       "vs/src/vs/analyzer_scope.vs": "da394b5d4f6ee6505f7787d923351f9226c71fe7794e24c107251f8ac42e2368",
       "vs/src/vs/macros.vs": "267e3e067193322c81a891b56fa8f8fb3a96e394f3907aece3c05608c19dcc08",
-      "vs/src/vs/analyzer.vs": "83e6e179fff597d08868ae2b40e9b693240ef0dde9cfe546011bbc7462b3333f",
-      "vs/src/vs/core.vs": "a0fcee785837ba4fa2bf46743b6f173930560ad6cc657a6c21fa047b4f4d8ec1",
+      "vs/src/vs/analyzer.vs": "0f3f865e7572fa393172f7c5f4e528b8f6e64c298f750b256a8e3c5c1b039854",
+      "vs/src/vs/core.vs": "c90282b086954239b4d555f40b9f26882212c01eb63d576067c0c6d2ff9a88d0",
       "vs/src/vs/jit/wasm_numtype.vs": "2ce2e1aef1534a703a669d1a2ac8ab03750199a59160eb69af268b7994230d4e",
       "vs/src/vs/jit/wasm_builder.vs": "d1df15b6ac2ad6fc391c428f3bb62085b34bc126e6bccf5d047355995f5dae43",
       "vs/src/vs/jit_wasm.vs": "afc6c29305ffa8105873bc2c37271ed1bd70948a5546e9ab7ec1e2b83b3408d3",
@@ -6650,13 +6667,13 @@
       "vs/src/vs/wasm/encode.vs": "802b05ac2d69aab21298c54b5c8ef38c3ed7f357465562bc26e4c90b889ea714"
     },
     "template": {
-      "sha256": "c13e259087ea0f6363719b5563ff136d9a911ba2a32e30b11adf2a5a398d5a26",
-      "bytes": 1840791,
+      "sha256": "7f79099e3577689d436b7662a126d80e8bc71bef9709cc94503a7538c34d7da8",
+      "bytes": 1841296,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
       "wasSha256": "b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb"
     },
     "method": "by-form",
-    "records": 7210,
+    "records": 7231,
     "kept": [],
     "orphans": [],
     "dropped": []
