@@ -1121,3 +1121,21 @@ changes merged into the 1brc branch."
   wasm-threads/ are byte-identical between the two tips (the installed R8 pair included). Note: 1brc therefore carries
   R9's unlanded sources ($hc_kind, eve.vs slot_store, U4b's analyzer + core) ahead of the installed R8 pair, as this
   branch does; R9's landing makes them the pair.
+
+## 2026-11-17 11:11 AM ET — wave 2: U3 COLLATED (both repos); R9 FROZEN and BUILDING (11:10 AM ET)
+U3 (valuescript flat-u3 + eve flat-u3; ledger flat/lanes/status/U3.md): both eve-on-VS blockers re-derived on the R8 dev
+image dev8 (flat1.vs: 746 prelude forms, the 4 vs.core/cons-cell E rows, the unreachable at form 749, 274 s) and fixed in
+source — (a) the image's bare seq / rest / next / cons reached VSv1's vs-seq / vs-rest / vs-next / vs-cons (bake.vs's
+alias rule) whose bodies call the cons-cell / cons-rest HOST stubs: they now call the program core (prog--seq …; VSv1's
+140-line vs-seq body deleted); (b) NOT session state — `(defcore)` is a user macro expanding to 52 defmacros and
+ses-load-now? read only the reader form, so the expansion never loaded: it now also loads a form whose analysis
+registered a user macro (ses-mx-registered?). Both checked per form in THE SESSION (Clojure's answers); end to end only
+after a landing. Then, with (a) and (b) stood in, eve's prelude answers 793 of 1,853 forms with 0 E rows and stops on
+(b'): a session-loaded multi-arity fn with a variadic arity (every `[& args]` macro, eve.host's 52) — argc 3 traps in
+a loaded record's invoke.d3, argc 4+ answers the stamp arm (`(m1 5 6)` → 9022806). Producer unconfirmed (program_runtime
+C2 split / loaded-record resolution, read not measured). eve: adapters/flat-io/vs/src/eve/flat_io.vs + hosts.edn :vs —
+merged on claude/nice-keller-r7n2fz (91a…), held from release/eve-0.9.3.2 until eve's conformance test passes on VS.
+Merged valuescript flat-u3 → 3a347f8d4 (clean; analyzer 1,165 forms, core 3,032, none removed vs R8).
+R9 change list FROZEN 11:10 AM ET (r9/CHANGES.md): $hc_kind · eve.vs slot_store (KERNEL) · U4b · U3 (a)+(b); (b') named
+out (no fix written; R9 is the act that makes (a)/(b) measurable). r9/r9-build.sh started 11:10 AM ET, box quiet
+(load1 0.04): kernel leg K1 → runtime leg → reenc program_runtime → mint analyzer+core → link → land.
