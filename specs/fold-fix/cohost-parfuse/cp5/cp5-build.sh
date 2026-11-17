@@ -4,7 +4,8 @@
 #   1. kernel-rebuild (ARTIFACT = pair 16's builder e818d4d4, KERNEL_KEYSTREAM=1, fresh dir, window 160) → wat2wasm →
 #      ks_lowered census; the runtime leg (kernel-module-build runtime, KERNEL_KEYSTREAM=1).
 #   2. port re-encodes: program_runtime, vars, boot (tools/reenc.sh).
-#   3. one serial mint into the existing records: core.vs, analyzer.vs, jit_wasm.vs.
+#   3. one serial mint into the existing records: core.vs, analyzer.vs, jit_wasm.vs, wasm/backend.vs (amended 2026-11-17 1 PM:
+#      the merge's whole-file resolution had dropped the vs-cohost line's backend.vs sentinel arm; LOG.md).
 #   4. records check: stale 0 · doubled 0.
 #   5. local commit; linkstream; byform-link (KERNEL_KEYSTREAM=1); byform-land (SPEED-GATE against R8).
 #   6. the pair + kernel.wasm + runtime.wasm + kernel-provenance.json into <work>/pair.
@@ -72,12 +73,12 @@ for pn in program_runtime:vs.kernel.wasm.program-runtime vars:vs.kernel.wasm.var
   echo "$PK" > $D/reenc-$P.ok
 done
 # 3. the mint (core_vars pinned)
-MK=$(key $V/src/vs/core.vs $V/src/vs/analyzer.vs $V/src/vs/jit_wasm.vs $D/reenc-*.ok)
+MK=$(key $V/src/vs/core.vs $V/src/vs/analyzer.vs $V/src/vs/jit_wasm.vs $V/src/vs/wasm/backend.vs $D/reenc-*.ok)
 if [ -s $D/mint.ok ] && [ "$(cat $D/mint.ok)" = "$MK" ] && [ -d $D/records ]; then say "mint: reused"; else
   rm -rf $D/records $D/mint-work; cp -a $V/records $D/records
   for P in program-runtime vars boot; do rm -rf $D/records/vs.kernel.wasm.$P; done
   cp -a $D/renc/renc-program_runtime/vs.kernel.wasm.program-runtime $D/renc/renc-vars/vs.kernel.wasm.vars $D/renc/renc-boot/vs.kernel.wasm.boot $D/records/ || die "copy port records"
-  step mint 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/core.vs=src/vs/core.vs src/vs/analyzer.vs=src/vs/analyzer.vs src/vs/jit_wasm.vs=src/vs/jit_wasm.vs' _ "$T" "$D/mint-work" "$D/records" || die mint
+  step mint 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/core.vs=src/vs/core.vs src/vs/analyzer.vs=src/vs/analyzer.vs src/vs/jit_wasm.vs=src/vs/jit_wasm.vs src/vs/wasm/backend.vs=src/vs/wasm/backend.vs' _ "$T" "$D/mint-work" "$D/records" || die mint
   echo "$MK" > $D/mint.ok
 fi
 # 4. the check

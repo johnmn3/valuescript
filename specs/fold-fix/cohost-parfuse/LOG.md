@@ -542,3 +542,15 @@ compile with no trap. So the reading works and the image's link walk dies in the
   the plaintext domain (its reads go through ks.vs; its line's writers are the 084ce392e seal's, not this line's — a
   probe pair under ks_enable decides it) and ss_shape_seal (the shape record's digest; $wide_struct seeds from it — zero
   without it, the hash still follows =). Each returns in a kernel unit proven by its own probe link.
+- 12:43–1:05 PM ET — probes (probe-port.sh: one port from another ref over CP5's checked records, linked, the builder's
+  `core` verb run): **A** vars from origin/1brc → CORE-TRAPS (0x64656b63); **B** program_runtime with $sst_p excluding
+  tuples (ce6800a58, the right semantics on this line regardless) → CORE-TRAPS. **C** both ports from origin/1brc over
+  CP5's corpus records — running. The trap is at the builder's link stage (both failing runs print their `S` row first).
+- **Composition defect found (mine):** three files were resolved with a whole-file `--ours` where only one hunk
+  conflicted, dropping the vs-cohost line's non-conflicting hunks — src/vs/core.vs (b474874cb: a struct key reads
+  through the map's own lookup, prog-h-ident-key?) and src/vs/wasm/backend.vs (36dd10cdb + eba8a8af1: the DSL backend's
+  half of the reader-sentinel arm; jit_wasm.vs carried its half). Re-applied by `git apply -3` of those commits' hunks
+  (clean). Measured after: every line the vs-cohost line added to core.vs / backend.vs is present except the two
+  refinements this line supersedes (swap!'s cast: D56; the value-position rung test's nil/int-fold exclusions);
+  analyzer.vs lost nothing; README / deps.edn / the swap pin test lost nothing. CP5's change list AMENDED: the mint adds
+  wasm/backend.vs.
