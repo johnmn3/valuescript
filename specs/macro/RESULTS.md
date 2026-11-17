@@ -246,3 +246,58 @@ Open, in the order this session would take them:
 5. A landing of these records and the land's SPEED-GATE (acceptance 4), then eve's `:vs` row.
 6. Not measured: a private macro used from another namespace; a macro body reading state an earlier top-level CALL
    made (Clojure runs it; a compile here does not) — `CLOJURE-MACROS.md` §2.
+
+## Session 3 (the night of 2026-11-16, through ~1:45 AM ET 11-17) — Clojure's macro semantics, measured against JVM Clojure 1.12.0
+
+The operator's order: macros on Vars, `&env`, syntax-quote, macros that define and name each other — "these core
+semantics have to match". The measure: `specs/macro/sem/` (each probe a program `clojure -M` loads as it stands; its
+output is the probe's `.want`), run through THE SESSION route. `CLOJURE-MACROS.md` §2 has the row-by-row table.
+
+| | dev image | tree | probes equal to Clojure |
+|---|---|---|---|
+| batch 1 (syntax-quote, `&env`) | 69c49c56 | 84a74493 | `sq1` `sq2` `env1` |
+| batch 2 (the Var, the top-level rule — neither yet working) | d0c716d0 | adf2ed4b | 2 of 9: `sq1` `sq2` |
+| the Var, the top-level rule, a loaded form's literals | b3a0f9db | 0670b7fe | 5 of 10 |
+| **final** | **013a4daf** | **ee676160** | **7 of 12**: `env1` `lit1` `sq1` `sq2` `top1` `var1` `var2` |
+
+The five that differ are two questions. **A** (`state1`, `alt1`; `arity1` and `priv1` in their output before an error
+that is itself equal to Clojure's): Clojure runs every top-level form while it compiles; a compile here loads only what
+defines or feeds a macro. `CLOJURE-MACROS.md` §3 — the operator's decision, nothing built. **B** (`spec1`):
+`(defmacro if …)` is refused as a reserved name.
+
+What was wrong, each found by a receipt and fixed at its producer:
+
+1. **A loaded statement's keyword was its marked STRING** (dev image d0c716d0: `(def p (keyword? :a))` loaded false; a
+   Var's metadata keyed `"\u0002:macro"`), so the analyzer's `:macro` read of a macro's Var missed and every macro call
+   compiled as a fn call. A form the posture loads is now emitted in the loader's flavor for its statements too
+   (`boot.vs ses_unit`, 1dae7212).
+2. **A fn the macro load framed carried a session address into the linked program** (dev image 69c49c56: `(defn hq [x]
+   [(keyword? :lit) (pr-str :lit)])` called from a macro's fn at run time: `[false "#object[]"]`; called directly it was
+   inlined, which hid it). The stream writer now names a canonical keyword / char constant as the marked leaf the link
+   takes (`boot.vs pair_dump`, `lk_note`, 1dae7212). Known limit, not fixed: a STRING literal whose text begins with
+   U+0002 / U+0003 / U+0004 inside such a fn is written without its 0x03 escape.
+3. **The top-level splice never matched its position**: `ses_unit` passed the form index raw, `(= j i)` in the analyzer
+   compared a boxed int with it, the form was spliced again each round until memory ran out (32,753 of 32,768 pages).
+   Boxed (1dae7212).
+4. **A call of nine or more arguments in loaded code had no route** (`println &9`): THE SPREAD BY NAME
+   (`program_runtime.vs redef_var`, `leg_W1`, 1dae7212).
+5. **A def that makes or unmakes a macro did not load** (`(defmacro m …) (defn m …)`, `(def ^:macro m (fn …))`):
+   `mx-def-loads-now!` (0670b7fe) and the def's read of its own name (ee676160).
+
+Corrections of this session's own statements: `macroexpand-1` at run time was said to need a landing — it passes
+(`var1`). The first analyzer mint of the unit was refused because the kernel records were not yet in the tree (an
+ordering mistake: one 3-minute mint lost).
+
+Regression on **013a4daf**: the macro-body table 52 OK of 53 + `try` (as before); `cases-value.tsv` 20 of 20; `s1`
+`c4` `u1` `mwm1` as before; `fwd1` the same refusal as Clojure's. `toolchain/fast-loop`: not yet run on this image (the first invocation lacked its image argument).
+
+Eve (`flat1.vs`, whole prelude, eve 84bfc7c81, dev image b3a0f9db): rc 1 after 479 s, **19 E rows** and the wasmtime
+panic — acceptance 2 NOT met. One row cut to three lines, `probes/cc1.vs`: `(def c (.charCodeAt "abc" 1))` loaded at
+compile time traps `charCodeAt` — the compiler image carries only the legs (`h.c1` …) the compiler itself uses. It is 3 of the 19;
+the others (`unsupported form ?` x10, `Unable to resolve symbol: IBuf` x2 / `t` x3, `unsupported form catch` x1) are
+not cut down yet.
+
+Open, in order: question A (the operator's) · the image as a whole runtime (`cc1`) and eve's remaining E rows, each
+cut to a probe first · question B · items 3–5 of the list above (the prelude filter, the image's first link, a landing
+and its SPEED-GATE, eve's `:vs` row).
+
