@@ -10,4 +10,4 @@ leaf fn 3 "Octal escape sequence must be in range [0, 377]."
 leaf fn 4 "vs.reader/reader-error!"
 leaf fn 5 "vs.core/rt-char-of-code"
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af cutoff=1a796d99619a16753bd688570ddaa1fe92f807ce23225e6a039b78f59a9fda22

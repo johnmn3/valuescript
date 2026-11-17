@@ -1,8 +1,8 @@
 vs-record 1
 name vs.reader/vs-read-tagged
 source src/vs/reader.vs
-span sha256:ecba80b0151aa57913b248086fc90178fbb8f4e18cbc5e981f653d184ed27a1f 1507
-module fn fn.wasm sha256:fc49998c0dc37a00e4e7640fe3a001a27b7363c2392600c51f6b287afbf2adf9 3243 kind=1
+span sha256:6602e8be1a75c34c5380c00b97ee92b18c54ecd55e8fd72ae9592bc4b9888cfb 1841
+module fn fn.wasm sha256:2959a32f8f401c703b31aa2ba860d5702363fe38d2ef7e59b5523aa56b56ae14 3345 kind=1
 leaf fn 0 "vs.reader/vs-read-tag-token"
 leaf fn 1 "vs.reader/rc-suppress"
 leaf fn 2 "lookup-value"
@@ -30,12 +30,13 @@ leaf fn 23 "vs.reader/rc-dialect"
 leaf fn 24 "cljs"
 leaf fn 25 "js-literal"
 leaf fn 26 "vs.cljs"
-leaf fn 27 "clj"
-leaf fn 28 "reset!"
-leaf fn 29 "--vs-dialect"
-leaf fn 30 "vs.reader/vs-read-inst"
-leaf fn 31 "vs.reader/vs-apply-tag"
+leaf fn 27 "vs"
+leaf fn 28 "clj"
+leaf fn 29 "reset!"
+leaf fn 30 "--vs-dialect"
+leaf fn 31 "vs.reader/vs-read-inst"
+leaf fn 32 "vs.reader/vs-apply-tag"
 inline vs.reader/vs-tag-dotted?
 inline vs.reader/vs-tag-form
 layout value
-minter e818d4d473ed1b88c81d55def4b6d37635613dfacddbddda295e44d38f3aa0af
+minter 1a796d99619a16753bd688570ddaa1fe92f807ce23225e6a039b78f59a9fda22
