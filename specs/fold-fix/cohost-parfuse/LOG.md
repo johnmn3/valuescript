@@ -443,3 +443,32 @@ session on boot4.wasm), then the source edit + boot rebuild.
   link 533 + land 435 s (prices.tsv) after the kernel-seal decision. pensive's VS-side cohost fixes (a Var's root write
   is a reset 9a3d77013; reader sentinels e32dcdb50; the emitter's sentinel arm eba8a8af1) are cherry-pickable onto this
   line without the collation.
+
+## 2026-11-17 12:51 AM–1:01 AM ET — vanilla runs through cohost on VS; two defects found and fixed at their producers
+Tree: lane d2e878e82+ (pair CP4, builder 7176f6ca8b50be82), cohost 2e031aa → a56c62e → 45b2b36; boot program boot4.wasm
+(built from cohost 4cfcdb788 + session patches where named). Fresh session per run.
+- **Regex surface (cohost a56c62e).** record-emit5.repl (the four clojure.string natives + policy :vs :host re-* patched in
+  the session): boot {:ok 495 :replaced 61 :host 116 :native 0 :skipped 138 :error 0} 30.0 s; vanilla_stream through
+  eval-str (v2k) **finishes** — 16.4 s, value nil, `stations=405`, `MAIN rows 2000`; 4 natives recorded; emit 0 failures,
+  vanilla-1brc 22 forms. Probe through cohost: [(re-find #"[0-9]+" "ab12c") (re-seq #"a." "axbyaz") (s/split-lines
+  "a\r\nb\nc") (s/split "a,b,,c" #",") (s/replace "a-b-c" #"-" "+")] → ["12" ("ax" "az") ["a" "b" "c"] ["a" "b" "" "c"]
+  "a+b+c"], the JVM's. Same maps committed to cohost's source (hosts/vs.vs :natives, policy.cljc :vs :host).
+- **DEFECT: stock str of cohost's StringBuilder stand-in (cohost 45b2b36).** The {…} line printed
+  `{#cohost.adapter.SB{:state #object[]}}` (answer hash 2510ec364b33ca04, wrong). sb-probe.repl: (instance? SB sb) true,
+  sb? true, cohost.shim/-toString "ab" — but stock (str sb) "#cohost.adapter.SB{:state #object[]}": `str` is a host take
+  (policy host-names), and VS's str of a typed record is its class's toString (core.vs prog-h-str-object → the
+  " vs-str-object" hook), the printed map when it has none. Fix: the :vs arm of adapter.cljc's SB defrecord carries
+  `Object (toString [_] (apply str @state))` (VS honours it from any namespace and with str as a value — tostr.vs /
+  tostr2.vs compiled with `vs run`: "ab", "<ab>"). The REPL session cannot evaluate a defrecord (Unable to resolve
+  symbol: vs.core/prog-h-type-def!) — logged, not this lane's.
+- **DEFECT: the emitter's program modules ran VS's core, not cohost's (emit-cp.repl, 85f4a36c0).** The 11-07 design note
+  ("the codemod spells every stock reference qualified, so a bare name left is a special or a local") is false on this
+  tree: vanilla-1brc's emitted body kept bare `first`/`subs`/`+`/`parse-long` and `str/split-lines`, under
+  `(:require [cohost.core] [cohost.string])` — VS's own core for every bare name, `str` unaliased, and the module ahead of
+  the cohost.string it loads from (an event's :ns is the namespace current when it fired: string.clj's ns directive
+  carries vanilla-1brc's). Fixed: modules core → libraries (in lib-end order) → program; every non-core module
+  `(:refer-clojure :exclude [<cohost.core's defs>]) (:require [cohost.core :refer [<them>]] <its ns form's requires, each
+  booted lib under its booted name>)` — a bare name resolves as cohost's ns! set it up. Re-emit: modules ("cohost.core"
+  "cohost.string" "vanilla-1brc"), vanilla-1brc `[cohost.string :as str]`, 272,867 B, 0 failures.
+- Next, running: `compile-emitted.sh` (VS_RUNG=why) of cohost_vanilla5.vs on CP4 — it compiles cohost from source at
+  45b2b36, so the SB fix rides it — then the fold census and `vs mesh` on NK1.
