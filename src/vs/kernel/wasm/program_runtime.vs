@@ -87073,20 +87073,6 @@
        (wasm/let [name 0]
          (wasm/set! name (wasm/i32-load sp :offset 24))
          (f862 (ld_value (leg!sintern (kernel/string_bytes_off name) (ld_sprn name))) args)))
-     ;; THE NAME BY TEXT (the macro lane U2, 2026-11-17): 1 when a and b are one leaf, or two strings of the same bytes;
-     ;; else 0. A host leg's by-name dispatcher (bake.vs dispatcher-body) compares the call's name operand with each arm's
-     ;; baked leaf by identity. A LOADED record's name is the session's intern of the text (vs.jit-wasm/wasm-intern-str →
-     ;; kernel string_intern, which makes its own leaf for a text the bake laid out statically), so identity misses: the
-     ;; dispatcher asks this per arm after its identity arms, before its trap. MEASURED before (image 013a4daf, probes/cc3):
-     ;; loaded (.indexOf "hello" "l"), (.toLowerCase "ABC"), (.startsWith "hello" "he") each threw their own name.
-     (wasm/defn leaf_text_eq {:export "leg:text-eq"} [a b]
-       (wasm/let [n 0]
-         (wasm/when (wasm/= a b) (wasm/return 1))
-         (wasm/when (wasm/zero? (kernel/string_is_string a)) (wasm/return 0))
-         (wasm/when (wasm/zero? (kernel/string_is_string b)) (wasm/return 0))
-         (wasm/set! n (kernel/string_length a))
-         (wasm/when (wasm/not= n (kernel/string_length b)) (wasm/return 0))
-         (wasm/zero? (ffi_cmp (kernel/string_bytes_off a) n (kernel/string_bytes_off b) n))))
      ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
      )
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
