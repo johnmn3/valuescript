@@ -401,10 +401,7 @@
                                       (vs-read-form reader)))
       (= tag "vs/dialect")
         (let [d (vs-read-form reader)]
-          ;; "vs": a portable source written for many hosts, whose :clj branches are the JVM's own (the launcher's
-          ;; read_dialect, VS_HOST_ROOTS): its #? selects :vs and :default, never :clj. MEASURED before: any name but
-          ;; "cljs" became "clj", so such a file still read its :clj branch.
-          (reset! rc-dialect (cond (= d "cljs") "cljs" (= d "vs") "vs" :else "clj"))
+          (reset! rc-dialect (if (= d "cljs") "cljs" "clj"))
           (make-list (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "--vs-dialect" nil)) d)))
       ;; #inst: Clojure's instant, a java.util.Date (vs-read-inst, UP1 D5)
       (= tag "inst") (vs-read-inst reader (vs-read-form reader))
