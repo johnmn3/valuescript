@@ -472,3 +472,20 @@ Tree: lane d2e878e82+ (pair CP4, builder 7176f6ca8b50be82), cohost 2e031aa → a
   "cohost.string" "vanilla-1brc"), vanilla-1brc `[cohost.string :as str]`, 272,867 B, 0 failures.
 - Next, running: `compile-emitted.sh` (VS_RUNG=why) of cohost_vanilla5.vs on CP4 — it compiles cohost from source at
   45b2b36, so the SB fix rides it — then the fold census and `vs mesh` on NK1.
+
+## 2026-11-17 1:01–2:05 AM ET — compiling the emitted program: three emitter defects, each fixed at the emitter
+Pair CP4 (builder 7176f6ca8b50be82), cohost 45b2b36, `compile-emitted.sh` (VS_RUNG=why, VS_HOST_ROOTS=cohost src,
+window bytes 120000, 4 jobs). Each attempt is one re-emit (record-emit5 on boot4.wasm, fresh session) + one compile.
+1. **Snap-takes composed the codemod into the program.** Composition 1.71 MB (prelude 1.44 MB: java.* 361 KB, cohost.shim
+   300, cohost.rewrite 184, cohost.boot 109, …) because the 116 `(cohost.boot/snap-take! 'nm)` lines required cohost.boot.
+   The compile ran past the 30-min background cap (killed 1:30 AM, nothing written). Fix (8250b7be2): each take a static
+   def at the core's head — `(def nm clojure.core/nm)`; a macro nothing (every call expanded at emit); a dynamic var
+   nothing; ns-arg-wrap's renaming for find-ns … requiring-resolve over the run's renames. Composition 1.39 MB.
+2. **Use before def.** rc 75 in 524 s: `Unable to resolve symbol: symbol?` — the take wrappers named cohost.core fns before
+   stock defined them. tools/fwdref.py (per module: free symbols a form uses that the ns excludes and the module defines
+   only later; locals, quote, syntax-quote templates skipped, :refer honoured): cohost.core 7 (all the wrappers), the
+   library and program 0. Fix (2d3bce644): the emitter spells every such use `clojure.core/<name>` — what the recorded
+   session resolved (the host's var, referred until the stock def replaced it); the wrappers spell VS's fns qualified.
+3. **The walk re-shaped a single-arity fn.** rc 75 in 650 s at form 6209: `vs-analyze: unsupported form letfn` —
+   map-indexed's `(letfn [(mapi ([idx coll] …))] …)`: fix 2's walk wrapped `[params] body` as `([params] body)`, the
+   multi-arity spec VS's letfn rule refuses. Fix (ce3c53fd0): the shape kept. Run 3 launched 2:05 AM ET.
