@@ -213,7 +213,11 @@ static void load_module(const char *path) {
   size_t n;
   uint8_t *b = (uint8_t *)read_all(path, &n);
   if (!b) die(1, "cannot read the module", NULL, NULL);
-  if (!off) {
+  if (off) {   /* no compiled-module cache, but the content key still names THE BOOT SNAPSHOT and THE FOLD STORE: a profiled
+                * run (VS_MESH_PROFILER=perfmap needs a fresh compile) is the run being profiled (race-nk 2026-11-16) */
+    sha256_hex(b, n, sha);
+    memcpy(module_sha, sha, 65); snprintf(cache_dir, sizeof cache_dir, "%s", dir);
+  } else {
     sha256_hex(b, n, sha);
     snprintf(cw, sizeof cw, "%s/%s-%s.cwasm", dir, sha, fp);
     memcpy(module_sha, sha, 65); snprintf(cache_dir, sizeof cache_dir, "%s", dir);
