@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+# vs-session-renumber <stream.rec> <session-dir> — compile_session's stream translation (vs-wasm-leg).
+# A session dump is a delta-flavored record stream (boot.vs $pairlink): tag-5 rows set the module base
+# (base = value - k, k counting tag-1 records), and each tag-1 record's module file is m<base+k>.wasm in
+# the session dir. link_stream's program link instead reads the run's modules positionally (m<rk>.wasm,
+# rk counting records in the run) and ignores the bases, so an untranslated session dump fails pairlink's
+# size check (97) on its first record. This walks the stream with pairlink's grammar and copies each
+# record's true module to its program position m<j>.wasm (j = the record's stream order); the stream's
+# bytes are never touched. Fails loudly on a multi-run stream (a session dump is one run), an unknown
+# tag, or a module file missing / sized differently from its record — the delta-side size check, kept.
+import sys, os, shutil
+
+def main():
+    path, ses = sys.argv[1], sys.argv[2]
+    data = open(path, 'rb').read()
+    pos = 0
+    def u():
+        nonlocal pos
+        r = 0; s = 0
+        while True:
+            b = data[pos]; pos += 1
+            r |= (b & 127) << s; s += 7
+            if not (b & 128): break
+        return r
+    def byt(n):
+        nonlocal pos
+        b = data[pos:pos+n]; pos += n; return b
+    k = 0; base = 0; moves = []
+    while pos < len(data):
+        tag = u()
+        if tag == 0:
+            if pos != len(data):
+                print('vs-session-renumber: multi-run stream — out of scope', file=sys.stderr); return 1
+        elif tag == 2:
+            n = u()
+            for _ in range(n):
+                nl = u(); byt(nl); u(); u()
+        elif tag == 5:
+            v = u(); base = v - k
+        elif tag == 3:
+            n = u()
+            for _ in range(n):
+                nl = u(); byt(nl); u(); u()
+        elif tag in (6, 7):
+            n = u()
+            for _ in range(n * (2 if tag == 7 else 1)): u()
+        elif tag == 1:
+            u(); u()                      # form, kind
+            nl = u(); byt(nl)             # name
+            nleaf = u()
+            for _ in range(nleaf):
+                u(); ln = u(); byt(ln)
+            modlen = u()
+            moves.append((k, base + k, modlen)); k += 1
+        else:
+            print(f'vs-session-renumber: unknown tag {tag}', file=sys.stderr); return 1
+    staged = []
+    for j, src, modlen in moves:
+        sp = os.path.join(ses, f'm{src}.wasm')
+        if not os.path.isfile(sp):
+            print(f'vs-session-renumber: record {j}: module {sp} missing', file=sys.stderr); return 1
+        sz = os.path.getsize(sp)
+        if sz != modlen:
+            print(f'vs-session-renumber: record {j}: m{src}.wasm is {sz} B, record says {modlen}', file=sys.stderr); return 1
+        tp = os.path.join(ses, f'.renum-{j}.wasm')
+        shutil.copyfile(sp, tp); staged.append((tp, os.path.join(ses, f'm{j}.wasm')))
+    for tp, dp in staged:
+        os.replace(tp, dp)
+    print(f'vs-session-renumber: {len(moves)} records renumbered (base {base})', file=sys.stderr)
+    return 0
+
+sys.exit(main())
