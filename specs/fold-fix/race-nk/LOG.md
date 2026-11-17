@@ -430,3 +430,304 @@ gains VS_SESSION_KEEP=1 (a failed session compile keeps its rows). Hosts install
   dev image now (/home/user/w/wt/dev4).
 CORRECTION (my 3:45 PM spike entry, re-derived): the "65 X rows (refused loads/traps)" were `X 4 0 0 0` — the quit
 stage's teardown, which compile_session tolerates. The failure was the session's value defs throwing, as above.
+
+## 2026-11-17 ~12:05 AM ET — EVE: flats measured on three hosts; two shared-code fixes (JVM pack 67.6 → 13.7 ms); VS session
+Cross-host probe xp/flatx.clj (the 1BRC result shape: 407 string keys -> [min sum max count]; eve.flat.chunk fc/pack,
+count / get / seq / format, `=` against the persistent map; first run and best of 20), eve at the release tip 86bf95cb8:
+| best µs | JVM flat / persistent | bb 1.12.218 flat / persistent |
+|---|---|---|
+| build (fc/pack · transient assoc) | 67,626 / 131 | 836,376 / 5,250 |
+| get x407 | 9,763 / 202 | 127,870 / 261 |
+| seq walk | 173 / 40 | 1,209 / 73 |
+| format (sort-by + str) | 764 / 385 | 24,318 / 545 |
+(bb 1.12.200 refused: eve's bb seat needs >= 1.12.214 — `deftype` with Object hashCode; 1.12.218 installed.)
+JFR (JDK 21, pack loop, stack depth 64): ~37 % reflection (Method.copy, Class.getMethods — the buf-* accessors' unhinted
+`:default (.raw w)` on the JVM), then 64 % (after that) in three `satisfies?` calls on every key, vector and long
+(to-rep chunk.cljc:591, emit-flat-any! :2139 IMapSource, :2147 IFlatHandle: clojure.core/find-protocol-impl -> supers ->
+a fresh hash set per call). Fixes in eve's shared code (atom.broker branch claude/nice-keller-r7n2fz, on the release
+tip): (1) `:clj (.m ^IBuf w …)` on the twelve buf-* accessors; (2) flat-handle? / map-source?: on the JVM the protocol's
+interface (every eve handle implements IFlatHandle / IMapSource inline — no extend-type anywhere), a plain scalar or a
+clojure.lang collection answers false, anything else asks satisfies? as before; bb, glojure and jank keep satisfies?.
+JVM: fc/pack best 67,626 → 33,820 (1) → 13,736 µs (1+2); the pack loop 80 → 40 → 16 ms a pack; `equal?` true on the JVM
+and bb; bb unchanged (835 ms: its cost is sci's interpretation — the next shared-code work is less work per element).
+Eve's JVM suite (the :jvm-test alias) is running on the change.
+VS: THE SESSION in the R4 :redef dev image (/home/user/w/wt/dev4, linked 23:03 — BYFORM_LINK_POLICY=redef byform-link
+over R4's stream; ARM-CHECK CLEAN): s1.vs compiles in 4 s (shipped builder: 160 s, failed) and runs `S1 1 3 5 3`. (The
+route needs VS_COMPILE_WINDOW_BYTES=1: with the dev image as $ARTIFACT, core_usable is false and a small file took the
+in-process compile, which loads no macro.) flat1.vs in the dev image: 746 prelude forms (the shipped builder trapped at
+744), 4 E rows (vs.core/cons-cell — a name neither the builder's nor the core's names carry), then the image's
+`unreachable` trap while compiling form 749, eve.host's lock-slot (adapters/core/vs) — which compiles alone in 4 s
+(session) and 41 s (plain): the trap is the session's state after 748 forms (its answers had reached ~272 MB of
+addresses), not the form. Next on VS: the cons-cell name and the 749 trap's resource.
+
+## 2026-11-17 ~12:35 AM ET — EVE: image reads 31–120x on the JVM (atom.broker f6de687cd); chunk fixes ad9c5937a
+atom.broker branch claude/nice-keller-r7n2fz (on release/eve-0.9.3.2's tip 86bf95cb8, pushed; never the release branch):
+- ad9c5937a flat/chunk — JVM fc/pack 67.6 → 13.7 ms (the 12 hinted buf-* accessors; flat-handle? / map-source? in
+  place of per-value satisfies?). Flat tests (JVM, -A:jvm-test classpath; chunk build check column container contract
+  image list): 39 tests, 10,326 assertions, 2 failures — both image-read-speed, RECONCILED pre-existing at the release
+  tip unmodified (map 169.5x, vector 29.6x on this box).
+- f6de687cd flat/sio — FlatSio's b / offs / szs typed under :clj (#?@ in the field metadata), put-i32-at! and view-sio
+  hinted: sio.cljc reflection warnings 22 → 0. image-read-speed (50,000 random reads, best of 7): map 10k image
+  1,841 → 15.3 ms (slab 12.3; ratio 152 → 1.25), vector 100k 316 → 10.3 ms (ratio 30.1 → 0.81). Flat tests on it:
+  39 tests, 10,327 assertions, 1 failure — image-read-speed's map arm, ratio 1.89 on that run (1.25 on the one before;
+  bound 1.2). The vector arm passes (1.04).
+Gap named: the map arm's remaining cost is key comparison — on the JVM a FlatSio compares a key through
+slab/bytes-equal-at?'s fallback, (bytes= (-sio-read-bytes …) b): a fresh array per comparison. Next cut: an in-place
+compare FlatSio answers (its byte array is -sio-bytes), reached without satisfies?'s supers walk.
+Still open on this unit: bb's fc/pack 836 ms (sci interpretation — less work per element in shared code); chunk.cljc's
+~60 remaining JVM reflection warnings; on VS, eve's prelude in THE SESSION hits the compiler-image core
+(vs.compiler-utils' documented member trips: vs.core/cons-cell) and the form-749 trap.
+
+CORRECTION (times): the three entries above headed "2026-11-17 ~12:05 AM ET", "2026-11-17 ~12:35 AM ET" and the
+MACRO-IMPL-PROMPT.md header ("2026-11-17 ~12:55 AM ET") carried the container's UTC clock, not ET: they were written
+2026-11-16 ~7:05, ~7:35 and ~7:55 PM ET (TZ=America/New_York date at 7:36 PM ET read 2026-11-17 00:36 UTC). The prompt's
+header is corrected in place; these entries stand with this note.
+
+## 2026-11-16 7:38 PM ET — THE BOOT SNAPSHOT shipped (12a7f4e6d); bar table: m5 walls 204.7 → 175.7 (1w), 108.2 → 92.0 (4w)
+transform.py splits a linked _start at run-begin (vs_boot / vs_run / vs_restore, every mutable global in a TCB snapshot
+area); vs-embed mesh maps the post-boot image by default (<sha256>-snap1.snap beside the compiled module, 0600, written
+once up to the allocator's high-water). hello: main_end 24.3 → 4.6–4.9 ms. Answers equal to cfast's with the snapshot
+hit and off, vanilla and bench_stream, v500k and m5, 1 and 4 workers.
+Bar table (results/snap-vs-bars.txt; R4 pair + the snapshot; `bin/vs mesh`, best of 9, interleaved, load1 ≤0.51,
+NK1, every hash = cfast's):
+| row | best wall | ns/row | min / median fold · workers-ms |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 57.2 / 54.2 | | 22 / 24 · 17 / 21 |
+| vanilla m5 1w / 4w | 175.7 / 92.0 | 35.1 / 18.4 | 140 / 149 · 56 / 66 |
+| bench_stream v500k 1w / 4w | 65.4 / 47.0 | | 31 / 33 · 13 / 19 |
+| bench_stream m5 1w / 4w | 313.0 / 141.7 | 62.6 / 28.3 | 275 / 299 · 92 / 120 |
+| cfast v500k 1w / 4w | 11.2 / 10.6 | | |
+| cfast m5 1w / 4w | 87.6 / 30.3 | 17.5 / 6.1 | |
+
+| bar | target | via `vs` | verdict |
+|---|---|---|---|
+| 1 | m5 ≤113 ns/row 1w, ≤30 4w | 35.1 / 18.4 | PASS both |
+| 2 | best fold ≤1.1× bench_stream | v500k 0.71 / 1.31 (medians 0.73 / 1.11); m5 0.51 / 0.61 | 3 of 4 |
+| 3 | cfast parity at 5M+ | m5 2.01× / 3.04× | FAIL |
+| 4 | — | not measured (next: content-addressed repeats) | — |
+The other lane's pair 16 (1brc 4953ad42a) is this lane's R4 pair verbatim (builder e818d4d4, core 49fd72fe); its
+heron numbers (m5 1w 154 ms wall, fold 115) are that venue's, not different code.
+
+## 2026-11-16 7:42 PM ET — v500k anatomy WITH the snapshot: of a 58 ms run, 22 is the fold
+`VS_MESH_STATS=1 bin/vs mesh vanilla_stream.vs --workers N -- v500k.txt 250000 phases`, 6 runs each, NK1, load1 ≤0.35
+(R4 pair + 12a7f4e6d). Typical 1w run (wall 58 ms by the shell's clock):
+| span | ms | where |
+|---|---|---|
+| shell → embedder start | ~12 | `bin/vs` → `vs-wasm-leg` → THE MESH RUN CACHE check → exec vs-embed (a run that throws at form 13 still walls 19–20 ms with the embedder exiting at ~9) |
+| embedder start → thread_init | 1.8–2.5 | module map 0.9–1.3 + instantiate + snapshot map 0.06 (boot gone: it was ~24) |
+| slurp + split | 2–3 | |
+| fold | 21–23 (4w 19–22) | |
+| format | 12–15 | the same 12 at m5: a per-station-set cost, not per-row |
+| main, un-phased | ~8 | inside main_end, outside the four named phases |
+So the non-fold residue at v500k is ~34 ms (CLI ~12, un-phased ~8, format ~12, host ~2), against cfast's 11.2 ms
+whole run. The other lane's "~29 ms of module load, boot and mesh setup" is a pre-snapshot figure (their pair 16 has
+no 12a7f4e6d); with it, load+instantiate+boot is ~2 ms and the residue has moved to the CLI wrapper, format and the
+un-phased part of main.
+
+## 2026-11-16 8:20 PM ET — CORRECTION + SNAPSHOT FIX: the boot reads the environment; the snapshot is now keyed by it and never taken under encryption
+Provenance: valuescript 1brc-race-nice-keller over 12a7f4e6d (R4 pair: builder e818d4d4, core 49fd72fe, kernel
+533eb891); wasmtime 45.0.1 C API; wabt 1.0.39; every repro on a fresh snapshot file (removed first), `env -i` where noted.
+- CORRECTION (direction: I overstated the CLI's cost): the "~12 ms shell → embedder" of the 7:42 PM entry included my
+  own timing pipeline (`$(… | grep | sed | tr)`). Measured clean (python perf_counter, stdout/stderr to /dev/null, 25
+  runs, hello): `vs-embed mesh` direct 5.84 best · `vs-wasm-leg --cli mesh` 10.10–10.34 · `bin/vs mesh` 11.93–12.07.
+  So the CLI layers cost ~6 ms (bin/vs ~1.8, the leg ~4.3: a bash start ~1.4 and the fast path's `stat` process ~1.1
+  among it), not 12.
+- CORRECTION (mine, 12a7f4e6d's comment): "the boot reads no argument and no environment" is false. boot.vs
+  enc-policy! / switch-env! read VS_SLAB_ENCRYPT, VS_EVE_DOORBELL, VS_CACHE_PATH and THE SWITCHES (VS_TALLY_FLUSH,
+  VS_TALLY_FLUSH_T, VS_EEK, VS_TALLY_STATS, VS_U1_OFF) inside vs_boot, before run-begin. Watched fail (env -i): a run
+  under VS_U1_OFF=derive VS_TALLY_FLUSH_T=77 wrote the image (cells 972 = 16, 964 = 77); the next run with neither
+  set was a hit and restored those cells. A boot that turns encryption on would have written its key ring to the file
+  and every restored run would reuse one GAK. (`getenv` and *command-line-args* are read live: fresh on a hit, MEASURED.)
+- FIX (term/hosts/c/mesh.c): the default file is <sha256>-snap2-<env16>.snap, env16 = sha256 of the guest's sorted
+  VS_* entries (VS_MESH_* excepted — this host's own knobs); a boot that encrypts (boot_encrypts: enc-policy!'s rule
+  exactly) neither reads nor writes a snapshot, explicit file or not. Re-measured (env -i): same switches hit; no
+  switches is its own miss then hit (cells 1024 / 0); another VS_MESH_ knob still hits; VS_SLAB_ENCRYPT=1 leaves the
+  snapshot count unchanged. Bar inputs best of 3 after the fix: every hash = cfast's (v500k 9259dd6c…, m5 4ca733e3…).
+- PRE-EXISTING DEFECTS FOUND (not fixed here; named for the next kernel landing's change list):
+  1. boot.vs enc-policy! skips the WHOLE environ walk when the environment exceeds 4,080 bytes or 508 entries
+     (`(<=u sz 4080)`, `(<=u (* cnt 4) 2032)`): this shell's environment is 9,707 B / 181 entries, so every switch
+     above — VS_SLAB_ENCRYPT=1 included — is silently ignored in an ordinary shell. MEASURED: VS_TALLY_FLUSH_T=77 in
+     the full environment left cell 964 at 1024; under env -i it took.
+  2. VS_SLAB_ENCRYPT=1 under `vs mesh` (env -i, snapshot off): with the doorbell, >64 MB of blank output; with
+     VS_MESH_MMAP=0, a trap (wasm function 3205). Encryption on the mesh does not run today.
+- ANATOMY (vanilla v500k 1w, microsecond phases in a probe copy bin/anat.vs, 6 runs): init (the program's own defs)
+  2.6–3.1 ms · slurp 1.8–2.3 · split 0.3 · fold 21.4–23.5 · format+sort 8.1–9.3 (sort alone 0.3) · str/join 1.3–1.5 ·
+  print 0.5 · tail 0.4; host start → first form ~3.4 more. Format is ~20 µs an entry (407 entries).
+- WHY FORMAT COSTS 20 µs AN ENTRY (bin/fmtmb.vs, callmb.vs, strmb.vs; perf over the JIT with VS_MESH_PROFILER=perfmap):
+  `(str "a" "b")` 1,421–1,592 ns, `(str i)` ~2,000 ns, an entry 15,277 ns; a defn call 8 ns, a closure 53 ns, a literal
+  loop ~0. In the str loop, ~2/3 of each iteration is THE TALLY's frame scope (leg:r.sc → tally_scope_close twice, the
+  loop's and str--2's own, plus leg:r.cy) and ~1/3 the concat (scat: alloc_sized staging + leaf_of_buf + free_sized).
+  Also measured: a top-level def read in a hot loop 552–858 ns/iter, `<` on a boxed long 295–310 ns.
+
+## 2026-11-16 8:30 PM ET — CLAIM (coop rule 2): R5 = THE FOLD STORE (Bar 4 repeats); forms posted before minting
+Forms this lane will mint for R5 (analyzer.vs, all in the ROW helper text — the other lane's area, posted first per
+COOP rule 2; they are small and mechanical):
+- `rd-tpl-20`: four helpers inserted between `__row-map` and `__row-try` (the helpers are one sequential let, R3, so a
+  helper must precede its users): `__row-dbop` (a doorbell request answering size or -errno), `__row-key` (the input's
+  stamp + ctime, read through fr-open-stamped), `__row-cget` (GET the merged window by key into reserved memory and
+  answer `(__row-map w m0)`, or nil), `__row-mapc` (PUT the merged window, then `__row-map`).
+- `rd-tpl-21`: `(__row-map dst m0)` → `(__row-mapc fr dst m0)`; `__row-run` asks `__row-cget` first.
+- `rd-tpl-22`: two closing parens.
+- `rd-names-free?`: the four new names.
+Host (this lane's files): term/hosts/c/mesh.c doorbell ops 11 PUT / 12 GET, the store `<cache>/fold/<module sha256>-<key>`
+(mode 0600 in a 0700 directory, temp + rename; refused when the boot encrypts). The module's sha256 scopes every entry,
+so any change to the program, the compiler or the helpers is a fresh cache with no version to bump.
+Probe (bin/rcprobe.vs, the helper text verbatim renamed __rc-, R4 pair, NK1 v500k, 4w): miss writes a 142,594-byte
+window; hits answer 9259dd6c5f124c92 = cfast's; hit fold step 6.5–7.4 ms vs ~22 cold (open+stamp 1.7, key 0.15, GET
+0.6–1.5, map build 3.1–3.7).
+If pair 17 edits rd-tpl-20/21/22, the merge is textual within those strings; this lane does the merge.
+
+## 2026-11-16 8:41 PM ET — CORRECTION (times): three timestamps this lane wrote without reading the clock
+The CLAIM entry's heading said 8:40 PM ET; it was committed at 8:30 PM ET (f95a616f4, 01:30:26 UTC). The snapshot-fix
+entry said 8:22; it was committed at 8:20 PM ET (c2a719413). The WASI filestat measurement (mesh.c's comment, the
+applier's) said 8:55 PM ET — later than the moment it was written; it ran at 8:33 PM ET (rckey.vs, 8:33:05 PM ET).
+Fixed in place (r5-build.sh's header still says "8:40 PM ET" for the claim and is in use by the running build; it is
+corrected after the build). Rule: read `TZ=America/New_York date` before writing a time.
+
+## 2026-11-16 8:55 PM ET — R5 LANDED (THE FOLD STORE): builder c45b8d06, core 0e05f42a; m5 repeats 39.7 / 40.2 ms vs C 86.0 / 31.1
+Provenance: valuescript 1brc-race-nice-keller f3de7bc40 sources; build clone /home/user/w/wt/tree over R4's records,
+minter pair 13's builder b35b5bb0; wasmtime 45.0.1 C API, wabt 1.0.39; NK1 inputs; bars.py best of 9 interleaved.
+Build (r5/r5-build.sh, one log /home/user/w/wt/r5/logs/driver.log): mint analyzer 8:38-8:42 PM ET, records check clean,
+link 8:42-8:47, land 8:47-8:51, SPEED-GATE 6.80 s vs 6.66 s = 1.02 PASS (tolerance 1.034). Kernel 533eb891 and runtime
+7173432c unchanged.
+CORRECTION (my chain's own bug): r5-chain.sh ran its "cold" table with VS_MESH_FOLD=0, but tools/bars.py runs every
+command under a fresh PATH+HOME environment, so the knob never reached the host and the "cold" vanilla rows were store
+hits (fold 8-10 ms at m5). bars.py now passes VS_MESH_* through; the cold table below was re-run, written at 8:54 PM ET. (Every
+earlier bar table ran under that small environment too, so boot read its switches — at their defaults.)
+COLD (results/r5-cold-bars.txt; VS_MESH_FOLD=0, every run folds; load1 ≤0.98):
+| row | best wall | ns/row | min / median fold · workers-ms |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 54.5 / 50.3 | | 21 / 23 · 17 / 19 |
+| vanilla m5 1w / 4w | 164.2 / 85.3 | 32.8 / 17.1 | 130 / 137 · 52 / 56 |
+| bench_stream v500k 1w / 4w | 61.4 / 48.0 | | 29 / 31 · 14 / 17 |
+| bench_stream m5 1w / 4w | 295.3 / 121.8 | 59.1 / 24.4 | 264 / 282 · 87 / 109 |
+| cfast v500k 1w / 4w | 10.8 / 9.1 | | |
+| cfast m5 1w / 4w | 85.5 / 31.5 | 17.1 / 6.3 | |
+REPEAT (results/r5-repeat-bars.txt; the store on, each input put once first; load1 1.02):
+| row | best wall | median | fold (GET + map build) |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 39.4 / 39.5 | 43.7 / 42.1 | 8 / 8 |
+| vanilla m5 1w / 4w | 39.7 / 40.2 | 43.1 / 41.5 | 8 / 8 |
+| cfast v500k 1w / 4w | 10.6 / 9.0 | | |
+| cfast m5 1w / 4w | 86.0 / 31.1 | | |
+| bar | target | R5 | verdict |
+|---|---|---|---|
+| 1 | m5 ≤113 / ≤30 ns/row | 32.8 / 17.1 | PASS both |
+| 2 | best fold ≤1.1× bench_stream | v500k 0.72 / 1.21 (medians 0.74 / 1.12); m5 0.49 / 0.60 | 3 of 4 (the other lane's cell now) |
+| 3 | cfast parity at 5M+ | m5 1.92× / 2.71× | FAIL (the other lane's) |
+| 4 | beat C cold + content-addressed repeats | cold: no (m5 164 / 85 vs 86 / 32). repeats: m5 1w 39.7 vs 86.0 BEATS C (2.2×); m5 4w 40.2 vs 31.1 (1.29× off); v500k 39 vs 10.6 | repeats 1 of 4 cells |
+The store's own checks through vanilla_stream (m5, 4w): a fresh copy's first run (miss + put) fold 65 ms, answer = cfast's;
+its repeat fold 10 ms; an in-place edit with mtime restored misses (fold 70) and answers the new file's cfast hash
+20d43ffa9879baa2. A repeat is now ~30 ms of non-fold residue (CLI ~6, host ~2, the program's defs ~6, map build ~3,
+format ~12): the repeat cells move only with the residue — this lane's items 1-2.
+R6 CHANGE LIST (frozen 8:48 PM ET; r6/r6-build.sh): ENVBIG (boot.vs: the environ past the staging block read into a block
+of its own size) + STRLEAF (program_runtime.vs: scat / scatn one exact-size leaf; num_leaf one allocation, not three).
+
+## 2026-11-16 9:19 PM ET — R6 LANDED (ENVBIG + STRLEAF): builder 572b9cd1, core 97316668; m5 repeat 4w 35.7 vs C 31.5 (1.13×, was 1.29×)
+Provenance: valuescript 1brc-race-nice-keller 4b0b3d788 (R6 sources) + 37115e566 (the CLI fast path, host-side);
+clone over R5's records, minter b35b5bb0; boot re-encode 441/441 parity, program_runtime 2988/2988 parity (2988 defns +
+module-form; one "(wasm/defn" in program_runtime.vs is inside a comment, so leaf_new is the 2988th); link 9:06-9:11,
+land 9:11-9:15 PM ET, SPEED-GATE 6.64 s vs 6.69 s = 0.99 PASS. Kernel 533eb891 / runtime 7173432c unchanged.
+Measured after install (results/after-r6.log; the same programs and box as before):
+- STRLEAF: a 1BRC entry's format 15,277 → 11,458 ns (−25%); fmt-tenths 4,039 → 3,193; (str "abc" "=" "defgh")
+  2,949 → 2,608; (str "a" "b") in a loop 1,421-1,592 → 1,309 ns. (str 1234) 2,585 → 2,721: one-arg str renders through
+  pstr1, not num_leaf — unchanged.
+- ENVBIG: in this shell's FULL environment (9,782 B) VS_TALLY_FLUSH_T=77 VS_U1_OFF=derive now reach the boot (the
+  image's cells 964 = 77, 972 = 16); before R6 they were ignored above 4,080 B.
+- THE CLI (hello, cached, 25 runs): vs-embed direct 6.10 best · the leg 8.60 · bin/vs 8.53 ms (before: 5.84 / 10.10 /
+  11.93): the launcher's cost ~6.1 → ~2.4 ms.
+COLD (results/r6-cold-bars.txt; VS_MESH_FOLD=0; load1 1.38-1.45 — my warm compiles ran just before, so read it as noisy):
+vanilla v500k 49.7 / 46.5 · m5 165.5 / 87.2 (33.1 / 17.4 ns/row) · bench_stream v500k 60.2 / 43.5 · cfast m5 85.8 / 33.1.
+REPEAT (results/r6-repeat-bars.txt; load1 1.27-1.32): vanilla v500k 35.6 / 35.9 · m5 36.3 / 35.7 (format-ms 10, was 12) ·
+cfast v500k 10.8 / 9.6 · m5 87.8 / 31.5. Bar 4 repeats: m5 1w BEATS C 2.4×; m5 4w 1.13× off; v500k 3.3× off.
+
+## 2026-11-16 9:24 PM ET — run-begin moved into the snapshot: −2.5 ms median a run; m5 repeat 4w 32.4 vs C 28.1 (medians 34.7 / 34.5)
+WHERE A REPEAT'S TIME GOES (perf over 25 m5 4w repeat runs, R6 pair, the cached module with VS_MESH_PROFILER=perfmap —
+wasmtime writes the map on load; NO_CWASM drowned the run in compile, 0.26% wasm samples): of vs_run, inclusive —
+the format form 25% · the tally's scope close (leg:r.sc → kernel frees) 27% across everything · def interning
+(prog-h-def-var! → ns-intern! → ns-assoc-in!) 13% · __row-cget 12% (rt-row-map's map build 10%) · run-begin 11%
+(rt-hold-reset 8.8%: kernel eve_hold_reset writes every region's hold count 0).
+FIX (wasm-threads/transform.py boot_split): the split is AFTER `call run-begin` + its drop when the linked shape has
+them. run-begin reads no argument, environment or clock, and nothing runs between it and the snapshot, so the image
+holds exactly the zeros a restored run would write. A/B on one compiled program (van6.wasm, R6 builder; the old and new
+transform; 15 interleaved runs each, main_end − thread_init): before 27.5 best / 27.9 median, after 22.1 / 25.4 ms.
+Also: term/hosts/c/mesh.c computes the module's sha256 under VS_MESH_NO_CWASM too (a profiled run had no snapshot and
+no fold store, so it profiled a different run).
+REPEAT (results/r6b-repeat-bars.txt; best of 9 interleaved, load1 0.33-0.38): vanilla v500k 32.0 / 31.7 · m5 31.6 / 32.4
+(median 32.2 / 34.7) · cfast v500k 10.7 / 8.8 · m5 84.9 / 28.1 (median 87.3 / 34.5). Bar 4 repeats: m5 1w beats C 2.7×;
+m5 4w 1.15× off on best, level on median; v500k 3.0× off.
+
+## 2026-11-16 9:50 PM ET — what the residue is made of (receipts for the next unit); no change landed
+Provenance: valuescript 1brc-race-nice-keller b9182b44b (R6 pair 572b9cd1 + the run-begin split); box rebooted at 9:37 PM
+ET (files intact); perf over the cached module with VS_MESH_PROFILER=perfmap; kernel function names recovered by
+matching each linked function's opcode shape to kernel.wasm's exports (kmap: 733 of the first 1,439).
+- A REPEAT RUN (m5 4w, 30 runs; wasm samples, inclusive): the format form 26.8% · THE TALLY's scope close 26% (32%
+  counting keep/hold) · def interning 15% · seal_block 15% (SHA-256 compression 9.6% self) · the fold hit 13.7%
+  (rt-row-map 11.6%) · the specimen's phases line 11.3%. Outside the host's own timeline ~3 ms a run (exec + engine:
+  `vs-embed mesh -h` 1.64 ms).
+- SHA-256 (kernel sha_compress) is already K1-INLINE (the keystream flag read inline; with it off each access is a plain
+  load): what it costs is the arithmetic over each seal's image (32 B a slot, eve's content-ID format). Before the
+  run-begin split, 29% of all SHA time was rt-hold-reset's seals on every run; now in the snapshot.
+- A TOP-LEVEL DEF costs 111-123 µs, a DEFN 161-300 µs (bin/defmb.vs, 50 each, 6 runs). 43% is prog-h-ns-intern!'s
+  swap of the namespace database (4 nested persistent assocs, each node sealed). The database is tiny (1 namespace,
+  4 state keys): the cost is per-operation machinery (place-swap!'s pin/try/closures, a tally scope cycle per call),
+  not the size hashed. A batched AOT-style intern is not reachable from a form-by-form compile (the analyzer never
+  sees later forms), and a deferred runtime intern breaks cross-thread visibility — not attempted.
+- ITERATING A MAP (407 entries, bin/redmb.vs, bin/entmb.vs): (count (seq m)) 3,541 µs = 8.7 µs an entry (lazy-run
+  closures + an entry vector sealed per step); (reduce f 0 m) 2.8 µs an entry; reduce-kv 2.7; [k v] destructuring adds
+  only ~0.3. Fusing (reduce + 0 (map g (vals m))) saves ~12% — not worth an analyzer rule on its own.
+- PHANTOM RULED OUT: R5's "fresh copy first run fold 65 ms" was not the store's cost. Interleaved, store off vs
+  miss+put (the entry deleted each time), m5 4w, 9 each: wall best 66.2 / 65.3, fold best 44 / 43 — level.
+- rt-row-map (this lane's R1 code): per station a key leaf, a 256-B scratch allocated and freed, four boxed numbers and
+  a sealed 4-slot vector, then one bulk HAMT build. Hoisting the scratch saves ~400 alloc/free pairs (estimate
+  ~0.4 ms); it rides the next kernel-port landing, not one of its own.
+THE LEVER that is left is the per-operation constant factor of the runtime, chiefly THE TALLY's scope cycle (~1.3 µs
+a cycle, K1 INLINE's own measurement: "a scope cycle 1,269 -> 2,296" ns), paid by every call that allocates. It is the
+memory model's core (rule 12, the 2026-10-17/20 rulings); a change there is its own unit with docs/memory-model.md read
+first, not an opportunistic edit from this lane.
+
+## 2026-11-16 10:02 PM ET — CLAIM (coop rule 2, operator's pick): THE TALLY's scope cycle — its per-cycle cost, not its algorithm
+The operator chose this unit for this lane (10:01 PM ET). Files: src/vs/kernel/wasm/tally.vs (the scope open/close/toss/
+keep path and the helpers they call); a kernel source change, so a kernel landing (prices.tsv landing-kernel 2,208 s).
+Bound by rule 12 and the 2026-10-17/20 rulings: no reachability scan, no visit budget, no journal reclaim, no collector, no
+arena; the walk, the counts and the epoch gate unchanged — only the cost of doing the same thing. docs/memory-model.md read
+first. The other lane: if pair 17 touches tally.vs, post it; this lane merges.
+
+## 2026-11-16 10:16 PM ET — TATWD (transducers all the way down): what reached this tree, read from the history (operator's ask)
+Provenance: atom.broker origin (16 tatwd/* branches + lane-m/tatwd-mint-repro fetched), the vs seed 1669cc96c8
+(valuescript's "merge atom.broker vs/ … onto release/vs"), valuescript 1brc-race-nice-keller 3899208f8.
+- The design: docs/transducers-from-the-ground-up.md (2026-11-05), units U0-U6 (§7).
+- U1 (step protocol) + U2 (native reduce per representation, generators/range as unfolds, the fn stage): landed as
+  c-speed U2.1, pair 61a516ab (2026-11-07 8:03 AM ET, SPEED-GATE 1.00; done-bar: prog-h-rf-n 0, the deleted transducer
+  names 0, xf_bench's 1M pass prints DONE). Its own named gaps: string cursor, list by nodes, re-seq cursor
+  (bench/runs-2026-11-06/u2/u2.1/core3.md @ 494e9dc81a). c-speed U2.2 (line views, tuples, split) after it. Both are
+  ancestors of the vs seed. Here: prog-h-rf-n 0, prog-h-xf-transduce 0, prog-h-hof-xfrun 0, vs-reduced 0.
+- U4/U5 (the fold engine and the auto-par pass): the fold-fix campaign (2026-11-14: "the direct fold walk … rewrite to
+  the fold engine"; "the auto-par pass … classify via stage recipe + purity") — the line the 1BRC ROW fold rides.
+- The tatwd/* branches (2026-11-10/11) were a different set under the same name: kernel D57/D59/D60/D61/D55,
+  speed-unit-2, arity fixes, the F5 splice barrier (27 patches, tatwd/build-assembly). Their own build was refused at
+  the speed gate (1.10-1.11, tatwd/build-result), but tatwd/build-assembly is an ancestor of the vs seed, so the sources
+  are in this tree and the 1brc pairs since pair 13 carry them (kernel.wasm here exports D57's atom_cas_x).
+- NOT DONE: U3 (the lazy seq as a cached view over a cursor and a transducer run; prog-h-lzxf 8, prog-h-lzpmap 6,
+  prog-h-lzcycle 3, prog-h-lzrange 5 still here); a general cursor protocol (§5.2 "every source offers a cursor") —
+  the only cursors in core.vs are VSv1's interleave arms; U5's auto-par>> shape (9 in macros.vs); U6's cleanup bars
+  (chunk 295 vs < 60, js/Array.of 11 vs ≤ 8).
+- Measured tonight on this runtime, why cursors matter here: (reduce f 0 m) over a 407-entry map 2.8 µs an entry,
+  (seq m) 8.7 µs (a MapEntry minted and sealed per step); (count (vals m)) 1.1 µs; the U2.2 tuple builds at 3,649 µs
+  per 407 against a vector's 2,212 and reads at 2.1× a vector's nth.
+
+## 2026-11-16 10:51 PM ET — compiled cursors, gated by hand BEFORE building: the gain is small, and why
+Provenance: R6 pair 572b9cd1 + b9182b44b host; NK1 m5; probes bin/curp.vs, curmb.vs, boxmb.vs, nthmb.vs (hand-written
+loops of exactly what the rewrite would emit: vs-keys / vs-vals arrays, inline body, no MapEntry, no closure call).
+- vanilla's own forms (format's mapv over the map, phases' reduce over vals), repeat run m5 4w, 6 interleaved pairs,
+  same hash 4ca733e3dfa80073: main_end 21.7-22.4 ms as written, 20.1-20.7 hand-cursored; format-ms 8 → 7. ~1.5 ms.
+- 407 elements: reduce [k v] over a map 2,067 → 1,506 µs; mapv over a map 1,633 → 1,554; a plain vector loop 577 →
+  579. A loop doing only (nth v i): 344 µs = 0.85 µs a read; a long-hinted accumulator saves 0.6 µs a step (boxing).
+- WHY (perf, the nth-only loop): the scope close 34-38% (the iteration's scope materializes though nothing is
+  allocated: the read KEEPS the element into the reading scope), prog--nth--2 34-37% (kk_vnth: pm_enter + a try_table
+  for tiered-memory page faults + pm_leave on every read; k_kk_vnth's slot resolution and the keep — k1511 16-17%
+  self), lookup-value 20-22% (a top-level def read by name on every reference).
+- So iteration machinery is the minority now; the per-element READ (guard + slot resolve + keep → a scope cycle) and
+  the var lookup are the cost. A cursor that keeps the CONTAINER NODE once and reads its elements raw (the node holds
+  them; the guard once per node) is what removes it — a change to the keep-on-read rule, the operator's call. The
+  var-read cache (resolve the var once per site, read its root after) changes no memory rule.

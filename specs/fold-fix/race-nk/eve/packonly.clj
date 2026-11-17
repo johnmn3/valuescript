@@ -1,0 +1,5 @@
+(ns packonly (:require [eve.flat.chunk :as fc]))
+(def ks (vec (for [i (range 407)] (str "Station-" i))))
+(def m (persistent! (reduce (fn [t i] (assoc! t (nth ks i) [(- i) (* 1000 i) (+ i 50) (+ i 7)])) (transient {}) (range 407))))
+(fc/pack m)
+(let [t (System/nanoTime)] (dotimes [_ 200] (fc/pack m)) (println "pack-loop-ms" (quot (- (System/nanoTime) t) 1000000)))

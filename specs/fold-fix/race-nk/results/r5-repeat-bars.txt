@@ -1,0 +1,8 @@
+vs-van-v500k-1w          best     39.4 ms     78.7 ns/row  med     43.7  n=9/9 hash=9259dd6c5f124c92 load1@best=1.02 minfold 8 medfold 9 | MAIN rows 500000 slurp-ms 2 split-ms 0 fold-ms 8 format-ms 11
+vs-van-v500k-4w          best     39.5 ms     79.1 ns/row  med     42.1  n=9/9 hash=9259dd6c5f124c92 load1@best=1.02 minfold 8 medfold 8 | MAIN rows 500000 slurp-ms 1 split-ms 0 fold-ms 8 format-ms 12
+vs-van-m5-1w             best     39.7 ms      7.9 ns/row  med     43.1  n=9/9 hash=4ca733e3dfa80073 load1@best=1.02 minfold 8 medfold 9 | MAIN rows 5000000 slurp-ms 2 split-ms 0 fold-ms 8 format-ms 12
+vs-van-m5-4w             best     40.2 ms      8.0 ns/row  med     41.5  n=9/9 hash=4ca733e3dfa80073 load1@best=1.02 minfold 8 medfold 9 | MAIN rows 5000000 slurp-ms 1 split-ms 0 fold-ms 8 format-ms 12
+cfast-v500k-1w           best     10.6 ms     21.3 ns/row  med     11.0  n=9/9 hash=9259dd6c5f124c92 load1@best=1.02 | 
+cfast-v500k-4w           best      9.0 ms     17.9 ns/row  med      9.6  n=9/9 hash=9259dd6c5f124c92 load1@best=1.02 | 
+cfast-m5-1w              best     86.0 ms     17.2 ns/row  med     89.0  n=9/9 hash=4ca733e3dfa80073 load1@best=1.02 | 
+cfast-m5-4w              best     31.1 ms      6.2 ns/row  med     36.0  n=9/9 hash=4ca733e3dfa80073 load1@best=1.02 | 
