@@ -54,9 +54,10 @@ def form_text(name):   # the defn as it stands in the file (balanced, strings an
         d += c.count("(") - c.count(")"); out.append(L[i]); i += 1
         if d <= 0: return "\n".join(out)
 
-U1 = ["f1-core-ns-name?", "f1-core-ns?", "f1-core-qnorm", "f1-core-head?", "f1-qname", "f1-step-body", "f6-hinted-head?",
+U1 = ["f1-core-ns-name?", "f1-stock-ns", "f1-core-ns?", "f1-core-qnorm", "f1-core-head?", "f1-qname", "f1-step-body", "f6-hinted-head?",
       "f6-direct-head", "rd-text-def?"]
 REACH = {"f1-core-ns-name?": '(str (f1-core-ns-name? "cohost.core"))',
+         "f1-stock-ns": '(str (f1-stock-ns "cohost.string"))',
          "f1-core-qnorm": '(str (f1-core-qnorm "cohost.core/get"))',
          "f1-core-head?": '(str (f1-core-head? (vs.reader-host/sym "x" nil) "y" (f1-locals0) nil))',
          "f1-qname": '(str (f1-qname (vs.reader-host/sym "x" "js") nil))',

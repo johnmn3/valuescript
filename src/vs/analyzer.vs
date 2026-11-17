@@ -4252,7 +4252,15 @@
 ;; macro table, where cohost.core's names stay cohost's. MEASURED before (2026-11-16, specs/fold-fix/cohost-parfuse
 ;; probes P1, pair e818d4d4): (cohost.core/reduce + 0 (cohost.core/map inc (cohost.core/range n))) compiled as written,
 ;; no fold, where the same site spelled clojure.core/ fused (probe-c/sw__line-fold1).
+;; and cohost's stock libraries: cohost boots a stock clojure.X into cohost.X (boot.cljc:1627-1635 `stock-ns-name`), so a
+;; cohost-loaded (str/split-lines …) names cohost.string/split-lines — clojure.string's, read as such by f1-qname, the
+;; one door every "clojure.string/…" test of the walk and the ROW site goes through
 (defn f1-core-ns-name? [t] (or (= t "clojure.core") (= t "cljs.core") (= t "cohost.core")))
+(defn f1-stock-ns [t]
+  (cond
+    (f1-core-ns-name? t) "clojure.core"
+    (= t "cohost.string") "clojure.string"
+    :else t))
 (defn f1-core-ns? [sn ns]
   (let [r (vs.analyzer-scope/nsc-resolve-alias ns sn)]
     (f1-core-ns-name? (if (nil? r) sn r))))
@@ -4261,6 +4269,7 @@
   (cond
     (string-starts-with? q "cohost.core/") (str "clojure.core/" (substring-from q 12))
     (string-starts-with? q "cljs.core/") (str "clojure.core/" (substring-from q 10))
+    (string-starts-with? q "cohost.string/") (str "clojure.string/" (substring-from q 14))
     :else q))
 ;; is the symbol h clojure.core's nm (THE SYMBOL CHECK above)
 (defn f1-core-head? [h nm locals ns]
@@ -4295,7 +4304,7 @@
         nil
         (let [a (vs.analyzer-scope/nsc-resolve-alias ns sn)
               t (if (nil? a) sn a)]
-          (str (if (f1-core-ns-name? t) "clojure.core" t) "/" nm))))))
+          (str (f1-stock-ns t) "/" nm))))))
 ;; clojure.core fns that call their fn arguments: an argument of one is pure only when it is a pure fn by itself
 (defn f1-hof? [nm]
   (or (= nm "map") (= nm "mapv") (= nm "filter") (= nm "filterv") (= nm "remove") (= nm "keep") (= nm "keep-indexed")
