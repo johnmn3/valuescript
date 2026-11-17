@@ -139,6 +139,15 @@ static char *msg_of(wasmtime_error_t *err, wasm_trap_t *trap) {
 /* Winch in 45.0.1 refuses the exceptions proposal (engine.rs: "the wasm_exceptions feature is not supported on this
  * compiler configuration", measured 2026-10-30), and the image needs it: under --winch only the bench runs, with
  * exceptions off (its fixtures use none). */
+/* VS_EMBED_NO_SIGNALS=1 (a diagnostic, the macro lane U4, 2026-11-17): the engine compiles explicit bounds and stack
+ * checks instead of trapping on signals, so an out-of-bounds access is an ordinary trap the trap trace names
+ * (VS_EMBED_TRAP_TRACE) — MEASURED before: eve.flat.chunk's whole-prelude session ended in wasmtime's own assertion
+ * `fault.is_none()` (trap::from_runtime_box), which names no wasm frame. Slower; the cached .cwasm is compiled under the
+ * other configuration, so it is neither read nor written then. */
+static int no_signals(void) {
+  const char *e = getenv("VS_EMBED_NO_SIGNALS");
+  return e && *e && strcmp(e, "0");
+}
 static void make_engine(int winch, int exceptions) {
   wasm_config_t *c = wasm_config_new();
   wasmtime_config_wasm_threads_set(c, true);
@@ -146,6 +155,7 @@ static void make_engine(int winch, int exceptions) {
   wasmtime_config_wasm_exceptions_set(c, exceptions);
   wasmtime_config_max_wasm_stack_set(c, WASM_STACK);
   wasmtime_config_async_stack_size_set(c, 2 * (size_t)WASM_STACK);
+  if (no_signals()) wasmtime_config_signals_based_traps_set(c, false);
   if (winch) wasmtime_config_strategy_set(c, WASMTIME_STRATEGY_WINCH);
   engine = wasm_engine_new_with_config(c);
 }
@@ -1822,6 +1832,7 @@ int main(int argc, char **argv) {
     else break;
   }
   make_engine(winch, !(bench && winch));
+  if (no_signals()) cwasm = NULL;   /* compiled under the other configuration: neither read nor rewritten */
   if (bench) return bench_main_with(engine);
   if (i >= argc || !dir) {
     fprintf(stderr, "usage: vs-embed [--winch] [--cwasm <file>] [--template <builder.wasm>] [--exec-load link|abi] [--cli] --dir <host>::<guest> [--dir …] [--env N=V …] [-W <flag> …] <image.wasm> <argv…>\n"
