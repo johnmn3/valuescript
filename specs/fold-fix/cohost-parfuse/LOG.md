@@ -248,3 +248,10 @@ by-name apply instead of the arity error — a kernel-port edit (re-encode + lan
   a `:clj` arm ahead of `:vs`.
 - **CP1 change list, re-frozen: the records refresh + U1 (770fc7da4) + the `:vs` reader feature (f484f35dd).**
   CP1's consumers: P1 (U1's gate), the no-regression vanilla bars, amprobe, and P3 re-run on CP1.
+- alter-meta! value defect, locus refined (program_runtime.vs:25064 `calln`, static read): a 4-8-arg call through a value
+  packs and enters the closure's invoke.d1 chain ONLY when `(clo_core f)` is 0 — "a core fn value is gated out here and
+  answers at the tail" (`arity_throw n`). `apply` reaches core by name (core.vs prog-h-hof-applyall); a value call
+  cannot from here: calln is a kernel port, core.vs is the corpus above it, and an upcall fails check-import-dag
+  (UPWARD). The fix is the link's packed arm (boot.vs `$lk_pkarm`, "classifies the name from the link's own tables")
+  serving a core name of the call's count (its `prog--<name>--<n>` row, else `--&`) as it serves a program defn, and
+  the gate lifted. A boot.vs + program_runtime.vs unit (two kernel ports, re-encoded) with amprobe as its probe. Open.
