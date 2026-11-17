@@ -679,14 +679,18 @@
 
 (defn d-emit-heapclass-pred-x
   "w5-emit-heapclass-pred-x: a JS-heap class predicate — a handle asks the host (u.d1, the callee's name), an
-   in-slab block is never one (false); raw? answers 0/1 instead of a boxed BOOL -> [form mt]"
+   in-slab block is one only when it is a reader sentinel's (its CID word); raw? answers 0/1 instead of a boxed BOOL -> [form mt]"
   [cx node env raw?]
   (let [mb (cx-mb cx)
         a (jw/call-arg node 0)
         h (dcall-form cx (cu/dsl-list1 (d-host-operand cx a env)) (jw/-wcoff node) (jw/wu-fi-d1))]
     (cu/pair (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/>=u (d-host-operand cx a env) (slab-end))
            (if raw? (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load h) -2004318072) h)
-           (if raw? 0 (call-fi cx (jw/boxbool-fi mb) (cu/dsl-list1 0)))) (if raw? 0x7f host-type))))
+           ;; in-slab: a reader sentinel's block is told by its CID's low word (jw/w5-sentinel-word); no other
+           ;; in-slab block is one of these classes
+           (let [w (jw/w5-sentinel-word (jw/-wcnm node))
+                 v (if (= w 0) 0 (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load (d-host-operand cx a env)) w))]
+             (if raw? v (call-fi cx (jw/boxbool-fi mb) (cu/dsl-list1 v))))) (if raw? 0x7f host-type))))
 
 (defn d-emit-eq-typekey
   "w5-emit-eq-typekey: value equality decided natively where the CID words decide it (two INT32 boxes: payloads;
@@ -2687,10 +2691,11 @@
         (and (= argc 1) (= cn "ref-instance?") (jw/w6k-arm-ok? mb))
           (d-w6k-emit-is-ref cx (jw/call-arg node 0) env)
         (and (= argc 1)
-          ;; not the reader sentinels: they are slab blocks, so the in-slab arm's false is wrong for them (jit_wasm.vs,
-          ;; the same arm); they take the ordinary call
           (or (= cn "cons-instance?")
-            (= cn "lazy-seq-instance?"))
+            (= cn "lazy-seq-instance?")
+            (= cn "eof-sentinel?")
+            (= cn "skip-sentinel?")
+            (= cn "splice-marker?"))
           (jw/uni-flag mb)
           (jw/str-idem-arg? (jw/call-arg node 0)))
           (d-emit-heapclass-pred-x cx node env false)

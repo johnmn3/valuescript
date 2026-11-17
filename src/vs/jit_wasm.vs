@@ -6942,6 +6942,17 @@
 ;; returns strictly a BOOL block, so the one-word compare is total); the in-slab
 ;; arm is i32.const 0 directly. That drops both the r.bb box call and the
 ;; inline-truthiness decode bytes at every test site.
+;; THE READER SENTINELS have two carriers. In the builder they ride the handle table (the host leg answers, as for a
+;; Cons); in a linked program they are SLAB BLOCKS with a pinned CID (runtime_eof_sentinel / runtime_skip_sentinel /
+;; runtime_splice_wrap: the CID's low word is 0x5e5e5e5e / 0x5c5c5c5c / 0x5b5b5b5b), so the in-slab arm compares that
+;; word instead of answering false. MEASURED with the constant false: at run time the reader never dropped a skipped
+;; form — (read-string "[1 #_2 3]") trapped, an unselected #? stayed in its collection. (Taking the names out of the
+;; arm instead broke the builder: its sentinels are handles, which the plain call's ground row cannot unbox.)
+(defn w5-sentinel-word [cn]
+  (cond (= cn "eof-sentinel?") 1583242846
+        (= cn "skip-sentinel?") 1549556828
+        (= cn "splice-marker?") 1532713819
+        :else 0))
 (defn w5-emit-heapclass-pred-x [mb node env raw?]
   (w6-emit-host-operand mb (call-arg node 0) env)   ;; off  [guard test]
   (vs.jit.wasm-builder/memory-size mb)
@@ -6956,7 +6967,13 @@
     (vs.jit.wasm-builder/i32-const mb -2004318072)         ;; 0x88888888
     (vs.jit.wasm-builder/i32-ne mb))
   (vs.jit.wasm-builder/wasm-buffer-else mb)
-  (vs.jit.wasm-builder/i32-const mb 0)                     ;; ELSE in-slab: NEVER a JS-heap Cons/LazySeq/Ref
+  (let [w (w5-sentinel-word (-wcnm node))]
+    (if (= w 0)
+      (vs.jit.wasm-builder/i32-const mb 0)                 ;; ELSE in-slab: NEVER a JS-heap Cons/LazySeq/Ref
+      (do (w6-emit-host-operand mb (call-arg node 0) env)  ;; a reader sentinel's block: its CID's low word
+          (vs.jit.wasm-builder/i32-load mb 2 0)
+          (vs.jit.wasm-builder/i32-const mb w)
+          (vs.jit.wasm-builder/i32-eq mb))))
   (when (not raw?)
     (vs.jit.wasm-builder/wasm-buffer-call mb (boxbool-fi mb))) ;; → canonical BOOL_FALSE offset
   (vs.jit.wasm-builder/wasm-buffer-end mb)
@@ -8067,13 +8084,8 @@
       (and (= argc 1) (= cn "ref-instance?") (w6k-arm-ok? mb))
       (w6k-emit-is-ref mb (call-arg node 0) env)
       (and (= argc 1)
-           ;; NOT the reader sentinels (eof-sentinel? / skip-sentinel? / splice-marker?): they are slab blocks now
-           ;; (runtime_eof_sentinel / runtime_skip_sentinel, a pinned CID), so "in-slab answers false" is wrong for
-           ;; them — the note above said this arm must stop serving them when the rep moved. MEASURED with them here:
-           ;; (read-string "[1 #_2 3]") trapped at run time and an unselected #? was never dropped (the reader's
-           ;; loops read `(skip-sentinel? form)` as false). They take the ordinary call: the ground rows skipp / eofp
-           ;; / splp compare the pinned CID.
-           (or (= cn "cons-instance?") (= cn "lazy-seq-instance?"))
+           (or (= cn "cons-instance?") (= cn "lazy-seq-instance?")
+               (= cn "eof-sentinel?") (= cn "skip-sentinel?") (= cn "splice-marker?"))
            (uni-flag mb)
            (str-idem-arg? (call-arg node 0)))
       (w5-emit-heapclass-pred mb node env)
@@ -8979,7 +8991,8 @@
        (uni-flag mb)
        (str-idem-arg? (call-arg test 0))
        (let [cn (-wcnm test)]
-         (or (= cn "cons-instance?") (= cn "lazy-seq-instance?")))   ;; not the reader sentinels: slab blocks (above)
+         (or (= cn "cons-instance?") (= cn "lazy-seq-instance?")
+             (= cn "eof-sentinel?") (= cn "skip-sentinel?") (= cn "splice-marker?")))
        (>= (-wcoff test) 0)))
 (defn w5-eq-test-fusible? [mb test env]
   (and (= (ir-type-key test) 0x4e43414c)
