@@ -1,0 +1,2 @@
+  WALLED(compile rc 124: timeout 60s) vs/pkt_a6d_types_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1
