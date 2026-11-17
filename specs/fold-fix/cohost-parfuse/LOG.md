@@ -165,9 +165,35 @@ Sources: `probes/` beside this log (run.sh, p1_cohost_core.vs, probe_c.vs, probe
   NOT fused. The why channel (`VS_RUNG=why`) prints no `F1-OFF` line for it (SCOPE-OPEN rows do print): the refusal
   is silent today. The gate is exactly the identity predicate; nothing else differs between the two files.
 
-## 2026-11-17 — vs-cohost re-checked (operator: "check the vs-cohost branch again")
+## 2026-11-16 ~8:00 PM ET — vs-cohost re-checked (operator: "check the vs-cohost branch again")
 origin/vs-cohost ffe13a7d7 → 7524121ba: 6 commits (11-16 9:05-9:25 PM), all TeaVM sister work under
 `multi-bodied/teavm/` (wasmtime_host.c, build.sh, base-compare.sh, late/Coverage.java, late/GenHosts.java). No change
 to `deps.edn` (cohost f1e6ade6, Eve 62711d4b), `scripts/`, `src/cohost/` or `src/vs/`: nothing new for this lane to
 pull; 6c6baf121's pull is current. cohost.cljc: no branch moved past f1e6ade (claude/pensive-einstein-3n121g tip);
 its `vs_core_fns.vs` still carries the `"alter-meta!"` row behind the twin's trip.
+(Heading corrected: that re-check ran 2026-11-16 ~8:00 PM ET; the first draft carried the UTC date.)
+
+## 2026-11-16 ~8:10 PM ET — 1brc + race-nk re-checked (operator: "and the 1brc branch again"); merged race-nk
+- `1brc` 4b90c246c → c756b5b7e: pairs 14, 15, 16 (pair 16 = builder e818d4d4, core 49fd72fe, kernel 533eb891,
+  runtime 7173432c) and COOP.md — the two 1BRC lanes' split: 1brc owns inside the fold (`__row-*` helpers, rt-row-map,
+  the parse/hash/assoc fns), race-nk owns outside it (CLI/host fixed cost, format, Bar 4); forms are posted in a lane's
+  log before minting. Bars (pair 16, heron): Bar 1 PASS 30.8 / 17.2 ns/row; Bar 2 3 of 4; Bar 3 2.2× / 3.4×.
+- `1brc-race-nice-keller` 19549a869 → efca2595b: R3 (ROWLET + PAIR14-SEQFIX), R4 (EAGERMAP + NUMARITY), the boot
+  snapshot (hello 25-45 → 5-7 ms), MACRO-IMPL-PROMPT.md (user macros in VS; the operator says that work is on
+  `claude/tender-cori-vvq56x`, not on any of the four remotes as of 8:15 PM ET).
+- This branch merged race-nk efca2595b clean (0 conflicts) at bcbc0fafb; `git merge origin/1brc` conflicts in 20 of
+  race-nk's own spec files, so the trunk's pair comes through race-nk: the installed pair is byte-identical to 1brc's
+  (valuescript.wasm e818d4d473ed1b88, valuescript-core.wasm 49fd72fe922c1a9b on both).
+- Re-derived at pair 16 (wasmtime 45.0.1, load 0.19): P1 `probe_c` fold-helpers 2 / `probe_q` 0, both `SUM 500500`
+  (52.3 s cold / 2.5 s); `amprobe` `AM-DIRECT {:direct 4}` then ArityException (4) through the value, 2.2 s. Both hold.
+- Same `amprobe` on valuescript `claude/pensive-einstein-3n121g` c9deceb26 (builder ce1145cd, the collated
+  VS-on-cohost fixes, which add core.vs `prog--alter-meta!--&` / `prog--alter-var-root--&`): STILL trips, 46.4 s cold.
+  The any-count row cures `(apply alter-meta! …)`; the VALUE call has another producer (the link's arming of a lib
+  member's value — analyzer.vs:1197-1201 cites boot.wat §5.6). Open; not the cohost path's blocker once the row is out.
+- cohost.cljc `claude/magical-gauss-0qufu3` → 4cfcdb788 = f1e6ade's tree (merged, -X theirs, adapter taken whole) +
+  one commit: the `"alter-meta!"` row left out again (0013 4/4's end state). Pushed; no force.
+
+## COOP posting (this lane mints nothing in the 1brc lanes' lists; forms it will mint, posted before any mint)
+analyzer.vs: `f1-core-head?`, `f1-qname`, a new `f1-core-ns-name?` / `f1-core-ns?` beside them, `f6-direct-head`,
+`rd-text-def?` — F1's and the ROW site's identity checks, none a `__row-*` helper. Final list after the P3 census.
+Checked 8:15 PM ET: none of these names appears in 1brc PROGRESS.md / COOP.md or race-nk LOG.md.
