@@ -96,7 +96,14 @@
 ;; the modules, in the order the run first touched each namespace (an event with no :ns — a host take, an instance test,
 ;; a scan — is the core's)
 (defn ev-ns [e] (str (or (:ns e) "cohost.core")))
-(def mod-order (distinct (map ev-ns ev)))
+;; a stock library cohost booted (lib-begin): clojure.string → cohost.string; its module comes after the core and before
+;; every program module, the libraries in the order their loads FINISHED (a library's own requires end first). An event's
+;; :ns is the namespace current when it fired — the string.clj ns directive carries the program's — so first touch alone
+;; put vanilla-1brc ahead of the cohost.string it loads from (MEASURED 2026-11-17, cohost_vanilla5.vs)
+(def lib-targets (into {} (keep (fn [e] (when (= :lib-begin (:op e)) [(str (:lib e)) (str (:target e))])) ev)))
+(def lib-order (distinct (keep (fn [e] (when (and (= :lib-end (:op e)) (= :loaded (:status (:entry e)))) (str (:ns (:entry e))))) ev)))
+(defn mod-forms? [n] (some (fn [e] (and (= n (ev-ns e)) (contains? #{:form :host :native} (:op e)))) ev))
+(def mod-order (distinct (concat ["cohost.core"] lib-order (filter mod-forms? (map ev-ns ev)))))
 (println "EMIT: events" (count ev) "modules" (pr-str mod-order))
 (def emit-failures (atom []))
 (defn chain [e] (loop [e e acc []] (if (and e (< (count acc) 4)) (recur (ex-cause e) (conj acc [(ex-message e) (ex-data e)])) acc)))
@@ -133,6 +140,20 @@
 (def disp-names (distinct (map (fn [m] [(re-find #"^[a-z]+\$" (subs m 12)) (subs m (+ 12 (count (re-find #"^[a-z]+\$" (subs m 12)))))])
                               (re-seq #"cohost\.shim/(?:dot|is|cast)\$[A-Za-z0-9_$]+" all-text0))))
 (def dots (map (fn [[k nm]] (dispatcher-def k nm)) (remove (fn [[k nm]] (= nm "setMacro")) disp-names)))
+(defn directive-of [nsn]   ;; the clauses of nsn's own ns form (an event's :d is [ns (name clause…)])
+  (first (keep (fn [e] (when (= :directive (:op e))
+                         (let [d (bare (:d e)) a (bare (second d))]
+                           (when (and (= "ns" (str (bare (first d)))) (seq? a) (= nsn (str (bare (first a))))) (map bare (rest a))))))
+               ev)))
+(defn lib-rename [l] (symbol (get lib-targets (str (bare l)) (str (bare l)))))
+(defn require-specs [nsn]
+  (mapcat (fn [cl] (when (and (seq? cl) (= :require (bare (first cl))))
+                     (keep (fn [spec] (let [spec (bare spec)]
+                                        (cond (symbol? spec) (lib-rename spec)
+                                              (vector? spec) (into [(lib-rename (first spec))] (map bare (rest spec)))
+                                              :else nil)))
+                           (rest cl))))
+          (directive-of nsn)))
 (defn mod-text [nsn]
   (let [body (clojure.string/join "\n" (map wrap-src (get bodies nsn)))]
     (if (= nsn "cohost.core")
@@ -141,10 +162,18 @@
            "  (:require [cohost.hosts.vs] [cohost.boot] [cohost.shim] [cohost.adapter]))\n"
            (clojure.string/join "\n" dots) "\n\n"
            (clojure.string/replace body #"cohost\.shim/((?:dot|is|cast)\$)" "$1"))
-      (let [own (filter (fn [s] (ns-resolve 'clojure.core s)) (mod-defined nsn))]
+      ;; a library or program namespace resolves a bare name as cohost's loader set it up (ns! refers the booted core):
+      ;; cohost.core's own definition where stock defines one, else the host's (a take — the same value VS's core
+      ;; holds); and keeps its ns form's requires, each booted library under its booted name (MEASURED before,
+      ;; cohost_vanilla5.vs: `(:require [cohost.core] [cohost.string])` — str/split-lines unaliased, bare `subs` VS's)
+      (let [own (set (mod-defined nsn))
+            own-core (filter (fn [s] (ns-resolve 'clojure.core s)) own)
+            refs (remove own core-defined)
+            specs (map pr-m (require-specs nsn))]
         (str "\n\n;; ── " nsn " (recorded) ──\n(ns " nsn
-             (if (seq own) (str "\n  (:refer-clojure :exclude [" (clojure.string/join " " (map str own)) "])") "")
-             "\n  (:require [cohost.core]" (if (and (not= nsn "cohost.string") (contains? (set mod-order) "cohost.string")) " [cohost.string]" "") "))\n"
+             "\n  (:refer-clojure :exclude [" (clojure.string/join " " (map str (distinct (concat core-defined own-core)))) "])"
+             "\n  (:require [cohost.core :refer [" (clojure.string/join " " (map str refs)) "]]"
+             (if (seq specs) (str " " (clojure.string/join " " specs)) "") "))\n"
              (clojure.string/replace body #"cohost\.shim/((?:dot|is|cast)\$)" "cohost.core/$1"))))))
 (def emit-text (clojure.string/join "" (map mod-text mod-order)))
 (spit emit-out emit-text)
