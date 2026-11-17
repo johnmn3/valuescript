@@ -225,6 +225,60 @@ loaded (`N:held row=`, `0:ran`, `0:ran-trapped … text=`) · `E <req> <form> 2 
 
 ## 4. Box, build loop, tests
 
+### 4.0 A fresh box (added 2026-11-17 ~3:10 AM ET, after the next session opened on one)
+
+Nothing of §4.1 survives a new box: the repository clone, `/home/user/vsroot`, `/home/user/w` and every dev image
+are per-box. The lane's tree is **`johnmn3/valuescript`, branch `claude/tender-cori-vvq56x`** (`1f4e3a31` when this
+was written) — a repository of its own, not `atom.broker/vs/` (which has no `specs/macro/`). A session started
+without that repository must have it attached before any of this plan can run; if the attach is refused, that is
+the operator's to grant (approve the attach, or start the session with the repository selected). Do not fetch it
+another way.
+
+Commands below are [R] — written from what this box has, **not run on a fresh box**; check each as you go.
+
+```bash
+# 1. the tree, at the path the lane's tools default to, on YOUR session's branch cut from the lane's
+git clone <the clone command the attach gives you> /home/user/valuescript
+cd /home/user/valuescript && git fetch origin claude/tender-cori-vvq56x \
+  && git checkout -B <your session's branch> FETCH_HEAD
+```
+```bash
+# 2. the layout the toolchain names its files in (a RELATIVE link), and the scratch root
+mkdir -p /home/user/vsroot /home/user/w/probes && ln -s ../valuescript /home/user/vsroot/vs
+```
+```bash
+# 3. the tree reads clean before anything is built on it
+(cd /home/user/vsroot && python3 vs/toolchain/records.py check vs/records | tail -1)   # stale 0 · doubled 0
+```
+```bash
+# 4. eve at the pin the probes were measured on: a detached worktree of atom.broker
+git -C /home/user/atom.broker fetch origin release/eve-0.9.3.2 \
+  && git -C /home/user/atom.broker worktree add --detach /home/user/w/eve-rel FETCH_HEAD
+git -C /home/user/w/eve-rel rev-parse --short HEAD      # 84bfc7c81 last session; a newer head moves U3's rows
+```
+```bash
+# 5. one dev image (§4.2 step 4), then the scoreboard (§4.3) — it must read the 7 OK of §2 before any edit
+```
+
+What a fresh box builds on first use, and what that needs:
+- **`term/hosts/c/vs-embed`** is gitignored; the launcher runs `term/hosts/c/build` the first time
+  `VS_CLI_HOST=embed` is used. It downloads the prebuilt wasmtime 45.0.1 C API from the wasmtime GitHub release
+  (sha256-checked) into `~/.cache/vs-hosts/` and compiles with `cc` — it needs that download to be reachable.
+  A blocked download is an environment setting, not a lane defect: say so and stop on it.
+- **`.work/`** is gitignored: `ndefn.sh` compiles its encoder and `wat-port` into `.work/kc/` on first use (a
+  link's bake-cut leaves a `wat-port.wasm` it can copy; otherwise it compiles one with `bin/vs`).
+- **Paths the tools assume** (override, or keep the layout): `ndefn.sh` `VS=/home/user/valuescript` ·
+  `mint1.sh` `MINT_ROOT=/home/user/vsroot`, `MINT_W` · `mt.sh` `MT_VS=/home/user/vsroot/vs/bin/vs`, `MT_DIR` ·
+  `sem.sh` `SEM_VS` (default: this repository's `bin/vs`), `SEM_DIR=/home/user/w/sem` · `run1.sh` has
+  `/home/user/w/probes` and `/home/user/vsroot/vs/bin/vs` written in.
+- **Use this repository's `bin/vs`**, not a `vs` already on PATH (that one is another tree's launcher and pair).
+- `/home/user/w/clj-src` held four files of Clojure 1.12.0 (`Compiler.java`, `LispReader.java`, `RT.java`,
+  `Var.java`) for reading only; `CLOJURE-MACROS.md` §1 carries what was read from them with line references.
+
+Branch rule for the next session: develop on the branch your session names for this repository, cut from
+`claude/tender-cori-vvq56x`; do not push to `claude/tender-cori-vvq56x` itself, nor to `release/vs`, `1brc` or
+`main`, without the operator's word.
+
 ### 4.1 Layout (this box; recreate on a fresh one)
 
 - `/home/user/valuescript` — the repository (standalone layout).
