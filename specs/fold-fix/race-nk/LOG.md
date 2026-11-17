@@ -715,3 +715,19 @@ Provenance: atom.broker origin (16 tatwd/* branches + lane-m/tatwd-mint-repro fe
 - Measured tonight on this runtime, why cursors matter here: (reduce f 0 m) over a 407-entry map 2.8 µs an entry,
   (seq m) 8.7 µs (a MapEntry minted and sealed per step); (count (vals m)) 1.1 µs; the U2.2 tuple builds at 3,649 µs
   per 407 against a vector's 2,212 and reads at 2.1× a vector's nth.
+
+## 2026-11-16 10:51 PM ET — compiled cursors, gated by hand BEFORE building: the gain is small, and why
+Provenance: R6 pair 572b9cd1 + b9182b44b host; NK1 m5; probes bin/curp.vs, curmb.vs, boxmb.vs, nthmb.vs (hand-written
+loops of exactly what the rewrite would emit: vs-keys / vs-vals arrays, inline body, no MapEntry, no closure call).
+- vanilla's own forms (format's mapv over the map, phases' reduce over vals), repeat run m5 4w, 6 interleaved pairs,
+  same hash 4ca733e3dfa80073: main_end 21.7-22.4 ms as written, 20.1-20.7 hand-cursored; format-ms 8 → 7. ~1.5 ms.
+- 407 elements: reduce [k v] over a map 2,067 → 1,506 µs; mapv over a map 1,633 → 1,554; a plain vector loop 577 →
+  579. A loop doing only (nth v i): 344 µs = 0.85 µs a read; a long-hinted accumulator saves 0.6 µs a step (boxing).
+- WHY (perf, the nth-only loop): the scope close 34-38% (the iteration's scope materializes though nothing is
+  allocated: the read KEEPS the element into the reading scope), prog--nth--2 34-37% (kk_vnth: pm_enter + a try_table
+  for tiered-memory page faults + pm_leave on every read; k_kk_vnth's slot resolution and the keep — k1511 16-17%
+  self), lookup-value 20-22% (a top-level def read by name on every reference).
+- So iteration machinery is the minority now; the per-element READ (guard + slot resolve + keep → a scope cycle) and
+  the var lookup are the cost. A cursor that keeps the CONTAINER NODE once and reads its elements raw (the node holds
+  them; the guard once per node) is what removes it — a change to the keep-on-read rule, the operator's call. The
+  var-read cache (resolve the var once per site, read its root after) changes no memory rule.
