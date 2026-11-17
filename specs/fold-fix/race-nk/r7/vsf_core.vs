@@ -107,7 +107,7 @@
       (loop [s 0]
         (let [x (bit-and (unsigned-bit-shift-right la s) 255)
               y (bit-and (unsigned-bit-shift-right lb s) 255)]
-          (if (= x y) (recur (+ s 8)) (if (< x y) true false))))))))
+          (if (= x y) (recur (+ s 8)) (if (< x y) true false)))))))
 (defn flat-key-cmp [p pl k kl]
   (if (= pl kl)
     (loop [i 0]
