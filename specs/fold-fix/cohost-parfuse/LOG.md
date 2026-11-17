@@ -616,3 +616,14 @@ compile with no trap. So the reading works and the image's link walk dies in the
   difference the link reads is scripts/vs-wasm-leg — byform-link's tools are compiled through its `--tool` compile
   (toolchain/tool-pair tool_wasm), and this tree's launcher carries the vs-cohost line's composition changes and this
   lane's quoted-require rule. Probe I: probe F's records with origin/1brc's launcher too — running from 3:44 PM ET.
+- 3:53 PM ET — **probe I → CORE-TRAPS** (probe F with origin/1brc's launcher too).
+- **THE FINDING: origin/1brc's sources are not R8's.** R8 was installed at b4235bfd2 (11-17 7:07 AM); after it the branch
+  collated four commits no pair carries — race-nk's R9 is to land them: 45ce1f70c + a868116ad (flat U4b: a record-valued
+  ROW fold, analyzer.vs +327 / core.vs +43), 27a67560a (eve.vs: slot_store images the nil child eagerly — a kernel fix) and
+  68a42064c (program_runtime: a set root takes no digest-keyed hash memo). Every CP5 run and every probe called "R8's
+  sources" (C, E, F, I) carried them; none was ever linked into a working pair. That is the one thing every trapping
+  build shares.
+- **CP5c:** those four commits' delta (b4235bfd2..origin/1brc on analyzer.vs, core.vs, eve.vs, program_runtime.vs) held
+  out of this pair by a reverse 3-way apply (clean): the kernel sources are R8's exactly, and against R8's tree what
+  remains is this integration — analyzer.vs 59 lines (U1), core.vs 22 (CP3, the struct-key line), program_runtime.vs 202
+  (the struct-value arms, $sst_p without tuples). They return with race-nk's R9 landing (a revert of this revert).

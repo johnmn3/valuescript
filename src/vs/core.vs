@@ -300,7 +300,6 @@
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
 (declare rt-xxh3-128!)   ;; RACE-NK VSF (box 2026-11-16): the ROW helpers' key hash for the flat map's order (race-nk/r7)
-(declare rt-typed-t)   ;; RACE-NK FLAT U4b (2026-11-17): a typed flat map's row read whole as its record (flat-map-rec)
 ;; RACE-NK FLAT U1 (2026-11-17): the flat map's arms at the dispatch points below name its forms (the FlatMap section)
 (declare flat-map? flat-map->map flat-map-get flat-map-n flat-map-contains? flat-map-find flat-map-first
          flat-map-items flat-map-kv-v flat-map-reduce flat-map-reduce-kv flat-map-equiv flat-map-pr flat-promote)
@@ -17534,27 +17533,10 @@
           (+ (bit-and x0 127) (* 128 x1))
           (+ (+ (bit-and x0 127) (* 128 (bit-and x1 127))) (* 16384 (mmap/u8 (+ p 2)))))))))
 (defn flat-varint-len [v] (if (< v 128) 1 (if (< v 16384) 2 3)))
-;; RACE-NK FLAT U4b: THE ROW TYPE. A ROW fold whose value is a RECORD (analyzer.vs rd-row-type: (->T a b c d), its
-;; declared fields the tuple's columns in declaration order) writes the record's type key "<ns>/T" into the chunk's TYPE
-;; TABLE, as eve FORMAT-V1 §6 lays one (header flags bit 2 TYPES, the table's offset @28: [types varint][key length
-;; varint][key utf-8][layout fingerprint i64][field count varint] — the fingerprint 0 and no field entries: the rows are
-;; i64 COL tuples, not typed MAP nodes, and the field names are the record's own registration, " vs-record <key>"
-;; (macros.vs defrecord-core)). Its rows then read whole as the record (flat-map-row-g): the record's map, {:vs-type key
-;; f0 v0 …} in declaration order, under the record mark and the type's word — what (->T v0 v1 v2 v3) builds
-;; (expand-deftype-leg-kh*'s T--vs-new). nil for a chunk with no type table (the slot vector's rows).
-(defn flat-map-type-key [chunk b]
-  (if (= 4 (bit-and (mmap/u16 (+ b 6)) 4))
-    (let [tt (mmap/i32 (+ b 28))
-          kl (flat-varint-at (+ (+ b tt) 1))
-          k0 (+ (+ tt 1) (flat-varint-len kl))]
-      (rt-ssub chunk k0 (+ k0 kl)))
-    (rt-nil)))
 ;; THE GEOMETRY, read from the chunk's own header and root (the cursor sites' one call a site):
 ;; [b n ko kb vo ow ob nc] — the chunk payload's address, the row count, the key COL's offset table and key bytes
 ;; (addresses), the VEC's offset table (address) and its offset width, the order leaf's payload address, the tuple width.
 ;; Alignment is from the chunk's start (FORMAT-V1 §5), so it is computed on chunk-relative offsets.
-;; RACE-NK FLAT U4b: then [tk fs tw] — the row type's key (nil: the slot vector), its declared field keywords and its
-;; word (both nil for the vector), so a row read makes the record with no further lookup
 (defn flat-map-geom [fm]
   (let [chunk (rt-struct-get fm 0)
         b (rt-blob-off chunk)
@@ -17567,40 +17549,25 @@
         ko (bit-and (+ (+ kc (+ 2 nv)) 3) -4)
         kb (+ ko (* 4 (+ n 1)))
         vo (+ vc (+ 1 nv))
-        nc (if (< 0 n) (mmap/u8 (+ (+ b (flat-off-at (+ b vo) ow)) 1)) 0)
-        tk (flat-map-type-key chunk b)]
-    (if (rt-nil? tk)
-      [b n (+ b ko) (+ b kb) (+ b vo) ow (rt-blob-off (rt-struct-get fm 1)) nc (rt-nil) (rt-nil) (rt-nil)]
-      [b n (+ b ko) (+ b kb) (+ b vo) ow (rt-blob-off (rt-struct-get fm 1)) nc tk
-       (rt-var-find (rt-scat " vs-record " tk)) (rt-type-word tk)])))
+        nc (if (< 0 n) (mmap/u8 (+ (+ b (flat-off-at (+ b vo) ow)) 1)) 0)]
+    [b n (+ b ko) (+ b kb) (+ b vo) ow (rt-blob-off (rt-struct-get fm 1)) nc]))
 (defn flat-map-count [fm] (rt-seqat (flat-map-geom fm) 1 1))
 ;; row i (key order) of fm under its geometry g: its key, a fresh string of the key's bytes (rt-ssub over the chunk) ·
-;; its tuple, the vector of its nc longs — what the HAMT holds at that key; of a typed chunk, the record of them
-;; (flat-map-rec, RACE-NK FLAT U4b)
+;; its tuple, the vector of its nc longs — what the HAMT holds at that key
 (defn flat-map-key [fm i g]
   (let [b (rt-seqat g 1 0)
         ko (rt-seqat g 1 2)
         kb (- (rt-seqat g 1 3) b)
         a (mmap/i32 (+ ko (* 4 i)))]
     (rt-ssub (rt-struct-get fm 0) (+ kb a) (+ kb (mmap/i32 (+ ko (* 4 (+ i 1))))))))
-;; the record of the tuple at d: {:vs-type key f0 v0 …} in declaration order, marked a record (kind 1) of the type's word
-(defn flat-map-rec [g d]
-  (let [fs (rt-seqat g 1 9)
-        n (rt-vcount fs)]
-    (loop [j 0 m (rt-passoc (rt-map0) :vs-type (rt-seqat g 1 8))]
-      (if (< j n)
-        (recur (+ j 1) (rt-passoc m (rt-seqat fs 1 j) (mmap/i64 (+ d (* 8 j)))))
-        (rt-typed-t m 1 (rt-seqat g 1 10))))))
 (defn flat-map-row-g [i g]
   (let [b (rt-seqat g 1 0)
         vo (rt-seqat g 1 4)
         ow (rt-seqat g 1 5)
         nc (rt-seqat g 1 7)
         d (+ (+ b (flat-off-at (+ vo (* ow i)) ow)) 8)]
-    (if (rt-nil? (rt-seqat g 1 8))
-      (loop [j 0 v []]
-        (if (< j nc) (recur (+ j 1) (rt-vconj v (mmap/i64 (+ d (* 8 j))))) v))
-      (flat-map-rec g d))))
+    (loop [j 0 v []]
+      (if (< j nc) (recur (+ j 1) (rt-vconj v (mmap/i64 (+ d (* 8 j))))) v))))
 (defn flat-map-row [fm i] (flat-map-row-g i (flat-map-geom fm)))
 ;; THE FORCE: the HAMT of fm's entries (the map the ROW path built before the flat map; equal, and — the HAMT being
 ;; canonical — iterating in the order the cursor sites walked)

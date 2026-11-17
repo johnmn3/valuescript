@@ -13434,13 +13434,8 @@
      ;; 3-vector's cached hash: 167 ms) — the memo's probe (one table index, four 8-byte compares) is under that.
      ;; A LineRange (c-speed U2.1 K4p) answers 0 here — no knc root, no builder — so its hash ($wide_lr, its lines' fold)
      ;; is folded at every call and never memoised: it gets no seqkind, so this stays true by construction (read 2026-11-07).
-     ;; A SET root takes no memo (0): a set IS a map root told apart by the flag at +325 bit 0, which the root's own
-     ;; digest — the memo's key — does not carry, so a set and the map of the same entries shared one entry and the first
-     ;; to hash answered for both (MEASURED on R8 8b8f1407, race-nk LOG 2026-11-17 2:28 AM ET: `(hash {1 1})` then
-     ;; `(hash #{1})` both 1452270355, a fresh `(hash #{1})` -888658941; fin_u15_hash_test's `(hash #{})` after
-     ;; `(hash {})`). A set's word is folded at every call until the memo's key carries the domain.
      (wasm/defn- hc_kind [x]
-       (wasm/when (mapp x) (wasm/return (wasm/if (wasm/bit-and (wasm/i32-load8-u x :offset 325) 1) 0 1)))
+       (wasm/when (mapp x) (wasm/return 1))
        (wasm/when (wasm/= (seqkind x) 1) (wasm/return 2))
        (wasm/when (wasm/= (seqkind x) 2) (wasm/return 3))
        0)
