@@ -5890,7 +5890,24 @@
         "clojure.lang.PersistentArrayMap$Seq"
         "clojure.lang.PersistentHashMap$NodeSeq"))))
 
+
+;; THE CLOJURE VIEW OF A JAVA COLLECTION (the macro lane, 2026-11-17): a java.util shim instance — vs.interop's object,
+;; a map carrying :vs-type — seqs, counts and reduces as the JVM's collection does: a Map its entries, a Collection its
+;; elements. java.util.AbstractCollection sets the hook " vs-jview" (its -items, for a shim with toArray / entrySet), so
+;; a program that names no java.util class pays one map test at these entries and nothing more. MEASURED before (the
+;; shipped builder, no macros): (sort (map (fn [e] [(key e) (val e)]) (doto (HashMap.) (.put :a 1)))) walked the shim's
+;; own fields, [:state …] [:vs-type "java.util.HashMap"], and threw ClassCastException; JVM 1.12.0 ([:a 1]); eve's
+;; eve.flat.chunk/scan (its :clj arm iterates its HashMaps) threw NullPointerException on every input
+(defn prog-h-jview [c]
+  (if (rt-map? c)
+    (if (rt-nil? (-c2-get3 c :vs-type (rt-nil)))
+      c
+      (let [h (rt-var-find " vs-jview")]
+        (if (rt-nil? h) c (rt-call1 h c))))
+    c))
+
 (defn prog--seq [c0]
+  (let [c0 (prog-h-jview c0)]
   (if (rt-nil? c0)
     (rt-nil)
     (let [c (if (rt-lazy? c0) (rt-lzv c0) c0)]
@@ -5910,8 +5927,9 @@
                   ;; a map's or set's seq carries its Clojure class (UP1
                   ;; seq-class unit): the plain walk, unchanged, named
                   (lazy-seq-named (fn [] (prog-h-seq-plain it k c)) (prog-h-map-seq-class c))
-                  (prog-h-seq-plain it k c))))))))))
+                  (prog-h-seq-plain it k c)))))))))))
 (defn prog--first [c0]
+  (let [c0 (prog-h-jview c0)]
   (let [lz (rt-lazy? c0)
         c (if lz (rt-lzv c0) c0)]
     (if (if lz (rt-nil? c) false)
@@ -5929,10 +5947,11 @@
             (if (if (rt-kw? c) true (if (rt-char? c) true (if (rt-num? c) true (rt-bool? c))))
               (throw (prog-h-throwable "java.lang.IllegalArgumentException"
                                        (rt-scat "Don't know how to create ISeq from: " (prog-h-class-name c))))
-              (if (prog-h-ea? c) (prog--first (prog--seq c)) (vs-first c)))))))))
+              (if (prog-h-ea? c) (prog--first (prog--seq c)) (vs-first c))))))))))
 ;; rest / next of a seqable the walk cannot index — a string (its characters), a map, a set
 ;; — read through its items (the seq view); anything else still walls there
 (defn prog--rest [c0]
+  (let [c0 (prog-h-jview c0)]
   (if (rt-nil? c0)
     (rt-list0)
     (let [lz (rt-lazy? c0)
@@ -5945,8 +5964,9 @@
           (if (prog-h-lzchunked? c)
             (let [s (prog--seq c)] (if (rt-nil? s) (rt-list0) (prog--rest s)))
             (let [k (rt-seqkind c)]
-              (if (= k 0) (prog--rest (prog-h-lzitems c)) (rt-seq-from c k 1)))))))))
+              (if (= k 0) (prog--rest (prog-h-lzitems c)) (rt-seq-from c k 1))))))))))
 (defn prog--next [c0]
+  (let [c0 (prog-h-jview c0)]
   (if (rt-nil? c0)
     (rt-nil)
     (let [lz (rt-lazy? c0)
@@ -5961,7 +5981,7 @@
               (if (= k 0)
                 (prog--next (prog-h-lzitems c))
                 (let [n (rt-seqn c k)]
-                  (if (< n 2) (rt-nil) (rt-seq-from c k 1)))))))))))
+                  (if (< n 2) (rt-nil) (rt-seq-from c k 1))))))))))))
 (defn prog--nnext [x] (prog--next (prog--next x)))
 ;; out += c's items, in order (a builder; nil adds nothing)
 (defn prog-h-cat [out c]
@@ -6343,6 +6363,7 @@
 ;; path-conflicting-routes)
 (defn prog--not-empty--1 [c] (if (prog--empty?--1 c) (rt-nil) c))
 (defn prog--empty?--1 [x]
+  (let [x (prog-h-jview x)]
   (if (rt-nil? x)
     true
     (if (rt-lazy? x)
@@ -6356,7 +6377,7 @@
             (let [k (rt-seqkind x)]
               (if (= k 0)
                 (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype x))))
-                (if (= (rt-seqn x k) 0) true false)))))))))
+                (if (= (rt-seqn x k) 0) true false))))))))))
 ;; peek: a vector's last, a list's (or builder's) first, nil for nil or empty · pop: a list's rest (a kernel
 ;; list's, or a LIST view's — the builder `list` answers when an item cannot sit in a list node), a vector
 ;; without its last; an empty one, or anything else, walls
@@ -7482,6 +7503,7 @@
 ;; reduce (3) / reduce/2 — the left fold through the 2-ary call, `(reduce f [])` is `(f)`; into (2) — each item
 ;; conj'd (prog--conj, the program's persistent conj)
 (defn prog--reduce--3 [f init c]
+  (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
     ;; a delayed seq is walked one element at a time: it may be unbounded and a reduced value ends the walk
     ;; a CHUNK cell (prog-h-lzchunk: k items left in its chunk) is read straight off its cells — the item @first, the
@@ -7506,8 +7528,9 @@
             (if (prog-h-reduced? r)
               (-c2-get3 r :val (rt-nil))
               (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-          acc)))))
+          acc))))))
 (defn prog--reduce--2 [f c]
+  (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
     (let [s (prog--seq c)]
       (if (rt-nil? s) (rt-call0 f) (prog--reduce--3 f (prog--first s) (prog--rest s))))
@@ -7521,7 +7544,7 @@
               (if (prog-h-reduced? r)
                 (-c2-get3 r :val (rt-nil))
                 (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-            acc))))))
+            acc)))))))
 
 ;; REDUCED — `reduced` `reduced?` `unreduced` `ensure-reduced` (CLJSJ: core.async's put! asks (reduced? (add! buf
 ;; v)); reitit's trie and cljs-ajax's request interceptors stop a reduce with one. MEASURED before: `(reduced? 1)`
@@ -7566,13 +7589,14 @@
       (rt-vec0)
       (if (prog-h-pred-seq? x) (rt-list0) (rt-nil)))))
 (defn prog--into [to from]
+  (let [from (prog-h-jview from)]
   (let [it (rt-lix (rt-items from))
         n (rt-hof-len it)]
     (loop [hi 0 lo 0 t to]
       (if (< (+ (* 4096 hi) lo) n)
         (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0)
                (prog--conj t (rt-hof-at it hi lo)))
-        t))))
+        t)))))
 
 ;; some / every? — the first deciding item answers (some: its truthy result · every?: false), else nil / true; a
 ;; delayed seq is tested one forced step at a time, and a non-lazy tail it reaches by its items
@@ -9157,6 +9181,7 @@
 ;; vector (the linear conj — no one else holds it): a builder's (a list's, a lazy seq's) by the rows' own walk
 ;; ($accvec), a map's / set's item vector here
 (defn prog--vec--1 [c]
+  (let [c (prog-h-jview c)]
   (if (rt-nil? c)
     (rt-vec0)
     (if (rt-vec? c)
@@ -9171,7 +9196,7 @@
             (loop [i 0 v (rt-vec0)]
               (if (< i n)
                 (recur (+ i 1) (rt-vconj-lin v (rt-seqat it k i)))
-                v))))))))
+                v)))))))))
 ;; `repeat` n x: n copies of x as a builder SEQ. n is read as Clojure's Repeat reads it (A4): a number truncated toward
 ;; zero — `(repeat 3.99 :a)` is three — and nil or a non-number raises at the call, catchably (Clojure's NPE /
 ;; ClassCastException; before, a fraction trapped and nil read 0). The count
@@ -19665,7 +19690,8 @@
 ;; $cnt / $len_any) -- `char-count`, which every user namespace's `count` is routed to (analyzer.vs text-core-name), is exactly that
 ;; call, and its refusals and answers are what a program sees today.
 (defn prog--alength--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (alength x)))
-(defn prog--count--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (count x)))
+(defn prog--count--1 [x]
+  (let [x (prog-h-jview x)] (if (prog-h-ea? x) (prog-h-ea-alength x) (count x))))
 (defn array [& xs] (prog-h-ea-of (prog--vec--1 xs)))
 
 ;; par-xf-apply (CC-MISC-03; L06 C17 -- L09's row, the lane landing second applies the other's line): applies a

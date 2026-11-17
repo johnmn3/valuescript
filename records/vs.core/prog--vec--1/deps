@@ -2,6 +2,7 @@
 <
 =
 vs.core/-atom?
+vs.core/prog-h-jview
 vs.core/prog-h-lzitems
 vs.core/rt-accvec
 vs.core/rt-items

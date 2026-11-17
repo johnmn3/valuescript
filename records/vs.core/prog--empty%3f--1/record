@@ -1,24 +1,31 @@
 vs-record 1
 name vs.core/prog--empty?--1
 source src/vs/core.vs
-span sha256:314d1cfaafa447144c2b8bc744c10d93bc9c55a67783ad9f39d620ee1346fe65 568
-module fn fn.wasm sha256:657109903d140ec6bc611e292c75c40b519ddba2a8f773e5c01a56ff220f16ec 1756 kind=1
-leaf fn 0 "vs.core/rt-nil?"
-leaf fn 1 "vs.core/rt-lazy?"
-leaf fn 2 "vs.core/prog--seq"
-leaf fn 3 "vs.core/rt-raw?"
-leaf fn 4 "vs.core/rt-str?"
-leaf fn 5 "vs.core/rt-strlen"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/rt-map?"
-leaf fn 8 "vs.core/rt-count"
-leaf fn 9 "vs.core/rt-seqkind"
-leaf fn 10 "java.lang.IllegalArgumentException"
-leaf fn 11 "Don't know how to create ISeq from: "
-leaf fn 12 "vs.core/rt-jstype"
-leaf fn 13 "vs.core/prog--str--2"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
-leaf fn 16 "vs.core/rt-seqn"
+span sha256:59dc80ccac8e275a47258005a4587ad08cb547404c7f7a1ce1b06dfe6adb7ac4 597
+module fn fn.wasm sha256:1505b250b2526f38e5c05be4d9e65604ed2f5c2021127435e5669bcd51fc8279 2179 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 " vs-jview"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-call1"
+leaf fn 8 "vs.core/rt-lazy?"
+leaf fn 9 "vs.core/prog--seq"
+leaf fn 10 "vs.core/rt-raw?"
+leaf fn 11 "vs.core/rt-str?"
+leaf fn 12 "vs.core/rt-strlen"
+leaf fn 13 "values-equal"
+leaf fn 14 "vs.core/rt-count"
+leaf fn 15 "vs.core/rt-seqkind"
+leaf fn 16 "java.lang.IllegalArgumentException"
+leaf fn 17 "Don't know how to create ISeq from: "
+leaf fn 18 "vs.core/rt-jstype"
+leaf fn 19 "vs.core/prog--str--2"
+leaf fn 20 "vs.core/prog-h-throwable"
+leaf fn 21 "throw-error"
+leaf fn 22 "vs.core/rt-seqn"
+inline vs.core/prog-h-jview
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
