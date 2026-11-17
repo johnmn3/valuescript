@@ -4356,9 +4356,14 @@
         (reset! f1-verdicts (make-list (reader-accum-push a (make-vector (accumulator-2 q (if (nil? old) v "unknown"))))))
         nil))))
 ;; the verdict for CALLING the var named q
+;; RACE-NK FLAT U4b: vs.core/rt-typed-t — a record's or a deftype's map with its type mark, the body of the T--vs-new a
+;; defrecord writes (macros.vs expand-deftype-leg-kh*: (vs.core/rt-typed-t {:vs-type "<ns>/T" :f f …} 1 <word>)) —
+;; builds a new value from its arguments and touches nothing else, so a record's factory infers pure as a vector
+;; literal does (MEASURED on R8: (->Stats …) in a fold's step left F1-OFF ? purity, and the ROW site never planned)
 (defn f1-qverdict [q]
   (cond
     (nil? q) "unknown"
+    (= q "vs.core/rt-typed-t") "pure"
     (string-starts-with? q "clojure.core/") (f1-core-verdict (substring-from q 13))
     (string-starts-with? q "clojure.string/") (if (f1-string-pure? (substring-from q 15)) "pure" "unknown")
     :else (f1-verdict-of q)))
@@ -6729,12 +6734,187 @@
 (def rd-tpl-16 "(vs.core/fr-restamp! fr fd) r) (finally (wasi/close fd))))) (defn __row-merge [dst src] (let [dtb (+ dst 128) stb (+ src 128) mask (mmap/i64 dst) ecap (mmap/i64 (+ dst 24)) ncap (mmap/i64 (+ dst 32)) dents (+ dst (mmap/i64 (+ dst 40))) dnames (+ dst (mmap/i64 (+ dst 48))) sents (+ src (mmap/i64 (+ src 40))) snames (+ src (mmap/i64 (+ src 48))) n (mmap/i64 (+ src 16)) cmax (bit-shift-left 1 31)] (loop [j 0] (if (< j n) (let [ss (+ stb (* 32 (mmap/i32 (+ sents (* 4 j))))) h (mmap/i32 ss) len (mmap/i32 (+ ss 16)) sn (+ snames (mmap/i32 (+ ss 20))) di (loop [i (bit-and h mask)] (if (= (mmap/i32 ")
 (def rd-tpl-17 "(+ (+ dtb (* 32 i)) 12)) 0) i (if (if (= (mmap/i32 (+ dtb (* 32 i))) h) (= (mmap/i32 (+ (+ dtb (* 32 i)) 16)) len) false) (if (= 1 (loop [c 0] (if (< c len) (if (= (mmap/u8 (+ (+ dnames (mmap/i32 (+ (+ dtb (* 32 i)) 20))) c)) (mmap/u8 (+ sn c))) (recur (inc c)) 0) 1))) i (recur (bit-and (inc i) mask))) (recur (bit-and (inc i) mask))))) ds (+ dtb (* 32 di))] (if (= (mmap/i32 (+ ds 12)) 0) (let [ne (mmap/i64 (+ dst 16)) ntop (mmap/i64 (+ dst 8))] (if (if (< ne ecap) (< (+ ntop len) ncap) false) (do (mmap/i32! ds h) (mmap/i32! (+ ds 4) (mmap/i32 (+ ss 4))) (mmap/i32! (+ ds 8) (mmap/i32 (+ ss ")
 (def rd-tpl-18 "8))) (mmap/i32! (+ ds 12) (mmap/i32 (+ ss 12))) (mmap/i32! (+ ds 16) len) (mmap/i32! (+ ds 20) ntop) (mmap/i64! (+ ds 24) (mmap/i64 (+ ss 24))) (loop [c 0] (if (< c len) (do (mmap/u8! (+ (+ dnames ntop) c) (mmap/u8 (+ sn c))) (recur (inc c))) nil)) (mmap/i32! (+ dents (* 4 ne)) di) (mmap/i64! (+ dst 16) (inc ne)) (mmap/i64! (+ dst 8) (+ ntop len)) (recur (inc j))) -2)) (let [c (+ (mmap/i32 (+ ds 12)) (mmap/i32 (+ ss 12)))] (if (< c cmax) (do (if (< (mmap/i32 (+ ss 4)) (mmap/i32 (+ ds 4))) (mmap/i32! (+ ds 4) (mmap/i32 (+ ss 4))) nil) (if (< (mmap/i32 (+ ds 8)) (mmap/i32 (+ ss 8))) (mmap/i32! ")
-(def rd-tpl-19 "(+ ds 8) (mmap/i32 (+ ss 8))) nil) (mmap/i32! (+ ds 12) c) (mmap/i64! (+ ds 24) (+ (mmap/i64 (+ ds 24)) (mmap/i64 (+ ss 24)))) (recur (inc j))) -1)))) 0)))) (defn __row-map [w m0] (let [r (if (= (count m0) 0) (vs.core/rt-row-map w) nil)] (if (map? r) r (let [tb (+ w 128) ents (+ w (mmap/i64 (+ w 40))) names (+ w (mmap/i64 (+ w 48))) n (mmap/i64 (+ w 16))] (loop [j 0 m (transient m0)] (if (< j n) (let [s (+ tb (* 32 (mmap/i32 (+ ents (* 4 j)))))] (recur (inc j) (assoc! m (mmap/bytes (+ names (mmap/i32 (+ s 20))) (mmap/i32 (+ s 16))) [(mmap/i32 (+ s 4)) (mmap/i64 (+ s 24)) (mmap/i32 (+ s 8)) ")
-(def rd-tpl-20 "(mmap/i32 (+ s 12))]))) (persistent! m))))))) (defn __row-try [fr m0 kb] (let [nw (vs.core/prog--available-processors--0) k0 (if (< nw 2) 1 nw) bs (max 262144 (min 8388608 (quot 268435456 k0))) w0 (__row-take kb bs) fd (vs.core/fr-open-stamped fr) e (__row-tail fd (wasi/file-size fd) w0)] (wasi/close fd) (__row-give w0) (if (< e 1) -1 (let [k (if (< e (* k0 65536)) 1 k0) idxs (loop [i 0 v []] (if (< i k) (recur (inc i) (conj v i)) v)) rs (vs.core/prog--thread-pmap-chunks--2 (fn [i] (let [w (__row-take kb bs) c (__row-unit fr e i k w)] (if (= c 0) w (do (__row-give w) c)))) idxs) worst (loop ")
-(def rd-tpl-21 "[j 0 b 0] (if (< j k) (let [x (nth rs j)] (recur (inc j) (if (< x 0) (if (= x -1) -1 (if (= b -1) -1 -2)) b))) b))] (if (< worst 0) (do (loop [j 0] (if (< j k) (do (if (< 0 (nth rs j)) (__row-give (nth rs j)) nil) (recur (inc j))) nil)) worst) (let [dst (nth rs 0) mc (loop [j 1] (if (< j k) (let [c (__row-merge dst (nth rs j))] (if (< c 0) c (recur (inc j)))) 0)) out (if (< mc 0) mc (__row-map dst m0))] (loop [j 0] (if (< j k) (do (__row-give (nth rs j)) (recur (inc j))) nil)) out)))))) (defn __row-run [fr m0] (if (= (vs.core/rt-struct-get fr 2) 0) (let [r (__row-try fr m0 12)] (if (number? ")
-(def rd-tpl-22 "r) (if (= r -2) (let [r2 (__row-try fr m0 16)] (if (number? r2) nil r2)) nil) r)) nil))")
+(def rd-tpl-19 "(+ ds 8) (mmap/i32 (+ ss 8))) nil) (mmap/i32! (+ ds 12) c) (mmap/i64! (+ ds 24) (+ (mmap/i64 (+ ds 24)) (mmap/i64 (+ ss 24)))) (recur (inc j))) -1)))) 0)))) (defn __row-map [w m0] (let [r (if (= (count m0) 0) (let [f (__row-flat w)] (if (nil? f) (if (nil? __row-tk) (vs.core/rt-row-map w) nil) f)) nil)] (if (if (map? r) true (vs.core/flat-map? r)) r (let [tb (+ w 128) ents (+ w (mmap/i64 (+ w 40))) names (+ w (mmap/i64 (+ w 48))) n (mmap/i64 (+ w 16))] (loop [j 0 m (transient m0)] (if (< j n) (let [s (+ tb (* 32 (mmap/i32 (+ ents (* 4 j)))))] (recur (inc j) (assoc! m (mmap/bytes (+ names (mmap/i32 (+ s 20))) (mmap/i32 (+ s 16))) (__row-mk (mmap/i32 (+ s 4)) (mmap/i64 (+ s 24)) (mmap/i32 (+ s 8)) ")
+(def rd-tpl-20 "(mmap/i32 (+ s 12)))))) (persistent! m))))))) (defn __row-dbop [op addr len fr] (let [st (vs.core/rt-struct-get fr 1)] (loop [] (let [c (mmap/cas-i32! 2147418112 0 3)] (if (= c 0) nil (do (mmap/wait-i32 2147418112 c 0.2) (recur))))) (mmap/store-i32! 2147418116 op) (mmap/store-i32! 2147418120 addr) (mmap/i64! 2147418128 len) (mmap/i64! 2147418136 (nth st 2)) (mmap/f64! 2147418168 (nth st 3)) (mmap/store-i32! 2147418160 (mmap/bytes! 2147418176 (vs.core/rt-struct-get fr 0))) (mmap/store-i32! 2147418112 1) (loop [] (if (= 2 (mmap/load-i32 2147418112)) nil (do (mmap/wait-i32 2147418112 1 0.2) (recur)))) (let [e (mmap/load-i32 2147418144) z (mmap/i64 2147418152)] (mmap/store-i32! 2147418112 0) (if (= e 0) z (- 0 e))))) (defn __row-cget [fr m0] (if (if __row-db (< (count (vs.core/rt-struct-get fr 0)) 1000) false) (let [room (bit-shift-left 1 23) a0 (mmap/reserve! (+ room 65536)) w (bit-and (+ a0 65535) -65536) z (__row-dbop 12 w room fr)] (if (< z 128) nil (if (if (<= (mmap/i64 (+ w 16)) (mmap/i64 (+ w 24))) (= z (+ (mmap/i64 (+ w 48)) (mmap/i64 (+ w 8)))) false) (__row-map w m0) nil))) nil)) (defn __row-mapc [fr w m0] (if (if __row-db (< (count (vs.core/rt-struct-get fr 0)) 1000) false) (__row-dbop 11 w (+ (mmap/i64 (+ w 48)) (mmap/i64 (+ w 8))) fr) nil) (__row-map w m0)) (defn __row-try [fr m0 kb] (let [nw (vs.core/prog--available-processors--0) k0 (if (< nw 2) 1 nw) bs (max 262144 (min 8388608 (quot 268435456 k0))) w0 (__row-take kb bs) fd (vs.core/fr-open-stamped fr) e (__row-tail fd (wasi/file-size fd) w0)] (wasi/close fd) (__row-give w0) (if (< e 1) -1 (let [k (if (< e (* k0 65536)) 1 k0) idxs (loop [i 0 v []] (if (< i k) (recur (inc i) (conj v i)) v)) rs (vs.core/prog--thread-pmap-chunks--2 (fn [i] (let [w (__row-take kb bs) c (__row-unit fr e i k w)] (if (= c 0) w (do (__row-give w) c)))) idxs) worst (loop ")
+(def rd-tpl-21 "[j 0 b 0] (if (< j k) (let [x (nth rs j)] (recur (inc j) (if (< x 0) (if (= x -1) -1 (if (= b -1) -1 -2)) b))) b))] (if (< worst 0) (do (loop [j 0] (if (< j k) (do (if (< 0 (nth rs j)) (__row-give (nth rs j)) nil) (recur (inc j))) nil)) worst) (let [dst (nth rs 0) mc (loop [j 1] (if (< j k) (let [c (__row-merge dst (nth rs j))] (if (< c 0) c (recur (inc j)))) 0)) out (if (< mc 0) mc (__row-mapc fr dst m0))] (loop [j 0] (if (< j k) (do (__row-give (nth rs j)) (recur (inc j))) nil)) out)))))) (defn __row-run [fr m0] (if (= (vs.core/rt-struct-get fr 2) 0) (let [c (__row-cget fr m0)] (if (if (map? c) true (vs.core/flat-map? c)) c (let [r (__row-try fr m0 12)] (if (number? ")
+(def rd-tpl-22 "r) (if (= r -2) (let [r2 (__row-try fr m0 16)] (if (number? r2) nil r2)) nil) r)))) nil))")
+;; RACE-NK VSF (box 2026-11-16, race-nk/r7): the flat builder — the merged window as ONE eve EVS1 chunk leaf and an
+;; order leaf (the HAMT's iteration order: kernel xxh3_128 over [0x01][key], the CHAMP walk on an explicit stack) →
+;; a vs.core/FlatMap; nil for n <= 8 (an array map keeps its insertion order on the HAMT path) or when the walk does
+;; not place every row. Scratch: the window's pread region (the fold's own per-thread scratch, rule 12: written
+;; before it is read, never a value, given back with the window). Given to a site only when its def is flat
+;; (rd-fc-record!); every other site gets rd-tpl-vsf-off, whose __row-flat answers nil.
+(def rd-tpl-vsf "(defn __row-flat [w0] (let [w (long w0) n (long (mmap/i64 (unchecked-add w 16)))]
+ (if (<= n 8) nil
+  (let [tb (unchecked-add w 128) ents (unchecked-add w (long (mmap/i64 (unchecked-add w 40)))) names (unchecked-add w (long (mmap/i64 (unchecked-add w 48))))
+        xa (bit-and (unchecked-add (unchecked-add w (long (mmap/i64 (unchecked-add w 56)))) 15) -16) xb (unchecked-add xa (bit-shift-left n 2))
+        rec (bit-and (unchecked-add (unchecked-add xb (bit-shift-left n 2)) 15) -16) ra (unchecked-add rec (unchecked-multiply 24 n)) rb (unchecked-add ra (bit-shift-left n 2))
+        st (unchecked-add rb (bit-shift-left n 2)) hs (unchecked-add st 12288)
+        ix (do (loop [j 0] (if (< j n) (do (mmap/i32! (unchecked-add xa (bit-shift-left j 2)) (mmap/i32 (unchecked-add ents (bit-shift-left j 2)))) (recur (unchecked-inc j))) nil))
+             (loop [width 1 src xa dst xb]
+               (if (< width n)
+                 (do (loop [lo 0]
+                       (if (< lo n)
+                         (let [mid (min (unchecked-add lo width) n) hi (min (unchecked-add lo (bit-shift-left width 1)) n)]
+                           (loop [i lo j mid k lo]
+                             (if (< k hi)
+                               (if (if (< i mid)
+                                     (if (< j hi)
+                                       (let [sx (unchecked-add tb (bit-shift-left (long (mmap/i32 (unchecked-add src (bit-shift-left i 2)))) 5))
+                                             sy (unchecked-add tb (bit-shift-left (long (mmap/i32 (unchecked-add src (bit-shift-left j 2)))) 5))
+                                             lx (long (mmap/i32 (unchecked-add sx 16))) ly (long (mmap/i32 (unchecked-add sy 16)))]
+                                         (if (= lx ly)
+                                           (let [px (unchecked-add names (long (mmap/i32 (unchecked-add sx 20)))) py (unchecked-add names (long (mmap/i32 (unchecked-add sy 20))))]
+                                             (loop [c 0] (if (< c lx) (let [u (long (mmap/u8 (unchecked-add px c))) v (long (mmap/u8 (unchecked-add py c)))] (if (= u v) (recur (unchecked-inc c)) (< u v))) true)))
+                                           (if (< lx 256) (if (< ly 256) (< lx ly) true)
+                                             (if (< ly 256) false
+                                               (loop [s 0] (let [u (bit-and (bit-shift-right lx s) 255) v (bit-and (bit-shift-right ly s) 255)] (if (= u v) (recur (unchecked-add s 8)) (if (< u v) true false))))))))
+                                       true)
+                                     false)
+                                 (do (mmap/i32! (unchecked-add dst (bit-shift-left k 2)) (mmap/i32 (unchecked-add src (bit-shift-left i 2)))) (recur (unchecked-inc i) j (unchecked-inc k)))
+                                 (do (mmap/i32! (unchecked-add dst (bit-shift-left k 2)) (mmap/i32 (unchecked-add src (bit-shift-left j 2)))) (recur i (unchecked-inc j) (unchecked-inc k))))
+                               nil))
+                           (recur (unchecked-add lo (bit-shift-left width 1))))
+                         nil))
+                     (recur (bit-shift-left width 1) dst src))
+                 (long src))))
+        kbytes (loop [j 0 t 0] (if (< j n) (recur (unchecked-inc j) (unchecked-add t (long (mmap/i32 (unchecked-add (unchecked-add tb (bit-shift-left (long (mmap/i32 (unchecked-add ents (bit-shift-left j 2)))) 5)) 16))))) t))
+        _h (loop [i 0]
+             (if (< i n)
+               (let [s (unchecked-add tb (bit-shift-left (long (mmap/i32 (unchecked-add ix (bit-shift-left i 2)))) 5)) l (long (mmap/i32 (unchecked-add s 16))) src (unchecked-add names (long (mmap/i32 (unchecked-add s 20)))) r (unchecked-add rec (unchecked-multiply 24 i))]
+                 (mmap/u8! hs 1)
+                 (loop [k 0] (if (< k l) (do (mmap/u8! (unchecked-add (unchecked-add hs 1) k) (mmap/u8 (unchecked-add src k))) (recur (unchecked-inc k))) nil))
+                 (vs.core/rt-xxh3-128! hs (unchecked-inc l) r)
+                 (mmap/i32! (unchecked-add r 16) i)
+                 (mmap/i32! (unchecked-add ra (bit-shift-left i 2)) i)
+                 (recur (unchecked-inc i)))
+               nil))
+        ro (loop [width 1 src ra dst rb]
+             (if (< width n)
+               (do (loop [lo 0]
+                     (if (< lo n)
+                       (let [mid (min (unchecked-add lo width) n) hi (min (unchecked-add lo (bit-shift-left width 1)) n)]
+                         (loop [i lo j mid k lo]
+                           (if (< k hi)
+                             (if (if (< i mid)
+                                   (if (< j hi)
+                                     (let [ri (long (mmap/i32 (unchecked-add src (bit-shift-left i 2)))) rj (long (mmap/i32 (unchecked-add src (bit-shift-left j 2))))
+                                           ha (unchecked-add rec (unchecked-multiply 24 ri)) hb (unchecked-add rec (unchecked-multiply 24 rj))]
+                                       (loop [s 0]
+                                         (if (<= s 125)
+                                           (let [bi (bit-shift-right s 3) bo (bit-and s 7)
+                                                 ca (if (>= bi 15) (long (mmap/u8 (unchecked-add ha 15))) (bit-or (long (mmap/u8 (unchecked-add ha bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add ha bi) 1))) 8)))
+                                                 cb (if (>= bi 15) (long (mmap/u8 (unchecked-add hb 15))) (bit-or (long (mmap/u8 (unchecked-add hb bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add hb bi) 1))) 8)))
+                                                 ma (bit-and (bit-shift-right ca bo) 31) mb (bit-and (bit-shift-right cb bo) 31)]
+                                             (if (= ma mb) (recur (unchecked-add s 5)) (if (< ma mb) true false)))
+                                           (if (<= ri rj) true false))))
+                                     true)
+                                   false)
+                               (do (mmap/i32! (unchecked-add dst (bit-shift-left k 2)) (mmap/i32 (unchecked-add src (bit-shift-left i 2)))) (recur (unchecked-inc i) j (unchecked-inc k)))
+                               (do (mmap/i32! (unchecked-add dst (bit-shift-left k 2)) (mmap/i32 (unchecked-add src (bit-shift-left j 2)))) (recur i (unchecked-inc j) (unchecked-inc k))))
+                             nil))
+                         (recur (unchecked-add lo (bit-shift-left width 1))))
+                       nil))
+                   (recur (bit-shift-left width 1) dst src))
+               (long src)))
+        order (vs.core/rt-strleaf (bit-shift-left n 2))
+        ob (long (vs.core/rt-blob-off order))
+        _o (do (mmap/i32! st 0) (mmap/i32! (unchecked-add st 4) n) (mmap/i32! (unchecked-add st 8) 0)
+             (loop [sp 1 out 0]
+               (if (< 0 sp)
+                 (let [e (unchecked-add st (unchecked-multiply 12 (unchecked-subtract sp 1))) lo (long (mmap/i32 e)) hi (long (mmap/i32 (unchecked-add e 4))) s (long (mmap/i32 (unchecked-add e 8)))]
+                   (if (< s 0)
+                     (recur (unchecked-subtract sp 1) (loop [a lo o out] (if (< a hi) (do (mmap/i32! (unchecked-add ob (bit-shift-left o 2)) (mmap/i32 (unchecked-add (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left a 2)))))) 16))) (recur (unchecked-inc a) (unchecked-inc o))) o)))
+                     (let [bi (bit-shift-right s 3) bo (bit-and s 7)
+                           o2 (loop [a lo o out]
+                                (if (< a hi)
+                                  (let [b (loop [b (unchecked-inc a)]
+                                            (if (< b hi)
+                                              (let [ha (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left a 2)))))) hb (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left b 2))))))
+                                                    ca (if (>= bi 15) (long (mmap/u8 (unchecked-add ha 15))) (bit-or (long (mmap/u8 (unchecked-add ha bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add ha bi) 1))) 8)))
+                                                    cb (if (>= bi 15) (long (mmap/u8 (unchecked-add hb 15))) (bit-or (long (mmap/u8 (unchecked-add hb bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add hb bi) 1))) 8)))]
+                                                (if (= (bit-and (bit-shift-right ca bo) 31) (bit-and (bit-shift-right cb bo) 31)) (recur (unchecked-inc b)) b))
+                                              b))]
+                                    (if (= b (unchecked-inc a))
+                                      (do (mmap/i32! (unchecked-add ob (bit-shift-left o 2)) (mmap/i32 (unchecked-add (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left a 2)))))) 16))) (recur b (unchecked-inc o)))
+                                      (recur b o)))
+                                  o))
+                           sp2 (loop [z hi sp2 (unchecked-subtract sp 1)]
+                                 (if (< lo z)
+                                   (let [a (loop [a (unchecked-subtract z 1)]
+                                             (if (< lo a)
+                                               (let [ha (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left (unchecked-subtract a 1) 2)))))) hb (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left (unchecked-subtract z 1) 2))))))
+                                                     ca (if (>= bi 15) (long (mmap/u8 (unchecked-add ha 15))) (bit-or (long (mmap/u8 (unchecked-add ha bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add ha bi) 1))) 8)))
+                                                     cb (if (>= bi 15) (long (mmap/u8 (unchecked-add hb 15))) (bit-or (long (mmap/u8 (unchecked-add hb bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add hb bi) 1))) 8)))]
+                                                 (if (= (bit-and (bit-shift-right ca bo) 31) (bit-and (bit-shift-right cb bo) 31)) (recur (unchecked-subtract a 1)) a))
+                                               a))]
+                                     (if (< 1 (unchecked-subtract z a))
+                                       (let [e (unchecked-add st (unchecked-multiply 12 sp2))
+                                             h0 (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left a 2))))))
+                                             h1 (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left (unchecked-subtract z 1) 2))))))
+                                             same (if (= (mmap/i64 h0) (mmap/i64 h1)) (= (mmap/i64 (unchecked-add h0 8)) (mmap/i64 (unchecked-add h1 8))) false)]
+                                         (mmap/i32! e a) (mmap/i32! (unchecked-add e 4) z) (mmap/i32! (unchecked-add e 8) (if same -1 (unchecked-add s 5)))
+                                         (recur a (unchecked-inc sp2)))
+                                       (recur a sp2)))
+                                   sp2))]
+                       (recur sp2 o2))))
+                 out)))
+        nv (if (< n 128) 1 (if (< n 16384) 2 3))
+        kdata (bit-and (unchecked-add 32 (unchecked-add nv 5)) -4)
+        kby (unchecked-add kdata (bit-shift-left (unchecked-inc n) 2))
+        vstart (bit-and (unchecked-add (unchecked-add kby kbytes) 7) -8)
+        vecn (unchecked-add vstart (unchecked-multiply 40 n))
+        wide (> (unchecked-add (unchecked-add vecn (unchecked-add 1 nv)) (unchecked-add (bit-shift-left n 1) (unchecked-add nv 5))) 65528)
+        ow (if wide 4 2)
+        root (unchecked-add (unchecked-add vecn (unchecked-add 1 nv)) (unchecked-multiply ow n))
+        tt (unchecked-add root (unchecked-add (unchecked-add 1 nv) (bit-shift-left ow 1)))
+        tkl (if (nil? __row-tk) 0 (long (vs.core/rt-strlen __row-tk)))
+        len (bit-and (unchecked-add (unchecked-add tt (if (nil? __row-tk) 0 (unchecked-add (if (< tkl 128) 11 12) tkl))) 7) -8)
+        chunk (vs.core/rt-strleaf len)
+        b (long (vs.core/rt-blob-off chunk))]
+   (if (= _o n) (do
+    (mmap/i32! b 827545157) (mmap/u8! (unchecked-add b 4) 1) (mmap/u8! (unchecked-add b 5) 0) (mmap/u16! (unchecked-add b 6) (bit-or (if wide 1 0) (if (nil? __row-tk) 0 4)))
+    (mmap/i32! (unchecked-add b 8) len) (mmap/i32! (unchecked-add b 12) root) (mmap/i32! (unchecked-add b 16) 0)
+    (mmap/i32! (unchecked-add b 20) 0) (mmap/i32! (unchecked-add b 24) 0) (mmap/i32! (unchecked-add b 28) (if (nil? __row-tk) 0 tt))
+    (mmap/u8! (unchecked-add b 32) 35)
+    (loop [p (unchecked-add b 33) v n] (if (< v 128) (do (mmap/u8! p v) (mmap/u8! (unchecked-inc p) 19) (loop [q (unchecked-add p 2)] (if (< q (unchecked-add b kdata)) (do (mmap/u8! q 0) (recur (unchecked-inc q))) nil))) (do (mmap/u8! p (bit-or (bit-and v 127) 128)) (recur (unchecked-inc p) (unsigned-bit-shift-right v 7)))))
+    (loop [j 0 at 0]
+      (if (< j n)
+        (let [s (unchecked-add tb (bit-shift-left (long (mmap/i32 (unchecked-add ix (bit-shift-left j 2)))) 5)) l (long (mmap/i32 (unchecked-add s 16))) src (unchecked-add names (long (mmap/i32 (unchecked-add s 20)))) dst (unchecked-add (unchecked-add b kby) at)]
+          (mmap/i32! (unchecked-add (unchecked-add b kdata) (bit-shift-left j 2)) at)
+          (loop [k 0] (if (< k l) (do (mmap/u8! (unchecked-add dst k) (mmap/u8 (unchecked-add src k))) (recur (unchecked-inc k))) nil))
+          (recur (unchecked-inc j) (unchecked-add at l)))
+        (mmap/i32! (unchecked-add (unchecked-add b kdata) (bit-shift-left n 2)) at)))
+    (loop [q (unchecked-add (unchecked-add b kby) kbytes)] (if (< q (unchecked-add b vstart)) (do (mmap/u8! q 0) (recur (unchecked-inc q))) nil))
+    (loop [j 0]
+      (if (< j n)
+        (let [s (unchecked-add tb (bit-shift-left (long (mmap/i32 (unchecked-add ix (bit-shift-left j 2)))) 5)) o (unchecked-add (unchecked-add b vstart) (unchecked-multiply 40 j))]
+          (mmap/i64! o 656419)
+          (mmap/i64! (unchecked-add o 8) (mmap/i32 (unchecked-add s 4)))
+          (mmap/i64! (unchecked-add o 16) (mmap/i64 (unchecked-add s 24)))
+          (mmap/i64! (unchecked-add o 24) (mmap/i32 (unchecked-add s 8)))
+          (mmap/i64! (unchecked-add o 32) (mmap/i32 (unchecked-add s 12)))
+          (recur (unchecked-inc j)))
+        nil))
+    (mmap/u8! (unchecked-add b vecn) 34)
+    (let [p0 (loop [p (unchecked-add (unchecked-add b vecn) 1) v n] (if (< v 128) (do (mmap/u8! p v) (unchecked-inc p)) (do (mmap/u8! p (bit-or (bit-and v 127) 128)) (recur (unchecked-inc p) (unsigned-bit-shift-right v 7)))))]
+      (loop [j 0 p p0] (if (< j n) (do (if wide (mmap/i32! p (unchecked-add vstart (unchecked-multiply 40 j))) (mmap/u16! p (unchecked-add vstart (unchecked-multiply 40 j)))) (recur (unchecked-inc j) (unchecked-add p ow))) nil)))
+    (mmap/u8! (unchecked-add b root) 39)
+    (let [p (loop [p (unchecked-add (unchecked-add b root) 1) v n] (if (< v 128) (do (mmap/u8! p v) (unchecked-inc p)) (do (mmap/u8! p (bit-or (bit-and v 127) 128)) (recur (unchecked-inc p) (unsigned-bit-shift-right v 7)))))]
+      (if wide (do (mmap/i32! p 32) (mmap/i32! (unchecked-add p 4) vecn)) (do (mmap/u16! p 32) (mmap/u16! (unchecked-add p 2) vecn)))
+      (loop [q (unchecked-add p (bit-shift-left ow 1))] (if (< q (unchecked-add b len)) (do (mmap/u8! q 0) (recur (unchecked-inc q))) nil)))
+    (if (nil? __row-tk) nil
+      (let [t (unchecked-add b tt) kp (unchecked-add t (if (< tkl 128) 2 3))]
+        (mmap/u8! t 1)
+        (if (< tkl 128) (mmap/u8! (unchecked-inc t) tkl) (do (mmap/u8! (unchecked-inc t) (bit-or (bit-and tkl 127) 128)) (mmap/u8! (unchecked-add t 2) (unsigned-bit-shift-right tkl 7))))
+        (mmap/bytes! kp __row-tk)
+        (mmap/i64! (unchecked-add kp tkl) 0)
+        (mmap/u8! (unchecked-add (unchecked-add kp tkl) 8) 0)))
+    (vs.core/flat-map chunk order)) nil))))) ")
+(def rd-tpl-vsf-off "(defn __row-flat [w0] nil) ")
+(def rd-fc-on (atom false))
 (defn rd-cat4 [a b c d] (str a b c d))
-(defn rd-helper-text [] (rd-cat4 (rd-cat4 (rd-cat4 rd-tpl-0 rd-tpl-1 rd-tpl-2 rd-tpl-3) (rd-cat4 rd-tpl-4 rd-tpl-5 rd-tpl-6 rd-tpl-7) (rd-cat4 rd-tpl-8 rd-tpl-9 rd-tpl-10 rd-tpl-11) (rd-cat4 rd-tpl-12 rd-tpl-13 rd-tpl-14 rd-tpl-15)) (rd-cat4 (rd-cat4 rd-tpl-16 rd-tpl-17 rd-tpl-18 rd-tpl-19) (rd-cat4 rd-tpl-20 rd-tpl-21 rd-tpl-22 "") "" "") "" ""))
+(defn rd-helper-text [] (str (if (deref rd-fc-on) rd-tpl-vsf rd-tpl-vsf-off) (rd-cat4 (rd-cat4 (rd-cat4 rd-tpl-0 rd-tpl-1 rd-tpl-2 rd-tpl-3) (rd-cat4 rd-tpl-4 rd-tpl-5 rd-tpl-6 rd-tpl-7) (rd-cat4 rd-tpl-8 rd-tpl-9 rd-tpl-10 rd-tpl-11) (rd-cat4 rd-tpl-12 rd-tpl-13 rd-tpl-14 rd-tpl-15)) (rd-cat4 (rd-cat4 rd-tpl-16 rd-tpl-17 rd-tpl-18 rd-tpl-19) (rd-cat4 rd-tpl-20 rd-tpl-21 rd-tpl-22 "") "" "") "" "")))
 
 (def rd-vars (atom nil))
 (def rd-forms (atom []))
@@ -6953,42 +7133,110 @@
       false)
     false))
 
-;; (OP t (nth s k)) for min/max; (inc (nth s 3)) when OP is "inc" (t is nil then)
-(defn f6-row-slot? [x op t s k cx]
+;; ── RACE-NK FLAT U4b: THE RECORD ROW (race-nk/flat/lanes/U4-deftype-sisters.md §U4b) ──────────────────────────────
+;; The ROW kernel keeps [min sum max count] per key in four slots. The fold's value is that slot vector, or a RECORD of
+;; four fields whose positional factory call (->T a b c d) is the assoc's value: its declared fields, in declaration
+;; order, are the tuple's four columns (the vector's slots 0-3). rt, the row type the plan carries: nil for the vector;
+;; [qname fields ctor] for a record — qname "<ns>/T", fields its declared field names (a vector of strings), ctor "->T".
+;; (->T …) is read as the record's only when ->T is the unit defn expand-deftype-leg writes for a defrecord of this
+;; namespace (its --vs-record/T mark): (defn ->T [f0 f1 f2 f3] (T--vs-new f0 f1 f2 f3)).
+(defn rd-row-type [x cx]
+  (if (if (form-list? x) (= (form-count x) 5) false)
+    (let [hn (f6-row-hn x)]
+      (if (if (nil? hn) false (string-starts-with? hn "->"))
+        (let [tn (substring-from hn 2)
+              ns (form-nth cx 5)
+              parts (if (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-record/" tn))
+                      (f6-row-defn-parts (f6-direct-unit-def (form-nth x 0) cx))
+                      nil)
+              ps (if (nil? parts) nil (form-nth parts 0))
+              body (if (nil? parts) nil (form-nth parts 1))]
+          (if (if (nil? ps) false (if (= (form-count ps) 4) (if (form-list? body) (= (form-count body) 5) false) false))
+            (if (= (f6-row-hn body) (str tn "--vs-new"))
+              (let [fs (loop [i 0 a (reader-accum-new)]
+                         (if (< i 4)
+                           (let [p (form-nth ps i)]
+                             (if (if (reader-symbol? p)
+                                   (if (nil? (reader-symbol-ns p)) (f6-direct-is-sym? (form-nth body (+ i 1)) (reader-symbol-name p)) false)
+                                   false)
+                               (recur (+ i 1) (reader-accum-push a (reader-symbol-name p)))
+                               nil))
+                           a))]
+                (if (nil? fs)
+                  nil
+                  (make-vector (accumulator-3 (str (vs.analyzer-scope/nsc-name ns) "/" tn) (make-vector fs) hn))))
+              nil)
+            nil))
+        nil))
+    nil))
+;; is the form x the bare keyword :f
+(defn rd-row-kw? [x f]
+  (if (reader-keyword? x) (if (= (.-name x) f) (nil? (vs.reader/keyword-ns x)) false) false))
+;; a read of slot k of the row s: (nth s k) of a vector row (rt nil); of a record row, its k-th declared field f read
+;; as (:f s), (.-f s) or (get s :f)
+(defn rd-row-get? [x s k rt cx]
+  (if (nil? rt)
+    (f6-row-nth? x s k cx)
+    (if (form-list? x)
+      (let [f (form-nth (form-nth rt 1) k)
+            n (form-count x)]
+        (cond
+          (= n 2)
+          (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name s))
+            (let [h (form-nth x 0)]
+              (if (rd-row-kw? h f)
+                true
+                (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (= (reader-symbol-name h) (str ".-" f)) false) false)))
+            false)
+          (= n 3)
+          (if (f6-row-call? x "get" cx)
+            (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name s)) (rd-row-kw? (form-nth x 2) f) false)
+            false)
+          :else false))
+      false)))
+;; is x the row value: the vector [a b c d] (rt nil), or the record's factory call (->T a b c d) · its slot i
+(defn rd-row-val? [x rt]
+  (if (nil? rt)
+    (if (form-vector? x) (= (form-count x) 4) false)
+    (if (if (form-list? x) (= (form-count x) 5) false) (= (f6-row-hn x) (form-nth rt 2)) false)))
+(defn rd-row-slot [x rt i] (form-nth x (if (nil? rt) i (+ i 1))))
+
+;; (OP t (nth s k)) for min/max; (inc (nth s 3)) when OP is "inc" (t is nil then) — the slot read rd-row-get?'s (U4b)
+(defn f6-row-slot? [x op t s k rt cx]
   (if (= op "inc")
     (if (if (form-list? x) (= (form-count x) 2) false)
-      (if (f6-row-call? x "inc" cx) (f6-row-nth? (form-nth x 1) s k cx) false)
+      (if (f6-row-call? x "inc" cx) (rd-row-get? (form-nth x 1) s k rt cx) false)
       false)
     (if (if (form-list? x) (= (form-count x) 3) false)
       (if (f6-row-call? x op cx)
         (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name t))
-          (f6-row-nth? (form-nth x 2) s k cx)
+          (rd-row-get? (form-nth x 2) s k rt cx)
           false)
         false)
       false)))
 
 ;; (+ (nth s 1) t) — the sum slot, in the written order
-(defn f6-row-sum? [x s t cx]
+(defn f6-row-sum? [x s t rt cx]
   (if (if (form-list? x) (= (form-count x) 3) false)
     (if (f6-row-call? x "+" cx)
-      (if (f6-row-nth? (form-nth x 1) s 1 cx)
+      (if (rd-row-get? (form-nth x 1) s 1 rt cx)
         (f6-direct-is-sym? (form-nth x 2) (reader-symbol-name t))
         false)
       false)
     false))
 
-;; (assoc! acc nm [slot0 slot1 slot2 slot3]) with the four slot forms
-(defn f6-row-assoc? [x acc nm s t cx]
+;; (assoc! acc nm [slot0 slot1 slot2 slot3]) with the four slot forms — or (->T slot0 … slot3), the record row (U4b)
+(defn f6-row-assoc? [x acc nm s t rt cx]
   (if (if (form-list? x) (= (form-count x) 4) false)
     (if (f6-row-call? x "assoc!" cx)
       (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name acc))
         (if (f6-direct-is-sym? (form-nth x 2) (reader-symbol-name nm))
           (let [vv (form-nth x 3)]
-            (if (if (form-vector? vv) (= (form-count vv) 4) false)
-              (if (f6-row-slot? (form-nth vv 0) "min" t s 0 cx)
-                (if (f6-row-sum? (form-nth vv 1) s t cx)
-                  (if (f6-row-slot? (form-nth vv 2) "max" t s 2 cx)
-                    (f6-row-slot? (form-nth vv 3) "inc" nil s 3 cx)
+            (if (rd-row-val? vv rt)
+              (if (f6-row-slot? (rd-row-slot vv rt 0) "min" t s 0 rt cx)
+                (if (f6-row-sum? (rd-row-slot vv rt 1) s t rt cx)
+                  (if (f6-row-slot? (rd-row-slot vv rt 2) "max" t s 2 rt cx)
+                    (f6-row-slot? (rd-row-slot vv rt 3) "inc" nil s 3 rt cx)
                     false)
                   false)
                 false)
@@ -6998,18 +7246,18 @@
       false)
     false))
 
-;; (assoc! acc nm [t t t 1])
-(defn f6-row-seed? [x acc nm t cx]
+;; (assoc! acc nm [t t t 1]) — or (->T t t t 1) (U4b)
+(defn f6-row-seed? [x acc nm t rt cx]
   (if (if (form-list? x) (= (form-count x) 4) false)
     (if (f6-row-call? x "assoc!" cx)
       (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name acc))
         (if (f6-direct-is-sym? (form-nth x 2) (reader-symbol-name nm))
           (let [vv (form-nth x 3)]
-            (if (if (form-vector? vv) (= (form-count vv) 4) false)
-              (if (f6-direct-is-sym? (form-nth vv 0) (reader-symbol-name t))
-                (if (f6-direct-is-sym? (form-nth vv 1) (reader-symbol-name t))
-                  (if (f6-direct-is-sym? (form-nth vv 2) (reader-symbol-name t))
-                    (f6-row-num? (form-nth vv 3) 1)
+            (if (rd-row-val? vv rt)
+              (if (f6-direct-is-sym? (rd-row-slot vv rt 0) (reader-symbol-name t))
+                (if (f6-direct-is-sym? (rd-row-slot vv rt 1) (reader-symbol-name t))
+                  (if (f6-direct-is-sym? (rd-row-slot vv rt 2) (reader-symbol-name t))
+                    (f6-row-num? (rd-row-slot vv rt 3) 1)
                     false)
                   false)
                 false)
@@ -7018,6 +7266,13 @@
         false)
       false)
     false))
+;; the row type STEP's seed writes: its miss branch (assoc! acc nm V), V read by rd-row-type (nil: no record — STEP is
+;; then judged as the vector shape)
+(defn rd-step-rt [form cx]
+  (let [parts (f6-row-defn-parts form)
+        body (if (nil? parts) nil (form-nth parts 1))
+        miss (if (if (form-list? body) (= (form-count body) 4) false) (form-nth body 3) nil)]
+    (if (if (form-list? miss) (= (form-count miss) 4) false) (rd-row-type (form-nth miss 3) cx) nil)))
 
 ;; are the symbols a b c three different names
 (defn rd-distinct3? [a b c]
@@ -7030,7 +7285,8 @@
 ;; STEP's def accumulates [min sum max count] over slots 0 1 2 3, seed [t t t 1]:
 ;; (defn STEP [acc [nm t]] (if-let [s (get acc nm)] (assoc! acc nm [(min t (nth s 0)) (+ (nth s 1) t) (max t (nth s 2))
 ;; (inc (nth s 3))]) (assoc! acc nm [t t t 1])))
-(defn f6-row-step? [form cx]
+;; RACE-NK FLAT U4b: rt the row type (rd-step-rt): the assoc's and the seed's values are the record's factory calls
+(defn f6-row-step? [form cx rt]
   (let [parts (f6-row-defn-parts form)]
     (if (nil? parts)
       false
@@ -7056,8 +7312,8 @@
                                 (if (f6-row-call? g "get" cx)
                                   (if (f6-direct-is-sym? (form-nth g 1) (reader-symbol-name acc))
                                     (if (f6-direct-is-sym? (form-nth g 2) (reader-symbol-name nm))
-                                      (if (f6-row-assoc? hit acc nm s t cx)
-                                        (f6-row-seed? miss acc nm t cx)
+                                      (if (f6-row-assoc? hit acc nm s t rt cx)
+                                        (f6-row-seed? miss acc nm t rt cx)
                                         false)
                                       false)
                                     false)
@@ -7085,19 +7341,20 @@
 
 ;; ── the merge shape: RF is the slot-wise merge of STEP's own aggregate ──
 ;; (OP (nth A I) (nth B I)), either operand order (min, max and + of two longs read the same either way)
-(defn rd-nth-pair? [x op ab i cx]
+;; (a record row's: its field reads, rd-row-get? — RACE-NK FLAT U4b)
+(defn rd-nth-pair? [x op ab i rt cx]
   (if (if (form-list? x) (= (form-count x) 3) false)
     (if (f6-row-call? x op cx)
       (let [a (form-nth ab 0)
             b (form-nth ab 1)]
-        (if (if (f6-row-nth? (form-nth x 1) a i cx) (f6-row-nth? (form-nth x 2) b i cx) false)
+        (if (if (rd-row-get? (form-nth x 1) a i rt cx) (rd-row-get? (form-nth x 2) b i rt cx) false)
           true
-          (if (f6-row-nth? (form-nth x 1) b i cx) (f6-row-nth? (form-nth x 2) a i cx) false)))
+          (if (rd-row-get? (form-nth x 1) b i rt cx) (rd-row-get? (form-nth x 2) a i rt cx) false)))
       false)
     false))
 
 ;; (assoc M K V): V the symbol v when vec? is false, else [(min …0) (+ …1) (max …2) (+ …3)] over the pair ab
-(defn rd-merge-assoc? [x mk v ab cx]
+(defn rd-merge-assoc? [x mk v ab rt cx]
   (if (if (form-list? x) (= (form-count x) 4) false)
     (if (f6-row-call? x "assoc" cx)
       (if (f6-direct-is-sym? (form-nth x 1) (reader-symbol-name (form-nth mk 0)))
@@ -7105,11 +7362,11 @@
           (let [vv (form-nth x 3)]
             (if (nil? ab)
               (f6-direct-is-sym? vv (reader-symbol-name v))
-              (if (if (form-vector? vv) (= (form-count vv) 4) false)
-                (if (rd-nth-pair? (form-nth vv 0) "min" ab 0 cx)
-                  (if (rd-nth-pair? (form-nth vv 1) "+" ab 1 cx)
-                    (if (rd-nth-pair? (form-nth vv 2) "max" ab 2 cx)
-                      (rd-nth-pair? (form-nth vv 3) "+" ab 3 cx)
+              (if (rd-row-val? vv rt)
+                (if (rd-nth-pair? (rd-row-slot vv rt 0) "min" ab 0 rt cx)
+                  (if (rd-nth-pair? (rd-row-slot vv rt 1) "+" ab 1 rt cx)
+                    (if (rd-nth-pair? (rd-row-slot vv rt 2) "max" ab 2 rt cx)
+                      (rd-nth-pair? (rd-row-slot vv rt 3) "+" ab 3 rt cx)
                       false)
                     false)
                   false)
@@ -7120,7 +7377,7 @@
     false))
 
 ;; (fn [m k s2] (if-let [s1 (get m k)] (assoc m k [min + max +]) (assoc m k s2)))
-(defn rd-merge-fn? [f cx]
+(defn rd-merge-fn? [f rt cx]
   (if (if (form-list? f) (= (form-count f) 3) false)
     (if (= (f6-row-hn f) "fn")
       (let [ps (form-nth f 1)
@@ -7144,8 +7401,8 @@
                               (if (f6-direct-is-sym? (form-nth g 1) (reader-symbol-name m))
                                 (if (f6-direct-is-sym? (form-nth g 2) (reader-symbol-name k))
                                   (let [mk (make-vector (accumulator-2 m k))]
-                                    (if (rd-merge-assoc? (form-nth body 2) mk s2 (make-vector (accumulator-2 s1 s2)) cx)
-                                      (rd-merge-assoc? (form-nth body 3) mk s2 nil cx)
+                                    (if (rd-merge-assoc? (form-nth body 2) mk s2 (make-vector (accumulator-2 s1 s2)) rt cx)
+                                      (rd-merge-assoc? (form-nth body 3) mk s2 nil rt cx)
                                       false))
                                   false)
                                 false)
@@ -7160,8 +7417,8 @@
       false)
     false))
 
-;; RF's def is (defn RF [m1 m2] (reduce-kv (fn [m k s2] …) m1 m2))
-(defn rd-merge? [form cx]
+;; RF's def is (defn RF [m1 m2] (reduce-kv (fn [m k s2] …) m1 m2)) — rt STEP's row type (RACE-NK FLAT U4b)
+(defn rd-merge? [form rt cx]
   (let [parts (f6-row-defn-parts form)]
     (if (nil? parts)
       false
@@ -7176,7 +7433,7 @@
                 (if (f6-row-call? body "reduce-kv" cx)
                   (if (f6-direct-is-sym? (form-nth body 2) (reader-symbol-name m1))
                     (if (f6-direct-is-sym? (form-nth body 3) (reader-symbol-name m2))
-                      (rd-merge-fn? (form-nth body 1) cx)
+                      (rd-merge-fn? (form-nth body 1) rt cx)
                       false)
                     false)
                   false)
@@ -7237,7 +7494,11 @@
   (if (rd-ok4? ns "__row-pool" "__row-zero" "__row-window" "__row-take")
     (if (rd-ok4? ns "__row-give" "__row-scan" "__row-align" "__row-tail")
       (if (rd-ok4? ns "__row-last-nl" "__row-unit" "__row-merge" "__row-map")
-        (rd-ok4? ns "__row-try" "__row-run" "n__f6" "s__f6")
+        (if (rd-ok4? ns "__row-try" "__row-run" "n__f6" "s__f6")
+          (if (rd-ok4? ns "__row-dbop" "__row-cget" "__row-mapc" "__row-flat")
+            (rd-ok4? ns "__row-tk" "__row-mk" "__row-pool" "__row-map")   ;; RACE-NK FLAT U4b: the prelude's two (rd-row-prelude)
+            false)
+          false)
         false)
       false)
     false))
@@ -7369,7 +7630,10 @@
     (if (nil? v) (make-vector (reader-accum-new)) v)))
 
 ;; [name kind ns-name] joins the record (an entry of the same name and namespace is replaced)
-(defn rd-record! [nm kind nsn]
+;; RACE-NK FLAT U4b: rd-record-e! takes the entry whole — a flat def's is [name "flat" ns-name rt], rt its row type
+(declare rd-record-e!)
+(defn rd-record! [nm kind nsn] (rd-record-e! nm nsn (make-vector (accumulator-3 nm kind nsn))))
+(defn rd-record-e! [nm nsn entry]
   (let [old (rd-vars-vec)
         n (form-count old)]
     (reset! rd-vars
@@ -7381,7 +7645,7 @@
                       (recur (+ i 1)
                              (if (if (= (form-nth e 0) nm) (= (form-nth e 2) nsn) false) a (reader-accum-push a e))))
                     a))
-                (make-vector (accumulator-3 nm kind nsn)))))
+                entry)))
     nil))
 
 ;; (alter-var-root (var NS/NM) (fn [x] <the string a deferred text stands for · the lines a file-range stands for · x>))
@@ -7398,7 +7662,10 @@
                                               (f6-direct-l4 if-sym
                                                             (f6-direct-l2 (f6-direct-core "file-range?") x)
                                                             (f6-direct-l2 (f6-direct-core "fr-materialise-lines") x)
-                                                            x))))))
+                                                            (f6-direct-l4 if-sym
+                                                                          (f6-direct-l2 (f6-direct-core "flat-map?") x)
+                                                                          (f6-direct-l2 (f6-direct-core "flat-map->map") x)
+                                                                          x)))))))
 
 ;; ── the three shapes ──
 ;; (def NAME INIT): three elements, def itself, NAME a bare symbol carrying no :dynamic / :redef
@@ -7485,6 +7752,16 @@
     false))
 
 ;; the plan's second half: the five defs and their shapes; [site rf cfn step parse tenths], else nil
+;; RACE-NK FLAT U4b: the C-9 vars of a plan — the record's factory (->T) joins them for a record row, so the fast path
+;; is taken only while ->T holds the fn the site was planned over (rd-idents), and a meaning shift after it refuses
+(defn rd-row-vars [acc rt]
+  (make-vector (if (nil? rt) acc (reader-accum-push acc (f6-direct-sym (form-nth rt 2))))))
+(defn rd-row-trace! [rt]
+  (if (nil? rt)
+    nil
+    (rd-trace! (str "U4b: the fold's value is the record " (form-nth rt 0) " (" (form-count (form-nth rt 1))
+                    " fields, the tuple's columns in declaration order; factory " (form-nth rt 2) ")"))))
+;; the chunk plan: [site rf cfn step parse tenths rt] (rt the row type, RACE-NK FLAT U4b)
 (defn rd-site-plan2 [cx site rf cfn]
   (let [rfd (f6-direct-unit-def rf cx)
         cfd (f6-direct-unit-def cfn cx)]
@@ -7496,7 +7773,8 @@
           (let [step (form-nth sp 0)
                 parse (form-nth sp 1)
                 sd (f6-direct-unit-def step cx)
-                pd (f6-direct-unit-def parse cx)]
+                pd (f6-direct-unit-def parse cx)
+                rt (rd-step-rt sd cx)]   ;; RACE-NK FLAT U4b: the fold's row type (nil: the slot vector)
             (if (if (nil? sd) true (nil? pd))
               (do (rd-trace! "site: STEP or PARSE is no plain def of this unit") nil)
               (let [tenths (f6-row-parse? pd cx)]
@@ -7506,13 +7784,14 @@
                     (cond
                       (nil? td) (do (rd-trace! "site: TENTHS is no plain def of this unit") nil)
                       (not (f6-row-tenths? td cx)) (do (rd-trace! "site: TENTHS's shape is refused") nil)
-                      (not (f6-row-step? sd cx)) (do (rd-trace! "site: STEP's shape is refused") nil)
-                      (not (rd-merge? rfd cx)) (do (rd-trace! "site: the reducing fn is not STEP's slot-wise merge") nil)
+                      (not (f6-row-step? sd cx rt)) (do (rd-trace! "site: STEP's shape is refused") nil)
+                      (not (rd-merge? rfd rt cx)) (do (rd-trace! "site: the reducing fn is not STEP's slot-wise merge") nil)
                       (not (rd-names-free? (form-nth cx 5))) (do (rd-trace! "site: a helper name is taken") nil)
                       (not (rd-core-ok? (form-nth cx 5))) (do (rd-trace! "site: a core name the emission spells is shadowed") nil)
-                      (not (f6-row-no-shift? (make-vector (accumulator-5 rf cfn step parse tenths)) cx))
-                      (do (rd-trace! "site: a meaning shift follows one of the five defs") nil)
-                      :else (make-vector (accumulator-6 site rf cfn step parse tenths)))))))))))))
+                      (not (f6-row-no-shift? (rd-row-vars (accumulator-5 rf cfn step parse tenths) rt) cx))
+                      (do (rd-trace! "site: a meaning shift follows one of the five defs (or the record's factory)") nil)
+                      :else (do (rd-row-trace! rt)
+                                (make-vector (accumulator-7 site rf cfn step parse tenths rt))))))))))))))
 
 ;; the row site plan of a root form over the deferred lines var named lnm, else nil
 ;; PAIR13-ROWF1 (box 2026-11-16): THE F1 CONSUMER. x as F1 judges it — a (reduce RF I (pmap CFN C)) read as (reduce RF I (map CFN C)):
@@ -7544,9 +7823,11 @@
     (if (f6-direct-head? i "transient" cx) (if (form-map? (form-nth i 1)) (= (form-count (form-nth i 1)) 0) false) false)
     false))
 ;; the per-row plan: ["row" init step parse tenths src empty-map], else nil (each refusal traced)
+;; (RACE-NK FLAT U4b: the plan's eighth element is STEP's row type, rd-step-rt)
 (defn rd-site-plan-row [cx init step parse src m0]
   (let [sd (f6-direct-unit-def step cx)
-        pd (f6-direct-unit-def parse cx)]
+        pd (f6-direct-unit-def parse cx)
+        rt (rd-step-rt sd cx)]
     (if (if (nil? sd) true (nil? pd))
       (do (rd-trace! "ROW-OFF site: STEP or PARSE is no plain def of this unit") nil)
       (let [tenths (f6-row-parse? pd cx)
@@ -7555,12 +7836,13 @@
           (nil? tenths) (do (rd-trace! "ROW-OFF site: PARSE's shape is refused") nil)
           (nil? td) (do (rd-trace! "ROW-OFF site: TENTHS is no plain def of this unit") nil)
           (not (f6-row-tenths? td cx)) (do (rd-trace! "ROW-OFF site: TENTHS's shape is refused") nil)
-          (not (f6-row-step? sd cx)) (do (rd-trace! "ROW-OFF site: STEP's shape is refused") nil)
+          (not (f6-row-step? sd cx rt)) (do (rd-trace! "ROW-OFF site: STEP's shape is refused") nil)
           (not (rd-names-free? (form-nth cx 5))) (do (rd-trace! "ROW-OFF site: a helper name is taken") nil)
           (not (rd-core-ok? (form-nth cx 5))) (do (rd-trace! "ROW-OFF site: a core name the emission spells is shadowed") nil)
-          (not (f6-row-no-shift? (make-vector (accumulator-3 step parse tenths)) cx))
-          (do (rd-trace! "ROW-OFF site: a meaning shift follows one of the three defs") nil)
-          :else (make-vector (accumulator-7 "row" init step parse tenths src m0)))))))
+          (not (f6-row-no-shift? (rd-row-vars (accumulator-3 step parse tenths) rt) cx))
+          (do (rd-trace! "ROW-OFF site: a meaning shift follows one of the three defs (or the record's factory)") nil)
+          :else (do (rd-row-trace! rt)
+                    (make-vector (reader-accum-push (accumulator-7 "row" init step parse tenths src m0) rt))))))))
 ;; F1's per-row fold st over the lines named srcname (wrapped: closed by a persistent! around it) as [STEP PARSE
 ;; empty-map], else nil with the reason traced. ROW's kernel is ONE per-row step over the file's lines: one map step
 ;; of a named PARSE, STEP a named [acc row] fn on a (transient {}), the transient closed by persistent!
@@ -7649,8 +7931,16 @@
         (recur (- i 1) (if (nil? acc) t (f6-direct-l4 (f6-direct-sym "if") t acc false)))))))
 
 ;; the helper defns, read from their text by the compiler's own reader
-(defn rd-helper-forms []
-  (vs.reader/read-string-all (rd-helper-text) nil))
+;; RACE-NK FLAT U4b: after two defs of the site's row type rt (rd-row-type) — __row-tk, the record's type key "<ns>/T"
+;; (nil for the slot vector), which __row-flat writes into the chunk's type table (eve FORMAT-V1 §6) and core reads the
+;; rows by; and __row-mk, the row's builder from its four slots, which __row-map's HAMT path calls: the record's
+;; positional factory ->T, or a fn making the slot vector
+(defn rd-row-prelude [rt]
+  (if (nil? rt)
+    "(def __row-tk nil) (def __row-mk (fn [a b c d] [a b c d])) "
+    (str "(def __row-tk \"" (form-nth rt 0) "\") (def __row-mk " (form-nth rt 2) ") ")))
+(defn rd-helper-forms [rt]
+  (vs.reader/read-string-all (str (rd-row-prelude rt) (rd-helper-text)) nil))
 
 ;; RACE-NK-R3 (box 2026-11-16): the helpers are bound as LOCALS of the site's def, not interned as vars — a def interns
 ;; through the namespace db (MEASURED, R2 v500k 4w: 16 helper defs inside the fold window, min fold 18 ms; bound by one
@@ -7678,7 +7968,8 @@
 ;; <the init as written>)] (if (file-range? s) (if <idents> (let [m (__row-run s {})] (if (nil? m) (fb) m)) (fb)) (fb)))))
 (declare rd-site-form-chunk)
 (defn rd-site-form-row [form plan ns lnm]
-  (let [vars (make-vector (accumulator-3 (form-nth plan 2) (form-nth plan 3) (form-nth plan 4)))
+  (let [rt (form-nth plan 7)   ;; RACE-NK FLAT U4b: the row type; its factory joins the C-9 vars (rd-row-vars)
+        vars (rd-row-vars (accumulator-3 (form-nth plan 2) (form-nth plan 3) (form-nth plan 4)) rt)
         s (f6-direct-sym "s__f6")
         fb (f6-direct-sym "fb__row")
         m (f6-direct-sym "m__row")
@@ -7696,20 +7987,22 @@
                            fbcall)
         fbfn (f6-direct-l4 (f6-direct-sym "fn") (make-vector (reader-accum-new)) (rd-force-form lnm (vs.analyzer-scope/nsc-name ns)) (form-nth plan 1))
         newinit (f6-direct-l3 let-sym (make-vector (accumulator-4 s (form-nth plan 5) fb fbfn)) body)
-        hs (rd-helper-forms)
+        hs (rd-helper-forms rt)
         nh (form-count hs)
         caps (loop [i 0 a (reader-accum-push (reader-accum-new) (f6-direct-sym "do"))]
-               (if (< i 3) (recur (+ i 1) (reader-accum-push a (vs.macros/f6-cap-defn (form-nth vars i)))) a))
+               (if (< i (form-count vars)) (recur (+ i 1) (reader-accum-push a (vs.macros/f6-cap-defn (form-nth vars i)))) a))
         all (loop [i 0 a caps] (if (< i nh) (recur (+ i 1) (if (rd-helper-kept? (form-nth hs i)) (reader-accum-push a (form-nth hs i)) a)) a))]
     (rd-trace! (str "site: " (reader-symbol-name (form-nth form 1)) " takes the streamed row fold over " lnm " (per-row, " nh " helper forms, bound as locals)"))
     (make-list (reader-accum-push all (make-list (accumulator-3 (form-nth form 0) (form-nth form 1) (rd-helper-let hs newinit)))))))
 
+;; the per-row plan has eight elements, the chunk plan seven (each ends in its row type since RACE-NK FLAT U4b)
 (defn rd-site-form [form plan ns lnm]
-  (if (= (form-count plan) 7) (rd-site-form-row form plan ns lnm) (rd-site-form-chunk form plan ns lnm)))
+  (if (= (form-count plan) 8) (rd-site-form-row form plan ns lnm) (rd-site-form-chunk form plan ns lnm)))
 
 (defn rd-site-form-chunk [form plan ns lnm]
   (let [site (form-nth plan 0)
-        vars (make-vector (accumulator-5 (form-nth plan 1) (form-nth plan 2) (form-nth plan 3) (form-nth plan 4) (form-nth plan 5)))
+        rt (form-nth plan 6)   ;; RACE-NK FLAT U4b: the row type; its factory joins the C-9 vars (rd-row-vars)
+        vars (rd-row-vars (accumulator-5 (form-nth plan 1) (form-nth plan 2) (form-nth plan 3) (form-nth plan 4) (form-nth plan 5)) rt)
         input (form-nth (form-nth site 3) 2)
         n (f6-direct-sym "n__f6")
         s (f6-direct-sym "s__f6")
@@ -7740,10 +8033,10 @@
         newinit (f6-direct-l3 let-sym
                               (make-vector (accumulator-6 n (form-nth input 1) s (form-nth input 2) fb fbfn))
                               body)
-        hs (rd-helper-forms)
+        hs (rd-helper-forms rt)
         nh (form-count hs)
         caps (loop [i 0 a (reader-accum-push (reader-accum-new) (f6-direct-sym "do"))]
-               (if (< i 5)
+               (if (< i (form-count vars))
                  (recur (+ i 1) (reader-accum-push a (vs.macros/f6-cap-defn (form-nth vars i))))
                  a))
         all (loop [i 0 a caps]
@@ -7761,9 +8054,11 @@
       (if (< i nv)
         (let [e (form-nth vars i)
               nm (form-nth e 0)]
+          (if (= (form-nth e 1) "flat")
+            (recur (+ i 1))   ;; RACE-NK VSF: a flat def is read by cursor sites or forced, never a lines def's text
           (if (= (form-nth e 1) "text")
             (if (rd-lines-def? form ns nm) i (recur (+ i 1)))
-            (if (if (rd-def-head? form) (= (rd-count form nm) 1) false) i (recur (+ i 1)))))
+            (if (if (rd-def-head? form) (= (rd-count form nm) 1) false) i (recur (+ i 1))))))
         -1))))
 
 ;; RACE-NK-R4 EAGERMAP (box 2026-11-16; race-nk/r4/apply_eagermap_an.py): a lazy (map f c) written as the collection
@@ -7864,6 +8159,347 @@
         nil))
     nil))
 
+;; ── RACE-NK VSF: THE CURSOR SITES over a flat def (race-nk/flat/DESIGN.md; LOG 2026-11-16 "change list FROZEN") ──
+;; A ROW site's def is recorded deferred, kind "flat" (rd-fc-record!), when no earlier form may read its name: its
+;; helpers' __row-flat answers a vs.core/FlatMap (else the map the ROW path built). A later root form whose EVERY read
+;; of the name is one of these sites reads it with no force; each site is guarded, (if (vs.core/flat-map? c) <cursor>
+;; <the site as written over c>), so a map reads as written:
+;;   (mapv (fn [[k v]] body…) M)        rows in the HAMT's own order (the order leaf); k the key, v the row
+;;   (reduce F INIT (vals M))           F on each row's vector; reduced honoured; F, INIT and M evaluated once, in order
+;;   (reduce F INIT (map G (vals M)))   G a one-parameter fn literal (#(…) included) of pure core calls, inlined
+;;   (count M) · (get M K) · (get M K NF)
+;; (nth v J) of a row, J an integer literal 0-63, is one load (below the tuple width; past it, nth over the row vector,
+;; which throws as the vector would) unless v may be rebound in the body (a vector or map form names it, an as->, a
+;; macro that is not clojure.core's); any other use binds v to the row vector. A site whose user forms name M, hold
+;; recur, or hold a symbol ending __fc is no site; every name the cursor binds ends __fc. Any read that is no site
+;; leaves the whole form to the force (rd-force-form's flat arm: vs.core/flat-map->map), as for every deferred var.
+;; every bare name a cursor site spells means clojure.core's here (rd-core-ok?'s and these)
+(defn rd-fc-ok? [ns]
+  (if (rd-core-ok? ns)
+    (if (rd-ok4? ns "conj!" "mapv" "reduce" "vals") (rd-ok4? ns "get" "reduced?" "map" "if") false)
+    false))
+;; a ROW site's def: recorded flat (and its helpers given the flat builder) when no earlier form may read its name
+(defn rd-fc-record! [form plan nsn]
+  ;; R7.1: every planned ROW site — the per-row plan (rd-site-form-row) and the chunk plan (rd-site-form-chunk, the one
+  ;; vanilla's fold takes) both bind the helpers and answer __row-run's map (R7 armed the per-row plan only: MEASURED,
+  ;; the product never built a flat map — race-nk LOG "CORRECTION: R7's flat path never ran")
+  (let [nm (reader-symbol-name (form-nth form 1))
+        on (not (rd-earlier-reads? nm))]
+    (reset! rd-fc-on on)
+    (if on
+      (do (rd-record-e! nm nsn (make-vector (accumulator-4 nm "flat" nsn (form-nth plan (- (form-count plan) 1)))))   ;; U4b: its rt
+          (rd-trace! (str "VSF: " nm " is a flat def (the ROW site answers a flat map; its readers are cursor sites or force it)")))
+      nil)))
+(defn rd-fc-qh [x ns]
+  (if (if (form-list? x) (if (< 0 (form-count x)) (reader-symbol? (form-nth x 0)) false) false)
+    (f1-qname (form-nth x 0) ns)
+    nil))
+(defn rd-fc-taboo? [x]
+  (cond
+    (reader-symbol? x) (let [n (reader-symbol-name x)] (or (= n "recur") (string-ends-with? n "__fc")))
+    (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+    (let [n (form-count x)] (loop [i 0] (if (< i n) (if (rd-fc-taboo? (form-nth x i)) true (recur (+ i 1))) false)))
+    :else false))
+(defn rd-fc-plain? [s]
+  (if (reader-symbol? s) (if (nil? (reader-symbol-ns s)) (not (= (reader-symbol-name s) "&")) false) false))
+(defn rd-fc-map-kids [x f]
+  (let [n (form-count x)
+        a (loop [i 0 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (reader-accum-push a (f (form-nth x i)))) a))]
+    (if (form-list? x) (make-list a) (make-vector a))))
+(defn rd-fc-read [s] (form-nth (vs.reader/read-string-all s nil) 0))
+;; [params body] of (fn [p…] b…) — one arity, no name; body one form (several as (do …)); else nil
+(defn rd-fc-fn [x]
+  (if (if (form-list? x) (< 2 (form-count x)) false)
+    (let [h (form-nth x 0)]
+      (if (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (or (= (reader-symbol-name h) "fn") (= (reader-symbol-name h) "fn*")) false) false)
+        (if (form-vector? (form-nth x 1))
+          (make-vector (accumulator-2 (form-nth x 1)
+                                      (if (= (form-count x) 3)
+                                        (form-nth x 2)
+                                        (make-list (loop [i 2 a (reader-accum-push (reader-accum-new) (f6-direct-sym "do"))]
+                                                     (if (< i (form-count x)) (recur (+ i 1) (reader-accum-push a (form-nth x i))) a))))))
+          nil)
+        nil))
+    nil))
+;; #(…)'s reading, (fn [%1] (let [% %1] B)): [% B] when the let's one binding aliases the parameter p and B does not
+;; read p itself; else [p body]
+(defn rd-fc-unalias [p body ns]
+  (if (if (form-list? body) (= (form-count body) 3) false)
+    (if (or (= (f6-row-hn body) "let") (= (f6-row-hn body) "let*"))   ;; the bare head (rd-fc-ok? holds let unshadowed)
+      (let [bv (form-nth body 1)]
+        (if (if (form-vector? bv) (= (form-count bv) 2) false)
+          (if (if (rd-fc-plain? (form-nth bv 0)) (f6-direct-is-sym? (form-nth bv 1) (reader-symbol-name p)) false)
+            (if (= 0 (rd-count (form-nth body 2) (reader-symbol-name p)))
+              (make-vector (accumulator-2 (form-nth bv 0) (form-nth body 2)))
+              (make-vector (accumulator-2 p body)))
+            (make-vector (accumulator-2 p body)))
+          (make-vector (accumulator-2 p body))))
+      (make-vector (accumulator-2 p body)))
+    (make-vector (accumulator-2 p body))))
+;; may the bare name nm be rebound inside x (read conservatively)
+(declare rd-fc-rebind-kids?)
+(defn rd-fc-rebind? [x nm ns]
+  (cond
+    (form-vector? x) (if (< 0 (rd-count x nm)) true (rd-fc-rebind-kids? x nm ns))
+    (form-map? x) (< 0 (rd-count x nm))
+    (form-set? x) (rd-fc-rebind-kids? x nm ns)
+    (form-list? x)
+    (if (= (form-count x) 0)
+      false
+      (let [h (form-nth x 0)]
+        (if (reader-symbol? h)
+          (if (= (reader-symbol-name h) "as->")
+            true
+            (if (= (reader-symbol-name h) "quote")
+              false
+              (let [q (f1-qname h ns)]
+                (if (if (nil? q) false (not (string-starts-with? q "clojure.core/")))
+                  (if (nil? (mx-macro-for-head h ns)) (rd-fc-rebind-kids? x nm ns) true)
+                  (rd-fc-rebind-kids? x nm ns)))))
+          (rd-fc-rebind-kids? x nm ns))))
+    :else false))
+(defn rd-fc-rebind-kids? [x nm ns]
+  (let [n (form-count x)] (loop [i 0] (if (< i n) (if (rd-fc-rebind? (form-nth x i) nm ns) true (recur (+ i 1))) false))))
+;; J of an integer literal 0-63, else -1
+(defn rd-fc-jlit [x]
+  (if (__vs-isNumberForm x)
+    (let [s (str x)] (loop [j 0] (if (< j 64) (if (= s (str j)) j (recur (+ j 1))) -1)))
+    -1))
+;; RACE-NK FLAT U4b: the row type of the flat def whose sites are being read (rd-fc-aware sets it from the def's entry
+;; before each rewrite; nil for the slot vector). A record row's field read — (:f V), (.-f V) or (get V :f), f one of
+;; its declared fields — is the row's load at f's column, as (nth V J) is a vector row's; (nth V J) of a record row is
+;; left as written (a record answers no nth). The load is guarded by nt__fc, the tuple width when the flat map's rows
+;; are of this type (geometry slot 8, the chunk type table's key) and 0 otherwise (rd-fc-geo): the field read as
+;; written over the row then.
+(def rd-fc-rt (atom nil))
+;; the declared field the field read x of the row named vnm reads, as its column under the record row type rt; -1
+(defn rd-fc-fcol [x vnm rt ns]
+  (let [n (form-count x)
+        h (form-nth x 0)
+        fs (form-nth rt 1)
+        f (cond
+            (= n 2)
+            (if (f6-direct-is-sym? (form-nth x 1) vnm)
+              (if (reader-keyword? h)
+                (if (nil? (vs.reader/keyword-ns h)) (.-name h) nil)
+                (if (reader-symbol? h)
+                  (if (nil? (reader-symbol-ns h))
+                    (let [hn (reader-symbol-name h)] (if (string-starts-with? hn ".-") (substring-from hn 2) nil))
+                    nil)
+                  nil))
+              nil)
+            (= n 3)
+            (if (= (rd-fc-qh x ns) "clojure.core/get")
+              (if (f6-direct-is-sym? (form-nth x 1) vnm)
+                (let [k (form-nth x 2)] (if (reader-keyword? k) (if (nil? (vs.reader/keyword-ns k)) (.-name k) nil) nil))
+                nil)
+              nil)
+            :else nil)]
+    (if (nil? f)
+      -1
+      (loop [j 0] (if (< j (form-count fs)) (if (= (form-nth fs j) f) j (recur (+ j 1))) -1)))))
+;; x with every (nth V J) read as the row's load (d__fc, nc__fc, i__fc, g__fc are the cursor's) — or, of a record row,
+;; every field read (rd-fc-fcol; nt__fc its guard)
+(defn rd-fc-loads [x vnm ns]
+  (cond
+    (form-list? x)
+    (if (= (form-count x) 0)
+      x
+      (let [rt (deref rd-fc-rt)
+            fj (if (nil? rt) -1 (rd-fc-fcol x vnm rt ns))]
+        (if (< -1 fj)
+          (rd-fc-read (str "(if (< " fj " nt__fc) (mmap/i64 (unchecked-add d__fc " (* 8 fj) ")) (:" (form-nth (form-nth rt 1) fj)
+                           " (vs.core/flat-map-row-g i__fc g__fc)))"))
+          (if (if (nil? rt) (if (= (form-count x) 3) (if (= (rd-fc-qh x ns) "clojure.core/nth") (if (f6-direct-is-sym? (form-nth x 1) vnm) (<= 0 (rd-fc-jlit (form-nth x 2))) false) false) false) false)
+            (let [j (rd-fc-jlit (form-nth x 2))]
+              (rd-fc-read (str "(if (< " j " nc__fc) (mmap/i64 (unchecked-add d__fc " (* 8 j) ")) (nth (vs.core/flat-map-row-g i__fc g__fc) " j "))")))
+            (if (= (rd-fc-qh x ns) "clojure.core/quote") x (rd-fc-map-kids x (fn [k] (rd-fc-loads k vnm ns))))))))
+    (form-vector? x) (rd-fc-map-kids x (fn [k] (rd-fc-loads k vnm ns)))
+    :else x))
+;; [V-binding-form body'] for row name v over body: the loads in, and v bound to the row vector while body' still reads it
+(defn rd-fc-row-body [v body ns]
+  (let [vn (reader-symbol-name v)
+        b2 (if (rd-fc-rebind? body vn ns) body (rd-fc-loads body vn ns))]
+    (make-vector (accumulator-2 (if (< 0 (rd-count b2 vn)) (rd-fc-read "(vs.core/flat-map-row-g i__fc g__fc)") false) b2))))
+;; the pure core calls a reduce's map step may make (inlined, so no call of it is observable)
+(defn rd-fc-pure-head? [q]
+  (or (= q "clojure.core/nth") (= q "clojure.core/get") (= q "clojure.core/+") (= q "clojure.core/-")
+      (= q "clojure.core/*") (= q "clojure.core/inc") (= q "clojure.core/dec") (= q "clojure.core/quot")
+      (= q "clojure.core/rem") (= q "clojure.core/mod") (= q "clojure.core/min") (= q "clojure.core/max")
+      (= q "clojure.core/=") (= q "clojure.core/<") (= q "clojure.core/>") (= q "clojure.core/<=")
+      (= q "clojure.core/>=") (= q "clojure.core/not") (= q "clojure.core/zero?") (= q "clojure.core/pos?")
+      (= q "clojure.core/neg?") (= q "clojure.core/identity") (= q "clojure.core/abs") (= q "clojure.core/long")))
+;; (RACE-NK FLAT U4b: and a field read — (:k x), (:k x nf), (.-f x) — whose arguments are pure)
+(defn rd-fc-pure? [x ns]
+  (cond
+    (form-list? x)
+    (if (= (form-count x) 0)
+      false
+      (let [h (form-nth x 0)
+            n (form-count x)
+            q (if (if (reader-keyword? h) (if (< 1 n) (< n 4) false) false)
+                "clojure.core/get"
+                (if (if (= n 2) (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (string-starts-with? (reader-symbol-name h) ".-") false) false) false)
+                  "clojure.core/get"
+                  (rd-fc-qh x ns)))]
+        (if (nil? q)
+          false
+          (if (rd-fc-pure-head? q)
+            (loop [i 1] (if (< i (form-count x)) (if (rd-fc-pure? (form-nth x i) ns) (recur (+ i 1)) false) true))
+            false))))
+    (form-vector? x) (loop [i 0] (if (< i (form-count x)) (if (rd-fc-pure? (form-nth x i) ns) (recur (+ i 1)) false) true))
+    (or (form-map? x) (form-set? x)) false
+    :else true))
+;; the templates: the cursor's geometry (one vs.core/flat-map-geom a site), then each site's loop
+(def rd-fc-tpl-geo "g__fc (vs.core/flat-map-geom c__fc) b__fc (long (nth g__fc 0)) n__fc (long (nth g__fc 1)) ko__fc (long (nth g__fc 2)) kb__fc (long (nth g__fc 3)) vo__fc (long (nth g__fc 4)) ow__fc (long (nth g__fc 5)) ob__fc (long (nth g__fc 6)) nc__fc (long (nth g__fc 7))")
+(def rd-fc-tpl-row "i__fc (long (mmap/i32 (unchecked-add ob__fc (bit-shift-left j__fc 2)))) d__fc (unchecked-add (unchecked-add b__fc (long (if (= ow__fc 4) (mmap/i32 (unchecked-add vo__fc (bit-shift-left i__fc 2))) (mmap/u16 (unchecked-add vo__fc (bit-shift-left i__fc 1)))))) 8)")
+;; RACE-NK FLAT U4b: the geometry a site binds — a record row's adds nt__fc, the guard of its field loads (rd-fc-loads)
+(defn rd-fc-geo []
+  (let [rt (deref rd-fc-rt)]
+    (if (nil? rt)
+      rd-fc-tpl-geo
+      (str rd-fc-tpl-geo " nt__fc (if (= (nth g__fc 8) \"" (form-nth rt 0) "\") nc__fc 0)"))))
+(defn rd-fc-tpl-mapv []
+  (str "(let [c__fc M__fc] (if (vs.core/flat-map? c__fc) (let [" (rd-fc-geo) "] (loop [j__fc 0 out__fc (transient [])] "
+       "(if (< j__fc n__fc) (let [" rd-fc-tpl-row " a__fc (long (mmap/i32 (unchecked-add ko__fc (bit-shift-left i__fc 2)))) "
+       "K__fc (mmap/bytes (unchecked-add kb__fc a__fc) (unchecked-subtract (long (mmap/i32 (unchecked-add ko__fc (bit-shift-left (unchecked-inc i__fc) 2)))) a__fc)) "
+       "V__fc ROW__fc] (recur (unchecked-inc j__fc) (conj! out__fc BODY__fc))) (persistent! out__fc)))) (mapv F__fc c__fc)))"))
+(defn rd-fc-tpl-reduce []
+  (str "(let [f__fc F__fc init__fc INIT__fc c__fc M__fc] (if (vs.core/flat-map? c__fc) (let [" (rd-fc-geo) "] "
+       "(loop [j__fc 0 acc__fc init__fc] (if (< j__fc n__fc) (let [" rd-fc-tpl-row " V__fc ROW__fc r__fc (f__fc acc__fc X__fc)] "
+       "(if (reduced? r__fc) (deref r__fc) (recur (unchecked-inc j__fc) r__fc))) acc__fc))) (reduce f__fc init__fc COLL__fc)))"))
+(def rd-fc-tpl-count "(let [c__fc M__fc] (if (vs.core/flat-map? c__fc) (vs.core/flat-map-count c__fc) (count c__fc)))")
+(def rd-fc-tpl-get "(let [c__fc M__fc k__fc K__fc nf__fc NF__fc] (if (vs.core/flat-map? c__fc) (vs.core/flat-map-get c__fc k__fc nf__fc) (get c__fc k__fc nf__fc)))")
+;; the template's placeholders (bare symbols NAME__fc) replaced from ps, a vector [name form name form …]
+(defn rd-fc-subst [x ps]
+  (cond
+    (reader-symbol? x)
+    (if (nil? (reader-symbol-ns x))
+      (let [nm (reader-symbol-name x)
+            k (loop [i 0] (if (< i (form-count ps)) (if (= (form-nth ps i) nm) i (recur (+ i 2))) -1))]
+        (if (< k 0) x (form-nth ps (+ k 1))))
+      x)
+    (or (form-list? x) (form-vector? x)) (rd-fc-map-kids x (fn [k] (rd-fc-subst k ps)))
+    :else x))
+(defn rd-fc-ps [kvs] (make-vector (loop [i 0 a (reader-accum-new)] (if (< i (count kvs)) (recur (+ i 1) (reader-accum-push a (nth kvs i))) a))))
+;; does x name nm or hold a taboo (its forms are spliced into the cursor or evaluated inside its let)
+(defn rd-fc-clean? [x nm] (if (= 0 (rd-count x nm)) (not (rd-fc-taboo? x)) false))
+;; (vals M)
+(defn rd-fc-vals-of? [x ns nm]
+  (if (if (form-list? x) (= (form-count x) 2) false)
+    (if (= (rd-fc-qh x ns) "clojure.core/vals") (f6-direct-is-sym? (form-nth x 1) nm) false)
+    false))
+(defn rd-fc-mapv [x ns nm]
+  (let [fp (rd-fc-fn (form-nth x 1))]
+    (if (nil? fp)
+      nil
+      (let [ps (form-nth fp 0)
+            body (form-nth fp 1)]
+        (if (if (= (form-count ps) 1) (if (form-vector? (form-nth ps 0)) (= (form-count (form-nth ps 0)) 2) false) false)
+          (let [k (form-nth (form-nth ps 0) 0)
+                v (form-nth (form-nth ps 0) 1)]
+            (if (if (rd-fc-plain? k) (if (rd-fc-plain? v) (rd-fc-clean? body nm) false) false)
+              (let [rb (rd-fc-row-body v body ns)]
+                (rd-fc-subst (rd-fc-read (rd-fc-tpl-mapv))
+                             (rd-fc-ps ["M__fc" (form-nth x 2) "F__fc" (form-nth x 1) "K__fc" k "V__fc" v
+                                        "ROW__fc" (form-nth rb 0) "BODY__fc" (form-nth rb 1)])))
+              nil))
+          nil)))))
+(defn rd-fc-reduce [x ns nm]
+  (let [f (form-nth x 1)
+        init (form-nth x 2)
+        coll (form-nth x 3)]
+    (if (if (rd-fc-clean? f nm) (rd-fc-clean? init nm) false)
+      (cond
+        (rd-fc-vals-of? coll ns nm)
+        (rd-fc-subst (rd-fc-read (rd-fc-tpl-reduce))
+                     (rd-fc-ps ["F__fc" f "INIT__fc" init "M__fc" (form-nth coll 1) "V__fc" (f6-direct-sym "v__fc")
+                                "ROW__fc" (rd-fc-read "(vs.core/flat-map-row-g i__fc g__fc)") "X__fc" (f6-direct-sym "v__fc")
+                                "COLL__fc" (rd-fc-read "(vals c__fc)")]))
+        (if (if (form-list? coll) (= (form-count coll) 3) false)
+          (if (= (rd-fc-qh coll ns) "clojure.core/map") (rd-fc-vals-of? (form-nth coll 2) ns nm) false)
+          false)
+        (let [gp (rd-fc-fn (form-nth coll 1))]
+          (if (nil? gp)
+            nil
+            (let [ps (form-nth gp 0)]
+              (if (if (= (form-count ps) 1) (rd-fc-plain? (form-nth ps 0)) false)
+                (let [ub (rd-fc-unalias (form-nth ps 0) (form-nth gp 1) ns)
+                      p (form-nth ub 0)
+                      gb (form-nth ub 1)]
+                  (if (if (rd-fc-clean? (form-nth coll 1) nm) (rd-fc-pure? gb ns) false)
+                    (let [rb (rd-fc-row-body p gb ns)]
+                      (rd-fc-subst (rd-fc-read (rd-fc-tpl-reduce))
+                                   (rd-fc-ps ["F__fc" f "INIT__fc" init "M__fc" (form-nth (form-nth coll 2) 1) "V__fc" p
+                                              "ROW__fc" (form-nth rb 0) "X__fc" (form-nth rb 1)
+                                              "COLL__fc" (rd-fc-subst (rd-fc-read "(map G__fc (vals c__fc))")
+                                                                      (rd-fc-ps ["G__fc" (form-nth coll 1)]))])))
+                    nil))
+                nil))))
+        :else nil)
+      nil)))
+;; the cursor form for site x over the flat def nm, else nil
+(defn rd-fc-site [x ns nm]
+  (let [q (rd-fc-qh x ns)
+        n (form-count x)]
+    (cond
+      (nil? q) nil
+      (= q "clojure.core/mapv") (if (= n 3) (if (f6-direct-is-sym? (form-nth x 2) nm) (rd-fc-mapv x ns nm) nil) nil)
+      (= q "clojure.core/reduce") (if (= n 4) (rd-fc-reduce x ns nm) nil)
+      (= q "clojure.core/count")
+      (if (= n 2) (if (f6-direct-is-sym? (form-nth x 1) nm) (rd-fc-subst (rd-fc-read rd-fc-tpl-count) (rd-fc-ps ["M__fc" (form-nth x 1)])) nil) nil)
+      (= q "clojure.core/get")
+      (if (if (or (= n 3) (= n 4)) (f6-direct-is-sym? (form-nth x 1) nm) false)
+        (let [kf (form-nth x 2)
+              nf (if (= n 4) (form-nth x 3) nil)]
+          (if (if (rd-fc-clean? kf nm) (if (= n 4) (rd-fc-clean? nf nm) true) false)
+            (rd-fc-subst (rd-fc-read rd-fc-tpl-get) (rd-fc-ps ["M__fc" (form-nth x 1) "K__fc" kf "NF__fc" (if (= n 4) nf (rd-fc-read "nil"))]))
+            nil))
+        nil)
+      :else nil)))
+;; x with every site over nm read by cursor; cnt counts them. Quoted and other macros' forms, map and set literals are
+;; not walked (a name read there stays a read, and the form is forced)
+(declare rd-fc-walk)
+(defn rd-fc-walk [x ns nm cnt]
+  (cond
+    (form-list? x)
+    (if (= (form-count x) 0)
+      x
+      (let [s (rd-fc-site x ns nm)]
+        (if (nil? s)
+          (if (rd-em-opaque? x ns) x (rd-fc-map-kids x (fn [k] (rd-fc-walk k ns nm cnt))))
+          (do (reset! cnt (+ (deref cnt) 1)) s))))   ;; R7.2: no core fn as a value (the builder reaches core lib members only by call: X 2 … inc)
+    (form-vector? x) (rd-fc-map-kids x (fn [k] (rd-fc-walk k ns nm cnt)))
+    :else x))
+;; form with every read of the flat def nm a cursor site, rewritten; nil when some read is no site
+(defn rd-fc-rewrite [form ns nm]
+  (let [cnt (atom 0)
+        r (rd-fc-walk form ns nm cnt)]
+    (if (< 0 (deref cnt)) (if (= (deref cnt) (rd-count form nm)) r nil) nil)))
+;; [indices form'] — the flat defs (by index in vars) this form reads only by cursor, and the form read so
+(defn rd-fc-aware [form ns vars]
+  (if (rd-fc-ok? ns)
+    (let [nv (form-count vars)]
+      (loop [i 0 f form ix (reader-accum-new)]
+        (if (< i nv)
+          (let [e (form-nth vars i)]
+            (if (= (form-nth e 1) "flat")
+              (let [r (do (reset! rd-fc-rt (if (< 3 (form-count e)) (form-nth e 3) nil))   ;; RACE-NK FLAT U4b: its row type
+                          (rd-fc-rewrite f ns (form-nth e 0)))]
+                (if (nil? r)
+                  (recur (+ i 1) f ix)
+                  (do (rd-trace! (str "VSF: " (form-nth e 0) " read by cursor sites, no force"))
+                      (recur (+ i 1) r (reader-accum-push ix i)))))
+              (recur (+ i 1) f ix)))
+          (make-vector (accumulator-2 (make-vector ix) f)))))
+    (make-vector (accumulator-2 (make-vector (reader-accum-new)) form))))
+;; RACE-NK FLAT U1: is vars[i] a flat def — a FlatMap is a full citizen of vs.core (every read answers as the HAMT of its
+;; entries, every write promotes), so the force is no longer needed for correctness and a flat def is never forced; its
+;; cursor sites stay, the fast path
+(defn rd-flat-var? [vars i] (= (form-nth (form-nth vars i) 1) "flat"))
+(defn rd-fc-in? [ixs i]
+  (loop [j 0] (if (< j (form-count ixs)) (if (= (form-nth ixs j) i) true (recur (+ j 1))) false)))
+
 ;; THE HOOK'S REWRITE: the root form as it is analyzed, nil when it stands as written and is no aware reader.
 ;; Records a deferred text def and its lines def; forces every deferred var the form may read but the one it is the
 ;; aware reader of.
@@ -7876,34 +8512,45 @@
         lines? (if (< ai0 0) false (= (form-nth (form-nth vars ai0) 1) "lines"))
         plan (if lines? (rd-site-plan form ns (form-nth (form-nth vars ai0) 0)) nil)
         ai (if lines? (if (nil? plan) -1 ai0) ai0)
+        ;; RACE-NK VSF: a form that is none of the three shapes reads its flat defs by cursor where every read is a site
+        plain (if (< ai 0) (if (nil? plan) (not (rd-text-def? form scope ns)) false) false)
+        em (if plain (rd-eager-root form ns) nil)
+        fa (if (if plain (not dyn) false) (rd-fc-aware (if (nil? em) form em) ns vars) nil)
+        fix (if (nil? fa) (make-vector (reader-accum-new)) (form-nth fa 0))
         nf (loop [i 0 k 0]
              (if (< i nv)
                (recur (+ i 1)
                       (if (= i ai)
                         k
-                        (if (if dyn true (rd-reads? form (form-nth (form-nth vars i) 0) false)) (+ k 1) k)))
+                        (if (rd-fc-in? fix i)
+                          k
+                          (if (rd-flat-var? vars i)
+                            k   ;; RACE-NK FLAT U1: a flat def is never forced — every read of a FlatMap answers as its HAMT
+                            (if (if dyn true (rd-reads? form (form-nth (form-nth vars i) 0) false)) (+ k 1) k)))))
                k))
         base (cond
-               (not (nil? plan)) (rd-site-form form plan ns (form-nth (form-nth vars ai) 0))
+               (not (nil? plan)) (do (rd-fc-record! form plan nsn) (rd-site-form form plan ns (form-nth (form-nth vars ai) 0)))
                (< -1 ai) (do (rd-record! (reader-symbol-name (form-nth form 1)) "lines" nsn)
                              (rd-trace! (str "lines def " (reader-symbol-name (form-nth form 1)) ": the file-range of " (form-nth (form-nth vars ai) 0)))
                              form)
                (rd-text-def? form scope ns) (rd-text-rewrite form ns)
-               :else (rd-eager-root form ns))]
+               :else (if (< 0 (form-count fix)) (form-nth fa 1) em))]
     (if (= nf 0)
       base
-      (let [fa (loop [i 0 a (reader-accum-push (reader-accum-new) (f6-direct-sym "do"))]
-                 (if (< i nv)
-                   (let [e (form-nth vars i)]
-                     (recur (+ i 1)
-                            (if (= i ai)
-                              a
-                              (if (if dyn true (rd-reads? form (form-nth e 0) false))
-                                (do (rd-trace! (str "force " (form-nth e 2) "/" (form-nth e 0) " before a form that may read it"))
-                                    (reader-accum-push a (rd-force-form (form-nth e 0) (form-nth e 2))))
-                                a))))
-                   a))]
-        (make-list (reader-accum-push fa (if (nil? base) form base)))))))
+      (let [fa2 (loop [i 0 a (reader-accum-push (reader-accum-new) (f6-direct-sym "do"))]
+                  (if (< i nv)
+                    (let [e (form-nth vars i)]
+                      (recur (+ i 1)
+                             (if (= i ai)
+                               a
+                               (if (if (rd-fc-in? fix i) true (rd-flat-var? vars i))   ;; RACE-NK FLAT U1: no force of a flat def
+                                 a
+                                 (if (if dyn true (rd-reads? form (form-nth e 0) false))
+                                   (do (rd-trace! (str "force " (form-nth e 2) "/" (form-nth e 0) " before a form that may read it"))
+                                       (reader-accum-push a (rd-force-form (form-nth e 0) (form-nth e 2))))
+                                   a)))))
+                    a))]
+        (make-list (reader-accum-push fa2 (if (nil? base) form base)))))))
 
 ;; THE HOOK (vs-analyze's arm, ahead of the whole-program walk): a root-scope form of a program unit, once — the
 ;; rewrite is analyzed under rd-busy, so its own children (analyzed at the same root scope) are not asked again

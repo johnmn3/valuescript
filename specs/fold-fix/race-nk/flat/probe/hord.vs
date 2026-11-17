@@ -1,0 +1,5 @@
+(ns hord (:require [clojure.string :as str]))
+(def args (filter #(not= "--" %) *command-line-args*))
+(def m (persistent! (reduce (fn [acc l] (let [i (str/index-of l ";")] (assoc! acc (subs l 0 i) 1))) (transient {}) (take 200000 (str/split-lines (slurp (first args)))))))
+(println (count m))
+(doseq [k (keys m)] (println k))

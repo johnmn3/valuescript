@@ -1,0 +1,40 @@
+# scripts/mesh-fast — SOURCED, never run: THE COMPILER'S SWITCHES and THE MESH RUN CACHE's fast path, one copy for
+# bin/vs and vs-wasm-leg (race-nk, 2026-11-16). bin/vs sources it before any second bash starts; the leg sources it for
+# GUEST_SWITCHES and for `vs-wasm-leg --cli mesh` called directly.
+#
+# THE COMPILER'S SWITCHES (env words the guest reads: they change the emitted module) — one definition, read by
+# guest_env_args, compile_cache_key and THE MESH RUN CACHE
+GUEST_SWITCHES=(VS_ROW_TRACE VS_F1 VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_RUNG VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_F6_LINES)
+# _mesh_fast <vs root> <vs-wasm-leg> <the mesh verb's arguments…>: when an entry for this program stands under the same
+# switches, exec the C embedder on it (`vs-embed mesh --cache-entry`), which checks the entry's stat signature with
+# stat(2) and, on a miss, execs the leg's slow path itself (VS_MESH_RUN_CACHE_SKIP=1). Anything this cannot decide in
+# builtins — another host, an unknown flag, no entry, other switches — returns, and the caller runs the leg as before.
+# MEASURED (race-nk LOG 2026-11-16 8:20 PM ET entry): bin/vs mesh hello 11.93-12.07 ms against vs-embed direct 5.84;
+# the leg's bash start and its `stat` fork were most of the 6 ms.
+_mesh_fast() {
+  local _vr="$1" _leg="$2" _mf="" _mw="" _mh=embed _a _n _sw _mk _md _ms=""
+  local -a _ma=() _wk=()
+  shift 2
+  [ "${VS_MESH_RUN_CACHE:-1}" != 0 ] && [ "${VS_MESH_RUN_CACHE_SKIP:-0}" != 1 ] || return 0
+  while [ $# -gt 0 ]; do
+    _a="$1"; shift
+    case "$_a" in
+      --workers) [ $# -gt 0 ] || return 0; _mw="$1"; shift ;;
+      --host)    [ $# -gt 0 ] || return 0; _mh="$1"; shift ;;
+      -q|--quiet) ;;
+      --)        _ma=("$@"); break ;;
+      -*)        return 0 ;;
+      *)         [ -z "$_mf" ] || return 0; _mf="$_a" ;;
+    esac
+  done
+  [ "$_mh" = embed ] && [ -n "$_mf" ] && [ -f "$_mf" ] && [ -x "$_vr/term/hosts/c/vs-embed" ] || return 0
+  case "$_mw" in '') ;; *[!0-9]*) return 0 ;; esac
+  case "$_mf" in /*) _mk="$_mf" ;; *) _mk="$PWD/$_mf" ;; esac
+  _sw=""; for _n in "${GUEST_SWITCHES[@]}"; do _sw="$_sw ${_n}=${!_n:-}"; done
+  _md="${XDG_CACHE_HOME:-$HOME/.cache}/vs/mesh-run/${_mk//\//%}"
+  [ -f "$_md/switches" ] && [ -f "$_md/paths" ] && [ -f "$_md/stats" ] && [ -f "$_md/prog.threads.wasm" ] || return 0
+  IFS= read -r -d '' _ms < "$_md/switches"
+  [ "$_ms" = "$_sw" ] || return 0
+  [ -z "$_mw" ] || _wk=(--workers "$_mw")
+  exec "$_vr/term/hosts/c/vs-embed" mesh --cache-entry "$_md" --leg "$_leg" --file "$_mf" ${_wk[@]+"${_wk[@]}"} ${_ma[@]+-- "${_ma[@]}"}
+}

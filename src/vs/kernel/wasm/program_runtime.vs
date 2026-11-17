@@ -2261,7 +2261,7 @@
      ;; caller keeps its loud wall. Digits are staged least-significant first into a 24-byte scratch
      ;; and copied out in order.
      (wasm/defn- num_leaf [x]
-       (wasm/let [tk 0 d :- :f64 0 v :- :i64 0 neg 0 sc 0 n 0 stg 0 i 0]
+       (wasm/let [tk 0 d :- :f64 0 v :- :i64 0 u :- :i64 0 neg 0 sc 0 n 0 stg 0 i 0]
          (wasm/when (wasm/<u x 65536) (wasm/return -1))
          (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return -1))
          (wasm/set! tk (wasm/i32-load x))
@@ -2281,27 +2281,27 @@
              (wasm/set! v (wasm/i64-trunc-f64 d))))
          (wasm/set! neg (wasm/< v 0))
          (wasm/when neg (wasm/set! v (wasm/- 0 v)))
-         (wasm/set! sc (alloc_sized 24))
-         (wasm/set! n 0)
+         ;; STRLEAF F2 (race-nk R6): the digits counted, then written from the end into one leaf of their exact size
+         (wasm/set! u v)
+         (wasm/set! n 1)
+         (wasm/block c0
+           (wasm/loop C0
+             (wasm/set! u (wasm/div-u u 10))
+             (wasm/br-if c0 (wasm/zero? u))
+             (wasm/set! n (wasm/+ n 1))
+             (wasm/br C0)))
+         (wasm/set! i (wasm/+ n neg))
+         (wasm/set! stg (leaf_new i))
+         (wasm/when neg (wasm/i32-store8 (wasm/+ stg 24) 45))
+         (wasm/set! sc (wasm/+ (wasm/+ stg 24) i))
          (wasm/block d0
            (wasm/loop L0
-             (wasm/i32-store8 (wasm/+ sc n) (wasm/+ 48 (wasm/i32-wrap-i64 (wasm/rem-u v 10))))
-             (wasm/set! n (wasm/+ n 1))
+             (wasm/set! sc (wasm/- sc 1))
+             (wasm/i32-store8 sc (wasm/+ 48 (wasm/i32-wrap-i64 (wasm/rem-u v 10))))
              (wasm/set! v (wasm/div-u v 10))
              (wasm/br-if d0 (wasm/zero? v))
              (wasm/br L0)))
-         (wasm/set! stg (alloc_sized (wasm/+ n 2)))
-         (wasm/set! i 0)
-         (wasm/when neg (wasm/i32-store8 stg 45) (wasm/set! i 1))
-         (wasm/block d1
-           (wasm/loop L1
-             (wasm/br-if d1 (wasm/zero? n))
-             (wasm/set! n (wasm/- n 1))
-             (wasm/i32-store8 (wasm/+ stg i) (wasm/i32-load8-u (wasm/+ sc n)))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br L1)))
-         (free_sized sc 24)
-         (leaf_of_stg stg i (wasm/+ i 2))))
+         stg))
      (wasm/defn st [a b]
        (wasm/let [r 0]
          ;; each operand is rendered as 1-arg `str` renders it ($st1: nil "", a string itself, a keyword or char its text,
@@ -8894,6 +8894,7 @@
        ;; a line view (a struct block, type byte 26) IS counted: its line count (the offsets scan)
       (wasm/when (tupp x) (wasm/return (cbox_i32 (seqn x 4))))
       (wasm/when (lvp x) (wasm/return (cbox_i32 (seqn x 5))))
+      (wasm/when (fmp x) (wasm/return (cbox_i32 (fm_count x))))   ;; a flat map: its rows (RACE-NK FLAT U1)
       (wasm/when (wasm/= (k7tb0 x) 26) (pthrow_nocount_t x))
        (len_any x))
      ;; str, 1-arg — c5_str/-c5-str1: nil -> "", a string itself, a number its
@@ -8997,17 +8998,11 @@
          ;; a result past the largest bitmap class is ONE leaf with both pieces copied
          ;; straight in; a smaller one is string_create's copy of a staging buffer, which is then released —
          ;; every `str` kept its staging buffer (and a long result a second, empty, leaf)
-         (wasm/when (wasm/>u (wasm/+ (wasm/+ n m) 24) 10240)
-           (wasm/set! stg (leaf_big (wasm/+ n m)))
-           (wasm/set! w (put_str (wasm/+ stg 24) 0 sa n))
-           (wasm/drop (put_str (wasm/+ stg 24) w sb m))
-           (wasm/return (leaf_seal stg)))
-         (wasm/set! stg (alloc_sized (wasm/+ (wasm/+ n m) 1)))
-         (wasm/set! w (rpl_put 1 stg 0 sa 0 n))
-         (wasm/set! w (rpl_put 1 stg w sb 0 m))
-         (wasm/set! sa (leaf_of_buf stg w))
-         (free_sized stg (wasm/+ (wasm/+ n m) 1))
-         sa))
+         ;; STRLEAF F1 (race-nk R6): one leaf of the exact size at every size, the pieces put straight in
+         (wasm/set! stg (leaf_new (wasm/+ n m)))
+         (wasm/set! w (put_str (wasm/+ stg 24) 0 sa n))
+         (wasm/drop (put_str (wasm/+ stg 24) w sb m))
+         (leaf_seal stg)))
      ;; __vs-substr — `(s,i) => s.slice(i)` (intern.vs): the h.c1 slice body
      ;; behind a receiver guard the name-keyed u.f2 dispatch does not carry.
      (wasm/defn subs [s i]
@@ -13430,8 +13425,13 @@
      ;; 3-vector's cached hash: 167 ms) — the memo's probe (one table index, four 8-byte compares) is under that.
      ;; A LineRange (c-speed U2.1 K4p) answers 0 here — no knc root, no builder — so its hash ($wide_lr, its lines' fold)
      ;; is folded at every call and never memoised: it gets no seqkind, so this stays true by construction (read 2026-11-07).
+     ;; A SET root takes no memo (0): a set IS a map root told apart by the flag at +325 bit 0, which the root's own
+     ;; digest — the memo's key — does not carry, so a set and the map of the same entries shared one entry and the first
+     ;; to hash answered for both (MEASURED on R8 8b8f1407, race-nk LOG 2026-11-17 2:28 AM ET: `(hash {1 1})` then
+     ;; `(hash #{1})` both 1452270355, a fresh `(hash #{1})` -888658941; fin_u15_hash_test's `(hash #{})` after
+     ;; `(hash {})`). A set's word is folded at every call until the memo's key carries the domain.
      (wasm/defn- hc_kind [x]
-       (wasm/when (mapp x) (wasm/return 1))
+       (wasm/when (mapp x) (wasm/return (wasm/if (wasm/bit-and (wasm/i32-load8-u x :offset 325) 1) 0 1)))
        (wasm/when (wasm/= (seqkind x) 1) (wasm/return 2))
        (wasm/when (wasm/= (seqkind x) 2) (wasm/return 3))
        0)
@@ -13715,6 +13715,8 @@
          (wasm/when k (wasm/return (wide_seq x k out)))   ;; sequential
          (wasm/when (mapp x) (wasm/return (wide_map x out)))   ;; a map · a set
          (wasm/when (lrp x) (wasm/return (wide_lr x out)))   ;; a LineRange: the seq of its lines (c-speed U2.1 K4p)
+         ;; a flat map (RACE-NK FLAT U1): its HAMT's hash — $wide_map's fold equals $wide_items_unord's over the entries
+         (wasm/when (fmp x) (wasm/set! buf (fm_items x)) (wasm/return (wide_items_unord buf (seqkind buf) out)))
          (wide_ident x out)))
      ;; hash-ordered-coll of a sequential: the fold of its wide hash — a LineRange's over its lines, walked in place
      ;; ($wide_lr; c-speed U2.1 K4p: rt-hash-ordered hands it over unrealized)
@@ -22445,6 +22447,7 @@
                (wasm/br l)))
            (wasm/return v))
          (wasm/when (lrp c) (wasm/return (lr_items c)))   ;; a LineRange: its lines (c-speed U2.1 K4p)
+         (wasm/when (fmp c) (wasm/return (fm_items c)))   ;; a flat map: its entries in its order (RACE-NK FLAT U1)
          (pthrow_iseq c)   ;; (UP1 A3) a trap before
          (wasm/unreachable)))
      ;; the items of a kernel LIST as a builder of its node values, walked ONCE (list_head_off → list_node_next,
@@ -25905,8 +25908,8 @@
        (box_bool (wasm/bit-or (wasm/= (ktag x) 18) (wasm/bit-and (acc_is x) (wasm/zero? (arr_kind x))))))
      (wasm/defn listq [x]
        (box_bool (wasm/= (ktag x) 19)))
-     (wasm/defn mapq [x]   ;; a deftype instance is no map (UP1 finish unit 5, $typed_kind 2)
-       (box_bool (wasm/bit-and (wasm/= (ktag x) 237) (wasm/not= (typed_kind x) 2))))
+     (wasm/defn mapq [x]   ;; a deftype instance is no map (UP1 finish unit 5, $typed_kind 2); a flat map is (RACE-NK FLAT U1)
+       (box_bool (wasm/bit-or (wasm/bit-and (wasm/= (ktag x) 237) (wasm/not= (typed_kind x) 2)) (fmp x))))
      (wasm/defn setq [x]
        (box_bool (wasm/= (ktag x) 238)))
      (wasm/defn collq [x]
@@ -25916,7 +25919,7 @@
          (wasm/when (arr_kind x) (wasm/return (box_bool 0)))   ;; a typed array (UP1 finish unit 7)
          (box_bool
            (wasm/bit-or (wasm/bit-or (wasm/= t 18) (wasm/= t 19))
-             (wasm/bit-or (wasm/bit-or (wasm/= t 237) (wasm/= t 238)) (acc_is x))))))
+             (wasm/bit-or (wasm/bit-or (wasm/= t 237) (wasm/= t 238)) (wasm/bit-or (acc_is x) (fmp x)))))))   ;; a flat map (RACE-NK FLAT U1)
      (wasm/defn someq [x]
        (box_bool (wasm/zero? (nilp x))))
      (wasm/defn trueq [x]
@@ -26012,6 +26015,41 @@
      ;; the registry keys of core.vs's LV hooks, installed at the first view build (names no program spells)
      (wasm/defn- lv_line_key [] (scat (mklit (wasm/i64-const "0x656e696c2d737620") (wasm/i64-const "0x696c2d776569762d") 16) (mklit (wasm/i64-const "0x656e") 0 2)))
      (wasm/defn- lv_count_key [] (scat (mklit (wasm/i64-const "0x656e696c2d737620") (wasm/i64-const "0x6f632d776569762d") 16) (mklit (wasm/i64-const "0x746e75") 0 3)))
+     ;; ── RACE-NK FLAT U1: THE FLAT MAP IN THE ROWS (race-nk/flat/lanes/U1-vs-full-api.md) ── A FlatMap (core.vs, the
+     ;; FlatMap section) is a struct block of two string leaves (an eve EVS1 chunk, the order its HAMT iterates in) under
+     ;; the word of "vs.core/FlatMap" ($tw_name: -1434574442 — $tw_name's rule run offline reproduces LineView's
+     ;; -254797750 and LineRange's 478718277 above, race-nk/flat/u1). It answers as the HAMT of its entries does, order
+     ;; included: the rows that take a map's items ($pitems), its hash ($wide_of), its count ($cnt) and its `=` ($eqv_m)
+     ;; ask core.vs's hooks, which its builder installs before the first one exists (flat-map-hooks!); map? and coll? are
+     ;; true of it. $fmp, the test (a shape of two ref fields: T_SSHAPE @+256, two 16-B fields end at +297):
+     (wasm/defn- fmp [x]
+       (wasm/let [sh 0]
+         (wasm/when (wasm/<u x 65536) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ x 264) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/i32-load x) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load x :offset 4) -1434574442) (wasm/return 0))
+         (wasm/when (wasm/not= (k7_tag x) 26) (wasm/return 0))
+         (wasm/set! sh (kernel/struct_shape x))
+         (wasm/when (wasm/<u sh 65536) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ sh 297) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/not= (k7_tag sh) 29) (wasm/return 0))
+         (wasm/when (wasm/not= (kernel/shape_count sh) 2) (wasm/return 0))
+         (wasm/bit-and (wasm/= (kernel/shape_field_type sh 0) 4) (wasm/= (kernel/shape_field_type sh 1) 4))))
+     ;; the hooks' registry keys (names no program spells): " vs-flat-map-items" · " vs-flat-map-count" · " vs-flat-map-eq"
+     (wasm/defn- fm_items_key [] (scat (mklit (wasm/i64-const "0x74616c662d737620") (wasm/i64-const "0x6574692d70616d2d") 16) (mklit (wasm/i64-const "0x736d") 0 2)))
+     (wasm/defn- fm_count_key [] (scat (mklit (wasm/i64-const "0x74616c662d737620") (wasm/i64-const "0x756f632d70616d2d") 16) (mklit (wasm/i64-const "0x746e") 0 2)))
+     (wasm/defn- fm_eq_key [] (mklit (wasm/i64-const "0x74616c662d737620") (wasm/i64-const "0x71652d70616d2d") 15))
+     ;; a hook is the builder's: a flat map with none is a corrupt registry, and traps (loud, never a guess)
+     (wasm/defn- fm_hook [k]
+       (wasm/let [h 0]
+         (wasm/set! h (vars/vr-find-str k))
+         (wasm/when (wasm/zero? h) (wasm/unreachable))
+         h))
+     ;; its entries in its order, a fresh kernel VEC (core.vs flat-map-items: what $pitems answers for the HAMT) · its rows
+     ;; · its `=` with y (either side the flat map; strict as $eqv_m's), as a raw 0/1
+     (wasm/defn- fm_items [x] (pcall1 (fm_hook (fm_items_key)) x))
+     (wasm/defn- fm_count [x] (uzp (pcall1 (fm_hook (fm_count_key)) x)))
+     (wasm/defn- fm_eq [a b strict] (truthy1 (pcall3 (fm_hook (fm_eq_key)) a b (box_bool strict))))
      ;; a view's line count: core's count hook (the offsets scan; no string materialised), else the native
      ;; walk of $lr_eol over [lo, lim)
      (wasm/defn- lv_count [x]
@@ -26365,7 +26403,10 @@
                (wasm/br l)))
            (wasm/return 1))
          (wasm/when (wasm/bit-or (mapp a) (mapp b))
-           (wasm/when (wasm/zero? (wasm/bit-and (mapp a) (mapp b))) (wasm/return 0))
+           (wasm/when (wasm/zero? (wasm/bit-and (mapp a) (mapp b)))
+             ;; a flat map against a map: entry by entry, as the HAMT of its entries would be (RACE-NK FLAT U1)
+             (wasm/when (wasm/bit-or (fmp a) (fmp b)) (wasm/return (fm_eq a b strict)))
+             (wasm/return 0))
            ;; a deftype instance is `=` to itself only, as Clojure's Object.equals (UP1 finish unit 5, $typed_kind 2)
            (wasm/when (wasm/bit-or (wasm/= (typed_kind a) 2) (wasm/= (typed_kind b) 2)) (wasm/return 0))
            ;; a SET is never `=` to a MAP, as in Clojure: a knc set IS a map root ($setof), each member stored as an
@@ -26393,6 +26434,8 @@
          (wasm/set! r (wasm/if strict (peq a b) (eq_raw a b)))   ;; two numbers by Numbers.equal (UP1 A2 slices 4, 5)
          ;; two LineRanges (c-speed U2.1 K4p): line by line; a struct is otherwise `=` to itself only
          (wasm/when (wasm/zero? r) (wasm/when (lrp a) (wasm/when (lrp b) (wasm/return (lr_eq2 a b)))))
+         ;; two flat maps (RACE-NK FLAT U1): entry by entry
+         (wasm/when (wasm/zero? r) (wasm/when (fmp a) (wasm/when (fmp b) (wasm/return (fm_eq a b strict)))))
          r))
      (wasm/defn- eqv_raw [a b] (eqv_m a b 0))
      (wasm/defn fa5eq {:export "prog:vs.core/num-equals/2"} [a b] (box_bool (eqv_m a b 1)))
@@ -26688,6 +26731,17 @@
      ;; length @+16, the pad @+20 (written: never zero on reuse) — the caller writes the bytes @+24. It replaces the empty
      ;; leaf $leaf_of_buf minted as a header template (and kept) per long string, and lets a concatenation
      ;; copy its pieces straight into the result instead of through a staging buffer of the same size.
+     ;; STRLEAF (race-nk R6): a STRING_LEAF of `len` payload bytes at any size, its header written as string_create writes
+     ;; it (the CID, the length @+16, the index word @+20 = 0); the caller writes every payload byte @+24
+     (wasm/defn- leaf_new [len]
+       (wasm/let [r 0]
+         (wasm/when (wasm/>u (wasm/+ len 24) 10240) (wasm/return (leaf_big len)))
+         (wasm/set! r (alloc_sized (wasm/+ len 24)))
+         (wasm/i64-store r (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+         (wasm/i64-store r (wasm/i64-const "-6148914691236517206") :offset 8)   ;; STRING_LEAF_CID_HI
+         (wasm/i32-store r len :offset 16)
+         (wasm/i32-store r 0 :offset 20)
+         r))
      (wasm/defn- leaf_big [len]
        (wasm/let [r 0]
          (wasm/set! r (alloc_sized (wasm/+ len 24)))
@@ -29045,6 +29099,14 @@
        (cbox_i32 (kernel/class_to_block_size (uzp c))))
      (wasm/defn rk_ablob {:export "prog:vs.core/rt-blob-off"} [s]
        (cbox_i32 (kernel/string_bytes_off (uzp s))))
+     ;; RACE-NK VSF (box 2026-11-16, race-nk/r7): the kernel's xxh3_128 over the bytes [a, a+n) into the 16 bytes at o —
+     ;; the HAMT's own key hash (hamt.vs key_canonical_span over a STORED key; a string key is [0x01][bytes], kmap.vs
+     ;; tks), so the ROW helpers' flat map walks its rows in the order the HAMT of the same entries iterates (race-nk LOG,
+     ;; measured exact on five key sets). Every byte the hash reads and writes is the caller's (a window's scratch);
+     ;; answers nil (the 0 sentinel).
+     (wasm/defn rk_xxh3 {:export "prog:vs.core/rt-xxh3-128!"} [a n o]
+       (kernel/xxh3_128 (uzp a) (uzp n) (uzp o))
+       0)
      ;; THE EPOCH READER RING (retire.vs, kernel): the epoch, an increment's new epoch, a pin (the pinned epoch; -1
      ;; when the ring cannot be claimed), an unpin, the readers pinned at an epoch, the lowest pinned epoch (else the
      ;; current one), the sweep floor set — each boxed; an epoch operand is unboxed ($uzp)
@@ -30848,8 +30910,8 @@
          (wasm/set! sh (coerce_str h))
          (wasm/set! lh (kernel/string_length sh))
          (wasm/set! n (wasm/+ (wasm/+ (wasm/+ (wasm/+ (wasm/+ (wasm/+ (wasm/+ la lb) lc) ld) le) lf) lg) lh))
-         (wasm/when (wasm/>u (wasm/+ n 24) 10240)
-           (wasm/set! stg (leaf_big n))
+         ;; STRLEAF F1 (race-nk R6): one leaf of the exact size at every size, the pieces put straight in
+         (wasm/set! stg (leaf_new n))
            (wasm/set! w (put_str (wasm/+ stg 24) w sa la))
            (wasm/set! w (put_str (wasm/+ stg 24) w sb lb))
            (wasm/set! w (put_str (wasm/+ stg 24) w sc lc))
@@ -30858,19 +30920,7 @@
            (wasm/set! w (put_str (wasm/+ stg 24) w sf lf))
            (wasm/set! w (put_str (wasm/+ stg 24) w sg lg))
            (wasm/set! w (put_str (wasm/+ stg 24) w sh lh))
-           (wasm/return (leaf_seal stg)))
-         (wasm/set! stg (alloc_sized (wasm/+ n 1)))
-         (wasm/set! w (rpl_put 1 stg w sa 0 la))
-         (wasm/set! w (rpl_put 1 stg w sb 0 lb))
-         (wasm/set! w (rpl_put 1 stg w sc 0 lc))
-         (wasm/set! w (rpl_put 1 stg w sd 0 ld))
-         (wasm/set! w (rpl_put 1 stg w se 0 le))
-         (wasm/set! w (rpl_put 1 stg w sf 0 lf))
-         (wasm/set! w (rpl_put 1 stg w sg 0 lg))
-         (wasm/set! w (rpl_put 1 stg w sh 0 lh))
-         (wasm/set! r (leaf_of_buf stg w))
-         (free_sized stg (wasm/+ n 1))
-         r))
+           (leaf_seal stg)))
      ;; nil as the rows answer it: the 0 sentinel, `__vs-rt-nil` above (a `nil` literal in core.vs mints a
      ;; NIL block per evaluation)
      ;; a string's bytes: is byte i the byte c (a BOOL; one string_byte_at — family PRED's `__vs-rt-str-byte?`, the same

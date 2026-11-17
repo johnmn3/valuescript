@@ -1,0 +1,6 @@
+stations=407
+U4BCHECK flat? true type "u4bprobe/Stats" [:mn :sm :mx :ct] width 4 count 407 order= true gets= true miss= true nonstr= true rows= 500000 500000 fold-ms 74 fmt-ms 9
+U4BROW ["Bouake" #u4bprobe.Stats{:mn -32, :sm 331586, :mx 657, :ct 1263}] u4bprobe.Stats
+U4BREF rows 407 all-checks-pass true bad 0 () map= true hash= true pr-str= true ref-fold-ms 31593
+U4BREF row "Bouake" flat #u4bprobe.Stats{:mn -32, :sm 331586, :mx 657, :ct 1263} ref #u4bprobe.Stats{:mn -32, :sm 331586, :mx 657, :ct 1263} class u4bprobe.Stats u4bprobe.Stats checks [true true true true true true true true true true true true true true true true true true true true true]
+DONE

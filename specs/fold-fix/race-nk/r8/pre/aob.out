@@ -1,0 +1,4 @@
+M {:a 1, :b nil} count 2 get-b nil contains-b true keys (:a :b) vals (1 nil)
+N {:a 1, :b nil} =l true M=N false M=L false L=M false hashM 1120349333 hashL 1120349333 hashN 1120349333
+VB true true true (false true)
+S true false false 0 -1299206271 -1299206271 -1299206271 -1299206271 -1299206271 #{} #{}

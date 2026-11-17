@@ -1098,8 +1098,11 @@ def boot_split(wat, names_path, area, cap):
     onward); `vs_restore` loads the globals back. `_start` is untouched. A host that maps a post-boot memory image over a
     fresh instance, calls vs_thread_init, vs_restore and vs_run, runs the program without its boot. MEASURED on the
     probe: hello 25-45 -> 5-7 ms; vanilla_stream v500k output = cfast's at 1 and 4 workers; the boot reads no
-    argument and no environment variable (marker strings absent from the image); two boots differ only by the kernel's
-    page-CID salt (boot.vs: 32 bytes of random_get) and the CIDs salted with it, so a snapshot carries its run's salt.
+    argument, but it DOES read the environment (boot.vs enc-policy! / switch-env!: VS_SLAB_ENCRYPT, VS_EVE_DOORBELL,
+    VS_CACHE_PATH and THE SWITCHES — CORRECTED 2026-11-16 8:20 PM ET: the probe's marker-string test saw none because
+    none was set), so a host keys its image by that environment and takes none under encryption (term/hosts/c/mesh.c,
+    THE BOOT SNAPSHOT); two boots differ only by the kernel's page-CID salt (boot.vs: 32 bytes of random_get) and the
+    CIDs salted with it, so a snapshot carries its run's salt.
     Returns (wat, sidecar entry); a _start of any other shape is left as it is (entry None)."""
     rb = None
     for l in open(names_path):
@@ -1123,6 +1126,12 @@ def boot_split(wat, names_path, area, cap):
         print(f'boot snapshot: _start is not the linked shape (run-begin calls {len(sp)}) — not split', file=sys.stderr)
         return wat, None
     sp, cat = sp[0], cat[0]
+    # the run-begin call itself goes into vs_boot when its result is dropped (the linked shape): run-begin is
+    # rt-hold-reset (every region hold count written 0, kernel eve_hold_reset) and the mesh rows' no-op hold/take of nil —
+    # it reads no argument, no environment and no clock, and nothing runs between it and the snapshot, so the image holds
+    # the zeros a restored run would write. MEASURED (race-nk 2026-11-16, perf over 25 m5 repeat runs): run-begin was 11%
+    # of the program's wasm time on every run.
+    cut = sp + 2 if sp + 1 < len(body) and body[sp + 1].strip() == 'drop' else sp
     tend = next((i for i in range(sp, len(body)) if body[i] == '      end'), None)
     if tend is None:
         return wat, None
@@ -1138,12 +1147,12 @@ def boot_split(wat, names_path, area, cap):
         ld.append(f'    (global.set {ref(g)} ({ty}.load (i32.const {a})))')
     fn = (['  (func $vs_snap_save', *sv, '  )', '  (func $vs_snap_load', *ld, '  )',
            '  (func $vs_restore (export "vs_restore") (call $vs_snap_load))',
-           '  (func $vs_boot (export "vs_boot")', body[1], *body[2:sp],
+           '  (func $vs_boot (export "vs_boot")', body[1], *body[2:cut],
            '        call $vs_snap_save', '        return', *body[tend:]] +
-          ['  (func $vs_run (export "vs_run")', body[1], *body[2:cat + 1], *body[sp:]])
+          ['  (func $vs_run (export "vs_run")', body[1], *body[2:cat + 1], *body[cut:]])
     last = max(i for i, l in enumerate(L) if l.strip())
     L = L[:last] + [L[last].rstrip()[:-1]] + fn + [')']
-    print(f'boot snapshot: _start {si} split at run-begin ({rb}); {len(gl)} mutable globals at {area}', file=sys.stderr)
+    print(f'boot snapshot: _start {si} split {"after" if cut > sp else "at"} run-begin ({rb}); {len(gl)} mutable globals at {area}', file=sys.stderr)
     return '\n'.join(L), {'globals': len(gl), 'area': area, 'exports': ['vs_boot', 'vs_run', 'vs_restore']}
 
 

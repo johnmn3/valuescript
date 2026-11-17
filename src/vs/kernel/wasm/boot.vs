@@ -13771,7 +13771,7 @@
          (wasm/when (enc_env_eq e (wasm/+ stg 2160) 9)                        ;; VS_U1_OFF=
            (wasm/i32-store 972 (u1_mask (wasm/+ e 10) stg)))))
      (wasm/defn- enc-policy! {:return :none} []
-       (wasm/let [stg 0 cnt 0 sz 0 i 0 e 0 sw 0 door 0 cachep 0 root 0 st 0 r 0]
+       (wasm/let [stg 0 cnt 0 sz 0 i 0 e 0 sw 0 door 0 cachep 0 root 0 st 0 r 0 ptrs 0 strs 0 big 0 need 0 pg 0]
          (wasm/set! sw -1)
          (wasm/set! stg (alloc_or_die 8192))
          ;; staging layout: +0 environ count · +4 environ byte size · +16 pointer array (≤ 2032 B) ·
@@ -13824,12 +13824,26 @@
          (wasm/when (wasm/zero? (wasi_snapshot_preview1/environ_sizes_get stg (wasm/+ stg 4)))
            (wasm/set! cnt (wasm/i32-load stg))
            (wasm/set! sz (wasm/i32-load (wasm/+ stg 4)))
-           (wasm/when (wasm/bit-and (wasm/<=u (wasm/* cnt 4) 2032) (wasm/<=u sz 4080))
-             (wasm/when (wasm/zero? (wasi_snapshot_preview1/environ_get (wasm/+ stg 16) (wasm/+ stg 4112)))
+           ;; ENVBIG (race-nk R6): the pointer array and the strings in the staging block when they fit its areas,
+           ;; else in a block of their own size (freed after the walk); a walk is never skipped for size
+           (wasm/set! ptrs (wasm/+ stg 16))
+           (wasm/set! strs (wasm/+ stg 4112))
+           (wasm/when (wasm/zero? (wasm/bit-and (wasm/<=u (wasm/* cnt 4) 2032) (wasm/<=u sz 4080)))
+             (wasm/set! need (wasm/+ (wasm/+ (wasm/* cnt 4) sz) 8))
+             (wasm/if (wasm/<=u need 10240)
+               (wasm/set! big (alloc_or_die need))
+               (wasm/do (wasm/set! pg (kernel/alloc_coalesc_page 0))   ;; kb_alloc's path: a region, then its block
+                        (wasm/when (wasm/< pg 0) (die 70))
+                        (wasm/set! big (kernel/coalesc_alloc_in_page pg need))))
+             (wasm/when (wasm/< big 0) (die 70))
+             (wasm/set! ptrs big)
+             (wasm/set! strs (wasm/+ big (wasm/* cnt 4))))
+           (wasm/do
+             (wasm/when (wasm/zero? (wasi_snapshot_preview1/environ_get ptrs strs))
                (wasm/block sd
                  (wasm/loop sl
                    (wasm/br-if sd (wasm/>=u i cnt))
-                   (wasm/set! e (wasm/i32-load (wasm/+ (wasm/+ stg 16) (wasm/* i 4))))
+                   (wasm/set! e (wasm/i32-load (wasm/+ ptrs (wasm/* i 4))))
                    (wasm/when (enc_env_eq e (wasm/+ stg 2048) 15)
                      (wasm/set! sw (wasm/if (wasm/= (wasm/i32-load8-u (wasm/+ e 16)) 48) 0
                                      (wasm/if (wasm/= (wasm/i32-load8-u (wasm/+ e 16)) 49) 1 sw))))
@@ -13839,7 +13853,8 @@
                      (wasm/set! cachep 1))
                    (switch-env! e stg)
                    (wasm/set! i (wasm/+ i 1))
-                   (wasm/br sl))))))
+                   (wasm/br sl))))
+             (wasm/when big (wasm/drop (kernel/free_block_off big)))))
          (wasm/when (wasm/< sw 0)
            (wasm/set! sw (wasm/if (wasm/bit-and door cachep) 1 0)))
          (wasm/when (wasm/= sw 1)
