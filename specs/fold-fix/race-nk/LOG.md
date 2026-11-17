@@ -477,3 +477,8 @@ compare FlatSio answers (its byte array is -sio-bytes), reached without satisfie
 Still open on this unit: bb's fc/pack 836 ms (sci interpretation — less work per element in shared code); chunk.cljc's
 ~60 remaining JVM reflection warnings; on VS, eve's prelude in THE SESSION hits the compiler-image core
 (vs.compiler-utils' documented member trips: vs.core/cons-cell) and the form-749 trap.
+
+CORRECTION (times): the three entries above headed "2026-11-17 ~12:05 AM ET", "2026-11-17 ~12:35 AM ET" and the
+MACRO-IMPL-PROMPT.md header ("2026-11-17 ~12:55 AM ET") carried the container's UTC clock, not ET: they were written
+2026-11-16 ~7:05, ~7:35 and ~7:55 PM ET (TZ=America/New_York date at 7:36 PM ET read 2026-11-17 00:36 UTC). The prompt's
+header is corrected in place; these entries stand with this note.

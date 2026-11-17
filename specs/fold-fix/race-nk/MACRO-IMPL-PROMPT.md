@@ -1,6 +1,6 @@
 # ONBOARDING + IMPL PLAN — user macros in ValueScript, once and for all
 
-Written 2026-11-17 ~12:55 AM ET by the race-nk lane (johnmn3/valuescript branch `1brc-race-nice-keller`), from
+Written 2026-11-16 ~7:55 PM ET by the race-nk lane (johnmn3/valuescript branch `1brc-race-nice-keller`), from
 measurements made on this box tonight. Every claim below carries its provenance; re-derive each at your pin before
 designing on it (CLAUDE.md "Phantom defects").
 
@@ -24,7 +24,7 @@ Probe sources are banked on valuescript `1brc-race-nice-keller` at `specs/fold-f
 (`s1.vs`, `flat1.vs`, `lk1.vs`); the lane log `specs/fold-fix/race-nk/LOG.md` (entries 2026-11-16 ~6:10 PM ET
 onward) holds the runs.
 
-## What is measured (2026-11-16/17, R4 pair: builder e818d4d4, core 49fd72fe, kernel 533eb891; eve 86bf95cb8)
+## What is measured (2026-11-16, R4 pair: builder e818d4d4, core 49fd72fe, kernel 533eb891; eve 86bf95cb8)
 
 - **Plain compile** cannot expand a user macro at all: `X … macroexpand: the macro s1/twice is not loaded — a user
   macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile);
