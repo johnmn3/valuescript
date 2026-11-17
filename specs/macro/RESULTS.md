@@ -360,3 +360,32 @@ Two defects measured on the way, neither a macro defect, neither fixed:
 first use of `defseqhandle` / `defmaphandle`, two macros eve defines inside a top-level `#?@(:bb … :glj … :clj
 [(defmacro …)])`, whose V rows print the names garbled (`#'vaeve.flat.chunk/defseqhandle`; a plain defmacro prints
 `#'cc4.main/m1`). Next: cut it to a probe like `sp1`. Then the wasmtime panic (U4), then U1.
+
+### U4 — the wasmtime panic, found and fixed (images 195af3e3 … 6b2f7ccc, ~2:30–3:45 PM ET)
+
+- The panic (`fault.is_none()` in `wasmtime::runtime::trap::from_runtime_box`) is wasmtime's report of an
+  out-of-bounds access in the shared memory. `VS_EMBED_NO_SIGNALS=1` (new, `1fddc470`: explicit bounds checks, the
+  `.cwasm` bypassed) turned it into a trap the trace names: `session → ses_unit → ses_defhead → the K1 load` of a
+  wild form pointer.
+- Bisected by cutting `chunk.cljc`: cut at 2712 completes (1,930 forms); cut at 4845 traps at form 1930. The
+  difference is the four top-level `#?(:bb/:glj/:jank/:cljs (do …))` blocks a ValueScript read skips. In small
+  libraries none of them trapped, alone or together: the defect needed the volume.
+- `ses_unit` now stops a request on an element no block can be with an `E … 6/7` row and dumps its neighbours as
+  `W` rows (`ae018817`, `6fd7023d`, `2592b26a`, `64688f09`). Read on eve: elements 1932–1935 of 1,966 were negated
+  name strings `defn` `bytes` `&` `ns` — at the same addresses on three images. A per-unroll row (`ffaa7d6d`, removed
+  again in `28715e5e`) showed no unroll put them there: they were the reader's own, one per skipped block.
+- Cause: the reader's EOF / skip sentinels are a fresh class-3 block per call that nothing held; freed on the way up
+  through the reader's frames and reused for a short string, their test (`skipp`) failed and the reader pushed them
+  as forms. Fix (`28715e5e`): `eofs` / `skips` hold their block once (RUN-KEPT), the rule `splw` follows.
+- **Correction banked**: the first fix tried — holding the session's form lists (`fba218fd`) — changed nothing (same
+  row, same address); it was reverted in `64688f09`.
+- **Result on dev25 (`6b2f7ccc`)**: eve `flat1` — no panic, no E row; request 5 completes (1,962 forms), then
+  `D 1`, `D 2`, `D 3`; rc 134 is the session's known `quit` trap after a complete dump.
+
+**The next boundary (acceptance 2), measured on dev25:** the LINKED program (`flat1.wasm`, the shipped builder over
+the shipped core, under the stock wasmtime CLI) traps before its first output: `memory fault at wasm address
+0x29600229 in linear memory of size 0x5f10000`, frames `_start → form268 → program/leg:host.var-or-fn-value → …`.
+The link reported 163 unresolved callees, 149 of them `eve.flat.chunk`'s own fns (`read-value` ×20, `emit-i32le`
+×14, `emit-framed!` ×10, `buf-u8` ×10, `row-handle` ×8, `utf8-bytes`, `scan!`, …), 8 `eve.encoding`, 6 `eve.core`:
+fns the session compiled that the dump or the shipped link does not resolve. Not yet cut down. Under U1 (option 1)
+`vs run` of a macro-bearing source runs in the session and does not take this path; `vs compile` does.

@@ -35,7 +35,7 @@ Vars, `&env`, syntax-quote, macros that define and name each other: "these core 
 | # | acceptance | status |
 |---|---|---|
 | 1 | `probes/s1.vs` prints `S1 1 3 5 3` under plain `bin/vs run` | [M] PASS with the image named by env on `013a4daf`; the launcher's automatic image pick was last verified on an older image — unit U8 |
-| 2 | `probes/flat1.vs` (requires `eve.flat.chunk`) compiles and runs to `equal? true` | [M] **NOT MET**: 19 E rows + a wasmtime panic on `b3a0f9db` — units U2, U3, U4 |
+| 2 | `probes/flat1.vs` (requires `eve.flat.chunk`) compiles and runs to `equal? true` | [M] **NOT MET**, moved: on dev25 (`6b2f7ccc`, tree `28715e5e`) the session compiles eve with 0 E rows and no panic (U2, U3, U4 fixed — RESULTS.md session 4); the LINKED program traps before its first output (163 unresolved callees, 149 of them eve.flat.chunk's own) |
 | 3 | eve's `:vs` row flips (atom.broker `release/eve-0.9.3.2`, `test/eve/flat/host_suite.cljc` `no-suite :vs`; `bb test:vs`) | not started — unit U11 |
 | 4 | no regression: the shipped pair's land SPEED-GATE passes; `vs test` suites touching the compile route stay green | not started (needs a landing: the operator's word) — unit U10 |
 | S | the semantic probes `sem/*.vs` equal JVM Clojure 1.12.0 | [M] **7 of 12** on `013a4daf` — units U1 (4 probes), U5 (1 probe) |
