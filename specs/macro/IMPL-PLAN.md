@@ -227,6 +227,10 @@ loaded (`N:held row=`, `0:ran`, `0:ran-trapped … text=`) · `E <req> <form> 2 
 
 ### 4.0 A fresh box (added 2026-11-17 ~2:45 AM ET, after the next session opened on one)
 
+**As of 10:15 AM ET the same day: the session that wrote this plan is continuing the work on its own box** (intact:
+the tree, image `013a4daf`, the eve worktree), U2 first. Read the tip of `claude/tender-cori-vvq56x` and this
+plan's unit notes before starting anything, so no unit is done twice.
+
 Nothing of §4.1 survives a new box: the repository clone, `/home/user/vsroot`, `/home/user/w` and every dev image
 are per-box. The lane's tree is **`johnmn3/valuescript`, branch `claude/tender-cori-vvq56x`** (`1f4e3a31` when this
 was written) — a repository of its own, not `atom.broker/vs/` (which has no `specs/macro/`). A session started
@@ -375,16 +379,20 @@ from the `D 1` / `D 3` rows.
 Each unit: freeze its change list, one image build, the done bar is a probe line. Units U2–U4 are independent of
 U1's decision and are next.
 
-### U1 — Question A: a compile runs every top-level form (4 probes) — **the operator's decision first**
+### U1 — Question A: a compile runs every top-level form (4 probes) — **settled: option 1; do not ask it again**
 
-**Asked, not answered.** `CLOJURE-MACROS.md` §3. Clojure has one model: load = compile and run each top-level form
+**Settled by the operator's standing ruling** (2026-11-16, verbatim: "These core semantics have to match."): Clojure
+evaluates each top-level form once, at load; option 2 evaluates every effect twice and matches nothing Clojure
+does. So option 1. This is the lane applying a ruling already given (the parent repository's rule 24) — the lane
+put it to the operator as a question in three reports and in the next session's first message, which was the
+mistake. Its costs (item 7 below) are measured and reported, never asked. `CLOJURE-MACROS.md` §3. Clojure has one model: load = compile and run each top-level form
 in order. Here a compile loads only what defines or feeds a macro (`ses-load-now?`), then the linked program runs.
 
-- Option 1 (recommended): for `vs run` of a macro-bearing source **the load is the run** (one evaluation, as
+- Option 1 (the one to build): for `vs run` of a macro-bearing source **the load is the run** (one evaluation, as
   `clojure file.clj`); `vs compile` loads every form and writes the program (Clojure's AOT meaning).
 - Option 2: load every form, then run the linked program too — every top-level effect twice, the first hidden.
 
-Nothing is built for either. If the answer is option 1, the work is [H throughout — a design, not a measurement]:
+Nothing is built yet. The work is [H throughout — a design, not a measurement]:
 
 1. **Load every form.** `boot.vs ses_unit`: under the posture `ldn = 1` for every form, the last included (drop
    `pfi + 1 < pnf`). Keep `ses-load-now?` only if `vs compile` is to stay selective (ask). Check the `ns` form and
@@ -416,10 +424,26 @@ Size: unknown until items 1–4 are read and measured.
 `L … 0:ran-trapped … text=charCodeAt`; a macro calling a fn that uses the method → `E … charCodeAt`. In eve it is
 3 of the 19 rows. Expected output of the probe: `CC 98 122 65`.
 
-[R] The module imports the leg by its wire code (`h.c1`); `vs-embed.c rec_instantiate` binds a leg from the
-image's symbol-table rows of kind 5; the image has 127; the runtime's `leg-names` table has 475 rows by grep.
-[H] THE LINK writes a row only for a leg its own modules import, so the legs the compiler never uses are absent
-from a compiler image.
+**Corrected 2026-11-17 ~10:15 AM ET — the hypothesis first written here was wrong.** [M] with
+`tools/symtab.py` on `013a4daf`'s table (8,828 rows; kind 5 = leg: 141 rows, 127 bound):
+- the leg `h.c1` IS in the table and bound — to image function 4633, `leg:host.method-call-1`, the pair's own
+  dispatcher for that wire code. No leg row is missing; "127 against 475" compared a count of leg rows with a
+  grep over two tables.
+- **no row of any kind names `charCodeAt`** — not in the image's table, and not in the shipped core's
+  (`valuescript-core.symtab`, 4,047 rows) or the shipped builder's either. A linked program does not find the
+  method through a table row: THE LINK resolves the site (`h.c1` + the constant name) when it links, and the
+  program-runtime ground table's line `["h.c1" "charCodeAt" "cca" 0]` (program_runtime.vs ~87487) is what it reads.
+- a loaded module gets the dispatcher for every name, the dispatcher has no entry for this one, and its miss throws
+  the name: the `text=charCodeAt` of the receipt.
+
+So the gap is the same shape as the call-direct one this lane already closed with `fn_fi` (§3.5): a resolution THE
+LINK does per call site has no run-time twin for loaded code. The earlier steps 1–3 below are superseded by:
+1. read how a program link resolves an `h.c<n>` site with a constant name (boot.vs `lk_prog` and the ground rows:
+   `grep -n ground src/vs/kernel/wasm/boot.vs`), and which names that covers (the `h.c0`/`h.c1`/… lines of the
+   ground table);
+2. give the loaded path the same answer at run time — where the embedder binds `h.c<n>` (a leg row) or in what that
+   dispatcher falls back to — without a per-call table walk on the image's own hot path;
+3. the done bar stands.
 
 Steps:
 1. List the image's 127 keys (the table's format is in `vs-embed.c` 276–279: `VSYMSEAL` + 44 bytes + `VSYM`; nrows
