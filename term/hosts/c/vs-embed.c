@@ -61,7 +61,10 @@
 
 #define WASM_STACK (64u << 20)            /* the CLI's -W max-wasm-stack=67108864 */
 #define THREAD_STACK (512u << 20)         /* wasm runs on the host thread's stack: it must hold WASM_STACK */
-#define MAXREC 4096
+/* MAXREC was 4096. MEASURED 2026-11-17: the session compile of the cohost boot program (the Java libraries, cohost and
+ * the REPL engine in one prelude) loaded its 4,096th record 25 minutes in and then stood still — no row named the
+ * limit — until the caller's two-hour bound. 65,536 records: 1 MB of instance slots a thread. */
+#define MAXREC 65536
 #define MAXTHR 16
 #define MAXARG 16
 
