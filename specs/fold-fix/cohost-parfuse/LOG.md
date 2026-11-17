@@ -255,3 +255,12 @@ by-name apply instead of the arity error — a kernel-port edit (re-encode + lan
   (UPWARD). The fix is the link's packed arm (boot.vs `$lk_pkarm`, "classifies the name from the link's own tables")
   serving a core name of the call's count (its `prog--<name>--<n>` row, else `--&`) as it serves a program defn, and
   the gate lifted. A boot.vs + program_runtime.vs unit (two kernel ports, re-encoded) with amprobe as its probe. Open.
+
+## 2026-11-16 8:34-8:59 PM ET — CP1: the lineage's records refreshed (banked c327685f9); link running
+- universe mint (serial, builder e818d4d4, U1 + f484f35dd in the sources, core_vars at repro-pair6): 6,678 definitions ·
+  stale 0 · doubled 0 · one minter; wall 839.4 s (race-nk's pair-13 mint: 1,178 s).
+- kernel ports re-encoded: boot 442 records (census 81 s), program_runtime 2,988 (census 6.5 min), vars 36; every parity
+  step rc 0.
+- records check over the assembled tree: 10,166 definitions · stale 0 · doubled 0; kernel-port records 3,488 (minter
+  e818d4d4 3,466, e91d3031 22). The branch's records now ARE a lineage: the stale-121 state every 1brc pair carried
+  since the seed is gone from this branch (c327685f9, 20,449 files). The 1BRC lanes can take it by merging records.
