@@ -14587,7 +14587,7 @@
              ;; THE DEFINITION BLOCK (the load decision below): do this form's IR roots only DEFINE FNS AND READ THEM — the
              ;; roots a defmacro leaves? analyzer.vs vs-analyze-defmacro analyzes `(do (def name (fn …)) name (var name))`
              ;; and stage 3 hands a top-level `do`'s forms back as roots of their own, so one defmacro is three roots: an
-             ;; IRDef whose init is an IRFn ($def_fn_name), an IRSymRef (the read of the name), an IRVarRef (#'name) — and
+             ;; IRDef whose init is an IRFn, an IRSymRef (the read of the name), an IRVarRef (#'name) — and
              ;; a macro that writes N macros leaves 3N of them. `dr` gathers bit 0 for a fn def, bit 1 for a read, and the
              ;; form is a definition block when both were seen and no other kind of root was (a block still nested as an
              ;; IRDo, $ses_fnblock_p, counts as both). Read HERE, before the def transforms and stage 4's pre-pass, which
@@ -14604,7 +14604,13 @@
                  (wasm/when (wasm/<=u nd 65535) (wasm/set! dr 0) (wasm/br bd))
                  (wasm/if (ses_fnblock_p nd)
                    (wasm/set! dr (wasm/bit-or dr 3))
-                   (wasm/if (def_fn_name nd)
+                   ;; an IRDef whose init is an IRFn, by KIND alone: $def_fn_name also asks for the name's leaf, which
+                   ;; these roots need not hold yet (it answered 0 for them on dev image 64d66573 — the form unloaded)
+                   (wasm/if (wasm/if (wasm/= (wasm/i32-load nd) 1313097030)   ;; 'NDEF'
+                              (wasm/if (wasm/>u (wasm/i32-load nd :offset 28) 65535)
+                                (wasm/= (wasm/i32-load (wasm/i32-load nd :offset 28)) 1313230368)   ;; 'NFN '
+                                0)
+                              0)
                      (wasm/set! dr (wasm/bit-or dr 1))
                      (wasm/if (wasm/bit-or (wasm/= (wasm/i32-load nd) 1314085197)   ;; IRSymRef (a var read)
                                 (wasm/= (wasm/i32-load nd) 1314280006))   ;; IRVarRef (#'x)
