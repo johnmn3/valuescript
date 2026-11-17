@@ -1186,3 +1186,10 @@ and the plain `core valuescript.wasm` all trap at the same place; R8's builder r
 (`M 27216488 0 18 0`). So the R9 builder cannot walk itself, whatever it drops. Remaining suspects: $hc_kind
 (program-runtime records), U4b (analyzer + core records), U3 (b) (analyzer). r9/r9-rbisect.sh: R9c's records with one
 namespace's records taken from R8's tree, link + land (no mint, ~8 min); first: vs.kernel.wasm.program-runtime.
+
+## 2026-11-17 12:31 PM ET — records bisect: $hc_kind CLEARED; analyzer next
+r9-rbisect.sh run 1 (pr) was VOID: it swapped only the stream's records, and the link builds its template (the ports,
+program-runtime among them) from the CLONE's records — its builder came out byte-identical to R9c's (7ac1578654e74a2f).
+Fixed (the clone's namespace swapped too, restored after the link). Run pr2: R8's vs.kernel.wasm.program-runtime records
+→ builder f5b3ea68d10544f6 (differs, so the swap took) → core verb FAULTS. $hc_kind cleared. Remaining: vs.analyzer
+(U4b + U3 (b)) and vs.core (U4b). Run `an` (R8's vs.analyzer records) started.
