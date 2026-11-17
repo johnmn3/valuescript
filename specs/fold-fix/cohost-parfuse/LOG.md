@@ -637,3 +637,16 @@ compile with no trap. So the reading works and the image's link walk dies in the
 - For race-nk (their R9): a pair that carries 45ce1f70c + a868116ad (U4b) / 27a67560a / 68a42064c over this toolchain
   linked builders that trap in the link stage (`core` verb, 0x64656b63) in every configuration measured here (CP5 runs
   4-7, probes A-I) — which of the four is to be settled by a probe pair before R9 lands.
+
+## 2026-11-17 4:31 PM ET — PAIR CP5c LANDED (the integration: 1brc's R8 × the vs-cohost line × this lane)
+Speed gate re-derived first (7 interleaved runs: new fastest 6.51 · R8 6.40 · ratio 1.02 PASS; medians 6.66 / 6.64), then
+the land re-run over the same link and source commit (0c9b66d56): the core's walk E 7584 293691 0 0 (no coarse fallback)
+· SYMTAB-VERIFY builder 808b22d4b21c8a9e 9,574 rows OK · core 50db8eca5d81974f 4,072 rows OK · SPEED-GATE new 6.60 s ·
+previous R8 6.63 s · ratio 1.00 PASS. **CP5c = builder 808b22d4b21c8a9e, core 50db8eca5d81974f, kernel R8's 533eb89131d4cc57,
+runtime R8's 7173432cf1c34fae** (cp5/pair/MANIFEST.sha256). Installed on this branch with its records commit.
+What it carries over R8: the vs-cohost line's cohost surface (REPL eval / session / vocab rows, the fnv rest-param path,
+table-var, Var root write as a reset, the struct value's =, hash and key, the reader-sentinel emitter arm in both
+emitters), this lane's U1 (F1's identity of cohost.core), CP2 (the reader's vs dialect), CP3 (a namespace's meta), CP4
+(doseq hygiene), the launcher's quoted-require rule. Held out: the 1brc line's post-R8 delta (U4b, 27a67560a, 68a42064c —
+race-nk's R9) and the vs-cohost line's kernel fixes (FLAGS keystream, shape seal) and its sentinel-negation drop.
+Next: the tests the change names, then cohost on CP5c.
