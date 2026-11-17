@@ -1256,3 +1256,17 @@ Installing and running the named tests (r9-after.sh, R9DIR=r9d).
   fin_u5_records_test, pkt_a6d_types_test, pkt_d5_literals_inst_test, pkt_d5_printer_test, vsfmt_compiled_test) and two
   run traps (fin_u4_reader_test: vs.core/prog-h-misc-form-val0; up1_value_model_test: vs.core/num-range) — named here as
   open reds with their repro (`bin/vs test test/vs/<file>`), not this lane's change.
+
+## 2026-11-17 2:36 PM ET — U3 end to end on R9D: (b) shows NO effect on the compile route; eve still stops at form 749
+U1's probe on R9D (generator fixed): 70 of 71 SAME on sem50 and sem3000, then the known as-key trap (a FlatMap as a key
+of a kernel map: unreachable); 71 of 71 on sem5 — R8's answer exactly.
+r9/r9-dev.sh (R9DIR=r9d): dev image f440f8ab8efc72ff (redef over R9D's stream, link 6:13, UNRESOLVED-CALLEES CLEAN,
+ARM-CHECK CLEAN); flat1.vs in THE SESSION (eve 036644a5c8, U3's route) — rc 1 in 343 s: 746 V rows, 5 E rows
+`vs.core/cons-cell` (forms 174 190 276 481 746 — (a) is withdrawn, so these are expected; 481 is one R8's run did not
+show), then the image's `unreachable` right after form 748 (eve.host/lock-table) — the SAME place as R8's run.
+Compared with U3's R8 run (scratchpad run-f1 …1AIa7j): the same 746 V rows, the same 5 eve.host V rows, the same last
+form 748. So U3 (b) (ses-load-now? via ses-mx-registered?), which U3 checked in its MACROS POSTURE harness, does not
+change what the compile route loads. Open, as measured: (a) needs a builder-safe form (it broke nothing here, but was
+never run as the builder's own seq); (b)'s effect on compile_session is unproven — the next unit reads which load rule
+compile_session applies (it may not reach ses-load-now? at all); (b'), the variadic user macro, is still ahead of it.
+Kept rows: /home/user/w/runs/r9-flat1/tmp/vs-session-compile.hRdJPE.
