@@ -24,15 +24,20 @@ for f in $SRCS; do cp -a $B/src/vs/$f $V/src/vs/$f || die "copy $f"; done
 cp -a $B/scripts/vs-wasm-leg $V/scripts/vs-wasm-leg || die "copy vs-wasm-leg"
 for f in $SRCS; do cmp -s $V/src/vs/$f $B/src/vs/$f || die "clone $f differs from the branch's"; done
 # ── the kernel leg (KERNEL_KEYSTREAM=1 on the invocation itself, a fresh rebuild dir) ──
+# the kernel sources' stamp: a finished rebuild over the same sources and builder is reused (run 1, 11:11 AM ET, built it;
+# its census then failed on the check's own pipe — grep -q's early exit SIGPIPEs wasm-objdump under pipefail)
+KST=$(cat $V/src/vs/kernel/wasm/*.vs $K/valuescript.wasm | sha256sum | cut -c1-32)
+if [ -s $D/kernel.wasm ] && [ "$(cat $D/kernel.stamp 2>/dev/null)" = "$KST" ]; then say "kernel-rebuild: reused ($KST)"; else
 rm -rf $D/krebuild; mkdir -p $D/krebuild
 step kernel-rebuild 2600 env KERNEL_KEYSTREAM=1 KERNEL_REBUILD_DIR=$D/krebuild bash $V/scripts/kernel-rebuild $D/kernel.wat || die "kernel-rebuild"
 [ -s $D/kernel.wat ] || die "kernel-rebuild wrote no WAT"
 step kernel-wat2wasm 600 wat2wasm --enable-threads --enable-exceptions --enable-multi-memory $D/kernel.wat -o $D/kernel.wasm || die "wat2wasm kernel"
-wasm-objdump -x $D/kernel.wasm | grep -q ks_lowered || die "kernel census: no ks_lowered (a plaintext kernel)"
-cp -a $K/kernel.wasm $D/kernel.r8.wasm; cp -a $D/kernel.wasm $K/kernel.wasm
+grep -aq ks_lowered $D/kernel.wasm || die "kernel census: no ks_lowered (a plaintext kernel)"
+echo "$KST" > $D/kernel.stamp; fi
+[ -s $D/kernel.r8.wasm ] || cp -a $K/kernel.wasm $D/kernel.r8.wasm; cp -a $D/kernel.wasm $K/kernel.wasm
 say "kernel: K1 (ks_lowered) $(sha $K/kernel.wasm | cut -c1-16) (R8's 533eb89131d4cc57)"
 # ── the runtime leg ──
-cp -a $K/runtime.wasm $D/runtime.r8.wasm
+[ -s $D/runtime.r8.wasm ] || cp -a $K/runtime.wasm $D/runtime.r8.wasm
 step runtime-build 1200 env KERNEL_KEYSTREAM=1 bash $V/scripts/kernel-module-build runtime || { cp -a $D/kernel.r8.wasm $K/kernel.wasm; die "kernel-module-build runtime"; }
 grep -aq ks_lowered $K/runtime.wasm || die "runtime census: no ks_lowered"
 say "runtime: K1 $(sha $K/runtime.wasm | cut -c1-16) (R8's 7173432cf1c34fae)"
