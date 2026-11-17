@@ -4,9 +4,9 @@
 # /home/user/w/runs/after-r9.log (each test's own output beside it in /home/user/w/runs/r9/).
 L=/home/user/w/runs/after-r9.log; O=/home/user/w/runs/r9; mkdir -p $O; : > $L
 say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*" >> $L; }
-grep -q "R9-VERDICT: LANDED" /home/user/w/wt/r9/logs/driver.log || { say "DIE r9 not landed"; exit 1; }
+R=${R9DIR:-/home/user/w/wt/r9c}; grep -q "VERDICT: LANDED" $R/logs/driver.log || { say "DIE r9 not landed"; exit 1; }
 B=/home/user/valuescript; K=$B/src/vs/kernel/wasm; W=/home/user/w; V=$W/bench/v500k.txt; H=$B/specs/fold-fix/race-nk
-P=/home/user/w/wt/r9/pair
+P=$R/pair
 export PATH=$HOME/.local/bin:$HOME/.local/opt/wabt-1.0.39/bin:$PATH
 for f in analyzer.vs core.vs kernel/wasm/program_runtime.vs kernel/wasm/eve.vs; do cmp -s $B/src/vs/$f /home/user/w/wt/tree/src/vs/$f || { say "DIE branch $f differs from R9's source"; exit 1; }; done
 mkdir -p $H/r9/pair

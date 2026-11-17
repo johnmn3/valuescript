@@ -6,7 +6,7 @@
 # Expected on R9: no cons-cell E rows, past 749 — and a stop at (b') (a variadic user macro), named in the rows.
 L=/home/user/w/runs/r9-dev.log; : > $L
 say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*" >> $L; }
-T=/home/user/w/wt/tree; D=/home/user/w/wt/dev9; S=/home/user/w/wt/r9/stream; B=/home/user/valuescript
+T=/home/user/w/wt/tree; D=/home/user/w/wt/dev9; S=${R9DIR:-/home/user/w/wt/r9c}/stream; B=/home/user/valuescript
 export PATH=$HOME/.local/bin:$HOME/.local/opt/wabt-1.0.39/bin:$PATH VS_PROCEDURE_STALE_OK=1
 [ -d $S ] || { say "DIE no R9 stream"; exit 1; }
 rm -rf $D; mkdir -p /home/user/w/wt/dev9-tmp

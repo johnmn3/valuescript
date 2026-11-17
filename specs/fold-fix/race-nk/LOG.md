@@ -1163,3 +1163,15 @@ The kernel WAT diff R8 → R9 is exactly the slot_store edit (6 instructions), s
 Bisect (r9/r9-bisect-kernel.sh, diagnostic, never installed): R9's records linked over R8's kernel.wasm and landed — a
 pass convicts the kernel edit, the same fault convicts the corpus (U3's vs-seq/vs-rest/vs-next/vs-cons → prog--* is the
 prime suspect there: the compiler image's own seq family now answers the program core's seqs).
+
+## 2026-11-17 12:02 PM ET — BISECT: the CORPUS, not the kernel edit; R9c (R9 without U3 (a)) building
+r9/r9-bisect-kernel.sh: R9's stream linked over R8's kernel.wasm (533eb891; link 5:26, rc 0) and landed → `FATAL the
+core verb`, the same `S 0 0 0 0` then the trap. So the fault is in R9's records, not eve.vs slot_store (kernel restored
+73d0e46c in the clone). Prime suspect U3 (a) (vs-seq / vs-rest / vs-next / vs-cons → prog--seq / prog--rest / prog--next /
+prog--cons, VSv1's Cons-carrier arms deleted: the compiler image's OWN seq family now answers program-core seqs).
+Withdrawn on the branch (d9d6c120b: those four defns back to R8's text; nothing else); r9/r9c-build.sh re-mints core over
+run 2's records and links + lands (started 12:04 PM ET). A land that passes convicts (a); (a) then returns as its own
+unit — a fix that leaves the image's own Cons-carrier arms in place and routes only what the session's Vars hand it.
+LOST TIME (charged to the collation): R9 run 2's link + land (~12 min) and the bisect (~7 min); (a) was checked per form
+in THE SESSION and never as the builder's own seq — a probe of the shipped builder's verbs before the mint would have
+caught it.
