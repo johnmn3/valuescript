@@ -1,0 +1,6 @@
+stations=5
+U4BCHECK flat? false type nil nil width 0 count 5 order= true gets= true miss= true nonstr= true rows= 500 500 fold-ms 5 fmt-ms 1
+U4BROW ["aférÄfquoñsbegzgs" #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98}] u4bprobe.Stats
+U4BREF rows 5 all-checks-pass true bad 0 () map= true hash= true pr-str= true ref-fold-ms 30
+U4BREF row "aférÄfquoñsbegzgs" flat #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98} ref #u4bprobe.Stats{:mn -980, :sm -9026, :mx 946, :ct 98} class u4bprobe.Stats u4bprobe.Stats checks [true true true true true true true true true true true true true true true true true true true true true]
+DONE

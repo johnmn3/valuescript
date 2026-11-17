@@ -140,3 +140,35 @@ Best of 3 (ms): wall · fold-ms · fmt-ms (the probe's own phases, as vanilla's 
 fold and format equal within a millisecond (v500k 1w's format aside: 12–15 vs 8, re-measured below); the wall's 50–80 ms
 is the probe's CHECK section, which in rec mode builds a record per get / per forced row (x-flat-map->map, 407 gets each
 with its geometry) — not the answer path. So round 2 measures the answer alone (lean) and the load itself (micro).
+
+## 2026-11-17 10:10–10:30 AM ET — TIMING round 2: the record field read on a cursor row costs what (nth v J) costs; the answer path rec = vec within the spread
+Provenance: R8 (builder 8b8f14079a8fdafc, core ebc7432b8ba95e7e), flat-u4b 7e0904cf6's gen_u4bprobe.py (rec / vec, modes
+micro and lean: no checks), wasmtime 45.0.1, `vs mesh` (C embedder), load1 1.0–1.9. Raw lines: flat/u4b/results/
+bars-lean-micro.log (round 1: bars-with-checks.log; the probe runs' outputs beside them).
+MICRO — `vs mesh u4b{rec,vec}4.vs --workers 1 -- v500k.txt micro 4000`: the cursor reduce rd-fc-tpl-reduce writes for
+(reduce + 0 (map #(+ (+ (+ (:mn %) (:sm %)) (:mx %)) (:ct %)) (vals stats))) — four loads a row (rd-fc-loads; vec:
+(nth % J)) — 4000 times over 407 rows, against the same expression over the forced HAMT through the pair's own ops;
+3 runs each, sums equal (356035676000):
+| | cursor ns/row | HAMT ns/row |
+|---|---|---|
+| record rows | 4,800 · 4,891 · 5,064 | 23,804 · 25,871 · 24,567 |
+| vector rows | 4,860 · 4,908 · 5,083 | 8,617 · 8,821 · 8,808 |
+The record row's field read on the cursor = the vector row's (nth v J): the same load (the record's guard nt__fc is one
+compare a site). Through the HAMT a record field read is ~2.8x a vector's; the cursor is ~5x the record HAMT.
+LEAN — the answer path alone (`… -- <in> lean`, VS_MESH_FOLD=1 repeat / 0 cold), 5 interleaved rounds; ms best · median ·
+(fold-ms, fmt-ms best); every hash = cfast's:
+| row | rec | vec | best ratio |
+|---|---|---|---|
+| v500k 1w repeat | 62 · 71 (3, 9) | 68 · 70 (4, 10) | 0.91 |
+| v500k 1w cold | 86 · 97 (19, 9) | 78 · 87 (17, 9) | 1.10 |
+| v500k 4w repeat | 64 · 72 (4, 8) | 63 · 80 (4, 8) | 1.02 |
+| v500k 4w cold | 80 · 86 (16, 9) | 81 · 88 (16, 8) | 0.99 |
+| m5 1w repeat | 72 · 91 (4, 8) | 83 · 92 (5, 9) | 0.87 |
+| m5 1w cold | 200 · 221 (132, 9) | 193 · 215 (134, 9) | 1.04 |
+| m5 4w repeat | 69 · 78 (4, 9) | 72 · 77 (4, 9) | 0.96 |
+| m5 4w cold | 136 · 146 (61, 9) | 127 · 135 (58, 9) | 1.07 |
+ns/row (best wall / rows): m5 1w cold 40.0 rec vs 38.6 vec, m5 4w cold 27.2 vs 25.4; v500k 1w cold 172 vs 156. Format
+phases equal (8–9 ms both); fold phases within 3 ms. Seven of eight rows within 10 % on the best wall; v500k 1w cold reads
+1.10 best / 1.11 median, where the five runs of EITHER program spread 9–11 ms (best → median) — the size of the
+difference. This is the probe (vanilla_record's sites as the analyzer writes them, core forms as program defns); the
+done bar's own number is vanilla_record.vs against vanilla_stream.vs on the landed pair (u4b-after.sh step 2).
