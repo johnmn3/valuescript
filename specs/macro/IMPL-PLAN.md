@@ -227,7 +227,7 @@ loaded (`N:held row=`, `0:ran`, `0:ran-trapped … text=`) · `E <req> <form> 2 
 
 ### 4.0 A fresh box (added 2026-11-17 ~2:45 AM ET, after the next session opened on one)
 
-**As of 10:15 AM ET the same day: the session that wrote this plan is continuing the work on its own box** (intact:
+**As of 9:55 AM ET the same day: the session that wrote this plan is continuing the work on its own box** (intact:
 the tree, image `013a4daf`, the eve worktree), U2 first. Read the tip of `claude/tender-cori-vvq56x` and this
 plan's unit notes before starting anything, so no unit is done twice.
 
@@ -424,7 +424,7 @@ Size: unknown until items 1–4 are read and measured.
 `L … 0:ran-trapped … text=charCodeAt`; a macro calling a fn that uses the method → `E … charCodeAt`. In eve it is
 3 of the 19 rows. Expected output of the probe: `CC 98 122 65`.
 
-**Corrected 2026-11-17 ~10:15 AM ET — the hypothesis first written here was wrong.** [M] with
+**Corrected 2026-11-17 ~9:55 AM ET — the hypothesis first written here was wrong.** [M] with
 `tools/symtab.py` on `013a4daf`'s table (8,828 rows; kind 5 = leg: 141 rows, 127 bound):
 - the leg `h.c1` IS in the table and bound — to image function 4633, `leg:host.method-call-1`, the pair's own
   dispatcher for that wire code. No leg row is missing; "127 against 475" compared a count of leg rows with a
