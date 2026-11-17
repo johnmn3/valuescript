@@ -731,3 +731,138 @@ loops of exactly what the rewrite would emit: vs-keys / vs-vals arrays, inline b
   the var lookup are the cost. A cursor that keeps the CONTAINER NODE once and reads its elements raw (the node holds
   them; the guard once per node) is what removes it — a change to the keep-on-read rule, the operator's call. The
   var-read cache (resolve the var once per site, read its root after) changes no memory rule.
+
+## 2026-11-16 11:01 PM ET — CORRECTION (direction: I blamed the wrong cost; the operator approved a change on it)
+The 10:53 PM entry said each element READ keeps the element into the reading scope (0.85 µs a read). Wrong. The probe
+loop read a TOP-LEVEL def (v) on every iteration; with v bound to a local first (bin/varmb.vs, 100 ops of 407, R6 pair):
+nth-only 318 → 107 µs (0.78 → 0.26 µs an element); nth of nth 152; a long-hinted sum 152; a boxed sum 408. So: an
+element read is ~0.26 µs and keeps nothing; a top-level var reference costs ~0.5 µs (lookup-value by name + the deref's
+keep, which materializes the iteration's scope each time); boxing a growing sum ~0.6 µs a step. vec_nth_off (vec.vs)
+confirms it: a trie walk and eve_slot_child, no keep.
+CONSEQUENCE: the "borrowed reads under a kept node" change the operator approved at 10:59 PM ET targets a cost that is
+not there; it is NOT built. In vanilla's repeat run var reads are 0.2% (lookup-value) / 1.5% (rt-var-of) — not that run's
+lever either (perf rep3, 30 runs). Its residue is allocation-driven: format's str building, boxing, the map build
+(rt-row-map 11.6%: value vectors 47%, HAMT 21%), def interning (~15%), each paying THE TALLY's scope cycle.
+
+## 2026-11-16 11:11 PM ET — CLAIM: VSF, the light flat map read by cursors and transducers (operator's direction)
+Design: race-nk/flat/DESIGN.md. Forms this lane will mint: core.vs (the FlatMap shape, its read arms, promotion, the
+tuple fixes), program_runtime.vs (rt-row-map answering the chunk; a fast tuple builder), analyzer.vs (the cursor
+rewrite beside R4's eager map). Stage 1 (a citizen) lands before stage 2 (the cursor loops). Posted per coop rule 2;
+rt-row-map and the ROW helpers' __row-map call are the boundary with the other lane's fold forms.
+
+## 2026-11-16 11:28 PM ET — VSF PROBE: the flat map gated by hand — repeats beat C at m5 4w (17.6 vs 26.4 ms best); eve's JVM reader reads the VS chunk
+Provenance: valuescript 1brc-race-nice-keller cdbc6830d (R6 pair 572b9cd1 / 97316668 installed, host b9182b44b's); NK1
+v500k / m5; bars.py best of 9 interleaved, load1 0.25–1.12; eve atom.broker claude/nice-keller-r7n2fz 78b51e408, JDK on
+this box. Probe: flat/probe/gen_flatp.py → flatp.vs — vanilla's ROW site written out as the analyzer emits it (the
+helpers as locals of the site's def), with __row-map's HAMT replaced by ONE EVS1 chunk in ONE string leaf (eve
+FORMAT-V1: 32-byte header, KMAP root over a utf-8 key COL with n+1 u32 offsets and a VEC of i64×4 COL tuples, keys in eve's
+key-byte order — length first), and the format / phases forms written as cursor loops over the chunk (row index, raw
+loads, the key string made once per row) — what the stage-2 rewrite would emit. The probe's own defs differ from
+vanilla's (no slurp/split defs, no fold defns): ~1–2 ms of the walls below is that, so the phase columns are the
+like-for-like numbers.
+| repeat (fold store on) | flat best / med | vanilla best / med | cfast best / med |
+|---|---|---|---|
+| v500k 1w | 17.5 / 19.0 | 28.2 / 31.5 | 9.4 / 9.7 |
+| v500k 4w | 17.5 / 18.1 | 29.4 / 31.4 | 9.4 / 10.7 |
+| m5 1w | 16.9 / 17.5 | 30.2 / 33.6 | 75.3 / 77.1 |
+| m5 4w | 17.6 / 19.0 | 30.4 / 31.0 | 26.4 / 33.4 |
+| cold (VS_MESH_FOLD=0) | | | |
+| v500k 1w / 4w | 28.6 / 26.8 | 39.7 / 38.9 | 9.0 / 9.3 |
+| m5 1w / 4w | 122.4 / 52.7 | 134.0 / 67.6 | 72.6 / 27.7 |
+Phases (min over 9): repeat fold 6–7 → 0–1 ms (the HAMT build gone), format 8–9 → 4 ms; cold fold 17–18 → 11–12 (v500k),
+44 → 36 (m5 4w). The chunk build: 19.3 ms as first written (no long hints: every step boxed) → 0.15–0.23 ms hinted.
+Every hash = cfast's. Cross-host (rule (3)): flatd.vs spits the leaf (21,976 bytes = the header's length); eve's JVM
+reader, fc/open-checked (the untrusted door), reads it: count 407, map? true, = to a persistent copy, every get equal,
+first keys (Jos Wau Abha Aden), and its 1BRC answer hashes 9259dd6c5f124c92 = cfast's (xp/vsfread.clj).
+Defect caught by that check before it shipped: the first build wrote the COL tuple header as 23 0D 0A (kind 13) — the VS
+cursor never reads the kind, eve's reader would have refused it; fixed (23 04 0A) before the dump.
+Next: the semantic question the product must answer before stage 2 is designed — Clojure keeps one map value's
+keys/vals/seq in one order; a cursor in key-byte order and a forced HAMT in hash order would show two.
+
+## 2026-11-16 11:36 PM ET — VSF: iteration order settled (exact, offline), and the change list FROZEN (rule 22; coop rule 2)
+ORDER. Clojure keeps one map value's keys / vals / seq in one order. A cursor in eve's key order and a forced HAMT in
+hash order would show two orders for one value (e.g. names from an aware mapv zipped with a forced (vals m)). VS's HAMT
+is canonical (hamt.vs hm_build_entries: "the map is the one the hm_assoc_off chain over the same pairs makes, node for
+node"), so its order is a function of the keys: the hash is kernel xxh3_128 over the STORED key — a string key is
+[0x01][utf-8 bytes] (kmap.vs tks) — and a node lists its single-key slices first, then its children, in bit order
+(node_dump_kv / hm_keys), slices 5 bits from the 16-byte digest (mask_hash: the last byte read alone), a full-hash
+collision bucket in key-byte order. MEASURED: flat/probe/champ_order.py (kernel.wasm's own exported xxh3_128 under the
+Python wasmtime package, the repo's SharedMemory override) predicts a real VS map's (keys m) order EXACTLY on five key
+sets — NK1's 407 stations and random 9 / 12 / 50 / 3,000-key sets with multi-byte UTF-8 (hord.vs dumps; 7 and 10 root
+singletons in the small sets). So the cursor walks rows in the HAMT's own order, and the flat map is invisible: every
+answer equals the HAMT's, order included. xxh3_128 is not reachable from .vs today (only an aegis-side .vs port in
+atom.broker), so the unit gains ONE program_runtime export — a kernel-port landing.
+OWNERSHIP. The other lane's pair-17 list (PROGRESS.md, 10:20 PM ET, posted before this lane's 11:11 PM claim) owns the
+__row-* helpers and rt-row-map. This unit's footprint in those forms is exactly three token edits, listed below as R1-R3;
+whichever pair lands second carries the other's edit (coop rule 2: first poster mints, the other takes the record).
+FROZEN CHANGE LIST (pair R7, one landing; kernel-port re-encode of program_runtime only, no kernel-rebuild):
+- program_runtime.vs P1: export prog:vs.core/rt-xxh3-128! [addr len out] — kernel/xxh3_128 over the span into 16 bytes.
+- core.vs (new forms only): C1 the FlatMap shape (fields chunk, order; the deferred-text registry pattern) · C2
+  flat-map? · C3 flat-map (constructor) · C4 flat-map->map (the force: a transient build in the order leaf's order) ·
+  C5 flat-map-row (row i as the vector the HAMT held) · C6 flat-map-get (binary search in eve key order).
+- analyzer.vs: H1 new helper text (my forms) — __row-flat [w]: the merged window → the EVS1 chunk leaf + the order leaf
+  (n u32, the HAMT's order) → a FlatMap; nil for n <= 8 (an array map's insertion order is kept by the HAMT path); no
+  helper calls itself (an explicit stack walks the CHAMP order). H2 rd-helper-text puts it first. R1 rd-tpl-19 __row-map:
+  ask (__row-flat w) before rt-row-map. R2 rd-tpl-19 and R3 rd-tpl-21: the (map? r) / (map? c) checks also take a
+  FlatMap. A1 rd-names-free?: the new names. A2 rd-rewrite: a ROW site's def recorded as deferred kind "flat"; a later
+  form whose every read of it is a cursor site reads it raw (no force). A3 rd-force-form: the flat arm (flat-map->map).
+  A4 rd-fc-* (new): the cursor sites — (mapv F m) with F (fn [[k v]] …) (EAGERMAP's mapv included); (reduce F init
+  (vals m)) and (reduce F init (map G (vals m))) with G a one-parameter fn literal of pure core calls; (count m);
+  (get m k) / (get m k nf). (nth v J) of a row with an integer literal J is one load; any other use of v gets the row
+  vector. reduce honours reduced. Every site keeps the form as written as its arm for a var that is not flat.
+Tests the change names (run after the landing): flatsem (a program and its early-forced twin print identical output —
+orders, values, get/count, reduced); vanilla v500k / m5 at 1w and 4w, repeat and cold, hashes = cfast; eve's JVM
+reader over the landed chunk (xp/vsfread.clj).
+
+## 2026-11-16 11:58 PM ET — R7 fast-path gate: two defects caught before the build; one is the JIT's (JIT-LOOPBOOL), measured and named
+Provenance: valuescript 1brc-race-nice-keller (R6 pair 572b9cd1 / 97316668 installed), `bin/vs mesh` through the C host,
+NK1 v500k, 1 worker. Gate: r7/gen_r7probe.py builds a program from the APPLIED sources (a dry-run copy) — the helper
+text rd-helper-text answers for a flat site, core's FlatMap forms as program defns, the kernel hash stood in by
+kernel.wasm's own xxh3_128 (r7hash.tsv), vanilla's format / phases forms instantiated from the analyzer's cursor
+templates — and checks cursor order = (keys (flat-map->map fm)), every get, a miss, a keyword key, the row sum.
+- Run 1: NPE in the stand-in hash (the probe's own hex decode: parse-long reads no "0x"). The probe's defect; fixed.
+- Run 2: answer hash 9259dd6c5f124c92 = cfast's, flat? / count / gets / miss / keyword / rows all right, ORDER WRONG.
+  Debug run: the hash records held the right bytes (Jos = 17 64 c2 …), but after nine merge passes both record-sort
+  buffers were the identity — the slice comparator always kept the left element. MEASURED (r7/jit-loopbool-repro.vs):
+  (defn f1 [a0 b0] (let [a (long a0) b (long b0)] (loop [s 0] (if (< s 1) (< a b) (<= a b)))))  (f1 2 1) ;=> 0, a
+  java.lang.Long (truthy). Correct without the long hints (f3), without the loop (f2), and when one exit is a literal
+  true (f5). MECHANISM (read): jit_wasm.vs types a comparison in value position as a raw i32 0/1 (w5-call-mt-num:
+  "(and (= argc 2) (w5-compare? name)) 0x7f", by design for a bool let), and a loop's result type is the join of its
+  exits (w5-tail-result-mt) — a loop whose exits are all comparisons answers that raw 0/1, which the return path then
+  boxes as an integer. NAMED JIT-LOOPBOOL; NOT FIXED in R7, reason: the fix changes the result typing of every corpus
+  loop whose exits are all comparisons (the compiler's own code included) — a whole-corpus landing with its own speed
+  gate, not a change to slip into R7's frozen list. R7 spells each such exit (if c true false) (the builder's two
+  comparators, core's flat-len-lt?), which types as a boxed boolean (f5). The JIT fix is the next unit after R7.
+- Run 3 (the fix; and a paren my own edit added to core's flat-len-lt?, which the reader refused — balance re-checked
+  on all three files and the helper text): GATE PASSES (12:00 AM ET) — order = (keys (flat-map->map fm)) true, gets /
+  miss / keyword / rows (500,000) true, answer 9259dd6c5f124c92 = cfast's; three repeat runs agree.
+
+## 2026-11-17 12:00 AM ET — PAIR R7 BUILD STARTED (VSF): r7/r7-build.sh in the clone over R6's records
+Change list as frozen (LOG, "change list FROZEN"), plus the JIT-LOOPBOOL spelling in three comparators. Applied to the
+branch by r7/apply_vsf.py (program_runtime +8 lines, core +17 forms, analyzer +38 forms and 8 edits). Steps: one
+serial mint of analyzer.vs + core.vs (minter b35b5bb0), the program_runtime re-encode, records check, local commit,
+linkstream, byform-link, byform-land (SPEED-GATE). Expected ~31 min (receipts in the driver's header). One log:
+/home/user/w/wt/r7/logs/driver.log. Tests the change names, after it lands: flatsem + flatsem-forced vs their R6
+baselines (r7/sem, all six outputs recorded), vanilla v500k / m5 1w / 4w repeat and cold, eve's JVM reader.
+
+## 2026-11-17 12:09 AM ET — R7 run 1 died at the mint (my script's order); run 2 relaunched · OPERATOR DIRECTION: the full flat API on three hosts
+R7 run 1 (12:01–12:06 AM ET): the mint wrote every new core record (RECORDS-CHANGED vs.core/flat-map-* …), then its
+own serial tree check refused the tree — "RECORDS-STALE vs.kernel.wasm.program-runtime/module-form: its port … changed
+since its records were written … re-encode the port". r7-build.sh re-encoded the port AFTER the mint (R6's script did
+it first). Fixed: re-encode, swap its records in, then mint. LOST TIME, charged to this lane's script: 5.5 min.
+Run 2 started at 12:09 AM ET (driver.run1.log kept).
+Operator, 2026-11-17 (verbatim): "I'd like to get the full api built out. And the full flat api needs to be built out.
+And it needs to be integrated into deftype, like in eve. … Maybe put some low level adapters into eve, letting you plug
+in the low level primitives like tuples, with the eve impl living over it. Then we can plug in the similar low level
+features in CLJ/JVM and CLJS/JS. And try to get it going fast on all 3 hosts." Plan: flat/PLAN.md — a new eve adapter
+feature, eve.flat-io (chunk bytes, reads, in-place key compare, writer, typed tuples, cursors), with flat-io/portable
+(eve's byte layer moved out of chunk.cljc's 131 reader conditionals), flat-io/jvm, flat-io/js, flat-io/vs; eve's
+handles and sisters over it; units 0 (R7) → 1 (VS full API) → 2 (eve.flat-io, JVM + Node fast) → 3 (eve flat on VS,
+needs task 13) → 4 (deftype / defrecord flat sisters, field reads as loads).
+
+## 2026-11-17 12:28 AM ET — PAIR R7 LANDED (VSF): builder 0a1d9cd18e607d71, core 1d88cf323c1f4324; SPEED-GATE 5.10 vs 5.11 s, 1.00 PASS
+Run 2 (12:10–12:28 AM ET): reenc program_runtime 5 min, mint analyzer + core 5.5 min (records check: definitions 10,216,
+stale 0, doubled 0), link 4:18, land 2:57. Kernel 533eb891 and runtime 7173432c unchanged (no kernel-rebuild). Pair
+published at r7/pair and installed in this branch. Its correctness tests (flatsem twins vs the R6 baselines, the
+analyzer's own trace on vanilla) run now; its repeat / cold tables (r7/r7-bars.sh) run on a quiet box, after the wave-1
+lanes — four cores are shared by three lanes and this session, and a table taken under that load is not a measurement.
