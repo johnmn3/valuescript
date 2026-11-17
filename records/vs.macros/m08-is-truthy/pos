@@ -3,13 +3,15 @@ vs-pos 1 relative
 365 2 2 3 5 69
 367 2 3 9 3 23 vs.macros/-truthy?
 907 2 3 5 5 68
-909 2 4 15 4 27 vs.macros/-sym
+909 2 -11 25 -10 76 vs.macros/-sym
 925 2 4 7 4 75 vs.macros/-list4
 927 2 4 57 4 73 vs.macros/m08-quote
+1070 2 -6 29 -6 41 vs.macros/-sym
+1079 2 4 57 4 73 vs.macros/m08-quote
+1210 2 -17 21 -8 40 vs.macros/-acc-push
+1352 2 4 57 4 73 vs.macros/m08-quote
 1364 2 4 45 4 74 vs.macros/m08-pr-str
 1803 2 4 7 4 75 vs.macros/-list4
-2134 2 -10 40 -10 53 vs.macros/-sym
-2192 2 4 7 4 75 vs.macros/-list4
 2245 2 3 5 5 68
 2246 2 5 15 5 27 vs.macros/-sym
 2262 2 5 7 5 67 vs.macros/-list3

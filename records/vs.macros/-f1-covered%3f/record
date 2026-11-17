@@ -1,0 +1,50 @@
+vs-record 1
+name vs.macros/-f1-covered?
+source src/vs/macros.vs
+span sha256:19c4b2e2a09cfe1e35702d2f027bc67e027e5c007c9cc372c1ddea71ed0fee45 2290
+module fn fn.wasm sha256:b7f32d894d8a461ef594cf2d1dfbe02cc0027cab8fcda0da5b8a14f36637bb3d 18013 kind=1
+leaf fn 0 "vs.macros/-strict-eq"
+leaf fn 1 "vs.form-runtime/isList"
+leaf fn 2 "vs.form-runtime/isVector"
+leaf fn 3 "vs.reader-host/isSet"
+leaf fn 4 "vs.form-runtime/formCount"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "quote"
+leaf fn 7 "recur"
+leaf fn 8 "fn"
+leaf fn 9 "fn*"
+leaf fn 10 "vs.macros/-f1-mentions?"
+leaf fn 11 "let"
+leaf fn 12 "let*"
+leaf fn 13 "loop"
+leaf fn 14 "loop*"
+leaf fn 15 "if-let"
+leaf fn 16 "when-let"
+leaf fn 17 "if-some"
+leaf fn 18 "when-some"
+leaf fn 19 "vs.macros/-f1-let-covered?"
+leaf fn 20 "vs.macros/-f1-window-head?"
+leaf fn 21 "greater-or-equal"
+leaf fn 22 "vs.macros/-f1-covered?"
+leaf fn 23 "parse-long"
+leaf fn 24 "clojure.core"
+leaf fn 25 "count"
+leaf fn 26 "values-equal"
+leaf fn 27 "="
+leaf fn 28 "vs.macros/-f1-eq-covered?"
+leaf fn 29 "if"
+leaf fn 30 "do"
+leaf fn 31 "when"
+leaf fn 32 "when-not"
+leaf fn 33 "if-not"
+leaf fn 34 "and"
+leaf fn 35 "or"
+leaf fn 36 "cond"
+leaf fn 37 "vs.macros/-f1-args-flow-covered?"
+inline vs.macros/-coll-form?
+inline vs.macros/-f1-args-covered?
+inline vs.macros/-f1-chain-idx
+inline vs.macros/-f1-sole-head?
+inline vs.macros/-val-eq
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

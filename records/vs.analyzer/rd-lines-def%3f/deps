@@ -1,0 +1,13 @@
+=
+form-nth
+nil?
+not
+reader-symbol-name
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer/f6-direct-is-sym?
+vs.analyzer/f6-direct-split-lines-arg
+vs.analyzer/rd-count
+vs.analyzer/rd-cx
+vs.analyzer/rd-def-head?
+vs.analyzer/rd-earlier-reads?
+vs.macros/defn-core

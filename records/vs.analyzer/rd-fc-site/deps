@@ -1,0 +1,17 @@
+=
+form-count
+form-nth
+nil?
+vs.analyzer/f6-direct-is-sym?
+vs.analyzer/rd-fc-clean?
+vs.analyzer/rd-fc-mapv
+vs.analyzer/rd-fc-ps
+vs.analyzer/rd-fc-qh
+vs.analyzer/rd-fc-read
+vs.analyzer/rd-fc-reduce
+vs.analyzer/rd-fc-subst
+vs.analyzer/rd-fc-tpl-count
+vs.analyzer/rd-fc-tpl-get
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

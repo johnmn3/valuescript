@@ -46,12 +46,16 @@ vs-pos 1 relative
 3808 2 16 41 16 83 vs.wasm.backend/call-fi
 3884 2 17 41 37 115
 3886 2 17 46 17 79 vs.wasm.backend/d-w6k-emit-lo-eq
+3896 2 -156 25 -156 66
+3943 2 17 46 17 79 vs.wasm.backend/d-w6k-emit-lo-eq
 4398 2 18 58 18 70
-4432 2 18 46 18 88 vs.wasm.backend/call-fi
+4432 2 -107 63 -107 86
 4434 2 18 71 18 87
-4445 2 18 46 18 88 vs.wasm.backend/call-fi
+4445 2 -107 63 -107 86
+4447 2 -167 15 -167 43 or
+4512 2 -107 63 -107 86
 4521 2 19 46 37 114
-4523 2 19 51 19 83 vs.wasm.backend/d-w6k-emit-lo-eq
+4523 2 -166 39 -166 65 vs.wasm.backend/d-emit-as
 5035 2 20 63 20 75
 5069 2 20 51 20 91 vs.wasm.backend/call-fi
 5071 2 20 76 20 90
@@ -108,3 +112,8 @@ vs-pos 1 relative
 8954 2 7 11 37 121
 8956 2 6 5 37 122
 8963 0 0 0 0 0
+== clo-d358ebbb2435e062
+vs-pos 1 relative
+321 2 30 91 30 107
+325 2 36 76 36 118 vs.wasm.backend/call-fi
+357 0 0 0 0 0

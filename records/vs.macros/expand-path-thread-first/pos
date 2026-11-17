@@ -1,8 +1,4 @@
 == fn
 vs-pos 1 relative
-345 2 -6 3 -2 18 vs.macros/path-thread
-431 2 -14 48 -14 69
-450 2 -14 18 -14 47
-462 2 -14 48 -14 69
-463 2 -6 3 -2 18 vs.macros/path-thread
+345 2 1 44 1 71 vs.macros/path-thread
 531 0 0 0 0 0

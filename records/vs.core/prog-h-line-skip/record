@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog-h-line-skip
+source src/vs/core.vs
+span sha256:15050b19999bfe97aa1316abc4bf5556890bc17dbfa049d325497004f297d998 234
+module fn fn.wasm sha256:ad20fcc14dc2ee660af1762d5fda4812354cb4923eb0630978ea7d17b10efd1a 923 kind=1
+leaf fn 0 "vs.core/rt-addr"
+leaf fn 1 "mmap/u8"
+leaf fn 2 "values-equal"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

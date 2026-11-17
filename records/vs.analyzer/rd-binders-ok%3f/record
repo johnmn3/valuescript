@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/rd-binders-ok?
+source src/vs/analyzer.vs
+span sha256:ae0ff3add34031dd4151f05f6cb2764f87a3053fa228fca40e8ff0feeb2a78cc 102
+module fn fn.wasm sha256:aac95072af6426284af7447d83cca7a834a16af83512ba4ba2de778fca9d6525 1098 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "defn"
+leaf fn 2 "defn-"
+leaf fn 3 "let"
+leaf fn 4 "vs.analyzer/rd-ok4?"
+leaf fn 5 "loop"
+leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 7 "vs.analyzer-scope/nsc-excluded?"
+leaf fn 8 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.analyzer/mx-macro-for-head"
+inline vs.analyzer/rd-name-ok?
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

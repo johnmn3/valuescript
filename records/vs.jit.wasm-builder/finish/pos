@@ -1,4 +1,4 @@
 == fn
 vs-pos 1 relative
-325 2 -5 23 -5 48
+325 2 2 3 2 22 vs.jit.wasm-builder/wasm-buffer-u8
 334 0 0 0 0 0

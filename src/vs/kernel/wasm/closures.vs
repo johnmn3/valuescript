@@ -543,25 +543,48 @@
      ;; a chain's cid only as `clo-cid`'s result, a constant or a forwarded param, and a local is none of them — MEASURED, the
      ;; local `c` turned the mint rule off in the core's walk (`E 852 32864 1 0`: every chain arm and the compiler behind
      ;; them kept, the land stage refusing the core). clo_cid is one load.
+     ;; THE LOADED READER'S FN VALUE BY NAME (the macro lane, 2026-11-17): a block of ONE capture that IS its own cid — the name
+     ;; leaf, program-runtime's `prog:lookup-value/L` mint, which no lifted closure can be (a closure's cid leaf is never a
+     ;; value its body captures) — is a core name read as a value by a LOADED record. The chain's arms carry the image's
+     ;; meaning of a name (a pair link's value arms: the compiler's `conj`, `concat`), so the block is not applied as its
+     ;; name: it goes to THE CHAIN'S SERVICE ARM — cid 0, the NAME in the block parameter — which a `:redef` pair link writes
+     ;; at the tail's head (boot.vs $lk_clofill): `DIRECT/redef-<k>(a…, name)`, the loaded record's own by-name call (the
+     ;; Var route, then THE LINK's order for a program's call, fn-fi). 0 is a constant (the mint rule's first kind) and no
+     ;; arm's key: no leaf is below 65536. Only an image whose link wrote the members mints such a block (the read is
+     ;; reached through the member's fn-fi alone), so the arm is there whenever the block is. MEASURED before (dev image
+     ;; a0888723, a defmacro's body in THE SESSION): `(let [f conj] (f (list 1) 2))` trapped in `accconj` (accconj <-
+     ;; invoke/d2 <- clo-invoke2 <- apply-value-2) and `` `(foo ~@[2 3]) `` — `(seq (apply concat (list …)))` — spun.
      (wasm/defn clo_invoke0 {:export "clo-invoke0"} [blk]
        (wasm/when (wasm/zero? (clo_is blk)) (wasm/unreachable))
        (wasm/when (wasm/<u (clo_cid blk) 65536)
          (wasm/return (wasm/call-indirect dispatch d0t (wasm/shl (clo_cid blk) 2) (clo_cid blk) blk)))
+       (wasm/when (wasm/= (clo_capc blk) 1)
+         (wasm/when (wasm/= (clo_cap_at blk 0) (clo_cid blk))
+           (wasm/return (wasm/call-indirect dispatch d0t 0 0 (clo_cid blk)))))
        (wasm/call-indirect dispatch d0t 0 (clo_cid blk) blk))
      (wasm/defn clo_invoke1 {:export "clo-invoke1"} [blk a0]
        (wasm/when (wasm/zero? (clo_is blk)) (wasm/unreachable))
        (wasm/when (wasm/<u (clo_cid blk) 65536)
          (wasm/return (wasm/call-indirect dispatch d1t (wasm/bit-or (wasm/shl (clo_cid blk) 2) 1) (clo_cid blk) blk a0)))
+       (wasm/when (wasm/= (clo_capc blk) 1)
+         (wasm/when (wasm/= (clo_cap_at blk 0) (clo_cid blk))
+           (wasm/return (wasm/call-indirect dispatch d1t 1 0 (clo_cid blk) a0))))
        (wasm/call-indirect dispatch d1t 1 (clo_cid blk) blk a0))
      (wasm/defn clo_invoke2 {:export "clo-invoke2"} [blk a0 a1]
        (wasm/when (wasm/zero? (clo_is blk)) (wasm/unreachable))
        (wasm/when (wasm/<u (clo_cid blk) 65536)
          (wasm/return (wasm/call-indirect dispatch d2t (wasm/bit-or (wasm/shl (clo_cid blk) 2) 2) (clo_cid blk) blk a0 a1)))
+       (wasm/when (wasm/= (clo_capc blk) 1)
+         (wasm/when (wasm/= (clo_cap_at blk 0) (clo_cid blk))
+           (wasm/return (wasm/call-indirect dispatch d2t 2 0 (clo_cid blk) a0 a1))))
        (wasm/call-indirect dispatch d2t 2 (clo_cid blk) blk a0 a1))
      (wasm/defn clo_invoke3 {:export "clo-invoke3"} [blk a0 a1 a2]
        (wasm/when (wasm/zero? (clo_is blk)) (wasm/unreachable))
        (wasm/when (wasm/<u (clo_cid blk) 65536)
          (wasm/return (wasm/call-indirect dispatch d3t (wasm/bit-or (wasm/shl (clo_cid blk) 2) 3) (clo_cid blk) blk a0 a1 a2)))
+       (wasm/when (wasm/= (clo_capc blk) 1)
+         (wasm/when (wasm/= (clo_cap_at blk 0) (clo_cid blk))
+           (wasm/return (wasm/call-indirect dispatch d3t 3 0 (clo_cid blk) a0 a1 a2))))
        (wasm/call-indirect dispatch d3t 3 (clo_cid blk) blk a0 a1 a2))
      ;; ── a MEMBER VALUE applied by its name, at arity 3 (§C5) ───────────────
      ;; program-runtime's fallbacks into vs.core (`get` with a not-found,

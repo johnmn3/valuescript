@@ -1,0 +1,8 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/bw_weq_call
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:638594c4e67fe1912548978ea448f9e3242247dd22b999efebb699e5eab382a8 164
+module kbody k1.body sha256:d92918750f7afcbb2f04ce886dca629f7f02b41602a90f14caf605edd217de92 40 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

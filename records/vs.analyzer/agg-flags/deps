@@ -1,5 +1,6 @@
 =
 vs.analyzer/agg-prim-hint?
+vs.analyzer/agg-spine-meta?
 vs.analyzer/f1-meta-rebind?
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new

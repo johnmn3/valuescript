@@ -1,0 +1,6 @@
+deref
+nil?
+vs.analyzer/make-vector
+vs.analyzer/rd-vars
+vs.analyzer/reader-accum-new
+vs.macros/defn-core

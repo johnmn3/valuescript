@@ -1,3 +1,5 @@
+vs.core/flat-map->map
+vs.core/flat-map?
 vs.core/lazy-seq*
 vs.core/prog--seq
 vs.core/prog--vec--1

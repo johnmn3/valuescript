@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/rd-text-def?
+source src/vs/analyzer.vs
+span sha256:c02ce9a743fccf773c3c443b1c39fc2ac1bc49ca4730a78bc477f5f9cbe0cb8f 659
+module fn fn.wasm sha256:177cb14234c4af9c56d2169bccd317a9905d94d1a3a9d1a32f21d16c6ec0d040 3198 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "def"
+leaf fn 4 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 5 "vs.analyzer/f1-meta-rebind?"
+leaf fn 6 "slurp"
+leaf fn 7 "vs.analyzer/java-lowering?"
+leaf fn 8 "vs.analyzer/scope-local"
+leaf fn 9 "vs.analyzer-scope/nsc-resolve"
+leaf fn 10 "vs.analyzer-scope/nsc-defs-has?"
+inline vs.analyzer/rd-def-head?
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

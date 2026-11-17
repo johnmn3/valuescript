@@ -1,6 +1,8 @@
 *
 +
 <
+vs.core/flat-map-reduce-kv
+vs.core/flat-map?
 vs.core/frame-slot-offset
 vs.core/prog--first
 vs.core/prog--next

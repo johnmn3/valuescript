@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/mx-macro-ref
+source src/vs/analyzer.vs
+span sha256:e47dc8a133fdbb46828e1c107ae258408b23016963194eb2e498bd3e46250340 427
+module fn fn.wasm sha256:d0bd0195ed739b00a77cef86768b1545e389f6dd5c1e55fc65fa70c4c1e227b3 2582 kind=1
+leaf fn 0 "vs.analyzer/mx-var-of"
+leaf fn 1 "vs.analyzer/mx-table"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "form-count"
+leaf fn 5 "js-nth"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "vs.core/prog--meta--1"
+leaf fn 11 "\x02:macro"
+leaf fn 12 "vs.core/-c2-get3"
+leaf fn 13 "\x02:private"
+leaf fn 14 "/"
+leaf fn 15 "subs"
+leaf fn 16 "vs.analyzer-scope/nsc-name"
+leaf fn 17 "var: #'"
+leaf fn 18 " is not public"
+leaf fn 19 "str"
+leaf fn 20 "vs.reader/reader-error!"
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/mx-lookup
+inline vs.analyzer/mx-var-flag?
+inline vs.analyzer/str-last-slash
+inline vs.analyzer/vs-compile-error!
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

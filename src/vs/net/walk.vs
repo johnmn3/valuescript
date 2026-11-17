@@ -21,7 +21,8 @@
    NOT PORTABLE (refused, the kind named): a value the kernel images by reference (tier 4: a string past one leaf — a
    rope —, a fn, an atom, a regex, a big-integer literal box), a list node holding a collection (list.vs keeps a copy of
    the element's root block inline, local offsets and all), a sorted map or set — at any depth, a cut included
-   (refuse-sorted!, refuse-sorted-beneath!: its wire image is the hash collection's, and so is every ancestor's). `delta`
+   (refuse-sorted!, refuse-sorted-beneath!: its wire image is the hash collection's, and so is every ancestor's), a
+   fixed-layout deftype instance — a root or a child (refuse-struct!: it has a digest and no wire form). `delta`
    names, between an old and a new
    walk, the new tree's blocks, the blobs to upload and the retired keys; `upload!` PUTs blobs through
    vs.net.blob-io (its HEAD dedup).
@@ -245,6 +246,21 @@
                 (let [inner (u32 (read! (+ off (nth sp 0) INNER-OFF) 4) 0)]
                   (when (>= inner base) (refuse-sorted-beneath! inner (bytes/hex-at image b IMG))))))))))))
 
+;; A FIXED-LAYOUT DEFTYPE INSTANCE (a kernel struct block: sstruct.vs T_SSTRUCT, the tag below) is a value with a digest
+;; (eve.vs THE STRUCT SEAL: its type's identity and its fields) and NO WIRE FORM: its block names its shape record and
+;; its layout by this slab's addresses, and the kernel cuts no image of it (eve_block_image). It is refused by name — as
+;; a root (value-key, walk-block!) and as a child, whose band in its parent's image is its digest (lane M struct-defect,
+;; 2026-11-16). MEASURED before (valuescript e62199fce, docs/vs-flat-analysis/spikes/struct-defect/probes/walkprobe.log,
+;; this namespace less upload!): an instance's band was 32 zero bytes, which walk-child! reads as an empty slot, so a
+;; holder walked to a tree WITHOUT the instance and without a word — `{:k (Q. "name-in-a-field" [1 2 3])}` to 2 blocks,
+;; the map root and its node, where a vector in the instance's place walks to 7.
+(def T-STRUCT 0x1A)
+(defn- refuse-struct! [off]
+  (when (= T-STRUCT (bytes/at (read! (+ off OWN) 1) 0))
+    (throw (ex-info (str "walk: not portable — a fixed-layout deftype instance (block " off
+                         "): its shape and layout are this slab's addresses")
+                    {:off off :kind :struct}))))
+
 (declare walk-block! walk-all)
 
 (defn- walk-child!
@@ -288,6 +304,7 @@
 (defn walk-block!
   "walks the collection block at off: its key; banks its image unless it is known"
   [st known? off]
+  (refuse-struct! off)
   (refuse-sorted! off)
   (let [image (vs.core/rt-block-image off)]
     (when (nil? image) (throw (ex-info (str "walk: not portable — the kernel cuts no image of block " off) {:off off})))
@@ -317,6 +334,7 @@
   "the key the collection value v is stored under: its block's SHA, a set root's XOR 0xEE…"
   [v]
   (let [off (root-off v)
+        _ (refuse-struct! off)
         _ (refuse-sorted! off)
         own (bytes/hex (read! (+ off SHA-OFF) IMG))
         h (read! (+ off OWN) 1)]

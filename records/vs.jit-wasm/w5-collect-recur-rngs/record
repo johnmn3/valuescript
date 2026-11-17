@@ -1,0 +1,36 @@
+vs-record 1
+name vs.jit-wasm/w5-collect-recur-rngs
+source src/vs/jit_wasm.vs
+span sha256:108a7449d92a3ed26ce286f1077ee7c9fdfd99f4f64b0516c966647a344e0338 1333
+module fn fn.wasm sha256:e1a5055f53888146185f37fb7028d6e33e72cfd4482cfa63a3e5eb846e7f30de 5468 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/w5-recur-arg"
+leaf fn 2 "slot"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "vs.jit-wasm/-ACCB-TK"
+leaf fn 5 "lookup-value"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "vs.jit-wasm/emit-gap"
+leaf fn 8 "nth"
+leaf fn 9 "vs.jit-wasm/w5-rng-env"
+leaf fn 10 "vs.jit-wasm/w5-rng-union"
+leaf fn 11 "vs.jit-wasm/w5-rngs-put"
+leaf fn 12 "else"
+leaf fn 13 "test"
+leaf fn 14 "vs.jit-wasm/w5-rng-narrow"
+leaf fn 15 "then"
+leaf fn 16 "vs.jit-wasm/w5-collect-recur-rngs"
+leaf fn 17 "forms"
+leaf fn 18 "vs.jit-wasm/ir-count"
+leaf fn 19 "body"
+leaf fn 20 "vs.jit-wasm/w5-rng-let-env"
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/ir-local-slot
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-collect-pairs
 source src/vs/jit_wasm.vs
-span sha256:87cdccd3cbb15e7e57180c23deb433be960ca40131a9dcbd3654dde14fee389a 4741
-module fn fn.wasm sha256:a352df657312c953e17f3835ee6fa7f1e7d5e58fbf3bbbf0fcb0114c53d591a1 10226 kind=1
+span sha256:f0f9c862b28a40760ea2c0b0c95d176810e305a9a42d0472c9db2f185e3a789f 4741
+module fn fn.wasm sha256:82d0e45ff8e44dcae671f773f49ea121c8d2e020e3b94724e81a982b31bee63c 10228 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -21,7 +21,7 @@ leaf fn 14 "conj"
 leaf fn 15 "body"
 leaf fn 16 "nth"
 leaf fn 17 "vs.jit-wasm/w5-loop-mts"
-leaf fn 18 "vs.jit-wasm/w5-loop-env"
+leaf fn 18 "vs.jit-wasm/w5-rng-loop-env"
 leaf fn 19 "greater-or-equal"
 leaf fn 20 "vs.jit-wasm/emit-gap"
 leaf fn 21 "else"
@@ -69,4 +69,4 @@ inline vs.jit-wasm/recur-argc
 inline vs.jit-wasm/set-item
 inline vs.jit-wasm/vec-item
 layout value
-minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

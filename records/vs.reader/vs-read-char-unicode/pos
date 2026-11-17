@@ -3,6 +3,6 @@ vs-pos 1 relative
 355 2 2 3 2 31
 449 0 0 0 0 0
 450 2 3 3 3 34 vs.reader/vs-read-unicode-escape
-849 2 -20 15 -20 22
+849 2 -3 8 -3 41
 880 2 3 3 3 34 vs.reader/vs-read-unicode-escape
 895 0 0 0 0 0

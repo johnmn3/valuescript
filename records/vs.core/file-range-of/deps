@@ -1,0 +1,10 @@
+=
+vs.core/file-range
+vs.core/file-stamp-of-fd
+vs.core/prog--nth--2
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.macros/defn-core
+wasi/close
+wasi/fd-filetype
+wasi/open

@@ -44,5 +44,5 @@ vs-pos 1 relative
 1140 2 9 30 9 60 vs.core/prog-h-fmt-biginteger-hash
 1358 2 9 24 9 61
 1389 2 9 21 9 65
-1392 2 9 5 9 66 vs.core/prog-h-fmt-i32
+1392 2 -13 3 -7 39 vs.core/prog-h-fmt-i32
 1454 0 0 0 0 0

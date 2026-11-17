@@ -18,4 +18,28 @@
 ;; classpaths, which is a surface VS does not offer. On split day
 ;; this file travels with the VS repo unchanged, and the private
 ;; repo's {:local/root} becomes its dep checkout of VS.
-{:paths []}
+;;
+;; The :deps below are VS's OWN vendored dependencies — the npm
+;; shape, for deps.edn: declare the coordinate and the pinned sha
+;; here, and the normal setup (npm install's postinstall, or
+;; `npm run vendor:eve`) resolves the declaration into the tree
+;; through cohost's vendoring (scripts/vendor.py is VS's thin
+;; invocation of it; the machinery is cohost.cljc's
+;; tools/vendoring.py over the one re-vendor driver): the sources
+;; are materialized as
+;; vendored code — eve/ and vendor/cohost/ — hash-verified against
+;; the pins declared here, and read directly by the toolchain
+;; (scripts/vs-wasm-leg's eve_vs_roots reads the vendored eve/
+;; tree and its hosts.edn :vs row). They are never a classpath
+;; library and never loaded on top of VS: the Eve in VS is built
+;; in, vendored code read directly. Fixes are made upstream (Eve
+;; on atom.broker's release/eve-0.9.3.2 line; cohost on
+;; cohost.cljc main) and the pin here is bumped — a local edit
+;; inside a vendored tree stops the resolve, naming the file.
+;; The pins live ONLY here: the resolver prints the pins it
+;; enforces, taken from this file.
+{:paths []
+ :deps {eve/eve {:git/url "https://github.com/johnmn3/atom.broker"
+                 :git/sha "fcfe141f15d839c909d46033e23273573e8958b4"}
+        cohost/cohost {:git/url "https://github.com/johnmn3/cohost.cljc"
+                       :git/sha "f0961074bd619a48c100f4aafa3d24801ab0b28a"}}}

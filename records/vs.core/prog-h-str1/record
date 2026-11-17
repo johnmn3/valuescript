@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-str1
 source src/vs/core.vs
-span sha256:f739925dfecdf24102151f6ba58bd570bef5892a2e9291c6ee32dcaf0d9c1aea 1158
-module fn fn.wasm sha256:1be516b86ff783bb231ee8b8f46b6c622bb3c4c6a3c14c6d7086681a72bf10ea 1846 kind=1
+span sha256:f1f8810062a8db08450ea3f41edf09227556cfc034d1b72be634b78f0ec1cc27 1220
+module fn fn.wasm sha256:772e0804e75ec5f996ad2049550515a8c6af394a56563f3ace950218dde6fc79 1994 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/prog-h-uuid?"
 leaf fn 2 "\x02:uuid"
@@ -18,12 +18,14 @@ leaf fn 11 "vs.core/rt-scat"
 leaf fn 12 "vs.core/prog-h-tuple?"
 leaf fn 13 "vs.core/vs-pr-str"
 leaf fn 14 "vs.core/prog-h-struct?"
-leaf fn 15 " vs-struct-print"
-leaf fn 16 "vs.core/prog-h-struct-call"
-leaf fn 17 "values-equal"
-leaf fn 18 "clojure.lang.Reduced@"
-leaf fn 19 "vs.core/rt-addr"
-leaf fn 20 "vs.core/prog-h-fmt-hex32"
+leaf fn 15 "vs.core/flat-map?"
+leaf fn 16 "vs.core/flat-map-pr"
+leaf fn 17 " vs-struct-print"
+leaf fn 18 "vs.core/prog-h-struct-call"
+leaf fn 19 "values-equal"
+leaf fn 20 "clojure.lang.Reduced@"
+leaf fn 21 "vs.core/rt-addr"
+leaf fn 22 "vs.core/prog-h-fmt-hex32"
 inline vs.core/prog-h-reduced?
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

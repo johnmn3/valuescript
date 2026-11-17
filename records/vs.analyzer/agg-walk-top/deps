@@ -8,6 +8,7 @@ nil?
 reset!
 str
 vs.analyzer-scope/nsc-name
+vs.analyzer/agg-census-pack
 vs.analyzer/agg-defs
 vs.analyzer/agg-emit-names-ok?
 vs.analyzer/agg-emitted
@@ -17,6 +18,8 @@ vs.analyzer/agg-macro-heads
 vs.analyzer/agg-trace!
 vs.analyzer/agg-walk-shifts
 vs.analyzer/f1-locals0
+vs.analyzer/f6-direct-top
+vs.analyzer/f6-pb-subst
 vs.analyzer/f6-s1-top
 vs.analyzer/make-list
 vs.analyzer/make-vector

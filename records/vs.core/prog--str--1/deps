@@ -1,2 +1,7 @@
+vs.core/deferred-text?
+vs.core/materialise-text!
 vs.core/prog-h-str1
+vs.core/rt-num?
+vs.core/rt-str1
+vs.core/rt-text?
 vs.macros/defn-core

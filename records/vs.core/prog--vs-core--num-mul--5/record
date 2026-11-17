@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/prog--vs-core--num-mul--5
+source src/vs/core.vs
+span sha256:cf2c129f790a8df81059d297b22ad166ddc6a4ac705a354469514007e732f33d 96
+module fn fn.wasm sha256:3f021dffe9cf507c4381d64024d8582d8dd3b4e978b2556872a50c1ca8adbf1e 370 kind=1
+leaf fn 0 "vs.core/num-mul"
+layout none
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

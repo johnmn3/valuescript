@@ -1,13 +1,13 @@
-deref
 nil?
+not
 reader-symbol-name
 reader-symbol-ns
 str
+vs.analyzer-scope/nsc-defs-has?
 vs.analyzer-scope/nsc-name
 vs.analyzer-scope/nsc-resolve-alias
 vs.analyzer-scope/nsc-resolve-refer
-vs.analyzer/accumulator-2
-vs.analyzer/make-list
 vs.analyzer/mx-lookup
-vs.analyzer/mx-table
+vs.analyzer/mx-macro-ref
 vs.macros/defn-core
+vs.macros/or-core

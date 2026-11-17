@@ -8,14 +8,17 @@ vs-pos 1 relative
 785 2 4 15 4 26 vs.macros/-sym
 801 2 4 7 4 35 vs.macros/-list2
 803 2 4 27 4 34 vs.macros/-vec0
+1181 2 -11 14 -11 29 vs.macros/-truthy?
+1191 2 4 27 4 34 vs.macros/-vec0
 1204 2 4 7 4 35 vs.macros/-list2
 1625 2 3 5 7 106
 1626 2 5 15 5 26 vs.macros/-sym
 1642 2 5 7 7 105 vs.macros/-list3
-1644 2 -13 7 -13 25
-1653 2 -23 3 -17 76
-1852 2 -13 3 -7 53
-2034 2 -23 3 -17 76
+1644 2 -19 20 -19 53
+1651 2 6 34 6 41 vs.macros/-vec0
+1653 2 -23 7 -23 25
+1891 2 -13 3 -7 53
+1924 2 -23 7 -23 25
 2045 2 5 7 7 105 vs.macros/-list3
 2047 2 7 42 7 54 vs.macros/-sym
 2063 2 7 34 7 104 vs.macros/-list3

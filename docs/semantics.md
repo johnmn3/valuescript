@@ -141,9 +141,20 @@ A `deftype` field may carry a layout hint, `^:int32`, `^:float64`, `^:boolean` o
 - **A type with any un-hinted field, or any `^:mutable` one, keeps the map representation** (the typed map of the section
   above, its `^:int32` / `^:boolean` fields narrowed at construction). The two representations coexist and answer alike:
   `(.-f t)`, `(get t :f)`, `(:f t)` and a method body's bare field read the field; `(get t :vs-type)`, protocol dispatch,
-  `instance?` and `satisfies?` read the type's key; `pr-str` / `str` print `{:vs-type "<ns>/<T>", :f v, …}`; `=` is identity;
+  `instance?` and `satisfies?` read the type's key; `pr-str` / `str` print `{:vs-type "<ns>/<T>", :f v, …}`;
   `(set! (.-f t) v)` of a field of a block refuses (`IllegalArgumentException "Cannot set! immutable field <f> of
   <ns>/<T>"`: a block's fields are immutable). The block is no map: `map?` false, `coll?` false.
+- **Equality.** A block is a VALUE (2026-11-16; the operator's ruling of 2026-11-15: "We have strong equality in VS, with
+  merkle hashing everywhere"): two instances of one type with equal fields are `=`, hash alike and are one map key and
+  one set member, built apart or not; an instance apart in a field, or of another type with the same fields, is apart in
+  all three. A `^:float64` field compares as a number does (`0.0` equals `-0.0`, a NaN equals nothing), a reference
+  field by `=`. Its digest covers the type's qualified name, its layout and its fields
+  (`docs/extcid-v3-format.md` §2.6, "A struct"), so a collection holding an instance seals, keys and diffs by the
+  instance's content. Clojure's deftype compares by `Object.equals` (identity) unless it declares `equals`; a declared
+  `equals` / `hashCode` is not consulted by `=` inside the runtime yet (register #39,
+  `test/vs/deftype_equals_test.vs`). The map representation — a type with a `^:mutable` field, whose cell is state —
+  still compares by identity. An instance has no wire form: `vs.tier/write-pages`, `vs.merkle/block-pages` and
+  `vs.net.walk` refuse it by name.
 - **Limits, stated.** A block is read by `get` / `.-f` / the printer and held by the instance functions above; a function that
   reads a deftype instance as a map entry-wise (`seq`, `keys`, `count`, `meta`, `with-meta`, `assoc`) is not taught the block
   (Clojure refuses all of them on a deftype instance). The readers a program always links reach a block's code through three

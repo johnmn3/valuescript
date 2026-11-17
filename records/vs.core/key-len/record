@@ -1,0 +1,7 @@
+vs-record 1
+name vs.core/key-len
+source src/vs/core.vs
+span sha256:e7b3ebf628daca17f5a5fcdbb2d37890f4e341ff1f9bc78278ea16431b52dc5a 37
+module fn fn.wasm sha256:17cb119b26d52f6b9f9c3f5458aeaea297df0800190c5e5204b1b7104b5252cc 427 kind=1
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

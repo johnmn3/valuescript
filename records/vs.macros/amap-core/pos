@@ -11,47 +11,47 @@ vs-pos 1 relative
 482 2 4 13 4 25 vs.macros/-sym
 498 2 4 5 8 17 vs.macros/-list3
 501 2 4 26 4 124
-503 2 4 37 4 48
+503 2 -40 5 -40 57
 516 2 4 26 4 124
 518 2 4 59 4 80 vs.macros/-core-sym
-535 2 4 51 4 85 vs.macros/-list2
+535 2 -3 29 -3 58 vs.macros/-list2
+766 2 -176 50 -176 73 vs.macros/-val-eq
+773 2 -3 29 -3 58 vs.macros/-list2
 982 2 4 26 4 124
-984 2 4 98 4 118 vs.macros/-core-sym
+984 2 -41 5 -41 41 vs.macros/-core-sym
 1001 2 4 90 4 123 vs.macros/-list2
 1448 2 4 26 4 124
 1455 2 4 5 8 17 vs.macros/-list3
 1458 2 5 15 5 28 vs.macros/-sym
-1474 2 5 7 8 16 vs.macros/-list3
-1477 2 -1 60 -1 71
-1484 2 5 29 5 42 vs.macros/-vec2
-1924 2 5 7 8 16 vs.macros/-list3
+1474 2 -63 5 -63 36 vs.macros/-val-eq
+1477 2 -77 5 -77 34 vs.macros/-vec2
+1924 2 -63 5 -63 36 vs.macros/-val-eq
 1927 2 6 17 6 28 vs.macros/-sym
 1943 2 6 9 8 15 vs.macros/-list4
 1946 2 6 37 6 47 vs.macros/-sym
 1962 2 6 29 6 54 vs.macros/-list3
-1964 2 -3 15 -3 28 vs.macros/-sym
-1971 2 -4 51 -4 85 vs.macros/-list2
-1980 2 6 29 6 54 vs.macros/-list3
-2202 2 -4 13 -4 25 vs.macros/-sym
-2222 2 -5 13 -5 24
-2253 2 -4 5 0 17 vs.macros/-list3
-2406 2 -5 13 -5 24
-2407 2 6 29 6 54 vs.macros/-list3
 2418 2 6 9 8 15 vs.macros/-list4
-2421 2 7 19 7 30 vs.macros/-sym
-2437 2 7 11 7 129 vs.macros/-list3
-2440 2 7 39 7 57 vs.macros/-core-sym
+2421 2 -306 7 -306 27 vs.macros/-sym
+2437 2 -141 5 -141 31
+2440 2 -91 5 -91 28 vs.macros/-core-sym
 2457 2 7 31 7 78 vs.macros/-list4
 2459 2 7 66 7 77
 2472 2 7 31 7 78 vs.macros/-list4
-2937 2 7 11 7 129 vs.macros/-list3
+2937 2 -141 5 -141 31
 2940 2 7 87 7 101 vs.macros/-sym
 2956 2 7 79 7 128 vs.macros/-list2
 2958 2 7 110 7 122 vs.macros/-sym
 2974 2 7 102 7 127 vs.macros/-list2
+3003 2 -40 5 -40 57
 3421 2 7 79 7 128 vs.macros/-list2
-3883 2 7 11 7 129 vs.macros/-list3
+3883 2 -141 5 -141 31
+4237 2 -89 5 -89 30 vs.macros/-val-eq
+4314 2 -141 5 -141 31
 4369 2 6 9 8 15 vs.macros/-list4
-4864 2 5 7 8 16 vs.macros/-list3
+4864 2 -63 5 -63 36 vs.macros/-val-eq
 5350 2 4 5 8 17 vs.macros/-list3
+5658 2 -161 5 -161 28 vs.macros/-val-eq
+5695 2 4 5 8 17 vs.macros/-list3
+5704 2 -80 5 -80 26 vs.macros/-val-eq
+5781 2 4 5 8 17 vs.macros/-list3
 5836 0 0 0 0 0

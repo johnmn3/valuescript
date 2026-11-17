@@ -8,9 +8,9 @@ vs-pos 1 relative
 1407 2 2 11 2 81
 1413 2 2 3 9 16
 1415 2 3 14 3 32
-1466 2 3 9 3 33
+1466 2 -5 27 -5 53
 1627 2 3 5 9 15
-1634 2 5 16 5 32 vs.analyzer-scope/ns-qual-name
+1634 2 -3 5 -3 19 vs.analyzer-scope/ns-qual-name
 1805 2 5 7 9 14
 1807 2 6 15 6 34 vs.analyzer-scope/nsc-registered
 2348 2 5 7 9 14

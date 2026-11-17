@@ -16,3 +16,11 @@ vs-pos 1 relative
 992 2 7 14 7 83 vs.wasm.backend/call-fi
 1014 2 7 5 7 94
 1033 0 0 0 0 0
+== clo-7e834685c97de395
+vs-pos 1 relative
+321 2 7 40 7 82
+323 0 0 0 0 0
+== clo-d95ec7379023bc3b
+vs-pos 1 relative
+325 2 7 62 7 81
+336 0 0 0 0 0

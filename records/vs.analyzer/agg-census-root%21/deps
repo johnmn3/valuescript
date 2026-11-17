@@ -1,0 +1,14 @@
++
+<
+deref
+form-count
+form-nth
+nil?
+reset!
+vs.analyzer/agg-census
+vs.analyzer/agg-census-walk
+vs.analyzer/agg-root-count
+vs.analyzer/agg-vec-append
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.macros/defn-core

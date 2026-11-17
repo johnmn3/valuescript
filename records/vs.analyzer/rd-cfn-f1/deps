@@ -1,0 +1,17 @@
+=
+>
+form-count
+form-list?
+form-nth
+nil?
+reader-symbol-name
+reader-symbol?
+vs.analyzer/accumulator-2
+vs.analyzer/f1-site
+vs.analyzer/f6-direct-head?
+vs.analyzer/f6-row-defn-parts
+vs.analyzer/make-vector
+vs.analyzer/rd-row-of
+vs.analyzer/rd-trace!
+vs.macros/add-binding-locals
+vs.macros/defn-core

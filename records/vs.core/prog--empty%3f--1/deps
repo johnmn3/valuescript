@@ -1,4 +1,7 @@
+<
 =
+vs.core/flat-map-n
+vs.core/flat-map?
 vs.core/prog--seq
 vs.core/prog--str--2
 vs.core/prog-h-throwable

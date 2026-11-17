@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-env-put
+source src/vs/jit_wasm.vs
+span sha256:451163ec1880533664dc2c65445ba0175f083ec792059730692fe8c368412a05 482
+module fn fn.wasm sha256:2151527231a5ba88e97be856634f8a89955a114365706ec914971602f4bc7d3b 1135 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "less-or-equal"
+leaf fn 3 "vs.jit-wasm/w5-env-put"
+inline vs.jit-wasm/w5-rng-has-key
+inline vs.jit-wasm/w5-rng-hi-key
+inline vs.jit-wasm/w5-rng-lo-key
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

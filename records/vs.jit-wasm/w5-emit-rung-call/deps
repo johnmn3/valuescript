@@ -2,6 +2,7 @@
 =
 >=
 vs.jit-wasm/emit-gap
+vs.jit-wasm/ir-call-argc
 vs.jit-wasm/w5-emit-dbl-lit
 vs.jit-wasm/w5-emit-lng-lit
 vs.jit-wasm/w5-emit-rung-addr
@@ -14,6 +15,8 @@ vs.jit-wasm/w5-emit-rung-int
 vs.jit-wasm/w5-emit-rung-length
 vs.jit-wasm/w5-emit-rung-minmax
 vs.jit-wasm/w5-emit-rung-mmap
+vs.jit-wasm/w5-emit-rung-neg
+vs.jit-wasm/w5-emit-rung-scan16
 vs.jit-wasm/w5-emit-rung-step
 vs.jit-wasm/w5-emit-rung-unchecked
 vs.jit-wasm/w5-rung-op

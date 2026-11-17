@@ -1,4 +1,6 @@
 vs.core/-c2-get3
+vs.core/flat-map-pr
+vs.core/flat-map?
 vs.core/prog-h-fmt-hex32
 vs.core/prog-h-hier-class?
 vs.core/prog-h-reduced?

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/java-io-call?
 source src/vs/analyzer.vs
-span sha256:b33835b6174a04c872531048678609c384b2fffa5709037050c8ee3344502cc0 816
-module fn fn.wasm sha256:65cc52933bd4c79ac559b87d1a75c0286fccfad80a400a00f45bc591ccf39b56 3489 kind=1
+span sha256:5a5402356418d1088b24ae68dccb53512ddf90966dedbe6f5020a1e0bb64b8a0 983
+module fn fn.wasm sha256:f57749c3ff33c35d57d84f1a5a14a4726c362956657299e5d21f53e3efe33606 3742 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."
 leaf fn 2 "vs.analyzer/cljs-lowering?"
@@ -18,8 +18,11 @@ leaf fn 11 "vs.analyzer-scope/nsc-resolve"
 leaf fn 12 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 13 "js-nth"
 leaf fn 14 "java-io-f__"
-leaf fn 15 "vs.analyzer/string-form?"
+leaf fn 15 "vs.analyzer/rd-slurp-arm"
+leaf fn 16 "lookup-value"
+leaf fn 17 "deref"
+leaf fn 18 "vs.analyzer/string-form?"
 inline vs.analyzer/java-lowering?
 inline vs.analyzer/scope-local
 layout value
-minter 15b0b325c1af122abe743827cfc56e655df81efc565a947498dc38b6e3fd3604 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

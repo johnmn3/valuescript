@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/rd-trace!
+source src/vs/analyzer.vs
+span sha256:04b3aaa58b2d53a1a3abac58d35a9192e65cb799b4c8c3a8129c0bb38eb87c59 81
+module fn fn.wasm sha256:cc400d83bd2677728bca0038012ce5eba3fdfd03d420209fd9090725adf4b143 847 kind=1
+leaf fn 0 "vs.analyzer/rd-trace-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_ROW_TRACE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+leaf fn 8 "VS_ROW_TRACE "
+leaf fn 9 "str"
+leaf fn 10 "println"
+inline vs.analyzer/rd-trace?
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

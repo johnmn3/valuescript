@@ -2,18 +2,18 @@
 vs-pos 1 relative
 434 2 2 16 2 33 vs.macros/-sym
 450 2 2 3 25 37
-452 2 -292 50 -292 73 vs.macros/-vec0
+452 2 3 34 3 41 vs.macros/-vec0
 879 2 3 16 3 48 vs.macros/-leg-field-impls
 1327 2 2 3 25 37
-1329 2 -290 50 -290 76 vs.macros/-vec0
-1756 2 -300 5 -300 30 vs.macros/-leg-field-impls
+1329 2 4 34 4 41 vs.macros/-vec0
+1756 2 4 16 4 49 vs.macros/-leg-field-impls
 2204 2 2 3 25 37
 2206 2 5 16 5 50
 2215 2 2 3 25 37
 2217 2 6 16 6 50
 2226 2 2 3 25 37
 2228 2 7 16 11 40
-2233 2 -180 5 -180 29 vs.macros/-acc0
+2233 2 7 31 7 38 vs.macros/-acc0
 2240 2 7 16 11 40
 2264 2 8 22 8 30
 2297 2 8 18 11 39

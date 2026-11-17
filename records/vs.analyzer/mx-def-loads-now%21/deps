@@ -1,0 +1,9 @@
+nil?
+reset!
+vs.analyzer/meta-form-macro?
+vs.analyzer/mx-var-flag?
+vs.analyzer/mx-var-of
+vs.analyzer/reader-symbol-meta-form
+vs.analyzer/ses-saw-defmacro
+vs.macros/defn-core
+vs.macros/or-core

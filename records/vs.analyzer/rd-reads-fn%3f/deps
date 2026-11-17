@@ -1,0 +1,13 @@
++
+<
+=
+form-count
+form-list?
+form-nth
+form-vector?
+reader-symbol-name
+reader-symbol?
+vs.analyzer/rd-reads-arity?
+vs.analyzer/rd-reads?
+vs.macros/cond-core
+vs.macros/defn-core

@@ -12,8 +12,9 @@ vs-pos 1 relative
 690 2 8 15 8 38
 781 2 8 11 10 16
 783 2 9 46 9 64
-797 2 -1 38 -1 72 vs.jit-wasm/-u5-strget
-953 2 9 13 9 66 vs.jit-wasm/-u5-irget-field-for
+797 2 9 34 9 65 vs.jit-wasm/-u5-strget
+799 2 -2 5 -1 75
+953 2 -1 38 -1 72 vs.jit-wasm/-u5-irget-field-for
 1057 2 8 11 10 16
 1061 2 6 9 10 17
 1062 2 3 5 10 19

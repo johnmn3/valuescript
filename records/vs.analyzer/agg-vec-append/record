@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/agg-vec-append
+source src/vs/analyzer.vs
+span sha256:d05d348f0a56313f53bf8730bfff6e4c2db4fc88b5866fe69c71ed4dba0ef6e7 391
+module fn fn.wasm sha256:1ea6ac32d9bb18213f8375dd93667e33405c1a1b94360fe33bca50cb2fc4e0ab 869 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-vector"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

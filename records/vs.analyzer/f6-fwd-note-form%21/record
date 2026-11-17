@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-fwd-note-form!
 source src/vs/analyzer.vs
-span sha256:0dc4516525b599f066764c9162a1eb6a164ec7b08d15184cdc3d4550f65689f2 1759
-module fn fn.wasm sha256:df8c52078da5a30e03158c6643ed3d28ed2c05a3417621d5f37e081120e8cab9 3640 kind=1
+span sha256:bfa86d8688a88dd31a060069e868b52d4baa7e5a06acda1aa5e3b9fee73b9299 1905
+module fn fn.wasm sha256:aa409371c19c98038ab27fbaac7427825953aa4b7713c0b3bfa9195b6213b154 4571 kind=1
 leaf fn 0 "vs.analyzer/f6-fwd-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -28,11 +28,17 @@ leaf fn 21 "str"
 leaf fn 22 "def"
 leaf fn 23 "defn"
 leaf fn 24 "vs.analyzer/f6-fwd-bump!"
-leaf fn 25 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 26 "vs.analyzer/f1-meta-rebind?"
-leaf fn 27 "rebind"
-leaf fn 28 "vs.analyzer/f1-form-locals"
+leaf fn 25 "greater-or-equal"
+leaf fn 26 "vs.analyzer/f6-fwd-forms"
+leaf fn 27 "vs.analyzer/reader-accum-push"
+leaf fn 28 "vs.analyzer/accumulator-2"
+leaf fn 29 "vs.analyzer/make-list"
+leaf fn 30 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 31 "vs.analyzer/f1-meta-rebind?"
+leaf fn 32 "rebind"
+leaf fn 33 "vs.analyzer/f1-form-locals"
 inline vs.analyzer/f1-locals0
+inline vs.analyzer/f6-fwd-forms-put!
 inline vs.analyzer/f6-fwd-on?
 layout value
-minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

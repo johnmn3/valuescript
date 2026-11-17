@@ -49,9 +49,9 @@ vs/
 
 ## Dependencies
 
-ValueScript develops against two sibling repositories, consumed as git deps at public release pins:
+ValueScript vendors Eve from its `deps.edn` declaration, and develops against one sibling repository:
 
 | | |
 |---|---|
-| [SeniorCareMarket/eve](https://github.com/SeniorCareMarket/eve) | Eve — the slab, STM and host substrate VS builds on. Pin: `4a921298168080c2af9f57fcfcdee2db570dec4c` |
+| `eve/` (vendored) | Eve — the slab, STM and host substrate VS builds on. Declared in `deps.edn` as `eve/eve`, from `johnmn3/atom.broker` branch `release/eve-0.9.3.2` at the commit `deps.edn` pins, and materialized at `eve/` by the vendoring resolve (`npm run vendor:eve`, i.e. `python3 scripts/vendor.py` — cohost's vendoring), hash-verified blob-for-blob against the pin. The copy is build material, not committed source; to move the pin, change `deps.edn` and re-run the resolve. `VS_EVE_ROOT` reads another Eve tree instead |
 | [johnmn3/cohost.cljc](https://github.com/johnmn3/cohost.cljc) | cohost — the multi-runtime host layer (stock Clojure on clj* hosts). Pin: `3300201819b8ee1d5b2e77ea2e41d30880dcffcf` |

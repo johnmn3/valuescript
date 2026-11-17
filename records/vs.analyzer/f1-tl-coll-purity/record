@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/f1-tl-coll-purity
+source src/vs/analyzer.vs
+span sha256:01d5ed0fb2d34483885c5e4eb5ea7e9189719b074a03e8ed05ee06d603212b74 341
+module fn fn.wasm sha256:614a56734fe76acefd8ccc72e572ad18c72617577ace40e55ab05025a3400421 1052 kind=1
+leaf fn 0 "vs.analyzer/f1-thread-form?"
+leaf fn 1 "vs.analyzer/f1-thread-last-expand"
+leaf fn 2 "vs.analyzer/f1-step-kind"
+leaf fn 3 "vs.analyzer/f1-purity"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/f1-step-pure?"
+leaf fn 6 "pure"
+leaf fn 7 "unknown"
+leaf fn 8 "vs.analyzer/f1-tl-coll-purity"
+leaf fn 9 "vs.macros/purity-join"
+inline vs.analyzer/f1-join
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

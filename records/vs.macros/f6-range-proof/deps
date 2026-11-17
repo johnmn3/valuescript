@@ -6,13 +6,14 @@
 =
 >=
 js/undefined
-max
 not
-quot
 vs.form-runtime/formCount
 vs.form-runtime/isList
 vs.macros/-defined?
+vs.macros/-f6-max
+vs.macros/-f6-quot
 vs.macros/-fnth
+vs.macros/-val-eq
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/f6-abs

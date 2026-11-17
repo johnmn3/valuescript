@@ -1,0 +1,13 @@
+=
+form-count
+form-map?
+form-vector?
+js-string?
+reader-keyword?
+reader-symbol?
+vs.analyzer/__vs-isNumberForm
+vs.analyzer/form-set?
+vs.analyzer/null-form?
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

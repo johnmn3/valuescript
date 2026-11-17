@@ -1,0 +1,9 @@
+form-nth
+nil?
+vs.analyzer/f1-join
+vs.analyzer/f1-purity
+vs.analyzer/f1-step-kind
+vs.analyzer/f1-step-pure?
+vs.analyzer/f1-thread-form?
+vs.analyzer/f1-thread-last-expand
+vs.macros/defn-core

@@ -1,14 +1,16 @@
 == fn
 vs-pos 1 relative
-325 2 -22 3 -19 68
+325 2 4 10 4 35
 336 2 4 7 4 41
 428 2 4 3 6 49
 430 2 5 5 5 85
-435 2 -11 5 -11 22 vs.wasm.backend/d-emit-as
+435 2 -4 93 -4 111 vs.wasm.backend/d-emit-as
+529 2 -10 13 -10 39
+547 2 -4 93 -4 111 vs.wasm.backend/d-emit-as
 579 2 5 41 5 84
 586 2 5 5 5 85
 593 2 4 3 6 49
-594 2 6 19 6 47 vs.wasm.backend/d-emit-as
+594 2 -4 50 -4 80 vs.wasm.backend/d-emit-as
 738 2 6 5 6 48
 745 2 4 3 6 49
 746 0 0 0 0 0

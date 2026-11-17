@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/rd-eager-root
+source src/vs/analyzer.vs
+span sha256:d81464a19fded2f29795da92468fb611fb606324b389b7f04288e031645b82c4 341
+module fn fn.wasm sha256:38912d01b2430f0ae1b6fe0c6c622d5dc78523510312410357e61911d25bddcc 1510 kind=1
+leaf fn 0 "vs.analyzer/rd-em-has?"
+leaf fn 1 "vs.analyzer/rd-em-shadow?"
+leaf fn 2 "mapv"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "vs.analyzer/f1-qname"
+leaf fn 5 "clojure.core/mapv"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer/rd-trace-mode"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "VS_ROW_TRACE"
+leaf fn 11 "System/getenv"
+leaf fn 12 "1"
+leaf fn 13 "reset!"
+leaf fn 14 "VS_ROW_TRACE "
+leaf fn 15 "EAGERMAP: a whole-realizing consumer's lazy map reads as mapv"
+leaf fn 16 "str"
+leaf fn 17 "println"
+leaf fn 18 "vs.analyzer/rd-em-walk"
+inline vs.analyzer/f6-direct-sym
+inline vs.analyzer/rd-trace!
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

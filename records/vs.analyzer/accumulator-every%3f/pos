@@ -1,35 +1,13 @@
 == fn
 vs-pos 1 relative
-372 2 -64 41 -64 50
-376 2 -58 24 -58 54
-381 2 -52 9 -38 80 cond
-404 2 -53 9 -53 59 vs.analyzer/accumulator-3
-409 2 -52 9 -38 80 cond
-416 2 -54 11 -54 39 vs.analyzer/wit-at?
-421 2 -52 9 -38 80 cond
-435 2 2 11 2 32 vs.analyzer/accumulator-count
-459 2 -57 18 -57 102 vs.analyzer/wit-parse-result
-471 2 -55 44 -55 62
-484 2 -54 7 -38 81
-489 2 -55 44 -55 62
-510 2 2 11 2 32 vs.analyzer/accumulator-count
-518 2 -59 18 -59 52 vs.analyzer/wit-at?
-522 2 2 11 2 32 vs.analyzer/accumulator-count
-524 2 -61 13 -61 37 vs.analyzer/wit-file-name
-529 2 2 11 2 32 vs.analyzer/accumulator-count
-557 2 -55 5 -38 82
-562 2 2 11 2 32 vs.analyzer/accumulator-count
-591 2 -61 3 -38 83
-596 2 2 11 2 32 vs.analyzer/accumulator-count
+376 2 2 11 2 32 vs.analyzer/accumulator-count
 605 2 2 3 6 16
 607 2 3 5 6 15
-618 2 -2 11 -2 18
+618 2 4 11 4 18
 624 2 4 7 6 14
 626 2 5 13 5 31
 628 2 5 16 5 30
 709 2 5 13 5 31
-721 2 -59 14 -56 41
-723 2 5 13 5 31
 791 2 5 9 5 54
 793 2 5 39 5 46
 799 2 5 9 5 54

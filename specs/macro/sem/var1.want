@@ -1,0 +1,7 @@
+SEM true true 1
+SEM 1
+SEM (inc 5) (inc 5)
+SEM 2 nil
+SEM (wf 1 2)
+SEM :local
+EXIT 0

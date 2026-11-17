@@ -5,9 +5,8 @@ vs-pos 1 relative
 560 2 1 31 1 48 vs.core/prog-h-delay?
 647 2 1 27 1 97
 649 2 0 80 0 102
-738 2 1 53 1 78 vs.core/prog-h-future-failed?
 740 2 0 26 0 106
-829 2 1 53 1 78 vs.core/prog-h-future-failed?
+829 2 0 80 0 102
 1074 2 1 49 1 90
 1086 2 1 27 1 97
 1092 0 0 0 0 0

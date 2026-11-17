@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-v128-local
+source src/vs/jit_wasm.vs
+span sha256:c624ba795bf34144a985e160daa21a3db4939d0f32a58ac292459d03a5ac4bd8 469
+module fn fn.wasm sha256:6965376f366a6de8ec3cd3bb3aefde301f13bed2e080eab10150c5620de53bcb 633 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.jit-wasm/w5-guard-count"
+leaf fn 2 "vs.jit-wasm/w5-ah-k"
+leaf fn 3 "vs.jit-wasm/w5-sc-k"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

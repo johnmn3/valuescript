@@ -1,0 +1,18 @@
+vs-record 1
+name vs.jit-wasm/w5-rngs-put
+source src/vs/jit_wasm.vs
+span sha256:3d56ee033f4d4787a57ad1e3bce81e754b9c181a07b3f360ddc86041ce6db7b3 141
+module fn fn.wasm sha256:d76987348d63e53ed0be8d5f18b2446c58619619de5182cf87fc09904924ba59 2190 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "count"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "vs.jit-wasm/emit-gap"
+leaf fn 6 "nth"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vnth
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

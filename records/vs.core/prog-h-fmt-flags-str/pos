@@ -7,8 +7,8 @@ vs-pos 1 relative
 760 2 2 21 2 100
 767 2 3 34 3 55 vs.core/prog-h-fmt-has?
 963 2 3 30 3 63
-977 2 -1 31 -1 39 vs.core/prog-h-fmt-has?
-1173 2 -1 42 -1 50
+977 2 3 68 3 89 vs.core/prog-h-fmt-has?
+1173 2 3 64 3 97
 1187 2 3 21 3 98
 1194 2 2 12 3 99
 1201 2 4 34 4 55 vs.core/prog-h-fmt-has?

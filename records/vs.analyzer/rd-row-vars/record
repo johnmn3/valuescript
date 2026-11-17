@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/rd-row-vars
+source src/vs/analyzer.vs
+span sha256:94544f3b7db848b13707f9348f12dcc3e36b8995ef36bac95e481673378398d7 118
+module fn fn.wasm sha256:f9a582f1f2e2152ce4d29aca3d035d56b6e45ffa9220145a610e667ad223a79d 641 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "vs.analyzer/reader-accum-push"
+leaf fn 3 "vs.analyzer/make-vector"
+inline vs.analyzer/f6-direct-sym
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

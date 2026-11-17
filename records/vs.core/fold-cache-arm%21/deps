@@ -1,0 +1,5 @@
+vs.core/prog--swap!--2
+vs.core/prog-h-fold-cache
+vs.core/rt-kvmap-own
+vs.core/rt-nil
+vs.macros/defn-core

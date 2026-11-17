@@ -1,0 +1,23 @@
+vs-record 1
+name vs.core/fr-tail-of-text
+source src/vs/core.vs
+span sha256:e0f31461a20bb2a3f8f58e72ba4eedf5a34d817bc3b5e89ba8af59cefabfacc7 180
+module fn fn.wasm sha256:3600ac6b7db79585f361fcb139b764ac16ec499f76516d92d4788a484466d409 2239 kind=1
+leaf fn 0 "vs.core/rt-num"
+leaf fn 1 "vs.core/rt-nan?"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/prog-h-tuple?"
+leaf fn 4 " vs-line-range?"
+leaf fn 5 "vs.core/rt-var-find"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/rt-call1"
+leaf fn 8 "vs.core/rt-truthy?"
+leaf fn 9 "vs.core/rt-struct-get"
+leaf fn 10 "vs.core/rt-ssub"
+leaf fn 11 "vs.core/rt-strlen"
+leaf fn 12 "vs.core/rt-str-byte-at"
+inline vs.core/bw-view
+inline vs.core/line-range-lim
+inline vs.core/prog--min--2
+layout value collection
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

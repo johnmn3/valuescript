@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/w5-rngs-same?
+source src/vs/jit_wasm.vs
+span sha256:8cdf08bc9cdc8049996ccc36b3f46c81ae1e9cf4424bd8112e2fa687d04c532d 273
+module fn fn.wasm sha256:852343389641a52d19bf7ba40c52fab91e31bc9862752929ee4788fd100dffd2 3376 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "vs.jit-wasm/emit-gap"
+leaf fn 5 "nth"
+inline vs.jit-wasm/-vnth
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

@@ -1,0 +1,43 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-call-env
+source src/vs/jit_wasm.vs
+span sha256:194505d6e82419ad897000292e9a25470d038dfa67d32448e272f041bf61c3bf 2334
+module fn fn.wasm sha256:58ddad5a1c25200f24ad0b0fe5a7f7278d225e24a46cc72265dbe7dc3e17976d 10074 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "vs.jit-wasm/w5-rung-opname"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.jit-wasm/-u5-core-name"
+leaf fn 7 "vs.core/rt-wparse"
+leaf fn 8 "vs.jit-wasm/w5-rng-wparse"
+leaf fn 9 "vs.jit-wasm/w5-dbl-lit?"
+leaf fn 10 "value"
+leaf fn 11 "less-or-equal"
+leaf fn 12 "greater-or-equal"
+leaf fn 13 "vs.jit-wasm/w5-rng-env"
+leaf fn 14 "vs.jit-wasm/w5-rng-add"
+leaf fn 15 "vs.jit-wasm/w5-rng-sub"
+leaf fn 16 "vs.jit-wasm/w5-rng-mul"
+leaf fn 17 "vs.jit-wasm/w5-rng-band"
+leaf fn 18 "kind"
+leaf fn 19 "vs.jit-wasm/w5-rng-ushr"
+leaf fn 20 "less-than"
+leaf fn 21 "greater-than"
+leaf fn 22 "nth"
+leaf fn 23 "identity"
+leaf fn 24 "vs.jit-wasm/w5-rng-shl"
+leaf fn 25 "vs.jit-wasm/w5-rng-rem"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/w5-rng-lit
+inline vs.jit-wasm/w5-rng-max
+inline vs.jit-wasm/w5-rng-min
+inline vs.jit-wasm/w5-rng-mk
+inline vs.jit-wasm/w5-rng-shr
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

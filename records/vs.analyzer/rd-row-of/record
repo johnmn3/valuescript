@@ -1,0 +1,45 @@
+vs-record 1
+name vs.analyzer/rd-row-of
+source src/vs/analyzer.vs
+span sha256:a022cb1fc80ec8fd9b9c1f7394b7bb9200cb4c2fc1d5f8449e78ccb7c2914c83 2271
+module fn fn.wasm sha256:96f1c5a841aa2b00d897a559c45e5132163e4dbdede2eeeaa97a96e2cc2e7473 10669 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "ROW-OFF site: F1's per-row site has "
+leaf fn 4 " steps; the ROW kernel runs one map step"
+leaf fn 5 "str"
+leaf fn 6 "vs.analyzer/rd-trace-mode"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "VS_ROW_TRACE"
+leaf fn 10 "System/getenv"
+leaf fn 11 "1"
+leaf fn 12 "reset!"
+leaf fn 13 "VS_ROW_TRACE "
+leaf fn 14 "println"
+leaf fn 15 "map"
+leaf fn 16 "ROW-OFF site: F1's per-row step is "
+leaf fn 17 "; the ROW kernel runs map"
+leaf fn 18 "ROW-OFF site: F1's per-row source is not the lines"
+leaf fn 19 "greater-than"
+leaf fn 20 "transient"
+leaf fn 21 "vs.analyzer/f1-core-head?"
+leaf fn 22 "ROW-OFF site: a per-row fold whose init is not (transient {})"
+leaf fn 23 "ROW-OFF site: the per-row map fn is not a name"
+leaf fn 24 "reduce"
+leaf fn 25 "ROW-OFF site: a per-row transient fold not closed by persistent!"
+leaf fn 26 "ROW-OFF site: the per-row reducing fn is not a name"
+leaf fn 27 "vs.analyzer/accumulator-3"
+leaf fn 28 "vs.analyzer/make-vector"
+leaf fn 29 "completing"
+leaf fn 30 "persistent!"
+leaf fn 31 "ROW-OFF site: transduce's RF is not (completing STEP \xe2\x80\xa6): STEP would be called at arity 1"
+leaf fn 32 "ROW-OFF site: completing's fn is not a name"
+leaf fn 33 "ROW-OFF site: the per-row transduce does not end in persistent!"
+inline vs.analyzer/f6-direct-head?
+inline vs.analyzer/f6-direct-is-sym?
+inline vs.analyzer/rd-tinit?
+inline vs.analyzer/rd-trace!
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

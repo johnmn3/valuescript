@@ -1,70 +1,19 @@
 == fn
 vs-pos 1 relative
-345 2 -26 46 -26 81
 349 2 2 12 2 25 vs.jit-wasm/nbinds
-365 2 -11 20 -11 42
-393 2 -2 20 -2 61
-405 2 -11 20 -11 42
-485 2 -4 35 -4 49 vs.jit-wasm/ir-body
-490 2 -11 20 -11 42
-507 2 -10 20 -10 44
-518 2 -11 20 -11 42
-520 2 -9 21 -7 52 vs.jit-wasm/w5-nummark-env
-527 2 -11 20 -11 42
-534 2 -23 45 -23 61
-546 2 -11 20 -11 42
 586 2 2 3 3 95
 588 2 3 5 3 94
 593 2 3 18 3 27 vs.jit-wasm/-vempty
-698 2 -31 51 -31 70 vs.jit-wasm/w5-sc-base
-708 2 3 18 3 27 vs.jit-wasm/-vempty
-732 2 -23 11 -23 62
-744 2 3 18 3 27 vs.jit-wasm/-vempty
-789 2 -3 11 -3 40
-793 2 3 18 3 27 vs.jit-wasm/-vempty
-893 2 -28 47 -28 65 vs.jit-wasm/bind-init
-897 2 -26 20 -26 82 and
-899 2 -28 20 -28 41 vs.jit-wasm/ir-bind-slot
-906 2 -26 20 -26 82 and
-908 2 3 18 3 27 vs.jit-wasm/-vempty
-913 2 -11 11 -5 52
-925 2 3 18 3 27 vs.jit-wasm/-vempty
-927 2 -27 20 -27 47 vs.jit-wasm/w5-binding-mt
-932 2 3 18 3 27 vs.jit-wasm/-vempty
-933 2 -31 48 -31 74
-938 2 3 18 3 27 vs.jit-wasm/-vempty
+996 2 -9 37 -8 80
+1077 2 3 18 3 27 vs.jit-wasm/-vempty
 1080 2 3 5 3 94
 1101 2 3 33 3 41
 1107 2 3 29 3 93
-1109 2 3 49 3 56
-1121 2 -4 9 -1 13
-1135 2 3 67 3 88 vs.jit-wasm/ir-bind-slot
-1151 2 -4 9 -1 13
-1165 2 3 67 3 88 vs.jit-wasm/ir-bind-slot
-1168 2 -28 9 -5 53
-1174 2 -31 24 -31 75 vs.jit-wasm/w5-emit-sc-open
-1175 2 3 67 3 88 vs.jit-wasm/ir-bind-slot
+1109 2 -26 51 -26 80
+1121 2 3 67 3 88 vs.jit-wasm/ir-bind-slot
 1195 2 3 57 3 89 vs.jit-wasm/-vconj
-1197 2 -29 11 -29 19
-1207 2 -31 76 -31 96 vs.jit-wasm/w5-sc-open-env
-1251 2 -29 11 -29 19
-1256 2 -32 12 -32 29 vs.jit-wasm/w5-sc-depth
-1262 2 -33 12 -33 37
-1266 2 -29 7 -1 14
-1273 2 -33 12 -33 37
-1280 2 -30 27 -30 36 vs.jit-wasm/-vempty
-1285 2 -34 12 -34 25 vs.jit-wasm/nbinds
-1305 2 -38 18 -38 108
-1310 2 -39 41 -39 55 vs.jit-wasm/ir-body
-1317 2 -34 12 -34 25 vs.jit-wasm/nbinds
-1332 2 -33 12 -33 37
-1333 2 -32 12 -32 29 vs.jit-wasm/w5-sc-depth
-1334 2 3 57 3 89 vs.jit-wasm/-vconj
-1336 2 -31 13 -31 102
-1340 2 3 57 3 89 vs.jit-wasm/-vconj
-1380 2 -30 5 -1 15
-1405 2 3 57 3 89 vs.jit-wasm/-vconj
+1692 2 -5 20 -5 50
+1764 2 3 57 3 89 vs.jit-wasm/-vconj
 2136 2 3 29 3 93
 2170 2 3 5 3 94
-2171 2 -26 46 -26 81
-2175 0 0 0 0 0
+2171 0 0 0 0 0

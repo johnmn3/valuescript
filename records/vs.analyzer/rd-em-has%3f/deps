@@ -1,0 +1,12 @@
++
+<
+=
+form-count
+form-list?
+form-nth
+form-vector?
+vs.analyzer/rd-em-consumer
+vs.analyzer/rd-em-map?
+vs.analyzer/rd-em-opaque?
+vs.macros/cond-core
+vs.macros/defn-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--replace--2
 source src/vs/core.vs
 span sha256:4bce6394d48d7bb3f52c0d5ed6d442ea1763742d88e7c7edf769f73b793cc857 343
-module fn fn.wasm sha256:3122c9100ead5a8a9ae05fc22ed8b1efebdb1ee208f008bc5762b8c11f2bad3a 3521 kind=1
+module fn fn.wasm sha256:bee07630ddde9001745009b3d6b17796908e2f942202ce49eb5f779c77292e2e 3604 kind=1
 module clo-a565ef0055484966 clo-a565ef0055484966.wasm sha256:35a6fb7eb0e1f8929e01ca1febe2114408146d3e6e2777955d4e104078a74933 904 kind=1 cid=clo-a565ef0055484966 capc=1 argc=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
@@ -36,13 +36,14 @@ leaf fn 28 "class "
 leaf fn 29 "vs.core/prog-h-class-name"
 leaf fn 30 "vs.core/rt-scat"
 leaf fn 31 " cannot be cast to class clojure.lang.Associative"
-leaf fn 32 "clo-a565ef0055484966"
-leaf fn 33 "vs.core/rt-sorted?"
-leaf fn 34 "\x02:vs-type"
-leaf fn 35 "vs.core/-c2-get3"
-leaf fn 36 "vs.thread/AsyncIterable"
-leaf fn 37 "vs.core/prog-h-map-async-wasm"
-leaf fn 38 "vs.core/prog-h-lzhof"
+leaf fn 32 "vs.core/flat-promote"
+leaf fn 33 "clo-a565ef0055484966"
+leaf fn 34 "vs.core/rt-sorted?"
+leaf fn 35 "\x02:vs-type"
+leaf fn 36 "vs.core/-c2-get3"
+leaf fn 37 "vs.thread/AsyncIterable"
+leaf fn 38 "vs.core/prog-h-map-async-wasm"
+leaf fn 39 "vs.core/prog-h-lzhof"
 leaf clo-a565ef0055484966 0 "vs.core/prog--find--2"
 leaf clo-a565ef0055484966 1 "vs.core/rt-nil?"
 leaf clo-a565ef0055484966 2 "java.lang.NullPointerException"
@@ -60,4 +61,4 @@ inline vs.core/prog-h-coll-count
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-replace1
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

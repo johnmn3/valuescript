@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/flat-map-row-g
+source src/vs/core.vs
+span sha256:57e27c546617f9212fec7dece604534749b997665c0296309f8ced8355a6b893 358
+module fn fn.wasm sha256:5e22a19ea268c2db82081c91b4bee6faaaa884fe7d6b181b99a0838daa1affd9 1742 kind=1
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "values-equal"
+leaf fn 2 "mmap/i32"
+leaf fn 3 "mmap/u16"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "mmap/i64"
+leaf fn 6 "vs.core/rt-vconj"
+leaf fn 7 "vs.core/rt-vcount"
+leaf fn 8 "vs.core/rt-map0"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "vs.core/rt-passoc"
+leaf fn 11 "vs.core/rt-typed-t"
+inline vs.core/flat-map-rec
+inline vs.core/flat-off-at
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

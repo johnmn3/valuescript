@@ -1,0 +1,9 @@
+SEM [true ":lit" true "\\c" true :a/b]
+SEM [true ":lit" true "\\c" true :a/b]
+SEM [true ":lit" true "\\c" true :a/b]
+SEM {:k [:v \x "s"]} true
+SEM {:k [:v \x "s"]}
+SEM 11 10
+SEM 9 [1 2 3 4 5 6 7 8 9]
+SEM :none true
+EXIT 0

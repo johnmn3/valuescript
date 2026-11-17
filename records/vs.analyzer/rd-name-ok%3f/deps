@@ -1,0 +1,7 @@
+nil?
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/nsc-excluded?
+vs.analyzer-scope/nsc-resolve-refer
+vs.analyzer/f6-direct-sym
+vs.analyzer/mx-macro-for-head
+vs.macros/defn-core

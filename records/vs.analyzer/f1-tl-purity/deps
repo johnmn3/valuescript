@@ -1,0 +1,12 @@
+=
+form-count
+form-list?
+form-nth
+vs.analyzer/f1-core-head?
+vs.analyzer/f1-join
+vs.analyzer/f1-purity
+vs.analyzer/f1-tl-coll-purity
+vs.analyzer/f1-tl-init?
+vs.analyzer/f1-tl-rf
+vs.macros/cond-core
+vs.macros/defn-core

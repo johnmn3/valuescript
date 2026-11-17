@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/f6-apar-v3
+source src/vs/analyzer.vs
+span sha256:635b45d463852f08239cc65edf983e86bdc59d5afbfc3d78be0a9604248e2bcc 126
+module fn fn.wasm sha256:2d33b7aac72e9753c153280228c53a96da532c88b28f9f4a21a2c3bb0b7d63db 443 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "vs.analyzer/reader-accum-push"
+leaf fn 2 "vs.analyzer/make-vector"
+layout none
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb
