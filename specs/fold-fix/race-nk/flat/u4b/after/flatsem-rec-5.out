@@ -1,0 +1,9 @@
+A1 5 aférÄfquoñsbegzgs=-980/-9026/946/98 éÜñmlñèlgÜtjf-cz=-974/-8759/993/105
+A2 5 ("aférÄfquoñsbegzgs" "ebanndèyzÄemrv" "tvaÄ") 1144277211
+A3 500 A4 [-980 -999 -977 -974 -980] A5 5
+A6 [#flatsem_rec.Stats{:mn -980, :sm -9026, :mx 946, :ct 98} nil :d :d]
+A7 5 ["aférÄfquoñsbegzgs" -980 -9026 946 98] 451722534 A8 993
+B true true 1144277211 5 (["aférÄfquoñsbegzgs" #flatsem_rec.Stats{:mn -980, :sm -9026, :mx 946, :ct 98}] ["ebanndèyzÄemrv" #flatsem_rec.Stats{:mn -999, :sm -4383, :mx 984, :ct 105}])
+C true true
+D #flatsem_rec.Stats{:mn -980, :sm -9026, :mx 946, :ct 98} flatsem-rec.Stats true true true -2044532088 ([:mn -980] [:sm -9026] [:mx 946] [:ct 98]) (:mn :sm :mx :ct) #flatsem_rec.Stats{:mn 0, :sm -9026, :mx 946, :ct 98} {:mn -980, :sm -9026, :mx 946, :ct 98} -9026 98
+E 1791602778 374 (#flatsem_rec.Stats{:mn -980, :sm -9026, :mx 946, :ct 98} #flatsem_rec.Stats{:mn -999, :sm -4383, :mx 984, :ct 105})

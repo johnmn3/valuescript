@@ -6800,7 +6800,10 @@
                                   (let [b (loop [b (unchecked-inc a)]
                                             (if (< b hi)
                                               (let [ha (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left a 2)))))) hb (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left b 2))))))
-                                                    ca (if (>= bi 15) (long (mmap/u8 (unchecked-add ha 15))) (bit-or (long (mmap/u8 (unchecked-add ha bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add ha bi) 1))) 8)))
+                                    ")
+;; the second half of __row-flat's text: one string constant of ~16 KB made the builder's own `core` verb fault
+;; (race-nk LOG 2026-11-17, R9: out of bounds at 0x64656b63); rd-helper-text joins the two, the text unchanged
+(def rd-tpl-vsf2 "                ca (if (>= bi 15) (long (mmap/u8 (unchecked-add ha 15))) (bit-or (long (mmap/u8 (unchecked-add ha bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add ha bi) 1))) 8)))
                                                     cb (if (>= bi 15) (long (mmap/u8 (unchecked-add hb 15))) (bit-or (long (mmap/u8 (unchecked-add hb bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add hb bi) 1))) 8)))]
                                                 (if (= (bit-and (bit-shift-right ca bo) 31) (bit-and (bit-shift-right cb bo) 31)) (recur (unchecked-inc b)) b))
                                               b))]
@@ -6883,7 +6886,7 @@
 (def rd-tpl-vsf-off "(defn __row-flat [w0] nil) ")
 (def rd-fc-on (atom false))
 (defn rd-cat4 [a b c d] (str a b c d))
-(defn rd-helper-text [] (str (if (deref rd-fc-on) rd-tpl-vsf rd-tpl-vsf-off) (rd-cat4 (rd-cat4 (rd-cat4 rd-tpl-0 rd-tpl-1 rd-tpl-2 rd-tpl-3) (rd-cat4 rd-tpl-4 rd-tpl-5 rd-tpl-6 rd-tpl-7) (rd-cat4 rd-tpl-8 rd-tpl-9 rd-tpl-10 rd-tpl-11) (rd-cat4 rd-tpl-12 rd-tpl-13 rd-tpl-14 rd-tpl-15)) (rd-cat4 (rd-cat4 rd-tpl-16 rd-tpl-17 rd-tpl-18 rd-tpl-19) (rd-cat4 rd-tpl-20 rd-tpl-21 rd-tpl-22 "") "" "") "" "")))
+(defn rd-helper-text [] (str (if (deref rd-fc-on) (str rd-tpl-vsf rd-tpl-vsf2) rd-tpl-vsf-off) (rd-cat4 (rd-cat4 (rd-cat4 rd-tpl-0 rd-tpl-1 rd-tpl-2 rd-tpl-3) (rd-cat4 rd-tpl-4 rd-tpl-5 rd-tpl-6 rd-tpl-7) (rd-cat4 rd-tpl-8 rd-tpl-9 rd-tpl-10 rd-tpl-11) (rd-cat4 rd-tpl-12 rd-tpl-13 rd-tpl-14 rd-tpl-15)) (rd-cat4 (rd-cat4 rd-tpl-16 rd-tpl-17 rd-tpl-18 rd-tpl-19) (rd-cat4 rd-tpl-20 rd-tpl-21 rd-tpl-22 "") "" "") "" "")))
 
 (def rd-vars (atom nil))
 (def rd-forms (atom []))
@@ -14733,8 +14736,23 @@
 ;; program, so it loads exactly what an expansion can reach through a Var: a `defmacro` (its fn), and a VALUE def —
 ;; `(def name init)` whose init is no fn form — whose record runs, Clojure's load rule (its init runs at compile time). A
 ;; fn def a macro body calls is reached by the loader's lazy install from the macro's own records, so it needs no load
-;; of its own; anything else (a deftest, ns, a top-level call) is never run by a compile.
-(defn ses-load-now? [form]
+;; of its own; anything else (a deftest, ns, a top-level call) is never run by a compile — except a top-level form whose
+;; analysis REGISTERED a user macro (mx-register!, the macro table's count past the one this rule last saw): a call of a
+;; user macro that expands to `defmacro`s, such as eve.host's `(defcore)` writing its 52 macros. Clojure loads it, so its
+;; macros expand in the forms after it. MEASURED before (race-nk flat U3, R8 dev image 5f6c8ea42d65870b): the reader
+;; form's head is the user macro, so it was not loaded, and the next form using one of its macros took the not-loaded
+;; path — `(ns pb (:refer-clojure :exclude [inc])) (defmacro defm [] '(do (defmacro inc …))) (defm) (defn g [y] (inc y))`
+;; trapped THE SESSION (`unreachable`, no row), as eve's prelude did at eve.host/lock-slot (form 749, its
+;; unsigned-bit-shift-right). The count is read once per form THE MACROS POSTURE asks about (boot.vs calls this rule after
+;; each form that compiled whole), so the macros a form registered are this form's.
+(def ses-mx-seen (atom 0))
+(defn ses-mx-registered? []
+  (let [cur (deref mx-table)
+        n (if (nil? cur) 0 (form-count cur))
+        seen (deref ses-mx-seen)]
+    (reset! ses-mx-seen n)
+    (> n seen)))
+(defn ses-load-now-form? [form]
   (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
     (let [h (form-nth form 0)
           hn (reader-symbol-name h)
@@ -14751,6 +14769,10 @@
                         (or (= (reader-symbol-name (form-nth init 0)) "fn") (= (reader-symbol-name (form-nth init 0)) "fn*"))))))
         :else false))
     false))
+(defn ses-load-now? [form]
+  (if (ses-mx-registered?)
+    true
+    (ses-load-now-form? form)))
 
 ;; ── THE MACRO THROUGH ITS VAR (U2.5, G3 ONE COMPILER) ──
 ;; Clojure's compiler expands a macro by calling the fn its var holds, `(apply (var m) form env args)`. The defmacro's def

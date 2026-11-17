@@ -47,7 +47,9 @@
 (defn X-select-keys [m ks] (select-keys m ks))
 (def __row-pool (atom []))
 (def fr (vs.core/file-range-of file))
-(def M (let [__row-flat (fn [w0] (let [w (long w0) n (long (mmap/i64 (unchecked-add w 16)))]
+(def M (let [__row-tk nil
+  __row-mk (fn [a b c d] [a b c d])
+  __row-flat (fn [w0] (let [w (long w0) n (long (mmap/i64 (unchecked-add w 16)))]
  (if (<= n 8) nil
   (let [tb (unchecked-add w 128) ents (unchecked-add w (long (mmap/i64 (unchecked-add w 40)))) names (unchecked-add w (long (mmap/i64 (unchecked-add w 48))))
         xa (bit-and (unchecked-add (unchecked-add w (long (mmap/i64 (unchecked-add w 56)))) 15) -16) xb (unchecked-add xa (bit-shift-left n 2))
@@ -170,13 +172,15 @@
         wide (> (unchecked-add (unchecked-add vecn (unchecked-add 1 nv)) (unchecked-add (bit-shift-left n 1) (unchecked-add nv 5))) 65528)
         ow (if wide 4 2)
         root (unchecked-add (unchecked-add vecn (unchecked-add 1 nv)) (unchecked-multiply ow n))
-        len (bit-and (unchecked-add (unchecked-add root (unchecked-add (unchecked-add 1 nv) (bit-shift-left ow 1))) 7) -8)
+        tt (unchecked-add root (unchecked-add (unchecked-add 1 nv) (bit-shift-left ow 1)))
+        tkl (if (nil? __row-tk) 0 (long (vs.core/rt-strlen __row-tk)))
+        len (bit-and (unchecked-add (unchecked-add tt (if (nil? __row-tk) 0 (unchecked-add (if (< tkl 128) 11 12) tkl))) 7) -8)
         chunk (vs.core/rt-strleaf len)
         b (long (vs.core/rt-blob-off chunk))]
    (if (= _o n) (do
-    (mmap/i32! b 827545157) (mmap/u8! (unchecked-add b 4) 1) (mmap/u8! (unchecked-add b 5) 0) (mmap/u16! (unchecked-add b 6) (if wide 1 0))
+    (mmap/i32! b 827545157) (mmap/u8! (unchecked-add b 4) 1) (mmap/u8! (unchecked-add b 5) 0) (mmap/u16! (unchecked-add b 6) (bit-or (if wide 1 0) (if (nil? __row-tk) 0 4)))
     (mmap/i32! (unchecked-add b 8) len) (mmap/i32! (unchecked-add b 12) root) (mmap/i32! (unchecked-add b 16) 0)
-    (mmap/i32! (unchecked-add b 20) 0) (mmap/i32! (unchecked-add b 24) 0) (mmap/i32! (unchecked-add b 28) 0)
+    (mmap/i32! (unchecked-add b 20) 0) (mmap/i32! (unchecked-add b 24) 0) (mmap/i32! (unchecked-add b 28) (if (nil? __row-tk) 0 tt))
     (mmap/u8! (unchecked-add b 32) 35)
     (loop [p (unchecked-add b 33) v n] (if (< v 128) (do (mmap/u8! p v) (mmap/u8! (unchecked-inc p) 19) (loop [q (unchecked-add p 2)] (if (< q (unchecked-add b kdata)) (do (mmap/u8! q 0) (recur (unchecked-inc q))) nil))) (do (mmap/u8! p (bit-or (bit-and v 127) 128)) (recur (unchecked-inc p) (unsigned-bit-shift-right v 7)))))
     (loop [j 0 at 0]
@@ -204,6 +208,13 @@
     (let [p (loop [p (unchecked-add (unchecked-add b root) 1) v n] (if (< v 128) (do (mmap/u8! p v) (unchecked-inc p)) (do (mmap/u8! p (bit-or (bit-and v 127) 128)) (recur (unchecked-inc p) (unsigned-bit-shift-right v 7)))))]
       (if wide (do (mmap/i32! p 32) (mmap/i32! (unchecked-add p 4) vecn)) (do (mmap/u16! p 32) (mmap/u16! (unchecked-add p 2) vecn)))
       (loop [q (unchecked-add p (bit-shift-left ow 1))] (if (< q (unchecked-add b len)) (do (mmap/u8! q 0) (recur (unchecked-inc q))) nil)))
+    (if (nil? __row-tk) nil
+      (let [t (unchecked-add b tt) kp (unchecked-add t (if (< tkl 128) 2 3))]
+        (mmap/u8! t 1)
+        (if (< tkl 128) (mmap/u8! (unchecked-inc t) tkl) (do (mmap/u8! (unchecked-inc t) (bit-or (bit-and tkl 127) 128)) (mmap/u8! (unchecked-add t 2) (unsigned-bit-shift-right tkl 7))))
+        (mmap/bytes! kp __row-tk)
+        (mmap/i64! (unchecked-add kp tkl) 0)
+        (mmap/u8! (unchecked-add (unchecked-add kp tkl) 8) 0)))
     (vs.core/flat-map chunk order)) nil)))))
   __row-zero (fn [a0 n0] (let [a (long a0) n (long n0)] (loop [i 0] (if (< i n) (do (mmap/i32! (unchecked-add a (bit-shift-left i 5)) 0) (recur (unchecked-inc i))) nil))))
   __row-window (fn [kb bs] (let [s (bit-shift-left 1 kb) ents (+ 128 (* 32 s)) names (+ ents (* 2 s)) data (+ names (+ (* 32 s) 64)) w (mmap/reserve! (+ data (+ bs 65536)))] (mmap/i64! w (dec s)) (mmap/i64! (+ w 8) 0) (mmap/i64! (+ w 16) 0) (mmap/i64! (+ w 24) (dec (quot s 2))) (mmap/i64! (+ w 32) (- (* 32 s) 8)) (mmap/i64! (+ w 40) ents) (mmap/i64! (+ w 48) names) (mmap/i64! (+ w 56) data) (mmap/i64! (+ w 64) bs) (__row-zero (+ w 140) s) w))
@@ -217,7 +228,7 @@
   __row-dbmap (fn [addr len off path] (loop [] (let [c (mmap/cas-i32! 2147418112 0 3)] (if (= c 0) nil (do (mmap/wait-i32 2147418112 c 0.2) (recur))))) (mmap/store-i32! 2147418116 10) (mmap/store-i32! 2147418120 addr) (mmap/i64! 2147418128 len) (mmap/i64! 2147418136 off) (mmap/store-i32! 2147418160 (mmap/bytes! 2147418176 path)) (mmap/store-i32! 2147418112 1) (loop [] (if (= 2 (mmap/load-i32 2147418112)) nil (do (mmap/wait-i32 2147418112 1 0.2) (recur)))) (let [r (mmap/load-i32 2147418144)] (mmap/store-i32! 2147418112 0) r))
   __row-unit (fn [fr e i k w] (let [fd (vs.core/fr-open-stamped fr)] (try (let [d (+ w (mmap/i64 (+ w 56))) bs (mmap/i64 (+ w 64)) p (vs.core/rt-struct-get fr 0) mp (if __row-db (= (first p) \/) false) ma (bit-and (+ d 65535) -65536) cap (if mp (- bs 16384) bs) step (quot (+ e (dec k)) k) s (* i step) t (min e (* (inc i) step)) rs (if (= i 0) 0 (if (< s e) (__row-align fd s e w) e)) re (if (< t e) (__row-align fd t e w) e) r (if (if (< rs 0) true (< re 0)) -1 (loop [pos rs] (if (< pos re) (let [want (min cap (- re pos)) mo (bit-and pos 4095) ok (if mp (= 0 (__row-dbmap ma (bit-and (+ (+ mo want) 4095) -4096) (- pos mo) p)) false) b (if ok (+ ma mo) d) got (if ok want (wasi/pread! fd pos d want))] (if (= got want) (let [lim (if (< (+ pos got) re) (inc (__row-last-nl b got)) (if (= (mmap/u8 (+ b (dec got))) 10) got (do (mmap/u8! (+ b got) 10) (inc got))))] (if (< 0 lim) (let [n (__row-scan (- b 8) 8 (+ lim 8) w)] (if (< n 0) n (recur (+ pos (min lim got))))) -1)) -1)) 0)))] (vs.core/fr-restamp! fr fd) r) (finally (wasi/close fd)))))
   __row-merge (fn [dst src] (let [dtb (+ dst 128) stb (+ src 128) mask (mmap/i64 dst) ecap (mmap/i64 (+ dst 24)) ncap (mmap/i64 (+ dst 32)) dents (+ dst (mmap/i64 (+ dst 40))) dnames (+ dst (mmap/i64 (+ dst 48))) sents (+ src (mmap/i64 (+ src 40))) snames (+ src (mmap/i64 (+ src 48))) n (mmap/i64 (+ src 16)) cmax (bit-shift-left 1 31)] (loop [j 0] (if (< j n) (let [ss (+ stb (* 32 (mmap/i32 (+ sents (* 4 j))))) h (mmap/i32 ss) len (mmap/i32 (+ ss 16)) sn (+ snames (mmap/i32 (+ ss 20))) di (loop [i (bit-and h mask)] (if (= (mmap/i32 (+ (+ dtb (* 32 i)) 12)) 0) i (if (if (= (mmap/i32 (+ dtb (* 32 i))) h) (= (mmap/i32 (+ (+ dtb (* 32 i)) 16)) len) false) (if (= 1 (loop [c 0] (if (< c len) (if (= (mmap/u8 (+ (+ dnames (mmap/i32 (+ (+ dtb (* 32 i)) 20))) c)) (mmap/u8 (+ sn c))) (recur (inc c)) 0) 1))) i (recur (bit-and (inc i) mask))) (recur (bit-and (inc i) mask))))) ds (+ dtb (* 32 di))] (if (= (mmap/i32 (+ ds 12)) 0) (let [ne (mmap/i64 (+ dst 16)) ntop (mmap/i64 (+ dst 8))] (if (if (< ne ecap) (< (+ ntop len) ncap) false) (do (mmap/i32! ds h) (mmap/i32! (+ ds 4) (mmap/i32 (+ ss 4))) (mmap/i32! (+ ds 8) (mmap/i32 (+ ss 8))) (mmap/i32! (+ ds 12) (mmap/i32 (+ ss 12))) (mmap/i32! (+ ds 16) len) (mmap/i32! (+ ds 20) ntop) (mmap/i64! (+ ds 24) (mmap/i64 (+ ss 24))) (loop [c 0] (if (< c len) (do (mmap/u8! (+ (+ dnames ntop) c) (mmap/u8 (+ sn c))) (recur (inc c))) nil)) (mmap/i32! (+ dents (* 4 ne)) di) (mmap/i64! (+ dst 16) (inc ne)) (mmap/i64! (+ dst 8) (+ ntop len)) (recur (inc j))) -2)) (let [c (+ (mmap/i32 (+ ds 12)) (mmap/i32 (+ ss 12)))] (if (< c cmax) (do (if (< (mmap/i32 (+ ss 4)) (mmap/i32 (+ ds 4))) (mmap/i32! (+ ds 4) (mmap/i32 (+ ss 4))) nil) (if (< (mmap/i32 (+ ds 8)) (mmap/i32 (+ ss 8))) (mmap/i32! (+ ds 8) (mmap/i32 (+ ss 8))) nil) (mmap/i32! (+ ds 12) c) (mmap/i64! (+ ds 24) (+ (mmap/i64 (+ ds 24)) (mmap/i64 (+ ss 24)))) (recur (inc j))) -1)))) 0))))
-  __row-map (fn [w m0] (let [r (if (= (count m0) 0) (let [f (__row-flat w)] (if (nil? f) (vs.core/rt-row-map w) f)) nil)] (if (if (map? r) true (vs.core/flat-map? r)) r (let [tb (+ w 128) ents (+ w (mmap/i64 (+ w 40))) names (+ w (mmap/i64 (+ w 48))) n (mmap/i64 (+ w 16))] (loop [j 0 m (transient m0)] (if (< j n) (let [s (+ tb (* 32 (mmap/i32 (+ ents (* 4 j)))))] (recur (inc j) (assoc! m (mmap/bytes (+ names (mmap/i32 (+ s 20))) (mmap/i32 (+ s 16))) [(mmap/i32 (+ s 4)) (mmap/i64 (+ s 24)) (mmap/i32 (+ s 8)) (mmap/i32 (+ s 12))]))) (persistent! m)))))))
+  __row-map (fn [w m0] (let [r (if (= (count m0) 0) (let [f (__row-flat w)] (if (nil? f) (if (nil? __row-tk) (vs.core/rt-row-map w) nil) f)) nil)] (if (if (map? r) true (vs.core/flat-map? r)) r (let [tb (+ w 128) ents (+ w (mmap/i64 (+ w 40))) names (+ w (mmap/i64 (+ w 48))) n (mmap/i64 (+ w 16))] (loop [j 0 m (transient m0)] (if (< j n) (let [s (+ tb (* 32 (mmap/i32 (+ ents (* 4 j)))))] (recur (inc j) (assoc! m (mmap/bytes (+ names (mmap/i32 (+ s 20))) (mmap/i32 (+ s 16))) (__row-mk (mmap/i32 (+ s 4)) (mmap/i64 (+ s 24)) (mmap/i32 (+ s 8)) (mmap/i32 (+ s 12)))))) (persistent! m)))))))
   __row-dbop (fn [op addr len fr] (let [st (vs.core/rt-struct-get fr 1)] (loop [] (let [c (mmap/cas-i32! 2147418112 0 3)] (if (= c 0) nil (do (mmap/wait-i32 2147418112 c 0.2) (recur))))) (mmap/store-i32! 2147418116 op) (mmap/store-i32! 2147418120 addr) (mmap/i64! 2147418128 len) (mmap/i64! 2147418136 (nth st 2)) (mmap/f64! 2147418168 (nth st 3)) (mmap/store-i32! 2147418160 (mmap/bytes! 2147418176 (vs.core/rt-struct-get fr 0))) (mmap/store-i32! 2147418112 1) (loop [] (if (= 2 (mmap/load-i32 2147418112)) nil (do (mmap/wait-i32 2147418112 1 0.2) (recur)))) (let [e (mmap/load-i32 2147418144) z (mmap/i64 2147418152)] (mmap/store-i32! 2147418112 0) (if (= e 0) z (- 0 e)))))
   __row-cget (fn [fr m0] (if (if __row-db (< (count (vs.core/rt-struct-get fr 0)) 1000) false) (let [room (bit-shift-left 1 23) a0 (mmap/reserve! (+ room 65536)) w (bit-and (+ a0 65535) -65536) z (__row-dbop 12 w room fr)] (if (< z 128) nil (if (if (<= (mmap/i64 (+ w 16)) (mmap/i64 (+ w 24))) (= z (+ (mmap/i64 (+ w 48)) (mmap/i64 (+ w 8)))) false) (__row-map w m0) nil))) nil))
   __row-mapc (fn [fr w m0] (if (if __row-db (< (count (vs.core/rt-struct-get fr 0)) 1000) false) (__row-dbop 11 w (+ (mmap/i64 (+ w 48)) (mmap/i64 (+ w 8))) fr) nil) (__row-map w m0))
