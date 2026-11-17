@@ -622,3 +622,21 @@ its repeat fold 10 ms; an in-place edit with mtime restored misses (fold 70) and
 format ~12): the repeat cells move only with the residue — this lane's items 1-2.
 R6 CHANGE LIST (frozen 8:48 PM ET; r6/r6-build.sh): ENVBIG (boot.vs: the environ past the staging block read into a block
 of its own size) + STRLEAF (program_runtime.vs: scat / scatn one exact-size leaf; num_leaf one allocation, not three).
+
+## 2026-11-16 9:19 PM ET — R6 LANDED (ENVBIG + STRLEAF): builder 572b9cd1, core 97316668; m5 repeat 4w 35.7 vs C 31.5 (1.13×, was 1.29×)
+Provenance: valuescript 1brc-race-nice-keller 4b0b3d788 (R6 sources) + 37115e566 (the CLI fast path, host-side);
+clone over R5's records, minter b35b5bb0; boot re-encode 441/441 parity, program_runtime 2988/2988 parity (2988 defns +
+module-form; one "(wasm/defn" in program_runtime.vs is inside a comment, so leaf_new is the 2988th); link 9:06-9:11,
+land 9:11-9:15 PM ET, SPEED-GATE 6.64 s vs 6.69 s = 0.99 PASS. Kernel 533eb891 / runtime 7173432c unchanged.
+Measured after install (results/after-r6.log; the same programs and box as before):
+- STRLEAF: a 1BRC entry's format 15,277 → 11,458 ns (−25%); fmt-tenths 4,039 → 3,193; (str "abc" "=" "defgh")
+  2,949 → 2,608; (str "a" "b") in a loop 1,421-1,592 → 1,309 ns. (str 1234) 2,585 → 2,721: one-arg str renders through
+  pstr1, not num_leaf — unchanged.
+- ENVBIG: in this shell's FULL environment (9,782 B) VS_TALLY_FLUSH_T=77 VS_U1_OFF=derive now reach the boot (the
+  image's cells 964 = 77, 972 = 16); before R6 they were ignored above 4,080 B.
+- THE CLI (hello, cached, 25 runs): vs-embed direct 6.10 best · the leg 8.60 · bin/vs 8.53 ms (before: 5.84 / 10.10 /
+  11.93): the launcher's cost ~6.1 → ~2.4 ms.
+COLD (results/r6-cold-bars.txt; VS_MESH_FOLD=0; load1 1.38-1.45 — my warm compiles ran just before, so read it as noisy):
+vanilla v500k 49.7 / 46.5 · m5 165.5 / 87.2 (33.1 / 17.4 ns/row) · bench_stream v500k 60.2 / 43.5 · cfast m5 85.8 / 33.1.
+REPEAT (results/r6-repeat-bars.txt; load1 1.27-1.32): vanilla v500k 35.6 / 35.9 · m5 36.3 / 35.7 (format-ms 10, was 12) ·
+cfast v500k 10.8 / 9.6 · m5 87.8 / 31.5. Bar 4 repeats: m5 1w BEATS C 2.4×; m5 4w 1.13× off; v500k 3.3× off.
