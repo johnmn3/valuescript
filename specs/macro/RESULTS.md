@@ -224,6 +224,10 @@ eve's `.cljc` taking a branch VS has no arm for (the lane-m VERDICT's boundary: 
 | 3 | eve's `:vs` row, `bb test:vs` | not attempted |
 | 4 | no regression in the shipped pair | nothing landed: every fix lives in kernel-port records + the launcher; the shipped pair's bytes are unchanged, its land SPEED-GATE has not been run over these records |
 
+Regression on the final image **ae8b9e05** (tree bb6eac12, `mt.sh`, fresh dir per case): the macro-body table 52 OK of
+53 + `try` (VS 9; bb cannot read `:default`); `cases-value.tsv` **20 OK of 20** (`(identical? conj conj)` true);
+`toolchain/fast-loop` 30/30 right · T-edit max 834 ms · 0 traps -> GREEN.
+
 Fixed and measured this session (each with its records, controls and receipts in its commit):
 b7ca915c + f75a57d9 a core fn read as a value by a loaded record · 1195b4b7 the unresolved-name ledger's hang ·
 3dbc297a … bb6eac12 the macro block's load (a stopgap) · 39f90554 THE MACRO ROUTE (the launcher) ·
