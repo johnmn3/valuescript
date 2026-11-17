@@ -587,3 +587,9 @@ compile with no trap. So the reading works and the image's link walk dies in the
 - **Corpus probes** (probe-corpus.sh: chosen corpus files from a ref, minted over CP5's checked records, linked, the core
   verb with an empty drop list). Probe D: core.vs from origin/1brc (drops this lane's CP3 and the struct-key line) —
   running 2:17 PM ET.
+- 2:27 PM ET — probe D (core.vs from origin/1brc) → CORE-TRAPS. 2:48 PM ET — probe E (all six differing corpus files —
+  core, analyzer, jit_wasm, macros, reader, wasm/backend — from origin/1brc, minted 883 s, check stale 0) → CORE-TRAPS.
+  With probe C (both changed ports from origin/1brc over CP5's corpus) also trapping, neither half alone clears it.
+  Probe F (every CP5 source change from origin/1brc at once — the tree's sources then equal R8's — records assembled from
+  probes E, C, A) is running: CORE-TRAPS there means the trap lives in the method (the records of files no source change
+  touched, or the link's inputs), not in any source this integration changed.
