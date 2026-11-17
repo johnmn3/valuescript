@@ -17603,7 +17603,7 @@
           kl (rt-strlen k)]
       (loop [lo 0 hi n]
         (if (< lo hi)
-          (let [mid (unsigned-bit-shift-right (+ lo hi) 1)
+          (let [mid (unsigned-bit-shift-right (+ lo hi) 1)   ;; R7.2: core spells division num-quot; a bare quot is an unserved call here (U1, RUN-TRIP … quot)
                 a (mmap/i32 (+ ko (* 4 mid)))
                 c (flat-key-cmp (+ kb a) (- (mmap/i32 (+ ko (* 4 (+ mid 1)))) a) k kl)]
             (if (= c 0)

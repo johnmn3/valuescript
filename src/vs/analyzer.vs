@@ -8025,6 +8025,9 @@
     false))
 ;; a ROW site's def: recorded flat (and its helpers given the flat builder) when no earlier form may read its name
 (defn rd-fc-record! [form plan nsn]
+  ;; R7.1: every planned ROW site — the per-row plan (rd-site-form-row) and the chunk plan (rd-site-form-chunk, the one
+  ;; vanilla's fold takes) both bind the helpers and answer __row-run's map (R7 armed the per-row plan only: MEASURED,
+  ;; the product never built a flat map — race-nk LOG "CORRECTION: R7's flat path never ran")
   (let [nm (reader-symbol-name (form-nth form 1))
         on (not (rd-earlier-reads? nm))]
     (reset! rd-fc-on on)
@@ -8258,7 +8261,7 @@
       (let [s (rd-fc-site x ns nm)]
         (if (nil? s)
           (if (rd-em-opaque? x ns) x (rd-fc-map-kids x (fn [k] (rd-fc-walk k ns nm cnt))))
-          (do (reset! cnt (+ (deref cnt) 1)) s))))
+          (do (reset! cnt (+ (deref cnt) 1)) s))))   ;; R7.2: no core fn as a value (the builder reaches core lib members only by call: X 2 … inc)
     (form-vector? x) (rd-fc-map-kids x (fn [k] (rd-fc-walk k ns nm cnt)))
     :else x))
 ;; form with every read of the flat def nm a cursor site, rewritten; nil when some read is no site
