@@ -407,3 +407,6 @@ mint macros.vs · records check 10,166 definitions stale 0 doubled 0 (no depende
 SPEED-GATE new 7176f6ca 5.34 s · previous 6b1f181a 6.02 s · ratio 0.89 PASS. **CP4 = builder 7176f6ca8b50be82, core
 b6b3d699c7c99ba9.** Installed on this branch (cp4/pair/MANIFEST.sha256). Its gate (probes/doseq_destr.vs) and the boot
 program on it run in chain-cp4.sh.
+- 12:19:43 AM ET — **CP4 gate PASS** (probes/doseq_destr.vs on CP4, rc 0): rows A–F all answer the right value, none
+  THREW — A `doseq [[k & a]]` over a list of lists `[[:a (1 2)] [:b (3)]]` (on CP3: "Don't know how to create ISeq from:
+  Keyword"), C the same over vectors, D/E/F the let/for controls. The boot program builds on CP4 next (chain-cp4.sh).
