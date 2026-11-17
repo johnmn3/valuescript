@@ -11,17 +11,23 @@ export PATH=/root/.local/opt/wabt-1.0.39/bin:$PATH TMPDIR=$P/tmp VS_PROCEDURE_ST
 PAIR_FILES="valuescript.wasm valuescript.symtab valuescript.names valuescript.manifest.json valuescript-core.wasm valuescript-core.symtab valuescript-core.names valuescript-core.manifest.json valuescript-core.modules"
 say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }
 sha(){ sha256sum "$1" 2>/dev/null | cut -d' ' -f1; }
-cp -a $K/$PN.vs $P/$PN.keep.vs; cp -a $V/src/vs/core_vars.vs $P/core_vars.keep.vs
-restore(){ cp -a $P/$PN.keep.vs $K/$PN.vs; cp -a $P/core_vars.keep.vs $V/src/vs/core_vars.vs; for f in $PAIR_FILES; do cp -a $D/r8/$f $K/$f; done; }
+# PROBE_ALSO="<port> …": other ports whose SOURCES are also taken from REF for the probe (their records must already be REF's
+# in the base records, e.g. a previous probe's) — the tree check reads every port's source. PROBE_REUSE=1: an existing
+# re-encode in <probe-dir>/renc is used as it is.
+ALSO=${PROBE_ALSO:-}
+cp -a $K/$PN.vs $P/$PN.keep.vs; cp -a $V/src/vs/core_vars.vs $P/core_vars.keep.vs; for a in $ALSO; do cp -a $K/$a.vs $P/$a.keep.vs; done
+restore(){ cp -a $P/$PN.keep.vs $K/$PN.vs; for a in $ALSO; do cp -a $P/$a.keep.vs $K/$a.vs; done; cp -a $P/core_vars.keep.vs $V/src/vs/core_vars.vs; for f in $PAIR_FILES; do cp -a $D/r8/$f $K/$f; done; }
 die(){ restore; say "DIE $*"; echo "PROBE-VERDICT: FAILED-TO-RUN - $*"; exit 1; }
 step(){ local n=$1 l=$2; shift 2; say "STEP $n"; local s=$(date +%s); timeout "$l" "$@" > $P/$n.log 2>&1; local rc=$?; tail -3 $P/$n.log | cut -c1-240 | sed "s/^/  [$n] /"; say "STEP $n rc=$rc $(( $(date +%s) - s ))s"; return $rc; }
 say "PROBE $PN from $REF over CP5's records ($D/records); clone $(git -C $V log --oneline -1 | cut -c1-50)"
 [ -d $D/records ] && [ -s $D/p16/valuescript.wasm ] && [ -s $D/r8/valuescript.wasm ] || die "CP5 work dir incomplete"
 git -C $V show "$REF:src/vs/kernel/wasm/$PN.vs" > $K/$PN.vs || die "no $PN.vs at $REF"
+for a in $ALSO; do git -C $V show "$REF:src/vs/kernel/wasm/$a.vs" > $K/$a.vs || die "no $a.vs at $REF"; done
 for f in $PAIR_FILES; do cp -a $D/p16/$f $K/$f; done
 SB=$(git -C $V log --format=%H --grep='^repro-pair6' -1); git -C $V show "$SB:src/vs/core_vars.vs" > $V/src/vs/core_vars.vs || die "core_vars pin"
 [ "${PROBE_DRY:-0}" = 1 ] && { restore; say "DRY-OK: $PN at $REF staged and restored"; exit 0; }
-step reenc 1800 bash $H/tools/reenc.sh $PN $NS $V $P/renc || die "reenc: $(grep -a DIE $P/renc/reenc-$PN.log | tail -1)"
+if [ "${PROBE_REUSE:-0}" = 1 ] && [ -d $P/renc/renc-$PN/$NS ]; then say "reenc: reused $P/renc/renc-$PN"; else
+step reenc 1800 bash $H/tools/reenc.sh $PN $NS $V $P/renc || die "reenc: $(grep -a DIE $P/renc/reenc-$PN.log | tail -1)"; fi
 rm -rf $P/records; cp -a $D/records $P/records; rm -rf $P/records/$NS; cp -a $P/renc/renc-$PN/$NS $P/records/ || die "splice"
 step check 600 bash -c 'cd "$1" && python3 vs/toolchain/records.py check "$2"' _ "$V" "$P/records"
 grep -a '^RECORDS-CHECK:' $P/check.log | cut -c1-200
