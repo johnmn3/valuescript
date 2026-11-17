@@ -1053,3 +1053,17 @@ the installed R8 pair intact; no lane process left running). Banked before the p
 three hosts in progress; flatx-rec); U3 af9684db6 (vs-wasm-leg VS_SESSION_KEEP scratch). Resumed 9:53 AM ET with
 instructions to re-check `ps` and re-run anything partial. Cause of the pause: the account's 5-hour limit — named, not a
 box fault.
+
+## 2026-11-17 10:00 AM ET — wave 2: U4a COLLATED (eve sisters on three hosts) + its one bb red fixed at the producer
+U4a (eve flat-u4a, 8 commits, ledger doc/flat/lanes/status/U4a.md): the sister realized on bb (flat-type in bb's
+eve.types) and ClojureScript (flat-type, the writer's type table, a BigInt 64-bit fingerprint); field reads column[row]
+through eve.flat-io on every host; sister_test a .cljc on three hosts; `=` on a flat map of sisters (threw on the JVM at
+the base); the rep converter's satisfies? per value (pack 34 → 3.4–5.0 ms with sisters loaded); flatx-rec measured on
+three hosts (vector vs record values, the same answers; before it, the record run died on all three).
+Merged into atom.broker claude/nice-keller-r7n2fz (3d0dd2c232), re-derived there: JVM 6 / 45 · bb 6 / 37 with 1 E ·
+Node 4 / 30. The bb error (boundary-conversion: transfer! → eve.flat.stream:69 `sci.lang.Type cannot be cast to
+java.lang.Class`) fixed at the producer, 59217afaca: babashka refuses `(.-block_sizes x)` on a sci type ("Method
+block_sizes … not allowed", a bb one-liner) and reads `(.-block-sizes ^JvmSlabCtx x)`, which the JVM reads with no
+reflection (one-liner under *warn-on-reflection*); 3 sites (stream ×2, transfer). After it: bb 6 / 45, 0 F, 0 E (= the
+JVM's 45); JVM 6 / 45 again. eve COLLATION.md has the table. Open (a format decision, not taken): a record-valued MAP
+is written as record nodes, not a struct column — a field read on a map value is a node-slot lookup in eve.
