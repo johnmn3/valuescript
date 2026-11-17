@@ -414,6 +414,10 @@
    ;; carrier (core.vs), which the generated vocabulary leaves out as an internal name — its thunk is the
    ;; interpreted fn, run once when the seq is first read (OUTPUT-CONTROL.md §11)
    "lazy-seq*" (fn [thunk] (lazy-seq* thunk))
+   ;; `delay`'s and `time`'s expansions, `(delay* (fn* [] body))` / `(time* (fn* [] body))` (macros.vs), the same
+   ;; shape and the same omission. MEASURED without: cohost.shim's run-time load stopped with "Unable to resolve
+   ;; symbol: delay*"
+   "delay*" (fn [thunk] (delay* thunk)) "time*" (fn [thunk] (time* thunk))
    "clojure.core/println" r-println "clojure.core/require" r-require
    ;; no JVM: every system property is absent (editors probe java.version — Calva's interrupt
    ;; does, vs/repl/REPL-DECISIONS.md E13); the environment is the host's
