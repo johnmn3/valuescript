@@ -224,3 +224,12 @@ Checked 8:15 PM ET: none of these names appears in 1brc PROGRESS.md / COOP.md or
   no regression — vanilla_stream.vs through `vs mesh` on NK1 v500k / m5, hash = cfast, ROW armed; `amprobe` unchanged.
   Expected scoreboard delta of CP1 itself on the four bars: 0 (U1 changes no clojure.core-spelled site). Its delta is
   on the cohost path: sites spelled `cohost.core/…` arm (P1), measured once the recorder exists.
+
+## 2026-11-16 ~8:40 PM ET — the alter-meta! value defect: locus read (static, rule 6), not in CP1
+`(def f alter-meta!) (f a assoc :k 4)`: a core fn used as a VALUE is a name-leaf closure ($fnval's clo0(name)); its
+invoke chains span 0..3 arguments for a name cid, and `$calln`'s name-leaf arm raises the arity error at 4+ BY DESIGN
+— program_runtime.vs:13106-13111 says so in as many words ("a core fn is served by name, through prog-h-hof-applyall"),
+and :14012-14017 records the same wall for session values (`(let [g pf4] (g 5 6 7 8))`). The fix's locus is that arm
+(program_runtime.vs `calln`, line 25064): a name-leaf callee at 4+ args dispatched by (name, argc) through the core's
+by-name apply instead of the arity error — a kernel-port edit (re-encode + landing), its own unit with its own probe
+(amprobe), NOT in CP1 (frozen). Until then cohost leaves the `alter-meta!` row out (4cfcdb788), as on 11-07.
