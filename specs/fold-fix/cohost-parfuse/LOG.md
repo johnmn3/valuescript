@@ -401,3 +401,9 @@ rebuilt on it run in chain-cp3.sh.
   no longer descends into a syntax-quote template (the 5 EMIT-FAILs: if-let, if-some, with-open, def-aset, definline).
 - Logged, not yet fixed: the REPL session refuses to call a Var as a fn (`(#'cohost.boot/ns! …)` → "cannot be called as a
   function"; Clojure's Var is an IFn).
+
+## 2026-11-17 12:19 AM ET — PAIR CP4 LANDED (CP3 + doseq hygiene)
+mint macros.vs · records check 10,166 definitions stale 0 doubled 0 (no dependent stale) · byform-link 8 min 33 s ·
+SPEED-GATE new 7176f6ca 5.34 s · previous 6b1f181a 6.02 s · ratio 0.89 PASS. **CP4 = builder 7176f6ca8b50be82, core
+b6b3d699c7c99ba9.** Installed on this branch (cp4/pair/MANIFEST.sha256). Its gate (probes/doseq_destr.vs) and the boot
+program on it run in chain-cp4.sh.
