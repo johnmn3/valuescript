@@ -974,3 +974,17 @@ Re-derived on the merged tree (atom.broker doc/flat/lanes/status/COLLATION.md): 
 portable, conformance 11 / 264, 0 failures; Node — shadow-cljs compiled the fast root (eve/flat_io.cljs, from the
 build's source map), conformance 11 / 264, 0 failures. U2b's bb finding fixed at the producer (portable writer's bb arm:
 aset-byte): bb pack 789,959 → 377,520 µs. U2a's lookup: JVM get ×407 933 → 258 µs interleaved, bb 86,265 → 23,670 µs.
+
+## 2026-11-17 2:03 AM ET — R8 run 2: SPEED-GATE STOP at land (1.05) — a PHANTOM, re-derived; land re-run over the same link
+The STOP (link/logs/land-speed-gate.log): new 8b8f14079a8fdafc runs 5.79 / 5.54 / 5.73 s, previous b35b5bb0056b7b04
+5.28 / 5.54 / 5.56 s; fastest of 3 → 5.54 / 5.28 = 1.05 > 1.034. RE-DERIVED (provenance: clone /home/user/w/wt/tree at
+d661233cc "R8: U1 …", the gate's own two modules link/speed/probe-{new,previous}.wasm, wasmtime from ~/.local/bin, the
+gate's input, box quiet — load 0.7): five alternating rounds, every digest = the input's sha256 —
+new 5.37 5.42 5.63 5.52 5.37 · previous 5.50 5.43 5.67 5.48 5.33 → fastest 5.37 / 5.33 = 1.01 (PASS under the gate's
+rule). STATIC, the same answer: the probe's hot loop is .charCodeAt / int-array aget-aset / bit ops / recur, and U1 touched
+none of those rows; its core arms sit after each form's existing dispatch (the struct arm of -c2-get3, the fall-through
+of seq / conj / reduce / find …), and in program_runtime $cnt's $fmp test sits after the VEC / LIST / tuple / line-view
+arms (program_runtime.vs:8897), $pitems' and $wide_of's on their non-collection paths. CORRECTION: the STOP was the gate's
+single-run spread (1.085 measured, D4-13) landing on one fast previous run (5.28), not a slower pair; the discriminator
+is the re-timing of the same two modules. Nothing in the link or the sources changed, so only the land runs again
+(r8/r8-reland.sh: byform-land over link/, commit d661233cc).
