@@ -1098,8 +1098,11 @@ def boot_split(wat, names_path, area, cap):
     onward); `vs_restore` loads the globals back. `_start` is untouched. A host that maps a post-boot memory image over a
     fresh instance, calls vs_thread_init, vs_restore and vs_run, runs the program without its boot. MEASURED on the
     probe: hello 25-45 -> 5-7 ms; vanilla_stream v500k output = cfast's at 1 and 4 workers; the boot reads no
-    argument and no environment variable (marker strings absent from the image); two boots differ only by the kernel's
-    page-CID salt (boot.vs: 32 bytes of random_get) and the CIDs salted with it, so a snapshot carries its run's salt.
+    argument, but it DOES read the environment (boot.vs enc-policy! / switch-env!: VS_SLAB_ENCRYPT, VS_EVE_DOORBELL,
+    VS_CACHE_PATH and THE SWITCHES — CORRECTED 2026-11-16 8:20 PM ET: the probe's marker-string test saw none because
+    none was set), so a host keys its image by that environment and takes none under encryption (term/hosts/c/mesh.c,
+    THE BOOT SNAPSHOT); two boots differ only by the kernel's page-CID salt (boot.vs: 32 bytes of random_get) and the
+    CIDs salted with it, so a snapshot carries its run's salt.
     Returns (wat, sidecar entry); a _start of any other shape is left as it is (entry None)."""
     rb = None
     for l in open(names_path):
