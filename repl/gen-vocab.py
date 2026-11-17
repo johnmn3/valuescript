@@ -50,6 +50,7 @@ WASMTIME = ["wasmtime", "run", "-W", "threads=y", "-W", "shared-memory=y", "-W",
 OUT = os.path.join(VS, "src/vs/repl/vocab.vs")
 ARGLISTS = os.path.join(HERE, "arglists.tsv")
 EXPAND = 5
+REST_MAX = 7
 # char-escape-string / char-name-string are clojure.core's maps (UP1 A1), values with no arglists
 KEPT_VALUES = {"System/currentTimeMillis", "sleep", "uuid", "vswap!", "char-escape-string", "char-name-string"}
 # VS's own arities where they differ from Clojure's: `bytes` builds a byte string from any number of parts (bytes and
@@ -351,7 +352,13 @@ def wrapper(name, arglists):
     rest_at = None
     if var:
         r = min(var)
-        top = max([r + EXPAND] + fixed)
+        # A REST ARM OF EIGHT OR MORE FIXED PARAMS DOES NOT DISPATCH BY VALUE (MEASURED 2026-11-17, builder a15d9644:
+        # `(apply (get {k (fn ([a] 1) ([a0 … a7 & more] …))} k) (range 14))` throws "Wrong number of args (14) passed to
+        # a fn"; seven fixed params answer) — and the REPL calls these wrappers by value past three args, so `(swap! a
+        # assoc :a 1 … :f 6)`, 14 args into swap!'s ten-fixed rest arm, threw exactly that. The rest arm is held to at
+        # most REST_MAX fixed params; a fixed arity of the function's own above that keeps its arm (and then the rest
+        # arm sits above it, as before).
+        top = max([min(r + EXPAND, REST_MAX - 1)] + fixed)
         arities = sorted(set(fixed) | set(range(r, top + 1)))
         rest_at = top + 1
     arms = []
