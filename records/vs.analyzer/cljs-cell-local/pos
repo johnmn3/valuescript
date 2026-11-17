@@ -1,15 +1,6 @@
 == fn
 vs-pos 1 relative
 341 2 2 13 2 35 vs.analyzer/scope-local
-354 2 -90 65 -90 85
-382 2 -82 65 -82 98
-394 2 -90 65 -90 85
-413 2 -179 41 -179 65
-414 2 2 13 2 35 vs.analyzer/scope-local
-462 2 -90 53 -90 86
-467 2 2 13 2 35 vs.analyzer/scope-local
-474 2 -81 35 -81 49
-486 2 2 13 2 35 vs.analyzer/scope-local
 604 2 -5 91 -5 107
 608 2 2 13 2 35 vs.analyzer/scope-local
 610 2 2 7 2 36
