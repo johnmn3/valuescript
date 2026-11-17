@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/ses-top-forms
+source src/vs/analyzer.vs
+span sha256:d3f49a36e177ebde435ec1cb443a5a6a6a5d1090ba11ba4d041cd6dac8f5ab71 641
+module fn fn.wasm sha256:1d9b96c647e4f237ec682fceeef22185155398141aa12fab27d908dd8cdd7008 2682 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "do"
+leaf fn 4 "values-equal"
+leaf fn 5 "clojure.core"
+leaf fn 6 "cljs.core"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/mx-macro-ref-for-head"
+leaf fn 11 "vs.analyzer/auto-kw-normalize"
+leaf fn 12 "vs.analyzer/mx-expand"
+leaf fn 13 "vs.analyzer/rt-loc-macro"
+inline vs.analyzer/accumulator-1
+inline vs.analyzer/mx-acc-from
+inline vs.analyzer/mx-macro-for-head
+layout value
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

@@ -2,6 +2,7 @@
 <
 =
 >
+deref
 form-count
 form-list?
 form-nth
@@ -10,6 +11,7 @@ not
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
+vs.analyzer/ses-saw-defmacro
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

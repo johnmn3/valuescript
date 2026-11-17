@@ -1,0 +1,16 @@
+=
+nil?
+not
+str
+subs
+vs.analyzer-scope/nsc-name
+vs.analyzer/accumulator-2
+vs.analyzer/make-list
+vs.analyzer/mx-lookup
+vs.analyzer/mx-var-flag?
+vs.analyzer/mx-var-of
+vs.analyzer/str-last-slash
+vs.analyzer/vs-compile-error!
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

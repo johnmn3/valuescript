@@ -2,10 +2,10 @@
 vs-pos 1 relative
 327 2 2 29 2 50 vs.analyzer/cljs-sym
 344 2 2 14 2 88 vs.analyzer/accumulator-2
-346 2 -84 43 -84 57
+346 2 2 66 2 86
 360 2 2 51 2 87
 367 2 2 14 2 88 vs.analyzer/accumulator-2
 369 2 -6 63 -6 78 vs.analyzer/scope-local
-376 2 -181 41 -181 65
+376 2 2 14 2 88 vs.analyzer/accumulator-2
 394 2 2 3 2 89
 401 0 0 0 0 0

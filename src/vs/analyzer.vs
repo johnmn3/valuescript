@@ -1444,6 +1444,9 @@
 ;; init note); the analyzer runs single-threaded at compile time (cljs-dialect is the same kind of state)
 (def def-meta-kind (atom nil))
 (def def-meta-form (atom nil))
+;; did the top-level form under analysis define a macro (vs-analyze-defmacro sets it; ses-top-unroll clears it before
+;; each form; ses-load-now? reads it)? An atom for the reason above
+(def ses-saw-defmacro (atom false))
 ;; THE RECUR TAIL (UP1 finish unit 10): is the form being analyzed in a recur's tail position — true in a loop's or an
 ;; fn arity's body and down its last forms and if branches, false in a call's operands, a literal's items, a let's or
 ;; loop's inits, an if's test and a do's statements. A recur outside it is refused as Clojure's compiler refuses it,
@@ -1463,7 +1466,8 @@
 ;; clojure.core/defmacro's defn and its (. (var name) (setMacro)). MEASURED before (570ba338): (meta (var m)) of a
 ;; defmacro was {:ns :name} alone (c0356 c2339 c6361 c6374 c6375)
 (defn vs-analyze-defmacro [form scope ns opts]
-  (let [pk @def-meta-kind
+  (let [_m (reset! ses-saw-defmacro true)   ;; THE SESSION loads this top-level form before the next (ses-load-now?)
+        pk @def-meta-kind
         pf @def-meta-form
         k (if (user-def-meta? ns) "defn" nil)
         _ (reset! def-meta-kind k)
@@ -9247,8 +9251,8 @@
 
 ;; ══ USER MACROS — `defmacro` expanded at compile time (UP1 D2; U2.5, D3-35: through the macro's own fn) ══════════════════
 ;; Clojure's compiler runs a macro's fn on the call's forms and compiles what it returns. Here a `(defmacro name …)`
-;; compiles to that fn — `(def name (fn name ([&form &env params…] body…) …))` (mx-defmacro!) — and registers the name
-;; and its definition's stamp in the compile's macro table (mx-table). A call of the macro — `(name args…)` in its
+;; compiles to that fn — `(def name (fn name ([&form &env params…] body…) …))` (mx-defmacro!) — whose var's metadata
+;; says :macro (THE MACRO IS THE VAR, below). A call of the macro — `(name args…)` in its
 ;; namespace or one that refers it, `(alias/name …)`, `(ns/name …)` — is expanded where it stands by calling that fn,
 ;; loaded into the running compiler (THE MACRO THROUGH ITS VAR, below): THE SESSION loads a defmacro's records before
 ;; the next form is analyzed (boot.vs THE MACRO LOAD; the CLI's session compile, THE MACROS POSTURE), `&form` the call
@@ -9353,55 +9357,77 @@
 ;; U2.5 (D3-35, G3 ONE COMPILER): the arities are not kept — nothing here runs them. A macro expands only through its
 ;; own fn, loaded into the running compiler (THE MACRO THROUGH ITS VAR, below); the table names which names are macros,
 ;; and which definition of each the analyzer has seen, so a fn still loaded from an older definition is never called.
-(defn mx-lookup [qname]                           ;; the stamp of the user macro named qname (the newest), else nil
+(defn mx-lookup [qname]                           ;; the arities of the defmacro of qname this compile analyzed (the newest), else nil
   (let [cur (deref mx-table)]
     (if (nil? cur)
       nil
       (loop [i (- (form-count cur) 1)]
         (if (< i 0) nil (let [e (form-nth cur i)] (if (= (form-nth e 0) qname) (form-nth e 1) (recur (- i 1)))))))))
-(defn mx-register! [qname stamp]
+(defn mx-register! [qname arities]
   (if (special-form-name? (substring-from qname (+ (str-last-slash qname) 1))) (reset! mx-special-macro? true) nil)
   (let [cur (deref mx-table)
         a (if (nil? cur)
             (reader-accum-new)
             (mx-acc-from cur 0 (form-count cur)))]
-    (reset! mx-table (make-list (reader-accum-push a (mx-args2 qname stamp))))
+    (reset! mx-table (make-list (reader-accum-push a (mx-args2 qname arities))))
     nil))
-;; the user macro a call head names: bare, this namespace's or a refer's; qualified, through the alias or by its ns
-(defn mx-macro-ref-for-head [h ns]  ;; (qname stamp) of the user macro a call head names, else nil
-  (if (nil? (deref mx-table))
-    nil
-    (let [nm (reader-symbol-name h)
-          sn (reader-symbol-ns h)
-          q (if (nil? sn)
-              (let [own (str (vs.analyzer-scope/nsc-name ns) "/" nm)]
-                (if (nil? (mx-lookup own))
-                  (vs.analyzer-scope/nsc-resolve-refer ns nm)
-                  own))
-              (let [a (vs.analyzer-scope/nsc-resolve-alias ns sn)]
-                (str (if (nil? a) sn a) "/" nm)))]
-      (if (nil? q)
-        nil
-        (let [st (mx-lookup q)]
-          (if (nil? st) nil (make-list (accumulator-2 q st))))))))
+;; ── THE MACRO IS THE VAR (Clojure's Compiler.isMacro, 1.12.0 :7427-7442; the macro lane, 2026-11-17) ──
+;; A call's head is a macro when the Var it resolves to says so: its metadata's :macro (Var.isMacro) — the flag
+;; `defmacro` gives its var (vs-analyze-defmacro: the def's metadata), any def of the var replaces (a `defn` over a
+;; macro's name makes it a fn again, Var.bindRoot's rule) and `alter-meta!` can set on a plain fn. The Var is the running
+;; compiler's (THE SESSION loads a definition before the next form is analyzed), so there is no table of macros: mx-table
+;; only remembers the arities of the defmacros THIS compile analyzed, for the arity message and to name a macro no load
+;; ran. A macro of another namespace whose var is private is refused as Clojure refuses it: `var: #'ns/name is not
+;; public`. MEASURED before (specs/macro/sem against JVM Clojure 1.12.0, dev image ae8b9e05): the head was looked up in
+;; the compile's own table of (name, stamp) — a private macro expanded from another namespace (priv1), and a macro's fn
+;; carried a third arity, `([_] stamp)`, to tell a definition from a stale one.
+(defn mx-var-of [qname]                           ;; the Var named qname in the running compiler, else nil
+  (let [i (str-last-slash qname)]
+    (if (< i 1)
+      nil
+      (let [nsn (subs qname 0 i)]
+        (if (or (= nsn "clojure.core") (= nsn "cljs.core"))
+          nil                                     ;; the core's macros are the analyzer's own (macros.vs), never a Var's fn
+          (if (vs.core/prog-h-ns-known? nsn)
+            (let [v (vs.core/prog-h-ns-own nsn (subs qname (+ i 1)))] (if (nil? v) nil v))
+            nil))))))
+(defn mx-var-flag? [v k] (if (vs.core/-c2-get3 (vs.core/prog--meta--1 v) k nil) true false))
+;; (qname qname) when qname's Var is a macro, or when this compile defined qname with defmacro and no load ran it (the
+;; expansion then says so: mx-expand); else nil
+(defn mx-macro-ref [q ns]
+  (let [v (mx-var-of q)]
+    (cond
+      (nil? v) (if (nil? (mx-lookup q)) nil (make-list (accumulator-2 q q)))
+      (mx-var-flag? v :macro)
+        (if (and (mx-var-flag? v :private)
+                 (not (= (subs q 0 (str-last-slash q)) (vs.analyzer-scope/nsc-name ns))))
+          (vs-compile-error! (str "var: #'" q " is not public"))
+          (make-list (accumulator-2 q q)))
+      :else nil)))
+;; the user macro a call head names: bare, this namespace's own def or a refer's; qualified, through the alias or by its
+;; ns. A bare name that is neither is no Var of the program's (a core name, a local, a host name): nothing is looked up
+(defn mx-macro-ref-for-head [h ns]  ;; (qname qname) of the user macro a call head names, else nil
+  (let [nm (reader-symbol-name h)
+        sn (reader-symbol-ns h)
+        q (if (nil? ns)
+            nil
+          (if (nil? sn)
+            (if (or (vs.analyzer-scope/nsc-defs-has? ns nm)
+                    (not (nil? (mx-lookup (str (vs.analyzer-scope/nsc-name ns) "/" nm)))))
+              (str (vs.analyzer-scope/nsc-name ns) "/" nm)
+              (vs.analyzer-scope/nsc-resolve-refer ns nm))
+            (let [a (vs.analyzer-scope/nsc-resolve-alias ns sn)]
+              (str (if (nil? a) sn a) "/" nm))))]
+    (if (nil? q) nil (mx-macro-ref q ns))))
 
 (defn mx-macro-for-head [h ns]
   (let [r (mx-macro-ref-for-head h ns)]
     (if (nil? r) nil (form-nth r 1))))
 
-;; THE STAMP ARITY (U2.5): a macro fn's own arities all take &form and &env, two arguments at least, so a one-argument
-;; arity collides with none of them. `([_] stamp)` answers its definition's stamp — the probe hash of its arities' printed
-;; text (vs.analyzer-scope/-name-hash), content not order, so a record's bytes are the same whichever compile mints it:
-;; the expansion takes the fn the macro's var holds only when it answers the stamp the table holds for the name
-;; (mx-var-fn) — not an older definition still loaded (a redefinition not loaded yet).
-(defn mx-stamp [arities] (vs.analyzer-scope/-name-hash (pr-str arities)))
-(defn mx-stamp-arity [stamp]
-  (make-list (accumulator-2 (make-vector (accumulator-1 (vs.reader-host/sym "_" nil)))
-                            (vs.reader/read-string (str stamp) nil))))
 ;; ── `(defmacro name doc? attr-map? [params] body…)` / `(defmacro name doc? attr-map? ([params] body…)… attr-map?)` ──
-;; mx-defmacro! registers the name and its stamp, the arities' bodies' syntax-quotes expanded in this namespace, and
-;; answers the form the definition compiles to: Clojure's macro fn, `(def name (fn name ([&form &env params…] body…) …))`
-;; — the fn a var of a macro holds, &form and &env leading its params — plus THE STAMP ARITY.
+;; mx-defmacro! notes the name with its arities (mx-table), the arities' bodies' syntax-quotes expanded in this
+;; namespace, and answers the form the definition compiles to: Clojure's macro fn, `(def name (fn name ([&form &env
+;; params…] body…) …))` — the fn a var of a macro holds, &form and &env leading its params, and no other arity.
 (defn mx-arities-of [x from]                      ;; (fn … [params] body…) / (fn … ([params] body…) …) → (params body) pairs
   (cond
     (>= from (form-count x)) (make-list (reader-accum-new))
@@ -9426,11 +9452,10 @@
                    a)))))
 (defn mx-defmacro! [form ns]
   (let [nm (form-nth form 1)
-        arities (mx-defmacro-arities form ns)
-        stamp (mx-stamp arities)]
-    (mx-register! (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nm)) stamp)
+        arities (mx-defmacro-arities form ns)]
+    (mx-register! (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nm)) arities)
     (make-list (accumulator-3 (vs.reader-host/sym "def" nil) nm
-      (make-list (loop [i 0 a (accumulator-3 (vs.reader-host/sym "fn" nil) nm (mx-stamp-arity stamp))]
+      (make-list (loop [i 0 a (accumulator-2 (vs.reader-host/sym "fn" nil) nm)]
                    (if (< i (form-count arities))
                      (let [ar (form-nth arities i) ps (form-nth ar 0)]
                        (recur (+ i 1)
@@ -9468,22 +9493,63 @@
 ;; fn def a macro body calls is reached by the loader's lazy install from the macro's own records, so it needs no load
 ;; of its own; anything else (a deftest, ns, a top-level call) is never run by a compile.
 (defn ses-load-now? [form]
+  (if @ses-saw-defmacro
+    true                                        ;; a defmacro anywhere in the form: `(let [] (defmacro m …))` runs as Clojure runs it
+    (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
+      (let [h (form-nth form 0)
+            hn (reader-symbol-name h)
+            hs (reader-symbol-ns h)
+            core? (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core"))]
+        (cond
+          (not core?) false
+          (= hn "defmacro") true
+          (= hn "def")
+            (if (< (form-count form) 3)
+              false
+              (let [init (form-nth form (- (form-count form) 1))]
+                (not (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0))
+                          (or (= (reader-symbol-name (form-nth init 0)) "fn") (= (reader-symbol-name (form-nth init 0)) "fn*"))))))
+          :else false))
+      false)))
+;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──
+;; Clojure macroexpands a top-level form — its head, to the fixpoint — and a `(do …)` is then not one form but its forms:
+;; each is expanded, compiled and RUN before the next is looked at. That, and nothing about macros, is why a macro may
+;; write macros (`(do (defmacro a …) (defmacro b …))`), why `(do (defmacro m …) (m))` works, and why b's body may use a.
+;; ses-top-forms [form scope ns]: the forms that take a top-level form's place — a `do`'s own forms; a macro call's ONE
+;; expansion (the analyzer then meets the expansion, never the call again: a macro's fn runs once a call) — else nil,
+;; and the form stands. THE SESSION (boot.vs ses_unit) asks before each form's stage 2 and splices the answer into the
+;; request's forms (ses-top-unroll), so a spliced form is asked again in its turn: the fixpoint is the loop.
+;; MEASURED before (specs/macro/sem/top1.vs, JVM Clojure 1.12.0 against dev image ae8b9e05): `(do (defmacro t1 [] 5)
+;; (println (t1)))` stopped `macroexpand: the macro sem.top1/t1 is not loaded`; boot.vs loaded a block of defmacros only
+;; after the whole form compiled, by its IR's shape (ses_fnblock_p, removed with this).
+(defn ses-top-forms [form scope ns]
   (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
     (let [h (form-nth form 0)
           hn (reader-symbol-name h)
-          hs (reader-symbol-ns h)
-          core? (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core"))]
+          hs (reader-symbol-ns h)]
       (cond
-        (not core?) false
-        (= hn "defmacro") true
-        (= hn "def")
-          (if (< (form-count form) 3)
-            false
-            (let [init (form-nth form (- (form-count form) 1))]
-              (not (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0))
-                        (or (= (reader-symbol-name (form-nth init 0)) "fn") (= (reader-symbol-name (form-nth init 0)) "fn*"))))))
-        :else false))
-    false))
+        (and (= hn "do") (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core")))
+          (make-list (mx-acc-from form 1 (form-count form)))
+        (not (nil? (mx-macro-for-head h ns)))
+          (make-list (accumulator-1 (rt-loc-macro (mx-expand (mx-macro-for-head h ns) (auto-kw-normalize form ns) scope ns)
+                                                  form hn)))
+        :else nil))
+    nil))
+;; the request's forms with form i replaced by the forms that take its place, else nil (form i stands)
+(defn ses-top-unroll [acc i scope ns]
+  (do
+    (reset! ses-saw-defmacro false)
+    (let [repl (ses-top-forms (form-nth acc i) scope ns)]
+      (if (nil? repl)
+        nil
+        (let [n (form-count acc)
+              k (form-count repl)]
+          (loop [j 0 a (reader-accum-new)]
+            (cond
+              (< j i) (recur (+ j 1) (reader-accum-push a (form-nth acc j)))
+              (= j i) (recur (+ j 1) (loop [m 0 a a] (if (< m k) (recur (+ m 1) (reader-accum-push a (form-nth repl m))) a)))
+              (< j n) (recur (+ j 1) (reader-accum-push a (form-nth acc j)))
+              :else a)))))))
 
 ;; ── THE MACRO THROUGH ITS VAR (U2.5, G3 ONE COMPILER) ──
 ;; Clojure's compiler expands a macro by calling the fn its var holds, `(apply (var m) form env args)`. The defmacro's def
@@ -9492,26 +9558,39 @@
 ;; vs/docs/dynamic-link-abi.md §3–§4), the expansion is a call of it in the image. There is no other expansion: THE
 ;; MACRO EVALUATOR, which interpreted the arities, is deleted (D3-35). A host that loaded nothing — the stock wasmtime
 ;; CLI's batch compile — refuses the call, named.
+(defn mx-arity-ok? [arities n]                    ;; does an arity of the defmacro take n arguments (a `&` arity: its fixed ones at least)?
+  (loop [i 0]
+    (if (< i (form-count arities))
+      (let [ps (form-nth (form-nth arities i) 0)
+            k (form-count ps)
+            amp (loop [j 0] (if (< j k) (if (mx-sym-named? (form-nth ps j) "&") j (recur (+ j 1))) -1))]
+        (if (if (< amp 0) (= k n) (>= n amp)) true (recur (+ i 1))))
+      false)))
 (defn mx-expand [um form scope ns]
   (let [ref (mx-macro-ref-for-head (form-nth form 0) ns)
         q (if (nil? ref) nil (form-nth ref 0))
         _e (if (nil? q) nil (rt-macro-edge q))  ;; THE MACRO EDGE: the user macro's own def (apply-macro, above)
         f (if (sq-has? form) (sq-normalize form ns) form)
-        lf (if (nil? q) nil (mx-var-fn q (form-nth ref 1)))]
-    (if (nil? lf)
-      (vs-compile-error! (str "macroexpand: the macro " q " is not loaded — a user macro expands only through its own fn,"
-                              " loaded into the running compiler (THE SESSION; the CLI's session compile); this compile"
-                              " loaded none"))
-      (mx-call-loaded lf f (mx-env-map scope)))))
-;; mx-var-fn: the fn the var of qname holds when it answers stamp (THE STAMP ARITY), else nil. The lookup never throws: a
-;; namespace the image does not know answers nil (prog-h-ns-known?, prog-h-ns-own)
-(defn mx-var-fn [qname stamp]
-  (let [i (str-last-slash qname)
-        nsn (if (< i 0) nil (subs qname 0 i))
-        v (if (nil? nsn) nil
-              (if (vs.core/prog-h-ns-known? nsn) (vs.core/prog-h-ns-own nsn (subs qname (+ i 1))) nil))
+        lf (if (nil? q) nil (mx-var-fn q))
+        ar (if (nil? q) nil (mx-lookup q))
+        n (- (form-count form) 1)]
+    (cond
+      (nil? lf)
+        (vs-compile-error! (str "macroexpand: the macro " q " is not loaded — a user macro expands only through its own fn,"
+                                " loaded into the running compiler (THE SESSION; the CLI's session compile); this compile"
+                                " loaded none"))
+      ;; Clojure's ArityException for a macro call, the two implicit arguments not counted (Compiler.macroexpand1,
+      ;; 1.12.0 :7527-7534): `Wrong number of args (1) passed to: ns/name`. MEASURED before (sem/arity1.vs): the fn's
+      ;; own error, `Wrong number of args (3) passed to a fn`
+      (and (not (nil? ar)) (not (mx-arity-ok? ar n)))
+        (vs-compile-error! (str "Wrong number of args (" n ") passed to: " q))
+      :else (mx-call-loaded lf f (mx-env-map scope)))))
+;; mx-var-fn: the fn the var of qname holds, else nil (Clojure: `v.applyTo(…)`, the Var's CURRENT root). The lookup
+;; never throws: a namespace the image does not know answers nil (prog-h-ns-known?, prog-h-ns-own)
+(defn mx-var-fn [qname]
+  (let [v (mx-var-of qname)
         f (if (nil? v) nil (vs.core/prog--var-get--1 v))]
-    (if (and (fn? f) (not (nil? stamp)) (= (str (vs.core/prog--apply--2 f [nil])) (str stamp))) f nil)))
+    (if (fn? f) f nil)))
 ;; the call: &form, &env and the arguments as the values Clojure's macro fn receives (vs.core/prog-h-misc-form-val: a list
 ;; FORM a list, a vector form a vector, a map form a map, a keyword block a keyword; symbols, strings and numbers as they
 ;; are), then the value it returns read back as a form — printed and read by the compiler's reader, the REPL's crossing

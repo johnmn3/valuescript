@@ -13930,13 +13930,22 @@
      ;; transpile.vs's `(defmethod emit :module …)` concats ten section lists, so the method never
      ;; emitted and `(emit ast {})` trapped in invoke/d2.
      (wasm/defn- sv_nest {:return :none} [x]
-       (wasm/let [w 0 f 0 nm 0 as 0 n 0 l 0 i 0 c 0 g 0]
+       (wasm/let [w 0 f 0 nm 0 as 0 n 0 l 0 i 0 c 0 g 0 t 0]
          (wasm/set! f (wasm/i32-load (wasm/+ x 24)))
          (wasm/when (wasm/zero? (pw_ok f)) (wasm/return))
          (wasm/when (wasm/not= (wasm/i32-load f) 1314085197) (wasm/return))
          (wasm/set! nm (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/<=u nm 65535) (wasm/return))
          (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return))
+         ;; THE SAME FNS SPELLED THROUGH clojure.core (the macro lane, 2026-11-17): `clojure.core/concat` is the name
+         ;; syntax-quote writes — Clojure's reader makes a list `(clojure.core/seq (clojure.core/concat part…))`, one part
+         ;; an element — so the name is tested by its tail; the nested calls keep the name as written. MEASURED before (the
+         ;; shipped pair ce1145cd, plain compile): `(clojure.core/concat [1] [2] [3] [4] [5] [6] [7] [8])` tripped
+         ;; `RUN-TRIP form 1 vs.core/cons-cell` where `(concat …)` of 27 answered — the qualified name was not nested and
+         ;; reached the pair's own concat.
+         (wasm/set! t nm)
+         (wasm/when (str_prefix nm (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x2f65726f63") 13))   ;; "clojure.core/"
+           (wasm/set! t (slc nm (cbox_i32 13))))
          ;; NOT `str`: a program's str/N renders each operand once (a symbol as its name, a lone 0x01 as itself), so
          ;; `(str (str a1 … a5) a6)` renders the inner result AGAIN — a 0x01-led one as a symbol (MEASURED on the combined
          ;; bake, FIXES-d2a.md D2b: six operands (byte 1) (byte 0) … gave [47 1 47 1 0]). A str call of any width needs no
@@ -13948,14 +13957,14 @@
          ;; min
          (wasm/when (wasm/zero?   ;; merge
                       (wasm/bit-or
-                        (wasm/bit-or (str_is8 nm 127961628831587 6)
-                          (wasm/bit-or (str_is8 nm 43 1) (str_is8 nm 42 1)))
-                        (wasm/bit-or (wasm/bit-or (str_is8 nm 7889261 3) (str_is8 nm 7235949 3))
-                          (str_is8 nm 435527247213 5))))
+                        (wasm/bit-or (str_is8 t 127961628831587 6)
+                          (wasm/bit-or (str_is8 t 43 1) (str_is8 t 42 1)))
+                        (wasm/bit-or (wasm/bit-or (str_is8 t 7889261 3) (str_is8 t 7235949 3))
+                          (str_is8 t 435527247213 5))))
            (wasm/return))
          ;; the width: five, or two for max / min (the pair serves them binary; MEASURED: `(max 1 9 3 4 5 6 2)`
          ;; nested to five tripped `RUN-TRIP max`)
-         (wasm/set! w (wasm/select 2 5 (wasm/bit-or (str_is8 nm 7889261 3) (str_is8 nm 7235949 3))))
+         (wasm/set! w (wasm/select 2 5 (wasm/bit-or (str_is8 t 7889261 3) (str_is8 t 7235949 3))))
          (wasm/set! as (wasm/i32-load (wasm/+ x 28)))
          (wasm/when (wasm/zero? (irlist_p as)) (wasm/return))
          (wasm/set! n (wasm/i32-load (wasm/+ as 16)))

@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 391 2 2 7 2 26 vs.analyzer/java-lowering?
-417 2 -335 5 -335 27
-419 2 2 7 2 26 vs.analyzer/java-lowering?
 458 2 -8 74 -8 88
 463 2 -9 74 -9 88
 483 2 2 7 2 26 vs.analyzer/java-lowering?

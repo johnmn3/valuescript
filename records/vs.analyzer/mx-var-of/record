@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/mx-var-of
+source src/vs/analyzer.vs
+span sha256:b9ab716c3dc14c4944fd1f91330e09d711d6e819081727cfe5321a0a5e96f194 542
+module fn fn.wasm sha256:3ed9ebd4b09aa68160a955acb795289a8e2b85bf8597796b0d407d6663a4e7ed 1345 kind=1
+leaf fn 0 "/"
+leaf fn 1 "subs"
+leaf fn 2 "clojure.core"
+leaf fn 3 "values-equal"
+leaf fn 4 "cljs.core"
+leaf fn 5 "vs.core/prog-h-ns-known?"
+leaf fn 6 "vs.core/prog-h-ns-own"
+inline vs.analyzer/str-last-slash
+layout value
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
