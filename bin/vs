@@ -8,4 +8,8 @@
 src="${BASH_SOURCE[0]}"
 while [ -L "$src" ]; do d="$(cd -P "$(dirname "$src")" && pwd)"; src="$(readlink "$src")"; case "$src" in /*) ;; *) src="$d/$src" ;; esac; done
 case "$src" in */*) d="${src%/*}" ;; *) d=. ;; esac
+# THE MESH RUN CACHE's fast path (scripts/mesh-fast, sourced here so a cached `vs mesh` starts no second bash and forks
+# no `stat`: the C embedder checks the entry; MEASURED race-nk LOG 2026-11-16 8:20 PM ET: bin/vs mesh hello 11.93-12.07 ms
+# against vs-embed direct 5.84). It returns when it cannot decide, and the leg runs as before.
+if [ "${1:-}" = mesh ]; then . "$d/../scripts/mesh-fast" && _mesh_fast "$d/.." "$d/../scripts/vs-wasm-leg" "${@:2}"; fi
 exec bash "$d/../scripts/vs-wasm-leg" --cli "$@"

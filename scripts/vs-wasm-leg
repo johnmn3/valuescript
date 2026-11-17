@@ -424,57 +424,22 @@
 #   vs-wasm-leg --self-test               the assertions at the bottom; exit 0 when every one holds
 set -uo pipefail
 
-# THE COMPILER'S SWITCHES (env words the guest reads: they change the emitted module) — one definition, read by
-# guest_env_args, compile_cache_key and THE MESH RUN CACHE
-GUEST_SWITCHES=(VS_ROW_TRACE VS_F1 VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_RUNG VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_F6_LINES)
-# THE MESH RUN CACHE — FAST PATH (2026-11-16, race-nk): `vs mesh <file.vs> [--workers N] [--host embed] [-- args…]` whose
-# entry stands runs the cached thread-transformed module on the C embedder (`vs-embed mesh`, term/hosts/c/mesh.c) with
-# no compile, no transform and no parse of the rest of this file. cli_mesh (the slow path, below) writes the entry after
-# a compile and a transform: <cache>/vs/mesh-run/<key>/ holds prog.threads.wasm (+ its .tcb.json), `paths` (the program,
-# every library its lib_chain read, the builder, the core and its module index, this launcher, the thread transform and
-# the embedder, one a line) and `stats` (their `stat -c '%n %d %i %s %y'` at write time). <key> = the program's absolute path
-# (the entry's directory name; `switches` holds THE COMPILER'S SWITCHES' values it was compiled under). A hit is ONE stat call whose output equals `stats` byte for byte; anything
-# else — an edited program or library, a new pair, a new launcher — is the slow path, which rewrites the entry. Not in
-# the key: the composed preludes' own sources (compile_cache_key's `prelude` row); a prelude edit with no builder or
-# launcher change is served the old module — VS_MESH_RUN_CACHE=0 turns the cache off. MEASURED (race-nk LOG): the
-# launcher layers this skips cost `bin/vs --version` 30 ms, the compile cache's builder hash 20 ms, the transform 57 ms.
-# It stands ABOVE VSROOT and the rest of the file: bash reaches it after the header comments alone.
-if [ "${1:-}" = --cli ] && [ "${2:-}" = mesh ] && [ "${VS_MESH_RUN_CACHE:-1}" != 0 ]; then
-  # this file's root from $0 by string ops alone (VSROOT below spends a dirname and a subshell, ~2 ms, MEASURED)
-  case "$0" in */*) _vr="${0%/*}/.." ;; *) _vr="$(dirname "$(command -v "$0")")/.." ;; esac
-  _mf=""; _mw=""; _mh=embed; _mx=0; _ma=()
-  _i=3
-  while [ $_i -le $# ]; do
-    _a="${!_i}"
-    case "$_a" in
-      --workers) _i=$((_i + 1)); _mw="${!_i:-}" ;;
-      --host)    _i=$((_i + 1)); _mh="${!_i:-}" ;;
-      -q|--quiet) ;;
-      --)        _ma=("${@:$((_i + 1))}"); break ;;
-      -*)        _mx=1; break ;;
-      *)         [ -z "$_mf" ] && _mf="$_a" || { _mx=1; break; } ;;
-    esac
-    _i=$((_i + 1))
-  done
-  if [ "$_mx" = 0 ] && [ "$_mh" = embed ] && [ -n "$_mf" ] && [ -f "$_mf" ] && [ -x "$_vr/term/hosts/c/vs-embed" ]; then
-    # builtins only up to the one stat (no realpath, no hash process): the entry is named by the program's absolute
-    # path as given, and holds the switch values it was compiled under (`switches`), compared here
-    case "$_mf" in /*) _mk="$_mf" ;; *) _mk="$PWD/$_mf" ;; esac
-    _sw=""; for _n in "${GUEST_SWITCHES[@]}"; do _sw="$_sw ${_n}=${!_n:-}"; done
-    _md="${XDG_CACHE_HOME:-$HOME/.cache}/vs/mesh-run/${_mk//\//%}"
-    _ms=""; _mt=""
-    # read -d '' (no subshell; `$(< f)` forks one, ~1 ms MEASURED); the files end without a newline only where noted
-    if [ -f "$_md/paths" ] && [ -f "$_md/stats" ] && [ -f "$_md/switches" ] && [ -f "$_md/prog.threads.wasm" ] \
-       && { IFS= read -r -d '' _ms < "$_md/switches"; [ "$_ms" = "$_sw" ]; }; then
-      mapfile -t _mp < "$_md/paths"
-      IFS= read -r -d '' _mt < "$_md/stats"
-      if [ "$(stat -c '%n %d %i %s %y' "${_mp[@]}" 2>/dev/null)" = "${_mt%$'\n'}" ]; then
-        [ -n "$_mw" ] || _mw="$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)"
-        exec "$_vr/term/hosts/c/vs-embed" mesh "$_md/prog.threads.wasm" --workers "$_mw" ${_ma[@]+-- "${_ma[@]}"}
-      fi
-    fi
-  fi
-fi
+# THE COMPILER'S SWITCHES (GUEST_SWITCHES: env words the guest reads, read by guest_env_args, compile_cache_key and THE
+# MESH RUN CACHE) and THE MESH RUN CACHE's FAST PATH (_mesh_fast) live in scripts/mesh-fast — one copy, sourced by bin/vs
+# before any second bash and here. THE MESH RUN CACHE (2026-11-16, race-nk): `vs mesh <file.vs> [--workers N] [--host
+# embed] [-- args…]` whose entry stands runs the cached thread-transformed module on the C embedder (`vs-embed mesh`,
+# term/hosts/c/mesh.c) with no compile, no transform and no parse of the rest of this file. cli_mesh (the slow path,
+# below) writes the entry after a compile and a transform: <cache>/vs/mesh-run/<key>/ holds prog.threads.wasm (+ its
+# .tcb.json), `paths` (the program, every library its lib_chain read, the builder, the core and its module index, this
+# launcher, the thread transform and the embedder, one a line), `stats` (their `stat -c '%n %d %i %s %y'` at write
+# time) and `switches` (THE COMPILER'S SWITCHES' values it was compiled under). <key> = the program's absolute path. A
+# hit is the switches equal (bash builtins, mesh-fast) and the stat signature equal byte for byte (`vs-embed mesh
+# --cache-entry`, run_cache_hit: stat(2), no `stat` process); a miss there execs this file's slow path with
+# VS_MESH_RUN_CACHE_SKIP=1. Not in the key: the composed preludes' own sources (compile_cache_key's `prelude` row); a
+# prelude edit with no builder or launcher change is served the old module — VS_MESH_RUN_CACHE=0 turns the cache off.
+case "$0" in */*) _vsfast="${0%/*}" ;; *) _vsfast="$(dirname "$(command -v "$0")")" ;; esac
+. "$_vsfast/mesh-fast"
+if [ "${1:-}" = --cli ] && [ "${2:-}" = mesh ]; then _mesh_fast "$_vsfast/.." "$0" "${@:3}"; fi
 VSROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # LIBS_DIR — the libraries beside vs/ in the repository vs/ is nested in (<repo>/libs, each laid out as the
 # repository it will be extracted to: libs/README.md): every libs/<lib>/src is a library root after <vsroot>/src, so
