@@ -307,3 +307,8 @@ by-name apply instead of the arity error — a kernel-port edit (re-encode + lan
   (session_prelude_filter + scripts/vs-session-merge; the conflicting hunk kept the 1brc line's evolved compile_session).
 - **CP2 change list, frozen: the reader's `vs` dialect (one reader.vs form). Records-only landing over CP1.**
   boot.sh now exports VS_HOST_ROOTS=<cohost src>.
+
+## 2026-11-16 9:57 PM ET — PAIR CP2 LANDED (CP1 + the reader's vs dialect)
+mint reader.vs 21.0 s · records check 10,166 definitions stale 0 doubled 0 · byform-link 9 min 4 s · SPEED-GATE new 6fa537d0
+5.22 s · previous 1a796d99 5.77 s · ratio 0.90 PASS. **CP2 = builder 6fa537d001dfd69c, core 1d9c3f5ee18635ff** (kernel
+533eb891, runtime 7173432c unchanged). Installed on this branch (cp2/pair/MANIFEST.sha256).
