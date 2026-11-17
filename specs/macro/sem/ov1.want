@@ -1,0 +1,2 @@
+SEM [:int 4] [:obj x] [[:obj :k] [:obj :k]]
+EXIT 0

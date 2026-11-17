@@ -2084,7 +2084,7 @@ attach_end() {
 # single = 1: THE MINIMAL CORE's compile — one window over the whole file, no `WINDOWED` receipt, and a window that dies
 # is the compile's own failure (never halved)
 compile_windowed() {
-  if [ "${VS_CLI_HOST:-}" = embed ] && [ "${VS_CLI_COMPILE:-}" = session ]; then compile_session "$1"; return $?; fi
+  if session_route "$1"; then compile_session "$1"; return $?; fi
   local file="$1" single="${2:-0}"
   [ -f "$file" ] || die "no such program file: $file" 2
   check_env
@@ -2277,6 +2277,7 @@ cli_file_verb() {   # <mode> <args…>
 # prelude load at all (the no-prelude shape, measured sound).
 session_prelude_filter() {
   local pre="$1" src="$2" out="$3" map="${1%.vs}.map"
+  [ "${VS_SESSION_PRELUDE:-}" = whole ] && return 1   # a measurement switch: the prelude staged whole, nothing dropped
   [ -f "$map" ] || return 1
   local drops=" " l
   while IFS= read -r l; do [ -n "$l" ] && drops="$drops$l "; done < <(lib_chain "$src")
@@ -2305,7 +2306,71 @@ session_prelude_filter() {
   [ "$kept" = 1 ] || return 2
   return 0
 }
-# compile_session <src> — THE SESSION AS THE COMPILE (model-migration U2.4 K1): under VS_CLI_HOST=embed VS_CLI_COMPILE=session,
+# ── THE MACRO ROUTE (the macro lane, S4): a source that defines a user macro compiles through THE SESSION, by itself ──
+# A user macro expands only through its own fn, loaded into the running compiler (analyzer.vs mx-expand), so a compile
+# whose source — the file or a library its requires name — holds a `defmacro` takes compile_session without being told:
+# no VS_CLI_HOST / VS_CLI_COMPILE / VS_CLI_SESSION_IMAGE. MEASURED before (2026-11-16, pair 13 and R4): the plain compile
+# of such a file stopped `X … macroexpand: the macro <ns>/<name> is not loaded`, rc 75. Every other source keeps the
+# compile it had. VS_CLI_HOST=embed VS_CLI_COMPILE=session still sends any source there.
+# macro_source <src> — rc 0 when <src> or a file of its require chain (lib_chain) spells a defmacro form
+macro_source() {
+  local f
+  grep -qE '\(defmacro([[:space:]]|$)' "$1" 2>/dev/null && return 0
+  while IFS= read -r f; do
+    [ -n "$f" ] && grep -qE '\(defmacro([[:space:]]|$)' "$f" 2>/dev/null && return 0
+  done < <(lib_chain "$1" 2>/dev/null)
+  return 1
+}
+session_route() {
+  [ "${VS_CLI_HOST:-}" = embed ] && [ "${VS_CLI_COMPILE:-}" = session ] && return 0
+  macro_source "$1"
+}
+# macro_image — the image THE SESSION of a compile runs in: a `:redef` link of the tree's records with its .symtab beside
+# it (docs/procedure.md §1.1, the dev image), found without being named:
+#   VS_CLI_SESSION_IMAGE when set (a lane's own link);
+#   else the one landed beside the pair, <pair dir>/valuescript-dev.wasm, when a landing ships it;
+#   else this box's, <cache>/vs-hosts/dev-image/<the pair's sha16>-<the records tree's git id>/byform.wasm — linked there
+#   ONCE by the tree's own link (toolchain/byform-link, BYFORM_LINK_POLICY=redef: MEASURED 618 s on a 4-core box, said on stderr)
+#   when absent, then found by every later compile on the box.
+# Prints the image's path; rc 1, the reason on stderr, when there is none and none can be linked (no records tree).
+macro_image() {
+  if [ -n "${VS_CLI_SESSION_IMAGE:-}" ]; then printf '%s\n' "$VS_CLI_SESSION_IMAGE"; return 0; fi
+  local d c key rid
+  d="$(dirname "$ARTIFACT")/valuescript-dev.wasm"
+  if [ -f "$d" ] && [ -f "${d%.wasm}.symtab" ]; then printf '%s\n' "$d"; return 0; fi
+  key="$(sha256sum < "$ARTIFACT" | cut -c1-16)"
+  rid="$(git -C "$VSROOT" rev-parse HEAD:records 2>/dev/null | cut -c1-16)"
+  c="${XDG_CACHE_HOME:-$HOME/.cache}/vs-hosts/dev-image/$key-${rid:-norev}"
+  if [ ! -f "$c/byform.wasm" ] || [ ! -f "$c/byform.symtab" ]; then macro_image_link "$c" || return 1; fi
+  printf '%s\n' "$c/byform.wasm"
+}
+# macro_image_link <cache dir> — the dev image linked from the tree's records into <cache dir>, by the procedure's own
+# two commands (linkstream, byform-link under :redef), run through the layout the toolchain names its files in:
+# <root>/vs is this tree (a RELATIVE link, .work/dev-image/vs -> ../..: WASI refuses an absolute one). Each link has a
+# work dir of its own; the finished image is moved into place whole, so two compiles linking at once both end with one.
+macro_image_link() {
+  local c="$1" root w rc
+  if [ ! -d "$VSROOT/records" ] || [ ! -x "$VSROOT/toolchain/byform-link" ]; then
+    echo "vs: a user macro needs the macro image (a :redef link of the records tree), and this tree has no records to link it from" >&2
+    return 1
+  fi
+  root="$VSROOT/.work/dev-image"; w="work.$$"
+  mkdir -p "$root" && ln -sfn ../.. "$root/vs" || { echo "vs: the macro image: cannot make $root" >&2; return 1; }
+  echo "vs: linking the macro image for this builder, once (a :redef link of the tree's records; 618 s on a 4-core box, 2026-11-17): $c" >&2
+  ( cd "$root" && mkdir -p "$w" \
+      && python3 vs/toolchain/records.py linkstream vs/records "$w/stream" > "$w/link.out" 2>&1 \
+      && BYFORM_LINK_POLICY=redef KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$w/link" "$w/stream" >> "$w/link.out" 2>&1 ); rc=$?
+  if [ "$rc" != 0 ] || [ ! -f "$root/$w/link/byform.wasm" ] || [ ! -f "$root/$w/link/byform.symtab" ]; then
+    echo "vs: the macro image did not link (rc $rc): $root/$w/link.out" >&2; tail -3 "$root/$w/link.out" >&2
+    return 1
+  fi
+  mkdir -p "$(dirname "$c")" "$c.$$" && cp "$root/$w/link/byform.wasm" "$root/$w/link/byform.symtab" "$c.$$/" \
+    && { [ ! -f "$root/$w/link/byform.names" ] || cp "$root/$w/link/byform.names" "$c.$$/"; } || { rm -rf "$c.$$"; return 1; }
+  if ! mv -T "$c.$$" "$c" 2>/dev/null; then rm -rf "$c.$$"; fi   # another compile's link landed first: its image stands
+  rm -rf "$root/$w"
+  [ -f "$c/byform.wasm" ] && [ -f "$c/byform.symtab" ]
+}
+# compile_session <src> — THE SESSION AS THE COMPILE (model-migration U2.4 K1): for a source THE MACRO ROUTE sends here, or any under VS_CLI_HOST=embed VS_CLI_COMPILE=session,
 # <src> is compiled by the builder as THE SESSION in THE MACROS POSTURE (boot.vs: `session lazy macros <name>` — each defmacro
 # loaded before the forms after it, every other form emitted as a compile emits it), `load` → `emit` → `dump` under
 # vs-embed, and the dump linked by the compile's own link step (link_stream) into <src dir>/<stem>.wasm. The composed
@@ -2314,6 +2379,9 @@ session_prelude_filter() {
 # compile_windowed, so compile, run, test and -e all take it. Named, not made: a compile's foreign --dirs (java libs,
 # :require-wasm modules) are not preopened here.
 # A stage's E row or a trapped image is the compile's failure: its rows on stderr, rc 1.
+# session_done <dir> — the session compile's scratch dir removed, or, under VS_SESSION_KEEP=1, kept and named on stderr
+# (its rows, the embedder's stderr, the staged sources, p.rec: a failed session's trap is read from them)
+session_done() { if [ "${VS_SESSION_KEEP:-0}" = 1 ]; then echo "vs: compile: session: kept $1" >&2; else rm -rf "$1"; fi; }
 compile_session() {
   local src="$1" stem lk ses e rows rc
   stem="$(basename "${src%.*}")"
@@ -2335,10 +2403,27 @@ compile_session() {
       pl=vs-session-pre.vs
     fi
   fi
+  # THE SESSION'S IMAGE AND ITS LOADS. A defmacro's fn is loaded into the running compiler and called there, which takes
+  # two things the shipped pair's default does not give: a `:redef` link (every cross-form call through the callee's
+  # Var — docs/procedure.md §1.1, the dev image; on the `:direct` pair the load's call traps) and the C host's
+  # per-record loader (`--exec-load abi`; its default, `link`, re-links the image per load). MEASURED 2026-11-16 on
+  # release/vs 03afb7404, wasmtime 45.0.1, a three-form program (ns, defmacro, one call), fresh directory each:
+  #   the shipped pair, default loads      trap after 232 s (`X 4 0 0 0`, the image spinning to 2 GiB)
+  #   the shipped pair, --exec-load abi    `E 1 2 5 … mp.main/twice` (the load's call trapped)
+  #   the dev image,    default loads      `X 4 0 0 0`
+  #   the dev image,    --exec-load abi    rc 0 in 1 s, p.rec written
+  # So the session compile runs in VS_CLI_SESSION_IMAGE (a `:redef` link of the tree's records, its .symtab beside it:
+  # `BYFORM_LINK_POLICY=redef toolchain/byform-link <work> <stream>`), with the per-record loader. Unset, the image is
+  # macro_image's (above): the landed one, else this box's, linked once. The program is still linked over the shipped
+  # core by the shipped builder (link_stream): the image only compiles.
+  local img cw
+  img="$(macro_image)" || { session_done "$lk"; die "compile: no macro image for THE SESSION (see above)" 3; }
+  [ -f "$img" ] || die "VS_CLI_SESSION_IMAGE: no such image: $img" 3
+  cli_embed_cwasm > /dev/null; cw="${XDG_CACHE_HOME:-$HOME/.cache}/vs-hosts/vs-embed/$(sha256sum < "$img" | cut -c1-16).cwasm"
   n=$(printf '%s' "$stem.vs" | wc -c)
   { [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
     printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
-    | "$e" --cwasm "$(cli_embed_cwasm)" --dir "$ses::/" "$ARTIFACT" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
+    | "$e" --exec-load abi --cwasm "$cw" --dir "$ses::/" "$img" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
   # The dump's record stream is p.rec (boot.vs $pair_dump, written by the session's `dump` request); the
   # d<unit>.rec files beside it are ses_pub's per-unit DELTAS, not the compile's product. The session's `quit`
   # after a complete dump traps `unreachable`, rc 134 with a bare `X 4 0 0 0` — the dump is whole, the trap is
@@ -2352,15 +2437,15 @@ compile_session() {
   if grep -qE '^D 1 ' "$rows" && grep -qE '^D 3 ' "$rows" && [ -f "$rec" ] && ! grep -qE '^E ' "$rows"; then rc=0; fi
   if [ "$rc" != 0 ] || grep -qE '^E ' "$rows" || [ ! -f "$rec" ]; then
     [ -f "$rec" ] || echo "vs: session compile of $src produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)" >&2
-    grep -E '^(V|E|X|D) ' "$rows" >&2; grep -v '^W ' "$lk/err" >&2; rm -rf "$lk"; return 1
+    grep -E '^(V|E|X|D) ' "$rows" >&2; grep -v '^W ' "$lk/err" >&2; session_done "$lk"; return 1
   fi
-  cp "$rec" "$lk/$stem.rec" || { rm -rf "$lk"; return 1; }
+  cp "$rec" "$lk/$stem.rec" || { session_done "$lk"; return 1; }
   # p.rec's records are positional (record i <-> m<i>.wasm in $ses, which is $lk/r0 — link_stream's layout
   # already), so no renumber: vs-session-renumber exists for a bare DELTA stream linked by hand, and the
   # program reader reads a delta's tag 3/5/6/7 rows but binds none of their session semantics (bank 16).
   VS_SOURCEMAP=0 link_stream "$lk" "$stem"; rc=$?
   [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && mv -f "$lk/$stem.wasm" "$(dirname "$src")/$stem.wasm"
-  rm -rf "$lk"; return "$rc"
+  session_done "$lk"; return "$rc"
 }
 compile_here() {
   local src="$1" argv=() w e rc stem

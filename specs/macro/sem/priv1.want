@@ -1,0 +1,5 @@
+SEM 42
+SEM 42
+EXIT 1
+ERR Syntax error (IllegalStateException) compiling at (priv1.vs:7:16).
+ERR2 var: #'sem.priv1a/pm is not public
