@@ -5,7 +5,7 @@
 # keeps it); each restart is a cached run.
 P=$1; IN=$2; OUT=$3
 export PATH=$HOME/.local/bin:$HOME/.local/opt/wabt-1.0.39/bin:$PATH
-VS=/home/user/valuescript/bin/vs
+VS=${VS_BIN:-/home/user/valuescript/bin/vs}
 : > "$OUT"
 s=0
 for round in $(seq 1 200); do
