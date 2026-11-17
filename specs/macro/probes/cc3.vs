@@ -1,0 +1,7 @@
+(ns cc3.main)
+(defmacro m1 [] 1)
+(def a1 (.indexOf "hello" "l"))
+(def a2 (.substring "hello" 1 3))
+(def a3 (.toLowerCase "ABC"))
+(def a4 (.startsWith "hello" "he"))
+(println "CC3" a1 a2 a3 a4)
