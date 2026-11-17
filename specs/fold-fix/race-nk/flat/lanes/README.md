@@ -9,8 +9,9 @@ And then we'll let you collate the landing." The plan these lanes implement: ../
 | U1 | 1 | 1 — the VS flat map, full API | valuescript · /home/user/w/wt/u1 · flat-u1 | U1-vs-full-api.md | status/U1.md |
 | U2a | 1 | 2 — eve.flat-io: the seam, portable, chunk.cljc over it, conformance, the lookup | atom.broker (eve) · /home/user/w/eve-u2a · flat-u2a | U2a-flat-io-seam.md | status/U2a.md |
 | U2b | 1 | 2 — eve.flat-io: the JVM and JS fast implementations, the three-host bench | atom.broker (eve) · /home/user/w/eve-u2b · flat-u2b | U2b-flat-io-fast.md | status/U2b.md |
-| U3 | 2 | 3 — flat-io/vs, eve's flat layer on VS | both | U3-eve-flat-on-vs.md | status/U3.md |
-| U4 | 2 | 4 — deftype / defrecord flat sisters, field reads as loads | both | U4-deftype-sisters.md | status/U4.md |
+| U3 | 2 | 3 — eve on VS (the session's cons-cell trip and form-749 trap), flat-io/vs, eve's flat tests on VS | valuescript · /home/user/w/wt/u3 · flat-u3; eve · /home/user/w/eve-u3 · flat-u3 | U3-eve-flat-on-vs.md | status/U3.md |
+| U4a | 2 | 4 — eve's sisters over eve.flat-io on the JVM, bb and Node; flatx with record values | atom.broker (eve) · /home/user/w/eve-u4a · flat-u4a | U4-deftype-sisters.md §U4a | status/U4a.md (eve: doc/flat/lanes/status/) |
+| U4b | 2 | 4 — VS: a record-valued fold on the flat path; a field read on a cursor row as one load | valuescript · /home/user/w/wt/u4b · flat-u4b | U4-deftype-sisters.md §U4b | status/U4b.md |
 
 The seam's contract, which U2a, U2b and U3 implement and U1's core forms already follow: CONTRACT-flat-io.md.
 
