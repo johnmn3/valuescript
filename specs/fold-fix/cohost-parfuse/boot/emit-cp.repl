@@ -1,0 +1,137 @@
+;; emit-cp.repl — THE EMITTER for a recorded cohost-on-VS run (atom.broker docs/vs-cohost/perf/emit.repl, 11-07, generalized):
+;; the recorded events `ev` (cohost.boot/snapshot-stop! after a boot! with :record? true and the program's eval-str) become ONE
+;; .vs program — a module per recorded namespace, in the order the run first touched it:
+;;   cohost.core   stock core.clj as cohost's codemod rewrote it, the host takes replayed (snap-take!), its shim dispatchers
+;;                 (dot$ / is$ / cast$, every module's) as its own defs — emit.repl's rules, without the 11-07 probes
+;;   <lib ns>      a stock library cohost booted for the program (clojure.string → cohost.string), its defs excluded from
+;;                 the core refer so they are its own
+;;   <program ns>  the program's forms, as cohost's loader rewrote them
+;; Every macro call is expanded HERE through cohost.core's own macro vars (a plain `vs compile` loads no user macro), and each
+;; expansion goes through the codemod again (emit.repl's rule). A non-core module keeps VS's clojure.core referred: the codemod
+;; spells every stock reference qualified (cohost.core/… , cohost.string/…), so a bare name left is a special or a local —
+;; and the fold walk's emit-names gate (analyzer.vs f1-emit-names-ok?) sees VS's own < inc + = there.
+;; Runs in the session that recorded (the booted core answers mx-all). Writes `emit-out`. Tooling, not product code.
+(defn bare [x] (if (and (map? x) (contains? x :cohost.snap/val)) (:cohost.snap/val x) x))
+(defn pr-m [x]
+  (cond
+    (and (map? x) (contains? x :cohost.snap/regex)) (str "#" (pr-str (:cohost.snap/regex x)))
+    (and (map? x) (contains? x :cohost.snap/meta)) (str "^" (pr-m (:cohost.snap/meta x)) " " (pr-m (:cohost.snap/val x)))
+    (and (or (symbol? x) (seq? x) (vector? x)) (seq (meta x))) (str "^" (pr-m (meta x)) " " (pr-m (with-meta x nil)))
+    (seq? x) (str "(" (clojure.string/join " " (map pr-m x)) ")")
+    (vector? x) (str "[" (clojure.string/join " " (map pr-m x)) "]")
+    (set? x) (str "#{" (clojure.string/join " " (map pr-m x)) "}")
+    (map? x) (str "{" (clojure.string/join " " (map (fn [e] (str (pr-m (key e)) " " (pr-m (val e)))) x)) "}")
+    :else (pr-str x)))
+(defn wrap-src [t0]   ;; no line past ~600 characters where a break is legal (emit.repl: the launcher's scans are quadratic)
+  (let [t (vec t0) n (count t)]
+    (loop [i 0 col 0 ins false out []]
+      (if (>= i n)
+        (clojure.string/join "" out)
+        (let [c (nth t i)]
+          (cond
+            (and ins (= c \\)) (recur (+ i 2) (+ col 2) true (conj out c (if (< (inc i) n) (nth t (inc i)) "")))
+            (= c \") (recur (inc i) (inc col) (not ins) (conj out c))
+            (and (not ins) (= c \space) (> col 600)) (recur (inc i) 0 false (conj out \newline))
+            :else (recur (inc i) (inc col) ins (conj out c))))))))
+(defn decode [x]
+  (cond (and (map? x) (contains? x :cohost.snap/val)) (with-meta (decode (:cohost.snap/val x)) (decode (:cohost.snap/meta x)))
+        (and (map? x) (contains? x :cohost.snap/regex)) x
+        (seq? x) (apply list (map decode x))
+        (vector? x) (mapv decode x)
+        (map? x) (into {} (map (fn [e] [(decode (key e)) (decode (val e))]) x))
+        (set? x) (set (map decode x))
+        :else x))
+(defn setmacro-name [f] (when (and (seq? f) (= 'cohost.shim/dot$setMacro (first f)) (seq? (second f)) (= 'var (first (second f)))) (bare (second (second f)))))
+(def setmacro-names (set (keep (fn [e] (when (= :form (:op e)) (setmacro-name (decode (:form e))))) ev)))
+(defn fn-head? [h] (contains? #{'fn 'fn* 'clojure.core/fn} h))
+(defn to-defmacro [f]
+  (let [nm (bare (second f)) init (nth f 2)]
+    (if (contains? #{'defmacro 'defn} nm)
+      nil
+      (let [more (rest init) more (if (symbol? (first more)) (rest more) more)
+            arities (if (vector? (first more)) [more] more)
+            arities' (map (fn [a] (apply list (vec (drop 2 (first a))) (rest a))) arities)]
+        (apply list 'defmacro nm arities')))))
+(def rw-ctx (cohost.boot/make-ctx))
+(defn mx-all [f]
+  (cond
+    (and (seq? f) (= 'quote (first f))) f
+    (seq? f) (let [h (first f)
+                   f' (if (and (symbol? h) (= "cohost.core" (namespace h))) (with-meta (cons (symbol (name h)) (rest f)) (meta f)) f)
+                   mv (let [h' (first f')]
+                        (when (and (symbol? h') (nil? (namespace h')))
+                          (let [v (cohost.adapter/with-ns 'cohost.core (fn [] (ns-resolve 'cohost.core h')))]
+                            (when (and v (cohost.adapter/macro-var? v) (fn? (var-get v))) v))))
+                   e (if mv
+                       (apply (var-get mv) f' nil (rest f'))
+                       (cohost.adapter/with-ns 'cohost.core (fn [] (macroexpand-1 f'))))]
+               (if (= e f')
+                 (with-meta (apply list (map mx-all f)) (meta f))
+                 (mx-all (cohost.rewrite/rewrite rw-ctx e))))
+    (vector? f) (with-meta (mapv mx-all f) (meta f))
+    (map? f) (with-meta (into {} (map (fn [e] [(mx-all (key e)) (mx-all (val e))]) f)) (meta f))
+    (set? f) (with-meta (set (map mx-all f)) (meta f))
+    :else f))
+(defn strip-inline-arities [f]   ;; a set literal in a def's meta traps VS's compile (emit.repl: :inline-arities always dropped)
+  (if (and (seq? f) (contains? #{'def 'defn 'defn-} (first f)) (symbol? (second f)) (seq (meta (second f))))
+    (let [nm (second f) m (dissoc (meta nm) :inline-arities)]
+      (with-meta (apply list (first f) (with-meta nm (if (seq m) m nil)) (nnext f)) (meta f)))
+    f))
+(defn drop-setmacro [f]
+  (cond (and (seq? f) (= 'cohost.shim/dot$setMacro (first f))) nil
+        (seq? f) (with-meta (apply list (map drop-setmacro f)) (meta f))
+        (vector? f) (with-meta (mapv drop-setmacro f) (meta f))
+        :else f))
+(defn form-src [f]
+  (cond
+    (setmacro-name f) nil
+    (and (seq? f) (= 'def (first f)) (contains? setmacro-names (bare (second f))) (seq? (nth f 2 nil)) (fn-head? (first (nth f 2))))
+    (let [m (to-defmacro f)] (when m (pr-m m)))
+    :else (pr-m (drop-setmacro (strip-inline-arities (cohost.rewrite/rewrite rw-ctx (mx-all f)))))))
+(def def-heads #{'def 'defn 'defn- 'defonce 'defmacro 'defmulti 'definline 'deftype 'defprotocol 'defrecord})
+(defn def-name [f] (when (and (seq? f) (contains? def-heads (first f))) (let [n (bare (second f))] (when (symbol? n) n))))
+;; the modules, in the order the run first touched each namespace (an event with no :ns — a host take, an instance test,
+;; a scan — is the core's)
+(defn ev-ns [e] (str (or (:ns e) "cohost.core")))
+(def mod-order (distinct (map ev-ns ev)))
+(println "EMIT: events" (count ev) "modules" (pr-str mod-order))
+(defn mod-body [nsn]
+  (keep (fn [e] (when (= nsn (ev-ns e))
+                  (case (:op e)
+                    :form (form-src (decode (:form e)))
+                    :host (str "(cohost.boot/snap-take! (quote " (:sym e) "))")
+                    nil)))
+        ev))
+(def bodies (into {} (map (fn [n] [n (vec (mod-body n))]) mod-order)))
+(defn mod-defined [nsn] (distinct (keep (fn [e] (when (and (= nsn (ev-ns e)) (= :form (:op e))) (def-name (decode (:form e))))) ev)))
+(def core-defined (filter (fn [s] (ns-resolve 'clojure.core s)) (mod-defined "cohost.core")))
+(def all-text0 (clojure.string/join "\n" (mapcat (fn [n] (get bodies n)) mod-order)))
+(defn token->class [t] (clojure.string/replace t "_" "."))
+(def is-classes (into {} (map (fn [e] [(clojure.string/replace (str (:class e)) "." "_") (str (:class e))]) (filter (fn [e] (= :is (:op e))) ev))))
+(defn dispatcher-def [kind nm]
+  (case kind
+    "dot$" (if (ns-resolve 'cohost.shim (symbol (str "-" nm)))
+             (str "(def dot$" nm " (cohost.shim/dot \"" nm "\" cohost.shim/-" nm "))")
+             (str "(def dot$" nm " (cohost.shim/dot \"" nm "\" (cohost.shim/missing-method (quote " nm "))))"))
+    "is$" (str "(def is$" nm " (fn [x] (cohost.shim/instance-of? (quote " (get is-classes nm (token->class nm)) ") x)))")
+    "cast$" (str "(def cast$" nm " (fn [x] (cohost.shim/check-cast (quote " (token->class nm) ") x)))")))
+(def disp-names (distinct (map (fn [m] [(re-find #"^[a-z]+\$" (subs m 12)) (subs m (+ 12 (count (re-find #"^[a-z]+\$" (subs m 12)))))])
+                              (re-seq #"cohost\.shim/(?:dot|is|cast)\$[A-Za-z0-9_$]+" all-text0))))
+(def dots (map (fn [[k nm]] (dispatcher-def k nm)) (remove (fn [[k nm]] (= nm "setMacro")) disp-names)))
+(defn mod-text [nsn]
+  (let [body (clojure.string/join "\n" (map wrap-src (get bodies nsn)))]
+    (if (= nsn "cohost.core")
+      (str "(ns cohost.core\n  \"GENERATED by specs/fold-fix/cohost-parfuse/boot/emit-cp.repl: stock clojure.core (1.12.0) as cohost's codemod rewrote it on ValueScript, replayed AOT\"\n"
+           "  (:refer-clojure :exclude [" (clojure.string/join " " (map str core-defined)) "])\n"
+           "  (:require [cohost.hosts.vs] [cohost.boot] [cohost.shim] [cohost.adapter]))\n"
+           (clojure.string/join "\n" dots) "\n\n"
+           (clojure.string/replace body #"cohost\.shim/((?:dot|is|cast)\$)" "$1"))
+      (let [own (filter (fn [s] (ns-resolve 'clojure.core s)) (mod-defined nsn))]
+        (str "\n\n;; ── " nsn " (recorded) ──\n(ns " nsn
+             (if (seq own) (str "\n  (:refer-clojure :exclude [" (clojure.string/join " " (map str own)) "])") "")
+             "\n  (:require [cohost.core]" (if (and (not= nsn "cohost.string") (contains? (set mod-order) "cohost.string")) " [cohost.string]" "") "))\n"
+             (clojure.string/replace body #"cohost\.shim/((?:dot|is|cast)\$)" "cohost.core/$1"))))))
+(def emit-text (clojure.string/join "" (map mod-text mod-order)))
+(spit emit-out emit-text)
+(println "EMIT: written" (count emit-text) "bytes to" emit-out "· forms per module" (pr-str (into {} (map (fn [n] [n (count (get bodies n))]) mod-order))) "· dispatchers" (count dots))
+(println "STAGE emit done")
