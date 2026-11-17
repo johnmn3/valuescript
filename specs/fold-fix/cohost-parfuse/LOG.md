@@ -608,3 +608,11 @@ compile with no trap. So the reading works and the image's link walk dies in the
   pair 16's (or R8's, byte-equal) — so those optimizations ran over the builder's own code. Probe H: CP5's intended
   sources minted by pair 13's builder (4b90c246c) into a root seeded with the kernel ports only (b35b5bb0 of record), the
   three changed ports re-encoded by it, checked, linked, the core verb. Running from 3:05 PM ET (~35 min).
+- 3:42 PM ET — **probe H → CORE-TRAPS**: CP5's sources minted by pair 13's builder (the race lane's minter) into a fresh
+  root (mint 950 s; check 10,267 · stale 0 · doubled 0, b35b5bb0 of record), ports re-encoded by it, linked: the same trap.
+  Eliminated, each by a clean experiment: the kernel sources, the ports, every changed corpus source (probe F: the tree's
+  sources = R8's), the minter (pair 16 / R8 / pair 13), the installed builder at link, the drop list. So this box's method
+  does not reproduce R8 FROM R8's OWN SOURCES. No committed .wasm input differs from origin/1brc; the one remaining
+  difference the link reads is scripts/vs-wasm-leg — byform-link's tools are compiled through its `--tool` compile
+  (toolchain/tool-pair tool_wasm), and this tree's launcher carries the vs-cohost line's composition changes and this
+  lane's quoted-require rule. Probe I: probe F's records with origin/1brc's launcher too — running from 3:44 PM ET.
