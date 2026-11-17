@@ -1085,3 +1085,23 @@ fold's area (the other lane's by rule 2), exactly:
 Checked against 1brc's tail (fetched now, cc1bfe290, last entry ~00:40 ET): no claim names these forms; its pair-17 list
 (slot-indexed chunk fold, key-hash mix, parallel merge finalize in __row-try) is frozen but not landed there. If pair 17
 mints rd-tpl-19 / rd-tpl-20 first, R9 takes its records and re-applies U4b's edits over them (rule 2: first poster mints).
+
+## 2026-11-17 10:13 AM ET — wave 2: U4b COLLATED (merge 80279cd6e); its chunk re-derived through eve's own reader
+U4b (flat-u4b, 9 commits, ledger flat/lanes/status/U4b.md) — measured on R8 BEFORE any change: the record-valued
+vanilla takes NO ROW site (`F1-OFF ? purity fold-chunk`: F1 has no verdict for vs.core/rt-typed-t, the record ctor's
+body); as written v500k 30.4 s and m5 ~311 s at 1w (answers = cfast's). The change (analyzer + core, as source): F1
+pure on rt-typed-t; the ROW plan accepts (->T a b c d) with (:f s) / (.-f s) / (get s :f) slots, fields in declaration
+order = the tuple's columns; plan size 8 (the row type); the record ctor joins the identity-capture / no-shift check;
+__row-flat writes the type key into the chunk's type table (FORMAT-V1 §6); a typed chunk's row reads whole as the
+record; a cursor site's field read is the row's load behind one compare (nt__fc). FlatMap keeps its two-field shape
+( unchanged), so no program_runtime and no kernel change.
+Its evidence (probe route, R8 pair — the analyzer's own rewrite is NOT yet run; that is the landing's): answers = cfast's
+(v500k 9259dd6c5f124c92, m5 4ca733e3dfa80073); 21 checks a row = the HAMT program's records on every row (v500k 407,
+sem50 50, sem3000 3000, sem5 5) and whole-map =, hash, pr-str; twins 7 of 7 on sem5 / sem50 / sem3000; the vector path
+through the changed helpers unchanged. Field read on a cursor row ~4.9 µs vs ~24.8 µs through the HAMT (4000 passes over
+407 rows).
+RE-DERIVED here: eve's JVM reader (atom.broker 59217afaca+, fc/open-checked, xp/vsfread.clj) opens U4b's
+flat/u4b/rec-v500k.chunk: count 407, = its persistent copy, every get equal, answer hash 9259dd6c5f124c92 = cfast's;
+rows read as vectors (type table fingerprint 0, no field entries — U4b's own statement).
+Its open risk, named by the lane: recognition reads the deftype expansion's ->T / T--vs-new from agg-defs and the
+census, which only the landed analyzer runs — u4b-after.sh step 1 (a traced compile, ~6 s) shows it first.
