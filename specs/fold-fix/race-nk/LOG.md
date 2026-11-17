@@ -1134,7 +1134,7 @@ after a landing. Then, with (a) and (b) stood in, eve's prelude answers 793 of 1
 (b'): a session-loaded multi-arity fn with a variadic arity (every `[& args]` macro, eve.host's 52) — argc 3 traps in
 a loaded record's invoke.d3, argc 4+ answers the stamp arm (`(m1 5 6)` → 9022806). Producer unconfirmed (program_runtime
 C2 split / loaded-record resolution, read not measured). eve: adapters/flat-io/vs/src/eve/flat_io.vs + hosts.edn :vs —
-merged on claude/nice-keller-r7n2fz (91a…), held from release/eve-0.9.3.2 until eve's conformance test passes on VS.
+merged on claude/nice-keller-r7n2fz (3b3278c06c), held from release/eve-0.9.3.2 until eve's conformance test passes on VS.
 Merged valuescript flat-u3 → 3a347f8d4 (clean; analyzer 1,165 forms, core 3,032, none removed vs R8).
 R9 change list FROZEN 11:10 AM ET (r9/CHANGES.md): $hc_kind · eve.vs slot_store (KERNEL) · U4b · U3 (a)+(b); (b') named
 out (no fix written; R9 is the act that makes (a)/(b) measurable). r9/r9-build.sh started 11:10 AM ET, box quiet
