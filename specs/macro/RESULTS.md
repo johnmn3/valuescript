@@ -339,7 +339,24 @@ so the tree reproduces. eve = atom.broker `release/eve-0.9.3.2` @ **bbc78f5ff** 
 - The link's price STOP (dev15, 694 s against 2 × 347): VALID at 665 s; the template was 352 s of it, 162 s of that
   compiling the toolchain programs on a cold box. The next link's template took 143 s.
 
-**Open, measured on dev17** (eve `flat1`): four rows at form 1915, `Can't have 2 overloads with same arity` — the
+**dev18** (`0531c38e`, tree `69781266`): the four rows were java.util.List's `remove(int)` / `remove(Object)` — one
+name at one arity, overloaded by parameter type, in each `:vector?`/`:list?` handle's deftype. `java-merge-overloads`
+(analyzer.vs) merges such a group into one spec that picks the overload at run time (a primitive-hinted param's
+kind, else the Object overload); `sem/ov1` (new; JVM `SEM [:int 4] [:obj x] [[:obj :k] [:obj :k]]`) OK, `di1` OK.
+**Eve `flat1`: 0 E rows** (19 → 4 → 0), 1,929 V rows, rc 1 after 511.1 s — the wasmtime panic (U4) is what is left
+of acceptance 2: `assertion failed: fault.is_none()` in `wasmtime::runtime::trap::from_runtime_box`, under
+`wasmtime_func_call` ← `session_main`, inside request 5 (the prelude load) after the stage row of form 1931; no
+`D` row, no `p.rec`; 9,825 pages. Bisecting by prelude size next.
+
+Two defects measured on the way, neither a macro defect, neither fixed:
+- **`println` prints collections readably.** The shipped builder, no macros: `(println ["x" \a {:k "v"}] "y")` →
+  `["x" \a {:k "v"}] y`; JVM 1.12.0 → `[x a {:k v}] y` (`print` and `prn` agree with JVM). A core defect; it reaches
+  linked programs only through a landing. `sem/ov1` passes a symbol instead so it tests the overloads alone.
+- **A V row prints some defmacros' names garbled**: `(defmacro dn "doc" [x & {:keys [k]}] …)` → `#'vasp2.lib/dn`
+  (a plain `(defmacro dp [x] …)` → `#'sp2.lib/dp`; inside a `#?@` splice too). The macro expands and the program's
+  answers are right (`SP2 [11 2 3]`); the row label only, as far as measured.
+
+**Open, measured on dev17** (eve `flat1`, since closed by dev18 — kept for the record): four rows at form 1915, `Can't have 2 overloads with same arity` — the
 first use of `defseqhandle` / `defmaphandle`, two macros eve defines inside a top-level `#?@(:bb … :glj … :clj
 [(defmacro …)])`, whose V rows print the names garbled (`#'vaeve.flat.chunk/defseqhandle`; a plain defmacro prints
 `#'cc4.main/m1`). Next: cut it to a probe like `sp1`. Then the wasmtime panic (U4), then U1.
