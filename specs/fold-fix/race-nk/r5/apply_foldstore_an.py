@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """R5 THE FOLD STORE (race-nk, 2026-11-16): the ROW helpers ask the host's fold store for the merged window first and
-put it after a fold. Forms: rd-tpl-20, rd-tpl-21, rd-tpl-22, rd-names-free? (posted in LOG.md 8:40 PM ET).
+put it after a fold. Forms: rd-tpl-20, rd-tpl-21, rd-tpl-22, rd-names-free? (posted in LOG.md 8:30 PM ET).
 Usage: apply_foldstore_an.py <analyzer.vs>   (idempotent: refuses a file it already changed)"""
 import sys
 p = sys.argv[1]
@@ -9,7 +9,7 @@ if '__row-cget' in s:
     sys.exit('apply_foldstore_an: already applied')
 helpers = (
     # a fold-store request: the input's path and its stamp's size and mtime ride with it; the HOST keys the entry by the
-    # file's real stat (WASI's filestat reports no ctime and a virtual dev/ino: MEASURED 2026-11-16 8:55 PM ET)
+    # file's real stat (WASI's filestat reports no ctime and a virtual dev/ino: MEASURED 2026-11-16 8:33 PM ET)
     "(defn __row-dbop [op addr len fr] (let [st (vs.core/rt-struct-get fr 1)] (loop [] (let [c (mmap/cas-i32! 2147418112 0 3)] "
     "(if (= c 0) nil (do (mmap/wait-i32 2147418112 c 0.2) (recur))))) (mmap/store-i32! 2147418116 op) "
     "(mmap/store-i32! 2147418120 addr) (mmap/i64! 2147418128 len) (mmap/i64! 2147418136 (nth st 2)) "

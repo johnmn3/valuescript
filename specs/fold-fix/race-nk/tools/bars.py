@@ -5,6 +5,8 @@
 import hashlib, os, re, subprocess, sys, time
 N = int(sys.argv[1]); specs = [s.split('|') for s in sys.argv[2:]]
 ENV = dict(PATH=os.path.expanduser('~/.local/bin') + ':' + os.path.expanduser('~/.local/opt/wabt-1.0.39/bin') + ':/usr/local/bin:/usr/bin:/bin', HOME=os.environ['HOME'])
+# the C host's own knobs (VS_MESH_*) pass through — VS_MESH_FOLD=0 for the cold tables (race-nk 2026-11-16: dropped before)
+ENV.update({k: v for k, v in os.environ.items() if k.startswith('VS_MESH_')})
 def cmd(kind, w, data, extra):
     if kind == 'cfast': return ['/home/user/w/bench/cfast', data, '--workers', w]
     host, tree, tag = kind.split(':')

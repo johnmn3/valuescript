@@ -524,7 +524,7 @@ whole run. The other lane's "~29 ms of module load, boot and mesh setup" is a pr
 no 12a7f4e6d); with it, load+instantiate+boot is ~2 ms and the residue has moved to the CLI wrapper, format and the
 un-phased part of main.
 
-## 2026-11-16 8:22 PM ET — CORRECTION + SNAPSHOT FIX: the boot reads the environment; the snapshot is now keyed by it and never taken under encryption
+## 2026-11-16 8:20 PM ET — CORRECTION + SNAPSHOT FIX: the boot reads the environment; the snapshot is now keyed by it and never taken under encryption
 Provenance: valuescript 1brc-race-nice-keller over 12a7f4e6d (R4 pair: builder e818d4d4, core 49fd72fe, kernel
 533eb891); wasmtime 45.0.1 C API; wabt 1.0.39; every repro on a fresh snapshot file (removed first), `env -i` where noted.
 - CORRECTION (direction: I overstated the CLI's cost): the "~12 ms shell → embedder" of the 7:42 PM entry included my
@@ -559,7 +559,7 @@ Provenance: valuescript 1brc-race-nice-keller over 12a7f4e6d (R4 pair: builder e
   loop's and str--2's own, plus leg:r.cy) and ~1/3 the concat (scat: alloc_sized staging + leaf_of_buf + free_sized).
   Also measured: a top-level def read in a hot loop 552–858 ns/iter, `<` on a boxed long 295–310 ns.
 
-## 2026-11-16 8:40 PM ET — CLAIM (coop rule 2): R5 = THE FOLD STORE (Bar 4 repeats); forms posted before minting
+## 2026-11-16 8:30 PM ET — CLAIM (coop rule 2): R5 = THE FOLD STORE (Bar 4 repeats); forms posted before minting
 Forms this lane will mint for R5 (analyzer.vs, all in the ROW helper text — the other lane's area, posted first per
 COOP rule 2; they are small and mechanical):
 - `rd-tpl-20`: four helpers inserted between `__row-map` and `__row-try` (the helpers are one sequential let, R3, so a
@@ -576,3 +576,49 @@ Probe (bin/rcprobe.vs, the helper text verbatim renamed __rc-, R4 pair, NK1 v500
 window; hits answer 9259dd6c5f124c92 = cfast's; hit fold step 6.5–7.4 ms vs ~22 cold (open+stamp 1.7, key 0.15, GET
 0.6–1.5, map build 3.1–3.7).
 If pair 17 edits rd-tpl-20/21/22, the merge is textual within those strings; this lane does the merge.
+
+## 2026-11-16 8:41 PM ET — CORRECTION (times): three timestamps this lane wrote without reading the clock
+The CLAIM entry's heading said 8:40 PM ET; it was committed at 8:30 PM ET (f95a616f4, 01:30:26 UTC). The snapshot-fix
+entry said 8:22; it was committed at 8:20 PM ET (c2a719413). The WASI filestat measurement (mesh.c's comment, the
+applier's) said 8:55 PM ET — later than the moment it was written; it ran at 8:33 PM ET (rckey.vs, 8:33:05 PM ET).
+Fixed in place (r5-build.sh's header still says "8:40 PM ET" for the claim and is in use by the running build; it is
+corrected after the build). Rule: read `TZ=America/New_York date` before writing a time.
+
+## 2026-11-16 8:55 PM ET — R5 LANDED (THE FOLD STORE): builder c45b8d06, core 0e05f42a; m5 repeats 39.7 / 40.2 ms vs C 86.0 / 31.1
+Provenance: valuescript 1brc-race-nice-keller f3de7bc40 sources; build clone /home/user/w/wt/tree over R4's records,
+minter pair 13's builder b35b5bb0; wasmtime 45.0.1 C API, wabt 1.0.39; NK1 inputs; bars.py best of 9 interleaved.
+Build (r5/r5-build.sh, one log /home/user/w/wt/r5/logs/driver.log): mint analyzer 8:38-8:42 PM ET, records check clean,
+link 8:42-8:47, land 8:47-8:51, SPEED-GATE 6.80 s vs 6.66 s = 1.02 PASS (tolerance 1.034). Kernel 533eb891 and runtime
+7173432c unchanged.
+CORRECTION (my chain's own bug): r5-chain.sh ran its "cold" table with VS_MESH_FOLD=0, but tools/bars.py runs every
+command under a fresh PATH+HOME environment, so the knob never reached the host and the "cold" vanilla rows were store
+hits (fold 8-10 ms at m5). bars.py now passes VS_MESH_* through; the cold table below was re-run at 8:58 PM ET. (Every
+earlier bar table ran under that small environment too, so boot read its switches — at their defaults.)
+COLD (results/r5-cold-bars.txt; VS_MESH_FOLD=0, every run folds; load1 ≤0.98):
+| row | best wall | ns/row | min / median fold · workers-ms |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 54.5 / 50.3 | | 21 / 23 · 17 / 19 |
+| vanilla m5 1w / 4w | 164.2 / 85.3 | 32.8 / 17.1 | 130 / 137 · 52 / 56 |
+| bench_stream v500k 1w / 4w | 61.4 / 48.0 | | 29 / 31 · 14 / 17 |
+| bench_stream m5 1w / 4w | 295.3 / 121.8 | 59.1 / 24.4 | 264 / 282 · 87 / 109 |
+| cfast v500k 1w / 4w | 10.8 / 9.1 | | |
+| cfast m5 1w / 4w | 85.5 / 31.5 | 17.1 / 6.3 | |
+REPEAT (results/r5-repeat-bars.txt; the store on, each input put once first; load1 1.02):
+| row | best wall | median | fold (GET + map build) |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 39.4 / 39.5 | 43.7 / 42.1 | 8 / 8 |
+| vanilla m5 1w / 4w | 39.7 / 40.2 | 43.1 / 41.5 | 8 / 8 |
+| cfast v500k 1w / 4w | 10.6 / 9.0 | | |
+| cfast m5 1w / 4w | 86.0 / 31.1 | | |
+| bar | target | R5 | verdict |
+|---|---|---|---|
+| 1 | m5 ≤113 / ≤30 ns/row | 32.8 / 17.1 | PASS both |
+| 2 | best fold ≤1.1× bench_stream | v500k 0.72 / 1.21 (medians 0.74 / 1.12); m5 0.49 / 0.60 | 3 of 4 (the other lane's cell now) |
+| 3 | cfast parity at 5M+ | m5 1.92× / 2.71× | FAIL (the other lane's) |
+| 4 | beat C cold + content-addressed repeats | cold: no (m5 164 / 85 vs 86 / 32). repeats: m5 1w 39.7 vs 86.0 BEATS C (2.2×); m5 4w 40.2 vs 31.1 (1.29× off); v500k 39 vs 10.6 | repeats 1 of 4 cells |
+The store's own checks through vanilla_stream (m5, 4w): a fresh copy's first run (miss + put) fold 65 ms, answer = cfast's;
+its repeat fold 10 ms; an in-place edit with mtime restored misses (fold 70) and answers the new file's cfast hash
+20d43ffa9879baa2. A repeat is now ~30 ms of non-fold residue (CLI ~6, host ~2, the program's defs ~6, map build ~3,
+format ~12): the repeat cells move only with the residue — this lane's items 1-2.
+R6 CHANGE LIST (frozen 8:48 PM ET; r6/r6-build.sh): ENVBIG (boot.vs: the environ past the staging block read into a block
+of its own size) + STRLEAF (program_runtime.vs: scat / scatn one exact-size leaf; num_leaf one allocation, not three).
