@@ -1029,3 +1029,19 @@ counts) — pre-existing, not U1's. The failing assertions, found by per-asserti
     block (program_runtime.vs:28416 names the two nils); the PERSISTENT writes of the 0 sentinel all compare equal
     (nil2.vs: assoc / hash-map / zipmap / into / update / merge of `(get {} :q)` = {:x nil}, all true). Narrowing to the
     transient store (deferred slot vs eager — eve.vs slot_store; tier 0 images child 0 as 32 zero bytes either way) next.
+
+## 2026-11-17 2:50 AM ET — R8: the explicit forced twin true; transient-nil narrowed and fixed at the kernel (rides R9); U3 launched
+- vsfdiag-forced.vs with the explicit force, R8: `DIAG identical-rows true … n 407 rows-equal true` (r8/vsfdiag-forced-r8.out)
+  — the HAMT under stats when forced; the unforced twin false (flat). Both answers as wanted.
+- r8/pre/nil4.vs (R8): A `(= (persistent! (assoc! (transient {}) :x (get {} :q))) {:x nil})` false — the defect reaches
+  PROGRAMS, not only core's dangling key; B two such maps = each other true; C/D/F false (a persistent assoc on top keeps
+  it); E `(into {} m)` true (a rebuild); G false; H (assoc! … :b nil) true. Cause, read (eve.vs): under the defer flag
+  slot_store writes FLAGS = ACTIVE alone and a seal fills the bits later via _ser_deferred — but _slot_sha_deferred
+  answers 0 for inner 0, so the rows' nil (child 0) never gets tier 0's IDENT bit; the parent root's SEQ bits then miss
+  it, and eve_seal_eq decides the two maps by unequal SHAs (0) instead of -1 (walk). The eager store of the same 0
+  carries IDENT (the persistent writes in nil2.vs all walk and answer true). FIX (27a67560a, eve.vs slot_store): child 0
+  is imaged eagerly under the flag (tier 0 reads no child byte). A KERNEL input: R9 rebuilds the kernel
+  (r9/CHANGES.md, price kernel-rebuild 1,236 s). The kernel rebuild waits for wave 2's change list (U3 may change a
+  kernel source; one rebuild carries all — rule 22).
+- U3 launched 2:33 AM ET on the R8 dev image /home/user/w/wt/dev8/byform.wasm (5f6c8ea42d65870b; redef link 5:13,
+  ARM-CHECK CLEAN, UNRESOLVED-CALLEES CLEAN). Wave 2 running: U3, U4a, U4b.

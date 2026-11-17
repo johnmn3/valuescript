@@ -1,0 +1,1 @@
+DIAG identical-rows true (true = a HAMT under stats: its stored row each read; false = the flat map's cursor: a fresh row each read; VS's identical? compares vectors by object, strings by content) n 407 rows-equal true
