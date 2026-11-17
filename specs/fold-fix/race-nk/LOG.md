@@ -430,3 +430,32 @@ gains VS_SESSION_KEEP=1 (a failed session compile keeps its rows). Hosts install
   dev image now (/home/user/w/wt/dev4).
 CORRECTION (my 3:45 PM spike entry, re-derived): the "65 X rows (refused loads/traps)" were `X 4 0 0 0` — the quit
 stage's teardown, which compile_session tolerates. The failure was the session's value defs throwing, as above.
+
+## 2026-11-17 ~12:05 AM ET — EVE: flats measured on three hosts; two shared-code fixes (JVM pack 67.6 → 13.7 ms); VS session
+Cross-host probe xp/flatx.clj (the 1BRC result shape: 407 string keys -> [min sum max count]; eve.flat.chunk fc/pack,
+count / get / seq / format, `=` against the persistent map; first run and best of 20), eve at the release tip 86bf95cb8:
+| best µs | JVM flat / persistent | bb 1.12.218 flat / persistent |
+|---|---|---|
+| build (fc/pack · transient assoc) | 67,626 / 131 | 836,376 / 5,250 |
+| get x407 | 9,763 / 202 | 127,870 / 261 |
+| seq walk | 173 / 40 | 1,209 / 73 |
+| format (sort-by + str) | 764 / 385 | 24,318 / 545 |
+(bb 1.12.200 refused: eve's bb seat needs >= 1.12.214 — `deftype` with Object hashCode; 1.12.218 installed.)
+JFR (JDK 21, pack loop, stack depth 64): ~37 % reflection (Method.copy, Class.getMethods — the buf-* accessors' unhinted
+`:default (.raw w)` on the JVM), then 64 % (after that) in three `satisfies?` calls on every key, vector and long
+(to-rep chunk.cljc:591, emit-flat-any! :2139 IMapSource, :2147 IFlatHandle: clojure.core/find-protocol-impl -> supers ->
+a fresh hash set per call). Fixes in eve's shared code (atom.broker branch claude/nice-keller-r7n2fz, on the release
+tip): (1) `:clj (.m ^IBuf w …)` on the twelve buf-* accessors; (2) flat-handle? / map-source?: on the JVM the protocol's
+interface (every eve handle implements IFlatHandle / IMapSource inline — no extend-type anywhere), a plain scalar or a
+clojure.lang collection answers false, anything else asks satisfies? as before; bb, glojure and jank keep satisfies?.
+JVM: fc/pack best 67,626 → 33,820 (1) → 13,736 µs (1+2); the pack loop 80 → 40 → 16 ms a pack; `equal?` true on the JVM
+and bb; bb unchanged (835 ms: its cost is sci's interpretation — the next shared-code work is less work per element).
+Eve's JVM suite (the :jvm-test alias) is running on the change.
+VS: THE SESSION in the R4 :redef dev image (/home/user/w/wt/dev4, linked 23:03 — BYFORM_LINK_POLICY=redef byform-link
+over R4's stream; ARM-CHECK CLEAN): s1.vs compiles in 4 s (shipped builder: 160 s, failed) and runs `S1 1 3 5 3`. (The
+route needs VS_COMPILE_WINDOW_BYTES=1: with the dev image as $ARTIFACT, core_usable is false and a small file took the
+in-process compile, which loads no macro.) flat1.vs in the dev image: 746 prelude forms (the shipped builder trapped at
+744), 4 E rows (vs.core/cons-cell — a name neither the builder's nor the core's names carry), then the image's
+`unreachable` trap while compiling form 749, eve.host's lock-slot (adapters/core/vs) — which compiles alone in 4 s
+(session) and 41 s (plain): the trap is the session's state after 748 forms (its answers had reached ~272 MB of
+addresses), not the form. Next on VS: the cons-cell name and the 749 trap's resource.
