@@ -1002,7 +1002,7 @@ itself, every core arm answering as the HAMT would), so on R8 the twin keeps the
 the expected R8 answer, and evidence the force is gone. The twin now forces EXPLICITLY (alter-var-root … flat-map->map,
 as flat/u1/sem/flatsem2-forced.vs does); re-run after r8-after.sh finishes (heavy jobs alone).
 
-## 2026-11-17 2:40 AM ET — R8's named tests: PASS but three pre-existing reds, re-derived; two defects pinned (not U1's)
+## 2026-11-17 2:28 AM ET — R8's named tests: PASS but three pre-existing reds, re-derived; two defects pinned (not U1's)
 r8-after.sh (/home/user/w/runs/after-r8.log, flat/u1/after/after.log), R8 installed (8b8f1407 / ebc7432b):
 - VSFDIAG false (the flat map under stats, as wanted) · VSFDIAG-FORCED false: the twin's premise (entry 2:12 AM).
 - FLATSEM 6 of 6 outputs byte-equal to R6's (flatsem + flatsem-forced × sem5 / sem50 / sem3000).
