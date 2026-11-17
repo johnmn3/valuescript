@@ -144,3 +144,42 @@ a block holding any other form keep the reader rule.
 | `(identical? conj conj)` · `(let [a concat b concat] [(identical? a b) (= a b) (identical? conj concat)])` | `true` · `[true true false]`, as bb |
 | `c4.vs` | `CJ (2 1)` |
 
+## S4 — THE MACRO ROUTE: plain `vs run` / `vs compile`, no environment (session 2, ~10:40 PM ET)
+
+`scripts/vs-wasm-leg` (39f90554): `compile_windowed` asks `session_route` — the env pair as before, or `macro_source`:
+the file or a library of its require chain (`lib_chain`) spells a `defmacro`. `compile_session`'s image is
+`macro_image`: `VS_CLI_SESSION_IMAGE` when set; else a landed `<pair dir>/valuescript-dev.wasm`; else this box's,
+`<cache>/vs-hosts/dev-image/<pair sha16>-<records tree git id>/byform.wasm`, linked there ONCE by the tree's own link
+(`records.py linkstream` + `byform-link` under `:redef`, through `.work/dev-image/vs -> ../..`, the layout the toolchain
+names its files in — so the standalone repository needs no hand-made `vsroot`). The program is still linked over the
+shipped core by the shipped builder; the image only compiles.
+
+**Acceptance 1 — PASS.** Tree d90b556d, wasmtime 45.0.1, fresh dir each, `VS_CLI_SESSION_IMAGE` / `VS_CLI_HOST` /
+`VS_CLI_COMPILE` unset, `/home/user/valuescript/bin/vs run`:
+
+| run | result |
+|---|---|
+| `s1.vs`, first on the box | `S1 1 3 5 3`, rc 0, **618 s** — the launcher linked the macro image itself (a9f5ca06c993c2b1; its template rebuilt, the link's other path having built the last one) |
+| `s1.vs`, again | `S1 1 3 5 3`, 1.9 s |
+| `c4.vs` · `u1.vs` | `CJ (2 1)` 1.5 s · `SU (su1.main/foo 2 3)` 1.6 s |
+| `fwd1.vs` (no defmacro: the plain compile, unchanged) | rc 75, `X 2 0 1393 Unable to resolve symbol: h in this context` |
+
+Open on this route: (1) the first compile's link is 618 s here and `byform-link`'s TWO-TIMES STOP is 694 s (prices.tsv
+`link` 347 s x 2): a slower box loses the image to the guard. (2) S1's choice stands as the plan left it: (a) land the
+dev image beside the pair (`valuescript-dev.wasm` + `.symtab`: 14.4 MB + 0.45 MB a landing, one more pair link —
+85 s of the 310 s measured here) — the launcher already prefers it; that is a landing-procedure change, the operator's.
+(3) the cache key reads the records tree at HEAD: uncommitted record edits are not seen (a lane names its image).
+
+## Open — a macro that writes macros (`mwm1.vs`; eve.host's `(defcore)`), NOT FIXED at 9d0b221d
+
+The rule that must load such a form is `boot.vs ses_unit`'s `dr` (3dbc297a … 9d0b221d). Four texts, four images, none
+loads `(defcore)` (no K / L rows after its V row; the use still answers `macroexpand: the macro … is not loaded`):
+
+| image | tree | the text | why it could not fire (read after the run) |
+|---|---|---|---|
+| cd94907d | 39f90554 | root an IRDo of IRDefs | a defmacro analyzes `(do (def …) name (var name))` |
+| 59997165 / a9f5ca06 | 4094de52 / d90b556d | the same shape, on `pnode` | `pnode` is the analyzer's node; the IR kinds are stage 3's (`pir`) |
+| 64d66573 | fdf90279 | stage 3's roots: fn def / read / block | — (the form's six emitted records are all FORM records: two x def, read, var) |
+| 4b4abffa | 9d0b221d | the fn def told by kind alone | — unknown; a receipt of the roots' kinds is the next step, not a fifth text |
+
+Builds charged to this rule: 332 s + 617 s + 310 s + 306 s.
