@@ -7,7 +7,8 @@ vs-pos 1 relative
 369 2 -1 23 -1 44 vs.jit-wasm/-ir-slab-nth
 394 2 -4 32 -4 61 vs.jit-wasm/-ir-slab-get
 478 2 -48 7 -48 24
-483 2 2 21 2 42 vs.jit-wasm/-ir-slab-count
+483 2 -39 28 -39 64
+492 2 2 21 2 42 vs.jit-wasm/-ir-slab-count
 714 2 -50 28 -50 69 vs.jit-wasm/-u37-hash-intern-field
 726 2 2 21 2 42 vs.jit-wasm/-ir-slab-count
 738 2 -51 28 -51 66

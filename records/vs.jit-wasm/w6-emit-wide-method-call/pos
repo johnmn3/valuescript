@@ -35,8 +35,7 @@ vs-pos 1 relative
 2760 2 10 7 10 17
 2767 2 9 5 23 23
 2768 2 12 34 12 58 vs.jit-wasm/ir-interop-target
-2782 2 -375 62 -375 91
-2784 2 12 9 12 63 vs.jit-wasm/w6-emit-host-operand
+2782 2 12 9 12 63 vs.jit-wasm/w6-emit-host-operand
 2801 2 11 7 23 22
 2802 2 13 9 13 48
 2813 2 11 7 23 22
