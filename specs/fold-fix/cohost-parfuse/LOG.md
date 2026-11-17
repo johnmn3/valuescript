@@ -489,3 +489,38 @@ window bytes 120000, 4 jobs). Each attempt is one re-emit (record-emit5 on boot4
 3. **The walk re-shaped a single-arity fn.** rc 75 in 650 s at form 6209: `vs-analyze: unsupported form letfn` —
    map-indexed's `(letfn [(mapi ([idx coll] …))] …)`: fix 2's walk wrapped `[params] body` as `([params] body)`, the
    multi-arity spec VS's letfn rule refuses. Fix (ce3c53fd0): the shape kept. Run 3 launched 2:05 AM ET.
+
+## 2026-11-17 ~11:30 AM ET — the integration: 1brc × nice-keller × pensive-einstein on the lane branch
+Operator (11:4x AM ET, verbatim): "Pull the latest from claude/nice-keller-r7n2fz and 1brc branches and the vs-cohost and
+claude/pensive-einstein-3n121g branches. vs-cohost has the fixes for macros at the cohost level. They pretty much have the
+vs cohost surface working now. Your job is to get the faster 1brc work now working on vs cohost. Also, notice that there
+are new flat values in the 1brc example."
+- Run 3 of last night's emitted-program compile was stopped at its 90-min background cap (2:05 → ~3:35 AM ET, no
+  result in its log) — superseded by this integration (the emitted program re-records on the new pair).
+- Merged (no rebase: the branch is pushed): origin/1brc 059032f0e (1c9fa6822: clean but the nine pair files),
+  origin/claude/nice-keller-r7n2fz c7f585946 (e4d9b410c: vendoring kept, VS_SESSION_KEEP in), origin/claude/pensive-
+  einstein-3n121g 9deb325a9 ⊃ vs-cohost 7524121ba (cfbf63446: composition in its commit message — the kernel seal
+  kept from this line with the shape digest and the FLAGS fix taken from pensive; program_runtime = / hash composed;
+  REPL eval / vocab / gen-vocab, the launcher's session compile from pensive). Pushed.
+- records.py check over the merged tree (core_vars pinned to repro-pair6, 8 s): 10,173 definitions, stale 81, doubled
+  0, builder of record e818d4d4 (pair 16's: core 2,640, analyzer 1,090, jit-wasm 1,157 records); kernel ports 3,494.
+  Stale: vs.core 34 + vs.analyzer 26 (spans the merge moved), vs.jit-wasm 2 (pensive's w5-sentinel-word, minted by
+  91ddfe81, unverified), ports program-runtime / vars / boot (their sources changed: re-encode).
+
+### CP5 — the integration landing, CHANGE LIST FROZEN (rule 22)
+Tree: the lane head (cfbf63446 + this entry). Minter/encoder: pair 16's builder e818d4d4 (the records' builder of
+record, from 4953ad42a), installed in the build clone for steps 1-4; the branch's R8 pair (8b8f1407) re-installed
+for the link and land (SPEED-GATE against R8).
+1. kernel-rebuild (ARTIFACT = e818d4d4, KERNEL_KEYSTREAM=1, fresh KERNEL_REBUILD_DIR, window 160) → wat2wasm → the
+   ks_lowered census (K1 or stop). Its sources against R8's kernel: attest.vs, eve.vs (FLAGS in the plaintext domain),
+   sstruct.vs (ss_shape_seal). Then the runtime leg (kernel-module-build runtime, KERNEL_KEYSTREAM=1).
+2. Port re-encodes (census k1 · dsl-emit · wat2wasm · parity · kernel-records): program_runtime, vars, boot.
+3. One serial mint into the existing records: core.vs, analyzer.vs, jit_wasm.vs.
+4. records check: stale 0 · doubled 0 (corpus and ports).
+5. Local commit; linkstream; byform-link (KERNEL_KEYSTREAM=1); byform-land.
+6. Install: the nine pair files + kernel.wasm + runtime.wasm + kernel-provenance.json (flags + census).
+Tests the change names (after the land): struct_value_test, struct_value_digest_test, reader_cond_vs_feature_test,
+swap_non_atom_pin_test (`vs test`); probes/doseq_destr.vs (CP4's gate); vanilla_stream on v500k through vs mesh,
+1 and 4 workers, hash = cfast (the 1brc fold unchanged); then the cohost boot program on CP5.
+Prices (prices.tsv): kernel-rebuild 1,236 s · mint core 234.5 s (R4's analyzer+core 7:42) · re-encode program_runtime
+12:30 (R1 receipt) · link 533 s · land 435 s — about 75 min; leashes at 2x.
