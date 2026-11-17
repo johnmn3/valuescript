@@ -558,3 +558,21 @@ Provenance: valuescript 1brc-race-nice-keller over 12a7f4e6d (R4 pair: builder e
   loop ~0. In the str loop, ~2/3 of each iteration is THE TALLY's frame scope (leg:r.sc → tally_scope_close twice, the
   loop's and str--2's own, plus leg:r.cy) and ~1/3 the concat (scat: alloc_sized staging + leaf_of_buf + free_sized).
   Also measured: a top-level def read in a hot loop 552–858 ns/iter, `<` on a boxed long 295–310 ns.
+
+## 2026-11-16 8:40 PM ET — CLAIM (coop rule 2): R5 = THE FOLD STORE (Bar 4 repeats); forms posted before minting
+Forms this lane will mint for R5 (analyzer.vs, all in the ROW helper text — the other lane's area, posted first per
+COOP rule 2; they are small and mechanical):
+- `rd-tpl-20`: four helpers inserted between `__row-map` and `__row-try` (the helpers are one sequential let, R3, so a
+  helper must precede its users): `__row-dbop` (a doorbell request answering size or -errno), `__row-key` (the input's
+  stamp + ctime, read through fr-open-stamped), `__row-cget` (GET the merged window by key into reserved memory and
+  answer `(__row-map w m0)`, or nil), `__row-mapc` (PUT the merged window, then `__row-map`).
+- `rd-tpl-21`: `(__row-map dst m0)` → `(__row-mapc fr dst m0)`; `__row-run` asks `__row-cget` first.
+- `rd-tpl-22`: two closing parens.
+- `rd-names-free?`: the four new names.
+Host (this lane's files): term/hosts/c/mesh.c doorbell ops 11 PUT / 12 GET, the store `<cache>/fold/<module sha256>-<key>`
+(mode 0600 in a 0700 directory, temp + rename; refused when the boot encrypts). The module's sha256 scopes every entry,
+so any change to the program, the compiler or the helpers is a fresh cache with no version to bump.
+Probe (bin/rcprobe.vs, the helper text verbatim renamed __rc-, R4 pair, NK1 v500k, 4w): miss writes a 142,594-byte
+window; hits answer 9259dd6c5f124c92 = cfast's; hit fold step 6.5–7.4 ms vs ~22 cold (open+stamp 1.7, key 0.15, GET
+0.6–1.5, map build 3.1–3.7).
+If pair 17 edits rd-tpl-20/21/22, the merge is textual within those strings; this lane does the merge.
