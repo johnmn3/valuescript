@@ -908,3 +908,9 @@ is one core uses (checked: *, +, -, <, =, bit-and, unsigned-bit-shift-right, the
 found mid-build restarts the build); R7.2 now mints analyzer + core. The killed run had left the clone's core_vars.vs on
 the pinned roster (the driver restores it only on its own exits) — restored from its saved copy before the restart.
 Noted, not this lane's: core.vs:20745 `(quot (rt-extcid-sha-off) 4)` in the child-image cache is the same latent trip.
+
+## 2026-11-17 1:13 AM ET — PAIR R7.2 LANDED: builder 654a25a17042a502 (core 1d88cf32 unchanged); SPEED-GATE 5.52 vs 6.09 s, 0.91 PASS
+Mint analyzer + core 4:50 (RECORDS-CHANGED vs.analyzer/rd-fc-walk, vs.core/flat-map-get; stale 0, doubled 0), link
+5:01, land 3:10, under the lanes' load. The core artifact's hash is unchanged because flat-map-* are core LIBRARY
+members, linked into each program from the builder's lib template (core-set.tsv lists the core module's own); the
+builder's hash carries them. Published r7/pair72, installed. Checks (r7/r72-after.sh) running.

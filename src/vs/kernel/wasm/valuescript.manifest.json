@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
-  "bytes": 16926331,
-  "sha256": "8b81095c1b03c55dba89f5e7f4c359711bf9c89816eaaa073ecb1f5f81303c82",
+  "bytes": 16926154,
+  "sha256": "654a25a17042a502b901af106619c82a18c2b6d784eabf829cd4370fdab6342c",
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,11 +16,11 @@
     "count": 2,
     "start": true,
     "memory": true,
-    "published": 28115
+    "published": 28114
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "a19571d9c317ad23b08988b8e47e697f3312b063b2aa04a63c271cae81bb41ad",
+    "sha256": "8a3ed9ce84c39f7ad5d728bd537af42be2b744e0926f926ad7d18ccadf73fe6a",
     "rows": 9548,
     "bytes": 496192,
     "sigSourceDefault": 6346
@@ -6633,14 +6633,14 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "5af16eeef235b56743b22d9fb9529b4d2eaa36eb",
+    "sourceCommit": "f06cb017873fa156dedd617c9ae6dd4559542df0",
     "corpus": {
       "vs/src/vs/reader.vs": "9b596e64d6f597c3b5a26b1cc6cd72d9235f0df92881a79fc9f3f56c7be28647",
       "vs/src/vs/ir.vs": "2e6ffef80c98d99df994aa2a39321e816f859d6db2682c38543d7737f3aa9919",
       "vs/src/vs/analyzer_scope.vs": "da394b5d4f6ee6505f7787d923351f9226c71fe7794e24c107251f8ac42e2368",
       "vs/src/vs/macros.vs": "267e3e067193322c81a891b56fa8f8fb3a96e394f3907aece3c05608c19dcc08",
-      "vs/src/vs/analyzer.vs": "d6717f33ab35702a4327fe5708a4ed368c6d63628186512a89caae6b441262ad",
-      "vs/src/vs/core.vs": "f85a72032b33c0394b7a042e876b9728e5e44eee72e4a38b859d7ce414a1f1e8",
+      "vs/src/vs/analyzer.vs": "83e6e179fff597d08868ae2b40e9b693240ef0dde9cfe546011bbc7462b3333f",
+      "vs/src/vs/core.vs": "a0fcee785837ba4fa2bf46743b6f173930560ad6cc657a6c21fa047b4f4d8ec1",
       "vs/src/vs/jit/wasm_numtype.vs": "2ce2e1aef1534a703a669d1a2ac8ab03750199a59160eb69af268b7994230d4e",
       "vs/src/vs/jit/wasm_builder.vs": "d1df15b6ac2ad6fc391c428f3bb62085b34bc126e6bccf5d047355995f5dae43",
       "vs/src/vs/jit_wasm.vs": "afc6c29305ffa8105873bc2c37271ed1bd70948a5546e9ab7ec1e2b83b3408d3",
