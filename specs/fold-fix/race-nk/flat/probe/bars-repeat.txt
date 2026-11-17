@@ -1,0 +1,13 @@
+repeat (fold store on) 2026-11-16 11:26 PM ET load1 0.25
+flatp-v500k-1w           best     17.5 ms     34.9 ns/row  med     19.0  n=9/9 hash=9259dd6c5f124c92 load1@best=0.37 minfold 0 medfold 1 | MAIN rows 500000 slurp-ms 1 split-ms 0 fold-ms 1 format-ms 4 flat-us 198
+vanilla-v500k-1w         best     28.2 ms     56.5 ns/row  med     31.5  n=9/9 hash=9259dd6c5f124c92 load1@best=0.37 minfold 6 medfold 7 | MAIN rows 500000 slurp-ms 1 split-ms 0 fold-ms 6 format-ms 8
+cfast-v500k-1w           best      9.4 ms     18.8 ns/row  med      9.7  n=9/9 hash=9259dd6c5f124c92 load1@best=0.37 | 
+flatp-v500k-4w           best     17.5 ms     34.9 ns/row  med     18.1  n=9/9 hash=9259dd6c5f124c92 load1@best=0.37 minfold 0 medfold 1 | MAIN rows 500000 slurp-ms 1 split-ms 0 fold-ms 1 format-ms 5 flat-us 206
+vanilla-v500k-4w         best     29.4 ms     58.8 ns/row  med     31.4  n=9/9 hash=9259dd6c5f124c92 load1@best=0.37 minfold 6 medfold 7 | MAIN rows 500000 slurp-ms 1 split-ms 0 fold-ms 6 format-ms 8
+cfast-v500k-4w           best      9.4 ms     18.8 ns/row  med     10.7  n=9/9 hash=9259dd6c5f124c92 load1@best=0.37 | 
+flatp-m5-1w              best     16.9 ms      3.4 ns/row  med     17.5  n=9/9 hash=4ca733e3dfa80073 load1@best=0.37 minfold 0 medfold 1 | MAIN rows 5000000 slurp-ms 1 split-ms 0 fold-ms 1 format-ms 4 flat-us 230
+vanilla-m5-1w            best     30.2 ms      6.0 ns/row  med     33.6  n=9/9 hash=4ca733e3dfa80073 load1@best=0.37 minfold 7 medfold 7 | MAIN rows 5000000 slurp-ms 1 split-ms 0 fold-ms 7 format-ms 9
+cfast-m5-1w              best     75.3 ms     15.1 ns/row  med     77.1  n=9/9 hash=4ca733e3dfa80073 load1@best=0.31 | 
+flatp-m5-4w              best     17.6 ms      3.5 ns/row  med     19.0  n=9/9 hash=4ca733e3dfa80073 load1@best=0.37 minfold 0 medfold 1 | MAIN rows 5000000 slurp-ms 1 split-ms 0 fold-ms 1 format-ms 4 flat-us 189
+vanilla-m5-4w            best     30.4 ms      6.1 ns/row  med     31.0  n=9/9 hash=4ca733e3dfa80073 load1@best=0.37 minfold 7 medfold 7 | MAIN rows 5000000 slurp-ms 1 split-ms 0 fold-ms 7 format-ms 9
+cfast-m5-4w              best     26.4 ms      5.3 ns/row  med     33.4  n=9/9 hash=4ca733e3dfa80073 load1@best=0.31 | 

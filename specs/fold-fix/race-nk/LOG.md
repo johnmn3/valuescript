@@ -749,3 +749,32 @@ Design: race-nk/flat/DESIGN.md. Forms this lane will mint: core.vs (the FlatMap 
 tuple fixes), program_runtime.vs (rt-row-map answering the chunk; a fast tuple builder), analyzer.vs (the cursor
 rewrite beside R4's eager map). Stage 1 (a citizen) lands before stage 2 (the cursor loops). Posted per coop rule 2;
 rt-row-map and the ROW helpers' __row-map call are the boundary with the other lane's fold forms.
+
+## 2026-11-16 11:28 PM ET — VSF PROBE: the flat map gated by hand — repeats beat C at m5 4w (17.6 vs 26.4 ms best); eve's JVM reader reads the VS chunk
+Provenance: valuescript 1brc-race-nice-keller cdbc6830d (R6 pair 572b9cd1 / 97316668 installed, host b9182b44b's); NK1
+v500k / m5; bars.py best of 9 interleaved, load1 0.25–1.12; eve atom.broker claude/nice-keller-r7n2fz 78b51e408, JDK on
+this box. Probe: flat/probe/gen_flatp.py → flatp.vs — vanilla's ROW site written out as the analyzer emits it (the
+helpers as locals of the site's def), with __row-map's HAMT replaced by ONE EVS1 chunk in ONE string leaf (eve
+FORMAT-V1: 32-byte header, KMAP root over a utf-8 key COL with n+1 u32 offsets and a VEC of i64×4 COL tuples, keys in eve's
+key-byte order — length first), and the format / phases forms written as cursor loops over the chunk (row index, raw
+loads, the key string made once per row) — what the stage-2 rewrite would emit. The probe's own defs differ from
+vanilla's (no slurp/split defs, no fold defns): ~1–2 ms of the walls below is that, so the phase columns are the
+like-for-like numbers.
+| repeat (fold store on) | flat best / med | vanilla best / med | cfast best / med |
+|---|---|---|---|
+| v500k 1w | 17.5 / 19.0 | 28.2 / 31.5 | 9.4 / 9.7 |
+| v500k 4w | 17.5 / 18.1 | 29.4 / 31.4 | 9.4 / 10.7 |
+| m5 1w | 16.9 / 17.5 | 30.2 / 33.6 | 75.3 / 77.1 |
+| m5 4w | 17.6 / 19.0 | 30.4 / 31.0 | 26.4 / 33.4 |
+| cold (VS_MESH_FOLD=0) | | | |
+| v500k 1w / 4w | 28.6 / 26.8 | 39.7 / 38.9 | 9.0 / 9.3 |
+| m5 1w / 4w | 122.4 / 52.7 | 134.0 / 67.6 | 72.6 / 27.7 |
+Phases (min over 9): repeat fold 6–7 → 0–1 ms (the HAMT build gone), format 8–9 → 4 ms; cold fold 17–18 → 11–12 (v500k),
+44 → 36 (m5 4w). The chunk build: 19.3 ms as first written (no long hints: every step boxed) → 0.15–0.23 ms hinted.
+Every hash = cfast's. Cross-host (rule (3)): flatd.vs spits the leaf (21,976 bytes = the header's length); eve's JVM
+reader, fc/open-checked (the untrusted door), reads it: count 407, map? true, = to a persistent copy, every get equal,
+first keys (Jos Wau Abha Aden), and its 1BRC answer hashes 9259dd6c5f124c92 = cfast's (xp/vsfread.clj).
+Defect caught by that check before it shipped: the first build wrote the COL tuple header as 23 0D 0A (kind 13) — the VS
+cursor never reads the kind, eve's reader would have refused it; fixed (23 04 0A) before the dump.
+Next: the semantic question the product must answer before stage 2 is designed — Clojure keeps one map value's
+keys/vals/seq in one order; a cursor in key-byte order and a forced HAMT in hash order would show two.
