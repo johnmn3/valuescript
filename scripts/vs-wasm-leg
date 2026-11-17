@@ -674,10 +674,19 @@ program_defs() {
            # def answered nil at the REPL: nil cannot be called as a function
            if (h == "def" || h == "defonce" || h == "defmulti") {
              rest = substr(rest, RSTART + RLENGTH); sub(/^[ \t\n]+/, "", rest)
-             if (h == "def" && rest ~ /^\(fn[ \t\n*\[]/) printf "\"%s/%s\" \"fn\" ", ns, nm
+             if (h == "def" && rest ~ /^\(fn[ \t\n*\[]/) printf "\"%s/%s\" \"%s\" ", ns, nm, (rest ~ /\[[^\]]*&[^\]]*\]/ ? "fnv" : "fn")
              else printf "\"%s/%s\" \"value\" ", ns, nm
            }
-           else if (h == "defn" || h == "defn-") printf "\"%s/%s\" \"fn\" ", ns, nm
+           # "fnv": a fn definition with a rest param somewhere in its text (a `&` inside a vector). Its value read
+           # through its Var is the by-name fn value, which the link serves at exact counts up to three only — MEASURED
+           # (2026-11-17, builder a15d9644): ((deref (var f)) 1 2 3) of (defn f [& xs] …) throws "Wrong number of args
+           # (3) passed to a fn", and so did every REPL call of a compiled rest-param fn (cohost.adapter/alter-var-meta!
+           # at four args stopped cohost.boot). A reference by SYMBOL in compiled code is the complete fn value, so
+           # THE REPL MODE hands those to the engine (repl_fn_values, the third argument of vs.repl.embed/start!).
+           else if (h == "defn" || h == "defn-") {
+             rest = substr(rest, RSTART + RLENGTH)
+             printf "\"%s/%s\" \"%s\" ", ns, nm, (rest ~ /\[[^\]]*&[^\]]*\]/ ? "fnv" : "fn")
+           }
          }
          { line=$0; n=split(line,c,""); o=""
            for(i=1;i<=n;i++){
@@ -1728,7 +1737,9 @@ compose_argv() {
         libs+=("$l")
       done < <(LIB_CHAIN_SKIP="$rskip" lib_chain "$VSROOT/src/vs/repl/embed.vs"; printf '%s\n' "$VSROOT/src/vs/repl/embed.vs")
       nsf="$(ns_form_src "$file")"
-      if [ -n "$nsf" ]; then rstart="(vs.repl.embed/start! '$nsf [$udefs])"; else rstart="(vs.repl.embed/start! nil [$udefs])"; fi
+      # the "fnv" definitions by symbol reference, `"ns/name" ns/name …` (program_defs, the fnv note)
+      local ufnv; ufnv="$(printf '%s' "$udefs" | grep -o '"[^" ]*" "fnv"' | sed 's/^"\([^"]*\)" "fnv"$/"\1" \1/' | tr '\n' ' ')"
+      if [ -n "$nsf" ]; then rstart="(vs.repl.embed/start! '$nsf [$udefs] [$ufnv])"; else rstart="(vs.repl.embed/start! nil [$udefs] [$ufnv])"; fi
     fi
     # a Clojure-dialect file whose first form is not its ns form, after a composed prelude: `(ns user)`, so the forms
     # before any ns form stay in `user`, not in the last library's namespace (THE JAVA PRELUDE's rule, and a top-level

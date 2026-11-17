@@ -168,6 +168,7 @@
 ;; does not carry traps when called (MEASURED, the BASE landing), so no name is guessed. A REPL def is written to the
 ;; var registry too when `mirror-defs?` is on, so the program's own code reads it there as it reads its defs.
 (def program-vars (atom {}))
+(def program-fns (atom {}))        ;; "ns/name" -> the fn value of a rest-param definition (vs.repl.embed/start!)
 (def mirror-defs? (atom false))
 
 ;; ONE REGISTRY (vs-cohost unit 1): a session def is mirrored into the program's var table (mirror-def!), so the Var
@@ -189,7 +190,8 @@
    which would trap when called)"
   [qn]
   (if (= :fn (get @program-vars qn))
-    (vs.core/rt-var-get (vs.core/rt-var-of-fn qn))
+    (let [f (get @program-fns qn)]      ;; a rest-param fn: the value the program's own code refers to (program-fns)
+      (if (nil? f) (vs.core/rt-var-get (vs.core/rt-var-of-fn qn)) f))
     (let [pv (program-var qn)] (if (nil? pv) (vs.core/rt-var-find qn) (vs.core/rt-var-get pv)))))
 
 (defn- table-var
