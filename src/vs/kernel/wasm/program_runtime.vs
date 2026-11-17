@@ -86997,7 +86997,7 @@
          (wasm/i32-store e name)
          (wasm/i32-store e c :offset 4)
          c))
-     ;; ── THE SPREAD BY NAME (the macro lane, 2026-11-18) ── appended after every function the module had ─────────────────
+     ;; ── THE SPREAD BY NAME (the macro lane, 2026-11-17) ── appended after every function the module had ─────────────────
      ;; A call wider than the frame's call-direct slots is ONE site: its N arguments in a kernel vector under the name leaf
      ;; `S &N` at u.d1 (jit_wasm.vs w5-emit-spread). THE LINK resolves that leaf as the N-arg call it is (boot.vs
      ;; $lk_dspread); a LOADED record's u.d1 is the member `DIRECT/redef-1` (boot.vs $lk_dredef), whose first route asks

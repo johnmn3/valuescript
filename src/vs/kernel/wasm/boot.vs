@@ -2979,7 +2979,7 @@
      ;; RELOCATED — given a global the linked `_start` sets by re-interning its bytes (THE LINK). A
      ;; constant in the compile heap that is NOT a leaf is counted (L+408, the L receipt's last number):
      ;; the relocation's premise is that the emitted code holds no other heap address.
-     ;; THE STREAM'S LITERALS (the macro lane, 2026-11-18; L+960, set by $pair_dump alone — a link's L is zero-filled): a
+     ;; THE STREAM'S LITERALS (the macro lane, 2026-11-17; L+960, set by $pair_dump alone — a link's L is zero-filled): a
      ;; constant that addresses a canonical KEYWORD ('kwlf') or CHAR ('chlf') block — STRING_LEAF's layout under its own
      ;; typekey (program-runtime $kw_mk / $ch_mk: length @+16, text @+24) — is a leaf of the stream too. A record emitted
      ;; in the loader's flavor (THE SESSION's exec; THE MACROS POSTURE's load) holds a keyword literal as that block's
@@ -14647,7 +14647,7 @@
              ;; stage 4, root by root: a V row with its record, an N row for a root with none, an E row for a gap — after
              ;; the cache's dependency record of a cacheable form takes the vars its IR reads (ses_deps)
              (wasm/set! rec0 (ses_nrec stg))
-             ;; THE FORM THAT LOADS IS EMITTED FOR THE LOADER (the macro lane, 2026-11-18). Under THE MACROS POSTURE the
+             ;; THE FORM THAT LOADS IS EMITTED FOR THE LOADER (the macro lane, 2026-11-17). Under THE MACROS POSTURE the
              ;; analyzer's rule is asked HERE, after the form's stage 2 (which sets what the rule reads) and before its
              ;; stage 4: a form that loads before the next has its own records — its statements, not only the fn defs the
              ;; load frames — emitted in the loader's flavor (01 "exm"), so a literal in them is the value a linked `_start`
