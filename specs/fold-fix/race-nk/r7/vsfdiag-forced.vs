@@ -56,7 +56,9 @@
 (def lines (str/split-lines text))
 (def t-split (System/nanoTime))
 (def stats (reduce merge-stats {} (map fold-chunk (partition-all chunk-lines lines))))
-(def early-force (vec (keys stats)))
+;; R8: an explicit force (U1 dropped the analyzer's implicit one for kind "flat" — a non-site read such as
+;; (keys stats) now reads the FlatMap itself), the way flat/u1/sem/flatsem2-forced.vs forces
+(alter-var-root (var stats) (fn [x__row] (if (vs.core/flat-map? x__row) (vs.core/flat-map->map x__row) x__row)))
 (def a (mapv (fn [[k v]] v) stats))
 (def b (mapv (fn [[k v]] v) stats))
 (println "DIAG identical-rows" (identical? (first a) (first b)) "(true = a HAMT under stats: its stored row each read; false = the flat map's cursor: a fresh row each read; VS's identical? compares vectors by object, strings by content)" "n" (count a) "rows-equal" (= a b))

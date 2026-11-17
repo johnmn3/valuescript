@@ -994,3 +994,10 @@ r8/r8-reland.sh, byform-land over run 2's link/ at source commit d661233cc: SPEE
 ratio 1.00 -> PASS (runs: new 5.40 5.41 5.86, previous 5.40 5.72 5.74 — the single-run spread again, 5.40 → 5.86 on one
 pair); SYMTAB-VERIFY OK both; core walk E 7580 293487 0 0; kernel 533eb89131d4cc57 and runtime 7173432cf1c34fae unchanged.
 Land 3:11 (02:02:33 → 02:05:44). Installing and running the change's named tests (r8/r8-after.sh → /home/user/w/runs/after-r8.log).
+
+## 2026-11-17 2:12 AM ET — R8 after-tests: VSFDIAG false (flat) as wanted; VSFDIAG-FORCED false — the twin's premise, not R8
+vsfdiag-forced.vs forced stats IMPLICITLY — `(def early-force (vec (keys stats)))`, a non-site read R7.2's analyzer
+preceded with flat-map->map. R8 drops that force for kind "flat" by design (U1 step 4: a non-site read reads the FlatMap
+itself, every core arm answering as the HAMT would), so on R8 the twin keeps the flat map and identical-rows reads false:
+the expected R8 answer, and evidence the force is gone. The twin now forces EXPLICITLY (alter-var-root … flat-map->map,
+as flat/u1/sem/flatsem2-forced.vs does); re-run after r8-after.sh finishes (heavy jobs alone).
