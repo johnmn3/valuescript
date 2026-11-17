@@ -7,7 +7,7 @@ mkdir -p "$MT_DIR"; cd "$MT_DIR"; rm -rf runs; mkdir runs
 while IFS=$'\t' read -r name expr; do
   d=runs/$(echo "$name" | tr -c 'a-zA-Z0-9\n' '_'); mkdir -p $d
   printf '(ns mt.main)\n(defmacro m [] (let [r %s] (list (quote quote) r)))\n(println "MT" (pr-str (m)))\n' "$expr" > $d/c.vs
-  want=$(timeout 20 bb -e "(defmacro m [] (let [r $expr] (list (quote quote) r))) (println \"MT\" (pr-str (m)))" 2>&1 | tail -1)
+  want=$(timeout 20 bb -e "(ns mt.main) (defmacro m [] (let [r $expr] (list (quote quote) r))) (println \"MT\" (pr-str (m)))" 2>&1 | tail -1)
   s=$(date +%s)
   ( cd $d && VS_CLI_SESSION_IMAGE=$MT_IMG VS_CLI_HOST=embed VS_CLI_COMPILE=session timeout 40 "$MT_VS" run c.vs ) > $d/out 2> $d/err; rc=$?
   got=$(grep '^MT' $d/out | tail -1); t=$(( $(date +%s) - s ))

@@ -86936,10 +86936,14 @@
      ;; note). MEASURED before (dev image a0888723, a defmacro's body in THE SESSION): the bare read answered clo0(name),
      ;; applied through the pair's own value arm — `(let [f conj] (f (list 1) 2))` trapped in `accconj`; syntax-quote's
      ;; splice, `(seq (apply concat (list …)))`, spun in the builder's concat. The cid is the export's own param, forwarded
-     ;; (the mint rule, as `prog:make-fn-value/1`'s name is to $fnval's clo0). Each read mints its block: two reads of one
-     ;; name are not `identical?` here ($fnval's per-thread table serves capture-free blocks only).
+     ;; (the mint rule, as `prog:make-fn-value/1`'s name is to $fnval's clo0). ONE BLOCK A NAME, as $fnval's and in its
+     ;; table (this thread's, $tmemo 3), at the entry BESIDE the name's own (index xor 512: a name's two kinds of by-name
+     ;; value never evict each other): a hit is checked against the block itself — 'clo ', one capture, its cid and that
+     ;; capture the name — and the table holds what it fills and releases what it evicts ($fnval's rule; either kind may
+     ;; evict the other's block, each hit reads only its own kind). MEASURED before (dev image f7201240): `(identical?
+     ;; conj conj)` in a defmacro's body answered false (Clojure: true), each read minting its block.
      (wasm/defn ld_value {:export "prog:lookup-value/L"} [name]
-       (wasm/let [v 0 i 1 l 0 b 0]
+       (wasm/let [v 0 i 1 l 0 b 0 e 0 c 0]
          (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return (f1024 name)))
          (wasm/set! b (kernel/string_bytes_off name))
          (wasm/set! l (kernel/string_length name))
@@ -86952,8 +86956,24 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br ql)))
          (wasm/when v (wasm/return v))
-         (wasm/when (img_fnp name) (wasm/return (closures/clo1 name name)))
-         (f1024 name)))
+         (wasm/when (wasm/zero? (img_fnp name)) (wasm/return (f1024 name)))
+         (wasm/set! e (wasm/+ (tmemo 3 8192) (wasm/shl (wasm/bit-xor (wasm/shr-u (wasm/* name -1640531535) 22) 512) 3)))
+         (wasm/set! c (wasm/i32-load e :offset 4))
+         (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) name)
+                      (wasm/bit-and (wasm/>=u c 65536)
+                        (wasm/<=u (wasm/+ c 28) (wasm/shl (wasm/memory-size) 16))))
+           (wasm/when (wasm/bit-and (wasm/bit-and (wasm/= (wasm/i32-load c) 1668050720)   ;; 'clo '
+                                      (wasm/= (wasm/i32-load c :offset 16) 1))
+                        (wasm/bit-and (wasm/= (wasm/i32-load c :offset 20) name)
+                          (wasm/= (wasm/i32-load c :offset 24) name)))
+             (wasm/return c)))
+         (wasm/set! c (closures/clo1 name name))
+         (wasm/drop (kernel/tally_hold c))
+         (wasm/when (wasm/>u (wasm/i32-load e :offset 4) 0)
+           (wasm/drop (kernel/tally_release (wasm/i32-load e :offset 4) 1)))
+         (wasm/i32-store e name)
+         (wasm/i32-store e c :offset 4)
+         c))
      ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
      )
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
