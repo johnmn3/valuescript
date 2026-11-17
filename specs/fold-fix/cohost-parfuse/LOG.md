@@ -312,3 +312,14 @@ by-name apply instead of the arity error — a kernel-port edit (re-encode + lan
 mint reader.vs 21.0 s · records check 10,166 definitions stale 0 doubled 0 · byform-link 9 min 4 s · SPEED-GATE new 6fa537d0
 5.22 s · previous 1a796d99 5.77 s · ratio 0.90 PASS. **CP2 = builder 6fa537d001dfd69c, core 1d9c3f5ee18635ff** (kernel
 533eb891, runtime 7173432c unchanged). Installed on this branch (cp2/pair/MANIFEST.sha256).
+
+## 2026-11-16 9:58-10:20 PM ET — the boot program on CP2: past cohost.io; the next wall is eve.host/defcore
+`boot.sh build` on CP2 (VS_HOST_ROOTS=cohost src): `BUILD rc=75 1340s`, `X 2 0 7841 macroexpand: the macro eve.host/defcore
+is not loaded` (the previous wall was row 7105: the :vs dialect held). eve.host is the cohost-vs lane's Gate 0 wall (11-08
+onward): a user macro, which a plain compile refuses by design. No cohost namespace requires Eve (their ns forms, read with
+cljs-ns at dialect vs: an 18-namespace closure, none in Eve) and neither does the REPL engine's closure (54 namespaces).
+The launcher's DEFAULT MODULES rule composes vs.eve-disk (which requires eve.tally / eve.deftype-proto.alloc /
+eve.slab-io, hence eve.host) for any composed file that SPELLS `vs.eve-disk/…` or `vs.mmap/…` in code — a textual scan.
+The composed argv (`vs-wasm-leg --print-argv compile`) is being printed to name the file that brings it in. Eve root note:
+the launcher's eve_vs_roots reads VS_EVE_ROOT else $VSROOT/../eve = /home/user/eve (SeniorCareMarket/eve 4a92129,
+0.9.3.1), not the vendored eve/ (atom.broker 62711d4b).
