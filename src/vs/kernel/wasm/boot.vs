@@ -14561,9 +14561,6 @@
                        (wasm/i32-load ss :offset 1408)))
                    (program/unrchk) -1)))
              (wasm/when ck (wasm/set! deps (program/macedges 0)))
-             ;; THE DEFINITION BLOCK ($ses_fnblock_p, the module's last defn): the analyzed root's shape, read here — stage
-             ;; 4's pre-pass re-roots a multi-arity fn def as an IRDo of its arms
-             (wasm/set! dr (wasm/if (wasm/= why -1) (ses_fnblock_p pnode) 0))
              (wasm/when (wasm/not= why -1)
                (program/unrarm)
                (ses_row ss 69 id prc 2 (wasm/i32-load stg :offset 4000) (wasm/memory-size)
@@ -14587,6 +14584,26 @@
                (wasm/set! pfi (wasm/+ pfi 1))
                (wasm/br fl))
              (wasm/set! prn (program/uzp1 (program/fc pir)))
+             ;; THE DEFINITION BLOCK (the load decision below; $ses_fnblock_p, the module's last defn): do this form's IR
+             ;; roots only define fns, one of them at least a block — a defmacro's own shape, or a `do` of such? Read
+             ;; HERE, on stage 3's roots and before the def transforms and stage 4's pre-pass (which re-roots a
+             ;; multi-arity fn def as an IRDo of its arms). A root that is a plain fn def ($def_fn_name) passes without
+             ;; making the form one; any other root makes it none. MEASURED (dev image a9f5ca06, d90b556d's text): the test
+             ;; read `pnode`, the ANALYZER's node, which carries none of the IR's kinds — mwm1.vs's `(defcore)` was not
+             ;; loaded (no K / L rows after its V row).
+             (wasm/set! dr 0)
+             (wasm/set! prj 0)
+             (wasm/block bd
+               (wasm/loop bl
+                 (wasm/br-if bd (wasm/>= prj prn))
+                 (wasm/set! nd (program/fnth pir prj))
+                 (wasm/if (ses_fnblock_p nd)
+                   (wasm/set! dr 1)
+                   (wasm/when (wasm/if (wasm/<=u nd 65535) 1 (wasm/zero? (def_fn_name nd)))
+                     (wasm/set! dr 0)
+                     (wasm/br bd)))
+                 (wasm/set! prj (wasm/+ prj 1))
+                 (wasm/br bl)))
              ;; the def transforms over this form's roots before any of them emits ($premark1)
              (wasm/set! prj 0)
              (wasm/block pd

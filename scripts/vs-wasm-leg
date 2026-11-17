@@ -2313,7 +2313,7 @@ session_route() {
 #   VS_CLI_SESSION_IMAGE when set (a lane's own link);
 #   else the one landed beside the pair, <pair dir>/valuescript-dev.wasm, when a landing ships it;
 #   else this box's, <cache>/vs-hosts/dev-image/<the pair's sha16>-<the records tree's git id>/byform.wasm — linked there
-#   ONCE by the tree's own link (toolchain/byform-link, BYFORM_LINK_POLICY=redef: about five minutes, said on stderr)
+#   ONCE by the tree's own link (toolchain/byform-link, BYFORM_LINK_POLICY=redef: MEASURED 618 s on a 4-core box, said on stderr)
 #   when absent, then found by every later compile on the box.
 # Prints the image's path; rc 1, the reason on stderr, when there is none and none can be linked (no records tree).
 macro_image() {
@@ -2339,7 +2339,7 @@ macro_image_link() {
   fi
   root="$VSROOT/.work/dev-image"; w="work.$$"
   mkdir -p "$root" && ln -sfn ../.. "$root/vs" || { echo "vs: the macro image: cannot make $root" >&2; return 1; }
-  echo "vs: linking the macro image for this builder, once (a :redef link of the tree's records, about five minutes): $c" >&2
+  echo "vs: linking the macro image for this builder, once (a :redef link of the tree's records; 618 s on a 4-core box, 2026-11-17): $c" >&2
   ( cd "$root" && mkdir -p "$w" \
       && python3 vs/toolchain/records.py linkstream vs/records "$w/stream" > "$w/link.out" 2>&1 \
       && BYFORM_LINK_POLICY=redef KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$w/link" "$w/stream" >> "$w/link.out" 2>&1 ); rc=$?
