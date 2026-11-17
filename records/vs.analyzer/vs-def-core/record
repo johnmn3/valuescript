@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/vs-def-core
 source src/vs/analyzer.vs
-span sha256:023637222cb44c14d54c5efd2c542fd32b489e32fef6e141d74249d3dfc8b2cc 5561
-module fn fn.wasm sha256:39a87febd800a27257d3d849555b89c74397101ba934a3a375deb3e023aef0d4 4352 kind=1
+span sha256:a680f38831c1bab21810cf6f5d41fb240b4bb0bff551201567c518b5d17cc3f6 6191
+module fn fn.wasm sha256:6537f6a999ddfd95de0545b8e8e7d9ae39ab08850ed7478b38a2c233795f82ae 4460 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/cljs-spelled"
 leaf fn 2 "vs.analyzer/ns-add-def"

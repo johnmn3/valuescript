@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 341 2 2 13 2 35 vs.analyzer/scope-local
-604 2 -5 91 -5 107
+604 2 -150 33 -150 84 vs.analyzer/cljs-sym
 608 2 2 13 2 35 vs.analyzer/scope-local
 610 2 2 7 2 36
 745 2 2 3 2 82

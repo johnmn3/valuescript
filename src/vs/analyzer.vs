@@ -1408,9 +1408,15 @@
           ;; the def node's value nil), and a watched var's watches see the root the def gave it (UP1 D1: Clojure's
           ;; bindRoot notifies; prog-h-def-meta! ends in the same call). A top-level do is unrolled (boot.wat stage 4), so
           ;; the def stays a top-level def
+          ;; THE DEF THAT LOADS NOW (mx-def-loads-now!) reads its name after the def, as defmacro's does
+          ;; (vs-analyze-defmacro): the read is the leaf that names a fn def to the loader's lazy install, so the fn is
+          ;; in the Var when the next form's macro call asks for it. MEASURED before (dev image b3a0f9db): `(def ^:macro m4
+          ;; (fn [form env x] …))` loaded its metadata statement alone — the Var said :macro, its fn stayed pending, and
+          ;; `(m4 1)` stopped `E … vb.main/m4`.
           (make-do-node
             (form-vec (reader-accum-push
-                        (reader-accum-push (reader-accum-new) dnode)
+                        (let [a (reader-accum-push (reader-accum-new) dnode)]
+                          (if _ld (reader-accum-push a (vs-analyze name-sym scope ns opts1)) a))
                         (vs-analyze (if vm
                                       (make-list (accumulator-3 (vs.reader-host/sym "prog-h-def-meta!" "vs.core")
                                                                 (make-list (accumulator-2 (reader-symbol "var") name-sym))
