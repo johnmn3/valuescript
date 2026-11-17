@@ -721,3 +721,16 @@ Localized on CP5c (builder 808b22d4, `vs run`, VS_COMPILE_CACHE=0, ~2 s each; pr
   '*command-line-args*)` is nil, so the emitter neither excludes nor refers the name, and the program's bare
   `*command-line-args*` is VS's own. cohost_vanilla6.vs = cohost_vanilla5.vs byte for byte (but the final newline). The
   emitter keeps the guarded line for a recording where the program does read cohost's var; its comment now says so.
+
+## 2026-11-17 4:56–5:13 PM ET — the emitted program's first compile on CP5c: a private refer; the emitter fixed
+- `vs mesh cohost_vanilla6.vs` (warm call, census switches): composition 4,342 forms in 11 windows; **every window rc 1**,
+  each ending `RUN-TRIP form 0 throw … "*loaded-libs* does not exist" {:type :reader-exception}`. Cause read: the library
+  and program ns forms `:refer` every cohost.core def, and stock core.clj keeps privates (`*loaded-libs*` re-def'd by its
+  defonce with `{:private true}`, reduce1, spread, …); Clojure's refer refuses a private var with exactly that message,
+  and the analyzer checks it (analyzer_scope.vs register-refers / nsc-private?, in the tree since the seed — not new).
+  Run stopped (no compile was going to finish).
+- **Fix at the emitter (a19839e54):** a module refers cohost.core's PUBLICS — a name whose LAST def in cohost.core says
+  `:private true` is kept out of every :refer (38 names on this recording).
+- emit-only over the saved EDN (cohost_vanilla7.vs, 317,714 B) is LOSSY and discarded: a printed `(clojure.core/syntax-quote
+  …)` re-reads through read-string as backquote and expands to seq/concat in the reading session — 234 lines differ from the
+  one-session emit. Re-recorded instead: record-emit8.repl (record + emit in one session) → /w/cp6/cohost_vanilla8.vs.
