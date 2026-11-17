@@ -5059,6 +5059,7 @@
 ;; set (merge's 2-operand rule) and nothing of nil (Clojure's APersistentMap.cons); a delayed seq prepends unforced
 ;; (Clojure's conj onto a seq). Anything else walls. A value a kernel list node cannot hold (a string past 8,192 B —
 ;; measured: `(conj (list 1) s)` traps on a list node) prepends as prog--cons does it, onto a seq.
+(declare prog--conj)   ;; R8 collation: prog-h-conj-seqv's flat-map arm (U1) calls it before its defn (core mint: "Unable to resolve symbol: prog--conj")
 (defn prog-h-conj-seqv [c0 x]   ;; prog--conj past a delayed seq and a LIST view
   (let [c (if (rt-seqview? c0) (rt-cons-mark! (rt-seq-from-raw c0 3 0)) c0)]   ;; a seq's conj is a Cons
     (if (if (rt-seqview? c0) (not (= (rt-seqkind c) 2)) false)

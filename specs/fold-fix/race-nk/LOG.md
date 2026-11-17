@@ -960,3 +960,10 @@ canonicalisation (as on R7). Merge: clean (U1 made the three R7.1/R7.2 lines byt
 R8 = R7.2 + U1: re-encode program_runtime, mint analyzer + core, link, land (r8/r8-build.sh). After it: U1's
 u1-after.sh (base probe ×3, the flatsem2 twins requiring FLAT? true / false, 17 map test files via vs test), vsfdiag
 and its forced twin, flatsem vs R6.
+
+## 2026-11-17 1:45 AM ET — R8 run 1 died at the core mint: one forward reference in U1's arms (prog--conj); declared; run 2
+"serial session failed for src/vs/core.vs · E 1 … Unable to resolve symbol: prog--conj in this context" — U1's conj arm
+lives in prog-h-conj-seqv, the form just before (defn prog--conj …), and core compiles form by form (U1 declared its own
+flat-map-* names at core.vs:304; prog--conj had no declare). The mint's only E row. Fix: (declare prog--conj) before
+prog-h-conj-seqv. Run 2 reuses run 1's program_runtime re-encode (its key unchanged). LOST TIME: the 5.5-min mint
+(run 1), charged to the collation — a per-file mint-check before the landing would have caught it.
