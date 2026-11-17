@@ -247,7 +247,7 @@ Open, in the order this session would take them:
 6. Not measured: a private macro used from another namespace; a macro body reading state an earlier top-level CALL
    made (Clojure runs it; a compile here does not) — `CLOJURE-MACROS.md` §2.
 
-## Session 3 (the night of 2026-11-16, through ~1:45 AM ET 11-17) — Clojure's macro semantics, measured against JVM Clojure 1.12.0
+## Session 3 (the night of 2026-11-16, through ~1:40 AM ET 11-17) — Clojure's macro semantics, measured against JVM Clojure 1.12.0
 
 The operator's order: macros on Vars, `&env`, syntax-quote, macros that define and name each other — "these core
 semantics have to match". The measure: `specs/macro/sem/` (each probe a program `clojure -M` loads as it stands; its
@@ -289,7 +289,11 @@ Corrections of this session's own statements: `macroexpand-1` at run time was sa
 ordering mistake: one 3-minute mint lost).
 
 Regression on **013a4daf**: the macro-body table 52 OK of 53 + `try` (as before); `cases-value.tsv` 20 of 20; `s1`
-`c4` `u1` `mwm1` as before; `fwd1` the same refusal as Clojure's. `toolchain/fast-loop`: not yet run on this image (the first invocation lacked its image argument).
+`c4` `u1` `mwm1` as before; `fwd1` the same refusal as Clojure's. `toolchain/fast-loop` on 013a4daf, three runs: 30/30 right, 0 traps, **RED on its timing bar** each time — one edit,
+`resolve-in 2`, at 1267 / 1133 / 1152 ms against 1000 (compile 525 / 477 / 489 ms); the other 29 under 1000. The
+same check on ae8b9e05 run right after: the same case 1124 ms, RED too (compile 366 ms) — that image read 834 ms GREEN
+earlier in the session. So the bar's verdict is the box's state at ~1:35 AM ET, not this unit's; whether the case's
+compile part is slower on the new image (3 samples against 1) is not separated.
 
 Eve (`flat1.vs`, whole prelude, eve 84bfc7c81, dev image b3a0f9db): rc 1 after 479 s, **19 E rows** and the wasmtime
 panic — acceptance 2 NOT met. One row cut to three lines, `probes/cc1.vs`: `(def c (.charCodeAt "abc" 1))` loaded at
