@@ -2313,11 +2313,16 @@ session_prelude_filter() {
 # of such a file stopped `X … macroexpand: the macro <ns>/<name> is not loaded`, rc 75. Every other source keeps the
 # compile it had. VS_CLI_HOST=embed VS_CLI_COMPILE=session still sends any source there.
 # macro_source <src> — rc 0 when <src> or a file of its require chain (lib_chain) spells a defmacro form
+# A defmacro FORM, not the word: the head of a line (indented, or the first form of a reader-conditional arm on that
+# line). MEASURED with the bare `\(defmacro` test (2026-11-17, the first landing after the macro lane's merge):
+# src/vs/toolchain/manifest.vs spells "(defmacro " in a string, so the landing's manifest tool took THE MACRO ROUTE —
+# a 613 s macro-image link inside byform-land, then `RUN-TRIP form 5 vs.file/read-file`, `FATAL members`.
+MACRO_FORM_RE='^[[:space:]]*(#\?@?\(:[a-z]+[[:space:]]+)?\(defmacro([[:space:]]|$)'
 macro_source() {
   local f
-  grep -qE '\(defmacro([[:space:]]|$)' "$1" 2>/dev/null && return 0
+  grep -qE "$MACRO_FORM_RE" "$1" 2>/dev/null && return 0
   while IFS= read -r f; do
-    [ -n "$f" ] && grep -qE '\(defmacro([[:space:]]|$)' "$f" 2>/dev/null && return 0
+    [ -n "$f" ] && grep -qE "$MACRO_FORM_RE" "$f" 2>/dev/null && return 0
   done < <(lib_chain "$1" 2>/dev/null)
   return 1
 }
