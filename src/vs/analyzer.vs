@@ -7465,7 +7465,7 @@
       (if (rd-ok4? ns "__row-last-nl" "__row-unit" "__row-merge" "__row-map")
         (if (rd-ok4? ns "__row-try" "__row-run" "n__f6" "s__f6")
           (if (rd-ok4? ns "__row-dbop" "__row-cget" "__row-mapc" "__row-flat")
-            (rd-ok4? ns "__row-tk" "__row-mk" "__row-pool" "__row-map")   ;; RACE-NK FLAT U4b: the row type's two
+            (rd-ok4? ns "__row-tk" "__row-mk" "__row-pool" "__row-map")   ;; RACE-NK FLAT U4b: the prelude's two (rd-row-prelude)
             false)
           false)
         false)

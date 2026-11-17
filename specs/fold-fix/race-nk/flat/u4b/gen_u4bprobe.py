@@ -22,7 +22,7 @@ from the APPLIED sources of <src/vs> (this worktree) that
                  (x-flat-map->map M) through the pair's own ops).
 
    python3 gen_u4bprobe.py rec|vec <src/vs dir> > probe.vs
-   vs mesh probe.vs --workers 1 -- <input.txt> [ref|twins|-]"""
+   vs mesh probe.vs --workers 1 -- <input.txt> [ref|twins|dump <file>|-]   (dump: the chunk leaf, for chunkcheck.py)"""
 import re, sys, os
 MODE, S = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -281,6 +281,7 @@ out.append(f'''
     (println "FB" (= f2 g1) (= (mapv first f7) g1) (hash g1) (count (seq H)) (pr-str H) (hash H))
     (println "TC" (if flat (x-flat-map-equiv M H false) (= M H)) (if flat (x-flat-map-equiv M (into {{}} (map (fn [[k v]] [k v]) H)) true) (= M (into {{}} (map (fn [[k v]] [k v]) H)))) (pr-str (if flat (x-flat-map-first M) (first M))) (pr-str (if flat (x-flat-map-find M (first a2)) (find M (first a2)))) (if flat (x-flat-map-contains? M (first a2)) (contains? M (first a2))) (pr-str (take 2 (if flat (x-flat-map-items M) (seq M)))))
     (println "FC" (= H H) (= H (into {{}} (map (fn [[k v]] [k v]) H))) (pr-str (first H)) (pr-str (find H (first f2))) (contains? H (first f2)) (pr-str (take 2 (seq H))))))
+(when (= what "dump") (spit (nth args 2) (vs.core/rt-struct-get stats 0)) (println "U4BDUMP" (nth args 2)))
 (println "DONE")
 ''')
 sys.stdout.write(''.join(out))
