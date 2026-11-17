@@ -1885,32 +1885,12 @@
       (if (= tb 19) (list-pop-arm coll)
         (coll-pop-rest coll)))))
 
-(defn vs-rest [coll]
-  ;; `rest` is "possibly empty, never nil". A seq node or a lazy
-  ;; carrier is handled DIRECTLY by `rest-carrier` (a `Cons` answers
-  ;; its `_rest` verbatim, nil included). Anything else goes through
-  ;; `vs-seq` to a `Cons` chain and takes that chain's `_rest`; an
-  ;; empty seq or a nil tail answers `coll-rest-empty`, the canonical
-  ;; empty seq, so the never-nil contract holds.
-  (if (or (coll-node? coll) (coll-lazy? coll))
-    (rest-carrier coll)
-    (let [s (vs-seq coll)]
-      (if (nil? s)
-        (coll-rest-empty coll)
-        (let [t (cons-rest s)]
-          (if (nil? t) (coll-rest-empty coll) t))))))
+(declare prog--rest prog--cons)
+;; `rest` / `next` as the image serves them by name: the program core's (vs-seq's note). VSv1's bodies stepped its Cons
+;; chain with `cons-rest`, a HOST stub like `cons-cell`.
+(defn vs-rest [coll] (prog--rest coll))
 
-(defn vs-next [coll]
-  ;; `next` = rest-then-seq, nil when empty: `vs-seq` to a `Cons`
-  ;; chain, then `cons-rest` — already a seq (a node or nil). Unlike
-  ;; `rest`, the empty case IS nil. A source that realizes to a
-  ;; chunked node steps the same way (`cons-rest` is the node
-  ;; protocol's one-element step).
-  ;;
-  (let [s (vs-seq coll)]
-    (if (nil? s)
-      nil
-      (cons-rest s))))
+(defn vs-next [coll] (prog--next coll))
 
 
 
@@ -1960,155 +1940,17 @@
 ;; level; `node-seq` additionally walks the iterator rep.
 
 (defn vs-seq [coll]
-  ;; The concrete `.vs` EAGER seq. Each concrete-rep arm threads the
-  ;; elements tail-first through `cons-cell` — a pure `Cons`-cell value
-  ;; carrier — into a real forward-order `Cons` chain (the runtime's
-  ;; minimal non-`Ref` seq node). Empty / nil → nil. Map entries are
-  ;; `[k v]` vectors.
-  ;; A node (a `Cons`, or a chunked node) is ALREADY a seq, so it is
-  ;; returned as-is: `(seq aseq)` = the seq, and `vs-next` / `vs-rest`,
-  ;; which re-`vs-seq` their input, step without re-materializing.
-  ;; A rep with no arm here (a generator, a host iterable) takes
-  ;; `seq-chain`, the finite Cons-materializer.
-  (if (coll-node? coll)
-    coll
-   (if (coll-lazy? coll)
-     ;; LAZY carrier arm. A LazySeq is realized ONE level (looping
-     ;; through any nested LazySeqs) to its underlying node (Cons /
-     ;; chunked node / nil). This does NOT force the tail: an infinite
-     ;; lazy source (iterate / range 0-arity / repeat / repeatedly /
-     ;; cycle, or a lazy map/filter over one) yields a single realized
-     ;; head cell whose `_rest`/`_more` stays an unrealized thunk.
-     ;; `host-lazy-realize` and the brand probes are pure duck-probes
-     ;; (no `instanceof`, no call-site state).
-     (loop [c coll]
-       (if (coll-lazy? c)
-         (recur (host-lazy-realize c))
-         c))
-    (let [tb (type-byte coll)]
-      (if (= tb 18)
-        (let [cnt (vector-count coll)]
-          (if (= cnt 0)
-            nil
-            (loop [i (- cnt 1)
-                   acc nil]
-              (if (< i 0)
-                acc
-                (recur (- i 1) (cons-cell (vector-nth-arm coll i) acc))))))
-        (if (= tb 237)
-          (let [ks (__vs-hmKeysArm coll)]
-            (if (nil? ks)
-              nil
-              (let [vs (__vs-hmValsArm coll)   ;; PAIR10-CORE: values by index (hmKeysArm / hmValsArm walk one order)
-                    kn (alength ks)
-                    ;; PAIR14-SEQFIX (box 2026-11-16): two passes — build every
-                    ;; [k v] entry into a transient vector first, then cons the
-                    ;; chain from the finished vector (the tb-18 arm's shape).
-                    ;; Creating entries inside the consing loop interleaves
-                    ;; entry/cell allocation and the chain traverses ~6x slower
-                    ;; per step (pair-13 probes: 2,149 us vs 361 us over 413).
-                    entries (persistent!
-                              (loop [j 0
-                                     tv (transient [])]
-                                (if (= j kn)
-                                  tv
-                                  (recur (+ j 1)
-                                         (conj! tv (-c2-vector2 (aget ks j) (aget vs j)))))))]
-                (loop [i (- kn 1)
-                       acc nil]
-                  (if (< i 0)
-                    acc
-                    (recur (- i 1)
-                           (cons-cell
-                             (vector-nth-arm entries i)
-                             acc)))))))
-          ;; ArrayMap (0x16=22) arm. `am-seq-arm` returns an EAGER
-          ;; `Cons` chain of `[k v]` map-entries in insertion order (nil
-          ;; for an empty AM).
-          ;;
-          (if (= tb 22)
-            (am-seq-arm coll)
-          ;; LIST arm (type byte 19). `__vs-listSeqArm` returns the
-          ;; list's elements as a FORWARD-order JS array (head-first).
-          ;; Thread them tail-first through `cons-cell` into a forward
-          ;; `Cons` chain — the same shape as the vector arm above.
-          ;; Empty list → nil.
-          (if (= tb 19)
-            (let [arr (__vs-listSeqArm coll)]
-              (if (nil? arr)
-                nil
-                (let [n (alength arr)]
-                  (if (= n 0)
-                    nil
-                    (loop [i (- n 1)
-                           acc nil]
-                      (if (< i 0)
-                        acc
-                        (recur (- i 1) (cons-cell (aget arr i) acc))))))))
-            ;; SET arm (type byte 238 = 0xEE). `__vs-setSeqArm` returns
-            ;; the set's members as a FORWARD-order JS array; thread them
-            ;; tail-first through `cons-cell` into a forward `Cons` chain,
-            ;; identical to the list arm above. Empty set → nil.
-            (if (= tb 238)
-              (let [arr (__vs-setSeqArm coll)]
-                (if (nil? arr)
-                  nil
-                  (let [n (alength arr)]
-                    (if (= n 0)
-                      nil
-                      (loop [i (- n 1)
-                             acc nil]
-                        (if (< i 0)
-                          acc
-                          (recur (- i 1) (cons-cell (aget arr i) acc))))))))
-              ;; STRING arm. A string is a HOST PRIMITIVE (not a slab Ref:
-              ;; `type-byte` returns -1), so it is dispatched by
-              ;; `js-typeof` == "string". `(js/Array.from s)` spreads
-              ;; the string over its ITERATOR = code points, so each
-              ;; element is a single-char string. Thread the chars
-              ;; tail-first through `cons-cell` into a forward `Cons`
-              ;; chain, like the list/set arms. Empty string → nil.
-              (if (strict-equal? (js-typeof coll) "string")
-                (let [arr (js/Array.from coll)
-                      n (alength arr)]
-                  (if (= n 0)
-                    nil
-                    (loop [i (- n 1)
-                           acc nil]
-                      (if (< i 0)
-                        acc
-                        (recur (- i 1) (cons-cell (aget arr i) acc))))))
-                (if (nil? coll)
-                  nil
-                  ;; JS-ARRAY arm. A plain JS array (or a `_type`-tagged
-                  ;; array rep: 'vector'/'list'/'map-entry'/'js-map'/
-                  ;; 'js-set'/sorted) is read EAGERLY by `js-array-seq-arm`
-                  ;; (arrays are finite by construction; map-like tags
-                  ;; pair up `[k v]` map-entries) and threaded tail-first
-                  ;; through `cons-cell` into a forward `Cons` chain, like
-                  ;; the list/set/string arms. Empty → nil.
-                  ;; An array must NOT reach `seq-chain`'s generator-style
-                  ;; path: a seq object that is never nil (even for an
-                  ;; empty array) would hand every eager nil-terminated
-                  ;; loop (VSv1's mapv / filterv / reduce / into
-                  ;; and seq-realize loops, since deleted) one PHANTOM nil element —
-                  ;; `(mapv identity (vec (vals m)))` → `[nil]`.
-                  (if (js/Array.isArray coll)
-                    (let [arr (js-array-seq-arm coll)
-                          n (alength arr)]
-                      (if (= n 0)
-                        nil
-                        (loop [i (- n 1)
-                               acc nil]
-                          (if (< i 0)
-                            acc
-                            (recur (- i 1) (cons-cell (aget arr i) acc))))))
-                    ;; `seq-chain` — the finite Cons-materializer for
-                    ;; every other rep (named apart from the bare `seq`,
-                    ;; whose runtime stub is lazy).
-                    ;;
-                    (seq-chain coll)))))))))))))
-
+  ;; `seq` as the image serves it by name (the dispatcher's bare alias `seq` -> vs-seq, bake.vs plan-names) and to every
+  ;; member calling vs-seq: the program core's seq (prog--seq), so a session's, a macro body's and a member's (seq x) are
+  ;; the value a linked program's is. Until 2026-11-17 the body was VSv1's EAGER seq — every arm threaded its elements
+  ;; through `cons-cell`, the JS-era Cons, a HOST stub THE LINK binds to a name-throwing stub (.unresolved-callees) — so
+  ;; in the image every non-empty seq tripped. MEASURED (race-nk flat U3, R8 dev image 5f6c8ea42d65870b, THE SESSION):
+  ;; `(seq [1 2])`, `(rest [1 2 3])`, `(cons 1 [2])`, a call of `(defn f [a & b] b)` with a rest, a map holding a
+  ;; multi-arity fn and a variadic defmacro all answered `E … vs.core/cons-cell` — eve's prelude's four E rows
+  ;; (clojure.lang.AFn/fn-methods, java.util.AbstractMap/-methods, java.util.AbstractList/-methods,
+  ;; eve.host/extend-default). With seq / rest / next / cons answered by the program core (measured through the
+  ;; clojure.core Vars) each of those answers.
+  (prog--seq coll))
 
 ;; ── THE ITERATOR REP, walked natively.
 ;; `vs-seq` covers every slab rep, strings, Cons/chunked nodes, LazySeqs and
@@ -2225,22 +2067,12 @@
   ;; cell (CONS), it builds a lazy cell that keeps `coll` UNFORCED (the
   ;; program's cons / conj rows route exactly these here) — the marked
   ;; cons shape (lazy-cell-cons: slot 2 = 0), so `class` reads a Cons
-  ;; (UP1 seq-class unit). Otherwise it
-  ;; builds a real `Cons` head whose `_first` is `x` and whose `_rest`
-  ;; is `(vs-seq coll)`:
-  ;;   - `(cons x nil)`   → `vs-seq` nil → `(cons-cell x nil)` = a
-  ;;     1-element seq `(x)` (rest empty, NOT nil-in-the-chain).
-  ;;   - `(cons x [])`    → `vs-seq` of an empty vec is nil → the same
-  ;;     1-element seq `(x)`.
-  ;;   - `(cons x coll)`  → rest is `(vs-seq coll)` = `(seq coll)`.
-  ;;   - `(cons x aseq)`  → `vs-seq` returns a node as-is, so rest =
-  ;;     coll.
-  ;; The result is a real `Cons` (the `cons-cell` carrier). Pure carrier
-  ;; + `vs-seq` — no call-site/module state.
+  ;; (UP1 seq-class unit). Otherwise the program core's cons (prog--cons, which routes a delayed seq back here): until 2026-11-17 a
+  ;; `cons-cell` (vs-seq's note) — `(cons 1 [2])` and a call packing a rest tripped in the image.
   (let [tk (lazy-tag coll)]
     (if (or (= tk 1364417100) (= tk 1397641027))            ;; 'LZSQ' · 'CONS'
       (lazy-cell-cons x coll)
-      (cons-cell x (vs-seq coll)))))
+      (prog--cons x coll))))
 
 
 ;; ─── lazy seq combinators ────────────────────────────────────

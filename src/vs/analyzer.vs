@@ -14558,8 +14558,23 @@
 ;; program, so it loads exactly what an expansion can reach through a Var: a `defmacro` (its fn), and a VALUE def —
 ;; `(def name init)` whose init is no fn form — whose record runs, Clojure's load rule (its init runs at compile time). A
 ;; fn def a macro body calls is reached by the loader's lazy install from the macro's own records, so it needs no load
-;; of its own; anything else (a deftest, ns, a top-level call) is never run by a compile.
-(defn ses-load-now? [form]
+;; of its own; anything else (a deftest, ns, a top-level call) is never run by a compile — except a top-level form whose
+;; analysis REGISTERED a user macro (mx-register!, the macro table's count past the one this rule last saw): a call of a
+;; user macro that expands to `defmacro`s, such as eve.host's `(defcore)` writing its 52 macros. Clojure loads it, so its
+;; macros expand in the forms after it. MEASURED before (race-nk flat U3, R8 dev image 5f6c8ea42d65870b): the reader
+;; form's head is the user macro, so it was not loaded, and the next form using one of its macros took the not-loaded
+;; path — `(ns pb (:refer-clojure :exclude [inc])) (defmacro defm [] '(do (defmacro inc …))) (defm) (defn g [y] (inc y))`
+;; trapped THE SESSION (`unreachable`, no row), as eve's prelude did at eve.host/lock-slot (form 749, its
+;; unsigned-bit-shift-right). The count is read once per form THE MACROS POSTURE asks about (boot.vs calls this rule after
+;; each form that compiled whole), so the macros a form registered are this form's.
+(def ses-mx-seen (atom 0))
+(defn ses-mx-registered? []
+  (let [cur (deref mx-table)
+        n (if (nil? cur) 0 (form-count cur))
+        seen (deref ses-mx-seen)]
+    (reset! ses-mx-seen n)
+    (> n seen)))
+(defn ses-load-now-form? [form]
   (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
     (let [h (form-nth form 0)
           hn (reader-symbol-name h)
@@ -14576,6 +14591,10 @@
                         (or (= (reader-symbol-name (form-nth init 0)) "fn") (= (reader-symbol-name (form-nth init 0)) "fn*"))))))
         :else false))
     false))
+(defn ses-load-now? [form]
+  (if (ses-mx-registered?)
+    true
+    (ses-load-now-form? form)))
 
 ;; ── THE MACRO THROUGH ITS VAR (U2.5, G3 ONE COMPILER) ──
 ;; Clojure's compiler expands a macro by calling the fn its var holds, `(apply (var m) form env args)`. The defmacro's def
