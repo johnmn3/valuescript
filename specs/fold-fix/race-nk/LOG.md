@@ -833,4 +833,14 @@ templates — and checks cursor order = (keys (flat-map->map fm)), every get, a 
   loop whose exits are all comparisons (the compiler's own code included) — a whole-corpus landing with its own speed
   gate, not a change to slip into R7's frozen list. R7 spells each such exit (if c true false) (the builder's two
   comparators, core's flat-len-lt?), which types as a boxed boolean (f5). The JIT fix is the next unit after R7.
-- Run 3 (the fix): in flight at this entry.
+- Run 3 (the fix; and a paren my own edit added to core's flat-len-lt?, which the reader refused — balance re-checked
+  on all three files and the helper text): GATE PASSES (12:00 AM ET) — order = (keys (flat-map->map fm)) true, gets /
+  miss / keyword / rows (500,000) true, answer 9259dd6c5f124c92 = cfast's; three repeat runs agree.
+
+## 2026-11-17 12:00 AM ET — PAIR R7 BUILD STARTED (VSF): r7/r7-build.sh in the clone over R6's records
+Change list as frozen (LOG, "change list FROZEN"), plus the JIT-LOOPBOOL spelling in three comparators. Applied to the
+branch by r7/apply_vsf.py (program_runtime +8 lines, core +17 forms, analyzer +38 forms and 8 edits). Steps: one
+serial mint of analyzer.vs + core.vs (minter b35b5bb0), the program_runtime re-encode, records check, local commit,
+linkstream, byform-link, byform-land (SPEED-GATE). Expected ~31 min (receipts in the driver's header). One log:
+/home/user/w/wt/r7/logs/driver.log. Tests the change names, after it lands: flatsem + flatsem-forced vs their R6
+baselines (r7/sem, all six outputs recorded), vanilla v500k / m5 1w / 4w repeat and cold, eve's JVM reader.
