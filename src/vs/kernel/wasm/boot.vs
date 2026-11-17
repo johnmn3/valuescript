@@ -14524,6 +14524,14 @@
          ;; a request is its own unit for the def marks: a name an earlier request defined is no redefinition here
          ;; (program_runtime.vs THE UNIT STAMP)
          (wasm/drop (program/unitnext))
+         ;; THE REQUEST'S FORMS HELD (the macro lane U4, 2026-11-17; the store rule ses_keep states: what the session
+         ;; keeps of a request it holds): the reader's accumulator, and below each one an unroll answers, is indexed for
+         ;; the whole form loop while the compile allocates under it — compile data, held once when the session takes
+         ;; it and never let go (docs/memory-model.md, RUN-KEPT at creation). MEASURED before (images 195af3e3 → the
+         ;; E 6 / E 7 rows above): eve.flat.chunk's whole prelude, 1,966 forms after 23 unrolls, read element 1932 as a
+         ;; negated 4-byte name string `defn` — a slot of the unheld list reused — and, before the E row existed, trapped
+         ;; out of bounds in ses_defhead (wasmtime's `fault.is_none()` panic)
+         (wasm/drop (kernel/tally_hold acc))
          (wasm/drop (program/defindex acc))
          (wasm/set! pnf (program/uzp1 (program/fc acc)))
          (wasm/set! prc (wasm/if load 0 (wasm/i32-load ss :offset 1412)))
@@ -14577,6 +14585,7 @@
                (wasm/when (wasm/bit-and (wasm/= why -1) (wasm/not= un acc))
                  (wasm/set! nu (wasm/+ nu 1))
                  (wasm/set! acc un)
+                 (wasm/drop (kernel/tally_hold acc))   ;; THE REQUEST'S FORMS HELD (above): the unroll's list too
                  (wasm/set! pnf (program/uzp1 (program/fc acc)))
                  (wasm/set! nsp -1)
                  (wasm/drop (program/defindex acc))
