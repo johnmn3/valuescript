@@ -675,3 +675,20 @@ CP5c's builder 808b22d4 installed; (3) the UNIVERSE re-minted by CP5c's builder 
 ports (the reader's sentinel tests then compile through the new arm; 808b22d4 becomes the builder of record — a per-file
 re-mint would record `diverged=` against e818d4d4 and read STALE); (4) check, link, land (SPEED-GATE against CP5c).
 Tests: reader_cond_vs_feature_test, reader_skip_runtime_test, the doseq gate, U1's probe, vanilla mesh = cfast.
+
+## 2026-11-17 ~5:00 PM ET — CORRECTION: reader_cond's wall is not the reader sentinel; localized
+The 4:45 entry attributed reader_cond_vs_feature_test's wall to e32dcdb50's sentinel defect. That died under RECONCILE:
+CP4's tree (14256f303) carries the same `sbox` negation (program_runtime.vs:1689) and the same tally.vs, and CP4 passes. The
+discriminator is elsewhere. CP6 as frozen at 4:45 is WITHDRAWN (it would fix a defect this test does not show).
+Localized on CP5c (builder 808b22d4, `vs run`, VS_COMPILE_CACHE=0, ~2 s each; probes in scratchpad rc-probe/):
+- every #? / #?@ form alone answers right: `#?(:vs …)` :vs · `#?(:clj :clj :vs :vs)` :clj · `[1 #?@(:vs [2 3] :default [9])]`
+  [1 2 3] · read-string :allow :vs · `'[1 #?@(:vs [2 3])]` [1 2 3] · `'(a [1 #?@(:vs [2 3])])` (a [1 2 3]).
+- **traps (rc 134, wasm unreachable):** a QUOTED list whose earlier child is a collection and whose later child holds a #?@
+  splice — `'(a [1 2] [1 #?@(:vs [2 3])])`, `'(a {:k 1} [1 #?@(:vs [2 3])])`, `'(a [1 2 3] (1 #?@(:vs [2 3])))`, the test's
+  `(is (= [1 2 3] [1 #?@(:vs [2 3] :default [9])]))` (is quotes its form). `'(a [1 2 3] [1 #?(:vs 2) 3])` (no splice) passes.
+- frames (builder names): ROW/clo-1 ← closures/clo-invoke1 ← apply-value-1 ← vs.ir/vs-encode-quoted-form ← clo ← ROW/clo-1 ←
+  … vs-emit-quote. ROW/clo-1 is the link's one-argument closure-call row (beside ROW/miss-0..3), NOT the 1brc fold: the
+  inner map-form's `(fn [x] (vs-encode-quoted-form x))` is invoked through a row that refuses it — a closure the second
+  nested encode reaches is not a live closure. Shape: a block let go under a reader of it (the first sibling's encode
+  frees something the splice-built vector's encode still names). Owner of the cause: the R5–R8 delta (CP4 passes, R8 fails).
+  Not yet root-caused; it is off the cohost path unless a quoted form of this shape appears in what cohost compiles.
