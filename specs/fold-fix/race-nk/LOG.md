@@ -1001,3 +1001,31 @@ preceded with flat-map->map. R8 drops that force for kind "flat" by design (U1 s
 itself, every core arm answering as the HAMT would), so on R8 the twin keeps the flat map and identical-rows reads false:
 the expected R8 answer, and evidence the force is gone. The twin now forces EXPLICITLY (alter-var-root … flat-map->map,
 as flat/u1/sem/flatsem2-forced.vs does); re-run after r8-after.sh finishes (heavy jobs alone).
+
+## 2026-11-17 2:40 AM ET — R8's named tests: PASS but three pre-existing reds, re-derived; two defects pinned (not U1's)
+r8-after.sh (/home/user/w/runs/after-r8.log, flat/u1/after/after.log), R8 installed (8b8f1407 / ebc7432b):
+- VSFDIAG false (the flat map under stats, as wanted) · VSFDIAG-FORCED false: the twin's premise (entry 2:12 AM).
+- FLATSEM 6 of 6 outputs byte-equal to R6's (flatsem + flatsem-forced × sem5 / sem50 / sem3000).
+- U1's probe: 70 of 71 ops SAME on sem50 and sem3000, 71 of 71 on sem5; the one difference is `as-key` (a FlatMap as a
+  key of a kernel map traps in key canonicalisation) — U1's named open item, on R7 as well.
+- U1's twins: equal line for line (289 lines, 70 SAME) on all three inputs; flatsem2 FLAT? true on sem50 / sem3000,
+  false on sem5; the forced twin FLAT? false on all three — exactly the wanted answers, so the pass is not vacuous.
+- 17 map test files: 14 pass; fin_u15_hash_test (53 / 1 fail), assoc_odd_args_test (8 / 1 fail), shape_map_test WALLED
+  (compile rc 75: `the macro eve.host/defcore is not loaded` — the test requires eve; the session route, task 13).
+RECONCILED: both fails reproduce identically on R7.2 (r7/pair72 via VALUESCRIPT_PATH / VALUESCRIPT_CORE_PATH, same
+counts) — pre-existing, not U1's. The failing assertions, found by per-assertion probes (r8/pre/*.vs, R8 pair):
+(1) HASH MEMO, SET vs MAP: `(hash #{})` answers 209040359 (the empty MAP's) when `(hash {})` ran earlier in the program
+    (r8/pre/hs.vs; alone, hs2.vs: -1299206271, right). General, not the empty case: in one program `(hash {1 1})` and
+    `(hash #{1})` both answer 1452270355 (nil2.vs S1); in a fresh one `(hash #{1})` is -888658941 (nil3.vs).
+    Cause, read: program_runtime.vs $hash_raw memoizes a root's word per thread in the kernel's hmemo, KEYED BY THE ROOT'S
+    OWN DIGEST (EXTCID_SHA, hmemo.vs hmemo_has / _hmemo_same) — and a set IS a map root told apart only by the flag at
+    +325 bit 0, which the root's digest does not carry (eve.vs _slot_image images a SET root's SHA XOR 0xEE… as a CHILD,
+    but the root's own SHA is the map's). So a set and the map of the same entries share one memo entry; whichever hashes
+    first answers for both. Producer fix (program_runtime.vs $hc_kind): a set root takes no memo (its word folded every
+    time), until the memo key carries the domain.
+(2) TRANSIENT assoc! WITH A DANGLING KEY: `(persistent! (assoc! (transient {}) :a 1 :b))` prints {:a 1, :b nil}, same
+    hash, (get m :b) nil, (contains? m :b) true — and is not `=` to {:a 1 :b nil} nor to (assoc! … :b nil)'s map
+    (r8/pre/aob.vs). core.vs prog--assoc!--4 stores `(rt-nil)`, the rows' 0 sentinel, where a program's nil is a NIL
+    block (program_runtime.vs:28416 names the two nils); the PERSISTENT writes of the 0 sentinel all compare equal
+    (nil2.vs: assoc / hash-map / zipmap / into / update / merge of `(get {} :q)` = {:x nil}, all true). Narrowing to the
+    transient store (deferred slot vs eager — eve.vs slot_store; tier 0 images child 0 as 32 zero bytes either way) next.
