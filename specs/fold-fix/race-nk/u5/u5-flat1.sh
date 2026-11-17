@@ -17,7 +17,7 @@ t0=$(date +%s)
 (cd $U5/specs/fold-fix/race-nk/eve && TMPDIR=$X/tmp XDG_CACHE_HOME=$X/cache VS_EVE_ROOT="$EVE" VS_CLI_HOST=embed \
   VS_CLI_COMPILE=session VS_COMPILE_WINDOW_BYTES=1 VALUESCRIPT_PATH="$IMG" VS_CLI_SESSION_IMAGE="$IMG" VS_SESSION_PRELUDE=whole \
   VS_SESSION_KEEP=1 env ${U5_EXTRA_ENV:-} \
-  timeout 1800 bash $U5/scripts/vs-wasm-leg --cli compile flat1.vs -o $X/flat1.wasm) > $X/flat1.log 2>&1; rc=$?
+  timeout ${U5_COMPILE_TIMEOUT:-1800} bash $U5/scripts/vs-wasm-leg --cli compile flat1.vs -o $X/flat1.wasm) > $X/flat1.log 2>&1; rc=$?
 K=$(ls -td $X/tmp/vs-session-compile.* 2>/dev/null | head -1)
 say "rc=$rc in $(( $(date +%s) - t0 )) s · kept $K"
 if [ -n "$K" ]; then
