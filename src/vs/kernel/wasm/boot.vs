@@ -11995,32 +11995,15 @@
          (wasm/when (wasm/< i 0)
            (wasm/i32-store16 d 16386)   ;; block (no result): 02 40
            (wasm/set! d (wasm/+ d 2))
-           (wasm/set! r 0)
-           (wasm/block ad2
-             (wasm/loop al2
-               (wasm/br-if ad2 (wasm/>=u r (wasm/i32-load L :offset 508)))
-               (wasm/set! k (st_row L r))
-               (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load8-u k :offset 6) 6) (wasm/= (wasm/i32-load8-u k :offset 7) n))
-                 (wasm/set! cl (st_canon_text L (st_kp L k) (wasm/i32-load16-u k :offset 4)))
-                 (wasm/when cl
-                   (wasm/i32-store8 d 32)   ;; local.get n
-                   (wasm/set! d (put_u (wasm/+ d 1) n))
-                   (wasm/i32-store8 d 65)   ;; i32.const C
-                   (wasm/set! d (put_s (wasm/+ d 1) cl))
-                   (wasm/i32-store8 d 16)   ;; call leafeq
-                   (wasm/set! d (put_u (wasm/+ d 1) lq))
-                   (wasm/i32-store16 d 16388)   ;; if (no result): 04 40
-                   (wasm/set! d (wasm/+ d 2))
-                   (wasm/i32-store8 d 65)   ;; i32.const C
-                   (wasm/set! d (put_s (wasm/+ d 1) cl))
-                   (wasm/i32-store8 d 33)   ;; local.set n
-                   (wasm/set! d (put_u (wasm/+ d 1) n))
-                   (wasm/i32-store16 d 268 :offset 0)   ;; br 1: 0c 01
-                   (wasm/set! d (wasm/+ d 2))
-                   (wasm/i32-store8 d 11)   ;; end (if)
-                   (wasm/set! d (wasm/+ d 1))))
-               (wasm/set! r (wasm/+ r 1))
-               (wasm/br al2)))
+           ;; THE ORDER (2026-11-17, the macro lane): THE MEMBER BY NAME first, then the canonical arms. A loaded record is
+           ;; program code over the pair (fn-fi's own rule), so its bare core names take THE LINK's order for a program's
+           ;; call — (0) override · (0b) `vs.core/prog--S'` · (1) ground row · (2) member · (3) alias — before the pair
+           ;; dispatcher's arms, which carry the COMPILER's meaning of a bare name (a pair link never takes step 0b for
+           ;; one). MEASURED before, the arms first, a defmacro's body in THE SESSION over the :redef dev image 0f081aff:
+           ;; `(conj (list 1) 2)` reached the ground row `accconj` and trapped `unreachable`; `(cons 1 nil)`, `rest`, `next`
+           ;; reached the builder's vs-cons family (its `cons-cell` has no body) and spun to the 40 s kill; the same calls
+           ;; spelled `vs.core/prog--cons` / `vs.core/prog--conj` answered (`H1 4`). A name fn-fi does not resolve still
+           ;; meets the arms, canonicalized, and dispatch-<n>, as before.
            ;; THE MEMBER BY NAME (producers 5 and 7): a name the dispatcher does not arm at n asks the running image's table —
            ;; `fn-fi(name, n)` (program-runtime: THE LINK's own steps for a program's call, the callee's shape in bits
            ;; 24-31) — and a hit is applied through THE DENSE REGION ($lk_region: table 0 slot T + f holds function f) and
@@ -12110,6 +12093,32 @@
                  (wasm/br pl)))
              (wasm/i32-store8 d 11)   ;; end (the hit's if)
              (wasm/set! d (wasm/+ d 1)))
+           (wasm/set! r 0)
+           (wasm/block ad2
+             (wasm/loop al2
+               (wasm/br-if ad2 (wasm/>=u r (wasm/i32-load L :offset 508)))
+               (wasm/set! k (st_row L r))
+               (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load8-u k :offset 6) 6) (wasm/= (wasm/i32-load8-u k :offset 7) n))
+                 (wasm/set! cl (st_canon_text L (st_kp L k) (wasm/i32-load16-u k :offset 4)))
+                 (wasm/when cl
+                   (wasm/i32-store8 d 32)   ;; local.get n
+                   (wasm/set! d (put_u (wasm/+ d 1) n))
+                   (wasm/i32-store8 d 65)   ;; i32.const C
+                   (wasm/set! d (put_s (wasm/+ d 1) cl))
+                   (wasm/i32-store8 d 16)   ;; call leafeq
+                   (wasm/set! d (put_u (wasm/+ d 1) lq))
+                   (wasm/i32-store16 d 16388)   ;; if (no result): 04 40
+                   (wasm/set! d (wasm/+ d 2))
+                   (wasm/i32-store8 d 65)   ;; i32.const C
+                   (wasm/set! d (put_s (wasm/+ d 1) cl))
+                   (wasm/i32-store8 d 33)   ;; local.set n
+                   (wasm/set! d (put_u (wasm/+ d 1) n))
+                   (wasm/i32-store16 d 268 :offset 0)   ;; br 1: 0c 01
+                   (wasm/set! d (wasm/+ d 2))
+                   (wasm/i32-store8 d 11)   ;; end (if)
+                   (wasm/set! d (wasm/+ d 1))))
+               (wasm/set! r (wasm/+ r 1))
+               (wasm/br al2)))
            (wasm/i32-store8 d 11)   ;; end (block)
            (wasm/set! d (wasm/+ d 1)))
          (wasm/set! j 0)
