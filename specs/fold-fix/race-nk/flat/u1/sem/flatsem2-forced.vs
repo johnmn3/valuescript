@@ -215,3 +215,4 @@
         (flush))
       (recur (inc i)))
     (println "DONE" (count ops))))
+(println "FLAT?" (vs.core/flat-map? M))

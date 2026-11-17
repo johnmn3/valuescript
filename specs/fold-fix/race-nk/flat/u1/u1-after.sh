@@ -23,8 +23,11 @@ for n in 50 3000 5; do
   for p in flatsem2 flatsem2-forced; do
     timeout 900 $B/bin/vs mesh "$H/sem/$p.vs" --workers 1 -- "$S/sem$n.txt" 250000 > "$O/$p-$n.out" 2>&1
   done
-  if cmp -s "$O/flatsem2-$n.out" "$O/flatsem2-forced-$n.out"; then say "TWINS sem$n: byte-equal ($(wc -l < $O/flatsem2-$n.out) lines, $(grep -c 'SAME true' $O/flatsem2-$n.out) SAME)"
-  else say "TWINS sem$n DIFFER: $(diff $O/flatsem2-$n.out $O/flatsem2-forced-$n.out | head -8 | tr '\n' '|' | cut -c1-700)"; fi
+  # every line but the last (FLAT?: true where stats was read raw — n > 8 stations — false in the forced twin)
+  fa=$(grep -a '^FLAT?' "$O/flatsem2-$n.out"); fb=$(grep -a '^FLAT?' "$O/flatsem2-forced-$n.out")
+  if cmp -s <(grep -av '^FLAT?' "$O/flatsem2-$n.out") <(grep -av '^FLAT?' "$O/flatsem2-forced-$n.out"); then
+    say "TWINS sem$n: equal but FLAT? ($(wc -l < $O/flatsem2-$n.out) lines, $(grep -c 'SAME true' $O/flatsem2-$n.out) SAME); flatsem2 '$fa' (want true for sem50 / sem3000, false for sem5) · forced '$fb' (want false)"
+  else say "TWINS sem$n DIFFER: $(diff <(grep -av '^FLAT?' $O/flatsem2-$n.out) <(grep -av '^FLAT?' $O/flatsem2-forced-$n.out) | head -8 | tr '\n' '|' | cut -c1-700)"; fi
 done
 cd "$B"
 for f in map_equality_test map_key_values_test map_wide_node_test conj_map_test fin_u12_map_entries_test \

@@ -101,7 +101,10 @@ if SEM:
              if MODE == 'sem-forced' else '')
     ops = '\n'.join(l for l in open(f'{HERE}/ops.vs.in', encoding='utf-8').read().split('\n') if '"as-key"' not in l)
     sys.stdout.write(src[:cut] + force + src[cut:] + '(def M stats)\n(def H (into {} (seq M)))\n(def U1START 0)\n'
-                     + ''.join(f'(defn X-{k} {v})\n' for k, v in BASE.items()) + ops)
+                     + ''.join(f'(defn X-{k} {v})\n' for k, v in BASE.items()) + ops
+                     # the twins' one intended difference, last: did this program's ops read a FlatMap (u1-after.sh
+                     # compares every other line, and asks true of flatsem2, false of its forced twin — no vacuous pass)
+                     + '(println "FLAT?" (vs.core/flat-map? M))\n')
     sys.exit(0)
 X = {}
 if MODE == 'x':
