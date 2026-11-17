@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_armok
 source src/vs/kernel/wasm/boot.vs
 span sha256:65c72eb2dd97d739b030e66e2fa48cb5c2b361f80e1175f985f6e85fd10b716a 1507
-module kbody k1.body sha256:2a46d640905ccbcaec15e67e801412c6677247dd4824bbe0f5eda68dc0d4a373 225 mode=k1
+module kbody k1.body sha256:b16bc719889795a292889dcdef4e31683a258fa5a0a5e626f157bf18063203de 225 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

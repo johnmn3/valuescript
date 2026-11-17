@@ -10,9 +10,10 @@
 #      reader.vs) into a copy of the records with the three ports' new records in place and the seven analyzer defs the
 #      merge removed dropped;
 #   4. records.py check of the result (stale 0 · doubled 0 wanted), then the records copied back into the worktree.
-# One log per step under /home/user/w/runs/u5/mint/; every failure writes a DIE line. Nothing detached.
+# One log per step under /home/user/w/runs/u5/mint/ (U5_MINT_DIR); every failure writes a DIE line. Nothing detached.
+# U5_PORTS (the "<port>:<ns>" list to re-encode) and U5_CORPUS=0 (no corpus mint) scope a later unit's re-mint.
 set -uo pipefail
-U5=/home/user/w/wt/u5; M=/home/user/w/wt/u5mint; D=/home/user/w/runs/u5/mint
+U5=/home/user/w/wt/u5; M=/home/user/w/wt/u5mint; D=${U5_MINT_DIR:-/home/user/w/runs/u5/mint}
 mkdir -p $D; LOG=$D/driver.log; exec >>$LOG 2>&1
 export PATH=$HOME/.local/bin:$HOME/.local/opt/wabt-1.0.39/bin:$PATH TMPDIR=$D/tmp VS_PROCEDURE_STALE_OK=1; mkdir -p $TMPDIR
 say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }
@@ -35,7 +36,8 @@ say "mint root ready: builder ${B:0:16} kernel $(sha256sum < $M/src/vs/kernel/wa
 # ── 2. the ports, re-encoded whole (reenc.sh's recipe, rooted at the mint root) ──
 W2W="--enable-threads --enable-exceptions --enable-multi-memory"
 [ -s $D/kernel-encode.wasm ] || cp /home/user/w/wt/renc/kernel-encode.wasm $D/kernel-encode.wasm || die "kernel-encode.wasm"
-for pn in closures:vs.kernel.wasm.closures boot:vs.kernel.wasm.boot program_runtime:vs.kernel.wasm.program-runtime; do
+PORTS="${U5_PORTS:-closures:vs.kernel.wasm.closures boot:vs.kernel.wasm.boot program_runtime:vs.kernel.wasm.program-runtime}"
+for pn in $PORTS; do
   P=${pn%%:*}; NS=${pn#*:}
   if [ -d $D/renc-$P/$NS ] && [ "${U5_REUSE_RENC:-0}" = 1 ]; then say "reenc $P: reused"; continue; fi
   w=".work/pair-$P"; rm -rf "$M/$w"; mkdir -p "$M/$w"; cp $D/kernel-encode.wasm "$M/$w/kernel-encode.wasm"
@@ -52,9 +54,10 @@ for pn in closures:vs.kernel.wasm.closures boot:vs.kernel.wasm.boot program_runt
 done
 # ── 3. the corpus mint over the records with the ports in place ──
 rm -rf $D/records $D/mint-work; cp -a $M/records $D/records
-for pn in closures:vs.kernel.wasm.closures boot:vs.kernel.wasm.boot program_runtime:vs.kernel.wasm.program-runtime; do
+for pn in $PORTS; do
   P=${pn%%:*}; NS=${pn#*:}; rm -rf $D/records/$NS; cp -a $D/renc-$P/$NS $D/records/ || die "copy $NS"
 done
+if [ "${U5_CORPUS:-1}" = 1 ]; then
 python3 -I - $D/records <<'PY' || die "drops"
 import os, shutil, sys, urllib.parse
 root = sys.argv[1]
@@ -64,6 +67,7 @@ for name in ['mx-stamp', 'mx-stamp-arity', 'ses-load-now-form?', 'ses-mx-registe
 PY
 step mint-corpus 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/analyzer.vs=src/vs/analyzer.vs src/vs/analyzer_scope.vs=src/vs/analyzer_scope.vs src/vs/core.vs=src/vs/core.vs src/vs/reader.vs=src/vs/reader.vs' _ "$M" "$D/mint-work" "$D/records" || die "mint corpus: $(grep -a 'E \|Unable\|FAIL\|refused' $D/mint-corpus.log | head -3 | tr '\n' '|' | cut -c1-400)"
 grep -aE 'RECORDS-WRITE|MINT-RECORDS-SERIAL|RECORDS-SKIPPED' $D/mint-corpus.log | cut -c1-200 | head -6
+else say "corpus mint skipped (U5_CORPUS=0: no corpus file changed)"; fi
 step records-check 600 bash -c 'cd "$1" && python3 vs/toolchain/records.py check "$2"' _ "$M" "$D/records"
 grep -a "^RECORDS-CHECK" $D/records-check.log | cut -c1-240
 grep -aq "stale 0" $D/records-check.log && grep -aq "doubled 0" $D/records-check.log || { grep -a "STALE" $D/records-check.log | head -8; die "records check not clean"; }

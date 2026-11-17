@@ -91444,7 +91444,30 @@
          (wasm/set! n (kernel/string_length a))
          (wasm/when (wasm/not= n (kernel/string_length b)) (wasm/return 0))
          (wasm/zero? (ffi_cmp (kernel/string_bytes_off a) n (kernel/string_bytes_off b) n))))
-     ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
+     ;; ── THE STRUCT AS A VALUE ── end
+     ;; $defmarks — $defindex's MARK pass (pass 2) alone over a unit's forms, never its count pass: THE SESSION's top-level
+     ;; unroll (boot.vs ses_unit: a `do`'s forms, a macro call's expansion spliced in a form's place) re-marks the request's
+     ;; forms so the spliced defs take their fn: / vd: / mf: marks, while each def stays counted ONCE — by the $defindex the
+     ;; request began with. A second count in one unit stamp turned every liftable fn def of the request into a name
+     ;; "defined twice" ($dfcount: rs:, then rp:): its def lifted to its var while the first pass's fn: mark still linked
+     ;; its calls by name, so a call compiled before the lift (a declared name) named a def the dump no longer carries.
+     ;; MEASURED (race-nk flat U5, merged dev image ec39179583eaa712): u5/probes/dcl2.vs → `RUN-TRIP form 5 dcl2/f`;
+     ;; eve's flat1.vs → `RUN-TRIP form 5 eve.flat.chunk/scan!`. A def that only an expansion writes takes its marks and no
+     ;; count (as before the unroll existed: an expansion was never indexed).
+     (wasm/defn defmarks [forms]
+       (wasm/let [raw 0 n 0 i 0 nsname 0]
+         (wasm/set! raw (uzp forms))
+         (wasm/set! n (wasm/if (acc_is raw) (acc_len raw)
+                        (wasm/if (is_form raw) (wasm/i32-load (wasm/+ raw 16)) (kernel/vec_count raw))))
+         (wasm/set! nsname (mklit (wasm/i64-const "0x72657375") (wasm/i64-const "0x0") 4))   ;; "user"
+         (wasm/block fd
+           (wasm/loop fl
+             (wasm/br-if fd (wasm/>= i n))
+             (wasm/set! nsname (dfs_walk (fnthr raw i) nsname 2))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br fl)))
+         0))
+     ;; (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

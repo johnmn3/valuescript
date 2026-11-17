@@ -195,6 +195,7 @@
      ;; since the per-form compile arm (Branch A): the marks come from the def-index.
      (wasm/import program/premark1 [:i32] :- :none)
      (wasm/import program/defindex [:i32])   ;; Branch A: every def's name marks from the unit's reader forms, set before its first form emits (the emit aid $premark's whole-file IR walk used to provide; a program sibling, not a compiler import — the frozen pair exports no such analyzer entry)
+     (wasm/import program/defmarks [:i32])   ;; the def-index's MARK pass alone: THE TOP-LEVEL FORM's re-index after an unroll (ses_unit)
      (wasm/import program/unitnext [])
      (wasm/import program/leg:fn-fi [:i32 :i32])   ;; THE SESSION: does the image define a name (a member, at an arity) — ses_imgp (U2.2, D4-71 (iii)); program-runtime exports fn_fi as leg:fn-fi only
      (wasm/import program/defsetwrap [:i32 :i32])   ;; THE SESSION'S VALUE DEF (D9-58): `(vs.core/rt-def-set! "<name>" init)`
@@ -14768,7 +14769,14 @@
                  (wasm/set! acc un)
                  (wasm/set! pnf (program/uzp1 (program/fc acc)))
                  (wasm/set! nsp -1)
-                 (wasm/drop (program/defindex acc))
+                 ;; the spliced forms' def marks — the MARK pass alone ($defmarks), never the count pass again: the request's
+                 ;; defs were counted once, at its start, and a second count in one unit makes every fn def of the request
+                 ;; "defined twice" (program_runtime $dfcount: rs: then rp:), lifted to its var while the first pass's fn:
+                 ;; mark still links its calls by name. MEASURED before (race-nk flat U5, merged dev image ec39179583eaa712,
+                 ;; u5/probes/dcl2.vs): `(declare f) (do (defn- g [x] (f x)) (defn- f [x] (inc x)))` dumped g and f as
+                 ;; lifted bodies (`hbdcl2/f#…`) and the linked program tripped `RUN-TRIP form 5 dcl2/f` (an unresolved
+                 ;; callee) — eve.flat.chunk's #?(:clj (do … (defn- scan! …))): flat1's `RUN-TRIP … eve.flat.chunk/scan!`
+                 (wasm/drop (program/defmarks acc))
                  (wasm/br fl)))
              ;; THE MACROS POSTURE is a compile (U2.4 K1): a declare compiles as the compile compiles it, a nil var's record —
              ;; MEASURED before: macros_by_name_test's `(declare m9-declared-a)` read back a fn by name, `(nil? #object[fn])`

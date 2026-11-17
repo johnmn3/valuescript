@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/tx_freeze
 source src/vs/kernel/wasm/boot.vs
 span sha256:f9c5fbc77904a24bac5be6c83ebd737567599c8c00071af04df606af6b69b448 123
-module kbody k1.body sha256:3ca141cf3dccb9de5631d1d4ca655ae675f75cebc31e73c8b9d52c9fbec39b08 21 mode=k1
+module kbody k1.body sha256:744caef130428f0f1c6ddbd0c048124eb0b850c268d4bfdde818b10d16d8ffbc 21 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

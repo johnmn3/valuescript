@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_fmarg
 source src/vs/kernel/wasm/boot.vs
 span sha256:22c08eb51bea316783b2ec4bd2b7a79e370435bb86fa3dd110244a3fd68da9fe 436
-module kbody k1.body sha256:3b4ad69dfd9ca9070bbb9372bfcd4bae3504524b0450ee774bea0492ddc668ba 80 mode=k1
+module kbody k1.body sha256:d095439556c1c2c1b2937e984417ab6caa4edcf4d753f100a7e4337f09d41ee6 80 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb
