@@ -1,0 +1,13 @@
+;; bisect-ns.repl — which piece of vanilla's ns form fails through cohost's loader ("reset-meta!: not a reference")
+(load-file "/valuescript/specs/fold-fix/cohost-parfuse/boot/cp-lib.repl")
+(def r (boot-root "/wt/cohost-main/resources/cohost/clojure-1.12.0" {}))
+(defn try-src [label src]
+  (try (println "TRY" label "=>" (pr-str (cohost.boot/eval-str src {:session? false})))
+       (catch Throwable e (println "TRY" label "THREW" (pr-str e) "data" (pr-str (ex-data e))))))
+(try-src "in-ns" "(in-ns 'bx1)")
+(try-src "ns-bare" "(ns bx2)")
+(try-src "require-str" "(require '[clojure.string :as str])")
+(try-src "ns-require" "(ns bx3 (:require [clojure.string :as str]))")
+(try-src "use-str" "(str/join \",\" [1 2])")
+(try-src "macroexpand-ns" "(macroexpand-1 '(ns bx4))")
+(println "STAGE bisect done")

@@ -347,3 +347,20 @@ the launcher's eve_vs_roots reads VS_EVE_ROOT else $VSROOT/../eve = /home/user/e
   scripts time with cohost.adapter/nano-time.
 - Next (running): record-vanilla.repl — the whole core.clj (723 forms) booted with :record? true, then the plain
   vanilla_stream.vs through cohost.boot/eval-str on NK1's first 2,000 rows.
+
+## 2026-11-16 10:49-11:00 PM ET — stock core.clj boots whole through cohost on VS; vanilla's load stops on ns metadata
+- record-vanilla.repl on the CP2 boot program: **`BOOT: clojure-1.12.0 {:ok 500, :replaced 61, :host 111, :native 0,
+  :skipped 138, :error 0} ms 27063`**, rewrite-misses {} (the 11-07 build22 count: ok 525 · replaced 41 · host 85; the
+  difference is f1e6ade's takes); `(reduce + (map inc (range 10)))` → 55 through cohost.core. 782 events recorded.
+- `cohost.boot/eval-str` of vanilla_stream.vs: `Execution error: "reset-meta!: not a reference"` at 241 ms, 0 user events.
+  bisect-ns.repl: `(in-ns 'bx1)` and `(ns bx2)` pass; `(require '[clojure.string :as str])` escapes even a
+  `(catch Throwable e …)`; then `(ns bx3 (:require …))` → "Don't know how to create ISeq from: clojure.lang.Keyword".
+- Cause read at both sides: cohost's loader (boot.cljc:1764) sets a stock library's ns metadata with
+  `(alter-meta! (the-ns target) merge ns-meta)` inside host/try-all — Clojure's Namespace is a reference. VS's
+  prog--reset-meta!--2 (core.vs) took vars and atoms only and did `(throw "reset-meta!: not a reference")`: a thrown
+  STRING, which no catch takes, so try-all could not contain it. Miniature probes/nsmeta.vs on CP2: `RUN-TRIP form 102
+  throw reset-meta!: not a reference`.
+- **CP3 change list, frozen: core.vs prog-h-meta-side? (+ rt-ns?), prog-h-ref-meta (a namespace's side row),
+  prog--reset-meta!--2 (a namespace stores its map in its side row; anything else prog-h-cast-error, Clojure's
+  ClassCastException).** with-meta is untouched (its own arms; a namespace stays no IObj). Gate: nsmeta.vs answers ALTER
+  {:k 1} · READ 1 · RESET {:doc "d"} d · CAUGHT caught java.lang.ClassCastException; then bisect-ns.repl again.

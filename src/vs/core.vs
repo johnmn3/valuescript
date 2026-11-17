@@ -9707,8 +9707,12 @@
     (throw (prog-h-throwable "java.lang.NullPointerException" (rt-nil)))
     (throw (prog-h-throwable "java.lang.ClassCastException"
                              (rt-scat (rt-scat "class " (prog-h-class-name x)) " cannot be cast to class clojure.lang.IObj")))))
+;; a NAMESPACE's map is a side row too: Clojure's Namespace is a reference (AReference) whose meta alter-meta! /
+;; reset-meta! replace and `meta` reads — cohost's loader sets a stock library's ns metadata so (boot.cljc, the ns
+;; directive). MEASURED before (2026-11-16, valuescript claude/magical-gauss-0qufu3, cohost on pair CP2): booting
+;; clojure.string through cohost raised "reset-meta!: not a reference", a thrown string no catch took
 (defn prog-h-meta-side? [x]
-  (if (rt-sym? x) true (if (rt-fn? x) true (prog-h-pred-seq? x))))
+  (if (rt-sym? x) true (if (rt-fn? x) true (if (rt-ns? x) true (prog-h-pred-seq? x)))))
 (defn prog-h-meta-same? [x m]
   (let [mx (prog--meta--1 x)]
     (if (rt-nil? m) (rt-nil? mx) (rt-ident? mx m))))
@@ -9803,13 +9807,16 @@
 (defn prog--var?--1 [x] (rt-var? x))
 (defn prog--var-get--1 [v] (if (rt-var? v) (rt-var-get v) (prog-h-cast-error v)))   ;; nil an NPE, else a CCE (UP1 D1)
 (defn prog-h-ref-meta [r]
-  (if (rt-var? r) (prog-h-var-meta r) (if (-atom? r) (rt-atom-meta-get r "meta") (rt-nil))))
+  (if (rt-var? r) (prog-h-var-meta r) (if (-atom? r) (rt-atom-meta-get r "meta") (if (rt-ns? r) (rt-side-get r) (rt-nil)))))
 (defn prog--reset-meta!--2 [r m]
   (if (rt-var? r)
     (rt-var-meta! r m)
     (if (-atom? r)
       (do (prog-h-atom-meta-assoc! r "meta" m) m)
-      (throw "reset-meta!: not a reference"))))
+      ;; a namespace's map in its side row (prog-h-meta-side?); anything else is no reference: Clojure's cast to
+      ;; IReference — nil a NullPointerException, else a ClassCastException, a Throwable every catch takes (it was a
+      ;; thrown STRING, which no `(catch Throwable e …)` took)
+      (if (rt-ns? r) (do (rt-side-put! r m) m) (prog-h-cast-error r)))))
 ;; alter-meta! on a reference whose meta lives in an atom runs f INSIDE that atom's swap (the composition of
 ;; V10/U7 and G1 Y7, ruled D6-46 (A)): a VAR's meta atom (prog-h-var-meta-swap!), an ATOM's aux meta atom
 ;; (prog-h-atom-alter-meta! — a blind reset-meta! of f's answer lost concurrent writes: MEASURED 2054 / 4000
