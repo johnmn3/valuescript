@@ -95,10 +95,19 @@
 (defn ev-ns [e] (str (or (:ns e) "cohost.core")))
 (def mod-order (distinct (map ev-ns ev)))
 (println "EMIT: events" (count ev) "modules" (pr-str mod-order))
+(def emit-failures (atom []))
+(defn chain [e] (loop [e e acc []] (if (and e (< (count acc) 4)) (recur (ex-cause e) (conj acc [(ex-message e) (ex-data e)])) acc)))
+(defn form-src-safe [f]   ;; a form whose expansion throws is NAMED (the first ones printed with their cause chain), not hidden
+  (try (form-src f)
+       (catch Throwable e
+         (swap! emit-failures conj f)
+         (when (<= (count @emit-failures) 4)
+           (println "EMIT-FAIL" (count @emit-failures) (subs (pr-str f) 0 (min 300 (count (pr-str f)))) "=>" (pr-str (chain e))))
+         (str ";; EMIT-FAIL " (pr-str (def-name f))))))
 (defn mod-body [nsn]
   (keep (fn [e] (when (= nsn (ev-ns e))
                   (case (:op e)
-                    :form (form-src (decode (:form e)))
+                    :form (form-src-safe (decode (:form e)))
                     :host (str "(cohost.boot/snap-take! (quote " (:sym e) "))")
                     nil)))
         ev))
@@ -134,4 +143,5 @@
 (def emit-text (clojure.string/join "" (map mod-text mod-order)))
 (spit emit-out emit-text)
 (println "EMIT: written" (count emit-text) "bytes to" emit-out "· forms per module" (pr-str (into {} (map (fn [n] [n (count (get bodies n))]) mod-order))) "· dispatchers" (count dots))
+(println "EMIT: failures" (count @emit-failures) (pr-str (map def-name @emit-failures)))
 (println "STAGE emit done")

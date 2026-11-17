@@ -364,3 +364,13 @@ the launcher's eve_vs_roots reads VS_EVE_ROOT else $VSROOT/../eve = /home/user/e
   prog--reset-meta!--2 (a namespace stores its map in its side row; anything else prog-h-cast-error, Clojure's
   ClassCastException).** with-meta is untouched (its own arms; a namespace stays no IObj). Gate: nsmeta.vs answers ALTER
   {:k 1} · READ 1 · RESET {:doc "d"} d · CAUGHT caught java.lang.ClassCastException; then bisect-ns.repl again.
+
+## 2026-11-16 10:52-10:59 PM ET — CP3 building; the emitter proven on the core recording
+- record-emit.repl on the CP2 boot program: boot 28.4 s, 0 errors; vanilla's eval-str stops on the ns-metadata string
+  throw (CP3's fix), which escapes even a `try`; the emit in that SAME session produced 0 forms (an `if-let` expansion
+  threw — that session had just been broken by the escaped string).
+- mx-probe.repl (fresh boot): `#'cohost.core/if-let` is a macro var; its fn expands `(if-let [a 1] a nil)` to stock's
+  `(clojure.core/let [temp__3__auto__ 1] (if …))`; macroexpand-1 in cohost.core expands it; `when` via its var; stock eval 1.
+- emit-only.repl (fresh boot + the saved recording): **657 forms, 128 dispatchers, 0 failures, 289,307 B** in 128 s —
+  stock core.clj as cohost's codemod rewrote it on VS today (cohost 4cfcdb788), the 11-07 twin's successor. The emitter
+  now names each failing form (EMIT-FAIL, cause chain) instead of hiding it.
