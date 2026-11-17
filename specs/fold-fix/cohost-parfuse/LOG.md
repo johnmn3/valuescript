@@ -554,3 +554,16 @@ compile with no trap. So the reading works and the image's link walk dies in the
   refinements this line supersedes (swap!'s cast: D56; the value-position rung test's nil/int-fold exclusions);
   analyzer.vs lost nothing; README / deps.edn / the swap pin test lost nothing. CP5's change list AMENDED: the mint adds
   wasm/backend.vs.
+- 1:15 PM ET — **probe C** (both ports from origin/1brc, R8's kernel, CP5's corpus records) → CORE-TRAPS, the same
+  address. Caveat found after: every probe ran the `core` verb with CP5's core.drop (byform-land derives core.drop per
+  builder by core-modules), so probes A-C's verdicts are not clean evidence; CP5's own land runs (4, 5) derived theirs.
+- **Control** (control-r8.sh: origin/1brc's tree relinked the CP5 way) could not run: origin/1brc's committed records
+  do not linkstream — records check 9,663 definitions · stale 162 · builder of record ca2aa188; linkstream "123 stale
+  records — re-mint their files" (vs.wasm.encode/vt …). The race lane builds its pairs in its own clone over records its
+  own builder mints; the branch carries the sources and the pair, not a records tree that reproduces R8.
+- So CP5's corpus records differ from R8's in their MINTER: pair 16's builder e818d4d4 (the lane's builder of record)
+  re-minted core / analyzer / jit_wasm — every R5-R8 and U4b form among them — where R8 was minted by the race lane's.
+- **CP5b, CHANGE LIST AMENDED (rule 22):** the minter is R8's own builder (8b8f1407, the 1brc line's newest, installed
+  on the branch) for the port re-encodes (program_runtime, vars, boot) and a UNIVERSE re-mint into the records (every
+  corpus record one builder's: R8's becomes the builder of record); kernel and runtime R8's (no kernel source differs);
+  link and land as before. Prices: mint-universe 469 s, re-encode program_runtime ~8-10 min (this session), link ~6 min.

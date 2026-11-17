@@ -36,7 +36,8 @@ if [ ! -s $D/r8/valuescript.wasm ]; then mkdir -p $D/r8; for f in $PAIR_FILES; d
 [ "$(sha $D/r8/valuescript.wasm | cut -c1-8)" = 8b8f1407 ] || die "the saved R8 builder is not 8b8f1407"
 if [ ! -s $D/p16/valuescript.wasm ]; then mkdir -p $D/p16; for f in $PAIR_FILES; do git -C $V show 4953ad42a:src/vs/kernel/wasm/$f > $D/p16/$f || die "p16 $f"; done; fi
 [ "$(sha $D/p16/valuescript.wasm | cut -c1-8)" = e818d4d4 ] || die "pair 16's builder is not e818d4d4"
-install $D/p16
+MINTER=${CP5_MINTER:-r8}   # CP5b: the 1brc line's own newest builder mints (R8 8b8f1407); p16 = pair 16's e818d4d4
+install $D/$MINTER
 [ "${CP5_DRY:-0}" = 1 ] && { install $D/r8; say "DRY-OK: both builders verified and swapped"; exit 0; }
 # 1. the kernel leg
 KK=$(key $K/attest.vs $K/eve.vs $K/sstruct.vs $K/alloc.vs $K/tally.vs $K/ks.vs $K/kernel.vs 2>/dev/null)
@@ -73,12 +74,14 @@ for pn in program_runtime:vs.kernel.wasm.program-runtime vars:vs.kernel.wasm.var
   echo "$PK" > $D/reenc-$P.ok
 done
 # 3. the mint (core_vars pinned)
-MK=$(key $V/src/vs/core.vs $V/src/vs/analyzer.vs $V/src/vs/jit_wasm.vs $V/src/vs/wasm/backend.vs $D/reenc-*.ok)
+MK=$(cat $V/src/vs/*.vs $V/src/vs/wasm/*.vs $K/valuescript.wasm $D/reenc-*.ok | sha256sum | cut -c1-24)
 if [ -s $D/mint.ok ] && [ "$(cat $D/mint.ok)" = "$MK" ] && [ -d $D/records ]; then say "mint: reused"; else
   rm -rf $D/records $D/mint-work; cp -a $V/records $D/records
   for P in program-runtime vars boot; do rm -rf $D/records/vs.kernel.wasm.$P; done
   cp -a $D/renc/renc-program_runtime/vs.kernel.wasm.program-runtime $D/renc/renc-vars/vs.kernel.wasm.vars $D/renc/renc-boot/vs.kernel.wasm.boot $D/records/ || die "copy port records"
-  step mint 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/core.vs=src/vs/core.vs src/vs/analyzer.vs=src/vs/analyzer.vs src/vs/jit_wasm.vs=src/vs/jit_wasm.vs src/vs/wasm/backend.vs=src/vs/wasm/backend.vs' _ "$T" "$D/mint-work" "$D/records" || die mint
+  # CP5b: the UNIVERSE re-minted by the minter (every corpus record one builder's — R8's, the 1brc line's newest); CP5's
+  # file mint by pair 16's builder (core / analyzer / jit_wasm / backend) linked a builder that traps in its link stage
+  step mint 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial universe' _ "$T" "$D/mint-work" "$D/records" || die mint
   echo "$MK" > $D/mint.ok
 fi
 # 4. the check
@@ -114,8 +117,8 @@ json.dump({
   "templateLeg": {"KERNEL_KEYSTREAM": 1, "evidence": "byform-link's own template over this kernel (no cut step, U4.4 (i)): KERNEL_KEYSTREAM=1 · kernel.wasm sha " + sh(k)},
   "census": {"ks_lowered": True, "mode": "K1", "evidence": "wasm-objdump -x -j Export kernel.wasm: ks_lowered present (cp5-build.sh)"},
   "runtimeLeg": {"KERNEL_KEYSTREAM": 1, "evidence": "runtime.wasm rebuilt K1 by scripts/kernel-module-build runtime in the kernel leg (cp5-build.sh): " + sh(r)},
-  "kernel": {"builtFrom": {"method": "vs/scripts/kernel-rebuild with KERNEL_KEYSTREAM=1 in a fresh rebuild dir, window 160",
-    "sources": "the integration of the 1brc line (R8: c-speed U2.1 kernel, THE PENDING STRUCT SEAL with K2's published digest) with the vs-cohost line's kernel fixes: the FLAGS word in the plaintext domain (de03c4aba: eve.vs, attest.vs) and the shape record's digest (sstruct.vs ss_shape_seal, from 084ce392e); that line's own struct seal is not carried (cohost-parfuse/LOG.md, the integration)"},
+  "kernel": {"builtFrom": {"method": "R8's kernel.wasm (533eb891) as committed on the 1brc line: no kernel source differs from R8's (CP5b), so no rebuild",
+    "sources": "R8's kernel sources (eve.vs, attest.vs, sstruct.vs and every other kernel source equal to the 1brc line's at 059032f0e); the vs-cohost line's kernel fixes (de03c4aba's FLAGS word, 084ce392e's ss_shape_seal) are deferred to a kernel unit with a probe link each (cohost-parfuse/LOG.md, CP5)"},
     "sha256_16": sh(k)}}, open(d + '/pair/kernel-provenance.json', 'w'), indent=None)
 PY
 (cd $D/pair && sha256sum * > MANIFEST.sha256)
