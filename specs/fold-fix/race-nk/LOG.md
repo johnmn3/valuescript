@@ -1298,3 +1298,18 @@ panic left (its U4, being bisected); its "a def that makes or unmakes a macro lo
 lineage (macro/session mechanisms: theirs win), reproduces 0 E rows on a merged probe image, keeps (a) only if still
 needed and builder-safe (the builder's own `core` verb as the check R9 lacked), measures (b'), and runs eve's flat-io
 conformance on VS when the prelude loads (the gate for eve's release).
+
+## 2026-11-17 3:14 PM ET — PAIR 17 v1.1 (hash at the delimiter) MEASURED: answers right, no fold gain → NOT built
+r10/p17-ab.sh (R9D pair; the helpers as gen_u4bprobe.py vec emits them from R9D's analyzer vs the same with
+edit_pair17.py applied; cold VS_MESH_FOLD=0, 1w, 7 interleaved rounds; box shared with U5's eve session, load1 ~1.9):
+every one of 28 runs hashes = cfast (m5 4ca733e3dfa80073, v500k 9259dd6c5f124c92) — the edit's semantics hold, as its
+author reasoned. fold-ms: m5 base 252 162 182 148 153 186 175 (min 148, median 175) · edit 161 205 163 199 156 183 215
+(min 156, median 183); v500k base 27 21 38 24 24 25 31 (min 21, median 25) · edit 22 20 26 20 21 20 31 (min 20, median 21).
+The predicted 6–8 ns/row (30–40 ms on m5's 5M rows) does not appear; m5's minimum moved 8 ms the wrong way, v500k's 1 ms
+the right way — both inside this box's run-to-run band. VS_RUNG=why on both probes: 109 SCOPE-OPEN lines each, identical
+(the edit adds no per-row scope). Reading: real NK1 names average ~8 bytes — one or two words — so the fast path the
+edit lightens runs ~once a row, and the delimiter branch now carries the recompute; the author's 6–8 ns came from a
+LONG-name differential (3 → 35 chars), which real names do not exercise. By rule 18 (a round whose measured delta is ~0
+does not run) pair 17 v1.1 is not minted; edit_pair17.py stays banked on 1brc. Their v2 (drop the '\n' find from the
+fast path) shares the premise (per-word cost at long names) and is not tried. Item 2 (parallel merge) pricing next:
+r10/p17-mergetime.vs times __row-try's sequential merge loop (MERGE-NS) at 4w.
