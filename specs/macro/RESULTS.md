@@ -107,10 +107,40 @@ its sealed table holds the row `lookup-value/L`, a0888723's does not):
 | `cases-value.tsv`, 20 value-read / splice cases | **19 OK**: conj / concat / rest / cons / into as values, `(map conj …)`, `(reduce conj …)`, `(apply concat …)` at 2 and 5, `mapcat rest`, `comp`, `partial`, `(apply str …)` at 5, `(let [f +] (f 1 2 3 4 5))`, splices into a list / vector / map. WRONG: `(identical? conj conj)` false — each read minted its block; fixed in the follow-up (one block a name), not yet in an image |
 | `toolchain/fast-loop` | 30/30 right · T-edit max 894 ms · 0 traps -> GREEN |
 
-## Open item 2 (the form-804 trap) — what is known
+## Open item 2 — the "form-804 trap" is a write that never wins, hiding an error (session 2, ~10:10 PM ET)
 
-The trap's innermost frame f1048 is `tally.vs tl_chunk` (read from the template's disassembly: class by `older`,
-`tl_alloc`, `<= 0` -> `unreachable`, then the four header stores), f1098 `tl_log_note`, f367 `alloc_block`: THE TALLY's
-allocation log could not get a chunk — an allocation refusal, not a registry write. `alloc_block` answers the sentinel
-when a page claim fails (`claim_region`: the region counter past LAST_SOUND_REGION_SLOT 2046, or `memory.grow` refused).
-vs-embed's trap trace now prints `M <pages> <region counter>` to tell the two apart.
+Re-derived on f7201240 (tree f75a57d9): `flat1.vs`, `VS_SESSION_PRELUDE=whole`, eve 84bfc7c81 — 803 forms loaded (pages
+3137), then rc 1 after 318 s: trap `unreachable`, frames f1048 <- f1098 <- f367 <- f2891 <- `program/kcas` <- f1751 <-
+`vars/vr-set` <- `program/unrarm` <- f1707 <- f1737 <- `_start`, and vs-embed's new trap line **`M 32753 2048`** (pages ·
+alloc.vs's region counter): every 1 MB region claimed, the memory at its 2 GiB extent. Named from the template's
+disassembly against the sources: f1048 `tally.vs tl_chunk` (`tl_alloc <= 0 -> unreachable`), f1098 `tl_log_note`, f367
+`alloc_block`, f2891 `k_extcid`. So: an allocation refusal, reached because a loop had spent the slab.
+
+**Cause 1 (the hang) — 1195b4b7, `program_runtime.vs unr_add`.** The unresolved-name ledger's two VECs are registry
+roots, i.e. atom values, and an atom's write compares the content image of the value it replaces with the image its slot
+took at publication (`atom.vs atom_cas`, `eve.vs slot_store_root`). `unr_add` appended in place (`vjl` keeps a root with
+room), so a second note onto one root changed its image under the slot, and the key's next write — `unrarm`'s re-arm —
+lost its CAS for ever, each attempt noting two blocks in THE TALLY's log. A whole-file compile arms once; THE SESSION
+re-arms after a form whose stage 2 failed, before its E row is written. So the session hung on a failed form whenever a
+ledger had been noted twice, and the error never printed. Fix: every note is the persistent conj and its own
+publication. Reproduced in three lines, `probes/fwd1.vs` (`(defn g [x] (h x))` before `h`): rc 124 at the 25 s kill on
+f7201240.
+
+**Cause 2 (the error it hid) — 3dbc297a, `boot.vs ses_unit`.** `probes/mwm1.vs`: a macro whose expansion is
+`(do (defmacro …) (defmacro …))`, its call, then a defn using a written macro — eve.host's `(defcore)` and
+`eve.host/lock-slot` (which calls the written `unsigned-bit-shift-right`). The written macros are registered at analysis
+but THE MACROS POSTURE's load rule (`vs.analyzer/ses-load-now?`) reads the READER form: `(defcore)` is a call, so the
+block is never loaded and the first use fails stage 2. Fix, boot only: a form whose analyzed root is a top-level `do` of
+fn definitions (every form an IRDef whose init is an IRFn — `ses_fnblock_p`) is loaded too; a `declare`, a value def and
+a block holding any other form keep the reader rule.
+
+**Measured on the dev image 9cc3a6422cbcc01a** (tree 1195b4b7 = the ledger fix + f75a57d9's one-block-a-name; link
+311 s, unresolved callees CLEAN, arm check CLEAN):
+
+| check | result |
+|---|---|
+| `probes/fwd1.vs` | rc 1, `E 1 1 2 2 1425 3715 Unable to resolve symbol: h in this context` (was the hang; plain `vs run` of the same file: `X 2 0 1393 Unable to resolve symbol: h in this context`) |
+| `probes/mwm1.vs` | rc 1 in 1.7 s, `E 1 3 2 15 1441 11267 macroexpand: the macro mwm1.main/unsigned-bit-shift-right is not loaded …` (was the hang) — cause 2, now named |
+| `(identical? conj conj)` · `(let [a concat b concat] [(identical? a b) (= a b) (identical? conj concat)])` | `true` · `[true true false]`, as bb |
+| `c4.vs` | `CJ (2 1)` |
+
