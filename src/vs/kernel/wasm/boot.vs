@@ -14524,14 +14524,6 @@
          ;; a request is its own unit for the def marks: a name an earlier request defined is no redefinition here
          ;; (program_runtime.vs THE UNIT STAMP)
          (wasm/drop (program/unitnext))
-         ;; THE REQUEST'S FORMS HELD (the macro lane U4, 2026-11-17; the store rule ses_keep states: what the session
-         ;; keeps of a request it holds): the reader's accumulator, and below each one an unroll answers, is indexed for
-         ;; the whole form loop while the compile allocates under it — compile data, held once when the session takes
-         ;; it and never let go (docs/memory-model.md, RUN-KEPT at creation). MEASURED before (images 195af3e3 → the
-         ;; E 6 / E 7 rows above): eve.flat.chunk's whole prelude, 1,966 forms after 23 unrolls, read element 1932 as a
-         ;; negated 4-byte name string `defn` — a slot of the unheld list reused — and, before the E row existed, trapped
-         ;; out of bounds in ses_defhead (wasmtime's `fault.is_none()` panic)
-         (wasm/drop (kernel/tally_hold acc))
          (wasm/drop (program/defindex acc))
          (wasm/set! pnf (program/uzp1 (program/fc acc)))
          (wasm/set! prc (wasm/if load 0 (wasm/i32-load ss :offset 1412)))
@@ -14560,6 +14552,7 @@
              ;; first form of this row: `E 5 1932 6 4193744768 1966 23` — element 1932 of 1,966 is −101222528; on 4005f69a the
              ;; second: `E 5 1932 7 101222528 2610732338 4` — a 4-byte STRING_LEAF (its CID word 0x9B9C9D32), negated
              (wasm/when (wasm/bit-or (wasm/< pf 0) (wasm/>=u pf (wasm/shl (wasm/memory-size) 16)))
+               (ses_wdump ss id acc pfi pnf)
                (wasm/if (wasm/bit-and (wasm/< pf 0) (wasm/<u (wasm/+ (wasm/- 0 pf) 20) (wasm/shl (wasm/memory-size) 16)))
                  (ses_row ss 69 id pfi 7 (wasm/- 0 pf) (wasm/i32-load (wasm/- 0 pf)) (wasm/i32-load (wasm/- 0 pf) :offset 16)
                    (wasm/if (wasm/= (wasm/i32-load (wasm/- 0 pf)) -1684234958)   ;; STRING_LEAF's CID word: the text itself
@@ -14585,7 +14578,6 @@
                (wasm/when (wasm/bit-and (wasm/= why -1) (wasm/not= un acc))
                  (wasm/set! nu (wasm/+ nu 1))
                  (wasm/set! acc un)
-                 (wasm/drop (kernel/tally_hold acc))   ;; THE REQUEST'S FORMS HELD (above): the unroll's list too
                  (wasm/set! pnf (program/uzp1 (program/fc acc)))
                  (wasm/set! nsp -1)
                  (wasm/drop (program/defindex acc))
@@ -16672,4 +16664,32 @@
          ;; a builder handle; $vcount reads a kernel T_VEC only)
          (print_dec stg (program/uzp1 (program/fc acc)))
          (wasi_snapshot_preview1/proc_exit 0)))
+     ;; THE NEIGHBOURS OF A BAD FORM (the macro lane U4 diagnostic, 2026-11-17; ses_unit's E 6 / E 7 row): elements i-3
+     ;; … i+3 of the request's forms, a row each, `W <id> <j> <element> <word @0> <word @16> 0 <text>` — the text a string
+     ;; leaf's own, or a list's head when that is a string leaf (a symbol); words 0 for an element no block can be.
+     ;; MEASURED before: eve.flat.chunk's prelude element 1932 of 1,966 is a negated 4-byte string `defn`, at the same
+     ;; address on three images (4005f69a, the next two) — deterministic, not a reused slot (holding the list changed nothing)
+     (wasm/defn- ses_wdump {:return :none} [ss id acc i n]
+       (wasm/let [j 0 e 0 b 0 w0 0 w16 0 tx 0 h 0]
+         (wasm/set! j (wasm/- i 3))
+         (wasm/when (wasm/< j 0) (wasm/set! j 0))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/bit-or (wasm/>= j n) (wasm/> j (wasm/+ i 3))))
+             (wasm/set! e (program/fnth acc j))
+             (wasm/set! b (wasm/if (wasm/< e 0) (wasm/- 0 e) e))
+             (wasm/set! w0 0)
+             (wasm/set! w16 0)
+             (wasm/set! tx 0)
+             (wasm/when (wasm/bit-and (wasm/>u b 65535) (wasm/<u (wasm/+ b 28) (wasm/shl (wasm/memory-size) 16)))
+               (wasm/set! w0 (wasm/i32-load b))
+               (wasm/set! w16 (wasm/i32-load b :offset 16))
+               (wasm/when (wasm/= w0 -1684234958) (wasm/set! tx b))   ;; STRING_LEAF's CID word
+               (wasm/when (wasm/bit-and (wasm/= w0 1818850164) (wasm/> w16 0))   ;; 'list': its head
+                 (wasm/set! h (wasm/i32-load b :offset 24))
+                 (wasm/when (wasm/bit-and (wasm/>u h 65535) (wasm/<u (wasm/+ h 24) (wasm/shl (wasm/memory-size) 16)))
+                   (wasm/when (kernel/string_is_string h) (wasm/set! tx h)))))
+             (ses_row ss 87 id j e w0 w16 0 tx)
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br l)))))
      ))
