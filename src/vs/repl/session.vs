@@ -470,7 +470,14 @@
   [forms]
   (loop [i 0 nm (ev/current-ns)]
     (when (< i (count forms))
-      (let [v (ev/form-val (nth forms i)) h (head-name v)]
+      ;; only a form's head and its second element are read here: the whole form as data would resolve its
+      ;; auto-resolved keywords before the file's `ns` form has run (MEASURED: a library naming ::alias/k after its
+      ;; own (:require [… :as alias]) stopped at this pass with "Invalid token")
+      (let [f (nth forms i)
+            v (if (and (vs.analyzer/mx-seq-form? f) (> (vs.compiler-utils/form-count f) 1))
+                (list (ev/form-val (vs.compiler-utils/form-nth f 0)) (ev/form-val (vs.compiler-utils/form-nth f 1)))
+                nil)
+            h (head-name v)]
         (cond
           (and (= h "ns") (symbol? (second v))) (recur (inc i) (str (second v)))
           (and h (contains? -def-heads h) (symbol? (second v)))
