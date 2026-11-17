@@ -482,3 +482,28 @@ CORRECTION (times): the three entries above headed "2026-11-17 ~12:05 AM ET", "2
 MACRO-IMPL-PROMPT.md header ("2026-11-17 ~12:55 AM ET") carried the container's UTC clock, not ET: they were written
 2026-11-16 ~7:05, ~7:35 and ~7:55 PM ET (TZ=America/New_York date at 7:36 PM ET read 2026-11-17 00:36 UTC). The prompt's
 header is corrected in place; these entries stand with this note.
+
+## 2026-11-16 7:38 PM ET — THE BOOT SNAPSHOT shipped (12a7f4e6d); bar table: m5 walls 204.7 → 175.7 (1w), 108.2 → 92.0 (4w)
+transform.py splits a linked _start at run-begin (vs_boot / vs_run / vs_restore, every mutable global in a TCB snapshot
+area); vs-embed mesh maps the post-boot image by default (<sha256>-snap1.snap beside the compiled module, 0600, written
+once up to the allocator's high-water). hello: main_end 24.3 → 4.6–4.9 ms. Answers equal to cfast's with the snapshot
+hit and off, vanilla and bench_stream, v500k and m5, 1 and 4 workers.
+Bar table (results/snap-vs-bars.txt; R4 pair + the snapshot; `bin/vs mesh`, best of 9, interleaved, load1 ≤0.51,
+NK1, every hash = cfast's):
+| row | best wall | ns/row | min / median fold · workers-ms |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 57.2 / 54.2 | | 22 / 24 · 17 / 21 |
+| vanilla m5 1w / 4w | 175.7 / 92.0 | 35.1 / 18.4 | 140 / 149 · 56 / 66 |
+| bench_stream v500k 1w / 4w | 65.4 / 47.0 | | 31 / 33 · 13 / 19 |
+| bench_stream m5 1w / 4w | 313.0 / 141.7 | 62.6 / 28.3 | 275 / 299 · 92 / 120 |
+| cfast v500k 1w / 4w | 11.2 / 10.6 | | |
+| cfast m5 1w / 4w | 87.6 / 30.3 | 17.5 / 6.1 | |
+
+| bar | target | via `vs` | verdict |
+|---|---|---|---|
+| 1 | m5 ≤113 ns/row 1w, ≤30 4w | 35.1 / 18.4 | PASS both |
+| 2 | best fold ≤1.1× bench_stream | v500k 0.71 / 1.31 (medians 0.73 / 1.11); m5 0.51 / 0.61 | 3 of 4 |
+| 3 | cfast parity at 5M+ | m5 2.01× / 3.04× | FAIL |
+| 4 | — | not measured (next: content-addressed repeats) | — |
+The other lane's pair 16 (1brc 4953ad42a) is this lane's R4 pair verbatim (builder e818d4d4, core 49fd72fe); its
+heron numbers (m5 1w 154 ms wall, fold 115) are that venue's, not different code.
