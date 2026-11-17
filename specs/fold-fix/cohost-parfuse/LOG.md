@@ -567,3 +567,13 @@ compile with no trap. So the reading works and the image's link walk dies in the
   on the branch) for the port re-encodes (program_runtime, vars, boot) and a UNIVERSE re-mint into the records (every
   corpus record one builder's: R8's becomes the builder of record); kernel and runtime R8's (no kernel source differs);
   link and land as before. Prices: mint-universe 469 s, re-encode program_runtime ~8-10 min (this session), link ~6 min.
+- 1:46 PM ET — **run 6 (CP5b)**: the port re-encodes passed (program_runtime 619 s, vars 5 s, boot 46 s); the universe
+  re-mint by R8's builder (982 s) REPRODUCED pair 16's bytes — the tree check lists 8b8f1407 "shown equivalent per file"
+  and the records keep e818d4d4 with cutoff= — so the minter was never the difference. It died on one record: pensive's
+  w5-sentinel-word, cut off by a builder not of record (91ddfe81 / 8b8f, unverified).
+- What runs 4-5 DID differ in: they carried the vs-cohost line's emitter sentinel arm in jit_wasm.vs WITHOUT its
+  wasm/backend.vs half (the whole-file `--ours` dropped it; re-applied in 7ee8e20e0 after run 5). On that line the same
+  half (36dd10cdb alone) gave "the NEW pair c9ac45ba cannot compile the probe" (its landing B), fixed by eba8a8af1's
+  two halves together — the same symptom as CP5's builder (traps at the link stage of a 2-form compile).
+- **Run 7:** pair 16's builder mints again (CP5_MINTER=p16, CP5_MINT=files: core, analyzer, jit_wasm, wasm/backend), the
+  emitter's two halves together, $sst_p excluding tuples, R8's kernel and runtime.

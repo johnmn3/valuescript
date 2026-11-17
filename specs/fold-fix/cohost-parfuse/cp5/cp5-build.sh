@@ -36,7 +36,7 @@ if [ ! -s $D/r8/valuescript.wasm ]; then mkdir -p $D/r8; for f in $PAIR_FILES; d
 [ "$(sha $D/r8/valuescript.wasm | cut -c1-8)" = 8b8f1407 ] || die "the saved R8 builder is not 8b8f1407"
 if [ ! -s $D/p16/valuescript.wasm ]; then mkdir -p $D/p16; for f in $PAIR_FILES; do git -C $V show 4953ad42a:src/vs/kernel/wasm/$f > $D/p16/$f || die "p16 $f"; done; fi
 [ "$(sha $D/p16/valuescript.wasm | cut -c1-8)" = e818d4d4 ] || die "pair 16's builder is not e818d4d4"
-MINTER=${CP5_MINTER:-r8}   # CP5b: the 1brc line's own newest builder mints (R8 8b8f1407); p16 = pair 16's e818d4d4
+MINTER=${CP5_MINTER:-p16}  # the records' builder of record (pair 16's e818d4d4); r8 = R8's 8b8f1407 (run 6: same bytes)
 install $D/$MINTER
 [ "${CP5_DRY:-0}" = 1 ] && { install $D/r8; say "DRY-OK: both builders verified and swapped"; exit 0; }
 # 1. the kernel leg
@@ -74,14 +74,22 @@ for pn in program_runtime:vs.kernel.wasm.program-runtime vars:vs.kernel.wasm.var
   echo "$PK" > $D/reenc-$P.ok
 done
 # 3. the mint (core_vars pinned)
-MK=$(cat $V/src/vs/*.vs $V/src/vs/wasm/*.vs $K/valuescript.wasm $D/reenc-*.ok | sha256sum | cut -c1-24)
+MK=$(cat $V/src/vs/*.vs $V/src/vs/wasm/*.vs $K/valuescript.wasm $D/reenc-*.ok <(echo ${CP5_MINT:-files}) | sha256sum | cut -c1-24)
 if [ -s $D/mint.ok ] && [ "$(cat $D/mint.ok)" = "$MK" ] && [ -d $D/records ]; then say "mint: reused"; else
   rm -rf $D/records $D/mint-work; cp -a $V/records $D/records
   for P in program-runtime vars boot; do rm -rf $D/records/vs.kernel.wasm.$P; done
   cp -a $D/renc/renc-program_runtime/vs.kernel.wasm.program-runtime $D/renc/renc-vars/vs.kernel.wasm.vars $D/renc/renc-boot/vs.kernel.wasm.boot $D/records/ || die "copy port records"
   # CP5b: the UNIVERSE re-minted by the minter (every corpus record one builder's — R8's, the 1brc line's newest); CP5's
   # file mint by pair 16's builder (core / analyzer / jit_wasm / backend) linked a builder that traps in its link stage
-  step mint 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial universe' _ "$T" "$D/mint-work" "$D/records" || die mint
+  # CP5_MINT=files (run 7, the default again): the files whose definitions moved (core, analyzer, jit_wasm, backend). Run 6's
+  # universe re-mint by R8's builder reproduced pair 16's bytes (8b8f1407 shown equivalent; records kept e818d4d4 with
+  # cutoff=) — the minter was never the difference — and left pensive's w5-sentinel-word unverified (cutoff by a builder
+  # not of record). CP5_MINT=universe keeps that path.
+  if [ "${CP5_MINT:-files}" = universe ]; then
+    step mint 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial universe' _ "$T" "$D/mint-work" "$D/records" || die mint
+  else
+    step mint 3600 bash -c 'cd "$1" && python3 vs/toolchain/mint-records "$2" "$3" --into-existing --serial src/vs/core.vs=src/vs/core.vs src/vs/analyzer.vs=src/vs/analyzer.vs src/vs/jit_wasm.vs=src/vs/jit_wasm.vs src/vs/wasm/backend.vs=src/vs/wasm/backend.vs' _ "$T" "$D/mint-work" "$D/records" || die mint
+  fi
   echo "$MK" > $D/mint.ok
 fi
 # 4. the check
