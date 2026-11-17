@@ -1676,8 +1676,20 @@
        (rt_bool (runtime/runtime_splice_p (sunbox x))))
      (wasm/defn splu [x]
        (runtime/runtime_splice_unwrap (sunbox x)))
+     ;; THE SPLICE RUN-KEPT (the macro lane U3, 2026-11-17; docs/memory-model.md "Compile data is RUN-KEPT at creation"):
+     ;; the #?@ branch's form and its wrapper are compile data the kernel mints for the reader, held by nothing — so the
+     ;; producer holds both once, here, and never lets go (tally_hold walks the form's edges: the spliced elements too).
+     ;; MEASURED before (image 013a4daf, a .cljc library under VS_SESSION_PRELUDE=whole; deterministic over two runs):
+     ;; `(defn e5 [v] (when v #?@(:jank [(dec 7)] :clj [(inc 1) 3])))` after four defns → "Unable to resolve symbol:
+     ;; rs:rq4.lib/e1" — a spliced element's block reused for $rs_key's string; `(cond … #?@(:jank [] :clj [(string? v)
+     ;; 1]) …)` → "vs-analyze: unsupported form ?"; eve.flat.chunk's 10 such rows (to-rep, write-node!, pack-all …)
      (wasm/defn splw [x]
-       (sbox (runtime/runtime_splice_wrap (uzp x))))
+       (wasm/let [f 0 w 0]
+         (wasm/set! f (uzp x))
+         (wasm/drop (kernel/tally_hold f))
+         (wasm/set! w (runtime/runtime_splice_wrap f))
+         (wasm/when (wasm/> w 0) (wasm/drop (kernel/tally_hold w)))
+         (sbox w)))
      ;; ── form/vec consumers (u.f1/u.f2 legs) ───────────────────────────────
      ;; A FORM block is typekey@+0 ('list' 0x6c697374 / 'vec ' 0x76656320 /
      ;; 'map ' 0x6d617020 / 'set ' 0x73657420), count@+16, slots@+24
