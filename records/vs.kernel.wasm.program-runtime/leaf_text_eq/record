@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/leaf_text_eq
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:2c83445c480b4e7f7d0de492b3a63fc5c0ca638a8d8c0feef78d2f79a56071ae 500
+module kbody k1.body sha256:ecf0ef9ce404e43b6d165f4d52e432404e6e45f7fb751fac603f7ed778be0e2f 74 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "leg:text-eq"
+layout kernel
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
