@@ -743,3 +743,9 @@ CONSEQUENCE: the "borrowed reads under a kept node" change the operator approved
 not there; it is NOT built. In vanilla's repeat run var reads are 0.2% (lookup-value) / 1.5% (rt-var-of) — not that run's
 lever either (perf rep3, 30 runs). Its residue is allocation-driven: format's str building, boxing, the map build
 (rt-row-map 11.6%: value vectors 47%, HAMT 21%), def interning (~15%), each paying THE TALLY's scope cycle.
+
+## 2026-11-16 11:11 PM ET — CLAIM: VSF, the light flat map read by cursors and transducers (operator's direction)
+Design: race-nk/flat/DESIGN.md. Forms this lane will mint: core.vs (the FlatMap shape, its read arms, promotion, the
+tuple fixes), program_runtime.vs (rt-row-map answering the chunk; a fast tuple builder), analyzer.vs (the cursor
+rewrite beside R4's eager map). Stage 1 (a citizen) lands before stage 2 (the cursor loops). Posted per coop rule 2;
+rt-row-map and the ROW helpers' __row-map call are the boundary with the other lane's fold forms.
