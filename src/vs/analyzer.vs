@@ -8026,7 +8026,7 @@
 ;; a ROW site's def: recorded flat (and its helpers given the flat builder) when no earlier form may read its name
 (defn rd-fc-record! [form plan nsn]
   (let [nm (reader-symbol-name (form-nth form 1))
-        on (if (= (form-count plan) 7) (not (rd-earlier-reads? nm)) false)]
+        on (not (rd-earlier-reads? nm))]
     (reset! rd-fc-on on)
     (if on
       (do (rd-record! nm "flat" nsn)
