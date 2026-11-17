@@ -1175,3 +1175,14 @@ unit — a fix that leaves the image's own Cons-carrier arms in place and routes
 LOST TIME (charged to the collation): R9 run 2's link + land (~12 min) and the bisect (~7 min); (a) was checked per form
 in THE SESSION and never as the builder's own seq — a probe of the shipped builder's verbs before the mint would have
 caught it.
+
+## 2026-11-17 12:16 PM ET — R9c FAILED the same way: U3 (a) CLEARED (my suspicion was wrong); records bisect running
+R9c (12:02–12:13: mint core 3:50, RECORDS-CHECK stale 0 · doubled 0; link 5:27, VALID 7ac1578654e74a2f, UNRESOLVED-CALLEES
+CLEAN stale 0, unserved 11) → land `FATAL the core verb`: the identical trap (same five frames, same address
+0x64656b63). CORRECTION: withdrawing (a) changed nothing, so (a) is not this fault's cause — the "prime suspect" call
+above was a guess, not a measurement. Narrowed without a build (r9dbg2, the R9c builder): `core drop` with its own
+list, with the list minus vs.core/flat-map-rec (the ONLY name the R9 drop lists add over R8's, twice), with an EMPTY list,
+and the plain `core valuescript.wasm` all trap at the same place; R8's builder runs plain `core` clean
+(`M 27216488 0 18 0`). So the R9 builder cannot walk itself, whatever it drops. Remaining suspects: $hc_kind
+(program-runtime records), U4b (analyzer + core records), U3 (b) (analyzer). r9/r9-rbisect.sh: R9c's records with one
+namespace's records taken from R8's tree, link + land (no mint, ~8 min); first: vs.kernel.wasm.program-runtime.
