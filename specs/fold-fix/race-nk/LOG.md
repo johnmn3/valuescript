@@ -1313,3 +1313,22 @@ LONG-name differential (3 → 35 chars), which real names do not exercise. By ru
 does not run) pair 17 v1.1 is not minted; edit_pair17.py stays banked on 1brc. Their v2 (drop the '\n' find from the
 fast path) shares the premise (per-word cost at long names) and is not tried. Item 2 (parallel merge) pricing next:
 r10/p17-mergetime.vs times __row-try's sequential merge loop (MERGE-NS) at 4w.
+
+## 2026-11-17 3:19 PM ET — the other lane's three items CLOSED by measurement; R9D's bar tables
+1. PAIR 17 v1.1 (hash at the delimiter): answers right in 28 of 28 runs, no fold gain (entry 3:14 PM) — NOT built.
+2. PARALLEL MERGE (__row-try's sequential merge loop): r10/p17-mergetime.vs at 4w, 5 rounds, cold, hashes = cfast:
+   MERGE-NS 233–354 µs on m5 (fold 63–75 ms) and 182–242 µs on v500k (fold 15–22 ms) — 0.3–1.5 % of the fold at k = 4.
+   Their 6–12 ms estimate assumed ~40k distinct names; NK1 has 407. A parallel merge saves ≤ 0.35 ms: NOT built.
+3. BAR TABLE on the current lineage (R9D, r9/r9d-bars.sh, best of 9 interleaved, this box, load1 1.09–1.31 with U5's eve
+   session sharing it; every hash = cfast's; results/r9d-{repeat,cold}-bars.txt):
+   | cell | vanilla R9D | cfast | ratio |
+   |---|---|---|---|
+   | repeat m5 1w | 33.6 ms (med 37.6) | 101.7 ms (med 113.1) | 0.33x — beats C |
+   | repeat m5 4w | 37.8 (42.3) | 33.8 (45.0) | 1.12x (median 0.94x) |
+   | repeat v500k 1w / 4w | 33.1 / 34.0 | 13.0 / 11.7 | 2.5x / 2.9x (fixed cost) |
+   | COLD m5 1w (Bar 3) | 179.0 (197.0), fold 151 | 101.4 (109.5) | 1.77x |
+   | COLD m5 4w (Bar 3) | 88.3 (106.5), fold 59 | 42.6 (52.1) | 2.07x |
+   | cold v500k 1w / 4w | 51.4 / 47.9, fold 24 / 20 | 12.7 / 11.2 | 4.0x / 4.3x |
+   The other lane's last venue table (#521, heron) read Bar 3 cold 1.87x / 2.38x at m5 1w / 4w; here 1.77x / 2.07x (a
+   different box). The cold gap at m5 1w is the fold (151 of 179 ms; ~30 ns/row against C's ~20 ns/row whole run); at
+   v500k it is fixed cost (fold 24 of 51 ms). To be re-run on a quiet box when U5 ends.
