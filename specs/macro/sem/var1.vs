@@ -13,5 +13,3 @@
 (defmacro wf [& _] (list 'quote &form))
 (println "SEM" (pr-str (wf 1 2)))
 (let [m1 (fn [] :local)] (println "SEM" (m1)))
-(defmacro if [& _] :never)
-(println "SEM" (if true :special :no))

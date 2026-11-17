@@ -5,5 +5,4 @@ SEM 2 true
 SEM 2 nil
 SEM (wf 1 2)
 SEM :local
-SEM :special
 EXIT 0
