@@ -172,3 +172,64 @@ phases equal (8–9 ms both); fold phases within 3 ms. Seven of eight rows withi
 1.10 best / 1.11 median, where the five runs of EITHER program spread 9–11 ms (best → median) — the size of the
 difference. This is the probe (vanilla_record's sites as the analyzer writes them, core forms as program defns); the
 done bar's own number is vanilla_record.vs against vanilla_stream.vs on the landed pair (u4b-after.sh step 2).
+
+## 2026-11-17 10:35 AM ET — STATE AT HANDBACK (flat-u4b f59b84448 and the ledger commit after it)
+Commits on f9845254b (R8's sources): 45ce1f70c (the change: analyzer.vs, core.vs; specimen, probe), 34f7df850 (probe
+results, guarded checks, u4b-after.sh, flatsem-rec twins), a868116ad (dump mode, chunkcheck.py), 68f41bb56 (twins in one
+namespace, R8 baselines), b1ee24f8f (the typed chunk + its check), 7e0904cf6 (lean / micro modes, timing round 1),
+f59b84448 (timing round 2, result logs). All forms balanced (flat/u1/formcheck.py over analyzer.vs and the probes).
+
+### FORMS TO POST (COOP rule 2 — the ROW helper text and its neighbours are the other race lane's; post before minting)
+- analyzer.vs `rd-tpl-vsf` — __row-flat: `tt` / `tkl` / `len` bindings (room for the type table), the header's flags
+  (bit 2 when __row-tk) and @28 (the table's offset), and the type-table write after the root's zero-fill.
+- analyzer.vs `rd-tpl-19` — __row-map: `(if (nil? f) (if (nil? __row-tk) (vs.core/rt-row-map w) nil) f)`; the row
+  built by `(__row-mk …)` instead of the vector literal.
+- analyzer.vs `rd-tpl-20` — the closing `]` of that vector literal becomes `)`.
+- analyzer.vs `rd-helper-forms` (now [rt]) and the new `rd-row-prelude` — the helper text is read after the two prelude
+  defs (__row-tk, __row-mk).
+- analyzer.vs `rd-names-free?` — names __row-tk and __row-mk (and __row-pool / __row-map again, rd-ok4?'s four-name form).
+(rt-row-map and the other rd-tpl-* are unchanged.)
+
+### WHAT THE COORDINATOR MINTS
+src/vs/analyzer.vs and src/vs/core.vs (serial mint, both). No program_runtime.vs re-encode, no kernel source change
+(FlatMap's shape is unchanged — still two ref fields, so U1's $fmp holds; the row type rides in the chunk). Then link,
+land, and `bash specs/fold-fix/race-nk/flat/u4b/u4b-after.sh` (log: flat/u4b/after/after.log) — the tests this change
+names: the traced compiles (record site + cursor sites; vanilla unchanged), vanilla_record vs vanilla_stream on v500k / m5
+× 1w / 4w × repeat / cold (hashes, the 10 % bar), flatsem-rec twins vs R8's HAMT-program baselines, r7/sem flatsem twins
+vs R6 (the vector path), and the fold + record test files (`vs test`).
+Changed analyzer forms (all mine besides the five above): f1-qverdict; f6-row-slot? / -sum? / -assoc? / -seed? / -step?;
+rd-nth-pair? / rd-merge-assoc? / rd-merge-fn? / rd-merge?; rd-site-plan2, rd-site-plan-row, rd-site-form,
+rd-site-form-row, rd-site-form-chunk; rd-record!, rd-fc-record!, rd-fc-aware, rd-fc-loads, rd-fc-pure?, rd-fc-tpl-mapv,
+rd-fc-tpl-reduce; new: rd-row-type, rd-row-kw?, rd-row-get?, rd-row-val?, rd-row-slot, rd-step-rt, rd-row-vars,
+rd-row-trace!, rd-row-prelude, rd-record-e! (declared), rd-fc-rt, rd-fc-fcol, rd-fc-geo. core: flat-map-geom,
+flat-map-row-g; new flat-map-type-key, flat-map-rec; (declare rt-typed-t).
+
+### DONE (evidence above)
+- Step 1 on R8: the record variant takes no ROW site (F1-OFF ? purity fold-chunk), 30.4 s v500k / 310.7 s m5 1w (314.3
+  4w), answers = cfast's.
+- Steps 2–3 as source; step 4 through the probe: answers = cfast's on v500k and m5; every row (407 / 50 / 3000 / 5)
+  reads as the record the as-written fold builds (21 checks a row: =, hash, class, pr-str, …); twins 7/7 SAME on sem5 /
+  sem50 / sem3000; the vector path through the changed helpers unchanged (hashes, twins); the typed chunk accepted by a
+  restatement of eve's header door; the field load on a record row = the vector's nth load (micro), the answer path rec
+  = vec within the spread (lean).
+
+### NOT DONE, and why
+- The traced compile showing the record site and its cursor sites, and vanilla_record.vs's own ns/row beside vanilla's:
+  both need the analyzer in a builder — a mint + link + land, which a lane does not do (README rule 3). Until then the
+  analyzer's REWRITE is untested by execution (R7's gate gap): the probe runs the shapes it emits, not its recognition.
+  The specific risk named: rd-row-type, F1's verdict for ->Stats and f6-row-no-shift? all read the deftype expansion's
+  defns (->T, T--vs-new) out of agg-defs / the census; if those are not noted there, the trace names the refusal ("STEP's
+  shape is refused" / "F1-OFF ? purity" / "a meaning shift … (or the record's factory)"). u4b-after.sh step 1 reads it in
+  6 s (`VS_ROW_TRACE=1 VS_LINK_CORE=0 VS_COMPILE_CACHE=0 vs compile` — the in-process compile prints the hook's lines).
+- U1's arms over a TYPED FlatMap on a pair (count / get / seq / keys / vals / = / hash / str over raw M): their rows come
+  through core's flat-map-row-g, changed here, so they ran only as replicas (x-flat-map-*) in the probe; flatsem-rec on
+  the landed pair is their test (u4b-after.sh step 3).
+- Eve: the rows are i64 COL tuples under a type table whose fingerprint is 0 and whose field list is empty, so eve's
+  reader (U4a's) will read the chunk's rows as VECTORS, not records — eve answers records only for typed MAP nodes /
+  BATCH rows (FORMAT-V1 §6). Writing the rows as eve-typed nodes (and eve's fingerprint) is a format change to the
+  builder, the geometry and the cursor's load address, not done here; flat/u4b/rec-v500k.chunk is committed for eve's
+  reader to confirm the open. Not run here: eve is not this lane's repo.
+- A record of other than four fields, a record built by (T. …) or map->T, or fields read by destructuring
+  ({:keys [mn]}) take no ROW site (rd-row-type and rd-row-get? read exactly the 1BRC shape); they run as written.
+- Not measured: flat-map-geom's cost on a typed chunk per call (a registry find and the type word on each get through
+  U1's arms) — the cursor sites pay it once a site.
