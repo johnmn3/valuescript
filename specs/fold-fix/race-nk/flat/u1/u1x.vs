@@ -3,8 +3,8 @@
 (def args (filter #(not= "--" %) *command-line-args*))
 (def file (first args))
 ;; ── U1 core forms as program defns (u1_extract.py) ──
-;; replicas of 69 core forms; not carried (a reserved runtime name in the body): vs-count vs-first vs-pr-str -c2-get3
-(declare x--prog--seq x--prog-h-conj-seqv x--prog--empty?--1 x--prog--contains?--2 x--prog-h-coll-map? x--prog--associative?--1 x--prog--seqable?--1 x--prog--ifn?--1 x--prog-h-lzitems x--prog--reduce--3 x--prog--reduce--2 x--prog-h-coll-empty x--prog--reduce-kv x--prog--find--2 x--prog-h-coll-merge-with x--prog--merge--2 x--prog--assoc--3 x--prog--update--3 x--prog--update--4 x--prog--update--5 x--prog-h-coll-updin1 x--prog-h-coll-updin2 x--prog-h-coll-associn x--prog--dissoc--2 x--prog--select-keys--2 x--prog--with-meta--2 x--prog-h-str1 x--char-count x--prog-h-print1 x--prog-h-cpr x--prog--transient--1 x--prog-h-kv x--flat-map-hooks! x--flat-map x--flat-map-get x--flat-map-n x--flat-map-index-g x--flat-map-entry-g x--flat-map-ord x--flat-map-items x--flat-map-kv-v x--flat-map-contains? x--flat-map-find x--flat-map-first x--flat-map-reduce x--flat-map-reduce-kv x--flat-map-equiv x--flat-map-hash x--flat-map-pr x--flat-promote x--prog--count--1 x--prog--next x--prog--rest x--prog--keys--1 x--prog--vals--1 x--prog--not-empty--1 x--prog--empty--1 x--prog--coll?--1 x--prog--counted?--1 x--prog--conj x--prog--update-in--3 x--prog--assoc-in--3 x--prog-h-coll-getin x--prog--into x--prog--merge-with--3 x--prog--first x--prog-h-pr-join x--prog-h-pr-join0 x--prog-h-pr1)
+;; replicas of 67 core forms; not carried (a reserved runtime name in the body): vs-first vs-pr-str -c2-get3
+(declare x--prog--seq x--prog-h-conj-seqv x--prog--empty?--1 x--prog--contains?--2 x--prog-h-coll-map? x--prog--associative?--1 x--prog--seqable?--1 x--prog--ifn?--1 x--prog-h-lzitems x--prog--reduce--3 x--prog--reduce--2 x--prog-h-coll-empty x--prog--reduce-kv x--prog--find--2 x--prog-h-coll-merge-with x--prog--merge--2 x--prog--assoc--3 x--prog--update--3 x--prog--update--4 x--prog--update--5 x--prog-h-coll-updin1 x--prog-h-coll-updin2 x--prog-h-coll-associn x--prog--dissoc--2 x--prog--select-keys--2 x--prog--with-meta--2 x--prog-h-str1 x--prog-h-print1 x--prog-h-cpr x--prog--transient--1 x--prog-h-kv x--flat-map-hooks! x--flat-map x--flat-map-get x--flat-map-n x--flat-map-index-g x--flat-map-entry-g x--flat-map-ord x--flat-map-items x--flat-map-kv-v x--flat-map-contains? x--flat-map-find x--flat-map-first x--flat-map-reduce x--flat-map-reduce-kv x--flat-map-equiv x--flat-map-hash x--flat-map-pr x--flat-promote x--prog--next x--prog--rest x--prog--keys--1 x--prog--vals--1 x--prog--not-empty--1 x--prog--empty--1 x--prog--coll?--1 x--prog--counted?--1 x--prog--conj x--prog--update-in--3 x--prog--assoc-in--3 x--prog-h-coll-getin x--prog--into x--prog--merge-with--3 x--prog--first x--prog-h-pr-join x--prog-h-pr-join0 x--prog-h-pr1)
 (declare x--rt-items x---c2-get3 x--vs-first x--vs-pr-str)
 (defn x--prog--seq [c0]
   (if (vs.core/rt-nil? c0)
@@ -274,7 +274,7 @@
           (x--flat-map-find m k)   ;; RACE-NK FLAT U1: a flat map's entry
           (throw (vs.core/prog-h-throwable "java.lang.IllegalArgumentException" (vs.core/prog--str--2 "find not supported on type: " (vs.core/prog-h-class-name m)))))))))
 (defn x--prog-h-coll-merge-with [f a0 b0]
-  (let [a (x--flat-promote a0) b (x--flat-promote b0)]   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
+  (let [a (if (vs.core/rt-map? a0) a0 (x--flat-promote a0)) b (if (vs.core/rt-map? b0) b0 (x--flat-promote b0))]   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
   (if (vs.core/rt-nil? b)
     a
     (if (vs.core/rt-map? b)
@@ -292,8 +292,8 @@
         (throw (vs.core/prog-h-throwable "java.lang.ClassCastException" (vs.core/prog--str--2 "merge-with: not a map entry in: " (vs.core/rt-jstype b))))
         (throw (vs.core/prog-h-throwable "java.lang.IllegalArgumentException" (vs.core/prog--str--2 "Don't know how to create ISeq from: " (vs.core/rt-jstype b)))))))))
 (defn x--prog--merge--2 [a0 b0]
-  (let [a (x--flat-promote a0)   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
-        b (vs.core/prog-h-rec-plain (x--flat-promote b0))]
+  (let [a (if (vs.core/rt-map? a0) a0 (x--flat-promote a0))   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
+        b (vs.core/prog-h-rec-plain (if (vs.core/rt-map? b0) b0 (x--flat-promote b0)))]
   (if (vs.core/rt-nil? b)
     a
     (if (vs.core/rt-nil? a)
@@ -316,29 +316,31 @@
   ;; nil, `(vary-meta [1] assoc :b 2)` — read as a set)
   (if (vs.core/line-view? m)
     (vs.core/rt-passoc (vs.core/line-view-vec m) k v)
-    (if (if (vs.core/rt-map? m) (vs.core/rt-set? m) false)
-    (throw (vs.core/prog-h-throwable "java.lang.ClassCastException"
-                             (vs.core/rt-scat (vs.core/rt-scat "class " (vs.core/prog-h-class-name m)) " cannot be cast to class clojure.lang.Associative")))
-    (vs.core/rt-passoc (x--flat-promote m) k v))))
-(defn x--prog--update--3 [m0 k f] (if (vs.core/line-view? m0) (x--prog--update--3 (vs.core/line-view-vec m0) k f) (let [m (x--flat-promote m0)] (vs.core/rt-passoc m k (vs.core/rt-call1 f (x---c2-get3 m k (vs.core/rt-nil)))))))
-(defn x--prog--update--4 [m0 k f x] (if (vs.core/line-view? m0) (x--prog--update--4 (vs.core/line-view-vec m0) k f x) (let [m (x--flat-promote m0)] (vs.core/rt-passoc m k (vs.core/rt-call2 f (x---c2-get3 m k (vs.core/rt-nil)) x)))))
-(defn x--prog--update--5 [m0 k f x y] (if (vs.core/line-view? m0) (x--prog--update--5 (vs.core/line-view-vec m0) k f x y) (let [m (x--flat-promote m0)] (vs.core/rt-passoc m k (vs.core/rt-call3 f (x---c2-get3 m k (vs.core/rt-nil)) x y)))))
+    (if (vs.core/rt-map? m)
+      (if (vs.core/rt-set? m)
+        (throw (vs.core/prog-h-throwable "java.lang.ClassCastException"
+                                 (vs.core/rt-scat (vs.core/rt-scat "class " (vs.core/prog-h-class-name m)) " cannot be cast to class clojure.lang.Associative")))
+        (vs.core/rt-passoc m k v))
+      (vs.core/rt-passoc (x--flat-promote m) k v))))
+(defn x--prog--update--3 [m0 k f] (if (vs.core/line-view? m0) (x--prog--update--3 (vs.core/line-view-vec m0) k f) (let [m (if (vs.core/rt-map? m0) m0 (x--flat-promote m0))] (vs.core/rt-passoc m k (vs.core/rt-call1 f (x---c2-get3 m k (vs.core/rt-nil)))))))
+(defn x--prog--update--4 [m0 k f x] (if (vs.core/line-view? m0) (x--prog--update--4 (vs.core/line-view-vec m0) k f x) (let [m (if (vs.core/rt-map? m0) m0 (x--flat-promote m0))] (vs.core/rt-passoc m k (vs.core/rt-call2 f (x---c2-get3 m k (vs.core/rt-nil)) x)))))
+(defn x--prog--update--5 [m0 k f x y] (if (vs.core/line-view? m0) (x--prog--update--5 (vs.core/line-view-vec m0) k f x y) (let [m (if (vs.core/rt-map? m0) m0 (x--flat-promote m0))] (vs.core/rt-passoc m k (vs.core/rt-call3 f (x---c2-get3 m k (vs.core/rt-nil)) x y)))))
 (defn x--prog-h-coll-updin1 [m0 ks sn i f]
-  (let [m (x--flat-promote m0)   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
+  (let [m (if (vs.core/rt-map? m0) m0 (x--flat-promote m0))   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
         k (vs.core/prog-h-coll-pathk ks sn i)
         old (x---c2-get3 m k (vs.core/rt-nil))]
     (vs.core/rt-passoc m k (if (vs.core/prog-h-coll-pathlast? sn i)
                           (vs.core/rt-call1 f old)
                           (x--prog-h-coll-updin1 old ks sn (+ i 1) f)))))
 (defn x--prog-h-coll-updin2 [m0 ks sn i f x]
-  (let [m (x--flat-promote m0)   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
+  (let [m (if (vs.core/rt-map? m0) m0 (x--flat-promote m0))   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
         k (vs.core/prog-h-coll-pathk ks sn i)
         old (x---c2-get3 m k (vs.core/rt-nil))]
     (vs.core/rt-passoc m k (if (vs.core/prog-h-coll-pathlast? sn i)
                           (vs.core/rt-call2 f old x)
                           (x--prog-h-coll-updin2 old ks sn (+ i 1) f x)))))
 (defn x--prog-h-coll-associn [m0 ks sn i v]
-  (let [m (x--flat-promote m0)   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
+  (let [m (if (vs.core/rt-map? m0) m0 (x--flat-promote m0))   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
         k (vs.core/prog-h-coll-pathk ks sn i)]
     (if (vs.core/prog-h-coll-pathlast? sn i)
       (vs.core/rt-passoc m k v)
@@ -355,7 +357,7 @@
         (x--prog--dissoc--2 (vs.core/flat-map->map m) k)   ;; RACE-NK FLAT U1: a flat map loses the key as its HAMT
         (throw (vs.core/prog-h-throwable "java.lang.ClassCastException"
                                  (vs.core/rt-scat (vs.core/rt-scat "class " (vs.core/prog-h-class-name m)) " cannot be cast to class clojure.lang.IPersistentMap")))))))
-(defn x--prog--select-keys--2 [m0 ks0] (let [m (x--flat-promote m0)] (vs.core/rt-meta-carry m (vs.core/prog-h-coll-select-keys m ks0))))
+(defn x--prog--select-keys--2 [m0 ks0] (let [m (if (vs.core/rt-map? m0) m0 (x--flat-promote m0))] (vs.core/rt-meta-carry m (vs.core/prog-h-coll-select-keys m ks0))))
 (defn x--prog--with-meta--2 [x m]
   (if (vs.core/rt-kroot? x)
     (if (if (vs.core/rt-transient? x) true (vs.core/rt-map-entry? x)) (vs.core/prog-h-meta-cce x) (vs.core/rt-root-with-meta x m))   ;; a MapEntry is no IObj
@@ -405,12 +407,6 @@
       (if (vs.core/prog-h-reduced? x)
         (vs.core/rt-scat "clojure.lang.Reduced@" (vs.core/prog-h-fmt-hex32 (vs.core/rt-addr x)))
         (vs.core/rt-str1 x))))))
-(defn x--char-count [x]
-  (if (vs.core/rt-text? x)
-    (vs.core/rt-text-count x)
-    (if (vs.core/prog-h-ea? x)
-      (vs.core/prog-h-ea-alength x)   ;; an eventually-linear array's length (L09 C11)
-      (if (vs.core/line-range? x) (vs.core/prog-h-struct-call " vs-line-range-count" x) (if (vs.core/flat-map? x) (x--flat-map-n x) (count x))))))
 (defn x--prog-h-print1 [x]
   (if (vs.core/rt-nil? x)
     "nil"
@@ -485,7 +481,7 @@
           kl (vs.core/rt-strlen k)]
       (loop [lo 0 hi n]
         (if (< lo hi)
-          (let [mid (bit-shift-right (+ lo hi) 1)   ;; not quot: vs.core serves no `quot` row (RUN-TRIP, race-nk flat U1)
+          (let [mid (unsigned-bit-shift-right (+ lo hi) 1)
                 a (mmap/i32 (+ ko (* 4 mid)))
                 c (vs.core/flat-key-cmp (+ kb a) (- (mmap/i32 (+ ko (* 4 (+ mid 1)))) a) k kl)]
             (if (= c 0)
@@ -504,7 +500,7 @@
           kl (vs.core/rt-strlen k)]
       (loop [lo 0 hi n]
         (if (< lo hi)
-          (let [mid (bit-shift-right (+ lo hi) 1)   ;; not quot: vs.core serves no `quot` row (RUN-TRIP, race-nk flat U1)
+          (let [mid (unsigned-bit-shift-right (+ lo hi) 1)
                 a (mmap/i32 (+ ko (* 4 mid)))
                 c (vs.core/flat-key-cmp (+ kb a) (- (mmap/i32 (+ ko (* 4 (+ mid 1)))) a) k kl)]
             (if (= c 0) mid (if (< c 0) (recur (+ mid 1) hi) (recur lo mid))))
@@ -588,7 +584,6 @@
                             (x--vs-pr-str (vs.core/flat-map-row-g i g)))))
           (vs.core/rt-scat acc "}"))))))
 (defn x--flat-promote [x] (if (vs.core/flat-map? x) (vs.core/flat-map->map x) x))
-(defn x--prog--count--1 [x] (if (vs.core/prog-h-ea? x) (vs.core/prog-h-ea-alength x) (if (vs.core/deferred-text? x) (x--prog--count--1 (vs.core/materialise-text! x)) (if (vs.core/file-range? x) (vs.core/prog-h-struct-call " vs-file-range-count" x) (if (vs.core/line-range? x) (vs.core/prog-h-struct-call " vs-line-range-count" x) (if (vs.core/line-view? x) (vs.core/line-view-count x) (if (vs.core/flat-map? x) (x--flat-map-n x) (count x))))))))
 (defn x--prog--next [c0]
   (if (vs.core/rt-nil? c0)
     (vs.core/rt-nil)
@@ -715,12 +710,13 @@
 (defn x---c2-get3 [c k nf] (if (vs.core/flat-map? c) (x--flat-map-get c k nf) (vs.core/-c2-get3 c k nf)))
 (defn x--vs-first [c] (if (vs.core/flat-map? c) (x--flat-map-first c) (vs.core/vs-first c)))
 (defn x--vs-pr-str [x] (if (vs.core/flat-map? x) (x--flat-map-pr x false) (vs.core/vs-pr-str x)))
-;; the runtime arms (program_runtime, applied at the landing): $pitems, $eqv_m, $wide_of, mapq
+;; the runtime arms (program_runtime, applied at the landing): $pitems, $eqv_m, $wide_of, mapq, $cnt
 (defn x--rt-items [c] (if (vs.core/flat-map? c) (x--flat-map-items c) (vs.core/rt-items c)))
 (defn x--sim-eq [a b] (if (vs.core/flat-map? a) (x--flat-map-equiv a b false) (if (vs.core/flat-map? b) (x--flat-map-equiv b a false) (= a b))))
 (defn x--sim-hash [m] (if (vs.core/flat-map? m) (x--flat-map-hash m) (hash m)))
 (defn x--sim-map? [m] (if (vs.core/flat-map? m) true (map? m)))
-(defn X-count [m] (x--char-count m))
+(defn x--sim-count [m] (if (vs.core/flat-map? m) (x--flat-map-n m) (count m)))
+(defn X-count [m] (x--sim-count m))
 (defn X-get [m k] (x---c2-get3 m k nil))
 (defn X-get3 [m k d] (x---c2-get3 m k d))
 (defn X-contains? [m k] (x--prog--contains?--2 m k))
@@ -944,6 +940,7 @@
   (let [m (__row-run fr {})] (if (nil? m) (throw (ex-info "u1probe: the ROW path refused" {})) m))))
 (def H (if (vs.core/flat-map? M) (vs.core/flat-map->map M) M))
 (println "U1PROBE flat?" (vs.core/flat-map? M) "n" (count (keys H)))
+(def U1START (parse-long (or (second args) "0")))
 ;; U1 ops (gen_u1probe.py appends this): every op of the brief's steps 1-2, run over M (the raw FlatMap) and H (the
 ;; HAMT of the same entries, (vs.core/flat-map->map M)); each line prints both answers and whether they print alike.
 ;; The X-* names are the mode's prelude: base = the installed pair's own ops; x = the U1 core arms as program defns.
@@ -1025,8 +1022,9 @@
    ["group-by" (fn [m] (count (group-by (fn [e] (count (key e))) m)))]
    ["set-keys" (fn [m] (count (set (keys m))))]
    ["map-of-maps" (fn [m] [(= {:a m} {:a H}) (= [m] [H]) (hash [m])])]
-   ["as-key" (fn [m] (get {H 1} m :miss))]])
-(def start (parse-long (or (second args) "0")))
+   ["as-key" (fn [m] (get {H 1} m :miss))]
+   ])
+(def start U1START)
 (loop [i start]
   (if (< i (count ops))
     (let [[nm f] (nth ops i)]

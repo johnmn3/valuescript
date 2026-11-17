@@ -276,7 +276,7 @@ OP 68 set-keys
   hamt 50
   SAME false
 OP 69 map-of-maps
-  flat [false false -815642962]
+  flat [false false 998416012]
   hamt [true true 634127970]
   SAME false
 OP 70 as-key
