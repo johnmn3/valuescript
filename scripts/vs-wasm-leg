@@ -998,7 +998,11 @@ missing_ns() {
     # (MEASURED before: `X 2 0 0 Could not locate cljs/env.vs … (required by env.clj)` for any program requiring replicant)
     g=" $(python3 "$VSROOT/scripts/cljs-ns" guarded "$1" clj 2>/dev/null | tr '\n' ' ') "
     for ns in $(requires_of "$1"); do
-      case "$ns" in clojure.test|vs.wasm) continue ;; esac
+      # clojure.core is every Clojure program's own namespace — a require of it (test.check's generators.cljc,
+      # `[#?(:clj clojure.core :cljs cljs.core) :as core]`) is served as Clojure serves it, never a source to locate.
+      # MEASURED before (race-nk flat U5, eve's chunk test on VS): `X 2 0 0 Could not locate clojure/core.vs … no source
+      # for namespace clojure.core (required by generators.cljc)`, rc 75 before the compile began
+      case "$ns" in clojure.test|vs.wasm|clojure.core) continue ;; esac
       p="$(lib_path "$ns")"
       if [ -z "$p" ]; then
         case "$g" in *" $ns "*) continue ;; esac
