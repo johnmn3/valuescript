@@ -5,4 +5,4 @@
 (deftype R [v] IR (rm [this ^int i] [:int (+ v i)]) (rm [this ^Object o] [:obj o]))
 (defmacro twice [x] `[~x ~x])
 (let [r (R. 1)]
-  (println "SEM" (.rm r (int 3)) (.rm r "x") (twice (.rm r :k))))
+  (println "SEM" (.rm r (int 3)) (.rm r (quote x)) (twice (.rm r :k))))
