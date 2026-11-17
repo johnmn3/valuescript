@@ -4203,9 +4203,15 @@
      ;; FLAGS as ACTIVE alone; the page-CID is filled as always. A seal over the parent folds the image on demand
      ;; (_ser_deferred, from _ser_slot), so content addressing is unchanged; a reader that wants the image computes it
      ;; (kmap.vs tkr calls _slot_image itself). A non-deferred store counts as a seal (eve_seal_count).
+     ;; THE NIL CHILD (race-nk LOG 2026-11-17, R8 8b8f1407): a child of 0 — the rows' nil — is imaged EAGERLY under the
+     ;; flag too. Deferred, its slot kept FLAGS = ACTIVE alone, and no seal ever filled its bits: _slot_sha_deferred
+     ;; answers 0 for inner 0, so _ser_deferred never reaches it — and the parent's seal then lacked the IDENT bit tier 0
+     ;; gives, so eve_seal_eq decided two equal maps UNEQUAL by their SHAs (MEASURED: `(persistent! (assoc! (transient {})
+     ;; :x (get {} :q)))` not `=` to {:x nil}; assoc_odd_args_test's dangling key). Tier 0 reads no child byte, so the
+     ;; eager image costs what the deferred store saved: nothing.
      (wasm/defn slot_store {:return :none} [slot child]
        (_slot_head slot child)
-       (wasm/if (wasm/global-get ThreadUnsafe_EVE_DEFER_SEAL)
+       (wasm/if (wasm/bit-and (wasm/not= (wasm/global-get ThreadUnsafe_EVE_DEFER_SEAL) 0) (wasm/not= child 0))
          ;; deferred: no image and no bits — the seal over the parent computes both (_ser_deferred)
          (wasm/memory-fill (wasm/+ slot (wasm/global-get EXTCID_SHA_OFF)) 0 (wasm/global-get EXTCID_SHA_SIZE) :memory data)
          (wasm/do (_seal_count_bump)
