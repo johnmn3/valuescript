@@ -945,3 +945,18 @@ chunk.cljc): unchanged by the fast roots on both hosts (JVM get ×407 1,000 / 1,
 in digesting and chunk.cljc's own reflection, not the byte layer; that is the next eve target. Findings for collation:
 bb's portable writer pays 13–16 µs a byte in aset (aset-byte 47 ns: one call), nbb / scittle cannot load the js root
 (SCI's deftype takes no cljs core protocol), the U+FEFF and surrogate decode differences JDK vs TextDecoder (pinned).
+
+## 2026-11-17 1:30 AM ET — wave 1: U1 reported DONE (steps 1–4 as source; step 5 not started); merged d3058b9ca; PAIR R8 BUILD started
+U1 (flat-u1, 14 commits on 7dcf7bccb, ledger flat/lanes/status/U1.md): core.vs — FlatMap arms at each dispatch point
+(get via -c2-get3's struct arm, contains?, find, first, seq / rest / next, keys / vals, reduce 2/3, reduce-kv, empty? /
+empty, coll? counted? associative? seqable? ifn?, pr / print / str) and promoting writes (assoc … with-meta);
+program_runtime.vs — $fmp (the vs.core/FlatMap type word -1434574442 and its two-field shape) armed in $pitems $cnt
+$eqv_m $wide_of and the program-facing rows mapq / collq (internal $mapp untouched, so no runtime dispatch hands a
+flat map to HAMT code — read in the diff before merging); analyzer.vs — no force for kind "flat". Its evidence is
+program-level (52 changed core defns as program defns over a real FlatMap: 51/51 routed ops = the HAMT on sem50 and
+sem3000, 71/71 on sem5; dsl-port-gate program-runtime EMITTED) — nothing ran on a pair carrying it. Its stated
+remaining differences: (class m) answers vs.core.FlatMap; a FlatMap as a key of a kernel map traps in key
+canonicalisation (as on R7). Merge: clean (U1 made the three R7.1/R7.2 lines byte-identical to this branch's).
+R8 = R7.2 + U1: re-encode program_runtime, mint analyzer + core, link, land (r8/r8-build.sh). After it: U1's
+u1-after.sh (base probe ×3, the flatsem2 twins requiring FLAT? true / false, 17 map test files via vs test), vsfdiag
+and its forced twin, flatsem vs R6.
