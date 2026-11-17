@@ -1686,7 +1686,11 @@
      ;; EOF arm returns before attach-loc), so the negation never reaches a slab
      ;; reader. An emitter-side alternative (a CID-compare native arm instead of
      ;; the constant-false else) would remove the need for the negation.
-     ;; THE NEGATION IS GONE (2026-11-17). The emitter's arm now compares the sentinel's CID word in-slab
+     ;; THE NEGATION STAYS ON THIS LINE (CP5, 2026-11-17): the vs-cohost line removed it (e32dcdb50, text kept below)
+     ;; only after its reader was re-minted by a builder with eba8a8af1's emitter arm; this tree's records are pair 16's
+     ;; builder's (the old arm, which needs the negated word). eba8a8af1's arm takes both forms, so the negation is
+     ;; consistent with every builder here; dropping it waits on the reader's re-mint by a builder with that arm.
+     ;; (e32dcdb50:) The emitter's arm now compares the sentinel's CID word in-slab
      ;; (jit_wasm.vs w5-emit-heapclass-pred-x), so a sentinel crosses as its PLAIN block offset and the tally counts
      ;; it like any value a frame returns. MEASURED with the negation, after tally.vs made the three kinds freeable
      ;; (Unit E): a negated word is no block to a scope's keep, so the toss freed the sentinel under the reader —
@@ -1695,7 +1699,7 @@
      ;; still takes either sign.
      (wasm/defn- sbox [off]
        (wasm/when (wasm/<= off 0) (wasm/unreachable))
-       off)
+       (wasm/- 0 off))
      (wasm/defn- sunbox [x]
        (wasm/let [v 0]
          (wasm/set! v (uzp x))

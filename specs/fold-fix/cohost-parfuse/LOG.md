@@ -524,3 +524,21 @@ swap_non_atom_pin_test (`vs test`); probes/doseq_destr.vs (CP4's gate); vanilla_
 1 and 4 workers, hash = cfast (the 1brc fold unchanged); then the cohost boot program on CP5.
 Prices (prices.tsv): kernel-rebuild 1,236 s · mint core 234.5 s (R4's analyzer+core 7:42) · re-encode program_runtime
 12:30 (R1 receipt) · link 533 s · land 435 s — about 75 min; leashes at 2x.
+
+## 2026-11-17 12:01 PM ET — CP5 run 4: the land's `core` verb traps; the kernel half deferred, the sentinel order kept
+Run 4 (reuse through the check: 10,267 definitions, stale 0, doubled 0 · link 666 s, ARM-CHECK CLEAN): byform-land FATAL
+`the core verb` — the landed builder 5f30602d traps `memory fault at wasm address 0x64656b63` (ASCII "cked": string bytes
+taken for a pointer), every frame a kernel function (the first named in the kernel's name section: shape_field_type),
+called from the entry. Re-derived in miniature (scratch t5, both builders, the same 2-form file): 5f30602d answers
+`symtab` and compiles both forms (V 0, V 1) and traps at the next stage (S, the link, rc 134); R8's 8b8f1407 runs the same
+compile with no trap. So the reading works and the image's link walk dies in the kernel.
+- Found while re-deriving, an inconsistency of mine: e32dcdb50 (the vs-cohost line: the runtime stops negating the
+  reader's sentinels) is the SECOND of a two-landing sequence — its line first landed eba8a8af1's emitter arm, re-minted
+  the reader with that builder, then dropped the negation. Here every record is pair 16's builder's (the old arm, which
+  needs the negated word). The negation is restored on this line (eba8a8af1's arm takes both forms); dropping it waits on
+  a re-mint of the reader by a builder with that arm.
+- The kernel's three sources go back to the 1brc line's exactly (eve.vs, attest.vs, sstruct.vs = R8's): the trap is
+  kernel code, and R8's kernel is the known-good one. DEFERRED, named with the reason (rule 25): de03c4aba's FLAGS word in
+  the plaintext domain (its reads go through ks.vs; its line's writers are the 084ce392e seal's, not this line's — a
+  probe pair under ks_enable decides it) and ss_shape_seal (the shape record's digest; $wide_struct seeds from it — zero
+  without it, the hash still follows =). Each returns in a kernel unit proven by its own probe link.

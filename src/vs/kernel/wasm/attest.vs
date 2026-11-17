@@ -35,22 +35,13 @@
      ;; _ats_claim(b, set_bits, refuse_bits) → 1 when FLAGS had none of refuse_bits and set_bits are now OR-ed in (one
      ;; CAS; a concurrent change of another bit — a seal's SEQ bits — retries), 0 when a refuse bit was already set
      ;; (FLAGS untouched)
-     ;; IN THE PLAINTEXT DOMAIN (lane M struct-defect, 2026-11-16): FLAGS lies inside a block — class (d) of ks.vs,
-     ;; keystream-translated under ks_enable — and seal_block and every other reader take it with a lowered load, so
-     ;; the claim's load and CAS go through ks.vs ks_atomic_load32 / ks_atomic_cas32 (as eve.vs _seal_bits_store's do).
-     ;; MEASURED before, with raw atomics, on kernel.wasm 950b8a43… under ks_enable
-     ;; (docs/vs-flat-analysis/spikes/struct-defect/probes/ksattest.py, 24 records and 24 roots): FLAGS as
-     ;; seal_block_attested claims them 0 of 24 and as root_stamp claims them 0 of 24 (a bit OR-ed into ciphertext
-     ;; reads back set only where the keystream's bit is 0), refusals of fresh blocks (-1: the ciphertext's EXT /
-     ;; ATTESTED bit read as set), and two equal vectors attested in two epochs sealed ALIKE in 11 of 24 — the band
-     ;; left out of the digest (invariant H). With the keystream off, 24 of 24 each.
      (wasm/defn- _ats_claim [b set_bits refuse_bits]
        (wasm/let [fl :- :i32 0]
          (wasm/block done
            (wasm/loop again
-             (wasm/set! fl (ks_atomic_load32 (_ats_fl b)))
+             (wasm/set! fl (wasm/atomic-load :i32 (_ats_fl b)))
              (wasm/when (wasm/bit-and fl refuse_bits) (wasm/return 0))
-             (wasm/br-if done (wasm/= (ks_atomic_cas32 (_ats_fl b) fl (wasm/bit-or fl set_bits)) fl))
+             (wasm/br-if done (wasm/= (wasm/atomic-rmw-cas :i32 (_ats_fl b) fl (wasm/bit-or fl set_bits)) fl))
              (wasm/br again)))
          1))
 
@@ -120,11 +111,9 @@
                          :memory data)
        (wasm/not= (wasm/bit-and (eve_hdr_flags block) (wasm/global-get EXTCID_F_EXT)) 0))
 
-     ;; eve_hdr_flags(block) — R-A2.3: the own FLAGS u32, in the plaintext domain (ks.vs ks_atomic_load32: MEASURED
-     ;; before, a raw atomic-load answered the ciphertext word under ks_enable — 0 of 24 equal to the FLAGS a lowered
-     ;; load reads)
+     ;; eve_hdr_flags(block) — R-A2.3: the own FLAGS u32
      (wasm/defn eve_hdr_flags [block]
-       (ks_atomic_load32 (_ats_fl block)))
+       (wasm/atomic-load :i32 (_ats_fl block)))
 
      ;; eve_seal_verify(block) — R-A2.3: 1 iff the digest recomputed now (eve.vs _seal_sha0: the image, ‖ the attested
      ;; band when ATTESTED) equals the SHA in block's header; 0 when it does not; -2 for a block _blk_payload cannot size;
