@@ -28,7 +28,7 @@ vs-pos 1 relative
 599 2 -62 17 -62 30 vs.jit-wasm/nbinds
 600 2 -5 79 -5 86
 604 2 -25 15 -25 34 vs.jit-wasm/ir-set-count
-606 2 -72 37 -72 64 vs.jit-wasm/-vnth
+606 2 -221 12 -221 22
 613 2 -25 15 -25 34 vs.jit-wasm/ir-set-count
 615 2 -13 46 -13 53
 620 2 -54 7 -54 24
@@ -54,7 +54,7 @@ vs-pos 1 relative
 775 2 3 14 3 29 vs.jit-wasm/-vcount
 777 2 -54 7 -54 24
 781 2 3 14 3 29 vs.jit-wasm/-vcount
-797 2 -239 16 -239 33 vs.jit-wasm/w5-uni-env?
+797 2 -7 3 -4 13
 802 2 3 14 3 29 vs.jit-wasm/-vcount
 831 2 -13 27 -13 99
 837 2 3 14 3 29 vs.jit-wasm/-vcount
@@ -92,6 +92,8 @@ vs-pos 1 relative
 2703 2 4 11 4 45
 2792 2 4 7 4 88
 2794 2 -49 15 -49 33 vs.jit-wasm/-vnth
+3449 2 -239 16 -239 33 vs.jit-wasm/w5-uni-env?
+3521 2 -49 15 -49 33 vs.jit-wasm/-vnth
 3742 2 4 46 4 71 vs.jit-wasm/-vnth
 4062 2 -27 72 -27 89 vs.jit-wasm/vec-item
 4074 2 4 46 4 71 vs.jit-wasm/-vnth

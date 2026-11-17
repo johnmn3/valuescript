@@ -60,12 +60,10 @@ vs-pos 1 relative
 1757 2 4 32 4 61 vs.jit-wasm/-ir-slab-get
 1766 2 -34 28 -34 71 vs.jit-wasm/-u37-hash-intern-field
 1770 2 4 32 4 61 vs.jit-wasm/-ir-slab-get
-1772 2 -33 34 -33 53
 1838 2 -33 25 -31 69
 1894 2 -33 7 -33 24
 1900 2 -33 25 -31 69
-1909 2 -33 34 -33 53
-1913 2 4 32 4 61 vs.jit-wasm/-ir-slab-get
+1909 2 4 32 4 61 vs.jit-wasm/-ir-slab-get
 1926 2 4 5 4 66
 1932 2 -45 25 -41 69
 1933 0 0 0 0 0

@@ -12,7 +12,7 @@ vs-pos 1 relative
 468 2 8 14 22 64
 473 2 8 37 8 83 vs.wasm.backend/d-w6k-emit-operand-to-scratch
 478 2 -23 25 -23 56
-498 2 -28 13 -28 46
+498 2 -46 84 -46 100
 500 2 -16 9 -16 102 and
 525 2 -1 11 -1 48
 542 2 8 37 8 83 vs.wasm.backend/d-w6k-emit-operand-to-scratch

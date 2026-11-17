@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-heapclass-pred-x
 source src/vs/jit_wasm.vs
-span sha256:5e91c2c171220cd8dc6a5f464f90acdd34bc0a5fac59832452cac0d321105531 1100
-module fn fn.wasm sha256:f0678618f5f0c053fc6474f76bae2895901cf407d8c1b0ec05621c50887eb86a 1544 kind=1
+span sha256:f13faec47197b30747a41f9d7ad41023c34fe780465f69bc14f293bf1b0c26d2 1407
+module fn fn.wasm sha256:edb11e0b0b7c3dd770956e40d4085d2f93dbeceb268b8463c503bca235be59aa 2166 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand"
@@ -18,10 +18,17 @@ leaf fn 11 "vs.jit.wasm-builder/i32-load"
 leaf fn 12 "vs.jit.wasm-builder/i32-const"
 leaf fn 13 "vs.jit.wasm-builder/i32-ne"
 leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 15 "vs.jit-wasm/boxbool-fi"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 18 "vs.jit-wasm/w6-mt-host"
+leaf fn 15 "vs.jit-wasm/-wcnm"
+leaf fn 16 "eof-sentinel?"
+leaf fn 17 "values-equal"
+leaf fn 18 "skip-sentinel?"
+leaf fn 19 "splice-marker?"
+leaf fn 20 "vs.jit.wasm-builder/i32-eq"
+leaf fn 21 "vs.jit-wasm/boxbool-fi"
+leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 24 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-sentinel-word
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396
+minter 91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274

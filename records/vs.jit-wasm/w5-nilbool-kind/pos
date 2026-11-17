@@ -34,7 +34,7 @@ vs-pos 1 relative
 1939 2 -4 26 -4 33
 1948 2 -4 36 -4 62 vs.jit-wasm/w5-boollocal-kind
 2037 2 -7 20 -7 41 vs.jit-wasm/ir-bind-slot
-2039 2 15 40 15 57 vs.jit-wasm/ir-if-then
+2039 2 -113 24 -113 49
 2053 2 -1 30 -1 53 vs.jit-wasm/w5-typekey-call?
 2062 2 -1 70 -1 94 vs.jit-wasm/w5-typekey-marker
 2064 2 16 23 16 40 vs.jit-wasm/ir-if-else

@@ -1,13 +1,17 @@
+=
 not
+vs.jit-wasm/-wcnm
 vs.jit-wasm/-wcoff
 vs.jit-wasm/boxbool-fi
 vs.jit-wasm/call-arg
 vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/w5-sentinel-word
 vs.jit-wasm/w6-emit-host-operand
 vs.jit-wasm/w6-mt-host
 vs.jit-wasm/wu-fi-d1
 vs.jit.wasm-builder/i32-const
 vs.jit.wasm-builder/i32-const-int
+vs.jit.wasm-builder/i32-eq
 vs.jit.wasm-builder/i32-ge-u
 vs.jit.wasm-builder/i32-load
 vs.jit.wasm-builder/i32-mul

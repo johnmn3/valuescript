@@ -2,7 +2,7 @@
   "artifact": "src/vs/kernel/wasm/valuescript-core.wasm",
   "artifactKind": "core",
   "bytes": 3057483,
-  "sha256": "994a5ca57388a3fcc319905af6546719f127e4e985707a8bd2513e040835be2e",
+  "sha256": "c54fe8d12f0b19f688b674ed38fdaac9025358bb58b565ab3d7edd341ffa0a41",
   "memory": {
     "defined": true,
     "min": 263,
@@ -28,19 +28,19 @@
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript-core.symtab",
-    "sha256": "2a22d486b1d4a893579894ff445ee333c66be251bfd47f0e508d023bc7e358b7",
+    "sha256": "e9acdbc6ae552a028c99bce241c303a50a0d9f049bba7294d9e796cd99d24db9",
     "rows": 4047,
     "bytes": 188240
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript-core.names",
-    "sha256": "82fbeb34a8265effdb89dfb7c4a769348da8f1e6c078cc08b87437d92c5b2d81"
+    "sha256": "82d6617122445ec79be8725012cf96d1e45bf1ba11b04781722b580c1e18964e"
   },
-  "builderSha256": "91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274",
+  "builderSha256": "6235484725410fbe12e78ee476acb51aa05f2a902ff58b20d8c43482ba8643d3",
   "builder": {
     "file": "src/vs/kernel/wasm/valuescript.wasm",
-    "bytes": 13993240,
-    "sourceCommit": "36dd10cdbf0552b8f6f601586fa01a46b954e7d5"
+    "bytes": 13997160,
+    "sourceCommit": "eba8a8af106a37a7b9fccc2562472f8fd8bbef9d"
   },
   "maker": "THE LINK: `valuescript.wasm core drop <the modules' drop rows> valuescript.wasm` (boot.wat $corelink) \u2014 the builder's runtime less its modules, re-derived byte for byte by check-artifact-freshness",
   "functions": 6953,
@@ -634,9 +634,9 @@
     "form179": 1,
     "form180": 1,
     "form181": 1,
-    "form856": 1,
     "form857": 1,
-    "form898": 1,
+    "form858": 1,
+    "form899": 1,
     "form158": 1,
     "form30": 1,
     "form0": 1,

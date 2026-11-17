@@ -11,7 +11,7 @@ vs-pos 1 relative
 762 2 5 9 9 30
 764 2 7 20 7 83
 768 2 7 62 7 81
-779 2 -234 27 -234 55 vs.jit-wasm/w5-demote-type
+779 2 -42 7 -42 77 vs.jit-wasm/w5-demote-type
 1372 2 7 20 7 83
 1379 2 5 9 9 30
 1381 2 8 24 8 47 vs.jit-wasm/w5-typekey-call?

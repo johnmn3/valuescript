@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-heapclass-pred-x
 source src/vs/wasm/backend.vs
-span sha256:30af439449e9a69413fd1f1ff8a05cb7e7fb52828c79420b68229eecd1d00554 708
-module fn fn.wasm sha256:130b04224a3456137529df1b834990d698f4997fc5a4f76508ae25c17fe4e515 1881 kind=1
+span sha256:f1db09e0be177366401dd2182972bdeaf3aad8775e357a618eedbc84bdf5f66e 1084
+module fn fn.wasm sha256:8034f61203c56b431ad1d31e54478435b2282b8597975ccd3e2683ad8f5388d8 2087 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.wasm.backend/d-host-operand-c"
 leaf fn 2 "vs.compiler-utils/dsl-list1"
@@ -25,15 +25,18 @@ leaf fn 18 "vs.compiler-utils/dsl-list3"
 leaf fn 19 "\x01wasm\x00not="
 leaf fn 20 "\x01wasm\x00i32-load"
 leaf fn 21 "vs.compiler-utils/dsl-list2"
-leaf fn 22 "vs.jit-wasm/boxbool-fi"
-leaf fn 23 "vs.compiler-utils/dsl-list6"
-leaf fn 24 "vs.wasm.backend/host-type"
-leaf fn 25 "lookup-value"
-leaf fn 26 "vs.compiler-utils/pair"
+leaf fn 22 "vs.jit-wasm/-wcnm"
+leaf fn 23 "vs.jit-wasm/w5-sentinel-word"
+leaf fn 24 "\x01wasm\x00="
+leaf fn 25 "vs.jit-wasm/boxbool-fi"
+leaf fn 26 "vs.compiler-utils/dsl-list6"
+leaf fn 27 "vs.wasm.backend/host-type"
+leaf fn 28 "lookup-value"
+leaf fn 29 "vs.compiler-utils/pair"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/slab-end
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=4ad65be39530a754d4976b17916c8502b3eaebab5b0dc94626a31ead1cb5aa96,0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,eb7cddae7f9d371a003a3e6f7464f610d9aa6702648e95e90bfcc6aba5e62396
+minter 91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274

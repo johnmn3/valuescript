@@ -2,9 +2,9 @@
 vs-pos 1 relative
 327 2 2 26 2 45
 338 2 -35 54 -35 95 vs.jit-wasm/w5-demote-type
-356 2 -94 37 -94 64 vs.jit-wasm/-vnth
+356 2 -243 12 -243 22
 479 2 -99 22 -99 30
-511 2 -94 37 -94 64 vs.jit-wasm/-vnth
+511 2 -243 12 -243 22
 546 2 -35 54 -35 95 vs.jit-wasm/w5-demote-type
 628 2 -72 7 -72 24
 635 2 -35 54 -35 95 vs.jit-wasm/w5-demote-type
