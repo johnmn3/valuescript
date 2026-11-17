@@ -1,0 +1,30 @@
+MARK required
+EVE-SAB-CTRL 0
+a OPENED-MS= 568
+a READY
+MARK required
+EVE-SAB-CTRL 0
+b OPENED-MS= 43
+b FALSIFY- STATIC-LANG = 7
+b FALSIFY- PARSEINT = 42
+b FALSIFY- ARRAYLIST = {:size 2, :first "alpha", :handle "teavm-1-486641065"}
+b FALSIFY- CRC32 = 3904355907
+b FALSIFY- THROWS = BODY-ERROR class java.lang.IndexOutOfBoundsException :: java.lang.IndexOutOfBoundsException
+b FALSIFY- REFUSAL = BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/out-of-set: java.util.stream.Collectors — package java.util.stream is outside the sister invoke set (tier-1 named packages + clojure.lang data classes); refused by name, not approx ...
+b FALSIFY- FORM-PLAIN = BODY-ERROR class java.lang.NullPointerException :: java.lang.NullPointerException
+b FALSIFY- FORM-DEFN = BODY-ERROR class java.lang.NullPointerException :: java.lang.NullPointerException
+b FALSIFY- HANDLES = {:string "abcd", :release {:released "teavm-4-368614824"}}
+a SERVED= 22
+b FALSIFY- STALE = BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/stale-handle: teavm-6-926580073 — no live object under this handle in this body (released, or the body that minted it has died)
+b VALUE= {:step 2, :trail [:a :b], :by {:a 7, :b 42}}
+a VALUE= {:step 2, :trail [:a :b], :by {:a 7, :b 42}}
+b DIGESTS= {:seal {:ptr 21, :name-hash -923584863, :blocks 8, :digest 681259463}, :sha256 [-821668389 1176385856 49801629 -289672598 -1766048422 -1554115696 2052699684 -198399388]}
+b STATE= {:dir "mb", :registry? false, :shards [{:index 1, :path "mb/prog-0001", :atoms 1}]}
+a DIGESTS= {:seal {:ptr 21, :name-hash -923584863, :blocks 8, :digest 681259463}, :sha256 [-821668389 1176385856 49801629 -289672598 -1766048422 -1554115696 2052699684 -198399388]}
+a STATE= {:dir "mb", :registry? false, :shards [{:index 1, :path "mb/prog-0001", :atoms 1}]}
+a DONE
+b DONE
+FALSIFY-SERVED PASS SERVED=22 EXPECT=22
+FALSIFY-VALUES EQUAL {:step 2, :trail [:a :b], :by {:a 7, :b 42}} | {:step 2, :trail [:a :b], :by {:a 7, :b 42}}
+FALSIFY-DIGESTS EQUAL
+EVJ1 ENGAGED files=1 magic=1

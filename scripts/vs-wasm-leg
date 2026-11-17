@@ -697,12 +697,14 @@ program_defs() {
   local f
   for f in "$@"; do
     awk 'BEGIN{d=0; ins=0; buf=""; ns="user"}
-         function emit(b,   h, rest, nm) {
+         function emit(b,   h, rest, nm, priv) {
+           priv = 0
            sub(/^[ \t\n]*\(/, "", b)
            if (!match(b, /^[^ \t\n()\[\]{}"]+/)) return
            h = substr(b, RSTART, RLENGTH); rest = substr(b, RSTART + RLENGTH)
            while (1) {                                          # past metadata: ^:k, ^Tag, ^{…}
              sub(/^[ \t\n]+/, "", rest)
+             if (rest ~ /^\^\{[^}]*:private/ || rest ~ /^\^:private/) priv = 1
              if (rest ~ /^\^\{/) { sub(/^\^\{[^}]*\}/, "", rest); continue }
              if (rest ~ /^\^/) { sub(/^\^[^ \t\n]+/, "", rest); continue }
              break
@@ -717,10 +719,21 @@ program_defs() {
            # def answered nil at the REPL: nil cannot be called as a function
            if (h == "def" || h == "defonce" || h == "defmulti") {
              rest = substr(rest, RSTART + RLENGTH); sub(/^[ \t\n]+/, "", rest)
-             if (h == "def" && rest ~ /^\(fn[ \t\n*\[]/) printf "\"%s/%s\" \"fn\" ", ns, nm
+             if (h == "def" && rest ~ /^\(fn[ \t\n*\[]/) printf "\"%s/%s\" \"%s\" ", ns, nm, (!priv && rest ~ /\[[^\]]*&[^\]]*\]/ ? "fnv" : "fn")
              else printf "\"%s/%s\" \"value\" ", ns, nm
            }
-           else if (h == "defn" || h == "defn-") printf "\"%s/%s\" \"fn\" ", ns, nm
+           # "fnv": a fn definition with a rest param somewhere in its text (a `&` inside a vector). Its value read
+           # through its Var is the by-name fn value, which the link serves at exact counts up to three only — MEASURED
+           # (2026-11-17, builder a15d9644): ((deref (var f)) 1 2 3) of (defn f [& xs] …) throws "Wrong number of args
+           # (3) passed to a fn", and so did every REPL call of a compiled rest-param fn (cohost.adapter/alter-var-meta!
+           # at four args stopped cohost.boot). A reference by SYMBOL in compiled code is the complete fn value, so
+           # THE REPL MODE hands those to the engine (repl_fn_values, the third argument of vs.repl.embed/start!).
+           else if (h == "defn" || h == "defn-") {
+             rest = substr(rest, RSTART + RLENGTH)
+             # a private fn is not marked: a compiled reference to it from another namespace is refused (MEASURED on
+             # cohost.adapter/unsupported: "is not public"), and only compiled code of its own namespace calls it
+             printf "\"%s/%s\" \"%s\" ", ns, nm, (h == "defn" && !priv && rest ~ /\[[^\]]*&[^\]]*\]/ ? "fnv" : "fn")
+           }
          }
          { line=$0; n=split(line,c,""); o=""
            for(i=1;i<=n;i++){
@@ -824,6 +837,8 @@ lib_roots() {
   return 0
 }
 eve_vs_roots() {   # eve's src and its hosts.edn :vs adapter roots, absolute, one a line; nothing without an eve tree
+  # VS_EVE_ROOT wins; then the vendored tree in this repo (deps.edn's eve/eve, materialized by
+  # scripts/vendor.py); then the tree beside vs/ (the monorepo arrangement). None when there is none.
   local eve="${VS_EVE_ROOT:-}" r
   if [ -z "$eve" ]; then
     if [ -f "$VSROOT/eve/hosts.edn" ]; then eve="$VSROOT/eve"; else eve="$VSROOT/../eve"; fi
@@ -1787,7 +1802,9 @@ compose_argv() {
         libs+=("$l")
       done < <(LIB_CHAIN_SKIP="$rskip" lib_chain "$VSROOT/src/vs/repl/embed.vs"; printf '%s\n' "$VSROOT/src/vs/repl/embed.vs")
       nsf="$(ns_form_src "$file")"
-      if [ -n "$nsf" ]; then rstart="(vs.repl.embed/start! '$nsf [$udefs])"; else rstart="(vs.repl.embed/start! nil [$udefs])"; fi
+      # the "fnv" definitions by symbol reference, `"ns/name" ns/name …` (program_defs, the fnv note)
+      local ufnv; ufnv="$(printf '%s' "$udefs" | grep -o '"[^" ]*" "fnv"' | sed 's/^"\([^"]*\)" "fnv"$/"\1" \1/' | tr '\n' ' ')"
+      if [ -n "$nsf" ]; then rstart="(vs.repl.embed/start! '$nsf [$udefs] [$ufnv])"; else rstart="(vs.repl.embed/start! nil [$udefs] [$ufnv])"; fi
     fi
     # a Clojure-dialect file whose first form is not its ns form, after a composed prelude: `(ns user)`, so the forms
     # before any ns form stay in `user`, not in the last library's namespace (THE JAVA PRELUDE's rule, and a top-level
@@ -2470,38 +2487,26 @@ compile_session() {
   n=$(printf '%s' "$stem.vs" | wc -c)
   { [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
     printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
-    | "$e" --exec-load abi --cwasm "$(cli_embed_cwasm)" --dir "$ses::/" "$ARTIFACT" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
-  # THE STREAM IS p.rec, THE WHOLE TABLE — pair_dump's, written by the `dump` request (its `D 3 …` row on stdout). A
-  # `d<id>.rec` beside it is ONE request's delta (ses_wrec: the records a request asks the host to install) and is never
-  # this compile's stream: linked, it gave the 2026-11-08 inert REPL artifact (vs-cohost bank 10: 36 defs, no form, exit 0,
-  # no output). Why it was there at all: without `--exec-load abi` the embedder answers a request's delta frame with a
-  # child pairlink + an install into the compiler's own store, and the REPL prelude's 36 pending defs aborted that install
-  # (rc 134) before the file's request ran — the old check then read the child's stderr `D` row as "dump complete" and
-  # fell back to d5.rec. MEASURED 2026-11-08 (coordinator, probe-repl-mini.sh): with the ABI loader the session completes
-  # every request (D 5 / D 1 / D 2 / D 3), the embedder exits 0, p.rec carries 4,174 records, the artifact runs.
+    | "$e" --cwasm "$(cli_embed_cwasm)" --dir "$ses::/" "$ARTIFACT" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
+  # The dump's record stream is p.rec (boot.vs $pair_dump, written by the session's `dump` request); the
+  # d<unit>.rec files beside it are ses_pub's per-unit DELTAS, not the compile's product. The session's `quit`
+  # after a complete dump traps `unreachable`, rc 134 with a bare `X 4 0 0 0` — the dump is whole, the trap is
+  # the teardown's. Success is therefore read from the SESSION's own replies on stdout: a `D 1` row (the
+  # source's load answered) and a `D 3` row (the dump answered). The embedder's stderr rows (its own S / D / X
+  # receipts) do NOT ratify: a session that dies mid-prelude (MEASURED 2026-11-14, cohost-vs banks 17-18: the
+  # prelude's (defcore) exec load traps at eve.host's unit) still leaves an embedder `D` row and a fresh unit
+  # delta, and the old predicate linked that delta as the program — Gate 0's inert artifact. A failure before
+  # the dump stays one, and a session dir holding only deltas is a failed compile, named as such.
   local rec="$ses/p.rec"
-  # the S / D / X rows of the session's own stages are on stderr (the embedder's), the forms' rows on stdout
-  # Completion = the dump request's own D row (stdout, `D 3 …`) and p.rec present, with NO E row of any stage on either
-  # stream and no X of stages 0-3 (the `quit` after a whole dump traps in the teardown, rc 134 with a bare `X 4`: the dump
-  # is whole). NO STAGE-5 TOLERANCE: an E row of stage 5 is a def whose publication failed under the ABI load — its record
-  # is in the dump, but the def never interned its Var, so a macro so published is never callable and a fn so published is
-  # reached by no caller. The tolerance that let a compile with stage-5 rows complete (bank 11) MASKED the u.d<n>
-  # name-first misbinding across the REPL prelude's 106 defs (STATUS-CLOJURE-RUNTIME.md entry 4, 2026-11-09): every E row
-  # fails the compile, each quoted on stderr.
-  if grep -qE '^D 3 ' "$rows" && [ -f "$rec" ] && ! grep -qhE '^(E |X [0-3] )' "$rows" "$lk/err"; then rc=0; fi
-  if [ "$rc" != 0 ] || grep -qhE '^E ' "$rows" "$lk/err" || [ ! -f "$rec" ]; then
-    grep -hE '^E ' "$rows" "$lk/err" | sed 's/^/vs: compile: session: E row fails the compile: /' >&2
-    grep -E '^(V|E|X|D) ' "$rows" | stats_render "compile · session" >&2; grep -v '^W ' "$lk/err" | stats_render "compile · session" >&2; session_done "$lk"; return 1
+  if grep -qE '^D 1 ' "$rows" && grep -qE '^D 3 ' "$rows" && [ -f "$rec" ] && ! grep -qE '^E ' "$rows"; then rc=0; fi
+  if [ "$rc" != 0 ] || grep -qE '^E ' "$rows" || [ ! -f "$rec" ]; then
+    [ -f "$rec" ] || echo "vs: session compile of $src produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)" >&2
+    grep -E '^(V|E|X|D) ' "$rows" >&2; grep -v '^W ' "$lk/err" >&2; session_done "$lk"; return 1
   fi
   cp "$rec" "$lk/$stem.rec" || { session_done "$lk"; return 1; }
-  # the session's dump is a DELTA stream (boot.vs $lk_delta): each record's module is m<base+k>.wasm, the base
-  # carried by its tag-5 rows, while link_stream's program link reads the run's modules positionally
-  # (r0/m<rk>.wasm) and ignores the bases — untranslated, pairlink's size check dies 97 on the first record
-  # (MEASURED 2026-11-08, cohost-vs probes 4-6: the preserved dump decodes byte-exact under the delta rule,
-  # every record mismatched under the program rule; with the renumber, the link over the core template
-  # succeeds). Renumber the session dir's modules into program positions before the link; the stream
-  # itself is untouched (its tag 3/5/6/7 rows are read and ignored by the program reader).
-  python3 "$VSROOT/scripts/vs-session-renumber" "$lk/$stem.rec" "$ses" || { session_done "$lk"; return 1; }
+  # p.rec's records are positional (record i <-> m<i>.wasm in $ses, which is $lk/r0 — link_stream's layout
+  # already), so no renumber: vs-session-renumber exists for a bare DELTA stream linked by hand, and the
+  # program reader reads a delta's tag 3/5/6/7 rows but binds none of their session semantics (bank 16).
   VS_SOURCEMAP=0 link_stream "$lk" "$stem"; rc=$?
   [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && mv -f "$lk/$stem.wasm" "$(dirname "$src")/$stem.wasm"
   session_done "$lk"; return "$rc"

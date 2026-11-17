@@ -1,0 +1,112 @@
+== N1 :: vs -e (+ 1 2)
+rc=124
+stdout: 
+stderr: 
+== N2 :: vs run hello.vs
+rc=124
+stdout: 
+stderr: 
+== N3 :: vs hello.vs
+rc=124
+stdout: 
+stderr: 
+== N4 :: vs --help
+rc=0
+stdout: usage:|  vs run <file.vs> [args…]              compile and link the program through valuescript.wasm, then run it|                                        (as `vs test` runs a file; the working directory preopened at /);|                                        the args are the program's own, bound to *command-line-args*|
+stderr: 
+== N5 :: vs --version
+rc=0
+stdout: vs 0.0.1
+stderr: 
+== N6 :: vs frobnicate
+rc=2
+stdout: 
+stderr: vs: unknown verb 'frobnicate' (see `vs --help`)
+== N7 :: vs run nosuch.vs
+rc=2
+stdout: 
+stderr: vs: no such program file: nosuch.vs
+== N8 :: vs -e (throw (ex-info "boom" {}))
+rc=124
+stdout: 
+stderr: 
+== C2 :: vs -Sdescribe
+rc=0
+stdout: {:version "0.0.1"| :config-files ["/home/hatch/workspace/teavm-coord/sister-impl/lane-o/stage/vs/deps.edn" "/home/hatch/.config/clojure/deps.edn" "/home/hatch/workspace/teavm-coord/sister-impl/lane-o/battery/deps.edn"]| :config-user "/home/hatch/.config/clojure/deps.edn"| :config-project "/home/hatch/workspace/teavm-coord/sister-impl/lane-o/battery/deps.edn"|
+stderr: 
+== C3 :: vs -M -e (+ 1 2)
+rc=124
+stdout: 
+stderr: 
+== C4 :: vs run args.vs one two
+rc=124
+stdout: 
+stderr: 
+== C5 :: vs args.vs one two
+rc=124
+stdout: 
+stderr: 
+== C6 :: vs run args.vs -- one -x
+rc=124
+stdout: 
+stderr: 
+== C7 :: vs -M args.vs one two
+rc=124
+stdout: 
+stderr: 
+== C8 :: vs -M -i init.vs usesinit.vs
+rc=0
+stdout: 42
+stderr: 
+== C9 :: vs -M -e (+ 1 2) args.vs z
+rc=0
+stdout: 3|("z")
+stderr: 
+== C10 :: vs -
+rc=0
+stdout: from-stdin
+stderr: 
+== C13 :: vs -X foo/bar
+rc=2
+stdout: 
+stderr: vs: '-X' is not answered by the vs shell — parity row P31: an exec function from a clj lib runs through the sister — the execution family owns it (Phase 3)
+== C14 :: vs -Spath
+rc=2
+stdout: 
+stderr: vs: '-Spath' is not answered by the vs shell — parity row P12: the classpath print needs dependency resolution, which the vs shell does not perform — the resolver family owns it
+== C15 :: vs -J-Xmx1g -M -e (+ 1 2)
+rc=2
+stdout: 
+stderr: vs: '-J-Xmx1g' is not answered by the vs shell — parity row P25: a JVM option: no JVM stands in vs's path, and vs refuses it by name rather than swallowing it silently
+== C16 :: vs -Spom
+rc=2
+stdout: 
+stderr: vs: '-Spom' is not answered by the vs shell — parity row P15: removed from stock clj; its successor is -X:deps mvn-pom
+== C17 :: vs -M -m foo.core
+rc=2
+stdout: 
+stderr: vs: '-m foo.core' is not answered by the vs shell — parity row P22: a main namespace is clj code and runs through the sister — the execution family owns it (Phase 3)
+== C18 :: vs -M -e (throw (ex-info "boom" {}))
+rc=1
+stdout: 
+stderr: RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}
+== C19 :: vs -M bad.vs
+rc=1
+stdout: 
+stderr: X 1 0 1377 EOF while reading, expected ) (line 2, col 1)
+== C20 :: vs -Sverbose -M -e (+ 1 2)
+rc=0
+stdout: 3
+stderr: {:version "0.0.1"| :config-files ["/home/hatch/workspace/teavm-coord/sister-impl/lane-o/stage/vs/deps.edn" "/home/hatch/.config/clojure/deps.edn" "/home/hatch/workspace/teavm-coord/sister-impl/lane-o/battery/deps.edn"]| :config-user "/home/hatch/.config/clojure/deps.edn"|
+== C21 :: vs -T foo
+rc=2
+stdout: 
+stderr: vs: '-T' is not answered by the vs shell — parity row P33: tool mode is a delegation to an external clojure in stock's world; inside the vs embedding there is no external -T
+== C22 :: vs -A:foo -M -e (+ 1 2)
+rc=2
+stdout: 
+stderr: vs: '-A:foo' is not answered by the vs shell — parity row P34: aliases are inputs to the deps basis; the vs shell performs no resolution — the resolver family owns it
+== C23 :: vs -e (println *command-line-args*) -- x y
+rc=0
+stdout: ("x" "y")
+stderr: 

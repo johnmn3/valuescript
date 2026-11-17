@@ -168,6 +168,7 @@
 ;; does not carry traps when called (MEASURED, the BASE landing), so no name is guessed. A REPL def is written to the
 ;; var registry too when `mirror-defs?` is on, so the program's own code reads it there as it reads its defs.
 (def program-vars (atom {}))
+(def program-fns (atom {}))        ;; "ns/name" -> the fn value of a rest-param definition (vs.repl.embed/start!)
 (def mirror-defs? (atom false))
 
 ;; ONE REGISTRY (vs-cohost unit 1): a session def is mirrored into the program's var table (mirror-def!), so the Var
@@ -189,8 +190,17 @@
    which would trap when called)"
   [qn]
   (if (= :fn (get @program-vars qn))
-    (vs.core/rt-var-get (vs.core/rt-var-of-fn qn))
+    (let [f (get @program-fns qn)]      ;; a rest-param fn: the value the program's own code refers to (program-fns)
+      (if (nil? f) (vs.core/rt-var-get (vs.core/rt-var-of-fn qn)) f))
     (let [pv (program-var qn)] (if (nil? pv) (vs.core/rt-var-find qn) (vs.core/rt-var-get pv)))))
+
+(defn- table-var
+  "the program's own Var for qn when its namespace table holds the name, else nil (no session mirror asked)"
+  [qn]
+  (let [[nsp base] (split-name qn)]
+    (if (and nsp (vs.core/prog-h-ns-known? nsp))
+      (let [pv (vs.core/prog-h-ns-own nsp base)] (if (or (nil? pv) (vs.core/rt-nil? pv)) nil pv))
+      nil)))
 
 (defn- lookup-key
   "where a namespace-qualified name lives: [:g key] a REPL var, [:v value key] a runtime function, [:p key] a compiled
@@ -202,6 +212,11 @@
         ;; ONE REGISTRY (vs-cohost unit 1): a var the program interned at run time (clojure.core/intern, a host
         ;; adapter's intern!) lives in the var registry only; the session reads it there as a program var
         (not (vs.core/rt-nil? (vs.core/rt-var-find qn))) [:p qn]
+        ;; a name the program's namespace table holds and neither list above does: what a compiled defrecord /
+        ;; deftype interns beside its type (->T, map->T, T) — the launcher lists def / defn heads only. MEASURED
+        ;; before: loading cohost.shim at run time stopped with "Unable to resolve symbol: cohost.adapter/->SB"
+        ;; while (ns-interns 'cohost.adapter) held ->SB
+        (table-var qn) [:t qn]
         :else nil))
 
 (defn resolve-key
@@ -225,6 +240,7 @@
         (cond (nil? r) nil
               (= :g (nth r 0)) [true (get @globals (nth r 1))]
               (= :p (nth r 0)) [true (program-value (nth r 1))]
+              (= :t (nth r 0)) [true (vs.core/rt-var-get (table-var (nth r 1)))]
               :else [true (nth r 1)]))))
 
 (defn resolve-var [nm]
@@ -482,6 +498,7 @@
                                            v))
                                        (get @globals k))))
           (= :p (nth r 0)) (let [k (nth r 1)] (fn [_] (program-value k)))  ;; the program's var: its current value
+          (= :t (nth r 0)) (let [k (nth r 1)] (fn [_] (vs.core/rt-var-get (table-var k))))  ;; the namespace table's Var
           :else (let [v (nth r 1)] (fn [_] v)))))))
 
 ;; ── fn ──────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -841,7 +858,13 @@
         [kn vs] (loop [i 0 kn {} vs []]
                   (if (< i (count es))
                     (let [e (nth es i) k (nth e 0) v (nth e 1)
-                          nm (if (var-mark? k) (var-mark-name k) (str k))
+                          ;; a key may be the PROGRAM's Var (ONE REGISTRY: `(var x)` of a mirrored session def is
+                          ;; the program's own), which prints #'ns/name — MEASURED: cohost.rewrite's (binding
+                          ;; [*inline?* false] …), loaded at run time, refused "Unable to resolve var:
+                          ;; #'cohost.rewrite/*inline?*" at every stock form
+                          nm (cond (var-mark? k) (var-mark-name k)
+                                   (vs.core/rt-var? k) (let [t (str k)] (if (= "#'" (subs t 0 2)) (subs t 2) t))
+                                   :else (str k))
                           base (nth (split-name nm) 1)]
                       (if (contains? knobs base)
                         (recur (inc i) (assoc kn (get knobs base) (knob-value base v)) vs)
@@ -850,9 +873,14 @@
                             (recur (inc i) kn (conj vs [(nth r 1) v]))
                             (throw (ex-info (str "Unable to resolve var: " nm " in this context") {:vs.repl/unresolved nm}))))))
                     [kn vs]))
-        saved (mapv (fn [qv] (let [qn (nth qv 0) old [qn (get @globals qn) (get @fn-cells qn)]]
+        ;; a mirrored def is READ from the var registry first (c-sym's :g arm), so the binding and its pop write
+        ;; the row too; the row's own old value is what the pop restores there
+        saved (mapv (fn [qv] (let [qn (nth qv 0)
+                                   row (if @mirror-defs? (vs.core/rt-var-find qn) nil)
+                                   old [qn (get @globals qn) (get @fn-cells qn) row]]
                                (swap! globals assoc qn (nth qv 1))
                                (swap! fn-cells dissoc qn)
+                               (when @mirror-defs? (vs.core/rt-var-set! qn (nth qv 1)))
                                old))
                     vs)]
     (swap! bind-frames conj {:knobs kn :vars saved})
@@ -869,6 +897,7 @@
             (let [o (nth vs i) qn (nth o 0) cell (nth o 2)]
               (swap! globals assoc qn (nth o 1))
               (if cell (swap! fn-cells assoc qn cell) (swap! fn-cells dissoc qn))
+              (when @mirror-defs? (vs.core/rt-var-set! qn (let [row (nth o 3 nil)] (if (or (nil? row) (vs.core/rt-nil? row)) (nth o 1) row))))
               (recur (dec i)))))
         (reset! bind-frames (subvec fs 0 (dec n))))))
   nil)

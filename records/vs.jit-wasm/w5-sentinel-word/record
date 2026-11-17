@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-sentinel-word
+source src/vs/jit_wasm.vs
+span sha256:d83d7e9c09433042b9cdb14ed6b9b6c1c9344d36ee4e264e17174cbf79de34a3 173
+module fn fn.wasm sha256:36ddd1596a53ce5f479237af9cb1e37e29b5fb358198f23224a0f40fdea68035 696 kind=1
+leaf fn 0 "eof-sentinel?"
+leaf fn 1 "values-equal"
+leaf fn 2 "skip-sentinel?"
+leaf fn 3 "splice-marker?"
+layout value
+minter 91ddfe810d26557ccb3a8f792e8a6fb433b2df40f2a0455edb4010cf4ca79274

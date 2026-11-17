@@ -588,6 +588,11 @@
   "the slots of the value v's block: a map's or a set's HAMT, a vector's tail and trie; a value block holds none"
   [px v]
   (let [off (vs.core/rt-addr v)]
+    ;; a fixed-layout deftype instance (a kernel struct block) is refused by name, as vs.tier/write-pages refuses it: its
+    ;; page would travel with the block's shape and layout words — this slab's addresses — and without its reference
+    ;; fields' blocks, which this walk does not enter (lane M struct-defect, 2026-11-16)
+    (when (vs.core/prog-h-struct? v)
+      (throw (ex-info "vs.merkle/block-pages: a fixed-layout deftype instance is not walked" {:off off})))
     (when (and (or (map? v) (set? v) (vector? v) (list? v)) (number? off) (>= off BASE) (enter! px off))
       (let [tag (bytes/at (rd (+ off OWN) 1) 0)]
         (cond

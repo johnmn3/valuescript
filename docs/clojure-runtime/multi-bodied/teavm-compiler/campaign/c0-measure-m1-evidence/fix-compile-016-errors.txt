@@ -1,0 +1,30 @@
+START Tue Nov 10 13:28:39 EST 2026 load 17.11 21.30 24.26 32/653 45959
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:42: error: package org.teavm.backend.wasm.generators does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:43: error: package org.teavm.backend.wasm.generators does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:49: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:50: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:51: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:52: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:53: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:54: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:55: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:56: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:57: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:58: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:59: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:60: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:104: error: cannot find symbol
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:105: error: cannot find symbol
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:136: error: cannot find symbol
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:137: error: cannot find symbol
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:338: error: cannot find symbol
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:444: error: cannot find symbol
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:445: error: cannot find symbol
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:444: error: cannot find symbol
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:481: error: cannot find symbol
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/generate/methods/WasmGCMethodGenerator.java:645: error: cannot find symbol
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/intrinsics/reflection/ReflectionMetadataGenerator.java:40: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/intrinsics/reflection/ReflectionMetadataGenerator.java:41: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/intrinsics/reflection/ReflectionMetadataGenerator.java:42: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/intrinsics/reflection/ReflectionMetadataGenerator.java:43: error: package org.teavm.backend.wasm.model.expression does not exist
+/home/hatch/workspace/teavm-work/measure/m1/teavm-016/fix/org/teavm/backend/wasm/intrinsics/reflection/ReflectionMetadataGenerator.java:44: error: package org.teavm.backend.wasm.model.expression does not exist

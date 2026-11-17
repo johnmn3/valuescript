@@ -1,0 +1,128 @@
+== N1 :: vs -e (+ 1 2)
+rc=0
+stdout: 3
+stderr: 
+== N2 :: vs run hello.vs
+rc=0
+stdout: hello
+stderr: 
+== N3 :: vs hello.vs
+rc=0
+stdout: hello
+stderr: 
+== N4 :: vs --help
+rc=0
+stdout: usage:|  vs run <file.vs>                      compile and link the program through valuescript.wasm, then run it|                                        (as `vs test` runs a file; the working directory preopened at /)|  vs <file.vs>                          the same|
+stderr: 
+== N5 :: vs --version
+rc=0
+stdout: vs 0.0.1
+stderr: 
+== N6 :: vs frobnicate
+rc=2
+stdout: 
+stderr: vs: unknown verb 'frobnicate' (see `vs --help`)
+== N7 :: vs run nosuch.vs
+rc=2
+stdout: 
+stderr: vs: no such program file: nosuch.vs
+== N8 :: vs -e (throw (ex-info "boom" {}))
+rc=1
+stdout: 
+stderr: RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}
+== C1 :: vs 
+rc=2
+stdout: 
+stderr: usage:|  vs run <file.vs>                      compile and link the program through valuescript.wasm, then run it|                                        (as `vs test` runs a file; the working directory preopened at /)|
+== C2 :: vs -Sdescribe
+rc=2
+stdout: 
+stderr: vs: unknown option '-Sdescribe' (see `vs --help`)
+== C3 :: vs -M -e (+ 1 2)
+rc=2
+stdout: 
+stderr: vs: unknown option '-M' (see `vs --help`)
+== C4 :: vs run args.vs one two
+rc=2
+stdout: 
+stderr: vs: `vs run` takes one program file and no program arguments
+== C5 :: vs args.vs one two
+rc=2
+stdout: 
+stderr: vs: `vs run` takes one program file and no program arguments
+== C6 :: vs run args.vs -- one -x
+rc=2
+stdout: 
+stderr: vs: unknown option '--' (see `vs --help`)
+== C7 :: vs -M args.vs one two
+rc=2
+stdout: 
+stderr: vs: unknown option '-M' (see `vs --help`)
+== C8 :: vs -M -i init.vs usesinit.vs
+rc=2
+stdout: 
+stderr: vs: unknown option '-M' (see `vs --help`)
+== C9 :: vs -M -e (+ 1 2) args.vs z
+rc=2
+stdout: 
+stderr: vs: unknown option '-M' (see `vs --help`)
+== C10 :: vs -
+rc=2
+stdout: 
+stderr: vs: unknown option '-' (see `vs --help`)
+== C11 :: vs --repl
+rc=2
+stdout: 
+stderr: vs: unknown option '--repl' (see `vs --help`)
+== C12 :: vs -M -r
+rc=2
+stdout: 
+stderr: vs: unknown option '-M' (see `vs --help`)
+== C13 :: vs -X foo/bar
+rc=2
+stdout: 
+stderr: vs: unknown option '-X' (see `vs --help`)
+== C14 :: vs -Spath
+rc=2
+stdout: 
+stderr: vs: unknown option '-Spath' (see `vs --help`)
+== C15 :: vs -J-Xmx1g -M -e (+ 1 2)
+rc=2
+stdout: 
+stderr: vs: unknown option '-J-Xmx1g' (see `vs --help`)
+== C16 :: vs -Spom
+rc=2
+stdout: 
+stderr: vs: unknown option '-Spom' (see `vs --help`)
+== C17 :: vs -M -m foo.core
+rc=2
+stdout: 
+stderr: vs: unknown option '-M' (see `vs --help`)
+== C18 :: vs -M -e (throw (ex-info "boom" {}))
+rc=2
+stdout: 
+stderr: vs: unknown option '-M' (see `vs --help`)
+== C19 :: vs -M bad.vs
+rc=2
+stdout: 
+stderr: vs: unknown option '-M' (see `vs --help`)
+== C20 :: vs -Sverbose -M -e (+ 1 2)
+rc=2
+stdout: 
+stderr: vs: unknown option '-Sverbose' (see `vs --help`)
+== C21 :: vs -T foo
+rc=2
+stdout: 
+stderr: vs: unknown option '-T' (see `vs --help`)
+== C22 :: vs -A:foo -M -e (+ 1 2)
+rc=2
+stdout: 
+stderr: vs: unknown option '-A:foo' (see `vs --help`)
+== C23 :: vs -e (println *command-line-args*) -- x y
+rc=2
+stdout: 
+stderr: vs: unknown option '--' (see `vs --help`)
+== C24 :: vs 
+rc=2
+stdout: 
+stderr: usage:|  vs run <file.vs>                      compile and link the program through valuescript.wasm, then run it|                                        (as `vs test` runs a file; the working directory preopened at /)|

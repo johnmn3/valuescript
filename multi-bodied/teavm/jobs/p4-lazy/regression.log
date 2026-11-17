@@ -1,0 +1,14 @@
+EXCHANGE-ASYNC PASS CALL1=42 CALL2={:doubled 42, :from-peer 6} CALLBACK={:callback 3}
+DIGESTS EQUAL sister={:seal {:ptr 18, :name-hash -923584863, :blocks 8, :digest 903571716}, :sha256 [-821668389 1176385856 49801629 -289672598 -1766048422 -1554115696 2052699684 -198399388]} peer={:seal {:ptr 18, :name-hash -923584863, :blocks 8, :digest 903571716}, :sha256 [-821668389 1176385856 49801629 -289672598 -1766048422 -1554115696 2052699684 -198399388]}
+EVJ1 ENGAGED files=1 magic=1
+CLAIM-WAIT 1 sister=0 peer=1
+CALL-COST PEER-CALL-MEDIAN-MS=91 PEER-CALL1-MS=84
+LOOPS PUMP-TURNS=31 SISTER-TURN-LINES=30 PUMP-ITERATIONS=394 RESUMES=0 OFFERS=1 HELD-BACKGROUND-OFFERS=1
+SLEEP-INTERLEAVE PARK-WINDOWS=0 (no park in this image form; the sister-pump sleep completed in-fiber)
+SISTER-LINES ["a SISTER-READY serve-turn=registered inbox=cohost.bodies/inbox- a  peer= :b","a SISTER-TURN served= 1 cum= 1","a SISTER-TURN served= 1 cum= 2","a SISTER-TURN served= 1 cum= 3","a SISTER-TURN served= 1 cum= 4","a SISTER-TURN served= 1 cum= 5","a SISTER-TURN served= 1 cum= 6","a SISTER-TURN served= 1 cum= 7","a SISTER-TURN served= 1 cum= 8","a SISTER-TURN served= 1 cum= 9","a SISTER-TURN served= 1 cum= 10","a SISTER-TURN served= 1 cum= 11","a SISTER-TURN served= 1 cum= 12","a SISTER-TURN served= 1 cum= 13","a SISTER-TURN served= 1 cum= 14","a SISTER-TURN served= 1 cum= 15","a SISTER-TURN served= 1 cum= 16","a SISTER-TURN served= 1 cum= 17","a SISTER-TURN served= 1 cum= 18","a SISTER-TURN served= 1 cum= 19","a SISTER-TURN served= 1 cum= 20","a SISTER-TURN served= 1 cum= 21","a SISTER-TURN served= 1 cum= 22","a SISTER-TURN served= 1 cum= 23","a SISTER-TURN served= 1 cum= 24","a SISTER-TURN served= 1 cum= 25","a SISTER-TURN served= 1 cum= 26","a SISTER-TURN served= 1 cum= 27","a SISTER-TURN served= 1 cum= 28","a SISTER-TURN served= 1 cum= 29","a SISTER-TURN served= 1 cum= 30","a VALUE= {:step 2, :trail [:a :b], :by {:a 7, :b 42}}","a SISTER-DONE"]
+CONTENTION PASS sister-N=600 peer-N=600 of 600
+CONTENTION-DIGESTS EQUAL
+CONTENTION-CLAIM-WAIT 0 sister=0 peer=0
+CONTENTION-LOOPS PUMP-TURNS=2188 RESUMES=0 HELD-BACKGROUND-OFFERS=1
+SNAPSHOT-JOIN PASS N=600 DIGESTS=EQUAL
+ONE-PUMP PASS

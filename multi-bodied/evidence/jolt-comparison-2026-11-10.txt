@@ -1,0 +1,231 @@
+# jolt / champaca / jolt-on-wasm vs TeaVM — raw results, 2026-11-10 (ET ~09:25-09:50)
+# Benchmark: multi-bodied/teavm/bench/src/bench.clj (byte-identical copies used everywhere). ms, best of 3 inside the program.
+# Provisional: the box was shared by other jobs during these runs; load averages per run below.
+
+== native jolt, cohost on jolt (workflow agent report, verbatim) ==
+REPORT: jolt native, cohost on jolt, champaca. Dir: /home/user/w/jolt-native/
+
+Measurements (1) and (2) ran and every value matches. (3), champaca, did not run: the permission classifier denied running the champaca clone ("Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Code from External]"). I did not try to get around that. The champaca leg is in rerun.sh for the coordinator or user to run once permitted. After that denial, a plain `cat` of a task output file was also refused with the same reason; the Read tool worked.
+
+The user's note says a cohost jolt target already exists. That matches what I found: (2) uses cohost's existing jolt target (`jolt -Scp src -m cohost.run`, bb boot:jolt) unchanged, through a small driver of mine that only adds timing.
+
+BUILT / INSTALLED (ran it)
+- jolt v0.8.25 (the newest release; tags read with `git ls-remote --tags`, the newest is v0.8.25 apart from vnightly) and v0.8.23 (cohost's pin). Both came from the release archives jolt-<ver>-x86_64-linux.tar.gz.
+  - Checked against their .sha256 sidecars: 07d5d890...3dfc71 (0.8.25), 90031be4...6071f2 (0.8.23).
+  - Extracted to /home/user/w/jolt-native/jolt-v0.8.2{5,3}/, linked as bin/jolt (0.8.25) and bin/jolt-0.8.23.
+  - The binary is 34 MB; the extracted 0.8.25 directory is 33 MB.
+- src/bench.clj is a byte-identical copy of the benchmark (`cmp` OK). No adaptation was needed on native jolt or on cohost: System/nanoTime, (.println System/out ..) and format all work as written.
+- Native binary: `cd /home/user/w/jolt-native && echo '{:paths ["src"]}' > deps.edn && bin/jolt build -m bench -o bench-native`.
+  - Build took 17.5 s and produced an 11.4 MB self-contained binary.
+  - Without deps.edn the build fails verbatim: "Unhandled exception (FileNotFoundException): Could not locate bench.jolt (or .clj/.cljc) on the source roots". jolt build resolves its source roots from deps.edn, not from the current directory.
+- cohost: /home/user/cohost.cljc at 6d88ba23 (git status was clean before and after; nothing was modified).
+  - Driver: /home/user/w/jolt-native/cohost-driver/cohost_bench_driver.clj. It calls boot/boot! with the same root as cohost.run, then make-user-ns!, then eval-str of bench.clj's text, then eval-str "(bench/-main)". Boot time is printed separately.
+  - Command: `cd /home/user/cohost.cljc && jolt -Scp src:/home/user/w/jolt-native/cohost-driver -m cohost-bench-driver /home/user/w/jolt-native/src/bench.clj`
+  - I first checked with cohost.run --eval that System/nanoTime, format, .println System/out and (ns bench (:gen-class)) all evaluate through stock core.
+- champaca: cloned at 1a46dc74e2ff1631f49172173cffeb0c2343d335.
+  - Its deps.edn pins jolt commit c6a45783, which it describes as the v0.8.25 tag. I planned to use the v0.8.25 release binary instead of `bb jolt` (unverified that the two are equivalent). bb is not installed.
+  - JVM AOT ran: `java -Dclojure.compiler.direct-linking=true -cp src:classes:clojure-1.12.0.jar:spec.alpha-0.5.238.jar:core.specs.alpha-0.4.74.jar clojure.main -e "(binding [*compile-path* \"classes\"] (compile (quote bench)))"` with OpenJDK 21. It produced 23 classes in /home/user/w/jolt-native/classes (classpath saved in jvm-cp.txt).
+  - From its docs (read in docs/guide/running-java-programs.md): champaca.main takes `-cp a:b.jar Main` like java.
+  - Not run: `cd champaca && JAVA_HOME=/home/user/w/r2/jdk25/jdk-25.0.5+8 jolt -M -m champaca.main -cp "<classes>:<3 clojure jars>" bench`. So it is unverified whether Clojure's runtime boots under champaca, and I wrote no pure-Java fallback.
+
+BENCH LINES (ran it; best of 3 in ms; PROVISIONAL because another agent shares the box. Load averages are 1-minute figures.)
+
+(1a) native `jolt -Scp . -M -m bench`, v0.8.25
+| | reduce | vector-conj | hash-map | fib-25 | str-join | sort | lazy-filter | atom |
+|---|---|---|---|---|---|---|---|---|
+| run A (load 0.46) | 29.3 | 110.0 | 151.1 | 1.0 | 46.9 | 28.3 | 23.5 | 3.8 |
+| run B, rerun.sh (load 1.69) | 40.4 | 103.0 | 148.1 | 1.2 | 52.9 | 31.8 | 30.8 | 4.3 |
+| v0.8.23 (load 1.23) | 34.5 | 122.4 | 161.9 | 1.1 | 45.6 | 47.4 | 38.6 | 3.5 |
+
+(1b) the `jolt build` binary ./bench-native, v0.8.25
+| | reduce | vector-conj | hash-map | fib-25 | str-join | sort | lazy-filter | atom |
+|---|---|---|---|---|---|---|---|---|
+| run A (load 0.78) | 35.7 | 99.2 | 141.1 | 1.3 | 73.4 | 32.7 | 29.3 | 3.0 |
+| run B, rerun.sh (load 1.71) | 26.8 | 111.3 | 151.4 | 0.9 | 57.4 | 36.7 | 26.2 | 3.0 |
+
+(2) cohost on jolt
+| | boot | load bench.clj | reduce | vector-conj | hash-map | fib-25 | str-join | sort | lazy-filter | atom | wall |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| v0.8.25 run A (load 0.95) | 3168.6 | 83.2 | 23.1 | 357.8 | 319.6 | 7.0 | 63.0 | 75.1 | 177.8 | 5.2 | 7.3 s |
+| v0.8.25 run B, rerun.sh (load 1.71) | 3045.7 | 64.5 | 20.3 | 304.7 | 303.7 | 6.1 | 56.8 | 82.0 | 186.6 | 5.2 | not timed |
+| v0.8.23 run 1 (load 1.23) | 3280.9 | 81.6 | 44.9 | 295.4 | 423.9 | 6.1 | 61.5 | 89.4 | 181.2 | 4.0 | 16.3 s |
+| v0.8.23 run 2 (load 1.94) | 3411.4 | 72.8 | 36.6 | 331.2 | 346.6 | 8.1 | 73.0 | 109.4 | 230.0 | 5.2 | 8.0 s |
+
+- Boot report: "791 top-level forms, booted as stock: 466, from host: 200 (199 on 0.8.23), natives: 63, skipped: 62 (63), errors: 0".
+- The first process on each jolt version paid extra wall time, presumably compiling the cohost sources (unverified): the 0.8.25 --eval probe took 12.2 s, and the first 0.8.23 run took 16.3 s against 8.0 s for the second. The boot figure printed inside the process stayed about 3.0–3.4 s either way.
+
+(3) champaca: no numbers (blocked, see top).
+
+VALUE CHECKS (ran it): every run printed 500000500000 / 1000000 / 100000 / 75025 / 588889 / 0 / 500000 / 100000, and BENCH DONE. All match the reference.
+
+STARTUP (ran it): `jolt hello.clj` takes 0.23 s wall, and so does `jolt -e '(+ 1 2)'`. ./bench-native runs its whole benchmark in 1.64 s wall. Cohost boot is about 3.0–3.4 s in-process.
+
+OBSERVATIONS (from the numbers above, provisional)
+- Native jolt beats TeaVM on every workload. Against the stock JVM it is faster on fib-25 (about 1 ms vs 7.6) and roughly level on reduce, but 2–5x slower on vector-conj, hash-map, str-join and atom.
+- Through cohost, the boot costs about 3 s. The workloads are about 2–7x slower than native jolt, except reduce (about the same) and fib (about 6 ms).
+
+RERUN: /home/user/w/jolt-native/rerun.sh [native] [native-bin] [cohost] [champaca]
+- The default runs all four; JOLT=<path> switches the jolt version.
+- It runs only the timed programs (no builds) and labels each BENCH line.
+- I ran it for native, native-bin and cohost, which gave the "run B" rows above. Its champaca leg has never been run.
+- Logs: logs-native-run.txt and logs-cohost-probe.txt in /home/user/w/jolt-native/.
+
+== next report ==
+
+## Summary
+
+The benchmark now runs as jolt Clojure compiled to WebAssembly under Node, on EXP-014's `jolt-node` path. All 8 values match the reference. To get there I had to fix one Jolt bug: `format` crashed on any number in a directive (`%.1f`) because Chez's 32-bit portable-bytecode target has smaller integers than Jolt assumed.
+
+**Execution model:** this is not compiled machine code. jolt compiles the program to Chez *portable bytecode* (`tpb32l`), and Chez's bytecode **interpreter**, compiled to wasm32 with Emscripten pthreads, runs it. The bytecode is interpreted inside the wasm. TeaVM, by contrast, compiles to Wasm GC.
+
+**Champaca** stopped partway. Run-time compile works in this wasm build, and the JDK's `lib/modules` can be made readable. But libc FFI is missing, and when I tried to build champaca for the wasm target, the permission classifier refused the command.
+
+## BENCH lines (ran it; Node 24.19.0; best of 3 inside the program; timings provisional because another agent shares the box)
+
+Run 2 is the cleanest one: load average 1.02 before and 1.09 after, nothing else of mine running. Run 1 overlapped my own native run, and in run 3 the load rose to 1.79.
+
+```
+BENCH reduce-map-range-1e6 963.3 ms  value 500000500000
+BENCH vector-conj-1e6 1664.9 ms  value 1000000
+BENCH hash-map-assoc-1e5 1605.3 ms  value 100000
+BENCH fib-25 16.6 ms  value 75025
+BENCH str-join-1e5 544.5 ms  value 588889
+BENCH sort-1e5 771.4 ms  value 0
+BENCH lazy-filter-1e6 616.6 ms  value 500000
+BENCH atom-swap-1e5 55.2 ms  value 100000
+BENCH DONE
+```
+
+| Workload | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| reduce | 1190.8 | 963.3 | 1173.2 |
+| vector-conj | 1588.3 | 1664.9 | 1871.8 |
+| hash-map | 1523.5 | 1605.3 | 1687.1 |
+| fib | 16.5 | 16.6 | 25.7 |
+| str-join | 558.6 | 544.5 | 679.8 |
+| sort | 762.8 | 771.4 | 628.4 |
+| filter | 670.2 | 616.6 | 693.6 |
+| atom | 55.7 | 55.2 | 56.9 |
+
+Whole process: about 26–31 s per run.
+
+- **Value checks:** all 8 match the reference values (500000500000, 1000000, 100000, 75025, 588889, 0, 500000, 100000).
+- **Rough comparison with run 2:**
+  - Against TeaVM Wasm GC: about 5–13x slower on the collection workloads, and about the same on fib (16.6 vs 16.4 ms).
+  - Against JavaBox: 3–6x faster on reduce/vector/hash/sort, about 2x faster on str-join, about 2.3x faster on filter, about 85x faster on fib.
+- **Native reference (same patched jolt, native x86-64 Chez, run while run 1 was going):** 43.4 / 81.2 / 112.4 / 1.0 / 55.5 / 54.5 / 45.7 / 4.1 ms.
+- **Startup (ran it, `rerun-startup.sh` with the tiny EXP-014 app, same runtime):** first output after 0.71 / 0.60 / 0.60 s; exit after 0.90 / 0.78 / 0.74 s; load about 0.66.
+  - In the bench itself the first output comes at 3.8–5.2 s, but that already includes the first workload's 3 runs.
+
+## Sizes (ran it)
+
+| File | Bytes | gzip -9 |
+|---|---|---|
+| `scheme.wasm` | 891,643 | 252,761 |
+| `scheme.data` (bundles `jolt.boot`, 11,991,144 B) | 15,144,733 | 8,328,534 |
+| `scheme.js` | 125,169 | — |
+
+- The wasm byte size equals EXP-014's recorded 891,643.
+- The release build dropped the compiler from the boot because the bench never calls `eval`. With `eval` kept (the eval probe), `scheme.data` is 23,499,326 B.
+
+## What I built (ran it, all under `/home/user/w/jolt-wasm/`)
+
+Driver is `build.sh` with stages `chez | libffi | jolt | native <ns> | mint <ns> | em <ns> | em-nodefs <ns>`. Logs are in `logs/`.
+
+- **Pins:**
+  - Chez 7fadeee4, plus EXP-014's `chez-emscripten-libffi.patch`.
+  - Jolt 5b46858a (0.8.21, the current flake pin).
+  - libffi 3.5.2 (sha256 checked).
+  - Emscripten 6.0.8-git, Node 24.19.0, from `nix develop` in my copy `repo/`.
+- **Procedure:** I followed the current EXP-017/018 lineage rather than EXP-014's original commands (read in `experiments/EXP-018-jolt-size/README.md` and `EXP-017-jolt-flappy/commands.sh`). That lineage uses:
+  - unpatched Jolt with `JOLT_NARROW_HASH=1`;
+  - a native ta6le build machine at the same Chez pin, with its own `tpb32l` cross-compile patch file;
+  - `make bootquick XM=tpb32l`;
+  - a 32-bit (i686) cross-built Chez runtime from the flake's i686 compiler;
+  - `make-pack.sh`, then `jolt build --target tpb32l`, then Emscripten `configure --threads --pbarch --enable-libffi --emboot=jolt.boot` with `PTHREAD_POOL_SIZE=1`.
+- **Why not EXP-014's own Jolt patch:** `jolt-tpb32l-word-size.patch` no longer applies at 5b46858a (dry-run: all hunks fail). Upstream now handles that case through `JOLT_NARROW_HASH`.
+- **Build times:**
+  - Chez build machine + boot files: about 3m48s; cross-built runtime and target pack: about 1 min; 4m43s total.
+  - libffi: 1m35s.
+  - Each Jolt compile to `tpb32l`: 22–24 s.
+  - Emscripten link: 5–15 s.
+  - Load during builds was 1–5.
+- **EXP-014 reproduced first (ran it):** `app.exp014` under Node printed the 4 canonical lines and exited 0. Diff against the native expected output: identical (`PARITY-OK`).
+- **Benchmark source:** `bench.clj` is byte-identical to the reference (sha256 e9ae6f68…). jolt supports `System/nanoTime` and `(.println System/out …)`, so I changed nothing in it, workloads or timing code.
+
+## Failures, verbatim, with causes
+
+1. `nix develop`: `unable to download 'https://github.com/raysan5/raylib/archive/9f3cadf….tar.gz': HTTP error 403`. GitHub archive URLs are blocked by the proxy. Workaround: the `nixdev` wrapper overrides the raylib and raylib-jlt inputs with an empty placeholder. EXP-014 doesn't use them.
+2. First compile: `sh: 1: xxd: not found … command failed (127): xxd -i …jolt.boot.vfasl`. Cause: I ran `nix shell i686-cc` outside the dev shell. The fix is to run it inside `nix develop`, as the EXP scripts do.
+3. Emscripten link: `emcc: error: failed to download port "zlib" from https://github.com/madler/zlib/archive/refs/tags/v1.3.2.tar.gz: HTTP Error 403: Forbidden`.
+   - `EMCC_LOCAL_PORTS` then failed with `port zlib lacks .SUBDIR attribute`.
+   - Fix: a private Emscripten cache at `build/em-cache`, seeded with zlib 1.3.2 from the GitHub release download, plus a `.emscripten_url` marker so Emscripten doesn't try to fetch it.
+4. **Bench under wasm:** `Unhandled exception (ClassCastException): fx+: 2147483647 is not a fixnum … bench/-main (bench.clj:26)`.
+   - A probe app (`src/app/benchprobe.clj`) showed that every workload computes correctly and only `(format "%.1f" …)` fails.
+   - Cause (read in `host/chez/natives-format.ss:489-513,562-563,588`): the directive scanner uses fixed-size integer ops (`fx+`, `fx*`, `fx>?`) against `fmt-int-max = 2147483647`. On `tpb32l` the largest such integer is 536870911.
+   - Fix: `patches/jolt-format-narrow-fixnum.patch` (sha256 405c5b8c…) switches those spots to generic arithmetic. The values are capped, so behavior is unchanged.
+   - Checks: the native EXP-014 output is still identical after the patch. The same defect is still present at jolt 0.8.25 (c6a45783), where the patch applies with offsets. This is an upstream Jolt defect.
+5. A `NODERAWFS=1` link failed: `emcc: error: --preload-file and --embed-file cannot be used with NODERAWFS`. Chez preloads its boot files, so that mode can't be used. I used a NODEFS mount instead (item 2 under Champaca).
+
+## Champaca in wasm
+
+What ran:
+
+1. **Run-time compile works (ran it, `src/app/evalprobe.clj` in wasm).**
+   - `machine-type tpb32l`, threaded.
+   - `jolt.scheme/eval-string` compiled a generated lambda in 2.5–3.4 ms (native: 0.4 ms) and it ran correctly.
+   - Clojure `eval` works.
+   - The release build keeps the compiler whenever the app uses `eval`.
+2. **The JDK image is readable (ran it).** I linked with `-lnodefs.js --pre-js em-extra/mount-host.js` (stage `em-nodefs`), which mounts the host's `/` at `/host`. Then `FileInputStream` on `/host/home/user/w/r2/jdk25/jdk-25.0.5+8/lib/modules` (146 MB) read the jimage magic bytes. This works in Node only.
+3. **libc FFI is missing (ran it).** In the wasm Chez:
+   - `load-shared-object "libc.so.6"` says `not supported`.
+   - `foreign-entry?` for write, open, stat, fmod and malloc returns `(#f #f #f #f #f)`.
+4. **How champaca uses libc (read in `champaca/resources/champaca/files.ss:95-112`, `natives.ss:1399`).**
+   - It reaches libc through `deflibc`. That degrades lazily: a missing function throws `UnsupportedOperationException` only when called.
+   - Console output goes through Chez ports, so it doesn't need libc.
+   - File I/O does need libc: open, read, write, stat, and about 120 `deflibc` functions in total.
+   - Running real programs would mean registering those libc functions in the Emscripten Chez's static foreign-symbol table.
+5. **Version gap (ran it).** Champaca needs jolt ≥ 0.8.24. The experiment's jolt 0.8.21 has no `java.io.RandomAccessFile` constructor (`No matching ctor found`), and champaca's jimage reader uses it.
+6. **Native control passed (ran it).** jolt 0.8.25 (c6a45783, fetched via Nix, with the format patch) on my ta6le Chez, with `JAVA_HOME` set to JDK 25:
+   - `jolt -M -m champaca.main target/classes Hello` printed `Hello from champaca 499500`.
+   - 35.9 s cold, exit 0.
+7. **Blocked.** The next step was compiling `champaca.main` for `tpb32l` with jolt 0.8.25. The permission classifier denied that command ("[Code from External]"), so I did not attempt it.
+   - Whether champaca's JDK startup gets past its file and stat natives on wasm is **unverified**.
+   - Expected blockers, from reading the code: the libc functions above, and the interpreter's speed when compiling every translated JDK method. The native cold start was already 36 s.
+
+## Rerun scripts (no builds; they run only the timed program)
+
+- `/home/user/w/jolt-wasm/rerun.sh [runs]`
+  - Uses Nix's Node 24.19.0 at `/nix/store/k3nz3s314bipvqbcbw3faq823hxpwbn1-nodejs-slim-24.19.0/bin/node`, or `$NODE`.
+  - Runs from `dist/bench/`.
+  - Prints the load average, the BENCH lines, time to first output and total time.
+- `/home/user/w/jolt-wasm/rerun-startup.sh [runs]`: startup only.
+
+## Other files (all under `/home/user/w/jolt-wasm/`)
+
+- `build.sh`, `nixdev`
+- `patches/jolt-format-narrow-fixnum.patch`
+- `dist/bench/`, `dist/app.exp014/`, `dist/app.evalprobe-nodefs/`
+- `logs/` (`bench-node-run1.log`, `bench-node-run2.log`, `bench-node-run3.log`, `startup.log`, `exp014-node.log`, `evalprobe-nodefs-node.log`, `champaca-native.log`, `bench-hashes.txt`)
+- `repo/src/bench.clj`, `repo/src/app/benchprobe.clj`, `repo/src/app/evalprobe.clj`
+
+The Chez build tree's last link was the eval-probe NODEFS variant. Rebuilding the bench is `./build.sh em bench`.
+
+
+== next report ==
+
+== champaca on native jolt 0.8.25 (lead, /home/user/w/jolt-native/rerun.sh champaca) ==
+== champaca  jolt v0.8.25  load: 2.52 1.97 0.88
+[champaca (JVM AOT bench in jolt)] BENCH reduce-map-range-1e6 1160.0 ms  value 500000500000
+[champaca (JVM AOT bench in jolt)] BENCH vector-conj-1e6 320.1 ms  value 1000000
+[champaca (JVM AOT bench in jolt)] BENCH hash-map-assoc-1e5 861.9 ms  value 100000
+[champaca (JVM AOT bench in jolt)] BENCH fib-25 236.1 ms  value 75025
+[champaca (JVM AOT bench in jolt)] BENCH str-join-1e5 1611.1 ms  value 588889
+[champaca (JVM AOT bench in jolt)] BENCH sort-1e5 678.5 ms  value 0
+[champaca (JVM AOT bench in jolt)] BENCH lazy-filter-1e6 227.2 ms  value 500000
+[champaca (JVM AOT bench in jolt)] BENCH atom-swap-1e5 24.9 ms  value 100000
+[champaca (JVM AOT bench in jolt)] BENCH DONE
+
+real	2m17.762s
+user	2m6.612s
+sys	0m4.557s

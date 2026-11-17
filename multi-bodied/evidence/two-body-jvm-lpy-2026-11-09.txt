@@ -1,0 +1,29 @@
+CALL_EXIT=0 LPY_EXIT=0 READ_EXIT=0 LPYREAD_EXIT=0
+--- lpy.out ---
+LPY READY
+LPY SERVED= 2
+LPY VALUE= {:trail [:peer :jvm], :step 2, :by {:peer 7, :jvm 42}}
+LPY DIGESTS= {:sha256 [-747481696 906423108 -1218778365 1332424588 -31752876 -842438964 -529237753 202129355], :seal {:blocks 8, :ptr 15, :digest -1936556600, :name-hash -923584863}}
+LPY STATE= {:dir "/home/user/w/two/domain", :shards [{:path "/home/user/w/two/domain/prog-0001", :index 1, :atoms 1}], :registry? false}
+LPY DONE
+--- call.out ---
+JVM VALUE-BEFORE= {:step 1, :trail [:peer], :by {:peer 7}}
+JVM DIGESTS-BEFORE= {:seal {:ptr 9, :name-hash -923584863, :blocks 7, :digest 1897163948}, :sha256 [-2029080424 -933032382 -66943430 -2068434960 -189896972 1615477180 1819689685 222592504]}
+JVM CALL1= 42
+JVM CALL2= {:doubled 42, :from-peer 6}
+JVM VALUE-FINAL= {:step 2, :trail [:peer :jvm], :by {:jvm 42, :peer 7}}
+JVM DIGESTS-FINAL= {:seal {:ptr 15, :name-hash -923584863, :blocks 8, :digest -1936556600}, :sha256 [-747481696 906423108 -1218778365 1332424588 -31752876 -842438964 -529237753 202129355]}
+JVM STATE= {:dir "/home/user/w/two/domain", :registry? false, :shards [{:index 1, :path "/home/user/w/two/domain/prog-0001", :atoms 1}]}
+JVM DONE
+--- read.out ---
+READER VALUE= {:step 2, :trail [:peer :jvm], :by {:jvm 42, :peer 7}}
+READER DIGESTS= {:seal {:ptr 15, :name-hash -923584863, :blocks 8, :digest -1936556600}, :sha256 [-747481696 906423108 -1218778365 1332424588 -31752876 -842438964 -529237753 202129355]}
+READER DONE
+--- lpyread.out ---
+LPY-READER VALUE= {:by {:jvm 42, :peer 7}, :trail [:peer :jvm], :step 2}
+LPY-READER DIGESTS= {:seal {:digest -1936556600, :name-hash -923584863, :ptr 15, :blocks 8}, :sha256 [-747481696 906423108 -1218778365 1332424588 -31752876 -842438964 -529237753 202129355]}
+LPY-READER DONE
+--- lpy.err (tail) ---
+--- call.err (tail) ---
+--- read.err (tail) ---
+--- lpyread.err (tail) ---

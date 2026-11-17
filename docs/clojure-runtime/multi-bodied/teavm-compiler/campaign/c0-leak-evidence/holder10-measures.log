@@ -1,0 +1,55 @@
+START 2026-11-10 23:21 ET node24=v24.22.1 node22=v22.21.0 load=2.38 3.48 3.37 2/478 22068
+bench4 module: 687172e479dc7368b993e3b83b83d8e4  out-b4/classes.wasm
+value gate-row exit=0 ROW gate-row 438.1 value 500000500000
+value call-coll-reduce exit=0 ROW call-coll-reduce 469.0 value 500000500000
+value call-internal-reduce exit=0 ROW call-internal-reduce 430.2 value 500000500000
+value loop-chunk exit=0 ROW loop-chunk 167.3 value 500000500000
+value manual-walk exit=0 ROW manual-walk 193.9 value 500000500000
+run-h10-step0.sh: line 20: 22161 Aborted                 timeout 600 $N24 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-24-$i.log 2> logs/h10-$r-64-24-$i.err
+gate-row 64MB node24 rep1 exit=134 
+run-h10-step0.sh: line 20: 22182 Aborted                 timeout 600 $N24 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-24-$i.log 2> logs/h10-$r-64-24-$i.err
+gate-row 64MB node24 rep2 exit=134 
+run-h10-step0.sh: line 20: 22198 Aborted                 timeout 600 $N24 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-24-$i.log 2> logs/h10-$r-64-24-$i.err
+gate-row 64MB node24 rep3 exit=134 
+run-h10-step0.sh: line 26: 22214 Aborted                 timeout 600 $N22 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-22-$i.log 2> logs/h10-$r-64-22-$i.err
+gate-row 64MB node22 rep1 exit=134 
+run-h10-step0.sh: line 26: 22234 Aborted                 timeout 600 $N22 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-22-$i.log 2> logs/h10-$r-64-22-$i.err
+gate-row 64MB node22 rep2 exit=134 
+run-h10-step0.sh: line 26: 22255 Aborted                 timeout 600 $N22 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-22-$i.log 2> logs/h10-$r-64-22-$i.err
+gate-row 64MB node22 rep3 exit=134 
+run-h10-step0.sh: line 20: 22272 Aborted                 timeout 600 $N24 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-24-$i.log 2> logs/h10-$r-64-24-$i.err
+call-coll-reduce 64MB node24 rep1 exit=134 
+run-h10-step0.sh: line 20: 22288 Aborted                 timeout 600 $N24 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-24-$i.log 2> logs/h10-$r-64-24-$i.err
+call-coll-reduce 64MB node24 rep2 exit=134 
+run-h10-step0.sh: line 20: 22309 Aborted                 timeout 600 $N24 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-24-$i.log 2> logs/h10-$r-64-24-$i.err
+call-coll-reduce 64MB node24 rep3 exit=134 
+run-h10-step0.sh: line 20: 22325 Aborted                 timeout 600 $N24 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-24-$i.log 2> logs/h10-$r-64-24-$i.err
+call-internal-reduce 64MB node24 rep1 exit=134 
+run-h10-step0.sh: line 20: 22341 Aborted                 timeout 600 $N24 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-24-$i.log 2> logs/h10-$r-64-24-$i.err
+call-internal-reduce 64MB node24 rep2 exit=134 
+run-h10-step0.sh: line 20: 22367 Aborted                 timeout 600 $N24 --max-old-space-size=64 out-b4/run-gc.js out-b4/classes.wasm $r 1 > logs/h10-$r-64-24-$i.log 2> logs/h10-$r-64-24-$i.err
+call-internal-reduce 64MB node24 rep3 exit=134 
+loop-chunk 64MB node24 rep1 exit=0 ROW loop-chunk 178.5 value 500000500000
+loop-chunk 64MB node24 rep2 exit=0 ROW loop-chunk 295.9 value 500000500000
+loop-chunk 64MB node24 rep3 exit=0 ROW loop-chunk 214.7 value 500000500000
+loop-chunk 64MB node22 rep1 exit=0 ROW loop-chunk 204.8 value 500000500000
+loop-chunk 64MB node22 rep2 exit=0 ROW loop-chunk 184.8 value 500000500000
+loop-chunk 64MB node22 rep3 exit=0 ROW loop-chunk 171.6 value 500000500000
+manual-walk 64MB node24 rep1 exit=0 ROW manual-walk 206.3 value 500000500000
+manual-walk 64MB node24 rep2 exit=0 ROW manual-walk 218.4 value 500000500000
+manual-walk 64MB node24 rep3 exit=0 ROW manual-walk 216.4 value 500000500000
+manual-walk 64MB node22 rep1 exit=0 ROW manual-walk 227.1 value 500000500000
+manual-walk 64MB node22 rep2 exit=0 ROW manual-walk 253.6 value 500000500000
+manual-walk 64MB node22 rep3 exit=0 ROW manual-walk 225.6 value 500000500000
+gate-row census run exit=0 ROW gate-row 5366.4 value 500000500000
+gate-row census: nodes=2580091 total_self=84398652 bytes (80.5 MB)
+object,"$java.lang.Long (wasm)",902661,36106440
+call-coll-reduce census run exit=0 ROW call-coll-reduce 5793.1 value 500000500000
+call-coll-reduce census: nodes=2532431 total_self=83234396 bytes (79.4 MB)
+object,"$java.lang.Long (wasm)",881770,35270800
+call-internal-reduce census run exit=0 ROW call-internal-reduce 5229.6 value 500000500000
+call-internal-reduce census: nodes=2534578 total_self=83285196 bytes (79.4 MB)
+object,"$java.lang.Long (wasm)",882723,35308920
+loop-chunk census run exit=0 ROW loop-chunk 422.3 value 500000500000
+loop-chunk census: NO SNAPSHOT (run completed under the limit?)
+STEP0 MEASURES DONE 2026-11-10 23:22 ET load=4.31 3.83 3.50 2/473 22805

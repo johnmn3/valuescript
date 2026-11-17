@@ -1,0 +1,178 @@
+(func $clojure.core$reduce::invokeStatic (param $f (ref null $java.lang.Object)) (param $coll (ref null $java.lang.Object)) (result (ref null $java.lang.Object))
+  (local $coll_2 (ref null $java.lang.Object))
+  (local $3 (ref null $java.lang.Object))
+  (local $f_3 (ref null $java.lang.Object))
+  (local $5 (ref null $java.lang.Object))
+  (local $coll_4 (ref null $java.lang.Object))
+  (local $7 (ref null $java.lang.Object))
+  (local $8 (ref null $java.lang.Object))
+  (local $f_5 (ref null $java.lang.Object))
+  (local $coll_6 (ref null $java.lang.Object))
+  (local $f_7 (ref null $java.lang.Object))
+  (local $12 (ref null $org.teavm.runtime.reflect.ClassInfo))
+  (call_ref $0
+   (global.get $clojure.core$reduce@initializer)
+  )
+  (block $block2
+   (if
+    (block $block (result i32)
+     (drop
+      (br_if $block
+       (i32.const 0)
+       (ref.is_null
+        (local.get $coll)
+       )
+      )
+     )
+     (local.set $12
+      (struct.get $VT<java.lang.Object> $class
+       (struct.get $java.lang.Object $vt
+        (local.get $coll)
+       )
+      )
+     )
+     (call $clojure.lang.IReduce@isSupertypes
+      (local.get $12)
+      (local.get $12)
+     )
+    )
+    (then
+     (local.set $coll_2
+      (local.get $coll)
+     )
+     (local.set $coll
+      (ref.null none)
+     )
+     (local.set $3
+      (local.get $coll_2)
+     )
+     (local.set $coll_2
+      (ref.null none)
+     )
+     (local.set $f_3
+      (local.get $f)
+     )
+     (local.set $f
+      (ref.null none)
+     )
+     (local.set $5
+      (local.get $f_3)
+     )
+     (local.set $f_3
+      (ref.null none)
+     )
+     (local.set $f
+      (call_ref $44
+       (local.get $3)
+       (local.get $5)
+       (struct.get $VT<java.util.ListIterator> $reduce_0
+        (ref.cast (ref $VT<java.util.ListIterator>)
+         (struct.get $java.lang.Object $vt
+          (local.get $3)
+         )
+        )
+       )
+      )
+     )
+    )
+    (else
+     (local.set $coll_4
+      (local.get $coll)
+     )
+     (local.set $7
+      (local.get $coll_4)
+     )
+     (local.set $coll
+      (ref.null none)
+     )
+     (if
+      (i32.eqz
+       (ref.eq
+        (call $clojure.lang.Util::classOf
+         (local.get $7)
+        )
+        (global.get $clojure.core$reduce#__cached_class__0)
+       )
+      )
+      (then
+       (if
+        (block $block1 (result i32)
+         (drop
+          (br_if $block1
+           (i32.const 0)
+           (ref.is_null
+            (local.get $coll_4)
+           )
+          )
+         )
+         (local.set $12
+          (struct.get $VT<java.lang.Object> $class
+           (struct.get $java.lang.Object $vt
+            (local.get $coll_4)
+           )
+          )
+         )
+         (call $clojure.core.protocols.CollReduce@isSupertypes
+          (local.get $12)
+          (local.get $12)
+         )
+        )
+        (then
+         (local.set $8
+          (local.get $coll_4)
+         )
+         (local.set $f_5
+          (local.get $f)
+         )
+         (local.set $f
+          (ref.null none)
+         )
+         (local.set $f
+          (unreachable)
+         )
+         (br $block2)
+        )
+       )
+       (global.set $clojure.core$reduce#__cached_class__0
+        (call $clojure.lang.Util::classOf
+         (local.get $coll_4)
+        )
+       )
+      )
+     )
+     (local.set $7
+      (struct.get $clojure.lang.Var $root
+       (global.get $clojure.core$reduce#const__2)
+      )
+     )
+     (local.set $coll_6
+      (local.get $coll_4)
+     )
+     (local.set $coll
+      (ref.null none)
+     )
+     (local.set $f_7
+      (local.get $f)
+     )
+     (local.set $f
+      (ref.null none)
+     )
+     (local.set $f
+      (call_ref $45
+       (local.get $7)
+       (local.get $coll_6)
+       (local.get $f_7)
+       (struct.get $VT<java.util.ListIterator> $invoke_7
+        (ref.cast (ref $VT<java.util.ListIterator>)
+         (struct.get $java.lang.Object $vt
+          (local.get $7)
+         )
+        )
+       )
+      )
+     )
+    )
+   )
+  )
+  (local.get $f)
+ )

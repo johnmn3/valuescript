@@ -1,0 +1,191 @@
+ (func $clojure.core$reduce::invokeStatic (param $f (ref null $java.lang.Object)) (param $coll (ref null $java.lang.Object)) (result (ref null $java.lang.Object))
+  (local $coll_2 (ref null $java.lang.Object))
+  (local $3 (ref null $java.lang.Object))
+  (local $f_3 (ref null $java.lang.Object))
+  (local $coll_4 (ref null $java.lang.Object))
+  (local $6 (ref null $java.lang.Object))
+  (local $7 (ref null $java.lang.Object))
+  (local $f_5 (ref null $java.lang.Object))
+  (local $f_6 (ref null $java.lang.Object))
+  (local $10 (ref null $org.teavm.runtime.reflect.ClassInfo))
+  (call_ref $0
+   (global.get $clojure.core$reduce@initializer)
+  )
+  (block $block2
+   (if
+    (block $block (result i32)
+     (drop
+      (br_if $block
+       (i32.const 0)
+       (ref.is_null
+        (local.get $coll)
+       )
+      )
+     )
+     (local.set $10
+      (struct.get $VT<java.lang.Object> $class
+       (struct.get $java.lang.Object $vt
+        (local.get $coll)
+       )
+      )
+     )
+     (call $clojure.lang.IReduce@isSupertypes
+      (local.get $10)
+      (local.get $10)
+     )
+    )
+    (then
+     (local.set $coll_2
+      (local.get $coll)
+     )
+     (local.set $coll
+      (ref.null none)
+     )
+     (local.set $3
+      (local.get $coll_2)
+     )
+     (local.set $f_3
+      (local.get $f)
+     )
+     (local.set $f
+      (ref.null none)
+     )
+     (local.set $f
+      (call_ref $44
+       (local.get $3)
+       (local.get $f_3)
+       (struct.get $VT<java.util.ListIterator> $reduce_0
+        (ref.cast (ref $VT<java.util.ListIterator>)
+         (struct.get $java.lang.Object $vt
+          (local.get $3)
+         )
+        )
+       )
+      )
+     )
+    )
+    (else
+     (local.set $coll_4
+      (local.get $coll)
+     )
+     (local.set $6
+      (local.get $coll_4)
+     )
+     (local.set $coll
+      (ref.null none)
+     )
+     (if
+      (i32.eqz
+       (ref.eq
+        (call $clojure.lang.Util::classOf
+         (local.get $6)
+        )
+        (global.get $clojure.core$reduce#__cached_class__0)
+       )
+      )
+      (then
+       (if
+        (block $block1 (result i32)
+         (drop
+          (br_if $block1
+           (i32.const 0)
+           (ref.is_null
+            (local.get $coll_4)
+           )
+          )
+         )
+         (local.set $10
+          (struct.get $VT<java.lang.Object> $class
+           (struct.get $java.lang.Object $vt
+            (local.get $coll_4)
+           )
+          )
+         )
+         (call $clojure.core.protocols.CollReduce@isSupertypes
+          (local.get $10)
+          (local.get $10)
+         )
+        )
+        (then
+         (local.set $7
+          (local.get $coll_4)
+         )
+         (local.set $f_5
+          (local.get $f)
+         )
+         (local.set $f
+          (ref.null none)
+         )
+         (local.set $f
+          (unreachable)
+         )
+         (br $block2)
+        )
+       )
+       (global.set $clojure.core$reduce#__cached_class__0
+        (call $clojure.lang.Util::classOf
+         (local.get $coll_4)
+        )
+       )
+      )
+     )
+     (local.set $6
+      (struct.get $clojure.lang.Var $root
+       (global.get $clojure.core$reduce#const__2)
+      )
+     )
+     (local.set $coll
+      (local.get $coll_4)
+     )
+     (local.set $f_6
+      (local.get $f)
+     )
+     (local.set $f
+      (ref.null none)
+     )
+     (local.set $f
+      (call_ref $45
+       (local.get $6)
+       (local.get $coll)
+       (local.get $f_6)
+       (struct.get $VT<java.util.ListIterator> $invoke_7
+        (ref.cast (ref $VT<java.util.ListIterator>)
+         (struct.get $java.lang.Object $vt
+          (local.get $6)
+         )
+        )
+       )
+      )
+     )
+    )
+   )
+  )
+  (local.get $f)
+ )
+ (func $clojure.core$sort::invokeStatic (type $32) (param $coll (ref null $java.lang.Object)) (result (ref null $java.lang.Object))
+  (local $1 (ref null $java.lang.Object))
+  (local $2 (ref null $java.lang.Object))
+  (call_ref $0
+   (global.get $clojure.core$sort@initializer)
+  )
+  (local.set $1
+   (struct.get $clojure.lang.Var $root
+    (global.get $clojure.core$sort#const__1)
+   )
+  )
+  (local.set $coll
+   (local.get $coll)
+  )
+  (local.set $2
+   (ref.null none)
+  )
+  (call $clojure.core$sort::invokeStatic_0
+   (local.get $1)
+   (local.get $coll)
+  )
+ )
+ (func $clojure.core$swap_BANG_::invokeStatic (param $atom (ref null $java.lang.Object)) (param $f (ref null $java.lang.Object)) (result (ref null $java.lang.Object))
+  (local $2 (ref null $java.lang.Object))
+  (local $3 (ref null $java.lang.Object))
+  (local $4 (ref null $java.lang.Object))
+  (local $5 (ref null $java.lang.Object))

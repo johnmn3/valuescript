@@ -1,0 +1,14 @@
+patched bench3 module: 11778411 bytes md5=29c9809208512b11f69634cf4ba53352 load=1.08 1.06 1.30 1/464 28851
+range-direct exit=0 ROW range-direct 91.2 value 499999500000
+seq-range exit=0 ROW seq-range 100.5 value 499999500000
+manual-walk exit=0 ROW manual-walk 171.6 value 500000500000
+manual-rest exit=0 ROW manual-rest 203.4 value 1000000
+manual-hold-head exit=1 
+manual-hold-head-caller exit=1 
+run-iso-b3p.sh: line 5: 28972 Aborted                 timeout 300 /usr/bin/node --max-old-space-size=64 out-b3p/run-gc.js out-b3p/classes.wasm $R 1 > evidence-fix/b3p-$R.log 2> evidence-fix/b3p-$R.err
+gate-row exit=134 
+run-iso-b3p.sh: line 5: 28996 Aborted                 timeout 300 /usr/bin/node --max-old-space-size=64 out-b3p/run-gc.js out-b3p/classes.wasm $R 1 > evidence-fix/b3p-$R.log 2> evidence-fix/b3p-$R.err
+count-map exit=134 
+run-iso-b3p.sh: line 5: 29012 Aborted                 timeout 300 /usr/bin/node --max-old-space-size=64 out-b3p/run-gc.js out-b3p/classes.wasm $R 1 > evidence-fix/b3p-$R.log 2> evidence-fix/b3p-$R.err
+seq-map exit=134 
+ISO-B3P-DONE 2026-11-10 22:06 ET

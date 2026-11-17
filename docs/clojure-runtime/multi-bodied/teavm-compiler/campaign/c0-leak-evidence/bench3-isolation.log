@@ -1,0 +1,19 @@
+build done 00:00:50
+range-direct exit=0 ROW range-direct 99.3 value 499999500000
+seq-range exit=0 ROW seq-range 142.1 value 499999500000
+gate-row exit=134 
+count-map exit=134 
+seq-map exit=134 
+B3-DONE
+build done 00:09:26
+naive-direct exit=1 
+seqred-direct exit=1 
+B3-DONE
+build done 00:14:30
+naive-direct exit=1 
+seqred-direct exit=1 
+B3-DONE
+build done 00:22:07
+manual-walk exit=0 ROW manual-walk 527.6 value 500000500000
+manual-rest exit=0 ROW manual-rest 151.3 value 1000000
+B3-DONE

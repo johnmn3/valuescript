@@ -1,0 +1,73 @@
+{
+ "name": "toy-resume",
+ "target": {
+  "kind": "local-dir",
+  "root": "/home/hatch/workspace/teavm-coord/revendor/toy/target-resume",
+  "expected_tip": "8c8403f75139249c20d8ca68ec07b2a926cbe5202a273ed0697b2f9c104da9ec"
+ },
+ "eve": {
+  "source": {
+   "kind": "local-dir",
+   "root": "/home/hatch/workspace/teavm-coord/revendor/toy/eve-new",
+   "ref": "5b6dafd7b94fe32a4fe1cd2201fc840bbcc4a9eded2a87145fdebc0ee0839985",
+   "tree_root": ""
+  },
+  "baseline": {
+   "kind": "local-dir",
+   "root": "/home/hatch/workspace/teavm-coord/revendor/toy/eve-base",
+   "ref": "66d189574ed8ffc35108bc9513a63d6a89b51a4b46652d9e12c1a7f3dc4f286f",
+   "tree_root": ""
+  },
+  "dest_prefix": "eve",
+  "pin_path": "eve/EVE-PIN",
+  "working_line_files": "carry",
+  "filter_source": {
+   "kind": "local-dir",
+   "root": "/home/hatch/workspace/teavm-coord/revendor/toy/filter",
+   "path": "exclude",
+   "export": {
+    "kind": "local-dir",
+    "root": "/home/hatch/workspace/teavm-coord/revendor/toy/eve-export",
+    "ref": "ec2cec3d6c3eba43ecb029d6036044edcb0273a41f144eab253c49aebcdbeb19",
+    "tree_root": ""
+   }
+  }
+ },
+ "cohost": {
+  "source": {
+   "kind": "local-dir",
+   "root": "/home/hatch/workspace/teavm-coord/revendor/toy/cohost-new",
+   "ref": "b02cea84ccb9c82f0dad697c1a2459d598fcff2f742f630b259c2c70a3539154",
+   "tree_root": "src"
+  },
+  "recorded_source": {
+   "kind": "local-dir",
+   "root": "/home/hatch/workspace/teavm-coord/revendor/toy/cohost-pin",
+   "tree_root": "src"
+  },
+  "dest_prefix": "multi-bodied/route2-teavm/vendor/cohost",
+  "pin_path": "multi-bodied/route2-teavm/vendor/COHOST-PIN"
+ },
+ "overlay": {
+  "source": {
+   "kind": "local-dir",
+   "root": "/home/hatch/workspace/teavm-coord/revendor/toy/overlay"
+  },
+  "files": [
+   {
+    "path": "eve/adapters/crypto/teavm/src/eve/crypto.clj",
+    "sha": "51cff28e21fc6ea0fc49657beaa5f6bb111b5682"
+   },
+   {
+    "path": "eve/adapters/region/teavm/src/eve/region.clj",
+    "sha": "9e9c30c39f6aff85b1c9be3b65dce4a71650c423"
+   }
+  ],
+  "hosts_edn_patch": {
+   "path": "eve/hosts.edn",
+   "key": ":teavm",
+   "value": "[eve.adapters.crypto/teavm eve.adapters.region/teavm eve.adapters.thread/teavm]",
+   "comment": ";; Toy seat. Region windows are the imported eve.region memory."
+  }
+ }
+}

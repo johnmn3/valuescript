@@ -1,0 +1,27 @@
+Lane U driver5 (J, 2026-11-14, PID 1870409) — key lines verbatim
+================================================================
+PREFLIGHT-TREE-OK
+PREFLIGHT-TOOLS-OK
+FORKJARS-OK
+RES-COUNT=76
+INITS-U=86
+RUN1-GATE-PASS
+build2 rc=0
+IMAGE sha256=41076d38554ebc271d4aa21a479961e95bcce118c0e48092fc68f745623c39ae bytes=56719255
+exchange rc=0
+cohost rc=1
+LANE-U-DISPATCH-DONE
+
+build-body.log grep (RUN 2):
+REFLECT-CENSUS-TOTAL classes=825 methods=6572 ctors=974
+OUTLINER: candidate cohost.rewrite$checked_native_STAR_::invokeStatic nodes=52286
+OUTLINER: fn cohost.rewrite$checked_native_STAR_::invokeStatic outlined=7 failed=0 nodes=7943
+OUTLINER: outlined=9 skipped=0
+BUILD-MS 439258 classes 11245 severe 0
+
+Probe build (cause-chain body, dual-registry composition):
+RES-COUNT=76
+probe build rc=0
+BUILD-MS 560589 classes 11247 severe 0
+OUTLINER: outlined=9 skipped=0
+image 56,729,735 B

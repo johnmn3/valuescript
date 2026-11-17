@@ -1,0 +1,1 @@
+BUILDFAIL chunk-06 exit=2 (see chunk-06.build.log)

@@ -1,0 +1,8 @@
+CALL-FORM= 42
+CALL-CID= 42
+ERR-CALL-DATA= {:body-error {:error {:message "Divide by zero", :class "class java.lang.ArithmeticException"}}, :body :b}
+ERR-CALL-MSG= cohost.bodies: body :b error: Divide by zero
+TIMEOUT-CALL-DATA= {:body-timeout true, :body :b}
+TIMEOUT-CALL-MSG= cohost.bodies: timeout waiting for body :b
+TIMEOUT-CALL-SLEEPS= 5
+BODIES-API OLD DONE

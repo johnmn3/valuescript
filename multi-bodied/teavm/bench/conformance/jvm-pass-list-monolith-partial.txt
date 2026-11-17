@@ -1,0 +1,225 @@
+
+Testing clojure.test-clojure.agents
+CONFORM clojure.test-clojure.agents test=9 pass=19 fail=0 error=0
+
+Testing clojure.test-clojure.annotations
+CONFORM clojure.test-clojure.annotations test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.api
+CONFORM clojure.test-clojure.api test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.array-symbols
+CONFORM clojure.test-clojure.array-symbols test=2 pass=44 fail=0 error=0
+
+Testing clojure.test-clojure.atoms
+CONFORM clojure.test-clojure.atoms test=5 pass=23 fail=0 error=0
+
+Testing clojure.test-clojure.clearing
+CONFORM clojure.test-clojure.clearing test=3 pass=31 fail=0 error=0
+
+Testing clojure.test-clojure.clojure-set
+CONFORM clojure.test-clojure.clojure-set test=12 pass=111 fail=0 error=0
+
+Testing clojure.test-clojure.clojure-walk
+CONFORM clojure.test-clojure.clojure-walk test=8 pass=30 fail=0 error=0
+
+Testing clojure.test-clojure.clojure-xml
+CONFORM clojure.test-clojure.clojure-xml test=1 pass=1 fail=0 error=0
+
+Testing clojure.test-clojure.clojure-zip
+CONFORM clojure.test-clojure.clojure-zip test=0 pass=0 fail=0 error=0
+LOADFAIL clojure.test-clojure.compilation clojure.lang.Compiler$CompilerException "Syntax error compiling fn* at (clojure/test_clojure/compilation/examples.clj:9:1)."
+
+Testing clojure.test-clojure.compilation.examples
+CONFORM clojure.test-clojure.compilation.examples test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.compilation.line-number-examples
+CONFORM clojure.test-clojure.compilation.line-number-examples test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.control
+CONFORM clojure.test-clojure.control test=15 pass=213 fail=0 error=0
+
+Testing clojure.test-clojure.data
+CONFORM clojure.test-clojure.data test=1 pass=17 fail=0 error=0
+
+Testing clojure.test-clojure.data-structures
+CONFORM clojure.test-clojure.data-structures test=33 pass=1913 fail=0 error=0
+
+Testing clojure.test-clojure.data-structures-interop
+{:result true, :num-tests 50, :seed 1794333122377, :time-elapsed-ms 4814, :test-var "map-reverse-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 50, :seed 1794333127276, :time-elapsed-ms 1626, :test-var "map-keys-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 50, :seed 1794333128909, :time-elapsed-ms 279, :test-var "list-iterator-throws-exception-on-backward-exaustion"}
+{:result true, :num-tests 50, :seed 1794333129271, :time-elapsed-ms 628, :test-var "map-vals-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 50, :seed 1794333129998, :time-elapsed-ms 175, :test-var "map-keyset-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 50, :seed 1794333130207, :time-elapsed-ms 65, :test-var "list-iterator-throws-exception-on-forward-exaustion"}
+{:result true, :num-tests 100, :seed 1794333130275, :time-elapsed-ms 402, :test-var "array-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 50, :seed 1794333130678, :time-elapsed-ms 23, :test-var "map-values-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 100, :seed 1794333130704, :time-elapsed-ms 800, :test-var "iterator-throws-exception-on-exaustion"}
+CONFORM clojure.test-clojure.data-structures-interop test=9 pass=9 fail=0 error=0
+
+Testing clojure.test-clojure.def
+CONFORM clojure.test-clojure.def test=4 pass=11 fail=0 error=0
+
+Testing clojure.test-clojure.delays
+CONFORM clojure.test-clojure.delays test=5 pass=25 fail=0 error=0
+
+Testing clojure.test-clojure.edn
+CONFORM clojure.test-clojure.edn test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.errors
+CONFORM clojure.test-clojure.errors test=7 pass=29 fail=0 error=0
+
+Testing clojure.test-clojure.evaluation
+CONFORM clojure.test-clojure.evaluation test=7 pass=52 fail=0 error=0
+
+Testing clojure.test-clojure.fn
+CONFORM clojure.test-clojure.fn test=1 pass=8 fail=0 error=0
+
+Testing clojure.test-clojure.for
+CONFORM clojure.test-clojure.for test=17 pass=51 fail=0 error=0
+LOADFAIL clojure.test-clojure.genclass clojure.lang.Compiler$CompilerException "Syntax error macroexpanding at (clojure/test_clojure/genclass.clj:1:1)."
+
+Testing clojure.test-clojure.genclass.examples
+CONFORM clojure.test-clojure.genclass.examples test=0 pass=0 fail=0 error=0
+LOADFAIL clojure.test-clojure.generated-all-fi-adapters-in-let clojure.lang.Compiler$CompilerException "Syntax error macroexpanding at (clojure/test_clojure/generated_all_fi_adapters_in_let.clj:2:1)."
+LOADFAIL clojure.test-clojure.generated-functional-adapters-in-def clojure.lang.Compiler$CompilerException "Syntax error macroexpanding at (clojure/test_clojure/generated_functional_adapters_in_def.clj:2:1)."
+LOADFAIL clojure.test-clojure.generated-functional-adapters-in-def-requiring-reflection clojure.lang.Compiler$CompilerException "Syntax error macroexpanding at (clojure/test_clojure/generated_functional_adapters_in_def_requiring_reflection.clj:2:1)."
+
+Testing clojure.test-clojure.generators
+CONFORM clojure.test-clojure.generators test=0 pass=0 fail=0 error=0
+LOADFAIL clojure.test-clojure.java-interop clojure.lang.Compiler$CompilerException "Syntax error macroexpanding at (clojure/test_clojure/java_interop.clj:1:1)."
+
+Testing clojure.test-clojure.java.io
+CONFORM clojure.test-clojure.java.io test=15 pass=115 fail=0 error=0
+
+Testing clojure.test-clojure.java.javadoc
+CONFORM clojure.test-clojure.java.javadoc test=1 pass=4 fail=0 error=0
+
+Testing clojure.test-clojure.java.process
+CONFORM clojure.test-clojure.java.process test=2 pass=6 fail=0 error=0
+
+Testing clojure.test-clojure.java.shell
+CONFORM clojure.test-clojure.java.shell test=4 pass=13 fail=0 error=0
+
+Testing clojure.test-clojure.keywords
+CONFORM clojure.test-clojure.keywords test=2 pass=11 fail=0 error=0
+
+Testing clojure.test-clojure.logic
+CONFORM clojure.test-clojure.logic test=6 pass=124 fail=0 error=0
+
+Testing clojure.test-clojure.macros
+CONFORM clojure.test-clojure.macros test=10 pass=36 fail=0 error=0
+
+Testing clojure.test-clojure.main
+CONFORM clojure.test-clojure.main test=4 pass=13 fail=0 error=0
+
+Testing clojure.test-clojure.math
+CONFORM clojure.test-clojure.math test=41 pass=262 fail=0 error=0
+
+Testing clojure.test-clojure.metadata
+CONFORM clojure.test-clojure.metadata test=6 pass=53 fail=0 error=0
+
+Testing clojure.test-clojure.method-thunks
+CONFORM clojure.test-clojure.method-thunks test=4 pass=20 fail=0 error=0
+
+Testing clojure.test-clojure.multimethods
+CONFORM clojure.test-clojure.multimethods test=11 pass=129 fail=0 error=0
+
+Testing clojure.test-clojure.ns-libs
+CONFORM clojure.test-clojure.ns-libs test=10 pass=31 fail=0 error=0
+
+Testing clojure.test-clojure.numbers
+CONFORM clojure.test-clojure.numbers test=44 pass=2812 fail=0 error=0
+
+Testing clojure.test-clojure.other-functions
+CONFORM clojure.test-clojure.other-functions test=15 pass=258 fail=0 error=0
+
+Testing clojure.test-clojure.parallel
+CONFORM clojure.test-clojure.parallel test=2 pass=2 fail=0 error=0
+LOADFAIL clojure.test-clojure.param-tags clojure.lang.Compiler$CompilerException "Syntax error macroexpanding at (clojure/test_clojure/param_tags.clj:1:1)."
+
+Testing clojure.test-clojure.parse
+CONFORM clojure.test-clojure.parse test=6 pass=54 fail=0 error=0
+
+Testing clojure.test-clojure.pprint
+CONFORM clojure.test-clojure.pprint test=57 pass=473 fail=0 error=0
+
+Testing clojure.test-clojure.pprint.test-helper
+CONFORM clojure.test-clojure.pprint.test-helper test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.predicates
+CONFORM clojure.test-clojure.predicates test=4 pass=1085 fail=0 error=0
+
+Testing clojure.test-clojure.printer
+CONFORM clojure.test-clojure.printer test=13 pass=74 fail=0 error=0
+
+Testing clojure.test-clojure.protocols
+CONFORM clojure.test-clojure.protocols test=23 pass=196 fail=0 error=0
+
+Testing clojure.test-clojure.protocols.examples
+CONFORM clojure.test-clojure.protocols.examples test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.protocols.hash-collisions
+CONFORM clojure.test-clojure.protocols.hash-collisions test=2 pass=17 fail=0 error=0
+
+Testing clojure.test-clojure.protocols.more-examples
+CONFORM clojure.test-clojure.protocols.more-examples test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.proxy.examples
+CONFORM clojure.test-clojure.proxy.examples test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.reducers
+CONFORM clojure.test-clojure.reducers test=9 pass=19 fail=0 error=0
+LOADFAIL clojure.test-clojure.reflect clojure.lang.Compiler$CompilerException "Syntax error macroexpanding at (clojure/test_clojure/reflect.clj:1:1)."
+
+Testing clojure.test-clojure.refs
+CONFORM clojure.test-clojure.refs test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.repl
+CONFORM clojure.test-clojure.repl test=7 pass=22 fail=0 error=0
+
+Testing clojure.test-clojure.repl.deps
+CONFORM clojure.test-clojure.repl.deps test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.repl.example
+CONFORM clojure.test-clojure.repl.example test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.rt
+CONFORM clojure.test-clojure.rt test=4 pass=30 fail=0 error=0
+
+Testing clojure.test-clojure.run-single-test
+
+Testing clojure.test-clojure.test-fixtures
+
+Ran 1 tests containing 2 assertions.
+0 failures, 0 errors.
+CONFORM clojure.test-clojure.run-single-test test=3 pass=5 fail=0 error=0
+
+Testing clojure.test-clojure.sequences
+{:result true, :num-tests 1000, :seed 1794333741708, :time-elapsed-ms 207, :test-var "longrange-equals-range"}
+{:result true, :num-tests 1000, :seed 1794333742074, :time-elapsed-ms 12742, :test-var "iteration-seq-equals-reduce"}
+CONFORM clojure.test-clojure.sequences test=73 pass=1147 fail=0 error=1
+DETAIL clojure.test-clojure.sequences test-iteration error expected=(= (with-open [r (readme)] (vec (iteration (fn [_] (.readLine r))))) (with-open [r (readme)] (doall (line-seq r)))) actual=#error {\n :cause "readme.txt"\n :via\n [{:type java.nio.file.NoSuchFileException\n   :message "readme.txt"\n   :at [sun.nio.fs.UnixException translateToIOException nil -1]}]\n :trace\n [[sun.nio.fs.UnixException translateToIOException nil -1]\n  [sun.nio.fs.UnixException rethrowAsIOException nil -1]\n  [sun msg=nil
+
+Testing clojure.test-clojure.serialization
+CONFORM clojure.test-clojure.serialization test=8 pass=76 fail=0 error=0
+
+Testing clojure.test-clojure.server
+CONFORM clojure.test-clojure.server test=2 pass=13 fail=0 error=0
+
+Testing clojure.test-clojure.special
+CONFORM clojure.test-clojure.special test=14 pass=24 fail=0 error=0
+
+Testing clojure.test-clojure.streams
+CONFORM clojure.test-clojure.streams test=5 pass=30 fail=0 error=0
+
+Testing clojure.test-clojure.string
+CONFORM clojure.test-clojure.string test=23 pass=133 fail=0 error=0
+
+Testing clojure.test-clojure.test
+CONFORM clojure.test-clojure.test test=14 pass=58 fail=0 error=0
+
+Testing clojure.test-clojure.test-fixtures
+CONFORM clojure.test-clojure.test-fixtures test=6 pass=8 fail=0 error=0
+
+Testing clojure.test-clojure.transducers

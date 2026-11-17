@@ -1,0 +1,37 @@
+
+Testing clojure.test-clojure.parse
+CONFORM clojure.test-clojure.parse test=6 pass=54 fail=0 error=0
+
+Testing clojure.test-clojure.pprint
+CONFORM clojure.test-clojure.pprint test=57 pass=473 fail=0 error=0
+
+Testing clojure.test-clojure.pprint.test-helper
+CONFORM clojure.test-clojure.pprint.test-helper test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.predicates
+CONFORM clojure.test-clojure.predicates test=4 pass=1085 fail=0 error=0
+
+Testing clojure.test-clojure.printer
+CONFORM clojure.test-clojure.printer test=13 pass=74 fail=0 error=0
+
+Testing clojure.test-clojure.protocols
+CONFORM clojure.test-clojure.protocols test=23 pass=196 fail=0 error=0
+
+Testing clojure.test-clojure.protocols.examples
+CONFORM clojure.test-clojure.protocols.examples test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.protocols.hash-collisions
+CONFORM clojure.test-clojure.protocols.hash-collisions test=2 pass=17 fail=0 error=0
+
+Testing clojure.test-clojure.protocols.more-examples
+CONFORM clojure.test-clojure.protocols.more-examples test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.proxy.examples
+CONFORM clojure.test-clojure.proxy.examples test=0 pass=0 fail=0 error=0
+
+Testing clojure.test-clojure.reducers
+CONFORM clojure.test-clojure.reducers test=9 pass=19 fail=0 error=0
+
+Testing clojure.test-clojure.reflect
+CONFORM clojure.test-clojure.reflect test=5 pass=7 fail=0 error=0
+CONFORM-DONE namespaces=12

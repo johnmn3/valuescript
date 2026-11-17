@@ -38,4 +38,4 @@
  :deps {eve/eve {:git/url "https://github.com/johnmn3/atom.broker"
                  :git/sha "62711d4be29cae5b5d8e63d825e968f1e96ac553"}
         cohost/cohost {:git/url "https://github.com/johnmn3/cohost.cljc"
-                       :git/sha "f1e6ade60a1a968c472119c7fb73dcd9949fb3a2"}}}
+                       :git/sha "45aa6bc82bfe07a68316caed828c578a121898bb"}}}

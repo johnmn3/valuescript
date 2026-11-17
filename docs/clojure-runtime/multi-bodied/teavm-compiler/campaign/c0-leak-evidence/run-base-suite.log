@@ -1,0 +1,50 @@
+node24=v24.22.1 node22=v22.21.0 load=16.30 18.33 11.35 26/611 16317
+=== BASE node24 default ===
+proc 1 exit 0 load1=14.08
+proc 2 exit 0 load1=9.38
+proc 3 exit 0 load1=5.33
+proc 4 exit 0 load1=4.02
+proc 5 exit 0 load1=3.68
+proc 6 exit 0 load1=3.49
+proc 7 exit 0 load1=4.26
+proc 8 exit 0 load1=3.35
+proc 9 exit 0 load1=18.80
+n=27 median=4308.3 min=1204.4 max=9083.3
+ROW reduce-map-range 2694.4 value 500000500000
+ROW reduce-map-range 4531.8 value 500000500000
+ROW reduce-map-range 2298.2 value 500000500000
+=== BASE node22 default ===
+proc 1 exit 0 load1=28.17
+proc 2 exit 0 load1=33.13
+proc 3 exit 0 load1=37.43
+proc 4 exit 0 load1=37.03
+proc 5 exit 0 load1=34.78
+proc 6 exit 0 load1=20.97
+proc 7 exit 0 load1=12.64
+proc 8 exit 0 load1=6.69
+proc 9 exit 0 load1=4.25
+n=27 median=6198.3 min=1346.6 max=13186.1
+ROW reduce-map-range 5885.0 value 500000500000
+ROW reduce-map-range 7584.7 value 500000500000
+ROW reduce-map-range 3294.4 value 500000500000
+=== BASE node24 max-old-space=64 (leak expect fail) ===
+/home/hatch/workspace/teavm-work/leak/run-base-suite.sh: line 11: 21959 Aborted                 timeout 300 $N24 --max-old-space-size=64 out-base/run-gc.js out-base/classes.wasm reduce-map-range 1 > evidence-base/run64.log 2> evidence-base/run64.err
+exit 134
+ 7: 0xf249c3  [/usr/bin/node]
+ 8: 0xefa4d0  [/usr/bin/node]
+ 9: 0x13f1e18  [/usr/bin/node]
+10: 0x1b06d09  [/usr/bin/node]
+=== BASE node24 semi128 control ===
+proc 1 exit 0 load1=10.58
+proc 2 exit 0 load1=14.32
+proc 3 exit 0 load1=20.46
+proc 4 exit 0 load1=23.17
+proc 5 exit 0 load1=24.79
+n=27 median=6004.8 min=803.9 max=11822.3
+ROW reduce-map-range 9494.2 value 500000500000
+ROW reduce-map-range 4203.6 value 500000500000
+ROW reduce-map-range 8900.6 value 500000500000
+=== BASE node24 trace-gc 1 rep ===
+exit 0
+0
+SUITE-DONE

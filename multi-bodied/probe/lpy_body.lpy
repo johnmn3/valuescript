@@ -1,0 +1,58 @@
+(ns probe.lpy-body
+  "Phase-0 two-body gate, the basilisp (:lpy) body: the server
+   program of probe/serve.clj on this seat. Installs the :lpy
+   file-domain hosting over MB_DIR, mints the shared program atom
+   first (the same mint order as the JVM caller, probe/call.clj),
+   tags it, serves the mailbox slot named by the first argument
+   until two requests are answered — evaluating each form with
+   basilisp's own eval — then waits for the caller's tag so the
+   final digest is taken at quiescence.
+
+   Usage: basilisp run ... -n probe.lpy-body serve <slot> <caller>
+          basilisp run ... -n probe.lpy-body read"
+  (:require [cohost.hosts.basilisp]
+            [cohost.atom-eve-file :as hosting]
+            [cohost.atom :as atom-layer]
+            [cohost.bodies :as bodies])
+  (:import os time))
+
+(defn- say [& xs] (apply println xs) (flush))
+
+(defn -main [& [cmd slot caller]]
+  (let [dir (os/getenv "MB_DIR")]
+    (hosting/install! {:dir dir})
+    (case cmd
+      "serve"
+      (let [me (keyword slot)
+            peer (keyword caller)
+            prog (atom-layer/make-atom {:step 0 :trail [] :by {}})]
+        (atom-layer/swap-atom! prog (fn [v] (-> v (update :step inc) (update :trail conj me) (assoc-in [:by me] 7))))
+        (let [mb (bodies/mailbox-atoms dir [peer me])
+              state (atom {:processed #{}})]
+          (say "LPY READY")
+          (let [served (loop [n 0 polls 0]
+                         (let [n (+ n (bodies/serve-once! mb me state))]
+                           (if (or (>= n 2) (> polls 3000))
+                             n
+                             (do (time/sleep 0.1) (recur n (inc polls))))))]
+            (say "LPY SERVED=" served))
+          (loop [polls 0]
+            (when (and (not (contains? (:by (atom-layer/deref-atom prog)) peer))
+                       (< polls 600))
+              (time/sleep 0.1)
+              (recur (inc polls))))
+          (say "LPY VALUE=" (pr-str (atom-layer/deref-atom prog)))
+          (say "LPY DIGESTS=" (pr-str (hosting/root-digests prog)))
+          (say "LPY STATE=" (pr-str (hosting/hosting-state)))
+          (hosting/close-hosting!)
+          (say "LPY DONE")))
+
+      "read"
+      (let [prog (atom-layer/make-atom {:step 0 :trail [] :by {}})]
+        (say "LPY-READER VALUE=" (pr-str (atom-layer/deref-atom prog)))
+        (say "LPY-READER DIGESTS=" (pr-str (hosting/root-digests prog)))
+        (hosting/close-hosting!)
+        (say "LPY-READER DONE")))))
+
+(when (= *main-ns* 'probe.lpy-body)
+  (apply -main *command-line-args*))

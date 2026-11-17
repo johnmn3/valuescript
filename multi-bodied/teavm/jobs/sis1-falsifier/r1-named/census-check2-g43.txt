@@ -1,0 +1,14 @@
+covered=828 total-line=(828, 6506, 978)
+DRIFT (covered, outside policy): 0
+SPOT java.util.ArrayList: OK (29, 3)
+SPOT java.util.zip.CRC32: OK (6, 1)
+SPOT java.lang.String: OK (65, 9)
+SPOT java.lang.StringBuilder: OK (80, 4)
+SPOT clojure.lang.PersistentVector: OK (22, 2)
+MISSING (policy, diag-consulted, not covered; informational): 5
+  - clojure.lang.PersistentList diag=(19, 2)
+  - clojure.lang.Var diag=(71, 2)
+  - java.io.FileReader diag=(3, 3)
+  - java.io.FileWriter diag=(5, 5)
+  - java.math.BigDecimal$1 diag=(1, 0)
+CENSUS GATE: PASS

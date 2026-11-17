@@ -44,7 +44,13 @@
   "installs the runtime compiler. ns-form: the program's ns form as data (nil: the program is in user), its context
    made without loading what it requires (the program carries its libraries compiled); defs: the program's top-level
    defs as the launcher read them, [\"ns/name\" \"value\"|\"fn\" …] — each namespace they name counts as loaded"
-  [ns-form defs]
+  [ns-form defs fnvals]
+  ;; fnvals: ["ns/name" <the fn, referred by symbol in compiled code> …] for the program's rest-param fn definitions
+  ;; (vs-wasm-leg program_defs, "fnv"): the value the REPL calls, in place of the Var's by-name one
+  (loop [i 0]
+    (when (< (inc i) (count fnvals))
+      (swap! ev/program-fns assoc (nth fnvals i) (nth fnvals (inc i)))
+      (recur (+ i 2))))
   (rs/install! (rs/project-classpath))
   (reset! ev/mirror-defs? true)
   (let [nm (if (nil? ns-form) "user" (rs/adopt-ns! ns-form))]
@@ -54,7 +60,7 @@
               sp (ev/split-name qn)
               nsp (nth sp 0)]
           (when nsp
-            (swap! ev/program-vars assoc qn (if (= "fn" (nth defs (inc i))) :fn :value))
+            (swap! ev/program-vars assoc qn (if (or (= "fn" (nth defs (inc i))) (= "fnv" (nth defs (inc i)))) :fn :value))
             (swap! rs/loaded conj nsp)
             (vs.analyzer-scope/nsc-add-def! (rs/nsc-for nsp) (nth sp 1))))
         (recur (+ i 2))))

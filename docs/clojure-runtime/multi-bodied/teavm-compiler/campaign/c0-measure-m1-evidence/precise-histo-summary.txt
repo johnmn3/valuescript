@@ -1,0 +1,30 @@
+== histo-1
+   2:          1418         334096  [I (java.base@21.0.13)
+   6:          5615         179680  org.teavm.model.Variable
+  47:           620          15384  [Lorg.teavm.model.Variable;
+ 193:            11            456  [[I (java.base@21.0.13)
+ 417:             1             40  [[Lorg.teavm.model.Variable;
+== histo-4
+   1:        204389        6540448  org.teavm.model.Variable
+  21:         37813         962264  [Lorg.teavm.model.Variable;
+  23:          6389         939192  [I (java.base@21.0.13)
+  30:          7437         594960  org.teavm.dependency.DependencyNode
+  45:          6886         220352  org.teavm.dependency.Transition
+== histo-7
+   2:        627202       20070464  org.teavm.model.Variable
+   3:         80415       13644712  [I (java.base@21.0.13)
+   6:        106345        8507600  org.teavm.dependency.DependencyNode
+  14:        132280        4232960  org.teavm.dependency.Transition
+  15:        142355        3540552  [Lorg.teavm.model.Variable;
+== histo-9
+   1:        101628       67189136  [I (java.base@21.0.13)
+   3:        633078       20258496  org.teavm.model.Variable
+   4:        136047       10883760  org.teavm.dependency.DependencyNode
+   7:        306526        9808832  org.teavm.dependency.Transition
+  18:        143560        3570456  [Lorg.teavm.model.Variable;
+== histo-10
+   1:         94605      107483728  [I (java.base@21.0.13)
+   3:        637144       20388608  org.teavm.model.Variable
+   4:        426269       13640608  org.teavm.dependency.Transition
+   5:        139743       11179440  org.teavm.dependency.DependencyNode
+  18:        144041        3582832  [Lorg.teavm.model.Variable;

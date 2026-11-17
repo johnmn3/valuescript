@@ -1,0 +1,37 @@
+P4-STATE-TRACE ["turn603 :unloaded->:loading (first sister-targeted request)","turn603 :loading->:resident (P1-P4 complete)"]
+P4-SHIMMED-ONLY PASS state-at-lib-A=:unloaded sister-turns=0 instantiated=0
+P4-WAKE AT-ESCALATION attempts=1
+P4-P1-MS 565 P4-BOOT-MS 685 (P1-done -> SISTER-READY: entry + hosting + join) P4-FIRST-CALL-MS 1359 (wake -> the peer's first post-wake result line; the triggering request was queued in the inbox atom during :loading and served on the resident path)
+P4-LIB-A PASS {:upper "ABC", :len 4, :max 7}  ESCALATIONS= 0
+P4-LIB-B BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/no-applicable-method: java.util.zip.CRC32 <init> — no candidate fits the argument types by exact/box/Object name match (subtype congruence is not approximated); candidates seen: []
+P4-ARRAYLIST BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/no-applicable-method: java.util.ArrayList <init> — no candidate fits the argument types by exact/box/Object name match (subtype congruence is not approximated); candidates seen: []
+P4-STRINGBUILDER {:string "abcd", :handle "teavm-1-486641065"}
+P4-UUID BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/no-applicable-method: java.util.UUID randomUUID — no candidate fits the argument types by exact/box/Object name match (subtype congruence is not approximated); candidates seen: []
+P4-CENSUS {:packages 17, :classes 28, :live 2}
+P4-REFUSAL BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/out-of-set: java.util.stream.Collectors — package java.util.stream is outside the sister invoke set (tier-1 named packages + clojure.lang data classes); refused by name, not approx ...
+P4-RELEASE-STALE {:release {:released "teavm-3-534044160"}, :stale "cohost.teavm-sister/stale-handle: teavm-3-534044160 — no live object under this handle in this body (released, or the body that minted it has died)"}
+P4-DONE ESCALATIONS= 11
+P4-DIGESTS EQUAL sister={:seal {:ptr 29, :name-hash -923584863, :blocks 8, :digest -1987121785}, :sha256 [363692509 -734251492 -1707630377 341101554 157917252 1347687318 71416816 -1856281035]} peer={:seal {:ptr 29, :name-hash -923584863, :blocks 8, :digest -1987121785}, :sha256 [363692509 -734251492 -1707630377 341101554 157917252 1347687318 71416816 -1856281035]}
+P4-CLAIM-WAIT 0 sister=0 peer=0
+P4-LOOPS PUMP-TURNS=12 RESUMES=0 HELD-BACKGROUND-OFFERS=1
+P4-EVJ1 ENGAGED files=1 magic=1
+P4-RESIDENT PASS attempts=1 final-state=:resident
+P4-FAIL-TRACE ["turn428 :unloaded->:loading (first sister-targeted request)","turn428 :loading->:failed (manifest check (snapshot))"]
+P4-FAIL-MANIFEST PASS {"class":"cohost.sister/load-failed","message":"manifest mismatch: snapshot — carried sha256:CORRUPTED != pinned none (no recorded boot in this image)"}
+P4-FAIL-NO-INSTANCE PASS instantiated=false sister-lines=0
+P4-FAIL-STATE :failed error-retained=true
+P4-RETRY-TRACE ["turn607 :unloaded->:loading (first sister-targeted request)","turn607 :loading->:resident (P1-P4 complete)"]
+P4-RETRY-LIB-A PASS {:upper "ABC", :len 4, :max 7}  ESCALATIONS= 0
+P4-RETRY-LIB-B BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/no-applicable-method: java.util.zip.CRC32 <init> — no candidate fits the argument types by exact/box/Object name match (subtype congruence is not approximated); candidates seen: []
+P4-RETRY-ARRAYLIST BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/no-applicable-method: java.util.ArrayList <init> — no candidate fits the argument types by exact/box/Object name match (subtype congruence is not approximated); candidates seen: []
+P4-RETRY-STRINGBUILDER {:string "abcd", :handle "teavm-1-486641065"}
+P4-RETRY-UUID BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/no-applicable-method: java.util.UUID randomUUID — no candidate fits the argument types by exact/box/Object name match (subtype congruence is not approximated); candidates seen: []
+P4-RETRY-CENSUS {:packages 17, :classes 28, :live 2}
+P4-RETRY-REFUSAL BODY-ERROR class clojure.lang.ExceptionInfo :: cohost.teavm-sister/out-of-set: java.util.stream.Collectors — package java.util.stream is outside the sister invoke set (tier-1 named packages + clojure.lang data classes); refused by name, not approx ...
+P4-RETRY-RELEASE-STALE {:release {:released "teavm-3-534044160"}, :stale "cohost.teavm-sister/stale-handle: teavm-3-534044160 — no live object under this handle in this body (released, or the body that minted it has died)"}
+P4-RETRY-DONE ESCALATIONS= 11
+P4-RETRY-DIGESTS EQUAL sister={:seal {:ptr 29, :name-hash -923584863, :blocks 8, :digest -1987121785}, :sha256 [363692509 -734251492 -1707630377 341101554 157917252 1347687318 71416816 -1856281035]} peer={:seal {:ptr 29, :name-hash -923584863, :blocks 8, :digest -1987121785}, :sha256 [363692509 -734251492 -1707630377 341101554 157917252 1347687318 71416816 -1856281035]}
+P4-RETRY-CLAIM-WAIT 0 sister=0 peer=0
+P4-RETRY-LOOPS PUMP-TURNS=12 RESUMES=0 HELD-BACKGROUND-OFFERS=1
+P4-RETRY-EVJ1 ENGAGED
+ONE-PUMP PASS

@@ -1,0 +1,27 @@
+
+Testing clojure.test-clojure.test
+CONFORM clojure.test-clojure.test test=14 pass=58 fail=0 error=0
+
+Testing clojure.test-clojure.test-fixtures
+CONFORM clojure.test-clojure.test-fixtures test=6 pass=8 fail=0 error=0
+LOADFAIL clojure.test-clojure.transducers clojure.lang.Compiler$CompilerException "Syntax error compiling at (clojure/test_clojure/transducers.clj:160:9)."
+
+Testing clojure.test-clojure.transients
+CONFORM clojure.test-clojure.transients test=8 pass=33 fail=0 error=0
+
+Testing clojure.test-clojure.try-catch
+CONFORM clojure.test-clojure.try-catch test=2 pass=5 fail=0 error=0
+
+Testing clojure.test-clojure.vars
+CONFORM clojure.test-clojure.vars test=9 pass=25 fail=0 error=0
+
+Testing clojure.test-clojure.vectors
+CONFORM clojure.test-clojure.vectors test=17 pass=1583 fail=0 error=0
+
+Testing clojure.test-clojure.volatiles
+CONFORM clojure.test-clojure.volatiles test=2 pass=10 fail=0 error=0
+
+Testing clojure.test-helper
+CONFORM clojure.test-helper test=0 pass=0 fail=0 error=0
+LOADFAIL foobarbaz java.io.FileNotFoundException "Could not locate foobarbaz__init.class, foobarbaz.clj or foobarbaz.cljc on classpath."
+CONFORM-DONE namespaces=10

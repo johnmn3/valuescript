@@ -143,6 +143,7 @@
                 ;; the runtime's atom: its mint and its commit (program-runtime katom / kcas — the swap every `swap!` takes)
                 (wasm/import program/katom [:i32])
                 (wasm/import program/kcas [:i32 :i32 :i32])
+                (wasm/import program/kreset [:i32 :i32])
                 (wasm/import closures/clo0 [:i32])
                 (wasm/import program/leg!buf [:i32])  ;; $alloc_sized + 8: the identity cache's block
                 ;; THE PER-THREAD BINDING STACK (kernel bnd.vs, L05 C7): a reader answers this thread's newest binding of a name
@@ -343,12 +344,14 @@
                       (wasm/return prev))
                     ;; THE ROOT WRITE IS A RESET OF THE VAR'S ATOM: the runtime's commit (program/kcas), retried on the atom's
                     ;; fresh value until it wins — the swap every `reset!` takes; no CAS word of the Var's own
-                    (wasm/block done
-                                (wasm/loop again
-                                  (wasm/set! prev (vr_aval a))
-                                  ;; kcas answers its cached INT32 0 / 1 box (payload @+16)
-                                  (wasm/br-if done (wasm/i32-load (program/kcas a prev val) :offset 16))
-                                  (wasm/br again)))
+                    ;; THE RESET READS THE ATOM'S OWN SLOT (2026-11-17): program/kreset derefs the slot the atom holds and
+                    ;; swaps against that copy. The loop this replaces rebuilt the expected slot from the root's word
+                    ;; (program/kcas a prev val), which never matches once the root was appended to IN PLACE — the
+                    ;; unresolved-name ledger's two VECs (program-runtime $vjl: pending digests) — so a second $unrarm in one
+                    ;; process retried forever. MEASURED: `session lazy macros` over a three-line file with one defmacro
+                    ;; ran the image to 32,753 of 32,768 pages inside this loop (two class-4 slots an attempt) and trapped
+                    ;; in the tally's log chunk; every user macro's session compile died there.
+                    (wasm/drop (program/kreset a val))
                     (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
                     val))
                 ;; THE ATOM'S VALUE NOW (the var's deref): atom.vs atom_deref's seqlock — the version word read, a WIP bit

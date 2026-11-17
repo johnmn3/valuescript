@@ -1,0 +1,48 @@
+17:06:56 load1=13.72 build_legs=1 ok=0
+17:07:42 load1=15.63 build_legs=1 ok=0
+17:08:27 load1=17.36 build_legs=1 ok=0
+17:09:13 load1=19.22 build_legs=0 ok=0
+17:09:59 load1=13.83 build_legs=0 ok=0
+17:10:44 load1=7.17 build_legs=0 ok=0
+17:11:30 load1=3.55 build_legs=0 ok=1
+SESSION 1/1 load1=3.27
+  batch bench2/jvm proc 1/12 rows=8 load1=3.27
+  batch bench2/jvm proc 2/12 rows=8 load1=1.51
+  batch bench2/jvm proc 3/12 rows=8 load1=4.64
+  batch bench2/jvm proc 4/12 rows=8 load1=18.58
+  batch bench2/jvm proc 5/12 rows=8 load1=20.39
+  batch bench2/jvm proc 6/12 rows=8 load1=7.03
+  batch bench2/jvm proc 7/12 rows=8 load1=21.89
+  batch bench2/jvm proc 8/12 rows=8 load1=18.1
+  batch bench2/jvm proc 9/12 rows=8 load1=13.08
+  batch bench2/jvm proc 10/12 rows=8 load1=8.59
+  batch bench2/jvm proc 11/12 rows=8 load1=6.99
+  batch bench2/jvm proc 12/12 rows=8 load1=4.01
+ROW bench2 reduce-map-range-1e6 seat=jvm median=222.45 ci95_half=96.27 half_pct=43.27 n=12 value=[1500001500000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 vector-conj-1e6 seat=jvm median=300.82 ci95_half=108.83 half_pct=36.18 n=12 value=[4000000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 hash-map-assoc-1e5 seat=jvm median=808.55 ci95_half=451.63 half_pct=55.86 n=12 value=[200000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 fib-25 seat=jvm median=126.34 ci95_half=70.12 half_pct=55.51 n=12 value=[3001000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 str-join-1e5 seat=jvm median=320.35 ci95_half=304.22 half_pct=94.97 n=12 value=[4711112] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 sort-1e5 seat=jvm median=447.41 ci95_half=449.85 half_pct=100.55 n=12 value=[0] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 lazy-filter-1e6 seat=jvm median=460.61 ci95_half=246.16 half_pct=53.44 n=12 value=[8000000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 atom-swap-2e7 seat=jvm median=1510.65 ci95_half=352.33 half_pct=23.32 n=12 value=[20000000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+  batch bench2/teavm proc 1/12 rows=8 load1=2.05
+  batch bench2/teavm proc 2/12 rows=8 load1=13.39
+  batch bench2/teavm proc 3/12 rows=8 load1=7.97
+  batch bench2/teavm proc 4/12 rows=8 load1=2.42
+  batch bench2/teavm proc 5/12 rows=8 load1=2.5
+  batch bench2/teavm proc 6/12 rows=8 load1=6.6
+  batch bench2/teavm proc 7/12 rows=8 load1=4.1
+  batch bench2/teavm proc 8/12 rows=8 load1=6.82
+  batch bench2/teavm proc 9/12 rows=8 load1=7.52
+  batch bench2/teavm proc 10/12 rows=8 load1=3.14
+  batch bench2/teavm proc 11/12 rows=8 load1=11.29
+  batch bench2/teavm proc 12/12 rows=8 load1=10.95
+ROW bench2 reduce-map-range-1e6 seat=teavm median=1894.75 ci95_half=995.51 half_pct=52.54 n=12 value=[1500001500000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 vector-conj-1e6 seat=teavm median=2752.36 ci95_half=1271.86 half_pct=46.21 n=12 value=[4000000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 hash-map-assoc-1e5 seat=teavm median=1873.55 ci95_half=834.87 half_pct=44.56 n=12 value=[200000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 fib-25 seat=teavm median=2617.08 ci95_half=1303.45 half_pct=49.81 n=12 value=[3001000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 str-join-1e5 seat=teavm median=1230.73 ci95_half=469.71 half_pct=38.17 n=12 value=[4711112] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 sort-1e5 seat=teavm median=3901.71 ci95_half=1670.14 half_pct=42.81 n=12 value=[0] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 lazy-filter-1e6 seat=teavm median=2117.22 ci95_half=819.75 half_pct=38.72 n=12 value=[8000000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL
+ROW bench2 atom-swap-2e7 seat=teavm median=2532.78 ci95_half=1167.15 half_pct=46.08 n=12 value=[20000000] alloc_bytes=na instructions=na gc_events=na gc_ms=na verdict=FAIL

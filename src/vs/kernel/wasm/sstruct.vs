@@ -110,6 +110,21 @@
          (wasm/set! r (shape_register_q sig_off sig_len n keys_off types_off))
          (wasm/drop (tally_quiet_end))
          r))
+     ;; ss_shape_seal(rec, sig_off, sig_len) — THE SHAPE'S DIGEST into the record's own SHA field: SHA-256 of the tag
+     ;; byte the record carries (T_SSHAPE, @EXTCID_OWN) followed by the sig_len signature bytes at sig_off — the type's
+     ;; identity, the same 32 bytes in every process (the shape id is a slab address and is not). Taken from the
+     ;; vs-cohost line's struct seal (084ce392e, lane M struct-defect) when the two lines' seals were collated
+     ;; (2026-11-17): the struct seal itself is this line's (eve.vs THE PENDING STRUCT SEAL, K2's published digest);
+     ;; the shape digest is what program_runtime.vs $wide_struct seeds a struct's hash with. The stream runs in the
+     ;; one-shot sha256's own state under its lock (eve.vs _val_canon_sha's way): nothing is allocated.
+     (wasm/defn- ss_shape_seal {:return :none} [rec sig_off sig_len]
+       (wasm/let [st :- :i32 (wasm/global-get SHA_PAD_BASE)]
+         (sha_workspace_lock)
+         (sha256_stream_init st)
+         (sha256_stream_update st (wasm/+ rec (wasm/global-get EXTCID_OWN)) 1)
+         (sha256_stream_update st sig_off sig_len)
+         (sha256_stream_final st (wasm/+ rec (wasm/global-get EXTCID_SHA_OFF)))
+         (sha_workspace_unlock)))
      ;; the record and its key leaves built here are published only by the swap that registers them: a registration that
      ;; finds the signature registered by a worker whose swap won (P0-13) frees them — seen by no one, noted by no log
      (wasm/defn- shape_register_q [sig_off sig_len n keys_off types_off]
@@ -133,6 +148,7 @@
          (wasm/when (wasm/< rec 0) (wasm/return rec))
          (init_block_extcid rec)
          (write_block_type_tag rec (wasm/global-get T_SSHAPE))
+         (ss_shape_seal rec sig_off sig_len)   ;; THE SHAPE'S DIGEST, before the swap below publishes the record
          (wasm/i32-store (wasm/+ rec (wasm/global-get SS_REC_N)) n :memory data)
          (wasm/block d
            (wasm/loop nxt

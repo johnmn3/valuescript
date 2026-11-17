@@ -1,0 +1,10 @@
+P1 VALUE {:seq (1 2 3), :nested {:inner "x", :n 7}, :count 41, :ratio 2.5, :tags #{:alpha :beta}, :name "mb-probe", :items [10 20 30]}
+P1 SEAL {:ptr 11, :digest -391678737, :name-hash 1488094359, :blocks 16}
+    sys.exit(invoke_cli())
+mode create exit: 1
+    sys.exit(invoke_cli())
+mode join-swap exit: 1
+P3 VALUE {:ratio 2.5, :name "mb-probe", :count 41, :nested {:inner "x", :n 7}, :items [10 20 30], :seq (1 2 3), :tags #{:beta :alpha}}
+P3 SEAL {:ptr 11, :digest -391678737, :name-hash 1488094359, :blocks 16}
+    sys.exit(invoke_cli())
+mode verify exit: 1

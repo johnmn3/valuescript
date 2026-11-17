@@ -1,0 +1,77 @@
+TEAVM-ONLY-LOADFAIL    clojure.test-clojure.agents                             jvm=('CONFORM', 0, 0) teavm=('LOADFAIL', 0, 0)
+TEAVM-ONLY-LOADFAIL    clojure.test-clojure.api                                jvm=('CONFORM', 0, 0) teavm=('LOADFAIL', 0, 0)
+TEAVM-ONLY-FAILS       clojure.test-clojure.array-symbols                      jvm=('CONFORM', 0, 0) teavm=('CONFORM', 0, 3)
+TEAVM-ONLY-FAILS       clojure.test-clojure.atoms                              jvm=('CONFORM', 0, 0) teavm=('CONFORM', 0, 4)
+TEAVM-ONLY-FAILS       clojure.test-clojure.clearing                           jvm=('CONFORM', 0, 0) teavm=('CONFORM', 19, 0)
+TEAVM-ONLY-FAILS       clojure.test-clojure.clojure-walk                       jvm=('CONFORM', 0, 0) teavm=('CONFORM', 0, 2)
+TEAVM-ONLY-FAILS       clojure.test-clojure.clojure-xml                        jvm=('CONFORM', 0, 0) teavm=('CONFORM', 0, 1)
+MATCH-LOADFAIL         clojure.test-clojure.compilation                        jvm=('LOADFAIL', 0, 0) teavm=('LOADFAIL', 0, 0)
+TEAVM-ONLY-LOADFAIL    clojure.test-clojure.compilation.examples               jvm=('CONFORM', 0, 0) teavm=('LOADFAIL', 0, 0)
+TEAVM-ONLY-FAILS       clojure.test-clojure.control                            jvm=('CONFORM', 0, 0) teavm=('CONFORM', 2, 9)
+TEAVM-ONLY-LOADFAIL    clojure.test-clojure.data-structures                    jvm=('CONFORM', 0, 0) teavm=('LOADFAIL', 0, 0)
+TEAVM-ONLY-FAILS       clojure.test-clojure.data-structures-interop            jvm=('CONFORM', 0, 0) teavm=('CONFORM', 0, 8)
+TEAVM-ONLY-FAILS       clojure.test-clojure.def                                jvm=('CONFORM', 0, 0) teavm=('CONFORM', 6, 4)
+TEAVM-ONLY-FAILS       clojure.test-clojure.delays                             jvm=('CONFORM', 0, 0) teavm=('CONFORM', 0, 2)
+TEAVM-ONLY-LOADFAIL    clojure.test-clojure.edn                                jvm=('CONFORM', 0, 0) teavm=('LOADFAIL', 0, 0)
+TEAVM-ONLY-FAILS       clojure.test-clojure.errors                             jvm=('CONFORM', 0, 0) teavm=('CONFORM', 1, 3)
+TEAVM-ONLY-FAILS       clojure.test-clojure.evaluation                         jvm=('CONFORM', 0, 0) teavm=('CONFORM', 0, 14)
+TEAVM-ONLY-FAILS       clojure.test-clojure.fn                                 jvm=('CONFORM', 0, 0) teavm=('CONFORM', 8, 0)
+MISSING                clojure.test-clojure.genclass                           jvm=('LOADFAIL', 0, 0) teavm=None
+MISSING                clojure.test-clojure.genclass.examples                  jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.generated-all-fi-adapters-in-let   jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.generated-functional-adapters-in-def jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.generated-functional-adapters-in-def-requiring-reflection jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.generators                         jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.java-interop                       jvm=('CONFORM', 0, 2) teavm=None
+MISSING                clojure.test-clojure.java.io                            jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.java.javadoc                       jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.java.process                       jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.java.shell                         jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.keywords                           jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.logic                              jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.macros                             jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.main                               jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.math                               jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.metadata                           jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.method-thunks                      jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.multimethods                       jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.ns-libs                            jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.numbers                            jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.other-functions                    jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.parallel                           jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.param-tags                         jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.parse                              jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.pprint                             jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.pprint.test-helper                 jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.predicates                         jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.printer                            jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.protocols                          jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.protocols.examples                 jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.protocols.hash-collisions          jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.protocols.more-examples            jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.proxy.examples                     jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.reducers                           jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.reflect                            jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.refs                               jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.repl                               jvm=('CONFORM', 1, 0) teavm=None
+MISSING                clojure.test-clojure.repl.deps                          jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.repl.example                       jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.rt                                 jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.run-single-test                    jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.sequences                          jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.serialization                      jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.server                             jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.special                            jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.streams                            jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.string                             jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.test                               jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.test-fixtures                      jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.transducers                        jvm=('LOADFAIL', 0, 0) teavm=None
+MISSING                clojure.test-clojure.transients                         jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.try-catch                          jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.vars                               jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.vectors                            jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-clojure.volatiles                          jvm=('CONFORM', 0, 0) teavm=None
+MISSING                clojure.test-helper                                     jvm=('CONFORM', 0, 0) teavm=None
+MISSING                foobarbaz                                               jvm=('LOADFAIL', 0, 0) teavm=None
+SUMMARY {'TEAVM-ONLY-LOADFAIL': 5, 'MATCH-CONFORM': 6, 'TEAVM-ONLY-FAILS': 12, 'MATCH-LOADFAIL': 1, 'MISSING': 58}

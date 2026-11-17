@@ -1,0 +1,1 @@
+package org.teavm.classlib.java.lang; public class TUnsupportedClassVersionError extends java.lang.Error { public TUnsupportedClassVersionError(){} public TUnsupportedClassVersionError(String s){super(s);} }

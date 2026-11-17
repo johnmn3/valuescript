@@ -1312,6 +1312,13 @@ static void *session_main(void *arg) {
   if (err) {
     if (!wasmtime_error_exit_status(err, &code)) { char *m = msg_of(err, NULL); fprintf(stderr, "vs-embed: image: %s\n", m); code = 1; }
   } else if (trap) {
+    if (getenv("VS_EMBED_TRAP_TRACE")) {       /* the whole trap message: wasmtime's backtrace under the one line */
+      wasm_byte_vec_t full = {0};
+      wasm_trap_message(trap, &full);
+      fprintf(stderr, "vs-embed: trap trace:\n%.*s\n", (int)full.size, full.data ? full.data : "");
+      if (full.data) wasm_byte_vec_delete(&full);
+      if (shm) fprintf(stderr, "vs-embed: memory at the trap: %llu pages\n", (unsigned long long)wasmtime_sharedmemory_size(shm));
+    }
     char *m = msg_of(NULL, trap);
     fprintf(stderr, "vs-embed: image trapped: %s\n", m);
     code = 134;

@@ -1,0 +1,29 @@
+[build 14:13:56] fetching TeaVM 0.14.1 and Clojure 1.12.0
+[build 14:13:58] compiling fixes, stubs, driver, generators
+Note: /home/user/mb931/multi-bodied/teavm/fix/org/teavm/reflection/ReflectionDependencyListener.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+[build 14:14:02] AOT-compiling bench
+bench
+[build 14:14:03] recording loaded namespaces (one run on a stock JVM)
+[build 14:14:05] namespaces: 18
+NsTable: 174 names (18 namespaces); dropped 0: []
+Resources: 1
+[build 14:14:07] TeaVM build (OPT=2)
+INFO: Running TeaVM
+INFO: Output file successfully built
+INFO: Classes compiled: 3445
+INFO: Methods compiled: 20357
+BUILD-MS 23661 classes 3447 severe 0
+[build 14:14:30] done: /home/user/w/tvm-fresh/out/classes.wasm (11828259 bytes); run: node /home/user/w/tvm-fresh/out/run-gc.js /home/user/w/tvm-fresh/out/classes.wasm
+EXIT=0 WALL=34s
+BENCH reduce-map-range-1e6 213.7 ms  value 500000500000
+BENCH vector-conj-1e6 144.8 ms  value 1000000
+BENCH hash-map-assoc-1e5 237.9 ms  value 100000
+BENCH fib-25 18.4 ms  value 75025
+BENCH str-join-1e5 90.0 ms  value 588889
+BENCH sort-1e5 65.9 ms  value 0
+BENCH lazy-filter-1e6 29.5 ms  value 500000
+BENCH atom-swap-1e5 1.9 ms  value 100000
+BENCH DONE
+load 311.5ms main 3383.8ms
+RUN-EXIT=0

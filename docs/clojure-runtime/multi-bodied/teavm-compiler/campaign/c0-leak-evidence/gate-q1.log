@@ -1,0 +1,25 @@
+== value sanity (default heap, Node v24.22.1) ==
+reduce-map-range exit=0 ROW reduce-map-range 312.6 value 500000500000
+vector-conj exit=0 ROW vector-conj 298.9 value 1000000
+hash-map-assoc exit=0 ROW hash-map-assoc 718.7 value 100000
+fib-25 exit=0 ROW fib-25 61.1 value 75025
+str-join exit=0 ROW str-join 227.5 value 588889
+sort exit=0 ROW sort 336.3 value 0
+lazy-filter exit=0 ROW lazy-filter 423.2 value 500000
+atom-swap exit=0 ROW atom-swap 64.9 value 100000
+== ladder reduce-map-range Node 24 ==
+/tmp/q1-measure.sh: line 10: 24647 Aborted                 timeout 300 node --max-old-space-size=$MB out-q1/run-gc.js out-q1/classes.wasm reduce-map-range 1 > /tmp/q1-ladder-$MB-$RANDOM.log 2>&1
+64MB exit=134
+/tmp/q1-measure.sh: line 10: 24660 Aborted                 timeout 300 node --max-old-space-size=$MB out-q1/run-gc.js out-q1/classes.wasm reduce-map-range 1 > /tmp/q1-ladder-$MB-$RANDOM.log 2>&1
+64MB exit=134
+/tmp/q1-measure.sh: line 10: 24678 Aborted                 timeout 300 node --max-old-space-size=$MB out-q1/run-gc.js out-q1/classes.wasm reduce-map-range 1 > /tmp/q1-ladder-$MB-$RANDOM.log 2>&1
+64MB exit=134
+72MB exit=0
+== ladder Node 22 (tools/node22x) at 64 ==
+/tmp/q1-measure.sh: line 15: 24720 Aborted                 timeout 300 $W/tools/node22x/bin/node --max-old-space-size=64 out-q1/run-gc.js out-q1/classes.wasm reduce-map-range 1 > /tmp/q1-ladder22.log 2>&1
+64MB node22 exit=134
+/tmp/q1-measure.sh: line 15: 24739 Aborted                 timeout 300 $W/tools/node22x/bin/node --max-old-space-size=64 out-q1/run-gc.js out-q1/classes.wasm reduce-map-range 1 > /tmp/q1-ladder22.log 2>&1
+64MB node22 exit=134
+/tmp/q1-measure.sh: line 15: 24756 Aborted                 timeout 300 $W/tools/node22x/bin/node --max-old-space-size=64 out-q1/run-gc.js out-q1/classes.wasm reduce-map-range 1 > /tmp/q1-ladder22.log 2>&1
+64MB node22 exit=134
+MEASURE-DONE

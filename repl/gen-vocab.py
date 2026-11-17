@@ -50,6 +50,7 @@ WASMTIME = ["wasmtime", "run", "-W", "threads=y", "-W", "shared-memory=y", "-W",
 OUT = os.path.join(VS, "src/vs/repl/vocab.vs")
 ARGLISTS = os.path.join(HERE, "arglists.tsv")
 EXPAND = 5
+REST_MAX = 7
 # char-escape-string / char-name-string are clojure.core's maps (UP1 A1), values with no arglists
 KEPT_VALUES = {"System/currentTimeMillis", "sleep", "uuid", "vswap!", "char-escape-string", "char-name-string"}
 # VS's own arities where they differ from Clojure's: `bytes` builds a byte string from any number of parts (bytes and
@@ -101,6 +102,23 @@ ANALYZER_EMITTED = {
     "prog-h-field-get": [["inst", "k"]], "prog-h-field-set!": [["inst", "k", "nm", "v"]], "prog-h-raw-get": [["inst", "k"]],
     "prog-h-fieldable?": [["x"]], "prog-h-field-cell": [["v"]], "prog-h-cell-get": [["c"]], "prog-h-cell-put!": [["c", "v"]],
     "prog-h-io!": [["msg"]], "prog-h-clojure-version": [[]], "prog-h-loaded-libs": [[]], "prog-h-local-var": [[]],
+    # cohost on the VS kernel (2026-11-17): the rest of the same set difference on this tree — the rows a deftype /
+    # defrecord / defprotocol / extend expansion and a record's field read emit (macros.vs expand-deftype*, the
+    # protocol tables), `ns` / `use`'s loads and the typed-struct rows. MEASURED without them: the in-program REPL's
+    # `(require 'cohost.io)` stopped with `Unable to resolve symbol: vs.core/prog-h-type-def!` (a defrecord), a map
+    # dissoc with `vs.core/rt-drop-own`. Arities are core.vs's defns and program_runtime.vs's `prog:vs.core/` exports.
+    "core-proto-extend!": [["p", "tk", "mname", "f"]], "prog-h-in-ns": [["nm"]], "prog-h-lift-install!": [[]],
+    "prog-h-ns-load!": [["nm", "aliases", "excl", "refers", "onlys"]], "prog-h-ns-load-libs!": [["names"]],
+    "prog-h-pp-formatter": [["fmt"]], "prog-h-pp-formatter-out": [["fmt"]], "prog-h-pr-install!": [[]],
+    "prog-h-proto-find": [["t", "x"]], "prog-h-proto-type!": [["p", "tk", "inline"]],
+    "prog-h-ptab-put!": [["p", "mn", "tk", "f"]], "prog-h-ptab-reg!": [["p", "mn", "tab"]],
+    "prog-h-rec-ext": [["r", "m", "e"]], "prog-h-rec-extmap": [["r"]], "prog-h-set-prop!": [["o", "k", "v"]],
+    "prog-h-sr-nokv": [["k"]], "prog-h-type-def!": [["qname"]], "prog-h-type-key": [["t"]],
+    "prog-h-type-shape!": [["qname", "names", "types"]], "prog-h-use!": [["cur", "target", "onlys", "excludes"]],
+    "rt-drop-own": [["v"]], "rt-field": [["x", "lid", "ak", "kw"]], "rt-field2": [["x", "l1", "a1", "l2", "a2", "kw"]],
+    "rt-ns-cur": [["s"]], "rt-ns-of": [["s"]], "rt-ptab-fn": [["tab", "x"]], "rt-stream-std": [["k"]],
+    "rt-struct-alloc-t": [["shape", "w", "lay"]], "rt-struct-set-mut": [["s", "i", "v"]],
+    "rt-typed-t": [["m", "k", "w"]],   # rt-supersede: the L21 A2 row above
     "num-even?": [["x"]], "num-odd?": [["x"]], "num-zero?": [["x"]], "num-pos?": [["x"]], "num-neg?": [["x"]],
     "num-float?": [["x"]], "num-integer?": [["x"]], "num-nat-int?": [["x"]], "num-neg-int?": [["x"]],
     "num-pos-int?": [["x"]], "num-rational?": [["x"]],
@@ -344,7 +362,13 @@ def wrapper(name, arglists):
     rest_at = None
     if var:
         r = min(var)
-        top = max([r + EXPAND] + fixed)
+        # A REST ARM OF EIGHT OR MORE FIXED PARAMS DOES NOT DISPATCH BY VALUE (MEASURED 2026-11-17, builder a15d9644:
+        # `(apply (get {k (fn ([a] 1) ([a0 … a7 & more] …))} k) (range 14))` throws "Wrong number of args (14) passed to
+        # a fn"; seven fixed params answer) — and the REPL calls these wrappers by value past three args, so `(swap! a
+        # assoc :a 1 … :f 6)`, 14 args into swap!'s ten-fixed rest arm, threw exactly that. The rest arm is held to at
+        # most REST_MAX fixed params; a fixed arity of the function's own above that keeps its arm (and then the rest
+        # arm sits above it, as before).
+        top = max([min(r + EXPAND, REST_MAX - 1)] + fixed)
         arities = sorted(set(fixed) | set(range(r, top + 1)))
         rest_at = top + 1
     arms = []

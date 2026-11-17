@@ -1,0 +1,87 @@
+# JVM reference (stock JVM, OpenJDK 21.0.13, chunked -Xmx1g) pass list — assembled from chunked runs, ns-list order
+# namespaces=82 conform=78 loadfail=4 missing=0 total-fail=1 total-error=2
+CONFORM clojure.test-clojure.agents test=9 pass=19 fail=0 error=0
+CONFORM clojure.test-clojure.annotations test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.api test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.array-symbols test=2 pass=44 fail=0 error=0
+CONFORM clojure.test-clojure.atoms test=5 pass=23 fail=0 error=0
+CONFORM clojure.test-clojure.clearing test=3 pass=31 fail=0 error=0
+CONFORM clojure.test-clojure.clojure-set test=12 pass=111 fail=0 error=0
+CONFORM clojure.test-clojure.clojure-walk test=8 pass=30 fail=0 error=0
+CONFORM clojure.test-clojure.clojure-xml test=1 pass=1 fail=0 error=0
+CONFORM clojure.test-clojure.clojure-zip test=0 pass=0 fail=0 error=0
+LOADFAIL clojure.test-clojure.compilation clojure.lang.Compiler$CompilerException "Syntax error compiling fn* at (clojure/test_clojure/compilation/examples.clj:9:1)."
+CONFORM clojure.test-clojure.compilation.examples test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.compilation.line-number-examples test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.control test=15 pass=213 fail=0 error=0
+CONFORM clojure.test-clojure.data test=1 pass=17 fail=0 error=0
+CONFORM clojure.test-clojure.data-structures test=33 pass=1913 fail=0 error=0
+CONFORM clojure.test-clojure.data-structures-interop test=9 pass=9 fail=0 error=0
+CONFORM clojure.test-clojure.def test=4 pass=11 fail=0 error=0
+CONFORM clojure.test-clojure.delays test=5 pass=25 fail=0 error=0
+CONFORM clojure.test-clojure.edn test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.errors test=7 pass=29 fail=0 error=0
+CONFORM clojure.test-clojure.evaluation test=7 pass=52 fail=0 error=0
+CONFORM clojure.test-clojure.fn test=1 pass=8 fail=0 error=0
+CONFORM clojure.test-clojure.for test=17 pass=51 fail=0 error=0
+LOADFAIL clojure.test-clojure.genclass clojure.lang.Compiler$CompilerException "Syntax error macroexpanding at (clojure/test_clojure/genclass.clj:1:1)."
+CONFORM clojure.test-clojure.genclass.examples test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.generated-all-fi-adapters-in-let test=1 pass=99 fail=0 error=0
+CONFORM clojure.test-clojure.generated-functional-adapters-in-def test=1 pass=99 fail=0 error=0
+CONFORM clojure.test-clojure.generated-functional-adapters-in-def-requiring-reflection test=1 pass=99 fail=0 error=0
+CONFORM clojure.test-clojure.generators test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.java-interop test=42 pass=329 fail=0 error=2
+DETAIL clojure.test-clojure.java-interop test-proxy-method-order error expected=nil actual=#error {\n :cause "Class not found"\n :via\n [{:type java.io.IOException\n   :message "Class not found"\n   :at [clojure.asm.ClassReader readStream "ClassReader.java" 300]}]\n :trace\n [[clojure.asm.ClassReader readStream "ClassReader.java" 300]\n  [clojure.asm.ClassReader <init> "ClassReader.java" 285]\n  [ msg="Uncaught exception, not in assertion."
+DETAIL clojure.test-clojure.java-interop test-proxy-chain error expected=(= (-> (get-proxy-class Object) construct-proxy (init-proxy {}) (update-proxy {"toString" (fn [_] "chain chain chain")}) str) "chain chain chain") actual=#error {\n :cause "class clojure.lang.Var$Unbound cannot be cast to class clojure.lang.DynamicClassLoader (clojure.lang.Var$Unbound and clojure.lang.DynamicClassLoader are in unnamed module of loader 'app')"\n :via\n [{:type java.lang.ClassCastException\n   :message "class clojure.lang.Var$Unbound canno msg=nil
+CONFORM clojure.test-clojure.java.io test=15 pass=115 fail=0 error=0
+CONFORM clojure.test-clojure.java.javadoc test=1 pass=4 fail=0 error=0
+CONFORM clojure.test-clojure.java.process test=2 pass=6 fail=0 error=0
+CONFORM clojure.test-clojure.java.shell test=4 pass=13 fail=0 error=0
+CONFORM clojure.test-clojure.keywords test=2 pass=11 fail=0 error=0
+CONFORM clojure.test-clojure.logic test=6 pass=124 fail=0 error=0
+CONFORM clojure.test-clojure.macros test=10 pass=36 fail=0 error=0
+CONFORM clojure.test-clojure.main test=4 pass=13 fail=0 error=0
+CONFORM clojure.test-clojure.math test=41 pass=262 fail=0 error=0
+CONFORM clojure.test-clojure.metadata test=6 pass=53 fail=0 error=0
+CONFORM clojure.test-clojure.method-thunks test=4 pass=20 fail=0 error=0
+CONFORM clojure.test-clojure.multimethods test=11 pass=129 fail=0 error=0
+CONFORM clojure.test-clojure.ns-libs test=10 pass=31 fail=0 error=0
+CONFORM clojure.test-clojure.numbers test=44 pass=2812 fail=0 error=0
+CONFORM clojure.test-clojure.other-functions test=15 pass=258 fail=0 error=0
+CONFORM clojure.test-clojure.parallel test=2 pass=2 fail=0 error=0
+CONFORM clojure.test-clojure.param-tags test=7 pass=116 fail=0 error=0
+CONFORM clojure.test-clojure.parse test=6 pass=54 fail=0 error=0
+CONFORM clojure.test-clojure.pprint test=57 pass=473 fail=0 error=0
+CONFORM clojure.test-clojure.pprint.test-helper test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.predicates test=4 pass=1085 fail=0 error=0
+CONFORM clojure.test-clojure.printer test=13 pass=74 fail=0 error=0
+CONFORM clojure.test-clojure.protocols test=23 pass=196 fail=0 error=0
+CONFORM clojure.test-clojure.protocols.examples test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.protocols.hash-collisions test=2 pass=17 fail=0 error=0
+CONFORM clojure.test-clojure.protocols.more-examples test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.proxy.examples test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.reducers test=9 pass=19 fail=0 error=0
+CONFORM clojure.test-clojure.reflect test=5 pass=7 fail=0 error=0
+CONFORM clojure.test-clojure.refs test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.repl test=7 pass=21 fail=1 error=0
+DETAIL clojure.test-clojure.repl test-doc fail expected=(= "clojure.pprint" (second (str/split-lines (with-out-str (doc clojure.pprint))))) actual=(not (= "clojure.pprint" nil)) msg=nil
+CONFORM clojure.test-clojure.repl.deps test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.repl.example test=0 pass=0 fail=0 error=0
+CONFORM clojure.test-clojure.rt test=4 pass=30 fail=0 error=0
+CONFORM clojure.test-clojure.run-single-test test=3 pass=5 fail=0 error=0
+CONFORM clojure.test-clojure.sequences test=73 pass=1148 fail=0 error=0
+CONFORM clojure.test-clojure.serialization test=8 pass=76 fail=0 error=0
+CONFORM clojure.test-clojure.server test=2 pass=13 fail=0 error=0
+CONFORM clojure.test-clojure.special test=14 pass=24 fail=0 error=0
+CONFORM clojure.test-clojure.streams test=5 pass=30 fail=0 error=0
+CONFORM clojure.test-clojure.string test=23 pass=133 fail=0 error=0
+CONFORM clojure.test-clojure.test test=14 pass=58 fail=0 error=0
+CONFORM clojure.test-clojure.test-fixtures test=6 pass=8 fail=0 error=0
+LOADFAIL clojure.test-clojure.transducers clojure.lang.Compiler$CompilerException "Syntax error compiling at (clojure/test_clojure/transducers.clj:160:9)."
+CONFORM clojure.test-clojure.transients test=8 pass=33 fail=0 error=0
+CONFORM clojure.test-clojure.try-catch test=2 pass=5 fail=0 error=0
+CONFORM clojure.test-clojure.vars test=9 pass=25 fail=0 error=0
+CONFORM clojure.test-clojure.vectors test=17 pass=1583 fail=0 error=0
+CONFORM clojure.test-clojure.volatiles test=2 pass=10 fail=0 error=0
+CONFORM clojure.test-helper test=0 pass=0 fail=0 error=0
+LOADFAIL foobarbaz java.io.FileNotFoundException "Could not locate foobarbaz__init.class, foobarbaz.clj or foobarbaz.cljc on classpath."

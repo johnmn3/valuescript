@@ -1,0 +1,5 @@
+package org.teavm.classlib.java.util.concurrent;
+public class TExecutors {
+  static final class Inline implements TExecutorService { public void execute(Runnable r){ r.run(); } public void shutdown(){} public java.util.List<Runnable> shutdownNow(){return new java.util.ArrayList<>();} public boolean isShutdown(){return false;} public boolean isTerminated(){return false;} public boolean awaitTermination(long t, java.util.concurrent.TimeUnit u){return true;} public java.util.concurrent.Future submit(java.util.concurrent.Callable c){ throw new UnsupportedOperationException("submit"); } public java.util.concurrent.Future submit(Runnable r){ r.run(); return null; } }
+  public static java.util.concurrent.ExecutorService newFixedThreadPool(int n, java.util.concurrent.ThreadFactory f){ return (java.util.concurrent.ExecutorService)(Object) new Inline(); }
+  public static java.util.concurrent.ExecutorService newCachedThreadPool(java.util.concurrent.ThreadFactory f){ return (java.util.concurrent.ExecutorService)(Object) new Inline(); } }
