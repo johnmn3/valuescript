@@ -600,3 +600,11 @@ compile with no trap. So the reading works and the image's link walk dies in the
   R8's builder; R8's own link ran with the race lane's minter installed, CP4's with CP3's. Probe G: probe F's records
   linked with pair 16's builder installed — running (a detached launch of it at 2:55 was killed at once and the clone
   restored; relaunched tracked).
+- 3:03 PM ET — **probe G → CORE-TRAPS** (probe F's records linked with pair 16's builder installed): the installed builder
+  at link is not it either.
+- **Probe H — the race lane's minter:** the race lane mints every R pair's records with pair 13's builder b35b5bb0
+  (r8-build.sh: "pair 13's builder b35b5bb0, the records' minter") — a builder from before the fold optimizations pairs
+  14-16 added (ROWMAP, ROWK1, ROWMMAP, ROWLET, EAGERMAP, NUMARITY). Every CP5 record of an R5-R8 form was compiled by
+  pair 16's (or R8's, byte-equal) — so those optimizations ran over the builder's own code. Probe H: CP5's intended
+  sources minted by pair 13's builder (4b90c246c) into a root seeded with the kernel ports only (b35b5bb0 of record), the
+  three changed ports re-encoded by it, checked, linked, the core verb. Running from 3:05 PM ET (~35 min).
