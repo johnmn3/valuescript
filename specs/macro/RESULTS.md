@@ -194,3 +194,51 @@ macroexpands the top-level form, unrolls a `do`, and compiles and runs each subf
 loads the block AFTER the whole form compiled: a block whose second macro uses its first, or one that holds any other
 form beside its defmacros, is still not served. The Clojure-shaped fix (unroll at the form level, in the session's
 per-form loop) needs an `analyzer.vs` entry and so a compiler-file mint; put to the operator 2026-11-16 ~11:40 PM ET.
+
+## Eve past the macro wall (session 2, ~11:55 PM ET) — acceptance 2 NOT met; the next boundary, measured
+
+`flat1.vs`, `VS_SESSION_PRELUDE=whole`, eve = atom.broker `release/eve-0.9.3.2` @ 84bfc7c81 (`VS_EVE_ROOT`), dev image
+**ae8b9e05** (tree bb6eac12), wasmtime 45.0.1, fresh dir: rc 1 after 390 s.
+
+- **1,828 forms compiled** (V rows; the wall was form 803), pages 3025 at the last V row
+  (`#'eve.flat.chunk/pg-map-conj`). `eve.host/lock-slot` and everything `(defcore)` writes are behind it.
+- **15 E rows**, none a macro's:
+  - stage 2 x5 `vs-analyze: unsupported form ? (the analyzer has no rule for this form yet)`;
+  - stage 2 x5 `Unable to resolve symbol: buf in this context` · x1 `Unable to resolve symbol: IBuf in this context`;
+  - stage 2 x1 `vs-analyze: unsupported form catch`;
+  - stage 5 x3 `clo-<hash>` (`clo-a3eb723547ebe9de`, `clo-22e7428860bbd8bf`, `clo-7a6a025b1d7dc8f9`: a closure body
+    the load did not find).
+- then the host died: `thread '<unnamed>' panicked at crates/wasmtime/src/runtime/store.rs:2556:17: assertion failed:
+  fault.is_none()` — a wasmtime panic inside vs-embed, not a trap of the image. Not diagnosed.
+
+Not diagnosed further here; each is a unit of its own with its probe still to be cut small. `IBuf` / `buf` read like
+eve's `.cljc` taking a branch VS has no arm for (the lane-m VERDICT's boundary: `eve.flat.chunk` has no VS arm, VS reads
+`:clj`) — unverified; the form texts are in the kept session dir's staged prelude at those form indices.
+
+## State at the end of session 2 (tree d8ec1a54 + this file), for whoever picks the lane up
+
+| # | acceptance | status |
+|---|---|---|
+| 1 | `s1.vs` under plain `bin/vs run` | **PASS** (no env; first run on a box links the macro image, 618 s here; then 1.9 s) |
+| 2 | `flat1.vs` compiles and runs to `equal? true` | **NO** — the macro wall is passed (1,828 forms); 15 E rows and a wasmtime panic remain (above) |
+| 3 | eve's `:vs` row, `bb test:vs` | not attempted |
+| 4 | no regression in the shipped pair | nothing landed: every fix lives in kernel-port records + the launcher; the shipped pair's bytes are unchanged, its land SPEED-GATE has not been run over these records |
+
+Fixed and measured this session (each with its records, controls and receipts in its commit):
+b7ca915c + f75a57d9 a core fn read as a value by a loaded record · 1195b4b7 the unresolved-name ledger's hang ·
+3dbc297a … bb6eac12 the macro block's load (a stopgap) · 39f90554 THE MACRO ROUTE (the launcher) ·
+vs-embed's `M <pages> <region counter>` trap line · `tools/ndefn.sh` (several kernel-port defns a pass).
+
+Open, in the order this session would take them:
+1. **The top-level unrolling, Clojure's rule** (`CLOJURE-MACROS.md` §2) in place of `ses_fnblock_p`'s shape test: an
+   `analyzer.vs` entry (a compiler-file mint — check its builder equivalence first: the handoff's reader.vs note) and
+   the per-form loop in `boot.vs ses_unit`. Awaiting the operator's word (asked ~11:40 PM ET).
+2. The 15 E rows and the wasmtime panic above, each cut to a small probe first.
+3. `VS_SESSION_PRELUDE=whole` is still a switch: the default filter drops the file's required libraries and their defs
+   never reach the dump (handoff item 3). With the hang gone the filter's reason is gone too — measure the whole prelude
+   as the default once item 2's E rows are zero.
+4. The macro image's first link sits at 618 s against `byform-link`'s 694 s TWO-TIMES STOP; S1 (a) — landing the image
+   beside the pair — removes the link from the user's first compile. A landing-procedure change: the operator's.
+5. A landing of these records and the land's SPEED-GATE (acceptance 4), then eve's `:vs` row.
+6. Not measured: a private macro used from another namespace; a macro body reading state an earlier top-level CALL
+   made (Clojure runs it; a compile here does not) — `CLOJURE-MACROS.md` §2.
