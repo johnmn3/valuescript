@@ -8894,6 +8894,7 @@
        ;; a line view (a struct block, type byte 26) IS counted: its line count (the offsets scan)
       (wasm/when (tupp x) (wasm/return (cbox_i32 (seqn x 4))))
       (wasm/when (lvp x) (wasm/return (cbox_i32 (seqn x 5))))
+      (wasm/when (fmp x) (wasm/return (cbox_i32 (fm_count x))))   ;; a flat map: its rows (RACE-NK FLAT U1)
       (wasm/when (wasm/= (k7tb0 x) 26) (pthrow_nocount_t x))
        (len_any x))
      ;; str, 1-arg — c5_str/-c5-str1: nil -> "", a string itself, a number its
@@ -13709,6 +13710,8 @@
          (wasm/when k (wasm/return (wide_seq x k out)))   ;; sequential
          (wasm/when (mapp x) (wasm/return (wide_map x out)))   ;; a map · a set
          (wasm/when (lrp x) (wasm/return (wide_lr x out)))   ;; a LineRange: the seq of its lines (c-speed U2.1 K4p)
+         ;; a flat map (RACE-NK FLAT U1): its HAMT's hash — $wide_map's fold equals $wide_items_unord's over the entries
+         (wasm/when (fmp x) (wasm/set! buf (fm_items x)) (wasm/return (wide_items_unord buf (seqkind buf) out)))
          (wide_ident x out)))
      ;; hash-ordered-coll of a sequential: the fold of its wide hash — a LineRange's over its lines, walked in place
      ;; ($wide_lr; c-speed U2.1 K4p: rt-hash-ordered hands it over unrealized)
@@ -22439,6 +22442,7 @@
                (wasm/br l)))
            (wasm/return v))
          (wasm/when (lrp c) (wasm/return (lr_items c)))   ;; a LineRange: its lines (c-speed U2.1 K4p)
+         (wasm/when (fmp c) (wasm/return (fm_items c)))   ;; a flat map: its entries in its order (RACE-NK FLAT U1)
          (pthrow_iseq c)   ;; (UP1 A3) a trap before
          (wasm/unreachable)))
      ;; the items of a kernel LIST as a builder of its node values, walked ONCE (list_head_off → list_node_next,
@@ -25899,8 +25903,8 @@
        (box_bool (wasm/bit-or (wasm/= (ktag x) 18) (wasm/bit-and (acc_is x) (wasm/zero? (arr_kind x))))))
      (wasm/defn listq [x]
        (box_bool (wasm/= (ktag x) 19)))
-     (wasm/defn mapq [x]   ;; a deftype instance is no map (UP1 finish unit 5, $typed_kind 2)
-       (box_bool (wasm/bit-and (wasm/= (ktag x) 237) (wasm/not= (typed_kind x) 2))))
+     (wasm/defn mapq [x]   ;; a deftype instance is no map (UP1 finish unit 5, $typed_kind 2); a flat map is (RACE-NK FLAT U1)
+       (box_bool (wasm/bit-or (wasm/bit-and (wasm/= (ktag x) 237) (wasm/not= (typed_kind x) 2)) (fmp x))))
      (wasm/defn setq [x]
        (box_bool (wasm/= (ktag x) 238)))
      (wasm/defn collq [x]
@@ -25910,7 +25914,7 @@
          (wasm/when (arr_kind x) (wasm/return (box_bool 0)))   ;; a typed array (UP1 finish unit 7)
          (box_bool
            (wasm/bit-or (wasm/bit-or (wasm/= t 18) (wasm/= t 19))
-             (wasm/bit-or (wasm/bit-or (wasm/= t 237) (wasm/= t 238)) (acc_is x))))))
+             (wasm/bit-or (wasm/bit-or (wasm/= t 237) (wasm/= t 238)) (wasm/bit-or (acc_is x) (fmp x)))))))   ;; a flat map (RACE-NK FLAT U1)
      (wasm/defn someq [x]
        (box_bool (wasm/zero? (nilp x))))
      (wasm/defn trueq [x]
@@ -26006,6 +26010,41 @@
      ;; the registry keys of core.vs's LV hooks, installed at the first view build (names no program spells)
      (wasm/defn- lv_line_key [] (scat (mklit (wasm/i64-const "0x656e696c2d737620") (wasm/i64-const "0x696c2d776569762d") 16) (mklit (wasm/i64-const "0x656e") 0 2)))
      (wasm/defn- lv_count_key [] (scat (mklit (wasm/i64-const "0x656e696c2d737620") (wasm/i64-const "0x6f632d776569762d") 16) (mklit (wasm/i64-const "0x746e75") 0 3)))
+     ;; ── RACE-NK FLAT U1: THE FLAT MAP IN THE ROWS (race-nk/flat/lanes/U1-vs-full-api.md) ── A FlatMap (core.vs, the
+     ;; FlatMap section) is a struct block of two string leaves (an eve EVS1 chunk, the order its HAMT iterates in) under
+     ;; the word of "vs.core/FlatMap" ($tw_name: -1434574442 — $tw_name's rule run offline reproduces LineView's
+     ;; -254797750 and LineRange's 478718277 above, race-nk/flat/u1). It answers as the HAMT of its entries does, order
+     ;; included: the rows that take a map's items ($pitems), its hash ($wide_of), its count ($cnt) and its `=` ($eqv_m)
+     ;; ask core.vs's hooks, which its builder installs before the first one exists (flat-map-hooks!); map? and coll? are
+     ;; true of it. $fmp, the test (a shape of two ref fields: T_SSHAPE @+256, two 16-B fields end at +297):
+     (wasm/defn- fmp [x]
+       (wasm/let [sh 0]
+         (wasm/when (wasm/<u x 65536) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ x 264) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/i32-load x) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load x :offset 4) -1434574442) (wasm/return 0))
+         (wasm/when (wasm/not= (k7_tag x) 26) (wasm/return 0))
+         (wasm/set! sh (kernel/struct_shape x))
+         (wasm/when (wasm/<u sh 65536) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ sh 297) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/not= (k7_tag sh) 29) (wasm/return 0))
+         (wasm/when (wasm/not= (kernel/shape_count sh) 2) (wasm/return 0))
+         (wasm/bit-and (wasm/= (kernel/shape_field_type sh 0) 4) (wasm/= (kernel/shape_field_type sh 1) 4))))
+     ;; the hooks' registry keys (names no program spells): " vs-flat-map-items" · " vs-flat-map-count" · " vs-flat-map-eq"
+     (wasm/defn- fm_items_key [] (scat (mklit (wasm/i64-const "0x74616c662d737620") (wasm/i64-const "0x6574692d70616d2d") 16) (mklit (wasm/i64-const "0x736d") 0 2)))
+     (wasm/defn- fm_count_key [] (scat (mklit (wasm/i64-const "0x74616c662d737620") (wasm/i64-const "0x756f632d70616d2d") 16) (mklit (wasm/i64-const "0x746e") 0 2)))
+     (wasm/defn- fm_eq_key [] (mklit (wasm/i64-const "0x74616c662d737620") (wasm/i64-const "0x71652d70616d2d") 15))
+     ;; a hook is the builder's: a flat map with none is a corrupt registry, and traps (loud, never a guess)
+     (wasm/defn- fm_hook [k]
+       (wasm/let [h 0]
+         (wasm/set! h (vars/vr-find-str k))
+         (wasm/when (wasm/zero? h) (wasm/unreachable))
+         h))
+     ;; its entries in its order, a fresh kernel VEC (core.vs flat-map-items: what $pitems answers for the HAMT) · its rows
+     ;; · its `=` with y (either side the flat map; strict as $eqv_m's), as a raw 0/1
+     (wasm/defn- fm_items [x] (pcall1 (fm_hook (fm_items_key)) x))
+     (wasm/defn- fm_count [x] (uzp (pcall1 (fm_hook (fm_count_key)) x)))
+     (wasm/defn- fm_eq [a b strict] (truthy1 (pcall3 (fm_hook (fm_eq_key)) a b (box_bool strict))))
      ;; a view's line count: core's count hook (the offsets scan; no string materialised), else the native
      ;; walk of $lr_eol over [lo, lim)
      (wasm/defn- lv_count [x]
@@ -26359,7 +26398,10 @@
                (wasm/br l)))
            (wasm/return 1))
          (wasm/when (wasm/bit-or (mapp a) (mapp b))
-           (wasm/when (wasm/zero? (wasm/bit-and (mapp a) (mapp b))) (wasm/return 0))
+           (wasm/when (wasm/zero? (wasm/bit-and (mapp a) (mapp b)))
+             ;; a flat map against a map: entry by entry, as the HAMT of its entries would be (RACE-NK FLAT U1)
+             (wasm/when (wasm/bit-or (fmp a) (fmp b)) (wasm/return (fm_eq a b strict)))
+             (wasm/return 0))
            ;; a deftype instance is `=` to itself only, as Clojure's Object.equals (UP1 finish unit 5, $typed_kind 2)
            (wasm/when (wasm/bit-or (wasm/= (typed_kind a) 2) (wasm/= (typed_kind b) 2)) (wasm/return 0))
            ;; a SET is never `=` to a MAP, as in Clojure: a knc set IS a map root ($setof), each member stored as an
@@ -26387,6 +26429,8 @@
          (wasm/set! r (wasm/if strict (peq a b) (eq_raw a b)))   ;; two numbers by Numbers.equal (UP1 A2 slices 4, 5)
          ;; two LineRanges (c-speed U2.1 K4p): line by line; a struct is otherwise `=` to itself only
          (wasm/when (wasm/zero? r) (wasm/when (lrp a) (wasm/when (lrp b) (wasm/return (lr_eq2 a b)))))
+         ;; two flat maps (RACE-NK FLAT U1): entry by entry
+         (wasm/when (wasm/zero? r) (wasm/when (fmp a) (wasm/when (fmp b) (wasm/return (fm_eq a b strict)))))
          r))
      (wasm/defn- eqv_raw [a b] (eqv_m a b 0))
      (wasm/defn fa5eq {:export "prog:vs.core/num-equals/2"} [a b] (box_bool (eqv_m a b 1)))
