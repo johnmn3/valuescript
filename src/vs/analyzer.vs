@@ -6800,7 +6800,10 @@
                                   (let [b (loop [b (unchecked-inc a)]
                                             (if (< b hi)
                                               (let [ha (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left a 2)))))) hb (unchecked-add rec (unchecked-multiply 24 (long (mmap/i32 (unchecked-add ro (bit-shift-left b 2))))))
-                                                    ca (if (>= bi 15) (long (mmap/u8 (unchecked-add ha 15))) (bit-or (long (mmap/u8 (unchecked-add ha bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add ha bi) 1))) 8)))
+                                    ")
+;; the second half of __row-flat's text: one string constant of ~16 KB made the builder's own `core` verb fault
+;; (race-nk LOG 2026-11-17, R9: out of bounds at 0x64656b63); rd-helper-text joins the two, the text unchanged
+(def rd-tpl-vsf2 "                ca (if (>= bi 15) (long (mmap/u8 (unchecked-add ha 15))) (bit-or (long (mmap/u8 (unchecked-add ha bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add ha bi) 1))) 8)))
                                                     cb (if (>= bi 15) (long (mmap/u8 (unchecked-add hb 15))) (bit-or (long (mmap/u8 (unchecked-add hb bi))) (bit-shift-left (long (mmap/u8 (unchecked-add (unchecked-add hb bi) 1))) 8)))]
                                                 (if (= (bit-and (bit-shift-right ca bo) 31) (bit-and (bit-shift-right cb bo) 31)) (recur (unchecked-inc b)) b))
                                               b))]
@@ -6883,7 +6886,7 @@
 (def rd-tpl-vsf-off "(defn __row-flat [w0] nil) ")
 (def rd-fc-on (atom false))
 (defn rd-cat4 [a b c d] (str a b c d))
-(defn rd-helper-text [] (str (if (deref rd-fc-on) rd-tpl-vsf rd-tpl-vsf-off) (rd-cat4 (rd-cat4 (rd-cat4 rd-tpl-0 rd-tpl-1 rd-tpl-2 rd-tpl-3) (rd-cat4 rd-tpl-4 rd-tpl-5 rd-tpl-6 rd-tpl-7) (rd-cat4 rd-tpl-8 rd-tpl-9 rd-tpl-10 rd-tpl-11) (rd-cat4 rd-tpl-12 rd-tpl-13 rd-tpl-14 rd-tpl-15)) (rd-cat4 (rd-cat4 rd-tpl-16 rd-tpl-17 rd-tpl-18 rd-tpl-19) (rd-cat4 rd-tpl-20 rd-tpl-21 rd-tpl-22 "") "" "") "" "")))
+(defn rd-helper-text [] (str (if (deref rd-fc-on) (str rd-tpl-vsf rd-tpl-vsf2) rd-tpl-vsf-off) (rd-cat4 (rd-cat4 (rd-cat4 rd-tpl-0 rd-tpl-1 rd-tpl-2 rd-tpl-3) (rd-cat4 rd-tpl-4 rd-tpl-5 rd-tpl-6 rd-tpl-7) (rd-cat4 rd-tpl-8 rd-tpl-9 rd-tpl-10 rd-tpl-11) (rd-cat4 rd-tpl-12 rd-tpl-13 rd-tpl-14 rd-tpl-15)) (rd-cat4 (rd-cat4 rd-tpl-16 rd-tpl-17 rd-tpl-18 rd-tpl-19) (rd-cat4 rd-tpl-20 rd-tpl-21 rd-tpl-22 "") "" "") "" "")))
 
 (def rd-vars (atom nil))
 (def rd-forms (atom []))
