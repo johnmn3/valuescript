@@ -8224,20 +8224,33 @@
      ;; name that no def of the unit binds is THROWN, the trip's payload Clojure's message — `Unable to resolve symbol:
      ;; <bare> in this context` — which the stage-2 catch prints as `X 2 0 <pages> <message>`, rc 75. Names match by
      ;; their QUALIFIED spelling, so a def made before an ns form re-enters its namespace (a fresh NsContext) binds.
-     ;; The ledger is two kernel VECs — pending (qualified · bare, interleaved) and defined (qualified) — appended in
-     ;; place ($vjl keeps the root) and rooted in the var registry under keys no symbol spells (a leading space): this
-     ;; WAT is global-free and the header bands are full. A process whose compile arm never ran (the REPL, a program
-     ;; that links the analyzer) has no roots, so both notes are no-ops there.
+     ;; The ledger is two kernel VECs — pending (qualified · bare, interleaved) and defined (qualified) — rooted in the
+     ;; var registry under keys no symbol spells (a leading space): this WAT is global-free and the header bands are
+     ;; full. A process whose compile arm never ran (the REPL, a program that links the analyzer) has no roots, so both
+     ;; notes are no-ops there.
+     ;; A PUBLISHED ROOT IS NEVER WRITTEN AGAIN (the macro lane, 2026-11-17): each note is the PERSISTENT conj and its own
+     ;; publication ($unr_add). A registry root is an atom's value, and an atom's write compares the CONTENT image of the
+     ;; value it replaces with the image its slot took at publication (atom.vs atom_cas, eve.vs slot_store_root). The
+     ;; ledger was appended in place ($vjl, which keeps a root with room): the second note onto one root changed its image
+     ;; under the slot, and the next write of that key — $unrarm's re-arm — lost its CAS for ever, each attempt noting two
+     ;; blocks in THE TALLY's log. A whole-file compile arms once and never met it; THE SESSION re-arms after a form whose
+     ;; stage 2 failed (boot.vs, the E row's arm), and $unrnote appends twice. MEASURED (dev image f7201240, the session
+     ;; compile): `(defn g [x] (h x))` before `h`'s def spun to the kill with no E row; the eve prelude's eve.host/lock-slot
+     ;; (form 804, VS_SESSION_PRELUDE=whole) the same until the slab was spent — trap `unreachable` in tally.vs tl_chunk
+     ;; <- tl_log_note <- alloc_block <- k_extcid <- kcas <- vars vr_store <- vr-set <- unrarm, `M 32753 2048` (every
+     ;; region claimed), 318 s.
      (wasm/defn- unr_kp [] (mklit (wasm/i64-const "0x65726e752f737620") 110386941292403 14))   ;; " vs/unresolved"
      (wasm/defn- unr_kd [] (mklit (wasm/i64-const "0x696665642f737620") 6579566 11))   ;; " vs/defined"
      (wasm/defn unrarm {:return :none} []
        (wasm/drop (vars/vr-set (unr_kp) (vec_create)))
        (wasm/drop (vars/vr-set (unr_kd) (vec_create))))
-     ;; $unr_add [key root x] — x conj'd onto the ledger VEC `root` (registry key `key`), re-rooted should the root move
+     ;; $unr_add [key root x] — the ledger VEC `root` (registry key `key`) with x conj'd, published: the persistent conj
+     ;; (a new root; `root` keeps the content its slot's image names), then the key's write
      (wasm/defn- unr_add {:return :none} [k v x]
        (wasm/let [r 0]
-         (wasm/set! r (vjl v x))
-         (wasm/when (wasm/not= r v) (wasm/drop (vars/vr-set k r)))))
+         (wasm/set! r (vec_conj v x))
+         (wasm/when (wasm/< r 0) (oom_vec))
+         (wasm/drop (vars/vr-set k r))))
      ;; __vs-noteUnresolved [qualified bare] — a u.f2 GROUND row (ground.json) — nil
      (wasm/defn unrnote [q nm]
        (wasm/let [k 0 v 0 qs 0 ns 0]
