@@ -627,3 +627,13 @@ compile with no trap. So the reading works and the image's link walk dies in the
   out of this pair by a reverse 3-way apply (clean): the kernel sources are R8's exactly, and against R8's tree what
   remains is this integration — analyzer.vs 59 lines (U1), core.vs 22 (CP3, the struct-key line), program_runtime.vs 202
   (the struct-value arms, $sst_p without tuples). They return with race-nk's R9 landing (a revert of this revert).
+- 4:22 PM ET — **run 8 (CP5c): THE TRAP IS GONE.** With the four post-R8 commits held out, the landed builder 808b22d4
+  passes the `core` verb and both symtab verifications (valuescript.wasm 808b22d4b21c8a9e 9,574 rows · valuescript-core.wasm
+  50db8eca5d81974f 4,072 rows · OK) — so the trap was in the 1brc line's unlanded post-R8 delta (U4b and/or the two
+  fixes), not in this integration. Ports re-encoded (program_runtime 476 s), mint 637 s, check 10,252 · stale 0 · doubled
+  0, link 328 s. The land stopped at the SPEED GATE: new 808b22d4 6.67 s · previous R8 8b8f1407 6.41 s · ratio 1.04
+  (tolerance 1.034) — its runs: new 7.23 / 6.67 / 6.68, previous 7.46 / 6.41 / 6.58 (run 1 the other way, run 3 1.015).
+  Re-deriving with 7 interleaved runs (race-nk re-derived R8's own STOP as a phantom, 5 rounds 1.01).
+- For race-nk (their R9): a pair that carries 45ce1f70c + a868116ad (U4b) / 27a67560a / 68a42064c over this toolchain
+  linked builders that trap in the link stage (`core` verb, 0x64656b63) in every configuration measured here (CP5 runs
+  4-7, probes A-I) — which of the four is to be settled by a probe pair before R9 lands.
