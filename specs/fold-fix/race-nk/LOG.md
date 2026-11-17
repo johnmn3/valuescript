@@ -656,3 +656,32 @@ no fold store, so it profiled a different run).
 REPEAT (results/r6b-repeat-bars.txt; best of 9 interleaved, load1 0.33-0.38): vanilla v500k 32.0 / 31.7 · m5 31.6 / 32.4
 (median 32.2 / 34.7) · cfast v500k 10.7 / 8.8 · m5 84.9 / 28.1 (median 87.3 / 34.5). Bar 4 repeats: m5 1w beats C 2.7×;
 m5 4w 1.15× off on best, level on median; v500k 3.0× off.
+
+## 2026-11-16 9:50 PM ET — what the residue is made of (receipts for the next unit); no change landed
+Provenance: valuescript 1brc-race-nice-keller b9182b44b (R6 pair 572b9cd1 + the run-begin split); box rebooted at 9:37 PM
+ET (files intact); perf over the cached module with VS_MESH_PROFILER=perfmap; kernel function names recovered by
+matching each linked function's opcode shape to kernel.wasm's exports (kmap: 733 of the first 1,439).
+- A REPEAT RUN (m5 4w, 30 runs; wasm samples, inclusive): the format form 26.8% · THE TALLY's scope close 26% (32%
+  counting keep/hold) · def interning 15% · seal_block 15% (SHA-256 compression 9.6% self) · the fold hit 13.7%
+  (rt-row-map 11.6%) · the specimen's phases line 11.3%. Outside the host's own timeline ~3 ms a run (exec + engine:
+  `vs-embed mesh -h` 1.64 ms).
+- SHA-256 (kernel sha_compress) is already K1-INLINE (the keystream flag read inline; with it off each access is a plain
+  load): what it costs is the arithmetic over each seal's image (32 B a slot, eve's content-ID format). Before the
+  run-begin split, 29% of all SHA time was rt-hold-reset's seals on every run; now in the snapshot.
+- A TOP-LEVEL DEF costs 111-123 µs, a DEFN 161-300 µs (bin/defmb.vs, 50 each, 6 runs). 43% is prog-h-ns-intern!'s
+  swap of the namespace database (4 nested persistent assocs, each node sealed). The database is tiny (1 namespace,
+  4 state keys): the cost is per-operation machinery (place-swap!'s pin/try/closures, a tally scope cycle per call),
+  not the size hashed. A batched AOT-style intern is not reachable from a form-by-form compile (the analyzer never
+  sees later forms), and a deferred runtime intern breaks cross-thread visibility — not attempted.
+- ITERATING A MAP (407 entries, bin/redmb.vs, bin/entmb.vs): (count (seq m)) 3,541 µs = 8.7 µs an entry (lazy-run
+  closures + an entry vector sealed per step); (reduce f 0 m) 2.8 µs an entry; reduce-kv 2.7; [k v] destructuring adds
+  only ~0.3. Fusing (reduce + 0 (map g (vals m))) saves ~12% — not worth an analyzer rule on its own.
+- PHANTOM RULED OUT: R5's "fresh copy first run fold 65 ms" was not the store's cost. Interleaved, store off vs
+  miss+put (the entry deleted each time), m5 4w, 9 each: wall best 66.2 / 65.3, fold best 44 / 43 — level.
+- rt-row-map (this lane's R1 code): per station a key leaf, a 256-B scratch allocated and freed, four boxed numbers and
+  a sealed 4-slot vector, then one bulk HAMT build. Hoisting the scratch saves ~400 alloc/free pairs (estimate
+  ~0.4 ms); it rides the next kernel-port landing, not one of its own.
+THE LEVER that is left is the per-operation constant factor of the runtime, chiefly THE TALLY's scope cycle (~1.3 µs
+a cycle, K1 INLINE's own measurement: "a scope cycle 1,269 -> 2,296" ns), paid by every call that allocates. It is the
+memory model's core (rule 12, the 2026-10-17/20 rulings); a change there is its own unit with docs/memory-model.md read
+first, not an opportunistic edit from this lane.
