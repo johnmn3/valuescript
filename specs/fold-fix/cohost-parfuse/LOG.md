@@ -233,3 +233,18 @@ and :14012-14017 records the same wall for session values (`(let [g pf4] (g 5 6 
 (program_runtime.vs `calln`, line 25064): a name-leaf callee at 4+ args dispatched by (name, argc) through the core's
 by-name apply instead of the arity error — a kernel-port edit (re-encode + landing), its own unit with its own probe
 (amprobe), NOT in CP1 (frozen). Until then cohost leaves the `alter-meta!` row out (4cfcdb788), as on 11-07.
+
+## 2026-11-16 8:33 PM ET — P3 DIED at compile (rc 75); CP1 stopped 40 s into its mint and re-frozen
+- P3 (twin core + vanilla body in cohost.core, cohost 4cfcdb788 = f1e6ade + the alter-meta! drop, pair 16, VS_RUNG=why):
+  `COMPILE rc=75 wall=737.5s`, `X 2 0 6737 Unable to resolve symbol: refer in this context`. Cause read at the source:
+  f1e6ade moved patch 0002's fix into a `#?(:vs …)` arm of adapter.cljc `:refer!`, and pair 16's reader selects no
+  `:vs` (rc-feature? knows "default", "clj", the dialect): the arm falls to `:default`'s `(apply refer …)`. RECONCILE:
+  the operator's collation lane measured the same failure on its pair 6b17a632 and fixed the producer —
+  valuescript `claude/pensive-einstein-3n121g` f484f35dd ("reader: :vs is ValueScript's own reader-conditional feature",
+  one line in `rc-feature?` + test/vs/reader_cond_vs_feature_test.vs). Not on the 1brc lineage.
+- Rule 22: the chain launched CP1 on P3's death; I stopped it at 0:40 into `mint-universe` (nothing written that
+  survives) to carry the fix. Cherry-picked f484f35dd onto this branch (reader.vs `rc-feature?`; COOP posting: that form
+  is in neither 1BRC lane's list). eac6bb1b5 (host-root dialect) is NOT taken: no cohost form the twin path compiles puts
+  a `:clj` arm ahead of `:vs`.
+- **CP1 change list, re-frozen: the records refresh + U1 (770fc7da4) + the `:vs` reader feature (f484f35dd).**
+  CP1's consumers: P1 (U1's gate), the no-regression vanilla bars, amprobe, and P3 re-run on CP1.
