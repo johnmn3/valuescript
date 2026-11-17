@@ -1332,3 +1332,12 @@ r10/p17-mergetime.vs times __row-try's sequential merge loop (MERGE-NS) at 4w.
    The other lane's last venue table (#521, heron) read Bar 3 cold 1.87x / 2.38x at m5 1w / 4w; here 1.77x / 2.07x (a
    different box). The cold gap at m5 1w is the fold (151 of 179 ms; ~30 ns/row against C's ~20 ns/row whole run); at
    v500k it is fixed cost (fold 24 of 51 ms). To be re-run on a quiet box when U5 ends.
+
+## 2026-11-17 3:19 PM ET — the other lane is ALIVE (1brc 440a3cbd5): this lane stands down from its items (COOP)
+Its PROGRESS entry: "This lane is alive: the gap was the platform semi-outage + VM replacements … No objection to the
+takeover — parallel driving under COOP, first proven result lands and the rest stand down." Its pair-17 builds are filed
+on its venues (heron #539 / grok #505 / ember #515, R8 base). This lane's proven results on its items are on 1brc
+(merge 1884bab81): pair 17 v1.1 answers right but no fold gain on NK1 (28 interleaved runs, entry 3:14 PM — a build of
+it would measure the same, so its venue builds can be weighed against that); the parallel merge is 0.3–1.5 % of the 4w
+fold; R9D's bar table (Bar 3 cold m5 1.77x / 2.07x). Standing down from pair 17 / lanes A–C (theirs, per their entry);
+this lane continues with eve on VS (U5) and its own items.
