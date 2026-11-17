@@ -605,11 +605,20 @@
     (swap! ev/ctx assoc :*e e)
     (if (and (vs.core/rt-thrown? r) (ev/output-limit-abort? e)) (assoc res :abort true) res)))
 
+(defn- form-val
+  "the reader form f as data, its auto-resolved keywords (::k, ::alias/k) resolved first against THE SESSION's
+   namespace — the analyzer's own rule (vs.analyzer/auto-kw-normalize over this namespace's context). ev/form-val
+   alone resolves them against the program's namespace table, which holds no alias a session's require made:
+   MEASURED, `(require '[clojure.string :as s])` then `::s/x`, and a required library whose body names `::io/file`
+   after `[cohost.io :as io]`, each stopped with \"Invalid token\"; cohost.shim did not load."
+  [f]
+  (ev/form-val (vs.analyzer/auto-kw-normalize f (nsc-for (ev/current-ns)))))
+
 (defn eval-form
   "one reader form -> a result map"
   [f]
   (ev/reset-frames!)
-  (let [v (ev/form-val f)
+  (let [v (form-val f)
         h (head-name v)
         res (cond
               (= h "ns")
@@ -750,7 +759,7 @@
   "one reader form in the current namespace -> its value, evaluated as eval-form evaluates one (the REPL's `ns`; the
    compiler's analyzer, then the evaluator), a failure raised"
   [f]
-  (let [v (ev/form-val f)]
+  (let [v (form-val f)]
     (if (= (head-name v) "ns")
       (let [r (vs.core/rt-try-any (fn [] (eval-ns-form! f v)))]
         (if (caught? r) (raise! :eval r) nil))
