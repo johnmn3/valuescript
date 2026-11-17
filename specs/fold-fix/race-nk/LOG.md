@@ -245,3 +245,281 @@ interleaved, load1 0.99–1.23 at the best runs, input set NK1, every hash = cfa
 | 2 | best fold ≤1.1× bench_stream | v500k 0.69× / 1.12×; m5 0.50× / 0.44× | 3 of 4 PASS; v500k 4w 1.12× (0.3 ms over) | v500k 1.11× / 1.67× |
 | 3 | cfast parity | m5 2.33× / 3.39× | FAIL | 3.4× / 6.4× |
 | 4 | — | not measured | — | — |
+
+## 2026-11-16 4:30 PM ET — Step 1: where the v500k 4w fold's last ms go; R3 change list (frozen)
+- Phase timing (probe p7: R2 helpers verbatim, main-thread marks; worker clocks are per-instance, only their durations
+  are comparable): from the site, 0.6 ms prelude (take + tail), 4 units of 5–12 ms (125k rows each; the spread is the
+  box), ~1 ms dispatch, merge 0.25 ms, rt-row-map 3.2 ms, give 0.16 ms.
+- perf (vanilla R2, v500k 4w, 20 kHz, VS_MESH_PROFILER=perfmap): the site form's main-thread samples split ~half
+  helper/capture defs (prog-h-def-meta! → def-var! → ns-intern! → ns-update! → place-swap! → rt-passoc / hm_assoc_off;
+  merge, kvmap-own, list for the defn meta) and half __row-try (rt-row-map 97 of 151: vec_from_slots 52 → seal_block /
+  SHA-256). Leaf w198 (SHA-256 compress) is ~19 % of the site form.
+- The 16 ROW helpers are a constant text (rd-helper-text) the analyzer emits INTO each site form as defns, so every fold
+  interns 16 vars through the namespace db inside its own window. Probe p8a/p8b (R2 pair, v500k 4w, 7 interleaved runs,
+  output hash equal): defs inside the window min 18 / median 18 ms; the same helpers bound by one `let`, min 12 / median
+  16. m5: 1w 162–178 (defs) vs 154–162 (let); 4w 52–80 vs 57–75 — the scan is no slower as a closure.
+- muse's pair 14 (origin/1brc 0090a5d17, PAIR14-SEQFIX: vs-seq's HAMT arm in two passes; their fmtp2 medians seq-only
+  2,305 → 1,609 µs, walk-keys 16,094 → 10,560) merged into this branch (553fec550) at the operator's word.
+R3 change list (frozen): (1) ROWLET — r3/apply_rowlet_an.py: rd-site-form-row binds every helper but __row-pool as a
+local of the site's def (`(def S (let [<helpers>] <guarded fast path>))`; __row-pool stays a var, the window pool a
+re-evaluated site reuses); (2) PAIR14-SEQFIX — r3/apply_seqfix.py, muse's applier verbatim. Precheck in the clone
+(R2's records, core_vars pinned): stale 2 (vs.analyzer/rd-site-form-row, vs.core/vs-seq), doubled 0, no kernel-port
+stale → one serial mint of analyzer.vs + core.vs, check, link, land. r3/r3-build.sh, r3/r3-chain.sh (bars through `vs`).
+Not in R3, named: the 3 capture defs (~0.5 ms; the chunk path's cap registry shares their names); rt-row-map's
+vector seals (moving them to pending only moves them into the HAMT seal).
+
+## 2026-11-16 4:42 PM ET — Step 2 (half): THE BOOT-SNAPSHOT PROBE — hello 25–45 ms → 5–7 ms, vanilla hashes = cfast
+What a program's boot is (perf, hello.vs, `vs-embed mesh`, 20 kHz): the linked `_start` is a prologue + a try_table whose
+body is 851 leaf relocations (`leg!buf` · memory.init · `leg!intern` · global.set — the transform's image globals) and
+117 core-form `leg:def.set`s, then `run-begin`, the program's own forms (each followed by `form-end`), `at-exit`.
+Outermost-frame samples: leg!intern 40 %, def.set/vr-set 32 %, run-begin's hold-reset 7 %, the program's forms ~6 %;
+leaf w198 (SHA-256 compress, the seals) ~35 %.
+Probe (measuring aid; snap/snapgen.py — tooling — and `vs-embed mesh` VS_MESH_SNAP=<file>, off unless set):
+snapgen splits `_start` at the `call run-begin` statement into `vs_boot` (prologue, relocations, core forms, then every
+mutable global — 1,380 for hello, 1,933 for vanilla — stored into the 16 KiB gap between the last active data segment
+and the TCB) and `vs_run` (same prologue and handler, run-begin onward); `vs_restore` loads the globals back. The host,
+when the file exists: every instance built (READY), the file mapped MAP_PRIVATE | MAP_FIXED over the shared memory,
+vs_thread_init (its REGION_CTR bump is monotone; it rewrites the worker count), GO, vs_restore, vs_run. When it does
+not: vs_boot, the memory's non-zero 4 KiB pages written sparse (temp + rename), vs_run.
+- hello: plain main_end 24.9 / 26.4 / 26.4 / 33.5 / 45.2 ms; restored 5.2 / 5.2 / 5.2 / 7.0 / 10.3 ms (interleaved, 1w);
+  the map itself 0.06–0.08 ms; the image 50.6 MB logical, 3.9 MB allocated (4.4 MB for vanilla).
+- vanilla R2 v500k: full-output hash = cfast's (9259dd6c5f124c92) plain and restored at 1w and 4w; exit 83.6–118.3 ms
+  plain vs 64.4–81.5 restored at 4w, 87.9–101.0 vs 65.6–114.3 at 1w (UNDER the R3 link's load — indicative only).
+- What boot reads from the host: neither args nor env (a run with QQQARGQQQ7 / SNAPPROBE_ENV=ZZZENVZZZ9: neither string
+  in the image). Two boots of the same config differ in ~53 k bytes: offset 592 (0x250) is the kernel's PAGE-CID SALT
+  (boot.vs:277–281, 32 bytes of WASI random_get, L14 C3) and the ~3.5 k 15-byte runs are the salted page CIDs. A restored
+  run therefore carries the snapshot run's salt — the salt cannot be redrawn after restore (the image's page CIDs are
+  salted with it). Named property, not a defect: per-cache-entry salt instead of per-process.
+Productization path (Step 2's unit, not yet built): the split done by wasm-threads/transform.py on the binary (no WAT
+round trip — the probe's drops the name section), the image keyed beside THE MESH RUN CACHE's cwasm by the module's
+sha256 + host build, 0600 in the user's cache dir, written once on a miss.
+
+## 2026-11-16 4:56 PM ET — PAIR R3 LANDED (ROWLET + PAIR14-SEQFIX); Bar 2 v500k 4w 19 → 17 ms, still 1.31× at best
+R3 = R2 + ROWLET (r3/apply_rowlet_an.py) + PAIR14-SEQFIX (muse's applier verbatim). Clone over R2's records: analyzer +
+core serial mint, records check stale 0 · doubled 0, link 6.2 min. First land STOPPED at its speed gate (new 7.92 s ·
+previous 7.58 s · 1.04, tolerance 1.034) on an idle box. CORRECTION (re-derived, FRESHNESS): the gate re-run standalone
+on the same two pairs (r3/sg2) read new 7.80 · previous 8.01 · 0.97 PASS — the previous pair's own best moved 7.58 →
+8.01 s (5.7 %) between the two gates, wider than the tolerance; the probe (toolchain/speed-probe.vs) touches neither
+change (scalar sha256: charCodeAt, int arrays, bit ops, recur). Re-land over the same link (r3/r3-land2.sh): SPEED-GATE
+new 4d2eb4ff 7.72 s · previous b35b5bb0 7.73 s · 1.00 PASS. Pins: builder 4d2eb4ff9ee3dc25, core 6c8559af483d086d,
+kernel 533eb891, runtime 7173432c. Published r3/pair (+MANIFEST.sha256); installed in this branch.
+The build clone's local commits R1–R3 were re-authored Claude <noreply@anthropic.com> by commit-tree over the same trees
+(40c90aded / 455d6f721 / 4258a9ee2; R3 landed from 4258a9ee2); the build scripts now commit as Claude.
+Bar table (results/r3-vs-bars.txt): `bin/vs mesh <file.vs> --workers N -- <data>`, best of 9, interleaved, load1
+1.11–1.26 at the best runs, input set NK1, every hash = cfast's.
+| row | best wall | ns/row | min / median fold (vanilla) · workers-ms (bench_stream) |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 95.2 / 89.1 | | 23 / 25 · 17 / 22 |
+| vanilla m5 1w / 4w | 228.3 / 134.1 | 45.7 / 26.8 | 155 / 169 · 55 / 72 |
+| bench_stream v500k 1w / 4w | 90.6 / 71.4 | | 33 / 35 · 13 / 21 |
+| bench_stream m5 1w / 4w | 366.4 / 171.6 | 73.3 / 34.3 | 304 / 318 · 108 / 131 |
+| cfast v500k 1w / 4w | 12.5 / 10.9 | | |
+| cfast m5 1w / 4w | 99.7 / 39.8 | 19.9 / 8.0 | |
+
+| bar | target | R3 via `vs` | verdict |
+|---|---|---|---|
+| 1 | m5 ≤113 ns/row 1w, ≤30 4w | 45.7 / 26.8 | PASS both |
+| 2 | best fold ≤1.1× bench_stream | v500k 0.70 / 1.31 (medians 0.71 / 1.05); m5 0.51 / 0.51 | 3 of 4; v500k 4w FAIL at best |
+| 3 | cfast parity at 5M+ | m5 2.29× / 3.37× | FAIL |
+| 4 | — | not measured | — |
+Bar 2 v500k 4w, the gap and its reason: vanilla's best fold moved 19 → 17 ms; bench_stream's best moved 17 → 13 ms in the
+same table (its median 21). The same program varies 17–28 ms run to run (A/B below); the spread is the four units —
+equal byte ranges that take 5–12 ms each (probe p7) — and bench_stream's 13 is its lucky round. Left in vanilla's fold
+beyond its units: rt-row-map 3.2 ms (54 % in the 407 vectors' two seals, 26 % the bulk HAMT build), 4 defs (3 capture
+defs + __row-pool) ~0.7 ms, prelude 0.6, merge 0.25. Even both cuts named (parallel finalize ~1.3 ms, caps as locals
+~0.7) leave ~15 vs 13: they ride the next pair, not a pair of their own.
+- Doorbell nap A/B (`vs-embed mesh` probe binary, VS_MESH_DB_NAP_US; vanilla R3 v500k 4w, 12 interleaved runs): cap 1 ms
+  17 20 20 20 22 23 26 28 … (min 17, median 21); cap 50 µs min 20, median 23 — no gain; reverted, not committed.
+
+## 2026-11-16 5:20 PM ET — Step 2 (other half): THE SCAN-CEILING PROBE — same algorithm, hand-shaped wasm: ~10–15 % at 1w
+ceiling/ceilgen.py (tooling; a measuring aid): the ROW scan the builder emits is one `loop` state machine of ten
+loop-carried i64 values (wasm2wat of vanilla R2: 2,998 lines, every address i64 then wrapped). The probe keeps the
+algorithm byte for byte — the SWAR `;`/newline words, the word hash, the branchless tenths parse, open addressing over
+the same 32-byte slots, the same answers (rows, -1, -2) — written as nested row / word / probe / compare loops with i32
+addresses (`$scan_ceiling`), and routes the typed __row-scan entry (func 9470, after its four-long unbox, locals
+107–110) to it; the generic entry and the rest of the module are untouched.
+- m5 output = cfast's (4ca733e3dfa80073) through the probe.
+- m5 fold ms, 7 interleaved runs each, `vs-embed mesh`, load1 ≤0.63: compiled 1w 160 162 162 165 166 194 200 (min 160,
+  median 165) vs hand-shaped 138 145 146 152 156 166 167 (min 138, median 152); 4w compiled 68 71 72 73 75 82 84 vs
+  hand-shaped 47 55 61 62 65 66 72.
+Reading: the compiled scan sits within ~10–15 % (1w) of the same algorithm's hand-shaped wasm — codegen is not where
+Bar 3's 2.3× lives. The hand version is 27.6 ns/row at 1w (138 ms / 5M) against cfast's 19.9 ns/row TOTAL. What is
+left for Bar 3: the fixed costs (boot ~20 ms → the snapshot; format 25–29 ms; the vs layer ~6 ms) and the scan's
+algorithm (16-byte SIMD delimiter search, fewer mispredicted word-loop exits), not its codegen.
+
+## 2026-11-16 5:28 PM ET — OPERATOR DIRECTION: eve flats, through eve, fast for every eve host
+John, 5:03–5:27 PM (verbatim): "Yeah, all that tallying and flushing - that's all part of the persistent allocator
+pipeline. That's why I thought it might be more efficient to just make eve flat values more efficient for our use-case,
+shipping bytes super fast between two points - basically valhala data." · "there's that whole 'eve actually runs in vs'
+thing, so we might as well lean into the flat values that will be coming into vs via eve once you get eve in here
+properly, right?" · "we're allowed to plug into an eve adapter our own faster impl of anything, right? Through the
+adapters." · "in general, I'd like you to make the eve version just go super fast and try to have everyone across the
+eve ecosystem benefit from those changes as much as possible."
+Read at the release tip (atom.broker release/eve-0.9.3.2 @ 86bf95cb8): adapters/README.md + doc/adopter-tiers.md §4
+"THE FAST SET — native seams a host plugs in instead" (a fast adapter may implement part of a feature and delegate the
+rest; conformance holds every replacement to the portable answer byte for byte). VS's adapters at the tip: core, crypto,
+crypto/vs-kernel, encoding, http, http-server, int32, process, region (a region = an address in linear memory: a
+`mmap/reserve!` window or a file mapped over one), slab-io, thread, types (VS deftypes read as VS's own typed maps).
+Eve's own suite still says `:vs "Wave 3 (plan §4): ValueScript does not expand eve-deftype at this pin"`
+(test/eve/flat/host_suite.cljc:180).
+Working rules from here: (1) a speedup lands at the most shared correct layer — eve's shared code first (every host
+gains), a host adapter only for a host capability; (2) fast adapters keep the portable answer byte for byte (eve's
+conformance); (3) every eve change is measured on VS AND at least one other host (the JVM is on this box; the Clojure CLI
+and bb are installed as needed); (4) eve changes ride my atom.broker branch, never the release branch.
+Replaces the plan of a VS-native flat kind (no stand-in beside eve, CLAUDE.md rule 26). Next unit after R4's table: EVE IN
+VS — the eve-deftype expansion path (the session compile's macro loading, its 65 refusals, the trap), then the flat
+probe on VS and the JVM, then eve flats at the fold → format handoff and as Step 4's cached value.
+
+## 2026-11-16 5:40 PM ET — PAIR R4 LANDED (EAGERMAP + NUMARITY) — format 25 → 12.5 ms; 5-operand + 25.7 → 3.0 µs
+Step 3's measurements (R3 pair, probes fmtp/nthp/plusp/seqp/semp, 1w, warm medians): vanilla's format is ~19 ms of
+map-str (407 entries) + 1.6 sort + 0.4 join + the MAIN line's vals reduce; a lazy (map f s) item costs ~24 µs
+((doall (map f s)) 407 items ~10 ms) against mapv's ~4; a string ~1.6–1.8 µs; (+ a x y z w) over generic values 25 µs
+by the spread row against 2.8 nested. perfmap profiling inflated the call-heavy format ~1.7× (40 vs 24 ms) and its
+tally-flush share did not survive an A/B: VS_TALLY_FLUSH=batched vs strict, 7 interleaved runs each, format 23–27 ms
+in both (hash equal) — a phantom of the profiler, not a cost.
+R4 = R3 + EAGERMAP (r4/apply_eagermap_an.py: at a program's root form, (map f c) as the collection of sort / sort-by /
+vec / set / clojure.string/join reads as (mapv f c); observables equal by probe semp.vs, every consumer, empty included)
++ NUMARITY (r4/apply_numarity_core.py: exact 5–8-operand rows for the nine fold names, nested as the 3/4 rows; lib
+members — core-set.tsv needs no row). Precheck stale 1 (vs.analyzer/rd-rewrite). Clone over R3's records: analyzer +
+core mint, link 6 min, land SPEED-GATE new e818d4d4 7.37 s · previous b35b5bb0 7.33 s · 1.01 PASS. Pins: builder
+e818d4d473ed1b88, core 49fd72fe922c1a9b, kernel 533eb891, runtime 7173432c. Published r4/pair; installed in this branch.
+The units' own checks (chain-r4.log): plusp p5-generic 3,027 µs / 1,000 calls (was 25,731); vanilla v500k 1w format-ms
+13 13 13 12 12 13 12 12 12 (was 23–33), hash 9259dd6c5f124c92 = cfast's.
+Bar table (results/r4-vs-bars.txt; `bin/vs mesh`, best of 9, interleaved, load1 1.15–1.22, NK1, every hash = cfast's):
+| row | best wall | ns/row | min / median fold · workers-ms |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 79.1 / 72.5 | | 22 / 23 · 15 / 20 |
+| vanilla m5 1w / 4w | 204.7 / 108.2 | 40.9 / 21.6 | 149 / 152 · 49 / 67 |
+| bench_stream v500k 1w / 4w | 86.7 / 70.7 | | 32 / 33 · 12 / 17 |
+| bench_stream m5 1w / 4w | 341.7 / 152.6 | 68.3 / 30.5 | 288 / 293 · 96 / 108 |
+| cfast v500k 1w / 4w | 11.5 / 9.9 | | |
+| cfast m5 1w / 4w | 93.9 / 31.0 | 18.8 / 6.2 | |
+
+| bar | target | R4 via `vs` | verdict |
+|---|---|---|---|
+| 1 | m5 ≤113 ns/row 1w, ≤30 4w | 40.9 / 21.6 | PASS both |
+| 2 | best fold ≤1.1× bench_stream | v500k 0.69 / 1.25 (medians 0.70 / 1.18); m5 0.52 / 0.51 | 3 of 4; v500k 4w FAIL |
+| 3 | cfast parity at 5M+ | m5 2.18× / 3.49× | FAIL |
+| 4 | — | not measured | — |
+Gap to 100 on Bar 2 v500k 4w: vanilla 15 vs bench_stream's best 12 (×1.1 = 13.2) — 1.8 ms. Named: rt-row-map's 3.2 ms
+(the eve-flats unit is where it goes, operator 5:03 PM), the 3 capture defs + __row-pool (~0.7 ms).
+CORRECTION (my 3:45 PM spike entry): "65 X rows (refused loads/traps)" — the 65 rows were all `X 4 0 0 0`, the `quit`
+stage's teardown trap the session compile tolerates (scripts/vs-wasm-leg compile_session's note). The failure was the
+image's `unreachable` trap before any `D 3` dump row. To be re-derived on the eve branch (claude/nice-keller-r7n2fz).
+
+## 2026-11-16 ~6:10 PM ET — EVE IN VS, first measurements (branch claude/nice-keller-r7n2fz)
+Setup: release/vs's seven vendoring commits cherry-picked onto the lane (5815b56d2 a6dc8cb9a c18838c8c 7593df3e0
+fd37bea23 0397d5618 1138a72d3; two package.json conflicts kept the lane's bin/vs), eve/eve pinned to the release tip
+86bf95cb8 and materialized by `git archive` (eve/, gitignored), cohost f0961074 as before; R4 merged; scripts/vs-wasm-leg
+gains VS_SESSION_KEEP=1 (a failed session compile keeps its rows). Hosts installed for the cross-host rule: babashka
+1.12.200, the Clojure CLI 1.12.3 (the box's JVM).
+- flat1.vs (eve.flat.chunk; prelude 720 KB, 69 namespaces), VS_CLI_HOST=embed VS_CLI_COMPILE=session, R4 pair: 213 s,
+  742 prelude forms loaded through #'eve.host/defcore, 116 stage-5 E rows, then the image's `unreachable` trap. The E rows
+  are not import failures: each is a form that RAN and threw a VS exception whose text is a callee's name
+  (`L … ran-trapped thrown Wasm exception … text=atom`) — rt-def-set! 66, rt-kvmap-own 15, quot 9, atom 9, rt-dbl 6, …
+- The same failure without eve: s1.vs — (def a (atom 1)) (def q (quot 7 2)) a defmacro, a defn, (def k (f 2)) — every
+  value def throws (`atom`, `vs.core/num-quot`, then `vs.core/rt-var-of` / `rt-var-of-fn`); the macro and the fn are held.
+  RECONCILED on pair 13 (the clone, b35b5bb0, the same embedder, fresh scratch): identical rows — pre-existing in this
+  lineage, not R1–R4's. Cause, read: the records call by name (`u.d<n>`, the name last); the shipped `:direct` builder's
+  by-name path reaches only its own dispatcher arms (boot.vs THE CALLS: a program fn def, then the pair's
+  call-by-name-<N>), not the core's lib members nor runtime functions called by name, although the symtab holds kind-3
+  rows for them (rt-var-of f4635, rt-def-set! f3618).
+- The procedure names the route (docs/procedure.md §1 steps 1–2): THE SESSION runs in THE DEV IMAGE — the `:redef` link
+  of the tree's records (BYFORM_LINK_POLICY=redef vs/toolchain/byform-link), every cross-form call through the callee's
+  Var — not the shipped `:direct` pair; compile_session uses $ARTIFACT, which VALUESCRIPT_PATH overrides. Linking the R4
+  dev image now (/home/user/w/wt/dev4).
+CORRECTION (my 3:45 PM spike entry, re-derived): the "65 X rows (refused loads/traps)" were `X 4 0 0 0` — the quit
+stage's teardown, which compile_session tolerates. The failure was the session's value defs throwing, as above.
+
+## 2026-11-17 ~12:05 AM ET — EVE: flats measured on three hosts; two shared-code fixes (JVM pack 67.6 → 13.7 ms); VS session
+Cross-host probe xp/flatx.clj (the 1BRC result shape: 407 string keys -> [min sum max count]; eve.flat.chunk fc/pack,
+count / get / seq / format, `=` against the persistent map; first run and best of 20), eve at the release tip 86bf95cb8:
+| best µs | JVM flat / persistent | bb 1.12.218 flat / persistent |
+|---|---|---|
+| build (fc/pack · transient assoc) | 67,626 / 131 | 836,376 / 5,250 |
+| get x407 | 9,763 / 202 | 127,870 / 261 |
+| seq walk | 173 / 40 | 1,209 / 73 |
+| format (sort-by + str) | 764 / 385 | 24,318 / 545 |
+(bb 1.12.200 refused: eve's bb seat needs >= 1.12.214 — `deftype` with Object hashCode; 1.12.218 installed.)
+JFR (JDK 21, pack loop, stack depth 64): ~37 % reflection (Method.copy, Class.getMethods — the buf-* accessors' unhinted
+`:default (.raw w)` on the JVM), then 64 % (after that) in three `satisfies?` calls on every key, vector and long
+(to-rep chunk.cljc:591, emit-flat-any! :2139 IMapSource, :2147 IFlatHandle: clojure.core/find-protocol-impl -> supers ->
+a fresh hash set per call). Fixes in eve's shared code (atom.broker branch claude/nice-keller-r7n2fz, on the release
+tip): (1) `:clj (.m ^IBuf w …)` on the twelve buf-* accessors; (2) flat-handle? / map-source?: on the JVM the protocol's
+interface (every eve handle implements IFlatHandle / IMapSource inline — no extend-type anywhere), a plain scalar or a
+clojure.lang collection answers false, anything else asks satisfies? as before; bb, glojure and jank keep satisfies?.
+JVM: fc/pack best 67,626 → 33,820 (1) → 13,736 µs (1+2); the pack loop 80 → 40 → 16 ms a pack; `equal?` true on the JVM
+and bb; bb unchanged (835 ms: its cost is sci's interpretation — the next shared-code work is less work per element).
+Eve's JVM suite (the :jvm-test alias) is running on the change.
+VS: THE SESSION in the R4 :redef dev image (/home/user/w/wt/dev4, linked 23:03 — BYFORM_LINK_POLICY=redef byform-link
+over R4's stream; ARM-CHECK CLEAN): s1.vs compiles in 4 s (shipped builder: 160 s, failed) and runs `S1 1 3 5 3`. (The
+route needs VS_COMPILE_WINDOW_BYTES=1: with the dev image as $ARTIFACT, core_usable is false and a small file took the
+in-process compile, which loads no macro.) flat1.vs in the dev image: 746 prelude forms (the shipped builder trapped at
+744), 4 E rows (vs.core/cons-cell — a name neither the builder's nor the core's names carry), then the image's
+`unreachable` trap while compiling form 749, eve.host's lock-slot (adapters/core/vs) — which compiles alone in 4 s
+(session) and 41 s (plain): the trap is the session's state after 748 forms (its answers had reached ~272 MB of
+addresses), not the form. Next on VS: the cons-cell name and the 749 trap's resource.
+
+## 2026-11-17 ~12:35 AM ET — EVE: image reads 31–120x on the JVM (atom.broker f6de687cd); chunk fixes ad9c5937a
+atom.broker branch claude/nice-keller-r7n2fz (on release/eve-0.9.3.2's tip 86bf95cb8, pushed; never the release branch):
+- ad9c5937a flat/chunk — JVM fc/pack 67.6 → 13.7 ms (the 12 hinted buf-* accessors; flat-handle? / map-source? in
+  place of per-value satisfies?). Flat tests (JVM, -A:jvm-test classpath; chunk build check column container contract
+  image list): 39 tests, 10,326 assertions, 2 failures — both image-read-speed, RECONCILED pre-existing at the release
+  tip unmodified (map 169.5x, vector 29.6x on this box).
+- f6de687cd flat/sio — FlatSio's b / offs / szs typed under :clj (#?@ in the field metadata), put-i32-at! and view-sio
+  hinted: sio.cljc reflection warnings 22 → 0. image-read-speed (50,000 random reads, best of 7): map 10k image
+  1,841 → 15.3 ms (slab 12.3; ratio 152 → 1.25), vector 100k 316 → 10.3 ms (ratio 30.1 → 0.81). Flat tests on it:
+  39 tests, 10,327 assertions, 1 failure — image-read-speed's map arm, ratio 1.89 on that run (1.25 on the one before;
+  bound 1.2). The vector arm passes (1.04).
+Gap named: the map arm's remaining cost is key comparison — on the JVM a FlatSio compares a key through
+slab/bytes-equal-at?'s fallback, (bytes= (-sio-read-bytes …) b): a fresh array per comparison. Next cut: an in-place
+compare FlatSio answers (its byte array is -sio-bytes), reached without satisfies?'s supers walk.
+Still open on this unit: bb's fc/pack 836 ms (sci interpretation — less work per element in shared code); chunk.cljc's
+~60 remaining JVM reflection warnings; on VS, eve's prelude in THE SESSION hits the compiler-image core
+(vs.compiler-utils' documented member trips: vs.core/cons-cell) and the form-749 trap.
+
+CORRECTION (times): the three entries above headed "2026-11-17 ~12:05 AM ET", "2026-11-17 ~12:35 AM ET" and the
+MACRO-IMPL-PROMPT.md header ("2026-11-17 ~12:55 AM ET") carried the container's UTC clock, not ET: they were written
+2026-11-16 ~7:05, ~7:35 and ~7:55 PM ET (TZ=America/New_York date at 7:36 PM ET read 2026-11-17 00:36 UTC). The prompt's
+header is corrected in place; these entries stand with this note.
+
+## 2026-11-16 7:38 PM ET — THE BOOT SNAPSHOT shipped (12a7f4e6d); bar table: m5 walls 204.7 → 175.7 (1w), 108.2 → 92.0 (4w)
+transform.py splits a linked _start at run-begin (vs_boot / vs_run / vs_restore, every mutable global in a TCB snapshot
+area); vs-embed mesh maps the post-boot image by default (<sha256>-snap1.snap beside the compiled module, 0600, written
+once up to the allocator's high-water). hello: main_end 24.3 → 4.6–4.9 ms. Answers equal to cfast's with the snapshot
+hit and off, vanilla and bench_stream, v500k and m5, 1 and 4 workers.
+Bar table (results/snap-vs-bars.txt; R4 pair + the snapshot; `bin/vs mesh`, best of 9, interleaved, load1 ≤0.51,
+NK1, every hash = cfast's):
+| row | best wall | ns/row | min / median fold · workers-ms |
+|---|---|---|---|
+| vanilla v500k 1w / 4w | 57.2 / 54.2 | | 22 / 24 · 17 / 21 |
+| vanilla m5 1w / 4w | 175.7 / 92.0 | 35.1 / 18.4 | 140 / 149 · 56 / 66 |
+| bench_stream v500k 1w / 4w | 65.4 / 47.0 | | 31 / 33 · 13 / 19 |
+| bench_stream m5 1w / 4w | 313.0 / 141.7 | 62.6 / 28.3 | 275 / 299 · 92 / 120 |
+| cfast v500k 1w / 4w | 11.2 / 10.6 | | |
+| cfast m5 1w / 4w | 87.6 / 30.3 | 17.5 / 6.1 | |
+
+| bar | target | via `vs` | verdict |
+|---|---|---|---|
+| 1 | m5 ≤113 ns/row 1w, ≤30 4w | 35.1 / 18.4 | PASS both |
+| 2 | best fold ≤1.1× bench_stream | v500k 0.71 / 1.31 (medians 0.73 / 1.11); m5 0.51 / 0.61 | 3 of 4 |
+| 3 | cfast parity at 5M+ | m5 2.01× / 3.04× | FAIL |
+| 4 | — | not measured (next: content-addressed repeats) | — |
+The other lane's pair 16 (1brc 4953ad42a) is this lane's R4 pair verbatim (builder e818d4d4, core 49fd72fe); its
+heron numbers (m5 1w 154 ms wall, fold 115) are that venue's, not different code.
+
+## 2026-11-16 7:42 PM ET — v500k anatomy WITH the snapshot: of a 58 ms run, 22 is the fold
+`VS_MESH_STATS=1 bin/vs mesh vanilla_stream.vs --workers N -- v500k.txt 250000 phases`, 6 runs each, NK1, load1 ≤0.35
+(R4 pair + 12a7f4e6d). Typical 1w run (wall 58 ms by the shell's clock):
+| span | ms | where |
+|---|---|---|
+| shell → embedder start | ~12 | `bin/vs` → `vs-wasm-leg` → THE MESH RUN CACHE check → exec vs-embed (a run that throws at form 13 still walls 19–20 ms with the embedder exiting at ~9) |
+| embedder start → thread_init | 1.8–2.5 | module map 0.9–1.3 + instantiate + snapshot map 0.06 (boot gone: it was ~24) |
+| slurp + split | 2–3 | |
+| fold | 21–23 (4w 19–22) | |
+| format | 12–15 | the same 12 at m5: a per-station-set cost, not per-row |
+| main, un-phased | ~8 | inside main_end, outside the four named phases |
+So the non-fold residue at v500k is ~34 ms (CLI ~12, un-phased ~8, format ~12, host ~2), against cfast's 11.2 ms
+whole run. The other lane's "~29 ms of module load, boot and mesh setup" is a pre-snapshot figure (their pair 16 has
+no 12a7f4e6d); with it, load+instantiate+boot is ~2 ms and the residue has moved to the CLI wrapper, format and the
+un-phased part of main.

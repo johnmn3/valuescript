@@ -1995,14 +1995,28 @@
           (let [ks (__vs-hmKeysArm coll)]
             (if (nil? ks)
               nil
-              (let [vs (__vs-hmValsArm coll)]   ;; PAIR10-CORE: values by index (hmKeysArm / hmValsArm walk one order)
-                (loop [i (- (alength ks) 1)
+              (let [vs (__vs-hmValsArm coll)   ;; PAIR10-CORE: values by index (hmKeysArm / hmValsArm walk one order)
+                    kn (alength ks)
+                    ;; PAIR14-SEQFIX (box 2026-11-16): two passes — build every
+                    ;; [k v] entry into a transient vector first, then cons the
+                    ;; chain from the finished vector (the tb-18 arm's shape).
+                    ;; Creating entries inside the consing loop interleaves
+                    ;; entry/cell allocation and the chain traverses ~6x slower
+                    ;; per step (pair-13 probes: 2,149 us vs 361 us over 413).
+                    entries (persistent!
+                              (loop [j 0
+                                     tv (transient [])]
+                                (if (= j kn)
+                                  tv
+                                  (recur (+ j 1)
+                                         (conj! tv (-c2-vector2 (aget ks j) (aget vs j)))))))]
+                (loop [i (- kn 1)
                        acc nil]
                   (if (< i 0)
                     acc
                     (recur (- i 1)
                            (cons-cell
-                             (-c2-vector2 (aget ks i) (aget vs i))
+                             (vector-nth-arm entries i)
                              acc)))))))
           ;; ArrayMap (0x16=22) arm. `am-seq-arm` returns an EAGER
           ;; `Cons` chain of `[k v]` map-entries in insertion order (nil
@@ -5743,6 +5757,116 @@
 
 (defn prog--vs-core--num-max--4 [a b c d]
   (num-max (num-max (num-max a b) c) d))
+
+;; RACE-NK-R4 NUMARITY (box 2026-11-16; race-nk/r4/apply_numarity_core.py): the exact 5- to 8-operand rows, nested
+;; as the 3- and 4-operand rows above — MEASURED (+ a x y z w) 25.1–25.7 µs a call by the spread row, 2.8 nested
+(defn prog--vs-core--num-add--5 [a b c d e]
+  (num-add (num-add (num-add (num-add a b) c) d) e))
+
+(defn prog--vs-core--num-add--6 [a b c d e f]
+  (num-add (num-add (num-add (num-add (num-add a b) c) d) e) f))
+
+(defn prog--vs-core--num-add--7 [a b c d e f g]
+  (num-add (num-add (num-add (num-add (num-add (num-add a b) c) d) e) f) g))
+
+(defn prog--vs-core--num-add--8 [a b c d e f g h]
+  (num-add (num-add (num-add (num-add (num-add (num-add (num-add a b) c) d) e) f) g) h))
+
+(defn prog--vs-core--num-sub--5 [a b c d e]
+  (num-sub (num-sub (num-sub (num-sub a b) c) d) e))
+
+(defn prog--vs-core--num-sub--6 [a b c d e f]
+  (num-sub (num-sub (num-sub (num-sub (num-sub a b) c) d) e) f))
+
+(defn prog--vs-core--num-sub--7 [a b c d e f g]
+  (num-sub (num-sub (num-sub (num-sub (num-sub (num-sub a b) c) d) e) f) g))
+
+(defn prog--vs-core--num-sub--8 [a b c d e f g h]
+  (num-sub (num-sub (num-sub (num-sub (num-sub (num-sub (num-sub a b) c) d) e) f) g) h))
+
+(defn prog--vs-core--num-mul--5 [a b c d e]
+  (num-mul (num-mul (num-mul (num-mul a b) c) d) e))
+
+(defn prog--vs-core--num-mul--6 [a b c d e f]
+  (num-mul (num-mul (num-mul (num-mul (num-mul a b) c) d) e) f))
+
+(defn prog--vs-core--num-mul--7 [a b c d e f g]
+  (num-mul (num-mul (num-mul (num-mul (num-mul (num-mul a b) c) d) e) f) g))
+
+(defn prog--vs-core--num-mul--8 [a b c d e f g h]
+  (num-mul (num-mul (num-mul (num-mul (num-mul (num-mul (num-mul a b) c) d) e) f) g) h))
+
+(defn prog--vs-core--num-div--5 [a b c d e]
+  (num-div (num-div (num-div (num-div a b) c) d) e))
+
+(defn prog--vs-core--num-div--6 [a b c d e f]
+  (num-div (num-div (num-div (num-div (num-div a b) c) d) e) f))
+
+(defn prog--vs-core--num-div--7 [a b c d e f g]
+  (num-div (num-div (num-div (num-div (num-div (num-div a b) c) d) e) f) g))
+
+(defn prog--vs-core--num-div--8 [a b c d e f g h]
+  (num-div (num-div (num-div (num-div (num-div (num-div (num-div a b) c) d) e) f) g) h))
+
+(defn prog--vs-core--num-addp--5 [a b c d e]
+  (num-addp (num-addp (num-addp (num-addp a b) c) d) e))
+
+(defn prog--vs-core--num-addp--6 [a b c d e f]
+  (num-addp (num-addp (num-addp (num-addp (num-addp a b) c) d) e) f))
+
+(defn prog--vs-core--num-addp--7 [a b c d e f g]
+  (num-addp (num-addp (num-addp (num-addp (num-addp (num-addp a b) c) d) e) f) g))
+
+(defn prog--vs-core--num-addp--8 [a b c d e f g h]
+  (num-addp (num-addp (num-addp (num-addp (num-addp (num-addp (num-addp a b) c) d) e) f) g) h))
+
+(defn prog--vs-core--num-subp--5 [a b c d e]
+  (num-subp (num-subp (num-subp (num-subp a b) c) d) e))
+
+(defn prog--vs-core--num-subp--6 [a b c d e f]
+  (num-subp (num-subp (num-subp (num-subp (num-subp a b) c) d) e) f))
+
+(defn prog--vs-core--num-subp--7 [a b c d e f g]
+  (num-subp (num-subp (num-subp (num-subp (num-subp (num-subp a b) c) d) e) f) g))
+
+(defn prog--vs-core--num-subp--8 [a b c d e f g h]
+  (num-subp (num-subp (num-subp (num-subp (num-subp (num-subp (num-subp a b) c) d) e) f) g) h))
+
+(defn prog--vs-core--num-mulp--5 [a b c d e]
+  (num-mulp (num-mulp (num-mulp (num-mulp a b) c) d) e))
+
+(defn prog--vs-core--num-mulp--6 [a b c d e f]
+  (num-mulp (num-mulp (num-mulp (num-mulp (num-mulp a b) c) d) e) f))
+
+(defn prog--vs-core--num-mulp--7 [a b c d e f g]
+  (num-mulp (num-mulp (num-mulp (num-mulp (num-mulp (num-mulp a b) c) d) e) f) g))
+
+(defn prog--vs-core--num-mulp--8 [a b c d e f g h]
+  (num-mulp (num-mulp (num-mulp (num-mulp (num-mulp (num-mulp (num-mulp a b) c) d) e) f) g) h))
+
+(defn prog--vs-core--num-max--5 [a b c d e]
+  (num-max (num-max (num-max (num-max a b) c) d) e))
+
+(defn prog--vs-core--num-max--6 [a b c d e f]
+  (num-max (num-max (num-max (num-max (num-max a b) c) d) e) f))
+
+(defn prog--vs-core--num-max--7 [a b c d e f g]
+  (num-max (num-max (num-max (num-max (num-max (num-max a b) c) d) e) f) g))
+
+(defn prog--vs-core--num-max--8 [a b c d e f g h]
+  (num-max (num-max (num-max (num-max (num-max (num-max (num-max a b) c) d) e) f) g) h))
+
+(defn prog--vs-core--num-min--5 [a b c d e]
+  (num-min (num-min (num-min (num-min a b) c) d) e))
+
+(defn prog--vs-core--num-min--6 [a b c d e f]
+  (num-min (num-min (num-min (num-min (num-min a b) c) d) e) f))
+
+(defn prog--vs-core--num-min--7 [a b c d e f g]
+  (num-min (num-min (num-min (num-min (num-min (num-min a b) c) d) e) f) g))
+
+(defn prog--vs-core--num-min--8 [a b c d e f g h]
+  (num-min (num-min (num-min (num-min (num-min (num-min (num-min a b) c) d) e) f) g) h))
 
 (defn prog--vs-core--num-min--3 [a b c]
   (num-min (num-min a b) c))

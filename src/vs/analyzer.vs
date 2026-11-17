@@ -7619,7 +7619,28 @@
 (defn rd-helper-forms []
   (vs.reader/read-string-all (rd-helper-text) nil))
 
-;; the rewritten root form for a planned site: (do <capture defs> <helper defns> (def S <the guarded fast path>))
+;; RACE-NK-R3 (box 2026-11-16): the helpers are bound as LOCALS of the site's def, not interned as vars — a def interns
+;; through the namespace db (MEASURED, R2 v500k 4w: 16 helper defs inside the fold window, min fold 18 ms; bound by one
+;; let, 12 ms). The helper text is in dependency order and no helper calls itself by name (each loops by recur), so
+;; one sequential let binds them all. __row-pool stays a var: the window pool a re-evaluated site reuses.
+(defn rd-helper-kept? [h] (= (reader-symbol-name (form-nth h 1)) "__row-pool"))
+(defn rd-helper-let [hs body]
+  (let [n (form-count hs)
+        bs (loop [i 0 a (reader-accum-new)]
+             (if (< i n)
+               (let [h (form-nth hs i)]
+                 (if (rd-helper-kept? h)
+                   (recur (+ i 1) a)
+                   (let [v (if (= (reader-symbol-name (form-nth h 0)) "defn")
+                             (make-list (loop [j 2 b (reader-accum-push (reader-accum-new) (f6-direct-sym "fn"))]
+                                          (if (< j (form-count h)) (recur (+ j 1) (reader-accum-push b (form-nth h j))) b)))
+                             (form-nth h 2))]
+                     (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth h 1)) v)))))
+               a))]
+    (f6-direct-l3 (f6-direct-sym "let") (make-vector bs) body)))
+
+;; the rewritten root form for a planned site: (do <capture defs> (def __row-pool ..) (def S (let [<the helpers as
+;; locals, RACE-NK-R3>] <the guarded fast path>)))
 ;; PAIR13-ROWF1 (box 2026-11-16): the per-row plan's form: (do <3 capture defs> <helper defns> (def S (let [s L fb (fn [] <force L>
 ;; <the init as written>)] (if (file-range? s) (if <idents> (let [m (__row-run s {})] (if (nil? m) (fb) m)) (fb)) (fb)))))
 (declare rd-site-form-chunk)
@@ -7646,9 +7667,9 @@
         nh (form-count hs)
         caps (loop [i 0 a (reader-accum-push (reader-accum-new) (f6-direct-sym "do"))]
                (if (< i 3) (recur (+ i 1) (reader-accum-push a (vs.macros/f6-cap-defn (form-nth vars i)))) a))
-        all (loop [i 0 a caps] (if (< i nh) (recur (+ i 1) (reader-accum-push a (form-nth hs i))) a))]
-    (rd-trace! (str "site: " (reader-symbol-name (form-nth form 1)) " takes the streamed row fold over " lnm " (per-row, " nh " helper forms)"))
-    (make-list (reader-accum-push all (make-list (accumulator-3 (form-nth form 0) (form-nth form 1) newinit))))))
+        all (loop [i 0 a caps] (if (< i nh) (recur (+ i 1) (if (rd-helper-kept? (form-nth hs i)) (reader-accum-push a (form-nth hs i)) a)) a))]
+    (rd-trace! (str "site: " (reader-symbol-name (form-nth form 1)) " takes the streamed row fold over " lnm " (per-row, " nh " helper forms, bound as locals)"))
+    (make-list (reader-accum-push all (make-list (accumulator-3 (form-nth form 0) (form-nth form 1) (rd-helper-let hs newinit)))))))
 
 (defn rd-site-form [form plan ns lnm]
   (if (= (form-count plan) 7) (rd-site-form-row form plan ns lnm) (rd-site-form-chunk form plan ns lnm)))
@@ -7712,6 +7733,104 @@
             (if (if (rd-def-head? form) (= (rd-count form nm) 1) false) i (recur (+ i 1)))))
         -1))))
 
+;; RACE-NK-R4 EAGERMAP (box 2026-11-16; race-nk/r4/apply_eagermap_an.py): a lazy (map f c) written as the collection
+;; argument of a consumer that realizes every item, in order, before any other user code runs — sort, sort-by, vec, set,
+;; clojure.string/join — reads as (mapv f c): the same f calls in the same order, the same first throw, the consumer's
+;; own answer. MEASURED (R3): a lazy map item ~24 µs, a mapv item ~4; vanilla's format 25 → 13 ms (median, v500k 1w).
+;; rd-em-consumer: the index of the collection argument of a whole-realizing consumer call, -1 otherwise
+(defn rd-em-consumer [x ns]
+  (if (if (form-list? x) (if (> (form-count x) 1) (reader-symbol? (form-nth x 0)) false) false)
+    (let [q (f1-qname (form-nth x 0) ns)
+          n (form-count x)]
+      (cond (nil? q) -1
+            (= q "clojure.core/sort") (if (< n 4) (- n 1) -1)
+            (= q "clojure.core/sort-by") (if (if (> n 2) (< n 5) false) (- n 1) -1)
+            (= q "clojure.core/vec") (if (= n 2) 1 -1)
+            (= q "clojure.core/set") (if (= n 2) 1 -1)
+            (= q "clojure.string/join") (if (< n 4) (- n 1) -1)
+            :else -1))
+    -1))
+;; (map f c) — one collection, the core's map
+(defn rd-em-map? [x ns]
+  (if (if (form-list? x) (= (form-count x) 3) false)
+    (if (reader-symbol? (form-nth x 0)) (= (f1-qname (form-nth x 0) ns) "clojure.core/map") false)
+    false))
+;; a list whose arguments are data or another macro's: never walked
+(defn rd-em-opaque? [x ns]
+  (let [h (form-nth x 0)]
+    (if (reader-symbol? h)
+      (let [nm (reader-symbol-name h)]
+        (if (or (= nm "quote") (= nm "case") (= nm "comment") (= nm "ns") (= nm "var") (= nm "defmacro"))
+          true
+          (let [q (f1-qname h ns)]
+            (if (nil? q)
+              false
+              (if (string-starts-with? q "clojure.core/") false (not (nil? (mx-macro-for-head h ns))))))))
+      false)))
+(defn rd-em-has? [x ns]
+  (cond
+    (form-list? x)
+    (if (= (form-count x) 0)
+      false
+      (if (rd-em-opaque? x ns)
+        false
+        (let [k (rd-em-consumer x ns)]
+          (if (if (< 0 k) (rd-em-map? (form-nth x k) ns) false)
+            true
+            (loop [i 0]
+              (if (< i (form-count x)) (if (rd-em-has? (form-nth x i) ns) true (recur (+ i 1))) false))))))
+    (form-vector? x)
+    (loop [i 0]
+      (if (< i (form-count x)) (if (rd-em-has? (form-nth x i) ns) true (recur (+ i 1))) false))
+    :else false))
+;; a name the rewrite reads standing anywhere but a call head, a map or set literal, or a letfn: the form is left as written
+(defn rd-em-shadow? [x]
+  (cond
+    (form-list? x)
+    (loop [i 0]
+      (if (< i (form-count x))
+        (let [e (form-nth x i)]
+          (if (= i 0)
+            (if (reader-symbol? e)
+              (if (= (reader-symbol-name e) "letfn") true (recur (+ i 1)))
+              (if (rd-em-shadow? e) true (recur (+ i 1))))
+            (if (rd-em-shadow? e) true (recur (+ i 1)))))
+        false))
+    (form-vector? x)
+    (loop [i 0]
+      (if (< i (form-count x)) (if (rd-em-shadow? (form-nth x i)) true (recur (+ i 1))) false))
+    (reader-symbol? x)
+    (let [nm (reader-symbol-name x)]
+      (or (= nm "map") (= nm "mapv") (= nm "sort") (= nm "sort-by") (= nm "vec") (= nm "set") (= nm "join")))
+    (form-map? x) true
+    (form-set? x) true
+    :else false))
+;; the walk: lists and vectors on the way to a site rebuilt, every other form the same object
+(defn rd-em-walk [x ns]
+  (if (rd-em-has? x ns)
+    (let [n (form-count x)
+          k (if (form-list? x) (rd-em-consumer x ns) -1)
+          a (loop [i 0 a (reader-accum-new)]
+              (if (< i n)
+                (let [e (form-nth x i)
+                      e2 (if (if (= i k) (rd-em-map? e ns) false)
+                           (f6-direct-l3 (f6-direct-sym "mapv") (rd-em-walk (form-nth e 1) ns) (rd-em-walk (form-nth e 2) ns))
+                           (rd-em-walk e ns))]
+                  (recur (+ i 1) (reader-accum-push a e2)))
+                a))]
+      (if (form-list? x) (make-list a) (make-vector a)))
+    x))
+;; the root form with every site rewritten, nil when it has none (or the scope rule leaves it as written)
+(defn rd-eager-root [form ns]
+  (if (if (form-list? form) (rd-em-has? form ns) false)
+    (if (rd-em-shadow? form)
+      nil
+      (if (= (f1-qname (f6-direct-sym "mapv") ns) "clojure.core/mapv")
+        (do (rd-trace! "EAGERMAP: a whole-realizing consumer's lazy map reads as mapv")
+            (rd-em-walk form ns))
+        nil))
+    nil))
+
 ;; THE HOOK'S REWRITE: the root form as it is analyzed, nil when it stands as written and is no aware reader.
 ;; Records a deferred text def and its lines def; forces every deferred var the form may read but the one it is the
 ;; aware reader of.
@@ -7737,7 +7856,7 @@
                              (rd-trace! (str "lines def " (reader-symbol-name (form-nth form 1)) ": the file-range of " (form-nth (form-nth vars ai) 0)))
                              form)
                (rd-text-def? form scope ns) (rd-text-rewrite form ns)
-               :else nil)]
+               :else (rd-eager-root form ns))]
     (if (= nf 0)
       base
       (let [fa (loop [i 0 a (reader-accum-push (reader-accum-new) (f6-direct-sym "do"))]
