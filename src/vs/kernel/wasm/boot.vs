@@ -14542,13 +14542,18 @@
              (wasm/set! pg0 (wasm/memory-size))
              (wasm/set! pf (program/fnth acc pfi))
              ;; A FORM, OR THE REQUEST STOPS NAMED (the macro lane U4, 2026-11-17): an element no block can be — negative,
-             ;; or past the memory's end — is an E row `E <id> <form> 6 <element> <forms> <unrolls> -`, and the request's
-             ;; forms end there. MEASURED before (image 0531c38e, VS_EMBED_NO_SIGNALS=1): eve.flat.chunk's whole prelude
-             ;; trapped "out of bounds memory access" in ses_defhead's first load of the form after the last one compiled
-             ;; (frames session → ses_unit → ses_defhead → the K1 load); without the knob, wasmtime's own assertion
-             ;; `fault.is_none()`, a panic that names nothing
+             ;; or past the memory's end — is an E row and the request's forms end there: `E <id> <form> 6 <element> <forms>
+             ;; <unrolls> -`; for a NEGATIVE element (a reader value crossing negated, program_runtime $sbox: a sentinel or
+             ;; a splice marker) `E <id> <form> 7 <its block> <the block's word @0> <its word @16> -` — the CID's first word
+             ;; tells which (a splice marker's is 0x5B5B5B5B = 1532713819, its form @16). MEASURED before (image 0531c38e,
+             ;; VS_EMBED_NO_SIGNALS=1): eve.flat.chunk's whole prelude trapped "out of bounds memory access" in ses_defhead's
+             ;; first load of the form after the last one compiled (frames session → ses_unit → ses_defhead → the K1 load);
+             ;; without the knob, wasmtime's own assertion `fault.is_none()`, a panic that names nothing. On 195af3e3 the
+             ;; first form of this row: `E 5 1932 6 4193744768 1966 23` — element 1932 of 1,966 is −101222528
              (wasm/when (wasm/bit-or (wasm/< pf 0) (wasm/>=u pf (wasm/shl (wasm/memory-size) 16)))
-               (ses_row ss 69 id pfi 6 pf pnf nu 0)
+               (wasm/if (wasm/bit-and (wasm/< pf 0) (wasm/<u (wasm/+ (wasm/- 0 pf) 20) (wasm/shl (wasm/memory-size) 16)))
+                 (ses_row ss 69 id pfi 7 (wasm/- 0 pf) (wasm/i32-load (wasm/- 0 pf)) (wasm/i32-load (wasm/- 0 pf) :offset 16) 0)
+                 (ses_row ss 69 id pfi 6 pf pnf nu 0))
                (wasm/br fd))
              ;; THE TOP-LEVEL FORM (Clojure's Compiler.eval; analyzer.vs ses-top-forms, where the rule and its measurement
              ;; are): before a form's stage 2 the analyzer is asked for the forms that take its place — a top-level `do`'s
