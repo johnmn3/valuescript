@@ -654,12 +654,14 @@ program_defs() {
   local f
   for f in "$@"; do
     awk 'BEGIN{d=0; ins=0; buf=""; ns="user"}
-         function emit(b,   h, rest, nm) {
+         function emit(b,   h, rest, nm, priv) {
+           priv = 0
            sub(/^[ \t\n]*\(/, "", b)
            if (!match(b, /^[^ \t\n()\[\]{}"]+/)) return
            h = substr(b, RSTART, RLENGTH); rest = substr(b, RSTART + RLENGTH)
            while (1) {                                          # past metadata: ^:k, ^Tag, ^{…}
              sub(/^[ \t\n]+/, "", rest)
+             if (rest ~ /^\^\{[^}]*:private/ || rest ~ /^\^:private/) priv = 1
              if (rest ~ /^\^\{/) { sub(/^\^\{[^}]*\}/, "", rest); continue }
              if (rest ~ /^\^/) { sub(/^\^[^ \t\n]+/, "", rest); continue }
              break
@@ -674,7 +676,7 @@ program_defs() {
            # def answered nil at the REPL: nil cannot be called as a function
            if (h == "def" || h == "defonce" || h == "defmulti") {
              rest = substr(rest, RSTART + RLENGTH); sub(/^[ \t\n]+/, "", rest)
-             if (h == "def" && rest ~ /^\(fn[ \t\n*\[]/) printf "\"%s/%s\" \"%s\" ", ns, nm, (rest ~ /\[[^\]]*&[^\]]*\]/ ? "fnv" : "fn")
+             if (h == "def" && rest ~ /^\(fn[ \t\n*\[]/) printf "\"%s/%s\" \"%s\" ", ns, nm, (!priv && rest ~ /\[[^\]]*&[^\]]*\]/ ? "fnv" : "fn")
              else printf "\"%s/%s\" \"value\" ", ns, nm
            }
            # "fnv": a fn definition with a rest param somewhere in its text (a `&` inside a vector). Its value read
@@ -685,7 +687,9 @@ program_defs() {
            # THE REPL MODE hands those to the engine (repl_fn_values, the third argument of vs.repl.embed/start!).
            else if (h == "defn" || h == "defn-") {
              rest = substr(rest, RSTART + RLENGTH)
-             printf "\"%s/%s\" \"%s\" ", ns, nm, (rest ~ /\[[^\]]*&[^\]]*\]/ ? "fnv" : "fn")
+             # a private fn is not marked: a compiled reference to it from another namespace is refused (MEASURED on
+             # cohost.adapter/unsupported: "is not public"), and only compiled code of its own namespace calls it
+             printf "\"%s/%s\" \"%s\" ", ns, nm, (h == "defn" && !priv && rest ~ /\[[^\]]*&[^\]]*\]/ ? "fnv" : "fn")
            }
          }
          { line=$0; n=split(line,c,""); o=""
