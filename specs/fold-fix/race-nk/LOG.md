@@ -1149,3 +1149,17 @@ kernel was K1; the stop was the check. Fix (r9-build.sh): the census reads the b
 runtime census and bake-cut do), and a finished rebuild is reused by its sources' stamp (kernel/wasm/*.vs + the builder).
 Run 2 started 11:20 AM ET: kernel reused (stamp written from run 1's unchanged inputs), runtime leg onward.
 LOST TIME: ~1 min (the census failed after the rebuild finished; the rebuild itself is reused).
+
+## 2026-11-17 11:54 AM ET — R9 run 2 FAILED at the land: the new builder's own `core drop` traps; bisect running
+Run 2 (11:20): kernel reused (K1, 73d0e46ccd993205) · runtime rebuilt byte-identical to R8's (7173432cf1c34fae) ·
+reenc program_runtime 9:19 · mint analyzer+core 7:06 (RECORDS-CHECK definitions 10,259 · stale 0 · doubled 0) ·
+source commit f2a551adee · link 8:45 (byform VALID e9cb17919e56f61f; UNRESOLVED-CALLEES stale=4 — U3's four, as named;
+ARM-CHECK CLEAN, unserved 11 → 8) · land: manifest written, CORE-MODULES walk done, then `FATAL the core verb`
+(link/land/core/core.err): the R9 builder running `core drop core.drop valuescript.wasm` prints `S 0 0 0 0` and traps —
+out of bounds at wasm address 0x64656b63 (the bytes "cked": TEXT read as an address), frames _start ← 4 kernel-range
+functions (unnamed: the names file covers corpus functions; a body-hash mapping onto kernel.wat was too weak to trust).
+RE-DERIVED: R8's builder runs the SAME core.drop clean (rc 0, `S 0 0 0 0` · `M 27284400 0 18 0`), so the fault is R9's.
+The kernel WAT diff R8 → R9 is exactly the slot_store edit (6 instructions), so the kernel rebuild itself is faithful.
+Bisect (r9/r9-bisect-kernel.sh, diagnostic, never installed): R9's records linked over R8's kernel.wasm and landed — a
+pass convicts the kernel edit, the same fault convicts the corpus (U3's vs-seq/vs-rest/vs-next/vs-cons → prog--* is the
+prime suspect there: the compiler image's own seq family now answers the program core's seqs).
