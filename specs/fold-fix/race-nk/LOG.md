@@ -523,3 +523,38 @@ So the non-fold residue at v500k is ~34 ms (CLI ~12, un-phased ~8, format ~12, h
 whole run. The other lane's "~29 ms of module load, boot and mesh setup" is a pre-snapshot figure (their pair 16 has
 no 12a7f4e6d); with it, load+instantiate+boot is ~2 ms and the residue has moved to the CLI wrapper, format and the
 un-phased part of main.
+
+## 2026-11-16 8:22 PM ET — CORRECTION + SNAPSHOT FIX: the boot reads the environment; the snapshot is now keyed by it and never taken under encryption
+Provenance: valuescript 1brc-race-nice-keller over 12a7f4e6d (R4 pair: builder e818d4d4, core 49fd72fe, kernel
+533eb891); wasmtime 45.0.1 C API; wabt 1.0.39; every repro on a fresh snapshot file (removed first), `env -i` where noted.
+- CORRECTION (direction: I overstated the CLI's cost): the "~12 ms shell → embedder" of the 7:42 PM entry included my
+  own timing pipeline (`$(… | grep | sed | tr)`). Measured clean (python perf_counter, stdout/stderr to /dev/null, 25
+  runs, hello): `vs-embed mesh` direct 5.84 best · `vs-wasm-leg --cli mesh` 10.10–10.34 · `bin/vs mesh` 11.93–12.07.
+  So the CLI layers cost ~6 ms (bin/vs ~1.8, the leg ~4.3: a bash start ~1.4 and the fast path's `stat` process ~1.1
+  among it), not 12.
+- CORRECTION (mine, 12a7f4e6d's comment): "the boot reads no argument and no environment" is false. boot.vs
+  enc-policy! / switch-env! read VS_SLAB_ENCRYPT, VS_EVE_DOORBELL, VS_CACHE_PATH and THE SWITCHES (VS_TALLY_FLUSH,
+  VS_TALLY_FLUSH_T, VS_EEK, VS_TALLY_STATS, VS_U1_OFF) inside vs_boot, before run-begin. Watched fail (env -i): a run
+  under VS_U1_OFF=derive VS_TALLY_FLUSH_T=77 wrote the image (cells 972 = 16, 964 = 77); the next run with neither
+  set was a hit and restored those cells. A boot that turns encryption on would have written its key ring to the file
+  and every restored run would reuse one GAK. (`getenv` and *command-line-args* are read live: fresh on a hit, MEASURED.)
+- FIX (term/hosts/c/mesh.c): the default file is <sha256>-snap2-<env16>.snap, env16 = sha256 of the guest's sorted
+  VS_* entries (VS_MESH_* excepted — this host's own knobs); a boot that encrypts (boot_encrypts: enc-policy!'s rule
+  exactly) neither reads nor writes a snapshot, explicit file or not. Re-measured (env -i): same switches hit; no
+  switches is its own miss then hit (cells 1024 / 0); another VS_MESH_ knob still hits; VS_SLAB_ENCRYPT=1 leaves the
+  snapshot count unchanged. Bar inputs best of 3 after the fix: every hash = cfast's (v500k 9259dd6c…, m5 4ca733e3…).
+- PRE-EXISTING DEFECTS FOUND (not fixed here; named for the next kernel landing's change list):
+  1. boot.vs enc-policy! skips the WHOLE environ walk when the environment exceeds 4,080 bytes or 508 entries
+     (`(<=u sz 4080)`, `(<=u (* cnt 4) 2032)`): this shell's environment is 9,707 B / 181 entries, so every switch
+     above — VS_SLAB_ENCRYPT=1 included — is silently ignored in an ordinary shell. MEASURED: VS_TALLY_FLUSH_T=77 in
+     the full environment left cell 964 at 1024; under env -i it took.
+  2. VS_SLAB_ENCRYPT=1 under `vs mesh` (env -i, snapshot off): with the doorbell, >64 MB of blank output; with
+     VS_MESH_MMAP=0, a trap (wasm function 3205). Encryption on the mesh does not run today.
+- ANATOMY (vanilla v500k 1w, microsecond phases in a probe copy bin/anat.vs, 6 runs): init (the program's own defs)
+  2.6–3.1 ms · slurp 1.8–2.3 · split 0.3 · fold 21.4–23.5 · format+sort 8.1–9.3 (sort alone 0.3) · str/join 1.3–1.5 ·
+  print 0.5 · tail 0.4; host start → first form ~3.4 more. Format is ~20 µs an entry (407 entries).
+- WHY FORMAT COSTS 20 µs AN ENTRY (bin/fmtmb.vs, callmb.vs, strmb.vs; perf over the JIT with VS_MESH_PROFILER=perfmap):
+  `(str "a" "b")` 1,421–1,592 ns, `(str i)` ~2,000 ns, an entry 15,277 ns; a defn call 8 ns, a closure 53 ns, a literal
+  loop ~0. In the str loop, ~2/3 of each iteration is THE TALLY's frame scope (leg:r.sc → tally_scope_close twice, the
+  loop's and str--2's own, plus leg:r.cy) and ~1/3 the concat (scat: alloc_sized staging + leaf_of_buf + free_sized).
+  Also measured: a top-level def read in a hot loop 552–858 ns/iter, `<` on a boxed long 295–310 ns.
