@@ -465,7 +465,7 @@
                     (if (coll-node? c)
                       (recur (cons-rest c) (+ n 1))
                       (+ n (coll-count-rest c))))))
-              (if (line-view? coll) (line-view-count coll) (if (flat-map? coll) (flat-map-n coll) (count-nonslab coll))))))))))))   ;; RACE-NK FLAT U1
+              (if (line-view? coll) (line-view-count coll) (count-nonslab coll)))))))))))
 
 ;; ── count over the non-slab reps ────────────────────────────
 ;; Arms, in order: nil → 0 · JS array (js-map/sorted-map-tagged ⇒
@@ -9154,7 +9154,7 @@
 ;; merge-with: each later map's entries into the first non-nil map, a key present in both taking (f old new), left to
 ;; right; nil maps add nothing, and all-nil maps answer nil (Clojure's `(when (some identity maps) …)`)
 (defn prog-h-coll-merge-with [f a0 b0]
-  (let [a (flat-promote a0) b (flat-promote b0)]   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
+  (let [a (if (rt-map? a0) a0 (flat-promote a0)) b (if (rt-map? b0) b0 (flat-promote b0))]   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
   (if (rt-nil? b)
     a
     (if (rt-map? b)
@@ -9184,8 +9184,8 @@
 ;; trap before): a [k v] vector its entry, any other vector IllegalArgumentException "Vector arg to map conj must be
 ;; a pair", anything else IllegalArgumentException "Don't know how to create ISeq from: <kind>"
 (defn prog--merge--2 [a0 b0]
-  (let [a (flat-promote a0)   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
-        b (prog-h-rec-plain (flat-promote b0))]
+  (let [a (if (rt-map? a0) a0 (flat-promote a0))   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
+        b (prog-h-rec-plain (if (rt-map? b0) b0 (flat-promote b0)))]
   (if (rt-nil? b)
     a
     (if (rt-nil? a)
@@ -9324,15 +9324,17 @@
   ;; nil, `(vary-meta [1] assoc :b 2)` — read as a set)
   (if (line-view? m)
     (rt-passoc (line-view-vec m) k v)
-    (if (if (rt-map? m) (rt-set? m) false)
-    (throw (prog-h-throwable "java.lang.ClassCastException"
-                             (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.Associative")))
-    (rt-passoc (flat-promote m) k v))))   ;; RACE-NK FLAT U1: a flat map is written as its HAMT
+    (if (rt-map? m)
+      (if (rt-set? m)
+        (throw (prog-h-throwable "java.lang.ClassCastException"
+                                 (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.Associative")))
+        (rt-passoc m k v))
+      (rt-passoc (flat-promote m) k v))))   ;; RACE-NK FLAT U1: a flat map is written as its HAMT
 (defn prog--assoc--5 [m k v k2 v2] (prog--assoc--3 (prog--assoc--3 m k v) k2 v2))
 ;; RACE-NK FLAT U1: a flat map is updated as its HAMT (flat-promote)
-(defn prog--update--3 [m0 k f] (if (line-view? m0) (prog--update--3 (line-view-vec m0) k f) (let [m (flat-promote m0)] (rt-passoc m k (rt-call1 f (-c2-get3 m k (rt-nil)))))))
-(defn prog--update--4 [m0 k f x] (if (line-view? m0) (prog--update--4 (line-view-vec m0) k f x) (let [m (flat-promote m0)] (rt-passoc m k (rt-call2 f (-c2-get3 m k (rt-nil)) x)))))
-(defn prog--update--5 [m0 k f x y] (if (line-view? m0) (prog--update--5 (line-view-vec m0) k f x y) (let [m (flat-promote m0)] (rt-passoc m k (rt-call3 f (-c2-get3 m k (rt-nil)) x y)))))
+(defn prog--update--3 [m0 k f] (if (line-view? m0) (prog--update--3 (line-view-vec m0) k f) (let [m (if (rt-map? m0) m0 (flat-promote m0))] (rt-passoc m k (rt-call1 f (-c2-get3 m k (rt-nil)))))))
+(defn prog--update--4 [m0 k f x] (if (line-view? m0) (prog--update--4 (line-view-vec m0) k f x) (let [m (if (rt-map? m0) m0 (flat-promote m0))] (rt-passoc m k (rt-call2 f (-c2-get3 m k (rt-nil)) x)))))
+(defn prog--update--5 [m0 k f x y] (if (line-view? m0) (prog--update--5 (line-view-vec m0) k f x y) (let [m (if (rt-map? m0) m0 (flat-promote m0))] (rt-passoc m k (rt-call3 f (-c2-get3 m k (rt-nil)) x y)))))
 ;; a key path's walk: its length n and how it is read at i — the path's own kind (a kernel list by its nodes, a
 ;; vector / builder by slot). Carried as ONE number sn (n, or -n for a kernel list) so the walks' calls stay within
 ;; six operands. A path that is not a sequential, or an empty one, traps (the rows' "empty path: unmeasured"). A
@@ -9348,14 +9350,14 @@
 ;; update-in: core's get down the path (nil below a missing key), f applied at its end (with x or without), each
 ;; level rebuilt by the write
 (defn prog-h-coll-updin1 [m0 ks sn i f]
-  (let [m (flat-promote m0)   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
+  (let [m (if (rt-map? m0) m0 (flat-promote m0))   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
         k (prog-h-coll-pathk ks sn i)
         old (-c2-get3 m k (rt-nil))]
     (rt-passoc m k (if (prog-h-coll-pathlast? sn i)
                           (rt-call1 f old)
                           (prog-h-coll-updin1 old ks sn (+ i 1) f)))))
 (defn prog-h-coll-updin2 [m0 ks sn i f x]
-  (let [m (flat-promote m0)   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
+  (let [m (if (rt-map? m0) m0 (flat-promote m0))   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
         k (prog-h-coll-pathk ks sn i)
         old (-c2-get3 m k (rt-nil))]
     (rt-passoc m k (if (prog-h-coll-pathlast? sn i)
@@ -9367,7 +9369,7 @@
   (let [ks (prog-h-coll-lzpath ks0)] (prog-h-coll-updin2 m ks (prog-h-coll-pathn ks) 0 f x)))
 ;; assoc-in: the write down the path, a missing level a fresh map (the write's nil -> {})
 (defn prog-h-coll-associn [m0 ks sn i v]
-  (let [m (flat-promote m0)   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
+  (let [m (if (rt-map? m0) m0 (flat-promote m0))   ;; RACE-NK FLAT U1: a flat level is written as its HAMT
         k (prog-h-coll-pathk ks sn i)]
     (if (prog-h-coll-pathlast? sn i)
       (rt-passoc m k v)
@@ -9420,7 +9422,7 @@
 ;; `(RT/find map key)`: a vector (a transient one too) selects its indices in range, and a set, a string … throws
 ;; find's refusal at the first key (UP1 A3; a trap before). The selection carries m's metadata, as Clojure's
 ;; select-keys does (UP1 A5)
-(defn prog--select-keys--2 [m0 ks0] (let [m (flat-promote m0)] (rt-meta-carry m (prog-h-coll-select-keys m ks0))))   ;; RACE-NK FLAT U1
+(defn prog--select-keys--2 [m0 ks0] (let [m (if (rt-map? m0) m0 (flat-promote m0))] (rt-meta-carry m (prog-h-coll-select-keys m ks0))))   ;; RACE-NK FLAT U1
 (defn prog-h-coll-select-keys [m ks0]
   (let [r0 (prog-h-coll-map0)]
     (if (rt-nil? m)
@@ -12706,7 +12708,7 @@
     (rt-text-count x)
     (if (prog-h-ea? x)
       (prog-h-ea-alength x)   ;; an eventually-linear array's length (L09 C11)
-      (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (flat-map? x) (flat-map-n x) (count x))))))   ;; a LineRange's line count (c-speed Unit 1) · a flat map's rows (RACE-NK FLAT U1)
+      (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (count x)))))   ;; a LineRange's line count (c-speed Unit 1)
 ;; subs is one body per arity, the names a program link reads for the analyzer's `vs.core/char-subs` (boot.wat
 ;; $st_pfind, step (0b)): the core keeps a single-arity member, so a two-arity defn served (subs s b) and tripped
 ;; (subs s b e) — MEASURED on the first slice-3 builder (ed9b2078): `(subs "abc" 1 2)` RUN-TRIP vs.core/char-subs
@@ -20772,7 +20774,7 @@
 ;; $cnt / $len_any) -- `char-count`, which every user namespace's `count` is routed to (analyzer.vs text-core-name), is exactly that
 ;; call, and its refusals and answers are what a program sees today.
 (defn prog--alength--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (alength x)))
-(defn prog--count--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (if (deferred-text? x) (prog--count--1 (materialise-text! x)) (if (file-range? x) (prog-h-struct-call " vs-file-range-count" x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (if (flat-map? x) (flat-map-n x) (count x))))))))   ;; RACE-NK FLAT U1: a flat map's rows
+(defn prog--count--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (if (deferred-text? x) (prog--count--1 (materialise-text! x)) (if (file-range? x) (prog-h-struct-call " vs-file-range-count" x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (count x)))))))
 (defn array [& xs] (prog-h-ea-of (prog--vec--1 xs)))
 
 ;; par-xf-apply (CC-MISC-03; L06 C17 -- L09's row, the lane landing second applies the other's line): applies a

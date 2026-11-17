@@ -26,11 +26,12 @@ SIM_DEFS = r''';; the arms U1 put in forms a program may not spell (a reserved r
 (defn x---c2-get3 [c k nf] (if (vs.core/flat-map? c) (x--flat-map-get c k nf) (vs.core/-c2-get3 c k nf)))
 (defn x--vs-first [c] (if (vs.core/flat-map? c) (x--flat-map-first c) (vs.core/vs-first c)))
 (defn x--vs-pr-str [x] (if (vs.core/flat-map? x) (x--flat-map-pr x false) (vs.core/vs-pr-str x)))
-;; the runtime arms (program_runtime, applied at the landing): $pitems, $eqv_m, $wide_of, mapq
+;; the runtime arms (program_runtime, applied at the landing): $pitems, $eqv_m, $wide_of, mapq, $cnt
 (defn x--rt-items [c] (if (vs.core/flat-map? c) (x--flat-map-items c) (vs.core/rt-items c)))
 (defn x--sim-eq [a b] (if (vs.core/flat-map? a) (x--flat-map-equiv a b false) (if (vs.core/flat-map? b) (x--flat-map-equiv b a false) (= a b))))
 (defn x--sim-hash [m] (if (vs.core/flat-map? m) (x--flat-map-hash m) (hash m)))
 (defn x--sim-map? [m] (if (vs.core/flat-map? m) true (map? m)))
+(defn x--sim-count [m] (if (vs.core/flat-map? m) (x--flat-map-n m) (count m)))
 '''
 
 
@@ -231,7 +232,7 @@ def extract(core, old_core=None, changed=None):
         out.append(s + '\n')
     out.append(SIM_DEFS)
     X = {
-        'count': '[m] (x--char-count m)', 'get': '[m k] (x---c2-get3 m k nil)', 'get3': '[m k d] (x---c2-get3 m k d)',
+        'count': '[m] (x--sim-count m)', 'get': '[m k] (x---c2-get3 m k nil)', 'get3': '[m k d] (x---c2-get3 m k d)',
         'contains?': '[m k] (x--prog--contains?--2 m k)', 'find': '[m k] (x--prog--find--2 m k)',
         'seq': '[m] (x--prog--seq m)',
         'first': '[m] (x--prog--first m)',
