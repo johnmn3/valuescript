@@ -157,6 +157,21 @@ the core (their primitives, the `mmap/*` rows, are: D4). A program that names ei
 (`vs.eve-disk/named-atom`) needs no `require`: the launcher composes the module in front of it as a require would
 (`scripts/vs-wasm-leg`, THE DEFAULT MODULES), and a program that names neither composes nothing.
 
+**The vendored eve, and its version bump (specs/eve-surface/EVE-IN-LANDING-PLAN.md E6).** eve is VS's internal system,
+committed under `vendor/eve/` (its `src/`, `hosts.edn`, LICENSE, NOTICE and the adapter roots its `:vs` row names) and
+pinned per file by git blob id in `vendor/eve/PIN`; it is not a `deps.edn` dependency, and an `eve.*` namespace resolves
+only for a requirer inside VS's own trees (`scripts/vs-wasm-leg`, THE INTERNAL EVE — on the source path, `lib_path`, and
+on the artifact's, `missing_ns`). A bump, in order:
+
+1. Re-vendor from an eve checkout at the commit to pin: `python3 scripts/check-vendor-eve --from <eve checkout>` (it
+   copies the tree its `hosts.edn` `:vs` row names and rewrites `PIN`); then `python3 scripts/check-vendor-eve` must
+   read `VENDOR-EVE: OK`. `VS_EVE_ROOT=<eve checkout>` runs a program against an unvendored eve first, for eve work.
+2. While eve is compiled per program (today — the E3 finding below), the bump is source only: commit `vendor/eve/` and
+   `PIN` together, then run the eve probes the change names through THE SESSION (`VS_SESSION_PRELUDE=whole
+   VS_CLI_HOST=embed bin/vs run specs/eve-surface/probes/{mxp,at}.vs`, `specs/macro/probes/flat1.vs`).
+3. Once eve's namespaces are in the records (E3), a bump changes corpus sources: re-mint eve's files into the records
+   tree, `records.py check` clean, and land it (`docs/procedure.md` §3) — a bump is a landing.
+
 **Landing a new artifact.** A corpus edit is planned as a landing: the by-form build run once over the merged tree.
 The steps, their prices and the landing's validation — the build's own checks plus the tests the change names, nothing
 appended — are `vs/docs/procedure.md` §3; this section only says what the tools do. There is no cut step (U4.4 (i)):

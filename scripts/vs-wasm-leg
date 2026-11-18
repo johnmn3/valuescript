@@ -978,7 +978,12 @@ missing_ns() {
       p="$(lib_path "$ns" "" "$1")"
       if [ -z "$p" ]; then
         case "$g" in *" $ns "*) continue ;; esac
-        art_has_ns "$ns" && continue
+        # THE INTERNAL EVE holds on the artifact's path too (EVE-IN-LANDING-PLAN E5): an eve.* namespace the artifact
+        # carries is served only for a requirer lib_path serves it to (eve_internal_requirer) — a user program's
+        # (:require [eve.map]) is refused as before, never linked by name. MEASURED before: nothing; the gap opened
+        # only once eve's namespaces were in the artifact (S0 closed lib_path alone)
+        case "$ns" in eve|eve.*) eve_internal_requirer "$1" && art_has_ns "$ns" && continue ;;
+                      *) art_has_ns "$ns" && continue ;; esac
         grep -aqF -- "prog--$(printf '%s' "$ns" | tr . -)--" "$(art_table)" && continue
         local who="$1"
         [ -n "${VS_PROGRAM_COPY:-}" ] && [ "$who" = "$VS_PROGRAM_COPY" ] && who="${VS_PROGRAM_SOURCE:-$who}"
@@ -4279,7 +4284,24 @@ self_test() {
     && ok "^{:vs/repl true} compiles with the REPL -> [$got]; --no-repl removes it -> [$out]" \
     || no "ns metadata / --no-repl: with=[$got] without=[$out]"
 
-  echo "VS-WASM-LEG SELF-TEST: $([ $fails = 0 ] && echo PASS || echo "FAIL ($fails)")"
+  # 16. THE INTERNAL EVE on the artifact's path (EVE-IN-LANDING-PLAN E5): an eve.* namespace the artifact carries is no
+  #     served namespace for a user program. The carried list is art_has_ns's own cache (a TMPDIR of the item's own),
+  #     seeded with eve.map: MEASURED before the rule, the same seeding let a user file's (:require [eve.map]) compile, rc 0
+  local e5t; e5t="$(art_table)"
+  if [ "$(head -c 4 "$e5t" 2>/dev/null)" = VSYM ]; then
+    mkdir -p "$t/e5/tmp" "$t/e5/u"
+    python3 "$VSROOT/scripts/cljs-ns" symtab-ns "$e5t" > "$t/e5/tmp/vs-wasm-leg-symns-$(sha256sum < "$e5t" | cut -c1-16)" \
+      && echo eve.map >> "$t/e5/tmp/vs-wasm-leg-symns-$(sha256sum < "$e5t" | cut -c1-16)"
+    printf '(ns user.main (:require [eve.map :as em]))\n(println (some? em/hash-map))\n' > "$t/e5/u/user.vs"
+    out="$(TMPDIR="$t/e5/tmp" "$0" --cli compile "$t/e5/u/user.vs" 2>&1)"; rc=$?
+    [ "$rc" = 75 ] && printf '%s\n' "$out" | grep -qF 'no source for namespace eve.map (required by user.vs)' \
+      && ok "THE INTERNAL EVE: a user (:require [eve.map]) the artifact carries -> refused, rc 75" \
+      || no "THE INTERNAL EVE on the artifact's path: rc=$rc out=[$(printf '%s' "$out" | head -2 | tr '\n' ' ')]"
+  else
+    ok "THE INTERNAL EVE on the artifact's path: skipped (no sealed symbol table beside the artifact)"
+  fi
+
+  echo "VS-WASM-LEG SELF-TEST:$([ $fails = 0 ] && echo PASS || echo "FAIL ($fails)")"
   return $fails
 }
 
