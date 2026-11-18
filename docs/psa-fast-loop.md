@@ -38,7 +38,11 @@ nine 23-minute whole-program runs, where the fast loop's answer per edit is unde
 - **`toolchain/byform-link` with `BYFORM_LINK_POLICY=redef` over a records tree that differs from the shipped
   pair's source commit** prints `DECOMMISSIONED: this is being decommissioned - use the fast path.` and exits 4. The
   dev image is linked once per landing, over the landed records — never per change. `VS_DECOMMISSIONED_FLOW=1`
-  overrides; name the reason in the commit that uses it.
+  overrides; name the reason in the commit that uses it. (`vs run`'s own macro image — linked once per builder and
+  records state for a program that defines macros — is exempt.)
+- **`toolchain/mint-records --into-existing <path>=<logical>…`** — a lane's harvest by file mint — prints the same
+  notice with the exact `session-start.py harvest` command to run instead, and exits 4. A landing's re-mint (`core`,
+  `universe`, a family) is untouched. Same override.
 
 ## What is not on the fast loop (unchanged)
 
