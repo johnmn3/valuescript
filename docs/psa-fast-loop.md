@@ -24,6 +24,7 @@ One session in the landing's dev image, for the whole lane:
 | step | price | source |
 |---|---|---|
 | one fast-loop edit (compile + load + call) | **0.556 s** | `toolchain/prices.tsv` `t-edit` (`toolchain/fast-loop` receipt) |
+| the same, on tonight's landed pair (`ca4b4b5cd`, its dev image) | **0.09–0.95 s, typically ~0.22 s** | `toolchain/fast-loop`, 2026-11-18 11:25 PM ET: `FAST-LOOP: 30/30 right · T-edit max 952 ms · 30 under 1000 ms · 0 traps/X rows -> GREEN`, the whole 30-edit run 31 s with session start (measured while another job ran) |
 | a dependent recompiled | 0.039 s | `prices.tsv` `t-dep` |
 | relinking a dev image (the old flow, per change) | 347 s | `prices.tsv` `link` |
 | minting a whole file (`core.vs`) | 227.5–247 s | measured 2026-11-18 on this box (`mint1.sh`), `prices.tsv` `mint-file` 234.5 s |
