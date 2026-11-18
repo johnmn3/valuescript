@@ -16,6 +16,32 @@ WORK="$(cd "$1" && pwd)"; STREAM="$(cd "$2" && pwd)"
 [ -n "$WORK" ] && [ "$WORK" != / ] && [ -n "$STREAM" ] || { echo "byform-link: <work> / <stream> do not resolve" >&2; exit 2; }
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; VS="$REPO/vs"
 . "$HERE/price-guard"; price_guard link "$0" "$@"   # THE TWO-TIMES STOP (prices.tsv)
+# THE DEV IMAGE IS LINKED ONCE PER LANDING (procedure.md §1 step 1) — a `:redef` link over records that differ from the
+# ones the shipped pair was landed from (its manifest's generation.sourceCommit) is a per-change relink: the old flow,
+# decommissioned 2026-11-18. A changed form goes into the RUNNING dev image through THE SESSION (§1 steps 2–3), never
+# into a new image. MEASURED (the macro lane, 2026-11-17/18): twelve :redef links at ~6 min each, where a fast-loop
+# edit is [price:t-edit]. VS_DECOMMISSIONED_FLOW=1 overrides — name the reason in the commit that uses it.
+if [ "${BYFORM_LINK_POLICY:-direct}" = redef ] && [ "${VS_DECOMMISSIONED_FLOW:-}" != 1 ]; then
+  . "$HERE/git-layout"
+  _src=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1]))['generation']['sourceCommit'])" \
+           "$VS/src/vs/kernel/wasm/valuescript.manifest.json" 2>/dev/null)
+  if [ -z "$_src" ] || ! git -C "$GITR" diff --quiet "$_src" -- "$(gp vs/records)" 2>/dev/null \
+       || [ -n "$(git -C "$GITR" status --porcelain -- "$(gp vs/records)" 2>/dev/null)" ]; then
+    cat >&2 <<EOF
+DECOMMISSIONED: this is being decommissioned - use the fast path.
+  A :redef dev image is linked ONCE PER LANDING, over the landed records (the shipped pair's source commit:
+  ${_src:-unknown}). Your records tree differs from it, so this link is a per-change relink.
+  Use the fast path (vs/docs/procedure.md §1): start ONE session in the landing's dev image
+    python3 vs/toolchain/session-start.py serve | exec <cmd>...
+  send each edited form as one eval (it loads into the running image; its R row answers the new body),
+  run the form's own tests, then write its records with
+    python3 vs/toolchain/session-start.py harvest <path>=<logical>
+  A kernel port change needs a probe pair (the default :direct link), not a dev image.
+  Override, with the reason named in your commit: VS_DECOMMISSIONED_FLOW=1
+EOF
+    exit 4
+  fi
+fi
 # (this script lives at <repo>/vs/toolchain/ — the repo root is two ups;
 # a three-up REPO once pointed dropdel at a non-repo and it silently dropped nothing)
 TOOLS=$WORK/tools; mkdir -p $TOOLS $WORK/logs   # logs too: only the retired chain's cut stage made it, and every tool compile writes there
