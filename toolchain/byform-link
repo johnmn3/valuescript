@@ -21,7 +21,11 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; VS="$R
 # decommissioned 2026-11-18. A changed form goes into the RUNNING dev image through THE SESSION (§1 steps 2–3), never
 # into a new image. MEASURED (the macro lane, 2026-11-17/18): twelve :redef links at ~6 min each, where a fast-loop
 # edit is [price:t-edit]. VS_DECOMMISSIONED_FLOW=1 overrides — name the reason in the commit that uses it.
-if [ "${BYFORM_LINK_POLICY:-direct}" = redef ] && [ "${VS_DECOMMISSIONED_FLOW:-}" != 1 ]; then
+# The MACRO IMAGE is not that relink: scripts/vs-wasm-leg links it (BYFORM_LINK_PURPOSE=macro-image) once per builder and
+# records digest, cached, for `vs run` of a program that defines macros — exempt. MEASURED (2026-11-18): without the
+# exemption this guard refused it and `vs run s1.vs` died rc 3, "no macro image for THE SESSION".
+if [ "${BYFORM_LINK_POLICY:-direct}" = redef ] && [ "${VS_DECOMMISSIONED_FLOW:-}" != 1 ] \
+     && [ "${BYFORM_LINK_PURPOSE:-}" != macro-image ]; then
   . "$HERE/git-layout"
   _src=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1]))['generation']['sourceCommit'])" \
            "$VS/src/vs/kernel/wasm/valuescript.manifest.json" 2>/dev/null)

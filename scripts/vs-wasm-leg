@@ -2346,7 +2346,7 @@ macro_image_link() {
   echo "vs: linking the macro image for this builder, once (a :redef link of the tree's records; 618 s on a 4-core box, 2026-11-17): $c" >&2
   ( cd "$root" && mkdir -p "$w" \
       && python3 vs/toolchain/records.py linkstream vs/records "$w/stream" > "$w/link.out" 2>&1 \
-      && BYFORM_LINK_POLICY=redef KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$w/link" "$w/stream" >> "$w/link.out" 2>&1 ); rc=$?
+      && BYFORM_LINK_POLICY=redef BYFORM_LINK_PURPOSE=macro-image KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$w/link" "$w/stream" >> "$w/link.out" 2>&1 ); rc=$?
   if [ "$rc" != 0 ] || [ ! -f "$root/$w/link/byform.wasm" ] || [ ! -f "$root/$w/link/byform.symtab" ]; then
     echo "vs: the macro image did not link (rc $rc): $root/$w/link.out" >&2; tail -3 "$root/$w/link.out" >&2
     return 1
