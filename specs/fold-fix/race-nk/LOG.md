@@ -1396,3 +1396,16 @@ manifest-893bf276…) runs right (`MEMBERS … f fed2e9e364e073bb`). The merged 
 by the OLD pair trip. A bootstrap, not a product defect so far: r10/r10-reland.sh lands over the SAME link with R9D's
 launcher compiling the land's tools (swapped for the land step, restored after). OWED after the land: the merged launcher
 with the R10 pair must build a working manifest tool (the shipped combination).
+
+## 2026-11-17 9:03 PM ET — R10 re-land: past members; the core verb's walk took a COARSE FALLBACK (mint rule off) — diagnosing
+r10/r10-reland.sh (8:58–9:00 PM ET, R9D's launcher for the land's tools): every corpus file's members, the manifest
+(d962151b9c32365f, 6,645 members), then `FATAL the core verb's walk took a coarse fallback: E 1826 40311 1 0` (R8:
+`E 7580 293487 0 0`). The third field is the MINT RULE OFF (boot.vs ~8695: the core keeps every chain arm and closure;
+the land refuses it, vs/scripts/check-core-minimal) — the core verb ran (`M 27403520 0 18 0`), so U5's builder check
+(rc 0, an M row) was incomplete: it never read the E receipt. CORRECTION banked: "the merged builder walks itself" held for
+the trap only, not for the core's minimality. Read: the rule goes off where a closure chain's cid is not a constant, a
+relocated leaf, a forwarded param or clo-cid's result (boot.vs lk_aicall), or a minted text is unknown (lk_mttext). The
+merge's new closure paths (closures.vs clo-invoke<k>'s service-arm call with cid 0; program_runtime's prog:lookup-value/L
+mint, documented by the macro lane as forwarding its cid) read as rule-clean, so the site is measured, not guessed:
+r10/r10-mintdiag.sh — boot.vs instrumented (MINTOFF <site> <f> <x> <tag> on stderr, once), the boot port re-encoded, a
+:direct link, the builder's own `core`; clone restored on any exit; never landed.
