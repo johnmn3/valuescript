@@ -358,3 +358,8 @@ compile cost is gone (no estimate is given).
 **The first post-spike unit, named:** fix defect 1 at its producer (it is on the path of every persistent eve value),
 then compile eve's vendored namespaces once into the landing's records (the image beside `vs.core`), so a program that
 uses eve pays no per-program eve compile; then re-run S1's persistent side, S2 and S3 — their probes are committed.
+- **Hand-off** (2026-11-18, ~6:35 AM ET): the first post-spike unit is written as its own plan,
+  `specs/eve-surface/EVE-IN-LANDING-PLAN.md` (E0–E6: baseline; D1 — the session fault on `eve.vec` — fixed at its
+  producer; the carrier chosen; eve and its `vs.*` library closure minted into the records; the landing and the
+  compile-time scoreboard; S0's gate kept closed on the `art_has_ns` path; the eve version bump). The spike's own work
+  ends here: S-1 and S0 landed / committed; S1–S3 measured as blocked; S4–S5 sized; S6 inventoried; S7 above.
