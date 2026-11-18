@@ -509,3 +509,17 @@ Method note first, because it bit the first pricing attempt: the fold memoizes a
 - TAKE-ONCE (Lane B): __row-try keeps its head window and unit 0 uses it directly instead of give+take. A/B interleaved x5 at v500k @4w: HEAD median 6.65 -> 3.78 ms (4/5 pairs favor), fold-ms median 215 -> 208 (4/5 favor). The head at v500k (3.8 ms median in the clean pricing) passed the 2 ms gate set for it. Form claim: __row-try's head/unit wiring (rd-tpl-20 region) — coordinator lane's per COOP.
 - NO-NEWLINE-FIND (Lane A): __row-scan's hot word loop drops the '\n' SWAR find; the scan only hunts ';' (temperature is parsed inline, never scanned) and in valid input ';' always precedes '\n' — the '\n' find's only hot-loop job was convicting malformed rows. A/B interleaved x5 at m5 @1w: fold-ms median 1993 -> 1604, -19.5%, 5/5 pairs favor (paired -85/-333/-398/-12/-486). FLAGGED SEMANTIC NOTE: a malformed row (newline before any ';') loses its -1 error and the hash runs past the newline; valid input is unaffected. Form claim: __row-scan template (rd-tpl-9/10/11 region) — coordinator lane's per COOP.
 - PAIR 18 = both edits on the R9D base (builder ca77a0ff / core 415d5280), one build. Expected from vehicle ratios: fold -~20% @1w at m5 (Bar 3 cold 1.77x -> ~1.45x if it transfers), head -~3 ms at v500k (Bar 2 cell). Bar table on the built pair decides.
+
+## LANE C PER-UNIT VERDICTS — Nov 17 2026 ~23:45-23:52 ET (this seat, NK1 m5, local box)
+
+
+
+Probes banked in specs/fold-fix/probes/: p17-unittime.vs (per-unit timers on the headtime vehicle: UNIT-NS = start offset / window-take / work duration per unit, PMAP-NS brackets the parallel map) and p17-forcek.vs (same, unit count forced to 4). Five unittime runs + three forced-k rounds, every answer hash = cfast (4ca733e3dfa80073):
+
+
+
+1. WAKE/JOIN/TAKE EXONERATED. Units start 1-4 ms after the pmap opens, window take is 0.5-2 ms per unit, and PMAP-NS equals the slowest unit's finish in 8/8 runs — the join costs ~0.
+
+2. PARTITION IS FREE. Forced-k: the same 4 units run sequentially are balanced (within-run spread <=1.4x) and sum to the whole work (+~5 ms of takes). The split itself costs nothing.
+
+3. THE PARALLEL LOSS IS PER-UNIT SLOWDOWN UNDER CONCURRENCY. Run in parallel, each unit's duration inflates ~2.3x vs its sequential duration. CONFOUND, stated plainly: this box has 1.5 shared CPUs, so the local magnitude does not transfer. The venue question is now exact — per-unit slowdown on a quiet 4-core box — filed as heron DISPATCH #551. If it persists >1.2x there, an in-program shared resource (memory bandwidth / slab allocator) is convicted and Bar 3 is attacked via cheaper units; if ~1x, the venue serial residual lives outside the pmap span.
