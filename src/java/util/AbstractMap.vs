@@ -8,8 +8,8 @@
    or nil> :es [[k v] …]} (key order: TreeMap — the comparator decides key identity, as compare = 0 does in the
    JDK). Keys are ValueScript values, equal by = (VS's =: 1 and 1.0 are one key until A2).
 
-   keySet / values / entrySet answer SNAPSHOT vectors in iteration order (entries are [k v] map entries, which
-   key / val / destructuring read) — not live views: a removal through one does not reach the map.
+   keySet / values / entrySet answer SNAPSHOT vectors in iteration order (entries are map entries — vs.core/rt-map-entry,
+   the [k v] vector key / val / destructuring read) — not live views: a removal through one does not reach the map.
    Named limit: HashMap iterates in insertion order, not the JDK's hash-bucket order (equal for the small
    ascending-key maps most code builds; a printed HashMap of other keys may order differently)." {:vs/lang true}
   (:require [vs.interop :as i]
@@ -62,11 +62,13 @@
         st))))
 
 (defn -entries
-  "the entries [k v] in iteration order"
+  "the entries in iteration order, each a map entry (vs.core/rt-map-entry: the [k v] vector key and val accept —
+   a plain [k v] is no Map$Entry since UP1 unit 12, so key / val threw ClassCastException on a HashMap's entries;
+   MEASURED 2026-11-18, (map key <HashMap>) and (keys <HashMap>) on the landed pair c6d600c02)"
   [st]
   (if (true? (get st :sorted))
-    (get st :es)
-    (let [m (get st :m)] (mapv (fn [k] [k (get m k)]) (get st :ks)))))
+    (mapv (fn [e] (vs.core/rt-map-entry (nth e 0) (nth e 1))) (get st :es))
+    (let [m (get st :m)] (mapv (fn [k] (vs.core/rt-map-entry k (get m k))) (get st :ks)))))
 
 (defn -count [st] (if (true? (get st :sorted)) (count (get st :es)) (count (get st :m))))
 
