@@ -8880,15 +8880,25 @@
        ;; (list …)) the same way. MEASURED: `(count (list 1 2 3))` trapped in $len_any without it.
        (wasm/when (k7_kncrootp x)
          ;; a deftype instance or an ExceptionInfo ($typed_kind 2) is no Counted (UP1 finish unit 13)
-         (wasm/when (wasm/>= (typed_kind x) 2) (pthrow_nocount_t x))
+         (wasm/when (wasm/>= (typed_kind x) 2) (wasm/return (cnt_iface x)))
          ;; a record / deftype instance ($typed_kind): its fields, not its :vs-type (UP1 finish unit 5)
          (wasm/when (typed_kind x) (wasm/return (cbox_i32 (wasm/- (kernel/cnt x) 1))))
          (wasm/return (cbox_i32 (kernel/cnt x))))
        ;; nor is a deftype instance held as a struct block (type byte 26; every native deftype since L20 HOT-2): refused
        ;; naming its type, as the typed map is. MEASURED on main's builder 9e1619396: a fixed-layout T's refusal read
        ;; "count not supported on this type: object" ($len_any's jstype)
-       (wasm/when (wasm/= (k7tb0 x) 26) (pthrow_nocount_t x))
+       (wasm/when (wasm/= (k7tb0 x) 26) (wasm/return (cnt_iface x)))
        (len_any x))
+     ;; a deftype instance's count: its class's own clojure.lang.Counted count (vs.interop's hook " vs-jcount", set where a
+     ;; program loads vs.interop — a deftype with a Java block does), else the refusal naming its type, as before
+     (wasm/defn- cnt_iface [x]
+       (wasm/let [h 0 r 0]
+         (wasm/set! h (vars/vr-find-str (mklit (wasm/i64-const "0x756f636a2d737620") (wasm/i64-const "0x746e") 10)))   ;; " vs-jcount"
+         (wasm/when (wasm/zero? (nilp h))
+           (wasm/set! r (pcall1 h x))
+           (wasm/when (wasm/zero? (nilp r)) (wasm/return r)))
+         (pthrow_nocount_t x)
+         (wasm/unreachable)))
      ;; str, 1-arg — c5_str/-c5-str1: nil -> "", a string itself, a number its
      ;; String(n) ($num_leaf's INT32 / integral-FLOAT64 domain; a fractional
      ;; double, a keyword, a bool TRAP — unmeasured classes).

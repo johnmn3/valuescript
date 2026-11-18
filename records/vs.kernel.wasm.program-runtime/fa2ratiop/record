@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa2ratiop
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ccb8c0f5a692358a55d3aab8f4eb9f864a4525798e6e7550f6e0cefa594070f2 92
-module kbody k1.body sha256:19f38bbf2bed63dae9b26f1e9d4cb9700fc3cb2b3337f43a3c596a79adda9558 13 mode=k1
+module kbody k1.body sha256:9c59afd7e440ac6aeef82308969524c205992e5a6653cb5b017ea6cd4dd057d1 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-ratio?"
 layout kernel
-minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

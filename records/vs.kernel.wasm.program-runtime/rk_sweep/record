@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_sweep
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:68462804b79a7f27d70f562d4f217f11274ad5ed3a05ae5d58f830fa2f6490cb 269
-module kbody k1.body sha256:18563d87bb766bed8018f957a1c6cd693833f75d5ec1f923c77b9bb0c3f896a5 17 mode=k1
+module kbody k1.body sha256:c3f16d02eefc3f94c38c11d61a3cd206091e20a2106eed22ec5dc8834268c663 17 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-sweep"
 layout kernel
-minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

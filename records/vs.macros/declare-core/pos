@@ -12,9 +12,9 @@ vs-pos 1 relative
 1239 2 7 29 7 36
 1251 2 6 20 9 26
 1253 2 8 51 8 63 vs.macros/-sym
-1269 2 -37 22 -37 39 vs.macros/-list2
+1269 2 8 43 8 80 vs.macros/-list2
 1271 2 8 64 8 79
-1282 2 -37 22 -37 39 vs.macros/-list2
+1282 2 8 43 8 80 vs.macros/-list2
 1703 2 8 29 8 81 vs.macros/arr-push
 1716 2 6 20 9 26
 1759 2 5 18 9 27

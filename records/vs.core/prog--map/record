@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--map
 source src/vs/core.vs
 span sha256:d24c891ad242434ee8a844e01196cf6d78edfda26fde755dd7f64c2be71ec0d2 122
-module fn fn.wasm sha256:9629491e006f76254e14553440f713e5b355611d1401a35abbb0cf5ce28b6a66 1244 kind=1
+module fn fn.wasm sha256:5020437013f953394d4d6724e755890b6be49c5141776b3120e5e8a1b4b15587 1518 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -11,12 +11,15 @@ leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.thread/AsyncIterable"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.core/prog-h-map-async-wasm"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 " vs-jview"
-leaf fn 10 "vs.core/rt-var-find"
-leaf fn 11 "vs.core/rt-call1"
-leaf fn 12 "vs.core/prog-h-lzhof"
+leaf fn 8 "clojure.lang.Seqable"
+leaf fn 9 "seq"
+leaf fn 10 "vs.core/prog-h-iface-method"
+leaf fn 11 "vs.core/rt-nil?"
+leaf fn 12 " vs-jview"
+leaf fn 13 "vs.core/rt-var-find"
+leaf fn 14 "vs.core/rt-call1"
+leaf fn 15 "vs.core/prog-h-lzhof"
 inline vs.core/prog-h-async-iterable?
 inline vs.core/prog-h-jview
 layout value
-minter b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08 cutoff=8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

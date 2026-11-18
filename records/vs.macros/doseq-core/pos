@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 345 2 2 12 2 47
-354 2 2 7 2 48
+354 2 -4 7 -4 48
 515 2 2 3 6 12
 542 2 4 13 4 24 vs.macros/-sym
 558 2 4 5 6 11 vs.macros/-list3
@@ -9,7 +9,12 @@ vs-pos 1 relative
 566 2 5 35 5 51
 575 2 5 7 5 54
 586 2 4 5 6 11 vs.macros/-list3
-816 2 -23 28 -23 40 vs.macros/-sym
-823 2 4 5 6 11 vs.macros/-list3
+588 2 -22 43 -22 86 vs.macros/-vec2
+604 2 -22 30 -22 42 vs.macros/-sym
+899 2 -38 11 -38 47
+905 2 -33 12 -33 32 vs.macros/tmp-sym
+907 2 -10 28 -10 37 vs.macros/-vec1
+965 2 -33 12 -33 32 vs.macros/tmp-sym
+972 2 -22 30 -22 42 vs.macros/-sym
 1018 2 2 3 6 12
 1019 0 0 0 0 0

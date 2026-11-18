@@ -2,27 +2,30 @@ vs-record 1
 name vs.core/prog--next
 source src/vs/core.vs
 span sha256:333cd8ca94881f1cd43664978456ec4b429e89570894dda610843dbab22b26b9 571
-module fn fn.wasm sha256:22a540bb20721837f6b4cccfd940ea4766fb97e77f27be20627f56edb9dc95bf 1934 kind=1
-leaf fn 0 "vs.core/rt-map?"
-leaf fn 1 "\x02:vs-type"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 " vs-jview"
-leaf fn 6 "vs.core/rt-var-find"
-leaf fn 7 "vs.core/rt-call1"
-leaf fn 8 "vs.core/rt-lazy?"
-leaf fn 9 "vs.core/rt-lzv"
-leaf fn 10 "vs.core/rt-cell?"
-leaf fn 11 "vs.core/rt-cell-rest"
-leaf fn 12 "vs.core/prog--seq"
-leaf fn 13 "vs.core/prog-h-lzchunked?"
-leaf fn 14 "vs.core/prog--next"
-leaf fn 15 "vs.core/rt-seqkind"
-leaf fn 16 "values-equal"
-leaf fn 17 "vs.core/prog-h-lzitems"
-leaf fn 18 "vs.core/rt-seqn"
-leaf fn 19 "vs.core/rt-seq-from"
+module fn fn.wasm sha256:04dbe7608d88b9358fb8f6b41395637ed463a395ba28edbe686c7058845a69e8 2208 kind=1
+leaf fn 0 "clojure.lang.Seqable"
+leaf fn 1 "seq"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/-c2-get3"
+leaf fn 8 " vs-jview"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 "vs.core/rt-call1"
+leaf fn 11 "vs.core/rt-lazy?"
+leaf fn 12 "vs.core/rt-lzv"
+leaf fn 13 "vs.core/rt-cell?"
+leaf fn 14 "vs.core/rt-cell-rest"
+leaf fn 15 "vs.core/prog--seq"
+leaf fn 16 "vs.core/prog-h-lzchunked?"
+leaf fn 17 "vs.core/prog--next"
+leaf fn 18 "vs.core/rt-seqkind"
+leaf fn 19 "values-equal"
+leaf fn 20 "vs.core/prog-h-lzitems"
+leaf fn 21 "vs.core/rt-seqn"
+leaf fn 22 "vs.core/rt-seq-from"
 inline vs.core/prog-h-jview
 layout value
-minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246 cutoff=b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08,8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

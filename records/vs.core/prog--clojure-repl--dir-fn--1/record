@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-repl--dir-fn--1
 source src/vs/core.vs
 span sha256:89140ba3b50a72b8ef6bffebf31ede7a2aa88d6bdd79bec6507b6d5a1df4d002 326
-module fn fn.wasm sha256:30f82e7e85f193baf9d83c80611a94736a32a120d3d3018121f6f29b7cc5f046 2723 kind=1
+module fn fn.wasm sha256:b5a9b1539016e7989be8b4deaa9e005f57c581bb11031f4d06951cf3f341989f 2997 kind=1
 module clo-0d725711668d9348 clo-0d725711668d9348.wasm sha256:e85d7bde54b0d23372343f342e8f0f50cce3d12637c96ef4379e69a6d264e544 406 kind=1 cid=clo-0d725711668d9348 capc=0 argc=1
 leaf fn 0 "vs.core/rt-ns?"
 leaf fn 1 "vs.core/rt-nil"
@@ -34,15 +34,18 @@ leaf fn 26 "vs.core/prog-h-struct-call"
 leaf fn 27 "vs.core/prog-h-doc-names"
 leaf fn 28 "vs.core/rt-vcount"
 leaf fn 29 "clo-0d725711668d9348"
-leaf fn 30 "\x02:vs-type"
-leaf fn 31 " vs-jview"
-leaf fn 32 "vs.core/rt-var-find"
-leaf fn 33 "vs.core/rt-call1"
-leaf fn 34 "vs.core/prog-h-hof-each"
-leaf fn 35 "vs.core/rt-accvec"
-leaf fn 36 "vs.core/prog--ns-publics--1"
-leaf fn 37 "vs.core/prog-h-kv"
-leaf fn 38 "vs.core/prog--sort--1"
+leaf fn 30 "clojure.lang.Seqable"
+leaf fn 31 "seq"
+leaf fn 32 "vs.core/prog-h-iface-method"
+leaf fn 33 "\x02:vs-type"
+leaf fn 34 " vs-jview"
+leaf fn 35 "vs.core/rt-var-find"
+leaf fn 36 "vs.core/rt-call1"
+leaf fn 37 "vs.core/prog-h-hof-each"
+leaf fn 38 "vs.core/rt-accvec"
+leaf fn 39 "vs.core/prog--ns-publics--1"
+leaf fn 40 "vs.core/prog-h-kv"
+leaf fn 41 "vs.core/prog--sort--1"
 leaf clo-0d725711668d9348 0 "vs.core/rt-nil"
 leaf clo-0d725711668d9348 1 "vs.core/rt-seqat"
 leaf clo-0d725711668d9348 2 "vs.core/rt-mksym2"
@@ -51,4 +54,4 @@ inline vs.core/prog--mapv
 inline vs.core/prog--ns-name--1
 inline vs.core/prog-h-str1
 layout value
-minter b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08 cutoff=8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

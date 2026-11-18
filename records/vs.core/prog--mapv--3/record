@@ -2,18 +2,9 @@ vs-record 1
 name vs.core/prog--mapv--3
 source src/vs/core.vs
 span sha256:57c59d0b0c2ccde1ca803587ef6dec10cdc35d88c41a8496f8e97d6fb6788d4f 72
-module fn fn.wasm sha256:e7573e5a8b0f72974246f950da89901fbf372d83b19898c3d3b4bc520c887e1f 1178 kind=1
-leaf fn 0 "vs.core/rt-map?"
-leaf fn 1 "\x02:vs-type"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 " vs-jview"
-leaf fn 6 "vs.core/rt-var-find"
-leaf fn 7 "vs.core/rt-call1"
-leaf fn 8 "vs.core/prog-h-hof-lzmap2"
-leaf fn 9 "vs.core/rt-items"
-leaf fn 10 "vs.core/rt-accvec"
-inline vs.core/prog--map--3
-layout value
-minter b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08 cutoff=8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+module fn fn.wasm sha256:80a90b684c828d2ebacc37b4666d657837d9ce47f387125cd1cf50acb7ecfb60 408 kind=1
+leaf fn 0 "vs.core/prog--map--3"
+leaf fn 1 "vs.core/rt-items"
+leaf fn 2 "vs.core/rt-accvec"
+layout none
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

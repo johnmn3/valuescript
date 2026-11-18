@@ -2,30 +2,33 @@ vs-record 1
 name vs.core/prog--reduce--3
 source src/vs/core.vs
 span sha256:5e2f591ce16a2e3ebd13cbb7e9dcd6d34a53ebd2f02e58b29e6929e8fa6a6a46 1422
-module fn fn.wasm sha256:d10fb08aa02d5e58965ab925f974ed4cf4d8145fbbbd1e9e2050b566f6a4deb4 2339 kind=1
-leaf fn 0 "vs.core/rt-map?"
-leaf fn 1 "\x02:vs-type"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 " vs-jview"
-leaf fn 6 "vs.core/rt-var-find"
-leaf fn 7 "vs.core/rt-call1"
-leaf fn 8 "vs.core/rt-lazy?"
-leaf fn 9 "vs.core/prog--seq"
-leaf fn 10 "vs.core/rt-cell?"
-leaf fn 11 "vs.core/prog--first"
-leaf fn 12 "vs.core/rt-call2"
-leaf fn 13 "vs.core/prog-h-reduced?"
-leaf fn 14 "\x02:val"
-leaf fn 15 "vs.core/prog--next"
-leaf fn 16 "vs.core/rt-cell-first"
-leaf fn 17 "vs.core/rt-cell-rest"
-leaf fn 18 "vs.core/rt-items"
-leaf fn 19 "vs.core/rt-lix"
-leaf fn 20 "vs.core/rt-hof-len"
-leaf fn 21 "vs.core/rt-hof-at"
+module fn fn.wasm sha256:2d0f322e58595fee9660e129a14423212acbd80912a6fd645518c4d2ca9642c5 2613 kind=1
+leaf fn 0 "clojure.lang.Seqable"
+leaf fn 1 "seq"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/-c2-get3"
+leaf fn 8 " vs-jview"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 "vs.core/rt-call1"
+leaf fn 11 "vs.core/rt-lazy?"
+leaf fn 12 "vs.core/prog--seq"
+leaf fn 13 "vs.core/rt-cell?"
+leaf fn 14 "vs.core/prog--first"
+leaf fn 15 "vs.core/rt-call2"
+leaf fn 16 "vs.core/prog-h-reduced?"
+leaf fn 17 "\x02:val"
+leaf fn 18 "vs.core/prog--next"
+leaf fn 19 "vs.core/rt-cell-first"
+leaf fn 20 "vs.core/rt-cell-rest"
+leaf fn 21 "vs.core/rt-items"
+leaf fn 22 "vs.core/rt-lix"
+leaf fn 23 "vs.core/rt-hof-len"
+leaf fn 24 "vs.core/rt-hof-at"
 inline vs.core/prog-h-jview
 inline vs.core/prog-h-lzk
 layout value
-minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246 cutoff=b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08,8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

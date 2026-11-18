@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/cb_cellbox
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:bb72d4487c3b48b6dfe76421a71bdced532f03451ef1cf9b2f9b19771f2de0b2 906
-module kbody k1.body sha256:5430b93ce598140181f47bcabb03a2a75463319d00bdd32e64b7a2f7bb2e5412 196 mode=k1
+module kbody k1.body sha256:cea0391504b15fe5f7b056a040ccb786e1feaf329f23896d3e2d364a556306ce 196 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

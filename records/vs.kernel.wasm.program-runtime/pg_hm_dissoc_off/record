@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pg_hm_dissoc_off
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:594c7b39af502e57c589f27204e6e9d94fcb0bf82782ba41cf1a1cdbbdd7d358 526
-module kbody k1.body sha256:062dd0ab85eee298e5536fcd065511e0bcfb1431e1a01ed135a3f4bfb2f9e6b8 67 mode=k1
+module kbody k1.body sha256:96cf0e43bb81e58667a5d0e700a7af970073fc7754308d52ae4ba0c841e195a0 67 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

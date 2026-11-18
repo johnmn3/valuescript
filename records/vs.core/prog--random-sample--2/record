@@ -2,27 +2,14 @@ vs-record 1
 name vs.core/prog--random-sample--2
 source src/vs/core.vs
 span sha256:0670a79e84b32d4843c9257419b9d2c72872e2f9218d2da49623d28c35792134 97
-module fn fn.wasm sha256:ab2ba9ff1e31b093dcdedae59db7eb888b33f272f72bdc98162ef0449e936afb 1316 kind=1
+module fn fn.wasm sha256:8802ec0950d250a78c7ef011a809eb654e14aeb5cd16dcbdbc0657e14cdf2090 418 kind=1
 module clo-090742ece40a819f clo-090742ece40a819f.wasm sha256:ac1fb209531d481b862804e45e589fdebc0348e2d4450080e0b245b445b65c17 601 kind=1 cid=clo-090742ece40a819f capc=1 argc=1
 leaf fn 0 "clo-090742ece40a819f"
-leaf fn 1 "vs.core/rt-map?"
-leaf fn 2 "vs.core/rt-sorted?"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "vs.core/rt-nil"
-leaf fn 5 "vs.core/-c2-get3"
-leaf fn 6 "vs.thread/AsyncIterable"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/prog-h-filter-async-wasm"
-leaf fn 9 "vs.core/rt-nil?"
-leaf fn 10 " vs-jview"
-leaf fn 11 "vs.core/rt-var-find"
-leaf fn 12 "vs.core/rt-call1"
-leaf fn 13 "vs.core/prog-h-lzhof"
+leaf fn 1 "vs.core/prog--filter"
 leaf clo-090742ece40a819f 0 "vs.core/prog-h-rand-next"
 leaf clo-090742ece40a819f 1 "vs.core/prog--unsigned-bit-shift-right--2"
 leaf clo-090742ece40a819f 2 "vs.core/rt-num"
 leaf clo-090742ece40a819f 3 "less-than"
-inline vs.core/prog--filter
 inline vs.core/prog-h-rand-double
 layout value
-minter b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08 cutoff=8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

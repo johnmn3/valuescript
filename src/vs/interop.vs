@@ -699,6 +699,12 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
   (let [cn (class-name-of x)]
     (if (subclass? iface cn) (-own-method cn mname) nil)))
 (vs.core/rt-var-set! " vs-iface-method" -iface-method)
+;; the kernel's `count` (program-runtime $cnt, which a direct (count x) is lowered to — core.vs prog--count--1 serves only a
+;; count in value position): a Counted deftype's own count, or nil when its class has none (the kernel then refuses
+;; it as before). MEASURED (2026-11-18): (count u) threw "count not supported on this type: U" while
+;; (vs.core/prog--count--1 u) answered 3
+(vs.core/rt-var-set! " vs-jcount"
+  (fn [x] (let [f (-iface-method x "clojure.lang.Counted" "count")] (if (nil? f) nil (f x)))))
 
 (defn -object?
   "does x's class answer `str` / `hash` (its own toString / hashCode)? a typed map — a Java object, a deftype / defrecord

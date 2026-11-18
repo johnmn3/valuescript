@@ -13,9 +13,9 @@ vs-pos 1 relative
 678 2 7 20 11 40
 680 2 8 22 10 46
 764 2 9 55 9 69
-777 2 -5 36 -5 59 vs.macros/-vec2
-1205 2 9 75 9 91 vs.macros/form-tail
-1218 2 9 36 9 92
+777 2 9 48 9 74 vs.macros/-vec2
+1205 2 -6 9 -4 76 vs.macros/form-tail
+1218 2 -7 51 -7 66
 1225 2 9 24 9 93 vs.macros/-make-list
 1626 2 8 22 10 46
 1627 2 10 24 10 45

@@ -4,34 +4,33 @@ vs-pos 1 relative
 454 2 2 3 12 30
 456 2 3 13 3 30 vs.macros/-core-sym
 473 2 3 5 3 38 vs.macros/-list3
-475 2 -17 16 -17 51 vs.macros/-val-eq
-482 2 3 5 3 38 vs.macros/-list3
 903 2 2 3 12 30
 904 2 4 9 4 30
 1035 2 4 5 12 29
 1037 2 5 7 5 22 vs.macros/-list2
-1343 2 -7 65 -7 83 vs.macros/-val-eq
-1410 2 5 7 5 22 vs.macros/-list2
 1456 2 4 5 12 29
 1457 2 6 15 6 38
 1490 2 6 11 6 60 or
-1579 2 -32 34 -32 41 vs.macros/-vec0
+1579 2 -34 7 -34 50
 1716 2 6 39 6 59 vs.macros/-nil-or-bool?
 1838 2 6 11 6 60 or
 1919 2 6 7 12 28
 1921 2 7 17 7 34 vs.macros/-core-sym
 1938 2 7 9 7 42 vs.macros/-list3
-2175 2 -8 16 -8 51
-2184 2 7 9 7 42 vs.macros/-list3
-2249 2 -8 8 -5 86
-2255 2 7 9 7 42 vs.macros/-list3
-2257 2 -10 3 -5 87 and
-2315 2 7 9 7 42 vs.macros/-list3
+1940 2 -38 22 -38 76
+1965 2 -8 36 -8 50
+1974 2 7 9 7 42 vs.macros/-list3
+1976 2 -7 14 -7 36 vs.macros/-val-eq
+1985 2 7 9 7 42 vs.macros/-list3
+2186 2 -7 10 -5 85 or
+2255 2 -10 3 -5 87 and
+2322 2 -7 10 -5 85 or
+2357 2 7 9 7 42 vs.macros/-list3
 2368 2 6 7 12 28
 2369 2 8 18 8 47
 2378 2 8 13 8 70 and
 2464 2 8 53 8 68
-2473 2 -5 14 -5 37 vs.macros/-val-eq
+2473 2 8 48 8 69
 2554 2 8 13 8 70 and
 2638 2 8 9 12 27
 2640 2 9 11 11 81

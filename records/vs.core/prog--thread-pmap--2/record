@@ -3,7 +3,7 @@ name vs.core/prog--thread-pmap--2
 source src/vs/core.vs
 span sha256:553a9931d48fdc47d585af5df4a4745ec48ef08969b2be83ae76ab7b80cb944b 1091
 module fn fn.wasm sha256:90eb44c6cc628049b7318d516d338a6dced344ef22718c22121431da0d0bb4d4 1900 kind=1
-module clo-cc891833ed6542a6 clo-cc891833ed6542a6.wasm sha256:d164492a525b819e38ad0cc45c4dd0a40972f19a52a8bb285b307823efd83953 891 kind=1 cid=clo-cc891833ed6542a6 capc=1 argc=1
+module clo-cc891833ed6542a6 clo-cc891833ed6542a6.wasm sha256:eae3049fdb6cdcc5a380c444a77681b213062e3fd12b3772536ec1fde98dc419 1165 kind=1 cid=clo-cc891833ed6542a6 capc=1 argc=1
 leaf fn 0 "vs.core/prog--take--2"
 leaf fn 1 "vs.core/rt-count"
 leaf fn 2 "vs.core/prog--available-processors--0"
@@ -20,18 +20,21 @@ leaf fn 12 "vs.core/prog--mapcat--2"
 leaf fn 13 "vs.core/rt-vec0"
 leaf fn 14 "vs.core/prog-h-lzpmap"
 leaf clo-cc891833ed6542a6 0 "vs.core/prog-h-par-stat!"
-leaf clo-cc891833ed6542a6 1 "vs.core/rt-map?"
-leaf clo-cc891833ed6542a6 2 "\x02:vs-type"
-leaf clo-cc891833ed6542a6 3 "vs.core/rt-nil"
-leaf clo-cc891833ed6542a6 4 "vs.core/-c2-get3"
-leaf clo-cc891833ed6542a6 5 "vs.core/rt-nil?"
-leaf clo-cc891833ed6542a6 6 " vs-jview"
-leaf clo-cc891833ed6542a6 7 "vs.core/rt-var-find"
-leaf clo-cc891833ed6542a6 8 "vs.core/rt-call1"
-leaf clo-cc891833ed6542a6 9 "vs.core/prog-h-hof-each"
-leaf clo-cc891833ed6542a6 10 "vs.core/rt-accvec"
+leaf clo-cc891833ed6542a6 1 "clojure.lang.Seqable"
+leaf clo-cc891833ed6542a6 2 "seq"
+leaf clo-cc891833ed6542a6 3 "vs.core/prog-h-iface-method"
+leaf clo-cc891833ed6542a6 4 "vs.core/rt-nil?"
+leaf clo-cc891833ed6542a6 5 "vs.core/rt-map?"
+leaf clo-cc891833ed6542a6 6 "\x02:vs-type"
+leaf clo-cc891833ed6542a6 7 "vs.core/rt-nil"
+leaf clo-cc891833ed6542a6 8 "vs.core/-c2-get3"
+leaf clo-cc891833ed6542a6 9 " vs-jview"
+leaf clo-cc891833ed6542a6 10 "vs.core/rt-var-find"
+leaf clo-cc891833ed6542a6 11 "vs.core/rt-call1"
+leaf clo-cc891833ed6542a6 12 "vs.core/prog-h-hof-each"
+leaf clo-cc891833ed6542a6 13 "vs.core/rt-accvec"
 inline vs.core/prog--mapv
 inline vs.core/prog--max--2
 inline vs.core/prog--quot--2
 layout value
-minter b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08 cutoff=8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

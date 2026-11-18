@@ -15,7 +15,10 @@ One session in the landing's dev image, for the whole lane:
    image; its `R` row answers the new body. Callers are not recompiled: they reach the new body through its Var.
 3. **Test** with the form's own tests (`vs test <pattern>`), nothing wider.
 4. **Harvest:** `python3 toolchain/session-start.py harvest <path>=<logical>` writes the edited file's records
-   through the session — about ten times faster than minting the file, and the same records (below).
+   through the session — about ten times faster than minting the file, and the same records (below). CORRECTION
+   (2026-11-18, after midnight): the first version left a caller that INLINES an edited form with its old body and
+   re-stamped it, so the check read clean (prog--seq after a prog-h-jview edit); the harvest now recompiles every
+   caller built against an edited form (its closure, over the session's namespaces) and adds any file one lives in.
    `records.py check vs/records` must read `stale 0 · doubled 0`.
 5. **Commit** the edited source and its changed records together. Push small.
 

@@ -11,7 +11,6 @@ vs.macros/-acc-push
 vs.macros/-acc0
 vs.macros/-acc2
 vs.macros/-acc5
-vs.macros/-core-sym
 vs.macros/-fnth
 vs.macros/-kw
 vs.macros/-leg-in?

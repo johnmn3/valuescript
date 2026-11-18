@@ -1829,7 +1829,11 @@
                                           (cond (-leg-in? mut f) (-list3 (vs.reader-host/sym "prog-h-raw-get" "vs.core") this (-kw f))
                                                 lay (-make-list (-acc5 (vs.reader-host/sym "rt-field" "vs.core") this (-fnth lay 0)
                                                                        (-fnth (-fnth lay 1) i) (-kw f)))
-                                                :else (-list3 (-core-sym "get") this (-kw f))))
+                                                ;; the field itself, never the user-level `get`: an ILookup deftype's get is its
+                                                ;; own valAt (core.vs prog--get--2), and its methods' field reads went there —
+                                                ;; MEASURED (2026-11-18): (count u) of a deftype whose count is its field n
+                                                ;; answered (valAt u :n)'s [:got :n]; the JVM reads the field
+                                                :else (-list3 (vs.reader-host/sym "prog-h-raw-get" "vs.core") this (-kw f))))
                                acc)))
                     acc))]
         (-list2 ps (-make-list (-acc-into (-acc2 (-sym "let") (-make-vector bnd)) body))))

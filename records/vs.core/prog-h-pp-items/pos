@@ -27,32 +27,16 @@ vs-pos 1 relative
 979 2 11 29 13 145
 987 2 13 54 13 139
 989 2 13 70 13 84 vs.core/-c2-nth2
-1097 2 -89 5 -89 38 vs.core/prog-h-demunge-is?
-1116 2 13 70 13 84 vs.core/-c2-nth2
-1533 2 -88 5 -88 38 vs.core/prog-h-demunge-is?
-1543 2 13 70 13 84 vs.core/-c2-nth2
-1920 2 -87 5 -87 38 vs.core/prog-h-demunge-is?
-1933 2 13 70 13 84 vs.core/-c2-nth2
 2103 2 13 55 13 96
 2105 2 13 88 13 95
 2139 2 13 55 13 96
 2193 2 13 54 13 139
 2195 2 13 112 13 126 vs.core/-c2-nth2
-2464 2 -86 5 -86 37 vs.core/prog-h-demunge-is?
-2477 2 13 112 13 126 vs.core/-c2-nth2
-2687 2 -86 5 -86 37 vs.core/prog-h-demunge-is?
-2692 2 13 112 13 126 vs.core/-c2-nth2
-2910 2 -85 5 -85 36 vs.core/prog-h-demunge-is?
-2961 2 13 112 13 126 vs.core/-c2-nth2
-3244 2 -85 5 -85 36 vs.core/prog-h-demunge-is?
-3256 2 13 112 13 126 vs.core/-c2-nth2
 3309 2 13 97 13 138
 3311 2 13 130 13 137
 3345 2 13 97 13 138
 3399 2 13 54 13 139
 3401 2 13 31 13 144 vs.core/prog-h-pp-block
-3549 2 -84 5 -84 36 vs.core/prog-h-demunge-is?
-3574 2 13 31 13 144 vs.core/prog-h-pp-block
 3772 2 11 29 13 145
 3773 2 10 27 14 52
 3774 2 14 29 14 51
@@ -62,8 +46,6 @@ vs-pos 1 relative
 3796 2 15 20 15 34
 3805 2 15 35 15 42
 3811 2 9 11 15 44
-3824 2 -84 5 -84 36 vs.core/prog-h-demunge-is?
-3830 2 9 11 15 44
 3833 2 7 9 15 45
 3834 2 5 7 15 46
 3835 2 4 5 15 47

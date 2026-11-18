@@ -3,7 +3,7 @@ name vs.core/prog-h-pmap-eager
 source src/vs/core.vs
 span sha256:2cf9586693cc9342e1a9efdd4dcbd2140eaa5f50c0b2fbdbc9f67116c7af322b 421
 module fn fn.wasm sha256:f5adfcfac207560f9784f425eaf26e4e0fbd4d4c79835b778c1a8c20247900ff 1493 kind=1
-module clo-3460088ab712e5c8 clo-3460088ab712e5c8.wasm sha256:cc9397b554932fc5b1086227744dc4ad5f6638fd2624ee174f796588c89a73d5 852 kind=1 cid=clo-3460088ab712e5c8 capc=1 argc=1
+module clo-3460088ab712e5c8 clo-3460088ab712e5c8.wasm sha256:4bffcc93913275d3f2c61642fd42c0611fb3e8d7172ba3846e80ce865571bbb6 1126 kind=1 cid=clo-3460088ab712e5c8 capc=1 argc=1
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "clo-3460088ab712e5c8"
@@ -21,17 +21,20 @@ leaf fn 13 "vs.core/rt-hof-len"
 leaf fn 14 "vs.core/rt-hof-at"
 leaf fn 15 "vs.core/rt-accpush"
 leaf fn 16 "vs.core/rt-accvec"
-leaf clo-3460088ab712e5c8 0 "vs.core/rt-map?"
-leaf clo-3460088ab712e5c8 1 "\x02:vs-type"
-leaf clo-3460088ab712e5c8 2 "vs.core/rt-nil"
-leaf clo-3460088ab712e5c8 3 "vs.core/-c2-get3"
-leaf clo-3460088ab712e5c8 4 "vs.core/rt-nil?"
-leaf clo-3460088ab712e5c8 5 " vs-jview"
-leaf clo-3460088ab712e5c8 6 "vs.core/rt-var-find"
-leaf clo-3460088ab712e5c8 7 "vs.core/rt-call1"
-leaf clo-3460088ab712e5c8 8 "vs.core/prog-h-hof-each"
-leaf clo-3460088ab712e5c8 9 "vs.core/rt-accvec"
+leaf clo-3460088ab712e5c8 0 "clojure.lang.Seqable"
+leaf clo-3460088ab712e5c8 1 "seq"
+leaf clo-3460088ab712e5c8 2 "vs.core/prog-h-iface-method"
+leaf clo-3460088ab712e5c8 3 "vs.core/rt-nil?"
+leaf clo-3460088ab712e5c8 4 "vs.core/rt-map?"
+leaf clo-3460088ab712e5c8 5 "\x02:vs-type"
+leaf clo-3460088ab712e5c8 6 "vs.core/rt-nil"
+leaf clo-3460088ab712e5c8 7 "vs.core/-c2-get3"
+leaf clo-3460088ab712e5c8 8 " vs-jview"
+leaf clo-3460088ab712e5c8 9 "vs.core/rt-var-find"
+leaf clo-3460088ab712e5c8 10 "vs.core/rt-call1"
+leaf clo-3460088ab712e5c8 11 "vs.core/prog-h-hof-each"
+leaf clo-3460088ab712e5c8 12 "vs.core/rt-accvec"
 inline vs.core/prog--mapv
 inline vs.core/prog-h-hof-cat
 layout value
-minter b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08 cutoff=8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

@@ -2,23 +2,10 @@ vs-record 1
 name vs.core/prog--pcalls--&
 source src/vs/core.vs
 span sha256:af990bdbb87e495ad504af531c4bdd759b9a02be5452a9a51c97d0b3fc5a6386 62
-module fn fn.wasm sha256:1863eb922e48798bbc8f425c1416ae69dfc0422fdc950c2c42c35740aa6e197f 1311 kind=1
+module fn fn.wasm sha256:8125d4152ca42871979838de2ff2c624813bf2323e01dec1ad9c2ee20319dea5 413 kind=1
 module clo-649ac4d380505a2b clo-649ac4d380505a2b.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-649ac4d380505a2b capc=0 argc=1
 leaf fn 0 "clo-649ac4d380505a2b"
-leaf fn 1 "vs.core/rt-map?"
-leaf fn 2 "vs.core/rt-sorted?"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "vs.core/rt-nil"
-leaf fn 5 "vs.core/-c2-get3"
-leaf fn 6 "vs.thread/AsyncIterable"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/prog-h-map-async-wasm"
-leaf fn 9 "vs.core/rt-nil?"
-leaf fn 10 " vs-jview"
-leaf fn 11 "vs.core/rt-var-find"
-leaf fn 12 "vs.core/rt-call1"
-leaf fn 13 "vs.core/prog-h-lzhof"
+leaf fn 1 "vs.core/prog--map"
 leaf clo-649ac4d380505a2b 0 "vs.core/rt-call0"
-inline vs.core/prog--map
-layout value
-minter b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08 cutoff=8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+layout none
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

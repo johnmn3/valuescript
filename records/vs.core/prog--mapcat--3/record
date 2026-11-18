@@ -2,17 +2,8 @@ vs-record 1
 name vs.core/prog--mapcat--3
 source src/vs/core.vs
 span sha256:b53f788c0e5d628afd4a043010121d1eb9854d3e25645590f106a1bb8eedc196 71
-module fn fn.wasm sha256:72c606c4c16a2c4dcf5e37b7be05c35b52124b75d498b4cfe987fe85420027c5 1160 kind=1
-leaf fn 0 "vs.core/rt-map?"
-leaf fn 1 "\x02:vs-type"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 " vs-jview"
-leaf fn 6 "vs.core/rt-var-find"
-leaf fn 7 "vs.core/rt-call1"
-leaf fn 8 "vs.core/prog-h-hof-lzmap2"
-leaf fn 9 "vs.core/prog-h-lzapplycat"
-inline vs.core/prog--map--3
-layout value
-minter b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08 cutoff=8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+module fn fn.wasm sha256:0c7a811301c0b3db29f9d52363d767aafbb1baf29276f25d424670d6faa20001 390 kind=1
+leaf fn 0 "vs.core/prog--map--3"
+leaf fn 1 "vs.core/prog-h-lzapplycat"
+layout none
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

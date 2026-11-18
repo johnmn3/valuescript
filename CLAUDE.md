@@ -10,7 +10,9 @@ in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product do
   flow and the other flows need to be decommissioned"). One session in the landing's dev image, for the whole lane:
   edit a form → send it as one `eval` → it loads into the RUNNING image → its `R` row answers the new body → run the
   form's own tests → `python3 toolchain/session-start.py harvest <path>=<logical>` writes its records (MEASURED 2026-11-18, `core.vs`:
-  22.3 s against a file mint's 228.1 s; the edited form's record and stamps byte-equal to the mint's, check stale 0). An edit is
+  22.3 s against a file mint's 228.1 s; the edited form's record and stamps byte-equal to the mint's, check stale 0;
+  since 2026-11-18 it also recompiles every caller built against an edited form — the first version re-stamped an
+  inlining caller without recompiling it). An edit is
   `t-edit` in `toolchain/prices.tsv` (0.556 s); a dev-image relink is `link` (347 s) and is refused per change —
   `byform-link` prints `DECOMMISSIONED: … use the fast path` and exits 4 for a `:redef` link over records other than
   the shipped pair's source commit. Not on the fast loop (§1 step 3): kernel ports, macros other code is compiled from,

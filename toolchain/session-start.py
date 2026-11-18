@@ -141,7 +141,7 @@ def dep_record_sha12(root, dep, cache):
         cache[dep] = R.stamp_digest(root, dep, cache)
     return cache[dep]
 
-def partition(root, namespaces, cache):
+def partition(root, namespaces, cache, closure=False):
     """-> (infos, fresh, stale, builtin, stale_files, why): the startup set split by records.py's freshness rules.
     builtin = drop-hc (served by the template's member, never installed, never presented by this driver);
     stale = not installable; stale_files = their source files, deps-first."""
@@ -180,6 +180,27 @@ def partition(root, namespaces, cache):
         if bad is not None:
             seeds.add(name)
             why[name] = bad
+    if closure:
+        # HARVEST'S CLOSURE: a caller built against a stale definition is stale too, transitively over the `built/`
+        # stamps (the compile-time dependencies an inlined body or a macro is). The session's own per-definition cache
+        # does not invalidate a caller installed from its record: MEASURED (2026-11-18, prog-h-jview edited in core.vs):
+        # the harvest answered C for prog--seq, whose fn.wasm still held the old inlined jview body (" vs-jview"), and
+        # records.py stamps then re-stamped it to the new jview — a stale record that read clean. It overstates (a
+        # by-name dependent recompiles too): correct records first, the cost is a few more forms.
+        rdeps = {}
+        for name, info in infos.items():
+            bd = os.path.join(info['dir'], 'built')
+            if os.path.isdir(bd):
+                for f in os.listdir(bd):
+                    rdeps.setdefault(R.unesc(f.rsplit('@', 1)[0]), set()).add(name)
+        work = list(seeds)
+        while work:
+            n = work.pop()
+            for c in rdeps.get(n, ()):
+                if c not in seeds and c not in builtin:
+                    seeds.add(c)
+                    why[c] = f'closure: built against {n}, which recompiles'
+                    work.append(c)
     stale = seeds
     fresh = sorted(n for n in infos if n not in stale and n not in builtin)
     stale = sorted(stale)
@@ -344,13 +365,13 @@ class Session:
             if s[:1] and s[:1] in TERM[op] and len(s.split(' ')) > 1 and s.split(' ')[1] == str(rid):
                 return rows
 
-def start_session(opts, report, skip=()):
+def start_session(opts, report, skip=(), closure=False):
     """partition, caches, spawn, inst, load the stale files — returns (Session, workdir) with core ready.
     skip: source files (vs-relative) NOT re-presented here — harvest's own files, which its `load` compiles"""
     t0 = time.time()
     root = opts.records
     cache = cache_dir(opts.cache)
-    infos, fresh, stale, builtin, stale_files, why = partition(root, opts.ns, cache)
+    infos, fresh, stale, builtin, stale_files, why = partition(root, opts.ns, cache, closure)
     report.update(fresh=len(fresh), stale=len(stale), builtin=len(builtin),
                   stale_names=stale, stale_files=stale_files)
     report['partition_s'] = round(time.time() - t0, 3)
@@ -566,7 +587,16 @@ def mode_exec(opts, cmds):
 def mode_harvest(opts, specs):
     """THE LANE LOOP: <path>=<logical> per edited file — the records a file mint of it would write, by the session"""
     report = {}
-    ses, work = start_session(opts, report, skip=[s.split('=', 1)[1] for s in specs])
+    # every file the closure reaches is harvested too: a caller left out would keep its old record and be re-stamped
+    _, _, _, _, closure_files, _ = partition(opts.records, opts.ns, cache_dir(opts.cache), True)
+    named = [sp.split('=', 1)[1] for sp in specs]
+    for src in closure_files:
+        if src not in named:
+            specs = list(specs) + [f'{os.path.join(REPO, "vs", src)}={src}']
+            named.append(src)
+            print(f'HARVEST-CLOSURE: {src} added (a definition there was built against one that recompiles)',
+                  file=sys.stderr, flush=True)
+    ses, work = start_session(opts, report, skip=named, closure=True)
     print('START ' + json.dumps({k: report[k] for k in ('fresh', 'stale', 'builtin', 'partition_s', 'bundle_s')}),
           file=sys.stderr, flush=True)
     rows, mapping, errs = [], [], []

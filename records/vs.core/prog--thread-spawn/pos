@@ -5,10 +5,10 @@ vs-pos 1 relative
 432 2 5 9 5 30
 519 2 5 5 8 64
 521 2 6 7 6 31 vs.core/prog-h-worker-handle
-596 2 5 5 8 64
-597 2 7 14 8 62 vs.core/prog-h-throwable
-640 2 5 5 8 64
-648 2 4 3 9 29
-649 2 9 5 9 28 vs.core/prog--thread-future
-1075 2 4 3 9 29
-1076 0 0 0 0 0
+592 2 5 5 8 64
+593 2 7 14 8 62 vs.core/prog-h-throwable
+634 2 5 5 8 64
+642 2 4 3 9 29
+643 2 9 5 9 28 vs.core/prog--thread-future
+1069 2 4 3 9 29
+1070 0 0 0 0 0

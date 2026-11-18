@@ -2,21 +2,8 @@ vs-record 1
 name vs.core/prog--mapcat--2
 source src/vs/core.vs
 span sha256:9c8eb247c4751eb925a0247858ff59e5df52dd1fc852ae8dcd89d0ddf4e74b40 64
-module fn fn.wasm sha256:7372acaa8a4b3be9092822248fbc96b4fd5bd459f4746b05072f5d700eb742bf 1279 kind=1
-leaf fn 0 "vs.core/rt-map?"
-leaf fn 1 "vs.core/rt-sorted?"
-leaf fn 2 "\x02:vs-type"
-leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 "vs.core/-c2-get3"
-leaf fn 5 "vs.thread/AsyncIterable"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/prog-h-map-async-wasm"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 " vs-jview"
-leaf fn 10 "vs.core/rt-var-find"
-leaf fn 11 "vs.core/rt-call1"
-leaf fn 12 "vs.core/prog-h-lzhof"
-leaf fn 13 "vs.core/prog-h-lzapplycat"
-inline vs.core/prog--map
-layout value
-minter b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08 cutoff=8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+module fn fn.wasm sha256:7deadbc482267c9655cb7aca4955650997099c8b2a053cb22c6c45353f82b3cb 385 kind=1
+leaf fn 0 "vs.core/prog--map"
+leaf fn 1 "vs.core/prog-h-lzapplycat"
+layout none
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

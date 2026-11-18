@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-set--join--&
 source src/vs/core.vs
 span sha256:7ecadea55d21df547f89e73703a7bf2ab179bc4e00848e66317ac233b2859a83 1487
-module fn fn.wasm sha256:a0b6397af202c9debc0e1bb731430cd5e0402cd68dd69f0ba406c9f126ab5c45 4236 kind=1
+module fn fn.wasm sha256:e45655e408ca319d9e75f323e181e145a0d6c9a11c15a186bdcb501fc7765f69 4442 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog--nth--3"
 leaf fn 2 "vs.core/rt-nil?"
@@ -39,13 +39,17 @@ leaf fn 32 "vs.core/rt-meta-carry"
 leaf fn 33 "vs.core/prog--clojure-set--rename-keys"
 leaf fn 34 "vs.core/rt-text?"
 leaf fn 35 "vs.core/rt-str-char-at"
-leaf fn 36 "vs.core/-c2-get3"
-leaf fn 37 "vs.core/prog--merge--2"
-leaf fn 38 "vs.core/prog--conj"
+leaf fn 36 "clojure.lang.ILookup"
+leaf fn 37 "valAt"
+leaf fn 38 "vs.core/prog-h-iface-method"
+leaf fn 39 "vs.core/-c2-get3"
+leaf fn 40 "vs.core/rt-call3"
+leaf fn 41 "vs.core/prog--merge--2"
+leaf fn 42 "vs.core/prog--conj"
 inline vs.core/prog--clojure-set--map-invert
 inline vs.core/prog--get--3
 inline vs.core/prog--hash-set--0
 inline vs.core/prog--select-keys--2
 inline vs.core/prog-h-cset-count
 layout value
-minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246 cutoff=b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08,8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
