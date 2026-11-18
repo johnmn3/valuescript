@@ -8279,17 +8279,23 @@
              (lk_dirty L (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 104) (wasm/shl k 2)) :offset 80))
              (wasm/set! k (wasm/+ k 1))
              (wasm/br l)))))
-     (wasm/defn- lk_mintoff {:return :none :raw-memory true} [L]
+     ;; WHY THE RULE WENT OFF (2026-11-17, the macro lane's landing: `E 1482 32040 1 0` named no cause): the first
+     ;; caller's reason and context are kept in X+12 (spare) as (why << 24) | (ctx & 0xFFFFFF) — why 1 an unknown text
+     ;; (ctx its key's low bits), 2 the mint's cid unknown, 3 a chain called with no args (ctx the calling function), 4 a
+     ;; chain's cid of an untrusted kind (ctx the calling function) — and the E receipt's third field prints X+0 | X+12,
+     ;; nonzero exactly when the rule is off, as before
+     (wasm/defn- lk_mintoff {:return :none :raw-memory true} [L why ctx]
        (wasm/let [x 0]
          (wasm/set! x (wasm/i32-load L :offset 104))
          (wasm/when (wasm/i32-load x) (wasm/return))
          (wasm/i32-store x 1)
+         (wasm/i32-store x (wasm/bit-or (wasm/shl why 24) (wasm/bit-and ctx 16777215)) :offset 12)
          (lk_chains_dirty L)))
      ;; a text the chains may see: added to the minted texts (its hash; an unknown text turns the rule off)
      (wasm/defn- lk_mttext {:return :none :raw-memory true} [L key]
        (wasm/let [h 0 a 0]
          (wasm/set! h (lk_keyhash L key))
-         (wasm/when (wasm/zero? h) (wasm/return (lk_mintoff L)))
+         (wasm/when (wasm/zero? h) (wasm/return (lk_mintoff L 1 key)))
          (wasm/set! a (lk_mtslot L h))
          (wasm/when (wasm/= (wasm/i32-load a) h) (wasm/return))
          (wasm/i32-store a h)
@@ -8728,7 +8734,7 @@
                  (wasm/i32-store a (wasm/- o nb) :offset 8)))
              (wasm/set! i j)
              (wasm/br l0)))
-         (print_x4 stg 69 narms saved (wasm/i32-load xb) (wasm/i32-load xb :offset 36))))
+         (print_x4 stg 69 narms saved (wasm/bit-or (wasm/i32-load xb) (wasm/i32-load xb :offset 12)) (wasm/i32-load xb :offset 36))))
      ;; the arm whose `if` is at $p: `local.get k` at $h3, its key at $h2 (`i32.const` or `global.get`), its compare at $h1
      ;; (`i32.eq`, or `call leafeq`), contiguous — -> $h3, where $lk_elide cuts from; else 0 (the arm is kept whole)
      (wasm/defn- lk_armstart {:raw-memory true} [L h3 h2 h1 p k]
@@ -9908,7 +9914,7 @@
          (lk_dirty L g)
          (wasm/when (wasm/bit-and (wasm/= g (wasm/i32-load (wasm/i32-load L :offset 104) :offset 68))   ;; the mint's cid unknown: the rule is off
                       (wasm/zero? j))
-           (lk_mintoff L))
+           (lk_mintoff L 2 0))
          (wasm/set! i (lk_linkfirst L g j))   ;; its links, in order
          (wasm/block d
            (wasm/loop ll
@@ -10002,7 +10008,7 @@
          ;; param or `clo-cid`'s result — anything else, or a chain taken as a value, turns the rule off
          (wasm/when (lk_chain L x)
            (wasm/if (wasm/< np 1)
-             (lk_mintoff L)
+             (lk_mintoff L 3 f)
              (wasm/do
                (wasm/set! s (wasm/- sp np))
                (wasm/set! t (wasm/if (wasm/>= s 0) (wasm/i32-load (wasm/+ tg (wasm/shl s 2))) 0))
@@ -10011,7 +10017,7 @@
                (wasm/when (wasm/zero?
                             (wasm/bit-or (wasm/bit-or (wasm/= t 1) (wasm/= t 7))
                               (wasm/bit-or (wasm/= t 4) (wasm/bit-and (wasm/= t 2) (lk_islink L f v x 0)))))
-                 (lk_mintoff L)))))
+                 (lk_mintoff L 4 f)))))
          (wasm/set! tr (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 904) (wasm/shl x 2))))
          (wasm/block d
            (wasm/loop l
