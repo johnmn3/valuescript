@@ -34,6 +34,8 @@ vs-pos 1 relative
 1070 2 10 70 10 118
 1079 2 10 11 11 54
 1081 2 11 22 11 47 vs.wasm.backend/d-emit-bitwise
+1489 2 1 1 60 51 defn
+1583 2 11 22 11 47 vs.wasm.backend/d-emit-bitwise
 1715 2 11 13 11 53
 1727 2 5 7 60 48 cond
 1728 2 12 14 12 24
@@ -197,7 +199,7 @@ vs-pos 1 relative
 6931 2 45 52 45 78 vs.wasm.backend/d-host-operand
 6948 2 45 79 45 117
 6956 2 45 26 45 120
-6967 2 44 15 44 58 or
+6967 2 45 17 45 131
 6986 2 40 13 47 124 cond
 6987 2 47 17 47 123 vs.wasm.backend/gap!
 7511 2 40 13 47 124 cond

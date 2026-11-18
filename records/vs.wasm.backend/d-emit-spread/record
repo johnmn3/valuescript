@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-spread
 source src/vs/wasm/backend.vs
-span sha256:2b3029104157a34ee95f468077c2a7dc09c92b0f71fe842f28ec94959b19a3a7 2120
-module fn fn.wasm sha256:67eb1327d690ff9853d94ca9626b9aefc42e661f550f182a3a6fb27501ef9c77 3139 kind=1
+span sha256:c11442219c23a3aff97069e0daf9da29d21306118bb6129edaca0f580cb88c9e 2867
+module fn fn.wasm sha256:e805bf0a9b399cbaff3626fb0b943191190f53e9b21bcc0165cb77d7afc9c2b2 3162 kind=1
 leaf fn 0 "vs.jit-wasm/w5-spread-off"
 leaf fn 1 "vs.compiler-utils/dsl-list0"
 leaf fn 2 "vs.wasm.backend/callee"
@@ -29,16 +29,17 @@ leaf fn 22 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 23 "true?"
 leaf fn 24 "vs.jit-wasm/uni-callee-name"
 leaf fn 25 "vs.jit-wasm/wasm-intern-str"
-leaf fn 26 "make-fn-value"
-leaf fn 27 "apply"
-leaf fn 28 "vs.jit-wasm/wu-fi-d2"
-leaf fn 29 "less-than"
-leaf fn 30 "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"
-leaf fn 31 "vs.wasm.backend/__vs-lit-intern"
-leaf fn 32 "vs.compiler-utils/dsl-list1"
-leaf fn 33 "vs.compiler-utils/form-conj"
-leaf fn 34 "vs.wasm.backend/host-type"
-leaf fn 35 "vs.compiler-utils/pair"
+leaf fn 26 "make-fn-value "
+leaf fn 27 "subs"
+leaf fn 28 "apply"
+leaf fn 29 "vs.jit-wasm/wu-fi-d2"
+leaf fn 30 "less-than"
+leaf fn 31 "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"
+leaf fn 32 "vs.wasm.backend/__vs-lit-intern"
+leaf fn 33 "vs.compiler-utils/dsl-list1"
+leaf fn 34 "vs.compiler-utils/form-conj"
+leaf fn 35 "vs.wasm.backend/host-type"
+leaf fn 36 "vs.compiler-utils/pair"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
