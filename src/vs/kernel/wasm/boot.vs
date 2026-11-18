@@ -9824,8 +9824,11 @@
          (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 884) (wasm/shl i 3)) :offset 4)
          (wasm/i32-load
            (wasm/+ (wasm/i32-load L :offset 64) (wasm/* (wasm/- i (wasm/i32-load L :offset 40)) 20)) :offset 8)))
-     ;; the set of (function, param, constant) triples — 2^20 slots of i64 keys (f · k · C), 0 empty (f is never 0 here); its
-     ;; count at X+216. Past 3/4 full a triple is not added: the parameter is made unknown instead ($lk_vadd) — sound, and the
+     ;; the set of (function, param, constant) triples — 2^21 slots of i64 keys (f · k · C), 0 empty (f is never 0 here); its
+     ;; count at X+216. Past 3/4 full a triple is not added: the parameter is made unknown instead ($lk_vadd) — sound, but an
+     ;; unknown reaching the mint's cid turns THE MINT RULE off (reason 2, its origin 0xFFFFFF: the set was full). Doubled from
+     ;; 2^20 on 2026-11-18 (the macro lane's landing: the core walk of a 14 MB builder took the coarse fallback, reason 2, its
+     ;; origin a site no mint is downstream of — see RESULTS.md Session 4). The
      ;; probe never meets a full table (MEASURED: a generation's 4 MB template, the old pair's closures and the new, filled 2^17 and
      ;; its smoke's walk never ended)
      (wasm/defn- lk_vkey {:return :i64 :raw-memory true} [f k c]
@@ -9835,13 +9838,13 @@
        (wasm/let [h 0 a 0]
          (wasm/set! h
            (wasm/bit-and
-             (wasm/i32-wrap-i64 (wasm/shr-u (wasm/* key (wasm/i64-const "0x9e3779b97f4a7c15")) 44)) 1048575))
+             (wasm/i32-wrap-i64 (wasm/shr-u (wasm/* key (wasm/i64-const "0x9e3779b97f4a7c15")) 43)) 2097151))
          (wasm/block f
            (wasm/loop l
              (wasm/set! a (wasm/+ (wasm/i32-load L :offset 916) (wasm/shl h 3)))
              (wasm/br-if f (wasm/zero? (wasm/i64-load a)))
              (wasm/br-if f (wasm/= (wasm/i64-load a) key))
-             (wasm/set! h (wasm/bit-and (wasm/+ h 1) 1048575))
+             (wasm/set! h (wasm/bit-and (wasm/+ h 1) 2097151))
              (wasm/br l)))
          a))
      ;; the possible values: 2^18 slots of i32, 0 empty (the value 0 is a flag at L+948); -> 1 when newly added. Past 3/4 full
@@ -9892,7 +9895,8 @@
          (wasm/set! key (lk_vkey g j c))
          (wasm/set! a (lk_vslot L key))
          (wasm/when (wasm/= (wasm/i64-load a) key) (wasm/return))
-         (wasm/when (wasm/>=u (wasm/i32-load (wasm/i32-load L :offset 104) :offset 216) 786432)
+         (wasm/when (wasm/>=u (wasm/i32-load (wasm/i32-load L :offset 104) :offset 216) 1572864)
+           (wasm/i32-store (wasm/i32-load L :offset 104) 16777215 :offset 232)   ;; the origin: the set is full
            (wasm/return (lk_vunk L g j)))
          (wasm/i32-store (wasm/i32-load L :offset 104)
            (wasm/+ (wasm/i32-load (wasm/i32-load L :offset 104) :offset 216) 1) :offset 216)
@@ -10534,7 +10538,7 @@
          (wasm/i32-store L (lk_alloc L (wasm/shl n 2)) :offset 904)
          (wasm/i32-store L (lk_alloc L (wasm/shl n 2)) :offset 908)
          (wasm/i32-store L (lk_alloc L n) :offset 912)
-         (wasm/i32-store L (lk_alloc L 8388608) :offset 916)
+         (wasm/i32-store L (lk_alloc L 16777216) :offset 916)
          (wasm/i32-store L (lk_alloc L 1048576) :offset 920)
          (wasm/i32-store L (lk_alloc L 1048576) :offset 924)
          (wasm/i32-store (wasm/i32-load L :offset 104) (lk_alloc L 524288) :offset 204)
