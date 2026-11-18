@@ -689,6 +689,16 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
   (let [cn (class-name-of x)]
     (if (subclass? "clojure.lang.Indexed" cn) (-own-method cn "nth") nil)))
 (vs.core/rt-var-set! " vs-nth-method" -nth-method)
+;; the same for every clojure.lang interface core.vs's rows read through (prog-h-iface-method): the fn x's class registers
+;; for mname when the class implements iface (Counted / count, Seqable / seq, ILookup / valAt, IPersistentCollection /
+;; equiv), else nil. MEASURED before (2026-11-18, the landed pair ca4b4b5cd): a deftype implementing clojure.lang.Counted,
+;; Seqable and ILookup answered (.count u) 3, (.seq u) (0 1 2), (.valAt u :k) [:got :k] — and count threw "count not
+;; supported on this type", seq "Don't know how to create ISeq", get nil; JVM 1.12.0: 3 (0 1 2) [:got :k]. eve's JVM
+;; handles (eve.flat.chunk's FlatMap, FlatVec …) are such deftypes: eve flat1 stopped at (count f)
+(defn -iface-method [x iface mname]
+  (let [cn (class-name-of x)]
+    (if (subclass? iface cn) (-own-method cn mname) nil)))
+(vs.core/rt-var-set! " vs-iface-method" -iface-method)
 
 (defn -object?
   "does x's class answer `str` / `hash` (its own toString / hashCode)? a typed map — a Java object, a deftype / defrecord

@@ -1,4 +1,5 @@
 vs.core/-c2-get3
+vs.core/prog-h-iface-method
 vs.core/rt-call1
 vs.core/rt-map?
 vs.core/rt-nil

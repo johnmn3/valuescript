@@ -233,6 +233,7 @@
 (declare prog-h-jnum-str prog-h-kv-entry prog-h-kv-zip prog-h-lift-ns prog-h-lzchunked? prog-h-lzitems)
 (declare prog-h-lzixc prog-h-lzpartpad prog-h-lzrange prog-h-map-conj-seq prog-h-misc-bidx prog-h-misc-form-val)
 (declare prog-h-misc-join prog-h-misc-last-slash prog-h-ns-intern! prog-h-nth-method prog-h-nth-unsupported prog-h-nth-unsupported?)
+(declare prog-h-iface-method)
 (declare prog-h-num-cast prog-h-pa-cap prog-h-pa-long prog-h-pcalls-of prog-h-place prog-h-place-swap!)
 (declare prog-h-pm-call prog-h-pp-deep? prog-h-pp-map-entries prog-h-pr-install! prog-h-pr-join prog-h-pr-join0)
 (declare prog-h-pr-object0 prog-h-pr-reader-obj prog-h-pred-uvec? prog-h-print-text? prog-h-promise-cell prog-h-promise-val)
@@ -5899,12 +5900,16 @@
 ;; own fields, [:state …] [:vs-type "java.util.HashMap"], and threw ClassCastException; JVM 1.12.0 ([:a 1]); eve's
 ;; eve.flat.chunk/scan (its :clj arm iterates its HashMaps) threw NullPointerException on every input
 (defn prog-h-jview [c]
-  (if (rt-map? c)
-    (if (rt-nil? (-c2-get3 c :vs-type (rt-nil)))
-      c
-      (let [h (rt-var-find " vs-jview")]
-        (if (rt-nil? h) c (rt-call1 h c))))
-    c))
+  (let [s (prog-h-iface-method c "clojure.lang.Seqable" "seq")]
+    (if (rt-nil? s)
+      (if (rt-map? c)
+        (if (rt-nil? (-c2-get3 c :vs-type (rt-nil)))
+          c
+          (let [h (rt-var-find " vs-jview")]
+            (if (rt-nil? h) c (rt-call1 h c))))
+        c)
+      ;; a deftype implementing clojure.lang.Seqable: its own seq (nil -> no items), as RT.seq calls .seq()
+      (let [r (rt-call1 s c)] (if (rt-nil? r) [] r)))))
 
 (defn prog--seq [c0]
   (let [c0 (prog-h-jview c0)]
@@ -6251,8 +6256,18 @@
                 (if (if (< i 0) true (if (< i n) false true)) d (rt-seqat c k (rt-idx (rt-trunc i)))))))))))))
 ;; nth / get of a STRING (UP1 A1): its char at that code-point index — nth past either end throws as the total
 ;; path does, get answers nil (or not-found); anything else is the members' (`-c2-nth2` / `-c2-get3`)
-(defn prog--get--2 [c k] (if (rt-text? c) (rt-str-char-at c k (rt-nil)) (-c2-get3 c k (rt-nil))))
-(defn prog--get--3 [c k d] (if (rt-text? c) (rt-str-char-at c k d) (-c2-get3 c k d)))
+;; an ILookup deftype answers get through its own valAt (RT.get: `coll instanceof ILookup` -> .valAt(key[, notFound])); its
+;; method bodies' own field reads are -c2-get3's, never this row's, so a valAt that reads its fields does not recur here
+(defn prog--get--2 [c k]
+  (if (rt-text? c)
+    (rt-str-char-at c k (rt-nil))
+    (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+      (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k)))))
+(defn prog--get--3 [c k d]
+  (if (rt-text? c)
+    (rt-str-char-at c k d)
+    (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+      (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d)))))
 (defn prog--last--1 [c]
   (if (rt-nil? c)
     (rt-nil)
@@ -6928,7 +6943,13 @@
 ;; boolean — Clojure truthiness as a BOOL (only nil and false are false) · `=` as a VALUE (`(apply = …)`,
 ;; `(map = …)`): the emitter's inline `=` is the structural equality the row answered (values-equal over $eqv_raw)
 (defn prog--boolean--1 [x] (rt-truthy? x))
-(defn prog--= [a b] (= a b))
+;; Util.equiv: an IPersistentCollection deftype on either side answers through its own equiv (k1's first, then k2's)
+(defn prog--= [a b]
+  (let [f (prog-h-iface-method a "clojure.lang.IPersistentCollection" "equiv")]
+    (if (rt-nil? f)
+      (let [g (prog-h-iface-method b "clojure.lang.IPersistentCollection" "equiv")]
+        (if (rt-nil? g) (= a b) (rt-truthy? (rt-call2 g b a))))
+      (rt-truthy? (rt-call2 f a b)))))
 ;; NUMBERS: `abs` — a number's magnitude, read as the rows read a
 ;; number (`rt-num`), answered as they answer (an INT32 when it fits). The comparisons `<` `>` `<=` `>=` as
 ;; VALUES (`(sort > xs)`, `(apply < xs)`): the emitter inlines a call, a value needs a row to reach (measured without
@@ -14313,6 +14334,15 @@
     (let [h (rt-var-find " vs-nth-method")]
       (if (rt-nil? h) (rt-nil) (rt-call1 h c)))
     (rt-nil)))
+;; the same for the other clojure.lang interfaces Clojure's RT reads a collection through (vs.interop -iface-method under
+;; " vs-iface-method"): c's own Counted count, Seqable seq, ILookup valAt, IPersistentCollection equiv — nil for every
+;; value that is no deftype / record instance (one type test) and for a class that does not implement iface. Read by
+;; count (prog--count--1), the seq family (prog-h-jview), get (prog--get--2/3) and = (prog--=)
+(defn prog-h-iface-method [c iface mn]
+  (if (if (rt-map? c) (< 0 (rt-typed-kind c)) (prog-h-struct? c))
+    (let [h (rt-var-find " vs-iface-method")]
+      (if (rt-nil? h) (rt-nil) (rt-call3 h c iface mn)))
+    (rt-nil)))
 (defn prog-h-nth-unsupported [c]
   (let [cn (prog-h-class-name c)
         k (rt-str-find-last cn ".")]
@@ -19696,7 +19726,10 @@
 ;; call, and its refusals and answers are what a program sees today.
 (defn prog--alength--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (alength x)))
 (defn prog--count--1 [x]
-  (let [x (prog-h-jview x)] (if (prog-h-ea? x) (prog-h-ea-alength x) (count x))))
+  (let [f (prog-h-iface-method x "clojure.lang.Counted" "count")]
+    (if (rt-nil? f)
+      (let [x (prog-h-jview x)] (if (prog-h-ea? x) (prog-h-ea-alength x) (count x)))
+      (rt-call1 f x))))   ;; a Counted deftype: its own count, as RT.count calls .count()
 (defn array [& xs] (prog-h-ea-of (prog--vec--1 xs)))
 
 ;; par-xf-apply (CC-MISC-03; L06 C17 -- L09's row, the lane landing second applies the other's line): applies a
