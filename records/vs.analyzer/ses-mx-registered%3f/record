@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ses-mx-registered?
+source src/vs/analyzer.vs
+span sha256:8b7caa8ce48cee52e46f16a31acdf434e7ed3f365701801d4d0cab39eb19a32a 179
+module fn fn.wasm sha256:32c36fce266a71764e7ad9e0a122e0430201fb3ee68748786e11379ade134017 751 kind=1
+leaf fn 0 "vs.analyzer/mx-table"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.analyzer/ses-mx-seen"
+leaf fn 5 "reset!"
+leaf fn 6 "greater-than"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

@@ -4,11 +4,12 @@ vs-pos 1 relative
 384 2 2 3 5 58
 386 2 3 12 3 29 vs.jit-wasm/call-arg
 443 2 2 3 5 58
-445 2 4 14 4 37 vs.jit-wasm/w5-tk-operand?
-1094 2 4 9 4 56 and
+445 2 0 12 0 55 vs.jit-wasm/w5-tk-operand?
+1094 2 0 34 0 54 vs.jit-wasm/ir-local-slot
+1096 2 -1 15 -1 33
 1180 2 4 41 4 52
 1189 2 4 38 4 55
-1200 2 4 9 4 56 and
+1200 2 -1 15 -1 33
 1204 2 4 5 5 57 or
 1293 2 5 14 5 37 vs.jit-wasm/w5-tk-operand?
 1942 2 5 9 5 56 and

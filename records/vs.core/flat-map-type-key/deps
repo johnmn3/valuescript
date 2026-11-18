@@ -1,0 +1,10 @@
++
+=
+bit-and
+mmap/i32
+mmap/u16
+vs.core/flat-varint-at
+vs.core/flat-varint-len
+vs.core/rt-nil
+vs.core/rt-ssub
+vs.macros/defn-core

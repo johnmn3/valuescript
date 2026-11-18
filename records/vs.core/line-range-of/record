@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-range-of
 source src/vs/core.vs
 span sha256:ec9e2dfdfd25ab2a9aae40d7cc878240ff14bc341b5eb5a0cf573dc548ee7355 263
-module fn fn.wasm sha256:2f0ce3e371ab3dcbffbfbb2d1311f15542c5a8abf0b22a352e46f16dd67c4ebc 1468 kind=1
+module fn fn.wasm sha256:6ee9f83dd93e1f5dd62b04ec660449bf57ea2c62ac948661e4d44ed0dfd31dd9 1930 kind=1
 leaf fn 0 "vs.core/line-range-leaf?"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "less-than"
@@ -14,10 +14,13 @@ leaf fn 7 "vs.core/rt-var-find"
 leaf fn 8 " vs-line-range-lay"
 leaf fn 9 "vs.core/rt-struct-alloc-t"
 leaf fn 10 "vs.core/rt-struct-set-mut"
-leaf fn 11 "\x0a"
-leaf fn 12 "vs.core/rt-cs-split"
+leaf fn 11 "vs.core/deferred-text?"
+leaf fn 12 "vs.core/deferred-text-range"
+leaf fn 13 "vs.core/file-range?"
+leaf fn 14 "\x0a"
+leaf fn 15 "vs.core/rt-cs-split"
 inline vs.core/line-range
 inline vs.core/line-range-lim
 inline vs.core/prog--clojure-string--split-lines
 layout value
-minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

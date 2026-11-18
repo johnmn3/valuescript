@@ -2,15 +2,15 @@
 vs-pos 1 relative
 395 2 2 17 2 28
 452 2 2 12 2 29
-533 2 -1 13 -1 42
-535 2 -10 8 -10 24
+533 2 2 7 2 50 and
 619 2 2 30 2 49 vs.analyzer/cljs-lowering?
-825 2 -10 8 -10 24
-829 2 -1 13 -1 42
+825 2 2 7 2 50 and
 909 2 2 3 7 10
 911 2 3 13 3 33 vs.analyzer/cljs-slash-at
+981 2 -7 12 -7 31 vs.analyzer/cljs-lowering?
+1218 2 3 13 3 33 vs.analyzer/cljs-slash-at
 1220 2 3 5 6 15
-1222 2 -32 9 -32 23
+1222 2 4 16 4 23
 1282 2 4 11 4 90 and
 1368 2 4 43 4 58
 1430 2 4 24 4 89 vs.analyzer/cljs-reserved-in?

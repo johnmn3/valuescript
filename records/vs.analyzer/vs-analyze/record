@@ -1,37 +1,39 @@
 vs-record 1
 name vs.analyzer/vs-analyze
 source src/vs/analyzer.vs
-span sha256:7ffab622cac5bbd351b810365c515f0ad52c52c7f2450b42a16f2312a67f7bac 1471
-module fn fn.wasm sha256:09925495ec02287968611d303e1c43d02768a76e7e5ebb71759cc4d42eb84570 7168 kind=1
+span sha256:8118bed16624fab11260a1293a6f72613cd104630cae2a52b6defefc8470a427 1644
+module fn fn.wasm sha256:ab2e603bbdbf1457079efce96d39ef663e7733cfc0b2d3c4f7a97e41fe45520b 7328 kind=1
 leaf fn 0 "vs.analyzer/lit-meta-wrap"
 leaf fn 1 "vs.analyzer/vs-analyze-literal"
 leaf fn 2 "vs.analyzer/vs-analyze"
-leaf fn 3 "vs.analyzer/auto-walk-eligible?"
-leaf fn 4 "vs.analyzer/auto-walk-analyze"
-leaf fn 5 "vs.analyzer/rt-loc-link"
-leaf fn 6 "vs.analyzer/opt-struct-path"
-leaf fn 7 "structPath"
-leaf fn 8 "vs.analyzer/set-property"
-leaf fn 9 "vs.analyzer/opt-def-name"
-leaf fn 10 "defName"
-leaf fn 11 "vs.analyzer/vs-analyze-symbol"
-leaf fn 12 "vs-analyze: unsupported form "
-leaf fn 13 "js-nth"
-leaf fn 14 "?"
-leaf fn 15 " (the analyzer has no rule for this form yet)"
-leaf fn 16 "str"
-leaf fn 17 "vs.analyzer/host-throw-error"
-leaf fn 18 "vs.analyzer/vs-analyze-list"
-leaf fn 19 "vs.analyzer/__vs-extractLoc"
-leaf fn 20 "vs.analyzer/vs-analyze-vector"
-leaf fn 21 "vs.analyzer/literal-dup-node"
-leaf fn 22 "vs.analyzer/lu-literal-form"
-leaf fn 23 "vs.analyzer/vs-analyze-map0"
-leaf fn 24 "vs.analyzer/form-set?"
-leaf fn 25 "vs.analyzer/vs-analyze-set0"
+leaf fn 3 "vs.analyzer/rd-hook?"
+leaf fn 4 "vs.analyzer/rd-analyze"
+leaf fn 5 "vs.analyzer/auto-walk-eligible?"
+leaf fn 6 "vs.analyzer/auto-walk-analyze"
+leaf fn 7 "vs.analyzer/rt-loc-link"
+leaf fn 8 "vs.analyzer/opt-struct-path"
+leaf fn 9 "structPath"
+leaf fn 10 "vs.analyzer/set-property"
+leaf fn 11 "vs.analyzer/opt-def-name"
+leaf fn 12 "defName"
+leaf fn 13 "vs.analyzer/vs-analyze-symbol"
+leaf fn 14 "vs-analyze: unsupported form "
+leaf fn 15 "js-nth"
+leaf fn 16 "?"
+leaf fn 17 " (the analyzer has no rule for this form yet)"
+leaf fn 18 "str"
+leaf fn 19 "vs.analyzer/host-throw-error"
+leaf fn 20 "vs.analyzer/vs-analyze-list"
+leaf fn 21 "vs.analyzer/__vs-extractLoc"
+leaf fn 22 "vs.analyzer/vs-analyze-vector"
+leaf fn 23 "vs.analyzer/literal-dup-node"
+leaf fn 24 "vs.analyzer/lu-literal-form"
+leaf fn 25 "vs.analyzer/vs-analyze-map0"
+leaf fn 26 "vs.analyzer/form-set?"
+leaf fn 27 "vs.analyzer/vs-analyze-set0"
 inline vs.analyzer/vs-analyze-map
 inline vs.analyzer/vs-analyze-set
 inline vs.analyzer/vs-unported-throw
 inline vs.analyzer/vs-with-loc
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

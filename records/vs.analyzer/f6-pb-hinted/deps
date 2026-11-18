@@ -1,0 +1,4 @@
+nil?
+vs.analyzer/f6-find-hinted-reduce
+vs.analyzer/f6-subst-hinted-all
+vs.macros/defn-core

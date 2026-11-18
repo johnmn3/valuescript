@@ -1,0 +1,15 @@
++
+<
+>=
+not
+str
+vs.form-runtime/formCount
+vs.macros/-acc-push
+vs.macros/-acc0
+vs.macros/-agg-defs-index
+vs.macros/-agg-in-strs?
+vs.macros/-fnth
+vs.macros/-make-vector
+vs.macros/-val-eq
+vs.macros/and-core
+vs.macros/defn-core

@@ -6,12 +6,12 @@ vs-pos 1 relative
 617 2 2 3 35 16
 619 2 4 12 4 29 vs.jit-wasm/w5-sc-depth
 826 2 2 3 35 16
-828 2 -3 41 -3 55 vs.jit-wasm/ir-body
+828 2 -2 91 -2 98
 910 2 5 13 5 102
 912 2 5 51 5 70 vs.jit-wasm/w5-sc-base
 1076 2 5 48 5 74
 1079 2 5 24 5 75 vs.jit-wasm/w5-emit-sc-open
-1291 2 -2 18 -2 108
+1291 2 -2 87 -2 103
 1292 2 5 76 5 96 vs.jit-wasm/w5-sc-open-env
 1564 2 5 13 5 102
 1568 2 2 3 35 16
@@ -27,10 +27,10 @@ vs-pos 1 relative
 2248 2 9 20 9 47 vs.jit-wasm/w5-binding-mt
 2270 2 8 9 31 53
 2272 2 10 25 10 45 vs.jit-wasm/w5-hold-slot?
-2544 2 10 20 10 82 and
+2544 2 -13 7 -13 18
 2630 2 10 51 10 80
 2641 2 10 46 10 81
-2722 2 10 20 10 82 and
+2722 2 -13 7 -13 18
 2726 2 8 9 31 53
 3049 2 12 19 12 38 vs.jit-wasm/w5-emit-hold
 3196 2 8 9 31 53

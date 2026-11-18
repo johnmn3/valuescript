@@ -15,9 +15,9 @@ vs-pos 1 relative
 649 2 5 11 5 18
 655 2 5 7 25 72
 657 2 6 17 6 34
-738 2 8 11 18 81 cond
+738 2 -5 32 -5 113 vs.analyzer/vs-compile-error!
 740 2 7 18 7 28 vs.analyzer/try-op
-1622 2 8 11 18 81 cond
+1622 2 -5 32 -5 113 vs.analyzer/vs-compile-error!
 1624 2 9 13 9 29
 1718 2 8 11 18 81 cond
 1720 2 9 37 9 44
@@ -32,19 +32,19 @@ vs-pos 1 relative
 1920 2 11 15 17 29
 1922 2 13 37 13 67
 1933 2 14 24 16 71
-1935 2 15 67 15 89
+1935 2 -7 15 -7 35
 1947 2 15 52 15 128 vs.analyzer/accumulator-2
 1949 2 15 103 15 126 vs.analyzer/accumulator-2
-1974 2 -5 32 -5 113 vs.analyzer/vs-compile-error!
+1974 2 -7 3 -3 16
 1981 2 15 52 15 128 vs.analyzer/accumulator-2
-2008 2 -16 13 -16 64 vs.analyzer/__vs-jsConcat
+2008 2 15 37 16 69 vs.analyzer/__vs-jsConcat
 2010 2 16 52 16 68 vs.analyzer/form-slice
-2413 2 -16 13 -16 64 vs.analyzer/__vs-jsConcat
+2413 2 15 37 16 69 vs.analyzer/__vs-jsConcat
 2920 2 15 26 16 70
 2927 2 14 24 16 71
 2934 2 11 15 17 29
 2991 2 8 11 18 81 cond
-2992 2 18 26 18 33
+2992 2 -4 94 -4 106 vs.analyzer/try-show
 2998 2 18 34 18 60
 3009 2 8 11 18 81 cond
 3072 2 5 7 25 72

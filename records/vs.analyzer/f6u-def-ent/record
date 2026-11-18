@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/f6u-def-ent
+source src/vs/analyzer.vs
+span sha256:4bc3422aeeaf012ef7da8a372e75b9b7e8cc352aa9e99d057239fd0d448388fb 328
+module fn fn.wasm sha256:68e5363aad7b65f551f744371e528ed63888403aecfbee32087f21f6214cd009 942 kind=1
+leaf fn 0 "vs.analyzer/agg-defs"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

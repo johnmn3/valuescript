@@ -1,0 +1,24 @@
+vs-record 1
+name vs.macros/-agg-helper-row
+source src/vs/macros.vs
+span sha256:17d7bc44eb828e66f1cbd6a48ffbb11e15f82b74e109ed54b50b8ef893140928 359
+module fn fn.wasm sha256:735274991c0bd6e188debbdfa959f73fc8d50d2f4a04078ea1f4270693b54cdb 2247 kind=1
+leaf fn 0 "add!"
+leaf fn 1 "vs.ThreadUnsafePscr"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "name"
+leaf fn 4 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
+leaf fn 6 "vs.form-runtime/isVector"
+leaf fn 7 "vs.form-runtime/isList"
+leaf fn 8 "vs.form-runtime/formCount"
+leaf fn 9 "vs.macros/-fnth"
+leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 11 "do"
+leaf fn 12 "stage!"
+inline vs.macros/-agg-pscr
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

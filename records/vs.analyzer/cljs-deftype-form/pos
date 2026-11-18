@@ -3,11 +3,11 @@ vs-pos 1 relative
 360 2 2 15 2 46
 369 2 2 3 6 103
 371 2 3 56 3 73
-406 2 3 41 3 110 vs.analyzer/accumulator-3
+406 2 -3 7 -3 52 vs.analyzer/accumulator-3
 408 2 3 74 3 91
-443 2 3 41 3 110 vs.analyzer/accumulator-3
+443 2 -3 7 -3 52 vs.analyzer/accumulator-3
 445 2 3 92 3 109
-480 2 3 41 3 110 vs.analyzer/accumulator-3
+480 2 -3 7 -3 52 vs.analyzer/accumulator-3
 516 2 3 26 4 85 vs.analyzer/__vs-jsConcat
 518 2 4 53 4 81
 537 2 4 41 4 84 vs.analyzer/form-slice

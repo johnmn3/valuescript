@@ -1,6 +1,7 @@
 vs.macros/-acc-push
 vs.macros/-acc6
 vs.macros/-agg-deopt-form
+vs.macros/-agg-line-arm
 vs.macros/-agg-promote-form
 vs.macros/-agg-pscr
 vs.macros/-agg-row

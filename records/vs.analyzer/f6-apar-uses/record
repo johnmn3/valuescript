@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/f6-apar-uses
+source src/vs/analyzer.vs
+span sha256:b29ac2aa94ae8c0b1ee68b5d3d7e101df24f3d4df8b4be2a5ce9eafebb075924 763
+module fn fn.wasm sha256:d8a09c00a75db7584c4273b250c1b2f883bacdd6b655ba6573ad707d7e517d29 4171 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "form-count"
+leaf fn 2 "greater-than"
+leaf fn 3 "js-nth"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "quote"
+leaf fn 8 "fn"
+leaf fn 9 "fn*"
+leaf fn 10 "defn"
+leaf fn 11 "defn-"
+leaf fn 12 "let"
+leaf fn 13 "let*"
+leaf fn 14 "loop"
+leaf fn 15 "binding"
+leaf fn 16 "vs.analyzer/f6-apar-binder-binds?"
+leaf fn 17 "vs.analyzer/f6-apar-uses"
+inline vs.analyzer/f6-apar-uses-children
+inline vs.analyzer/f6-direct-head
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

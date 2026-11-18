@@ -1,16 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rng
 source src/vs/jit_wasm.vs
-span sha256:670ab01bdd0dd18687a3b603e656ebe04169ab98c2b6300bd9244b61e92b6b94 264
-module fn fn.wasm sha256:ffe6cb4a8ae89095897ab318cbcc591af48b859579abf65069a151687abc9aa9 1608 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "kind"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "value"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-or-equal"
-leaf fn 6 "vs.jit-wasm/w5-char-code-at?"
-leaf fn 7 "vs.jit-wasm/w5-rng-call"
-inline vs.jit-wasm/w5-rng-lit
-layout value
-minter 6dfaae213161917faaab6382969c11bce09b663fb3d5448845aebfee5944530e cutoff=b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a
+span sha256:8bd31a81fb1977e21faeb513d0b0a924aeeb74c1d7a4a6b80caf2ccab9b1676f 42
+module fn fn.wasm sha256:2af789359ccb8010f53150ca352f6ba04c7e2f54c9688f3c01779e617fe51e1c 371 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rng-env"
+layout none
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/rd-tpl-12
+source src/vs/analyzer.vs
+span sha256:3f6f1be890dc6a085d8e23506c71fc7960dc84b790a45c9797276819c18ea4bf 617
+module value value.wasm sha256:fe05a7a2ff20b043705377ed41fd1cf9fd6bfc2b3814d50a09bf8a102c7d4985 919 kind=2
+leaf value 0 "(let [d (+ w (mmap/i64 (+ w 56)))] (loop [pos (dec at)] (if (>= pos lim) lim (let [want (min 4096 (- lim pos)) got (wasi/pread! fd pos d want)] (if (< got 1) -1 (let [k (loop [k 0] (if (< k got) (if (= (mmap/u8 (+ d k)) 10) k (recur (inc k))) -1))] (if (< k 0) (recur (+ pos got)) (min lim (+ pos (inc k))))))))))) (defn __row-tail [fd size w] (let [d (+ w (mmap/i64 (+ w 56))) n (min size 65536) st (- size n) got (if (< 0 n) (wasi/pread! fd st d n) 0)] (if (= got n) (loop [e n] (if (if (< 0 e) (= (mmap/u8 (+ d (dec e))) 10) false) (let [e1 (dec e)] (recur (if (if (< 0 e1) (= (mmap/u8 (+ d (dec "
+layout none
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

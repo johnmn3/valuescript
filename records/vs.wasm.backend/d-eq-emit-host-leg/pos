@@ -2,7 +2,6 @@
 vs-pos 1 relative
 341 2 4 59 4 79
 377 2 4 40 4 84 vs.wasm.backend/d-host-operand
-379 2 -2 9 -2 118
 396 2 4 104 4 124
 432 2 4 85 4 129 vs.wasm.backend/d-host-operand
 451 2 4 26 4 130

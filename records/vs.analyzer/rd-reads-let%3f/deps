@@ -1,0 +1,10 @@
++
+<
+=
+form-count
+form-nth
+form-vector?
+vs.analyzer/rd-binds
+vs.analyzer/rd-reads-kids?
+vs.analyzer/rd-reads?
+vs.macros/defn-core

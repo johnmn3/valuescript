@@ -1,13 +1,12 @@
 == fn
 vs-pos 1 relative
 327 2 2 11 2 26
-375 2 -19 9 -19 23 vs.jit-wasm/w5-rung-why?
+375 2 2 8 2 38
 392 2 2 3 2 88 and
-394 2 -16 51 -16 93
-478 2 2 43 2 60 vs.jit-wasm/ir-local-slot
-492 2 2 39 2 63
-503 2 -16 51 -16 93
-589 2 -46 3 -31 12 vs.jit-wasm/ir-local-slot
-603 2 2 3 2 88 and
-612 2 -16 51 -16 93
+478 2 -18 5 -16 96 vs.jit-wasm/ir-local-slot
+492 2 -17 7 -16 95 when
+503 2 2 3 2 88 and
+589 2 2 67 2 84 vs.jit-wasm/ir-local-slot
+603 2 -150 79 -150 125
+612 2 2 3 2 88 and
 620 0 0 0 0 0

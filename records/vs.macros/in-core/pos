@@ -1,17 +1,16 @@
 == fn
 vs-pos 1 relative
-353 2 -6 31 -6 80
-436 2 -64 3 -60 78
-441 2 -6 31 -6 80
-813 2 2 7 2 30
+353 2 2 12 2 29 vs.macros/-truthy?
+492 2 -32 11 -32 23 vs.macros/-sym
+496 2 2 12 2 29 vs.macros/-truthy?
+813 2 -31 16 -31 39 vs.macros/-extend-inline?
 974 2 2 3 9 56
 1001 2 4 18 4 50
-1010 2 -217 104 -217 121 vs.macros/-val-eq
-1112 2 -20 55 -20 66 vs.macros/-sym
-1249 2 -217 104 -217 121 vs.macros/-val-eq
+1010 2 4 9 4 53 vs.macros/-val-eq
+1012 2 -19 25 -19 37 vs.macros/-sym
+1317 2 -78 54 -78 67 vs.macros/-make-list
+1319 2 4 9 4 53 vs.macros/-val-eq
 1397 2 4 5 9 55
-1399 2 -11 42 -11 63 vs.macros/-vec4
-1416 2 4 5 9 55
 1424 2 6 15 6 39 vs.macros/-sym
 1440 2 6 7 9 54 vs.macros/-list3
 1442 2 7 17 7 28 vs.macros/-sym
@@ -20,13 +19,7 @@ vs-pos 1 relative
 1861 2 7 9 9 53 vs.macros/-list3
 1863 2 9 36 9 52
 1872 2 7 9 9 53 vs.macros/-list3
-1874 2 -11 21 -6 100 vs.macros/-list4
-1890 2 -20 48 -20 67 vs.macros/-acc1
-2100 2 -23 26 -23 35
-2107 2 -20 48 -20 67 vs.macros/-acc1
 2302 2 6 7 9 54 vs.macros/-list3
-2530 2 -22 13 -22 80 and
-2537 2 6 7 9 54 vs.macros/-list3
 2732 2 4 5 9 55
 2733 2 2 3 9 56
 2734 0 0 0 0 0

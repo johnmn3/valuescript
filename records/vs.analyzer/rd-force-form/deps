@@ -1,0 +1,9 @@
+vs.analyzer/accumulator-1
+vs.analyzer/f6-direct-core
+vs.analyzer/f6-direct-l2
+vs.analyzer/f6-direct-l3
+vs.analyzer/f6-direct-l4
+vs.analyzer/f6-direct-sym
+vs.analyzer/make-vector
+vs.macros/defn-core
+vs.reader-host/sym

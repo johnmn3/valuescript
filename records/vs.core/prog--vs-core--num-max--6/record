@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/prog--vs-core--num-max--6
+source src/vs/core.vs
+span sha256:cb6ae7261cde34a2b9b7a76dcd0594451ab4c611e143e033fae984d053ad723c 110
+module fn fn.wasm sha256:052f2b7585887e86b814c24c647711580f835ca3ddd7a2d40aa8e27810955160 376 kind=1
+leaf fn 0 "vs.core/num-max"
+layout none
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

@@ -2,8 +2,6 @@
 vs-pos 1 relative
 339 2 3 5 3 23 vs.macros/-val-eq
 726 2 2 3 11 17 cond
-728 2 -20 18 -20 49
-732 2 2 3 11 17 cond
 733 2 4 5 4 26 vs.macros/-val-eq
 1120 2 2 3 11 17 cond
 1127 2 5 5 5 26 vs.macros/-val-eq

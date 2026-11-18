@@ -2,7 +2,7 @@
 vs-pos 1 relative
 325 2 4 9 4 16
 418 2 4 3 4 83 cond
-426 2 4 28 4 35
+426 2 -2 11 -2 50 vs.wasm.encode/head?
 519 2 4 3 4 83 cond
 527 2 4 47 4 54
 620 2 4 3 4 83 cond

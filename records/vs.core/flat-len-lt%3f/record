@@ -1,0 +1,9 @@
+vs-record 1
+name vs.core/flat-len-lt?
+source src/vs/core.vs
+span sha256:21ca4ff9c514ee62d3ed91f370af0466e5344d878828675ae28c8973b05cda7c 320
+module fn fn.wasm sha256:cb5f0337d90fa2f3313c6fe036f5e5720f40205168ffb0d2217e7ce37dc814e4 815 kind=1
+leaf fn 0 "less-than"
+leaf fn 1 "values-equal"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

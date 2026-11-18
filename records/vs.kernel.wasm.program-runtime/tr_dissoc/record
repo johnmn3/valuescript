@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/tr_dissoc
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:43f97de8fc919c5887daec9e3414a336e3dd2d68886bc4ce0f71ddb364fd7ac7 1369
-module kbody k1.body sha256:63268dfc90fdc3d3073f263a293211f618994077e581b085a619a40f2efa0c4d 167 mode=k1
+module kbody k1.body sha256:05076819ce91591fa3459c62d00056edf46134d0cbff9f7e84cc7bccc62edb18 167 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-transient-dissoc"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

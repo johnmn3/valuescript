@@ -2,31 +2,35 @@ vs-record 1
 name vs.core/file-bytes
 source src/vs/core.vs
 span sha256:3c48df51fa0c813172e4aa889ebc2a8e4cfff9a6186c22c1371a4677470ff150 825
-module fn fn.wasm sha256:8383c0be9b92c2c2ca680daa55c67c8ea61550dfb1a9498de6b42556f0c7ea7e 1379 kind=1
-leaf fn 0 "vs.core/prog-h-str1"
-leaf fn 1 "wasi/path-read"
-leaf fn 2 "vs.core/rt-num?"
-leaf fn 3 "values-equal"
-leaf fn 4 " (No such file or directory)"
-leaf fn 5 "vs.core/rt-scat"
-leaf fn 6 "vs.core/rt-map0"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.io.FileNotFoundException"
-leaf fn 9 "vs.core/rt-passoc"
-leaf fn 10 "\x02:message"
-leaf fn 11 "file-bytes: "
-leaf fn 12 ": errno "
-leaf fn 13 "java.io.IOException"
-leaf fn 14 "throw-error"
-leaf fn 15 "vs.core/rt-strlen"
-leaf fn 16 "vs.core/rt-blob-off"
-leaf fn 17 "vs.core/rt-acc-sized"
-leaf fn 18 "mmap/u8"
-leaf fn 19 "vs.core/rt-accpush"
-leaf fn 20 "vs.core/rt-arr-kind!"
+module fn fn.wasm sha256:f0390cdc16f29e36f674613df253482269b72644e1ce1a51993ca2c1cc21941d 2143 kind=1
+leaf fn 0 "vs.core/rt-text?"
+leaf fn 1 "vs.core/rt-num?"
+leaf fn 2 "vs.core/rt-str1"
+leaf fn 3 "vs.core/deferred-text?"
+leaf fn 4 "vs.core/materialise-text!"
+leaf fn 5 "vs.core/prog-h-str1"
+leaf fn 6 "wasi/path-read"
+leaf fn 7 "values-equal"
+leaf fn 8 " (No such file or directory)"
+leaf fn 9 "vs.core/rt-scat"
+leaf fn 10 "vs.core/rt-map0"
+leaf fn 11 "\x02:vs-type"
+leaf fn 12 "java.io.FileNotFoundException"
+leaf fn 13 "vs.core/rt-passoc"
+leaf fn 14 "\x02:message"
+leaf fn 15 "file-bytes: "
+leaf fn 16 ": errno "
+leaf fn 17 "vs.core/prog--str--4"
+leaf fn 18 "java.io.IOException"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.core/rt-strlen"
+leaf fn 21 "vs.core/rt-blob-off"
+leaf fn 22 "vs.core/rt-acc-sized"
+leaf fn 23 "mmap/u8"
+leaf fn 24 "vs.core/rt-accpush"
+leaf fn 25 "vs.core/rt-arr-kind!"
 inline vs.core/prog--str--1
 inline vs.core/prog--str--2
-inline vs.core/prog--str--4
 inline vs.core/prog-h-throwable
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,7ef0932c706badf967b51e0f07c227929a3aeacb63e347f493508942281f268b,6dfaae213161917faaab6382969c11bce09b663fb3d5448845aebfee5944530e,b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

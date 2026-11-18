@@ -1,15 +1,15 @@
 == fn
 vs-pos 1 relative
-348 2 -3 98 -3 118 vs.wasm.backend/cx-mb
+348 2 5 37 5 47 vs.wasm.backend/cx-mb
 361 2 5 17 5 48
 368 2 5 11 5 49 vs.wasm.backend/lsym
 395 2 5 3 13 36
 397 2 6 14 6 55
 409 2 5 3 13 36
 411 2 7 9 7 19
-445 2 -6 7 -6 50 vs.wasm.backend/gap!
-447 2 -3 35 -2 66 vs.wasm.backend/gap!
-971 2 -6 7 -6 50 vs.wasm.backend/gap!
+445 2 7 5 13 35
+447 2 8 7 8 60 vs.wasm.backend/gap!
+971 2 7 5 13 35
 972 2 9 7 13 34
 977 2 10 21 12 67
 984 2 11 78 11 117
@@ -21,5 +21,5 @@ vs-pos 1 relative
 1067 2 10 21 12 67
 1074 2 13 21 13 33
 1083 2 9 7 13 34
-1090 2 -6 7 -6 50 vs.wasm.backend/gap!
+1090 2 7 5 13 35
 1091 0 0 0 0 0

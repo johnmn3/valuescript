@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ses-load-now-form?
+source src/vs/analyzer.vs
+span sha256:772b0cbfed5b669fa003cab7521f34c6c92536fcf7b915183e259ecb0e78a425 768
+module fn fn.wasm sha256:ac6a0c48354b6569330238c9c0e20ec4ed2281875cf806a18c687ef218b20cb5 3038 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "clojure.core"
+leaf fn 4 "values-equal"
+leaf fn 5 "cljs.core"
+leaf fn 6 "defmacro"
+leaf fn 7 "def"
+leaf fn 8 "fn"
+leaf fn 9 "fn*"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

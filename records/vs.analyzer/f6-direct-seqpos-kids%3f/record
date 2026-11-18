@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/f6-direct-seqpos-kids?
+source src/vs/analyzer.vs
+span sha256:272ed8998501ea958c83a7b1b7b59b4cd9dce634cf7f53992ce8c57a415ee6ae 247
+module fn fn.wasm sha256:6b59dd13c906dc691709ac6b891292539f3c9e8d39429700dbb8d88a86cd2b42 874 kind=1
+leaf fn 0 "vs.analyzer/f1-form-locals"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/f6-direct-seqpos?"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

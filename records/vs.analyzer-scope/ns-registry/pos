@@ -1,4 +1,7 @@
 == value
 vs-pos 1 relative
+321 2 -31 31 -31 51 vs.analyzer-scope/-truthy-str?
+323 0 0 0 0 0
 325 2 1 18 1 26
-336 0 0 0 0 0
+336 2 -33 21 -33 155
+340 0 0 0 0 0

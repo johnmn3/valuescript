@@ -1,9 +1,12 @@
 vs-record 1
 name vs.core/prog--clojure-string--split-lines
 source src/vs/core.vs
-span sha256:c4188de281e5207f98d2b9ef7aa46c591860f323c759a538688e98458bd68954 67
-module fn fn.wasm sha256:194737170d95b79269b8d2734b6fe289b4af69d59b1ee6c1b63c6bc07431e954 363 kind=1
-leaf fn 0 "\x0a"
-leaf fn 1 "vs.core/rt-cs-split"
-layout none
-minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+span sha256:04053e1666225cabd3060ef911dd7e2454ea41dba05c72497becc069d18d960e 148
+module fn fn.wasm sha256:c200569bb6cbffc8dc6cbeef86d6a7efca5ec8ae247f6a6d905b1fdf54fe733f 639 kind=1
+leaf fn 0 "vs.core/deferred-text?"
+leaf fn 1 "vs.core/deferred-text-range"
+leaf fn 2 "vs.core/file-range?"
+leaf fn 3 "\x0a"
+leaf fn 4 "vs.core/rt-cs-split"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

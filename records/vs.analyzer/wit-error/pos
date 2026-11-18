@@ -1,9 +1,13 @@
 == fn
 vs-pos 1 relative
+383 2 -23 24 -23 38
 387 2 2 22 2 108
 399 2 2 57 2 75 vs.analyzer/wit-token-line
 434 2 2 22 2 108
-439 2 2 80 2 97 vs.analyzer/wit-token-col
+439 2 -23 54 -23 68
+450 2 -30 75 -30 82
+455 2 -23 54 -23 68
 474 2 2 22 2 108
-488 2 2 3 2 109 vs.analyzer/vs-compile-error!
-503 0 0 0 0 0
+488 2 0 11 0 22 vs.analyzer/vs-compile-error!
+503 2 -23 24 -23 38
+507 0 0 0 0 0

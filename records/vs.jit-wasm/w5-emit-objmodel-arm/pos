@@ -5,7 +5,7 @@ vs-pos 1 relative
 445 2 4 9 4 25
 540 2 4 5 10 25
 542 2 5 7 5 63
-550 2 5 48 5 62
+550 2 -34 46 -34 58
 559 2 5 7 5 63
 566 2 4 5 10 25
 567 2 7 36 7 53 vs.jit-wasm/call-arg
@@ -27,21 +27,21 @@ vs-pos 1 relative
 949 2 13 5 27 22
 950 2 15 9 15 42
 959 2 13 5 27 22
-960 2 16 9 16 47
+960 2 -57 5 -57 42
 969 2 13 5 27 22
 970 2 18 9 18 45 vs.jit-wasm/objmodel-emit-coll-abs
 1038 2 13 5 27 22
 1039 2 19 9 19 44 vs.jit-wasm/objmodel-emit-key-off
 1116 2 13 5 27 22
-1117 2 20 9 20 57
+1117 2 -17 5 -17 59
 1128 2 13 5 27 22
 1129 2 21 9 21 50
 1138 2 13 5 27 22
-1139 2 -61 5 -61 52 vs.jit-wasm/call-arg
-1196 2 23 9 23 56 vs.jit-wasm/w6-emit-host-operand
+1139 2 23 34 23 51 vs.jit-wasm/call-arg
+1196 2 -64 12 -64 22 vs.jit-wasm/w6-emit-host-operand
 1215 2 13 5 27 22
-1216 2 -21 5 -21 45 vs.jit-wasm/call-arg
-1273 2 -38 5 -38 37 vs.jit-wasm/w6-emit-host-operand
+1216 2 24 34 24 51 vs.jit-wasm/call-arg
+1273 2 24 9 24 56 vs.jit-wasm/w6-emit-host-operand
 1292 2 13 5 27 22
 1293 2 25 27 25 40
 1302 2 25 9 25 52 vs.jit-wasm/w5-emit-dcall

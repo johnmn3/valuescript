@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/prog--vs-core--num-addp--7
+source src/vs/core.vs
+span sha256:16df18ae70f6b10a48e2c0f7887bc17a338210de79d37025cb04d35b3f8a8a47 131
+module fn fn.wasm sha256:f2af5015244118ae90e33ee1b2b958d998941876ac879bf3ebca971b2cdcede3 379 kind=1
+leaf fn 0 "vs.core/num-addp"
+layout none
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

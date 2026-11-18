@@ -2,6 +2,7 @@
 <
 =
 >
+>=
 deref
 form-count
 form-list?
@@ -20,9 +21,11 @@ vs.analyzer/f1-meta-rebind?
 vs.analyzer/f1-top-name
 vs.analyzer/f6-fwd-bump!
 vs.analyzer/f6-fwd-discharge!
+vs.analyzer/f6-fwd-forms-put!
 vs.analyzer/f6-fwd-on?
 vs.analyzer/f6-fwd-unit
 vs.analyzer/f6-fwd-walk
 vs.analyzer/reader-symbol-meta-form
+vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core

@@ -1,0 +1,7 @@
+vs.jit-wasm/w5-f3r?
+vs.jit-wasm/w5-loop-env
+vs.jit-wasm/w5-loop-mts
+vs.jit-wasm/w5-loop-rngs
+vs.jit-wasm/w5-loop-slots
+vs.jit-wasm/w5-rngs-env
+vs.macros/defn-core

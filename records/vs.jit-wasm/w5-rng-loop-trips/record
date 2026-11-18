@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-loop-trips
+source src/vs/jit_wasm.vs
+span sha256:8db0e31a8102d6f35d933d1e67c5c3a3565d0ec8ffa419028353cd2008e3063d 375
+module fn fn.wasm sha256:00cc8118e00776ea091c2366061627adc1af8e828c8e9f3365153c573597d909 2690 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "count"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "vs.jit-wasm/emit-gap"
+leaf fn 6 "nth"
+leaf fn 7 "vs.jit-wasm/w5-rng-counter-trips"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vnth
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-tagged
 source src/vs/core.vs
 span sha256:b895505e7fcf9ccd9be79991e2826339c1da2d082bed76e8f6fc3b517ab67a20 1188
-module fn fn.wasm sha256:8a59d1a1e8f825f5d43deac559cb4465bdf32d93b15f1446d44ef4c16badb0fe 3511 kind=1
+module fn fn.wasm sha256:c7ea62771b57d942b655f05d5c10e0776aa86288533cf09feda7036a88d3782f 3896 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-edn-read"
 leaf fn 2 "vs.core/prog--nth--3"
@@ -43,10 +43,14 @@ leaf fn 36 "vs.core/prog-h-throwable"
 leaf fn 37 "#uuid data not a string"
 leaf fn 38 "\x02:default"
 leaf fn 39 "No reader function for tag "
-leaf fn 40 "vs.core/prog-h-str1"
-leaf fn 41 "vs.core/rt-call2"
-leaf fn 42 "vs.core/rt-vec0"
-leaf fn 43 "vs.core/rt-vconj-lin"
+leaf fn 40 "vs.core/rt-num?"
+leaf fn 41 "vs.core/rt-str1"
+leaf fn 42 "vs.core/deferred-text?"
+leaf fn 43 "vs.core/materialise-text!"
+leaf fn 44 "vs.core/prog-h-str1"
+leaf fn 45 "vs.core/rt-call2"
+leaf fn 46 "vs.core/rt-vec0"
+leaf fn 47 "vs.core/rt-vconj-lin"
 inline vs.core/prog--get--3
 inline vs.core/prog--str--1
 inline vs.core/prog--vector--3
@@ -54,4 +58,4 @@ inline vs.core/prog-h-edn-err
 inline vs.core/prog-h-misc-read1
 inline vs.core/prog-h-uuid-read
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,7ef0932c706badf967b51e0f07c227929a3aeacb63e347f493508942281f268b,6dfaae213161917faaab6382969c11bce09b663fb3d5448845aebfee5944530e,b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

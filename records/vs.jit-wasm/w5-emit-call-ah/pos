@@ -3,7 +3,7 @@ vs-pos 1 relative
 341 2 2 14 2 40
 354 2 2 3 9 17
 356 2 3 12 3 26 vs.jit-wasm/-vcount
-862 2 3 9 3 29
+862 2 0 7 0 33 vs.jit-wasm/w5-emit-call
 953 2 3 5 9 16
 955 2 4 7 4 39 vs.jit-wasm/w5-emit-call-plain
 1276 2 3 5 9 16

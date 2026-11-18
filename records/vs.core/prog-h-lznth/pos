@@ -3,6 +3,10 @@ vs-pos 1 relative
 345 2 2 7 2 14
 379 2 2 3 5 43
 384 2 4 24 4 43 vs.core/prog-h-lzdrop
+447 2 -2 9 -2 81
+457 2 4 24 4 43 vs.core/prog-h-lzdrop
+458 2 -5 31 -5 49 vs.core/prog-h-lzcount
+808 2 4 24 4 43 vs.core/prog-h-lzdrop
 810 2 4 13 4 44
 817 2 4 5 5 42
 819 2 5 11 5 22

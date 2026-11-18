@@ -3,7 +3,7 @@ vs-pos 1 relative
 415 2 4 39 4 49 vs.wasm.backend/cx-mb
 428 2 4 20 4 50
 435 2 4 17 4 53
-469 2 4 11 4 54 vs.wasm.backend/lsym
+469 2 -2 48 -2 126 vs.wasm.backend/lsym
 543 2 4 3 24 69
 552 2 4 62 4 84
 579 2 4 59 4 87
@@ -69,3 +69,7 @@ vs-pos 1 relative
 2343 2 15 19 24 67
 2350 2 13 5 24 68
 2357 0 0 0 0 0
+== clo-c6bb9a206b7f6ae4
+vs-pos 1 relative
+325 2 9 89 9 109
+429 0 0 0 0 0

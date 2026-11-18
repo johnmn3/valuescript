@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_eek_key_hash
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:47813afdddde91ec2dbd7499a15b3187f4d33de10a46c6fc7671545b2b753e53 454
-module kbody k1.body sha256:e35884b5c8c6bde5a333ff620a38fb25a48a5f2226f4342047f3ae44da6d6a5d 71 mode=k1
+module kbody k1.body sha256:872864f1ec074a6c241e0d798b25ffc38d0be6d8856b49e0f6ed8ad7b7ff860e 71 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-eek-key-hash"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

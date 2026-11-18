@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/f6-fwd-forms-put!
+source src/vs/analyzer.vs
+span sha256:a29dc1eb03e4c3e1494d70cb8837d8171bb40ced162a63937daca55ad742f93c 389
+module fn fn.wasm sha256:5f598f0056f49a6e186f5a9891701d7d109af8fc40ead1efc15d7b0a2940fdf1 1075 kind=1
+leaf fn 0 "vs.analyzer/f6-fwd-forms"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "form-count"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "reset!"
+inline vs.analyzer/f1-acc-from
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

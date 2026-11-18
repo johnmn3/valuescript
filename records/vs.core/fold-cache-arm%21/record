@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/fold-cache-arm!
+source src/vs/core.vs
+span sha256:b013df8f0170f2fb3771e00e5ba3595c0cd06c9f17efdb4951c862f06d4810a3 276
+module fn fn.wasm sha256:d90d9522ff9b38031b5ed8eb57c65594e2467a38da510b6637695994b013821f 485 kind=1
+module clo-f4e0600457dc527c clo-f4e0600457dc527c.wasm sha256:2b12e6dd6494a9715251d5f507f9ebd81c42bb285008e775073f737af0bcb193 367 kind=1 cid=clo-f4e0600457dc527c capc=0 argc=1
+module fn.1 fn.1.wasm sha256:8cbce217e443a09629ba3c0bd0c02520ec1c56bbc5a998e7039100eb2098c566 487 kind=1
+module clo-0239ee9b150af2f8 clo-0239ee9b150af2f8.wasm sha256:b151fb329b911aad155988d40731f8b29f6479891f51845aa1d0b7dcbff22be9 477 kind=1 cid=clo-0239ee9b150af2f8 capc=1 argc=1
+leaf fn 0 "vs.core/prog-h-fold-cache"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-f4e0600457dc527c"
+leaf fn 3 "vs.core/prog--swap!--2"
+leaf clo-f4e0600457dc527c 0 "vs.core/rt-kvmap-own"
+leaf fn.1 0 "vs.core/prog-h-fold-cache"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "clo-0239ee9b150af2f8"
+leaf fn.1 3 "vs.core/prog--swap!--2"
+leaf clo-0239ee9b150af2f8 0 "vs.core/rt-kvmap-own"
+leaf clo-0239ee9b150af2f8 1 "vs.core/rt-nil"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

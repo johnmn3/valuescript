@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/rd-record-e!
+source src/vs/analyzer.vs
+span sha256:622dc6c8369c36fe0d4d8d08f0a025778ba106fa563ec494301ea44674be2745 504
+module fn fn.wasm sha256:9397eec8c76ed747dcabc8fc4f024f3710005e46846bdb97f26bba796b852725 1250 kind=1
+leaf fn 0 "vs.analyzer/rd-vars"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 5 "form-count"
+leaf fn 6 "js-nth"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "reset!"
+inline vs.analyzer/rd-vars-vec
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

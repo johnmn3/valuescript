@@ -1,0 +1,16 @@
++
+<
+=
+form-count
+form-list?
+form-map?
+form-nth
+form-vector?
+js-string?
+not
+reader-symbol?
+vs.analyzer/accumulator-2
+vs.analyzer/f6-row-hn
+vs.analyzer/make-vector
+vs.macros/defn-core
+vs.macros/or-core

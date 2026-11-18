@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/f6-fwd-head-name?
+source src/vs/analyzer.vs
+span sha256:48c0030de29990e54c546140bc520021db68c0381d211b6ff9770295510315e6 415
+module fn fn.wasm sha256:aad26cf948976cc3800ebaeec393980991a9f275eb92f506801e0e862590945d 980 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

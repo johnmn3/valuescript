@@ -18,6 +18,8 @@ vs-pos 1 relative
 919 2 4 14 6 20
 925 2 3 5 13 14
 927 2 7 11 11 56 and
+931 2 -5 13 -5 57 vs.macros/-agg-defs-name?
+1013 2 7 11 11 56 and
 1015 2 8 20 8 38 vs.macros/-val-eq
 1322 2 8 16 9 62 or
 1411 2 8 39 8 60 vs.macros/-val-eq
@@ -36,5 +38,6 @@ vs-pos 1 relative
 4009 2 11 21 11 54 vs.macros/-agg-defs-name?
 4761 2 11 16 11 55
 4842 2 7 11 11 56 and
+4938 2 7 7 13 13
 4948 2 2 3 14 9
 4954 0 0 0 0 0

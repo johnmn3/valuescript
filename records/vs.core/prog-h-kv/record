@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-kv
 source src/vs/core.vs
-span sha256:b0fdc4c632882d46f32def43c98338c558d138eee65ed6a8c7f3f8dd592d822e 912
-module fn fn.wasm sha256:bd0d37e67f373722c9ab00cf719348185e32f86136c89f5b46c7f2965b45fb83 3446 kind=1
+span sha256:f492aa3937cfa30b024832f3df60338b271ed3cdfb02bc5b3be342670ecde027 1056
+module fn fn.wasm sha256:2b867288cddafa52757d17f95179242e78a9aaffa73c7201dbe1894a77b1a1ec 3594 kind=1
 module clo-359cbdabc4365102 clo-359cbdabc4365102.wasm sha256:c722e03b1a4147a2d696ba557d33bf8b08779ca04c39ca9f69602edcd29da8e8 812 kind=1 cid=clo-359cbdabc4365102 capc=0 argc=1
 module clo-c49f00afaddd5f0a clo-c49f00afaddd5f0a.wasm sha256:9e5d1d8093ff66faf336060a9eef43326b8af63eec8343e490b4ecb8b27cf203 812 kind=1 cid=clo-c49f00afaddd5f0a capc=0 argc=1
 module clo-8a8d627e893b4271 clo-8a8d627e893b4271.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-8a8d627e893b4271 capc=1 argc=0
@@ -16,22 +16,24 @@ leaf fn 6 "alength"
 leaf fn 7 "vs.core/keys-vals-nonslab"
 leaf fn 8 "vs.core/__vs-hmValsArm"
 leaf fn 9 "vs.core/__vs-amValsArm"
-leaf fn 10 "vs.core/prog--seq"
-leaf fn 11 "vs.core/rt-nil?"
-leaf fn 12 "vs.core/rt-nil"
-leaf fn 13 "clo-359cbdabc4365102"
-leaf fn 14 "vs.core/rt-sorted?"
-leaf fn 15 "\x02:vs-type"
-leaf fn 16 "vs.core/-c2-get3"
-leaf fn 17 "vs.thread/AsyncIterable"
-leaf fn 18 "vs.core/prog-h-map-async-wasm"
-leaf fn 19 "vs.core/prog-h-lzhof"
-leaf fn 20 "clo-c49f00afaddd5f0a"
-leaf fn 21 "identity"
-leaf fn 22 "clo-8a8d627e893b4271"
-leaf fn 23 "clojure.lang.APersistentMap$KeySeq"
-leaf fn 24 "clojure.lang.APersistentMap$ValSeq"
-leaf fn 25 "vs.core/lazy-seq-named"
+leaf fn 10 "vs.core/flat-map?"
+leaf fn 11 "vs.core/flat-map-kv-v"
+leaf fn 12 "vs.core/prog--seq"
+leaf fn 13 "vs.core/rt-nil?"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "clo-359cbdabc4365102"
+leaf fn 16 "vs.core/rt-sorted?"
+leaf fn 17 "\x02:vs-type"
+leaf fn 18 "vs.core/-c2-get3"
+leaf fn 19 "vs.thread/AsyncIterable"
+leaf fn 20 "vs.core/prog-h-map-async-wasm"
+leaf fn 21 "vs.core/prog-h-lzhof"
+leaf fn 22 "clo-c49f00afaddd5f0a"
+leaf fn 23 "identity"
+leaf fn 24 "clo-8a8d627e893b4271"
+leaf fn 25 "clojure.lang.APersistentMap$KeySeq"
+leaf fn 26 "clojure.lang.APersistentMap$ValSeq"
+leaf fn 27 "vs.core/lazy-seq-named"
 leaf clo-359cbdabc4365102 0 "vs.core/prog-h-kv-entry"
 leaf clo-359cbdabc4365102 1 "vs.core/rt-nil?"
 leaf clo-359cbdabc4365102 2 "java.lang.NullPointerException"
@@ -58,4 +60,4 @@ inline vs.core/prog--val--1
 inline vs.core/vs-keys
 inline vs.core/vs-vals
 layout value collection
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

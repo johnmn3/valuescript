@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_atrkstart
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:094b8c318829ebb7eca124849caa31d2f36fe30f97214048d132e90c37a5c13d 128
-module kbody k1.body sha256:a7849c2f5e45af17caf4c945653fdf4a46ec7f90a477af838dba4af6ed2decbf 8 mode=k1
+module kbody k1.body sha256:3ab75da49eb6b42e6f68cf98877c1cc244206575a20844c182da965193a76590 8 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-track-start"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

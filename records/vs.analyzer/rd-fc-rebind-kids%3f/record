@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/rd-fc-rebind-kids?
+source src/vs/analyzer.vs
+span sha256:370db6660152d1e6a42cf340a0505e7d1a0616318a277c11da4ee2f570da1e72 157
+module fn fn.wasm sha256:e16366b645300b93c2dc8f93f763454012d307a0a4bb9486e36b8b9f34aaa288 713 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/rd-fc-rebind?"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

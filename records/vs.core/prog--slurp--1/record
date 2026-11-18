@@ -1,0 +1,42 @@
+vs-record 1
+name vs.core/prog--slurp--1
+source src/vs/core.vs
+span sha256:42d2bb8a04438ca97d73699ec11267c392c17d746db09a62e94f4fb1058b1f25 439
+module fn fn.wasm sha256:67e9b89177c0729b3f4d07714e2c958f0c6e507416cb97121d2ea2de3ecc5369 2294 kind=1
+leaf fn 0 "vs.core/rt-text?"
+leaf fn 1 "vs.core/rt-num?"
+leaf fn 2 "vs.core/rt-str1"
+leaf fn 3 "vs.core/deferred-text?"
+leaf fn 4 "vs.core/materialise-text!"
+leaf fn 5 "vs.core/prog-h-str1"
+leaf fn 6 "vs.core/file-range-of"
+leaf fn 7 "vs.core/rt-nil?"
+leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "vs.core/rt-struct-get"
+leaf fn 10 "vs.core/rt-atom-new"
+leaf fn 11 "vs.core/deferred-text-shape"
+leaf fn 12 " vs-deferred-text-word"
+leaf fn 13 "vs.core/rt-var-find"
+leaf fn 14 " vs-deferred-text-lay"
+leaf fn 15 "vs.core/rt-struct-alloc-t"
+leaf fn 16 "vs.core/rt-struct-set-mut"
+leaf fn 17 "wasi/path-read"
+leaf fn 18 "values-equal"
+leaf fn 19 " (No such file or directory)"
+leaf fn 20 "vs.core/rt-scat"
+leaf fn 21 "vs.core/rt-map0"
+leaf fn 22 "\x02:vs-type"
+leaf fn 23 "java.io.FileNotFoundException"
+leaf fn 24 "vs.core/rt-passoc"
+leaf fn 25 "\x02:message"
+leaf fn 26 "slurp: "
+leaf fn 27 ": errno "
+leaf fn 28 "vs.core/prog--str--4"
+leaf fn 29 "java.io.IOException"
+leaf fn 30 "throw-error"
+inline vs.core/deferred-text-of
+inline vs.core/prog--str--1
+inline vs.core/prog--str--2
+inline vs.core/prog-h-throwable
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

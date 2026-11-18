@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-coll-empty
 source src/vs/core.vs
-span sha256:533c8728d60fda911e5af12c781ea1779ac09c1e5337d59f9dbabc29d63538e3 511
-module fn fn.wasm sha256:835353bedc0b1412b1995b92a14e6c4ddca5750a3c94f9785f8c43be9cbe846f 2520 kind=1
+span sha256:3889f81ea7787aae2c5ecb3672f1780a23e0b437353f18d960e9e3cec5167486 540
+module fn fn.wasm sha256:89925ffd7a8a9a64c86eb25cf5b3abf1c8129e67fcad4170929a20ff09d12e02 2637 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "vs.core/rt-set?"
@@ -27,7 +27,8 @@ leaf fn 20 "vs.core/rt-klist?"
 leaf fn 21 "vs.core/rt-lazy?"
 leaf fn 22 "vs.core/line-range?"
 leaf fn 23 "vs.core/rt-list0"
+leaf fn 24 "vs.core/flat-map?"
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

@@ -1,6 +1,7 @@
 <=
 =
 >=
+vs.jit-wasm/ir-call-argc
 vs.jit-wasm/w5-rung-op
 vs.macros/and-core
 vs.macros/cond-core
@@ -18,6 +19,8 @@ vs.wasm.backend/d-rung-length
 vs.wasm.backend/d-rung-lng-lit
 vs.wasm.backend/d-rung-minmax
 vs.wasm.backend/d-rung-mmap
+vs.wasm.backend/d-rung-neg
+vs.wasm.backend/d-rung-scan16
 vs.wasm.backend/d-rung-step
 vs.wasm.backend/d-rung-unchecked
 vs.wasm.backend/gap!

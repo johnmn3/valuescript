@@ -1,0 +1,11 @@
+=
+form-nth
+nil?
+not
+reader-symbol-name
+reader-symbol?
+string-starts-with?
+vs.analyzer/f1-qname
+vs.analyzer/mx-macro-for-head
+vs.macros/defn-core
+vs.macros/or-core

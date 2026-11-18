@@ -1,0 +1,15 @@
+<
+=
+count
+inc
+nil?
+not
+nth
+vector?
+vs.jit-wasm/param-count
+vs.jit-wasm/param-slot
+vs.jit-wasm/w5-f3r?
+vs.jit-wasm/w5-rng-door-annotation
+vs.jit-wasm/w5-rng-env-put
+vs.macros/and-core
+vs.macros/defn-core

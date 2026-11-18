@@ -1,0 +1,22 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-narrow
+source src/vs/jit_wasm.vs
+span sha256:dfad1d3a81a31bb92c0a6c1942db86dc5c50cea3e5d766838bfc5bf6f1b051d1 822
+module fn fn.wasm sha256:cb709b9d046f504efd1084b6a37eeceb26e05e308d2f36433ffe2ffab426cb0e 2331 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/uni-callee-name"
+leaf fn 5 "vs.jit-wasm/w5-rung-opname"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "less-or-equal"
+leaf fn 8 "slot"
+leaf fn 9 "vs.jit-wasm/w5-rng-env"
+leaf fn 10 "vs.jit-wasm/w5-rng-narrow-one"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

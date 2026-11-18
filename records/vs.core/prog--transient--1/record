@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--transient--1
 source src/vs/core.vs
-span sha256:f1ffeb9a9f97de71c467b4ed9846139dc96c6e0cdbabe0af404c27e3bee9ff3a 572
-module fn fn.wasm sha256:99b7d7d9776f77a2192fba4203a26c52522e6fb44d48b6711591ac80828df1d9 2394 kind=1
+span sha256:c6d17307fed935cd9d26bef96b2e225d954043ef58f74a594b5ca23cca20f745 705
+module fn fn.wasm sha256:818e22d0d513cb821f3f9ae5532ada678f3800d316dae10ff7b2f42283e53e6a 2544 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 "vs.core/rt-kvec?"
@@ -27,11 +27,13 @@ leaf fn 20 "throw-error"
 leaf fn 21 "vs.core/rt-transient"
 leaf fn 22 "java.lang.NullPointerException"
 leaf fn 23 "vs.core/rt-nil"
-leaf fn 24 "class "
-leaf fn 25 "vs.core/prog-h-class-name"
-leaf fn 26 "vs.core/rt-scat"
-leaf fn 27 " cannot be cast to class clojure.lang.IEditableCollection"
+leaf fn 24 "vs.core/flat-map?"
+leaf fn 25 "vs.core/flat-map->map"
+leaf fn 26 "class "
+leaf fn 27 "vs.core/prog-h-class-name"
+leaf fn 28 "vs.core/rt-scat"
+leaf fn 29 " cannot be cast to class clojure.lang.IEditableCollection"
 inline vs.core/prog-h-cat
 inline vs.core/prog-h-pred-vec?
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

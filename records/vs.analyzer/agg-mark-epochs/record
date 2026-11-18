@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/agg-mark-epochs
+source src/vs/analyzer.vs
+span sha256:22122eee48bde12f9020561108e9f37b69d458bd4091ec88eeb74676d11e2110 32
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

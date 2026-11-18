@@ -1,11 +1,5 @@
 == fn
 vs-pos 1 relative
 327 2 1 50 1 82 vs.core/prog-h-hier-get
-365 2 -11 17 -11 42 vs.core/prog-h-not-empty
-367 2 -15 9 -15 124
-456 2 -11 17 -11 42 vs.core/prog-h-not-empty
-461 2 -15 41 -15 117
-559 2 -10 19 -10 45 vs.core/prog-h-coll-count
-566 2 -15 41 -15 117
-570 2 -11 17 -11 42 vs.core/prog-h-not-empty
+365 2 1 32 1 83 vs.core/prog-h-not-empty
 571 0 0 0 0 0

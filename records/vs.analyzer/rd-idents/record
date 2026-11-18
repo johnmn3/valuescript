@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/rd-idents
+source src/vs/analyzer.vs
+span sha256:2e38d8cb37fd644ebfa8f338172b8e010412c4804d55aac47985b523cde8d638 237
+module fn fn.wasm sha256:0b79c0ff57e5835aa5d17713d618fe1f58ed1e800a5d4134127bddf0104f50c9 1166 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "identical?"
+leaf fn 3 "clojure.core"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "deref"
+leaf fn 6 "var"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "__f6cap"
+leaf fn 10 "str"
+leaf fn 11 "vs.analyzer/accumulator-3"
+leaf fn 12 "if"
+leaf fn 13 "vs.analyzer/accumulator-4"
+inline vs.analyzer/f6-direct-ident
+inline vs.analyzer/f6-direct-l4
+inline vs.analyzer/f6-direct-sym
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

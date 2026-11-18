@@ -4,3 +4,4 @@ vs.macros/-list3
 vs.macros/-list4
 vs.macros/-sym
 vs.macros/defn-core
+vs.macros/f6-combiner-form

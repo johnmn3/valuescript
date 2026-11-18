@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/f6-direct-unit-def
+source src/vs/analyzer.vs
+span sha256:c7a2149b8df02874809febfed5d97af5dc7dce6efe44588cbdc87822493f84c4 484
+module fn fn.wasm sha256:b89247caf4115bafd5126b70076c9201436e987c134e30613a57dd0185e86010 2687 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "str"
+leaf fn 4 "\x02:dynamic"
+leaf fn 5 "\x02:macro"
+inline vs.analyzer/f6-direct-bound?
+inline vs.analyzer/f6-direct-def-ent
+inline vs.analyzer/f6-direct-flag?
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

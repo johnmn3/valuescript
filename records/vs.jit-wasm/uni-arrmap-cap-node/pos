@@ -5,19 +5,16 @@ vs-pos 1 relative
 352 2 3 9 3 17
 489 2 3 5 6 75
 496 2 5 18 5 33 vs.jit-wasm/w7i-am-caps
-735 2 -2 49 -2 67 vs.jit-wasm/w7i-am-elempos
-739 2 5 18 5 33 vs.jit-wasm/w7i-am-caps
 1354 2 5 7 6 74
 1356 2 6 17 6 25
 1390 2 6 13 6 53
 1392 2 6 26 6 46
 1394 2 6 31 6 45 vs.jit-wasm/-vcount
-1815 2 0 57 0 72 vs.jit-wasm/w7i-am-caps
-1887 2 6 31 6 45 vs.jit-wasm/-vcount
 1900 2 6 26 6 46
 1907 2 6 13 6 53
 1993 2 6 9 6 73
-1995 2 6 54 6 68 vs.jit-wasm/-vnth
+1995 2 0 3 0 75
+2414 2 6 54 6 68 vs.jit-wasm/-vnth
 2905 2 6 9 6 73
 2911 2 3 5 6 75
 2912 0 0 0 0 0

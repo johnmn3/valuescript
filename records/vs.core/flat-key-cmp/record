@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/flat-key-cmp
+source src/vs/core.vs
+span sha256:bf63a461b123db15325f4fdfa758c595c8156789bfa28f22094c96310e66d3bd 260
+module fn fn.wasm sha256:495b39e0907e12c157dfd0aecbff6062dc8d8910dcdbda6886775f953cfcca38 1531 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "mmap/u8"
+leaf fn 2 "vs.core/rt-str-byte-at"
+leaf fn 3 "less-than"
+inline vs.core/flat-len-lt?
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

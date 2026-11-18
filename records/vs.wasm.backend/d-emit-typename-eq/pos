@@ -13,7 +13,7 @@ vs-pos 1 relative
 605 2 8 28 8 58
 701 2 8 73 8 99 vs.wasm.backend/d-emit-as
 845 2 8 59 8 100
-852 2 8 111 8 126
+852 2 -1 44 -1 54 vs.wasm.backend/cx-mb
 861 2 8 101 8 127 vs.wasm.backend/int-form
 1385 2 8 14 8 128
 1392 2 8 5 8 134

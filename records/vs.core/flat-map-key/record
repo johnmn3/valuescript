@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/flat-map-key
+source src/vs/core.vs
+span sha256:51dab6b8460173e75df879a764182d56b4039135dad338219a322e6cc9eaa8f0 238
+module fn fn.wasm sha256:4e0e35b639a9de28e64548c1d6bc3ab7c12e0e5b0ff80093e74dd016a95b0e4b 1100 kind=1
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "mmap/i32"
+leaf fn 2 "vs.core/rt-struct-get"
+leaf fn 3 "vs.core/rt-ssub"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

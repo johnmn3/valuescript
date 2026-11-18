@@ -1,0 +1,10 @@
+<
+=
+inc
+vs.jit-wasm/ir-count
+vs.jit-wasm/ir-nth
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w5-rung-op
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/rd-lines-def?
+source src/vs/analyzer.vs
+span sha256:5d6ae3b6fefdf55ec4e4f5af77c9917b0d6ffedb0f433353828b9153ffef919b 540
+module fn fn.wasm sha256:ecc3388065af8295d9bf3a86a567991996b16c57d3a438f0005fcea3762a4821 3811 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "def"
+leaf fn 4 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 5 "vs.analyzer/f1-meta-rebind?"
+leaf fn 6 "vs.analyzer/agg-defs"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 11 "vs.analyzer-scope/nsc-name"
+leaf fn 12 "/"
+leaf fn 13 "str"
+leaf fn 14 "vs.analyzer/accumulator-6"
+leaf fn 15 "vs.analyzer/f6-direct-split-lines-arg"
+leaf fn 16 "vs.analyzer/rd-count"
+leaf fn 17 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 18 "vs.analyzer/rd-forms"
+leaf fn 19 "count"
+leaf fn 20 "nth"
+leaf fn 21 "vs.analyzer/rd-reads?"
+leaf fn 22 "vs.analyzer/rd-dyn?"
+inline vs.analyzer/f6-direct-is-sym?
+inline vs.analyzer/rd-cx
+inline vs.analyzer/rd-def-head?
+inline vs.analyzer/rd-earlier-reads?
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

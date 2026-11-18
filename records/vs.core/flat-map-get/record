@@ -1,0 +1,19 @@
+vs-record 1
+name vs.core/flat-map-get
+source src/vs/core.vs
+span sha256:38b55cfa05bfff7f0a5f9c043cdd92ed3d11c4e908e59000dbc7f0cf74af9951 696
+module fn fn.wasm sha256:0b46bc670aea442ba92ef163c11ac051f715bd641aeeddb3386845ff251965e7 2016 kind=1
+leaf fn 0 "vs.core/rt-raw?"
+leaf fn 1 "vs.core/rt-str?"
+leaf fn 2 "vs.core/rt-sym?"
+leaf fn 3 "vs.core/rt-kw?"
+leaf fn 4 "vs.core/flat-map-geom"
+leaf fn 5 "vs.core/rt-seqat"
+leaf fn 6 "vs.core/rt-strlen"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "vs.core/flat-key-cmp"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.core/flat-map-row-g"
+inline vs.core/prog--string?--1
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

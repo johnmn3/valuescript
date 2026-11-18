@@ -1,0 +1,45 @@
+== fn
+vs-pos 1 relative
+376 2 2 11 2 25
+489 2 2 7 2 53
+491 2 2 29 2 43
+564 2 -56 40 -56 55
+570 2 2 29 2 43
+577 2 -66 57 -66 72
+590 2 2 7 2 53
+676 2 2 3 8 11
+678 2 -62 47 -62 62
+691 2 3 9 3 34 vs.analyzer/f6-row-call?
+980 2 -59 41 -59 69
+1015 2 3 9 3 34 vs.analyzer/f6-row-call?
+1055 2 -17 51 -17 128
+1090 2 3 9 3 34 vs.analyzer/f6-row-call?
+1154 2 -52 68 -52 92
+1159 2 3 9 3 34 vs.analyzer/f6-row-call?
+1183 2 3 5 7 13
+1185 2 4 30 4 44
+1220 2 4 11 4 68 vs.analyzer/f6-direct-is-sym?
+1222 2 4 45 4 67
+1245 2 4 11 4 68 vs.analyzer/f6-direct-is-sym?
+1247 2 -58 28 -57 88 vs.analyzer/f6-row-pl?
+1260 2 4 11 4 68 vs.analyzer/f6-direct-is-sym?
+1380 2 -23 39 -23 80
+1403 2 -51 47 -51 63
+1578 2 4 11 4 68 vs.analyzer/f6-direct-is-sym?
+1584 2 -51 64 -51 88
+1586 2 4 11 4 68 vs.analyzer/f6-direct-is-sym?
+1664 2 -25 35 -25 68 vs.analyzer/f6-row-str?
+1666 2 5 22 5 36
+1701 2 -27 44 -27 59 vs.analyzer/f6-row-num?
+1722 2 -52 28 -52 44
+1732 2 -27 44 -27 59 vs.analyzer/f6-row-num?
+1803 2 -27 31 -27 103
+1812 2 -27 44 -27 59 vs.analyzer/f6-row-num?
+1820 2 -23 35 -11 41
+1824 2 -27 44 -27 59 vs.analyzer/f6-row-num?
+1825 2 -25 35 -25 68 vs.analyzer/f6-row-str?
+1826 2 -21 39 -12 45
+1830 2 -25 35 -25 68 vs.analyzer/f6-row-str?
+1831 2 3 5 7 13
+1837 2 2 3 8 11
+1843 0 0 0 0 0

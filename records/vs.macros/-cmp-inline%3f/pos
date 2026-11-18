@@ -1,32 +1,16 @@
 == fn
 vs-pos 1 relative
-335 2 -45 60 -45 67 vs.macros/-val-eq
 339 2 2 7 2 25
-416 2 -3 33 -3 54 vs.macros/-val-eq
-441 2 2 7 2 25
 470 2 2 3 8 60
 477 2 4 9 4 18 vs.macros/-num?
 566 2 4 5 8 59
 573 2 6 11 6 30
 686 2 6 7 8 58
 693 2 8 13 8 33
-752 2 -4 33 -4 52 vs.macros/-val-eq
-757 2 8 13 8 33
 806 2 8 9 8 57
 813 2 8 39 8 56 vs.macros/-nil-or-bool?
-880 2 -45 60 -45 67 vs.macros/-val-eq
-890 2 8 39 8 56 vs.macros/-nil-or-bool?
-908 2 -3 33 -3 54 vs.macros/-val-eq
-920 2 8 39 8 56 vs.macros/-nil-or-bool?
-957 2 -5 33 -5 52 vs.macros/-val-eq
-972 2 8 39 8 56 vs.macros/-nil-or-bool?
-982 2 -3 5 -3 23 vs.macros/-val-eq
-989 2 8 39 8 56 vs.macros/-nil-or-bool?
-996 2 -5 5 -5 23 vs.macros/-val-eq
-1047 2 8 39 8 56 vs.macros/-nil-or-bool?
 1072 2 8 9 8 57
 1073 2 6 7 8 58
 1074 2 4 5 8 59
 1075 2 2 3 8 60
-1076 2 -45 60 -45 67 vs.macros/-val-eq
-1080 0 0 0 0 0
+1076 0 0 0 0 0

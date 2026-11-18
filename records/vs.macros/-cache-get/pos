@@ -3,15 +3,9 @@ vs-pos 1 relative
 341 2 2 26 2 43 vs.macros/-js-get
 500 2 2 17 2 44 vs.macros/-js-fn?
 511 2 2 7 2 45 vs.macros/-truthy?
-657 2 -16 30 -15 81 vs.macros/-acc-push
-750 2 2 7 2 45 vs.macros/-truthy?
-999 2 -67 26 -67 62 vs.macros/-acc0
-1050 2 -16 30 -15 81 vs.macros/-acc-push
-1051 2 2 7 2 45 vs.macros/-truthy?
-1053 2 -93 13 -93 42
+1053 2 2 3 4 16
 1055 2 3 5 3 15
-1066 2 -93 13 -93 42
+1066 2 2 3 4 16
 1067 2 4 5 4 15
-1078 2 -93 13 -93 42
-1079 2 -92 13 -92 41
-1083 0 0 0 0 0
+1078 2 2 3 4 16
+1079 0 0 0 0 0

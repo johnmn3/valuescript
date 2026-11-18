@@ -11,6 +11,8 @@ vs-pos 1 relative
 709 2 5 47 5 64
 728 2 5 7 5 65 or
 810 2 3 5 9 19 cond
+812 2 5 7 5 65 or
+816 2 3 5 9 19 cond
 817 2 6 7 6 24
 916 2 3 5 9 19 cond
 918 2 6 32 6 51 vs.jit-wasm/ir-interop-kind

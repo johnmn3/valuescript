@@ -1,0 +1,5 @@
+vs.core/line-range?
+vs.core/prog--vector--4
+vs.core/rt-nil
+vs.core/rt-struct-get
+vs.macros/defn-core

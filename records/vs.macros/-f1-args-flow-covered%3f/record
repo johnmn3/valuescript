@@ -1,0 +1,12 @@
+vs-record 1
+name vs.macros/-f1-args-flow-covered?
+source src/vs/macros.vs
+span sha256:04906ca8f723dcdb7c91280aa4c16a796fdf7d4b654eb10311aeaeef112c922a 385
+module fn fn.wasm sha256:3694dfea4cffaf108146143f55efe66b8d9c3126e960ce84f77a8d5a229a3a3d 1379 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "vs.macros/-f1-covered?"
+inline vs.macros/-val-eq
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

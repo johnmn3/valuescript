@@ -3,18 +3,5 @@ vs-pos 1 relative
 341 2 2 7 2 18
 478 2 2 3 2 45
 485 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-506 2 -1 9 -1 31 vs.jit-wasm/-ir-node-block?
-550 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-616 2 -3 7 -3 18
-621 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-640 2 -1 5 -1 66
-644 2 -1 9 -1 31 vs.jit-wasm/-ir-node-block?
-653 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-691 2 -1 32 -1 61 vs.jit-wasm/-ir-slab-get
-696 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-704 2 -3 7 -3 18
-709 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-716 2 -3 3 -1 67
-721 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
 1483 2 2 3 2 45
 1484 0 0 0 0 0

@@ -2,7 +2,7 @@
 vs-pos 1 relative
 339 2 1 47 1 65 vs.core/prog-h-bit-num
 726 2 1 38 1 84
-792 2 1 66 1 83 vs.core/prog-h-bit-of
+792 2 0 25 0 62 vs.core/prog-h-bit-of
 1248 2 1 38 1 84
 1249 2 1 35 1 87
 1342 2 1 31 1 99

@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
 327 2 2 12 2 36 vs.core/prog-h-coll-lzpath
-533 2 2 3 2 91
-535 2 2 38 2 90
+533 2 -12 31 -12 48
+535 2 -12 3 -7 70
 539 2 2 63 2 85 vs.core/prog-h-coll-pathn
-945 2 2 38 2 90
+945 2 -12 3 -7 70
 958 0 0 0 0 0

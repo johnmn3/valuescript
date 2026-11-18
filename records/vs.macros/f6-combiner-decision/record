@@ -1,18 +1,16 @@
 vs-record 1
 name vs.macros/f6-combiner-decision
 source src/vs/macros.vs
-span sha256:d4ac3baad4760ef09eba4895890d40bf1766ae53234df1432bd8fbac0244c653 886
-module fn fn.wasm sha256:d71203854543f503e9cbbf8619ce91316b30d06ef5da66a43a3ed30aece5f087 3595 kind=1
+span sha256:bb8e432b502df8b3c3cb1718d60340d7cd7a9d34a9ad3412a5cd848dfddfa356 872
+module fn fn.wasm sha256:a7a7b7ddc5735db246fc6c4f182d81a739c35fbabd333ec994dc1fd8f4a95122 3558 kind=1
 leaf fn 0 "vs.macros/f6-combiner-op"
 leaf fn 1 "vs.macros/-strict-eq"
-leaf fn 2 "vs.macros/inferPurity"
-leaf fn 3 "pure"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.macros/f6-reduced-scan"
-leaf fn 6 "add"
-leaf fn 7 "mul"
-leaf fn 8 "vs.macros/f6-xf-bounds-ok"
-leaf fn 9 "vs.macros/f6-lattice"
+leaf fn 2 "vs.macros/-f6-pure-fn?"
+leaf fn 3 "vs.macros/f6-reduced-scan"
+leaf fn 4 "add"
+leaf fn 5 "mul"
+leaf fn 6 "vs.macros/f6-xf-bounds-ok"
+leaf fn 7 "vs.macros/f6-lattice"
 inline vs.macros/-val-eq
 layout value
-minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

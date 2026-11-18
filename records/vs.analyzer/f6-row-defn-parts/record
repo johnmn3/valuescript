@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/f6-row-defn-parts
+source src/vs/analyzer.vs
+span sha256:7f64facd193c0e35963dd738567c604a3b372b7022e2168cf624eebd0899fc62 603
+module fn fn.wasm sha256:208cd1447fe5142730d88236451b8c837e34002b899c8c729f2cd2c5be16547c 2685 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "defn"
+leaf fn 3 "values-equal"
+leaf fn 4 "defn-"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/make-vector"
+inline vs.analyzer/f6-row-hn
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

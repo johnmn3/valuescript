@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_collect
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6a52df3644d299e41a770fac33faf208794391a2942e82097ed04e89f481f1fb 133
-module kbody k1.body sha256:ce1700863a21b0237acab7c2b6d6e2062afb312a367d82eb1596f0724c86ec82 16 mode=k1
+module kbody k1.body sha256:55b2e3bd388a6afe25f8b2e36e0471af18f105c91fced2e99ca0ee57008b8c33 16 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-collect"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

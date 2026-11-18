@@ -3,7 +3,7 @@ vs-pos 1 relative
 327 2 2 7 2 18
 416 2 2 3 4 101
 418 2 3 14 3 41
-426 2 0 50 0 76 vs.core/prog-h-arr-class-kind
+426 2 -1 73 -1 87
 433 2 3 14 3 41
 440 2 3 5 3 85
 442 2 3 47 3 59
@@ -17,7 +17,8 @@ vs-pos 1 relative
 649 2 4 5 4 100
 650 2 4 46 4 57
 739 2 4 42 4 99
-741 2 4 76 4 95 vs.core/prog-h-sym-text
+741 2 -1 9 -1 22
+750 2 4 76 4 95 vs.core/prog-h-sym-text
 853 2 -1 42 -1 54
 867 2 4 76 4 95 vs.core/prog-h-sym-text
 884 2 4 58 4 96

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/rd-cx
+source src/vs/analyzer.vs
+span sha256:d404491e019e249ac291e19edbf48f9b494adeb8c3b908cd03d9d96cc71cd685 433
+module fn fn.wasm sha256:c40c34c372d4ca1578982b3d078a615d1b3d6387ede5397a18ed902bdaa21d52 743 kind=1
+leaf fn 0 "vs.analyzer/agg-defs"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 5 "vs.analyzer-scope/nsc-name"
+leaf fn 6 "/"
+leaf fn 7 "str"
+leaf fn 8 "vs.analyzer/accumulator-6"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

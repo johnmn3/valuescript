@@ -1,0 +1,39 @@
+vs-record 1
+name vs.macros/-agg-splice-heads-ok?
+source src/vs/macros.vs
+span sha256:8f89edd2c0d4983fad821be724fd8565140b61584fa92eb7652b0558e6515d5f 2256
+module fn fn.wasm sha256:f9602bde3be9c1d2ed4535bae21128b82cb19c6f50518b86fe280ec72acc2409 8697 kind=1
+leaf fn 0 "var"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "resolve"
+leaf fn 3 "ns-resolve"
+leaf fn 4 "vs.form-runtime/isList"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.reader-host/isSet"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "quote"
+leaf fn 10 "let"
+leaf fn 11 "let*"
+leaf fn 12 "if"
+leaf fn 13 "do"
+leaf fn 14 "vs.macros/-agg-splice-heads-ok?"
+leaf fn 15 "vs.macros/-agg-special-head?"
+leaf fn 16 "indexOf"
+leaf fn 17 "."
+leaf fn 18 "str"
+leaf fn 19 "pure"
+leaf fn 20 "macro"
+leaf fn 21 "vs.reader-host/keyword"
+leaf fn 22 "vs.macros/-agg-flags-has?"
+leaf fn 23 "dynamic"
+leaf fn 24 "twice-defined"
+leaf fn 25 "vs.macros/-agg-splice-spine-ok?"
+inline vs.macros/-agg-defs-find
+inline vs.macros/-agg-head-any
+inline vs.macros/-coll-form?
+inline vs.macros/-kw
+inline vs.macros/-val-eq
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

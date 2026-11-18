@@ -1,16 +1,15 @@
 == fn
 vs-pos 1 relative
 341 2 2 10 2 32 vs.jit-wasm/ir-interop-kind
-355 2 -33 43 -33 83 and
+355 2 -33 61 -33 79 vs.jit-wasm/w5-wide-fi-d
 446 2 2 3 13 11
-448 2 -34 43 -34 50
-537 2 3 16 3 35 vs.jit-wasm/interop-argc
+448 2 3 16 3 35 vs.jit-wasm/interop-argc
 715 2 3 5 12 19
 717 2 3 51 3 73
 731 2 3 39 3 74
 738 2 3 5 12 19
 740 2 4 11 4 20
-877 2 -19 50 -19 60
+877 2 4 7 12 18
 884 2 6 16 6 34
 893 2 6 13 6 42
 985 2 6 9 12 17
@@ -19,16 +18,22 @@ vs-pos 1 relative
 1023 2 8 17 8 28
 1057 2 8 13 10 21
 1059 2 9 34 9 54 vs.jit-wasm/interop-arg
-1310 2 -26 9 -26 63 vs.jit-wasm/w6-emit-host-operand
+1310 2 9 19 9 55 vs.jit-wasm/w6-call-pure?
+1312 2 -26 9 -26 63 vs.jit-wasm/w6-emit-host-operand
+1383 2 -28 7 -28 17
+1465 2 -35 12 -30 27 cond
+1470 2 -36 3 -15 24
+1489 2 -35 12 -30 27 cond
+1490 2 9 19 9 55 vs.jit-wasm/w6-call-pure?
 1570 2 9 15 9 102
 1577 2 9 76 9 100 vs.jit-wasm/ir-interop-target
-1591 2 -19 50 -19 60 vs.jit-wasm/w6-call-pure?
+1591 2 -35 18 -35 31 vs.jit-wasm/w6-call-pure?
 1771 2 9 15 9 102
 1772 2 8 13 10 21
 1778 2 7 11 11 19
-1779 2 -23 17 -23 27
+1779 2 -24 9 -21 30
 1783 2 7 11 11 19
 1784 2 6 9 12 17
-1790 2 -19 50 -19 60
+1790 2 4 7 12 18
 1791 2 2 3 13 11
 1797 0 0 0 0 0

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/flat-map-first
+source src/vs/core.vs
+span sha256:cfe3383716837da5e3d77eadb9b64ea528eeefaed9539411dcd2a4330bb6e279 141
+module fn fn.wasm sha256:1a89572afd1e67f80dfa03cc613afab64e7d6043d89649b4d66d708d94233b33 1479 kind=1
+leaf fn 0 "vs.core/flat-map-geom"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "mmap/i32"
+leaf fn 3 "vs.core/rt-struct-get"
+leaf fn 4 "vs.core/rt-ssub"
+leaf fn 5 "vs.core/flat-map-row-g"
+leaf fn 6 "vs.core/rt-map-entry"
+leaf fn 7 "vs.core/rt-nil"
+inline vs.core/flat-map-entry-g
+inline vs.core/flat-map-ord
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

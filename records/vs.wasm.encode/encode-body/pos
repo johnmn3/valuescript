@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
 349 2 2 12 2 29
-356 2 -5 102 -5 150 vs.wasm.encode/global-type
-358 2 3 12 3 30
-365 2 -9 24 -9 26
+356 2 2 3 11 9
+358 2 -5 77 -5 151
+365 2 2 3 11 9
 367 2 6 12 6 101
 369 2 6 36 6 48
 382 2 6 49 6 61
@@ -11,50 +11,29 @@ vs-pos 1 relative
 408 2 6 75 6 87
 421 2 6 88 6 100
 434 2 6 12 6 101
-441 2 -5 102 -5 150 vs.wasm.encode/global-type
+441 2 2 3 11 9
 443 2 7 22 7 36
-457 2 -5 115 -5 149 vs.wasm.encode/item
-618 2 0 16 0 115
-620 2 -4 16 -2 38
-629 2 7 97 7 109
-642 2 7 91 7 112 vs.wasm.encode/fnth
-657 2 -5 16 -5 157
-664 2 -4 16 -2 38
-666 2 7 50 7 121
+457 2 7 12 7 124 when-not
+620 2 7 50 7 121
+629 2 -5 5 0 118 vs.wasm.encode/lst
+642 2 -6 57 -6 67 vs.wasm.encode/fnth
+657 2 -6 12 -6 22
+664 2 7 50 7 121
 677 2 7 44 7 122 vs.wasm.encode/strv
-712 2 -4 11 -2 39 vs.wasm.encode/lst
-721 2 7 44 7 122 vs.wasm.encode/strv
-744 2 -5 11 -5 158 vs.wasm.encode/lst
-749 2 7 44 7 122 vs.wasm.encode/strv
-768 2 -6 57 -6 67
-770 2 -5 5 0 118 vs.wasm.encode/lst
-808 2 -6 12 -6 22
-811 2 -6 40 -6 50
-813 2 -5 5 0 118 vs.wasm.encode/lst
-819 2 -6 57 -6 67
-826 2 7 44 7 122 vs.wasm.encode/strv
-846 2 -6 3 0 119
-853 2 7 44 7 122 vs.wasm.encode/strv
-868 2 0 16 0 115
-881 2 -5 102 -5 150 vs.wasm.encode/global-type
+868 2 7 12 7 124 when-not
+881 2 2 3 11 9
 883 2 8 12 8 38
-892 2 -5 102 -5 150 vs.wasm.encode/global-type
+892 2 2 3 11 9
 894 2 9 13 9 24 vs.wasm.encode/od-leaf
-903 2 -5 102 -5 150 vs.wasm.encode/global-type
-905 2 -1 11 -1 19 vs.wasm.encode/lst
-910 2 10 17 10 99 when
-912 2 0 11 0 116 vs.wasm.encode/lst
+903 2 2 3 11 9
+905 2 0 29 0 31
 916 2 10 23 10 30
-949 2 10 17 10 99 when
+949 2 0 16 0 115
 951 2 10 46 10 81
 1009 2 10 31 10 82 vs.wasm.encode/od-put8
-1104 2 10 17 10 99 when
+1104 2 0 16 0 115
 1105 2 10 90 10 97
-1107 2 -9 75 -9 95
-1116 2 10 90 10 97
-1117 2 10 17 10 99 when
-1129 2 -5 91 -5 101
-1137 2 10 17 10 99 when
-1138 2 10 17 10 99 when
-1139 2 -5 102 -5 150 vs.wasm.encode/global-type
+1117 2 0 16 0 115
+1138 2 0 29 0 31
+1139 2 2 3 11 9
 1142 0 0 0 0 0

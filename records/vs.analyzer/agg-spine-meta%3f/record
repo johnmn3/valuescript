@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/agg-spine-meta?
+source src/vs/analyzer.vs
+span sha256:f462bf3791ba3792c68f5dc40a6b0648ad4b56760743fe9ae980a4f46f38b4cd 905
+module fn fn.wasm sha256:ec3df9c5b070f83dfa792d85f8f52f269dfc14494c277f2c4d3d5eb6ea93eb12 2363 kind=1
+leaf fn 0 "vs.analyzer/reader-form-meta-form"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "identity"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

@@ -1,5 +1,6 @@
 == fn
 vs-pos 1 relative
-339 2 2 7 2 32
+339 2 -5 11 -5 31 vs.wasm.encode/local-index
+356 2 2 7 2 32
 436 2 2 3 2 44
 448 0 0 0 0 0

@@ -1,0 +1,51 @@
+vs-record 1
+name vs.analyzer/rd-fc-mapv
+source src/vs/analyzer.vs
+span sha256:0bc658604c7c08ed5b48e61a134abb5a42b766a8f8e549ed23cc138e039eedae 821
+module fn fn.wasm sha256:11426c4565e441eeef5f45e48a52f6d8c3f986eb58fca2147f945392f4a06989 4926 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/rd-fc-fn"
+leaf fn 2 "form-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "&"
+leaf fn 5 "vs.analyzer/rd-count"
+leaf fn 6 "vs.analyzer/rd-fc-taboo?"
+leaf fn 7 "vs.analyzer/rd-fc-rebind?"
+leaf fn 8 "vs.analyzer/rd-fc-loads"
+leaf fn 9 "(vs.core/flat-map-row-g i__fc g__fc)"
+leaf fn 10 "vs.reader/read-string-all"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "(let [c__fc M__fc] (if (vs.core/flat-map? c__fc) (let ["
+leaf fn 14 "vs.analyzer/rd-fc-rt"
+leaf fn 15 "lookup-value"
+leaf fn 16 "deref"
+leaf fn 17 "vs.analyzer/rd-fc-tpl-geo"
+leaf fn 18 " nt__fc (if (= (nth g__fc 8) \""
+leaf fn 19 "\") nc__fc 0)"
+leaf fn 20 "str"
+leaf fn 21 "] (loop [j__fc 0 out__fc (transient [])] "
+leaf fn 22 "(if (< j__fc n__fc) (let ["
+leaf fn 23 "vs.analyzer/rd-fc-tpl-row"
+leaf fn 24 " a__fc (long (mmap/i32 (unchecked-add ko__fc (bit-shift-left i__fc 2)))) "
+leaf fn 25 "K__fc (mmap/bytes (unchecked-add kb__fc a__fc) (unchecked-subtract (long (mmap/i32 (unchecked-add ko__fc (bit-shift-left (unchecked-inc i__fc) 2)))) a__fc)) "
+leaf fn 26 "V__fc ROW__fc] (recur (unchecked-inc j__fc) (conj! out__fc BODY__fc))) (persistent! out__fc)))) (mapv F__fc c__fc)))"
+leaf fn 27 "M__fc"
+leaf fn 28 "F__fc"
+leaf fn 29 "K__fc"
+leaf fn 30 "V__fc"
+leaf fn 31 "ROW__fc"
+leaf fn 32 "BODY__fc"
+leaf fn 33 "vs.analyzer/reader-accum-new"
+leaf fn 34 "count"
+leaf fn 35 "nth"
+leaf fn 36 "vs.analyzer/reader-accum-push"
+leaf fn 37 "vs.analyzer/rd-fc-subst"
+inline vs.analyzer/rd-fc-clean?
+inline vs.analyzer/rd-fc-plain?
+inline vs.analyzer/rd-fc-ps
+inline vs.analyzer/rd-fc-read
+inline vs.analyzer/rd-fc-row-body
+inline vs.analyzer/rd-fc-tpl-mapv
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

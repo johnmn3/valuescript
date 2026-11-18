@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/flat-map-rec
+source src/vs/core.vs
+span sha256:796da5691495b0c4fd4d000f41cf2248d6f0849d99cd8d38dd3418145840028c 290
+module fn fn.wasm sha256:5fbcb94a6bf6680166785e4911df76ccc3383bf7424ff4cfa9b1857d7c0a5b5c 808 kind=1
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "vs.core/rt-vcount"
+leaf fn 2 "vs.core/rt-map0"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "vs.core/rt-passoc"
+leaf fn 5 "mmap/i64"
+leaf fn 6 "vs.core/rt-typed-t"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

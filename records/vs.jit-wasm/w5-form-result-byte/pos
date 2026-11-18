@@ -2,5 +2,19 @@
 vs-pos 1 relative
 327 2 1 34 1 67
 329 2 1 52 1 66 vs.jit-wasm/w5-env-empty
+406 2 -14 9 -12 13
+418 2 1 52 1 66 vs.jit-wasm/w5-env-empty
+448 2 -2 27 -2 35
+452 2 1 52 1 66 vs.jit-wasm/w5-env-empty
+616 2 -5 9 -5 17
+620 2 1 52 1 66 vs.jit-wasm/w5-env-empty
+629 2 -6 15 -6 30 vs.jit-wasm/-vcount
+633 2 -5 9 -5 17
+635 2 -79 83 -79 115 vs.jit-wasm/w5-guard-bit
+642 2 -5 9 -5 17
+643 2 -7 39 -7 87
+649 2 -7 3 -1 101
+654 2 -7 39 -7 87
+697 2 1 52 1 66 vs.jit-wasm/w5-env-empty
 816 2 1 34 1 67
 823 0 0 0 0 0

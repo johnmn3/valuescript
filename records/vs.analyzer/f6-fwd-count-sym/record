@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/f6-fwd-count-sym
+source src/vs/analyzer.vs
+span sha256:af344952dacc30997cda1a393ff347a5401aee72b1910fd59fdea50b2d184c35 1059
+module fn fn.wasm sha256:5f560270e3f23c13856914fe37563e2657be8935380df05d8928b222369b6129 2880 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "syntax-quote"
+leaf fn 5 "vs.analyzer/f6-fwd-count-sym"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

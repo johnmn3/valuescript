@@ -1,41 +1,35 @@
 == fn
 vs-pos 1 relative
-352 2 -5 9 -5 38 and
+352 2 2 3 10 75
 425 2 3 13 3 41 vs.analyzer/wit-at?
 876 2 3 9 3 55 or
-878 2 -10 13 -10 33 vs.analyzer/wit-token
-960 2 3 9 3 55 or
 965 2 3 42 3 54
 1025 2 3 9 3 55 or
-1106 2 -5 39 -5 63 vs.analyzer/wit-parse-result
-1108 2 -2 32 -2 41
-1118 2 -5 39 -5 63 vs.analyzer/wit-parse-result
+1106 2 -32 7 -14 121
 1119 2 5 15 5 35 vs.analyzer/wit-token
-1159 2 5 7 10 73
+1159 2 -6 21 -6 45 vs.analyzer/wit-parse-result
 1161 2 6 15 6 33 vs.analyzer/wit-token-kind
-1196 2 5 7 10 73
+1196 2 -6 21 -6 45 vs.analyzer/wit-parse-result
 1198 2 7 15 7 33 vs.analyzer/wit-token-text
-1233 2 5 7 10 73
+1233 2 -6 21 -6 45 vs.analyzer/wit-parse-result
 1235 2 8 16 8 25
-1247 2 5 7 10 73
-1249 2 -2 71 -2 80
+1247 2 -6 21 -6 45 vs.analyzer/wit-parse-result
+1249 2 9 25 9 38
 1263 2 9 20 9 49 and
 1349 2 9 39 9 48
 1363 2 9 20 9 49 and
-1447 2 -33 56 -33 74
+1447 2 9 16 10 71
 1449 2 9 50 9 61
-1455 2 -33 56 -33 74
+1455 2 9 16 10 71
 1456 2 10 27 10 40
 1470 2 10 22 10 51 and
-1472 2 -5 9 -5 38 and
-1554 2 10 22 10 51 and
 1556 2 10 41 10 50
 1570 2 10 22 10 51 and
 1654 2 10 18 10 70
 1656 2 10 52 10 63
 1662 2 10 18 10 70
-1666 2 -33 56 -33 74
-1667 2 5 7 10 73
-1689 2 -5 39 -5 63 vs.analyzer/wit-parse-result
-1690 2 -5 9 -5 38 and
+1666 2 9 16 10 71
+1667 2 -6 21 -6 45 vs.analyzer/wit-parse-result
+1689 2 -32 7 -14 121
+1690 2 2 3 10 75
 1691 0 0 0 0 0

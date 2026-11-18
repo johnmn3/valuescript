@@ -1,17 +1,14 @@
 == fn
 vs-pos 1 relative
 341 2 1 37 1 56 vs.analyzer/user-def-meta?
-381 2 -49 18 -47 24
-393 2 1 37 1 56 vs.analyzer/user-def-meta?
-495 2 -49 22 -49 45
-507 2 1 37 1 56 vs.analyzer/user-def-meta?
-545 2 -5 8 -5 39
-547 2 -4 8 -4 33
-554 2 1 37 1 56 vs.analyzer/user-def-meta?
-561 2 -8 30 -8 42
-573 2 -8 17 -8 29
-585 2 -8 30 -8 42
-586 2 -26 9 -26 23
-591 2 -7 13 -7 50
-611 2 1 37 1 56 vs.analyzer/user-def-meta?
-622 0 0 0 0 0
+369 2 -24 49 -24 80
+394 2 -10 14 -10 35
+399 2 -24 49 -24 80
+406 2 -44 26 -41 43 vs.analyzer/accumulator-3
+418 2 -24 49 -24 80
+420 2 1 37 1 56 vs.analyzer/user-def-meta?
+470 2 -11 14 -11 56
+482 2 -9 8 -9 28
+495 2 1 37 1 56 vs.analyzer/user-def-meta?
+622 2 -11 8 -11 57
+626 0 0 0 0 0

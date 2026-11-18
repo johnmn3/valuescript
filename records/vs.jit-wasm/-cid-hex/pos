@@ -1,13 +1,19 @@
 == fn
 vs-pos 1 relative
-327 2 2 3 3 76
-332 2 -3 3 0 45
-404 2 -3 29 -3 73 vs.jit-wasm/-cid-hex4
+327 2 -3 29 -3 73
+332 2 2 26 2 47
+404 2 2 15 2 48 vs.jit-wasm/-cid-hex4
 478 2 2 60 2 81
-550 2 2 49 2 82 vs.jit-wasm/-cid-hex4
+550 2 -128 5 -128 22 vs.jit-wasm/-cid-hex4
 624 2 3 19 3 40
 696 2 3 8 3 41 vs.jit-wasm/-cid-hex4
+698 2 -125 5 -125 22
+703 2 3 8 3 41 vs.jit-wasm/-cid-hex4
+732 2 -133 23 -133 78 cond
+740 2 3 8 3 41 vs.jit-wasm/-cid-hex4
+749 2 -128 5 -128 22
+763 2 3 8 3 41 vs.jit-wasm/-cid-hex4
 770 2 3 53 3 74
 842 2 3 42 3 75 vs.jit-wasm/-cid-hex4
-916 2 2 3 3 76
+916 2 -3 29 -3 73
 923 0 0 0 0 0

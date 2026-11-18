@@ -1,10 +1,12 @@
 <
 =
+vs.core/flat-map?
 vs.core/lazy-seq-named
 vs.core/prog-h-class-name
 vs.core/prog-h-lzitems
 vs.core/prog-h-map-seq-class
 vs.core/prog-h-seq-plain
+vs.core/prog-h-struct?
 vs.core/prog-h-throwable
 vs.core/prog-h-typed-cname
 vs.core/rt-cell?
@@ -14,6 +16,7 @@ vs.core/rt-map?
 vs.core/rt-nil
 vs.core/rt-nil?
 vs.core/rt-scat
+vs.core/rt-seq-from
 vs.core/rt-seqkind
 vs.core/rt-seqn
 vs.core/rt-typed-kind

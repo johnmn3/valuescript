@@ -1,83 +1,37 @@
 == fn
 vs-pos 1 relative
-323 2 -21 9 -21 41 vs.jit.wasm-numtype/emit-as
-325 0 0 0 0 0
 327 2 2 28 2 47
 338 2 2 14 2 48 vs.jit.wasm-numtype/machine-type
-366 2 -30 23 -30 35
-373 2 2 14 2 48 vs.jit.wasm-numtype/machine-type
-417 2 -46 22 -46 48
-422 2 2 14 2 48 vs.jit.wasm-numtype/machine-type
 445 2 2 3 18 8
-447 2 3 14 3 28 vs.jit.wasm-numtype/if-test
+447 2 -22 9 -22 31 vs.jit.wasm-numtype/if-test
 460 2 2 3 18 8
 462 2 4 14 4 37 vs.jit.wasm-numtype/emit-node
-585 2 -44 21 -44 33
-599 2 -37 23 -37 35
-735 2 -32 7 -32 21
-760 2 -23 16 -23 52 vs.jit.wasm-numtype/machine-type
-772 2 -37 23 -37 35
-812 2 4 14 4 37 vs.jit.wasm-numtype/emit-node
 813 2 2 3 18 8
 815 2 7 7 7 21
-829 2 -39 7 -39 23 vs.jit.wasm-numtype/bitwise-op?
 909 2 2 3 18 8
-912 2 8 7 8 23
-952 2 -29 11 -29 43
-977 2 -15 7 -6 12
-989 2 -16 7 -16 24 vs.jit.wasm-numtype/unary-arith?
-994 2 -31 11 -31 39 vs.jit.wasm-numtype/emit-as
-1001 2 -30 11 -30 49 vs.jit.wasm-numtype/emit-as
-1002 2 -29 11 -29 43
-1003 2 8 7 8 23
+912 2 -8 19 -8 30
+926 2 8 7 8 23
 1006 2 2 3 18 8
 1008 2 8 28 8 66
-1010 2 -46 22 -46 48
-1055 2 -47 7 -47 28 vs.jit.wasm-numtype/ordered-compare?
-1058 2 -44 9 -44 43 vs.jit.wasm-numtype/emit-as
-1060 2 -46 22 -46 48
-1066 2 8 28 8 66
 1073 2 2 3 18 8
 1074 2 9 28 9 59
-1083 2 -45 9 -45 33 vs.jit.wasm-numtype/emit-as
-1084 2 2 3 18 8
+1083 2 2 3 18 8
 1087 2 11 9 11 24
-1152 2 -23 7 -19 12
-1157 2 -24 7 -24 24 vs.jit.wasm-numtype/arith-binop?
-1164 2 -38 11 -38 37 vs.jit.wasm-numtype/emit-as
-1169 2 -37 11 -37 47 vs.jit.wasm-numtype/emit-as
-1176 2 11 9 11 24
+1127 2 -16 7 -16 24 vs.jit.wasm-numtype/unary-arith?
+1178 2 11 9 11 24
 1181 2 2 3 18 8
-1183 2 -32 7 -32 21
+1183 2 12 7 12 45
 1192 2 2 3 18 8
 1194 2 13 7 13 45
 1203 2 2 3 18 8
 1205 2 14 17 14 31 vs.jit.wasm-numtype/if-then
 1218 2 14 5 14 39 vs.jit.wasm-numtype/emit-as
-1235 2 -49 5 -4 22 cond
-1246 2 -38 7 -35 18
-1248 2 14 5 14 39 vs.jit.wasm-numtype/emit-as
-1256 2 -52 14 -52 28 vs.jit.wasm-numtype/call-fn
-1258 2 -51 14 -51 30 vs.jit.wasm-numtype/call-args
-1265 2 -52 14 -52 28 vs.jit.wasm-numtype/call-fn
-1266 2 14 5 14 39 vs.jit.wasm-numtype/emit-as
-1272 2 -39 7 -39 23 vs.jit.wasm-numtype/bitwise-op?
-1277 2 -50 14 -50 26
-1284 2 -47 7 -47 28 vs.jit.wasm-numtype/ordered-compare?
-1289 2 -46 7 -42 16
-1296 2 -50 14 -50 26
-1297 2 14 5 14 39 vs.jit.wasm-numtype/emit-as
-1309 2 -52 3 -4 23
-1321 2 14 5 14 39 vs.jit.wasm-numtype/emit-as
 1544 2 2 3 18 8
 1545 2 15 5 15 46
 1554 2 2 3 18 8
 1555 2 16 17 16 31 vs.jit.wasm-numtype/if-else
-1568 2 -46 18 -46 65
-1570 2 16 5 16 39 vs.jit.wasm-numtype/emit-as
+1568 2 16 5 16 39 vs.jit.wasm-numtype/emit-as
 1894 2 2 3 18 8
-1895 2 -7 31 -7 63
-1904 2 -31 7 -28 20
-1905 2 2 3 18 8
-1907 2 -15 16 -15 52 vs.jit.wasm-numtype/machine-type
-1911 0 0 0 0 0
+1895 2 17 5 17 45
+1904 2 2 3 18 8
+1907 0 0 0 0 0

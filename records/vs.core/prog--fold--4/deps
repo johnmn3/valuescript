@@ -1,4 +1,6 @@
+vs.core/file-slice-desc?
 vs.core/prog--reduce--3
+vs.core/prog-h-file-slice-fold
 vs.core/prog-h-fold-reduce
 vs.core/prog-h-fold-slices
 vs.core/prog-h-fold-slices-of

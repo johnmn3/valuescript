@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-341 2 1 32 1 69
-343 2 1 49 1 68 vs.core/prog--repeat--1
-681 2 1 32 1 69
+341 2 0 33 0 116
+343 2 0 63 0 88 vs.core/prog--take-while--2
+681 2 0 33 0 116
 688 0 0 0 0 0

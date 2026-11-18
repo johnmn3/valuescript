@@ -1,28 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-range-safe?
 source src/vs/jit_wasm.vs
-span sha256:78005047b8694912b08906097540fd69dd5304117332d460fcb0c405d097bb9a 585
-module fn fn.wasm sha256:3a7e20bf1b1fcba0caa4ab4287a97f4d149f7d61104110824a2d3ccb17e5998c 4424 kind=1
-leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 4 "reset!"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit-wasm/uni-callee-name"
-leaf fn 7 "vs.jit-wasm/w5-rung-opname"
-leaf fn 8 "args"
-leaf fn 9 "vs.jit-wasm/ir-get"
-leaf fn 10 "vs.jit-wasm/ir-count"
-leaf fn 11 "vs.jit-wasm/w5-rng"
-leaf fn 12 "nth"
-leaf fn 13 "greater-or-equal"
-leaf fn 14 "less-or-equal"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
-inline vs.jit-wasm/w5-f3r?
-inline vs.jit-wasm/w5-rng-cap
-inline vs.jit-wasm/w5-rng-within?
-inline vs.jit-wasm/w5-rung-op
-layout value
-minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a
+span sha256:06fd96035577b143ea5d82b7d6aa25b7f60787ade5bece29ef65fe47292ea3ca 58
+module fn fn.wasm sha256:ccb75e31a528a8ec1afeca2da757189f68bde0bd5b7e3132c4b792f1de8ca652 379 kind=1
+leaf fn 0 "vs.jit-wasm/w5-range-safe-env?"
+layout none
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

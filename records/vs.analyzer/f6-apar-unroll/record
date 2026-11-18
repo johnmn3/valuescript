@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/f6-apar-unroll
+source src/vs/analyzer.vs
+span sha256:8d710d84f4bc7f942391df778c4ccab117b97e8bc70f7f796945d362b0e85fb5 2329
+module fn fn.wasm sha256:0322387153e69d44b8644e35b661af2439604f55d5ee7314e92b6bd08bbf29a0 6969 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "vs.analyzer/make-vector"
+leaf fn 2 "vs.analyzer/reader-accum-push"
+leaf fn 3 "form-count"
+leaf fn 4 "greater-than"
+leaf fn 5 "js-nth"
+leaf fn 6 "clojure.core"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.analyzer/accumulator-2"
+leaf fn 9 "->>"
+leaf fn 10 "reduce"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "vs.analyzer/f6-apar-stage?"
+leaf fn 13 "->"
+leaf fn 14 "vs.analyzer/f6-apar-unroll"
+inline vs.analyzer/f1-acc-from
+inline vs.analyzer/f6-apar-drop-last
+inline vs.analyzer/f6-apar-thread-steps
+inline vs.analyzer/f6-apar-v3
+inline vs.analyzer/f6-direct-head
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

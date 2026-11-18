@@ -2,9 +2,9 @@
 vs-pos 1 relative
 327 2 2 11 2 39 vs.ir/vs-float64-to-int32-pair
 336 2 2 3 3 61
-338 2 3 19 3 48
+338 2 -4 9 -4 30 vs.ir/ir-hashbuf-u8
 340 2 3 37 3 47
-353 2 3 19 3 48
+353 2 -4 9 -4 30 vs.ir/ir-hashbuf-u8
 360 2 3 49 3 59
 373 2 3 5 3 60
 380 0 0 0 0 0

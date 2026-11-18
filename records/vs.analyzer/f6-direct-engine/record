@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/f6-direct-engine
+source src/vs/analyzer.vs
+span sha256:eaf9319be565b7de7927ce0a2a99f6392d0ecc0c307eba7a7b861fc9bd581c38 359
+module fn fn.wasm sha256:2825942aac4c4b80b29f51e57e63208ff2f3e45fc60c7a38f06101fc6ac7300c 835 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "prog-h-fold-site"
+leaf fn 3 "vs.core"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/accumulator-3"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "vs.analyzer/accumulator-6"
+inline vs.analyzer/f6-direct-core
+inline vs.analyzer/f6-direct-l3
+inline vs.analyzer/f6-direct-l6
+inline vs.analyzer/f6-direct-sym
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

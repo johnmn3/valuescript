@@ -8,17 +8,26 @@ vs-pos 1 relative
 406 2 3 27 3 34
 418 2 -1 28 -1 60
 420 2 3 65 3 82 vs.jit-wasm/call-arg
+434 2 -14 35 -14 45
+436 2 3 65 3 82 vs.jit-wasm/call-arg
 478 2 3 52 3 83
 494 2 3 65 3 82 vs.jit-wasm/call-arg
+508 2 -14 35 -14 45
+510 2 3 65 3 82 vs.jit-wasm/call-arg
 552 2 3 52 3 83
 564 2 3 65 3 82 vs.jit-wasm/call-arg
+578 2 -14 35 -14 45
+580 2 3 65 3 82 vs.jit-wasm/call-arg
 622 2 3 52 3 83
 629 2 3 65 3 82 vs.jit-wasm/call-arg
+643 2 -14 35 -14 45
+645 2 3 65 3 82 vs.jit-wasm/call-arg
 687 2 3 52 3 83
-692 2 3 49 3 95
+692 2 -2 17 -2 34 vs.jit-wasm/call-arg
+750 2 -13 46 -13 99
+762 2 -2 17 -2 34 vs.jit-wasm/call-arg
 792 2 3 45 3 106
 802 2 -1 28 -1 60
-811 2 -24 13 -24 44
-833 2 3 5 3 111
+811 2 3 5 3 111
 845 2 2 3 3 112
 846 0 0 0 0 0

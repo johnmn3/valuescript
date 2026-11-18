@@ -1,20 +1,5 @@
 == fn
 vs-pos 1 relative
-345 2 -1 93 -1 105 vs.macros/-sym
-352 2 1 83 1 90 vs.macros/-vec0
-354 2 -23 46 -23 57 vs.macros/-sym
-525 2 -18 47 -18 123 vs.macros/-list4
-530 2 -19 47 -19 98
-537 2 -23 46 -23 57 vs.macros/-sym
-542 2 -29 46 -29 57 vs.macros/-sym
-564 2 -43 28 -43 35
-567 2 -29 46 -29 57 vs.macros/-sym
-635 2 -16 84 -16 101 vs.macros/-leg-syms
-643 2 -44 27 -44 42
-646 2 -16 84 -16 101 vs.macros/-leg-syms
-693 2 -29 46 -29 57 vs.macros/-sym
-739 2 -27 46 -24 89 vs.macros/-list3
-746 2 -1 67 -1 92 vs.macros/-core-sym
-748 2 1 45 1 91 vs.macros/expand-deftype-leg*
-784 2 -8 91 -8 138 vs.macros/-acc-push
-788 0 0 0 0 0
+345 2 1 83 1 90 vs.macros/-vec0
+746 2 -34 23 -34 35 vs.macros/expand-deftype-leg*
+784 0 0 0 0 0

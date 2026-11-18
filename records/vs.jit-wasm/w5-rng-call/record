@@ -1,38 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rng-call
 source src/vs/jit_wasm.vs
-span sha256:f99235b609ab42866b5a312ec4257effff518652a94ca94e2746cef28934a5ed 2133
-module fn fn.wasm sha256:cdb4a701497d81b22e61c1ecac33b9bab25f8b79088edaadfc139eef0d49dc35 8912 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/uni-callee-name"
-leaf fn 2 "vs.jit-wasm/w5-rung-opname"
-leaf fn 3 "args"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "vs.jit-wasm/ir-count"
-leaf fn 6 "vs.jit-wasm/w5-dbl-lit?"
-leaf fn 7 "value"
-leaf fn 8 "less-or-equal"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "vs.jit-wasm/w5-rng"
-leaf fn 11 "vs.jit-wasm/w5-rng-add"
-leaf fn 12 "vs.jit-wasm/w5-rng-sub"
-leaf fn 13 "vs.jit-wasm/w5-rng-mul"
-leaf fn 14 "vs.jit-wasm/w5-rng-band"
-leaf fn 15 "kind"
-leaf fn 16 "vs.jit-wasm/w5-rng-ushr"
-leaf fn 17 "less-than"
-leaf fn 18 "greater-than"
-leaf fn 19 "nth"
-leaf fn 20 "identity"
-leaf fn 21 "vs.jit-wasm/w5-rng-rem"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
-inline vs.jit-wasm/ir-lit-int
-inline vs.jit-wasm/w5-rng-lit
-inline vs.jit-wasm/w5-rng-max
-inline vs.jit-wasm/w5-rng-min
-inline vs.jit-wasm/w5-rng-mk
-inline vs.jit-wasm/w5-rng-shr
-inline vs.jit-wasm/w5-rung-op
-layout value
-minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a
+span sha256:229e8567762e0a7c5e6cbf25e2416a81fc3e7519c63aa48a3691e287e7b865ac 52
+module fn fn.wasm sha256:24898950493e49ddc54bb7b63c01a0299217804f3693815d0ada38e22f1c2c79 376 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rng-call-env"
+layout none
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

@@ -1,0 +1,10 @@
+=
+form-count
+form-list?
+form-map?
+form-nth
+form-vector?
+vs.analyzer/f1-core-head?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

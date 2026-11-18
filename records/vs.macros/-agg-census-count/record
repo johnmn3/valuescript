@@ -1,0 +1,15 @@
+vs-record 1
+name vs.macros/-agg-census-count
+source src/vs/macros.vs
+span sha256:c28bd9605691cc8e9fb0f6b274d356c1cbfcca0a56cb0054c733c8cc8222956e 291
+module fn fn.wasm sha256:b0e2a59dbe1209c5cbea241fd0c6348ca089f0c9d5fb41861d4a238b59257265 1572 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "vs.macros/-kw-is?"
+leaf fn 4 "str"
+leaf fn 5 ":"
+inline vs.macros/-agg-kind-is?
+inline vs.macros/-val-eq
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

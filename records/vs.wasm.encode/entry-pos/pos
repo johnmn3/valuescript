@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-350 2 5 5 7 33 cond
+350 2 -18 11 -18 18
 361 2 5 11 5 20
 394 2 5 5 7 33 cond
 396 2 5 21 5 46 vs.wasm.encode/refuse!
@@ -8,8 +8,7 @@ vs-pos 1 relative
 767 2 6 18 6 38
 825 2 6 11 6 50 vs.wasm.encode/head?
 1141 2 5 5 7 33 cond
-1143 2 -24 28 -24 71 vs.wasm.encode/refuse!
-1151 2 5 5 7 33 cond
 1152 2 7 24 7 31
 1164 2 5 5 7 33 cond
+1177 2 -18 11 -18 18
 1178 0 0 0 0 0

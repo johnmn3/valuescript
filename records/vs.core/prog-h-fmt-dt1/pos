@@ -1,12 +1,12 @@
 == fn
 vs-pos 1 relative
-341 2 2 11 2 30 vs.core/prog-h-fmt-sp
+341 2 -1 5 -1 21 vs.core/prog-h-fmt-sp
 358 2 2 3 42 92
 360 2 2 34 2 53 vs.core/prog-h-fmt-sp
 377 2 2 3 42 92
 379 2 2 56 2 75 vs.core/prog-h-fmt-sp
 396 2 2 3 42 92
-398 2 2 78 2 97 vs.core/prog-h-fmt-sp
+398 2 1 1 42 93 vs.core/prog-h-fmt-sp
 415 2 2 3 42 92
 417 2 4 7 4 15
 511 2 3 5 42 91 cond

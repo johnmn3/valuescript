@@ -8,15 +8,13 @@ vs-pos 1 relative
 461 2 3 17 3 73
 468 2 2 3 5 63 cond
 469 2 4 5 4 19 vs.jit-wasm/-cid-leaf?
-543 2 -18 9 -18 16
-780 2 4 5 4 19 vs.jit-wasm/-cid-leaf?
 860 2 2 3 5 63 cond
 862 2 4 31 4 49
 875 2 4 20 4 52
 884 2 2 3 5 63 cond
 885 2 5 21 5 39
-898 2 -10 41 -10 62 vs.jit-wasm/-cid-i32
+898 2 5 11 5 62 vs.jit-wasm/-cid-i32
 900 2 5 40 5 61
-972 2 -10 41 -10 62 vs.jit-wasm/-cid-i32
+972 2 5 11 5 62 vs.jit-wasm/-cid-i32
 1193 2 2 3 5 63 cond
 1195 0 0 0 0 0

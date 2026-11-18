@@ -1,20 +1,73 @@
 == fn
 vs-pos 1 relative
 369 2 3 5 3 26 vs.macros/f6-sym-named?
-1245 2 -62 11 -62 25
-1249 2 3 5 3 26 vs.macros/f6-sym-named?
+571 2 -38 55 -38 115 vs.macros/-list2
+596 2 -46 28 -46 56 vs.macros/-acc-push
+608 2 -38 55 -38 115 vs.macros/-list2
+622 2 3 5 3 26 vs.macros/f6-sym-named?
+715 2 -53 50 -53 92
+720 2 3 5 3 26 vs.macros/f6-sym-named?
+1024 2 -63 39 -63 48 vs.macros/-acc1
+1036 2 3 5 3 26 vs.macros/f6-sym-named?
+1088 2 -56 19 -44 59
+1100 2 3 5 3 26 vs.macros/f6-sym-named?
+1227 2 -53 72 -53 85 vs.macros/-val-eq
+1232 2 3 5 3 26 vs.macros/f6-sym-named?
+1252 2 -47 28 -47 74 vs.macros/-acc-push
+1254 2 3 5 3 26 vs.macros/f6-sym-named?
 1332 2 2 3 8 15 cond
-1340 2 -25 13 -25 26 vs.macros/-f1-t
-1391 2 -37 14 -32 70 vs.macros/-list4
-1477 2 -63 14 -63 28
-1809 2 -37 14 -32 70 vs.macros/-list4
-1813 2 -57 14 -57 28 vs.macros/-f1-t
+1340 2 4 5 4 26 vs.macros/f6-sym-named?
+1477 2 -45 37 -45 56 vs.macros/-acc-push
+1502 2 4 5 4 26 vs.macros/f6-sym-named?
+1631 2 -44 28 -44 57
+1656 2 4 5 4 26 vs.macros/f6-sym-named?
+1755 2 -38 43 -38 116 vs.macros/-vec2
+1768 2 4 5 4 26 vs.macros/f6-sym-named?
+2102 2 -42 26 -42 43 vs.macros/-make-vector
+2114 2 4 5 4 26 vs.macros/f6-sym-named?
+2216 2 -22 97 -22 112
+2220 2 4 5 4 26 vs.macros/f6-sym-named?
 2303 2 2 3 8 15 cond
 2311 2 5 5 5 28 vs.macros/f6-sym-named?
+2641 2 -43 62 -43 79 vs.macros/-make-vector
+2651 2 5 5 5 28 vs.macros/f6-sym-named?
+3018 2 -36 38 -36 68
+3043 2 5 5 5 28 vs.macros/f6-sym-named?
+3187 2 -24 86 -24 100
+3191 2 5 5 5 28 vs.macros/f6-sym-named?
 3274 2 2 3 8 15 cond
 3282 2 6 5 6 28 vs.macros/f6-sym-named?
-4245 2 -21 54 -21 69
-4253 2 7 5 7 29 vs.macros/f6-sym-named?
-5216 2 -21 54 -21 69
-5230 2 2 3 8 15 cond
+3444 2 -38 30 -38 42 vs.macros/-sym
+3496 2 -42 44 -42 61 vs.macros/-make-vector
+3508 2 -38 30 -38 42 vs.macros/-sym
+3538 2 6 5 6 28 vs.macros/f6-sym-named?
+3545 2 -43 19 -42 80
+3573 2 -42 62 -42 79 vs.macros/-make-vector
+3578 2 -43 19 -42 80
+3600 2 6 5 6 28 vs.macros/f6-sym-named?
+3610 2 -31 24 -31 90 vs.macros/-make-list
+3623 2 6 5 6 28 vs.macros/f6-sym-named?
+3757 2 -40 42 -40 86
+3762 2 6 5 6 28 vs.macros/f6-sym-named?
+3769 2 -20 112 -20 133 vs.macros/-acc-push
+3771 2 6 5 6 28 vs.macros/f6-sym-named?
+3844 2 -22 60 -22 113 vs.macros/-acc-push
+3861 2 6 5 6 28 vs.macros/f6-sym-named?
+4028 2 -26 37 -26 53 vs.macros/-vec2
+4030 2 6 5 6 28 vs.macros/f6-sym-named?
+4245 2 2 3 8 15 cond
+4253 2 -1 36 -1 74 vs.macros/f6-sym-named?
+4346 2 -43 44 -43 61 vs.macros/-make-vector
+4351 2 -1 36 -1 74 vs.macros/f6-sym-named?
+4480 2 -26 65 -26 90
+4505 2 -1 36 -1 74 vs.macros/f6-sym-named?
+4624 2 -55 27 -55 59
+4629 2 -1 36 -1 74 vs.macros/f6-sym-named?
+4655 2 -43 26 -43 43 vs.macros/-make-vector
+4713 2 -1 36 -1 74 vs.macros/f6-sym-named?
+5129 2 -20 33 -20 142
+5133 2 -1 36 -1 74 vs.macros/f6-sym-named?
+5174 2 -38 63 -38 110
+5179 2 -1 36 -1 74 vs.macros/f6-sym-named?
+5216 2 2 3 8 15 cond
 5233 0 0 0 0 0

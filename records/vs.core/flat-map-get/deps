@@ -1,0 +1,14 @@
+*
++
+-
+<
+=
+mmap/i32
+unsigned-bit-shift-right
+vs.core/flat-key-cmp
+vs.core/flat-map-geom
+vs.core/flat-map-row-g
+vs.core/prog--string?--1
+vs.core/rt-seqat
+vs.core/rt-strlen
+vs.macros/defn-core

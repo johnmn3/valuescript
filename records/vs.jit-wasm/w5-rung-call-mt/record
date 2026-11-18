@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-call-mt
 source src/vs/jit_wasm.vs
-span sha256:4984abf5536ab48d178baaf7f4309fea408396072ef12120502ab109aec97fe7 2415
-module fn fn.wasm sha256:a7a70e0e0b270fa85e9b98131ec8339d2f23d7909490bec2ce60f088c01446e2 9156 kind=1
+span sha256:295d894132f63e9e595a3f523a39811c24fac122b69eb16fa5a666daa1fa3d05 2538
+module fn fn.wasm sha256:494302fea9e110812399000991a45c47cd5b97fab045765fa1ba61524c6f5c05 9568 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -27,4 +27,4 @@ inline vs.jit-wasm/w5-rung-fold-mt
 inline vs.jit-wasm/w5-rung-long-n
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

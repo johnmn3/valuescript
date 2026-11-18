@@ -1,6 +1,8 @@
 <
 not
 vs.core/-c2-get3
+vs.core/flat-map-find
+vs.core/flat-map?
 vs.core/prog--str--2
 vs.core/prog-h-class-name
 vs.core/prog-h-pred-vec?

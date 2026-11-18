@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/f6-direct-walk
+source src/vs/analyzer.vs
+span sha256:c018f0c523b284a2af1ec91397e20a1b85e28df79208d6c508ad9b7ec675709b 916
+module fn fn.wasm sha256:b23833ea70054b6d29e05f7657e1c5b6847d88af9ae3ee3b495009d79bf3e13c 3232 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 4 "comment"
+leaf fn 5 "vs.analyzer/mx-macro-for-head"
+leaf fn 6 "vs.analyzer/f6-direct-arm-a"
+leaf fn 7 "vs.analyzer/f6-direct-let"
+leaf fn 8 "vs.analyzer/f6-direct-kids"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/f6-direct-walk"
+leaf fn 11 "vs.analyzer/make-vector"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

@@ -12,6 +12,7 @@ reset!
 str
 vs.analyzer/agg-join-defs
 vs.analyzer/f6-emitted
+vs.analyzer/f6-pa-emitted
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new

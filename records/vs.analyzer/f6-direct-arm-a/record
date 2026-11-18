@@ -1,0 +1,46 @@
+vs-record 1
+name vs.analyzer/f6-direct-arm-a
+source src/vs/analyzer.vs
+span sha256:2ddf86deed463478a97e3aa926aed24a933140302d6c7f11b26d5e81cc0ab41c 1633
+module fn fn.wasm sha256:325c97ae162445fa24bc9b2c294efa7897922512d5524978409498a0e795d5da 6790 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "vs.analyzer/rd-f1-norm"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/f1-site"
+leaf fn 5 "reduce"
+leaf fn 6 "values-equal"
+leaf fn 7 "map"
+leaf fn 8 "partition-all"
+leaf fn 9 "vs.analyzer/f1-core-head?"
+leaf fn 10 "clojure.core"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.analyzer/accumulator-3"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "vs.analyzer/accumulator-4"
+leaf fn 15 "vs.analyzer/rd-trace-mode"
+leaf fn 16 "lookup-value"
+leaf fn 17 "deref"
+leaf fn 18 "VS_ROW_TRACE"
+leaf fn 19 "System/getenv"
+leaf fn 20 "1"
+leaf fn 21 "reset!"
+leaf fn 22 "VS_ROW_TRACE "
+leaf fn 23 "F6-A off: F1's site is not one map step over (partition-all N SRC)"
+leaf fn 24 "str"
+leaf fn 25 "println"
+leaf fn 26 "vs.analyzer/f6-direct-unit-def"
+leaf fn 27 "vs.analyzer/null-form?"
+leaf fn 28 "vs.analyzer/__vs-isNumberForm"
+leaf fn 29 "vs.analyzer/form-set?"
+leaf fn 30 "vs.macros/f6-reduced-scan"
+leaf fn 31 "vs.analyzer/f6-direct-emit-a"
+leaf fn 32 "F6-A off: RF / CFN not unit defns, INIT not simple, or a fn may make `reduced`"
+inline vs.analyzer/f6-direct-l3
+inline vs.analyzer/f6-direct-l4
+inline vs.analyzer/f6-direct-simple?
+inline vs.analyzer/rd-f1-site
+inline vs.analyzer/rd-pa?
+inline vs.analyzer/rd-trace!
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

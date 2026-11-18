@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/rd-fc-qh
+source src/vs/analyzer.vs
+span sha256:2aa77957002f09aad3e6339c8027b4320f88605ac2328cd1d574dd1eb807ef94 160
+module fn fn.wasm sha256:9a9730877303a8adccaf8811899988a6f123427b0c445e76885cafbb2ecc7143 908 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/f1-qname"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

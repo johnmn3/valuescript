@@ -1,0 +1,56 @@
+vs-record 1
+name vs.analyzer/rd-rewrite
+source src/vs/analyzer.vs
+span sha256:c2c3f589d82f89afe2013ce6ae21050c5f64b59a5e31d88f86898b36569975f1 2953
+module fn fn.wasm sha256:46590eada1f6f448f666f4649e0c3e45dc524767ed0a8627bb0762cd52aebef3 9220 kind=1
+leaf fn 0 "vs.analyzer/rd-vars"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 5 "form-count"
+leaf fn 6 "vs.analyzer-scope/nsc-name"
+leaf fn 7 "vs.analyzer/rd-dyn?"
+leaf fn 8 "vs.analyzer/rd-aware-index"
+leaf fn 9 "js-nth"
+leaf fn 10 "lines"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.analyzer/rd-site-plan"
+leaf fn 13 "vs.analyzer/rd-text-def?"
+leaf fn 14 "vs.analyzer/rd-eager-root"
+leaf fn 15 "vs.analyzer/rd-fc-aware"
+leaf fn 16 "flat"
+leaf fn 17 "vs.analyzer/rd-reads?"
+leaf fn 18 "vs.analyzer/rd-fc-record!"
+leaf fn 19 "vs.analyzer/rd-site-form-row"
+leaf fn 20 "vs.analyzer/rd-site-form-chunk"
+leaf fn 21 "vs.analyzer/accumulator-3"
+leaf fn 22 "vs.analyzer/rd-record-e!"
+leaf fn 23 "lines def "
+leaf fn 24 ": the file-range of "
+leaf fn 25 "str"
+leaf fn 26 "vs.analyzer/rd-trace-mode"
+leaf fn 27 "VS_ROW_TRACE"
+leaf fn 28 "System/getenv"
+leaf fn 29 "1"
+leaf fn 30 "reset!"
+leaf fn 31 "VS_ROW_TRACE "
+leaf fn 32 "println"
+leaf fn 33 "vs.analyzer/rd-text-rewrite"
+leaf fn 34 "do"
+leaf fn 35 "vs.reader-host/sym"
+leaf fn 36 "vs.analyzer/reader-accum-push"
+leaf fn 37 "force "
+leaf fn 38 "/"
+leaf fn 39 " before a form that may read it"
+leaf fn 40 "vs.analyzer/rd-force-form"
+leaf fn 41 "vs.analyzer/make-list"
+inline vs.analyzer/f6-direct-sym
+inline vs.analyzer/rd-fc-in?
+inline vs.analyzer/rd-flat-var?
+inline vs.analyzer/rd-record!
+inline vs.analyzer/rd-site-form
+inline vs.analyzer/rd-trace!
+inline vs.analyzer/rd-vars-vec
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

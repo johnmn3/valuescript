@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-380 2 2 14 2 39 vs.core/prog--gensym--1
+380 2 -8 5 -8 27 vs.core/prog--resolve--1
 427 2 2 3 29 41
 429 2 3 14 3 39 vs.core/prog--gensym--1
 476 2 2 3 29 41
@@ -71,3 +71,8 @@ vs-pos 1 relative
 2741 2 11 7 29 39
 2742 2 7 5 29 40
 2743 0 0 0 0 0
+== clo-59c5ed91bd92dfd5
+vs-pos 1 relative
+321 2 26 38 26 112
+323 2 20 38 24 44
+325 0 0 0 0 0

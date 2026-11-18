@@ -1,0 +1,30 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-acc-attempt
+source src/vs/jit_wasm.vs
+span sha256:68cf760ce00fcc4442009aff5cb06225cf7e0bd120b2367c129ca978f9ba994d 1096
+module fn fn.wasm sha256:7308b578c90a2ed9f05785e169692e51e99f20c7a0d54ba08eec7e5b8491f8d5 5057 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rng-loop-trips"
+leaf fn 1 "bindings"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-rng-env"
+leaf fn 4 "less-or-equal"
+leaf fn 5 "body"
+leaf fn 6 "vs.jit-wasm/w5-rng-geo-feeds?"
+leaf fn 7 "values-equal"
+leaf fn 8 "less-than"
+leaf fn 9 "greater-than"
+leaf fn 10 "identity"
+leaf fn 11 "greater-or-equal"
+leaf fn 12 "vs.jit-wasm/w5-rng-add-feeds"
+leaf fn 13 "nth"
+leaf fn 14 "vs.jit-wasm/w5-rng-add"
+leaf fn 15 "vs.core/rt-drop-own"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/w5-rng-max
+inline vs.jit-wasm/w5-rng-min
+inline vs.jit-wasm/w5-rng-mk
+inline vs.jit-wasm/w5-rng-pow10
+inline vs.jit-wasm/w5-rng-within?
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

@@ -8,9 +8,9 @@ vs-pos 1 relative
 921 2 2 3 9 43
 922 2 4 15 4 34 vs.macros/tmp-sym
 951 2 4 5 9 42
-953 2 5 15 5 27 vs.macros/-sym
+953 2 -9 46 -9 66 vs.macros/-sym
 969 2 5 7 9 41 vs.macros/-list3
-971 2 -10 21 -10 28
+971 2 6 20 6 35
 982 2 6 9 6 36 vs.macros/-vec2
 1403 2 5 7 9 41 vs.macros/-list3
 1405 2 7 17 7 28 vs.macros/-sym

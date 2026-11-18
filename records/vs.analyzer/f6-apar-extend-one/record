@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/f6-apar-extend-one
+source src/vs/analyzer.vs
+span sha256:4756e5190eff91860fa2c079866a6f6e716998f54dab0e9ed748c315dcdedef5 123
+module fn fn.wasm sha256:227270be25e8dda1b2d6b1682e338d1b56ab8a83582d1e451ffb53902f12e267 764 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/f6-direct-syms"
+leaf fn 5 "vs.analyzer/make-vector"
+inline vs.analyzer/f1-acc-from
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

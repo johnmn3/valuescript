@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-341 2 -5 12 -5 38 vs.core/prog-h-stream-putters
+341 2 -4 5 0 98 vs.core/prog-h-stream-putters
 363 2 2 3 7 98
 365 2 3 9 3 36 vs.core/prog-h-stream-closed?
 474 2 3 5 7 97

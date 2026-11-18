@@ -1,53 +1,20 @@
 == fn
 vs-pos 1 relative
 349 2 2 11 2 30 vs.jit-wasm/ir-call-argc
-485 2 -8 34 -8 43 vs.jit-wasm/-vempty
-490 2 2 11 2 30 vs.jit-wasm/ir-call-argc
-509 2 -15 15 -15 60 and
-518 2 2 11 2 30 vs.jit-wasm/ir-call-argc
-519 2 -9 20 -9 39 vs.jit-wasm/w5-ah-base
-521 2 -20 76 -20 93 vs.jit-wasm/call-arg
-553 2 -14 13 -12 21
-559 2 -20 76 -20 93 vs.jit-wasm/call-arg
-564 2 -20 58 -20 94
-578 2 -20 76 -20 93 vs.jit-wasm/call-arg
-627 2 -20 31 -20 38
-632 2 -20 76 -20 93 vs.jit-wasm/call-arg
-640 2 -2 18 -2 35
-652 2 -2 36 -2 49 vs.jit-wasm/w5-ah-k
-657 2 -15 11 -11 19
-664 2 -20 76 -20 93 vs.jit-wasm/call-arg
-671 2 -15 40 -15 59
-714 2 -20 76 -20 93 vs.jit-wasm/call-arg
-720 2 -9 20 -9 39 vs.jit-wasm/w5-ah-base
+519 2 2 3 10 13
+521 2 3 14 3 33 vs.jit-wasm/w5-ah-base
+720 2 2 3 10 13
 722 2 4 5 10 12
-732 2 -2 15 -2 50
-736 2 4 5 10 12
 755 2 5 11 5 18
 788 2 5 7 10 11
-790 2 -21 11 -21 30 vs.jit-wasm/ir-call-argc
-837 2 -2 11 -2 63
-840 2 -21 11 -21 30 vs.jit-wasm/ir-call-argc
-867 2 -1 9 -1 18 vs.jit-wasm/-vempty
-869 2 -10 9 -2 64
-871 2 -15 11 -11 19
-878 2 -10 9 -2 64
-879 2 -1 9 -1 18 vs.jit-wasm/-vempty
-880 2 -21 3 -1 21
-885 2 -20 11 -20 110
-910 2 -15 7 -1 19
-915 2 -18 7 -18 16 vs.jit-wasm/-vempty
-922 2 -19 9 -19 16
-927 2 -19 5 -1 20
-934 2 -21 3 -1 21
-938 2 -21 11 -21 30 vs.jit-wasm/ir-call-argc
-941 2 -5 38 -5 45
-952 2 -21 11 -21 30 vs.jit-wasm/ir-call-argc
-1039 2 -20 27 -20 109
-1042 2 6 13 6 37 vs.jit-wasm/w5-ah-cand?
+790 2 6 13 6 37 vs.jit-wasm/w5-ah-cand?
 1119 2 6 9 9 31
-1121 2 7 24 7 38 vs.jit-wasm/-vnth
-2069 2 7 21 7 44
+1121 2 -8 34 -8 43 vs.jit-wasm/-vempty
+1555 2 -37 7 -37 18
+1685 2 -8 34 -8 43 vs.jit-wasm/-vempty
+1912 2 -19 9 -19 16
+1924 2 -8 34 -8 43 vs.jit-wasm/-vempty
+2069 2 -13 46 -13 115
 2102 2 7 11 8 121
 2104 2 8 20 8 27
 2116 2 8 28 8 35

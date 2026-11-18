@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/file-range
+source src/vs/core.vs
+span sha256:6ed9a2c554d67f96598afaf45b8388ec814e7840b21cd96a6a117ccef5753bea 313
+module fn fn.wasm sha256:8f3dad36ca85dc7e749500464ab49f47f7d4727536d54f77decebf0631e89809 571 kind=1
+leaf fn 0 "vs.core/file-range-shape"
+leaf fn 1 " vs-file-range-word"
+leaf fn 2 "vs.core/rt-var-find"
+leaf fn 3 " vs-file-range-lay"
+leaf fn 4 "vs.core/rt-struct-alloc-t"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+layout none
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

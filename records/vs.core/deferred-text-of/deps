@@ -1,0 +1,7 @@
+vs.core/deferred-text
+vs.core/file-range-of
+vs.core/prog--atom--1
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-struct-get
+vs.macros/defn-core

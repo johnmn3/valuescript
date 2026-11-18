@@ -1,6 +1,7 @@
 +
 <
 =
+vs.core/flat-promote
 vs.core/prog--str--2
 vs.core/prog-h-rec-plain
 vs.core/prog-h-throwable

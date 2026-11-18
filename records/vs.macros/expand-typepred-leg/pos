@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-385 2 -16 9 -6 87
+385 2 2 7 2 26
 479 2 2 3 5 74
 481 2 3 24 3 46
-504 2 -10 26 -8 31
+504 2 3 19 3 59
 516 2 3 13 3 60 vs.macros/-sym
-531 2 3 5 3 63 vs.macros/-list2
+531 2 -6 50 -6 81 vs.macros/-list2
 952 2 2 3 5 74
 953 2 4 13 4 23 vs.macros/-sym
 969 2 4 5 5 73 vs.macros/-list3

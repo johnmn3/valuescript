@@ -1,8 +1,9 @@
++
 -
 <
-reader-keyword?
 str
 vs.macros/-acc-push
+vs.macros/-acc0
 vs.macros/-acc1
 vs.macros/-agg-combine
 vs.macros/-agg-pscr
@@ -13,7 +14,6 @@ vs.macros/-list2
 vs.macros/-list3
 vs.macros/-list4
 vs.macros/-list5
-vs.macros/-make-list
 vs.macros/-make-vector
 vs.macros/-sym
 vs.macros/-vec2

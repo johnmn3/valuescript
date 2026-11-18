@@ -1,31 +1,33 @@
 vs-record 1
 name vs.core/prog-h-print1
 source src/vs/core.vs
-span sha256:679fd37ea00cf928bd8942f6533836caf9934548b6d2bb39b54d6811b6254532 338
-module fn fn.wasm sha256:1984867695f5d6dca6761d82cab1b0018a6c596f863ff18fda29ea489ccc15d5 1817 kind=1
+span sha256:f75f68fe576d36efa11a8e7eaf7830220d81becc6611ccdc9bd918814960e591 467
+module fn fn.wasm sha256:43824954ef1460a62ee54a0f7d124d408ac5d92b3120ca3f8aae05e030fc6d00 1965 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "nil"
 leaf fn 2 "vs.core/rt-str?"
 leaf fn 3 "vs.core/rt-str1"
 leaf fn 4 "vs.core/rt-char?"
-leaf fn 5 "vs.core/prog-h-cpr-coll?"
-leaf fn 6 "vs.core/prog-h-print-text?"
-leaf fn 7 "vs.core/rt-nil"
-leaf fn 8 "vs.core/prog-h-cpr"
-leaf fn 9 "values-equal"
-leaf fn 10 "#object[clojure.lang.Reduced 0x"
-leaf fn 11 "vs.core/rt-addr"
-leaf fn 12 "vs.core/prog-h-fmt-hex32"
-leaf fn 13 "vs.core/rt-scat"
-leaf fn 14 " {:status :ready, :val "
-leaf fn 15 "vs.core/prog-h-print1"
-leaf fn 16 "}]"
-leaf fn 17 "vs.core/rt-regex?"
-leaf fn 18 "#\""
-leaf fn 19 "\""
-leaf fn 20 "vs.core/vs-pr-str"
+leaf fn 5 "vs.core/flat-map?"
+leaf fn 6 "vs.core/flat-map-pr"
+leaf fn 7 "vs.core/prog-h-cpr-coll?"
+leaf fn 8 "vs.core/prog-h-print-text?"
+leaf fn 9 "vs.core/rt-nil"
+leaf fn 10 "vs.core/prog-h-cpr"
+leaf fn 11 "values-equal"
+leaf fn 12 "#object[clojure.lang.Reduced 0x"
+leaf fn 13 "vs.core/rt-addr"
+leaf fn 14 "vs.core/prog-h-fmt-hex32"
+leaf fn 15 "vs.core/rt-scat"
+leaf fn 16 " {:status :ready, :val "
+leaf fn 17 "vs.core/prog-h-print1"
+leaf fn 18 "}]"
+leaf fn 19 "vs.core/rt-regex?"
+leaf fn 20 "#\""
+leaf fn 21 "\""
+leaf fn 22 "vs.core/vs-pr-str"
 inline vs.core/prog-h-pr1
 inline vs.core/prog-h-print-reduced
 inline vs.core/prog-h-reduced?
 layout value
-minter 3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160 cutoff=61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

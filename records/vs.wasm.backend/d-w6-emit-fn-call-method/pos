@@ -3,8 +3,8 @@ vs-pos 1 relative
 389 2 5 17 5 39
 398 2 5 14 5 42
 432 2 5 3 12 118
-434 2 6 30 6 57
-443 2 6 11 6 62 vs.wasm.backend/d-host-operand
+434 2 -15 11 -15 21
+443 2 -7 5 -1 32 vs.wasm.backend/d-host-operand
 462 2 5 3 12 118
 464 2 7 34 7 57
 477 2 7 16 7 58
@@ -20,12 +20,16 @@ vs-pos 1 relative
 630 2 10 42 10 52 vs.wasm.backend/cx-mb
 643 2 10 29 10 53
 650 2 10 26 10 59
-683 2 -5 44 -5 54 vs.wasm.backend/call-fi
+683 2 -7 78 -7 105 vs.wasm.backend/call-fi
 685 2 11 31 11 48
-694 2 -5 18 -2 81
+694 2 -7 59 -7 110 vs.wasm.backend/d-host-operand
 743 2 12 41 12 103
-756 2 -5 18 -2 81
-763 2 11 15 12 105
-770 2 -5 44 -5 54 vs.wasm.backend/call-fi
-839 2 10 5 12 117
-858 0 0 0 0 0
+757 2 -7 59 -7 110 vs.wasm.backend/d-host-operand
+764 2 11 15 12 105
+771 2 -7 78 -7 105 vs.wasm.backend/call-fi
+840 2 10 5 12 117
+859 0 0 0 0 0
+== clo-6308c691209d60c7
+vs-pos 1 relative
+433 2 5 17 5 39
+450 0 0 0 0 0

@@ -1,28 +1,23 @@
 == fn
 vs-pos 1 relative
 327 2 1 18 1 30 vs.jit-wasm/-acc-empty
-368 2 -9 42 -9 79
-370 2 1 18 1 30 vs.jit-wasm/-acc-empty
-514 2 -4 9 -4 37
-563 2 -9 9 -9 80 and
-587 2 -4 9 -4 37
-594 2 -3 9 -3 36
-596 2 1 18 1 30 vs.jit-wasm/-acc-empty
-602 2 -7 11 -7 38
-614 2 1 18 1 30 vs.jit-wasm/-acc-empty
-647 2 -8 11 -8 39
-652 2 1 18 1 30 vs.jit-wasm/-acc-empty
-661 2 -5 15 -5 37 vs.jit-wasm/-acc-data-copy
-666 2 1 18 1 30 vs.jit-wasm/-acc-empty
-695 2 -9 5 -2 12
-700 2 -9 9 -9 80 and
-704 2 -5 7 -2 11
-708 2 -11 11 -11 24 vs.jit-wasm/-acc-data
-713 2 -10 11 -10 23 vs.jit-wasm/-acc-len
-720 2 -5 7 -2 11
-721 2 -9 9 -9 80 and
-723 2 -9 5 -2 12
-726 2 1 18 1 30 vs.jit-wasm/-acc-empty
-730 2 -11 3 -2 13
-734 2 1 18 1 30 vs.jit-wasm/-acc-empty
+341 2 -17 24 -17 43
+353 2 1 18 1 30 vs.jit-wasm/-acc-empty
+480 2 -8 11 -8 39
+485 2 1 18 1 30 vs.jit-wasm/-acc-empty
+486 2 -7 11 -7 38
+491 2 1 18 1 30 vs.jit-wasm/-acc-empty
+523 2 -5 7 -2 11
+527 2 -10 11 -10 23 vs.jit-wasm/-acc-len
+529 2 -11 11 -11 24 vs.jit-wasm/-acc-data
+536 2 -10 11 -10 23 vs.jit-wasm/-acc-len
+537 2 -5 7 -2 11
+538 2 1 18 1 30 vs.jit-wasm/-acc-empty
+543 2 -8 7 -6 13
+548 2 -9 9 -9 80 and
+555 2 1 18 1 30 vs.jit-wasm/-acc-empty
+557 2 -9 5 -2 12
+562 2 1 18 1 30 vs.jit-wasm/-acc-empty
+577 2 -11 3 -2 13
+583 2 1 18 1 30 vs.jit-wasm/-acc-empty
 814 0 0 0 0 0

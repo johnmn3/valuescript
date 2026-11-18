@@ -9,6 +9,12 @@ vs-pos 1 relative
 507 2 7 11 9 94
 511 2 8 17 9 93
 526 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
+595 2 -64 13 -64 46
+620 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
+706 2 -48 40 -48 68
+891 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
+982 2 -48 11 -48 69 or
+992 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
 1030 2 8 17 9 93
 1034 2 9 23 9 92
 1049 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq

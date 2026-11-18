@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/fr-restamp!
+source src/vs/core.vs
+span sha256:bcedc1e86945a1fe66fe13319f85633971ca0232303f6df3c98c18fd5c5fbe5a 206
+module fn fn.wasm sha256:635d5975fdae9440a5e899185badbfcff08860d628234a39483bd3a93625161e 587 kind=1
+leaf fn 0 "vs.core/file-stamp-of-fd"
+leaf fn 1 "vs.core/rt-struct-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/fr-throw!"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

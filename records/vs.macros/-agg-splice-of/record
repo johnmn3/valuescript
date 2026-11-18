@@ -1,15 +1,15 @@
 vs-record 1
 name vs.macros/-agg-splice-of
 source src/vs/macros.vs
-span sha256:e7fcd77f0849a8aff907c58e96f27d4e3ff5ba5d3d4abc116bae440f3718bbe0 2380
-module fn fn.wasm sha256:dbf14d903e4aee5f87337c8990723f71484b188119e06126d9fd136b843e775c 8123 kind=1
+span sha256:ffa525cdf7dae0af87d15c1b72c63b890012c9ce39713c56f64d5ed437dc17aa 2789
+module fn fn.wasm sha256:e9cdf5793105bf80e1755f39e7b6bf22ea4721892142fdabf99c8281ae2b0370 9367 kind=1
 leaf fn 0 "vs.macros/f5-splice-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "values-equal"
 leaf fn 4 "VS_F5_SPLICE"
 leaf fn 5 "System/getenv"
-leaf fn 6 "1"
+leaf fn 6 "0"
 leaf fn 7 "reset!"
 leaf fn 8 "vs.macros/-fnth"
 leaf fn 9 "vs.form-runtime/formCount"
@@ -31,13 +31,17 @@ leaf fn 24 "vs.macros/-agg-splice-tails-ok?"
 leaf fn 25 "vs.macros/-agg-splice-forbidden?"
 leaf fn 26 "indexOf"
 leaf fn 27 "__agg"
-leaf fn 28 "vs.macros/-agg-splice-selfs"
-leaf fn 29 "vs.kernel-collections/reader_accum_new"
-leaf fn 30 "vs.kernel-collections/reader_accum_push"
-leaf fn 31 "vs.form-runtime/isVector"
-leaf fn 32 "vs.form-runtime/isList"
-leaf fn 33 "vs.form-runtime/makeVector"
-leaf fn 34 "vs.macros/-agg-splice-scope-ok?"
+leaf fn 28 "vs.kernel-collections/reader_accum_new"
+leaf fn 29 "vs.kernel-collections/reader_accum_push"
+leaf fn 30 "vs.form-runtime/isVector"
+leaf fn 31 "vs.form-runtime/isList"
+leaf fn 32 "vs.form-runtime/makeVector"
+leaf fn 33 "vs.macros/-agg-splice-free"
+leaf fn 34 "vs.macros/-agg-splice-selfs"
+leaf fn 35 "vs.macros/-agg-splice-scope-ok?"
+leaf fn 36 "vs.macros/-agg-splice-barrier?"
+leaf fn 37 "vs.macros/-agg-splice-closure-names"
+leaf fn 38 "vs.macros/-form-conj"
 inline vs.macros/-acc-push
 inline vs.macros/-acc6
 inline vs.macros/-agg-defs-index
@@ -51,4 +55,4 @@ inline vs.macros/-vec4
 inline vs.macros/f5-splice-on?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

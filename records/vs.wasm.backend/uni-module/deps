@@ -57,6 +57,7 @@ vs.jit-wasm/w5-fn-sc-env
 vs.jit-wasm/w5-getvar-env
 vs.jit-wasm/w5-guarded?
 vs.jit-wasm/w5-hold-env
+vs.jit-wasm/w5-rng-door-env
 vs.jit-wasm/w5-sc-base
 vs.jit-wasm/w5-sc-pure?
 vs.jit-wasm/w5-sc-room?

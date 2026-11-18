@@ -1,32 +1,7 @@
 == fn
 vs-pos 1 relative
 341 2 2 11 2 23 vs.jit-wasm/-ir-args
-388 2 -3 18 -3 48
-400 2 2 11 2 23 vs.jit-wasm/-ir-args
-401 2 -22 13 -22 85
-406 2 2 11 2 23 vs.jit-wasm/-ir-args
 452 2 2 3 2 50
-454 2 -8 15 -8 30 vs.jit-wasm/ir-type-key
-494 2 -30 10 -30 28 vs.jit-wasm/ir-type-key
-506 2 -8 15 -8 30 vs.jit-wasm/ir-type-key
-513 2 2 29 2 42 vs.jit-wasm/w9e-none?
-537 2 -28 13 -28 54
-549 2 0 17 0 25
-561 2 -28 13 -28 54
-588 2 2 29 2 42 vs.jit-wasm/w9e-none?
-598 2 -28 17 -28 34 vs.jit-wasm/w9e-none?
-649 2 -8 12 -8 42
-654 2 -28 17 -28 34 vs.jit-wasm/w9e-none?
-662 2 -25 9 -22 87
-667 2 -28 17 -28 34 vs.jit-wasm/w9e-none?
-712 2 2 29 2 42 vs.jit-wasm/w9e-none?
-725 2 -3 13 -3 49
-732 2 2 29 2 42 vs.jit-wasm/w9e-none?
-739 2 -27 7 -22 88
-744 2 2 29 2 42 vs.jit-wasm/w9e-none?
-751 2 -29 17 -29 38
-763 2 2 29 2 42 vs.jit-wasm/w9e-none?
-764 2 -28 37 -28 53 vs.jit-wasm/ir-count
-769 2 2 29 2 42 vs.jit-wasm/w9e-none?
+454 2 2 29 2 42 vs.jit-wasm/w9e-none?
 793 2 2 25 2 49
 803 0 0 0 0 0

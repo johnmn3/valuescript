@@ -1,0 +1,50 @@
+vs-record 1
+name vs.core/deferred-text-shape
+source src/vs/core.vs
+span sha256:936cdc75f0c4f19843e5f8cb1973b0b7bfebf9b4835bd1f444c26d8a5cc64562 640
+module fn fn.wasm sha256:3dded1bc67500756a3f50dbc974fd007221f91ceb9ef219b667fb6f706913539 2712 kind=1
+module clo-1a5d0dd7e32281b0 clo-1a5d0dd7e32281b0.wasm sha256:3d053398bf3ec66ed2bcf3d801462862a35f9cd422ae008b6a2198e92f6f6806 378 kind=1 cid=clo-1a5d0dd7e32281b0 capc=1 argc=1
+leaf fn 0 " vs-deferred-text-shape"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/DeferredText"
+leaf fn 4 "path"
+leaf fn 5 "stamp"
+leaf fn 6 "cell"
+leaf fn 7 "vs.core/prog-h-type-shape!"
+leaf fn 8 "identity"
+leaf fn 9 " vs-deferred-text-word"
+leaf fn 10 "vs.core/prog-h-type-claim!"
+leaf fn 11 "vs.core/rt-var-set!"
+leaf fn 12 " vs-deferred-text-lay"
+leaf fn 13 "vs.core/rt-count"
+leaf fn 14 "|"
+leaf fn 15 "vs.core/rt-scat"
+leaf fn 16 "vs.core/-c2-nth2"
+leaf fn 17 ":"
+leaf fn 18 "vs.core/rt-text?"
+leaf fn 19 "vs.core/rt-num?"
+leaf fn 20 "vs.core/rt-str1"
+leaf fn 21 "vs.core/deferred-text?"
+leaf fn 22 "vs.core/materialise-text!"
+leaf fn 23 "vs.core/prog-h-str1"
+leaf fn 24 "vs.core/rt-str-hash32"
+leaf fn 25 "vs-lay-"
+leaf fn 26 "vs.core/rt-nil"
+leaf fn 27 "vs.core/rt-kw?"
+leaf fn 28 "vs.core/rt-sym?"
+leaf fn 29 "vs.core/prog--namespace--1"
+leaf fn 30 "vs.core/prog--name--1"
+leaf fn 31 "vs.core/prog--keyword--2"
+leaf fn 32 "vs.core/rt-str?"
+leaf fn 33 "vs.core/rt-kw-of"
+leaf fn 34 " vs-deferred-text?"
+leaf fn 35 "clo-1a5d0dd7e32281b0"
+leaf clo-1a5d0dd7e32281b0 0 "vs.core/rt-struct-shape"
+leaf clo-1a5d0dd7e32281b0 1 "values-equal"
+inline vs.core/deferred-text-qname
+inline vs.core/prog--keyword--1
+inline vs.core/prog--str--2
+inline vs.core/prog-h-shape-sig
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

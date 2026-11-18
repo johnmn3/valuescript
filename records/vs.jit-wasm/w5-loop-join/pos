@@ -1,19 +1,63 @@
 == fn
 vs-pos 1 relative
-349 2 -59 27 -59 44
-363 2 2 12 2 25 vs.jit-wasm/nbinds
-365 2 -55 23 -55 56 or
-586 2 -273 51 -273 117
+349 2 2 12 2 25 vs.jit-wasm/nbinds
+365 2 -44 64 -44 84
+420 2 -45 55 -45 67
+424 2 2 12 2 25 vs.jit-wasm/nbinds
+430 2 -45 7 -45 54 and
+443 2 2 12 2 25 vs.jit-wasm/nbinds
+460 2 -54 23 -54 76 or
+465 2 2 12 2 25 vs.jit-wasm/nbinds
+473 2 -54 7 -54 77 and
+498 2 2 12 2 25 vs.jit-wasm/nbinds
+554 2 -76 12 -76 55 or
+559 2 2 12 2 25 vs.jit-wasm/nbinds
+586 2 2 3 9 13
 588 2 3 5 9 12
 593 2 3 18 3 27 vs.jit-wasm/-vempty
+607 2 -54 27 -54 43
+619 2 3 18 3 27 vs.jit-wasm/-vempty
+630 2 -76 16 -76 33 vs.jit-wasm/w5-uni-env?
+634 2 3 18 3 27 vs.jit-wasm/-vempty
+664 2 -75 12 -75 22
+669 2 3 18 3 27 vs.jit-wasm/-vempty
+712 2 -45 33 -45 53
+809 2 -54 7 -54 77 and
+821 2 -45 33 -45 53
+864 2 3 18 3 27 vs.jit-wasm/-vempty
+893 2 -70 34 -70 54
+913 2 -70 16 -70 33 vs.jit-wasm/w5-uni-env?
+918 2 -70 34 -70 54
+947 2 -60 47 -60 73
+953 2 -70 34 -70 54
+970 2 -50 7 -50 24 vs.jit-wasm/w5-uni-env?
+987 2 -70 34 -70 54
+996 2 3 18 3 27 vs.jit-wasm/-vempty
 1080 2 3 5 9 12
-1101 2 -50 7 -50 24 vs.jit-wasm/w5-uni-env?
+1101 2 4 11 4 19
 1107 2 4 7 9 11
 1109 2 7 16 7 23
 1121 2 7 34 8 95
-1123 2 -6 20 -6 38 vs.jit-wasm/ir-bind-slot
-1197 2 8 62 8 77 vs.jit-wasm/-vnth
-2145 2 -10 12 -10 25 vs.jit-wasm/-vnth
+1123 2 7 54 7 75 vs.jit-wasm/ir-bind-slot
+1197 2 -44 21 -44 62 vs.jit-wasm/expr-machine-type
+1254 2 8 62 8 77 vs.jit-wasm/-vnth
+2145 2 8 78 8 93 vs.jit-wasm/-vnth
+2214 2 -75 7 -74 56 and
+2221 2 8 78 8 93 vs.jit-wasm/-vnth
+2265 2 -75 27 -75 51
+2270 2 8 78 8 93 vs.jit-wasm/-vnth
+2389 2 -74 12 -74 55 or
+2482 2 8 78 8 93 vs.jit-wasm/-vnth
+2510 2 -55 27 -55 39
+2535 2 -71 12 -71 22
+2547 2 -55 27 -55 39
+2562 2 8 78 8 93 vs.jit-wasm/-vnth
+2568 2 -44 13 -44 85
+2571 2 8 78 8 93 vs.jit-wasm/-vnth
+2583 2 -54 60 -54 75
+2615 2 8 78 8 93 vs.jit-wasm/-vnth
+2628 2 -44 68 -44 76
+2643 2 8 78 8 93 vs.jit-wasm/-vnth
 3093 2 8 48 8 94
 3100 2 7 34 8 95
 3107 2 7 24 8 96 vs.jit-wasm/-vconj

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.macros/-f1-sole-head?
+source src/vs/macros.vs
+span sha256:73be6a1aa1beb90ffb1af3445a3ae46a8e43a1355ec30c665d497ee06746a10f 218
+module fn fn.wasm sha256:8a3ccb141fa0bda9c2db98b7e20120b5d08711b4765b82824e0032d0f95c035a 1431 kind=1
+leaf fn 0 "vs.macros/-strict-eq"
+leaf fn 1 "clojure.core"
+inline vs.macros/-val-eq
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

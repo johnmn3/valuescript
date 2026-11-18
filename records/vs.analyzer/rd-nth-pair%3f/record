@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/rd-nth-pair?
+source src/vs/analyzer.vs
+span sha256:11e2ece35ca25386a08c5c5108143bddea7a13bb3d049289002fe601e0d1d7f3 423
+module fn fn.wasm sha256:0195b5a8acb4a140b99b03cd3372badbe0c689751ef2255ee80771289867556b 1770 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "greater-than"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "vs.analyzer/rd-row-get?"
+inline vs.analyzer/f6-row-call?
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

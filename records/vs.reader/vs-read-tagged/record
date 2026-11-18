@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-read-tagged
 source src/vs/reader.vs
 span sha256:ecba80b0151aa57913b248086fc90178fbb8f4e18cbc5e981f653d184ed27a1f 1507
-module fn fn.wasm sha256:3a57b6a8b03745c1c897866f0971412fe187025bd0137f5f3382c4c9cc6814d8 3243 kind=1
+module fn fn.wasm sha256:fc49998c0dc37a00e4e7640fe3a001a27b7363c2392600c51f6b287afbf2adf9 3243 kind=1
 leaf fn 0 "vs.reader/vs-read-tag-token"
 leaf fn 1 "vs.reader/rc-suppress"
 leaf fn 2 "lookup-value"
@@ -38,4 +38,4 @@ leaf fn 31 "vs.reader/vs-apply-tag"
 inline vs.reader/vs-tag-dotted?
 inline vs.reader/vs-tag-form
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

@@ -1,0 +1,7 @@
+== fn
+vs-pos 1 relative
+328 2 -36 9 -36 32
+332 2 1 26 1 37 vs.wasm.encode/b!
+354 2 -35 22 -35 39
+355 2 1 38 1 52 vs.wasm.encode/uleb!
+377 0 0 0 0 0

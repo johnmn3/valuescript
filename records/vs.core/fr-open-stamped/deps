@@ -1,0 +1,10 @@
+=
+vs.core/file-stamp-of-fd
+vs.core/fr-throw!
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-struct-get
+vs.macros/defn-core
+wasi/close
+wasi/fd-filetype
+wasi/open

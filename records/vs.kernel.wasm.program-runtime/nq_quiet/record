@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/nq_quiet
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a98954199a876bcba349af5499562e95fd06204e690dab81cf6cca715de0f972 1166
-module kbody k1.body sha256:afed91c9bf4d32b6459746f6a0d93d29424f0cd863834cb9191789bef97fb6fc 209 mode=k1
+module kbody k1.body sha256:a02b52299b50f828bf44828dfa82a6e67ff9b72f29b3658295200106012d04ae 209 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

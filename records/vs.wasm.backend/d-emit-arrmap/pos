@@ -2,7 +2,7 @@
 vs-pos 1 relative
 415 2 4 12 4 22 vs.wasm.backend/cx-mb
 428 2 4 3 14 163
-430 2 -6 5 -1 123
+430 2 5 32 5 56
 439 2 5 13 5 61 vs.wasm.backend/d-host-operand
 458 2 4 3 14 163
 460 2 6 14 6 44
@@ -43,3 +43,8 @@ vs-pos 1 relative
 1791 2 13 14 14 151 vs.wasm.backend/call-fi
 1813 2 13 5 14 162
 1832 0 0 0 0 0
+== clo-40553d4ac9093471
+vs-pos 1 relative
+321 2 10 36 10 47
+323 2 10 48 10 112 or
+325 0 0 0 0 0

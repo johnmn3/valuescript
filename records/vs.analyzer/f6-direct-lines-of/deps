@@ -1,0 +1,12 @@
+form-nth
+nil?
+reader-symbol-name
+str
+vs.analyzer/f6-direct-cx
+vs.analyzer/f6-direct-def-init
+vs.analyzer/f6-direct-shift-after?
+vs.analyzer/f6-direct-split-lines-arg
+vs.analyzer/f6-direct-unit-def
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.macros/defn-core

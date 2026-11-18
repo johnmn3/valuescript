@@ -5,7 +5,7 @@ span sha256:92029935d5aa80113bf6d96fed3b05878dbfe80f864fa44eb659ca0df586a5c9 356
 module kcontext context sha256:92029935d5aa80113bf6d96fed3b05878dbfe80f864fa44eb659ca0df586a5c9 3565
 port sha256:77de758a85a8ec338a71f2402b9124e3f7e62d1e8b9b929c88e243dbf1ba7a7d
 link kernel-context   # the module items every defn body of this port is written against
-roster-source src/vs/core_vars.vs sha256:d9d6da4a1c75be66ad2c0014bbaadb3a547395f79e4086a98e98808d3e6cfff6
+roster-source src/vs/core_vars.vs sha256:8a9056b7e15582093ef01dd002baaca6336eac6a986f68270ab12d1c649b1499
 roster-source src/vs/intern.vs sha256:43d59d4fc1333167cacf9e05ebadd47ea407582721f5a9f35057dd6ef1bea1fe
 link roster * band
 link roster + band
@@ -427,6 +427,8 @@ link roster float?
 link roster flush
 link roster fnext
 link roster fnil
+link roster fold
+link roster fold-cache-arm!
 link roster force
 link roster format
 link roster future-call
@@ -624,6 +626,7 @@ link roster sorted-set-by
 link roster sorted-set?
 link roster special-symbol?
 link roster spit
+link roster split
 link roster split-at
 link roster split-with
 link roster splitv-at
@@ -735,4 +738,4 @@ link roster xml-seq
 link roster yield
 link roster zipmap
 layout kernel
-minter ef1da003b0a1aefe15f91a4b863b9cd58450135ca44081988d740c9d45935964
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

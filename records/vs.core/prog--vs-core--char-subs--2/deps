@@ -1,2 +1,5 @@
+vs.core/prog-h-throwable
+vs.core/rt-nil
+vs.core/rt-nil?
 vs.core/rt-text-subs2
 vs.macros/defn-core

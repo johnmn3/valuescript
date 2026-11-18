@@ -1,12 +1,8 @@
 == fn
 vs-pos 1 relative
-341 2 3 17 3 36 vs.core/wasm-mem-base
-534 2 -1 21 -1 48
-726 2 3 17 3 36 vs.core/wasm-mem-base
-736 2 0 22 0 51
-743 2 3 17 3 36 vs.core/wasm-mem-base
-850 2 3 14 3 41
-911 2 3 3 3 62
-958 2 3 42 3 61 vs.core/wasm-mem-bits64
-1313 2 3 3 3 62
-1320 0 0 0 0 0
+341 2 3 17 3 36
+350 2 3 14 3 41
+411 2 3 3 3 62
+458 2 3 42 3 61 vs.core/wasm-mem-bits64
+813 2 3 3 3 62
+820 0 0 0 0 0

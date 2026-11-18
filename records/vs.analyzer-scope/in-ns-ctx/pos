@@ -8,17 +8,24 @@ vs-pos 1 relative
 1407 2 2 11 2 81
 1413 2 2 3 9 16
 1415 2 3 14 3 32
-1466 2 3 9 3 33
+1466 2 -5 27 -5 53
 1627 2 3 5 9 15
-1634 2 5 16 5 32 vs.analyzer-scope/ns-qual-name
+1634 2 -3 5 -3 19 vs.analyzer-scope/ns-qual-name
 1805 2 5 7 9 14
 1807 2 6 15 6 34 vs.analyzer-scope/nsc-registered
 2348 2 5 7 9 14
 2350 2 7 13 7 21
 2487 2 7 9 9 13
-2489 2 8 20 8 32
+2489 2 -37 50 -37 75
 2498 2 8 11 8 56
 2500 2 8 34 8 52 vs.analyzer-scope/nsc-register!
+2521 2 -36 87 -36 94
+2639 2 -46 65 -46 72
+2684 2 -36 87 -36 94
+2691 2 8 34 8 52 vs.analyzer-scope/nsc-register!
+2764 2 -39 23 -39 73 and
+2771 2 -52 88 -52 108
+2818 2 8 34 8 52 vs.analyzer-scope/nsc-register!
 3030 2 8 11 8 56
 3033 2 7 9 9 13
 3037 2 3 5 9 15

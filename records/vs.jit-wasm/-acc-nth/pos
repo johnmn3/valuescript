@@ -6,13 +6,13 @@ vs-pos 1 relative
 382 2 2 30 2 42 vs.jit-wasm/-acc-len
 454 2 2 24 2 43
 463 2 2 7 2 44
-544 2 2 3 4 57
+544 2 -20 5 -20 39 vs.jit-wasm/-acc-handle-new
 546 2 3 5 3 15
-553 2 2 3 4 57
+553 2 -20 5 -20 39 vs.jit-wasm/-acc-handle-new
 554 2 4 21 4 34 vs.jit-wasm/-acc-data
 626 2 4 5 4 56
 690 2 4 43 4 52
 730 2 4 35 4 55
 736 2 4 5 4 56
-812 2 2 3 4 57
+812 2 -20 5 -20 39 vs.jit-wasm/-acc-handle-new
 815 0 0 0 0 0

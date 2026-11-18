@@ -1,0 +1,12 @@
+vs-record 1
+name vs.wasm.encode/simd-out
+source src/vs/wasm/encode.vs
+span sha256:83f24dffca84d7d0f9cabdd2b3e47b67bcec72099b1990d7ecb71b326556f6b3 116
+module fn fn.wasm sha256:05acfce4cc0dfc31a9c4e9c4d21e03f9c7229ae847f1cfb0693ea620d3657c9e 616 kind=1
+leaf fn 0 "\x01wasm\x00i8x16-splat"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x02:v128"
+leaf fn 3 "\x01wasm\x00i8x16-bitmask"
+leaf fn 4 "\x02:i32"
+layout value
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

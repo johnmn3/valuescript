@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-walk
 source src/vs/analyzer.vs
-span sha256:46421dbb5f44c6fbe4e73badab4b16eec9e0cbbd47943f468f92ca49f9ae90ca 1519
-module fn fn.wasm sha256:74894e4d7f2d363cb43ce8ec94f9cefdff3c32d9d2e4c7e33902e9d107088185 5847 kind=1
+span sha256:675b1b2120b58fed6d932ba4b36352a2f99eda2b8295ca8fefdb8e613f8d2873 1521
+module fn fn.wasm sha256:32402ff1f532df6c663b6f97a779c6485788f442b64f4e30212074a35e8a9c95 5849 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -38,4 +38,4 @@ inline vs.analyzer/f1-thread-form?
 inline vs.analyzer/f1-walk-kids
 inline vs.analyzer/f1-why-off!
 layout value
-minter af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,e723edc649a3c0886e82cb8b6cde382a30ca48bd79e4e728d639d969689c2965,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf

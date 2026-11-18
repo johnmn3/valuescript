@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-read-char-utf8
 source src/vs/reader.vs
 span sha256:1b7e25bad5aad3a6a1c79714b667dccefec0755b5544355e934a0c0a48b86330 295
-module fn fn.wasm sha256:bef6af125bac04770c32945b7fb0647f2aefa10d29921105a25eddcb1a6ed054 1627 kind=1
+module fn fn.wasm sha256:8f0e29da835ec2741357980b8c8e5b13c363dafd7dda0775b6e8ae606439e236 1631 kind=1
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "greater-than"
 leaf fn 2 "greater-or-equal"
@@ -16,4 +16,4 @@ inline vs.reader/vs-advance-n
 inline vs.reader/vs-utf8-cont?
 inline vs.reader/vs-utf8-seq-len
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf
