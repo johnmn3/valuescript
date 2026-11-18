@@ -27212,7 +27212,6 @@
      (wasm/defn leg_W1 {:export "leg:utility.apply-value-1"} [f a]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f a)))
        (wasm/when (fobjp f) (wasm/return (fobj_call f 1 a 0 0)))
-       (wasm/when (ld_sprp f) (wasm/return (ld_spread f a)))   ;; THE SPREAD BY NAME ($redef_var's answer for `S &N`)
        (leg_W2 f a 0))
      (wasm/defn f1032 {:export "leg:utility.apply-value-3"} [f a b c]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke3 f a b c)))
@@ -27237,7 +27236,7 @@
      (wasm/defn redef_var {:export "leg:redef-var"} [name]
        (wasm/let [v 0 i 0 l 0 b 0]
          (wasm/set! v (vars/vr-find-str name))
-         (wasm/when (wasm/zero? v) (wasm/return (ld_sprv name)))   ;; no Var: 0 — or THE SPREAD BY NAME's value for a site name `S &N`
+         (wasm/when (wasm/zero? v) (wasm/return 0))   ;; no Var: 0
          (wasm/when (kernel/string_is_string name)
            (wasm/set! b (kernel/string_bytes_off name))
            (wasm/set! l (kernel/string_length name))
@@ -91396,69 +91395,6 @@
          (wasm/i32-store e name)
          (wasm/i32-store e c :offset 4)
          c))
-     ;; ── THE SPREAD BY NAME (the macro lane, 2026-11-17) ── appended after every function the module had ─────────────────
-     ;; A call wider than the frame's call-direct slots is ONE site: its N arguments in a kernel vector under the name leaf
-     ;; `S &N` at u.d1 (jit_wasm.vs w5-emit-spread). THE LINK resolves that leaf as the N-arg call it is (boot.vs
-     ;; $lk_dspread); a LOADED record's u.d1 is the member `DIRECT/redef-1` (boot.vs $lk_dredef), whose first route asks
-     ;; $redef_var for the name's value and applies it to the one argument. So the value of a site name is THE SPREAD: a
-     ;; one-slot block ('sprd', $mkblk's layout: the site's name leaf RAW @+24 — the record's own constant; a fresh block a
-     ;; call, freed with its scope like $redef_pack's) that apply-value-1 ($leg_W1, past its closure and fn-object arms)
-     ;; applies as the call it names: S's value as a loaded record reads it ($ld_value: a session def's Var, an image fn by
-     ;; name, else prog:lookup-value) applied to the vector's items ($papply, `apply`'s own spread — a `[& xs]` fn packs
-     ;; them, a fixed arity takes them, a wrong count is its ArityException). MEASURED before (dev image d0c716d0, a def
-     ;; loaded by THE MACROS POSTURE): `(println "W9" 1 2 3 4 5 6 7 8)` — nine arguments — trapped `println &9`, the
-     ;; member's name-first dispatcher's miss; eight ran.
-     ;; $ld_sprn: the byte length of S when name's text is S · " &" · digits (S not empty), else 0. A space never occurs in
-     ;; a name, so only a spread site's leaf has the shape; a name not ending in a digit is refused at its last byte.
-     (wasm/defn- ld_sprn [name]
-       (wasm/let [b 0 l 0 i 0 c 0]
-         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return 0))
-         (wasm/set! l (kernel/string_length name))
-         (wasm/when (wasm/<u l 4) (wasm/return 0))
-         (wasm/set! b (kernel/string_bytes_off name))
-         (wasm/set! i (wasm/- l 1))
-         (wasm/set! c (wasm/i32-load8-u (wasm/+ b i)))
-         (wasm/when (wasm/bit-or (wasm/<u c 48) (wasm/>u c 57)) (wasm/return 0))
-         (wasm/block d
-           (wasm/loop sl
-             (wasm/br-if d (wasm/<u i 2))
-             (wasm/set! c (wasm/i32-load8-u (wasm/+ b i)))
-             (wasm/br-if d (wasm/bit-or (wasm/<u c 48) (wasm/>u c 57)))
-             (wasm/set! i (wasm/- i 1))
-             (wasm/br sl)))
-         (wasm/when (wasm/<u i 2) (wasm/return 0))
-         (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ b i)) 38) (wasm/return 0))   ;; '&'
-         (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ b (wasm/- i 1))) 32) (wasm/return 0))   ;; ' '
-         (wasm/- i 1)))
-     (wasm/defn- ld_sprv [name]
-       (wasm/let [sp 0]
-         (wasm/when (wasm/zero? (ld_sprn name)) (wasm/return 0))
-         (wasm/set! sp (mkblk 1685221491 1))   ;; 'sprd'
-         (wasm/i32-store sp name :offset 24)
-         sp))
-     (wasm/defn- ld_sprp [x]
-       (wasm/when (wasm/<u x 65536) (wasm/return 0))
-       (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
-       (wasm/when (wasm/>u (wasm/+ x 28) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
-       (wasm/= (wasm/i32-load x) 1685221491))
-     (wasm/defn- ld_spread [sp args]
-       (wasm/let [name 0]
-         (wasm/set! name (wasm/i32-load sp :offset 24))
-         (f862 (ld_value (leg!sintern (kernel/string_bytes_off name) (ld_sprn name))) args)))
-     ;; THE NAME BY TEXT (the macro lane U2, 2026-11-17): 1 when a and b are one leaf, or two strings of the same bytes;
-     ;; else 0. A host leg's by-name dispatcher (bake.vs dispatcher-body) compares the call's name operand with each arm's
-     ;; baked leaf by identity. A LOADED record's name is the session's intern of the text (vs.jit-wasm/wasm-intern-str →
-     ;; kernel string_intern, which makes its own leaf for a text the bake laid out statically), so identity misses: the
-     ;; dispatcher asks this per arm after its identity arms, before its trap. MEASURED before (image 013a4daf, probes/cc3):
-     ;; loaded (.indexOf "hello" "l"), (.toLowerCase "ABC"), (.startsWith "hello" "he") each threw their own name.
-     (wasm/defn leaf_text_eq {:export "leg:text-eq"} [a b]
-       (wasm/let [n 0]
-         (wasm/when (wasm/= a b) (wasm/return 1))
-         (wasm/when (wasm/zero? (kernel/string_is_string a)) (wasm/return 0))
-         (wasm/when (wasm/zero? (kernel/string_is_string b)) (wasm/return 0))
-         (wasm/set! n (kernel/string_length a))
-         (wasm/when (wasm/not= n (kernel/string_length b)) (wasm/return 0))
-         (wasm/zero? (ffi_cmp (kernel/string_bytes_off a) n (kernel/string_bytes_off b) n))))
      ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)

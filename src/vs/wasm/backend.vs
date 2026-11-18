@@ -3420,16 +3420,32 @@
 
 (defn d-emit-spread
   "w5-emit-spread: a call wider than the frame's call-direct slots — the arguments conj'd in order onto one kernel
-   vector (vec_create, then vec_conj_off each), then u.d1 over it with the site's leaf \"S &N\" -> [form mt]"
+   vector (vec_create, then vec_conj_off each), then u.d1 over it with the site's leaf \"S &N\" -> [form mt].
+   Under THE SESSION's exec (a record it loads, and dumps for the program's link): `(apply S <the vector>)` — u.d2 of
+   `apply` over S's value read by its CONSTANT name, `(make-fn-value S)` through u.d1, the shape THE LINK reads as a fn
+   value by name (boot.vs $lk_dsite rule (2)). The session's runtime once answered the \"S &N\" leaf itself (program-runtime
+   $ld_spread, which stripped the suffix and read S's value from the COMPUTED name); a computed name reaching
+   prog:lookup-value/L made every mint downstream of its param untrusted, and THE LINK's core walk took the coarse fallback
+   — MEASURED (the macro lane's landing, 2026-11-17): `E 1482 32040 33554433 0` (reason 2, the mint's cid unknown), and with
+   $ld_spread's body stubbed `E 6668 259722 0 0`. The name is static here, so it is passed as such."
   [cx node env vc vj d1]
   (let [argc (jw/ir-call-argc node)
-        soff (jw/w5-spread-off node argc)]
+        soff (jw/w5-spread-off node argc)
+        vecf (loop [i 0 v (call-fi cx vc (cu/dsl-list0))]
+               (if (< i argc)
+                 (recur (inc i) (call-fi cx vj (cu/dsl-list2 v (d-host-operand cx (jw/call-arg node i) env))))
+                 v))]
     (when (< soff 0) (gap! "w5-emit-spread: a call with no static name (the current frame gaps)"))
-    (cu/pair (dcall-form cx (cu/dsl-list1 (loop [i 0 v (call-fi cx vc (cu/dsl-list0))]
-                       (if (< i argc)
-                         (recur (inc i) (call-fi cx vj (cu/dsl-list2 v (d-host-operand cx (jw/call-arg node i) env))))
-                         v)))
-                 soff d1) host-type)))
+    (if (true? (__vs-session-exec?))
+      (let [noff (jw/wasm-intern-str (jw/uni-callee-name node))
+            mfv (jw/wasm-intern-str "make-fn-value")
+            aoff (jw/wasm-intern-str "apply")
+            d2 (jw/wu-fi-d2)]
+        (when (or (< noff 0) (< mfv 0) (< aoff 0) (< d2 0))
+          (gap! "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"))
+        (cu/pair (dcall-form cx (cu/dsl-list2 (dcall-form cx (cu/dsl-list1 (__vs-lit-intern noff)) mfv d1) vecf) aoff d2)
+                 host-type))
+      (cu/pair (dcall-form cx (cu/dsl-list1 vecf) soff d1) host-type))))
 
 (defn d-emit-jsobj-fold
   "w5-emit-jsobj-fold: a wide js-obj — an odd count evaluates every operand and ends in (js-obj <last>); an even

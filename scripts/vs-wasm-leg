@@ -2441,10 +2441,14 @@ session_prelude_filter() {
 # compile it had. VS_CLI_HOST=embed VS_CLI_COMPILE=session still sends any source there.
 # macro_source <src> — rc 0 when <src> or a file of its require chain (lib_chain) spells a defmacro form
 macro_source() {
-  local f
-  grep -qE '\(defmacro([[:space:]]|$)' "$1" 2>/dev/null && return 0
+  # a `(defmacro` that is a form, not text in a string literal — `"(defmacro "` opens no macro (toolchain/manifest.vs's
+  # def-head reader spells it so). MEASURED before (2026-11-17, the macro lane's first landing): that string sent the
+  # manifest tool through THE SESSION, whose program trips `vs.file/read-file` at run time (the base commit 378a5041's
+  # tool the same), and byform-land stopped `FATAL members vs/src/vs/reader.vs`; the last landing predates the route
+  local f re='(^|[^"])\(defmacro([[:space:]]|$)'
+  grep -qE "$re" "$1" 2>/dev/null && return 0
   while IFS= read -r f; do
-    [ -n "$f" ] && grep -qE '\(defmacro([[:space:]]|$)' "$f" 2>/dev/null && return 0
+    [ -n "$f" ] && grep -qE "$re" "$f" 2>/dev/null && return 0
   done < <(lib_chain "$1" 2>/dev/null)
   return 1
 }

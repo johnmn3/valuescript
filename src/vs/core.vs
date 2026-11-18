@@ -4928,7 +4928,24 @@
         "clojure.lang.PersistentArrayMap$Seq"
         "clojure.lang.PersistentHashMap$NodeSeq"))))
 
+
+;; THE CLOJURE VIEW OF A JAVA COLLECTION (the macro lane, 2026-11-17): a java.util shim instance — vs.interop's object,
+;; a map carrying :vs-type — seqs, counts and reduces as the JVM's collection does: a Map its entries, a Collection its
+;; elements. java.util.AbstractCollection sets the hook " vs-jview" (its -items, for a shim with toArray / entrySet), so
+;; a program that names no java.util class pays one map test at these entries and nothing more. MEASURED before (the
+;; shipped builder, no macros): (sort (map (fn [e] [(key e) (val e)]) (doto (HashMap.) (.put :a 1)))) walked the shim's
+;; own fields, [:state …] [:vs-type "java.util.HashMap"], and threw ClassCastException; JVM 1.12.0 ([:a 1]); eve's
+;; eve.flat.chunk/scan (its :clj arm iterates its HashMaps) threw NullPointerException on every input
+(defn prog-h-jview [c]
+  (if (rt-map? c)
+    (if (rt-nil? (-c2-get3 c :vs-type (rt-nil)))
+      c
+      (let [h (rt-var-find " vs-jview")]
+        (if (rt-nil? h) c (rt-call1 h c))))
+    c))
+
 (defn prog--seq [c0]
+  (let [c0 (prog-h-jview c0)]
   (if (rt-nil? c0)
     (rt-nil)
     (let [c (if (rt-lazy? c0) (rt-lzv c0) c0)]
@@ -4953,8 +4970,9 @@
                       ;; RACE-NK FLAT U1: a flat map's seq as its HAMT's (prog-h-lzitems' arm gave its entries)
                       (lazy-seq-named (fn [] (rt-seq-from it k 0)) "clojure.lang.PersistentHashMap$NodeSeq")
                       (prog-h-seq-plain it k c))
-                    (prog-h-seq-plain it k c)))))))))))
+                    (prog-h-seq-plain it k c))))))))))))
 (defn prog--first [c0]
+  (let [c0 (prog-h-jview c0)]
   (let [lz (rt-lazy? c0)
         c (if lz (rt-lzv c0) c0)]
     (if (if lz (rt-nil? c) false)
@@ -4972,10 +4990,11 @@
             (if (if (rt-kw? c) true (if (rt-char? c) true (if (rt-num? c) true (rt-bool? c))))
               (throw (prog-h-throwable "java.lang.IllegalArgumentException"
                                        (rt-scat "Don't know how to create ISeq from: " (prog-h-class-name c))))
-              (if (prog-h-ea? c) (prog--first (prog--seq c)) (vs-first c)))))))))
+              (if (prog-h-ea? c) (prog--first (prog--seq c)) (vs-first c))))))))))
 ;; rest / next of a seqable the walk cannot index — a string (its characters), a map, a set
 ;; — read through its items (the seq view); anything else still walls there
 (defn prog--rest [c0]
+  (let [c0 (prog-h-jview c0)]
   (if (rt-nil? c0)
     (rt-list0)
     (let [lz (rt-lazy? c0)
@@ -4988,8 +5007,9 @@
           (if (prog-h-lzchunked? c)
             (let [s (prog--seq c)] (if (rt-nil? s) (rt-list0) (prog--rest s)))
             (let [k (rt-seqkind c)]
-              (if (= k 0) (prog--rest (prog-h-lzitems c)) (rt-seq-from c k 1)))))))))
+              (if (= k 0) (prog--rest (prog-h-lzitems c)) (rt-seq-from c k 1))))))))))
 (defn prog--next [c0]
+  (let [c0 (prog-h-jview c0)]
   (if (rt-nil? c0)
     (rt-nil)
     (let [lz (rt-lazy? c0)
@@ -5004,7 +5024,7 @@
               (if (= k 0)
                 (prog--next (prog-h-lzitems c))
                 (let [n (rt-seqn c k)]
-                  (if (< n 2) (rt-nil) (rt-seq-from c k 1)))))))))))
+                  (if (< n 2) (rt-nil) (rt-seq-from c k 1))))))))))))
 (defn prog--nnext [x] (prog--next (prog--next x)))
 ;; out += c's items, in order (a builder; nil adds nothing)
 (defn prog-h-cat [out c]
@@ -5412,6 +5432,7 @@
 ;; path-conflicting-routes)
 (defn prog--not-empty--1 [c] (if (prog--empty?--1 c) (rt-nil) c))
 (defn prog--empty?--1 [x]
+  (let [x (prog-h-jview x)]
   (if (rt-nil? x)
     true
     (if (rt-lazy? x)
@@ -5427,7 +5448,7 @@
                 (if (flat-map? x)
                   (if (< 0 (flat-map-n x)) false true)   ;; RACE-NK FLAT U1: a flat map by its rows
                   (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype x)))))
-                (if (= (rt-seqn x k) 0) true false)))))))))
+                (if (= (rt-seqn x k) 0) true false))))))))))
 ;; peek: a vector's last, a list's (or builder's) first, nil for nil or empty · pop: a list's rest (a kernel
 ;; list's, or a LIST view's — the builder `list` answers when an item cannot sit in a list node), a vector
 ;; without its last; an empty one, or anything else, walls
@@ -7099,6 +7120,7 @@
             (prog-h-reduce-window f init c seeded)
             (prog-h-reduce-cycle f init c seeded)))))))
 (defn prog--reduce--3 [f init c]
+  (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
     (if (< 0 (prog-h-gen-kind c))
       (prog-h-reduce-gen f init c true)
@@ -7136,8 +7158,9 @@
                 (if (prog-h-reduced? r)
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-              acc)))))))))
+              acc))))))))))
 (defn prog--reduce--2 [f c]
+  (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
     (if (< 0 (prog-h-gen-kind c))
       (prog-h-reduce-gen f (rt-nil) c false)
@@ -7157,7 +7180,7 @@
                 (if (prog-h-reduced? r)
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-              acc))))))))
+              acc)))))))))
 ;; a map whose seq is its entries as the map holds them — no set (its seq is its members), no record or deftype
 ;; instance (pitems leaves their :vs-type entry out) — reduced, or reduce-kv'd, by its key and value vectors
 (defn prog-h-kv-map? [c]
@@ -7243,13 +7266,14 @@
 (defn prog--into--0 [] (rt-vec0))
 (defn prog--into--1 [to] to)
 (defn prog--into [to from]
+  (let [from (prog-h-jview from)]
   (let [it (rt-lix (rt-items from))
         n (rt-hof-len it)]
     (loop [hi 0 lo 0 t to]
       (if (< (+ (* 4096 hi) lo) n)
         (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0)
                (prog--conj t (rt-hof-at it hi lo)))
-        t))))
+        t)))))
 
 ;; some / every? — the first deciding item answers (some: its truthy result · every?: false), else nil / true; a
 ;; delayed seq is tested one forced step at a time, and a non-lazy tail it reaches by its items
@@ -8948,6 +8972,7 @@
 ;; vector (the linear conj — no one else holds it): a builder's (a list's, a lazy seq's) by the rows' own walk
 ;; ($accvec), a map's / set's item vector here
 (defn prog--vec--1 [c]
+  (let [c (prog-h-jview c)]
   (if (line-view? c)
     (line-view-vec c)
     (if (rt-nil? c)
@@ -8964,7 +8989,7 @@
             (loop [i 0 v (rt-vec0)]
               (if (< i n)
                 (recur (+ i 1) (rt-vconj-lin v (rt-seqat it k i)))
-                v)))))))))
+                v))))))))))
 ;; `repeat` n x: n copies of x as a builder SEQ. n is read as Clojure's Repeat reads it (A4): a number truncated toward
 ;; zero — `(repeat 3.99 :a)` is three — and nil or a non-number raises at the call, catchably (Clojure's NPE /
 ;; ClassCastException; before, a fraction trapped and nil read 0). The count
@@ -20813,7 +20838,8 @@
 ;; $cnt / $len_any) -- `char-count`, which every user namespace's `count` is routed to (analyzer.vs text-core-name), is exactly that
 ;; call, and its refusals and answers are what a program sees today.
 (defn prog--alength--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (alength x)))
-(defn prog--count--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (if (deferred-text? x) (prog--count--1 (materialise-text! x)) (if (file-range? x) (prog-h-struct-call " vs-file-range-count" x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (count x)))))))
+(defn prog--count--1 [x]
+  (let [x (prog-h-jview x)] (if (prog-h-ea? x) (prog-h-ea-alength x) (if (deferred-text? x) (prog--count--1 (materialise-text! x)) (if (file-range? x) (prog-h-struct-call " vs-file-range-count" x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (count x))))))))
 (defn array [& xs] (prog-h-ea-of (prog--vec--1 xs)))
 
 ;; par-xf-apply (CC-MISC-03; L06 C17 -- L09's row, the lane landing second applies the other's line): applies a

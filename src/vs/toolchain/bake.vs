@@ -1515,7 +1515,10 @@
 (defn- dispatcher-body
   "the dispatcher for pair import i: each arm `(if (i32.eq name off) (… (return (call target args))))`, a guarded arm
    nested behind its terms; for a host leg (h.*) the same arms again with the name compared by TEXT (program-runtime's
-   leg:text-eq) in place of i32.eq; the tail passes every param to the leg's trap stub.
+   leafeq, the link's own name-arm compare) in place of i32.eq; the tail passes every param to the leg's trap stub.
+   leafeq, not a compare of its own: THE LINK's core walk reads `i32.eq` and `call leafeq` as an arm's comparand, so the
+   name never becomes a value (boot.vs $lk_comparand, §5.9) — MEASURED with a compare of its own (program-runtime's
+   leg:text-eq, 2026-11-17): the landing's core walk took the coarse fallback, `E 1480 31988 1 0`, and byform-land refused.
    THE TEXT ARMS (the macro lane U2, 2026-11-17): a linked program's name operand is the baked leaf (THE LINK relocates
    it by text), so its call is taken by an identity arm and never reaches them. A record THE SESSION loads keeps the
    compile heap's leaf of the same text (no link relocates it), which no identity arm matches: before, every method call
@@ -1534,7 +1537,7 @@
                                   inner
                                   (reduce (fn [blk t] (concat [t if-void] blk [end-op])) inner (reverse-list (seq (guard-terms c (:guard a))))))]
                       (join-bytes (concat [(local-get name-idx) (i32-const (:off a)) cmp if-void] block [end-op]))))
-        text-eq (if h? (call-op (program-runtime-target c "leg:text-eq")) nil)]
+        text-eq (if h? (call-op (program-runtime-target c "leafeq")) nil)]
     (join-bytes (concat [no-locals] (map (fn [a] (arm-bytes a eq-op)) arms)
                         (if h? (map (fn [a] (arm-bytes a text-eq)) arms) [])
                         (map local-get (range p)) [(call-op (host-leg-idx c i)) end-op]))))

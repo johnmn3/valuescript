@@ -1409,3 +1409,27 @@ merge's new closure paths (closures.vs clo-invoke<k>'s service-arm call with cid
 mint, documented by the macro lane as forwarding its cid) read as rule-clean, so the site is measured, not guessed:
 r10/r10-mintdiag.sh — boot.vs instrumented (MINTOFF <site> <f> <x> <tag> on stderr, once), the boot port re-encoded, a
 :direct link, the builder's own `core`; clone restored on any exit; never landed.
+
+## 2026-11-17 9:26 PM ET — R10's mint-rule site found; the macro lane had found and fixed the same cause: R11 merges it
+r10/r10-mintdiag.sh (instrumented boot, :direct link VALID b585ed0ae7e75653, the builder's `core`): `MINTOFF 2 4843 0 0`
+— reason 2, an unknown reaching the mint's cid: function 4843 = closures/clo-new, param 0 (template.names: 4835
+program/prog:lookup-value/L, 4847 closures/clo1). Read: the macro lane's $ld_value (prog:lookup-value/L, a funcref-table
+root, exempt in core mode, boot.vs §5.10) mints clo1(name, name) with its param as the cid; $ld_spread called it DIRECTLY
+with a COMPUTED name (leg!sintern of the `S &N` leaf's prefix) — boot.vs $lk_aicall's tail made (ld_value, 0) unknown, and
+the link to clo1 → clo-new turned the rule off. Re-fetched the macro lane (between 9:16 and 9:25 PM ET): it MEASURED the same refusal
+(`E 1482 32040 33554433 0`, reason 2) and fixed it at the producer — 136ffc638 deletes the runtime spread by name (the
+session's wide call is now `(apply S <vector>)` with S read by its constant name: d-emit-spread), d846315d1 doubles the
+core walk's value set to 2^21 (past 3/4 of 2^20 a triple became an unknown — its receipt flipped on unrelated changes),
+db761fb27 / 0c25535e9 name reason 2's origin in the E receipt, a87211c3e puts the host dispatchers' text arms on leafeq.
+Not re-derived here a second time: the instrumented site above IS this lane's re-derivation (TREE: R10's source; the
+cause read in its source). R11 = that merge (8 commits 31b938e86..d846315d1) over the race tip d6482223c:
+- core.vs: 5 hunks against the race's bodies (prog--seq, empty?, reduce/3, vec, count) — the macro lane's prog-h-jview
+  wrapper applied over the race's bodies; git also put reduce/2's closing paren on prog-h-reduce-map (moved back). Checked:
+  3,032 top-level forms = HEAD's 3,031 + prog-h-jview, each of the ten wrapped defns one let body.
+- records: ours for the 4,714 both-changed, the race's deletions kept (100 vs.core), the macro lane's deletions taken (9
+  program_runtime: ld_spread, ld_sprn, ld_sprp, ld_sprv, leaf_text_eq); then r11/r11-mint.sh (u5-mint.sh's recipe, minter
+  b35b5bb0): boot + program_runtime re-encoded whole, core.vs + wasm/backend.vs minted, records.py check.
+- kernel: no input changed (kernel.vs requires neither port) — R10's K1 4d7ebface7c38e11 reused; runtime the tree's.
+- then r11/r11-build.sh: records check · local commit · linkstream · byform-link · byform-land (R9D's launcher for the
+  land's tools, r10-reland.sh's bootstrap) wanting the E receipt's 3rd and 4th fields 0.
+Mint running since 9:25 PM ET.

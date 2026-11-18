@@ -71,6 +71,13 @@
         (vector? c) c
         :else (vec (seq c))))
 
+;; THE CLOJURE VIEW OF A JAVA COLLECTION (vs.core prog-h-jview reads this hook at seq, first, rest, next, empty?,
+;; reduce, into, vec and count): a shim collection's elements, a shim map's entries ([k v]) — what the JVM's
+;; collection seqs as; anything else unchanged. MEASURED before (the shipped builder, no macros): seq over a HashMap
+;; walked the shim's own fields, [:state …] [:vs-type "java.util.HashMap"]
+(vs.core/rt-var-set! " vs-jview"
+  (fn [c] (if (and (-shim? c) (or (-has-method? c "toArray") (-has-method? c "entrySet"))) (-items c) c)))
+
 (defn -to-string
   "AbstractCollection.toString: [a, b, c] — the collection itself as (this Collection)"
   [this items]
