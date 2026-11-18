@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.closures/module-form
 source src/vs/kernel/wasm/closures.vs
-span sha256:17c2bae10101baec3f30640b92de2cbd0971ccfb297889946c6d4040d352fe40 1617
-module kcontext context sha256:17c2bae10101baec3f30640b92de2cbd0971ccfb297889946c6d4040d352fe40 1617
-port sha256:1c4089e90e7c1a0b13242af99f72bf9103fd21201efd3b90f279393e8f587316
+span sha256:b9b0bb76b9a4f9ec373df0346a4b87ac5f15459030a39c8f7255babb3b0c63df 1557
+module kcontext context sha256:b9b0bb76b9a4f9ec373df0346a4b87ac5f15459030a39c8f7255babb3b0c63df 1557
+port sha256:5181d7a89e620557b8bba7f31114b245b04051ca9695428c6c80c8482ba687ee
 link kernel-context   # the module items every defn body of this port is written against
 layout kernel
 minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

@@ -435,8 +435,7 @@
          (wasm/when (wasm/< blk 0) (wasm/unreachable))
          blk))
      ;; ── the shared ctor spine: header + cid, capc captures stored by the arms ──
-     ;; the one writer of a chain-visible cid — THE LINK's mint rule reads it as slot `clo-new` (vs/docs/abi.md); a name
-     ;; block's cid, which no chain sees, is written by clo_name (the module's end)
+     ;; the one writer of a block's cid — THE LINK's mint rule reads it as slot `clo-new` (vs/docs/abi.md)
      (wasm/defn clo_new {:export "clo-new"} [cid capc]
        (wasm/let [blk 0]
          (wasm/set! blk (alloc_sized (wasm/+ 24 (wasm/shl capc 2))))
@@ -620,22 +619,4 @@
          (wasm/return (clo_invoke2 blk a0 a1)))
        (wasm/when (wasm/= argc 3)
          (wasm/return (clo_invoke3 blk a0 a1 a2)))
-       (wasm/unreachable))
-     ;; ── THE NAME BLOCK (the macro lane, 2026-11-17) ── appended after every function the module had, so no index moves.
-     ;; program-runtime's $ld_value reads a core fn as a VALUE in loaded code as a block whose one capture IS its cid, the
-     ;; name; clo_invoke0..3 (and clo-invoke-n through them) send such a block to the chain's SERVICE ARM with cid 0 before
-     ;; any chain sees its cid, so a name block's cid is no chain key. It is minted here, not by clo_new: THE LINK's mint
-     ;; rule (boot.vs §5.9) needs every cid clo_new writes to be a constant, a relocated leaf, a forwarded param or
-     ;; clo-cid's result, and $ld_spread hands $ld_value a computed name (the S of a `S &N` spread site). MEASURED before:
-     ;; the landing's core walk took the coarse fallback, E 1482 32040 33554433 0 (reason 2: the mint's cid unknown), and
-     ;; byform-land refused; with $ld_spread's call stubbed it read E 6668 259722 0 0. Same layout and custody as
-     ;; (clo1 name name): $ld_value's memo test reads it unchanged.
-     (wasm/defn clo_name {:export "clo-name"} [name]
-       (wasm/let [b 0]
-         (wasm/set! b (alloc_sized 28))
-         (wasm/i32-store b (wasm/global-get TK_CLO))
-         (wasm/i32-store (wasm/+ b 16) 1)
-         (wasm/i32-store (wasm/+ b 20) name)
-         (cap_store b 0 name)
-         (clo_custody b 1)
-         b)))
+       (wasm/unreachable))))

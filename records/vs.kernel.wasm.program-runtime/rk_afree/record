@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_afree
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a544174041dbd6e409a2edc937622aff330d1e87b93b4dd80d7021e1926ab347 404
-module kbody k1.body sha256:7608d9d02de4f331b05c445b55e00d2b0a6c4d4eab02746e801ce9fc7d3120c0 56 mode=k1
+module kbody k1.body sha256:54176dc288e4ffdc734f7400dddc2c597008419563dbbd28ceb0f6fa28a43513 56 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-free-blocks"
 layout kernel

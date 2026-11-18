@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_ra
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a2f2d05eb1719b3bdeea8dd113773901049514ace0d46fce258bbcd4113681fc 684
-module kbody k1.body sha256:686efd5da9817cdc69e1d174525f929020110d843e1bc218d2174281bf2d85be 132 mode=k1
+module kbody k1.body sha256:8596f84b7a8439c79fb01c4f3e90d005a9b30535ddcd2177172afecd6fa66182 132 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "rx:ra"
 layout kernel

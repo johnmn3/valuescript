@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/loopbudget
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:886f42d974cd133c37c3380b58543e671ba8c47979c90be3bcfa5534e67a4302 278
-module kbody k1.body sha256:3ca26e78941a940cf0ddf81171df3f270320e7cb0c569d22626f3a34d80e6d29 49 mode=k1
+module kbody k1.body sha256:8c5719d53abb37637bb26411ab374dc30c2717fa16a4da1b7d28639f59ebb279 49 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

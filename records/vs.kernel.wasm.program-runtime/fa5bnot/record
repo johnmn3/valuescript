@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa5bnot
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:8a6ffa08b5b99995e2b3ce66c44936cd15f3fd4874d7b0c0d77a6e551856b823 96
-module kbody k1.body sha256:58d8986e990c5f44be9014ae4f633014834b5d7294aef2f5b0efeffdf8866aa2 13 mode=k1
+module kbody k1.body sha256:698eb2d0edb84d20ac9e4a6b8010006d1e5b334caa4c6def0047b3e2ac42f216 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-bnot/1"
 layout kernel

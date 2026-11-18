@@ -22,7 +22,7 @@ vs-pos 1 relative
 1384 2 8 16 11 22
 1396 2 7 14 11 23
 1397 2 5 3 17 33
-1399 2 -134 57 -134 73 vs.wasm.backend/pred-box-fi
+1399 2 12 27 12 43 vs.wasm.backend/pred-box-fi
 1419 2 12 15 12 64 vs.wasm.backend/call-fi
 1421 2 12 44 12 63
 1430 2 12 15 12 64 vs.wasm.backend/call-fi
@@ -32,7 +32,7 @@ vs-pos 1 relative
 1973 2 13 14 17 21
 1975 2 15 12 17 20
 2059 2 16 14 16 97
-2074 2 -117 18 -117 40 vs.wasm.backend/d-eq-emit-word-eq
+2074 2 16 45 16 85 vs.wasm.backend/d-eq-emit-word-eq
 2531 2 16 14 16 97
 2542 2 15 12 17 20
 2546 2 13 14 17 21

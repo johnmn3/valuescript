@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa2inttoken
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:403637575a43e70aa5c8ee8a087d9c1e2c369195e169418a3f0ac7f48841bfdd 88
-module kbody k1.body sha256:a1af2d2ff6e6e89b1b103bfe0ba556d39c42c8d93be8ce34b0e515e56b64cac6 9 mode=k1
+module kbody k1.body sha256:068c19faef488babe9fee394608d5aa473de96a2f778c056ca15e3722d678070 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-int-token"
 layout kernel

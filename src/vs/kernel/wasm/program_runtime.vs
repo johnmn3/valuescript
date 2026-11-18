@@ -610,7 +610,6 @@
      (wasm/import closures/clo2 [:i32 :i32 :i32])
      (wasm/import closures/clo3 [:i32 :i32 :i32 :i32])
      (wasm/import closures/clo4 [:i32 :i32 :i32 :i32 :i32])
-     (wasm/import closures/clo-name [:i32])   ;; THE NAME BLOCK ($ld_value; closures.vs clo_name)
      ;; `pr-str` and `first` (bake = the interned name's offset): each fallback is the member's VALUE — a 'clo ' block
      ;; whose cid is that name, applied through closures.wat's clo-invoke1 (bake.vs lists both in z3v-value-names, so the
      ;; invoke.d1 chain dispatches them to vs.core/vs-pr-str and vs.core/vs-first) — not an import of the member ($cv_*)
@@ -24121,7 +24120,6 @@
      (wasm/defn leg_W1 {:export "leg:utility.apply-value-1"} [f a]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f a)))
        (wasm/when (fobjp f) (wasm/return (fobj_call f 1 a 0 0)))
-       (wasm/when (ld_sprp f) (wasm/return (ld_spread f a)))   ;; THE SPREAD BY NAME ($redef_var's answer for `S &N`)
        (leg_W2 f a 0))
      (wasm/defn f1032 {:export "leg:utility.apply-value-3"} [f a b c]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke3 f a b c)))
@@ -24146,7 +24144,7 @@
      (wasm/defn redef_var {:export "leg:redef-var"} [name]
        (wasm/let [v 0 i 0 l 0 b 0]
          (wasm/set! v (vars/vr-find-str name))
-         (wasm/when (wasm/zero? v) (wasm/return (ld_sprv name)))   ;; no Var: 0 — or THE SPREAD BY NAME's value for a site name `S &N`
+         (wasm/when (wasm/zero? v) (wasm/return 0))   ;; no Var: 0
          (wasm/when (kernel/string_is_string name)
            (wasm/set! b (kernel/string_bytes_off name))
            (wasm/set! l (kernel/string_length name))
@@ -87018,62 +87016,13 @@
                         (wasm/bit-and (wasm/= (wasm/i32-load c :offset 20) name)
                           (wasm/= (wasm/i32-load c :offset 24) name)))
              (wasm/return c)))
-         (wasm/set! c (closures/clo-name name))
+         (wasm/set! c (closures/clo1 name name))
          (wasm/drop (kernel/tally_hold c))
          (wasm/when (wasm/>u (wasm/i32-load e :offset 4) 0)
            (wasm/drop (kernel/tally_release (wasm/i32-load e :offset 4) 1)))
          (wasm/i32-store e name)
          (wasm/i32-store e c :offset 4)
          c))
-     ;; ── THE SPREAD BY NAME (the macro lane, 2026-11-17) ── appended after every function the module had ─────────────────
-     ;; A call wider than the frame's call-direct slots is ONE site: its N arguments in a kernel vector under the name leaf
-     ;; `S &N` at u.d1 (jit_wasm.vs w5-emit-spread). THE LINK resolves that leaf as the N-arg call it is (boot.vs
-     ;; $lk_dspread); a LOADED record's u.d1 is the member `DIRECT/redef-1` (boot.vs $lk_dredef), whose first route asks
-     ;; $redef_var for the name's value and applies it to the one argument. So the value of a site name is THE SPREAD: a
-     ;; one-slot block ('sprd', $mkblk's layout: the site's name leaf RAW @+24 — the record's own constant; a fresh block a
-     ;; call, freed with its scope like $redef_pack's) that apply-value-1 ($leg_W1, past its closure and fn-object arms)
-     ;; applies as the call it names: S's value as a loaded record reads it ($ld_value: a session def's Var, an image fn by
-     ;; name, else prog:lookup-value) applied to the vector's items ($papply, `apply`'s own spread — a `[& xs]` fn packs
-     ;; them, a fixed arity takes them, a wrong count is its ArityException). MEASURED before (dev image d0c716d0, a def
-     ;; loaded by THE MACROS POSTURE): `(println "W9" 1 2 3 4 5 6 7 8)` — nine arguments — trapped `println &9`, the
-     ;; member's name-first dispatcher's miss; eight ran.
-     ;; $ld_sprn: the byte length of S when name's text is S · " &" · digits (S not empty), else 0. A space never occurs in
-     ;; a name, so only a spread site's leaf has the shape; a name not ending in a digit is refused at its last byte.
-     (wasm/defn- ld_sprn [name]
-       (wasm/let [b 0 l 0 i 0 c 0]
-         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return 0))
-         (wasm/set! l (kernel/string_length name))
-         (wasm/when (wasm/<u l 4) (wasm/return 0))
-         (wasm/set! b (kernel/string_bytes_off name))
-         (wasm/set! i (wasm/- l 1))
-         (wasm/set! c (wasm/i32-load8-u (wasm/+ b i)))
-         (wasm/when (wasm/bit-or (wasm/<u c 48) (wasm/>u c 57)) (wasm/return 0))
-         (wasm/block d
-           (wasm/loop sl
-             (wasm/br-if d (wasm/<u i 2))
-             (wasm/set! c (wasm/i32-load8-u (wasm/+ b i)))
-             (wasm/br-if d (wasm/bit-or (wasm/<u c 48) (wasm/>u c 57)))
-             (wasm/set! i (wasm/- i 1))
-             (wasm/br sl)))
-         (wasm/when (wasm/<u i 2) (wasm/return 0))
-         (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ b i)) 38) (wasm/return 0))   ;; '&'
-         (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ b (wasm/- i 1))) 32) (wasm/return 0))   ;; ' '
-         (wasm/- i 1)))
-     (wasm/defn- ld_sprv [name]
-       (wasm/let [sp 0]
-         (wasm/when (wasm/zero? (ld_sprn name)) (wasm/return 0))
-         (wasm/set! sp (mkblk 1685221491 1))   ;; 'sprd'
-         (wasm/i32-store sp name :offset 24)
-         sp))
-     (wasm/defn- ld_sprp [x]
-       (wasm/when (wasm/<u x 65536) (wasm/return 0))
-       (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
-       (wasm/when (wasm/>u (wasm/+ x 28) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
-       (wasm/= (wasm/i32-load x) 1685221491))
-     (wasm/defn- ld_spread [sp args]
-       (wasm/let [name 0]
-         (wasm/set! name (wasm/i32-load sp :offset 24))
-         (f862 (ld_value (leg!sintern (kernel/string_bytes_off name) (ld_sprn name))) args)))
      ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
      )
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)

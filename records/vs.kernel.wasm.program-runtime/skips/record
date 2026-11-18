@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/skips
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1d34312bc1c81afe375acb0e97cb537e5ae5953cc9ebe796fae68ec8a97e2e18 185
-module kbody k1.body sha256:ccced8c73129621f04bbe8b7ec9098b140fa4f1cac1f96b217a671da10f7e6d6 27 mode=k1
+module kbody k1.body sha256:e811f3b5e47c1f805861014f704d757b711d12b4b640c17d32248ea227cae307 27 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

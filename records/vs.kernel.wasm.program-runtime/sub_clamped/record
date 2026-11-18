@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sub_clamped
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:020aedfc222f8bf12b07376c292e2d70a8d5f59e9e528853f4f96c47b48e48b3 462
-module kbody k1.body sha256:d350dcb91599faa749cf3f1ed457a94c8bb1895dcee0516426381f254e42c212 87 mode=k1
+module kbody k1.body sha256:04ba3c601afc86465b0c6ec03c420f5ca2161af7b1093ffb1d6e6672578f9a69 87 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

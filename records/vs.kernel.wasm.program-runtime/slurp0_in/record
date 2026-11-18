@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/slurp0_in
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:7ca7e6f2cbcc9b6b3a520363c04e1a15f8c614a638086b22825508ad2e168ce0 1991
-module kbody k1.body sha256:f3d7abe90dbeb9559021f199ce38c1a19b1accfc77c689e120c0b580fc48d6e0 275 mode=k1
+module kbody k1.body sha256:5ca1526146d267dbac41e161f5cd080af87312abd05b0df77941aada1573d1c0 275 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

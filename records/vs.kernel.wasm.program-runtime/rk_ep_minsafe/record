@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_ep_minsafe
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:52a703b4cabd183c990b21a489a0a2c339e894c71f6ce5752b8d6bfd6f7c2558 113
-module kbody k1.body sha256:60e5d519ecc55b5c46ab18e12e6b6edfcf24405f198f6f246e0cf79276931896 8 mode=k1
+module kbody k1.body sha256:8a2e25bcaec1f6cc16cdeabd879ce4976e42064456b06381c849abd29da15d5f 8 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-epoch-min-safe"
 layout kernel

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_addr
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2a58709c8a54e8cf4392972551c8f03cd30a8acf14c9ec8123878c3df83422a5 69
-module kbody k1.body sha256:dbe1217ccb7b7f349c9110936975985afc610d60915a85115af93f0f2a48204d 7 mode=k1
+module kbody k1.body sha256:d1d3eafadd12ca1e0730f2642ff57083f70bfdaf3f0de06942e8a40e2679b820 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-addr"
 layout kernel

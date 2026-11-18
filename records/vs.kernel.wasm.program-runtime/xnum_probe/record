@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/xnum_probe
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:eb97df9f0aa927d488d84737ec603c81d83696b4a48dd705af12342ce532cdae 481
-module kbody k1.body sha256:36b371fc4b0bb1eff1df438857f5f2b1b74e4b7c9d16fbf5b25f17e33a560831 94 mode=k1
+module kbody k1.body sha256:8cd4199751662a59d30cef83b851967568e0bffe06584c07c663c923eaf3ee78 94 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

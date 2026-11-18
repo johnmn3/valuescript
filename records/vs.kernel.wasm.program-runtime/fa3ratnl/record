@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3ratnl
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:38a49b794cc8d93911458a113c0e9aefabdf2122800c39fd490f4ed7aa31eba6 85
-module kbody k1.body sha256:76af52e7e1180f9b30b2fc81b4ec70fa0541a340e91d9bafe4fd3dfa807c7625 7 mode=k1
+module kbody k1.body sha256:79b1d5dd314dcea8594cdca4242c0055a6463732828f7465945051266001d3e3 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-rationalize/1"
 layout kernel

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f1065
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:049c9f12d9b42f2c8a2077d4635f20e33ad6901e37fc5b92e82a1a65a12ad295 78
-module kbody k1.body sha256:ec9446ab3e0f4b7de93a202d0bf6934bac8f6c44cdc615a3f6ca173e7865e80e 10 mode=k1
+module kbody k1.body sha256:a874a0fa4c031a598a2d05802b2beb1dbe129bcb20634a59da73570c92b9a136 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-lazy?"
 layout kernel
