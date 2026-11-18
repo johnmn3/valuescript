@@ -1341,3 +1341,15 @@ on its venues (heron #539 / grok #505 / ember #515, R8 base). This lane's proven
 it would measure the same, so its venue builds can be weighed against that); the parallel merge is 0.3–1.5 % of the 4w
 fold; R9D's bar table (Bar 3 cold m5 1.77x / 2.07x). Standing down from pair 17 / lanes A–C (theirs, per their entry);
 this lane continues with eve on VS (U5) and its own items.
+
+## 2026-11-17 8:19 PM ET — container restart; U5 resumed. U5's DONE BAR MET: eve's flat-io conformance test on VS, 264 / 0
+The box rebooted (~8:17 PM ET); U5 (agent) and its direct-probe-link job stopped; U5 resumed from its transcript. Its
+ledger (wt/u5 …/lanes/status/U5.md) survived: it merged the macro lane's branch twice (ffaa7d6d7, then 47b68bcaf with the
+macro lane's U4 fix), minted the merge's changed defs (records clean), and built dev images (ec391795 → … → dev-m3
+fd9a3f68). On dev-m3: **eve's flat-io conformance test (adapters/flat-io/test, U3's VS root) — 264 passed, 0 failed**
+(4:46 PM, again 6:51 PM; the JVM / bb / Node count); flat1 COMPILES (2,012 V · 0 E — the cons-cell rows gone) and links,
+then a NullPointerException in eve.flat.chunk/pack (the macro lane reached it too: its probes/flat2). Open, named: eve's
+contract test (eve/deftype EveVector's expansion → "Wrong number of args (12)", then the U4-shaped wasmtime panic — the
+macro lane's next unit), the chunk test (a defn inside a top-level let is an emit gap — PRE-EXISTING: the same E row on
+R9D's dev9 and on a plain run of the installed pair; u5/probes/let2.vs). Remaining for U5: the merged builder's own
+`core` verb on a direct probe link (the check R9 lacked) and the landing's list.
