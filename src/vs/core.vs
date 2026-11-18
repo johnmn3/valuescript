@@ -7416,7 +7416,7 @@
     (fn []
       (let [s (prog-h-lzstep x)]
         (if (rt-nil? s)
-          y
+          (prog-h-jview y)   ;; a java.util tail reads as its items (MEASURED before: (concat l l) of an ArrayList [1 2] answered (1 2 [:state …] [:vs-type …]))
           (let [k (prog-h-lzk s)]
             (if (< k 1)
               (lazy-cell (rt-cell-first s) (prog-h-lzcat2 (rt-cell-rest s) y))

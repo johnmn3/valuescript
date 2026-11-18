@@ -23727,6 +23727,10 @@
          ;; each item (and the separator) rendered as `str` renders it ($pstr1): Clojure's join is
          ;; (apply str (interpose sep coll)). MEASURED: $str_of handed a symbol item to string_length, which
          ;; trapped — transpile.vs's `join` over emit's tokens (eval.vs's eval_ir).
+         ;; any other seqable (a map's entries, a set, a java.util collection's items) through $pitems, as
+         ;; (apply str (interpose sep coll)) seqs it — MEASURED before (the landed pair c6d600c02):
+         ;; (clojure.string/join "," <ArrayList 1 2>) threw "Don't know how to create ISeq from: object"
+         (wasm/when (wasm/zero? (seqkind c)) (wasm/set! c (lix (pitems c))))
          (wasm/set! k (seqkind c))
          (wasm/when (wasm/zero? k) (pthrow_iseq c))   ;; (UP1 A3) a trap before
          (wasm/set! n (seqn c k))
