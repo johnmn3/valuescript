@@ -1433,3 +1433,26 @@ cause read in its source). R11 = that merge (8 commits 31b938e86..d846315d1) ove
 - then r11/r11-build.sh: records check · local commit · linkstream · byform-link · byform-land (R9D's launcher for the
   land's tools, r10-reland.sh's bootstrap) wanting the E receipt's 3rd and 4th fields 0.
 Mint running since 9:25 PM ET.
+
+## 2026-11-17 9:57 PM ET — R11 run 2: link GREEN, the core walk still reason 2 — the macro lane's last fix was after d846315d1; R11b merges it
+r11/r11-build.sh run 2 (9:42–9:54 PM ET; run 1 died at its own merge guard — grep -q under pipefail, fixed 17a2cea4f):
+records check definitions 10,282 · stale 0 · doubled 0 · source commit 7aff0aa35 · link VALID 17,093,944 B sha
+6bafc08ea1986d2e, UNRESOLVED-CALLEES CLEAN (1,108), ARM-CHECK CLEAN · land: `FATAL the core verb's walk took a coarse
+fallback: E 1828 40363 33654881 0` — reason 2, origin (3139 << 5) | 0: function 3139 = program/zipmap_o (unnamed in
+template.names; sig (i32 i32 i32) between zipmap 3138 and setof 3140), the callee's param 0. Read: of zipmap_o's callees
+only k7tokey changed since R9D (the merged struct-key path, sst_canon). Re-fetched the macro lane (9:55 PM ET): it LANDED
+(39fe89e4f, 9:48 PM ET: builder b284ffc7, core a707bcaf, E 6670 259824 0 0) after two more commits — 05de7f68f prints a
+reason-2 fallback's PATH (the origin X+232 is only one end of it) and REVERTS d846315d1's doubling (its CORRECTION: the set
+was not full); 57ed8c133 is the cause: 136ffc638's `(jw/wasm-intern-str "make-fn-value")` is a corpus constant whose text
+keys a closure row, so THE LINK's rule (3) made make-fn-value/1 an arm of invoke.d1 and every unknown reaching
+clo-invoke1 flowed through make-fn-value/1 → fnval → clo0 → clo-new (their printed path: pm_serve … cv_prstr →
+clo-invoke1 → invoke/d1 → make-fn-value/1 → fnval → clo0 → clo-new); the text is now `(subs "make-fn-value " 0 13)`. Our
+origin zipmap_o is another start of the same sink (not re-measured separately: R11b carries 05de7f68f's path printer, and
+its land either passes or prints the path).
+R11b = merge 39fe89e4f (05de7f68f, 57ed8c133, their landing commit — its nine pair files kept OURS, R9D ca77a0ff: our land
+replaces them): source change boot.vs + wasm/backend.vs only; re-mint boot (whole) + backend.vs (r11-mint.sh, U5_PORTS /
+U5_CORPUS_FILES scoped), records check, then r11-build.sh (guard on 39fe89e4f / 57ed8c133).
+LOST TIME (rule 22): R11's link + land, 9:43–9:54 PM ET (~12 min) — its change list froze at d846315d1 while the macro
+lane's landing fix (57ed8c133, 9:35 PM ET) was still unpushed; a pre-build re-fetch at 9:42 would have shown it only if
+pushed by then (it was pushed with the landing, after 9:48). Owned: a merge of a lane mid-landing should wait for its
+landing commit.

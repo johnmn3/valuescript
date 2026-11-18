@@ -3427,7 +3427,13 @@
    $ld_spread, which stripped the suffix and read S's value from the COMPUTED name); a computed name reaching
    prog:lookup-value/L made every mint downstream of its param untrusted, and THE LINK's core walk took the coarse fallback
    — MEASURED (the macro lane's landing, 2026-11-17): `E 1482 32040 33554433 0` (reason 2, the mint's cid unknown), and with
-   $ld_spread's body stubbed `E 6668 259722 0 0`. The name is static here, so it is passed as such."
+   $ld_spread's body stubbed `E 6668 259722 0 0`. The name is static here, so it is passed as such.
+   The text `make-fn-value` is cut from a constant that names no row (a trailing space; a space never occurs in a name):
+   the bare constant keys make-fn-value/1's closure row (THE LINK's rule (3)), so the core's walk took it for a cid a
+   closure can carry, made make-fn-value/1 an arm of invoke.d1, and every value a closure is invoked with became a name
+   fnval mints — MEASURED (2026-11-18, the path boot.vs now prints): pm_serve -> pm_ask -> pcall1 -> apply-value-1/2 ->
+   leg!not-callable -> pthrow_cast -> pstr1 -> cv_prstr -> clo-invoke1 -> invoke/d1 -> make-fn-value/1 -> fnval -> clo0 ->
+   clo-new, `E 1482 32040 33673601 0`. No other constant of the corpus had that text."
   [cx node env vc vj d1]
   (let [argc (jw/ir-call-argc node)
         soff (jw/w5-spread-off node argc)
@@ -3438,7 +3444,7 @@
     (when (< soff 0) (gap! "w5-emit-spread: a call with no static name (the current frame gaps)"))
     (if (true? (__vs-session-exec?))
       (let [noff (jw/wasm-intern-str (jw/uni-callee-name node))
-            mfv (jw/wasm-intern-str "make-fn-value")
+            mfv (jw/wasm-intern-str (subs "make-fn-value " 0 13))   ;; never the bare text: see the docstring
             aoff (jw/wasm-intern-str "apply")
             d2 (jw/wu-fi-d2)]
         (when (or (< noff 0) (< mfv 0) (< aoff 0) (< d2 0))
