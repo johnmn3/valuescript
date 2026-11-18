@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-step
 source src/vs/jit_wasm.vs
-span sha256:67875f29b329bd5ef105f77f2b81139e9b086a88a27563954770cc30c1168488 505
-module fn fn.wasm sha256:252fea95db5ff2953876602ec96342120a4f2cb51bfee276cc2b7c6aaee0c8f3 1312 kind=1
+span sha256:6fb21b11fec3176e2d1c9ec0fc7c54b0fac75517eb9888d17de9fc083c6aa6a3 506
+module fn fn.wasm sha256:54cae19a414c044b00ef8187dd928c0927b56cc6667633b08fade9ae258d0280 1318 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
@@ -10,11 +10,11 @@ leaf fn 3 "vs.jit-wasm/w5-emit-rung"
 leaf fn 4 "values-equal"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 7 "vs.jit-wasm/w5-range-safe?"
+leaf fn 7 "vs.jit-wasm/w5-range-safe-env?"
 leaf fn 8 "vs.jit-wasm/w5-emit-long-checked"
 leaf fn 9 "vs.jit.wasm-builder/f64-const"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
 layout value
-minter 6dfaae213161917faaab6382969c11bce09b663fb3d5448845aebfee5944530e cutoff=b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

@@ -140,6 +140,15 @@ static char *msg_of(wasmtime_error_t *err, wasm_trap_t *trap) {
 /* Winch in 45.0.1 refuses the exceptions proposal (engine.rs: "the wasm_exceptions feature is not supported on this
  * compiler configuration", measured 2026-10-30), and the image needs it: under --winch only the bench runs, with
  * exceptions off (its fixtures use none). */
+/* VS_EMBED_NO_SIGNALS=1 (a diagnostic, the macro lane U4, 2026-11-17): the engine compiles explicit bounds and stack
+ * checks instead of trapping on signals, so an out-of-bounds access is an ordinary trap the trap trace names
+ * (VS_EMBED_TRAP_TRACE) — MEASURED before: eve.flat.chunk's whole-prelude session ended in wasmtime's own assertion
+ * `fault.is_none()` (trap::from_runtime_box), which names no wasm frame. Slower; the cached .cwasm is compiled under the
+ * other configuration, so it is neither read nor written then. */
+static int no_signals(void) {
+  const char *e = getenv("VS_EMBED_NO_SIGNALS");
+  return e && *e && strcmp(e, "0");
+}
 static void make_engine(int winch, int exceptions) {
   wasm_config_t *c = wasm_config_new();
   wasmtime_config_wasm_threads_set(c, true);
@@ -147,6 +156,7 @@ static void make_engine(int winch, int exceptions) {
   wasmtime_config_wasm_exceptions_set(c, exceptions);
   wasmtime_config_max_wasm_stack_set(c, WASM_STACK);
   wasmtime_config_async_stack_size_set(c, 2 * (size_t)WASM_STACK);
+  if (no_signals()) wasmtime_config_signals_based_traps_set(c, false);
   if (winch) wasmtime_config_strategy_set(c, WASMTIME_STRATEGY_WINCH);
   /* VS_MESH_PROFILER=perfmap (as vs/term/hosts/wasmtime/vs-mesh): /tmp/perf-<pid>.map names the JIT frames for perf */
   if (getenv("VS_MESH_PROFILER") && !strcmp(getenv("VS_MESH_PROFILER"), "perfmap"))
@@ -1314,6 +1324,26 @@ static void *session_main(void *arg) {
   } else if (trap) {
     char *m = msg_of(NULL, trap);
     fprintf(stderr, "vs-embed: image trapped: %s\n", m);
+    /* VS_EMBED_TRAP_TRACE=1: the trap's frames, innermost first — `T <depth> <func index> <module offset>` — read
+       against the image's .names (a diagnostic: the frames are wasmtime's, the embedder decides nothing from them) */
+    const char *tt = getenv("VS_EMBED_TRAP_TRACE");
+    if (tt && tt[0] == '1') {
+      wasm_frame_vec_t fr;
+      wasm_trap_trace(trap, &fr);
+      for (size_t i = 0; i < fr.size && i < 64; i++)
+        fprintf(stderr, "vs-embed: T %zu %u %zu\n", i, wasm_frame_func_index(fr.data[i]), wasm_frame_module_offset(fr.data[i]));
+      wasm_frame_vec_delete(&fr);
+      /* … and the memory's state at the trap: `M <pages> <region counter>` — the size in 64 KiB pages and the
+         allocator's region counter (alloc.vs REGION_CTR_OFF, the word at 0: regions claimed, 1 MB each, refused past
+         LAST_SOUND_REGION_SLOT 2046). A counter far past pages / 16 names a claim that reserved without growing. */
+      if (shm) {
+        const uint8_t *mem = wasmtime_sharedmemory_data(shm);
+        size_t msz = wasmtime_sharedmemory_data_size(shm);
+        uint32_t rc = 0;
+        if (mem && msz >= 4) memcpy(&rc, mem, 4);
+        fprintf(stderr, "vs-embed: M %zu %u\n", msz >> 16, rc);
+      }
+    }
     code = 134;
   }
   pthread_mutex_lock(&rows_mu);
@@ -1811,6 +1841,7 @@ int main(int argc, char **argv) {
     else break;
   }
   make_engine(winch, !(bench && winch));
+  if (no_signals()) cwasm = NULL;   /* compiled under the other configuration: neither read nor rewritten */
   if (bench) return bench_main_with(engine);
   if (i >= argc || !dir) {
     fprintf(stderr, "usage: vs-embed [--winch] [--cwasm <file>] [--template <builder.wasm>] [--exec-load link|abi] [--cli] --dir <host>::<guest> [--dir …] [--env N=V …] [-W <flag> …] <image.wasm> <argv…>\n"

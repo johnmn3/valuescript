@@ -3,7 +3,7 @@ vs-pos 1 relative
 345 2 2 11 2 18 vs.analyzer-scope/-sf
 419 2 2 3 14 23
 421 2 3 29 3 52
-493 2 -4 31 -4 98 vs.analyzer-scope/-map-get-off
+493 2 3 15 3 58 vs.analyzer-scope/-map-get-off
 1334 2 2 3 14 23
 1336 2 4 14 4 25
 1349 2 4 9 4 26

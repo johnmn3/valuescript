@@ -1742,8 +1742,14 @@
    clolift; boot.vs rec_add names its record so; the loader's vr-row-record(k, R) publishes clo0(R) through that Var), so the
    block's cid is its row R and clo-invoke<k> reaches the row's invoke.d<k> (invoke-defns above: captures first). A cid no
    load published (a lifted def with no row: arity past 3) reads h.V's miss, the name's own fn value — whose cid is the
-   content cid, as before. A session module is loaded, never linked, so THE LINK's mint rule (boot.vs §5.9) never walks this
-   site. MEASURED before (probe a63ab7aa, m7 under VS_UNI_FRAME=why: 0 UNI-GAP, 5/11): six requests threw their closure's
+   content cid, as before. A session module is loaded — and, since THE MACRO LOAD, also dumped and linked into the program:
+   there THE LINK rewrites every constant whose text keys a closure row to the row (boot.vs $lk_dsite, rule (3)), h.V's
+   argument included, so the site is `(if (< cid 65536) cid (clo-cid (h.V cid)))` — the row as it stands in a linked
+   program (what a program's own mint passes), the loader's fn value in the session, where the cid is its name leaf.
+   MEASURED before (the macro lane, image 24f2bb5a): a loaded value def holding closures — java.util.AbstractMap's
+   -methods, which a program's (java.util.HashMap.) composes — linked `i32.const 439 · call var-or-fn-value · i32.load +20`,
+   and the program trapped out of bounds (`(let [m (java.util.HashMap.)] … (.clear m) …)` with a defmacro beside it;
+   eve's flat1 the same, at form268); the shipped builder alone runs it. MEASURED before (probe a63ab7aa, m7 under VS_UNI_FRAME=why: 0 UNI-GAP, 5/11): six requests threw their closure's
    content cid at the chain's wall (`ran-trapped thrown Wasm exception word=82224896 text=clo-3ef319f67bfac53d row=6269`,
    82224896 the cid `i32.const` h8's module passes to u.C0) while the lifted body sat loaded at row 6266. Outside the
    session nothing changes (the records tree's bytes never move)."
@@ -1759,7 +1765,9 @@
                              (if (jw/w5-rung-type? et) (d-box-local cx lw et) lw))))))
           gfi (jw/w5-getvar-fi env)
           cidv (if (and (>= gfi 0) (true? (__vs-session-exec?)))
-                 (cu/dsl-list4 'wasm/i32-load (call-fi cx gfi (cu/dsl-list1 cid)) :offset 20)
+                 (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u cid 65536)
+                   cid
+                   (cu/dsl-list4 'wasm/i32-load (call-fi cx gfi (cu/dsl-list1 cid)) :offset 20))
                  cid)]
       (cu/pair (call-fi cx (+ (jw/mkclo-fi mb) capc) (cu/form-concat (cu/dsl-list1 cidv) caps)) host-type))))
 
@@ -3412,16 +3420,38 @@
 
 (defn d-emit-spread
   "w5-emit-spread: a call wider than the frame's call-direct slots — the arguments conj'd in order onto one kernel
-   vector (vec_create, then vec_conj_off each), then u.d1 over it with the site's leaf \"S &N\" -> [form mt]"
+   vector (vec_create, then vec_conj_off each), then u.d1 over it with the site's leaf \"S &N\" -> [form mt].
+   Under THE SESSION's exec (a record it loads, and dumps for the program's link): `(apply S <the vector>)` — u.d2 of
+   `apply` over S's value read by its CONSTANT name, `(make-fn-value S)` through u.d1, the shape THE LINK reads as a fn
+   value by name (boot.vs $lk_dsite rule (2)). The session's runtime once answered the \"S &N\" leaf itself (program-runtime
+   $ld_spread, which stripped the suffix and read S's value from the COMPUTED name); a computed name reaching
+   prog:lookup-value/L made every mint downstream of its param untrusted, and THE LINK's core walk took the coarse fallback
+   — MEASURED (the macro lane's landing, 2026-11-17): `E 1482 32040 33554433 0` (reason 2, the mint's cid unknown), and with
+   $ld_spread's body stubbed `E 6668 259722 0 0`. The name is static here, so it is passed as such.
+   The text `make-fn-value` is cut from a constant that names no row (a trailing space; a space never occurs in a name):
+   the bare constant keys make-fn-value/1's closure row (THE LINK's rule (3)), so the core's walk took it for a cid a
+   closure can carry, made make-fn-value/1 an arm of invoke.d1, and every value a closure is invoked with became a name
+   fnval mints — MEASURED (2026-11-18, the path boot.vs now prints): pm_serve -> pm_ask -> pcall1 -> apply-value-1/2 ->
+   leg!not-callable -> pthrow_cast -> pstr1 -> cv_prstr -> clo-invoke1 -> invoke/d1 -> make-fn-value/1 -> fnval -> clo0 ->
+   clo-new, `E 1482 32040 33673601 0`. No other constant of the corpus had that text."
   [cx node env vc vj d1]
   (let [argc (jw/ir-call-argc node)
-        soff (jw/w5-spread-off node argc)]
+        soff (jw/w5-spread-off node argc)
+        vecf (loop [i 0 v (call-fi cx vc (cu/dsl-list0))]
+               (if (< i argc)
+                 (recur (inc i) (call-fi cx vj (cu/dsl-list2 v (d-host-operand cx (jw/call-arg node i) env))))
+                 v))]
     (when (< soff 0) (gap! "w5-emit-spread: a call with no static name (the current frame gaps)"))
-    (cu/pair (dcall-form cx (cu/dsl-list1 (loop [i 0 v (call-fi cx vc (cu/dsl-list0))]
-                       (if (< i argc)
-                         (recur (inc i) (call-fi cx vj (cu/dsl-list2 v (d-host-operand cx (jw/call-arg node i) env))))
-                         v)))
-                 soff d1) host-type)))
+    (if (true? (__vs-session-exec?))
+      (let [noff (jw/wasm-intern-str (jw/uni-callee-name node))
+            mfv (jw/wasm-intern-str (subs "make-fn-value " 0 13))   ;; never the bare text: see the docstring
+            aoff (jw/wasm-intern-str "apply")
+            d2 (jw/wu-fi-d2)]
+        (when (or (< noff 0) (< mfv 0) (< aoff 0) (< d2 0))
+          (gap! "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"))
+        (cu/pair (dcall-form cx (cu/dsl-list2 (dcall-form cx (cu/dsl-list1 (__vs-lit-intern noff)) mfv d1) vecf) aoff d2)
+                 host-type))
+      (cu/pair (dcall-form cx (cu/dsl-list1 vecf) soff d1) host-type))))
 
 (defn d-emit-jsobj-fold
   "w5-emit-jsobj-fold: a wide js-obj — an odd count evaluates every operand and ends in (js-obj <last>); an even

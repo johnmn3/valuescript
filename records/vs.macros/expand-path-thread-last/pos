@@ -1,14 +1,4 @@
 == fn
 vs-pos 1 relative
 345 2 1 44 1 70 vs.macros/path-thread
-380 2 -92 7 -92 25
-439 2 -16 17 -16 34 vs.macros/-core-sym
-448 2 -92 7 -92 25
-500 2 -19 9 -19 30
-509 2 -21 7 -21 42
-516 2 -92 7 -92 25
-519 2 -12 13 -12 80 vs.macros/-make-list
-525 2 -13 13 -13 32
-529 2 -92 7 -92 25
-530 2 1 44 1 70 vs.macros/path-thread
 531 0 0 0 0 0

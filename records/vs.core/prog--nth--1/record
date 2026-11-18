@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/prog--nth--1
+source src/vs/core.vs
+span sha256:3fac9b9b213ed0712fb86a7afe5db7c5c4a70580445db92b98d6da7c2e2deb68 122
+module fn fn.wasm sha256:de30833b1b31c4ed480b50824f34bbf77641af554370975cb5e13dad947101c7 456 kind=1
+leaf fn 0 "clojure.lang.ArityException"
+leaf fn 1 "Wrong number of args (1) passed to: nth"
+leaf fn 2 "vs.core/prog-h-throwable"
+leaf fn 3 "throw-error"
+layout none
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

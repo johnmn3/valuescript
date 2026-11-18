@@ -10,12 +10,12 @@ vs-pos 1 relative
 778 2 5 5 50 22 cond
 780 2 8 22 8 48
 871 2 8 18 8 65
-885 2 8 7 12 16
+885 2 -2 25 -2 70
 887 2 9 9 9 33 vs.jit.wasm-numtype/emit-as
-1211 2 8 7 12 16
-1212 2 10 21 10 33
+1211 2 -2 25 -2 70
+1212 2 -8 12 -8 27 vs.jit.wasm-numtype/lit-type
 1225 2 10 9 10 43 vs.jit.wasm-numtype/emit-as
-1551 2 8 7 12 16
+1551 2 -2 25 -2 70
 2323 2 5 5 50 22 cond
 2324 2 15 7 15 23 vs.jit.wasm-numtype/bitwise-op?
 2938 2 5 5 50 22 cond

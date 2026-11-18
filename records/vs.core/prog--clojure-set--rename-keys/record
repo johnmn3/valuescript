@@ -2,36 +2,32 @@ vs-record 1
 name vs.core/prog--clojure-set--rename-keys
 source src/vs/core.vs
 span sha256:1454c414c977807e6785c04ef0bfff7736cfc0c52b8665bd3c9ea391b990edc9 539
-module fn fn.wasm sha256:84bf5df7cecbca28cd52840b98c9b0a41acf8cdc00214b8ff379b1d7e030cdb5 2536 kind=1
+module fn fn.wasm sha256:1e78771fa8e45c6bbece91b9cfe451d4cef4b2f2abe25a610dadb54b169e9ab7 1907 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--next"
 leaf fn 3 "vs.core/prog--first"
 leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/prog--nth--3"
-leaf fn 6 "vs.core/rt-map?"
-leaf fn 7 "vs.core/rt-set?"
-leaf fn 8 "vs.core/rt-coll-map-dissoc"
-leaf fn 9 "vs.core/rt-typed-kind"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.core/prog-h-rec-dissoc"
-leaf fn 12 "java.lang.ClassCastException"
-leaf fn 13 "class "
-leaf fn 14 "vs.core/prog-h-class-name"
-leaf fn 15 "vs.core/rt-scat"
-leaf fn 16 " cannot be cast to class clojure.lang.IPersistentMap"
-leaf fn 17 "vs.core/prog-h-throwable"
-leaf fn 18 "throw-error"
-leaf fn 19 "vs.core/prog--contains?--2"
-leaf fn 20 "vs.core/rt-text?"
-leaf fn 21 "vs.core/rt-str-char-at"
-leaf fn 22 "vs.core/-c2-get3"
-leaf fn 23 "vs.core/line-view?"
-leaf fn 24 "vs.core/line-view-vec"
-leaf fn 25 "vs.core/rt-passoc"
-leaf fn 26 " cannot be cast to class clojure.lang.Associative"
+leaf fn 6 "vs.core/prog--dissoc--2"
+leaf fn 7 "vs.core/prog--contains?--2"
+leaf fn 8 "vs.core/rt-text?"
+leaf fn 9 "vs.core/rt-str-char-at"
+leaf fn 10 "vs.core/-c2-get3"
+leaf fn 11 "vs.core/line-view?"
+leaf fn 12 "vs.core/line-view-vec"
+leaf fn 13 "vs.core/rt-passoc"
+leaf fn 14 "vs.core/rt-map?"
+leaf fn 15 "vs.core/rt-set?"
+leaf fn 16 "java.lang.ClassCastException"
+leaf fn 17 "class "
+leaf fn 18 "vs.core/prog-h-class-name"
+leaf fn 19 "vs.core/rt-scat"
+leaf fn 20 " cannot be cast to class clojure.lang.Associative"
+leaf fn 21 "vs.core/prog-h-throwable"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.core/flat-promote"
 inline vs.core/prog--assoc--3
-inline vs.core/prog--dissoc--2
 inline vs.core/prog--get--3
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

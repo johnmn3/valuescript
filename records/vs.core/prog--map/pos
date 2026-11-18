@@ -1,17 +1,12 @@
 == fn
 vs-pos 1 relative
-339 2 2 7 2 33 vs.core/prog-h-async-iterable?
-411 2 -12 88 -12 95
-423 2 2 7 2 33 vs.core/prog-h-async-iterable?
-465 2 -8 25 -8 73
-477 2 -3 60 -3 67
-482 2 -8 25 -8 73
-490 2 -7 76 -7 92
-495 2 2 7 2 33 vs.core/prog-h-async-iterable?
-502 2 -7 29 -7 42
-507 2 2 7 2 33 vs.core/prog-h-async-iterable?
+339 2 -7 67 -7 74 vs.core/prog-h-async-iterable?
+430 2 -7 76 -7 92
+521 2 -8 53 -8 70
+525 2 -7 76 -7 92
+561 2 -7 67 -7 74 vs.core/prog-h-async-iterable?
 647 2 2 3 2 85
-649 2 2 34 2 61
+649 2 -15 23 -15 40
 660 2 2 3 2 85
 661 2 2 62 2 84
 680 2 2 3 2 85

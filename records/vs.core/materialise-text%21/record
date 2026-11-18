@@ -1,0 +1,31 @@
+vs-record 1
+name vs.core/materialise-text!
+source src/vs/core.vs
+span sha256:9f1f6d8e4457eea6995e826e261deb4b1a94a5678cb69fa766213210d2ae7641 365
+module fn fn.wasm sha256:a4a72e60095c0b386fc40bcba37f5ae4542429097218f1264e8f70f2228fb4bb 2229 kind=1
+leaf fn 0 "vs.core/rt-struct-get"
+leaf fn 1 "vs.core/rt-atom-peek"
+leaf fn 2 "vs.core/rt-raw?"
+leaf fn 3 "vs.core/rt-str?"
+leaf fn 4 "vs.core/rt-sym?"
+leaf fn 5 "vs.core/rt-kw?"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "vs.core/file-range-shape"
+leaf fn 8 " vs-file-range-word"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 " vs-file-range-lay"
+leaf fn 11 "vs.core/rt-struct-alloc-t"
+leaf fn 12 "vs.core/rt-struct-set-mut"
+leaf fn 13 "vs.core/fr-materialise-text"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "vs.core/rt-epoch-pin"
+leaf fn 16 "vs.core/prog-h-state-cas-fn"
+leaf fn 17 "vs.core/rt-try3"
+leaf fn 18 "vs.core/rt-epoch-unpin"
+leaf fn 19 "vs.core/rt-thrown?"
+leaf fn 20 "vs.core/rt-rethrow"
+inline vs.core/deferred-text-range
+inline vs.core/prog--compare-and-set!--3
+inline vs.core/prog--string?--1
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

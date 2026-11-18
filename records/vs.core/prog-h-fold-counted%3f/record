@@ -1,0 +1,9 @@
+vs-record 1
+name vs.core/prog-h-fold-counted?
+source src/vs/core.vs
+span sha256:b3b856a636abf7ead460bc96f0ce802bd72696b418d3c041504f23822affbba5 70
+module fn fn.wasm sha256:2db29b4f73d36cb5d3b490631faa6c22d7fe6f66ab4620f53060573b3eaa1e56 478 kind=1
+leaf fn 0 "vs.core/rt-vec?"
+leaf fn 1 "vs.core/line-view?"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

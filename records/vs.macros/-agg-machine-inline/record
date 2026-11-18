@@ -1,41 +1,41 @@
 vs-record 1
 name vs.macros/-agg-machine-inline
 source src/vs/macros.vs
-span sha256:6081d6bc1eaaa09dc106690edf74f0dab57180775f9074e3a29c7e30b0e06d39 2877
-module fn fn.wasm sha256:5293f814dbc0c52b89893779f51b44cfc08d5514bc096e0eea460cc07737538e 11184 kind=1
+span sha256:90f1f4df1892ea222aa8a8d95deec389b234d98c49180cd2d521babb9678552b 2426
+module fn fn.wasm sha256:73dfce13522ae145767ced6ac01f38ae9d4c2ed4d5132c6428d3878eb6dd46bd 9927 kind=1
 leaf fn 0 "vs.macros/-fnth"
-leaf fn 1 "h"
+leaf fn 1 "kb"
 leaf fn 2 "__agg"
 leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "slot"
-leaf fn 6 "slot2"
-leaf fn 7 "w__agg"
-leaf fn 8 "_"
-leaf fn 9 "ld64"
-leaf fn 10 "vs.ThreadUnsafePscr"
-leaf fn 11 "vs.kernel-collections/reader_accum_new"
-leaf fn 12 "vs.kernel-collections/reader_accum_push"
-leaf fn 13 "vs.form-runtime/isVector"
-leaf fn 14 "vs.form-runtime/isList"
-leaf fn 15 "vs.form-runtime/formCount"
-leaf fn 16 "vs.form-runtime/makeList"
-leaf fn 17 "let"
+leaf fn 5 "kl"
+leaf fn 6 "slot"
+leaf fn 7 "o"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "w__agg"
+leaf fn 10 "_"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "ld64"
+leaf fn 13 "vs.ThreadUnsafePscr"
+leaf fn 14 "vs.form-runtime/isVector"
+leaf fn 15 "vs.form-runtime/isList"
+leaf fn 16 "vs.form-runtime/formCount"
+leaf fn 17 "vs.form-runtime/makeList"
 leaf fn 18 "vs.macros/-agg-combine"
-leaf fn 19 "vs.form-runtime/makeVector"
-leaf fn 20 "do"
-leaf fn 21 "st64!"
-leaf fn 22 "vs.macros/-list5"
-leaf fn 23 "commit!"
-leaf fn 24 "reserve!"
-leaf fn 25 "if"
-leaf fn 26 "identical?"
-leaf fn 27 "clojure.core"
-leaf fn 28 "deopt"
-leaf fn 29 "hash-key"
-leaf fn 30 "probe"
-leaf fn 31 "<"
+leaf fn 19 "do"
+leaf fn 20 "st64!"
+leaf fn 21 "vs.macros/-list5"
+leaf fn 22 "let"
+leaf fn 23 "key-base"
+leaf fn 24 "clojure.core"
+leaf fn 25 "key-len"
+leaf fn 26 "probe"
+leaf fn 27 "vs.form-runtime/makeVector"
+leaf fn 28 "if"
+leaf fn 29 "="
+leaf fn 30 "<"
 inline vs.macros/-acc-push
+inline vs.macros/-acc0
 inline vs.macros/-acc1
 inline vs.macros/-agg-pscr
 inline vs.macros/-agg-t
@@ -43,9 +43,8 @@ inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-list4
-inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-vec2
 layout value
-minter 50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573 cutoff=296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

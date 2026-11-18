@@ -1,0 +1,11 @@
+form-nth
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+str
+vs.analyzer/f6-direct-bound?
+vs.analyzer/f6-direct-def-ent
+vs.analyzer/f6-direct-flag?
+vs.macros/defn-core
+vs.macros/or-core

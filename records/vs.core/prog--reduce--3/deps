@@ -1,12 +1,16 @@
 *
 +
 <
+vs.core/file-range?
+vs.core/flat-map-reduce
+vs.core/flat-map?
 vs.core/frame-slot-offset
 vs.core/line-range?
 vs.core/prog--first
 vs.core/prog--next
 vs.core/prog--seq
 vs.core/prog-h-gen-kind
+vs.core/prog-h-jview
 vs.core/prog-h-kv-map?
 vs.core/prog-h-lzk
 vs.core/prog-h-reduce-gen

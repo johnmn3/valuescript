@@ -1,4 +1,4 @@
-vs.core/prog--str--5
-vs.core/prog-h-str1
-vs.core/rt-scat
+vs.core/prog-h-str1n
+vs.core/rt-scatn
+vs.core/rt-text?
 vs.macros/defn-core

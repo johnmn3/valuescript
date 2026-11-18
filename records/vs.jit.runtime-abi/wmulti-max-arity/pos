@@ -1,19 +1,13 @@
 == fn
 vs-pos 1 relative
 345 2 2 11 2 27 vs.jit.runtime-abi/arity-count
-430 2 -264 94 -264 106
-437 2 2 11 2 27 vs.jit.runtime-abi/arity-count
 515 2 2 3 6 13
 517 2 3 5 6 12
-522 2 -264 120 -264 132
-528 2 3 5 6 12
-547 2 -257 9 -257 64 or
+547 2 4 11 4 18
 580 2 4 7 6 11
-582 2 -16 44 -16 77
-584 2 -264 133 -264 145
-593 2 -16 44 -16 77
+582 2 -24 5 -24 36
 594 2 5 46 5 62 vs.jit.runtime-abi/arity-nth
-652 2 -274 108 -274 120 vs.jit.runtime-abi/param-count
+652 2 5 33 5 63 vs.jit.runtime-abi/param-count
 824 2 5 24 5 84
 826 2 5 69 5 77
 887 2 5 65 5 83

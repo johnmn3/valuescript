@@ -1,0 +1,14 @@
+=
+form-count
+form-nth
+form-vector?
+nil?
+vs.analyzer/rd-fc-clean?
+vs.analyzer/rd-fc-fn
+vs.analyzer/rd-fc-plain?
+vs.analyzer/rd-fc-ps
+vs.analyzer/rd-fc-read
+vs.analyzer/rd-fc-row-body
+vs.analyzer/rd-fc-subst
+vs.analyzer/rd-fc-tpl-mapv
+vs.macros/defn-core

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/rd-count
+source src/vs/analyzer.vs
+span sha256:114ea1f8eccb4dc29fe7e14b01462dce6c2802bddcc639c28b209f833ed26f77 300
+module fn fn.wasm sha256:392734246622940eb09f4c0aa9c351d1afc387c41bc4d470f8ab09efbe925b25 1538 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/form-set?"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/rd-count"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

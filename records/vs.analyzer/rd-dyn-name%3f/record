@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/rd-dyn-name?
+source src/vs/analyzer.vs
+span sha256:3c6742724968196370afef762cc1f7222c7fa6bc74a6f73e6895b22f7deb00f2 305
+module fn fn.wasm sha256:2dce21976e54b6ac56330c1e8d93a89e604dc7a2cd832e98fa7f60785b7f43e0 1829 kind=1
+leaf fn 0 "eval"
+leaf fn 1 "values-equal"
+leaf fn 2 "resolve"
+leaf fn 3 "ns-resolve"
+leaf fn 4 "requiring-resolve"
+leaf fn 5 "find-var"
+leaf fn 6 "intern"
+leaf fn 7 "ns-interns"
+leaf fn 8 "ns-map"
+leaf fn 9 "ns-publics"
+leaf fn 10 "ns-refers"
+leaf fn 11 "load-string"
+leaf fn 12 "load-file"
+leaf fn 13 "load-reader"
+leaf fn 14 "load"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

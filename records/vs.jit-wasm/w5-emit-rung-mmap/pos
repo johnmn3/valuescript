@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-353 2 2 11 2 28 vs.jit-wasm/call-arg
+353 2 -3 99 -3 114 vs.jit-wasm/w5-op
 410 2 2 3 19 58
 412 2 3 12 3 30
 423 2 3 9 3 36

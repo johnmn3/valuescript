@@ -1,4 +1,6 @@
 =
+vs.core/file-range?
+vs.core/fr-materialise-lines
 vs.core/line-view?
 vs.core/prog--partition-all--2
 vs.core/prog-h-fold-slices-of

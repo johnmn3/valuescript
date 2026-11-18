@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/f6-fwd-chains
+source src/vs/analyzer.vs
+span sha256:61ad7c817abda74a8d4cf69f13d627a2595c2bed0ac7eff60d23d9494e498c02 30
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

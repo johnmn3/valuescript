@@ -1,0 +1,7 @@
+=
+vs.macros/-list1
+vs.macros/-list2
+vs.macros/-sym
+vs.macros/-val-eq
+vs.macros/cond-core
+vs.macros/defn-core

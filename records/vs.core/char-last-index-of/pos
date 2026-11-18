@@ -1,5 +1,6 @@
 == fn
 vs-pos 1 relative
-327 2 1 50 1 91 vs.core/prog--clojure-string--last-index-of
+327 2 0 27 0 82 vs.core/prog-h-cs-cidx
+416 2 1 50 1 91 vs.core/prog--clojure-string--last-index-of
 653 2 1 32 1 92 vs.core/prog-h-cs-cidx
 761 0 0 0 0 0

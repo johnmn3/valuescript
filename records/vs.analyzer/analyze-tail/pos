@@ -3,9 +3,9 @@ vs-pos 1 relative
 348 2 2 11 2 40 vs.analyzer/accumulator-count
 577 2 2 3 6 15
 579 2 3 5 6 14
-628 2 -10 20 -10 38
+628 2 3 24 3 42
 635 2 3 5 6 14
-665 2 4 11 4 18
+665 2 -11 11 -11 32 vs.analyzer/accumulator-count
 677 2 4 7 6 13
 679 2 5 16 5 23
 691 2 4 7 6 13

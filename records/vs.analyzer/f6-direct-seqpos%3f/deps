@@ -1,0 +1,14 @@
+-
+>
+deref
+form-count
+form-list?
+form-nth
+form-vector?
+vs.analyzer/f1-core-head?
+vs.analyzer/f6-direct-is-sym?
+vs.analyzer/f6-direct-seq-head?
+vs.analyzer/f6-direct-seqpos-kids?
+vs.analyzer/f6-walk-ns
+vs.macros/cond-core
+vs.macros/defn-core

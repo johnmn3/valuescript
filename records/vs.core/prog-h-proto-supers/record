@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-proto-supers
 source src/vs/core.vs
 span sha256:804d8d232e6068fa69ca08969c13c4389546b54625b641d3aa94f801db2ef197 2107
-module fn fn.wasm sha256:52568ac3cc072abe547b17a07ac04b50188a61ab08d0b346beef02535d4a8d8a 3642 kind=1
+module fn fn.wasm sha256:c61f07111f4846039ec32e5d66859c55b49ae66b02bebb63252b4c6652110d2b 3295 kind=1
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "values-equal"
 leaf fn 2 "clojure.lang.IRecord"
@@ -56,11 +56,7 @@ leaf fn 49 "clojure.lang.IType"
 leaf fn 50 " vs-supers"
 leaf fn 51 "vs.core/rt-var-find"
 leaf fn 52 "vs.core/rt-call1"
-leaf fn 53 "vs.core/rt-items"
-leaf fn 54 "vs.core/rt-lix"
-leaf fn 55 "vs.core/rt-hof-len"
-leaf fn 56 "vs.core/rt-hof-at"
-inline vs.core/prog--into
+leaf fn 53 "vs.core/prog--into"
 inline vs.core/prog-h-throwable?
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

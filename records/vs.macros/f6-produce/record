@@ -1,0 +1,29 @@
+vs-record 1
+name vs.macros/f6-produce
+source src/vs/macros.vs
+span sha256:078c804ad886c5aa9e5e3052e42d1e3c0cada64cba9db8ec3b332838f256bd32 1075
+module fn fn.wasm sha256:77ef6d6f550e087e3c079843ffaeb5c4ce26f1d64f898838a2bb8bc829bbc44d 3223 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.macros/f6-xf-spell"
+leaf fn 2 "refuse"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "rt-reduce"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.reader-host/keyword"
+leaf fn 7 "none"
+leaf fn 8 "vs.macros/-list6"
+leaf fn 9 "vs.macros/-defined?"
+leaf fn 10 "fn?"
+leaf fn 11 "vs.form-runtime/isNumberForm"
+leaf fn 12 "_meta"
+leaf fn 13 "aget"
+leaf fn 14 "aset"
+leaf fn 15 "vs.macros/f6-walk-top"
+inline vs.macros/-js-get
+inline vs.macros/-js-obj?
+inline vs.macros/-kw
+inline vs.macros/-obj-set
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

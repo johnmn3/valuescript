@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/f6-direct-seqpos?
+source src/vs/analyzer.vs
+span sha256:fdefe0ae45984d84ac7aca0e1babc3677b59b9b7cfca4e32394d9d7f98e288f4 859
+module fn fn.wasm sha256:02abbd3c4f3cb3e28c47b19c01336eb82a81c9f68f372d77e5db28dfa08cc1ba 3552 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/f6-walk-ns"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/f6-direct-seq-head?"
+leaf fn 7 "->>"
+leaf fn 8 "vs.analyzer/f1-core-head?"
+leaf fn 9 "greater-than"
+leaf fn 10 "vs.analyzer/f1-form-locals"
+leaf fn 11 "vs.analyzer/f6-direct-seqpos?"
+inline vs.analyzer/f6-direct-is-sym?
+inline vs.analyzer/f6-direct-seqpos-kids?
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

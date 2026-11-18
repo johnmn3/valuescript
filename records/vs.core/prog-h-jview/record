@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/prog-h-jview
+source src/vs/core.vs
+span sha256:86e6ff6d5bb7d7658e969632dabe087eeed66bedfce82420904eeff7ee887aa7 190
+module fn fn.wasm sha256:bd7b5f4180b27977eb8d724092dcbddd67be0bc11af57e629076214e2c5d66b7 786 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 " vs-jview"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-call1"
+layout value
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246 cutoff=b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

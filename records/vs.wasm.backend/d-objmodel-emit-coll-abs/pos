@@ -2,4 +2,6 @@
 vs-pos 1 relative
 348 2 2 27 2 47
 384 2 2 3 2 52 vs.wasm.backend/d-w6k-emit-coll-abs
+449 2 -191 26 -190 137
+453 2 2 3 2 52 vs.wasm.backend/d-w6k-emit-coll-abs
 483 0 0 0 0 0

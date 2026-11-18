@@ -1,0 +1,4 @@
+vs.analyzer/accumulator-3
+vs.analyzer/make-vector
+vs.analyzer/rd-record-e!
+vs.macros/defn-core

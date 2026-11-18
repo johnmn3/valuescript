@@ -1,0 +1,67 @@
+vs-record 1
+name vs.analyzer/rd-site-form-chunk
+source src/vs/analyzer.vs
+span sha256:568a6251c3ced34eba2ef8183d0ab1ee0257fa71693fac98067a3aeca53c191c 2831
+module fn fn.wasm sha256:3886cf314263f73d6ed84a97a36f9446f413cb4179f217eb036178550bc8d704 3847 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/accumulator-5"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 5 "n__f6"
+leaf fn 6 "s__f6"
+leaf fn 7 "fb__row"
+leaf fn 8 "m__row"
+leaf fn 9 "if"
+leaf fn 10 "let"
+leaf fn 11 "vs.analyzer/accumulator-1"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "integer?"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "<"
+leaf fn 16 "vs.analyzer/accumulator-3"
+leaf fn 17 "vs.analyzer/accumulator-4"
+leaf fn 18 "file-range?"
+leaf fn 19 "vs.core"
+leaf fn 20 "vs.analyzer/rd-idents"
+leaf fn 21 "__row-run"
+leaf fn 22 "nil?"
+leaf fn 23 "fn"
+leaf fn 24 "vs.analyzer/reader-accum-new"
+leaf fn 25 "vs.analyzer-scope/nsc-name"
+leaf fn 26 "vs.analyzer/rd-force-form"
+leaf fn 27 "vs.analyzer/accumulator-6"
+leaf fn 28 "(def __row-tk nil) (def __row-mk (fn [a b c d] [a b c d])) "
+leaf fn 29 "(def __row-tk \""
+leaf fn 30 "\") (def __row-mk "
+leaf fn 31 ") "
+leaf fn 32 "str"
+leaf fn 33 "vs.analyzer/rd-helper-text"
+leaf fn 34 "vs.reader/read-string-all"
+leaf fn 35 "form-count"
+leaf fn 36 "do"
+leaf fn 37 "vs.macros/f6-cap-defn"
+leaf fn 38 "site: "
+leaf fn 39 " takes the streamed row fold over "
+leaf fn 40 " ("
+leaf fn 41 " helper forms)"
+leaf fn 42 "vs.analyzer/rd-trace-mode"
+leaf fn 43 "lookup-value"
+leaf fn 44 "deref"
+leaf fn 45 "values-equal"
+leaf fn 46 "VS_ROW_TRACE"
+leaf fn 47 "System/getenv"
+leaf fn 48 "1"
+leaf fn 49 "reset!"
+leaf fn 50 "VS_ROW_TRACE "
+leaf fn 51 "println"
+inline vs.analyzer/f6-direct-core
+inline vs.analyzer/f6-direct-l2
+inline vs.analyzer/f6-direct-l3
+inline vs.analyzer/f6-direct-l4
+inline vs.analyzer/f6-direct-sym
+inline vs.analyzer/rd-helper-forms
+inline vs.analyzer/rd-row-vars
+inline vs.analyzer/rd-trace!
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

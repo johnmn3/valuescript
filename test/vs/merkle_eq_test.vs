@@ -104,14 +104,21 @@
 (defrecord R [a])
 (deftype T [a])
 
-;; a record and a deftype carry their kind outside the seal (the root's metadata word): never seal-decided, nested too
+;; a record carries its kind outside the seal (the root's metadata word): never seal-decided, nested too. A deftype
+;; instance (a fixed-layout struct block) is a value sealed by its type and its fields (lane M struct-defect,
+;; 2026-11-16; the operator's ruling of 2026-11-15: "We have strong equality in VS, with merkle hashing everywhere"):
+;; equal fields are `=`, a field apart is not — the two rows below pinned `false` for equal fields before.
 (deftest records-and-deftypes
   (is (= (->R 1) (->R 1)))
   (is (false? (= (->R 1) {:a 1})))
   (is (false? (= [(->R 1)] [{:a 1}])))
   (is (= [(->R 1)] [(->R 1)]))
-  (is (false? (= (T. 1) (T. 1))))
-  (is (false? (= [(T. 1)] [(T. 1)]))))
+  (is (= (T. 1) (T. 1)))
+  (is (= [(T. 1)] [(T. 1)]))
+  (is (false? (= (T. 1) (T. 2))))
+  (is (false? (= [(T. 1)] [(T. 2)])))
+  (is (false? (= (T. 1) (->R 1))))
+  (is (false? (= [(T. 1)] [{:a 1}]))))
 
 ;; set-defer-seal! defers the child images in a parent's slots; the roots are sealed all the same, so a deferred build
 ;; is decided like any other — and a NaN beneath one still steps aside (its bit computed with the deferred image)

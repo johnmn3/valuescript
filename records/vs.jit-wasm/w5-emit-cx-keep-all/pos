@@ -7,11 +7,11 @@ vs-pos 1 relative
 897 2 4 7 6 25 when
 899 2 5 34 5 49 vs.jit-wasm/-vnth
 1847 2 5 17 5 50 vs.jit-wasm/w5-cx-index
-2019 2 5 52 5 113 when
+2019 2 5 9 5 114
 2021 2 5 58 5 66
 2027 2 5 52 5 113 when
 2029 2 5 96 5 111 vs.jit-wasm/-vnth
-2977 2 5 67 5 112 vs.jit-wasm/w5-emit-cx-keep
+2977 2 -1 115 -1 122
 3232 2 5 52 5 113 when
 3238 2 4 7 6 25 when
 3239 2 6 16 6 23

@@ -1,0 +1,8 @@
+vs.core/flat-map-hooks!
+vs.core/flat-map-shape
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-struct-alloc-t
+vs.core/rt-struct-set-mut
+vs.core/rt-var-find
+vs.macros/defn-core

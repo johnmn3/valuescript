@@ -1,0 +1,10 @@
+SEM (clojure.core/seq (clojure.core/concat (clojure.core/list (quote sem.sq1/foo)) (clojure.core/list x) ys))
+SEM (clojure.core/apply clojure.core/vector (clojure.core/seq (clojure.core/concat (clojure.core/list (quote sem.sq1/a)) (clojure.core/list b) c)))
+SEM (clojure.core/apply clojure.core/hash-map (clojure.core/seq (clojure.core/concat (clojure.core/list :k) (clojure.core/list v))))
+SEM (clojure.core/apply clojure.core/hash-set (clojure.core/seq (clojure.core/concat (clojure.core/list s))))
+SEM (clojure.core/list)
+SEM (clojure.core/seq (clojure.core/concat (clojure.core/list (quote if)) (clojure.core/list (quote def)) (clojure.core/list (quote do)) (clojure.core/list (quote clojure.core/let)) (clojure.core/list (quote clojure.core/fn)) (clojure.core/list (quote clojure.core/loop)) (clojure.core/list (quote recur)) (clojure.core/list (quote quote)) (clojure.core/list (quote var)) (clojure.core/list (quote &)) (clojure.core/list (quote clojure.core/inc)) (clojure.core/list (quote clojure.core/str)) (clojure.core/list (quote sem.sq1/user-fn)) (clojure.core/list (quote other.ns/thing))))
+SEM (clojure.core/seq (clojure.core/concat (clojure.core/list 1) (clojure.core/list :k) (clojure.core/list "s") (clojure.core/list \c) (clojure.core/list (quote nil)) (clojure.core/list (quote true)) (clojure.core/list 2.5)))
+SEM x
+SEM (clojure.core/seq (clojure.core/concat (clojure.core/list (quote sem.sq1/a)) (clojure.core/list (clojure.core/seq (clojure.core/concat (clojure.core/list (quote sem.sq1/b)) (clojure.core/list c)))) (d e)))
+EXIT 0

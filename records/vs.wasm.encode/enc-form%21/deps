@@ -5,6 +5,7 @@
 >
 >=
 bit-and
+bit-shift-right
 count
 dec
 inc
@@ -54,11 +55,17 @@ vs.wasm.encode/local-index
 vs.wasm.encode/local-type
 vs.wasm.encode/mem-align-of
 vs.wasm.encode/mem-offset
+vs.wasm.encode/mem-opt
 vs.wasm.encode/mem-type
 vs.wasm.encode/mx-row
 vs.wasm.encode/number-form?
+vs.wasm.encode/pfx!
 vs.wasm.encode/refuse!
 vs.wasm.encode/seq!
+vs.wasm.encode/simd-binop-subop
+vs.wasm.encode/simd-in
+vs.wasm.encode/simd-out
+vs.wasm.encode/simd-subop
 vs.wasm.encode/sleb-dec!
 vs.wasm.encode/sleb-hex!
 vs.wasm.encode/st-ks?

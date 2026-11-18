@@ -1,0 +1,15 @@
+vs-record 1
+name vs.macros/-f1-fn-binds?
+source src/vs/macros.vs
+span sha256:02c7b36e29eee2220a2814aa09156b6de9ea3b7b3aa0d08d3533adea299943a2 667
+module fn fn.wasm sha256:b4bf0ee6d2f1e781e464842f58899efac0105e65f09755f9a93a79665d3ab834 1825 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.form-runtime/isVector"
+leaf fn 3 "vs.macros/-f1-mentions?"
+leaf fn 4 "vs.form-runtime/isList"
+leaf fn 5 "greater-than"
+leaf fn 6 "vs.macros/-strict-eq"
+inline vs.macros/-val-eq
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

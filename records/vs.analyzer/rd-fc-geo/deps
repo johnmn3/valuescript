@@ -1,0 +1,7 @@
+deref
+form-nth
+nil?
+str
+vs.analyzer/rd-fc-rt
+vs.analyzer/rd-fc-tpl-geo
+vs.macros/defn-core

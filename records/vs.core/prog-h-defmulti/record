@@ -3,7 +3,7 @@ name vs.core/prog-h-defmulti
 source src/vs/core.vs
 span sha256:c58e0f25f4f77f716a84d452d48621d875348665b86bb8ce9e57c52e98677750 554
 module fn fn.wasm sha256:0bbbb258c51bb1b587d8351ae1728a47aed9b8b0236e5115070b9456cd55bdf3 2108 kind=1
-module clo-655e675d44420e70 clo-655e675d44420e70.wasm sha256:b1b20a6f93fd0e7c057c2dcf023924891e66397c1e3d5f6475f5a55591934f05 359 kind=1 cid=clo-655e675d44420e70 capc=1 argc=1
+module clo-655e675d44420e70 clo-655e675d44420e70.wasm sha256:c42a50d84395cf1292a776b2bdca1e4beb14a12c3204f708ad1cde390080f6b9 914 kind=1 cid=clo-655e675d44420e70 capc=1 argc=1
 leaf fn 0 "vs.core/rt-var-row?"
 leaf fn 1 "vs.core/rt-var-root"
 leaf fn 2 "vs.core/rt-nil?"
@@ -32,9 +32,25 @@ leaf fn 24 "identity"
 leaf fn 25 "clo-655e675d44420e70"
 leaf fn 26 "vs.core/rt-vfn"
 leaf fn 27 "vs.core/rt-mfn-new"
-leaf clo-655e675d44420e70 0 "vs.core/prog-h-mm-dispatch"
+leaf clo-655e675d44420e70 0 "vs.core/deref"
+leaf clo-655e675d44420e70 1 "vs.core/prog--nth--2"
+leaf clo-655e675d44420e70 2 "vs.core/rt-accnew"
+leaf clo-655e675d44420e70 3 "vs.core/prog-h-hof-applyv"
+leaf clo-655e675d44420e70 4 "vs.core/prog-h-mm-best"
+leaf clo-655e675d44420e70 5 "vs.core/rt-seqat"
+leaf clo-655e675d44420e70 6 "No method in multimethod '"
+leaf clo-655e675d44420e70 7 "' for dispatch value: "
+leaf clo-655e675d44420e70 8 "vs.core/vs-pr-str"
+leaf clo-655e675d44420e70 9 "vs.core/prog--str--4"
+leaf clo-655e675d44420e70 10 "vs.core/rt-map0"
+leaf clo-655e675d44420e70 11 "\x02:vs-type"
+leaf clo-655e675d44420e70 12 "java.lang.IllegalArgumentException"
+leaf clo-655e675d44420e70 13 "vs.core/rt-passoc"
+leaf clo-655e675d44420e70 14 "\x02:message"
+leaf clo-655e675d44420e70 15 "throw-error"
 inline vs.core/prog-h-defonce-rooted?
+inline vs.core/prog-h-mm-dispatch
 inline vs.core/prog-h-mm-state0
 inline vs.core/prog-h-throwable
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f cutoff=e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,7ef0932c706badf967b51e0f07c227929a3aeacb63e347f493508942281f268b,6dfaae213161917faaab6382969c11bce09b663fb3d5448845aebfee5944530e,b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a,42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

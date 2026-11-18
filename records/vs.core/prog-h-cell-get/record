@@ -6,4 +6,4 @@ module fn fn.wasm sha256:948e407abbeb0dd880ed09622672910c60a1ff3fb7896068bd7b1f4
 leaf fn 0 "vs.core/-volatile?"
 leaf fn 1 "js/kr.runtime_deref"
 layout value
-minter 756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

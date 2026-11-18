@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/deferred-text?
+source src/vs/core.vs
+span sha256:6fb8f10eb9710b631805c7ca0bf644b46b14a17aa00669811b887733e57f00f5 167
+module fn fn.wasm sha256:50be5253ec44a0eb425ac5c3bfd9f22a017de6164a787ceee4f22dc802e6f61c 1061 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/prog-h-tuple?"
+leaf fn 2 " vs-deferred-text?"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-truthy?"
+inline vs.core/prog-h-struct?
+layout value collection
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

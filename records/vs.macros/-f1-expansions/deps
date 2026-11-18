@@ -1,0 +1,12 @@
++
+<
+reader-symbol-name
+vs.form-runtime/formCount
+vs.macros/-acc-push
+vs.macros/-acc0
+vs.macros/-f1-covered?
+vs.macros/-f1-defn-tail
+vs.macros/-fnth
+vs.macros/-make-vector
+vs.macros/and-core
+vs.macros/defn-core

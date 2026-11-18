@@ -1,5 +1,6 @@
 =
 >=
+deref
 form-count
 form-nth
 nil?
@@ -10,6 +11,7 @@ reader-symbol?
 vs.analyzer-scope/nsc-defs-has?
 vs.analyzer-scope/nsc-resolve
 vs.analyzer/java-lowering?
+vs.analyzer/rd-slurp-arm
 vs.analyzer/scope-local
 vs.analyzer/string-form?
 vs.macros/and-core

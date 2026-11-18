@@ -1,0 +1,16 @@
+=
+form-list?
+form-map?
+form-nth
+form-vector?
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/f6-apar-binder-binds?
+vs.analyzer/f6-apar-uses-children
+vs.analyzer/f6-direct-head
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,23 +1,33 @@
 == fn
 vs-pos 1 relative
 356 2 2 7 2 26 vs.analyzer/lu-live-lit?
-444 2 -15 38 -15 45
-539 2 2 7 2 26 vs.analyzer/lu-live-lit?
-546 2 -24 31 -24 53
-557 2 -18 29 -18 54
-563 2 -24 31 -24 53
-942 2 2 7 2 26 vs.analyzer/lu-live-lit?
+368 2 -71 117 -71 124
+415 2 -71 58 -71 149 vs.analyzer/lu-max
+420 2 -71 117 -71 124
+441 2 2 7 2 26 vs.analyzer/lu-live-lit?
+485 2 -18 32 -18 51 vs.analyzer/lu-max
+490 2 2 7 2 26 vs.analyzer/lu-live-lit?
+546 2 -71 106 -71 125
+551 2 2 7 2 26 vs.analyzer/lu-live-lit?
+601 2 -71 72 -71 95 vs.analyzer/lu-x?
+610 2 2 7 2 26 vs.analyzer/lu-live-lit?
 1023 2 2 3 6 9
 1025 2 3 13 3 30
-1111 2 -25 25 -25 78 and
-1113 2 4 53 4 92
+1111 2 3 5 5 108
+1113 2 -71 50 -71 57
+1117 2 4 53 4 92
 1209 2 4 33 4 103
 1221 2 4 18 5 106 vs.analyzer/accumulator-2
 1223 2 5 37 5 44
 1318 2 5 33 5 105
 1325 2 5 75 5 93
 1332 2 5 62 5 103 vs.analyzer/mx-acc-onto
-1334 2 -26 27 -26 42
+1362 2 -68 51 -68 70 vs.analyzer/lu-max
+1368 2 5 62 5 103 vs.analyzer/mx-acc-onto
+1370 2 -21 68 -21 93 vs.analyzer/lu-x?
+1378 2 -19 95 -19 112
+1459 2 -21 68 -21 93 vs.analyzer/lu-x?
+1488 2 5 62 5 103 vs.analyzer/mx-acc-onto
 1501 2 5 49 5 104
 1508 2 5 33 5 105
 1509 2 4 18 5 106 vs.analyzer/accumulator-2

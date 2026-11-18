@@ -3,7 +3,7 @@ vs-pos 1 relative
 374 2 2 7 2 22 vs.core/prog-h-i32?
 519 2 2 3 4 100
 521 2 3 19 3 73
-531 2 -11 9 -11 27 vs.core/num-long3?
+531 2 3 5 3 105
 557 2 2 3 4 100
 558 2 4 21 4 75
 568 2 4 5 4 99
@@ -11,9 +11,7 @@ vs-pos 1 relative
 581 0 0 0 0 0
 == clo-7f859bdf85715e49
 vs-pos 1 relative
-417 2 2 7 2 22 vs.core/prog-h-i32?
 438 2 3 19 3 73
-540 2 2 7 2 22 vs.core/prog-h-i32?
+540 0 0 0 0 0
 541 2 2 3 4 100
-643 2 2 7 2 22 vs.core/prog-h-i32?
-646 0 0 0 0 0
+643 0 0 0 0 0

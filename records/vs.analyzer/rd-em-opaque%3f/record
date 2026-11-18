@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/rd-em-opaque?
+source src/vs/analyzer.vs
+span sha256:63a268c3a1a05bbacede8932386aba0655327bdadc2f308cd94880d7d8ccf039 441
+module fn fn.wasm sha256:19a4eeb40fa3fc52798119a412e0e26d6c0d94c459fef4fda5ab8c58b370bd03 1774 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "quote"
+leaf fn 2 "values-equal"
+leaf fn 3 "case"
+leaf fn 4 "comment"
+leaf fn 5 "ns"
+leaf fn 6 "var"
+leaf fn 7 "defmacro"
+leaf fn 8 "vs.analyzer/f1-qname"
+leaf fn 9 "clojure.core/"
+leaf fn 10 "vs.analyzer/mx-macro-for-head"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

@@ -2,12 +2,16 @@
 vs-pos 1 relative
 341 2 2 11 2 31
 350 2 2 3 3 73
-352 2 3 9 3 17
+352 2 -2 34 -2 61
 489 2 3 5 3 72
 496 2 3 30 3 46 vs.jit-wasm/w7i-am-gname
+1105 2 -4 35 -4 67
+1177 2 3 30 3 46 vs.jit-wasm/w7i-am-gname
 1354 2 3 24 3 47
 1489 2 3 20 3 71
 1491 2 3 48 3 68 vs.jit-wasm/w7i-am-self-slot
+1735 2 -4 52 -4 66 vs.jit-wasm/w7i-pc-cap
+1828 2 3 48 3 68 vs.jit-wasm/w7i-am-self-slot
 2349 2 3 20 3 71
 2355 2 3 5 3 72
 2356 0 0 0 0 0

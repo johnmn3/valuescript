@@ -38,9 +38,10 @@
   (or (contains? interface-names fqcn) (true? (get (i/class-info fqcn) :interface))))
 
 (defn known?
-  "does the runtime know the class named `fqcn` (built in, registered by a loaded shim, or a known interface)"
+  "does the runtime know the class named `fqcn` (built in, registered by a loaded shim, a known interface, or an array of
+   a component it knows: vs.interop/array-descriptor?)"
   [fqcn]
-  (and (string? fqcn) (or (some? (i/class-info fqcn)) (contains? interface-names fqcn))))
+  (and (string? fqcn) (or (some? (i/class-info fqcn)) (contains? interface-names fqcn) (i/array-descriptor? fqcn))))
 
 (defn forName
   "Class/forName: the Class named `n` when the runtime knows it, else java.lang.ClassNotFoundException"
@@ -87,12 +88,12 @@
              "getSuperclass"    (fn [this] (superclass (class-name this)))
              "getInterfaces"    (fn [this] (mapv i/class-for (vec (get (i/class-info (class-name this)) :interfaces))))
              "isInterface"      (fn [this] (interface? (class-name this)))
-             "isArray"          (fn [this] false)
+             "isArray"          (fn [this] (i/array-descriptor? (class-name this)))
              "isPrimitive"      (fn [this] false)
              "isEnum"           (fn [this] false)
              "isAnnotation"     (fn [this] false)
              "isRecord"         (fn [this] false)
-             "getComponentType" (fn [this] nil)
+             "getComponentType" (fn [this] (let [c (i/array-component-name (class-name this))] (if (nil? c) nil (i/class-for c))))
              "cast"             (fn [this obj] (cast! this obj))
              "desiredAssertionStatus" (fn [this] false)
              "toString"         (fn [this] (str (if (interface? (class-name this)) "interface " "class ") (class-name this)))

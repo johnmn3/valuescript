@@ -1,34 +1,17 @@
 == fn
 vs-pos 1 relative
-341 2 -29 9 -29 16
-345 2 -19 20 -19 39 vs.jit-wasm/w5-ah-base
-369 2 -18 17 -13 24
-394 2 -19 20 -19 39 vs.jit-wasm/w5-ah-base
-400 2 2 11 2 25 vs.jit-wasm/-vcount
-485 2 -44 7 -35 41 vs.jit-wasm/w5-ah-depth
-578 2 2 11 2 25 vs.jit-wasm/-vcount
-591 2 -23 15 -23 122
-598 2 2 11 2 25 vs.jit-wasm/-vcount
-625 2 -17 19 -13 23
-630 2 2 11 2 25 vs.jit-wasm/-vcount
-659 2 -2 48 -2 102
-671 2 2 11 2 25 vs.jit-wasm/-vcount
-690 2 -12 51 -12 60 vs.jit-wasm/-vempty
-700 2 2 11 2 25 vs.jit-wasm/-vcount
-802 2 -24 17 -24 40
-814 2 2 11 2 25 vs.jit-wasm/-vcount
+341 2 2 11 2 25 vs.jit-wasm/-vcount
 847 2 2 3 7 27
-849 2 4 7 7 25 when
+849 2 3 5 7 26
 860 2 4 13 4 20
 893 2 4 7 7 25 when
 895 2 5 9 5 45
 908 2 4 7 7 25 when
 909 2 6 9 6 58
 911 2 6 43 6 57 vs.jit-wasm/-vnth
-1566 2 -2 62 -2 90
-1638 2 6 43 6 57 vs.jit-wasm/-vnth
 1859 2 6 9 6 58
 1866 2 4 7 7 25 when
 1867 2 7 16 7 23
 1879 2 4 7 7 25 when
+1900 2 3 5 7 26
 1901 0 0 0 0 0

@@ -1,0 +1,17 @@
++
+<
+=
+form-count
+form-nth
+nil?
+reset!
+str
+vs.analyzer/accumulator-2
+vs.analyzer/make-vector
+vs.analyzer/rd-fc-ok?
+vs.analyzer/rd-fc-rewrite
+vs.analyzer/rd-fc-rt
+vs.analyzer/rd-trace!
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.macros/defn-core

@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+# vs-session-merge <p.rec> <d.rec> <out.rec>
+#
+# Merge a session's two dump flavors into one program stream (boot.vs $pairlink's
+# program flavor, the grammar link_stream reads):
+#   p.rec  = pair_dump's whole-table stream: bare tag-1 records in table order
+#            (record i <-> m<i>.wasm) + tag-2 closures + tag 0. It carries every
+#            unit's records but NO framing: no tag-3 installs, no tag-6 template
+#            choice, no tag-7 entries -- a program linked from it alone has an
+#            inert _start (MEASURED 2026-11-08, cohost-vs bank 10: the Gate 0
+#            artifact exits 0 silently under the rig run).
+#   d.rec  = ses_wrec's file-unit stream: the file unit's records (a subset of
+#            the table's, each behind a tag-5 rebase) PLUS the framing rows
+#            (tag 3 installs, tag 6, tag 7 entries) for that unit.
+# The merged stream is one run: tag 6 (from d), the tag-1 records and tag-2
+# closures of p (verbatim, table order -- the program reader takes the run's
+# modules positionally, m<k> for record k, and the session dir already holds
+# them under those names), then tag 3 and tag 7 (from d), then tag 0.
+# d's own tag-1 records are dropped: they duplicate p's.
+import sys
+
+def read_leb(b, i):
+    r = 0; s = 0
+    while True:
+        x = b[i]; i += 1
+        r |= (x & 0x7f) << s
+        if not (x & 0x80): return r, i
+        s += 7
+
+def sections(path):
+    """Split a stream into (records_blob, closures_blob, installs_blob,
+    tag6_blob, entries_blob) of verbatim byte ranges (tag byte included)."""
+    b = open(path, 'rb').read()
+    i = 0; recs = []; clos = []; inst = []; t6 = []; ent = []
+    while i < len(b):
+        start = i
+        tag = b[i]; i += 1
+        if tag == 0:
+            break
+        elif tag == 5:            # rebase prefix: belongs to the record after it
+            _, i = read_leb(b, i)
+            rstart = start
+            tag2 = b[i]; i += 1
+            if tag2 != 1: raise SystemExit(f"{path}: tag5 not before a record at {start}")
+            i = record_body(b, i)
+            recs.append(b[rstart:i])
+        elif tag == 1:
+            i = record_body(b, i)
+            recs.append(b[start:i])
+        elif tag == 2:
+            n, i = read_leb(b, i)
+            for _ in range(n):
+                nl, i = read_leb(b, i); i += nl
+                _, i = read_leb(b, i); _, i = read_leb(b, i)
+            clos.append(b[start:i])
+        elif tag == 3:
+            n, i = read_leb(b, i)
+            for _ in range(n):
+                nl, i = read_leb(b, i); i += nl
+                _, i = read_leb(b, i); _, i = read_leb(b, i)
+            inst.append(b[start:i])
+        elif tag == 6:
+            n, i = read_leb(b, i)
+            for _ in range(n):
+                _, i = read_leb(b, i)
+            t6.append(b[start:i])
+        elif tag == 7:
+            n, i = read_leb(b, i)
+            for _ in range(2 * n):
+                _, i = read_leb(b, i)
+            ent.append(b[start:i])
+        else:
+            raise SystemExit(f"{path}: unknown tag {tag} at {start}")
+    return b''.join(recs), b''.join(clos), b''.join(inst), b''.join(t6), b''.join(ent)
+
+def record_body(b, i):
+    # The record grammar as pairlink reads it and as vs-session-renumber
+    # walks it (byte-exact against preserved dumps, cohost-vs banks 5/13):
+    # form, kind, name, then the leaves (each: a leb, a length, the bytes),
+    # then the module length. (An earlier draft of this function read key
+    # slebs and a leaf tree that are not in the format; it desynced on the
+    # first real dump -- "leaf tag 0x65" -- and never parsed anything.)
+    _, i = read_leb(b, i)              # form
+    _, i = read_leb(b, i)              # kind
+    nl, i = read_leb(b, i); i += nl    # name
+    nleaf, i = read_leb(b, i)
+    for _ in range(nleaf):
+        _, i = read_leb(b, i)
+        ln, i = read_leb(b, i); i += ln
+    _, i = read_leb(b, i)              # modlen
+    return i
+
+def main():
+    p_path, d_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
+    p_recs, p_clos, _, _, _ = sections(p_path)
+    _, _, d_inst, d_t6, d_ent = sections(d_path)
+    if not p_recs: raise SystemExit("merge: p stream has no records")
+    if not d_ent: raise SystemExit("merge: d stream has no entry rows (tag 7)")
+    out = d_t6 + p_recs + p_clos + d_inst + d_ent + b'\x00'
+    open(out_path, 'wb').write(out)
+    print(f"merge: {len(out)} B (records+closures from p, tag6 {len(d_t6)} B, installs {len(d_inst)} B, entries {len(d_ent)} B from d)")
+
+if __name__ == '__main__':
+    main()

@@ -20,6 +20,7 @@ vs.jit-wasm/w5-emit-as
 vs.jit-wasm/w5-emit-tail
 vs.jit-wasm/w5-env-put
 vs.jit-wasm/w5-loop-open
+vs.jit-wasm/w5-rng-door-env
 vs.jit-wasm/w5-tail-result-mt
 vs.jit-wasm/w5-value-mt
 vs.jit.wasm-builder/code-end

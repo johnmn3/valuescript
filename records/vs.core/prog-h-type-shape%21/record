@@ -2,16 +2,21 @@ vs-record 1
 name vs.core/prog-h-type-shape!
 source src/vs/core.vs
 span sha256:23fa5c406c0c1f4d33b24a9084743887c7882a4ef1905bbe3e7d7f2e90be1a7e 202
-module fn fn.wasm sha256:4769d4d69b8d37a9473577690a0999316fdd65eebd9654a2369db31a6c4807a0 823 kind=1
+module fn fn.wasm sha256:c4eacb6466417e801961c419d13ba475cdc89469ce1276db01c4344367b7ca59 1230 kind=1
 leaf fn 0 "vs.core/rt-count"
 leaf fn 1 "|"
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "vs.core/-c2-nth2"
 leaf fn 4 ":"
-leaf fn 5 "vs.core/prog-h-str1"
-leaf fn 6 "vs.core/rt-shape-register"
-leaf fn 7 "vs.core/prog-h-type-note!"
-leaf fn 8 "vs.core/prog-h-struct-install!"
+leaf fn 5 "vs.core/rt-text?"
+leaf fn 6 "vs.core/rt-num?"
+leaf fn 7 "vs.core/rt-str1"
+leaf fn 8 "vs.core/deferred-text?"
+leaf fn 9 "vs.core/materialise-text!"
+leaf fn 10 "vs.core/prog-h-str1"
+leaf fn 11 "vs.core/rt-shape-register"
+leaf fn 12 "vs.core/prog-h-type-note!"
+leaf fn 13 "vs.core/prog-h-struct-install!"
 inline vs.core/prog-h-shape-sig
 layout value
-minter 61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

@@ -1,29 +1,30 @@
 vs-record 1
 name vs.analyzer/f6-s1-top
 source src/vs/analyzer.vs
-span sha256:ddac9e5e880dfa7e68775c27dd957c0206c795fb93551424eb64f7d35c67e367 1431
-module fn fn.wasm sha256:e70b13f3d736ff5ef9f5d68169d2735e33e9738d759fb57479229fc3f7100e48 2744 kind=1
+span sha256:687a86e750d5950b79d2ccca204c8b1ef440d7e3f358d6a6b98d502ad7a441d0 1891
+module fn fn.wasm sha256:a9290756f367b26d51e2dc98cdff342a7e1538da36d6c01792fd5b1e8f9d851c 3989 kind=1
 leaf fn 0 "vs.macros/f6-on?"
 leaf fn 1 "vs.macros/f6-site-rf"
 leaf fn 2 "vs.macros/f6-root-lowered?"
 leaf fn 3 "__f6cap"
 leaf fn 4 "str"
-leaf fn 5 "vs.analyzer/f6-emitted"
+leaf fn 5 "vs.analyzer/f6-pa-emitted"
 leaf fn 6 "lookup-value"
 leaf fn 7 "deref"
 leaf fn 8 "vs.analyzer/reader-accum-new"
 leaf fn 9 "vs.analyzer/make-vector"
-leaf fn 10 "form-count"
-leaf fn 11 "js-nth"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.macros/f6-descriptor"
-leaf fn 14 "vs.macros/f6-identity-wrap"
-leaf fn 15 "vs.analyzer/reader-accum-push"
-leaf fn 16 "reset!"
-leaf fn 17 "do"
-leaf fn 18 "vs.reader-host/sym"
-leaf fn 19 "vs.macros/f6-cap-defn"
-leaf fn 20 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/f6-emitted"
+leaf fn 11 "form-count"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.macros/f6-descriptor"
+leaf fn 16 "vs.macros/f6-identity-wrap"
+leaf fn 17 "reset!"
+leaf fn 18 "do"
+leaf fn 19 "vs.reader-host/sym"
+leaf fn 20 "vs.macros/f6-cap-defn"
+leaf fn 21 "vs.analyzer/make-list"
 inline vs.analyzer/agg-join-defs
 layout value
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272 cutoff=756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

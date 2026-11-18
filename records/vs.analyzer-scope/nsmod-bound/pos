@@ -1,13 +1,9 @@
 == fn
 vs-pos 1 relative
 341 2 1 31 1 55
-381 2 -15 77 -15 119 vs.analyzer-scope/-nsmod-mid!
-386 2 1 31 1 55
 414 2 1 23 1 99
-416 2 -15 63 -15 140 vs.analyzer-scope/-nsmod-head!
+416 2 1 61 1 68
 509 2 1 57 1 98
-511 2 -10 32 -9 118 vs.analyzer-scope/-list-append-off
-515 2 1 57 1 98
 516 2 1 73 1 97
 589 2 1 57 1 98
 590 0 0 0 0 0

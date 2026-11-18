@@ -1,0 +1,6 @@
++
+mmap/i32
+vs.core/flat-varint-at
+vs.core/rt-blob-off
+vs.core/rt-struct-get
+vs.macros/defn-core

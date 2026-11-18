@@ -1,13 +1,13 @@
 vs-record 1
 name vs.wasm.backend/d-rung-fold
 source src/vs/wasm/backend.vs
-span sha256:83f857a621d0495f6c58b8cab69f1ee1b6fc69307e037aaf6f2d9266794c2924 1494
-module fn fn.wasm sha256:d28aabf20d778b14fa74ffe02f58af64ef2f49b0169e7705d181643e28b0264c 2627 kind=1
+span sha256:2976517ab19ca54f3a1f62b207683c0a1c1e6d0f15b7863e1a309b1b3b2e2285 1503
+module fn fn.wasm sha256:2689ace44bd69f5b3d649e1aabeac8b27716db06c5d28fa187d6aac38ed75d21 2633 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "vs.wasm.backend/d-emit-rung"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.jit-wasm/w5-mul-k-side"
-leaf fn 4 "vs.jit-wasm/w5-range-safe?"
+leaf fn 4 "vs.jit-wasm/w5-range-safe-env?"
 leaf fn 5 "\x01wasm\x00+"
 leaf fn 6 "\x01wasm\x00-"
 leaf fn 7 "\x01wasm\x00*"
@@ -18,4 +18,4 @@ leaf fn 11 "\x01wasm\x00f64-convert-i64"
 leaf fn 12 "vs.compiler-utils/dsl-list2"
 inline vs.wasm.backend/d-dbl-op
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

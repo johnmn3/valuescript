@@ -1,0 +1,13 @@
+=
+vs.core/deferred-text-qname
+vs.core/prog--keyword--1
+vs.core/prog--str--2
+vs.core/prog-h-shape-sig
+vs.core/prog-h-type-claim!
+vs.core/prog-h-type-shape!
+vs.core/rt-nil?
+vs.core/rt-str-hash32
+vs.core/rt-struct-shape
+vs.core/rt-var-find
+vs.core/rt-var-set!
+vs.macros/defn-core

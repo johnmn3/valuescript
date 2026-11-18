@@ -1,5 +1,6 @@
 =
 vs.core/-c2-get3
+vs.core/flat-map?
 vs.core/prog-h-host-obj?
 vs.core/prog-h-pred-vec?
 vs.core/rt-fn?

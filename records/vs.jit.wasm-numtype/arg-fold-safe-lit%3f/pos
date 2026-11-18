@@ -1,21 +1,8 @@
 == fn
 vs-pos 1 relative
 341 2 2 8 2 32 vs.jit.wasm-numtype/literal-int-node?
-378 2 -25 26 -25 44 vs.jit.wasm-numtype/env-put
-391 2 2 8 2 32 vs.jit.wasm-numtype/literal-int-node?
 481 2 2 3 2 67 and
-567 2 -111 3 -111 53 or
-587 2 -9 11 -9 23
-599 2 -111 3 -111 53 or
-621 2 -9 3 -3 16
-626 2 -111 3 -111 53 or
-641 2 2 49 2 65 vs.jit.wasm-numtype/lit-value
-897 2 -78 7 -78 16
-899 2 2 33 2 66 vs.jit.wasm-numtype/fold-safe-int?
-965 2 -78 3 -78 42 or
-970 2 2 33 2 66 vs.jit.wasm-numtype/fold-safe-int?
-1081 2 -33 3 -24 42
-1096 2 -32 15 -32 28
-1177 2 2 33 2 66 vs.jit.wasm-numtype/fold-safe-int?
+567 2 2 49 2 65 vs.jit.wasm-numtype/lit-value
+897 2 2 33 2 66 vs.jit.wasm-numtype/fold-safe-int?
 1181 2 2 3 2 67 and
 1185 0 0 0 0 0

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/f6-apar-binder-binds?
+source src/vs/analyzer.vs
+span sha256:d2862db11ecfb610207d81eb7aed153d83e0aec1d53b72b9f61b463214753ec3 579
+module fn fn.wasm sha256:fdcc56c4f6df8e27b0020b01d23e70ce15530ccf925418dd7728a36e7da1dda6 2480 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "values-equal"
+leaf fn 2 "fn*"
+leaf fn 3 "defn"
+leaf fn 4 "defn-"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/f6-direct-extend-fn"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
+leaf fn 10 "let"
+leaf fn 11 "let*"
+leaf fn 12 "loop"
+leaf fn 13 "binding"
+leaf fn 14 "vs.analyzer/f6-direct-syms"
+inline vs.analyzer/f6-direct-bound?
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

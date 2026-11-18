@@ -1,89 +1,50 @@
 == fn
 vs-pos 1 relative
-325 2 3 5 3 26
-347 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
-418 2 3 5 3 26
+325 2 -7 5 -7 38 vs.core/prog-h-demunge-is?
 419 2 2 3 26 13 cond
 427 2 4 5 4 26
-441 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
-443 2 4 5 4 26
-521 2 2 3 26 13 cond
+521 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 529 2 5 5 5 24
-623 2 2 3 26 13 cond
-631 2 2 3 26 13 cond
-725 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
-733 2 -14 5 -14 39 vs.core/prog-h-demunge-is?
-747 2 7 5 7 21
-759 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
-766 2 7 5 7 21
-827 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+623 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
+631 2 6 5 6 22
+725 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
+733 2 7 5 7 21
+827 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 835 2 8 5 8 21
-929 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+929 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 937 2 9 5 9 21
-977 2 -18 5 -18 40 vs.core/prog-h-demunge-is?
-989 2 9 5 9 21
-1031 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+1031 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 1039 2 10 5 10 21
-1053 2 -15 5 -15 40 vs.core/prog-h-demunge-is?
-1056 2 10 5 10 21
-1133 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
-1141 2 -19 5 -19 40 vs.core/prog-h-demunge-is?
-1155 2 -10 5 -10 39 vs.core/prog-h-demunge-is?
-1206 2 -16 5 -16 40 vs.core/prog-h-demunge-is?
-1218 2 -10 5 -10 39 vs.core/prog-h-demunge-is?
-1235 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+1133 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
+1141 2 11 5 11 21
+1235 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 1243 2 12 5 12 20
-1265 2 -20 5 -20 41 vs.core/prog-h-demunge-is?
-1336 2 12 5 12 20
-1337 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+1337 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 1345 2 13 5 13 20
-1359 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
-1361 2 13 5 13 20
-1439 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+1439 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 1447 2 14 5 14 20
-1487 2 -21 5 -21 43 vs.core/prog-h-demunge-is?
-1499 2 14 5 14 20
-1541 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+1541 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 1549 2 15 5 15 20
-1563 2 -18 5 -18 40 vs.core/prog-h-demunge-is?
-1566 2 15 5 15 20
-1571 2 -23 5 -23 45 vs.core/prog-h-demunge-is?
-1589 2 -22 5 -22 45 vs.core/prog-h-demunge-is?
-1594 2 -19 5 -19 40 vs.core/prog-h-demunge-is?
-1614 2 -23 5 -23 45 vs.core/prog-h-demunge-is?
-1642 2 15 5 15 20
-1643 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+1643 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 1651 2 16 5 16 20
-1665 2 -20 5 -20 41 vs.core/prog-h-demunge-is?
-1667 2 16 5 16 20
-1673 2 -24 3 0 20 cond
-1691 2 -23 5 -23 45 vs.core/prog-h-demunge-is?
-1703 2 -21 5 -21 43 vs.core/prog-h-demunge-is?
-1715 2 -23 5 -23 45 vs.core/prog-h-demunge-is?
-1716 2 -27 98 -27 117
-1728 2 -22 5 -22 45 vs.core/prog-h-demunge-is?
-1740 2 -27 98 -27 117
-1741 2 -23 5 -23 45 vs.core/prog-h-demunge-is?
-1742 2 -24 3 0 20 cond
-1744 2 16 5 16 20
-1745 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+1745 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 1753 2 17 5 17 20
-1847 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+1847 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 1855 2 18 5 18 20
-1949 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+1949 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 1957 2 19 5 19 19
-2051 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+2051 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 2059 2 20 5 20 19
-2153 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+2153 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 2161 2 21 5 21 19
-2255 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+2255 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 2263 2 22 5 22 18
-2357 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+2357 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 2365 2 23 5 23 17
-2459 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+2459 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 2467 2 24 5 24 17
-2561 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
+2561 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
 2569 2 25 5 25 17
-2663 2 -13 5 -13 39 vs.core/prog-h-demunge-is?
-2693 2 2 3 26 13 cond
+2663 2 -17 5 -17 40 vs.core/prog-h-demunge-is?
+2695 2 2 3 26 13 cond
 2696 0 0 0 0 0

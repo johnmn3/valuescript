@@ -1,0 +1,11 @@
++
+<
+vs.core/flat-map-geom
+vs.core/flat-map-key
+vs.core/flat-map-ord
+vs.core/flat-map-row-g
+vs.core/frame-slot-offset
+vs.core/prog-h-reduced?
+vs.core/rt-call3
+vs.core/rt-seqat
+vs.macros/defn-core

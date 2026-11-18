@@ -3,7 +3,9 @@ nil?
 not
 reader-keyword?
 vs.form-runtime/formCount
+vs.macros/-defined?
 vs.macros/-fnth
+vs.macros/-val-eq
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core
@@ -11,6 +13,7 @@ vs.macros/f6-combiner-decision
 vs.macros/f6-combiner-op
 vs.macros/f6-emit
 vs.macros/f6-hint
+vs.macros/f6-long-lit
 vs.macros/f6-src-decompose
 vs.macros/f6-src-inline?
 vs.macros/f6-xf-purity

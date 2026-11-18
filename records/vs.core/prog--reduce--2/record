@@ -1,29 +1,38 @@
 vs-record 1
 name vs.core/prog--reduce--2
 source src/vs/core.vs
-span sha256:dd999aa60585a031cfd8b2a3beb3af52710a1caa446eba213a4afcad08d8b35f 887
-module fn fn.wasm sha256:da439c7cd00c1c7c8156e75abcef74e77c090f2c662bedb8decdd132713e14d6 2267 kind=1
-leaf fn 0 "vs.core/rt-lazy?"
-leaf fn 1 "values-equal"
+span sha256:a9605dd9fb2ebe56c7943710027db513350d4f52ad14eaa98a14d13167af1f44 1042
+module fn fn.wasm sha256:2c324547bcbf24041a76c88c8079719ad8031edf62fd96808280c419ffe978fb 2849 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/prog-h-reduce-gen"
-leaf fn 4 "vs.core/prog--seq"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "vs.core/rt-call0"
-leaf fn 7 "vs.core/prog--first"
-leaf fn 8 "vs.core/prog--rest"
-leaf fn 9 "vs.core/prog--reduce--3"
-leaf fn 10 "vs.core/prog-h-kv-map?"
-leaf fn 11 "vs.core/prog-h-reduce-map"
-leaf fn 12 "vs.core/line-range?"
-leaf fn 13 " vs-line-range-lines"
-leaf fn 14 "vs.core/prog-h-struct-call"
-leaf fn 15 "vs.core/rt-items"
-leaf fn 16 "vs.core/rt-lix"
-leaf fn 17 "vs.core/rt-hof-len"
-leaf fn 18 "vs.core/rt-hof-at"
-leaf fn 19 "vs.core/rt-call2"
-leaf fn 20 "vs.core/prog-h-reduced?"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 " vs-jview"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-call1"
+leaf fn 8 "vs.core/rt-lazy?"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.core/prog-h-reduce-gen"
+leaf fn 11 "vs.core/prog--seq"
+leaf fn 12 "vs.core/rt-call0"
+leaf fn 13 "vs.core/prog--first"
+leaf fn 14 "vs.core/prog--rest"
+leaf fn 15 "vs.core/prog--reduce--3"
+leaf fn 16 "vs.core/prog-h-kv-map?"
+leaf fn 17 "vs.core/prog-h-reduce-map"
+leaf fn 18 "vs.core/flat-map?"
+leaf fn 19 "vs.core/flat-map-reduce"
+leaf fn 20 "vs.core/line-range?"
+leaf fn 21 " vs-line-range-lines"
+leaf fn 22 "vs.core/prog-h-struct-call"
+leaf fn 23 "vs.core/rt-items"
+leaf fn 24 "vs.core/rt-lix"
+leaf fn 25 "vs.core/rt-hof-len"
+leaf fn 26 "vs.core/rt-hof-at"
+leaf fn 27 "vs.core/rt-call2"
+leaf fn 28 "vs.core/prog-h-reduced?"
 inline vs.core/prog-h-gen-kind
+inline vs.core/prog-h-jview
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

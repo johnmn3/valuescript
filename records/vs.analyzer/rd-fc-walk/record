@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/rd-fc-walk
+source src/vs/analyzer.vs
+span sha256:330def8e94b57e00bd840dce1181566ce14ac77e8711ebace0b9ef91725ebe60 479
+module fn fn.wasm sha256:64560c5d70f508fd4fc57b4abacb79d010aed88ff2b397a19c8f522f44921d8b 2271 kind=1
+module clo-1c46a216ec8a5afb clo-1c46a216ec8a5afb.wasm sha256:817437168effea5f6fe7c5b9f82e04e2afddef3c4f637d5562491f727031ff74 359 kind=1 cid=clo-1c46a216ec8a5afb capc=3 argc=1
+module clo-2412dbc031ea6c57 clo-2412dbc031ea6c57.wasm sha256:817437168effea5f6fe7c5b9f82e04e2afddef3c4f637d5562491f727031ff74 359 kind=1 cid=clo-2412dbc031ea6c57 capc=3 argc=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/rd-fc-site"
+leaf fn 3 "vs.analyzer/rd-em-opaque?"
+leaf fn 4 "clo-1c46a216ec8a5afb"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "deref"
+leaf fn 11 "reset!"
+leaf fn 12 "clo-2412dbc031ea6c57"
+leaf clo-1c46a216ec8a5afb 0 "vs.analyzer/rd-fc-walk"
+leaf clo-2412dbc031ea6c57 0 "vs.analyzer/rd-fc-walk"
+inline vs.analyzer/rd-fc-map-kids
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

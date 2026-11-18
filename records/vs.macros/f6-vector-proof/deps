@@ -4,13 +4,14 @@
 <=
 =
 >=
-max
 not
-quot
 vs.form-runtime/formCount
 vs.form-runtime/isVector
 vs.macros/-defined?
+vs.macros/-f6-max
+vs.macros/-f6-quot
 vs.macros/-fnth
+vs.macros/-val-eq
 vs.macros/defn-core
 vs.macros/f6-abs
 vs.macros/f6-long-lit

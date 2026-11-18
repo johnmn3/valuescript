@@ -1,0 +1,70 @@
+vs-record 1
+name vs.macros/-agg-line-arm
+source src/vs/macros.vs
+span sha256:cb4607f7ff3b827dd015b19837c6220c314da108b5dff4cb9ab78cfc33c7ee05 2700
+module fn fn.wasm sha256:f0c4424acaba24e0aef8f3a241c947ac4c8c44409026e2bf81bd0a8eb47f5f70 14811 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "lf"
+leaf fn 2 "__agg"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "lhi"
+leaf fn 6 "llim"
+leaf fn 7 "lpos"
+leaf fn 8 "lle"
+leaf fn 9 "lbase"
+leaf fn 10 "lq"
+leaf fn 11 "lce"
+leaf fn 12 "to-persistent!"
+leaf fn 13 "vs.ThreadUnsafePscr"
+leaf fn 14 "vs.kernel-collections/reader_accum_new"
+leaf fn 15 "vs.kernel-collections/reader_accum_push"
+leaf fn 16 "vs.form-runtime/isVector"
+leaf fn 17 "vs.form-runtime/isList"
+leaf fn 18 "vs.form-runtime/formCount"
+leaf fn 19 "vs.form-runtime/makeList"
+leaf fn 20 "to-transient!"
+leaf fn 21 "loop"
+leaf fn 22 "vs.form-runtime/makeVector"
+leaf fn 23 "if"
+leaf fn 24 "<"
+leaf fn 25 "="
+leaf fn 26 "vs.macros/-agg-line-byte"
+leaf fn 27 "recur"
+leaf fn 28 "inc"
+leaf fn 29 "dec"
+leaf fn 30 "line-range"
+leaf fn 31 "vs.core"
+leaf fn 32 "vs.macros/-list5"
+leaf fn 33 "vs.macros/-agg-deopt-form"
+leaf fn 34 "vs.macros/-agg-row"
+leaf fn 35 "let"
+leaf fn 36 "nth"
+leaf fn 37 "clojure.core"
+leaf fn 38 "long"
+leaf fn 39 "+"
+leaf fn 40 "rt-addr"
+leaf fn 41 "vs.macros/-list2"
+leaf fn 42 "vs.macros/-acc-push"
+leaf fn 43 "vs.macros/-make-vector"
+leaf fn 44 "vs.macros/-sym"
+leaf fn 45 "vs.macros/-core-sym"
+leaf fn 46 "vs.macros/-list3"
+leaf fn 47 "vs.macros/-vec2"
+leaf fn 48 "bw-view"
+leaf fn 49 "vs.macros/-list4"
+leaf fn 50 "vs.macros/-vec6"
+inline vs.macros/-acc-push
+inline vs.macros/-acc6
+inline vs.macros/-agg-promote-form
+inline vs.macros/-agg-pscr
+inline vs.macros/-agg-t
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec2
+inline vs.macros/-vec3
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

@@ -1,7 +1,9 @@
 vs.macros/-acc0
+vs.macros/-agg-st7
 vs.macros/-agg-walk
 vs.macros/-fnth
+vs.macros/-form-conj
 vs.macros/-make-vector
+vs.macros/-vec1
 vs.macros/-vec4
-vs.macros/-vec6
 vs.macros/defn-core

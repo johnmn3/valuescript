@@ -16,7 +16,9 @@ vs.macros/-agg-form-locals
 vs.macros/-agg-head-any
 vs.macros/-agg-head-core-ok?
 vs.macros/-agg-in-strs?
+vs.macros/-agg-poison-head?
 vs.macros/-agg-skip-head?
+vs.macros/-agg-st-set6
 vs.macros/-agg-try-site
 vs.macros/-fnth
 vs.macros/-kw-is?
