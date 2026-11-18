@@ -21,7 +21,7 @@ say "R11 BUILD start; clone $(git -C $V log --oneline -1 | cut -c1-60)"
 [ -z "$(git -C $V status --porcelain)" ] || die "clone not clean"
 git -C $V fetch -q origin 1brc-race-nice-keller || die "fetch"
 TIP=$(git -C $V rev-parse FETCH_HEAD)
-git -C $V log --format=%s $TIP -30 | grep -q '^Merge the macro lane (d846315d1)' || die "fetched tip lacks the R11 merge"
+[ "$(git -C $V log --format=%s $TIP -30 | grep -c '^Merge the macro lane (d846315d1)')" -ge 1 ] || die "fetched tip lacks the R11 merge"
 git -C $V merge-base --is-ancestor d846315d1 $TIP || die "fetched tip lacks d846315d1"
 git -C $V checkout -q -B r11 $TIP || die "checkout r11"
 say "clone on r11 @ $(git -C $V log --oneline -1 | cut -c1-70)"
