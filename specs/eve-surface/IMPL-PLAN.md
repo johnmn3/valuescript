@@ -247,3 +247,114 @@ every chunk exhausted the stack before its first row.
   VS's defprotocol dispatcher never asked a class's interface methods. Fix committed (`4f5331cb1`, macros.vs: the
   dispatcher asks `prog-h-iface-method this "<ns>.<P>" m` before `default`); it needs a landing. (`fc/pack`'s 16.1 s
   ran beside three other eve sessions from 4:06 AM ET; not a speed figure.)
+- **S0 DONE, one gap** (`90c3504cc`, 2026-11-18): eve 0.9.3.2 (`SeniorCareMarket/eve` `e6cddc906da3`) vendored at
+  `vendor/eve/` — src, hosts.edn, LICENSE, NOTICE and the `:vs` row's adapter roots, 141 files / 3.0 MB — pinned per file
+  by git blob id in `vendor/eve/PIN` (equal to eve's `git ls-tree` ids), verified by `scripts/check-vendor-eve`
+  (`VENDOR-EVE: OK · 141 files · extra 0 · missing 0 · changed 0`); the `deps.edn` eve dep removed (**1 → 0**);
+  `eve_vs_roots` reads only `vendor/eve` (`VS_EVE_ROOT` an override for eve work). THE INTERNAL EVE: an `eve.*` require
+  resolves only for a requirer in `src/`, `test/`, `test-hosts/`, `specs/` or eve's own tree. Measured: a user file
+  outside the tree with `(:require [eve.map])` → rc 75, `X 2 0 0 Could not locate eve/map.vs … no source for namespace
+  eve.map (required by user.vs)` (**eve.* user-resolvable 1 → 0**); the same require from `specs/` resolves; eve
+  `flat1` ran on the vendored tree with no `VS_EVE_ROOT`. **Gap (pre-existing, re-derived):** `net_remote_atom_test`
+  and `eve_disk_test` WALL on their 60 s / 180 s compile bounds — and `eve_disk_test` walls the same with the OLD
+  launcher and `VS_EVE_ROOT` at a clean eve 0.9.3.2 on the same pair (the reconcile, 4:46 AM ET), so the wall is not
+  S0's: a program requiring eve compiles eve's tree through the macro route, minutes per program (flat1: ~24 min end to
+  end with the macro image cached). The plan's "still pass" did not hold at this pin before S0 either.
+- **S4 NOT STARTED — sized:** the `slab` seam's protocol is `ISlabIO` (12 methods) + `ISlabRunAlloc` + `ISlabRegion`
+  (`src/eve/deftype_proto/alloc.cljc:95–193`). The `:vs` row already binds `slab-io/vs` (242 lines: eve's memory-level I/O
+  as direct linear-memory reads through the program runtime's mmap arms) and `region/vs` (113); what `slab/heap` still
+  owns on VS is the allocator (`JvmSlabCtx`, a region separate from the kernel's slab). `slab/vs` = those three
+  protocols over the kernel's `eve.vs` exports (47 `eve_*`, eve's layout). Not attempted: S3's facade, which it serves,
+  is unmeasured (below).
+- **S5 NOT STARTED — sized:** `coll/vs` is `coll/jvm`'s `eve.core` (80 defs, 189 lines: eve's collection vocabulary
+  mapped onto `clojure.core`) minus its `clojure.lang.RT` inlines. It is correct only once eve's types implement
+  Clojure's interfaces on VS (S2) — with `types/vs` translating onto `eve.core`'s protocols, mapping eve.core high onto
+  clojure.core would bypass the only implementations those types have.
+- **Landing #8** (`52a7df751`, builder `957a9f002edca167`, from `4f5331cb1`, 2026-11-18 4:43 AM ET): defprotocol's
+  dispatcher asks a deftype's interface methods by the protocol's interface name. Link VALID, callees / arms CLEAN, core
+  walk `E 6704 261464 0 0`, SYMTAB OK ×2, SPEED-GATE 9.73 s vs 9.81 s (0.99, PASS); protocol tests 3 / 3, `ct.vs` = JVM.
+- **eve flat1 on `957a9f002edca167`** (4:46–5:20 AM ET, the new builder's macro image linked first): past `fc/pack`
+  (13.3 s, alone) and past `(count f)`'s dispatch miss; **next boundary**, still form 6: `deref: not an atom or volatile`
+  inside count. Cause UNKNOWN; a hypothesis, UNVERIFIED: `defmaphandle` (`chunk.cljc:2390`) marks `_h` / `_d` mutable by
+  `(with-meta f {:unsynchronized-mutable true})` inside a syntax-quote; VS holds a mutable field in a cell its methods
+  deref — a mark lost through the macro would construct a plain nil the body still derefs. **S-1's done bar is met but
+  for this**: past `fc/pack` yes, past `(count f)` no.
+- **S1 — the matrix over eve's real types** (`probes/mxf.vs`, `mxp.vs`; runs through THE SESSION, vendored eve 0.9.3.2):
+
+  | side | pair | OK | BAD | unreached | stop |
+  |---|---|---|---|---|---|
+  | plain deftypes (`mx0..3`) | `972d05a42ec9ca08` / `957a9f002edca167` | **55** | 0 | 0 | — |
+  | flat (`fc/pack` of `{:a 1 :b 2}` and `[1 2 3]`) | `972d05a42ec9ca08` | 0 | 14 (all the `IMapSource` dispatch miss) | 41 | `RUN-TRIP vs.core/host-instance` at `conj` |
+  | flat | `957a9f002edca167` | **8** (`get` `get-nf` `kw-call` `kw-nf` `invoke` `invoke-nf` `contains?` `find`) | 6 (`count` `seq` `first` `rest` `assoc` `dissoc`: flat1's `deref` boundary) | 41 | the same `host-instance` trip |
+  | persistent (`eve.map/hash-map`, `eve.vec/eve-vec`) | both | — | — | 55 | the program never ran: THE SESSION faults compiling eve's prelude on the form after `eve.vec/conj!-owned` (`out of bounds memory access` under `VS_EMBED_NO_SIGNALS=1`, after a deep two-function recursion; wasmtime's `assertion failed: fault.is_none()` without it), preceded by a compile error row naming `vs.core/set-disj-arm` on `eve.vec/collect-retire-diff-offsets`; deterministic (twice) |
+
+  `vs.core/host-instance` is declared in core.vs (line 201) and never defined; `vs-instance?` calls it. The frames of a
+  session trap are indices into the record modules the session loaded, which `byform.names` does not cover — so these
+  traps are located by the last form compiled, not by frame names.
+- **S2 — written, BLOCKED before measuring** (eve `aac940b` on `SeniorCareMarket/eve` `claude/optimistic-cray-i901zo`:
+  `types/vs` takes `types/jvm`'s route — `jvm-translate-protos`, interfaces kept, `reader-of` the eve type). Its
+  measurement (`probes/mxp2.vs`, `VS_EVE_ROOT` at that commit) never reached a row: THE SESSION's image traps
+  (`unreachable`) on the first form of the namespace after `eve.coll` while compiling eve's prelude (deterministic,
+  twice). With the persistent side unrunnable on 0.9.3.2 too (S1), S2's done bar has no baseline yet.
+- **S3 — BLOCKED before measuring** (`probes/at.vs`, 5:46–6:03 AM ET, `957a9f002edca167`, alone): the probe (native
+  atom vs `eve.atom/atom`: deref, swap!, reset!, compare-and-set!, swap-vals!, reset-vals!, watches, validator, a map
+  value, a timed 2,000-swap loop each) never ran — THE SESSION faults compiling eve's prelude at the same form as S1's
+  persistent side (after `eve.vec/conj!-owned`: `vec.cljc:672–693`, the `do` holding `eve/host-deftype
+  TransientEveVector [^:volatile-mutable v sio]` with `set!` bodies), the same `vs.core/set-disj-arm` compile-error row
+  before it. **No correctness or speed ratio exists for the facade.** Read from source (not measured): `types/vs`'s
+  protocol set has no `ISwap` / `IReset`, so `MmapAtom`'s `IAtom` `swap` / `reset` are dropped by the translation — a
+  facade over `eve.atom` on 0.9.3.2's types would have `deref` and no swap.
+  A hypothesis tying the blockers together, UNVERIFIED: flat1's `deref: not an atom or volatile` (a macro-built type
+  with `^:unsynchronized-mutable` fields) and this fault (a macro-built type with a `^:volatile-mutable` field) are both
+  eve's mutable-field types through VS's deftype on the macro route.
+
+### S7 — the report (2026-11-18, ~6:10 AM ET; tree `52a7df751` + this section; wasmtime 45.0.1, wabt 1.0.39)
+
+**Per seam, go / no-go:**
+
+| seam | layer | `:vs` today | measured | verdict |
+|---|---|---|---|---|
+| VS deftype ↔ Clojure's interfaces (the `types` seam's floor) | high | — | matrix **55 / 55** (from 16 / 55; landings `ad574d2f2`, `52a7df751`); `ct.vs` = JVM; protocol tests 3 / 3; speed gate 0.88 and 0.99 | **GO** — VS's side of the JVM model holds |
+| `types` (S2: eve's types keep their interfaces) | high | vs (translation onto `eve.core`) | written (eve `aac940b`); THE SESSION traps compiling eve's prelude under it (after `eve.coll`) | **NO-GO now** — blocked before a row |
+| eve's flat values over VS (`eve.flat.chunk`, translated types) | high | — | flat matrix **8 / 55** (from 0); flat1 past `fc/pack` and the dispatch miss, stops at `deref` inside count | **NO-GO now** — lookups ride; count / seq / assoc / dissoc / conj and the vector side do not run |
+| eve's persistent values (`eve.map`, `eve.vec`) | high | — | 0 rows: THE SESSION faults compiling `eve.vec` (deterministic, 3 runs) | **NO-GO now** |
+| `core` facade: `vs.core`'s atom over `eve.atom` (S3) | high | — | 0 rows: same fault; no ratio | **NO-GO now** |
+| `coll` (S5: `coll/vs`) | high | protocols | not started; sized below; correct only after S2 | **not attempted** |
+| `slab` (S4: `slab/vs`) | low | heap | not started; sized below | **not attempted** |
+| `slab-io`, `region`, `int32`, `encoding`, `crypto`, `thread`, `process`/`http` | low | vs | unchanged by the spike | already VS's (kept) |
+| vendoring / user surface (S0) | — | — | vendored + pinned; user `eve.*` 1 → 0; `deps.edn` eve dep 1 → 0 | **GO** |
+
+**The finding that decides the architecture (measured):** eve as a library is compiled per program through THE
+SESSION's macro route — flat1 ~24 min end to end with the macro image cached (`4:46–5:20 AM ET` incl. linking the
+image; 3:45–4:09 AM ET with it cached), each matrix probe 17–25 min, and every test that requires eve walls on its
+compile bound (pre-existing, re-derived). A `vs.core` facade over `eve.atom` on that footing would put eve's compile in
+front of every VS program. **The facade is GO only if eve is compiled once with VS** — its namespaces as records in the
+landing, linked into the image beside `vs.core` — not per program. That is the operator's "compiled with VS" taken
+literally, and it is the first post-spike unit.
+
+**Sized remainder** (counts measured on `52a7df751`; name-substring counts of `records/vs.core`, 2,585 definitions,
+are an upper bound on each family): atoms (`atom` 21, `swap` 27, `reset` 9, `deref` 9, `watch` 7, `validator` 3) →
+`core` facade over `eve.atom` + `slab/vs`; maps (`hash-map` 10, `assoc` 18, `dissoc` 6) and vectors (`vector` 17,
+`conj` 20, `nth` 27) → `coll/vs` mapped high + `types` (S2); sets (`set` 111, includes non-set names) and lists
+(`list` 22, `cons` 17) → `coll/vs`; deftype / struct (`struct` 24) → `types` (the 55 / 55 floor is VS's side); the
+kernel's own eve-layout machinery (`eve.vs` 5,059 lines, `tally.vs` 2,602, `hamt.vs` 3,496, `vec.vs` 1,766) → the low
+`slab` seam's accelerated adapter. `slab/vs` = `ISlabIO` (12 methods) + `ISlabRunAlloc` + `ISlabRegion` over the kernel
+exports; `coll/vs` = `coll/jvm`'s 80 defs minus the RT inlines. Time for any of these: unknown until the per-program
+compile cost is gone (no estimate is given).
+
+**Open defects, named, with their first evidence:**
+1. THE SESSION faults compiling `eve.vec`'s `TransientEveVector` form (out-of-bounds after a deep two-function
+   recursion; `fault.is_none()` without `VS_EMBED_NO_SIGNALS`) — blocks S1-persistent, S2's baseline, S3.
+2. flat1 / flat matrix: `deref: not an atom or volatile` inside a flat handle's count / seq / assoc / dissoc.
+3. `vs.core/host-instance` declared, never defined (`vs-instance?` calls it) — stops the flat matrix at `conj`.
+4. S2's types: THE SESSION's image traps on the first form after `eve.coll` (eve.rseq's host type, by position).
+5. `(.pop x)` lowers to a JS-array `apop` for any receiver; a field named like a compiler ANODE property (`v`, `k`,
+   `name` …) read before its deftype is defined takes that property's arm.
+6. Session trap frames are indices into the loaded record modules — `VS_EMBED_TRAP_TRACE` cannot name them from
+   `byform.names` (an instrument gap: the session should print names it holds).
+7. Carried from §1.5: `println` of nested strings quoted; `.charCodeAt`'s boxed index; the harvest closure's
+   over-recompilation (1,395 of 2,573 forms stale for this session's core edits).
+
+**The first post-spike unit, named:** fix defect 1 at its producer (it is on the path of every persistent eve value),
+then compile eve's vendored namespaces once into the landing's records (the image beside `vs.core`), so a program that
+uses eve pays no per-program eve compile; then re-run S1's persistent side, S2 and S3 — their probes are committed.
