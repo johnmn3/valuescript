@@ -1469,3 +1469,27 @@ merged code (U4b, hc_kind, slot_store, the struct-key path) adds no unknown mint
 After-set running (r11/r11-after.sh, log /home/user/w/runs/after-r11.log): install · the OWED manifest-tool check (the
 merged launcher + R11) · R9's fixed reds · R8's VSFDIAG twins · U1's and U4b's after-sets · an R11 `:redef` dev image +
 eve's flat-io conformance through THE SESSION.
+
+## 2026-11-17 11:17 PM ET — R11's after-set: every check green or as R9; eve's conformance 264 / 0 on R11's records
+r11/r11-after.sh (10:09–11:16 PM ET, log /home/user/w/runs/after-r11.log), pair R11 58b68982 / 1eb98879 installed:
+- UNRESOLVED-CALLEES CLEAN (1,108 · stale 0) — .unresolved-callees unchanged.
+- THE OWED CHECK (R10's): the tree's MERGED launcher with R11 installed compiles the manifest tool (f5e7d5777d5207a1)
+  and its `members` reads vs/src/vs/reader.vs, rc 0 (3,951 B). R10's trip was R9D's pair under the new launcher's rules
+  only; the R9D-launcher bootstrap is not needed for landings from R11 on.
+- R9's fixed reds pass (fin_u15_hash_test, assoc_odd_args_test); probes hs / nil2 / nil4 answer R9D's lines exactly.
+- R8's VSFDIAG twins: identical-rows false (no force) / true (forced) — as wanted.
+- U1 (10:14–10:28): twins equal, FLAT? true / true / false, forced false — R9's lines; probes 70/71, 70/71, 71/71 SAME
+  (R9: died, 0 of 0) — the one difference is as-key (U1's open FlatMap-as-key); every map test passes but
+  shape_map_test: R9D walled at its macroexpand (eve.host/defcore not loaded), R11 at the 60 s compile bound.
+- U4b (10:28–10:55): the record site traced as on R9; 48 runs, every hash = cfast (v500k 9259dd6c5f124c92, m5
+  4ca733e3dfa80073); record vs vector best-of-3 cold (fold store off): m5 1w 137 / 155 ms, v500k 1w 45 / 43 ms — within
+  the 10 % bar; the record twins = R8's HAMT program and the vector twins = R6's on sem5 / sem50 / sem3000; 25 tests:
+  18 pass, 7 walled with R9's exact wall lines (six 60 s compile timeouts; up1_value_model's num-range trap).
+  fin_u4_reader_test, walled on R9 (run trap prog-h-misc-form-val0), PASSES — the pre-existing walls 8 → 7. Cause not
+  isolated: R11 carries the macro lane's reader-sentinel fix (28715e5ec), the likely producer.
+- EVE ON VS at this pin: a `:redef` dev image of R11's records (VALID 17,540,127 B sha a2fd47f1b0527c72, CLEAN / CLEAN;
+  link root /home/user/w/wt/r11mint with R10's K1 kernel) and eve's flat-io conformance through THE SESSION
+  (u5-conf.sh's recipe; eve c707b059c5): compile rc 0 in 756 s (dev-m3 899 s), 1,491 V · **0 E**; run rc 0:
+  **264 passed, 0 failed** (dev-m3: the same).
+Owed / open, unchanged by R11: U1's FlatMap-as-key; the 7 walls; the builder's ~16 KB string-constant limit; eve's VS
+adapter on release/eve-0.9.3.2 (the operator's call; the conformance it was held for passes on R11's records).
