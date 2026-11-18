@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-341 2 -7 7 -7 30 vs.core/prog-h-vfuture?
+341 2 2 7 2 27 vs.core/prog-h-vfuture?
 649 2 2 3 28 83
-651 2 3 16 3 40 vs.core/prog-h-vfuture-slot
+651 2 -7 7 -7 30 vs.core/prog-h-vfuture-slot
 673 2 3 5 27 22
 675 2 4 11 4 25
 764 2 4 7 27 21
@@ -12,12 +12,10 @@ vs-pos 1 relative
 825 2 8 15 8 46 or
 914 2 8 28 8 36
 927 2 8 15 8 46 or
-929 2 -20 11 -20 25
 1016 2 8 37 8 45
-1029 2 -20 11 -20 25
-1030 2 8 15 8 46 or
+1029 2 8 15 8 46 or
 1111 2 8 11 20 50
-1113 2 -27 27 -27 53 vs.core/prog-h-vfuture-read
+1113 2 9 13 9 37 vs.core/prog-h-vfuture-read
 1566 2 8 11 20 50
 1567 2 10 26 10 51 vs.core/prog-h-vfuture-thunk
 1589 2 10 17 10 52

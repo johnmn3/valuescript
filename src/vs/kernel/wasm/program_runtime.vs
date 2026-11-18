@@ -20004,6 +20004,18 @@
          (wasm/when (textp c) (wasm/return (str_chars c)))
          (wasm/when (mapp c)
            (wasm/when (wasm/bit-and (wasm/i32-load8-u c :offset 325) 1) (wasm/return (setseq c)))
+           ;; THE CLOJURE VIEW OF A JAVA COLLECTION (core.vs prog-h-jview, here for every row that reads items — rt-items,
+           ;; sort, reduce, into, frequencies …): a java.util shim, a map whose :vs-type is set and no record, answers the
+           ;; items of the hook " vs-jview" (java.util.AbstractCollection's -items) when the hook is set and answers other
+           ;; than the shim itself. MEASURED before (the landed pair 39fe89e4f): sort, sort-by, frequencies, set, apply,
+           ;; zipmap, reverse, last, concat, mapv, transduce of an ArrayList walked the shim's own [:state …] [:vs-type …]
+           (wasm/when (wasm/zero? (typed_kind c))
+             (wasm/set! sk (k7_hmget c (kw_of_text (mklit (wasm/i64-const "0x657079742d73763a") 0 8)) 0))   ;; ":vs-type"
+             (wasm/when (wasm/zero? (nilp sk))
+               (wasm/set! sk (vars/vr-find-str (mklit (wasm/i64-const "0x6569766a2d737620") (wasm/i64-const "0x77") 9)))   ;; " vs-jview"
+               (wasm/when (wasm/zero? (nilp sk))
+                 (wasm/set! sk (pcall1 sk c))
+                 (wasm/when (wasm/not= sk c) (wasm/return (pitems sk))))))
            (wasm/set! ks (k7keys c))   ;; keys DECODED ($k7_fromkey)
            (wasm/set! vs (map_vals c))
            (wasm/set! n (kernel/cnt c))

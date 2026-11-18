@@ -7189,16 +7189,19 @@
           (let [it (rt-lix (prog-h-lzitems s))]
             (prog-h-lzhofix (prog-h-lzst md f it (rt-hof-len it) (prog-h-lzchunked? s) i) 0)))))))
 (defn prog-h-lzhof [md f x i] (lazy-seq* (fn [] (prog-h-lzhofstep md f x i))))
+;; the lazy HOFs see a Java collection's items, as seq does (prog-h-jview at the entry, not per step). MEASURED before
+;; (2026-11-18, the landed pair 39fe89e4f): (map inc <ArrayList 1 2>) threw "PersistentVector cannot be cast to Number"
+;; and (map f <HashMap>) walked the shim's own map, [:state …] [:vs-type "java.util.HashMap"]
 (defn prog--map [f c]
-  (if (prog-h-async-iterable? c) (prog-h-map-async-wasm f c) (prog-h-lzhof 0 f c 0)))
-(defn prog--mapv [f c] (rt-accvec (prog-h-hof-each f c 0)))
+  (if (prog-h-async-iterable? c) (prog-h-map-async-wasm f c) (prog-h-lzhof 0 f (prog-h-jview c) 0)))
+(defn prog--mapv [f c] (rt-accvec (prog-h-hof-each f (prog-h-jview c) 0)))
 (defn prog--filter [f c]
-  (if (prog-h-async-iterable? c) (prog-h-filter-async-wasm f c) (prog-h-lzhof 1 f c 0)))
-(defn prog--filterv [f c] (rt-accvec (prog-h-hof-each f c 1)))
-(defn prog--remove [f c] (prog-h-lzhof 2 f c 0))
-(defn prog--keep--2 [f c] (prog-h-lzhof 3 f c 0))
-(defn prog--map-indexed--2 [f c] (prog-h-lzhof 4 f c 0))
-(defn prog--keep-indexed--2 [f c] (prog-h-lzhof 5 f c 0))
+  (if (prog-h-async-iterable? c) (prog-h-filter-async-wasm f c) (prog-h-lzhof 1 f (prog-h-jview c) 0)))
+(defn prog--filterv [f c] (rt-accvec (prog-h-hof-each f (prog-h-jview c) 1)))
+(defn prog--remove [f c] (prog-h-lzhof 2 f (prog-h-jview c) 0))
+(defn prog--keep--2 [f c] (prog-h-lzhof 3 f (prog-h-jview c) 0))
+(defn prog--map-indexed--2 [f c] (prog-h-lzhof 4 f (prog-h-jview c) 0))
+(defn prog--keep-indexed--2 [f c] (prog-h-lzhof 5 f (prog-h-jview c) 0))
 ;; -- auto-parallel: the worker-pool dispatch engine --
 ;; `pmap` / `pmap-sync` are parallel map. The engine chunks the input and runs
 ;; one future per chunk across the worker pool; results concatenate in input
@@ -8052,7 +8055,7 @@
           (rt-nil)
           (lazy-cell (rt-call2 f (prog--first sa) (prog--first sb))
                      (prog-h-hof-lzmap2 f (prog--rest sa) (prog--rest sb))))))))
-(defn prog--map--3 [f a b] (prog-h-hof-lzmap2 f a b))
+(defn prog--map--3 [f a b] (prog-h-hof-lzmap2 f (prog-h-jview a) (prog-h-jview b)))
 (defn prog--mapv--3 [f a b] (rt-accvec (rt-items (prog--map--3 f a b))))
 (defn prog--mapcat--3 [f a b] (prog-h-lzapplycat (prog--map--3 f a b)))
 
@@ -14319,8 +14322,10 @@
 ;; over (seq coll) — each element a map entry ([k v] on this leg), else the ClassCastException key / val raise when
 ;; that element is read; nil for an empty or nil coll (a set, a string, a vector, a seq of entries)
 (defn prog-h-kv [c col]
-  ;; a record's / deftype instance's keys and vals through its seq, which leaves its :vs-type out (UP1 finish unit 5)
-  (let [r (if (if (rt-map? c) (if (rt-set? c) false (= (rt-typed-kind c) 0)) false)
+  ;; a record's / deftype instance's keys and vals through its seq, which leaves its :vs-type out (UP1 finish unit 5);
+  ;; a java.util Map's through its entries (prog-h-jview) — MEASURED before: (keys <HashMap>) answered (:state :vs-type)
+  (let [c (prog-h-jview c)
+        r (if (if (rt-map? c) (if (rt-set? c) false (= (rt-typed-kind c) 0)) false)
             (if (= col 0) (vs-keys c) (vs-vals c))
             (let [s (prog--seq c)]
               (if (rt-nil? s)

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--replace--2
 source src/vs/core.vs
 span sha256:4bce6394d48d7bb3f52c0d5ed6d442ea1763742d88e7c7edf769f73b793cc857 343
-module fn fn.wasm sha256:7bd4bdce6e7920576ed61bcfeed3174246f1ef9b00ba783a9417d0c22de59574 3104 kind=1
+module fn fn.wasm sha256:40b3bbfefe5f1583aa251d44465425873c5f8b1f8be88c62f25fde19bba952bc 3466 kind=1
 module clo-a565ef0055484966 clo-a565ef0055484966.wasm sha256:35a6fb7eb0e1f8929e01ca1febe2114408146d3e6e2777955d4e104078a74933 904 kind=1 cid=clo-a565ef0055484966 capc=1 argc=1
 leaf fn 0 "vs.core/rt-kvec?"
 leaf fn 1 "vs.core/rt-vecform?"
@@ -39,7 +39,10 @@ leaf fn 31 "\x02:vs-type"
 leaf fn 32 "vs.core/-c2-get3"
 leaf fn 33 "vs.thread/AsyncIterable"
 leaf fn 34 "vs.core/prog-h-map-async-wasm"
-leaf fn 35 "vs.core/prog-h-lzhof"
+leaf fn 35 " vs-jview"
+leaf fn 36 "vs.core/rt-var-find"
+leaf fn 37 "vs.core/rt-call1"
+leaf fn 38 "vs.core/prog-h-lzhof"
 leaf clo-a565ef0055484966 0 "vs.core/prog--find--2"
 leaf clo-a565ef0055484966 1 "vs.core/rt-nil?"
 leaf clo-a565ef0055484966 2 "java.lang.NullPointerException"
@@ -57,4 +60,4 @@ inline vs.core/prog-h-coll-count
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-replace1
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
+minter b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08

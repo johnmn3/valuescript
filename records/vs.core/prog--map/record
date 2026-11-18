@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--map
 source src/vs/core.vs
-span sha256:cf5bc81397b900763a893e82e9714f739e3f34ac117eed13eb5229d238672530 107
-module fn fn.wasm sha256:bff596e2cac1d24a3cc46d8de44ebd09a4e993d78c55504e893cd5bf37901cec 859 kind=1
+span sha256:d24c891ad242434ee8a844e01196cf6d78edfda26fde755dd7f64c2be71ec0d2 122
+module fn fn.wasm sha256:9629491e006f76254e14553440f713e5b355611d1401a35abbb0cf5ce28b6a66 1244 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -11,7 +11,12 @@ leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.thread/AsyncIterable"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.core/prog-h-map-async-wasm"
-leaf fn 8 "vs.core/prog-h-lzhof"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 " vs-jview"
+leaf fn 10 "vs.core/rt-var-find"
+leaf fn 11 "vs.core/rt-call1"
+leaf fn 12 "vs.core/prog-h-lzhof"
 inline vs.core/prog-h-async-iterable?
+inline vs.core/prog-h-jview
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
+minter b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08

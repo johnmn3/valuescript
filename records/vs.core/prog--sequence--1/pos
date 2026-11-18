@@ -1,10 +1,6 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 27 vs.core/prog-h-pred-seq?
-456 2 -143 88 -143 99
-458 2 2 7 2 27 vs.core/prog-h-pred-seq?
-472 2 -143 85 -143 103
-477 2 2 7 2 27 vs.core/prog-h-pred-seq?
 716 2 2 3 4 59
 721 2 4 13 4 26
 730 2 4 5 4 58

@@ -80,5 +80,9 @@ vs-pos 1 relative
 1876 0 0 0 0 0
 == clo-7c5710287a92f896
 vs-pos 1 relative
-321 2 30 25 30 74 vs.core/prog-h-vfuture-settle!
+321 2 28 24 28 50 vs.core/prog-h-vfuture-status
 323 0 0 0 0 0
+333 2 29 23 29 37
+340 0 0 0 0 0
+358 2 28 21 28 53
+362 0 0 0 0 0
