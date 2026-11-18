@@ -22658,6 +22658,26 @@
          (wasm/when (wasm/= t 544106093)   ;; multimethod
            (wasm/return (mfn_call b n x y z)))
          (wasm/when (wasm/= t 544106081)   ;; multi-arity fn
+           ;; a call of four to eight args reaches here as ONE argument, its CALL PACK ('pak ', $pak_new — a value called
+           ;; past three args through its row's invoke.d1, boot.vs $lk_dredef's dispatch-<n>): the arm is the pack's count's,
+           ;; handed the pack (its invoke.d1 is the packed entry), or a variadic arm the pack's args. MEASURED before
+           ;; (EVE-IN-LANDING-PLAN D8, specs/eve-surface/probes/d8.vs): a multi-arity session fn called with four or more
+           ;; args took its ONE-arg arm or threw `Wrong number of args (1) passed to a fn` — `(defn m5 ([a] …) ([a b c d e]
+           ;; …))` `(m5 1 2 3 4 5)` answered the 1-arg arm over the pack; eve.deftype-proto.emission/register-sister-form
+           ;; (arities 3 and 4) stopped every eve/deftype expansion
+           (wasm/when (wasm/bit-and (wasm/= n 1) (pakp x))
+             (wasm/set! k (wasm/i32-load x :offset 16))
+             (wasm/set! f (afn_pick b k))
+             (wasm/when (vfnp f)
+               (wasm/set! v (accnew))
+               (wasm/block pd
+                 (wasm/loop pl
+                   (wasm/br-if pd (wasm/>= i k))
+                   (wasm/drop (accpush v (wasm/i32-load (wasm/+ x (wasm/+ 24 (wasm/shl i 2))))))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br pl)))
+               (wasm/return (vfn_acc f v)))
+             (wasm/return (pcall1 f x)))
            (wasm/return (pcalln (afn_pick b n) n x y z)))
          (wasm/when (wasm/= t 544503906)   ;; juxt
            (wasm/set! fs (wasm/i32-load b :offset 24))
