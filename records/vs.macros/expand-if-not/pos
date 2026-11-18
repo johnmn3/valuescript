@@ -4,7 +4,5 @@ vs-pos 1 relative
 336 0 0 0 0 0
 == fn.1
 vs-pos 1 relative
-321 2 -4 11 -4 22 vs.macros/-sym
-325 2 3 21 3 46
-338 2 -4 11 -4 22 vs.macros/-sym
-342 0 0 0 0 0
+325 2 -14 9 -14 51 vs.macros/-list2
+338 0 0 0 0 0

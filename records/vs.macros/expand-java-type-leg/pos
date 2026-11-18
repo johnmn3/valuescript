@@ -6,22 +6,21 @@ vs-pos 1 relative
 387 2 3 13 3 64
 404 2 3 5 6 69 vs.macros/-list3
 406 2 4 25 4 38 vs.macros/-kw
-422 2 -307 40 -307 75 vs.macros/-acc6
+422 2 4 18 6 67 vs.macros/-acc6
 424 2 5 25 5 43 vs.macros/-kw
-440 2 -307 40 -307 75 vs.macros/-acc6
+440 2 4 18 6 67 vs.macros/-acc6
 442 2 5 69 5 76 vs.macros/-acc0
-449 2 -213 50 -213 76 vs.macros/-acc-into
+449 2 5 58 5 84 vs.macros/-acc-into
 633 2 5 44 5 85 vs.macros/-make-vector
-635 2 -326 40 -326 81
-644 2 5 44 5 85 vs.macros/-make-vector
-873 2 -34 15 -34 33
-906 2 -215 5 -215 25 vs.macros/-val-eq
-1015 2 5 44 5 85 vs.macros/-make-vector
-1027 2 -307 40 -307 75 vs.macros/-acc6
-1029 2 6 25 6 40 vs.macros/-kw
-1045 2 -307 40 -307 75 vs.macros/-acc6
-1047 2 -343 65 -343 76
-1056 2 -307 40 -307 75 vs.macros/-acc6
-1122 2 -341 40 -341 61 vs.macros/-make-map
+646 2 -33 9 -28 67 vs.macros/-list3
+743 2 5 44 5 85 vs.macros/-make-vector
+845 2 -35 7 -35 57 vs.macros/-make-list
+1016 2 5 44 5 85 vs.macros/-make-vector
+1027 2 4 18 6 67 vs.macros/-acc6
+1029 2 -11 31 -11 82 vs.macros/-kw
+1045 2 4 18 6 67 vs.macros/-acc6
+1047 2 6 41 6 66
+1056 2 4 18 6 67 vs.macros/-acc6
+1122 2 4 7 6 68 vs.macros/-make-map
 1516 2 3 5 6 69 vs.macros/-list3
 1946 0 0 0 0 0

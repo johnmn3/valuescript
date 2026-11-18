@@ -1,4 +1,8 @@
 == fn
 vs-pos 1 relative
-341 2 -2 16 -2 26 vs.macros/cond-core
+341 2 1 31 1 50 vs.macros/cond-core
+591 2 -2 11 -2 27
+650 2 1 31 1 50 vs.macros/cond-core
+744 2 -4 9 -4 22 vs.macros/-val-eq
+753 2 1 31 1 50 vs.macros/cond-core
 958 0 0 0 0 0
