@@ -1456,3 +1456,16 @@ LOST TIME (rule 22): R11's link + land, 9:43–9:54 PM ET (~12 min) — its chan
 lane's landing fix (57ed8c133, 9:35 PM ET) was still unpushed; a pre-build re-fetch at 9:42 would have shown it only if
 pushed by then (it was pushed with the landing, after 9:48). Owned: a merge of a lane mid-landing should wait for its
 landing commit.
+
+## 2026-11-17 10:09 PM ET — PAIR R11 LANDED: builder 58b689829145b204 · core 1eb988797e00763b (the core walk E 7620 294991 0 0)
+r11/r11-build.sh over R11b (the race tip b3a26a2d8: the 39fe89e4f merge + its records; 10:00–10:09 PM ET): kernel R10's
+K1 4d7ebface7c38e11 (reused), runtime 7173432cf1c34fae · RECORDS-CHECK definitions 10,282 · stale 0 · doubled 0 · local
+source commit d6ba9ba28 · link VALID 17,094,205 B sha 58b689829145b204 (UNRESOLVED-CALLEES CLEAN 1,108 · stale 0;
+ARM-CHECK CLEAN) · land: members 6,646; **the core's walk E 7620 294991 0 0 (no coarse fallback**; R8 E 7580 293487 0 0);
+core 1eb988797e00763b (7,225 functions, 4,074 rows); SYMTAB-VERIFY OK on both; **SPEED-GATE new 6.14 s · previous R9D
+ca77a0ff 6.18 s · ratio 0.99 → PASS**. The land's tools were compiled by R9D's pair through R9D's launcher (r10-reland.sh's
+bootstrap; the merged launcher restored after). So 57ed8c133 was the last reason 2 on this lineage too: the race's
+merged code (U4b, hc_kind, slot_store, the struct-key path) adds no unknown mint.
+After-set running (r11/r11-after.sh, log /home/user/w/runs/after-r11.log): install · the OWED manifest-tool check (the
+merged launcher + R11) · R9's fixed reds · R8's VSFDIAG twins · U1's and U4b's after-sets · an R11 `:redef` dev image +
+eve's flat-io conformance through THE SESSION.
