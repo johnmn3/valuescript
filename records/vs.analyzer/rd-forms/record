@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/rd-forms
+source src/vs/analyzer.vs
+span sha256:60e0ee50608d945fa235a4c4c6dcbfd201aca97fa3d536bd65c4d090b9f3e247 24
+module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
+leaf value 0 "atom"
+layout none
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

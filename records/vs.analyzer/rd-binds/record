@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/rd-binds
+source src/vs/analyzer.vs
+span sha256:7ab2b635cc1a907bc45ef9b5c23f72e2cfda903d2a95b12c408a75b6b9a6c482 388
+module fn fn.wasm sha256:e9fcf309f13ba26d8e8d8f0a47f7531379f21e0bcf586e1d5fd1e642150fcb03 1496 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/rd-binds"
+leaf fn 4 "vs.analyzer/rd-count"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

@@ -1,7 +1,6 @@
 == fn
 vs-pos 1 relative
 345 2 2 25 2 57
-358 2 -2 18 -2 50 vs.macros/fused-thread-first
-399 2 -15 20 -15 27 vs.macros/-vec0
-554 2 -2 18 -2 50 vs.macros/fused-thread-first
+358 2 2 3 2 58 vs.macros/fused-thread-first
+360 2 -22 5 -14 44
 555 0 0 0 0 0

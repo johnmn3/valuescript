@@ -2,10 +2,8 @@
 vs-pos 1 relative
 362 2 2 7 2 32
 451 2 2 3 2 80
-453 2 2 33 2 58
+453 2 0 42 0 73 vs.analyzer/reader-map
 464 2 2 3 2 80
 465 2 2 59 2 79 vs.analyzer/vs-wit-stub
-582 2 -16 10 -15 76
-594 2 2 59 2 79 vs.analyzer/vs-wit-stub
 767 2 2 3 2 80
 768 0 0 0 0 0

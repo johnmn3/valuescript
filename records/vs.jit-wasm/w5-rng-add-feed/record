@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-add-feed
+source src/vs/jit_wasm.vs
+span sha256:8d52ef7356ed856c300d2741ea4ea5086b1fab08186a18938e5c96e74f047e29 962
+module fn fn.wasm sha256:8b24abbabdf22ec1d41400952488664200f57197f3ff9682c1c63339c34c89dd 3301 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-count"
+leaf fn 5 "vs.jit-wasm/uni-callee-name"
+leaf fn 6 "vs.jit-wasm/w5-rung-opname"
+leaf fn 7 "vs.jit-wasm/w5-rng-env"
+leaf fn 8 "nth"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

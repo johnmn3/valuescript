@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/file-range?
+source src/vs/core.vs
+span sha256:016a3098afb118afa0a0ce8e54f0a9bc84b4480483a302635972f43d6f359291 161
+module fn fn.wasm sha256:2ba21e48182cb66ee8160a660003bfbc5901cadb45068e3f979cd26732a2b15a 1058 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/prog-h-tuple?"
+leaf fn 2 " vs-file-range?"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-truthy?"
+inline vs.core/prog-h-struct?
+layout value collection
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

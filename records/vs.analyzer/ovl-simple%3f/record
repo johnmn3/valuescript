@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ovl-simple?
+source src/vs/analyzer.vs
+span sha256:5c7c9c03c70f8536b7bfedaafd465832dc3af0ab87538c6209d44461380826f1 128
+module fn fn.wasm sha256:a8decc1e3e2144952e19e40f308cd6e63bfaa458afee19992029f07cf7e3ae87 1053 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

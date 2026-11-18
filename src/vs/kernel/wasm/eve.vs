@@ -1320,9 +1320,16 @@
                fl :- :i32 0]
          (wasm/block done
            (wasm/loop again
-             (wasm/set! fl (wasm/atomic-load :i32 a))
+             (wasm/set! fl (ks_atomic_load32 a))
+     ;; IN THE PLAINTEXT DOMAIN (lane M struct-defect, 2026-11-16): FLAGS lies inside a block — class (d) of ks.vs —
+     ;; and every reader of it is a lowered load, so the load and the CAS go through ks.vs ks_atomic_load32 /
+     ;; ks_atomic_cas32, which translate the keystream. MEASURED before, with raw atomics, on kernel.wasm 950b8a43…
+     ;; under ks_enable (docs/vs-flat-analysis/spikes/struct-defect/probes/ksbits.py): 1 of 24 vector roots carried its
+     ;; bits — a `[0.0]` root read 0x1, 0x101, 0x201 … where 0x141 (DBL | ALIAS) belongs, an `[7]` root 0x101, 0x181,
+     ;; 0x301 … where 0x1 does — and eve_seal_eq answered 1 for two `[0.0]` roots (DBL lost: a NaN would be `=`).
+     ;; The raw CAS computed (ciphertext & ~SEQ) | bits, which reads back as bits XOR the keystream's bits 6..9.
              (wasm/br-if done
-               (wasm/= (wasm/atomic-rmw-cas :i32 a fl
+               (wasm/= (ks_atomic_cas32 a fl
                          (wasm/bit-or (wasm/bit-and fl (wasm/bit-xor (wasm/global-get EXTCID_F_SEQ_ALL) -1))
                                       (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS)))
                        fl))

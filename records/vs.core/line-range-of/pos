@@ -2,9 +2,9 @@
 vs-pos 1 relative
 345 2 2 7 2 27
 434 2 2 3 7 43
-436 2 3 13 3 26
+436 2 -5 24 -5 50
 445 2 3 5 6 48
-447 2 4 15 4 22
+447 2 -5 9 -5 61
 481 2 4 11 4 46
 483 2 4 23 4 39
 500 2 4 11 4 46
@@ -13,8 +13,8 @@ vs-pos 1 relative
 1065 2 5 9 5 48 vs.core/line-range
 1183 2 4 7 6 47
 1184 2 6 9 6 46 vs.core/prog--clojure-string--split-lines
-1202 2 4 7 6 47
-1203 2 2 3 7 43
-1204 2 7 5 7 42 vs.core/prog--clojure-string--split-lines
-1222 2 2 3 7 43
-1223 0 0 0 0 0
+1399 2 4 7 6 47
+1400 2 2 3 7 43
+1401 2 7 5 7 42 vs.core/prog--clojure-string--split-lines
+1616 2 2 3 7 43
+1617 0 0 0 0 0

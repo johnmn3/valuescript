@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/rd-vars-vec
+source src/vs/analyzer.vs
+span sha256:15828ad435f0fd7f3c56acb0d5d6197e2fa29b9f2afef6ffc089ff8e908bb74f 102
+module fn fn.wasm sha256:c382033c56cf1b69a76c739e33852b978341330c3fbe8bf48037a9ed63828beb 617 kind=1
+leaf fn 0 "vs.analyzer/rd-vars"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "vs.analyzer/make-vector"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

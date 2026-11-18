@@ -1,0 +1,65 @@
+== fn
+vs-pos 1 relative
+341 2 2 7 2 16
+478 2 2 3 12 17
+485 2 4 13 4 39 vs.macros/-val-eq
+792 2 4 9 7 82 or
+881 2 4 40 4 69 vs.macros/-val-eq
+1188 2 4 9 7 82 or
+1277 2 4 70 4 92 vs.macros/-val-eq
+1584 2 4 9 7 82 or
+1673 2 4 93 4 121 vs.macros/-val-eq
+1980 2 4 9 7 82 or
+2069 2 -2 39 -2 51 vs.macros/-val-eq
+2376 2 4 9 7 82 or
+2465 2 5 31 5 51 vs.macros/-val-eq
+2772 2 4 9 7 82 or
+2861 2 5 52 5 72 vs.macros/-val-eq
+3168 2 4 9 7 82 or
+3257 2 5 73 5 95 vs.macros/-val-eq
+3564 2 4 9 7 82 or
+3566 2 -31 61 -31 80 vs.macros/-agg-pscr
+3653 2 5 96 5 114 vs.macros/-val-eq
+3960 2 -31 61 -31 80 vs.macros/-agg-pscr
+3962 2 -30 69 -30 90 vs.macros/-agg-pscr
+4049 2 6 13 6 34 vs.macros/-val-eq
+4356 2 -30 69 -30 90 vs.macros/-agg-pscr
+4445 2 6 35 6 64 vs.macros/-val-eq
+4752 2 -30 69 -30 90 vs.macros/-agg-pscr
+4841 2 6 65 6 91 vs.macros/-val-eq
+5148 2 -30 69 -30 90 vs.macros/-agg-pscr
+5237 2 6 92 6 113 vs.macros/-val-eq
+5544 2 -30 69 -30 90 vs.macros/-agg-pscr
+5633 2 7 13 7 37 vs.macros/-val-eq
+5940 2 -30 69 -30 90 vs.macros/-agg-pscr
+6029 2 7 38 7 61 vs.macros/-val-eq
+6336 2 -30 69 -30 90 vs.macros/-agg-pscr
+6425 2 7 62 7 81 vs.macros/-val-eq
+6732 2 -30 69 -30 90 vs.macros/-agg-pscr
+6739 2 -31 61 -31 80 vs.macros/-agg-pscr
+6740 2 4 9 7 82 or
+6827 2 4 5 12 16
+6829 2 4 9 7 82 or
+6833 2 4 5 12 16
+6834 2 9 15 9 33 vs.macros/-val-eq
+7141 2 9 11 10 61 or
+7230 2 9 34 9 53 vs.macros/-val-eq
+7537 2 9 11 10 61 or
+7626 2 9 54 9 74 vs.macros/-val-eq
+7933 2 9 11 10 61 or
+7935 2 -31 61 -31 80 vs.macros/-agg-pscr
+8017 2 9 11 10 61 or
+8022 2 9 75 9 98 vs.macros/-val-eq
+8329 2 9 11 10 61 or
+8418 2 10 15 10 37 vs.macros/-val-eq
+8725 2 9 11 10 61 or
+8814 2 10 38 10 60 vs.macros/-val-eq
+9121 2 9 11 10 61 or
+9206 2 9 7 12 15
+9208 2 11 9 11 19
+9291 2 9 7 12 15
+9292 2 9 11 10 61 or
+9296 2 9 7 12 15
+9297 2 4 5 12 16
+9298 2 2 3 12 17
+9299 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_armstart
 source src/vs/kernel/wasm/boot.vs
 span sha256:950f32b0e0b6e38eb30517237d11d973b486684921ebab6a8ed796ac15d590af 761
-module kbody k1.body sha256:7843e6f7a8622a6bf3c90d2ee4272284d1fee15b5cf955c5a266328dbbfeac64 139 mode=k1
+module kbody k1.body sha256:f1b8b3b8ae9d032c401c17376bb511da44e2fc90ef8ba62dde614257e9f34c32 139 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

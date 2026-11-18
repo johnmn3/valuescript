@@ -1,13 +1,22 @@
 == fn
 vs-pos 1 relative
-339 2 -3 26 -3 57
-343 2 2 10 2 25 vs.jit-wasm/ir-type-key
-483 2 -6 55 -6 70
-576 2 2 10 2 25 vs.jit-wasm/ir-type-key
-763 2 -6 22 -6 71
-773 2 2 10 2 25 vs.jit-wasm/ir-type-key
-813 2 -1 26 -1 44
-819 2 2 10 2 25 vs.jit-wasm/ir-type-key
+339 2 -14 16 -14 47 vs.jit-wasm/w9e-wasm-buffer-callee-bare
+343 2 -12 16 -12 55
+344 2 2 10 2 25 vs.jit-wasm/ir-type-key
+351 2 -9 9 0 14
+353 2 -10 9 -10 65
+360 2 -11 11 -11 41 vs.jit-wasm/w9e-wasm-buffer-bridge?
+361 2 2 10 2 25 vs.jit-wasm/ir-type-key
+367 2 -8 11 -1 57
+372 2 -12 39 -12 54 vs.jit-wasm/ir-count
+379 2 -12 20 -12 36 vs.jit-wasm/w9e-none?
+384 2 2 10 2 25 vs.jit-wasm/ir-type-key
+404 2 -16 3 0 17
+406 2 -16 7 -16 43
+408 2 -14 5 0 16
+415 2 -16 7 -16 43
+416 2 -16 3 0 17
+417 2 2 10 2 25 vs.jit-wasm/ir-type-key
 835 2 2 7 2 37
 932 2 2 3 2 76
 939 2 2 40 2 75

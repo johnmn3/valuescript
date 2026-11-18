@@ -7,6 +7,8 @@ vs.analyzer/auto-walk-analyze
 vs.analyzer/auto-walk-eligible?
 vs.analyzer/form-set?
 vs.analyzer/lit-meta-wrap
+vs.analyzer/rd-analyze
+vs.analyzer/rd-hook?
 vs.analyzer/vs-analyze-list
 vs.analyzer/vs-analyze-literal
 vs.analyzer/vs-analyze-map

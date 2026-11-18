@@ -2,30 +2,35 @@ vs-record 1
 name vs.core/line-view-subvec
 source src/vs/core.vs
 span sha256:8c80f22ad5ba5102c73300f9292e335aa49f0c993b5a239d9d5a383b8b0b7b60 799
-module fn fn.wasm sha256:8b025e930e0aa7e798c2a2c93852dae25bb58a8a3d1d1ac5ddd7637099b10b8b 2169 kind=1
+module fn fn.wasm sha256:de90a2e78e8c96d8ec6e80cf7c2368eedac13db3737cd76c4521ee46051259ea 2952 kind=1
 leaf fn 0 "vs.core/line-view-entry"
 leaf fn 1 "vs.core/line-view-count"
 leaf fn 2 "less-than"
-leaf fn 3 "vs.core/prog-h-str1"
-leaf fn 4 "subvec: index out of bounds: "
-leaf fn 5 "vs.core/rt-scat"
-leaf fn 6 "vs.core/rt-map0"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.IndexOutOfBoundsException"
-leaf fn 9 "vs.core/rt-passoc"
-leaf fn 10 "\x02:message"
-leaf fn 11 "throw-error"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.core/rt-struct-get"
-leaf fn 14 "vs.core/rt-seqat"
-leaf fn 15 "vs.core/line-view-start"
-leaf fn 16 "vs.core/line-view-bundle"
-leaf fn 17 "vs.core/rt-struct-alloc-t"
-leaf fn 18 "vs.core/rt-struct-set-mut"
-leaf fn 19 "vs.core/line-view-sub-entry!"
+leaf fn 3 "vs.core/rt-text?"
+leaf fn 4 "vs.core/rt-num?"
+leaf fn 5 "vs.core/rt-str1"
+leaf fn 6 "vs.core/deferred-text?"
+leaf fn 7 "vs.core/materialise-text!"
+leaf fn 8 "vs.core/prog-h-str1"
+leaf fn 9 "subvec: index out of bounds: "
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "vs.core/rt-map0"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "java.lang.IndexOutOfBoundsException"
+leaf fn 14 "vs.core/rt-passoc"
+leaf fn 15 "\x02:message"
+leaf fn 16 "throw-error"
+leaf fn 17 "values-equal"
+leaf fn 18 "vs.core/rt-struct-get"
+leaf fn 19 "vs.core/rt-seqat"
+leaf fn 20 "vs.core/line-view-start"
+leaf fn 21 "vs.core/line-view-bundle"
+leaf fn 22 "vs.core/rt-struct-alloc-t"
+leaf fn 23 "vs.core/rt-struct-set-mut"
+leaf fn 24 "vs.core/line-view-sub-entry!"
 inline vs.core/line-view
 inline vs.core/prog--str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 layout value
-minter 2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a cutoff=f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

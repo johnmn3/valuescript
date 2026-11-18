@@ -1,6 +1,8 @@
 == fn
 vs-pos 1 relative
 343 2 2 37 2 56 vs.core/prog-h-ea-skip-lo
+448 2 -12 25 -12 33
+471 2 2 37 2 56 vs.core/prog-h-ea-skip-lo
 475 2 2 16 2 57
 482 2 2 13 2 60
 543 2 2 3 8 37

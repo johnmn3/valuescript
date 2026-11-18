@@ -1,0 +1,16 @@
++
+-
+<
+=
+form-count
+form-list?
+form-nth
+form-vector?
+nil?
+not
+reader-symbol-name
+reader-symbol?
+vs.analyzer/f1-defn-size
+vs.analyzer/reader-symbol-meta-form
+vs.macros/defn-core
+vs.macros/or-core

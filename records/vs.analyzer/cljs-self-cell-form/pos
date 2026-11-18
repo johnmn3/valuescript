@@ -1,16 +1,16 @@
 == fn
 vs-pos 1 relative
-388 2 2 32 2 49
+388 2 -2 24 -2 41
 423 2 2 12 2 50
-439 2 2 32 2 49
+439 2 -2 24 -2 41
 474 2 2 12 2 50
 477 2 2 3 17 100
 479 2 3 29 3 49
-493 2 -7 11 -7 19
+493 2 3 14 3 50
 500 2 2 3 17 100
 502 2 4 14 4 45
 514 2 2 3 17 100
-516 2 6 22 6 44
+516 2 -3 11 -3 28
 528 2 6 7 17 98 vs.analyzer/accumulator-3
 530 2 8 70 8 97
 542 2 8 55 8 104 vs.analyzer/accumulator-2
@@ -34,7 +34,7 @@ vs-pos 1 relative
 782 2 10 50 14 98 vs.analyzer/accumulator-3
 818 2 10 39 14 99
 825 2 8 24 14 100 vs.analyzer/accumulator-4
-870 2 7 22 14 101
+870 2 -3 8 -3 31
 877 2 6 7 17 98 vs.analyzer/accumulator-3
 879 2 15 48 15 73
 891 2 15 33 17 96 vs.analyzer/accumulator-3
@@ -45,7 +45,7 @@ vs-pos 1 relative
 1328 2 16 59 17 94 vs.analyzer/__vs-jsConcat
 1835 2 16 48 17 95
 1842 2 15 33 17 96 vs.analyzer/accumulator-3
-1878 2 -11 81 -11 95
+1878 2 15 22 17 97
 1885 2 6 7 17 98 vs.analyzer/accumulator-3
 1921 2 5 5 17 99
 1928 0 0 0 0 0

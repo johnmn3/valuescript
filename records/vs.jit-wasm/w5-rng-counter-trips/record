@@ -1,0 +1,38 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-counter-trips
+source src/vs/jit_wasm.vs
+span sha256:e6333e44a5c0c88d4ae6d951492d72d5ae43b877f69b1bc0370cf4de5307c110 1875
+module fn fn.wasm sha256:f4004ef278d24fabed64e67b212b398e37a3b4576e75e9f7b2d84b447e0a6630 6867 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rng-tail-if"
+leaf fn 3 "test"
+leaf fn 4 "values-equal"
+leaf fn 5 "args"
+leaf fn 6 "vs.jit-wasm/ir-count"
+leaf fn 7 "vs.jit-wasm/uni-callee-name"
+leaf fn 8 "vs.jit-wasm/w5-rung-opname"
+leaf fn 9 "vs.jit-wasm/-ACCB-TK"
+leaf fn 10 "lookup-value"
+leaf fn 11 "greater-or-equal"
+leaf fn 12 "vs.jit-wasm/emit-gap"
+leaf fn 13 "nth"
+leaf fn 14 "slot"
+leaf fn 15 "vs.jit-wasm/w5-rng-env"
+leaf fn 16 "vs.jit-wasm/w5-rng-feed-steps"
+leaf fn 17 "else"
+leaf fn 18 "vs.jit-wasm/w5-rng-has-recur?"
+leaf fn 19 "then"
+leaf fn 20 "greater-than"
+leaf fn 21 "less-than"
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

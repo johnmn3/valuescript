@@ -1,35 +1,36 @@
 vs-record 1
 name vs.macros/-f1-body
 source src/vs/macros.vs
-span sha256:8facb8bff8591bd1de9736393390d3e57b8cf3a246bdf81da6aeac2b795c1815 1232
-module fn fn.wasm sha256:ec48d861a35536e7e1166d8f3e55f112aa13168b7d5a915132510af8908ebbb3 10574 kind=1
+span sha256:e2508496f63dc6672524fadb255e0c0fa3876fdfd8cf15ee3b6a30025dc25c41 1423
+module fn fn.wasm sha256:3ed2b59f37d72c78a5e743d7fbdfda5fa73f48131d4da51d9bff299b29f3ee5a 10961 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.kernel-collections/reader_accum_new"
-leaf fn 3 "vs.kernel-collections/reader_accum_push"
-leaf fn 4 "vs.form-runtime/isVector"
-leaf fn 5 "vs.form-runtime/isList"
-leaf fn 6 "vs.form-runtime/makeVector"
-leaf fn 7 "vs.macros/-f1-apply"
-leaf fn 8 "recur"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.form-runtime/makeList"
-leaf fn 11 "y"
-leaf fn 12 "__f"
-leaf fn 13 "_"
-leaf fn 14 "str"
-leaf fn 15 "map"
-leaf fn 16 "vs.macros/-strict-eq"
-leaf fn 17 "let"
-leaf fn 18 "vs.macros/-f1-body"
-leaf fn 19 "filter"
-leaf fn 20 "if"
-leaf fn 21 "remove"
-leaf fn 22 "nil?"
-leaf fn 23 "clojure.core"
-leaf fn 24 "a"
-leaf fn 25 "reduced?"
-leaf fn 26 "unreduced"
+leaf fn 2 "vs.macros/-f1-expand"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/makeVector"
+leaf fn 8 "vs.macros/-f1-apply"
+leaf fn 9 "recur"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "y"
+leaf fn 13 "__f"
+leaf fn 14 "_"
+leaf fn 15 "str"
+leaf fn 16 "map"
+leaf fn 17 "vs.macros/-strict-eq"
+leaf fn 18 "let"
+leaf fn 19 "vs.macros/-f1-body"
+leaf fn 20 "filter"
+leaf fn 21 "if"
+leaf fn 22 "remove"
+leaf fn 23 "nil?"
+leaf fn 24 "clojure.core"
+leaf fn 25 "a"
+leaf fn 26 "reduced?"
+leaf fn 27 "unreduced"
 inline vs.macros/-core-sym
 inline vs.macros/-f1-t
 inline vs.macros/-f1-tj
@@ -41,4 +42,4 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec1
 inline vs.macros/-vec2
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,50376a924915ac5652155e72950926d6880bdc5a3e38821059b3c6c257f75573,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

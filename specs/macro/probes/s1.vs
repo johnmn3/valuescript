@@ -1,0 +1,8 @@
+(ns s1)
+(def a (atom 1))
+(def q (quot 7 2))
+(defmacro twice [x] (list 'do x x))
+(def z (twice 5))
+(defn f [x] (+ x 1))
+(def k (f 2))
+(println "S1" @a q z k)

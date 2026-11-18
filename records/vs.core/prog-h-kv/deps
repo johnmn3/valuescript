@@ -1,4 +1,6 @@
 =
+vs.core/flat-map-kv-v
+vs.core/flat-map?
 vs.core/lazy-seq-named
 vs.core/prog--key--1
 vs.core/prog--map

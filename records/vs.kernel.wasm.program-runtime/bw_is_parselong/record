@@ -1,0 +1,8 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/bw_is_parselong
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:3b45c566dad2f91036e655e47f3cd8c4bca35f9e641453c384586460bca52da3 427
+module kbody k1.body sha256:0f7115133ac6b7489716b906e4fe9bd43e41bd83027f5c2d9c5999d9fc4cef98 99 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

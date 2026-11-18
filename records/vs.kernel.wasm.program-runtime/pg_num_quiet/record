@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pg_num_quiet
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:77fd17a8fa355267db161049cd4b3e78e29f89df74321dc8b330f95b232cea76 427
-module kbody k1.body sha256:d5e8a02696340c34f232c9b2300b131a04879a659aa40dc3812284722d8378c1 74 mode=k1
+module kbody k1.body sha256:5d3bc76123891c0984c1c6c483831c1e2e16fae78cb8f54804a896000c312ee8 74 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:r.nq"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

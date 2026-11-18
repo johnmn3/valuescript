@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/rd-name-ok?
+source src/vs/analyzer.vs
+span sha256:723ccb17e168c1256218d6b74b903948f8b10fe15ccdd0d81f06e923353ac6d2 277
+module fn fn.wasm sha256:941cce1e7bf1f8c50ef439f32382855803b0ddd2d9e083fcd563b82d1d1438d8 923 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 1 "vs.analyzer-scope/nsc-excluded?"
+leaf fn 2 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "vs.analyzer/mx-macro-for-head"
+inline vs.analyzer/f6-direct-sym
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

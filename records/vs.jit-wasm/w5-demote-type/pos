@@ -2,6 +2,8 @@
 vs-pos 1 relative
 341 2 2 14 2 24
 355 2 2 9 2 47 and
+357 2 2 3 4 17 cond
+439 2 2 9 2 47 and
 441 2 2 25 2 46 vs.jit-wasm/w5-demote?
 543 2 2 9 2 47 and
 627 2 2 3 4 17 cond
@@ -10,11 +12,12 @@ vs-pos 1 relative
 637 2 3 14 3 31
 646 2 3 9 3 84 and
 732 2 3 32 3 53 vs.jit-wasm/w5-demote?
-834 2 3 9 3 84 and
+834 2 2 9 2 47 and
 920 2 3 59 3 82 vs.jit-wasm/w5-rung-undemote?
 1060 2 3 54 3 83
-1141 2 3 9 3 84 and
-1229 2 2 3 4 17 cond
+1141 2 2 9 2 47 and
+1145 2 3 9 3 84 and
 1231 2 3 85 3 97
-1238 2 2 3 4 17 cond
+1238 2 3 9 3 84 and
+1242 2 2 3 4 17 cond
 1243 0 0 0 0 0

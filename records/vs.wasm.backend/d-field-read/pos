@@ -13,6 +13,8 @@ vs-pos 1 relative
 660 2 8 13 8 23
 694 2 8 9 10 101
 696 2 9 11 9 60 vs.wasm.backend/gap!
+764 2 -3 52 -3 74
+769 2 9 11 9 60 vs.wasm.backend/gap!
 1220 2 8 9 10 101
 1221 2 10 40 10 79
 1228 2 10 64 10 78 vs.wasm.backend/int-form

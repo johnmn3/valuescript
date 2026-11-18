@@ -2,34 +2,11 @@
 vs-pos 1 relative
 341 2 5 32 5 52
 377 2 5 13 5 57 vs.wasm.backend/d-host-operand
-379 2 -34 9 -26 72 and
-385 2 -120 11 -120 75 vs.wasm.backend/ld32
-389 2 -34 9 -26 72 and
 396 2 5 3 6 125
 398 2 6 81 6 101
 434 2 6 66 6 106 vs.wasm.backend/d-emit-idx
-436 2 -44 73 -44 93
-447 2 6 66 6 106 vs.wasm.backend/d-emit-idx
-640 2 -51 14 -51 24
-670 2 6 66 6 106 vs.wasm.backend/d-emit-idx
-671 2 -46 85 -46 103
-689 2 6 66 6 106 vs.wasm.backend/d-emit-idx
-799 2 -21 22 -21 62 vs.wasm.backend/slab-guard-form
-817 2 -25 21 -25 65 vs.wasm.backend/d-host-operand
-829 2 6 66 6 106 vs.wasm.backend/d-emit-idx
 857 2 6 43 6 109 vs.wasm.backend/elem-addr-form
-859 2 -36 21 -36 65 vs.wasm.backend/d-host-operand
 907 2 6 37 6 112 vs.wasm.backend/ld32
-909 2 -44 20 -44 115
-1021 2 -25 11 -21 74
-1044 2 -44 20 -44 115
 1045 2 6 14 6 113 vs.wasm.backend/slab-guard-form
-1047 2 -39 9 -37 72 and
-1086 2 -52 7 -14 54 cond
-1111 2 -51 9 -48 38 and
-1113 2 -54 3 -14 56
-1386 2 -51 9 -48 38 and
-1466 2 -47 11 -44 123
-1507 2 -39 9 -37 72 and
-1534 2 6 5 6 124
+1534 2 -1 14 -1 79
 1553 0 0 0 0 0

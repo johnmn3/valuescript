@@ -1,0 +1,27 @@
+vs-record 1
+name vs.jit-wasm/w5-rng-env-replace
+source src/vs/jit_wasm.vs
+span sha256:fae8a319196d56554c02202fb5a25bbf001e2427dd137a7c826912e09f3d2e6e 688
+module fn fn.wasm sha256:799109f1d38b9682dfcdc87246fa9240c2c1a77306897a821961fbd8c3e55ff4 6121 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "count"
+leaf fn 4 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 5 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 6 "vs.jit-wasm/frame-create"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "vs.jit-wasm/emit-gap"
+leaf fn 9 "nth"
+leaf fn 10 "vs.jit-wasm/-acc-append"
+leaf fn 11 "conj"
+leaf fn 12 "vs.jit-wasm/w5-rng-env-put"
+inline vs.jit-wasm/-vconj
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vempty
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/w5-rng-has-key
+inline vs.jit-wasm/w5-rng-hi-key
+inline vs.jit-wasm/w5-rng-lo-key
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

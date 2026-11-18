@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/write-uni-module!
 source src/vs/wasm/encode.vs
 span sha256:6722676060debfa0521401999dbea0fc540d5b1100977c53cf081181ba9b2c68 3993
-module fn fn.wasm sha256:8c9d89abf5a14753dab4349814b5d4784e110ad5f07394b8755eb736fba6a4cf 6951 kind=1
+module fn fn.wasm sha256:bf92f17b640bcb4ade6676cb0d149a6efb56446d2edb949caab57cf5f05692e4 6903 kind=1
 module clo-aac8127470d30041 clo-aac8127470d30041.wasm sha256:3f199214682e18ed50c4b42d5f40431396806c657137c0ad9975b11be1b8a177 401 kind=1 cid=clo-aac8127470d30041 capc=1 argc=1
 module clo-5c0f4c4ad355be1d clo-5c0f4c4ad355be1d.wasm sha256:4428b57c9f9995dfdc4dadced059bc5010ecacc836a841f8e6940c57044c046c 449 kind=1 cid=clo-5c0f4c4ad355be1d capc=1 argc=1
 module clo-8b6fad2ac99778b6 clo-8b6fad2ac99778b6.wasm sha256:1c7656b2aab53309561f0452572c1eadd2cf8b306db4255a518124e368ad2f76 445 kind=1 cid=clo-8b6fad2ac99778b6 capc=1 argc=1
@@ -10,7 +10,7 @@ module clo-f59b74bd28c99465 clo-f59b74bd28c99465.wasm sha256:4a4797a6e93708bda54
 module clo-56ac175ef6791aef clo-56ac175ef6791aef.wasm sha256:38b441f83358a587e6363098b2322d6e9e4b6cffef3c6b35e673adede6f7bd50 368 kind=1 cid=clo-56ac175ef6791aef capc=0 argc=1
 module clo-1cef880145789929 clo-1cef880145789929.wasm sha256:002eff6fb92d64746835bd219af4cdfaacf778ac0f5deed00128efb63a8242d5 429 kind=1 cid=clo-1cef880145789929 capc=1 argc=1
 module clo-43fd7f207ae0f766 clo-43fd7f207ae0f766.wasm sha256:a25c4748f804ed6284c4a93a51a713efca54af9319df24dddf46fc9697deade2 436 kind=1 cid=clo-43fd7f207ae0f766 capc=0 argc=1
-module clo-beeef7697580b03b clo-beeef7697580b03b.wasm sha256:e55e1282a2bca65eabedfebb2f4e8fd803fea4179d11a8f1f2da4843fbe4f89b 1335 kind=1 cid=clo-beeef7697580b03b capc=1 argc=1
+module clo-beeef7697580b03b clo-beeef7697580b03b.wasm sha256:bfa8b8e3ddc454ca9c06503bc8a4cc414abfb2747ebc1ec465458d578b35a222 1444 kind=1 cid=clo-beeef7697580b03b capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/dsl-form?"
 leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "greater-than"
@@ -100,22 +100,23 @@ leaf clo-beeef7697580b03b 2 "values-equal"
 leaf clo-beeef7697580b03b 3 "\x02:f64"
 leaf clo-beeef7697580b03b 4 "\x02:i64"
 leaf clo-beeef7697580b03b 5 "\x02:f32"
-leaf clo-beeef7697580b03b 6 "value type "
-leaf clo-beeef7697580b03b 7 "str"
-leaf clo-beeef7697580b03b 8 "vs.wasm.backend/gap-mode"
-leaf clo-beeef7697580b03b 9 "lookup-value"
-leaf clo-beeef7697580b03b 10 "deref"
-leaf clo-beeef7697580b03b 11 "vs.wasm.backend/gap-why?"
-leaf clo-beeef7697580b03b 12 "UNI-GAP vs.wasm.encode:"
-leaf clo-beeef7697580b03b 13 "println"
-leaf clo-beeef7697580b03b 14 "vs.jit-wasm/emit-gap"
-leaf clo-beeef7697580b03b 15 "\x02:encode"
-leaf clo-beeef7697580b03b 16 "vs.wasm.encode: "
-leaf clo-beeef7697580b03b 17 "vs.core/rt-kvmap-own"
-leaf clo-beeef7697580b03b 18 "throw-error"
+leaf clo-beeef7697580b03b 6 "\x02:v128"
+leaf clo-beeef7697580b03b 7 "value type "
+leaf clo-beeef7697580b03b 8 "str"
+leaf clo-beeef7697580b03b 9 "vs.wasm.backend/gap-mode"
+leaf clo-beeef7697580b03b 10 "lookup-value"
+leaf clo-beeef7697580b03b 11 "deref"
+leaf clo-beeef7697580b03b 12 "vs.wasm.backend/gap-why?"
+leaf clo-beeef7697580b03b 13 "UNI-GAP vs.wasm.encode:"
+leaf clo-beeef7697580b03b 14 "println"
+leaf clo-beeef7697580b03b 15 "vs.jit-wasm/emit-gap"
+leaf clo-beeef7697580b03b 16 "\x02:encode"
+leaf clo-beeef7697580b03b 17 "vs.wasm.encode: "
+leaf clo-beeef7697580b03b 18 "vs.core/rt-kvmap-own"
+leaf clo-beeef7697580b03b 19 "throw-error"
 inline vs.wasm.encode/enc!
 inline vs.wasm.encode/head?
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/vt-byte
 layout value
-minter c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,2ca3f37beffe6dbc92eddb1aa87eb2d8e092349f6e0132cb22e24b4f60bb33a0,b0bb278c7f0c6ec0d6ee1c85e31bfe7878e0c5bb5cd497b8417d709bf0518c3d,3261508d85821993bb1a708d2af68288d58df0e92d2a9a6cd5a2ddf3ab243160,61a516abcfb768a3e49761da498e6956b6ed36a47649f5903bdd63c4e31e181a
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

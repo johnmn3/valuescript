@@ -245,6 +245,15 @@
     (cond
       (nil? kind)
       (let [h (bytes/hex (vs.core/rt-ssub b 0 16))]
+        ;; a fixed-layout deftype instance — a kernel struct block (sstruct.vs): CID word 0, its own offset @INNER_OFFSET
+        ;; and the tag 0x1A where its body starts — is refused by name. Its shape word (@+260) and its layout word (@+8)
+        ;; are this slab's addresses of the shape record and the layout keyword, which no page carries and no reader
+        ;; rebases, and its reference fields are slots this walk does not know. MEASURED before (valuescript e62199fce,
+        ;; docs/vs-flat-analysis/spikes/struct-defect): the block was laid out as a value with no slot — written whole,
+        ;; its fields' blocks never written (3 blocks for {:r (Q. "…" [11 22 33])} where the vector in its place wrote
+        ;; 10, the string's bytes in no page), and read by another slab through addresses that are not its own.
+        (when (and (>= bs (+ o 8)) (zero? (-u32 b 0)) (= off (-u32 b -inner)) (= 26 (bytes/at b o)))
+          (-refuse "a fixed-layout deftype instance is not written (its shape and layout are this slab's addresses)" {:off off}))
         {:kind :value :slots []
          :extent (if (or (= h -str-cid) (contains? -text-heads (subs h 0 8))) (min bs (+ 24 (-u32 b 16))) bs)})
       (= kind :list) (-refuse "a list is not written (vs.merkle/block-pages' rule)" {:off off})

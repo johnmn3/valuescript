@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-399 2 0 29 0 101
+399 2 -1 3 0 110
 490 2 2 3 7 114 cond
 492 2 3 44 3 98
 494 2 3 66 3 97
@@ -14,6 +14,21 @@ vs-pos 1 relative
 751 2 4 61 4 124 vs.analyzer/sq-split-qualified
 1166 2 2 3 7 114 cond
 1167 2 5 10 5 22 vs.analyzer/sq-core?
+1607 2 -8 80 -8 97
+1658 2 -8 62 -8 79
+1666 2 -8 44 -8 61
+1677 2 -8 62 -8 79
+1684 2 -8 80 -8 97
+1787 2 -8 7 -8 28
+1792 2 -8 80 -8 97
+1812 2 5 10 5 22 vs.analyzer/sq-core?
+1889 2 -8 98 -8 113
+1894 2 5 10 5 22 vs.analyzer/sq-core?
+1975 2 -8 29 -8 43
+1980 2 5 10 5 22 vs.analyzer/sq-core?
+1994 2 -7 7 -7 31
+1999 2 -16 55 -16 75
+2032 2 5 10 5 22 vs.analyzer/sq-core?
 2794 2 5 5 5 67 and
 2880 2 5 23 5 66
 2891 2 5 5 5 67 and
@@ -21,6 +36,8 @@ vs-pos 1 relative
 2977 2 5 68 5 105
 2991 2 2 3 7 114 cond
 2992 2 6 21 6 45 vs.analyzer/java-class-symbol
+3091 2 -87 24 -87 44
+3173 2 6 21 6 45 vs.analyzer/java-class-symbol
 3368 2 6 11 7 113
 3370 2 7 17 7 27
 3507 2 7 13 7 112

@@ -1,50 +1,56 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-loop-at
 source src/vs/jit_wasm.vs
-span sha256:1490afad66f73b79875e84a1f21eb4d6458746c7391475fa52054e95c5886ae4 3116
-module fn fn.wasm sha256:8185d62726f33cbcf2f4da861d89a02f85a09b3f7ba1ccde71f8d53a9079ec9c 13035 kind=1
+span sha256:b178629e1febdc2e5b5765448fd246f13a9fcc06075bb108c7494ec8cf7e788d 3116
+module fn fn.wasm sha256:8a2023492d5e22b8d105981167964bc8b2105510b82b3d752d4949b332c085c3 13589 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "vs.jit-wasm/w5-loop-mts"
 leaf fn 4 "vs.jit-wasm/w5-loop-env"
-leaf fn 5 "vs.jit-wasm/w5-loop-slots"
-leaf fn 6 "body"
-leaf fn 7 "vs.jit-wasm/w5-tail-result-mt"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.jit-wasm/w5-env-get"
-leaf fn 10 "vs.jit-wasm/w5-loop-hold-flags"
-leaf fn 11 "vs.jit-wasm/-ACC-CAP0"
-leaf fn 12 "lookup-value"
-leaf fn 13 "vs.jit-wasm/-ACC-VEC-TK"
-leaf fn 14 "vs.jit-wasm/frame-create"
-leaf fn 15 "vs.jit-wasm/-ACCB-TK"
-leaf fn 16 "vs.jit-wasm/w5-cx-positions"
-leaf fn 17 "count"
-leaf fn 18 "vs.jit-wasm/w5-cx-carry?"
-leaf fn 19 "vs.jit-wasm/w5-sc-elide?"
-leaf fn 20 "greater-or-equal"
-leaf fn 21 "vs.jit-wasm/emit-gap"
-leaf fn 22 "nth"
-leaf fn 23 "vs.jit-wasm/w5-emit-rung"
-leaf fn 24 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 25 "vs.jit-wasm/w5-hold-loop-slot?"
-leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 27 "vs.jit-wasm/windex"
-leaf fn 28 "vs.jit.wasm-builder/local-set"
-leaf fn 29 "vs.jit-wasm/w5-env-put"
-leaf fn 30 "\x02:ok"
-leaf fn 31 "vs.jit-wasm/w5-scb"
-leaf fn 32 "vs.jit-wasm/w5-ah-base"
-leaf fn 33 "vs.jit-wasm/w5-ah-k"
-leaf fn 34 "vs.jit-wasm/w5-emit-cx-keep-ps"
-leaf fn 35 "vs.jit-wasm/w6-valtype"
-leaf fn 36 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 37 "vs.jit-wasm/w5-sc-open-loop?"
-leaf fn 38 "identity"
-leaf fn 39 "vs.jit-wasm/w5-cx-marks"
-leaf fn 40 "vs.jit-wasm/w5-emit-tail"
-leaf fn 41 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 5 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 9 "reset!"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.jit-wasm/w5-loop-slots"
+leaf fn 12 "vs.jit-wasm/w5-loop-rngs"
+leaf fn 13 "vs.jit-wasm/w5-rngs-env"
+leaf fn 14 "body"
+leaf fn 15 "vs.jit-wasm/w5-tail-result-mt"
+leaf fn 16 "vs.jit-wasm/w5-env-get"
+leaf fn 17 "vs.jit-wasm/w5-loop-hold-flags"
+leaf fn 18 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 19 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 20 "vs.jit-wasm/frame-create"
+leaf fn 21 "vs.jit-wasm/-ACCB-TK"
+leaf fn 22 "vs.jit-wasm/w5-cx-positions"
+leaf fn 23 "count"
+leaf fn 24 "vs.jit-wasm/w5-cx-carry?"
+leaf fn 25 "vs.jit-wasm/w5-sc-elide?"
+leaf fn 26 "greater-or-equal"
+leaf fn 27 "vs.jit-wasm/emit-gap"
+leaf fn 28 "nth"
+leaf fn 29 "vs.jit-wasm/w5-emit-rung"
+leaf fn 30 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 31 "vs.jit-wasm/w5-hold-loop-slot?"
+leaf fn 32 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 33 "vs.jit-wasm/windex"
+leaf fn 34 "vs.jit.wasm-builder/local-set"
+leaf fn 35 "vs.jit-wasm/w5-env-put"
+leaf fn 36 "\x02:ok"
+leaf fn 37 "vs.jit-wasm/w5-scb"
+leaf fn 38 "vs.jit-wasm/w5-ah-base"
+leaf fn 39 "vs.jit-wasm/w5-ah-k"
+leaf fn 40 "vs.jit-wasm/w5-emit-cx-keep-ps"
+leaf fn 41 "vs.jit-wasm/w6-valtype"
+leaf fn 42 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 43 "vs.jit-wasm/w5-sc-open-loop?"
+leaf fn 44 "identity"
+leaf fn 45 "vs.jit-wasm/w5-cx-marks"
+leaf fn 46 "vs.jit-wasm/w5-emit-tail"
+leaf fn 47 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
@@ -60,9 +66,10 @@ inline vs.jit-wasm/w5-hold-loop-env
 inline vs.jit-wasm/w5-hold-loop-id
 inline vs.jit-wasm/w5-holdmark
 inline vs.jit-wasm/w5-loop-open
+inline vs.jit-wasm/w5-rng-loop-env
 inline vs.jit-wasm/w5-sc-base
 inline vs.jit-wasm/w5-sc-depth
 inline vs.jit-wasm/w5-sc-loop-env
 inline vs.jit-wasm/w5-sc-open-env
 layout value
-minter cecae0fb6cd0b8b511b2b9f8cc8c8dbb18f48a79b06df7f08932c08a1bf2d9c3 cutoff=42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

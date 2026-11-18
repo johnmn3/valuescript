@@ -1,9 +1,10 @@
 == fn
 vs-pos 1 relative
 339 2 2 7 2 26 vs.core/prog-h-vfuture?
-647 2 2 3 4 88
-649 2 -6 28 -6 36
-653 2 2 3 4 88
+430 2 -2 19 -2 44
+519 2 -6 15 -6 46 or
+561 2 2 7 2 26 vs.core/prog-h-vfuture?
+647 2 -4 26 -4 51 vs.core/prog-h-vfuture-thunk
 654 2 4 9 4 19
 743 2 4 5 4 87
 745 2 4 23 4 50
@@ -15,5 +16,5 @@ vs-pos 1 relative
 1090 2 -1 63 -1 99 vs.core/prog-h-await-timeout-ms
 1097 2 4 61 4 86 vs.core/prog-h-future-failed?
 1117 2 4 5 4 87
-1118 2 2 3 4 88
+1118 2 -4 26 -4 51 vs.core/prog-h-vfuture-thunk
 1119 0 0 0 0 0

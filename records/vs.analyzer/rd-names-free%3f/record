@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/rd-names-free?
+source src/vs/analyzer.vs
+span sha256:03a16487104960a5207ebd2e4a2b33a208a7ccba2b76b15b8c3004d1798d6d7b 600
+module fn fn.wasm sha256:c70d5b9326499901987b88c9f5e1adc0617f53da1c93faab52eb7add946692d2 1226 kind=1
+leaf fn 0 "__row-pool"
+leaf fn 1 "__row-zero"
+leaf fn 2 "__row-window"
+leaf fn 3 "__row-take"
+leaf fn 4 "vs.analyzer/rd-ok4?"
+leaf fn 5 "__row-give"
+leaf fn 6 "__row-scan"
+leaf fn 7 "__row-align"
+leaf fn 8 "__row-tail"
+leaf fn 9 "__row-last-nl"
+leaf fn 10 "__row-unit"
+leaf fn 11 "__row-merge"
+leaf fn 12 "__row-map"
+leaf fn 13 "__row-try"
+leaf fn 14 "__row-run"
+leaf fn 15 "n__f6"
+leaf fn 16 "s__f6"
+leaf fn 17 "__row-dbop"
+leaf fn 18 "__row-cget"
+leaf fn 19 "__row-mapc"
+leaf fn 20 "__row-flat"
+leaf fn 21 "__row-tk"
+leaf fn 22 "__row-mk"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

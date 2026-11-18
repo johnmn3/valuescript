@@ -1,5 +1,7 @@
 <
 =
+vs.core/flat-map-contains?
+vs.core/flat-map?
 vs.core/prog-h-throwable
 vs.core/rt-int
 vs.core/rt-map-has?

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/rd-dyn?
+source src/vs/analyzer.vs
+span sha256:ab0ecc75ee3dc90409a15bbc72e1f198aed9ef0c901acc670ffb796b7097983f 299
+module fn fn.wasm sha256:5edce0ebfe7c6d90cf0fb7efe3b35b632df44c09decf61c9ba34d2e3badded8f 1457 kind=1
+leaf fn 0 "vs.analyzer/rd-dyn-name?"
+leaf fn 1 "vs.analyzer/form-set?"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/rd-dyn?"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

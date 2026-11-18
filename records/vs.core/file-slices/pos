@@ -1,0 +1,19 @@
+== fn
+vs-pos 1 relative
+376 2 2 14 2 37 vs.core/file-range-size
+400 2 2 3 33 40
+409 2 3 9 3 19
+502 2 3 5 33 39
+504 2 4 24 4 51 vs.core/prog--vector--3
+542 2 4 7 4 52 vs.core/prog--vector--1
+560 2 3 5 33 39
+561 2 5 16 5 39
+570 2 5 7 33 38
+616 2 3 5 33 39
+617 0 0 0 0 0
+== clo-74d37bc1af1e08ee
+vs-pos 1 relative
+536 2 3 5 33 39
+545 2 4 7 4 52 vs.core/prog--vector--1
+606 2 5 7 33 38
+659 0 0 0 0 0

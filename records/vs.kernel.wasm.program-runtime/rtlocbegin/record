@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rtlocbegin
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2a01d8023f214ae20e0938062a6a0b830984ace4ca6f7164e10b244621cbff96 141
-module kbody k1.body sha256:9db20ed51a0b953bde4914a8e81d48059906178cf4cad1d8f1af94ba30acb19a 23 mode=k1
+module kbody k1.body sha256:92e81ecd5c6eab60b8e74d115d2a4b9fa1bc9835886369b2841d5c9c5bcd519f 23 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.reader/rt-loc-begin"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

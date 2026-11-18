@@ -1,4 +1,5 @@
 <
+vs.core/flat-map?
 vs.core/prog-h-host-obj?
 vs.core/rt-map?
 vs.core/rt-typed-kind

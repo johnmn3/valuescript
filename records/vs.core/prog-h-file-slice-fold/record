@@ -1,0 +1,46 @@
+vs-record 1
+name vs.core/prog-h-file-slice-fold
+source src/vs/core.vs
+span sha256:5a0998831281a98a4721e5dec9a97085d85c0615803badc863c1be327d40bd63 1365
+module fn fn.wasm sha256:4dafcd8f8c2df3a8d8df334dc316e158a183c3a9babd57c40097f1a54b796f8c 962 kind=1
+module clo-d6264b75615ed318 clo-d6264b75615ed318.wasm sha256:b0f453d270060ec75fa344b78caa0dabb195339f51a505234caa31cc99a5a076 2405 kind=1 cid=clo-d6264b75615ed318 capc=4 argc=0
+module clo-94133e80e0f5f608 clo-94133e80e0f5f608.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-94133e80e0f5f608 capc=1 argc=0
+leaf fn 0 "vs.core/prog--nth--2"
+leaf fn 1 "identity"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-struct-get"
+leaf fn 4 "vs.core/rt-vec0"
+leaf fn 5 ""
+leaf fn 6 "vs.core/rt-vconj-lin"
+leaf fn 7 "vs.core/prog-h-fold-reduce"
+leaf fn 8 "vs.core/fr-open-stamped"
+leaf fn 9 "clo-d6264b75615ed318"
+leaf fn 10 "clo-94133e80e0f5f608"
+leaf fn 11 "try-runtime"
+leaf clo-d6264b75615ed318 0 "vs.core/rt-struct-get"
+leaf clo-d6264b75615ed318 1 "wasi/path-read"
+leaf clo-d6264b75615ed318 2 "vs.core/rt-num?"
+leaf clo-d6264b75615ed318 3 "vs.core/rt-nil"
+leaf clo-d6264b75615ed318 4 "vs.core/fr-throw!"
+leaf clo-d6264b75615ed318 5 "vs.core/rt-strlen"
+leaf clo-d6264b75615ed318 6 "vs.core/rt-num"
+leaf clo-d6264b75615ed318 7 "vs.core/rt-nan?"
+leaf clo-d6264b75615ed318 8 "values-equal"
+leaf clo-d6264b75615ed318 9 "vs.core/prog-h-tuple?"
+leaf clo-d6264b75615ed318 10 " vs-line-range?"
+leaf clo-d6264b75615ed318 11 "vs.core/rt-var-find"
+leaf clo-d6264b75615ed318 12 "vs.core/rt-nil?"
+leaf clo-d6264b75615ed318 13 "vs.core/rt-call1"
+leaf clo-d6264b75615ed318 14 "vs.core/rt-truthy?"
+leaf clo-d6264b75615ed318 15 "vs.core/rt-ssub"
+leaf clo-d6264b75615ed318 16 "\x0a"
+leaf clo-d6264b75615ed318 17 "vs.core/rt-cs-split"
+leaf clo-d6264b75615ed318 18 "vs.core/file-stamp-of-fd"
+leaf clo-94133e80e0f5f608 0 "wasi/close"
+inline vs.core/bw-view
+inline vs.core/file-range-size
+inline vs.core/fr-restamp!
+inline vs.core/prog--max--2
+inline vs.core/prog--vector--1
+layout value collection
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

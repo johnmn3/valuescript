@@ -2,16 +2,4 @@
 vs-pos 1 relative
 345 2 2 11 2 26 vs.macros/-sym
 361 2 2 3 2 29 vs.macros/-list2
-441 2 -45 14 -45 32
-446 2 2 3 2 29 vs.macros/-list2
-466 2 -21 37 -21 77 vs.macros/-val-eq
-471 2 2 3 2 29 vs.macros/-list2
-508 2 -20 18 -20 62 vs.macros/-val-eq
-518 2 2 3 2 29 vs.macros/-list2
-622 2 -32 30 -32 69
-624 2 -21 13 -20 63 and
-628 2 -32 30 -32 69
-677 2 -49 12 -49 47 vs.macros/f6-on?
-683 2 -32 30 -32 69
-771 2 2 3 2 29 vs.macros/-list2
 782 0 0 0 0 0

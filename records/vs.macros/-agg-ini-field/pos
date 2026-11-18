@@ -1,25 +1,8 @@
 == fn
 vs-pos 1 relative
 369 2 2 7 2 25
-483 2 -29 25 -29 33
-495 2 2 7 2 25
 500 2 2 3 4 33
 502 2 3 9 3 35 vs.macros/-agg-sym-is?
-684 2 -20 22 -20 43 vs.macros/-val-eq
-696 2 3 9 3 35 vs.macros/-agg-sym-is?
-751 2 -7 22 -7 37
-756 2 -7 38 -7 46
-763 2 3 9 3 35 vs.macros/-agg-sym-is?
-776 2 -5 23 -5 31
-781 2 3 9 3 35 vs.macros/-agg-sym-is?
-921 2 -21 22 -21 50 vs.macros/-val-eq
-935 2 -8 23 -8 31
-942 2 -21 22 -21 50 vs.macros/-val-eq
-949 2 -10 38 -10 46
-961 2 -10 22 -10 37
-973 2 -10 38 -10 46
-974 2 -21 22 -21 50 vs.macros/-val-eq
-1126 2 3 9 3 35 vs.macros/-agg-sym-is?
 1219 2 3 5 3 50
 1221 2 3 36 3 45 vs.macros/-kw
 1237 2 3 5 3 50

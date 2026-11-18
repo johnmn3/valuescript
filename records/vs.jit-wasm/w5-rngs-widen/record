@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-rngs-widen
+source src/vs/jit_wasm.vs
+span sha256:01733d196bdaf8a17d21d03e1bc460d31a8890819c4adcbffeba393e9d6f36d0 572
+module fn fn.wasm sha256:a4ca8b3246e6ddf5d631892b83c1055aa9f294cf287d4327b58ce4338bf0e010 3735 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ACCB-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "vs.jit-wasm/emit-gap"
+leaf fn 5 "nth"
+leaf fn 6 "less-or-equal"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/w5-rng-cap
+inline vs.jit-wasm/w5-rng-mk
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

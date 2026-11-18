@@ -3,6 +3,8 @@
 -
 <
 =
+vs.core/file-range?
+vs.core/file-slices
 vs.core/frame-slot-int
 vs.core/line-view-count
 vs.core/line-view?

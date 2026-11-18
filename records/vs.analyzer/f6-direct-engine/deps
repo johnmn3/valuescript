@@ -1,0 +1,8 @@
+form-nth
+vs.analyzer/f6-direct-core
+vs.analyzer/f6-direct-l3
+vs.analyzer/f6-direct-l6
+vs.analyzer/f6-direct-sym
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.macros/defn-core

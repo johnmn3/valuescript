@@ -1,5 +1,6 @@
 == fn
 vs-pos 1 relative
 327 2 1 54 1 70
-340 2 1 35 1 71 vs.core/prog-h-trampoline
+340 2 -29 11 -29 29 vs.core/prog-h-kv-map?
+342 2 1 35 1 71 vs.core/prog-h-trampoline
 498 0 0 0 0 0

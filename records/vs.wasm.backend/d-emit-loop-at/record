@@ -1,12 +1,12 @@
 vs-record 1
 name vs.wasm.backend/d-emit-loop-at
 source src/vs/wasm/backend.vs
-span sha256:2efc62665fa5cbb26da3f98c27bbbb96c470d9fa672a6b9165e0fffd6ca97a86 3096
-module fn fn.wasm sha256:68dfe3e04e37b5e78918d57e9d6d348c26b838c625c5cba95ae9fda0bf699627 5382 kind=1
+span sha256:637546ccf46c414cc5776067b1c57bb970c208516dfcfbc3643a2f64594a3731 3096
+module fn fn.wasm sha256:b60327702c6f7b9aab1503276a64951e4665e6ce6b4f59df36d6a76b3c078671 5384 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/nbinds"
 leaf fn 2 "vs.jit-wasm/w5-loop-mts"
-leaf fn 3 "vs.jit-wasm/w5-loop-env"
+leaf fn 3 "vs.jit-wasm/w5-rng-loop-env"
 leaf fn 4 "vs.jit-wasm/w5-loop-slots"
 leaf fn 5 "vs.jit-wasm/w5-tail-result-mt"
 leaf fn 6 "values-equal"
@@ -67,4 +67,4 @@ inline vs.wasm.backend/d-sc-open
 inline vs.wasm.backend/loop-form
 inline vs.wasm.backend/lsym
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

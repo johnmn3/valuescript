@@ -84,3 +84,29 @@
         (doseq [[k b] (:blocks w)] (blob-io/load-blob-into-slab nil k b))
         (is (= 0 (vs.core/rt-check-canonical (vs.core/rt-block-lookup (:root w)))) "adopted, and canonical whole")
         (is (= (:root w) (walk/value-key (vec (range 50 90)))) "its key is the conj-built vector's")))))
+
+;; ── a fixed-layout deftype instance has a digest and no wire form (lane M struct-defect, 2026-11-16) ────────────────
+;; MEASURED before (valuescript e62199fce, docs/vs-flat-analysis/spikes/struct-defect/probes/walkprobe.log): an
+;; instance's band in its holder's image was 32 zero bytes, which the walk reads as an empty slot —
+;; `(walk-all {:k (WkQ. "name-in-a-field" [1 2 3])})` answered 2 blocks, the map root and its node, where a vector in the
+;; instance's place answers 7: the instance and everything beneath it left out, without a word. The kernel now seals
+;; an instance (eve.vs THE STRUCT SEAL), so the band is its digest and the walk reaches the block: refused by name
+;; (refuse-struct!), as a root and beneath a holder. The rows beneath a holder fail on a pair without the kernel
+;; change; the root rows pass there too. The holders are maps: a map root is sealed when it is built.
+(deftype WkP [^:int32 x ^:int32 y])
+(deftype WkQ [a b])
+
+(deftest a-fixed-layout-instance-is-refused-by-name
+  (testing "as the root"
+    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"fixed-layout deftype instance"
+                          (walk/walk-all (WkP. 1 2) (fn [_] false))))
+    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"fixed-layout deftype instance" (walk/value-key (WkP. 1 2)))))
+  (testing "beneath a holder: never dropped without a word"
+    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"fixed-layout deftype instance"
+                          (walk/walk-all {:k (WkQ. "name-in-a-field" [1 2 3])} (fn [_] false))))
+    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"fixed-layout deftype instance"
+                          (walk/walk-all {:p (WkP. 1 2) :s "station"} (fn [_] false))))
+    (is (not= (walk/value-key {:k (WkP. 1 2)}) (walk/value-key {:k (WkP. 1 3)})) "a field apart, a holder's key apart")
+    (is (= (walk/value-key {:k (WkP. 1 2)}) (walk/value-key {:k (WkP. 1 2)})) "equal fields, one key"))
+  (testing "a value holding none walks as before"
+    (is (= 7 (count (:blocks (walk/walk-all {:k ["name-in-a-field" [1 2 3]]} (fn [_] false))))))))

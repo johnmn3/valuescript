@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/f6-row-slot?
+source src/vs/analyzer.vs
+span sha256:bb38012fd9d68a4c17191362db69faaaab926bf46d3d9353d6998c537a828b8a 460
+module fn fn.wasm sha256:01e4f06ffac012a5625caa584e824998fdae4f067a6aa68770238007fca24b5b 2754 kind=1
+leaf fn 0 "inc"
+leaf fn 1 "values-equal"
+leaf fn 2 "form-count"
+leaf fn 3 "greater-than"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/f1-core-head?"
+leaf fn 6 "vs.analyzer/rd-row-get?"
+inline vs.analyzer/f6-direct-is-sym?
+inline vs.analyzer/f6-row-call?
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

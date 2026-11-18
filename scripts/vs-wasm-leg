@@ -748,7 +748,7 @@ ns_requires() {
   [ -f "$f" ] || { ns_requires_raw "$f"; return 0; }
   d="${TMPDIR:-/tmp}/vs-wasm-leg-nsreq"
   # the key: the file, its dialect, scripts/cljs-ns, and the rules ns_requires_raw adds of its own (the :require-wit tag)
-  key="$( { file_dialect "$f"; printf 'require-wit:vs.wasm.cabi:2\n'; cat "$f" "$VSROOT/scripts/cljs-ns"; } | sha256sum | cut -c1-40)" || key=""
+  key="$( { read_dialect "$f"; printf 'require-wit:vs.wasm.cabi:2\n'; cat "$f" "$VSROOT/scripts/cljs-ns"; } | sha256sum | cut -c1-40)" || key=""
   [ -n "$key" ] || { ns_requires_raw "$f"; return 0; }
   c="$d/$key"
   if [ -f "$c" ]; then cat "$c"; return 0; fi
@@ -767,7 +767,7 @@ ns_requires_raw() {
   # token of the ns form as a lib - (:refer-clojure :exclude [my.lib]) and
   # [my.lib :refer [foo]]'s [foo] became bogus requires (NF3). Prefix lists,
   # bare symbols and reader-conditionals read correctly too.
-  py="$(python3 "$VSROOT/scripts/cljs-ns" requires "$1" "$(file_dialect "$1")")" || rc=$?
+  py="$(python3 "$VSROOT/scripts/cljs-ns" requires "$1" "$(read_dialect "$1")")" || rc=$?
   {
   printf '%s\n' "$py"
   # every require / use form of the file's text outside strings and comments, then the libs it quotes
@@ -811,12 +811,17 @@ lib_roots() {
   for d in ${VS_LIB_ROOTS:-}; do [ -n "$d" ] && [ -d "$d" ] && printf '%s\n' "${d%/}"; done
   # last, EVE (VS is one of eve's hosts: eve/hosts.edn, which every eve launcher reads): eve's src, then its :vs row's
   # adapter roots — what eve.net's codec and snapshot read (vs.net.remote-atom reads and writes the wire through them;
-  # work EM6). The tree beside vs/ (VS_EVE_ROOT overrides it); none when there is none.
+  # work EM6). Which tree: VS_EVE_ROOT when it is set; else the vendored tree in this repo (deps.edn's eve/eve,
+  # materialized by the vendoring resolve, scripts/vendor.py); else the tree beside vs/, as inside atom.broker; none
+  # when there is none.
   eve_vs_roots
   return 0
 }
 eve_vs_roots() {   # eve's src and its hosts.edn :vs adapter roots, absolute, one a line; nothing without an eve tree
-  local eve="${VS_EVE_ROOT:-$VSROOT/../eve}" r
+  local eve="${VS_EVE_ROOT:-}" r
+  if [ -z "$eve" ]; then
+    if [ -f "$VSROOT/eve/hosts.edn" ]; then eve="$VSROOT/eve"; else eve="$VSROOT/../eve"; fi
+  fi
   [ -f "$eve/hosts.edn" ] || return 0
   [ -d "$eve/src" ] && printf '%s\n' "$(cd "$eve" && pwd)/src"
   while IFS= read -r r; do
@@ -840,6 +845,27 @@ lib_path() {   # <ns> [<requirer's dialect>] -> the first file that defines it, 
     done
   done < <(lib_roots)
   return 0
+}
+# read_dialect <file> -> vs | cljs | clj — THE READ's dialect: the feature a #? in the file selects beside :default
+# (the `#vs/dialect` directive written before it, and the ns scanner's feature). A file under a VS_HOST_ROOTS directory
+# (colon-separated) is a portable source written for many hosts — cohost's: its :clj branches are the JVM's own code
+# (clojure.asm, MethodHandles, Var's frames) and its :vs branches ValueScript's — so it is read as `vs`: :vs and
+# :default, never :clj. Every other file reads as file_dialect says (a .cljc is :clj, the ruling of 2026-10-11), with
+# :vs holding too (vs.reader rc-feature?). file_dialect still decides the LOWERING and the preludes (cljs or not).
+# MEASURED before: the cohost boot program's compile read cohost/io.cljc's #?(:clj …) block and stopped on its macro
+# (`the macro cohost.io/on-frame-host is not loaded`).
+read_dialect() {
+  local d f r
+  if [ -n "${VS_HOST_ROOTS:-}" ]; then
+    f="$(cd "$(dirname "$1")" 2>/dev/null && pwd)/$(basename "$1")"
+    local IFS=:
+    for r in $VS_HOST_ROOTS; do
+      [ -n "$r" ] && [ -d "$r" ] || continue
+      d="$(cd "$r" && pwd)"
+      case "$f" in "$d"/*) echo vs; return 0 ;; esac
+    done
+  fi
+  file_dialect "$1"
 }
 file_dialect() {   # <file> -> cljs | clj
   case "$1" in *.cljs) echo cljs; return 0 ;; esac
@@ -972,7 +998,11 @@ missing_ns() {
     # (MEASURED before: `X 2 0 0 Could not locate cljs/env.vs … (required by env.clj)` for any program requiring replicant)
     g=" $(python3 "$VSROOT/scripts/cljs-ns" guarded "$1" clj 2>/dev/null | tr '\n' ' ') "
     for ns in $(requires_of "$1"); do
-      case "$ns" in clojure.test|vs.wasm) continue ;; esac
+      # clojure.core is every Clojure program's own namespace — a require of it (test.check's generators.cljc,
+      # `[#?(:clj clojure.core :cljs cljs.core) :as core]`) is served as Clojure serves it, never a source to locate.
+      # MEASURED before (race-nk flat U5, eve's chunk test on VS): `X 2 0 0 Could not locate clojure/core.vs … no source
+      # for namespace clojure.core (required by generators.cljc)`, rc 75 before the compile began
+      case "$ns" in clojure.test|vs.wasm|clojure.core) continue ;; esac
       p="$(lib_path "$ns")"
       if [ -z "$p" ]; then
         case "$g" in *" $ns "*) continue ;; esac
@@ -1013,7 +1043,7 @@ missing_ns_row() {
 # (colon-separated, exported by git_prefetch). The names the spec records are the ones
 # scripts/cljs-ns gitdeps prints, `<ns> <TAB> <repo> <TAB> <pin>` a line.
 git_deps() {   # <file> -> its git dependencies, one `<ns>\t<repo>\t<pin>` a line
-  python3 "$VSROOT/scripts/cljs-ns" gitdeps "$1" "$(file_dialect "$1")"
+  python3 "$VSROOT/scripts/cljs-ns" gitdeps "$1" "$(read_dialect "$1")"
 }
 git_fetch_root() {   # <repo> <pin> -> the source root of the fetched tree, on stdout; rc 3 with the reason on stderr
   local repo="$1" pin="$2" home name dir tmp rc
@@ -1720,6 +1750,10 @@ compose_argv() {
     # shims its spellings need come first, and each composed file — then the program — is preceded by its dialect
     # (`#vs/dialect "cljs"` / "clj", read by the reader and the analyzer), when the artifact reads dialects
     local clibs=() dial=0
+    # a host-root file among them (read_dialect: vs) needs the directives too
+    if [ -n "${VS_HOST_ROOTS:-}" ] && cljs_supported; then
+      for l in "${libs[@]}" "$file"; do [ -f "$l" ] && [ "$(read_dialect "$l")" = vs ] && dial=1; done
+    fi
     if [ -f "$file" ]; then
       while IFS= read -r l; do [ -n "$l" ] && clibs+=("$l"); done < <(cljs_libs "$file" "${libs[@]}")
       if [ ${#clibs[@]} -gt 0 ]; then
@@ -1767,13 +1801,13 @@ compose_argv() {
       # file has no `ns` form, `(ns user)`: its forms stay in `user`, not in the last library's ns
       pre="$( { if grep -q 'clojure\.test' "$file"; then cat "$VSROOT/src/vs/kernel/wasm/vs1_clojure_test.vs"; fi
                 for l in "${libs[@]}"; do
-                  [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(file_dialect "$l")"
+                  [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(read_dialect "$l")"
                   cat "$l"; printf '\n'
                 done
                 [ -n "$data" ] && printf '%s\n' "$data"
                 [ -n "$rstart" ] && printf '%s\n' "$rstart"
                 [ "$nsuser" = 1 ] && printf '(ns user)\n'
-                [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(file_dialect "$file")"; } )"
+                [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(read_dialect "$file")"; } )"
       d="${TMPDIR:-/tmp}/vs1-prelude-$(printf '%s' "$pre" | cksum | cut -d' ' -f1)"
       [ -f "$d/pre.vs" ] || { mkdir -p "$d" && printf '%s\n' "$pre" > "$d/pre.vs.$$" && mv "$d/pre.vs.$$" "$d/pre.vs"; }
       # the prelude's pieces, `<first line>\t<label>` a line (THE SOURCE MAP reads a prelude line through them): each
@@ -2173,7 +2207,7 @@ attach_end() {
 # single = 1: THE MINIMAL CORE's compile — one window over the whole file, no `WINDOWED` receipt, and a window that dies
 # is the compile's own failure (never halved)
 compile_windowed() {
-  if [ "${VS_CLI_HOST:-}" = embed ] && [ "${VS_CLI_COMPILE:-}" = session ]; then compile_session "$1"; return $?; fi
+  if session_route "$1"; then compile_session "$1"; return $?; fi
   local file="$1" single="${2:-0}"
   [ -f "$file" ] || die "no such program file: $file" 2
   check_env
@@ -2354,7 +2388,116 @@ cli_file_verb() {   # <mode> <args…>
 # past the threshold, else THE MINIMAL CORE's (one window, linked over the core) when the core links, else in-process.
 # <stem>.wasm and <stem>.names land beside <src>; the receipts go to stdout and stderr; the compile's rc. The windowed
 # compile runs in a subshell, so its own traps remove its windows' directory without replacing the caller's.
-# compile_session <src> — THE SESSION AS THE COMPILE (model-migration U2.4 K1): under VS_CLI_HOST=embed VS_CLI_COMPILE=session,
+# session_prelude_filter <pre> <src> <out> — the staged prelude for a session compile (bank 18, fix (b)):
+# the composed prelude's pieces that the file's own require chain names (lib_chain) are DROPPED. The
+# session's lazy loader installs those libraries through the file's requires, in the compile posture;
+# the prelude's exec (macros-posture) load EXECUTES their top-level macro-generating forms instead —
+# eve.host's (defcore) invocation traps unreachable in the first delta child-instantiate of the macro's
+# execution, the session dies mid-prelude, and no dump is ever reached (MEASURED 2026-11-14, cohost-vs
+# banks 17-18; the same session with eve.host removed from the prelude completes end-to-end, the
+# consumer lazy-loading it through its require). What the file's analysis cannot pull itself STAYS:
+# the spelling-driven Java / CLJS prelude pieces, clojure.test's runtime, and the map's <prelude> tail
+# (carried data, the REPL start, `(ns user)`). Pieces are the pre.map's: each is validated against its
+# labeled file (its first line at the piece's start, an optional #vs/dialect line before it, its line
+# count the file's + the separator) before any is dropped — a prelude whose pieces do not validate is
+# staged whole (rc 1), never sliced on a guess. rc 2: every piece dropped — the caller stages no
+# prelude load at all (the no-prelude shape, measured sound).
+session_prelude_filter() {
+  local pre="$1" src="$2" out="$3" map="${1%.vs}.map"
+  [ "${VS_SESSION_PRELUDE:-}" = whole ] && return 1   # a measurement switch: the prelude staged whole, nothing dropped
+  [ -f "$map" ] || return 1
+  local drops=" " l
+  while IFS= read -r l; do [ -n "$l" ] && drops="$drops$l "; done < <(lib_chain "$src")
+  local starts=() labels=() s lab
+  while IFS=$'\t' read -r s lab; do [ -n "$s" ] && { starts+=("$s"); labels+=("$lab"); }; done < "$map"
+  [ ${#starts[@]} -gt 0 ] || return 1
+  local total; total=$(wc -l < "$pre")
+  : > "$out" || return 1
+  local n=${#starts[@]} i a b f fl first l1 cnt d1 kept=0
+  for (( i=0; i<n; i++ )); do
+    a=${starts[$i]}
+    if [ $((i+1)) -lt "$n" ]; then b=$(( ${starts[$((i+1))]} - 1 )); else b=$total; fi
+    lab="${labels[$i]}"
+    if [ "$lab" = "<prelude>" ]; then sed -n "${a},${b}p" "$pre" >> "$out"; kept=1; continue; fi
+    case "$lab" in /*) f="$lab" ;; *) f="$VSROOT/$lab" ;; esac
+    [ -f "$f" ] || return 1
+    fl=$(wc -l < "$f"); first=$(sed -n '1p' "$f"); l1=$(sed -n "${a}p" "$pre")
+    if [ "$l1" = "$first" ]; then d1=0
+    elif [ "${l1#\#vs/dialect}" != "$l1" ] && [ "$(sed -n "$((a+1))p" "$pre")" = "$first" ]; then d1=1
+    else return 1; fi
+    cnt=$(( b - a + 1 ))
+    if [ "$cnt" != $(( fl + d1 )) ] && [ "$cnt" != $(( fl + 1 + d1 )) ] && [ "$cnt" != $(( fl + 2 + d1 )) ]; then return 1; fi
+    case "$drops" in *" $f "*) continue ;; esac
+    sed -n "${a},${b}p" "$pre" >> "$out"; kept=1
+  done
+  [ "$kept" = 1 ] || return 2
+  return 0
+}
+# ── THE MACRO ROUTE (the macro lane, S4): a source that defines a user macro compiles through THE SESSION, by itself ──
+# A user macro expands only through its own fn, loaded into the running compiler (analyzer.vs mx-expand), so a compile
+# whose source — the file or a library its requires name — holds a `defmacro` takes compile_session without being told:
+# no VS_CLI_HOST / VS_CLI_COMPILE / VS_CLI_SESSION_IMAGE. MEASURED before (2026-11-16, pair 13 and R4): the plain compile
+# of such a file stopped `X … macroexpand: the macro <ns>/<name> is not loaded`, rc 75. Every other source keeps the
+# compile it had. VS_CLI_HOST=embed VS_CLI_COMPILE=session still sends any source there.
+# macro_source <src> — rc 0 when <src> or a file of its require chain (lib_chain) spells a defmacro form
+macro_source() {
+  local f
+  grep -qE '\(defmacro([[:space:]]|$)' "$1" 2>/dev/null && return 0
+  while IFS= read -r f; do
+    [ -n "$f" ] && grep -qE '\(defmacro([[:space:]]|$)' "$f" 2>/dev/null && return 0
+  done < <(lib_chain "$1" 2>/dev/null)
+  return 1
+}
+session_route() {
+  [ "${VS_CLI_HOST:-}" = embed ] && [ "${VS_CLI_COMPILE:-}" = session ] && return 0
+  macro_source "$1"
+}
+# macro_image — the image THE SESSION of a compile runs in: a `:redef` link of the tree's records with its .symtab beside
+# it (docs/procedure.md §1.1, the dev image), found without being named:
+#   VS_CLI_SESSION_IMAGE when set (a lane's own link);
+#   else the one landed beside the pair, <pair dir>/valuescript-dev.wasm, when a landing ships it;
+#   else this box's, <cache>/vs-hosts/dev-image/<the pair's sha16>-<the records tree's git id>/byform.wasm — linked there
+#   ONCE by the tree's own link (toolchain/byform-link, BYFORM_LINK_POLICY=redef: MEASURED 618 s on a 4-core box, said on stderr)
+#   when absent, then found by every later compile on the box.
+# Prints the image's path; rc 1, the reason on stderr, when there is none and none can be linked (no records tree).
+macro_image() {
+  if [ -n "${VS_CLI_SESSION_IMAGE:-}" ]; then printf '%s\n' "$VS_CLI_SESSION_IMAGE"; return 0; fi
+  local d c key rid
+  d="$(dirname "$ARTIFACT")/valuescript-dev.wasm"
+  if [ -f "$d" ] && [ -f "${d%.wasm}.symtab" ]; then printf '%s\n' "$d"; return 0; fi
+  key="$(sha256sum < "$ARTIFACT" | cut -c1-16)"
+  rid="$(git -C "$VSROOT" rev-parse HEAD:records 2>/dev/null | cut -c1-16)"
+  c="${XDG_CACHE_HOME:-$HOME/.cache}/vs-hosts/dev-image/$key-${rid:-norev}"
+  if [ ! -f "$c/byform.wasm" ] || [ ! -f "$c/byform.symtab" ]; then macro_image_link "$c" || return 1; fi
+  printf '%s\n' "$c/byform.wasm"
+}
+# macro_image_link <cache dir> — the dev image linked from the tree's records into <cache dir>, by the procedure's own
+# two commands (linkstream, byform-link under :redef), run through the layout the toolchain names its files in:
+# <root>/vs is this tree (a RELATIVE link, .work/dev-image/vs -> ../..: WASI refuses an absolute one). Each link has a
+# work dir of its own; the finished image is moved into place whole, so two compiles linking at once both end with one.
+macro_image_link() {
+  local c="$1" root w rc
+  if [ ! -d "$VSROOT/records" ] || [ ! -x "$VSROOT/toolchain/byform-link" ]; then
+    echo "vs: a user macro needs the macro image (a :redef link of the records tree), and this tree has no records to link it from" >&2
+    return 1
+  fi
+  root="$VSROOT/.work/dev-image"; w="work.$$"
+  mkdir -p "$root" && ln -sfn ../.. "$root/vs" || { echo "vs: the macro image: cannot make $root" >&2; return 1; }
+  echo "vs: linking the macro image for this builder, once (a :redef link of the tree's records; 618 s on a 4-core box, 2026-11-17): $c" >&2
+  ( cd "$root" && mkdir -p "$w" \
+      && python3 vs/toolchain/records.py linkstream vs/records "$w/stream" > "$w/link.out" 2>&1 \
+      && BYFORM_LINK_POLICY=redef KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$w/link" "$w/stream" >> "$w/link.out" 2>&1 ); rc=$?
+  if [ "$rc" != 0 ] || [ ! -f "$root/$w/link/byform.wasm" ] || [ ! -f "$root/$w/link/byform.symtab" ]; then
+    echo "vs: the macro image did not link (rc $rc): $root/$w/link.out" >&2; tail -3 "$root/$w/link.out" >&2
+    return 1
+  fi
+  mkdir -p "$(dirname "$c")" "$c.$$" && cp "$root/$w/link/byform.wasm" "$root/$w/link/byform.symtab" "$c.$$/" \
+    && { [ ! -f "$root/$w/link/byform.names" ] || cp "$root/$w/link/byform.names" "$c.$$/"; } || { rm -rf "$c.$$"; return 1; }
+  if ! mv -T "$c.$$" "$c" 2>/dev/null; then rm -rf "$c.$$"; fi   # another compile's link landed first: its image stands
+  rm -rf "$root/$w"
+  [ -f "$c/byform.wasm" ] && [ -f "$c/byform.symtab" ]
+}
+# compile_session <src> — THE SESSION AS THE COMPILE (model-migration U2.4 K1): for a source THE MACRO ROUTE sends here, or any under VS_CLI_HOST=embed VS_CLI_COMPILE=session,
 # <src> is compiled by the builder as THE SESSION in THE MACROS POSTURE (boot.vs: `session lazy macros <name>` — each defmacro
 # loaded before the forms after it, every other form emitted as a compile emits it), `load` → `emit` → `dump` under
 # vs-embed, and the dump linked by the compile's own link step (link_stream) into <src dir>/<stem>.wasm. The composed
@@ -2375,41 +2518,64 @@ compile_session() {
   local n argv=() w pre="" pl=""
   while IFS= read -r w; do argv+=("$w"); done < <(compose_argv compile "$src")
   pre="$(prelude_of "${argv[@]}")"
-  if [ -n "$pre" ] && [ -f "$pre" ]; then cp "$pre" "$ses/vs-session-pre.vs" || die "compile: cannot stage $pre" 1; pl=vs-session-pre.vs; fi
+  if [ -n "$pre" ] && [ -f "$pre" ]; then
+    # the prelude is staged through session_prelude_filter (bank 18, fix (b), above): the pieces the
+    # file's own requires name are dropped — the session's lazy loader installs them in the compile
+    # posture, and the prelude's exec load is the (defcore) trap's blast radius. rc 2 = filtered to
+    # nothing: no prelude load at all. rc 1 = the pieces did not validate: the prelude is staged whole.
+    session_prelude_filter "$pre" "$src" "$ses/vs-session-pre.vs"; local frc=$?
+    if [ "$frc" = 2 ]; then pl=""
+    else
+      [ "$frc" = 1 ] && { cp "$pre" "$ses/vs-session-pre.vs" || die "compile: cannot stage $pre" 1; }
+      pl=vs-session-pre.vs
+    fi
+  fi
+  # THE SESSION'S IMAGE AND ITS LOADS. A defmacro's fn is loaded into the running compiler and called there, which takes
+  # two things the shipped pair's default does not give: a `:redef` link (every cross-form call through the callee's
+  # Var — docs/procedure.md §1.1, the dev image; on the `:direct` pair the load's call traps) and the C host's
+  # per-record loader (`--exec-load abi`; its default, `link`, re-links the image per load). MEASURED 2026-11-16 on
+  # release/vs 03afb7404, wasmtime 45.0.1, a three-form program (ns, defmacro, one call), fresh directory each:
+  #   the shipped pair, default loads      trap after 232 s (`X 4 0 0 0`, the image spinning to 2 GiB)
+  #   the shipped pair, --exec-load abi    `E 1 2 5 … mp.main/twice` (the load's call trapped)
+  #   the dev image,    default loads      `X 4 0 0 0`
+  #   the dev image,    --exec-load abi    rc 0 in 1 s, p.rec written
+  # So the session compile runs in VS_CLI_SESSION_IMAGE (a `:redef` link of the tree's records, its .symtab beside it:
+  # `BYFORM_LINK_POLICY=redef toolchain/byform-link <work> <stream>`), with the per-record loader. Unset, the image is
+  # macro_image's (above): the landed one, else this box's, linked once. The program is still linked over the shipped
+  # core by the shipped builder (link_stream): the image only compiles.
+  local img cw
+  img="$(macro_image)" || { session_done "$lk"; die "compile: no macro image for THE SESSION (see above)" 3; }
+  [ -f "$img" ] || die "VS_CLI_SESSION_IMAGE: no such image: $img" 3
+  cli_embed_cwasm > /dev/null; cw="${XDG_CACHE_HOME:-$HOME/.cache}/vs-hosts/vs-embed/$(sha256sum < "$img" | cut -c1-16).cwasm"
   n=$(printf '%s' "$stem.vs" | wc -c)
   { [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
     printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
-    | "$e" --exec-load abi --cwasm "$(cli_embed_cwasm)" --dir "$ses::/" "$ARTIFACT" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
-  # THE STREAM IS p.rec, THE WHOLE TABLE — pair_dump's, written by the `dump` request (its `D 3 …` row on stdout). A
-  # `d<id>.rec` beside it is ONE request's delta (ses_wrec: the records a request asks the host to install) and is never
-  # this compile's stream: linked, it gave the 2026-11-08 inert REPL artifact (vs-cohost bank 10: 36 defs, no form, exit 0,
-  # no output). Why it was there at all: without `--exec-load abi` the embedder answers a request's delta frame with a
-  # child pairlink + an install into the compiler's own store, and the REPL prelude's 36 pending defs aborted that install
-  # (rc 134) before the file's request ran — the old check then read the child's stderr `D` row as "dump complete" and
-  # fell back to d5.rec. MEASURED 2026-11-08 (coordinator, probe-repl-mini.sh): with the ABI loader the session completes
-  # every request (D 5 / D 1 / D 2 / D 3), the embedder exits 0, p.rec carries 4,174 records, the artifact runs.
+    | "$e" --exec-load abi --cwasm "$cw" --dir "$ses::/" "$img" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
+  # The dump's record stream is p.rec (boot.vs $pair_dump, written by the session's `dump` request); the
+  # d<unit>.rec files beside it are ses_pub's per-unit DELTAS, not the compile's product. The session's `quit`
+  # after a complete dump traps `unreachable`, rc 134 with a bare `X 4 0 0 0` — the dump is whole, the trap is
+  # the teardown's. Success is therefore read from the SESSION's own replies on stdout: a `D 1` row (the
+  # source's load answered) and a `D 3` row (the dump answered). The embedder's stderr rows (its own S / D / X
+  # receipts) do NOT ratify: a session that dies mid-prelude (MEASURED 2026-11-14, cohost-vs banks 17-18: the
+  # prelude's (defcore) exec load traps at eve.host's unit) still leaves an embedder `D` row and a fresh unit
+  # delta, and the old predicate linked that delta as the program — Gate 0's inert artifact. A failure before
+  # the dump stays one, and a session dir holding only deltas is a failed compile, named as such.
+  # NO STAGE-5 TOLERANCE (the race lineage, STATUS-CLOJURE-RUNTIME.md entry 4, 2026-11-09): an E row of any stage on
+  # either stream, or an X of stages 0-3, fails the compile — a def whose publication failed under the ABI load is in the
+  # dump but never interned its Var. (Composed in the race-nk U5 merge: the macro lane's D 1 + D 3 rule and the race
+  # lineage's E / X rule, both.)
   local rec="$ses/p.rec"
-  # the S / D / X rows of the session's own stages are on stderr (the embedder's), the forms' rows on stdout
-  # Completion = the dump request's own D row (stdout, `D 3 …`) and p.rec present, with NO E row of any stage on either
-  # stream and no X of stages 0-3 (the `quit` after a whole dump traps in the teardown, rc 134 with a bare `X 4`: the dump
-  # is whole). NO STAGE-5 TOLERANCE: an E row of stage 5 is a def whose publication failed under the ABI load — its record
-  # is in the dump, but the def never interned its Var, so a macro so published is never callable and a fn so published is
-  # reached by no caller. The tolerance that let a compile with stage-5 rows complete (bank 11) MASKED the u.d<n>
-  # name-first misbinding across the REPL prelude's 106 defs (STATUS-CLOJURE-RUNTIME.md entry 4, 2026-11-09): every E row
-  # fails the compile, each quoted on stderr.
-  if grep -qE '^D 3 ' "$rows" && [ -f "$rec" ] && ! grep -qhE '^(E |X [0-3] )' "$rows" "$lk/err"; then rc=0; fi
+  if grep -qE '^D 1 ' "$rows" && grep -qE '^D 3 ' "$rows" && [ -f "$rec" ] && ! grep -qhE '^(E |X [0-3] )' "$rows" "$lk/err"; then rc=0; fi
   if [ "$rc" != 0 ] || grep -qhE '^E ' "$rows" "$lk/err" || [ ! -f "$rec" ]; then
+    [ -f "$rec" ] || echo "vs: session compile of $src produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)" >&2
     grep -hE '^E ' "$rows" "$lk/err" | sed 's/^/vs: compile: session: E row fails the compile: /' >&2
     grep -E '^(V|E|X|D) ' "$rows" | stats_render "compile · session" >&2; grep -v '^W ' "$lk/err" | stats_render "compile · session" >&2; session_done "$lk"; return 1
   fi
   cp "$rec" "$lk/$stem.rec" || { session_done "$lk"; return 1; }
-  # the session's dump is a DELTA stream (boot.vs $lk_delta): each record's module is m<base+k>.wasm, the base
-  # carried by its tag-5 rows, while link_stream's program link reads the run's modules positionally
-  # (r0/m<rk>.wasm) and ignores the bases — untranslated, pairlink's size check dies 97 on the first record
-  # (MEASURED 2026-11-08, cohost-vs probes 4-6: the preserved dump decodes byte-exact under the delta rule,
-  # every record mismatched under the program rule; with the renumber, the link over the core template
-  # succeeds). Renumber the session dir's modules into program positions before the link; the stream
-  # itself is untouched (its tag 3/5/6/7 rows are read and ignored by the program reader).
+  # Positional or delta: scripts/vs-session-renumber walks the stream's own tag-5 bases and copies each record's module to
+  # its program position m<j>.wasm, checking every module's size against its record — the identity on a positional p.rec
+  # (base 0: the macro lane's reading, "p.rec's records are positional"), the translation on a delta stream (the race
+  # lineage's, MEASURED 2026-11-08 cohost-vs probes 4-6). Kept on both readings: it costs one walk and fails loudly.
   python3 "$VSROOT/scripts/vs-session-renumber" "$lk/$stem.rec" "$ses" || { session_done "$lk"; return 1; }
   VS_SOURCEMAP=0 link_stream "$lk" "$stem"; rc=$?
   [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && mv -f "$lk/$stem.wasm" "$(dirname "$src")/$stem.wasm"

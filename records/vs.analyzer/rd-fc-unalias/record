@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/rd-fc-unalias
+source src/vs/analyzer.vs
+span sha256:2977ae8b565e87969144c1caf542c90ed6befbe278bd6eaae05f2a03a4bb5b79 812
+module fn fn.wasm sha256:8532335d3155991aad0a4fb5ec85923d5df16857a1eba53bb892327395208f99 3800 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "let"
+leaf fn 4 "let*"
+leaf fn 5 "&"
+leaf fn 6 "vs.analyzer/rd-count"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/make-vector"
+inline vs.analyzer/f6-direct-is-sym?
+inline vs.analyzer/f6-row-hn
+inline vs.analyzer/rd-fc-plain?
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

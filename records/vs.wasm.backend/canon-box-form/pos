@@ -1,14 +1,16 @@
 == fn
 vs-pos 1 relative
-334 2 5 19 5 26
-427 2 -7 100 -7 110 vs.wasm.backend/slab-end
+334 2 -7 64 -7 99
+427 2 5 15 5 80
 429 2 5 41 5 51 vs.wasm.backend/cx-mb
-442 2 5 27 5 52
-449 2 -7 100 -7 110 vs.wasm.backend/slab-end
+442 2 -7 40 -7 111
+449 2 5 15 5 80
 450 2 5 68 5 78 vs.wasm.backend/cx-mb
 463 2 5 53 5 79
-470 2 -7 100 -7 110 vs.wasm.backend/slab-end
+470 2 5 15 5 80
 471 2 5 3 5 98 vs.wasm.backend/call-fi
 473 2 5 81 5 97
 482 2 5 3 5 98 vs.wasm.backend/call-fi
+484 2 -76 106 -76 117
+495 2 5 3 5 98 vs.wasm.backend/call-fi
 504 0 0 0 0 0

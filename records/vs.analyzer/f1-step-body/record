@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/f1-step-body
+source src/vs/analyzer.vs
+span sha256:b8a8e4b860a764529f2fe69f52e7d802d5a313f4e66d56112a705162e2f075e8 1309
+module fn fn.wasm sha256:c124cf02a52f002300d64361824bbdf2d0eb77988f2ce1deeb81ea369142294b 5105 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "clojure.core"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core"
+leaf fn 4 "vs.analyzer/agg-defs"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "/"
+leaf fn 8 "str"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "\x02:dynamic"
+leaf fn 12 "\x02:macro"
+leaf fn 13 "\x02:twice-defined"
+leaf fn 14 "\x02:prim-hint"
+leaf fn 15 "\x02:spine-meta"
+leaf fn 16 "count"
+leaf fn 17 "greater-or-equal"
+leaf fn 18 "subs"
+leaf fn 19 "vs."
+leaf fn 20 "vs.analyzer/f1-defn-shape-ok?"
+inline vs.analyzer/f1-flags-has?
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

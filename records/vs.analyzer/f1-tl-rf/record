@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/f1-tl-rf
+source src/vs/analyzer.vs
+span sha256:6c91e8a62f1f0b2f1d2771b9f6e9394a2d579db82f4f66497f819872ecb3b556 416
+module fn fn.wasm sha256:7dcd4790c796ba224d50121ef22c6597a3200458cfc26ab1d78eee7b610f50a6 1380 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "completing"
+leaf fn 3 "vs.analyzer/f1-core-head?"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer/f1-tl-rf-purity"
+leaf fn 6 "vs.analyzer/f1-arg-purity"
+leaf fn 7 "vs.macros/purity-join"
+leaf fn 8 "unknown"
+inline vs.analyzer/f1-join
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

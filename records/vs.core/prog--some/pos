@@ -1,12 +1,13 @@
 == fn
 vs-pos 1 relative
-341 2 -2 40 -2 56 vs.core/prog-h-hof-some
+341 2 1 24 1 51 vs.core/prog-h-hof-some
+432 2 -19 5 -13 35
 455 2 -7 26 -7 34
-464 2 -2 40 -2 56 vs.core/prog-h-hof-some
+464 2 -19 5 -13 35
 466 2 -1 13 -1 46
-555 2 -2 40 -2 56 vs.core/prog-h-hof-some
+555 2 -19 5 -13 35
 557 2 -4 19 -4 33
-672 2 -2 40 -2 56 vs.core/prog-h-hof-some
+672 2 -19 5 -13 35
 673 2 -4 15 -2 59
 766 2 -7 26 -7 34
 775 2 -4 15 -2 59
@@ -19,5 +20,6 @@ vs-pos 1 relative
 1133 2 -4 15 -2 59
 1134 2 -11 7 -11 20
 1157 2 -4 15 -2 59
-1158 2 -2 40 -2 56 vs.core/prog-h-hof-some
+1158 2 -19 5 -13 35
+1160 2 1 24 1 51 vs.core/prog-h-hof-some
 1177 0 0 0 0 0

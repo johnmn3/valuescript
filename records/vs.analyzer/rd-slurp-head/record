@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/rd-slurp-head
+source src/vs/analyzer.vs
+span sha256:7431740638bb2d1e94d37f275644abc7ee879bde7c5579cc4ccc1e8e3bd1133d 157
+module fn fn.wasm sha256:42d1c82330f1660129904338eda0026f3b80f46fda62350ea40b296b0bd25993 582 kind=1
+leaf fn 0 "vs.analyzer/rd-slurp-arm"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "prog--slurp--1"
+leaf fn 5 "vs.core"
+leaf fn 6 "vs.reader-host/sym"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

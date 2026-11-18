@@ -2,11 +2,11 @@
 vs-pos 1 relative
 360 2 2 44 2 64
 372 2 2 29 2 83 vs.analyzer/accumulator-2
-374 2 2 65 2 82
+374 2 -23 11 -23 90 vs.analyzer/cljs-lowering?
 409 2 2 29 2 83 vs.analyzer/accumulator-2
 436 2 2 14 2 104 vs.analyzer/__vs-jsConcat
-438 2 -12 7 -10 46 cond
-575 2 2 84 2 103 vs.analyzer/form-slice
+438 2 -16 5 -10 47
+667 2 -12 7 -10 46 cond
 841 2 2 14 2 104 vs.analyzer/__vs-jsConcat
 1348 2 2 3 2 105
 1355 0 0 0 0 0

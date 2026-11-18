@@ -1,0 +1,73 @@
+vs-record 1
+name vs.core/file-range-shape
+source src/vs/core.vs
+span sha256:c5b69d8e1112f94eee8f34387a625bd80f092489e27d1ebabdb2b522da79d438 1053
+module fn fn.wasm sha256:d49cdff37508e69bc6dae85e364c8decdd71a2b9b98b880b377ae31286c03408 2968 kind=1
+module clo-915deec909c6db2a clo-915deec909c6db2a.wasm sha256:d14269ad53ec6b9b00a495b5407d00440d67ccfd7ec37c8a4133cf6740da482a 564 kind=1 cid=clo-915deec909c6db2a capc=0 argc=1
+module clo-b2fec6b2eb96f397 clo-b2fec6b2eb96f397.wasm sha256:94d03e81bde6d4251f5ab35c34b22c4f37b7aed2129bb4e81d2b6708460fa976 359 kind=1 cid=clo-b2fec6b2eb96f397 capc=0 argc=1
+module clo-c118b30e3dec18ab clo-c118b30e3dec18ab.wasm sha256:a39805f1e41e28338150aa0cfbb8f2a94155f65c5a5d251531cf62f304ddc37d 386 kind=1 cid=clo-c118b30e3dec18ab capc=0 argc=1
+module clo-926ccd3924e70a4c clo-926ccd3924e70a4c.wasm sha256:fc988f2dbeaf60479085362ee1454775ed96df981e27f48fd356d63277603d59 396 kind=1 cid=clo-926ccd3924e70a4c capc=0 argc=3
+module clo-1a5d0dd7e32281b0 clo-1a5d0dd7e32281b0.wasm sha256:3d053398bf3ec66ed2bcf3d801462862a35f9cd422ae008b6a2198e92f6f6806 378 kind=1 cid=clo-1a5d0dd7e32281b0 capc=1 argc=1
+leaf fn 0 " vs-file-range-shape"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/FileRange"
+leaf fn 4 "path"
+leaf fn 5 "stamp"
+leaf fn 6 "off"
+leaf fn 7 "len"
+leaf fn 8 "vs.core/prog-h-type-shape!"
+leaf fn 9 "identity"
+leaf fn 10 " vs-file-range-word"
+leaf fn 11 "vs.core/prog-h-type-claim!"
+leaf fn 12 "vs.core/rt-var-set!"
+leaf fn 13 " vs-file-range-lay"
+leaf fn 14 "vs.core/rt-count"
+leaf fn 15 "|"
+leaf fn 16 "vs.core/rt-scat"
+leaf fn 17 "vs.core/-c2-nth2"
+leaf fn 18 ":"
+leaf fn 19 "vs.core/rt-text?"
+leaf fn 20 "vs.core/rt-num?"
+leaf fn 21 "vs.core/rt-str1"
+leaf fn 22 "vs.core/deferred-text?"
+leaf fn 23 "vs.core/materialise-text!"
+leaf fn 24 "vs.core/prog-h-str1"
+leaf fn 25 "vs.core/rt-str-hash32"
+leaf fn 26 "vs-lay-"
+leaf fn 27 "vs.core/rt-nil"
+leaf fn 28 "vs.core/rt-kw?"
+leaf fn 29 "vs.core/rt-sym?"
+leaf fn 30 "vs.core/prog--namespace--1"
+leaf fn 31 "vs.core/prog--name--1"
+leaf fn 32 "vs.core/prog--keyword--2"
+leaf fn 33 "vs.core/rt-str?"
+leaf fn 34 "vs.core/rt-kw-of"
+leaf fn 35 " vs-file-range-first"
+leaf fn 36 "clo-915deec909c6db2a"
+leaf fn 37 " vs-file-range-lines"
+leaf fn 38 "clo-b2fec6b2eb96f397"
+leaf fn 39 " vs-file-range-count"
+leaf fn 40 "clo-c118b30e3dec18ab"
+leaf fn 41 " vs-file-range-reduce"
+leaf fn 42 "clo-926ccd3924e70a4c"
+leaf fn 43 " vs-file-range?"
+leaf fn 44 "clo-1a5d0dd7e32281b0"
+leaf clo-915deec909c6db2a 0 "vs.core/fr-materialise-lines"
+leaf clo-915deec909c6db2a 1 "vs.core/rt-vcount"
+leaf clo-915deec909c6db2a 2 "values-equal"
+leaf clo-915deec909c6db2a 3 "vs.core/rt-nil"
+leaf clo-915deec909c6db2a 4 "vs.core/prog--nth--2"
+leaf clo-b2fec6b2eb96f397 0 "vs.core/fr-materialise-lines"
+leaf clo-c118b30e3dec18ab 0 "vs.core/fr-materialise-lines"
+leaf clo-c118b30e3dec18ab 1 "vs.core/rt-vcount"
+leaf clo-926ccd3924e70a4c 0 "vs.core/fr-materialise-lines"
+leaf clo-926ccd3924e70a4c 1 "vs.core/prog--reduce--3"
+leaf clo-1a5d0dd7e32281b0 0 "vs.core/rt-struct-shape"
+leaf clo-1a5d0dd7e32281b0 1 "values-equal"
+inline vs.core/file-range-qname
+inline vs.core/prog--keyword--1
+inline vs.core/prog--str--2
+inline vs.core/prog-h-shape-sig
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

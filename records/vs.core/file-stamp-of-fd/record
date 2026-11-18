@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/file-stamp-of-fd
+source src/vs/core.vs
+span sha256:1719c942570251c652746a74f863fbd2efa9c0fa559408eee730b9a84a2fcdaa 254
+module fn fn.wasm sha256:2df9981ac61f8a0de9886bc98c31c9136ef22b8a7d997eaa8fd94251a69c3a85 1579 kind=1
+leaf fn 0 "wasi/fd-filestat"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "wasi/file-size"
+leaf fn 4 "vs.core/rt-str-byte-at"
+leaf fn 5 "identity"
+leaf fn 6 "vs.core/rt-vec0"
+leaf fn 7 "vs.core/rt-vconj-lin"
+inline vs.core/fr-u64
+inline vs.core/prog--vector--4
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

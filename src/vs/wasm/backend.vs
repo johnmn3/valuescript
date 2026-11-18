@@ -1742,8 +1742,14 @@
    clolift; boot.vs rec_add names its record so; the loader's vr-row-record(k, R) publishes clo0(R) through that Var), so the
    block's cid is its row R and clo-invoke<k> reaches the row's invoke.d<k> (invoke-defns above: captures first). A cid no
    load published (a lifted def with no row: arity past 3) reads h.V's miss, the name's own fn value — whose cid is the
-   content cid, as before. A session module is loaded, never linked, so THE LINK's mint rule (boot.vs §5.9) never walks this
-   site. MEASURED before (probe a63ab7aa, m7 under VS_UNI_FRAME=why: 0 UNI-GAP, 5/11): six requests threw their closure's
+   content cid, as before. A session module is loaded — and, since THE MACRO LOAD, also dumped and linked into the program:
+   there THE LINK rewrites every constant whose text keys a closure row to the row (boot.vs $lk_dsite, rule (3)), h.V's
+   argument included, so the site is `(if (< cid 65536) cid (clo-cid (h.V cid)))` — the row as it stands in a linked
+   program (what a program's own mint passes), the loader's fn value in the session, where the cid is its name leaf.
+   MEASURED before (the macro lane, image 24f2bb5a): a loaded value def holding closures — java.util.AbstractMap's
+   -methods, which a program's (java.util.HashMap.) composes — linked `i32.const 439 · call var-or-fn-value · i32.load +20`,
+   and the program trapped out of bounds (`(let [m (java.util.HashMap.)] … (.clear m) …)` with a defmacro beside it;
+   eve's flat1 the same, at form268); the shipped builder alone runs it. MEASURED before (probe a63ab7aa, m7 under VS_UNI_FRAME=why: 0 UNI-GAP, 5/11): six requests threw their closure's
    content cid at the chain's wall (`ran-trapped thrown Wasm exception word=82224896 text=clo-3ef319f67bfac53d row=6269`,
    82224896 the cid `i32.const` h8's module passes to u.C0) while the lifted body sat loaded at row 6266. Outside the
    session nothing changes (the records tree's bytes never move)."
@@ -1759,7 +1765,9 @@
                              (if (jw/w5-rung-type? et) (d-box-local cx lw et) lw))))))
           gfi (jw/w5-getvar-fi env)
           cidv (if (and (>= gfi 0) (true? (__vs-session-exec?)))
-                 (cu/dsl-list4 'wasm/i32-load (call-fi cx gfi (cu/dsl-list1 cid)) :offset 20)
+                 (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u cid 65536)
+                   cid
+                   (cu/dsl-list4 'wasm/i32-load (call-fi cx gfi (cu/dsl-list1 cid)) :offset 20))
                  cid)]
       (cu/pair (call-fi cx (+ (jw/mkclo-fi mb) capc) (cu/form-concat (cu/dsl-list1 cidv) caps)) host-type))))
 

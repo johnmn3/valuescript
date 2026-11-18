@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/f6-fwd-forms-get
+source src/vs/analyzer.vs
+span sha256:222b267ec4137229c2593c660813309654cb01334b895bbea30939f5ac88c189 282
+module fn fn.wasm sha256:bf2cacda73304eb7b32ac81946edbd3250abed2fd4f6544c2ef75982d7e7b1c6 1348 kind=1
+leaf fn 0 "vs.analyzer/f6-fwd-forms"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

@@ -1,0 +1,9 @@
++
+<
+=
+deref
+form-count
+form-nth
+nil?
+vs.analyzer/f6-fwd-forms
+vs.macros/defn-core

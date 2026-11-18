@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-hashcode
 source src/vs/core.vs
 span sha256:299ccb815454d5bcee7357f1024dbfd6294679bf90430afe21f76bdafbac2562 1671
-module fn fn.wasm sha256:29e3c11d9a2893e123d0c94ba0b5e59f642accdc2d213b28736a529ac475fe14 6581 kind=1
+module fn fn.wasm sha256:cab645d8a6fb02a5efa0a03b2f6527d3bacf1128206d83bbaea6e6d5d5a6e926 6967 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-raw?"
 leaf fn 2 "vs.core/rt-str?"
@@ -49,7 +49,11 @@ leaf fn 42 "vs.core/rt-seqview?"
 leaf fn 43 "vs.core/rt-klist?"
 leaf fn 44 "vs.core/rt-lazy?"
 leaf fn 45 "vs.core/line-range?"
-leaf fn 46 "vs.core/prog-h-str1"
+leaf fn 46 "vs.core/rt-text?"
+leaf fn 47 "vs.core/rt-str1"
+leaf fn 48 "vs.core/deferred-text?"
+leaf fn 49 "vs.core/materialise-text!"
+leaf fn 50 "vs.core/prog-h-str1"
 inline vs.core/prog--sequential?--1
 inline vs.core/prog--str--1
 inline vs.core/prog--string?--1
@@ -58,4 +62,4 @@ inline vs.core/prog-h-fmt-long-hash
 inline vs.core/prog-h-fmt-ratio-hash
 inline vs.core/prog-h-fmt-sym-hash
 layout value
-minter 42f945f09fef4def4b06f260e7aa56c0160603f2e80d86a25b928d2c49401c57 cutoff=af5660254784c243fe4f33d77ee95a6cb8558e816a496aa4d6ea52ee0be3d2b2,2f21adcad000bccac58a186c48d31a9a97c35d88d1b365f8aa1e59fecc0f133a,f5cf3b539967f4fef73509aa664a0907b880d4207501979bd7daf2432aa1dc10,296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272,756da5f952c5649ddd3288fcbbe53e3f3805f97b65914d500ac4bcaa981abe65
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

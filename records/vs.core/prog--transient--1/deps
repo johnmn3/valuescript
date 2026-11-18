@@ -1,3 +1,5 @@
+vs.core/flat-map->map
+vs.core/flat-map?
 vs.core/prog-h-cat
 vs.core/prog-h-class-name
 vs.core/prog-h-pred-vec?

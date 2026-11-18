@@ -1,44 +1,12 @@
 == fn
 vs-pos 1 relative
-337 2 -21 5 -21 43 vs.core/prog-h-rd-head?
 341 2 1 33 1 53 vs.core/prog-h-host-obj?
-479 2 -13 5 -13 16
-484 2 1 33 1 53 vs.core/prog-h-host-obj?
-648 2 -12 11 -12 31 vs.core/prog-h-host-obj?
-683 2 -14 5 -14 25 vs.core/prog--vector?--1
-695 2 -12 11 -12 31 vs.core/prog-h-host-obj?
-708 2 -9 11 -9 97
-720 2 -10 13 -10 44
-725 2 -12 11 -12 31 vs.core/prog-h-host-obj?
-931 2 -15 5 -15 18
-943 2 -12 11 -12 31 vs.core/prog-h-host-obj?
-948 2 -14 60 -14 82 vs.core/prog-h-rd-post-seq
-952 2 -10 9 -8 13
-959 2 -14 60 -14 82 vs.core/prog-h-rd-post-seq
-961 2 -12 11 -12 31 vs.core/prog-h-host-obj?
-1043 2 -15 54 -15 76 vs.core/prog-h-rd-post-seq
-1048 2 -13 5 -13 16
-1066 2 -14 49 -14 83
-1091 2 -17 5 -17 54 vs.core/prog-h-rd-head?
-1103 2 -14 49 -14 83
-1117 2 -12 7 -8 14
-1118 2 -13 5 -13 16
-1119 2 -15 54 -15 76 vs.core/prog-h-rd-post-seq
-1120 2 1 33 1 53 vs.core/prog-h-host-obj?
-1258 2 -9 34 -9 96
-1262 2 1 33 1 53 vs.core/prog-h-host-obj?
-1289 2 -19 5 -19 47 vs.core/prog-h-rd-head?
-1301 2 -15 42 -15 77
-1306 2 -19 5 -19 47 vs.core/prog-h-rd-head?
-1314 2 -14 26 -14 84
-1319 2 -14 5 -14 25 vs.core/prog--vector?--1
-1326 2 -16 59 -16 77
-1339 2 1 33 1 53 vs.core/prog-h-host-obj?
+648 2 -22 18 -22 53
+1255 2 1 33 1 53 vs.core/prog-h-host-obj?
 1343 2 1 29 1 97
 1345 2 1 57 1 87
-1353 2 -18 60 -18 78
+1353 2 1 78 1 86
 1360 2 1 57 1 87
-1367 2 -16 26 -16 44
+1367 2 1 54 1 90
 1376 2 1 29 1 97
-1382 2 -21 5 -21 43 vs.core/prog-h-rd-head?
-1386 0 0 0 0 0
+1382 0 0 0 0 0

@@ -2,12 +2,10 @@
 vs-pos 1 relative
 348 2 2 29 2 39 vs.wasm.encode/st-fs
 361 2 2 11 2 44
-370 2 2 3 2 90
-372 2 -2 23 -2 125 cond
-406 2 -3 25 -3 35 vs.wasm.encode/st-mx
-408 2 -1 26 -1 44
-412 2 -3 25 -3 35 vs.wasm.encode/st-mx
-413 2 2 75 2 85 vs.wasm.encode/st-fr
+370 2 -2 11 -2 126
+372 2 2 50 2 57
+406 2 -1 5 -1 82
+413 2 -2 29 -2 54 vs.wasm.encode/st-fr
 426 2 2 62 2 88
-435 2 -3 25 -3 35 vs.wasm.encode/st-mx
+435 2 -1 5 -1 82
 436 0 0 0 0 0

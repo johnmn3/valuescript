@@ -1,0 +1,10 @@
+vs-record 1
+name vs.wasm.encode/simd-subop
+source src/vs/wasm/encode.vs
+span sha256:c6156e21a412a9f32f3e5e46fee72b457cf812dbe82be2ff15be23136e80ed65 112
+module fn fn.wasm sha256:8b830e4c44fec2e5fb54a6d21fdc841ac877d585e20276707fff73ea93eb1dec 580 kind=1
+leaf fn 0 "\x01wasm\x00i8x16-splat"
+leaf fn 1 "values-equal"
+leaf fn 2 "\x01wasm\x00i8x16-bitmask"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

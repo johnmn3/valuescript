@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_atron
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fa507375fd1934310f51a614dd9001326de32a10bceb91273ae7a36ea66e9114 118
-module kbody k1.body sha256:86e78afe2e700997880aa872c96db6b86853ee0e0840ed303c549ccc6cf5927d 8 mode=k1
+module kbody k1.body sha256:51db3716b8802c8c77abeeb3992d111b9fe3ba761d034f8ed9f24af3b2660828 8 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-trace-on"
 layout kernel
-minter 296c9af4372af1bc6590d70c2398a1d1e6d4386d49e44d0892bd68eed60e3272
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

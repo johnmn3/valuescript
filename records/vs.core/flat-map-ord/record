@@ -1,0 +1,9 @@
+vs-record 1
+name vs.core/flat-map-ord
+source src/vs/core.vs
+span sha256:e311f3d4678d5174b6c6102fdf356f895ee6318cd4b161fbe9cb13c42443c914 65
+module fn fn.wasm sha256:8c7d9fbcdc6cacdcb12e5e5defa788115a54db66b18cdef3b6d489ae9068efa5 571 kind=1
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "mmap/i32"
+layout value
+minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

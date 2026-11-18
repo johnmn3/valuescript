@@ -1,8 +1,0 @@
-str
-vs.analyzer/accumulator-1
-vs.analyzer/accumulator-2
-vs.analyzer/make-list
-vs.analyzer/make-vector
-vs.macros/defn-core
-vs.reader-host/sym
-vs.reader/read-string

@@ -1,6 +1,5 @@
 == fn
 vs-pos 1 relative
-321 2 -64 7 -64 15
-325 2 2 10 3 137 vs.core/prog-h-throwable
-368 2 -64 7 -64 15
-379 0 0 0 0 0
+325 2 -5 7 -5 15
+332 2 2 10 3 137 vs.core/prog-h-throwable
+368 0 0 0 0 0

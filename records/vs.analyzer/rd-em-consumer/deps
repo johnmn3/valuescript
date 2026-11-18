@@ -1,0 +1,12 @@
+-
+<
+=
+>
+form-count
+form-list?
+form-nth
+nil?
+reader-symbol?
+vs.analyzer/f1-qname
+vs.macros/cond-core
+vs.macros/defn-core

@@ -3,12 +3,4 @@ vs-pos 1 relative
 345 2 1 63 1 71 vs.analyzer-scope/-nx
 419 2 1 44 1 74
 489 2 1 29 1 78 vs.analyzer-scope/-nameset-has?
-491 2 -22 9 -22 26
-584 2 1 29 1 78 vs.analyzer-scope/-nameset-has?
-591 2 -20 15 -20 38
-826 2 -22 9 -22 26
-833 2 -30 31 -30 98 vs.analyzer-scope/-map-get-off
-835 2 -24 3 -12 23
-1454 2 -20 15 -20 38
-1583 2 1 29 1 78 vs.analyzer-scope/-nameset-has?
 1665 0 0 0 0 0
