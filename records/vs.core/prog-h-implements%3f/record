@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-implements?
+source src/vs/core.vs
+span sha256:79567746d452b053d174e9773cbf079221fbe4a98ba480db5fd455786d356107 221
+module fn fn.wasm sha256:25455da7f51e9da2df2cec27ea1366da3ec43d3e062e985a5afb7f2bb863e03a 855 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/rt-typed-kind"
+leaf fn 2 "less-than"
+leaf fn 3 "vs.core/prog-h-struct?"
+leaf fn 4 " vs-implements?"
+leaf fn 5 "vs.core/rt-var-find"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/rt-call2"
+leaf fn 8 "vs.core/rt-truthy?"
+layout value
+minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8

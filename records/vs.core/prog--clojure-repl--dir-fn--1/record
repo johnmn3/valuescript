@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-repl--dir-fn--1
 source src/vs/core.vs
 span sha256:89140ba3b50a72b8ef6bffebf31ede7a2aa88d6bdd79bec6507b6d5a1df4d002 326
-module fn fn.wasm sha256:b5a9b1539016e7989be8b4deaa9e005f57c581bb11031f4d06951cf3f341989f 2997 kind=1
+module fn fn.wasm sha256:fd2fc048e4a65710da64ebdfde0f0369425ea4f25ea35c9187c82b502b95c12c 3488 kind=1
 module clo-0d725711668d9348 clo-0d725711668d9348.wasm sha256:e85d7bde54b0d23372343f342e8f0f50cce3d12637c96ef4379e69a6d264e544 406 kind=1 cid=clo-0d725711668d9348 capc=0 argc=1
 leaf fn 0 "vs.core/rt-ns?"
 leaf fn 1 "vs.core/rt-nil"
@@ -43,15 +43,23 @@ leaf fn 35 "vs.core/rt-var-find"
 leaf fn 36 "vs.core/rt-call1"
 leaf fn 37 "vs.core/prog-h-hof-each"
 leaf fn 38 "vs.core/rt-accvec"
-leaf fn 39 "vs.core/prog--ns-publics--1"
-leaf fn 40 "vs.core/prog-h-kv"
-leaf fn 41 "vs.core/prog--sort--1"
+leaf fn 39 "vs.core/prog--ns-interns--1"
+leaf fn 40 "vs.core/rt-items"
+leaf fn 41 "vs.core/rt-state-fcount"
+leaf fn 42 "vs.core/rt-seqat"
+leaf fn 43 "vs.core/prog--meta--1"
+leaf fn 44 "\x02:private"
+leaf fn 45 "vs.core/rt-truthy?"
+leaf fn 46 "vs.core/rt-map-dissoc"
+leaf fn 47 "vs.core/prog-h-kv"
+leaf fn 48 "vs.core/prog--sort--1"
 leaf clo-0d725711668d9348 0 "vs.core/rt-nil"
 leaf clo-0d725711668d9348 1 "vs.core/rt-seqat"
 leaf clo-0d725711668d9348 2 "vs.core/rt-mksym2"
 inline vs.core/prog--keys--1
 inline vs.core/prog--mapv
 inline vs.core/prog--ns-name--1
+inline vs.core/prog--ns-publics--1
 inline vs.core/prog-h-str1
 layout value
-minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
+minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8

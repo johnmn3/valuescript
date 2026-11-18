@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--derive--3
 source src/vs/core.vs
 span sha256:3c7cb2e8bff6a51c5aa129a4879b8996b0486fe0db808e7d25da922fcefa99ac 1373
-module fn fn.wasm sha256:4ec21e9ab86233238979e3948a12c222fc9b0235925ab82ff201bed64d724a54 6801 kind=1
+module fn fn.wasm sha256:42db9daca993af9e879f221ed80882db520f38261b5c2d7e7d69ed8abfcc2028 3826 kind=1
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "equiv"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -32,22 +32,22 @@ leaf fn 25 "\x02:ancestors"
 leaf fn 26 "vs.core/prog--contains?--2"
 leaf fn 27 "java.lang.Exception"
 leaf fn 28 "as ancestor"
-leaf fn 29 "vs.core/prog-h-pctl"
-leaf fn 30 "vs.core/prog-h-pr-join0"
-leaf fn 31 "vs.core/rt-seqat"
-leaf fn 32 "vs.core/prog-h-cpr-join"
-leaf fn 33 "already has"
-leaf fn 34 "has"
-leaf fn 35 "Cyclic derivation:"
-leaf fn 36 "vs.core/rt-map0"
-leaf fn 37 "vs.core/rt-setof"
-leaf fn 38 "vs.core/prog--conj"
-leaf fn 39 "vs.core/rt-set?"
-leaf fn 40 "java.lang.ClassCastException"
-leaf fn 41 "class "
-leaf fn 42 "vs.core/prog-h-class-name"
-leaf fn 43 " cannot be cast to class clojure.lang.Associative"
-leaf fn 44 "vs.core/rt-passoc"
+leaf fn 29 "vs.core/prog-h-pr-join"
+leaf fn 30 "already has"
+leaf fn 31 "has"
+leaf fn 32 "Cyclic derivation:"
+leaf fn 33 "vs.core/rt-map0"
+leaf fn 34 "vs.core/rt-setof"
+leaf fn 35 "vs.core/prog--conj"
+leaf fn 36 "clojure.lang.Associative"
+leaf fn 37 "assoc"
+leaf fn 38 "vs.core/rt-set?"
+leaf fn 39 "java.lang.ClassCastException"
+leaf fn 40 "class "
+leaf fn 41 "vs.core/prog-h-class-name"
+leaf fn 42 " cannot be cast to class clojure.lang.Associative"
+leaf fn 43 "vs.core/rt-passoc"
+leaf fn 44 "vs.core/rt-call3"
 leaf fn 45 "vs.core/prog-h-hier-tf"
 inline vs.core/prog--=
 inline vs.core/prog--assoc--3
@@ -59,4 +59,4 @@ inline vs.core/prog-h-hier-has?
 inline vs.core/prog-h-hier-set
 inline vs.core/prog-h-named?
 layout value
-minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
+minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8

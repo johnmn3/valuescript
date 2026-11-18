@@ -1,2 +1,5 @@
+vs.core/prog-h-iface-method
+vs.core/rt-call2
 vs.core/rt-compare
+vs.core/rt-nil?
 vs.macros/defn-core

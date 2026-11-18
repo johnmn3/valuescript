@@ -1,21 +1,26 @@
 vs-record 1
 name vs.core/prog--rseq--1
 source src/vs/core.vs
-span sha256:56a6141e9e3c371a8806d00d4629bd07d5c8b918af1421b948636c7d09149932 294
-module fn fn.wasm sha256:a7ef96ad632ec229e383326b3f7c78d3067bc18b4552eeba29ca81c3d4e6e961 1008 kind=1
+span sha256:25ac96612e518d036d88b15a535504d905166e8b821b67e81044f05f71a5fc1c 511
+module fn fn.wasm sha256:0661faa54cca07b079c47181d28c23af589c2371d93b3ace9ab6b02209933d23 1235 kind=1
 module clo-f38c56e84553d771 clo-f38c56e84553d771.wasm sha256:66a79846b32f85b9d2de0e9929b3ce38bbb10b5b84e7e7bc9cc2465ac98d7afb 942 kind=1 cid=clo-f38c56e84553d771 capc=1 argc=0
-leaf fn 0 "vs.core/rt-vec?"
-leaf fn 1 "vs.core/rt-sorted?"
-leaf fn 2 "vs.core/rt-count"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/rt-nil"
-leaf fn 5 "clo-f38c56e84553d771"
-leaf fn 6 "clojure.lang.APersistentVector$RSeq"
-leaf fn 7 "vs.core/lazy-seq-named"
-leaf fn 8 "java.lang.ClassCastException"
-leaf fn 9 "rseq: not a vector or a sorted collection"
-leaf fn 10 "vs.core/prog-h-throwable"
-leaf fn 11 "throw-error"
+leaf fn 0 "clojure.lang.Reversible"
+leaf fn 1 "rseq"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-vec?"
+leaf fn 5 "vs.core/rt-sorted?"
+leaf fn 6 "vs.core/rt-count"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "clo-f38c56e84553d771"
+leaf fn 10 "clojure.lang.APersistentVector$RSeq"
+leaf fn 11 "vs.core/lazy-seq-named"
+leaf fn 12 "java.lang.ClassCastException"
+leaf fn 13 "rseq: not a vector or a sorted collection"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/rt-call1"
 leaf clo-f38c56e84553d771 0 "vs.core/rt-items"
 leaf clo-f38c56e84553d771 1 "vs.core/rt-lix"
 leaf clo-f38c56e84553d771 2 "vs.core/rt-seqkind"
@@ -28,4 +33,4 @@ leaf clo-f38c56e84553d771 8 "vs.core/rt-seqat"
 leaf clo-f38c56e84553d771 9 "vs.core/rt-accpush"
 inline vs.core/prog-h-reversed
 layout value
-minter e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39 cutoff=3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246,b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08,8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8

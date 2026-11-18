@@ -1,6 +1,9 @@
 vs.core/prog-h-class-name
+vs.core/prog-h-iface-method
 vs.core/prog-h-throwable
+vs.core/rt-call3
 vs.core/rt-map?
+vs.core/rt-nil?
 vs.core/rt-passoc
 vs.core/rt-scat
 vs.core/rt-set?
