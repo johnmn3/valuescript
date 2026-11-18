@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
-  "bytes": 14086553,
-  "sha256": "4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8",
+  "bytes": 13983187,
+  "sha256": "972d05a42ec9ca08e1c020195771271e78158635d4d9e6091c57b24d64614088",
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,18 +16,18 @@
     "count": 2,
     "start": true,
     "memory": true,
-    "published": 25561
+    "published": 25535
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "dc37e57dface594b12f1b2615a41e25ca51dff3faaa340548d232b01abc1cd20",
-    "rows": 8840,
-    "bytes": 455152,
-    "sigSourceDefault": 5617
+    "sha256": "b6ea7333f0b5ef99615d9ad57b9462bdd1097c5fd8a2caaf49bcc4570e75c5b4",
+    "rows": 8842,
+    "bytes": 455280,
+    "sigSourceDefault": 5620
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript.names",
-    "sha256": "5a87647327f9c657392d161851e1ee38339ab153296a9cb0567bb2af4236ed0f"
+    "sha256": "720104a62784b1b3d589542a94adb0519a18be0452fd3ef5e68d8dbc369371f6"
   },
   "memberNames": [
     "vs.analyzer-scope/-git-pin",
@@ -2537,6 +2537,7 @@
     "vs.core/prog-h-doc-meta-of",
     "vs.core/prog-h-doc-names",
     "vs.core/prog-h-doc-rec",
+    "vs.core/prog-h-dot-get",
     "vs.core/prog-h-dot-method",
     "vs.core/prog-h-drop-async-wasm",
     "vs.core/prog-h-drop-while-async-wasm",
@@ -2795,6 +2796,7 @@
     "vs.core/prog-h-ident-key?",
     "vs.core/prog-h-idrop-count",
     "vs.core/prog-h-iface-method",
+    "vs.core/prog-h-implements?",
     "vs.core/prog-h-in",
     "vs.core/prog-h-in-ns",
     "vs.core/prog-h-inst-class",
@@ -2814,6 +2816,7 @@
     "vs.core/prog-h-isa?",
     "vs.core/prog-h-jdouble-big",
     "vs.core/prog-h-jdouble-small",
+    "vs.core/prog-h-jdt?",
     "vs.core/prog-h-jindex-needle",
     "vs.core/prog-h-jindex-of",
     "vs.core/prog-h-jlast-index-of",
@@ -5946,14 +5949,14 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "0b38d05e8",
+    "sourceCommit": "a13050e0a",
     "corpus": {
       "vs/src/vs/reader.vs": "8d148cf65f89969804a297e8bfe78665b74d97bd56dd752cc3be8055043cf077",
       "vs/src/vs/ir.vs": "2e6ffef80c98d99df994aa2a39321e816f859d6db2682c38543d7737f3aa9919",
       "vs/src/vs/analyzer_scope.vs": "10d72b20b84003bfb8b73e5b9ecd8b0198f3511654e0fbc427f9638cd953977b",
       "vs/src/vs/macros.vs": "73fc193ab98c8514b9363efbfc71495e7facdc426d13bd19df879d7da59ddf30",
-      "vs/src/vs/analyzer.vs": "7e27cdff2680bc7f483db586a37444902e647b2222756eb52bf232ffc4c044e7",
-      "vs/src/vs/core.vs": "d16d9268384c5f9a37dfe7cd39e9c41adde033e7a956a2e68c4775f6c4e137d4",
+      "vs/src/vs/analyzer.vs": "2072a8552d8f3e2a25958c42ae39080c6c89b97a8c3812a86c3185b49173b553",
+      "vs/src/vs/core.vs": "5051cbc32a8be9002d778ad8ae134120dcc3d2d4fe7b27b3b114c18dea42ce51",
       "vs/src/vs/jit/wasm_numtype.vs": "2ce2e1aef1534a703a669d1a2ac8ab03750199a59160eb69af268b7994230d4e",
       "vs/src/vs/jit/wasm_builder.vs": "d1df15b6ac2ad6fc391c428f3bb62085b34bc126e6bccf5d047355995f5dae43",
       "vs/src/vs/jit_wasm.vs": "4542627fefebdd712635106b25581d2f75f93b461a317d9b0b89593e617dec80",
@@ -5963,13 +5966,13 @@
       "vs/src/vs/wasm/encode.vs": "6a37a1b3ffe2a411f882dbefe9551b81bfc957f1040f94b227b30fc3c6a69210"
     },
     "template": {
-      "sha256": "b90116337da8fff165cb20d1f343769835bfd9d41c21b3247d65f6198628edb9",
-      "bytes": 1808080,
+      "sha256": "965e5102e329cd34be2718d6721adceb770d657a95b260c3e780c51f2d80669e",
+      "bytes": 1808597,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
-      "wasSha256": "ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4"
+      "wasSha256": "4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8"
     },
     "method": "by-form",
-    "records": 6409,
+    "records": 6412,
     "kept": [],
     "orphans": [],
     "dropped": []
