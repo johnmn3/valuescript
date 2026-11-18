@@ -1,2 +1,2 @@
-  WALLED(compile rc 75: X 2 0 2305 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded n) vs/shape_map_test.vs
+  WALLED(compile rc 124: timeout 60s) vs/shape_map_test.vs
 VS-TEST: files=1 pass=0 fail=0 walled=1
