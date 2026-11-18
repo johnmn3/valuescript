@@ -6,3 +6,9 @@ vs-pos 1 relative
 536 2 2 58 2 97
 544 2 2 3 2 98 vs.core/prog--swap!--2
 705 0 0 0 0 0
+== clo-f901ac52a0aff661
+vs-pos 1 relative
+462 2 2 35 2 56 vs.core/prog-h-mfn-check
+551 0 0 0 0 0
+655 2 2 58 2 97
+676 0 0 0 0 0

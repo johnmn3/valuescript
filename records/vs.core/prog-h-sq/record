@@ -2,51 +2,31 @@ vs-record 1
 name vs.core/prog-h-sq
 source src/vs/core.vs
 span sha256:858071b5b88fe5bafd0e024f4095eb2b0545ca2fb6aa60900a5761b8e050b7a8 393
-module fn fn.wasm sha256:05831076986f881a1a161595587d02c855094a2f58f787d4bc4672e46d6975d9 3910 kind=1
+module fn fn.wasm sha256:ec09843dcb6411ca24af0f798cb1894f55fe66ab97eb7517af52412af92835ea 1689 kind=1
 leaf fn 0 "vs.core/prog-h-sq0"
 leaf fn 1 "vs.core/rt-sym?"
 leaf fn 2 "vs.core/rt-map?"
-leaf fn 3 "vs.core/prog-h-pred-uvec?"
-leaf fn 4 "vs.core/rt-klist?"
-leaf fn 5 "vs.core/rt-kroot?"
-leaf fn 6 "vs.core/rt-root-meta"
-leaf fn 7 "vs.core/rt-var?"
-leaf fn 8 "vs.core/prog-h-var-meta"
-leaf fn 9 "vs.core/-atom?"
-leaf fn 10 "meta"
-leaf fn 11 "vs.core/rt-atom-meta-get"
-leaf fn 12 "vs.core/rt-fn?"
-leaf fn 13 "vs.core/rt-seqview?"
-leaf fn 14 "vs.core/rt-lazy?"
-leaf fn 15 "vs.core/rt-side-get"
-leaf fn 16 "vs.core/rt-nil"
-leaf fn 17 "vs.core/rt-nil?"
-leaf fn 18 "vs.core/rt-set?"
-leaf fn 19 "\x02:line"
-leaf fn 20 "vs.core/rt-coll-map-dissoc"
-leaf fn 21 "vs.core/rt-typed-kind"
-leaf fn 22 "values-equal"
-leaf fn 23 "vs.core/prog-h-rec-dissoc"
-leaf fn 24 "java.lang.ClassCastException"
-leaf fn 25 "class "
-leaf fn 26 "vs.core/prog-h-class-name"
-leaf fn 27 "vs.core/rt-scat"
-leaf fn 28 " cannot be cast to class clojure.lang.IPersistentMap"
-leaf fn 29 "vs.core/prog-h-throwable"
-leaf fn 30 "throw-error"
-leaf fn 31 "\x02:column"
-leaf fn 32 "vs.core/rt-count"
-leaf fn 33 "clojure.core"
-leaf fn 34 "with-meta"
-leaf fn 35 "vs.core/rt-mksym2"
-leaf fn 36 "vs.core/prog-h-sq"
-leaf fn 37 "vs.core/rt-accnew"
-leaf fn 38 "vs.core/rt-accpush"
-leaf fn 39 "vs.core/rt-acclist"
-inline vs.core/prog--dissoc--2
-inline vs.core/prog--meta--1
+leaf fn 3 "clojure.lang.IPersistentVector"
+leaf fn 4 "vs.core/prog-h-implements?"
+leaf fn 5 "vs.core/prog-h-pred-uvec?"
+leaf fn 6 "vs.core/rt-klist?"
+leaf fn 7 "vs.core/prog--meta--1"
+leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "\x02:line"
+leaf fn 11 "vs.core/prog--dissoc--2"
+leaf fn 12 "\x02:column"
+leaf fn 13 "vs.core/rt-count"
+leaf fn 14 "values-equal"
+leaf fn 15 "clojure.core"
+leaf fn 16 "with-meta"
+leaf fn 17 "vs.core/rt-mksym2"
+leaf fn 18 "vs.core/prog-h-sq"
+leaf fn 19 "vs.core/rt-accnew"
+leaf fn 20 "vs.core/rt-accpush"
+leaf fn 21 "vs.core/rt-acclist"
 inline vs.core/prog--vector?--1
 inline vs.core/prog-h-l3
 inline vs.core/prog-h-sq-c
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246,b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08,8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2,ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
+minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8

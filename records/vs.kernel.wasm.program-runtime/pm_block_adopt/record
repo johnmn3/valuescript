@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_block_adopt
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:79d0d20caa2a81e6e094bf5a76095a745ab43b6c1e1e2cd81923efbe05ed5948 464
-module kbody k1.body sha256:1dc64026a9ce0ca287f2ea790966c71569ebe10ff7ff1fa1049c62137301f89c 63 mode=k1
+module kbody k1.body sha256:0b21e70ab4a8d7b57e21ef938367fd61e117f0b4460ea821b468553b2c4f101d 63 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-block-adopt!"
 layout kernel
-minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
+minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8

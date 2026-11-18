@@ -2,38 +2,35 @@ vs-record 1
 name vs.core/prog--clojure-set--rename-keys
 source src/vs/core.vs
 span sha256:1454c414c977807e6785c04ef0bfff7736cfc0c52b8665bd3c9ea391b990edc9 539
-module fn fn.wasm sha256:021f4cdc3b6a56e8c663af1c3a6fc35362cb087c8d4af668d01e06cee2681750 2587 kind=1
+module fn fn.wasm sha256:8ab400417ceee836dfa353f436539731289ef88906b3d4e42b933c8eba8d8c0b 2091 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--next"
 leaf fn 3 "vs.core/prog--first"
 leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/prog--nth--3"
-leaf fn 6 "vs.core/rt-map?"
-leaf fn 7 "vs.core/rt-set?"
-leaf fn 8 "vs.core/rt-coll-map-dissoc"
-leaf fn 9 "vs.core/rt-typed-kind"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.core/prog-h-rec-dissoc"
-leaf fn 12 "java.lang.ClassCastException"
-leaf fn 13 "class "
-leaf fn 14 "vs.core/prog-h-class-name"
-leaf fn 15 "vs.core/rt-scat"
-leaf fn 16 " cannot be cast to class clojure.lang.IPersistentMap"
-leaf fn 17 "vs.core/prog-h-throwable"
-leaf fn 18 "throw-error"
-leaf fn 19 "vs.core/prog--contains?--2"
-leaf fn 20 "vs.core/rt-text?"
-leaf fn 21 "vs.core/rt-str-char-at"
-leaf fn 22 "clojure.lang.ILookup"
-leaf fn 23 "valAt"
-leaf fn 24 "vs.core/prog-h-iface-method"
-leaf fn 25 "vs.core/-c2-get3"
-leaf fn 26 "vs.core/rt-call3"
-leaf fn 27 " cannot be cast to class clojure.lang.Associative"
-leaf fn 28 "vs.core/rt-passoc"
+leaf fn 6 "vs.core/prog--dissoc--2"
+leaf fn 7 "vs.core/prog--contains?--2"
+leaf fn 8 "vs.core/rt-text?"
+leaf fn 9 "vs.core/rt-str-char-at"
+leaf fn 10 "clojure.lang.ILookup"
+leaf fn 11 "valAt"
+leaf fn 12 "vs.core/prog-h-iface-method"
+leaf fn 13 "vs.core/-c2-get3"
+leaf fn 14 "vs.core/rt-call3"
+leaf fn 15 "clojure.lang.Associative"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/rt-map?"
+leaf fn 18 "vs.core/rt-set?"
+leaf fn 19 "java.lang.ClassCastException"
+leaf fn 20 "class "
+leaf fn 21 "vs.core/prog-h-class-name"
+leaf fn 22 "vs.core/rt-scat"
+leaf fn 23 " cannot be cast to class clojure.lang.Associative"
+leaf fn 24 "vs.core/prog-h-throwable"
+leaf fn 25 "throw-error"
+leaf fn 26 "vs.core/rt-passoc"
 inline vs.core/prog--assoc--3
-inline vs.core/prog--dissoc--2
 inline vs.core/prog--get--3
 layout value
-minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
+minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8

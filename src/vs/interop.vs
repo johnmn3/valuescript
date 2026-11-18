@@ -705,6 +705,29 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; (vs.core/prog--count--1 u) answered 3
 (vs.core/rt-var-set! " vs-jcount"
   (fn [x] (let [f (-iface-method x "clojure.lang.Counted" "count")] (if (nil? f) nil (f x)))))
+;; the kernel's = / not= (num-equals/2), hash and fn call of a deftype instance (program-runtime $jdt_p decides who asks),
+;; as Clojure's Util.equiv / Util.hasheq / IFn read one — MEASURED before (2026-11-18, the landed pair 80bd638cb, a map
+;; deftype H over {:a 1 :b 2}): (= h m) false, (hash h) another number than (hash m), (h :b) nil
+(defn -jequals [x o]
+  (let [cn (class-name-of x)
+        e  (or (-iface-method x "clojure.lang.IPersistentCollection" "equiv") (-own-method cn "equals"))]
+    (if (nil? e) nil (boolean (e x o)))))
+(vs.core/rt-var-set! " vs-jequiv"
+  (fn [a b] (let [r (-jequals a b)] (if (nil? r) (-jequals b a) r))))
+(vs.core/rt-var-set! " vs-jhash"
+  (fn [x] (let [cn (class-name-of x)
+                f  (or (-iface-method x "clojure.lang.IHashEq" "hasheq") (-own-method cn "hashCode"))]
+            (if (nil? f) nil (f x)))))
+(defn -jinvoke [f args]
+  (let [m (-iface-method f "clojure.lang.IFn" "invoke")]
+    (if (nil? m)
+      (throw! "java.lang.ClassCastException" (str "class " (class-name-of f) " cannot be cast to class clojure.lang.IFn"))
+      (apply m f args))))
+(vs.core/rt-var-set! " vs-jinvoke1" (fn [f a] (-jinvoke f [a])))
+(vs.core/rt-var-set! " vs-jinvoke2" (fn [f a b] (-jinvoke f [a b])))
+;; core.vs's collection predicates of a deftype instance: does its class implement iface (coll? IPersistentCollection,
+;; associative? Associative, counted? Counted, seqable? Seqable, ifn? IFn, sequential? Sequential, map? IPersistentMap)
+(vs.core/rt-var-set! " vs-implements?" (fn [x iface] (subclass? iface (class-name-of x))))
 
 (defn -object?
   "does x's class answer `str` / `hash` (its own toString / hashCode)? a typed map — a Java object, a deftype / defrecord

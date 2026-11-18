@@ -4,7 +4,7 @@ source src/vs/core.vs
 span sha256:ca4f83db11bad643e2b6965f1a67cb8507e9e4f95521023dd7ac5a633e403dc9 649
 module fn fn.wasm sha256:98e81b2a80fcc0ec7fd587b676097b9a5e76410e5d5f6c4b1ad5700630da8e0a 661 kind=1
 module clo-ef39a9d240caffe4 clo-ef39a9d240caffe4.wasm sha256:4254ab5768184ee5cc48aa7dda57a89aa592b9c4d40110a8d3c52d64c867646c 566 kind=1 cid=clo-ef39a9d240caffe4 capc=2 argc=1
-module clo-3fac15bc2c29bed4 clo-3fac15bc2c29bed4.wasm sha256:af3c20378f0a157c1a2b4f84a099707439a99a3e3df86d5e6ada82556e876b58 724 kind=1 cid=clo-3fac15bc2c29bed4 capc=2 argc=1
+module clo-3fac15bc2c29bed4 clo-3fac15bc2c29bed4.wasm sha256:aa20c4c4a95790481e9e8f205b290ee6dc9a54814f516715bd2ab17ef876a235 1239 kind=1 cid=clo-3fac15bc2c29bed4 capc=2 argc=1
 module clo-598139e29d69b47a clo-598139e29d69b47a.wasm sha256:64ed0d455f9dccd259eb49817c3155a53dbdd48570abf34c4650ca5f4ae2b7d6 2067 kind=1 cid=clo-598139e29d69b47a capc=3 argc=1
 leaf fn 0 ""
 leaf fn 1 "vs.core/prog-h-doc-names"
@@ -28,9 +28,17 @@ leaf clo-3fac15bc2c29bed4 4 "vs.core/prog-h-doc-names"
 leaf clo-3fac15bc2c29bed4 5 "vs.core/rt-vcount"
 leaf clo-3fac15bc2c29bed4 6 "vs.core/rt-nil"
 leaf clo-3fac15bc2c29bed4 7 "clo-598139e29d69b47a"
-leaf clo-3fac15bc2c29bed4 8 "vs.core/prog--ns-publics--1"
-leaf clo-3fac15bc2c29bed4 9 "vs.core/prog-h-kv"
-leaf clo-3fac15bc2c29bed4 10 "vs.core/prog--run!--2"
+leaf clo-3fac15bc2c29bed4 8 "vs.core/prog--ns-interns--1"
+leaf clo-3fac15bc2c29bed4 9 "vs.core/rt-items"
+leaf clo-3fac15bc2c29bed4 10 "vs.core/rt-state-fcount"
+leaf clo-3fac15bc2c29bed4 11 "vs.core/rt-seqat"
+leaf clo-3fac15bc2c29bed4 12 "vs.core/prog--meta--1"
+leaf clo-3fac15bc2c29bed4 13 "\x02:private"
+leaf clo-3fac15bc2c29bed4 14 "vs.core/-c2-get3"
+leaf clo-3fac15bc2c29bed4 15 "vs.core/rt-truthy?"
+leaf clo-3fac15bc2c29bed4 16 "vs.core/rt-map-dissoc"
+leaf clo-3fac15bc2c29bed4 17 "vs.core/prog-h-kv"
+leaf clo-3fac15bc2c29bed4 18 "vs.core/prog--run!--2"
 leaf clo-598139e29d69b47a 0 "vs.core/rt-map?"
 leaf clo-598139e29d69b47a 1 "vs.core/prog-h-uuid?"
 leaf clo-598139e29d69b47a 2 "\x02:uuid"
@@ -50,6 +58,7 @@ leaf clo-598139e29d69b47a 15 "vs.core/prog-h-repl-match?"
 leaf clo-598139e29d69b47a 16 "vs.core/rt-mksym2"
 leaf clo-598139e29d69b47a 17 "vs.core/rt-accpush"
 inline vs.core/prog--keys--1
+inline vs.core/prog--ns-publics--1
 inline vs.core/prog-h-str1
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246,b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08,8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2,ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
+minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8

@@ -3,3 +3,15 @@ vs-pos 1 relative
 360 2 2 14 6 40
 374 2 2 3 6 41
 381 0 0 0 0 0
+== clo-2e95d62c4c7b6027
+vs-pos 1 relative
+362 2 -30 55 -30 66 vs.core/lazy-cell
+462 2 -30 34 -30 49 vs.core/prog--mapcat--2
+476 2 -31 53 -31 67
+487 2 -30 34 -30 49 vs.core/prog--mapcat--2
+507 2 -30 55 -30 66 vs.core/lazy-cell
+747 0 0 0 0 0
+== clo-1d4647c78601e86f
+vs-pos 1 relative
+321 2 -30 55 -30 66 vs.core/lazy-cell
+323 0 0 0 0 0
