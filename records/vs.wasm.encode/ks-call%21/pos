@@ -8,9 +8,9 @@ vs-pos 1 relative
 591 2 5 20 5 66 vs.wasm.encode/refuse!
 705 2 -4 19 -4 113 when
 818 2 5 20 5 66 vs.wasm.encode/refuse!
-859 2 -4 19 -4 113 when
-862 2 -8 3 -1 26
-886 2 -4 19 -4 113 when
-887 2 6 28 6 45
-900 2 6 18 6 46 vs.wasm.encode/uleb!
-924 0 0 0 0 0
+860 2 -4 19 -4 113 when
+863 2 -8 3 -1 26
+887 2 -4 19 -4 113 when
+888 2 6 28 6 45
+901 2 6 18 6 46 vs.wasm.encode/uleb!
+925 0 0 0 0 0

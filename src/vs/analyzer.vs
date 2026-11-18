@@ -9656,6 +9656,13 @@
               (let [init (form-nth form (- (form-count form) 1))]
                 (not (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0))
                           (or (= (reader-symbol-name (form-nth init 0)) "fn") (= (reader-symbol-name (form-nth init 0)) "fn*"))))))
+          ;; a defonce is a VALUE def whatever its init: it expands to (def name (vs.core/prog-h-defonce (var name)
+          ;; (fn [] init))) (macros.vs expand-defonce), so no fn form is ever its def's init and the lazy install has
+          ;; no fn of the name to reach — it published the THUNK as the Var's value. MEASURED before
+          ;; (specs/eve-surface/probes/d5.vs; EVE-IN-LANDING-PLAN D5): `(defonce r (atom {}))` read by a macro was a
+          ;; fn at expansion time (`E … #object[fn]` at its swap!, `deref: not an atom or volatile` at its deref) —
+          ;; eve's type macros keep their registries so (eve.deftype-proto.macros.registry, eve.deftype.registry)
+          (= hn "defonce") (> (form-count form) 2)
           :else false))
       false)))
 ;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──

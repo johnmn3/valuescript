@@ -397,12 +397,26 @@
           (recur (inc k))))
       :ok)
     (vs.jit.wasm-builder/export-func-at mb efi)))
-;; invoke.d1's body for a fn of four to eight params (D0-32; backend.vs packed-body's bytes): a0 a 'pak ' block of exactly
-;; arity args — its typekey @+0 (the constant spelled (n|1) xor 1, as wb/i32-const-int spells an aligned one), its count
-;; @+16 — calls $entry with the args RAW from +24; anything else `unreachable`. 33 + 5 x arity bytes (<= 73: one size byte)
+;; invoke.d1's body for a fn of four to eight params (backend.vs packed-body's bytes; vs.wasm.encode/invoke-packed-body!
+;; the same, where the two callers and D6's measurement are written): the CLO block's capture count (blk @+16) arity - 1 —
+;; THE SESSION'S CLOSURE called with one argument: its captures (+24 + 4i), then a0; else a0 a 'pak ' block of exactly
+;; arity args (D0-32) — its typekey @+0 (the constant spelled (n|1) xor 1, as wb/i32-const-int spells an aligned one),
+;; its count @+16 — calls $entry with the args RAW from +24; anything else `unreachable`. 44 + 10 x arity bytes (<= 124:
+;; one size byte)
 (defn- invoke-packed-body [mb efi arity]
-  (vs.jit.wasm-builder/wasm-buffer-byte mb (+ 33 (* 5 arity)))   ;; body size
+  (vs.jit.wasm-builder/wasm-buffer-byte mb (+ 44 (* 10 arity)))   ;; body size
   (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x00                                 ;; no locals
+                                             0x20 0x01 0x28 0x02 0x10 0x41])      ;; local.get 1 (blk) · i32.load @+16 · i32.const
+  (vs.jit.wasm-builder/wasm-buffer-byte mb (- arity 1))
+  (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x46 0x04 0x7f])                     ;; i32.eq · if (result i32)
+  (loop [i 0]
+    (when (< i (- arity 1))
+      (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x20 0x01 0x28 0x02])            ;; local.get 1 · i32.load capture i
+      (vs.jit.wasm-builder/wasm-buffer-byte mb (+ 24 (* 4 i)))
+      (recur (inc i))))
+  (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x20 0x02 0x10])                     ;; local.get 2 (a0) · call $entry
+  (vs.jit.wasm-builder/wasm-buffer-byte mb efi)
+  (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x05                                 ;; else: the packed call
                                              0x20 0x02 0x28 0x02 0x00             ;; local.get 2 · i32.load @+0
                                              0x41 0xf1 0xc2 0xad 0x83 0x02        ;; i32.const 543908209
                                              0x41 0x01 0x73 0x46                  ;; i32.const 1 · i32.xor ('pak ') · i32.eq
@@ -416,22 +430,21 @@
       (recur (inc j))))
   (vs.jit.wasm-builder/wasm-buffer-byte mb 0x10)                                  ;; call $entry
   (vs.jit.wasm-builder/wasm-buffer-byte mb efi)
-  (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x05 0x00 0x0b 0x0b])                ;; else · unreachable · end · end
+  (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x05 0x00 0x0b 0x0b 0x0b])           ;; else · unreachable · end · end (outer if) · end
   :ok)
 ;; the four entries' bodies, after $entry's (code-end-wide has closed it): invoke.d<k>(cid, blk, a0 … ak-1) for k <= arity
 ;; serves a CLO block of c = arity - k captures (THE SESSION'S CLOSURES, Act 3 U2.4 Lane E; vs.wasm.backend/invoke-defns,
 ;; vs.wasm.encode/invoke-bodies! the same bytes) — `local.get 1 · i32.load 16` (its capture count), `i32.const c · i32.ne`
 ;; when c > 0, `if · unreachable · end`; its captures `local.get 1 · i32.load 24+4i`; the args `local.get 2 … k+1`; `call
 ;; efi` — k past arity `unreachable`; then the code section's count (the byte at content-start, positions 1: 1 -> 5) and
-;; its size (positions 0) re-patched. A body's size is 13 + 5c + 2k, + 3 when c > 0 (at most 31: one byte)
-;; (composed, Act 1 combined-cut list — Lane F's:)
-;; the four entries' bodies, after $entry's (code-end-wide has closed it): invoke.d<arity> `local.get 2 … arity+1 · call
-;; efi` (arity <= 3), invoke.d1 the packed entry (arity 4 … 8), the others `unreachable`; then the code section's count
-;; (the byte at content-start, positions 1: 1 -> 5) and its size (positions 0) re-patched
+;; its size (positions 0) re-patched. A body's size is 13 + 5c + 2k, + 3 when c > 0 (at most 56: one byte). At EVERY
+;; arity the row has (<= 8; EVE-IN-LANDING-PLAN D6: past 3 these entries were `unreachable`, and a closure of two
+;; captures and two params could not be called); at arity 4 … 8 invoke.d1 serves the closure of arity - 1 captures and
+;; Lane F's packed call (invoke-packed-body, bedf48493)
 (defn- invoke-bodies [mb positions efi arity]
   (loop [k 0]
     (when (<= k 3)
-      (if (and (<= arity 3) (<= k arity))   ;; arity 4 … 8 is Lane F's packed invoke.d1 (bedf48493), a branch of its own
+      (if (and (<= k arity) (not (and (= k 1) (> arity 3))))   ;; arity 4 … 8's invoke.d1 is invoke-packed-body, a branch of its own
         (let [c (- arity k)]
           (vs.jit.wasm-builder/wasm-buffer-byte mb (+ 13 (+ (if (> c 0) 3 0) (+ (* 5 c) (* 2 k)))))   ;; body size
           (vs.jit.wasm-builder/wasm-buffer-byte mb 0)                 ;; no locals

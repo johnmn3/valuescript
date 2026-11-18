@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wuni-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:518ed3d998bc852cad0549785cb337f747f137dd1196a00fd787e398ea3d25de 470
-module fn fn.wasm sha256:36cf1f3e0e7aff0a88762a064fb2c4186c08b491791a8ccc6516a134c83f0348 1162 kind=1
+module fn fn.wasm sha256:04cf52c5df0e7937769a9d48941e73a5aa0a86f4e4c36a1f422111dfbe208cbb 1406 kind=1
 leaf fn 0 "vs.jit.runtime-abi/uni-frame-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,13 +12,15 @@ leaf fn 5 "System/getenv"
 leaf fn 6 "bytes"
 leaf fn 7 "reset!"
 leaf fn 8 "vs.jit.runtime-abi/wuni-module-for-bytes"
-leaf fn 9 "vs.wasm.backend/gap-why?"
-leaf fn 10 "UNI-TRACE frame"
-leaf fn 11 "println"
-leaf fn 12 "vs.wasm.backend/uni-module"
-leaf fn 13 "UNI-TRACE framed"
-leaf fn 14 "vs.wasm.encode/write-uni-module!"
-leaf fn 15 "UNI-TRACE encoded"
+leaf fn 9 "vs.wasm.backend/gap-why-mode"
+leaf fn 10 "why"
+leaf fn 11 "UNI-TRACE frame"
+leaf fn 12 "println"
+leaf fn 13 "vs.wasm.backend/uni-module"
+leaf fn 14 "UNI-TRACE framed"
+leaf fn 15 "vs.wasm.encode/write-uni-module!"
+leaf fn 16 "UNI-TRACE encoded"
 inline vs.jit.runtime-abi/uni-frame-bytes?
+inline vs.wasm.backend/gap-why?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=0ce8bb996ea7e2dcd08a27c63a015d24780d58bb5d394299987469ebc21290e2,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 0bf7afd15f8981c7bb6a8668c399b675d38674e5b2216fea5be40d7fc64659be

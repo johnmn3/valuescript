@@ -1,9 +1,10 @@
 == fn
 vs-pos 1 relative
-335 2 -38 41 -38 47 vs.jit.runtime-abi/ra-r
-339 2 -38 48 -38 55 vs.jit.runtime-abi/ra-bi
-345 2 -37 48 -37 55 vs.jit.runtime-abi/ra-bf
-349 2 -37 41 -37 47 vs.jit.runtime-abi/ra-r
-353 2 -10 50 -10 57 vs.jit.runtime-abi/ra-bn
-357 2 -38 48 -38 55 vs.jit.runtime-abi/ra-bi
-364 0 0 0 0 0
+335 2 -35 41 -35 47 vs.jit.runtime-abi/ra-h
+337 2 -39 41 -39 49 vs.jit.runtime-abi/ra-env
+339 2 1 36 1 73 vs.jit.runtime-abi/wext-frame-open-ex
+349 2 -38 48 -38 55 vs.jit.runtime-abi/ra-bi
+353 2 -38 41 -38 47 vs.jit.runtime-abi/ra-r
+357 2 1 36 1 73 vs.jit.runtime-abi/wext-frame-open-ex
+364 2 -37 41 -37 47 vs.jit.runtime-abi/ra-r
+368 0 0 0 0 0

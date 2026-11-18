@@ -2,7 +2,7 @@
 vs-pos 1 relative
 348 2 4 37 4 47 vs.wasm.backend/cx-mb
 361 2 4 17 4 48
-368 2 -30 39 -30 49 vs.wasm.backend/lsym
+368 2 -1 11 -1 46 vs.wasm.backend/lsym
 395 2 4 3 10 25
 397 2 4 53 4 73
 406 2 4 3 10 25
@@ -14,17 +14,17 @@ vs-pos 1 relative
 479 2 6 55 6 125
 486 2 6 28 6 126
 493 2 7 28 9 106
-508 2 7 59 7 79
-517 2 8 69 8 84 vs.wasm.backend/d-mmap-addr
-999 2 8 51 8 85 vs.wasm.backend/d-mmap-op-i32
-1353 2 8 42 8 86 vs.wasm.backend/d-bi
-1395 2 9 57 9 73
-1404 2 9 42 9 105 vs.wasm.backend/dcall-form
-1406 2 9 74 9 90
-1415 2 9 42 9 105 vs.wasm.backend/dcall-form
-1417 2 9 91 9 104
-1424 2 9 42 9 105 vs.wasm.backend/dcall-form
-1459 2 7 28 9 106
-1466 2 5 14 9 107
-1473 2 5 5 10 24
-1492 0 0 0 0 0
+510 2 7 59 7 79
+519 2 8 69 8 84 vs.wasm.backend/d-mmap-addr
+1004 2 8 51 8 85 vs.wasm.backend/d-mmap-op-i32
+1359 2 8 42 8 86 vs.wasm.backend/d-bi
+1401 2 9 57 9 73
+1410 2 9 42 9 105 vs.wasm.backend/dcall-form
+1412 2 9 74 9 90
+1421 2 9 42 9 105 vs.wasm.backend/dcall-form
+1423 2 9 91 9 104
+1430 2 9 42 9 105 vs.wasm.backend/dcall-form
+1465 2 7 28 9 106
+1472 2 5 14 9 107
+1479 2 5 5 10 24
+1498 0 0 0 0 0

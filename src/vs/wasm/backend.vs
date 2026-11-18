@@ -179,17 +179,25 @@
   [j]
   (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/i32-load) (lsym 0)) :offset) (+ 24 (* 4 j)))))
 (defn- packed-body
-  "invoke.d1's body for a fn of four to eight params (model-migration D0-32): the image's one convention for them (program-
-   runtime $calln: a 'pak ' block, typekey @+0, count @+16, applied through clo-invoke1 — boot.vs $lk_rowfill's packed
-   entry, register #59). a0 a pack of exactly arity args calls $entry with them; anything else is an arity the fn has not
+  "invoke.d1's body for a fn of four to eight params (vs.wasm.encode/invoke-packed-body! writes these bytes, and says who
+   calls it): the CLO block b's capture count (+16) arity - 1 — THE SESSION'S CLOSURE called with one argument
+   (EVE-IN-LANDING-PLAN D6) — calls $entry with its captures (+24 + 4i), then a0; else a0 a pack of exactly arity args
+   (model-migration D0-32: program-runtime $calln's 'pak ' block, typekey @+0, count @+16, applied through clo-invoke1 —
+   boot.vs $lk_rowfill's packed entry, register #59) calls $entry with them; anything else is an arity the fn has not
    (`unreachable`, as the other entries)"
   [arity]
   (let [stamp (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load (lsym 0)) (int-form 543908208))   ;; 'pak ', spelled as int-form spells an aligned constant
         cnt (cu/dsl-list3 'wasm/= (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/i32-load) (lsym 0)) :offset) 16))
                           arity)
-        call (loop [j 0 a (cu/acc+ (cu/acc) 'entry)] (if (< j arity) (recur (inc j) (cu/acc+ a (packed-arg j))) a))]
-    (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/if) (cu/dsl-list3 'wasm/bit-and stamp cnt)) (cu/acc-list call))
-                          (cu/dsl-list1 'wasm/unreachable)))))
+        call (loop [j 0 a (cu/acc+ (cu/acc) 'entry)] (if (< j arity) (recur (inc j) (cu/acc+ a (packed-arg j))) a))
+        packed (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/if) (cu/dsl-list3 'wasm/bit-and stamp cnt)) (cu/acc-list call))
+                                     (cu/dsl-list1 'wasm/unreachable)))
+        caps (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load 'b :offset 16) (- arity 1))
+        ccall (loop [i 0 a (cu/acc+ (cu/acc) 'entry)]
+                (if (< i (- arity 1))
+                  (recur (inc i) (cu/acc+ a (cu/dsl-list4 'wasm/i32-load 'b :offset (+ 24 (* 4 i)))))
+                  (cu/acc+ a (lsym 0))))]
+    (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/if) caps) (cu/acc-list ccall)) packed))))
 (defn invoke-defns
   "THE ROW'S ENTRIES (model-migration U2.3 (2); dynamic-link-abi.md §4.1, §10a): under THE SESSION's exec
    (`__vs-session-exec?`, program-runtime: ses_open's flag, the dev image's compile) a fn def's module of arity <= 8 also
@@ -199,7 +207,9 @@
    the other entries trap (`unreachable`: an arity the fn has not; the arity error is the program runtime's, not this
    module's). Outside the session no module changes, so the records tree's bytes never move. Each entry's form is built
    by two-argument pushes. m: the module's accumulator -> m
-   THE SESSION'S CLOSURES (Act 3 U2.4 Lane E, 2026-10-31): at arity <= 3, invoke.d<k> for every k <= arity serves a CLO
+   THE SESSION'S CLOSURES (Act 3 U2.4 Lane E, 2026-10-31; at every arity <= 8 since EVE-IN-LANDING-PLAN D6 — past 3 the
+   entries were `unreachable` and a closure of two captures and two params trapped the image; invoke.d1 at 4 … 8 serves
+   the closure of arity - 1 captures and the packed call, packed-body): invoke.d<k> for every k <= arity serves a CLO
    block holding c = arity - k captures — a fn def's own value (the loader's clo0(R), no capture) at k = arity, and a
    LIFTED closure (program-runtime clolift: its captures prepended to its params) at its argc, minted with its row by
    d-emit-mkclo below. The block's capture count (+16) is checked against c (`unreachable` when it differs: an arity
@@ -218,7 +228,7 @@
                    (if (< i k) (recur (inc i) (cu/acc+ (cu/acc+ (cu/acc+ v (lsym i)) :-) :i32)) v))
               c (- arity k)
               capc (cu/dsl-list4 'wasm/i32-load 'b :offset 16)
-              body (cond (and (<= arity 3) (<= k arity))   ;; Lane E: the capture entries (THE SESSION'S CLOSURES)
+              body (cond (and (<= k arity) (not (and (= k 1) (> arity 3))))   ;; Lane E: the capture entries (THE SESSION'S CLOSURES), at every arity (D6)
                          (cu/dsl-list3 'wasm/do
                            (cu/dsl-list3 'wasm/when (if (= c 0) capc (cu/dsl-list3 'wasm/not= capc c)) (cu/dsl-list1 'wasm/unreachable))
                            (cu/dsl-list* 'entry
