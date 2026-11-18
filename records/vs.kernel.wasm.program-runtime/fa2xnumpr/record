@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa2xnumpr
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:8cf1b6a729d97d2aba735d27009397513fa5773798ad35b9de86350eb5809ddf 77
-module kbody k1.body sha256:3669268fdecd15161d46ebcbd8debbc6e5704801d99f928e428b95f28d7aec13 9 mode=k1
+module kbody k1.body sha256:fa52f5417de3c8902b5559d5f563343a90efdf101481630c767815e7b10edb91 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-xnum-pr"
 layout kernel
-minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

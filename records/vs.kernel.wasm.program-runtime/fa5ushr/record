@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa5ushr
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:773ec7e5988cd91027f0c1d9482b7ddd75292343b3a4964f57f4132a592df516 77
-module kbody k1.body sha256:bdd16d55988a7b349ac25f68d8d046489cd491ad3ea951a3e72ccfd9016a58ae 11 mode=k1
+module kbody k1.body sha256:ec26570a5f31a32d545b789cf8de9d42942dba0e389916b3ce0cbd53d093f7bb 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-ushr/2"
 layout kernel
-minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

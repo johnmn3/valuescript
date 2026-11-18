@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ffi_find3
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c38ecb55e806026c3c4b94bbbb60b154d8d3c1daf34eab2868c754dd535cea41 1368
-module kbody k1.body sha256:487ffc0df61f877af178127a11cc61b554bac71f99bb959e9fe296b7955a002c 221 mode=k1
+module kbody k1.body sha256:437c29a685fab123e47930446a86028836cf22b2f7bb0bc16df693e74e7c0705 221 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246

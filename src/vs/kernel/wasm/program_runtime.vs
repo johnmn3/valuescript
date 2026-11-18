@@ -610,6 +610,7 @@
      (wasm/import closures/clo2 [:i32 :i32 :i32])
      (wasm/import closures/clo3 [:i32 :i32 :i32 :i32])
      (wasm/import closures/clo4 [:i32 :i32 :i32 :i32 :i32])
+     (wasm/import closures/clo-name [:i32])   ;; THE NAME BLOCK ($ld_value; closures.vs clo_name)
      ;; `pr-str` and `first` (bake = the interned name's offset): each fallback is the member's VALUE — a 'clo ' block
      ;; whose cid is that name, applied through closures.wat's clo-invoke1 (bake.vs lists both in z3v-value-names, so the
      ;; invoke.d1 chain dispatches them to vs.core/vs-pr-str and vs.core/vs-first) — not an import of the member ($cv_*)
@@ -87017,7 +87018,7 @@
                         (wasm/bit-and (wasm/= (wasm/i32-load c :offset 20) name)
                           (wasm/= (wasm/i32-load c :offset 24) name)))
              (wasm/return c)))
-         (wasm/set! c (closures/clo1 name name))
+         (wasm/set! c (closures/clo-name name))
          (wasm/drop (kernel/tally_hold c))
          (wasm/when (wasm/>u (wasm/i32-load e :offset 4) 0)
            (wasm/drop (kernel/tally_release (wasm/i32-load e :offset 4) 1)))

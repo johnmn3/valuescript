@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/cloargc
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:101e7ab4fb6fee73ecf6dcd72ab770d4f467f6e6fe2634ecfb35bfc3a1eaf2cf 94
-module kbody k1.body sha256:967d069a6fb208fb754dc9ba2a0e206427f9210210c360e4adbdf942ae7276c1 17 mode=k1
+module kbody k1.body sha256:c71a8cea5bf078996f8a0281d4405886aab6f1d55b9b6fe15aec4ba8a7e8fcd8 17 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
