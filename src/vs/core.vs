@@ -604,19 +604,17 @@
       true
       (any-ref? ks (+ i 1)))))
 
+(declare prog--assoc--3 prog--pop--1)
+;; THE VARIADIC MEMBERS vs-disj · vs-dissoc · vs-assoc · vs-pop (the bake's value-stub-members: a call the analyzer
+;; lowers by its tail's `vs-` member — THE SESSION's exec posture, THE INLINER off, lowers (disj s k1 k2 …) here) fold
+;; the live per-key ops: prog--disj--2, prog--dissoc--2, prog--assoc--3, prog--pop--1. MEASURED before
+;; (EVE-IN-LANDING-PLAN E1, specs/eve-surface/probes/r5c.vs): their VSv1 bodies called arms this tree declares and never
+;; defines (set-disj-arm, disj-fallback, am-assoc-arm, assoc-slab-arm, assoc-fallback, hm-dissoc-arm, dissoc-fallback,
+;; vector-pop-arm, list-pop-arm), and a macro's (disj (set (keys m)) :a … :k) — eve's parse-field — tripped THE SESSION
+;; `E … vs.core/set-disj-arm`; the shipped :direct compile of the same call answered through prog--disj--&.
 (defn vs-disj [coll & ks]
-  ;; A set (0xEE): a Ref arg takes the deep-equality rebuild
-  ;; (`set-disj-deep` via `vs-equal`); a primitive-only disj takes the
-  ;; native `set-disj-arm`, falling to `disj-fallback` when that answers
-  ;; nil. Every other coll → `disj-fallback`.
-  (if (= (type-byte coll) 238)
-    (if (any-ref? ks 0)
-      (set-disj-deep coll ks 0)
-      (let [res (set-disj-arm coll ks)]
-        (if (nil? res)
-          (apply disj-fallback coll ks)
-          res)))
-    (apply disj-fallback coll ks)))
+  (loop [c coll s (prog--seq ks)]
+    (if (rt-nil? s) c (recur (prog--disj--2 c (prog--first s)) (prog--next s)))))
 
 ;; ── assoc / dissoc / update family ──────────────────────────
 ;;
@@ -650,20 +648,9 @@
                        kvs (+ i 2))))
 
 (defn vs-assoc [coll k v & kvs]
-  ;; One kv pair → `-c2-assoc3`. With rest kvs: an ArrayMap (0x16)
-  ;; takes `am-assoc-arm` (promote-at-9: below 8 entries the map stays
-  ;; 0x16, the 9th entry promotes to a 0xED HAMT) and folds the rest
-  ;; through `array-map-assoc-rest`, so a mid-fold promotion is
-  ;; honored; any other coll takes `assoc-slab-arm`, falling to
-  ;; `assoc-fallback` when that answers nil.
-  (if (= (alength kvs) 0)
-    (-c2-assoc3 coll k v)
-    (if (= (type-byte coll) 22)
-      (array-map-assoc-rest (am-assoc-arm coll k v) kvs 0)
-      (let [res (assoc-slab-arm coll k v kvs)]
-        (if (nil? res)
-          (apply assoc-fallback coll k v kvs)
-          res)))))
+  ;; one kv pair, then each further pair (THE VARIADIC MEMBERS, above vs-disj)
+  (loop [c (prog--assoc--3 coll k v) s (prog--seq kvs)]
+    (if (rt-nil? s) c (recur (prog--assoc--3 c (prog--first s) (prog--first (prog--next s))) (prog--next (prog--next s))))))
 
 ;; ── ArrayMap (0x16) fold helper for `vs-dissoc`. Folds the remaining
 ;; keys (the rest array `ks`) off an AM accumulator via `am-dissoc-arm`
@@ -675,24 +662,9 @@
     (array-map-dissoc-rest (am-dissoc-arm m (aget ks i)) ks (+ i 1))))
 
 (defn vs-dissoc [coll & ks]
-  ;; An ArrayMap (0x16) folds keys via `am-dissoc-arm` (AM stays AM,
-  ;; down to empty). A HAMT (0xED) takes `hm-dissoc-arm`, which demotes
-  ;; below 9 entries back to 0x16. Everything else → `dissoc-fallback`.
-  ;; The HAMT arm is nil-guarded: `hm-dissoc-arm` answers nil/undefined
-  ;; on a key it does not support, the same "fall back" signal
-  ;; `assoc-slab-arm` uses (safe because the fallback re-runs from the
-  ;; ORIGINAL persistent coll). A HAMT dissoc never legitimately yields
-  ;; nil (it always answers a Ref), so the guard cannot swallow a real
-  ;; result.
-  (let [tb (type-byte coll)]
-    (if (= tb 22)
-      (array-map-dissoc-rest coll ks 0)
-      (if (= tb 237)
-        (let [res (hm-dissoc-arm coll ks)]
-          (if (nil? res)
-            (apply dissoc-fallback coll ks)
-            res))
-        (apply dissoc-fallback coll ks)))))
+  ;; each key in turn (THE VARIADIC MEMBERS, above vs-disj)
+  (loop [c coll s (prog--seq ks)]
+    (if (rt-nil? s) c (recur (prog--dissoc--2 c (prog--first s)) (prog--next s)))))
 
 (defn vs-update [coll k f & args]
   ;; `(assoc coll k (apply f old args))`. An ArrayMap (0x16) reads
@@ -1706,13 +1678,8 @@
           (coll-peek-rest coll))))))
 
 (defn vs-pop [coll]
-  ;; Vector drop-last and list rest arms (incl. the empty-pop
-  ;; throws); every other rep → `coll-pop-rest`.
-  ;;
-  (let [tb (type-byte coll)]
-    (if (= tb 18) (vector-pop-arm coll)
-      (if (= tb 19) (list-pop-arm coll)
-        (coll-pop-rest coll)))))
+  ;; Clojure's pop (THE VARIADIC MEMBERS, above vs-disj): the vector / list / queue arms and the empty-pop throws
+  (prog--pop--1 coll))
 
 (defn vs-rest [coll]
   ;; `rest` is "possibly empty, never nil". A seq node or a lazy

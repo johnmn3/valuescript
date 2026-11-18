@@ -9744,13 +9744,18 @@
 ;; the call: &form, &env and the arguments as the values Clojure's macro fn receives (vs.core/prog-h-misc-form-val: a list
 ;; FORM a list, a vector form a vector, a map form a map, a keyword block a keyword; symbols, strings and numbers as they
 ;; are), then the value it returns read back as a form — printed and read by the compiler's reader, the REPL's crossing
-;; (vs.repl.session form-text + read-forms), in the image
+;; (vs.repl.session form-text + read-forms), in the image. The value is printed with its metadata, as under
+;; *print-meta* (vs.core/prog-h-cpr, the print vars' printer: `^m ` before a symbol or collection that has some), so a
+;; mark rides through the macro as Clojure's macroexpansion carries it — a deftype field's ^:volatile-mutable passed
+;; through ~fields, a with-meta the macro attaches, a defn name's ^:private. MEASURED before (EVE-IN-LANDING-PLAN E1,
+;; specs/macro/sem/meta1.vs: 4 of its 5 rows wrong): every mark dropped by pr-str, so a macro-built deftype's mutable
+;; field was immutable and its set! lost
 (defn mx-call-loaded [f form env]
   (let [n (form-count form)
         args (loop [i 1 v [(vs.core/prog-h-misc-form-val form) (vs.core/prog-h-misc-form-val env)]]
                (if (< i n) (recur (+ i 1) (conj v (vs.core/prog-h-misc-form-val (form-nth form i)))) v))
         r (vs.core/prog--apply--2 f args)
-        acc (vs.reader/read-string-all (pr-str r) nil)]
+        acc (vs.reader/read-string-all (vs.core/prog-h-cpr r [nil nil true true false (vs.core/prog-h-pm-user)] 0) nil)]
     (if (= 0 (form-count acc)) nil (form-nth acc 0))))
 
 ;; an (atom <literal>) init — bare, or the thunk defonce wraps it in, (vs.core/prog-h-defonce (var n) (fn [] (atom …)))

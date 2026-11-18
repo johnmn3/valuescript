@@ -1,16 +1,17 @@
 vs-record 1
 name vs.analyzer/mx-call-loaded
 source src/vs/analyzer.vs
-span sha256:d01dfabec130292581b1ce7ea31cbc860720d86ee046e33e3655f8bc8d3d4871 419
-module fn fn.wasm sha256:caca43efcb810f5ede21bbceafb44b0984ac4a20de8dbdcc8a0af2a064b7e1f9 1037 kind=1
+span sha256:972f616fde85b46ec0cd4a215987b36cc3948eab591dd1e0332835454476edb6 484
+module fn fn.wasm sha256:c20e416b225a66a4a6ea94cc3eaad9dce90bef6e0e6998bdfbab25c729a92ba2 1119 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/prog-h-misc-form-val"
 leaf fn 2 "js-nth"
 leaf fn 3 "conj"
 leaf fn 4 "vs.core/rt-supersede"
 leaf fn 5 "vs.core/prog--apply--2"
-leaf fn 6 "pr-str"
-leaf fn 7 "vs.reader/read-string-all"
-leaf fn 8 "values-equal"
+leaf fn 6 "vs.core/prog-h-pm-user"
+leaf fn 7 "vs.core/prog-h-cpr"
+leaf fn 8 "vs.reader/read-string-all"
+leaf fn 9 "values-equal"
 layout value
-minter 690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246,4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8
+minter 957a9f002edca16777156211c0959461e1edf5b2c5bbcc35725e8c0c943b595e

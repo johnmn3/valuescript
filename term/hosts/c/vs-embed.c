@@ -1326,8 +1326,16 @@ static void *session_main(void *arg) {
     if (tt && tt[0] == '1') {
       wasm_frame_vec_t fr;
       wasm_trap_trace(trap, &fr);
-      for (size_t i = 0; i < fr.size && i < 64; i++)
-        fprintf(stderr, "vs-embed: T %zu %u %zu\n", i, wasm_frame_func_index(fr.data[i]), wasm_frame_module_offset(fr.data[i]));
+      /* … each with the names wasmtime holds for it, `<module name> <func name>` (`-` for none): a session's frames
+         are in the record modules it loaded, whose own name sections name them where the image's .names cannot
+         (EVE-IN-LANDING-PLAN E1: a session fault was located only by its last V row before) */
+      for (size_t i = 0; i < fr.size && i < 64; i++) {
+        const wasm_name_t *mn = wasmtime_frame_module_name(fr.data[i]), *fn = wasmtime_frame_func_name(fr.data[i]);
+        fprintf(stderr, "vs-embed: T %zu %u %zu %.*s %.*s\n", i, wasm_frame_func_index(fr.data[i]),
+                wasm_frame_module_offset(fr.data[i]),
+                mn && mn->size ? (int)mn->size : 1, mn && mn->size ? mn->data : "-",
+                fn && fn->size ? (int)fn->size : 1, fn && fn->size ? fn->data : "-");
+      }
       wasm_frame_vec_delete(&fr);
       /* … and the memory's state at the trap: `M <pages> <region counter>` — the size in 64 KiB pages and the
          allocator's region counter (alloc.vs REGION_CTR_OFF, the word at 0: regions claimed, 1 MB each, refused past
