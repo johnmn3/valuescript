@@ -768,17 +768,14 @@ lib_roots() {
   for d in ${VS_LIB_ROOTS:-}; do [ -n "$d" ] && [ -d "$d" ] && printf '%s\n' "${d%/}"; done
   # last, EVE (VS is one of eve's hosts: eve/hosts.edn, which every eve launcher reads): eve's src, then its :vs row's
   # adapter roots — what eve.net's codec and snapshot read (vs.net.remote-atom reads and writes the wire through them;
-  # work EM6). Which tree: VS_EVE_ROOT when it is set; else the vendored tree in this repo (deps.edn's eve/eve,
-  # materialized by the vendoring resolve, scripts/vendor.py); else the tree beside vs/, as inside atom.broker; none
-  # when there is none.
+  # work EM6). Which tree: the vendored tree vendor/eve/ (pinned by vendor/eve/PIN, scripts/check-vendor-eve; eve is VS's
+  # internal system, not a deps.edn dependency — specs/eve-surface/IMPL-PLAN.md S0); VS_EVE_ROOT overrides it for work
+  # on eve itself. Its namespaces resolve only for VS's own requirers (lib_path, THE INTERNAL EVE).
   eve_vs_roots
   return 0
 }
 eve_vs_roots() {   # eve's src and its hosts.edn :vs adapter roots, absolute, one a line; nothing without an eve tree
-  local eve="${VS_EVE_ROOT:-}" r
-  if [ -z "$eve" ]; then
-    if [ -f "$VSROOT/eve/hosts.edn" ]; then eve="$VSROOT/eve"; else eve="$VSROOT/../eve"; fi
-  fi
+  local eve="${VS_EVE_ROOT:-$VSROOT/vendor/eve}" r
   [ -f "$eve/hosts.edn" ] || return 0
   [ -d "$eve/src" ] && printf '%s\n' "$(cd "$eve" && pwd)/src"
   while IFS= read -r r; do
@@ -786,8 +783,30 @@ eve_vs_roots() {   # eve's src and its hosts.edn :vs adapter roots, absolute, on
   done < <(sed -n '/^ *:vs /,/\]/p' "$eve/hosts.edn" | grep -o '"[^"]*"' | tr -d '"')
   return 0
 }
-lib_path() {   # <ns> [<requirer's dialect>] -> the first file that defines it, over the roots and extensions; nothing when none
+# THE INTERNAL EVE (specs/eve-surface/IMPL-PLAN.md S0; operator 2026-11-18: "I wanted eve vendor'd in, but not the
+# surface api for VS users. And not as a dep."): an eve.* namespace is VS's internal system, resolved only for a requirer
+# inside VS's own trees — its source (src/), its tests and probes (test/, test-hosts/, specs/) — or inside eve's own tree
+# (the vendored vendor/eve/, or VS_EVE_ROOT). Any other requirer (a user's program; a caller that names none) gets the
+# ordinary absent-namespace refusal (missing_ns_row: X 2 0 0 Could not locate …). MEASURED before: a user program
+# outside the tree composed eve.map off the eve tree's roots.
+eve_internal_requirer() {   # <file> -> rc 0 when it may require eve.*
+  [ -n "${1:-}" ] || return 1
+  local f d e="${VS_EVE_ROOT:-$VSROOT/vendor/eve}"
+  f="$(cd "$(dirname "$1")" 2>/dev/null && pwd)/$(basename "$1")" || return 1
+  [ -n "${VS_PROGRAM_COPY:-}" ] && [ "$f" = "$VS_PROGRAM_COPY" ] && f="${VS_PROGRAM_SOURCE:-$f}"
+  # `vs run`'s own copy of the program (run_mode: RUN_TMP) is read where the program lives — VS_SOURCE_DIR, its directory
+  [ -n "${VS_RUN_COPY:-}" ] && [ -n "${VS_SOURCE_DIR:-}" ] && [ "$f" = "$VS_RUN_COPY" ] && f="$VS_SOURCE_DIR/$(basename "$f")"
+  f="$(realpath -m "$f" 2>/dev/null || printf '%s' "$f")"
+  for d in "$VSROOT/src" "$VSROOT/test" "$VSROOT/test-hosts" "$VSROOT/specs" "$e"; do
+    [ -d "$d" ] || continue
+    d="$(cd "$d" && pwd -P)"
+    case "$f" in "$d"/*) return 0 ;; esac
+  done
+  return 1
+}
+lib_path() {   # <ns> [<requirer's dialect>] [<requiring file>] -> the first file that defines it, over the roots and extensions; nothing when none
   local rel root ext exts="vs clj cljc cljs"
+  case "$1" in eve|eve.*) eve_internal_requirer "${3:-}" || return 0 ;; esac
   rel="$(printf '%s' "$1" | tr . / | tr - _)"
   # a ClojureScript requirer finds a .cljs before a .clj, as the ClojureScript compiler does (a .clj is its macro file):
   # replicant.dom is dom.cljs there, the browser renderer, and dom.clj — the JVM's no-op stubs "so these functions can
@@ -862,7 +881,7 @@ lib_chain() {
     local dl; dl="$(file_dialect "$1")"
     for ns in $(requires_of "$1"); do
       case " ${LIB_CHAIN_SKIP:-} " in *" $ns "*) continue ;; esac
-      p="$(lib_path "$ns" "$dl")"
+      p="$(lib_path "$ns" "$dl" "$1")"
       [ -n "$p" ] || continue
       # a namespace the artifact already carries (the compiler's own: vs.jit-wasm, …) links by
       # name — its source is the compiler's, never recompiled in front of a program
@@ -956,7 +975,7 @@ missing_ns() {
     g=" $(python3 "$VSROOT/scripts/cljs-ns" guarded "$1" clj 2>/dev/null | tr '\n' ' ') "
     for ns in $(requires_of "$1"); do
       case "$ns" in clojure.test|vs.wasm) continue ;; esac
-      p="$(lib_path "$ns")"
+      p="$(lib_path "$ns" "" "$1")"
       if [ -z "$p" ]; then
         case "$g" in *" $ns "*) continue ;; esac
         art_has_ns "$ns" && continue
@@ -2616,6 +2635,7 @@ run_program() {
     cp "$file" "$src" || die "run: cannot copy $file into $RUN_TMP" 1
   fi
   export VS_SOURCE_DIR="${VS_SOURCE_DIR:-$(cd "$(dirname "$file")" && pwd)}"   # foreign_dirs: the program's own directory, not the copy's (a composed program — the clj layer's init+script staging — names its script's directory first)
+  export VS_RUN_COPY="$(cd "$RUN_TMP" && pwd)/$base"   # THE INTERNAL EVE (eve_internal_requirer): this copy is the program
   # the compile never reads the program's stdin
   compile_here "$src" < /dev/null > "$RUN_TMP/compile.out" 2> "$RUN_TMP/compile.err"; rc=$?
   if [ "$rc" != 0 ] || [ ! -f "$RUN_TMP/$stem.wasm" ]; then
@@ -3726,6 +3746,8 @@ clj_main() {   # clojure.main's opts: init-opts (-e, -i, --report) in order, the
                cat "$seg" >> "$t/prog.vs"
              else
                found=""
+               # THE INTERNAL EVE (lib_path): eve's sources are no resource a user's init file names
+               case "$seg" in eve/*) die "-i: no such file or resource: $seg" 2 ;; esac
                while IFS= read -r r; do [ -f "$r/$seg" ] && { found="$r/$seg"; break; }; done < <(lib_roots)
                [ -n "$found" ] || die "-i: no such file or resource: $seg" 2
                cat "$found" >> "$t/prog.vs"
