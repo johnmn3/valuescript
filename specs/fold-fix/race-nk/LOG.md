@@ -1382,3 +1382,17 @@ R10's landing (U5's list): KERNEL — eve.vs + attest.vs changed (the FLAGS fix)
 PORTS — boot.vs, closures.vs, program_runtime.vs (re-encoded records in the tree); CORPUS — analyzer, analyzer_scope, core,
 reader, wasm/backend (records minted); no records for bake.vs (read at link), interop.vs, java/lang/Class.vs, merkle.vs,
 tier.vs, vs-wasm-leg; term/hosts/c/vs-embed.c → term/hosts/c/build; .unresolved-callees unchanged (1,106 · stale 0).
+
+## 2026-11-17 8:58 PM ET — R10 run 1: kernel, link GREEN; the land's own tool tripped (a launcher bootstrap); re-land running
+r10/r10-build.sh (8:29–8:55 PM ET): the clone on r10 @ 1f164b1c7 (the U5 merge) · kernel-rebuild K1 7:33 (kernel
+4d7ebface7c38e11 — R9D 73d0e46c; the FLAGS fix) · runtime rebuilt byte-identical 7173432cf1c34fae · RECORDS-CHECK
+definitions 10,286 · stale 0 · doubled 0 (= U5's) · source commit 17f81fe098 · link 9:13 (template 208 s; VALID
+d962151b9c32365f; UNRESOLVED-CALLEES CLEAN 1,106 · stale 0; ARM-CHECK CLEAN) · land: `FATAL members vs/src/vs/reader.vs`.
+RE-DERIVED: the land's manifest tool (tools/manifest.wasm 09928300…, compiled from the tree by the INSTALLED pair R9D
+through the tree's launcher) answers `RUN-TRIP form 5 vs.file/read-file` on a two-line file too — not reader.vs's
+content. The same tool compiled by the same R9D pair through R9D's launcher (0625311c4:scripts/vs-wasm-leg; tool
+manifest-893bf276…) runs right (`MEMBERS … f fed2e9e364e073bb`). The merged launcher changed its dialect rule
+(file_dialect → read_dialect: the reader's :vs feature always holds) and more; tool sources compiled under the NEW rules
+by the OLD pair trip. A bootstrap, not a product defect so far: r10/r10-reland.sh lands over the SAME link with R9D's
+launcher compiling the land's tools (swapped for the land step, restored after). OWED after the land: the merged launcher
+with the R10 pair must build a working manifest tool (the shipped combination).
