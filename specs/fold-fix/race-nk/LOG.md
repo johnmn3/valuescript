@@ -1353,3 +1353,32 @@ contract test (eve/deftype EveVector's expansion → "Wrong number of args (12)"
 macro lane's next unit), the chunk test (a defn inside a top-level let is an emit gap — PRE-EXISTING: the same E row on
 R9D's dev9 and on a plain run of the installed pair; u5/probes/let2.vs). Remaining for U5: the merged builder's own
 `core` verb on a direct probe link (the check R9 lacked) and the landing's list.
+
+## 2026-11-17 8:27 PM ET — U5 COLLATED (merge fddaeeaa1): eve on VS — conformance 264 / 0; the builder walks itself; (a) not needed, (b') fixed
+U5's final report (ledger wt/u5 …/status/U5.md; tools specs/fold-fix/race-nk/u5/): the macro lane's branch merged twice
+as fixed snapshots (ffaa7d6d7, then 47b68bcaf with its U4 fix); semantic conflicts resolved by composition — the macro
+lane's top-level unroll replaces U3 (b) (ses-mx-registered? / ses-mx-seen / ses-load-now-form? and their records removed;
+U3's pb.vs prints PB 2 = JVM); the race lineage's kernel struct seal kept, the macro lane's FLAGS-word keystream fix kept
+(eve.vs + attest.vs); struct value =/hash/map-key from the macro lane, after the race lineage's LineRange and flat-map arms;
+compile_session = the macro lane's image choice + prelude filter + D1+D3 rule with the race lineage's E/X rule; the
+macro lane's re-index after an unroll replaces U5-F1. Records: the race branch's records/ had not moved since 6ef1d7ca0 —
+R9D's real records live in the build clone (wt/tree @ 0625311c4); U5 took them as the race side of every def and re-minted
+what the merge changed with the lineage's builder b35b5bb0: RECORDS-CHECK definitions 10,286 · stale 0 · doubled 0. This
+merge brings that records tree onto the branch.
+MEASURED (U5): eve's flat-io conformance test on VS — 264 passed, 0 failed (dev images ec391795-era and dev-m3 fd9a3f68;
+U3's VS root, no fix needed); flat1 compiles + links with 0 E rows (R9D: 795 V, 6 E cons-cell, unreachable after form 797),
+its program then a NullPointerException in fc/pack (the macro lane's probes/flat2 names the stage); (a) NOT needed (0
+cons-cell rows on the merged images; no corpus edit, the builder's own Cons arms untouched); (b') fixed by the macro lane
+(m1.vs `M1 (5) (5 6)`, m1b.vs = JVM); macro-lane semantic scoreboard 10 OK of 14 (its own open U1 items). THE BUILDER
+CHECK R9 lacked: a :direct probe link of flat-u5's records (VALID 7f67a8662da2f6f2, UNRESOLVED-CALLEES and ARM-CHECK CLEAN)
+runs its own `core valuescript.wasm` — rc 0 in 2 s, `M 27335552 0 18 0`.
+Behavior this lineage now carries (the macro lane's): a source with `(defmacro` compiles through THE SESSION (a dev image
+linked into the cache on first use, ~10 min, unless VS_CLI_SESSION_IMAGE); the reader's :vs feature always holds;
+VS_HOST_ROOTS; eve vendoring (npm postinstall → scripts/vendor.py).
+OPEN, named with repro (U5's report): flat1's NPE in fc/pack (macro lane); eve's contract test — eve/deftype EveVector's
+expansion "Wrong number of args (12)" then the U4-shaped panic (macro lane's eve-deftype unit); eve's chunk test — a defn
+inside a top-level let is an emit gap (PRE-EXISTING, every route; u5/probes/let2.vs, JVM LT2 6).
+R10's landing (U5's list): KERNEL — eve.vs + attest.vs changed (the FLAGS fix) → K1 kernel-rebuild + the runtime leg;
+PORTS — boot.vs, closures.vs, program_runtime.vs (re-encoded records in the tree); CORPUS — analyzer, analyzer_scope, core,
+reader, wasm/backend (records minted); no records for bake.vs (read at link), interop.vs, java/lang/Class.vs, merkle.vs,
+tier.vs, vs-wasm-leg; term/hosts/c/vs-embed.c → term/hosts/c/build; .unresolved-callees unchanged (1,106 · stale 0).
