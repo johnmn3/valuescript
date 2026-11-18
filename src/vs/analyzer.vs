@@ -1198,9 +1198,16 @@
     (= nm "*loaded-libs*") 12          (= nm "*1") 1  (= nm "*2") 1  (= nm "*3") 1  (= nm "*e") 1
     (= nm "*clojure-version*") 13
     :else 0))
+;; *ns* (EVE-IN-LANDING-PLAN D9): the binding in force, else the namespace the LOAD is in (vs.core/prog-h-load-ns: the
+;; last top-level ns / in-ns mark, analyzer ns-load-form; user before any) — Clojure's, whose load binds *ns* to the
+;; namespace being loaded, and what a 1-arity resolve already reads. MEASURED before (JVM Clojure 1.12.0 against the
+;; shipped pair 1b6e4c3b2c51b03b): `(ns zz.a) (defn cur [] (str *ns*)) (ns zz.c) (println (zz.a/cur))` printed zz.a for
+;; the JVM's zz.c — a read lowered to the name of the namespace the READING form was in; eve.deftype.registry's
+;; qualified-type-key keyed every eve type `eve.deftype.registry/<T>` (its derived type id, its name hash) for the
+;; JVM's `<the type's ns>/<T>`. The ns argument is unused now and kept for the callers.
 (defn core-dyn-ns-form [ns]
   (make-list (accumulator-2 (vs.reader-host/sym "rt-ns-cur" "vs.core")
-                            (let [nm (if ns (vs.analyzer-scope/nsc-name ns) nil)] (if nm nm "user")))))
+                            (make-list (accumulator-1 (vs.reader-host/sym "prog-h-load-ns" "vs.core"))))))
 (defn core-dyn-root-form [k ns]
   (cond
     (= k 1) nil
@@ -9638,7 +9645,8 @@
 ;; program, so it loads exactly what an expansion can reach through a Var: a `defmacro` (its fn), and a VALUE def —
 ;; `(def name init)` whose init is no fn form — whose record runs, Clojure's load rule (its init runs at compile time). A
 ;; fn def a macro body calls is reached by the loader's lazy install from the macro's own records, so it needs no load
-;; of its own; anything else (a deftest, ns, a top-level call) is never run by a compile.
+;; of its own; a top-level ns / in-ns loads too (its load mark: the namespace the compile is in); anything else (a
+;; deftest, a top-level call) is never run by a compile.
 (defn ses-load-now? [form]
   (if @ses-saw-defmacro
     true                                        ;; a defmacro anywhere in the form: `(let [] (defmacro m …))` runs as Clojure runs it
@@ -9663,6 +9671,13 @@
           ;; fn at expansion time (`E … #object[fn]` at its swap!, `deref: not an atom or volatile` at its deref) —
           ;; eve's type macros keep their registries so (eve.deftype-proto.macros.registry, eve.deftype.registry)
           (= hn "defonce") (> (form-count form) 2)
+          ;; a top-level ns / in-ns: its load mark (ns-load-form) runs, so what the file's macros and value defs read
+          ;; at compile time — *ns*, a 1-arity resolve, read-string's ::k — is the namespace being compiled, as
+          ;; Clojure's compiler has it. MEASURED before (EVE-IN-LANDING-PLAN D9): a macro in (ns zz.d) read
+          ;; (vs.core/prog-h-load-ns) "user"; eve.types/existing-def — `(resolve sym)` — missed eve.vec's
+          ;; (def EveVector-type-id 0x12), so eve/deftype emitted a second def of it, derived from its type key
+          (= hn "ns") true
+          (= hn "in-ns") true
           :else false))
       false)))
 ;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──
