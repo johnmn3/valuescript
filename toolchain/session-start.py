@@ -344,8 +344,9 @@ class Session:
             if s[:1] and s[:1] in TERM[op] and len(s.split(' ')) > 1 and s.split(' ')[1] == str(rid):
                 return rows
 
-def start_session(opts, report):
-    """partition, caches, spawn, inst, load the stale files — returns (Session, workdir) with core ready"""
+def start_session(opts, report, skip=()):
+    """partition, caches, spawn, inst, load the stale files — returns (Session, workdir) with core ready.
+    skip: source files (vs-relative) NOT re-presented here — harvest's own files, which its `load` compiles"""
     t0 = time.time()
     root = opts.records
     cache = cache_dir(opts.cache)
@@ -354,6 +355,11 @@ def start_session(opts, report):
                   stale_names=stale, stale_files=stale_files)
     report['partition_s'] = round(time.time() - t0, 3)
     plan = present_plan(stale_files, set(builtin)) if stale else []
+    # harvest: its files' stale forms must compile in its `load` request, the one its dump is mapped from. Re-presented
+    # here, they compiled first, the load answered C for every form and records.py write mapped none of them — MEASURED
+    # (2026-11-18, core.vs with prog-h-lzcat2 edited): `RECORDS-WRITE: units 10 · records changed 0`, then
+    # `RECORDS-STALE vs.core/prog-h-lzcat2`, HARVEST stale 1
+    plan = [(src, forms) for src, forms in plan if src not in set(skip)]
 
     t = time.time()
     bundle, bundle_built = ensure_bundle(cache, root, infos, fresh, builder_templates(opts.builder))
@@ -560,7 +566,7 @@ def mode_exec(opts, cmds):
 def mode_harvest(opts, specs):
     """THE LANE LOOP: <path>=<logical> per edited file — the records a file mint of it would write, by the session"""
     report = {}
-    ses, work = start_session(opts, report)
+    ses, work = start_session(opts, report, skip=[s.split('=', 1)[1] for s in specs])
     print('START ' + json.dumps({k: report[k] for k in ('fresh', 'stale', 'builtin', 'partition_s', 'bundle_s')}),
           file=sys.stderr, flush=True)
     rows, mapping, errs = [], [], []

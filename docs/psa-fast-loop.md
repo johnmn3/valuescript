@@ -15,8 +15,8 @@ One session in the landing's dev image, for the whole lane:
    image; its `R` row answers the new body. Callers are not recompiled: they reach the new body through its Var.
 3. **Test** with the form's own tests (`vs test <pattern>`), nothing wider.
 4. **Harvest:** `python3 toolchain/session-start.py harvest <path>=<logical>` writes the edited file's records
-   through the session (or a file mint, `procedure.md` §1 step 5, until the harvest's equivalence measurement below
-   lands). `records.py check vs/records` must read `stale 0 · doubled 0`.
+   through the session — about ten times faster than minting the file, and the same records (below).
+   `records.py check vs/records` must read `stale 0 · doubled 0`.
 5. **Commit** the edited source and its changed records together. Push small.
 
 ## What it costs — measured
@@ -27,7 +27,7 @@ One session in the landing's dev image, for the whole lane:
 | a dependent recompiled | 0.039 s | `prices.tsv` `t-dep` |
 | relinking a dev image (the old flow, per change) | 347 s | `prices.tsv` `link` |
 | minting a whole file (`core.vs`) | 227.5–247 s | measured 2026-11-18 on this box (`mint1.sh`), `prices.tsv` `mint-file` 234.5 s |
-| harvest through the session (`core.vs`) | pending — measured next, against the file mint's bytes | — |
+| harvest through the session (`core.vs`) | **22.3 s** | measured 2026-11-18: the edited form's record and stamps byte-equal to the file mint's; check stale 0 · doubled 0. The mint also rewrites 2,570 `cutoff=` evidence lines and 18 `pos` tables of forms nobody edited; the harvest leaves unchanged records as they are |
 | a records-only landing | 786 s | `prices.tsv` `landing-records` |
 
 The macro lane (2026-11-17/18) is the cautionary tale: twelve dev-image relinks (~70 minutes of linking) and about
