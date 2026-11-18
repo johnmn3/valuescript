@@ -1,26 +1,33 @@
 vs-record 1
 name vs.core/prog--empty?--1
 source src/vs/core.vs
-span sha256:bc436c861a9ee783d4889d5ec48564b8c9ea58680d56552a03365e000282344c 705
-module fn fn.wasm sha256:56eb484c5b1fe1b68b37f0721c8567c9ad8de4255f0e7d24432cf1ff1df96903 1945 kind=1
-leaf fn 0 "vs.core/rt-nil?"
-leaf fn 1 "vs.core/rt-lazy?"
-leaf fn 2 "vs.core/prog--seq"
-leaf fn 3 "vs.core/rt-raw?"
-leaf fn 4 "vs.core/rt-str?"
-leaf fn 5 "vs.core/rt-strlen"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/rt-map?"
-leaf fn 8 "vs.core/rt-count"
-leaf fn 9 "vs.core/rt-seqkind"
-leaf fn 10 "vs.core/flat-map?"
-leaf fn 11 "vs.core/flat-map-n"
-leaf fn 12 "java.lang.IllegalArgumentException"
-leaf fn 13 "Don't know how to create ISeq from: "
-leaf fn 14 "vs.core/rt-jstype"
-leaf fn 15 "vs.core/prog--str--2"
-leaf fn 16 "vs.core/prog-h-throwable"
-leaf fn 17 "throw-error"
-leaf fn 18 "vs.core/rt-seqn"
+span sha256:36dc847143fae757d394b22d95189f7999ddcdcfdf8ddc87b728f7d1b9ffef5f 734
+module fn fn.wasm sha256:3b4f87985266db58dd533b88fa52c2a280bbe1d4ee67ed8dcbdc1f6d38dfbd0f 2368 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 " vs-jview"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-call1"
+leaf fn 8 "vs.core/rt-lazy?"
+leaf fn 9 "vs.core/prog--seq"
+leaf fn 10 "vs.core/rt-raw?"
+leaf fn 11 "vs.core/rt-str?"
+leaf fn 12 "vs.core/rt-strlen"
+leaf fn 13 "values-equal"
+leaf fn 14 "vs.core/rt-count"
+leaf fn 15 "vs.core/rt-seqkind"
+leaf fn 16 "vs.core/flat-map?"
+leaf fn 17 "vs.core/flat-map-n"
+leaf fn 18 "java.lang.IllegalArgumentException"
+leaf fn 19 "Don't know how to create ISeq from: "
+leaf fn 20 "vs.core/rt-jstype"
+leaf fn 21 "vs.core/prog--str--2"
+leaf fn 22 "vs.core/prog-h-throwable"
+leaf fn 23 "throw-error"
+leaf fn 24 "vs.core/rt-seqn"
+inline vs.core/prog-h-jview
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

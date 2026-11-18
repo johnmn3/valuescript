@@ -1,36 +1,41 @@
 vs-record 1
 name vs.core/prog--count--1
 source src/vs/core.vs
-span sha256:b9dbf0471bb5e771e9b28f74da07e47aa93d84c6075ba4d3f6cbd90ed18cd669 314
-module fn fn.wasm sha256:a552d912b27da14faa3fb6cee9b88bbc9f0166c3c4a0209be4a1502b80515255 3839 kind=1
-leaf fn 0 "vs.core/-atom?"
-leaf fn 1 "kind"
-leaf fn 2 "vs.core/rt-atom-meta-get"
-leaf fn 3 "array"
-leaf fn 4 "values-equal"
-leaf fn 5 "n"
-leaf fn 6 "vs.core/prog-h-tuple?"
-leaf fn 7 " vs-deferred-text?"
-leaf fn 8 "vs.core/rt-var-find"
-leaf fn 9 "vs.core/rt-nil?"
-leaf fn 10 "vs.core/rt-call1"
-leaf fn 11 "vs.core/rt-truthy?"
-leaf fn 12 "vs.core/materialise-text!"
-leaf fn 13 "vs.core/prog--count--1"
-leaf fn 14 " vs-file-range?"
-leaf fn 15 " vs-file-range-count"
-leaf fn 16 "vs.core/rt-nil"
-leaf fn 17 " vs-line-range?"
-leaf fn 18 " vs-line-range-count"
-leaf fn 19 " vs-line-view?"
-leaf fn 20 "vs.core/line-view-count"
-leaf fn 21 "count"
+span sha256:f3bf8050fb0da1079aca934ebfe57751c3dd40edbb5f608071d377ee6f59fbdb 343
+module fn fn.wasm sha256:33d78a94195c538c7e211e390d84c0eb32f3ba55cab8e10e311fe503c326d253 4216 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 " vs-jview"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-call1"
+leaf fn 8 "vs.core/-atom?"
+leaf fn 9 "kind"
+leaf fn 10 "vs.core/rt-atom-meta-get"
+leaf fn 11 "array"
+leaf fn 12 "values-equal"
+leaf fn 13 "n"
+leaf fn 14 "vs.core/prog-h-tuple?"
+leaf fn 15 " vs-deferred-text?"
+leaf fn 16 "vs.core/rt-truthy?"
+leaf fn 17 "vs.core/materialise-text!"
+leaf fn 18 "vs.core/prog--count--1"
+leaf fn 19 " vs-file-range?"
+leaf fn 20 " vs-file-range-count"
+leaf fn 21 " vs-line-range?"
+leaf fn 22 " vs-line-range-count"
+leaf fn 23 " vs-line-view?"
+leaf fn 24 "vs.core/line-view-count"
+leaf fn 25 "count"
 inline vs.core/deferred-text?
 inline vs.core/file-range?
 inline vs.core/line-range?
 inline vs.core/line-view?
 inline vs.core/prog-h-ea-alength
 inline vs.core/prog-h-ea?
+inline vs.core/prog-h-jview
 inline vs.core/prog-h-struct-call
 layout value collection
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

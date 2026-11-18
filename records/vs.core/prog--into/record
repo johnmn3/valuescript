@@ -1,12 +1,21 @@
 vs-record 1
 name vs.core/prog--into
 source src/vs/core.vs
-span sha256:fb5ed24e90f5004b5ab4d0aaa234d8a82576fa814f51ab08d7e1420f4f6725f8 289
-module fn fn.wasm sha256:f7775df8732a7ac12e4d1d860d83fb22a1653f53f1eda73e8b057bd0080fd82e 736 kind=1
-leaf fn 0 "vs.core/rt-items"
-leaf fn 1 "vs.core/rt-lix"
-leaf fn 2 "vs.core/rt-hof-len"
-leaf fn 3 "vs.core/rt-hof-at"
-leaf fn 4 "vs.core/prog--conj"
+span sha256:b33dc3189752f44dd974ddcd82e4446e32cdc45c7245ca9824de71c7e618925b 324
+module fn fn.wasm sha256:7a7586a9ec8f31214f035af789a2179b9d62132e0c391be9736afa75f1be9f43 1201 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 " vs-jview"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-call1"
+leaf fn 8 "vs.core/rt-items"
+leaf fn 9 "vs.core/rt-lix"
+leaf fn 10 "vs.core/rt-hof-len"
+leaf fn 11 "vs.core/rt-hof-at"
+leaf fn 12 "vs.core/prog--conj"
+inline vs.core/prog-h-jview
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

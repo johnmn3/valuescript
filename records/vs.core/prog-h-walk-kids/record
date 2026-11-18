@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-walk-kids
 source src/vs/core.vs
 span sha256:b4207591abe854c70867e4d4625d97bab0d72c35332034c5d23dfd4834ef094d 878
-module fn fn.wasm sha256:ca7f46b191875de7c4978ad4433566f6a083bd9c1ea8d01fa37322249e72c428 7500 kind=1
+module fn fn.wasm sha256:50a1029b2070eca02faec65c0697633807afee4def5d1ca456d97df878cbd0fc 7149 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 "vs.core/rt-kvec?"
@@ -57,13 +57,9 @@ leaf fn 50 "vs.core/prog-h-throwable"
 leaf fn 51 "throw-error"
 leaf fn 52 "vs.core/prog-h-coll-empty"
 leaf fn 53 "vs.core/rt-meta-carry"
-leaf fn 54 "vs.core/rt-items"
-leaf fn 55 "vs.core/rt-lix"
-leaf fn 56 "vs.core/rt-hof-len"
-leaf fn 57 "vs.core/rt-hof-at"
+leaf fn 54 "vs.core/prog--into"
 inline vs.core/prog--coll?--1
 inline vs.core/prog--empty--1
-inline vs.core/prog--into
 inline vs.core/prog--meta--1
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-walk-record?

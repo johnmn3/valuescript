@@ -7,5 +7,6 @@ vs.core/line-view?
 vs.core/materialise-text!
 vs.core/prog-h-ea-alength
 vs.core/prog-h-ea?
+vs.core/prog-h-jview
 vs.core/prog-h-struct-call
 vs.macros/defn-core

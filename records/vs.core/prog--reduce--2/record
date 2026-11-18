@@ -1,31 +1,38 @@
 vs-record 1
 name vs.core/prog--reduce--2
 source src/vs/core.vs
-span sha256:47308802631d3e4b17b7b8bb3a1b2b43e839132ba92787adbc733784aa1eadc3 1013
-module fn fn.wasm sha256:0406df4f00b65e3a2654dbc55cf3bd4bdfa5974dbf2f1187e1dfb32ffa12b4fe 2425 kind=1
-leaf fn 0 "vs.core/rt-lazy?"
-leaf fn 1 "values-equal"
+span sha256:a9605dd9fb2ebe56c7943710027db513350d4f52ad14eaa98a14d13167af1f44 1042
+module fn fn.wasm sha256:2c324547bcbf24041a76c88c8079719ad8031edf62fd96808280c419ffe978fb 2849 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/prog-h-reduce-gen"
-leaf fn 4 "vs.core/prog--seq"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "vs.core/rt-call0"
-leaf fn 7 "vs.core/prog--first"
-leaf fn 8 "vs.core/prog--rest"
-leaf fn 9 "vs.core/prog--reduce--3"
-leaf fn 10 "vs.core/prog-h-kv-map?"
-leaf fn 11 "vs.core/prog-h-reduce-map"
-leaf fn 12 "vs.core/flat-map?"
-leaf fn 13 "vs.core/flat-map-reduce"
-leaf fn 14 "vs.core/line-range?"
-leaf fn 15 " vs-line-range-lines"
-leaf fn 16 "vs.core/prog-h-struct-call"
-leaf fn 17 "vs.core/rt-items"
-leaf fn 18 "vs.core/rt-lix"
-leaf fn 19 "vs.core/rt-hof-len"
-leaf fn 20 "vs.core/rt-hof-at"
-leaf fn 21 "vs.core/rt-call2"
-leaf fn 22 "vs.core/prog-h-reduced?"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 " vs-jview"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-call1"
+leaf fn 8 "vs.core/rt-lazy?"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.core/prog-h-reduce-gen"
+leaf fn 11 "vs.core/prog--seq"
+leaf fn 12 "vs.core/rt-call0"
+leaf fn 13 "vs.core/prog--first"
+leaf fn 14 "vs.core/prog--rest"
+leaf fn 15 "vs.core/prog--reduce--3"
+leaf fn 16 "vs.core/prog-h-kv-map?"
+leaf fn 17 "vs.core/prog-h-reduce-map"
+leaf fn 18 "vs.core/flat-map?"
+leaf fn 19 "vs.core/flat-map-reduce"
+leaf fn 20 "vs.core/line-range?"
+leaf fn 21 " vs-line-range-lines"
+leaf fn 22 "vs.core/prog-h-struct-call"
+leaf fn 23 "vs.core/rt-items"
+leaf fn 24 "vs.core/rt-lix"
+leaf fn 25 "vs.core/rt-hof-len"
+leaf fn 26 "vs.core/rt-hof-at"
+leaf fn 27 "vs.core/rt-call2"
+leaf fn 28 "vs.core/prog-h-reduced?"
 inline vs.core/prog-h-gen-kind
+inline vs.core/prog-h-jview
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

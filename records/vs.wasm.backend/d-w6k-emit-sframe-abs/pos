@@ -1,6 +1,5 @@
 == fn
 vs-pos 1 relative
-344 2 -41 53 -41 96 or
 348 2 5 11 5 21 vs.wasm.backend/w6k-s
 395 2 5 3 9 96
 397 2 6 5 9 95
@@ -10,20 +9,26 @@ vs-pos 1 relative
 507 2 7 11 9 94
 511 2 8 17 9 93
 526 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
-728 2 -44 25 -44 46
-731 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
-864 2 -41 25 -41 52
-874 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
+595 2 -52 62 -52 83
+620 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
+636 2 -52 84 -52 100
+643 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
+903 2 -41 79 -41 95
+916 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
+921 2 -45 59 -45 83
+933 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
 1030 2 8 17 9 93
 1034 2 9 23 9 92
 1049 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq
-1276 2 -56 61 -56 82
-1281 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq
-1436 2 -50 74 -50 114 vs.wasm.backend/d-emit-idx
-1488 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq
+1167 2 -41 57 -41 78
+1192 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq
+1296 2 -41 53 -41 96 or
+1324 2 -47 15 -47 36
+1376 2 -41 53 -41 96 or
+1406 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq
+1461 2 -56 83 -56 99
+1466 2 9 54 9 86 vs.wasm.backend/d-w6k-emit-lo-eq
 1536 2 9 23 9 92
-1538 2 -47 37 -47 53
-1542 2 9 23 9 92
 1549 2 8 17 9 93
 1556 2 7 11 9 94
 1563 2 6 5 9 95

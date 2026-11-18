@@ -68,7 +68,7 @@ vs-pos 1 relative
 3198 2 18 7 18 55 and
 3202 2 19 7 19 55 and
 3282 2 6 5 31 90 cond
-3284 2 19 68 19 86
+3284 2 18 7 18 55 and
 3291 2 19 56 19 107 vs.wasm.backend/call-fi
 3293 2 19 87 19 106
 3302 2 19 56 19 107 vs.wasm.backend/call-fi

@@ -1,21 +1,28 @@
 vs-record 1
 name vs.core/prog--next
 source src/vs/core.vs
-span sha256:828d1b78e85023ed2388742d68bb6e3151eece621dad78601a291b10bf1dd921 540
-module fn fn.wasm sha256:58805ab5bc4d45e62b3af5f89b5eabbde5c1fb8f24be17f8f0e86ad47e5ab43e 1510 kind=1
-leaf fn 0 "vs.core/rt-nil?"
-leaf fn 1 "vs.core/rt-nil"
-leaf fn 2 "vs.core/rt-lazy?"
-leaf fn 3 "vs.core/rt-lzv"
-leaf fn 4 "vs.core/rt-cell?"
-leaf fn 5 "vs.core/rt-cell-rest"
-leaf fn 6 "vs.core/prog--seq"
-leaf fn 7 "vs.core/prog-h-lzchunked?"
-leaf fn 8 "vs.core/prog--next"
-leaf fn 9 "vs.core/rt-seqkind"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.core/prog-h-lzitems"
-leaf fn 12 "vs.core/rt-seqn"
-leaf fn 13 "vs.core/rt-seq-from"
+span sha256:333cd8ca94881f1cd43664978456ec4b429e89570894dda610843dbab22b26b9 571
+module fn fn.wasm sha256:22a540bb20721837f6b4cccfd940ea4766fb97e77f27be20627f56edb9dc95bf 1934 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 " vs-jview"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-call1"
+leaf fn 8 "vs.core/rt-lazy?"
+leaf fn 9 "vs.core/rt-lzv"
+leaf fn 10 "vs.core/rt-cell?"
+leaf fn 11 "vs.core/rt-cell-rest"
+leaf fn 12 "vs.core/prog--seq"
+leaf fn 13 "vs.core/prog-h-lzchunked?"
+leaf fn 14 "vs.core/prog--next"
+leaf fn 15 "vs.core/rt-seqkind"
+leaf fn 16 "values-equal"
+leaf fn 17 "vs.core/prog-h-lzitems"
+leaf fn 18 "vs.core/rt-seqn"
+leaf fn 19 "vs.core/rt-seq-from"
+inline vs.core/prog-h-jview
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

@@ -1,26 +1,33 @@
 vs-record 1
 name vs.core/prog--vec--1
 source src/vs/core.vs
-span sha256:21f0b98b08d881628740f838cc8d1918836d06d274a93ecbd8619057d368755a 800
-module fn fn.wasm sha256:be7e1cf75523c9a4ab9fe6fcaec22ee287ed115089718c5eb89d7555469f2fd4 1692 kind=1
-leaf fn 0 "vs.core/line-view?"
-leaf fn 1 "vs.core/line-view-vec"
-leaf fn 2 "vs.core/rt-nil?"
-leaf fn 3 "vs.core/rt-vec0"
-leaf fn 4 "vs.core/rt-vec?"
-leaf fn 5 "vs.core/rt-map-entry?"
-leaf fn 6 "vs.core/rt-seqat"
-leaf fn 7 "vs.core/rt-vconj"
-leaf fn 8 "vs.core/rt-nil"
-leaf fn 9 "vs.core/rt-root-with-meta"
-leaf fn 10 "vs.core/-atom?"
-leaf fn 11 "vs.core/prog-h-lzitems"
-leaf fn 12 "vs.core/rt-items"
-leaf fn 13 "vs.core/rt-lix"
-leaf fn 14 "vs.core/rt-seqkind"
-leaf fn 15 "values-equal"
-leaf fn 16 "vs.core/rt-accvec"
-leaf fn 17 "vs.core/rt-seqn"
-leaf fn 18 "vs.core/rt-vconj-lin"
+span sha256:6edc31ebbf9054c9cf4b17acf5b48113999068164f632d6e882cd78acec1249f 829
+module fn fn.wasm sha256:6cc6c747fa836a47ca516a6d5d3e39a6a4c1c4f4f5c6dbe9bf233c040a5a677a 2116 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/-c2-get3"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 " vs-jview"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-call1"
+leaf fn 8 "vs.core/line-view?"
+leaf fn 9 "vs.core/line-view-vec"
+leaf fn 10 "vs.core/rt-vec0"
+leaf fn 11 "vs.core/rt-vec?"
+leaf fn 12 "vs.core/rt-map-entry?"
+leaf fn 13 "vs.core/rt-seqat"
+leaf fn 14 "vs.core/rt-vconj"
+leaf fn 15 "vs.core/rt-root-with-meta"
+leaf fn 16 "vs.core/-atom?"
+leaf fn 17 "vs.core/prog-h-lzitems"
+leaf fn 18 "vs.core/rt-items"
+leaf fn 19 "vs.core/rt-lix"
+leaf fn 20 "vs.core/rt-seqkind"
+leaf fn 21 "values-equal"
+leaf fn 22 "vs.core/rt-accvec"
+leaf fn 23 "vs.core/rt-seqn"
+leaf fn 24 "vs.core/rt-vconj-lin"
+inline vs.core/prog-h-jview
 layout value
 minter b35b5bb0056b7b04663427c5ae23307abdb3999f08143e69ed53a3fb99e41ebb

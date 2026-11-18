@@ -89,9 +89,9 @@ vs-pos 1 relative
 8782 2 35 71 37 109
 8784 2 35 76 35 103
 8793 2 36 88 36 100
-8827 2 -255 28 -255 43 vs.wasm.backend/call-fi
+8827 2 36 76 36 118 vs.wasm.backend/call-fi
 8830 2 36 101 36 117
-8839 2 -255 28 -255 43 vs.wasm.backend/call-fi
+8839 2 36 76 36 118 vs.wasm.backend/call-fi
 8918 2 37 76 37 108
 8930 2 35 71 37 109
 8932 2 31 66 37 110

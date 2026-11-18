@@ -1,18 +1,27 @@
 == fn
 vs-pos 1 relative
-327 2 5 3 5 78
+327 2 -97 15 -97 40
 342 2 5 34 5 73
-349 2 -80 9 -80 97 vs.wasm.backend/slab-end
+349 2 5 62 5 72 vs.wasm.backend/slab-end
+354 2 -98 14 -98 24
+366 2 -10 11 -10 34
 393 2 -75 11 -75 122 vs.wasm.backend/d-emit-typekey-pred
-421 2 -9 11 -9 27
-433 2 -33 9 -29 51 and
-445 2 -9 11 -9 27
-446 2 -75 11 -75 122 vs.wasm.backend/d-emit-typekey-pred
-563 2 -11 9 -7 51 and
-573 2 -75 11 -75 122 vs.wasm.backend/d-emit-typekey-pred
-635 2 -77 60 -77 98
-658 2 -75 11 -75 122 vs.wasm.backend/d-emit-typekey-pred
-666 2 -80 9 -80 97 vs.wasm.backend/slab-end
+446 2 -9 11 -9 27
+458 2 -33 9 -29 51 and
+470 2 -9 11 -9 27
+471 2 -75 11 -75 122 vs.wasm.backend/d-emit-typekey-pred
+475 2 -78 9 -78 92 and
+477 2 -8 11 -8 34
+486 2 -78 9 -78 92 and
+551 2 -7 11 -7 50
+555 2 -78 9 -78 92 and
+591 2 -11 9 -7 51 and
+603 2 -78 9 -78 92 and
+635 2 -92 96 -92 106 vs.wasm.backend/slab-end
+642 2 -78 9 -78 92 and
+666 2 5 62 5 72 vs.wasm.backend/slab-end
+748 2 -21 9 -13 48 and
+776 2 5 62 5 72 vs.wasm.backend/slab-end
 794 2 5 34 5 73
-801 2 5 3 5 78
+801 2 -97 15 -97 40
 812 0 0 0 0 0
