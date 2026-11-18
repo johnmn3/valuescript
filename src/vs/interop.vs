@@ -263,6 +263,13 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (vs.core/rt-var? x) "clojure.lang.Var"  ; a var, a namespace (UP1 A5 values; UP1 D1)
     (vs.core/rt-ns? x) "clojure.lang.Namespace"
     (-typed-host? x) (type-key->class-name (get x :vs-type))  ; an ExceptionInfo, a deftype instance (UP1 finish 13)
+    ;; a fixed-layout deftype instance (L11 C12): one block of the kernel's struct genus, no typed map — its class is its
+    ;; type's, the key core.vs prog-h-vs-type reads back from the shape registry. Asked HERE, before any core predicate:
+    ;; core.vs routes vector? / seq? / list? / sorted? … of a deftype instance through the " vs-implements?" hook, which
+    ;; asks this fn again — MEASURED (2026-11-18, pair a3757db79, ct.vs): the struct arm last, (vector? x) at the arm
+    ;; below recursed class-name-of -> vector? -> prog-h-implements? -> the hook -> class-name-of until the stack ran out
+    (and (vs.core/prog-h-struct? x) (string? (vs.core/prog-h-vs-type x)))
+    (type-key->class-name (vs.core/prog-h-vs-type x))
     (map? x)
     (let [t (get x :vs-type)]
       (cond
@@ -303,10 +310,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (vs.core/prog-h-agent? x) "clojure.lang.Agent"
     (vs.core/-atom? x) "clojure.lang.Atom"
     (vs.core/-volatile? x) "clojure.lang.Volatile"
-    ;; a fixed-layout deftype instance (L11 C12): one block of the kernel's struct genus, no typed map — its class is its
-    ;; type's, the key core.vs prog-h-vs-type reads back from the shape registry. Last, so no other value pays for the test
-    (and (vs.core/prog-h-struct? x) (string? (vs.core/prog-h-vs-type x)))
-    (type-key->class-name (vs.core/prog-h-vs-type x)) :else
+    :else
     "java.lang.Object"))
 
 (defn class-of
