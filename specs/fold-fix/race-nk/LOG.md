@@ -1470,7 +1470,7 @@ After-set running (r11/r11-after.sh, log /home/user/w/runs/after-r11.log): insta
 merged launcher + R11) · R9's fixed reds · R8's VSFDIAG twins · U1's and U4b's after-sets · an R11 `:redef` dev image +
 eve's flat-io conformance through THE SESSION.
 
-## 2026-11-17 11:17 PM ET — R11's after-set: every check green or as R9; eve's conformance 264 / 0 on R11's records
+## 2026-11-17 11:16 PM ET — R11's after-set: every check green or as R9; eve's conformance 264 / 0 on R11's records
 r11/r11-after.sh (10:09–11:16 PM ET, log /home/user/w/runs/after-r11.log), pair R11 58b68982 / 1eb98879 installed:
 - UNRESOLVED-CALLEES CLEAN (1,108 · stale 0) — .unresolved-callees unchanged.
 - THE OWED CHECK (R10's): the tree's MERGED launcher with R11 installed compiles the manifest tool (f5e7d5777d5207a1)
