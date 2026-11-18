@@ -26487,14 +26487,44 @@
      (wasm/defn f1186 {:export "prog:vs.core/rt-mfn-methods"} [b] (wasm/i32-load b :offset 28))
      ;; THE CLOSURE BLOCK over the lifted def `cid` with 0-4 captures (closures clo0-4 — $clolift's self-ref value
      ;; `(vs--closure "<cid>" cap…)`; the invoke chains reach the lifted member through it)
-     (wasm/defn f1188 {:export "prog:vs.core/rt-clo-mk0"} [c] (closures/clo0 c))
-     (wasm/defn f1189 {:export "prog:vs.core/rt-clo-mk1"} [c a] (closures/clo1 c a))
+     ;; THE SESSION (EVE-IN-LANDING-PLAN D7): a linked program's `c` is the lifted def's ROW (THE LINK rewrites the cid
+     ;; constant to it, boot.vs $lk_dsite rule (3)); in THE SESSION it is still the cid's TEXT, and the lifted def NAMED by
+     ;; it holds the loader's fn value, clo0(row) (vr-row-record) — so a text cid that names a closure value mints over that
+     ;; value's cid (+20), the row, as vs.wasm.backend d-emit-mkclo's session site does for a mint the emitter writes. A
+     ;; miss keeps the text (var_lookup answers 0, minting nothing). MEASURED before (probe image f2a9be0f462b8169, an
+     ;; empty session): `((fn s [x] (if (sequential? x) (mapv s x) x)) '(a (b c)))` at macro time threw its own cid text,
+     ;; `clo-3f67f7cce9659706` — the self-ref VALUE's block carried the text, which no invoke chain reaches; eve's
+     ;; sister-eligible? (a named recursive `syms` handed to mapcat) stopped every eve/deftype expansion so
+     (wasm/defn f1188 {:export "prog:vs.core/rt-clo-mk0"} [c]
+       (wasm/let [v 0]
+         (wasm/when (wasm/>=u c 65536)
+           (wasm/set! v (var_lookup c))
+           (wasm/when (closures/clo-is v) (wasm/set! c (wasm/i32-load v :offset 20))))
+         (closures/clo0 c)))
+     (wasm/defn f1189 {:export "prog:vs.core/rt-clo-mk1"} [c a]
+       (wasm/let [v 0]
+         (wasm/when (wasm/>=u c 65536)
+           (wasm/set! v (var_lookup c))
+           (wasm/when (closures/clo-is v) (wasm/set! c (wasm/i32-load v :offset 20))))
+         (closures/clo1 c a)))
      (wasm/defn f1190 {:export "prog:vs.core/rt-clo-mk2"} [c a b]
-       (closures/clo2 c a b))
+       (wasm/let [v 0]
+         (wasm/when (wasm/>=u c 65536)
+           (wasm/set! v (var_lookup c))
+           (wasm/when (closures/clo-is v) (wasm/set! c (wasm/i32-load v :offset 20))))
+         (closures/clo2 c a b)))
      (wasm/defn f1191 {:export "prog:vs.core/rt-clo-mk3"} [c a b d]
-       (closures/clo3 c a b d))
+       (wasm/let [v 0]
+         (wasm/when (wasm/>=u c 65536)
+           (wasm/set! v (var_lookup c))
+           (wasm/when (closures/clo-is v) (wasm/set! c (wasm/i32-load v :offset 20))))
+         (closures/clo3 c a b d)))
      (wasm/defn f1192 {:export "prog:vs.core/rt-clo-mk4"} [c a b d e]
-       (closures/clo4 c a b d e))
+       (wasm/let [v 0]
+         (wasm/when (wasm/>=u c 65536)
+           (wasm/set! v (var_lookup c))
+           (wasm/when (closures/clo-is v) (wasm/set! c (wasm/i32-load v :offset 20))))
+         (closures/clo4 c a b d e)))
      ;; ── L14 C6 / C18: THE PAGE FAULT'S CATCH SITE ─────────────────────────────────────────────────────────────────────
      ;; A kernel reader that meets a child slot whose page is not resident THROWS the page fault (kernel eve.vs
      ;; eve_slot_child: the boot's tag — the bake merges one tag for every module — carrying a 32-B 'vpm ' marker:
