@@ -8168,7 +8168,9 @@
      ;; candidates (f · k · x · j, 16 B) · X+60 their count · X+64 slot leafeq · X+68 clo-new · X+72 clo-cid · X+76 var.value ·
      ;; X+80 … X+92 invoke.d0 … d3 · X+168 … X+200 the call-by-name dispatchers at arity 0 … 8 (-1: none) · X+204 the links'
      ;; hash ($lk_linkslot) · X+208 / X+212 the links by source ($lk_srcslot) · X+216 the value set's count · X+220 the possible
-     ;; values' count · X+224 every value possible. A relocated leaf's
+     ;; values' count · X+224 every value possible · X+232 the current unknown's origin ((f << 5) | j: the function whose
+     ;; parameter j starts the unknown — a root's, a table entry's, or the caller f of $lk_aicall's site), what reason 2's
+     ;; context prints. A relocated leaf's
      ;; global is a value only for the mint, keyed 0xC0000000 | G (a cid the mint receives is a leaf address or a row number,
      ;; never negative).
      (wasm/defn- lk_chain {:raw-memory true} [L f]
@@ -8282,7 +8284,8 @@
      ;; WHY THE RULE WENT OFF (2026-11-17, the macro lane's landing: `E 1482 32040 1 0` named no cause): the first
      ;; caller's reason and context are kept in X+12 (spare) as (why << 24) | (ctx & 0xFFFFFF) — why 1 an unknown text
      ;; (ctx its key's low bits), 2 the mint's cid unknown, 3 a chain called with no args (ctx the calling function), 4 a
-     ;; chain's cid of an untrusted kind (ctx the calling function) — and the E receipt's third field prints X+0 | X+12,
+     ;; chain's cid of an untrusted kind (ctx the calling function); reason 2's ctx is X+232, the unknown's origin
+     ;; (function << 5 | parameter) — and the E receipt's third field prints X+0 | X+12,
      ;; nonzero exactly when the rule is off, as before
      (wasm/defn- lk_mintoff {:return :none :raw-memory true} [L why ctx]
        (wasm/let [x 0]
@@ -8665,7 +8668,9 @@
                (wasm/block wd
                  (wasm/loop wl
                    (wasm/br-if wd (wasm/zero? w))
-                   (wasm/when (wasm/bit-and w 1) (lk_vunk L f j))
+                   (wasm/when (wasm/bit-and w 1)
+                     (wasm/i32-store (wasm/i32-load L :offset 104) (wasm/bit-or (wasm/shl f 5) j) :offset 232)
+                     (lk_vunk L f j))
                    (wasm/set! w (wasm/shr-u w 1))
                    (wasm/set! j (wasm/+ j 1))
                    (wasm/br wl)))
@@ -9914,7 +9919,7 @@
          (lk_dirty L g)
          (wasm/when (wasm/bit-and (wasm/= g (wasm/i32-load (wasm/i32-load L :offset 104) :offset 68))   ;; the mint's cid unknown: the rule is off
                       (wasm/zero? j))
-           (lk_mintoff L 2 0))
+           (lk_mintoff L 2 (wasm/i32-load (wasm/i32-load L :offset 104) :offset 232)))
          (wasm/set! i (lk_linkfirst L g j))   ;; its links, in order
          (wasm/block d
            (wasm/loop ll
@@ -10022,6 +10027,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/zero? tr))
+             (wasm/i32-store (wasm/i32-load L :offset 104) (wasm/bit-or (wasm/shl f 5) j) :offset 232)
              (wasm/when (wasm/bit-and tr 1)
                (wasm/if (wasm/< np 0)   ;; ref.func: unknown callers
                  (lk_vunk L x j)
@@ -10634,6 +10640,7 @@
                                 (wasm/bit-and (wasm/i32-load (wasm/i32-load L :offset 104) :offset 32)
                                   (wasm/bit-or (lk_msrc L f j)
                                     (wasm/bit-and (wasm/zero? j) (wasm/>= (lk_disp L f) 0))))))
+                   (wasm/i32-store (wasm/i32-load L :offset 104) (wasm/bit-or (wasm/shl f 5) j) :offset 232)
                    (lk_vunk L f j))
                  (wasm/set! w (wasm/shr-u w 1))
                  (wasm/set! j (wasm/+ j 1))
