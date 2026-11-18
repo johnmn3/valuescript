@@ -1,5 +1,5 @@
 vs.core/-c2-get3
+vs.core/prog--assoc--3
 vs.core/rt-call3
 vs.core/rt-nil
-vs.core/rt-passoc
 vs.macros/defn-core

@@ -26,7 +26,7 @@ vs-pos 1 relative
 1316 2 -3 64 -3 99 vs.analyzer/vs-wit-names-data
 1318 2 7 50 7 67 vs.analyzer/vs-kw
 1448 2 7 86 7 99
-1457 2 -21 35 -20 90
+1457 2 -10 9 -4 78
 1468 2 7 35 7 111
 1475 2 7 22 7 112
 1482 2 -3 64 -3 99 vs.analyzer/vs-wit-names-data
@@ -38,7 +38,7 @@ vs-pos 1 relative
 1729 2 9 68 9 86
 1738 2 9 50 9 97
 1749 2 8 35 9 98
-1756 2 -27 31 -27 64 vs.analyzer/vs-kw
+1756 2 8 22 9 99
 1763 2 -3 64 -3 99 vs.analyzer/vs-wit-names-data
 1764 2 10 7 10 20
 1858 2 -3 64 -3 99 vs.analyzer/vs-wit-names-data

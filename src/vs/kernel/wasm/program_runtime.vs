@@ -20014,6 +20014,13 @@
        (wasm/let [n 0 i 0 v 0 ks 0 vs 0 vk 0 sk 0]
          (wasm/when (nilp c) (wasm/return (vec_create)))
          (wasm/when (seqkind c) (wasm/return c))
+         ;; a deftype instance ($jdt_p: a struct block, a typed map of kind 2): its items are its Seqable seq's — Clojure's
+         ;; RT.seq of a Seqable — through vs.interop's " vs-jseq" (a vector of (seq x); nil when its class has no seq, and
+         ;; the arms below read it as before). MEASURED before (2026-11-18, pair a3757db79 + the class-name-of fix, the
+         ;; matrix): (sort-by key h) of a map deftype threw "Don't know how to create ISeq from: object" past its try
+         (wasm/when (jdt_p c)
+           (wasm/set! sk (jhook1 (mklit (wasm/i64-const "0x7165736a2d737620") 0 8) c))   ;; " vs-jseq"
+           (wasm/when (wasm/zero? (nilp sk)) (wasm/return sk)))
          ;; a delayed carrier / cell realized whole — the eager rows (count reduce into map filter …)
          (wasm/when (lzfam_p c) (wasm/return (lzall c)))
          (wasm/when (textp c) (wasm/return (str_chars c)))
@@ -23326,7 +23333,13 @@
      (wasm/defn listq [x]
        (box_bool (wasm/= (ktag x) 19)))
      (wasm/defn mapq [x]   ;; a deftype instance is no map (UP1 finish unit 5, $typed_kind 2)
-       (box_bool (wasm/bit-and (wasm/= (ktag x) 237) (wasm/not= (typed_kind x) 2))))
+       (wasm/let [r 0]
+         ;; unless its class implements clojure.lang.IPersistentMap (vs.interop's " vs-jmap?"), as Clojure's map? is
+         ;; (instance? IPersistentMap x). MEASURED before (2026-11-18, the matrix): (map? h) false for a map deftype
+         (wasm/when (jdt_p x)
+           (wasm/set! r (jhook1 (mklit (wasm/i64-const "0x70616d6a2d737620") (wasm/i64-const "0x3f") 9) x))   ;; " vs-jmap?"
+           (wasm/when (wasm/zero? (nilp r)) (wasm/return r)))
+         (box_bool (wasm/bit-and (wasm/= (ktag x) 237) (wasm/not= (typed_kind x) 2)))))
      (wasm/defn setq [x]
        (box_bool (wasm/= (ktag x) 238)))
      (wasm/defn collq [x]

@@ -4195,7 +4195,12 @@
        (if (= tb 22) (if (__vs-amContains coll k) (__vs-amGetArm coll k) not-found)
          (if (= tb 18) (vector-get-arm coll k not-found)
            (if (= tb 238) (__vs-setGetArm coll k not-found)
-             (if (= tb 26) (struct-get-arm coll k not-found)
+             ;; a fixed-layout deftype instance: its ILookup valAt when its class has one (Clojure's RT.get), else its field
+             ;; (struct-get-arm). Every internal reader routes here — get-in, update, select-keys, destructuring. MEASURED
+             ;; before (2026-11-18, the matrix): (get-in {:x h} [:x :a]) nil and (update h :a inc) threw for a map deftype
+             ;; whose (get h :a) answered 1. A field read never comes here: (.-f x) is prog-h-dot-get (analyzer.vs)
+             (if (= tb 26) (let [f (prog-h-iface-method coll "clojure.lang.ILookup" "valAt")]
+                             (if (rt-nil? f) (struct-get-arm coll k not-found) (rt-call3 f coll k not-found)))
                (coll-get-rest coll k not-found))))))))
 
 ;; a delayed carrier / cell walks its index: a linked program's 2-arg `nth` lands HERE (the link aliases the
@@ -8625,7 +8630,8 @@
   (if (= k 12)
     (let [m (rt-hof-at o 0 0)
           kk (rt-hof-at o 0 1)]
-      (rt-passoc m kk (prog-h-hof-apply (rt-hof-at o 0 2) (-c2-get3 m kk (rt-nil)) (rt-seq-from o 3 3) true)))
+      ;; through assoc's row, so a deftype's own Associative assoc answers (Clojure's update is (assoc m k (f (get m k))))
+      (prog--assoc--3 m kk (prog-h-hof-apply (rt-hof-at o 0 2) (-c2-get3 m kk (rt-nil)) (rt-seq-from o 3 3) true)))
     (if (= k 13)
       (let [g (rt-hof-at o 0 2)
             more (rt-seq-from o 3 3)]
@@ -9484,7 +9490,17 @@
 ;; order) assoc'd onto a; a nil side is the other. b that is no map is conj'd as Clojure's merge conjs it (UP1 A3; a
 ;; trap before): a [k v] vector its entry, any other vector IllegalArgumentException "Vector arg to map conj must be
 ;; a pair", anything else IllegalArgumentException "Don't know how to create ISeq from: <kind>"
+;; a deftype instance — a struct block, or a typed map of kind 2 (program-runtime $jdt_p's receivers)
+(defn prog-h-jdt? [x] (if (prog-h-struct? x) true (if (rt-map? x) (< 1 (rt-typed-kind x)) false)))
 (defn prog--merge--2 [a b0]
+  ;; a deftype instance on either side (a struct block, a typed map of kind 2): Clojure's merge is (conj a b), and
+  ;; conj of a map onto a map conjs (seq b)'s entries — through conj's row, so a deftype a's own cons answers. MEASURED
+  ;; before (2026-11-18, the matrix): (merge {} h) of a map deftype threw "Don't know how to create ISeq from: object"
+  (if (if (prog-h-jdt? a) true (prog-h-jdt? b0))
+    (if (rt-nil? a)
+      b0
+      (loop [s (prog--seq b0) m a]
+        (if (rt-nil? s) m (recur (prog--next s) (prog--conj m (prog--first s))))))
   (let [b (prog-h-rec-plain b0)]
   (if (rt-nil? b)
     a
@@ -9502,7 +9518,7 @@
           (if (= (rt-vcount b) 2)
             (rt-passoc a (rt-seqat b 1 0) (rt-seqat b 1 1))
             (throw (prog-h-throwable "java.lang.IllegalArgumentException" "Vector arg to map conj must be a pair")))
-          (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype b))))))))))
+          (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype b)))))))))))
 ;; a record or deftype instance as the plain map of its entries — what Clojure's conj of a record onto a map adds (its
 ;; :vs-type entry the kernel's mark hides is no entry of it; UP1 finish unit 5); any other value itself
 (defn prog-h-rec-plain [x]
@@ -9632,9 +9648,9 @@
     (rt-passoc m k v)))
      (rt-call3 jm-- m k v))))
 (defn prog--assoc--5 [m k v k2 v2] (prog--assoc--3 (prog--assoc--3 m k v) k2 v2))
-(defn prog--update--3 [m k f] (rt-passoc m k (rt-call1 f (-c2-get3 m k (rt-nil)))))
-(defn prog--update--4 [m k f x] (rt-passoc m k (rt-call2 f (-c2-get3 m k (rt-nil)) x)))
-(defn prog--update--5 [m k f x y] (rt-passoc m k (rt-call3 f (-c2-get3 m k (rt-nil)) x y)))
+(defn prog--update--3 [m k f] (prog--assoc--3 m k (rt-call1 f (-c2-get3 m k (rt-nil)))))
+(defn prog--update--4 [m k f x] (prog--assoc--3 m k (rt-call2 f (-c2-get3 m k (rt-nil)) x)))
+(defn prog--update--5 [m k f x y] (prog--assoc--3 m k (rt-call3 f (-c2-get3 m k (rt-nil)) x y)))
 ;; a key path's walk: its length n and how it is read at i — the path's own kind (a kernel list by its nodes, a
 ;; vector / builder by slot). Carried as ONE number sn (n, or -n for a kernel list) so the walks' calls stay within
 ;; six operands. A path that is not a sequential, or an empty one, traps (the rows' "empty path: unmeasured"). A
@@ -17167,6 +17183,12 @@
     (if (= tb 22) (if (__vs-amContains inst k) (__vs-amGetArm inst k) (rt-nil))
       (if (= tb 237) (hash-map-get-arm inst k (rt-nil))
         (if (= tb 26) (struct-get-arm inst k (rt-nil)) (rt-nil))))))
+;; `(.-f x)` of a field a deftype of this ns declares (analyzer.vs prop-get-node): the FIELD — a struct block's slot
+;; (struct-get-arm), a typed map's entry (-c2-get3, whose map arms read entries) — never the type's ILookup valAt, which
+;; `get` asks first (Clojure reads a field, not a lookup). MEASURED before (2026-11-18, the matrix): (.-v w) of a vector
+;; deftype implementing ILookup answered (get [1 2 3] :v), nil
+(defn prog-h-dot-get [x k]
+  (if (prog-h-struct? x) (struct-get-arm x k (rt-nil)) (-c2-get3 x k (rt-nil))))
 (defn prog-h-field-get [inst k]
   (let [v (prog-h-raw-get inst k)]
     (if (prog-h-field-cell? v) (rt-atom-peek v) v)))

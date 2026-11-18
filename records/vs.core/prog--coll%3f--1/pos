@@ -1,22 +1,13 @@
 == fn
 vs-pos 1 relative
 339 2 2 7 2 66
-434 2 2 3 3 88
-441 2 3 7 3 28 vs.core/prog-h-pred-uvec?
-633 2 -4 7 -4 55
-820 2 -4 127 -4 147 vs.core/prog-h-pred-seq?
-824 2 -4 7 -4 55
-831 2 3 7 3 28 vs.core/prog-h-pred-uvec?
-915 2 -4 101 -4 121 vs.core/prog-h-pred-vec?
-935 2 3 7 3 28 vs.core/prog-h-pred-uvec?
-936 2 -4 69 -4 90
-940 2 3 7 3 28 vs.core/prog-h-pred-uvec?
-1021 2 3 3 3 86
-1028 2 -4 3 -4 151
-1117 2 -4 74 -4 89 vs.core/prog-h-pred-seq?
-1403 2 3 34 3 85
-1410 2 3 64 3 84
-1419 2 3 34 3 85
-1420 2 3 3 3 86
-1421 2 2 3 3 88
-1422 0 0 0 0 0
+433 2 2 3 3 88
+440 2 3 7 3 28 vs.core/prog-h-pred-uvec?
+1020 2 3 3 3 86
+1027 2 3 38 3 58 vs.core/prog-h-pred-seq?
+1402 2 3 34 3 85
+1409 2 3 64 3 84
+1418 2 3 34 3 85
+1419 2 3 3 3 86
+1420 2 2 3 3 88
+1421 0 0 0 0 0

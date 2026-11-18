@@ -1,6 +1,5 @@
 (ns mx.main)
 (declare ->H ->V)
-(defn un [x] (cond (instance? mx.main.H x) [:H (.-m x)] (instance? mx.main.V x) [:V (.-v x)] :else x))
 (deftype H [m mm]
   clojure.lang.IPersistentMap
   (assoc [_ k v] (H. (assoc m k v) mm))
@@ -52,6 +51,9 @@
   clojure.lang.IFn
   (invoke [_ i] (nth v i))
   clojure.lang.Sequential)
+;; un after the deftypes, so (.-m x) / (.-v x) compile as field reads (before them a field name is no field: (.-m x)
+;; lowered to (get x :m), the type's valAt, nil on both sides of a row — assoc / dissoc / conj / empty read OK vacuously)
+(defn un [x] (cond (instance? mx.main.H x) [:H (.-m x)] (instance? mx.main.V x) [:V (.-v x)] :else x))
 (def m {:a 1 :b 2}) (def h (H. m nil))
 (def v [1 2 3]) (def w (V. v))
 (def rows

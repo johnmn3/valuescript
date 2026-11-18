@@ -3018,8 +3018,10 @@
     (reader-symbol? tform)
       ;; vs.core/prog-h-fieldable?, not map?: a deftype instance is no map? (UP1 finish unit 5) but holds its fields as one,
       ;; or as a fixed-layout struct block's fields (L11 C12: rt-map? or a block of the struct genus, type-byte 26)
+      ;; the FIELD, never `get` (vs.core/prog-h-dot-get): a deftype implementing ILookup answers get through its valAt —
+      ;; MEASURED before (2026-11-18, the matrix): (.-v w) of such a vector deftype answered nil
       (make-if-node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") tform)) scope ns opts)
-                 (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tform (reader-keyword k))) scope ns opts)
+                 (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "prog-h-dot-get" "vs.core") tform (reader-keyword k))) scope ns opts)
                  (make-interop-prop-node k (vs-analyze-child tform scope ns opts 1)))
     :else
       (vs-analyze (make-list (accumulator-3 (reader-symbol "let")

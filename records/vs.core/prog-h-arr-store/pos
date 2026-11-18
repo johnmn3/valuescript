@@ -13,22 +13,22 @@ vs-pos 1 relative
 691 2 -3 21 -3 33
 693 2 12 38 12 47
 700 2 12 27 12 75
-718 2 12 16 13 30
-733 2 -3 21 -3 33
-735 2 14 38 14 47
-742 2 14 27 14 75
-760 2 14 16 15 49
-766 2 15 27 15 48
-775 2 14 16 15 49
-782 2 -3 21 -3 33
-784 2 16 13 16 44 vs.core/prog-h-hier-assignable?
-1136 2 -7 25 -7 43 vs.core/prog-h-arr-num
-1140 2 16 13 16 44 vs.core/prog-h-hier-assignable?
-1141 2 -6 17 -6 53 vs.core/prog--double--1
-1234 2 16 13 16 44 vs.core/prog-h-hier-assignable?
-1329 2 16 9 19 68
-1334 2 18 18 19 66 vs.core/prog-h-throwable
-1377 2 16 9 19 68
-1385 2 9 5 19 70
-1386 2 7 3 19 71
-1387 0 0 0 0 0
+717 2 12 16 13 30
+731 2 -3 21 -3 33
+733 2 14 38 14 47
+740 2 14 27 14 75
+757 2 14 16 15 49
+762 2 15 27 15 48
+771 2 14 16 15 49
+778 2 -3 21 -3 33
+780 2 16 13 16 44 vs.core/prog-h-hier-assignable?
+1130 2 -7 25 -7 43 vs.core/prog-h-arr-num
+1134 2 16 13 16 44 vs.core/prog-h-hier-assignable?
+1135 2 -6 17 -6 53 vs.core/prog--double--1
+1228 2 16 13 16 44 vs.core/prog-h-hier-assignable?
+1323 2 16 9 19 68
+1328 2 18 18 19 66 vs.core/prog-h-throwable
+1369 2 16 9 19 68
+1377 2 9 5 19 70
+1378 2 7 3 19 71
+1379 0 0 0 0 0

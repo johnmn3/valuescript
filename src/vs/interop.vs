@@ -262,7 +262,9 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     "[Ljava.lang.Object;"  ; an eventually-linear array (L09 C11): an atom of kind "array" (core.vs prog-h-ea?; spelled over rows every builder has) -- first: the arms below read an atom's value
     (vs.core/rt-var? x) "clojure.lang.Var"  ; a var, a namespace (UP1 A5 values; UP1 D1)
     (vs.core/rt-ns? x) "clojure.lang.Namespace"
-    (-typed-host? x) (type-key->class-name (get x :vs-type))  ; an ExceptionInfo, a deftype instance (UP1 finish 13)
+    ;; :vs-type read raw (-c2-get3's map arms): `get` of a deftype implementing ILookup asks its valAt through a hook
+    ;; that asks this fn — the re-entrancy of 2026-11-18 by another door
+    (-typed-host? x) (type-key->class-name (vs.core/-c2-get3 x :vs-type nil))  ; an ExceptionInfo, a deftype instance (UP1 finish 13)
     ;; a fixed-layout deftype instance (L11 C12): one block of the kernel's struct genus, no typed map — its class is its
     ;; type's, the key core.vs prog-h-vs-type reads back from the shape registry. Asked HERE, before any core predicate:
     ;; core.vs routes vector? / seq? / list? / sorted? … of a deftype instance through the " vs-implements?" hook, which
@@ -271,7 +273,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (and (vs.core/prog-h-struct? x) (string? (vs.core/prog-h-vs-type x)))
     (type-key->class-name (vs.core/prog-h-vs-type x))
     (map? x)
-    (let [t (get x :vs-type)]
+    (let [t (vs.core/-c2-get3 x :vs-type nil)]
       (cond
         (= t "clojure.core/Delay") "clojure.lang.Delay"  ; vs.core's delay is a record-style map
         (string? t) (type-key->class-name t)  ; an ex-info too: {:vs-type "clojure.lang.ExceptionInfo" …} (UP1 A3)
@@ -732,6 +734,20 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; core.vs's collection predicates of a deftype instance: does its class implement iface (coll? IPersistentCollection,
 ;; associative? Associative, counted? Counted, seqable? Seqable, ifn? IFn, sequential? Sequential, map? IPersistentMap)
 (vs.core/rt-var-set! " vs-implements?" (fn [x iface] (subclass? iface (class-name-of x))))
+;; the kernel's map? of a deftype instance (program-runtime mapq): Clojure's (instance? IPersistentMap x)
+(vs.core/rt-var-set! " vs-jmap?" (fn [x] (subclass? "clojure.lang.IPersistentMap" (class-name-of x))))
+;; the kernel's item reader of a deftype instance (program-runtime $pitems — sort, sort-by, frequencies, set, apply …):
+;; its Seqable seq's items as a vector; nil when its class has no seq (the kernel then reads it as before). A type that is
+;; its own seq ((seq [this] this): an ISeq) is walked by first / next — (vec s) of it would ask the kernel for its items
+;; again
+(vs.core/rt-var-set! " vs-jseq"
+  (fn [x] (let [f (-iface-method x "clojure.lang.Seqable" "seq")]
+            (if (nil? f)
+              nil
+              (let [s (f x)]
+                (if (identical? s x)
+                  (loop [c s acc []] (if (nil? c) acc (recur (next c) (conj acc (first c)))))
+                  (vec s)))))))
 
 (defn -object?
   "does x's class answer `str` / `hash` (its own toString / hashCode)? a typed map — a Java object, a deftype / defrecord

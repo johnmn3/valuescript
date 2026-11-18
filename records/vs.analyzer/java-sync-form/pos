@@ -2,46 +2,46 @@
 vs-pos 1 relative
 396 2 2 15 2 40
 419 2 2 12 2 51
-431 2 2 7 2 76 and
-517 2 -17 37 -17 59
-603 2 -14 50 -14 93 vs.analyzer/accumulator-1
-616 2 2 7 2 76 and
+431 2 -13 47 -13 93 vs.analyzer/accumulator-2
+517 2 2 55 2 72
+603 2 2 52 2 75
+616 2 -13 47 -13 93 vs.analyzer/accumulator-2
 700 2 2 3 10 94
 702 2 3 31 3 52
-714 2 3 16 7 151 vs.analyzer/accumulator-3
-716 2 4 59 4 85
+714 2 -13 7 -13 35 vs.analyzer/accumulator-3
+716 2 -1 15 -1 78 or
 728 2 4 44 4 104 vs.analyzer/accumulator-2
 730 2 4 86 4 103
 765 2 4 44 4 104 vs.analyzer/accumulator-2
-792 2 4 31 4 105
-799 2 3 16 7 151 vs.analyzer/accumulator-3
-801 2 -2 8 0 89
-813 2 -12 39 -12 85 vs.analyzer/accumulator-1
+792 2 -13 7 -13 35
+799 2 -13 7 -13 35 vs.analyzer/accumulator-3
+801 2 5 72 5 93
+813 2 5 57 5 94 vs.analyzer/accumulator-1
 831 2 5 42 7 149 vs.analyzer/__vs-jsConcat
-833 2 -3 3 0 90 vs.analyzer/form-slice
+833 2 6 72 6 91 vs.analyzer/form-slice
 1236 2 6 57 7 148 vs.analyzer/__vs-jsConcat
 1238 2 7 113 7 138
 1250 2 7 98 7 145 vs.analyzer/accumulator-2
 1279 2 7 87 7 146
-1286 2 -3 3 0 90 vs.analyzer/accumulator-1
+1286 2 7 72 7 147 vs.analyzer/accumulator-1
 1304 2 6 57 7 148 vs.analyzer/__vs-jsConcat
 1811 2 5 42 7 149 vs.analyzer/__vs-jsConcat
-2318 2 5 31 7 150
-2325 2 3 16 7 151 vs.analyzer/accumulator-3
-2361 2 -1 57 -1 77
+2318 2 -18 17 -18 119 and
+2325 2 -13 7 -13 35 vs.analyzer/accumulator-3
+2361 2 3 5 7 152
 2368 2 2 3 10 94
 2369 2 8 31 8 52
-2381 2 -3 64 -3 81 vs.analyzer/accumulator-3
+2381 2 -2 16 -2 41 vs.analyzer/accumulator-3
 2383 2 9 59 9 85
 2395 2 9 44 9 104 vs.analyzer/accumulator-2
 2397 2 9 86 9 103
 2432 2 9 44 9 104 vs.analyzer/accumulator-2
 2459 2 9 31 9 105
-2466 2 -3 64 -3 81 vs.analyzer/accumulator-3
-2468 2 10 57 10 77
+2466 2 -2 16 -2 41 vs.analyzer/accumulator-3
+2468 2 -18 22 -18 40
 2480 2 10 42 10 90 vs.analyzer/accumulator-3
 2520 2 10 31 10 91
-2527 2 -3 64 -3 81 vs.analyzer/accumulator-3
+2527 2 -2 16 -2 41 vs.analyzer/accumulator-3
 2563 2 8 5 10 93
 2570 2 2 3 10 94
 2571 0 0 0 0 0

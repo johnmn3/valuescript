@@ -12,18 +12,18 @@ vs-pos 1 relative
 630 2 7 21 7 45 vs.analyzer/wit-parse-result
 663 2 6 7 12 40 cond
 664 2 -11 42 -11 59 vs.analyzer/wit-parse-pos
-678 2 -6 33 -5 116
-680 2 -4 63 -4 72
+678 2 8 9 8 38 and
 764 2 8 28 8 37
-778 2 -4 63 -4 72
-782 2 -6 33 -5 116
+778 2 8 9 8 38 and
 862 2 6 7 12 40 cond
 864 2 -20 5 -1 122
 897 2 6 7 12 40 cond
 898 2 9 14 9 27
 912 2 9 9 9 45 and
+914 2 -4 63 -4 72
 998 2 9 28 9 44 vs.analyzer/wit-keyword?
-1324 2 9 9 9 45 and
+1324 2 -4 63 -4 72
+1328 2 9 9 9 45 and
 1408 2 6 7 12 40 cond
 1410 2 9 46 9 70 vs.analyzer/wit-parse-result
 1443 2 6 7 12 40 cond
@@ -49,13 +49,12 @@ vs-pos 1 relative
 2022 2 -15 69 -15 87 vs.analyzer/wit-token-kind
 2023 2 11 28 11 62 or
 2027 2 11 9 11 63 and
-2107 2 -11 85 -11 103 vs.analyzer/wit-parse-node
+2107 2 6 7 12 40 cond
 2109 2 -10 17 -10 32
-2121 2 -11 85 -11 103 vs.analyzer/wit-parse-node
+2121 2 6 7 12 40 cond
 2123 2 -2 33 -1 116
-2134 2 -11 85 -11 103 vs.analyzer/wit-parse-node
+2134 2 6 7 12 40 cond
 2166 2 -12 33 -11 116 vs.analyzer/wit-parse-result
-2199 2 -11 85 -11 103 vs.analyzer/wit-parse-node
-2200 2 6 7 12 40 cond
+2199 2 6 7 12 40 cond
 2204 2 2 3 12 42
 2205 0 0 0 0 0

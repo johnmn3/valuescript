@@ -1,32 +1,24 @@
 == fn
 vs-pos 1 relative
-376 2 -54 7 -38 81
-381 2 2 11 2 32 vs.analyzer/accumulator-count
-386 2 -55 44 -55 62
-399 2 2 11 2 32 vs.analyzer/accumulator-count
-404 2 -57 18 -57 102 vs.analyzer/wit-parse-result
-409 2 2 11 2 32 vs.analyzer/accumulator-count
-441 2 -59 18 -59 52 vs.analyzer/wit-at?
-443 2 -58 16 -57 103
-453 2 -59 18 -59 52 vs.analyzer/wit-at?
-454 2 2 11 2 32 vs.analyzer/accumulator-count
-459 2 -61 13 -61 37 vs.analyzer/wit-file-name
-471 2 -60 14 -60 44
-476 2 -59 14 -56 41
-483 2 -55 5 -38 82
-510 2 2 11 2 32 vs.analyzer/accumulator-count
+372 2 -60 14 -60 44
+374 0 0 0 0 0
+376 2 -59 14 -56 41
+388 2 -61 3 -38 83
+398 2 -59 14 -56 41
+404 2 -55 5 -38 82
+429 2 -59 14 -56 41
+436 2 2 11 2 32 vs.analyzer/accumulator-count
 605 2 2 3 6 16
-607 2 3 5 6 15
-618 2 -38 32 -38 77
+607 2 -49 66 -49 84 vs.analyzer/wit-parse-node
+618 2 4 11 4 18
 624 2 4 7 6 14
 626 2 -3 5 0 14
 628 2 5 16 5 30
 709 2 -3 5 0 14
-791 2 5 9 5 54
+791 2 -38 15 -38 78 vs.analyzer/wit-error
 793 2 5 39 5 46
-799 2 5 9 5 54
-811 2 -42 22 -42 58
-819 2 5 9 5 54
+799 2 -57 36 -57 54 vs.analyzer/wit-parse-node
+810 2 -38 15 -38 78 vs.analyzer/wit-error
 820 2 4 7 6 14
-830 2 3 5 6 15
+830 2 -49 66 -49 84 vs.analyzer/wit-parse-node
 831 0 0 0 0 0

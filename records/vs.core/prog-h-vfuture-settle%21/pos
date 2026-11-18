@@ -1,7 +1,6 @@
 == fn
 vs-pos 1 relative
 325 2 2 19 2 43 vs.core/prog-h-vfuture-cell
-347 2 2 44 2 60
-357 2 2 3 2 61
-364 2 -2 39 -2 68 vs.core/prog-h-vfuture-new
-367 0 0 0 0 0
+346 2 2 44 2 60
+356 2 2 3 2 61
+363 0 0 0 0 0

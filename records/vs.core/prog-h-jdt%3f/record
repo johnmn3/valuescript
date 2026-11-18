@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/prog-h-jdt?
+source src/vs/core.vs
+span sha256:42756ecb6990d55b4c5601ff45bcc5fd8eacb68de1be119056eabe7aaf60ec64 98
+module fn fn.wasm sha256:e573cba7025a951f10d878923fa15f3c917f3756927c2c01a5035ff6d11d4c1b 628 kind=1
+leaf fn 0 "vs.core/prog-h-struct?"
+leaf fn 1 "vs.core/rt-map?"
+leaf fn 2 "vs.core/rt-typed-kind"
+leaf fn 3 "less-than"
+layout value
+minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8

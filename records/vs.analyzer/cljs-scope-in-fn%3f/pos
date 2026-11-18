@@ -2,12 +2,11 @@
 vs-pos 1 relative
 341 2 3 5 5 57 cond
 364 2 3 11 3 19
+447 2 -1 37 -1 57
+498 2 -1 58 -1 96 vs.analyzer/cljs-params-variadic?
+499 2 3 11 3 19
 501 2 3 5 5 57 cond
-503 2 -1 58 -1 96 vs.analyzer/cljs-params-variadic?
-507 2 3 5 5 57 cond
 516 2 4 11 4 39
-525 2 -1 37 -1 57
-528 2 4 11 4 39
 605 2 3 5 5 57 cond
 620 2 5 24 5 55
 629 2 3 5 5 57 cond

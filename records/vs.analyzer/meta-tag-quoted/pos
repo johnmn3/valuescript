@@ -20,12 +20,12 @@ vs-pos 1 relative
 665 2 8 37 8 62
 676 2 -17 16 -17 98
 709 2 9 41 9 106 and
-711 2 -6 52 -6 81 vs.analyzer/kw-map-form
+711 2 -70 17 -70 61 vs.analyzer/kw-map-form
 795 2 9 69 9 79
 804 2 -19 5 -4 25
-816 2 -6 52 -6 81 vs.analyzer/kw-map-form
+816 2 -70 17 -70 61 vs.analyzer/kw-map-form
 902 2 9 87 9 105
-953 2 -6 52 -6 81 vs.analyzer/kw-map-form
+953 2 -70 17 -70 61 vs.analyzer/kw-map-form
 961 2 9 41 9 106 and
 1041 2 9 37 11 41
 1043 2 10 65 10 88

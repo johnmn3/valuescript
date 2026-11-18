@@ -4,6 +4,8 @@ vs-pos 1 relative
 887 2 2 3 4 31
 889 2 3 5 3 25
 898 2 2 3 4 31
-899 2 4 5 4 30
+899 2 -3 11 -3 43 vs.core/async-iterable?
+905 2 -5 5 -1 26
+909 2 -3 11 -3 43 vs.core/async-iterable?
 916 2 2 3 4 31
 917 0 0 0 0 0
