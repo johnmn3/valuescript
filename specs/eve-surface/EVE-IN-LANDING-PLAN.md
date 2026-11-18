@@ -287,3 +287,68 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
   **Next, in order:** D5 (a `defonce` var at macro time holds a fn — reduced in `specs/eve-surface/probes/d5.vs`: `E 1 5 2 … #object[fn]` on the landed pair), then
   `mxp` / `at` re-run for rows; then E3's mint posture (a)–(c) as its own design with a measured mint of `eve.host` +
   `eve.deftype-proto.data`; S2's `unreachable` after `eve.coll` is independent of both.
+
+### Session 2 (2026-11-18, from 2:21 PM ET; pair `0bf7afd15f8981c7`; wasmtime 45.0.1, wabt 1.0.39; JVM Clojure 1.12.0)
+
+- **The instrument: a resident session.** A scratch harness (`start.sh` / `send.sh`: `vs-embed --exec-load abi … session
+  lazy macros`, requests appended to a file) keeps THE SESSION alive across experiments and shows every row (`V`, `K`,
+  `Y`, `L`, `R`, `T`); a 3-line macro probe answers in seconds. The session's trap frames are named offline: the image's
+  from a `wasmtime compile` of it under the embedder's flags (its `.text` size equal to the running process's, so its
+  symbol table maps a stack scan of the stuck thread — `gdb`), a loaded record's by finding the one `m<k>.wasm` whose
+  function `<index>` covers `<module offset>` (the two numbers a `T` row carries).
+- **E0 corrected:** the closure spells `(defmacro` 19 times in 7 files by the launcher's own test (`macro_source`'s
+  regex), not "12 in 5": `eve.flat.chunk` defines `defseqhandle` / `defmaphandle` inside `#?@(:clj […])`, which a
+  line-start count misses.
+- **D5 — CAUSE** (`d5.vs` in the resident session, a42266c12): the rows of `(defonce r (atom {}))` show no `L` row —
+  its records never run — while the hand-written `(def s (vs.core/prog-h-defonce (var s) (fn [] (atom {}))))` beside it
+  loads (`L … :ran`). `vs.analyzer/ses-load-now?` (THE MACROS POSTURE's rule for what a compile loads before the next
+  form: a defmacro, a VALUE def) read the rule off the head `def` alone. A macro reading the unloaded var met the
+  image's by-name fn stub: `(fn? r)` true, `(r)` trips naming `r`. **Fixed** (`79ae73647`): a defonce loads as the
+  value def it is. `specs/macro/sem/once1.vs` pins it (JVM `{:a 42}` · `42 true` · `{:a 42}`).
+  Not changed, named: a top-level CALL (`(swap! reg conj :a)`, `defmethod`) is still not run by a compile — the macro
+  lane's question A (`specs/macro/IMPL-PLAN.md` U1, settled as "load every form", unbuilt); `state1` stays DIFF.
+- **D6 — the boundary behind D5, and its cause** (2:27–2:44 PM ET, eve's whole prelude in the resident session with
+  `defonce` spelled `def` — D5's fix emulated in the source, the image untouched): 2,970 `V` rows, **0 `E` rows**, then
+  at `(eve/deftype EveVector …)` (`eve.vec`) `wasm trap: unreachable` — frames `m4762.invoke.d2` ← `clo-invoke2` ←
+  `rt-call2` ← `vs.core/prog--reduce--3` ← a loaded 1-arg fn. `m4762` is a record of arity 4 (`L … 4:held`) whose
+  `invoke.d2` is 3 bytes: `unreachable`. **Cause:** a fn loaded into the running compiler is reached through its row's
+  entries `invoke.d0–d3` (vs.wasm.encode `invoke-bodies!`); Lane E's capture entries exist only at a lifted arity
+  (captures + params) ≤ 3 and Lane F's packed `invoke.d1` only for a plain 4–8-param fn, so a CLOSURE whose captures +
+  params pass 3 — two captures and two params: a `reduce` fn — had no entry at all. Reduced to two lines in a `session
+  exec lazy`: `(defn c4 [a b] (reduce (fn [acc x] (+ acc x a b)) 0 [1 2 3]))` `(c4 10 100)` → `L … 4:held`, `ran-trapped
+  wasm trap: unreachable` (one capture: answers). **Fixed** (`79ae73647`; `encode.vs`, `runtime_abi.vs`'s byte twins,
+  `backend.vs`'s forms): `invoke.d<k>` serves a CLO block of `arity − k` captures at every arity the row has (≤ 8);
+  `invoke.d1` at 4–8 serves the closure of `arity − 1` captures, then the packed call. The entry bytes were assembled for
+  arities 0–8 and pass `wasm-validate` before the harvest. On the macro image of `79ae73647`'s records (linked 2:58–3:07
+  PM ET, 594 s with the run): `d6.vs` → `D6 336 [[1 10 100] [2 10 100]] 1222 (:a :b) 15` (= JVM).
+  `specs/macro/sem/clo1.vs` pins `d0`–`d3` (0, 1, 2 and 3 params over 3–5 captures).
+  Named limit: a closure WITH captures called with four or more arguments stays `unreachable`.
+  Fast-loop finding, named: the edit could not be verified on the fast loop — `invoke-bodies!` has four params, and an
+  image fn past arity 3 has no Var route (`docs/dynamic-link-abi.md` §3), so its redefinition loaded and the image kept
+  calling the old body; the three-param `invoke-packed-body!` took effect at once (`invoke.d1` 53 → 84 B).
+- **A second cost found, not fixed (named):** loading one value def frames and loads everything it reaches. In that
+  run the session spent ~4 min on ONE form, `eve.flat.sister/converter-registered` (a `defonce` of a `delay` whose
+  thunk names three converters): the stuck thread sat in `boot.vs` `ses_inc`'s name matching (each leaf of each included
+  record compared against every record's name, byte by byte through the keystream load shim). It ended on its own.
+
+- **Session 2, where it stopped (3:45 PM ET; the session ran out of room — every line below is measured unless marked).**
+  - **D5 and D6 confirmed** on the macro image of `79ae73647`'s records: `d5.vs` → `D5 {:k 1} {:k 1}` (= JVM); `d6.vs` =
+    JVM; sem suite 12 OK (`once1`, `clo1`, `meta1` in), the same 5 pre-existing DIFFs byte-identical. **Not landed:**
+    the records are committed, the pair is still `0bf7afd15f8981c7` — the landing (link + land) is the next step.
+  - **S2's trap was D6:** `mxp2.vs` (eve `aac940b`) passes the form it trapped on and reaches the same next boundary.
+  - **D7 — the next boundary, NOT fixed, cause UNKNOWN.** Eve's whole prelude, all three sessions (0.9.3.2 twice, S2 once):
+    `E 5 2931 2 … clo-ea2eed7aba2937d1` at `(eve/deftype EveVector …)`, then `Unable to resolve symbol: EveVector` (5 and
+    17 `E` rows): a closure is called by its content cid — its lifted def was not published when the closure was made
+    (backend.vs `d-emit-mkclo`: "a cid no load published reads h.V's miss"). The delta's install list holds it at arity
+    1. Ruled out by probes on the new image: nine closure shapes in `session exec lazy` (self-named, multi-arity,
+    variadic, 5 captures, nested), and an inlined fn that returns a map of closures under the macros posture (`d8`: =
+    JVM). Next: read the kept session's `p.rec` for the record that names that cid, and its flavor.
+    **Scoreboard 3 is still 0 rows** for `mxp` / `at` / `mxp2`.
+  - **The carrier, written and UNVERIFIED — off by default (`VS_EVE_STREAM=1` turns it on).** The measured reason
+    against (A): the corpus's thirteen files hold 0 `defmacro` and no top-level form but `ns` / `def` / `defn` /
+    `declare` / `defonce`; eve's closure holds 76 `defprotocol`, 42 `extend-*`, 21 type forms, ~40 statements, and
+    `records.py write` gives a statement no directory. So (B): THE SERVED STREAM — eve's closure compiled once through
+    THE SESSION, its dump linked as run 0 of a program that composes none of eve's sources (`scripts/vs-wasm-leg`,
+    `toolchain/served-stream`, `src/vs/eve_stream.vs`, `docs/build.md`). Measured: a plain compile of `mxp.vs` alone,
+    eve left to the link, 5.6 s (rc 0, 9 forms). NOT measured: the mint (it stops at D7's `E` rows), the served link,
+    any served run — so scoreboard 1 is unchanged, and `docs/build.md`'s paragraph describes the design, not a result.
