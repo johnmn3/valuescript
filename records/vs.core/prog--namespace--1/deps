@@ -1,9 +1,7 @@
 +
 <
-vs.core/prog-h-iface-method
 vs.core/prog-h-misc-bidx
 vs.core/prog-h-throwable
-vs.core/rt-call1
 vs.core/rt-kw-str
 vs.core/rt-kw?
 vs.core/rt-nil

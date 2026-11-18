@@ -1,21 +1,19 @@
 vs-record 1
 name vs.core/prog--associative?--1
 source src/vs/core.vs
-span sha256:f5f0cdce654fdde957302dba9cc5e9319ac4c1e23593298295d9ef6a3407a0f6 200
-module fn fn.wasm sha256:65f11e0daa2a7e070ecc68296afc863997d9ebb93abc8916a076e7792938c301 1726 kind=1
-leaf fn 0 "clojure.lang.Associative"
-leaf fn 1 "vs.core/prog-h-implements?"
-leaf fn 2 "vs.core/rt-kvec?"
-leaf fn 3 "vs.core/rt-vecform?"
-leaf fn 4 "vs.core/rt-acc?"
-leaf fn 5 "vs.core/rt-seqview?"
-leaf fn 6 "vs.core/rt-arr-kind"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/rt-map?"
-leaf fn 9 "vs.core/rt-set?"
-leaf fn 10 "vs.core/rt-typed-kind"
-leaf fn 11 "vs.core/prog-h-host-obj?"
+span sha256:bb41e422ad70fc356cda0771bbfa531bf5cc27cd888d3b0e9fc7b5e3b44316d4 133
+module fn fn.wasm sha256:4175e33445d71a26e8e60a58610e6ac56cfbf3e4f0f17efe448888112df3264c 1568 kind=1
+leaf fn 0 "vs.core/rt-kvec?"
+leaf fn 1 "vs.core/rt-vecform?"
+leaf fn 2 "vs.core/rt-acc?"
+leaf fn 3 "vs.core/rt-seqview?"
+leaf fn 4 "vs.core/rt-arr-kind"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "vs.core/rt-set?"
+leaf fn 8 "vs.core/rt-typed-kind"
+leaf fn 9 "vs.core/prog-h-host-obj?"
 inline vs.core/prog-h-coll-map?
 inline vs.core/prog-h-pred-uvec?
 layout value
-minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8
+minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89,d96a5aa51e72963b200d7ca76733c7f402c11c9f5b51b5d3085bbaf900b2dded,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36,ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246,b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08,8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2

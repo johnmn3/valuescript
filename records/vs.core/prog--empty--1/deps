@@ -1,11 +1,8 @@
 =
 vs.core/prog-h-class-name
 vs.core/prog-h-coll-empty
-vs.core/prog-h-iface-method
 vs.core/prog-h-throwable
-vs.core/rt-call1
 vs.core/rt-meta-carry
-vs.core/rt-nil?
 vs.core/rt-scat
 vs.core/rt-typed-kind
 vs.macros/defn-core

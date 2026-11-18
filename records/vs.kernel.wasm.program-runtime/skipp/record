@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/skipp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:00357bf015a0e31081b44015c6f290c41923c6bccf461e6584dd873136726be8 83
-module kbody k1.body sha256:480cb2c8b8a0e41edd196838c62786dc531586ca9e56c4b4c437e6438eff336f 12 mode=k1
+module kbody k1.body sha256:edb8bf5a8e997f2978fca13e717a545b3b46e6b025ca243a839548b757a2c57f 12 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8
+minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4

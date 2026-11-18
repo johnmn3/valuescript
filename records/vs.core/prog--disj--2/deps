@@ -1,7 +1,5 @@
 vs.core/prog--str--2
-vs.core/prog-h-iface-method
 vs.core/prog-h-throwable
-vs.core/rt-call2
 vs.core/rt-coll-map-dissoc
 vs.core/rt-jstype
 vs.core/rt-map?

@@ -1,12 +1,9 @@
 <
 =
-vs.core/prog-h-iface-method
 vs.core/prog-h-throwable
-vs.core/rt-call2
 vs.core/rt-int
 vs.core/rt-map-has?
 vs.core/rt-map?
-vs.core/rt-nil?
 vs.core/rt-num?
 vs.core/rt-raw?
 vs.core/rt-seqkind
@@ -14,5 +11,4 @@ vs.core/rt-seqn
 vs.core/rt-text-count
 vs.core/rt-text?
 vs.core/rt-trunc
-vs.core/rt-truthy?
 vs.macros/defn-core

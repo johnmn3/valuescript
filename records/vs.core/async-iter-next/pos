@@ -2,7 +2,7 @@
 vs-pos 1 relative
 376 2 3 53 3 74 vs.core/async-st-get
 404 2 3 34 3 75 vs.core/prog-h-async-next
-427 2 3 24 3 76
+427 2 -1 54 -1 67
 434 2 4 5 8 61
 444 2 3 3 8 62
 451 0 0 0 0 0

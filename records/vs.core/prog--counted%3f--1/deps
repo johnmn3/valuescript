@@ -3,7 +3,6 @@
 not
 vs.core/frame-count
 vs.core/prog-h-coll-map?
-vs.core/prog-h-implements?
 vs.core/prog-h-pred-vec?
 vs.core/rt-arr-kind
 vs.core/rt-cell?

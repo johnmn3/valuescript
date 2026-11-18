@@ -1,7 +1,6 @@
 =
 vs.core/-c2-get3
 vs.core/prog-h-host-obj?
-vs.core/prog-h-implements?
 vs.core/prog-h-pred-vec?
 vs.core/rt-fn?
 vs.core/rt-kw?

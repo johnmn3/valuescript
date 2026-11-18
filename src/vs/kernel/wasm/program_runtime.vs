@@ -13675,12 +13675,7 @@
          (hc_put x r)   ;; Phase 3b: a live root stores its computed word (hc_put gates the kind itself)
          r))
      (wasm/defn f603 {:export "prog:hash"} [x]
-       (wasm/let [r 0]
-         ;; a deftype instance's own IHashEq hasheq (else hashCode) through vs.interop's " vs-jhash" (nil: none)
-         (wasm/when (jdt_p x)
-           (wasm/set! r (jhook1 (mklit (wasm/i64-const "0x7361686a2d737620") (wasm/i64-const "0x68") 9) x))   ;; " vs-jhash"
-           (wasm/when (wasm/zero? (nilp r)) (wasm/return r)))
-         (cbox_i32 (hash_raw x))))
+       (cbox_i32 (hash_raw x)))
      ;; a binding init whose IF has a LOOP branch — through lets, a do's last form and
      ;; nested ifs — rides that loop as `(identity <loop>)`. The binding typed from the loop's raw i32 read the if's other,
      ;; boxed branch as a number (MEASURED: `(let [h (when c (loop [e 0] (if (< e 3) (recur (inc e)) e)))] (println h))`
@@ -23502,46 +23497,8 @@
            (wasm/return (sst_eq a b strict)))
          (wasm/if strict (peq a b) (eq_raw a b))))   ;; two numbers by Numbers.equal (UP1 A2 slices 4, 5)
      (wasm/defn- eqv_raw [a b] (eqv_m a b 0))
-     ;; = / not= of a deftype instance on either side: its own IPersistentCollection equiv (else its equals) through
-     ;; vs.interop's hook " vs-jequiv" (nil: no such method, the structural equality below) — Util.equiv. MEASURED before
-     ;; (2026-11-18, the landed pair 80bd638cb): (= h {:a 1 :b 2}) of a map deftype whose equiv compares its map false
-     (wasm/defn fa5eq {:export "prog:vs.core/num-equals/2"} [a b]
-       (wasm/let [r 0]
-         (wasm/when (wasm/bit-or (jdt_p a) (jdt_p b))
-           (wasm/set! r (jhook2 (mklit (wasm/i64-const "0x7571656a2d737620") (wasm/i64-const "0x7669") 10) a b))   ;; " vs-jequiv"
-           (wasm/when (wasm/zero? (nilp r)) (wasm/return r)))
-         (box_bool (eqv_m a b 1))))
-     (wasm/defn fa5neq {:export "prog:vs.core/num-not-equals/2"} [a b]
-       (wasm/let [r 0]
-         (wasm/when (wasm/bit-or (jdt_p a) (jdt_p b))
-           (wasm/set! r (jhook2 (mklit (wasm/i64-const "0x7571656a2d737620") (wasm/i64-const "0x7669") 10) a b))   ;; " vs-jequiv"
-           (wasm/when (wasm/zero? (nilp r)) (wasm/return (box_bool (wasm/zero? (ctruthy r))))))
-         (box_bool (wasm/zero? (eqv_m a b 1)))))
-     ;; a deftype instance — a struct block (type byte 26) or a typed map of kind 2 — the receivers vs.interop's hooks answer
-     ;; for (jequiv, jhash, jinvoke): every other value is two compares
-     (wasm/defn- jdt_p [x]
-       (wasm/when (wasm/<u x 65536) (wasm/return 0))
-       (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
-       (wasm/when (k7_handlep x) (wasm/return 0))
-       (wasm/when (wasm/= (k7tb0 x) 26) (wasm/return 1))
-       (wasm/when (k7_kncrootp x) (wasm/return (wasm/>= (typed_kind x) 2)))
-       0)
-     ;; the hook named nm (a var no program spells) applied to (a), (a b), (a b c); 0 when the hook is unset
-     (wasm/defn- jhook1 [nm a]
-       (wasm/let [h 0]
-         (wasm/set! h (vars/vr-find-str nm))
-         (wasm/when (nilp h) (wasm/return 0))
-         (pcall1 h a)))
-     (wasm/defn- jhook2 [nm a b]
-       (wasm/let [h 0]
-         (wasm/set! h (vars/vr-find-str nm))
-         (wasm/when (nilp h) (wasm/return 0))
-         (pcall2 h a b)))
-     (wasm/defn- jhook3 [nm a b c]
-       (wasm/let [h 0]
-         (wasm/set! h (vars/vr-find-str nm))
-         (wasm/when (nilp h) (wasm/return 0))
-         (pcall3 h a b c)))
+     (wasm/defn fa5eq {:export "prog:vs.core/num-equals/2"} [a b] (box_bool (eqv_m a b 1)))
+     (wasm/defn fa5neq {:export "prog:vs.core/num-not-equals/2"} [a b] (box_bool (wasm/zero? (eqv_m a b 1))))
      ;; MERKLE PHASE 4 (§4c): the seal verdict as a value for core.vs — 1 the two roots are
      ;; seal-equal, 0 seal-unequal (strict), -1 the seals do not decide. vs-merge acts on 1
      ;; only: folding a map into an equal accumulator is entry-wise a no-op, so the fold is
@@ -24183,15 +24140,12 @@
      (wasm/defn leg_W2 {:export "leg:utility.apply-value-2"} [f a b]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke2 f a b)))
        (wasm/when (fobjp f) (wasm/return (fobj_call f 2 a b 0)))
-       (wasm/when (jdt_p f) (wasm/return (jhook3 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x32656b6f") 12) f a b)))   ;; " vs-jinvoke2"
        (wasm/when (leg_kwp f) (wasm/return (vs1_get3 a f b)))
        (wasm/when (leg_collp f) (wasm/return (vs1_get3 f a b)))
        (leg_notfn f))
      (wasm/defn leg_W1 {:export "leg:utility.apply-value-1"} [f a]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f a)))
        (wasm/when (fobjp f) (wasm/return (fobj_call f 1 a 0 0)))
-       ;; a deftype instance called as a fn: its IFn invoke (vs.interop " vs-jinvoke1", which refuses one with none)
-       (wasm/when (jdt_p f) (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x31656b6f") 12) f a)))   ;; " vs-jinvoke1"
        (leg_W2 f a 0))
      (wasm/defn f1032 {:export "leg:utility.apply-value-3"} [f a b c]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke3 f a b c)))
