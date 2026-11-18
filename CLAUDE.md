@@ -6,6 +6,16 @@ in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product do
 
 ## Working here
 
+- **THE FAST LOOP is the dev flow** (`docs/procedure.md` §1; operator, 2026-11-18: "that needs to be the main dev
+  flow and the other flows need to be decommissioned"). One session in the landing's dev image, for the whole lane:
+  edit a form → send it as one `eval` → it loads into the RUNNING image → its `R` row answers the new body → run the
+  form's own tests → harvest its records (§1 step 5: `python3 toolchain/session-start.py harvest <path>=<logical>`, or
+  a file mint until the harvest is shown equal to one — the equivalence measurement is pending, 2026-11-18). An edit is
+  `t-edit` in `toolchain/prices.tsv` (0.556 s); a dev-image relink is `link` (347 s) and is refused per change —
+  `byform-link` prints `DECOMMISSIONED: … use the fast path` and exits 4 for a `:redef` link over records other than
+  the shipped pair's source commit. Not on the fast loop (§1 step 3): kernel ports, macros other code is compiled from,
+  forms the session refuses — those take a probe pair. A program that defines macros runs through THE SESSION too
+  (`vs run`): probe it there, never by relinking.
 - **Memory is reclaimed by THE TALLY** (ruled 2026-10-20; `docs/memory-model.md` §THE TALLY, `kernel/wasm/tally.vs`).
   Inside the runtime domain counts decide:
   - the writer holds what it stores and drops what it lets go;

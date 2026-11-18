@@ -1,0 +1,53 @@
+# PSA — use the fast loop. The relink-per-change flow is decommissioned.
+
+**From 2026-11-18, every ValueScript change is developed on THE FAST LOOP (`docs/procedure.md` §1).** The old flow —
+edit, mint the whole file, relink a dev image, run a fresh process per probe — is decommissioned, and the tools now
+say so.
+
+## What to do
+
+One session in the landing's dev image, for the whole lane:
+
+1. **Start it once.** `python3 toolchain/session-start.py serve` (interactive) or `… exec <cmd>…` (batch). Records
+   are installed, not recompiled.
+2. **Per edit:** change the form in its file (`vs src!`), send the form as one `eval` (with `(in-ns '<ns>)` first,
+   and `(declare …)` for any sibling the session has not compiled) plus a call of it. The form loads into the RUNNING
+   image; its `R` row answers the new body. Callers are not recompiled: they reach the new body through its Var.
+3. **Test** with the form's own tests (`vs test <pattern>`), nothing wider.
+4. **Harvest:** `python3 toolchain/session-start.py harvest <path>=<logical>` writes the edited file's records
+   through the session (or a file mint, `procedure.md` §1 step 5, until the harvest's equivalence measurement below
+   lands). `records.py check vs/records` must read `stale 0 · doubled 0`.
+5. **Commit** the edited source and its changed records together. Push small.
+
+## What it costs — measured
+
+| step | price | source |
+|---|---|---|
+| one fast-loop edit (compile + load + call) | **0.556 s** | `toolchain/prices.tsv` `t-edit` (`toolchain/fast-loop` receipt) |
+| a dependent recompiled | 0.039 s | `prices.tsv` `t-dep` |
+| relinking a dev image (the old flow, per change) | 347 s | `prices.tsv` `link` |
+| minting a whole file (`core.vs`) | 227.5–247 s | measured 2026-11-18 on this box (`mint1.sh`), `prices.tsv` `mint-file` 234.5 s |
+| harvest through the session (`core.vs`) | pending — measured next, against the file mint's bytes | — |
+| a records-only landing | 786 s | `prices.tsv` `landing-records` |
+
+The macro lane (2026-11-17/18) is the cautionary tale: twelve dev-image relinks (~70 minutes of linking) and about
+nine 23-minute whole-program runs, where the fast loop's answer per edit is under a second.
+
+## What is now refused
+
+- **`toolchain/byform-link` with `BYFORM_LINK_POLICY=redef` over a records tree that differs from the shipped
+  pair's source commit** prints `DECOMMISSIONED: this is being decommissioned - use the fast path.` and exits 4. The
+  dev image is linked once per landing, over the landed records — never per change. `VS_DECOMMISSIONED_FLOW=1`
+  overrides; name the reason in the commit that uses it.
+
+## What is not on the fast loop (unchanged)
+
+A kernel port (`boot.vs`, `slab_io.vs`, `vars.vs`, `program_runtime.vs`, `closures.vs`), a macro or emitter rule
+other code is compiled from, and a form the session refuses (`E` row) or the loader refuses (`X` row) take a probe
+pair (`:direct` link, about 6 min) or the landing. A program that defines its own macros runs through THE SESSION
+anyway (`vs run`).
+
+## Releases
+
+A landing (`docs/procedure.md` §3) is still the pair production: linkstream → `byform-link` → `byform-land` → copy
+the nine files → the change's own tests. It is not part of a lane.
