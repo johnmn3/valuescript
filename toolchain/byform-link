@@ -15,7 +15,11 @@ mkdir -p "$1" || { echo "byform-link: cannot make $1" >&2; exit 2; }
 WORK="$(cd "$1" && pwd)"; STREAM="$(cd "$2" && pwd)"
 [ -n "$WORK" ] && [ "$WORK" != / ] && [ -n "$STREAM" ] || { echo "byform-link: <work> / <stream> do not resolve" >&2; exit 2; }
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; VS="$REPO/vs"
-. "$HERE/price-guard"; price_guard link "$0" "$@"   # THE TWO-TIMES STOP (prices.tsv)
+# THE TWO-TIMES STOP (prices.tsv): a `:redef` link (the macro image, probe images) is its own leg, `link-redef` — the
+# :direct pair link's `link` row stopped the CLI's own macro-image link after its VALID image (2026-11-19, receipt
+# specs/eve-surface/receipts/macro-image-links.txt)
+if [ "${BYFORM_LINK_POLICY:-}" = redef ]; then . "$HERE/price-guard"; price_guard link-redef "$0" "$@"
+else . "$HERE/price-guard"; price_guard link "$0" "$@"; fi
 # THE DEV IMAGE IS LINKED ONCE PER LANDING (procedure.md §1 step 1) — a `:redef` link over records that differ from the
 # ones the shipped pair was landed from (its manifest's generation.sourceCommit) is a per-change relink: the old flow,
 # decommissioned 2026-11-18. A changed form goes into the RUNNING dev image through THE SESSION (§1 steps 2–3), never
