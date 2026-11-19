@@ -395,7 +395,8 @@
 #                             `why`: the backend frames as by default and prints `UNI-GAP <why>` at each of its gaps
 #   VS_EVE_STREAM             `0`: no SERVED STREAM (THE SERVED STREAM, below lib_roots) — a program that requires the
 #                             vendored eve composes eve's sources and compiles them in front of itself, as it did
-#                             before the stream; the A/B switch. Unset: the stream serves it (minted once per compiler)
+#                             before the stream; the A/B switch. Unset: the stream serves it (built from eve's
+#                             vendored records in records/, toolchain/eve-closure.txt — nothing of eve compiled)
 #   TMPDIR                    scratch: `-e`'s source, compile, run and test copies, preludes, windows, symbol tables
 #                             (default /tmp)
 #   VS_JAVA_SRC               THE JAVA PRELUDE's class tree (default <vsroot>/src; the self-test's fixture)
@@ -809,37 +810,35 @@ eve_internal_requirer() {   # <file> -> rc 0 when it may require eve.*
   done
   return 1
 }
-# ── THE SERVED STREAM (specs/eve-surface/EVE-IN-LANDING-PLAN.md §4: eve compiled once) ────────────────────────────────
+# ── THE SERVED STREAM (specs/eve-surface/EVE-IN-LANDING-PLAN.md E3/E4: eve VENDORED AS RECORDS) ──────────────────────
 # eve as a library was compiled PER PROGRAM: one eve.* require put eve's whole tree in front of the compile, through THE
 # SESSION (its sources define macros) — MEASURED 2026-11-18, pair 0bf7afd15f8981c7, a 4-core box: `flat1` 22 min 42 s to
-# compile, 20.6 s to run. THE SERVED STREAM compiles that closed set of sources ONCE per builder: the roots
-# src/vs/eve_stream.vs requires and everything they compose (eve's sources and adapters, vs.interop, the class files
-# their Java spellings load) go through THE SESSION one time, and its dump — the record stream a program's link takes —
-# is kept under <cache>/vs-hosts/eve-stream/<key>/ with its manifest (toolchain/served-stream: the sources by sha256, the
+# compile, 20.6 s to run. eve's closure (toolchain/eve-closure.txt: eve's sources and adapters, vs.interop, the class
+# files their Java spellings load — 128 sources) is VENDORED AS RECORDS in records/ (minted once by toolchain/eve-mint,
+# held by the provenance rule like the compiler's), and THE SERVED STREAM is those records as one run
+# (toolchain/served-stream records -> records.py evestream: closure order, each source's records in form order; nothing
+# compiled — seconds), kept under <cache>/vs-hosts/eve-stream/<key>/ with its manifest (the sources by sha256, the
 # namespaces, the macros, the form count). A program of VS's own trees whose require chain names a served namespace then
 #   - stops its chain there (lib_chain), composes none of the stream's sources (compose_argv drops them from its prelude:
-#     the stream is closed under requires, so nothing it holds needs a source that stays), takes the compile it would
-#     take without eve, and
+#     the closure is closed under requires), takes the compile it would take without eve, and
 #   - links the stream as run 0, its own runs numbered after it (compile_windowed).
 # Not served (the program composes eve's sources and compiles as before): a source that defines a macro of its own or
 # calls a served macro (an expansion needs the macro's fn in the running compiler — eve_stream_decide), VS_EVE_ROOT (work
-# on another eve tree), VS_EVE_STREAM=0 (the A/B switch, and the mint's own compile). The stream is this box's, built
-# on first need like the macro image (eve_stream_mint says so on stderr) and found by every later compile; it is rebuilt
-# when the builder, the roots, vendor/eve/PIN or a source it was compiled from changes (its key; files.sha256).
+# on another eve tree), VS_EVE_STREAM=0 (the A/B switch), and a records tree whose eve records do not match the sources
+# (evestream refuses a stale record: re-mint with toolchain/eve-mint). The stream is rebuilt when the records tree, the
+# closure list, vendor/eve/PIN or a source changes (its key; files.sha256).
 # THE INTERNAL EVE holds: lib_path answers an eve.* namespace only for an internal requirer, before any of this is asked.
 EVE_STREAM_ROOTS="$VSROOT/src/vs/eve_stream.vs"
-# The key names what the stream's bytes are a function of: the compiler that wrote them — THE SESSION's image, which is a
-# link of the tree's records and nothing else (MEASURED 2026-11-18: the macro images of the pairs 957a9f002edca167 and
-# 0bf7afd15f8981c7 over one records tree are one file, sha 834b016f91c8f004), so the records tree's git id, as macro_image
-# keys its image (a tree with no git: the builder's sha256) — the roots, and the eve pin. A landing that changes no record
-# keeps the stream.
-eve_stream_dir() {   # -> where the stream of this compiler and these roots lives (present or not); rc 1: no stream in this posture
-  [ "${VS_EVE_STREAM:-0}" = 1 ] && [ -z "${VS_EVE_ROOT:-}" ] && [ -z "${VS_CLI_SESSION_IMAGE:-}" ] || return 1
-  [ -f "$EVE_STREAM_ROOTS" ] && [ -f "$VSROOT/vendor/eve/PIN" ] && [ -f "$ARTIFACT" ] || return 1
+EVE_STREAM_LIST="$VSROOT/toolchain/eve-closure.txt"
+# The key names what the stream's bytes are a function of: the records tree (its git id; a tree with no git: the
+# builder's sha256), the closure list and the eve pin.
+eve_stream_dir() {   # -> where the stream of these records lives (present or not); rc 1: no stream in this posture
+  [ "${VS_EVE_STREAM:-1}" != 0 ] && [ -z "${VS_EVE_ROOT:-}" ] && [ -z "${VS_CLI_SESSION_IMAGE:-}" ] || return 1
+  [ -f "$EVE_STREAM_LIST" ] && [ -d "$VSROOT/records" ] && [ -f "$VSROOT/vendor/eve/PIN" ] && [ -f "$ARTIFACT" ] || return 1
   local rid; rid="$(git -C "$VSROOT" rev-parse HEAD:records 2>/dev/null)"
   printf '%s/vs-hosts/eve-stream/%s\n' "${XDG_CACHE_HOME:-$HOME/.cache}" \
-    "$( { if [ -n "$rid" ]; then echo "$rid"; else sha256sum < "$ARTIFACT"; fi
-          sha256sum < "$EVE_STREAM_ROOTS"; sha256sum < "$VSROOT/vendor/eve/PIN"; } | sha256sum | cut -c1-24)"
+    "$( { echo records-v1; if [ -n "$rid" ]; then echo "$rid"; else sha256sum < "$ARTIFACT"; fi
+          sha256sum < "$EVE_STREAM_LIST"; sha256sum < "$VSROOT/vendor/eve/PIN"; } | sha256sum | cut -c1-24)"
 }
 eve_stream_ready() {   # -> the stream's directory when it stands and every source it was compiled from is unchanged
   local d; d="$(eve_stream_dir)" || return 1
@@ -847,25 +846,17 @@ eve_stream_ready() {   # -> the stream's directory when it stands and every sour
   ( cd "$VSROOT" && sha256sum -c --quiet "$d/files.sha256" > /dev/null 2>&1 ) || return 1
   printf '%s\n' "$d"
 }
-# eve_stream_mint — the stream compiled into its directory: the roots through THE SESSION (compile_session, the prelude
-# staged whole — the posture eve's sources were measured in — stopping at its dump: VS_SESSION_DUMP_TO), then the
-# manifest. Built in a scratch directory beside its place and moved in whole, so two compiles minting at once both end
-# with one. rc 1, the reason on stderr, when the session does not reach its dump (the program then compiles as before)
+# eve_stream_mint — the stream from the vendored records into its directory (served-stream records). Built in a scratch
+# directory beside its place and moved in whole, so two compiles minting at once both end with one. rc 1, the reason on
+# stderr, when the records do not make a stream (the program then compiles as before)
 eve_stream_mint() {
   local d w rc
   d="$(eve_stream_dir)" || return 1
   mkdir -p "$(dirname "$d")" && w="$(mktemp -d "$d.mint.XXXXXX")" || return 1
-  echo "vs: compiling eve's stream for this builder, once (eve's closure through THE SESSION; 1,362 s on a 4-core box, 2026-11-18): $d" >&2
-  ( VS_EVE_STREAM=0 VS_EVE_STREAM_USE="" VS_SESSION_DUMP_TO="$w/stream" VS_SESSION_DUMP_MAP="$w/pre.map" \
-      VS_SOURCE_DIR="$(dirname "$EVE_STREAM_ROOTS")" compile_session "$EVE_STREAM_ROOTS" ) > "$w/mint.log" 2>&1; rc=$?
-  if [ "$rc" = 0 ] && [ -s "$w/stream/p.rec" ] && [ -s "$w/pre.map" ]; then
-    python3 "$VSROOT/toolchain/served-stream" manifest "$w/stream" "$VSROOT" "$w/pre.map" >> "$w/mint.log" 2>&1 || rc=1
-  else
-    [ "$rc" != 0 ] || rc=1
-  fi
+  python3 "$VSROOT/toolchain/served-stream" records "$VSROOT/records" "$w/stream" "$VSROOT" > "$w/mint.log" 2>&1; rc=$?
   if [ "$rc" != 0 ]; then
     cp "$w/mint.log" "$d.log" 2>/dev/null
-    echo "vs: eve's stream did not compile (rc $rc): $d.log" >&2; grep -E '^(E|X) ' "$w/mint.log" | head -3 >&2
+    echo "vs: eve's records make no stream (rc $rc): $d.log" >&2; tail -3 "$w/mint.log" >&2
     rm -rf "$w"; return 1
   fi
   cp "$w/mint.log" "$w/stream/mint.log"
@@ -886,10 +877,6 @@ eve_stream_decide() {
   [ -f "$file" ] || return 0
   eve_stream_dir > /dev/null || return 0
   if ! d="$(eve_stream_ready)"; then
-    [ "$file" = "$EVE_STREAM_ROOTS" ] && return 0
-    # under a bound (`vs test`'s per-file compile, VS_EVE_STREAM_MINT=0) no stream is built: the bound would cut it
-    # short for every file in turn. `scripts/vs-wasm-leg --eve-stream-build` builds it beforehand
-    [ "${VS_EVE_STREAM_MINT:-1}" != 0 ] || return 0
     # no stream yet: mint one when this program composes a source of the eve tree (the walk it pays today)
     lib_chain "$file" 2>/dev/null | grep -qF -- "$(cd "$VSROOT/vendor/eve" && pwd)/" || return 0
     eve_stream_mint || return 0
@@ -3193,8 +3180,8 @@ test_one() {
     return 0
   fi
   # THE SERVED STREAM: decided here, before the chain is walked and outside the compile's bound (the bounded child
-  # inherits the answer); a test never builds the stream — the bound would cut the build short for every file in turn
-  VS_EVE_STREAM_MINT=0 eve_stream_decide "$t/$base"
+  # inherits the answer); the stream is built from the records when absent (seconds)
+  eve_stream_decide "$t/$base"
   argv=(); while IFS= read -r w; do argv+=("$w"); done < <(compose_argv compile "$t/$base")
   if out="$(missing_ns_row "$t/$base" 2>&1)"; [ -n "$out" ]; then
     rc=75                                      # THE ABSENT NAMESPACE: the compile's refusal row, no module
@@ -4417,13 +4404,13 @@ case "${1:-}" in
   --print-argv) shift
                 [ $# -ge 2 ] || die "--print-argv needs <mode> <file>" 2
                 compose_argv "$1" "$2"; exit 0 ;;
-  --eve-stream-build)   # THE SERVED STREAM built now when it is absent or stale (no bound: ~23 min); rc 0 when it stands
+  --eve-stream-build)   # THE SERVED STREAM built now from the vendored records when absent or stale; rc 0 when it stands
                 check_env
                 eve_stream_dir > /dev/null || die "--eve-stream-build: no stream in this posture (VS_EVE_STREAM=0, VS_EVE_ROOT, VS_CLI_SESSION_IMAGE)" 2
                 eve_stream_ready > /dev/null || eve_stream_mint || exit 1
                 exec "$0" --eve-stream ;;
   --eve-stream) shift   # THE SERVED STREAM's state on this box, and whether <file>'s compile is served by it; mints nothing
-                d="$(eve_stream_dir)" || { echo "eve-stream: NONE (VS_EVE_STREAM=0, VS_EVE_ROOT or VS_CLI_SESSION_IMAGE is set, or the tree has no roots / pin)"; exit 1; }
+                d="$(eve_stream_dir)" || { echo "eve-stream: NONE (VS_EVE_STREAM=0, VS_EVE_ROOT or VS_CLI_SESSION_IMAGE is set, or the tree has no records / closure list / pin)"; exit 1; }
                 if r="$(eve_stream_ready)"; then
                   echo "eve-stream: READY $r · sources $(wc -l < "$r/files.sha256") · namespaces $(wc -l < "$r/namespaces") · macros $(wc -l < "$r/macros") · forms $(cat "$r/forms")"
                 else

@@ -1,0 +1,41 @@
+vs-record 1
+name eve.host/unchecked-int
+source vendor/eve/adapters/core/vs/src/eve/host.vs
+span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+module meta meta.wasm sha256:add48b6143571e888bb9b267235436d48cfacc3a30f77ddf4ed3e400c3ddb74d 546 kind=0
+module meta.1 meta.1.wasm sha256:8e8216ff79b1e6fca62f06ad172513f91a8cfcfbd345a6eec37512dfb715932d 773 kind=0
+module meta.2 meta.2.wasm sha256:add48b6143571e888bb9b267235436d48cfacc3a30f77ddf4ed3e400c3ddb74d 546 kind=0
+module meta.3 meta.3.wasm sha256:82bfd782f1f66f865c1a180babd08b7c1410afe73e3c8f9d97e6fb4144781c71 457 kind=0
+module fn fn.wasm sha256:b783a54112fdc189de860c393ff0c98321bf3c1695ad8b8b4fdb9daa75a079b9 530 kind=1
+leaf meta 0 "\x01vaeve.host/unchecked-int"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.host/unchecked-int"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.host"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01unchecked-int"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01&"
+leaf meta.1 10 "\x01args"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "\x02:macro"
+leaf meta.1 14 "zipmap"
+leaf meta.1 15 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.host/unchecked-int"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.host/unchecked-int"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf fn 0 "\x01clojure.core\x00unchecked-int"
+leaf fn 1 "cons"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

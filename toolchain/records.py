@@ -469,6 +469,11 @@ def parse_rows(path):
         if len(f) >= 2 and len(f[0]) == 1 and f[0] in 'VCNTDKYEISRJ': rows.append(f)
     return rows
 
+def unit_name(n):
+    """a K row's unit name: a defmacro's unit is named by its var leaf, `\x01va<ns>/<name>` (the canonical var marker)
+    — the definition's name is what follows the marker (MEASURED: 62 of eve's macros were written as records/%01va<ns>/)"""
+    return n[3:] if n.startswith('\x01va') else n
+
 def units_of(sdir, out, reqsrc, every=False):
     """the definitions a session's dump holds, by its rows: [{name, source, r0, nr, span, deps}] — for each source the
     units of its LATEST load (a C row answers with the earlier entry's records); with every (THE SESSION's per-form
@@ -480,7 +485,7 @@ def units_of(sdir, out, reqsrc, every=False):
         if tag == 'Y': ys.setdefault(int(f[1]), []).append((f[7], int(f[2])))
         elif tag == 'J': js.setdefault(int(f[1]), []).append(f[7])   # THE TEMPLATE EDGE: a template the form inlined
         elif tag == 'K':
-            r0, nr, s, e, j, nd = map(int, f[1:7]); kinfo[r0] = dict(name=f[7], r0=r0, nr=nr, s=s, e=e, deps=ys.pop(r0, []))
+            r0, nr, s, e, j, nd = map(int, f[1:7]); kinfo[r0] = dict(name=unit_name(f[7]), r0=r0, nr=nr, s=s, e=e, deps=ys.pop(r0, []))
         elif tag == 'D': req_end[int(f[1])] = int(f[6])
         elif tag == 'C': c_by_req.setdefault(int(f[1]), []).append((int(f[4]), int(f[3]), f[7]))
     starts = {}; prev = 0
@@ -1114,6 +1119,54 @@ def cmd_linkstream(root, outd):
         for n in unmatched: print(f'RECORDS-LINKSTREAM-STALE {n} (span matches no form of the current source)')
         raise SystemExit(f'linkstream: {len(unmatched)} stale records — re-mint their files before linking')
 
+def cmd_evestream(root, outd):
+    """eve's vendored records as ONE run, a program link's run 0 (EVE-IN-LANDING-PLAN E4; toolchain/served-stream's
+    stream directory: p.rec + m<k>.wasm): EVE_ORDER's sources in closure order, each source's records by their form's
+    position in the CURRENT source (linkstream's rule), every definition its own form number so the statements run in
+    load order. Nothing is compiled. A record whose span matches no form of its current source is refused, as at
+    linkstream. Also writes `names` (the definitions, one a line) and `macros` (a definition one of whose leaves is the
+    :macro keyword, prog-h-def-meta!'s map — the served-stream manifest's rule)"""
+    os.makedirs(outd, exist_ok=True)
+    by_src = {}
+    for _, _, d in all_defs(root):
+        r = read_record(d)
+        if r['source'] in EVE_ORDER and r['link'] not in KERNEL_LINKS: by_src.setdefault(r['source'], []).append((d, r))
+    missing = [s for s in EVE_ORDER if s not in by_src]
+    if missing: raise SystemExit(f'evestream: no records for {len(missing)} closure sources (first {missing[0]}) — eve-mint them')
+    rec = bytearray(); k = 0; form = 0; clos = []; unmatched = []; names = []; macros = []
+    for src in EVE_ORDER:
+        defs = by_src[src]
+        order = {sha(f): i for i, f in enumerate(split_forms(open(os.path.join(REPO, 'vs', src), 'rb').read()))}
+        def dig_of(r): return r['span'].split(':', 1)[1] if r['span'] else None
+        defs.sort(key=lambda dr: (0, order[dig_of(dr[1])], dr[1]['name']) if dig_of(dr[1]) in order else (1, 0, dr[1]['name']))
+        for d, r in defs:
+            if dig_of(r) not in order: unmatched.append(r['name'])
+            mac = False
+            for m, mod, lv, sites in def_modules(d, r):
+                nm = (m.get('cid') or (r['name'] if m['kind'] in (1, 2, 3, 4) else '')).encode('latin1')
+                rec += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
+                for g, leaf in enumerate(lv):
+                    rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
+                    if leaf in (b'\x02:macro', b':macro'): mac = True
+                rec += enc_u(len(mod))
+                open(os.path.join(outd, f'm{k}.wasm'), 'wb').write(mod); k += 1
+                if m.get('cid'): clos.append((m['cid'], m['capc'], m['argc']))
+            names.append(r['name'])
+            if mac and '/__form' not in r['name']: macros.append(r['name'])
+            form += 1
+    rec += enc_u(2) + enc_u(len(clos))
+    for cid, a, c in clos: x = cid.encode('latin1'); rec += enc_u(len(x)) + x + enc_u(a) + enc_u(c)
+    rec += enc_u(0)
+    if unmatched:
+        for n in unmatched[:20]: print(f'RECORDS-EVESTREAM-STALE {n} (span matches no form of the current source)')
+        raise SystemExit(f'evestream: {len(unmatched)} stale records — re-mint their files (toolchain/eve-mint)')
+    open(os.path.join(outd, 'p.rec'), 'wb').write(rec)
+    open(os.path.join(outd, 'names'), 'w').write(''.join(n + '\n' for n in names))
+    open(os.path.join(outd, 'macros'), 'w').write(''.join(n + '\n' for n in macros))
+    open(os.path.join(outd, 'forms'), 'w').write(f'{form}\n')
+    print(f'RECORDS-EVESTREAM: {outd} · sources {len(EVE_ORDER)} · {form} definitions · {k} modules · '
+          f'closures {len(clos)} · macros {len(macros)} · p.rec {len(rec)} B')
+
 def resolve_dep(root, text):
     """a dependency's text -> the ONE definition whose record a stamp names (compile edges: the session's dependency
     record holds qualified names): the name itself, else — a bare name — the language namespace's (vs.core)"""
@@ -1459,6 +1512,7 @@ if __name__ == '__main__':
         names = [l.strip() for l in open(rest[0][1:])] if rest and rest[0].startswith('@') else rest
         cmd_stream(a[1], a[2], names, ex)
     elif a[0] == 'linkstream': cmd_linkstream(a[1], a[2])
+    elif a[0] == 'evestream': cmd_evestream(a[1], a[2])
     elif a[0] in ('closure', 'keepset'): cmd_keepset(a[1], a[2], a[4] if len(a) > 4 and a[3] == '--out' else None)
     elif a[0] == 'restream': cmd_restream(a[1], a[2], a[3], *(a[4:5]))
     elif a[0] == 'seal': sys.exit(cmd_seal(a[1], a[2], a[3], a[4], a[5] if len(a) > 5 else None))

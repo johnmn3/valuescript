@@ -1,0 +1,17 @@
+vs-record 1
+name eve.host/locking
+source vendor/eve/adapters/core/vs/src/eve/host.vs
+span sha256:9b38bf8efb9053cf0add5e5423f53b12828deb316708c0771ec90529ee8aa447 267
+module fn fn.wasm sha256:80c3ae246f2d3247788215b4cfbd358632176b5044a7c55a558fba46fc646bea 742 kind=1
+leaf fn 0 "lock"
+leaf fn 1 "gensym"
+leaf fn 2 "\x01let"
+leaf fn 3 "\x01eve.host\x00lock!"
+leaf fn 4 "list"
+leaf fn 5 "\x01try"
+leaf fn 6 "\x01do"
+leaf fn 7 "cons"
+leaf fn 8 "\x01finally"
+leaf fn 9 "\x01eve.host\x00unlock!"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

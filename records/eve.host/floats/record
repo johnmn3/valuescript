@@ -1,0 +1,41 @@
+vs-record 1
+name eve.host/floats
+source vendor/eve/adapters/core/vs/src/eve/host.vs
+span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+module meta meta.wasm sha256:261c26380105abcb2da5970bd2f481af416b3a438309d06113bdc15390c7ea74 539 kind=0
+module meta.1 meta.1.wasm sha256:e46071d7eb2e77f065b0b1059a1d746c406241d51ee6363675466f3d6ced7a0b 759 kind=0
+module meta.2 meta.2.wasm sha256:261c26380105abcb2da5970bd2f481af416b3a438309d06113bdc15390c7ea74 539 kind=0
+module meta.3 meta.3.wasm sha256:9ee62addf1d422b9c039a9b0704e2da1578fb28ed4928c798c26506a7fcef736 450 kind=0
+module fn fn.wasm sha256:a472fca0f2b7effe193a86e25edb095dee1c1fe7c04fd1e2583f1e41d8c4fa38 523 kind=1
+leaf meta 0 "\x01vaeve.host/floats"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.host/floats"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.host"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01floats"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01&"
+leaf meta.1 10 "\x01args"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "\x02:macro"
+leaf meta.1 14 "zipmap"
+leaf meta.1 15 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.host/floats"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.host/floats"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf fn 0 "\x01clojure.core\x00floats"
+leaf fn 1 "cons"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

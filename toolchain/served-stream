@@ -16,6 +16,10 @@ A stream directory holds
                                                               dump and the composed prelude's piece map
   served-stream join <out.rec> <stream dir> <p.rec>...        the link's stream: the served stream's p.rec, then each
                                                               program run's, its forms numbered after the runs before
+  served-stream records <records root> <stream dir> <tree root>
+                                                              the stream from eve's VENDORED RECORDS (records.py
+                                                              evestream: toolchain/eve-closure.txt's sources, nothing
+                                                              compiled), then files.sha256 and namespaces
   served-stream calls-macro <stream dir> <file>...            rc 0 when a file's code calls a served macro through an
                                                               alias or a refer of its namespace (the files named on
                                                               stdout), rc 1 when none does
@@ -106,6 +110,22 @@ def cmd_manifest(sdir, root, premap):
     return 0
 
 
+def cmd_records(rroot, sdir, root):
+    R = records()
+    R.cmd_evestream(rroot, sdir)
+    nss = []
+    with open(os.path.join(sdir, 'files.sha256'), 'w', encoding='utf-8') as f:
+        for src in R.EVE_ORDER:
+            b = open(os.path.join(root, src), 'rb').read()
+            f.write(f'{hashlib.sha256(b).hexdigest()}  {src}\n')
+            for n in ns_names(b.decode('utf-8', 'replace')):
+                if n not in nss:
+                    nss.append(n)
+    open(os.path.join(sdir, 'namespaces'), 'w', encoding='utf-8').write(''.join(n + '\n' for n in nss))
+    print(f'SERVED-STREAM: {sdir} · from records · files {len(R.EVE_ORDER)} · namespaces {len(nss)}')
+    return 0
+
+
 def cmd_join(out, sdir, precs):
     R = records()
     base = int(open(os.path.join(sdir, 'forms')).read())
@@ -176,6 +196,8 @@ def cmd_calls_macro(sdir, files):
 def main(argv):
     if len(argv) >= 5 and argv[1] == 'manifest':
         return cmd_manifest(argv[2], argv[3], argv[4])
+    if len(argv) >= 5 and argv[1] == 'records':
+        return cmd_records(argv[2], argv[3], argv[4])
     if len(argv) >= 4 and argv[1] == 'join':
         return cmd_join(argv[2], argv[3], argv[4:])
     if len(argv) >= 3 and argv[1] == 'calls-macro':
