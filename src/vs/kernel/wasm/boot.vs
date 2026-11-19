@@ -14847,7 +14847,15 @@
                             (wasm/if (wasm/i32-load ss :offset 1504)
                               ldn
                               (ses_defmacro_p pf))
-                            (wasm/< (wasm/+ pfi 1) pnf))
+                            ;; … with a form after it — or, under THE MACROS POSTURE, the request's LAST form too: an
+                            ;; `eval` request's own ses_exec runs its last form at the request's end, but a compile's
+                            ;; `load` runs nothing then, so a defmacro ending a file was never loaded and a LATER request's
+                            ;; expansion of it stopped `macroexpand: the macro <ns>/<m> is not loaded`. MEASURED before
+                            ;; (builder 8bbdcdae0bea3ea7's macro image, EVE-IN-LANDING-PLAN §4 E3): (ns ra.lib) (defmacro
+                            ;; twice …) (defmacro plus1 …) loaded, then a request using rl/twice answered and rl/plus1
+                            ;; stopped so; eve's closure loaded a file per request stopped at eve.host/field (the last
+                            ;; defmacro of eve/host.vs) and eve.deftype-proto.macros/register-eve-type!
+                            (wasm/bit-or (wasm/i32-load ss :offset 1504) (wasm/< (wasm/+ pfi 1) pnf)))
                  (wasm/i32-store ss prc :offset 1412)
                  (wasm/if (wasm/i32-load ss :offset 1504)
                    (wasm/do
