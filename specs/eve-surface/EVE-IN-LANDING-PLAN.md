@@ -499,3 +499,14 @@ rows (§4 session 3, at.vs/mxp) — loading the closure ONE FILE PER REQUEST in 
 `records.py write <dump> <rows> <root> <rid>=<logical>…` (the harvest's own write step, toolchain/session-start.py
 mode_harvest) maps each request's records to its source. Next unit: that driver (tooling: bash/Python), into a scratch
 records root, `records.py check` clean; then CORPUS_ORDER / byform-land CORPUS / docs; then the landing (E4).
+**E3, step 4 (12:16–12:45 AM ET):** option A of the provenance decision (operator: "A") — the compiler's thirteen
+re-minted serially by the current builder into a fresh root (805 s, shared box): 5,973 records, minter 8bbdcdae0bea3ea7
+on all, check stale 0; against the tree, 1,494 differ only in `pos`, ONE in output — vs.jit.runtime-abi/wuni-module-for
+no longer inlines vs.wasm.backend/gap-why? (the tree's record, minted in a session where backend was loaded, inlined a
+cross-file callee; the per-file mint calls it) — taken as minted. `toolchain/eve-mint` over the 128 (one file per
+request, macro image, `lazy macros`): defcore / extend-default and the eve/deftype family load, but a macro REFERRED
+from another request's namespace is not found — `eve.host/field` and `eve.deftype-proto.macros/register-eve-type!`,
+both `(:require [… :refer [field …]])`, at alloc.cljc / vec.cljc / map.cljc (32 E rows); inside ONE request (the CLI's
+whole-prelude compile) they resolve. Two ways on: fix the session's cross-request macro refer (a compiler unit, probe +
+landing), or load the closure as ONE request as the CLI does and let `records.py write` split its records by the
+prelude's piece map (tooling only).
