@@ -424,23 +424,37 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
 - **Restarts.** The container restarted twice (6:33 PM ET; ~7:34 PM ET; cause: don't know), each killing the eve
   probes in flight; nothing committed was lost. Before the second, mxp and mxp2 on the landed pair had compiled 2,952 /
   2,958 roots with 0 E rows (past EveVector); from here they run one at a time.
-- **D14 — the next boundary: the program link's capacity. NOT fixed; which table is UNVERIFIED.** at.vs through the
-  plain CLI on the landed pair, prelude staged whole (7:47–8:40 PM ET, alone, 3,172 s): the compile is CLEAN — 3,588
-  prelude forms and the file's 13, 0 E rows, the dump written (11,024 records: 5,409 kind 1, 1,039 kind 2, 4,576 kind
-  0; 2,469 `clo-` rows) — and the program link (`pairlink` over the landed core) exits **83** with only `S 0 0 0 0` on
-  its stderr: boot.vs `die 83`, a full link table. Four checks raise it: the row table (lk_rowadd: ≥ 8,192 program
-  rows, or the template's base + rows ≥ 16,384 — the core's template carries 8,165 roots), the direct-call sites
-  (≥ 262,144) and the shaping adapters (≥ 4,096, two sites). The row table is the likely one (one row per fn and
-  closure); a stderr line naming the table before `die 83` is the first step. The link's other tables are sized for
-  the same scale (program fn defs `die 115` ≥ 8,192, canonical leaves `die 116`, zero-param entries `die 118`), so
-  raising one is a design unit of boot.vs's link — a kernel change, a probe pair, a landing. THE SERVED STREAM links
-  the same closure as run 0 and meets the same limit: scoreboard 1 is blocked on D14 too.
+- **D14 — the program link's direct-call-site table; CAUSE and FIX, LANDED** (`bb0778819`, builder `8bbdcdae0bea3ea7`,
+  core `7f4f26345c71f365`; from `2537855e1` → `57746e538`, boot `lk_dinit` / `lk_dsite` / `lk_rewrite` / `pl_canon`).
+  at.vs through the plain CLI, prelude staged whole (7:47–8:40 PM ET, alone, 3,172 s): the compile CLEAN — 3,588
+  prelude forms + 13, 0 E rows, 11,024 records — and the program link exited 83 (`S 0 0 0 0`). Four `die 83` sites
+  share the code; a scratch copy of the pair with each given its own code (wasm2wat → the four `i32.const 83; call
+  <die>` → 83…86 → wat2wasm, run as the linker over the sealed template) named the DIRECT-CALL-SITE table (L+800,
+  262,144 sites × 32). The same scratch pair with that table 4× linked at.rec over the full artifact — rc 0,
+  24,103,184 B, 145 s — and **the program RAN**: rc 0, 31 s, its 18 AT rows printed. The landed form grows the table
+  on demand, so a program under 262,144 sites links exactly as before: `lk_dinit` keeps the capacity in the word before
+  the table; `lk_rewrite`, before it takes its output position at the arena's bump, doubles the table when the body
+  could pass it (a call site is ≥ 2 bytes: ≤ (e − s)/2 sites a body), up to 4,194,304 sites; `lk_dsite` checks the
+  bound; both header reads are guarded on the table existing. Four lands to get there — each refusal a gate doing its
+  job, each fixed at the producer, none reached the tree: `2537855e1` (the 4× table up front) SPEED-GATE STOP, ratio
+  1.04 on samples spread wider than the tolerance (new 8.49 / 8.72 / 8.49, previous 8.57 / 8.96 / 8.13); `82e7b5a7b`
+  (grown inside `lk_dsite`) linked at.rec to an out-of-bounds read — `lk_rewrite` writes a body at the bump before
+  claiming it, and the grown block was those bytes; `768a90709` could not compile the speed probe — a header read where
+  no table exists yet (`0xfffffff8`); `57746e538` landed: SPEED-GATE 8.70 s against 9.76 s, ratio 0.89 PASS, the core's
+  walk `E 6705 261515 0 0`, and at.rec relinked over the landed artifact (rc 0, 24,103,184 B, 139 s) RAN (rc 0, its 18
+  AT rows byte-identical to the scratch pair's). Charged: three link + land rounds, 1,653 s. A phantom avoided: by hand
+  the minimal core left 38 `vs.core/prog-h-*` names unresolved; the CLI links over `core-modules need`'s `rx+lib`
+  variant, which carries them — not a defect.
+- **at.vs's rows** (the first eve probe to RUN; `AT-MAKE :ok class eve.atom.MmapAtom`): `eve.core/-deref` answers on an
+  eve atom; vs.core's `deref` / `swap!` / `reset!` / `compare-and-set!` / watches / validators do not route to it
+  (`deref: not an atom or volatile`), and `eve.core/-swap!` / `-reset!` find no implementation for `MmapAtom` — the S3
+  facade question at.vs exists to measure (specs/eve-surface/IMPL-PLAN.md S3), not a compile or link boundary.
 
-**Scoreboard at the end of session 3** (the landed pair `625e97625ced596e`):
+**Scoreboard before D14** (the landed pair `625e97625ced596e`; superseded by the scoreboard after D14, below):
 1. eve-program compile time — **not measured as a served compile** (D14 blocks the stream's link). The whole closure's
    session compile through the plain CLI: at.vs 3,172 s end to end alone (compile + dump; the link refused).
 2. plain-program compile vs the speed gate — **PASS, 10.96 s against 11.16 s, ratio 0.98** (tolerance 1.034).
-3. blocked probes printing rows — **0 of 3.** mxp / mxp2 / at now COMPILE CLEAN (0 E rows through every form: on img4
+3. blocked probes printing rows — **0 of 3** then. mxp / mxp2 / at now COMPILE CLEAN (0 E rows through every form: on img4
    with the whole prelude, and at.vs on the landed pair through the plain CLI); none links (D14).
 4. a user `eve.*` require refused rc 75 — **held**, measured on the landed pair: a program outside the tree requiring
    `eve.map` → rc 75, `X 2 0 0 Could not locate eve/map.vs … (required by s4.vs)`.
