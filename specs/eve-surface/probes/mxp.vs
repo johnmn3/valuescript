@@ -1,9 +1,12 @@
 ;; S1 (specs/eve-surface/IMPL-PLAN.md): the matrix's 55 routes over eve's PERSISTENT values — eve.map/hash-map and
 ;; eve.vec/eve-vec — each against the plain value. On the JVM each row reads MX-OK. Rows compare with = against the plain
 ;; answer. Runs through THE SESSION (eve defines macros).
-(ns mxp.main (:require [eve.map :as em] [eve.vec :as ev]))
-(def m {:a 1 :b 2}) (def h (em/hash-map :a 1 :b 2))
-(def v [1 2 3]) (def w (ev/eve-vec [1 2 3]))
+;; eve's construction law (eve deftype_proto/alloc.cljc no-domain-context!, 2026-11-11): eve data is built inside a swap!
+;; or an explicit domain context — at the top level `(em/hash-map …)` throws :no-domain-context on the JVM as here
+;; (MEASURED, eve aac940b), so the two values are built under one: the process's own domain bound as the domain sio.
+(ns mxp.main (:require [eve.map :as em] [eve.vec :as ev] [eve.deftype-proto.data :as d] [eve.deftype-proto.alloc :as alloc]))
+(def m {:a 1 :b 2}) (def h (binding [d/*domain-sio* (alloc/default-sio)] (em/hash-map :a 1 :b 2)))
+(def v [1 2 3]) (def w (binding [d/*domain-sio* (alloc/default-sio)] (ev/eve-vec [1 2 3])))
 (println "MXP-START" (some? h) (some? w))
 
 (def rows
