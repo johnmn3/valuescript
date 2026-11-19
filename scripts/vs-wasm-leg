@@ -831,7 +831,7 @@ eve_internal_requirer() {   # <file> -> rc 0 when it may require eve.*
 EVE_STREAM_ROOTS="$VSROOT/src/vs/eve_stream.vs"
 EVE_STREAM_LIST="$VSROOT/toolchain/eve-closure.txt"
 # The key names what the stream's bytes are a function of: the records tree (its git id; a tree with no git: the
-# builder's sha256), the closure list and the eve pin.
+# builder's sha256), the closure list, the eve pin, and the tools that write it (records.py, served-stream).
 eve_stream_dir() {   # -> where the stream of these records lives (present or not); rc 1: no stream in this posture
   # (built from records, the stream does not depend on THE SESSION's image: VS_CLI_SESSION_IMAGE leaves it on)
   [ "${VS_EVE_STREAM:-1}" != 0 ] && [ -z "${VS_EVE_ROOT:-}" ] || return 1
@@ -839,7 +839,8 @@ eve_stream_dir() {   # -> where the stream of these records lives (present or no
   local rid; rid="$(git -C "$VSROOT" rev-parse HEAD:records 2>/dev/null)"
   printf '%s/vs-hosts/eve-stream/%s\n' "${XDG_CACHE_HOME:-$HOME/.cache}" \
     "$( { echo records-v1; if [ -n "$rid" ]; then echo "$rid"; else sha256sum < "$ARTIFACT"; fi
-          sha256sum < "$EVE_STREAM_LIST"; sha256sum < "$VSROOT/vendor/eve/PIN"; } | sha256sum | cut -c1-24)"
+          sha256sum < "$EVE_STREAM_LIST"; sha256sum < "$VSROOT/vendor/eve/PIN"
+          cat "$VSROOT/toolchain/records.py" "$VSROOT/toolchain/served-stream" | sha256sum; } | sha256sum | cut -c1-24)"
 }
 eve_stream_ready() {   # -> the stream's directory when it stands and every source it was compiled from is unchanged
   local d; d="$(eve_stream_dir)" || return 1
@@ -888,14 +889,14 @@ eve_stream_decide() {
   if [ ! -s "$t" ]; then rm -f "$t"; return 0; fi   # its chain reaches no served eve.* namespace: not an eve program
   rm -f "$t"
   export VS_EVE_STREAM_USE="$d"
-  # a macro of its own, or a served macro called: the expansion needs the macro's fn in the running compiler — THE
-  # SESSION, with eve's records INSTALLED there (its eve.vsrb, `inst`: under THE MACROS POSTURE the install runs them, so
-  # eve's defmacros publish their Vars), never eve's sources compiled. compile_session reads VS_EVE_STREAM_SESSION
-  if grep -qE '(^|[^"])\(defmacro([[:space:]]|$)' "$file" "${rest[@]}" 2>/dev/null \
-     || python3 "$VSROOT/toolchain/served-stream" calls-macro "$d" "$file" "${rest[@]}" > /dev/null 2>&1; then
-    [ -s "$d/eve.vsrb" ] || { export VS_EVE_STREAM_USE=""; return 0; }
-    export VS_EVE_STREAM_SESSION=1
-  fi
+  # EVERY eve program compiles in THE SESSION with eve's records INSTALLED (its eve.vsrb, `inst`; never eve's sources):
+  # under THE MACROS POSTURE the install runs them, so eve's defmacros publish their Vars, and it registers each rest
+  # def's shape (va:+name, from the bundle's arm counts), so the program's calls of eve's variadic fns pack as eve's own
+  # compiled callers do. MEASURED before (the windowed compile over the served stream, landing e85fc396a): a compile
+  # that never saw eve's analysis passed `(ea/atom 0)`'s 0 as eve.atom/atom's rest — and the link cannot repair it (a
+  # compiled caller and an uninformed one call the same name at the same count). compile_session reads it
+  [ -s "$d/eve.vsrb" ] || { export VS_EVE_STREAM_USE=""; return 0; }
+  export VS_EVE_STREAM_SESSION=1
 }
 eve_stream_has_ns() {   # <ns> -> rc 0 when the compile in hand is served and the stream carries <ns>
   [ -n "${VS_EVE_STREAM_USE:-}" ] && grep -qxF -- "$1" "$VS_EVE_STREAM_USE/namespaces" 2>/dev/null || return 1

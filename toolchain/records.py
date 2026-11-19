@@ -970,8 +970,10 @@ def cmd_stamps(root):
 
 # ── bundle / stream / keepset ──────────────────────────────────────────────────────────────────────────────────────
 def mod_kind(m):
-    """a module's kind in a stream or bundle: a fn def whose last param is a packed rest (rest=1) is kind 5"""
-    return 5 if m.get('rest') and m.get('kind') == 1 else m['kind']
+    """a module's kind in a stream or bundle — its record's: a rest def (rest=1) rides the bundle's tag 10 (the arm count
+    | 65536), which `inst` reads to register its va: shape for the session's callers. Never kind 5: the link cannot
+    tell a caller that packs from one that does not, and shaping every call packed eve's own calls twice"""
+    return m['kind']
 
 def mod_name(m, r):
     """the name a module is linked and installed under: a lifted closure's cid; a definition's own name (`fname=`, when
@@ -1033,7 +1035,7 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False):
             for leaf, ss in zip(lv, sites):
                 b += enc_u(len(leaf)) + leaf + enc_u(len(ss)) + b''.join(enc_u(o) for o in ss)
             b += enc_u(len(mod)) + mod; nrec += 1; nleaf += len(lv)
-            if m.get('arity'): b += enc_u(10) + enc_u(m['arity'])   # THE ARMS: the arm count (+ 64), boot ses_install's tag 10
+            if m.get('arity'): b += enc_u(10) + enc_u(m['arity'] | (0x10000 if m.get('rest') else 0))   # THE ARMS: the arm count (+ 64), | 65536 a rest def; boot ses_install's tag 10
         for m, _, _, _ in mods:
             if m.get('cid'):
                 c = m['cid'].encode('latin1'); b += enc_u(2) + enc_u(len(c)) + c + enc_u(m['capc']) + enc_u(m['argc'])

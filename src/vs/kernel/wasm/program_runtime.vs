@@ -87162,8 +87162,17 @@
            (wasm/when (wasm/bit-and (wasm/>=u nm 65536) (wasm/not= (kernel/string_is_string nm) 0))
              (wasm/when (vars/vr-find-str (va_key nm)) (wasm/set! a (wasm/bit-or a 65536)))))
          a))
+     ;; … and a REST def's shape (a | 65536: a single-arity variadic defn, the session's A row): its name registered under
+     ;; va:+name -> its param count, as $va_mark registers a rest def the session analyzes — so a later request's call of
+     ;; it packs its rest ($va_call), as eve's own compiled callers do. MEASURED before (at.vs, eve served from its
+     ;; records): the program's `(ea/atom 0)` passed 0 as eve.atom/atom's rest, `count not supported on this type: number`
      (wasm/defn rowarity_put [k a]
-       (wasm/drop (vars/vr-set (lr_key 979464705 k) (cbox_i32 a)))
+       (wasm/let [nm 0]
+         (wasm/drop (vars/vr-set (lr_key 979464705 k) (cbox_i32 (wasm/bit-and a 65535))))
+         (wasm/when (wasm/bit-and a 65536)
+           (wasm/set! nm (vars/vr-find-str (lr_key 980316673 k)))   ;; "\x01rn:": the record's definition's name
+           (wasm/when (wasm/bit-and (wasm/>=u nm 65536) (wasm/not= (kernel/string_is_string nm) 0))
+             (wasm/drop (vars/vr-set (intern_leaf (va_key nm)) (cbox_i32 (wasm/- (wasm/bit-and a 65535) 64)))))))
        0)
      ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
      )

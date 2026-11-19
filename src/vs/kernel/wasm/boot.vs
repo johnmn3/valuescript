@@ -4966,27 +4966,11 @@
          (wasm/when (lk_fleaf k) (wasm/return (lk_fres L k n)))   ;; a foreign name: its adapter (THE FOREIGN MODULES); its
          ;; spread site (seven args or more) above, "S &N" — $lk_dspread binds S's adapter at N
          (wasm/set! c (lk_disp_name L k n))
-         ;; A PLAIN REST DEF (EVE-IN-LANDING-PLAN E4): a program def of leaf $k whose byte is 3 (record kind 5: a
-         ;; single-arity variadic defn, its last param a packed rest, not routed) takes a call of n >= p-1 args through the
-         ;; shaping adapter ($lk_shape kind 3: a1 … a(p-1), the rest packed, nil when none trails) — never `call F` raw:
-         ;; its callers were compiled without its analysis (eve served from its records), so no site packs for it.
-         ;; MEASURED before (at.vs, served): `(ea/atom 0)` called eve.atom/atom's [& args] with args = 0, and eve threw
-         ;; `count not supported on this type: number`
-         (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 676)) (wasm/not= (wasm/i32-load L :offset 1016) 0))
-           (wasm/block rd
-             (wasm/loop rl
-               (wasm/br-if rd (wasm/>=u i (wasm/i32-load L :offset 352)))
-               (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* i 12)))
-               (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ (wasm/i32-load L :offset 1016) i)) 3)
-                 (wasm/when (lk_leq (wasm/i32-load a) k)
-                   (wasm/when (wasm/<= (wasm/- (wasm/i32-load a :offset 8) 1) n)
-                     (wasm/i32-store L 3 :offset 372)
-                     (wasm/i32-store L (wasm/i32-load a :offset 8) :offset 376)
-                     (wasm/i32-store L 1 :offset 852)
-                     (wasm/return (lk_dadapt L 3 n (wasm/i32-load a :offset 4))))))
-               (wasm/set! i (wasm/+ i 1))
-               (wasm/br rl)))
-           (wasm/set! i 0))
+         ;; (EVE-IN-LANDING-PLAN E4) A plain rest def is NOT shaped here: a compiled caller packs its rest itself ($va_call)
+         ;; and still calls the plain name at its full count, so the link cannot tell its site from an uninformed one —
+         ;; MEASURED (landing e85fc396a, at0.vs): shaping every call of a kind-5 def packed eve's own calls twice (`nth:
+         ;; index out of bounds: 1` in eve.atom/open-heap-domain!). Callers are informed instead: `inst` registers a rest
+         ;; def's va:+name (program-runtime rowarity_put), and eve programs compile in THE SESSION.
          ;; … and a split defn's REST ARM (0x01"va"+N, $lk_restdef) at a count no fixed arm of N takes: the shaping
          ;; adapter too (a program link; $lk_restdef answers -1 when N has a fixed arm at n, which (1) below binds)
          (wasm/when (wasm/zero? (wasm/i32-load L :offset 676))
