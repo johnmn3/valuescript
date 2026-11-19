@@ -352,3 +352,60 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
     `toolchain/served-stream`, `src/vs/eve_stream.vs`, `docs/build.md`). Measured: a plain compile of `mxp.vs` alone,
     eve left to the link, 5.6 s (rc 0, 9 forms). NOT measured: the mint (it stops at D7's `E` rows), the served link,
     any served run — so scoreboard 1 is unchanged, and `docs/build.md`'s paragraph describes the design, not a result.
+
+### Session 3 (2026-11-18, from 4:30 PM ET; pair `1b6e4c3b2c51b03b` → the landing below; wasmtime 45.0.1, wabt 1.0.39; JVM Clojure 1.12.0)
+
+- **Landed before this session's work:** `bc901d2a6` — D5 and D6 (builder `1b6e4c3b2c51b03b`, core `dce68f2849cf45ee`;
+  SPEED-GATE 9.10 s against 9.43 s, ratio 0.97).
+- **D8 — FIXED** (`0a314ed11`, program-runtime `fobj_call`): a multi-arity fn value called with four to eight args
+  reaches `fobj_call` as ONE call pack and picked its arm by that one argument. `specs/eve-surface/probes/d8.vs` = JVM.
+  On the probe image of D8's records (img3, `f2a9be0f462b8169`): `d7.vs` — a user `eve/deftype` — `D7 true`, rc 0.
+- **D7 — CAUSE and FIX** (`922f53f62`, then `f272cb0f8`: program-runtime `rt-clo-mk0`). The `clo-<16 hex>` an `E` row printed is a
+  thrown cid TEXT (program-runtime `xwhy` prints a non-exception payload as itself). Bisected in a resident session
+  over eve's whole prelude to `eve.deftype-proto.macros/sister-eligible?`, then reduced in an EMPTY session to one
+  line at macro time: `((fn s [x] (if (sequential? x) (mapv s x) x)) '(a (b c)))` threw `clo-3f67f7cce9659706`; a
+  direct self-call, `s` returned as a value, `s` passed from outside, `(fn [y] (s y))` all answered; a compiled program
+  (`vs run`) answered = JVM. The emitted body (`m24.wasm`) passes `u.d1("clo-…", "vs--closure")`: $clolift's
+  self-reference VALUE `(vs--closure "<cid>" cap…)`, whose cid constant a linked program's link rewrites to the lifted
+  def's row and THE SESSION leaves as text — a closure block no invoke chain reaches. `922f53f62` minted over the
+  published value's cid (+20); the landing's core walk refused that (`FATAL … coarse fallback: E 1482 32040 33673601 0`
+  — THE MINT RULE, boot.vs §5.9, takes a mint's cid only as a constant, a relocated leaf, a forwarded param or
+  `clo-cid`'s result). `f272cb0f8`: `rt-clo-mk0` answers the published `clo0(row)` itself — the closure a capture-free
+  self-reference is — and mints nothing. **Named limit:** a self-reference WITH captures used as a value
+  (`rt-clo-mk1..4`) still fails in THE SESSION; a compiled program is unaffected. `specs/eve-surface/probes/d7b.vs` (JVM `D7b [[a b c] [1 [2 3]] a [a b c]]`).
+- **D9 — CAUSE and FIX** (`d8e0297ba`, analyzer `core-dyn-ns-form`, `ses-load-now?`). Found in the same bisect:
+  `eve.deftype.registry/qualified-type-key` answered `"eve.deftype.registry/EveVector"` (JVM: `"eve.vec/EveVector"`),
+  and `eve.types/existing-def` — `(resolve sym)` — missed eve.vec's `(def EveVector-type-id 0x12)`, so the expansion
+  emitted a second def of `EveVector-type-id`, derived from the wrong key, while eve.vec writes `0x12` into every
+  header. Two causes: a `*ns*` read lowered to the reading form's OWN namespace (a compiled program: `(ns zz.a) (defn
+  cur [] (str *ns*)) (ns zz.c) (println (zz.a/cur))` printed `zz.a`, JVM `zz.c`); and THE MACROS POSTURE never ran a
+  top-level `ns` / `in-ns`, so a macro in `(ns zz.d)` read the load namespace `"user"`. Now `*ns*` is the binding in
+  force, else the load namespace, and a compile loads its `ns` / `in-ns` marks. `specs/eve-surface/probes/d9.vs`.
+- **The probe image of D7 + D8 + D9** (img4, linked 5:51–5:55 PM ET, 298 s, VALID `aefb473f0a82b7cc`, UNRESOLVED-CALLEES
+  and ARM-CHECK CLEAN): `d7b.vs` = JVM (17 s) · `d9.vs` values = JVM (`D9 ["d9.c" "d9.c" 7] …` — the quotes are D12,
+  below) · `d8.vs` = JVM · `d7.vs` `D7 true` (rc 0, 1,999 s, four probes on four cores). **mxp, mxp2, at: 0 `E` rows
+  through every form** — 3,097 / 3,105 / 3,598 `V` rows, each to its program's own last def (`mxp.main/run`,
+  `mxp2.main/run`, `at.main/n`); on img3 each stopped at root 2,931–2,971 (`(eve/deftype EveVector …)`). The container
+  restarted (6:33 PM ET; cause: don't know) before their dump, link and run: NO rows were printed on img4.
+- **Found, not fixed here (named, with the reason):**
+  - **D11** — metadata on a symbol NESTED in a quoted collection is dropped: `(meta (first '[^:int32 a]))` nil (JVM
+    `{:int32 true}`), `(map meta '(^:x c))` `(nil)`; a quoted top-level symbol keeps it. Cause: analyzer
+    `quote-meta-wrap` wraps the quote's top only. Not on eve's path (eve's macros receive fields as arguments, which
+    keep their metadata: `(x2 [^:int32 a ^:cached b c])` = JVM) and the fix (a recursive wrap, where the reader keys a
+    symbol's metadata by its text) is its own unit.
+  - **D12** — `println` prints a string nested in a collection quoted at every arity: `(println ["a" "b"])`
+    `["a" "b"]` (JVM `[a b]`); `print` is right. Cause: `println` still reaches program-runtime's `vsprintln` sink
+    (its comment names the divergence); `print` moved to core's `prog--print--0..8` (UP1 C6). The fix moves `println`
+    the same way — every program's output changes, so it is its own unit with the print tests, not part of this landing.
+- **THE LANDING** (`0b2ceb396`, from `f272cb0f8`; 6:48–6:58 PM ET): linkstream 4 s · `KERNEL_KEYSTREAM=1 byform-link`
+  341 s, VALID `625e97625ced596e`, UNRESOLVED-CALLEES and ARM-CHECK CLEAN · `byform-land` 281 s, the core's walk `E 6705
+  261515 0 0` (no coarse fallback), SYMTAB-VERIFY OK both · **SPEED-GATE 10.96 s against 11.16 s, ratio 0.98 (tolerance
+  1.034) PASS** (scoreboard 2). Builder `625e97625ced596e`, core `6b263f30a4dd918e`. The first land (over `d8e0297ba`)
+  refused at the core walk — D7's first fix, above; fixed at the producer and relinked once; charged 593 s.
+  On the landed pair: `d7b.vs` = JVM (683 s, the CLI's macro image linked once inside it) · `d9.vs` values = JVM ·
+  `d8.vs` = JVM. `*ns*` tests: `session_ns_load_test`, `pkt_a5_dynamic_test`, `pkt_d1_ns_test`, `fin_u4_reader_test`,
+  `ns_refers_runtime_test` pass. `macro_parity_test` WALLS and `up1_ns_reflection_test` fails 10 of 10 — both
+  re-derived IDENTICALLY on the previous pair (`bc901d2a6`, builder `1b6e4c3b2c51b03b`, a worktree): not this landing's.
+  `macro_parity_test`'s stop: `E 1 36 2 … macro-parity-test/mp-ver` — a fn redefined after a macro that calls it
+  (`(defn mp-ver …) (defmacro mp-ver-call [s] (mp-ver s)) (defn mp-ver …)`), the expansion threw the fn's name.
+  Named, not fixed here: neither is on eve's path.
