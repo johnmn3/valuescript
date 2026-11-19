@@ -588,3 +588,31 @@ rest arm), installed into a fresh session, expands — `use/f` compiles, 0 E row
 macro-image link was stopped by byform-link at 694 s (2× the `link` row's 347 s — that row is the `:direct` pair link;
 the CLI's own comment measures a `:redef` macro-image link at 618 s) after it had written the VALID image; img8's took
 419 s. A `:redef` link has no price row of its own — a gap in toolchain/prices.tsv, not raised here.
+
+### E4 — the scoreboard on the landed pair e85fc396a, eve served from its records (2026-11-19, 4:5x–6:2x PM ET)
+
+Nothing of eve is compiled per program: a program that requires eve links eve's vendored records (toolchain/eve-closure.txt,
+128 sources, 4,737 definitions) as its run 0, its own compile informed of eve's rest defs by THE SHAPES' stubs (41
+forms, composed first and dropped by the join). Measured on this box, each run alone:
+1. **eve-program compile time:** `vs compile specs/eve-surface/probes/at.vs` **204 s**, rc 0, 0 unresolved callees
+   (2026-11-18: 3,172 s, eve's whole closure compiled through THE SESSION in front of the program). `vs run` at.vs 246 s.
+2. **speed gate:** PASS at the landing, 12.07 s against 11.85 s, ratio 1.02 (tolerance 1.034).
+3. **the blocked probes:** at.vs **prints its 18 rows** — `AT-MAKE :ok class eve.atom.MmapAtom`, `eve.core/-deref`
+   answers, vs.core's deref / swap! do not route to an eve atom (IMPL-PLAN S3's facade question, as on 11-18). mxp.vs and
+   mxp2.vs compile, link and run to eve's own rule at their first top-level eve value (`Eve data must be constructed
+   inside a swap!`) — the operator's ruling: not this unit's.
+4. **a user eve.* require refused rc 75:** held — a copy of at.vs outside VS's trees: `X 2 0 0 Could not locate
+   eve/atom.vs … (required by atc.vs)`, rc 75.
+**What it took, each measured before its fix** (commits on claude/optimistic-cray-i901zo): records keep a module's
+own name (fname=), its arm count (arity=), its form order (order), every body the lazy session framed (emit, joined by
+name), every closure with its minter; a statement joins only its own form; THE LINK calls a value def through its Var;
+the source map's form base; the serving table and linkstream leave eve's records to programs; a :redef link has its
+own price row; eve's callers are informed of rest shapes (THE SHAPES; `inst` registers va: in THE SESSION).
+**Open, named:**
+- An eve-MACRO program goes through THE SESSION with eve installed: measured 2,667 s for at.vs that way (172
+  unresolved, before the bundle kept eve's drop-hc records — not re-measured since). Its compile time is the next unit.
+- The kernel records hold lk_dres without the kind-5 shaping (withdrawn) and rowarity_put's va: registration; the
+  landed pair still carries the kind-5 loop, dormant (no record is kind 5). The next landing carries both.
+- THE SESSION without `lazy` fails eve.flat.chunk's four defmaphandle expansions on vs.interop/java-str (eve-mint
+  request 2664) where the lazy session expands them — a session defect, not on any path today.
+- D11 (nested quoted meta), D12 (println quoting): recorded earlier, not fixed.
