@@ -4424,7 +4424,11 @@
        (wasm/let [cr 0 nc 0 i 0 e 0]
          ;; 131,072 patches x 32 (P2.6: 65,536 overflowed, exit 83, at gen2's link — gen1's windows framed by the
          ;; ghost-lite per-form arm, the whole prefix's templates inlined in every window: ~78,400 direct-call sites)
-         (wasm/i32-store L (lk_alloc L 8388608) :offset 800)   ;; 262,144 sites x 32 (U5.1 S3: a twin repeats its body's sites)
+         ;; 1,048,576 sites x 32 (EVE-IN-LANDING-PLAN D14): eve's whole closure linked as ONE program — specs/eve-surface/
+         ;; probes/at.vs, 11,024 records over 3,588 forms — passed 262,144 sites and the link stopped `die 83` (pairlink
+         ;; rc 83, `S 0 0 0 0`); named by giving each of the four `die 83` sites its own code in a scratch copy of the
+         ;; landed pair 625e97625ced596e (this one: 84), and linked (rc 0, 24,103,184 B, 145 s) once this table was 4x
+         (wasm/i32-store L (lk_alloc L 33554432) :offset 800)   ;; (U5.1 S3: a twin repeats its body's sites)
          (wasm/i32-store L (lk_alloc L 32768) :offset 808)   ;; a flag per K-list entry
          (wasm/memory-fill (wasm/i32-load L :offset 808) 0 32768)
          (wasm/i32-store L (lk_alloc L 262144) :offset 812)   ;; 8,192 rows x 32
@@ -4540,7 +4544,7 @@
                    (wasm/i32-store8 p0 35)   ;; a relocated leaf: global.get
                    (wasm/set! o (put_u o g)))
                  (wasm/set! o (put_s o (wasm/if (wasm/i32-load L :offset 624) (lk_orig L kc) kc)))))   ;; a DELTA: the session's address
-             (wasm/when (wasm/>=u (wasm/i32-load L :offset 804) 262144) (die 83))
+             (wasm/when (wasm/>=u (wasm/i32-load L :offset 804) 1048576) (die 83))   ;; L+800's capacity ($lk_dinit)
              (wasm/set! a (wasm/+ (wasm/i32-load L :offset 800) (wasm/shl (wasm/i32-load L :offset 804) 5)))
              (wasm/i32-store a (wasm/i32-load L :offset 60))   ;; the body's index: $lk_prog appends it next
              (wasm/i32-store a p0 :offset 4)
