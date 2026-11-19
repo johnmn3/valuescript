@@ -409,3 +409,18 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
   `macro_parity_test`'s stop: `E 1 36 2 … macro-parity-test/mp-ver` — a fn redefined after a macro that calls it
   (`(defn mp-ver …) (defmacro mp-ver-call [s] (mp-ver s)) (defn mp-ver …)`), the expansion threw the fn's name.
   Named, not fixed here: neither is on eve's path.
+- **D13 — the plain CLI's prelude filter; FIXED** (`a5f09bd47`, `f9895f3e6`, then `95bc7a4e4`: tooling only, no
+  landing). The probes above ran with `VS_SESSION_PRELUDE=whole`; through the plain CLI on the landed pair, at.vs failed
+  rc 1 with six `E 5 … vs.interop/class-for` rows: the filter (bank 18, fix (b)) dropped the libraries the file's own
+  requires name, vs.interop among them, while the kept `java.lang.<T>` pieces' `(def TYPE (i/class-for …))` value
+  defs load at compile time. Re-derived identically on the previous pair (`bc901d2a6`). Keeping what a kept piece
+  requires (`a5f09bd47`, as a worklist `f9895f3e6`: staged prelude byte-identical, no measurable cost) gave 0 E rows
+  and a linked program — which then stopped `RUN-TRIP form 4 eve.atom/atom` (12 eve callees unresolved): a DROPPED
+  library is compiled for no one. Reduced to a two-form library (a defmacro, two defns) required and called at run
+  time: `RUN-TRIP form 1 lz.lib/plus1` on both pairs, `D13 42 L7 2` (= JVM) staged whole. The filter's reason — the
+  (defcore) exec trap of 2026-11-14 — is gone (eve.host's `defcore` loads with 0 E rows staged whole), so the
+  filter is deleted and the prelude is always staged whole: the macro lane's own U9 (`specs/macro/IMPL-PLAN.md`), its
+  stated condition met.
+- **Restarts.** The container restarted twice (6:33 PM ET; ~7:34 PM ET; cause: don't know), each killing the eve
+  probes in flight; nothing committed was lost. Before the second, mxp and mxp2 on the landed pair had compiled 2,952 /
+  2,958 roots with 0 E rows (past EveVector); from here they run one at a time.

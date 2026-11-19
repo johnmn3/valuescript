@@ -241,6 +241,7 @@ Open, in the order this session would take them:
 3. `VS_SESSION_PRELUDE=whole` is still a switch: the default filter drops the file's required libraries and their defs
    never reach the dump (handoff item 3). With the hang gone the filter's reason is gone too — measure the whole prelude
    as the default once item 2's E rows are zero.
+   **Closed 2026-11-18** (`95bc7a4e4`): the prelude is staged whole; IMPL-PLAN.md U9.
 4. The macro image's first link sits at 618 s against `byform-link`'s 694 s TWO-TIMES STOP; S1 (a) — landing the image
    beside the pair — removes the link from the user's first compile. A landing-procedure change: the operator's.
 5. A landing of these records and the land's SPEED-GATE (acceptance 4), then eve's `:vs` row.
