@@ -856,7 +856,7 @@ eve_stream_mint() {
   d="$(eve_stream_dir)" || return 1
   mkdir -p "$(dirname "$d")" && w="$(mktemp -d "$d.mint.XXXXXX")" || return 1
   echo "vs: compiling eve's stream for this builder, once (eve's closure through THE SESSION; 1,362 s on a 4-core box, 2026-11-18): $d" >&2
-  ( VS_EVE_STREAM=0 VS_EVE_STREAM_USE="" VS_SESSION_PRELUDE=whole VS_SESSION_DUMP_TO="$w/stream" VS_SESSION_DUMP_MAP="$w/pre.map" \
+  ( VS_EVE_STREAM=0 VS_EVE_STREAM_USE="" VS_SESSION_DUMP_TO="$w/stream" VS_SESSION_DUMP_MAP="$w/pre.map" \
       VS_SOURCE_DIR="$(dirname "$EVE_STREAM_ROOTS")" compile_session "$EVE_STREAM_ROOTS" ) > "$w/mint.log" 2>&1; rc=$?
   if [ "$rc" = 0 ] && [ -s "$w/stream/p.rec" ] && [ -s "$w/pre.map" ]; then
     python3 "$VSROOT/toolchain/served-stream" manifest "$w/stream" "$VSROOT" "$w/pre.map" >> "$w/mint.log" 2>&1 || rc=1
@@ -2402,76 +2402,6 @@ cli_file_verb() {   # <mode> <args…>
 # past the threshold, else THE MINIMAL CORE's (one window, linked over the core) when the core links, else in-process.
 # <stem>.wasm and <stem>.names land beside <src>; the receipts go to stdout and stderr; the compile's rc. The windowed
 # compile runs in a subshell, so its own traps remove its windows' directory without replacing the caller's.
-# session_prelude_filter <pre> <src> <out> — the staged prelude for a session compile (bank 18, fix (b)):
-# the composed prelude's pieces that the file's own require chain names (lib_chain) are DROPPED. The
-# session's lazy loader installs those libraries through the file's requires, in the compile posture;
-# the prelude's exec (macros-posture) load EXECUTES their top-level macro-generating forms instead —
-# eve.host's (defcore) invocation traps unreachable in the first delta child-instantiate of the macro's
-# execution, the session dies mid-prelude, and no dump is ever reached (MEASURED 2026-11-14, cohost-vs
-# banks 17-18; the same session with eve.host removed from the prelude completes end-to-end, the
-# consumer lazy-loading it through its require). What the file's analysis cannot pull itself STAYS:
-# the spelling-driven Java / CLJS prelude pieces, clojure.test's runtime, and the map's <prelude> tail
-# (carried data, the REPL start, `(ns user)`). Pieces are the pre.map's: each is validated against its
-# labeled file (its first line at the piece's start, an optional #vs/dialect line before it, its line
-# count the file's + the separator) before any is dropped — a prelude whose pieces do not validate is
-# staged whole (rc 1), never sliced on a guess. rc 2: every piece dropped — the caller stages no
-# prelude load at all (the no-prelude shape, measured sound).
-session_prelude_filter() {
-  local pre="$1" src="$2" out="$3" map="${1%.vs}.map"
-  [ "${VS_SESSION_PRELUDE:-}" = whole ] && return 1   # a measurement switch: the prelude staged whole, nothing dropped
-  [ -f "$map" ] || return 1
-  local drops=" " l
-  while IFS= read -r l; do [ -n "$l" ] && drops="$drops$l "; done < <(lib_chain "$src")
-  local starts=() labels=() s lab
-  while IFS=$'\t' read -r s lab; do [ -n "$s" ] && { starts+=("$s"); labels+=("$lab"); }; done < "$map"
-  [ ${#starts[@]} -gt 0 ] || return 1
-  # a piece that STAYS keeps what it requires: a library its own require chain names is not dropped, whoever else
-  # names it. MEASURED before (EVE-IN-LANDING-PLAN session 3, builder 625e97625ced596e): at.vs's chain names vs.interop,
-  # so the filter dropped it, while the spelling-driven java.lang.Character / Boolean / Double / Float / Integer / Long
-  # pieces stayed — each `(def TYPE (i/class-for …))` is a value def THE MACROS POSTURE loads at compile time, and each
-  # load trapped `thrown … text=vs.interop/class-for` (six `E 5 … vs.interop/class-for` rows; any E row fails the
-  # compile, rc 1). VS_SESSION_PRELUDE=whole, which drops nothing, compiled the same file with 0 E rows.
-  # A worklist: each staying piece's DIRECT requires (requires_of + lib_path, as lib_chain resolves them); a dropped
-  # one is taken off the drop list and walked in its turn — only what is rescued is expanded (a lib_chain per staying
-  # piece took ~105 s for at.vs's 58 pieces under load).
-  local work=() pf ns p dl
-  for lab in "${labels[@]}"; do
-    [ "$lab" = "<prelude>" ] && continue
-    case "$lab" in /*) pf="$lab" ;; *) pf="$VSROOT/$lab" ;; esac
-    case "$drops" in *" $pf "*) ;; *) work+=("$pf") ;; esac
-  done
-  while [ ${#work[@]} -gt 0 ]; do
-    pf="${work[0]}"; work=("${work[@]:1}")
-    [ -f "$pf" ] || continue
-    dl="$(file_dialect "$pf")"
-    for ns in $(requires_of "$pf"); do
-      p="$(lib_path "$ns" "$dl" "$pf")"
-      [ -n "$p" ] || continue
-      case "$drops" in *" $p "*) drops="${drops/" $p "/ }"; work+=("$p") ;; esac
-    done
-  done
-  local total; total=$(wc -l < "$pre")
-  : > "$out" || return 1
-  local n=${#starts[@]} i a b f fl first l1 cnt d1 kept=0
-  for (( i=0; i<n; i++ )); do
-    a=${starts[$i]}
-    if [ $((i+1)) -lt "$n" ]; then b=$(( ${starts[$((i+1))]} - 1 )); else b=$total; fi
-    lab="${labels[$i]}"
-    if [ "$lab" = "<prelude>" ]; then sed -n "${a},${b}p" "$pre" >> "$out"; kept=1; continue; fi
-    case "$lab" in /*) f="$lab" ;; *) f="$VSROOT/$lab" ;; esac
-    [ -f "$f" ] || return 1
-    fl=$(wc -l < "$f"); first=$(sed -n '1p' "$f"); l1=$(sed -n "${a}p" "$pre")
-    if [ "$l1" = "$first" ]; then d1=0
-    elif [ "${l1#\#vs/dialect}" != "$l1" ] && [ "$(sed -n "$((a+1))p" "$pre")" = "$first" ]; then d1=1
-    else return 1; fi
-    cnt=$(( b - a + 1 ))
-    if [ "$cnt" != $(( fl + d1 )) ] && [ "$cnt" != $(( fl + 1 + d1 )) ] && [ "$cnt" != $(( fl + 2 + d1 )) ]; then return 1; fi
-    case "$drops" in *" $f "*) continue ;; esac
-    sed -n "${a},${b}p" "$pre" >> "$out"; kept=1
-  done
-  [ "$kept" = 1 ] || return 2
-  return 0
-}
 # ── THE MACRO ROUTE (the macro lane, S4): a source that defines a user macro compiles through THE SESSION, by itself ──
 # A user macro expands only through its own fn, loaded into the running compiler (analyzer.vs mx-expand), so a compile
 # whose source — the file or a library its requires name — holds a `defmacro` takes compile_session without being told:
@@ -2562,16 +2492,18 @@ compile_session() {
   while IFS= read -r w; do argv+=("$w"); done < <(compose_argv compile "$src")
   pre="$(prelude_of "${argv[@]}")"
   if [ -n "$pre" ] && [ -f "$pre" ]; then
-    # the prelude is staged through session_prelude_filter (bank 18, fix (b), above): the pieces the
-    # file's own requires name are dropped — the session's lazy loader installs them in the compile
-    # posture, and the prelude's exec load is the (defcore) trap's blast radius. rc 2 = filtered to
-    # nothing: no prelude load at all. rc 1 = the pieces did not validate: the prelude is staged whole.
-    session_prelude_filter "$pre" "$src" "$ses/vs-session-pre.vs"; local frc=$?
-    if [ "$frc" = 2 ]; then pl=""
-    else
-      [ "$frc" = 1 ] && { cp "$pre" "$ses/vs-session-pre.vs" || die "compile: cannot stage $pre" 1; }
-      pl=vs-session-pre.vs
-    fi
+    # the prelude is staged WHOLE (EVE-IN-LANDING-PLAN D13, session 3). Bank 18's fix (b) dropped the pieces the file's own
+    # require chain names, for the session's lazy loader to install — but that loader installs only what a compile-time
+    # expansion reaches, so a dropped library's plain fns were compiled for no one and the program's link left them
+    # unresolved. MEASURED before (pairs 1b6e4c3b2c51b03b and 625e97625ced596e alike): a library with a defmacro and a
+    # defn, required and called at run time, linked `unresolved callees: 3` and stopped `RUN-TRIP form 1 lz.lib/plus1`;
+    # staged whole, `D13 42 L7 2` (= JVM). eve's at.vs linked 12 eve callees unresolved (`RUN-TRIP form 4
+    # eve.atom/atom`), and the drop had also left a kept java.lang piece without vs.interop (six `E 5 …
+    # vs.interop/class-for` rows). The trap fix (b) avoided — eve.host's (defcore) executed by the prelude load,
+    # 2026-11-14 — is gone: eve's whole closure staged whole loads `#'eve.host/defcore` with 0 E rows (2026-11-18,
+    # probe image aefb473f0a82b7cc and the landed pair).
+    cp "$pre" "$ses/vs-session-pre.vs" || die "compile: cannot stage $pre" 1
+    pl=vs-session-pre.vs
   fi
   # THE SESSION'S IMAGE AND ITS LOADS. A defmacro's fn is loaded into the running compiler and called there, which takes
   # two things the shipped pair's default does not give: a `:redef` link (every cross-form call through the callee's
