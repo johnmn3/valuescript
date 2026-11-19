@@ -556,3 +556,18 @@ NK1, best-of-7 interleaved, load ~1.0, 4 cores / 15 GB. All 17 cells hash-correc
 Quiet 4-core box, load1 0.74, fresh m5 copies, every hash = cfast (4ca733e3dfa80073). Forcek per-unit medians, 4 workers vs 1: unit0 35.4 → 47.2 ms (1.33x), unit1 43.5 → 39.8 (0.91x), unit2 32.9 → 43.6 (1.32x), unit3 32.3 → 39.5 (1.22x); summed unit work 144.1 → 170.1 ms = 1.18x aggregate. Fold 131–156 ms @1w / 56–57 ms @4w (2.4–2.7x speedup). Unittime (natural k) @4w: fold 62–72 ms, unit spread 32–65 ms.
 
 VERDICT: the local 2.3x per-unit inflation was the 1.5-shared-CPU box. On a quiet box, per-unit inflation under concurrency is ~1.2x aggregate — real but modest; no large shared-resource conviction (bandwidth/allocator not convicted at scale). The ~31 ms serial fraction decomposes as: head+merge+tail ~8.5 ms (priced Nov 17) + ~12 ms of critical-path inflation from units slowing each other + residue. Bar 3 @4w consequence: the fold there is bound by units running together, not by the scan — consistent with pair 18's @4w fold parity (54 vs 53) despite the scan win. The lever at 4w is cheaper units (less memory traffic per row), the same direction as the 1w fold work. Lane C's diagnostic question is answered; sibling filings #551/#552/#553/#555 stand down (first result won).
+
+## 2026-11-19 ~03:13 ET — PAIR 19 BUILT + NK1-PROVEN LOCALLY (coordinator seat)
+
+Pair 19 = pair 18 (nonl scan + take-once) + right-sized windows + adaptive
+serial path, all in src/vs/analyzer.vs __row-try/scan templates. Lane
+lane/pair19: source b6d4c732e, records+pair f4b619545. Installed pair:
+builder c79bc7a1b5971df0 / core 838a813481a61697; kernel/runtime unchanged
+(73d0e46c / 7173432c). Build on hatch: mint settled in ONE round (stale 0 /
+doubled 0), speed gate PASS outright (14.48 s vs 15.04 s, ratio 0.96).
+NK1 proof x4 ALL EXACT: v500k @1w/@4w = 9259dd6c5f124c92, m5 @1w/@4w =
+4ca733e3dfa80073. The three stacked fixes each measured small alone
+(take-once -1 ms venue; right-size ~0.4 ms head; serial ~3 ms local median)
+— the venue bar table judges the stack on the Bar 2 cell (pair 18 stood at
+fold 17 ms vs bench_stream 13 ms = 1.31x) plus Bar 3 cold regression cells.
+Bar run filed as DISPATCH #558 (heron) + #559 (cedar), first result wins.
