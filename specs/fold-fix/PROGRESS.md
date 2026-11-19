@@ -650,3 +650,24 @@ m5 @1w fold median base 308 ms vs kb10 371 (+20%); m5 @4w 176 vs 193
 the scale that matters — at 1024 slots the probe chains lengthen
 (load 0.4 vs 0.1) and the extra probes per row cost more than the
 smaller footprint saves. Table size at 2^12 is not the lever.
+
+## 2026-11-19 ~09:10 ET — DOORBELL PATH: NEVER PRICED AT VENUE SCALE (coordinator seat, Lane A)
+
+Finding, read firsthand: the fold's zero-copy path (units map the file
+through the eve-mmap doorbell and scan in place, ROWMMAP) engages only
+when VS_EVE_DOORBELL=2147418112 is in the guest environment AND the
+input path is absolute; any refusal falls back to pread exactly. The
+venue bar harness (race-nk/tools/bars.py) builds a clean ENV carrying
+only PATH, HOME and VS_MESH_* — VS_EVE_DOORBELL is never passed — so
+EVERY venue bar table to date ran the pread copy path. (Bar 4 repeat
+hits are the HOST fold store, VS_MESH_FOLD, a separate mechanism; they
+never proved the in-program doorbell was on.)
+
+Local pricing on the base vehicle (interleaved, fresh copies, store
+off, all 22 runs HASH-OK): m5 @1w fold median pread 327 ms vs dbmap
+314 (~4%, ranges overlap); m5 @4w pread 231 vs dbmap 180 (~22%,
+n=3, contended box — direction only); v500k @4w parity (35 vs 36).
+The single-run doorbell proof: hash exact, path works on the local
+host. Filed as DISPATCH #562 (heron): pair 20 vanilla, m5 @1w/@4w
+cold, doorbell env forced vs default env, interleaved — the venue
+scale verdict on the copy.
