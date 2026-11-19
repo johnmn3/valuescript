@@ -719,3 +719,20 @@ Consequences, banked as corrections:
    on that host/route; flag true + fallback lines = the map refuses
    there; flag true + no fallbacks = zero-copy engages and #562's
    arms differed some other way.
+
+## 2026-11-19 ~10:16 ET — RESULT #563: ZERO-COPY ENGAGES ON HERON TOO; OFF SWITCH FOUND LOCALLY
+
+RESULT #563 (heron, dbchk probe, pair 20 pair): DBFLAG true and ZERO
+fallback lines in BOTH arms, hash exact. Heron's host announces the
+doorbell just as the local host does — #562 tied because it compared
+zero-copy against zero-copy. Every bar table on record is a zero-copy
+table; the copy path had never been priced anywhere.
+
+It is priced now. The host-side off switch is VS_MESH_MMAP=0: one
+dbchk run under it reads DBFLAG false, 9 fallback lines (every chunk
+copied), fold-ms 1089 at m5 @1w against 314-475 for the same vehicle
+on the zero-copy path — the copy costs roughly 3x the fold at 1
+worker on this box. Interleaved confirmation running (pathprice A/B,
+prints prove the path per run). Deployment note, banked: the doorbell
+announcement is load-bearing — a host that does not serve it pays
+~3x on the fold, silently (the fallback has no other symptom).
