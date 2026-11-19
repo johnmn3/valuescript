@@ -6,4 +6,4 @@ module fn fn.wasm sha256:ce1fe0e4f4440665c9fe50b254eb098b301310b2f2e42ee9f3b1314
 leaf fn 0 "vs.analyzer/accumulator-2"
 leaf fn 1 "vs.analyzer/make-list"
 layout none
-minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf cutoff=2473063fefefc97585bd999a860f529b561cce8f706006f5b57a9aeb501bc88f

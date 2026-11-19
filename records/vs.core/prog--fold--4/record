@@ -19,4 +19,4 @@ leaf clo-1b912d9b89a23ab5 0 "vs.core/rt-call0"
 leaf clo-1b912d9b89a23ab5 1 "vs.core/prog--reduce--3"
 leaf clo-1b912d9b89a23ab5 2 "vs.core/rt-call2"
 layout value
-minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf
+minter ca77a0ff5753226d97f8879f80f3dc007487d861a5e18304993f0b3dc38ed0bf cutoff=2473063fefefc97585bd999a860f529b561cce8f706006f5b57a9aeb501bc88f
