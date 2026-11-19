@@ -1006,10 +1006,14 @@ CORPUS_ORDER = ['src/vs/reader.vs', 'src/vs/ir.vs', 'src/vs/analyzer_scope.vs', 
                 'src/vs/compiler_utils.vs', 'src/vs/wasm/backend.vs', 'src/vs/wasm/encode.vs']
     # the corpus order (the chain's ORDER / CORPUS order, kept here as CORPUS_ORDER): the order the
     # builder linkstream carries the files' runs in
-# … then eve's closure (EVE-IN-LANDING-PLAN E3): the sources the vendored eve's namespaces compile from, in the CLI's
-# composition order (toolchain/eve-closure.txt, one repo-relative path a line), after the compiler's thirteen
-CORPUS_ORDER = CORPUS_ORDER + [l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                                                     'eve-closure.txt')) if l.strip()]
+# eve's closure (EVE-IN-LANDING-PLAN E3/E4): the vendored eve's sources, in the CLI's composition order
+# (toolchain/eve-closure.txt). Their records are PROGRAM code (minted through THE SESSION), linked into a program that
+# requires eve as its run 0 — never into the builder: a namespace the builder carries runs as a compiler MEMBER on the
+# builder's own core, where ordinary Clojure trips (vs.compiler-utils's ns doc). MEASURED (landing of 2d3bf45cc): with
+# eve in the builder's stream the link succeeded and the builder's own start tripped `RUN-TRIP form 13
+# vs.core/strict-equal?` (a variadic call, run as a member) at java.util.TimeZone's register-class! statement.
+EVE_ORDER = [l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eve-closure.txt'))
+             if l.strip()]
 
 # the kernel ports whose defns are records (THE FOLD, U4.4-S1): vs.wasm.encode writes their bodies, kernel-records records
 # them (`link kernel` / `link kernel-context`), kernel-assemble builds the port module the cut takes. A port is one of
@@ -1077,6 +1081,7 @@ def cmd_linkstream(root, outd):
         if r['link'] in KERNEL_LINKS: kern[r['source']] = kern.get(r['source'], 0) + 1; continue
         by_src.setdefault(r['source'], []).append((d, r))
     if kern: print(f'RECORDS-LINKSTREAM: {sum(kern.values())} kernel-port records left to the bake ({", ".join(sorted(kern))})')
+    for s_ in EVE_ORDER: by_src.pop(s_, None)   # eve's records link into programs, not the builder (EVE_ORDER)
     unknown = sorted(set(by_src) - set(CORPUS_ORDER))
     if unknown: raise SystemExit(f'linkstream: records from sources outside the corpus: {unknown}')
     allrec = bytearray(); k = 0; ndefs = nmods = 0; unmatched = []

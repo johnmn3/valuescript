@@ -56,8 +56,6 @@ verify_seal() { local module=$1 dir; dir=$(dirname $1)
   ( cd $dir && "${WASMTIME[@]}" --dir "$dir::/" $module symtab - > ${module%.wasm}.vimg ) || return 1
   run symtab verify $module $2 ${module%.wasm}.vimg $(sha $module); }
 CORPUS="vs/src/vs/reader.vs vs/src/vs/ir.vs vs/src/vs/analyzer_scope.vs vs/src/vs/macros.vs vs/src/vs/analyzer.vs vs/src/vs/core.vs vs/src/vs/jit/wasm_numtype.vs vs/src/vs/jit/wasm_builder.vs vs/src/vs/jit_wasm.vs vs/src/vs/jit/runtime_abi.vs vs/src/vs/compiler_utils.vs vs/src/vs/wasm/backend.vs vs/src/vs/wasm/encode.vs"
-# … and eve's closure (EVE-IN-LANDING-PLAN E3), as records.py CORPUS_ORDER appends it
-CORPUS="$CORPUS $(sed 's#^#vs/#' "$VS/toolchain/eve-closure.txt" | tr '\n' ' ')"
 COMMITTED=$VS/src/vs/kernel/wasm
 # the stream the link used: byform-link writes its path to <work>/byform.stream (a work dir linked before that note
 # existed falls back to the retired chain's genB/stream)
