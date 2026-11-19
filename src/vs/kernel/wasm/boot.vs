@@ -2564,17 +2564,21 @@
          ;; a table 4x from the start linked it (rc 0, 24,103,184 B, 145 s) and the program ran. Growing inside $lk_dsite
          ;; instead trapped (`out of bounds memory access` reading a leaf at 0x20050090, builder b6b70638623b24fa): its
          ;; block was taken at the bump this function was writing the body into
-         (wasm/set! sg (wasm/+ (wasm/i32-load L :offset 804) (wasm/shr-u (wasm/- e s) 1)))
-         (wasm/set! sz (wasm/i32-load (wasm/- (wasm/i32-load L :offset 800) 8)))
-         (wasm/when (wasm/>u sg sz)
-           (wasm/loop gl
-             (wasm/set! sz (wasm/shl sz 1))
-             (wasm/br-if gl (wasm/>u sg sz)))
-           (wasm/when (wasm/>u sz 4194304) (die 83))
-           (wasm/set! sb (wasm/+ (lk_alloc L (wasm/+ (wasm/shl sz 5) 8)) 8))
-           (wasm/memory-copy sb (wasm/i32-load L :offset 800) (wasm/shl (wasm/i32-load L :offset 804) 5))
-           (wasm/i32-store (wasm/- sb 8) sz)
-           (wasm/i32-store L sb :offset 800))
+         ;; … only where the table exists: a rewrite before $lk_dinit (a compile's own module, the session's) has none, and
+         ;; reading its header there trapped (`memory fault at wasm address 0xfffffff8`, builder 7d6f601c249ec6a9: the speed
+         ;; gate's probe did not compile)
+         (wasm/when (wasm/i32-load L :offset 800)
+           (wasm/set! sg (wasm/+ (wasm/i32-load L :offset 804) (wasm/shr-u (wasm/- e s) 1)))
+           (wasm/set! sz (wasm/i32-load (wasm/- (wasm/i32-load L :offset 800) 8)))
+           (wasm/when (wasm/>u sg sz)
+             (wasm/loop gl
+               (wasm/set! sz (wasm/shl sz 1))
+               (wasm/br-if gl (wasm/>u sg sz)))
+             (wasm/when (wasm/>u sz 4194304) (die 83))
+             (wasm/set! sb (wasm/+ (lk_alloc L (wasm/+ (wasm/shl sz 5) 8)) 8))
+             (wasm/memory-copy sb (wasm/i32-load L :offset 800) (wasm/shl (wasm/i32-load L :offset 804) 5))
+             (wasm/i32-store (wasm/- sb 8) sz)
+             (wasm/i32-store L sb :offset 800)))
          (wasm/set! o0 (wasm/bit-and (wasm/+ (wasm/i32-load L) 7) -8))
          (wasm/set! o o0)
          (wasm/when (wasm/zero? (wasm/i32-load L :offset 0x70)) (wasm/set! md (lk_ksg L 64)))
@@ -4564,7 +4568,8 @@
                    (wasm/set! o (put_u o g)))
                  (wasm/set! o (put_s o (wasm/if (wasm/i32-load L :offset 624) (lk_orig L kc) kc)))))   ;; a DELTA: the session's address
              ;; the table's capacity ($lk_dinit's header word): $lk_rewrite grew it before this body if the body could fill it
-             (wasm/when (wasm/>=u (wasm/i32-load L :offset 804) (wasm/i32-load (wasm/- (wasm/i32-load L :offset 800) 8))) (die 83))
+             (wasm/when (wasm/i32-load L :offset 800)
+               (wasm/when (wasm/>=u (wasm/i32-load L :offset 804) (wasm/i32-load (wasm/- (wasm/i32-load L :offset 800) 8))) (die 83)))
              (wasm/set! a (wasm/+ (wasm/i32-load L :offset 800) (wasm/shl (wasm/i32-load L :offset 804) 5)))
              (wasm/i32-store a (wasm/i32-load L :offset 60))   ;; the body's index: $lk_prog appends it next
              (wasm/i32-store a p0 :offset 4)
