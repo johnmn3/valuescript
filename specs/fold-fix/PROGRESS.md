@@ -550,3 +550,9 @@ NK1, best-of-7 interleaved, load ~1.0, 4 cores / 15 GB. All 17 cells hash-correc
 - Bar 4 REPEAT (store on): p18 answers from the store at fold-ms 7 in every cell; m5 totals 27.5 @1w / 28.4 @4w beat cfast 89.6 / 34.3 (3.3x / 1.2x); v500k totals 29.4 / 28.5 still behind cfast 11.7 / 10.6 — the fixed-cost gap (race lane's side per COOP).
 - Bar 1: cold m5 29.7 ns/row @1w, 15.1 @4w — PASS holds.
 - Vehicle-vs-pair lesson, banked: both vehicle A/B magnitudes overstated the pair-scale transfer (nonl −19.5% → −6% @1w and 0 @4w; take-once head −2.9 ms → −1 ms fold). Vehicle A/Bs remain valid as sign tests; their magnitudes are not pair predictions.
+
+## Lane C — QUIET-BOX PER-UNIT VERDICT (vm-ember RESULT #554, 2026-11-18 22:57 ET)
+
+Quiet 4-core box, load1 0.74, fresh m5 copies, every hash = cfast (4ca733e3dfa80073). Forcek per-unit medians, 4 workers vs 1: unit0 35.4 → 47.2 ms (1.33x), unit1 43.5 → 39.8 (0.91x), unit2 32.9 → 43.6 (1.32x), unit3 32.3 → 39.5 (1.22x); summed unit work 144.1 → 170.1 ms = 1.18x aggregate. Fold 131–156 ms @1w / 56–57 ms @4w (2.4–2.7x speedup). Unittime (natural k) @4w: fold 62–72 ms, unit spread 32–65 ms.
+
+VERDICT: the local 2.3x per-unit inflation was the 1.5-shared-CPU box. On a quiet box, per-unit inflation under concurrency is ~1.2x aggregate — real but modest; no large shared-resource conviction (bandwidth/allocator not convicted at scale). The ~31 ms serial fraction decomposes as: head+merge+tail ~8.5 ms (priced Nov 17) + ~12 ms of critical-path inflation from units slowing each other + residue. Bar 3 @4w consequence: the fold there is bound by units running together, not by the scan — consistent with pair 18's @4w fold parity (54 vs 53) despite the scan win. The lever at 4w is cheaper units (less memory traffic per row), the same direction as the 1w fold work. Lane C's diagnostic question is answered; sibling filings #551/#552/#553/#555 stand down (first result won).
