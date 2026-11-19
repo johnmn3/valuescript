@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/__form43
 source vendor/eve/src/eve/vec.cljc
 span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+order 66
 module meta meta.wasm sha256:0bb200661705ac80d22a247dfc07e15f90c58c2bd48077b26dc4d45cb5fa5ea8 492 kind=0
 module meta.1 meta.1.wasm sha256:96176ff106353d761c8b369cb733b83af8f8a991e06ba0db8e8c7c50dc552d43 749 kind=0
 module meta.2 meta.2.wasm sha256:c285617ba8e3e4f3e8401cabda2cd404a00bdb163ae34d5fad94c4c446c71b7b 747 kind=0

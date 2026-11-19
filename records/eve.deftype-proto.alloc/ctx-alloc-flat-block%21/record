@@ -4,8 +4,6 @@ source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
 order 1008568
 module fn fn.wasm sha256:ff7b1739f1342badcdae731950532723702ee136a41432ae8fd1e4588ef83b81 2259 kind=1 arity=66
-module clo-23ed2c05b62a9b58 clo-23ed2c05b62a9b58.wasm sha256:cb7f6ed9477df42c9d639813bb4c0ffe22b8e0da609e7da59128dce77d1c96a7 2259 kind=1 cid=clo-23ed2c05b62a9b58 capc=0 argc=2 arity=66
-module clo-1f3d40c385063925 clo-1f3d40c385063925.wasm sha256:29d1e41ba6434d0ad7bf6022e98b46934126ff78628d54dcf9d0a6d507f73215 391 kind=1 cid=clo-1f3d40c385063925 capc=2 argc=1 arity=67
 leaf fn 0 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "eve.deftype-proto.coalesc/RUNG_CHUNK"
@@ -29,31 +27,5 @@ leaf fn 19 "throw-error"
 leaf fn 20 "eve.deftype-proto.alloc/coalesc-rung-alloc-growing!"
 leaf fn 21 "vs.core/num-le"
 leaf fn 22 "vs.core/num-ge"
-leaf clo-23ed2c05b62a9b58 0 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf clo-23ed2c05b62a9b58 1 "vs.core/rt-lng-bits"
-leaf clo-23ed2c05b62a9b58 2 "eve.deftype-proto.coalesc/RUNG_CHUNK"
-leaf clo-23ed2c05b62a9b58 3 "lookup-value"
-leaf clo-23ed2c05b62a9b58 4 "vs.core/num-long"
-leaf clo-23ed2c05b62a9b58 5 "vs.core/num-mod"
-leaf clo-23ed2c05b62a9b58 6 "vs.core/num-zero?"
-leaf clo-23ed2c05b62a9b58 7 "vs.core/num-quot"
-leaf clo-23ed2c05b62a9b58 8 "vs.core/num-sub"
-leaf clo-23ed2c05b62a9b58 9 "vs.core/num-ulong"
-leaf clo-23ed2c05b62a9b58 10 "=="
-leaf clo-23ed2c05b62a9b58 11 "alloc-flat-block!: flat block of "
-leaf clo-23ed2c05b62a9b58 12 " bytes is not chunk-aligned \xe2\x80\x94 refused "
-leaf clo-23ed2c05b62a9b58 13 "(decompose it: whole chunks on rungs, tail in the variable class)"
-leaf clo-23ed2c05b62a9b58 14 "str"
-leaf clo-23ed2c05b62a9b58 15 "\x02:size"
-leaf clo-23ed2c05b62a9b58 16 "\x02:refusal"
-leaf clo-23ed2c05b62a9b58 17 "vs.core/rt-kvmap-own"
-leaf clo-23ed2c05b62a9b58 18 "ex-info"
-leaf clo-23ed2c05b62a9b58 19 "throw-error"
-leaf clo-23ed2c05b62a9b58 20 "eve.deftype-proto.alloc/coalesc-rung-alloc-growing!"
-leaf clo-23ed2c05b62a9b58 21 "vs.core/num-le"
-leaf clo-23ed2c05b62a9b58 22 "vs.core/num-ge"
-leaf clo-1f3d40c385063925 0 "-sio-alloc-flat-block!"
-leaf clo-1f3d40c385063925 1 "get"
-leaf clo-1f3d40c385063925 2 "assoc"
 layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

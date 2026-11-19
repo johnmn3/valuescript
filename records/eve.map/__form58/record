@@ -2,6 +2,7 @@ vs-record 1
 name eve.map/__form58
 source vendor/eve/src/eve/map.cljc
 span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+order 60
 module meta meta.wasm sha256:720d43191faf066a1f9331e9af8b1b53c104162f2ed8a992fe14c0910e4d9a30 493 kind=0
 module meta.1 meta.1.wasm sha256:613f745da715a03e8308d677ca3ba1c848d76afee24ea8c92b4064ab11867ce3 750 kind=0
 module meta.2 meta.2.wasm sha256:cee8de786e75884e2e3ccf0f494cd5d274d65592f9e1323d3e215e1228028b79 748 kind=0

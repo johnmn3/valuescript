@@ -28,7 +28,6 @@ module clo-22097603bd45998f clo-22097603bd45998f.wasm sha256:d808d52123c02cdbb77
 module clo-efda3bace7456384 clo-efda3bace7456384.wasm sha256:6845f943e45208d2355115159534ca351fa28f0fbeae40258c86005cda2df91b 438 kind=1 cid=clo-efda3bace7456384 capc=0 argc=1 arity=65
 module clo-10f475e288339fd6 clo-10f475e288339fd6.wasm sha256:aad041f8f131b86f2b5daffebed49794785ccf90b6f75cb1c00dd0f57bfb680b 420 kind=1 cid=clo-10f475e288339fd6 capc=0 argc=3 arity=67
 module clo-ac3a46988e75eaa2 clo-ac3a46988e75eaa2.wasm sha256:901290518a926af530b2e1e8db460e4f0dcab42e1f05b68265e799cb2ac1e772 338 kind=1 cid=clo-ac3a46988e75eaa2 capc=0 argc=1 arity=65
-module clo-0af59bd3852cf67b clo-0af59bd3852cf67b.wasm sha256:15aaa794bd7df433e70d67efae92e99c0c4475ca753507835ff4ae3f7633c6c3 802 kind=1 cid=clo-0af59bd3852cf67b capc=1 argc=1 arity=66
 leaf fn 0 "eve.atom/MmapAtomDomain--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--965737891"
@@ -141,16 +140,5 @@ leaf clo-efda3bace7456384 2 "\x02:registry-cache"
 leaf clo-efda3bace7456384 3 "array-map"
 leaf clo-10f475e288339fd6 0 "clo-b8ef7500c0b797ba"
 leaf clo-ac3a46988e75eaa2 0 "#eve/MmapAtomDomain"
-leaf clo-0af59bd3852cf67b 0 "map?"
-leaf clo-0af59bd3852cf67b 1 "Eve tagged type expects a field map"
-leaf clo-0af59bd3852cf67b 2 "\x02:tag"
-leaf clo-0af59bd3852cf67b 3 "\x01eve.atom\x00MmapAtomDomain"
-leaf clo-0af59bd3852cf67b 4 "\x02:value"
-leaf clo-0af59bd3852cf67b 5 "vs.core/rt-kvmap-own"
-leaf clo-0af59bd3852cf67b 6 "ex-info"
-leaf clo-0af59bd3852cf67b 7 "throw-error"
-leaf clo-0af59bd3852cf67b 8 "\x02:domain-state"
-leaf clo-0af59bd3852cf67b 9 "get"
-leaf clo-0af59bd3852cf67b 10 "\x02:registry-cache"
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

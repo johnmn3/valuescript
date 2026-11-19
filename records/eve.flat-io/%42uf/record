@@ -8,7 +8,6 @@ module meta meta.wasm sha256:9e1339d003cdb7235f3babb1bc79eb2c261fda22f4bf9727958
 module meta.1 meta.1.wasm sha256:4946fcfcaf549d81da20f05bc0819c799f7043c567d0f7ce523a7ddf040fc831 678 kind=0
 module meta.2 meta.2.wasm sha256:ed1cc65da0cefaff23c70109fa3a73a5c729959de26cd8f5b77606badcd883ae 666 kind=0
 module meta.3 meta.3.wasm sha256:d8ba28d5294a9dd24bac121824f1e0aff7595f1c6925b7d8072a487e89e80669 1159 kind=0
-module meta.4 meta.4.wasm sha256:ae29e363534f545e3765cfa5d14c6fad8658c03457acf2e0cb36d5f33a83a90b 750 kind=0
 leaf value 0 "eve.flat-io/Buf"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -78,22 +77,6 @@ leaf meta.3 29 "clo-d22aa0613e2c9ac5"
 leaf meta.3 30 "vs.core/rt-kvmap-own"
 leaf meta.3 31 "zipmap"
 leaf meta.3 32 "vs.interop/register-class!"
-leaf meta.4 0 "eve.flat-io/buf"
-leaf meta.4 1 "vs.core/rt-var-of-fn"
-leaf meta.4 2 "\x02:ns"
-leaf meta.4 3 "eve.flat-io"
-leaf meta.4 4 "vs.core/rt-ns-of"
-leaf meta.4 5 "\x02:name"
-leaf meta.4 6 "\x01buf"
-leaf meta.4 7 "vs.core/rt-kvmap-own"
-leaf meta.4 8 "\x02:doc"
-leaf meta.4 9 "A growable writer whose offsets (buf-off) are width bytes, 2 or 4."
-leaf meta.4 10 "\x02:arglists"
-leaf meta.4 11 "\x01width"
-leaf meta.4 12 "list"
-leaf meta.4 13 "zipmap"
-leaf meta.4 14 "merge"
-leaf meta.4 15 "vs.core/prog-h-def-meta!"
 inline eve.encoding/arraycopy
 inline eve.flat-io/Buf--vs-new
 inline java.lang.Double/doubleToRawLongBits

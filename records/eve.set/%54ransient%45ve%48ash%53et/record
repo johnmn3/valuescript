@@ -18,9 +18,6 @@ module meta.11 meta.11.wasm sha256:0ab8288a75c74590f2a099d51ea5f9030e0285264aaea
 module meta.12 meta.12.wasm sha256:83ce777dcdfaa0e02a413d81dc63a73e73b708ef776b155aa11cff583501cc1e 500 kind=0
 module meta.13 meta.13.wasm sha256:4f6a9d4afb3c309f43fcb538ff2aea059b356c6fc635ce27b92db694838dad72 788 kind=0
 module meta.14 meta.14.wasm sha256:7572eea404fee9078887a66ffcce718e73c5bdd717ed0fce070a3119cb11adcf 967 kind=0
-module meta.15 meta.15.wasm sha256:54efe84545959fc537efe950487321a24513ff00a2f936a52615a90e7fa4da3b 746 kind=0
-module meta.16 meta.16.wasm sha256:3d1ffe36dc9d2ee4648cfae35d63b700ecc97eae818a98bd1dd48f7b1635c5a4 492 kind=0
-module meta.17 meta.17.wasm sha256:4b496a6065672bbe4282f827851504c64d8787b003798b9050615f4661af042b 642 kind=0
 leaf value 0 "eve.set/TransientEveHashSet"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -182,39 +179,6 @@ leaf meta.14 18 "clo-317843429c37a049"
 leaf meta.14 19 "vs.core/rt-kvmap-own"
 leaf meta.14 20 "zipmap"
 leaf meta.14 21 "vs.interop/register-class!"
-leaf meta.15 0 "eve.set/->TransientEveHashSet"
-leaf meta.15 1 "make-fn-value"
-leaf meta.15 2 "identity"
-leaf meta.15 3 "eve.set/TransientEveHashSet"
-leaf meta.15 4 "\x01eve.set\x00TransientEveHashSet"
-leaf meta.15 5 "clo-7e7f11639b2df94c"
-leaf meta.15 6 "\x02:mode"
-leaf meta.15 7 "\x02:protocol"
-leaf meta.15 8 "\x02:method"
-leaf meta.15 9 "\x02:field-map"
-leaf meta.15 10 "\x01IPrintWithWriter"
-leaf meta.15 11 "\x01-pr-writer"
-leaf meta.15 12 "zipmap"
-leaf meta.15 13 "eve.type-readers/register!"
-leaf meta.16 0 "eve.set/TransientEveHashSet"
-leaf meta.16 1 "lookup-value"
-leaf meta.16 2 "\x02:storage"
-leaf meta.16 3 "\x02:process-local"
-leaf meta.16 4 "zipmap"
-leaf meta.16 5 "eve.deftype.registry/register-host-type!"
-leaf meta.17 0 "eve.set/->transient-set"
-leaf meta.17 1 "vs.core/rt-var-of-fn"
-leaf meta.17 2 "\x02:ns"
-leaf meta.17 3 "eve.set"
-leaf meta.17 4 "vs.core/rt-ns-of"
-leaf meta.17 5 "\x02:name"
-leaf meta.17 6 "\x01->transient-set"
-leaf meta.17 7 "vs.core/rt-kvmap-own"
-leaf meta.17 8 "\x02:arglists"
-leaf meta.17 9 "\x01s"
-leaf meta.17 10 "list"
-leaf meta.17 11 "merge"
-leaf meta.17 12 "vs.core/prog-h-def-meta!"
 inline eve.core/conj!
 inline eve.core/count
 inline eve.core/persistent!

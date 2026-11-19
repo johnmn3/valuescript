@@ -520,9 +520,15 @@ def units_of(sdir, out, reqsrc, every=False):
                 if dr is None and r['name'].startswith('\x01va'): dr = vdef.get(r['name'][3:])   # a rest arm: its defn's
                 if dr is None and rid not in reqsrc: dr = firstleaf.get(r['name'])
                 cur = r['name'] if dr in reqsrc else None   # its own request too: a defmacro's body framed for its load
-                if cur is not None: late.setdefault(dr, []).append((cur, [i], None)); kcov.add(i); walked.add(i); curdr = dr
-            elif cur is not None:   # a lifted closure or a statement record after its definition: the definition's
+                if cur is not None:
+                    late.setdefault(dr, []).append((cur, [i], None)); kcov.add(i); walked.add(i); curdr = dr; curform = r['form']
+            elif cur is not None and r['form'] == curform:   # a lifted closure or a statement record of the SAME form as
+                # its definition: the definition's. A record of a later form is that form's — MEASURED before: the
+                # deftype expansion's registrations were swallowed into eve.vec/EveVector-type-key (the form before),
+                # and at.vs tripped a NullPointerException where the session's own dump runs
                 late[curdr][-1][1].append(i); kcov.add(i); walked.add(i)
+            else:
+                cur = None
     # … and a defn a LATER request reached (lazy frames it there, its K row in that request's window): it joins its
     # definer's unit too. MEASURED before (eve-mint lazy + emit): `(defn interface! …)` framed by the next form's call
     # `(interface! "clojure.lang.Seqable" [])` was written under that 38-byte statement with no module

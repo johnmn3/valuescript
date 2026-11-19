@@ -23,7 +23,6 @@ module clo-181b7ded0e8b6a9a clo-181b7ded0e8b6a9a.wasm sha256:49a6c8dd5a3211cf7a9
 module clo-921ae333a5829b3c clo-921ae333a5829b3c.wasm sha256:1920b4fd5472184164d8d7135ff64a3d12faf9bc10d99ccc110d925727824df7 482 kind=1 cid=clo-921ae333a5829b3c capc=0 argc=1 arity=65
 module clo-04dbdbc192dac0a3 clo-04dbdbc192dac0a3.wasm sha256:d14259147ac64644a51eaf830b96f87607aae03cda8a67f762ab6fc6f92ee732 420 kind=1 cid=clo-04dbdbc192dac0a3 capc=0 argc=3 arity=67
 module clo-317843429c37a049 clo-317843429c37a049.wasm sha256:ffde7bd62cfe85216fba217c215d4234586f6724806a17c0c76f5352b76bc336 343 kind=1 cid=clo-317843429c37a049 capc=0 argc=1 arity=65
-module clo-7e7f11639b2df94c clo-7e7f11639b2df94c.wasm sha256:b3b727c37db25b9b246814b705bfbad33933ed14ba766a1749a5ad2aff37607f 807 kind=1 cid=clo-7e7f11639b2df94c capc=1 argc=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.set/TransientEveHashSet"
 leaf fn 2 "\x02:s"
@@ -283,17 +282,5 @@ leaf clo-921ae333a5829b3c 4 "vs.core/prog-h-cell-get"
 leaf clo-921ae333a5829b3c 5 "array-map"
 leaf clo-04dbdbc192dac0a3 0 "clo-1648c51e50b19daf"
 leaf clo-317843429c37a049 0 "#eve/TransientEveHashSet"
-leaf clo-7e7f11639b2df94c 0 "map?"
-leaf clo-7e7f11639b2df94c 1 "Eve tagged type expects a field map"
-leaf clo-7e7f11639b2df94c 2 "\x02:tag"
-leaf clo-7e7f11639b2df94c 3 "\x01eve.set\x00TransientEveHashSet"
-leaf clo-7e7f11639b2df94c 4 "\x02:value"
-leaf clo-7e7f11639b2df94c 5 "vs.core/rt-kvmap-own"
-leaf clo-7e7f11639b2df94c 6 "ex-info"
-leaf clo-7e7f11639b2df94c 7 "throw-error"
-leaf clo-7e7f11639b2df94c 8 "\x02:s"
-leaf clo-7e7f11639b2df94c 9 "get"
-leaf clo-7e7f11639b2df94c 10 "\x02:sio"
-leaf clo-7e7f11639b2df94c 11 "\x02:pending"
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

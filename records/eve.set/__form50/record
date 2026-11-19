@@ -2,6 +2,7 @@ vs-record 1
 name eve.set/__form50
 source vendor/eve/src/eve/set.cljc
 span sha256:ae25a4c7e4407539801eba87ab5d100563527e19660165aa80c98f1ef94ff100 4569
+order 55
 module meta meta.wasm sha256:151a5d1a8f37667edfa65e1023a3c0cb1723322583e82358fae9cb5ebef9a713 493 kind=0
 module meta.1 meta.1.wasm sha256:d435c27ee5ffaf4fbb7267a3aa9fbfa2bcef50449176eeca111b897f06930598 750 kind=0
 module meta.2 meta.2.wasm sha256:3695fc5dee1492fafa7fb21157efc4057e77aa59fb6fc9064743f76ee5e3aa4d 748 kind=0

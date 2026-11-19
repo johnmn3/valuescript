@@ -4,9 +4,6 @@ source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
 order 1006530
 module fn fn.wasm sha256:e8ff202c1b8be3e35b49640d59f6a7801c61633a8ee0c547eb68998c22aebd29 1109 kind=1 arity=66
-module clo-44a9e351b2576a35 clo-44a9e351b2576a35.wasm sha256:f1b9a34df1903ab0f7dcaa0eecf2308d5891fabde1630a173ca15c0dae33dec8 490 kind=1 cid=clo-44a9e351b2576a35 capc=2 argc=0 arity=66
-module clo-162e40408396c845 clo-162e40408396c845.wasm sha256:020bd17397790e3a7aa16f0d1ea9e514a5ef315c7d28579dd86126f058630d18 426 kind=1 cid=clo-162e40408396c845 capc=0 argc=0 arity=64
-module clo-36ea37c2ac344727 clo-36ea37c2ac344727.wasm sha256:07c8a52c905d3d905b56532c11a3f9113c8b8a907a998ee644a5780cfea92a78 754 kind=1 cid=clo-36ea37c2ac344727 capc=3 argc=0 arity=67
 leaf fn 0 "eve.map/EveHashMap--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-184380227"
@@ -15,13 +12,5 @@ leaf fn 4 "vs.core/rt-dbl-bits"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/rt-struct-set-mut"
 leaf fn 7 "vs.core/num-long"
-leaf clo-44a9e351b2576a35 0 "nth"
-leaf clo-44a9e351b2576a35 1 "apply"
-leaf clo-162e40408396c845 0 "pop-thread-bindings"
-leaf clo-36ea37c2ac344727 0 "nth"
-leaf clo-36ea37c2ac344727 1 "\x02:foreign-policy"
-leaf clo-36ea37c2ac344727 2 "get"
-leaf clo-36ea37c2ac344727 3 "deref"
-leaf clo-36ea37c2ac344727 4 "eve.atom/resolve-new-ptr"
-layout value collection
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -37,7 +37,6 @@ module clo-86e87a82775c3e2d clo-86e87a82775c3e2d.wasm sha256:294d6d800e06c724e33
 module clo-07463f233370baf1 clo-07463f233370baf1.wasm sha256:5519a5c4f30ffcc04384f166185f151957b63a5d8d9b0ba5d4a62f51109d367e 449 kind=1 cid=clo-07463f233370baf1 capc=0 argc=1 arity=65
 module clo-3accc90e43d43954 clo-3accc90e43d43954.wasm sha256:0fdce128e9b627fb9329bd8f21980bc6b1f40734bcc0cdbe2351e8ceee9f74e7 420 kind=1 cid=clo-3accc90e43d43954 capc=0 argc=3 arity=67
 module clo-193fc8ec79e9e287 clo-193fc8ec79e9e287.wasm sha256:7eb3c67dc3efe8ca43aee8aa2e6db789d5448ace15202802c1ff1d3dd6ba6385 342 kind=1 cid=clo-193fc8ec79e9e287 capc=0 argc=1 arity=65
-module clo-20f0e5a4427d1d17 clo-20f0e5a4427d1d17.wasm sha256:0ae1e81fe16106f89678acbab16f8d4c746665478d59bb0b4f6dd7d96b896e52 783 kind=1 cid=clo-20f0e5a4427d1d17 capc=1 argc=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.vec/TransientEveVector"
 leaf fn 2 "\x02:v"
@@ -324,16 +323,5 @@ leaf clo-07463f233370baf1 3 "vs.core/prog-h-cell-get"
 leaf clo-07463f233370baf1 4 "array-map"
 leaf clo-3accc90e43d43954 0 "clo-4c42248818756150"
 leaf clo-193fc8ec79e9e287 0 "#eve/TransientEveVector"
-leaf clo-20f0e5a4427d1d17 0 "map?"
-leaf clo-20f0e5a4427d1d17 1 "Eve tagged type expects a field map"
-leaf clo-20f0e5a4427d1d17 2 "\x02:tag"
-leaf clo-20f0e5a4427d1d17 3 "\x01eve.vec\x00TransientEveVector"
-leaf clo-20f0e5a4427d1d17 4 "\x02:value"
-leaf clo-20f0e5a4427d1d17 5 "vs.core/rt-kvmap-own"
-leaf clo-20f0e5a4427d1d17 6 "ex-info"
-leaf clo-20f0e5a4427d1d17 7 "throw-error"
-leaf clo-20f0e5a4427d1d17 8 "\x02:v"
-leaf clo-20f0e5a4427d1d17 9 "get"
-leaf clo-20f0e5a4427d1d17 10 "\x02:sio"
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

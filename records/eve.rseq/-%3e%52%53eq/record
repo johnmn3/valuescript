@@ -41,7 +41,6 @@ module clo-1800e354d4b54743 clo-1800e354d4b54743.wasm sha256:e3ac34be588d32d70d0
 module clo-3ef319f67bfac53d clo-3ef319f67bfac53d.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-3ef319f67bfac53d capc=0 argc=1 arity=65
 module clo-cd80daa6a34eb563 clo-cd80daa6a34eb563.wasm sha256:3badb085cc529ee9f66113f77d20eecf229ecac9ef0e8672f97a36cb657f082d 337 kind=1 cid=clo-cd80daa6a34eb563 capc=0 argc=1 arity=65
 module clo-e3726cad07fd870c clo-e3726cad07fd870c.wasm sha256:8509d346573c7700706537b62bd9be8fd3bc75c3fa0c34d9601eb361cb7aa585 408 kind=1 cid=clo-e3726cad07fd870c capc=0 argc=1 arity=65
-module clo-26ccc251b219f1e7 clo-26ccc251b219f1e7.wasm sha256:3e42a3d13bb31ac456f6ee42f0141c2440f0da8e8f69595b7f2841dacbfc77da 788 kind=1 cid=clo-26ccc251b219f1e7 capc=1 argc=1 arity=66
 leaf fn 0 "eve.rseq/RSeq--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-955158652"
@@ -240,17 +239,5 @@ leaf clo-cd80daa6a34eb563 0 "pr-str"
 leaf clo-e3726cad07fd870c 0 "eve.core/IHash--vs-t--hash"
 leaf clo-e3726cad07fd870c 1 "lookup-value"
 leaf clo-e3726cad07fd870c 2 "vs.core/rt-ptab-call1"
-leaf clo-26ccc251b219f1e7 0 "map?"
-leaf clo-26ccc251b219f1e7 1 "Eve tagged type expects a field map"
-leaf clo-26ccc251b219f1e7 2 "\x02:tag"
-leaf clo-26ccc251b219f1e7 3 "\x01eve.rseq\x00RSeq"
-leaf clo-26ccc251b219f1e7 4 "\x02:value"
-leaf clo-26ccc251b219f1e7 5 "vs.core/rt-kvmap-own"
-leaf clo-26ccc251b219f1e7 6 "ex-info"
-leaf clo-26ccc251b219f1e7 7 "throw-error"
-leaf clo-26ccc251b219f1e7 8 "\x02:ci"
-leaf clo-26ccc251b219f1e7 9 "get"
-leaf clo-26ccc251b219f1e7 10 "\x02:i"
-leaf clo-26ccc251b219f1e7 11 "\x02:mta"
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

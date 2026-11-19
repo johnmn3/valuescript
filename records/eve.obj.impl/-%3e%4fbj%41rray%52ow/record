@@ -17,7 +17,6 @@ module clo-fed4e05d9ceeecb7 clo-fed4e05d9ceeecb7.wasm sha256:b9260b9516d5c18c8a8
 module clo-c5030874f258cca4 clo-c5030874f258cca4.wasm sha256:097eef4004e2b83257e72d64ec0c63a7a6daea65a9933a0f046b5494905c6796 1009 kind=1 cid=clo-c5030874f258cca4 capc=0 argc=1 arity=65
 module clo-8db0dfb89e30d6d9 clo-8db0dfb89e30d6d9.wasm sha256:2d247f453d978e01273b0dfa3be8c4834f9da75fe2a3ff5761bfe4c0a707f083 434 kind=1 cid=clo-8db0dfb89e30d6d9 capc=0 argc=3 arity=67
 module clo-d9f6ab4dc0490cbc clo-d9f6ab4dc0490cbc.wasm sha256:f621a56058de8285e309e81520167386e5e2b49219d18a2efb3b8de50d45e627 881 kind=1 cid=clo-d9f6ab4dc0490cbc capc=0 argc=1 arity=65
-module clo-15728a1f14bb9608 clo-15728a1f14bb9608.wasm sha256:ca7f03b3f3451feb3e817337e5a1db830686f41c7cb24717e5825390ef768c1d 786 kind=1 cid=clo-15728a1f14bb9608 capc=1 argc=1 arity=66
 leaf fn 0 "eve.obj.impl/ObjArrayRow--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1333778344"
@@ -170,16 +169,5 @@ leaf clo-d9f6ab4dc0490cbc 8 "pr-str"
 leaf clo-d9f6ab4dc0490cbc 9 "cons"
 leaf clo-d9f6ab4dc0490cbc 10 "seq-rest"
 leaf clo-d9f6ab4dc0490cbc 11 "vs.interop/java-str"
-leaf clo-15728a1f14bb9608 0 "map?"
-leaf clo-15728a1f14bb9608 1 "Eve tagged type expects a field map"
-leaf clo-15728a1f14bb9608 2 "\x02:tag"
-leaf clo-15728a1f14bb9608 3 "\x01eve.obj.impl\x00ObjArrayRow"
-leaf clo-15728a1f14bb9608 4 "\x02:value"
-leaf clo-15728a1f14bb9608 5 "vs.core/rt-kvmap-own"
-leaf clo-15728a1f14bb9608 6 "ex-info"
-leaf clo-15728a1f14bb9608 7 "throw-error"
-leaf clo-15728a1f14bb9608 8 "\x02:parent"
-leaf clo-15728a1f14bb9608 9 "get"
-leaf clo-15728a1f14bb9608 10 "\x02:idx"
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

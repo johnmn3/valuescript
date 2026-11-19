@@ -17,7 +17,6 @@ module clo-adb6bbfb3d7e045d clo-adb6bbfb3d7e045d.wasm sha256:dd283e8837e76764d18
 module clo-db3511646db994de clo-db3511646db994de.wasm sha256:ed59d4fa36d5c2c6c2ce0ab5827bad6c0a04e41ac49fb5c25f77802e15bbbc31 382 kind=1 cid=clo-db3511646db994de capc=0 argc=1 arity=65
 module clo-7fe463db5f1530dd clo-7fe463db5f1530dd.wasm sha256:06195c5106b3d63e211beec3fab8688d8c46f45d3b3a091c56ff88d357995589 635 kind=1 cid=clo-7fe463db5f1530dd capc=0 argc=3 arity=67
 module clo-723e69ab45a3d680 clo-723e69ab45a3d680.wasm sha256:c997a3f6cb3fafc1bdf6302fd0fa535353818c88d341bedb1cab6ff5f852c820 576 kind=1 cid=clo-723e69ab45a3d680 capc=0 argc=1 arity=65
-module clo-0b6aea54b970bfd4 clo-0b6aea54b970bfd4.wasm sha256:1fe0d34af05c3b034bfe5e8a1596c032d564e04844227f485337d396eaa47cd8 795 kind=1 cid=clo-0b6aea54b970bfd4 capc=1 argc=1 arity=66
 leaf fn 0 "eve.atom/MmapAtom--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1739884453"
@@ -103,16 +102,5 @@ leaf clo-723e69ab45a3d680 5 "}"
 leaf clo-723e69ab45a3d680 6 "cons"
 leaf clo-723e69ab45a3d680 7 "seq-rest"
 leaf clo-723e69ab45a3d680 8 "vs.interop/java-str"
-leaf clo-0b6aea54b970bfd4 0 "map?"
-leaf clo-0b6aea54b970bfd4 1 "Eve tagged type expects a field map"
-leaf clo-0b6aea54b970bfd4 2 "\x02:tag"
-leaf clo-0b6aea54b970bfd4 3 "\x01eve.atom\x00MmapAtom"
-leaf clo-0b6aea54b970bfd4 4 "\x02:value"
-leaf clo-0b6aea54b970bfd4 5 "vs.core/rt-kvmap-own"
-leaf clo-0b6aea54b970bfd4 6 "ex-info"
-leaf clo-0b6aea54b970bfd4 7 "throw-error"
-leaf clo-0b6aea54b970bfd4 8 "\x02:domain-state"
-leaf clo-0b6aea54b970bfd4 9 "get"
-leaf clo-0b6aea54b970bfd4 10 "\x02:atom-slot-idx"
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

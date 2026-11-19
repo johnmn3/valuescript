@@ -5,8 +5,6 @@ span sha256:d481b160978b63dbe254a350fcc7e1431358b05f37922089a490bc6bbc75badb 281
 module meta meta.wasm sha256:688dc312147c9bb1e2487b77cddde9a2db81886ec9c8a9729a33079b48f1bf6a 1437 kind=0
 module fn fn.wasm sha256:cce2fb83e2f73c89ac11f8f32f7274c795eab6a50eb3e411cde5495c28b5354e 522 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:ff4e00891a691f4f18b9d59e49dcfb765fd8c586a345d9c45ebd51bcb1ea5cf3 41867 kind=1 arity=67
-module clo-0648e0b01f93ab2c clo-0648e0b01f93ab2c.wasm sha256:f56bcb756455c6515e407498c4acab2a9f85477ae3311aba1bd29e17785acf74 474 kind=1 cid=clo-0648e0b01f93ab2c capc=1 argc=1 arity=66
-module clo-2bf24ecac322c535 clo-2bf24ecac322c535.wasm sha256:f71bbf80d49ccc6a856de2fa160eff95dea11c4574ee501a01098865ea08d4a2 703 kind=1 cid=clo-2bf24ecac322c535 capc=2 argc=2 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/grow-coalesc-region!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,8 +67,6 @@ leaf fn.1 39 "eve.mem/-store-i32!"
 leaf fn.1 40 "eve.deftype-proto.coalesc/STATUS_FREE"
 leaf fn.1 41 "eve.deftype-proto.coalesc/coalesce-adjacent!"
 leaf fn.1 42 "eve.deftype-proto.coalesc/LOCK_CLEAR"
-leaf clo-0648e0b01f93ab2c 0 "identical?"
-leaf clo-2bf24ecac322c535 0 "aget"
 inline eve.deftype-proto.coalesc/desc-load
 inline eve.deftype-proto.coalesc/desc-store!
 inline eve.deftype-proto.coalesc/desc-table-offset

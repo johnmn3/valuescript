@@ -43,8 +43,6 @@ module clo-bfd749700de3e23a clo-bfd749700de3e23a.wasm sha256:a0456a95cda9fea3e62
 module clo-0ff41f114b2fa6da clo-0ff41f114b2fa6da.wasm sha256:d81403f015c46e7e9ea2afc2a2ab1d4601a5cf640b0b82a1cef49bd08ebff49f 1081 kind=1 cid=clo-0ff41f114b2fa6da capc=0 argc=1 arity=65
 module clo-8742a3798aa12a72 clo-8742a3798aa12a72.wasm sha256:033234c1772fcaefd0c0851ea6851808ae35a0adeaa126f676808792296204fc 1083 kind=1 cid=clo-8742a3798aa12a72 capc=0 argc=2 arity=66
 module clo-762692579cb4ec18 clo-762692579cb4ec18.wasm sha256:e016562ece2d30e2f1d7f72e7499e7edc2be4ff9e909c64d246e9956ea7f1399 1118 kind=1 cid=clo-762692579cb4ec18 capc=0 argc=3 arity=67
-module clo-9a475ca3572dedbf clo-9a475ca3572dedbf.wasm sha256:e44d974a310be986b4f10c732df1f3d9cf91c51d5084a36629d7af92a4ad28b1 477 kind=1 cid=clo-9a475ca3572dedbf capc=0 argc=2 arity=66
-module clo-571d7d1fac7496e0 clo-571d7d1fac7496e0.wasm sha256:25d164c0f76cc38b4914ca7c1eefbf9a41231abe8d8e73156349e017ecff9489 595 kind=1 cid=clo-571d7d1fac7496e0 capc=0 argc=2 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.flat.chunk/FlatBatch"
 leaf fn 2 "\x02:ctx"
@@ -444,18 +442,5 @@ leaf clo-762692579cb4ec18 13 "string?"
 leaf clo-762692579cb4ec18 14 "\x02:backing"
 leaf clo-762692579cb4ec18 15 "java.util.Collections$UnmodifiableList"
 leaf clo-762692579cb4ec18 16 "assoc"
-leaf clo-9a475ca3572dedbf 0 "write"
-leaf clo-9a475ca3572dedbf 1 "eve.flat.chunk/IFlatHandle--vs-t--rep"
-leaf clo-9a475ca3572dedbf 2 "lookup-value"
-leaf clo-9a475ca3572dedbf 3 "vs.core/rt-ptab-call1"
-leaf clo-9a475ca3572dedbf 4 "pr-str"
-leaf clo-9a475ca3572dedbf 5 "vs.interop/invoke"
-leaf clo-571d7d1fac7496e0 0 "write"
-leaf clo-571d7d1fac7496e0 1 "\x02:vs-lay--249236041"
-leaf clo-571d7d1fac7496e0 2 "vs.core/rt-slot-ref"
-leaf clo-571d7d1fac7496e0 3 "\x02:inner"
-leaf clo-571d7d1fac7496e0 4 "vs.core/rt-field"
-leaf clo-571d7d1fac7496e0 5 "pr-str"
-leaf clo-571d7d1fac7496e0 6 "vs.interop/invoke"
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

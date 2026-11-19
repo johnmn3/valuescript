@@ -5,7 +5,6 @@ span sha256:59b2570406f2d56ff1b23d18b4b30360e02e1999527d3c500deb04feb869b583 457
 module meta meta.wasm sha256:5d5fe7b3a6787a1b76b42a5b8626a65ef05ca315964045b5d78aaf10bb5c60bf 2757 kind=0
 module fn fn.wasm sha256:a8ef4596d561271e86921bf258767c140d447595907516e0c992232f3edb2e43 2639 kind=1 arity=68
 module clo-5ff9c46becac3e04 clo-5ff9c46becac3e04.wasm sha256:ed768a7015e6c18866a2a18a7e774d4c6de48dfc7f8ab3a54ffe1e58a864bad1 614 kind=1 cid=clo-5ff9c46becac3e04 capc=0 argc=1 arity=65
-module clo-6d52054d061ce6c1 clo-6d52054d061ce6c1.wasm sha256:ec5f3adff71df0ae031ef179261be2fe30c5bffcf25275c652f5cc0c95cd9da1 1066 kind=1 cid=clo-6d52054d061ce6c1 capc=1 argc=1 arity=66
 leaf meta 0 "eve.tally/flush!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,16 +53,5 @@ leaf clo-5ff9c46becac3e04 2 "vs.core/num-band"
 leaf clo-5ff9c46becac3e04 3 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf clo-5ff9c46becac3e04 4 "lookup-value"
 leaf clo-5ff9c46becac3e04 5 "vs.core/num-ushr"
-leaf clo-6d52054d061ce6c1 0 "nth"
-leaf clo-6d52054d061ce6c1 1 "keyword?"
-leaf clo-6d52054d061ce6c1 2 "eve.map/key-memo"
-leaf clo-6d52054d061ce6c1 3 "lookup-value"
-leaf clo-6d52054d061ce6c1 4 "deref"
-leaf clo-6d52054d061ce6c1 5 "get"
-leaf clo-6d52054d061ce6c1 6 "eve.codec/value->eve-bytes"
-leaf clo-6d52054d061ce6c1 7 "eve.hamt-util/portable-hash-bytes"
-leaf clo-6d52054d061ce6c1 8 "eve.map/KEY-MEMO-MAX"
-leaf clo-6d52054d061ce6c1 9 "eve.encoding/cache-put!"
-leaf clo-6d52054d061ce6c1 10 "eve.codec/value+sio->eve-bytes"
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,21 +2,99 @@ vs-record 1
 name eve.deftype-proto.alloc/-sio-free!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
-order 139
+order 28
+module clo-5f941cebb33b0f8a clo-5f941cebb33b0f8a.wasm sha256:f407d235c500fc687c552a95a07bf650156b2b2620437391ac0454c70633e973 1698 kind=1 cid=clo-5f941cebb33b0f8a capc=4 argc=0 arity=68
+module clo-7615c6d7b58ce65d clo-7615c6d7b58ce65d.wasm sha256:0ed7921b7ae27f609bfe919032d13297e45a4fcf49386c899df6b55b41ca3c89 1542 kind=1 cid=clo-7615c6d7b58ce65d capc=1 argc=0 arity=65
+module clo-d17a825eb594b996 clo-d17a825eb594b996.wasm sha256:1936efc81c8635a2c49c0978a45d7bcbcfda565ab5c7305b6cc9261940d3c430 597 kind=1 cid=clo-d17a825eb594b996 capc=1 argc=0 arity=65
+module clo-162e40408396c845 clo-162e40408396c845.wasm sha256:020bd17397790e3a7aa16f0d1ea9e514a5ef315c7d28579dd86126f058630d18 426 kind=1 cid=clo-162e40408396c845 capc=0 argc=0 arity=64
+module clo-33af44df0d5e7676 clo-33af44df0d5e7676.wasm sha256:22d0ee239357dba55794b9f0732c4c333fb00747b161ea1d079452946622ccc4 572 kind=1 cid=clo-33af44df0d5e7676 capc=1 argc=0 arity=65
+module clo-5264a1b55c283931 clo-5264a1b55c283931.wasm sha256:20a6cd339e2989c935800a50b461339c04aa73f48a6ab2a4eb09dbe22ba393f8 3307 kind=1 cid=clo-5264a1b55c283931 capc=2 argc=0 arity=66
+module clo-44a9e351b2576a35 clo-44a9e351b2576a35.wasm sha256:f1b9a34df1903ab0f7dcaa0eecf2308d5891fabde1630a173ca15c0dae33dec8 490 kind=1 cid=clo-44a9e351b2576a35 capc=2 argc=0 arity=66
+module clo-162e40408396c845.1 clo-162e40408396c845.1.wasm sha256:020bd17397790e3a7aa16f0d1ea9e514a5ef315c7d28579dd86126f058630d18 426 kind=1 cid=clo-162e40408396c845 capc=0 argc=0 arity=64
+module clo-36ea37c2ac344727 clo-36ea37c2ac344727.wasm sha256:07c8a52c905d3d905b56532c11a3f9113c8b8a907a998ee644a5780cfea92a78 754 kind=1 cid=clo-36ea37c2ac344727 capc=3 argc=0 arity=67
 module fn fn.wasm sha256:062cbd4893117433b318bbda91591224aff26243db027c15a6adbc42e44acd7a 557 kind=1 arity=66
 module clo-f2e056874fd0d071 clo-f2e056874fd0d071.wasm sha256:907efbcaaae1a4484709ac6da5975f3e95c9242551770d97a787ea27e8a16cdb 488 kind=1 cid=clo-f2e056874fd0d071 capc=1 argc=1 arity=66
 module clo-c13912a58bea9191 clo-c13912a58bea9191.wasm sha256:1f97bef9f5ac9fcf65b5404c30028bfbfe4527d1e3863a815ccfa2106573ca42 449 kind=1 cid=clo-c13912a58bea9191 capc=1 argc=0 arity=65
-module clo-162e40408396c845 clo-162e40408396c845.wasm sha256:020bd17397790e3a7aa16f0d1ea9e514a5ef315c7d28579dd86126f058630d18 426 kind=1 cid=clo-162e40408396c845 capc=0 argc=0 arity=64
+module clo-162e40408396c845.2 clo-162e40408396c845.2.wasm sha256:020bd17397790e3a7aa16f0d1ea9e514a5ef315c7d28579dd86126f058630d18 426 kind=1 cid=clo-162e40408396c845 capc=0 argc=0 arity=64
 module clo-e1300e82bdc9cb36 clo-e1300e82bdc9cb36.wasm sha256:cb08d317a00e53abc50a02f5252b2662f6abfa58976e424a45f4cc4f3da55ca2 723 kind=1 cid=clo-e1300e82bdc9cb36 capc=0 argc=2 arity=66
+leaf clo-5f941cebb33b0f8a 0 "vs.thread/worker-id*"
+leaf clo-5f941cebb33b0f8a 1 "vs.core/num-inc"
+leaf clo-5f941cebb33b0f8a 2 "identity"
+leaf clo-5f941cebb33b0f8a 3 "clo-ec5ffda2b77ada22"
+leaf clo-5f941cebb33b0f8a 4 "swap!"
+leaf clo-5f941cebb33b0f8a 5 "empty?"
+leaf clo-5f941cebb33b0f8a 6 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf clo-5f941cebb33b0f8a 7 "lookup-value"
+leaf clo-5f941cebb33b0f8a 8 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf clo-5f941cebb33b0f8a 9 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf clo-5f941cebb33b0f8a 10 "vs.core/num-mul"
+leaf clo-5f941cebb33b0f8a 11 "vs.core/num-add"
+leaf clo-5f941cebb33b0f8a 12 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf clo-5f941cebb33b0f8a 13 "vs.core/rt-ptab-call3"
+leaf clo-5f941cebb33b0f8a 14 "vs.core/num-min"
+leaf clo-5f941cebb33b0f8a 15 "first"
+leaf clo-5f941cebb33b0f8a 16 "vals"
+leaf clo-5f941cebb33b0f8a 17 "map"
+leaf clo-5f941cebb33b0f8a 18 "reduce"
+leaf clo-7615c6d7b58ce65d 0 "vs.core/rt-lng-bits"
+leaf clo-7615c6d7b58ce65d 1 "vs.core/num-add"
+leaf clo-7615c6d7b58ce65d 2 "vs.core/num-dec"
+leaf clo-7615c6d7b58ce65d 3 "mmap/notify!"
+leaf clo-7615c6d7b58ce65d 4 "mmap/i32"
+leaf clo-7615c6d7b58ce65d 5 "mmap/i32!"
+leaf clo-7615c6d7b58ce65d 6 "mmap/store-i32!"
+leaf clo-d17a825eb594b996 0 "clo-fbf70dcde3aea9d6"
+leaf clo-d17a825eb594b996 1 "clo-dfe23119dfeddd24"
+leaf clo-d17a825eb594b996 2 "try-runtime"
+leaf clo-162e40408396c845 0 "pop-thread-bindings"
+leaf clo-33af44df0d5e7676 0 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf clo-33af44df0d5e7676 1 "lookup-value"
+leaf clo-33af44df0d5e7676 2 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-33af44df0d5e7676 3 "vs.core/rt-ptab-call2"
+leaf clo-5264a1b55c283931 0 "vs.core/rt-lng-bits"
+leaf clo-5264a1b55c283931 1 "eve.deftype-proto.data/MAX_WORKERS"
+leaf clo-5264a1b55c283931 2 "lookup-value"
+leaf clo-5264a1b55c283931 3 "vs.core/num-ge"
+leaf clo-5264a1b55c283931 4 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf clo-5264a1b55c283931 5 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf clo-5264a1b55c283931 6 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf clo-5264a1b55c283931 7 "vs.core/num-mul"
+leaf clo-5264a1b55c283931 8 "vs.core/num-add"
+leaf clo-5264a1b55c283931 9 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-5264a1b55c283931 10 "vs.core/rt-ptab-call2"
+leaf clo-5264a1b55c283931 11 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf clo-5264a1b55c283931 12 "eve.deftype-proto.data/WORKER_STATUS_ACTIVE"
+leaf clo-5264a1b55c283931 13 "=="
+leaf clo-5264a1b55c283931 14 "vs.core/num-zero?"
+leaf clo-5264a1b55c283931 15 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf clo-5264a1b55c283931 16 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf clo-5264a1b55c283931 17 "vs.core/num-neg?"
+leaf clo-5264a1b55c283931 18 "System/currentTimeMillis"
+leaf clo-5264a1b55c283931 19 "vs.core/num-sub"
+leaf clo-5264a1b55c283931 20 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf clo-5264a1b55c283931 21 "vs.core/num-gt"
+leaf clo-5264a1b55c283931 22 "vs.core/num-inc"
+leaf clo-5264a1b55c283931 23 "vs.core/num-min"
+leaf clo-5264a1b55c283931 24 "\x02:floor"
+leaf clo-5264a1b55c283931 25 "get"
+leaf clo-5264a1b55c283931 26 "deref"
+leaf clo-44a9e351b2576a35 0 "nth"
+leaf clo-44a9e351b2576a35 1 "apply"
+leaf clo-162e40408396c845.1 0 "pop-thread-bindings"
+leaf clo-36ea37c2ac344727 0 "nth"
+leaf clo-36ea37c2ac344727 1 "\x02:foreign-policy"
+leaf clo-36ea37c2ac344727 2 "get"
+leaf clo-36ea37c2ac344727 3 "deref"
+leaf clo-36ea37c2ac344727 4 "eve.atom/resolve-new-ptr"
 leaf fn 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-free!"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call2"
 leaf clo-f2e056874fd0d071 0 "eve.codec/value+sio->eve-bytes"
-leaf clo-162e40408396c845 0 "pop-thread-bindings"
+leaf clo-162e40408396c845.2 0 "pop-thread-bindings"
 leaf clo-e1300e82bdc9cb36 0 "clo-2336abd66c161e19"
 leaf clo-e1300e82bdc9cb36 1 "keep-indexed"
 leaf clo-e1300e82bdc9cb36 2 "first"
 leaf clo-e1300e82bdc9cb36 3 "assoc"
 leaf clo-e1300e82bdc9cb36 4 "conj"
-layout value
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
