@@ -771,3 +771,27 @@ m5 @4w cold, default vs VS_MESH_MMAP=0, dbchk probe once per arm as
 path proof. A quiet box resolves 10% easily; if the copy truly wins
 there, the follow-up is a fold question (per-chunk doorbell ring +
 page faults vs pread readahead), not a harness one.
+
+## 2026-11-19 ~10:45 ET — RESULT #564: ZERO-COPY IS LOAD-BEARING AT VENUE SCALE (corrects the 10:20 verdict)
+
+Heron, pair 20 vanilla, NK1 m5 @4w cold, best-of-7 interleaved, all
+14 runs hash-exact, load1 0.11, per-arm path proof clean (default:
+flag true / 0 fallbacks; VS_MESH_MMAP=0: flag false / 9 fallbacks):
+- zero-copy: fold 49 best / 69 median; total 75.7 / 100.1
+- copy:      fold 88 best / 94 median; total 168.9 / 210.2
+Zero-copy wins ~1.8x on fold-best and ~2.2x on total-best (the total
+gap exceeds the fold gap; where the extra lands is not established).
+
+This CORRECTS the 10:20 ET entry: the local parity verdict was a
+contention artifact — on 1.5 shared CPUs the copy's memory traffic
+hides inside worker contention; on a quiet 4-core box the memory
+path binds and the copy costs ~1.8x the fold. Local parity readings
+do not close path/memory questions; the venue is their only judge.
+Standing consequences: (1) all venue bar tables on record are
+zero-copy tables (#563), so Bar 3's numbers stand as measured;
+(2) a host that does not serve the doorbell pays ~1.8x on the @4w
+fold, silently — the announcement is load-bearing; (3) the @1w path
+price at venue scale remains unpriced (local @1w parity carries the
+same doubt, weaker). No fold change follows: the fold already takes
+the zero-copy path whenever the host announces it. John's 10:30 ET
+poke at the local numbers is what sent this to the venue.
