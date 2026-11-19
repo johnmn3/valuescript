@@ -424,3 +424,22 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
 - **Restarts.** The container restarted twice (6:33 PM ET; ~7:34 PM ET; cause: don't know), each killing the eve
   probes in flight; nothing committed was lost. Before the second, mxp and mxp2 on the landed pair had compiled 2,952 /
   2,958 roots with 0 E rows (past EveVector); from here they run one at a time.
+- **D14 — the next boundary: the program link's capacity. NOT fixed; which table is UNVERIFIED.** at.vs through the
+  plain CLI on the landed pair, prelude staged whole (7:47–8:40 PM ET, alone, 3,172 s): the compile is CLEAN — 3,588
+  prelude forms and the file's 13, 0 E rows, the dump written (11,024 records: 5,409 kind 1, 1,039 kind 2, 4,576 kind
+  0; 2,469 `clo-` rows) — and the program link (`pairlink` over the landed core) exits **83** with only `S 0 0 0 0` on
+  its stderr: boot.vs `die 83`, a full link table. Four checks raise it: the row table (lk_rowadd: ≥ 8,192 program
+  rows, or the template's base + rows ≥ 16,384 — the core's template carries 8,165 roots), the direct-call sites
+  (≥ 262,144) and the shaping adapters (≥ 4,096, two sites). The row table is the likely one (one row per fn and
+  closure); a stderr line naming the table before `die 83` is the first step. The link's other tables are sized for
+  the same scale (program fn defs `die 115` ≥ 8,192, canonical leaves `die 116`, zero-param entries `die 118`), so
+  raising one is a design unit of boot.vs's link — a kernel change, a probe pair, a landing. THE SERVED STREAM links
+  the same closure as run 0 and meets the same limit: scoreboard 1 is blocked on D14 too.
+
+**Scoreboard at the end of session 3** (the landed pair `625e97625ced596e`):
+1. eve-program compile time — **not measured as a served compile** (D14 blocks the stream's link). The whole closure's
+   session compile through the plain CLI: at.vs 3,172 s end to end alone (compile + dump; the link refused).
+2. plain-program compile vs the speed gate — **PASS, 10.96 s against 11.16 s, ratio 0.98** (tolerance 1.034).
+3. blocked probes printing rows — **0 of 3.** mxp / mxp2 / at now COMPILE CLEAN (0 E rows through every form: on img4
+   with the whole prelude, and at.vs on the landed pair through the plain CLI); none links (D14).
+4. a user `eve.*` require refused rc 75 — held (E5, unchanged by this session's work).
