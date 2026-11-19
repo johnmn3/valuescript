@@ -634,6 +634,7 @@ def record_text(name, source, span, mods, drop_hc, inline=(), seq=None):
     for m in mods:
         extra = f' cid={m["cid"]} capc={m["capc"]} argc={m["argc"]}' if m.get('cid') else ''
         if m.get('arity'): extra += f' arity={m["arity"]}'
+        if m.get('rest'): extra += ' rest=1'
         if m.get('fname'): extra += f' fname={m["fname"]}'
         L.append(f'module {m["role"]} {m["role"]}.wasm sha256:{sha(m["canon"])} {len(m["canon"])} kind={m["kind"]}{extra}')
     for m in mods:
@@ -683,7 +684,11 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
             m['cid'] = r['name']; m['capc'], m['argc'] = cidinfo[r['name']]
         # THE ARMS: a fn definition's arm count as THE SESSION named it (boot `dump`'s A rows, + 64) — `inst` names it
         # again from the bundle (tag 10), so an installed defn joins its arms and wraps its rest arm as a compiled one does
-        if r['kind'] in (1, 3, 4) and i in ARITY: m['arity'] = ARITY[i]
+        if r['kind'] in (1, 3, 4) and i in ARITY:
+            m['arity'] = ARITY[i] & 0xffff
+            # THE SHAPE (EVE-IN-LANDING-PLAN E4): a single-arity variadic defn (boot `dump`'s A row | 65536, program-runtime
+            # rowarity_get) — its stream record is kind 5, so THE LINK packs every direct call of it
+            if ARITY[i] & 0x10000: m['rest'] = 1
         # THE MODULE'S OWN NAME: a unit's definition record named otherwise than the unit — a statement's defs (a
         # defprotocol's methods, an extend's fns), a defmacro's rest arm (`\x01va<ns>/<name>`) — keeps its name, the one the
         # link resolves its callers by and the loader publishes it under. MEASURED before (at.vs served from eve's records,
@@ -783,7 +788,7 @@ def read_record(d):
         elif f[0] == 'module':
             m = dict(role=f[1], file=f[2], digest=f[3], bytes=int(f[4]))
             for kv in f[5:]:
-                k, v = kv.split('='); m[k] = int(v) if k in ('kind', 'capc', 'argc', 'arity') else v
+                k, v = kv.split('='); m[k] = int(v) if k in ('kind', 'capc', 'argc', 'arity', 'rest') else v
             r['mods'].append(m)
         elif f[0] == 'leaf':
             role, k = f[1], int(f[2]); r['leaves'].setdefault(role, []).append(unq(line.rstrip('\n').split(' ', 3)[3]))
@@ -815,7 +820,7 @@ def cmd_write(sdir, out, root, pairs):
     held = {read_record(d)['name'] for _, _, d in all_defs(root)} if os.path.isdir(root) else set()
     snap = snapshot(root)   # the tree before this write: mark_divergence reads it
     units, recs, clos = units_of(sdir, out, reqsrc, every=forms)
-    ARITY.clear(); ARITY.update({int(f[2]): int(f[3]) for f in parse_rows(out) if f[0] == 'A'})
+    ARITY.clear(); ARITY.update({int(f[2]): int(f[3]) for f in parse_rows(out) if f[0] == 'A'})   # count + 64, | 65536 rest
     for _, (s_, _) in reqsrc.items():
         if s_ not in STMT_NS:
             sp = os.path.join(REPO, 'vs', s_)
@@ -958,6 +963,10 @@ def cmd_stamps(root):
     print(f'RECORDS-STAMPS: {n} stamps over {len(names)} definitions')
 
 # ── bundle / stream / keepset ──────────────────────────────────────────────────────────────────────────────────────
+def mod_kind(m):
+    """a module's kind in a stream or bundle: a fn def whose last param is a packed rest (rest=1) is kind 5"""
+    return 5 if m.get('rest') and m.get('kind') == 1 else m['kind']
+
 def mod_name(m, r):
     """the name a module is linked and installed under: a lifted closure's cid; a definition's own name (`fname=`, when
     the session's record named it otherwise than the unit — a statement's defs, `\x01va<ns>/<name>` a rest arm's);
@@ -1014,7 +1023,7 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False):
         mods = def_modules(d, r)
         for m, mod, lv, sites in mods:
             nm = mod_name(m, r).encode('latin1')
-            b += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
+            b += enc_u(1) + enc_u(form) + enc_u(mod_kind(m)) + enc_u(len(nm)) + nm + enc_u(len(lv))
             for leaf, ss in zip(lv, sites):
                 b += enc_u(len(leaf)) + leaf + enc_u(len(ss)) + b''.join(enc_u(o) for o in ss)
             b += enc_u(len(mod)) + mod; nrec += 1; nleaf += len(lv)
@@ -1096,7 +1105,7 @@ def cmd_stream(root, outd, names, extra_session=None):
         if r['link'] == 'drop-hc': continue
         for m, mod, lv, sites in def_modules(d, r):
             nm = mod_name(m, r).encode('latin1')
-            rec += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
+            rec += enc_u(1) + enc_u(form) + enc_u(mod_kind(m)) + enc_u(len(nm)) + nm + enc_u(len(lv))
             for g, leaf in enumerate(lv): rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
             rec += enc_u(len(mod))
             open(os.path.join(outd, 'r0', f'm{k}.wasm'), 'wb').write(mod); k += 1
@@ -1221,7 +1230,7 @@ def cmd_linkstream(root, outd):
             if dig_of(r) not in order: unmatched.append(r['name'])
             for m, mod, lv, sites in def_modules(d, r):
                 nm = mod_name(m, r).encode('latin1')
-                rec += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
+                rec += enc_u(1) + enc_u(form) + enc_u(mod_kind(m)) + enc_u(len(nm)) + nm + enc_u(len(lv))
                 for g, leaf in enumerate(lv): rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
                 rec += enc_u(len(mod))
                 open(os.path.join(outd, f'm{k}.wasm'), 'wb').write(mod); k += 1; nmods += 1
@@ -1263,7 +1272,7 @@ def cmd_evestream(root, outd):
             mac = False
             for m, mod, lv, sites in def_modules(d, r):
                 nm = mod_name(m, r).encode('latin1')
-                rec += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
+                rec += enc_u(1) + enc_u(form) + enc_u(mod_kind(m)) + enc_u(len(nm)) + nm + enc_u(len(lv))
                 for g, leaf in enumerate(lv):
                     rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
                     if leaf in (b'\x02:macro', b':macro'): mac = True

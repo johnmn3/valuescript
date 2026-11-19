@@ -3162,7 +3162,8 @@
        (wasm/let [m 0 p 0 b 0]
          (wasm/set! m (wasm/i32-load L :offset 1016))
          (wasm/when (wasm/zero? m) (wasm/return))   ;; a link whose L made no map (a dedupe scratch): no def is routed
-         ;; D10-59: a BYTE per def (0 · 1 routed · 2 routed, its last param a packed rest), written whole
+         ;; D10-59: a BYTE per def (0 · 1 routed · 2 routed, its last param a packed rest · 3 NOT routed, its last param a
+         ;; packed rest — a single-arity variadic defn, record kind 5: EVE-IN-LANDING-PLAN E4), written whole
          (wasm/i32-store8 (wasm/+ m i) r)))
      ;; def i's opt-out bit (0 when the link made no map, and 0 for any i outside [0, L+352's count) — a bit past the count
      ;; was never written (rule 12), and a caller may ask for a MEMBER: $lk_dredef's guard runs (lk_defvar L i) for i = -1
@@ -3173,7 +3174,7 @@
          (wasm/when (wasm/bit-or (wasm/< i 0) (wasm/>= i (wasm/i32-load L :offset 352))) (wasm/return 0))
          (wasm/set! m (wasm/i32-load L :offset 1016))
          (wasm/when (wasm/zero? m) (wasm/return 0))
-         (wasm/not= (wasm/i32-load8-u (wasm/+ m i)) 0)))
+         (wasm/bit-and (wasm/not= (wasm/i32-load8-u (wasm/+ m i)) 0) (wasm/not= (wasm/i32-load8-u (wasm/+ m i)) 3))))
      ;; D10-59: is def i routed AND its last param a packed rest (its byte 2)? The same bounds as $lk_defvar
      (wasm/defn- lk_defshape {:raw-memory true} [L i]
        (wasm/let [m 0]
@@ -4965,6 +4966,35 @@
          (wasm/when (lk_fleaf k) (wasm/return (lk_fres L k n)))   ;; a foreign name: its adapter (THE FOREIGN MODULES); its
          ;; spread site (seven args or more) above, "S &N" — $lk_dspread binds S's adapter at N
          (wasm/set! c (lk_disp_name L k n))
+         ;; A PLAIN REST DEF (EVE-IN-LANDING-PLAN E4): a program def of leaf $k whose byte is 3 (record kind 5: a
+         ;; single-arity variadic defn, its last param a packed rest, not routed) takes a call of n >= p-1 args through the
+         ;; shaping adapter ($lk_shape kind 3: a1 … a(p-1), the rest packed, nil when none trails) — never `call F` raw:
+         ;; its callers were compiled without its analysis (eve served from its records), so no site packs for it.
+         ;; MEASURED before (at.vs, served): `(ea/atom 0)` called eve.atom/atom's [& args] with args = 0, and eve threw
+         ;; `count not supported on this type: number`
+         (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 676)) (wasm/not= (wasm/i32-load L :offset 1016) 0))
+           (wasm/block rd
+             (wasm/loop rl
+               (wasm/br-if rd (wasm/>=u i (wasm/i32-load L :offset 352)))
+               (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* i 12)))
+               (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ (wasm/i32-load L :offset 1016) i)) 3)
+                 (wasm/when (lk_leq (wasm/i32-load a) k)
+                   (wasm/when (wasm/<= (wasm/- (wasm/i32-load a :offset 8) 1) n)
+                     (wasm/i32-store L 3 :offset 372)
+                     (wasm/i32-store L (wasm/i32-load a :offset 8) :offset 376)
+                     (wasm/i32-store L 1 :offset 852)
+                     (wasm/return (lk_dadapt L 3 n (wasm/i32-load a :offset 4))))))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br rl)))
+           (wasm/set! i 0))
+         ;; … and a split defn's REST ARM (0x01"va"+N, $lk_restdef) at a count no fixed arm of N takes: the shaping
+         ;; adapter too (a program link; $lk_restdef answers -1 when N has a fixed arm at n, which (1) below binds)
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 676))
+           (wasm/set! e (lk_restdef L k n))
+           (wasm/when (wasm/>= e 0)
+             (wasm/i32-store L 1 :offset 852)
+             (wasm/return (lk_dadapt L 3 n e)))
+           (wasm/set! e 0))
          (wasm/when (wasm/zero? c)
            (wasm/block dd
              (wasm/loop dl
@@ -7366,7 +7396,7 @@
                      (wasm/* (wasm/- ent (wasm/+ (wasm/i32-load L :offset 36) (wasm/i32-load L :offset 40)))
                        20))))
                (wasm/if def
-                 (lk_defadd L def ent (wasm/i32-load8-u (lk_tptr L t) :offset 1) (wasm/select store 0 (wasm/<=u store 2)))   ;; D9-16 / D10-59: store 1 / 2, the opt-out and its shape
+                 (lk_defadd L def ent (wasm/i32-load8-u (lk_tptr L t) :offset 1) (wasm/select store 0 (wasm/<=u store 3)))   ;; D9-16 / D10-59: store 1 / 2, the opt-out and its shape; 3 a plain rest def (E4)
                  (wasm/when (wasm/zero? (wasm/i32-load8-u (lk_tptr L t) :offset 1))   ;; 0 params
                    ;; in a PAIR link (L+676) a value def whose init calls a host wall (a LEG! stub) is not stored —
                    ;; running it would throw at _start; the value the boot tier installs for that name stands. Counted
@@ -7585,6 +7615,7 @@
              ;; THE LINK's per-var opt-out, carried by the record so a PAIR link routes it too — D10-19 F1) · 2 a value def · 0
              ;; · 4 (D10-59) a routed fn def whose last param is a packed rest (store 2, $def_routed's shape)
              (o_u L (wasm/cond (wasm/bit-and (wasm/not= def 0) (wasm/= store 1)) 3 (wasm/bit-and (wasm/not= def 0) (wasm/= store 2)) 4
+                      (wasm/bit-and (wasm/not= def 0) (wasm/= store 3)) 5   ;; E4: a plain rest def, installed as kind 5
                       def 1 store 2 :else 0))
              (wasm/if name
                (wasm/do
@@ -8110,11 +8141,14 @@
              ;; the drops; anything else is added as today
              ;; kind 3 (D10-19 F1): a routed fn def — its def word the name, its store word 1 ($lk_defadd's opt-out bit)
              ;; kind 4 (D10-59): the same, its store word 2 (a packed rest last)
-             (wasm/if (pl_dup stg form mb (wasm/if (wasm/bit-or (wasm/= kind 1) (wasm/bit-or (wasm/= kind 3) (wasm/= kind 4))) name 0)
-                        (wasm/cond (wasm/= kind 2) name (wasm/= kind 3) 1 (wasm/= kind 4) 2 :else 0) rs0)
+             ;; kind 5 (EVE-IN-LANDING-PLAN E4): a fn def NOT routed whose last param is a packed rest — a single-arity
+             ;; variadic defn its callers were compiled without (eve served from its records): store 3, so $lk_dres
+             ;; packs every direct call of it ($lk_shape kind 3)
+             (wasm/if (pl_dup stg form mb (wasm/if (wasm/bit-or (wasm/bit-or (wasm/= kind 1) (wasm/= kind 5)) (wasm/bit-or (wasm/= kind 3) (wasm/= kind 4))) name 0)
+                        (wasm/cond (wasm/= kind 2) name (wasm/= kind 3) 1 (wasm/= kind 4) 2 (wasm/= kind 5) 3 :else 0) rs0)
                (wasm/set! ndrop (wasm/+ ndrop 1))
-               (rec_add stg form mb (wasm/if (wasm/bit-or (wasm/= kind 1) (wasm/bit-or (wasm/= kind 3) (wasm/= kind 4))) name 0)
-                 (wasm/cond (wasm/= kind 2) name (wasm/= kind 3) 1 (wasm/= kind 4) 2 :else 0)))
+               (rec_add stg form mb (wasm/if (wasm/bit-or (wasm/bit-or (wasm/= kind 1) (wasm/= kind 5)) (wasm/bit-or (wasm/= kind 3) (wasm/= kind 4))) name 0)
+                 (wasm/cond (wasm/= kind 2) name (wasm/= kind 3) 1 (wasm/= kind 4) 2 (wasm/= kind 5) 3 :else 0)))
              (wasm/set! k (wasm/+ k 1))
              (wasm/set! rk (wasm/+ rk 1))
              (wasm/br rl)))
@@ -15883,8 +15917,8 @@
                    (wasm/br pl)))
                (wasm/i32-store stg (ses_nrec stg) :offset 4000)   ;; record k <-> m<k>.wasm
                (ses_wmod stg mb)
-               (rec_add stg (wasm/+ form0 form) mb (wasm/if (wasm/bit-or (wasm/= kind 1) (wasm/= kind 3)) nm 0)
-                 (wasm/if (wasm/= kind 2) nm (wasm/= kind 3)))   ;; kind 3: a routed fn def (D10-19 F1)
+               (rec_add stg (wasm/+ form0 form) mb (wasm/if (wasm/bit-or (wasm/bit-or (wasm/= kind 1) (wasm/= kind 5)) (wasm/= kind 3)) nm 0)
+                 (wasm/cond (wasm/= kind 2) nm (wasm/= kind 3) 1 (wasm/= kind 5) 3 :else 0))   ;; kind 3: a routed fn def (D10-19 F1); 5: a plain rest def (E4)
                (wasm/set! nrec (wasm/+ nrec 1))
                (wasm/br L))
              ;; tag 2: a lifted closure's row

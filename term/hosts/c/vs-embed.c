@@ -688,7 +688,7 @@ static void load_on(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t *caller
    * 2))` ran its thunk record clo-22052bd8662c72e2 at load — `L 21 0 23 … 0:ran-trapped thrown Wasm exception … text=P`
    * (the ex-info map's bytes read as a string) — where d21.rec names record 23 kind 1. Only the parameter count is read
    * when no stream names the record (the window: kind -1). A kernel record is held, never run (U4.4b item 4). */
-  if (recs[ri].nparams == 0 && recs[ri].kind != 1 && th->tid == 0 && !recs[ri].kernel) {
+  if (recs[ri].nparams == 0 && recs[ri].kind != 1 && recs[ri].kind != 5 && th->tid == 0 && !recs[ri].kernel) {
     wasmtime_func_t f;
     get_entry(cx, &th->inst[ri], &f);
     wasmtime_val_t res[1];
@@ -955,7 +955,8 @@ static char *serve_frame(wasmtime_context_t *cx, wasmtime_caller_t *caller, char
     last_form_ran = 0;
     for (int pass = 0; pass < 2; pass++)
       for (int j = 0; j < cnt; j++) {
-        if ((kinds[j] == 1) != (pass == 0) && kinds[j] >= 0) continue;
+        /* kind 5 (EVE-IN-LANDING-PLAN E4): a fn definition whose last param is a packed rest — a fn definition here */
+        if ((kinds[j] == 1 || kinds[j] == 5) != (pass == 0) && kinds[j] >= 0) continue;
         if (kinds[j] < 0 && pass == 0) continue;
         char *w = NULL;
         int ri = rec_compile(ks[j], &w);

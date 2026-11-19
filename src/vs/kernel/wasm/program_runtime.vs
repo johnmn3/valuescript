@@ -87150,10 +87150,18 @@
      ;; (rowarity_get -> boot's A rows, records.py writes it on the module line) and `inst` names it again (rowarity_put,
      ;; the bundle's tag 10). MEASURED before (probe image bd801b03, `inst` of a variadic defmacro's records): the rest arm
      ;; was published bare, and its expansion threw `Wrong number of args (5) passed to a fn`
+     ;; … plus 65536 when the record's definition is a REST def (its name registered under va:+name by $va_mark — a
+     ;; single-arity variadic defn, whose record's name says nothing of it): THE LINK packs a call of it (record kind 5,
+     ;; boot.vs $lk_dres) for callers compiled without its analysis (eve served from its records)
      (wasm/defn rowarity_get [k]
-       (wasm/let [a 0]
+       (wasm/let [a 0 nm 0]
          (wasm/set! a (vars/vr-find-str (lr_key 979464705 k)))   ;; "\x01ra:"
-         (wasm/if a (runtime/runtime_unbox_i32 a) 0)))
+         (wasm/set! a (wasm/if a (runtime/runtime_unbox_i32 a) 0))
+         (wasm/when a
+           (wasm/set! nm (vars/vr-find-str (lr_key 980316673 k)))   ;; "\x01rn:": the record's definition's name
+           (wasm/when (wasm/bit-and (wasm/>=u nm 65536) (wasm/not= (kernel/string_is_string nm) 0))
+             (wasm/when (vars/vr-find-str (va_key nm)) (wasm/set! a (wasm/bit-or a 65536)))))
+         a))
      (wasm/defn rowarity_put [k a]
        (wasm/drop (vars/vr-set (lr_key 979464705 k) (cbox_i32 a)))
        0)
