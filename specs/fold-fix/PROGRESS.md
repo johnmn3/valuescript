@@ -602,3 +602,22 @@ vs 11.99 s, ratio 1.03). NK1 proof x4 ALL EXACT: v500k @1w/@4w =
 9259dd6c5f124c92, m5 @1w/@4w = 4ca733e3dfa80073. Bar run filed as DISPATCH
 #560 (heron) + #561 (cedar), first result wins — it judges right-sizing
 alone on the Bar 2 cell and the Bar 3 cold cells.
+
+## 2026-11-19 ~06:22 ET — RESULT #560: PAIR 20 VENUE BAR TABLE (heron; NK1, best-of-7 interleaved, all 18 cells hash-exact 126/126)
+
+- Bar 2 cell (v500k @4w cold): pair 20 fold 17 ms (med 20) vs bench_stream
+  workers 16 ms = 1.06x — INSIDE the 1.1x bar on heron. Pair 18 fold 16
+  (med 22) = 1.00x; R9D 19 (med 25) = 1.19x. (On cedar in #557 the same
+  cell read pair 18 1.31x with bench_stream at 13 ms — the comparator
+  swings 13-19 ms between boxes, more than the gap being chased.)
+- Bar 3 COLD m5: @1w pair 20 total 149.0, fold 129 = 1.63x cfast 91.6;
+  @4w total 78.9, fold 51 = 2.63x (cfast ran 30.0 this run vs 35.4 in
+  #558 — pair 20's fold is at or below pair 18's in every cell).
+- Bar 4 REPEAT: m5 0.32x @1w / 0.92x @4w beat cfast; v500k 2.38x / 2.58x
+  (fixed cost; race lane's side). Repeat folds 7-8 ms.
+- VERDICT: pair 20 = pair 18 within 1 ms everywhere. Right-sized windows
+  alone are NEUTRAL at venue scale (consistent with the local head
+  measurement: ~0.4 ms). The fixed-cost stack is now fully judged:
+  take-once small win (in pair 18), right-size neutral, serial convicted.
+  Remaining named suspects for the cell: per-unit file re-opens, thread
+  spawn cost, cheaper units (less memory traffic per row).
