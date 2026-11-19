@@ -2,24 +2,23 @@ vs-record 1
 name eve.flat.chunk/__form21
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
-module meta meta.wasm sha256:a8ec743634e701f2e9dffbc4c40a8907ea25fe34744e7c1af86d790ca69bf1f7 1158 kind=0
-leaf meta 0 "eve.flat.chunk/fingerprint"
+module meta meta.wasm sha256:215a2eb77c34fa4c8bc966a6d179437fac42d0a4fc73443cea6ed1a77110c5d5 816 kind=0
+leaf meta 0 "eve.flat.chunk/record-basis"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
 leaf meta 3 "eve.flat.chunk"
 leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fingerprint"
+leaf meta 6 "\x01record-basis"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "The 64-bit layout fingerprint of \xc2\xa76: a hash over the type key, the\x0a   field names and the field value classes, in declaration order.\x0a   The digest goes through eve.crypto (sha-vec) rather than\x0a   java.security.MessageDigest directly: the bytes are the same\x0a   SHA-256 on every host, and a :clj-reading host without a JDK\x0a   provider for MessageDigest (jolt, measured) still answers."
+leaf meta 9 "A defrecord class's field keywords in declaration order, or nil."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01tkey"
-leaf meta 12 "\x01fields"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

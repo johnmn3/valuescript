@@ -3,6 +3,7 @@ name eve.net.xxh3/r32
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:47501768cff06a05784d17c165d32eac7fe5cdc76955a2bca58a80ffa16307ad 38
 module meta meta.wasm sha256:b3fcf2446519b2e2c388029b74cc5c7332fed2b8fee6918815c7fe43a2cb55db 706 kind=0
+module fn fn.wasm sha256:527aeddb6f81e4ef719fb27cc46a9b877b78f43ad95f60a05109945627b09409 497 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/r32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,10 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-inc"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
 inline eve.net.u64/u32-le
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

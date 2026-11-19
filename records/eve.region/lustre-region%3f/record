@@ -3,6 +3,7 @@ name eve.region/lustre-region?
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:d4c6adef8fba4dd7a717764fb316c04ebeabe6d3500765d4e40e5e933fdd21fd 129
 module meta meta.wasm sha256:0fad3acc759a3b5efe089306e36308961b563fa84f4aba0cb6eeecc467718683 789 kind=0
+module fn fn.wasm sha256:31ebb19959fa2bfb650fe21b840335142458f3bbc685a818eab379b5a06cb373 329 kind=1 arity=65
 leaf meta 0 "eve.region/lustre-region?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

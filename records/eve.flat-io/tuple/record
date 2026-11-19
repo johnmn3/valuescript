@@ -3,6 +3,7 @@ name eve.flat-io/tuple
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:1432f8335eec95834791ba8b12a4f196a33d131ab2d26555e1b9628eab9f77b0 528
 module meta meta.wasm sha256:1120ceaec325f9d6daa2193e29daf9d9834ff9737e0c03713cc1ef0247e514d6 1177 kind=0
+module fn fn.wasm sha256:585d4e1baa08be84ce2e7a2f0e84708ae9d09ee21f20097c9d46552b19a1f62a 421 kind=1 arity=68
 leaf meta 0 "eve.flat-io/tuple"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +23,8 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-c05acb8580777a18"
+leaf fn 1 "range"
+leaf fn 2 "mapv"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

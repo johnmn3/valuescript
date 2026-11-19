@@ -3,6 +3,7 @@ name eve.tally/set-flag!
 source vendor/eve/src/eve/tally.cljc
 span sha256:08521ad520a7a6d233c86363a99d461c003ce24c38de6ae16e6e7aa0ec46cbb5 343
 module meta meta.wasm sha256:fb8ca277bb5640875bf6883d536f750faf39685999b1dee543ab32e4398eb43e 905 kind=0
+module fn fn.wasm sha256:e6ccfe532c1ccaa00322877022353c995e10912412a019759f87a98d8eb46bcb 2471 kind=1 arity=66
 leaf meta 0 "eve.tally/set-flag!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +22,20 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "number?"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-band"
+leaf fn 4 "vs.core/num-zero?"
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "eve.mem/-load-i32"
+leaf fn 8 "vs.core/num-bor"
+leaf fn 9 "vs.core/num-uint"
+leaf fn 10 "mmap/cas-i32!"
+leaf fn 11 "eve.mem/-cas-i32!"
+leaf fn 12 "=="
 inline eve.tally/fcas
 inline eve.tally/flags
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

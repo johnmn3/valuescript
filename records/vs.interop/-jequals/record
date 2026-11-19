@@ -1,6 +1,31 @@
 vs-record 1
 name vs.interop/-jequals
 source src/vs/interop.vs
-span sha256:2607840b140391eb2c3d142812a32e76cb4b8d5aa2383ccfe277befbef1487f4 103
-layout none
+span sha256:77d7a3810a300fda1c65d3c3327363718c3519faa0ee9684d4548c8b6117ba97 197
+module fn fn.wasm sha256:a11e0b03d93ca6a45e3bd74ffb52d8a3eba1f24644c2f0b90e4db783d64e268e 1305 kind=1 arity=66
+module clo-f606730a0f5d5b5e clo-f606730a0f5d5b5e.wasm sha256:a2c4216aebf20299ffccd39ae0d57290849412491092cf2bf58d1ebf7331a983 523 kind=1 cid=clo-f606730a0f5d5b5e capc=0 argc=2 arity=66
+module clo-ff0286c5ed2d18dc clo-ff0286c5ed2d18dc.wasm sha256:798107c7272e718615f3afa0c76e235f03e4834e108f969604d5b338a006ed9e 1275 kind=1 cid=clo-ff0286c5ed2d18dc capc=0 argc=1 arity=65
+leaf fn 0 "vs.interop/class-name-of"
+leaf fn 1 "clojure.lang.IPersistentCollection"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.interop/linearize"
+leaf fn 4 "empty?"
+leaf fn 5 "first"
+leaf fn 6 "rest"
+leaf fn 7 "equiv"
+leaf fn 8 "vs.interop/-own-method"
+leaf fn 9 "equals"
+leaf fn 10 "boolean"
+leaf clo-f606730a0f5d5b5e 0 "vs.interop/-jequals"
+leaf clo-ff0286c5ed2d18dc 0 "vs.interop/class-name-of"
+leaf clo-ff0286c5ed2d18dc 1 "clojure.lang.IHashEq"
+leaf clo-ff0286c5ed2d18dc 2 "values-equal"
+leaf clo-ff0286c5ed2d18dc 3 "vs.interop/linearize"
+leaf clo-ff0286c5ed2d18dc 4 "empty?"
+leaf clo-ff0286c5ed2d18dc 5 "first"
+leaf clo-ff0286c5ed2d18dc 6 "rest"
+leaf clo-ff0286c5ed2d18dc 7 "hasheq"
+leaf clo-ff0286c5ed2d18dc 8 "vs.interop/-own-method"
+leaf clo-ff0286c5ed2d18dc 9 "hashCode"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

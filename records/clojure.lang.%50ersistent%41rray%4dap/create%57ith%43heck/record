@@ -1,6 +1,22 @@
 vs-record 1
 name clojure.lang.PersistentArrayMap/createWithCheck
 source src/clojure/lang/PersistentArrayMap.vs
-span sha256:629e75a91f2c256fc40fdd51db127ea84070ea08e04d9a7a11457f552eb64a20 118
-layout none
+span sha256:14dd8e3bd05c45061f2e8c1b8c94edb8d7baad3ad7a58a04a1abcb90bc0a621d 427
+module fn fn.wasm sha256:d18691bd4c5de104ae69b54969ed13b35d79dabc6d08e8693e54b70cae47eebb 994 kind=1 arity=65
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "count"
+leaf fn 3 "nth"
+leaf fn 4 "contains?"
+leaf fn 5 "Duplicate key: "
+leaf fn 6 "pr-str"
+leaf fn 7 "str"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.lang.IllegalArgumentException"
+leaf fn 10 "\x02:message"
+leaf fn 11 "\x02:cause"
+leaf fn 12 "throw-error"
+leaf fn 13 "assoc"
+leaf fn 14 "vs.core/rt-supersede"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

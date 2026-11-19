@@ -3,6 +3,7 @@ name eve.atom/parse-persistent-atom-args
 source vendor/eve/src/eve/atom.cljc
 span sha256:d1dab0a94b22bc345b4660a53c9069f93e6221456c0cbb4f0fa5467870e0c235 506
 module meta meta.wasm sha256:6ed9aab7d0e75087b9d2f430e07296833087f58667596f3768fee385dd0f985d 905 kind=0
+module fn fn.wasm sha256:3764f4389faab77cf82744c8fd24a3b33f74e0274e92569cb34ab5567542ed49 1167 kind=1 arity=65
 leaf meta 0 "eve.atom/parse-persistent-atom-args"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,16 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/char-count"
+leaf fn 1 "=="
+leaf fn 2 "\x02:value"
+leaf fn 3 "first"
+leaf fn 4 "\x02:opts"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "second"
+leaf fn 7 "keyword?"
+leaf fn 8 "namespace"
+leaf fn 9 "\x02:id"
+leaf fn 10 "map?"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

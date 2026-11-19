@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.AbstractSet/-elems
+source src/java/util/AbstractSet.vs
+span sha256:271dcb62cf14df14f4de1452ff72c1b94fae3009c1af6b3ed39cecb72fbecfcf 58
+module fn fn.wasm sha256:ebf572bf743ea05bb732b7380507403b1c768679a4d7cf8d4cb90e31fa6e37cf 453 kind=1 arity=65
+leaf fn 0 "first"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:state"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "java.util.AbstractMap/-entries"
+leaf fn 6 "mapv"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

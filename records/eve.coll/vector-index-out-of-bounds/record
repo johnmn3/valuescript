@@ -3,6 +3,7 @@ name eve.coll/vector-index-out-of-bounds
 source vendor/eve/src/eve/coll.cljc
 span sha256:dd2c78a4fd057cb5caff50ac1fffbd56ed068df56eb971be1ec66c32ceaf2234 124
 module meta meta.wasm sha256:22e4a899bc1835c89d7a0d84df5a84896d2de5beb16da6116354083d457f3457 684 kind=0
+module fn fn.wasm sha256:5fc42fd13d86d1643c326e0170a68cf533ff1fedc7f3725bef4c213cb4789ea6 500 kind=1 arity=66
 leaf meta 0 "eve.coll/vector-index-out-of-bounds"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +18,13 @@ leaf meta 10 "\x01cnt"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "No item "
+leaf fn 1 " in vector of length "
+leaf fn 2 "str"
+leaf fn 3 "\x02:eve/index-out-of-bounds"
+leaf fn 4 "zipmap"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
 inline eve.encoding/index-out-of-bounds
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

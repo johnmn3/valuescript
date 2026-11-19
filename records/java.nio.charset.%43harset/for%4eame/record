@@ -1,0 +1,23 @@
+vs-record 1
+name java.nio.charset.Charset/forName
+source src/java/nio/charset/Charset.vs
+span sha256:74fdc475f2f8a0b2a934045a0b7112613e3aec952dfcfaee6527a27d105355ba 354
+module fn fn.wasm sha256:6ed00bc24baa3203f5dc7f62993f7679be3f92194cc91ee0ab41439eede933ca 542 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:8c3a057a6dcf4717d67add66ba646594dbd04d40da276b577486d899cdb5b8b0 724 kind=1 arity=66
+leaf fn 0 "java.nio.charset.UnsupportedCharsetException"
+leaf fn 1 "java.nio.charset.Charset/-canonical"
+leaf fn 2 "\x02:name"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.nio.charset.Charset"
+leaf fn 6 "assoc"
+leaf fn.1 0 "clo-06a6a878789b93e9"
+leaf fn.1 1 "clo-8735e32b8e8f8864"
+leaf fn.1 2 "try-runtime"
+leaf fn.1 3 "\x02:name"
+leaf fn.1 4 "vs.core/rt-kvmap-own"
+leaf fn.1 5 "\x02:vs-type"
+leaf fn.1 6 "java.nio.charset.Charset"
+leaf fn.1 7 "assoc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

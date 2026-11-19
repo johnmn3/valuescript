@@ -3,6 +3,7 @@ name eve.thread-host/stop-threads!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:1849b468822c68437018d3a869a5e07eddc71c5d71a3be733710d303367db000 81
 module meta meta.wasm sha256:81ce3ac49695c2d191c5b9ab11e90dced1dfe6fa15f419a63de6c7669a4c80a2 658 kind=0
+module fn fn.wasm sha256:3215e9d72ff5a35c461a47a3a4e99fff1c35fbe42d56cb2c37590816f5241b97 1092 kind=1 arity=65
 leaf meta 0 "eve.thread-host/stop-threads!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,6 +17,26 @@ leaf meta 9 "\x01addrs"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq"
+leaf fn 1 "first"
+leaf fn 2 "eve.thread-host/registry"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "get"
+leaf fn 6 "vs.core/rt-win-open"
+leaf fn 7 "vs.core/rt-win-q1"
+leaf fn 8 "vs.core/rt-win-q2"
+leaf fn 9 "\x02:queue"
+leaf fn 10 "conj"
+leaf fn 11 "\x02:eve.thread/stop"
+leaf fn 12 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 13 "eve.thread-host/window"
+leaf fn 14 "vs.core/num-mul"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "mmap/add-i32!"
+leaf fn 17 "mmap/notify!"
+leaf fn 18 "vs.core/rt-drop-own"
+leaf fn 19 "next"
 inline eve.thread-host/send!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

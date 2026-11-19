@@ -3,6 +3,7 @@ name eve.tally/tail-offset
 source vendor/eve/src/eve/tally.cljc
 span sha256:b23637c35a81796a54b57fdd4010dca334fa34410c48e7778ab1adfc528cf2be 197
 module meta meta.wasm sha256:6ca366f0e095e86faffc9c9fd48c859205c7fa8f6416f2c7a5c5921f5c2bae11 829 kind=0
+module fn fn.wasm sha256:271fe8ca95f1a107a98aa5992be36123cdfaf279b555030a954553e21ae57a14 664 kind=1 arity=65
 leaf meta 0 "eve.tally/tail-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,9 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/num-dec"
+leaf fn 1 "vs.core/num-ushr"
+leaf fn 2 "vs.core/num-shl"
+leaf fn 3 "vs.core/num-lt"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

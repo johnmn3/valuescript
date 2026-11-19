@@ -3,6 +3,7 @@ name eve.atom/init-domain-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:1df7cba82a56afa55e5b95d5f2f3a551eb7a02800162e0dd2da7661c779b84dd 1490
 module meta meta.wasm sha256:f156329b968e260fe8752befc16f59762d5e4124ab8cfeb428f5042dba2658c0 1025 kind=0
+module fn fn.wasm sha256:eb795e0c2a6bd7e85e97178e97830926e9b0947157bdb64b646d3fdad181edff 2568 kind=1 arity=65
 leaf meta 0 "eve.atom/init-domain-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +20,36 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/ROOT_ATOM_PTR_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 3 "vs.core/rt-ptab-call3"
+leaf fn 4 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf fn 5 "eve.deftype-proto.data/ROOT_WORKER_REG_OFFSET"
+leaf fn 6 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 7 "eve.deftype-proto.data/ROOT_ATOM_TABLE_OFFSET"
+leaf fn 8 "eve.deftype-proto.data/ATOM_TABLE_START"
+leaf fn 9 "eve.deftype-proto.data/ROOT_ATOM_TABLE_CAPACITY"
+leaf fn 10 "eve.deftype-proto.data/MAX_ATOM_SLOTS"
+leaf fn 11 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
+leaf fn 12 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
+leaf fn 13 "eve.deftype-proto.data/MAX_WORKERS"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
+leaf fn 20 "vs.core/num-inc"
+leaf fn 21 "eve.deftype-proto.data/ATOM_TABLE_HEADER_START"
+leaf fn 22 "eve.deftype-proto.data/ATOM_TABLE_MAGIC"
+leaf fn 23 "eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET"
+leaf fn 24 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
+leaf fn 25 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 26 "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"
+leaf fn 27 "eve.deftype-proto.data/ROOT_MAGIC_OFFSET"
+leaf fn 28 "eve.deftype-proto.data/ROOT_MAGIC_V2"
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-store-i32!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

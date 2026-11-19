@@ -1,0 +1,23 @@
+vs-record 1
+name vs.mmap/resident-scan
+source src/vs/mmap.vs
+span sha256:b1c473bda163d76bbcad34efb0d64489ab13f2f64ba5d956dd24004688f67ef1 1702
+module fn fn.wasm sha256:5acdac3852e2a748ffe949002ccb4fb47145ead9c5c7e867e3586f6b200b1385 1119 kind=1 arity=66
+leaf fn 0 "vs.mmap/OP_RESIDENT"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-db0105b4424f5c9f"
+leaf fn 3 "vs.mmap/request!"
+leaf fn 4 "number?"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.mmap: "
+leaf fn 7 "cannot read residency"
+leaf fn 8 ""
+leaf fn 9 ": errno "
+leaf fn 10 "str"
+leaf fn 11 "\x02:errno"
+leaf fn 12 "\x02:path"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

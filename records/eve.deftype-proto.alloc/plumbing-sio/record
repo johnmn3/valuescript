@@ -3,6 +3,7 @@ name eve.deftype-proto.alloc/plumbing-sio
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:b6d229c1bbaeac46585bc6bce708b0a5b7e08aaaa82dbfe3725be1ec99ae500d 417
 module meta meta.wasm sha256:e9abcb8b1e1c9cf5606d92ea444dc487e96c747aaec0e0882d92c27056e7bf98 1058 kind=0
+module fn fn.wasm sha256:5c21ed2a0d2ce4db31ee090aa56724f382eed4be5691db82a37c88857909e12e 752 kind=1 arity=64
 leaf meta 0 "eve.deftype-proto.alloc/plumbing-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,6 +19,13 @@ leaf meta 11 "list"
 leaf meta 12 "zipmap"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.deftype-proto.alloc/host-slab"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:default-sio"
+leaf fn 5 "get"
+leaf fn 6 "eve.deftype-proto.alloc/process-heap-ctx"
 inline eve.deftype-proto.alloc/default-sio
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

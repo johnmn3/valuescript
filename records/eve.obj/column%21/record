@@ -3,6 +3,7 @@ name eve.obj/column!
 source vendor/eve/src/eve/obj.cljc
 span sha256:3756e2f8a6ec2513b4cbd5616f27ccbb7469c81abfac126d4f6e6636033dacd7 110
 module meta meta.wasm sha256:f904e093a690936ebdaacd0ea807fdb4394dfb1625f115a9f922bb6b50240dfc 705 kind=0
+module fn fn.wasm sha256:ddc4991c3f963b1e0c80ae3250d324752f57e94dd1635d03deb21aa05df279c5 708 kind=1 arity=66
 leaf meta 0 "eve.obj/column!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +20,18 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "nth"
+leaf fn 4 "get"
+leaf fn 5 "Unknown field: "
+leaf fn 6 "str"
+leaf fn 7 "\x02:eve/illegal-argument"
+leaf fn 8 "zipmap"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
 inline eve.encoding/illegal-argument
 inline eve.obj.impl/column-of
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

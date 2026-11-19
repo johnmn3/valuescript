@@ -3,6 +3,7 @@ name eve.obj.impl/row-value
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:387d00b08a890a9bc9588df66444bd6b39aad55195a95b043e416fb3bb753a1d 240
 module meta meta.wasm sha256:dfbd4995565534629475839ecde0ea05dcdab09f2dd6b3260c331530f4fe552f 807 kind=0
+module fn fn.wasm sha256:f8240de072cc274cfbdd4c1158a2a227966f190ba9d296c018b505d4e30fcd18 1354 kind=1 arity=68
 leaf meta 0 "eve.obj.impl/row-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,8 +23,26 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "nth"
+leaf fn 4 "get"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "eve.core/ICounted--vs-t--count"
+leaf fn 8 "Index out of bounds: "
+leaf fn 9 "cons"
+leaf fn 10 "seq-rest"
+leaf fn 11 "vs.interop/java-str"
+leaf fn 12 "\x02:eve/index-out-of-bounds"
+leaf fn 13 "zipmap"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+leaf fn 16 "eve.array/IEveArray--vs-t--aget"
+leaf fn 17 "vs.core/rt-ptab-call2"
 inline eve.array/aget
 inline eve.obj.impl/-obj-array-parts
 inline eve.obj.impl/column-of
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

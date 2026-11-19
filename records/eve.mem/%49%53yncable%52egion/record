@@ -6,16 +6,6 @@ module value value.wasm sha256:f111a111cae57e07128cc7a66a7c5877c84736e55f7bee97e
 module meta meta.wasm sha256:05c1b9f9929e4eb1e2ed9ed569f1dfe9b636e39e3f05c0059868f60b274f4473 410 kind=0
 module meta.1 meta.1.wasm sha256:4eff41206f5c810d4bd119680d6b1278e84d55e35a1ba81f3520271391fd9776 677 kind=0
 module meta.2 meta.2.wasm sha256:7f20582eb65086dd3f4a054ff8ec50ed3150a26accad18a7ebb43c06937ca527 663 kind=0
-module value.1 value.1.wasm sha256:49cefb2d8cd3a051c2f7e986d61143ddd4679c29dd5249bca26cb4f95c930712 419 kind=2 fname=eve.mem%2f%49%53yncable%52egion--vs-t--sync%21
-module meta.3 meta.3.wasm sha256:00a3803ba75888dbc2408cd82e9672d74f4114a2a3ad518f1e4360c02d8ecbc8 423 kind=0
-module meta.4 meta.4.wasm sha256:6f410ef24d2dd68e4561758ed90dede84f88b136b0ae109f785bd8db7eed1899 496 kind=0
-module meta.5 meta.5.wasm sha256:a7c2aa32e5068e78c56964ad9e75eff3c9e5dcbe4bc7fbea4e33c2bc1fa3413f 468 kind=0
-module meta.6 meta.6.wasm sha256:86085d56a945ba1da47f1b2ce3cc059e6fc01f39276fe910320793c5d0a768e8 627 kind=0
-module value.2 value.2.wasm sha256:9537de93e387580c359c2d3ae4485c007dcade707e68866459e5b30d088861c4 425 kind=2 fname=eve.mem%2f%49%53yncable%52egion--vs-t--sync-range%21
-module meta.7 meta.7.wasm sha256:c0a8294e7211470be42f4942247140e8c6cf72fc091bf773c37833ef56250c45 429 kind=0
-module meta.8 meta.8.wasm sha256:0ea88e7240b04c1fe18e98aa5f6da419b09f14ac944b69f7999129f8be7ba933 502 kind=0
-module meta.9 meta.9.wasm sha256:aa9addc693fc0f67a2b3ee98c15c8ae8805b2cb81f6c0629abe671fa7cba5ec0 480 kind=0
-module meta.10 meta.10.wasm sha256:977dd699e3594010f3ffe758e16d4ef2b3f7ea67ee6a871270b0c291a80a6793 677 kind=0
 leaf value 0 "eve.mem/ISyncableRegion"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -50,64 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.mem/ISyncableRegion--vs-t--sync!"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.mem/ISyncableRegion--vs-t--sync!"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.mem/ISyncableRegion--vs-t--sync!"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-3df3dc367d2b44eb"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.mem/ISyncableRegion"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-sync!"
-leaf meta.5 3 "eve.mem/ISyncableRegion--vs-t--sync!"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.mem/-sync!"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.mem"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-sync!"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "list"
-leaf meta.6 11 "merge"
-leaf meta.6 12 "vs.core/prog-h-def-meta!"
-leaf value.2 0 "eve.mem/ISyncableRegion--vs-t--sync-range!"
-leaf value.2 1 "object-array"
-leaf value.2 2 "vs.core/rt-def-set!"
-leaf meta.7 0 "eve.mem/ISyncableRegion--vs-t--sync-range!"
-leaf meta.7 1 "vs.core/rt-var-of"
-leaf meta.7 2 "vs.core/prog-h-def-var!"
-leaf meta.8 0 "eve.mem/ISyncableRegion--vs-t--sync-range!"
-leaf meta.8 1 "lookup-value"
-leaf meta.8 2 "clo-391e8fa4cee673a1"
-leaf meta.8 3 "aset"
-leaf meta.9 0 "eve.mem/ISyncableRegion"
-leaf meta.9 1 "lookup-value"
-leaf meta.9 2 "-sync-range!"
-leaf meta.9 3 "eve.mem/ISyncableRegion--vs-t--sync-range!"
-leaf meta.9 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.10 0 "eve.mem/-sync-range!"
-leaf meta.10 1 "vs.core/rt-var-of-fn"
-leaf meta.10 2 "\x02:ns"
-leaf meta.10 3 "eve.mem"
-leaf meta.10 4 "vs.core/rt-ns-of"
-leaf meta.10 5 "\x02:name"
-leaf meta.10 6 "\x01-sync-range!"
-leaf meta.10 7 "vs.core/rt-kvmap-own"
-leaf meta.10 8 "\x02:arglists"
-leaf meta.10 9 "\x01this"
-leaf meta.10 10 "\x01a1__"
-leaf meta.10 11 "\x01a2__"
-leaf meta.10 12 "list"
-leaf meta.10 13 "merge"
-leaf meta.10 14 "vs.core/prog-h-def-meta!"
 inline eve.mem/ISyncableRegion--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,9 @@ name eve.flat-io/buf-u8
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:3964695a994b74a66108523d179cc74824ab18e2e3c3ed0a7f4f7498ca3f8ff6 109
 module meta meta.wasm sha256:dd488a9225f7d5dba7224f3b2f504e6240eca3cec77940158bea27027812ba5b 648 kind=0
+module value value.wasm sha256:92ee544a7a4fffddc31d965da3c404f134efbe64d07f85e33e0e2c6aff5691d8 392 kind=2
+module meta.1 meta.1.wasm sha256:8c87e100bfc0608636b0b3a37c135aef7e398249f59a0c720fd9db6b0b87283f 610 kind=0
+module fn fn.wasm sha256:91bf592ade9b9c60ce75c7cf722932397c533c1a4463f9efd0408d7fae46b34d 361 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-u8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +20,21 @@ leaf meta 10 "\x01v"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.flat-io/buf-u8"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat-io/buf-u8"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat-io"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01buf-u8"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "wU8"
+leaf fn 1 "vs.interop/invoke"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

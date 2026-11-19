@@ -1,0 +1,21 @@
+vs-record 1
+name vs.interop/supers
+source src/vs/interop.vs
+span sha256:bf788025a3b6576d1572c32210ebf80a036c2c40d6bbd069b2179d468defb82b 247
+module fn fn.wasm sha256:b1b7809fcdf4607b57ce8a95d4a164487e3af8e690271737e0379049329a19c5 876 kind=1 arity=65
+leaf fn 0 "map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "java.lang.Class"
+leaf fn 4 "values-equal"
+leaf fn 5 "\x02:name"
+leaf fn 6 "vs.interop/linearize"
+leaf fn 7 "rest"
+leaf fn 8 "vec"
+leaf fn 9 "empty?"
+leaf fn 10 "vs.interop/class-for"
+leaf fn 11 "make-fn-value"
+leaf fn 12 "map"
+leaf fn 13 "set"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.atom/set-foreign-policy!
 source vendor/eve/src/eve/atom.cljc
 span sha256:98631403dacef9ee05ceffd02777480e45bd8c53385e311c413ae740fbf74e75 405
 module meta meta.wasm sha256:800fd63f177c72b50b5bf4c4233a384d823d81d3119dc5838155e83889a3e615 991 kind=0
+module fn fn.wasm sha256:edd14e23a366e7fedd14dad62d80273a0a2756d8348e6ee5d271d8d7a1eb77bf 1121 kind=1 arity=66
 leaf meta 0 "eve.atom/set-foreign-policy!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,28 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "*assert*"
+leaf fn 1 "vs.core/rt-dyn"
+leaf fn 2 "\x02:throw"
+leaf fn 3 "\x02:copy"
+leaf fn 4 "\x02:zip"
+leaf fn 5 "set"
+leaf fn 6 "java.lang.AssertionError"
+leaf fn 7 "Assert failed: "
+leaf fn 8 "\x01policy"
+leaf fn 9 "list"
+leaf fn 10 "pr-str"
+leaf fn 11 "cons"
+leaf fn 12 "seq-rest"
+leaf fn 13 "vs.interop/java-str"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+leaf fn 16 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 17 "lookup-value"
+leaf fn 18 "vs.core/rt-ptab-call1"
+leaf fn 19 "\x02:foreign-policy"
+leaf fn 20 "get"
+leaf fn 21 "reset!"
 inline eve.atom/atom-domain-state
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

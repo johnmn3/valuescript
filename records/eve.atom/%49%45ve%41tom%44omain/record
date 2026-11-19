@@ -6,11 +6,6 @@ module value value.wasm sha256:e9d60868f4e540699c1b909b30892be5dd87aff774cb724c0
 module meta meta.wasm sha256:444fc6061abf240ca06d64fb112f67012d328539eb97709c95563b81dd7a96dc 410 kind=0
 module meta.1 meta.1.wasm sha256:778e1b5196b489d6124da075c72950f8f43a75678ae1cca887d856ab16b20268 677 kind=0
 module meta.2 meta.2.wasm sha256:ba512435ba12abc62f23c1fd8ca7642220c70610673d37695eab0f0cfff78cd5 663 kind=0
-module value.1 value.1.wasm sha256:5b1d5516de9a597e1894f390c35954535aea8003149868ab933ff9dda1e3a9dc 428 kind=2 fname=eve.atom%2f%49%45ve%41tom%44omain--vs-t--registry-cache
-module meta.3 meta.3.wasm sha256:116a0b8653503efcdd9b37ae5b4fbea375531c95e06dc98e2bfc52794487e8e8 432 kind=0
-module meta.4 meta.4.wasm sha256:54da1279da2d05ee34b1313babf268c872dd37c820f750d49df9fddd1dfa577d 505 kind=0
-module meta.5 meta.5.wasm sha256:b983a6baa2edf76c1d655467edbf2c045bd1dd6ae39548d82fdb9fbea6acdc3a 486 kind=0
-module meta.6 meta.6.wasm sha256:23a3f445a6afc1046bc2487650d033b7964f2012858f4d75f23ba0c008d4f38f 647 kind=0
 leaf value 0 "eve.atom/IEveAtomDomain"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,34 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-e66fe45fe64ec648"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.atom/IEveAtomDomain"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-registry-cache"
-leaf meta.5 3 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.atom/-registry-cache"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.atom"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-registry-cache"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "list"
-leaf meta.6 11 "merge"
-leaf meta.6 12 "vs.core/prog-h-def-meta!"
 inline eve.atom/IEveAtomDomain--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

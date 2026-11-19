@@ -3,6 +3,7 @@ name eve.codec/put-f64-le!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:ba2cec9470c0b33f94d2eb5e79f814bcd7a3b81585b80b0f0cfbf24da159e037 98
 module meta meta.wasm sha256:1569e2e9a525059c421f8f3bc1c29950c546dd0818f36f946330e28b64c5f4db 733 kind=0
+module fn fn.wasm sha256:c9481b40efe6e779144dbfb9e99ce604d9945dac1718fb5c40592407b555fe4c 2235 kind=1 arity=67
 leaf meta 0 "eve.codec/put-f64-le!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +21,22 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "double"
+leaf fn 1 "eve.encoding/-cell"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "eve.encoding/CELL_BYTES"
+leaf fn 5 "mmap/reserve!"
+leaf fn 6 "reset!"
+leaf fn 7 "mmap/f64!"
+leaf fn 8 "mmap/i64"
+leaf fn 9 "vs.core/num-long"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-ubyte"
+leaf fn 12 "aset"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/num-ushr"
 inline eve.codec/put-i64-le!
 inline eve.encoding/double->long-bits
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

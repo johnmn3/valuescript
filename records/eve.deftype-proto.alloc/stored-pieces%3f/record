@@ -3,6 +3,7 @@ name eve.deftype-proto.alloc/stored-pieces?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:748400a2f06d1e368530a840ab02b04cc9d8ea43385fe0b74cd546926325fad4 219
 module meta meta.wasm sha256:2c99f4fa450411d2202b9601e1ee37fa0b6cb128b61eb20b2c9b4e8e89720376 832 kind=0
+module fn fn.wasm sha256:6283a5101656a6a2b30dc3a9bb459fdb7a958a77404027343eb893ad7d9fdbc0 841 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/stored-pieces?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,16 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:vs-lay--1679067756"
+leaf fn 6 "vs.core/rt-slot-ref"
+leaf fn 7 "\x02:keep"
+leaf fn 8 "vs.core/rt-field"
+leaf fn 9 "deref"
+leaf fn 10 "boolean"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

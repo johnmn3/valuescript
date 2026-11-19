@@ -3,6 +3,7 @@ name eve.tally/ccas
 source vendor/eve/src/eve/tally.cljc
 span sha256:e53ee3c92970b1b414a11453a04536dcfef827328203ccd4977dd6246d41973e 97
 module meta meta.wasm sha256:a9a956063b097e2f36f1041b6626c2fd3667afb34e56013fac22c9d0bbe7676b 723 kind=0
+module fn fn.wasm sha256:65304411b8016c2763f88f035e6a60d5e4104ebbde094806388d0c26123f112b 933 kind=1 arity=67
 leaf meta 0 "eve.tally/ccas"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,12 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "number?"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-uint"
+leaf fn 4 "mmap/cas-i32!"
+leaf fn 5 "eve.mem/-cas-i32!"
 inline eve.slab-io/region-cas-i32!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

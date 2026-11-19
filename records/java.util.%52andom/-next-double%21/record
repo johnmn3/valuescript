@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.Random/-next-double!
+source src/java/util/Random.vs
+span sha256:3f16e451cae4240f6d9092315aa8efe2cfc2a677cf68a6b8f06214669a04531a 122
+module fn fn.wasm sha256:e8b80da19c9bb359f0c4c7c8f36d3ae4f47fb1ef7e7743c5801d65c05bb3634b 505 kind=1 arity=65
+leaf fn 0 "java.util.Random/-next!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

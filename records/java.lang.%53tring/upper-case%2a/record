@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.String/upper-case*
+source src/java/lang/String.vs
+span sha256:27d5d66440b2ef687b01a4031b3ef15f7b0c24182c21090eb7e2b2c0e8ed7432 278
+module fn fn.wasm sha256:614410f4f2a7d847252c25748713ada11f8e5b9af6b666d947254ad45fd86658 1851 kind=1 arity=65
+leaf fn 0 "java.lang.String/units"
+leaf fn 1 "count"
+leaf fn 2 "values-equal"
+leaf fn 3 "clojure.string/upper-case"
+leaf fn 4 "str"
+leaf fn 5 "lookup-value"
+leaf fn 6 "clo-bea2e8ac322337f3"
+leaf fn 7 "nth"
+leaf fn 8 "greater-or-equal"
+leaf fn 9 "less-or-equal"
+leaf fn 10 "less-than"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "map"
+leaf fn 14 "apply"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.vec/edit
 source vendor/eve/src/eve/vec.cljc
 span sha256:bee35ae859f6769d22405ab460b753cf72a3ec4b4ba7be6bfc65cca80924740e 503
 module meta meta.wasm sha256:b5da78818f03c9f74dd79d32416cfc4d6c0ed943e7cc611b9b1d1a8fae83394a 996 kind=0
+module fn fn.wasm sha256:dcda66ec6b0cf57bab3ad0d5994d6e5d10ad00d829c48e9c066eb016202848d4 3650 kind=1 arity=67
 leaf meta 0 "eve.vec/edit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,7 +23,36 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "=="
+leaf fn 4 "eve.vec/collect-retire-diff-offsets"
+leaf fn 5 "vs.core/prog-h-vs-type"
+leaf fn 6 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 7 "vs.core/prog-h-type-key"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "\x02:vs-lay--1679067756"
+leaf fn 10 "vs.core/rt-slot-ref"
+leaf fn 11 "\x02:keep"
+leaf fn 12 "vs.core/rt-field"
+leaf fn 13 "deref"
+leaf fn 14 "\x02:log"
+leaf fn 15 "seq"
+leaf fn 16 "first"
+leaf fn 17 "vs.core/num-long"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-band"
+leaf fn 20 "contains?"
+leaf fn 21 "number?"
+leaf fn 22 "eve.slab-io/domains"
+leaf fn 23 "vs.core/num-add"
+leaf fn 24 "mmap/i32"
+leaf fn 25 "nth"
+leaf fn 26 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 28 "next"
 inline eve.deftype-proto.alloc/free-owned!
 inline eve.deftype-proto.data/-root-header-off
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

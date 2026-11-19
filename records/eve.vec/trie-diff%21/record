@@ -3,6 +3,7 @@ name eve.vec/trie-diff!
 source vendor/eve/src/eve/vec.cljc
 span sha256:d841a61dcbee19e6d69ea4a2496100c9793e4d9ef6e9ce219df0024c1fdf0311 1026
 module meta meta.wasm sha256:3b38d1f516d6cede7b80921e6449ea338e450c0d12bda426b504bced068d0093 1257 kind=0
+module fn fn.wasm sha256:44e9545fce55e5c40b2d0f1c397b5493c226791d90c8b6298f7c8d0aa2d9bad5 2568 kind=1 arity=71
 leaf meta 0 "eve.vec/trie-diff!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,7 +29,35 @@ leaf meta 21 "zipmap"
 leaf meta 22 "list"
 leaf meta 23 "merge"
 leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-not-equals"
+leaf fn 2 "contains?"
+leaf fn 3 "deref"
+leaf fn 4 "conj!"
+leaf fn 5 "vreset!"
+leaf fn 6 "vs.core/num-shl"
+leaf fn 7 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 8 "lookup-value"
+leaf fn 9 "=="
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/num-le"
+leaf fn 12 "eve.vec/NODE_SIZE"
+leaf fn 13 "vs.core/num-dec"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/num-quot"
+leaf fn 16 "vs.core/num-min"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "vs.core/num-mul"
+leaf fn 21 "eve.deftype-proto.alloc/node-i32"
+leaf fn 22 "vs.core/num-zero?"
+leaf fn 23 "eve.vec/SHIFT_STEP"
+leaf fn 24 "cons"
+leaf fn 25 "seq-rest"
+leaf fn 26 "eve.vec/trie-diff!"
+leaf fn 27 "vs.core/num-inc"
 inline eve.vec/live-slots
 inline eve.vec/node-get
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,10 +1,27 @@
 vs-record 1
 name eve.encoding/utf16-units
-source vendor/eve/src/eve/net/bytes.cljc
-span sha256:0928a8e9109e06761cfc02555bbbd49777819f9027e96a0622fbe03186b4b855 136
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:24250aa50a30febb193e90f74b4cdc0c10f872bb0290037225a997ebfd73eac4 365
+module meta meta.wasm sha256:04f6cf40248e72fd18b5f6972eab6ee46e5360ad0d4d839a10d09a01bb4914bd 793 kind=0
 module fn fn.wasm sha256:9858c316918e0a63a7eebc504468ed4f3d2290249aa97084b7a14c90e19b6b42 551 kind=1 arity=65
 module clo-6f01669e47324aae clo-6f01669e47324aae.wasm sha256:e7379ee145fc4e39686234922936cfa939216f61652b9bfedcf25837b6c0f4fa 515 kind=1 cid=clo-6f01669e47324aae capc=1 argc=2 arity=67
 module clo-af5557f09e176ff3 clo-af5557f09e176ff3.wasm sha256:8bd9250e58abb8edc30b2ce0dae5deeab6786f39741a24193b2000203797632d 740 kind=1 cid=clo-af5557f09e176ff3 capc=0 argc=1 arity=65
+leaf meta 0 "eve.encoding/utf16-units"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01utf16-units"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The UTF-16 code units of string s, as integers: a code point past U+FFFF as its surrogate pair."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-af5557f09e176ff3"
 leaf fn 1 "mapcat"
 leaf fn 2 "vec"

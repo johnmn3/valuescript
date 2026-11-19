@@ -3,6 +3,7 @@ name eve.set/build-batch-set
 source vendor/eve/src/eve/set.cljc
 span sha256:269389eebcd28651ee59eb2190ca6e064c346d4451db684ba7cc87d38d31b885 1297
 module meta meta.wasm sha256:3a1d6efe9083ee907126648f42b54b35173bebcd831224bf85b3c6a176e1db5d 727 kind=0
+module fn fn.wasm sha256:c649ff4a011c2f6174684fbfaf15acc54b8680a76fbf4c1540000ed2ae33114d 792 kind=1 arity=66
 leaf meta 0 "eve.set/build-batch-set"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,15 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.hamt-batch/unique-entries"
+leaf fn 1 "empty?"
+leaf fn 2 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 3 "lookup-value"
+leaf fn 4 "clo-74d30689744a1d03"
+leaf fn 5 "clo-37e1e836392c8406"
+leaf fn 6 "eve.hamt-batch/build"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "eve.set/write-set-header!"
+leaf fn 9 "eve.set/hash-set-from-header"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

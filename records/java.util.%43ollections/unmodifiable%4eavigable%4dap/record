@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.Collections/unmodifiableNavigableMap
+source src/java/util/Collections.vs
+span sha256:f42266506cca6bccbed8eb9de1349ec715d442bc30b77b0cc471e39e152cfbbd 85
+module fn fn.wasm sha256:4ee0650bd012f1ebee2a11283b3065865ffe56526aecc034a39f07399e98bc51 959 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "map?"
+leaf fn 7 "get"
+leaf fn 8 "string?"
+leaf fn 9 "\x02:backing"
+leaf fn 10 "java.util.Collections$UnmodifiableMap"
+leaf fn 11 "assoc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

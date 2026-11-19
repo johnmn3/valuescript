@@ -1,0 +1,12 @@
+vs-record 1
+name java.nio.charset.cjk/from-code-points
+source src/java/nio/charset/cjk.vs
+span sha256:f3bf5c9988cd75203e95d505655db6ee563883369eddc6ddb01271f8f320561f 118
+module fn fn.wasm sha256:44fae1da95e0b3557d441246d0117cc45a4460102375cfe7ad6b91e00bd4fa40 447 kind=1 arity=65
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-331f4fbe4100e4d1"
+leaf fn 3 "map"
+leaf fn 4 "apply"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

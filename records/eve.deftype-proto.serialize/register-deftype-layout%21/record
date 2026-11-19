@@ -3,6 +3,8 @@ name eve.deftype-proto.serialize/register-deftype-layout!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:d0b812d9d64607b4102eb23320bc77c48f141674cca51c82174bbe2a4a5da70d 670
 module meta meta.wasm sha256:5a0018bc5c5fa9fdc82ff84ae4dee49349bb23150af6d24d0ff9c6af8301977a 1026 kind=0
+module fn fn.wasm sha256:c9d28667af82487e4df530225e6da59b26f7b13bac1bb0ee047666177cb1a6f4 468 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:e61b78ee43e321990df9bdea2a0c4067ad5aad139129e3c64d7882e5aa090242 741 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.serialize/register-deftype-layout!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +24,21 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/deftype-layouts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "assoc-in"
+leaf fn 3 "vs.core/num-int"
+leaf fn 4 "swap!"
+leaf fn.1 0 "vs.core/rt-win-open"
+leaf fn.1 1 "vs.core/rt-win-q1"
+leaf fn.1 2 "vs.core/rt-win-q2"
+leaf fn.1 3 "eve.deftype-proto.serialize/deftype-layouts"
+leaf fn.1 4 "lookup-value"
+leaf fn.1 5 "assoc-in"
+leaf fn.1 6 "vs.core/num-int"
+leaf fn.1 7 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 8 "eve.deftype-proto.serialize/deftype-sizes"
+leaf fn.1 9 "vs.core/num-long"
+leaf fn.1 10 "swap!"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,21 @@
+vs-record 1
+name java.util.Random/-next-int-range!
+source src/java/util/Random.vs
+span sha256:4cad4c1ce01f48a380e054f72bfcfd4ad5cb46cefb414effb03f6e82c443e7a2 802
+module fn fn.wasm sha256:ddee0d102d70598d4463385c4143431a705fd229863541cd375a638a4ab6a8ec 2302 kind=1 arity=67
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "bound must be greater than origin"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "java.util.Random/-next!"
+leaf fn 8 "clo-98e2ed0fcf865dea"
+leaf fn 9 "values-equal"
+leaf fn 10 "less-than"
+leaf fn 11 "quot"
+leaf fn 12 "mod"
+leaf fn 13 "greater-or-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

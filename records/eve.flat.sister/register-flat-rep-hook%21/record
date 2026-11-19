@@ -3,6 +3,7 @@ name eve.flat.sister/register-flat-rep-hook!
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:ec44cbf72780bf11674c781e022ed8a8cd501c1fcf298c8158eba0d36b2cc72e 480
 module meta meta.wasm sha256:836e79daa40047d72af9de5846da9843e2c8987bf2370c76a4277c6a52c77cbc 1141 kind=0
+module fn fn.wasm sha256:5e4421898550de02b0bfd7ca698fefb245d43583a7e9bea539674a0c0bccb93a 396 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/register-flat-rep-hook!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,8 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.sister/flat-rep-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

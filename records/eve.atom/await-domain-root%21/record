@@ -3,6 +3,7 @@ name eve.atom/await-domain-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5b125cc23b8ca03e210d6113a5cc2f1dcb655f67cba95a1c1e4c361f763795bc 874
 module meta meta.wasm sha256:3e88c16494ac19eb9cb84437fd29d8225a152159023b5a9777c42e9d0ec308d8 988 kind=0
+module fn fn.wasm sha256:971bec2c1c17edf03f4ffc48c792464bf1272416ed5a492d55bf1edd51aa5607 1555 kind=1 arity=66
 leaf meta 0 "eve.atom/await-domain-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +22,30 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "System/currentTimeMillis"
+leaf fn 1 "eve.deftype-proto.data/ROOT_MAGIC_OFFSET"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 4 "vs.core/rt-ptab-call2"
+leaf fn 5 "eve.deftype-proto.data/ROOT_MAGIC_V2"
+leaf fn 6 "=="
+leaf fn 7 "vs.core/num-zero?"
+leaf fn 8 "mmap-atom: root file has wrong magic (old format?)"
+leaf fn 9 "\x02:expected"
+leaf fn 10 "\x02:actual"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "mmap-atom: the domain's creator never finished writing its root"
+leaf fn 18 "\x02:base-path"
+leaf fn 19 "Thread/sleep"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-inc"
 inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

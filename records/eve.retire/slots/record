@@ -3,6 +3,7 @@ name eve.retire/slots
 source vendor/eve/src/eve/retire.cljc
 span sha256:cb6a15428cc8e6254117aa66f41d5d550117211ba2fade936b90a335b807472e 269
 module meta meta.wasm sha256:d512445fd9cd7a79ae3591a10106c039ddf94cea326b017030efc91eec5df29f 852 kind=0
+module fn fn.wasm sha256:1f93b11f1876a1431769d79111590c8697a33663a8d2f1cdc6c8bf6ba61202d7 3718 kind=1 arity=68
 leaf meta 0 "eve.retire/slots"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,6 +24,21 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "=="
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "number?"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "vs.core/num-band"
+leaf fn 7 "vs.core/num-zero?"
+leaf fn 8 "mmap/load-i32"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "eve.retire/NIL"
+leaf fn 12 "lookup-value"
+leaf fn 13 "conj"
+leaf fn 14 "vs.core/num-ushr"
 inline eve.slab-io/read-i32
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

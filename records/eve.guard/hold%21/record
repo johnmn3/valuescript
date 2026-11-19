@@ -3,6 +3,7 @@ name eve.guard/hold!
 source vendor/eve/src/eve/guard.clj
 span sha256:e837b9c62f48b175b374a640e6b098f0c7bb8d67356144a9dfe760b1efcc7779 352
 module meta meta.wasm sha256:08e0a5d86cbfda5a215508e0c7b0cc32580eba7fc588cd54f10e59cc155d8ab8 905 kind=0
+module fn fn.wasm sha256:6ac05de66d47de0ed3bc4476ac3de4fa0b54af2698a4d8b3a7216ef8bbeba10b 901 kind=1 arity=67
 leaf meta 0 "eve.guard/hold!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,15 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.guard/*extent*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.guard/held-anywhere?"
+leaf fn 3 "vs.core/rt-win-open"
+leaf fn 4 "vs.core/rt-win-q1"
+leaf fn 5 "vs.core/rt-win-q2"
+leaf fn 6 "\x02:held"
+leaf fn 7 "get"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/prog-h-state-swap-stmt3"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

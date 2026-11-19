@@ -3,6 +3,7 @@ name eve.list/bytes-length
 source vendor/eve/src/eve/list.cljc
 span sha256:bc1ce1b6947f7a93ced1ed0907fa4774d5d8d8bcac7d85fe67bcb676a4ef0e67 47
 module meta meta.wasm sha256:78fbc1f46bf577bf39afb19984d35389f3d20db1e9b728f3aab043a10470a0cc 698 kind=0
+module fn fn.wasm sha256:76b2c3522cf55ec8cb01ad0a6ef25fcfe0a39ededa63de981595edc1e19aa04a 338 kind=1 arity=65
 leaf meta 0 "eve.list/bytes-length"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,6 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

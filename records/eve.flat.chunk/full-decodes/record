@@ -3,6 +3,7 @@ name eve.flat.chunk/full-decodes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0cba1038957d3d108e3e3c92e336ca980fc7952851ae0d09b6e87118868599ee 207
 module meta meta.wasm sha256:73bb6c4ac3fa9fd81c83cf11ef4260bad1ce01353a233f094f8a9c8588f5aedf 841 kind=0
+module fn fn.wasm sha256:538ffdff891a42e05d5ad4c426df696b75ae9ee701e1c1c15e6d0be2043c178a 714 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/full-decodes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,15 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "\x02:vs-lay--1075100881"
+leaf fn 4 "vs.core/rt-slot-ref"
+leaf fn 5 "\x02:decodes"
+leaf fn 6 "vs.core/rt-field"
+leaf fn 7 "deref"
+leaf fn 8 "vs.core/num-ulong"
 inline eve.flat.chunk/handle-ctx
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

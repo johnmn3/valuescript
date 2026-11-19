@@ -3,6 +3,7 @@ name eve.net.xxh3/scramble
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:ec3094a6d2de919c0dc54bcea42d3e1fe6b793975b2f2cfec467cf53a69d367c 191
 module meta meta.wasm sha256:b262f16120bafd515353a9bf4994f1b93357dfe52aa3c1a5b53c2afdf81ebb34 699 kind=0
+module fn fn.wasm sha256:b931bc942e312d62171d35056573c96f40671e3c9a855f325e247f366c8fac8f 419 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/scramble"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,8 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-c3797fb257abc0e0"
+leaf fn 1 "range"
+leaf fn 2 "mapv"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

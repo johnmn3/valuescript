@@ -3,6 +3,7 @@ name eve.atom/$*
 source vendor/eve/src/eve/atom.cljc
 span sha256:0d03350ae07d458b8d85236c0dab5791342d70a07c0767373b58c843b01f49a8 330
 module meta meta.wasm sha256:8d5f4159bbbe8f6ff4dd17706160da935082ac2bf0af36e77255c9b036343933 959 kind=0
+module fn fn.wasm sha256:e597b5ffc18c9f806f60dfe583578076e6f6015f71a3860827e2dde44dc56931 412 kind=1 arity=65
 leaf meta 0 "eve.atom/$*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,8 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/eve->clj"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "eve.read-region/run"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

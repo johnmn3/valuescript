@@ -3,6 +3,10 @@ name eve.core/invoke
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ffc883364ec742186cb536598dcf7710c4303565be4221a91edded48a6e7231f 113
 module meta meta.wasm sha256:704ebfb67f4d8c780e118506f7c96bdee694d183c5064deb43b39c13d182f984 742 kind=0
+module fn fn.wasm sha256:a6c160271fe96c6d57349896a4f80ad4d899e2b3d05a27bcbd877d773447ce52 437 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:28215fdfec24bcc858486bfc80565ed0683b35063e8d6e71c92e415d0cdd4b2b 349 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:382668e3f7a4df38a0aebf3f21862e599d946bfa047c98bb877e54ea82e8dd45 351 kind=1 arity=67
+module fn.3 fn.3.wasm sha256:163f5190b37a5a876c97c0a1c6e4db58516e464f43db51f15b269d89f30ad32d 353 kind=1 arity=68
 leaf meta 0 "eve.core/invoke"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +23,12 @@ leaf meta 12 "\x01c"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/IFn--vs-t--invoke"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn.1 0 "eve.core/-invoke"
+leaf fn.2 0 "eve.core/-invoke"
+leaf fn.3 0 "eve.core/-invoke"
 inline eve.core/-invoke
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

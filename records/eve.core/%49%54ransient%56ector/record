@@ -6,16 +6,6 @@ module value value.wasm sha256:aba57d396190153fd2aa9a9ecdfb0430c6fa62228b75a718d
 module meta meta.wasm sha256:bccd103ee3d49e1f6969526be3f9e4179400c8a23d1ea50066e424d23de89287 412 kind=0
 module meta.1 meta.1.wasm sha256:39cb9553b62b457d4a1aad5e0d7452d098a2de80a58fd61345dd902f691c0547 681 kind=0
 module meta.2 meta.2.wasm sha256:82531c44b6831f79360b473e5395a6a706e35dcf8655983b65576b84b44ab9b8 667 kind=0
-module value.1 value.1.wasm sha256:6f5ef64353487f5834039267d5290abd3c6162574ae5b58fd29026b3a0c0738b 424 kind=2 fname=eve.core%2f%49%54ransient%56ector--vs-t--assoc-n%21
-module meta.3 meta.3.wasm sha256:0c5367e25faecbc85a8556e75aac45b7205c29e79774ff50834ef4e294d3e8b6 428 kind=0
-module meta.4 meta.4.wasm sha256:260f1ba8c2ada3054d7c994b2300f1e07642a4b76189fa8ab70c8359bd564ba7 501 kind=0
-module meta.5 meta.5.wasm sha256:96f5c36ee3e965b437997ad4f8f7698507d02e54a2d53ee2c68e0494155fa15a 478 kind=0
-module meta.6 meta.6.wasm sha256:d08b66629b090124b0450e021b68ccc04e14955083d8b61a9b1370b80de89235 673 kind=0
-module value.2 value.2.wasm sha256:9b164f776176ad3a3953d9c2ddc5630b10850899bf7b738bca6fbda196c33187 420 kind=2 fname=eve.core%2f%49%54ransient%56ector--vs-t--pop%21
-module meta.7 meta.7.wasm sha256:2f238b037ae5899fd303e2d923b2916bc044fee90e1e0f16d91f83597cadf56e 424 kind=0
-module meta.8 meta.8.wasm sha256:93c1acb2d898d6c40aa0ad82c3a0ca53891863bb00eb48ccebecc9fcd3a266bd 497 kind=0
-module meta.9 meta.9.wasm sha256:24f09f02bfccc9f67f0b176ad1bac96217dfe7ff93b1356f89000db7f62e7dcf 470 kind=0
-module meta.10 meta.10.wasm sha256:891bd168ee1e3b2f07d7c47d8edaee5e11e74e1fef13707c56c66b7f1a480d6a 627 kind=0
 leaf value 0 "eve.core/ITransientVector"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -50,64 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.core/ITransientVector--vs-t--assoc-n!"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.core/ITransientVector--vs-t--assoc-n!"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.core/ITransientVector--vs-t--assoc-n!"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-da160348abae7111"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.core/ITransientVector"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-assoc-n!"
-leaf meta.5 3 "eve.core/ITransientVector--vs-t--assoc-n!"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.core/-assoc-n!"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.core"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-assoc-n!"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "\x01a1__"
-leaf meta.6 11 "\x01a2__"
-leaf meta.6 12 "list"
-leaf meta.6 13 "merge"
-leaf meta.6 14 "vs.core/prog-h-def-meta!"
-leaf value.2 0 "eve.core/ITransientVector--vs-t--pop!"
-leaf value.2 1 "object-array"
-leaf value.2 2 "vs.core/rt-def-set!"
-leaf meta.7 0 "eve.core/ITransientVector--vs-t--pop!"
-leaf meta.7 1 "vs.core/rt-var-of"
-leaf meta.7 2 "vs.core/prog-h-def-var!"
-leaf meta.8 0 "eve.core/ITransientVector--vs-t--pop!"
-leaf meta.8 1 "lookup-value"
-leaf meta.8 2 "clo-c82d568aaacf454e"
-leaf meta.8 3 "aset"
-leaf meta.9 0 "eve.core/ITransientVector"
-leaf meta.9 1 "lookup-value"
-leaf meta.9 2 "-pop!"
-leaf meta.9 3 "eve.core/ITransientVector--vs-t--pop!"
-leaf meta.9 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.10 0 "eve.core/-pop!"
-leaf meta.10 1 "vs.core/rt-var-of-fn"
-leaf meta.10 2 "\x02:ns"
-leaf meta.10 3 "eve.core"
-leaf meta.10 4 "vs.core/rt-ns-of"
-leaf meta.10 5 "\x02:name"
-leaf meta.10 6 "\x01-pop!"
-leaf meta.10 7 "vs.core/rt-kvmap-own"
-leaf meta.10 8 "\x02:arglists"
-leaf meta.10 9 "\x01this"
-leaf meta.10 10 "list"
-leaf meta.10 11 "merge"
-leaf meta.10 12 "vs.core/prog-h-def-meta!"
 inline eve.core/ITransientVector--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

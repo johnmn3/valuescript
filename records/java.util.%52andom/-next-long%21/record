@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Random/-next-long!
+source src/java/util/Random.vs
+span sha256:352cb2eaee3756a961f5c98a680448d5c108c7a74814f0e3de9613c1578e11f9 132
+module fn fn.wasm sha256:f4476c2aa193d77209989c26dc8d012b281f4fe7c3ffbef89174d02da2a04301 488 kind=1 arity=65
+leaf fn 0 "java.util.Random/-next!"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-add"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

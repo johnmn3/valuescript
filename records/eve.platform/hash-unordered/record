@@ -3,6 +3,7 @@ name eve.platform/hash-unordered
 source vendor/eve/src/eve/platform.cljc
 span sha256:7eec67fa02c438ce823e67a000e6c8f5274d9ed290a13b87c025b48bfb023ac6 188
 module meta meta.wasm sha256:f9ad93d473467791fe82649e518a8cd0f5e9cfdc2ba576e8bed0c5180fe73d32 822 kind=0
+module fn fn.wasm sha256:ea9b5ee2ac35b1724ddfcdf0bdbed21f0a7d45ae795c0fc06bdd24a90d0dfd69 358 kind=1 arity=65
 leaf meta 0 "eve.platform/hash-unordered"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/seq-hash-unordered"
 inline eve.core/hash-unordered-coll
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

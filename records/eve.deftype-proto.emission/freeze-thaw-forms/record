@@ -3,6 +3,7 @@ name eve.deftype-proto.emission/freeze-thaw-forms
 source vendor/eve/src/eve/deftype_proto/emission.cljc
 span sha256:94944e0b7f2c84d592940f65071993dc7108dd44c8e96afc41fc697a8a5b5eff 1098
 module meta meta.wasm sha256:49415157734d7edffa897e0d6f6a8dd4044154844c89ca0b296af378960f0028 1204 kind=0
+module fn fn.wasm sha256:3d7b9527c74dfba7ccd72f2d082eac9c9c5952cdb7a60b12ad866e715b1afa56 725 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.emission/freeze-thaw-forms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,15 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "\x01extend-type"
+leaf fn 1 "\x01eve.flat.sister\x00IFreezeThaw"
+leaf fn 2 "\x01-freeze"
+leaf fn 3 "\x01x"
+leaf fn 4 "\x01sio"
+leaf fn 5 "\x01eve.flat.sister\x00freeze-instance"
+leaf fn 6 "list"
+leaf fn 7 "\x01-thaw"
+leaf fn 8 "\x01eve.flat.sister\x00thaw-instance"
+leaf fn 9 "conj"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

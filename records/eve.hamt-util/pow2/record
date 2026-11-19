@@ -3,6 +3,7 @@ name eve.hamt-util/pow2
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:eda59d0545c6ef5321183b8e9627ded05dfeaa3fcae33d330c6b6e7537f639f2 37
 module meta meta.wasm sha256:5520efff4a247773ef905bbc3f414a1a9e884e1dc46bc0090d478cb6e4ef7618 691 kind=0
+module fn fn.wasm sha256:2eb1ea45a85568ca5db63a6fd0026da54cb2041a2bcf8edba39140ecc9b81574 388 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/pow2"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,8 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.hamt-util/pow2-table"
+leaf fn 1 "lookup-value"
+leaf fn 2 "nth"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.slab-io/regions-changed!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:b6e2fa30223b40e95d414c6d83d2bfab95481ece8145a9602583ada77daba994 180
 module meta meta.wasm sha256:b4a2f3e8bc267fe7bfeb81f51ca571addb08fd666bfb4b5562590700f0d31d42 772 kind=0
+module fn fn.wasm sha256:a8abaf2f8197aafebad6c7be6ba1201aa8c37d5726887dcd3a50586a2e8d4491 1981 kind=1 arity=65
 leaf meta 0 "eve.slab-io/regions-changed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,32 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.slab-io/domains"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "seq"
+leaf fn 4 "first"
+leaf fn 5 "nth"
+leaf fn 6 "identical?"
+leaf fn 7 "vs.core/rt-var?"
+leaf fn 8 "regions"
+leaf fn 9 "vs.core/prog-h-var-field-miss!"
+leaf fn 10 "\x02:regions"
+leaf fn 11 "get"
+leaf fn 12 "data-offsets"
+leaf fn 13 "\x02:data-offsets"
+leaf fn 14 "block-sizes"
+leaf fn 15 "\x02:block-sizes"
+leaf fn 16 "alength"
+leaf fn 17 "vs.core/num-min"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "aget"
+leaf fn 21 "vs.core/num-mul"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "mmap/i32!"
+leaf fn 24 "vs.core/num-inc"
+leaf fn 25 "next"
 inline eve.slab-io/sync-record!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

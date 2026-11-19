@@ -3,6 +3,7 @@ name eve.atom/unregister-worker!
 source vendor/eve/src/eve/atom.cljc
 span sha256:97e324d47f87c9268bc30e4006989d326c8989407b90d66c55d45113734800a1 86
 module meta meta.wasm sha256:7f6f092f2235376ca3b01f742370a893c6daf2c051f1bcad00817a8b8ee4c904 675 kind=0
+module fn fn.wasm sha256:7657e970707b5cfe219f6f50d3dc12fb09878a31c03daee293b390323709a800 1054 kind=1 arity=66
 leaf meta 0 "eve.atom/unregister-worker!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +18,18 @@ leaf meta 10 "\x01slot-idx"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:root-r"
+leaf fn 1 "get"
+leaf fn 2 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 3 "lookup-value"
+leaf fn 4 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 5 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 9 "vs.core/rt-ptab-call3"
+leaf fn 10 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf fn 11 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
 inline eve.atom/mmap-release-slot!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

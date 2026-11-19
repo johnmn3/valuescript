@@ -1,0 +1,32 @@
+vs-record 1
+name java.util.Collections/swap
+source src/java/util/Collections.vs
+span sha256:e3b3cd0e8825a2a50bcb74d360412f77f7038778824b9475166f274b53fb9a4d 107
+module fn fn.wasm sha256:e1f3abe6122e3ac27d73d6a9008c512f7a290d34cdc9d6c502cf68decce98279 1800 kind=1 arity=67
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "map?"
+leaf fn 7 "get"
+leaf fn 8 "string?"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "#"
+leaf fn 11 "set"
+leaf fn 12 "str"
+leaf fn 13 "vs.interop/-methods"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "contains?"
+leaf fn 17 "vs.interop/find-method*"
+leaf fn 18 "vs.core/rt-win-open"
+leaf fn 19 "vs.core/rt-win-q1"
+leaf fn 20 "vs.core/rt-win-q2"
+leaf fn 21 "assoc"
+leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 23 "java.lang.UnsupportedOperationException"
+leaf fn 24 "vs.interop/invoke"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

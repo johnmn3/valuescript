@@ -3,6 +3,7 @@ name eve.atom/now-ms
 source vendor/eve/src/eve/atom.cljc
 span sha256:487490a39850e0be8c5d0a8de1d3e9b394fc66f8905b2596fae1a9af38d783db 375
 module meta meta.wasm sha256:f7f586feec147893c7e1dce2188f24652cac06b416a49a960dcf81ffb88d706d 669 kind=0
+module fn fn.wasm sha256:7894001800a5fdf08bc4a624390d1a65754ea5c764f9f66538e689dc47caaa54 353 kind=1 arity=64
 leaf meta 0 "eve.atom/now-ms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +18,7 @@ leaf meta 10 "zipmap"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "System/currentTimeMillis"
 inline eve.process/now-ms
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

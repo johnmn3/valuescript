@@ -1,0 +1,13 @@
+clojure.core/merge
+eve.deftype-proto.alloc/current-sio
+eve.obj.impl/->Obj
+eve.obj.impl/->schema
+eve.obj.impl/write-obj-block!
+eve.slab-io/read-u16
+list
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

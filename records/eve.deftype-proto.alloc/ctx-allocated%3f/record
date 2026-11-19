@@ -1,7 +1,7 @@
 vs-record 1
 name eve.deftype-proto.alloc/ctx-allocated?
-source vendor/eve/src/eve/atom.cljc
-span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
 module fn fn.wasm sha256:285f7f80b51b45bee0977e5bd37522f1d2711423041ae0e304440dcb226d46a1 7794 kind=1 arity=66
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/rt-lng-bits"

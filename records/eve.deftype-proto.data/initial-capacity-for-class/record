@@ -3,6 +3,7 @@ name eve.deftype-proto.data/initial-capacity-for-class
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:16d3fb04756a37d52b95523ddf0c27d48fcdc2006402db33ade8f201a32cdc64 322
 module meta meta.wasm sha256:aebc82e5c59cc252ed4b165b17e1792423d14bcd459da7e41837d151ff65966c 860 kind=0
+module fn fn.wasm sha256:365916e2a483ff4fb72e4787d7e49b767355bd5ebff230d67370fc596f5422ea 741 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/initial-capacity-for-class"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,12 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.deftype-proto.data/SLAB_CLASS_INITIAL_CAPACITIES"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "nth"
+leaf fn 6 "vs.core/num-mul"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

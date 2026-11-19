@@ -3,6 +3,7 @@ name eve.deftype-proto.macros.registry/derived-type-id!
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:e3ac2136f7a062404f3c9a18f688d91cb07bae9865daa08b43f496abfae2c6ee 504
 module meta meta.wasm sha256:bc1632bc00bef4f808b000f9d5683f2df8ced55a4017c9396526e5750bde3d5c 820 kind=0
+module fn fn.wasm sha256:fdcc89b72040842d4da69eb1895b0e5ff7437178de1e858e301c2695f31632ec 1979 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros.registry/derived-type-id!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,33 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype.registry/type-id-base"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.codec/value->eve-bytes"
+leaf fn 3 "eve.hamt-util/xxh3-128-native-impl"
+leaf fn 4 "deref"
+leaf fn 5 "eve.hamt-util/xxh3-128-portable"
+leaf fn 6 "eve.hamt-util/fold-hash-int"
+leaf fn 7 "eve.deftype.registry/type-id-count"
+leaf fn 8 "vs.core/num-mod"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "eve.deftype-proto.macros.registry/derived-ids"
+leaf fn 11 "update"
+leaf fn 12 "clo-44a2b789e4e02359"
+leaf fn 13 "swap!"
+leaf fn 14 "get"
+leaf fn 15 "vs.core/num-not-equals"
+leaf fn 16 "eve/deftype "
+leaf fn 17 " and "
+leaf fn 18 " derive the same type id "
+leaf fn 19 "; declare one's own (def <Type>-type-id ...)"
+leaf fn 20 "str"
+leaf fn 21 "\x02:type-key"
+leaf fn 22 "\x02:holder"
+leaf fn 23 "\x02:type-id"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "ex-info"
+leaf fn 26 "throw-error"
 inline eve.deftype.registry/type-id-of
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

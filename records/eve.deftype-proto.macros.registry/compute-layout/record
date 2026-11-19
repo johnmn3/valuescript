@@ -3,6 +3,7 @@ name eve.deftype-proto.macros.registry/compute-layout
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:9e3c7692795b96ec80b84132524c00399381ab9efcea302512e29dff7817eaff 939
 module meta meta.wasm sha256:3f8e88cba336fa6ea5748f0ecf258c1279db8cfcf4d77b1da672562e5912d25f 704 kind=0
+module fn fn.wasm sha256:d6d4bf96b1eaed3be7b90f5455924933b4f56730b5fbd419a79989bb0d8e8733 6052 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros.registry/compute-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,8 +17,38 @@ leaf meta 9 "\x01parsed-fields"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "empty?"
+leaf fn 1 "vs.core/num-mod"
+leaf fn 2 "vs.core/num-zero?"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "identity"
+leaf fn 6 "\x02:fields"
+leaf fn 7 "\x02:total-size"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "first"
+leaf fn 10 "\x02:cached?"
+leaf fn 11 "get"
+leaf fn 12 "rest"
+leaf fn 13 "\x02:offset"
+leaf fn 14 "\x02:size"
+leaf fn 15 "assoc"
+leaf fn 16 "conj"
+leaf fn 17 "\x02:eve-type"
+leaf fn 18 "\x02:type-class"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 "\x02:type-hint"
+leaf fn 21 "\x02:int8"
+leaf fn 22 "\x02:uint8"
+leaf fn 23 "\x02:int16"
+leaf fn 24 "\x02:uint16"
+leaf fn 25 "\x02:int32"
+leaf fn 26 "\x02:uint32"
+leaf fn 27 "\x02:float32"
+leaf fn 28 "\x02:float64"
+leaf fn 29 "\x02:serialized"
 inline eve.deftype-proto.macros.registry/align-offset
 inline eve.deftype-proto.macros.registry/field-alignment
 inline eve.deftype-proto.macros.registry/field-size
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

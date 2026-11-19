@@ -3,6 +3,7 @@ name eve.deftype-proto.serialize/default-sio
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:214953c1db73f5efcd2dbbedbc460f441bf4f876ee4091de2cd02dd325825d1f 105
 module meta meta.wasm sha256:66c55f13d750a2706735889598c3dde77dd16282b0da4a36920b54ce7b79266d 751 kind=0
+module fn fn.wasm sha256:f38648d6f8db656913638f01946a446545db184f7eaedaa08f1fdd0b53b23d9b 551 kind=1 arity=64
 leaf meta 0 "eve.deftype-proto.serialize/default-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,8 @@ leaf meta 11 "list"
 leaf meta 12 "zipmap"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.deftype-proto.serialize/default-sio-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

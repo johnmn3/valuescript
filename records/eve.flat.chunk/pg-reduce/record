@@ -3,6 +3,8 @@ name eve.flat.chunk/pg-reduce
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4c438dcc3d1cedf07ca93ee99037408db22a66deb0dffdc12b3e013947e28c1b 430
 module meta meta.wasm sha256:fe0cb547f49bd053916c78aa301f98b95fd6f5593400d0cee67c05444e68958b 1032 kind=0
+module fn fn.wasm sha256:1dde5185cf13ee36ec2361960d8f45895b1fe2886db8b51ed526e9bca8021361 531 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:04cbc14a76b260b6b7be126af37733643defc8fdb53ccb74fb50eae35a29ad21 636 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/pg-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +24,12 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "seq"
+leaf fn 1 "first"
+leaf fn 2 "next"
+leaf fn 3 "eve.flat.chunk/pg-reduce"
+leaf fn.1 0 "seq"
+leaf fn.1 1 "next"
+leaf fn.1 2 "first"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

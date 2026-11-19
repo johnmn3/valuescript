@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.Collections/shuffle
+source src/java/util/Collections.vs
+span sha256:300b7204eb3e6af6141546885e8057b7b87adbc0aa817bf9c216b62e76bf1653 207
+module fn fn.wasm sha256:677d75a4d4132c00ad68919cbb081783b6f39b1ba6cb323c81214fe562128f51 420 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:c66fea503e1821228ea4ca17fe03aba4634398a513c0453392b0c47bc3c0d666 368 kind=1 arity=66
+leaf fn 0 "java.util.Random"
+leaf fn 1 "vs.interop/construct"
+leaf fn 2 "java.util.Collections/-shuffle-list"
+leaf fn.1 0 "java.util.Collections/-shuffle-list"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

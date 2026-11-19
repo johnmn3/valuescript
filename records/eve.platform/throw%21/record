@@ -3,6 +3,7 @@ name eve.platform/throw!
 source vendor/eve/src/eve/platform.cljc
 span sha256:3a5565d1dbdb84b029cc9e7ade2222be5c142b4ffff1000e7daed8b8cba65487 91
 module meta meta.wasm sha256:9aaaa664e71b1bc5bccf233e47cc5a6c557409b12eefbb02c87f93732c115cdd 728 kind=0
+module fn fn.wasm sha256:dd97b758e9271791a744ca7b9258b05887996421332803d825539a375b37d98b 407 kind=1 arity=65
 leaf meta 0 "eve.platform/throw!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,8 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "ex-info"
+leaf fn 2 "throw-error"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

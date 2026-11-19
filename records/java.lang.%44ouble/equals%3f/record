@@ -2,15 +2,146 @@ vs-record 1
 name java.lang.Double/equals?
 source src/java/lang/Double.vs
 span sha256:9ad32b55f876830dc51ea4a2109f4d0c1652aba843cdb7a7d3e40827a7905079 201
-inline java.lang.Double/compare-doubles
-inline java.lang.Double/equals?
-inline java.lang.Double/hashCode
-inline java.lang.Double/isInfinite
-inline java.lang.Double/parseDouble
-inline java.lang.Double/toPrecision
-inline java.lang.Number/->double
-inline java.lang.Number/d2i
-inline java.lang.Number/number-arg!
-inline java.lang.Number/wrap-bits
-layout none
+module fn fn.wasm sha256:716254045a5fe358fb5c1ddd3e65ced7ba79ecca50db2d0f81c7c98fb432a9cc 655 kind=1 arity=66
+module clo-131f18eb6638b7c6 clo-131f18eb6638b7c6.wasm sha256:129bf83bf52d715fcc03ac939dbfd16ddc27d93776eddd1d4bef1620ff897814 3264 kind=1 cid=clo-131f18eb6638b7c6 capc=0 argc=1 arity=65
+module clo-0d651003f59ebce0 clo-0d651003f59ebce0.wasm sha256:8feeb5f9f6813661ca929474fc8d2c1bc64e405548d684da38b5cf5b4e2e7913 345 kind=1 cid=clo-0d651003f59ebce0 capc=0 argc=1 arity=65
+module clo-c716c95d51f98818 clo-c716c95d51f98818.wasm sha256:0c171964ce79c203ce05553059290aebb48682edadd12747c4d0830ca04e5d15 770 kind=1 cid=clo-c716c95d51f98818 capc=0 argc=1 arity=65
+module clo-83ca798f9f1cf268 clo-83ca798f9f1cf268.wasm sha256:6d9d90804044837add595fe779e2de46ffd6b84f43972154a1e02e594bccc4ea 670 kind=1 cid=clo-83ca798f9f1cf268 capc=0 argc=1 arity=65
+module clo-3d209e23667eae6d clo-3d209e23667eae6d.wasm sha256:237011c199bdc7388e69e11be1718f39b8b34ddde90aba5da3a792e9004e3ed2 2758 kind=1 cid=clo-3d209e23667eae6d capc=0 argc=1 arity=65
+module clo-cee437ec3df28845 clo-cee437ec3df28845.wasm sha256:374fb4fc6f04b5ea04bfb2a2195c222cf608d6503eae342a113c43b689870734 2758 kind=1 cid=clo-cee437ec3df28845 capc=0 argc=1 arity=65
+module clo-78d39091435bbd03 clo-78d39091435bbd03.wasm sha256:a1f60951f2fc3aa247020687099270a0ea17723feb965701c7624a85bf09cbfc 335 kind=1 cid=clo-78d39091435bbd03 capc=0 argc=1 arity=65
+module clo-06681e27ffeb05d0 clo-06681e27ffeb05d0.wasm sha256:69010516a53bdfc5448af504faac8eb0ec33a68dc1e95972ec1017a96a57dead 555 kind=1 cid=clo-06681e27ffeb05d0 capc=0 argc=1 arity=65
+module clo-c4f56c5ce61d185f clo-c4f56c5ce61d185f.wasm sha256:9a44a51587a47075b4a52768f036815e50466a0b43b50677efe8460bda60686f 867 kind=1 cid=clo-c4f56c5ce61d185f capc=0 argc=2 arity=66
+module clo-15802b44248b4c51 clo-15802b44248b4c51.wasm sha256:ef9d77cac92f2527cf4dc29bb647480c7f355c865bddb66c630b8c83e669567c 655 kind=1 cid=clo-15802b44248b4c51 capc=0 argc=2 arity=66
+module clo-c7093b77f73bd7a3 clo-c7093b77f73bd7a3.wasm sha256:771c8dd6e6d046e7c9eb9eee4b759f80fc8b4ee75d369158afcb7823699197c7 941 kind=1 cid=clo-c7093b77f73bd7a3 capc=0 argc=1 arity=65
+module clo-4f80d601ae691e86 clo-4f80d601ae691e86.wasm sha256:728d38b506662963c134f59bae1aea5e5497a0df8d350f14b7a8dc19d71d15e6 356 kind=1 cid=clo-4f80d601ae691e86 capc=0 argc=1 arity=65
+module clo-a0ea7b277d9fc7a8 clo-a0ea7b277d9fc7a8.wasm sha256:b8966568b1e05dfc3f5e2e768ad515b04d65c61882ce38e0b38e7777bcad1bfc 478 kind=1 cid=clo-a0ea7b277d9fc7a8 capc=0 argc=2 arity=66
+module clo-a313ebfa35d7f967 clo-a313ebfa35d7f967.wasm sha256:f8639aa3aa7684913638f8de2464dc0d88dfa97aeca13f3582e2677617163e98 486 kind=1 cid=clo-a313ebfa35d7f967 capc=0 argc=2 arity=66
+module clo-217783048f75d5a3 clo-217783048f75d5a3.wasm sha256:ea37a2c27072cd0c0368b28d0d84b7209fe3bf39b788d8fe86156e7b972cfd1c 1480 kind=1 cid=clo-217783048f75d5a3 capc=0 argc=2 arity=66
+leaf fn 0 "number?"
+leaf fn 1 "vs.interop/class-name-of"
+leaf fn 2 "java.lang.Double"
+leaf fn 3 "values-equal"
+leaf fn 4 "java.lang.Double/double-limbs"
+leaf clo-131f18eb6638b7c6 0 "string?"
+leaf clo-131f18eb6638b7c6 1 "\x02:vs-type"
+leaf clo-131f18eb6638b7c6 2 "java.lang.NullPointerException"
+leaf clo-131f18eb6638b7c6 3 "\x02:message"
+leaf clo-131f18eb6638b7c6 4 "Cannot invoke \"String.trim()\" because \"in\" is null"
+leaf clo-131f18eb6638b7c6 5 "\x02:cause"
+leaf clo-131f18eb6638b7c6 6 "vs.core/rt-kvmap-own"
+leaf clo-131f18eb6638b7c6 7 "throw-error"
+leaf clo-131f18eb6638b7c6 8 "class "
+leaf clo-131f18eb6638b7c6 9 "vs.interop/class-name-of"
+leaf clo-131f18eb6638b7c6 10 " cannot be cast to class "
+leaf clo-131f18eb6638b7c6 11 "java.lang.String"
+leaf clo-131f18eb6638b7c6 12 "str"
+leaf clo-131f18eb6638b7c6 13 "java.lang.ClassCastException"
+leaf clo-131f18eb6638b7c6 14 "parse-double"
+leaf clo-131f18eb6638b7c6 15 "int"
+leaf clo-131f18eb6638b7c6 16 "lookup-value"
+leaf clo-131f18eb6638b7c6 17 "mapv"
+leaf clo-131f18eb6638b7c6 18 "count"
+leaf clo-131f18eb6638b7c6 19 "less-than"
+leaf clo-131f18eb6638b7c6 20 "nth"
+leaf clo-131f18eb6638b7c6 21 "less-or-equal"
+leaf clo-131f18eb6638b7c6 22 "greater-than"
+leaf clo-131f18eb6638b7c6 23 "values-equal"
+leaf clo-131f18eb6638b7c6 24 "char"
+leaf clo-131f18eb6638b7c6 25 "subvec"
+leaf clo-131f18eb6638b7c6 26 "map"
+leaf clo-131f18eb6638b7c6 27 "apply"
+leaf clo-131f18eb6638b7c6 28 ""
+leaf clo-131f18eb6638b7c6 29 "java.lang.NumberFormatException"
+leaf clo-131f18eb6638b7c6 30 "empty String"
+leaf clo-131f18eb6638b7c6 31 "java.lang.Double/parse-hex"
+leaf clo-131f18eb6638b7c6 32 "For input string: \""
+leaf clo-131f18eb6638b7c6 33 "\""
+leaf clo-131f18eb6638b7c6 34 "vs.core/rt-dbl"
+leaf clo-131f18eb6638b7c6 35 "number?"
+leaf clo-131f18eb6638b7c6 36 "java.lang.Number"
+leaf clo-0d651003f59ebce0 0 "vs.core/rt-dbl"
+leaf clo-c716c95d51f98818 0 "number?"
+leaf clo-c716c95d51f98818 1 "NaN?"
+leaf clo-c716c95d51f98818 2 "quot"
+leaf clo-83ca798f9f1cf268 0 "number?"
+leaf clo-83ca798f9f1cf268 1 "NaN?"
+leaf clo-83ca798f9f1cf268 2 "quot"
+leaf clo-3d209e23667eae6d 0 "number?"
+leaf clo-3d209e23667eae6d 1 "NaN?"
+leaf clo-3d209e23667eae6d 2 "quot"
+leaf clo-3d209e23667eae6d 3 "values-equal"
+leaf clo-3d209e23667eae6d 4 "java.lang.Number/two32"
+leaf clo-3d209e23667eae6d 5 "lookup-value"
+leaf clo-3d209e23667eae6d 6 "vs.core/rt-litkind"
+leaf clo-3d209e23667eae6d 7 "vs.core/rt-litbits-lo"
+leaf clo-3d209e23667eae6d 8 "vs.core/rt-litbits-hi"
+leaf clo-3d209e23667eae6d 9 "less-than"
+leaf clo-3d209e23667eae6d 10 "values-not-equal"
+leaf clo-3d209e23667eae6d 11 "nth"
+leaf clo-cee437ec3df28845 0 "number?"
+leaf clo-cee437ec3df28845 1 "NaN?"
+leaf clo-cee437ec3df28845 2 "quot"
+leaf clo-cee437ec3df28845 3 "values-equal"
+leaf clo-cee437ec3df28845 4 "java.lang.Number/two32"
+leaf clo-cee437ec3df28845 5 "lookup-value"
+leaf clo-cee437ec3df28845 6 "vs.core/rt-litkind"
+leaf clo-cee437ec3df28845 7 "vs.core/rt-litbits-lo"
+leaf clo-cee437ec3df28845 8 "vs.core/rt-litbits-hi"
+leaf clo-cee437ec3df28845 9 "less-than"
+leaf clo-cee437ec3df28845 10 "values-not-equal"
+leaf clo-cee437ec3df28845 11 "nth"
+leaf clo-78d39091435bbd03 0 "NaN?"
+leaf clo-06681e27ffeb05d0 0 "values-equal"
+leaf clo-c4f56c5ce61d185f 0 "java.lang.Double/double-limbs"
+leaf clo-c4f56c5ce61d185f 1 "nth"
+leaf clo-15802b44248b4c51 0 "number?"
+leaf clo-15802b44248b4c51 1 "vs.interop/class-name-of"
+leaf clo-15802b44248b4c51 2 "java.lang.Double"
+leaf clo-15802b44248b4c51 3 "values-equal"
+leaf clo-15802b44248b4c51 4 "java.lang.Double/double-limbs"
+leaf clo-c7093b77f73bd7a3 0 "number?"
+leaf clo-c7093b77f73bd7a3 1 "class "
+leaf clo-c7093b77f73bd7a3 2 "vs.interop/class-name-of"
+leaf clo-c7093b77f73bd7a3 3 " cannot be cast to class "
+leaf clo-c7093b77f73bd7a3 4 "java.lang.Number"
+leaf clo-c7093b77f73bd7a3 5 "str"
+leaf clo-c7093b77f73bd7a3 6 "\x02:vs-type"
+leaf clo-c7093b77f73bd7a3 7 "java.lang.ClassCastException"
+leaf clo-c7093b77f73bd7a3 8 "\x02:message"
+leaf clo-c7093b77f73bd7a3 9 "\x02:cause"
+leaf clo-c7093b77f73bd7a3 10 "vs.core/rt-kvmap-own"
+leaf clo-c7093b77f73bd7a3 11 "throw-error"
+leaf clo-c7093b77f73bd7a3 12 "java.lang.Double/double-limbs"
+leaf clo-c7093b77f73bd7a3 13 "nth"
+leaf clo-4f80d601ae691e86 0 "java.lang.Double/toString"
+leaf clo-a0ea7b277d9fc7a8 0 "empty?"
+leaf clo-a0ea7b277d9fc7a8 1 "first"
+leaf clo-a0ea7b277d9fc7a8 2 "java.lang.Double/toFixed"
+leaf clo-a313ebfa35d7f967 0 "empty?"
+leaf clo-a313ebfa35d7f967 1 "java.lang.Double/toExponential"
+leaf clo-a313ebfa35d7f967 2 "first"
+leaf clo-217783048f75d5a3 0 "empty?"
+leaf clo-217783048f75d5a3 1 "number?"
+leaf clo-217783048f75d5a3 2 "class "
+leaf clo-217783048f75d5a3 3 "vs.interop/class-name-of"
+leaf clo-217783048f75d5a3 4 " cannot be cast to class "
+leaf clo-217783048f75d5a3 5 "java.lang.Number"
+leaf clo-217783048f75d5a3 6 "str"
+leaf clo-217783048f75d5a3 7 "\x02:vs-type"
+leaf clo-217783048f75d5a3 8 "java.lang.ClassCastException"
+leaf clo-217783048f75d5a3 9 "\x02:message"
+leaf clo-217783048f75d5a3 10 "\x02:cause"
+leaf clo-217783048f75d5a3 11 "vs.core/rt-kvmap-own"
+leaf clo-217783048f75d5a3 12 "throw-error"
+leaf clo-217783048f75d5a3 13 "NaN?"
+leaf clo-217783048f75d5a3 14 "NaN"
+leaf clo-217783048f75d5a3 15 "values-equal"
+leaf clo-217783048f75d5a3 16 "Infinity"
+leaf clo-217783048f75d5a3 17 "-Infinity"
+leaf clo-217783048f75d5a3 18 "0"
+leaf clo-217783048f75d5a3 19 "java.lang.Double/js-number-str"
+leaf clo-217783048f75d5a3 20 "first"
+leaf clo-217783048f75d5a3 21 "java.lang.Double/toPrecision"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.deftype-proto.vocab/host-local?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:96e1c639821e8bbdce03460da94b81c1647e16685669c5e28c906f2b2849b222 48
 module meta meta.wasm sha256:0090b57269883865370dfaf4245f4e97356323ff53bd22aad1032d3201ddc285 666 kind=0
+module fn fn.wasm sha256:50e070869198a44f1bb1e1577462b7b22faa61b38d9200d1280bf5b39d50cdcc 512 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/host-local?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,9 @@ leaf meta 9 "\x01f"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "\x02:host"
+leaf fn 1 "\x02:type-class"
+leaf fn 2 "get"
+leaf fn 3 "vs.core/num-equals"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

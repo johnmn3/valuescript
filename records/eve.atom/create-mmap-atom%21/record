@@ -3,6 +3,7 @@ name eve.atom/create-mmap-atom!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5d45a4c5115f018530b6acec5c65f89d6481cf2b8d59251e79c112673df62b09 998
 module meta meta.wasm sha256:18d4587faa6b1886f187931e57b543e10711c5de1cf1408a661b0531a9fe7034 1198 kind=0
+module fn fn.wasm sha256:587306b53a207580fb53ab6e03d9aa465a961ab898b94f23c59d85324a55ddbc 1653 kind=1 arity=67
 leaf meta 0 "eve.atom/create-mmap-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,8 +23,32 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "\x02:root-r"
+leaf fn 4 "get"
+leaf fn 5 "identity"
+leaf fn 6 "clo-9d1b90d626175364"
+leaf fn 7 "eve.atom/with-domain-write"
+leaf fn 8 "some?"
+leaf fn 9 "constantly"
+leaf fn 10 "eve.atom/mmap-swap!"
+leaf fn 11 "eve.atom/register-name!"
+leaf fn 12 "=="
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
+leaf fn 17 "assoc"
+leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 19 "eve.atom/MmapAtom--vs-shape"
+leaf fn 20 "\x02:vs-lay--1739884453"
+leaf fn 21 "vs.core/rt-struct-alloc-t"
+leaf fn 22 "vs.core/rt-dbl-bits"
+leaf fn 23 "vs.core/rt-struct-set-mut"
 inline eve.atom/-registry-cache
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/atom-domain-state
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

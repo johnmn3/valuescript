@@ -1,0 +1,7 @@
+vs-record 1
+name java.lang.Boolean/logicalAnd
+source src/java/lang/Boolean.vs
+span sha256:625a256a3754038a5a6df07d45d8c50d7ce5a821a92a061e97f1ec695fd2040b 33
+module fn fn.wasm sha256:7b99ce110aa642cd3acb9a7a3cfea35869d9dbad618715d36e96d84ed0ad33e0 407 kind=1 arity=66
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.encoding/make-bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:62eb38a7a1c0aeb6c7c3222df81b480ac09fa9ccbbf3899a31339ec82c1164b6 36
 module meta meta.wasm sha256:704c71c1cac46b671ae33b10201b6e4e656795a2a99d5d07711b282ed3e3a19a 642 kind=0
+module fn fn.wasm sha256:694509b015c72a2bd9565157ca5828363d01bb754cc10524dfe9d9c65bdc942c 341 kind=1 arity=65
 leaf meta 0 "eve.encoding/make-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,6 @@ leaf meta 9 "\x01n"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "byte-array"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.net.bigops/modinv-by
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:4077131c86b7002cefc80e530c41bc09f1f0ec07fa6a7d6350a9d50d35271775 348
 module meta meta.wasm sha256:31dfd0e01e18246c110af6eda10d2e08e5ba38c4c368216ff8a807025b69b24c 774 kind=0
+module fn fn.wasm sha256:613bc83f1723a816f727b207091f98f9b919eba26d05bf02e4c4f034dc744308 1061 kind=1 arity=67
 leaf meta 0 "eve.net.bigops/modinv-by"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,15 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:int"
+leaf fn 3 "get"
+leaf fn 4 "\x02:sub"
+leaf fn 5 "\x02:mul"
+leaf fn 6 "\x02:mod"
+leaf fn 7 "\x02:quot"
+leaf fn 8 "\x02:zero?"
+leaf fn 9 "\x02:eq"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

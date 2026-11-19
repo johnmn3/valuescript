@@ -3,6 +3,7 @@ name eve.deftype-proto.coalesc/try-reuse-rung!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:a4945f349df31fff6d180e928b43e41e8ddbf49b7df4b73ef74fe70765bafe5a 1237
 module meta meta.wasm sha256:af9392a356ad58ec2f318a624dd95595322dd3145ef3220e6eb187c9af8e2c4b 1146 kind=0
+module fn fn.wasm sha256:dcc00cddcb44aeaa74bcb6dcc32870a15b574c1f06da81288b122eef709e8006 50812 kind=1 arity=70
 leaf meta 0 "eve.deftype-proto.coalesc/try-reuse-rung!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,10 +26,45 @@ leaf meta 18 "zipmap"
 leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.coalesc/DESC_STATUS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "=="
+leaf fn 3 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
+leaf fn 4 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
+leaf fn 5 "eve.deftype-proto.coalesc/DESC_RESERVED"
+leaf fn 6 "eve.deftype-proto.coalesc/DESC_RESERVED2"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
+leaf fn 11 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf fn 12 "number?"
+leaf fn 13 "mmap/load-i32"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "eve.mem/-load-i32"
+leaf fn 16 "eve.deftype-proto.coalesc/STATUS_FREE"
+leaf fn 17 "eve.deftype-proto.coalesc/RUNG_FIELD_MASK"
+leaf fn 18 "vs.core/num-long"
+leaf fn 19 "vs.core/num-band"
+leaf fn 20 "eve.deftype-proto.coalesc/RUNG_FIELD_SHIFT"
+leaf fn 21 "vs.core/num-shr"
+leaf fn 22 "vs.core/num-ulong"
+leaf fn 23 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
+leaf fn 24 "vs.core/num-zero?"
+leaf fn 25 "vs.core/num-bor"
+leaf fn 26 "vs.core/num-uint"
+leaf fn 27 "mmap/cas-i32!"
+leaf fn 28 "eve.mem/-cas-i32!"
+leaf fn 29 "eve.mem/-store-i32!"
+leaf fn 30 "eve.deftype-proto.coalesc/STATUS_ALLOCATED"
+leaf fn 31 "mmap/store-i32!"
+leaf fn 32 "mmap/i32!"
+leaf fn 33 "eve.deftype-proto.coalesc/LOCK_CLEAR"
+leaf fn 34 "vs.core/rt-drop-own"
 inline eve.deftype-proto.coalesc/desc-load
 inline eve.deftype-proto.coalesc/desc-rung-field
 inline eve.deftype-proto.coalesc/desc-store!
 inline eve.deftype-proto.coalesc/try-lock!
 inline eve.deftype-proto.coalesc/unlock!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

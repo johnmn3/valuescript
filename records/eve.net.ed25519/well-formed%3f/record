@@ -3,6 +3,7 @@ name eve.net.ed25519/well-formed?
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3d8e97dfd554b0f67a767672accad056a0313748d55af4c53e6c37d8aa1051cd 770
 module meta meta.wasm sha256:463c0f6501ad8c080cec8fb852d1cbe0702b9537e9b864d449484b0b46a88ca9 1087 kind=0
+module fn fn.wasm sha256:ec469d2f8aaa3b65de0281f79f4d04b28de3167a316f6323983a5614d75bf4c7 1932 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/well-formed?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,24 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "eve.net.ed25519/unpack25519"
+leaf fn 4 "eve.net.ed25519/pack25519"
+leaf fn 5 "nth"
+leaf fn 6 "vs.core/num-mod"
+leaf fn 7 "assoc"
+leaf fn 8 "subvec"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "eve.net.ed25519/L"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/num-gt"
+leaf fn 14 "vs.core/num-dec"
+leaf fn 15 "eve.net.ed25519/X0-SIGN"
+leaf fn 16 "contains?"
+leaf fn 17 "eve.net.ed25519/SMALL-ORDER"
 inline eve.net.ed25519/below-l?
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

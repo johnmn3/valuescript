@@ -3,6 +3,7 @@ name eve.deftype-proto.alloc/decode-block-idx
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7e3a2ea349b60442b4502208f08f4b5c58faff0e2df09304f1ade95636c8c3d2 250
 module meta meta.wasm sha256:7cd8e3867694acd2847df18befde72a119f6a3d1f29f539557ab290ab0cdf862 880 kind=0
+module fn fn.wasm sha256:f5d3555c0f16a3ffff01651fac927be205161e86f6b2beb7494dede3e0b0611a 486 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/decode-block-idx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,10 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-long"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-band"
+leaf fn 3 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 4 "lookup-value"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

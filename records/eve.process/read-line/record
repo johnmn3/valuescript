@@ -3,6 +3,7 @@ name eve.process/read-line
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:9f6ef86bb4ce04e38ceefea086aadba6e59a94e60cff8cb00937a3a6a3bf04e6 620
 module meta meta.wasm sha256:c071e76e47ae47d557d71c9a832c0f13783cb5fe0ccaf9df27b9102c3e05cb1a 823 kind=0
+module fn fn.wasm sha256:2fd3713c5b14ff24531d4f77715c2847c2eddcd2f7b8eb7ee482b0755d326053 1326 kind=1 arity=64
 leaf meta 0 "eve.process/read-line"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,23 @@ leaf meta 11 "list"
 leaf meta 12 "zipmap"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.process/stdin-buf"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x0a"
+leaf fn 4 "vs.core/char-index-of"
+leaf fn 5 "some?"
+leaf fn 6 "vs.core/char-subs"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "reset!"
+leaf fn 9 "\x0d"
+leaf fn 10 "vs.core/char-ends-with?"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "vs.core/num-dec"
+leaf fn 13 "wasi/fd-read"
+leaf fn 14 ""
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "seq"
+leaf fn 17 "str"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

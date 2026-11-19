@@ -3,6 +3,7 @@ name eve.deftype.registry/string-hash
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:2770e4203e67eb2dcaca2bbc4bb79635c091f43fe4d856f152b47acea7e688e7 407
 module meta meta.wasm sha256:48c706e4f35e229648054dbae5b34e719d06346d879b0eaaad620e4115a2fc3e 1031 kind=0
+module fn fn.wasm sha256:10154f66e2d3b277991a7c8258da7b7d80415a5ec6b42fd76dfd49f7f5a27443 648 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/string-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +20,13 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/value->eve-bytes"
+leaf fn 1 "eve.hamt-util/xxh3-128-native-impl"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "eve.hamt-util/xxh3-128-portable"
+leaf fn 5 "eve.hamt-util/fold-hash-int"
 inline eve.codec/encode-key
 inline eve.hamt-util/xxh3-128-bytes
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

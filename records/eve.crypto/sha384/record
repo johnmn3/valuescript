@@ -3,6 +3,7 @@ name eve.crypto/sha384
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:fb10374aca657c31deb8e2c5f481381fe3e962a1a21d657011c25fd1e84aefee 61
 module meta meta.wasm sha256:266761b7cc64d27004c93fae59672aaeabb9f8f5ec6d4013efc8f8638cd85f23 711 kind=0
+module fn fn.wasm sha256:ed55f357ecc663f4c0e8c83e7ce7df028a8b8d9c05d7386e8c5b007e815709fc 446 kind=1 arity=65
 leaf meta 0 "eve.crypto/sha384"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,11 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "eve.net.sha512/H0-384"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.net.sha512/digest"
+leaf fn 4 "subvec"
 inline eve.net.portable-crypto/sha384
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

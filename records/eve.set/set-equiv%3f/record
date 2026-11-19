@@ -3,6 +3,7 @@ name eve.set/set-equiv?
 source vendor/eve/src/eve/set.cljc
 span sha256:1d1a98906a5eeb5b67b73a1bcec934b028d52a9f640c230c8a49935fe5c4a2fc 507
 module meta meta.wasm sha256:6af0a520d32c742b051f1cbd6f08c68ba557613475ada62255f6d8c80a13d1f3 897 kind=0
+module fn fn.wasm sha256:e8b5356690f7564bc10202b33e39ec99cecf224c6e191da356ad3890351b0e7a 1063 kind=1 arity=68
 leaf meta 0 "eve.set/set-equiv?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +24,17 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.set/eve-set?"
+leaf fn 1 "eve.core/ICounted--vs-t--count"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "=="
+leaf fn 5 "clo-772836dc867c4172"
+leaf fn 6 "eve.core/ISeqable--vs-t--seq"
+leaf fn 7 "seq?"
+leaf fn 8 "eve.core/host-seq"
+leaf fn 9 "every?"
 inline eve.core/count
 inline eve.core/seq
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

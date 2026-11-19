@@ -1,0 +1,18 @@
+vs-record 1
+name java.lang.Double/limbs-shl
+source src/java/lang/Double.vs
+span sha256:83332cdf5f34e289efde7f3522364ab3c48b8b641db75b07c069b71b40878f6b 508
+module fn fn.wasm sha256:614edb73ca8ac93513a5a5fcd676645ec0d0a3be1fda4a33a299c18d37fdd16f 1839 kind=1 arity=66
+leaf fn 0 "quot"
+leaf fn 1 "rem"
+leaf fn 2 "repeat"
+leaf fn 3 "vec"
+leaf fn 4 "into"
+leaf fn 5 "values-equal"
+leaf fn 6 "count"
+leaf fn 7 "nth"
+leaf fn 8 "less-than"
+leaf fn 9 "values-not-equal"
+leaf fn 10 "conj"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

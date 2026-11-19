@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.Collections/emptyIterator
+source src/java/util/Collections.vs
+span sha256:40eefea9b794a34868bac3f87d3f307786d45019971ab800c52806db13c34a94 41
+module fn fn.wasm sha256:cfbc0fe2973958d169a62bb9a7c98e805485548a61547dd80f9bb98c962ec0fd 552 kind=1 arity=64
+leaf fn 0 "\x02:items"
+leaf fn 1 "vec"
+leaf fn 2 "\x02:pos"
+leaf fn 3 "atom"
+leaf fn 4 "\x02:last"
+leaf fn 5 "\x02:remove"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.util.Iterator"
+leaf fn 9 "assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

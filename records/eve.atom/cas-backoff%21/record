@@ -3,6 +3,7 @@ name eve.atom/cas-backoff!
 source vendor/eve/src/eve/atom.cljc
 span sha256:8022f6fb13d9ab9cf53f0a2b4c147c54c1a3ff61214a9934408c8ff57b7bd4c6 316
 module meta meta.wasm sha256:a9de33e68eeb56c5d84bd370566ee36645ee6d8b6bb8de715f2609974b3ef239 875 kind=0
+module fn fn.wasm sha256:7042b155e6d4d1e052c9b7bcb1fd59c22cdab5a565aa53a2cc929bbd6298b297 833 kind=1 arity=65
 leaf meta 0 "eve.atom/cas-backoff!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,15 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-sub"
+leaf fn 1 "vs.core/num-min"
+leaf fn 2 "vs.core/num-shl"
+leaf fn 3 "eve.atom/BACKOFF_CAP_MS"
+leaf fn 4 "lookup-value"
+leaf fn 5 "rand-int"
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "Thread/sleep"
+leaf fn 8 "vs.core/num-gt"
 inline eve.process/sleep-ms!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

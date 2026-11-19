@@ -3,6 +3,7 @@ name eve.encoding/map-entry
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:217a058e564818549b68991780a943da9f05712e0d5c26068140712a3216eb97 36
 module meta meta.wasm sha256:b6885616db72d4fbd54e7b50d77525817048ee51cf60d5eec0c715289b355c16 656 kind=0
+module fn fn.wasm sha256:361a472ec9a525e144d24ee6b7e56929d078759b8d676ce09119b672abc42f96 374 kind=1 arity=66
 leaf meta 0 "eve.encoding/map-entry"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +18,7 @@ leaf meta 10 "\x01v"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "first"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

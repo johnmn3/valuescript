@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Collections/min
+source src/java/util/Collections.vs
+span sha256:bac99cb94076954fa3952e21669be5d61ff8ae341233a51866f5eec1a7e9ef01 66
+module fn fn.wasm sha256:55309cba544d9a47473533e218e149be4157dea38c5182cb41135f7a8eabcd81 383 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:20ec23bfe76868e47080dd13eee9e2006042da73d96950dd0a30d842298f027c 367 kind=1 arity=66
+leaf fn 0 "java.util.Collections/-extreme"
+leaf fn.1 0 "java.util.Collections/-extreme"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

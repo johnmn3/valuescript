@@ -3,6 +3,7 @@ name eve.vec/new-path
 source vendor/eve/src/eve/vec.cljc
 span sha256:c7e66d643a80cf277ff2e985ffcc7eba4462b73d233917ab3b00c99e59a6a777 212
 module meta meta.wasm sha256:9d7fb7fab271e7eef47143395029a39ef6d31af8c5291b496b064feb18b56c38 737 kind=0
+module fn fn.wasm sha256:998556fffd22a86e58533319a097fd0c128392ca454f501ff54d67ba99bdbf4f 5038 kind=1 arity=67
 leaf meta 0 "eve.vec/new-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +21,32 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.vec/NODE_SIZE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "number?"
+leaf fn 4 "eve.slab-io/domains"
+leaf fn 5 "deref"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "nth"
+leaf fn 9 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 14 "vs.core/num-band"
+leaf fn 15 "vs.core/num-ushr"
+leaf fn 16 "vs.core/num-zero?"
+leaf fn 17 "vs.core/num-uint"
+leaf fn 18 "mmap/store-i32!"
+leaf fn 19 "mmap/i32!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 21 "vs.core/num-inc"
+leaf fn 22 "eve.vec/SHIFT_STEP"
+leaf fn 23 "vs.core/num-sub"
+leaf fn 24 "eve.vec/new-path"
 inline eve.vec/alloc-node!
 inline eve.vec/node-set!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

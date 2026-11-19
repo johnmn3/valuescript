@@ -3,6 +3,7 @@ name eve.array/subtype->elem-shift
 source vendor/eve/src/eve/array.cljc
 span sha256:3a38731221d6dd72a1875c694beca6f2f916b2f2444cc1f1a29b7ac41b719749 240
 module meta meta.wasm sha256:7ea10a1c3317c161e8cd1213cb6bb3d36f5ba985b471229368968e27392d8de1 752 kind=0
+module fn fn.wasm sha256:4899eebe1cc25578d94aa42e1a5745f21c91d88646d43d0c05b3bf55d402c451 1426 kind=1 arity=65
 leaf meta 0 "eve.array/subtype->elem-shift"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,12 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "java.lang.IllegalArgumentException"
+leaf fn 3 "No matching clause: "
+leaf fn 4 "str"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

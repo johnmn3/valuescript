@@ -3,6 +3,7 @@ name eve.map/hamt-seq
 source vendor/eve/src/eve/map.cljc
 span sha256:286ab957094bbfd6793ddd7d53e52aeb7a27a55b4e11c26c4ca8e21da9ce86f2 359
 module meta meta.wasm sha256:1880d4a05e2328f664ce81093d53a5147675ed16e54f17a7a549fe7ffadefcc5 806 kind=0
+module fn fn.wasm sha256:14901740d41d2eb1cb04bc0be6bc0ccf9a987ddd5e5ec64114450a3037a4ae1b 957 kind=1 arity=66
 leaf meta 0 "eve.map/hamt-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,15 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "transient"
+leaf fn 1 "volatile!"
+leaf fn 2 "identity"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "clo-f4dce2b23fe921eb"
+leaf fn 5 "eve.map/hamt-kv-reduce"
+leaf fn 6 "deref"
+leaf fn 7 "persistent!"
+leaf fn 8 "seq"
+leaf fn 9 "vs.core/num-long"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.encoding/bigdec-parts
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:5790770a8e5d69f81a2118a609a0bfd747748d200424aa0180b3560642f38e75 1099
 module meta meta.wasm sha256:530561eb798cc74a1d2cae1da661b320645c2849aa2a04bd3f03cfe10f377824 913 kind=0
+module fn fn.wasm sha256:36048f29d998985388cce6fac29484061a716d99abc97d9ff0b209108b133073 2423 kind=1 arity=65
 leaf meta 0 "eve.encoding/bigdec-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,31 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "str"
+leaf fn 1 "-"
+leaf fn 2 "vs.core/char-starts-with?"
+leaf fn 3 "+"
+leaf fn 4 "vs.core/char-subs"
+leaf fn 5 "E"
+leaf fn 6 "vs.core/char-index-of"
+leaf fn 7 "e"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 ""
+leaf fn 10 "vs.core/char-replace"
+leaf fn 11 "parse-long"
+leaf fn 12 "."
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "clo-5de9bc103570b57f"
+leaf fn 16 "vs.core/num-bigint"
+leaf fn 17 "reduce"
+leaf fn 18 "vs.core/num-subp"
+leaf fn 19 "vs.core/num-zero?"
+leaf fn 20 "vs.core/num-neg?"
+leaf fn 21 "vs.core/num-mulp"
+leaf fn 22 "vs.core/num-pos?"
+leaf fn 23 "vs.core/num-mod"
+leaf fn 24 "vs.core/num-quot"
+leaf fn 25 "vs.core/num-dec"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

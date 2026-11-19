@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Float/isInfinite
+source src/java/lang/Float.vs
+span sha256:3d261faf43b6d04668c86aea83ac551799c74a06c60a6b25f00812d18b3e5d2d 51
+module fn fn.wasm sha256:4854a925943b69ebc810da4b2f4748df07f1eeb19326c4c9d22eaf447c8c6bff 555 kind=1 arity=65
+leaf fn 0 "values-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

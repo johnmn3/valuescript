@@ -1,47 +1,30 @@
 vs-record 1
 name eve.net.bigops/complete
-source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:8f9aa630d044cffd800d2a9a441f5469623e1f970cffadf5c4f1367ef0487a1c 409
-module clo-928435782d5bb6c6 clo-928435782d5bb6c6.wasm sha256:68c62b03d139217c55b41c3a9c22b16313f23e1af91bdbdeb9409a6fc3af0e77 447 kind=1 cid=clo-928435782d5bb6c6 capc=0 argc=1 arity=65
-module clo-c2f131ad975c9a54 clo-c2f131ad975c9a54.wasm sha256:9613632a76fdaa1c73f8dcbb46a2cdaab09bc3b48f7a038126f08a963c0a0306 556 kind=1 cid=clo-c2f131ad975c9a54 capc=0 argc=1 arity=65
-module clo-9435693a2678a34e clo-9435693a2678a34e.wasm sha256:9df2c1b55a65b3d694a034273699219ed4275787c63746b7da57b44f31d42d07 2042 kind=1 cid=clo-9435693a2678a34e capc=0 argc=2 arity=66
-module clo-2f821118999963fe clo-2f821118999963fe.wasm sha256:f54b2e2f94374b9fa8f4b98c83aeaecf6e78f3a53683141473722e244bb4b6ee 474 kind=1 cid=clo-2f821118999963fe capc=0 argc=2 arity=66
-module clo-f97c69b4e2595e75 clo-f97c69b4e2595e75.wasm sha256:2dbab8bd0a1b43e4686cb9f8c0bebb3d36572ac891885d0ffcdbbbe8a7ac34c1 474 kind=1 cid=clo-f97c69b4e2595e75 capc=0 argc=2 arity=66
-module clo-a67603544d38dd71 clo-a67603544d38dd71.wasm sha256:3606c72bb918a1e34bb306d6faa5dd132e0b8d2770f846c4d718281b9fcea45f 474 kind=1 cid=clo-a67603544d38dd71 capc=0 argc=2 arity=66
-module clo-13c48093b74e9d74 clo-13c48093b74e9d74.wasm sha256:126bad3752f768860b28ddb7362c210b6e55a1497f45173ae9b8ae5323d134ea 493 kind=1 cid=clo-13c48093b74e9d74 capc=0 argc=1 arity=65
+source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
+span sha256:50859e983381c078f1f56a750c560ee6616d8fd557cddf65f77f1edb39255658 253
+module meta meta.wasm sha256:61df14f052609ddf27b8d7cf005e430cbf54fc5d45b97afe4be828514df67e07 764 kind=0
 module fn fn.wasm sha256:b5979d3826b6f1ef83719bd2ee81c02f861a068790fd92315f1099492f91fd99 944 kind=1 arity=65
 module clo-ac558481e559fa93 clo-ac558481e559fa93.wasm sha256:335c68114aee4ada813b4108b64031016d74582fd576df5a2c7ed2ce37c1ce84 505 kind=1 cid=clo-ac558481e559fa93 capc=0 argc=2 arity=66
 module clo-f0da83953856d3a6 clo-f0da83953856d3a6.wasm sha256:68c62b03d139217c55b41c3a9c22b16313f23e1af91bdbdeb9409a6fc3af0e77 447 kind=1 cid=clo-f0da83953856d3a6 capc=0 argc=1 arity=65
 module clo-345e07f5ade080d9 clo-345e07f5ade080d9.wasm sha256:21d080e5f20886519c0b3bb9f4f97679511933b5d17a1e3f67f7a797c51de869 449 kind=1 cid=clo-345e07f5ade080d9 capc=0 argc=1 arity=65
 module clo-e64b4ea1c7be70d7 clo-e64b4ea1c7be70d7.wasm sha256:4e91ee90c00393c78a9452ff8763088f6a330058e47ff7b348370c139ee247f1 1218 kind=1 cid=clo-e64b4ea1c7be70d7 capc=1 argc=3 arity=68
 module clo-7d4c21132248200a clo-7d4c21132248200a.wasm sha256:63ae69dec167f9df4d1aa71daef943194248f43cf5acac03b8d76d7dbfc264be 1220 kind=1 cid=clo-7d4c21132248200a capc=1 argc=2 arity=67
-leaf clo-928435782d5bb6c6 0 "vs.core/num-bigint"
-leaf clo-c2f131ad975c9a54 0 "clo-ac558481e559fa93"
-leaf clo-c2f131ad975c9a54 1 "vs.core/num-bigint"
-leaf clo-c2f131ad975c9a54 2 "reduce"
-leaf clo-9435693a2678a34e 0 "\x02:int"
-leaf clo-9435693a2678a34e 1 "clo-f0da83953856d3a6"
-leaf clo-9435693a2678a34e 2 "\x02:mod"
-leaf clo-9435693a2678a34e 3 "vs.core/num-mod"
-leaf clo-9435693a2678a34e 4 "lookup-value"
-leaf clo-9435693a2678a34e 5 "\x02:quot"
-leaf clo-9435693a2678a34e 6 "vs.core/num-quot"
-leaf clo-9435693a2678a34e 7 "vs.core/rt-kvmap-own"
-leaf clo-9435693a2678a34e 8 "clo-345e07f5ade080d9"
-leaf clo-9435693a2678a34e 9 "seq?"
-leaf clo-9435693a2678a34e 10 "seq-to-map-for-destructuring"
-leaf clo-9435693a2678a34e 11 "get"
-leaf clo-9435693a2678a34e 12 "vs.core/rt-lng-bits"
-leaf clo-9435693a2678a34e 13 "vs.core/num-dec"
-leaf clo-9435693a2678a34e 14 "repeat"
-leaf clo-9435693a2678a34e 15 "vec"
-leaf clo-9435693a2678a34e 16 "assoc"
-leaf clo-9435693a2678a34e 17 "vs.core/num-neg?"
-leaf clo-2f821118999963fe 0 "vs.core/num-addp"
-leaf clo-f97c69b4e2595e75 0 "vs.core/num-subp"
-leaf clo-a67603544d38dd71 0 "vs.core/num-mulp"
-leaf clo-13c48093b74e9d74 0 "vs.core/num-mod"
-leaf clo-13c48093b74e9d74 1 "vs.core/num-zero?"
+leaf meta 0 "eve.net.bigops/complete"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bigops"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01complete"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "ops with :modpow and :modinv filled in where the adapter gave none"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ops"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:modpow"
 leaf fn 1 "get"
 leaf fn 2 "clo-e64b4ea1c7be70d7"

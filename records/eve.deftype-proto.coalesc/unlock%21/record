@@ -3,6 +3,7 @@ name eve.deftype-proto.coalesc/unlock!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:5996fb3752d2772459eee6cf3159b5b419ed2b6248b2e1da8abce1e2c4f0428b 341
 module meta meta.wasm sha256:b3a40faee77905bfb992565e26cbac94b5ae1af0aaeceb552c9a17adfebe80ba 920 kind=0
+module fn fn.wasm sha256:7b0be1fc26ffc5ee05a6e77f82b6141291774dd741683f043272680cf90dd24d 7448 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/unlock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +24,29 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.deftype-proto.coalesc/DESC_STATUS"
+leaf fn 3 "=="
+leaf fn 4 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
+leaf fn 5 "eve.deftype-proto.coalesc/DESC_RESERVED"
+leaf fn 6 "eve.deftype-proto.coalesc/DESC_RESERVED2"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
+leaf fn 11 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf fn 12 "number?"
+leaf fn 13 "mmap/load-i32"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "eve.mem/-load-i32"
+leaf fn 16 "eve.deftype-proto.coalesc/LOCK_CLEAR"
+leaf fn 17 "vs.core/num-band"
+leaf fn 18 "vs.core/num-uint"
+leaf fn 19 "mmap/cas-i32!"
+leaf fn 20 "eve.mem/-cas-i32!"
+leaf fn 21 "vs.core/num-zero?"
 inline eve.deftype-proto.coalesc/desc-cas!
 inline eve.deftype-proto.coalesc/desc-load
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

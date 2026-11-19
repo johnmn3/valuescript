@@ -3,6 +3,7 @@ name eve.flat-io/buf-chunk
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:bdbd4dc34203b3af39f937b4df063793a68d933e4f86c392b13d9cbf397f5202 188
 module meta meta.wasm sha256:f65f39909dabd51590e243467ab33322b1d62f1ceda0083c4c637309d18df20b 770 kind=0
+module fn fn.wasm sha256:b65148e3b4e3a36f9f6ec40c96ad683fae6830cbbcaea825695a33263bbf8363 394 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,9 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "wRaw"
+leaf fn 1 "vs.interop/invoke"
+leaf fn 2 "eve.flat-io/ba-copy-of"
 inline eve.flat-io/buf-raw
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

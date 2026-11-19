@@ -3,6 +3,7 @@ name eve.net.bignum/half-mod
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:179fda2f028ab099d50ebfdb7f5ca796759cd1352611b1cfb309d89d056771be 87
 module meta meta.wasm sha256:a4471243422a7bb2602a70eb7be906f3728437fcd2d4a269b07eb9ac67877f4c 779 kind=0
+module fn fn.wasm sha256:d75b7796d702031b017cadac412a89b9c8cf49facbf608a173a74f842f37bbad 2111 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/half-mod"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +22,31 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq"
+leaf fn 1 "nth"
+leaf fn 2 "vs.core/num-odd?"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/num-max"
+leaf fn 5 "transient"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "eve.net.bignum/BASE"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.core/num-quot"
+leaf fn 13 "vs.core/num-mod"
+leaf fn 14 "conj!"
+leaf fn 15 "vs.core/num-pos?"
+leaf fn 16 "persistent!"
+leaf fn 17 "vector?"
+leaf fn 18 "into"
+leaf fn 19 "vec"
+leaf fn 20 "peek"
+leaf fn 21 "vs.core/num-zero?"
+leaf fn 22 "pop"
+leaf fn 23 "eve.net.bignum/shr1"
 inline eve.net.bignum/add
 inline eve.net.bignum/odd?*
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

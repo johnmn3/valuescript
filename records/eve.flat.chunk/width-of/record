@@ -3,6 +3,7 @@ name eve.flat.chunk/width-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7e49c5fecde91fd3c5ea6a887f37571d94286a21970e7dd1a990c52968b37cba 56
 module meta meta.wasm sha256:1b5790d921bc5ee085211af12ce6ac37199e10ae4e30a8a9066dbab05bd60f4f 703 kind=0
+module fn fn.wasm sha256:b8baba527af7242343f40d84b1bde3bb7818a038671f5c853f6a43c579242529 717 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/width-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,10 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "\x02:vs-lay--1075100881"
+leaf fn 1 "vs.core/rt-slot-ref"
+leaf fn 2 "\x02:wide?"
+leaf fn 3 "vs.core/rt-field"
+leaf fn 4 "vs.core/num-ulong"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

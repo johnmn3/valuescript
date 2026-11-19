@@ -1,0 +1,8 @@
+vs-record 1
+name vs.thread/mesh-pool-size
+source src/vs/thread.vs
+span sha256:b1cd76dd9aabf961942353b981862d8fc8be246b4ea820999c5ba10d8fac411d 42
+module fn fn.wasm sha256:fb79cdfc7be669339ddf127f3ed109380df8608821d6ec9c699dfe264bbf63de 354 kind=1 arity=64
+leaf fn 0 "vs.thread/mesh-pool-size*"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.vec/elem-block-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
 module meta meta.wasm sha256:92c7acea91fb1a315460018a47d78c396aeaf7ae63937fa47dedf962f5ac127b 813 kind=0
+module fn fn.wasm sha256:5d2c62286ab9149e409bcda53f16cc6767e0ef4070cab28643b39cac80d159ef 1171 kind=1 arity=65
 leaf meta 0 "eve.vec/elem-block-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,8 +20,27 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "identity"
+leaf fn 4 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 5 "eve.vec/read-vec-header"
+leaf fn 6 "nth"
+leaf fn 7 "eve.vec/NODE_SIZE"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-dec"
+leaf fn 10 "eve.vec/SHIFT_STEP"
+leaf fn 11 "vs.core/num-ushr"
+leaf fn 12 "vs.core/num-shl"
+leaf fn 13 "clo-51849c5de1b10259"
+leaf fn 14 "vector"
+leaf fn 15 "clo-32f0628c6784fc08"
+leaf fn 16 "range"
+leaf fn 17 "reduce"
+leaf fn 18 "vs.core/num-sub"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.vec/tail-offset-calc
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

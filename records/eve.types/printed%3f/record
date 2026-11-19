@@ -3,6 +3,13 @@ name eve.types/printed?
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:b888df4ab57926dc67b730c456330d0fc39a0c900de824cdaeb25575d1f61125 83
 module meta meta.wasm sha256:1fa6dd36fd5c05245eed548ea82a634837cf5180ac664ec38cd8372a9b1c77ac 695 kind=0
+module fn fn.wasm sha256:30df27b69f583dd81c62b88b6d69bcc1a4430a99f383c190d5c302b19b1f937f 536 kind=1 arity=65
+module clo-ebf825ba592fd609 clo-ebf825ba592fd609.wasm sha256:721feef3cb0325865d144ece5b97aabf01d86aa91edff7db19b770ae8ecfd25e 1130 kind=1 cid=clo-ebf825ba592fd609 capc=2 argc=1 arity=67
+module clo-d3f0f48f424d2dc2 clo-d3f0f48f424d2dc2.wasm sha256:0d4a24ec97e0dc6d1673e65ce702412a81ac63e0a147ccf50bdadfe410644bd0 531 kind=1 cid=clo-d3f0f48f424d2dc2 capc=1 argc=1 arity=66
+module clo-d4dcc1b941da0b3f clo-d4dcc1b941da0b3f.wasm sha256:99128110ab98287cf0e4ba0c740f2d1e109b1024b1b1a7f196efa901f0bb1389 551 kind=1 cid=clo-d4dcc1b941da0b3f capc=0 argc=1 arity=65
+module clo-3f39f79d4964e558 clo-3f39f79d4964e558.wasm sha256:8ed0e2d5ca2e75a5098eb7682408954d988731ece66c5092eadcf338f2b770a8 915 kind=1 cid=clo-3f39f79d4964e558 capc=0 argc=1 arity=65
+module clo-84de4440181f480a clo-84de4440181f480a.wasm sha256:6479f06100225de99dbf785588cd8fe16d06105873ede43a8da3355a2c4b0f34 2312 kind=1 cid=clo-84de4440181f480a capc=1 argc=2 arity=67
+module clo-e8878684c95a4686 clo-e8878684c95a4686.wasm sha256:9a2e7ac7676b8edc0c29225d34f33d8e6cb0ea7de53bd879f141d2d4268441c4 621 kind=1 cid=clo-e8878684c95a4686 capc=1 argc=1 arity=66
 leaf meta 0 "eve.types/printed?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +25,50 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "clo-d641d5011d519624"
+leaf fn 1 "some"
+leaf clo-ebf825ba592fd609 0 "nth"
+leaf clo-ebf825ba592fd609 1 "\x02:methods"
+leaf clo-ebf825ba592fd609 2 "mapcat"
+leaf clo-ebf825ba592fd609 3 "clo-d4682e3854f163f5"
+leaf clo-ebf825ba592fd609 4 "some"
+leaf clo-ebf825ba592fd609 5 "\x01java.lang.Object"
+leaf clo-ebf825ba592fd609 6 "vs.core/num-equals"
+leaf clo-ebf825ba592fd609 7 "\x01Object"
+leaf clo-ebf825ba592fd609 8 "empty?"
+leaf clo-ebf825ba592fd609 9 "clo-5df2d15449af71af"
+leaf clo-ebf825ba592fd609 10 "map"
+leaf clo-ebf825ba592fd609 11 "cons"
+leaf clo-d3f0f48f424d2dc2 0 "\x02:protocol"
+leaf clo-d3f0f48f424d2dc2 1 "get"
+leaf clo-d3f0f48f424d2dc2 2 "vs.core/num-equals"
+leaf clo-d4dcc1b941da0b3f 0 "\x01Object"
+leaf clo-d4dcc1b941da0b3f 1 "\x01java.lang.Object"
+leaf clo-d4dcc1b941da0b3f 2 "vs.core/rt-setof-own"
+leaf clo-d4dcc1b941da0b3f 3 "\x02:protocol"
+leaf clo-d4dcc1b941da0b3f 4 "get"
+leaf clo-d4dcc1b941da0b3f 5 "contains?"
+leaf clo-3f39f79d4964e558 0 "seq?"
+leaf clo-3f39f79d4964e558 1 "seq-to-map-for-destructuring"
+leaf clo-3f39f79d4964e558 2 "\x02:protocol"
+leaf clo-3f39f79d4964e558 3 "get"
+leaf clo-3f39f79d4964e558 4 "\x02:methods"
+leaf clo-3f39f79d4964e558 5 "\x01clojure.lang.IPersistentCollection"
+leaf clo-3f39f79d4964e558 6 "vs.core/num-equals"
+leaf clo-3f39f79d4964e558 7 "clo-8552f95c9523d6df"
+leaf clo-3f39f79d4964e558 8 "some"
+leaf clo-84de4440181f480a 0 "alength"
+leaf clo-84de4440181f480a 1 "vs.core/num-long"
+leaf clo-84de4440181f480a 2 "vs.core/rt-lng-bits"
+leaf clo-84de4440181f480a 3 "vs.core/num-ubyte"
+leaf clo-84de4440181f480a 4 "aset"
+leaf clo-84de4440181f480a 5 "vs.core/num-add"
+leaf clo-84de4440181f480a 6 "vs.core/num-ushr"
+leaf clo-84de4440181f480a 7 "vs.core/num-lt"
+leaf clo-84de4440181f480a 8 "aget"
+leaf clo-84de4440181f480a 9 "vs.core/num-inc"
+leaf clo-84de4440181f480a 10 "vs.core/rt-drop-own"
+leaf clo-e8878684c95a4686 0 "nth"
+leaf clo-e8878684c95a4686 1 "identical?"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

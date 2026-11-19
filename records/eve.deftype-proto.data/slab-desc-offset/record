@@ -3,6 +3,7 @@ name eve.deftype-proto.data/slab-desc-offset
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:cd1feba733fef2e712c52122077446b484d0426943850f37d3855dad671108e0 187
 module meta meta.wasm sha256:6dbbcb47ed596e7e7015294f5a1088c42a45f481e4efec893d91d8b69248d005 844 kind=0
+module fn fn.wasm sha256:5b953b40b10df5ddf728d4a3096ec098cef1b5bac699638d0543d44692ed015f 539 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/slab-desc-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,12 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-add"
+leaf fn 1 "vs.core/num-quot"
+leaf fn 2 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-dec"
+leaf fn 5 "vs.core/num-mul"
 inline eve.deftype-proto.data/bitmap-byte-size
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

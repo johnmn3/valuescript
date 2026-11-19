@@ -3,6 +3,7 @@ name eve.map/kv-pos-and-size
 source vendor/eve/src/eve/map.cljc
 span sha256:02ef8f04a9aab2a18d438c9b51e5f0e25c920b03d54de47ca01fa048d36d1cc3 362
 module meta meta.wasm sha256:264e6cc92d899e4915005c88616902efb3e860c476caeb91cf89c43eb154b2e6 886 kind=0
+module fn fn.wasm sha256:15329819565dad38d8e04ef7a797eaf53e111dfd622ccbece7a3233e4a14512e 3812 kind=1 arity=69
 leaf meta 0 "eve.map/kv-pos-and-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +25,20 @@ leaf meta 17 "zipmap"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.map/NODE_HEADER_SIZE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-ushr"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-ulong"
+leaf fn 9 "=="
+leaf fn 10 "vs.core/num-long"
+leaf fn 11 "eve.deftype-proto.alloc/node-i32"
+leaf fn 12 "vs.core/num-inc"
 inline eve.map/kv-data-start-off
 inline eve.map/skip-kv-at
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.interop/class-info
+source src/vs/interop.vs
+span sha256:531ad2ee1cec06e643952325a3bc5f67cbad7afed48ce3b5d723e3ce64fadb33 266
+module fn fn.wasm sha256:60babdd7b175e3b651d23dfc96ff6f49dfa091879ee0f811988ba8d58a87cbfd 967 kind=1 arity=65
+leaf fn 0 "vs.interop/-builtin"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.interop/-read-builtin"
+leaf fn 4 "reset!"
+leaf fn 5 "get"
+leaf fn 6 "vs.interop/registry"
+leaf fn 7 "merge"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

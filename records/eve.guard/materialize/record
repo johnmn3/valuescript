@@ -3,6 +3,7 @@ name eve.guard/materialize
 source vendor/eve/src/eve/guard.clj
 span sha256:840bba8864e53248a0518a5ee1e84d083b38a7e9a4346c08755c5b19423c0b0a 124
 module meta meta.wasm sha256:6b6ec46ee380a7f6c4f13b15ca59d0babdfd50fee78e3c868e6173e3a47d10cc 770 kind=0
+module fn fn.wasm sha256:ae5cdff1fdf610cad71db8eae21bc88a80b007ac899f623f323d6a95ec5a0c88 362 kind=1 arity=65
 leaf meta 0 "eve.guard/materialize"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,6 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/eve->clj"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

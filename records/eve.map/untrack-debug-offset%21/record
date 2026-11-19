@@ -3,6 +3,7 @@ name eve.map/untrack-debug-offset!
 source vendor/eve/src/eve/map.cljc
 span sha256:f35c84af3ff0b814768f700e771213b9005fa2ac70beb4747bd332c2d6e2ebfc 126
 module meta meta.wasm sha256:7ad93414ed3c15cb5a40a6918e4d6d665ad4d39885873f55ef3416229be3a42d 789 kind=0
+module fn fn.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 arity=65
 leaf meta 0 "eve.map/untrack-debug-offset!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

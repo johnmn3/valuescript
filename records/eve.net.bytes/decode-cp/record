@@ -3,6 +3,7 @@ name eve.net.bytes/decode-cp
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:da2cd764933695734eb94e57046747027b6b14d41947c5b917490e0676a2c647 468
 module meta meta.wasm sha256:f11f8499db7eeef0d61917d3f378fc241f9513901c9497f6a02d96ebac1e90c3 765 kind=0
+module fn fn.wasm sha256:de541aee742a3010b5d51062b23b0f1aa7ab247ad4ed9ae9664d9e5a1d37f288 1020 kind=1 arity=66
 leaf meta 0 "eve.net.bytes/decode-cp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,10 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-mod"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

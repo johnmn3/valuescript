@@ -3,6 +3,9 @@ name eve.flat.chunk/node-equiv
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:24cc6de0d603ca55ae7b7e54e0c34baf68ca631fcb6d145660e3af2d0a9bb3ed 488
 module meta meta.wasm sha256:2153db21e6c7663aa13e46ba4b74aea209aea19b90440488f53f905e83536779 987 kind=0
+module value value.wasm sha256:c9d7f4fc18515189d5419856e06ca8a7ff1a120607ecc8b61936622f466b2515 399 kind=2
+module meta.1 meta.1.wasm sha256:8d9a9b32704664dd45e51a16db695b88ae8c7a87a3877b71b94469edb6b986a7 624 kind=0
+module fn fn.wasm sha256:1d9d5d0f7aca64692220ff2d87f93220d876ebfc4638773dce90204b8cefa809 2127 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/node-equiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +25,27 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-layout none
+leaf value 0 "eve.flat.chunk/node-equiv"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat.chunk/node-equiv"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01node-equiv"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "eve.flat.chunk/handle-digest"
+leaf fn 2 "eve.flat.chunk/flat-handle?"
+leaf fn 3 "eve.flat.chunk/digest-of"
+leaf fn 4 "eve.flat.chunk/eve-digest"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "eve.flat.chunk/node-equiv-walk"
+leaf fn 7 "vs.core/num-long"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

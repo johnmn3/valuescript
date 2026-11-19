@@ -1,0 +1,26 @@
+vs-record 1
+name java.lang.Double/digits-arg!
+source src/java/lang/Double.vs
+span sha256:8caac0c19636232ea6f6af084da9948d1bb1273e9f92ed648302c4fef49eb9a7 317
+module fn fn.wasm sha256:f204dfee50cdac991ea86fa469b71ffbf26ddfae044551445703dc5db4d16f6a 1385 kind=1 arity=68
+leaf fn 0 "number?"
+leaf fn 1 "class "
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 " cannot be cast to class "
+leaf fn 4 "java.lang.Number"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.ClassCastException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "NaN?"
+leaf fn 13 "quot"
+leaf fn 14 "less-than"
+leaf fn 15 "greater-than"
+leaf fn 16 "() argument must be between "
+leaf fn 17 " and "
+leaf fn 18 "js.RangeError"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

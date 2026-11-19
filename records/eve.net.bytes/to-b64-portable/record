@@ -3,6 +3,7 @@ name eve.net.bytes/to-b64-portable
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:35ee03a8a3d396d4ab938ddfc7605f6bcc73b48166d057d1edeb57490aa8a4c3 830
 module meta meta.wasm sha256:1aa7e38545288c48b6b97e3a3bd42240174d9ebb3637b93422369eca996e1f57 821 kind=0
+module fn fn.wasm sha256:0b113a8bf6083b5b4762b90daf7f59786f221404bfb4a5b28ab73a9ef777f8a7 642 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/to-b64-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,17 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "identity"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "str"
+leaf fn 4 "lookup-value"
+leaf fn 5 "clo-246ea4ed32bf6501"
+leaf fn 6 "clo-975d80903e28bd2b"
+leaf fn 7 "clo-dfb49e48e35f8b0c"
+leaf fn 8 "iterate"
+leaf fn 9 "take-while"
+leaf fn 10 "mapcat"
+leaf fn 11 "apply"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

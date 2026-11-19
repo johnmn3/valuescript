@@ -3,6 +3,7 @@ name eve.slab-io/bitmap-find-free
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:85cb9f2b906417bed8b624ff39f7ca1bb9992b7dbfc80c76868de810ff9351e3 797
 module meta meta.wasm sha256:ed479b14b1239bf6d5bfcb0b0385e1bcbaae422480ef24490c0edcd59a7b39a3 891 kind=0
+module fn fn.wasm sha256:e92a5eaa0db8bf8fa81d5e3923d26200a7d49f7673db8f6de7816b1b9e5c9c57 4808 kind=1 arity=68
 leaf meta 0 "eve.slab-io/bitmap-find-free"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,6 +23,20 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-inc"
+leaf fn 5 "eve.mem/imr-bitmap-find-free"
+leaf fn 6 "vs.core/num-ushr"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "vs.core/num-pos?"
+leaf fn 11 "vs.core/num-shl"
+leaf fn 12 "vs.core/num-zero?"
+leaf fn 13 "vs.core/num-lt"
 inline eve.slab-io/low-bit
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

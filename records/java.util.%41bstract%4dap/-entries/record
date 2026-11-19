@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.AbstractMap/-entries
+source src/java/util/AbstractMap.vs
+span sha256:ac8a7466aae16e7318ccb38a99d044a1a19388e2da3367269266a7b17b6e8676 545
+module fn fn.wasm sha256:660bc2824847b5796bfe546bb48cdd88eb1f99c871e17e0a300abd7f0e4b7cd5 781 kind=1 arity=65
+leaf fn 0 "\x02:sorted"
+leaf fn 1 "get"
+leaf fn 2 "true?"
+leaf fn 3 "clo-3f9e615702fa2482"
+leaf fn 4 "\x02:es"
+leaf fn 5 "mapv"
+leaf fn 6 "\x02:m"
+leaf fn 7 "identity"
+leaf fn 8 "clo-bf714e45d6128d26"
+leaf fn 9 "\x02:ks"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

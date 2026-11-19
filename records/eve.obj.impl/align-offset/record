@@ -3,6 +3,7 @@ name eve.obj.impl/align-offset
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:f7e71e001b85d1d78e81fedda474e6958e46db1fcc46dabad127c3f98139bcb8 196
 module meta meta.wasm sha256:fd7ffc2d67ad5e9ef3e14d82292ea8954549efed675f8d10e86b2f002a85c3c4 821 kind=0
+module fn fn.wasm sha256:71b9f5c5f3f0ba488de189d72506d32c2606c0869532ca49a5c6c2fe2135645c 543 kind=1 arity=66
 leaf meta 0 "eve.obj.impl/align-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,9 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/num-mod"
+leaf fn 1 "vs.core/num-zero?"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-add"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

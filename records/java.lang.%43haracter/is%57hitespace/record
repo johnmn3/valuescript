@@ -1,0 +1,28 @@
+vs-record 1
+name java.lang.Character/isWhitespace
+source src/java/lang/Character.vs
+span sha256:d2cf2f8de91323ec7e53aa10a88a66064a8ca94d174e91f54199073b693d6ef7 47
+module fn fn.wasm sha256:6f12882761213307b8dd69a8a7946e6eaadd5ba9cb977b7df49d737f41dc9614 1679 kind=1 arity=65
+leaf fn 0 "char?"
+leaf fn 1 "int"
+leaf fn 2 "string?"
+leaf fn 3 "number?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.NullPointerException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "class "
+leaf fn 11 "vs.interop/class-name-of"
+leaf fn 12 " cannot be cast to class java.lang.Character"
+leaf fn 13 "str"
+leaf fn 14 "java.lang.ClassCastException"
+leaf fn 15 "java.lang.Character/whitespace-ranges"
+leaf fn 16 "lookup-value"
+leaf fn 17 "count"
+leaf fn 18 "nth"
+leaf fn 19 "greater-or-equal"
+leaf fn 20 "less-or-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

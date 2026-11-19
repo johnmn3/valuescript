@@ -3,6 +3,7 @@ name eve.net.portable-crypto/ed25519-mul-add
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:f7fb454276157ba97af59560632ca065f377083c1d6fc3145d01329c95629728 83
 module meta meta.wasm sha256:fdffce46c781a086d6dfba7385ad100315dd4f182888fa4b560e792cd7ca8feb 804 kind=0
+module fn fn.wasm sha256:b3961870ff95939472e9361fa6d6fe5ff78b85c05ee77c5dd0de0414f0e357ab 1387 kind=1 arity=68
 leaf meta 0 "eve.net.portable-crypto/ed25519-mul-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,6 +23,21 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/unpack"
+leaf fn 1 "vec"
+leaf fn 2 "eve.net.ed25519/scalarmult"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "lookup-value"
+leaf fn 6 "mapv"
+leaf fn 7 "eve.net.ed25519/fmul"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "eve.net.ed25519/D2"
+leaf fn 10 "eve.net.ed25519/inv"
+leaf fn 11 "eve.net.ed25519/pack25519"
+leaf fn 12 "vs.core/num-mod"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "assoc"
 inline eve.net.ed25519/mul-add
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

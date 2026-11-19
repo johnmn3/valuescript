@@ -3,6 +3,7 @@ name eve.deftype-proto.vocab/translate-protos
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:90b8423165206547f87d3e6e1c76034f832ed9f7a0c7e3e9b84b1fa9d80a793d 922
 module meta meta.wasm sha256:cfedae2e6d570c889dfe9e8e6e2698a7c8cebe06965bb960ac15ce51a2981d1f 1265 kind=0
+module fn fn.wasm sha256:6e32b1acf568d5898be6fa5e2a3242da5acb9b5c3362690dbbe735f7ce4358eb 964 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.vocab/translate-protos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,16 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "\x02:cljs"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "clo-a486891a9f76fa84"
+leaf fn 3 "\x02:protocol"
+leaf fn 4 "eve.deftype-proto.vocab/cljs-translate-protocol"
+leaf fn 5 "make-fn-value"
+leaf fn 6 "mapcat"
+leaf fn 7 "eve.deftype-proto.vocab/cljs-object-impls"
+leaf fn 8 "concat"
+leaf fn 9 "group-by"
+leaf fn 10 "mapv"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

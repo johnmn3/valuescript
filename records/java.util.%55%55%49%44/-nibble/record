@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.UUID/-nibble
+source src/java/util/UUID.vs
+span sha256:efdd92b38e3b37a675e3399f83651b54b24ca7414a0999a6975be1cb9dd28199 84
+module fn fn.wasm sha256:c29b8b261756934b461b3152617dd44d8489c1d7ccae47e0b26183e8c60a7bbd 630 kind=1 arity=66
+leaf fn 0 "\x02:uuid"
+leaf fn 1 "get"
+leaf fn 2 "-"
+leaf fn 3 ""
+leaf fn 4 "clojure.string/replace"
+leaf fn 5 "subs"
+leaf fn 6 "java.util.UUID/-hex-digits"
+leaf fn 7 "lookup-value"
+leaf fn 8 "clojure.string/lower-case"
+leaf fn 9 "clojure.string/index-of"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

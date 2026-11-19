@@ -1,0 +1,20 @@
+vs-record 1
+name eve.flat.sister/layout-fingerprint
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:79913aee1c9d16285cf7b5eed5cf7e993a5946e0057443c02a4db7823e884067 3663
+module fn fn.wasm sha256:425dd6dc6ab9bd3276b5c6b5b573e2fe61a5db3b90ecbc7956cea891e04f8ba7 1712 kind=1 arity=66
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "clo-440f54ca58dd5fe5"
+leaf fn 2 "mapv"
+leaf fn 3 "pr-str"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-int"
+leaf fn 10 "vs.core/num-bxor"
+leaf fn 11 "vs.core/num-umul"
+leaf fn 12 "vs.core/num-ulong"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

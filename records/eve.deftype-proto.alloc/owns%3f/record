@@ -3,6 +3,7 @@ name eve.deftype-proto.alloc/owns?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:e8f14a66f21d03ac49ac7b7be22fbbc446e2e9bc6de06b8c83a68c7d8bc6712a 283
 module meta meta.wasm sha256:906477084e69df0d79ab791e94c74e9e3462cdde6870c5ca94d7ac2b7c24ecd8 863 kind=0
+module fn fn.wasm sha256:1d100b214fac3d160a923cca934f5e2810ee6287b166f2c622f92b8e39c1998c 933 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/owns?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,19 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:vs-lay--1679067756"
+leaf fn 6 "vs.core/rt-slot-ref"
+leaf fn 7 "\x02:log"
+leaf fn 8 "vs.core/rt-field"
+leaf fn 9 "deref"
+leaf fn 10 "vs.core/num-long"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-band"
+leaf fn 13 "contains?"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

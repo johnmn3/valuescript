@@ -2,6 +2,29 @@ vs-record 1
 name clojure.lang.Symbol/compare-symbols
 source src/clojure/lang/Symbol.vs
 span sha256:1eba8722d81b8f14fae00073f93ac2e282f46a213612ae10d5673b8e7cddeefd 405
-inline clojure.lang.Symbol/compare-symbols
-layout none
+module fn fn.wasm sha256:cfb83ca6e7fcdacf3ca8d4d8759477c2755b3d63f8755880d483fd14c5ed160e 1232 kind=1 arity=66
+module clo-5e4919c3cafae6ce clo-5e4919c3cafae6ce.wasm sha256:694bbfc0fa83af5c0dd29b78b7e531dc437e24d66dc478b605fda575b9fd3101 335 kind=1 cid=clo-5e4919c3cafae6ce capc=0 argc=1 arity=65
+module clo-87a662ebbf2db627 clo-87a662ebbf2db627.wasm sha256:232f2b054efc4807d884ee58f86ff608ff3f84bd451fd151c3eef5e7b936ac0b 340 kind=1 cid=clo-87a662ebbf2db627 capc=0 argc=1 arity=65
+module clo-45126cc8ce7ba615 clo-45126cc8ce7ba615.wasm sha256:7aa0d9467937ccf16442297849535d21bb01c1c9f926401ee4273eec8def796f 334 kind=1 cid=clo-45126cc8ce7ba615 capc=0 argc=1 arity=65
+module clo-6d005d11338e70cc clo-6d005d11338e70cc.wasm sha256:ba9a8a7ab5449d29e9f0a76b3c1d53287de48a290e2d6af450bcb34c5970d916 1232 kind=1 cid=clo-6d005d11338e70cc capc=0 argc=2 arity=66
+module clo-737fcc6d3ade7124 clo-737fcc6d3ade7124.wasm sha256:acb5485f3b992c7a318a2821f881c50f867e82fede0e2b1072444d82a9511b13 336 kind=1 cid=clo-737fcc6d3ade7124 capc=0 argc=2 arity=66
+module clo-71216309e8345858 clo-71216309e8345858.wasm sha256:d206e7a657a530dd9f38dec986d5553f507374c01c039ab4d730d2d097da0bf9 338 kind=1 cid=clo-71216309e8345858 capc=0 argc=3 arity=67
+leaf fn 0 "namespace"
+leaf fn 1 "values-equal"
+leaf fn 2 "some?"
+leaf fn 3 "values-not-equal"
+leaf fn 4 "compare"
+leaf fn 5 "name"
+leaf clo-5e4919c3cafae6ce 0 "name"
+leaf clo-87a662ebbf2db627 0 "namespace"
+leaf clo-45126cc8ce7ba615 0 "str"
+leaf clo-6d005d11338e70cc 0 "namespace"
+leaf clo-6d005d11338e70cc 1 "values-equal"
+leaf clo-6d005d11338e70cc 2 "some?"
+leaf clo-6d005d11338e70cc 3 "values-not-equal"
+leaf clo-6d005d11338e70cc 4 "compare"
+leaf clo-6d005d11338e70cc 5 "name"
+leaf clo-737fcc6d3ade7124 0 "get"
+leaf clo-71216309e8345858 0 "get"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

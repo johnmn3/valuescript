@@ -3,6 +3,10 @@ name eve.mem/imr-bitmap-free!
 source vendor/eve/src/eve/mem.cljc
 span sha256:a9012617b7c423148b06bcc51a0ecd5e97d1bdceca9e1c0846f16bd9432fd7ea 799
 module meta meta.wasm sha256:76b0f4ebbcb5ae91ee096be1ea2c984ec5c94de2cbc1a16881782044d8602609 907 kind=0
+module fn fn.wasm sha256:28dccd0ea2b6e45c1d5ba0606aba8379d7a26638ca3e6397b1821fb901bc2a39 2025 kind=1 arity=67
+module clo-2336abd66c161e19 clo-2336abd66c161e19.wasm sha256:929b8f3c2299c0c6c806d4f0c3e731be3ce119daeaeae254fec8dedbf02a58ce 1262 kind=1 cid=clo-2336abd66c161e19 capc=1 argc=2 arity=67
+module clo-2cb36da6e291503f clo-2cb36da6e291503f.wasm sha256:031fab0c28dab76195a1dbcaf668995cbdd60fce1479cf427161cb3417aa85f9 446 kind=1 cid=clo-2cb36da6e291503f capc=1 argc=0 arity=65
+module clo-e05a8dec63968c1f clo-e05a8dec63968c1f.wasm sha256:9cfb39be8650a13eebc541123fd202022343b2ec774e1ab11cf19136a0b1d111 609 kind=1 cid=clo-e05a8dec63968c1f capc=0 argc=1 arity=65
 leaf meta 0 "eve.mem/imr-bitmap-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +25,34 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-ptab-call2"
+leaf fn 6 "vs.core/num-band"
+leaf fn 7 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 8 "vs.core/rt-ptab-fn"
+leaf fn 9 "apply"
+leaf fn 10 "=="
+leaf fn 11 "vs.core/num-ushr"
+leaf fn 12 "vs.core/num-zero?"
+leaf fn 13 "vs.core/num-shl"
+leaf fn 14 "vs.core/num-bxor"
+leaf clo-2336abd66c161e19 0 "nth"
+leaf clo-2336abd66c161e19 1 "alength"
+leaf clo-2336abd66c161e19 2 "=="
+leaf clo-2336abd66c161e19 3 "vs.core/rt-lng-bits"
+leaf clo-2336abd66c161e19 4 "vs.core/num-ge"
+leaf clo-2336abd66c161e19 5 "aget"
+leaf clo-2336abd66c161e19 6 "vs.core/num-not-equals"
+leaf clo-2336abd66c161e19 7 "vs.core/num-inc"
+leaf clo-2cb36da6e291503f 0 "requiring-resolve"
+leaf clo-e05a8dec63968c1f 0 "java.lang.Throwable"
+leaf clo-e05a8dec63968c1f 1 "vs.core/prog-h-catch?"
+leaf clo-e05a8dec63968c1f 2 "throw-error"
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,34 @@
+vs-record 1
+name java.lang.Long/toBinaryString
+source src/java/lang/Long.vs
+span sha256:69bdba8c68f24513f71d1747f49390160eb15fb955c97b849e489ceecab12efe 69
+module fn fn.wasm sha256:3fa7a9a8f39993a10a14e1f0e8ded52541899499ec08d4d582030dfd92af8328 3586 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "class "
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 " cannot be cast to class "
+leaf fn 4 "java.lang.Number"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.ClassCastException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/rt-litkind"
+leaf fn 13 "values-equal"
+leaf fn 14 "vs.core/rt-litbits-lo"
+leaf fn 15 "vs.core/rt-litbits-hi"
+leaf fn 16 "java.lang.Number/two32"
+leaf fn 17 "lookup-value"
+leaf fn 18 "quot"
+leaf fn 19 "less-than"
+leaf fn 20 "values-not-equal"
+leaf fn 21 "nth"
+leaf fn 22 "list"
+leaf fn 23 "java.lang.Number/digit-chars"
+leaf fn 24 "subs"
+leaf fn 25 "cons"
+leaf fn 26 "apply"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

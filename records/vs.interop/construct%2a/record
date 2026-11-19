@@ -1,0 +1,39 @@
+vs-record 1
+name vs.interop/construct*
+source src/vs/interop.vs
+span sha256:2f69c7a10e6c7060530968ec06388c588c50a23d92f4363606502e695a6d9341 1235
+module fn fn.wasm sha256:6c45b8a2aae44633a6baa5a89134ba8db74230fc0235f6f992b527e6bd4d8d0b 3232 kind=1 arity=66
+leaf fn 0 "vs.interop/-builtin"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.interop/-read-builtin"
+leaf fn 4 "reset!"
+leaf fn 5 "get"
+leaf fn 6 "vs.interop/registry"
+leaf fn 7 "merge"
+leaf fn 8 "\x02:ctor"
+leaf fn 9 "count"
+leaf fn 10 "apply"
+leaf fn 11 "java.lang.Throwable"
+leaf fn 12 "values-equal"
+leaf fn 13 "vs.interop/linearize"
+leaf fn 14 "empty?"
+leaf fn 15 "first"
+leaf fn 16 "rest"
+leaf fn 17 "\x02:vs-type"
+leaf fn 18 "\x02:message"
+leaf fn 19 "\x02:cause"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "string?"
+leaf fn 22 "vs.interop/class-name-of"
+leaf fn 23 ""
+leaf fn 24 ": "
+leaf fn 25 "str"
+leaf fn 26 "second"
+leaf fn 27 "No matching ctor found for class "
+leaf fn 28 " taking "
+leaf fn 29 " args"
+leaf fn 30 "java.lang.IllegalArgumentException"
+leaf fn 31 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

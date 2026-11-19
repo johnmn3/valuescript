@@ -3,6 +3,7 @@ name eve.flat.chunk/rep-has-map?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1fea4374361040d48d7e28a5da326f4a12fc7847a65bd557fcff2da1809b6446 403
 module meta meta.wasm sha256:374a1e2e03b818ddcfadf7edeb7d0290a2f6578bc40632eaa9a19548048f93d2 852 kind=0
+module fn fn.wasm sha256:3ecafd4771103c942f52e79568ebc41e989472f7c7b5e56f07fa6e3c2d5ddf86 1609 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/rep-has-map?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,23 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "map?"
+leaf fn 1 "vs.core/prog-h-vs-type"
+leaf fn 2 "eve.flat.chunk/TypedVal"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "eve.flat.chunk/MetaVal"
+leaf fn 7 "\x02:vs-lay--249236041"
+leaf fn 8 "vs.core/rt-slot-ref"
+leaf fn 9 "\x02:inner"
+leaf fn 10 "vs.core/rt-field"
+leaf fn 11 "eve.flat.chunk/rep-has-map?"
+leaf fn 12 "\x02:meta-rep"
+leaf fn 13 "eve.flat.chunk/BytesVal"
+leaf fn 14 "coll?"
+leaf fn 15 "make-fn-value"
+leaf fn 16 "some"
+leaf fn 17 "boolean"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

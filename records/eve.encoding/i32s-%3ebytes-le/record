@@ -3,6 +3,7 @@ name eve.encoding/i32s->bytes-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:5d93fcfd1735d09ca85e1727844420551a2b54ea7c0cf5200fd41adf9e561ed0 235
 module meta meta.wasm sha256:7590753ec6d3a8c822d8b99550f953076d4ffc2d527a26961c26d0bc99961510 651 kind=0
+module fn fn.wasm sha256:cb97d7617841b97e32e88e52c1ab1b5f420e9e566ca4a7aac53fc3204b2a068f 1135 kind=1 arity=65
 leaf meta 0 "eve.encoding/i32s->bytes-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,17 @@ leaf meta 9 "\x01ia"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "alength"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "byte-array"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "aget"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-shr"
+leaf fn 8 "vs.core/num-band"
+leaf fn 9 "vs.core/num-ubyte"
+leaf fn 10 "aset"
+leaf fn 11 "vs.core/num-inc"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

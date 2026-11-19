@@ -3,6 +3,7 @@ name eve.types/print-form
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:841d2d9168240e66fa26f0541f2004761b69b41e4798f38ebc851e3c3ce860cb 229
 module meta meta.wasm sha256:449aa4df490e4f1cf76ced47d7b3644111f5a7a959e8d2f0d5396d1c06b24da0 915 kind=0
+module fn fn.wasm sha256:5fecce457e79aa6eb46fd057f4393282f5cfb85a36d7682d57f0c295ef931f83 329 kind=1 arity=67
 leaf meta 0 "eve.types/print-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

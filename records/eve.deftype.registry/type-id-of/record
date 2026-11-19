@@ -3,6 +3,7 @@ name eve.deftype.registry/type-id-of
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:1bcd388bd60d3929ea878b907f9c37483e9943548b718a836537fd199c9146cc 167
 module meta meta.wasm sha256:74c6fca8df30bb5f8c25f1e249ef8dc0ff22f7e0f2cfb6f5371ab28ccfd6927c 787 kind=0
+module fn fn.wasm sha256:1551dbdac086e359f0f395c8b9b34a1f6230c4b8edcaea2567e9ca4d7c0d6901 793 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/type-id-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,16 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype.registry/type-id-base"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.codec/value->eve-bytes"
+leaf fn 3 "eve.hamt-util/xxh3-128-native-impl"
+leaf fn 4 "deref"
+leaf fn 5 "eve.hamt-util/xxh3-128-portable"
+leaf fn 6 "eve.hamt-util/fold-hash-int"
+leaf fn 7 "eve.deftype.registry/type-id-count"
+leaf fn 8 "vs.core/num-mod"
+leaf fn 9 "vs.core/num-add"
 inline eve.deftype.registry/string-hash
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

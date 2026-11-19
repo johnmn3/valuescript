@@ -3,6 +3,7 @@ name eve.codec/read-utf8
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:be21d23d06a921adf10f1beba2967ddad092efad8bcbb5222c1646ea52278dc2 78
 module meta meta.wasm sha256:d03d80b5b1c0710f401fc8405230bc6ece353542a4afd6622fee2130f293d36d 731 kind=0
+module fn fn.wasm sha256:0746a95bb8d39f7f718273188aec9d1a1785bc217a1f5ff4c703ef3ad685ee91 1868 kind=1 arity=67
 leaf meta 0 "eve.codec/read-utf8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,21 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.encoding/-cell"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve.encoding/CELL_BYTES"
+leaf fn 4 "mmap/reserve!"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "aget"
+leaf fn 9 "vs.core/num-band"
+leaf fn 10 "mmap/u8!"
+leaf fn 11 "vs.core/num-inc"
+leaf fn 12 "mmap/bytes"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/num-lt"
 inline eve.encoding/utf8-string
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

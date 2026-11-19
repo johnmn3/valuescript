@@ -3,6 +3,7 @@ name eve.atom/get-current-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:351e762589d7c691a8cf24f51d691c6b14c8ef7de9aafc8bf8b069973a10e515 82
 module meta meta.wasm sha256:8917321ae20ddcaa4507f772d67a5264c71aa6fba14a5a4efd4984ef20e8222f 650 kind=0
+module fn fn.wasm sha256:13bb3ec0e59ba737ecb652f314295efc55e11cd827eb5f8680a51f950577c13d 507 kind=1 arity=65
 leaf meta 0 "eve.atom/get-current-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,6 +17,12 @@ leaf meta 9 "\x01env"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:root-r"
+leaf fn 1 "get"
+leaf fn 2 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf fn 3 "lookup-value"
+leaf fn 4 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 5 "vs.core/rt-ptab-call2"
 inline eve.mem/-load-i32
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

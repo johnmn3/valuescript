@@ -1,0 +1,7 @@
+vs-record 1
+name vs.thread/thread-worker-loop
+source src/vs/thread.vs
+span sha256:d178ccfc36fdea8ea6f0176154a1778aeeb4d7199ca5ce2da904e02e0fe7a34e 36
+module fn fn.wasm sha256:5e8f1e71bcfc9a1b225cee7c5e37d9dcca171e755ac9749f89b16d7f454a4218 329 kind=1 arity=64
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,27 @@
+vs-record 1
+name java.util.Arrays/asList
+source src/java/util/Arrays.vs
+span sha256:b15bb0f957ab602fcdf0441feb8c775f72d8ad384f5e33ddb815bc815244863e 348
+module fn fn.wasm sha256:a8b39715c96f9b3085cdbf478a9f5d38ae9e5393376ed8eae1c953b1c5c83916 1290 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 "first"
+leaf fn 3 "vector?"
+leaf fn 4 "vs.core/rt-arr-kind"
+leaf fn 5 "less-than"
+leaf fn 6 "make-array"
+leaf fn 7 "vector"
+leaf fn 8 "lookup-value"
+leaf fn 9 "map-indexed"
+leaf fn 10 "seq"
+leaf fn 11 "second"
+leaf fn 12 "aset"
+leaf fn 13 "next"
+leaf fn 14 "vs.core/rt-drop-own"
+leaf fn 15 "\x02:array"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "\x02:vs-type"
+leaf fn 18 "java.util.Arrays$ArrayList"
+leaf fn 19 "assoc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

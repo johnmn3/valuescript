@@ -1,0 +1,9 @@
+vs-record 1
+name vs.interop/new-object
+source src/vs/interop.vs
+span sha256:91b66b348be79f970574aea9c8bd83bdf38752080d965565ca64fbcc1d6ca490 141
+module fn fn.wasm sha256:99d2d7ee461895cafcc6e179355fe3d488dffd8d1407772230f3cd5bf0a429c0 355 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

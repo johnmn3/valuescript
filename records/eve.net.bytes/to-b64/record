@@ -3,6 +3,7 @@ name eve.net.bytes/to-b64
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:257ab4f54473f57470c906d29f62596807a50e226693cd4d927260224644ca1d 192
 module meta meta.wasm sha256:74d6e36474767f286d20935d5a65aac04338c24408c6f0d925b7192dd86eaf05 803 kind=0
+module fn fn.wasm sha256:6e4961455015ceec4124fbd88e397e110ab412680dba0c3b98b2d0d7ad81f115 503 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/to-b64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,8 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.encoding/bytes->b64"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.net.bytes/to-b64-portable"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

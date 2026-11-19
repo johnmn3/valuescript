@@ -3,6 +3,7 @@ name eve.list/deserialize-element-bytes
 source vendor/eve/src/eve/list.cljc
 span sha256:8b3f0ab22070f5aac81d0829e1702a016f2248648037aafe95d30d97f111cddb 82
 module meta meta.wasm sha256:de7ce47e06008b853a811b62e90888356de6c31e8ead9f062af105ea677b1519 751 kind=0
+module fn fn.wasm sha256:d357bab4ac558b3939c7d420cee225c0e359cdbbcf3a7dd93f07fe6903177270 377 kind=1 arity=66
 leaf meta 0 "eve.list/deserialize-element-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,7 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/eve-bytes->value"
 inline eve.codec/decode
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.digest/ptr-word
 source vendor/eve/src/eve/digest.cljc
 span sha256:7be418c06085c5104db0cea21c306119f3e9245ce3ae9ff94d9b3c55dd12d20a 87
 module meta meta.wasm sha256:5ff981d814b10ffa2aea59ef5781865bbe0b8cb5e6e3dbe32a82c716a2203180 695 kind=0
+module fn fn.wasm sha256:4183853301ab96765f50f7c73979e8fda5bf02adad460b7dad41fb8f2438bd76 912 kind=1 arity=65
 leaf meta 0 "eve.digest/ptr-word"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,6 +19,14 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "number?"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-band"
+leaf fn 4 "vs.core/num-zero?"
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "eve.mem/-load-i32"
 inline eve.slab-io/region-load-i32
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

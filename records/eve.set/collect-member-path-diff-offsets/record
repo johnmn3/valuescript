@@ -3,6 +3,7 @@ name eve.set/collect-member-path-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:0be367365d735298b83790b3660f1fd3530fe388a7abf6e6af68360d25066ec5 1487
 module meta meta.wasm sha256:dfe72d85177114cfa5ae6ef955b934a2fb5b8447e0f7a25d75226b38b20eb3df 1226 kind=0
+module fn fn.wasm sha256:0b9641c7ed102fc443c81ae46a7d57e9dea9532dcda7b4b8e32ec7a09f691fc6 1264 kind=1 arity=67
 leaf meta 0 "eve.set/collect-member-path-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +22,23 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "identity"
+leaf fn 4 "eve.codec/value->eve-bytes"
+leaf fn 5 "eve.hamt-util/portable-hash-bytes"
+leaf fn 6 "clo-657ce9f8a08cd04e"
+leaf fn 7 "clo-a8ded6f2270c14ea"
+leaf fn 8 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 9 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 10 "=="
+leaf fn 11 "eve.set/SHIFT_STEP"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "conj"
+leaf fn 14 "vs.core/rt-supersede"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.set/serialize-val-bytes
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

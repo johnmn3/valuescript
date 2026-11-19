@@ -1,0 +1,9 @@
+vs-record 1
+name eve.set/jvm-write-set!
+source vendor/eve/src/eve/set.cljc
+span sha256:16980c63c0d6e2be19acdfa177f7c9dc2e4708b9ae1c31da9a34085aff7ff35c 555
+module fn fn.wasm sha256:38535b73fd33f7cdf3c3c2e73fdd388603cfc8555951910d7d334230de84d5d0 373 kind=1 arity=67
+leaf fn 0 "\x02:set"
+leaf fn 1 "eve.codec/write-collection!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

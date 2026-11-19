@@ -3,6 +3,7 @@ name eve.tally/drop-root!
 source vendor/eve/src/eve/tally.cljc
 span sha256:e7212bcba551bf58e6090594c0b1570bd5656c7f7cd54c4ae06ee5eb11e6ed13 249
 module meta meta.wasm sha256:128da218fb3865668d7da752c775c279c48547278b305d90947ffdb73724b2df 844 kind=0
+module fn fn.wasm sha256:e19f46dca539ff91ec4a228bcd978af36202b555e7ec197f8a61cea21d2788e2 6197 kind=1 arity=67
 leaf meta 0 "eve.tally/drop-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +22,37 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-long"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-band"
+leaf fn 3 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-ushr"
+leaf fn 6 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "eve.tally/forget-placed!"
+leaf fn 9 "number?"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "mmap/i32"
+leaf fn 13 "mmap/u8"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 15 "vs.core/num-int"
+leaf fn 16 "vs.core/num-equals"
+leaf fn 17 "\x02:map"
+leaf fn 18 "\x02:set"
+leaf fn 19 "\x02:vec"
+leaf fn 20 "\x02:list"
+leaf fn 21 "\x02:leaf"
+leaf fn 22 "\x02:varray"
+leaf fn 23 "\x02:frozen"
+leaf fn 24 "vs.core/num-ge"
+leaf fn 25 "vs.core/num-le"
+leaf fn 26 "\x02:deftype"
+leaf fn 27 "\x02:opaque"
+leaf fn 28 "eve.tally/drop-one!"
 inline eve.tally/drop!
 inline eve.tally/live?
 inline eve.tally/root-kind
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

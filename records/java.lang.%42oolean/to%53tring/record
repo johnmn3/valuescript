@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Boolean/toString
+source src/java/lang/Boolean.vs
+span sha256:50e8b0e3f7b34e0a624c9ef5daaac332cba1217731501f5004b0c377f7b9b46a 41
+module fn fn.wasm sha256:49137afa22582c04a9698adc1b1215ecec4b859d1005a3604d0d2be8ffee25e8 422 kind=1 arity=65
+leaf fn 0 "true"
+leaf fn 1 "false"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.vec/-write-vec-coll!
 source vendor/eve/src/eve/vec.cljc
 span sha256:48f92387f85aca2b74da58b7ad4e583d72faf9d4151949f1b4f148353de27848 317
 module meta meta.wasm sha256:d55b927176ceba13edc4eeac6864cf663817f7c7e9291a1d4c9a8465f2655289 894 kind=0
+module fn fn.wasm sha256:cea4b55a966a708802d6c77733a5d2167e4e3c9fbf80a4f08edf995d63c5d827 448 kind=1 arity=67
 leaf meta 0 "eve.vec/-write-vec-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +23,9 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-4aa453107442d029"
+leaf fn 1 "vec"
+leaf fn 2 "mapv"
+leaf fn 3 "eve.vec/assemble-vec!"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

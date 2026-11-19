@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.String/get-bytes
+source src/java/lang/String.vs
+span sha256:3180bb5d70ddc0ebad8b909a9bacd60b5f11f893537e8968aff3dbbcddde1b70 341
+module fn fn.wasm sha256:8b6962202cbf862b4b66f25b5886b7c920dc7b7a1e74c8457bfa5e1f60739868 422 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:e860f078d923cf97c719a3cd99795cd1ef9b1fae9d616909553c499fbd57bb05 832 kind=1 arity=66
+leaf fn 0 "UTF-8"
+leaf fn 1 "java.nio.charset.Charset/-encode"
+leaf fn 2 "java.nio.charset.Charset/-byte-array"
+leaf fn.1 0 "\x02:vs-type"
+leaf fn.1 1 "java.lang.NullPointerException"
+leaf fn.1 2 "\x02:message"
+leaf fn.1 3 "charsetName"
+leaf fn.1 4 "\x02:cause"
+leaf fn.1 5 "vs.core/rt-kvmap-own"
+leaf fn.1 6 "throw-error"
+leaf fn.1 7 "java.io.UnsupportedEncodingException"
+leaf fn.1 8 "java.nio.charset.Charset/-canonical"
+leaf fn.1 9 "java.nio.charset.Charset/-encode"
+leaf fn.1 10 "java.nio.charset.Charset/-byte-array"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

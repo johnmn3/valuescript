@@ -3,6 +3,7 @@ name eve.flat.chunk/pg-entries-seq
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d9f5fbfcbe8be2d1e49e6dd172145e11f66c20ac9cc7b7719cca61e0f2a056cf 215
 module meta meta.wasm sha256:af5d71c3dd85c2df35373c54f897cf46bb73da9f29d5f2dcf2de0dd03f0b33fd 873 kind=0
+module fn fn.wasm sha256:56aa824cb247e84f2febf4510ad0dc91dad1f311610b7328643af8fc599c35dc 426 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/pg-entries-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,8 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-a84074f22f81bd5c"
+leaf fn 1 "map"
+leaf fn 2 "seq"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

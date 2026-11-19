@@ -3,6 +3,7 @@ name eve.encoding/ratio?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:e273b60133c6ae20bccc76224538e7820edc8df17076276493564bd44db787ac 60
 module meta meta.wasm sha256:23a5f95313c02762a58a9c89f2bb220a2c0365f7cbf0ff2cc462d621820c3509 701 kind=0
+module fn fn.wasm sha256:37c8fa07c132b19ad601d7f3bcd2d393274d9b72008145b8f11a78d2052a6a2f 435 kind=1 arity=65
 leaf meta 0 "eve.encoding/ratio?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,6 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "ratio?"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

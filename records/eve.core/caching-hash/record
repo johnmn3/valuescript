@@ -6,6 +6,7 @@ module meta meta.wasm sha256:bd3f2cee7c461107b909a8854f77f99b19e49c966c37fbc0e49
 module meta.1 meta.1.wasm sha256:99d4f182077fcae54ac1fe71a00189b57e066d3d847c2c718f467fe842a8edfc 796 kind=0
 module meta.2 meta.2.wasm sha256:bd3f2cee7c461107b909a8854f77f99b19e49c966c37fbc0e49dece0aee035a6 449 kind=0
 module meta.3 meta.3.wasm sha256:06b5473f982627d9b4d83dbdb76108c51118eb5cdab1dd385cc44c36958ce8ef 456 kind=0
+module fn fn.wasm sha256:0909ad67b8e37134580d751e5df44d55dc791d254936d8535f4687ecce192f01 957 kind=1 arity=69
 leaf meta 0 "eve.core/caching-hash"
 leaf meta 1 "make-fn-value"
 leaf meta.1 0 "eve.core/caching-hash"
@@ -29,5 +30,16 @@ leaf meta.2 0 "eve.core/caching-hash"
 leaf meta.2 1 "make-fn-value"
 leaf meta.3 0 "eve.core/caching-hash"
 leaf meta.3 1 "vs.core/rt-var-of-fn"
-layout value
+leaf fn 0 "\x01clojure.core\x00let"
+leaf fn 1 "list"
+leaf fn 2 "vector"
+leaf fn 3 "lookup-value"
+leaf fn 4 "\x01h__56__auto__"
+leaf fn 5 "concat"
+leaf fn 6 "seq"
+leaf fn 7 "apply"
+leaf fn 8 "\x01clojure.core\x00if-not"
+leaf fn 9 "\x01clojure.core\x00nil?"
+leaf fn 10 "\x01set!"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

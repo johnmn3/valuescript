@@ -3,6 +3,7 @@ name eve.flat.chunk/set-elements
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9f2bf16261207d3a5f00900669fd9e7f5c95e76cd36157ed3c243a26edc924b4 127
 module meta meta.wasm sha256:e5140e2f7f1e3f6fcce3abf4b5496ead643e571b32f77c47a8b82ef01d4aa759 731 kind=0
+module fn fn.wasm sha256:30840ef78c2b841ffcd255affff054545a46041ec9a282e2d9dd3239dd4d177c 2236 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/set-elements"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,23 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "identity"
+leaf fn 1 "\x02:vs-lay--1075100881"
+leaf fn 2 "vs.core/rt-slot-ref"
+leaf fn 3 "\x02:b"
+leaf fn 4 "vs.core/rt-field"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "eve.flat-io/varint"
+leaf fn 8 "nth"
+leaf fn 9 "\x02:wide?"
+leaf fn 10 "vs.core/num-long"
+leaf fn 11 "eve.flat-io/u32"
+leaf fn 12 "eve.flat-io/u16"
+leaf fn 13 "vs.core/num-ulong"
+leaf fn 14 "clo-7ef656cd6ffccf09"
+leaf fn 15 "range"
+leaf fn 16 "mapv"
 inline eve.flat.chunk/set-parts
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

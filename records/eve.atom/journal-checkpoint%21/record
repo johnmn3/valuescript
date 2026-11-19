@@ -3,6 +3,7 @@ name eve.atom/journal-checkpoint!
 source vendor/eve/src/eve/atom.cljc
 span sha256:89cce6a6b614166468c55ce75f5952b514a711016ce1251fc715a540161a10af 509
 module meta meta.wasm sha256:bc8d492f129b2f791978b0d1f1ddacc104a376212caffea8e93addd4a3a18841 1008 kind=0
+module fn fn.wasm sha256:b23c061b36f751d3ba2e49ba3052829c4c60583bcfe831a9e4d5567a68e9aba7 844 kind=1 arity=65
 leaf meta 0 "eve.atom/journal-checkpoint!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,14 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "\x02:journal"
+leaf fn 1 "get"
+leaf fn 2 "\x02:pending"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/num-pos?"
+leaf fn 5 "reset!"
+leaf fn 6 "eve.atom/journal-flush!"
+leaf fn 7 "eve.atom/sync-domain!"
+leaf fn 8 "eve.atom/journal-anchor!"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

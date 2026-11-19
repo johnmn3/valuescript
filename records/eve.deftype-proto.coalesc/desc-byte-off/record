@@ -3,6 +3,7 @@ name eve.deftype-proto.coalesc/desc-byte-off
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:e09874d8b86a64c58d55fcb19afea0c888b15b7347e924b4911b7b5444f6faaf 237
 module meta meta.wasm sha256:21834d4bc8d9bcc1686a3265ab4f4cf72f37ec012046ac7b227dd52b651b1a09 920 kind=0
+module fn fn.wasm sha256:e2f2ac9962707478d8cd8eb1321c1ca28e9a91c9d0b4b5504405558b1c35f9e1 1541 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/desc-byte-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,8 +24,19 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.coalesc/DESC_STATUS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "=="
+leaf fn 3 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
+leaf fn 4 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
+leaf fn 5 "eve.deftype-proto.coalesc/DESC_RESERVED"
+leaf fn 6 "eve.deftype-proto.coalesc/DESC_RESERVED2"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
+leaf fn 9 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf fn 10 "vs.core/num-add"
 inline eve.deftype-proto.coalesc/desc-col-prefix
 inline eve.deftype-proto.coalesc/desc-col-sub
 inline eve.deftype-proto.coalesc/desc-col-width
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

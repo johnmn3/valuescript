@@ -3,6 +3,7 @@ name eve.journal-file/journal-close!
 source vendor/eve/adapters/journal-file/unsupported/src/eve/journal_file.cljc
 span sha256:0fe9f0382f60d7f0f754cc24f238641058e52acec127a01157494c52462f8d3b 29
 module meta meta.wasm sha256:c0f36ed04c946cd40a91041f37307cbf73be0be0c3ddb4376a0b34c4ea014084 658 kind=0
+module fn fn.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 arity=65
 leaf meta 0 "eve.journal-file/journal-close!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

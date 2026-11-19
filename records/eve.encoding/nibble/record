@@ -3,6 +3,7 @@ name eve.encoding/nibble
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:e45cfaabdec7a598affd26527b2a0a22fad44e30ae8fa9b6f59b489907b023a6 105
 module meta meta.wasm sha256:2e3863949863c94adefa0e5ca8a5812fb5912dd99ded8f25b8e435f977829136 693 kind=0
+module fn fn.wasm sha256:55900436d76a96872aed96fb9a8554ae7de4000dffffcb466622127731bb1ed5 832 kind=1 arity=65
 leaf meta 0 "eve.encoding/nibble"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,8 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "vs.core/num-sub"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

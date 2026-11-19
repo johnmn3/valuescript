@@ -3,6 +3,7 @@ name eve.net.portable-crypto/modpow
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:407d6d2631c465c61454ea870956408f2e9952130e5dd3db3c7263a6774fb15d 134
 module meta meta.wasm sha256:131edd0ddad299b920219b19d7afd5c6cda49b694dc5b2ee7188f025ba625595 812 kind=0
+module fn fn.wasm sha256:160fa04a9d7c7ba28fc0da827ea3a8587e777bc453821972ca7b3c99d72b3e8c 1443 kind=1 arity=67
 leaf meta 0 "eve.net.portable-crypto/modpow"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,21 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "eve.net.bignum/mont-ctx"
+leaf fn 2 "eve.net.bignum/from-bytes-be"
+leaf fn 3 "\x02:n"
+leaf fn 4 "get"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-dec"
+leaf fn 9 "vs.core/num-neg?"
+leaf fn 10 "nth"
+leaf fn 11 "eve.net.bignum/divmod"
+leaf fn 12 "second"
+leaf fn 13 "eve.net.bignum/modpow-limbs"
+leaf fn 14 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/modpow
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

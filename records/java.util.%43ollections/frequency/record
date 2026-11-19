@@ -1,0 +1,33 @@
+vs-record 1
+name java.util.Collections/frequency
+source src/java/util/Collections.vs
+span sha256:9b1214cdcdc090a03552ccae2011813eb35d96f1292ff004c085a392ede9de02 84
+module fn fn.wasm sha256:62b740bf47c91264bf1b0ce185b05553c27bcc1ec065eaabde33c797791471e2 2324 kind=1 arity=66
+leaf fn 0 "clo-a8016f5729011441"
+leaf fn 1 "map?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "string?"
+leaf fn 5 "vs.interop/class-name-of"
+leaf fn 6 "#"
+leaf fn 7 "toArray"
+leaf fn 8 "str"
+leaf fn 9 "vs.interop/-methods"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "contains?"
+leaf fn 13 "vs.interop/find-method*"
+leaf fn 14 "vs.core/rt-win-open"
+leaf fn 15 "vs.core/rt-win-q1"
+leaf fn 16 "vs.core/rt-win-q2"
+leaf fn 17 "assoc"
+leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 19 "vs.interop/invoke"
+leaf fn 20 "vec"
+leaf fn 21 "entrySet"
+leaf fn 22 "vector?"
+leaf fn 23 "seq"
+leaf fn 24 "filter"
+leaf fn 25 "count"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

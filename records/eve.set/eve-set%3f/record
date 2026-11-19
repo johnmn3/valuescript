@@ -3,6 +3,7 @@ name eve.set/eve-set?
 source vendor/eve/src/eve/set.cljc
 span sha256:6933f510b54fd3c24e74b8d62627e45055110ea2a37137add69a07a41f9a821d 418
 module meta meta.wasm sha256:c668561db7c9676b6f0072fe2c302bde84f69b7385995955b0ea29516e146032 992 kind=0
+module fn fn.wasm sha256:f834cb9686b0cedf1030ad2e7d3a59d22b4184eb27b7a15e5621b31e630df2f3 740 kind=1 arity=65
 leaf meta 0 "eve.set/eve-set?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,13 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "set?"
+leaf fn 1 "eve.set/eve-hash-set?"
+leaf fn 2 "clo-3de9c2400ba103d8"
+leaf fn 3 "eve.set/set-kinds"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "some"
+leaf fn 7 "boolean"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

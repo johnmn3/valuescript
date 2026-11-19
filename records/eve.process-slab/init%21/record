@@ -3,6 +3,7 @@ name eve.process-slab/init!
 source vendor/eve/adapters/slab/heap/src/eve/process_slab.cljc
 span sha256:47123bf48d800f39c5cc0910a4f789c9131eecf55b1c55153a5b812a7f376398 177
 module meta meta.wasm sha256:638e1a38a71431fb2467cfcf96a33222797728beeb94f84be7a006f8f771e7e7 858 kind=0
+module fn fn.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 arity=65
 leaf meta 0 "eve.process-slab/init!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

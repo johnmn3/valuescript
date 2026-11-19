@@ -3,6 +3,7 @@ name eve.flat-io/len-cmp
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:ff4993dc099f9ff44581a5d12981081707ca0fe852325f43a93266f7672fc27c 581
 module meta meta.wasm sha256:d5436034f65e62b10f3bc6c81643559e3a0dbaff8ba85ae5910d207ceca1c6d9 974 kind=0
+module fn fn.wasm sha256:05d70a9f570cf1b664e081bd45ca152e08a6c9af06cf64902a389256844c6b52 2194 kind=1 arity=66
 leaf meta 0 "eve.flat-io/len-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,14 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "=="
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-inc"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "vs.core/num-shr"
+leaf fn 8 "vs.core/num-band"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,9 @@ name eve.flat-io/buf-seek
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:3f557ca3418a66595d6bd13ebfb8615902f065bf7fb28d247b71f271b1ff5f8e 178
 module meta meta.wasm sha256:fa631fd12c0238e2cbf5f258abcb2f66ebbb2078d8ea13879f6f9dc0ff00fc8a 761 kind=0
+module value value.wasm sha256:c023067805ffc2fa3853492e4ee3c333d5a1e533e9484a2f674c175242001965 394 kind=2
+module meta.1 meta.1.wasm sha256:002fe5e5108e3a07a4e6eb450a36c65656bb912427c95bf4753605851dbf1322 614 kind=0
+module fn fn.wasm sha256:09e92738423b300483fad9b3b8e18b7d14ec3853c7081048d2f623e00489e93d 363 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-seek"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +23,21 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.flat-io/buf-seek"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat-io/buf-seek"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat-io"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01buf-seek"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "wSeek"
+leaf fn 1 "vs.interop/invoke"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

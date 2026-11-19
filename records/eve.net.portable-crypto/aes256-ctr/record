@@ -3,6 +3,7 @@ name eve.net.portable-crypto/aes256-ctr
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:7e1a52fc348ec3fa731d63a45da416986442fc8c6f1f34035a09c7d3bfdcb49b 139
 module meta meta.wasm sha256:02b18854a6372297b43d92d82939e46929fd5a9ac35781f62a83dd4548ed51c7 831 kind=0
+module fn fn.wasm sha256:84c808266cd83bd7d65965b3fe538c2bf82fb6bb9d1ff8a74e121f8d50f51f9c 357 kind=1 arity=67
 leaf meta 0 "eve.net.portable-crypto/aes256-ctr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,6 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.aes/aes256-ctr"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

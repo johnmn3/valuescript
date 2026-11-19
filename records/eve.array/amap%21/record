@@ -3,6 +3,7 @@ name eve.array/amap!
 source vendor/eve/src/eve/array.cljc
 span sha256:1727d0d33b96da8a81978ea8f6c859e944d7fd8faa942a9ffc065477d27c30fe 246
 module meta meta.wasm sha256:aeb49e96946c7b11d06fee47246dac4f15d31b2cd4feebc734d967628b110863 811 kind=0
+module fn fn.wasm sha256:6f1c003c291152309960a0159b08803405f749cb99c757b4a610907796999cda 1684 kind=1 arity=66
 leaf meta 0 "eve.array/amap!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,8 +21,27 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/ICounted--vs-t--count"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "Index out of bounds: "
+leaf fn 7 "cons"
+leaf fn 8 "seq-rest"
+leaf fn 9 "vs.interop/java-str"
+leaf fn 10 "\x02:eve/index-out-of-bounds"
+leaf fn 11 "zipmap"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "eve.array/IEveArray--vs-t--aget"
+leaf fn 15 "vs.core/rt-ptab-call2"
+leaf fn 16 "eve.array/IEveArray--vs-t--aset!"
+leaf fn 17 "vs.core/rt-ptab-call3"
+leaf fn 18 "vs.core/num-inc"
 inline eve.array/aget
 inline eve.array/aset!
 inline eve.core/count
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

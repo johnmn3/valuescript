@@ -3,6 +3,7 @@ name eve.net.bytes/join
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:45298ce91b0af5fdc7b01f169f35b707b64f839a6d2de8f1e18398fe1b6cb72c 277
 module meta meta.wasm sha256:1b299867918bae6355653cb9f7d99532aaf7e5b4c721daf6329cf6dd8d9f74be 896 kind=0
+module fn fn.wasm sha256:c8595516f1441827a039179c4d62c55b889e2c88c86effb8ba72554cdf613ed4 404 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/join"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-4356fe571a3d0897"
+leaf fn 1 "reduce"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

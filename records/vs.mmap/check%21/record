@@ -1,0 +1,17 @@
+vs-record 1
+name vs.mmap/check!
+source src/vs/mmap.vs
+span sha256:1f8710e08af08fc61d659b29aefaf2ecb1eadf4d0e016b9a9a697e72527a22b3 376
+module fn fn.wasm sha256:1a8123eeabd38932873b67c990f4a46433868b7ca52697a3cb89a938e3eb6fd6 885 kind=1 arity=67
+leaf fn 0 "number?"
+leaf fn 1 "less-than"
+leaf fn 2 "vs.mmap: "
+leaf fn 3 ": errno "
+leaf fn 4 "str"
+leaf fn 5 "\x02:errno"
+leaf fn 6 "\x02:path"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "ex-info"
+leaf fn 9 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.net.gcm/open
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:298fd86f55499bd11145e31e6e61fe8325788c026e3015a73132b13c05766e02 445
 module meta meta.wasm sha256:fa5d3fac8f92d3546019098cd75a04a1732e30eb67f8ba2f99441e6c957dcdc7 831 kind=0
+module fn fn.wasm sha256:4fa4dce53b99dc46d2019a9fc30103f05291ba15818aff8132dc1060f6b231fb 3448 kind=1 arity=69
 leaf meta 0 "eve.net.gcm/open"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +24,44 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "gcm: the key is 32 bytes"
+leaf fn 5 "\x02:count"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "gcm: the iv is 12 bytes"
+leaf fn 10 "\x02:h"
+leaf fn 11 "eve.net.gcm/ZERO-BLOCK"
+leaf fn 12 "lookup-value"
+leaf fn 13 "\x02:j0"
+leaf fn 14 "into"
+leaf fn 15 "\x02:ctr1"
+leaf fn 16 "seq?"
+leaf fn 17 "seq-to-map-for-destructuring"
+leaf fn 18 "get"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "subvec"
+leaf fn 21 "vs.core/num-mod"
+leaf fn 22 "vs.core/num-zero?"
+leaf fn 23 "repeat"
+leaf fn 24 "vs.core/num-mul"
+leaf fn 25 "eve.net.gcm/u64-be"
+leaf fn 26 "vs.core/rt-lng-bits"
+leaf fn 27 "vs.core/num-add"
+leaf fn 28 "vs.core/num-bxor"
+leaf fn 29 "mapv"
+leaf fn 30 "vs.core/num-quot"
+leaf fn 31 "nth"
+leaf fn 32 "vs.core/num-odd?"
+leaf fn 33 "eve.net.gcm/shift-right-1"
+leaf fn 34 "eve.net.gcm/R-BLOCK"
+leaf fn 35 "vs.core/num-inc"
+leaf fn 36 "empty?"
 inline eve.net.gcm/setup
 inline eve.net.gcm/tag
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

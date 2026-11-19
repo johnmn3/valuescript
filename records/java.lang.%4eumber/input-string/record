@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.Number/input-string
+source src/java/lang/Number.vs
+span sha256:c72a752c2930f0b97615edceca756775d57fc92e17ed2f9da0c58e598a14de31 211
+module fn fn.wasm sha256:c7945618824c8108e530d313e21d20b65b97365a1c85ac8039f17f55c22588fb 516 kind=1 arity=66
+leaf fn 0 "values-equal"
+leaf fn 1 "For input string: \""
+leaf fn 2 "\""
+leaf fn 3 "str"
+leaf fn 4 "\" under radix "
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Boolean/logicalXor
+source src/java/lang/Boolean.vs
+span sha256:32e6a9282b4d96580dd2692d9f77c633e3b482e1b02a107d5ba92d3d5b197635 34
+module fn fn.wasm sha256:274b14042b55a7f07ddc538bd6ff60e798003197b1dac715565102c3bb1847c7 349 kind=1 arity=66
+leaf fn 0 "values-not-equal"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

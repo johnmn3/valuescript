@@ -3,6 +3,7 @@ name eve.deftype-proto.coalesc/desc-col-width
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:81d2164bf06ce0501b9b99d92f63f0172d5b0bc92bddcd2888fa736edf114851 176
 module meta meta.wasm sha256:f641795d3880067ee9a3b2d5e47976b8a2084627fa055d0a415559e44985dab3 845 kind=0
+module fn fn.wasm sha256:1596b66d4f090c1f8e43fe5bc7bf46280b8c3145ce1e584fb6d6ae1adccf1dc4 652 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.coalesc/desc-col-width"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,9 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "=="
+leaf fn 3 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

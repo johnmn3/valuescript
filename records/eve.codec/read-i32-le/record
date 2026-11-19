@@ -3,6 +3,7 @@ name eve.codec/read-i32-le
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:73936a6880d61434b840e5b5fe197f93c0b6ccbe26a8586b06970adfc7c33957 128
 module meta meta.wasm sha256:5e2c6e118cda5489d6d5fd22696c32bce60258bbb538769853da9f0a86df95ea 715 kind=0
+module fn fn.wasm sha256:062095162a92cbc5393f6ef03f9581e722cdf35d17c00ae84d4c1b2f961af3d1 1746 kind=1 arity=66
 leaf meta 0 "eve.codec/read-i32-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,15 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "aget"
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/num-band"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-shl"
+leaf fn 6 "vs.core/num-bor"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-sub"
 inline eve.codec/read-u32-le
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

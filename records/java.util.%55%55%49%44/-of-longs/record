@@ -1,0 +1,26 @@
+vs-record 1
+name java.util.UUID/-of-longs
+source src/java/util/UUID.vs
+span sha256:420ec67fd414d99c4ee0d94b25ccb85b14208a8bd7667658e5b27f9aed1a6b29 184
+module fn fn.wasm sha256:9fc53d3b2fe25a1c743b400d4ce7cfd28ce3e7601786ec403a480d6557ccf0c6 4483 kind=1 arity=66
+leaf fn 0 "quot"
+leaf fn 1 "number-negative?"
+leaf fn 2 "values-equal"
+leaf fn 3 "0"
+leaf fn 4 ""
+leaf fn 5 "java.util.UUID/-hex-digits"
+leaf fn 6 "lookup-value"
+leaf fn 7 "mod"
+leaf fn 8 "subs"
+leaf fn 9 "str"
+leaf fn 10 "identity"
+leaf fn 11 "count"
+leaf fn 12 "-"
+leaf fn 13 "vs.core/rt-scat"
+leaf fn 14 "\x02:uuid"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "java.util.UUID"
+leaf fn 18 "assoc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

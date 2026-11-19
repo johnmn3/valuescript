@@ -3,6 +3,7 @@ name eve.digest/digest-verdict
 source vendor/eve/src/eve/digest.cljc
 span sha256:1f2ca289003a606933fcc22579306d65571e78dd3b80352bdf10ba0bf77e4950 571
 module meta meta.wasm sha256:cb58f5db926362546a812e83ed44a290fb48e8edb1db016db195a27d7094ab20 1137 kind=0
+module fn fn.wasm sha256:140cc477d4f1ee82ac9808e4c2b0565f0ab7288e8cbb260d9f7768572c925c2a 843 kind=1 arity=70
 leaf meta 0 "eve.digest/digest-verdict"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +25,10 @@ leaf meta 17 "list"
 leaf meta 18 "zipmap"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.digest/root-digest"
+leaf fn 1 "\x02:walk"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "\x02:equal"
+leaf fn 4 "\x02:unequal"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

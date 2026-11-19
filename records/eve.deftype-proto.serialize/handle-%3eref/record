@@ -3,6 +3,7 @@ name eve.deftype-proto.serialize/handle->ref
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:f8929f0f5db91933a1aade710a7faa70bd789b4b45a6213285f06b290eb523a1 554
 module meta meta.wasm sha256:aa3ed402d7871d738e68cb59b328ba6134d2d5497772bb784419ce0ef4d6b07d 855 kind=0
+module fn fn.wasm sha256:0cbefa397d93c03e1e42fc545ae66396c8d4682650971307eabac4098fac0e34 1339 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.serialize/handle->ref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,18 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.deftype-proto.serialize/ref-table"
+leaf fn 1 "\x02:realm"
+leaf fn 2 "get"
+leaf fn 3 "vs.core/num-not-equals"
+leaf fn 4 "eve: a reference written by another process names nothing in this one"
+leaf fn 5 "\x02:this-realm"
+leaf fn 6 "\x02:handle"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "ex-info"
+leaf fn 9 "throw-error"
+leaf fn 10 "\x02:by-handle"
+leaf fn 11 "contains?"
+leaf fn 12 "eve: a reference handle this process never issued"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

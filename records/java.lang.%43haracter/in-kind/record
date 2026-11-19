@@ -1,0 +1,11 @@
+vs-record 1
+name java.lang.Character/in-kind
+source src/java/lang/Character.vs
+span sha256:f79db97984d19f5d0bbd9bbd042ee900fec6caa65ea14ae0c951cf5a5070e0af 183
+module fn fn.wasm sha256:54aa1a7e928732686b3f2a4f4912ca730d9f3df36723be722e1783d128ea768c 562 kind=1 arity=66
+leaf fn 0 "char?"
+leaf fn 1 "char"
+leaf fn 2 "string?"
+leaf fn 3 "str"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

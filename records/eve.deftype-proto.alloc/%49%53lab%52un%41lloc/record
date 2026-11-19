@@ -6,11 +6,6 @@ module value value.wasm sha256:81c96d632c09c2f41673359ca5bdff5e3b863710cda74836e
 module meta meta.wasm sha256:0ea3a75302a6c07dc25b611d8892f0e820aa1f6882ccbca30985daa12824aef0 424 kind=0
 module meta.1 meta.1.wasm sha256:a1fba2f0f05b70960fb8a2430a52aebbe3c8753ef56efa5805274a2377eefa85 705 kind=0
 module meta.2 meta.2.wasm sha256:06c76a79c30748e11c74a5d8e319a48e6d7305c2be8de1ced6abc5d236c84257 691 kind=0
-module value.1 value.1.wasm sha256:07519ae1ae2a406b5ecfd3221a2183c872182bee66730c8e39c13a877bf02df9 442 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%52un%41lloc--vs-t--sio-alloc-run%21
-module meta.3 meta.3.wasm sha256:060c71c86e82df2408a57162e5d0718a7212be610b760c13f45ce132a5f0ce25 446 kind=0
-module meta.4 meta.4.wasm sha256:605804ae3f54f682ab827028efd8d7aca08856d3b5520c3d05413b3e9c640efc 519 kind=0
-module meta.5 meta.5.wasm sha256:ac0010999b1204669135a42b8885d6a118202bf2003abef1ce3594af0d7ce7a8 514 kind=0
-module meta.6 meta.6.wasm sha256:1c0d7ce584db4f208f23ac7049aa0d1655db484db7528f57a601de4b18444251 715 kind=0
 leaf value 0 "eve.deftype-proto.alloc/ISlabRunAlloc"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,36 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.deftype-proto.alloc/ISlabRunAlloc--vs-t--sio-alloc-run!"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.deftype-proto.alloc/ISlabRunAlloc--vs-t--sio-alloc-run!"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.deftype-proto.alloc/ISlabRunAlloc--vs-t--sio-alloc-run!"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-ece8884f352bb871"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.deftype-proto.alloc/ISlabRunAlloc"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-sio-alloc-run!"
-leaf meta.5 3 "eve.deftype-proto.alloc/ISlabRunAlloc--vs-t--sio-alloc-run!"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.deftype-proto.alloc/-sio-alloc-run!"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.deftype-proto.alloc"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-sio-alloc-run!"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "\x01a1__"
-leaf meta.6 11 "\x01a2__"
-leaf meta.6 12 "list"
-leaf meta.6 13 "merge"
-leaf meta.6 14 "vs.core/prog-h-def-meta!"
 inline eve.deftype-proto.alloc/ISlabRunAlloc--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

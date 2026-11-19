@@ -3,6 +3,7 @@ name eve.obj.impl/->schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:45f18abd0997caad906887bab524133b46250f990286063ed3b8bf770552a3c8 177
 module meta meta.wasm sha256:72045401c7894282442b86b250040a1b3619ccc31d8203563a1e917ee20d4dad 656 kind=0
+module fn fn.wasm sha256:d3adb25a586f1bcf5cd406b0d61fcdec32ae08b31264f37ed67b1497960aadba 856 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/->schema"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,6 +17,17 @@ leaf meta 9 "\x01schema-or-field-map"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:layout"
+leaf fn 2 "get"
+leaf fn 3 "eve.obj.impl/compute-layout"
+leaf fn 4 "\x02:field-map"
+leaf fn 5 "\x02:fields"
+leaf fn 6 "\x02:size"
+leaf fn 7 "\x02:total-size"
+leaf fn 8 "\x02:field-keys"
+leaf fn 9 "\x02:order"
+leaf fn 10 "vs.core/rt-kvmap-own"
 inline eve.obj.impl/create-schema
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

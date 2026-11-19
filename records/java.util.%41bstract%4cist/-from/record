@@ -1,0 +1,37 @@
+vs-record 1
+name java.util.AbstractList/-from
+source src/java/util/AbstractList.vs
+span sha256:28ce3b8c2fb061996f1c01cb3e7b11358f2f89aa9c4d1fe287e73bcc1fd97896 214
+module fn fn.wasm sha256:ab5b962c38da1a5fb14bda24ea1305b0ebbd4478ce01f2eece80c3ad0f681427 2572 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "map?"
+leaf fn 7 "get"
+leaf fn 8 "string?"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "#"
+leaf fn 11 "toArray"
+leaf fn 12 "str"
+leaf fn 13 "vs.interop/-methods"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "contains?"
+leaf fn 17 "vs.interop/find-method*"
+leaf fn 18 "vs.core/rt-win-open"
+leaf fn 19 "vs.core/rt-win-q1"
+leaf fn 20 "vs.core/rt-win-q2"
+leaf fn 21 "assoc"
+leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 23 "vs.interop/invoke"
+leaf fn 24 "vec"
+leaf fn 25 "entrySet"
+leaf fn 26 "vector?"
+leaf fn 27 "seq"
+leaf fn 28 "\x02:state"
+leaf fn 29 "atom"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.array/from-int-array
 source vendor/eve/src/eve/array.cljc
 span sha256:d0777c9a970351dd2458e754ee75331c2c8e99c589174339408772ccf51a12ae 304
 module meta meta.wasm sha256:e3e34963fee06efda07b461b245174a176e6a04f3503693bcd80872ae1f4bb5d 776 kind=0
+module fn fn.wasm sha256:858b6b8f3ffae73d48caafab10d26e4c6d994ccef1c0dca1961943624388e526 2614 kind=1 arity=65
 leaf meta 0 "eve.array/from-int-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +20,37 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "alength"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "byte-array"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-shr"
+leaf fn 10 "vs.core/num-band"
+leaf fn 11 "vs.core/num-ubyte"
+leaf fn 12 "aset"
+leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "\x02:int32"
+leaf fn 15 "eve.array/eve-array-uninit"
+leaf fn 16 "vs.core/num-pos?"
+leaf fn 17 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 18 "vs.core/rt-ptab-call1"
+leaf fn 19 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 20 "eve.array/HEADER_SIZE"
+leaf fn 21 "number?"
+leaf fn 22 "vs.core/num-ushr"
+leaf fn 23 "mmap/i32"
+leaf fn 24 "mmap/u8!"
+leaf fn 25 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 26 "clo-727a46a9b38607d2"
+leaf fn 27 "range"
+leaf fn 28 "mapv"
+leaf fn 29 "eve.array/flat-eve-array"
 inline eve.array/from-element-bytes
 inline eve.encoding/i32s->bytes-le
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

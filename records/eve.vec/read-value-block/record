@@ -3,6 +3,7 @@ name eve.vec/read-value-block
 source vendor/eve/src/eve/vec.cljc
 span sha256:3c0a378aee1c6e3f12079144c98f01d4ae3feafba4fd29423650de683e14ba3c 227
 module meta meta.wasm sha256:cbc812091ce8e6d410545b4d50b2ddb1f040229e9930756638b11bb8f81bd94d 729 kind=0
+module fn fn.wasm sha256:c2e0dca66b04e6e94aa0bafe5ff87e69978c2fbc6b597356daee819efa2dfdd4 3048 kind=1 arity=66
 leaf meta 0 "eve.vec/read-value-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +20,26 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-not-equals"
+leaf fn 3 "eve.deftype-proto.alloc/node-i32"
+leaf fn 4 "number?"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "mmap/i32"
+leaf fn 9 "vs.core/num-band"
+leaf fn 10 "byte-array"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "mmap/u8"
+leaf fn 13 "vs.core/num-ubyte"
+leaf fn 14 "aset"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 17 "eve.codec/eve-bytes->value"
+leaf fn 18 "vs.core/num-ushr"
 inline eve.slab-io/read-bytes
 inline eve.vec/deserialize-element-bytes
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.flat.chunk/writer-cx-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b1bc184e8287e8dd605587cf9b2b91770d3c4507c9617ebacc25fb843b9e05e2 454
 module meta meta.wasm sha256:5d701a58e18eefa7a47f13243239150e958cbbe66f8d1e858953702a05312371 905 kind=0
+module fn fn.wasm sha256:214dc38e1b0d2e60a766f64c2890d380211932f38d738a8c621a5fb3569e0a63 1492 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/writer-cx-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,20 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "\x02:sym"
+leaf fn 1 "\x02:vs-lay--1075100881"
+leaf fn 2 "vs.core/rt-slot-ref"
+leaf fn 3 "\x02:syms"
+leaf fn 4 "vs.core/rt-field"
+leaf fn 5 "range"
+leaf fn 6 "zipmap"
+leaf fn 7 "\x02:shapes"
+leaf fn 8 "clo-adfe6f7e320e8599"
+leaf fn 9 "map"
+leaf fn 10 "\x02:shape-list"
+leaf fn 11 "\x02:types"
+leaf fn 12 "clo-0f79ba4d9d8b689c"
+leaf fn 13 "\x02:type-list"
+leaf fn 14 "vs.core/rt-kvmap-own"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

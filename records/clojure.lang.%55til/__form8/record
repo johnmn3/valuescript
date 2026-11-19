@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.Util/__form8
+source src/clojure/lang/Util.vs
+span sha256:0f9cbc828b2bb24bb90edde0cadbc2aac59533bb9ac6dbfdde89bcd86dafb889 111
+module clo-b67f4ccf2da871f2 clo-b67f4ccf2da871f2.wasm sha256:c787fb435344bbf2919dd5a9ed4b65bf32b0daf9350719c18cf46db0e97c1fc4 456 kind=1 cid=clo-b67f4ccf2da871f2 capc=0 argc=1 arity=65
+module clo-22e77d2e6e017a03 clo-22e77d2e6e017a03.wasm sha256:4e47ab4c854b8d46045cca446840263818138fbeb991e1a0c86c618601a9fd6c 457 kind=1 cid=clo-22e77d2e6e017a03 capc=0 argc=1 arity=65
+leaf clo-b67f4ccf2da871f2 0 "clojure.lang.Util/java-hash"
+leaf clo-22e77d2e6e017a03 0 "clojure.lang.Murmur3/hasheq*"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

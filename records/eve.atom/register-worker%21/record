@@ -3,6 +3,7 @@ name eve.atom/register-worker!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2fcd27a847db553682045d4858ff99df26f5a52074d55a9bb19ebcb4b37d9dd9 156
 module meta meta.wasm sha256:f32009e82c714efeba31fc26620b867f64473b6a59c4bee6f58b493af08ae6c7 673 kind=0
+module fn fn.wasm sha256:7ce2db0177c281f4fa7152c1a381ba4a6fcc41097cb49b490cce5828596b1e8e 1052 kind=1 arity=66
 leaf meta 0 "eve.atom/register-worker!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +18,24 @@ leaf meta 10 "\x01_worker-id"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:root-r"
+leaf fn 1 "get"
+leaf fn 2 "eve.atom/mmap-claim-slot!"
+leaf fn 3 "System/currentTimeMillis"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 9 "lookup-value"
+leaf fn 10 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 11 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/num-uint"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 16 "vs.core/rt-ptab-call3"
+leaf fn 17 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
 inline eve.atom/write-heartbeat!
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

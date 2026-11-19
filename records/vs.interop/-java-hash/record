@@ -1,0 +1,20 @@
+vs-record 1
+name vs.interop/-java-hash
+source src/vs/interop.vs
+span sha256:9332f2288a8b10579d046e8ad93e33fa97527c2c9a671686a887f0fc2e247ec6 921
+module fn fn.wasm sha256:3e4f482536d061ada2277b5492d7d7d2909f0f85089ff93ded1bab417e66a424 1758 kind=1 arity=65
+leaf fn 0 "boolean?"
+leaf fn 1 "keyword?"
+leaf fn 2 "symbol?"
+leaf fn 3 "hash"
+leaf fn 4 "string?"
+leaf fn 5 "clo-88f4e1a3dbfb5c72"
+leaf fn 6 "int"
+leaf fn 7 "lookup-value"
+leaf fn 8 "map"
+leaf fn 9 "reduce"
+leaf fn 10 "vs.core/num-integer?"
+leaf fn 11 "less-than"
+leaf fn 12 "number-negative?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

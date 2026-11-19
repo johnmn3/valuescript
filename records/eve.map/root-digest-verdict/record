@@ -3,6 +3,7 @@ name eve.map/root-digest-verdict
 source vendor/eve/src/eve/map.cljc
 span sha256:2c53f5dad7354036017e5cbb5f5e050debf042fdf46f4188d2bba0963056f141 864
 module meta meta.wasm sha256:9f3bd782ca6fe224fdfa61d063fd9137eaf3a8b115c6aafb809008291224b4e1 1431 kind=0
+module fn fn.wasm sha256:f7952c1a9970a26b008a7e7b98de89de86f29c79f8328d13ba2622ac68720799 1174 kind=1 arity=66
 leaf meta 0 "eve.map/root-digest-verdict"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +22,18 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.map/eve-hash-map?"
+leaf fn 1 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 5 "eve.digest/root-digest"
+leaf fn 6 "\x02:walk"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "\x02:equal"
+leaf fn 9 "\x02:unequal"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.digest/digest-verdict
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.hamt-util/ubyte
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:ad9c85b4ea1f9ba88de541a0b85cd5b641f08a22f6b104b6a7c2b4137648ba20 111
 module meta meta.wasm sha256:524a4d8cb5821ff84c94f79101511e4c26a4a74c0e3a5a686c627d624ec838fa 793 kind=0
+module fn fn.wasm sha256:c278d4e85ad200712438a3d3d3892136a080b4509d46f7be19cdf959fbc5803c 739 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/ubyte"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,9 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "aget"
+leaf fn 2 "vs.core/num-band"
+leaf fn 3 "vs.core/num-long"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

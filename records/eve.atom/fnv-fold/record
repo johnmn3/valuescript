@@ -3,6 +3,7 @@ name eve.atom/fnv-fold
 source vendor/eve/src/eve/atom.cljc
 span sha256:77f8697998451561d02ef76007eea86dbb806bd014b78028719d43dc1078931d 68
 module meta meta.wasm sha256:0d1ac39c65952bb17ae57a2f64632b33403843b692979098dd254267eebc0da5 707 kind=0
+module fn fn.wasm sha256:9a61d86e88502ad5945403438b29e2a1a436887c229399d860ec77f6d90c42f3 721 kind=1 arity=66
 leaf meta 0 "eve.atom/fnv-fold"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +20,12 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-uint"
+leaf fn 2 "vs.core/num-umul-int"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "vs.core/num-bxor"
 inline eve.int32/i32
 inline eve.int32/imul
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

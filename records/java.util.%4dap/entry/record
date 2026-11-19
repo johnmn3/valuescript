@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.Map/entry
+source src/java/util/Map.vs
+span sha256:4778af5d9aa447f54dd20062f6b84735f7bf88b4f7ec6ce760055defef9715c8 152
+module fn fn.wasm sha256:75f2a71f62d5a501001dd1af544e4493e531457c5cdd327c518daeecc643c796 796 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

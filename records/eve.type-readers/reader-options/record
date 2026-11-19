@@ -3,6 +3,7 @@ name eve.type-readers/reader-options
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:ee17b66cde1523d2f9ad2b3901ed5ddea4e092084ab3013a89d3c262acfd170e 836
 module meta meta.wasm sha256:c6465bdad237db3acea0b38dd60d594e8faa99b1f0f402e1267025c3612b1ddb 781 kind=0
+module fn fn.wasm sha256:1576a307f05dd85698636ef2cb117baddec8003b0b2199b1b45c17ebfa1bd949 502 kind=1 arity=65
 leaf meta 0 "eve.type-readers/reader-options"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,13 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype.registry/data-readers"
+leaf fn 1 "*data-readers*"
+leaf fn 2 "hash-map"
+leaf fn 3 "vs.core/rt-dyn"
+leaf fn 4 "\x02:readers"
+leaf fn 5 "get"
+leaf fn 6 "merge"
+leaf fn 7 "assoc"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

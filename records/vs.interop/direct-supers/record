@@ -1,0 +1,30 @@
+vs-record 1
+name vs.interop/direct-supers
+source src/vs/interop.vs
+span sha256:e6fda2f8003cc8620ed118d31ad5c9148a596a913fa79ec7eb4d4341fc235cd5 390
+module fn fn.wasm sha256:bf9c1c79b3d10efd086cfa4d79f79329a537d010092b4aed250523eef842fdfc 1581 kind=1 arity=65
+module clo-1623d9c323f1dddc clo-1623d9c323f1dddc.wasm sha256:637d3f63ed3d791d5d93797b33db9b41ef93c25925b2ae9385732723ad6ac715 572 kind=1 cid=clo-1623d9c323f1dddc capc=0 argc=0 arity=64
+leaf fn 0 "vs.interop/-builtin"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.interop/-read-builtin"
+leaf fn 4 "reset!"
+leaf fn 5 "get"
+leaf fn 6 "vs.interop/registry"
+leaf fn 7 "merge"
+leaf fn 8 "java.lang.Object"
+leaf fn 9 "values-equal"
+leaf fn 10 "\x02:super"
+leaf fn 11 "\x02:interfaces"
+leaf fn 12 "vec"
+leaf fn 13 "cons"
+leaf clo-1623d9c323f1dddc 0 "\x02:vs-type"
+leaf clo-1623d9c323f1dddc 1 "java.lang.Object"
+leaf clo-1623d9c323f1dddc 2 "\x02:id"
+leaf clo-1623d9c323f1dddc 3 "vs.interop/-object-ids"
+leaf clo-1623d9c323f1dddc 4 "lookup-value"
+leaf clo-1623d9c323f1dddc 5 "inc"
+leaf clo-1623d9c323f1dddc 6 "swap!"
+leaf clo-1623d9c323f1dddc 7 "vs.core/rt-kvmap-own"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.types/rename-fields
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:a6db289e393c21963628249c39efb41f1ce720805a13cfe8a03d89fadc353f1f 212
 module meta meta.wasm sha256:f2a7ada56f295bce9599ce6eae9d972b7f32d29db0de5e07459335efb23706f5 875 kind=0
+module fn fn.wasm sha256:2ccb86bf3a2da39cad76e955ec692aaa546d8c93b209ad6295b8198f04d0482f 366 kind=1 arity=67
 leaf meta 0 "eve.types/rename-fields"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,6 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.sio/eve-renames"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

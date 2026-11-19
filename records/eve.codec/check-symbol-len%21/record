@@ -3,6 +3,7 @@ name eve.codec/check-symbol-len!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:3994448332ea1959463e26f1f17ac892bf22cecd7182f6c2cd6b9be855912dd5 396
 module meta meta.wasm sha256:ba70d620bc49e2dee738786b608a384eb881e3cdb63fe871bab3c8d01fe4b873 966 kind=0
+module fn fn.wasm sha256:6df2c0c619bae970ea45613d0676e2cc74c5f1ef0fea489e3edbdafd5ab368a4 800 kind=1 arity=66
 leaf meta 0 "eve.codec/check-symbol-len!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,13 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve: symbol segment longer than 255 bytes has no encoding"
+leaf fn 1 "\x02:symbol"
+leaf fn 2 "\x02:bytes"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "vs.core/num-gt"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

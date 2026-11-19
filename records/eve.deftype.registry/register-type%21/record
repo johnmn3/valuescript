@@ -3,6 +3,8 @@ name eve.deftype.registry/register-type!
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:50008a95430c32aa195746fe7898352d0823b1ce1b79edbcacafa982c82e9e17 1123
 module meta meta.wasm sha256:b281330b10d4d718684b48a2834d02917c4662fecb15271cd48533d3bb0bde98 1142 kind=0
+module fn fn.wasm sha256:e7af8d4314e8b46ab0a2a3259e3f6371dad2f3d437f77475fab95498c7b639be 625 kind=1 arity=66
+module clo-4f72407a80aab493 clo-4f72407a80aab493.wasm sha256:dfc301eb47cb8429f62ef000ba6e9be63151ce68b0abc50675493882953eb457 454 kind=1 cid=clo-4f72407a80aab493 capc=0 argc=1 arity=65
 leaf meta 0 "eve.deftype.registry/register-type!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +22,11 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.deftype.registry/registry"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-3f6017aefd6db809"
+leaf fn 3 "swap!"
+leaf clo-4f72407a80aab493 0 "\x02:name"
+leaf clo-4f72407a80aab493 1 "get"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

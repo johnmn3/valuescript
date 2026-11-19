@@ -3,6 +3,7 @@ name eve.set/read-set-header
 source vendor/eve/src/eve/set.cljc
 span sha256:7a447b3c70d22ab94b7d6b4022c42db629b210e875bdb4032587eafc5ba0d630 157
 module meta meta.wasm sha256:871e0d50494f32f04341f6cf30f9e246ce4eeb083216fad76f5cac3b58cd36ed 669 kind=0
+module fn fn.wasm sha256:6eb11393775e80aa7107b526789ddca932d39c888b895d0db2f273bb8963c673 4038 kind=1 arity=66
 leaf meta 0 "eve.set/read-set-header"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +18,20 @@ leaf meta 10 "\x01header-off"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.set/SABSETROOT_CNT_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "number?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "identity"
+leaf fn 12 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
+leaf fn 13 "vs.core/num-ushr"
 inline eve.slab-io/read-i32
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

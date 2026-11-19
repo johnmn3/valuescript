@@ -1,0 +1,21 @@
+vs-record 1
+name java.util.Random/-log
+source src/java/util/Random.vs
+span sha256:660ab1ecfde9cf39adca8f2c0922d42b99a9c6797131a13b760cb3261120c1e5 1261
+module fn fn.wasm sha256:26f3f2ee2b45e11856c1d17383f99ef427bce3b22fabc4c8bc28ac0531a55574 3403 kind=1 arity=65
+leaf fn 0 "values-equal"
+leaf fn 1 "long"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "java.util.Random/-ln2-hi"
+leaf fn 4 "lookup-value"
+leaf fn 5 "java.util.Random/-ln2-lo"
+leaf fn 6 "java.util.Random/-lg2"
+leaf fn 7 "java.util.Random/-lg4"
+leaf fn 8 "java.util.Random/-lg6"
+leaf fn 9 "java.util.Random/-lg1"
+leaf fn 10 "java.util.Random/-lg3"
+leaf fn 11 "java.util.Random/-lg5"
+leaf fn 12 "java.util.Random/-lg7"
+leaf fn 13 "less-or-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

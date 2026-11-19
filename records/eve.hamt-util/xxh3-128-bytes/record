@@ -3,6 +3,7 @@ name eve.hamt-util/xxh3-128-bytes
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:03df83f7c6c742e3c822c21f98c0d11d25cbdec7c85b35f54b52f8df75d34b15 230
 module meta meta.wasm sha256:9a1e9ea9eab11dd3e2b74eebec6669dde03398b857e59aada3bdf56fa9d5792c 835 kind=0
+module fn fn.wasm sha256:94f949f1c69d89cec42119bd4355d3750bdff4346e9521f2744fb8bd0408ff04 571 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/xxh3-128-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,9 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.hamt-util/xxh3-128-native-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve.hamt-util/xxh3-128-portable"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

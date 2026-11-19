@@ -3,6 +3,7 @@ name eve.crypto/modpow
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:738eca62aa137f682fb35a6da85ac1d56b758c29178293410b2a24fb4ea978a1 126
 module meta meta.wasm sha256:131cf3b02bad8bbc9503c09c256f03d95133856f714b92d3c6f3be1987043c08 786 kind=0
+module fn fn.wasm sha256:d6f012e17866cc869ad54f2d918056c1a7ed01e4dc998206b5ac3217ad275f51 686 kind=1 arity=67
 leaf meta 0 "eve.crypto/modpow"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,15 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.crypto/OPS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "seq?"
+leaf fn 3 "seq-to-map-for-destructuring"
+leaf fn 4 "\x02:from-be"
+leaf fn 5 "get"
+leaf fn 6 "\x02:to-be"
+leaf fn 7 "\x02:modpow"
+leaf fn 8 "vs.core/char-count"
 inline eve.net.bigops/modpow-bytes
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

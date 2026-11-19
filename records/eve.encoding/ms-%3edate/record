@@ -3,6 +3,7 @@ name eve.encoding/ms->date
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:682f1c72f5c46c8df02ceae17bfb53f9e17e7b6ebc6d9cb7318775b46bb08d04 230
 module meta meta.wasm sha256:9f5e00ed0282045ccff39ef606958846a0e3b73ceac69dfcf77da3c304e22579 849 kind=0
+module fn fn.wasm sha256:fd102bae33218b76b4001066fb16b3120c64c22e52067861607923ae797119a6 446 kind=1 arity=65
 leaf meta 0 "eve.encoding/ms->date"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,10 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.util.Date"
+leaf fn 2 "\x02:millis"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "vs.core/rt-kvmap-own"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

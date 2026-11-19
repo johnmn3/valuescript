@@ -1,0 +1,40 @@
+vs-record 1
+name eve.crypto/__form9
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:8f9aa630d044cffd800d2a9a441f5469623e1f970cffadf5c4f1367ef0487a1c 409
+module clo-928435782d5bb6c6 clo-928435782d5bb6c6.wasm sha256:68c62b03d139217c55b41c3a9c22b16313f23e1af91bdbdeb9409a6fc3af0e77 447 kind=1 cid=clo-928435782d5bb6c6 capc=0 argc=1 arity=65
+module clo-c2f131ad975c9a54 clo-c2f131ad975c9a54.wasm sha256:9613632a76fdaa1c73f8dcbb46a2cdaab09bc3b48f7a038126f08a963c0a0306 556 kind=1 cid=clo-c2f131ad975c9a54 capc=0 argc=1 arity=65
+module clo-9435693a2678a34e clo-9435693a2678a34e.wasm sha256:9df2c1b55a65b3d694a034273699219ed4275787c63746b7da57b44f31d42d07 2042 kind=1 cid=clo-9435693a2678a34e capc=0 argc=2 arity=66
+module clo-2f821118999963fe clo-2f821118999963fe.wasm sha256:f54b2e2f94374b9fa8f4b98c83aeaecf6e78f3a53683141473722e244bb4b6ee 474 kind=1 cid=clo-2f821118999963fe capc=0 argc=2 arity=66
+module clo-f97c69b4e2595e75 clo-f97c69b4e2595e75.wasm sha256:2dbab8bd0a1b43e4686cb9f8c0bebb3d36572ac891885d0ffcdbbbe8a7ac34c1 474 kind=1 cid=clo-f97c69b4e2595e75 capc=0 argc=2 arity=66
+module clo-a67603544d38dd71 clo-a67603544d38dd71.wasm sha256:3606c72bb918a1e34bb306d6faa5dd132e0b8d2770f846c4d718281b9fcea45f 474 kind=1 cid=clo-a67603544d38dd71 capc=0 argc=2 arity=66
+module clo-13c48093b74e9d74 clo-13c48093b74e9d74.wasm sha256:126bad3752f768860b28ddb7362c210b6e55a1497f45173ae9b8ae5323d134ea 493 kind=1 cid=clo-13c48093b74e9d74 capc=0 argc=1 arity=65
+leaf clo-928435782d5bb6c6 0 "vs.core/num-bigint"
+leaf clo-c2f131ad975c9a54 0 "clo-ac558481e559fa93"
+leaf clo-c2f131ad975c9a54 1 "vs.core/num-bigint"
+leaf clo-c2f131ad975c9a54 2 "reduce"
+leaf clo-9435693a2678a34e 0 "\x02:int"
+leaf clo-9435693a2678a34e 1 "clo-f0da83953856d3a6"
+leaf clo-9435693a2678a34e 2 "\x02:mod"
+leaf clo-9435693a2678a34e 3 "vs.core/num-mod"
+leaf clo-9435693a2678a34e 4 "lookup-value"
+leaf clo-9435693a2678a34e 5 "\x02:quot"
+leaf clo-9435693a2678a34e 6 "vs.core/num-quot"
+leaf clo-9435693a2678a34e 7 "vs.core/rt-kvmap-own"
+leaf clo-9435693a2678a34e 8 "clo-345e07f5ade080d9"
+leaf clo-9435693a2678a34e 9 "seq?"
+leaf clo-9435693a2678a34e 10 "seq-to-map-for-destructuring"
+leaf clo-9435693a2678a34e 11 "get"
+leaf clo-9435693a2678a34e 12 "vs.core/rt-lng-bits"
+leaf clo-9435693a2678a34e 13 "vs.core/num-dec"
+leaf clo-9435693a2678a34e 14 "repeat"
+leaf clo-9435693a2678a34e 15 "vec"
+leaf clo-9435693a2678a34e 16 "assoc"
+leaf clo-9435693a2678a34e 17 "vs.core/num-neg?"
+leaf clo-2f821118999963fe 0 "vs.core/num-addp"
+leaf clo-f97c69b4e2595e75 0 "vs.core/num-subp"
+leaf clo-a67603544d38dd71 0 "vs.core/num-mulp"
+leaf clo-13c48093b74e9d74 0 "vs.core/num-mod"
+leaf clo-13c48093b74e9d74 1 "vs.core/num-zero?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

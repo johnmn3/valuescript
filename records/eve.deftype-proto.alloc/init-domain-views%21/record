@@ -3,6 +3,7 @@ name eve.deftype-proto.alloc/init-domain-views!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:074abbf1690c2da62478bf38cae8f2686b79d65775697f50fe5148d7d508ed2f 196
 module meta meta.wasm sha256:56766fb3a97e118b6371def885f14251bf2081334d15c6bdad09c41618ee0242 827 kind=0
+module fn fn.wasm sha256:fb756890f5f50bf4e5708fd30038191f289d71c2223f8ce11fefd2e3c33fd3f2 584 kind=1 arity=64
 leaf meta 0 "eve.deftype-proto.alloc/init-domain-views!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,6 +19,11 @@ leaf meta 11 "list"
 leaf meta 12 "zipmap"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/host-slab"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:init-domain-views!"
+leaf fn 4 "get"
 inline eve.deftype-proto.alloc/host-op
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

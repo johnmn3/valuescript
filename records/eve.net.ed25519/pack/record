@@ -3,6 +3,7 @@ name eve.net.ed25519/pack
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:bee84888d700aba6b01ea8fcd3ba18b6fec805895e2ab85d91e1fd7a86772b7c 204
 module meta meta.wasm sha256:27cc5ba4ad20837fb2bd23f8e3e205cbd07cc0dfdbf4fa3d975c5e191cd20315 809 kind=0
+module fn fn.wasm sha256:ca725ec1aabf9bdd17d71b198a3b09568b583190a6c5ac4086eba9d45fe960ac 661 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/pack"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,6 +23,14 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "eve.net.ed25519/inv"
+leaf fn 2 "eve.net.ed25519/fmul"
+leaf fn 3 "eve.net.ed25519/pack25519"
+leaf fn 4 "vs.core/num-mod"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "assoc"
 inline eve.net.ed25519/parity
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

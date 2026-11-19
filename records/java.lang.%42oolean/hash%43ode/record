@@ -1,0 +1,7 @@
+vs-record 1
+name java.lang.Boolean/hashCode
+source src/java/lang/Boolean.vs
+span sha256:06ff840cbb0f2b2f783c2677729b9e465dfb721371c6a0951d077d732e1f4593 36
+module fn fn.wasm sha256:0fd9d9ff7401f09ddffc75a5e4711c69b2df65cb080ec4e84cb6a1b92c133c2b 405 kind=1 arity=65
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

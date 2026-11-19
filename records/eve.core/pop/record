@@ -3,6 +3,9 @@ name eve.core/pop
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:22357fd32fedbb1459aaa60a0bf8a8dc35936ee0b62cbc9635782d3b546e2046 29
 module meta meta.wasm sha256:2be94038a7b53c233f81b195e150f2c9ebc7c2ba20daec5a5af58357a311e299 620 kind=0
+module value value.wasm sha256:04b61f0fbc48f00bd0e665e3f88b6ed4a3ef2ac89706c7d9322076f4c449fa44 386 kind=2
+module meta.1 meta.1.wasm sha256:5bbe117d19cc58b9cf5f52a6cb64c4dcf13f7546ef65390c018ebb4718af31a2 595 kind=0
+module fn fn.wasm sha256:14bfc678d3c55b71b5fe6ad7bf39c096fdebb4ec44b421a8714dd994da6d8681 506 kind=1 arity=65
 leaf meta 0 "eve.core/pop"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -16,6 +19,23 @@ leaf meta 9 "\x01coll"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.core/pop"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.core/pop"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01pop"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/IStack--vs-t--pop"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.core/-pop
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

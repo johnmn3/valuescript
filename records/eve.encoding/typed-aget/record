@@ -3,6 +3,7 @@ name eve.encoding/typed-aget
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:c082eb1d2b89335cfb64003c8dd3cb4e8e4e70b70e0af859b7275a750ef41274 51
 module meta meta.wasm sha256:a766a534d6bc04f23332bfb25c52f0191c0c21cd1a35516f8bff7a8cacaf60fd 680 kind=0
+module fn fn.wasm sha256:205e7a1a73c9ff5a626494f01e63249c90444f1ebae2779113be8aff79201b66 453 kind=1 arity=67
 leaf meta 0 "eve.encoding/typed-aget"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,6 +19,11 @@ leaf meta 11 "\x01i"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "Unsupported operation"
+leaf fn 1 "\x02:eve/unsupported"
+leaf fn 2 "zipmap"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
 inline eve.encoding/throw-unsupported
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

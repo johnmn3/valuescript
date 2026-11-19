@@ -3,6 +3,7 @@ name eve.flat.chunk/build-chunk
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:fea92458042cccfd5fbe77fe9ab9b09ebdc6538d27a70205ecd5fe32c50f4b37 3521
 module meta meta.wasm sha256:fc78abfbafb65e5664061f0a02741328bdc38cd17cd1fed6e804a210d6e1d7c5 1676 kind=0
+module fn fn.wasm sha256:055ec08d7868ea819964b0017bbaf137ff797a9083e865dbac0eee6c685f9be3 4274 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/build-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,6 +23,55 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "eve.flat-io/buf"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "wU8"
+leaf fn 4 "vs.interop/invoke"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "wPos"
+leaf fn 7 "\x02:syms"
+leaf fn 8 "get"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "wOff"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "wSeek"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "nth"
+leaf fn 16 "eve.flat.chunk/scalar-body"
+leaf fn 17 "alength"
+leaf fn 18 "vs.core/num-ulong"
+leaf fn 19 "wBytes"
+leaf fn 20 "eve.flat.chunk/write-shapetab!"
+leaf fn 21 "\x02:type-list"
+leaf fn 22 "seq"
+leaf fn 23 "vs.core/num-pos?"
+leaf fn 24 "eve.flat.chunk/write-typetab!"
+leaf fn 25 "eve.flat.chunk/write-node!"
+leaf fn 26 "identity"
+leaf fn 27 "vs.core/num-bnot"
+leaf fn 28 "vs.core/num-band"
+leaf fn 29 "=="
+leaf fn 30 "eve.flat.chunk/CHUNK-TARGET"
+leaf fn 31 "lookup-value"
+leaf fn 32 "vs.core/num-gt"
+leaf fn 33 "vs.core/num-bor"
+leaf fn 34 "wU16"
+leaf fn 35 "wU32"
+leaf fn 36 "\x02:shape-list"
+leaf fn 37 "wRaw"
+leaf fn 38 "eve.flat-io/ba-copy-of"
+leaf fn 39 "eve.flat-io/chunk-bytes"
+leaf fn 40 "eve.flat.chunk/header-ctx"
+leaf fn 41 "clo-9f8769e480e7216c"
+leaf fn 42 "clo-a99b9f18b319b19a"
+leaf fn 43 "try-runtime"
+leaf fn 44 "vs.core/num-int"
+leaf fn 45 "clo-051228324dc6d121"
+leaf fn 46 "wPatchU32"
+leaf fn 47 "first"
+leaf fn 48 "next"
 inline eve.flat-io/buf-chunk
 inline eve.flat-io/buf-patch-u32
 inline eve.flat-io/buf-pos
@@ -30,5 +80,5 @@ inline eve.flat-io/buf-u16
 inline eve.flat-io/buf-u32
 inline eve.flat-io/buf-u8
 inline eve.flat.chunk/write-symtab!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

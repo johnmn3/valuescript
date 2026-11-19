@@ -3,6 +3,7 @@ name eve.process/start-timer!
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:f97ac6f0606ec3406ceaf38746f93c6a66d1c36d00eae6b979d21a37afdd99c4 37
 module meta meta.wasm sha256:42fcff6722451019e3a13cd03f3f11bdaef8a480196ce92683ec73d86d99c637 668 kind=0
+module fn fn.wasm sha256:cf7d32434685e94424565f14cfcec40f474fd8c59d6ae0a36df35461a3f1ac89 329 kind=1 arity=66
 leaf meta 0 "eve.process/start-timer!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

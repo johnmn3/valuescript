@@ -3,6 +3,7 @@ name eve.deftype-proto.serialize/type-refs
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:0814fc46a5f971ec46cb5560db4cb0276406be450619b65714b22d5d067f4982 214
 module meta meta.wasm sha256:055dfbe9ad8ca9dfc80c61f7c80581ebd06b6f6894c05170b5750d4300a8ae4a 863 kind=0
+module fn fn.wasm sha256:32a1674ca649cea30a59536576333499595745ba844456077ae8222e2339ce8a 465 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.serialize/type-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,10 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/type-refs-registry"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/num-int"
+leaf fn 4 "get-in"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.deftype-proto.coalesc/data-region-offset
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:9cbc01e79d16ea18d2a343cedbefa2b6c5585909b138f55d4cf05b2762cbab4e 154
 module meta meta.wasm sha256:dfcceac63104413614201ff8721247bb44f6c0982e77ea7988648df24faaa451 847 kind=0
+module fn fn.wasm sha256:804e0aa245d510737b651ac02b5972cd7d9eddddc146c147662deeb69cdceb4b 1418 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.coalesc/data-region-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,15 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/SLAB_HDR_DATA_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "number?"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-band"
+leaf fn 5 "vs.core/num-zero?"
+leaf fn 6 "mmap/load-i32"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "eve.mem/-load-i32"
 inline eve.slab-io/region-load-i32
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

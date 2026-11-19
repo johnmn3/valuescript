@@ -3,6 +3,7 @@ name eve.digest/root-digest
 source vendor/eve/src/eve/digest.cljc
 span sha256:79bc32f7405d54c8d33f17c7886c7dfc51475d8bd9d6a4aef36652e1f4218d42 758
 module meta meta.wasm sha256:d4fd768f046cb7b2d22bd4528c14280e822716d81520e512e510e30f596190c1 1017 kind=0
+module fn fn.wasm sha256:27765fae921786e3940c243ce543ac390545a1517452e353b0a6b4c045ed7c62 6315 kind=1 arity=67
 leaf meta 0 "eve.digest/root-digest"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +22,33 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.digest/cache-block"
+leaf fn 1 "identity"
+leaf fn 2 "eve.digest/FLAG_DIGEST"
+leaf fn 3 "lookup-value"
+leaf fn 4 "eve.digest/F_FLAGS"
+leaf fn 5 "number?"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-ushr"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "mmap/i32"
+leaf fn 12 "vs.core/num-zero?"
+leaf fn 13 "mmap/load-i32"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 15 "clo-3ac10f28e4f66777"
+leaf fn 16 "range"
+leaf fn 17 "mapv"
+leaf fn 18 "eve.digest/compute-digest"
+leaf fn 19 "eve.digest/ensure-block!"
+leaf fn 20 "clo-3c2433793f0f0b57"
+leaf fn 21 "vs.core/num-bor"
+leaf fn 22 "vs.core/num-uint"
+leaf fn 23 "mmap/cas-i32!"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-cas-i32!"
+leaf fn 25 "=="
 inline eve.digest/latch!
 inline eve.digest/latched?
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

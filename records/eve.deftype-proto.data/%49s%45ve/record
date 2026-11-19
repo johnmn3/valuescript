@@ -6,11 +6,6 @@ module value value.wasm sha256:78b5053727222973eef3214b8591d46a51ea4f71fafe657ac
 module meta meta.wasm sha256:0bb3f212191ce8d91cfb95abfe8c76135835d708189799ec691b9c51a14aedd5 415 kind=0
 module meta.1 meta.1.wasm sha256:f803914fa930243a4e1e224467b4138abf6205dc89f6f354cb5291c0a96c7e53 687 kind=0
 module meta.2 meta.2.wasm sha256:ffc70bd883e56639bb2c4e757a64a3d01c08584dd0c4d436d441991643b344a4 673 kind=0
-module value.1 value.1.wasm sha256:4460a9eb1feea3af129fe3593b59250a524a237bf87be0b0fce180596f48ad0f 423 kind=2 fname=eve.deftype-proto.data%2f%49s%45ve--vs-t--eve%3f
-module meta.3 meta.3.wasm sha256:d151f2d2d4fc61f6c072ac50a83cbb44af6018a8767127bab457744fa4d4124e 427 kind=0
-module meta.4 meta.4.wasm sha256:b0e3f860f3ab53b3ee66f8e39da59bb281ca6775f2fdc779a1220a87178c8558 500 kind=0
-module meta.5 meta.5.wasm sha256:f22ef631c505bb5654c3eda679c499489b09cfc93bebdc65852d68e5b60d71d5 476 kind=0
-module meta.6 meta.6.wasm sha256:3f9234001fafb7cef0464b2ec35fe18fec5c30a39ed6b276049c1f396e44f1e3 655 kind=0
 leaf value 0 "eve.deftype-proto.data/IsEve"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,34 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.deftype-proto.data/IsEve--vs-t--eve?"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.deftype-proto.data/IsEve--vs-t--eve?"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.deftype-proto.data/IsEve--vs-t--eve?"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-32a20ab1e3477121"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.deftype-proto.data/IsEve"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-eve?"
-leaf meta.5 3 "eve.deftype-proto.data/IsEve--vs-t--eve?"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.deftype-proto.data/-eve?"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.deftype-proto.data"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-eve?"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "list"
-leaf meta.6 11 "merge"
-leaf meta.6 12 "vs.core/prog-h-def-meta!"
 inline eve.deftype-proto.data/IsEve--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

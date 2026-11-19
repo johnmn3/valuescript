@@ -3,6 +3,7 @@ name eve.mem/notify-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:85d9467f10aa0a87001d1ac2c94cf12ba21b438e21d58e3b1df524a47d90eeb8 75
 module meta meta.wasm sha256:09fbaa6ded14d58b250b254a4d5c15fb500e3eed7ab0de9f6517b8bda6c61dfc 673 kind=0
+module fn fn.wasm sha256:a92f660ca2f7d765ec31b223ab948d6b3f774742fb4fb1608b1ae9e618be60b5 423 kind=1 arity=67
 leaf meta 0 "eve.mem/notify-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,6 +19,9 @@ leaf meta 11 "\x01n"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.mem/IMemRegion--vs-t--notify-i32!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call3"
 inline eve.mem/-notify-i32!
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

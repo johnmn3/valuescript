@@ -3,6 +3,7 @@ name eve.atom/deref-deliver
 source vendor/eve/src/eve/atom.cljc
 span sha256:182e05e01f469b945c2eb50d4c283616fa58c8ad473a122eb15c7eee9d403500 902
 module meta meta.wasm sha256:d8019bf4169864451bbc8dcf46df39ce89debf129ddb54db01f4f7d910be056e 1007 kind=0
+module fn fn.wasm sha256:35e3a63feddb54ca34102a84bc8d0a4c4c134774a70de69f9c2b8a480650089a 1037 kind=1 arity=64
 leaf meta 0 "eve.atom/deref-deliver"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,15 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.atom/deref-deliver-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "fn?"
+leaf fn 4 "\x02:eve.atom/none"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "clo-3312cf8cc27151ca"
+leaf fn 7 "clo-e05a8dec63968c1f"
+leaf fn 8 "try-runtime"
+leaf fn 9 "reset!"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

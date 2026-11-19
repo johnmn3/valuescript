@@ -3,6 +3,7 @@ name eve.thread-host/error-data
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:161d8b4608799254cf9c16e3adfae351259345cbc9f210f6a39c98495ea1b90c 37
 module meta meta.wasm sha256:0942dee4c5fafa50b4c7dfe5a3f2090b5be33bf312827fad8e8a65f361e1bc9c 648 kind=0
+module fn fn.wasm sha256:711e74d5236e6ee93026ecb12cede51e6a223584030fa754d29710999e9e0091 493 kind=1 arity=65
 leaf meta 0 "eve.thread-host/error-data"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,6 +17,14 @@ leaf meta 9 "\x01e"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:class"
+leaf fn 1 "vs.interop/type-of"
+leaf fn 2 "str"
+leaf fn 3 "\x02:message"
+leaf fn 4 "ex-message"
+leaf fn 5 "\x02:data"
+leaf fn 6 "ex-data"
+leaf fn 7 "vs.core/rt-kvmap-own"
 inline eve.thread-host/error-data*
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

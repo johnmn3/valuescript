@@ -3,6 +3,7 @@ name eve.array/alloc-eve-region
 source vendor/eve/src/eve/array.cljc
 span sha256:812bc0917ccbfd658707464773ee8eea05b94b10872e15bc6060ae62dccc00d9 669
 module meta meta.wasm sha256:edf2dc68e3554873566203308a9b714faf3fbef44bf9260f98c272d9520752cb 1043 kind=0
+module fn fn.wasm sha256:1ec3fc687084047ce7045a3deb0382208c120dda093472d12942743ec4f31e9e 7626 kind=1 arity=67
 leaf meta 0 "eve.array/alloc-eve-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,10 +23,42 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "java.lang.IllegalArgumentException"
+leaf fn 3 "No matching clause: "
+leaf fn 4 "str"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs.core/num-shl"
+leaf fn 8 "eve.array/HEADER_SIZE"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "number?"
+leaf fn 13 "eve.slab-io/domains"
+leaf fn 14 "deref"
+leaf fn 15 "mmap/i32"
+leaf fn 16 "nth"
+leaf fn 17 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 19 "eve.array/EveArray-type-id"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-band"
+leaf fn 22 "vs.core/num-ushr"
+leaf fn 23 "mmap/u8!"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 25 "mmap/u16!"
+leaf fn 26 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 27 "vs.core/num-zero?"
+leaf fn 28 "vs.core/num-uint"
+leaf fn 29 "mmap/store-i32!"
+leaf fn 30 "mmap/i32!"
+leaf fn 31 "eve.deftype-proto.alloc/-sio-write-i32!"
 inline eve.array/subtype->elem-shift
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

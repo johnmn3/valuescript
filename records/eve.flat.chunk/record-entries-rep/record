@@ -3,6 +3,7 @@ name eve.flat.chunk/record-entries-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:da4d6a9955ae458b570f7cbe442edaa74bf9dee7e31aa19c15def87aae7ed047 213
 module meta meta.wasm sha256:c11a5c44f8ea3178415e0e0cd90c3b16cee0c82cd47258a5f9909957d61c4a7e 866 kind=0
+module fn fn.wasm sha256:3924c30da2c957ac3f333d5d6ce73330ee9ab002cc1c4ca173f412eda95a23fe 712 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/record-entries-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,6 +23,15 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-d7cb130bac0d71ea"
+leaf fn 1 "array-map"
+leaf fn 2 "reduce"
+leaf fn 3 "eve.flat.chunk/TypedVal--vs-shape"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:vs-lay--1536169871"
+leaf fn 6 "vs.core/rt-struct-alloc-t"
+leaf fn 7 "vs.core/rt-dbl-bits"
+leaf fn 8 "vs.core/rt-struct-set-mut"
 inline eve.flat.chunk/TypedVal--vs-new
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

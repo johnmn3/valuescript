@@ -3,6 +3,7 @@ name eve.encoding/make-ratio
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:8ce7144946a2e3694fe483679aca1a12b8b291e1896ff4e07ff79a764056bbec 105
 module meta meta.wasm sha256:2a721c76f1ae0f807fd1b3a8d797c245e5004d0e5fd13af84642adf29dd53f3d 766 kind=0
+module fn fn.wasm sha256:f1ab2aa93e379f9723266f11cd485336542de3243f504777fc7a4b65b31cab3a 380 kind=1 arity=66
 leaf meta 0 "eve.encoding/make-ratio"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,7 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bigint"
+leaf fn 1 "vs.core/num-div"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

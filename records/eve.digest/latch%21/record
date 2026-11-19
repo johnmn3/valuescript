@@ -3,6 +3,7 @@ name eve.digest/latch!
 source vendor/eve/src/eve/digest.cljc
 span sha256:555a6f710c5ea571f8ca05892cb8246197c68666070e4f689d0d0fd878e59096 409
 module meta meta.wasm sha256:cbdb9c9ae99d561269210a15d08f82c1227cb3ea251525c09e10737df80c0ba2 941 kind=0
+module fn fn.wasm sha256:b2e8f3aa47492fd2c5eed4bbe407d9e99b0e08f78411050c1444f3f6b804e458 4260 kind=1 arity=68
 leaf meta 0 "eve.digest/latch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +24,24 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.digest/F_FLAGS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "number?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "vs.core/num-bor"
+leaf fn 12 "vs.core/num-uint"
+leaf fn 13 "mmap/cas-i32!"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-cas-i32!"
+leaf fn 15 "=="
+leaf fn 16 "vs.core/num-ushr"
 inline eve.slab-io/cas-i32!
 inline eve.slab-io/read-i32
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

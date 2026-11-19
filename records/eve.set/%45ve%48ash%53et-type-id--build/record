@@ -1,0 +1,15 @@
+vs-record 1
+name eve.set/EveHashSet-type-id--build
+source vendor/eve/src/eve/set.cljc
+span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
+module fn fn.wasm sha256:804bc29d8c1004646a790ff818f79b371661b49bb71a4808b5aba13607b88df4 584 kind=1 arity=66
+leaf fn 0 "eve.core/conj"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "\x01vaeve.core/conj"
+leaf fn 3 "make-variadic-fn"
+leaf fn 4 "cons"
+leaf fn 5 "make-arity-fn"
+leaf fn 6 "eve.set/empty-hash-set"
+leaf fn 7 "reduce"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.list/list-seq
 source vendor/eve/src/eve/list.cljc
 span sha256:61799815771d1b6e1816f2efd739d4cb043d80a7e55fff7aad8159d81ecb82fb 704
 module meta meta.wasm sha256:0599e2711c4c9dd205e54a95cd48d8e0b8b9fcd9462636d419e583a604ae3d39 1264 kind=0
+module fn fn.wasm sha256:1bea713ad59a1c14e5dada201cf6e2be067a6072ce0ba8dd44fb2a0ea27103db 735 kind=1 arity=67
 leaf meta 0 "eve.list/list-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +23,11 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/num-pos?"
+leaf fn 1 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-not-equals"
+leaf fn 4 "clo-c363b26e44f4412e"
+leaf fn 5 "lazy-seq*"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

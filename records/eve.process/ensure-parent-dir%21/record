@@ -3,6 +3,7 @@ name eve.process/ensure-parent-dir!
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:054efa1e513d3783a416bbaea5c82d68564349d47ceebb4d629774b73ddba6cb 634
 module meta meta.wasm sha256:01154eaf0ae20f0ae4d6fcef98190335964c0da45f0e55277f2d7af12b1b1ef4 949 kind=0
+module fn fn.wasm sha256:ff312196ccb7c388d600906006d99503397972879a376f86f4c24950ec20f027 981 kind=1 arity=65
 leaf meta 0 "eve.process/ensure-parent-dir!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,18 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "/"
+leaf fn 1 ".root"
+leaf fn 2 "str"
+leaf fn 3 "vs--regex"
+leaf fn 4 "clojure.string/split"
+leaf fn 5 "drop-last"
+leaf fn 6 "clojure.string/join"
+leaf fn 7 "seq"
+leaf fn 8 "lookup-value"
+leaf fn 9 "filter"
+leaf fn 10 "first"
+leaf fn 11 "wasi/path-create-directory"
+leaf fn 12 "rest"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

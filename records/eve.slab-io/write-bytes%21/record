@@ -3,6 +3,7 @@ name eve.slab-io/write-bytes!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:8c9e46628b6dfb2f9ed5eec8e14900ca173ddbefd4e06a4713c99f700e731429 264
 module meta meta.wasm sha256:b1c9ec7f938c3948fafe699ca43edaa864ce2f91b25ca5083b23aabb19963365 697 kind=0
+module fn fn.wasm sha256:2e72219443e75dac9480b01348c00d49e90b2950208b0c3c706df1b182884bc2 2533 kind=1 arity=68
 leaf meta 0 "eve.slab-io/write-bytes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,19 @@ leaf meta 12 "\x01src"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "alength"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "aget"
+leaf fn 9 "mmap/u8!"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 12 "vs.core/num-ushr"
 inline eve.slab-io/addr
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

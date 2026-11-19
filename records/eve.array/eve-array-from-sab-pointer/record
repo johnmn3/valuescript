@@ -3,6 +3,7 @@ name eve.array/eve-array-from-sab-pointer
 source vendor/eve/src/eve/array.cljc
 span sha256:0a0373664be8f2271aeddc2c7629e4266430ee9beb3bd222fc669ff7728f35fc 275
 module meta meta.wasm sha256:d2a84c61f3d4cc8dd50620d90012cca768d3da984efdaab1039c919fc6902210 754 kind=0
+module fn fn.wasm sha256:02d897619bc3dbeaa0257ded6b88dc780527e49475958b8c606515d66df1634a 8199 kind=1 arity=66
 leaf meta 0 "eve.array/eve-array-from-sab-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,10 +20,39 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "mmap/u8"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "vs.core/num-int"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "No matching clause: "
+leaf fn 13 "str"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/num-not-equals"
+leaf fn 17 "\x02:vs-type"
+leaf fn 18 "eve.array/EveArray"
+leaf fn 19 "\x02:sio__"
+leaf fn 20 "\x02:offset__"
+leaf fn 21 "\x02:subtype__"
+leaf fn 22 "\x02:elem-shift__"
+leaf fn 23 "\x02:atomic?__"
+leaf fn 24 "\x02:hash-cache__"
+leaf fn 25 "vs.core/prog-h-field-cell"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "vs.core/rt-typed-t"
+leaf fn 28 "vs.core/num-ushr"
 inline eve.array/->EveArray
 inline eve.array/make-eve-array-instance
 inline eve.array/subtype->atomic?
 inline eve.array/subtype->elem-shift
 inline eve.slab-io/read-u8
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

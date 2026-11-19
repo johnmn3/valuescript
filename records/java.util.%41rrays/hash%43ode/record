@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Arrays/hashCode
+source src/java/util/Arrays.vs
+span sha256:263a114e0441eec2dfe7ecc6620dcc030c9aee7ce42157e0adf885dd9dbefa4c 59
+module fn fn.wasm sha256:4aa8708784efb90f3bae57f9314f9739cfdfebaee2eb4c98e01c187da246c3b9 544 kind=1 arity=65
+leaf fn 0 "vec"
+leaf fn 1 "java.util.AbstractCollection/-list-hash"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

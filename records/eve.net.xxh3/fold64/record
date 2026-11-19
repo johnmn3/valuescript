@@ -3,6 +3,7 @@ name eve.net.xxh3/fold64
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:b736eac2109e457ef929653cee0b9160f301495c395e1f44b81c4a32dfb4eb5b 65
 module meta meta.wasm sha256:9d2167c2cc14647402acef0c3562561e8bc8a5994cd0aebef3c07ff698f74be6 711 kind=0
+module fn fn.wasm sha256:ca8ce828bafa839ba5c08b30c6261e69d8d77323bd93e1690356771633367878 652 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/fold64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,13 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.u64/mul128"
+leaf fn 1 "nth"
+leaf fn 2 "vs.core/num-bxor"
+leaf fn 3 "eve.net.u64/TWO32"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "identity"
 inline eve.net.u64/xor
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

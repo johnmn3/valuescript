@@ -3,6 +3,7 @@ name eve.array/amap
 source vendor/eve/src/eve/array.cljc
 span sha256:ebca56a5250bd232825c39b6d1201635b152499f7f072cca35be66629bece316 371
 module meta meta.wasm sha256:41b1bde5e3ac48546708c644a5a7bb0dfa2f53916dcb962d8ce664d77ff8ddb4 841 kind=0
+module fn fn.wasm sha256:53a3dddde83c44ba30314c9efae9bef2155a79baee270a97d4770f6285e9d9c2 2945 kind=1 arity=66
 leaf meta 0 "eve.array/amap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,10 +21,46 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/ICounted--vs-t--count"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.array/IEveArray--vs-t--subtype"
+leaf fn 4 "vs.core/num-int"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:uint8"
+leaf fn 7 "\x02:int8"
+leaf fn 8 "\x02:uint8-clamped"
+leaf fn 9 "\x02:int16"
+leaf fn 10 "\x02:uint16"
+leaf fn 11 "\x02:int32"
+leaf fn 12 "\x02:uint32"
+leaf fn 13 "\x02:float32"
+leaf fn 14 "\x02:float64"
+leaf fn 15 "java.lang.IllegalArgumentException"
+leaf fn 16 "No matching clause: "
+leaf fn 17 "str"
+leaf fn 18 "vs.core/prog-h-throwable"
+leaf fn 19 "throw-error"
+leaf fn 20 "eve.array/eve-array"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "vs.core/num-ge"
+leaf fn 24 "Index out of bounds: "
+leaf fn 25 "cons"
+leaf fn 26 "seq-rest"
+leaf fn 27 "vs.interop/java-str"
+leaf fn 28 "\x02:eve/index-out-of-bounds"
+leaf fn 29 "zipmap"
+leaf fn 30 "ex-info"
+leaf fn 31 "eve.array/IEveArray--vs-t--aget"
+leaf fn 32 "vs.core/rt-ptab-call2"
+leaf fn 33 "eve.array/IEveArray--vs-t--aset!"
+leaf fn 34 "vs.core/rt-ptab-call3"
+leaf fn 35 "vs.core/num-inc"
 inline eve.array/-subtype
 inline eve.array/aget
 inline eve.array/aset!
 inline eve.array/subtype->type-kw
 inline eve.core/count
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.set/write-set-header!
 source vendor/eve/src/eve/set.cljc
 span sha256:0ff1cda7c66f0597eb17748bf8bc295a5943046499a05d4b985fa7bf7379c48e 348
 module meta meta.wasm sha256:4437e0929ff4ad827bcfc8028ed86844a8be03b5249527aa5991b46470b38dbb 689 kind=0
+module fn fn.wasm sha256:8d65011a6d22d855989a8a756ac1e7b6b7ff2e633833cb614dcbf8a7eaf8f630 6575 kind=1 arity=67
 leaf meta 0 "eve.set/write-set-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,9 +19,35 @@ leaf meta 11 "\x01root-off"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "eve.slab-io/domains"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "nth"
+leaf fn 7 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 9 "eve.set/EveHashSet-type-id"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-band"
+leaf fn 12 "vs.core/num-ushr"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "mmap/u8!"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 16 "eve.set/SET_FLAG_PORTABLE_HASH"
+leaf fn 17 "mmap/u16!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 19 "eve.set/SABSETROOT_CNT_OFFSET"
+leaf fn 20 "vs.core/num-zero?"
+leaf fn 21 "vs.core/num-uint"
+leaf fn 22 "mmap/store-i32!"
+leaf fn 23 "mmap/i32!"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 25 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

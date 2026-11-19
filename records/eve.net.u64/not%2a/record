@@ -3,6 +3,7 @@ name eve.net.u64/not*
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:165642dbabd94647515472a92ac58db67a30cf47cea56ebb9adc2f00d68096f1 57
 module meta meta.wasm sha256:d0480f4751bdd7351286a44ab152e682958fcbe7dd8690f8f8860e278f329ccd 652 kind=0
+module fn fn.wasm sha256:73e1196ee79cdc3f0288ec36512f6296f9f696309a74c36cbb3273ad0caf53c1 505 kind=1 arity=65
 leaf meta 0 "eve.net.u64/not*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +18,10 @@ leaf meta 10 "\x01l"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "eve.net.u64/TWO32"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-dec"
+leaf fn 4 "vs.core/num-sub"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

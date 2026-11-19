@@ -3,6 +3,7 @@ name eve.atom/watch-add
 source vendor/eve/src/eve/atom.cljc
 span sha256:da7c875c9150b7a34cd92508f52ba15c8617db5aaa9eb55a5dbd98c3613a7571 118
 module meta meta.wasm sha256:abbf3d43204c57fdccf4aba8187991f694b22b2acbcc9a26a015c53ac3df5e6c 784 kind=0
+module fn fn.wasm sha256:46badcaa4f5ce28a66cdf217ae1cf603a4f600c4d7e0bbbff9ef07aabfaeec75 340 kind=1 arity=67
 leaf meta 0 "eve.atom/watch-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,6 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "assoc"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

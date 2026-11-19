@@ -3,6 +3,7 @@ name eve.net.u64/add
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:46f5bf46e74010b9f7c79865291adb72eafe492d282a71c9526347459d4ad483 123
 module meta meta.wasm sha256:05cd3b787343bb1eb3775a80e1bbd16d1e4798e95365d1184371a3ae45621cf9 763 kind=0
+module fn fn.wasm sha256:838ea19444e2e971ddfe4388cc1eed36bba4b5e916cc51724df53fe4474f255e 699 kind=1 arity=66
 leaf meta 0 "eve.net.u64/add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,6 +23,13 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "eve.net.u64/TWO32"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "identity"
 inline eve.net.u64/u32
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.int32/i32
 source vendor/eve/adapters/int32/vs/src/eve/int32.vs
 span sha256:2671549cd8c6343569c40dc3946d3fedc9d989f146304d1fb989534d29736609 85
 module meta meta.wasm sha256:16f3a4a43fe6a44c53520ac91d9091e616831ca42417f06d7e857fe7bfe35b06 713 kind=0
+module fn fn.wasm sha256:82f180051fa5cfa29834a99f084659bca5e3e486d87e07955807c06005d339f2 377 kind=1 arity=65
 leaf meta 0 "eve.int32/i32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-uint"
+leaf fn 1 "vs.core/num-long"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

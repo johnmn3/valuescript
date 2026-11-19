@@ -3,6 +3,7 @@ name eve.flat.chunk/write-map-node!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:094e708e9fdd5fa1a404751582a6594b99ef11d35f380c8a627206a7b868e105 241
 module meta meta.wasm sha256:383e4e57e342298da29506d4fd540bea6eff7b2be7f0d84edda632b93e807511 779 kind=0
+module fn fn.wasm sha256:611a6d9caed2b363e2ff0e7826adb39b6a0165bf9c0495fbcf7e066acb80c607 1129 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/write-map-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,24 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "identity"
+leaf fn 1 "\x02:shape-list"
+leaf fn 2 "get"
+leaf fn 3 "nth"
+leaf fn 4 "\x02:ks"
+leaf fn 5 "clo-c81346d986a10cfa"
+leaf fn 6 "mapv"
+leaf fn 7 "clo-b76c2dfce9e44d66"
+leaf fn 8 "wPos"
+leaf fn 9 "vs.interop/invoke"
+leaf fn 10 "wU8"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "seq"
+leaf fn 13 "first"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "wOff"
+leaf fn 16 "next"
+leaf fn 17 "vs.core/num-ulong"
 inline eve.flat.chunk/write-offsets-node!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

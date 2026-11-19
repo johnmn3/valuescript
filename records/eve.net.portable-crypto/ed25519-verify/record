@@ -3,6 +3,7 @@ name eve.net.portable-crypto/ed25519-verify
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:4b892e147e18786a68f121ac082d80841e7d99b7f2081bf0c5ebc77dc3b6890c 151
 module meta meta.wasm sha256:7984178ff476ba88d4cabfd625e57cc2ed40183100dad308c001d52848a165a6 852 kind=0
+module fn fn.wasm sha256:7349c11b7249f80f54b928f231ac0f3905498a8acac33783c7e60335184c92b7 357 kind=1 arity=67
 leaf meta 0 "eve.net.portable-crypto/ed25519-verify"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,6 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/verify"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

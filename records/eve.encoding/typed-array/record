@@ -3,6 +3,7 @@ name eve.encoding/typed-array
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:aec9dc00ac20c462b6332f4d07bd09db4425690f6bf4c0b6a58f6362910ff51d 34
 module meta meta.wasm sha256:a92e5ece548691dbb8c717d118b42ed26f8f5cbd8da4e0f9b7c6aed87f0a581f 663 kind=0
+module fn fn.wasm sha256:cf7d32434685e94424565f14cfcec40f474fd8c59d6ae0a36df35461a3f1ac89 329 kind=1 arity=66
 leaf meta 0 "eve.encoding/typed-array"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"

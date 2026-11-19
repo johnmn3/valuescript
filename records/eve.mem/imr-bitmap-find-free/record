@@ -3,6 +3,7 @@ name eve.mem/imr-bitmap-find-free
 source vendor/eve/src/eve/mem.cljc
 span sha256:d565630fb862155dece3d3b21d58e4425fab85502e48784b1cf917ef77e1c50e 761
 module meta meta.wasm sha256:3b7df5c3f4d82934d4c84d0343b59e032f05799ee8f71bb3d2a1e1cebfda024b 1305 kind=0
+module fn fn.wasm sha256:0d50a4ec95d4151dc89d323bdc1606ab4ad6cdd1a8ab79c77895b2191ba2d41a 3764 kind=1 arity=68
 leaf meta 0 "eve.mem/imr-bitmap-find-free"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,7 +23,26 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-fc1b15b4dba1c89a"
+leaf fn 1 "eve.mem/IMemRegion--vs-t--byte-length"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-pos?"
+leaf fn 6 "vs.core/num-quot"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-min"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-ushr"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "vs.core/num-bxor"
+leaf fn 14 "vs.core/num-shl"
+leaf fn 15 "vs.core/num-band"
+leaf fn 16 "vs.core/num-zero?"
+leaf fn 17 "vs.core/num-inc"
+leaf fn 18 "vs.core/num-lt"
 inline eve.mem/bitmap-bits-in-region
 inline eve.mem/scan-free
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,8 @@ name eve.deftype.macros/extend-host-vectors*
 source vendor/eve/src/eve/deftype/macros.cljc
 span sha256:87a5f8796cca2b424da0dfdfbabf23f295428490e888bbd1920944493b9b57cb 270
 module meta meta.wasm sha256:c58b12d8de3104d0971c99285ed2802326484918803820cb3375a3c4a02d6944 906 kind=0
+module fn fn.wasm sha256:046e0836dcbf43a7f51ba47318d02aefadae72c31dc6ef2a1ec856340d2bc6c9 715 kind=1 arity=67
+module clo-84cb843e4c56e2ce clo-84cb843e4c56e2ce.wasm sha256:4fd869876c6d8cbaac132fdeea9a22dc5f874396084b9c81235996da66b3cb5c 462 kind=1 cid=clo-84cb843e4c56e2ce capc=1 argc=1 arity=66
 leaf meta 0 "eve.deftype.macros/extend-host-vectors*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +23,14 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.core\x00extend-protocol"
+leaf fn 1 "list"
+leaf fn 2 "clo-84cb843e4c56e2ce"
+leaf fn 3 "\x01clojure.lang.IPersistentVector"
+leaf fn 4 "mapcat"
+leaf fn 5 "concat"
+leaf fn 6 "seq"
+leaf clo-84cb843e4c56e2ce 0 "cons"
 inline eve.types/vector-types
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

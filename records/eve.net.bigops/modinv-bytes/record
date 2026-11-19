@@ -3,6 +3,7 @@ name eve.net.bigops/modinv-bytes
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:cb59406316ada31bd62d7cfc97fa4d2160632722bce26401d03ba3fb02f4540a 138
 module meta meta.wasm sha256:1ff6982927a0342ea3bc7ebfb5f312f57f0ecf93609f59328bc889753086bae0 684 kind=0
+module fn fn.wasm sha256:86fa99327ee3ece037fb05cb3b24e0958d5d7920dded5d09b7b226bb4ce9d426 793 kind=1 arity=67
 leaf meta 0 "eve.net.bigops/modinv-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,12 @@ leaf meta 11 "\x01n"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:from-be"
+leaf fn 3 "get"
+leaf fn 4 "\x02:to-be"
+leaf fn 5 "\x02:modinv"
+leaf fn 6 "vs.core/char-count"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

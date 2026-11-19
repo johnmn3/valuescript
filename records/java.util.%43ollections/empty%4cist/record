@@ -1,0 +1,7 @@
+vs-record 1
+name java.util.Collections/emptyList
+source src/java/util/Collections.vs
+span sha256:30004be96c53574f45efb1a4f97a8d137de8c24c6bbc6e0be80933549f16faf9 22
+module fn fn.wasm sha256:a6e43568a818baf3e65aaff770aec6460f2ca7ded2babd78206b1c7bc0ddfad3 321 kind=1 arity=64
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

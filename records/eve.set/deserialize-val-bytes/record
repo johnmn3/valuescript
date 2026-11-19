@@ -3,6 +3,7 @@ name eve.set/deserialize-val-bytes
 source vendor/eve/src/eve/set.cljc
 span sha256:85e160fce71f95dd38ebb82ae86531b2b86df6a98e1edc06d58e47178abe6905 78
 module meta meta.wasm sha256:9745aec9216e181083c7f181305039e35d69659e1f788c674624f9b29d5d5323 741 kind=0
+module fn fn.wasm sha256:d357bab4ac558b3939c7d420cee225c0e359cdbbcf3a7dd93f07fe6903177270 377 kind=1 arity=66
 leaf meta 0 "eve.set/deserialize-val-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,7 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/eve-bytes->value"
 inline eve.codec/decode
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

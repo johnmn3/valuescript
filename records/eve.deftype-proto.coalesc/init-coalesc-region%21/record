@@ -3,6 +3,7 @@ name eve.deftype-proto.coalesc/init-coalesc-region!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:f8d367ee48b1d2eda0e7d1eeb2531b8659539c01c22ac09b4659ef9b59213b42 2576
 module meta meta.wasm sha256:ab8a4cfb0a30b394d3fe459cd08920a02b5cc3ada3ee39e15e3489e71c1bac46 977 kind=0
+module fn fn.wasm sha256:dea5b6e1a8b63f37981fea2ae56424d1116b59a63a65a8e16f1e3cabfbb69e3b 31679 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.coalesc/init-coalesc-region!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,11 +22,62 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/SLAB_HEADER_SIZE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.deftype-proto.coalesc/DESC_COL_BYTES"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "\x02:total-bytes"
+leaf fn 7 "\x02:desc-table-offset"
+leaf fn 8 "\x02:data-offset"
+leaf fn 9 "\x02:max-descriptors"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "seq?"
+leaf fn 12 "seq-to-map-for-destructuring"
+leaf fn 13 "get"
+leaf fn 14 "eve.deftype-proto.data/SLAB_HDR_MAGIC"
+leaf fn 15 "eve.deftype-proto.data/SLAB_MAGIC"
+leaf fn 16 "number?"
+leaf fn 17 "vs.core/num-band"
+leaf fn 18 "vs.core/num-zero?"
+leaf fn 19 "vs.core/num-uint"
+leaf fn 20 "mmap/store-i32!"
+leaf fn 21 "mmap/i32!"
+leaf fn 22 "eve.mem/-store-i32!"
+leaf fn 23 "eve.deftype-proto.data/SLAB_HDR_BLOCK_SIZE"
+leaf fn 24 "eve.deftype-proto.data/SLAB_HDR_TOTAL_BLOCKS"
+leaf fn 25 "eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"
+leaf fn 26 "eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"
+leaf fn 27 "eve.deftype-proto.data/SLAB_HDR_CLASS_IDX"
+leaf fn 28 "eve.deftype-proto.data/SLAB_HDR_BITMAP_OFFSET"
+leaf fn 29 "eve.deftype-proto.data/SLAB_HDR_DATA_OFFSET"
+leaf fn 30 "eve.deftype-proto.coalesc/COALESC_HDR_DATA_SIZE"
+leaf fn 31 "vs.core/rt-lng-bits"
+leaf fn 32 "mmap/store-i64!"
+leaf fn 33 "mmap/i64!"
+leaf fn 34 "eve.mem/-store-i64!"
+leaf fn 35 "eve.deftype-proto.coalesc/DESC_STATUS"
+leaf fn 36 "eve.deftype-proto.coalesc/STATUS_FREE"
+leaf fn 37 "=="
+leaf fn 38 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
+leaf fn 39 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
+leaf fn 40 "eve.deftype-proto.coalesc/DESC_RESERVED"
+leaf fn 41 "eve.deftype-proto.coalesc/DESC_RESERVED2"
+leaf fn 42 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
+leaf fn 43 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf fn 44 "eve.deftype-proto.coalesc/LOCK_UNLOCKED"
+leaf fn 45 "vs.core/num-dec"
+leaf fn 46 "eve.deftype-proto.coalesc/STATUS_ZEROED_UNUSED"
+leaf fn 47 "eve.mem/IFillRegion--vs-t--fill-i32!"
+leaf fn 48 "vs.core/rt-ptab-fn"
+leaf fn 49 "apply"
+leaf fn 50 "vs.core/num-pos?"
 inline eve.deftype-proto.coalesc/coalesc-layout
 inline eve.deftype-proto.coalesc/desc-byte-off
 inline eve.deftype-proto.coalesc/desc-store!
 inline eve.mem/fill-i32!
 inline eve.slab-io/region-store-i32!
 inline eve.slab-io/region-store-i64!
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

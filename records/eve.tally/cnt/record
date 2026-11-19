@@ -3,6 +3,7 @@ name eve.tally/cnt
 source vendor/eve/src/eve/tally.cljc
 span sha256:40b172c557198f305fb304c953ab464b81c4a933af16d12078263a345d935175 80
 module meta meta.wasm sha256:4e4357aaa93e61cfbe6a4b735884a2d3c5e74e5448994416c25e8396ab0c4395 683 kind=0
+module fn fn.wasm sha256:6359132cb7a3977f8a6814cb1a7c13cd44c5377d1f74df0fcaaf59f0a09b96a6 912 kind=1 arity=65
 leaf meta 0 "eve.tally/cnt"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,6 +19,14 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "number?"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-band"
+leaf fn 4 "vs.core/num-zero?"
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "eve.mem/-load-i32"
 inline eve.slab-io/region-load-i32
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.array/write-element!
 source vendor/eve/src/eve/array.cljc
 span sha256:52ead743d4758870df8f06196865b15d7d07bc17a964ccb5a2b1fafa8cdcd6fe 775
 module meta meta.wasm sha256:1e7b7569af4766a1fc3920dec30b5c4445199c0a2e0acd097eb7af9a3801b814 878 kind=0
+module fn fn.wasm sha256:15301d3b62c82e8fbcde64e2d8176fe3d2574a9b3e4c4b3bbbce4e20b10a9b80 7323 kind=1 arity=69
 leaf meta 0 "eve.array/write-element!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,6 +25,51 @@ leaf meta 17 "zipmap"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "java.lang.IllegalArgumentException"
+leaf fn 3 "No matching clause: "
+leaf fn 4 "str"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs.core/num-shl"
+leaf fn 8 "eve.array/HEADER_SIZE"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-band"
+leaf fn 13 "number?"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-ushr"
+leaf fn 16 "mmap/i32"
+leaf fn 17 "mmap/u8!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 19 "mmap/u16!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 21 "vs.core/num-long"
+leaf fn 22 "vs.core/num-gt"
+leaf fn 23 "vs.core/num-sub"
+leaf fn 24 "vs.core/num-zero?"
+leaf fn 25 "vs.core/num-uint"
+leaf fn 26 "mmap/store-i32!"
+leaf fn 27 "mmap/i32!"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 29 "eve.encoding/-cell"
+leaf fn 30 "deref"
+leaf fn 31 "eve.encoding/CELL_BYTES"
+leaf fn 32 "mmap/reserve!"
+leaf fn 33 "reset!"
+leaf fn 34 "mmap/f32!"
+leaf fn 35 "byte-array"
+leaf fn 36 "mmap/u8"
+leaf fn 37 "vs.core/num-ubyte"
+leaf fn 38 "aset"
+leaf fn 39 "vs.core/num-inc"
+leaf fn 40 "alength"
+leaf fn 41 "vs.core/num-lt"
+leaf fn 42 "aget"
+leaf fn 43 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 44 "mmap/f64!"
 inline eve.array/subtype->elem-shift
 inline eve.encoding/f32-le-bytes
 inline eve.encoding/f64-le-bytes
@@ -31,5 +77,5 @@ inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

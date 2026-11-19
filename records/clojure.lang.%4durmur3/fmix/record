@@ -1,0 +1,7 @@
+vs-record 1
+name clojure.lang.Murmur3/fmix
+source src/clojure/lang/Murmur3.vs
+span sha256:2e557d12cfbc818813462a95cfe20fb6743a822eeeb3220c513cca01f022711c 288
+module fn fn.wasm sha256:2498cfc6990ad65eefc5d355ceb8ff24fb9860029bf857b46feeac4e9c60736d 654 kind=1 arity=66
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

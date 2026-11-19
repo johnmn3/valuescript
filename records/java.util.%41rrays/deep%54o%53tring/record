@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.Arrays/deepToString
+source src/java/util/Arrays.vs
+span sha256:25d5a19d77036d17f26eaff8c3eb36bbc8bc868a8e88388052441c621e908d9e 62
+module fn fn.wasm sha256:c58f96cbee25a1250be1dea33a29de1efffe9999f086531a52106e8cf4f9f206 530 kind=1 arity=65
+leaf fn 0 "null"
+leaf fn 1 "java.util.Arrays/-deep-str"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

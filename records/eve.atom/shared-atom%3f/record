@@ -3,6 +3,7 @@ name eve.atom/shared-atom?
 source vendor/eve/src/eve/atom.cljc
 span sha256:1f60e8a307125f9eaf6c6ef11fdabf8bd5f065d7616e0c5b647344631ed65b39 145
 module meta meta.wasm sha256:61cfbd18f726acd669206fe4220f6fb8c60efbeb113b4705043c55796f21183d 744 kind=0
+module fn fn.wasm sha256:0919087da60ec771c5ee72c376ae0660f45139780ddb59c4ff98de76ccad84e0 622 kind=1 arity=65
 leaf meta 0 "eve.atom/shared-atom?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,11 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.atom/MmapAtom"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "eve.atom/MmapAtomDomain"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.net.bytes/code-points
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:509789713c8fa7f5a624a9573f363d7d645bbdd4e4ab000ea4ba0f7f69bf6abc 549
 module meta meta.wasm sha256:b0b6f08f69f83167053cb6dc405d0edc3a025923dc969da762c0aba39ce5f474 812 kind=0
+module fn fn.wasm sha256:76ccd53e91a4f186c8104407b343ae44fbc3bdf513d03f7de5d0fd06f805093d 1782 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/code-points"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,19 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "transient"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "persistent!"
+leaf fn 6 "nth"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-le"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "conj!"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

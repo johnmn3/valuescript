@@ -3,6 +3,7 @@ name eve.read-region/hold!
 source vendor/eve/src/eve/read_region.cljc
 span sha256:1a5ac2106ff56d15889c4b3909bfb8b6cc079a987d4863f363d07429e4bc2066 376
 module meta meta.wasm sha256:a75459f5e67ff7707732f3ae2ff7ee9e3a08f9c435d484dff148539a973dbe9e 915 kind=0
+module fn fn.wasm sha256:7639a287c7df9d513bba709648f917cb0a18f8ca13fe0eba1e59af1130fd4ee2 1115 kind=1 arity=67
 leaf meta 0 "eve.read-region/hold!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,19 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.read-region/*region*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "seq?"
+leaf fn 3 "seq-to-map-for-destructuring"
+leaf fn 4 "\x02:held"
+leaf fn 5 "get"
+leaf fn 6 "clo-bcad60d6b37d860a"
+leaf fn 7 "deref"
+leaf fn 8 "some"
+leaf fn 9 "vs.core/rt-win-open"
+leaf fn 10 "vs.core/rt-win-q1"
+leaf fn 11 "vs.core/rt-win-q2"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/prog-h-state-swap-stmt3"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

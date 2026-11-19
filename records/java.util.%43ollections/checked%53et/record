@@ -1,0 +1,7 @@
+vs-record 1
+name java.util.Collections/checkedSet
+source src/java/util/Collections.vs
+span sha256:cd843446844435f61fc13305e1a94bbe08c43a8c8c997e249ed684fb704e6fd4 25
+module fn fn.wasm sha256:eea1c8ed5596a89a9f6fd6c5bc2f0eb1421c3f3a71d0f8c51f00aa99bf878ef2 313 kind=1 arity=66
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

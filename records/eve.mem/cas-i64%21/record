@@ -3,6 +3,7 @@ name eve.mem/cas-i64!
 source vendor/eve/src/eve/mem.cljc
 span sha256:cd85a623c1c4a3165be5fa19bc0cf289619b39f0e91f1495ed076e1426370efa 81
 module meta meta.wasm sha256:17f74945cdec87a2f400b32b1c16b7a3bd9f774e12fbcbbbf697ff4febd25051 688 kind=0
+module fn fn.wasm sha256:cafeccf192b1d1c9fc07ab3b125a4c7b1ea9134925e07f2a9009e0a48aedca85 446 kind=1 arity=68
 leaf meta 0 "eve.mem/cas-i64!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,10 @@ leaf meta 12 "\x01des"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.mem/IMemRegion--vs-t--cas-i64!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn 3 "apply"
 inline eve.mem/-cas-i64!
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

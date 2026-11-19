@@ -3,6 +3,7 @@ name eve.types/host-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:0924ca195d84229cc31ba1dcc2f08b07570ca26fe1fa288a6a5c10e88d4ededf 198
 module meta meta.wasm sha256:93959e67f189f96e2a1a8bc57da23452e69360065a6bb588d83e107d9cb1cb31 815 kind=0
+module fn fn.wasm sha256:3fe403593e395981ca9635cd701cec6ad68d784e1fadb1ae5e602f1bf47b71ac 476 kind=1 arity=68
 leaf meta 0 "eve.types/host-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +23,11 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01deftype"
+leaf fn 1 "list"
+leaf fn 2 "eve.types/translate-protos"
+leaf fn 3 "eve.deftype-proto.vocab/impls->forms"
+leaf fn 4 "concat"
+leaf fn 5 "seq"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

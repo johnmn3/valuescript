@@ -3,6 +3,7 @@ name eve.flat.chunk/col-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:14def652460674a0151332b38d2bbfc748d87e1328befab329472c5a9e10c61b 187
 module meta meta.wasm sha256:bda49b3524884f716a7c22cd3ed9ef4760a42567aacd2a17cda9def26d2c0946 816 kind=0
+module fn fn.wasm sha256:8a90e706a671bbdfc5c3c38273bf067c214633d45e95f58a8eb31a661cc4d522 1542 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/col-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,16 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "\x02:vs-lay--1075100881"
+leaf fn 2 "vs.core/rt-slot-ref"
+leaf fn 3 "\x02:b"
+leaf fn 4 "vs.core/rt-field"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "eve.flat-io/varint"
+leaf fn 7 "nth"
+leaf fn 8 "\x02:wide?"
+leaf fn 9 "eve.flat.chunk/parse-column"
+leaf fn 10 "vs.core/num-long"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

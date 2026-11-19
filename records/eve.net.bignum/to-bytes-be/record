@@ -3,6 +3,7 @@ name eve.net.bignum/to-bytes-be
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:e76833f3561cf55fc8b586c1d976fde3b35d34e0270b55b61bb569536e81c659 496
 module meta meta.wasm sha256:b13668f70203127dd94881f2da948eb7d0b8479ef559aa0d09b74239e18944bb 774 kind=0
+module fn fn.wasm sha256:89c4b0e706e72498d805842e47283d80b04707e6979d0d85d87f07916772ffc4 839 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/to-bytes-be"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,18 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "clo-7819f3d9f7ec63db"
+leaf fn 1 "range"
+leaf fn 2 "vec"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "bignum/to-bytes-be: the number does not fit"
+leaf fn 8 "\x02:limbs"
+leaf fn 9 "\x02:len"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

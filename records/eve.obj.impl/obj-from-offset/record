@@ -1,10 +1,26 @@
 vs-record 1
 name eve.obj.impl/obj-from-offset
-source vendor/eve/src/eve/obj.cljc
-span sha256:2d3153aae39197c5a19ab83fe224ae812763eeb3d60cf722649e2b8b3de27719 42
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:6a78f4625f833f197fdcdc3c2741431e13b25843d7706e627d213bc69b12d73b 271
+module meta meta.wasm sha256:4842292f9895c3496bf43b2d8107813425e763ffa2f47139b22e3e396a8c811b 777 kind=0
 module fn fn.wasm sha256:3b7048f63f56fa6655d24294fb4f65d22171c14d81337368bc48ea611b4a7422 4865 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:7b09984efc77aa1adbc60746c008d9adbcc7c7ca0aaadfabd91abac04e261dd8 2979 kind=1 arity=65 fname=eve.obj.impl%2fdecode-obj-schema
-module clo-9c5185d05fd20cc8 clo-9c5185d05fd20cc8.wasm sha256:97e5e24b66e284ee562f856fd7c3ae06bc1171ea5f9b59ff4d032be425477c8b 523 kind=1 cid=clo-9c5185d05fd20cc8 capc=1 argc=1 arity=66
+leaf meta 0 "eve.obj.impl/obj-from-offset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01obj-from-offset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The object at the 0x1E block slab-off in sio."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -38,43 +54,9 @@ leaf fn 29 "vs.core/rt-struct-alloc-t"
 leaf fn 30 "vs.core/rt-dbl-bits"
 leaf fn 31 "vs.core/rt-struct-set-mut"
 leaf fn 32 "vs.core/num-ushr"
-leaf fn.1 0 "clo-9c5185d05fd20cc8"
-leaf fn.1 1 "vs.core/rt-kvmap-own"
-leaf fn.1 2 "vs.core/rt-lng-bits"
-leaf fn.1 3 "vs.core/num-lt"
-leaf fn.1 4 "vs.core/num-inc"
-leaf fn.1 5 "vs.core/num-add"
-leaf fn.1 6 "eve.encoding/-cell"
-leaf fn.1 7 "lookup-value"
-leaf fn.1 8 "deref"
-leaf fn.1 9 "eve.encoding/CELL_BYTES"
-leaf fn.1 10 "mmap/reserve!"
-leaf fn.1 11 "reset!"
-leaf fn.1 12 "aget"
-leaf fn.1 13 "vs.core/num-band"
-leaf fn.1 14 "mmap/u8!"
-leaf fn.1 15 "mmap/bytes"
-leaf fn.1 16 "keyword"
-leaf fn.1 17 "vs.core/num-int"
-leaf fn.1 18 "vs.core/num-equals"
-leaf fn.1 19 "\x02:int8"
-leaf fn.1 20 "\x02:uint8"
-leaf fn.1 21 "\x02:int16"
-leaf fn.1 22 "\x02:uint16"
-leaf fn.1 23 "\x02:int32"
-leaf fn.1 24 "\x02:uint32"
-leaf fn.1 25 "\x02:float32"
-leaf fn.1 26 "\x02:float64"
-leaf fn.1 27 "\x02:obj"
-leaf fn.1 28 "\x02:array"
-leaf fn.1 29 "java.lang.IllegalArgumentException"
-leaf fn.1 30 "No matching clause: "
-leaf fn.1 31 "str"
-leaf fn.1 32 "vs.core/prog-h-throwable"
-leaf fn.1 33 "throw-error"
-leaf fn.1 34 "assoc"
-leaf clo-9c5185d05fd20cc8 0 "aget"
-leaf clo-9c5185d05fd20cc8 1 "vs.core/num-long"
-leaf clo-9c5185d05fd20cc8 2 "vs.core/num-band"
+inline eve.obj.impl/->Obj
+inline eve.obj.impl/create-schema
+inline eve.slab-io/read-bytes
+inline eve.slab-io/read-u16
 layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

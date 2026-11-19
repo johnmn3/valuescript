@@ -3,6 +3,7 @@ name eve.guard/unwrap
 source vendor/eve/src/eve/guard.clj
 span sha256:ce051b3a4b2695c6e5bf7a5bbd539387ce131f45a97023947db53e11f51f8bde 145
 module meta meta.wasm sha256:4ff1b0d389cac438e030c7ce7d0c1c5b29ea6326bc1a293da57e1f744e8bd11b 749 kind=0
+module fn fn.wasm sha256:acffbe139ff78da3b0bd1b725c621e301a602c32d8051fd5b5d7845ff36b2463 1475 kind=1 arity=65
 leaf meta 0 "eve.guard/unwrap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +20,23 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.guard/IGuarded"
+leaf fn 1 "vs.core/prog-h-type-object"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "get"
+leaf fn 5 "java.lang.Class"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x02:name"
+leaf fn 8 "vs.interop/class-name-of"
+leaf fn 9 "vs.interop/linearize"
+leaf fn 10 "empty?"
+leaf fn 11 "first"
+leaf fn 12 "rest"
+leaf fn 13 "eve.guard/IGuarded--vs-t--unwrap"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.core/rt-ptab-call1"
 inline eve.guard/-unwrap
 inline vs.interop/instance-of?
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

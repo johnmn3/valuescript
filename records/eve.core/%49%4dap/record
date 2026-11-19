@@ -6,11 +6,6 @@ module value value.wasm sha256:e8c44c9ad1edf5ed1229e62cf3bbb471ecab0d043530c2f4e
 module meta meta.wasm sha256:03cc528579a32621f9d907e83e946575cd06c0190266497ffa81cd3530fd7d67 400 kind=0
 module meta.1 meta.1.wasm sha256:5a1126c628a0fd0e356ac4e1b4d74a76f33d999e741e43b5128cb7605ec77a62 657 kind=0
 module meta.2 meta.2.wasm sha256:06f8318750538a4987ec09dd19fa9f724d67d0df9060928a27fe501af9e92084 643 kind=0
-module value.1 value.1.wasm sha256:1f953d2b06ac918f8f70aa7ee85b941de19a959747ce14ab891e8cd90faed18f 410 kind=2 fname=eve.core%2f%49%4dap--vs-t--dissoc
-module meta.3 meta.3.wasm sha256:36b173bfdcf35a5ae2c00ebc1ceb4b5765fc2bf871ea4f4b85bedaf079eff9f5 414 kind=0
-module meta.4 meta.4.wasm sha256:deda11bdbd3343ce22c68d036af0e45ef85bd85240f0065ae715e12b25b92610 487 kind=0
-module meta.5 meta.5.wasm sha256:851726c9e464371c58e65b022509d43c120229664897cc5ead4b8ad40340ca04 450 kind=0
-module meta.6 meta.6.wasm sha256:fde86783ff43cd84dec8585123f10c8240b3f28ee248bd63b0293ca718648c45 650 kind=0
 leaf value 0 "eve.core/IMap"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,35 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.core/IMap--vs-t--dissoc"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.core/IMap--vs-t--dissoc"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.core/IMap--vs-t--dissoc"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-2462a213044dd01c"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.core/IMap"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-dissoc"
-leaf meta.5 3 "eve.core/IMap--vs-t--dissoc"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.core/-dissoc"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.core"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-dissoc"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "\x01a1__"
-leaf meta.6 11 "list"
-leaf meta.6 12 "merge"
-leaf meta.6 13 "vs.core/prog-h-def-meta!"
 inline eve.core/IMap--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,20 @@
+vs-record 1
+name java.util.AbstractMap/-to-string
+source src/java/util/AbstractMap.vs
+span sha256:9a2f090a6b715e090364aac8b469aa0bf8d5e8555fd7b300db70fc238fd46393 209
+module fn fn.wasm sha256:1c58b239761dffca9549b66c35a3b1b2db92db86d1c0b91ffc0689ef82006bae 777 kind=1 arity=65
+leaf fn 0 "clo-7f5a00b33ea131c5"
+leaf fn 1 "identity"
+leaf fn 2 "{"
+leaf fn 3 ", "
+leaf fn 4 "clo-c52837ab0809fbc2"
+leaf fn 5 "\x02:state"
+leaf fn 6 "get"
+leaf fn 7 "deref"
+leaf fn 8 "java.util.AbstractMap/-entries"
+leaf fn 9 "map"
+leaf fn 10 "clojure.string/join"
+leaf fn 11 "}"
+leaf fn 12 "str"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

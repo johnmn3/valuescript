@@ -3,6 +3,7 @@ name eve.crypto/aes256-ctr
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:629fcaa88f2630bf7a3e6fe8330d260518734046dfa23292db1608670ac50d79 137
 module meta meta.wasm sha256:0c5da48b31772f23ed08a15835f0ddf77f944b71da1a02f062ed28822c69b265 805 kind=0
+module fn fn.wasm sha256:84c808266cd83bd7d65965b3fe538c2bf82fb6bb9d1ff8a74e121f8d50f51f9c 357 kind=1 arity=67
 leaf meta 0 "eve.crypto/aes256-ctr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,7 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.aes/aes256-ctr"
 inline eve.net.portable-crypto/aes256-ctr
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

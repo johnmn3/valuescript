@@ -3,6 +3,7 @@ name eve.set/children-start
 source vendor/eve/src/eve/set.cljc
 span sha256:9a6251106e8744e1e3884cd6b86e29503314d98bb61a60b7cabae48ae7754091 43
 module meta meta.wasm sha256:62e1116f909e9bd9dac4298715089d3efd7ca409cafe5d522bcfb8633989259f 683 kind=0
+module fn fn.wasm sha256:c6fe6dd68c897122b6a8befd1cbaa951d1e4c6d478e721a5f79c368860173ab3 373 kind=1 arity=64
 leaf meta 0 "eve.set/children-start"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +18,7 @@ leaf meta 10 "zipmap"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.set/NODE_HEADER_SIZE"
+leaf fn 1 "lookup-value"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

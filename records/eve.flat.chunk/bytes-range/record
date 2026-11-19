@@ -3,6 +3,7 @@ name eve.flat.chunk/bytes-range
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:edb68f1e079e9d37a75ffc4244b2094e4a220162536d30f04f32a2fd339cede1 177
 module meta meta.wasm sha256:38a05751940b209bbb153ac05145e8e423f78bf158bf7ac4daf3972f1fafd291 831 kind=0
+module fn fn.wasm sha256:ac3fd3bd2ff0f5430ffd17b884427580ba1ef409df4443231fdd8f4faf9b7f87 1391 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/bytes-range"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,7 +23,16 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "byte-array"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "aget"
+leaf fn 5 "aset"
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 8 "vs.core/num-lt"
 inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

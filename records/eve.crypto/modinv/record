@@ -3,6 +3,7 @@ name eve.crypto/modinv
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:5556c4b14cdd1bc4b7b1feece6c4f87c32668dfb578a0ac649e8b76ab01fbe95 109
 module meta meta.wasm sha256:238c74c5b23d994aeea2767ee79df4e15b0091b6e0147ba5ae3c672a099261e6 762 kind=0
+module fn fn.wasm sha256:941e2558f6eac86d09cffa14f09bab11f0b2e54f6beda40be8467c18e378c252 839 kind=1 arity=66
 leaf meta 0 "eve.crypto/modinv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,15 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.crypto/OPS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "seq?"
+leaf fn 3 "seq-to-map-for-destructuring"
+leaf fn 4 "\x02:from-be"
+leaf fn 5 "get"
+leaf fn 6 "\x02:to-be"
+leaf fn 7 "\x02:modinv"
+leaf fn 8 "vs.core/char-count"
 inline eve.net.bigops/modinv-bytes
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

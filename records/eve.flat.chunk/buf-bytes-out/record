@@ -3,6 +3,7 @@ name eve.flat.chunk/buf-bytes-out
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2dc64af84c2e881440a20402bf85029691c48173783ab3f3faf698039e6c46ae 151
 module meta meta.wasm sha256:8cd47c6f8dc03b4ce67f1ae548dbb1c399d600a47c037c7c65f341cb49be1e10 819 kind=0
+module fn fn.wasm sha256:471877eab27794d5119d548365b5ce6d00b0924abfcf95ac814bc930b238d544 449 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/buf-bytes-out"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,11 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "wPos"
+leaf fn 1 "vs.interop/invoke"
+leaf fn 2 "wRaw"
+leaf fn 3 "eve.flat-io/ba-copy-of"
+leaf fn 4 "eve.flat-io/chunk-bytes"
 inline eve.flat-io/buf-chunk
 inline eve.flat-io/buf-pos
 layout none

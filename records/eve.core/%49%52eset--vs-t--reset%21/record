@@ -1,0 +1,40 @@
+vs-record 1
+name eve.core/IReset--vs-t--reset!
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:bb80fdef30dbfaf2a7613ed9e2fd845e8ba73e68c88aff8cbc295754bcd51aa1 36
+module value value.wasm sha256:ef3d0e3b18b7bb0f70b430b239bb5b137ef1192620035dced3fe3b0677ded26a 412 kind=2
+module meta meta.wasm sha256:1eb47c45389fd17e228dcfcd0afd89b229058d222998260276d37c9a032847a1 416 kind=0
+module meta.1 meta.1.wasm sha256:1385eb33b9abcd523a913814987f0561cb385a8d13241250303c265064242665 489 kind=0
+module meta.2 meta.2.wasm sha256:b69f3d86ad12d271acd1e8b77d105aaf02fe627e9ee4a29bbfc3a6744e16e8c3 454 kind=0
+module meta.3 meta.3.wasm sha256:f7f7f1cdc860b7be5ff628674a93216f96d33e46156a10285ac9171121a429a1 650 kind=0
+leaf value 0 "eve.core/IReset--vs-t--reset!"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/IReset--vs-t--reset!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/IReset--vs-t--reset!"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-3f55ae01f1f58c12"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.core/IReset"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-reset!"
+leaf meta.2 3 "eve.core/IReset--vs-t--reset!"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.core/-reset!"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.core"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-reset!"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "\x01a1__"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.net.aes/sub-shift
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:d000c6a4c1d6d6c276d6843ed93830bda2c8417a729928f7c5df2d71e30f0fc9 83
 module meta meta.wasm sha256:d0110f6c8ea7684aac73c463068c1d4906d33f76bba5e382d3c0fa2293642157 698 kind=0
+module fn fn.wasm sha256:32326089e5e971b9bb24a8bf9a0432186a4e38d2361cdd35d91053711a9d8ff6 419 kind=1 arity=65
 leaf meta 0 "eve.net.aes/sub-shift"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,8 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-26d2c64852dc7e5b"
+leaf fn 1 "range"
+leaf fn 2 "mapv"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

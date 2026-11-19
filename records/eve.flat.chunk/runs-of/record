@@ -3,6 +3,7 @@ name eve.flat.chunk/runs-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ffcbdd04ae9af3f1c3bad4d7e5f67d98bb5641ce719eada36dbf21751cd044eb 293
 module meta meta.wasm sha256:a154987e383276cb5731df6c9e99c156a4972353ec1dae261a478fa7e6f8d956 803 kind=0
+module fn fn.wasm sha256:5c7a28b33b4139274c8a007195bd2267d2496410e0428cdf36185e093ac9ed16 418 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/runs-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,7 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-75ada5317aba7510"
+leaf fn 1 "reduce"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

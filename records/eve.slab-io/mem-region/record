@@ -3,6 +3,7 @@ name eve.slab-io/mem-region
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:066b8c1757ef964a53b1e72e6755c1653fbd4b28c21e8cdf03c6c058a6f5fb45 92
 module meta meta.wasm sha256:5b9bf5ee0441e44a554c6509d40cb5bfaa3784eb0d997fd806f4005d8d59a997 674 kind=0
+module fn fn.wasm sha256:ce4c4d33c2a20fca75cf5a0cd3b89be5b333b3f189dadbce974acb69380fc550 1006 kind=1 arity=67
 leaf meta 0 "eve.slab-io/mem-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,6 +19,14 @@ leaf meta 11 "\x01f"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "eve.slab-io/domains"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "nth"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-mem-region"
 inline eve.slab-io/domain-ctx
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

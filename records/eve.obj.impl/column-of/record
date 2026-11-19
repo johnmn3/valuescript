@@ -3,6 +3,7 @@ name eve.obj.impl/column-of
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:a46ec3b976c1fccf5a4706647cf76c05de902e444e08f7b87d140683b90c24a9 125
 module meta meta.wasm sha256:8b4740d09db6df828280274058f2a41537e5c9146b2ab75930248c1c0531007b 753 kind=0
+module fn fn.wasm sha256:7e307cb0c4f517509b86aa4732ec1fd1c76c6f0ec007fdd1beb97a3c8679f922 462 kind=1 arity=66
 leaf meta 0 "eve.obj.impl/column-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,11 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "nth"
+leaf fn 4 "get"
 inline eve.obj.impl/-obj-array-parts
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

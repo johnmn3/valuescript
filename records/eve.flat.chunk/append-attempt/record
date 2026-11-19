@@ -3,6 +3,7 @@ name eve.flat.chunk/append-attempt
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:667df0cf20582ca1964624184373078373c71e602dd0f9ddc9eca2b9af48452b 342
 module meta meta.wasm sha256:a65260cf8bcc96229a2ad978fc4c2317039722cbbf175b7c7519d62e9738483a 865 kind=0
+module fn fn.wasm sha256:d3ebdd4cc38fb331cd1f77a8fa3647245364518d3dc6f7da107a2e92f3fbafab 483 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/append-attempt"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,8 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-b313bb77d5ca56a8"
+leaf fn 1 "clo-2191e296517a5bb1"
+leaf fn 2 "try-runtime"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

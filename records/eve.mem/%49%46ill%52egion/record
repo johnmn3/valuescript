@@ -6,11 +6,6 @@ module value value.wasm sha256:668299a048886613c8d411e01e8bc79b7895bcb99a6df8774
 module meta meta.wasm sha256:c5160009e12bfd143d5703bb7ab637c3aea19f6e87ad037a1c48853efb5ec8a0 406 kind=0
 module meta.1 meta.1.wasm sha256:fcd19801fc226b9b7cfe416ef4cd0a8b145854a878269d44490ed32483328902 669 kind=0
 module meta.2 meta.2.wasm sha256:51a19f9aaa023adbdf9da23c5a4fc22c9100a383a3d66d9f7b16311e2abe000d 655 kind=0
-module value.1 value.1.wasm sha256:0df25d4ead4b1c63b7c8ac00dafd25b18ae6806ab745b03e402de05e4e0a463a 419 kind=2 fname=eve.mem%2f%49%46ill%52egion--vs-t--fill-i32%21
-module meta.3 meta.3.wasm sha256:d16d8d0e59ac5e1d41f31728bd1f324c942ccc81620be888ee6204ea2a55bd11 423 kind=0
-module meta.4 meta.4.wasm sha256:7dea85c7443f9a037158c00257eee4fe65973c8388806b4b24da0255b67e91b0 468 kind=0
-module meta.5 meta.5.wasm sha256:bf08eef8ec5107bc30ab58b476349042067cb02872a1d800accbc10105bde021 468 kind=0
-module meta.6 meta.6.wasm sha256:964eee0f7e0dce3027d0e4199aaa1d3eccc4700e0d934b339742f44e9e05c141 693 kind=0
 leaf value 0 "eve.mem/IFillRegion"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,37 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.mem/IFillRegion--vs-t--fill-i32!"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.mem/IFillRegion--vs-t--fill-i32!"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.mem/IFillRegion--vs-t--fill-i32!"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-ec8b24ff4f89eaf6"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.mem/IFillRegion"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-fill-i32!"
-leaf meta.5 3 "eve.mem/IFillRegion--vs-t--fill-i32!"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.mem/-fill-i32!"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.mem"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-fill-i32!"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "\x01a1__"
-leaf meta.6 11 "\x01a2__"
-leaf meta.6 12 "\x01a3__"
-leaf meta.6 13 "list"
-leaf meta.6 14 "merge"
-leaf meta.6 15 "vs.core/prog-h-def-meta!"
 inline eve.mem/IFillRegion--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

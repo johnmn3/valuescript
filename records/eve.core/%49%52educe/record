@@ -6,11 +6,6 @@ module value value.wasm sha256:156ab5508d0aa5c3dfcabe2729f981a06d609ef9eadce643b
 module meta meta.wasm sha256:d733faf3eb16bb71e9d124f7d88ed5ac886fde05b0a7574a448710d3b839da30 403 kind=0
 module meta.1 meta.1.wasm sha256:673e7e35f179561d8684ffedede69b81eadc024159a1e8d8538951c7bf0b3bcd 663 kind=0
 module meta.2 meta.2.wasm sha256:be040645b7d80c3321bb2f7da42df827d1717bc15518ca3ba922d5b95a22dc6b 649 kind=0
-module value.1 value.1.wasm sha256:bd4d9d71658059ae4d3115f48b7d7d4abe69f5795b079a109d4ba398ec74e1cf 413 kind=2 fname=eve.core%2f%49%52educe--vs-t--reduce
-module meta.3 meta.3.wasm sha256:0e136b645675e97e6b633a2799497d7f99c7221c5bf99508c0a89d1926bf0e61 417 kind=0
-module meta.4 meta.4.wasm sha256:6001e0a5662721e1c591b3b15873bed7713ce7583096aa66179693a5391dbc00 595 kind=0
-module meta.5 meta.5.wasm sha256:79d4ccd424ec562a85a3687d56b7132b8ad94a61bd8b41c9c608e90c11abf7b8 456 kind=0
-module meta.6 meta.6.wasm sha256:77b96cf6fc911157c946495143cac87107944edab672e03e83b18b357ff2f2b6 693 kind=0
 leaf value 0 "eve.core/IReduce"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,39 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.core/IReduce--vs-t--reduce"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.core/IReduce--vs-t--reduce"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.core/IReduce--vs-t--reduce"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-d21f45a18369aae0"
-leaf meta.4 3 "clo-e5c480d3e5a9d0f4"
-leaf meta.4 4 "cons"
-leaf meta.4 5 "make-arity-fn"
-leaf meta.4 6 "aset"
-leaf meta.5 0 "eve.core/IReduce"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-reduce"
-leaf meta.5 3 "eve.core/IReduce--vs-t--reduce"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.core/-reduce"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.core"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-reduce"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "\x01a1__"
-leaf meta.6 11 "\x01a2__"
-leaf meta.6 12 "list"
-leaf meta.6 13 "merge"
-leaf meta.6 14 "vs.core/prog-h-def-meta!"
 inline eve.core/IReduce--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

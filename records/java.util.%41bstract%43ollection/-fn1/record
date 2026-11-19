@@ -1,0 +1,9 @@
+vs-record 1
+name java.util.AbstractCollection/-fn1
+source src/java/util/AbstractCollection.vs
+span sha256:aa461ee1060aa742e7bbb5f2281b3adf0b6cef2632e3a43433cf4b1ac146be12 59
+module fn fn.wasm sha256:0e6746b219e187a3c1780824e1ae518e26a79d3cff7a6f188d81bc119bb52d23 485 kind=1 arity=67
+leaf fn 0 "fn?"
+leaf fn 1 "vs.interop/invoke"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

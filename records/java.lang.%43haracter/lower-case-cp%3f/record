@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Character/lower-case-cp?
+source src/java/lang/Character.vs
+span sha256:8436fe6647d42e170cff9eae839c917878c66e6a0e15b505c75a78cfd3f0c5ef 92
+module fn fn.wasm sha256:59bb43744e0d59a731534304f2cbf0a90ab1f6a467c971c2599952f4e4277736 813 kind=1 arity=65
+leaf fn 0 "java.lang.Character/upper-cp"
+leaf fn 1 "values-not-equal"
+leaf fn 2 "values-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

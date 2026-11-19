@@ -3,6 +3,10 @@ name eve.atom/notify-watchers!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c78b25fa659ed42c5dd994292456b66373113d772d6031c44efb9abb0023f358 644
 module meta meta.wasm sha256:7f69bfbcec43535eeaf3b50f27e742a67fd0237f0d8befdaa6b01973dd4c2d5f 1169 kind=0
+module value value.wasm sha256:7841de9d523abc42fbc142e70477a4e26bc2eebbcba6ce075326f6df6e2fae0f 399 kind=2
+module meta.1 meta.1.wasm sha256:514aa6bb02e353743ad907d4b46789269252758dd6b5efec64b091324c215dc5 624 kind=0
+module fn fn.wasm sha256:c718248cb7f7bafa1383d83007b294d3cf6059f7bb941cb33336db0be6b4bc00 1470 kind=1 arity=68
+module clo-74e44208da5af8cf clo-74e44208da5af8cf.wasm sha256:f407ee2780f24ac02e5ecfc73def9d72e3ff20db11f525122773d92c419e5c46 1071 kind=1 cid=clo-74e44208da5af8cf capc=3 argc=1 arity=68
 leaf meta 0 "eve.atom/notify-watchers!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,8 +27,44 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.atom/notify-watchers!"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.atom/notify-watchers!"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.atom"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01notify-watchers!"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/MmapAtom--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--1739884453"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 6 "\x02:watches"
+leaf fn 7 "get"
+leaf fn 8 "deref"
+leaf fn 9 "seq"
+leaf fn 10 "first"
+leaf fn 11 "nth"
+leaf fn 12 "apply"
+leaf fn 13 "next"
+leaf fn 14 "eve.atom/watch-notify-listeners"
+leaf clo-74e44208da5af8cf 0 "vs.core/rt-kvmap-own"
+leaf clo-74e44208da5af8cf 1 "eve.core/ILookup--vs-t--lookup"
+leaf clo-74e44208da5af8cf 2 "lookup-value"
+leaf clo-74e44208da5af8cf 3 "vs.core/rt-ptab-fn"
+leaf clo-74e44208da5af8cf 4 "some?"
+leaf clo-74e44208da5af8cf 5 "vreset!"
+leaf clo-74e44208da5af8cf 6 "eve.core/assoc"
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/fire-watches!
 inline eve.atom/watches-for
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

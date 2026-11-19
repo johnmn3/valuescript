@@ -1,8 +1,24 @@
 vs-record 1
 name eve.deftype-proto.alloc/ctx-free!
-source vendor/eve/src/eve/atom.cljc
-span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+module value value.wasm sha256:1cb073ac01a822164a9f3111cf22565869599ec08ae2deb42b3f515df6c5c28b 407 kind=2
+module meta meta.wasm sha256:02a75a7b7f37638b9791f756781df12d2a0433357a9fc01fcb6c792af60bf78b 640 kind=0
 module fn fn.wasm sha256:c216602b14dec489f98f2c7a303a9d3fb2cf7a3c5896ce5c760d5f986116b5fa 10287 kind=1 arity=66
+leaf value 0 "eve.deftype-proto.alloc/ctx-free!"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.alloc/ctx-free!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ctx-free!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay--613944556"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:regions"

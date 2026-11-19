@@ -3,6 +3,7 @@ name eve.atom/journal-flush!
 source vendor/eve/src/eve/atom.cljc
 span sha256:46035826d4e98e2124885a2ea1c0c463a4d6b52ceef1264d6e99f945522ffdb6 3836
 module meta meta.wasm sha256:b3cb55348386e031cc4afc6da619a4270c82a1d8bc109fb5d22951b1d913bed6 1415 kind=0
+module fn fn.wasm sha256:35b339d196d5780fb65a59242c8ab78b1f093574004657573d7f84f5110c2f03 2829 kind=1 arity=66
 leaf meta 0 "eve.atom/journal-flush!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +22,40 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:journal"
+leaf fn 1 "get"
+leaf fn 2 "identity"
+leaf fn 3 "\x02:root-r"
+leaf fn 4 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf fn 5 "lookup-value"
+leaf fn 6 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 7 "vs.core/rt-ptab-call2"
+leaf fn 8 "eve.atom/*flush-timing*"
+leaf fn 9 "System/currentTimeMillis"
+leaf fn 10 "\x02:file"
+leaf fn 11 "clo-261ad128a39e74dc"
+leaf fn 12 "eve.journal-file: journal domains are not supported on this host"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+leaf fn 16 "\x02:floor"
+leaf fn 17 "deref"
+leaf fn 18 "reset!"
+leaf fn 19 "\x02:last-epoch"
+leaf fn 20 "vs.core/num-max"
+leaf fn 21 "\x02:last-flush"
+leaf fn 22 "eve.atom/*flush-log*"
+leaf fn 23 "vs.core/rt-win-open"
+leaf fn 24 "vs.core/rt-win-q1"
+leaf fn 25 "vs.core/rt-win-q2"
+leaf fn 26 "conj"
+leaf fn 27 "\x02:at"
+leaf fn 28 "\x02:ms"
+leaf fn 29 "vs.core/num-sub"
+leaf fn 30 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 31 "swap!"
 inline eve.atom/now-ms
 inline eve.journal-file/with-journal-lock
 inline eve.mem/-load-i32
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

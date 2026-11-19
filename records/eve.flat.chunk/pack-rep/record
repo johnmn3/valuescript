@@ -3,6 +3,8 @@ name eve.flat.chunk/pack-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e3aa713c3daf07ef03b9db6787e2ec8852047acbb2a5666ce665e3c5937ca7fd 304
 module meta meta.wasm sha256:3aee01277306f3044e4f3b10d59ee4b620b0758e6aa3de2f68288c6cd9277b18 913 kind=0
+module fn fn.wasm sha256:91c6577367c2a846f60a55a6bb89b6942239b97feabfb99b69fc2ad7b2dd3216 406 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:6d3a4316a8891f9dce427f8f715be9f0a534525176c9139c5dfbc95902e8fbe0 390 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/pack-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +22,9 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.chunk/scan"
+leaf fn 1 "eve.flat.chunk/build-chunk"
+leaf fn.1 0 "eve.flat.chunk/scan"
+leaf fn.1 1 "eve.flat.chunk/build-chunk"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

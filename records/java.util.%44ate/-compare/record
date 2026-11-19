@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Date/-compare
+source src/java/util/Date.vs
+span sha256:e3b78a481dc097a0814633da790f64d786826a9fabd89278cf7fc33d00887654 106
+module fn fn.wasm sha256:730c06a284ae9af2cf37c8baf6639afec0535c140af6eacf6bc3a6cba67fdcaa 623 kind=1 arity=66
+leaf fn 0 "\x02:millis"
+leaf fn 1 "get"
+leaf fn 2 "number?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

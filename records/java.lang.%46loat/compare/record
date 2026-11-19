@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Float/compare
+source src/java/lang/Float.vs
+span sha256:b9d5d1d8c10ce5b5bf1a5eaaa6d81406707f4bc073ceafe347f57f4e5ba4d303 44
+module fn fn.wasm sha256:05a04247d3ec5d5f95ba98aa7b9a1d8cd32d5e05c148106b06020a7595eac2bf 992 kind=1 arity=66
+leaf fn 0 "java.lang.Double/double-limbs"
+leaf fn 1 "nth"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

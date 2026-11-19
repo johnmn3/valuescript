@@ -3,6 +3,7 @@ name eve.flat.sister/plain-value?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:42e6884a44bb148caf629725fa2ddb33eb119bfa1e4121691165be2f4fd84103 318
 module meta meta.wasm sha256:633f4027e9a7f79590535d7bac1d2fb6b7119e530d9243c7a49f0492647e5e65 711 kind=0
+module fn fn.wasm sha256:50c77e530e910d8727da4c52e8d94cc8aaaa8c5551dcb5d411dfffee291e08c8 3261 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/plain-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,7 +19,40 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "string?"
+leaf fn 1 "number?"
+leaf fn 2 "keyword?"
+leaf fn 3 "symbol?"
+leaf fn 4 "boolean?"
+leaf fn 5 "char?"
+leaf fn 6 "clojure.lang/IPersistentCollection"
+leaf fn 7 "vs.core/prog-h-type-object"
+leaf fn 8 "map?"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "get"
+leaf fn 11 "java.lang.Class"
+leaf fn 12 "values-equal"
+leaf fn 13 "\x02:name"
+leaf fn 14 "vs.interop/class-name-of"
+leaf fn 15 "vs.interop/linearize"
+leaf fn 16 "empty?"
+leaf fn 17 "first"
+leaf fn 18 "rest"
+leaf fn 19 "identity"
+leaf fn 20 "vs.core/prog-h-vs-type"
+leaf fn 21 "/"
+leaf fn 22 "clojure.string/includes?"
+leaf fn 23 "vs.core/rt-typed-kind"
+leaf fn 24 "less-than"
+leaf fn 25 "vs.core/prog-h-struct?"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "getName"
+leaf fn 28 "vs.interop/invoke"
+leaf fn 29 "vs.core/rt-map?"
+leaf fn 30 "startsWith"
+leaf fn 31 "clojure.lang."
 inline vs.interop/class-of
 inline vs.interop/instance-of?
-layout none
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

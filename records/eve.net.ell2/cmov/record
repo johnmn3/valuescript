@@ -3,6 +3,7 @@ name eve.net.ell2/cmov
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:4bb1818fdcced184ad506d9cce10b6d16e1091c3804ad467a33daacb562f4541 56
 module meta meta.wasm sha256:737e573d02cfcf9210be1505188289bcde34fbd6271f234a6adc10982e152098 786 kind=0
+module fn fn.wasm sha256:d4606ad1bdecbc2847302bf59cc8d146d9ce99540765291ffdf40f299b4018ce 401 kind=1 arity=67
 leaf meta 0 "eve.net.ell2/cmov"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +23,5 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

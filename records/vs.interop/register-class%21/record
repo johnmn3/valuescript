@@ -1,0 +1,21 @@
+vs-record 1
+name vs.interop/register-class!
+source src/vs/interop.vs
+span sha256:26daef02c76d62ea7be30ae3ce30be47a3589edaefe180bebe44d62eaff6fd36 858
+module fn fn.wasm sha256:77c5ca37e8f0dfd3dd227db3606538464232b6596247cc22b32531fa6d741b07 771 kind=1 arity=66
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "vs.interop/registry"
+leaf fn 4 "lookup-value"
+leaf fn 5 "clo-e5ce8de6f62b11f5"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 7 "vs.interop/-chains"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.interop/-methods"
+leaf fn 11 "\x02:vs-type"
+leaf fn 12 "java.lang.Class"
+leaf fn 13 "\x02:name"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

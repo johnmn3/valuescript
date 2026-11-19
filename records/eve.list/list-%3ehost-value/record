@@ -3,6 +3,7 @@ name eve.list/list->host-value
 source vendor/eve/src/eve/list.cljc
 span sha256:e2595b85993ad657b6e4bf1c6f621f59991e343eae6c37dfcdc11a8a61fe8755 495
 module meta meta.wasm sha256:30fc28bc57e52a73343876afc11634f5b6dd9cc2847771d6ac4d940260a3d9a9 912 kind=0
+module fn fn.wasm sha256:e6ea747bb0cc71c485f980ae3a5a8c89b5da0dd7964717e9c7a6b9e6a43f10b6 9524 kind=1 arity=66
 leaf meta 0 "eve.list/list->host-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +22,42 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.list/LIST_CNT_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "number?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "identity"
+leaf fn 12 "eve.list/LIST_HEAD_OFFSET"
+leaf fn 13 "nth"
+leaf fn 14 "transient"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 17 "=="
+leaf fn 18 "list"
+leaf fn 19 "persistent!"
+leaf fn 20 "apply"
+leaf fn 21 "eve.list/NODE_NEXT_OFFSET"
+leaf fn 22 "vs.core/num-ushr"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "eve.list/NODE_VLEN_OFFSET"
+leaf fn 25 "eve.list/NODE_VDATA_OFFSET"
+leaf fn 26 "byte-array"
+leaf fn 27 "vs.core/num-lt"
+leaf fn 28 "mmap/u8"
+leaf fn 29 "vs.core/num-ubyte"
+leaf fn 30 "aset"
+leaf fn 31 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 32 "eve.codec/eve-bytes->value"
+leaf fn 33 "conj!"
 inline eve.list/read-list-header
 inline eve.list/read-node-next
 inline eve.list/read-node-value
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

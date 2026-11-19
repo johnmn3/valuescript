@@ -4,50 +4,12 @@ source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0d8639af3242fd3dae83d3cd68a466cd97954c4a64ba62310285a9977225417d 30
 module value value.wasm sha256:3d9aa576bc6bc64e59b73dee54403fd4c622a1ce623ca61d441bcbfe045565b4 415 kind=2
 module meta meta.wasm sha256:c3998731596355d76383529ce80a5bdcca7925d549fd0311bc5c6735e0f4ecda 410 kind=0
-module value.1 value.1.wasm sha256:75b64b3252d15197f52bae15c34b74bc81b5ed15dd8480eb24b23e6e18d9b0e2 478 kind=2 fname=eve.flat.chunk%2f%42ytes%56al--vs-shape
-module meta.1 meta.1.wasm sha256:04e385260947615cf05409fe9f3edc3de2274085be7c33c74315babaef286904 420 kind=0
-module meta.2 meta.2.wasm sha256:7a286e0ef4c3f2d3c157eda323484ec9360c208a41db9c7aa547091ee59ac3af 659 kind=0
-module meta.3 meta.3.wasm sha256:f73f3d08ebf60122be1849a6b9a6a922b8bd7b3454dffde8d997c3e3f68dad3e 647 kind=0
 leaf value 0 "eve.flat.chunk/BytesVal"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/BytesVal"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf value.1 0 "eve.flat.chunk/BytesVal--vs-shape"
-leaf value.1 1 "eve.flat.chunk/BytesVal"
-leaf value.1 2 "bs"
-leaf value.1 3 "vs.core/prog-h-type-shape!"
-leaf value.1 4 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/BytesVal--vs-shape"
-leaf meta.1 1 "vs.core/rt-var-of"
-leaf meta.1 2 "vs.core/prog-h-def-var!"
-leaf meta.2 0 "eve.flat.chunk/BytesVal--vs-new"
-leaf meta.2 1 "vs.core/rt-var-of-fn"
-leaf meta.2 2 "\x02:ns"
-leaf meta.2 3 "eve.flat.chunk"
-leaf meta.2 4 "vs.core/rt-ns-of"
-leaf meta.2 5 "\x02:name"
-leaf meta.2 6 "\x01BytesVal--vs-new"
-leaf meta.2 7 "vs.core/rt-kvmap-own"
-leaf meta.2 8 "\x02:arglists"
-leaf meta.2 9 "\x01bs"
-leaf meta.2 10 "list"
-leaf meta.2 11 "merge"
-leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf meta.3 0 "eve.flat.chunk/->BytesVal"
-leaf meta.3 1 "vs.core/rt-var-of-fn"
-leaf meta.3 2 "\x02:ns"
-leaf meta.3 3 "eve.flat.chunk"
-leaf meta.3 4 "vs.core/rt-ns-of"
-leaf meta.3 5 "\x02:name"
-leaf meta.3 6 "\x01->BytesVal"
-leaf meta.3 7 "vs.core/rt-kvmap-own"
-leaf meta.3 8 "\x02:arglists"
-leaf meta.3 9 "\x01bs"
-leaf meta.3 10 "list"
-leaf meta.3 11 "merge"
-leaf meta.3 12 "vs.core/prog-h-def-meta!"
 inline eve.flat.chunk/BytesVal--vs-new
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

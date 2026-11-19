@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.Number/parse-integral
+source src/java/lang/Number.vs
+span sha256:67ba737eafc6ba52a11daa98c6fb653b1175158c30d57680c01084e607ceb5a0 1189
+module fn fn.wasm sha256:c9ff11bd5b27350cf97cceaccf1b91af185ef555ec451fe918b242f3e11437d9 5514 kind=1 arity=70
+leaf fn 0 "int"
+leaf fn 1 "lookup-value"
+leaf fn 2 "mapv"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "java.lang.Number/two32"
+leaf fn 7 "less-than"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "less-or-equal"
+leaf fn 11 "java.lang.Character/digit-zeros"
+leaf fn 12 "identity"
+leaf fn 13 "quot"
+leaf fn 14 "greater-than"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

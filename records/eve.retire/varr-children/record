@@ -3,6 +3,7 @@ name eve.retire/varr-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:4e0e8f2b947efa6b0121377115a307b5c805d47901b05a86edc9047a548c9582 570
 module meta meta.wasm sha256:a21579e7647574ef318531e415d8723bb2eea94ca545a836cdc11aa8daa4bb88 850 kind=0
+module fn fn.wasm sha256:c754a8aee9758061fe445044e6d6803fde95133cb3bc82f47e628c2a2a011c30 8516 kind=1 arity=66
 leaf meta 0 "eve.retire/varr-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +22,26 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "vs.core/num-zero?"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "=="
+leaf fn 11 "mmap/u8"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "identity"
+leaf fn 15 "\x02:val"
+leaf fn 16 "conj"
+leaf fn 17 "\x02:vblock"
+leaf fn 18 "vs.core/num-ushr"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

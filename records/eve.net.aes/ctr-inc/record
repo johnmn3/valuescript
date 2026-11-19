@@ -3,6 +3,7 @@ name eve.net.aes/ctr-inc
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:8ff2927c8669a4a0e759d615bdbca2099f0217d769fc636c5f585368822ccf76 153
 module meta meta.wasm sha256:fb44defa4309550b35c15de19aa48a6a55950d4728b7b78254abea3b85939544 695 kind=0
+module fn fn.wasm sha256:745afce618ba01a919df8e69b6ef2315ef885a90ac08a5d785af5fae6cab353e 1249 kind=1 arity=65
 leaf meta 0 "eve.net.aes/ctr-inc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,12 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "nth"
+leaf fn 2 "vs.core/num-inc"
+leaf fn 3 "vs.core/num-mod"
+leaf fn 4 "assoc"
+leaf fn 5 "vs.core/num-zero?"
+leaf fn 6 "vs.core/num-dec"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

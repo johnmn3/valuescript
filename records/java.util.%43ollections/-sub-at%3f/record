@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.Collections/-sub-at?
+source src/java/util/Collections.vs
+span sha256:1c31cc7e960a8567604cb09469622fab7351f0d12b1a2c70ce6f0203fe7a2165 122
+module fn fn.wasm sha256:eb52e70fea6fa7d1d9a44da28a07daf4202d0633b30ca96d6df421eabf1b6d6e 486 kind=1 arity=67
+leaf fn 0 "true?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-825ae72df15ab6ae"
+leaf fn 3 "count"
+leaf fn 4 "range"
+leaf fn 5 "map"
+leaf fn 6 "every?"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

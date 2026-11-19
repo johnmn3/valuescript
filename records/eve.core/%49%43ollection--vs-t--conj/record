@@ -1,0 +1,40 @@
+vs-record 1
+name eve.core/ICollection--vs-t--conj
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:acbf447fea2871d7cc37320e1d757bea5fbd88fcb7fe5fcd6cfdf256754ffdc1 42
+module value value.wasm sha256:695b1ff81eefcb135486b9d2d772be513fe68e71136e7936ec42bec540760fcf 415 kind=2
+module meta meta.wasm sha256:a11fbadd9289ed3b377fd8a2740278cd026019b33dcd60966a17b0cd1ed34ec6 419 kind=0
+module meta.1 meta.1.wasm sha256:3a1e87c4174f980b5bdb9d89b23e013c899b833dc16003d9b35ed1a6894f91b1 492 kind=0
+module meta.2 meta.2.wasm sha256:2ba78c170e48ff97eb795cafa2a4f2a14d5c770e725ffa2194e318308f1122b4 460 kind=0
+module meta.3 meta.3.wasm sha256:804412b5863617fa82d2ece4f7b263c3e0ce0201d9eaccac0d2e32de796fcba1 646 kind=0
+leaf value 0 "eve.core/ICollection--vs-t--conj"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/ICollection--vs-t--conj"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/ICollection--vs-t--conj"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-2bf9f74e0b125908"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.core/ICollection"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-conj"
+leaf meta.2 3 "eve.core/ICollection--vs-t--conj"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.core/-conj"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.core"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-conj"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "\x01a1__"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

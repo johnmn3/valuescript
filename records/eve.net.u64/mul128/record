@@ -3,6 +3,7 @@ name eve.net.u64/mul128
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:968c4a8d9531351d994938104f70fd26b297c0a387617c2b217d112233187aa6 477
 module meta meta.wasm sha256:71607699ff7875488bc52a87cd80b7dcf8e65ae2bf30030069e5eb4667b8a893 827 kind=0
+module fn fn.wasm sha256:d0337e5ce049f395e82877c9a381d25321550e6b4ae34fb3b494b0284440d3a4 1611 kind=1 arity=66
 leaf meta 0 "eve.net.u64/mul128"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,6 +23,14 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "eve.net.u64/TWO16"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-quot"
+leaf fn 4 "vs.core/num-mod"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "eve.net.u64/TWO32"
 inline eve.net.u64/mul32
 inline eve.net.u64/u32
 layout none

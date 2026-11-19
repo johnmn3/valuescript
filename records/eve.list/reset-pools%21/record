@@ -3,6 +3,7 @@ name eve.list/reset-pools!
 source vendor/eve/src/eve/list.cljc
 span sha256:e680e7d43345fc0156423018b2aab4f1f93a2b201117f3e73d46fb9288210ae6 26
 module meta meta.wasm sha256:1bd8db62ab7db1e33901ad8bb1e8a9889ab9b8c63ab4ee3539775dc95a5e33be 622 kind=0
+module fn fn.wasm sha256:5e8f1e71bcfc9a1b225cee7c5e37d9dcca171e755ac9749f89b16d7f454a4218 329 kind=1 arity=64
 leaf meta 0 "eve.list/reset-pools!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

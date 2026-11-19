@@ -25,6 +25,9 @@ module meta.18 meta.18.wasm sha256:8d87813b34e6f661752ca359ea122adfb68b50822df2f
 module meta.19 meta.19.wasm sha256:eb272c5b1accd4da2bfd71814363d1b3fc266e989de51648d12bfba60b347cf0 499 kind=0
 module meta.20 meta.20.wasm sha256:97e5da5b5ac77a40c5bf4d9f0e02a3c66ea76a2afabca7464cde0d5c6efad236 787 kind=0
 module meta.21 meta.21.wasm sha256:e5a543c8e2e73fdf37a4b50d58a6da18fe2527e7d052347784d36f9a3cc8252e 1285 kind=0
+module meta.22 meta.22.wasm sha256:70e49e2f1c4bb806d0427f57ef7dd45efb23ba5a710089732b08040d92b72659 743 kind=0
+module meta.23 meta.23.wasm sha256:c0c2607f73652e916e3fd1622b570122915054553637a311febfc60d2d1bee4a 491 kind=0
+module meta.24 meta.24.wasm sha256:0c58c3ca1e860d5a91276b89c9dcc16a544390d2c07b09daf007f61a2f29ca5b 642 kind=0
 leaf value 0 "eve.vec/TransientEveVector"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -268,6 +271,39 @@ leaf meta.21 29 "clo-193fc8ec79e9e287"
 leaf meta.21 30 "vs.core/rt-kvmap-own"
 leaf meta.21 31 "zipmap"
 leaf meta.21 32 "vs.interop/register-class!"
+leaf meta.22 0 "eve.vec/->TransientEveVector"
+leaf meta.22 1 "make-fn-value"
+leaf meta.22 2 "identity"
+leaf meta.22 3 "eve.vec/TransientEveVector"
+leaf meta.22 4 "\x01eve.vec\x00TransientEveVector"
+leaf meta.22 5 "clo-20f0e5a4427d1d17"
+leaf meta.22 6 "\x02:mode"
+leaf meta.22 7 "\x02:protocol"
+leaf meta.22 8 "\x02:method"
+leaf meta.22 9 "\x02:field-map"
+leaf meta.22 10 "\x01IPrintWithWriter"
+leaf meta.22 11 "\x01-pr-writer"
+leaf meta.22 12 "zipmap"
+leaf meta.22 13 "eve.type-readers/register!"
+leaf meta.23 0 "eve.vec/TransientEveVector"
+leaf meta.23 1 "lookup-value"
+leaf meta.23 2 "\x02:storage"
+leaf meta.23 3 "\x02:process-local"
+leaf meta.23 4 "zipmap"
+leaf meta.23 5 "eve.deftype.registry/register-host-type!"
+leaf meta.24 0 "eve.vec/->transient-vec"
+leaf meta.24 1 "vs.core/rt-var-of-fn"
+leaf meta.24 2 "\x02:ns"
+leaf meta.24 3 "eve.vec"
+leaf meta.24 4 "vs.core/rt-ns-of"
+leaf meta.24 5 "\x02:name"
+leaf meta.24 6 "\x01->transient-vec"
+leaf meta.24 7 "vs.core/rt-kvmap-own"
+leaf meta.24 8 "\x02:arglists"
+leaf meta.24 9 "\x01v"
+leaf meta.24 10 "list"
+leaf meta.24 11 "merge"
+leaf meta.24 12 "vs.core/prog-h-def-meta!"
 inline eve.core/count
 inline eve.core/get
 inline eve.core/nth

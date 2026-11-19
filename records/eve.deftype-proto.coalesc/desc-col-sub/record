@@ -3,6 +3,7 @@ name eve.deftype-proto.coalesc/desc-col-sub
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:6dba885a2e1e8dfe895b48b3f264049901b3c1c2003114fe4a3d43c76c8da430 148
 module meta meta.wasm sha256:ad65db41d78e7497d6560f96fef472317aec7c422512f666a94fde12db817fa7 848 kind=0
+module fn fn.wasm sha256:3bbf668694b736ff3d34ff6e94e12d826d8989a36f46498267f01e7323ea68eb 498 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.coalesc/desc-col-sub"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,8 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
+leaf fn 1 "lookup-value"
+leaf fn 2 "=="
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

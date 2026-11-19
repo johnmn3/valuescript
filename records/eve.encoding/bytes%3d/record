@@ -3,6 +3,7 @@ name eve.encoding/bytes=
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:c7395966099b37b671174d72dfc6b3bd4eb98cb3fe26972f040debce40b818ad 170
 module meta meta.wasm sha256:707ab286527140e8e42ab8c3523dce4463f49bf0be01c10f24798aa4a5bae2ed 650 kind=0
+module fn fn.wasm sha256:bb365dd90179d1ef39faaa634a5e2633b153170f11408da9245c7c5262353f31 980 kind=1 arity=66
 leaf meta 0 "eve.encoding/bytes="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +18,12 @@ leaf meta 10 "\x01b"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "alength"
+leaf fn 1 "=="
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "aget"
+leaf fn 5 "vs.core/num-not-equals"
+leaf fn 6 "vs.core/num-inc"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

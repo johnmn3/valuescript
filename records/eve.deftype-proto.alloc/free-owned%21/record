@@ -3,6 +3,7 @@ name eve.deftype-proto.alloc/free-owned!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:0175f15d4511fe94267d213940b38dd31f5cb91e0185809b1e2519322f9b32f4 600
 module meta meta.wasm sha256:9412495190f3712be2213ca87d1b3072790c1f2b3fa3aa3ca184e8007a596d58 1056 kind=0
+module fn fn.wasm sha256:3a9067ff7b9b578c204066a2c6862e87fc40e4baeb579314ffca1a8a8ff90680 3058 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/free-owned!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,31 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:vs-lay--1679067756"
+leaf fn 6 "vs.core/rt-slot-ref"
+leaf fn 7 "\x02:keep"
+leaf fn 8 "vs.core/rt-field"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:log"
+leaf fn 11 "seq"
+leaf fn 12 "first"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-band"
+leaf fn 16 "contains?"
+leaf fn 17 "number?"
+leaf fn 18 "eve.slab-io/domains"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "mmap/i32"
+leaf fn 21 "nth"
+leaf fn 22 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 23 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 24 "next"
 inline eve.slab-io/free!
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

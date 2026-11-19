@@ -3,6 +3,7 @@ name eve.net.ell2/fe-of-int
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:48d778ce6ce10200d1523d65dca3e74631db0b0da07b7a2432e85fdb1d6d8bfe 46
 module meta meta.wasm sha256:3910c6891259737fa25531e42febdd3ae6b66fe94d35af8c188a9271a5d8d9bf 640 kind=0
+module fn fn.wasm sha256:6f1e95de57c01ef549f41a014a89177fd3f92d617e677bbf40ec81c54900640b 1872 kind=1 arity=65
 leaf meta 0 "eve.net.ell2/fe-of-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,7 +17,23 @@ leaf meta 9 "\x01n"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-zero?"
+leaf fn 1 "eve.net.bignum/BASE"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-quot"
+leaf fn 4 "vs.core/num-mod"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/rt-supersede"
+leaf fn 7 "vector?"
+leaf fn 8 "into"
+leaf fn 9 "vec"
+leaf fn 10 "seq"
+leaf fn 11 "peek"
+leaf fn 12 "pop"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "repeat"
 inline eve.net.bignum/from-int
 inline eve.net.ell2/limbs16
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

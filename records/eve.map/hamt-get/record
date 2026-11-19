@@ -3,6 +3,7 @@ name eve.map/hamt-get
 source vendor/eve/src/eve/map.cljc
 span sha256:cb89be69efe16d5d3856b18ca2604e33ddfa1842f247190f7da4346e9b96b238 1722
 module meta meta.wasm sha256:822c1ea6dcca61397579ad74913355ac538a8793ca3aa829b5018f9d281b72ec 1896 kind=0
+module fn fn.wasm sha256:2b23e14092441acf97ab7bd987d0c7f88d84dd60e341ee422e3650ae26a615d1 3854 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +24,32 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "keyword?"
+leaf fn 2 "eve.map/key-memo"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "get"
+leaf fn 6 "eve.codec/value->eve-bytes"
+leaf fn 7 "eve.hamt-util/portable-hash-bytes"
+leaf fn 8 "eve.map/KEY-MEMO-MAX"
+leaf fn 9 "eve.encoding/cache-put!"
+leaf fn 10 "eve.map/NIL_OFFSET"
+leaf fn 11 "=="
+leaf fn 12 "vs.core/prog-h-vs-type"
+leaf fn 13 "eve.deftype-proto.alloc/JvmSlabCtx"
+leaf fn 14 "vs.core/prog-h-type-key"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 17 "\x02:vs-lay--1679067756"
+leaf fn 18 "vs.core/rt-slot-ref"
+leaf fn 19 "\x02:inner"
+leaf fn 20 "vs.core/rt-field"
+leaf fn 21 "some?"
+leaf fn 22 "eve.map/hamt-get-view"
+leaf fn 23 "eve.map/hamt-get-words"
+leaf fn 24 "vs.core/num-long"
 inline eve.deftype-proto.alloc/node-viewable?
 inline eve.map/key-bytes+hash
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

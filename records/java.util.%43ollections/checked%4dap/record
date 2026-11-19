@@ -1,0 +1,7 @@
+vs-record 1
+name java.util.Collections/checkedMap
+source src/java/util/Collections.vs
+span sha256:9d5a838fb40db9cb7ac04cb2645ac6c8e1dfae6eba6fc8a10781f31b281519fd 29
+module fn fn.wasm sha256:84db93f8bc2ac4c21fb11bdc9d0672b31061f5fbefebf5bf0a09c8d913c9a34b 313 kind=1 arity=67
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

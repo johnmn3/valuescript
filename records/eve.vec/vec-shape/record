@@ -3,6 +3,7 @@ name eve.vec/vec-shape
 source vendor/eve/src/eve/vec.cljc
 span sha256:6db8d24425e420d9eb89aed6201ec431d6ee82a8fcade1c57f99930dc10384aa 495
 module meta meta.wasm sha256:529f6f75523fd21d3800e6d6fddf5ad27ca62e02b9e9debe63da4cc68a8e3efe 867 kind=0
+module fn fn.wasm sha256:bf55ff5e3011e6b52da5de15b3409241ffa4a93d320e8bf2d112085c9c934ce6 9298 kind=1 arity=66
 leaf meta 0 "eve.vec/vec-shape"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +22,29 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.vec/SABVECROOT_CNT_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "number?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "eve.vec/SABVECROOT_SHIFT_OFFSET"
+leaf fn 12 "identity"
+leaf fn 13 "eve.vec/SABVECROOT_ROOT_OFFSET"
+leaf fn 14 "eve.vec/SABVECROOT_TAIL_OFFSET"
+leaf fn 15 "eve.vec/SABVECROOT_TAIL_LEN_OFFSET"
+leaf fn 16 "eve.vec/NODE_SIZE"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/num-dec"
+leaf fn 19 "eve.vec/SHIFT_STEP"
+leaf fn 20 "vs.core/num-ushr"
+leaf fn 21 "vs.core/num-shl"
 inline eve.slab-io/read-i32
 inline eve.vec/tail-offset-calc
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.deftype.slab-runtime/ref-stored!
 source vendor/eve/src/eve/deftype/slab_runtime.cljc
 span sha256:88b77f3137a5c030bcc60a92401faaa13c81c21fc1f585a982643c6dfc1d7420 293
 module meta meta.wasm sha256:3c8331c96365ede678542c444d3e2e326d22da37e75b1f8619c899b1bf7330ca 1005 kind=0
+module fn fn.wasm sha256:8fe23924a452c421e5f9587ee7c0a8b75158f80fb91b2fe33adab638f3cbd95b 355 kind=1 arity=69
 leaf meta 0 "eve.deftype.slab-runtime/ref-stored!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +24,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.tally/store!"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

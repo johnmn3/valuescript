@@ -3,6 +3,7 @@ name eve.map/serialize-val-bytes
 source vendor/eve/src/eve/map.cljc
 span sha256:62a625219991186b47fb73d9874e1f3d00cc248717b39147ceb66dbf32b9833a 161
 module meta meta.wasm sha256:bdf87ba4d1d51224edb26e8fae0c37d1047dfdbefbfe4c8b23bd44588547a461 862 kind=0
+module fn fn.wasm sha256:bbf07128d85d39587af768c2562e696d369992b7fd16b57c8cb6806b40981e8e 363 kind=1 arity=66
 leaf meta 0 "eve.map/serialize-val-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,7 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/value+sio->eve-bytes"
 inline eve.codec/encode-val
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

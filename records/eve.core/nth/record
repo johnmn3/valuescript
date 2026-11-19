@@ -3,6 +3,10 @@ name eve.core/nth
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:178ab20528452cb8bdefc8f5f3d6bc9f581ddc5e9999eca3e5ee86d97aa21062 80
 module meta meta.wasm sha256:bee3e6b69e641336981276da8a7471e11087f4ab4fbc4e43964f117d1932dbf7 684 kind=0
+module value value.wasm sha256:5676df9feaea6c450220328d404d725aaa0e9460419e380a33d9cf9d9feec513 386 kind=2
+module meta.1 meta.1.wasm sha256:555d41a2b9e1d2fa0db48645e850d4ec7d15764b85a42ffa3657e81e5c422703 595 kind=0
+module fn fn.wasm sha256:642715dd7dc776a1aa3918dd971d2a1ff3a764db95377bac782ab170558c489c 566 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:91d3b2448ca22580b7c52d06b7b24d0bc2bd17e4744058b49ca545f277641006 508 kind=1 arity=67
 leaf meta 0 "eve.core/nth"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -18,6 +22,24 @@ leaf meta 11 "\x01not-found"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.core/nth"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.core/nth"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01nth"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/IIndexed--vs-t--nth"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn.1 0 "eve.core/-nth"
 inline eve.core/-nth
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

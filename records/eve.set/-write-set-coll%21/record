@@ -3,6 +3,7 @@ name eve.set/-write-set-coll!
 source vendor/eve/src/eve/set.cljc
 span sha256:b28481d69c170ef220b4abae56e9540ff454ebde3313e07ef85996cde8494e9c 1198
 module meta meta.wasm sha256:71cf0267bb04b0bde6d0959d06e45e9028e13743d2b5d86e16c1c6102aef449c 909 kind=0
+module fn fn.wasm sha256:42d1dde332508d13840240dd502c2b4ec3ad6bba2bf0a6f331317364d62bb43c 723 kind=1 arity=67
 leaf meta 0 "eve.set/-write-set-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +23,14 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "clo-ee2cfc9e2e16a6c7"
+leaf fn 1 "mapv"
+leaf fn 2 "empty?"
+leaf fn 3 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 4 "lookup-value"
+leaf fn 5 "eve.set/write-set-header!"
+leaf fn 6 "clo-40ef2117acdfa5eb"
+leaf fn 7 "reduce"
+leaf fn 8 "vs.core/char-count"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

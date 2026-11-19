@@ -1,0 +1,8 @@
+vs-record 1
+name eve.map/EveHashMap-type-id--from-header
+source vendor/eve/src/eve/map.cljc
+span sha256:0569b78d3f080783afc970ca0fbfa9b4f173d02338bd0724c37edc606fd95e47 327
+module fn fn.wasm sha256:fac9b3f8ebf91ec9d7e52933631ca705df1ad1058595515854cf782f9cdb93e7 361 kind=1 arity=66
+leaf fn 0 "eve.map/hash-map-from-header"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

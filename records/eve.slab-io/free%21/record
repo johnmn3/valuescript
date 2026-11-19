@@ -3,6 +3,7 @@ name eve.slab-io/free!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:a8acb8d4db6fb2b452e0efc7c14804cd5a7ec9398a10ba86aafa52efc25ae91f 156
 module meta meta.wasm sha256:ed941abdea8e902d8f4d35f257220272101640280d05e69d1c7f5f9b6eadf931 653 kind=0
+module fn fn.wasm sha256:9c15af060ed35015c9becccbaf0489437afd35318cfcc0d09dc32e760f74fee7 1048 kind=1 arity=66
 leaf meta 0 "eve.slab-io/free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +18,15 @@ leaf meta 10 "\x01slab-off"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "eve.slab-io/domains"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "nth"
+leaf fn 7 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.slab-io/ctx-of
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

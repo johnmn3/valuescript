@@ -1,0 +1,33 @@
+vs-record 1
+name eve.flat.chunk/class-satisfies?
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:04144bce84108b4ce2d6cb6eda7544e78d8bafd32c32a36b9173702c9b0be10c 353
+module fn fn.wasm sha256:4104461522ab5b3e569feac8c91ad9ea6de9cd2feedd13fa2a4d5d49b5106d21 1677 kind=1 arity=67
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "string?"
+leaf fn 2 "/"
+leaf fn 3 "clojure.string/includes?"
+leaf fn 4 "vs.core/rt-typed-kind"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.core/prog-h-struct?"
+leaf fn 7 "vs.core/prog-h-type-object"
+leaf fn 8 "vs.interop/class-name-of"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "java.lang.Class"
+leaf fn 11 "\x02:name"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "eve.flat.chunk/class-answers"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "\x02:eve.flat.chunk/none"
+leaf fn 17 "get"
+leaf fn 18 "identical?"
+leaf fn 19 "satisfies?"
+leaf fn 20 "boolean"
+leaf fn 21 "vs.core/rt-win-open"
+leaf fn 22 "vs.core/rt-win-q1"
+leaf fn 23 "vs.core/rt-win-q2"
+leaf fn 24 "assoc"
+leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

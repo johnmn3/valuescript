@@ -3,6 +3,7 @@ name eve.net.ell2/fpow
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:e128c4c11d870a3906e5aa8324c3d9a4c8d7617ef9f24800500bd3096713aab0 108
 module meta meta.wasm sha256:08576e98be8d9c977b5d4ac6997c7c7915768528c88c958ded4e15e128ba59c7 767 kind=0
+module fn fn.wasm sha256:c051e7d2135b23515b1228573c02a940a6ce4b7cf9095f7e94f6d0d17fc46a5b 519 kind=1 arity=67
 leaf meta 0 "eve.net.ell2/fpow"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,12 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/pack25519"
+leaf fn 1 "rseq"
+leaf fn 2 "vec"
+leaf fn 3 "eve.net.ell2/P-BE"
+leaf fn 4 "lookup-value"
+leaf fn 5 "eve.net.ed25519/unpack25519"
 inline eve.net.ell2/be->fe
 inline eve.net.ell2/fe->be
 layout none

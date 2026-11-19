@@ -3,6 +3,7 @@ name eve.net.ed25519/unpack25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:4ea8bc0284dbba5ab84940677802a493920044e399f5f4ca429eabbd59475fc3 221
 module meta meta.wasm sha256:622c540dd66c204616c42cf45bd150907494f7895056270c1deef4a3ad619a63 765 kind=0
+module fn fn.wasm sha256:8a5ab58a4f02dcbe0ec86de593801056a05eed86a8e8799da8b1223f2c20141e 494 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/unpack25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,11 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-e127da74dd194637"
+leaf fn 1 "range"
+leaf fn 2 "mapv"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-mod"
+leaf fn 5 "assoc"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

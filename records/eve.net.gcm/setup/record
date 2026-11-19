@@ -3,6 +3,7 @@ name eve.net.gcm/setup
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:dd108423de3cab4a8063370d33f228249f864c05b815da56da6098262e27a295 326
 module meta meta.wasm sha256:7df831c4811113925810edbf47ece2825e17a03a38ef1ff585a03c5bb06f3dab 728 kind=0
+module fn fn.wasm sha256:1021f95adab16443686d034fd7e3c011d7aec4e914b06de95a5257643f407902 1173 kind=1 arity=67
 leaf meta 0 "eve.net.gcm/setup"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,20 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/char-count"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "gcm: the key is 32 bytes"
+leaf fn 3 "\x02:count"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
+leaf fn 7 "gcm: the iv is 12 bytes"
+leaf fn 8 "\x02:h"
+leaf fn 9 "eve.net.gcm/ZERO-BLOCK"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vec"
+leaf fn 12 "\x02:j0"
+leaf fn 13 "into"
+leaf fn 14 "\x02:ctr1"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

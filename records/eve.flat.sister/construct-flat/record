@@ -3,6 +3,7 @@ name eve.flat.sister/construct-flat
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:b84b5c2fdbf65cce932d44c47799d632a500025bb93361c90677093299a8a799 2061
 module meta meta.wasm sha256:e7b5cb3e6aab95bf284942e31d39e6d36a40944d62cbf567b1d237e87686d4f0 1286 kind=0
+module fn fn.wasm sha256:994c22594d1f96b321bc9b882af846484c6f13bcc368cd59ffbc404776cb3e2f 1317 kind=1 arity=66
 leaf meta 0 "eve.flat.sister/construct-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,29 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.sister/descriptors"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "\x01pack-rep"
+leaf fn 5 "eve.flat.sister/chunk-var"
+leaf fn 6 "\x01open"
+leaf fn 7 "array-map"
+leaf fn 8 "clo-b33d881b28833d80"
+leaf fn 9 "\x02:fields"
+leaf fn 10 "map"
+leaf fn 11 "into"
+leaf fn 12 "\x02:fingerprint"
+leaf fn 13 "eve.flat.sister/typed-rep-of"
+leaf fn 14 "construct-flat: the flat path is unavailable on this host"
+leaf fn 15 "\x02:eve.flat/error"
+leaf fn 16 "\x02:no-flat-path"
+leaf fn 17 "\x02:type-key"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "ex-info"
+leaf fn 20 "throw-error"
+leaf fn 21 "construct-flat: the type has no flat sister registered"
+leaf fn 22 "\x02:no-sister"
 inline eve.flat.sister/descriptor
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

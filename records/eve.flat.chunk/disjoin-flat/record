@@ -3,6 +3,9 @@ name eve.flat.chunk/disjoin-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8c6455d0bc6bad83e918cbf5e388b62453f73720f05c35287cebbc372feac003 67
 module meta meta.wasm sha256:cd6eeeb39e28cac7cb5b90566426f0bb5844f8938bfeeb9cbb3f05dd17d964d5 666 kind=0
+module value value.wasm sha256:2158e07d0b8b6168fc96f96136150f8384cf5ef2c169393a64ca6fce6e34f3ae 401 kind=2
+module meta.1 meta.1.wasm sha256:f7b15d14cae65009a6ad933f5971d6f5c7d27ae57a429f06af7d73f50c69f26a 628 kind=0
+module fn fn.wasm sha256:b645e552f6603e5634790201af27cf68db73a059a00b1707476dfb93654bde46 640 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/disjoin-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +20,27 @@ leaf meta 10 "\x01v"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.flat.chunk/disjoin-flat"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat.chunk/disjoin-flat"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01disjoin-flat"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-2b86fb85e2a217cd"
+leaf fn 1 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "eve.flat.chunk/scan"
+leaf fn 5 "eve.flat.chunk/build-chunk"
+leaf fn 6 "eve.flat.chunk/open"
 inline eve.flat.chunk/repack
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.codec/frozen-ctor
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:1a7f22d34b1d224d86848cb740e056053f86bacfad326374f56b6984be1301a6 1093
 module meta meta.wasm sha256:ded2312251249610b2ae7fcdecf33ca82480fe2f0a6d3dc74870c64316fcc983 1204 kind=0
+module fn fn.wasm sha256:0d34dd7e446ad501f897f3aaef56507d30d2bd8e576cbcfcd9886af695553852 1037 kind=1 arity=64
 leaf meta 0 "eve.codec/frozen-ctor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,15 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.codec/frozen-ctor-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "fn?"
+leaf fn 4 "\x02:eve.codec/none"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "clo-22b1cf53c83cb24b"
+leaf fn 7 "clo-e05a8dec63968c1f"
+leaf fn 8 "try-runtime"
+leaf fn 9 "reset!"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

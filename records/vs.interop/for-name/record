@@ -1,0 +1,26 @@
+vs-record 1
+name vs.interop/for-name
+source src/vs/interop.vs
+span sha256:7a0a5e41b229c3d47b386aa6a3fe3dc09cdcbfaaf6cd41acb2a74785fc7b5d5f 696
+module fn fn.wasm sha256:fe2f0e73b07bf3b4f48c881cb5389220df73db98029ad384636f0408c487beff 1795 kind=1 arity=65
+leaf fn 0 "java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "vs.interop/throw!"
+leaf fn 3 "string?"
+leaf fn 4 "vs.interop/-builtin"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "vs.interop/-read-builtin"
+leaf fn 8 "reset!"
+leaf fn 9 "get"
+leaf fn 10 "vs.interop/registry"
+leaf fn 11 "merge"
+leaf fn 12 "vs.interop/array-descriptor?"
+leaf fn 13 "\x02:vs-type"
+leaf fn 14 "java.lang.Class"
+leaf fn 15 "\x02:name"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "java.lang.ClassNotFoundException"
+leaf fn 18 "str"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

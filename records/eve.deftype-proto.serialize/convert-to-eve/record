@@ -3,6 +3,7 @@ name eve.deftype-proto.serialize/convert-to-eve
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:ad0146c15afa49bc2484d738e5083c1c1b8e2435f2fbfef10db40cc61ee4ebf1 430
 module meta meta.wasm sha256:96cc0cb34d71017ac4cd5ca353dff77c7538458f8f59a7b375a07da33a7079a8 925 kind=0
+module fn fn.wasm sha256:3ebe4a3e3ca1a2fc1aac7bfdeaf4ceeccdb7c074bb7839145d92d3655f03daba 1214 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.serialize/convert-to-eve"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,15 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/builders"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "nth"
+leaf fn 7 "eve.deftype-proto.serialize/default-sio-fn"
+leaf fn 8 "vs.core/num-inc"
 inline eve.deftype-proto.serialize/default-sio
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

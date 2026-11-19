@@ -3,6 +3,7 @@ name eve.type-readers/require-fields!
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:4930c461145ec9a87b9eaa838fa9a51fe64eec121e67583e29361127d789e6b5 148
 module meta meta.wasm sha256:7d71b6268759286490bf883ba7c3c8672bb31e1ad6b069004127444647ee2c7b 681 kind=0
+module fn fn.wasm sha256:1aafaccba4445f4582cef51bbb6aac06297a1d6cc32d7d911ebfb7b43b217fda 672 kind=1 arity=66
 leaf meta 0 "eve.type-readers/require-fields!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +18,12 @@ leaf meta 10 "\x01data"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "map?"
+leaf fn 1 "Eve tagged type expects a field map"
+leaf fn 2 "\x02:tag"
+leaf fn 3 "\x02:value"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

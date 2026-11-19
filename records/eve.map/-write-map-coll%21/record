@@ -3,6 +3,7 @@ name eve.map/-write-map-coll!
 source vendor/eve/src/eve/map.cljc
 span sha256:0c784fe69af5e52c19f23c61d61b641958a61f186a085a293450ad1598f0431d 1270
 module meta meta.wasm sha256:73e8173b01aaa4b1064d980995fc6cff134e2cb388587de826e3b58786d67f62 906 kind=0
+module fn fn.wasm sha256:d000a5c11bcbe12214e613d61ef157da5ddd2569b8536f8d5f4cb1dc292bec51 708 kind=1 arity=67
 leaf meta 0 "eve.map/-write-map-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +23,14 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "clo-37d457d608494f16"
+leaf fn 1 "map"
+leaf fn 2 "empty?"
+leaf fn 3 "eve.map/NIL_OFFSET"
+leaf fn 4 "lookup-value"
+leaf fn 5 "eve.map/write-map-header!"
+leaf fn 6 "clo-2182df65aedd46fd"
+leaf fn 7 "reduce"
+leaf fn 8 "vs.core/char-count"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

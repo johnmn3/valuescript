@@ -3,6 +3,7 @@ name eve.atom/close!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ba913d7ee54debe38072c2bcca17ee07235d7ead99c845f326cc1e94796ab2d2 137
 module meta meta.wasm sha256:780445c35b55af52b42cec7f73f7967a899b85cdb3cc16d219feb36531dc259e 748 kind=0
+module fn fn.wasm sha256:400c759d14897b0483d6c806c1256a892196ec635a88ee8176daf7eade09994b 2621 kind=1 arity=65
 leaf meta 0 "eve.atom/close!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -19,7 +20,42 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "seq?"
+leaf fn 4 "seq-to-map-for-destructuring"
+leaf fn 5 "\x02:root-r"
+leaf fn 6 "get"
+leaf fn 7 "\x02:slot-idx"
+leaf fn 8 "\x02:heartbeat"
+leaf fn 9 "\x02:closed?"
+leaf fn 10 "\x02:base-path"
+leaf fn 11 "deref"
+leaf fn 12 "reset!"
+leaf fn 13 "\x02:journal"
+leaf fn 14 "\x02:pending"
+leaf fn 15 "vs.core/num-pos?"
+leaf fn 16 "eve.atom/journal-flush!"
+leaf fn 17 "eve.atom/sync-domain!"
+leaf fn 18 "eve.atom/journal-anchor!"
+leaf fn 19 "\x02:file"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 22 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 23 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 24 "vs.core/num-mul"
+leaf fn 25 "vs.core/num-add"
+leaf fn 26 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 27 "vs.core/rt-ptab-call3"
+leaf fn 28 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf fn 29 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
+leaf fn 30 "\x02:sio"
+leaf fn 31 "eve.tally/unregister-parker!"
+leaf fn 32 "some?"
+leaf fn 33 "eve.deftype-proto.alloc/host-slab"
+leaf fn 34 "\x02:release-domain-sio!"
 inline eve.atom/atom-domain-state
 inline eve.atom/release-domain!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.atom/mmap-pin-epoch!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ea1530205a0f452c80a6ebaa4e6bd31a3f887b4445d2bd361aab6faa90c5f8fd 210
 module meta meta.wasm sha256:49054de47d21e4a3952681b0e6d7029b6b1ecd3864cf1fd8048ff9345946423c 861 kind=0
+module fn fn.wasm sha256:b1403085e77775a75aa650d57a49bae399d8779265cc4811c6ce86ccb7f01c48 793 kind=1 arity=67
 leaf meta 0 "eve.atom/mmap-pin-epoch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,7 +23,15 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 3 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 7 "vs.core/rt-ptab-call3"
 inline eve.atom/worker-slot-offset
 inline eve.mem/-store-i32!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,9 @@ name eve.flat-io/buf-varint
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:fabcba433112e26b34a9b14d5ba8faf684f7f293ca7b5fb565891daf0cb97f6a 133
 module meta meta.wasm sha256:bae60f05d1987405d10af1f9972a061e2edac46b6848991b2b7c78e557ea1d40 656 kind=0
+module value value.wasm sha256:86b9b73c6d60f28c31af59dec7b8daf73fd3e7a9280b70b70290d5b533c416bc 396 kind=2
+module meta.1 meta.1.wasm sha256:bafc8065295cf9e5eba0b67af6fa67784dc6d7156051138a266b7eee832d21d0 618 kind=0
+module fn fn.wasm sha256:d2324699060bb87e04a19cc076cc9a382925af26b75b8f435c8045fb5c7f71c8 365 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-varint"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +20,21 @@ leaf meta 10 "\x01v"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.flat-io/buf-varint"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat-io/buf-varint"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat-io"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01buf-varint"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "wVarint"
+leaf fn 1 "vs.interop/invoke"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.hamt-util/shl64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:9b26e12cd1490c0fbc025da4cc3c64e5193f6f2adfd1bfd51177e115856b3410 188
 module meta meta.wasm sha256:3b541b8d4154c5758a1229ddf6353adc60f86b97f3bcfdab49b2b3c4e0e09106 815 kind=0
+module fn fn.wasm sha256:10e9ea8af6853086e22518c24aad75fdf309264a84ccb16dfe6933d27c2fb51a 1034 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/shl64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,6 +23,16 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "eve.hamt-util/pow2-table"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-quot"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "eve.hamt-util/u32-range"
+leaf fn 9 "vs.core/num-mod"
 inline eve.hamt-util/pow2
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

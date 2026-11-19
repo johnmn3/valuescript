@@ -3,6 +3,7 @@ name eve.encoding/unsupported
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:e7709b15b647bcbf1ffe6ca86dee8909530637f0f3436e88fe98fbf1702cf916 62
 module meta meta.wasm sha256:70ce306695d1af1b3bd807297805e43588be5aaacc4bfd4dc357574f31ca7aef 646 kind=0
+module fn fn.wasm sha256:60bc02696723fb4cfeebae8e27a83f586a5e2029ff1428f7c6b0f46dbf859014 405 kind=1 arity=65
 leaf meta 0 "eve.encoding/unsupported"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,8 @@ leaf meta 9 "\x01msg"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:eve/unsupported"
+leaf fn 1 "zipmap"
+leaf fn 2 "ex-info"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

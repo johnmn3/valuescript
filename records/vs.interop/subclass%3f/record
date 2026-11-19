@@ -1,6 +1,17 @@
 vs-record 1
 name vs.interop/subclass?
 source src/vs/interop.vs
-span sha256:30dddb00885d4eab8846ec995e44b3f09e8faddeff34e1bf9a02822c834332a8 47
-layout none
+span sha256:f84b5bf6e923f8b272308f49968733776d4b7dbdd103fc6cdab33a1435248347 296
+module fn fn.wasm sha256:329a5774412fc023a41e390a8724ea0a99b46e1f8f1f1e10209a34e055778674 774 kind=1 arity=66
+module clo-6ec95eabd59843f4 clo-6ec95eabd59843f4.wasm sha256:6eed4300d1e8457787b76fa6e8178aa3bfa659dc4f219980c8ab0bd6f272c3ed 577 kind=1 cid=clo-6ec95eabd59843f4 capc=0 argc=1 arity=65
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.interop/linearize"
+leaf fn 2 "empty?"
+leaf fn 3 "first"
+leaf fn 4 "rest"
+leaf clo-6ec95eabd59843f4 0 "vs.interop/class-name-of"
+leaf clo-6ec95eabd59843f4 1 "vs.interop/linearize"
+leaf clo-6ec95eabd59843f4 2 "rest"
+leaf clo-6ec95eabd59843f4 3 "vec"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

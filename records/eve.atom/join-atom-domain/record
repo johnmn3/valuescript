@@ -3,6 +3,7 @@ name eve.atom/join-atom-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:8dba670fc500c9d9fc5e9d12a6eff5b174f5560226fa489b1a05b07eee4a62da 153
 module meta meta.wasm sha256:79848df8eb7b90989f08dc325ad18e385c75961d4e7d20730d60385b9ac1b1d0 782 kind=0
+module fn fn.wasm sha256:b3807ef35b81713e756da1ee1034224db387e73e169e4941adfae82a4270119b 398 kind=1 arity=65
 leaf meta 0 "eve.atom/join-atom-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq-rest"
+leaf fn 1 "eve.atom/persistent-atom-domain"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.encoding/array-subtype+bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:ee79ae12117a3ccef0e50bf8f438629223823dcc53b50983c9d2fd0a24ef11dc 34
 module meta meta.wasm sha256:34e4ed15347095e24112e8b74aafca30737490b297a875f0116b87c32d3b9ec2 660 kind=0
+module fn fn.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 arity=65
 leaf meta 0 "eve.encoding/array-subtype+bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

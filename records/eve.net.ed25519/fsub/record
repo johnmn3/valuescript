@@ -3,6 +3,7 @@ name eve.net.ed25519/fsub
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:daaeedbbaf194575d7aaf77352454e4990855dbea60b2eff02ee89978c3bcc01 30
 module meta meta.wasm sha256:da554cf6afc5cda07330b55d7861c28353d6d6086925f76cbc28b44fee7011ed 652 kind=0
+module fn fn.wasm sha256:17bea16ca557225faeb1b8d1c88b3a515e37bbe1422b4693d48c0f5c796cedf8 382 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/fsub"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +18,8 @@ leaf meta 10 "\x01b"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "mapv"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.set/copy-node-patch-child!
 source vendor/eve/src/eve/set.cljc
 span sha256:5efc0a1e30654ff48465a960517aea320f7b2f6d06e3a63f3608854c20d6ddc5 335
 module meta meta.wasm sha256:cee957adbcd38b60d8e7bfdc22bff839212febef8c166f0764abc4b46780f2a4 837 kind=0
+module fn fn.wasm sha256:77f31155f92cfc54412b1b808679403a7dff0f0de02d178274be352add976d84 4435 kind=1 arity=70
 leaf meta 0 "eve.set/copy-node-patch-child!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,8 +24,30 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.set/node-byte-size"
+leaf fn 1 "number?"
+leaf fn 2 "eve.slab-io/domains"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "nth"
+leaf fn 8 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-band"
+leaf fn 12 "vs.core/num-ushr"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "mmap/copy!"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 16 "eve.set/NODE_HEADER_SIZE"
+leaf fn 17 "vs.core/num-zero?"
+leaf fn 18 "vs.core/num-uint"
+leaf fn 19 "mmap/store-i32!"
+leaf fn 20 "mmap/i32!"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-write-i32!"
 inline eve.slab-io/alloc!
 inline eve.slab-io/copy-block!
 inline eve.slab-io/write-i32!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

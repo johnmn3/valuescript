@@ -1,0 +1,19 @@
+vs-record 1
+name java.nio.charset.Charset/utf32-decode
+source src/java/nio/charset/Charset.vs
+span sha256:f288b036c13182351770182e523f2cbb4585381bf39868701650bad0293cfee9 899
+module fn fn.wasm sha256:4768570ad48c8d7ecb9e6a5d3edba30055763bae3e5a6f862f86658f2e3af771 3625 kind=1 arity=67
+leaf fn 0 "count"
+leaf fn 1 "clo-5ef66ced1357cae0"
+leaf fn 2 "\x02:bom"
+leaf fn 3 "values-equal"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "\x02:le"
+leaf fn 6 "values-not-equal"
+leaf fn 7 "nth"
+leaf fn 8 "java.nio.charset.Charset/-from-code-points"
+leaf fn 9 "conj"
+leaf fn 10 "greater-than"
+leaf fn 11 "less-or-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

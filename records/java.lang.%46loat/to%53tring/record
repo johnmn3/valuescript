@@ -1,0 +1,39 @@
+vs-record 1
+name java.lang.Float/toString
+source src/java/lang/Float.vs
+span sha256:448dc2673013603383cb1703c97341c63c049359967d36ce36fa88cb2f1f0423 1132
+module fn fn.wasm sha256:62d5554a7779f3b7e14bf62c8cae73865cf562c5153e5379829aacbef680993c 6855 kind=1 arity=65
+leaf fn 0 "java.lang.Float/round-float"
+leaf fn 1 "NaN?"
+leaf fn 2 "NaN"
+leaf fn 3 "values-equal"
+leaf fn 4 "Infinity"
+leaf fn 5 "-Infinity"
+leaf fn 6 "-0.0"
+leaf fn 7 "0.0"
+leaf fn 8 "less-than"
+leaf fn 9 "str"
+leaf fn 10 "e"
+leaf fn 11 "clojure.string/index-of"
+leaf fn 12 "E"
+leaf fn 13 "subs"
+leaf fn 14 "+"
+leaf fn 15 "clojure.string/starts-with?"
+leaf fn 16 "parse-long"
+leaf fn 17 "."
+leaf fn 18 "count"
+leaf fn 19 "0"
+leaf fn 20 "greater-than"
+leaf fn 21 "clojure.string/ends-with?"
+leaf fn 22 "nth"
+leaf fn 23 "int"
+leaf fn 24 "0."
+leaf fn 25 "parse-double"
+leaf fn 26 "greater-or-equal"
+leaf fn 27 "lookup-value"
+leaf fn 28 "repeat"
+leaf fn 29 "apply"
+leaf fn 30 ".0"
+leaf fn 31 "-"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

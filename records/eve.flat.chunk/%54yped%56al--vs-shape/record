@@ -1,0 +1,50 @@
+vs-record 1
+name eve.flat.chunk/TypedVal--vs-shape
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5506761282da26ae1c2043cc43d5707c24e53c15245513b4e7921943b6c8c401 35
+module value value.wasm sha256:8cff9de356bbd74dfe99d97839709915995bd1020f072a8725ef920beaa43580 520 kind=2
+module meta meta.wasm sha256:8450ba5c9883ec53813bd9fc7647d7367ad4fe6f4657221d4dfa9e2880326a19 420 kind=0
+module meta.1 meta.1.wasm sha256:72e23f8e1172411a72ffe329ec5a3953e0852a5138279b0ba0c308712bfeba67 699 kind=0
+module meta.2 meta.2.wasm sha256:e9aa2697930cb7e14fe925d751791fbda4e90370a90f020542704f54e19f0da2 687 kind=0
+leaf value 0 "eve.flat.chunk/TypedVal--vs-shape"
+leaf value 1 "eve.flat.chunk/TypedVal"
+leaf value 2 "tkey"
+leaf value 3 "fp"
+leaf value 4 "fields"
+leaf value 5 "vs.core/prog-h-type-shape!"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/TypedVal--vs-shape"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.flat.chunk/TypedVal--vs-new"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01TypedVal--vs-new"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01tkey"
+leaf meta.1 10 "\x01fp"
+leaf meta.1 11 "\x01fields"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.flat.chunk/->TypedVal"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.flat.chunk"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01->TypedVal"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01tkey"
+leaf meta.2 10 "\x01fp"
+leaf meta.2 11 "\x01fields"
+leaf meta.2 12 "list"
+leaf meta.2 13 "merge"
+leaf meta.2 14 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

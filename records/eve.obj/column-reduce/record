@@ -3,6 +3,7 @@ name eve.obj/column-reduce
 source vendor/eve/src/eve/obj.cljc
 span sha256:832089e3059999222b1449982f875930b8b3640ca6dc679c032eb063db213773 74
 module meta meta.wasm sha256:c9381130a95581f8bc9be7689c742f2847ab06945e9c669f2e7777cb36147569 692 kind=0
+module fn fn.wasm sha256:e21a59cfc5f2cd096258c012b7f5ea9609dba4c36fa8e293349e2a2505becb9e 2719 kind=1 arity=68
 leaf meta 0 "eve.obj/column-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +20,32 @@ leaf meta 12 "\x01f"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "nth"
+leaf fn 4 "get"
+leaf fn 5 "Unknown field: "
+leaf fn 6 "str"
+leaf fn 7 "\x02:eve/illegal-argument"
+leaf fn 8 "zipmap"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "eve.core/ICounted--vs-t--count"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "Index out of bounds: "
+leaf fn 16 "cons"
+leaf fn 17 "seq-rest"
+leaf fn 18 "vs.interop/java-str"
+leaf fn 19 "\x02:eve/index-out-of-bounds"
+leaf fn 20 "eve.array/IEveArray--vs-t--aget"
+leaf fn 21 "vs.core/rt-ptab-call2"
+leaf fn 22 "reduced?"
+leaf fn 23 "deref"
+leaf fn 24 "vs.core/num-inc"
 inline eve.array/areduce
 inline eve.obj/column!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -6,11 +6,6 @@ module value value.wasm sha256:a6f86dce350cf6097b8f2042a92004407e16d7ca605d2b332
 module meta meta.wasm sha256:b79679a0f2913560249b6bd798b03496032913b5eebfc05099cc3ed5799279bc 407 kind=0
 module meta.1 meta.1.wasm sha256:bdb4e492a1d8aefbe3a16c9ca54cca07f240f7ef969950d422bae908d0a72bde 671 kind=0
 module meta.2 meta.2.wasm sha256:7c5ef26cc5b2fe5e0d3eba228b3097bc838a98183d1dc3be83d01c7ddd32554f 657 kind=0
-module value.1 value.1.wasm sha256:aaeceee9b64c6bff422c1aa25578deb8fa23b639c020c01129622a5dd9aa1856 420 kind=2 fname=eve.obj.impl%2f%49%45ve%4fbj--vs-t--obj-parts
-module meta.3 meta.3.wasm sha256:a8abf6f3954a03240e2ea3a05c5703153fa7611a3030cb53aec662f57fd0b088 424 kind=0
-module meta.4 meta.4.wasm sha256:a90ffb6e0fd226bce6ab88f95429cecaea540574aacba763da44d2581c429021 497 kind=0
-module meta.5 meta.5.wasm sha256:ceba38f208eade0e5fb037d6fcd264a784d70804932ed917b085fa4de09352af 470 kind=0
-module meta.6 meta.6.wasm sha256:f8fcec3fcfe6e8bb35c4e0a2df61e0cd154dbbaf6301a8f3da0496964669fd19 645 kind=0
 leaf value 0 "eve.obj.impl/IEveObj"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,34 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-8a82f056edb627f8"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.obj.impl/IEveObj"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-obj-parts"
-leaf meta.5 3 "eve.obj.impl/IEveObj--vs-t--obj-parts"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.obj.impl/-obj-parts"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.obj.impl"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-obj-parts"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "list"
-leaf meta.6 11 "merge"
-leaf meta.6 12 "vs.core/prog-h-def-meta!"
 inline eve.obj.impl/IEveObj--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

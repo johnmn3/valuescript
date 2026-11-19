@@ -1,0 +1,29 @@
+vs-record 1
+name eve.deftype-proto.alloc/jvm-alloc-scalar-block!
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+module fn fn.wasm sha256:e2ed3fddda3320e307a2f7eafc65ede4c38f3e186f09dabe2cd928000365b90a 3647 kind=1 arity=66
+leaf fn 0 "eve.codec/value+sio->eve-bytes"
+leaf fn 1 "alength"
+leaf fn 2 "vs.core/num-inc"
+leaf fn 3 "number?"
+leaf fn 4 "eve.slab-io/domains"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "mmap/i32"
+leaf fn 9 "nth"
+leaf fn 10 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 12 "eve.deftype-proto.serialize/SCALAR_BLOCK_TYPE_ID"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-band"
+leaf fn 15 "vs.core/num-ushr"
+leaf fn 16 "vs.core/num-mul"
+leaf fn 17 "mmap/u8!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "aget"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-write-bytes!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.list/read-node-next
 source vendor/eve/src/eve/list.cljc
 span sha256:bf0cddf0cd11bd46d2aa4ddc6ab40197f89f082744b77e44539f776da90bdb5c 130
 module meta meta.wasm sha256:004ab12df1f0e793ac8fdbddf6fdda2370014a7d107b4652582f8b87caedaca3 761 kind=0
+module fn fn.wasm sha256:2ae97e77757b8dd8603b4e425af27caf48f7302b555e22e033bf8b9f647efe1e 2356 kind=1 arity=66
 leaf meta 0 "eve.list/read-node-next"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,18 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.list/NODE_NEXT_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "number?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "vs.core/num-ushr"
 inline eve.slab-io/read-i32
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

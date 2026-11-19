@@ -3,6 +3,7 @@ name eve.core/pr-str*
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:972bd032b51663b351fce908b85f7d62ea1550db05f6118926c353b2a6670413 29
 module meta meta.wasm sha256:6e5a813efa95bb562458483990816702a23f61a84478ba007c60c37e6eb62703 628 kind=0
+module fn fn.wasm sha256:3badb085cc529ee9f66113f77d20eecf229ecac9ef0e8672f97a36cb657f082d 337 kind=1 arity=65
 leaf meta 0 "eve.core/pr-str*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,6 @@ leaf meta 9 "\x01x"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "pr-str"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

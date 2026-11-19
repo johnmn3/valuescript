@@ -3,6 +3,7 @@ name eve.deftype-proto.emission/flat-forms
 source vendor/eve/src/eve/deftype_proto/emission.cljc
 span sha256:1bb6b387d2aa40e7df295dd87bb6a6212e03c728e479b7e368e725d32f707a02 625
 module meta meta.wasm sha256:e7024f766e277663246de405039fa6b73f57ec88c77e213a29664b77480442d8 1260 kind=0
+module fn fn.wasm sha256:a284615537b78a8bca685c7e0c70305d4b5d52c9a3a633ae4f6a53b32bc218ca 510 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.emission/flat-forms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "\x01eve.types\x00flat-type"
+leaf fn 1 "resolve"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

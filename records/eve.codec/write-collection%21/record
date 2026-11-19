@@ -3,6 +3,7 @@ name eve.codec/write-collection!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:a3d385e5d0a5c48bda1ccbbf2d0e323b458b56b718fc0dba62ad445ee1c6732a 397
 module meta meta.wasm sha256:abe9306382115a17dae44c6d0da44441cb9a91d91c5315d88931b863aaf698f8 894 kind=0
+module fn fn.wasm sha256:5edd5721a2a9015c2535617a872aedfca56b11c5c3e563aa5ffd9e601e98b41a 759 kind=1 arity=67
 leaf meta 0 "eve.codec/write-collection!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,17 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/coll-writers"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "clo-5cd1bf1a3c7f13fd"
+leaf fn 5 "write-collection!: no writer for "
+leaf fn 6 "str"
+leaf fn 7 "\x02:tag"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
 inline eve.deftype-proto.serialize/get-coll-writer
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

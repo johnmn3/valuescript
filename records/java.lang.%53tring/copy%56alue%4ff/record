@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.String/copyValueOf
+source src/java/lang/String.vs
+span sha256:9fbf7ebb6fa6ca3f2f14a58a18ae952241660ba78e7908562827132a34f2bd0c 94
+module fn fn.wasm sha256:c810388100a5ce81d8c19592ace7e0807acac759e41b61e2d6a3e21309bbaf70 369 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:a1f0ee2ab58f6b1c69236842e0de99b84979592d3b8dba6f692a5e82de15bc05 359 kind=1 arity=67
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "apply"
+leaf fn.1 0 "java.lang.String/valueOf"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

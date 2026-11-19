@@ -3,6 +3,7 @@ name eve.map/copy-node-add-kv!
 source vendor/eve/src/eve/map.cljc
 span sha256:ba8f01c1102a3996b027ceccde06d9d6a76455ae267b33992df489554bf15aa5 1989
 module meta meta.wasm sha256:ff60d4e31bbd734adc46e321b908f6c70572cbe053b4e3f7d9f4edf02fd6ed97 971 kind=0
+module fn fn.wasm sha256:e44992d8f2ecf47df52dbed35fb55d87adb70e88372baeef25aefad4ee0f65e6 25818 kind=1 arity=71
 leaf meta 0 "eve.map/copy-node-add-kv!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,6 +29,45 @@ leaf meta 21 "zipmap"
 leaf meta 22 "list"
 leaf meta 23 "merge"
 leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "alength"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "eve.map/node-kv-total-size"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-ushr"
+leaf fn 8 "vs.core/num-band"
+leaf fn 9 "vs.core/num-ulong"
+leaf fn 10 "eve.map/NODE_HEADER_SIZE"
+leaf fn 11 "lookup-value"
+leaf fn 12 "number?"
+leaf fn 13 "eve.slab-io/domains"
+leaf fn 14 "deref"
+leaf fn 15 "mmap/i32"
+leaf fn 16 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 18 "eve.map/NODE_TYPE_BITMAP"
+leaf fn 19 "mmap/u8!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "mmap/u16!"
+leaf fn 23 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 24 "vs.core/num-zero?"
+leaf fn 25 "vs.core/num-uint"
+leaf fn 26 "mmap/store-i32!"
+leaf fn 27 "mmap/i32!"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 29 "vs.core/num-pos?"
+leaf fn 30 "mmap/copy!"
+leaf fn 31 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 32 "=="
+leaf fn 33 "vs.core/num-inc"
+leaf fn 34 "mmap/load-i32"
+leaf fn 35 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 36 "eve.map/write-kv!"
+leaf fn 37 "vs.core/num-long"
+leaf fn 38 "eve.deftype-proto.alloc/node-i32"
 inline eve.hamt-util/popcount32
 inline eve.map/calc-kv-size
 inline eve.map/hashes-start-off
@@ -40,5 +80,5 @@ inline eve.slab-io/read-i32
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

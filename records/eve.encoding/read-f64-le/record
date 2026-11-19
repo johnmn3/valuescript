@@ -3,6 +3,7 @@ name eve.encoding/read-f64-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2ed4929ca536371a3f788979c37a8046fecb7fdd13e0d7abaad821f0cc4e9aac 59
 module meta meta.wasm sha256:78db471bdd3653965240edc19b50b76f17cd3ceaaa39ed7f5a4c2b1c489613aa 662 kind=0
+module fn fn.wasm sha256:9c7a9ccbfb0134e36bcfb73bba04485afb15f9b3a53f1ec24f47d84246373537 927 kind=1 arity=66
 leaf meta 0 "eve.encoding/read-f64-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +18,19 @@ leaf meta 10 "\x01off"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.encoding/-cell"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve.encoding/CELL_BYTES"
+leaf fn 4 "mmap/reserve!"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "aget"
+leaf fn 9 "vs.core/num-band"
+leaf fn 10 "mmap/u8!"
+leaf fn 11 "vs.core/num-inc"
+leaf fn 12 "mmap/f64"
 inline eve.encoding/bytes->cell
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

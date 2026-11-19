@@ -1,36 +1,27 @@
 vs-record 1
 name eve.net.bytes/unhex
-source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
-span sha256:02d470cabd571d08f165489922efebd0286e4bbbcb8ece452c408a4d2fb7037b 1401
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:3f73e03b4cb61ae5a4fe564597ac6b05f5e977c46d563360be60103900f6add9 178
+module meta meta.wasm sha256:cadbe9b3602ca54fb09761e5402cfb101dbdaa3a6f90101c706eaba538618b46 791 kind=0
 module fn fn.wasm sha256:2f443ad591ee46c47fe36df68f6d5c7649f6167690c90ce3dd4065afa63ae349 601 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:0284f3d1d4e40447d38341ab589fdbb7229d8df31d48e49ca8fee04d604b800c 857 kind=1 arity=65 fname=eve.net.bytes%2funhex-portable
-module clo-30864ee9c8b6d920 clo-30864ee9c8b6d920.wasm sha256:c2cedcdca885c76ed827c52f728092f6905d1d50d56ea0b245749ea3d06a9b30 1002 kind=1 cid=clo-30864ee9c8b6d920 capc=1 argc=1 arity=66
+leaf meta 0 "eve.net.bytes/unhex"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unhex"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the bytes of hex text (even length) (the host's eve.encoding plug when it has one, else unhex-portable)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/hex->bytes"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.net.bytes/unhex-portable"
-leaf fn.1 0 "vs.core/char-count"
-leaf fn.1 1 "vs.core/num-odd?"
-leaf fn.1 2 "hex text of odd length"
-leaf fn.1 3 "\x02:len"
-leaf fn.1 4 "vs.core/rt-kvmap-own"
-leaf fn.1 5 "ex-info"
-leaf fn.1 6 "throw-error"
-leaf fn.1 7 "clo-30864ee9c8b6d920"
-leaf fn.1 8 "vs.core/num-quot"
-leaf fn.1 9 "range"
-leaf fn.1 10 "mapv"
-leaf clo-30864ee9c8b6d920 0 "vs.core/num-mul"
-leaf clo-30864ee9c8b6d920 1 "nth"
-leaf clo-30864ee9c8b6d920 2 "eve.net.bytes/HEX-VAL"
-leaf clo-30864ee9c8b6d920 3 "lookup-value"
-leaf clo-30864ee9c8b6d920 4 "str"
-leaf clo-30864ee9c8b6d920 5 "get"
-leaf clo-30864ee9c8b6d920 6 "not a hex digit: "
-leaf clo-30864ee9c8b6d920 7 "\x02:char"
-leaf clo-30864ee9c8b6d920 8 "vs.core/rt-kvmap-own"
-leaf clo-30864ee9c8b6d920 9 "ex-info"
-leaf clo-30864ee9c8b6d920 10 "throw-error"
-leaf clo-30864ee9c8b6d920 11 "vs.core/num-inc"
-leaf clo-30864ee9c8b6d920 12 "vs.core/num-add"
 layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

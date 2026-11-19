@@ -3,6 +3,7 @@ name eve.deftype-proto.alloc/keystream-domain-sio
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:ccfb02fcb6de9eddb98bf297b69b3644d8a193f9d581c573c85bd70b3bd6416e 557
 module meta meta.wasm sha256:e7f9a1055315501f90f9802731d4d1a5a3c8a481d8b6f29d3126a89e68bda17a 1212 kind=0
+module fn fn.wasm sha256:34fab11bf816ba90df415f3f29b30645176df5db10f2da510f9b9f072b431738 576 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/keystream-domain-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,11 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/host-slab"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:install-keystream!"
+leaf fn 4 "get"
 inline eve.deftype-proto.alloc/host-op
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -494,17 +494,30 @@ def units_of(sdir, out, reqsrc, every=False):
     vdef = {}
     for f in rows:
         if f[0] == 'V' and f[7].startswith("#'"): vdef[f[7][2:]] = int(f[1])
-    late = {}   # definer request -> [(name, [record indices])]: `emit` writes no K row, so its records go by their names
+    late = {}   # definer request -> [(name, [record indices], deps)]: the records no K row covers go by their names —
+    # `emit` writes no K row, nor does a load request for a pending defn its form reached (lazy frames it there)
+    kcov = set(); walked = set()
+    for r0, k in kinfo.items(): kcov.update(range(r0, r0 + k['nr']))
     for rid, (lo, hi) in starts.items():
-        if rid in reqsrc: continue
         cur = None
         for i in range(lo, hi):
+            if i in kcov: cur = None; continue
             r = recs[i]
             if r['kind'] in (1, 2, 3, 4) and not r['name'].startswith('clo-'):
-                cur = r['name'] if vdef.get(r['name']) in reqsrc else None
-                if cur is not None: late.setdefault(vdef[cur], []).append((cur, [i]))
+                dr = vdef.get(r['name'])
+                cur = r['name'] if dr in reqsrc else None   # its own request too: a defmacro's body framed for its load
+                if cur is not None: late.setdefault(dr, []).append((cur, [i], None)); kcov.add(i); walked.add(i)
             elif cur is not None:   # a lifted closure or a statement record after its definition: the definition's
-                late[vdef[cur]][-1][1].append(i)
+                late[vdef[cur]][-1][1].append(i); kcov.add(i); walked.add(i)
+    # … and a defn a LATER request reached (lazy frames it there, its K row in that request's window): it joins its
+    # definer's unit too. MEASURED before (eve-mint lazy + emit): `(defn interface! …)` framed by the next form's call
+    # `(interface! "clojure.lang.Seqable" [])` was written under that 38-byte statement with no module
+    moved = set()
+    for r0, k in kinfo.items():
+        dr = vdef.get(k['name'])
+        if k['req'] in reqsrc and dr in reqsrc and dr != k['req']:
+            late.setdefault(dr, []).append((k['name'], list(range(r0, r0 + k['nr'])), k['deps']))
+            moved.add(r0)
     # the LATEST request of each source is the one written
     latest = {}
     for rid, (src, _) in sorted(reqsrc.items()): latest[src] = rid
@@ -514,7 +527,9 @@ def units_of(sdir, out, reqsrc, every=False):
         lo, hi = starts[rid]; units = []
         covered = set()
         for r0, k in kinfo.items():
-            if lo <= r0 < hi: units.append(dict(k, source=src)); covered.update(range(r0, r0 + k['nr']))
+            if lo <= r0 < hi:
+                covered.update(range(r0, r0 + k['nr']))
+                if r0 not in moved: units.append(dict(k, source=src))
         for r0, nr, nm in c_by_req.get(rid, []):
             covered.update(range(r0, r0 + nr))
             if r0 not in kinfo:   # an entry the session INSTALLED (the bundle, THE SESSION's harvest): its record stands
@@ -523,18 +538,20 @@ def units_of(sdir, out, reqsrc, every=False):
         # the records no entry covers: one unit per form index
         groups = {}
         for i in range(lo, hi):
-            if i in covered: continue
+            if i in covered or i in walked: continue
             groups.setdefault(recs[i]['form'], []).append(i)
         for form, idxs in sorted(groups.items()):
             named = [recs[i]['name'] for i in idxs if recs[i]['kind'] in (1, 2, 3, 4) and not recs[i]['name'].startswith('clo-')]
             units.append(dict(name=named[0] if named else None, r0=idxs[0], nr=len(idxs), idxs=idxs, s=None, e=None,
                               deps=None, source=src, req=rid))
-        for nm, idx in late.get(rid, []):
+        for nm, idx, dps in late.get(rid, []):
             u = next((u for u in units if u['name'] == nm), None)
             if u is None:
-                units.append(dict(name=nm, r0=idx[0], nr=len(idx), idxs=idx, s=None, e=None, deps=None, source=src,
-                                  req=rid)); continue
+                if idx: units.append(dict(name=nm, r0=idx[0], nr=len(idx), idxs=idx, s=None, e=None, deps=dps, source=src,
+                                          req=rid))
+                continue
             u['idxs'] = (u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))) + idx
+            if dps: u['deps'] = (u['deps'] or []) + dps
         for u in units: u['inline'] = js.get(u['r0'], [])
         result.setdefault(src, []).extend(units)
     return result, recs, clos

@@ -3,6 +3,7 @@ name eve.crypto/ed25519-scalarmult
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:297ef11f035728b17177bc69ee0f8c519cce322f1cb40e8db6d5394a297434d8 125
 module meta meta.wasm sha256:cc9ea78713fc0a82d3427cb641c00f461a1804f2f1e4e1e4ba3094f6a8b1449f 793 kind=0
+module fn fn.wasm sha256:d1b1ec5b1a5886d8f4fa1f98a7567172b6baef928d2454345afbd333ad5c60db 429 kind=1 arity=66
 leaf meta 0 "eve.crypto/ed25519-scalarmult"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,9 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.crypto/ED"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:scalarmult"
+leaf fn 3 "get"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

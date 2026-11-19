@@ -3,6 +3,7 @@ name eve.process/identity-hash
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:4cd37d52769bc663d358b87b54cdcc1d5b7f70749b93b8425e5c24b3d992470e 455
 module meta meta.wasm sha256:f2ddd7edb7381e36329b6a5c6502cd30d99511508e65b9c8fc59cdb568511c05 852 kind=0
+module fn fn.wasm sha256:815c6839712b2da7e108f2722351e0dc3aa8b28e7068d504b839e222101d1596 346 kind=1 arity=65
 leaf meta 0 "eve.process/identity-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,6 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-addr"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

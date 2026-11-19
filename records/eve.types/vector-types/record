@@ -3,6 +3,7 @@ name eve.types/vector-types
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:8512c7f530c3aa30d3b8e1ee43d9d3a2555ae1445de17007fc9504a564d5dfe4 125
 module meta meta.wasm sha256:3d838005c7c0971ecb9be3cdf7a12c4ff0e1f1c2704eb858e79c548102ee31fa 753 kind=0
+module fn fn.wasm sha256:758d9ef11876f563a30937fc9ba73a78766c881c6dae8a76698ad7674158544b 362 kind=1 arity=65
 leaf meta 0 "eve.types/vector-types"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,6 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.IPersistentVector"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

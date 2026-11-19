@@ -3,6 +3,7 @@ name eve.core/-write
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:436a8b8a029581517962b12de8c6993d57b842b413df824d511719bcc397d5be 36
 module meta meta.wasm sha256:01af05bc82f58a8c96299078a1e18047b282762b5195b52f266336baac7e68c3 642 kind=0
+module fn fn.wasm sha256:db56c325c7b32a8891abe8da340d8396303a39f87df9c72fa0afb91909dfb7e5 376 kind=1 arity=66
 leaf meta 0 "eve.core/-write"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +18,9 @@ leaf meta 10 "\x01s"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "write"
+leaf fn 1 "str"
+leaf fn 2 "vs.interop/invoke"
 inline eve.encoding/write!
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

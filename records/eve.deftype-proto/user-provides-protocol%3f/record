@@ -3,6 +3,8 @@ name eve.deftype-proto/user-provides-protocol?
 source vendor/eve/src/eve/deftype_proto.cljc
 span sha256:c9ea825652cf2705e54ec3f0a2069747fdecc9397c960b77f80c78e30f157818 108
 module meta meta.wasm sha256:8e4feeae5c5c3f6d09d7b5fc45f87d5188a75b1fe797e2b5b1e00deed19c9002 714 kind=0
+module fn fn.wasm sha256:9237ef9e0404e12b439317fd077e72356c0299d824e376ec35b3b6a56c2973e7 565 kind=1 arity=66
+module clo-f9c18e8f7421386d clo-f9c18e8f7421386d.wasm sha256:5b5027251f418b9a98b6bbf5b02f470419d272ff76f56dba2790f654d121e37d 815 kind=1 cid=clo-f9c18e8f7421386d capc=2 argc=1 arity=67
 leaf meta 0 "eve.deftype-proto/user-provides-protocol?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +19,17 @@ leaf meta 10 "\x01proto-sym"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "clo-d3f0f48f424d2dc2"
+leaf fn 1 "some"
+leaf clo-f9c18e8f7421386d 0 "seq?"
+leaf clo-f9c18e8f7421386d 1 "seq-to-map-for-destructuring"
+leaf clo-f9c18e8f7421386d 2 "\x02:name"
+leaf clo-f9c18e8f7421386d 3 "get"
+leaf clo-f9c18e8f7421386d 4 "\x02:args"
+leaf clo-f9c18e8f7421386d 5 "\x02:body"
+leaf clo-f9c18e8f7421386d 6 "eve.deftype-proto.sio/jvm-transform-method-body"
+leaf clo-f9c18e8f7421386d 7 "\x01do"
+leaf clo-f9c18e8f7421386d 8 "cons"
+leaf clo-f9c18e8f7421386d 9 "list"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

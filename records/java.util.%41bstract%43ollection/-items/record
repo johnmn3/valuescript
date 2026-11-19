@@ -1,9 +1,54 @@
 vs-record 1
 name java.util.AbstractCollection/-items
 source src/java/util/AbstractCollection.vs
-span sha256:4079ae2ae3206abdb2f11ef379b2b05fa482282bb2ef8b97e91dfacf7e1578c1 139
-inline java.util.AbstractCollection/-has-method?
-inline java.util.AbstractCollection/-items
-inline java.util.AbstractCollection/-shim?
-layout none
+span sha256:8475a6b1a99617a4e8ebe59d06432ae5edce4dc0fede4a302097995e1c578b28 432
+module fn fn.wasm sha256:96eb6f4af4dda52005d0d696a9dde15aed34a2ad69555c1f61c0d404167e4a08 2226 kind=1 arity=65
+module clo-dfe18ab48c3febed clo-dfe18ab48c3febed.wasm sha256:b8695b962e33e8da59005c116d27577be0ca4370a2453e68eb31d150ba5c09f9 3226 kind=1 cid=clo-dfe18ab48c3febed capc=0 argc=1 arity=65
+leaf fn 0 "map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "string?"
+leaf fn 4 "vs.interop/class-name-of"
+leaf fn 5 "#"
+leaf fn 6 "toArray"
+leaf fn 7 "str"
+leaf fn 8 "vs.interop/-methods"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "contains?"
+leaf fn 12 "vs.interop/find-method*"
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "vec"
+leaf fn 20 "entrySet"
+leaf fn 21 "vector?"
+leaf fn 22 "seq"
+leaf clo-dfe18ab48c3febed 0 "map?"
+leaf clo-dfe18ab48c3febed 1 "\x02:vs-type"
+leaf clo-dfe18ab48c3febed 2 "get"
+leaf clo-dfe18ab48c3febed 3 "string?"
+leaf clo-dfe18ab48c3febed 4 "vs.interop/class-name-of"
+leaf clo-dfe18ab48c3febed 5 "#"
+leaf clo-dfe18ab48c3febed 6 "toArray"
+leaf clo-dfe18ab48c3febed 7 "str"
+leaf clo-dfe18ab48c3febed 8 "vs.interop/-methods"
+leaf clo-dfe18ab48c3febed 9 "lookup-value"
+leaf clo-dfe18ab48c3febed 10 "deref"
+leaf clo-dfe18ab48c3febed 11 "contains?"
+leaf clo-dfe18ab48c3febed 12 "vs.interop/find-method*"
+leaf clo-dfe18ab48c3febed 13 "vs.core/rt-win-open"
+leaf clo-dfe18ab48c3febed 14 "vs.core/rt-win-q1"
+leaf clo-dfe18ab48c3febed 15 "vs.core/rt-win-q2"
+leaf clo-dfe18ab48c3febed 16 "assoc"
+leaf clo-dfe18ab48c3febed 17 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-dfe18ab48c3febed 18 "entrySet"
+leaf clo-dfe18ab48c3febed 19 "vs.interop/invoke"
+leaf clo-dfe18ab48c3febed 20 "vec"
+leaf clo-dfe18ab48c3febed 21 "vector?"
+leaf clo-dfe18ab48c3febed 22 "seq"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

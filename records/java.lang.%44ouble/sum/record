@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Double/sum
+source src/java/lang/Double.vs
+span sha256:9b107bb84a9c95437d2e4d6996b1313e4953932428e2ff3c997855e032e33b4f 37
+module fn fn.wasm sha256:de4a45cfc9c6247cbb3bced6ec3c82d973ed5963729ad59a0a9b5f082a588037 457 kind=1 arity=66
+leaf fn 0 "vs.core/rt-dbl"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

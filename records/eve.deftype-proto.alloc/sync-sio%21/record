@@ -3,6 +3,7 @@ name eve.deftype-proto.alloc/sync-sio!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:cd3644edcb78721957157c9f1a9145fbafc1ab3e766e9607d896f44630c1d73b 571
 module meta meta.wasm sha256:b7a978ca2a63403670a0ae1b9b19c1adbc5ca57f4c67dcf6d756eb7898765090 1162 kind=0
+module fn fn.wasm sha256:b8e76cbfcde401c0f8a1a15aa8bfebdd48d23d385ae826b8d8a137d4d127eaa8 666 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/sync-sio!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,13 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/host-slab"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:sync-domain-sio!"
+leaf fn 4 "get"
+leaf fn 5 "eve.deftype-proto.alloc/sio-root"
+leaf fn 6 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
 inline eve.deftype-proto.alloc/host-op
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.net.u64/steps
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:46313d8ab30d7f3e05e9be468516b874252064086d72463ead71c5a19c253aec 424
 module meta meta.wasm sha256:2f45bca5a8eef799b2f45dab8c26a926135e8a289f87ae0dd5659a041cf6df35 1047 kind=0
+module fn fn.wasm sha256:d1094410e1d46c01305d85167d583cf88e74715a7c202bdb747f356aa26655a0 471 kind=1 arity=67
 leaf meta 0 "eve.net.u64/steps"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,9 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-73051797f9c9019c"
+leaf fn 1 "clo-3a1efe12ebbd5d77"
+leaf fn 2 "iterate"
+leaf fn 3 "take-while"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.deftype-proto.sio/clj-boilerplate
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:29bf1ca872a56390110616815f2bd28cf7c97480333fb56e1d42212dc27dcf2d 1230
 module meta meta.wasm sha256:d79044c7f9f2ba273683922f773776be819a3191d5518d23d82f0230bde33671 1101 kind=0
+module fn fn.wasm sha256:28280545b7ad3076d1fda7821111bee081b69a8f88d103a9ad1cfca7ae85421a 1840 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.sio/clj-boilerplate"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +24,33 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "\x01clojure.lang.IHashEq"
+leaf fn 1 "eve.deftype-proto.vocab/user-provides-protocol?"
+leaf fn 2 "\x01hasheq"
+leaf fn 3 "\x01this"
+leaf fn 4 "\x01System\x00identityHashCode"
+leaf fn 5 "list"
+leaf fn 6 "eve.deftype-proto.vocab/user-provides-object?"
+leaf fn 7 "\x01Object"
+leaf fn 8 "\x01hashCode"
+leaf fn 9 "\x01.hasheq"
+leaf fn 10 "\x01equals"
+leaf fn 11 "\x01other"
+leaf fn 12 "eve.deftype-proto.vocab/has-equiv-impl?"
+leaf fn 13 "\x01cond"
+leaf fn 14 "\x01identical?"
+leaf fn 15 "\x02:else"
+leaf fn 16 "\x01.equiv"
+leaf fn 17 "\x01and"
+leaf fn 18 "\x01instance?"
+leaf fn 19 "\x01="
+leaf fn 20 "\x01toString"
+leaf fn 21 "#eve/"
+leaf fn 22 "name"
+leaf fn 23 "str"
+leaf fn 24 "\x01eve.deftype-proto.data\x00ISabpType"
+leaf fn 25 "\x01-sabp-type-key"
+leaf fn 26 "\x01_"
+leaf fn 27 "concat"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

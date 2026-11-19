@@ -3,6 +3,7 @@ name eve.tally/children
 source vendor/eve/src/eve/tally.cljc
 span sha256:8ab99c821c8f6e83876e2eee9aaadcf507f8c16687f62b3cb1c94600ce77bfeb 525
 module meta meta.wasm sha256:7a0fec0aaf7ed9f256129db62eb06db35621dcbdd0786cc1edad76a3f4c073f9 1123 kind=0
+module fn fn.wasm sha256:f4efa33935478be25030068d59fdd5db760b166f33d74a1152c4f5556e1759fe 3998 kind=1 arity=69
 leaf meta 0 "eve.tally/children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +25,25 @@ leaf meta 17 "zipmap"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "number?"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "vs.core/num-zero?"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "vs.core/num-long"
+leaf fn 11 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.core/num-ushr"
+leaf fn 14 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "conj"
+leaf fn 17 "vs.core/num-ge"
 inline eve.slab-io/read-i32
 inline eve.tally/live?
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

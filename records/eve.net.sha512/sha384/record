@@ -3,6 +3,7 @@ name eve.net.sha512/sha384
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:5577e41594c6e39a7daf94d64a9d897cc01e16477bdc481fc56a8de33d2d3193 280
 module meta meta.wasm sha256:ff7ca60abe8a821ac2ffc4b8349328073b1de0f3a01ef55bfb333d9b4a63d2be 914 kind=0
+module fn fn.wasm sha256:83d45bb12e983687a804a8f5adb9f9498d48b62c9a332e566a47ce293a3d9413 427 kind=1 arity=65
 leaf meta 0 "eve.net.sha512/sha384"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,9 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.sha512/H0-384"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.net.sha512/digest"
+leaf fn 3 "subvec"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

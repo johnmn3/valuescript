@@ -3,6 +3,7 @@ name eve.deftype-proto.alloc/encode-slab-offset
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:fcf6c62091633c9a7882b3a9c25376ff6444a66d0dc9aace465564577c89e590 223
 module meta meta.wasm sha256:99cbcec82282b0f83e50f29436c721341581c9e87f74147bdeb16455d118e473 838 kind=0
+module fn fn.wasm sha256:5e39315ca62aae1e39b9fb722aa470dc443d9c4b67675294a359d05ae07b43e6 521 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/encode-slab-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,11 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-shl"
+leaf fn 3 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 4 "vs.core/num-band"
+leaf fn 5 "vs.core/num-bor"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

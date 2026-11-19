@@ -1,14 +1,41 @@
 vs-record 1
 name eve.core/peek
-source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
-span sha256:8564e569069028485d87b398421b5c9c70babfd8b2e8fff7bae604acf37d79a9 26
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:9f7183862a904953a4668d0b08b5899bdf9e17a7251265dc45cafac7060bf4e3 31
+module meta meta.wasm sha256:5659a4a3f657273fc39edc543611208b374d0a7745463933ce8b9109aca65c2d 622 kind=0
+module value value.wasm sha256:40e5f916ab38f85d6df711b12e811cfc6a7888b1049f9db5066a413380bb867c 387 kind=2
+module meta.1 meta.1.wasm sha256:ed3ebe5da8f20295a8161840e1de72e0493fd05370bea8ce320758b1bd2b47f0 597 kind=0
 module fn fn.wasm sha256:4f21b3ece5600f9d57bbe674e4293566b9edc7f3ddf3ea9fb4c7dc76ca93a435 507 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:14bfc678d3c55b71b5fe6ad7bf39c096fdebb4ec44b421a8714dd994da6d8681 506 kind=1 arity=65 fname=eve.core%2fpop
+leaf meta 0 "eve.core/peek"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01peek"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.core/peek"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.core/peek"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01peek"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/IStack--vs-t--peek"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn.1 0 "eve.core/IStack--vs-t--pop"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "vs.core/rt-ptab-call1"
+inline eve.core/-peek
 layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.net.portable-crypto/x25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:6f79a0a427d0ba7ce9358fb958eecd29d751b7395905d34ec6e454c90bb05113 133
 module meta meta.wasm sha256:2f4cf29c43caa278a4054937e6cb2f33f59295766699b3d02bab8211ef6ae94c 810 kind=0
+module fn fn.wasm sha256:4d3bd9747769717d435b521f2a85beba87829d45af56bb5c73b74a4ec86aadc0 372 kind=1 arity=66
 leaf meta 0 "eve.net.portable-crypto/x25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,7 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "eve.net.ed25519/x25519"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

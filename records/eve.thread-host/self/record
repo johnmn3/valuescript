@@ -3,6 +3,7 @@ name eve.thread-host/self
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:bf09f9b259d5da007c3f0887d907e5889a869f8111651b69b9ff7dc3b527dd92 230
 module meta meta.wasm sha256:303611f574d851f7eb0503586536b768784a4c9ad69f1da2d5b44c0fadbb7c28 620 kind=0
+module fn fn.wasm sha256:6e19dcc3c2680b63f9bab3a6f5bdd7c85fe5d9bd51eed148ebb731790f4bfad7 1510 kind=1 arity=64
 leaf meta 0 "eve.thread-host/self"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,8 +16,28 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "list"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread-host/*self*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.thread/worker-id*"
+leaf fn 3 "eve.thread-host/selves"
+leaf fn 4 "deref"
+leaf fn 5 "get"
+leaf fn 6 "eve.thread-host/window"
+leaf fn 7 "mmap/add-i32!"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "eve.thread-host/registry"
+leaf fn 14 "assoc"
+leaf fn 15 "\x02:queue"
+leaf fn 16 "atom"
+leaf fn 17 "\x02:starter"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
 inline eve.thread-host/alloc-addr!
 inline eve.thread-host/register!
 inline vs.thread/worker-id
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

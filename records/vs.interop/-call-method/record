@@ -1,0 +1,36 @@
+vs-record 1
+name vs.interop/-call-method
+source src/vs/interop.vs
+span sha256:cbab9157f9e8d07a36009f0513c63992d88d963a78147f2d4606896f3c57c62e 684
+module fn fn.wasm sha256:65c9efb3c6ab39975b3100abb515967eb35c0e88cb86e5aca7b95a40106ef233 1811 kind=1 arity=70
+leaf fn 0 "count"
+leaf fn 1 "identity"
+leaf fn 2 "vs.interop/-arity-ok"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "get"
+leaf fn 6 "apply"
+leaf fn 7 "clo-6c842d67371234f6"
+leaf fn 8 "clo-d6c550c202344f05"
+leaf fn 9 "try-runtime"
+leaf fn 10 "nth"
+leaf fn 11 "vs.core/rt-win-open"
+leaf fn 12 "vs.core/rt-win-q1"
+leaf fn 13 "vs.core/rt-win-q2"
+leaf fn 14 "assoc-in"
+leaf fn 15 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 16 "values-equal"
+leaf fn 17 "No matching field found: "
+leaf fn 18 " for class "
+leaf fn 19 "str"
+leaf fn 20 "\x02:vs-type"
+leaf fn 21 "java.lang.IllegalArgumentException"
+leaf fn 22 "\x02:message"
+leaf fn 23 "\x02:cause"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "throw-error"
+leaf fn 26 "No matching method "
+leaf fn 27 " found taking "
+leaf fn 28 " args for class "
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

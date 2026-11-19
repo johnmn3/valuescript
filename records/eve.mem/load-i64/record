@@ -3,6 +3,7 @@ name eve.mem/load-i64
 source vendor/eve/src/eve/mem.cljc
 span sha256:55f2912f2e754a58c79d7797a30dcf098e604c93f519151b858a94814f7539f3 73
 module meta meta.wasm sha256:90580edcbb557ceac03043ea600e9b053274538e4b25f64e41fb1b4e6a5a8f5a 651 kind=0
+module fn fn.wasm sha256:018564fdce3bdc1ce98ec5eb1c2a08100e7d580fad82177217cd0a1b7cbaa5cd 418 kind=1 arity=66
 leaf meta 0 "eve.mem/load-i64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +18,9 @@ leaf meta 10 "\x01byte-off"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.mem/IMemRegion--vs-t--load-i64"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
 inline eve.mem/-load-i64
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.net.bytes/hex
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:5149a3227c9ac956c80018afb7eac03e37aa30411a80aad95455e4dad9e2cac0 173
 module meta meta.wasm sha256:795a9df5a29e87b4cf19c849bdbce1a8ad908961033afd97704a2289119d3f74 784 kind=0
+module fn fn.wasm sha256:e0f18574bc4084056e5d332764dac48a710b00f4ac1ac709145fb4e8871807dc 500 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,8 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.encoding/bytes->hex"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.net.bytes/hex-portable"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

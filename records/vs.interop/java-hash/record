@@ -1,0 +1,18 @@
+vs-record 1
+name vs.interop/java-hash
+source src/vs/interop.vs
+span sha256:804f7a48c22fa5b0fa4aff2a96d6318b3fe7c8202fa23a90018d6023cb1221e5 339
+module fn fn.wasm sha256:b8f7c3b1c9372834ad4e415bc72c6843e6836704348e83134bb4a2343f01b27a 1129 kind=1 arity=65
+leaf fn 0 "vs.core/rt-typed-kind"
+leaf fn 1 "less-than"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "get"
+leaf fn 5 "string?"
+leaf fn 6 "vs.core/prog-h-struct?"
+leaf fn 7 "vs.interop/class-name-of"
+leaf fn 8 "hashCode"
+leaf fn 9 "vs.interop/-own-method"
+leaf fn 10 "hash"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.encoding/index-out-of-bounds
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:af8d23494a8f3a414300761fa0906773255cf038bb0548f5680bdf72c5c0dee7 78
 module meta meta.wasm sha256:313713e08dd1d0fcfae0a143696f797f123d01bf48399bc71074488642d1fcfb 662 kind=0
+module fn fn.wasm sha256:486c22cbf6107ccd8def53051414911e235170eaa287a046d95d4bc1f8e0bf46 413 kind=1 arity=65
 leaf meta 0 "eve.encoding/index-out-of-bounds"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,8 @@ leaf meta 9 "\x01msg"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:eve/index-out-of-bounds"
+leaf fn 1 "zipmap"
+leaf fn 2 "ex-info"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

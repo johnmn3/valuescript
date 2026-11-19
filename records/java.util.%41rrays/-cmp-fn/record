@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.Arrays/-cmp-fn
+source src/java/util/Arrays.vs
+span sha256:4c8c40beeb7775edcb17f0a804649ffcc265a7a11a1e9766d4913e336bf19d08 54
+module fn fn.wasm sha256:8c1383c0553b57f8635cf4017e8d61e4abbf627e0f6b8376948e8c8780586c9e 508 kind=1 arity=65
+leaf fn 0 "clo-58b42d28a55be0ad"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

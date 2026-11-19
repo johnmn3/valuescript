@@ -21,6 +21,10 @@ module meta.14 meta.14.wasm sha256:53534e81fca0f05ba5537e954a254a48db7bc2ede8485
 module meta.15 meta.15.wasm sha256:b9c48c8620f5f19a190acffb93fee247ed0f666b818bbbbeb5b1bd84f0f746ab 498 kind=0
 module meta.16 meta.16.wasm sha256:6a4a3b766dbf9c253674cb757521edc8ca455ca6de69d57d1d365a92648863f7 769 kind=0
 module meta.17 meta.17.wasm sha256:a3655cfacb415e989f1a7479b9422059560378b93b9f63051c0a4174724fffed 3525 kind=0
+module meta.18 meta.18.wasm sha256:bce8256b969279a3631aa5eb1f00f115e5b61e3a18eac95ba6390f3652d04e20 494 kind=0
+module meta.19 meta.19.wasm sha256:ebccb3198809db5896b0cbfdae3448b8e5c1d0f877f4760dda1e1a519ffbe431 493 kind=0
+module meta.20 meta.20.wasm sha256:a6072832d3626e374585a23f3bb532da855551e7b4bbe1854b0a2aecfbed1b4b 713 kind=0
+module meta.21 meta.21.wasm sha256:4e5f98aa28945322db0f44a4c73508906b160b367970c1fe97a55d57356f0609 711 kind=0
 leaf value 0 "eve.flat.chunk/FlatBatch"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -300,6 +304,46 @@ leaf meta.17 109 "clo-762692579cb4ec18"
 leaf meta.17 110 "vs.core/rt-kvmap-own"
 leaf meta.17 111 "zipmap"
 leaf meta.17 112 "vs.interop/register-class!"
+leaf meta.18 0 "vs.core/print-method-mfn"
+leaf meta.18 1 "eve.flat.chunk/FlatList"
+leaf meta.18 2 "lookup-value"
+leaf meta.18 3 "clo-9a475ca3572dedbf"
+leaf meta.18 4 "defmethod-add"
+leaf meta.19 0 "vs.core/print-method-mfn"
+leaf meta.19 1 "eve.flat.chunk/MetaVal"
+leaf meta.19 2 "lookup-value"
+leaf meta.19 3 "clo-571d7d1fac7496e0"
+leaf meta.19 4 "defmethod-add"
+leaf meta.20 0 "eve.flat.chunk/node-digest-of"
+leaf meta.20 1 "vs.core/rt-var-of-fn"
+leaf meta.20 2 "\x02:ns"
+leaf meta.20 3 "eve.flat.chunk"
+leaf meta.20 4 "vs.core/rt-ns-of"
+leaf meta.20 5 "\x02:name"
+leaf meta.20 6 "\x01node-digest-of"
+leaf meta.20 7 "vs.core/rt-kvmap-own"
+leaf meta.20 8 "\x02:arglists"
+leaf meta.20 9 "\x01h"
+leaf meta.20 10 "\x02:private"
+leaf meta.20 11 "zipmap"
+leaf meta.20 12 "list"
+leaf meta.20 13 "merge"
+leaf meta.20 14 "vs.core/prog-h-def-meta!"
+leaf meta.21 0 "eve.flat.chunk/record-rep-of"
+leaf meta.21 1 "vs.core/rt-var-of-fn"
+leaf meta.21 2 "\x02:ns"
+leaf meta.21 3 "eve.flat.chunk"
+leaf meta.21 4 "vs.core/rt-ns-of"
+leaf meta.21 5 "\x02:name"
+leaf meta.21 6 "\x01record-rep-of"
+leaf meta.21 7 "vs.core/rt-kvmap-own"
+leaf meta.21 8 "\x02:arglists"
+leaf meta.21 9 "\x01h"
+leaf meta.21 10 "\x02:private"
+leaf meta.21 11 "zipmap"
+leaf meta.21 12 "list"
+leaf meta.21 13 "merge"
+leaf meta.21 14 "vs.core/prog-h-def-meta!"
 inline eve.flat.chunk/-rep
 inline eve.flat.chunk/FlatBatch--vs-new
 inline eve.flat.chunk/MetaVal--vs-new

@@ -3,6 +3,7 @@ name eve.net.portable-crypto/aes256-gcm-seal
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:817fe3da7c5a796f7428b1a03b432fc1d21113aa84916b15381b257273a6235d 144
 module meta meta.wasm sha256:240ab14a7726d49bccd948d249778e19d02f74ccb663ac8312e899737a592e45 846 kind=0
+module fn fn.wasm sha256:20b1e931c0f5d0b139dee23e65b92a0a6b6bb0557caae5587f704991cf89b0c4 406 kind=1 arity=68
 leaf meta 0 "eve.net.portable-crypto/aes256-gcm-seal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +23,8 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.aes/aes256-ctr"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "eve.net.gcm/seal"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

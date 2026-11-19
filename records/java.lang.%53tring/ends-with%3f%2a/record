@@ -1,0 +1,40 @@
+vs-record 1
+name java.lang.String/ends-with?*
+source src/java/lang/String.vs
+span sha256:97256845a33420dd35d17fbd1cbd1a71ee2b9550ea5c85c5a865951fea475af4 172
+module fn fn.wasm sha256:bf8ceb658545e14ba8a16bde6358883099a112fc05c3eac2221e404685420624 2924 kind=1 arity=66
+leaf fn 0 "java.lang.String/units"
+leaf fn 1 "string?"
+leaf fn 2 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf fn 3 "suffix"
+leaf fn 4 "\" is null"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.NullPointerException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "map?"
+leaf fn 13 "get"
+leaf fn 14 "some?"
+leaf fn 15 "java.lang.CharSequence"
+leaf fn 16 "java.lang.Class"
+leaf fn 17 "values-equal"
+leaf fn 18 "\x02:name"
+leaf fn 19 "vs.interop/class-name-of"
+leaf fn 20 "vs.interop/linearize"
+leaf fn 21 "empty?"
+leaf fn 22 "first"
+leaf fn 23 "rest"
+leaf fn 24 "toString"
+leaf fn 25 "vs.interop/invoke"
+leaf fn 26 "class "
+leaf fn 27 " cannot be cast to class java.lang.String"
+leaf fn 28 "java.lang.ClassCastException"
+leaf fn 29 "count"
+leaf fn 30 "less-or-equal"
+leaf fn 31 "nth"
+leaf fn 32 "values-not-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

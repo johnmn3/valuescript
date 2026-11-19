@@ -3,6 +3,7 @@ name eve.hamt-util/mul64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:bf4bc4f8365917da6f600afefe715709472c50a9f0af5e839a7a5099dbd196f8 111
 module meta meta.wasm sha256:3315271810c772008aa65061bf2475ce34a10aaae75480b73fa5ca9ad584a466 813 kind=0
+module fn fn.wasm sha256:4590d3e2ea256e748392754b9c4277c27db587c0e6cbc1a751a92474462a5da2 369 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/mul64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,7 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.hamt-util/mul128"
+leaf fn 1 "second"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

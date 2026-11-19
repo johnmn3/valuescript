@@ -6,16 +6,6 @@ module value value.wasm sha256:88ef47fc53991b654f03325cd73f2a11d4bdfe93038a9afad
 module meta meta.wasm sha256:9d242cb955b3c07cf7b999fd9b864a79cf6b7344fc1625dc0c8152294ac65024 410 kind=0
 module meta.1 meta.1.wasm sha256:623b9a0ead9ba589883e18a440f33f38209ebe424dfadd450e6ec9074d640d01 677 kind=0
 module meta.2 meta.2.wasm sha256:5e40494aa4f93b4d15044c692438364cccd9c554178c1835b4c3e3c9ce0bbbdb 663 kind=0
-module value.1 value.1.wasm sha256:b0f2aa62ccb2ab1ef8cb2e508631062a6e64113faad9227006a27a9fb8e69a61 427 kind=2 fname=eve.flat.source%2f%49%53ister--vs-t--sister-source
-module meta.3 meta.3.wasm sha256:8fed58be6a4f1b90ea8b6d6d7c751fc3779a70aceb1c58568952ac263b59f68f 431 kind=0
-module meta.4 meta.4.wasm sha256:318c9cbb52269e5396d677ee590eb0a479a3f4cc9fa7b4f2c051a7a8a9c58d21 504 kind=0
-module meta.5 meta.5.wasm sha256:c1aaca7fe5611ec056220ecdb9691c2692b9ae7691c36a07fe5e6a4d2d863d48 484 kind=0
-module meta.6 meta.6.wasm sha256:3e400c874eea0de042ed653ec756a029475752491bf5b66c4d8a6da4ea7ea0ea 659 kind=0
-module value.2 value.2.wasm sha256:086e526989466ebd9e9918b582e2a1df4e2feb366dea0701893cd21be9579ed6 429 kind=2 fname=eve.flat.source%2f%49%53ister--vs-t--sister-type-key
-module meta.7 meta.7.wasm sha256:38fe41fac33b6ae3438ce0e611b3b39be0c9fe686017bd576fc6c4f2a7bd3600 433 kind=0
-module meta.8 meta.8.wasm sha256:27accd8c5085d1af9cdba4d24c8abdf17862ada204fc3c2effb101033dcf697b 506 kind=0
-module meta.9 meta.9.wasm sha256:3a3f54d52875fefaeb87e9b90f26ebf396901528373c5c1bc40f1822b1c36886 488 kind=0
-module meta.10 meta.10.wasm sha256:b126f20c38e2d5037e4cc1e83b9db95e86f84d048f544e9ca42c3adeabe954a8 663 kind=0
 leaf value 0 "eve.flat.source/ISister"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -50,62 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.flat.source/ISister--vs-t--sister-source"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.flat.source/ISister--vs-t--sister-source"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.flat.source/ISister--vs-t--sister-source"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-7bcc552ee09bbb23"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.flat.source/ISister"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-sister-source"
-leaf meta.5 3 "eve.flat.source/ISister--vs-t--sister-source"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.flat.source/-sister-source"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.flat.source"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-sister-source"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "list"
-leaf meta.6 11 "merge"
-leaf meta.6 12 "vs.core/prog-h-def-meta!"
-leaf value.2 0 "eve.flat.source/ISister--vs-t--sister-type-key"
-leaf value.2 1 "object-array"
-leaf value.2 2 "vs.core/rt-def-set!"
-leaf meta.7 0 "eve.flat.source/ISister--vs-t--sister-type-key"
-leaf meta.7 1 "vs.core/rt-var-of"
-leaf meta.7 2 "vs.core/prog-h-def-var!"
-leaf meta.8 0 "eve.flat.source/ISister--vs-t--sister-type-key"
-leaf meta.8 1 "lookup-value"
-leaf meta.8 2 "clo-c875a4af78a49ef2"
-leaf meta.8 3 "aset"
-leaf meta.9 0 "eve.flat.source/ISister"
-leaf meta.9 1 "lookup-value"
-leaf meta.9 2 "-sister-type-key"
-leaf meta.9 3 "eve.flat.source/ISister--vs-t--sister-type-key"
-leaf meta.9 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.10 0 "eve.flat.source/-sister-type-key"
-leaf meta.10 1 "vs.core/rt-var-of-fn"
-leaf meta.10 2 "\x02:ns"
-leaf meta.10 3 "eve.flat.source"
-leaf meta.10 4 "vs.core/rt-ns-of"
-leaf meta.10 5 "\x02:name"
-leaf meta.10 6 "\x01-sister-type-key"
-leaf meta.10 7 "vs.core/rt-kvmap-own"
-leaf meta.10 8 "\x02:arglists"
-leaf meta.10 9 "\x01this"
-leaf meta.10 10 "list"
-leaf meta.10 11 "merge"
-leaf meta.10 12 "vs.core/prog-h-def-meta!"
 inline eve.flat.source/ISister--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

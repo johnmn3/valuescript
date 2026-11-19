@@ -3,6 +3,7 @@ name eve.codec/encode-val-out-of-line
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:41a541aab31dd3dd3aed3647e88fd5ffc1ae657b5dc437f9c364496ea99e11d1 618
 module meta meta.wasm sha256:1aed47cfb971a807b668b59509a843a32da8191e9b11455dbc37f8c09ff55825 1023 kind=0
+module fn fn.wasm sha256:5cd39e919bd62ef47a96717a3a116aa5bce1e9b32fdd2021e3786c21c2b56912 1633 kind=1 arity=66
 leaf meta 0 "eve.codec/encode-val-out-of-line"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,8 +21,27 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/value+sio->eve-bytes"
+leaf fn 1 "alength"
+leaf fn 2 "eve.deftype-proto.serialize/VALUE_INLINE_MAX"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "eve.deftype-proto.serialize/FAST_TAG_VALUE_BLOCK"
+leaf fn 6 "vs.core/num-ubyte"
+leaf fn 7 "byte-array"
+leaf fn 8 "eve.codec/MAGIC-0"
+leaf fn 9 "aset"
+leaf fn 10 "eve.codec/MAGIC-1"
+leaf fn 11 "eve.deftype-proto.serialize/value-block-io"
+leaf fn 12 "deref"
+leaf fn 13 "\x02:write"
+leaf fn 14 "get"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "vs.core/num-ushr"
 inline eve.codec/put-i32-le!
 inline eve.codec/tagged
 inline eve.deftype-proto.serialize/write-value-block!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.net.sha256/rotr
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:bd4dda8c4ca05a847f3a54b3d20735f533386322a823395eea1142b849fba67c 40
 module meta meta.wasm sha256:8d0105660ea0646bcb8b492f29b09cb91478b40fc0402aa3258dbb450f6593f9 711 kind=0
+module fn fn.wasm sha256:d0ae4ef25450ed8cc1734e30295d6f6efc0f6e77e21b50fff6da7196dcdd8cbe 1006 kind=1 arity=66
 leaf meta 0 "eve.net.sha256/rotr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,16 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "eve.net.u64/POW2"
+leaf fn 3 "lookup-value"
+leaf fn 4 "nth"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-quot"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "eve.net.u64/TWO32"
 inline eve.net.u64/rotl32
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

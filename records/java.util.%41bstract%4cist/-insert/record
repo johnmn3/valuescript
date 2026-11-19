@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.AbstractList/-insert
+source src/java/util/AbstractList.vs
+span sha256:1a3816f55c3e6dc435a81615af4efa4b3f409ab9c8f22d0ef9cf91efa7e69026 81
+module fn fn.wasm sha256:12d9b904448b1e0b877b7a013c7d239d2de7c612aef33f69bd408d71fe70e87e 382 kind=1 arity=67
+leaf fn 0 "subvec"
+leaf fn 1 "concat"
+leaf fn 2 "vec"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

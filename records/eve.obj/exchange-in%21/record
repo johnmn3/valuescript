@@ -3,6 +3,7 @@ name eve.obj/exchange-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:1d37fd67507b0b46caa5ed084535a65140e3d4b49825817fe44967dd8a80896d 87
 module meta meta.wasm sha256:0d1a3612cbafde4cc67926ec080462f31d74d4cf9776e3ac42cccf8e77b02300 704 kind=0
+module fn fn.wasm sha256:ebc40fe0c58684e9368e1e786ebcbb50077d8707d5da3e5f62f3b6e2eab08ab3 777 kind=1 arity=67
 leaf meta 0 "eve.obj/exchange-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,18 @@ leaf meta 12 "\x01new-val"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "get"
+leaf fn 5 "Unknown field: "
+leaf fn 6 "str"
+leaf fn 7 "\x02:eve/illegal-argument"
+leaf fn 8 "zipmap"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "eve.array/exchange!"
 inline eve.obj/column!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

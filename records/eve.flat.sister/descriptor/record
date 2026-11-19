@@ -3,6 +3,7 @@ name eve.flat.sister/descriptor
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:0abea890aa6264cd6d89641684debb946225d137293be5569c810ddea7519346 262
 module meta meta.wasm sha256:28a17929d24e7a5bebd9fc989e46e7400554745fb6b5868f03390a0d210f726d 905 kind=0
+module fn fn.wasm sha256:6f1b3c065a69b5ddf216979d0cf0d95f84839b0d04a5a4ce603f878d375b396b 406 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/descriptor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,9 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.sister/descriptors"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

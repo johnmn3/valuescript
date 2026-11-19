@@ -6,11 +6,6 @@ module value value.wasm sha256:3c5b077f63745eff1ddf0a25b81f0916e783a62b4e0193df1
 module meta meta.wasm sha256:217e86aa5ca82ddfe98b11d749bf0ce9e701b3d92ca194f4f191fb182670b0ae 407 kind=0
 module meta.1 meta.1.wasm sha256:574ae0a26214803650dc3022133c577fb8588a3958e658a69b74e10e38477ed0 671 kind=0
 module meta.2 meta.2.wasm sha256:727ddf32e76cdcb00f4d502d8be33676ecc67285f765963f28c8b0f626f1b516 657 kind=0
-module value.1 value.1.wasm sha256:9b69fc4e9be016515684e32fe69abf0cb1eec3b0f53d13c4a5bfb4c1014758ad 418 kind=2 fname=eve.core%2f%49%43omparable--vs-t--compare
-module meta.3 meta.3.wasm sha256:d9be1ab07f49ec0349beec5bb9465dafaf31c3da587f5896929e1723e39a7172 422 kind=0
-module meta.4 meta.4.wasm sha256:a669463cbb9ad04b2addd58ff48a1d19681e3da323029b85d4de589963b26811 495 kind=0
-module meta.5 meta.5.wasm sha256:d808f43b84eb78343fb1c749890b8486e4b3dcb8aa7af616cd1fe5d2b96ca683 466 kind=0
-module meta.6 meta.6.wasm sha256:9373a643112018c6606f9ccc07c69aec04ab0056836f0efac86559c7c78db257 652 kind=0
 leaf value 0 "eve.core/IComparable"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,35 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.core/IComparable--vs-t--compare"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.core/IComparable--vs-t--compare"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.core/IComparable--vs-t--compare"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-f64f0d217584d7fc"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.core/IComparable"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-compare"
-leaf meta.5 3 "eve.core/IComparable--vs-t--compare"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.core/-compare"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.core"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-compare"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "\x01a1__"
-leaf meta.6 11 "list"
-leaf meta.6 12 "merge"
-leaf meta.6 13 "vs.core/prog-h-def-meta!"
 inline eve.core/IComparable--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

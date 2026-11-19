@@ -3,6 +3,7 @@ name eve.deftype-proto.data/slab-desc-count-path
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:f18a1f195f1be2e35ae61ebc2903a59f25fa2345c74069d7bcb51004501f6d75 193
 module meta meta.wasm sha256:6f5bd7d54561b440e7dd279bb887f7e8c1235192e7d3e5bd76684d41eaff5825 854 kind=0
+module fn fn.wasm sha256:2b74722e32c919459e77f1b9321cfd8416308d8979224b8ceba4f6d6a7d7e99d 368 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/slab-desc-count-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,8 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 ".slab"
+leaf fn 1 ".desc-count"
+leaf fn 2 "str"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

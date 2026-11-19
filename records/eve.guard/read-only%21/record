@@ -3,6 +3,7 @@ name eve.guard/read-only!
 source vendor/eve/src/eve/guard.clj
 span sha256:d7f8a9aed9835639497fcaa7508e656565a8e0500ec13e430c44567308a0c9dd 180
 module meta meta.wasm sha256:16d8a5299c3b78f7fedab8e8d67cf2f6c27b0182bd3dbf89efa6ac489fb5379d 696 kind=0
+module fn fn.wasm sha256:1fe0d2e2216c5c63b7de4c4c43a71a155dc4689a168d149a658872c1b37f7fd2 611 kind=1 arity=65
 leaf meta 0 "eve.guard/read-only!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,13 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "java.lang.UnsupportedOperationException"
+leaf fn 1 "eve.guard: "
+leaf fn 2 " on a guarded lazy value \xe2\x80\x94 it is read-only; materialize it or swap! the atom"
+leaf fn 3 "cons"
+leaf fn 4 "seq-rest"
+leaf fn 5 "vs.interop/java-str"
+leaf fn 6 "vs.interop/construct"
+leaf fn 7 "throw-error"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

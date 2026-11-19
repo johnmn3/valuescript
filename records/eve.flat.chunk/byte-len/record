@@ -3,6 +3,7 @@ name eve.flat.chunk/byte-len
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3b11c2d4350286fbbfff462f60950518480fba6312ef2de51c6bac44b0ceb8b5 462
 module meta meta.wasm sha256:bb33d874b4cc308d91eb24ec510ea06519e38eb5e7ea0acd9ad24d2e89a7eae0 1152 kind=0
+module fn fn.wasm sha256:2d8d7b456137c8f630fc70c0d91ea11eece5b38ccf955912e09a3fb52b021e52 399 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/byte-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,7 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "vs.core/num-ulong"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.set/register-set-kind!
 source vendor/eve/src/eve/set.cljc
 span sha256:9b9082a09a13f74efd5dfcca291b025bd7a53197269961c3a2a007f8f3c34ab0 220
 module meta meta.wasm sha256:471d3541bc7d976e434ac3a0b95463fc10996bcca4f15621f7520949e18af394 851 kind=0
+module fn fn.wasm sha256:20da5bc48f39e741e5fa85a20eaf145d3430356fa5fded79298a42bfba4a5007 527 kind=1 arity=65
 leaf meta 0 "eve.set/register-set-kind!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,12 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "eve.set/set-kinds"
+leaf fn 4 "lookup-value"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt3"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

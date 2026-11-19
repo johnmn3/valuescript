@@ -3,6 +3,7 @@ name eve.codec/set-direct-map-encoder!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:36d979cf9af5adb20e31b0daa8497b8d03187898b9146d1295f3cdd534690e17 196
 module meta meta.wasm sha256:bcc6386c59ad8d639647fbaa3fe832b408f242c00162769be5878ec4034215c3 866 kind=0
+module fn fn.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 arity=65
 leaf meta 0 "eve.codec/set-direct-map-encoder!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

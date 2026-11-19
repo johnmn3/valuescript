@@ -3,6 +3,7 @@ name eve.net.ell2/affine->point
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:32f982a16175c49bfc3d1f037f8f8d8f3670f8b8372b8f061973e3132eb7bee7 179
 module meta meta.wasm sha256:e61ddca9cc1d72b2d9de19423df641640f536a7b041fdeb70c883d2fe6c1c29f 858 kind=0
+module fn fn.wasm sha256:e1905930b1253345ab4a2227be713dee89b1c03492e3ecfdc7cc10df1bfd7657 794 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/affine->point"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,6 +25,16 @@ leaf meta 17 "zipmap"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "eve.net.ell2/P-2-BE"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.net.ed25519/pack25519"
+leaf fn 4 "rseq"
+leaf fn 5 "vec"
+leaf fn 6 "eve.net.ell2/P-BE"
+leaf fn 7 "eve.net.ed25519/unpack25519"
+leaf fn 8 "eve.net.ed25519/fmul"
+leaf fn 9 "eve.net.ed25519/gf1"
 inline eve.net.ell2/finv
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

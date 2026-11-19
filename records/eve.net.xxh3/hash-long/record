@@ -3,6 +3,7 @@ name eve.net.xxh3/hash-long
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:8f2020cd01f0412ef2c36cf629a3977d99e401db270339ecd471b04000c49021 666
 module meta meta.wasm sha256:7f77a83bd1de43d99de5f3a52f0da0568c0cd2279621e7ee7d7183d99ac84e1e 718 kind=0
+module fn fn.wasm sha256:9edb448e98f0c987aa9334d123cd82d5dba9bc71e69ff2d40c04737c7e950d8d 1272 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/hash-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,30 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-dec"
+leaf fn 1 "vs.core/num-quot"
+leaf fn 2 "identity"
+leaf fn 3 "clo-2453facea48adf76"
+leaf fn 4 "eve.net.xxh3/P32-3"
+leaf fn 5 "lookup-value"
+leaf fn 6 "eve.net.xxh3/P64-1"
+leaf fn 7 "eve.net.xxh3/P64-2"
+leaf fn 8 "eve.net.xxh3/P64-3"
+leaf fn 9 "eve.net.xxh3/P64-4"
+leaf fn 10 "eve.net.xxh3/P32-2"
+leaf fn 11 "eve.net.xxh3/P64-5"
+leaf fn 12 "eve.net.xxh3/P32-1"
+leaf fn 13 "range"
+leaf fn 14 "reduce"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "clo-f97c011f7c19d06f"
+leaf fn 18 "eve.net.xxh3/accumulate-512"
+leaf fn 19 "eve.net.u64/TWO32"
+leaf fn 20 "vs.core/num-mod"
+leaf fn 21 "eve.net.u64/mul"
+leaf fn 22 "eve.net.xxh3/merge-accs"
+leaf fn 23 "nth"
 inline eve.net.u64/from-int
 inline eve.net.u64/not*
 layout none

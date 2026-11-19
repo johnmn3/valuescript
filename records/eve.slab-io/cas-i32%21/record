@@ -3,6 +3,7 @@ name eve.slab-io/cas-i32!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:66b126c283cb17a5d31616b5283a65a2c718cf3d19cfedc8c3d4052780e0a62f 214
 module meta meta.wasm sha256:62686a8b595d821f6d7e9a938d4961040ff7d85a91aec9be16e74c03e5b4de92 717 kind=0
+module fn fn.wasm sha256:e6869a831459b231729052dffa983bcb21cf035e5d1409467b4e3f84d92f9f81 2000 kind=1 arity=69
 leaf meta 0 "eve.slab-io/cas-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,16 @@ leaf meta 13 "\x01desired"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "vs.core/num-uint"
+leaf fn 7 "mmap/cas-i32!"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-cas-i32!"
+leaf fn 9 "vs.core/num-ushr"
 inline eve.slab-io/addr
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

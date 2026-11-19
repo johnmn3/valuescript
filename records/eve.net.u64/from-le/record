@@ -3,6 +3,7 @@ name eve.net.u64/from-le
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:a5f19c90677b1544453c1112cbbfe9a71dcd68f994fc31360ce9e41803a9da24 274
 module meta meta.wasm sha256:7ae523564113b15e242eed43b451920b7820d9416ac4e89b12db9e9efc0e5c09 785 kind=0
+module fn fn.wasm sha256:a8188d493b649da4b67a02e62441b1e34be79064eadfe06597d5d7f9633a93b4 618 kind=1 arity=66
 leaf meta 0 "eve.net.u64/from-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,8 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-27014b1a3319ae5d"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-add"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

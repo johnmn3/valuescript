@@ -3,6 +3,7 @@ name eve.net.aes/mix-col
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:08b539c4cf87ec576a94eb9cad455dda49bd99dd0b74e9606aee7ec5cc905514 201
 module meta meta.wasm sha256:5d4297f743b4b52e188c55bf799ecc9207c90bc197b556086e0eeac7a7e24d3f 747 kind=0
+module fn fn.wasm sha256:c2973241b3a39cb08864465f029cb0863516c9e0ec1e8434c15c6ff2cec1614e 2811 kind=1 arity=68
 leaf meta 0 "eve.net.aes/mix-col"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,11 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-mod"
+leaf fn 3 "vs.core/num-bxor"
+leaf fn 4 "vs.core/num-ge"
 inline eve.net.aes/xtime
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

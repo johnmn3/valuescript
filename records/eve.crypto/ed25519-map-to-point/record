@@ -3,6 +3,7 @@ name eve.crypto/ed25519-map-to-point
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:02920484a4396df969a279f5250fab662704f32f7efbaf85baa693fbf848d08e 314
 module meta meta.wasm sha256:c1792e2ce6d064800e83bbf919f898c91a89e5d0874dfc9a7647847ae462cb53 964 kind=0
+module fn fn.wasm sha256:afafe3b742f3f232fb6272f5379a13f645f8dab08f56cf3b36237d410c35f57d 425 kind=1 arity=66
 leaf meta 0 "eve.crypto/ed25519-map-to-point"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,8 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.crypto/modpow"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "eve.net.portable-crypto/ed25519-map-to-point"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

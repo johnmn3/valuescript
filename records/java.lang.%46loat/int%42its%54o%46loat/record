@@ -1,0 +1,34 @@
+vs-record 1
+name java.lang.Float/intBitsToFloat
+source src/java/lang/Float.vs
+span sha256:53f431321567c9be4b6d6ec068e40c5f3735487a0c6027c1361282e64e01c005 833
+module fn fn.wasm sha256:34d240054da68d24e9d36dce1ca4d1fbda0fa20483fc99748f3d79b26e82c086 3709 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "class "
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 " cannot be cast to class "
+leaf fn 4 "java.lang.Number"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.ClassCastException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "less-than"
+leaf fn 13 "greater-than"
+leaf fn 14 "Value out of range for int: "
+leaf fn 15 "java.lang.IllegalArgumentException"
+leaf fn 16 "java.lang.Number/two32"
+leaf fn 17 "lookup-value"
+leaf fn 18 "java.lang.Number/two31"
+leaf fn 19 "greater-or-equal"
+leaf fn 20 "quot"
+leaf fn 21 "values-not-equal"
+leaf fn 22 "values-equal"
+leaf fn 23 "identity"
+leaf fn 24 "NaN?"
+leaf fn 25 "vs--neg-zero"
+leaf fn 26 "vs.core/rt-dbl"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

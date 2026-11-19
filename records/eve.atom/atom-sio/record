@@ -3,6 +3,7 @@ name eve.atom/atom-sio
 source vendor/eve/src/eve/atom.cljc
 span sha256:13eadfdd98d73cdfb04744b49ee1dfe69126213e22bd17969736c5419e22fc2a 301
 module meta meta.wasm sha256:3cecda2310795ab1a259ad7cf3983962a84d14b4c04814b76424976567feb8eb 927 kind=0
+module fn fn.wasm sha256:a4e8dc4ce8c9968996610df6bdf9ed4569be3460981b96eab648f1d3f151ea83 445 kind=1 arity=65
 leaf meta 0 "eve.atom/atom-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,11 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "\x02:sio"
+leaf fn 4 "get"
 inline eve.atom/atom-domain-state
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

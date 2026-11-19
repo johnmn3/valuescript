@@ -3,6 +3,7 @@ name eve.flat.chunk/node-hasheq
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ce9cff00ffba0f82d6cedef59c157e490d914d9c24c204da9bba5bfacbe328ee 668
 module meta meta.wasm sha256:8878d41b6a6c4df84529cf039565f552bfcb10a3201744d892ccfebb2cd0f333 1219 kind=0
+module fn fn.wasm sha256:d21f0f84ea04eb16133af5eee1e41e342a38ad60eff267a2e2228c6cfd5b5420 2232 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/node-hasheq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,16 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "\x02:vs-lay--1075100881"
+leaf fn 2 "vs.core/rt-slot-ref"
+leaf fn 3 "\x02:root"
+leaf fn 4 "vs.core/rt-field"
+leaf fn 5 "=="
+leaf fn 6 "\x02:rhq"
+leaf fn 7 "some?"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "eve.flat.chunk/node-hasheq*"
+leaf fn 10 "vs.core/num-ulong"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

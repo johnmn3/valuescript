@@ -1,9 +1,12 @@
 vs-record 1
 name eve.map/hash-map
-source vendor/eve/src/eve/atom.cljc
-span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
+source vendor/eve/src/eve/map.cljc
+span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
 module fn fn.wasm sha256:aa97ba81426e09e0c8cae3d0db042be113cd3d03d273f50ba3a8ccbf7d630909 1853 kind=1 arity=65
-module clo-6d52054d061ce6c1 clo-6d52054d061ce6c1.wasm sha256:ec5f3adff71df0ae031ef179261be2fe30c5bffcf25275c652f5cc0c95cd9da1 1066 kind=1 cid=clo-6d52054d061ce6c1 capc=1 argc=1 arity=66
+module clo-d17a825eb594b996 clo-d17a825eb594b996.wasm sha256:1936efc81c8635a2c49c0978a45d7bcbcfda565ab5c7305b6cc9261940d3c430 597 kind=1 cid=clo-d17a825eb594b996 capc=1 argc=0 arity=65
+module clo-162e40408396c845 clo-162e40408396c845.wasm sha256:020bd17397790e3a7aa16f0d1ea9e514a5ef315c7d28579dd86126f058630d18 426 kind=1 cid=clo-162e40408396c845 capc=0 argc=0 arity=64
+module clo-33af44df0d5e7676 clo-33af44df0d5e7676.wasm sha256:22d0ee239357dba55794b9f0732c4c333fb00747b161ea1d079452946622ccc4 572 kind=1 cid=clo-33af44df0d5e7676 capc=1 argc=0 arity=65
+module clo-5264a1b55c283931 clo-5264a1b55c283931.wasm sha256:20a6cd339e2989c935800a50b461339c04aa73f48a6ab2a4eb09dbe22ba393f8 3307 kind=1 cid=clo-5264a1b55c283931 capc=2 argc=0 arity=66
 leaf fn 0 "seq"
 leaf fn 1 "eve.deftype-proto.alloc/ISlabIO"
 leaf fn 2 "lookup-value"
@@ -32,16 +35,40 @@ leaf fn 24 "\x02:vs-lay-184380227"
 leaf fn 25 "vs.core/rt-struct-alloc-t"
 leaf fn 26 "vs.core/rt-dbl-bits"
 leaf fn 27 "vs.core/rt-struct-set-mut"
-leaf clo-6d52054d061ce6c1 0 "nth"
-leaf clo-6d52054d061ce6c1 1 "keyword?"
-leaf clo-6d52054d061ce6c1 2 "eve.map/key-memo"
-leaf clo-6d52054d061ce6c1 3 "lookup-value"
-leaf clo-6d52054d061ce6c1 4 "deref"
-leaf clo-6d52054d061ce6c1 5 "get"
-leaf clo-6d52054d061ce6c1 6 "eve.codec/value->eve-bytes"
-leaf clo-6d52054d061ce6c1 7 "eve.hamt-util/portable-hash-bytes"
-leaf clo-6d52054d061ce6c1 8 "eve.map/KEY-MEMO-MAX"
-leaf clo-6d52054d061ce6c1 9 "eve.encoding/cache-put!"
-leaf clo-6d52054d061ce6c1 10 "eve.codec/value+sio->eve-bytes"
+leaf clo-d17a825eb594b996 0 "clo-fbf70dcde3aea9d6"
+leaf clo-d17a825eb594b996 1 "clo-dfe23119dfeddd24"
+leaf clo-d17a825eb594b996 2 "try-runtime"
+leaf clo-162e40408396c845 0 "pop-thread-bindings"
+leaf clo-33af44df0d5e7676 0 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf clo-33af44df0d5e7676 1 "lookup-value"
+leaf clo-33af44df0d5e7676 2 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-33af44df0d5e7676 3 "vs.core/rt-ptab-call2"
+leaf clo-5264a1b55c283931 0 "vs.core/rt-lng-bits"
+leaf clo-5264a1b55c283931 1 "eve.deftype-proto.data/MAX_WORKERS"
+leaf clo-5264a1b55c283931 2 "lookup-value"
+leaf clo-5264a1b55c283931 3 "vs.core/num-ge"
+leaf clo-5264a1b55c283931 4 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf clo-5264a1b55c283931 5 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf clo-5264a1b55c283931 6 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf clo-5264a1b55c283931 7 "vs.core/num-mul"
+leaf clo-5264a1b55c283931 8 "vs.core/num-add"
+leaf clo-5264a1b55c283931 9 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-5264a1b55c283931 10 "vs.core/rt-ptab-call2"
+leaf clo-5264a1b55c283931 11 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf clo-5264a1b55c283931 12 "eve.deftype-proto.data/WORKER_STATUS_ACTIVE"
+leaf clo-5264a1b55c283931 13 "=="
+leaf clo-5264a1b55c283931 14 "vs.core/num-zero?"
+leaf clo-5264a1b55c283931 15 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf clo-5264a1b55c283931 16 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf clo-5264a1b55c283931 17 "vs.core/num-neg?"
+leaf clo-5264a1b55c283931 18 "System/currentTimeMillis"
+leaf clo-5264a1b55c283931 19 "vs.core/num-sub"
+leaf clo-5264a1b55c283931 20 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf clo-5264a1b55c283931 21 "vs.core/num-gt"
+leaf clo-5264a1b55c283931 22 "vs.core/num-inc"
+leaf clo-5264a1b55c283931 23 "vs.core/num-min"
+leaf clo-5264a1b55c283931 24 "\x02:floor"
+leaf clo-5264a1b55c283931 25 "get"
+leaf clo-5264a1b55c283931 26 "deref"
 layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.read-region/on-exit!
 source vendor/eve/src/eve/read_region.cljc
 span sha256:cd8d349a4d963154b7c0ba982f4b25b2e3736fbdd75135407b364dfb587ead62 231
 module meta meta.wasm sha256:3c88945e9e2d276cc237ea0a167aa0f3d6121c965834a6bf7e35b5015b7a1ba6 815 kind=0
+module fn fn.wasm sha256:1b763510c9228ad0af7cf1931d2c594fb2eb402cd9968c8c89d1495b1ca19e33 819 kind=1 arity=65
 leaf meta 0 "eve.read-region/on-exit!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,16 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.read-region/*region*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "seq?"
+leaf fn 3 "seq-to-map-for-destructuring"
+leaf fn 4 "\x02:held"
+leaf fn 5 "get"
+leaf fn 6 "vs.core/rt-win-open"
+leaf fn 7 "vs.core/rt-win-q1"
+leaf fn 8 "vs.core/rt-win-q2"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/prog-h-state-swap-stmt3"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

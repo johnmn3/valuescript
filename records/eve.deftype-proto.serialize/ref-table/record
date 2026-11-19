@@ -3,6 +3,14 @@ name eve.deftype-proto.serialize/ref-table
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:6cbc2ede875609de9673ed8f520b4be99b7ec7fc8ba9744b443613968680f4ac 70
 module meta meta.wasm sha256:1b569a474ebd114426d093cee0d740b423e3805c9187d9555b26144ddc17df22 713 kind=0
+module fn fn.wasm sha256:525dcf9131028d4c3db3013491fba9374dbef044385c9e9c16fe3fd927baad79 678 kind=1 arity=64
+module clo-f429b301916dc4bb clo-f429b301916dc4bb.wasm sha256:17d3a7e383e9a047b6c1556c4d2d940c1d9342fc6c98ac822b80be4ab1d6a7dd 519 kind=1 cid=clo-f429b301916dc4bb capc=2 argc=1 arity=67
+module clo-4730289977eae00e clo-4730289977eae00e.wasm sha256:e180311a0bdbceb2fa44b322dad665ebc710bb0d786ae117ea304309e16467a0 519 kind=1 cid=clo-4730289977eae00e capc=2 argc=1 arity=67
+module clo-64521c4e8d46c2f9 clo-64521c4e8d46c2f9.wasm sha256:0625e34ca2621da0bf9d606a1632d614110cd82c6ca64cbe2728d1b1603ba0d9 519 kind=1 cid=clo-64521c4e8d46c2f9 capc=2 argc=1 arity=67
+module clo-3dfa8b574895dfac clo-3dfa8b574895dfac.wasm sha256:c8570a56e45c255c04b9a4db3873a049cd7f5429bb8ac85ee8932bb976ee6ce6 519 kind=1 cid=clo-3dfa8b574895dfac capc=2 argc=1 arity=67
+module clo-26f0d1438254a597 clo-26f0d1438254a597.wasm sha256:89a1280cd597ada1a5a359b03ca32702fd6e977b6d3748ac7f760b0695af7ddf 519 kind=1 cid=clo-26f0d1438254a597 capc=2 argc=1 arity=67
+module clo-42809fdddeef40ea clo-42809fdddeef40ea.wasm sha256:4c6dec2ce622958dacfbc9570e547ebc8da3d8924493cea183bb3f49b0657e65 519 kind=1 cid=clo-42809fdddeef40ea capc=2 argc=1 arity=67
+module clo-71ae91f5a4eb2895 clo-71ae91f5a4eb2895.wasm sha256:384134012b6f84a43ef03fbbe0d8b914224715bcb0a63ab7b982738539cc9d72 519 kind=1 cid=clo-71ae91f5a4eb2895 capc=2 argc=1 arity=67
 leaf meta 0 "eve.deftype-proto.serialize/ref-table"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +25,10 @@ leaf meta 10 "zipmap"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.deftype-proto.serialize/refs"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "clo-67d1f82c3ec8007f"
+leaf fn 4 "swap!"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

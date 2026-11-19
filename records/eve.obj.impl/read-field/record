@@ -3,6 +3,7 @@ name eve.obj.impl/read-field
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b6443b49d5d2927ab5f37abcb9504c068650cbb1aac67c9729a47ed68b5edc27 752
 module meta meta.wasm sha256:00e714b0e703630ca781ba1b85be18242ec8beca21ad0a14aaddbd9ac1ff78b5 874 kind=0
+module fn fn.wasm sha256:8743f4c219e4b607e956d176ee524f107c4085c5379ae4f373ed065ad238b9a7 18232 kind=1 arity=68
 leaf meta 0 "eve.obj.impl/read-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,11 +24,59 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:int8"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "number?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "mmap/u8"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 10 "vs.core/num-gt"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "\x02:uint8"
+leaf fn 13 "\x02:int16"
+leaf fn 14 "mmap/u16"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-read-u16"
+leaf fn 16 "\x02:uint16"
+leaf fn 17 "\x02:int32"
+leaf fn 18 "\x02:obj"
+leaf fn 19 "\x02:array"
+leaf fn 20 "vs.core/num-zero?"
+leaf fn 21 "mmap/load-i32"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 23 "\x02:uint32"
+leaf fn 24 "vs.core/num-neg?"
+leaf fn 25 "\x02:float32"
+leaf fn 26 "byte-array"
+leaf fn 27 "vs.core/num-ubyte"
+leaf fn 28 "aset"
+leaf fn 29 "vs.core/num-inc"
+leaf fn 30 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 31 "eve.encoding/-cell"
+leaf fn 32 "lookup-value"
+leaf fn 33 "deref"
+leaf fn 34 "eve.encoding/CELL_BYTES"
+leaf fn 35 "mmap/reserve!"
+leaf fn 36 "reset!"
+leaf fn 37 "aget"
+leaf fn 38 "mmap/u8!"
+leaf fn 39 "mmap/f32"
+leaf fn 40 "\x02:float64"
+leaf fn 41 "mmap/f64"
+leaf fn 42 "java.lang.IllegalArgumentException"
+leaf fn 43 "No matching clause: "
+leaf fn 44 "str"
+leaf fn 45 "vs.core/prog-h-throwable"
+leaf fn 46 "throw-error"
+leaf fn 47 "vs.core/num-ushr"
 inline eve.encoding/read-f32-le
 inline eve.encoding/read-f64-le
 inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u16
 inline eve.slab-io/read-u8
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

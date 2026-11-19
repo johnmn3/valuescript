@@ -3,6 +3,7 @@ name eve.deftype-proto.macros.registry/primitive-type?
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:96e85c2db009d99d4f45a2fe55bf810bd75d296cfa8050cb3ce435639efd1327 58
 module meta meta.wasm sha256:a5a714e9b6dbae5b20e6f02875d900bb879e33032b889437939d462faee5fca1 694 kind=0
+module fn fn.wasm sha256:07cc271bd12485bc3a34062205e9eaf5b99c4bd43781df83ac82bb30ecab1c33 419 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros.registry/primitive-type?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,8 @@ leaf meta 9 "\x01t"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.macros.registry/primitive-types"
+leaf fn 1 "lookup-value"
+leaf fn 2 "contains?"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

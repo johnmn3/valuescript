@@ -3,6 +3,7 @@ name eve.tally/kv-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:ff3fe093794758bc7dfc58ad6cd9b44a484abb27e39124d4f18ba19c65dc897c 449
 module meta meta.wasm sha256:98c4e4a7cd756dbd184427f27f95c05cf5e785db3d13587eb8ed118d8ea45cef 913 kind=0
+module fn fn.wasm sha256:0e812f25b3f554505733855a7986c44fac002bfefdd6511296f50227a9f465ad 4927 kind=1 arity=69
 leaf meta 0 "eve.tally/kv-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,6 +25,20 @@ leaf meta 17 "zipmap"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "vs.core/num-zero?"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "eve.tally/value-ref"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "vs.core/num-ushr"
 inline eve.slab-io/read-i32
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

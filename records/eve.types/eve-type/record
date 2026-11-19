@@ -3,6 +3,7 @@ name eve.types/eve-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:6447de4dc2a6005ea0da08b5ac2887345ca2e04e955c0b368799edffe3d0230e 100
 module meta meta.wasm sha256:d9e590d8b59dfe219d4e7949200f1d386ce72cc168990a9b68e0aa66529a979c 737 kind=0
+module fn fn.wasm sha256:6a7191bb4fdd79f7ff50a708c5edd6138fc1f4c75c8613228eb0c22896bbd3d7 386 kind=1 arity=65
 leaf meta 0 "eve.types/eve-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.types/hooks"
+leaf fn 1 "eve.deftype-proto.sio/eve-type"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

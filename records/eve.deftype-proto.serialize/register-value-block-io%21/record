@@ -3,6 +3,7 @@ name eve.deftype-proto.serialize/register-value-block-io!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:89b0ff3f841f7a6f7350c05e07df0fd5d64f2a145998f6cae1b78370a3896ba8 61
 module meta meta.wasm sha256:b5f8dd729a2c5c57d658bfdea1018451ade1df5f4199a753da5e709135a47da5 700 kind=0
+module fn fn.wasm sha256:2fd27b4cc3a732894eeb2a50786240455338eb6c8fe465b5fd4eb29fb93b54ac 409 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/register-value-block-io!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,8 @@ leaf meta 9 "\x01m"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/value-block-io"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -6,11 +6,6 @@ module value value.wasm sha256:19fd80a52272677b8233d283d9f575748976ffcc69ad6a97e
 module meta meta.wasm sha256:dd6878cb121e0162d2b0074dbfb415e98c98ebfb0435a3b3ca32fba8520fd2cd 409 kind=0
 module meta.1 meta.1.wasm sha256:c3a3dfbe377a192b689b0afe3445ed6f4bbc5c95b5acaf2253b8ad114a8ca9bd 675 kind=0
 module meta.2 meta.2.wasm sha256:1c54f048dcd7871c3202ad5d7975d91cf58689f2fe39151338726da2dbae9e99 661 kind=0
-module value.1 value.1.wasm sha256:74bb1375ad6722b4c5affcc0b103e84e8c615bf5c35c303192456df2aa6d4a9d 420 kind=2 fname=eve.core%2f%49%54ransient%4dap--vs-t--dissoc%21
-module meta.3 meta.3.wasm sha256:b322ba586e70ade40b92455a6714a1a7c5b1b3aee7b43ee005de0f91c65bc02d 424 kind=0
-module meta.4 meta.4.wasm sha256:23cde06dfe71d25732a522d7235081977c53236ddcc972c4dd5b8fc779ca66e6 497 kind=0
-module meta.5 meta.5.wasm sha256:edd30d9b99d9077869cddf338b0b8a804c7138f5069d0182489d8df671425d47 470 kind=0
-module meta.6 meta.6.wasm sha256:a1e6a779ca54844db8561f2be635008e5559323a33d078afe88ddd34d6d743f8 652 kind=0
 leaf value 0 "eve.core/ITransientMap"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,35 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.core/ITransientMap--vs-t--dissoc!"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.core/ITransientMap--vs-t--dissoc!"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.core/ITransientMap--vs-t--dissoc!"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-65ae3de8db52dbdb"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.core/ITransientMap"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-dissoc!"
-leaf meta.5 3 "eve.core/ITransientMap--vs-t--dissoc!"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.core/-dissoc!"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.core"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-dissoc!"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "\x01a1__"
-leaf meta.6 11 "list"
-leaf meta.6 12 "merge"
-leaf meta.6 13 "vs.core/prog-h-def-meta!"
 inline eve.core/ITransientMap--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

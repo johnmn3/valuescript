@@ -2,8 +2,70 @@ vs-record 1
 name java.lang.Character/getType
 source src/java/lang/Character.vs
 span sha256:01d4e459407e658d0c3012e2b20b4282334585fb0214ce4551d0e993eee31358 336
-inline java.lang.Character/compare-chars
-inline java.lang.Character/hashCode
-inline java.lang.Character/toString
-layout none
+module fn fn.wasm sha256:828861fb1c91b62c8efa33ec377ee927c8dbc03a21eb2e28bd24d54df17d85b8 4673 kind=1 arity=65
+module clo-3ef319f67bfac53d clo-3ef319f67bfac53d.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-3ef319f67bfac53d capc=0 argc=1 arity=65
+module clo-2d947e286b2fa435 clo-2d947e286b2fa435.wasm sha256:f5d78e06906ded50036c02a9a84f49c0a7a4ef259db74143305a617be8c51d29 1778 kind=1 cid=clo-2d947e286b2fa435 capc=0 argc=2 arity=66
+module clo-c148eceaf774cbfc clo-c148eceaf774cbfc.wasm sha256:d8a2936fa7c153debb4a0dabe28465c663eaff1f4ec317e84eaca9c8383c1f66 1155 kind=1 cid=clo-c148eceaf774cbfc capc=0 argc=1 arity=65
+module clo-96115d9396fc6af5 clo-96115d9396fc6af5.wasm sha256:2648901a769763ae738f0cac2328a5d930ee469209d283864b1a4803598f99a1 457 kind=1 cid=clo-96115d9396fc6af5 capc=0 argc=1 arity=65
+leaf fn 0 "char?"
+leaf fn 1 "int"
+leaf fn 2 "string?"
+leaf fn 3 "number?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.NullPointerException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "class "
+leaf fn 11 "vs.interop/class-name-of"
+leaf fn 12 " cannot be cast to class java.lang.Character"
+leaf fn 13 "str"
+leaf fn 14 "java.lang.ClassCastException"
+leaf fn 15 "greater-or-equal"
+leaf fn 16 "less-or-equal"
+leaf fn 17 "java.lang.Character/digit-zeros"
+leaf fn 18 "lookup-value"
+leaf fn 19 "count"
+leaf fn 20 "values-equal"
+leaf fn 21 "nth"
+leaf fn 22 "java.lang.Character/lower-cp"
+leaf fn 23 "values-not-equal"
+leaf fn 24 "java.lang.Character/upper-cp"
+leaf fn 25 "java.lang.Character/letter-ranges"
+leaf fn 26 "java.lang.Character/space-ranges"
+leaf clo-2d947e286b2fa435 0 "char?"
+leaf clo-2d947e286b2fa435 1 "int"
+leaf clo-2d947e286b2fa435 2 "string?"
+leaf clo-2d947e286b2fa435 3 "number?"
+leaf clo-2d947e286b2fa435 4 "\x02:vs-type"
+leaf clo-2d947e286b2fa435 5 "java.lang.NullPointerException"
+leaf clo-2d947e286b2fa435 6 "\x02:message"
+leaf clo-2d947e286b2fa435 7 "\x02:cause"
+leaf clo-2d947e286b2fa435 8 "vs.core/rt-kvmap-own"
+leaf clo-2d947e286b2fa435 9 "throw-error"
+leaf clo-2d947e286b2fa435 10 "class "
+leaf clo-2d947e286b2fa435 11 "vs.interop/class-name-of"
+leaf clo-2d947e286b2fa435 12 " cannot be cast to class java.lang.Character"
+leaf clo-2d947e286b2fa435 13 "str"
+leaf clo-2d947e286b2fa435 14 "java.lang.ClassCastException"
+leaf clo-c148eceaf774cbfc 0 "char?"
+leaf clo-c148eceaf774cbfc 1 "int"
+leaf clo-c148eceaf774cbfc 2 "string?"
+leaf clo-c148eceaf774cbfc 3 "number?"
+leaf clo-c148eceaf774cbfc 4 "\x02:vs-type"
+leaf clo-c148eceaf774cbfc 5 "java.lang.NullPointerException"
+leaf clo-c148eceaf774cbfc 6 "\x02:message"
+leaf clo-c148eceaf774cbfc 7 "\x02:cause"
+leaf clo-c148eceaf774cbfc 8 "vs.core/rt-kvmap-own"
+leaf clo-c148eceaf774cbfc 9 "throw-error"
+leaf clo-c148eceaf774cbfc 10 "class "
+leaf clo-c148eceaf774cbfc 11 "vs.interop/class-name-of"
+leaf clo-c148eceaf774cbfc 12 " cannot be cast to class java.lang.Character"
+leaf clo-c148eceaf774cbfc 13 "str"
+leaf clo-c148eceaf774cbfc 14 "java.lang.ClassCastException"
+leaf clo-96115d9396fc6af5 0 "number?"
+leaf clo-96115d9396fc6af5 1 "char"
+leaf clo-96115d9396fc6af5 2 "str"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

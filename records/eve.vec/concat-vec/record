@@ -3,6 +3,7 @@ name eve.vec/concat-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:aef51b01cc10d3f36496f2b2a7b4f5c865d24ef2287b06fc25b1c1cc7003a694 237
 module meta meta.wasm sha256:28835525156bc98385502028243e833267a411b20ce269bb0ef33f41459e75be 828 kind=0
+module fn fn.wasm sha256:aced4b4a8ea18a5fa45af3bd5e9665522df864ece632de7d1b57ebdd54b6ee5d 574 kind=1 arity=66
 leaf meta 0 "eve.vec/concat-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,14 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.vec/elem-block-offsets"
+leaf fn 4 "into"
+leaf fn 5 "vec"
+leaf fn 6 "eve.vec/assemble-vec!"
+leaf fn 7 "eve.vec/vec-from-header"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.vec/build-vec
 layout none

@@ -3,6 +3,7 @@ name eve.atom/deliver-value
 source vendor/eve/src/eve/atom.cljc
 span sha256:03906eb25ea85968f8d5b72534212cb2573412b21389a0f68c644e5c193433c7 457
 module meta meta.wasm sha256:1f11fc3736b0bc706650162cd7ca90fde6083457b8508cba7ff73020eb8d4a63 1120 kind=0
+module fn fn.wasm sha256:c9ccb39f5edc8ab511351f890e24ff337c647e58d0840d239845a0c950451f43 522 kind=1 arity=67
 leaf meta 0 "eve.atom/deliver-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +23,7 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.atom/deref-deliver"
+leaf fn 1 "eve.deftype-proto.data/eve->clj"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

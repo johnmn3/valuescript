@@ -3,6 +3,7 @@ name eve.encoding/throw-unsupported
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:766767aff98fb8a60b7a4be80231922b73d335169628c734735af8c8473a2d65 93
 module meta meta.wasm sha256:4686d6a7e472400d7f363f72fca50e5ed733767eed31594880cb02ae9248fafb 640 kind=0
+module fn fn.wasm sha256:9fd0c8504f852e1685edd8f08ae0163e3703ebc15042185292a7ac8a6f75f035 453 kind=1 arity=64
 leaf meta 0 "eve.encoding/throw-unsupported"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,5 +16,10 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "list"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "Unsupported operation"
+leaf fn 1 "\x02:eve/unsupported"
+leaf fn 2 "zipmap"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

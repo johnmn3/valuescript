@@ -3,6 +3,7 @@ name eve.array/flat-eve-array
 source vendor/eve/src/eve/array.cljc
 span sha256:5a92f1a613a6e8387fc11c4fdb93471b90ee836f617d003613b302b13286a89b 1176
 module meta meta.wasm sha256:d7921e9ce2f47d8624a7a05178b41050284a8d5bd34a5ab2f04b1c22fd55981c 1170 kind=0
+module fn fn.wasm sha256:c28ad5974270ffdb14151c7eef057e101c8c78bd80f42e0d4eaef0860663b12f 1483 kind=1 arity=67
 leaf meta 0 "eve.array/flat-eve-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +23,23 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/num-int"
+leaf fn 2 "some?"
+leaf fn 3 "\x02:float32"
+leaf fn 4 "\x02:float64"
+leaf fn 5 "set"
+leaf fn 6 "vs.core/rt-dbl-bits"
+leaf fn 7 "repeat"
+leaf fn 8 "vec"
+leaf fn 9 "clo-80bb41fbbb900859"
+leaf fn 10 "clo-15c2f24c54ef70c8"
+leaf fn 11 "try-runtime"
+leaf fn 12 "eve-array: the flat path is unavailable on this host"
+leaf fn 13 "\x02:eve.alloc/error"
+leaf fn 14 "\x02:no-flat-path"
+leaf fn 15 "zipmap"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

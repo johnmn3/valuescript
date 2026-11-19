@@ -3,6 +3,7 @@ name eve.atom/update-heartbeat!
 source vendor/eve/src/eve/atom.cljc
 span sha256:f9b4e6deaba66231a4428de243e53925c761f5ab7984bc0a3e45b6e6a49d971a 83
 module meta meta.wasm sha256:598fdea6529551cfc3dc4d311203c4143010e2b79cb0f8c829395b031f8ef176 673 kind=0
+module fn fn.wasm sha256:ca9d8049aae0d4933d24d439e0451ec3e875d6d47e233fd297c6dc50f820e109 1282 kind=1 arity=66
 leaf meta 0 "eve.atom/update-heartbeat!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +18,23 @@ leaf meta 10 "\x01slot-idx"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:root-r"
+leaf fn 1 "get"
+leaf fn 2 "System/currentTimeMillis"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 8 "lookup-value"
+leaf fn 9 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 10 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-uint"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 15 "vs.core/rt-ptab-call3"
+leaf fn 16 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
 inline eve.atom/write-heartbeat!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

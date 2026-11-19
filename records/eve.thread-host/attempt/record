@@ -3,6 +3,7 @@ name eve.thread-host/attempt
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:0f5a0c406d77d15ba11614516dbe137d4fd571aa6a9e351cf278fc473de83a00 74
 module meta meta.wasm sha256:abe853d62d2e2628110d16801e548878b57a86a51386102e4dbcef52302187b2 646 kind=0
+module fn fn.wasm sha256:4d982d8bc21204464e82bd0ac0ec880c7a2bf5bf86bf8ec9eef49bd3b3d55c89 483 kind=1 arity=65
 leaf meta 0 "eve.thread-host/attempt"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,8 @@ leaf meta 9 "\x01thunk"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-f47887ceb4aa3fc1"
+leaf fn 1 "clo-fadbb5dd824825d4"
+leaf fn 2 "try-runtime"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,20 @@
+vs-record 1
+name eve.vec/jvm-sabvec-from-offset
+source vendor/eve/src/eve/vec.cljc
+span sha256:196f367e64c251bd94c0115be91b7d6989547aef480bc5da492595839c063e67 574
+module fn fn.wasm sha256:5d653229bd3f1eb80b6cb3f6605ebbdf659f5add35839b82fb5c12ce1319a7f8 557 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:aef65a017635b62ea5c6b0402bb7250bac61ead83ff988a8ab5fc0d53dc4c61e 557 kind=1 arity=67
+leaf fn 0 "eve.vec/EveVector--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--163166450"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn.1 0 "eve.vec/EveVector--vs-shape"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "\x02:vs-lay--163166450"
+leaf fn.1 3 "vs.core/rt-struct-alloc-t"
+leaf fn.1 4 "vs.core/rt-dbl-bits"
+leaf fn.1 5 "vs.core/rt-struct-set-mut"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

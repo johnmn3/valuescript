@@ -3,6 +3,7 @@ name eve.flat.chunk/shape-index
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2502a35850953fbd2d625c0131d8004689e5e05dd76ae0722fbe06dfbf9b372c 685
 module meta meta.wasm sha256:4c381487bcf50e52abf727621f59b401161995e56760e0801e158a8a0ff5582a 823 kind=0
+module fn fn.wasm sha256:6dcbf6bc00941d65cd2e9be949d686a27c0f73f730c937f2cf049bc2c622cede 4982 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/shape-index"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,8 +23,35 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "\x02:ks"
+leaf fn 2 "get"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "eve.flat.chunk/SEARCH-MIN"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "string?"
+leaf fn 8 "keyword?"
+leaf fn 9 "symbol?"
+leaf fn 10 "vs.core/num-integer?"
+leaf fn 11 "boolean?"
+leaf fn 12 "char?"
+leaf fn 13 "=="
+leaf fn 14 "nth"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "\x02:codes"
+leaf fn 18 "eve.codec/value->eve-bytes"
+leaf fn 19 "vs.core/num-dec"
+leaf fn 20 "vs.core/num-gt"
+leaf fn 21 "vs.core/num-add"
+leaf fn 22 "vs.core/num-quot"
+leaf fn 23 "eve.flat.chunk/sym-cmp"
+leaf fn 24 "vs.core/num-neg?"
+leaf fn 25 "vs.core/num-pos?"
+leaf fn 26 "vs.core/num-ulong"
 inline eve.flat.chunk/in-place-key?
 inline eve.flat.chunk/key-bytes
 inline eve.flat.chunk/key-equiv
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

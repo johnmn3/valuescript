@@ -3,6 +3,7 @@ name eve.atom/keyword-str
 source vendor/eve/src/eve/atom.cljc
 span sha256:23bb57567bd779a7ee36c11c9e49659a4ac5d1b1eefa8560e267a62f488c0873 58
 module meta meta.wasm sha256:7d6412306accee1f52f63872f32006dbbaf1f6eb78066c1bbc5997eb1eef80bc 695 kind=0
+module fn fn.wasm sha256:15301f9dc706c1a739b6596a5a43006630ab9846d8f2f1137774a81ef2c9013a 452 kind=1 arity=65
 leaf meta 0 "eve.atom/keyword-str"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,11 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "namespace"
+leaf fn 1 "/"
+leaf fn 2 "name"
+leaf fn 3 "cons"
+leaf fn 4 "seq-rest"
+leaf fn 5 "vs.interop/java-str"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

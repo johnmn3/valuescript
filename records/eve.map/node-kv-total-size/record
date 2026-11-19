@@ -3,6 +3,7 @@ name eve.map/node-kv-total-size
 source vendor/eve/src/eve/map.cljc
 span sha256:057838dbe2408ff7d6fe85f9932a4c57000e9b8722c4d96786a685e27a8bb63e 471
 module meta meta.wasm sha256:bc0d4e3f81053c8dcd56ab6856da882190240c47a72de983513860bb16658172 888 kind=0
+module fn fn.wasm sha256:642439083ea0757ba2f654d4fdc7d581a6f019201471587e1afa0c516cffc0c3 6024 kind=1 arity=68
 leaf meta 0 "eve.map/node-kv-total-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +24,27 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "number?"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "mmap/u16"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-u16"
+leaf fn 8 "vs.core/num-pos?"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/num-ushr"
+leaf fn 11 "vs.core/num-ulong"
+leaf fn 12 "eve.map/NODE_HEADER_SIZE"
+leaf fn 13 "lookup-value"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "vs.core/num-long"
+leaf fn 17 "eve.deftype-proto.alloc/node-i32"
 inline eve.hamt-util/popcount32
 inline eve.map/kv-data-start-off
 inline eve.map/skip-kv-at
 inline eve.slab-io/read-u16
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

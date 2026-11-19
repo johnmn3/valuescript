@@ -2,9 +2,34 @@ vs-record 1
 name eve.host/defcore
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:c8b8a8d46964ee3814ffd093291edf3e05887bcbc2748d414c9b04ec9c516a8a 1597
+module meta meta.wasm sha256:c4656888e153654832108afccad26dd9191a906071b931197d948d629ece36c1 444 kind=0
+module meta.1 meta.1.wasm sha256:c01f6c8cd8f56b07f897e8283f1cd2d26eeb81ff3c8f470ff347d5c2bda7f89e 767 kind=0
+module meta.2 meta.2.wasm sha256:c4656888e153654832108afccad26dd9191a906071b931197d948d629ece36c1 444 kind=0
+module meta.3 meta.3.wasm sha256:da28d4be33ab7acce8683930a82ac47cfc3c5ae596db540a251f78217c26f70a 451 kind=0
 module fn fn.wasm sha256:b7bb2177f66b5467a4228794d3080328059f2e633ecfe296ee00df1879783dbf 2298 kind=1 arity=66
 module clo-f3578cffe1e8dc5f clo-f3578cffe1e8dc5f.wasm sha256:f445be00a6d1ef180d0bbbd04f31f73081aeabe3b1f3bce71988a5300309e559 469 kind=1 cid=clo-f3578cffe1e8dc5f capc=0 argc=1 arity=65
 module clo-b61b25249cc09301 clo-b61b25249cc09301.wasm sha256:b9a15c498d44d7964f45d50451cc572352c60760fdb09c449b3f3e2cd1d2d98e 577 kind=1 cid=clo-b61b25249cc09301 capc=1 argc=1 arity=66
+leaf meta 0 "eve.host/defcore"
+leaf meta 1 "make-fn-value"
+leaf meta.1 0 "eve.host/defcore"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.host"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01defcore"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:private"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "\x02:arglists"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "\x02:macro"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.host/defcore"
+leaf meta.2 1 "make-fn-value"
+leaf meta.3 0 "eve.host/defcore"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
 leaf fn 0 "\x01aget"
 leaf fn 1 "\x01aset"
 leaf fn 2 "\x01alength"

@@ -3,6 +3,7 @@ name eve.deftype-proto.serialize/register-flat-embed!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:53975c54f8541381622cbc3c0a715bc05d9b8d0d3735fd9728db6408b5b75ef2 119
 module meta meta.wasm sha256:9864cf2fda844a994a958fd130515a48742d1b3b712a7254734098c41c5dbea6 800 kind=0
+module fn fn.wasm sha256:b5e674a7e14aa8ce2d5dd9cfb5f9eea1632b28d65987b74ef56af99a84513325 408 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/register-flat-embed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,8 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/flat-embed-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

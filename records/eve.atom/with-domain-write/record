@@ -3,6 +3,7 @@ name eve.atom/with-domain-write
 source vendor/eve/src/eve/atom.cljc
 span sha256:42f75fc19b66df3cbd23526375d595b5b9b42bb65535161a7573534cd64b347c 715
 module meta meta.wasm sha256:3a3b776903f2ff7d4ca915ad49ce5c8f13e3b6ebe95c8f610c8e1c36028bd5b0 1177 kind=0
+module fn fn.wasm sha256:dca6e2c9caec1cf9b1184da7474b31f210ed3c428102be09a1f2abd21a42b4c1 1465 kind=1 arity=67
 leaf meta 0 "eve.atom/with-domain-write"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,6 +27,23 @@ leaf meta 19 "\x02:private"
 leaf meta 20 "list"
 leaf meta 21 "merge"
 leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:root-r"
+leaf fn 3 "get"
+leaf fn 4 "\x02:lock-only?"
+leaf fn 5 "\x02:slot-idx"
+leaf fn 6 "\x02:holder"
+leaf fn 7 "identity"
+leaf fn 8 "vs.thread/worker-id*"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "clo-d334fef2c96c11ba"
+leaf fn 11 "deref"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "eve.atom/with-exclusive-hold*"
+leaf fn 14 "eve.atom/with-held-write*"
+leaf fn 15 "clo-98efb1e2cebc5499"
+leaf fn 16 "eve.atom/with-root-write*"
 inline eve.process/thread-id
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

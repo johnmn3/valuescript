@@ -3,6 +3,7 @@ name eve.net.ell2/fe=
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:e7c9b24a3e372df5d7cbcd247e0071397e63474b23d382aff50ca4d9d3539287 54
 module meta meta.wasm sha256:8abc3fcedd37ede4e39794cab6b7603a695a8fc2d773ccaf26e8b66c4ca4a427 644 kind=0
+module fn fn.wasm sha256:e565afc2651ea7961dec769cba5e1cdcd3c7fa84d6d3ad8eb3ebaf773a6e92f5 408 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/fe="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +18,7 @@ leaf meta 10 "\x01b"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/pack25519"
+leaf fn 1 "vs.core/num-equals"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

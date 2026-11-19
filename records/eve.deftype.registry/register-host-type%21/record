@@ -3,6 +3,7 @@ name eve.deftype.registry/register-host-type!
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:b60447428a5a99431ad82e8a4442cb2826983326bc40f43e0d5ba672077219ae 299
 module meta meta.wasm sha256:75775d6e14ddc2008ecb28a588c8bc4dcbb55338a834a55e611568fd020691f5 929 kind=0
+module fn fn.wasm sha256:07d60f16a09128998ef32b2710c22c798f36c2eb5e3553ff2b3a02d0ea3b1be2 427 kind=1 arity=67
 leaf meta 0 "eve.deftype.registry/register-host-type!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,9 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:type-key"
+leaf fn 1 "\x02:host-type"
+leaf fn 2 "assoc"
+leaf fn 3 "eve.deftype.registry/register-type!"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

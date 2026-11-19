@@ -1,0 +1,17 @@
+vs-record 1
+name java.nio.charset.Charset/utf16-encode
+source src/java/nio/charset/Charset.vs
+span sha256:4740f2bf86c4e9b963d9bb19d8f6703ee7e1f20b816abb22fd5c9879d1cff7d3 471
+module fn fn.wasm sha256:82b4583daea3b3349d6d4496df7f3c47440ecde3b184073549a9eec3e0a2e67f 767 kind=1 arity=67
+leaf fn 0 "bytes"
+leaf fn 1 "lookup-value"
+leaf fn 2 "byte"
+leaf fn 3 "clo-03d459df707b404e"
+leaf fn 4 "int"
+leaf fn 5 "seq"
+leaf fn 6 "mapv"
+leaf fn 7 "map"
+leaf fn 8 "concat"
+leaf fn 9 "apply"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

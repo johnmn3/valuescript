@@ -3,6 +3,7 @@ name eve.deftype-proto.alloc/parts-u8
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:81f212f69020c8cf1a3e57078006f8e6c6abe4414223a5070e5f8fea3149f24a 278
 module meta meta.wasm sha256:8492201e6394fb503b2f86fc634be68fb1876c11b00c08a5d15380cddb6cc42d 846 kind=0
+module fn fn.wasm sha256:d5957fe028e7a6f673b02ea0db05c28b5af75ffe1ed561fe02042b19da8f6a44 1821 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.alloc/parts-u8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,6 +23,16 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/rt-ptab-call2"
+leaf fn 5 "vs.core/num-long"
+leaf fn 6 "vs.core/num-int"
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/num-band"
+leaf fn 9 "vs.core/num-ulong"
 inline eve.mem/-plain-load-u8
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

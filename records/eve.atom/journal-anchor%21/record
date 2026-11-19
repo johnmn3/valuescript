@@ -3,6 +3,7 @@ name eve.atom/journal-anchor!
 source vendor/eve/src/eve/atom.cljc
 span sha256:f387dfb87337d176b22a3cb7c2aa3a251356f1a43adb9965e397617dbc23c947 1236
 module meta meta.wasm sha256:616d09f1601ac37d11f99eee4d73e70a62d78d749fdbbb1d7eb1a2f53ead97cf 1434 kind=0
+module fn fn.wasm sha256:db867b56eca4d9c0ba7ea3e16f07feba72d96c7389ea482fa21b1e9c216a01ad 671 kind=1 arity=65
 leaf meta 0 "eve.atom/journal-anchor!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,13 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:file"
+leaf fn 1 "get"
+leaf fn 2 "clo-b6cc5a126017b783"
+leaf fn 3 "eve.journal-file: journal domains are not supported on this host"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
 inline eve.journal-file/with-journal-lock
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

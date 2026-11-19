@@ -3,6 +3,7 @@ name eve.digest/ensure-block!
 source vendor/eve/src/eve/digest.cljc
 span sha256:5a5454ebd469c0859be4250146c2fe19e4c1ad92db4407f6a5b520b5afa8ec60 1172
 module meta meta.wasm sha256:c4685206497771b34c41adc8281e710b3aed29c51e4bf417f8657779179ac63e 1194 kind=0
+module fn fn.wasm sha256:3119d12fe87f5c055c824a65fafef9c9f006d35a4f7fe83d0c2bacf5855f9a80 700 kind=1 arity=66
 leaf meta 0 "eve.digest/ensure-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,9 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.digest/cache-block"
+leaf fn 1 "clo-18d89039cd3681ef"
+leaf fn 2 "eve.thread-host/attempt"
+leaf fn 3 "nth"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

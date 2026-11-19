@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.AbstractCollection/-int32
+source src/java/util/AbstractCollection.vs
+span sha256:27c4ead5f13d8849a49f9127436a59f0c525d53b931c6290b10c07bc9a13849c 66
+module fn fn.wasm sha256:483369d9e798047a286691c044ad69d16366ce56e2635cc318dde258a56016b7 564 kind=1 arity=65
+leaf fn 0 "mod"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.UUID/-hex
+source src/java/util/UUID.vs
+span sha256:ece6571a4b6e02a993ca96f2d494393c90900af27408c65ad9cc6c31413f50a1 326
+module fn fn.wasm sha256:709fabff9b41fa40245fc4420abb3a0ba940308b4d38e53bd5782e4143ae9a56 1015 kind=1 arity=66
+leaf fn 0 "values-equal"
+leaf fn 1 "0"
+leaf fn 2 ""
+leaf fn 3 "quot"
+leaf fn 4 "java.util.UUID/-hex-digits"
+leaf fn 5 "lookup-value"
+leaf fn 6 "mod"
+leaf fn 7 "subs"
+leaf fn 8 "str"
+leaf fn 9 "identity"
+leaf fn 10 "count"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

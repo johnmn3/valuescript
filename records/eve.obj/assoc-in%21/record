@@ -3,6 +3,7 @@ name eve.obj/assoc-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:dcbbddd614799ecca01c6689791c8e966db3c997b68f57679ad2aae72530e014 130
 module meta meta.wasm sha256:3f94bcad3c2f3c9d35f69ce1db269c9a2abd248c34d16de341aed25d7f62c5be 796 kind=0
+module fn fn.wasm sha256:f50d8c1854f383d4ce6ef0978700f23606ab9042371d7321189a1d19142dc98b 1281 kind=1 arity=67
 leaf meta 0 "eve.obj/assoc-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,7 +23,28 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "get"
+leaf fn 5 "Unknown field: "
+leaf fn 6 "str"
+leaf fn 7 "\x02:eve/illegal-argument"
+leaf fn 8 "zipmap"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "eve.core/ICounted--vs-t--count"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "Index out of bounds: "
+leaf fn 15 "cons"
+leaf fn 16 "seq-rest"
+leaf fn 17 "vs.interop/java-str"
+leaf fn 18 "\x02:eve/index-out-of-bounds"
+leaf fn 19 "eve.array/IEveArray--vs-t--aset!"
+leaf fn 20 "vs.core/rt-ptab-call3"
 inline eve.array/aset!
 inline eve.obj/column!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

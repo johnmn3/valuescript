@@ -3,6 +3,7 @@ name eve.journal-file/with-journal-lock
 source vendor/eve/adapters/journal-file/unsupported/src/eve/journal_file.cljc
 span sha256:6174261fff13a0313b058a6e3e3774d4cfada9fee2466e3bd5952d388b1abb35 44
 module meta meta.wasm sha256:20e48c81be30f3d621fb1ec9a964dfa3f68e2f0b998c97757fffc656f0881924 680 kind=0
+module fn fn.wasm sha256:d4c25681b5613bb90dc72d72cfd17ac0d45d6b1ae6aaf1096d7cef9045106382 477 kind=1 arity=66
 leaf meta 0 "eve.journal-file/with-journal-lock"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,6 +18,10 @@ leaf meta 10 "\x01f"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.journal-file: journal domains are not supported on this host"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
 inline eve.journal-file/unsupported
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

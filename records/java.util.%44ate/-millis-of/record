@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.Date/-millis-of
+source src/java/util/Date.vs
+span sha256:edac56cb8d160a908b5de617965ce1c1ff74f3510c1605a080153f3a8a8a4239 117
+module fn fn.wasm sha256:423eb6bc1a94d6a7a1f86f66b2803a35aab1adb31c3f4789fba0b74ce7a80a0a 455 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "\x02:millis"
+leaf fn 2 "get"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

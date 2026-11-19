@@ -6,11 +6,6 @@ module value value.wasm sha256:c3f6c0a666b9dc417ba56d183174cbf37adaebf7953c975b8
 module meta meta.wasm sha256:8c8594fdd1a519ddffd9320cd35b9c67851d0cd03002826d017041a4480919dc 403 kind=0
 module meta.1 meta.1.wasm sha256:25ebd1e080e6792c571fef603ecc489b88fb324b47fee4a96ccadfb950852662 663 kind=0
 module meta.2 meta.2.wasm sha256:14c1cc750b388bd521b7a1988ee883b390d41ac571a738ca72810e8618d3ce43 649 kind=0
-module value.1 value.1.wasm sha256:00a138365098152fa0fb5a7fc7f35c3fb295b5b82c7da234bfc5cbff2aa3e8fa 414 kind=2 fname=eve.core%2f%49%56ector--vs-t--assoc-n
-module meta.3 meta.3.wasm sha256:8a661308160b90a4e875d4b30b7b2e768b6ba0975b71e4bbc26af9132f91237e 418 kind=0
-module meta.4 meta.4.wasm sha256:7e66208b3d76922ccf1cee656ba49092630655da59336f54e4c0e9dca542ad52 491 kind=0
-module meta.5 meta.5.wasm sha256:82c847659b5ba966f7094cd35b2e4a8aa0f4138b9b9ed652a26d037a541eb612 458 kind=0
-module meta.6 meta.6.wasm sha256:740537fb063c21d45292895e1593484e2166a16f4534cbab8177d9027bb1a178 671 kind=0
 leaf value 0 "eve.core/IVector"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,36 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.core/IVector--vs-t--assoc-n"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.core/IVector--vs-t--assoc-n"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.core/IVector--vs-t--assoc-n"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-5a32b086c4b00f3e"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.core/IVector"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-assoc-n"
-leaf meta.5 3 "eve.core/IVector--vs-t--assoc-n"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.core/-assoc-n"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.core"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-assoc-n"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "\x01a1__"
-leaf meta.6 11 "\x01a2__"
-leaf meta.6 12 "list"
-leaf meta.6 13 "merge"
-leaf meta.6 14 "vs.core/prog-h-def-meta!"
 inline eve.core/IVector--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

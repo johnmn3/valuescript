@@ -3,6 +3,7 @@ name eve.net.ell2/map-to-curve-elligator2-curve25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:8f247faec6f9aee1d59a010d727c4d6ce41bdd17fee9abc5d42b5cc67ec9f263 1207
 module meta meta.wasm sha256:5a16e505dd0c34b39bd1bb1373370446329e5a2ec2cedd3c224a28eb052a5453 809 kind=0
+module fn fn.wasm sha256:2b30744bbf451d65e1efc981e2042daac8cef5d6685e578b36b5f1c7930a6a79 1799 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/map-to-curve-elligator2-curve25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,27 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/fmul"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "lookup-value"
+leaf fn 3 "mapv"
+leaf fn 4 "eve.net.ed25519/gf1"
+leaf fn 5 "eve.net.ell2/NEG-J"
+leaf fn 6 "eve.net.ell2/J"
+leaf fn 7 "eve.net.ell2/P58-BE"
+leaf fn 8 "eve.net.ed25519/pack25519"
+leaf fn 9 "rseq"
+leaf fn 10 "vec"
+leaf fn 11 "eve.net.ell2/P-BE"
+leaf fn 12 "eve.net.ed25519/unpack25519"
+leaf fn 13 "eve.net.ed25519/SQRTM1"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "eve.net.ell2/C2"
+leaf fn 16 "nth"
+leaf fn 17 "vs.core/num-mod"
+leaf fn 18 "eve.net.ed25519/gf0"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "vs.core/num-not-equals"
 inline eve.net.ed25519/fadd
 inline eve.net.ed25519/fsq
 inline eve.net.ell2/cmov
@@ -27,5 +49,5 @@ inline eve.net.ell2/fe=
 inline eve.net.ell2/fneg
 inline eve.net.ell2/fpow2523
 inline eve.net.ell2/sgn0
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

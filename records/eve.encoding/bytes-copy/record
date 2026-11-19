@@ -3,6 +3,7 @@ name eve.encoding/bytes-copy
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:f7381350c49dfabbd668b68bc56788682b963f86f90a9a0bce3f25403fc782d4 192
 module meta meta.wasm sha256:2fb34d88845f855eeba50370f6ce0ea25cb7a0f767559e82e53da27e048109ea 827 kind=0
+module fn fn.wasm sha256:51eaef1d1498014e4999b7377d0c9271be76507ac24bf224b1afd9930bfa95b8 883 kind=1 arity=65
 leaf meta 0 "eve.encoding/bytes-copy"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,16 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "byte-array"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "aget"
+leaf fn 7 "aset"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "vs.core/rt-drop-own"
 inline eve.encoding/copy-of-range
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

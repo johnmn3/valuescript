@@ -3,6 +3,9 @@ name eve.flat.chunk/digest-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:54d4040ec6ea4fc6906961cb17d9f83713075219cf2a0581217c4e413e836066 32
 module meta meta.wasm sha256:19668faee6f722709e1f3de6c1fa848855fa9b4cc4ee0b9ac284a95c787e8885 644 kind=0
+module value value.wasm sha256:e76496f0e8e23b3da8a68264e459fc4ea05b4ef038155864416bdb3c75cb1fc5 398 kind=2
+module meta.1 meta.1.wasm sha256:7f31be0e17595e3e726cb3e5931f7f268a0ab5cf47cd93ef0a9219e0ded5c995 622 kind=0
+module fn fn.wasm sha256:adcd813f7915ca4536c0f9ce79e1d2e489b4e1fd866f0a773cfa5869a7dbd2ef 422 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/digest-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,6 +19,23 @@ leaf meta 9 "\x01h"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.flat.chunk/digest-of"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat.chunk/digest-of"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01digest-of"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.chunk/IFlatDigest--vs-t--digest"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.flat.chunk/-digest
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

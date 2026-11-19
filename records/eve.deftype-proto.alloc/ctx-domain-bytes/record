@@ -1,0 +1,20 @@
+vs-record 1
+name eve.deftype-proto.alloc/ctx-domain-bytes
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+module fn fn.wasm sha256:9300262d0b3539296699ddb9ca091ec222488884f9ab4936ff4340369afc75e5 1520 kind=1 arity=65
+leaf fn 0 "clo-1d328ea3b9be64f2"
+leaf fn 1 "identity"
+leaf fn 2 "clo-6cae7769077ac583"
+leaf fn 3 "\x02:vs-lay--613944556"
+leaf fn 4 "vs.core/rt-slot-ref"
+leaf fn 5 "\x02:regions"
+leaf fn 6 "vs.core/rt-field"
+leaf fn 7 "\x02:bitmap-regions"
+leaf fn 8 "\x02:desc-regions"
+leaf fn 9 "\x02:desc-flags-regions"
+leaf fn 10 "\x02:desc-pointer-regions"
+leaf fn 11 "reduce"
+leaf fn 12 "second"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

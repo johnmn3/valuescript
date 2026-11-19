@@ -3,6 +3,7 @@ name eve.set/node-byte-size
 source vendor/eve/src/eve/set.cljc
 span sha256:ba743f25e656c3fc0ffc9d5a7f13d1829e9c2c486c9f74804cace9749e5611fd 161
 module meta meta.wasm sha256:488c4b4c9a26e205580aa3c8bd4c6644caceba0dba8fcc099374ef96363ee24c 770 kind=0
+module fn fn.wasm sha256:c4e99781da60a8146a0784c2a4a682d8ae7504baf0833f19e3e62e8ddd0b7bd8 5393 kind=1 arity=68
 leaf meta 0 "eve.set/node-byte-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +22,24 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.set/NODE_HEADER_SIZE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-ushr"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-ulong"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "number?"
+leaf fn 12 "mmap/i32"
+leaf fn 13 "vs.core/num-zero?"
+leaf fn 14 "mmap/load-i32"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 16 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 inline eve.set/node-values-size
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

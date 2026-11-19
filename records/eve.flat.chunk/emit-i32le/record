@@ -3,6 +3,9 @@ name eve.flat.chunk/emit-i32le
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a8d40ee6fc901e4775e15fd3d898da15d586c54606a52a6c4065e0d57779c33d 228
 module meta meta.wasm sha256:3298437aa6c9410c80fec5cfec0cb9fed509054f1526eafb7f70634dafbfcf6d 725 kind=0
+module value value.wasm sha256:364cc0c3d28a87f1be2708a55622685cbb854fcc74d39845783932566e65e36d 399 kind=2
+module meta.1 meta.1.wasm sha256:c38b87578f3e1207a0b620d1be3520ff3978ff536594c4ff4d0b315bf11ee7b5 624 kind=0
+module fn fn.wasm sha256:a62a30c496ffc70ed3b4d659b541fde851bd77614f133424be308e0808a5632b 860 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-i32le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +22,25 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.flat.chunk/emit-i32le"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat.chunk/emit-i32le"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01emit-i32le"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "wU8"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.interop/invoke"
+leaf fn 3 "vs.core/num-band"
+leaf fn 4 "vs.core/num-shr"
 inline eve.flat-io/buf-u8
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

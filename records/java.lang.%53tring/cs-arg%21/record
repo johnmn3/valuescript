@@ -1,0 +1,34 @@
+vs-record 1
+name java.lang.String/cs-arg!
+source src/java/lang/String.vs
+span sha256:d50507a8015c51f1dc896615e409326e305df095f2c43a59f68e0f77f0772e94 515
+module fn fn.wasm sha256:42cd41119f7bb88dc8c3ca8f39f791716dd4b54d974ebb710ce4f042f8e63a2b 2231 kind=1 arity=66
+leaf fn 0 "string?"
+leaf fn 1 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf fn 2 "\" is null"
+leaf fn 3 "str"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.NullPointerException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "map?"
+leaf fn 11 "get"
+leaf fn 12 "some?"
+leaf fn 13 "java.lang.CharSequence"
+leaf fn 14 "java.lang.Class"
+leaf fn 15 "values-equal"
+leaf fn 16 "\x02:name"
+leaf fn 17 "vs.interop/class-name-of"
+leaf fn 18 "vs.interop/linearize"
+leaf fn 19 "empty?"
+leaf fn 20 "first"
+leaf fn 21 "rest"
+leaf fn 22 "toString"
+leaf fn 23 "vs.interop/invoke"
+leaf fn 24 "class "
+leaf fn 25 " cannot be cast to class java.lang.String"
+leaf fn 26 "java.lang.ClassCastException"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

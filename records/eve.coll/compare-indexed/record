@@ -3,6 +3,8 @@ name eve.coll/compare-indexed
 source vendor/eve/src/eve/coll.cljc
 span sha256:72bbaf32ca04e9e81c21ccb356c1ee3b62ef7246ab570b0fcd196837e93fc208 411
 module meta meta.wasm sha256:88c219a32b5319249f32fd55dc4a45384fba2e453fcfbc7d707c5550225ead7b 838 kind=0
+module fn fn.wasm sha256:78760fbdc9e79cf7f3f9ad8af6133430d44870a4450759d75757654fa9dacec7 832 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:cc2ae78498fe1db3f77778caabe90c3cb566b707124870c75d53fe6298ec3365 895 kind=1 arity=68
 leaf meta 0 "eve.coll/compare-indexed"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,7 +24,22 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/ICounted--vs-t--count"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "=="
+leaf fn 6 "eve.coll/compare-indexed"
+leaf fn.1 0 "eve.core/IIndexed--vs-t--nth"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-fn"
+leaf fn.1 3 "compare"
+leaf fn.1 4 "vs.core/num-zero?"
+leaf fn.1 5 "vs.core/num-add"
+leaf fn.1 6 "vs.core/num-lt"
+leaf fn.1 7 "vs.core/num-inc"
 inline eve.core/count
 inline eve.core/nth
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

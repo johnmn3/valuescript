@@ -3,6 +3,7 @@ name eve.deftype-proto.serialize/ref->handle!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:85dbef9eef7f0cb777df92ba0c5a0fceac5a92dc78a10c4640b6fde062b792c2 674
 module meta meta.wasm sha256:ad1bcf91e4059cb78de90126c592337105099bdf947726942edc07023cbedf1c 867 kind=0
+module fn fn.wasm sha256:20450a4610431cd1dede7343af8cb9a70ab2e74286a4d5d5bc614be220e8d70a 1187 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/ref->handle!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +20,24 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/*shared-write*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve: a value with no eve bytes (a fn, a regex, an atom, a host object, ...) "
+leaf fn 3 "is held by reference, and a reference never reaches a shared domain"
+leaf fn 4 "str"
+leaf fn 5 "\x02:value-type"
+leaf fn 6 "vs.interop/type-of"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "ex-info"
+leaf fn 9 "throw-error"
+leaf fn 10 "eve.deftype-proto.serialize/ref-table"
+leaf fn 11 "vs.core/rt-addr"
+leaf fn 12 "identity"
+leaf fn 13 "eve.deftype-proto.serialize/refs"
+leaf fn 14 "clo-0b9ab432cba5732d"
+leaf fn 15 "swap!"
+leaf fn 16 "eve.deftype-proto.serialize/issued"
 inline eve.deftype-proto.serialize/refuse-reference!
 inline eve.process/identity-hash
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

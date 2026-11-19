@@ -1,9 +1,10 @@
 vs-record 1
 name eve.map/->transient-map
 source vendor/eve/src/eve/map.cljc
-span sha256:4a55cf332f598695639edc72a8a4aa56ef538b85cdf2efe78fe8aac2630e2598 25
+span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
 module value value.wasm sha256:7dfe724c17dab29161bbd0851d4f45f479519efacc4546177581f9caa1b862b9 397 kind=2
 module meta meta.wasm sha256:9d067a33f516bae4ed513ddec259c0365028953814f28bbcc9cfe583a86c86d6 620 kind=0
+module fn fn.wasm sha256:ecde03499e27855f1632759b6fef5ff45f5c397b98365148c2e0c5aac888ad2c 2002 kind=1 arity=65
 leaf value 0 "eve.map/->transient-map"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.map/->transient-map"
@@ -18,5 +19,38 @@ leaf meta 8 "\x02:declared"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.deftype-proto.data/*domain-sio*"
+leaf fn 4 "some?"
+leaf fn 5 "vs.core/prog-h-vs-type"
+leaf fn 6 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 7 "vs.core/prog-h-type-key"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "eve.deftype-proto.alloc/sio-root"
+leaf fn 10 "identical?"
+leaf fn 11 "vs.core/rt-setof-own"
+leaf fn 12 "atom"
+leaf fn 13 "eve.deftype-proto.alloc/LoggingSlabIO--vs-shape"
+leaf fn 14 "\x02:vs-lay--1679067756"
+leaf fn 15 "vs.core/rt-struct-alloc-t"
+leaf fn 16 "vs.core/rt-dbl-bits"
+leaf fn 17 "vs.core/rt-struct-set-mut"
+leaf fn 18 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "eve.map/EveHashMap--vs-shape"
+leaf fn 21 "\x02:vs-lay-184380227"
+leaf fn 22 "vs.core/char-count"
+leaf fn 23 "vs.core/num-zero?"
+leaf fn 24 "transient"
+leaf fn 25 "\x02:vs-type"
+leaf fn 26 "eve.map/TransientEveHashMap"
+leaf fn 27 "\x02:m"
+leaf fn 28 "vs.core/prog-h-field-cell"
+leaf fn 29 "\x02:sio"
+leaf fn 30 "\x02:pending"
+leaf fn 31 "vs.core/rt-kvmap-own"
+leaf fn 32 "vs.core/rt-typed-t"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

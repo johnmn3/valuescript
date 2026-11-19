@@ -3,6 +3,7 @@ name eve.net.ed25519/mod-l
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
 module meta meta.wasm sha256:b5e9d8853b223f4b11adec5d96bef73030c56367e4291277598244f82c8f123c 785 kind=0
+module fn fn.wasm sha256:0811ed4849f3f7d45e6b4314aa01ea5af01b73f18007e13ee18a2ef10747a621 1558 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/mod-l"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,28 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-b9da30f797156cf6"
+leaf fn 1 "vec"
+leaf fn 2 "clo-b2793a6f16ff05a9"
+leaf fn 3 "range"
+leaf fn 4 "map"
+leaf fn 5 "reduce"
+leaf fn 6 "identity"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-mod"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/num-quot"
+leaf fn 12 "eve.net.ed25519/L"
+leaf fn 13 "lookup-value"
+leaf fn 14 "vs.core/num-mul"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "assoc"
+leaf fn 18 "clo-edbc52fe772df378"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "conj"
+leaf fn 21 "vs.core/rt-supersede"
 inline eve.net.ed25519/fdiv
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

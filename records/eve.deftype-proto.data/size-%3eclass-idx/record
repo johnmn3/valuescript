@@ -3,6 +3,7 @@ name eve.deftype-proto.data/size->class-idx
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:74a9d3e303430978205c3c195c44c178546711201719e6ff2a49688e880e7589 411
 module meta meta.wasm sha256:3c7bb1e2c6c8e9dc9b59dbd1d648b9793a8f76ea609ffe046c58a06d6be8a6a2 879 kind=0
+module fn fn.wasm sha256:e920daf3a47a9b42aa2d7f8a16187de727d01dfbe499ae108374b66525480252 1886 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/size->class-idx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,13 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.deftype-proto.data/SLAB_SIZE_0"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-le"
+leaf fn 3 "eve.deftype-proto.data/SLAB_SIZE_1"
+leaf fn 4 "eve.deftype-proto.data/SLAB_SIZE_2"
+leaf fn 5 "eve.deftype-proto.data/SLAB_SIZE_3"
+leaf fn 6 "eve.deftype-proto.data/SLAB_SIZE_4"
+leaf fn 7 "eve.deftype-proto.data/SLAB_SIZE_5"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

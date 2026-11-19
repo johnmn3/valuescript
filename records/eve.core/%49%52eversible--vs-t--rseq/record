@@ -1,0 +1,39 @@
+vs-record 1
+name eve.core/IReversible--vs-t--rseq
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:28f375f11a750a15bdf27f8632b3198e354a7d390d35c0ccefa813fe766a5a53 40
+module value value.wasm sha256:0c8881d4593882177b797aa2f26ed7db64b95f9b150a30ee883d617d0af9add9 415 kind=2
+module meta meta.wasm sha256:64567aaa5c0ed132d4cef39b2058a7b48951a3899dde9e620dab8b840d36dc52 419 kind=0
+module meta.1 meta.1.wasm sha256:42709c59735213da207b96d354925fbb9892009ba9612b69479f69857937222b 492 kind=0
+module meta.2 meta.2.wasm sha256:4ad04accf406b7645bf58ec1937dbafbbc08c7b24398038fd02314c503d05473 460 kind=0
+module meta.3 meta.3.wasm sha256:20686d8eb61db6bcc5e87d86fc31b5e4df5bc1ed816210b3aed5075f19c5c070 627 kind=0
+leaf value 0 "eve.core/IReversible--vs-t--rseq"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/IReversible--vs-t--rseq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/IReversible--vs-t--rseq"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-5a6cd8c47e784cbc"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.core/IReversible"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-rseq"
+leaf meta.2 3 "eve.core/IReversible--vs-t--rseq"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.core/-rseq"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.core"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-rseq"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

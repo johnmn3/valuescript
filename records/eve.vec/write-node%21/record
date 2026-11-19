@@ -3,6 +3,7 @@ name eve.vec/write-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:a676756c619dc8fe932f23d1e22849ebd13a6f57d1edf25619d1d8acdf10c77e 628
 module meta meta.wasm sha256:50daf526814da064895fecc590bc0427b66a6a618c84c6493308c98ff19584ca 1073 kind=0
+module fn fn.wasm sha256:7fdd1c56257b93513cdc22efdd8dc6cf19e4ed99897841c20fb7368e9ebdb87d 4399 kind=1 arity=66
 leaf meta 0 "eve.vec/write-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +22,39 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.vec/NODE_SIZE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "number?"
+leaf fn 4 "eve.slab-io/domains"
+leaf fn 5 "deref"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "nth"
+leaf fn 9 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vec"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 16 "repeat"
+leaf fn 17 "into"
+leaf fn 18 "int-array"
+leaf fn 19 "alength"
+leaf fn 20 "byte-array"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "aget"
+leaf fn 23 "vs.core/num-shr"
+leaf fn 24 "vs.core/num-band"
+leaf fn 25 "vs.core/num-ubyte"
+leaf fn 26 "aset"
+leaf fn 27 "vs.core/num-inc"
+leaf fn 28 "vs.core/num-ushr"
+leaf fn 29 "mmap/u8!"
+leaf fn 30 "eve.deftype-proto.alloc/-sio-write-bytes!"
 inline eve.encoding/i32s->bytes-le
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

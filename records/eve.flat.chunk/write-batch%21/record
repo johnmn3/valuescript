@@ -3,6 +3,7 @@ name eve.flat.chunk/write-batch!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
 module meta meta.wasm sha256:5992a430604d040a2d775e2209f2171227cd885a800ee45f5119fa4b6f7c8307 771 kind=0
+module fn fn.wasm sha256:d234ef89cbac1d4d95eed7c5546923c87ce5e4680893c7318b1fe3a1eae6b875 1527 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/write-batch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +22,28 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "identity"
+leaf fn 1 "\x02:shape-list"
+leaf fn 2 "get"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "\x02:ks"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "clo-d6500a1ed2c2f893"
+leaf fn 8 "mapv"
+leaf fn 9 "wPos"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "wU8"
+leaf fn 12 "wVarint"
+leaf fn 13 "seq"
+leaf fn 14 "first"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "wOff"
+leaf fn 17 "next"
+leaf fn 18 "vs.core/num-ulong"
 inline eve.flat-io/buf-off
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-u8
 inline eve.flat-io/buf-varint
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

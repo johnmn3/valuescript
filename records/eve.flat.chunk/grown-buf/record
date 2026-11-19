@@ -3,6 +3,7 @@ name eve.flat.chunk/grown-buf
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3ab644d8e080abbc98bcf171d4370cd368e0703c34c34c7c4ec2c82047b0fc59 258
 module meta meta.wasm sha256:e81ee354e56dc98f76b2749921c4fe2fbfecde2f485c6f8ec8e0db17d06cd752 862 kind=0
+module fn fn.wasm sha256:1de9c61dd3411ca785966f14ec9e49738dcf4ed74d9c0134061ca95af5481aff 1024 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/grown-buf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +21,19 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-lay--1075100881"
+leaf fn 1 "vs.core/rt-slot-ref"
+leaf fn 2 "\x02:vs-lay-910311519"
+leaf fn 3 "\x02:bs"
+leaf fn 4 "vs.core/rt-field2"
+leaf fn 5 "\x02:wide?"
+leaf fn 6 "vs.core/rt-field"
+leaf fn 7 "eve.flat-io/buf"
+leaf fn 8 "alength"
+leaf fn 9 "vs.core/num-ulong"
+leaf fn 10 "wBytes"
+leaf fn 11 "vs.interop/invoke"
 inline eve.flat-io/buf-bytes
 inline eve.flat.chunk/byte-len
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

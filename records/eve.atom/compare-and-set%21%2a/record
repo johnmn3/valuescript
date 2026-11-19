@@ -3,6 +3,7 @@ name eve.atom/compare-and-set!*
 source vendor/eve/src/eve/atom.cljc
 span sha256:40611c6cf3892274262fd6a41a0d21d9196b0debb8831a3604281d2418815117 290
 module meta meta.wasm sha256:319314c9ca307981e69759ec3e1bed01302a81fcd63acbbfe1b657f423efc8f1 853 kind=0
+module fn fn.wasm sha256:753c796643e56fa8a8e8e59319c42dd3048520b6bc2f64e57add2b0a82c5a24f 519 kind=1 arity=67
 leaf meta 0 "eve.atom/compare-and-set!*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,11 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
+leaf fn 4 "eve.atom/mmap-compare-and-set!"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
 layout none

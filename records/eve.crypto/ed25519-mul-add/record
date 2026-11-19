@@ -3,6 +3,7 @@ name eve.crypto/ed25519-mul-add
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:dbf8ecc4e8979b2f702b55d09e06ab333f609a1f0b80d61f61d2bad56e69563a 86
 module meta meta.wasm sha256:27d050220efe4259e34292586340e802ea8620400d5b883cef1e9b06faf6bf1c 778 kind=0
+module fn fn.wasm sha256:1a701c78a85bc77f7e943858c38bc291a7909175587df9a050dd37838d070de4 425 kind=1 arity=68
 leaf meta 0 "eve.crypto/ed25519-mul-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +23,10 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.crypto/ED"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:mul-add"
+leaf fn 3 "get"
+leaf fn 4 "apply"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

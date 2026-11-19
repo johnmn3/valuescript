@@ -3,6 +3,7 @@ name eve.types/slab-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:cc268bde6a59eb184da628ee1785a911ca0f384aad953575adfb7a91d0b56aa8 104
 module meta meta.wasm sha256:c78c8a4adaf5511eee115053c05c3758ec0cbd2993e7d81a8b4e6170f9ca8d13 743 kind=0
+module fn fn.wasm sha256:5d3624d6100ba32a316b6ec89c20b833afd534d0c54b2b4f1980c6a2c22fd43f 387 kind=1 arity=65
 leaf meta 0 "eve.types/slab-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.types/hooks"
+leaf fn 1 "eve.deftype-proto.sio/slab-type"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.net.bytes/from-b64
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:35f8b51d569bd72877aa0dde4796b77f483354fc5d7f381f2b7b6b3547e6fb57 257
 module meta meta.wasm sha256:36f43698ff1e456662667eb552f53ca49667db88b9e2e3f6d16281eb558045eb 867 kind=0
+module fn fn.wasm sha256:22bcb008890cf8921600172812049ceef3b8eb494509abd237081b4e81b36c4c 2198 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/from-b64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,25 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.encoding/b64->bytes"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.encoding/utf16-units"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "transient"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/num-shl"
+leaf fn 9 "conj!"
+leaf fn 10 "vs.core/num-shr"
+leaf fn 11 "vs.core/num-band"
+leaf fn 12 "persistent!"
+leaf fn 13 "nth"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "eve.net.bytes/B64-OF-UNIT"
+leaf fn 16 "vs.core/num-neg?"
+leaf fn 17 "vs.core/num-inc"
+leaf fn 18 "vs.core/num-bor"
 inline eve.net.bytes/from-b64-portable
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

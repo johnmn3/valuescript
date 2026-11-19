@@ -3,6 +3,13 @@ name eve.types/rewrite-method
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:ef641b47da6e3a436e36f5510c690fe15351b1520c3928ebb226d1189b452f19 165
 module meta meta.wasm sha256:f7f5f9b9c6cb1778c68a9b0e87c1b8eae8353073159c53e20718271590a1eb23 809 kind=0
+module fn fn.wasm sha256:c5a8f19323942f68edc4a9f68120a2c887ce0a54e545b32fb2b36c49460574dc 826 kind=1 arity=65
+module clo-48b8ad5fa46c4342 clo-48b8ad5fa46c4342.wasm sha256:0b1dc8c0d1658df779a2da2d76a55a1a76cbb1165b556fa6615cc69495a1a37d 1309 kind=1 cid=clo-48b8ad5fa46c4342 capc=1 argc=1 arity=66
+module clo-e74b565f0703fcfa clo-e74b565f0703fcfa.wasm sha256:af6eb4855430161199066577306a42760b992e5d876b314d417d82ae904dd303 607 kind=1 cid=clo-e74b565f0703fcfa capc=1 argc=1 arity=66
+module clo-71430b66e60669de clo-71430b66e60669de.wasm sha256:cbc78953db427788359390e65a0a104b12098277de2718c39033929067992459 661 kind=1 cid=clo-71430b66e60669de capc=0 argc=1 arity=65
+module clo-fcef70ab0417530a clo-fcef70ab0417530a.wasm sha256:373b8e8ac5b361f0943585b53589d995cf0d314693e94684e36a8ae53f5c420a 484 kind=1 cid=clo-fcef70ab0417530a capc=0 argc=1 arity=65
+module clo-146b4b63feef32cd clo-146b4b63feef32cd.wasm sha256:2efd191f101cbc6e623c3e9c8ced227dafbd201b35314e30299318796f7290d8 470 kind=1 cid=clo-146b4b63feef32cd capc=0 argc=1 arity=65
+module clo-a52057a67166f9dc clo-a52057a67166f9dc.wasm sha256:b6a70456b1da6b53e40f6e6701fa564008a92a92931b66127f6c1a13ddc81c68 560 kind=1 cid=clo-a52057a67166f9dc capc=0 argc=1 arity=65
 leaf meta 0 "eve.types/rewrite-method"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +29,47 @@ leaf meta 15 "\x02:private"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:args"
+leaf fn 3 "get"
+leaf fn 4 "identity"
+leaf fn 5 "\x02:body"
+leaf fn 6 "cons"
+leaf fn 7 "eve.types/bound-names"
+leaf fn 8 "clo-091866dc34a97348"
+leaf fn 9 "map"
+leaf fn 10 "assoc"
+leaf clo-48b8ad5fa46c4342 0 "seq?"
+leaf clo-48b8ad5fa46c4342 1 "seq-to-map-for-destructuring"
+leaf clo-48b8ad5fa46c4342 2 "\x02:name"
+leaf clo-48b8ad5fa46c4342 3 "get"
+leaf clo-48b8ad5fa46c4342 4 "eve.deftype-proto.proto-map/jvm->cljs"
+leaf clo-48b8ad5fa46c4342 5 "lookup-value"
+leaf clo-48b8ad5fa46c4342 6 "\x02:methods"
+leaf clo-48b8ad5fa46c4342 7 "\x02:cljs-name"
+leaf clo-48b8ad5fa46c4342 8 "\x02:cljs-proto-override"
+leaf clo-48b8ad5fa46c4342 9 "\x02:cljs-proto"
+leaf clo-48b8ad5fa46c4342 10 "assoc"
+leaf clo-e74b565f0703fcfa 0 "\x02:cljs-proto-override"
+leaf clo-e74b565f0703fcfa 1 "get"
+leaf clo-e74b565f0703fcfa 2 "\x02:cljs-proto"
+leaf clo-71430b66e60669de 0 "nth"
+leaf clo-71430b66e60669de 1 "\x02:protocol"
+leaf clo-71430b66e60669de 2 "\x02:methods"
+leaf clo-71430b66e60669de 3 "clo-663ba6f1ff3cfed9"
+leaf clo-71430b66e60669de 4 "mapv"
+leaf clo-71430b66e60669de 5 "vs.core/rt-kvmap-own"
+leaf clo-fcef70ab0417530a 0 "\x02:cljs-proto-override"
+leaf clo-fcef70ab0417530a 1 "get"
+leaf clo-fcef70ab0417530a 2 "boolean"
+leaf clo-146b4b63feef32cd 0 "\x02:cljs-proto-override"
+leaf clo-146b4b63feef32cd 1 "dissoc"
+leaf clo-a52057a67166f9dc 0 "\x02:protocol"
+leaf clo-a52057a67166f9dc 1 "\x02:cljs-proto-override"
+leaf clo-a52057a67166f9dc 2 "get"
+leaf clo-a52057a67166f9dc 3 "\x02:methods"
+leaf clo-a52057a67166f9dc 4 "dissoc"
+leaf clo-a52057a67166f9dc 5 "vs.core/rt-kvmap-own"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

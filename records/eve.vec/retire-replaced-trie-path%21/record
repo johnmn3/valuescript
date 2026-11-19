@@ -3,6 +3,8 @@ name eve.vec/retire-replaced-trie-path!
 source vendor/eve/src/eve/vec.cljc
 span sha256:d738c927ae45df3f67b59f11003141f972cf9ecadd18ead7c3ed2df7a3e1addd 1364
 module meta meta.wasm sha256:b05ddbe848d7736cfa89aac656c051df7d60b15a55e95404abe5dc33d5405d03 1242 kind=0
+module fn fn.wasm sha256:09a30cee03e1e8ee63ffe5656b7e5acd77796798acee5ad2e2447da5898e330d 387 kind=1 arity=69
+module fn.1 fn.1.wasm sha256:66cabb860c3e7bc3bb5b45bf440eedd985d7fb77b76736c3cffa7ce3e1cff62c 3467 kind=1 arity=70
 leaf meta 0 "eve.vec/retire-replaced-trie-path!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +26,31 @@ leaf meta 17 "list"
 leaf meta 18 "zipmap"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:free"
+leaf fn 1 "eve.vec/retire-replaced-trie-path!"
+leaf fn.1 0 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/num-not-equals"
+leaf fn.1 3 "number?"
+leaf fn.1 4 "eve.slab-io/domains"
+leaf fn.1 5 "deref"
+leaf fn.1 6 "vs.core/num-add"
+leaf fn.1 7 "mmap/i32"
+leaf fn.1 8 "nth"
+leaf fn.1 9 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn.1 10 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn.1 11 "vs.core/num-pos?"
+leaf fn.1 12 "vs.core/num-ushr"
+leaf fn.1 13 "eve.vec/MASK"
+leaf fn.1 14 "vs.core/num-band"
+leaf fn.1 15 "vs.core/num-long"
+leaf fn.1 16 "vs.core/num-mul"
+leaf fn.1 17 "eve.deftype-proto.alloc/node-i32"
+leaf fn.1 18 "=="
+leaf fn.1 19 "eve.vec/SHIFT_STEP"
+leaf fn.1 20 "vs.core/num-sub"
+leaf fn.1 21 "vs.core/num-ge"
 inline eve.slab-io/free!
 inline eve.vec/node-get
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

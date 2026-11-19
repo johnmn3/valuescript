@@ -3,6 +3,7 @@ name eve.deftype-proto.macros.registry/field-size
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:e13fdbff2c706559ddb89e12e3583d04b003844e1a96ac8afa792d4d5ce76b24 200
 module meta meta.wasm sha256:26eef5bd19c952aed4e01ca60021c2d28d789f1b2bd1c53de59461c9b6e6a0dc 690 kind=0
+module fn fn.wasm sha256:e65a99842c2fdae4d1322218cf03fe6b63cc886241f2d71c9a98b82f63e40429 1358 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros.registry/field-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,15 @@ leaf meta 9 "\x01type-kw"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "\x02:int8"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "\x02:uint8"
+leaf fn 3 "\x02:int16"
+leaf fn 4 "\x02:uint16"
+leaf fn 5 "\x02:int32"
+leaf fn 6 "\x02:uint32"
+leaf fn 7 "\x02:float32"
+leaf fn 8 "\x02:float64"
+leaf fn 9 "\x02:serialized"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

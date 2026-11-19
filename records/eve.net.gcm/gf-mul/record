@@ -3,6 +3,7 @@ name eve.net.gcm/gf-mul
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:6706dcf650b6ede847b623c6ca3c0cecafba9bbd95647cee751c25b85a983ca5 377
 module meta meta.wasm sha256:89463d3f720b939e9f044cc63c323b424130cd9b5ff94940b24631bd5c69f42e 786 kind=0
+module fn fn.wasm sha256:730d274b57c06ffe29567e680bb68b05a9c32bd5c17b170dc0efc1aa808f5326 1878 kind=1 arity=66
 leaf meta 0 "eve.net.gcm/gf-mul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,19 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.gcm/ZERO-BLOCK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-quot"
+leaf fn 4 "nth"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/num-bxor"
+leaf fn 8 "mapv"
+leaf fn 9 "vs.core/num-odd?"
+leaf fn 10 "eve.net.gcm/shift-right-1"
+leaf fn 11 "eve.net.gcm/R-BLOCK"
+leaf fn 12 "vs.core/num-inc"
 inline eve.net.gcm/xor-bytes
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

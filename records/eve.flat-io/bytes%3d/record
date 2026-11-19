@@ -3,6 +3,7 @@ name eve.flat-io/bytes=
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:2a2ef01c5d7d5c0e31e4e5b69ae8b95c562ab84bf7b600f665b39558c21628e2 435
 module meta meta.wasm sha256:b84e5c39b0144faa30429a3cb5ea04af37ce57e15f54db6ef116210c3ea1dc64 877 kind=0
+module fn fn.wasm sha256:67f1c0bebaf395edadc58fa03ac49b188870fc802e4b49cf3fe8c7fb74caa02c 2428 kind=1 arity=69
 leaf meta 0 "eve.flat-io/bytes="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,6 +24,18 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "alength"
+leaf fn 3 "vs.core/num-le"
+leaf fn 4 "=="
+leaf fn 5 "vs.core/num-int"
+leaf fn 6 "aget"
+leaf fn 7 "vs.core/num-long"
+leaf fn 8 "vs.core/num-band"
+leaf fn 9 "vs.core/num-ulong"
+leaf fn 10 "eve.flat-io/hb"
+leaf fn 11 "vs.core/num-inc"
 inline eve.flat-io/u8
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

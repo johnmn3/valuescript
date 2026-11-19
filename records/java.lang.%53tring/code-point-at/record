@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.String/code-point-at
+source src/java/lang/String.vs
+span sha256:e8bc71fe71a7c4cf63542c2d8059dd3d46e7b0665dec6bc965a178e255a3426a 381
+module fn fn.wasm sha256:385ba85ae4fb12ec0950cda7f702d498b1ac9da2bb5bb193f73bee4e5478ca31 1867 kind=1 arity=66
+leaf fn 0 "java.lang.String/units"
+leaf fn 1 "count"
+leaf fn 2 "less-than"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "Index "
+leaf fn 5 " out of bounds for length "
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "nth"
+leaf fn 14 "less-or-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

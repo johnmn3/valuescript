@@ -1,6 +1,9 @@
 vs-record 1
 name java.util.Map$Entry/copyOf
 source src/java/util/Map$Entry.vs
-span sha256:fad7fb9962b45d349ca6e77abd57c15aeda21adc689c98b0da439f75bdcaf8a4 74
+span sha256:88496e6328310f52d3c8fd6d64b3e6903c47d9cd5d9adeab893bc5810c044627 100
+module fn fn.wasm sha256:938de4a9dc316b894cb708afd0a93b4a7a060614cb46ed75de73db8d62e3a3cd 360 kind=1 arity=65
+leaf fn 0 "first"
+leaf fn 1 "second"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

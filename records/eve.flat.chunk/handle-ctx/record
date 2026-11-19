@@ -3,6 +3,11 @@ name eve.flat.chunk/handle-ctx
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:416f681651b8f505ef546fc3d7a4ceff40f855b1ef16c799194091048b11ee33 31
 module meta meta.wasm sha256:2e54df9c902e3c135e31b0967c8d1fb0e971680cdac64bc76c1ef7c1e1714856 646 kind=0
+module value value.wasm sha256:95763953f1d8f46fe45a308f2e12b770f17804f55684a4fea2add389efac5ef3 399 kind=2
+module meta.1 meta.1.wasm sha256:b8b875791de6af68ca9c270a771920bf59a5b3d290c28a8f96219d4980477fe9 624 kind=0
+module value.1 value.1.wasm sha256:95763953f1d8f46fe45a308f2e12b770f17804f55684a4fea2add389efac5ef3 399 kind=2
+module meta.2 meta.2.wasm sha256:b8b875791de6af68ca9c270a771920bf59a5b3d290c28a8f96219d4980477fe9 624 kind=0
+module fn fn.wasm sha256:3f574789328696c1184d94b5d8cecc06fa58d540e8ffeeda415e96639ce70661 419 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/handle-ctx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,6 +21,37 @@ leaf meta 9 "\x01h"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.flat.chunk/handle-ctx"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat.chunk/handle-ctx"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01handle-ctx"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.flat.chunk/handle-ctx"
+leaf value.1 1 "vs.core/rt-def-set!"
+leaf meta.2 0 "eve.flat.chunk/handle-ctx"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.flat.chunk"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01handle-ctx"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:declared"
+leaf meta.2 9 "zipmap"
+leaf meta.2 10 "merge"
+leaf meta.2 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.flat.chunk/-hctx
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

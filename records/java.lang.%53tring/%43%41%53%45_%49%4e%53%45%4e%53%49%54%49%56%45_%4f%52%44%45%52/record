@@ -1,0 +1,26 @@
+vs-record 1
+name java.lang.String/CASE_INSENSITIVE_ORDER
+source src/java/lang/String.vs
+span sha256:c1335f508816c915a21880758897ccc24a7e0a7ad93854f19a23f7de806da6d1 66
+module fn fn.wasm sha256:df473b77b1ef0392a3d843e42db1f5526a0342e52039b5b4fe4a1b48f62ec6ab 1823 kind=1 arity=66
+leaf fn 0 "string?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "java.lang.NullPointerException"
+leaf fn 3 "\x02:message"
+leaf fn 4 "Cannot read field \"value\" because \"anotherString\" is null"
+leaf fn 5 "\x02:cause"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "throw-error"
+leaf fn 8 "class "
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 " cannot be cast to class java.lang.String"
+leaf fn 11 "str"
+leaf fn 12 "java.lang.ClassCastException"
+leaf fn 13 "java.lang.String/fold-case"
+leaf fn 14 "make-fn-value"
+leaf fn 15 "java.lang.String/units"
+leaf fn 16 "count"
+leaf fn 17 "values-equal"
+leaf fn 18 "nth"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

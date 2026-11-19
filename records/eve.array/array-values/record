@@ -3,6 +3,7 @@ name eve.array/array-values
 source vendor/eve/src/eve/array.cljc
 span sha256:e6afd189eaac880f7bc04960fd8bc2e46142ad84db40b1b787b2f45e43878714 187
 module meta meta.wasm sha256:c3517a0dac39d241150e17fcdd4977a3d2dd6123a0101872defdee37142e6214 773 kind=0
+module fn fn.wasm sha256:814c8a77e67982c70f6a18ee275e4ac11fad9649e7a03fa6c27a90d87d65d1c4 4816 kind=1 arity=66
 leaf meta 0 "eve.array/array-values"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +21,43 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "mmap/u8"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 8 "vs.core/num-int"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "java.lang.IllegalArgumentException"
+leaf fn 11 "No matching clause: "
+leaf fn 12 "str"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/num-le"
+leaf fn 16 "vs.core/num-not-equals"
+leaf fn 17 "\x02:vs-type"
+leaf fn 18 "eve.array/EveArray"
+leaf fn 19 "\x02:sio__"
+leaf fn 20 "\x02:offset__"
+leaf fn 21 "\x02:subtype__"
+leaf fn 22 "\x02:elem-shift__"
+leaf fn 23 "\x02:atomic?__"
+leaf fn 24 "\x02:hash-cache__"
+leaf fn 25 "vs.core/prog-h-field-cell"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "vs.core/rt-typed-t"
+leaf fn 28 "identity"
+leaf fn 29 "clo-8b73388c185cb022"
+leaf fn 30 "eve.core/ICounted--vs-t--count"
+leaf fn 31 "lookup-value"
+leaf fn 32 "vs.core/rt-ptab-call1"
+leaf fn 33 "range"
+leaf fn 34 "mapv"
+leaf fn 35 "vs.core/num-ushr"
 inline eve.array/eve-array-from-offset
 inline eve.core/count
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

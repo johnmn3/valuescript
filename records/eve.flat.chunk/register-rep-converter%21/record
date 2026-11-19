@@ -3,6 +3,7 @@ name eve.flat.chunk/register-rep-converter!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3a2403a7bcaaaf0224cb26212ba360273841d24401ca99e45538c056b3bf341a 194
 module meta meta.wasm sha256:2e320e15de5808232d5fc27a9c49a32d2c401c1fedc742826f1a409973a03430 843 kind=0
+module fn fn.wasm sha256:0fcf9fa2f8330a296c91cb1085b59f6cd5b67c8190fda41ef5d98d282b975298 523 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/register-rep-converter!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,12 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "eve.flat.chunk/rep-converters"
+leaf fn 4 "lookup-value"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt3"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

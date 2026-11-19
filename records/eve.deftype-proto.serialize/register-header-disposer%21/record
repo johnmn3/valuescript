@@ -3,6 +3,7 @@ name eve.deftype-proto.serialize/register-header-disposer!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:af6c20a7f30a1e7852e28e470ce1948114ec3605246858c83b55d6dc6b5e091e 237
 module meta meta.wasm sha256:b14ae065e414f3978282a6ad9c78f53c20995666bd00c623aad03e19f82b9fd5 899 kind=0
+module fn fn.wasm sha256:54313f170b94fd550d9bd043de3d455f5fa6cfadd8c0c703a05227f9a2c99cdc 454 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.serialize/register-header-disposer!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,10 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/header-disposers"
+leaf fn 1 "lookup-value"
+leaf fn 2 "assoc"
+leaf fn 3 "vs.core/num-int"
+leaf fn 4 "swap!"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

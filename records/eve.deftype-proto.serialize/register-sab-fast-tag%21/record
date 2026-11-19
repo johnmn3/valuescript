@@ -3,6 +3,7 @@ name eve.deftype-proto.serialize/register-sab-fast-tag!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:74f2717dd94e3ff0a2882ef66e51dc1b24f822e144d3084b7c6bc5d41bdb250e 172
 module meta meta.wasm sha256:e9648d290b8125e4f65469eb055dc3faf33ea905161e14d0525909d026a5e14c 841 kind=0
+module fn fn.wasm sha256:7b0d208586839e87008e7969fc57f61e6760196062ee0a89256a9177ca7c60a5 431 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.serialize/register-sab-fast-tag!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,9 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/sab-tag->fast-tag*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "assoc"
+leaf fn 3 "swap!"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,10 @@ name eve.core/dissoc
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:f1cba6c1bcc643e5e5c61f364bd7c14abba9ff01f66dd73125440c6f5719bccc 374
 module meta meta.wasm sha256:78a9840479fe60cfb612b4ad4aded3fc6fb12f2e988af2f69c7650a5413ec0c5 1009 kind=0
+module value value.wasm sha256:4d6c85919cd6ee0f8b72e67d7ca8cf500e64479507ba6ea5182795c05ddd503f 389 kind=2
+module meta.1 meta.1.wasm sha256:734f37b7d48fef20de1f17bc44da4a3d7731395050a410c002a1b66f24d9b47a 601 kind=0
+module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:8f582ec5f0fc5dcfe3ad9b44df03c0f8b735387807c35eafdc94260b75a164a9 536 kind=1 arity=66
 leaf meta 0 "eve.core/dissoc"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,6 +26,23 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.core/dissoc"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.core/dissoc"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01dissoc"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn.1 0 "eve.core/IMap--vs-t--dissoc"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-call2"
 inline eve.core/-dissoc
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

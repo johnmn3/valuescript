@@ -3,6 +3,7 @@ name eve.net.ed25519/scalarmult
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:936036f4142be9517f14430cf8874512e3b4a03cd6ac4fd4bfa49d06cb8351b9 465
 module meta meta.wasm sha256:214612a3a5fbe75bdeff8161a7ac8f69dbd5550d3dba78ae2f33a3b96a138637 779 kind=0
+module fn fn.wasm sha256:f7a0ee6a4cdc6d704ab5427eda56547c38ae2351ceb07035ae03d57e165023ee 1856 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/scalarmult"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +21,27 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.ed25519/down"
+leaf fn 1 "eve.net.ed25519/gf0"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.net.ed25519/gf1"
+leaf fn 4 "first"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "nth"
+leaf fn 7 "eve.net.u64/POW2"
+leaf fn 8 "vs.core/num-mod"
+leaf fn 9 "identity"
+leaf fn 10 "clo-a3ca0dd325544173"
+leaf fn 11 "mapv"
+leaf fn 12 "clo-cdb90948b5f7f07b"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "eve.net.ed25519/fmul"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "eve.net.ed25519/D2"
+leaf fn 17 "rest"
+leaf fn 18 "clo-baea02fc4934edf3"
+leaf fn 19 "clo-5aaa1c1a2e5fe677"
 inline eve.net.ed25519/bit
 inline eve.net.ed25519/padd
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

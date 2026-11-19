@@ -3,6 +3,7 @@ name eve.thread-host/futex-of
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:4593f86186d18002c01b232638e26e357ff7988c46d953c71659deaf7f8273c2 47
 module meta meta.wasm sha256:389bd60a3a9c804494ba3d2c4a0f3f8a2c13c593b79a81f939aa90d7b752db1a 706 kind=0
+module fn fn.wasm sha256:85c80979222f1ceaec1da59a810a6c919d3a49bff96a9d1ccf4ddd8f3d37a91e 435 kind=1 arity=65
 leaf meta 0 "eve.thread-host/futex-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,9 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread-host/window"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

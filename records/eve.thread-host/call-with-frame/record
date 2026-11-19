@@ -3,6 +3,7 @@ name eve.thread-host/call-with-frame
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:eaef92f3ab5bc04588893e080441d696fd2a9ff7f7a4927d154d0d0eed901211 57
 module meta meta.wasm sha256:396ff476f6d1624147abb4fa6fee7cb74e758edd3922482a18344f1a8914a1e2 678 kind=0
+module fn fn.wasm sha256:892f779b01579a43deef02fa0a77184504b133c3d14fe2d40c4bb230b420118f 347 kind=1 arity=66
 leaf meta 0 "eve.thread-host/call-with-frame"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +18,6 @@ leaf meta 10 "\x01f"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "with-bindings*"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

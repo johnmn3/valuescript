@@ -1,0 +1,8 @@
+vs-record 1
+name vs.mmap/claimed-regions
+source src/vs/mmap.vs
+span sha256:6446a9990f21357bfe88815792cc46aeb8bd638bde2aa805e676f3300de0d993 158
+module fn fn.wasm sha256:baba53050c8cfb7f28fdc55631e419d7212dfad57bc1f1b616c3a5bb5c98ae44 425 kind=1 arity=64
+leaf fn 0 "mmap/i32"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

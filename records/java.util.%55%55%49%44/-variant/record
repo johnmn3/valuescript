@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.UUID/-variant
+source src/java/util/UUID.vs
+span sha256:504b5a002bcc419e2fdd81363154276e8eb85f47316ccf2a04de28a33b533f57 209
+module fn fn.wasm sha256:e14c20282b9c0fdd5e49ae521e4043d392b17e173e0f5f5a9439c8c3b59af021 698 kind=1 arity=65
+leaf fn 0 "\x02:uuid"
+leaf fn 1 "get"
+leaf fn 2 "-"
+leaf fn 3 ""
+leaf fn 4 "clojure.string/replace"
+leaf fn 5 "subs"
+leaf fn 6 "java.util.UUID/-hex-digits"
+leaf fn 7 "lookup-value"
+leaf fn 8 "clojure.string/lower-case"
+leaf fn 9 "clojure.string/index-of"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

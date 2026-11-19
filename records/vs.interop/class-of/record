@@ -1,0 +1,20 @@
+vs-record 1
+name vs.interop/class-of
+source src/vs/interop.vs
+span sha256:876144ab610828328b77e1a361f2bdfcdbda0a4e22a2b237cf6dd101e9f82794 658
+module fn fn.wasm sha256:ef532168c2d53a30c942ca00e2326bee81737588d3703f68852863623b39c50c 1198 kind=1 arity=65
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "string?"
+leaf fn 2 "/"
+leaf fn 3 "clojure.string/includes?"
+leaf fn 4 "vs.core/rt-typed-kind"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.core/prog-h-struct?"
+leaf fn 7 "vs.core/prog-h-type-object"
+leaf fn 8 "vs.interop/class-name-of"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "java.lang.Class"
+leaf fn 11 "\x02:name"
+leaf fn 12 "vs.core/rt-kvmap-own"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

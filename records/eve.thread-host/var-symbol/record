@@ -3,6 +3,7 @@ name eve.thread-host/var-symbol
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:877f15c0f6587955094623aa6fbd9e8fb125421deaaf686e5433115e0fdf898f 95
 module meta meta.wasm sha256:ff13a41adc4608df7ed3303ca5a9059d274be2bdfe886b3a444f99c656ae7335 648 kind=0
+module fn fn.wasm sha256:8cceba41d342d54f656346a424b87f998e1571774c46f642a93c5d4055c42901 436 kind=1 arity=65
 leaf meta 0 "eve.thread-host/var-symbol"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,12 @@ leaf meta 9 "\x01v"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "meta"
+leaf fn 1 "\x02:ns"
+leaf fn 2 "get"
+leaf fn 3 "ns-name"
+leaf fn 4 "str"
+leaf fn 5 "\x02:name"
+leaf fn 6 "symbol"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

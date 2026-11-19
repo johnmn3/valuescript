@@ -3,6 +3,7 @@ name eve.flat.chunk/entries-hasheq
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4f3a44b6bbdf7aa2d63588ecbb40794b6fcb4830138eec3f190ab9cdffaa874b 67
 module meta meta.wasm sha256:cabbab2644ed963ec5c08647a0a74cf42fe402b296d34d3d08d54edc9eb28fc4 713 kind=0
+module fn fn.wasm sha256:2d2aafe9dbbb486b67c90e7333b4e309c4bb297cf8778f5eb366793486ffea6e 525 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/entries-hasheq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,6 +19,11 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.chunk/IMapSource--vs-t--entries"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.flat.chunk/entries-hasheq-of"
+leaf fn 4 "vs.core/num-ulong"
 inline eve.flat.chunk/-entries
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

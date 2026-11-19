@@ -3,6 +3,7 @@ name eve.encoding/floating?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:aaf9db74c8221ee215f412aaeb2408aedfef649735f14d4caaf305a8b14b57cd 32
 module meta meta.wasm sha256:09db976fd76437fc67538a861cbea7ba0209fd5603105091b326e9751ab0d7c9 640 kind=0
+module fn fn.wasm sha256:670f6a131d2f28b291c6d4056cfe36ecf9f673db80928c6c8ddc14bf8c8bc6b7 349 kind=1 arity=65
 leaf meta 0 "eve.encoding/floating?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +17,6 @@ leaf meta 9 "\x01v"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-float?"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

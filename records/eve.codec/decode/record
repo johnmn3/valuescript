@@ -3,6 +3,7 @@ name eve.codec/decode
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:a527e3c56d46d18ea4871a69748c15b8f6320b029fc8cd9adaf40963e4b1039f 127
 module meta meta.wasm sha256:e1c102661c358dce4b0336c0b2f313e966be4c6936f31fda2f3c4ee038425170 768 kind=0
+module fn fn.wasm sha256:1e9b6968ea0b8115b1df66d4b8853b059977786057af6446a5aa73548a565bdd 377 kind=1 arity=66
 leaf meta 0 "eve.codec/decode"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,6 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/eve-bytes->value"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

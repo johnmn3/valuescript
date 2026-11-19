@@ -1,0 +1,25 @@
+vs-record 1
+name java.lang.String/compareTo*
+source src/java/lang/String.vs
+span sha256:f56cb9bc024754467ce73cd6a2e3d5fa7624bf1141931a02b7a112735f6eed68 68
+module fn fn.wasm sha256:bd09130f223f3ef8355660b965149b81a13f1e646e46b78066ad89b29e714b59 1831 kind=1 arity=66
+leaf fn 0 "string?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "java.lang.NullPointerException"
+leaf fn 3 "\x02:message"
+leaf fn 4 "Cannot read field \"value\" because \"anotherString\" is null"
+leaf fn 5 "\x02:cause"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "throw-error"
+leaf fn 8 "class "
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 " cannot be cast to class java.lang.String"
+leaf fn 11 "str"
+leaf fn 12 "java.lang.ClassCastException"
+leaf fn 13 "clo-0a38f92b4db25ab5"
+leaf fn 14 "java.lang.String/units"
+leaf fn 15 "count"
+leaf fn 16 "values-equal"
+leaf fn 17 "nth"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

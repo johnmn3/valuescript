@@ -6,11 +6,6 @@ module value value.wasm sha256:d92e63a8e523b47adab6401ad4b4fd7b915bdd42fc5885217
 module meta meta.wasm sha256:a57c5aa3f31203c90b58bb141ddd46af1708e42f42d6e7f57c463f06a35cd4b5 423 kind=0
 module meta.1 meta.1.wasm sha256:12df78d1619a121cea9dd5b550625ba449c0c95a57547298cf119157a6d8437e 703 kind=0
 module meta.2 meta.2.wasm sha256:1d4e8b772737a48db29207caf516e28387828319e68c8c1f09db2fd1cca9d7fc 689 kind=0
-module value.1 value.1.wasm sha256:71356845dd0eb6cec951da01a1f2255360321f4c4da32c8dcc0251cfa394512b 443 kind=2 fname=eve.deftype-proto.data%2f%49%53ab%52etirable--vs-t--sab-retire-diff%21
-module meta.3 meta.3.wasm sha256:e250f016f7e60ec07fc0f71569ad31739fa2318f743d412dcafedd6f503b804b 447 kind=0
-module meta.4 meta.4.wasm sha256:0335ea401edbdcd594eec9d9c390ee90365a9775828db18254084880e041de41 492 kind=0
-module meta.5 meta.5.wasm sha256:2f6b73949e08d4e0c3cf39a16a6ad5415e912ef1486f0ea8fa92960ce7224df3 516 kind=0
-module meta.6 meta.6.wasm sha256:622272188c5396f8896d46af154ffc1153c73674b88742474cf1d35fa1b010b4 737 kind=0
 leaf value 0 "eve.deftype-proto.data/ISabRetirable"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,37 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.deftype-proto.data/ISabRetirable--vs-t--sab-retire-diff!"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.deftype-proto.data/ISabRetirable--vs-t--sab-retire-diff!"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.deftype-proto.data/ISabRetirable--vs-t--sab-retire-diff!"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-bd824de1ec07a744"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.deftype-proto.data/ISabRetirable"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-sab-retire-diff!"
-leaf meta.5 3 "eve.deftype-proto.data/ISabRetirable--vs-t--sab-retire-diff!"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.deftype-proto.data/-sab-retire-diff!"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.deftype-proto.data"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-sab-retire-diff!"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "\x01a1__"
-leaf meta.6 11 "\x01a2__"
-leaf meta.6 12 "\x01a3__"
-leaf meta.6 13 "list"
-leaf meta.6 14 "merge"
-leaf meta.6 15 "vs.core/prog-h-def-meta!"
 inline eve.deftype-proto.data/ISabRetirable--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

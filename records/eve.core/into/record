@@ -1,18 +1,46 @@
 vs-record 1
 name eve.core/into
-source vendor/eve/src/eve/net/bytes.cljc
-span sha256:3f29a0d3dc6a0c8d5a989b35a2d56f9cd1d0f2ab02dafd96932a46477d1ddfa6 114
-module clo-69e4fd979f082a06 clo-69e4fd979f082a06.wasm sha256:22bdbab1848afd752aa20bbf96dc504a581a2bc1b3fd5f452928252c27700b63 496 kind=1 cid=clo-69e4fd979f082a06 capc=0 argc=2 arity=66
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:16d6e7a2aeecd1a6b3d98e8a232a25a446644d8add8e20cf83f266726636fec1 757
+module meta meta.wasm sha256:47b37fd3528f52025a0054440b4676b54722f034c7d5da1d8eb191346882ec33 916 kind=0
+module value value.wasm sha256:8cb9ea35e63dfaa188218dced84df6d58d37801f19f66cf17312688371fc044d 387 kind=2
+module meta.1 meta.1.wasm sha256:a1c067274814b33b5b0d2d1a00c57e4481b75b56a2294d8b4512e37506382cc7 597 kind=0
 module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 module fn.2 fn.2.wasm sha256:86e6f1789051e791b7bdb1316c87e1210004f67746decb64c36be1a909ad5dda 1312 kind=1 arity=66
 module fn.3 fn.3.wasm sha256:44986ed98ebfcc3fc4010a6fd9964c84a21d20decaa1b743f692bb196e6295b0 1951 kind=1 arity=67
-module fn.4 fn.4.wasm sha256:dbe752bdf4ccc13ceb77ca55e3f59083968d719ad20a2222395333b5e5c32e1d 595 kind=1 arity=65 fname=eve.core%2ftransient-of
-module fn.5 fn.5.wasm sha256:9a266a3719bdaac5b4b7d6fd74120ddcd82427f12d11e9435162a044ae553f3b 551 kind=1 arity=66 fname=eve.core%2f-conj%21
-module clo-56233e81a5c6ad79 clo-56233e81a5c6ad79.wasm sha256:ea41c53d5169ac814396c67cde85aa4a1bea47ba216e322271245a7969f3abee 528 kind=1 cid=clo-56233e81a5c6ad79 capc=1 argc=0 arity=65
-module clo-6ada057e932a1de4 clo-6ada057e932a1de4.wasm sha256:7b19a2d63d9caea845d59782d9fe5f3d01c146eab6771263b62a5f7d84e1a4e0 609 kind=1 cid=clo-6ada057e932a1de4 capc=0 argc=1 arity=65
-leaf clo-69e4fd979f082a06 0 "str"
-leaf clo-69e4fd979f082a06 1 "vs.core/num-mod"
+leaf meta 0 "eve.core/into"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01into"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.core's into for a host collection; for an EVE type,\x0a   ClojureScript's: through a transient when it has one, keeping to's\x0a   meta, else -conj by -conj."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01to"
+leaf meta 12 "\x01from"
+leaf meta 13 "\x01xform"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.core/into"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.core/into"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01into"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn.2 0 "coll?"
 leaf fn.2 1 "into"
 leaf fn.2 2 "eve.core/transient-of"
@@ -45,17 +73,10 @@ leaf fn.3 14 "eve.core/IMeta--vs-t--meta"
 leaf fn.3 15 "eve.core/IWithMeta--vs-t--with-meta"
 leaf fn.3 16 "vs.core/rt-ptab-call2"
 leaf fn.3 17 "eve.core/-conj"
-leaf fn.4 0 "clo-56233e81a5c6ad79"
-leaf fn.4 1 "clo-6ada057e932a1de4"
-leaf fn.4 2 "try-runtime"
-leaf fn.5 0 "eve.core/ITransientCollection--vs-t--conj!"
-leaf fn.5 1 "lookup-value"
-leaf fn.5 2 "vs.core/rt-ptab-call2"
-leaf clo-56233e81a5c6ad79 0 "eve.core/IEditableCollection--vs-t--as-transient"
-leaf clo-56233e81a5c6ad79 1 "lookup-value"
-leaf clo-56233e81a5c6ad79 2 "vs.core/rt-ptab-call1"
-leaf clo-6ada057e932a1de4 0 "java.lang.Exception"
-leaf clo-6ada057e932a1de4 1 "vs.core/prog-h-catch?"
-leaf clo-6ada057e932a1de4 2 "throw-error"
+inline eve.core/-persistent!
+inline eve.core/host-coll?
+inline eve.core/meta
+inline eve.core/seq
+inline eve.core/with-meta
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

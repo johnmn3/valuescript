@@ -3,6 +3,7 @@ name eve.array/cas!
 source vendor/eve/src/eve/array.cljc
 span sha256:58b16e32b28a1a47c1883e7b869bc8015e6d311b2d91bf55d2c6f48e5ee6f0ba 272
 module meta meta.wasm sha256:e4f86fac5bbacab38f5d6367461c382e5430c3c0a44a80f202c431dfb092e6c6 821 kind=0
+module fn fn.wasm sha256:76f675fa65de250644729a4583a4ab68980b63c1ae3ee6a3f529b6dd23972003 1654 kind=1 arity=68
 leaf meta 0 "eve.array/cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,8 +23,34 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "vs.core/num-int"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "vs.core/num-not-equals"
+leaf fn 6 "cas!"
+leaf fn 7 " requires an integer-typed array (not supported on :float32/:float64)"
+leaf fn 8 "str"
+leaf fn 9 "\x02:eve/illegal-argument"
+leaf fn 10 "zipmap"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "eve.core/ICounted--vs-t--count"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 ": index out of bounds: "
+leaf fn 17 " for length "
+leaf fn 18 "cons"
+leaf fn 19 "seq-rest"
+leaf fn 20 "vs.interop/java-str"
+leaf fn 21 "\x02:eve/index-out-of-bounds"
+leaf fn 22 "clo-dcc834974bef5cb4"
+leaf fn 23 "eve.array/IEveArray--vs-t--update-elem!"
+leaf fn 24 "vs.core/rt-ptab-call3"
+leaf fn 25 "=="
 inline eve.array/-update-elem!
 inline eve.array/bounds-check!
 inline eve.array/require-atomic!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

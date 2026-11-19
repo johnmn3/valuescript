@@ -3,6 +3,7 @@ name eve.flat.sister/instance->typed-rep
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:95c0b5eb374beccb5277e924f8c32bc2577d094b2f773585cb175d3b199af933 980
 module meta meta.wasm sha256:a75c3e3aa160ac7e542de2824521998c834a6ed20e45cd4d9c5763961f3e6b7a 992 kind=0
+module fn fn.wasm sha256:0deb3753d376deb0b14a02fcd37dec65edb12e878613b17843685fe5ee8aefa0 5051 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/instance->typed-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,11 +20,61 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "string?"
+leaf fn 1 "number?"
+leaf fn 2 "keyword?"
+leaf fn 3 "symbol?"
+leaf fn 4 "boolean?"
+leaf fn 5 "char?"
+leaf fn 6 "clojure.lang/IPersistentCollection"
+leaf fn 7 "vs.core/prog-h-type-object"
+leaf fn 8 "map?"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "get"
+leaf fn 11 "java.lang.Class"
+leaf fn 12 "values-equal"
+leaf fn 13 "\x02:name"
+leaf fn 14 "vs.interop/class-name-of"
+leaf fn 15 "vs.interop/linearize"
+leaf fn 16 "empty?"
+leaf fn 17 "first"
+leaf fn 18 "rest"
+leaf fn 19 "identity"
+leaf fn 20 "vs.core/prog-h-vs-type"
+leaf fn 21 "/"
+leaf fn 22 "clojure.string/includes?"
+leaf fn 23 "vs.core/rt-typed-kind"
+leaf fn 24 "less-than"
+leaf fn 25 "vs.core/prog-h-struct?"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "getName"
+leaf fn 28 "vs.interop/invoke"
+leaf fn 29 "vs.core/rt-map?"
+leaf fn 30 "startsWith"
+leaf fn 31 "clojure.lang."
+leaf fn 32 "eve.flat.sister/flat-rep-hook"
+leaf fn 33 "lookup-value"
+leaf fn 34 "deref"
+leaf fn 35 "eve.flat.source/ISister"
+leaf fn 36 "satisfies?"
+leaf fn 37 "eve.flat.source/ISister--vs-t--sister-type-key"
+leaf fn 38 "vs.core/rt-ptab-call1"
+leaf fn 39 "eve.flat.sister/descriptors"
+leaf fn 40 "\x02:fingerprint"
+leaf fn 41 "eve.flat.source/ISister--vs-t--sister-source"
+leaf fn 42 "eve.flat.source/IFieldSource--vs-t--field-map"
+leaf fn 43 "eve.flat.sister/typed-rep-of"
+leaf fn 44 "eve.deftype-proto.data/ISabpType"
+leaf fn 45 "eve.deftype-proto.data/IEveSio"
+leaf fn 46 "eve.deftype-proto.data/IEveRoot"
+leaf fn 47 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
+leaf fn 48 "eve.flat.sister/field-values"
 inline eve.deftype-proto.data/-sabp-type-key
 inline eve.flat.sister/descriptor
 inline eve.flat.sister/plain-value?
 inline eve.flat.source/-field-map
 inline eve.flat.source/-sister-source
 inline eve.flat.source/-sister-type-key
-layout none
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

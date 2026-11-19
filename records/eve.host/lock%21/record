@@ -3,6 +3,7 @@ name eve.host/lock!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:002dce6d54df2b5de22229d6d09616e8b240d7c1cca50c30e760a3ec4cad5fcc 437
 module meta meta.wasm sha256:9675984d306bb930f8b4e17382161502d10e6a3534a7e6415005602595f2ae7f 757 kind=0
+module fn fn.wasm sha256:c75f8f5ddcdf58b86d5709b7cafb805ada24b1c311fc94064ac960430228706d 2945 kind=1 arity=65
 leaf meta 0 "eve.host/lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +20,32 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-addr"
+leaf fn 1 "vs.core/num-zero?"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-band"
+leaf fn 5 "vs.core/num-ushr"
+leaf fn 6 "eve.host/LOCKS"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "eve.host/locking: no lock slot left"
+leaf fn 10 "\x02:slots"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "eve.host/lock-table"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "mmap/load-i32"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "mmap/cas-i32!"
+leaf fn 19 "vs.core/num-inc"
+leaf fn 20 "vs.core/num-dec"
+leaf fn 21 "vs.thread/worker-id*"
+leaf fn 22 "mmap/i32"
+leaf fn 23 "mmap/i32!"
+leaf fn 24 "mmap/wait-i32"
 inline eve.host/lock-slot
 inline vs.thread/worker-id
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

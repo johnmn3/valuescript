@@ -3,6 +3,7 @@ name eve.mem/copy-region!
 source vendor/eve/src/eve/mem.cljc
 span sha256:967a955adeb7d2727963f21c35b39d41502c8820af9e97d507dfd215e0e2ba51 332
 module meta meta.wasm sha256:029167d669e11b08b616a1344e2bf1a7801eb4f1c91f5e1254044b92c36ab810 927 kind=0
+module fn fn.wasm sha256:b531f7f689f7d881e5ef7e013654656fda984d7a878fe8982e8c0adde5845dcc 957 kind=1 arity=69
 leaf meta 0 "eve.mem/copy-region!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +24,13 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-ptab-call3"
+leaf fn 4 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf fn 5 "vs.core/num-long"
 inline eve.mem/-read-bytes
 inline eve.mem/-write-bytes!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.flat.chunk/searchable-keys?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c7ff8c1a984699e68e3e52b06e803c3ca2966571f656bf79cb2dbfaa3cf5556f 1291
 module meta meta.wasm sha256:afe50fbcb2c3aca242d239ea1b7e4eddf1ee3e09378ec4fb9da9733e225ebddc 1073 kind=0
+module fn fn.wasm sha256:4b1a14c2d31923ca8a0419946c95930bcf771acb6229ee2c9c3a66fac2bac3c4 8604 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/searchable-keys?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,11 +22,47 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:eve.flat.chunk/searchable"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "\x02:vs-lay--1075100881"
+leaf fn 3 "vs.core/rt-slot-ref"
+leaf fn 4 "\x02:plans"
+leaf fn 5 "vs.core/rt-field"
+leaf fn 6 "deref"
+leaf fn 7 "\x02:eve.flat.chunk/none"
+leaf fn 8 "get"
+leaf fn 9 "identical?"
+leaf fn 10 "\x02:b"
+leaf fn 11 "vs.core/num-int"
+leaf fn 12 "aget"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/num-band"
+leaf fn 15 "vs.core/num-ulong"
+leaf fn 16 "=="
+leaf fn 17 "vs.core/num-inc"
+leaf fn 18 "eve.flat-io/varint"
+leaf fn 19 "nth"
+leaf fn 20 "\x02:wide?"
+leaf fn 21 "eve.flat.chunk/parse-column"
+leaf fn 22 "\x02:valid"
+leaf fn 23 "\x02:kind"
+leaf fn 24 "vs.core/num-mul"
+leaf fn 25 "vs.core/num-add"
+leaf fn 26 "eve.flat-io/u32"
+leaf fn 27 "eve.flat-io/u16"
+leaf fn 28 "vs.core/num-le"
+leaf fn 29 "identity"
+leaf fn 30 "vs.core/rt-win-open"
+leaf fn 31 "vs.core/rt-win-q1"
+leaf fn 32 "vs.core/rt-win-q2"
+leaf fn 33 "assoc"
+leaf fn 34 "lookup-value"
+leaf fn 35 "vs.core/prog-h-state-swap-stmt4"
 inline eve.flat-io/u8
 inline eve.flat.chunk/col-parts
 inline eve.flat.chunk/off-at
 inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

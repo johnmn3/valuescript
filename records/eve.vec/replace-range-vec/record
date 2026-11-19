@@ -3,6 +3,7 @@ name eve.vec/replace-range-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:826f62bdb3b14a5851dd9409ca75c634ea7d40b31c03b05de44586a86d1d3d79 496
 module meta meta.wasm sha256:e3b5604b4fb20ba0b61a4b85c68637bea2adb697eea2109b63e4dc06f6840ae0 962 kind=0
+module fn fn.wasm sha256:c8b7b1cec55db379e5d12091ce0cdff764b7fba3095a65671c1bfd336e9e7a0d 683 kind=1 arity=69
 leaf meta 0 "eve.vec/replace-range-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,6 +24,17 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.vec/elem-block-offsets"
+leaf fn 1 "subvec"
+leaf fn 2 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/rt-ptab-call1"
+leaf fn 5 "into"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vec"
+leaf fn 9 "eve.vec/assemble-vec!"
+leaf fn 10 "eve.vec/vec-from-header"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.vec/build-vec
 layout none

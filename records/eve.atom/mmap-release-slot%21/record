@@ -3,6 +3,7 @@ name eve.atom/mmap-release-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5080d74e2a1b13d344d7a2769ed30960aec4a245c2ad0091e1cd3376b88fce7f 309
 module meta meta.wasm sha256:118b27fa7ca12dee8f0798404a7b72805b6d45c75743921d06f2d8d0b70d96e0 833 kind=0
+module fn fn.wasm sha256:256b363c68aa8e9086745ba12dd3deee6bb0a34c70fa16febd5b47e59696b271 1011 kind=1 arity=66
 leaf meta 0 "eve.atom/mmap-release-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +22,17 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 3 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 7 "vs.core/rt-ptab-call3"
+leaf fn 8 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf fn 9 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
 inline eve.atom/worker-slot-offset
 inline eve.mem/-store-i32!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

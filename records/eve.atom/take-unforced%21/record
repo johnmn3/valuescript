@@ -3,6 +3,7 @@ name eve.atom/take-unforced!
 source vendor/eve/src/eve/atom.cljc
 span sha256:50f2e36fb2637a655c212a2ecb8c4c56db6a6add286fa25fb5445421da2b94f5 385
 module meta meta.wasm sha256:69a92105293b94e0b805c5ec8f994df63a7381119b554803b9ecd3019950ecf5 1008 kind=0
+module fn fn.wasm sha256:650a7f68c8762bc892af07a4ffffd5bb876e0c97042f065a3c7f1782da018fa5 813 kind=1 arity=65
 leaf meta 0 "eve.atom/take-unforced!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,13 @@ leaf meta 14 "\x02:private"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:unforced"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "compare-and-set!"
+leaf fn 7 "vals"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

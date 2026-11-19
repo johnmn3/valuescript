@@ -3,6 +3,7 @@ name eve.net.aes/ark
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:61d01ccfed768ab8a2d50c2b85d494cd2c03d51acb18b94aa56f3a44349385fa 40
 module meta meta.wasm sha256:7c81e681115adb063db2a4ebc8600ffae1d499f6a1c3dbf1b25f02a497b7f866 705 kind=0
+module fn fn.wasm sha256:3c015b5a253e83006cb58bc0a18a6a8afef64905f951a8f2381fac9f289da1d5 383 kind=1 arity=66
 leaf meta 0 "eve.net.aes/ark"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,8 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bxor"
+leaf fn 1 "lookup-value"
+leaf fn 2 "mapv"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.hamt-util/accumulate-512
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:618989b3a9f67fad03b7d5056dbe55ef86f626c8fa88fa36108cb725700cbb32 505
 module meta meta.wasm sha256:821e7d41657f18a7a7c6e42bec933c973230685b4066dec6a263978f9c55eb94 773 kind=0
+module fn fn.wasm sha256:76bd76de2086188e448f284e2808debe20fc73b76ccca165568bd7a2ac2693ba 10410 kind=1 arity=68
 leaf meta 0 "eve.hamt-util/accumulate-512"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,10 +22,31 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "aget"
+leaf fn 4 "vs.core/num-band"
+leaf fn 5 "identity"
+leaf fn 6 "eve.hamt-util/xxh3-secret"
+leaf fn 7 "lookup-value"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-bxor"
+leaf fn 10 "vs.core/num-ushr"
+leaf fn 11 "eve.hamt-util/u32-range"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "assoc"
+leaf fn 15 "second"
+leaf fn 16 "first"
+leaf fn 17 "eve.hamt-util/mul128"
+leaf fn 18 "vs.core/rt-drop-own"
+leaf fn 19 "vs.core/num-inc"
+leaf fn 20 "vs.core/num-long"
 inline eve.hamt-util/add64
 inline eve.hamt-util/m32to64
 inline eve.hamt-util/read-u64le
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

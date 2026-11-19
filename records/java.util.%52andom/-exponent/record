@@ -1,0 +1,7 @@
+vs-record 1
+name java.util.Random/-exponent
+source src/java/util/Random.vs
+span sha256:76d021f9a9e9047e9ef1ed52484f510deb6a075710cdd46dedb583dbf5eb57f6 434
+module fn fn.wasm sha256:d55d099769d4c2ab92fc3ba1903ec841cba72c213ea1d37edad489ae9f625366 620 kind=1 arity=65
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

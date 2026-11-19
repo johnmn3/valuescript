@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.String/char-at
+source src/java/lang/String.vs
+span sha256:52418546b27610603b276f76e71f298cb830eec7f8b16f4f67fdaa64c5dee4a3 276
+module fn fn.wasm sha256:3ac72e563fe203e1f216cda0159f7cdc0581433b6500a32a88c81f0129995533 888 kind=1 arity=66
+leaf fn 0 "java.lang.String/units"
+leaf fn 1 "count"
+leaf fn 2 "less-than"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "Index "
+leaf fn 5 " out of bounds for length "
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "nth"
+leaf fn 14 "char"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.deftype-proto.data/slab-desc-pointer-path
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:5729f1ea3ca6704381d2417eb3bb147f4245060719579fca0b8f70155701dc74 201
 module meta meta.wasm sha256:4948ef5a583bc93563f8b9d214ebc08f7d6acdeefcfa9d1f2784b3b27733c188 862 kind=0
+module fn fn.wasm sha256:b67181db23fc997a379039eb27214c58a426c4ed2e55a9c30a593d497eca1859 370 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/slab-desc-pointer-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,8 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 ".slab"
+leaf fn 1 ".desc-pointer"
+leaf fn 2 "str"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

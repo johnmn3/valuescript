@@ -1,0 +1,17 @@
+vs-record 1
+name eve.deftype-proto.alloc/release-mask!
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+module fn fn.wasm sha256:643b4bf41762c9418db1ec65b3f6480d53c87490f07535ffbf489df512022ad2 1186 kind=1 arity=67
+leaf fn 0 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/num-band"
+leaf fn 5 "vs.core/num-uint"
+leaf fn 6 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 7 "vs.core/rt-ptab-fn"
+leaf fn 8 "apply"
+leaf fn 9 "=="
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

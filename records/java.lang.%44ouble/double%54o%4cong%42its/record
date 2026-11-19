@@ -1,0 +1,25 @@
+vs-record 1
+name java.lang.Double/doubleToLongBits
+source src/java/lang/Double.vs
+span sha256:f2886af895d0a0a85c8564b5942cce11b0dcf7569d2f083a7b2fb119c52e8bd6 170
+module fn fn.wasm sha256:e296c28ade4a6ec984051294d1f95929bcdc7a9973934d78e0b12680e7c225b8 1441 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "class "
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 " cannot be cast to class "
+leaf fn 4 "java.lang.Number"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.ClassCastException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "java.lang.Double/double-limbs"
+leaf fn 13 "nth"
+leaf fn 14 "java.lang.Number/two32"
+leaf fn 15 "lookup-value"
+leaf fn 16 "less-than"
+leaf fn 17 "vs.core/rt-lng-bits"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

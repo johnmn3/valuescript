@@ -2,7 +2,35 @@ vs-record 1
 name eve.host/field
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:9175496c2d4a28ecef1bee47dff0dc8d0823e6d14201c8922ad6de27926a8b6a 213
+module meta meta.wasm sha256:91e2f9617b8938d03312ebdd43200542d933583b63080f5471e607c067a9dd69 442 kind=0
+module meta.1 meta.1.wasm sha256:b8ccefa3c0ebc8e6d847edcdbb25470a69011cb9cd2e2ffa011f492c3c604935 932 kind=0
+module meta.2 meta.2.wasm sha256:91e2f9617b8938d03312ebdd43200542d933583b63080f5471e607c067a9dd69 442 kind=0
+module meta.3 meta.3.wasm sha256:1e22d8627de087755fd7ce89e616cfd33206325a95c74e839ce806603256049a 449 kind=0
 module fn fn.wasm sha256:3ccc02956efcb605bccf56b766414bc3fb46748630640edea2519850a8ca060d 624 kind=1 arity=68
+leaf meta 0 "eve.host/field"
+leaf meta 1 "make-fn-value"
+leaf meta.1 0 "eve.host/field"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.host"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01field"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01x"
+leaf meta.1 10 "\x01f"
+leaf meta.1 11 "list"
+leaf meta.1 12 "\x02:doc"
+leaf meta.1 13 "(field x f): the value of field f of x, a type's instance: (.-f x) (eve.host's name for a field read; on jank the\x0a   completion's read by name)."
+leaf meta.1 14 "zipmap"
+leaf meta.1 15 "merge"
+leaf meta.1 16 "\x02:macro"
+leaf meta.1 17 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.host/field"
+leaf meta.2 1 "make-fn-value"
+leaf meta.3 0 "eve.host/field"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
 leaf fn 0 ".-"
 leaf fn 1 "name"
 leaf fn 2 "str"

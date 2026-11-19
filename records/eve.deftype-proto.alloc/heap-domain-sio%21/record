@@ -3,6 +3,7 @@ name eve.deftype-proto.alloc/heap-domain-sio!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:034949c375f6fc190bae17b173b91aacf33e9bdc49e9660a8b7ac0775757ccd8 815
 module meta meta.wasm sha256:f6aae2c05d0eae97dd98f9cac4a8663f9a367fa001a198369e0290304683d400 1303 kind=0
+module fn fn.wasm sha256:61c75f9577a0a652c856efc6cd0648b01823d06a980ec37021d1ce8a31065370 1140 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/heap-domain-sio!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,6 +26,19 @@ leaf meta 18 "\x01opts"
 leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:capacities"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "get"
+leaf fn 5 "\x02:coalesc-descriptors"
+leaf fn 6 "\x02:mem-budget"
+leaf fn 7 "eve.deftype-proto.alloc/host-slab"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:heap-domain-sio!"
+leaf fn 11 "assoc"
+leaf fn 12 "eve.deftype-proto.alloc/make-jvm-heap-slab-ctx"
 inline eve.deftype-proto.alloc/host-op
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

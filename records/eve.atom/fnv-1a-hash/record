@@ -3,6 +3,8 @@ name eve.atom/fnv-1a-hash
 source vendor/eve/src/eve/atom.cljc
 span sha256:72b923a45b8fd8b845350c5e7e15177eca494b560329d810629a490bcc85a180 159
 module meta meta.wasm sha256:3095a4bc39ca5a2ed336ce07031a2fe7cb8ad2ad5a0ff8ed088ff296f8c7719a 695 kind=0
+module fn fn.wasm sha256:4c10b212d416368286c1283fa137789a644b0f53387f121e4b6f0cd30819536e 693 kind=1 arity=65
+module clo-d334fef2c96c11ba clo-d334fef2c96c11ba.wasm sha256:313353ee5f45afb17c5a0148ea729a6321a16854e619c5369f8ee4ff06c30fcf 708 kind=1 cid=clo-d334fef2c96c11ba capc=3 argc=0 arity=67
 leaf meta 0 "eve.atom/fnv-1a-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,6 +20,16 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-bfb61efe1d6d6f71"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-uint"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "eve.encoding/utf16-units"
+leaf fn 5 "reduce"
+leaf clo-d334fef2c96c11ba 0 "reset!"
+leaf clo-d334fef2c96c11ba 1 "clo-f61b1865c2d9efe9"
+leaf clo-d334fef2c96c11ba 2 "clo-474de94953f003f8"
+leaf clo-d334fef2c96c11ba 3 "try-runtime"
 inline eve.int32/i32
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

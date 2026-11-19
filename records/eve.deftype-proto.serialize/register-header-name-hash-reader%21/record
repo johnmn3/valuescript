@@ -3,6 +3,7 @@ name eve.deftype-proto.serialize/register-header-name-hash-reader!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:036166edc7dd5556778a710879ca9381d85db8d9951ecc58028d266029e69602 148
 module meta meta.wasm sha256:3d67d59b1de3e895062c9e8a1333afa0528585cde92d2a5ac259edfdb54888f6 832 kind=0
+module fn fn.wasm sha256:6303355b6d6387012b254d0296a03983a02c2a7b8c3bc306c580c6784d049515 418 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/register-header-name-hash-reader!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,8 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/header-name-hash-reader"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

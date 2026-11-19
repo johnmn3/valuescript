@@ -3,6 +3,7 @@ name eve.atom/global-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:a33aaea9591e63b9894c844d5be738aa449ef2604f4c72f642ba56b74d4eb3a1 196
 module meta meta.wasm sha256:ef48e53e0842bd9ac481d028902a76250f008dba6e3bce46244de12a52194293 795 kind=0
+module fn fn.wasm sha256:f366189917fc2f54c2ce90a2ce5dbb4a85d33eb17cd89a0d37a79b8152cfc3e3 524 kind=1 arity=64
 leaf meta 0 "eve.atom/global-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,9 @@ leaf meta 11 "list"
 leaf meta 12 "zipmap"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.atom/*global-atom-instance*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.atom/last-atom-domain"
+leaf fn 3 "deref"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

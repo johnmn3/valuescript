@@ -3,6 +3,7 @@ name eve.array/collect-retire-diff-offsets
 source vendor/eve/src/eve/array.cljc
 span sha256:a30fa5069241fcdf1b7bf15bd8024e5d22c286cfd767a0be030bff29faeec0de 408
 module meta meta.wasm sha256:c7a46503b1366d5355c587eda2422a114483313469385b35313cbe941f3874b8 823 kind=0
+module fn fn.wasm sha256:1b89a1f3e4aea56242ae2ed0d21b043b9e95a25bf635549889109bfa60cb7e93 1066 kind=1 arity=66
 leaf meta 0 "eve.array/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +21,17 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "vs.core/prog-h-vs-type"
+leaf fn 4 "eve.array/EveArray"
+leaf fn 5 "vs.core/prog-h-type-key"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "=="
+leaf fn 8 "some?"
+leaf fn 9 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 10 "vs.core/num-not-equals"
 inline eve.deftype-proto.data/-root-header-off
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

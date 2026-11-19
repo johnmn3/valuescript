@@ -3,6 +3,7 @@ name eve.net.bignum/shr1
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:615653fa3155477d4e54d1fee436ee1e2a4a7a9b43381a9655d7804c97de260c 149
 module meta meta.wasm sha256:dc614c18167c4d9103079f14058a7d870d788a5aef5a66aa718162cd648f114f 699 kind=0
+module fn fn.wasm sha256:5b8a790e7b0eb2a76ee633f423c8924e61b2124a5cf53cd08f2e6aaf84aaf17b 872 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/shr1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,15 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-e6f375c247d1d1a9"
+leaf fn 1 "map-indexed"
+leaf fn 2 "vec"
+leaf fn 3 "vector?"
+leaf fn 4 "into"
+leaf fn 5 "seq"
+leaf fn 6 "peek"
+leaf fn 7 "vs.core/num-zero?"
+leaf fn 8 "pop"
 inline eve.net.bignum/norm
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

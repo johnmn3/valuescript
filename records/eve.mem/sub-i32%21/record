@@ -3,6 +3,7 @@ name eve.mem/sub-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:3825d4a51b6edc8dac15cabac1eab16ce636b4c1fa511f33105f21d4e44622c4 79
 module meta meta.wasm sha256:0a20e92f13dae24445acacf111d33a295232802bf8a74116ecc55816fe3009de 671 kind=0
+module fn fn.wasm sha256:81117fdb5f70b85520d5abae2a99b35dca7da861adc512ec86fe7d0ef8725c1a 420 kind=1 arity=67
 leaf meta 0 "eve.mem/sub-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,6 +19,9 @@ leaf meta 11 "\x01delta"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.mem/IMemRegion--vs-t--sub-i32!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call3"
 inline eve.mem/-sub-i32!
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

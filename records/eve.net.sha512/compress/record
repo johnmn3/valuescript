@@ -3,6 +3,7 @@ name eve.net.sha512/compress
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:716434914d310ca9c24c12016596de5cbea261baff05f3d4ba0eaf3484710fa5 612
 module meta meta.wasm sha256:00de2b1d0f246a5d468a2fa30835fb2ec11847e4decebcea51bda5762501e809 719 kind=0
+module fn fn.wasm sha256:5579466c98b1204dc9a752cc3b030fb3a230b5fd2cb58dc03754ffd5075eda17 677 kind=1 arity=66
 leaf meta 0 "eve.net.sha512/compress"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,12 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-ff0a0837c7f08c22"
+leaf fn 1 "range"
+leaf fn 2 "reduce"
+leaf fn 3 "nth"
+leaf fn 4 "eve.net.u64/add"
+leaf fn 5 "make-fn-value"
+leaf fn 6 "mapv"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

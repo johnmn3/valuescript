@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.lang.Murmur3/symbol-hasheq
+source src/clojure/lang/Murmur3.vs
+span sha256:6e56d22d78fda831166794c39b546ca9f95e3424c4bf68c85b78a7693ed8e0db 201
+module fn fn.wasm sha256:af8e8c0d2591f7283c8f884486a39ac660d63a220dfb40917cc734d3927fbec5 842 kind=1 arity=66
+leaf fn 0 "clojure.lang.Murmur3/hashUnencodedChars"
+leaf fn 1 "java.lang.Object/string-hash"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

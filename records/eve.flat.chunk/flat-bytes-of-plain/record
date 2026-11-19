@@ -3,6 +3,7 @@ name eve.flat.chunk/flat-bytes-of-plain
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:584dcb5e29fa08a016b290dcd4b8ef63ce66111da76411551d44d1c2ea8e4773 473
 module meta meta.wasm sha256:8a86277d0c28a792ac3ea9125e25b297335d8e8ef8c06b157b9e8a4712193f97 1116 kind=0
+module fn fn.wasm sha256:a93fcd52b95097cfe023542914ec3f31972876eba4887c95f25662379e03516f 357 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/flat-bytes-of-plain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,6 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.codec/value->eve-bytes"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

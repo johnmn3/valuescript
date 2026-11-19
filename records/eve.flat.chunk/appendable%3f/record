@@ -3,6 +3,7 @@ name eve.flat.chunk/appendable?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:aba16938dda4f54d3fa6496697aa668e6841319043cf7274426b1ddd3c236533 289
 module meta meta.wasm sha256:7031ed95fd9f6999b97c8ec2f8b76d4df6800dfc5f349ce52b527efda55250d0 899 kind=0
+module fn fn.wasm sha256:e467611dd1703c9b31fc3ecbd0d2449818eba63d614b655a024256e4a4db7d80 702 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/appendable?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,10 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.flat.chunk/rep-has-map?"
+leaf fn 1 "clo-c995935d3d8cb42a"
+leaf fn 2 "vs.core/rt-setof-own"
+leaf fn 3 "eve.flat.chunk/rep-symbols"
+leaf fn 4 "every?"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

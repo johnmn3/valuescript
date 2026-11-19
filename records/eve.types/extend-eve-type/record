@@ -3,6 +3,7 @@ name eve.types/extend-eve-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:026b27cfc059bb63f016f04d7f29c9bac576151849527fc084306c6c68b4d956 73
 module meta meta.wasm sha256:452850224ef25e30441b618eee1bded111d2e472d1f1b4c36c40ae85505710f4 718 kind=0
+module fn fn.wasm sha256:a98179d7470b89aace20c73db86639210cf83cf191645362b60781ed7597066d 368 kind=1 arity=65
 leaf meta 0 "eve.types/extend-eve-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,6 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.sio/extend-eve-type"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

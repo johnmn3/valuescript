@@ -3,6 +3,7 @@ name eve.map/key-bytes-match?
 source vendor/eve/src/eve/map.cljc
 span sha256:986da03c6ad1622393f8ecf369d2fb87b1ee56ab2cae3ba23a5bc3977895c041 258
 module meta meta.wasm sha256:beb15f59ad0c8531bc54a39fea50c635fda56a2c564fdef485337aea9e5a106a 841 kind=0
+module fn fn.wasm sha256:ec1e5bc8d5141aef19f51271c215f59e8a8d68ee2aabe36340aa7c39e13ee94b 1480 kind=1 arity=68
 leaf meta 0 "eve.map/key-bytes-match?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,6 +24,13 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "eve.deftype-proto.alloc/node-i32"
+leaf fn 2 "alength"
+leaf fn 3 "=="
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "eve.deftype-proto.alloc/node-bytes-equal?"
+leaf fn 6 "vs.core/num-long"
 inline eve.map/bytes-length
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.atom/transfer-fn
 source vendor/eve/src/eve/atom.cljc
 span sha256:e985ac9e30036aa5ffdd66e833b6ce40ccc5a582f3285890048105914ca5e0ed 829
 module meta meta.wasm sha256:d60841367a23233dede50aebc54e18b2b29547eed55e65fe0c1b699b61a0c253 1045 kind=0
+module fn fn.wasm sha256:324bc951766a4fcfd36e07f8bd2fcee50fd3cfd8b42ef46995789bd4d91aed38 916 kind=1 arity=65
 leaf meta 0 "eve.atom/transfer-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,16 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "clo-2cb36da6e291503f"
+leaf fn 1 "clo-e05a8dec63968c1f"
+leaf fn 2 "try-runtime"
+leaf fn 3 "deref"
+leaf fn 4 "swap!: the :zip foreign policy needs "
+leaf fn 5 ", which is not on the classpath"
+leaf fn 6 "str"
+leaf fn 7 "\x02:eve.flat.transfer/not-built"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

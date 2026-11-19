@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.TimeZone/-offset-id
+source src/java/util/TimeZone.vs
+span sha256:386149f63cb6ddbe034c82a2db31b63bf80825d202084c208bf3cec544c18276 263
+module fn fn.wasm sha256:f97048bc81993778ecbde2b71978f8d9eae4ba074a8d4960f790abed954f8aed 1563 kind=1 arity=65
+leaf fn 0 "number-negative?"
+leaf fn 1 "java.util.TimeZone/-hour"
+leaf fn 2 "lookup-value"
+leaf fn 3 "quot"
+leaf fn 4 "mod"
+leaf fn 5 "GMT"
+leaf fn 6 "-"
+leaf fn 7 "+"
+leaf fn 8 "str"
+leaf fn 9 "count"
+leaf fn 10 "0"
+leaf fn 11 ":"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

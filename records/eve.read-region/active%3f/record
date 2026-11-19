@@ -3,6 +3,7 @@ name eve.read-region/active?
 source vendor/eve/src/eve/read_region.cljc
 span sha256:0bb5d5497b49759ecd2d6761ca5f66c14ab93b37bbe1b15909372c32456d85a4 71
 module meta meta.wasm sha256:43032c104a6a89138e18890774586d57685eb1044e8c229a3143429bbbc30830 707 kind=0
+module fn fn.wasm sha256:bd6d5486cc8e2fcecaf75bbca6eb216b87688e182c8c0040be9960aa63af2730 388 kind=1 arity=64
 leaf meta 0 "eve.read-region/active?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,8 @@ leaf meta 11 "list"
 leaf meta 12 "zipmap"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.read-region/*region*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "some?"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

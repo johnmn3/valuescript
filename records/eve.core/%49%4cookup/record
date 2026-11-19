@@ -6,11 +6,6 @@ module value value.wasm sha256:1a077a90ec4a1c4062deba5ce731a30873a74274874ef8820
 module meta meta.wasm sha256:8cbd4d937a383113edccf0846754c92f9ae850243739f28eac2776622eea10c0 403 kind=0
 module meta.1 meta.1.wasm sha256:2740ab64f40eed79dad6c761dd22280a6d0e2e4495030577952b3f7116c54afb 663 kind=0
 module meta.2 meta.2.wasm sha256:2841f20007e8652edea7e0904de60cc488eb5bccb180e25d9915a35d71df3d12 649 kind=0
-module value.1 value.1.wasm sha256:efc9100f7255818c1a6c8dea20ad0a62c1eec9874d00f9cf451928d2fe7a83ff 413 kind=2 fname=eve.core%2f%49%4cookup--vs-t--lookup
-module meta.3 meta.3.wasm sha256:c4124d3857f22652d3b948c21fb072d2252ed57dc68b0e583af820d7774a2351 417 kind=0
-module meta.4 meta.4.wasm sha256:1c90acb3b38e7345c30111eb807888fe8a43d7578ae21d63f6d28ae6cbe99f74 595 kind=0
-module meta.5 meta.5.wasm sha256:65966aea786fb14d5f5932eeba3d1229377621600a14b2de5e2c9a89d7a16a6b 456 kind=0
-module meta.6 meta.6.wasm sha256:fe472abc025c896481e7c0e5508c780fce3a6f4e9404c63711ed59cf92cf9f74 693 kind=0
 leaf value 0 "eve.core/ILookup"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,39 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.core/ILookup--vs-t--lookup"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.core/ILookup--vs-t--lookup"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.core/ILookup--vs-t--lookup"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-2c1d5f4a854088e8"
-leaf meta.4 3 "clo-012f02872ee6e4bc"
-leaf meta.4 4 "cons"
-leaf meta.4 5 "make-arity-fn"
-leaf meta.4 6 "aset"
-leaf meta.5 0 "eve.core/ILookup"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-lookup"
-leaf meta.5 3 "eve.core/ILookup--vs-t--lookup"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.core/-lookup"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.core"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-lookup"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "\x01a1__"
-leaf meta.6 11 "\x01a2__"
-leaf meta.6 12 "list"
-leaf meta.6 13 "merge"
-leaf meta.6 14 "vs.core/prog-h-def-meta!"
 inline eve.core/ILookup--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,7 @@
+vs-record 1
+name clojure.lang.Murmur3/hash-combine
+source src/clojure/lang/Murmur3.vs
+span sha256:fdd1eed47294ae10b7df149244477acedc727130aa847b223a167dd50cce1bf1 238
+module fn fn.wasm sha256:2a833264ed2635af134f3f9c5432d7cfc51caefd293c49add4ce6fb7d1357d16 586 kind=1 arity=66
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

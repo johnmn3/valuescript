@@ -3,6 +3,7 @@ name eve.deftype.registry/lookup-type
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:22907548f06e585790279e2a8e23bf11bf5881b3fc17b5b92fe8abfd195f7893 130
 module meta meta.wasm sha256:41356ecec63356afd75044f1c6f233fa6882dec3adf55fa45a38558a302d8317 787 kind=0
+module fn fn.wasm sha256:b82c3ff6028d17a4b7626ee31bf50ce923cffdb82a01b967ccba4b7ad5b7bdc6 408 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/lookup-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,9 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype.registry/registry"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

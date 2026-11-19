@@ -3,6 +3,7 @@ name eve.thread-host/ships-closures?
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:8b82e54c2fe98d390c9c9d87cf78f71eb09de4abee3e25a7e044811db9b78cb2 30
 module meta meta.wasm sha256:0b5b498cbb067f7b764af2f717761afa60256eb67037a3725f700c5686a30ced 642 kind=0
+module fn fn.wasm sha256:f38b9f5cb9935894ee823604ff3842f24aa9eff9ad6cdabe8762c48a7792dc4b 329 kind=1 arity=64
 leaf meta 0 "eve.thread-host/ships-closures?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

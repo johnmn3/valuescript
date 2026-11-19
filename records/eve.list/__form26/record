@@ -2,24 +2,25 @@ vs-record 1
 name eve.list/__form26
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
-module meta meta.wasm sha256:520aa89a3590c287e65ffe1061bce21cac367cb5e50472bf3e7477f1f9a0d73a 782 kind=0
-leaf meta 0 "eve.list/list-from-header"
+module meta meta.wasm sha256:cca9993fbfdd908d5c75a56e99a54590cd83f6dc77e951c050419e960da9f9ee 782 kind=0
+leaf meta 0 "eve.list/eve-list"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
 leaf meta 3 "eve.list"
 leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
-leaf meta 6 "\x01list-from-header"
+leaf meta 6 "\x01eve-list"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "Reconstruct an EveList from an existing header offset."
+leaf meta 9 "Create an Eve list from a collection (reversed, as cons-list)."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01header-off"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01sio"
 leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-inline eve.list/EveList--vs-new
+inline eve.list/default-sio
+inline eve.list/empty-list
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

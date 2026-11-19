@@ -3,6 +3,7 @@ name eve.flat.chunk/repack
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b7cc266e898365be9bb38c848dda10ff370d75014ca07a241ce7370ce8d2813a 162
 module meta meta.wasm sha256:f818b2547ed2491d8057d98cef1472c212ae36756ea26b516de5b82cf490bddb 858 kind=0
+module fn fn.wasm sha256:391278cd302811110137d9f1ba84492b9c7cec6498fc2fc0b1b02964b8ccb6ec 571 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/repack"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,12 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.flat.chunk/scan"
+leaf fn 4 "eve.flat.chunk/build-chunk"
+leaf fn 5 "eve.flat.chunk/open"
 inline eve.flat.chunk/-rep
 inline eve.flat.chunk/pack-rep
 layout none

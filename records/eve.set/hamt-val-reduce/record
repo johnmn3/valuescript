@@ -3,6 +3,7 @@ name eve.set/hamt-val-reduce
 source vendor/eve/src/eve/set.cljc
 span sha256:d87654562d616113494b9586a97f3e07160bdfbab7aa1f4db299070e1b9bfb95 1598
 module meta meta.wasm sha256:1bc0f11e08a7538da0bd8c9db313128c139bac322e03001f5235410bd5739a84 703 kind=0
+module fn fn.wasm sha256:5a48f93506af9817504b238dbb605f74b01527f724e0ece3707f1c8ec6d254b3 21216 kind=1 arity=68
 leaf meta 0 "eve.set/hamt-val-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,11 +20,43 @@ leaf meta 12 "\x01init"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "=="
+leaf fn 3 "number?"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "vs.core/num-band"
+leaf fn 9 "mmap/u8"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 11 "vs.core/num-int"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.core/num-zero?"
+leaf fn 14 "mmap/load-i32"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 16 "vs.core/num-long"
+leaf fn 17 "vs.core/num-ushr"
+leaf fn 18 "vs.core/num-sub"
+leaf fn 19 "vs.core/num-ulong"
+leaf fn 20 "eve.set/NODE_HEADER_SIZE"
+leaf fn 21 "vs.core/num-ge"
+leaf fn 22 "reduced?"
+leaf fn 23 "byte-array"
+leaf fn 24 "vs.core/num-lt"
+leaf fn 25 "vs.core/num-ubyte"
+leaf fn 26 "aset"
+leaf fn 27 "vs.core/num-inc"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 29 "eve.codec/eve-bytes->value"
+leaf fn 30 "eve.set/hamt-val-reduce"
+leaf fn 31 "eve.set/COLLISION_HEADER_SIZE"
 inline eve.hamt-util/popcount32
 inline eve.set/deserialize-val-bytes
 inline eve.set/values-start-off
 inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

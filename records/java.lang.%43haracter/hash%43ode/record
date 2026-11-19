@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.Character/hashCode
+source src/java/lang/Character.vs
+span sha256:dfa475feaa4a043c05517916dfa0e37a6cf66ca31c0e543217762d436d7984b0 26
+module fn fn.wasm sha256:5cc3eb58d1a7365d35b35b9b7afdf7dade45de765a2d91e0d6e0863129b3da66 1155 kind=1 arity=65
+leaf fn 0 "char?"
+leaf fn 1 "int"
+leaf fn 2 "string?"
+leaf fn 3 "number?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.NullPointerException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "class "
+leaf fn 11 "vs.interop/class-name-of"
+leaf fn 12 " cannot be cast to class java.lang.Character"
+leaf fn 13 "str"
+leaf fn 14 "java.lang.ClassCastException"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,25 +2,8 @@ vs-record 1
 name eve.list/empty-list
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
-module meta meta.wasm sha256:15e5435cb39270ad144546f477c28a782d0bb364ce2559bbff08ad92efaf7d5b 814 kind=0
 module fn fn.wasm sha256:7d663ca8d3731dfcc44a8cd637d81e995356191c01e4ed09c08688fd0047cd31 786 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:5dae5f5c31688342c21fa384315a1b67b2e78f27ec66cb97a62f98e1dee61f4a 515 kind=1 arity=65
-leaf meta 0 "eve.list/empty-list"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.list"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01empty-list"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create an empty Eve list.\x0a   0-arity: uses platform default sio (fresh heap domain on JVM).\x0a   1-arity: explicit sio."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
@@ -33,6 +16,5 @@ leaf fn 8 "eve.list/empty-list"
 leaf fn.1 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "eve.list/make-list"
-inline eve.list/default-sio
 layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

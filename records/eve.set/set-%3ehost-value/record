@@ -3,6 +3,7 @@ name eve.set/set->host-value
 source vendor/eve/src/eve/set.cljc
 span sha256:498976f1a13f9164a5486ea501653dcc397a2952f9f09b8842cdfe625b50e95c 301
 module meta meta.wasm sha256:4470024faa1fc66a304f586226cc6e2a9e1ba493daac3d3841b448007cd83ab7 906 kind=0
+module fn fn.wasm sha256:a5b610d4806971e9900a546a7ec235f275832d226578c1ba8118641135fee980 4271 kind=1 arity=66
 leaf meta 0 "eve.set/set->host-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,24 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.set/SABSETROOT_CNT_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "number?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "mmap/load-i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "identity"
+leaf fn 12 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
+leaf fn 13 "nth"
+leaf fn 14 "clo-0ce7ec467726fef7"
+leaf fn 15 "vs.core/rt-setof-own"
+leaf fn 16 "eve.set/hamt-val-reduce"
+leaf fn 17 "vs.core/num-ushr"
 inline eve.set/read-set-header
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.crypto/sha512
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:1d1aacef557328f4e792f511d94696611d8e03260077e8efce7b0944e5c5c941 72
 module meta meta.wasm sha256:895da41eaefa9cf5cda8f661f923495257b177415ade1517969291d58057b6ed 722 kind=0
+module fn fn.wasm sha256:a604bd5f63d08fe0e581149f565ab050c15c297754ba513ca30bcf130cfc5651 418 kind=1 arity=65
 leaf meta 0 "eve.crypto/sha512"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,10 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "eve.net.sha512/H0"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.net.sha512/digest"
 inline eve.net.portable-crypto/sha512
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

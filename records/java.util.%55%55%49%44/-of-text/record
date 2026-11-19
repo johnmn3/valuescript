@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.UUID/-of-text
+source src/java/util/UUID.vs
+span sha256:8b33130a9955894ae4c936e9aa235953dda2fc9c7b70e01a1ee3d7ae7dbd2564 61
+module fn fn.wasm sha256:614835483c04bba502d2976d0286e358f438ebc78b771b7cc42814189db5732f 431 kind=1 arity=65
+leaf fn 0 "\x02:uuid"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.util.UUID"
+leaf fn 4 "assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

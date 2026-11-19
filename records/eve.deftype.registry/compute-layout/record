@@ -3,6 +3,7 @@ name eve.deftype.registry/compute-layout
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:ca5606ffedc51c03bf4dcc6e17f7f7bcbbb4cfca1f3847f2ca5acc5ae408da84 1148
 module meta meta.wasm sha256:5c6727c872f39652492b09847a0887b427787066241b3edb3bc3d5c5f63ba98b 903 kind=0
+module fn fn.wasm sha256:81b46ce2fa04fe5083d43aca418cc02540b81f0892595dc520038aff04c1d90a 4117 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/compute-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,6 +20,35 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "empty?"
+leaf fn 1 "\x02:fields"
+leaf fn 2 "\x02:total-size"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "\x02:host"
+leaf fn 5 "first"
+leaf fn 6 "\x02:type-class"
+leaf fn 7 "get"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "rest"
+leaf fn 10 "conj"
+leaf fn 11 "\x02:eve-type"
+leaf fn 12 "\x02:type-hint"
+leaf fn 13 "\x02:int8"
+leaf fn 14 "\x02:uint8"
+leaf fn 15 "\x02:int16"
+leaf fn 16 "\x02:uint16"
+leaf fn 17 "\x02:int32"
+leaf fn 18 "\x02:uint32"
+leaf fn 19 "\x02:float32"
+leaf fn 20 "\x02:float64"
+leaf fn 21 "\x02:serialized"
+leaf fn 22 "vs.core/num-mod"
+leaf fn 23 "vs.core/num-zero?"
+leaf fn 24 "vs.core/num-sub"
+leaf fn 25 "vs.core/num-add"
+leaf fn 26 "\x02:offset"
+leaf fn 27 "\x02:size"
+leaf fn 28 "assoc"
 inline eve.deftype.registry/field-size
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

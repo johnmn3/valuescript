@@ -3,6 +3,7 @@ name eve.flat.chunk/scalar-len
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2b95cd0c0c023b7399ba2fa24c9df9cfe81a69ede1082d8106d6b596b9490dfc 878
 module meta meta.wasm sha256:9a4ad5175d132792ebdf23ff122276be3a8751907925cee2d0eb64e88d7ea1d7 831 kind=0
+module fn fn.wasm sha256:8acf58ff1257272aa10a3205f7c4edc77c9770f7beacfcdf960c0e5b946a8111 8029 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/scalar-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +22,27 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-int"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "vs.core/num-band"
+leaf fn 5 "vs.core/num-ulong"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "eve.flat-io/u32"
+leaf fn 10 "eve.flat-io/varint"
+leaf fn 11 "nth"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "flat chunk: a scalar tag this reader does not size"
+leaf fn 14 "\x02:type"
+leaf fn 15 "\x02:eve.flat.chunk/bad-tag"
+leaf fn 16 "\x02:tag"
+leaf fn 17 "\x02:offset"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "ex-info"
+leaf fn 20 "throw-error"
 inline eve.flat-io/u8
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

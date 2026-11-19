@@ -3,6 +3,7 @@ name eve.deftype-proto.serialize/stored-piece!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:e89caa00ba35a377d0e103a36affa203cfe47d645210fa902e296479d809596f 135
 module meta meta.wasm sha256:38deff910af298d14f9b7acd62d680506d3798e4157d63f2799a277bed70e894 794 kind=0
+module fn fn.wasm sha256:5cf967af265b3c7c2ddac6aeeac7bbca7491fa31ba8e73ebc5612783eb5944e9 555 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/stored-piece!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,8 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.deftype-proto.serialize/stored-piece-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

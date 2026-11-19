@@ -1,0 +1,40 @@
+vs-record 1
+name eve.flat.chunk/plain-non-handle?
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:8b341e60ea1e426f31dd18f0e6bb75e7357688b620d2f499963b16861502f3a0 318
+module fn fn.wasm sha256:278a6487cac49bce117ce9818af310e0965e425a57e84df932c643fc8fdfd963 3114 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "number?"
+leaf fn 2 "keyword?"
+leaf fn 3 "symbol?"
+leaf fn 4 "boolean?"
+leaf fn 5 "char?"
+leaf fn 6 "clojure.lang/IPersistentCollection"
+leaf fn 7 "vs.core/prog-h-type-object"
+leaf fn 8 "map?"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "get"
+leaf fn 11 "java.lang.Class"
+leaf fn 12 "values-equal"
+leaf fn 13 "\x02:name"
+leaf fn 14 "vs.interop/class-name-of"
+leaf fn 15 "vs.interop/linearize"
+leaf fn 16 "empty?"
+leaf fn 17 "first"
+leaf fn 18 "rest"
+leaf fn 19 "identity"
+leaf fn 20 "vs.core/prog-h-vs-type"
+leaf fn 21 "/"
+leaf fn 22 "clojure.string/includes?"
+leaf fn 23 "vs.core/rt-typed-kind"
+leaf fn 24 "less-than"
+leaf fn 25 "vs.core/prog-h-struct?"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "getName"
+leaf fn 28 "vs.interop/invoke"
+leaf fn 29 "vs.core/rt-map?"
+leaf fn 30 "startsWith"
+leaf fn 31 "clojure.lang."
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

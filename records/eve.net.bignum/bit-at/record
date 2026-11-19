@@ -3,6 +3,7 @@ name eve.net.bignum/bit-at
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a56e637e09c4d7542799832b6049251db2e080a3de0fe4da05d91852db34d7e3 198
 module meta meta.wasm sha256:826c8ba66e0d6c3127b47eec641cc5dfaa3f57d83696ad48651e881d12797f6a 766 kind=0
+module fn fn.wasm sha256:dc708bbe778787489fd1f271ab7a836b03f0d7ee1378a2e29357cd3473d6d621 694 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/bit-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,10 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "vs.core/num-quot"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-mod"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

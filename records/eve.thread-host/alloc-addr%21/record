@@ -3,6 +3,7 @@ name eve.thread-host/alloc-addr!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:ef90df7b629b9f676c0fde701fdd1d1ec1dc30b00db4ad7ff4bcc30b8511c772 53
 module meta meta.wasm sha256:fe831df8878a0d4cd2de10379dde9b099fb7cf17f7929d4d835644fed44b32b8 693 kind=0
+module fn fn.wasm sha256:eda3d748a033a4eeec5000e50d247be91c44a0cef2d0acb32298da8189b1778e 427 kind=1 arity=64
 leaf meta 0 "eve.thread-host/alloc-addr!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +18,9 @@ leaf meta 10 "zipmap"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread-host/window"
+leaf fn 1 "lookup-value"
+leaf fn 2 "mmap/add-i32!"
+leaf fn 3 "vs.core/num-inc"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

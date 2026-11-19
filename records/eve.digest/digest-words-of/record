@@ -3,6 +3,7 @@ name eve.digest/digest-words-of
 source vendor/eve/src/eve/digest.cljc
 span sha256:a5d9326667f564da4f96171584e9a0d1339b448b0c22b15a6298b2fa1ae92874 390
 module meta meta.wasm sha256:c1af39e870611f7377457fee4678ee5be1b0eecd26687e4da8d9f7ed6dfd203d 1039 kind=0
+module fn fn.wasm sha256:7bf1f8b4928a0f743c067421204815da7fd294168617bd01034c8d648e12e8f3 356 kind=1 arity=65
 leaf meta 0 "eve.digest/digest-words-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,6 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.digest/compute-digest"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

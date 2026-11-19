@@ -1,0 +1,23 @@
+vs-record 1
+name java.nio.charset.cjk/iso2022jp-encode
+source src/java/nio/charset/cjk.vs
+span sha256:cefb2bb1b3452b4b1a715d8909b9311895a0c8dc47afdbfb4960ffc44783d385 704
+module fn fn.wasm sha256:bfc6d0f0cbf9d4e78426cb82a83225596159fbcb9a7e699ed332994e2989f17c 2361 kind=1 arity=65
+leaf fn 0 "int"
+leaf fn 1 "lookup-value"
+leaf fn 2 "seq"
+leaf fn 3 "mapv"
+leaf fn 4 "empty?"
+leaf fn 5 "bytes"
+leaf fn 6 "byte"
+leaf fn 7 "conj"
+leaf fn 8 "apply"
+leaf fn 9 "first"
+leaf fn 10 "greater-or-equal"
+leaf fn 11 "less-or-equal"
+leaf fn 12 "zipmap"
+leaf fn 13 "get"
+leaf fn 14 "rest"
+leaf fn 15 "second"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

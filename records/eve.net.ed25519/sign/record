@@ -3,6 +3,7 @@ name eve.net.ed25519/sign
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
 module meta meta.wasm sha256:ee474486f322dcc0b6acd79f04592466e3f60ef0aaeb5796f238d89edfe04274 803 kind=0
+module fn fn.wasm sha256:080564c0c951d78b93748721d4146e318b03960847b6055af251e9c7aeb8041c 1970 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/sign"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,9 +21,42 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "ed25519: a seed is 32 bytes, not "
+leaf fn 4 "str"
+leaf fn 5 "\x02:count"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "eve.net.sha512/H0"
+leaf fn 10 "lookup-value"
+leaf fn 11 "eve.net.sha512/digest"
+leaf fn 12 "subvec"
+leaf fn 13 "nth"
+leaf fn 14 "vs.core/num-mod"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "identity"
+leaf fn 19 "eve.net.ed25519/BX"
+leaf fn 20 "eve.net.ed25519/BY"
+leaf fn 21 "eve.net.ed25519/gf1"
+leaf fn 22 "eve.net.ed25519/fmul"
+leaf fn 23 "eve.net.ed25519/scalarmult"
+leaf fn 24 "eve.net.ed25519/inv"
+leaf fn 25 "eve.net.ed25519/pack25519"
+leaf fn 26 "vs.core/num-mul"
+leaf fn 27 "into"
+leaf fn 28 "eve.net.ed25519/mod-l"
+leaf fn 29 "clo-316c6f851b2cb459"
+leaf fn 30 "repeat"
+leaf fn 31 "range"
+leaf fn 32 "reduce"
 inline eve.net.ed25519/pack
 inline eve.net.ed25519/scalarbase
 inline eve.net.ed25519/seed-hash
 inline eve.net.sha512/sha512
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

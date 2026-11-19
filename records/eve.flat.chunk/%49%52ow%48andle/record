@@ -6,11 +6,6 @@ module value value.wasm sha256:6d03a8408f9c31c257d8417eb118692d0778687e5e911d03c
 module meta meta.wasm sha256:e61a439c892f109899c5d507b447e43d97cfb6dc3ca478862e28a2d9bc691be1 412 kind=0
 module meta.1 meta.1.wasm sha256:b66a0c6735073917669886898aea6f12d07b1a6237e7e0bb5118d6aa214713f7 681 kind=0
 module meta.2 meta.2.wasm sha256:161908ecd1162d75ef631944046d7de5f438590ffc87af315ac5e62cebac9d45 667 kind=0
-module value.1 value.1.wasm sha256:f218b70cc95e8af1a9ee88369c35ed4de23337d55b5ca687785c7df1c016aa07 425 kind=2 fname=eve.flat.chunk%2f%49%52ow%48andle--vs-t--row-index
-module meta.3 meta.3.wasm sha256:8f1510b1efaab656d91adb69ee5fb99b816aed1a2eece96077114f2a5866d1d1 429 kind=0
-module meta.4 meta.4.wasm sha256:08c7fdcfecb826b6aa4c09aeb7e0a8e888180809c65d52b86e87a07183690c3e 502 kind=0
-module meta.5 meta.5.wasm sha256:883ffdcd6f2dd436b5529edc387f48856b7ba354e47b8ea96cccf633333742e4 480 kind=0
-module meta.6 meta.6.wasm sha256:be5ac6b2cd36c89b6ac2a0abc0e41c0bd1bc2e881fbbd6b2222b366448ba9042 649 kind=0
 leaf value 0 "eve.flat.chunk/IRowHandle"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,34 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.flat.chunk/IRowHandle--vs-t--row-index"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.flat.chunk/IRowHandle--vs-t--row-index"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.flat.chunk/IRowHandle--vs-t--row-index"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-3a5493fdcb29c432"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.flat.chunk/IRowHandle"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-row-index"
-leaf meta.5 3 "eve.flat.chunk/IRowHandle--vs-t--row-index"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.flat.chunk/-row-index"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.flat.chunk"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-row-index"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "list"
-leaf meta.6 11 "merge"
-leaf meta.6 12 "vs.core/prog-h-def-meta!"
 inline eve.flat.chunk/IRowHandle--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

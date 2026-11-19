@@ -3,6 +3,7 @@ name eve.slab-io/region-add-i32!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:ab81f58574fcaf85305015bbf1693ca6623b03e0c443874096fc59b894ae4f74 119
 module meta meta.wasm sha256:e45f9f946917f9b43b73f1b7462e64287c1374a9bb3cfa00960bf901cea46332 688 kind=0
+module fn fn.wasm sha256:5df9cdc033adf299a922df920f7dc7706d3a1b34b40e371c39311115bb3260a5 878 kind=1 arity=67
 leaf meta 0 "eve.slab-io/region-add-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +19,9 @@ leaf meta 11 "\x01delta"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "mmap/add-i32!"
+leaf fn 3 "eve.mem/-add-i32!"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

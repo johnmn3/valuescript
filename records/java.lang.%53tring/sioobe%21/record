@@ -1,0 +1,13 @@
+vs-record 1
+name java.lang.String/sioobe!
+source src/java/lang/String.vs
+span sha256:eb78bdef3e996d5e86c6f348dae29df5dff215124a45e511b64d62a1d57a67ab 79
+module fn fn.wasm sha256:6e9cbce29a77c427a1f58074bfb324fdceef84e3eab1d63805a0731d81d35e31 502 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

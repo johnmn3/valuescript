@@ -3,6 +3,7 @@ name eve.tally/readable?
 source vendor/eve/src/eve/tally.cljc
 span sha256:a90fdcf87df6335cd6aac72288cbec949c1096028ac0bd5e8d8fe8d049fe9f16 253
 module meta meta.wasm sha256:a2ac2ae76d136ea77aa5a838ab959b56269e7d573e88bc13ffd4b34c76626cd8 906 kind=0
+module fn fn.wasm sha256:3cdd566bd188e61e50289d0ae50b79b3b82d0600a18527278f60b3c47c6d7ca7 6169 kind=1 arity=67
 leaf meta 0 "eve.tally/readable?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,6 +23,26 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:opaque"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "\x02:deftype"
+leaf fn 3 "number?"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "vs.core/num-band"
+leaf fn 9 "mmap/u8"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 11 "vs.core/num-shl"
+leaf fn 12 "vs.core/num-bor"
+leaf fn 13 "eve.deftype-proto.serialize/type-refs-registry"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "vs.core/num-int"
+leaf fn 17 "get-in"
+leaf fn 18 "some?"
+leaf fn 19 "vs.core/num-ushr"
 inline eve.tally/type-layout
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

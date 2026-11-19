@@ -6,11 +6,6 @@ module value value.wasm sha256:310707c48274c7ab4979d654effd03585d3584312ef4e6d08
 module meta meta.wasm sha256:c88744af584d1c2fba3950f79b5af5fd365547de92e26d12e0b45ef5c3c5540c 405 kind=0
 module meta.1 meta.1.wasm sha256:1d23496bdd948a0e052220255a9b34f7f53fcee82a8cafd585f87ebc6228b216 667 kind=0
 module meta.2 meta.2.wasm sha256:9f2800163bd179e71c2213e4224163e7d6b8c2c109a999a7c38acc4c35cc210d 653 kind=0
-module value.1 value.1.wasm sha256:65c4fd65b957be0e29e74ede30053ebcdcfc72fa0c6483417ebe7b9c70bf3ad1 415 kind=2 fname=eve.guard%2f%49%47uarded--vs-t--unwrap
-module meta.3 meta.3.wasm sha256:72a0f8c1d26b3d6ec6d6e909b78f9a7002b8d521b7f5f1475f4e3d509d02e9b7 419 kind=0
-module meta.4 meta.4.wasm sha256:a989bbf622aff446b278355fb8eca230af3cfd2c393cb4a3593bc6fda48307a7 492 kind=0
-module meta.5 meta.5.wasm sha256:08c4653eb9ecdc491812508a7903ae1ef169edb88ae026f356f27b42c7552870 460 kind=0
-module meta.6 meta.6.wasm sha256:643a2900d1deab4388ca961d8c1eea5e7720d3ce0cdd6e3e73bc569c56fe532b 633 kind=0
 leaf value 0 "eve.guard/IGuarded"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -45,34 +40,6 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-leaf value.1 0 "eve.guard/IGuarded--vs-t--unwrap"
-leaf value.1 1 "object-array"
-leaf value.1 2 "vs.core/rt-def-set!"
-leaf meta.3 0 "eve.guard/IGuarded--vs-t--unwrap"
-leaf meta.3 1 "vs.core/rt-var-of"
-leaf meta.3 2 "vs.core/prog-h-def-var!"
-leaf meta.4 0 "eve.guard/IGuarded--vs-t--unwrap"
-leaf meta.4 1 "lookup-value"
-leaf meta.4 2 "clo-378c6ffaf4f6c881"
-leaf meta.4 3 "aset"
-leaf meta.5 0 "eve.guard/IGuarded"
-leaf meta.5 1 "lookup-value"
-leaf meta.5 2 "-unwrap"
-leaf meta.5 3 "eve.guard/IGuarded--vs-t--unwrap"
-leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
-leaf meta.6 0 "eve.guard/-unwrap"
-leaf meta.6 1 "vs.core/rt-var-of-fn"
-leaf meta.6 2 "\x02:ns"
-leaf meta.6 3 "eve.guard"
-leaf meta.6 4 "vs.core/rt-ns-of"
-leaf meta.6 5 "\x02:name"
-leaf meta.6 6 "\x01-unwrap"
-leaf meta.6 7 "vs.core/rt-kvmap-own"
-leaf meta.6 8 "\x02:arglists"
-leaf meta.6 9 "\x01this"
-leaf meta.6 10 "list"
-leaf meta.6 11 "merge"
-leaf meta.6 12 "vs.core/prog-h-def-meta!"
 inline eve.guard/IGuarded--vs-fn
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.flat.chunk/finish-append
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1cb694efff6523cf643f719bad5627860071577b8969812ced38bc627d4fcb2d 994
 module meta meta.wasm sha256:be544fd7d72056206c48ea9752911a6960f10ad75ece7e8700a4eb21ae5481d7 928 kind=0
+module fn fn.wasm sha256:24f0803ea42f20b6e3ebf1332380b5b33ec50d4a10c21ed2427325d8b3880f5e 5730 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/finish-append"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,11 +23,52 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "wPos"
+leaf fn 2 "vs.interop/invoke"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-band"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "wU8"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "eve.flat.chunk/CHUNK-TARGET"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "\x02:vs-lay--1075100881"
+leaf fn 13 "vs.core/rt-slot-ref"
+leaf fn 14 "\x02:wide?"
+leaf fn 15 "vs.core/rt-field"
+leaf fn 16 "flat chunk: append past the u16 target"
+leaf fn 17 "\x02:type"
+leaf fn 18 "\x02:eve.flat.chunk/append-overflow"
+leaf fn 19 "zipmap"
+leaf fn 20 "ex-info"
+leaf fn 21 "throw-error"
+leaf fn 22 "wPatchU32"
+leaf fn 23 "wSeek"
+leaf fn 24 "\x02:b"
+leaf fn 25 "vs.core/num-int"
+leaf fn 26 "aget"
+leaf fn 27 "vs.core/num-long"
+leaf fn 28 "vs.core/num-ulong"
+leaf fn 29 "wRaw"
+leaf fn 30 "eve.flat-io/ba-copy-of"
+leaf fn 31 "eve.flat-io/chunk-bytes"
+leaf fn 32 "\x02:syms"
+leaf fn 33 "\x02:shapes"
+leaf fn 34 "\x02:types"
+leaf fn 35 "\x02:decodes"
+leaf fn 36 "\x02:plans"
+leaf fn 37 "cons"
+leaf fn 38 "seq-rest"
+leaf fn 39 "eve.flat.chunk/->Ctx"
+leaf fn 40 "eve.flat.chunk/read-value"
 inline eve.flat-io/buf-chunk
 inline eve.flat-io/buf-patch-u32
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-seek
 inline eve.flat-io/buf-u8
 inline eve.flat-io/u8
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

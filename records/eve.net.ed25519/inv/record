@@ -3,6 +3,7 @@ name eve.net.ed25519/inv
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:b1204408c1c89c5b3e0d562983a208da54a510cb5d13d550f69bd04968cc0c2b 118
 module meta meta.wasm sha256:e50b3abb87fda4831782fe7c38a75021654be5e16a7c68fee6880440cfbbdc1d 697 kind=0
+module fn fn.wasm sha256:2c3d0dee1d57ef6b8f7aa8a20dcae429de7678297e039f2e08dbcd4520dbeafc 453 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/inv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,8 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-ff8beff98528e7d3"
+leaf fn 1 "eve.net.ed25519/down"
+leaf fn 2 "reduce"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,6 +3,7 @@ name eve.flat.chunk/open-checked
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:86c2dbcdbcddff7db6c1f87a4c8609f555a9e664d3f9373d8b6aabf39bd31d43 247
 module meta meta.wasm sha256:022a63a591583a43aaa08e88b5c53084577c612578212b1bfa3da51e2de885a3 846 kind=0
+module fn fn.wasm sha256:3a3be66656dc3880933e48fc9608df4069567b1b57d0b59c0736baea13b25781 633 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/open-checked"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +20,11 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
+leaf fn 0 "eve.flat.chunk/header-ctx"
+leaf fn 1 "\x02:vs-lay--1075100881"
+leaf fn 2 "vs.core/rt-slot-ref"
+leaf fn 3 "\x02:root"
+leaf fn 4 "vs.core/rt-field"
+leaf fn 5 "eve.flat.chunk/read-value"
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

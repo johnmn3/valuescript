@@ -1,0 +1,14 @@
+vs-record 1
+name java.lang.Character/decimal-value
+source src/java/lang/Character.vs
+span sha256:16b983fac422f80dbe38d3b0929ed6ed42b4f5f17fdb703f85ef5c1c29a674aa 340
+module fn fn.wasm sha256:c0c07265fdf1841f1469edb0dd22797fd88507839d0ae695f8a5252d875f37d3 1332 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+leaf fn 2 "java.lang.Character/digit-zeros"
+leaf fn 3 "lookup-value"
+leaf fn 4 "count"
+leaf fn 5 "values-equal"
+leaf fn 6 "nth"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

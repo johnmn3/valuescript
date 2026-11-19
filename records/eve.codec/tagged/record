@@ -3,6 +3,7 @@ name eve.codec/tagged
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:8854d3bfcf3215d9fce439b1cdcfd1c30a17cdb9640f52eb4a9ef34b70ce3361 205
 module meta meta.wasm sha256:58cf22ae782dcde75a2e3d557b1414f75f27b4d26334d7b11f6fbbf2bc20a282 801 kind=0
+module fn fn.wasm sha256:6dcb1cdb5bdfeddb866747ce3d901e8ffc5fab15adb6401cf3205bc78589e528 503 kind=1 arity=66
 leaf meta 0 "eve.codec/tagged"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +22,11 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "byte-array"
+leaf fn 1 "eve.codec/MAGIC-0"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-ubyte"
+leaf fn 4 "aset"
+leaf fn 5 "eve.codec/MAGIC-1"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

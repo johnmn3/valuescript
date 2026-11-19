@@ -3,6 +3,7 @@ name eve.tally/value-ref
 source vendor/eve/src/eve/tally.cljc
 span sha256:6b6b59d170491fd4d3dc4e1354abaea9cc0ef7d87d4d0a62a5a472e508bcee4c 497
 module meta meta.wasm sha256:234313f84af7530665782c0ced2a537f5619b92552f3733555210a65d80368ee 897 kind=0
+module fn fn.wasm sha256:8f68f4e4fad2633887ee162dfccdcec1edfea227e98eed045d9930ba28073c3f 10265 kind=1 arity=68
 leaf meta 0 "eve.tally/value-ref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,8 +24,32 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "=="
+leaf fn 1 "number?"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "vs.core/num-band"
+leaf fn 7 "mmap/u8"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 9 "\x02:leaf"
+leaf fn 10 "\x02:map"
+leaf fn 11 "\x02:set"
+leaf fn 12 "\x02:vec"
+leaf fn 13 "\x02:list"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "vs.core/num-le"
+leaf fn 16 "\x02:varray"
+leaf fn 17 "\x02:frozen"
+leaf fn 18 "\x02:deftype"
+leaf fn 19 "vs.core/num-zero?"
+leaf fn 20 "mmap/load-i32"
+leaf fn 21 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 22 "identity"
+leaf fn 23 "vs.core/num-ushr"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/tag-kind
-layout none
+layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

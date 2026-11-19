@@ -2,8 +2,35 @@ vs-record 1
 name eve.deftype-proto.macros/register-eve-type!
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:c19c99091a2e4c002b742eb4b3cf28127cf5f810841d054ceb37448800b7172f 3438
+module meta meta.wasm sha256:2b9a2e41009e7a50de7d0bc78b044b7eda2410b78ca9a7276dd9d2023e6481a6 471 kind=0
+module meta.1 meta.1.wasm sha256:b85e92001bc08fc5cb29fc6990507d49975b58d276661bfce92fce390ef2d22c 2646 kind=0
+module meta.2 meta.2.wasm sha256:2b9a2e41009e7a50de7d0bc78b044b7eda2410b78ca9a7276dd9d2023e6481a6 471 kind=0
+module meta.3 meta.3.wasm sha256:ccf6844e1ffd7718ca4013e506afc31d1588cace2244a3e416d2f11cf197ad2e 478 kind=0
 module fn fn.wasm sha256:74b7eba6d5872bcca12008639590e7aea7bda13f3189190e893d4743a8720807 2959 kind=1 arity=67
 module clo-c1a3b3f98c28c95d clo-c1a3b3f98c28c95d.wasm sha256:65f1f56303b2c4916390694912b91c9924742dd3733ab333ba3cf3dc1c8e8c62 501 kind=1 cid=clo-c1a3b3f98c28c95d capc=1 argc=1 arity=66
+leaf meta 0 "eve.deftype-proto.macros/register-eve-type!"
+leaf meta 1 "make-fn-value"
+leaf meta.1 0 "eve.deftype-proto.macros/register-eve-type!"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype-proto.macros"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01register-eve-type!"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01opts-map"
+leaf meta.1 10 "list"
+leaf meta.1 11 "\x02:doc"
+leaf meta.1 12 "Generate the registration boilerplate for an Eve collection type \xe2\x80\x94 one\x0a   emission for every host (the CLJS/CLJ fork this replaced is SEAM-MAP L-07).\x0a\x0a   Called AFTER deftype and constructor functions are defined.\x0a\x0a   Options map keys:\x0a     :fast-tag       \xe2\x80\x94 pointer tag constant (e.g. ser/FAST_TAG_SAB_VEC)\x0a     :type-id        \xe2\x80\x94 header type-id constant (e.g. EveVector-type-id)\x0a     :from-header    \xe2\x80\x94 (fn [sio header-off] \xe2\x86\x92 instance) constructor symbol\x0a     :host-value     \xe2\x80\x94 (fn [sio header-off] \xe2\x86\x92 the host's own collection), for a\x0a                       host whose types cannot stand in for its collections\x0a                       (optional; which the host reads is eve.types/reader-of)\x0a     :dispose        \xe2\x80\x94 (fn [instance] \xe2\x86\x92 nil) disposal function symbol (optional)\x0a     :builder-pred   \xe2\x80\x94 predicate for auto-conversion (e.g. vector?) (optional)\x0a     :builder-ctor   \xe2\x80\x94 (fn [sio coll] \xe2\x86\x92 instance) constructor for builder (optional)\x0a     :coll-writer    \xe2\x80\x94 {:tag :vec, :fn writer-fn-symbol} direct slab writer (optional)\x0a     :type           \xe2\x80\x94 the type (the symbol eve/deftype defined)\x0a     :print          \xe2\x80\x94 how it prints: {:open \"[\" :close \"]\"} for a sequential\x0a                       type, :map for a map \xe2\x80\x94 as the host prints its own\x0a                       collections (eve.types/print-form; optional)\x0a     :print-fn       \xe2\x80\x94 symbol of a print helper, run once (optional)\x0a\x0a   Registers, in eve.deftype-proto.serialize's one registry: the type\x0a   constructor (by pointer tag and header type-id), the header disposer, the\x0a   builder, the collection writer; then runs print-fn. What it registers are\x0a   named fns (<type-id>--from-header, --dispose, --build): a fn that a\x0a   top-level form makes is interpreted on clojerl (its Core Erlang\x0a   evaluator), a defn's compiled."
+leaf meta.1 13 "zipmap"
+leaf meta.1 14 "merge"
+leaf meta.1 15 "\x02:macro"
+leaf meta.1 16 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.deftype-proto.macros/register-eve-type!"
+leaf meta.2 1 "make-fn-value"
+leaf meta.3 0 "eve.deftype-proto.macros/register-eve-type!"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
 leaf fn 0 "symbol?"
 leaf fn 1 "eval"
 leaf fn 2 "seq?"
@@ -49,5 +76,7 @@ leaf clo-c1a3b3f98c28c95d 0 "name"
 leaf clo-c1a3b3f98c28c95d 1 "--"
 leaf clo-c1a3b3f98c28c95d 2 "str"
 leaf clo-c1a3b3f98c28c95d 3 "symbol"
+inline eve.types/print-form
+inline eve.types/reader-of
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

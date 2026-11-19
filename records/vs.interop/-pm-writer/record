@@ -1,6 +1,30 @@
 vs-record 1
 name vs.interop/-pm-writer
 source src/vs/interop.vs
-span sha256:aa4cb7e0d86bae93e0e0314ff7520507d21752a4532a43752853e411951b935e 48
-layout none
+span sha256:8121fa962cacfdb2107792ebe67ffb1b2425e69a17e3dccaa25934546561bebd 233
+module fn fn.wasm sha256:bec1d78714bc2f46f7c5b126bc6a3c39c3995dacd60cc22b17f838aa5ede6c27 1444 kind=1 arity=64
+module clo-7863716997b52407 clo-7863716997b52407.wasm sha256:aafc57e7061acd5d0cec49fbfe490d522b1d0cac1046b9637b34bc24a04948b4 363 kind=1 cid=clo-7863716997b52407 capc=0 argc=2 arity=66
+leaf fn 0 "vs.interop/-builtin"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.interop/-read-builtin"
+leaf fn 4 "reset!"
+leaf fn 5 "java.io.StringWriter"
+leaf fn 6 "get"
+leaf fn 7 "vs.interop/registry"
+leaf fn 8 "merge"
+leaf fn 9 "vs.interop/-pm-writer-class"
+leaf fn 10 "vs.interop/register-class!"
+leaf fn 11 "\x02:st"
+leaf fn 12 "\x02:parts"
+leaf fn 13 "zipmap"
+leaf fn 14 "atom"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "assoc"
+leaf fn 18 "identity"
+leaf fn 19 "clo-656ff4976206d8b7"
+leaf clo-7863716997b52407 0 "write"
+leaf clo-7863716997b52407 1 "vs.interop/invoke"
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

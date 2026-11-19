@@ -3,6 +3,7 @@ name eve.deftype-proto.data/slab-bitmap-path
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:a8c471f21374357519494cc42ec6b4ac49058cd9bf3bd44d9d9e994d50c99e7d 167
 module meta meta.wasm sha256:6de795cb4cda7655e9b32ccf16f6d1b7a564dcf06c4015303483bb21f993eaa8 832 kind=0
+module fn fn.wasm sha256:3805957f3a33492b8ae7082647be70c4c69dbabd52185afa606899b69ec6e4a4 360 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/slab-bitmap-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,8 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 ".slab"
+leaf fn 1 ".bm"
+leaf fn 2 "str"
 layout none
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

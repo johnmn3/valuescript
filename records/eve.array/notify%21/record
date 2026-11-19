@@ -3,6 +3,8 @@ name eve.array/notify!
 source vendor/eve/src/eve/array.cljc
 span sha256:a7a614c8d171d2d010124b93a12c05fedd5de9110ff4bf1ddcaf0a216598c162 397
 module meta meta.wasm sha256:76f8d144a35de779c71a03664531f46a45e1961baa6df0b764319cf11b7ed7a1 898 kind=0
+module fn fn.wasm sha256:c600cd1b7c7c4a87a398606c1567e61487f17b1ef4374f43b483b8e41626d1cb 394 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:8d121dcdf2dfc5287136143007f9f6cf5a9f5c054241b9b53c48287742c4ebeb 2704 kind=1 arity=67
 leaf meta 0 "eve.array/notify!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +23,45 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-dbl-bits"
+leaf fn 1 "eve.array/notify!"
+leaf fn.1 0 "eve.array/IEveArray--vs-t--subtype"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-call1"
+leaf fn.1 3 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
+leaf fn.1 4 "vs.core/num-not-equals"
+leaf fn.1 5 "notify!"
+leaf fn.1 6 " only supported on :int32 arrays"
+leaf fn.1 7 "str"
+leaf fn.1 8 "\x02:eve/illegal-argument"
+leaf fn.1 9 "zipmap"
+leaf fn.1 10 "ex-info"
+leaf fn.1 11 "throw-error"
+leaf fn.1 12 "eve.core/ICounted--vs-t--count"
+leaf fn.1 13 "vs.core/num-ge"
+leaf fn.1 14 ": index out of bounds: "
+leaf fn.1 15 " for length "
+leaf fn.1 16 "cons"
+leaf fn.1 17 "seq-rest"
+leaf fn.1 18 "vs.interop/java-str"
+leaf fn.1 19 "\x02:eve/index-out-of-bounds"
+leaf fn.1 20 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn.1 21 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn.1 22 "eve.array/HEADER_SIZE"
+leaf fn.1 23 "vs.core/num-mul"
+leaf fn.1 24 "vs.core/num-add"
+leaf fn.1 25 "number?"
+leaf fn.1 26 "eve.slab-io/domains"
+leaf fn.1 27 "deref"
+leaf fn.1 28 "mmap/i32"
+leaf fn.1 29 "nth"
+leaf fn.1 30 "eve.deftype-proto.alloc/-sio-mem-region"
+leaf fn.1 31 "eve.mem/IMemRegion--vs-t--notify-i32!"
+leaf fn.1 32 "vs.core/rt-ptab-call3"
+leaf fn.1 33 "vs.core/num-lt"
 inline eve.array/bounds-check!
 inline eve.array/element-region
 inline eve.array/require-int32!
 inline eve.mem/-notify-i32!
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

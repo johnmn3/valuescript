@@ -3,6 +3,7 @@ name eve.types/reader-of
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:afab0e8c318570871d2e4d819122a655449ac942fbe704750b5282b6e5609185 294
 module meta meta.wasm sha256:ea5f4af2ced019901a9a81c0b7b9a019e88ac0cdf9c89a16f93b08b8bf62aebf 941 kind=0
+module fn fn.wasm sha256:02fabf5f5567f40742e5fd01a089622105861f72c8244d2721d54455beeb2f2d 407 kind=1 arity=66
 leaf meta 0 "eve.types/reader-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +21,5 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-layout none
+layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
