@@ -6,7 +6,7 @@ module value value.wasm sha256:e79fabf6287d8b5a9acec2adbfb1fd8432fcfdca9f52e5ed2
 module meta meta.wasm sha256:6c0377fa8fffae403babfe2ef0c43f60959edc9fdbc205c10ea642f83508e408 415 kind=0
 module meta.1 meta.1.wasm sha256:0f669de4e94c657aedcc57a1e9d49fe6f49f29b7f3f02e9a36090f61d03fd1a4 687 kind=0
 module meta.2 meta.2.wasm sha256:de252badd211e967c0eee5f1079c0dbaf9d6ae3b61397c9651647402570f25a4 673 kind=0
-module value.1 value.1.wasm sha256:b00476fdcdd4b2417861ff4bbc59b934788d84ae4329a6ab6f6c1fe5ffabe9d4 430 kind=2
+module value.1 value.1.wasm sha256:b00476fdcdd4b2417861ff4bbc59b934788d84ae4329a6ab6f6c1fe5ffabe9d4 430 kind=2 fname=eve.type-readers%2f%49%54ype%46ields--vs-t--type-fields
 module meta.3 meta.3.wasm sha256:b0ab5b31c30b79b52699ee8b156e5c2a9cdc59d029e1887b31c7b1991d3ef252 434 kind=0
 module meta.4 meta.4.wasm sha256:341484e50b1a12a95012902c3462b40930008a211f3c200bb37a3771b2281a49 507 kind=0
 module meta.5 meta.5.wasm sha256:eec8ff31b3001959c9c56e85b3edcda5e211973ba62ac5958eb9926b91160adf 490 kind=0

@@ -6,7 +6,7 @@ module value value.wasm sha256:d92e63a8e523b47adab6401ad4b4fd7b915bdd42fc5885217
 module meta meta.wasm sha256:a57c5aa3f31203c90b58bb141ddd46af1708e42f42d6e7f57c463f06a35cd4b5 423 kind=0
 module meta.1 meta.1.wasm sha256:12df78d1619a121cea9dd5b550625ba449c0c95a57547298cf119157a6d8437e 703 kind=0
 module meta.2 meta.2.wasm sha256:1d4e8b772737a48db29207caf516e28387828319e68c8c1f09db2fd1cca9d7fc 689 kind=0
-module value.1 value.1.wasm sha256:71356845dd0eb6cec951da01a1f2255360321f4c4da32c8dcc0251cfa394512b 443 kind=2
+module value.1 value.1.wasm sha256:71356845dd0eb6cec951da01a1f2255360321f4c4da32c8dcc0251cfa394512b 443 kind=2 fname=eve.deftype-proto.data%2f%49%53ab%52etirable--vs-t--sab-retire-diff%21
 module meta.3 meta.3.wasm sha256:e250f016f7e60ec07fc0f71569ad31739fa2318f743d412dcafedd6f503b804b 447 kind=0
 module meta.4 meta.4.wasm sha256:0335ea401edbdcd594eec9d9c390ee90365a9775828db18254084880e041de41 492 kind=0
 module meta.5 meta.5.wasm sha256:2f6b73949e08d4e0c3cf39a16a6ad5415e912ef1486f0ea8fa92960ce7224df3 516 kind=0

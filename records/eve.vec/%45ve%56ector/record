@@ -4,7 +4,7 @@ source vendor/eve/src/eve/vec.cljc
 span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
 module value value.wasm sha256:1f13a926ed658620c3829cc7928a8fad150cc9fa7197145ef219f2b094deb40b 409 kind=2
 module meta meta.wasm sha256:4016e757648b4596af86426f467e0dd051a635ab89b0ca97a3a3934aab81da29 404 kind=0
-module value.1 value.1.wasm sha256:6eeb004bc2206fa86dcadd405f3564a45cd2d8bd2730af8a8ff6ad57aea24809 493 kind=2
+module value.1 value.1.wasm sha256:6eeb004bc2206fa86dcadd405f3564a45cd2d8bd2730af8a8ff6ad57aea24809 493 kind=2 fname=eve.vec%2f%45ve%56ector--vs-shape
 module meta.1 meta.1.wasm sha256:02494a94849bc60ec02f9e725406ef9a59e7446e46df6c091f7a5d8c6c14ca93 414 kind=0
 module meta.2 meta.2.wasm sha256:bb24e73f2bf6f09da56c94507edb5338dd1754d0ca4993eb5a962daca8cd8604 673 kind=0
 module meta.3 meta.3.wasm sha256:c917ca30ddbcbfad8446cb110e9c96f861e726c0c989f5044d4acf7ff104508d 661 kind=0

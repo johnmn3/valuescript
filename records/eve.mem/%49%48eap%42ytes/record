@@ -6,7 +6,7 @@ module value value.wasm sha256:990bda756e7c2cd7856ff93cc23b57a9e8bbeb4cea99bfdd1
 module meta meta.wasm sha256:6947dbdba01ae473df1cfb1948c42bf5fef21b2bf05ee306e93d6572fa338cd5 405 kind=0
 module meta.1 meta.1.wasm sha256:5234a78c0ca156866aed5420d8b6d3fd7857470d9b366b5418a205e49fa5cf47 667 kind=0
 module meta.2 meta.2.wasm sha256:0a0acd9e080014f6b8587c89f6043495dee7d5adfb21031acc81b908ab4b60d8 653 kind=0
-module value.1 value.1.wasm sha256:aa8fbea4003d49b52c407ee2e27d5e9480af77bf3387ef337619f0c613d9ae80 419 kind=2
+module value.1 value.1.wasm sha256:aa8fbea4003d49b52c407ee2e27d5e9480af77bf3387ef337619f0c613d9ae80 419 kind=2 fname=eve.mem%2f%49%48eap%42ytes--vs-t--heap-bytes
 module meta.3 meta.3.wasm sha256:c6680fd2be4bc39fdb849931ad44fe76c100c95f967bb0cd341e086f0b87f2fa 423 kind=0
 module meta.4 meta.4.wasm sha256:f033b938487a2c65ae94e43a7be995fce6b330dc62a48b54a539e0954cf41911 496 kind=0
 module meta.5 meta.5.wasm sha256:bc983cc5686d7170d403002f9c804966d206c1b0e8bb7dfe114c00718b7adf6d 468 kind=0

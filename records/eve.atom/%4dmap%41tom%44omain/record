@@ -4,7 +4,7 @@ source vendor/eve/src/eve/atom.cljc
 span sha256:730a5fef223eb8e9511700b8979f795078d7e55b3763bab67b4d3047332ddb55 1319
 module value value.wasm sha256:380c8dd68867ed0640cf17d961cd6e5c01bb71305601312551e56b6801aae299 415 kind=2
 module meta meta.wasm sha256:f02f994a37f44b5721257301c5916b32f8b86390757bc75732b19dead92a1914 410 kind=0
-module value.1 value.1.wasm sha256:21a0203657b162b53d7511c16ab78d5e941d89e118543d359ab673988d56e6dc 518 kind=2
+module value.1 value.1.wasm sha256:21a0203657b162b53d7511c16ab78d5e941d89e118543d359ab673988d56e6dc 518 kind=2 fname=eve.atom%2f%4dmap%41tom%44omain--vs-shape
 module meta.1 meta.1.wasm sha256:53d12fecfad8c258638d1a630d43206cf86cb86bbeb7fd8fa3c2ed8bdf2e9acd 420 kind=0
 module meta.2 meta.2.wasm sha256:f4762871bc464987382ab102d369c42e00f6a51092d52d59056470f747692acb 698 kind=0
 module meta.3 meta.3.wasm sha256:853b21cbe079a6c39ef4bc03ab92b402b9ba3b59041b74af27ece71b45c37199 686 kind=0

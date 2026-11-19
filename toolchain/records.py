@@ -534,6 +534,7 @@ def record_text(name, source, span, mods, drop_hc, inline=()):
     for m in mods:
         extra = f' cid={m["cid"]} capc={m["capc"]} argc={m["argc"]}' if m.get('cid') else ''
         if m.get('arity'): extra += f' arity={m["arity"]}'
+        if m.get('fname'): extra += f' fname={m["fname"]}'
         L.append(f'module {m["role"]} {m["role"]}.wasm sha256:{sha(m["canon"])} {len(m["canon"])} kind={m["kind"]}{extra}')
     for m in mods:
         for k, lb in enumerate(m['leaves']): L.append(f'leaf {m["role"]} {k} {qbytes(lb)}')
@@ -583,6 +584,11 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
         # THE ARMS: a fn definition's arm count as THE SESSION named it (boot `dump`'s A rows, + 64) — `inst` names it
         # again from the bundle (tag 10), so an installed defn joins its arms and wraps its rest arm as a compiled one does
         if r['kind'] in (1, 3, 4) and i in ARITY: m['arity'] = ARITY[i]
+        # THE MODULE'S OWN NAME: a unit's definition record named otherwise than the unit — a statement's defs (a
+        # defprotocol's methods, an extend's fns), a defmacro's rest arm (`\x01va<ns>/<name>`) — keeps its name, the one the
+        # link resolves its callers by and the loader publishes it under. MEASURED before (at.vs served from eve's records,
+        # 2026-11-19): every such module was exported under its unit's name, 2,733 unresolved callees (eve.mem/-load-i32 …)
+        if r['kind'] in (1, 2, 3, 4) and not m.get('cid') and r['name'] and r['name'] != name: m['fname'] = esc(r['name'])
         mods.append(m); poss.append((role, rel_pos(pos, form_line)))
     d = def_dir(root, name)
     if os.path.isdir(d):   # rewrite: the modules that went away go
@@ -851,6 +857,14 @@ def cmd_stamps(root):
     print(f'RECORDS-STAMPS: {n} stamps over {len(names)} definitions')
 
 # ── bundle / stream / keepset ──────────────────────────────────────────────────────────────────────────────────────
+def mod_name(m, r):
+    """the name a module is linked and installed under: a lifted closure's cid; a definition's own name (`fname=`, when
+    the session's record named it otherwise than the unit — a statement's defs, `\x01va<ns>/<name>` a rest arm's);
+    else the unit's name for a definition module, none for a statement's"""
+    if m.get('cid'): return m['cid']
+    if m.get('fname'): return unesc(m['fname'])
+    return r['name'] if m['kind'] in (1, 2, 3, 4) else ''
+
 def def_modules(d, r):
     out = []
     for m in r['mods']:
@@ -898,7 +912,7 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False):
         if r['link'] == 'drop-hc': continue   # the template's member serves it (drophc.vs's rule)
         mods = def_modules(d, r)
         for m, mod, lv, sites in mods:
-            nm = (m.get('cid') or (r['name'] if m['kind'] in (1, 2, 3, 4) else '')).encode('latin1')
+            nm = mod_name(m, r).encode('latin1')
             b += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
             for leaf, ss in zip(lv, sites):
                 b += enc_u(len(leaf)) + leaf + enc_u(len(ss)) + b''.join(enc_u(o) for o in ss)
@@ -980,7 +994,7 @@ def cmd_stream(root, outd, names, extra_session=None):
         d = def_dir(root, n); r = read_record(d)
         if r['link'] == 'drop-hc': continue
         for m, mod, lv, sites in def_modules(d, r):
-            nm = (m.get('cid') or (r['name'] if m['kind'] in (1, 2, 3, 4) else '')).encode('latin1')
+            nm = mod_name(m, r).encode('latin1')
             rec += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
             for g, leaf in enumerate(lv): rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
             rec += enc_u(len(mod))
@@ -1105,7 +1119,7 @@ def cmd_linkstream(root, outd):
         for form, (d, r) in enumerate(defs):
             if dig_of(r) not in order: unmatched.append(r['name'])
             for m, mod, lv, sites in def_modules(d, r):
-                nm = (m.get('cid') or (r['name'] if m['kind'] in (1, 2, 3, 4) else '')).encode('latin1')
+                nm = mod_name(m, r).encode('latin1')
                 rec += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
                 for g, leaf in enumerate(lv): rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf
                 rec += enc_u(len(mod))
@@ -1146,7 +1160,7 @@ def cmd_evestream(root, outd):
             if dig_of(r) not in order: unmatched.append(r['name'])
             mac = False
             for m, mod, lv, sites in def_modules(d, r):
-                nm = (m.get('cid') or (r['name'] if m['kind'] in (1, 2, 3, 4) else '')).encode('latin1')
+                nm = mod_name(m, r).encode('latin1')
                 rec += enc_u(1) + enc_u(form) + enc_u(m['kind']) + enc_u(len(nm)) + nm + enc_u(len(lv))
                 for g, leaf in enumerate(lv):
                     rec += enc_u(PLACEHOLDER + 8 * g) + enc_u(len(leaf)) + leaf

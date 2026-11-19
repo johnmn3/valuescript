@@ -4,7 +4,7 @@ source vendor/eve/src/eve/list.cljc
 span sha256:5e684615a8b61a60f40755f8b45909846fc4723a3d9102de42d930cd941719ce 3756
 module value value.wasm sha256:b945876817c43e6aa0cd3907d8de165044ee097b041815d9cae9fbaa308cf320 408 kind=2
 module meta meta.wasm sha256:e4a4dbac597707ea4daaff37761ed2fe74fd144d2271e5965a058eefde26e786 403 kind=0
-module value.1 value.1.wasm sha256:d9a186edbca18b3d72c363d3e41ed00cd01bda142bccc42ffbb004d25d47ef26 491 kind=2
+module value.1 value.1.wasm sha256:d9a186edbca18b3d72c363d3e41ed00cd01bda142bccc42ffbb004d25d47ef26 491 kind=2 fname=eve.list%2f%45ve%4cist--vs-shape
 module meta.1 meta.1.wasm sha256:67cdbaf1b5512a4a50da39c2daa9ee7aa2ac67a4a06d86d67ac979e2e6ef9753 413 kind=0
 module meta.2 meta.2.wasm sha256:3f204878dee00b7e77ff9eb4ac599071f2c7f576572d22ac6f4ef762f1fb22b3 671 kind=0
 module meta.3 meta.3.wasm sha256:105a60f77b08fdfbce6d737cf7891f8be730725e5bc0190440a04baf392fcaae 659 kind=0

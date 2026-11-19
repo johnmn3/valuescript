@@ -4,8 +4,8 @@ source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
 module meta meta.wasm sha256:b29fa82c8a988fe9c3a9ecc77e23ffa76b5fb867dea68c54701db175db318af2 831 kind=0
 module fn fn.wasm sha256:509ea75716309055ae01315b34ff288138d1faa9942e13e9c4f9e34fe52cb3c1 5220 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:b937d314bc7ea3975a528548e3954754e967b70d3dd17841f63522dba870c14a 3415 kind=1 arity=65
-module fn.2 fn.2.wasm sha256:64c2964ad47254f363b0e7d37863d02aedcdec27baa486760d403a406dada679 3657 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:b937d314bc7ea3975a528548e3954754e967b70d3dd17841f63522dba870c14a 3415 kind=1 arity=65 fname=java.lang.%4cong%2freverse
+module fn.2 fn.2.wasm sha256:64c2964ad47254f363b0e7d37863d02aedcdec27baa486760d403a406dada679 3657 kind=1 arity=65 fname=java.util.%43ollections%2freverse
 leaf meta 0 "eve.list/make-list"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

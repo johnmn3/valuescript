@@ -6,7 +6,7 @@ module value value.wasm sha256:e6470f5ffb064e5ce78542fbdb96228d992b4b29e6ba45ca0
 module meta meta.wasm sha256:8e921ccd05a96a70a15bd475395d56d032fab71bbd84e2f1a33a76c893341554 407 kind=0
 module meta.1 meta.1.wasm sha256:8d12fde96cc145921f56958b1e27f06aa676a18848b91da47bf958902e1791cb 671 kind=0
 module meta.2 meta.2.wasm sha256:28507553ae18e8d54d21c22e6d8df947ed0187d2f40e017f8e6dae48336a2f09 657 kind=0
-module value.1 value.1.wasm sha256:0c8881d4593882177b797aa2f26ed7db64b95f9b150a30ee883d617d0af9add9 415 kind=2
+module value.1 value.1.wasm sha256:0c8881d4593882177b797aa2f26ed7db64b95f9b150a30ee883d617d0af9add9 415 kind=2 fname=eve.core%2f%49%52eversible--vs-t--rseq
 module meta.3 meta.3.wasm sha256:64567aaa5c0ed132d4cef39b2058a7b48951a3899dde9e620dab8b840d36dc52 419 kind=0
 module meta.4 meta.4.wasm sha256:42709c59735213da207b96d354925fbb9892009ba9612b69479f69857937222b 492 kind=0
 module meta.5 meta.5.wasm sha256:4ad04accf406b7645bf58ec1937dbafbbc08c7b24398038fd02314c503d05473 460 kind=0

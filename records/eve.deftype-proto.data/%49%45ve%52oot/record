@@ -6,7 +6,7 @@ module value value.wasm sha256:4288786206d96c81c30089d1c3cd2ec9604c965975ff0489e
 module meta meta.wasm sha256:e7beee32b73b8e4ace1b1b8ccf2dc9303f1ee1debb4afde6b66969882ff0a42d 418 kind=0
 module meta.1 meta.1.wasm sha256:bf793f8fac15f70e1f63da4b24911b726215aa36fc012e50cdcbbad1d851429a 693 kind=0
 module meta.2 meta.2.wasm sha256:bbbee77aef72388b88480063778196464bac92499cfc823f29e7acc189449f38 679 kind=0
-module value.1 value.1.wasm sha256:45e41feb94bb63f448459e9c78acf0d59d074118022a0ffd4e88ae2e3e1c1dad 437 kind=2
+module value.1 value.1.wasm sha256:45e41feb94bb63f448459e9c78acf0d59d074118022a0ffd4e88ae2e3e1c1dad 437 kind=2 fname=eve.deftype-proto.data%2f%49%45ve%52oot--vs-t--root-header-off
 module meta.3 meta.3.wasm sha256:4ae5baa8ac7e9fde28685b799663bcd1040c6f879cdd90e34751f661c08d4851 441 kind=0
 module meta.4 meta.4.wasm sha256:c9744315997188c4b8395f668b36fa055e0a147f76c51b927fbd13457ed22056 514 kind=0
 module meta.5 meta.5.wasm sha256:2c5b27d45ade7a2d6421e37f63d1a5384773a0a7375aab67b5c152a62213b56c 504 kind=0

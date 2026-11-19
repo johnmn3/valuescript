@@ -9,9 +9,9 @@ module meta.3 meta.3.wasm sha256:ec743f8746f478132cdc2f32cb1b13e913f652e97f8d286
 module fn fn.wasm sha256:53ce471c9f3625d0f9baa162205d5b34160fc2ad1760a9d41d323272a3c4765d 9811 kind=1 arity=71
 module clo-ee7c05230a54a1a3 clo-ee7c05230a54a1a3.wasm sha256:cb102136c7a4aadec488902498f706d4f6e2f04692d65bbdb1ed961e12e3cd7f 755 kind=1 cid=clo-ee7c05230a54a1a3 capc=0 argc=1 arity=65
 module clo-6c32b699ccc66248 clo-6c32b699ccc66248.wasm sha256:728a9bef62ab4664dc8767abc5a8363061840e47c7465a136dad6fcd2244a96a 690 kind=1 cid=clo-6c32b699ccc66248 capc=0 argc=1 arity=65
-module fn.1 fn.1.wasm sha256:b6cc28ed68ae0f462b5ecde6eaa22031b8526d101fb47ece38fae37adb42fd30 527 kind=1 arity=65
-module fn.2 fn.2.wasm sha256:80b9a2b0ab91500a20fd336151abc9cb9f030ff1b4e6840dca0a44f142bb642b 1878 kind=1 arity=65
-module fn.3 fn.3.wasm sha256:0b0bd35934998578a91ec5e2110a7c63dce367316d928611e9498f2b14d66e1e 1631 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:b6cc28ed68ae0f462b5ecde6eaa22031b8526d101fb47ece38fae37adb42fd30 527 kind=1 arity=65 fname=vs.interop%2fjava-str
+module fn.2 fn.2.wasm sha256:80b9a2b0ab91500a20fd336151abc9cb9f030ff1b4e6840dca0a44f142bb642b 1878 kind=1 arity=65 fname=vs.interop%2f-str1
+module fn.3 fn.3.wasm sha256:0b0bd35934998578a91ec5e2110a7c63dce367316d928611e9498f2b14d66e1e 1631 kind=1 arity=66 fname=vs.interop%2f-own-method
 leaf meta 0 "\x01vaeve.flat.chunk/defseqhandle"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"

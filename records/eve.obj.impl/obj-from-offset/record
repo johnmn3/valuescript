@@ -3,7 +3,7 @@ name eve.obj.impl/obj-from-offset
 source vendor/eve/src/eve/obj.cljc
 span sha256:2d3153aae39197c5a19ab83fe224ae812763eeb3d60cf722649e2b8b3de27719 42
 module fn fn.wasm sha256:3b7048f63f56fa6655d24294fb4f65d22171c14d81337368bc48ea611b4a7422 4865 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:7b09984efc77aa1adbc60746c008d9adbcc7c7ca0aaadfabd91abac04e261dd8 2979 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:7b09984efc77aa1adbc60746c008d9adbcc7c7ca0aaadfabd91abac04e261dd8 2979 kind=1 arity=65 fname=eve.obj.impl%2fdecode-obj-schema
 module clo-9c5185d05fd20cc8 clo-9c5185d05fd20cc8.wasm sha256:97e5e24b66e284ee562f856fd7c3ae06bc1171ea5f9b59ff4d032be425477c8b 523 kind=1 cid=clo-9c5185d05fd20cc8 capc=1 argc=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"

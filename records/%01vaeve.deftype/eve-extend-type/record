@@ -3,16 +3,16 @@ name vaeve.deftype/eve-extend-type
 source vendor/eve/src/eve/deftype.cljc
 span sha256:196cec200f1e75750c413795d020f4c13102c2d5f94078e5ad1b05201918361b 180
 module fn fn.wasm sha256:8014e7ad9d77976eb0d7e34ffc62123f02834c465b63914802975111de079289 604 kind=1 arity=68
-module fn.1 fn.1.wasm sha256:60f148bcba4509da064207b4c978252c50559fc9916d1522e79af7a04a11a906 2575 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:60f148bcba4509da064207b4c978252c50559fc9916d1522e79af7a04a11a906 2575 kind=1 arity=67 fname=eve.deftype.macros%2feve-extend-type%2a
 module clo-27a444b9eebe8b50 clo-27a444b9eebe8b50.wasm sha256:dfc301eb47cb8429f62ef000ba6e9be63151ce68b0abc50675493882953eb457 454 kind=1 cid=clo-27a444b9eebe8b50 capc=0 argc=1 arity=65
-module fn.2 fn.2.wasm sha256:d1e53b302727fe9f3206196b0783774758bf8e41cb5242e5a5371a05627daad2 899 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:d1e53b302727fe9f3206196b0783774758bf8e41cb5242e5a5371a05627daad2 899 kind=1 arity=65 fname=eve.deftype-proto.sio%2fextend-eve-type
 module clo-d6e19a8f385c15b4 clo-d6e19a8f385c15b4.wasm sha256:58c2c6abd9fd49f90983bd5f6d49268d52685526eadcf1d45f3658a3b18e1956 890 kind=1 cid=clo-d6e19a8f385c15b4 capc=3 argc=1 arity=68
 module clo-abebdd92c4062d39 clo-abebdd92c4062d39.wasm sha256:4653401ceadae795b7eb64d6d6b5c01268a3b24538ead3158dbf79770c4e9c2a 915 kind=1 cid=clo-abebdd92c4062d39 capc=3 argc=1 arity=68
-module fn.3 fn.3.wasm sha256:2d4c0bcfc9b8b598eaf9fb51e45def4f1bb90eb2f0c292208252d480459ea340 1047 kind=1 arity=69
-module fn.4 fn.4.wasm sha256:49464808b601cc6f794cbc0abe925926ab0af6de70c1a529e545a4c0b41df9ea 566 kind=1 arity=66
+module fn.3 fn.3.wasm sha256:2d4c0bcfc9b8b598eaf9fb51e45def4f1bb90eb2f0c292208252d480459ea340 1047 kind=1 arity=69 fname=eve.deftype-proto%2fjvm-transform-extend-method-body
+module fn.4 fn.4.wasm sha256:49464808b601cc6f794cbc0abe925926ab0af6de70c1a529e545a4c0b41df9ea 566 kind=1 arity=66 fname=eve.deftype-proto%2fjvm-field-bindings
 module clo-4d0c6bbfce181ad3 clo-4d0c6bbfce181ad3.wasm sha256:24ba6a896ac6ec0c2f31a686b21b58fd012237a8592b9774a9172396787c202c 541 kind=1 cid=clo-4d0c6bbfce181ad3 capc=2 argc=1 arity=67
 module clo-e08c0e53059a0b4f clo-e08c0e53059a0b4f.wasm sha256:0eda66d0bff7c703b4e3a3cf85d5c0dc05647d113f3c29bae5e5a102d05b3638 2742 kind=1 cid=clo-e08c0e53059a0b4f capc=1 argc=1 arity=66
-module fn.5 fn.5.wasm sha256:fa0400500b5df1262c7bb0e490f2c17646ba1c17f2ad1fb8079ec7a1c807d18d 5003 kind=1 arity=67
+module fn.5 fn.5.wasm sha256:fa0400500b5df1262c7bb0e490f2c17646ba1c17f2ad1fb8079ec7a1c807d18d 5003 kind=1 arity=67 fname=eve.deftype-proto%2fjvm-rewrite-set%21-forms
 module clo-a69b00d403c66553 clo-a69b00d403c66553.wasm sha256:ef468e0d9bf0820963ef6b45ab1e47173306149c1cb43e068ff358bc898bab5e 541 kind=1 cid=clo-a69b00d403c66553 capc=2 argc=1 arity=67
 module clo-2609f2c815e0346e clo-2609f2c815e0346e.wasm sha256:0b655bcfc7663e2d72943801dcd42360ebafbc2c3ba1dfc5e5a63642214a9b86 612 kind=1 cid=clo-2609f2c815e0346e capc=2 argc=1 arity=67
 leaf fn 0 "eve.deftype.macros/eve-extend-type*"

@@ -6,17 +6,17 @@ module value value.wasm sha256:043491913dbe7a6e03e2a8dbb3439b06df06363c6e5d7e1ff
 module meta meta.wasm sha256:6af30b8ca5bae8cc1c22abba1be75e7deef5aaf7f473d2d91f2c265be1473ae2 415 kind=0
 module meta.1 meta.1.wasm sha256:8462f5c8919cee44b64f133106985858bbbc6875925636d63aa6272628102eac 687 kind=0
 module meta.2 meta.2.wasm sha256:6c7b5bee26482b21ec4ea61fafa3fabb538abfab6909eaddd0acb3dcd778097f 673 kind=0
-module value.1 value.1.wasm sha256:c87cf96c880c6ddca60dee92b916e216a13cf2ee7ed357a99e9e64a0c181d239 424 kind=2
+module value.1 value.1.wasm sha256:c87cf96c880c6ddca60dee92b916e216a13cf2ee7ed357a99e9e64a0c181d239 424 kind=2 fname=eve.flat.source%2f%49%46ield%53ource--vs-t--field
 module meta.3 meta.3.wasm sha256:63c76e970be0313d5c6bb4f4d67b1ea38be985a4f926c4fad8ce30c1871822a1 428 kind=0
 module meta.4 meta.4.wasm sha256:51c50beee3c04001dc121a72451d793d1c27da1bc01e0a17c2cf9a5b29d9afda 501 kind=0
 module meta.5 meta.5.wasm sha256:7611e823a97ac3cbcdc55ecfae58e80273a17d21edaad4892010e01749a28ea1 478 kind=0
 module meta.6 meta.6.wasm sha256:d90a7a1aa06786f9aef1c05e80f111e673036a98e2e493d03add12c2ff047b93 662 kind=0
-module value.2 value.2.wasm sha256:6ae9693ba75628ee48739660765c0379fec677a79a001bbeb2394e3b88e1832c 428 kind=2
+module value.2 value.2.wasm sha256:6ae9693ba75628ee48739660765c0379fec677a79a001bbeb2394e3b88e1832c 428 kind=2 fname=eve.flat.source%2f%49%46ield%53ource--vs-t--field-map
 module meta.7 meta.7.wasm sha256:50a3ecb40fa9daba2e488f04f0e992bd478d386b0bcc740a329b788c5ce5ef94 432 kind=0
 module meta.8 meta.8.wasm sha256:5276b21e6d53acfc9298b3f701d5a7ea603b01653cb47f7aa2aa1a17fad2e38e 505 kind=0
 module meta.9 meta.9.wasm sha256:69de691c994fbb6f2bd905a6d766000f56d782f3509c50a6438871b64c7234e0 486 kind=0
 module meta.10 meta.10.wasm sha256:1f6f20bd167070b315629bc18e2dd8037088cd513ee2f7b55a8c5dd13abe0ea8 651 kind=0
-module value.3 value.3.wasm sha256:aabfec7ac240d569cc4add4689291c27deba7b4cd411211377e75fa44777e969 431 kind=2
+module value.3 value.3.wasm sha256:aabfec7ac240d569cc4add4689291c27deba7b4cd411211377e75fa44777e969 431 kind=2 fname=eve.flat.source%2f%49%46ield%53ource--vs-t--source-bytes
 module meta.11 meta.11.wasm sha256:3fcc913a5b96d5bc6981a25652b6c5bf69d8bfa5507f940070bd8454ec7d3142 435 kind=0
 module meta.12 meta.12.wasm sha256:339dd3170c4952559b3611615bd48a8f4c3ad1d222334607ccc984bccd89bfeb 508 kind=0
 module meta.13 meta.13.wasm sha256:513e1ab676c27a3a93fb8ab115707ad6ea5c1c730c1ca477dd7638dcef02403a 492 kind=0

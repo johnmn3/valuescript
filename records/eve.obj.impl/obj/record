@@ -4,12 +4,12 @@ source vendor/eve/src/eve/obj.cljc
 span sha256:0516f41b1ca7d5d8cabc8b321a33cbda27a41fd3b5deb68ae2745f289b20ecd7 18
 module fn fn.wasm sha256:7a0ccb4f9904b1f2f4dc7fdd73b4c7f42b3636a36f023a9e2bd6b12c71547040 493 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:8c0b07613159a5be043eeb41f3de6334ce291ff14fef0a9075b4c2a136c88569 2345 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:7a6411a250e49baef15303d61ec26d2a81df197a7f90b9d5adb94bb564281d10 7065 kind=1 arity=67
-module fn.3 fn.3.wasm sha256:5ae2e705e1213acd8a3ee62c8f8ce3c378701eb1be7a30e1905694dc281b0a80 1763 kind=1 arity=65
-module fn.4 fn.4.wasm sha256:94171ecd26a0fb107cfc9752e3f45d50dc197be3a625c0e660c391a8397f3f1b 699 kind=1 arity=68
-module fn.5 fn.5.wasm sha256:596b659264b5e938385917402cf3c596195ce939be0d0fdde25370a8bfd5971c 1075 kind=1 arity=66
-module fn.6 fn.6.wasm sha256:f575b1c9e0b43a2fed044132490ab875701f940193a94c9d8e3f79a4a92fe251 701 kind=1 arity=68
-module fn.7 fn.7.wasm sha256:d64d45e69894347f9f6fdd4c046abd7ea30cad0418cd2952d5e6f5c058e527e0 14104 kind=1 arity=69
+module fn.2 fn.2.wasm sha256:7a6411a250e49baef15303d61ec26d2a81df197a7f90b9d5adb94bb564281d10 7065 kind=1 arity=67 fname=eve.obj.impl%2fwrite-obj-block%21
+module fn.3 fn.3.wasm sha256:5ae2e705e1213acd8a3ee62c8f8ce3c378701eb1be7a30e1905694dc281b0a80 1763 kind=1 arity=65 fname=eve.obj.impl%2fencode-obj-schema
+module fn.4 fn.4.wasm sha256:94171ecd26a0fb107cfc9752e3f45d50dc197be3a625c0e660c391a8397f3f1b 699 kind=1 arity=68 fname=eve.deftype-proto.alloc%2f-sio-write-u16%21
+module fn.5 fn.5.wasm sha256:596b659264b5e938385917402cf3c596195ce939be0d0fdde25370a8bfd5971c 1075 kind=1 arity=66 fname=eve.array%2faget
+module fn.6 fn.6.wasm sha256:f575b1c9e0b43a2fed044132490ab875701f940193a94c9d8e3f79a4a92fe251 701 kind=1 arity=68 fname=eve.deftype-proto.alloc%2f-sio-write-bytes%21
+module fn.7 fn.7.wasm sha256:d64d45e69894347f9f6fdd4c046abd7ea30cad0418cd2952d5e6f5c058e527e0 14104 kind=1 arity=69 fname=eve.obj.impl%2fwrite-field%21
 module clo-9c85c8f02d28a55c clo-9c85c8f02d28a55c.wasm sha256:e57c7a82d721389906e549c2128a0ae4eaef0cca83af2daead94b2c88bd85174 2631 kind=1 cid=clo-9c85c8f02d28a55c capc=0 argc=1 arity=65
 module clo-b63cd2f73a859bca clo-b63cd2f73a859bca.wasm sha256:62a1be878e97f9dc08a9867a9a2c4679b90993a5bf66525584ad673ee990d284 530 kind=1 cid=clo-b63cd2f73a859bca capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/rt-kvmap-own"

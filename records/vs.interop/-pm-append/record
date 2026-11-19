@@ -3,8 +3,8 @@ name vs.interop/-pm-append
 source src/vs/interop.vs
 span sha256:01cd69ee37fcf8761463920d0fb0af75f4c71b0214e1d7ec090026e60e94ccea 408
 module fn fn.wasm sha256:f173886848f9ebda806f00645668be4884a8203f71ba656eaadfff8240c28c02 706 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:3413394a069947163ce679d107e18b0b10c2a4959e30885b11f8a9634e3d5b6b 1141 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:65e27b488abae739777c74a1d05e541282a190255cd9d6500eede1f7e52d52d2 774 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:3413394a069947163ce679d107e18b0b10c2a4959e30885b11f8a9634e3d5b6b 1141 kind=1 arity=66 fname=vs.interop%2f-pm-write
+module fn.2 fn.2.wasm sha256:65e27b488abae739777c74a1d05e541282a190255cd9d6500eede1f7e52d52d2 774 kind=1 arity=68 fname=vs.interop%2f-pm-write
 module clo-506aef7a72433f7a clo-506aef7a72433f7a.wasm sha256:29c811496c74bc7213eeefcac62c0a24484b002221033a1a7c4158187db47734 620 kind=1 cid=clo-506aef7a72433f7a capc=0 argc=2 arity=66
 module clo-9cb18682d26ce46f clo-9cb18682d26ce46f.wasm sha256:b6d5c50b93d50c4d824eee85e5c9e1707f274a11d4884279db8c17fcc5ca7b02 526 kind=1 cid=clo-9cb18682d26ce46f capc=0 argc=1 arity=65
 module clo-fbc315dde97e9c86 clo-fbc315dde97e9c86.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 cid=clo-fbc315dde97e9c86 capc=0 argc=1 arity=65

@@ -4,7 +4,7 @@ source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
 module value value.wasm sha256:d63dad8acd3086a68261f7e1f23da69da03f47c05ee574a6c373c07eaad023b2 426 kind=2
 module meta meta.wasm sha256:952765d149877312b434416a325552897383fbb9c9d702db4303239b3f67e031 421 kind=0
-module value.1 value.1.wasm sha256:db64209e0a470d898e362437a055d78ff2f1595e117d8841ad4b19e1bf563055 911 kind=2
+module value.1 value.1.wasm sha256:db64209e0a470d898e362437a055d78ff2f1595e117d8841ad4b19e1bf563055 911 kind=2 fname=eve.deftype-proto.alloc%2f%4avm%53lab%43tx--vs-shape
 module meta.1 meta.1.wasm sha256:184263429353d22a609a25feb9dd294f7925cff07db80c427bf8f6a4e89077ea 431 kind=0
 module meta.2 meta.2.wasm sha256:3373fc9ecd640ee9ca3951d6669cb40046ef04cb03b09310d4ffae1f57566184 1078 kind=0
 module meta.3 meta.3.wasm sha256:24c046578d5929c2466d69ed2ea8ee52537c2be8d547ae00ad74a2efa39e2890 1066 kind=0

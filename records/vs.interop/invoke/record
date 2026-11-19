@@ -35,31 +35,31 @@ module fn.2 fn.2.wasm sha256:1a35106f06035c1d16782c87c864128097d9ffb97d4daa85d0e
 module fn.3 fn.3.wasm sha256:f246cd382463f4eb81d292bc56fb28ce1ec8846c330ec00a428347e20662095d 624 kind=1 arity=69
 module fn.4 fn.4.wasm sha256:a508ce8b4aa81f195677f7edcd602ab11529b1fd98e32b39ef3743dc21faaf7e 653 kind=1 arity=70
 module clo-221d252f8c4fb67b clo-221d252f8c4fb67b.wasm sha256:e624168f4e8cef10986b8c65eb53b80a1be811568402cd1bc6ed119b1e5b6692 1545 kind=1 cid=clo-221d252f8c4fb67b capc=1 argc=1 arity=66
-module fn.5 fn.5.wasm sha256:660bc2824847b5796bfe546bb48cdd88eb1f99c871e17e0a300abd7f0e4b7cd5 781 kind=1 arity=65
-module fn.6 fn.6.wasm sha256:67bc9791d4fa8ebf52e6a55f2323214e427ca84cc571dbfe0cd1b90f86065d7b 2779 kind=1 arity=67
-module fn.7 fn.7.wasm sha256:ae3623ffa3b5f5065ce6978f37a0ac85798a69113c68456967dae52b273a4219 6570 kind=1 arity=65
-module fn.8 fn.8.wasm sha256:2c7a54bdd57363733085c045ef6d1ff3cba5eb1931dba3d98e2774d9a69982e9 1495 kind=1 arity=66
-module fn.9 fn.9.wasm sha256:8bdb1a74e304463b34e46bfd32e11bf0e41b3ca70353828229c1ede7c2c62004 2743 kind=1 arity=66
-module fn.10 fn.10.wasm sha256:b682dd342f6b3d48f6c601b3ed675f3d2a359a4264ff706b6253a036facc5b24 737 kind=1 arity=65
-module fn.11 fn.11.wasm sha256:349808983d045d4a8c31fa6bcf6a6ab5a0e4f6b31817ee2cdc7779545d1b534a 2560 kind=1 arity=66
+module fn.5 fn.5.wasm sha256:660bc2824847b5796bfe546bb48cdd88eb1f99c871e17e0a300abd7f0e4b7cd5 781 kind=1 arity=65 fname=java.util.%41bstract%4dap%2f-entries
+module fn.6 fn.6.wasm sha256:67bc9791d4fa8ebf52e6a55f2323214e427ca84cc571dbfe0cd1b90f86065d7b 2779 kind=1 arity=67 fname=java.util.%41bstract%4dap%2f-put%21
+module fn.7 fn.7.wasm sha256:ae3623ffa3b5f5065ce6978f37a0ac85798a69113c68456967dae52b273a4219 6570 kind=1 arity=65 fname=vs.interop%2fclass-name-of
+module fn.8 fn.8.wasm sha256:2c7a54bdd57363733085c045ef6d1ff3cba5eb1931dba3d98e2774d9a69982e9 1495 kind=1 arity=66 fname=vs.interop%2ffind-method%2a
+module fn.9 fn.9.wasm sha256:8bdb1a74e304463b34e46bfd32e11bf0e41b3ca70353828229c1ede7c2c62004 2743 kind=1 arity=66 fname=java.util.%41bstract%4dap%2f-remove%21
+module fn.10 fn.10.wasm sha256:b682dd342f6b3d48f6c601b3ed675f3d2a359a4264ff706b6253a036facc5b24 737 kind=1 arity=65 fname=java.util.%41bstract%4dap%2f-clear
+module fn.11 fn.11.wasm sha256:349808983d045d4a8c31fa6bcf6a6ab5a0e4f6b31817ee2cdc7779545d1b534a 2560 kind=1 arity=66 fname=java.util.%41bstract%4dap%2f-equals
 module clo-0b866db043babd10 clo-0b866db043babd10.wasm sha256:fb1c045100a9a963f862ae7e3a3534e5254e977ec07735a9594145b95357a613 2490 kind=1 cid=clo-0b866db043babd10 capc=0 argc=2 arity=66
-module fn.12 fn.12.wasm sha256:1c58b239761dffca9549b66c35a3b1b2db92db86d1c0b91ffc0689ef82006bae 777 kind=1 arity=65
-module fn.13 fn.13.wasm sha256:64edd7c3145604ff84bb6242cd45603c4ff030233be18f33e0f7a27d4218c330 3107 kind=1 arity=67
+module fn.12 fn.12.wasm sha256:1c58b239761dffca9549b66c35a3b1b2db92db86d1c0b91ffc0689ef82006bae 777 kind=1 arity=65 fname=java.util.%41bstract%4dap%2f-to-string
+module fn.13 fn.13.wasm sha256:64edd7c3145604ff84bb6242cd45603c4ff030233be18f33e0f7a27d4218c330 3107 kind=1 arity=67 fname=vs.interop%2finvoke%2a
 module clo-3f9e615702fa2482 clo-3f9e615702fa2482.wasm sha256:4ecf000637bd5c9c4a08412ab54e7f0c47daad583b35761fc0d3dbef5ee95c15 476 kind=1 cid=clo-3f9e615702fa2482 capc=0 argc=1 arity=65
 module clo-bf714e45d6128d26 clo-bf714e45d6128d26.wasm sha256:4b947a7867e65337e86df7b296689c79f4155c25490c32a33d61758c32639021 493 kind=1 cid=clo-bf714e45d6128d26 capc=1 argc=1 arity=66
 module clo-e8730b7188e36777 clo-e8730b7188e36777.wasm sha256:a0815cbfcf76833af9af66b6e953c45ec1112d80ddd9e6616473ee00e212bafe 2637 kind=1 cid=clo-e8730b7188e36777 capc=2 argc=1 arity=67
-module fn.14 fn.14.wasm sha256:c5b2c778b011df6e82a106798e94cdbf24ac42eeabc874b39b76f4580d014279 1420 kind=1 arity=65
-module fn.15 fn.15.wasm sha256:1dbd64045327d0becbe15177e3bcf3fb5da1ba9225812e46e5ae0b095523bed2 1480 kind=1 arity=64
+module fn.14 fn.14.wasm sha256:c5b2c778b011df6e82a106798e94cdbf24ac42eeabc874b39b76f4580d014279 1420 kind=1 arity=65 fname=vs.interop%2flinearize
+module fn.15 fn.15.wasm sha256:1dbd64045327d0becbe15177e3bcf3fb5da1ba9225812e46e5ae0b095523bed2 1480 kind=1 arity=64 fname=vs.interop%2f-read-builtin
 module clo-f590da07b1352e9f clo-f590da07b1352e9f.wasm sha256:f3d4dde5723d07179a6cf80637016f48ca2b74444d35819e34520068761882c8 484 kind=1 cid=clo-f590da07b1352e9f capc=1 argc=1 arity=66
 module clo-b2581ac719d0cb18 clo-b2581ac719d0cb18.wasm sha256:4333a3f08aa99c7b08c1f051d9322134d75c9d2ac691c4b972d9afe10819f879 2340 kind=1 cid=clo-b2581ac719d0cb18 capc=1 argc=1 arity=66
 module clo-7f5a00b33ea131c5 clo-7f5a00b33ea131c5.wasm sha256:6f0dde52058b4c5880942a76ef92c630dfdddf3090a03778db7a5e5c6cb09831 1676 kind=1 cid=clo-7f5a00b33ea131c5 capc=1 argc=1 arity=66
 module clo-c52837ab0809fbc2 clo-c52837ab0809fbc2.wasm sha256:cc53665bbfe7f2bc5902c59792de029e5092e1965a4020bf986975ae196bf8fb 537 kind=1 cid=clo-c52837ab0809fbc2 capc=1 argc=1 arity=66
-module fn.16 fn.16.wasm sha256:bef35d712b53271c90ede41b87650007bbafc3c8a43b82b0b6c000e6d9db5116 1829 kind=1 arity=67
-module fn.17 fn.17.wasm sha256:65c9efb3c6ab39975b3100abb515967eb35c0e88cb86e5aca7b95a40106ef233 1811 kind=1 arity=70
-module fn.18 fn.18.wasm sha256:bf9c1c79b3d10efd086cfa4d79f79329a537d010092b4aed250523eef842fdfc 1581 kind=1 arity=65
+module fn.16 fn.16.wasm sha256:bef35d712b53271c90ede41b87650007bbafc3c8a43b82b0b6c000e6d9db5116 1829 kind=1 arity=67 fname=vs.interop%2fobject-method
+module fn.17 fn.17.wasm sha256:65c9efb3c6ab39975b3100abb515967eb35c0e88cb86e5aca7b95a40106ef233 1811 kind=1 arity=70 fname=vs.interop%2f-call-method
+module fn.18 fn.18.wasm sha256:bf9c1c79b3d10efd086cfa4d79f79329a537d010092b4aed250523eef842fdfc 1581 kind=1 arity=65 fname=vs.interop%2fdirect-supers
 module clo-1623d9c323f1dddc clo-1623d9c323f1dddc.wasm sha256:637d3f63ed3d791d5d93797b33db9b41ef93c25925b2ae9385732723ad6ac715 572 kind=1 cid=clo-1623d9c323f1dddc capc=0 argc=0 arity=64
-module fn.19 fn.19.wasm sha256:a4a5eb0789c9e4f736f989f35dce0f780b6a4b39b468c9bbea0d05138b7e403f 1283 kind=1 arity=65
-module fn.20 fn.20.wasm sha256:8277f83afe3cd286f7e07b566cbd7124448a8b4232bebacd842e4cc331e53820 2723 kind=1 arity=66
+module fn.19 fn.19.wasm sha256:a4a5eb0789c9e4f736f989f35dce0f780b6a4b39b468c9bbea0d05138b7e403f 1283 kind=1 arity=65 fname=vs.interop%2f-class-name
+module fn.20 fn.20.wasm sha256:8277f83afe3cd286f7e07b566cbd7124448a8b4232bebacd842e4cc331e53820 2723 kind=1 arity=66 fname=java.util.%41bstract%4dap%2f-del
 module clo-889fd891c48fcc67 clo-889fd891c48fcc67.wasm sha256:2c7a3074b6dcbabca3cead0f2dec83f5d59364e435ddbc9a74d99313ce64bfe7 1296 kind=1 cid=clo-889fd891c48fcc67 capc=0 argc=1 arity=65
 module clo-5440b1f599d3c6e6 clo-5440b1f599d3c6e6.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-5440b1f599d3c6e6 capc=0 argc=2 arity=66
 module clo-aee03eed9b0557d9 clo-aee03eed9b0557d9.wasm sha256:448768ca545444e10d601a08479cbd5290adadd261fc5079252f5508d7c05ab6 450 kind=1 cid=clo-aee03eed9b0557d9 capc=0 argc=1 arity=65
@@ -69,8 +69,8 @@ module clo-378285155d0a63b6 clo-378285155d0a63b6.wasm sha256:dabbcc07c41b8d81aaa
 module clo-6c842d67371234f6 clo-6c842d67371234f6.wasm sha256:ff7ee525e3bf63ed1d30f66e89db9d086ba751989630be92bc16adfb2cf0795a 524 kind=1 cid=clo-6c842d67371234f6 capc=3 argc=0 arity=67
 module clo-d6c550c202344f05 clo-d6c550c202344f05.wasm sha256:e23e5380af6bbe0ae1416f5e5c66d0e25d3cb32566108b06790f5a0c82489188 1002 kind=1 cid=clo-d6c550c202344f05 capc=1 argc=1 arity=66
 module clo-0e0b72a90fafc72b clo-0e0b72a90fafc72b.wasm sha256:dc7ba3776f155ca635bf98d50ec6c2a3ab56eca0b2f98c18e1298de29f3b7da2 470 kind=1 cid=clo-0e0b72a90fafc72b capc=1 argc=1 arity=66
-module fn.21 fn.21.wasm sha256:3e4f482536d061ada2277b5492d7d7d2909f0f85089ff93ded1bab417e66a424 1758 kind=1 arity=65
-module fn.22 fn.22.wasm sha256:52c520506ede8b1cac272b8c9221b986b6d9e552332e35870190a35e5eb01572 3425 kind=1 arity=65
+module fn.21 fn.21.wasm sha256:3e4f482536d061ada2277b5492d7d7d2909f0f85089ff93ded1bab417e66a424 1758 kind=1 arity=65 fname=vs.interop%2f-java-hash
+module fn.22 fn.22.wasm sha256:52c520506ede8b1cac272b8c9221b986b6d9e552332e35870190a35e5eb01572 3425 kind=1 arity=65 fname=vs.interop%2f-java-to-string
 module clo-88f4e1a3dbfb5c72 clo-88f4e1a3dbfb5c72.wasm sha256:828e76e82f30a03118d5ec209969b2f00675905a0a386432d6e673ac251407b1 884 kind=1 cid=clo-88f4e1a3dbfb5c72 capc=0 argc=2 arity=66
 leaf clo-24a3c0f64b39f142 0 "\x02:state"
 leaf clo-24a3c0f64b39f142 1 "get"

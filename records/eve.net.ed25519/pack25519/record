@@ -3,10 +3,10 @@ name eve.net.ed25519/pack25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:e6df70ca9f28ebab14a4aa409fadf511eb5d2ee8f3c89d411297e1eede2b611a 53
 module fn fn.wasm sha256:8ce734c82b7c316f7551f8dd1c79865bda13b5ae977c17fdae500c73240a7795 1798 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:7b0e07da5145046aece1823093c44e681b13f964ed6ae6c59db7842a6436fc34 858 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:7b0e07da5145046aece1823093c44e681b13f964ed6ae6c59db7842a6436fc34 858 kind=1 arity=65 fname=eve.core%2frseq
 module clo-5ef7de846a6b08d3 clo-5ef7de846a6b08d3.wasm sha256:2d9036d0a47ccbbe4a71089fe572b2384dfe9edac262a02f9fd3c94d732a09c0 1014 kind=1 cid=clo-5ef7de846a6b08d3 capc=0 argc=2 arity=66
 module clo-c029e6c802b21abf clo-c029e6c802b21abf.wasm sha256:896010e1e63c7f97e97b8f86a824fef34f6dfb8002878f49f7b56660edaa2b0a 528 kind=1 cid=clo-c029e6c802b21abf capc=0 argc=1 arity=65
-module fn.2 fn.2.wasm sha256:620b2ccbf377dbc1dcbe69690f20b9d0f01a158ed1472899ab890cecb85ce778 588 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:620b2ccbf377dbc1dcbe69690f20b9d0f01a158ed1472899ab890cecb85ce778 588 kind=1 arity=67 fname=eve.net.ed25519%2fselect
 module clo-aaca977e81f01512 clo-aaca977e81f01512.wasm sha256:1eff80cdb5e81f6bb95ddff9f3066a91d81a18bf961a97776213b37617df217f 566 kind=1 cid=clo-aaca977e81f01512 capc=1 argc=2 arity=67
 leaf fn 0 "clo-5ef7de846a6b08d3"
 leaf fn 1 "vs.core/rt-lng-bits"

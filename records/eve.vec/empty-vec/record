@@ -4,7 +4,7 @@ source vendor/eve/src/eve/vec.cljc
 span sha256:08e2b60f5ec4ff4886f3243b286b17cb210b3b832b10963effb2f6acaa47d7eb 66
 module fn fn.wasm sha256:a053e12756b2fa7a0c47ed3d7b3240635f8334cfe8cfce802ce80c5bbbb4849c 784 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:b4a851c7fe2ccb139094976fb26fa6535a5f1925b262db97389128da6fac2e9d 3850 kind=1 arity=65
-module fn.2 fn.2.wasm sha256:9300262d0b3539296699ddb9ca091ec222488884f9ab4936ff4340369afc75e5 1520 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:9300262d0b3539296699ddb9ca091ec222488884f9ab4936ff4340369afc75e5 1520 kind=1 arity=65 fname=eve.deftype-proto.alloc%2fctx-domain-bytes
 module clo-1d328ea3b9be64f2 clo-1d328ea3b9be64f2.wasm sha256:766d4c29b0c34fa721317cd56cd1d368e468abe09a51e14f79f32af4d9862383 889 kind=1 cid=clo-1d328ea3b9be64f2 capc=0 argc=2 arity=66
 module clo-6cae7769077ac583 clo-6cae7769077ac583.wasm sha256:31ff036acf54c8beb5d78be5b5e174a0e000ee08c8f708f83714f042277bcb34 652 kind=1 cid=clo-6cae7769077ac583 capc=1 argc=2 arity=67
 module clo-0648e0b01f93ab2c clo-0648e0b01f93ab2c.wasm sha256:f56bcb756455c6515e407498c4acab2a9f85477ae3311aba1bd29e17785acf74 474 kind=1 cid=clo-0648e0b01f93ab2c capc=1 argc=1 arity=66

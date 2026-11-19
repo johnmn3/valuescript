@@ -4,7 +4,7 @@ source vendor/eve/src/eve/obj/impl.cljc
 span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
 module value value.wasm sha256:bec6b354a04614a439e2026f01370c79c29aec8a876146b69b31985c960d356e 408 kind=2
 module meta meta.wasm sha256:13538e7ec6f639769e4a60817d208519d3fcff64e6ecfe1a8e78e85b76d9f475 403 kind=0
-module value.1 value.1.wasm sha256:0f97ab0b2c754ff72d3339dd2015fb5cb4af9e2fedb4b38c424378d634d5d4b5 554 kind=2
+module value.1 value.1.wasm sha256:0f97ab0b2c754ff72d3339dd2015fb5cb4af9e2fedb4b38c424378d634d5d4b5 554 kind=2 fname=eve.obj.impl%2f%4fbj--vs-shape
 module meta.1 meta.1.wasm sha256:d7a7a48aafb700432d5ec33879a4c12ea789d19a842438307f049c29a31b6d98 413 kind=0
 module meta.2 meta.2.wasm sha256:b7c04f742a4d0c2e1ac7e3911dc6095c01c5cc2ca63d1889d692f36ac7543070 733 kind=0
 module meta.3 meta.3.wasm sha256:298eba16a84c46d71ea2096d91c40fe385cac1bace64cfdadcc21c666db5c7a9 721 kind=0

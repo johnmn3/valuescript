@@ -4,7 +4,7 @@ source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0d8639af3242fd3dae83d3cd68a466cd97954c4a64ba62310285a9977225417d 30
 module value value.wasm sha256:3d9aa576bc6bc64e59b73dee54403fd4c622a1ce623ca61d441bcbfe045565b4 415 kind=2
 module meta meta.wasm sha256:c3998731596355d76383529ce80a5bdcca7925d549fd0311bc5c6735e0f4ecda 410 kind=0
-module value.1 value.1.wasm sha256:75b64b3252d15197f52bae15c34b74bc81b5ed15dd8480eb24b23e6e18d9b0e2 478 kind=2
+module value.1 value.1.wasm sha256:75b64b3252d15197f52bae15c34b74bc81b5ed15dd8480eb24b23e6e18d9b0e2 478 kind=2 fname=eve.flat.chunk%2f%42ytes%56al--vs-shape
 module meta.1 meta.1.wasm sha256:04e385260947615cf05409fe9f3edc3de2274085be7c33c74315babaef286904 420 kind=0
 module meta.2 meta.2.wasm sha256:7a286e0ef4c3f2d3c157eda323484ec9360c208a41db9c7aa547091ee59ac3af 659 kind=0
 module meta.3 meta.3.wasm sha256:f73f3d08ebf60122be1849a6b9a6a922b8bd7b3454dffde8d997c3e3f68dad3e 647 kind=0

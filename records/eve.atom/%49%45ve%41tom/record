@@ -6,12 +6,12 @@ module value value.wasm sha256:bb8042028acfa7897f03a111373346b5e366251f2a6ad82b3
 module meta meta.wasm sha256:44c3904e286f9ed7c8f6ec6b4b7a9ee5493767754d741a16448e7dc41b62400d 404 kind=0
 module meta.1 meta.1.wasm sha256:bad68bda2f7ad2809e35fa3d7823b7041ebe8605172117176ffad71321625219 665 kind=0
 module meta.2 meta.2.wasm sha256:03dffbb7858546dbf9aa3a74a6862cf012e50e3048f31b68a4219bb0de7aa7b5 651 kind=0
-module value.1 value.1.wasm sha256:27871046c587c4566522c4e5dfce0ecbb23ad5f87d2e4df1fb88bea464f11a56 420 kind=2
+module value.1 value.1.wasm sha256:27871046c587c4566522c4e5dfce0ecbb23ad5f87d2e4df1fb88bea464f11a56 420 kind=2 fname=eve.atom%2f%49%45ve%41tom--vs-t--domain-state
 module meta.3 meta.3.wasm sha256:22d5e132af4071befc3f3c2d550d17964fa0e5c4f2c2bb27438c56365d3bc48b 424 kind=0
 module meta.4 meta.4.wasm sha256:30917afba8d065a5257df33f5ac2758b2f4d7c80e2edbc08d40ff1d62cf22b46 497 kind=0
 module meta.5 meta.5.wasm sha256:7d0912530342f0e70c25441d0243b2f8eec6b149ffc5ffdfaf677eb8cef15caa 470 kind=0
 module meta.6 meta.6.wasm sha256:de8b3910fb44dc3add69e9ff566964f6f39557f65e101e3c3804acd4b4056e1d 643 kind=0
-module value.2 value.2.wasm sha256:2f3127d38bf82af0eea53c5acdcce917adf7ac74325593191737bf41a0f174e1 421 kind=2
+module value.2 value.2.wasm sha256:2f3127d38bf82af0eea53c5acdcce917adf7ac74325593191737bf41a0f174e1 421 kind=2 fname=eve.atom%2f%49%45ve%41tom--vs-t--atom-slot-idx
 module meta.7 meta.7.wasm sha256:df70ff2e4287fd4697b0699fd46a3157788eec5b7ede15e768817fc9dc73ed5b 425 kind=0
 module meta.8 meta.8.wasm sha256:959b83ce0319b44c58be6249cb02cc53e6fe0d6747eb133e9857af26f67dbaa0 498 kind=0
 module meta.9 meta.9.wasm sha256:34337201381d025b3d13de1aa707838ead3f3da5669d00f95e7bdf8114786c2d 472 kind=0

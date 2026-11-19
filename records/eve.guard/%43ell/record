@@ -4,7 +4,7 @@ source vendor/eve/src/eve/guard.clj
 span sha256:4ae96bcca8bc869c31ec4cd9153814428ba977de76a2ff605bd44b09b11a2f50 29
 module value value.wasm sha256:05289c5cfe89856a67d136c0fd040d8ead3ea05d7ce0db76d7cdf67ef6c5611a 406 kind=2
 module meta meta.wasm sha256:a0b1194de204291158f37adfac0352d28d2a9014b22ad7c45d04fed7c6cfa8ef 401 kind=0
-module value.1 value.1.wasm sha256:5df153c7835e49ecfd9e0241dcd3c6ce4b378113b3e98bafba20b7ede1487baa 485 kind=2
+module value.1 value.1.wasm sha256:5df153c7835e49ecfd9e0241dcd3c6ce4b378113b3e98bafba20b7ede1487baa 485 kind=2 fname=eve.guard%2f%43ell--vs-shape
 module meta.1 meta.1.wasm sha256:5a64b325653923542d39966b78ca6783105a459f2e0385182461bcbd79f5509b 411 kind=0
 module meta.2 meta.2.wasm sha256:c8fef17a5ad4ba0d16049c7fc25657a58ce322f7f1f906befeb282dfa840b33f 665 kind=0
 module meta.3 meta.3.wasm sha256:875fa182fd6c8bf1806f83e0cbe11b9d60a8cabd01960d5d30bca268583066f5 653 kind=0

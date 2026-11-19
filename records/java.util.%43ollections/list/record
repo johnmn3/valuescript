@@ -53,12 +53,12 @@ module clo-bf27847651b6eed7.2 clo-bf27847651b6eed7.2.wasm sha256:7cfcd2f13ad3b07
 module clo-bf27847651b6eed7.3 clo-bf27847651b6eed7.3.wasm sha256:7cfcd2f13ad3b07d7255bb56604ad7d41faaa36e558a162ccffe671507d0b76a 435 kind=1 cid=clo-bf27847651b6eed7 capc=0 argc=1 arity=65
 module clo-691f86cbc90f0cd3 clo-691f86cbc90f0cd3.wasm sha256:dc7ba3776f155ca635bf98d50ec6c2a3ab56eca0b2f98c18e1298de29f3b7da2 470 kind=1 cid=clo-691f86cbc90f0cd3 capc=1 argc=1 arity=66
 module fn fn.wasm sha256:6d2579e9d30d39252018071d22260534e6de84dd09590463e8f022db2398b420 715 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:367471ed2810664f5c1569632b72d700b2dd5f8e179994f7a660062b6376b858 452 kind=1 arity=65
-module fn.2 fn.2.wasm sha256:eb236b01957ee0bc488b18d943347d5f937567460440e017abbbc26ff94c9a55 483 kind=1 arity=66
-module fn.3 fn.3.wasm sha256:30dab9fc1e135ab4bbb7876c13c11b45f4cd8100ee1ce324230bb4438b2a84ed 522 kind=1 arity=67
-module fn.4 fn.4.wasm sha256:526a90a31ecffe40c41ccf381320898bbd8c4f1677767957debf849cf8bf9ae9 600 kind=1 arity=68
-module fn.5 fn.5.wasm sha256:5dfd256728e97f103222c47e3840fc1f829db10bb05e2ac02a1ca39733b8e415 629 kind=1 arity=69
-module fn.6 fn.6.wasm sha256:6c45b8a2aae44633a6baa5a89134ba8db74230fc0235f6f992b527e6bd4d8d0b 3232 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:367471ed2810664f5c1569632b72d700b2dd5f8e179994f7a660062b6376b858 452 kind=1 arity=65 fname=vs.interop%2fconstruct
+module fn.2 fn.2.wasm sha256:eb236b01957ee0bc488b18d943347d5f937567460440e017abbbc26ff94c9a55 483 kind=1 arity=66 fname=vs.interop%2fconstruct
+module fn.3 fn.3.wasm sha256:30dab9fc1e135ab4bbb7876c13c11b45f4cd8100ee1ce324230bb4438b2a84ed 522 kind=1 arity=67 fname=vs.interop%2fconstruct
+module fn.4 fn.4.wasm sha256:526a90a31ecffe40c41ccf381320898bbd8c4f1677767957debf849cf8bf9ae9 600 kind=1 arity=68 fname=vs.interop%2fconstruct
+module fn.5 fn.5.wasm sha256:5dfd256728e97f103222c47e3840fc1f829db10bb05e2ac02a1ca39733b8e415 629 kind=1 arity=69 fname=vs.interop%2fconstruct
+module fn.6 fn.6.wasm sha256:6c45b8a2aae44633a6baa5a89134ba8db74230fc0235f6f992b527e6bd4d8d0b 3232 kind=1 arity=66 fname=vs.interop%2fconstruct%2a
 leaf clo-a299c067a92d28be 0 "first"
 leaf clo-b1b1a7f0be009840 0 "next"
 leaf clo-2bf7b6c1afc3630f 0 "rest"

@@ -6,7 +6,7 @@ module value value.wasm sha256:a0aff35e0e36761e86e766b016382b1255b4fe0920b0da525
 module meta meta.wasm sha256:b82b727b8671ebcc0418ce1670a7469fdf940f849369b046ef8d3c79c6c1ab40 422 kind=0
 module meta.1 meta.1.wasm sha256:ae785dc1ecd075cd51061795956909dd0fd613895bc942789546db8e1977395e 701 kind=0
 module meta.2 meta.2.wasm sha256:ce43b348f0fce03a8fd01abed36083664aae82e1b6ff36ccbd32288b9f1dc732 687 kind=0
-module value.1 value.1.wasm sha256:07993377343aaad2bdb7b8a580a2c132fa02ef665a77aebf7f87aa3be401a249 437 kind=2
+module value.1 value.1.wasm sha256:07993377343aaad2bdb7b8a580a2c132fa02ef665a77aebf7f87aa3be401a249 437 kind=2 fname=eve.deftype-proto.alloc%2f%49%57rapped%53io--vs-t--wrapped-sio
 module meta.3 meta.3.wasm sha256:128d636f23b24a6a158aa543d6daeb20116b0d2ee42d748d86d80798b391d42a 441 kind=0
 module meta.4 meta.4.wasm sha256:2228d07ea465cb3b7bf0d592b34784118a4deef735c8c54446b16a78467198be 514 kind=0
 module meta.5 meta.5.wasm sha256:b7ee51c158247c93d66e256fc8d35bfe61cda5168e5fe01f6e2d8fdf2e1c85cc 504 kind=0

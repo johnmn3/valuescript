@@ -6,7 +6,7 @@ module value value.wasm sha256:589f4a186b942ca36de3f7f245681099ac657b8be42b34d7a
 module meta meta.wasm sha256:34e6f12caa107153092ae111535bdfa8c6b767e71c1c7c3047d66a5656ba17ec 412 kind=0
 module meta.1 meta.1.wasm sha256:fddbbd4a3541464d8f9ef4477723bb049b20855ea7b065c6e5395ecbf3b705e4 681 kind=0
 module meta.2 meta.2.wasm sha256:651eeb65cc10cf4dc29db734919ce223cda7099f2f43c60ebf6dc080774cc08b 667 kind=0
-module value.1 value.1.wasm sha256:b1e83c00d8922be5368af5db39b0ade037c067053d6211f5b2230fa895fedcb3 425 kind=2
+module value.1 value.1.wasm sha256:b1e83c00d8922be5368af5db39b0ade037c067053d6211f5b2230fa895fedcb3 425 kind=2 fname=eve.core%2f%49%50rint%57ith%57riter--vs-t--pr-writer
 module meta.3 meta.3.wasm sha256:5ed380b0467386b78f73a386021ed2cc5a99a5d90eeb74a89d5dbab879c9205b 429 kind=0
 module meta.4 meta.4.wasm sha256:729b8a149daf338676534aea00c01a921fcfb05dc78fb03a0ef531f4e35595c8 502 kind=0
 module meta.5 meta.5.wasm sha256:2fe3ae22a62d48c06af998199cb0aeaaae603f852721ed0ada08061e7f05528e 480 kind=0

@@ -5,20 +5,20 @@ span sha256:ee1fa9a72130e7cb030c5439f0c9e0f5b5f296eaaec0a17b5aaa8691b055c49b 30
 module fn fn.wasm sha256:140bf0a346e5beec2381445331e0cec6815c164cdc2a5ac119a3ffb68a5b00ae 498 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:e702b919f8318c8737c9b421235d7abddda039266481e5e4b6b6b1aa10eac788 1454 kind=1 arity=67
 module clo-862b3a618e08d010 clo-862b3a618e08d010.wasm sha256:0c2ba6b6eb20f83d2dddc30b57855f393e85d83d49c8c8542b0e4f644acd159a 716 kind=1 cid=clo-862b3a618e08d010 capc=2 argc=1 arity=67
-module fn.2 fn.2.wasm sha256:55e7e1146533a7747e3de46811e4091528999c486990ab1bd1dc369f2bb9a03a 463 kind=1 arity=65
-module fn.3 fn.3.wasm sha256:3acdcd186bbaf144761ce06ceb6b8b760c4df0b0f7fa554e975be55b8ef11622 492 kind=1 arity=66
-module fn.4 fn.4.wasm sha256:0db8b9ae47d52be968641bcc177b8f1a2ac9c2a0709742562f412946413d331b 983 kind=1 arity=66
-module fn.5 fn.5.wasm sha256:4d56c8ba6c67908c15038b3a83fec471155400d57d2291eb38c7e7f4e10b238f 1350 kind=1 arity=67
-module fn.6 fn.6.wasm sha256:de7b81f818e6087966916937e5f7a849e3b28ad5e7a236ef86c2a653b769e33b 620 kind=1 arity=68
-module fn.7 fn.7.wasm sha256:c28ad5974270ffdb14151c7eef057e101c8c78bd80f42e0d4eaef0860663b12f 1483 kind=1 arity=67
-module fn.8 fn.8.wasm sha256:5d5fd5b6c1fb8bc765cde9d39de8c4b1bd2c5292c994b5dbcedcb2c51249d04f 7432 kind=1 arity=68
-module fn.9 fn.9.wasm sha256:58bb106ab21f47214f89c3ddf4fe0edef403b2586a1d1f6c25160f67be68fceb 16990 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:55e7e1146533a7747e3de46811e4091528999c486990ab1bd1dc369f2bb9a03a 463 kind=1 arity=65 fname=eve.array%2fint32-array
+module fn.3 fn.3.wasm sha256:3acdcd186bbaf144761ce06ceb6b8b760c4df0b0f7fa554e975be55b8ef11622 492 kind=1 arity=66 fname=eve.array%2fint32-array
+module fn.4 fn.4.wasm sha256:0db8b9ae47d52be968641bcc177b8f1a2ac9c2a0709742562f412946413d331b 983 kind=1 arity=66 fname=eve.array%2feve-array
+module fn.5 fn.5.wasm sha256:4d56c8ba6c67908c15038b3a83fec471155400d57d2291eb38c7e7f4e10b238f 1350 kind=1 arity=67 fname=eve.array%2feve-array
+module fn.6 fn.6.wasm sha256:de7b81f818e6087966916937e5f7a849e3b28ad5e7a236ef86c2a653b769e33b 620 kind=1 arity=68 fname=eve.array%2feve-array
+module fn.7 fn.7.wasm sha256:c28ad5974270ffdb14151c7eef057e101c8c78bd80f42e0d4eaef0860663b12f 1483 kind=1 arity=67 fname=eve.array%2fflat-eve-array
+module fn.8 fn.8.wasm sha256:5d5fd5b6c1fb8bc765cde9d39de8c4b1bd2c5292c994b5dbcedcb2c51249d04f 7432 kind=1 arity=68 fname=eve.array%2fmake-eve-array
+module fn.9 fn.9.wasm sha256:58bb106ab21f47214f89c3ddf4fe0edef403b2586a1d1f6c25160f67be68fceb 16990 kind=1 arity=67 fname=eve.array%2fmake-eve-array-from
 module clo-80bb41fbbb900859 clo-80bb41fbbb900859.wasm sha256:ff8ad9d8edd74e3f2e6e986d7c37fd35aa23c028829ef0ce0c59231ce5fd0f05 452 kind=1 cid=clo-80bb41fbbb900859 capc=0 argc=0 arity=64
 module clo-15c2f24c54ef70c8 clo-15c2f24c54ef70c8.wasm sha256:e0efd094da6c923c047728b80ebfd682affaabab33de88c7698aa85a2127d8d7 609 kind=1 cid=clo-15c2f24c54ef70c8 capc=0 argc=1 arity=65
-module fn.10 fn.10.wasm sha256:1ec3fc687084047ce7045a3deb0382208c120dda093472d12942743ec4f31e9e 7626 kind=1 arity=67
-module fn.11 fn.11.wasm sha256:ff10440664b3d9e6d751ac11161a035e93ffc8f52bde280c253da033cbe31c53 7474 kind=1 arity=69
-module fn.12 fn.12.wasm sha256:15301d3b62c82e8fbcde64e2d8176fe3d2574a9b3e4c4b3bbbce4e20b10a9b80 7323 kind=1 arity=69
-module fn.13 fn.13.wasm sha256:a008f9f7d77a4536268974b8ed34cb3ce7548e85dac2755be108cc57ccd0fbad 758 kind=1 arity=70
+module fn.10 fn.10.wasm sha256:1ec3fc687084047ce7045a3deb0382208c120dda093472d12942743ec4f31e9e 7626 kind=1 arity=67 fname=eve.array%2falloc-eve-region
+module fn.11 fn.11.wasm sha256:ff10440664b3d9e6d751ac11161a035e93ffc8f52bde280c253da033cbe31c53 7474 kind=1 arity=69 fname=eve.array%2ffill-elements%21
+module fn.12 fn.12.wasm sha256:15301d3b62c82e8fbcde64e2d8176fe3d2574a9b3e4c4b3bbbce4e20b10a9b80 7323 kind=1 arity=69 fname=eve.array%2fwrite-element%21
+module fn.13 fn.13.wasm sha256:a008f9f7d77a4536268974b8ed34cb3ce7548e85dac2755be108cc57ccd0fbad 758 kind=1 arity=70 fname=eve.deftype-proto.alloc%2f-sio-copy-block%21
 leaf fn 0 "eve.obj.impl/obj-array"
 leaf fn.1 0 "map?"
 leaf fn.1 1 "\x02:layout"

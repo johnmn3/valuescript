@@ -6,7 +6,7 @@ module value value.wasm sha256:ad933fc89b304a8d9fcf5e928063d3835aa629c02bad84aef
 module meta meta.wasm sha256:17303b06b8c9ee11605ed58504a1017b8e3ab83a7603a643e5a2655b8c42044b 422 kind=0
 module meta.1 meta.1.wasm sha256:abfcf9d2b64c6825297d36ced9bc0008f4dea9812bf05fc96ea4e59bf16e3f18 701 kind=0
 module meta.2 meta.2.wasm sha256:9aebf9cf01631a3fab6c7cb76286ff0c442c0fae8d345ba17208e244e68ee911 687 kind=0
-module value.1 value.1.wasm sha256:d3212e7582f6e3daf77efb96843132d1ae8d617d28eaac77a9619ee68baee843 440 kind=2
+module value.1 value.1.wasm sha256:d3212e7582f6e3daf77efb96843132d1ae8d617d28eaac77a9619ee68baee843 440 kind=2 fname=eve.deftype-proto.alloc%2f%49%53lab%52egion--vs-t--sio-mem-region
 module meta.3 meta.3.wasm sha256:46ceeea523ebf86ed9c8ee2ebdc9bd84db1e3c3a7fa64a9788721018a395c859 444 kind=0
 module meta.4 meta.4.wasm sha256:0fe318cb4937136080b3aeb0edf0858f37dbca88f97d215e8d1ef8da2722e139 517 kind=0
 module meta.5 meta.5.wasm sha256:4ce12c26089bf7532546fc9e715756d02a6d7e1bf87b2b23c40c903f82b21acf 510 kind=0

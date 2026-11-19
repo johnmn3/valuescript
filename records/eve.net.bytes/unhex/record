@@ -3,7 +3,7 @@ name eve.net.bytes/unhex
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:02d470cabd571d08f165489922efebd0286e4bbbcb8ece452c408a4d2fb7037b 1401
 module fn fn.wasm sha256:2f443ad591ee46c47fe36df68f6d5c7649f6167690c90ce3dd4065afa63ae349 601 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:0284f3d1d4e40447d38341ab589fdbb7229d8df31d48e49ca8fee04d604b800c 857 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:0284f3d1d4e40447d38341ab589fdbb7229d8df31d48e49ca8fee04d604b800c 857 kind=1 arity=65 fname=eve.net.bytes%2funhex-portable
 module clo-30864ee9c8b6d920 clo-30864ee9c8b6d920.wasm sha256:c2cedcdca885c76ed827c52f728092f6905d1d50d56ea0b245749ea3d06a9b30 1002 kind=1 cid=clo-30864ee9c8b6d920 capc=1 argc=1 arity=66
 leaf fn 0 "eve.encoding/hex->bytes"
 leaf fn 1 "lookup-value"

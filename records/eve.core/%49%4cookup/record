@@ -6,7 +6,7 @@ module value value.wasm sha256:1a077a90ec4a1c4062deba5ce731a30873a74274874ef8820
 module meta meta.wasm sha256:8cbd4d937a383113edccf0846754c92f9ae850243739f28eac2776622eea10c0 403 kind=0
 module meta.1 meta.1.wasm sha256:2740ab64f40eed79dad6c761dd22280a6d0e2e4495030577952b3f7116c54afb 663 kind=0
 module meta.2 meta.2.wasm sha256:2841f20007e8652edea7e0904de60cc488eb5bccb180e25d9915a35d71df3d12 649 kind=0
-module value.1 value.1.wasm sha256:efc9100f7255818c1a6c8dea20ad0a62c1eec9874d00f9cf451928d2fe7a83ff 413 kind=2
+module value.1 value.1.wasm sha256:efc9100f7255818c1a6c8dea20ad0a62c1eec9874d00f9cf451928d2fe7a83ff 413 kind=2 fname=eve.core%2f%49%4cookup--vs-t--lookup
 module meta.3 meta.3.wasm sha256:c4124d3857f22652d3b948c21fb072d2252ed57dc68b0e583af820d7774a2351 417 kind=0
 module meta.4 meta.4.wasm sha256:1c90acb3b38e7345c30111eb807888fe8a43d7578ae21d63f6d28ae6cbe99f74 595 kind=0
 module meta.5 meta.5.wasm sha256:65966aea786fb14d5f5932eeba3d1229377621600a14b2de5e2c9a89d7a16a6b 456 kind=0

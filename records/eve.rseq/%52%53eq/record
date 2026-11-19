@@ -4,7 +4,7 @@ source vendor/eve/src/eve/rseq.cljc
 span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
 module value value.wasm sha256:46cbac46e064f3bcd55f43b287ca42d1274892ede1df498a2f1577044cbcca40 405 kind=2
 module meta meta.wasm sha256:bc4c768df91f9cba5950f56026a04e1bfc7b50133ed0ca9546884e3b51d05ebd 400 kind=0
-module value.1 value.1.wasm sha256:6d60ebe161a208965b9a72cc5835e594d3935ae04d05d2c18f9a621c1911d2dd 494 kind=2
+module value.1 value.1.wasm sha256:6d60ebe161a208965b9a72cc5835e594d3935ae04d05d2c18f9a621c1911d2dd 494 kind=2 fname=eve.rseq%2f%52%53eq--vs-shape
 module meta.1 meta.1.wasm sha256:7bcf55bf6db902d78e78815d1beba1bf504b911947457fd5cf8da6f1c16581f1 410 kind=0
 module meta.2 meta.2.wasm sha256:0c7b4b49ff1937b424ed31d1b1058c6b38a1a6627ca6bf2428f3300fd19015f4 673 kind=0
 module meta.3 meta.3.wasm sha256:6f8541e6d0d791ec6e1db4e705252b60437fd915ef2c390f63d9fabcb2ba90d1 661 kind=0

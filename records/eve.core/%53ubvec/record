@@ -4,7 +4,7 @@ source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
 module value value.wasm sha256:a74330db6593e1acfe2cee8355c0da4e775747bd24c5b78d84ecbc6519e2eb75 407 kind=2
 module meta meta.wasm sha256:9f602ba06724041b36e85ebcd73f4cb214b13166af3c698eb03c8311773b703b 402 kind=0
-module value.1 value.1.wasm sha256:642f9317719fbc1aa2c22ad9f8e7afb7a9ec1b882f19f3d8b4bf7a01a13405a5 521 kind=2
+module value.1 value.1.wasm sha256:642f9317719fbc1aa2c22ad9f8e7afb7a9ec1b882f19f3d8b4bf7a01a13405a5 521 kind=2 fname=eve.core%2f%53ubvec--vs-shape
 module meta.1 meta.1.wasm sha256:76ba0978bcb2bf27b87917ed914902cd11783d5b284e39788228bdc8f9702cbb 412 kind=0
 module meta.2 meta.2.wasm sha256:ead698ee829db431ef87560e90b9b0a3fc52b7f80b53cc4c98e71ae6523aa4f6 700 kind=0
 module meta.3 meta.3.wasm sha256:d0aba2e895be1040e8b0e367eb6c33e5d51968b4fbc1c625a28c752f4cedbaf5 688 kind=0

@@ -4,7 +4,7 @@ source vendor/eve/src/eve/map.cljc
 span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
 module value value.wasm sha256:d13de85dbd482ce4005368c41977db529320a89523b45e47b68e508f5026415e 410 kind=2
 module meta meta.wasm sha256:1ee45bdc96410e5c120fe45cd9774b03ae91df69d78d478da7eb3d135d17a5e5 405 kind=0
-module value.1 value.1.wasm sha256:915763e7936999f7be47f7183b12d4da8a44f4295508b1dcb054ec43c08fb1a3 495 kind=2
+module value.1 value.1.wasm sha256:915763e7936999f7be47f7183b12d4da8a44f4295508b1dcb054ec43c08fb1a3 495 kind=2 fname=eve.map%2f%45ve%48ash%4dap--vs-shape
 module meta.1 meta.1.wasm sha256:79fe1d3e165aedcdfa33b7c19171f78663c07cd4d33d406d9e4a202a652f28ab 415 kind=0
 module meta.2 meta.2.wasm sha256:b51acda8ae4c5cc9ecc1d4dac9fc5cce68b52f25d3ea245bae67526579fb123a 675 kind=0
 module meta.3 meta.3.wasm sha256:824df5b9749b38ac79ad8cf7dd8fa3cfc5e7c3d009b046b621a4bcc401190d64 663 kind=0
