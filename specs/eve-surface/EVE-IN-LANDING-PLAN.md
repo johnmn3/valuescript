@@ -572,3 +572,19 @@ record run as installed would key a Var's meta by `"\x02:macro"`. The change lis
    defines a macro or calls an eve macro goes through THE SESSION with `inst eve.vsrb` first and none of eve's sources.
 Proof before the landing: a probe image with 1–2, the two-arm test above (expected: `t1/f` no longer calls
 `eve.host/locking`), then mxp / mxp2 / at through the CLI.
+**E4 step 2, measured on probe image bd801b03 (img7):** `inst` of eve's bundle RAN eve (`Q 1 … abi modules 5811`, 87 s,
+nothing compiled); a fixed-arity eve macro (`eve.host/field`) expanded; a variadic one (`eve.host/locking`) threw
+`Wrong number of args (4) passed to a fn`. Reduced: a five-line `(defmacro twice [x & body] …)` expands from source and
+throws from its installed records (5 args) — same modules (byte-equal but for leaf addresses), same delta stream, same
+loader rows. The difference is compile-time state: program-runtime `$lr_publish` joins a defn's arms and wraps its rest
+arm by the count THE SESSION named when it compiled the record (`$rowarity`, "\x01ra:"<k>); an installed record had
+none, so its rest arm was published bare. A single-arity variadic defn's record is named plainly, so the count cannot
+be derived from a record: it travels — boot `dump` writes `A <id> <k> <count+64>` (program-runtime `rowarity_get`),
+records.py writes `arity=` on the fn module line, the bundle carries tag 10, `inst` names it again (`rowarity_put`).
+CORRECTION (my own, same morning): the 62 `records/%01va<ns>/` records were not misnamed — `\x01va<ns>/<name>` is a
+rest arm's own name, the one `make-variadic-fn` finds it by; the rename (5e2dbbc24) was reverted in 4f38ffd97.
+**Probe image 95606a58 (img8, the arms fix):** the five-line macro minted by eve-mint (`A 3 6 68`, `arity=68` on its
+rest arm), installed into a fresh session, expands — `use/f` compiles, 0 E rows. Link prices: img7's `:redef`
+macro-image link was stopped by byform-link at 694 s (2× the `link` row's 347 s — that row is the `:direct` pair link;
+the CLI's own comment measures a `:redef` macro-image link at 618 s) after it had written the VALID image; img8's took
+419 s. A `:redef` link has no price row of its own — a gap in toolchain/prices.tsv, not raised here.
