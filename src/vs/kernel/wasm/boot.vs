@@ -14761,9 +14761,9 @@
              ;; fn call). The stream a dump writes carries such a constant as the marked leaf THE LINK takes ($pair_dump).
              (wasm/set! ldn 0)
              (wasm/when (wasm/i32-load ss :offset 1500)
+               ;; the request's last form included (THE MACRO LOAD below: a load request runs nothing at its end)
                (wasm/when (wasm/i32-load ss :offset 1504)
-                 (wasm/when (wasm/< (wasm/+ pfi 1) pnf)
-                   (wasm/set! ldn (ses_truthy (compiler/vs.analyzer/ses-load-now? pf))))))
+                 (wasm/set! ldn (ses_truthy (compiler/vs.analyzer/ses-load-now? pf)))))
              (wasm/when ldn (ses_exm stg ss 1))
              (wasm/when ck (ses_deps pir deps))
              ;; THE TEMPLATE EDGE: the templates this form's roots inline, named by THE INLINER as it inlines them
