@@ -1,0 +1,10 @@
+vs-record 1
+name eve.atom/-registry-cache
+source vendor/eve/src/eve/atom.cljc
+span sha256:7df5857df7ce35045ae71ba01083e1841bd6b5aca157a5d3e316b1ece46e04cb 120
+module fn fn.wasm sha256:7a1ce1ac53bf2247dd9c391fa1e0472fc69ee34f22cb6b51274216d485aad710 427 kind=1 arity=65
+leaf fn 0 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

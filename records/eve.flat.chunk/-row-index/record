@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/-row-index
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:bd8dd38783b2850612b7b6df93a45c50dadb53e4b60ffa08a8757c5b8876f679 41
+module fn fn.wasm sha256:84b083980e0c5870e1481020031f8b0ffaa8c4b973a98f5df5e6394f1f9dfe2b 424 kind=1 arity=65
+leaf fn 0 "eve.flat.chunk/IRowHandle--vs-t--row-index"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

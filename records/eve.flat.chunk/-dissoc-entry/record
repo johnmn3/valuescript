@@ -1,0 +1,10 @@
+vs-record 1
+name eve.flat.chunk/-dissoc-entry
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
+module fn fn.wasm sha256:d5e25144283695210ae3be78ad92262964d98390ad2a65480747b81e6f15942e 429 kind=1 arity=66
+leaf fn 0 "eve.flat.chunk/IMapSource--vs-t--dissoc-entry"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

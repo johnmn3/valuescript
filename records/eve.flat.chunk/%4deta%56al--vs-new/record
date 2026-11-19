@@ -1,0 +1,13 @@
+vs-record 1
+name eve.flat.chunk/MetaVal--vs-new
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:1fa64c862854e582c731cea7f2db7dbecc802b653fd65da916b105a0fcf4aeb5 278
+module fn fn.wasm sha256:705b56c0fea4c586f978f80a4571e0b104bd0184a41b8b0228b7f779cda076be 562 kind=1 arity=66
+leaf fn 0 "eve.flat.chunk/MetaVal--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--249236041"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.core/-persistent!
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:e0eb77f22c22375d9ef19df5be3ba5613cf83c2e5d01b20623b769a792848a0c 78
+module fn fn.wasm sha256:5d140161d53ab9342f97afe87a853ec2cd4ad9e117ab2d83180440eb98bad792 430 kind=1 arity=65
+leaf fn 0 "eve.core/ITransientCollection--vs-t--persistent!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

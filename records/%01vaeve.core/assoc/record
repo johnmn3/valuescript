@@ -1,12 +1,8 @@
 vs-record 1
 name vaeve.core/assoc
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
-span sha256:40f6b167ead439807d2e49f55c5adf0b2291ccf0cb3694636aee9b2c3a4bf3ab 181
+span sha256:b009917661f56a2399300c880262b973aa975ebbaa297e6c958346d4e91e5c64 642
 module fn fn.wasm sha256:c7b47201ce2c3f53e0281a928394d166bb1dbd2728ef67a0f2c5102eea048631 1812 kind=1 arity=68
-module fn.1 fn.1.wasm sha256:642715dd7dc776a1aa3918dd971d2a1ff3a764db95377bac782ab170558c489c 566 kind=1 arity=66 fname=eve.core%2f-nth
-module fn.2 fn.2.wasm sha256:526c40da2520c338ebdabe373aa86351a08b10043fd565005fea2b3208ad8523 603 kind=1 arity=67 fname=eve.core%2f-nth
-module fn.3 fn.3.wasm sha256:1ba7f687e6744ab39295312cad8c3c35b75a07533aa96fa9a06cfd884f91ee80 568 kind=1 arity=66 fname=eve.core%2f-lookup
-module fn.4 fn.4.wasm sha256:448321a325be0a9d510eba4e0e92ae416b7b20018a250a19b152bf19bc1e9a0f 605 kind=1 arity=67 fname=eve.core%2f-lookup
 leaf fn 0 "eve.core/IAssociative--vs-t--assoc"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call3"
@@ -24,17 +20,5 @@ leaf fn 13 "\x02:odd-assoc-args"
 leaf fn 14 "zipmap"
 leaf fn 15 "ex-info"
 leaf fn 16 "throw-error"
-leaf fn.1 0 "eve.core/IIndexed--vs-t--nth"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "vs.core/rt-ptab-fn"
-leaf fn.2 0 "eve.core/IIndexed--vs-t--nth"
-leaf fn.2 1 "lookup-value"
-leaf fn.2 2 "vs.core/rt-ptab-fn"
-leaf fn.3 0 "eve.core/ILookup--vs-t--lookup"
-leaf fn.3 1 "lookup-value"
-leaf fn.3 2 "vs.core/rt-ptab-fn"
-leaf fn.4 0 "eve.core/ILookup--vs-t--lookup"
-leaf fn.4 1 "lookup-value"
-leaf fn.4 2 "vs.core/rt-ptab-fn"
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

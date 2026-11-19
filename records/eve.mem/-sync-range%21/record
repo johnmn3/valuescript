@@ -1,0 +1,10 @@
+vs-record 1
+name eve.mem/-sync-range!
+source vendor/eve/src/eve/mem.cljc
+span sha256:aa5e64a0b0ed1c51a5014c06b9e875a19fa735e03d567dffdc2b61a766282dc3 465
+module fn fn.wasm sha256:d960ba4e0ca9d77b76a6df553cbaac63d179313a606f728c6be77c604c0b6cf4 428 kind=1 arity=67
+leaf fn 0 "eve.mem/ISyncableRegion--vs-t--sync-range!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call3"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

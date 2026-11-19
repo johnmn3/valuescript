@@ -1,0 +1,9 @@
+vs-record 1
+name vavs.interop/construct
+source src/vs/interop.vs
+span sha256:b631ebd61fa10eb5ab06e0ffc97dd22e8d2a0d9a0988de6c8127bf90c7ba13b5 282
+module fn fn.wasm sha256:32cf32026b896520ca681b57a716842470be01162a77b0cb481e719f7101caae 390 kind=1 arity=71
+leaf fn 0 "into"
+leaf fn 1 "vs.interop/construct*"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

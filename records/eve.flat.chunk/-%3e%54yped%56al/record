@@ -1,0 +1,13 @@
+vs-record 1
+name eve.flat.chunk/->TypedVal
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5506761282da26ae1c2043cc43d5707c24e53c15245513b4e7921943b6c8c401 35
+module fn fn.wasm sha256:5bd4bec848c14a59741ba17f9a9c5cdf90710735f6c8671d722649fe6a1a9323 592 kind=1 arity=67
+leaf fn 0 "eve.flat.chunk/TypedVal--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--1536169871"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

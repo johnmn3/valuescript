@@ -1,0 +1,10 @@
+vs-record 1
+name eve.core/-pop
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
+module fn fn.wasm sha256:42c4d97715bad004f76bbe9155e6e7fa6b1d209ade97eee8605dc76f34cd01da 408 kind=1 arity=65
+leaf fn 0 "eve.core/IStack--vs-t--pop"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,10 @@
+vs-record 1
+name eve.core/-count
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:829e7989c3da5ee70d699aa6e5c483f6e877d69d517c0214ffb90811f8b0e473 38
+module fn fn.wasm sha256:5a98657fc73f35a4eade890f39ac1125e99bac254c1270c7d7a0f71359742581 412 kind=1 arity=65
+leaf fn 0 "eve.core/ICounted--vs-t--count"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

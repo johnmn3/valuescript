@@ -497,6 +497,18 @@ def units_of(sdir, out, reqsrc, every=False):
     late = {}   # definer request -> [(name, [record indices], deps)]: the records no K row covers go by their names —
     # `emit` writes no K row, nor does a load request for a pending defn its form reached (lazy frames it there)
     kcov = set(); walked = set()
+    # a name no V row gives (a deftype's generated ->T, a defprotocol's method bodies — the forms' V rows name the type
+    # or the protocol): its definer is the FIRST mapped request whose records hold the name as a leaf — the statement or
+    # meta that introduced it, ahead of every caller. MEASURED before: ->FlatRow and -sio-cas-i32!, framed by `emit`,
+    # were dropped (at.vs: 176 unresolved callees)
+    firstleaf = {}
+    for rid in sorted(starts):
+        if rid not in reqsrc: continue
+        lo, hi = starts[rid]
+        for i in range(lo, hi):
+            for _, lb in recs[i]['leaves']:
+                t = lb.decode('latin1')
+                if '/' in t[1:] and t not in firstleaf: firstleaf[t] = rid
     for r0, k in kinfo.items(): kcov.update(range(r0, r0 + k['nr']))
     for rid, (lo, hi) in starts.items():
         cur = None
@@ -505,10 +517,12 @@ def units_of(sdir, out, reqsrc, every=False):
             r = recs[i]
             if r['kind'] in (1, 2, 3, 4) and not r['name'].startswith('clo-'):
                 dr = vdef.get(r['name'])
+                if dr is None and r['name'].startswith('\x01va'): dr = vdef.get(r['name'][3:])   # a rest arm: its defn's
+                if dr is None and rid not in reqsrc: dr = firstleaf.get(r['name'])
                 cur = r['name'] if dr in reqsrc else None   # its own request too: a defmacro's body framed for its load
-                if cur is not None: late.setdefault(dr, []).append((cur, [i], None)); kcov.add(i); walked.add(i)
+                if cur is not None: late.setdefault(dr, []).append((cur, [i], None)); kcov.add(i); walked.add(i); curdr = dr
             elif cur is not None:   # a lifted closure or a statement record after its definition: the definition's
-                late[vdef[cur]][-1][1].append(i); kcov.add(i); walked.add(i)
+                late[curdr][-1][1].append(i); kcov.add(i); walked.add(i)
     # … and a defn a LATER request reached (lazy frames it there, its K row in that request's window): it joins its
     # definer's unit too. MEASURED before (eve-mint lazy + emit): `(defn interface! …)` framed by the next form's call
     # `(interface! "clojure.lang.Seqable" [])` was written under that 38-byte statement with no module
@@ -904,7 +918,7 @@ def mod_name(m, r):
     else the unit's name for a definition module, none for a statement's"""
     if m.get('cid'): return m['cid']
     if m.get('fname'): return unesc(m['fname'])
-    return r['name'] if m['kind'] in (1, 2, 3, 4) else ''
+    return r['name'] if m.get('kind') in (1, 2, 3, 4) else ''
 
 def def_modules(d, r):
     out = []

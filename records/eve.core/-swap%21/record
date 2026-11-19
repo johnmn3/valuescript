@@ -1,0 +1,24 @@
+vs-record 1
+name eve.core/-swap!
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:985cb8309cea22b64cd80cb45bceae79392b94703fcb177da7ef401660978cc5 65
+module fn fn.wasm sha256:8fe5f2560dca021aaa6f8f037c9186f5eb3a1e8bc5dd05ff1c3741be4866f6cf 440 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:4f34e44aad78f73881a279675651293a98dfd779e865ba2769d920031bf26c5a 442 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:d450842ff5d8cb3f711781c524665e69f9f9394500e8b33f35122ae8e962585e 439 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:34f75407b44104d22ebd3373346014d7f783292451ad9f6aff95e375f31d082b 443 kind=1 arity=69
+leaf fn 0 "eve.core/ISwap--vs-t--swap!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn.1 0 "eve.core/ISwap--vs-t--swap!"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-fn"
+leaf fn.2 0 "eve.core/ISwap--vs-t--swap!"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "vs.core/rt-ptab-fn"
+leaf fn.2 3 "apply"
+leaf fn.3 0 "eve.core/ISwap--vs-t--swap!"
+leaf fn.3 1 "lookup-value"
+leaf fn.3 2 "vs.core/rt-ptab-fn"
+leaf fn.3 3 "apply"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

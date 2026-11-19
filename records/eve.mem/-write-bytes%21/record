@@ -1,0 +1,10 @@
+vs-record 1
+name eve.mem/-write-bytes!
+source vendor/eve/src/eve/mem.cljc
+span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
+module fn fn.wasm sha256:fffdbb569dab18862fc54c42c781d14e40e31b5f6fdfe89a9a4f6a1665d0574d 424 kind=1 arity=67
+leaf fn 0 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call3"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

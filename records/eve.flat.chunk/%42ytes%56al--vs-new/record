@@ -1,0 +1,13 @@
+vs-record 1
+name eve.flat.chunk/BytesVal--vs-new
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:0d8639af3242fd3dae83d3cd68a466cd97954c4a64ba62310285a9977225417d 30
+module fn fn.wasm sha256:eaa7082b2d231090129bff47a14a06baf9babde71e9db89a743e4c4b83781b49 534 kind=1 arity=65
+leaf fn 0 "eve.flat.chunk/BytesVal--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-910311519"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

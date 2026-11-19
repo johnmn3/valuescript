@@ -1,0 +1,13 @@
+vs-record 1
+name eve.core/Subvec--vs-new
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
+module fn fn.wasm sha256:2b29855e13c7365363ca16f755179a23d88586c21407063ca23e78d305dfcc96 613 kind=1 arity=68
+leaf fn 0 "eve.core/Subvec--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--885134282"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

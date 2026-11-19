@@ -1,0 +1,19 @@
+vs-record 1
+name eve.flat.chunk/FlatTagged--vs-new
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+module fn fn.wasm sha256:0bb2baaad74324309a36bee4c5828fb93f200ccdf26a296755f76235875221d2 614 kind=1 arity=71
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "eve.flat.chunk/FlatTagged"
+leaf fn 2 "\x02:ctx"
+leaf fn 3 "\x02:off"
+leaf fn 4 "\x02:mm"
+leaf fn 5 "\x02:_h"
+leaf fn 6 "vs.core/prog-h-field-cell"
+leaf fn 7 "\x02:_d"
+leaf fn 8 "\x02:tkey"
+leaf fn 9 "\x02:fp"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "vs.core/rt-typed-t"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

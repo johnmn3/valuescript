@@ -1,0 +1,15 @@
+vs-record 1
+name eve.map/TransientEveHashMap--vs-new
+source vendor/eve/src/eve/map.cljc
+span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
+module fn fn.wasm sha256:ceee8747f616267f31333ff0cdcd68ad48f1d5ef00af58d45a84e2cf12f06b49 545 kind=1 arity=67
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "eve.map/TransientEveHashMap"
+leaf fn 2 "\x02:m"
+leaf fn 3 "vs.core/prog-h-field-cell"
+leaf fn 4 "\x02:sio"
+leaf fn 5 "\x02:pending"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "vs.core/rt-typed-t"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.core/-invoke
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:e2a52e8ccbc6810d7113a5b2173654126cca8e4e04487b168fbaf8cbd7089ade 55
+module fn fn.wasm sha256:a6c160271fe96c6d57349896a4f80ad4d899e2b3d05a27bcbd877d773447ce52 437 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:578d251d7b5136bfdf8f8c49018ef2a3d0ac42d9e7ef2e364f1aab4ef009efa8 439 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:1b60e5e638f1d46395b9427d3d4f2ccc75243e223556d5ac36d495911f5b8d26 441 kind=1 arity=67
+module fn.3 fn.3.wasm sha256:ad331496c8cfe3d519eadb1b6dfc0630180e5bcb7cde1b9df324e1a8e4439920 438 kind=1 arity=68
+leaf fn 0 "eve.core/IFn--vs-t--invoke"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn.1 0 "eve.core/IFn--vs-t--invoke"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-fn"
+leaf fn.2 0 "eve.core/IFn--vs-t--invoke"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "vs.core/rt-ptab-fn"
+leaf fn.3 0 "eve.core/IFn--vs-t--invoke"
+leaf fn.3 1 "lookup-value"
+leaf fn.3 2 "vs.core/rt-ptab-fn"
+leaf fn.3 3 "apply"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
