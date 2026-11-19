@@ -727,17 +727,24 @@ def cmd_write(sdir, out, root, pairs):
     for src, nr, kinds in skipped:
         print(f'RECORDS-SKIPPED {src}: an unnamed unit of {nr} records, kinds {kinds} — no directory (the layout\'s rule)')
 
-STMT_SOURCES = ('vendor/eve/',)   # the sources whose top-level statements are records (EVE-IN-LANDING-PLAN E3)
+# THE COMPILER'S THIRTEEN: the corpus before eve joined it (EVE-IN-LANDING-PLAN E3). Their top-level forms are all
+# definitions, and their ns forms stay unrecorded as they always were (no record of theirs changes); every other source
+# of the corpus — eve's closure: its .cljc, its adapters, the java.* / clojure.* class files and vs.* libraries it
+# requires — has statements (extend-type, register-…! calls, its ns form's load mark), and they are records
+COMPILER_CORPUS = ('src/vs/reader.vs', 'src/vs/ir.vs', 'src/vs/analyzer_scope.vs', 'src/vs/macros.vs',
+                   'src/vs/analyzer.vs', 'src/vs/core.vs', 'src/vs/jit/wasm_numtype.vs',
+                   'src/vs/jit/wasm_builder.vs', 'src/vs/jit_wasm.vs', 'src/vs/jit/runtime_abi.vs',
+                   'src/vs/compiler_utils.vs', 'src/vs/wasm/backend.vs', 'src/vs/wasm/encode.vs')
 
 def stmt_named(src, us, recs, reqbytes):
-    """THE STATEMENT'S DIRECTORY (EVE-IN-LANDING-PLAN E3): a top-level form of a STMT_SOURCES file that defines nothing
+    """THE STATEMENT'S DIRECTORY (EVE-IN-LANDING-PLAN E3): a top-level form of a corpus file outside the compiler's thirteen that defines nothing
     — `extend-type`, a type macro's registration, `(register-…! …)`, its `ns` — is a unit with no def name, which `write`
     gave no directory, so vendored eve lost its type and protocol wiring. Such a unit is named `<ns>/__form<i>` (i: its
     position among the source's top-level forms, split_forms) and given that form's span, so `linkstream` (which orders
     a source's records by their form's position and refuses a record whose span matches no form) places it in source
     order. The session numbers forms by request; the offset to split_forms' index is read off the named units, whose
     K rows carry their byte span — every one must agree, else the statements are left unnamed (skipped, as before)."""
-    if not src.startswith(STMT_SOURCES): return
+    if src in COMPILER_CORPUS: return
     todo = [u for u in us if u['name'] is None]
     if not todo: return
     srcbytes = next((reqbytes.get(u.get('req')) for u in us if reqbytes.get(u.get('req')) is not None), None)
