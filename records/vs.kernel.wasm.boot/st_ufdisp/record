@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/st_ufdisp
 source src/vs/kernel/wasm/boot.vs
 span sha256:7fe00f2e8f52cbf9926fb8f81536e46d4461a32571cc2b99e20b6d637765491a 420
-module kbody k1.body sha256:aa493cac3f1d7338eb59078fbca4ff22d8ff95c3cee5a8f7be37942549011890 74 mode=k1
+module kbody k1.body sha256:001e78cf7361dd4f762cc88031af01d8586ef67bdb1489c75c761de298d69279 74 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
