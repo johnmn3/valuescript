@@ -833,7 +833,8 @@ EVE_STREAM_LIST="$VSROOT/toolchain/eve-closure.txt"
 # The key names what the stream's bytes are a function of: the records tree (its git id; a tree with no git: the
 # builder's sha256), the closure list and the eve pin.
 eve_stream_dir() {   # -> where the stream of these records lives (present or not); rc 1: no stream in this posture
-  [ "${VS_EVE_STREAM:-1}" != 0 ] && [ -z "${VS_EVE_ROOT:-}" ] && [ -z "${VS_CLI_SESSION_IMAGE:-}" ] || return 1
+  # (built from records, the stream does not depend on THE SESSION's image: VS_CLI_SESSION_IMAGE leaves it on)
+  [ "${VS_EVE_STREAM:-1}" != 0 ] && [ -z "${VS_EVE_ROOT:-}" ] || return 1
   [ -f "$EVE_STREAM_LIST" ] && [ -d "$VSROOT/records" ] && [ -f "$VSROOT/vendor/eve/PIN" ] && [ -f "$ARTIFACT" ] || return 1
   local rid; rid="$(git -C "$VSROOT" rev-parse HEAD:records 2>/dev/null)"
   printf '%s/vs-hosts/eve-stream/%s\n' "${XDG_CACHE_HOME:-$HOME/.cache}" \
@@ -4423,11 +4424,11 @@ case "${1:-}" in
                 compose_argv "$1" "$2"; exit 0 ;;
   --eve-stream-build)   # THE SERVED STREAM built now from the vendored records when absent or stale; rc 0 when it stands
                 check_env
-                eve_stream_dir > /dev/null || die "--eve-stream-build: no stream in this posture (VS_EVE_STREAM=0, VS_EVE_ROOT, VS_CLI_SESSION_IMAGE)" 2
+                eve_stream_dir > /dev/null || die "--eve-stream-build: no stream in this posture (VS_EVE_STREAM=0, VS_EVE_ROOT)" 2
                 eve_stream_ready > /dev/null || eve_stream_mint || exit 1
                 exec "$0" --eve-stream ;;
   --eve-stream) shift   # THE SERVED STREAM's state on this box, and whether <file>'s compile is served by it; mints nothing
-                d="$(eve_stream_dir)" || { echo "eve-stream: NONE (VS_EVE_STREAM=0, VS_EVE_ROOT or VS_CLI_SESSION_IMAGE is set, or the tree has no records / closure list / pin)"; exit 1; }
+                d="$(eve_stream_dir)" || { echo "eve-stream: NONE (VS_EVE_STREAM=0 or VS_EVE_ROOT is set, or the tree has no records / closure list / pin)"; exit 1; }
                 if r="$(eve_stream_ready)"; then
                   echo "eve-stream: READY $r · sources $(wc -l < "$r/files.sha256") · namespaces $(wc -l < "$r/namespaces") · macros $(wc -l < "$r/macros") · forms $(cat "$r/forms")"
                 else
