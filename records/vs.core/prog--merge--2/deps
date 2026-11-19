@@ -1,7 +1,12 @@
 +
 <
 =
+vs.core/prog--conj
+vs.core/prog--first
+vs.core/prog--next
+vs.core/prog--seq
 vs.core/prog--str--2
+vs.core/prog-h-jdt?
 vs.core/prog-h-rec-plain
 vs.core/prog-h-throwable
 vs.core/rt-count

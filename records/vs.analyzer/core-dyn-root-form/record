@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/core-dyn-root-form
 source src/vs/analyzer.vs
 span sha256:a5e2b395a015f33a4ab895d42541af6c6859b8c81f3573ee5b093702c1029c51 730
-module fn fn.wasm sha256:6e6a98231a257f4a56dcbfa43673f8eb92e7d5ec73cbc3af7e34940c6e551a01 2163 kind=1
+module fn fn.wasm sha256:8befde66350a8f9986507eb5a9022255fed7e3f6b9fc456a6c6421880b838e39 1967 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "hash-map"
 leaf fn 2 "vs.analyzer/reader-symbol"
@@ -18,8 +18,7 @@ leaf fn 11 "vs.analyzer/accumulator-2"
 leaf fn 12 "prog-h-loaded-libs"
 leaf fn 13 "prog-h-clojure-version"
 leaf fn 14 "rt-ns-cur"
-leaf fn 15 "vs.analyzer-scope/nsc-name"
-leaf fn 16 "user"
+leaf fn 15 "prog-h-load-ns"
 inline vs.analyzer/core-dyn-ns-form
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,12 @@
+clojure.core/aset
+clojure.core/merge
+eve.host/aset
+eve.host/unchecked-byte
+list
+vs.core/num-int
+vs.core/num-ubyte
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

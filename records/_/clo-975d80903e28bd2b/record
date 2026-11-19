@@ -1,0 +1,9 @@
+vs-record 1
+name clo-975d80903e28bd2b
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:35ee03a8a3d396d4ab938ddfc7605f6bcc73b48166d057d1edeb57490aa8a4c3 830
+order 1010870
+module clo-975d80903e28bd2b clo-975d80903e28bd2b.wasm sha256:78eb2e24ae7d5307474616cbdd3d04939d55b80f6d238173dee2cd50a13461fe 365 kind=1 cid=clo-975d80903e28bd2b capc=1 argc=1 arity=66
+leaf clo-975d80903e28bd2b 0 "vs.core/num-lt"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,43 @@
+vs-record 1
+name eve.net.ed25519/seed-hash
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:a2af7f9fe3b1b1a3bfbb2337a7f259f5b7e0304c34e65afc806636a2c0fe5641 475
+module meta meta.wasm sha256:59c3ac7cfaebd489a30b50d590b119edb42b450a6756c4dde76f7ce6d86dc4ac 782 kind=0
+module fn fn.wasm sha256:1447f2e6289d4ee8aa98b73b636a25c8a3d58038c3bee2dda611072bd0b5e431 1033 kind=1 arity=65
+leaf meta 0 "eve.net.ed25519/seed-hash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seed-hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "SHA-512 of the seed, its first half clamped (RFC 8032 \xc2\xa75.1.5): [scalar prefix]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01seed"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "ed25519: a seed is 32 bytes, not "
+leaf fn 4 "str"
+leaf fn 5 "\x02:count"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "eve.net.sha512/H0"
+leaf fn 10 "lookup-value"
+leaf fn 11 "eve.net.sha512/digest"
+leaf fn 12 "subvec"
+leaf fn 13 "nth"
+leaf fn 14 "vs.core/num-mod"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/num-add"
+inline eve.net.sha512/sha512
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

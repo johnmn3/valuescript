@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.sister/descriptors
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:79cb05721ce0aec776e09203fbdeddd3fc0ca39045f05681ffbf5e070d1e8b00 41
+module value value.wasm sha256:5b1fd9001c23c36031df874396988b9ad921bb82a0874349629d56f34181ecb3 625 kind=2
+module meta meta.wasm sha256:afb1e720377a8dc63de8a3bdf50af1638fbe78fb10e9e352ff907c68dadde21a 702 kind=0
+leaf value 0 "eve.flat.sister/descriptors"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-a06c1fcad04d8cd3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.sister/descriptors"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01descriptors"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

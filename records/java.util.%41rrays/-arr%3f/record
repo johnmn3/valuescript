@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.Arrays/-arr?
+source src/java/util/Arrays.vs
+span sha256:7d09402ecdd3fe8bc24aadbff2256de1bb5f032d6537aec0679a5b03f5841928 64
+order 1007085
+module fn fn.wasm sha256:c67e08cb6ccd12bd5efc2c1191684e06361199b940361322e8efd0a6ca0a8f7f 485 kind=1 arity=65
+leaf fn 0 "vector?"
+leaf fn 1 "vs.core/rt-arr-kind"
+leaf fn 2 "less-than"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

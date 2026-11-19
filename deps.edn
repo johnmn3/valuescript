@@ -18,4 +18,29 @@
 ;; classpaths, which is a surface VS does not offer. On split day
 ;; this file travels with the VS repo unchanged, and the private
 ;; repo's {:local/root} becomes its dep checkout of VS.
-{:paths []}
+;;
+;; The :deps below are VS's OWN vendored dependencies — the npm
+;; shape, for deps.edn: declare the coordinate and the pinned sha
+;; here, and the normal setup (npm install's postinstall, or
+;; `npm run vendor:eve`) resolves the declaration into the tree
+;; through cohost's vendoring (scripts/vendor.py is VS's thin
+;; invocation of it; the machinery is cohost.cljc's
+;; tools/vendoring.py over the one re-vendor driver): the sources
+;; are materialized as
+;; vendored code — vendor/cohost/ — hash-verified against the pin
+;; declared here. Fixes are made upstream (cohost.cljc main) and the
+;; pin here is bumped — a local edit inside a vendored tree stops the
+;; resolve, naming the file.
+;;
+;; EVE IS NOT A DEPENDENCY (specs/eve-surface/IMPL-PLAN.md S0; operator,
+;; 2026-11-18: "I wanted eve vendor'd in, but not the surface api for VS
+;; users. And not as a dep."). eve is VS's internal system, committed
+;; under vendor/eve/ — eve's src/, hosts.edn and its :vs row's adapter
+;; roots, pinned file by file (git blob ids) to an eve commit in
+;; vendor/eve/PIN and verified by scripts/check-vendor-eve; re-vendored
+;; with `scripts/check-vendor-eve --from <eve checkout>`. Only VS's own
+;; sources, tests and probes may require eve.* (scripts/vs-wasm-leg,
+;; THE INTERNAL EVE).
+{:paths []
+ :deps {cohost/cohost {:git/url "https://github.com/johnmn3/cohost.cljc"
+                       :git/sha "f0961074bd619a48c100f4aafa3d24801ab0b28a"}}}

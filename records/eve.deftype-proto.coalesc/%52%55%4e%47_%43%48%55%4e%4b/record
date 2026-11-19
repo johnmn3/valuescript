@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.coalesc/RUNG_CHUNK
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:9b5dead9c8fe7a4a76d274c5d37b0d943293419e0a9711c98bd031b75c5288a3 30
+module value value.wasm sha256:e26271a5c0d3dec4cd9fe619b1da59d67cfe196a8bdf9f0d2dc5033b1bdf7bae 479 kind=2
+module meta meta.wasm sha256:e898e215f96fbb1e4cf9e120d3bf627e7d59dbe6effa257135cec67ea4b45f92 718 kind=0
+leaf value 0 "eve.deftype-proto.coalesc/RUNG_CHUNK"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.coalesc/RUNG_CHUNK"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01RUNG_CHUNK"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

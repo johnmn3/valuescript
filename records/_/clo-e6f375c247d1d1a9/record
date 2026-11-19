@@ -1,0 +1,16 @@
+vs-record 1
+name clo-e6f375c247d1d1a9
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:615653fa3155477d4e54d1fee436ee1e2a4a7a9b43381a9655d7804c97de260c 149
+order 1010904
+module clo-e6f375c247d1d1a9 clo-e6f375c247d1d1a9.wasm sha256:91928817f27bc2a2969f3b27381d1dbe11b10e7db5506be4c786df5bb8928add 879 kind=1 cid=clo-e6f375c247d1d1a9 capc=1 argc=2 arity=67
+leaf clo-e6f375c247d1d1a9 0 "vs.core/num-quot"
+leaf clo-e6f375c247d1d1a9 1 "vs.core/num-inc"
+leaf clo-e6f375c247d1d1a9 2 "vs.core/char-count"
+leaf clo-e6f375c247d1d1a9 3 "vs.core/num-lt"
+leaf clo-e6f375c247d1d1a9 4 "nth"
+leaf clo-e6f375c247d1d1a9 5 "vs.core/num-mod"
+leaf clo-e6f375c247d1d1a9 6 "vs.core/num-mul"
+leaf clo-e6f375c247d1d1a9 7 "vs.core/num-add"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,33 @@
+vs-record 1
+name eve.hamt-util/xor64
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:9fd6497df06839f7e4294b62ab604747f6ac2f2a33cacabb678c7aaf70c0ec48 63
+module meta meta.wasm sha256:3ea7fde84e786ec5a64125376c7eccedd2ae94a1f826b5f6767b7643c9cfb62d 763 kind=0
+module fn fn.wasm sha256:99b2565441cf67ce24849a49a37455972d7f1e65ec421086512a3cdc3f031c17 621 kind=1 arity=66
+leaf meta 0 "eve.hamt-util/xor64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01xor64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ah"
+leaf meta 10 "\x01al"
+leaf meta 11 "\x01bh"
+leaf meta 12 "\x01bl"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-bxor"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-band"
+leaf fn 4 "vs.core/num-ushr"
+leaf fn 5 "identity"
+inline eve.hamt-util/xor32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

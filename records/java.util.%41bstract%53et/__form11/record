@@ -1,0 +1,19 @@
+vs-record 1
+name java.util.AbstractSet/__form11
+source src/java/util/AbstractSet.vs
+span sha256:da14843c53599574d4d94f9b6de20ab8571545b6ba645c748aed36f6c444a6a8 183
+module meta meta.wasm sha256:902fe59da3ca48604cc02338307867f88179b5674bd04658ce1e03000b2e41d2 659 kind=0
+leaf meta 0 "java.util.AbstractSet"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.AbstractCollection"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.Set"
+leaf meta 5 "java.util.Collection"
+leaf meta 6 "java.lang.Iterable"
+leaf meta 7 "\x02:methods"
+leaf meta 8 "java.util.AbstractSet/-methods"
+leaf meta 9 "lookup-value"
+leaf meta 10 "vs.core/rt-kvmap-own"
+leaf meta 11 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,36 @@
+vs-record 1
+name clo-e51f85e4ed5e31a2
+source vendor/eve/src/eve/map.cljc
+span sha256:639554329e9776f9fcade50dff80ce2be94e8f83d2ede8da48142ed3f91abb4b 277
+order 1011115
+module clo-e51f85e4ed5e31a2 clo-e51f85e4ed5e31a2.wasm sha256:46de600c11b9d3cf6840ecd9553adb13d91636ee4ddaef43dfcbfdadd1450cd4 3995 kind=1 cid=clo-e51f85e4ed5e31a2 capc=2 argc=1 arity=67
+leaf clo-e51f85e4ed5e31a2 0 "nth"
+leaf clo-e51f85e4ed5e31a2 1 "eve.map/absent"
+leaf clo-e51f85e4ed5e31a2 2 "lookup-value"
+leaf clo-e51f85e4ed5e31a2 3 "keyword?"
+leaf clo-e51f85e4ed5e31a2 4 "eve.map/key-memo"
+leaf clo-e51f85e4ed5e31a2 5 "deref"
+leaf clo-e51f85e4ed5e31a2 6 "get"
+leaf clo-e51f85e4ed5e31a2 7 "eve.codec/value->eve-bytes"
+leaf clo-e51f85e4ed5e31a2 8 "eve.hamt-util/portable-hash-bytes"
+leaf clo-e51f85e4ed5e31a2 9 "eve.map/KEY-MEMO-MAX"
+leaf clo-e51f85e4ed5e31a2 10 "eve.encoding/cache-put!"
+leaf clo-e51f85e4ed5e31a2 11 "vs.core/rt-lng-bits"
+leaf clo-e51f85e4ed5e31a2 12 "eve.map/NIL_OFFSET"
+leaf clo-e51f85e4ed5e31a2 13 "=="
+leaf clo-e51f85e4ed5e31a2 14 "vs.core/prog-h-vs-type"
+leaf clo-e51f85e4ed5e31a2 15 "eve.deftype-proto.alloc/JvmSlabCtx"
+leaf clo-e51f85e4ed5e31a2 16 "vs.core/prog-h-type-key"
+leaf clo-e51f85e4ed5e31a2 17 "vs.core/num-equals"
+leaf clo-e51f85e4ed5e31a2 18 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf clo-e51f85e4ed5e31a2 19 "\x02:vs-lay--1679067756"
+leaf clo-e51f85e4ed5e31a2 20 "vs.core/rt-slot-ref"
+leaf clo-e51f85e4ed5e31a2 21 "\x02:inner"
+leaf clo-e51f85e4ed5e31a2 22 "vs.core/rt-field"
+leaf clo-e51f85e4ed5e31a2 23 "some?"
+leaf clo-e51f85e4ed5e31a2 24 "eve.map/hamt-get-view"
+leaf clo-e51f85e4ed5e31a2 25 "eve.map/hamt-get-words"
+leaf clo-e51f85e4ed5e31a2 26 "identical?"
+leaf clo-e51f85e4ed5e31a2 27 "vs.core/num-long"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

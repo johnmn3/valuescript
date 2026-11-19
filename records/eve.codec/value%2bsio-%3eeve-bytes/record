@@ -1,0 +1,140 @@
+vs-record 1
+name eve.codec/value+sio->eve-bytes
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:ac715b9d32c0936f5944dc355e983ca98d91b83b22ae49f8ce86f4a05f965e0b 4889
+module meta meta.wasm sha256:1516a0e09cbc40706c7f61083346b64ddaae73db6a34f71d71a5e7e83c8a9a2d 1150 kind=0
+module value value.wasm sha256:8be78de3017ef4fd0eb8115b358b04270ee35ee33dd4bd8309cc666ca78d2ee1 404 kind=2
+module meta.1 meta.1.wasm sha256:c0aa0a7db169a0b0f3661a87fcab0b3b0308ac804f40bc893d82b8e4ef2d6d1d 634 kind=0
+module fn fn.wasm sha256:74293e656d1a80c1df9ed463de33317d42f4b95fc55eae79760bc50d9eb6c612 9786 kind=1 arity=66
+leaf meta 0 "eve.codec/value+sio->eve-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01value+sio->eve-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Serialize v to EVE bytes, allocating collection structures into sio.\x0a   Maps \xe2\x86\x92 SAB_MAP pointer (0x10), sets \xe2\x86\x92 SAB_SET (0x11),\x0a   vectors \xe2\x86\x92 SAB_VEC (0x12), lists \xe2\x86\x92 SAB_LIST (0x13).\x0a   Primitives are encoded inline via value->eve-bytes.\x0a   Collection writers must be registered via register-collection-writer!\x0a   before calling this function with collection values.\x0a   Takes an explicit sio \xe2\x80\x94 no ambient context."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01v"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.codec/value+sio->eve-bytes"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.codec/value+sio->eve-bytes"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.codec"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01value+sio->eve-bytes"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/coll-writers"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve.deftype-proto.serialize/flat-embed-fn"
+leaf fn 4 "some?"
+leaf fn 5 "boolean?"
+leaf fn 6 "identity"
+leaf fn 7 "vs.core/num-integer?"
+leaf fn 8 "vs.core/num-float?"
+leaf fn 9 "string?"
+leaf fn 10 "keyword?"
+leaf fn 11 "symbol?"
+leaf fn 12 "char?"
+leaf fn 13 "uuid?"
+leaf fn 14 "inst?"
+leaf fn 15 "ratio?"
+leaf fn 16 "decimal?"
+leaf fn 17 "eve.codec/value->eve-bytes"
+leaf fn 18 "eve.deftype-proto.serialize/presentation-backing"
+leaf fn 19 "eve.codec/value+sio->eve-bytes"
+leaf fn 20 "eve.deftype-proto.data/IEveRoot"
+leaf fn 21 "satisfies?"
+leaf fn 22 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 23 "vs.core/rt-ptab-call1"
+leaf fn 24 "eve.deftype-proto.serialize/sio-root-fn"
+leaf fn 25 "identical?"
+leaf fn 26 "An Eve value allocated in a different slab domain cannot be "
+leaf fn 27 "put in this one; build it inside swap! (or with the atom's "
+leaf fn 28 "domain sio, eve.atom/atom-sio)"
+leaf fn 29 "str"
+leaf fn 30 "\x02:value-type"
+leaf fn 31 "vs.interop/type-of"
+leaf fn 32 "vs.core/rt-kvmap-own"
+leaf fn 33 "ex-info"
+leaf fn 34 "throw-error"
+leaf fn 35 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 36 "eve.deftype-proto.serialize/header-tag-reader"
+leaf fn 37 "vs.core/num-int"
+leaf fn 38 "read-header-tag: no reader registered"
+leaf fn 39 "vs.core/num-equals"
+leaf fn 40 "eve.deftype-proto.serialize/stored-piece-fn"
+leaf fn 41 "byte-array"
+leaf fn 42 "vs.core/num-long"
+leaf fn 43 "vs.core/num-ubyte"
+leaf fn 44 "aset"
+leaf fn 45 "vs.core/num-band"
+leaf fn 46 "vs.core/num-ushr"
+leaf fn 47 "map?"
+leaf fn 48 "\x02:map"
+leaf fn 49 "get"
+leaf fn 50 "clo-b494999fbb0a1989"
+leaf fn 51 "eve.codec/shared-guarded"
+leaf fn 52 "value+sio->eve-bytes: :map writer not registered"
+leaf fn 53 "\x02:value"
+leaf fn 54 "set?"
+leaf fn 55 "\x02:set"
+leaf fn 56 "value+sio->eve-bytes: :set writer not registered"
+leaf fn 57 "list?"
+leaf fn 58 "\x02:list"
+leaf fn 59 "value+sio->eve-bytes: :list writer not registered"
+leaf fn 60 "vector?"
+leaf fn 61 "sequential?"
+leaf fn 62 "\x02:vec"
+leaf fn 63 "value+sio->eve-bytes: :vec writer not registered"
+leaf fn 64 "eve.deftype-proto.data/IBackingArray"
+leaf fn 65 "\x02:array"
+leaf fn 66 "eve.deftype-proto.data/IBackingArray--vs-t--backing-subtype"
+leaf fn 67 "eve.deftype-proto.data/IBackingArray--vs-t--backing-array"
+leaf fn 68 "value+sio->eve-bytes: :array writer not registered"
+leaf fn 69 "eve.deftype-proto.serialize/shared-domain-fn"
+leaf fn 70 "boolean"
+leaf fn 71 "eve: a value with no eve bytes (a fn, a regex, an atom, a host object, ...) "
+leaf fn 72 "is held by reference, and a reference never reaches a shared domain"
+leaf fn 73 "eve.deftype-proto.data/*domain-sio*"
+leaf fn 74 "eve.deftype-proto.serialize/ref->handle!"
+leaf fn 75 "eve.codec/TAG-REF"
+leaf fn 76 "eve.codec/MAGIC-0"
+leaf fn 77 "eve.codec/MAGIC-1"
+leaf fn 78 "eve.deftype-proto.serialize/ref-table"
+leaf fn 79 "\x02:realm"
+leaf fn 80 "vs.core/rt-lng-bits"
+leaf fn 81 "vs.core/num-add"
+inline eve.codec/encode-sab-pointer
+inline eve.codec/ref->eve-bytes
+inline eve.deftype-proto.data/-backing-array
+inline eve.deftype-proto.data/-backing-subtype
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.deftype-proto.serialize/presented-backing
+inline eve.deftype-proto.serialize/read-header-tag
+inline eve.deftype-proto.serialize/refuse-reference!
+inline eve.deftype-proto.serialize/same-domain?
+inline eve.deftype-proto.serialize/shared-domain?
+inline eve.deftype-proto.serialize/stored-piece!
+inline eve.encoding/bigdec?
+inline eve.encoding/date?
+inline eve.encoding/host-array?
+inline eve.encoding/host-char?
+inline eve.encoding/ratio?
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

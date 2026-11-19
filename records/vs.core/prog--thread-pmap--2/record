@@ -3,7 +3,7 @@ name vs.core/prog--thread-pmap--2
 source src/vs/core.vs
 span sha256:553a9931d48fdc47d585af5df4a4745ec48ef08969b2be83ae76ab7b80cb944b 1091
 module fn fn.wasm sha256:90eb44c6cc628049b7318d516d338a6dced344ef22718c22121431da0d0bb4d4 1900 kind=1
-module clo-cc891833ed6542a6 clo-cc891833ed6542a6.wasm sha256:87b48c1b82b4387a93a041a45e73c649f695a4e1868505813481072ae669cca8 426 kind=1 cid=clo-cc891833ed6542a6 capc=1 argc=1
+module clo-cc891833ed6542a6 clo-cc891833ed6542a6.wasm sha256:eae3049fdb6cdcc5a380c444a77681b213062e3fd12b3772536ec1fde98dc419 1165 kind=1 cid=clo-cc891833ed6542a6 capc=1 argc=1
 leaf fn 0 "vs.core/prog--take--2"
 leaf fn 1 "vs.core/rt-count"
 leaf fn 2 "vs.core/prog--available-processors--0"
@@ -20,10 +20,21 @@ leaf fn 12 "vs.core/prog--mapcat--2"
 leaf fn 13 "vs.core/rt-vec0"
 leaf fn 14 "vs.core/prog-h-lzpmap"
 leaf clo-cc891833ed6542a6 0 "vs.core/prog-h-par-stat!"
-leaf clo-cc891833ed6542a6 1 "vs.core/prog-h-hof-each"
-leaf clo-cc891833ed6542a6 2 "vs.core/rt-accvec"
+leaf clo-cc891833ed6542a6 1 "clojure.lang.Seqable"
+leaf clo-cc891833ed6542a6 2 "seq"
+leaf clo-cc891833ed6542a6 3 "vs.core/prog-h-iface-method"
+leaf clo-cc891833ed6542a6 4 "vs.core/rt-nil?"
+leaf clo-cc891833ed6542a6 5 "vs.core/rt-map?"
+leaf clo-cc891833ed6542a6 6 "\x02:vs-type"
+leaf clo-cc891833ed6542a6 7 "vs.core/rt-nil"
+leaf clo-cc891833ed6542a6 8 "vs.core/-c2-get3"
+leaf clo-cc891833ed6542a6 9 " vs-jview"
+leaf clo-cc891833ed6542a6 10 "vs.core/rt-var-find"
+leaf clo-cc891833ed6542a6 11 "vs.core/rt-call1"
+leaf clo-cc891833ed6542a6 12 "vs.core/prog-h-hof-each"
+leaf clo-cc891833ed6542a6 13 "vs.core/rt-accvec"
 inline vs.core/prog--mapv
 inline vs.core/prog--max--2
 inline vs.core/prog--quot--2
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -393,6 +393,10 @@
 #                             (runtime_abi.vs wuni-module-for-bytes) instead of the IR -> DSL backend — the A/B;
 #                             forwarded to the artifact with wasmtime's --env (an artifact before the flip ignores it);
 #                             `why`: the backend frames as by default and prints `UNI-GAP <why>` at each of its gaps
+#   VS_EVE_STREAM             `0`: no SERVED STREAM (THE SERVED STREAM, below lib_roots) — a program that requires the
+#                             vendored eve composes eve's sources and compiles them in front of itself, as it did
+#                             before the stream; the A/B switch. Unset: the stream serves it (built from eve's
+#                             vendored records in records/, toolchain/eve-closure.txt — nothing of eve compiled)
 #   TMPDIR                    scratch: `-e`'s source, compile, run and test copies, preludes, windows, symbol tables
 #                             (default /tmp)
 #   VS_JAVA_SRC               THE JAVA PRELUDE's class tree (default <vsroot>/src; the self-test's fixture)
@@ -405,6 +409,8 @@
 #   vs-wasm-leg <mode> <file.vs>          mode ∈ run|compile|eval|count — the builder's own verb (run, eval: the boot
 #                                         interpreter; not the CLI's `run` / `eval`, RUN and EVAL CONTRACTS above)
 #   vs-wasm-leg --print-argv <mode> <f>   print the composed argv, do not execute
+#   vs-wasm-leg --eve-stream [<f>]        THE SERVED STREAM's state on this box (READY / STALE / ABSENT, rc 1 unless
+#                                         READY) and, with <f>, whether its compile is SERVED by it; builds nothing
 #   vs-wasm-leg --java-scan <f>           THE JAVA PRELUDE's findings in <f>, one a line (java_scan's kinds)
 #   vs-wasm-leg --java-libs <f>           the files THE JAVA PRELUDE compiles in front of <f>, in order (NS last: an ns form)
 #   vs-wasm-leg --compile-windowed <f>    THE WINDOWED COMPILE of <f> whatever its size
@@ -668,7 +674,15 @@ program_defs() {
            if (!match(rest, /^[^ \t\n()\[\]{}"^\047]+/)) return
            nm = substr(rest, RSTART, RLENGTH)
            if (h == "ns" || h == "in-ns") { ns = nm; return }
-           if (h == "def" || h == "defonce" || h == "defmulti") printf "\"%s/%s\" \"value\" ", ns, nm
+           # a def whose init is a fn literal, (def x (fn ...)), is a fn definition to the compiler (its value is the
+           # link s, by name, like a defn s; no registry row): listed as one, so the REPL reads it there. MEASURED
+           # before (vs-cohost, 2026-11-07): cohost.shim s (def PersistentHashMap-create (fn [kvs] ...)) read as a value
+           # def answered nil at the REPL: nil cannot be called as a function
+           if (h == "def" || h == "defonce" || h == "defmulti") {
+             rest = substr(rest, RSTART + RLENGTH); sub(/^[ \t\n]+/, "", rest)
+             if (h == "def" && rest ~ /^\(fn[ \t\n*\[]/) printf "\"%s/%s\" \"fn\" ", ns, nm
+             else printf "\"%s/%s\" \"value\" ", ns, nm
+           }
            else if (h == "defn" || h == "defn-") printf "\"%s/%s\" \"fn\" ", ns, nm
          }
          { line=$0; n=split(line,c,""); o=""
@@ -697,7 +711,7 @@ ns_requires() {
   [ -f "$f" ] || { ns_requires_raw "$f"; return 0; }
   d="${TMPDIR:-/tmp}/vs-wasm-leg-nsreq"
   # the key: the file, its dialect, scripts/cljs-ns, and the rules ns_requires_raw adds of its own (the :require-wit tag)
-  key="$( { file_dialect "$f"; printf 'require-wit:vs.wasm.cabi:2\n'; cat "$f" "$VSROOT/scripts/cljs-ns"; } | sha256sum | cut -c1-40)" || key=""
+  key="$( { read_dialect "$f"; printf 'require-wit:vs.wasm.cabi:2\n'; cat "$f" "$VSROOT/scripts/cljs-ns"; } | sha256sum | cut -c1-40)" || key=""
   [ -n "$key" ] || { ns_requires_raw "$f"; return 0; }
   c="$d/$key"
   if [ -f "$c" ]; then cat "$c"; return 0; fi
@@ -716,7 +730,7 @@ ns_requires_raw() {
   # token of the ns form as a lib - (:refer-clojure :exclude [my.lib]) and
   # [my.lib :refer [foo]]'s [foo] became bogus requires (NF3). Prefix lists,
   # bare symbols and reader-conditionals read correctly too.
-  py="$(python3 "$VSROOT/scripts/cljs-ns" requires "$1" "$(file_dialect "$1")")" || rc=$?
+  py="$(python3 "$VSROOT/scripts/cljs-ns" requires "$1" "$(read_dialect "$1")")" || rc=$?
   {
   printf '%s\n' "$py"
   # every require / use form of the file's text outside strings and comments, then the libs it quotes
@@ -760,12 +774,14 @@ lib_roots() {
   for d in ${VS_LIB_ROOTS:-}; do [ -n "$d" ] && [ -d "$d" ] && printf '%s\n' "${d%/}"; done
   # last, EVE (VS is one of eve's hosts: eve/hosts.edn, which every eve launcher reads): eve's src, then its :vs row's
   # adapter roots — what eve.net's codec and snapshot read (vs.net.remote-atom reads and writes the wire through them;
-  # work EM6). The tree beside vs/ (VS_EVE_ROOT overrides it); none when there is none.
+  # work EM6). Which tree: the vendored tree vendor/eve/ (pinned by vendor/eve/PIN, scripts/check-vendor-eve; eve is VS's
+  # internal system, not a deps.edn dependency — specs/eve-surface/IMPL-PLAN.md S0); VS_EVE_ROOT overrides it for work
+  # on eve itself. Its namespaces resolve only for VS's own requirers (lib_path, THE INTERNAL EVE).
   eve_vs_roots
   return 0
 }
 eve_vs_roots() {   # eve's src and its hosts.edn :vs adapter roots, absolute, one a line; nothing without an eve tree
-  local eve="${VS_EVE_ROOT:-$VSROOT/../eve}" r
+  local eve="${VS_EVE_ROOT:-$VSROOT/vendor/eve}" r
   [ -f "$eve/hosts.edn" ] || return 0
   [ -d "$eve/src" ] && printf '%s\n' "$(cd "$eve" && pwd)/src"
   while IFS= read -r r; do
@@ -773,8 +789,131 @@ eve_vs_roots() {   # eve's src and its hosts.edn :vs adapter roots, absolute, on
   done < <(sed -n '/^ *:vs /,/\]/p' "$eve/hosts.edn" | grep -o '"[^"]*"' | tr -d '"')
   return 0
 }
-lib_path() {   # <ns> [<requirer's dialect>] -> the first file that defines it, over the roots and extensions; nothing when none
+# THE INTERNAL EVE (specs/eve-surface/IMPL-PLAN.md S0; operator 2026-11-18: "I wanted eve vendor'd in, but not the
+# surface api for VS users. And not as a dep."): an eve.* namespace is VS's internal system, resolved only for a requirer
+# inside VS's own trees — its source (src/), its tests and probes (test/, test-hosts/, specs/) — or inside eve's own tree
+# (the vendored vendor/eve/, or VS_EVE_ROOT). Any other requirer (a user's program; a caller that names none) gets the
+# ordinary absent-namespace refusal (missing_ns_row: X 2 0 0 Could not locate …). MEASURED before: a user program
+# outside the tree composed eve.map off the eve tree's roots.
+eve_internal_requirer() {   # <file> -> rc 0 when it may require eve.*
+  [ -n "${1:-}" ] || return 1
+  local f d e="${VS_EVE_ROOT:-$VSROOT/vendor/eve}"
+  f="$(cd "$(dirname "$1")" 2>/dev/null && pwd)/$(basename "$1")" || return 1
+  [ -n "${VS_PROGRAM_COPY:-}" ] && [ "$f" = "$VS_PROGRAM_COPY" ] && f="${VS_PROGRAM_SOURCE:-$f}"
+  # `vs run`'s own copy of the program (run_mode: RUN_TMP) is read where the program lives — VS_SOURCE_DIR, its directory
+  [ -n "${VS_RUN_COPY:-}" ] && [ -n "${VS_SOURCE_DIR:-}" ] && [ "$f" = "$VS_RUN_COPY" ] && f="$VS_SOURCE_DIR/$(basename "$f")"
+  f="$(realpath -m "$f" 2>/dev/null || printf '%s' "$f")"
+  for d in "$VSROOT/src" "$VSROOT/test" "$VSROOT/test-hosts" "$VSROOT/specs" "$e"; do
+    [ -d "$d" ] || continue
+    d="$(cd "$d" && pwd -P)"
+    case "$f" in "$d"/*) return 0 ;; esac
+  done
+  return 1
+}
+# ── THE SERVED STREAM (specs/eve-surface/EVE-IN-LANDING-PLAN.md E3/E4: eve VENDORED AS RECORDS) ──────────────────────
+# eve as a library was compiled PER PROGRAM: one eve.* require put eve's whole tree in front of the compile, through THE
+# SESSION (its sources define macros) — MEASURED 2026-11-18, pair 0bf7afd15f8981c7, a 4-core box: `flat1` 22 min 42 s to
+# compile, 20.6 s to run. eve's closure (toolchain/eve-closure.txt: eve's sources and adapters, vs.interop, the class
+# files their Java spellings load — 128 sources) is VENDORED AS RECORDS in records/ (minted once by toolchain/eve-mint,
+# held by the provenance rule like the compiler's), and THE SERVED STREAM is those records as one run
+# (toolchain/served-stream records -> records.py evestream: closure order, each source's records in form order; nothing
+# compiled — seconds), kept under <cache>/vs-hosts/eve-stream/<key>/ with its manifest (the sources by sha256, the
+# namespaces, the macros, the form count). A program of VS's own trees whose require chain names a served namespace then
+#   - stops its chain there (lib_chain), composes none of the stream's sources (compose_argv drops them from its prelude:
+#     the closure is closed under requires), takes the compile it would take without eve, and
+#   - links the stream as run 0, its own runs numbered after it (compile_windowed).
+# Not served (the program composes eve's sources and compiles as before): a source that defines a macro of its own or
+# calls a served macro (an expansion needs the macro's fn in the running compiler — eve_stream_decide), VS_EVE_ROOT (work
+# on another eve tree), VS_EVE_STREAM=0 (the A/B switch), and a records tree whose eve records do not match the sources
+# (evestream refuses a stale record: re-mint with toolchain/eve-mint). The stream is rebuilt when the records tree, the
+# closure list, vendor/eve/PIN or a source changes (its key; files.sha256).
+# THE INTERNAL EVE holds: lib_path answers an eve.* namespace only for an internal requirer, before any of this is asked.
+EVE_STREAM_ROOTS="$VSROOT/src/vs/eve_stream.vs"
+EVE_STREAM_LIST="$VSROOT/toolchain/eve-closure.txt"
+# The key names what the stream's bytes are a function of: the records tree (its git id; a tree with no git: the
+# builder's sha256), the closure list, the eve pin, and the tools that write it (records.py, served-stream).
+eve_stream_dir() {   # -> where the stream of these records lives (present or not); rc 1: no stream in this posture
+  # (built from records, the stream does not depend on THE SESSION's image: VS_CLI_SESSION_IMAGE leaves it on)
+  [ "${VS_EVE_STREAM:-1}" != 0 ] && [ -z "${VS_EVE_ROOT:-}" ] || return 1
+  [ -f "$EVE_STREAM_LIST" ] && [ -d "$VSROOT/records" ] && [ -f "$VSROOT/vendor/eve/PIN" ] && [ -f "$ARTIFACT" ] || return 1
+  local rid; rid="$(git -C "$VSROOT" rev-parse HEAD:records 2>/dev/null)"
+  printf '%s/vs-hosts/eve-stream/%s\n' "${XDG_CACHE_HOME:-$HOME/.cache}" \
+    "$( { echo records-v1; if [ -n "$rid" ]; then echo "$rid"; else sha256sum < "$ARTIFACT"; fi
+          sha256sum < "$EVE_STREAM_LIST"; sha256sum < "$VSROOT/vendor/eve/PIN"
+          cat "$VSROOT/toolchain/records.py" "$VSROOT/toolchain/served-stream" | sha256sum; } | sha256sum | cut -c1-24)"
+}
+eve_stream_ready() {   # -> the stream's directory when it stands and every source it was compiled from is unchanged
+  local d; d="$(eve_stream_dir)" || return 1
+  [ -s "$d/p.rec" ] && [ -s "$d/files.sha256" ] && [ -s "$d/namespaces" ] && [ -f "$d/macros" ] && [ -s "$d/forms" ] || return 1
+  ( cd "$VSROOT" && sha256sum -c --quiet "$d/files.sha256" > /dev/null 2>&1 ) || return 1
+  printf '%s\n' "$d"
+}
+# eve_stream_mint — the stream from the vendored records into its directory (served-stream records). Built in a scratch
+# directory beside its place and moved in whole, so two compiles minting at once both end with one. rc 1, the reason on
+# stderr, when the records do not make a stream (the program then compiles as before)
+eve_stream_mint() {
+  local d w rc
+  d="$(eve_stream_dir)" || return 1
+  mkdir -p "$(dirname "$d")" && w="$(mktemp -d "$d.mint.XXXXXX")" || return 1
+  python3 "$VSROOT/toolchain/served-stream" records "$VSROOT/records" "$w/stream" "$VSROOT" > "$w/mint.log" 2>&1; rc=$?
+  if [ "$rc" != 0 ]; then
+    cp "$w/mint.log" "$d.log" 2>/dev/null
+    echo "vs: eve's records make no stream (rc $rc): $d.log" >&2; tail -3 "$w/mint.log" >&2
+    rm -rf "$w"; return 1
+  fi
+  cp "$w/mint.log" "$w/stream/mint.log"
+  # a STALE stream in its place (a source it was compiled from changed) leaves with the scratch directory
+  if [ -d "$d" ] && ! eve_stream_ready > /dev/null; then mv -T "$d" "$w/stale" 2>/dev/null; fi
+  mv -T "$w/stream" "$d" 2>/dev/null   # another compile's mint landed first: its stream stands
+  rm -rf "$w"
+  [ -s "$d/p.rec" ]
+}
+# eve_stream_decide <file> — is <file>'s compile served by the stream? Exports VS_EVE_STREAM_USE (the stream's directory,
+# or empty) for the compile of <file>; every later step reads only that. Served when the stream stands (minted here when
+# <file>'s chain composes a source of the eve tree and there is none yet), <file>'s chain names a served namespace, and
+# neither <file> nor a source that stays in front of it defines a macro or calls a served one.
+eve_stream_decide() {
+  local file="$1" d t l rest=()
+  [ "${VS_EVE_STREAM_FOR:-}" = "$file" ] && return 0
+  export VS_EVE_STREAM_FOR="$file" VS_EVE_STREAM_USE="" VS_EVE_STREAM_SESSION=""
+  [ -f "$file" ] || return 0
+  eve_stream_dir > /dev/null || return 0
+  if ! d="$(eve_stream_ready)"; then
+    # no stream yet: mint one when this program composes a source of the eve tree (the walk it pays today)
+    lib_chain "$file" 2>/dev/null | grep -qF -- "$(cd "$VSROOT/vendor/eve" && pwd)/" || return 0
+    eve_stream_mint || return 0
+    d="$(eve_stream_ready)" || return 0
+  fi
+  t="$(mktemp "${TMPDIR:-/tmp}/vs-eve-stream-hit.XXXXXX")" || return 0
+  while IFS= read -r l; do [ -n "$l" ] && rest+=("$l"); done < <(VS_EVE_STREAM_USE="$d" EVE_STREAM_PROBE="$t" lib_chain "$file" 2>/dev/null)
+  if [ ! -s "$t" ]; then rm -f "$t"; return 0; fi   # its chain reaches no served eve.* namespace: not an eve program
+  rm -f "$t"
+  export VS_EVE_STREAM_USE="$d"
+  # A program that defines a macro or calls one of eve's compiles in THE SESSION with eve's records INSTALLED (its
+  # eve.vsrb, `inst`; never eve's sources): the install runs them, so eve's defmacros publish their Vars, and registers
+  # each rest def's shape (va:+name). Every other one takes the windowed compile, eve's rest shapes known through THE
+  # SHAPES' stubs composed first (compose_argv) — MEASURED (at.vs, 2026-11-19): the session route 2,667 s, the windowed
+  # 235 s. compile_session reads VS_EVE_STREAM_SESSION
+  if grep -qE '(^|[^"])\(defmacro([[:space:]]|$)' "$file" "${rest[@]}" 2>/dev/null \
+     || python3 "$VSROOT/toolchain/served-stream" calls-macro "$d" "$file" "${rest[@]}" > /dev/null 2>&1; then
+    [ -s "$d/eve.vsrb" ] || { export VS_EVE_STREAM_USE=""; return 0; }
+    export VS_EVE_STREAM_SESSION=1
+  fi
+}
+eve_stream_has_ns() {   # <ns> -> rc 0 when the compile in hand is served and the stream carries <ns>
+  [ -n "${VS_EVE_STREAM_USE:-}" ] && grep -qxF -- "$1" "$VS_EVE_STREAM_USE/namespaces" 2>/dev/null || return 1
+  # eve_stream_decide's probe: only an eve.* namespace makes a program one the stream serves — the stream also carries
+  # vs.interop, vs.thread, vs.mmap and the class files, which a program that never reaches eve composes as before
+  if [ -n "${EVE_STREAM_PROBE:-}" ]; then case "$1" in eve|eve.*) echo "$1" >> "$EVE_STREAM_PROBE" ;; esac; fi
+  return 0
+}
+eve_stream_has_file() {   # <abs file> -> rc 0 when the compile in hand is served and the stream was compiled from <file>
+  [ -n "${VS_EVE_STREAM_USE:-}" ] || return 1
+  case "$1" in "$VSROOT"/*) grep -qF -- "  ${1#"$VSROOT"/}" "$VS_EVE_STREAM_USE/files.sha256" 2>/dev/null ;; *) return 1 ;; esac
+}
+lib_path() {   # <ns> [<requirer's dialect>] [<requiring file>] -> the first file that defines it, over the roots and extensions; nothing when none
   local rel root ext exts="vs clj cljc cljs"
+  case "$1" in eve|eve.*) eve_internal_requirer "${3:-}" || return 0 ;; esac
   rel="$(printf '%s' "$1" | tr . / | tr - _)"
   # a ClojureScript requirer finds a .cljs before a .clj, as the ClojureScript compiler does (a .clj is its macro file):
   # replicant.dom is dom.cljs there, the browser renderer, and dom.clj — the JVM's no-op stubs "so these functions can
@@ -789,6 +928,27 @@ lib_path() {   # <ns> [<requirer's dialect>] -> the first file that defines it, 
     done
   done < <(lib_roots)
   return 0
+}
+# read_dialect <file> -> vs | cljs | clj — THE READ's dialect: the feature a #? in the file selects beside :default
+# (the `#vs/dialect` directive written before it, and the ns scanner's feature). A file under a VS_HOST_ROOTS directory
+# (colon-separated) is a portable source written for many hosts — cohost's: its :clj branches are the JVM's own code
+# (clojure.asm, MethodHandles, Var's frames) and its :vs branches ValueScript's — so it is read as `vs`: :vs and
+# :default, never :clj. Every other file reads as file_dialect says (a .cljc is :clj, the ruling of 2026-10-11), with
+# :vs holding too (vs.reader rc-feature?). file_dialect still decides the LOWERING and the preludes (cljs or not).
+# MEASURED before: the cohost boot program's compile read cohost/io.cljc's #?(:clj …) block and stopped on its macro
+# (`the macro cohost.io/on-frame-host is not loaded`).
+read_dialect() {
+  local d f r
+  if [ -n "${VS_HOST_ROOTS:-}" ]; then
+    f="$(cd "$(dirname "$1")" 2>/dev/null && pwd)/$(basename "$1")"
+    local IFS=:
+    for r in $VS_HOST_ROOTS; do
+      [ -n "$r" ] && [ -d "$r" ] || continue
+      d="$(cd "$r" && pwd)"
+      case "$f" in "$d"/*) echo vs; return 0 ;; esac
+    done
+  fi
+  file_dialect "$1"
 }
 file_dialect() {   # <file> -> cljs | clj
   case "$1" in *.cljs) echo cljs; return 0 ;; esac
@@ -828,11 +988,13 @@ lib_chain() {
     local dl; dl="$(file_dialect "$1")"
     for ns in $(requires_of "$1"); do
       case " ${LIB_CHAIN_SKIP:-} " in *" $ns "*) continue ;; esac
-      p="$(lib_path "$ns" "$dl")"
+      p="$(lib_path "$ns" "$dl" "$1")"
       [ -n "$p" ] || continue
       # a namespace the artifact already carries (the compiler's own: vs.jit-wasm, …) links by
       # name — its source is the compiler's, never recompiled in front of a program
       art_has_ns "$ns" && continue
+      # … and so does one THE SERVED STREAM carries: it links from the stream (run 0 of the program's link)
+      eve_stream_has_ns "$ns" && continue
       # … and so does one the core carries for a Clojure-dialect file (UP1 C3: clojure.set's members are
       # vs.core/prog--clojure-set--<name>, boot.vs st_resolve step 0b) — never the ClojureScript source vendored under
       # vendor/cljs/clojurescript (clojure/set.cljs), which a ClojureScript file still composes as before
@@ -922,10 +1084,15 @@ missing_ns() {
     g=" $(python3 "$VSROOT/scripts/cljs-ns" guarded "$1" clj 2>/dev/null | tr '\n' ' ') "
     for ns in $(requires_of "$1"); do
       case "$ns" in clojure.test|vs.wasm) continue ;; esac
-      p="$(lib_path "$ns")"
+      p="$(lib_path "$ns" "" "$1")"
       if [ -z "$p" ]; then
         case "$g" in *" $ns "*) continue ;; esac
-        art_has_ns "$ns" && continue
+        # THE INTERNAL EVE holds on the artifact's path too (EVE-IN-LANDING-PLAN E5): an eve.* namespace the artifact
+        # carries is served only for a requirer lib_path serves it to (eve_internal_requirer) — a user program's
+        # (:require [eve.map]) is refused as before, never linked by name. MEASURED before: nothing; the gap opened
+        # only once eve's namespaces were in the artifact (S0 closed lib_path alone)
+        case "$ns" in eve|eve.*) eve_internal_requirer "$1" && art_has_ns "$ns" && continue ;;
+                      *) art_has_ns "$ns" && continue ;; esac
         grep -aqF -- "prog--$(printf '%s' "$ns" | tr . -)--" "$(art_table)" && continue
         local who="$1"
         [ -n "${VS_PROGRAM_COPY:-}" ] && [ "$who" = "$VS_PROGRAM_COPY" ] && who="${VS_PROGRAM_SOURCE:-$who}"
@@ -933,6 +1100,7 @@ missing_ns() {
         return 1
       fi
       art_has_ns "$ns" && continue
+      eve_stream_has_ns "$ns" && continue   # THE SERVED STREAM carries it, and all it requires
       case "$seen" in *" $p "*) continue ;; esac
       seen="$seen$p "
       _mn "$p" || return 1
@@ -962,7 +1130,7 @@ missing_ns_row() {
 # (colon-separated, exported by git_prefetch). The names the spec records are the ones
 # scripts/cljs-ns gitdeps prints, `<ns> <TAB> <repo> <TAB> <pin>` a line.
 git_deps() {   # <file> -> its git dependencies, one `<ns>\t<repo>\t<pin>` a line
-  python3 "$VSROOT/scripts/cljs-ns" gitdeps "$1" "$(file_dialect "$1")"
+  python3 "$VSROOT/scripts/cljs-ns" gitdeps "$1" "$(read_dialect "$1")"
 }
 git_fetch_root() {   # <repo> <pin> -> the source root of the fetched tree, on stdout; rc 3 with the reason on stderr
   local repo="$1" pin="$2" home name dir tmp rc
@@ -1290,7 +1458,11 @@ java_roots() {
   [ -n "$findings" ] || return 0
   java_tables
   local want
-  want="$(printf '%s\n' "$findings" | LC_ALL=C awk -v jl="$JAVA_LANG" -v served="$HOST_SERVED" -v arms="$JAVA_ARMS" -v bare="$BARE_CLASSES" '
+   # VS_JAVA_QUOTED=0: a class named only inside a string or a quoted form (a Q finding) composes nothing — a program
+   # whose quoted class names are its own tokens (cohost's shim: 933 Q findings, every clojure.lang / java interface as
+   # a symbol in its class tables) otherwise composes ~50 java.* namespaces it never calls (MEASURED 2026-11-07: 848
+   # closures of the prelude's 3802, past the builder's per-compile closure table, boot.vs `die 122`)
+  want="$(printf '%s\n' "$findings" | LC_ALL=C awk -v jl="$JAVA_LANG" -v served="$HOST_SERVED" -v arms="$JAVA_ARMS" -v bare="$BARE_CLASSES" -v quoted="${VS_JAVA_QUOTED:-1}" '
     BEGIN { n = split(jl, a, /[ \t\n]+/)
             for (i = 1; i <= n; i++) if (a[i] != "") { k = index(a[i], "=")
               if (k) lang[substr(a[i], 1, k - 1)] = substr(a[i], k + 1); else lang[a[i]] = "java.lang." a[i] }
@@ -1306,7 +1478,7 @@ java_roots() {
     $1 == "B" { blk[$2] = 1; next }
     $1 == "P" { inst[++ni] = $2; next }
     $1 == "F" || $1 == "I" { interop = 1; cls($2); next }
-    $1 == "Q" { cls($2); next }
+    $1 == "Q" { if (quoted != "0") cls($2); next }
     $1 == "S" { if (($2 "/" $3) in arm) next
                 if ($2 in lang) { interop = 1; cls(lang[$2]) }
                 else if ($2 in barecls) { interop = 1; cls(barecls[$2]) }
@@ -1648,11 +1820,22 @@ compose_argv() {
       case " ${libs[*]} " in *" $l "*) continue ;; esac
       libs+=("$l")
     done < <(default_libs "$file")
+    # THE SERVED STREAM: a source the stream was compiled from is not composed again (vs.interop and the class files
+    # this file's own Java spellings load among them) — it is in run 0 of the link
+    if [ -n "${VS_EVE_STREAM_USE:-}" ] && [ ${#libs[@]} -gt 0 ]; then
+      local kept=()
+      for l in "${libs[@]}"; do eve_stream_has_file "$l" || kept+=("$l"); done
+      libs=("${kept[@]}")
+    fi
     local data=""; [ -f "$file" ] && data="$(carried_data "$file")"
     # THE CLJS PRELUDE (header: THE CLJS PRELUDE): with a cljs file among the program and its libraries, vs.cljs and the
     # shims its spellings need come first, and each composed file — then the program — is preceded by its dialect
     # (`#vs/dialect "cljs"` / "clj", read by the reader and the analyzer), when the artifact reads dialects
     local clibs=() dial=0
+    # a host-root file among them (read_dialect: vs) needs the directives too
+    if [ -n "${VS_HOST_ROOTS:-}" ] && cljs_supported; then
+      for l in "${libs[@]}" "$file"; do [ -f "$l" ] && [ "$(read_dialect "$l")" = vs ] && dial=1; done
+    fi
     if [ -f "$file" ]; then
       while IFS= read -r l; do [ -n "$l" ] && clibs+=("$l"); done < <(cljs_libs "$file" "${libs[@]}")
       if [ ${#clibs[@]} -gt 0 ]; then
@@ -1693,26 +1876,35 @@ compose_argv() {
     local nsuser=0
     if [ -f "$file" ] && [ "$(file_dialect "$file")" = clj ] && { [ ${#libs[@]} -gt 0 ] || [ -n "$data" ]; } \
        && ! first_form_is_ns "$file"; then nsuser=1; fi
-    if [ ${#libs[@]} -gt 0 ] || [ -n "$data" ]; then
+    # THE SHAPES (THE SERVED STREAM, a windowed compile): the stream's rest-def stubs first, so this compile knows eve's
+    # variadic fns' shapes; the join drops their forms (served-stream join --drop-forms)
+    local shp=""
+    if [ -n "${VS_EVE_STREAM_USE:-}" ] && [ -z "${VS_EVE_STREAM_SESSION:-}" ] && [ -s "$VS_EVE_STREAM_USE/shapes.vs" ]; then
+      shp="$VS_EVE_STREAM_USE/shapes.vs"
+      [ -f "$file" ] && [ "$(file_dialect "$file")" = clj ] && ! first_form_is_ns "$file" && nsuser=1
+    fi
+    if [ ${#libs[@]} -gt 0 ] || [ -n "$data" ] || [ -n "$shp" ]; then
       # required libraries: their sources are compiled in front of the file, after clojure.test's
       # runtime when the file names it — one prelude, composed once per content; then the value defs
       # of the carried namespaces it requires (carried_data); then THE REPL MODE's start; then, when the
       # file has no `ns` form, `(ns user)`: its forms stay in `user`, not in the last library's ns
-      pre="$( { if grep -q 'clojure\.test' "$file"; then cat "$VSROOT/src/vs/kernel/wasm/vs1_clojure_test.vs"; fi
+      pre="$( { [ -n "$shp" ] && cat "$shp"
+                if grep -q 'clojure\.test' "$file"; then cat "$VSROOT/src/vs/kernel/wasm/vs1_clojure_test.vs"; fi
                 for l in "${libs[@]}"; do
-                  [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(file_dialect "$l")"
+                  [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(read_dialect "$l")"
                   cat "$l"; printf '\n'
                 done
                 [ -n "$data" ] && printf '%s\n' "$data"
                 [ -n "$rstart" ] && printf '%s\n' "$rstart"
                 [ "$nsuser" = 1 ] && printf '(ns user)\n'
-                [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(file_dialect "$file")"; } )"
+                [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(read_dialect "$file")"; } )"
       d="${TMPDIR:-/tmp}/vs1-prelude-$(printf '%s' "$pre" | cksum | cut -d' ' -f1)"
       [ -f "$d/pre.vs" ] || { mkdir -p "$d" && printf '%s\n' "$pre" > "$d/pre.vs.$$" && mv "$d/pre.vs.$$" "$d/pre.vs"; }
       # the prelude's pieces, `<first line>\t<label>` a line (THE SOURCE MAP reads a prelude line through them): each
       # piece's first line as the composition above lays the pieces out, a library by its path under <vsroot>
       [ -f "$d/pre.map" ] || {
         { n=1
+          if [ -n "$shp" ]; then printf '%s\t%s\n' "$n" "<eve shapes>"; n=$((n + $(wc -l < "$shp"))); fi
           if grep -q 'clojure\.test' "$file"; then
             printf '%s\t%s\n' "$n" "src/vs/kernel/wasm/vs1_clojure_test.vs"
             n=$((n + $(wc -l < "$VSROOT/src/vs/kernel/wasm/vs1_clojure_test.vs")))
@@ -1993,7 +2185,12 @@ attach_begin() {
   [ -n "${VS_SOURCEMAP_FILE:-}" ] && args+=(--file "$VS_SOURCEMAP_FILE")
   [ -n "${VS_SOURCEMAP_CONTENT:-}" ] && args+=(--content "$VS_SOURCEMAP_CONTENT")
   [ -n "$pre" ] && [ -f "${pre%.vs}.map" ] && args+=(--prelude-map "${pre%.vs}.map")
-  for ((i = 0; ; i++)); do [ -d "$lk/r$i" ] || break; args+=("$lk/r$i"); done
+  # THE SERVED STREAM's run 0 (eve's records: no position marks — a record keeps none) is not walked: the tool matches
+  # each run's functions by label from the program's end backward, so the program's own runs map exactly without it.
+  # MEASURED before (at.vs served from records, 2026-11-19): with r0 among the windows the tool trapped `unreachable`
+  # and the compile failed after its link
+  i=0; [ -n "${VS_EVE_STREAM_USE:-}" ] && [ -f "$lk/r0/names" ] && [ -s "$lk/r0/forms" ] && { i=1; args+=(--form-base "$(cat "$lk/r0/forms")"); }
+  for ((; ; i++)); do [ -d "$lk/r$i" ] || break; args+=("$lk/r$i"); done
   mkfifo "$lk/attach.go" || { echo "vs: compile: the source map's tool has no FIFO in $lk" >&2; return 1; }
   exec {ATTACH_GO}<>"$lk/attach.go"   # read-write: this open does not block, and the FIFO's pipe exists from here
   # the job opens the read end before anything else, so the pipe — and a `go` written while the tool is still being
@@ -2025,7 +2222,8 @@ attach_end() {
 # single = 1: THE MINIMAL CORE's compile — one window over the whole file, no `WINDOWED` receipt, and a window that dies
 # is the compile's own failure (never halved)
 compile_windowed() {
-  if [ "${VS_CLI_HOST:-}" = embed ] && [ "${VS_CLI_COMPILE:-}" = session ]; then compile_session "$1"; return $?; fi
+  eve_stream_decide "$1"   # THE SERVED STREAM: is this compile served? (VS_EVE_STREAM_USE, read by every step below)
+  if session_route "$1"; then compile_session "$1"; return $?; fi
   local file="$1" single="${2:-0}"
   [ -f "$file" ] || die "no such program file: $file" 2
   check_env
@@ -2038,7 +2236,7 @@ compile_windowed() {
   total=$(( pb + $(wc -c < "$file") ))
   lk="$(mktemp -d "${TMPDIR:-/tmp}/vs-windows.XXXXXX")" || die "compile: no scratch directory for the windows" 1
   WINDOWS_TMP="$lk"                                   # global: the traps fire after this function's locals are gone
-  trap 'rm -rf "$WINDOWS_TMP"' EXIT
+  if [ "${VS_WINDOWS_KEEP:-0}" = 1 ]; then echo "vs: compile: windows kept in $lk" >&2; trap - EXIT; else trap 'rm -rf "$WINDOWS_TMP"' EXIT; fi
   trap 'rm -rf "$WINDOWS_TMP"; exit 143' TERM INT
   # the windows [S, E): cut at form starts (form_starts counts forms as the reader does, so E of the last window is
   # the form count; its run is open-ended — the artifact clamps a window to the file)
@@ -2109,7 +2307,20 @@ compile_windowed() {
   [ "$single" = 1 ] || echo "WINDOWED ${#wins[@]} forms=$(head -1 "${outs[0]}") bytes=$total peak=$(awk '$4 > p { p = $4 } END { print p + 0 }' "$lk/v.txt")" >&2
   # the link: each window's directory becomes r<i>/ (run i of the stream reads its modules there)
   : > "$lk/$stem.rec"; i=0
-  for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; cat "$lk/r$i/p.rec" >> "$lk/$stem.rec"; i=$((i + 1)); done
+  if [ -n "${VS_EVE_STREAM_USE:-}" ]; then
+    # THE SERVED STREAM is run 0 (its modules hard-linked, copied where the cache is another filesystem); the program's
+    # runs follow, their forms numbered after the stream's (toolchain/served-stream join)
+    local precs=()
+    cp -al "$VS_EVE_STREAM_USE" "$lk/r0" 2>/dev/null || cp -a "$VS_EVE_STREAM_USE" "$lk/r0" \
+      || die "compile: cannot stage the served stream $VS_EVE_STREAM_USE" 1
+    i=1
+    for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; precs+=("$lk/r$i/p.rec"); i=$((i + 1)); done
+    local dropf=0; [ -s "$VS_EVE_STREAM_USE/shapes.forms" ] && dropf="$(cat "$VS_EVE_STREAM_USE/shapes.forms")"
+    python3 "$VSROOT/toolchain/served-stream" join "$lk/$stem.rec" "$VS_EVE_STREAM_USE" "--drop-forms=$dropf" "${precs[@]}" \
+      || die "compile: cannot join the served stream with the program's runs" 1
+  else
+    for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; cat "$lk/r$i/p.rec" >> "$lk/$stem.rec"; i=$((i + 1)); done
+  fi
   attach_begin "$lk" "$stem" "$file" "$pre" || return 1
   link_stream "$lk" "$stem"; rc=$?
   [ "$rc" = 0 ] || { attach_end "$lk" "$stem" 0; return "$rc"; }
@@ -2202,7 +2413,76 @@ cli_file_verb() {   # <mode> <args…>
 # past the threshold, else THE MINIMAL CORE's (one window, linked over the core) when the core links, else in-process.
 # <stem>.wasm and <stem>.names land beside <src>; the receipts go to stdout and stderr; the compile's rc. The windowed
 # compile runs in a subshell, so its own traps remove its windows' directory without replacing the caller's.
-# compile_session <src> — THE SESSION AS THE COMPILE (model-migration U2.4 K1): under VS_CLI_HOST=embed VS_CLI_COMPILE=session,
+# ── THE MACRO ROUTE (the macro lane, S4): a source that defines a user macro compiles through THE SESSION, by itself ──
+# A user macro expands only through its own fn, loaded into the running compiler (analyzer.vs mx-expand), so a compile
+# whose source — the file or a library its requires name — holds a `defmacro` takes compile_session without being told:
+# no VS_CLI_HOST / VS_CLI_COMPILE / VS_CLI_SESSION_IMAGE. MEASURED before (2026-11-16, pair 13 and R4): the plain compile
+# of such a file stopped `X … macroexpand: the macro <ns>/<name> is not loaded`, rc 75. Every other source keeps the
+# compile it had. VS_CLI_HOST=embed VS_CLI_COMPILE=session still sends any source there.
+# macro_source <src> — rc 0 when <src> or a file of its require chain (lib_chain) spells a defmacro form
+macro_source() {
+  # a `(defmacro` that is a form, not text in a string literal — `"(defmacro "` opens no macro (toolchain/manifest.vs's
+  # def-head reader spells it so). MEASURED before (2026-11-17, the macro lane's first landing): that string sent the
+  # manifest tool through THE SESSION, whose program trips `vs.file/read-file` at run time (the base commit 378a5041's
+  # tool the same), and byform-land stopped `FATAL members vs/src/vs/reader.vs`; the last landing predates the route
+  local f re='(^|[^"])\(defmacro([[:space:]]|$)'
+  grep -qE "$re" "$1" 2>/dev/null && return 0
+  while IFS= read -r f; do
+    [ -n "$f" ] && grep -qE "$re" "$f" 2>/dev/null && return 0
+  done < <(lib_chain "$1" 2>/dev/null)
+  return 1
+}
+session_route() {
+  [ "${VS_CLI_HOST:-}" = embed ] && [ "${VS_CLI_COMPILE:-}" = session ] && return 0
+  [ -n "${VS_EVE_STREAM_SESSION:-}" ] && [ -n "${VS_EVE_STREAM_USE:-}" ] && return 0   # an eve macro expanded (eve_stream_decide)
+  macro_source "$1"
+}
+# macro_image — the image THE SESSION of a compile runs in: a `:redef` link of the tree's records with its .symtab beside
+# it (docs/procedure.md §1.1, the dev image), found without being named:
+#   VS_CLI_SESSION_IMAGE when set (a lane's own link);
+#   else the one landed beside the pair, <pair dir>/valuescript-dev.wasm, when a landing ships it;
+#   else this box's, <cache>/vs-hosts/dev-image/<the pair's sha16>-<the records tree's git id>/byform.wasm — linked there
+#   ONCE by the tree's own link (toolchain/byform-link, BYFORM_LINK_POLICY=redef: MEASURED 618 s on a 4-core box, said on stderr)
+#   when absent, then found by every later compile on the box.
+# Prints the image's path; rc 1, the reason on stderr, when there is none and none can be linked (no records tree).
+macro_image() {
+  if [ -n "${VS_CLI_SESSION_IMAGE:-}" ]; then printf '%s\n' "$VS_CLI_SESSION_IMAGE"; return 0; fi
+  local d c key rid
+  d="$(dirname "$ARTIFACT")/valuescript-dev.wasm"
+  if [ -f "$d" ] && [ -f "${d%.wasm}.symtab" ]; then printf '%s\n' "$d"; return 0; fi
+  key="$(sha256sum < "$ARTIFACT" | cut -c1-16)"
+  rid="$(git -C "$VSROOT" rev-parse HEAD:records 2>/dev/null | cut -c1-16)"
+  c="${XDG_CACHE_HOME:-$HOME/.cache}/vs-hosts/dev-image/$key-${rid:-norev}"
+  if [ ! -f "$c/byform.wasm" ] || [ ! -f "$c/byform.symtab" ]; then macro_image_link "$c" || return 1; fi
+  printf '%s\n' "$c/byform.wasm"
+}
+# macro_image_link <cache dir> — the dev image linked from the tree's records into <cache dir>, by the procedure's own
+# two commands (linkstream, byform-link under :redef), run through the layout the toolchain names its files in:
+# <root>/vs is this tree (a RELATIVE link, .work/dev-image/vs -> ../..: WASI refuses an absolute one). Each link has a
+# work dir of its own; the finished image is moved into place whole, so two compiles linking at once both end with one.
+macro_image_link() {
+  local c="$1" root w rc
+  if [ ! -d "$VSROOT/records" ] || [ ! -x "$VSROOT/toolchain/byform-link" ]; then
+    echo "vs: a user macro needs the macro image (a :redef link of the records tree), and this tree has no records to link it from" >&2
+    return 1
+  fi
+  root="$VSROOT/.work/dev-image"; w="work.$$"
+  mkdir -p "$root" && ln -sfn ../.. "$root/vs" || { echo "vs: the macro image: cannot make $root" >&2; return 1; }
+  echo "vs: linking the macro image for this builder, once (a :redef link of the tree's records; 618 s on a 4-core box, 2026-11-17): $c" >&2
+  ( cd "$root" && mkdir -p "$w" \
+      && python3 vs/toolchain/records.py linkstream vs/records "$w/stream" > "$w/link.out" 2>&1 \
+      && BYFORM_LINK_POLICY=redef BYFORM_LINK_PURPOSE=macro-image KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$w/link" "$w/stream" >> "$w/link.out" 2>&1 ); rc=$?
+  if [ "$rc" != 0 ] || [ ! -f "$root/$w/link/byform.wasm" ] || [ ! -f "$root/$w/link/byform.symtab" ]; then
+    echo "vs: the macro image did not link (rc $rc): $root/$w/link.out" >&2; tail -3 "$root/$w/link.out" >&2
+    return 1
+  fi
+  mkdir -p "$(dirname "$c")" "$c.$$" && cp "$root/$w/link/byform.wasm" "$root/$w/link/byform.symtab" "$c.$$/" \
+    && { [ ! -f "$root/$w/link/byform.names" ] || cp "$root/$w/link/byform.names" "$c.$$/"; } || { rm -rf "$c.$$"; return 1; }
+  if ! mv -T "$c.$$" "$c" 2>/dev/null; then rm -rf "$c.$$"; fi   # another compile's link landed first: its image stands
+  rm -rf "$root/$w"
+  [ -f "$c/byform.wasm" ] && [ -f "$c/byform.symtab" ]
+}
+# compile_session <src> — THE SESSION AS THE COMPILE (model-migration U2.4 K1): for a source THE MACRO ROUTE sends here, or any under VS_CLI_HOST=embed VS_CLI_COMPILE=session,
 # <src> is compiled by the builder as THE SESSION in THE MACROS POSTURE (boot.vs: `session lazy macros <name>` — each defmacro
 # loaded before the forms after it, every other form emitted as a compile emits it), `load` → `emit` → `dump` under
 # vs-embed, and the dump linked by the compile's own link step (link_stream) into <src dir>/<stem>.wasm. The composed
@@ -2211,6 +2491,9 @@ cli_file_verb() {   # <mode> <args…>
 # compile_windowed, so compile, run, test and -e all take it. Named, not made: a compile's foreign --dirs (java libs,
 # :require-wasm modules) are not preopened here.
 # A stage's E row or a trapped image is the compile's failure: its rows on stderr, rc 1.
+# session_done <dir> — the session compile's scratch dir removed, or, under VS_SESSION_KEEP=1, kept and named on stderr
+# (its rows, the embedder's stderr, the staged sources, p.rec: a failed session's trap is read from them)
+session_done() { if [ "${VS_SESSION_KEEP:-0}" = 1 ]; then echo "vs: compile: session: kept $1" >&2; else rm -rf "$1"; fi; }
 compile_session() {
   local src="$1" stem lk ses e rows rc
   stem="$(basename "${src%.*}")"
@@ -2220,22 +2503,87 @@ compile_session() {
   local n argv=() w pre="" pl=""
   while IFS= read -r w; do argv+=("$w"); done < <(compose_argv compile "$src")
   pre="$(prelude_of "${argv[@]}")"
-  if [ -n "$pre" ] && [ -f "$pre" ]; then cp "$pre" "$ses/vs-session-pre.vs" || die "compile: cannot stage $pre" 1; pl=vs-session-pre.vs; fi
-  n=$(printf '%s' "$stem.vs" | wc -c)
-  { [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
-    printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
-    | "$e" --cwasm "$(cli_embed_cwasm)" --dir "$ses::/" "$ARTIFACT" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
-  if [ "$rc" != 0 ] || grep -qE '^(E|X) ' "$rows" || [ ! -f "$ses/p.rec" ]; then
-    grep -E '^(V|E|X|D) ' "$rows" >&2; grep -v '^W ' "$lk/err" >&2; rm -rf "$lk"; return 1
+  if [ -n "$pre" ] && [ -f "$pre" ]; then
+    # the prelude is staged WHOLE (EVE-IN-LANDING-PLAN D13, session 3). Bank 18's fix (b) dropped the pieces the file's own
+    # require chain names, for the session's lazy loader to install — but that loader installs only what a compile-time
+    # expansion reaches, so a dropped library's plain fns were compiled for no one and the program's link left them
+    # unresolved. MEASURED before (pairs 1b6e4c3b2c51b03b and 625e97625ced596e alike): a library with a defmacro and a
+    # defn, required and called at run time, linked `unresolved callees: 3` and stopped `RUN-TRIP form 1 lz.lib/plus1`;
+    # staged whole, `D13 42 L7 2` (= JVM). eve's at.vs linked 12 eve callees unresolved (`RUN-TRIP form 4
+    # eve.atom/atom`), and the drop had also left a kept java.lang piece without vs.interop (six `E 5 …
+    # vs.interop/class-for` rows). The trap fix (b) avoided — eve.host's (defcore) executed by the prelude load,
+    # 2026-11-14 — is gone: eve's whole closure staged whole loads `#'eve.host/defcore` with 0 E rows (2026-11-18,
+    # probe image aefb473f0a82b7cc and the landed pair).
+    cp "$pre" "$ses/vs-session-pre.vs" || die "compile: cannot stage $pre" 1
+    pl=vs-session-pre.vs
   fi
-  cp "$ses/p.rec" "$lk/$stem.rec" || { rm -rf "$lk"; return 1; }
+  # THE SESSION'S IMAGE AND ITS LOADS. A defmacro's fn is loaded into the running compiler and called there, which takes
+  # two things the shipped pair's default does not give: a `:redef` link (every cross-form call through the callee's
+  # Var — docs/procedure.md §1.1, the dev image; on the `:direct` pair the load's call traps) and the C host's
+  # per-record loader (`--exec-load abi`; its default, `link`, re-links the image per load). MEASURED 2026-11-16 on
+  # release/vs 03afb7404, wasmtime 45.0.1, a three-form program (ns, defmacro, one call), fresh directory each:
+  #   the shipped pair, default loads      trap after 232 s (`X 4 0 0 0`, the image spinning to 2 GiB)
+  #   the shipped pair, --exec-load abi    `E 1 2 5 … mp.main/twice` (the load's call trapped)
+  #   the dev image,    default loads      `X 4 0 0 0`
+  #   the dev image,    --exec-load abi    rc 0 in 1 s, p.rec written
+  # So the session compile runs in VS_CLI_SESSION_IMAGE (a `:redef` link of the tree's records, its .symtab beside it:
+  # `BYFORM_LINK_POLICY=redef toolchain/byform-link <work> <stream>`), with the per-record loader. Unset, the image is
+  # macro_image's (above): the landed one, else this box's, linked once. The program is still linked over the shipped
+  # core by the shipped builder (link_stream): the image only compiles.
+  local img cw
+  img="$(macro_image)" || { session_done "$lk"; die "compile: no macro image for THE SESSION (see above)" 3; }
+  [ -f "$img" ] || die "VS_CLI_SESSION_IMAGE: no such image: $img" 3
+  cli_embed_cwasm > /dev/null; cw="${XDG_CACHE_HOME:-$HOME/.cache}/vs-hosts/vs-embed/$(sha256sum < "$img" | cut -c1-16).cwasm"
+  n=$(printf '%s' "$stem.vs" | wc -c)
+  # EVE INSTALLED, NOT COMPILED (EVE-IN-LANDING-PLAN E4): a compile the served stream serves takes eve's records as the
+  # session's first request — `inst` of the stream's bundle, which THE MACROS POSTURE runs (boot.vs: its forms in load
+  # order, the fn definitions they reach held), so eve's macros expand in every later request; compose_argv composed none
+  # of eve's sources. The dump then holds eve's records ahead of the program's, as the stream's run 0 would be
+  local ib=""
+  if [ -n "${VS_EVE_STREAM_USE:-}" ] && [ -s "$VS_EVE_STREAM_USE/eve.vsrb" ]; then
+    ln "$VS_EVE_STREAM_USE/eve.vsrb" "$ses/eve.vsrb" 2>/dev/null || cp "$VS_EVE_STREAM_USE/eve.vsrb" "$ses/eve.vsrb" \
+      || die "compile: cannot stage eve's bundle" 1
+    ib=eve.vsrb
+  fi
+  { [ -z "$ib" ] || printf 'inst 6 %d\n%s' "${#ib}" "$ib"
+    [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
+    printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
+    | "$e" --exec-load abi --cwasm "$cw" --dir "$ses::/" "$img" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
+  # The dump's record stream is p.rec (boot.vs $pair_dump, written by the session's `dump` request); the
+  # d<unit>.rec files beside it are ses_pub's per-unit DELTAS, not the compile's product. The session's `quit`
+  # after a complete dump traps `unreachable`, rc 134 with a bare `X 4 0 0 0` — the dump is whole, the trap is
+  # the teardown's. Success is therefore read from the SESSION's own replies on stdout: a `D 1` row (the
+  # source's load answered) and a `D 3` row (the dump answered). The embedder's stderr rows (its own S / D / X
+  # receipts) do NOT ratify: a session that dies mid-prelude (MEASURED 2026-11-14, cohost-vs banks 17-18: the
+  # prelude's (defcore) exec load traps at eve.host's unit) still leaves an embedder `D` row and a fresh unit
+  # delta, and the old predicate linked that delta as the program — Gate 0's inert artifact. A failure before
+  # the dump stays one, and a session dir holding only deltas is a failed compile, named as such.
+  local rec="$ses/p.rec"
+  if grep -qE '^D 1 ' "$rows" && grep -qE '^D 3 ' "$rows" && [ -f "$rec" ] && ! grep -qE '^E ' "$rows"; then rc=0; fi
+  if [ "$rc" != 0 ] || grep -qE '^E ' "$rows" || [ ! -f "$rec" ]; then
+    [ -f "$rec" ] || echo "vs: session compile of $src produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)" >&2
+    grep -E '^(V|E|X|D) ' "$rows" >&2; grep -v '^W ' "$lk/err" >&2; session_done "$lk"; return 1
+  fi
+  # THE SERVED STREAM's mint (eve_stream_mint): the dump is the product — the session's directory (p.rec, its m<k>.wasm,
+  # the staged sources as its receipt) moved where it was asked for, the composed prelude's piece map beside it; nothing
+  # is linked
+  if [ -n "${VS_SESSION_DUMP_TO:-}" ]; then
+    [ -z "${VS_SESSION_DUMP_MAP:-}" ] || [ ! -f "${pre%.vs}.map" ] || cp "${pre%.vs}.map" "$VS_SESSION_DUMP_MAP"
+    mv -T "$ses" "$VS_SESSION_DUMP_TO"; rc=$?
+    session_done "$lk"; return "$rc"
+  fi
+  cp "$rec" "$lk/$stem.rec" || { session_done "$lk"; return 1; }
+  # p.rec's records are positional (record i <-> m<i>.wasm in $ses, which is $lk/r0 — link_stream's layout
+  # already), so no renumber: vs-session-renumber exists for a bare DELTA stream linked by hand, and the
+  # program reader reads a delta's tag 3/5/6/7 rows but binds none of their session semantics (bank 16).
   VS_SOURCEMAP=0 link_stream "$lk" "$stem"; rc=$?
   [ "$rc" = 0 ] && [ -f "$lk/$stem.wasm" ] && mv -f "$lk/$stem.wasm" "$(dirname "$src")/$stem.wasm"
-  rm -rf "$lk"; return "$rc"
+  session_done "$lk"; return "$rc"
 }
 compile_here() {
   local src="$1" argv=() w e rc stem
   git_prefetch "$src" || exit 3      # a git coordinate that cannot be fetched stops here, named (exit 3: the program is absent)
+  eve_stream_decide "$src"           # THE SERVED STREAM: is this compile served? (before the chain is walked)
   missing_ns_row "$src" || return 75   # THE ABSENT NAMESPACE: refused, named, no module
   while IFS= read -r w; do argv+=("$w"); done < <(compose_argv compile "$src")
   if [ "$(compile_bytes "$src" "${argv[@]}")" -gt "$WINDOW_BYTES" ]; then
@@ -2415,6 +2763,7 @@ run_program() {
     cp "$file" "$src" || die "run: cannot copy $file into $RUN_TMP" 1
   fi
   export VS_SOURCE_DIR="${VS_SOURCE_DIR:-$(cd "$(dirname "$file")" && pwd)}"   # foreign_dirs: the program's own directory, not the copy's (a composed program — the clj layer's init+script staging — names its script's directory first)
+  export VS_RUN_COPY="$(cd "$RUN_TMP" && pwd)/$base"   # THE INTERNAL EVE (eve_internal_requirer): this copy is the program
   # the compile never reads the program's stdin
   compile_here "$src" < /dev/null > "$RUN_TMP/compile.out" 2> "$RUN_TMP/compile.err"; rc=$?
   if [ "$rc" != 0 ] || [ ! -f "$RUN_TMP/$stem.wasm" ]; then
@@ -2516,6 +2865,8 @@ compile_cache_key() {
       done < <(lib_chain "$VSROOT/src/vs/repl/embed.vs"; printf '%s\n' "$VSROOT/src/vs/repl/embed.vs")
     fi
     printf 'builder\n'; sha256sum < "$ARTIFACT"
+    # THE SERVED STREAM: a module linked over a stream is that stream's (its directory names its compiler, roots and pin)
+    printf 'eve-stream=%s\n' "$(basename "${VS_EVE_STREAM_USE:-none}")"
     if [ -f "$CORE" ]; then printf 'core\n'; sha256sum < "$CORE"; else printf 'no-core\n'; fi
     # THE CORE'S MODULES: the index decides which template a program links over
     if [ -f "$CORE_MODULES" ]; then printf 'modules\n'; sha256sum < "$CORE_MODULES"; fi
@@ -2604,6 +2955,7 @@ cli_compile() {   # <file.vs> [-o <out.wasm>] [--aot] [--sourcemap] [--debug] [-
   # the second is served the first's module with no compile at all (measured: the silent-link suite's (e)/(n)
   # fixtures, byte-identical p.vs over different vs/probe/lib.vs, both served case (d)'s cached module).
   export VS_SOURCE_DIR="$dir"          # foreign_dirs: the requiring file's own directory, not the copy's
+  eve_stream_decide "$FILE"            # THE SERVED STREAM, before the key: the key's chain and prelude are the served compile's
   if [ "${VS_COMPILE_CACHE:-1}" != 0 ]; then
     ckey="$(compile_cache_key)"
     if [ -n "$ckey" ] && compile_cache_get "$ckey" "$dest" "$names"; then
@@ -2863,6 +3215,9 @@ test_one() {
     printf 'WALLED\n0\n%s\n' "$(printf '%-7s %s' "$verdict" "${f#"$dir"/}")" > "$res"
     return 0
   fi
+  # THE SERVED STREAM: decided here, before the chain is walked and outside the compile's bound (the bounded child
+  # inherits the answer); the stream is built from the records when absent (seconds)
+  eve_stream_decide "$t/$base"
   argv=(); while IFS= read -r w; do argv+=("$w"); done < <(compose_argv compile "$t/$base")
   if out="$(missing_ns_row "$t/$base" 2>&1)"; [ -n "$out" ]; then
     rc=75                                      # THE ABSENT NAMESPACE: the compile's refusal row, no module
@@ -3525,6 +3880,8 @@ clj_main() {   # clojure.main's opts: init-opts (-e, -i, --report) in order, the
                cat "$seg" >> "$t/prog.vs"
              else
                found=""
+               # THE INTERNAL EVE (lib_path): eve's sources are no resource a user's init file names
+               case "$seg" in eve/*) die "-i: no such file or resource: $seg" 2 ;; esac
                while IFS= read -r r; do [ -f "$r/$seg" ] && { found="$r/$seg"; break; }; done < <(lib_roots)
                [ -n "$found" ] || die "-i: no such file or resource: $seg" 2
                cat "$found" >> "$t/prog.vs"
@@ -4056,7 +4413,24 @@ self_test() {
     && ok "^{:vs/repl true} compiles with the REPL -> [$got]; --no-repl removes it -> [$out]" \
     || no "ns metadata / --no-repl: with=[$got] without=[$out]"
 
-  echo "VS-WASM-LEG SELF-TEST: $([ $fails = 0 ] && echo PASS || echo "FAIL ($fails)")"
+  # 16. THE INTERNAL EVE on the artifact's path (EVE-IN-LANDING-PLAN E5): an eve.* namespace the artifact carries is no
+  #     served namespace for a user program. The carried list is art_has_ns's own cache (a TMPDIR of the item's own),
+  #     seeded with eve.map: MEASURED before the rule, the same seeding let a user file's (:require [eve.map]) compile, rc 0
+  local e5t; e5t="$(art_table)"
+  if [ "$(head -c 4 "$e5t" 2>/dev/null)" = VSYM ]; then
+    mkdir -p "$t/e5/tmp" "$t/e5/u"
+    python3 "$VSROOT/scripts/cljs-ns" symtab-ns "$e5t" > "$t/e5/tmp/vs-wasm-leg-symns-$(sha256sum < "$e5t" | cut -c1-16)" \
+      && echo eve.map >> "$t/e5/tmp/vs-wasm-leg-symns-$(sha256sum < "$e5t" | cut -c1-16)"
+    printf '(ns user.main (:require [eve.map :as em]))\n(println (some? em/hash-map))\n' > "$t/e5/u/user.vs"
+    out="$(TMPDIR="$t/e5/tmp" "$0" --cli compile "$t/e5/u/user.vs" 2>&1)"; rc=$?
+    [ "$rc" = 75 ] && printf '%s\n' "$out" | grep -qF 'no source for namespace eve.map (required by user.vs)' \
+      && ok "THE INTERNAL EVE: a user (:require [eve.map]) the artifact carries -> refused, rc 75" \
+      || no "THE INTERNAL EVE on the artifact's path: rc=$rc out=[$(printf '%s' "$out" | head -2 | tr '\n' ' ')]"
+  else
+    ok "THE INTERNAL EVE on the artifact's path: skipped (no sealed symbol table beside the artifact)"
+  fi
+
+  echo "VS-WASM-LEG SELF-TEST:$([ $fails = 0 ] && echo PASS || echo "FAIL ($fails)")"
   return $fails
 }
 
@@ -4066,6 +4440,28 @@ case "${1:-}" in
   --print-argv) shift
                 [ $# -ge 2 ] || die "--print-argv needs <mode> <file>" 2
                 compose_argv "$1" "$2"; exit 0 ;;
+  --eve-stream-build)   # THE SERVED STREAM built now from the vendored records when absent or stale; rc 0 when it stands
+                check_env
+                eve_stream_dir > /dev/null || die "--eve-stream-build: no stream in this posture (VS_EVE_STREAM=0, VS_EVE_ROOT)" 2
+                eve_stream_ready > /dev/null || eve_stream_mint || exit 1
+                exec "$0" --eve-stream ;;
+  --eve-stream) shift   # THE SERVED STREAM's state on this box, and whether <file>'s compile is served by it; mints nothing
+                d="$(eve_stream_dir)" || { echo "eve-stream: NONE (VS_EVE_STREAM=0 or VS_EVE_ROOT is set, or the tree has no records / closure list / pin)"; exit 1; }
+                if r="$(eve_stream_ready)"; then
+                  echo "eve-stream: READY $r · sources $(wc -l < "$r/files.sha256") · namespaces $(wc -l < "$r/namespaces") · macros $(wc -l < "$r/macros") · forms $(cat "$r/forms")"
+                else
+                  if [ -s "$d/p.rec" ]; then echo "eve-stream: STALE $d (a source it was compiled from changed; the next compile that composes eve rebuilds it)"
+                  else echo "eve-stream: ABSENT $d (the first compile that composes eve builds it)"; fi
+                  exit 1
+                fi
+                if [ $# -ge 1 ]; then
+                  [ -f "$1" ] || die "--eve-stream: no such file: $1" 2
+                  export VS_SOURCE_DIR="$(cd "$(dirname "$1")" && pwd)"
+                  eve_stream_decide "$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+                  if [ -n "${VS_EVE_STREAM_USE:-}" ]; then echo "eve-stream: SERVED $1"
+                  else echo "eve-stream: NOT-SERVED $1 (its chain reaches no served eve namespace, or it defines a macro or calls a served one)"; fi
+                fi
+                exit 0 ;;
   --inline-flags) shift
                 [ $# -eq 1 ] || die "usage: vs-wasm-leg --inline-flags <serve|bench|mesh|run|test>" 2
                 inline_flags "$1"; exit 0 ;;

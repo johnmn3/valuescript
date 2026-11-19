@@ -1,0 +1,47 @@
+vs-record 1
+name java.util.Random/__form32
+source src/java/util/Random.vs
+span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
+module meta meta.wasm sha256:0c2c6a5e6b24a2fd41ec9ab425c1fe36d8972f5b6a4052d6e4127c2005fed947 1439 kind=0
+leaf meta 0 "java.util.Random"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.random.RandomGenerator"
+leaf meta 5 "java.io.Serializable"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-4f21da5baec12e14"
+leaf meta 8 "clo-582b36e388873a07"
+leaf meta 9 "cons"
+leaf meta 10 "make-arity-fn"
+leaf meta 11 "\x02:methods"
+leaf meta 12 "setSeed"
+leaf meta 13 "clo-0f0a5ba643be6466"
+leaf meta 14 "nextInt"
+leaf meta 15 "clo-a721b11622fdf699"
+leaf meta 16 "clo-581df86ea23e9ab5"
+leaf meta 17 "clo-9339a1b90d53024b"
+leaf meta 18 "nextLong"
+leaf meta 19 "clo-b39f94fbfa11ed53"
+leaf meta 20 "clo-ba709de7ff3d017a"
+leaf meta 21 "clo-63470704ae71b898"
+leaf meta 22 "nextDouble"
+leaf meta 23 "clo-550d62aa9bf15bd0"
+leaf meta 24 "clo-a0506c886042a81d"
+leaf meta 25 "clo-0f430e06a0b4f178"
+leaf meta 26 "nextFloat"
+leaf meta 27 "clo-9430dcd3a6e60196"
+leaf meta 28 "nextBoolean"
+leaf meta 29 "clo-adab33691aed55f9"
+leaf meta 30 "nextGaussian"
+leaf meta 31 "clo-dbeb64842c97ba70"
+leaf meta 32 "vs.core/rt-kvmap-own"
+leaf meta 33 "vs.interop/register-class!"
+inline java.util.Random/-new
+inline java.util.Random/-next-double!
+inline java.util.Random/-next-int-bounded!
+inline java.util.Random/-next-long!
+inline java.util.Random/-scramble
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

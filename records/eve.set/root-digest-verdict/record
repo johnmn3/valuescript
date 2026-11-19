@@ -1,0 +1,39 @@
+vs-record 1
+name eve.set/root-digest-verdict
+source vendor/eve/src/eve/set.cljc
+span sha256:106bd027630676ed345119547ddd49a0becdec33dfac185d54dc08ac94c9c650 864
+module meta meta.wasm sha256:50af4125bea8cb22db344c2ed9e9d4f0825316f1d7dbb2a65102c379f086ac6d 1431 kind=0
+module fn fn.wasm sha256:1841ce60334d902525dbbc14d78f71b85db576926067c0111f8a416bd8adea98 1174 kind=1 arity=66
+leaf meta 0 "eve.set/root-digest-verdict"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01root-digest-verdict"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Merkle Phase 4 (\xc2\xa72b) digest seam for equiv \xe2\x80\x94 ported from canonical eve\x0a   (commit 366e9b2); wired to\x0a   the Phase 3 eve cache (eve.digest, layout B-prime) 2026-10-25. Answers\x0a   :equal or :unequal for two EveHashSet roots whose content digests\x0a   decide, and :walk for everything else (a root of any other type, a\x0a   root whose content has no digest \xe2\x80\x94 anything held by reference \xe2\x80\x94 any\x0a   doubt). The verdict itself carries the partition gate \xe2\x80\x94 it must answer\x0a   :walk unless BOTH roots are EveHashSet roots with comparable digests \xe2\x80\x94\x0a   because this type's equiv delegates its structural check to\x0a   set-equiv?. equiv falls back to set-equiv? on :walk."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.set/eve-hash-set?"
+leaf fn 1 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 5 "eve.digest/root-digest"
+leaf fn 6 "\x02:walk"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "\x02:equal"
+leaf fn 9 "\x02:unequal"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.digest/digest-verdict
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

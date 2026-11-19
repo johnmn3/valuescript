@@ -1,0 +1,54 @@
+vs-record 1
+name eve.hamt-util/xxh3-len-4to8
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:f866835db4353a4614d978e4a336bcf0b0caaa776a931aa924482d1bc848b71c 501
+module meta meta.wasm sha256:0bd417759612a142f50ecff7debf2693856e10e5cb7c96f603ec3d3780e5349a 731 kind=0
+module fn fn.wasm sha256:2614f3f3d792dc7ca566518370b4cacb088d4153aefe25258b7c6c37f2880d76 19363 kind=1 arity=66
+leaf meta 0 "eve.hamt-util/xxh3-len-4to8"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01xxh3-len-4to8"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01buf"
+leaf meta 10 "\x01len"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "aget"
+leaf fn 2 "vs.core/num-band"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "eve.hamt-util/xxh3-secret"
+leaf fn 7 "lookup-value"
+leaf fn 8 "identity"
+leaf fn 9 "nth"
+leaf fn 10 "vs.core/num-bxor"
+leaf fn 11 "vs.core/num-ushr"
+leaf fn 12 "eve.hamt-util/prime64-1"
+leaf fn 13 "eve.hamt-util/u32-range"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "eve.hamt-util/mul128"
+leaf fn 16 "eve.hamt-util/pow2-table"
+leaf fn 17 "vs.core/num-quot"
+leaf fn 18 "vs.core/num-mod"
+leaf fn 19 "eve.hamt-util/prime-mx2"
+leaf fn 20 "second"
+leaf fn 21 "eve.hamt-util/xxh3-avalanche"
+leaf fn 22 "vs.core/num-long"
+inline eve.hamt-util/add64
+inline eve.hamt-util/mul64
+inline eve.hamt-util/read-u32le
+inline eve.hamt-util/s64
+inline eve.hamt-util/shl64
+inline eve.hamt-util/shr64
+inline eve.hamt-util/xor64
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.coalesc/RUNG_COUNT
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:58b814cf56ba217ce6ba485fad5e9ccfaadfc2d9ed8db5f5cff39ab7b552fbd1 27
+module value value.wasm sha256:66e12e730b5ea7f77daafdf4d4faa22f74e49934cc88bafedd2e7d5430651c97 474 kind=2
+module meta meta.wasm sha256:89e079dbc2ecba593db70ca8f8a6cd009fc5fd83d2df7db22874e7335fc03fc4 718 kind=0
+leaf value 0 "eve.deftype-proto.coalesc/RUNG_COUNT"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.coalesc/RUNG_COUNT"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01RUNG_COUNT"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

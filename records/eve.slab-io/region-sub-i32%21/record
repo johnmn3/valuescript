@@ -1,0 +1,28 @@
+vs-record 1
+name eve.slab-io/region-sub-i32!
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:ba6e09347f7805dd706f40c432fb866c595c7327e98744c56faadfd81e80a955 123
+module meta meta.wasm sha256:841673f5dd611da9266a46c0e771e40e6f9555f9b0fb7d330ff2ca0b17d0c2b6 688 kind=0
+module fn fn.wasm sha256:431c58d2a2ccb765c134e9d0e15623c460c19eeddddad60ae04efbc7b23b51ab 907 kind=1 arity=67
+leaf meta 0 "eve.slab-io/region-sub-i32!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01region-sub-i32!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01delta"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "mmap/add-i32!"
+leaf fn 4 "eve.mem/-sub-i32!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

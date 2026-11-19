@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Double/MAX_VALUE
+source src/java/lang/Double.vs
+span sha256:69137f57826bd6510277de4c7f22394518bb1871499e365e1636ccb4482d585f 55
+module value value.wasm sha256:57980855232fce8b443c5d0e1c309c7855242c987d57822354c1faeb8cc5fce6 540 kind=2
+leaf value 0 "java.lang.Double/MAX_VALUE"
+leaf value 1 "vs.core/rt-dbl"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

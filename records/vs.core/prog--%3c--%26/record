@@ -2,7 +2,10 @@ vs-record 1
 name vs.core/prog--<--&
 source src/vs/core.vs
 span sha256:4a3c29be6b12290c8dff55f24e156e52f26b4a9ae2b48f40cb3cddccd7fb83f5 49
-module fn fn.wasm sha256:f813d85d5cf2d6981a368825b61370e788e2c69ba4b90c1a3484c2580bfe3337 376 kind=1
-leaf fn 0 "vs.core/prog-h-sr-chain"
-layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+module fn fn.wasm sha256:ad782c59a68fa8860087c6b49b219cbf703bc5c6c9802458819390ec2f5f668d 911 kind=1
+leaf fn 0 "vs.core/rt-vcount"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "vs.core/prog-h-sr-cmp2"
+inline vs.core/prog-h-sr-chain
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

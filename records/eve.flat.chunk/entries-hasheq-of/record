@@ -1,0 +1,30 @@
+vs-record 1
+name eve.flat.chunk/entries-hasheq-of
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c231a0b38460280c49f7e660da5a8000b30b7a98078e03bcdee7f988d4da6b3d 223
+module meta meta.wasm sha256:994fbfa04f3ca50db7d78686ecd8e2639a2a5e41392c18f48636282c4b1a15c3 879 kind=0
+module fn fn.wasm sha256:9b6a6c007b7f5f58ab0c9c7a0a5d843748d1816f403b4d29b9ed41cb4208aa5a 515 kind=1 arity=65
+leaf meta 0 "eve.flat.chunk/entries-hasheq-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01entries-hasheq-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "hash-unordered over [[k v] ...] entries \xe2\x80\x94 a map-shaped value's\x0a   hasheq, as a plain map's would be computed."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01entries"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-4b01d2410061dcfd"
+leaf fn 1 "map"
+leaf fn 2 "eve.core/seq-hash-unordered"
+leaf fn 3 "vs.core/num-ulong"
+inline eve.platform/hash-unordered
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

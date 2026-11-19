@@ -1,0 +1,12 @@
+vs-record 1
+name clojure.lang.Murmur3/hashInt
+source src/clojure/lang/Murmur3.vs
+span sha256:6c6bc52f2139fc684b733e16f498e67eccd215c3d631bbabbd489c178e307b3b 137
+order 1000528
+module fn fn.wasm sha256:208eb3262d4d23b3cf6fd46a3829e0dd2fd7d74e7ec46ec0ed02a88537f55781 1328 kind=1 arity=65
+leaf fn 0 "values-equal"
+leaf fn 1 "clojure.lang.Murmur3/C1"
+leaf fn 2 "lookup-value"
+leaf fn 3 "clojure.lang.Murmur3/C2"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

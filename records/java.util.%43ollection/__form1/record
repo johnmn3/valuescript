@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.Collection/__form1
+source src/java/util/Collection.vs
+span sha256:0357714cd5b0fdf9295edf310a95995ff83e57cd0a06378240be289e2d13be37 95
+module meta meta.wasm sha256:623538449fdeff76e14d62574ba220de735eb88a86e290778052c0ffdd399dbb 494 kind=0
+leaf meta 0 "java.util.Collection"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Iterable"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

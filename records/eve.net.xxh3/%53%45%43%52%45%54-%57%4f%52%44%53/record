@@ -1,0 +1,22 @@
+vs-record 1
+name eve.net.xxh3/SECRET-WORDS
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:8d450ed996c82056a627e79ec7d42d43a1fc1f3eef983d1a3d6f1903aaab6487 571
+module value value.wasm sha256:1f5159760f75e8aca7ebcbf0a8a727994ea75f95f0218542fddc87155a6a881c 953 kind=2
+module meta meta.wasm sha256:9f2c2be16edb09b5880c2633154d854a9a32722152276686f482074c500f62fe 698 kind=0
+leaf value 0 "eve.net.xxh3/SECRET-WORDS"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.xxh3/SECRET-WORDS"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.xxh3"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01SECRET-WORDS"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.deftype-proto.data/-as-int-array
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:27cb080b7682cfea79b31260a7d61d14e968e136a6b0abd8e0a9ad5fc54ddf8e 435
+order 1007749
+module fn fn.wasm sha256:3285a7edcd9358f342f96927952e956f3d2aa4354a28a4fc27350e317b97ce12 436 kind=1 arity=65
+leaf fn 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-int-array"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-51849c5de1b10259
+source vendor/eve/src/eve/vec.cljc
+span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
+order 1011105
+module clo-51849c5de1b10259 clo-51849c5de1b10259.wasm sha256:3856e0845f690aefa71a2c64eee153559c0fb15c22bf3efd2deda16f363c0a1c 1191 kind=1 cid=clo-51849c5de1b10259 capc=1 argc=3 arity=68
+leaf clo-51849c5de1b10259 0 "vs.core/rt-lng-bits"
+leaf clo-51849c5de1b10259 1 "vs.core/num-long"
+leaf clo-51849c5de1b10259 2 "vs.core/num-mul"
+leaf clo-51849c5de1b10259 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-51849c5de1b10259 4 "conj"
+leaf clo-51849c5de1b10259 5 "vs.core/num-inc"
+leaf clo-51849c5de1b10259 6 "vs.core/num-lt"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-341 2 -12 55 -12 71 vs.jit-wasm/ir-count
+341 2 2 15 2 37 vs.jit-wasm/ir-interop-kind
 355 2 2 12 2 40
 366 2 2 7 2 41
 527 2 2 3 24 67
@@ -12,10 +12,8 @@ vs-pos 1 relative
 889 2 7 22 7 35 vs.jit-wasm/w9e-none?
 1228 2 7 18 7 61
 1235 2 7 45 7 57 vs.jit-wasm/ir-count
-1388 2 -6 51 -6 73 vs.jit-wasm/ir-interop-kind
-1803 2 7 45 7 57 vs.jit-wasm/ir-count
-1805 2 -12 52 -12 74
-1874 2 7 45 7 57 vs.jit-wasm/ir-count
+1377 2 -6 51 -6 73 vs.jit-wasm/ir-interop-kind
+1386 2 7 45 7 57 vs.jit-wasm/ir-count
 1879 2 7 42 7 60
 1892 2 7 18 7 61
 1893 2 7 13 7 62
@@ -23,39 +21,42 @@ vs-pos 1 relative
 2061 2 9 21 9 33
 2094 2 9 11 24 63
 2096 2 10 21 10 38 vs.jit-wasm/ir-type-key
+2240 2 -5 27 -5 74
+2433 2 10 21 10 38 vs.jit-wasm/ir-type-key
 2592 2 9 11 24 63
 2594 2 11 21 11 39
 2613 2 11 17 11 59 or
 2702 2 11 40 11 58
 2721 2 11 17 11 59 or
-2802 2 11 13 24 62
+2802 2 -6 29 -6 47
 2804 2 12 15 12 39
-2813 2 11 13 24 62
+2813 2 -6 29 -6 47
 2814 2 13 24 13 42
 2836 2 13 19 13 43
 2997 2 13 15 24 61
 3004 2 15 29 15 54 vs.jit-wasm/w7i-sole-param-slot
-3164 2 -18 21 -18 38 vs.jit-wasm/ir-type-key
-3173 2 15 29 15 54 vs.jit-wasm/w7i-sole-param-slot
-3266 2 -6 25 -6 83
-3299 2 15 29 15 54 vs.jit-wasm/w7i-sole-param-slot
-3318 2 -6 29 -6 47
+3020 2 -18 21 -18 38 vs.jit-wasm/ir-type-key
+3164 2 -2 46 -2 83 vs.jit-wasm/w9e-wu-map-obj
+3173 2 -18 21 -18 38 vs.jit-wasm/ir-type-key
+3318 2 15 17 24 60
 3320 2 16 23 16 35
 3457 2 16 19 24 59
 3464 2 18 35 18 64 vs.jit-wasm/w9e-closed-count-or-neg
-3719 2 -8 23 -8 46 vs.jit-wasm/w7i-is-el?
-3723 2 18 35 18 64 vs.jit-wasm/w9e-closed-count-or-neg
-3726 2 -29 23 -29 44 vs.jit-wasm/w7i-is-el?
-3730 2 18 35 18 64 vs.jit-wasm/w9e-closed-count-or-neg
+3480 2 -8 23 -8 46 vs.jit-wasm/w7i-is-el?
+3619 2 -2 27 -2 84
+3623 2 -8 23 -8 46 vs.jit-wasm/w7i-is-el?
+3819 2 18 35 18 64 vs.jit-wasm/w9e-closed-count-or-neg
+4130 2 -18 18 -18 50
+4324 2 18 35 18 64 vs.jit-wasm/w9e-closed-count-or-neg
 4494 2 18 21 24 58
 4496 2 19 27 19 40
 4589 2 19 23 24 57
 4591 2 20 33 20 64
-4602 2 20 25 21 76
+4602 2 -42 9 -42 48
 4604 2 21 31 21 39
-4741 2 -40 17 -40 35
+4741 2 21 27 21 75
 4743 2 21 40 21 72
-4754 2 -40 17 -40 35
+4754 2 21 27 21 75
 4758 2 19 23 24 57
 4759 2 22 29 22 42
 4793 2 22 25 24 56
@@ -66,7 +67,7 @@ vs-pos 1 relative
 4819 2 19 23 24 57
 4820 2 16 19 24 59
 4821 2 13 15 24 61
-4822 2 11 13 24 62
+4822 2 -6 29 -6 47
 4823 2 7 9 24 64
 4824 2 4 5 24 66
 4825 2 2 3 24 67

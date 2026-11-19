@@ -1,0 +1,45 @@
+vs-record 1
+name eve.core/IComparable
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8c42c37c07c10fa2fa3b86da274ea0c5bfec44546300bbc2eb6c53fc527b64f9 42
+module value value.wasm sha256:3c5b077f63745eff1ddf0a25b81f0916e783a62b4e0193df12d3be4a584b9bdf 408 kind=2
+module meta meta.wasm sha256:217e86aa5ca82ddfe98b11d749bf0ce9e701b3d92ca194f4f191fb182670b0ae 407 kind=0
+module meta.1 meta.1.wasm sha256:574ae0a26214803650dc3022133c577fb8588a3958e658a69b74e10e38477ed0 671 kind=0
+module meta.2 meta.2.wasm sha256:727ddf32e76cdcb00f4d502d8be33676ecc67285f765963f28c8b0f626f1b516 657 kind=0
+leaf value 0 "eve.core/IComparable"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/IComparable"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/IComparable--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IComparable--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.core/IComparable--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.core"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IComparable--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.core/IComparable--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

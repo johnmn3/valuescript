@@ -49,7 +49,7 @@ vs/
 
 ## Dependencies
 
-ValueScript develops against two sibling repositories, consumed as git deps at public release pins:
+ValueScript vendors Eve from its `deps.edn` declaration, and develops against one sibling repository:
 
 | | |
 |---|---|

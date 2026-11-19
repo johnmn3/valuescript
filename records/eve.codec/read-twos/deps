@@ -1,0 +1,13 @@
+clojure.core/merge
+eve.codec/read-u32-le
+eve.codec/read-u8
+eve.encoding/twos->integer
+list
+mapv
+range
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

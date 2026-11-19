@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Character/BYTES
+source src/java/lang/Character.vs
+span sha256:5112a56af22303b7293da57f2881d0dfb3c6708d1f2b68aa1c616998e3663875 13
+module value value.wasm sha256:05f7a7852be54b5bcc951d95979aede5def2084a4fe5a972e4e7c23ef3749ecc 463 kind=2
+leaf value 0 "java.lang.Character/BYTES"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

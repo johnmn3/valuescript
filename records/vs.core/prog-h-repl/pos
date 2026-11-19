@@ -1,10 +1,12 @@
 == fn
 vs-pos 1 relative
-327 2 -16 93 -16 101
-339 2 -21 18 -21 25
+327 2 2 11 2 35
+339 2 -39 19 -39 27 vs.core/prog-h-edn-cps
 341 2 3 9 3 20
-430 2 -22 11 -22 32 vs.core/prog-h-cset-count
-432 2 -20 35 -20 43
-446 2 4 14 5 151 vs.core/prog-h-throwable
-488 2 -22 11 -22 32 vs.core/prog-h-cset-count
+430 2 -16 69 -16 102 vs.core/prog--get--3
+432 2 5 32 5 150
+446 2 -21 26 -21 66 vs.core/prog--assoc--3
+448 2 -15 27 -15 35
+473 2 -21 26 -21 66 vs.core/prog--assoc--3
+488 2 -16 69 -16 102 vs.core/prog--get--3
 499 0 0 0 0 0

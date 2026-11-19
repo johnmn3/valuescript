@@ -1,0 +1,11 @@
+vs-record 1
+name eve.net.bigops/__form0
+source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
+span sha256:068cd1cd43745bbdb65facd02d3d1cfce7fbbec81d0cebf92279c405ee335df4 1169
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:b165a690debe784978104ba5616b81ba7636d3b65594363b76faabc4a6c0c6c8 466 kind=0
+leaf meta.1 0 "eve.net.bigops"
+leaf meta.1 1 ""
+leaf meta.1 2 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

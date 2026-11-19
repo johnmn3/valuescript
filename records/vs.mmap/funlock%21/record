@@ -1,0 +1,22 @@
+vs-record 1
+name vs.mmap/funlock!
+source src/vs/mmap.vs
+span sha256:878635aa91b556bd40748a8b61163564d8a2e4d29d91933b4dc0f8e0eeab543b 295
+order 1008453
+module fn fn.wasm sha256:77840e7c53db3f8d7b635d5eccb5f96c366ff5d3f0c3db49aba7f95dcf60d43a 1000 kind=1 arity=67
+leaf fn 0 "vs.mmap/OP_FUNLOCK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.mmap/request!"
+leaf fn 3 "number?"
+leaf fn 4 "less-than"
+leaf fn 5 "vs.mmap: "
+leaf fn 6 "cannot unlock "
+leaf fn 7 ": errno "
+leaf fn 8 "str"
+leaf fn 9 "\x02:errno"
+leaf fn 10 "\x02:path"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

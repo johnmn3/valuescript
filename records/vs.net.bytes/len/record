@@ -1,0 +1,9 @@
+vs-record 1
+name vs.net.bytes/len
+source src/vs/net/bytes.vs
+span sha256:efa34d8ff43ab5b80abeaadb60750693edcc26266f72035c5972b83a6b86f689 49
+order 1009023
+module fn fn.wasm sha256:197a2ef4b4c047b60ff1569cf0fba02ff502c7086a4a3989dc46e2a19302b0ba 337 kind=1 arity=65
+leaf fn 0 "length"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

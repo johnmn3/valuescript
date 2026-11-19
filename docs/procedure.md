@@ -42,8 +42,13 @@ a call of the new body, is [price:t-edit] (`vs/toolchain/fast-loop` is its recei
    rule: [price:t-dep] on top), a kernel port (`boot.vs`, `slab_io.vs`, `vars.vs`, `program_runtime.vs`, `closures.vs`),
    and a form the session refuses (`E` row) or the loader refuses (`X` row).
 4. **Run the form's named tests** (`vs test <pattern>`), nothing wider.
-5. **Harvest the changed records.** Until THE SESSION writes the records a file mint would (model-migration FAST PATH
-   step 4), the harvest is a mint of the edited file(s) with the shipped pair [price:mint-file]. The records tree is the
+5. **Harvest the changed records — through THE SESSION:** `python3 vs/toolchain/session-start.py harvest
+   <path>=<logical>…` writes the records a file mint would (model-migration FAST PATH step 4; MEASURED 2026-11-18,
+   `core.vs` with one form edited: 22.3 s, the edited record and its stamps byte-equal to a file mint's 228.1 s; every
+   caller built against an edited form recompiles with it — its closure over the `built/` stamps). The
+   file mint below is DECOMMISSIONED as a lane's harvest — `mint-records --into-existing <path>=<logical>` prints the
+   notice and exits 4 (`VS_DECOMMISSIONED_FLOW=1` overrides, its reason named in the commit); it stays the landing's
+   re-mint (core / universe / a family). What follows describes that mint [price:mint-file]. The records tree is the
    shipped pair's own lineage: every record in `vs/records/` names its minter (its `minter` line); the tree's builder of
    record is the one `records.py check` prints, and the pair in `vs/src/vs/kernel/wasm/` was linked from those records.
    Every corpus file is mintable this way, the compiler's own files included: `python3 vs/toolchain/mint-records <work>

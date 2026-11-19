@@ -1351,7 +1351,14 @@
           n (if (= 0 m) 0 (frame-count m))
           l2 (loop [i 0 l l]
                (if (< i n)
-                 (recur (+ i 2) (let [nm (frame-slot-string m i)] (if (-strlist-has? l nm) l (-strlist-append l nm))))
+                 ;; … but not a fn's SELF-NAME (a "fnself" binding): `defn` here names its fn after the def, Clojure's
+                 ;; does not, so `&env` in a defn's body held the def's own name (MEASURED, specs/macro/sem/env1.vs
+                 ;; against JVM Clojure 1.12.0: `(defn f [a b] (let [a 5] (count &env)))` 3 for 2). The price: an
+                 ;; explicitly named `(fn g [] …)`'s `g`, which Clojure's LOCAL_ENV does hold, is not listed either
+                 (recur (+ i 2) (let [nm (frame-slot-string m i)]
+                                  (if (or (-strlist-has? l nm) (= (frame-slot-string (frame-slot-offset m (+ i 1)) 1) "fnself"))
+                                    l
+                                    (-strlist-append l nm))))
                  l))
           p (frame-slot-offset a 0)]
       (if (= 0 p) l2 (recur p l2)))))

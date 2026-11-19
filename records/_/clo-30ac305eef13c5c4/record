@@ -1,0 +1,10 @@
+vs-record 1
+name clo-30ac305eef13c5c4
+source vendor/eve/src/eve/tally.cljc
+span sha256:c2f8a299298f8f4274eb7b639397cc9a139e8e19a6f82a7d86fe7f096588e76c 214
+order 1011274
+module clo-30ac305eef13c5c4 clo-30ac305eef13c5c4.wasm sha256:cfec21e9fb50d9ddd842a5d21fa6982e27e5d9e5e6850b30cff2a0a2986aa821 487 kind=1 cid=clo-30ac305eef13c5c4 capc=1 argc=1 arity=66
+leaf clo-30ac305eef13c5c4 0 "nth"
+leaf clo-30ac305eef13c5c4 1 "identical?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

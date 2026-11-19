@@ -1,0 +1,15 @@
+clojure.core/merge
+into
+list
+peek
+pop
+seq
+vec
+vector?
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core

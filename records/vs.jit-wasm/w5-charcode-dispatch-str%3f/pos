@@ -1,19 +1,18 @@
 == fn
 vs-pos 1 relative
-341 2 2 11 2 45
+341 2 -4 22 -3 83 and
 350 2 2 3 3 69
 352 2 3 9 3 17
-380 2 -7 27 -7 42 vs.jit-wasm/ir-if-test
-392 2 -6 24 -6 33
-397 2 -4 22 -3 83 and
-404 2 3 9 3 17
-409 2 -8 21 -8 37
-411 2 -10 56 -10 78 vs.jit-wasm/ir-interop-target
+380 2 -8 21 -8 37
+392 2 -7 27 -7 42 vs.jit-wasm/ir-if-test
+404 2 -8 21 -8 37
+405 2 3 9 3 17
 460 2 -6 20 -3 84
-465 2 -10 56 -10 78 vs.jit-wasm/ir-interop-target
+472 2 3 9 3 17
 489 2 3 5 3 68
 496 2 3 24 3 67
 498 2 3 49 3 66 vs.jit-wasm/ir-local-slot
 512 2 3 24 3 67
 519 2 3 5 3 68
-520 0 0 0 0 0
+520 2 -10 56 -10 78 vs.jit-wasm/ir-interop-target
+524 0 0 0 0 0

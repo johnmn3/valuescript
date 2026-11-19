@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.deftype-proto.alloc/desc-of
+eve.digest/ptr-word
+eve.digest/valid-block?
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core
+vs.macros/when-let-core

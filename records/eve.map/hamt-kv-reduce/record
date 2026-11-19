@@ -1,0 +1,65 @@
+vs-record 1
+name eve.map/hamt-kv-reduce
+source vendor/eve/src/eve/map.cljc
+span sha256:508d35eaebcbb455c606c156b6fd5600f279ab059e4935c8de0b1f71293f210f 2321
+module meta meta.wasm sha256:a73cf20c61fecc78b8a4c599889766aa545cb3e9a866caa17ea005279e007df4 824 kind=0
+module fn fn.wasm sha256:aa50ef2ef8c3d8361aaf6d40c697d9fa77a07ac8d0c0ccf159cd6bd3491651e6 32418 kind=1 arity=68
+leaf meta 0 "eve.map/hamt-kv-reduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hamt-kv-reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Walk HAMT tree, calling (f acc k v) at each entry. Supports reduced?."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01root-off"
+leaf meta 13 "\x01f"
+leaf meta 14 "\x01init"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "eve.map/NIL_OFFSET"
+leaf fn 2 "lookup-value"
+leaf fn 3 "=="
+leaf fn 4 "number?"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "vs.core/num-band"
+leaf fn 9 "mmap/u8"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 11 "vs.core/num-int"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.core/num-zero?"
+leaf fn 14 "mmap/load-i32"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 16 "vs.core/num-long"
+leaf fn 17 "vs.core/num-ushr"
+leaf fn 18 "vs.core/num-sub"
+leaf fn 19 "vs.core/num-ulong"
+leaf fn 20 "eve.map/NODE_HEADER_SIZE"
+leaf fn 21 "vs.core/num-ge"
+leaf fn 22 "reduced?"
+leaf fn 23 "byte-array"
+leaf fn 24 "vs.core/num-lt"
+leaf fn 25 "vs.core/num-ubyte"
+leaf fn 26 "aset"
+leaf fn 27 "vs.core/num-inc"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 29 "eve.codec/eve-bytes->value"
+leaf fn 30 "eve.map/hamt-kv-reduce"
+leaf fn 31 "eve.map/COLLISION_HEADER_SIZE"
+inline eve.hamt-util/popcount32
+inline eve.map/deserialize-value-bytes
+inline eve.map/kv-data-start-off
+inline eve.slab-io/read-bytes
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u8
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

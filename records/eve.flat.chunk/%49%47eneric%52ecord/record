@@ -1,0 +1,44 @@
+vs-record 1
+name eve.flat.chunk/IGenericRecord
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:4ffbaa49bc948eb58f3518493d0f00e601d590324bf4ecf1b5e9470f0245df90 28
+module value value.wasm sha256:cdf3ac0474f8fcfa4249550eb6277af906013d8c1f6af25b8bf2985c9736c141 417 kind=2
+module meta meta.wasm sha256:a43571a806dc899145f11e611574e11cf92cf8694b72c4d97369376e62b27676 416 kind=0
+module meta.1 meta.1.wasm sha256:74676cd149aa74b839332c5ceb8b3d10b9a8cd61cf3b42b8692f109e55041c2d 689 kind=0
+module meta.2 meta.2.wasm sha256:625e8f23417168a3dac6e88a6748ac01edcbeff9ceeb541794411720cfdb1462 675 kind=0
+leaf value 0 "eve.flat.chunk/IGenericRecord"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/IGenericRecord"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.flat.chunk/IGenericRecord--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IGenericRecord--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.flat.chunk/IGenericRecord--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.flat.chunk"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IGenericRecord--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

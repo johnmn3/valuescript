@@ -2,19 +2,17 @@
 vs-pos 1 relative
 348 2 4 11 4 21 vs.wasm.backend/w6k-s
 395 2 4 3 9 84
-397 2 5 5 9 83
+397 2 -29 9 -25 64 and
 412 2 5 36 5 64
-426 2 5 5 9 83
+426 2 -29 9 -25 64 and
 430 2 7 11 9 82
 445 2 7 42 7 66 vs.wasm.backend/d-w6k-emit-handle-p
-699 2 -5 21 -5 37
-781 2 7 42 7 66 vs.wasm.backend/d-w6k-emit-handle-p
-783 2 -47 15 -47 27
-806 2 7 42 7 66 vs.wasm.backend/d-w6k-emit-handle-p
+497 2 -10 15 -10 26
+942 2 7 42 7 66 vs.wasm.backend/d-w6k-emit-handle-p
 949 2 7 11 9 82
 953 2 9 17 9 81
 968 2 9 48 9 75
 977 2 9 17 9 81
 990 2 7 11 9 82
-997 2 5 5 9 83
+997 2 -29 9 -25 64 and
 1004 0 0 0 0 0

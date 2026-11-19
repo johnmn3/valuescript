@@ -1,0 +1,33 @@
+vs-record 1
+name java.util.AbstractList/-remove-element!
+source src/java/util/AbstractList.vs
+span sha256:69725835b9fa5a65d3e87fd77cb4c4b12e52a54b1b773144b6682fa198e37658 138
+order 1007170
+module fn fn.wasm sha256:a15ea831d22220eaf866aa02f60b763b70a4213278b6d4ed2b984fb21ec94051 1941 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "vs.interop/class-name-of"
+leaf fn 6 "#"
+leaf fn 7 "equals"
+leaf fn 8 "str"
+leaf fn 9 "vs.interop/-methods"
+leaf fn 10 "lookup-value"
+leaf fn 11 "contains?"
+leaf fn 12 "vs.interop/find-method*"
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "values-equal"
+leaf fn 19 "true?"
+leaf fn 20 "subvec"
+leaf fn 21 "concat"
+leaf fn 22 "vec"
+leaf fn 23 "reset!"
+leaf fn 24 "vs.core/rt-drop-own"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

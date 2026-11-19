@@ -3,7 +3,7 @@ name vs.core/prog--remove-all-methods--1
 source src/vs/core.vs
 span sha256:5ac6db2f63e3ff0b43eac75ce2c5363a7598478b4507c8618164b1b0a0b58612 142
 module fn fn.wasm sha256:1e781da0a7843d474524d71b5e92b1d68c1f20c4acb1e29f497cc70d5e230df4 1047 kind=1
-module clo-f901ac52a0aff661 clo-f901ac52a0aff661.wasm sha256:2047de68b035a6f54a329b8cf572f455972c88794b6857ccd335e6e0d00e80c0 853 kind=1 cid=clo-f901ac52a0aff661 capc=0 argc=1
+module clo-f901ac52a0aff661 clo-f901ac52a0aff661.wasm sha256:856e30e4892891421016c5e13c62fd19406e983474ebba880b0189b0d4c04a15 1086 kind=1 cid=clo-f901ac52a0aff661 capc=0 argc=1
 leaf fn 0 "vs.core/rt-mfn?"
 leaf fn 1 "java.lang.ClassCastException"
 leaf fn 2 "class "
@@ -19,19 +19,24 @@ leaf fn 11 "vs.core/rt-nil"
 leaf fn 12 "vs.core/prog-h-state-commit-loop!"
 leaf fn 13 "vs.core/prog-h-state-swap-loop!"
 leaf clo-f901ac52a0aff661 0 "vs.core/rt-map0"
-leaf clo-f901ac52a0aff661 1 "vs.core/rt-map?"
-leaf clo-f901ac52a0aff661 2 "vs.core/rt-set?"
-leaf clo-f901ac52a0aff661 3 "java.lang.ClassCastException"
-leaf clo-f901ac52a0aff661 4 "class "
-leaf clo-f901ac52a0aff661 5 "vs.core/prog-h-class-name"
-leaf clo-f901ac52a0aff661 6 "vs.core/rt-scat"
-leaf clo-f901ac52a0aff661 7 " cannot be cast to class clojure.lang.Associative"
-leaf clo-f901ac52a0aff661 8 "vs.core/prog-h-throwable"
-leaf clo-f901ac52a0aff661 9 "throw-error"
-leaf clo-f901ac52a0aff661 10 "vs.core/rt-passoc"
+leaf clo-f901ac52a0aff661 1 "clojure.lang.Associative"
+leaf clo-f901ac52a0aff661 2 "assoc"
+leaf clo-f901ac52a0aff661 3 "vs.core/prog-h-iface-method"
+leaf clo-f901ac52a0aff661 4 "vs.core/rt-nil?"
+leaf clo-f901ac52a0aff661 5 "vs.core/rt-map?"
+leaf clo-f901ac52a0aff661 6 "vs.core/rt-set?"
+leaf clo-f901ac52a0aff661 7 "java.lang.ClassCastException"
+leaf clo-f901ac52a0aff661 8 "class "
+leaf clo-f901ac52a0aff661 9 "vs.core/prog-h-class-name"
+leaf clo-f901ac52a0aff661 10 "vs.core/rt-scat"
+leaf clo-f901ac52a0aff661 11 " cannot be cast to class clojure.lang.Associative"
+leaf clo-f901ac52a0aff661 12 "vs.core/prog-h-throwable"
+leaf clo-f901ac52a0aff661 13 "throw-error"
+leaf clo-f901ac52a0aff661 14 "vs.core/rt-passoc"
+leaf clo-f901ac52a0aff661 15 "vs.core/rt-call3"
 inline vs.core/prog--assoc--3
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-mfn-check
 inline vs.core/prog-h-mm-atom
 layout value
-minter 3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49 cutoff=0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

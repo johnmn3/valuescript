@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""check-vendor-eve — the vendored eve tree (vendor/eve/) against its pin (vendor/eve/PIN).
+
+eve is VS's internal system (specs/eve-surface/IMPL-PLAN.md §0, operator 2026-11-18: "I wanted eve vendor'd in, but
+not the surface api for VS users. And not as a dep."). Its source is committed under vendor/eve/ — eve's src/, its
+hosts.edn, and the adapter roots its hosts.edn :vs row names — and is never a deps.edn dependency. scripts/vs-wasm-leg
+reads it (eve_vs_roots) and resolves an eve.* namespace only for a requirer inside VS's own source or inside the
+vendored tree (lib_path).
+
+PIN holds `repo`, `commit` and `version` header lines, then one `<git-blob-sha1> <path>` line per file. A git blob id
+is what `git ls-tree -r <commit>` prints in eve's own repository, so the pin is checkable against eve at that commit.
+
+  check-vendor-eve                 verify: every pinned file present with its blob id, no file beside them; rc 0 / 1
+  check-vendor-eve --from <eve>    re-vendor from an eve checkout at the commit to pin (its HEAD), then write PIN
+
+Python 3 standard library only.
+"""
+import hashlib, os, re, shutil, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+V = os.path.join(ROOT, "vendor", "eve")
+PIN = os.path.join(V, "PIN")
+
+def blob(path):
+    b = open(path, "rb").read()
+    return hashlib.sha1(b"blob " + str(len(b)).encode() + b"\0" + b).hexdigest()
+
+def vs_roots(hosts):
+    """the :vs row of hosts.edn — its adapter roots, as eve_vs_roots reads them"""
+    t = open(hosts, encoding="utf-8").read()
+    m = re.search(r"^\s*:vs\s+\[(.*?)\]", t, re.S | re.M)
+    return re.findall(r'"([^"]*)"', m.group(1)) if m else []
+
+def files_under(base):
+    out = []
+    for d, _, fs in os.walk(base):
+        for f in fs:
+            p = os.path.relpath(os.path.join(d, f), base)
+            if p != "PIN":
+                out.append(p)
+    return sorted(out)
+
+def check():
+    if not os.path.isfile(PIN):
+        print("VENDOR-EVE: no PIN at vendor/eve/PIN", file=sys.stderr); return 1
+    head, want = {}, {}
+    for line in open(PIN, encoding="utf-8"):
+        line = line.rstrip("\n")
+        if not line or line.startswith("#"):
+            continue
+        k, v = line.split(" ", 1)
+        if re.fullmatch(r"[0-9a-f]{40}", k):
+            want[v] = k
+        else:
+            head[k] = v
+    have = files_under(V)
+    bad = [p for p in have if p not in want]
+    gone = [p for p in want if not os.path.isfile(os.path.join(V, p))]
+    diff = [p for p in want if p not in gone and blob(os.path.join(V, p)) != want[p]]
+    for tag, ps in (("EXTRA", bad), ("MISSING", gone), ("CHANGED", diff)):
+        for p in ps:
+            print(f"VENDOR-EVE {tag} {p}", file=sys.stderr)
+    ok = not (bad or gone or diff)
+    print(f"VENDOR-EVE: {'OK' if ok else 'DRIFT'} · eve {head.get('version', '?')} @ {head.get('commit', '?')[:12]} · "
+          f"{len(want)} files · extra {len(bad)} · missing {len(gone)} · changed {len(diff)}")
+    return 0 if ok else 1
+
+def refresh(src):
+    src = os.path.abspath(src)
+    commit = subprocess.run(["git", "-C", src, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    dirty = subprocess.run(["git", "-C", src, "status", "--porcelain"], capture_output=True, text=True).stdout.strip()
+    if dirty:
+        print("VENDOR-EVE: the eve checkout has uncommitted changes — refusing to pin it", file=sys.stderr); return 1
+    roots = ["src", "hosts.edn", "LICENSE", "NOTICE"] + vs_roots(os.path.join(src, "hosts.edn"))
+    listed = subprocess.run(["git", "-C", src, "ls-files", "-z", "--"] + roots, capture_output=True, check=True).stdout
+    paths = sorted(p for p in listed.decode().split("\0") if p)
+    version = ""
+    for cand in ("VERSION", "version.edn"):
+        if os.path.isfile(os.path.join(src, cand)):
+            version = open(os.path.join(src, cand), encoding="utf-8").read().strip().splitlines()[0]
+    if os.path.isdir(V):
+        shutil.rmtree(V)
+    for p in paths:
+        os.makedirs(os.path.dirname(os.path.join(V, p)) or V, exist_ok=True)
+        shutil.copyfile(os.path.join(src, p), os.path.join(V, p))
+    remote = subprocess.run(["git", "-C", src, "config", "--get", "remote.origin.url"], capture_output=True, text=True).stdout.strip()
+    with open(PIN, "w", encoding="utf-8") as f:
+        f.write("# vendor/eve/PIN — written by scripts/check-vendor-eve --from; verify with scripts/check-vendor-eve\n")
+        f.write(f"repo {remote}\ncommit {commit}\nversion {version or os.environ.get('EVE_VERSION', '?')}\n")
+        for p in paths:
+            f.write(f"{blob(os.path.join(V, p))} {p}\n")
+    return check()
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--from":
+        sys.exit(refresh(sys.argv[2]))
+    if len(sys.argv) == 1:
+        sys.exit(check())
+    print(__doc__, file=sys.stderr); sys.exit(2)

@@ -1,28 +1,31 @@
 vs-record 1
 name vs.core/prog--reduce-kv
 source src/vs/core.vs
-span sha256:7e4635961dd44c7b0fc10597307f6fcc983148ca45b911fe38aa29dcc2776341 621
-module fn fn.wasm sha256:3a07d20728f74977cf41c003fc9a48ef4255f1eb612da6b4eb12b21388c70f1b 2595 kind=1
-leaf fn 0 "vs.core/rt-nil?"
-leaf fn 1 "vs.core/rt-kvec?"
-leaf fn 2 "vs.core/rt-vecform?"
-leaf fn 3 "vs.core/rt-acc?"
-leaf fn 4 "vs.core/rt-seqview?"
-leaf fn 5 "vs.core/prog--seq"
-leaf fn 6 "vs.core/prog--first"
-leaf fn 7 "vs.core/rt-call3"
-leaf fn 8 "vs.core/rt-map?"
-leaf fn 9 "vs.core/rt-sorted?"
-leaf fn 10 "vs.core/rt-count"
-leaf fn 11 "values-equal"
-leaf fn 12 "\x02:vs-type"
-leaf fn 13 "vs.core/rt-nil"
-leaf fn 14 "vs.core/-c2-get3"
-leaf fn 15 "clojure.lang.Reduced"
-leaf fn 16 "\x02:val"
-leaf fn 17 "vs.core/prog--next"
-leaf fn 18 "vs.core/prog--nth--3"
+span sha256:b5dcb48a2512b1637a06ea9ce80802f6fb49860a4916ed3b40624f0678856b87 851
+module fn fn.wasm sha256:6f8e7dcc5b24186fc98f052642c21f92072dafb2829cae45a1733ae6b1dc580f 2784 kind=1
+leaf fn 0 "clojure.lang.IKVReduce"
+leaf fn 1 "kvreduce"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-kvec?"
+leaf fn 5 "vs.core/rt-vecform?"
+leaf fn 6 "vs.core/rt-acc?"
+leaf fn 7 "vs.core/rt-seqview?"
+leaf fn 8 "vs.core/prog--seq"
+leaf fn 9 "vs.core/prog--first"
+leaf fn 10 "vs.core/rt-call3"
+leaf fn 11 "vs.core/rt-map?"
+leaf fn 12 "vs.core/rt-sorted?"
+leaf fn 13 "vs.core/rt-count"
+leaf fn 14 "values-equal"
+leaf fn 15 "\x02:vs-type"
+leaf fn 16 "vs.core/rt-nil"
+leaf fn 17 "vs.core/-c2-get3"
+leaf fn 18 "clojure.lang.Reduced"
+leaf fn 19 "\x02:val"
+leaf fn 20 "vs.core/prog--next"
+leaf fn 21 "vs.core/prog--nth--3"
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-reduced?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

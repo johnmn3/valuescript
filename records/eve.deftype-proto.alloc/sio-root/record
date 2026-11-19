@@ -1,0 +1,33 @@
+vs-record 1
+name eve.deftype-proto.alloc/sio-root
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:c09718c281c75e12d4566eb4150f1d8904dade4a2bab6d96e52d4b887d1ae5bf 213
+module meta meta.wasm sha256:4d81651ddc4050e9f76a35861629478e943b7a7e57a6d3aca129b34162991dad 811 kind=0
+module fn fn.wasm sha256:e947b78cd04b41e75f5f661c9e1f520dc06d38876fc4e8e0432573143670944a 942 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.alloc/sio-root"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sio-root"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The domain's own slab I/O under any logging wrappers (a transient's log over a swap attempt's)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:vs-lay--1679067756"
+leaf fn 6 "vs.core/rt-slot-ref"
+leaf fn 7 "\x02:inner"
+leaf fn 8 "vs.core/rt-field"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

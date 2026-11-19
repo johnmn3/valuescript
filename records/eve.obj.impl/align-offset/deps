@@ -1,0 +1,11 @@
+clojure.core/merge
+list
+vs.core/num-add
+vs.core/num-mod
+vs.core/num-sub
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

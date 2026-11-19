@@ -1,0 +1,11 @@
+vs-record 1
+name clo-cf3d709f59619069
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:90f12e5890cebd8138039f0c4855472aad6e26a2c964ce9e3e09e752787f67b8 1576
+order 1010898
+module clo-cf3d709f59619069 clo-cf3d709f59619069.wasm sha256:5e9bd25bb4ca3d572f82de77df9ef93718b330ad61c2e63643d5ce97171bcc43 406 kind=1 cid=clo-cf3d709f59619069 capc=1 argc=1 arity=66
+leaf clo-cf3d709f59619069 0 "\x02:scalarmult"
+leaf clo-cf3d709f59619069 1 "get"
+leaf clo-cf3d709f59619069 2 "\x02:base"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

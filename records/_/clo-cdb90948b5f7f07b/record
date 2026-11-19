@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cdb90948b5f7f07b
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:936036f4142be9517f14430cf8874512e3b4a03cd6ac4fd4bfa49d06cb8351b9 465
+order 1010887
+module clo-cdb90948b5f7f07b clo-cdb90948b5f7f07b.wasm sha256:025dbd243bf2f79e6bfe45e4e99920a4435ad27ef6244bfcd9899bc770220c1f 357 kind=1 cid=clo-cdb90948b5f7f07b capc=1 argc=2 arity=67
+leaf clo-cdb90948b5f7f07b 0 "eve.net.ed25519/select"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

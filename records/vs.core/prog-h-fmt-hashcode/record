@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-hashcode
 source src/vs/core.vs
 span sha256:299ccb815454d5bcee7357f1024dbfd6294679bf90430afe21f76bdafbac2562 1671
-module fn fn.wasm sha256:0209ad21dd70a200d666124294e8026254e72663e67ee092879334a985489398 6311 kind=1
+module fn fn.wasm sha256:0f861148a071f4f42aa0b92a75d86b1030805683e78ddb9e4b4eeafd46965c2e 6468 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-raw?"
 leaf fn 2 "vs.core/rt-str?"
@@ -39,14 +39,16 @@ leaf fn 32 "vs.core/prog--first"
 leaf fn 33 "vs.core/prog-h-fmt-hashcode"
 leaf fn 34 "vs.core/rt-nil"
 leaf fn 35 "vs.core/prog--nth--3"
-leaf fn 36 "vs.core/rt-arr-kind"
-leaf fn 37 "vs.core/rt-kvec?"
-leaf fn 38 "vs.core/rt-vecform?"
-leaf fn 39 "vs.core/rt-acc?"
-leaf fn 40 "vs.core/rt-seqview?"
-leaf fn 41 "vs.core/rt-klist?"
-leaf fn 42 "vs.core/rt-lazy?"
-leaf fn 43 "vs.core/prog-h-str1"
+leaf fn 36 "clojure.lang.Sequential"
+leaf fn 37 "vs.core/prog-h-implements?"
+leaf fn 38 "vs.core/rt-arr-kind"
+leaf fn 39 "vs.core/rt-kvec?"
+leaf fn 40 "vs.core/rt-vecform?"
+leaf fn 41 "vs.core/rt-acc?"
+leaf fn 42 "vs.core/rt-seqview?"
+leaf fn 43 "vs.core/rt-klist?"
+leaf fn 44 "vs.core/rt-lazy?"
+leaf fn 45 "vs.core/prog-h-str1"
 inline vs.core/prog--sequential?--1
 inline vs.core/prog--str--1
 inline vs.core/prog--string?--1
@@ -55,4 +57,4 @@ inline vs.core/prog-h-fmt-long-hash
 inline vs.core/prog-h-fmt-ratio-hash
 inline vs.core/prog-h-fmt-sym-hash
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

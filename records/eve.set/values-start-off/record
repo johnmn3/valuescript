@@ -1,0 +1,36 @@
+vs-record 1
+name eve.set/values-start-off
+source vendor/eve/src/eve/set.cljc
+span sha256:02a32d8854f8b9cf55183327c43fc993569d9941f2f9c0aee5b8f8585d221023 129
+module meta meta.wasm sha256:c02dc346a60cb6110801cba86d4db2eecb3f367b1fbcae9e6ec642fbd2f92e98 790 kind=0
+module fn fn.wasm sha256:0864ae43d4ab9fb1f6d9894a849ce80ff96b4c77c4d5af8f90d41b588b5ac5cc 1384 kind=1 arity=65
+leaf meta 0 "eve.set/values-start-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01values-start-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Byte offset where inline values begin."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01node-bm"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.set/NODE_HEADER_SIZE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-ushr"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-ulong"
+leaf fn 9 "vs.core/num-long"
+inline eve.hamt-util/popcount32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

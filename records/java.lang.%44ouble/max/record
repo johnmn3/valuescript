@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Double/max
+source src/java/lang/Double.vs
+span sha256:6e0d9cc54e20d6a845f0719d6202d67a765e4a85a37f083e852fced3795d12a8 89
+order 1007051
+module fn fn.wasm sha256:aded7d8c94dfaffbfe0987e7b01c9ca6f9cb576919629a1cb7ba25c1b00742b4 1012 kind=1 arity=66
+leaf fn 0 "NaN?"
+leaf fn 1 "values-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

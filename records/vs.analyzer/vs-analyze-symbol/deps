@@ -47,6 +47,7 @@ vs.analyzer/core-dyn-kind
 vs.analyzer/core-dyn-read-form
 vs.analyzer/core-value-fn
 vs.analyzer/core-var?
+vs.analyzer/dots-only?
 vs.analyzer/java-class-symbol
 vs.analyzer/java-core-name
 vs.analyzer/java-dotted-class?

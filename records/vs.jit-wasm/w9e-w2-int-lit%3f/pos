@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 339 2 2 10 2 25 vs.jit-wasm/ir-type-key
-835 2 0 28 0 43 vs.jit-wasm/ir-type-key
+835 2 2 7 2 37
 932 2 2 3 2 68
 934 2 2 41 2 58
 948 2 2 38 2 61

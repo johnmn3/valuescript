@@ -1,0 +1,41 @@
+vs-record 1
+name eve.flat.sister/converter-registered
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:4216097bc36922169b937630d8f6df8b605843bb8fbeaa6ff98238d30c75ee34 378
+module value value.wasm sha256:aa06bb2176ea9d19f2cbd346b62946fe5e6f4252d0d8a3e555e2fdc7c6ff68be 662 kind=2
+module meta meta.wasm sha256:0835ec6982e92c7bbf6e381f240c2dc28cf6d3ff3a2d4ead07534158530b99ba 720 kind=0
+module value.1 value.1.wasm sha256:25cf45190f2d4934e4ce37d30c1d11162753bf06e81990757e6cf18363e04392 410 kind=2
+module meta.1 meta.1.wasm sha256:4bb4b21898314fc3d1ab2e375a30b3e80e361680600ee3d7ad1815475992f5db 646 kind=0
+leaf value 0 "eve.flat.sister/converter-registered"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-96341c0d399626bd"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.sister/converter-registered"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01converter-registered"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.flat.sister/converter-registered"
+leaf value.1 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.flat.sister/converter-registered"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.sister"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01converter-registered"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,29 @@
+vs-record 1
+name eve.deftype-proto.alloc/no-domain-context!
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:741ac6fffc498910ecdc3eed9ea143db79b809301f2bb2897261e20644692cab 775
+module meta meta.wasm sha256:204f3cceb58e70ec37f7459325e7b1be8e0d192d2399cb6931d5e89b621c0ebe 1300 kind=0
+module fn fn.wasm sha256:e7f6075c95f55eded7d049c17d78bf3cee1a8ab0bed1d7c90f8b0ebaf09bf39f 520 kind=1 arity=64
+leaf meta 0 "eve.deftype-proto.alloc/no-domain-context!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01no-domain-context!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The construction law (John, 2026-11-11; relaxed 2026-11-14): Eve data is\x0a   constructed in a swapping operation, in the atom domain \xe2\x80\x94 there is no\x0a   silent process-heap fallback. Since Nov 14 2026, eve-deftype constructors\x0a   (and the dataset / eve-array constructors) take the FLAT path when no\x0a   domain is bound \xe2\x80\x94 instantiating an eve type outside a transaction\x0a   produces its flat variant (eve.flat.sister/construct-flat) \xe2\x80\x94 so this\x0a   throw remains only for direct current-sio callers that have no flat\x0a   form (the collections' internal node builders, eve-array-uninit)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "list"
+leaf meta 12 "zipmap"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
+leaf fn 1 "\x02:eve.alloc/error"
+leaf fn 2 "\x02:no-domain-context"
+leaf fn 3 "zipmap"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

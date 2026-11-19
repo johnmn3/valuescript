@@ -64,7 +64,7 @@ vs-pos 1 relative
 6181 2 18 41 18 56 vs.wasm.encode/load-opcode
 7083 2 18 31 18 57 vs.wasm.encode/mem-type
 7822 2 9 7 38 97 cond
-7823 2 19 9 19 32
+7823 2 -109 9 -109 24
 7917 2 9 7 38 97 cond
 7919 2 19 33 19 53
 7932 2 9 7 38 97 cond

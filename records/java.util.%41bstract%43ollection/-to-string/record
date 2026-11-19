@@ -1,0 +1,21 @@
+vs-record 1
+name java.util.AbstractCollection/-to-string
+source src/java/util/AbstractCollection.vs
+span sha256:510ceb9299d1b3271d12ed101e9dd8303979b608ef87bf8ecfe6c95b22318ff0 233
+order 1000361
+module fn fn.wasm sha256:15cfe887aad4b694fbb3cd9d704589dcab3a81e26a9ea975e8b5de47c7af2017 621 kind=1 arity=66
+module clo-d55e7eb382b4f4a4 clo-d55e7eb382b4f4a4.wasm sha256:2a7898c848f5f895cec97338024ccd79920979105b4c5ce5b7324ec7b9bed50b 1141 kind=1 cid=clo-d55e7eb382b4f4a4 capc=1 argc=2 arity=67
+leaf fn 0 "["
+leaf fn 1 ", "
+leaf fn 2 "clo-57e7d8db1521f28b"
+leaf fn 3 "map"
+leaf fn 4 "clojure.string/join"
+leaf fn 5 "]"
+leaf fn 6 "str"
+leaf clo-d55e7eb382b4f4a4 0 "compare"
+leaf clo-d55e7eb382b4f4a4 1 "fn?"
+leaf clo-d55e7eb382b4f4a4 2 "true?"
+leaf clo-d55e7eb382b4f4a4 3 "false?"
+leaf clo-d55e7eb382b4f4a4 4 "vs.interop/invoke"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

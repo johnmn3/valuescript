@@ -1,0 +1,101 @@
+vs-record 1
+name java.util.AbstractList/-methods
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+module value value.wasm sha256:037d9d176937c0e9845b1e4249f8ad9a90095e2b3587f490608182c38734bba9 3162 kind=2
+leaf value 0 "java.util.AbstractList/-methods"
+leaf value 1 "size"
+leaf value 2 "clo-e23f8261ecd25ce6"
+leaf value 3 "isEmpty"
+leaf value 4 "clo-f1a22167f279bc58"
+leaf value 5 "get"
+leaf value 6 "clo-cbcaf3dffb25f77b"
+leaf value 7 "set"
+leaf value 8 "clo-095142025dfb5e61"
+leaf value 9 "add"
+leaf value 10 "clo-a349f0a8288d7016"
+leaf value 11 "clo-2b94462e550cf22e"
+leaf value 12 "cons"
+leaf value 13 "make-arity-fn"
+leaf value 14 "addAll"
+leaf value 15 "clo-9f5fc85bb415af5d"
+leaf value 16 "clo-c6235accce20cd8e"
+leaf value 17 "remove"
+leaf value 18 "clo-ee84549a8d161116"
+leaf value 19 "removeAll"
+leaf value 20 "clo-369c5c4c066a2615"
+leaf value 21 "retainAll"
+leaf value 22 "clo-e5a8098ca5df938b"
+leaf value 23 "removeIf"
+leaf value 24 "clo-b27946ff4aab5a84"
+leaf value 25 "replaceAll"
+leaf value 26 "clo-3eb0909620847fa4"
+leaf value 27 "contains"
+leaf value 28 "clo-10b1c7ab48b6fd8f"
+leaf value 29 "containsAll"
+leaf value 30 "clo-cb58321fc5d22298"
+leaf value 31 "indexOf"
+leaf value 32 "clo-f71301c4d811dc02"
+leaf value 33 "lastIndexOf"
+leaf value 34 "clo-8ee095cca299ef54"
+leaf value 35 "clear"
+leaf value 36 "clo-102a6649c4d99985"
+leaf value 37 "iterator"
+leaf value 38 "clo-dbc145c39211f055"
+leaf value 39 "listIterator"
+leaf value 40 "forEach"
+leaf value 41 "clo-e1af5a5bc207d8f7"
+leaf value 42 "toArray"
+leaf value 43 "clo-eac463f6ea811bdc"
+leaf value 44 "clo-039ba234db8f2c73"
+leaf value 45 "subList"
+leaf value 46 "clo-25c5ca6d012cafab"
+leaf value 47 "sort"
+leaf value 48 "clo-542af2253141d1e0"
+leaf value 49 "getFirst"
+leaf value 50 "clo-926f7d8ec523bc20"
+leaf value 51 "getLast"
+leaf value 52 "clo-1fe9a31d24671b85"
+leaf value 53 "removeFirst"
+leaf value 54 "clo-dbe80407c5b72653"
+leaf value 55 "removeLast"
+leaf value 56 "clo-3a92dd92c78c6648"
+leaf value 57 "addFirst"
+leaf value 58 "clo-c33f80ef792467d1"
+leaf value 59 "addLast"
+leaf value 60 "clo-0d339de90feb392c"
+leaf value 61 "reversed"
+leaf value 62 "clo-05d9b37d4ed30a64"
+leaf value 63 "ensureCapacity"
+leaf value 64 "clo-6baba6b882358aef"
+leaf value 65 "trimToSize"
+leaf value 66 "clo-fbc315dde97e9c86"
+leaf value 67 "equals"
+leaf value 68 "clo-3e373826f104673c"
+leaf value 69 "hashCode"
+leaf value 70 "clo-2f19aee2486a9c62"
+leaf value 71 "toString"
+leaf value 72 "clo-2bca5f3ec9700c68"
+leaf value 73 "clone"
+leaf value 74 "clo-b6053651137cc0b1"
+leaf value 75 "vs.core/rt-kvmap-own"
+leaf value 76 "vs.core/rt-def-set!"
+inline java.util.AbstractCollection/-contains?
+inline java.util.AbstractCollection/-fn1
+inline java.util.AbstractCollection/-index-of
+inline java.util.AbstractCollection/-items
+inline java.util.AbstractCollection/-java-equals
+inline java.util.AbstractList/-check-add-index
+inline java.util.AbstractList/-check-index
+inline java.util.AbstractList/-first-or-throw
+inline java.util.AbstractList/-insert
+inline java.util.AbstractList/-last-or-throw
+inline java.util.AbstractList/-new
+inline java.util.AbstractList/-remove-at!
+inline java.util.AbstractList/-remove-element!
+inline java.util.AbstractList/-set-v!
+inline java.util.AbstractList/-v
+inline java.util.Iterator/-over
+inline vs.interop/throw!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

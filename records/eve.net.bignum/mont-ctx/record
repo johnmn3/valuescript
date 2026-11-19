@@ -1,0 +1,69 @@
+vs-record 1
+name eve.net.bignum/mont-ctx
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:276d9631413d590d9a9bb0a8856053b24378af1da0749c47bdaff5288463b48e 581
+module meta meta.wasm sha256:3d062d8b748edce5e8b327ceb88d837d6b63ac145c6bf6536138d093750601eb 764 kind=0
+module fn fn.wasm sha256:f65b7bd25f10b3b1ddbee181965fa9960b5dfca2bd6c7fec15d2d6b11aed08fc 5233 kind=1 arity=65
+leaf meta 0 "eve.net.bignum/mont-ctx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bignum"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mont-ctx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the Montgomery context of an odd modulus (bytes big-endian or limbs)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.core/num-max"
+leaf fn 4 "lookup-value"
+leaf fn 5 "reduce"
+leaf fn 6 "vec"
+leaf fn 7 "eve.net.bignum/from-bytes-be"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-odd?"
+leaf fn 10 "bignum/mont-ctx: the modulus must be odd"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "eve.net.bignum/BASE"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "vs.core/num-mod"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-inc"
+leaf fn 20 "vs.core/num-equals"
+leaf fn 21 "transient"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "vs.core/num-add"
+leaf fn 24 "vs.core/num-quot"
+leaf fn 25 "conj!"
+leaf fn 26 "vs.core/num-pos?"
+leaf fn 27 "persistent!"
+leaf fn 28 "vector?"
+leaf fn 29 "into"
+leaf fn 30 "peek"
+leaf fn 31 "vs.core/num-zero?"
+leaf fn 32 "pop"
+leaf fn 33 "vs.core/num-dec"
+leaf fn 34 "vs.core/num-neg?"
+leaf fn 35 "bignum/sub: a < b"
+leaf fn 36 "\x02:n"
+leaf fn 37 "\x02:k"
+leaf fn 38 "\x02:n0"
+leaf fn 39 "\x02:r2"
+inline eve.net.bignum/cmp
+inline eve.net.bignum/inv16
+inline eve.net.bignum/odd?*
+inline eve.net.bignum/shl1
+inline eve.net.bignum/sub
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,8 +1,20 @@
 vs-record 1
 name vs.core/prog--remove
 source src/vs/core.vs
-span sha256:6373c261b18a47c272824bf61f6e06b5767a2d03fb2c85cc9664dbbbba6a4e56 48
-module fn fn.wasm sha256:995a23a61a9bb69aac51d4984e2089fad5bc84cfc96b4ecccce9afec2273592b 361 kind=1
-leaf fn 0 "vs.core/prog-h-lzhof"
-layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+span sha256:966ca83ff055e721c0658257e9d46c871e6c9db1838815091155a699a15aaf78 63
+module fn fn.wasm sha256:3d6a575408c3e837fa5a63b6c57858cfc999a001496163028a55a8c5b0db1c2d 1100 kind=1
+leaf fn 0 "clojure.lang.Seqable"
+leaf fn 1 "seq"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/-c2-get3"
+leaf fn 8 " vs-jview"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 "vs.core/rt-call1"
+leaf fn 11 "vs.core/prog-h-lzhof"
+inline vs.core/prog-h-jview
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,12 @@
+vs-record 1
+name eve.digest/__form0
+source vendor/eve/src/eve/digest.cljc
+span sha256:fe7af3fc8614a79f7578d508d24b546218e002e3c1457a35ce391d277335ba92 3490
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:74f5118cb02fa3a5e49468f9d7e1762dbbb198f7d9a2b4d667996611a24487e2 629 kind=0
+leaf meta.1 0 "eve.digest"
+leaf meta.1 1 "h eve.thread-host slab eve.slab-io alloc eve.deftype-proto.alloc ser eve.deftype-proto.serialize codec eve.codec crypto eve.crypto i32 eve.int32 tally eve.tally"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

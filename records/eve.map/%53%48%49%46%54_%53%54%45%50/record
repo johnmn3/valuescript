@@ -1,0 +1,22 @@
+vs-record 1
+name eve.map/SHIFT_STEP
+source vendor/eve/src/eve/map.cljc
+span sha256:98f8aaebcd6377164b334b86a0eac627915fd22655e0361984bb437609c1341d 26
+module value value.wasm sha256:81bb9baa8c179381a3aba973f76f31026eb077f3ac9577bb40323e529108df67 456 kind=2
+module meta meta.wasm sha256:b6b54fce52a423ac35fb45c1fa75d711633e7e02013175b3964cf99f2b1dfa3d 682 kind=0
+leaf value 0 "eve.map/SHIFT_STEP"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.map/SHIFT_STEP"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01SHIFT_STEP"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

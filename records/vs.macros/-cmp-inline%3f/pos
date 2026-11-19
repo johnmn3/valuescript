@@ -1,34 +1,37 @@
 == fn
 vs-pos 1 relative
-339 2 2 7 2 25
-416 2 -3 33 -3 54 vs.macros/-val-eq
-421 2 2 7 2 25
+335 2 -5 33 -5 52 vs.macros/-val-eq
+339 2 -3 33 -3 54 vs.macros/-val-eq
+390 2 2 7 2 25
 470 2 2 3 8 60
 477 2 4 9 4 18 vs.macros/-num?
 566 2 4 5 8 59
-573 2 -3 5 -3 23 vs.macros/-val-eq
-586 2 6 11 6 30
+573 2 6 11 6 30
+591 2 -3 5 -3 23 vs.macros/-val-eq
+596 2 6 11 6 30
 686 2 6 7 8 58
 693 2 8 13 8 33
-736 2 -4 33 -4 52 vs.macros/-val-eq
-746 2 8 13 8 33
+697 2 -4 33 -4 52 vs.macros/-val-eq
+704 2 8 13 8 33
 806 2 8 9 8 57
-813 2 -4 5 -4 23 vs.macros/-val-eq
-868 2 8 39 8 56 vs.macros/-nil-or-bool?
-878 2 -3 33 -3 54 vs.macros/-val-eq
-891 2 -5 33 -5 52 vs.macros/-val-eq
-949 2 8 39 8 56 vs.macros/-nil-or-bool?
-980 2 -3 5 -3 23 vs.macros/-val-eq
-982 2 8 39 8 56 vs.macros/-nil-or-bool?
-996 2 -4 33 -4 52 vs.macros/-val-eq
-1021 2 -5 5 -5 23 vs.macros/-val-eq
+813 2 -3 5 -3 23 vs.macros/-val-eq
+827 2 -40 27 -40 42 vs.macros/-val-eq
+834 2 -3 5 -3 23 vs.macros/-val-eq
+882 2 -3 33 -3 54 vs.macros/-val-eq
+889 2 -3 5 -3 23 vs.macros/-val-eq
+933 2 -5 33 -5 52 vs.macros/-val-eq
+945 2 -3 5 -3 23 vs.macros/-val-eq
+950 2 8 39 8 56 vs.macros/-nil-or-bool?
+957 2 -5 5 -5 23 vs.macros/-val-eq
+970 2 -49 5 -45 71
 1033 2 -4 33 -4 52 vs.macros/-val-eq
-1048 2 8 39 8 56 vs.macros/-nil-or-bool?
-1057 2 -49 5 -45 71
-1070 2 8 39 8 56 vs.macros/-nil-or-bool?
+1038 2 -49 5 -45 71
+1057 2 -5 5 -5 23 vs.macros/-val-eq
+1070 2 -49 5 -45 71
+1071 2 8 39 8 56 vs.macros/-nil-or-bool?
 1072 2 8 9 8 57
 1073 2 6 7 8 58
 1074 2 4 5 8 59
 1075 2 2 3 8 60
-1076 2 -4 5 -4 23 vs.macros/-val-eq
+1076 2 -5 33 -5 52 vs.macros/-val-eq
 1080 0 0 0 0 0

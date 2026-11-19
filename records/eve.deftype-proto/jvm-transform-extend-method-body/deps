@@ -1,0 +1,14 @@
+apply
+clojure.core/merge
+concat
+eve.deftype-proto/jvm-field-bindings
+eve.deftype-proto/jvm-rewrite-set!-forms
+list
+map
+vec
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+with-meta

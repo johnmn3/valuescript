@@ -10,6 +10,7 @@
 set -uo pipefail
 WORK="$(cd "$1" && pwd)"; SOURCE_COMMIT="$2"
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; VS="$REPO/vs"
+. "$VS/toolchain/git-layout"   # GITR + gp (valuescript layout)
 . "$HERE/price-guard"; price_guard land "$0" "$@"   # THE TWO-TIMES STOP (prices.tsv)
 TOOLS=$WORK/tools; mkdir -p $TOOLS $WORK/logs
 LOG=$WORK/byform-land.log; : > $LOG
@@ -69,13 +70,13 @@ for x in wasm symtab names; do cp $WORK/byform.$x $land/valuescript.$x || fatal 
 say "land: the by-form artifact as valuescript.* ($(stat -c %s $land/valuescript.wasm) B, sha $(sha256sum < $land/valuescript.wasm | cut -c1-16))"
 
 # the replaced manifest: the committed builder manifest this landing supersedes
-git -C $REPO show HEAD:vs/src/vs/kernel/wasm/valuescript.manifest.json > $land/replaced.manifest.json || fatal "no committed manifest"
+git -C "$GITR" show "HEAD:$(gp vs/src/vs/kernel/wasm/valuescript.manifest.json)" > $land/replaced.manifest.json || fatal "no committed manifest"
 
 # the source tree at the source commit, with member digests (the chain's tree_at)
 tree=$land/source-tree; rm -rf $tree
 for file in $CORPUS; do
   mkdir -p $tree/$(dirname $file)
-  if git -C $REPO show "$SOURCE_COMMIT:$file" > $tree/$file 2>/dev/null; then
+  if git -C "$GITR" show "$SOURCE_COMMIT:$(gp $file)" > $tree/$file 2>/dev/null; then
     run manifest members $tree/$file $tree/$file.members >> $LOG 2>&1 && [ -f $tree/$file.members ] || fatal "members $file"
   else rm -f $tree/$file; fi
 done

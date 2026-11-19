@@ -1,0 +1,29 @@
+vs-record 1
+name eve.deftype-proto.serialize/register-builder!
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:f908884b0ca883f26ed99348dd233cc242564de689f832ecb26c8b09838b07a5 228
+module meta meta.wasm sha256:bce304262ad0ea2824a83b2b83ca47c5d2355898644c64fe507852471f4f0cfc 910 kind=0
+module fn fn.wasm sha256:b3b667a0c22da191ce51ee472006ea7fe3a0dcac0b47ab996a8d4c2b6aaf4b57 426 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.serialize/register-builder!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-builder!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register a builder for converting plain collections to slab values.\x0a   pred: (fn [v] \xe2\x86\x92 boolean). builder: (fn [sio v] \xe2\x86\x92 IEveRoot instance)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01pred"
+leaf meta 12 "\x01builder"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/builders"
+leaf fn 1 "lookup-value"
+leaf fn 2 "conj"
+leaf fn 3 "swap!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

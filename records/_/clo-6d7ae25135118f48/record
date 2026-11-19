@@ -1,0 +1,16 @@
+vs-record 1
+name clo-6d7ae25135118f48
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+order 6
+module clo-6d7ae25135118f48 clo-6d7ae25135118f48.wasm sha256:55d249b7518093fa12cf8d83197a77df129d97e847435a03b41860f4792f440b 649 kind=1 cid=clo-6d7ae25135118f48 capc=0 argc=1 arity=65
+leaf clo-6d7ae25135118f48 0 "vs.core/rt-win-open"
+leaf clo-6d7ae25135118f48 1 "vs.core/rt-win-q1"
+leaf clo-6d7ae25135118f48 2 "vs.core/rt-win-q2"
+leaf clo-6d7ae25135118f48 3 "\x02:state"
+leaf clo-6d7ae25135118f48 4 "get"
+leaf clo-6d7ae25135118f48 5 "java.util.AbstractMap/-clear"
+leaf clo-6d7ae25135118f48 6 "make-fn-value"
+leaf clo-6d7ae25135118f48 7 "vs.core/prog-h-state-swap-stmt2"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

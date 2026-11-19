@@ -1,0 +1,67 @@
+vs-record 1
+name eve.thread-host/receive!
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:ae93c1a613c86ca72d0196ebab65d192c613eb5de55a02478c1892fb601f1b07 1242
+module meta meta.wasm sha256:7d126d78591ecd0b06f10a2c8172721c378052aa136ea106dc63017fc5b901cc 645 kind=0
+module fn fn.wasm sha256:91e26f28c2f4f7a7d0232123d6e26a7f9b5554c0da4e49949af86f907319f381 7284 kind=1 arity=65
+leaf meta 0 "eve.thread-host/receive!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01receive!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ms"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.thread-host/*self*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.thread/worker-id*"
+leaf fn 3 "eve.thread-host/selves"
+leaf fn 4 "deref"
+leaf fn 5 "get"
+leaf fn 6 "eve.thread-host/window"
+leaf fn 7 "mmap/add-i32!"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "eve.thread-host/registry"
+leaf fn 14 "assoc"
+leaf fn 15 "\x02:queue"
+leaf fn 16 "atom"
+leaf fn 17 "\x02:starter"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 20 "vs.thread/mesh-active?*"
+leaf fn 21 "eve.thread-host/pop-queue!"
+leaf fn 22 "\x02:eve.thread/timeout"
+leaf fn 23 "eve.thread-host: receive! forever on a seat with no second thread"
+leaf fn 24 "\x02:eve.thread/refused"
+leaf fn 25 "\x02:deadlock"
+leaf fn 26 "zipmap"
+leaf fn 27 "ex-info"
+leaf fn 28 "throw-error"
+leaf fn 29 "Thread/sleep"
+leaf fn 30 "vs.core/num-mul"
+leaf fn 31 "vs.core/num-add"
+leaf fn 32 "System/currentTimeMillis"
+leaf fn 33 "mmap/load-i32"
+leaf fn 34 "vs.core/num-ge"
+leaf fn 35 "vs.core/num-sub"
+leaf fn 36 "vs.core/num-max"
+leaf fn 37 "mmap/wait-i32"
+leaf fn 38 "vs.core/num-zero?"
+leaf fn 39 "vs.core/num-lt"
+leaf fn 40 "vs.core/num-gt"
+inline eve.thread-host/futex-of
+inline eve.thread-host/mailbox-of
+inline eve.thread-host/mesh?
+inline eve.thread-host/now-ms
+inline eve.thread-host/self
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

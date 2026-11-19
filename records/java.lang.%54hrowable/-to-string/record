@@ -1,0 +1,13 @@
+vs-record 1
+name java.lang.Throwable/-to-string
+source src/java/lang/Throwable.vs
+span sha256:8cd8c14eeec7c3ade849dbf3adaac6dd61567063bb865c86111e8b0bcbfe82c5 433
+order 1006762
+module fn fn.wasm sha256:78d585c42c41b1d4a6a0b8a0f446b24f799be278cd684956389ee395e9c99f2e 603 kind=1 arity=65
+leaf fn 0 "getLocalizedMessage"
+leaf fn 1 "vs.interop/invoke"
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 ": "
+leaf fn 4 "str"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

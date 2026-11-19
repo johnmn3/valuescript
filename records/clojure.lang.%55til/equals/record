@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.lang.Util/equals
+source src/clojure/lang/Util.vs
+span sha256:0e380f58240eb41e18f9f54bafd2762bbf6065018a64b23f0e5b4d11e4320a03 50
+order 1007404
+module fn fn.wasm sha256:ad357e1bd4a2b35dea247a85516e6726d7bc3c51c7744095ffb9f967df8c082a 559 kind=1 arity=66
+leaf fn 0 "values-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

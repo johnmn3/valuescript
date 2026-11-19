@@ -1,0 +1,26 @@
+vs-record 1
+name clo-ff2376976967c564
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+order 12
+module clo-ff2376976967c564 clo-ff2376976967c564.wasm sha256:603238e82dfa72e2008ab7c1f07260660dbbf510aad81ce55e3e3a9cda78feb7 861 kind=1 cid=clo-ff2376976967c564 capc=0 argc=1 arity=65
+leaf clo-ff2376976967c564 0 "first"
+leaf clo-ff2376976967c564 1 "lookup-value"
+leaf clo-ff2376976967c564 2 "\x02:state"
+leaf clo-ff2376976967c564 3 "get"
+leaf clo-ff2376976967c564 4 "deref"
+leaf clo-ff2376976967c564 5 "java.util.AbstractMap/-entries"
+leaf clo-ff2376976967c564 6 "mapv"
+leaf clo-ff2376976967c564 7 "clo-202e41b7d7d63c9e"
+leaf clo-ff2376976967c564 8 "\x02:items"
+leaf clo-ff2376976967c564 9 "vec"
+leaf clo-ff2376976967c564 10 "\x02:pos"
+leaf clo-ff2376976967c564 11 "atom"
+leaf clo-ff2376976967c564 12 "\x02:last"
+leaf clo-ff2376976967c564 13 "\x02:remove"
+leaf clo-ff2376976967c564 14 "vs.core/rt-kvmap-own"
+leaf clo-ff2376976967c564 15 "\x02:vs-type"
+leaf clo-ff2376976967c564 16 "java.util.Iterator"
+leaf clo-ff2376976967c564 17 "assoc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

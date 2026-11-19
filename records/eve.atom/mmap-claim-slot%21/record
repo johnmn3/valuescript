@@ -1,0 +1,62 @@
+vs-record 1
+name eve.atom/mmap-claim-slot!
+source vendor/eve/src/eve/atom.cljc
+span sha256:10d20dff3d74e1740cbe9a09d3b15ab4dde96dc3990b0b7db3b14133ab3e9da2 1437
+module meta meta.wasm sha256:a73bee2220c792014c4e5bd50f747be585f2a0be099425473dab49a79927b68e 956 kind=0
+module fn fn.wasm sha256:a7829d58093ebaaa2f044d600f7d72d15ba2c7bfb7f9b9528854fea2eecd67e0 2994 kind=1 arity=65
+leaf meta 0 "eve.atom/mmap-claim-slot!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mmap-claim-slot!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "CAS-scan the worker registry for the first INACTIVE slot; failing that,\x0a   reclaim a stale ACTIVE one. Stores ACTIVE, zeroes CURRENT_EPOCH, returns\x0a   the slot index. Throws when all 256 slots are live."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/MAX_WORKERS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf fn 4 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 5 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
+leaf fn 9 "eve.deftype-proto.data/WORKER_STATUS_ACTIVE"
+leaf fn 10 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 11 "vs.core/rt-ptab-fn"
+leaf fn 12 "apply"
+leaf fn 13 "=="
+leaf fn 14 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 15 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 16 "vs.core/rt-ptab-call3"
+leaf fn 17 "vs.core/num-inc"
+leaf fn 18 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 19 "vs.core/rt-ptab-call2"
+leaf fn 20 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 21 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf fn 22 "vs.core/num-neg?"
+leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 24 "System/currentTimeMillis"
+leaf fn 25 "vs.core/num-sub"
+leaf fn 26 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 27 "vs.core/num-gt"
+leaf fn 28 "mmap-atom: no free worker slot in .root"
+leaf fn 29 "vs.core/rt-kvmap-own"
+leaf fn 30 "ex-info"
+leaf fn 31 "throw-error"
+inline eve.atom/heartbeat-stale?
+inline eve.atom/worker-slot-offset
+inline eve.mem/-cas-i32!
+inline eve.mem/-load-i32
+inline eve.mem/-store-i32!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

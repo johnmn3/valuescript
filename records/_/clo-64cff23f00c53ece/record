@@ -1,0 +1,36 @@
+vs-record 1
+name clo-64cff23f00c53ece
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+order 1010953
+module clo-64cff23f00c53ece clo-64cff23f00c53ece.wasm sha256:3b3e6021cf2d8097f28e32fbd0a732ab03858d78f30401bd47aad9ebf2d6ba9a 2666 kind=1 cid=clo-64cff23f00c53ece capc=1 argc=1 arity=66
+leaf clo-64cff23f00c53ece 0 "vs.core/prog-h-vs-type"
+leaf clo-64cff23f00c53ece 1 "eve.flat.chunk/TypedVal"
+leaf clo-64cff23f00c53ece 2 "lookup-value"
+leaf clo-64cff23f00c53ece 3 "vs.core/prog-h-type-key"
+leaf clo-64cff23f00c53ece 4 "vs.core/num-equals"
+leaf clo-64cff23f00c53ece 5 "\x02:vs-lay--1536169871"
+leaf clo-64cff23f00c53ece 6 "vs.core/rt-slot-ref"
+leaf clo-64cff23f00c53ece 7 "\x02:tkey"
+leaf clo-64cff23f00c53ece 8 "vs.core/rt-field"
+leaf clo-64cff23f00c53ece 9 "\x02:fp"
+leaf clo-64cff23f00c53ece 10 "containsKey"
+leaf clo-64cff23f00c53ece 11 "vs.interop/invoke"
+leaf clo-64cff23f00c53ece 12 "put"
+leaf clo-64cff23f00c53ece 13 "vs.core/prog-h-fieldable?"
+leaf clo-64cff23f00c53ece 14 "\x02:fields"
+leaf clo-64cff23f00c53ece 15 "vs.core/prog-h-dot-get"
+leaf clo-64cff23f00c53ece 16 "fields"
+leaf clo-64cff23f00c53ece 17 "seq"
+leaf clo-64cff23f00c53ece 18 "first"
+leaf clo-64cff23f00c53ece 19 "nth"
+leaf clo-64cff23f00c53ece 20 "clo-64cff23f00c53ece"
+leaf clo-64cff23f00c53ece 21 "next"
+leaf clo-64cff23f00c53ece 22 "eve.flat.chunk/MetaVal"
+leaf clo-64cff23f00c53ece 23 "\x02:vs-lay--249236041"
+leaf clo-64cff23f00c53ece 24 "\x02:inner"
+leaf clo-64cff23f00c53ece 25 "eve.flat.chunk/BytesVal"
+leaf clo-64cff23f00c53ece 26 "coll?"
+leaf clo-64cff23f00c53ece 27 "map?"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

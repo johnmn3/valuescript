@@ -5,11 +5,9 @@ vs-pos 1 relative
 414 2 2 3 6 66
 423 2 3 9 3 36 vs.core/async-st-put!
 456 2 3 5 6 65
-457 2 4 9 4 32 vs.core/async-st-put!
-459 2 -18 19 -18 38 vs.core/async-iterable?
-468 2 4 9 4 32 vs.core/async-st-put!
+457 2 -12 23 -12 49 vs.core/async-st-put!
 492 2 3 5 6 65
-493 2 -22 17 -22 30
+493 2 5 9 5 36 vs.core/async-st-put!
 528 2 3 5 6 65
 529 2 6 9 6 64
 531 2 6 33 6 63

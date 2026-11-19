@@ -5,6 +5,8 @@ vs-pos 1 relative
 517 2 3 5 6 12
 522 2 3 18 3 32 vs.jit-wasm/w5-env-empty
 1009 2 3 5 6 12
+1026 2 -9 30 -9 49 vs.jit-wasm/-vnth
+1028 2 -8 30 -8 49 vs.jit-wasm/-vnth
 1030 2 4 11 4 18
 1063 2 4 7 6 11
 1065 2 5 16 5 23

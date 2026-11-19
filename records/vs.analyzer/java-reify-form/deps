@@ -1,6 +1,7 @@
 str
 vs.analyzer-scope/nsc-add-def!
 vs.analyzer-scope/nsc-name
+vs.analyzer/java-merge-overloads
 vs.analyzer/java-reify-site!
 vs.analyzer/java-type-part
 vs.macros/defn-core

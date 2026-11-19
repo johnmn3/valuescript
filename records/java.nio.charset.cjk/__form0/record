@@ -1,0 +1,11 @@
+vs-record 1
+name java.nio.charset.cjk/__form0
+source src/java/nio/charset/cjk.vs
+span sha256:842ae0c82fad19a543588f33fd1dcec754e9a1bd7e0e03949dd62525045d8196 609
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:f84cc17ce86fc74db3e46f9549701d2d59592589e543fdfe986eff20cb457262 472 kind=0
+leaf meta.1 0 "java.nio.charset.cjk"
+leaf meta.1 1 ""
+leaf meta.1 2 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

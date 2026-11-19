@@ -1,0 +1,10 @@
+vs-record 1
+name clo-a869b69fe9e04bdc
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:08bfc8f8d3a92fe87d7642e9940ac4be589eaff1cd6522763768a78f6e3c2375 506
+order 1010942
+module clo-a869b69fe9e04bdc clo-a869b69fe9e04bdc.wasm sha256:9aba034c7fc844d8bd30efff9ca277f746d11de01b67f6694279197eae2dee94 352 kind=1 cid=clo-a869b69fe9e04bdc capc=0 argc=1 arity=65
+leaf clo-a869b69fe9e04bdc 0 "name"
+leaf clo-a869b69fe9e04bdc 1 "keyword"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

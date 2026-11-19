@@ -1,0 +1,39 @@
+vs-record 1
+name clo-066084e66cebd3a7
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:471fbc31afb72b73bc1212607adf8e8f24209a88ff6abf7bc7d4a9c06d256b44 99
+order 1011020
+module clo-066084e66cebd3a7 clo-066084e66cebd3a7.wasm sha256:7bdcf9a0f2d894f1a03b199f368db82d6b328ed7408e233d77078a3b9e55bef2 4358 kind=1 cid=clo-066084e66cebd3a7 capc=2 argc=1 arity=67
+leaf clo-066084e66cebd3a7 0 "vs.core/rt-lng-bits"
+leaf clo-066084e66cebd3a7 1 "\x02:vs-lay--1075100881"
+leaf clo-066084e66cebd3a7 2 "vs.core/rt-slot-ref"
+leaf clo-066084e66cebd3a7 3 "\x02:plans"
+leaf clo-066084e66cebd3a7 4 "vs.core/rt-field"
+leaf clo-066084e66cebd3a7 5 "deref"
+leaf clo-066084e66cebd3a7 6 "get"
+leaf clo-066084e66cebd3a7 7 "eve.flat.chunk/batch-parts*"
+leaf clo-066084e66cebd3a7 8 "vs.core/rt-win-open"
+leaf clo-066084e66cebd3a7 9 "vs.core/rt-win-q1"
+leaf clo-066084e66cebd3a7 10 "vs.core/rt-win-q2"
+leaf clo-066084e66cebd3a7 11 "assoc"
+leaf clo-066084e66cebd3a7 12 "lookup-value"
+leaf clo-066084e66cebd3a7 13 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-066084e66cebd3a7 14 "\x02:shapes"
+leaf clo-066084e66cebd3a7 15 "\x02:shape"
+leaf clo-066084e66cebd3a7 16 "nth"
+leaf clo-066084e66cebd3a7 17 "\x02:t"
+leaf clo-066084e66cebd3a7 18 "\x02:types"
+leaf clo-066084e66cebd3a7 19 "\x02:key"
+leaf clo-066084e66cebd3a7 20 "\x02:fp"
+leaf clo-066084e66cebd3a7 21 "eve.flat.chunk/type-registry"
+leaf clo-066084e66cebd3a7 22 "eve.flat.chunk/fp-key"
+leaf clo-066084e66cebd3a7 23 "eve.flat.chunk/batch-field-cols"
+leaf clo-066084e66cebd3a7 24 "eve.flat.chunk/RowSource--vs-shape"
+leaf clo-066084e66cebd3a7 25 "\x02:vs-lay--1150969475"
+leaf clo-066084e66cebd3a7 26 "vs.core/rt-struct-alloc-t"
+leaf clo-066084e66cebd3a7 27 "vs.core/rt-dbl-bits"
+leaf clo-066084e66cebd3a7 28 "vs.core/rt-struct-set-mut"
+leaf clo-066084e66cebd3a7 29 "eve.flat.chunk/->FlatRow"
+leaf clo-066084e66cebd3a7 30 "vs.core/num-long"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

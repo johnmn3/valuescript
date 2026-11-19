@@ -1,0 +1,26 @@
+vs-record 1
+name eve.host/lock-table
+source vendor/eve/adapters/core/vs/src/eve/host.vs
+span sha256:716a2d8c7cec292e164baa1ed0cf2d946366768c70c663f5cda7709a8ce901c8 55
+module value value.wasm sha256:bbe0f0053423f2369b293bbb2a66fed0ef7bc6e94e6e63579defe9d1ab3aaa6d 553 kind=2
+module meta meta.wasm sha256:7fc48f9e182d735696a115d944ca3c76435be33be5fea9a9dc792cd506cd2901 686 kind=0
+leaf value 0 "eve.host/lock-table"
+leaf value 1 "eve.host/LOCKS"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/num-mul"
+leaf value 4 "mmap/reserve!"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "eve.host/lock-table"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lock-table"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

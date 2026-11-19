@@ -1,29 +1,32 @@
 vs-record 1
 name vs.analyzer/mx-expand
 source src/vs/analyzer.vs
-span sha256:18526285d470fe1f2bc2171fbd60527fe00c20cb962f7f234608fcf9df5d3f62 731
-module fn fn.wasm sha256:ed6e1f3e79df327b14b1328bf345f8947250a17aa56ef4e3ae99023e991dbafb 2219 kind=1
+span sha256:d55a9a4dd53841f86d1951ce0785d8f9a6d05091a7984aa6d1032ebc2c7cd846 1239
+module fn fn.wasm sha256:332d83b2f63b1ec824e026cb96e8227135fcea28a3a6f18d5b8a873837c8689d 3100 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/mx-macro-ref-for-head"
 leaf fn 2 "vs.analyzer/rt-macro-edge"
 leaf fn 3 "vs.analyzer/sq-has?"
 leaf fn 4 "vs.analyzer/sq-normalize"
 leaf fn 5 "vs.analyzer/mx-var-fn"
-leaf fn 6 "macroexpand: the macro "
-leaf fn 7 " is not loaded \xe2\x80\x94 a user macro expands only through its own fn,"
-leaf fn 8 " loaded into the running compiler (THE SESSION; the CLI's session compile); this compile"
-leaf fn 9 " loaded none"
-leaf fn 10 "str"
-leaf fn 11 "vs.reader/reader-error!"
-leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 "vs.reader-host/makeMap"
-leaf fn 14 "vs.analyzer-scope/sc-local-names"
-leaf fn 15 "vs.analyzer-scope/sc-names-count"
-leaf fn 16 "vs.analyzer-scope/sc-names-at"
-leaf fn 17 "vs.reader-host/sym"
-leaf fn 18 "vs.analyzer/reader-accum-push"
-leaf fn 19 "vs.analyzer/mx-call-loaded"
-inline vs.analyzer/mx-env-map
+leaf fn 6 "vs.analyzer/mx-table"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "form-count"
+leaf fn 10 "values-equal"
+leaf fn 11 "identity"
+leaf fn 12 "macroexpand: the macro "
+leaf fn 13 " is not loaded \xe2\x80\x94 a user macro expands only through its own fn,"
+leaf fn 14 " loaded into the running compiler (THE SESSION; the CLI's session compile); this compile"
+leaf fn 15 " loaded none"
+leaf fn 16 "str"
+leaf fn 17 "vs.reader/reader-error!"
+leaf fn 18 "vs.analyzer/mx-arity-ok?"
+leaf fn 19 "Wrong number of args ("
+leaf fn 20 ") passed to: "
+leaf fn 21 "vs.analyzer/mx-env-map"
+leaf fn 22 "vs.analyzer/mx-call-loaded"
+inline vs.analyzer/mx-lookup
 inline vs.analyzer/vs-compile-error!
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

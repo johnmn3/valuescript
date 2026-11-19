@@ -1,0 +1,8 @@
+clojure.core/byte-array
+clojure.core/merge
+eve.hamt-util/xxh3-secret-bytes
+eve.host/const-bytes
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

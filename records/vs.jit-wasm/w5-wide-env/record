@@ -6,4 +6,4 @@ module fn fn.wasm sha256:22ecc32bce168c10053a849b5e13b6b7da46b125e55d1b484492119
 leaf fn 0 "vs.jit-wasm/w5-env-put"
 inline vs.jit-wasm/w5-wide-key
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

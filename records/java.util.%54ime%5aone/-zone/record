@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.TimeZone/-zone
+source src/java/util/TimeZone.vs
+span sha256:faa860fe46abf44c315f923d7173684f71b9541472a8ecbc4dffcef938a03bcf 62
+order 1006705
+module fn fn.wasm sha256:7ed9584151beda491282a4a6b427fdb2250e77917ccb9e6248b5b2e5d5baa321 433 kind=1 arity=65
+leaf fn 0 "\x02:id"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.util.TimeZone"
+leaf fn 4 "assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

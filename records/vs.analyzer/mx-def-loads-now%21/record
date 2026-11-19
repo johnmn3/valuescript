@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/mx-def-loads-now!
+source src/vs/analyzer.vs
+span sha256:d3b8507b6d80be1c8f4cda22db9db663e8b5d8e72612d82b234134a6425b6c38 281
+module fn fn.wasm sha256:ef2286001934660aa923eb71cc998e1ae0493d7e336cd8dca72ea345da4e8cb6 1124 kind=1
+leaf fn 0 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 1 "vs.analyzer/meta-form-macro?"
+leaf fn 2 "vs.analyzer/mx-var-of"
+leaf fn 3 "vs.core/prog--meta--1"
+leaf fn 4 "\x02:macro"
+leaf fn 5 "vs.core/-c2-get3"
+leaf fn 6 "vs.analyzer/ses-saw-defmacro"
+leaf fn 7 "lookup-value"
+leaf fn 8 "reset!"
+inline vs.analyzer/mx-var-flag?
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

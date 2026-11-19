@@ -1,0 +1,36 @@
+vs-record 1
+name eve.encoding/integer->twos
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:420181ae105387179bcfb9c06e580fb441c4cbcd4765a9dce1ec435d8813d480 330
+module meta meta.wasm sha256:fa5e851185aac0b3ae31020a05a1d82703333c60c1b9c75bd11e3f80859961c0 780 kind=0
+module fn fn.wasm sha256:6ba8db9cfff98ae916b6a41ba75784037c613be507c4baf07af4bcd99b02da02 1099 kind=1 arity=65
+leaf meta 0 "eve.encoding/integer->twos"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01integer->twos"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Integer n's minimal two's-complement bytes, big-endian, as a vector of 0..255."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bigint"
+leaf fn 1 "list"
+leaf fn 2 "vs.core/num-mod"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-zero?"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "cons"
+leaf fn 11 "vec"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

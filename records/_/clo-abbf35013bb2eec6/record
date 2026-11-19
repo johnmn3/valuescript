@@ -1,0 +1,12 @@
+vs-record 1
+name clo-abbf35013bb2eec6
+source src/clojure/lang/ASeq.vs
+span sha256:e99d2d9d103903fcc0e57e2731af20ac8965b2703ec59b24b2b9ecdc95cec8a7 964
+order 16
+module clo-abbf35013bb2eec6 clo-abbf35013bb2eec6.wasm sha256:f8c271e844858536fcabfbfd9d876701ea89f282cdb450705e4a5defb520f7a2 902 kind=1 cid=clo-abbf35013bb2eec6 capc=0 argc=2 arity=66
+leaf clo-abbf35013bb2eec6 0 "seq"
+leaf clo-abbf35013bb2eec6 1 "first"
+leaf clo-abbf35013bb2eec6 2 "values-equal"
+leaf clo-abbf35013bb2eec6 3 "next"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

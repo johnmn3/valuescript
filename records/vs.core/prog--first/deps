@@ -2,6 +2,7 @@
 vs.core/prog--seq
 vs.core/prog-h-class-name
 vs.core/prog-h-ea?
+vs.core/prog-h-jview
 vs.core/prog-h-throwable
 vs.core/rt-bool?
 vs.core/rt-cell-first

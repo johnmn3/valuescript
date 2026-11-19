@@ -1,0 +1,9 @@
+vs-record 1
+name clo-60b3ffb778cfcc9d
+source vendor/eve/src/eve/map.cljc
+span sha256:cf1b3eb721eb2c6e9a3424ea09bb8521de000392713719d3cc183924bd78663a 5505
+order 1011113
+module clo-60b3ffb778cfcc9d clo-60b3ffb778cfcc9d.wasm sha256:cbc37d1f115f2d3f840f7c33ff7df31ee70058fb0acc3f6a9994ce3ab46d603c 394 kind=1 cid=clo-60b3ffb778cfcc9d capc=1 argc=1 arity=66
+leaf clo-60b3ffb778cfcc9d 0 "nth"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

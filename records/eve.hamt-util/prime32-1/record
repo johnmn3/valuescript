@@ -1,0 +1,23 @@
+vs-record 1
+name eve.hamt-util/prime32-1
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:340d248a2e544cd2df9db9138f5742008a834967dcf9a44ed296c371896130b4 36
+module value value.wasm sha256:8d50cbef1b75af0276375cf36e1bbe6e29dc46f4dec595cccc8634c3624ab5f3 498 kind=2
+module meta meta.wasm sha256:e4c8af40d675ea7307bcb847e4149883681340e47fdb519e68c56f4bcc4e6c36 694 kind=0
+leaf value 0 "eve.hamt-util/prime32-1"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.hamt-util/prime32-1"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prime32-1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,10 @@
+java.util.AbstractCollection/-has-method?
+java.util.AbstractCollection/-shim?
+nil?
+seq
+vec
+vector?
+vs.interop/invoke
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

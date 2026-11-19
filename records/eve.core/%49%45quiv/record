@@ -1,0 +1,45 @@
+vs-record 1
+name eve.core/IEquiv
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:d29d8d3f20d127dc53806348bb9ee5860bd7e05180109487f5a0cee19132046a 39
+module value value.wasm sha256:2abc449ab7707a2bb0ec7e8fa18061498f61eca6e246833a325a1f74ec7bd60a 403 kind=2
+module meta meta.wasm sha256:e196cf05b30845a04f2addc495607e747e4e236dd98541ab564e24fd7baf8c67 402 kind=0
+module meta.1 meta.1.wasm sha256:4e841937b1df8be418d751f6eddb37c5400cfdbf6e6008b81d805968a8a51ac2 661 kind=0
+module meta.2 meta.2.wasm sha256:73effc2fbff8909bc789495237504b67430afbf84ef83ba02d9fb8815f3a0c4a 647 kind=0
+leaf value 0 "eve.core/IEquiv"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/IEquiv"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/IEquiv--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IEquiv--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.core/IEquiv--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.core"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IEquiv--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.core/IEquiv--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

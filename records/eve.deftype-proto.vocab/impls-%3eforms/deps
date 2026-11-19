@@ -1,0 +1,14 @@
+clojure.core/get
+clojure.core/merge
+clojure.core/seq-to-map-for-destructuring
+clojure.core/seq?
+cons
+list
+list*
+map
+mapcat
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

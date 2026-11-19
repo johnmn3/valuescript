@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/reserved-name-message
 source src/vs/analyzer.vs
-span sha256:8ec05c540c22c1ac07d23855a1e0ea99bb3943076393965a3bc130126ff39ee8 875
-module fn fn.wasm sha256:14219fbccbf7293415345bf372e2b35f4cee2e6f9ba1f425e681ebe6db631d18 3282 kind=1
+span sha256:fe2cf91a8e24e95e142b132619b9c5b8f978f9db6ec3936e3b76f7cd88006e67 1701
+module fn fn.wasm sha256:d2a3559bbcfc1f4e5ce9a807dd8e1f7162795d6d01f9320ffef7e3e9ef2c6692 3497 kind=1
 leaf fn 0 "vs."
 leaf fn 1 "vs.analyzer/reserved-runtime-name"
 leaf fn 2 "reserved name: "
@@ -11,15 +11,16 @@ leaf fn 4 "); choose another name"
 leaf fn 5 "str"
 leaf fn 6 "syntax-quote"
 leaf fn 7 "values-equal"
-leaf fn 8 "java."
-leaf fn 9 " is a special form; choose another name"
-leaf fn 10 "vs--"
-leaf fn 11 "__vs"
-leaf fn 12 " is a runtime internal (the vs-- and __vs prefixes are the runtime's); choose another name"
-leaf fn 13 "vs.jit-wasm/w5-intrinsic-callee?"
-leaf fn 14 "vs.analyzer/core-var?"
-leaf fn 15 "js-obj"
-leaf fn 16 " is a runtime internal (it implements an emitter intrinsic); choose another name"
+leaf fn 8 "vs.analyzer/head-never-shadowed?"
+leaf fn 9 "java."
+leaf fn 10 " is a special form; choose another name"
+leaf fn 11 "vs--"
+leaf fn 12 "__vs"
+leaf fn 13 " is a runtime internal (the vs-- and __vs prefixes are the runtime's); choose another name"
+leaf fn 14 "vs.jit-wasm/w5-intrinsic-callee?"
+leaf fn 15 "vs.analyzer/core-var?"
+leaf fn 16 "js-obj"
+leaf fn 17 " is a runtime internal (it implements an emitter intrinsic); choose another name"
 inline vs.analyzer/special-form-name?
 layout value collection
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

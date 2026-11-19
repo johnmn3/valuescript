@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.Random/-scramble
+source src/java/util/Random.vs
+span sha256:f13d8d0c0181cb6d64ca31da8cc4b111e8b54a76bc31ca023c73f9d389d8a448 274
+order 1006774
+module fn fn.wasm sha256:23459205437671d0c5a96922d7200f813f543625e7a02dc8dcf3c8ef55e3c94d 910 kind=1 arity=65
+leaf fn 0 "java.util.Random/-p48"
+leaf fn 1 "lookup-value"
+leaf fn 2 "mod"
+leaf fn 3 "java.util.Random/-p24"
+leaf fn 4 "quot"
+leaf fn 5 "java.util.Random/-mult-hi"
+leaf fn 6 "java.util.Random/-mult-lo"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.flat.sister/chunk-var
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:176ab13a71c9f601601b46785c805b21e0273e0adc71ffde2a7493f4a4c6fd99 1771
+order 1004655
+module fn fn.wasm sha256:728b4db7bf44185de78b1cdcf4a031ec507def44bea6bfb00adb11515f04cb2d 595 kind=1 arity=65
+leaf fn 0 "clo-b346ae60be637d56"
+leaf fn 1 "clo-e05a8dec63968c1f"
+leaf fn 2 "try-runtime"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

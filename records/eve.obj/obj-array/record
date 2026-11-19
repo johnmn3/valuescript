@@ -1,0 +1,15 @@
+vs-record 1
+name eve.obj/obj-array
+source vendor/eve/src/eve/obj.cljc
+span sha256:ee1fa9a72130e7cb030c5439f0c9e0f5b5f296eaaec0a17b5aaa8691b055c49b 30
+module value value.wasm sha256:0f4b2862aa13d80e4e41b9ea52aeb24ca70c396777ff131ea5f5db1d8cfa6500 504 kind=2
+module meta meta.wasm sha256:b6c20d16258234fb216c3360d648820a7165df0c7a490a82724588186e328197 482 kind=0
+leaf value 0 "eve.obj/obj-array"
+leaf value 1 "eve.obj.impl/obj-array"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.obj/obj-array"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

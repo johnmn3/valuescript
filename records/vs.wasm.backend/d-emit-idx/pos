@@ -1,16 +1,14 @@
 == fn
 vs-pos 1 relative
-325 2 -7 9 -7 29
-336 2 4 7 4 41
+325 2 -10 5 -3 80
+336 2 -4 21 -4 133
 428 2 4 3 6 49
-430 2 -5 27 -5 34
-435 2 -4 112 -4 131 vs.wasm.backend/d-emit-as
-579 2 5 41 5 84
-586 2 -5 27 -5 34
+430 2 5 5 5 85
+435 2 5 55 5 83 vs.wasm.backend/d-emit-as
+579 2 -5 35 -5 61 vs.wasm.backend/canon-box-form
+586 2 5 5 5 85
 593 2 4 3 6 49
-594 2 -8 9 -8 25 vs.wasm.backend/d-emit-as
-688 2 -303 28 -303 40
-718 2 -8 9 -8 25 vs.wasm.backend/d-emit-as
+594 2 -6 9 -6 20 vs.wasm.backend/d-emit-as
 738 2 6 5 6 48
 745 2 4 3 6 49
 746 0 0 0 0 0

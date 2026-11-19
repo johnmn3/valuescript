@@ -1,0 +1,32 @@
+vs-record 1
+name java.util.Arrays/copyOf
+source src/java/util/Arrays.vs
+span sha256:9a97bb76c79078132da4ac444a178cba088fe0461df870e8d29d3319b3a285ce 399
+order 1007099
+module fn fn.wasm sha256:b00a00af0d956890ecc526708b91573249e15c35fbd775c14a11e74c7d74ba1c 1385 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "str"
+leaf fn 7 "java.lang.NegativeArraySizeException"
+leaf fn 8 "vec"
+leaf fn 9 "identity"
+leaf fn 10 "java.util.Arrays/-default-of"
+leaf fn 11 "make-array"
+leaf fn 12 "clo-405acfbf04c1cb75"
+leaf fn 13 "range"
+leaf fn 14 "map"
+leaf fn 15 "vector"
+leaf fn 16 "lookup-value"
+leaf fn 17 "map-indexed"
+leaf fn 18 "seq"
+leaf fn 19 "first"
+leaf fn 20 "second"
+leaf fn 21 "aset"
+leaf fn 22 "next"
+leaf fn 23 "vs.core/rt-drop-own"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Long/-reverse32
+source src/java/lang/Long.vs
+span sha256:ca0b70e970393f3b6a48cff18cc4fed0bb0b91bccb98db4e5afe3aa18974bffc 191
+order 1007213
+module fn fn.wasm sha256:84d196ee9f1b33b1b77ed4504efe917b2b28e2fe54349bf8a2bf8a1bec07e01e 717 kind=1 arity=65
+leaf fn 0 "values-equal"
+leaf fn 1 "quot"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

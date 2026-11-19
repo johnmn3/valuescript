@@ -1,23 +1,20 @@
 vs-record 1
 name vs.analyzer/sq-concat
 source src/vs/analyzer.vs
-span sha256:93ca5cc2d5116fedeb35ade65c3e64b84e93ff7f3b99275e4fb8b78bf75c0b82 462
-module fn fn.wasm sha256:cb64f88d3b2f644570fb2a8d72d1c9f8381967838ecad0fb45485d4192bcb277 952 kind=1
+span sha256:35bab7b2be56e04ee52638299fceb1ff19e4c07b939a32e83e1a408bca501f81 328
+module fn fn.wasm sha256:d1ba478a0c85e9d3623610fcbfc65b1fdc734496faf173dcebd7aa382f691280 883 kind=1
 leaf fn 0 "seq"
 leaf fn 1 "clojure.core"
 leaf fn 2 "vs.reader-host/sym"
-leaf fn 3 "apply"
-leaf fn 4 "concat"
-leaf fn 5 "list"
-leaf fn 6 "vs.analyzer/reader-accum-new"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer/sq-parts"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "form-count"
-leaf fn 11 "js-nth"
+leaf fn 3 "concat"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/sq-parts"
+leaf fn 7 "vs.analyzer/make-list"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
-inline vs.analyzer/accumulator-3
 inline vs.analyzer/mx-acc-onto
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b,c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

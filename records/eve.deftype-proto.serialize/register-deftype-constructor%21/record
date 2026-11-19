@@ -1,0 +1,37 @@
+vs-record 1
+name eve.deftype-proto.serialize/register-deftype-constructor!
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:348ca096a64cefce097454e66e995ac5ddf634317f87c315caaaff1c26b27832 896
+module meta meta.wasm sha256:fe7edef0cd6311123798cb2931352a802a80961b216a38154d0fd4fc77767829 1060 kind=0
+module fn fn.wasm sha256:08bdd704fe8002dd2b08dbc8f24f4af965e57ebc5bcc4a8bbe68fd59018bcf77 813 kind=1 arity=67
+leaf meta 0 "eve.deftype-proto.serialize/register-deftype-constructor!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-deftype-constructor!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register an eve-deftype's constructor under its type-id and name hash.\x0a   While one type holds the type-id, its constructor is the type-id's;\x0a   once two do, the type-id's constructor reads the block's name hash and\x0a   calls the one it names."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-id"
+leaf meta 12 "\x01name-hash"
+leaf meta 13 "\x01ctor-fn"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/deftype-constructors"
+leaf fn 1 "lookup-value"
+leaf fn 2 "assoc-in"
+leaf fn 3 "vs.core/num-int"
+leaf fn 4 "swap!"
+leaf fn 5 "get"
+leaf fn 6 "identity"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "=="
+leaf fn 9 "clo-c524bcbec10f8f60"
+leaf fn 10 "eve.deftype-proto.serialize/register-type-constructor!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

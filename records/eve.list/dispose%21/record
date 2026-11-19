@@ -1,0 +1,37 @@
+vs-record 1
+name eve.list/dispose!
+source vendor/eve/src/eve/list.cljc
+span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
+order 1010189
+module fn fn.wasm sha256:d4ffb8061e890fb26a8cadaf86c605d67c85529df5310407adf6afa11bbd9eb0 3778 kind=1 arity=65
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.list/EveList"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:vs-lay-466857137"
+leaf fn 6 "vs.core/rt-slot-ref"
+leaf fn 7 "\x02:sio__"
+leaf fn 8 "vs.core/rt-field"
+leaf fn 9 "\x02:offset__"
+leaf fn 10 "eve.list/LIST_HEAD_OFFSET"
+leaf fn 11 "number?"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-band"
+leaf fn 14 "vs.core/num-ushr"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "mmap/i32"
+leaf fn 18 "vs.core/num-zero?"
+leaf fn 19 "mmap/load-i32"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 21 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 22 "vs.core/num-not-equals"
+leaf fn 23 "eve.list/NODE_NEXT_OFFSET"
+leaf fn 24 "eve.slab-io/domains"
+leaf fn 25 "deref"
+leaf fn 26 "nth"
+leaf fn 27 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-free!"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

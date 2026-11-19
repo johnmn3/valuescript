@@ -6,4 +6,4 @@ module fn fn.wasm sha256:0023f2194ebdbe62d696ecbe3b0470deba863f97f6c13f517851047
 leaf fn 0 "vs.reader/instant-divide"
 leaf fn 1 "values-equal"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

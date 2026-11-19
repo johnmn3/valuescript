@@ -1,0 +1,21 @@
+vs-record 1
+name eve.obj.impl/Obj
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
+module value value.wasm sha256:bec6b354a04614a439e2026f01370c79c29aec8a876146b69b31985c960d356e 408 kind=2
+module meta meta.wasm sha256:13538e7ec6f639769e4a60817d208519d3fcff64e6ecfe1a8e78e85b76d9f475 403 kind=0
+leaf value 0 "eve.obj.impl/Obj"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.obj.impl/Obj"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.core/-hash
+inline eve.core/count
+inline eve.core/pr-str*
+inline eve.core/seq
+inline eve.encoding/throw-unsupported
+inline eve.obj.impl/Obj--vs-new
+inline eve.obj.impl/field-value
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

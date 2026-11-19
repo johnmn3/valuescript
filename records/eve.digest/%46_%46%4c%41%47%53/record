@@ -1,0 +1,22 @@
+vs-record 1
+name eve.digest/F_FLAGS
+source vendor/eve/src/eve/digest.cljc
+span sha256:f783e5733acf9d7c4aceed2b2555b1d21184ae79fbca508a6278ad6ef4dbecbb 23
+module value value.wasm sha256:28707829d120c14518fe42ff13d6a639917cf442ed91eb5e801d36b553e80c0c 456 kind=2
+module meta meta.wasm sha256:c01b2a5a5164f290cb20bc47ad79ec474c7a368ed9d6474656e5958fd5f44249 682 kind=0
+leaf value 0 "eve.digest/F_FLAGS"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.digest/F_FLAGS"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01F_FLAGS"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

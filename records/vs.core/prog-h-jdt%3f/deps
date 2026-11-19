@@ -1,0 +1,5 @@
+<
+vs.core/prog-h-struct?
+vs.core/rt-map?
+vs.core/rt-typed-kind
+vs.macros/defn-core

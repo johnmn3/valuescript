@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Double/binary-exponent
+source src/java/lang/Double.vs
+span sha256:1bcb06357d4bc7777a0bdd7dc3747f120d3de4b4d70d9f78ff5d77dcb3b2f46b 354
+order 1007019
+module fn fn.wasm sha256:fe57428fdd4a24c6efc468e33db64a79649a0a3c5cb95dd2938ee2beeda60e8a 758 kind=1 arity=65
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

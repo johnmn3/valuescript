@@ -56,7 +56,11 @@
     (is (not (coll? t)))
     (is (= 1 (.-x t)))
     (is (= t t))
-    (is (not= t (->Fu5T 1)))))
+    ;; a deftype instance is a value (lane M struct-defect, 2026-11-16; the operator's ruling of 2026-11-15: "We have
+    ;; strong equality in VS, with merkle hashing everywhere"): equal fields are `=`. This row was
+    ;; (is (not= t (->Fu5T 1))), Clojure's Object.equals.
+    (is (= t (->Fu5T 1)))
+    (is (not= t (->Fu5T 2)))))
 
 (deftest fu5-protocols
   (extend String Fu5P {:fu5-m (fn [s] (str "s:" s))})

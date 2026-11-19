@@ -1,0 +1,22 @@
+vs-record 1
+name eve.set/COLLISION_HEADER_SIZE
+source vendor/eve/src/eve/set.cljc
+span sha256:df67d4c63b8c82a40bfddc79ee35480d188625f16e76f42a5e697d663c9713bb 38
+module value value.wasm sha256:13446955eaa8dbfc511fdb9899c2bc55669f705259a5d007f7317a8c37bde186 467 kind=2
+module meta meta.wasm sha256:b4ba1b893e0dd8bc915f69cdf037f9cc17d6a957e21fca58f48980314765bc64 704 kind=0
+leaf value 0 "eve.set/COLLISION_HEADER_SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.set/COLLISION_HEADER_SIZE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01COLLISION_HEADER_SIZE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -2,8 +2,8 @@
 vs-pos 1 relative
 339 2 1 23 1 39 vs.jit-wasm/-acc-handle?
 758 2 1 19 1 65
-760 2 0 40 0 52 vs.jit-wasm/-acc-nth
+760 2 0 23 0 39 vs.jit-wasm/-acc-nth
 1236 2 1 19 1 65
-1237 2 0 19 0 63
+1237 2 1 55 1 64
 1248 2 1 19 1 65
 1249 0 0 0 0 0

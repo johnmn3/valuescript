@@ -1,0 +1,28 @@
+vs-record 1
+name clo-db031915f9cd5a0b
+source vendor/eve/src/eve/set.cljc
+span sha256:269389eebcd28651ee59eb2190ca6e064c346d4451db684ba7cc87d38d31b885 1297
+order 1011310
+module clo-db031915f9cd5a0b clo-db031915f9cd5a0b.wasm sha256:08a0a002140c292913bbf278c73ed6aec05df5d240b3b9b6e171003dae1021c5 4440 kind=1 cid=clo-db031915f9cd5a0b capc=2 argc=2 arity=68
+leaf clo-db031915f9cd5a0b 0 "nth"
+leaf clo-db031915f9cd5a0b 1 "alength"
+leaf clo-db031915f9cd5a0b 2 "number?"
+leaf clo-db031915f9cd5a0b 3 "vs.core/rt-lng-bits"
+leaf clo-db031915f9cd5a0b 4 "vs.core/num-mul"
+leaf clo-db031915f9cd5a0b 5 "vs.core/num-add"
+leaf clo-db031915f9cd5a0b 6 "mmap/i32"
+leaf clo-db031915f9cd5a0b 7 "vs.core/num-band"
+leaf clo-db031915f9cd5a0b 8 "vs.core/num-zero?"
+leaf clo-db031915f9cd5a0b 9 "vs.core/num-uint"
+leaf clo-db031915f9cd5a0b 10 "mmap/store-i32!"
+leaf clo-db031915f9cd5a0b 11 "mmap/i32!"
+leaf clo-db031915f9cd5a0b 12 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-db031915f9cd5a0b 13 "vs.core/num-pos?"
+leaf clo-db031915f9cd5a0b 14 "vs.core/num-lt"
+leaf clo-db031915f9cd5a0b 15 "aget"
+leaf clo-db031915f9cd5a0b 16 "mmap/u8!"
+leaf clo-db031915f9cd5a0b 17 "vs.core/num-inc"
+leaf clo-db031915f9cd5a0b 18 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf clo-db031915f9cd5a0b 19 "vs.core/num-ushr"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-019f6e97ddcc703b
+source src/clojure/lang/ASeq.vs
+span sha256:e99d2d9d103903fcc0e57e2731af20ac8965b2703ec59b24b2b9ecdc95cec8a7 964
+order 25
+module clo-019f6e97ddcc703b clo-019f6e97ddcc703b.wasm sha256:65b8ec6ab2efe87c57d0bc8b5c92cdc9fc995ca972d2e9469f41ee0674d026bf 431 kind=1 cid=clo-019f6e97ddcc703b capc=0 argc=1 arity=65
+module clo-019f6e97ddcc703b.1 clo-019f6e97ddcc703b.1.wasm sha256:65b8ec6ab2efe87c57d0bc8b5c92cdc9fc995ca972d2e9469f41ee0674d026bf 431 kind=1 cid=clo-019f6e97ddcc703b capc=0 argc=1 arity=65
+module clo-019f6e97ddcc703b.2 clo-019f6e97ddcc703b.2.wasm sha256:65b8ec6ab2efe87c57d0bc8b5c92cdc9fc995ca972d2e9469f41ee0674d026bf 431 kind=1 cid=clo-019f6e97ddcc703b capc=0 argc=1 arity=65
+leaf clo-019f6e97ddcc703b 0 "list"
+leaf clo-019f6e97ddcc703b.1 0 "list"
+leaf clo-019f6e97ddcc703b.2 0 "list"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

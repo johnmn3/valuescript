@@ -1,11 +1,26 @@
 vs-record 1
 name vs.core/prog--update--4
 source src/vs/core.vs
-span sha256:c5dae7b7101e7bda64204827a47ca13d423fd6cb6545bda72a799dcc096fffb8 87
-module fn fn.wasm sha256:1169a3e332a63be5f28ea7e668f93ba69f0da6fe9df1267c8442b8c3e9648d23 434 kind=1
+span sha256:176106d3f9e71a45c6f3779b36e00a3a5efbf4664ecca385c8cbbf64b8d0813f 92
+module fn fn.wasm sha256:e7eed21694d346da11fa8c33cd36ee2fdf48a8e7a8845c6db90e76efdaf99b09 1141 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/-c2-get3"
 leaf fn 2 "vs.core/rt-call2"
-leaf fn 3 "vs.core/rt-passoc"
-layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+leaf fn 3 "clojure.lang.Associative"
+leaf fn 4 "assoc"
+leaf fn 5 "vs.core/prog-h-iface-method"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/rt-map?"
+leaf fn 8 "vs.core/rt-set?"
+leaf fn 9 "java.lang.ClassCastException"
+leaf fn 10 "class "
+leaf fn 11 "vs.core/prog-h-class-name"
+leaf fn 12 "vs.core/rt-scat"
+leaf fn 13 " cannot be cast to class clojure.lang.Associative"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/rt-passoc"
+leaf fn 17 "vs.core/rt-call3"
+inline vs.core/prog--assoc--3
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -3,13 +3,16 @@
    hinted ^:int32 ^:float64 ^:boolean ^:ref, none ^:mutable: ONE block of the kernel's struct genus, vs/docs/semantics.md
    \"Deftype fields: layout hints and the fixed-layout block\") answers, beside the census count that
    fixed_layout_deftype_test.vs pins: its fields by `.-f`, `get` and a method body's bare name, protocol dispatch and
-   `instance?` over the type's key, identity equality, the refusal of `set!`, the printer, and the map representation a
+   `instance?` over the type's key, value equality, the refusal of `set!`, the printer, and the map representation a
    type with a ^:mutable field keeps. Since L20 HOT-2 an un-hinted field is a ref field (code 4) and its type a struct
    too (macros.vs -leg-slab?); the types still held as maps are a record, a deftype with a ^:mutable field (its cell is
    a map entry's value) and the CLJS leg's deftype.
 
    VSv1 contract: `runtime.js:6538-6610@1b37d45e` (V.defType fixed layout), `deftype_test.js:88-111`, `:215-230`
-   (\"int32 and ref fields together\"). Clojure: `(= p (Pt. 1 2))` of two instances is false (Object.equals), `map?` false.
+   (\"int32 and ref fields together\"). `map?` false. Equality is the instance's VALUE (lane M struct-defect, 2026-11-16;
+   the operator's ruling of 2026-11-15: \"We have strong equality in VS, with merkle hashing everywhere\"): two instances
+   of one type with equal fields are `=`. This file pinned Clojure's Object.equals (`(= p (Pt. 1 2))` false) before;
+   test/vs/struct_value_test.vs holds the rule's rows.
 
    Fails on a builder without macros.vs / analyzer.vs / core.vs / program_runtime.vs / kernel.wasm of this change (the
    shape-register rows and the struct block do not exist there); the expected end state is every deftest PASS."
@@ -57,10 +60,12 @@
   (is (not (instance? Pt (Pt2. 1 2))))
   (is (not (instance? Pt2 (Pt. 1 2)))))
 
-(deftest identity-equality-and-no-map
+(deftest value-equality-and-no-map
   (let [p (Pt. 1 2)]
     (is (= p p))
-    (is (not= p (Pt. 1 2)))
+    (is (= p (Pt. 1 2)))
+    (is (not= p (Pt. 1 3)))
+    (is (not= p (Pt2. 1 2)))
     (is (not (map? p)))
     (is (not (coll? p)))))
 

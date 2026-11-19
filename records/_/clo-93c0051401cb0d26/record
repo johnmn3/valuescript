@@ -1,0 +1,29 @@
+vs-record 1
+name clo-93c0051401cb0d26
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:8cea453c144ba2a96c91384dcac04f908f2e8198b1f25af606888c16f11a49a0 570
+order 1010971
+module clo-93c0051401cb0d26 clo-93c0051401cb0d26.wasm sha256:d545d478fc55b468e0d6e8a44718999c6bdd87de62f595c45dc53e38b12828eb 1660 kind=1 cid=clo-93c0051401cb0d26 capc=1 argc=1 arity=66
+leaf clo-93c0051401cb0d26 0 "vs.core/prog-h-vs-type"
+leaf clo-93c0051401cb0d26 1 "eve.flat.chunk/TypedVal"
+leaf clo-93c0051401cb0d26 2 "lookup-value"
+leaf clo-93c0051401cb0d26 3 "vs.core/prog-h-type-key"
+leaf clo-93c0051401cb0d26 4 "vs.core/num-equals"
+leaf clo-93c0051401cb0d26 5 "vs.core/prog-h-fieldable?"
+leaf clo-93c0051401cb0d26 6 "\x02:fields"
+leaf clo-93c0051401cb0d26 7 "vs.core/prog-h-dot-get"
+leaf clo-93c0051401cb0d26 8 "fields"
+leaf clo-93c0051401cb0d26 9 "\x02:types"
+leaf clo-93c0051401cb0d26 10 "get"
+leaf clo-93c0051401cb0d26 11 "\x02:vs-lay--1536169871"
+leaf clo-93c0051401cb0d26 12 "vs.core/rt-slot-ref"
+leaf clo-93c0051401cb0d26 13 "\x02:tkey"
+leaf clo-93c0051401cb0d26 14 "vs.core/rt-field"
+leaf clo-93c0051401cb0d26 15 "\x02:fp"
+leaf clo-93c0051401cb0d26 16 "eve.flat.chunk/fp-key"
+leaf clo-93c0051401cb0d26 17 "\x02:shapes"
+leaf clo-93c0051401cb0d26 18 "keys"
+leaf clo-93c0051401cb0d26 19 "eve.flat.chunk/sort-by-key-bytes"
+leaf clo-93c0051401cb0d26 20 "eve.flat.chunk/shaped-keys"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

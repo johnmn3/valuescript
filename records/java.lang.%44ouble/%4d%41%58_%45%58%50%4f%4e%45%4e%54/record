@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Double/MAX_EXPONENT
+source src/java/lang/Double.vs
+span sha256:613709367e41653a4eb2564164f29fda7f075ce37040843058c60a2196ac25b4 23
+module value value.wasm sha256:3f3f57f4ab48d12b26de89ebc0e48e96cc3f74c641cb08331bbe7e2b6b9e7e87 468 kind=2
+leaf value 0 "java.lang.Double/MAX_EXPONENT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

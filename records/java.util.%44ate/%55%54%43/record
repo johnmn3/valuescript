@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.Date/UTC
+source src/java/util/Date.vs
+span sha256:2fab04683a0c359b6d9db5e4660c04c438849d6ee394e6ac842facebca8dd536 163
+order 1006732
+module fn fn.wasm sha256:e92490f4d720a8ed2b5f1bddefdfbc1777f1a845d5864bb58c530bd1259bc065 2384 kind=1 arity=70
+leaf fn 0 "quot"
+leaf fn 1 "values-equal"
+leaf fn 2 "number-negative?"
+leaf fn 3 "mod"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

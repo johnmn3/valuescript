@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.Character/TYPE
+source src/java/lang/Character.vs
+span sha256:af14f5db61c61765a6a48ccbfd725de9ac5b299a6cd926763314684b116432a9 31
+module value value.wasm sha256:3ffd6af5f1aa4af2d1fdc7adf3e93c29806331e154dd4cb378720ad7b4aac1bf 564 kind=2
+leaf value 0 "java.lang.Character/TYPE"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "java.lang.Class"
+leaf value 3 "\x02:name"
+leaf value 4 "char"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "vs.core/rt-def-set!"
+inline vs.interop/class-for
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

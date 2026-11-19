@@ -1,0 +1,30 @@
+vs-record 1
+name eve.set/retire-tree-diff!
+source vendor/eve/src/eve/set.cljc
+span sha256:5af8c4ea1c277154a6731156d6b76f6b60c1b7f5a0ba8ffffc921e7fb72cd14d 1785
+module meta meta.wasm sha256:dd85da9a9c06f7711d0bf879b49b6bbae777b42a52da0bee4eec1be55562c561 861 kind=0
+module fn fn.wasm sha256:44a780af804ef4e92a3c16f6262e06a53d246bf58b12a788a4ce59c14866ef08 730 kind=1 arity=67
+leaf meta 0 "eve.set/retire-tree-diff!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01retire-tree-diff!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Full tree diff: walk old and new HAMT trees in parallel, freeing all\x0a   old nodes that differ from the new tree."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01old-root"
+leaf meta 13 "\x01new-root"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-not-equals"
+leaf fn 3 "clo-12f1e974aca75499"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

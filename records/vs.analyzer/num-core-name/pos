@@ -1,12 +1,11 @@
 == fn
 vs-pos 1 relative
 341 2 2 12 2 51
-352 2 0 45 0 70
+352 2 2 7 2 52
 513 2 2 3 5 9
 515 2 3 13 3 36 vs.analyzer/num-predicate-name
 1343 2 3 5 4 52
-1345 2 -3 5 -3 22
-1427 2 4 7 4 51
+1345 2 4 7 4 51
 1432 2 4 19 4 31 vs.analyzer/num-ns?
 1782 2 4 15 4 50
 1784 2 4 32 4 45 vs.analyzer/num-name

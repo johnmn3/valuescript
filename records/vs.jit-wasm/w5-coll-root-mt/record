@@ -6,4 +6,4 @@ module fn fn.wasm sha256:371d4b254765f57dbdb75eb2994b84adf4e8b7d24e8945311d8d323
 leaf fn 0 "vs.jit-wasm/coll-base"
 leaf fn 1 "vs.jit-wasm/w6-mt-host"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

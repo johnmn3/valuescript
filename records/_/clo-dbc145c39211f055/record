@@ -1,0 +1,22 @@
+vs-record 1
+name clo-dbc145c39211f055
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 20
+module clo-dbc145c39211f055 clo-dbc145c39211f055.wasm sha256:2ed39e86ee2cbfd647cfebb427507b371c2f0eaa77f355c81fbab37f922940ef 771 kind=1 cid=clo-dbc145c39211f055 capc=0 argc=1 arity=65
+leaf clo-dbc145c39211f055 0 "\x02:state"
+leaf clo-dbc145c39211f055 1 "get"
+leaf clo-dbc145c39211f055 2 "deref"
+leaf clo-dbc145c39211f055 3 "clo-69110d70df2af798"
+leaf clo-dbc145c39211f055 4 "\x02:items"
+leaf clo-dbc145c39211f055 5 "vec"
+leaf clo-dbc145c39211f055 6 "\x02:pos"
+leaf clo-dbc145c39211f055 7 "atom"
+leaf clo-dbc145c39211f055 8 "\x02:last"
+leaf clo-dbc145c39211f055 9 "\x02:remove"
+leaf clo-dbc145c39211f055 10 "vs.core/rt-kvmap-own"
+leaf clo-dbc145c39211f055 11 "\x02:vs-type"
+leaf clo-dbc145c39211f055 12 "java.util.Iterator"
+leaf clo-dbc145c39211f055 13 "assoc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

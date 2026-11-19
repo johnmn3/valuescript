@@ -2,48 +2,9 @@
 vs-pos 1 relative
 349 2 2 62 2 102
 356 2 2 45 2 111 vs.macros/-acc-onto-range
-358 2 -468 5 -468 25
-363 2 2 45 2 111 vs.macros/-acc-onto-range
-367 2 -469 5 -469 26
-369 2 2 45 2 111 vs.macros/-acc-onto-range
-423 2 -467 5 -467 26
-426 2 2 45 2 111 vs.macros/-acc-onto-range
-431 2 -465 5 -465 25
-469 2 -466 5 -466 30
-472 2 -465 5 -465 25
-480 2 2 45 2 111 vs.macros/-acc-onto-range
-517 2 -466 5 -466 30
-523 2 -533 5 -533 24 vs.macros/-val-eq
-527 2 2 45 2 111 vs.macros/-acc-onto-range
 529 2 2 34 2 114 vs.macros/-acc-push
-531 2 -59 5 -59 30 vs.macros/-val-eq
 542 2 2 17 3 70 vs.macros/-acc-onto-range
 544 2 3 40 3 69
 553 2 2 17 3 70 vs.macros/-acc-onto-range
-589 2 -467 5 -467 26
-594 2 2 17 3 70 vs.macros/-acc-onto-range
-658 2 -464 5 -464 27
-663 2 2 17 3 70 vs.macros/-acc-onto-range
-715 2 -463 5 -463 24
-723 2 2 17 3 70 vs.macros/-acc-onto-range
-743 2 -464 5 -464 27
-749 2 -479 5 -479 26
-753 2 2 17 3 70 vs.macros/-acc-onto-range
 755 2 2 3 3 71 vs.macros/-make-vector
-757 2 -462 5 -462 27
-796 2 -463 5 -463 24
-821 2 -462 5 -462 27
-875 2 -465 5 -465 25
-877 2 -462 5 -462 27
-945 2 2 3 3 71 vs.macros/-make-vector
-995 2 -477 5 -477 24
-997 2 -459 5 -459 28
-1011 2 -460 5 -460 31
-1019 2 -459 5 -459 28
-1027 2 -477 5 -477 24
-1028 2 2 3 3 71 vs.macros/-make-vector
-1050 2 -458 5 -458 26
-1062 2 2 3 3 71 vs.macros/-make-vector
-1116 2 -459 5 -459 28
-1123 2 2 3 3 71 vs.macros/-make-vector
 1149 0 0 0 0 0

@@ -1,0 +1,29 @@
+vs-record 1
+name eve.deftype-proto.serialize/register-coll-writer!
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:ececf458fbbd7f6a5edc5ff34f5daf3cda283f4a8d2b15999b6dafb076cdc848 236
+module meta meta.wasm sha256:b929c70bd3d587d43b166b0283bbc9419483c224430cd8c7e65a666dea3e8eeb 921 kind=0
+module fn fn.wasm sha256:9fd32bce6206046b782ba6f693932758bcc3e2db71b4e02b1d2fde0951449b26 425 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.serialize/register-coll-writer!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-coll-writer!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register a direct slab writer for a plain collection kind.\x0a   tag: :map, :set, :vec or :list. writer: (fn [sio serialize-elem coll] \xe2\x86\x92 header-off)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01tag"
+leaf meta 12 "\x01writer"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/coll-writers"
+leaf fn 1 "lookup-value"
+leaf fn 2 "assoc"
+leaf fn 3 "swap!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

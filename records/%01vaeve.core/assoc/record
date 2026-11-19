@@ -1,0 +1,25 @@
+vs-record 1
+name vaeve.core/assoc
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:b009917661f56a2399300c880262b973aa975ebbaa297e6c958346d4e91e5c64 642
+order 1002580
+module fn fn.wasm sha256:c7b47201ce2c3f53e0281a928394d166bb1dbd2728ef67a0f2c5102eea048631 1812 kind=1 arity=68
+leaf fn 0 "eve.core/IAssociative--vs-t--assoc"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call3"
+leaf fn 3 "eve.core/ISeqable--vs-t--seq"
+leaf fn 4 "vs.core/rt-ptab-call1"
+leaf fn 5 "seq?"
+leaf fn 6 "eve.core/host-seq"
+leaf fn 7 "next"
+leaf fn 8 "first"
+leaf fn 9 "second"
+leaf fn 10 "nnext"
+leaf fn 11 "assoc expects even number of arguments after map, found odd number."
+leaf fn 12 "\x02:eve.core/error"
+leaf fn 13 "\x02:odd-assoc-args"
+leaf fn 14 "zipmap"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-311a7d05b1a58334
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:ad4a5e36229d67d27ba468f0f0e6b9be1aea7f47387fc720699f59aaf5a7b4e2 121
+order 1010940
+module clo-311a7d05b1a58334 clo-311a7d05b1a58334.wasm sha256:89b5f59653ce669c125bbd369159df74dc87cd53625eccf60b28aa518bf6b42d 353 kind=1 cid=clo-311a7d05b1a58334 capc=1 argc=1 arity=66
+module clo-311a7d05b1a58334.1 clo-311a7d05b1a58334.1.wasm sha256:89b5f59653ce669c125bbd369159df74dc87cd53625eccf60b28aa518bf6b42d 353 kind=1 cid=clo-311a7d05b1a58334 capc=1 argc=1 arity=66
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

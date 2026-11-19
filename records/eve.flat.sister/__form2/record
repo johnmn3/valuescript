@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.sister/__form2
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:79913aee1c9d16285cf7b5eed5cf7e993a5946e0057443c02a4db7823e884067 3663
+module meta meta.wasm sha256:5ca01b82b404298bb043c9d5ce618acc22046bc8aaac0505ade18fd2cbacc307 1137 kind=0
+leaf meta 0 "eve.flat.sister/layout-fingerprint"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01layout-fingerprint"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The 64-bit layout fingerprint of a type: a hash over the type key and,\x0a   per field in declaration order, its name, class and hint \xe2\x80\x94 declaration\x0a   data only, so every process that defines the type derives the same\x0a   fingerprint for the same layout, and a changed layout (a field added,\x0a   dropped, reclassed or rehinted) derives a different one. FNV-1a over\x0a   the pr-str of that data."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-key"
+leaf meta 12 "\x01fields"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

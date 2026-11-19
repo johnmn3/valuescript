@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.array/EveArray-type-id
+eve.array/HEADER_SIZE
+eve.array/subtype->elem-shift
+eve.slab-io/alloc!
+eve.slab-io/write-i32!
+eve.slab-io/write-u16!
+eve.slab-io/write-u8!
+list
+vs.core/num-add
+vs.core/num-mul
+vs.core/num-shl
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

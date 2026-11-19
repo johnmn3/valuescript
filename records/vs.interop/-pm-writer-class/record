@@ -1,0 +1,27 @@
+vs-record 1
+name vs.interop/-pm-writer-class
+source src/vs/interop.vs
+span sha256:01cd69ee37fcf8761463920d0fb0af75f4c71b0214e1d7ec090026e60e94ccea 408
+module value value.wasm sha256:ce26bcf73a5f8897538f4e66926b38b693ef5f6bfe83b1425669eaf866dbfc4d 1020 kind=2
+leaf value 0 "vs.interop/-pm-writer-class"
+leaf value 1 "\x02:super"
+leaf value 2 "\x02:interfaces"
+leaf value 3 "\x02:methods"
+leaf value 4 "java.lang.Object"
+leaf value 5 "-writeStr"
+leaf value 6 "vs.interop/-pm-append"
+leaf value 7 "make-fn-value"
+leaf value 8 "write"
+leaf value 9 "vs.interop/-pm-write"
+leaf value 10 "append"
+leaf value 11 "clo-506aef7a72433f7a"
+leaf value 12 "toString"
+leaf value 13 "clo-9cb18682d26ce46f"
+leaf value 14 "flush"
+leaf value 15 "clo-fbc315dde97e9c86"
+leaf value 16 "close"
+leaf value 17 "vs.core/rt-kvmap-own"
+leaf value 18 "zipmap"
+leaf value 19 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

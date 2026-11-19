@@ -1,0 +1,38 @@
+vs-record 1
+name eve.codec/read-twos
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:5bdf79bce21484f89d4f6139807e0e5d8b6543a3f0be2b32f36936eebe3530ea 249
+module meta meta.wasm sha256:4a926c55d128dbfa8d14753c4065f058c18cd085d95c5dac70fce0f19a18cd24 852 kind=0
+module fn fn.wasm sha256:677f1351bfca5cf0bc33a824d83460ff1e2a8eb739c4998ba8c76f27908e4694 1591 kind=1 arity=66
+leaf meta 0 "eve.codec/read-twos"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-twos"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The integer at off \xe2\x80\x94 [len:u32LE][two's complement, big-endian] \xe2\x80\x94 and the\x0a   position after it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "aget"
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/num-band"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-shl"
+leaf fn 6 "vs.core/num-bor"
+leaf fn 7 "clo-9437760ca6c9b0ea"
+leaf fn 8 "range"
+leaf fn 9 "mapv"
+leaf fn 10 "eve.encoding/twos->integer"
+inline eve.codec/read-u32-le
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

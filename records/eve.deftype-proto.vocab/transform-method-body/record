@@ -1,0 +1,35 @@
+vs-record 1
+name eve.deftype-proto.vocab/transform-method-body
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:feeca017dedaf29018716f4cbb89acbe972310a036c708efd4595bdb767ed594 362
+module meta meta.wasm sha256:005e201b2e4fa56956d957f53e6d4aab246b01c648a5a8ea38c3f187596650cb 854 kind=0
+module fn fn.wasm sha256:84ec9452fc779958feabbba45a993faafa64a41845310a19b89e336cdf5820f4 828 kind=1 arity=67
+leaf meta 0 "eve.deftype-proto.vocab/transform-method-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.vocab"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01transform-method-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Wrap method body with field-read let-bindings and set! rewriting."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01body"
+leaf meta 12 "\x01fields"
+leaf meta 13 "\x01field-map"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.vocab/field-bindings"
+leaf fn 1 "clo-80a4fd70479a3017"
+leaf fn 2 "map"
+leaf fn 3 "empty?"
+leaf fn 4 "list"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x01let"
+leaf fn 7 "vec"
+leaf fn 8 "apply"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

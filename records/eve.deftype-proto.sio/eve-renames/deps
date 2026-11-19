@@ -1,0 +1,14 @@
+clojure.core/merge
+eve.deftype-proto.vocab/jvm-field-renames
+eve.deftype-proto.vocab/rename-syms
+get
+list
+mapv
+meta
+select-keys
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+with-meta

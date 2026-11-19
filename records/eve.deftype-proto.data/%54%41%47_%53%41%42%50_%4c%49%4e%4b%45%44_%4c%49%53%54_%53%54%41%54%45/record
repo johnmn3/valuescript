@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.data/TAG_SABP_LINKED_LIST_STATE
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:510fbb5a64f8a797ebf61ac514b0743dc18b14ead206693b2a917c558d07ca15 62
+module value value.wasm sha256:232a279b70240111366a5f23b90904c92cc1a92b991b1eea190d02e0773b1279 510 kind=2
+module meta meta.wasm sha256:a7b089702ac73a745b11e7de76dfb6a9bb99b45d6ebf7eaad4c3513ed35e614e 744 kind=0
+leaf value 0 "eve.deftype-proto.data/TAG_SABP_LINKED_LIST_STATE"
+leaf value 1 "eve/SabpListStateV1"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/TAG_SABP_LINKED_LIST_STATE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TAG_SABP_LINKED_LIST_STATE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

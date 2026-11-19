@@ -1,23 +1,27 @@
 vs-record 1
 name vs.core/prog--namespace--1
 source src/vs/core.vs
-span sha256:ca150af01bdad7c003c2f7e8049d4192af168f8037273264d6452f634002b78e 562
-module fn fn.wasm sha256:7483747955e34306ca5427d7846c2a8b4538d5302c7e836321a2b3e85342c45b 1973 kind=1
-leaf fn 0 "vs.core/rt-kw?"
-leaf fn 1 "vs.core/rt-kw-str"
-leaf fn 2 "vs.core/rt-strlen-gt?"
-leaf fn 3 "vs.core/rt-str-byte?"
-leaf fn 4 "vs.core/rt-ssub"
-leaf fn 5 "vs.core/rt-nil"
-leaf fn 6 "vs.core/rt-sym?"
-leaf fn 7 "vs.core/rt-nil?"
-leaf fn 8 "java.lang.NullPointerException"
-leaf fn 9 "vs.core/prog-h-throwable"
-leaf fn 10 "throw-error"
-leaf fn 11 "java.lang.ClassCastException"
-leaf fn 12 "namespace: not a symbol or keyword: "
-leaf fn 13 "vs.core/rt-str1"
-leaf fn 14 "vs.core/rt-scat"
+span sha256:eed39c7019f27ba2ed06d6c4eabdd28c638261bd3c760019c9aae4ba98aafaa3 785
+module fn fn.wasm sha256:5a1c61ef2c33115c30d88e8388d59892e91eb5b90f3afa8aea4ec71f6778c914 2180 kind=1
+leaf fn 0 "clojure.lang.Named"
+leaf fn 1 "getNamespace"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-kw?"
+leaf fn 5 "vs.core/rt-kw-str"
+leaf fn 6 "vs.core/rt-strlen-gt?"
+leaf fn 7 "vs.core/rt-str-byte?"
+leaf fn 8 "vs.core/rt-ssub"
+leaf fn 9 "vs.core/rt-nil"
+leaf fn 10 "vs.core/rt-sym?"
+leaf fn 11 "java.lang.NullPointerException"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "throw-error"
+leaf fn 14 "java.lang.ClassCastException"
+leaf fn 15 "namespace: not a symbol or keyword: "
+leaf fn 16 "vs.core/rt-str1"
+leaf fn 17 "vs.core/rt-scat"
+leaf fn 18 "vs.core/rt-call1"
 inline vs.core/prog-h-misc-bidx
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

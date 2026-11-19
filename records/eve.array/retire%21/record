@@ -1,0 +1,42 @@
+vs-record 1
+name eve.array/retire!
+source vendor/eve/src/eve/array.cljc
+span sha256:145807a4ff11c82fa749362ef1249a2c7afc0f432dcd3db436b75b86359b241a 284
+module meta meta.wasm sha256:5df1d46fdbb6c4ed0edaaec27cbf059c5a2eabbdf2f553e768ce92e054d2e360 787 kind=0
+module fn fn.wasm sha256:1936e773ddefd0f2fbb4e2e44e5e229149db73fbdc05b24b3e71757e88690d63 1196 kind=1 arity=65
+leaf meta 0 "eve.array/retire!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01retire!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Mark this array's slab block as retired for GC.\x0a   Call when replacing this array with a new version."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "some?"
+leaf fn 4 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 5 "vs.core/num-not-equals"
+leaf fn 6 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 7 "number?"
+leaf fn 8 "eve.slab-io/domains"
+leaf fn 9 "deref"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "mmap/i32"
+leaf fn 12 "nth"
+leaf fn 13 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-free!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.slab-io/free!
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

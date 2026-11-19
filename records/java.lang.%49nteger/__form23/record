@@ -1,0 +1,18 @@
+vs-record 1
+name java.lang.Integer/__form23
+source src/java/lang/Integer.vs
+span sha256:0327776769a771227a1ac679984299a9d08920dfb602cf705edfd14bef11f1aa 175
+module meta meta.wasm sha256:8de0a9375150eb41d1ddf41056cec6d8493b44352ef3618b30c2391b48337511 594 kind=0
+leaf meta 0 "java.lang.Integer"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Number"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.lang.Comparable"
+leaf meta 5 "\x02:ctor"
+leaf meta 6 "clo-50471534475a1a0c"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "vs.interop/register-class!"
+inline java.lang.Integer/parseInt
+inline java.lang.Number/number-arg!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Number/digit-chars
+source src/java/lang/Number.vs
+span sha256:3f6f57534e241eb00de87f70b5a857a9c1f6bf1abac959cdbbd0e4baa4e59a4e 56
+module value value.wasm sha256:a12d98f2c608a1d45b14e7e70f4793a964d6ad27a6b66b45dcef27c0bad8be40 506 kind=2
+leaf value 0 "java.lang.Number/digit-chars"
+leaf value 1 "0123456789abcdefghijklmnopqrstuvwxyz"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

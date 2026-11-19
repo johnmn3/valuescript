@@ -1,0 +1,30 @@
+vs-record 1
+name vs.core/prog--alter-meta!--&
+source src/vs/core.vs
+span sha256:22c4091ec6027fb5f7335a5f244286b4edd711817436f342fbd80a913f974650 312
+module fn fn.wasm sha256:2d1fcc0deb9347085aa6de5f270716d56202b771186a4cdd03f0403b3f2abf66 1834 kind=1
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "vs.core/rt-vcount"
+leaf fn 2 "vs.core/rt-vslice"
+leaf fn 3 "vs.core/rt-var?"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/prog-h-var-meta-swap!"
+leaf fn 6 "vs.core/-atom?"
+leaf fn 7 "vs.core/prog-h-atom-alter-meta!"
+leaf fn 8 "vs.core/prog-h-var-meta"
+leaf fn 9 "meta"
+leaf fn 10 "vs.core/rt-atom-meta-get"
+leaf fn 11 "vs.core/rt-var-get"
+leaf fn 12 "vs.core/rt-lazy?"
+leaf fn 13 "vs.core/prog--cons"
+leaf fn 14 "vs.core/prog-h-hof-lzapply"
+leaf fn 15 "vs.core/prog-h-hof-apply-eager"
+leaf fn 16 "vs.core/rt-var-meta!"
+leaf fn 17 "vs.core/prog-h-atom-meta-assoc!"
+leaf fn 18 "reset-meta!: not a reference"
+leaf fn 19 "throw-error"
+inline vs.core/prog--reset-meta!--2
+inline vs.core/prog-h-hof-apply
+inline vs.core/prog-h-ref-meta
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,39 +1,40 @@
 == fn
 vs-pos 1 relative
-337 2 -62 46 -62 74 vs.analyzer/accumulator-2
-341 2 1 24 1 37
+341 2 -3 27 -3 40
 350 2 1 20 1 110 or
-352 2 -2 88 -2 107
-380 2 -3 27 -3 40
-405 2 -2 88 -2 107
 439 2 1 49 1 65 vs.analyzer/lookup-macro
-499 2 -4 101 -4 120
-504 2 1 49 1 65 vs.analyzer/lookup-macro
+474 2 -8 17 -8 28
+479 2 1 49 1 65 vs.analyzer/lookup-macro
 538 2 1 43 1 66
-548 2 -62 46 -62 74 vs.analyzer/accumulator-2
-550 2 1 43 1 66
 593 2 1 38 1 67
-601 2 -9 76 -9 89
-656 2 -3 7 -3 26
-668 2 -9 76 -9 89
-671 2 1 38 1 67
-674 2 -10 45 -10 60
+603 2 -4 85 -4 100
+613 2 1 38 1 67
+631 2 -3 7 -3 26
+636 2 1 38 1 67
+674 2 0 7 0 31
+676 2 -1 7 -1 28
+686 2 -10 61 -10 70
+704 2 -4 68 -4 84
+755 2 -10 61 -10 70
+757 2 -1 7 -1 28
 763 2 1 68 1 90 vs.analyzer/special-form-name?
-781 2 -4 43 -4 56
-840 2 -4 57 -4 67
-851 2 -4 43 -4 56
-936 2 1 68 1 90 vs.analyzer/special-form-name?
-986 2 -9 7 -9 18
-1023 2 1 68 1 90 vs.analyzer/special-form-name?
-1071 2 -4 18 -4 29
-1079 2 1 68 1 90 vs.analyzer/special-form-name?
-1110 2 -4 7 -4 17
+815 2 -4 57 -4 67
+830 2 1 68 1 90 vs.analyzer/special-form-name?
+911 2 -4 43 -4 56
+916 2 1 68 1 90 vs.analyzer/special-form-name?
+994 2 -4 30 -4 42
+1002 2 -9 76 -9 89
+1009 2 1 68 1 90 vs.analyzer/special-form-name?
+1048 2 -4 18 -4 29
+1061 2 1 68 1 90 vs.analyzer/special-form-name?
+1087 2 -4 7 -4 17
+1096 2 1 68 1 90 vs.analyzer/special-form-name?
+1110 2 -4 3 0 32 or
 1115 2 1 68 1 90 vs.analyzer/special-form-name?
-1126 2 -4 3 0 32 or
-1139 2 1 68 1 90 vs.analyzer/special-form-name?
-1867 2 -10 45 -10 60
+1867 2 -1 7 -1 28
+1869 2 1 20 1 110 or
+1951 2 -1 7 -1 28
 1956 2 1 91 1 109
-1965 2 -10 45 -10 60
-1967 2 -2 88 -2 107
-1968 2 -62 46 -62 74 vs.analyzer/accumulator-2
-1972 0 0 0 0 0
+1965 2 -1 7 -1 28
+1967 2 1 20 1 110 or
+1968 0 0 0 0 0

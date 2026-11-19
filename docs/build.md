@@ -157,6 +157,41 @@ the core (their primitives, the `mmap/*` rows, are: D4). A program that names ei
 (`vs.eve-disk/named-atom`) needs no `require`: the launcher composes the module in front of it as a require would
 (`scripts/vs-wasm-leg`, THE DEFAULT MODULES), and a program that names neither composes nothing.
 
+**The vendored eve, and its version bump (specs/eve-surface/EVE-IN-LANDING-PLAN.md E6).** eve is VS's internal system,
+committed under `vendor/eve/` (its `src/`, `hosts.edn`, LICENSE, NOTICE and the adapter roots its `:vs` row names) and
+pinned per file by git blob id in `vendor/eve/PIN`; it is not a `deps.edn` dependency, and an `eve.*` namespace resolves
+only for a requirer inside VS's own trees (`scripts/vs-wasm-leg`, THE INTERNAL EVE — on the source path, `lib_path`, and
+on the artifact's, `missing_ns`). A bump, in order:
+
+1. Re-vendor from an eve checkout at the commit to pin: `python3 scripts/check-vendor-eve --from <eve checkout>` (it
+   copies the tree its `hosts.edn` `:vs` row names and rewrites `PIN`); then `python3 scripts/check-vendor-eve` must
+   read `VENDOR-EVE: OK`. `VS_EVE_ROOT=<eve checkout>` runs a program against an unvendored eve first, for eve work.
+2. Commit `vendor/eve/` and `PIN` together. Re-mint eve's records (`toolchain/eve-mint toolchain/eve-closure.txt
+   records`) in the same commit — THE SERVED STREAM (below) is built from them and refuses a stale one. Run the eve probes the
+   change names (`bin/vs run specs/eve-surface/probes/{mxp,at}.vs`, `specs/macro/probes/flat1.vs`).
+
+**eve vendored as records: THE SERVED STREAM (specs/eve-surface/EVE-IN-LANDING-PLAN.md E3/E4; `scripts/vs-wasm-leg`,
+THE SERVED STREAM).** eve's closure — `toolchain/eve-closure.txt`, 128 sources: eve's sources and adapters,
+`vs.interop`, the class files their Java spellings load — is vendored in `records/` beside the compiler's thirteen,
+minted once by `toolchain/eve-mint` (one source form a request through THE SESSION over the macro image, so each
+file's macros are live for the next; a top-level statement is a record named `<ns>/__form<j>`) and held by the
+provenance rule like every record (`records.py check`). It is PROGRAM code, not the builder's: a namespace the builder
+carries runs as a compiler member on the builder's own core, so the builder link skips eve's sources (`records.py
+linkstream`). A program takes it as a **record stream**: `toolchain/served-stream records` (`records.py evestream`)
+writes eve's records as one run — closure order, each source's records in form order — in seconds, compiling nothing,
+with a manifest under `${XDG_CACHE_HOME:-~/.cache}/vs-hosts/eve-stream/<key>/` (`files.sha256`, `namespaces`,
+`macros`, `forms`). The key is the records tree's git id, the closure list and `vendor/eve/PIN`; `files.sha256` catches
+an edit of any source, and a record whose span matches no form of its current source refuses the stream (re-mint).
+
+A program of VS's own trees whose require chain reaches a served `eve.*` namespace then composes none of the stream's
+sources, takes the compile it would take without eve, and links the stream as run 0 with its own runs numbered after it
+— the stream is closed under requires, so nothing in it needs a source that stays. A program that defines a macro of
+its own, or calls a served macro, is not served (an expansion needs the macro's fn in the running compiler): it
+composes eve's sources and compiles through THE SESSION as before. `VS_EVE_STREAM=0` is the A/B switch;
+`scripts/vs-wasm-leg --eve-stream [<file>]` prints the stream's state and whether a file's compile is served. The
+stream is this box's, built from the records by the first compile that needs it; it is not one of the nine landed
+files.
+
 **Landing a new artifact.** A corpus edit is planned as a landing: the by-form build run once over the merged tree.
 The steps, their prices and the landing's validation — the build's own checks plus the tests the change names, nothing
 appended — are `vs/docs/procedure.md` §3; this section only says what the tools do. There is no cut step (U4.4 (i)):

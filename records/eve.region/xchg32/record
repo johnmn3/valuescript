@@ -1,0 +1,28 @@
+vs-record 1
+name eve.region/xchg32
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:6a79ab035126e9350d86674a0f91aa9d5a35d0af1f9c02bf7d952580d82d634f 103
+module meta meta.wasm sha256:fc7b1c9e4d7ddae4a5b2a786467e13cb817de37fd8ea9a98b6887b0a613fd97d 707 kind=0
+module fn fn.wasm sha256:65103d0a6b2a6c21f3fec883a4db733a5dbdfb4a203fb1f564cc51d8ffb6766f 1068 kind=1 arity=66
+leaf meta 0 "eve.region/xchg32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.region"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01xchg32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01v"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "mmap/load-i32"
+leaf fn 2 "mmap/cas-i32!"
+leaf fn 3 "vs.core/num-equals"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

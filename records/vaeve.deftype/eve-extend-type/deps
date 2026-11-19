@@ -1,0 +1,8 @@
+clojure.core/merge
+eve.deftype.macros/eve-extend-type*
+eve.deftype/eve-extend-type
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn

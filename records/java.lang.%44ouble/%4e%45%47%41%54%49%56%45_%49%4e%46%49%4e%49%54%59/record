@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Double/NEGATIVE_INFINITY
+source src/java/lang/Double.vs
+span sha256:402833ec1f0b370a009f139ee11579a0076a27ccaee67554f548816318c8c0e8 47
+module value value.wasm sha256:6c124a65f3782f0c374488520acc774ed7bc8649c53a2d15b3cb8410edf43c39 548 kind=2
+leaf value 0 "java.lang.Double/NEGATIVE_INFINITY"
+leaf value 1 "vs.core/rt-dbl"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

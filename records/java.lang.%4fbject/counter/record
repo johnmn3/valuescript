@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Object/counter
+source src/java/lang/Object.vs
+span sha256:a3da1b6252dddce70f65014ba99f5b687298bee90de945865ce154856517078b 22
+module value value.wasm sha256:e44e94d3abe69e4b4dc356812067609aed3277ceb09c7f3bf72aa2f146f92e64 476 kind=2
+leaf value 0 "java.lang.Object/counter"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

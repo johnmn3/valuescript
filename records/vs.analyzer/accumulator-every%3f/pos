@@ -1,33 +1,24 @@
 == fn
 vs-pos 1 relative
-372 2 -52 9 -38 80 cond
-374 2 -60 14 -60 44
-376 2 -61 13 -61 37 vs.analyzer/wit-file-name
-404 2 -58 24 -58 54
-416 2 -61 13 -61 37 vs.analyzer/wit-file-name
-441 2 -52 9 -38 80 cond
-445 2 -57 18 -57 102 vs.analyzer/wit-parse-result
-452 2 -52 9 -38 80 cond
-454 2 -61 13 -61 37 vs.analyzer/wit-file-name
-459 2 -55 44 -55 62
-484 2 -56 16 -56 40 vs.analyzer/wit-parse-result
-509 2 -58 16 -57 103
-510 2 -59 18 -59 52 vs.analyzer/wit-at?
-511 2 -61 13 -61 37 vs.analyzer/wit-file-name
-513 2 -42 22 -42 58 vs.analyzer/accumulator-count
-530 2 -55 5 -38 82
-539 2 -61 3 -38 83
-552 2 -42 22 -42 58 vs.analyzer/accumulator-count
+372 2 -60 14 -60 44
+374 0 0 0 0 0
+376 2 -59 14 -56 41
+388 2 -61 3 -38 83
+398 2 -59 14 -56 41
+404 2 -55 5 -38 82
+429 2 -59 14 -56 41
+436 2 2 11 2 32 vs.analyzer/accumulator-count
 605 2 2 3 6 16
-607 2 3 5 6 15
+607 2 -49 66 -49 84 vs.analyzer/wit-parse-node
 618 2 4 11 4 18
 624 2 4 7 6 14
-626 2 -38 53 -38 71 vs.analyzer/wit-token-text
+626 2 -3 5 0 14
 628 2 5 16 5 30
-709 2 -38 53 -38 71 vs.analyzer/wit-token-text
-791 2 5 9 5 54
+709 2 -3 5 0 14
+791 2 -38 15 -38 78 vs.analyzer/wit-error
 793 2 5 39 5 46
-799 2 5 9 5 54
+799 2 -57 36 -57 54 vs.analyzer/wit-parse-node
+810 2 -38 15 -38 78 vs.analyzer/wit-error
 820 2 4 7 6 14
-830 2 3 5 6 15
+830 2 -49 66 -49 84 vs.analyzer/wit-parse-node
 831 0 0 0 0 0

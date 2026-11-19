@@ -2,11 +2,11 @@
 vs-pos 1 relative
 345 2 2 12 2 28 vs.core/prog-h-ns-of
 361 2 2 3 27 19
-363 2 -2 34 -2 95
+363 2 3 9 3 30
 457 2 3 5 27 18
 459 2 4 7 4 16
 466 2 3 5 27 18
-467 2 -8 12 -8 24 vs.core/prog-h-ns-get
+467 2 5 16 5 45 vs.core/prog-h-ns-get
 736 2 5 7 27 17
 738 2 6 16 6 44 vs.core/prog-h-ns-get
 1007 2 5 7 27 17

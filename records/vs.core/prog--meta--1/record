@@ -1,22 +1,26 @@
 vs-record 1
 name vs.core/prog--meta--1
 source src/vs/core.vs
-span sha256:b188eaccf432b93574b30f3709e924dbd197809ab489b643977961b2648bf29c 231
-module fn fn.wasm sha256:04281133ea92e7771001785f4d96134a27d952d9223b7c4afb4c2b3823868e55 1508 kind=1
-leaf fn 0 "vs.core/rt-kroot?"
-leaf fn 1 "vs.core/rt-root-meta"
-leaf fn 2 "vs.core/rt-var?"
-leaf fn 3 "vs.core/prog-h-var-meta"
-leaf fn 4 "vs.core/-atom?"
-leaf fn 5 "meta"
-leaf fn 6 "vs.core/rt-atom-meta-get"
-leaf fn 7 "vs.core/rt-sym?"
-leaf fn 8 "vs.core/rt-fn?"
-leaf fn 9 "vs.core/rt-klist?"
-leaf fn 10 "vs.core/rt-seqview?"
-leaf fn 11 "vs.core/rt-lazy?"
-leaf fn 12 "vs.core/rt-side-get"
-leaf fn 13 "vs.core/rt-nil"
+span sha256:7e28fbdb77db70bf9a6ebe9d3db4b37a203597170e7a4ebcff267cba2b5211f8 438
+module fn fn.wasm sha256:4082e2fd764d2c3bd1b30620b7c3654a99f737250d2bf2e55bec2a4e9660d08a 1720 kind=1
+leaf fn 0 "clojure.lang.IMeta"
+leaf fn 1 "meta"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-kroot?"
+leaf fn 5 "vs.core/rt-root-meta"
+leaf fn 6 "vs.core/rt-var?"
+leaf fn 7 "vs.core/prog-h-var-meta"
+leaf fn 8 "vs.core/-atom?"
+leaf fn 9 "vs.core/rt-atom-meta-get"
+leaf fn 10 "vs.core/rt-sym?"
+leaf fn 11 "vs.core/rt-fn?"
+leaf fn 12 "vs.core/rt-klist?"
+leaf fn 13 "vs.core/rt-seqview?"
+leaf fn 14 "vs.core/rt-lazy?"
+leaf fn 15 "vs.core/rt-side-get"
+leaf fn 16 "vs.core/rt-nil"
+leaf fn 17 "vs.core/rt-call1"
 inline vs.core/prog-h-meta-side?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+vs-record 1
+name clojure.lang.PersistentVector/__form8
+source src/clojure/lang/PersistentVector.vs
+span sha256:d28c8be4d8a445c38f4fceee2b07a73b75efd9b1006dc2afedfcab1c4ec30171 38
+module meta meta.wasm sha256:f4d70dda5296a9ab21a0424b896d4538e367ebad48b1d2898d40162ac044bc69 399 kind=0
+leaf meta 0 "clojure.lang.ILookup"
+leaf meta 1 "clojure.lang.PersistentVector/interface!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

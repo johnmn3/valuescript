@@ -19,18 +19,18 @@ vs-pos 1 relative
 561 2 5 45 5 70 vs.wasm.encode/item
 1005 2 5 24 8 70
 1007 2 6 26 8 69
-1009 2 6 42 6 58
+1009 2 -2 30 -2 72
 1021 2 6 35 7 117 vs.wasm.encode/bcat
 1030 2 6 71 6 83 vs.wasm.encode/qual
-1053 2 6 59 6 84
+1053 2 -1 73 -1 85 vs.wasm.encode/qual
 1060 2 6 35 7 117 vs.wasm.encode/bcat
 1069 2 6 85 6 103 vs.wasm.encode/od-byte-str
 1106 2 6 35 7 117 vs.wasm.encode/bcat
 1115 2 7 59 7 74 vs.wasm.encode/global-type
-1680 2 7 55 7 75 vs.wasm.encode/vt
-2221 2 -1 20 -1 88 vs.wasm.encode/od-byte-str
+1680 2 -4 18 -1 89 vs.wasm.encode/vt
+2221 2 -5 63 -5 87 vs.wasm.encode/od-byte-str
 2258 2 6 35 7 117 vs.wasm.encode/bcat
-2267 2 7 94 7 109 vs.wasm.encode/global-mut?
+2267 2 -9 58 -9 67 vs.wasm.encode/global-mut?
 2618 2 7 90 7 114
 2626 2 7 77 7 115 vs.wasm.encode/od-byte-str
 2665 2 6 35 7 117 vs.wasm.encode/bcat

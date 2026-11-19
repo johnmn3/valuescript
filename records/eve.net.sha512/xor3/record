@@ -1,0 +1,32 @@
+vs-record 1
+name eve.net.sha512/xor3
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
+span sha256:a4f72377b2256814c3659f2405f9ef76610eaeaa8f39ce10e0c20b7142802c42 42
+module meta meta.wasm sha256:3861987ad8311fae84c8a6d68341bf83272f8eb49bbb1b20fd0c098bedb95aea 727 kind=0
+module fn fn.wasm sha256:9e7530354d3c8b5c30071fad63918ca332b63dc2469c619e737c37f00a5c2dc3 726 kind=1 arity=67
+leaf meta 0 "eve.net.sha512/xor3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha512"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01xor3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-bxor"
+leaf fn 2 "eve.net.u64/TWO32"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-mod"
+leaf fn 5 "identity"
+inline eve.net.u64/xor
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

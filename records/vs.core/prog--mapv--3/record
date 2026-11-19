@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog--mapv--3
 source src/vs/core.vs
 span sha256:57c59d0b0c2ccde1ca803587ef6dec10cdc35d88c41a8496f8e97d6fb6788d4f 72
-module fn fn.wasm sha256:768744f136fa6ade795de4d81f8b54fd572136ec3aa15fb85a5b4cb7a5ae26aa 413 kind=1
-leaf fn 0 "vs.core/prog-h-hof-lzmap2"
+module fn fn.wasm sha256:80a90b684c828d2ebacc37b4666d657837d9ce47f387125cd1cf50acb7ecfb60 408 kind=1
+leaf fn 0 "vs.core/prog--map--3"
 leaf fn 1 "vs.core/rt-items"
 leaf fn 2 "vs.core/rt-accvec"
-inline vs.core/prog--map--3
 layout none
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

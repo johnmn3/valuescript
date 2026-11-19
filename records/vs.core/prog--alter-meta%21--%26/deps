@@ -1,0 +1,12 @@
+vs.core/-atom?
+vs.core/prog--reset-meta!--2
+vs.core/prog-h-atom-alter-meta!
+vs.core/prog-h-hof-apply
+vs.core/prog-h-ref-meta
+vs.core/prog-h-var-meta-swap!
+vs.core/rt-nil
+vs.core/rt-seqat
+vs.core/rt-var?
+vs.core/rt-vcount
+vs.core/rt-vslice
+vs.macros/defn-core

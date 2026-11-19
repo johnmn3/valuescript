@@ -1,6 +1,2 @@
-=
-type-byte
-vs.core/coll-pop-rest
-vs.core/list-pop-arm
-vs.core/vector-pop-arm
+vs.core/prog--pop--1
 vs.macros/defn-core

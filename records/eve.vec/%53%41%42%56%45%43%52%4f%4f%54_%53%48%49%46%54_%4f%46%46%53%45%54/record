@@ -1,0 +1,22 @@
+vs-record 1
+name eve.vec/SABVECROOT_SHIFT_OFFSET
+source vendor/eve/src/eve/vec.cljc
+span sha256:ccb0217c9457d1c9d744c44ccf30e9ee330b8013923d619f81e4b7da5eea1fd4 39
+module value value.wasm sha256:aec9b08a2fdedce7d30f1d55745b6f4882060a1632771b262674c8d532a19e14 469 kind=2
+module meta meta.wasm sha256:fefab902f16479fbfed54037260d7ee51a115eff56b7e5cfffa4f22370e556e9 708 kind=0
+leaf value 0 "eve.vec/SABVECROOT_SHIFT_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.vec/SABVECROOT_SHIFT_OFFSET"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01SABVECROOT_SHIFT_OFFSET"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,32 +1,33 @@
 vs-record 1
 name vs.analyzer/vs-analyze-defmacro
 source src/vs/analyzer.vs
-span sha256:97a13963b46665a2de07963a957389831f45df910867fa584c26eeef975aa987 1589
-module fn fn.wasm sha256:ce29fda7585b6b2d4bbf0cc936cc2a3cb94c6afdf51d3bfe3d8c0fea4864a8bd 1573 kind=1
-leaf fn 0 "vs.analyzer/def-meta-kind"
+span sha256:3b748f77a8f5b705f1e2bb0bfe3866e8f23d4ebeb25dea87fe6c5cf0b6e7dae7 1706
+module fn fn.wasm sha256:0ac47dd723e73743eb6d2517907817c43ca1a621a5d2b16c429b09302242972f 1623 kind=1
+leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "vs.analyzer/def-meta-form"
-leaf fn 4 "vs.analyzer-scope/nsc-name"
-leaf fn 5 "vs.analyzer-scope/nsc-lang?"
-leaf fn 6 "defn"
-leaf fn 7 "reset!"
-leaf fn 8 "merge"
-leaf fn 9 "clojure.core"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "vs.analyzer/defn-meta-form"
-leaf fn 12 "macro"
-leaf fn 13 "vs.analyzer/accumulator-2"
-leaf fn 14 "vs.analyzer/reader-map"
-leaf fn 15 "vs.analyzer/accumulator-3"
-leaf fn 16 "vs.analyzer/make-list"
-leaf fn 17 "do"
-leaf fn 18 "vs.analyzer/mx-defmacro!"
-leaf fn 19 "js-nth"
-leaf fn 20 "var"
-leaf fn 21 "vs.analyzer/accumulator-4"
-leaf fn 22 "vs.analyzer/vs-analyze"
+leaf fn 2 "reset!"
+leaf fn 3 "vs.analyzer/def-meta-kind"
+leaf fn 4 "deref"
+leaf fn 5 "vs.analyzer/def-meta-form"
+leaf fn 6 "vs.analyzer-scope/nsc-name"
+leaf fn 7 "vs.analyzer-scope/nsc-lang?"
+leaf fn 8 "defn"
+leaf fn 9 "merge"
+leaf fn 10 "clojure.core"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.analyzer/defn-meta-form"
+leaf fn 13 "macro"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/reader-map"
+leaf fn 16 "vs.analyzer/accumulator-3"
+leaf fn 17 "vs.analyzer/make-list"
+leaf fn 18 "do"
+leaf fn 19 "vs.analyzer/mx-defmacro!"
+leaf fn 20 "js-nth"
+leaf fn 21 "var"
+leaf fn 22 "vs.analyzer/accumulator-4"
+leaf fn 23 "vs.analyzer/vs-analyze"
 inline vs.analyzer/kw-map-form
 inline vs.analyzer/user-def-meta?
 layout value
-minter 690665cd560eb7244311fe0df3a8bd0113877577de4361f444d60ba7109ed43b cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

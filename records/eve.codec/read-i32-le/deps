@@ -1,0 +1,13 @@
+clojure.core/merge
+eve.codec/read-u32-le
+eve.host/long
+list
+vs.core/num-ge
+vs.core/num-long
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-lng-bits
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

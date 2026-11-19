@@ -1,0 +1,21 @@
+vs-record 1
+name clo-1c11c18c29fa803d
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
+order 1010829
+module clo-1c11c18c29fa803d clo-1c11c18c29fa803d.wasm sha256:955bfb4fd058ad86a9e46cdf025a56cc71e7c46ad3e8e2c1e6789bbea878be66 702 kind=1 cid=clo-1c11c18c29fa803d capc=2 argc=0 arity=66
+leaf clo-1c11c18c29fa803d 0 "\x01containsKey"
+leaf clo-1c11c18c29fa803d 1 "\x01this"
+leaf clo-1c11c18c29fa803d 2 "\x01k"
+leaf clo-1c11c18c29fa803d 3 "\x01clojure.lang.IPersistentVector"
+leaf clo-1c11c18c29fa803d 4 "\x01and"
+leaf clo-1c11c18c29fa803d 5 "\x01integer?"
+leaf clo-1c11c18c29fa803d 6 "list"
+leaf clo-1c11c18c29fa803d 7 "\x01<"
+leaf clo-1c11c18c29fa803d 8 "\x01long"
+leaf clo-1c11c18c29fa803d 9 "\x01.count"
+leaf clo-1c11c18c29fa803d 10 "\x01not"
+leaf clo-1c11c18c29fa803d 11 "\x01identical?"
+leaf clo-1c11c18c29fa803d 12 "\x01.valAt"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

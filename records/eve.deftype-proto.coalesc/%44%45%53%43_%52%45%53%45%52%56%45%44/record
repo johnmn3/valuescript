@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.coalesc/DESC_RESERVED
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:9901e8f50e3d1a9c961d41c33c9995b365010038f2642463f04f6b2eeb0af2bd 29
+module value value.wasm sha256:d743d8242dd1bc244b874a93a92cf53009cf25c69bc67c507195a6a77d16aa28 477 kind=2
+module meta meta.wasm sha256:a6615bf22b340d3819d3f86130dc9d118bd867c438c179344ec3fb7238f3e836 724 kind=0
+leaf value 0 "eve.deftype-proto.coalesc/DESC_RESERVED"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.coalesc/DESC_RESERVED"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01DESC_RESERVED"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

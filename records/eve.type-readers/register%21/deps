@@ -1,0 +1,15 @@
+alter-var-root
+assoc
+clojure.core/merge
+eve.deftype.registry/register-type!
+hash-map
+list
+resolve
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.core/rt-var-of-root
+vs.macros/defn-core
+vs.macros/when-core
+vs.macros/when-let-core

@@ -1,0 +1,13 @@
+vs-record 1
+name eve.deftype-proto.data/SLAB_SIZES
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:03597cbf339a9f36d6fcf58fa32839eef34ae1e4b510e0a4179384361d806f6f 43
+module value value.wasm sha256:a34b2a93abfc31abaadcf652703e9c4433891f9a5f1cd4afbdb7e69e26ee8f5a 516 kind=2
+module meta meta.wasm sha256:00e3daaee6353c7c48921e8a1009d053a5545e08e92d6fdbccd6bab686e32367 498 kind=0
+leaf value 0 "eve.deftype-proto.data/SLAB_SIZES"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/SLAB_SIZES"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

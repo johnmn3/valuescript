@@ -1,0 +1,49 @@
+vs-record 1
+name eve.coll/pr-sequential-writer
+source vendor/eve/src/eve/coll.cljc
+span sha256:f5c2275e5968e242d1d8bb929235350b66b9440ea5117900e4da9133e772db2b 577
+module meta meta.wasm sha256:e3b9ccc367bef4c882cb39aaf2713c0cde1922dbe153c4137778a44c2bafdaf2 966 kind=0
+module fn fn.wasm sha256:5a2144278cc9c2c366f1709f66babdfeb1dcf39ebc3407b2f5713eba336affb9 2328 kind=1 arity=71
+leaf meta 0 "eve.coll/pr-sequential-writer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.coll"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pr-sequential-writer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Writes coll's elements between begin and end, sep between them, each by\x0a   (print-one x writer opts); *print-length* elides the rest."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01writer"
+leaf meta 12 "\x01print-one"
+leaf meta 13 "\x01begin"
+leaf meta 14 "\x01sep"
+leaf meta 15 "\x01end"
+leaf meta 16 "\x01opts"
+leaf meta 17 "\x01coll"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "write"
+leaf fn 1 "str"
+leaf fn 2 "vs.interop/invoke"
+leaf fn 3 "eve.core/ISeqable--vs-t--seq"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-ptab-call1"
+leaf fn 6 "seq?"
+leaf fn 7 "eve.core/host-seq"
+leaf fn 8 "*print-length*"
+leaf fn 9 "vs.core/rt-dyn"
+leaf fn 10 "vs.core/num-zero?"
+leaf fn 11 "..."
+leaf fn 12 "first"
+leaf fn 13 "next"
+leaf fn 14 "vs.core/num-dec"
+inline eve.core/-write
+inline eve.core/first
+inline eve.core/next
+inline eve.core/seq
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

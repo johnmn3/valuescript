@@ -1,0 +1,15 @@
+clojure.core/merge
+eve.encoding/cache-get
+eve.encoding/cache-put!
+eve.hamt-util/portable-hash-bytes
+eve.map/KEY-MEMO-MAX
+eve.map/key-memo
+eve.map/serialize-key-bytes
+keyword?
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,14 @@
+clojure.core/merge
+clojure.core/nth
+eve.array/int32-array
+eve.obj.impl/->ObjArray
+eve.obj.impl/->schema
+get
+into
+list
+map
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

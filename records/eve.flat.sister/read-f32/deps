@@ -1,0 +1,11 @@
+clojure.core/merge
+eve.flat-io/chunk
+eve.flat-io/f32
+eve.slab-io/read-bytes
+float
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

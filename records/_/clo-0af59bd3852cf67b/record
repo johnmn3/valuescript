@@ -1,0 +1,19 @@
+vs-record 1
+name clo-0af59bd3852cf67b
+source vendor/eve/src/eve/atom.cljc
+span sha256:730a5fef223eb8e9511700b8979f795078d7e55b3763bab67b4d3047332ddb55 1319
+order 1010622
+module clo-0af59bd3852cf67b clo-0af59bd3852cf67b.wasm sha256:15aaa794bd7df433e70d67efae92e99c0c4475ca753507835ff4ae3f7633c6c3 802 kind=1 cid=clo-0af59bd3852cf67b capc=1 argc=1 arity=66
+leaf clo-0af59bd3852cf67b 0 "map?"
+leaf clo-0af59bd3852cf67b 1 "Eve tagged type expects a field map"
+leaf clo-0af59bd3852cf67b 2 "\x02:tag"
+leaf clo-0af59bd3852cf67b 3 "\x01eve.atom\x00MmapAtomDomain"
+leaf clo-0af59bd3852cf67b 4 "\x02:value"
+leaf clo-0af59bd3852cf67b 5 "vs.core/rt-kvmap-own"
+leaf clo-0af59bd3852cf67b 6 "ex-info"
+leaf clo-0af59bd3852cf67b 7 "throw-error"
+leaf clo-0af59bd3852cf67b 8 "\x02:domain-state"
+leaf clo-0af59bd3852cf67b 9 "get"
+leaf clo-0af59bd3852cf67b 10 "\x02:registry-cache"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

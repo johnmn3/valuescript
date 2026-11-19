@@ -1,0 +1,60 @@
+vs-record 1
+name eve.core/rseq
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:58c2083857e8d167f4eda0f01edeaca46ef9be45c7ec800b93620b8f56ad82d5 37
+module meta meta.wasm sha256:64bd6366c611d0f3bc5a26545cb6fcfad894cdaa58a61b21d4577694cdd8344f 622 kind=0
+module value value.wasm sha256:125667d6d39818db7d242be8f1b1215aee5a0857f10948ef07aebb75d3c3ed95 387 kind=2
+module meta.1 meta.1.wasm sha256:676373f7c9a8f4c14a884a242234a5e4227567bbf581f4ac2bb061baec83e4d1 597 kind=0
+module fn fn.wasm sha256:7b0e07da5145046aece1823093c44e681b13f964ed6ae6c59db7842a6436fc34 858 kind=1 arity=65
+module clo-5ef7de846a6b08d3 clo-5ef7de846a6b08d3.wasm sha256:2d9036d0a47ccbbe4a71089fe572b2384dfe9edac262a02f9fd3c94d732a09c0 1014 kind=1 cid=clo-5ef7de846a6b08d3 capc=0 argc=2 arity=66
+module clo-c029e6c802b21abf clo-c029e6c802b21abf.wasm sha256:896010e1e63c7f97e97b8f86a824fef34f6dfb8002878f49f7b56660edaa2b0a 528 kind=1 cid=clo-c029e6c802b21abf capc=0 argc=1 arity=65
+leaf meta 0 "eve.core/rseq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rseq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.core/rseq"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.core/rseq"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01rseq"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.core/IReversible--vs-t--rseq"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "eve.core/ISeqable--vs-t--seq"
+leaf fn 4 "seq?"
+leaf fn 5 "eve.core/host-seq"
+leaf clo-5ef7de846a6b08d3 0 "nth"
+leaf clo-5ef7de846a6b08d3 1 "eve.net.ed25519/P"
+leaf clo-5ef7de846a6b08d3 2 "lookup-value"
+leaf clo-5ef7de846a6b08d3 3 "vs.core/num-sub"
+leaf clo-5ef7de846a6b08d3 4 "vs.core/num-mod"
+leaf clo-5ef7de846a6b08d3 5 "vs.core/num-quot"
+leaf clo-5ef7de846a6b08d3 6 "vs.core/num-lt"
+leaf clo-5ef7de846a6b08d3 7 "vs.core/num-inc"
+leaf clo-5ef7de846a6b08d3 8 "conj"
+leaf clo-5ef7de846a6b08d3 9 "eve.net.ed25519/select"
+leaf clo-c029e6c802b21abf 0 "vs.core/num-mod"
+leaf clo-c029e6c802b21abf 1 "vs.core/num-sub"
+leaf clo-c029e6c802b21abf 2 "vs.core/num-quot"
+inline eve.core/-rseq
+inline eve.core/seq
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,16 @@
+==
+clojure.core/merge
+eve.core/count
+eve.core/seq
+eve.hamt-util/portable-hash-bytes
+eve.set/eve-set?
+eve.set/hamt-find
+eve.set/serialize-val-bytes
+every?
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core

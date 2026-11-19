@@ -1,0 +1,14 @@
+vs-record 1
+name java.lang.String/char-array?
+source src/java/lang/String.vs
+span sha256:24f215682102082efb6d5ed3d87d78995e70bdae79a7f891a4cb814c1136c61a 210
+order 1007515
+module fn fn.wasm sha256:b2601964b7e87ca81f4a90484b5afdb33ed52fa64eff26e283b648d806d747ee 632 kind=1 arity=65
+leaf fn 0 "vector?"
+leaf fn 1 "char?"
+leaf fn 2 "lookup-value"
+leaf fn 3 "every?"
+leaf fn 4 "vs.core/rt-arr-kind"
+leaf fn 5 "values-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,29 @@
+vs-record 1
+name java.lang.Character/isSpaceChar
+source src/java/lang/Character.vs
+span sha256:d95dc86e69934edeac71ea591d3927f8054583f92093438e2e58077d44162bab 55
+order 1006957
+module fn fn.wasm sha256:bda9055a07fad266c7ce746fa12069e9e3bef8c46bff5b7727bc39f66a068f59 1674 kind=1 arity=65
+leaf fn 0 "char?"
+leaf fn 1 "int"
+leaf fn 2 "string?"
+leaf fn 3 "number?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.NullPointerException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "class "
+leaf fn 11 "vs.interop/class-name-of"
+leaf fn 12 " cannot be cast to class java.lang.Character"
+leaf fn 13 "str"
+leaf fn 14 "java.lang.ClassCastException"
+leaf fn 15 "java.lang.Character/space-ranges"
+leaf fn 16 "lookup-value"
+leaf fn 17 "count"
+leaf fn 18 "nth"
+leaf fn 19 "greater-or-equal"
+leaf fn 20 "less-or-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

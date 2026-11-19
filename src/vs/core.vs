@@ -233,6 +233,7 @@
 (declare prog-h-jnum-str prog-h-kv-entry prog-h-kv-zip prog-h-lift-ns prog-h-lzchunked? prog-h-lzitems)
 (declare prog-h-lzixc prog-h-lzpartpad prog-h-lzrange prog-h-map-conj-seq prog-h-misc-bidx prog-h-misc-form-val)
 (declare prog-h-misc-join prog-h-misc-last-slash prog-h-ns-intern! prog-h-nth-method prog-h-nth-unsupported prog-h-nth-unsupported?)
+(declare prog-h-iface-method prog-h-implements?)
 (declare prog-h-num-cast prog-h-pa-cap prog-h-pa-long prog-h-pcalls-of prog-h-place prog-h-place-swap!)
 (declare prog-h-pm-call prog-h-pp-deep? prog-h-pp-map-entries prog-h-pr-install! prog-h-pr-join prog-h-pr-join0)
 (declare prog-h-pr-object0 prog-h-pr-reader-obj prog-h-pred-uvec? prog-h-print-text? prog-h-promise-cell prog-h-promise-val)
@@ -603,19 +604,17 @@
       true
       (any-ref? ks (+ i 1)))))
 
+(declare prog--assoc--3 prog--pop--1)
+;; THE VARIADIC MEMBERS vs-disj · vs-dissoc · vs-assoc · vs-pop (the bake's value-stub-members: a call the analyzer
+;; lowers by its tail's `vs-` member — THE SESSION's exec posture, THE INLINER off, lowers (disj s k1 k2 …) here) fold
+;; the live per-key ops: prog--disj--2, prog--dissoc--2, prog--assoc--3, prog--pop--1. MEASURED before
+;; (EVE-IN-LANDING-PLAN E1, specs/eve-surface/probes/r5c.vs): their VSv1 bodies called arms this tree declares and never
+;; defines (set-disj-arm, disj-fallback, am-assoc-arm, assoc-slab-arm, assoc-fallback, hm-dissoc-arm, dissoc-fallback,
+;; vector-pop-arm, list-pop-arm), and a macro's (disj (set (keys m)) :a … :k) — eve's parse-field — tripped THE SESSION
+;; `E … vs.core/set-disj-arm`; the shipped :direct compile of the same call answered through prog--disj--&.
 (defn vs-disj [coll & ks]
-  ;; A set (0xEE): a Ref arg takes the deep-equality rebuild
-  ;; (`set-disj-deep` via `vs-equal`); a primitive-only disj takes the
-  ;; native `set-disj-arm`, falling to `disj-fallback` when that answers
-  ;; nil. Every other coll → `disj-fallback`.
-  (if (= (type-byte coll) 238)
-    (if (any-ref? ks 0)
-      (set-disj-deep coll ks 0)
-      (let [res (set-disj-arm coll ks)]
-        (if (nil? res)
-          (apply disj-fallback coll ks)
-          res)))
-    (apply disj-fallback coll ks)))
+  (loop [c coll s (prog--seq ks)]
+    (if (rt-nil? s) c (recur (prog--disj--2 c (prog--first s)) (prog--next s)))))
 
 ;; ── assoc / dissoc / update family ──────────────────────────
 ;;
@@ -649,20 +648,9 @@
                        kvs (+ i 2))))
 
 (defn vs-assoc [coll k v & kvs]
-  ;; One kv pair → `-c2-assoc3`. With rest kvs: an ArrayMap (0x16)
-  ;; takes `am-assoc-arm` (promote-at-9: below 8 entries the map stays
-  ;; 0x16, the 9th entry promotes to a 0xED HAMT) and folds the rest
-  ;; through `array-map-assoc-rest`, so a mid-fold promotion is
-  ;; honored; any other coll takes `assoc-slab-arm`, falling to
-  ;; `assoc-fallback` when that answers nil.
-  (if (= (alength kvs) 0)
-    (-c2-assoc3 coll k v)
-    (if (= (type-byte coll) 22)
-      (array-map-assoc-rest (am-assoc-arm coll k v) kvs 0)
-      (let [res (assoc-slab-arm coll k v kvs)]
-        (if (nil? res)
-          (apply assoc-fallback coll k v kvs)
-          res)))))
+  ;; one kv pair, then each further pair (THE VARIADIC MEMBERS, above vs-disj)
+  (loop [c (prog--assoc--3 coll k v) s (prog--seq kvs)]
+    (if (rt-nil? s) c (recur (prog--assoc--3 c (prog--first s) (prog--first (prog--next s))) (prog--next (prog--next s))))))
 
 ;; ── ArrayMap (0x16) fold helper for `vs-dissoc`. Folds the remaining
 ;; keys (the rest array `ks`) off an AM accumulator via `am-dissoc-arm`
@@ -674,24 +662,9 @@
     (array-map-dissoc-rest (am-dissoc-arm m (aget ks i)) ks (+ i 1))))
 
 (defn vs-dissoc [coll & ks]
-  ;; An ArrayMap (0x16) folds keys via `am-dissoc-arm` (AM stays AM,
-  ;; down to empty). A HAMT (0xED) takes `hm-dissoc-arm`, which demotes
-  ;; below 9 entries back to 0x16. Everything else → `dissoc-fallback`.
-  ;; The HAMT arm is nil-guarded: `hm-dissoc-arm` answers nil/undefined
-  ;; on a key it does not support, the same "fall back" signal
-  ;; `assoc-slab-arm` uses (safe because the fallback re-runs from the
-  ;; ORIGINAL persistent coll). A HAMT dissoc never legitimately yields
-  ;; nil (it always answers a Ref), so the guard cannot swallow a real
-  ;; result.
-  (let [tb (type-byte coll)]
-    (if (= tb 22)
-      (array-map-dissoc-rest coll ks 0)
-      (if (= tb 237)
-        (let [res (hm-dissoc-arm coll ks)]
-          (if (nil? res)
-            (apply dissoc-fallback coll ks)
-            res))
-        (apply dissoc-fallback coll ks)))))
+  ;; each key in turn (THE VARIADIC MEMBERS, above vs-disj)
+  (loop [c coll s (prog--seq ks)]
+    (if (rt-nil? s) c (recur (prog--dissoc--2 c (prog--first s)) (prog--next s)))))
 
 (defn vs-update [coll k f & args]
   ;; `(assoc coll k (apply f old args))`. An ArrayMap (0x16) reads
@@ -1705,13 +1678,8 @@
           (coll-peek-rest coll))))))
 
 (defn vs-pop [coll]
-  ;; Vector drop-last and list rest arms (incl. the empty-pop
-  ;; throws); every other rep → `coll-pop-rest`.
-  ;;
-  (let [tb (type-byte coll)]
-    (if (= tb 18) (vector-pop-arm coll)
-      (if (= tb 19) (list-pop-arm coll)
-        (coll-pop-rest coll)))))
+  ;; Clojure's pop (THE VARIADIC MEMBERS, above vs-disj): the vector / list / queue arms and the empty-pop throws
+  (prog--pop--1 coll))
 
 (defn vs-rest [coll]
   ;; `rest` is "possibly empty, never nil". A seq node or a lazy
@@ -4194,7 +4162,12 @@
        (if (= tb 22) (if (__vs-amContains coll k) (__vs-amGetArm coll k) not-found)
          (if (= tb 18) (vector-get-arm coll k not-found)
            (if (= tb 238) (__vs-setGetArm coll k not-found)
-             (if (= tb 26) (struct-get-arm coll k not-found)
+             ;; a fixed-layout deftype instance: its ILookup valAt when its class has one (Clojure's RT.get), else its field
+             ;; (struct-get-arm). Every internal reader routes here — get-in, update, select-keys, destructuring. MEASURED
+             ;; before (2026-11-18, the matrix): (get-in {:x h} [:x :a]) nil and (update h :a inc) threw for a map deftype
+             ;; whose (get h :a) answered 1. A field read never comes here: (.-f x) is prog-h-dot-get (analyzer.vs)
+             (if (= tb 26) (let [f (prog-h-iface-method coll "clojure.lang.ILookup" "valAt")]
+                             (if (rt-nil? f) (struct-get-arm coll k not-found) (rt-call3 f coll k not-found)))
                (coll-get-rest coll k not-found))))))))
 
 ;; a delayed carrier / cell walks its index: a linked program's 2-arg `nth` lands HERE (the link aliases the
@@ -5890,7 +5863,28 @@
         "clojure.lang.PersistentArrayMap$Seq"
         "clojure.lang.PersistentHashMap$NodeSeq"))))
 
+
+;; THE CLOJURE VIEW OF A JAVA COLLECTION (the macro lane, 2026-11-17): a java.util shim instance — vs.interop's object,
+;; a map carrying :vs-type — seqs, counts and reduces as the JVM's collection does: a Map its entries, a Collection its
+;; elements. java.util.AbstractCollection sets the hook " vs-jview" (its -items, for a shim with toArray / entrySet), so
+;; a program that names no java.util class pays one map test at these entries and nothing more. MEASURED before (the
+;; shipped builder, no macros): (sort (map (fn [e] [(key e) (val e)]) (doto (HashMap.) (.put :a 1)))) walked the shim's
+;; own fields, [:state …] [:vs-type "java.util.HashMap"], and threw ClassCastException; JVM 1.12.0 ([:a 1]); eve's
+;; eve.flat.chunk/scan (its :clj arm iterates its HashMaps) threw NullPointerException on every input
+(defn prog-h-jview [c]
+  (let [s (prog-h-iface-method c "clojure.lang.Seqable" "seq")]
+    (if (rt-nil? s)
+      (if (rt-map? c)
+        (if (rt-nil? (-c2-get3 c :vs-type (rt-nil)))
+          c
+          (let [h (rt-var-find " vs-jview")]
+            (if (rt-nil? h) c (rt-call1 h c))))
+        c)
+      ;; a deftype implementing clojure.lang.Seqable: its own seq (nil -> no items), as RT.seq calls .seq()
+      (let [r (rt-call1 s c)] (if (rt-nil? r) [] r)))))
+
 (defn prog--seq [c0]
+  (let [c0 (prog-h-jview c0)]
   (if (rt-nil? c0)
     (rt-nil)
     (let [c (if (rt-lazy? c0) (rt-lzv c0) c0)]
@@ -5910,8 +5904,9 @@
                   ;; a map's or set's seq carries its Clojure class (UP1
                   ;; seq-class unit): the plain walk, unchanged, named
                   (lazy-seq-named (fn [] (prog-h-seq-plain it k c)) (prog-h-map-seq-class c))
-                  (prog-h-seq-plain it k c))))))))))
+                  (prog-h-seq-plain it k c)))))))))))
 (defn prog--first [c0]
+  (let [c0 (prog-h-jview c0)]
   (let [lz (rt-lazy? c0)
         c (if lz (rt-lzv c0) c0)]
     (if (if lz (rt-nil? c) false)
@@ -5929,10 +5924,11 @@
             (if (if (rt-kw? c) true (if (rt-char? c) true (if (rt-num? c) true (rt-bool? c))))
               (throw (prog-h-throwable "java.lang.IllegalArgumentException"
                                        (rt-scat "Don't know how to create ISeq from: " (prog-h-class-name c))))
-              (if (prog-h-ea? c) (prog--first (prog--seq c)) (vs-first c)))))))))
+              (if (prog-h-ea? c) (prog--first (prog--seq c)) (vs-first c))))))))))
 ;; rest / next of a seqable the walk cannot index — a string (its characters), a map, a set
 ;; — read through its items (the seq view); anything else still walls there
 (defn prog--rest [c0]
+  (let [c0 (prog-h-jview c0)]
   (if (rt-nil? c0)
     (rt-list0)
     (let [lz (rt-lazy? c0)
@@ -5945,8 +5941,9 @@
           (if (prog-h-lzchunked? c)
             (let [s (prog--seq c)] (if (rt-nil? s) (rt-list0) (prog--rest s)))
             (let [k (rt-seqkind c)]
-              (if (= k 0) (prog--rest (prog-h-lzitems c)) (rt-seq-from c k 1)))))))))
+              (if (= k 0) (prog--rest (prog-h-lzitems c)) (rt-seq-from c k 1))))))))))
 (defn prog--next [c0]
+  (let [c0 (prog-h-jview c0)]
   (if (rt-nil? c0)
     (rt-nil)
     (let [lz (rt-lazy? c0)
@@ -5961,7 +5958,7 @@
               (if (= k 0)
                 (prog--next (prog-h-lzitems c))
                 (let [n (rt-seqn c k)]
-                  (if (< n 2) (rt-nil) (rt-seq-from c k 1)))))))))))
+                  (if (< n 2) (rt-nil) (rt-seq-from c k 1))))))))))))
 (defn prog--nnext [x] (prog--next (prog--next x)))
 ;; out += c's items, in order (a builder; nil adds nothing)
 (defn prog-h-cat [out c]
@@ -6047,12 +6044,17 @@
                   (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "conj: not a collection: " (rt-jstype c))))))))
           (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "conj: not a collection: " (rt-jstype c)))))))))
 (defn prog--conj [c0 x]
+  ;; a deftype implementing clojure.lang.IPersistentCollection: its own cons (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method c0 "clojure.lang.IPersistentCollection" "cons")]
+    (if (rt-nil? jm--)
+     (do
   (if (rt-lazy? c0)
     (vs-cons x c0)
     (if (if (rt-seqview? c0) (rt-klist? c0) false)
       ;; a LIST view (`list` of a value held by reference, program_runtime.vs $inline_val_p): conj prepends, a list
       (rt-acclist (prog-h-cat (rt-accpush (rt-accnew) x) c0))
       (prog-h-conj-seqv c0 x))))
+     (rt-call2 jm-- c0 x))))
 (defn prog--conj--3 [c x y] (prog--conj (prog--conj c x) y))
 (defn prog--conj--4 [c x y z] (prog--conj (prog--conj (prog--conj c x) y) z))
 ;; the EAGER take / drop walkers (nth, doall, dorun read through them; the take / drop rows are LAZY, below):
@@ -6231,8 +6233,18 @@
                 (if (if (< i 0) true (if (< i n) false true)) d (rt-seqat c k (rt-idx (rt-trunc i)))))))))))))
 ;; nth / get of a STRING (UP1 A1): its char at that code-point index — nth past either end throws as the total
 ;; path does, get answers nil (or not-found); anything else is the members' (`-c2-nth2` / `-c2-get3`)
-(defn prog--get--2 [c k] (if (rt-text? c) (rt-str-char-at c k (rt-nil)) (-c2-get3 c k (rt-nil))))
-(defn prog--get--3 [c k d] (if (rt-text? c) (rt-str-char-at c k d) (-c2-get3 c k d)))
+;; an ILookup deftype answers get through its own valAt (RT.get: `coll instanceof ILookup` -> .valAt(key[, notFound])); its
+;; method bodies' own field reads are -c2-get3's, never this row's, so a valAt that reads its fields does not recur here
+(defn prog--get--2 [c k]
+  (if (rt-text? c)
+    (rt-str-char-at c k (rt-nil))
+    (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+      (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k)))))
+(defn prog--get--3 [c k d]
+  (if (rt-text? c)
+    (rt-str-char-at c k d)
+    (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+      (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d)))))
 (defn prog--last--1 [c]
   (if (rt-nil? c)
     (rt-nil)
@@ -6297,17 +6309,27 @@
 ;; index; nil raises (the JVM's NPE), anything else the JVM's ClassCastException — a plain vector too, as Clojure's
 ;; cast to Map$Entry refuses one (UP1 A3: `(key 1)` is no Map$Entry)
 (defn prog--key--1 [e]
+  ;; a deftype implementing clojure.lang.IMapEntry: its own key (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method e "clojure.lang.IMapEntry" "key")]
+    (if (rt-nil? jm--)
+     (do
   (if (rt-nil? e)
     (throw (prog-h-throwable "java.lang.NullPointerException" "key: nil is not a map entry"))
     (if (rt-map-entry? e)
       (prog--nth--3 e 0 (rt-nil))
       (prog-h-entry-cce e))))
+     (rt-call1 jm-- e))))
 (defn prog--val--1 [e]
+  ;; a deftype implementing clojure.lang.IMapEntry: its own val (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method e "clojure.lang.IMapEntry" "val")]
+    (if (rt-nil? jm--)
+     (do
   (if (rt-nil? e)
     (throw (prog-h-throwable "java.lang.NullPointerException" "val: nil is not a map entry"))
     (if (rt-map-entry? e)
       (prog--nth--3 e 1 (rt-nil))
       (prog-h-entry-cce e))))
+     (rt-call1 jm-- e))))
 (defn prog-h-entry-cce [e]
   (throw (prog-h-throwable "java.lang.ClassCastException"
                            (rt-scat (rt-scat "class " (prog-h-class-name e)) " cannot be cast to class java.util.Map$Entry"))))
@@ -6343,6 +6365,7 @@
 ;; path-conflicting-routes)
 (defn prog--not-empty--1 [c] (if (prog--empty?--1 c) (rt-nil) c))
 (defn prog--empty?--1 [x]
+  (let [x (prog-h-jview x)]
   (if (rt-nil? x)
     true
     (if (rt-lazy? x)
@@ -6356,7 +6379,7 @@
             (let [k (rt-seqkind x)]
               (if (= k 0)
                 (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype x))))
-                (if (= (rt-seqn x k) 0) true false)))))))))
+                (if (= (rt-seqn x k) 0) true false))))))))))
 ;; peek: a vector's last, a list's (or builder's) first, nil for nil or empty · pop: a list's rest (a kernel
 ;; list's, or a LIST view's — the builder `list` answers when an item cannot sit in a list node), a vector
 ;; without its last; an empty one, or anything else, walls
@@ -6369,6 +6392,10 @@
                              (rt-scat (rt-scat "class " (prog-h-class-name c)) " cannot be cast to class clojure.lang.IPersistentStack")))
     (rt-nil)))
 (defn prog--peek--1 [c]
+  ;; a deftype implementing clojure.lang.IPersistentStack: its own peek (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method c "clojure.lang.IPersistentStack" "peek")]
+    (if (rt-nil? jm--)
+     (do
   (prog-h-not-stack c)
   (if (rt-nil? c)
     (rt-nil)
@@ -6379,7 +6406,12 @@
           (if (= n 0)
             (rt-nil)
             (if (= k 1) (rt-seqat c k (- n 1)) (rt-seqat c k 0))))))))
+     (rt-call1 jm-- c))))
 (defn prog--pop--1 [c]
+  ;; a deftype implementing clojure.lang.IPersistentStack: its own pop (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method c "clojure.lang.IPersistentStack" "pop")]
+    (if (rt-nil? jm--)
+     (do
   (prog-h-not-stack c)
   (if (rt-nil? c)
     (rt-nil)
@@ -6406,6 +6438,7 @@
                   (throw (prog-h-throwable "java.lang.ClassCastException"
                                            (prog--str--2 "pop: not a stack: "
                                                          (rt-jstype c)))))))))))))
+     (rt-call1 jm-- c))))
 
 ;; ── program-runtime family PRED (the type / number predicates, the bit operations, `=` `type` `boolean`) ── begin
 ;; type / typeof (the interop-spelled row) — JS's typeof NAME. The rows' $jstypeof_total tested a closure / an f1 fn
@@ -6427,6 +6460,10 @@
 ;; Clojure's IllegalArgumentException (UP1 B3); a sequential by an index in range — a raw scalar key never, any other
 ;; key read as the rows read an integral number (a fraction or a non-number traps); else false
 (defn prog--contains?--2 [c k]
+  ;; a deftype implementing clojure.lang.Associative: its own containsKey (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method c "clojure.lang.Associative" "containsKey")]
+    (if (rt-nil? jm--)
+     (do
   (if (rt-map? c)
     (rt-map-has? c k)
     (if (rt-text? c)
@@ -6442,6 +6479,7 @@
             false
             (let [i (rt-int k)]
               (if (< i 0) false (let [n (rt-seqn c sk)] (if (< i n) true false))))))))))
+     (rt-truthy? (rt-call2 jm-- c k)))))
 ;; the collection classes: a VECTOR is a kernel VEC, a 'vec ' FORM or a plain (non-SEQ) builder; a SEQ is a kernel
 ;; LIST, a SEQ-view builder or core.vs's delayed carrier / cell (L-LAZYSEQ). The rows `seq?` `list?` `vector?`
 ;; `sequential?` `coll?` `indexed?` `reversible?` `associative?` `counted?` `seqable?` `ifn?` decide over those, a
@@ -6454,42 +6492,53 @@
       (if (rt-acc? x) (if (rt-seqview? x) false true) false))))
 (defn prog-h-pred-seq? [x]
   (if (rt-klist? x) true (if (rt-seqview? x) true (if (rt-lazy? x) true false))))
-(defn prog--seq?--1 [x] (prog-h-pred-seq? x))
+(defn prog--seq?--1 [x]
+  (if (prog-h-implements? x "clojure.lang.ISeq") true (do (prog-h-pred-seq? x))))
 ;; a Cons is no list? (Clojure's Cons is an ISeq, not an IPersistentList; UP1 finish unit 12's mark). MEASURED before (the
 ;; b9 builder): (list? (cons 1 [])) and (list? (cons 1 (list 2))) true (c4190, c4192)
-(defn prog--list?--1 [x] (if (rt-klist? x) (not (rt-cons? x)) false))
-(defn prog--vector?--1 [x] (prog-h-pred-uvec? x))
+(defn prog--list?--1 [x]
+  (if (prog-h-implements? x "clojure.lang.IPersistentList") true (do (if (rt-klist? x) (not (rt-cons? x)) false))))
+(defn prog--vector?--1 [x]
+  (if (prog-h-implements? x "clojure.lang.IPersistentVector") true (do (prog-h-pred-uvec? x))))
 ;; a vector as Clojure's predicates read one: a Java array (UP1 finish unit 7, rt-arr-kind) is a builder vs.core reads
 ;; as a vector inside, and none of vector? coll? indexed? reversible? associative? outside
 (defn prog-h-pred-uvec? [x] (if (prog-h-pred-vec? x) (= 0 (rt-arr-kind x)) false))
-(defn prog--sequential?--1 [x] (if (< 0 (rt-arr-kind x)) false (if (prog-h-pred-vec? x) true (prog-h-pred-seq? x))))   ;; a Java array is not (UP1 finish 7)
+(defn prog--sequential?--1 [x]
+  (if (prog-h-implements? x "clojure.lang.Sequential") true (do (if (< 0 (rt-arr-kind x)) false (if (prog-h-pred-vec? x) true (prog-h-pred-seq? x))))))   ;; a Java array is not (UP1 finish 7)
 ;; A HOST OBJECT (prog-h-host-obj?, UP1 2c) — a map tagged {:vs-type "<fqcn>"}: a Throwable, a UUID, a promise, a delay,
 ;; a Reduced, a TaggedLiteral, a Class, a vs.interop instance — is none of Clojure's collections and no IFn (a promise
 ;; is: it delivers), so coll? associative? counted? ifn? answer false for one, and seqable? for one RT.canSeq refuses
 ;; (prog-h-host-unseqable?: no Iterable, no Map); a record or deftype ("<ns>/<T>") answers as a map, as before
 (defn prog--coll?--1 [x]
-  (if (prog-h-pred-uvec? x) true (if (prog-h-pred-seq? x) true (prog-h-coll-map? x))))
+  (if (prog-h-implements? x "clojure.lang.IPersistentCollection") true (do
+  (if (prog-h-pred-uvec? x) true (if (prog-h-pred-seq? x) true (prog-h-coll-map? x))))))
 ;; a map Clojure's collection predicates read as one: no host object, no deftype instance or ExceptionInfo ($typed_kind
 ;; 2; UP1 finish unit 5 / 13 — MEASURED on bake 8: (coll? (->T 1)) true)
 (defn prog-h-coll-map? [x] (if (rt-map? x) (if (< 1 (rt-typed-kind x)) false (if (prog-h-host-obj? x) false true)) false))
-(defn prog--indexed?--1 [x] (prog-h-pred-uvec? x))
-(defn prog--reversible?--1 [x] (if (prog-h-pred-uvec? x) true (if (rt-map? x) (rt-sorted? x) false)))
+(defn prog--indexed?--1 [x]
+  (if (prog-h-implements? x "clojure.lang.Indexed") true (do (prog-h-pred-uvec? x))))
+(defn prog--reversible?--1 [x]
+  (if (prog-h-implements? x "clojure.lang.Reversible") true (do (if (prog-h-pred-uvec? x) true (if (rt-map? x) (rt-sorted? x) false)))))
 (defn prog--associative?--1 [x]
-  (if (prog-h-pred-uvec? x) true (if (rt-map? x) (if (rt-set? x) false (prog-h-coll-map? x)) false)))
+  (if (prog-h-implements? x "clojure.lang.Associative") true (do
+  (if (prog-h-pred-uvec? x) true (if (rt-map? x) (if (rt-set? x) false (prog-h-coll-map? x)) false)))))
 (defn prog--counted?--1 [x]
+  (if (prog-h-implements? x "clojure.lang.Counted") true (do
   (if (< 0 (rt-arr-kind x))
    false                                   ;; a Java array is no Counted (UP1 finish unit 7)
   (if (rt-cell? x)
     (= (frame-count x) 4)
     ;; a Cons is no Counted (UP1 finish)
-    (if (prog-h-pred-vec? x) true (if (rt-klist? x) (not (rt-cons? x)) (prog-h-coll-map? x))))))
+    (if (prog-h-pred-vec? x) true (if (rt-klist? x) (not (rt-cons? x)) (prog-h-coll-map? x))))))))
 (defn prog--seqable?--1 [x]
+  (if (prog-h-implements? x "clojure.lang.Seqable") true (do
   (if (rt-nil? x)
     true
     (if (rt-str? x)
       true
-      (if (prog-h-pred-vec? x) true (if (prog-h-pred-seq? x) true (if (rt-map? x) (if (prog-h-host-unseqable? x) false true) false))))))
+      (if (prog-h-pred-vec? x) true (if (prog-h-pred-seq? x) true (if (rt-map? x) (if (prog-h-host-unseqable? x) false true) false))))))))
 (defn prog--ifn?--1 [x]
+  (if (prog-h-implements? x "clojure.lang.IFn") true (do
   (if (rt-raw? x)
     false
     (if (rt-fn? x)
@@ -6504,7 +6553,7 @@
               true
               (if (rt-map? x)
                 (if (prog-h-host-obj? x) (= (-c2-get3 x :vs-type (rt-nil)) "clojure.core.Promise") true)
-                false))))))))
+                false))))))))))
 ;; the number predicates over this leg's reps: a NUMBER is a raw sub-64K scalar, an INT32 or FLOAT64 box, a
 ;; BIGINT, a RATIO or a BIGDEC (UP1 A2: the exact numbers are values — program-runtime.wat $xkind); an INTEGER is a
 ;; raw scalar, an INT32, a FLOAT64 whose value is finite and integral, or a BIGINT; `int?` is the fixed-precision
@@ -6820,7 +6869,8 @@
         (= c \formfeed) "formfeed" (= c \return) "return" :else nil))
 (defn prog--ratio?--1 [x] (rt-ratio? x))
 (defn prog--decimal?--1 [x] (rt-bigdec? x))
-(defn prog--sorted?--1 [x] (rt-sorted? x))   ;; a sorted-map / sorted-set
+(defn prog--sorted?--1 [x]
+  (if (prog-h-implements? x "clojure.lang.Sorted") true (do (rt-sorted? x))))   ;; a sorted-map / sorted-set
 ;; sorted-map? / sorted-set? (UP1 wave-2 value-model): Clojure's and ClojureScript's — the kind test and the
 ;; sorted test together; a sorted set is not a map here (rt-set? is its own test), an unsorted map or set neither
 (defn prog--sorted-map?--1 [x] (if (rt-map? x) (if (rt-set? x) false (rt-sorted? x)) false))
@@ -6907,7 +6957,13 @@
 ;; boolean — Clojure truthiness as a BOOL (only nil and false are false) · `=` as a VALUE (`(apply = …)`,
 ;; `(map = …)`): the emitter's inline `=` is the structural equality the row answered (values-equal over $eqv_raw)
 (defn prog--boolean--1 [x] (rt-truthy? x))
-(defn prog--= [a b] (= a b))
+;; Util.equiv: an IPersistentCollection deftype on either side answers through its own equiv (k1's first, then k2's)
+(defn prog--= [a b]
+  (let [f (prog-h-iface-method a "clojure.lang.IPersistentCollection" "equiv")]
+    (if (rt-nil? f)
+      (let [g (prog-h-iface-method b "clojure.lang.IPersistentCollection" "equiv")]
+        (if (rt-nil? g) (= a b) (rt-truthy? (rt-call2 g b a))))
+      (rt-truthy? (rt-call2 f a b)))))
 ;; NUMBERS: `abs` — a number's magnitude, read as the rows read a
 ;; number (`rt-num`), answered as they answer (an INT32 when it fits). The comparisons `<` `>` `<=` `>=` as
 ;; VALUES (`(sort > xs)`, `(apply < xs)`): the emitter inlines a call, a value needs a row to reach (measured without
@@ -7168,16 +7224,19 @@
           (let [it (rt-lix (prog-h-lzitems s))]
             (prog-h-lzhofix (prog-h-lzst md f it (rt-hof-len it) (prog-h-lzchunked? s) i) 0)))))))
 (defn prog-h-lzhof [md f x i] (lazy-seq* (fn [] (prog-h-lzhofstep md f x i))))
+;; the lazy HOFs see a Java collection's items, as seq does (prog-h-jview at the entry, not per step). MEASURED before
+;; (2026-11-18, the landed pair 39fe89e4f): (map inc <ArrayList 1 2>) threw "PersistentVector cannot be cast to Number"
+;; and (map f <HashMap>) walked the shim's own map, [:state …] [:vs-type "java.util.HashMap"]
 (defn prog--map [f c]
-  (if (prog-h-async-iterable? c) (prog-h-map-async-wasm f c) (prog-h-lzhof 0 f c 0)))
-(defn prog--mapv [f c] (rt-accvec (prog-h-hof-each f c 0)))
+  (if (prog-h-async-iterable? c) (prog-h-map-async-wasm f c) (prog-h-lzhof 0 f (prog-h-jview c) 0)))
+(defn prog--mapv [f c] (rt-accvec (prog-h-hof-each f (prog-h-jview c) 0)))
 (defn prog--filter [f c]
-  (if (prog-h-async-iterable? c) (prog-h-filter-async-wasm f c) (prog-h-lzhof 1 f c 0)))
-(defn prog--filterv [f c] (rt-accvec (prog-h-hof-each f c 1)))
-(defn prog--remove [f c] (prog-h-lzhof 2 f c 0))
-(defn prog--keep--2 [f c] (prog-h-lzhof 3 f c 0))
-(defn prog--map-indexed--2 [f c] (prog-h-lzhof 4 f c 0))
-(defn prog--keep-indexed--2 [f c] (prog-h-lzhof 5 f c 0))
+  (if (prog-h-async-iterable? c) (prog-h-filter-async-wasm f c) (prog-h-lzhof 1 f (prog-h-jview c) 0)))
+(defn prog--filterv [f c] (rt-accvec (prog-h-hof-each f (prog-h-jview c) 1)))
+(defn prog--remove [f c] (prog-h-lzhof 2 f (prog-h-jview c) 0))
+(defn prog--keep--2 [f c] (prog-h-lzhof 3 f (prog-h-jview c) 0))
+(defn prog--map-indexed--2 [f c] (prog-h-lzhof 4 f (prog-h-jview c) 0))
+(defn prog--keep-indexed--2 [f c] (prog-h-lzhof 5 f (prog-h-jview c) 0))
 ;; -- auto-parallel: the worker-pool dispatch engine --
 ;; `pmap` / `pmap-sync` are parallel map. The engine chunks the input and runs
 ;; one future per chunk across the worker pool; results concatenate in input
@@ -7392,7 +7451,7 @@
     (fn []
       (let [s (prog-h-lzstep x)]
         (if (rt-nil? s)
-          y
+          (prog-h-jview y)   ;; a java.util tail reads as its items (MEASURED before: (concat l l) of an ArrayList [1 2] answered (1 2 [:state …] [:vs-type …]))
           (let [k (prog-h-lzk s)]
             (if (< k 1)
               (lazy-cell (rt-cell-first s) (prog-h-lzcat2 (rt-cell-rest s) y))
@@ -7482,6 +7541,7 @@
 ;; reduce (3) / reduce/2 — the left fold through the 2-ary call, `(reduce f [])` is `(f)`; into (2) — each item
 ;; conj'd (prog--conj, the program's persistent conj)
 (defn prog--reduce--3 [f init c]
+  (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
     ;; a delayed seq is walked one element at a time: it may be unbounded and a reduced value ends the walk
     ;; a CHUNK cell (prog-h-lzchunk: k items left in its chunk) is read straight off its cells — the item @first, the
@@ -7506,8 +7566,9 @@
             (if (prog-h-reduced? r)
               (-c2-get3 r :val (rt-nil))
               (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-          acc)))))
+          acc))))))
 (defn prog--reduce--2 [f c]
+  (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
     (let [s (prog--seq c)]
       (if (rt-nil? s) (rt-call0 f) (prog--reduce--3 f (prog--first s) (prog--rest s))))
@@ -7521,7 +7582,7 @@
               (if (prog-h-reduced? r)
                 (-c2-get3 r :val (rt-nil))
                 (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-            acc))))))
+            acc)))))))
 
 ;; REDUCED — `reduced` `reduced?` `unreduced` `ensure-reduced` (CLJSJ: core.async's put! asks (reduced? (add! buf
 ;; v)); reitit's trie and cljs-ajax's request interceptors stop a reduce with one. MEASURED before: `(reduced? 1)`
@@ -7550,9 +7611,14 @@
 ;; a record has no empty (Clojure's IRecord: UnsupportedOperationException "Can't create empty: <class>", UP1 finish
 ;; unit 5 — MEASURED before: nil)
 (defn prog--empty--1 [x]
+  ;; a deftype implementing clojure.lang.IPersistentCollection: its own empty (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method x "clojure.lang.IPersistentCollection" "empty")]
+    (if (rt-nil? jm--)
+     (do
   (if (= (rt-typed-kind x) 1)
     (throw (prog-h-throwable "java.lang.UnsupportedOperationException" (rt-scat "Can't create empty: " (prog-h-class-name x))))
     (rt-meta-carry x (prog-h-coll-empty x))))
+     (rt-call1 jm-- x))))
 (defn prog-h-coll-empty [x]
   (if (rt-map? x)
     (if (rt-sorted? x)
@@ -7566,13 +7632,14 @@
       (rt-vec0)
       (if (prog-h-pred-seq? x) (rt-list0) (rt-nil)))))
 (defn prog--into [to from]
+  (let [from (prog-h-jview from)]
   (let [it (rt-lix (rt-items from))
         n (rt-hof-len it)]
     (loop [hi 0 lo 0 t to]
       (if (< (+ (* 4096 hi) lo) n)
         (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0)
                (prog--conj t (rt-hof-at it hi lo)))
-        t))))
+        t)))))
 
 ;; some / every? — the first deciding item answers (some: its truthy result · every?: false), else nil / true; a
 ;; delayed seq is tested one forced step at a time, and a non-lazy tail it reaches by its items
@@ -7643,9 +7710,14 @@
                 (recur (- i 1)))))))))
 (defn prog--reverse--1 [c] (prog-h-reversed c))
 (defn prog--rseq--1 [c]
+  ;; a deftype implementing clojure.lang.Reversible: its own rseq (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method c "clojure.lang.Reversible" "rseq")]
+    (if (rt-nil? jm--)
+     (do
   (if (if (rt-vec? c) true (rt-sorted? c))
     (if (= (rt-count c) 0) (rt-nil) (lazy-seq-named (fn [] (prog-h-reversed c)) "clojure.lang.APersistentVector$RSeq"))
     (throw (prog-h-throwable "java.lang.ClassCastException" "rseq: not a vector or a sorted collection"))))
+     (rt-call1 jm-- c))))
 
 ;; THE TRANSDUCERS — map/1 filter/1 remove/1 take/1 drop/1 keep/1 mapcat/1 take-while/1 drop-while/1
 ;; partition-all/1 map-indexed/1 answer a DESCRIPTOR ('XFRM' [kind arg], rt-xf-new: kind 1 map · 2 filter · 3 remove
@@ -8028,7 +8100,7 @@
           (rt-nil)
           (lazy-cell (rt-call2 f (prog--first sa) (prog--first sb))
                      (prog-h-hof-lzmap2 f (prog--rest sa) (prog--rest sb))))))))
-(defn prog--map--3 [f a b] (prog-h-hof-lzmap2 f a b))
+(defn prog--map--3 [f a b] (prog-h-hof-lzmap2 f (prog-h-jview a) (prog-h-jview b)))
 (defn prog--mapv--3 [f a b] (rt-accvec (rt-items (prog--map--3 f a b))))
 (defn prog--mapcat--3 [f a b] (prog-h-lzapplycat (prog--map--3 f a b)))
 
@@ -8525,7 +8597,8 @@
   (if (= k 12)
     (let [m (rt-hof-at o 0 0)
           kk (rt-hof-at o 0 1)]
-      (rt-passoc m kk (prog-h-hof-apply (rt-hof-at o 0 2) (-c2-get3 m kk (rt-nil)) (rt-seq-from o 3 3) true)))
+      ;; through assoc's row, so a deftype's own Associative assoc answers (Clojure's update is (assoc m k (f (get m k))))
+      (prog--assoc--3 m kk (prog-h-hof-apply (rt-hof-at o 0 2) (-c2-get3 m kk (rt-nil)) (rt-seq-from o 3 3) true)))
     (if (= k 13)
       (let [g (rt-hof-at o 0 2)
             more (rt-seq-from o 3 3)]
@@ -9001,6 +9074,10 @@
 ;; nil the init untouched · trampoline/1-4 — call f (with the args), then call each fn it answers with no args
 ;; until a non-fn comes back. Both are roster names that had no body (MEASURED by UP1: they tripped `?`).
 (defn prog--reduce-kv [f init m]
+  ;; a deftype implementing clojure.lang.IKVReduce: its own kvreduce (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method m "clojure.lang.IKVReduce" "kvreduce")]
+    (if (rt-nil? jm--)
+     (do
   (if (rt-nil? m)
     init
     (if (prog-h-pred-vec? m)
@@ -9015,6 +9092,7 @@
           (let [e (prog--first s)
                 r (rt-call3 f acc (prog--nth--3 e 0 (rt-nil)) (prog--nth--3 e 1 (rt-nil)))]
             (if (prog-h-reduced? r) (-c2-get3 r :val (rt-nil)) (recur (prog--next s) r))))))))
+     (rt-call3 jm-- m f init))))
 (defn prog-h-trampoline [r]
   (loop [r r] (if (rt-fn? r) (recur (rt-call0 r)) r)))
 (defn prog--trampoline--1 [f] (prog-h-trampoline (rt-call0 f)))
@@ -9157,6 +9235,7 @@
 ;; vector (the linear conj — no one else holds it): a builder's (a list's, a lazy seq's) by the rows' own walk
 ;; ($accvec), a map's / set's item vector here
 (defn prog--vec--1 [c]
+  (let [c (prog-h-jview c)]
   (if (rt-nil? c)
     (rt-vec0)
     (if (rt-vec? c)
@@ -9171,7 +9250,7 @@
             (loop [i 0 v (rt-vec0)]
               (if (< i n)
                 (recur (+ i 1) (rt-vconj-lin v (rt-seqat it k i)))
-                v))))))))
+                v)))))))))
 ;; `repeat` n x: n copies of x as a builder SEQ. n is read as Clojure's Repeat reads it (A4): a number truncated toward
 ;; zero — `(repeat 3.99 :a)` is three — and nil or a non-number raises at the call, catchably (Clojure's NPE /
 ;; ClassCastException; before, a fraction trapped and nil read 0). The count
@@ -9318,12 +9397,21 @@
 ;; then element by element. Two values of different classes refuse (a throw, "Cannot compare"). It is the runtime's
 ;; one comparator ($pcompare): the sorted collections apply it where the runtime enumerates them, and
 ;; `(compare 2 1)` resolves here.
-(defn prog--compare--2 [a b] (rt-compare a b))
+(defn prog--compare--2 [a b]
+  ;; a deftype implementing java.lang.Comparable: its own compareTo (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method a "java.lang.Comparable" "compareTo")]
+    (if (rt-nil? jm--)
+     (do (rt-compare a b))
+     (rt-call2 jm-- a b))))
 ;; find: a map's entry [k v] for a present key (a key whose value is nil included), a vector's [i (nth v i)] for an
 ;; index in range, else nil — a transient map or vector too (Clojure 1.12 reads one: ITransientAssociative2); anything
 ;; else — a set, a transient set too — throws Clojure 1.12's IllegalArgumentException "find not supported on type:
 ;; <its class>" (UP1 A3: a trap before; measured against c1984–c1990 on chain3 and chain4)
 (defn prog--find--2 [m k]
+  ;; a deftype implementing clojure.lang.Associative: its own entryAt (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method m "clojure.lang.Associative" "entryAt")]
+    (if (rt-nil? jm--)
+     (do
   (if (rt-nil? m)
     (rt-nil)
     (if (if (rt-map? m) (not (rt-set? m)) false)
@@ -9337,6 +9425,7 @@
             (if (if (< i 0) false (< i (rt-seqn m kk))) (rt-map-entry k (rt-seqat m kk i)) (rt-nil)))
           (rt-nil))
         (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "find not supported on type: " (prog-h-class-name m))))))))
+     (rt-call2 jm-- m k))))
 ;; merge-with: each later map's entries into the first non-nil map, a key present in both taking (f old new), left to
 ;; right; nil maps add nothing, and all-nil maps answer nil (Clojure's `(when (some identity maps) …)`)
 (defn prog-h-coll-merge-with [f a b]
@@ -9368,7 +9457,17 @@
 ;; order) assoc'd onto a; a nil side is the other. b that is no map is conj'd as Clojure's merge conjs it (UP1 A3; a
 ;; trap before): a [k v] vector its entry, any other vector IllegalArgumentException "Vector arg to map conj must be
 ;; a pair", anything else IllegalArgumentException "Don't know how to create ISeq from: <kind>"
+;; a deftype instance — a struct block, or a typed map of kind 2 (program-runtime $jdt_p's receivers)
+(defn prog-h-jdt? [x] (if (prog-h-struct? x) true (if (rt-map? x) (< 1 (rt-typed-kind x)) false)))
 (defn prog--merge--2 [a b0]
+  ;; a deftype instance on either side (a struct block, a typed map of kind 2): Clojure's merge is (conj a b), and
+  ;; conj of a map onto a map conjs (seq b)'s entries — through conj's row, so a deftype a's own cons answers. MEASURED
+  ;; before (2026-11-18, the matrix): (merge {} h) of a map deftype threw "Don't know how to create ISeq from: object"
+  (if (if (prog-h-jdt? a) true (prog-h-jdt? b0))
+    (if (rt-nil? a)
+      b0
+      (loop [s (prog--seq b0) m a]
+        (if (rt-nil? s) m (recur (prog--next s) (prog--conj m (prog--first s))))))
   (let [b (prog-h-rec-plain b0)]
   (if (rt-nil? b)
     a
@@ -9386,7 +9485,7 @@
           (if (= (rt-vcount b) 2)
             (rt-passoc a (rt-seqat b 1 0) (rt-seqat b 1 1))
             (throw (prog-h-throwable "java.lang.IllegalArgumentException" "Vector arg to map conj must be a pair")))
-          (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype b))))))))))
+          (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype b)))))))))))
 ;; a record or deftype instance as the plain map of its entries — what Clojure's conj of a record onto a map adds (its
 ;; :vs-type entry the kernel's mark hides is no entry of it; UP1 finish unit 5); any other value itself
 (defn prog-h-rec-plain [x]
@@ -9504,16 +9603,21 @@
 ;; ClassCastException (no Associative, UP1 B3); anything else traps. A read
 ;; is core's `get` (-c2-get3, the member the rows call), not-found nil.
 (defn prog--assoc--3 [m k v]
+  ;; a deftype implementing clojure.lang.Associative: its own assoc (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method m "clojure.lang.Associative" "assoc")]
+    (if (rt-nil? jm--)
+     (do
   ;; rt-set? reads a kernel root's flag byte: only a map's answers it (MEASURED on a landing: a nil block — meta's
   ;; nil, `(vary-meta [1] assoc :b 2)` — read as a set)
   (if (if (rt-map? m) (rt-set? m) false)
     (throw (prog-h-throwable "java.lang.ClassCastException"
                              (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.Associative")))
     (rt-passoc m k v)))
+     (rt-call3 jm-- m k v))))
 (defn prog--assoc--5 [m k v k2 v2] (prog--assoc--3 (prog--assoc--3 m k v) k2 v2))
-(defn prog--update--3 [m k f] (rt-passoc m k (rt-call1 f (-c2-get3 m k (rt-nil)))))
-(defn prog--update--4 [m k f x] (rt-passoc m k (rt-call2 f (-c2-get3 m k (rt-nil)) x)))
-(defn prog--update--5 [m k f x y] (rt-passoc m k (rt-call3 f (-c2-get3 m k (rt-nil)) x y)))
+(defn prog--update--3 [m k f] (prog--assoc--3 m k (rt-call1 f (-c2-get3 m k (rt-nil)))))
+(defn prog--update--4 [m k f x] (prog--assoc--3 m k (rt-call2 f (-c2-get3 m k (rt-nil)) x)))
+(defn prog--update--5 [m k f x y] (prog--assoc--3 m k (rt-call3 f (-c2-get3 m k (rt-nil)) x y)))
 ;; a key path's walk: its length n and how it is read at i — the path's own kind (a kernel list by its nodes, a
 ;; vector / builder by slot). Carried as ONE number sn (n, or -n for a kernel list) so the walks' calls stay within
 ;; six operands. A path that is not a sequential, or an empty one, traps (the rows' "empty path: unmeasured"). A
@@ -9572,6 +9676,10 @@
 ;; dissoc: nil answers nil; a map loses the key's canonical entry (a miss answers the map itself); anything else —
 ;; a set included, Clojure's (UP1 B3) — throws a ClassCastException (UP1 A3; a trap before)
 (defn prog--dissoc--2 [m k]
+  ;; a deftype implementing clojure.lang.IPersistentMap: its own without (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method m "clojure.lang.IPersistentMap" "without")]
+    (if (rt-nil? jm--)
+     (do
   ;; a set is no map (Clojure: PersistentHashSet cannot be cast to IPersistentMap)
   (if (rt-nil? m)
     (rt-nil)
@@ -9580,8 +9688,13 @@
         (if (= (rt-typed-kind m) 0) r (prog-h-rec-dissoc m k r)))   ;; a record's declared field (UP1 finish unit 5)
       (throw (prog-h-throwable "java.lang.ClassCastException"
                                (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.IPersistentMap"))))))
+     (rt-call2 jm-- m k))))
 ;; disj: the same removal, the SET flag carried to the new root (a miss answers the set itself, already flagged)
 (defn prog--disj--2 [c x]
+  ;; a deftype implementing clojure.lang.IPersistentSet: its own disjoin (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method c "clojure.lang.IPersistentSet" "disjoin")]
+    (if (rt-nil? jm--)
+     (do
   (if (rt-nil? c)
     (rt-nil)
     (if (rt-map? c)
@@ -9589,6 +9702,7 @@
             r (rt-coll-map-dissoc c x)]
         (if flagged (rt-set-flag r) r))
       (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "disj: not a set: " (rt-jstype c)))))))
+     (rt-call2 jm-- c x))))
 ;; select-keys: a fresh map of the keys PRESENT in m (a key whose value is nil is kept); nil -> {}; a path that is
 ;; not a sequential selects nothing. Any other m reads each key through find, as Clojure 1.12's loop reads
 ;; `(RT/find map key)`: a vector (a transient one too) selects its indices in range, and a set, a string … throws
@@ -9922,6 +10036,10 @@
         r (rt-seq-from-raw o 3 0)]
     (if (rt-klist? r) (if (rt-kroot? r) r (rt-nil)) (rt-nil))))
 (defn prog--with-meta--2 [x m]
+  ;; a deftype implementing clojure.lang.IObj: its own withMeta (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method x "clojure.lang.IObj" "withMeta")]
+    (if (rt-nil? jm--)
+     (do
   (if (rt-kroot? x)
     (if (if (rt-transient? x) true (rt-map-entry? x)) (prog-h-meta-cce x) (rt-root-with-meta x m))   ;; a MapEntry is no IObj
     (if (rt-sym? x)
@@ -9948,6 +10066,7 @@
           (if (prog-h-pred-vec? x)
             (rt-root-with-meta (prog--vec--1 x) m)
             (prog-h-meta-cce x)))))))
+     (rt-call2 jm-- x m))))
 ;; a var of a namespace the core carries (clojure.core, clojure.string …) takes its :arglists, :doc, :macro, :dynamic (and a
 ;; special form's :special-form / :forms) from THE DOC TABLE, JVM Clojure 1.12.0's own (UP1 finish unit 2; MEASURED
 ;; before: (:arglists (meta #'when)) and (:doc (meta #'map)) nil, c0356 c0363–c0367)
@@ -9981,6 +10100,10 @@
             (if (= 1 (rt-var-cas-meta! v m m2)) m2 (rt-var-meta v)))))
       m)))
 (defn prog--meta--1 [x]
+  ;; a deftype implementing clojure.lang.IMeta: its own meta (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method x "clojure.lang.IMeta" "meta")]
+    (if (rt-nil? jm--)
+     (do
   (if (rt-kroot? x)
     (rt-root-meta x)
     (if (rt-var? x)
@@ -9988,6 +10111,7 @@
       (if (-atom? x)
         (rt-atom-meta-get x "meta")
         (if (prog-h-meta-side? x) (rt-side-get x) (rt-nil))))))
+     (rt-call1 jm-- x))))
 ;; vary-meta: with-meta of (apply f (meta x) args)
 (defn prog--vary-meta--2 [x f] (prog--with-meta--2 x (rt-call1 f (prog--meta--1 x))))
 (defn prog--vary-meta--3 [x f a] (prog--with-meta--2 x (rt-call2 f (prog--meta--1 x) a)))
@@ -10036,6 +10160,13 @@
   (if (rt-var? r) (prog-h-var-meta-swap! r f [a b c d] (rt-nil) 3)
     (if (-atom? r) (prog-h-atom-alter-meta! r f [a b c d])
       (prog--reset-meta!--2 r (prog-h-hof-apply f (prog-h-ref-meta r) [a b c d] true)))))
+;; the any-count row `apply` reaches past the fixed ones (as prog--alter--&, prog--swap!--&): MEASURED before (vs-cohost
+;; build13), `(apply alter-meta! v assoc [:k 1])` in a compiled program threw Clojure's arity error at four args
+(defn prog--alter-meta!--& [v]
+  (let [r (rt-seqat v 1 0) f (rt-seqat v 1 1) as (rt-vslice v 2 (rt-vcount v))]
+    (if (rt-var? r) (prog-h-var-meta-swap! r f as (rt-nil) 3)
+      (if (-atom? r) (prog-h-atom-alter-meta! r f as)
+        (prog--reset-meta!--2 r (prog-h-hof-apply f (prog-h-ref-meta r) as true))))))
 ;; a def's var metadata (UP1 A5, analyzer.vs def-var-meta-form: {:ns :name}, the name's, the docstring's, a defn's
 ;; :arglists and attr-maps): m on the var v, v answered — a def answers its var; :dynamic marks it bindable (a var of a
 ;; user namespace without it refuses binding, program-runtime.wat $bcheck)
@@ -10072,6 +10203,8 @@
 (defn prog--alter-var-root--3 [v f a] (prog-h-var-swap! (prog-h-var-check v) f a (rt-nil) 1))
 (defn prog--alter-var-root--4 [v f a b] (prog-h-var-swap! (prog-h-var-check v) f a b 2))
 (defn prog--alter-var-root--5 [v f a b c] (prog-h-var-swap! (prog-h-var-check v) f [a b c] (rt-nil) 3))
+(defn prog--alter-var-root--& [v]                 ;; the any-count row, as prog--alter-meta!--&
+  (prog-h-var-swap! (prog-h-var-check (rt-seqat v 1 0)) (rt-seqat v 1 1) (rt-vslice v 2 (rt-vcount v)) (rt-nil) 3))
 (defn prog-h-redef-set [ks xs n]
   (loop [i 0]
     (if (< i n)
@@ -10900,6 +11033,11 @@
 ;; as prog-h-state-commit-loop! runs it. Answers nv -- or [old nv] for swap-vals! (vals?), the only caller that
 ;; builds the pair.
 (defn prog-h-state-swap-loop! [a f x y n vals?]
+  ;; the atom read ONCE before the pin: a non-atom (nil, a map) raises its cast error here, with no pin held. MEASURED
+  ;; before (2026-11-07, docs/vs-cohost/STATUS.md): `(try (swap! nil inc) (catch Throwable e …))` raised inside the
+  ;; pinned region — rt-atom-peek under the pin — and the pin was never released: no deferred free landed for the rest
+  ;; of the run, and every allocation after it cost ~2.8 ms where it had cost 3 µs (the stock-core twin, chains 28-32).
+  (rt-atom-peek a)
   (loop [i 0]
     (let [e (rt-epoch-pin)
           old (rt-atom-peek a)
@@ -10918,6 +11056,7 @@
 ;; own here is fixed by the entry: false for a value-position swap!, true for a statement swap!'s own entry whose fn
 ;; writes no value the program handed it (prog-h-state-swap-stmt2).
 (defn prog-h-state-commit-loop! [a f x y n own]
+  (rt-atom-peek a)   ;; the cast before the pin, as prog-h-state-swap-loop! (above)
   (loop [i 0]
     (let [e (rt-epoch-pin)
           old (rt-atom-peek a)
@@ -11284,6 +11423,10 @@
 ;; final collation); a realized seq cell (a Clojure Cons), a ref, an agent and anything else refuse, as Clojure's
 ;; IPending cast does
 (defn prog--realized?--1 [x]
+  ;; a deftype implementing clojure.lang.IPending: its own isRealized (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method x "clojure.lang.IPending" "isRealized")]
+    (if (rt-nil? jm--)
+     (do
   (if (prog-h-vfuture? x)
     (prog-h-future-done? x)
     (if (prog-h-delay? x)
@@ -11295,6 +11438,7 @@
         (if (prog-h-promise? x)
           (not (= (rt-seqat (rt-atom-peek (prog-h-promise-cell x)) 1 0) 0))
           (throw (prog-h-throwable "java.lang.ClassCastException" "realized?: not a delay, a future or a lazy seq"))))))))
+     (rt-truthy? (rt-call1 jm-- x)))))
 
 ;; FNIL / MEMOIZE — each answers a fn of any args: a 'vfn ' object over a one-param lambda, the call's
 ;; args packed into that param (5.5-4's rule for a core row returning a variadic fn). `fnil` 2-4: the first one, two or
@@ -12753,6 +12897,10 @@
     (rt-mksym2 ns nm)
     (throw (prog-h-throwable "java.lang.ClassCastException" "symbol: the namespace and name are strings"))))
 (defn prog--namespace--1 [x]
+  ;; a deftype implementing clojure.lang.Named: its own getNamespace (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method x "clojure.lang.Named" "getNamespace")]
+    (if (rt-nil? jm--)
+     (do
   (if (rt-kw? x)
     (let [s (rt-kw-str x)
           k (prog-h-misc-bidx s 47 2)]
@@ -12763,11 +12911,16 @@
       (if (rt-nil? x)
         (throw (prog-h-throwable "java.lang.NullPointerException" (rt-nil)))   ;; nil: the JVM's NPE (UP1 A3)
         (throw (prog-h-throwable "java.lang.ClassCastException" (rt-scat "namespace: not a symbol or keyword: " (rt-str1 x))))))))
+     (rt-call1 jm-- x))))
 ;; name (UP1 A1) — the program's own row, ahead of the builder's `name` (program-runtime.wat $nm, which still reads a
 ;; ':'-led string as the pair's keywords were): a string itself; a keyword its name, the text after its ':' and
 ;; after its namespace's '/'; a symbol its name, the bytes after its \x00 when it has a namespace; anything else
 ;; throws, as Clojure's (name 1) does
 (defn prog--name--1 [x]
+  ;; a deftype implementing clojure.lang.Named: its own getName (prog-h-iface-method)
+  (let [jm-- (prog-h-iface-method x "clojure.lang.Named" "getName")]
+    (if (rt-nil? jm--)
+     (do
   (if (rt-sym? x)
     (let [k (prog-h-misc-bidx x 0 1)]
       (if (< k 0) (rt-ssub-r x 1 0) (rt-ssub-r x (+ k 1) 0)))
@@ -12780,6 +12933,7 @@
         (if (rt-nil? x)
           (throw (prog-h-throwable "java.lang.NullPointerException" (rt-nil)))   ;; nil: the JVM's NPE (UP1 A3)
           (throw (prog-h-throwable "java.lang.ClassCastException" (rt-scat "name: not a string, symbol or keyword: " (rt-str1 x)))))))))
+     (rt-call1 jm-- x))))
 
 ;; clojure.string — the rows `index-of` `last-index-of` `split-lines`, over UTF-8 BYTES (program-runtime.wat's
 ;; recorded divergence: a byte index, JS's UTF-16 index for ASCII): the first / the last byte index where x occurs
@@ -14270,6 +14424,22 @@
     (let [h (rt-var-find " vs-nth-method")]
       (if (rt-nil? h) (rt-nil) (rt-call1 h c)))
     (rt-nil)))
+;; the same for the other clojure.lang interfaces Clojure's RT reads a collection through (vs.interop -iface-method under
+;; " vs-iface-method"): c's own Counted count, Seqable seq, ILookup valAt, IPersistentCollection equiv — nil for every
+;; value that is no deftype / record instance (one type test) and for a class that does not implement iface. Read by
+;; count (prog--count--1), the seq family (prog-h-jview), get (prog--get--2/3) and = (prog--=)
+;; does c's class implement iface (vs.interop " vs-implements?") — the collection predicates of a deftype instance read its
+;; declared interfaces, as Clojure's instance? checks do: false for every value that is no deftype / record instance
+(defn prog-h-implements? [c iface]
+  (if (if (rt-map? c) (< 0 (rt-typed-kind c)) (prog-h-struct? c))
+    (let [h (rt-var-find " vs-implements?")]
+      (if (rt-nil? h) false (rt-truthy? (rt-call2 h c iface))))
+    false))
+(defn prog-h-iface-method [c iface mn]
+  (if (if (rt-map? c) (< 0 (rt-typed-kind c)) (prog-h-struct? c))
+    (let [h (rt-var-find " vs-iface-method")]
+      (if (rt-nil? h) (rt-nil) (rt-call3 h c iface mn)))
+    (rt-nil)))
 (defn prog-h-nth-unsupported [c]
   (let [cn (prog-h-class-name c)
         k (rt-str-find-last cn ".")]
@@ -14279,8 +14449,10 @@
 ;; over (seq coll) — each element a map entry ([k v] on this leg), else the ClassCastException key / val raise when
 ;; that element is read; nil for an empty or nil coll (a set, a string, a vector, a seq of entries)
 (defn prog-h-kv [c col]
-  ;; a record's / deftype instance's keys and vals through its seq, which leaves its :vs-type out (UP1 finish unit 5)
-  (let [r (if (if (rt-map? c) (if (rt-set? c) false (= (rt-typed-kind c) 0)) false)
+  ;; a record's / deftype instance's keys and vals through its seq, which leaves its :vs-type out (UP1 finish unit 5);
+  ;; a java.util Map's through its entries (prog-h-jview) — MEASURED before: (keys <HashMap>) answered (:state :vs-type)
+  (let [c (prog-h-jview c)
+        r (if (if (rt-map? c) (if (rt-set? c) false (= (rt-typed-kind c) 0)) false)
             (if (= col 0) (vs-keys c) (vs-vals c))
             (let [s (prog--seq c)]
               (if (rt-nil? s)
@@ -16978,6 +17150,12 @@
     (if (= tb 22) (if (__vs-amContains inst k) (__vs-amGetArm inst k) (rt-nil))
       (if (= tb 237) (hash-map-get-arm inst k (rt-nil))
         (if (= tb 26) (struct-get-arm inst k (rt-nil)) (rt-nil))))))
+;; `(.-f x)` of a field a deftype of this ns declares (analyzer.vs prop-get-node): the FIELD — a struct block's slot
+;; (struct-get-arm), a typed map's entry (-c2-get3, whose map arms read entries) — never the type's ILookup valAt, which
+;; `get` asks first (Clojure reads a field, not a lookup). MEASURED before (2026-11-18, the matrix): (.-v w) of a vector
+;; deftype implementing ILookup answered (get [1 2 3] :v), nil
+(defn prog-h-dot-get [x k]
+  (if (prog-h-struct? x) (struct-get-arm x k (rt-nil)) (-c2-get3 x k (rt-nil))))
 (defn prog-h-field-get [inst k]
   (let [v (prog-h-raw-get inst k)]
     (if (prog-h-field-cell? v) (rt-atom-peek v) v)))
@@ -19116,9 +19294,14 @@
 (defn prog--mix-collection-hash--2 [h n] (rt-mix-coll-hash h n))
 (defn prog--hash-combine--2 [x y] (rt-hash-combine x y))
 
-;; a value a map keys by its identity (program-runtime $ident_key): a fn, an atom, a volatile, a Java array (UP1 finish 9)
+;; a key -c2-get3 reads through the map's own lookup (program-runtime $k7tokey), never through the emitter's inline key
+;; classifier (jit_wasm.vs w6k-emit-key-off), which has no arm for it and ends in `unreachable`: a value a map keys by
+;; its identity (program-runtime $ident_key: a fn, an atom, a volatile, a Java array — UP1 finish 9), and a fixed-layout
+;; deftype instance (a kernel struct block), which a map keys by its CONTENT — its type and its fields ($k7tokey's
+;; struct arm, lane M struct-defect 2026-11-16). MEASURED before (valuescript e62199fce): `(get {p :hit} p)` of an
+;; instance p trapped in -c2-get3, and with it find, update, select-keys, frequencies and a map called as a fn.
 (defn prog-h-ident-key? [k]
-  (if (rt-fn? k) true (if (-atom? k) true (if (-volatile? k) true (< 0 (rt-arr-kind k))))))
+  (if (rt-fn? k) true (if (-atom? k) true (if (-volatile? k) true (if (prog-h-struct? k) true (< 0 (rt-arr-kind k)))))))
 
 ;; ══ UP1 FINISH, unit 8 — SORTED COLLECTIONS WITH A COMPARATOR · subseq / rsubseq ═════════════════════════════════════
 ;; sorted-map-by / sorted-set-by: a sorted root carrying the program's comparator (program-runtime rt-sorted-by: an 'scmp'
@@ -19645,7 +19828,11 @@
 ;; $cnt / $len_any) -- `char-count`, which every user namespace's `count` is routed to (analyzer.vs text-core-name), is exactly that
 ;; call, and its refusals and answers are what a program sees today.
 (defn prog--alength--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (alength x)))
-(defn prog--count--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (count x)))
+(defn prog--count--1 [x]
+  (let [f (prog-h-iface-method x "clojure.lang.Counted" "count")]
+    (if (rt-nil? f)
+      (let [x (prog-h-jview x)] (if (prog-h-ea? x) (prog-h-ea-alength x) (count x)))
+      (rt-call1 f x))))   ;; a Counted deftype: its own count, as RT.count calls .count()
 (defn array [& xs] (prog-h-ea-of (prog--vec--1 xs)))
 
 ;; par-xf-apply (CC-MISC-03; L06 C17 -- L09's row, the lane landing second applies the other's line): applies a

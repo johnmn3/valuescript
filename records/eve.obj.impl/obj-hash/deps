@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.host/unchecked-int
+eve.obj.impl/-obj-parts
+eve.obj.impl/field-value
+first
+get
+list
+reduce
+vs.core/num-add
+vs.core/num-mul
+vs.core/num-uint
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.interop/java-hash
+vs.macros/defn-core

@@ -2,6 +2,7 @@
 =
 vs.core/lazy-seq-named
 vs.core/prog-h-class-name
+vs.core/prog-h-jview
 vs.core/prog-h-lzitems
 vs.core/prog-h-map-seq-class
 vs.core/prog-h-seq-plain

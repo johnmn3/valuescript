@@ -1,0 +1,58 @@
+vs-record 1
+name eve.tally/hold-root!
+source vendor/eve/src/eve/tally.cljc
+span sha256:f7076d5873106f22c5a73b4491d70324df9e09345251b7c0ab27788c8ad8f6c7 859
+module meta meta.wasm sha256:fd6699eca2988511a3c801d3c95594703e5db5f51deffdab14b81a0f67c51db4 1347 kind=0
+module fn fn.wasm sha256:fb1ba6f4efdd38b2eb5bc52a021343ecffca9a5e76f8d139b1b1679353e464ea 6717 kind=1 arity=66
+leaf meta 0 "eve.tally/hold-root!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hold-root!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An atom slot's hold of root value ptr, taken BEFORE the CAS that publishes it: a write that won the slot after\x0a   this one cannot drop ptr before it is counted. A lost CAS takes it back with drop-root!.\x0a\x0a   With *count-at-place* bound and a placement of ptr registered\x0a   (register-placed!), the hold is taken by writing the counts from the\x0a   placement's tables when they validate against the placed blocks; any\x0a   doubt and the walk decides, exactly as it does for every other root.\x0a   Written state is indistinguishable from walked state, so a lost CAS\x0a   and a won one are unwound and kept by the same drop and flush either\x0a   way."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01ptr"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-long"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-band"
+leaf fn 3 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-ushr"
+leaf fn 6 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "eve.tally/*count-at-place*"
+leaf fn 9 "eve.tally/take-placed!"
+leaf fn 10 "eve.tally/write-placed-counts!"
+leaf fn 11 "number?"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "mmap/u8"
+leaf fn 16 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 17 "vs.core/num-int"
+leaf fn 18 "vs.core/num-equals"
+leaf fn 19 "\x02:map"
+leaf fn 20 "\x02:set"
+leaf fn 21 "\x02:vec"
+leaf fn 22 "\x02:list"
+leaf fn 23 "\x02:leaf"
+leaf fn 24 "\x02:varray"
+leaf fn 25 "\x02:frozen"
+leaf fn 26 "vs.core/num-ge"
+leaf fn 27 "vs.core/num-le"
+leaf fn 28 "\x02:deftype"
+leaf fn 29 "\x02:opaque"
+leaf fn 30 "eve.tally/hold!"
+inline eve.tally/live?
+inline eve.tally/root-kind
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

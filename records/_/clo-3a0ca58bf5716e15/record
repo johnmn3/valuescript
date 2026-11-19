@@ -1,0 +1,11 @@
+vs-record 1
+name clo-3a0ca58bf5716e15
+source vendor/eve/src/eve/set.cljc
+span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
+order 1011177
+module clo-3a0ca58bf5716e15 clo-3a0ca58bf5716e15.wasm sha256:107dd6509c6b0b4952134ba9f9e5535ff1c4b876432203214ead4cd5f933e902 418 kind=1 cid=clo-3a0ca58bf5716e15 capc=1 argc=1 arity=66
+leaf clo-3a0ca58bf5716e15 0 "eve.core/ISet--vs-t--disjoin"
+leaf clo-3a0ca58bf5716e15 1 "lookup-value"
+leaf clo-3a0ca58bf5716e15 2 "vs.core/rt-ptab-call2"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

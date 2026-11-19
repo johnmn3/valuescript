@@ -1,0 +1,17 @@
+vs-record 1
+name clo-500c9f5aaad17e3b
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:4558ed303c86f7e8dfe38a4e4d9cc590d37e4f419ab05a60310231b7f62211ea 165
+order 1010803
+module clo-500c9f5aaad17e3b clo-500c9f5aaad17e3b.wasm sha256:35162ddba085c9e19bc30533041c5d4b732b7ac84d23d523b489fd4329d18507 1943 kind=1 cid=clo-500c9f5aaad17e3b capc=2 argc=1 arity=67
+leaf clo-500c9f5aaad17e3b 0 "number?"
+leaf clo-500c9f5aaad17e3b 1 "vs.core/rt-lng-bits"
+leaf clo-500c9f5aaad17e3b 2 "vs.core/num-mul"
+leaf clo-500c9f5aaad17e3b 3 "vs.core/num-add"
+leaf clo-500c9f5aaad17e3b 4 "mmap/i32"
+leaf clo-500c9f5aaad17e3b 5 "vs.core/num-band"
+leaf clo-500c9f5aaad17e3b 6 "mmap/u8"
+leaf clo-500c9f5aaad17e3b 7 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-500c9f5aaad17e3b 8 "vs.core/num-ushr"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

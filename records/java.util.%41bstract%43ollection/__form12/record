@@ -1,0 +1,13 @@
+vs-record 1
+name java.util.AbstractCollection/__form12
+source src/java/util/AbstractCollection.vs
+span sha256:4079ae2ae3206abdb2f11ef379b2b05fa482282bb2ef8b97e91dfacf7e1578c1 139
+module meta meta.wasm sha256:4e167f04a1f592a20ceec19f47225a144e98eceae388a4030ed24a904a17dfcb 430 kind=0
+leaf meta 0 " vs-jview"
+leaf meta 1 "clo-dfe18ab48c3febed"
+leaf meta 2 "vs.core/rt-var-set!"
+inline java.util.AbstractCollection/-has-method?
+inline java.util.AbstractCollection/-items
+inline java.util.AbstractCollection/-shim?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

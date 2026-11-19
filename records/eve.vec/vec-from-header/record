@@ -1,0 +1,30 @@
+vs-record 1
+name eve.vec/vec-from-header
+source vendor/eve/src/eve/vec.cljc
+span sha256:ef34e157b3c34bb82851687043764946f460c2b410eaba52dd7b9a8b2711bb28 785
+order 1005123
+module value value.wasm sha256:a564b6efcf1bfa22da203c5acecba66eb10a4d9f9c70448aa52abd40ff610c83 397 kind=2
+module meta meta.wasm sha256:ba4584a3dcb00f0f23e7d56485b31a7cf31ddb5c4b026594398b6b17816eb2e9 620 kind=0
+module fn fn.wasm sha256:797a6d378154f75a42291cc45b28f160fbfd99ca02567b58ff71bd9657743500 557 kind=1 arity=66
+leaf value 0 "eve.vec/vec-from-header"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.vec/vec-from-header"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vec-from-header"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.vec/EveVector--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--163166450"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

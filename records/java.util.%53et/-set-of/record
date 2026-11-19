@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.Set/-set-of
+source src/java/util/Set.vs
+span sha256:8e1ecd64f94552d97cf933a10b190a3e498e94d6ac2f2466f0c6ba990071aa28 296
+order 1006904
+module fn fn.wasm sha256:6a4445869bb82151ed3e1e8cf2a6c2989e9150144029057db98d9bf28e1b8789 450 kind=1 arity=65
+leaf fn 0 "clo-13f8f1e6311c08bf"
+leaf fn 1 "vs.core/rt-setof-own"
+leaf fn 2 "reduce"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

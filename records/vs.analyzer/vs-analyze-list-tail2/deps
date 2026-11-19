@@ -32,6 +32,8 @@ vs.analyzer/form-slice
 vs.analyzer/form-vec
 vs.analyzer/java-call-node
 vs.analyzer/java-ctor-class
+vs.analyzer/java-definterface!
+vs.analyzer/java-definterface-form?
 vs.analyzer/java-dot-form
 vs.analyzer/java-dot-form?
 vs.analyzer/java-import-form?

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.codec/TAG-INT32
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:2382629d753eb7a78a0dfa923c9ce2ad93e1b2f2313842ee34d4bf52432c06ec 64
+module value value.wasm sha256:e7c7b0d96ac4e764778eb84c679b8d3a694857dda3d4a634fbe5b34d20106d74 484 kind=2
+module meta meta.wasm sha256:c2fbd946d08119eeed08f0f52353fbda59c28e8208de56c71686e6bfdcf92d6b 709 kind=0
+leaf value 0 "eve.codec/TAG-INT32"
+leaf value 1 "vs.core/num-ubyte"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.codec/TAG-INT32"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TAG-INT32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

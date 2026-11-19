@@ -1,0 +1,10 @@
+vs-record 1
+name clo-13c48093b74e9d74
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:8f9aa630d044cffd800d2a9a441f5469623e1f970cffadf5c4f1367ef0487a1c 409
+order 8
+module clo-13c48093b74e9d74 clo-13c48093b74e9d74.wasm sha256:126bad3752f768860b28ddb7362c210b6e55a1497f45173ae9b8ae5323d134ea 493 kind=1 cid=clo-13c48093b74e9d74 capc=0 argc=1 arity=65
+leaf clo-13c48093b74e9d74 0 "vs.core/num-mod"
+leaf clo-13c48093b74e9d74 1 "vs.core/num-zero?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -79,6 +79,27 @@ ANALYZER_EMITTED = {
     # analyzer.vs catch-test). MEASURED without it: `(try (throw (ex-info "x" {})) (catch Exception e …))` in the REPL
     # stopped with `Unable to resolve symbol: vs.core/prog-h-catch?` (vs/repl/test/session_test.vs).
     "prog-h-catch?": [["cls", "x"]],
+    # vs-cohost (2026-11-06): the rows the analyzer emits for ordinary program shapes the REPL evaluates — a set or
+    # map literal, a `str` of literals, `(var x)` and a dynamic var's read, `defonce`/`defmulti`/a def's metadata, the
+    # numeric and char predicates, `.indexOf`, `(type x)`, record fields — found by the set difference between the
+    # names analyzer.vs / macros.vs emit (`"vs.core/<row>"` and `(vs.reader-host/sym "<row>" "vs.core")`) and this
+    # table; each arity is the emission site's. MEASURED without them: `(load-string …)` of cohost.rewrite stopped
+    # with `Unable to resolve symbol: vs.core/rt-setof-own` (a set literal), and a fn value minted for the name by
+    # rt-var-of-fn tripped (a row no compiled code of the program references is not in the link's dispatch).
+    "rt-setof-own": [["v"]], "rt-kvmap-own": [["v"]], "rt-scat": [["a", "b"]], "rt-dyn": [["nm", "root"]],
+    "rt-var-of": [["nm"]], "rt-var-of-as": [["nm", "routed"]], "rt-var-of-root": [["nm", "root"]],
+    "rt-var-set!": [["nm", "v"]], "rt-var?": [["x"]], "rt-regex?": [["x"]],
+    "prog-h-throwable": [["cls", "msg"]], "prog-h-defonce": [["v", "f"]], "prog-h-defmulti": [["v", "nm", "d", "dflt", "h"]],
+    "prog-h-def-meta!": [["v", "m"]], "prog-h-def-var!": [["v"]], "prog-h-def-unbound": [["v"]],
+    "prog-h-type-object": [["qname"]], "prog-h-vs-type": [["x"]], "prog-h-jindex-of": [["s", "x", "from"]],
+    "prog-h-jlast-index-of": [["s", "x", "from"]], "prog-h-var-field-miss!": [["v", "mname"]],
+    "prog-h-field-get": [["inst", "k"]], "prog-h-field-set!": [["inst", "k", "nm", "v"]], "prog-h-raw-get": [["inst", "k"]],
+    "prog-h-fieldable?": [["x"]], "prog-h-field-cell": [["v"]], "prog-h-cell-get": [["c"]], "prog-h-cell-put!": [["c", "v"]],
+    "prog-h-io!": [["msg"]], "prog-h-clojure-version": [[]], "prog-h-loaded-libs": [[]], "prog-h-local-var": [[]],
+    "num-even?": [["x"]], "num-odd?": [["x"]], "num-zero?": [["x"]], "num-pos?": [["x"]], "num-neg?": [["x"]],
+    "num-float?": [["x"]], "num-integer?": [["x"]], "num-nat-int?": [["x"]], "num-neg-int?": [["x"]],
+    "num-pos-int?": [["x"]], "num-rational?": [["x"]],
+    "char-blank?": [["s"]], "char-ends-with?": [["s", "x"]], "char-includes?": [["s", "x"]], "char-starts-with?": [["s", "x"]],
     # UP1 A2: a user namespace's float literal is `(vs.core/rt-dbl-bits hi lo)` and its long literal past the int range
     # `(vs.core/rt-lng-bits hi lo)` (analyzer.vs num-literal-node). MEASURED without them (the A2 builder,
     # 8a7d041cb9650b2f): `(< 5 1e9)` in the REPL answered `Unable to resolve symbol: vs.core/rt-dbl-bits`.

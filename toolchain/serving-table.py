@@ -158,6 +158,11 @@ def main():
         line = line.strip()
         if line and not line.startswith('#'): admitted.add(line)
     records = os.path.join(vsdir, 'records')
+    # eve's vendored records (toolchain/eve-closure.txt) are PROGRAM code — a program that requires eve links them as its
+    # run 0 — never the builder's members, so never a serving row (records.py linkstream skips the same sources).
+    # MEASURED before (probe link of 2026-11-19, records with eve's bodies): rule B admitted eve.core/assoc and the bake
+    # stopped `Z3-v: assoc resolves to 3 exports`
+    evesrc = {l.strip() for l in open(os.path.join(vsdir, 'toolchain', 'eve-closure.txt'), encoding='utf-8') if l.strip()}
     rows = []
     for ns in sorted(os.listdir(records)):
         if ns.startswith('vs.kernel.wasm.'): continue
@@ -177,6 +182,7 @@ def main():
                     m = re.search(r'kind=(\d+)', line)
                     if m: kind = int(m.group(1))
             if not name or kind != 1: continue
+            if source in evesrc: continue
             t = fn_type(fnw)
             if t is None: continue
             params, results = t

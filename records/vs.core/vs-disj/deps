@@ -1,9 +1,6 @@
-=
-apply
-nil?
-type-byte
-vs.core/any-ref?
-vs.core/disj-fallback
-vs.core/set-disj-arm
-vs.core/set-disj-deep
+vs.core/prog--disj--2
+vs.core/prog--first
+vs.core/prog--next
+vs.core/prog--seq
+vs.core/rt-nil?
 vs.macros/defn-core

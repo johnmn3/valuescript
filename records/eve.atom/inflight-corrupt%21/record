@@ -1,0 +1,38 @@
+vs-record 1
+name eve.atom/inflight-corrupt!
+source vendor/eve/src/eve/atom.cljc
+span sha256:2389e4f43b5e8ae323a6195cbfaea09b2b24c366768a76488ee6f0a3819e9ec2 234
+module meta meta.wasm sha256:39d881f2f31eff25c8b0fb7567c48130cd0df388f87bf5005a1e27509ecd0ce7 749 kind=0
+module fn fn.wasm sha256:c4ccccfcd1afe9cd55e1cb380290a78042d8a18c5b6e95ea7288601a5b292f42 695 kind=1 arity=67
+leaf meta 0 "eve.atom/inflight-corrupt!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01inflight-corrupt!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01root-r"
+leaf meta 10 "\x01op"
+leaf meta 11 "\x01old"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "exclusive-hold protocol: ROOT_INFLIGHT count is corrupt"
+leaf fn 1 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 4 "vs.core/rt-ptab-call2"
+leaf fn 5 "identity"
+leaf fn 6 "\x02:op"
+leaf fn 7 "\x02:inflight-before"
+leaf fn 8 "\x02:hold"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+inline eve.mem/-load-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

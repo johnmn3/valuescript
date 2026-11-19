@@ -1,0 +1,7 @@
+=
+empty?
+first
+rest
+vs.interop/linearize
+vs.macros/cond-core
+vs.macros/defn-core

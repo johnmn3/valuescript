@@ -5,56 +5,56 @@ vs-pos 1 relative
 458 2 3 5 12 41
 460 2 4 13 4 31 vs.analyzer/wit-token-kind
 495 2 3 5 12 41
-497 2 -17 9 -1 120
+497 2 5 13 5 31 vs.analyzer/wit-token-text
 532 2 3 5 12 41
 534 2 7 9 7 20
 628 2 6 7 12 40 cond
-630 2 -20 56 -20 74
-637 2 -19 7 -1 121
-646 2 -22 30 -22 50 vs.analyzer/wit-token
+630 2 7 21 7 45 vs.analyzer/wit-parse-result
 663 2 6 7 12 40 cond
 664 2 -11 42 -11 59 vs.analyzer/wit-parse-pos
 678 2 8 9 8 38 and
 764 2 8 28 8 37
 778 2 8 9 8 38 and
 862 2 6 7 12 40 cond
-864 2 -21 31 -21 68
+864 2 -20 5 -1 122
 897 2 6 7 12 40 cond
 898 2 9 14 9 27
 912 2 9 9 9 45 and
+914 2 -4 63 -4 72
 998 2 9 28 9 44 vs.analyzer/wit-keyword?
-1324 2 9 9 9 45 and
+1324 2 -4 63 -4 72
+1328 2 9 9 9 45 and
 1408 2 6 7 12 40 cond
-1410 2 -3 60 -3 104 vs.analyzer/wit-parse-result
+1410 2 9 46 9 70 vs.analyzer/wit-parse-result
 1443 2 6 7 12 40 cond
-1444 2 10 13 10 26
-1458 2 10 9 10 42 or
-1547 2 10 27 10 41
-1561 2 10 9 10 42 or
+1444 2 -1 42 -1 59 vs.analyzer/wit-parse-pos
+1458 2 -10 65 -10 74
+1547 2 -12 41 -12 78
+1561 2 -10 65 -10 74
 1642 2 6 7 12 40 cond
 1644 2 10 50 10 59
 1656 2 6 7 12 40 cond
 1658 2 10 60 10 69
 1669 2 6 7 12 40 cond
-1701 2 -16 23 -16 41 vs.analyzer/wit-token-kind
+1701 2 11 14 11 27
 1715 2 11 9 11 63 and
+1717 2 11 28 11 62 or
 1801 2 11 32 11 41
-1815 2 -15 94 -15 112 vs.analyzer/wit-token-text
-1817 2 -9 85 -9 103 vs.analyzer/wit-parse-node
+1815 2 -15 69 -15 87 vs.analyzer/wit-token-kind
 1904 2 11 42 11 51
-1918 2 -9 85 -9 103 vs.analyzer/wit-parse-node
-1920 2 -7 60 -7 104
-2002 2 -16 15 -16 51
-2007 2 -6 41 -6 87
-2021 2 -16 15 -16 51
-2022 2 -9 85 -9 103 vs.analyzer/wit-parse-node
-2023 2 11 9 11 63 and
+1918 2 -15 69 -15 87 vs.analyzer/wit-token-kind
+1920 2 -15 94 -15 112 vs.analyzer/wit-token-text
+2007 2 11 52 11 61
+2021 2 -15 94 -15 112 vs.analyzer/wit-token-text
+2022 2 -15 69 -15 87 vs.analyzer/wit-token-kind
+2023 2 11 28 11 62 or
+2027 2 11 9 11 63 and
 2107 2 6 7 12 40 cond
-2109 2 -9 42 -9 59 vs.analyzer/wit-parse-pos
+2109 2 -10 17 -10 32
 2121 2 6 7 12 40 cond
-2123 2 11 81 11 90
+2123 2 -2 33 -1 116
 2134 2 6 7 12 40 cond
-2166 2 12 15 12 39 vs.analyzer/wit-parse-result
+2166 2 -12 33 -11 116 vs.analyzer/wit-parse-result
 2199 2 6 7 12 40 cond
 2204 2 2 3 12 42
 2205 0 0 0 0 0

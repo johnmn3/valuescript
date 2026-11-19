@@ -1,0 +1,22 @@
+vs-record 1
+name eve.slab-io/BOOK
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:8a6611bd2cf43645d9ae10bfd63f1f98f499489914ce4e17e786f7d7f648e4cc 28
+module value value.wasm sha256:19da19d1008e94274813a05fa86f7bc92f8afa15d2847145db8cc6ef288e2cc8 460 kind=2
+module meta meta.wasm sha256:e2e5c4df2def8c9b8db07d4c33303846b717afa60ddcbc1c15c6bbbc4aaea1fa 680 kind=0
+leaf value 0 "eve.slab-io/BOOK"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.slab-io/BOOK"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01BOOK"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

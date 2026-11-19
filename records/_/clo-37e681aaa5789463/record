@@ -1,0 +1,12 @@
+vs-record 1
+name clo-37e681aaa5789463
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
+order 1011277
+module clo-37e681aaa5789463 clo-37e681aaa5789463.wasm sha256:1fb02a6c6aa06d6d6ac9bda35b03fcd6a4d4dc9dcc2c7b81984195eed396df64 437 kind=1 cid=clo-37e681aaa5789463 capc=3 argc=2 arity=69
+leaf clo-37e681aaa5789463 0 "vs.core/num-add"
+leaf clo-37e681aaa5789463 1 "nth"
+leaf clo-37e681aaa5789463 2 "vs.core/num-mul"
+leaf clo-37e681aaa5789463 3 "assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

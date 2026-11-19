@@ -1,16 +1,15 @@
 == fn
 vs-pos 1 relative
-349 2 8 12 8 29 vs.jit-wasm/call-arg
+349 2 -44 37 -44 53 vs.jit-wasm/w6k-scratch
 406 2 -38 44 -38 56
 408 2 9 9 9 64
-410 2 -64 37 -64 53 vs.jit-wasm/w6k-scratch
+410 2 9 42 9 59 vs.jit-wasm/call-arg
 467 2 9 9 9 64
 476 2 9 5 22 13
 561 2 11 11 11 69
-563 2 -79 37 -79 53 vs.jit-wasm/w6k-scratch
-577 2 -72 37 -72 53 vs.jit-wasm/w6k-scratch
-615 2 -90 37 -90 53 vs.jit-wasm/w6k-scratch
-649 2 -72 37 -72 53 vs.jit-wasm/w6k-scratch
+563 2 11 45 11 68 vs.jit-wasm/w5-i32-scratch
+579 2 -87 44 -87 56
+613 2 11 45 11 68 vs.jit-wasm/w5-i32-scratch
 801 2 11 11 11 69
 855 2 9 5 22 13
 856 2 12 11 12 69

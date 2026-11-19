@@ -1,0 +1,17 @@
+vs-record 1
+name clo-f03954588f33f527
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
+order 1010938
+module clo-f03954588f33f527 clo-f03954588f33f527.wasm sha256:23a0f88216dc571d49667cc4cc02e7bd4bec2b38004aeb90191c0920f859d755 543 kind=1 cid=clo-f03954588f33f527 capc=1 argc=0 arity=65
+leaf clo-f03954588f33f527 0 "getMethod"
+leaf clo-f03954588f33f527 1 "getBasis"
+leaf clo-f03954588f33f527 2 "java.lang/Class"
+leaf clo-f03954588f33f527 3 "vs.core/prog-h-type-object"
+leaf clo-f03954588f33f527 4 "into-array"
+leaf clo-f03954588f33f527 5 "vs.interop/invoke"
+leaf clo-f03954588f33f527 6 "invoke"
+leaf clo-f03954588f33f527 7 "object-array"
+leaf clo-f03954588f33f527 8 "vec"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

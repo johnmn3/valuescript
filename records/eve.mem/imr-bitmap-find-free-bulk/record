@@ -1,0 +1,53 @@
+vs-record 1
+name eve.mem/imr-bitmap-find-free-bulk
+source vendor/eve/src/eve/mem.cljc
+span sha256:2739fb43a7d0957a53ab010a80c72388d86dbc7d15414ec162a5570821dd2d64 1178
+module meta meta.wasm sha256:08315556ee74e74b1fa0cbb5c4b9384f241733d20e1bfd5efb0e9cc0d018d597 1259 kind=0
+module fn fn.wasm sha256:785c87d37a909e7dd774fe61973cfb3323ecaa28ea49058cbf9f570aed129fef 4029 kind=1 arity=68
+leaf meta 0 "eve.mem/imr-bitmap-find-free-bulk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.mem"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01imr-bitmap-find-free-bulk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Like imr-bitmap-find-free but reads the bitmap in one bulk -read-bytes call,\x0a   then scans the local byte array. This avoids per-word fcntl lock overhead in\x0a   lustre mode where -load-i32 acquires a byte-range lock per call.\x0a   The snapshot may be slightly stale, but that is safe: the caller retries via\x0a   imr-bitmap-alloc-cas! which uses a proper CAS. total-bits is clamped to\x0a   what region actually holds past bm-byte-offset, as in imr-bitmap-find-free."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01region"
+leaf meta 12 "\x01bm-byte-offset"
+leaf meta 13 "\x01total-bits"
+leaf meta 14 "\x01start-bit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.mem/IMemRegion--vs-t--byte-length"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-pos?"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-min"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-ushr"
+leaf fn 10 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 11 "vs.core/rt-ptab-call3"
+leaf fn 12 "identity"
+leaf fn 13 "clo-cd323e61f01b4575"
+leaf fn 14 "clo-aa3806c50dc91330"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-ge"
+leaf fn 17 "vs.core/num-bxor"
+leaf fn 18 "vs.core/num-shl"
+leaf fn 19 "vs.core/num-band"
+leaf fn 20 "vs.core/num-zero?"
+leaf fn 21 "vs.core/num-inc"
+leaf fn 22 "vs.core/num-lt"
+inline eve.mem/-read-bytes
+inline eve.mem/bitmap-bits-in-region
+inline eve.mem/scan-free
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

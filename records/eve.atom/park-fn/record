@@ -1,0 +1,50 @@
+vs-record 1
+name eve.atom/park-fn
+source vendor/eve/src/eve/atom.cljc
+span sha256:e5dc8146b2891c463d82dd0c52c042ae092dbf6732e66f16f84f148a908ca3fb 258
+module meta meta.wasm sha256:5d242be449aedb7c9f795f4d773967d776312d99983f52aa8f0cf857bc724cc6 898 kind=0
+module value value.wasm sha256:a7c4c52b6722be64e6070e392edf0172a22954f46d2623d4752a55108b643e28 390 kind=2
+module meta.1 meta.1.wasm sha256:76d1216fa8764fb2d4266c18204ffb73eda01854c8e7a538e509f0873c1d2c3a 606 kind=0
+module fn fn.wasm sha256:cf2b6c30e4ed257dded25766e54679a3218160f951628a6b8ad856096100aee2 743 kind=1 arity=65
+leaf meta 0 "eve.atom/park-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01park-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The domain's park!: a block whose count reached 0 queued on the zero queue at the epoch now."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x01root-r"
+leaf meta 13 "\x01retire-q"
+leaf meta 14 "zipmap"
+leaf meta 15 "\x02:private"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.atom/park-fn"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.atom/park-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.atom"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01park-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:root-r"
+leaf fn 3 "get"
+leaf fn 4 "identity"
+leaf fn 5 "\x02:retire-q"
+leaf fn 6 "clo-9f481bb8066fa183"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,13 @@
+<
+>
+int
+not
+number?
+quot
+str
+string?
+vs.interop/class-name-of
+vs.interop/throw!
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

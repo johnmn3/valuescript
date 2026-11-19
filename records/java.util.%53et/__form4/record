@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.Set/__form4
+source src/java/util/Set.vs
+span sha256:c32a7639c00f504396e2213296252160b10bdcf8c9e50f549fb5bcc65ff47f2f 111
+module meta meta.wasm sha256:1928b5d3dd7462cbf18e072a688e03e35e5faf0fe951729967ed0f337468155d 517 kind=0
+leaf meta 0 "java.util.Set"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.util.Collection"
+leaf meta 4 "java.lang.Iterable"
+leaf meta 5 "zipmap"
+leaf meta 6 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

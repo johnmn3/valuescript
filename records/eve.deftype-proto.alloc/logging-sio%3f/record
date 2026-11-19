@@ -1,0 +1,26 @@
+vs-record 1
+name eve.deftype-proto.alloc/logging-sio?
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:76ed26d83375510c1008cbd72e3cae5491bfc395c9ca53b970aceb906c322b11 59
+module meta meta.wasm sha256:52a4a84c922d34c0cf3339480c2a05c07ea7fdad8df53d0d996bb8ac9dc66c25 670 kind=0
+module fn fn.wasm sha256:4a893c22fec5939b4222e7f2bbf5b41206bbaaa653074c2cbc2334d941a0e1cb 499 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.alloc/logging-sio?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01logging-sio?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

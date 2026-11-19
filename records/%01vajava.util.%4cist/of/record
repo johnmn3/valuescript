@@ -1,0 +1,19 @@
+vs-record 1
+name vajava.util.List/of
+source src/java/util/List.vs
+span sha256:367f3a2b5d7892ff855198cb02aba11cdc59b69d086425a50494610c63ed634d 326
+order 1006933
+module fn fn.wasm sha256:dfb55b146e52986943e551d66a067b64d6502eabf526a3533b95ce43ceaeaf6b 875 kind=1 arity=67
+leaf fn 0 "concat"
+leaf fn 1 "seq"
+leaf fn 2 "first"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.NullPointerException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "next"
+leaf fn 10 "vec"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

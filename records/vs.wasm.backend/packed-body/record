@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/packed-body
 source src/vs/wasm/backend.vs
-span sha256:24965454046e817d7dc4fa38fe427be39eb836b57b9a673fefb621c480a4b4e8 1071
-module fn fn.wasm sha256:014c1c4a63a1f406d8993062c8e01076121710d853b0daf7146fe74892f46f31 1132 kind=1
+span sha256:38d5f0d45d478b30875860af7591aa71ae02fa3683e517e323190d7093b56802 1758
+module fn fn.wasm sha256:860df502fcbcd7b8e344456f8a068bc6ebb0c23ce1f810a11c84fbcd659f04b1 1573 kind=1
 leaf fn 0 "\x01wasm\x00="
 leaf fn 1 "\x01wasm\x00i32-load"
 leaf fn 2 "l"
@@ -20,7 +20,9 @@ leaf fn 13 "\x01wasm\x00if"
 leaf fn 14 "\x01wasm\x00bit-and"
 leaf fn 15 "\x01wasm\x00unreachable"
 leaf fn 16 "vs.compiler-utils/dsl-list1"
+leaf fn 17 "\x01b"
+leaf fn 18 "vs.compiler-utils/dsl-list4"
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/packed-arg
 layout value
-minter c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

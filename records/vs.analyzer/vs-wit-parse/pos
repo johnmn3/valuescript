@@ -21,11 +21,11 @@ vs-pos 1 relative
 1945 2 8 5 25 82
 1992 2 8 44 8 62
 1999 2 8 5 25 82
-2029 2 9 11 9 39 vs.analyzer/wit-at?
-2560 2 11 9 25 80 cond
+2029 2 -3 16 -3 25 vs.analyzer/wit-at?
+2560 2 9 7 25 81
 2562 2 10 30 10 51 vs.analyzer/wit-parse-node
 2597 2 10 9 10 59 vs.analyzer/accumulator-3
-2644 2 11 9 25 80 cond
+2644 2 9 7 25 81
 2645 2 12 11 12 49 vs.analyzer/wit-at?
 3178 2 11 9 25 80 cond
 3180 2 13 21 13 61
@@ -72,5 +72,6 @@ vs-pos 1 relative
 7024 2 25 32 25 77
 7036 2 25 15 25 78 vs.analyzer/wit-error
 7162 2 11 9 25 80 cond
+7165 2 9 7 25 81
 7166 2 8 5 25 82
 7167 0 0 0 0 0

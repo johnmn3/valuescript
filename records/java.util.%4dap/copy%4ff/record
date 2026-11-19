@@ -1,0 +1,35 @@
+vs-record 1
+name java.util.Map/copyOf
+source src/java/util/Map.vs
+span sha256:67cd8e3279e4d09d7c31bffc5a1275ce9280afc5f19ce3b90780aab0188980ba 194
+order 1006929
+module fn fn.wasm sha256:9310a6834335a15a8cb5e8785f86705030aff70d2ca0059e96194a82cb146bd9 2102 kind=1 arity=65
+leaf fn 0 "map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "string?"
+leaf fn 4 "vs.interop/class-name-of"
+leaf fn 5 "#"
+leaf fn 6 "entrySet"
+leaf fn 7 "str"
+leaf fn 8 "vs.interop/-methods"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "contains?"
+leaf fn 12 "vs.interop/find-method*"
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "vec"
+leaf fn 20 "seq"
+leaf fn 21 "java.lang.NullPointerException"
+leaf fn 22 "\x02:message"
+leaf fn 23 "\x02:cause"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "throw-error"
+leaf fn 26 "java.util.Map/-map-of"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

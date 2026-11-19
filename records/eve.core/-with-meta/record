@@ -1,0 +1,11 @@
+vs-record 1
+name eve.core/-with-meta
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:61678c47509d39d2c959378c8a2b2cfda7d1acb5bb8169a601bdd72b21cbb5d1 45
+order 1008051
+module fn fn.wasm sha256:1cb642d341e78290fb338b538027c0ad3757b8fb116e39b7cc42ae961a2f8938 419 kind=1 arity=66
+leaf fn 0 "eve.core/IWithMeta--vs-t--with-meta"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,40 @@
+vs-record 1
+name eve.map/node-byte-size
+source vendor/eve/src/eve/map.cljc
+span sha256:103b50e31b376db90093c9e338b4a1477073169478abea9b0d4b82714038b65f 262
+module meta meta.wasm sha256:0bb0e0d7bdeb0897efbe5240d4523c24aced1234a27d9daa74f96d5ed9402cd8 852 kind=0
+module fn fn.wasm sha256:61521d8153c39c875cfb7932591dc39ef54794fb0111ba0f5eb28882d8b6b8e2 2653 kind=1 arity=68
+leaf meta 0 "eve.map/node-byte-size"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01node-byte-size"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Compute total byte size of a bitmap node."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01node-off"
+leaf meta 13 "\x01data-bm"
+leaf meta 14 "\x01node-bm"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.map/NODE_HEADER_SIZE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-ushr"
+leaf fn 7 "vs.core/num-band"
+leaf fn 8 "vs.core/num-ulong"
+leaf fn 9 "eve.map/node-kv-total-size"
+leaf fn 10 "vs.core/num-long"
+inline eve.hamt-util/popcount32
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

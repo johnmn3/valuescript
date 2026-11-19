@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.chunk/__form6
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:437198efc7429e4916a081da72ca632dbfc60336e2eec9bbbc5deb0e68779544 2150
+order 6
+module meta meta.wasm sha256:9365add0ff6b5ee3e5ac5957bca1da1ca5b729e2306b80e619e0cdb9aa817280 940 kind=0
+leaf meta 0 "eve.flat.chunk/f32->host"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f32->host"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An f32 cell as this host's float: a Float on the JVM and bb (fio's f32\x0a   answers it widened to a double, exactly); jank's and glojure's f32 is\x0a   already the value the column always read back."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

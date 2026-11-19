@@ -1,0 +1,17 @@
+assoc
+clojure.core/get
+clojure.core/merge
+clojure.core/seq-to-map-for-destructuring
+clojure.core/seq?
+eve.deftype-proto.proto-map/lookup
+get
+list
+not
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/expand-by-name
+vs.macros/or-core
+vs.macros/when-core

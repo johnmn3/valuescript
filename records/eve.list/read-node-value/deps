@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.list/NODE_VDATA_OFFSET
+eve.list/NODE_VLEN_OFFSET
+eve.list/deserialize-element-bytes
+eve.slab-io/read-bytes
+eve.slab-io/read-i32
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

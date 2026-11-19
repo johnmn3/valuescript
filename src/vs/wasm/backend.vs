@@ -179,17 +179,25 @@
   [j]
   (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/i32-load) (lsym 0)) :offset) (+ 24 (* 4 j)))))
 (defn- packed-body
-  "invoke.d1's body for a fn of four to eight params (model-migration D0-32): the image's one convention for them (program-
-   runtime $calln: a 'pak ' block, typekey @+0, count @+16, applied through clo-invoke1 — boot.vs $lk_rowfill's packed
-   entry, register #59). a0 a pack of exactly arity args calls $entry with them; anything else is an arity the fn has not
+  "invoke.d1's body for a fn of four to eight params (vs.wasm.encode/invoke-packed-body! writes these bytes, and says who
+   calls it): the CLO block b's capture count (+16) arity - 1 — THE SESSION'S CLOSURE called with one argument
+   (EVE-IN-LANDING-PLAN D6) — calls $entry with its captures (+24 + 4i), then a0; else a0 a pack of exactly arity args
+   (model-migration D0-32: program-runtime $calln's 'pak ' block, typekey @+0, count @+16, applied through clo-invoke1 —
+   boot.vs $lk_rowfill's packed entry, register #59) calls $entry with them; anything else is an arity the fn has not
    (`unreachable`, as the other entries)"
   [arity]
   (let [stamp (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load (lsym 0)) (int-form 543908208))   ;; 'pak ', spelled as int-form spells an aligned constant
         cnt (cu/dsl-list3 'wasm/= (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/i32-load) (lsym 0)) :offset) 16))
                           arity)
-        call (loop [j 0 a (cu/acc+ (cu/acc) 'entry)] (if (< j arity) (recur (inc j) (cu/acc+ a (packed-arg j))) a))]
-    (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/if) (cu/dsl-list3 'wasm/bit-and stamp cnt)) (cu/acc-list call))
-                          (cu/dsl-list1 'wasm/unreachable)))))
+        call (loop [j 0 a (cu/acc+ (cu/acc) 'entry)] (if (< j arity) (recur (inc j) (cu/acc+ a (packed-arg j))) a))
+        packed (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/if) (cu/dsl-list3 'wasm/bit-and stamp cnt)) (cu/acc-list call))
+                                     (cu/dsl-list1 'wasm/unreachable)))
+        caps (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load 'b :offset 16) (- arity 1))
+        ccall (loop [i 0 a (cu/acc+ (cu/acc) 'entry)]
+                (if (< i (- arity 1))
+                  (recur (inc i) (cu/acc+ a (cu/dsl-list4 'wasm/i32-load 'b :offset (+ 24 (* 4 i)))))
+                  (cu/acc+ a (lsym 0))))]
+    (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) 'wasm/if) caps) (cu/acc-list ccall)) packed))))
 (defn invoke-defns
   "THE ROW'S ENTRIES (model-migration U2.3 (2); dynamic-link-abi.md §4.1, §10a): under THE SESSION's exec
    (`__vs-session-exec?`, program-runtime: ses_open's flag, the dev image's compile) a fn def's module of arity <= 8 also
@@ -199,7 +207,9 @@
    the other entries trap (`unreachable`: an arity the fn has not; the arity error is the program runtime's, not this
    module's). Outside the session no module changes, so the records tree's bytes never move. Each entry's form is built
    by two-argument pushes. m: the module's accumulator -> m
-   THE SESSION'S CLOSURES (Act 3 U2.4 Lane E, 2026-10-31): at arity <= 3, invoke.d<k> for every k <= arity serves a CLO
+   THE SESSION'S CLOSURES (Act 3 U2.4 Lane E, 2026-10-31; at every arity <= 8 since EVE-IN-LANDING-PLAN D6 — past 3 the
+   entries were `unreachable` and a closure of two captures and two params trapped the image; invoke.d1 at 4 … 8 serves
+   the closure of arity - 1 captures and the packed call, packed-body): invoke.d<k> for every k <= arity serves a CLO
    block holding c = arity - k captures — a fn def's own value (the loader's clo0(R), no capture) at k = arity, and a
    LIFTED closure (program-runtime clolift: its captures prepended to its params) at its argc, minted with its row by
    d-emit-mkclo below. The block's capture count (+16) is checked against c (`unreachable` when it differs: an arity
@@ -218,7 +228,7 @@
                    (if (< i k) (recur (inc i) (cu/acc+ (cu/acc+ (cu/acc+ v (lsym i)) :-) :i32)) v))
               c (- arity k)
               capc (cu/dsl-list4 'wasm/i32-load 'b :offset 16)
-              body (cond (and (<= arity 3) (<= k arity))   ;; Lane E: the capture entries (THE SESSION'S CLOSURES)
+              body (cond (and (<= k arity) (not (and (= k 1) (> arity 3))))   ;; Lane E: the capture entries (THE SESSION'S CLOSURES), at every arity (D6)
                          (cu/dsl-list3 'wasm/do
                            (cu/dsl-list3 'wasm/when (if (= c 0) capc (cu/dsl-list3 'wasm/not= capc c)) (cu/dsl-list1 'wasm/unreachable))
                            (cu/dsl-list* 'entry
@@ -1563,8 +1573,14 @@
    clolift; boot.vs rec_add names its record so; the loader's vr-row-record(k, R) publishes clo0(R) through that Var), so the
    block's cid is its row R and clo-invoke<k> reaches the row's invoke.d<k> (invoke-defns above: captures first). A cid no
    load published (a lifted def with no row: arity past 3) reads h.V's miss, the name's own fn value — whose cid is the
-   content cid, as before. A session module is loaded, never linked, so THE LINK's mint rule (boot.vs §5.9) never walks this
-   site. MEASURED before (probe a63ab7aa, m7 under VS_UNI_FRAME=why: 0 UNI-GAP, 5/11): six requests threw their closure's
+   content cid, as before. A session module is loaded — and, since THE MACRO LOAD, also dumped and linked into the program:
+   there THE LINK rewrites every constant whose text keys a closure row to the row (boot.vs $lk_dsite, rule (3)), h.V's
+   argument included, so the site is `(if (< cid 65536) cid (clo-cid (h.V cid)))` — the row as it stands in a linked
+   program (what a program's own mint passes), the loader's fn value in the session, where the cid is its name leaf.
+   MEASURED before (the macro lane, image 24f2bb5a): a loaded value def holding closures — java.util.AbstractMap's
+   -methods, which a program's (java.util.HashMap.) composes — linked `i32.const 439 · call var-or-fn-value · i32.load +20`,
+   and the program trapped out of bounds (`(let [m (java.util.HashMap.)] … (.clear m) …)` with a defmacro beside it;
+   eve's flat1 the same, at form268); the shipped builder alone runs it. MEASURED before (probe a63ab7aa, m7 under VS_UNI_FRAME=why: 0 UNI-GAP, 5/11): six requests threw their closure's
    content cid at the chain's wall (`ran-trapped thrown Wasm exception word=82224896 text=clo-3ef319f67bfac53d row=6269`,
    82224896 the cid `i32.const` h8's module passes to u.C0) while the lifted body sat loaded at row 6266. Outside the
    session nothing changes (the records tree's bytes never move)."
@@ -1580,7 +1596,9 @@
                              (if (jw/w5-rung-type? et) (d-box-local cx lw et) lw))))))
           gfi (jw/w5-getvar-fi env)
           cidv (if (and (>= gfi 0) (true? (__vs-session-exec?)))
-                 (cu/dsl-list4 'wasm/i32-load (call-fi cx gfi (cu/dsl-list1 cid)) :offset 20)
+                 (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u cid 65536)
+                   cid
+                   (cu/dsl-list4 'wasm/i32-load (call-fi cx gfi (cu/dsl-list1 cid)) :offset 20))
                  cid)]
       (cu/pair (call-fi cx (+ (jw/mkclo-fi mb) capc) (cu/form-concat (cu/dsl-list1 cidv) caps)) host-type))))
 
@@ -2053,7 +2071,12 @@
             (let [x (cu/pair-form (d-emit-as cx a0 env opmt))
                   y (cu/pair-form (d-emit-as cx a1 env opmt))]
               (cu/pair (d-emit-compare name x y) 0x7f))))
-        (jw/w5-rung-test? node env) (d-rung-test cx node env)
+        ;; a fused rung test in VALUE position: the raw 0/1 i32 form with its machine type — the pair every caller of
+        ;; this walk reads (d-emit-as-boxed takes the form and the type; jit_wasm.vs's arm answers 0x7f after emitting
+        ;; the test). MEASURED before (2026-11-06, main's builder): the bare form was read as a pair, d-coerce matched
+        ;; no arm and gapped the frame — `(let [t (> i 6)] …)` or an `or` in a loop that holds a closure (the UNI frame
+        ;; was the only frame for it) compiled to no module (docs/vs-cohost/STATUS.md, the emitter defect)
+        (jw/w5-rung-test? node env) (cu/pair (d-rung-test cx node env) 0x7f)
         (and (= argc 2) (or (= name "=") (= name "not="))
              (or (jw/host-abi mb) (jw/host-call-abi mb) (jw/uni-flag mb))
              (jw/w5-typename-eq? node env))
@@ -3224,16 +3247,38 @@
 
 (defn d-emit-spread
   "w5-emit-spread: a call wider than the frame's call-direct slots — the arguments conj'd in order onto one kernel
-   vector (vec_create, then vec_conj_off each), then u.d1 over it with the site's leaf \"S &N\" -> [form mt]"
+   vector (vec_create, then vec_conj_off each), then u.d1 over it with the site's leaf \"S &N\" -> [form mt].
+   Under THE SESSION's exec (a record it loads, and dumps for the program's link): `(apply S <the vector>)` — u.d2 of
+   `apply` over S's value read by its CONSTANT name, `(make-fn-value S)` through u.d1, the shape THE LINK reads as a fn
+   value by name (boot.vs $lk_dsite rule (2)). The session's runtime once answered the \"S &N\" leaf itself (program-runtime
+   $ld_spread, which stripped the suffix and read S's value from the COMPUTED name); a computed name reaching
+   prog:lookup-value/L made every mint downstream of its param untrusted, and THE LINK's core walk took the coarse fallback
+   — MEASURED (the macro lane's landing, 2026-11-17): `E 1482 32040 33554433 0` (reason 2, the mint's cid unknown), and with
+   $ld_spread's body stubbed `E 6668 259722 0 0`. The name is static here, so it is passed as such.
+   The text `make-fn-value` is cut from a constant that names no row (a trailing space; a space never occurs in a name):
+   the bare constant keys make-fn-value/1's closure row (THE LINK's rule (3)), so the core's walk took it for a cid a
+   closure can carry, made make-fn-value/1 an arm of invoke.d1, and every value a closure is invoked with became a name
+   fnval mints — MEASURED (2026-11-18, the path boot.vs now prints): pm_serve -> pm_ask -> pcall1 -> apply-value-1/2 ->
+   leg!not-callable -> pthrow_cast -> pstr1 -> cv_prstr -> clo-invoke1 -> invoke/d1 -> make-fn-value/1 -> fnval -> clo0 ->
+   clo-new, `E 1482 32040 33673601 0`. No other constant of the corpus had that text."
   [cx node env vc vj d1]
   (let [argc (jw/ir-call-argc node)
-        soff (jw/w5-spread-off node argc)]
+        soff (jw/w5-spread-off node argc)
+        vecf (loop [i 0 v (call-fi cx vc (cu/dsl-list0))]
+               (if (< i argc)
+                 (recur (inc i) (call-fi cx vj (cu/dsl-list2 v (d-host-operand cx (jw/call-arg node i) env))))
+                 v))]
     (when (< soff 0) (gap! "w5-emit-spread: a call with no static name (the current frame gaps)"))
-    (cu/pair (dcall-form cx (cu/dsl-list1 (loop [i 0 v (call-fi cx vc (cu/dsl-list0))]
-                       (if (< i argc)
-                         (recur (inc i) (call-fi cx vj (cu/dsl-list2 v (d-host-operand cx (jw/call-arg node i) env))))
-                         v)))
-                 soff d1) host-type)))
+    (if (true? (__vs-session-exec?))
+      (let [noff (jw/wasm-intern-str (jw/uni-callee-name node))
+            mfv (jw/wasm-intern-str (subs "make-fn-value " 0 13))   ;; never the bare text: see the docstring
+            aoff (jw/wasm-intern-str "apply")
+            d2 (jw/wu-fi-d2)]
+        (when (or (< noff 0) (< mfv 0) (< aoff 0) (< d2 0))
+          (gap! "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"))
+        (cu/pair (dcall-form cx (cu/dsl-list2 (dcall-form cx (cu/dsl-list1 (__vs-lit-intern noff)) mfv d1) vecf) aoff d2)
+                 host-type))
+      (cu/pair (dcall-form cx (cu/dsl-list1 vecf) soff d1) host-type))))
 
 (defn d-emit-jsobj-fold
   "w5-emit-jsobj-fold: a wide js-obj — an odd count evaluates every operand and ends in (js-obj <last>); an even

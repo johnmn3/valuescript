@@ -1,4 +1,5 @@
 vs.core/prog-h-host-unseqable?
+vs.core/prog-h-implements?
 vs.core/prog-h-pred-seq?
 vs.core/prog-h-pred-vec?
 vs.core/rt-map?

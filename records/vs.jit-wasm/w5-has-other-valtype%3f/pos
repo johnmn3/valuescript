@@ -3,13 +3,18 @@ vs-pos 1 relative
 343 2 2 3 5 14
 354 2 3 9 3 30
 356 2 3 14 3 29 vs.jit-wasm/-vcount
-500 2 -10 41 -10 69 vs.jit-wasm/w5-counter-operand?
-593 2 -10 14 -10 40 vs.jit-wasm/w5-fold-safe-int-lit?
-694 2 3 14 3 29 vs.jit-wasm/-vcount
+595 2 -10 14 -10 40 vs.jit-wasm/w5-fold-safe-int-lit?
+599 2 3 14 3 29 vs.jit-wasm/-vcount
+600 2 -10 41 -10 69 vs.jit-wasm/w5-counter-operand?
+693 2 3 14 3 29 vs.jit-wasm/-vcount
 862 2 3 9 3 30
 893 2 3 5 5 13
 895 2 4 26 4 41 vs.jit-wasm/-vnth
-1039 2 -11 5 -10 71 or
+1034 2 -12 12 -12 29 vs.jit-wasm/call-arg
+1038 2 4 26 4 41 vs.jit-wasm/-vnth
+1039 2 -12 33 -12 50 vs.jit-wasm/call-arg
+1139 2 -12 3 -10 72
+1232 2 -12 33 -12 50 vs.jit-wasm/call-arg
 1233 2 4 26 4 41 vs.jit-wasm/-vnth
 1843 2 4 19 4 44 vs.jit-wasm/-vnth
 2703 2 4 16 4 50

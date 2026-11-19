@@ -1,0 +1,28 @@
+vs-record 1
+name eve.net.bytes/slice
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:68215111e77170abf3c0d4f45c60de7aac7b31306c19e9d8795fffe676296eb0 70
+module meta meta.wasm sha256:ad3243d72e23480338c878b8b95f5e7c29947d45596c992d285fef67d6cfdb02 742 kind=0
+module fn fn.wasm sha256:0146ae2659c52dd286ff183f4ff27c3c3a5ab8d4d24213f062379e94c994359d 354 kind=1 arity=67
+leaf meta 0 "eve.net.bytes/slice"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slice"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "bytes [from, to)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x01from"
+leaf meta 13 "\x01to"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "subvec"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

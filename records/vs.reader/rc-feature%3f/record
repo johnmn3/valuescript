@@ -1,19 +1,20 @@
 vs-record 1
 name vs.reader/rc-feature?
 source src/vs/reader.vs
-span sha256:4393ae21faf64c9788aea91fb2edc5228cecc8317cb633b27d8babcedbc17894 318
-module fn fn.wasm sha256:b8f2e016cab0e7a3688a237105aa8e95e85c6a670d7bebcb8f4634cb401c8291 1364 kind=1
+span sha256:3da505c36796199c5a657305e3c54eb0a59bc5f1b6beb442303449dd3a248514 336
+module fn fn.wasm sha256:77b90f990a9b90b0e334ad8589170e8bc87d84279bb9e26b10bb94ccbb6c7acf 1470 kind=1
 leaf fn 0 "default"
 leaf fn 1 "values-equal"
-leaf fn 2 "vs.reader/rc-mode"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "allow"
-leaf fn 6 "clj"
-leaf fn 7 "vs.reader/rc-features"
-leaf fn 8 "count"
-leaf fn 9 "nth"
-leaf fn 10 "vs.reader/rc-dialect"
+leaf fn 2 "vs"
+leaf fn 3 "vs.reader/rc-mode"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "allow"
+leaf fn 7 "clj"
+leaf fn 8 "vs.reader/rc-features"
+leaf fn 9 "count"
+leaf fn 10 "nth"
+leaf fn 11 "vs.reader/rc-dialect"
 inline vs.reader/rc-feature-in?
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

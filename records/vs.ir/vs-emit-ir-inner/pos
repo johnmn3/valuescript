@@ -10,7 +10,7 @@ vs-pos 1 relative
 458 2 8 7 8 19
 552 2 7 5 41 73 cond
 554 2 8 50 8 76
-563 2 8 29 8 77 vs.ir/vs-ir-node
+563 2 7 5 41 73 vs.ir/vs-ir-node
 579 2 7 5 41 73 cond
 580 2 9 7 9 21
 674 2 7 5 41 73 cond

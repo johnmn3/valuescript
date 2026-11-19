@@ -1,0 +1,27 @@
+vs-record 1
+name eve.net.gcm/xor-bytes
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:e9df557f026101d3353d498f05f3fd65471b11931df8cec9ddc56ef3be0c05cd 42
+module meta meta.wasm sha256:e0328d629339d37481fdaff5333490fa3f1d2ac7ce19c3ab1ebefd1628c22332 715 kind=0
+module fn fn.wasm sha256:3c015b5a253e83006cb58bc0a18a6a8afef64905f951a8f2381fac9f289da1d5 383 kind=1 arity=66
+leaf meta 0 "eve.net.gcm/xor-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.gcm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01xor-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bxor"
+leaf fn 1 "lookup-value"
+leaf fn 2 "mapv"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

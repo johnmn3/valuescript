@@ -1,0 +1,12 @@
+==
+clojure.core/merge
+eve.map/kv-data-start-off
+eve.map/skip-kv-at
+list
+vs.core/num-inc
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

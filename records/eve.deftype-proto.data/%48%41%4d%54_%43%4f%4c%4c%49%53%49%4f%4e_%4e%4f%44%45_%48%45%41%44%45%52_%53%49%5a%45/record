@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/HAMT_COLLISION_NODE_HEADER_SIZE
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:223a89ff628babd0509390d42823397e61f07df7b9ca494d03ccd01c629a3a0a 47
+module value value.wasm sha256:9abd75154f4668feeea10bfc13a65eb25fef8044e5be605b3d33b8f624d7bea8 492 kind=2
+module meta meta.wasm sha256:e65baf0247bcb1158ee2ea14b2864632144533fd10a6e2d79def9fc2e6ebe253 754 kind=0
+leaf value 0 "eve.deftype-proto.data/HAMT_COLLISION_NODE_HEADER_SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/HAMT_COLLISION_NODE_HEADER_SIZE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01HAMT_COLLISION_NODE_HEADER_SIZE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,18 @@
+vs-record 1
+name clojure.lang.PersistentList/__form6
+source src/clojure/lang/PersistentList.vs
+span sha256:b554c624021c383ed56b560071bccb4ed2bcce21f5204a782b7581ab0b5f83aa 195
+module meta meta.wasm sha256:f46a80ddedb4bdda0be4908a98704e4cbbe3fc0508938622e8c69bc315af6f93 613 kind=0
+leaf meta 0 "clojure.lang.ASeq"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "clojure.lang.Obj"
+leaf meta 4 "clojure.lang.ISeq"
+leaf meta 5 "clojure.lang.Sequential"
+leaf meta 6 "java.util.List"
+leaf meta 7 "java.io.Serializable"
+leaf meta 8 "clojure.lang.IHashEq"
+leaf meta 9 "zipmap"
+leaf meta 10 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

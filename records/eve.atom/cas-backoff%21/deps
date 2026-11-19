@@ -1,0 +1,16 @@
+clojure.core/merge
+eve.atom/BACKOFF_CAP_MS
+eve.process/sleep-ms!
+list
+rand-int
+vs.core/num-gt
+vs.core/num-inc
+vs.core/num-min
+vs.core/num-shl
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core

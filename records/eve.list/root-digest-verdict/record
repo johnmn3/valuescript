@@ -1,0 +1,39 @@
+vs-record 1
+name eve.list/root-digest-verdict
+source vendor/eve/src/eve/list.cljc
+span sha256:3a94e24edaac9cefe651600c829d3c02ad5917334f755438d0de8f255bf68555 1259
+module meta meta.wasm sha256:bedcaa76bc0a978540965c1a688fedea9d1bdbfbd59826e01fea9ca838d3bc74 1832 kind=0
+module fn fn.wasm sha256:e8d7049cc05366b537d28ad709f8c0a6a37ef15b947cbd4e1dc16e0e9061f01b 1171 kind=1 arity=66
+leaf meta 0 "eve.list/root-digest-verdict"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01root-digest-verdict"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Merkle Phase 4 (\xc2\xa72b) digest seam for equiv \xe2\x80\x94 ported from canonical eve\x0a   (commit 366e9b2). When\x0a   collection roots carry cached digests (Phase 3's eve layout \xe2\x80\x94 an open\x0a   fork: lists have no root header block at all today, see Phase 3's\x0a   STATUS), this answers :equal or :unequal for two EveList roots whose\x0a   digests decide, and :walk for everything else (no digest on either\x0a   root, a root of any other type, any doubt). equiv calls it only after\x0a   its own partition gates (sequential? + count) have passed, and falls\x0a   back to the structural walk on :walk. Wired to the Phase 3 eve cache\x0a   (eve.digest, layout B-prime) 2026-10-25: the gate below answers :walk\x0a   unless BOTH roots are EveList roots (an EveVector included in the\x0a   exclusions: list/vec equality is the walk's, though both are\x0a   sequential), and eve.digest answers :walk for any root whose content\x0a   has no digest. (The Phase 4 note above that lists have no root header\x0a   block was wrong: an EveList's offset__ is its header block, with a\x0a   descriptor row like every root's.)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.list/eve-list?"
+leaf fn 1 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 4 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 5 "eve.digest/root-digest"
+leaf fn 6 "\x02:walk"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "\x02:equal"
+leaf fn 9 "\x02:unequal"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.digest/digest-verdict
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

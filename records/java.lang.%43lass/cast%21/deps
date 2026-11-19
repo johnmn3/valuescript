@@ -1,0 +1,8 @@
+java.lang.Class/class-name
+nil?
+str
+vs.interop/class-name-of
+vs.interop/instance-of?
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/or-core

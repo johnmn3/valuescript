@@ -1,16 +1,20 @@
 vs-record 1
 name vs.core/prog--key--1
 source src/vs/core.vs
-span sha256:7eb5d511b194fa6cd485311459f46ab892015f7c7dd2909e7db670541c914376 224
-module fn fn.wasm sha256:5c00b77f40a03603e15c97dac409189d3a9058d278d69df5af02d3337653428e 773 kind=1
-leaf fn 0 "vs.core/rt-nil?"
-leaf fn 1 "java.lang.NullPointerException"
-leaf fn 2 "key: nil is not a map entry"
-leaf fn 3 "vs.core/prog-h-throwable"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/rt-map-entry?"
-leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/prog--nth--3"
-leaf fn 8 "vs.core/prog-h-entry-cce"
+span sha256:d74aea0332564f29f07c828be1c6694cd5f74427faa37d8c1e5f6bb11a8e8f32 437
+module fn fn.wasm sha256:200f26502903ea223898315a23317a4eeaa5ce9a99d7bf24565ff792b9b49c9c 977 kind=1
+leaf fn 0 "clojure.lang.IMapEntry"
+leaf fn 1 "key"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "java.lang.NullPointerException"
+leaf fn 5 "key: nil is not a map entry"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "throw-error"
+leaf fn 8 "vs.core/rt-map-entry?"
+leaf fn 9 "vs.core/rt-nil"
+leaf fn 10 "vs.core/prog--nth--3"
+leaf fn 11 "vs.core/prog-h-entry-cce"
+leaf fn 12 "vs.core/rt-call1"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

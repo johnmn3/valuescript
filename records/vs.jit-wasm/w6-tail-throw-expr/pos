@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 341 2 2 12 2 30
-389 2 2 3 9 18
+389 2 3 5 9 17 cond
 391 2 4 7 4 24
 490 2 3 5 9 17 cond
 492 2 4 25 4 45 vs.jit-wasm/ir-throw-expr
@@ -15,8 +15,10 @@ vs-pos 1 relative
 931 2 6 26 7 88
 933 2 7 35 7 51
 981 2 7 32 7 63
+1036 2 -6 83 -6 96 vs.jit-wasm/-vnth
+1041 2 7 32 7 63
 1078 2 7 28 7 87
-1080 2 -6 83 -6 96 vs.jit-wasm/-vnth
+1080 2 7 64 7 82 vs.jit-wasm/ir-throw-expr
 1094 2 7 28 7 87
 1100 2 5 28 8 30
 1106 2 3 5 9 17 cond

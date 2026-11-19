@@ -1,0 +1,34 @@
+vs-record 1
+name eve.deftype-proto.alloc/stop-logging!
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:5e0dd3527a918fea59d1c6e91ca8e56126c4b5234b4d69dcaaaf4f6e3b0cfdf5 271
+module meta meta.wasm sha256:986856f8695a0b0fb40125bf3f12109847b48e309e74a73ce29733fe479eb092 872 kind=0
+module fn fn.wasm sha256:a37070665d8d2a4d48c3f03056ebde8353dd0a913acb0630df7a097574eb0014 825 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.alloc/stop-logging!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stop-logging!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Stop recording through a logging sio (the swap is over; values that still\x0a   carry the wrapper keep working, their allocations no longer logged)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:vs-lay--1679067756"
+leaf fn 6 "vs.core/rt-slot-ref"
+leaf fn 7 "\x02:log"
+leaf fn 8 "vs.core/rt-field"
+leaf fn 9 "reset!"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

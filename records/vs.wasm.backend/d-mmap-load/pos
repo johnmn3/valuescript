@@ -2,7 +2,7 @@
 vs-pos 1 relative
 348 2 4 37 4 47 vs.wasm.backend/cx-mb
 361 2 4 17 4 48
-368 2 4 11 4 49 vs.wasm.backend/lsym
+368 2 -1 11 -1 46 vs.wasm.backend/lsym
 395 2 4 3 10 25
 397 2 4 53 4 73
 406 2 4 3 10 25

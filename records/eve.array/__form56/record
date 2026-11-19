@@ -1,0 +1,11 @@
+vs-record 1
+name eve.array/__form56
+source vendor/eve/src/eve/array.cljc
+span sha256:4bdf26b35c2f296cc40262daa81643288d00fac9f3f6e0e3d0705c23cdfef637 99
+module meta meta.wasm sha256:938e95775915b9483305df77d1360c3ebda5494208f171b0bf9097058251e3cf 446 kind=0
+leaf meta 0 "\x02:array"
+leaf meta 1 "clo-43aa41cbbd20bfd9"
+leaf meta 2 "eve.codec/register-collection-writer!"
+inline eve.array/write-host-array!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

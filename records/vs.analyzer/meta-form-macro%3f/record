@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/meta-form-macro?
+source src/vs/analyzer.vs
+span sha256:044d42e7336e46863136fb19e00b41336ccb9283eec4ed7d27946727df38eb65 613
+module fn fn.wasm sha256:0fe1db54281a18ddec6060b135b4c8c3abde388287b625736cf733e6e0231b37 2208 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "name"
+leaf fn 3 "macro"
+leaf fn 4 "values-equal"
+leaf fn 5 "true"
+leaf fn 6 "vs.analyzer/meta-form-macro?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

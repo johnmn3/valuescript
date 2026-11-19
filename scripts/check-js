@@ -44,6 +44,15 @@ set -uo pipefail
 unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX
 VSROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REPO="$(git -C "$VSROOT" rev-parse --show-toplevel)" || exit 2
+# TWO LAYOUTS. The rows above are spelled for the VS tree nested as <repo>/vs. In the valuescript repository (VS's
+# home since the split) the VS tree IS the repository root: the same directories are bin/, bench/, term/hosts/,
+# hosts/cloudflare/ and wasm-threads/, and the parent repository's own rows (scripts/, aegis/, atom-broker/…, demo.mjs,
+# playwright.config.js) name nothing — there scripts/ is VS's own scripts directory, which the rule never admitted
+# (vs/scripts/ nested), so those rows apply only when there is a parent. P is the VS tree's path inside the
+# repository, read from git: "vs/" nested, "" standalone.
+# MEASURED before this (2026-11-15, the standalone repository at e62199fce): every row carried the vs/ prefix, so
+# 51 of the 75 JavaScript files read NOT-ADMITTED and the gate — one of the pre-commit hook's three — always FAILED.
+P="$(git -C "$VSROOT" rev-parse --show-prefix)" || exit 2
 cd "$REPO"
 
 total=0
@@ -67,10 +76,14 @@ while IFS= read -r f; do
     */test/*|*/tests/*|*/test-browser/*)    admitted=1 ;;
   esac
   case "$f" in
-    vs/bin/*|vs/bench/*|vs/term/hosts/*|vs/hosts/cloudflare/*|vs/wasm-threads/*) admitted=1 ;;
-    scripts/*|aegis/*|atom-broker/scripts/*|atom-broker/aegis/*)                 admitted=1 ;;
-    demo.mjs|playwright.config.js)                                               admitted=1 ;;
+    "${P}bin/"*|"${P}bench/"*|"${P}term/hosts/"*|"${P}hosts/cloudflare/"*|"${P}wasm-threads/"*) admitted=1 ;;
   esac
+  if [ -n "$P" ]; then   # the parent repository's own rows: only where there is a parent
+    case "$f" in
+      scripts/*|aegis/*|atom-broker/scripts/*|atom-broker/aegis/*) admitted=1 ;;
+      demo.mjs|playwright.config.js)                               admitted=1 ;;
+    esac
+  fi
   if [ "$admitted" -eq 0 ]; then
     echo "  NOT-ADMITTED $f" >&2
     violations=$((violations + 1))

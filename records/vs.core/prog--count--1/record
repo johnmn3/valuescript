@@ -1,16 +1,35 @@
 vs-record 1
 name vs.core/prog--count--1
 source src/vs/core.vs
-span sha256:7dfdabe9fd9d1942b95ba77408d5f1e804301164a7ac7a5dad20df2d993bae8f 77
-module fn fn.wasm sha256:b909ec2f3ad634d10dbe1ffc7ab6df52291d659243512d13241949161f06200b 648 kind=1
-leaf fn 0 "vs.core/-atom?"
-leaf fn 1 "kind"
-leaf fn 2 "vs.core/rt-atom-meta-get"
-leaf fn 3 "array"
-leaf fn 4 "values-equal"
-leaf fn 5 "n"
-leaf fn 6 "count"
+span sha256:0941efb19a033951d00aad86883f56b768069aafd81091895ddf3354ec57324b 219
+module fn fn.wasm sha256:cd93f4788f6b17023ddb829616b8b0639dab65fdc4f4af1f36ae4227188419ac 1941 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/rt-typed-kind"
+leaf fn 2 "less-than"
+leaf fn 3 "vs.core/prog-h-struct?"
+leaf fn 4 " vs-iface-method"
+leaf fn 5 "vs.core/rt-var-find"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "clojure.lang.Counted"
+leaf fn 9 "count"
+leaf fn 10 "vs.core/rt-call3"
+leaf fn 11 "clojure.lang.Seqable"
+leaf fn 12 "seq"
+leaf fn 13 "vs.core/prog-h-iface-method"
+leaf fn 14 "\x02:vs-type"
+leaf fn 15 "vs.core/-c2-get3"
+leaf fn 16 " vs-jview"
+leaf fn 17 "vs.core/rt-call1"
+leaf fn 18 "vs.core/-atom?"
+leaf fn 19 "kind"
+leaf fn 20 "vs.core/rt-atom-meta-get"
+leaf fn 21 "array"
+leaf fn 22 "values-equal"
+leaf fn 23 "n"
 inline vs.core/prog-h-ea-alength
 inline vs.core/prog-h-ea?
+inline vs.core/prog-h-iface-method
+inline vs.core/prog-h-jview
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

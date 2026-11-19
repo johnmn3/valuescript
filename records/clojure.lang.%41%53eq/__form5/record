@@ -1,0 +1,17 @@
+vs-record 1
+name clojure.lang.ASeq/__form5
+source src/clojure/lang/ASeq.vs
+span sha256:b65e9fdf2b01cee613f85df465271f5196e542b689c5de9082788bdd01a8a24b 178
+module meta meta.wasm sha256:e4ef9a103cef3d147d2b47f09c84450e7e57a503b3b674921970a0adfafbbf34 603 kind=0
+leaf meta 0 "clojure.lang.PersistentList$EmptyList"
+leaf meta 1 "\x02:methods"
+leaf meta 2 "clojure.lang.ASeq/seq-methods"
+leaf meta 3 "lookup-value"
+leaf meta 4 "pop"
+leaf meta 5 "clo-2c53e37fbad662a2"
+leaf meta 6 "assoc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "vs.interop/register-class!"
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,14 +1,6 @@
 == fn
 vs-pos 1 relative
 339 2 1 45 1 76 vs.core/prog-h-walk-rec
-369 2 -15 19 -15 34
-394 2 1 45 1 76 vs.core/prog-h-walk-rec
-406 2 -16 11 -16 19
-411 2 1 45 1 76 vs.core/prog-h-walk-rec
-431 2 -7 57 -7 120
-438 2 -37 9 -37 20 vs.core/prog-h-walk-record?
-442 2 -7 57 -7 120
-457 2 1 45 1 76 vs.core/prog-h-walk-rec
-482 2 -6 71 -6 84
-497 2 1 45 1 76 vs.core/prog-h-walk-rec
+425 2 -20 3 -5 10
+464 2 1 45 1 76 vs.core/prog-h-walk-rec
 505 0 0 0 0 0

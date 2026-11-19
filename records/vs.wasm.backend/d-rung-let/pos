@@ -13,7 +13,7 @@ vs-pos 1 relative
 483 2 7 15 9 137
 485 2 7 56 7 77
 496 2 7 15 9 137
-498 2 7 81 7 111
+498 2 -5 101 -5 125
 511 2 7 15 9 137
 513 2 8 24 8 31
 531 2 7 15 9 137
@@ -23,8 +23,10 @@ vs-pos 1 relative
 553 2 9 73 9 92
 564 2 9 67 9 93 vs.wasm.backend/lsym
 591 2 9 108 9 132 vs.wasm.backend/d-emit-as
-682 2 -15 88 -15 104 vs.wasm.backend/int-form
+682 2 -11 93 -11 136
 697 2 9 108 9 132 vs.wasm.backend/d-emit-as
+707 2 -21 71 -21 99
+722 2 9 108 9 132 vs.wasm.backend/d-emit-as
 723 2 9 94 9 133
 730 2 9 42 9 134
 737 2 9 24 9 135

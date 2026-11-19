@@ -1,10 +1,10 @@
 vs-record 1
 name vs.core/prog-h-state-swap-loop!
 source src/vs/core.vs
-span sha256:cb42f0fcb750cc0d858697ecab0c394d12d36b55844967ab98f78fa102160659 535
-module fn fn.wasm sha256:f2266f3ffa3aa916406b9724edcefe6b91f974619e18b4f98580db10e4c5cd3e 1626 kind=1
-leaf fn 0 "vs.core/rt-epoch-pin"
-leaf fn 1 "vs.core/rt-atom-peek"
+span sha256:3d0d749930a9d528de18c8b00e7d123b2b7e39063b5dec4da9ba315f02c358a1 1035
+module fn fn.wasm sha256:1c181fa2069882355c947213d05d94ceed2efa71b0e1038a3108bdc1c8159cd2 1633 kind=1
+leaf fn 0 "vs.core/rt-atom-peek"
+leaf fn 1 "vs.core/rt-epoch-pin"
 leaf fn 2 "vs.core/rt-atom-mark!"
 leaf fn 3 "vs.core/prog-h-state-guarded-apply"
 leaf fn 4 "vs.core/rt-thrown?"
@@ -26,4 +26,4 @@ leaf fn 19 "throw-error"
 inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-pinned-apply
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

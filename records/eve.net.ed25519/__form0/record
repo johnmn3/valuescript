@@ -1,0 +1,12 @@
+vs-record 1
+name eve.net.ed25519/__form0
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:56e4432c1c27ebac3c9149c4da821ec45e34df42b5ef362bf51f47ad9c2ca7b8 1854
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:f6eed03393d0637ce45cc3125f191fcb92c34adbfa089e1a0987c26cf1279556 521 kind=0
+leaf meta.1 0 "eve.net.ed25519"
+leaf meta.1 1 "b eve.net.bytes sha eve.net.sha512 u eve.net.u64"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

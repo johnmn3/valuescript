@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.Float/float-bits
+source src/java/lang/Float.vs
+span sha256:b4b72bb3e9a2f827d99ba5fb5b4523f5bea6f6376f471edd24c089bd54a49896 648
+order 1007076
+module fn fn.wasm sha256:60203827ac5e174e4c6c4b95767ad771f2aaa6458215fc00bddaca276cde8732 2777 kind=1 arity=65
+leaf fn 0 "NaN?"
+leaf fn 1 "less-than"
+leaf fn 2 "values-equal"
+leaf fn 3 "identity"
+leaf fn 4 "nth"
+leaf fn 5 "java.lang.Number/two31"
+leaf fn 6 "lookup-value"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

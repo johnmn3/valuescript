@@ -3,7 +3,7 @@ name vs.core/prog-h-pmap-eager
 source src/vs/core.vs
 span sha256:2cf9586693cc9342e1a9efdd4dcbd2140eaa5f50c0b2fbdbc9f67116c7af322b 421
 module fn fn.wasm sha256:f5adfcfac207560f9784f425eaf26e4e0fbd4d4c79835b778c1a8c20247900ff 1493 kind=1
-module clo-3460088ab712e5c8 clo-3460088ab712e5c8.wasm sha256:9498d008b8043417bf90eda85b07664c07f3d4ce202c4e5f93132477afa61545 387 kind=1 cid=clo-3460088ab712e5c8 capc=1 argc=1
+module clo-3460088ab712e5c8 clo-3460088ab712e5c8.wasm sha256:4bffcc93913275d3f2c61642fd42c0611fb3e8d7172ba3846e80ce865571bbb6 1126 kind=1 cid=clo-3460088ab712e5c8 capc=1 argc=1
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "clo-3460088ab712e5c8"
@@ -21,9 +21,20 @@ leaf fn 13 "vs.core/rt-hof-len"
 leaf fn 14 "vs.core/rt-hof-at"
 leaf fn 15 "vs.core/rt-accpush"
 leaf fn 16 "vs.core/rt-accvec"
-leaf clo-3460088ab712e5c8 0 "vs.core/prog-h-hof-each"
-leaf clo-3460088ab712e5c8 1 "vs.core/rt-accvec"
+leaf clo-3460088ab712e5c8 0 "clojure.lang.Seqable"
+leaf clo-3460088ab712e5c8 1 "seq"
+leaf clo-3460088ab712e5c8 2 "vs.core/prog-h-iface-method"
+leaf clo-3460088ab712e5c8 3 "vs.core/rt-nil?"
+leaf clo-3460088ab712e5c8 4 "vs.core/rt-map?"
+leaf clo-3460088ab712e5c8 5 "\x02:vs-type"
+leaf clo-3460088ab712e5c8 6 "vs.core/rt-nil"
+leaf clo-3460088ab712e5c8 7 "vs.core/-c2-get3"
+leaf clo-3460088ab712e5c8 8 " vs-jview"
+leaf clo-3460088ab712e5c8 9 "vs.core/rt-var-find"
+leaf clo-3460088ab712e5c8 10 "vs.core/rt-call1"
+leaf clo-3460088ab712e5c8 11 "vs.core/prog-h-hof-each"
+leaf clo-3460088ab712e5c8 12 "vs.core/rt-accvec"
 inline vs.core/prog--mapv
 inline vs.core/prog-h-hof-cat
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

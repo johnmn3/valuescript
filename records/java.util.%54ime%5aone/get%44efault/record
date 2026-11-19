@@ -1,0 +1,24 @@
+vs-record 1
+name java.util.TimeZone/getDefault
+source src/java/util/TimeZone.vs
+span sha256:3c16624157a9f7c3c0639e5062a6bfbbd0d664e9fd9571627d2e622998e0fd75 254
+order 1006708
+module fn fn.wasm sha256:93403a1f6791532a532abede1653868961d91f59cd00897e8180c02cd11d200f 1131 kind=1 arity=64
+leaf fn 0 "java.util.TimeZone/-default"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "TZ"
+leaf fn 4 "System/getenv"
+leaf fn 5 "string?"
+leaf fn 6 "java.util.TimeZone/-zones"
+leaf fn 7 "contains?"
+leaf fn 8 "java.util.TimeZone/-aliases"
+leaf fn 9 "UTC"
+leaf fn 10 "\x02:id"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "java.util.TimeZone"
+leaf fn 14 "assoc"
+leaf fn 15 "reset!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

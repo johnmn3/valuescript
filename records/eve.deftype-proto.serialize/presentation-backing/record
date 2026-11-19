@@ -1,0 +1,16 @@
+vs-record 1
+name eve.deftype-proto.serialize/presentation-backing
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:c5b1305ba63bf0d51979eaddfafda40f113066596fd96f41ab92eb8bf040e424 41
+module value value.wasm sha256:e4d64ee08d945e1c5abceb0b9c91e65edd3cca3e088875cdec89ecb636d02959 646 kind=2
+module meta meta.wasm sha256:d7e3bffa8695a914fbc78e982eb7c1ac9dc993c865bb07f8d780be2e3f51b286 513 kind=0
+leaf value 0 "eve.deftype-proto.serialize/presentation-backing"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-413984bb1c0f2815"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.serialize/presentation-backing"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

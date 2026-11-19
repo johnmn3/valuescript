@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.net.bigops/complete
+eve.net.bigops/to-be-by
+reduce
+vs.core/num-addp
+vs.core/num-bigint
+vs.core/num-equals
+vs.core/num-long
+vs.core/num-mod
+vs.core/num-mulp
+vs.core/num-quot
+vs.core/num-subp
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

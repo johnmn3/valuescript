@@ -1,0 +1,15 @@
+vs-record 1
+name clo-ae1be1f609a2922e
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
+order 1010963
+module clo-ae1be1f609a2922e clo-ae1be1f609a2922e.wasm sha256:e069f7e19279794d4b35eb4d82e2b1e033beaea381ed20b67ec96e69770ebe32 1399 kind=1 cid=clo-ae1be1f609a2922e capc=3 argc=2 arity=69
+leaf clo-ae1be1f609a2922e 0 "vs.core/rt-lng-bits"
+leaf clo-ae1be1f609a2922e 1 "vs.core/num-mul"
+leaf clo-ae1be1f609a2922e 2 "vs.core/num-add"
+leaf clo-ae1be1f609a2922e 3 "vs.core/num-lt"
+leaf clo-ae1be1f609a2922e 4 "nth"
+leaf clo-ae1be1f609a2922e 5 "vs.core/num-shl"
+leaf clo-ae1be1f609a2922e 6 "vs.core/num-bor"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

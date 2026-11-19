@@ -1,24 +1,28 @@
 vs-record 1
 name vs.core/prog--name--1
 source src/vs/core.vs
-span sha256:0255e544d532642ddf4f338e1cfb51ad8f6023b7032005861c0dc5388e17ed39 639
-module fn fn.wasm sha256:702b695a97d8c50e363c5ef0a6ccb583a4d3e9c57725175057fc2e3278ee8976 2172 kind=1
-leaf fn 0 "vs.core/rt-sym?"
-leaf fn 1 "vs.core/rt-strlen-gt?"
-leaf fn 2 "vs.core/rt-str-byte?"
-leaf fn 3 "vs.core/rt-ssub-r"
-leaf fn 4 "vs.core/rt-str?"
-leaf fn 5 "vs.core/rt-kw?"
-leaf fn 6 "vs.core/rt-kw-str"
-leaf fn 7 "vs.core/rt-nil?"
-leaf fn 8 "java.lang.NullPointerException"
-leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "vs.core/prog-h-throwable"
-leaf fn 11 "throw-error"
-leaf fn 12 "java.lang.ClassCastException"
-leaf fn 13 "name: not a string, symbol or keyword: "
-leaf fn 14 "vs.core/rt-str1"
-leaf fn 15 "vs.core/rt-scat"
+span sha256:4262859b52386fb3bb8c6bf62598a02f5fd71e7b96bac1e08a5589e596a31839 852
+module fn fn.wasm sha256:ac21abd0ecf0450512c8562614b078450136531b59dae522758f22e2e0362783 2374 kind=1
+leaf fn 0 "clojure.lang.Named"
+leaf fn 1 "getName"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-sym?"
+leaf fn 5 "vs.core/rt-strlen-gt?"
+leaf fn 6 "vs.core/rt-str-byte?"
+leaf fn 7 "vs.core/rt-ssub-r"
+leaf fn 8 "vs.core/rt-str?"
+leaf fn 9 "vs.core/rt-kw?"
+leaf fn 10 "vs.core/rt-kw-str"
+leaf fn 11 "java.lang.NullPointerException"
+leaf fn 12 "vs.core/rt-nil"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "name: not a string, symbol or keyword: "
+leaf fn 17 "vs.core/rt-str1"
+leaf fn 18 "vs.core/rt-scat"
+leaf fn 19 "vs.core/rt-call1"
 inline vs.core/prog-h-misc-bidx
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=c3b47e11c89b6c6ac26a016080c4361e0e8ede9ba8669b1b4b350cc1daa7c51b,ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,e91d30315ce9f4b94474520be59a0f7b4d2f3b1e0a9362602de0b23555405a39,3593378239516c4feb774a1a815e207efa2319b3238a73eee774368b1f2efb49,0aafcc40560867197eb38a9c7bab0f8dc51630aab68d8d0063ff055597453a89
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

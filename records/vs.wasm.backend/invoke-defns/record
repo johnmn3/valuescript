@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/invoke-defns
 source src/vs/wasm/backend.vs
-span sha256:78cf5fcf9938358d064036c7c6f2ac1d77283d2ee133ba80d34fc1321f680612 3823
-module fn fn.wasm sha256:839b4a2a3db57d8269bfcd243d49c4c5cac37b6b4dc4fa0e2d0088987785ebb7 3301 kind=1
+span sha256:e62434becd46d51a277981e7d26fcf9735f37d7d964a3226a9db3f350be9558a 4105
+module fn fn.wasm sha256:7170e4c17982b1a9d035d9cb16bf024ab51f8adfe0979acb87b0861d462b3c0f 3482 kind=1
 leaf fn 0 "less-or-equal"
 leaf fn 1 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 2 "true?"
@@ -18,17 +18,17 @@ leaf fn 11 "vs.reader-host/sym"
 leaf fn 12 "\x01wasm\x00i32-load"
 leaf fn 13 "\x02:offset"
 leaf fn 14 "vs.compiler-utils/dsl-list4"
-leaf fn 15 "\x01wasm\x00do"
-leaf fn 16 "\x01wasm\x00when"
-leaf fn 17 "values-equal"
-leaf fn 18 "\x01wasm\x00not="
-leaf fn 19 "vs.compiler-utils/dsl-list3"
-leaf fn 20 "\x01wasm\x00unreachable"
-leaf fn 21 "vs.compiler-utils/dsl-list1"
-leaf fn 22 "\x01entry"
-leaf fn 23 "vs.compiler-utils/acc-list"
-leaf fn 24 "vs.compiler-utils/dsl-list*"
-leaf fn 25 "greater-than"
+leaf fn 15 "values-equal"
+leaf fn 16 "greater-than"
+leaf fn 17 "\x01wasm\x00do"
+leaf fn 18 "\x01wasm\x00when"
+leaf fn 19 "\x01wasm\x00not="
+leaf fn 20 "vs.compiler-utils/dsl-list3"
+leaf fn 21 "\x01wasm\x00unreachable"
+leaf fn 22 "vs.compiler-utils/dsl-list1"
+leaf fn 23 "\x01entry"
+leaf fn 24 "vs.compiler-utils/acc-list"
+leaf fn 25 "vs.compiler-utils/dsl-list*"
 leaf fn 26 "vs.wasm.backend/packed-body"
 leaf fn 27 "\x01wasm\x00defn"
 leaf fn 28 "\x01invoke-d0"
@@ -48,4 +48,4 @@ inline vs.wasm.backend/invoke-export
 inline vs.wasm.backend/invoke-sym
 inline vs.wasm.backend/lsym
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

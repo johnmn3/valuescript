@@ -1,17 +1,10 @@
 vs-record 1
 name vs.analyzer/mx-var-fn
 source src/vs/analyzer.vs
-span sha256:07d12d6d5c3099c8b4db0ae97162e0d371debfa9f9452a1b302b15bdb552084f 404
-module fn fn.wasm sha256:935f458c36dab6bad6d3a58519babbc29268ddc53ee6cfe5ecd92ad9834d9e8a 1787 kind=1
-leaf fn 0 "/"
-leaf fn 1 "subs"
-leaf fn 2 "vs.core/prog-h-ns-known?"
-leaf fn 3 "vs.core/prog-h-ns-own"
-leaf fn 4 "vs.core/prog--var-get--1"
-leaf fn 5 "fn?"
-leaf fn 6 "vs.core/prog--apply--2"
-leaf fn 7 "str"
-leaf fn 8 "values-equal"
-inline vs.analyzer/str-last-slash
+span sha256:e77971dcc6635779932d337776ec640e7b9168be5c04e83c56d7d3830bbbeb79 134
+module fn fn.wasm sha256:1312be27ed9faa542cd7c640178391682ae9db45caf84993153d623aaa4a4147 660 kind=1
+leaf fn 0 "vs.analyzer/mx-var-of"
+leaf fn 1 "vs.core/prog--var-get--1"
+leaf fn 2 "fn?"
 layout value
-minter ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

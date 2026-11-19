@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.UUID/-long-of
+source src/java/util/UUID.vs
+span sha256:86a2c565f8a0b21bb28bbb8301b01ec8c6db3c1d2302473c1cf17314c871caf0 60
+order 1006813
+module fn fn.wasm sha256:4818e95f6960d3c645a9b4b172faba32c9df6b4e9fe443ce35409730df5d3896 586 kind=1 arity=66
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -30,6 +30,7 @@ vs.analyzer/make-do-node
 vs.analyzer/make-list
 vs.analyzer/make-literal-node
 vs.analyzer/meta-form-private?
+vs.analyzer/mx-def-loads-now!
 vs.analyzer/note-value-def!
 vs.analyzer/ns-add-def
 vs.analyzer/reader-accum-new

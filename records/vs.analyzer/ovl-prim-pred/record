@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/ovl-prim-pred
+source src/vs/analyzer.vs
+span sha256:601b7fd1695cbd9bcdfb03c574d7db9071dae68cec668f38d0f26bb34de1f2d9 459
+module fn fn.wasm sha256:17f22d4ecbc0b349dd6b26f2e20ec4d6b4920a821722651fde54d34af2b1b41a 2035 kind=1
+leaf fn 0 "vs.analyzer/reader-symbol-meta"
+leaf fn 1 "tag"
+leaf fn 2 "vs.analyzer-scope/meta-get"
+leaf fn 3 "int"
+leaf fn 4 "values-equal"
+leaf fn 5 "long"
+leaf fn 6 "short"
+leaf fn 7 "byte"
+leaf fn 8 "double"
+leaf fn 9 "float"
+leaf fn 10 "number?"
+leaf fn 11 "char"
+leaf fn 12 "char?"
+leaf fn 13 "boolean"
+leaf fn 14 "boolean?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

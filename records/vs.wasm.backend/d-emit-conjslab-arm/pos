@@ -17,24 +17,24 @@ vs-pos 1 relative
 610 2 7 14 7 59 vs.wasm.backend/d-emit-conjslab-hostleg
 816 2 5 3 31 36
 818 2 8 14 31 24
-823 2 9 12 9 95
+823 2 -54 42 -54 59
 828 2 9 37 9 49 vs.wasm.backend/lsym
 900 2 9 69 9 89
 936 2 9 50 9 94 vs.wasm.backend/d-host-operand
-955 2 9 12 9 95
+955 2 -54 42 -54 59
 962 2 10 12 10 95
 967 2 10 37 10 49 vs.wasm.backend/lsym
 1039 2 10 69 10 89
 1075 2 10 50 10 94 vs.wasm.backend/d-host-operand
 1094 2 10 12 10 95
-1101 2 11 12 11 93
+1101 2 -52 84 -52 91
 1106 2 11 37 11 52 vs.wasm.backend/lsym
 1178 2 11 53 11 92 vs.wasm.backend/d-w6k-emit-coll-abs-of-local
-1330 2 11 12 11 93
-1337 2 12 12 12 93
+1330 2 -52 84 -52 91
+1337 2 -50 28 -50 52
 1342 2 12 37 12 52 vs.wasm.backend/lsym
 1414 2 12 53 12 92 vs.wasm.backend/d-w6k-emit-coll-abs-of-local
-1566 2 12 12 12 93
+1566 2 -50 28 -50 52
 1573 2 13 12 31 23
 1588 2 13 43 13 155
 1593 2 13 71 13 112

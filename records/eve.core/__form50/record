@@ -1,0 +1,42 @@
+vs-record 1
+name eve.core/__form50
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:2a0da2bbe624b44d82c9680146cddfc7d09e2b251974653e60412c50616de97f 281
+module meta meta.wasm sha256:84f674e5e35d05bfb39dc0ce5c7b22bad4513c0ca85612724ff596f714c6aca6 428 kind=0
+module meta.1 meta.1.wasm sha256:c3cfa8df7e0bfe84d2f09ed6a24fb67243fbe259aea784b409cc9050342a1440 683 kind=0
+module meta.2 meta.2.wasm sha256:3197759351791948c48eabefff36a5681f0ec4537ed104c70891dd3af42af67c 432 kind=0
+module meta.3 meta.3.wasm sha256:238bacd4a3be8877ceb9fc06a64491abe08e15c67760648d6d6cf800ac60bced 687 kind=0
+leaf meta 0 "eve.core/IHash"
+leaf meta 1 "lookup-value"
+leaf meta 2 "nil"
+leaf meta 3 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "nil"
+leaf meta.1 1 "identity"
+leaf meta.1 2 "clo-8f9d1d44d71ab14e"
+leaf meta.1 3 "vs.core/rt-win-open"
+leaf meta.1 4 "vs.core/rt-win-q1"
+leaf meta.1 5 "vs.core/rt-win-q2"
+leaf meta.1 6 "eve.core/IHash"
+leaf meta.1 7 "lookup-value"
+leaf meta.1 8 "clo-5716ace35292ad1d"
+leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 10 "-hash"
+leaf meta.1 11 "vs.core/prog-h-ptab-put!"
+leaf meta.2 0 "eve.core/IHash"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "default"
+leaf meta.2 3 "vs.core/prog-h-proto-type!"
+leaf meta.3 0 "default"
+leaf meta.3 1 "identity"
+leaf meta.3 2 "clo-ea5e0ade9f374e59"
+leaf meta.3 3 "vs.core/rt-win-open"
+leaf meta.3 4 "vs.core/rt-win-q1"
+leaf meta.3 5 "vs.core/rt-win-q2"
+leaf meta.3 6 "eve.core/IHash"
+leaf meta.3 7 "lookup-value"
+leaf meta.3 8 "clo-5716ace35292ad1d"
+leaf meta.3 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.3 10 "-hash"
+leaf meta.3 11 "vs.core/prog-h-ptab-put!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

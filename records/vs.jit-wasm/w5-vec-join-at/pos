@@ -5,10 +5,10 @@ vs-pos 1 relative
 839 2 2 3 5 12
 860 2 3 9 3 26
 862 2 3 14 3 25 vs.jit-wasm/-vcount
-1101 2 0 49 0 92
-1105 2 3 14 3 25 vs.jit-wasm/-vcount
-1358 2 0 25 0 93
-1367 2 3 14 3 25 vs.jit-wasm/-vcount
+1006 2 -8 12 -8 39
+1099 2 3 14 3 25 vs.jit-wasm/-vcount
+1106 2 0 49 0 92
+1178 2 3 14 3 25 vs.jit-wasm/-vcount
 1368 2 3 9 3 26
 1399 2 3 5 5 11
 1401 2 4 14 4 21
