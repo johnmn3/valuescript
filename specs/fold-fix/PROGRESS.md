@@ -757,3 +757,17 @@ would have priced the same. Bar 3's remaining gap (1.63x @1w /
 micro-candidates on this seat are exhausted (nonl landed; kb10 dead;
 paths parity); what remains is codegen of the scan loop, compiler
 side.
+
+## 2026-11-19 ~10:34 ET — PATH PRICE @4W, BIGGER SET: SIGN FLIPS, LOCALLY UNRESOLVABLE
+
+John's poke (10:30 ET): the first pathprice set read copy 216 vs
+zero-copy 236 at m5 @4w — "10% ain't bad." Re-run at x7 interleaved
+(per-run path proof, all hashes exact): zero-copy median 199
+(170-226) vs copy 210 (199-297), zero-copy wins 5 of 7 rounds. The
+two sets disagree in sign; pooled, the @4w path effect is inside
+this box's noise (1.5 shared CPUs, fold scatter +-30%). Locally
+unresolvable — filed as DISPATCH #564 (heron): pair 20 vanilla,
+m5 @4w cold, default vs VS_MESH_MMAP=0, dbchk probe once per arm as
+path proof. A quiet box resolves 10% easily; if the copy truly wins
+there, the follow-up is a fold question (per-chunk doorbell ring +
+page faults vs pread readahead), not a harness one.
