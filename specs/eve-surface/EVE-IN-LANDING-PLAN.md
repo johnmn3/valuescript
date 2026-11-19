@@ -488,3 +488,14 @@ macro from ANOTHER file not loaded in a one-file session (`Unable to resolve sym
 `eve.flat.chunk/defseqhandle` not loaded). The tool is THE SESSION's harvest (procedure §1 step 5): the 128 files
 loaded in closure order into ONE session, each file's macros live for the next — the posture the whole-prelude compile
 already ran with 0 E rows. Running it into a scratch copy of the records tree first.
+**E3, step 3 — the harvest cannot mint eve either (measured 11:24 PM – 12:12 AM ET):** `session-start.py harvest` of
+the 128 sources in closure order, one session: REFUSED, 89 E rows, every one a macro of `eve.host` not loaded
+(`defcore`, `extend-default`, `field`, `locking`) — the harvest's session runs on the shipped builder with core
+installed from the bundle (session-start.py:415), not on the macro image, and loads no defmacro; with `--word lazy
+--word macros` the session sat idle (0.2% CPU, 30 min) and was stopped. The repo's own rule: macros other code is
+compiled from are not on the fast loop (CLAUDE.md, THE FAST LOOP). **What can mint eve:** THE SESSION as the CLI runs
+it (vs-embed `--exec-load abi`, the macro image, `session lazy macros`), which compiled eve's whole closure with 0 E
+rows (§4 session 3, at.vs/mxp) — loading the closure ONE FILE PER REQUEST in closure order, then `dump`, then
+`records.py write <dump> <rows> <root> <rid>=<logical>…` (the harvest's own write step, toolchain/session-start.py
+mode_harvest) maps each request's records to its source. Next unit: that driver (tooling: bash/Python), into a scratch
+records root, `records.py check` clean; then CORPUS_ORDER / byform-land CORPUS / docs; then the landing (E4).
