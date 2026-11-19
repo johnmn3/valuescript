@@ -702,6 +702,11 @@ def cmd_write(sdir, out, root, pairs):
     held = {read_record(d)['name'] for _, _, d in all_defs(root)} if os.path.isdir(root) else set()
     snap = snapshot(root)   # the tree before this write: mark_divergence reads it
     units, recs, clos = units_of(sdir, out, reqsrc, every=forms)
+    for _, (s_, _) in reqsrc.items():
+        if s_ not in STMT_NS:
+            sp = os.path.join(REPO, 'vs', s_)
+            mm = re.search(rb'\(ns\s+([^\s()\[\]{}]+)', open(sp, 'rb').read()) if os.path.exists(sp) else None
+            STMT_NS[s_] = mm.group(1).decode('latin1') if mm else os.path.splitext(os.path.basename(s_))[0]
     written = []; changed = []
     repo_vs = os.path.join(REPO, 'vs')
     reqbytes = {rid: open(os.path.join(sdir, sf), 'rb').read() for rid, (_, sf) in reqsrc.items()
@@ -709,7 +714,8 @@ def cmd_write(sdir, out, root, pairs):
     skipped = []
     for src, us in units.items():
         produced = set()
-        stmt_named(src, us, recs, reqbytes)
+        if forms: stmt_form_spans(src, us, reqsrc, reqbytes)
+        else: stmt_named(src, us, recs, reqbytes)
         for u in us:
             srcbytes = reqbytes.get(u.get('req'))
             if u['name'] is None:
@@ -743,6 +749,26 @@ COMPILER_CORPUS = ('src/vs/reader.vs', 'src/vs/ir.vs', 'src/vs/analyzer_scope.vs
                    'src/vs/jit/wasm_builder.vs', 'src/vs/jit_wasm.vs', 'src/vs/jit/runtime_abi.vs',
                    'src/vs/compiler_utils.vs', 'src/vs/wasm/backend.vs', 'src/vs/wasm/encode.vs')
 
+def stmt_form_spans(src, us, reqsrc, reqbytes):
+    """`write --forms` (one request a source form, its text the request's file): a unit with no K-row span — a statement,
+    or a definition the session gave no K row — takes its request's whole text, which IS its source form (linkstream
+    matches it by digest); a statement is named `<ns>/__form<j>`, j the source form index the request file's name
+    carries (`…_f<j>_…`, toolchain/eve-mint). Exact, with no form-number calibration (stmt_named's, for whole-file
+    requests, cannot be: the session unrolls a top-level `do` and reads a reader conditional away)."""
+    if src in COMPILER_CORPUS: return
+    for u in us:
+        if u.get('s') is not None or u.get('held'): continue
+        rb = reqbytes.get(u.get('req'))
+        if rb is None: continue
+        sf = reqsrc.get(u.get('req'), (None, ''))[1]
+        m = re.search(r'_f(\d+)_', sf)
+        if u['name'] is None:
+            if not m: continue
+            u['name'] = f'{STMT_NS.get(src, os.path.splitext(os.path.basename(src))[0])}/__form{int(m.group(1))}'
+        u['s'] = 0; u['e'] = len(rb)
+
+STMT_NS = {}   # source -> its ns name, filled by cmd_write from the source file (stmt_form_spans names statements in it)
+
 def stmt_named(src, us, recs, reqbytes):
     """THE STATEMENT'S DIRECTORY (EVE-IN-LANDING-PLAN E3): a top-level form of a corpus file outside the compiler's thirteen that defines nothing
     — `extend-type`, a type macro's registration, `(register-…! …)`, its `ns` — is a unit with no def name, which `write`
@@ -752,7 +778,10 @@ def stmt_named(src, us, recs, reqbytes):
     order. The session numbers forms by request; the offset to split_forms' index is read off the named units, whose
     K rows carry their byte span — every one must agree, else the statements are left unnamed (skipped, as before)."""
     if src in COMPILER_CORPUS: return
-    todo = [u for u in us if u['name'] is None]
+    # every unit with no span: a statement (no name), and a definition THE SESSION gave no K row (under THE MACROS
+    # POSTURE a K row is the cacheable def head's; MEASURED: 669 of eve's records were written spanless, and linkstream
+    # refused them — `span matches no form of the current source`)
+    todo = [u for u in us if u.get('s') is None and not u.get('held')]
     if not todo: return
     srcbytes = next((reqbytes.get(u.get('req')) for u in us if reqbytes.get(u.get('req')) is not None), None)
     if srcbytes is None: return
@@ -763,6 +792,8 @@ def stmt_named(src, us, recs, reqbytes):
     by_start = {s: j for j, s in enumerate(starts)}
     deltas = {recs[u['r0']]['form'] - by_start[u['s']] for u in us
               if u['name'] is not None and u.get('s') is not None and u['s'] in by_start}
+    if not deltas:   # no unit with a K-row span: the request's first form is the source's first
+        deltas = {min(recs[u['r0']]['form'] for u in us)}
     if len(deltas) != 1:
         print(f'RECORDS-STATEMENTS {src}: the form offset is not one value ({sorted(deltas)}) — statements left unnamed')
         return
@@ -772,7 +803,16 @@ def stmt_named(src, us, recs, reqbytes):
     for u in todo:
         j = recs[u['r0']]['form'] - delta
         if not 0 <= j < len(forms): continue
-        u['name'] = f'{ns}/__form{j}'; u['s'] = starts[j]; u['e'] = starts[j] + len(forms[j])
+        if u['name'] is not None:
+            # a definition takes the form only when that form's text names it: a misnumbered form would otherwise
+            # give it another form's (real) span, which linkstream cannot tell from its own
+            short = u['name'].rsplit('/', 1)[-1].encode('latin1')
+            if short not in forms[j]:
+                print(f'RECORDS-STATEMENTS {src}: {u["name"]} is not named by form {j} — left without a span')
+                continue
+        else:
+            u['name'] = f'{ns}/__form{j}'
+        u['s'] = starts[j]; u['e'] = starts[j] + len(forms[j])
 
 def cmd_stamps(root):
     """the final pass: every definition's built/ stamps against the whole tree's current records"""
@@ -947,6 +987,10 @@ CORPUS_ORDER = ['src/vs/reader.vs', 'src/vs/ir.vs', 'src/vs/analyzer_scope.vs', 
                 'src/vs/compiler_utils.vs', 'src/vs/wasm/backend.vs', 'src/vs/wasm/encode.vs']
     # the corpus order (the chain's ORDER / CORPUS order, kept here as CORPUS_ORDER): the order the
     # builder linkstream carries the files' runs in
+# … then eve's closure (EVE-IN-LANDING-PLAN E3): the sources the vendored eve's namespaces compile from, in the CLI's
+# composition order (toolchain/eve-closure.txt, one repo-relative path a line), after the compiler's thirteen
+CORPUS_ORDER = CORPUS_ORDER + [l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                                     'eve-closure.txt')) if l.strip()]
 
 # the kernel ports whose defns are records (THE FOLD, U4.4-S1): vs.wasm.encode writes their bodies, kernel-records records
 # them (`link kernel` / `link kernel-context`), kernel-assemble builds the port module the cut takes. A port is one of

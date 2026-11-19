@@ -5,7 +5,7 @@
 # --serial) compiles each file alone and the harvest (session-start.py) runs on the builder with no macro image: both
 # stop at eve's cross-file macros (eve.host/defcore, the eve/deftype family). Then the harvest's own write step,
 # records.py write, maps each request's records to its source; stamps; check. <list>: one repo-relative source a line
-# (specs/eve-surface/eve-closure.txt). <out-root>: a records tree (a copy of vs/records for a scratch mint). Exit: the
+# (toolchain/eve-closure.txt). <out-root>: a records tree (a copy of vs/records for a scratch mint). Exit: the
 # check's rc; 1 when the session answered any E row (a mint requires 0 — the rows are printed).
 set -uo pipefail
 LIST="$1" OUT="$2" W="${3:-$(mktemp -d /tmp/eve-mint.XXXXXX)}"
@@ -20,33 +20,24 @@ CW="$HOME/.cache/vs-hosts/vs-embed/$(sha256sum < "$IMG" | cut -c1-16).cwasm"
 SES="$W/r0"; mkdir -p "$SES"; : > "$W/reqs"; : > "$W/rows"
 req() { local op="$1" id="$2" p="$3"; printf '%s %d %d\n%s' "$op" "$id" "$(printf '%s' "$p" | wc -c)" "$p" >> "$W/reqs"; }
 i=0; id=0; map=()
+# ONE SOURCE FORM A REQUEST (records.py split_forms: the bytes linkstream digests), its file named e<i>_f<j>_<base>:
+# each unit's span is then its request's whole text, and a statement's name its source form index (write --forms)
 while IFS= read -r src; do
   [ -n "$src" ] || continue
-  i=$((i+1)); base="$(printf 'e%03d_' "$i")$(basename "$src")"
-  cp "$VS/$src" "$SES/$base"
-  ns="$(python3 - "$VS/$src" <<'PY'
-import sys,re
-t=open(sys.argv[1],encoding='utf-8').read()
-m=re.search(r'^\(ns\s',t,re.M)
-if not m: sys.exit(0)
-i=m.start(); d=0; j=i
-while j < len(t):
-    c=t[j]
-    if c=='"':
-        j+=1
-        while t[j]!='"': j+= 2 if t[j]=='\\' else 1
-    elif c==';':
-        while j < len(t) and t[j]!='\n': j+=1
-    elif c in '([{': d+=1
-    elif c in ')]}':
-        d-=1
-        if d==0: print(t[i:j+1]); break
-    j+=1
+  i=$((i+1))
+  while IFS= read -r f; do
+    id=$((id+1)); req load "$id" "$f"; map+=("$id=$src:$f")
+  done < <(python3 - "$VS" "$VS/$src" "$SES" "$(printf 'e%03d' "$i")" "$(basename "$src")" <<'PY'
+import sys, importlib.util, os
+vs, src, ses, pre, base = sys.argv[1:]
+s = importlib.util.spec_from_file_location('records', os.path.join(vs, 'toolchain', 'records.py'))
+R = importlib.util.module_from_spec(s); s.loader.exec_module(R)
+for j, f in enumerate(R.split_forms(open(src, 'rb').read())):
+    name = f'{pre}_f{j:04d}_{base}'
+    open(os.path.join(ses, name), 'wb').write(f)
+    print(name)
 PY
-)"
-  [ -n "$ns" ] || { echo "eve-mint: $src has no (ns …) form" >&2; exit 2; }
-  id=$((id+1)); req eval "$id" "$ns"          # its D row marks where the load's records begin (records.py units_of)
-  id=$((id+1)); req load "$id" "$base"; map+=("$id=$src:$base")
+)
 done < "$LIST"
 id=$((id+1)); req dump "$id" ""; DUMP=$id
 echo "eve-mint: $i sources, $id requests · image $IMG · work $W · start $(TZ=America/New_York date +%T) ET" >&2
@@ -57,5 +48,5 @@ echo "eve-mint: session rc $rc · $(( $(date +%s)-t0 )) s · V $(grep -cE '^V ' 
 if grep -qE '^E ' "$W/rows"; then grep -E '^E ' "$W/rows" | head -20 >&2; echo "eve-mint: REFUSED (E rows)" >&2; exit 1; fi
 grep -qE "^D $DUMP " "$W/rows" && [ -s "$SES/p.rec" ] || { echo "eve-mint: the dump did not answer (no D $DUMP / p.rec)" >&2; exit 1; }
 MINTER="$(sha256sum < "$PAIR" | cut -d' ' -f1)"
-python3 "$VS/toolchain/records.py" write "$SES" "$W/rows" "$OUT" "${map[@]}" "--minter=$MINTER" && \
+python3 "$VS/toolchain/records.py" write "$SES" "$W/rows" "$OUT" "${map[@]}" --forms "--minter=$MINTER" && \
 python3 "$VS/toolchain/records.py" stamps "$OUT" && python3 "$VS/toolchain/records.py" check "$OUT"
