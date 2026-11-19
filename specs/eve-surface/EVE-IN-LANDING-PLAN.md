@@ -510,3 +510,19 @@ both `(:require [… :refer [field …]])`, at alloc.cljc / vec.cljc / map.cljc 
 whole-prelude compile) they resolve. Two ways on: fix the session's cross-request macro refer (a compiler unit, probe +
 landing), or load the closure as ONE request as the CLI does and let `records.py write` split its records by the
 prelude's piece map (tooling only).
+
+### E3 DONE · E4 — the landing, where it stopped (2026-11-19, 2:30 AM ET)
+
+**E3 done** (`8de10d0d2`): eve's closure (toolchain/eve-closure.txt, 128 sources) vendored as records — the
+compiler's thirteen re-minted by `8bbdcdae0bea3ea7` (operator's option A), eve's sources minted by toolchain/eve-mint
+(one source form a request over the macro image with the last-form-load fix, `d66efe8c0`; 3,372 requests, 0 E rows;
+`records.py write --forms`): check 12,119 definitions · stale 0 · doubled 0 · unpriced 0; linkstream 141 runs, 8,805
+definitions, 12,650 modules. Tool fixes on the way: statements are records (`<ns>/__form<j>`), spanless and
+misattributed K rows re-spanned, the value layout family takes the words eve bakes.
+**E4, landing 1** (`8de10d0d2`): builder link `pairlink rc=112` — appended functions ≥ 32,768 (22,758 bodies, up to
+45,516 with the hoist's twins); caps raised (`2d3bf45cc`: newF 131,072, entries 32,768).
+**E4, landing 2** (`2d3bf45cc`): pairlink rc 0 (185 s, `L 18040063 33540 …`) — the builder LINKS with eve. The seal
+then runs it and it trips at startup: `RUN-TRIP form 13 vs.core/strict-equal?` — eve's top-level forms now run at the
+BUILDER's init, in the compiler's runtime, where a name like `select-keys` binds the compiler's own vs-select-keys
+(whose `strict-equal?` is an intrinsic the builder never links by name). The design question this raises — where eve's
+top-level effects run when the builder carries eve's code — is the operator's (session 2 named it as (A)'s risk).
