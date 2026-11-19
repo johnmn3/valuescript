@@ -889,14 +889,16 @@ eve_stream_decide() {
   if [ ! -s "$t" ]; then rm -f "$t"; return 0; fi   # its chain reaches no served eve.* namespace: not an eve program
   rm -f "$t"
   export VS_EVE_STREAM_USE="$d"
-  # EVERY eve program compiles in THE SESSION with eve's records INSTALLED (its eve.vsrb, `inst`; never eve's sources):
-  # under THE MACROS POSTURE the install runs them, so eve's defmacros publish their Vars, and it registers each rest
-  # def's shape (va:+name, from the bundle's arm counts), so the program's calls of eve's variadic fns pack as eve's own
-  # compiled callers do. MEASURED before (the windowed compile over the served stream, landing e85fc396a): a compile
-  # that never saw eve's analysis passed `(ea/atom 0)`'s 0 as eve.atom/atom's rest — and the link cannot repair it (a
-  # compiled caller and an uninformed one call the same name at the same count). compile_session reads it
-  [ -s "$d/eve.vsrb" ] || { export VS_EVE_STREAM_USE=""; return 0; }
-  export VS_EVE_STREAM_SESSION=1
+  # A program that defines a macro or calls one of eve's compiles in THE SESSION with eve's records INSTALLED (its
+  # eve.vsrb, `inst`; never eve's sources): the install runs them, so eve's defmacros publish their Vars, and registers
+  # each rest def's shape (va:+name). Every other one takes the windowed compile, eve's rest shapes known through THE
+  # SHAPES' stubs composed first (compose_argv) — MEASURED (at.vs, 2026-11-19): the session route 2,667 s, the windowed
+  # 235 s. compile_session reads VS_EVE_STREAM_SESSION
+  if grep -qE '(^|[^"])\(defmacro([[:space:]]|$)' "$file" "${rest[@]}" 2>/dev/null \
+     || python3 "$VSROOT/toolchain/served-stream" calls-macro "$d" "$file" "${rest[@]}" > /dev/null 2>&1; then
+    [ -s "$d/eve.vsrb" ] || { export VS_EVE_STREAM_USE=""; return 0; }
+    export VS_EVE_STREAM_SESSION=1
+  fi
 }
 eve_stream_has_ns() {   # <ns> -> rc 0 when the compile in hand is served and the stream carries <ns>
   [ -n "${VS_EVE_STREAM_USE:-}" ] && grep -qxF -- "$1" "$VS_EVE_STREAM_USE/namespaces" 2>/dev/null || return 1
@@ -1874,12 +1876,20 @@ compose_argv() {
     local nsuser=0
     if [ -f "$file" ] && [ "$(file_dialect "$file")" = clj ] && { [ ${#libs[@]} -gt 0 ] || [ -n "$data" ]; } \
        && ! first_form_is_ns "$file"; then nsuser=1; fi
-    if [ ${#libs[@]} -gt 0 ] || [ -n "$data" ]; then
+    # THE SHAPES (THE SERVED STREAM, a windowed compile): the stream's rest-def stubs first, so this compile knows eve's
+    # variadic fns' shapes; the join drops their forms (served-stream join --drop-forms)
+    local shp=""
+    if [ -n "${VS_EVE_STREAM_USE:-}" ] && [ -z "${VS_EVE_STREAM_SESSION:-}" ] && [ -s "$VS_EVE_STREAM_USE/shapes.vs" ]; then
+      shp="$VS_EVE_STREAM_USE/shapes.vs"
+      [ -f "$file" ] && [ "$(file_dialect "$file")" = clj ] && ! first_form_is_ns "$file" && nsuser=1
+    fi
+    if [ ${#libs[@]} -gt 0 ] || [ -n "$data" ] || [ -n "$shp" ]; then
       # required libraries: their sources are compiled in front of the file, after clojure.test's
       # runtime when the file names it — one prelude, composed once per content; then the value defs
       # of the carried namespaces it requires (carried_data); then THE REPL MODE's start; then, when the
       # file has no `ns` form, `(ns user)`: its forms stay in `user`, not in the last library's ns
-      pre="$( { if grep -q 'clojure\.test' "$file"; then cat "$VSROOT/src/vs/kernel/wasm/vs1_clojure_test.vs"; fi
+      pre="$( { [ -n "$shp" ] && cat "$shp"
+                if grep -q 'clojure\.test' "$file"; then cat "$VSROOT/src/vs/kernel/wasm/vs1_clojure_test.vs"; fi
                 for l in "${libs[@]}"; do
                   [ "$dial" = 1 ] && printf '#vs/dialect "%s"\n' "$(read_dialect "$l")"
                   cat "$l"; printf '\n'
@@ -1894,6 +1904,7 @@ compose_argv() {
       # piece's first line as the composition above lays the pieces out, a library by its path under <vsroot>
       [ -f "$d/pre.map" ] || {
         { n=1
+          if [ -n "$shp" ]; then printf '%s\t%s\n' "$n" "<eve shapes>"; n=$((n + $(wc -l < "$shp"))); fi
           if grep -q 'clojure\.test' "$file"; then
             printf '%s\t%s\n' "$n" "src/vs/kernel/wasm/vs1_clojure_test.vs"
             n=$((n + $(wc -l < "$VSROOT/src/vs/kernel/wasm/vs1_clojure_test.vs")))
@@ -2304,7 +2315,8 @@ compile_windowed() {
       || die "compile: cannot stage the served stream $VS_EVE_STREAM_USE" 1
     i=1
     for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; precs+=("$lk/r$i/p.rec"); i=$((i + 1)); done
-    python3 "$VSROOT/toolchain/served-stream" join "$lk/$stem.rec" "$VS_EVE_STREAM_USE" "${precs[@]}" \
+    local dropf=0; [ -s "$VS_EVE_STREAM_USE/shapes.forms" ] && dropf="$(cat "$VS_EVE_STREAM_USE/shapes.forms")"
+    python3 "$VSROOT/toolchain/served-stream" join "$lk/$stem.rec" "$VS_EVE_STREAM_USE" "--drop-forms=$dropf" "${precs[@]}" \
       || die "compile: cannot join the served stream with the program's runs" 1
   else
     for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; cat "$lk/r$i/p.rec" >> "$lk/$stem.rec"; i=$((i + 1)); done

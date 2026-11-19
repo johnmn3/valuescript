@@ -1019,7 +1019,7 @@ def template_names(root):
             if line.startswith('inline '): t.add(line.rstrip('\n').split(' ', 1)[1])
     return t
 
-def cmd_bundle(root, outp, names, templates=False, keep_order=False):
+def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc=False):
     """templates: after a definition's cache entry (tag 8), tag 9 · namelen · name when the tree inlines it, so THE
     SESSION's cache hit on its source stores its template (boot.vs ses_tmpl); only for a builder whose boot reads tag 9
     (session-start.py asks its .names sidecar for program/iltmpl — an older boot answers an unknown tag with an E row)"""
@@ -1027,7 +1027,10 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False):
     tset = template_names(root) if templates else set()
     for form, n in enumerate(names if keep_order else order_defs(root, names)):
         d = def_dir(root, n); r = read_record(d)
-        if r['link'] == 'drop-hc': continue   # the template's member serves it (drophc.vs's rule)
+        # the template's member serves a compiler record that calls the interop imports (drophc.vs's rule) — never eve's
+        # (keep_drophc: a library's records the template does not carry; MEASURED before: eve's bundle without them left
+        # at.vs's session link 172 unresolved callees and a missing closure)
+        if r['link'] == 'drop-hc' and not keep_drophc: continue
         mods = def_modules(d, r)
         for m, mod, lv, sites in mods:
             nm = mod_name(m, r).encode('latin1')
