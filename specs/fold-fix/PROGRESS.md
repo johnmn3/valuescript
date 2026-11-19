@@ -589,3 +589,16 @@ Box-sensitivity note: bench_stream itself read 19 ms here vs 13 ms on cedar
 than the gap being chased. Next step: pair 20 = pair 19 minus the serial
 path (right-size kept), isolating the one unconvicted stack member.
 STAND-DOWN #559 filed on cedar (read-back verified).
+
+## 2026-11-19 ~06:17 ET — PAIR 20 BUILT + NK1-PROVEN LOCALLY (coordinator seat)
+
+Pair 20 = pair 18 (nonl scan + take-once) + right-sized windows ONLY; the
+serial path is dropped (convicted by RESULT #558). Lane lane/pair20: source
+e79ae2ab0, records+pair b8924508d. Installed pair: builder 628e0df0e8abe9e6 /
+core 6f679652d5c509ca; kernel/runtime unchanged. Build on hatch (one VM
+replacement kill at 05:12 ET, relaunched clean 05:22): mint settled in ONE
+round, records gate stale 0 / doubled 0, speed gate PASS outright (12.30 s
+vs 11.99 s, ratio 1.03). NK1 proof x4 ALL EXACT: v500k @1w/@4w =
+9259dd6c5f124c92, m5 @1w/@4w = 4ca733e3dfa80073. Bar run filed as DISPATCH
+#560 (heron) + #561 (cedar), first result wins — it judges right-sizing
+alone on the Bar 2 cell and the Bar 3 cold cells.
