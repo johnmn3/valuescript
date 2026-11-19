@@ -442,4 +442,5 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
 2. plain-program compile vs the speed gate — **PASS, 10.96 s against 11.16 s, ratio 0.98** (tolerance 1.034).
 3. blocked probes printing rows — **0 of 3.** mxp / mxp2 / at now COMPILE CLEAN (0 E rows through every form: on img4
    with the whole prelude, and at.vs on the landed pair through the plain CLI); none links (D14).
-4. a user `eve.*` require refused rc 75 — held (E5, unchanged by this session's work).
+4. a user `eve.*` require refused rc 75 — **held**, measured on the landed pair: a program outside the tree requiring
+   `eve.map` → rc 75, `X 2 0 0 Could not locate eve/map.vs … (required by s4.vs)`.
