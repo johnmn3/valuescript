@@ -736,3 +736,24 @@ worker on this box. Interleaved confirmation running (pathprice A/B,
 prints prove the path per run). Deployment note, banked: the doorbell
 announcement is load-bearing — a host that does not serve it pays
 ~3x on the fold, silently (the fallback has no other symptom).
+
+## 2026-11-19 ~10:20 ET — CORRECTION TO THE 10:16 ENTRY: THE COPY IS FREE AT M5 (pathprice A/B)
+
+The ~3x copy cost in the entry above rested on ONE run (fold 1089).
+The interleaved A/B with per-run path proof kills it: m5 @1w fold
+median zero-copy 332 ms vs copy 336 (5 rounds each; copy runs prove
+themselves with flag false + 9 fallback lines, zero-copy with flag
+true + 0; all 16 runs HASH-OK); m5 @4w zero-copy 236 vs copy 216
+(n=3, noise). Verdict: PARITY — at m5 the pread copy costs nothing
+measurable on this host. The 1089 was a single-run outlier with no
+load recorded; the discriminator is interleaving plus per-run path
+proof, the same standard every other verdict here is held to.
+
+The doorbell line is therefore CLOSED with no lever in it: the
+announcement is planted by every host tested (local + heron), the
+zero-copy path engages everywhere, and had it not engaged, the copy
+would have priced the same. Bar 3's remaining gap (1.63x @1w /
+2.63x @4w at pair 20) is per-row scan/assoc cost — the fold-source
+micro-candidates on this seat are exhausted (nonl landed; kb10 dead;
+paths parity); what remains is codegen of the scan loop, compiler
+side.
