@@ -1682,7 +1682,46 @@
 ;; datum bare (quote-meta-skip, lit-meta-skip's flag). A quoted SYMBOL's own metadata is not given: the reader keys a
 ;; symbol's by its text (program-runtime.wat $atm, table 456), so every symbol of that name in the read would carry it.
 (def quote-meta-skip (atom false))
+;; D11 (specs/eve-surface/EVE-IN-LANDING-PLAN.md): metadata BELOW a quoted datum's top is kept too, as Clojure's quote
+;; keeps every reader metadata at any depth — '[^:int32 a] is [a] whose a carries {:int32 true}. MEASURED before:
+;; (meta (first '[^:int32 a])) nil, (map meta '(^:x c)) (nil). A datum holding such metadata is built rather than
+;; quoted whole (quote-meta-build): each collection on the way down to it is made by its literal (a list by
+;; clojure.core/list) over its items, every item that holds none quoted whole, and an item that carries its own
+;; metadata goes through quote-meta-wrap again when that quote is analyzed.
+(defn quote-meta-coll? [x] (or (form-vector? x) (form-map? x) (form-set? x) (form-list? x)))
+(defn quote-meta-own? [x]
+  (if (reader-symbol? x)
+    (not (nil? (reader-symbol-meta-form x)))
+    (if (quote-meta-coll? x) (not (nil? (reader-form-meta-form x))) false)))
+(defn quote-meta-nested? [x]
+  (if (quote-meta-coll? x)
+    (let [n (form-count x)]
+      (loop [i 0]
+        (if (< i n)
+          (let [e (form-nth x i)]
+            (if (or (quote-meta-own? e) (quote-meta-nested? e)) true (recur (+ i 1))))
+          false)))
+    false))
+(defn quote-meta-build [x]
+  (if (quote-meta-nested? x)
+    (let [n (form-count x)
+          items (loop [i 0 a (reader-accum-new)]
+                  (if (< i n)
+                    (recur (+ i 1) (reader-accum-push a (quote-meta-build (form-nth x i))))
+                    a))
+          c (cond (form-vector? x) (make-vector items)
+                  (form-map? x) (reader-map items)
+                  (form-set? x) (vs.reader-host/makeSet items)
+                  :else (make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) items)))
+          m (reader-form-meta-form x)]
+      (if (nil? m)
+        c
+        (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core") c
+                                  (make-list (accumulator-2 (reader-symbol "quote") m))))))
+    (make-list (accumulator-2 (reader-symbol "quote") x))))
 (defn quote-meta-wrap [datum ns]
+  (if (and (quote-meta-coll? datum) (user-def-meta? ns) (quote-meta-nested? datum))
+    (quote-meta-build datum)
   (if (and (reader-symbol? datum) (user-def-meta? ns) (not (nil? (reader-symbol-meta-form datum))))
     ;; a quoted SYMBOL read with metadata keeps it too (UP1 finish unit 10): the reader's table keys a symbol's metadata
     ;; by its text, so a quote of the same name elsewhere in the read carries it as well — the one place a quoted
@@ -1703,7 +1742,7 @@
               (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core")
                                         (make-list (accumulator-2 (reader-symbol "quote") datum))
                                         (make-list (accumulator-2 (reader-symbol "quote") m))))))))
-    nil)))
+    nil))))
 
 ;; ── calls of VALUE defs ────────────────────────────────────────────
 ;; A def whose init is no (fn …) form holds a VALUE — a set, a map, a keyword, the fn (comp …) or (partial …) or
