@@ -2,9 +2,9 @@ vs-record 1
 name eve.host/defcore
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:c8b8a8d46964ee3814ffd093291edf3e05887bcbc2748d414c9b04ec9c516a8a 1597
-module fn fn.wasm sha256:b7bb2177f66b5467a4228794d3080328059f2e633ecfe296ee00df1879783dbf 2298 kind=1
-module clo-f3578cffe1e8dc5f clo-f3578cffe1e8dc5f.wasm sha256:f445be00a6d1ef180d0bbbd04f31f73081aeabe3b1f3bce71988a5300309e559 469 kind=1 cid=clo-f3578cffe1e8dc5f capc=0 argc=1
-module clo-b61b25249cc09301 clo-b61b25249cc09301.wasm sha256:b9a15c498d44d7964f45d50451cc572352c60760fdb09c449b3f3e2cd1d2d98e 577 kind=1 cid=clo-b61b25249cc09301 capc=1 argc=1
+module fn fn.wasm sha256:b7bb2177f66b5467a4228794d3080328059f2e633ecfe296ee00df1879783dbf 2298 kind=1 arity=66
+module clo-f3578cffe1e8dc5f clo-f3578cffe1e8dc5f.wasm sha256:f445be00a6d1ef180d0bbbd04f31f73081aeabe3b1f3bce71988a5300309e559 469 kind=1 cid=clo-f3578cffe1e8dc5f capc=0 argc=1 arity=65
+module clo-b61b25249cc09301 clo-b61b25249cc09301.wasm sha256:b9a15c498d44d7964f45d50451cc572352c60760fdb09c449b3f3e2cd1d2d98e 577 kind=1 cid=clo-b61b25249cc09301 capc=1 argc=1 arity=66
 leaf fn 0 "\x01aget"
 leaf fn 1 "\x01aset"
 leaf fn 2 "\x01alength"

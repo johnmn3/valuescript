@@ -2,7 +2,7 @@ vs-record 1
 name vs.net.bytes/__form23
 source src/vs/net/bytes.vs
 span sha256:7e897c4a4a0c171ec5ff81007507522c2f0c08901b6024e969d25e3a79b0a44c 108
-module clo-7a6a025b1d7dc8f9 clo-7a6a025b1d7dc8f9.wasm sha256:2a8e1c52b1cd77e163e58165ad16f74be54fd3d64f2be7fd1cf80e84560dc83d 485 kind=1 cid=clo-7a6a025b1d7dc8f9 capc=0 argc=1
+module clo-7a6a025b1d7dc8f9 clo-7a6a025b1d7dc8f9.wasm sha256:2a8e1c52b1cd77e163e58165ad16f74be54fd3d64f2be7fd1cf80e84560dc83d 485 kind=1 cid=clo-7a6a025b1d7dc8f9 capc=0 argc=1 arity=65
 leaf clo-7a6a025b1d7dc8f9 0 "vs.net.bytes/B64"
 leaf clo-7a6a025b1d7dc8f9 1 "lookup-value"
 leaf clo-7a6a025b1d7dc8f9 2 "charCodeAt"

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/ctx-desc-of
 source vendor/eve/src/eve/atom.cljc
 span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
-module fn fn.wasm sha256:4e4ee2cb103fc7141d8aa68deb7a1c998bd3610f3694d5423c727c5249e56afb 5028 kind=1
+module fn fn.wasm sha256:4e4ee2cb103fc7141d8aa68deb7a1c998bd3610f3694d5423c727c5249e56afb 5028 kind=1 arity=66
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-band"

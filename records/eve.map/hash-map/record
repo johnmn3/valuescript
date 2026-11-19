@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/hash-map
 source vendor/eve/src/eve/atom.cljc
 span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
-module fn fn.wasm sha256:aa97ba81426e09e0c8cae3d0db042be113cd3d03d273f50ba3a8ccbf7d630909 1853 kind=1
-module clo-6d52054d061ce6c1 clo-6d52054d061ce6c1.wasm sha256:ec5f3adff71df0ae031ef179261be2fe30c5bffcf25275c652f5cc0c95cd9da1 1066 kind=1 cid=clo-6d52054d061ce6c1 capc=1 argc=1
+module fn fn.wasm sha256:aa97ba81426e09e0c8cae3d0db042be113cd3d03d273f50ba3a8ccbf7d630909 1853 kind=1 arity=65
+module clo-6d52054d061ce6c1 clo-6d52054d061ce6c1.wasm sha256:ec5f3adff71df0ae031ef179261be2fe30c5bffcf25275c652f5cc0c95cd9da1 1066 kind=1 cid=clo-6d52054d061ce6c1 capc=1 argc=1 arity=66
 leaf fn 0 "seq"
 leaf fn 1 "eve.deftype-proto.alloc/ISlabIO"
 leaf fn 2 "lookup-value"

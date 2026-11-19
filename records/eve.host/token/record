@@ -6,7 +6,7 @@ module meta meta.wasm sha256:ce8df50477ff4a10ce623d6fdde417f0e529d58b4e650bcb3f1
 module meta.1 meta.1.wasm sha256:e013521075a7ee758089f21e65d7c3298e74640d2973f79836db8da6825eb9b7 729 kind=0
 module meta.2 meta.2.wasm sha256:ce8df50477ff4a10ce623d6fdde417f0e529d58b4e650bcb3f1ca30cb64be4da 442 kind=0
 module meta.3 meta.3.wasm sha256:406295873f8cc91b87cf40e794beaab0a1dd824099f621635615dfd151d47144 449 kind=0
-module fn fn.wasm sha256:2242e4954fdc19e3ed0f9a743f5aae7bdf6b9908c7497a987a0de5f252737f20 507 kind=1
+module fn fn.wasm sha256:2242e4954fdc19e3ed0f9a743f5aae7bdf6b9908c7497a987a0de5f252737f20 507 kind=1 arity=66
 leaf meta 0 "eve.host/token"
 leaf meta 1 "make-fn-value"
 leaf meta.1 0 "eve.host/token"

@@ -2,63 +2,63 @@ vs-record 1
 name java.util.Collections/list
 source src/clojure/lang/ASeq.vs
 span sha256:e99d2d9d103903fcc0e57e2731af20ac8965b2703ec59b24b2b9ecdc95cec8a7 964
-module clo-a299c067a92d28be clo-a299c067a92d28be.wasm sha256:5f4e56169159d4ce7478a75e3e8e75756f244ebd8cefc7d6dac1493b2c8b1619 434 kind=1 cid=clo-a299c067a92d28be capc=0 argc=1
-module clo-b1b1a7f0be009840 clo-b1b1a7f0be009840.wasm sha256:232d9b028727568c3b9d3c5d9740d8e9b996f182883f8d7121370c7fecda1d10 433 kind=1 cid=clo-b1b1a7f0be009840 capc=0 argc=1
-module clo-2bf7b6c1afc3630f clo-2bf7b6c1afc3630f.wasm sha256:dd1ecbe5c079693b6fed276ac474f20242969b9630c42db9858c5c60bd53833e 433 kind=1 cid=clo-2bf7b6c1afc3630f capc=0 argc=1
-module clo-bfbbd75d247f2d35 clo-bfbbd75d247f2d35.wasm sha256:2e6599e9e970562aa5edb0f595e6cb3fbc6eadbcbbdd99e56dc132c3cdd53b9c 432 kind=1 cid=clo-bfbbd75d247f2d35 capc=0 argc=1
-module clo-bfbbd75d247f2d35.1 clo-bfbbd75d247f2d35.1.wasm sha256:2e6599e9e970562aa5edb0f595e6cb3fbc6eadbcbbdd99e56dc132c3cdd53b9c 432 kind=1 cid=clo-bfbbd75d247f2d35 capc=0 argc=1
-module clo-bfbbd75d247f2d35.2 clo-bfbbd75d247f2d35.2.wasm sha256:2e6599e9e970562aa5edb0f595e6cb3fbc6eadbcbbdd99e56dc132c3cdd53b9c 432 kind=1 cid=clo-bfbbd75d247f2d35 capc=0 argc=1
-module clo-bfbbd75d247f2d35.3 clo-bfbbd75d247f2d35.3.wasm sha256:2e6599e9e970562aa5edb0f595e6cb3fbc6eadbcbbdd99e56dc132c3cdd53b9c 432 kind=1 cid=clo-bfbbd75d247f2d35 capc=0 argc=1
-module clo-d6dab586191d18cc clo-d6dab586191d18cc.wasm sha256:4fd869876c6d8cbaac132fdeea9a22dc5f874396084b9c81235996da66b3cb5c 462 kind=1 cid=clo-d6dab586191d18cc capc=0 argc=2
-module clo-6a9ba5a7b15c916b clo-6a9ba5a7b15c916b.wasm sha256:85226f714b453e3dbdb9ffce52c390b7d9042e7b5136af9716fa921ef3bbd3b3 434 kind=1 cid=clo-6a9ba5a7b15c916b capc=0 argc=1
-module clo-6a9ba5a7b15c916b.1 clo-6a9ba5a7b15c916b.1.wasm sha256:85226f714b453e3dbdb9ffce52c390b7d9042e7b5136af9716fa921ef3bbd3b3 434 kind=1 cid=clo-6a9ba5a7b15c916b capc=0 argc=1
-module clo-6a9ba5a7b15c916b.2 clo-6a9ba5a7b15c916b.2.wasm sha256:85226f714b453e3dbdb9ffce52c390b7d9042e7b5136af9716fa921ef3bbd3b3 434 kind=1 cid=clo-6a9ba5a7b15c916b capc=0 argc=1
-module clo-6a9ba5a7b15c916b.3 clo-6a9ba5a7b15c916b.3.wasm sha256:85226f714b453e3dbdb9ffce52c390b7d9042e7b5136af9716fa921ef3bbd3b3 434 kind=1 cid=clo-6a9ba5a7b15c916b capc=0 argc=1
-module clo-552e10b92317d1c9 clo-552e10b92317d1c9.wasm sha256:c994444c9be2d2b64d8b20b571211405ecd9a20158ba783d82f4fe5e21ceffee 501 kind=1 cid=clo-552e10b92317d1c9 capc=0 argc=1
-module clo-cf5b4ba62b664ceb clo-cf5b4ba62b664ceb.wasm sha256:879e6d9e28480ee187c0359761cf333b598b002873f699f4b60709f0cc4007ee 1079 kind=1 cid=clo-cf5b4ba62b664ceb capc=0 argc=2
-module clo-60a377fef0d40138 clo-60a377fef0d40138.wasm sha256:bc1cf823bf5cfdae21f7b7cf64f6490b1943e3bfec2b59ec92993895ae54700f 566 kind=1 cid=clo-60a377fef0d40138 capc=0 argc=2
-module clo-abbf35013bb2eec6 clo-abbf35013bb2eec6.wasm sha256:f8c271e844858536fcabfbfd9d876701ea89f282cdb450705e4a5defb520f7a2 902 kind=1 cid=clo-abbf35013bb2eec6 capc=0 argc=2
-module clo-c93493d1eae1b7b7 clo-c93493d1eae1b7b7.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1
-module clo-c93493d1eae1b7b7.1 clo-c93493d1eae1b7b7.1.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1
-module clo-c93493d1eae1b7b7.2 clo-c93493d1eae1b7b7.2.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1
-module clo-c93493d1eae1b7b7.3 clo-c93493d1eae1b7b7.3.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1
-module clo-c93493d1eae1b7b7.4 clo-c93493d1eae1b7b7.4.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1
-module clo-487730d5b4f48efc clo-487730d5b4f48efc.wasm sha256:a8b87a670b70452ad9635f91e2e09b2390d09f6a245f0ab7e97a900286897074 432 kind=1 cid=clo-487730d5b4f48efc capc=0 argc=1
-module clo-487730d5b4f48efc.1 clo-487730d5b4f48efc.1.wasm sha256:a8b87a670b70452ad9635f91e2e09b2390d09f6a245f0ab7e97a900286897074 432 kind=1 cid=clo-487730d5b4f48efc capc=0 argc=1
-module clo-487730d5b4f48efc.2 clo-487730d5b4f48efc.2.wasm sha256:a8b87a670b70452ad9635f91e2e09b2390d09f6a245f0ab7e97a900286897074 432 kind=1 cid=clo-487730d5b4f48efc capc=0 argc=1
-module clo-019f6e97ddcc703b clo-019f6e97ddcc703b.wasm sha256:65b8ec6ab2efe87c57d0bc8b5c92cdc9fc995ca972d2e9469f41ee0674d026bf 431 kind=1 cid=clo-019f6e97ddcc703b capc=0 argc=1
-module clo-addf9f793bec966c clo-addf9f793bec966c.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1
-module clo-addf9f793bec966c.1 clo-addf9f793bec966c.1.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1
-module clo-addf9f793bec966c.2 clo-addf9f793bec966c.2.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1
-module clo-addf9f793bec966c.3 clo-addf9f793bec966c.3.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1
-module clo-addf9f793bec966c.4 clo-addf9f793bec966c.4.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1
-module clo-f366c9b3a6db627c clo-f366c9b3a6db627c.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2
-module clo-f366c9b3a6db627c.1 clo-f366c9b3a6db627c.1.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2
-module clo-f366c9b3a6db627c.2 clo-f366c9b3a6db627c.2.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2
-module clo-f366c9b3a6db627c.3 clo-f366c9b3a6db627c.3.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2
-module clo-f366c9b3a6db627c.4 clo-f366c9b3a6db627c.4.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2
-module clo-ace59c53e86c727e clo-ace59c53e86c727e.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2
-module clo-ace59c53e86c727e.1 clo-ace59c53e86c727e.1.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2
-module clo-ace59c53e86c727e.2 clo-ace59c53e86c727e.2.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2
-module clo-ace59c53e86c727e.3 clo-ace59c53e86c727e.3.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2
-module clo-ace59c53e86c727e.4 clo-ace59c53e86c727e.4.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2
-module clo-ace59c53e86c727e.5 clo-ace59c53e86c727e.5.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2
-module clo-ace59c53e86c727e.6 clo-ace59c53e86c727e.6.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2
-module clo-ace59c53e86c727e.7 clo-ace59c53e86c727e.7.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2
-module clo-ace59c53e86c727e.8 clo-ace59c53e86c727e.8.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2
-module clo-ace59c53e86c727e.9 clo-ace59c53e86c727e.9.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2
-module clo-bf27847651b6eed7 clo-bf27847651b6eed7.wasm sha256:7cfcd2f13ad3b07d7255bb56604ad7d41faaa36e558a162ccffe671507d0b76a 435 kind=1 cid=clo-bf27847651b6eed7 capc=0 argc=1
-module clo-bf27847651b6eed7.1 clo-bf27847651b6eed7.1.wasm sha256:7cfcd2f13ad3b07d7255bb56604ad7d41faaa36e558a162ccffe671507d0b76a 435 kind=1 cid=clo-bf27847651b6eed7 capc=0 argc=1
-module clo-bf27847651b6eed7.2 clo-bf27847651b6eed7.2.wasm sha256:7cfcd2f13ad3b07d7255bb56604ad7d41faaa36e558a162ccffe671507d0b76a 435 kind=1 cid=clo-bf27847651b6eed7 capc=0 argc=1
-module clo-bf27847651b6eed7.3 clo-bf27847651b6eed7.3.wasm sha256:7cfcd2f13ad3b07d7255bb56604ad7d41faaa36e558a162ccffe671507d0b76a 435 kind=1 cid=clo-bf27847651b6eed7 capc=0 argc=1
-module clo-691f86cbc90f0cd3 clo-691f86cbc90f0cd3.wasm sha256:dc7ba3776f155ca635bf98d50ec6c2a3ab56eca0b2f98c18e1298de29f3b7da2 470 kind=1 cid=clo-691f86cbc90f0cd3 capc=1 argc=1
-module fn fn.wasm sha256:6d2579e9d30d39252018071d22260534e6de84dd09590463e8f022db2398b420 715 kind=1
-module fn.1 fn.1.wasm sha256:367471ed2810664f5c1569632b72d700b2dd5f8e179994f7a660062b6376b858 452 kind=1
-module fn.2 fn.2.wasm sha256:eb236b01957ee0bc488b18d943347d5f937567460440e017abbbc26ff94c9a55 483 kind=1
-module fn.3 fn.3.wasm sha256:30dab9fc1e135ab4bbb7876c13c11b45f4cd8100ee1ce324230bb4438b2a84ed 522 kind=1
-module fn.4 fn.4.wasm sha256:526a90a31ecffe40c41ccf381320898bbd8c4f1677767957debf849cf8bf9ae9 600 kind=1
-module fn.5 fn.5.wasm sha256:5dfd256728e97f103222c47e3840fc1f829db10bb05e2ac02a1ca39733b8e415 629 kind=1
-module fn.6 fn.6.wasm sha256:6c45b8a2aae44633a6baa5a89134ba8db74230fc0235f6f992b527e6bd4d8d0b 3232 kind=1
+module clo-a299c067a92d28be clo-a299c067a92d28be.wasm sha256:5f4e56169159d4ce7478a75e3e8e75756f244ebd8cefc7d6dac1493b2c8b1619 434 kind=1 cid=clo-a299c067a92d28be capc=0 argc=1 arity=65
+module clo-b1b1a7f0be009840 clo-b1b1a7f0be009840.wasm sha256:232d9b028727568c3b9d3c5d9740d8e9b996f182883f8d7121370c7fecda1d10 433 kind=1 cid=clo-b1b1a7f0be009840 capc=0 argc=1 arity=65
+module clo-2bf7b6c1afc3630f clo-2bf7b6c1afc3630f.wasm sha256:dd1ecbe5c079693b6fed276ac474f20242969b9630c42db9858c5c60bd53833e 433 kind=1 cid=clo-2bf7b6c1afc3630f capc=0 argc=1 arity=65
+module clo-bfbbd75d247f2d35 clo-bfbbd75d247f2d35.wasm sha256:2e6599e9e970562aa5edb0f595e6cb3fbc6eadbcbbdd99e56dc132c3cdd53b9c 432 kind=1 cid=clo-bfbbd75d247f2d35 capc=0 argc=1 arity=65
+module clo-bfbbd75d247f2d35.1 clo-bfbbd75d247f2d35.1.wasm sha256:2e6599e9e970562aa5edb0f595e6cb3fbc6eadbcbbdd99e56dc132c3cdd53b9c 432 kind=1 cid=clo-bfbbd75d247f2d35 capc=0 argc=1 arity=65
+module clo-bfbbd75d247f2d35.2 clo-bfbbd75d247f2d35.2.wasm sha256:2e6599e9e970562aa5edb0f595e6cb3fbc6eadbcbbdd99e56dc132c3cdd53b9c 432 kind=1 cid=clo-bfbbd75d247f2d35 capc=0 argc=1 arity=65
+module clo-bfbbd75d247f2d35.3 clo-bfbbd75d247f2d35.3.wasm sha256:2e6599e9e970562aa5edb0f595e6cb3fbc6eadbcbbdd99e56dc132c3cdd53b9c 432 kind=1 cid=clo-bfbbd75d247f2d35 capc=0 argc=1 arity=65
+module clo-d6dab586191d18cc clo-d6dab586191d18cc.wasm sha256:4fd869876c6d8cbaac132fdeea9a22dc5f874396084b9c81235996da66b3cb5c 462 kind=1 cid=clo-d6dab586191d18cc capc=0 argc=2 arity=66
+module clo-6a9ba5a7b15c916b clo-6a9ba5a7b15c916b.wasm sha256:85226f714b453e3dbdb9ffce52c390b7d9042e7b5136af9716fa921ef3bbd3b3 434 kind=1 cid=clo-6a9ba5a7b15c916b capc=0 argc=1 arity=65
+module clo-6a9ba5a7b15c916b.1 clo-6a9ba5a7b15c916b.1.wasm sha256:85226f714b453e3dbdb9ffce52c390b7d9042e7b5136af9716fa921ef3bbd3b3 434 kind=1 cid=clo-6a9ba5a7b15c916b capc=0 argc=1 arity=65
+module clo-6a9ba5a7b15c916b.2 clo-6a9ba5a7b15c916b.2.wasm sha256:85226f714b453e3dbdb9ffce52c390b7d9042e7b5136af9716fa921ef3bbd3b3 434 kind=1 cid=clo-6a9ba5a7b15c916b capc=0 argc=1 arity=65
+module clo-6a9ba5a7b15c916b.3 clo-6a9ba5a7b15c916b.3.wasm sha256:85226f714b453e3dbdb9ffce52c390b7d9042e7b5136af9716fa921ef3bbd3b3 434 kind=1 cid=clo-6a9ba5a7b15c916b capc=0 argc=1 arity=65
+module clo-552e10b92317d1c9 clo-552e10b92317d1c9.wasm sha256:c994444c9be2d2b64d8b20b571211405ecd9a20158ba783d82f4fe5e21ceffee 501 kind=1 cid=clo-552e10b92317d1c9 capc=0 argc=1 arity=65
+module clo-cf5b4ba62b664ceb clo-cf5b4ba62b664ceb.wasm sha256:879e6d9e28480ee187c0359761cf333b598b002873f699f4b60709f0cc4007ee 1079 kind=1 cid=clo-cf5b4ba62b664ceb capc=0 argc=2 arity=66
+module clo-60a377fef0d40138 clo-60a377fef0d40138.wasm sha256:bc1cf823bf5cfdae21f7b7cf64f6490b1943e3bfec2b59ec92993895ae54700f 566 kind=1 cid=clo-60a377fef0d40138 capc=0 argc=2 arity=66
+module clo-abbf35013bb2eec6 clo-abbf35013bb2eec6.wasm sha256:f8c271e844858536fcabfbfd9d876701ea89f282cdb450705e4a5defb520f7a2 902 kind=1 cid=clo-abbf35013bb2eec6 capc=0 argc=2 arity=66
+module clo-c93493d1eae1b7b7 clo-c93493d1eae1b7b7.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1 arity=65
+module clo-c93493d1eae1b7b7.1 clo-c93493d1eae1b7b7.1.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1 arity=65
+module clo-c93493d1eae1b7b7.2 clo-c93493d1eae1b7b7.2.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1 arity=65
+module clo-c93493d1eae1b7b7.3 clo-c93493d1eae1b7b7.3.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1 arity=65
+module clo-c93493d1eae1b7b7.4 clo-c93493d1eae1b7b7.4.wasm sha256:d0175ef5259b391cca091bc58f5cd682b9e477ff24bec39535fe5a03cccce88a 566 kind=1 cid=clo-c93493d1eae1b7b7 capc=0 argc=1 arity=65
+module clo-487730d5b4f48efc clo-487730d5b4f48efc.wasm sha256:a8b87a670b70452ad9635f91e2e09b2390d09f6a245f0ab7e97a900286897074 432 kind=1 cid=clo-487730d5b4f48efc capc=0 argc=1 arity=65
+module clo-487730d5b4f48efc.1 clo-487730d5b4f48efc.1.wasm sha256:a8b87a670b70452ad9635f91e2e09b2390d09f6a245f0ab7e97a900286897074 432 kind=1 cid=clo-487730d5b4f48efc capc=0 argc=1 arity=65
+module clo-487730d5b4f48efc.2 clo-487730d5b4f48efc.2.wasm sha256:a8b87a670b70452ad9635f91e2e09b2390d09f6a245f0ab7e97a900286897074 432 kind=1 cid=clo-487730d5b4f48efc capc=0 argc=1 arity=65
+module clo-019f6e97ddcc703b clo-019f6e97ddcc703b.wasm sha256:65b8ec6ab2efe87c57d0bc8b5c92cdc9fc995ca972d2e9469f41ee0674d026bf 431 kind=1 cid=clo-019f6e97ddcc703b capc=0 argc=1 arity=65
+module clo-addf9f793bec966c clo-addf9f793bec966c.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1 arity=65
+module clo-addf9f793bec966c.1 clo-addf9f793bec966c.1.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1 arity=65
+module clo-addf9f793bec966c.2 clo-addf9f793bec966c.2.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1 arity=65
+module clo-addf9f793bec966c.3 clo-addf9f793bec966c.3.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1 arity=65
+module clo-addf9f793bec966c.4 clo-addf9f793bec966c.4.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1 arity=65
+module clo-f366c9b3a6db627c clo-f366c9b3a6db627c.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2 arity=66
+module clo-f366c9b3a6db627c.1 clo-f366c9b3a6db627c.1.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2 arity=66
+module clo-f366c9b3a6db627c.2 clo-f366c9b3a6db627c.2.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2 arity=66
+module clo-f366c9b3a6db627c.3 clo-f366c9b3a6db627c.3.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2 arity=66
+module clo-f366c9b3a6db627c.4 clo-f366c9b3a6db627c.4.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2 arity=66
+module clo-ace59c53e86c727e clo-ace59c53e86c727e.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2 arity=66
+module clo-ace59c53e86c727e.1 clo-ace59c53e86c727e.1.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2 arity=66
+module clo-ace59c53e86c727e.2 clo-ace59c53e86c727e.2.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2 arity=66
+module clo-ace59c53e86c727e.3 clo-ace59c53e86c727e.3.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2 arity=66
+module clo-ace59c53e86c727e.4 clo-ace59c53e86c727e.4.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2 arity=66
+module clo-ace59c53e86c727e.5 clo-ace59c53e86c727e.5.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2 arity=66
+module clo-ace59c53e86c727e.6 clo-ace59c53e86c727e.6.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2 arity=66
+module clo-ace59c53e86c727e.7 clo-ace59c53e86c727e.7.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2 arity=66
+module clo-ace59c53e86c727e.8 clo-ace59c53e86c727e.8.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2 arity=66
+module clo-ace59c53e86c727e.9 clo-ace59c53e86c727e.9.wasm sha256:20fcea7d6c224cd3cef6619ed7ef921857080be8d56bb704507bea45d5d3aa8a 470 kind=1 cid=clo-ace59c53e86c727e capc=0 argc=2 arity=66
+module clo-bf27847651b6eed7 clo-bf27847651b6eed7.wasm sha256:7cfcd2f13ad3b07d7255bb56604ad7d41faaa36e558a162ccffe671507d0b76a 435 kind=1 cid=clo-bf27847651b6eed7 capc=0 argc=1 arity=65
+module clo-bf27847651b6eed7.1 clo-bf27847651b6eed7.1.wasm sha256:7cfcd2f13ad3b07d7255bb56604ad7d41faaa36e558a162ccffe671507d0b76a 435 kind=1 cid=clo-bf27847651b6eed7 capc=0 argc=1 arity=65
+module clo-bf27847651b6eed7.2 clo-bf27847651b6eed7.2.wasm sha256:7cfcd2f13ad3b07d7255bb56604ad7d41faaa36e558a162ccffe671507d0b76a 435 kind=1 cid=clo-bf27847651b6eed7 capc=0 argc=1 arity=65
+module clo-bf27847651b6eed7.3 clo-bf27847651b6eed7.3.wasm sha256:7cfcd2f13ad3b07d7255bb56604ad7d41faaa36e558a162ccffe671507d0b76a 435 kind=1 cid=clo-bf27847651b6eed7 capc=0 argc=1 arity=65
+module clo-691f86cbc90f0cd3 clo-691f86cbc90f0cd3.wasm sha256:dc7ba3776f155ca635bf98d50ec6c2a3ab56eca0b2f98c18e1298de29f3b7da2 470 kind=1 cid=clo-691f86cbc90f0cd3 capc=1 argc=1 arity=66
+module fn fn.wasm sha256:6d2579e9d30d39252018071d22260534e6de84dd09590463e8f022db2398b420 715 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:367471ed2810664f5c1569632b72d700b2dd5f8e179994f7a660062b6376b858 452 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:eb236b01957ee0bc488b18d943347d5f937567460440e017abbbc26ff94c9a55 483 kind=1 arity=66
+module fn.3 fn.3.wasm sha256:30dab9fc1e135ab4bbb7876c13c11b45f4cd8100ee1ce324230bb4438b2a84ed 522 kind=1 arity=67
+module fn.4 fn.4.wasm sha256:526a90a31ecffe40c41ccf381320898bbd8c4f1677767957debf849cf8bf9ae9 600 kind=1 arity=68
+module fn.5 fn.5.wasm sha256:5dfd256728e97f103222c47e3840fc1f829db10bb05e2ac02a1ca39733b8e415 629 kind=1 arity=69
+module fn.6 fn.6.wasm sha256:6c45b8a2aae44633a6baa5a89134ba8db74230fc0235f6f992b527e6bd4d8d0b 3232 kind=1 arity=66
 leaf clo-a299c067a92d28be 0 "first"
 leaf clo-b1b1a7f0be009840 0 "next"
 leaf clo-2bf7b6c1afc3630f 0 "rest"

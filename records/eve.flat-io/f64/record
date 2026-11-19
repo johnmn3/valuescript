@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/f64
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:4216097bc36922169b937630d8f6df8b605843bb8fbeaa6ff98238d30c75ee34 378
-module fn fn.wasm sha256:cee3dd994fc569f3da7b5dd780f9b251f44872e521faf8e29cf9f3e2d1824a21 978 kind=1
+module fn fn.wasm sha256:cee3dd994fc569f3da7b5dd780f9b251f44872e521faf8e29cf9f3e2d1824a21 978 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.flat-io/i64"
 leaf fn 2 "java.lang.Double/longBitsToDouble"

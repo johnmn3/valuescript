@@ -2,7 +2,7 @@ vs-record 1
 name vaeve.host/extend-default
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:01328e57bd3c197fec2910f71844ff7da42d0591f633f1961dd90bc0c9ef8899 272
-module fn fn.wasm sha256:c81fcf74fbf25ad123b6ad0cc136f04c09bbb92c7a1ad1ee01eab8adf0e625e2 661 kind=1
+module fn fn.wasm sha256:c81fcf74fbf25ad123b6ad0cc136f04c09bbb92c7a1ad1ee01eab8adf0e625e2 661 kind=1 arity=68
 leaf fn 0 "\x01extend-protocol"
 leaf fn 1 "\x01Object"
 leaf fn 2 "cons"

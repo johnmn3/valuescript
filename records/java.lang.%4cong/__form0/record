@@ -4,7 +4,7 @@ source src/java/lang/Long.vs
 span sha256:e12d0b2f766a0b7a5be7475b03fdd1e52be1e5bf241cf502e93e9d9850821be7 561
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
 module meta.1 meta.1.wasm sha256:f30c43dbd86df9f8f16b8ff56ee60eaeea3b6db5c421513e0a1139f9fd306585 524 kind=0
-module clo-fbc315dde97e9c86 clo-fbc315dde97e9c86.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 cid=clo-fbc315dde97e9c86 capc=0 argc=1
+module clo-fbc315dde97e9c86 clo-fbc315dde97e9c86.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 cid=clo-fbc315dde97e9c86 capc=0 argc=1 arity=65
 leaf meta.1 0 "java.lang.Long"
 leaf meta.1 1 "i vs.interop n java.lang.Number dbl java.lang.Double"
 leaf meta.1 2 ""

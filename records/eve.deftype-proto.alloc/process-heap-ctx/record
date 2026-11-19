@@ -4,20 +4,20 @@ source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7f7a26b7a1419e83f496e7b579491d7464929201def9a347991dcf65fcc18c3c 173
 module value value.wasm sha256:b116b137dcfbe6a0263690217a793e16beabc4bdd41caf662a485992e60b194b 624 kind=2
 module meta meta.wasm sha256:c0ee7ee9735c0e95e7e9b20e1b7acc90a99ba9e6b01bfcac396d92250d5b3e27 728 kind=0
-module clo-fde6e42a44f86e78 clo-fde6e42a44f86e78.wasm sha256:51bc99db94aa0c44bd555ff5d98940848fd164e73570c936dfd4b1854e928c66 502 kind=1 cid=clo-fde6e42a44f86e78 capc=0 argc=0
-module clo-1eae6ae7afad63db clo-1eae6ae7afad63db.wasm sha256:6ff3d65c125b7e9c82f422b1f9a296857ac15be02f89b58ba9dd6df384ac3932 453 kind=1 cid=clo-1eae6ae7afad63db capc=0 argc=0
-module fn fn.wasm sha256:dea5b6e1a8b63f37981fea2ae56424d1116b59a63a65a8e16f1e3cabfbb69e3b 31679 kind=1
-module fn.1 fn.1.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1
-module fn.2 fn.2.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1
-module fn.3 fn.3.wasm sha256:e09e92cd865b47b9b5bf31599f7028c0baba521163f8e86ae515bdf3c52092da 541 kind=1
-module fn.4 fn.4.wasm sha256:de43a094cc7397d946881fe7e514c0fe6055b568c7bbdde354e1676421d9f326 639 kind=1
-module fn.5 fn.5.wasm sha256:a610b7691d0dad848ffbf51b6dca93ec1f09d45e9a9609d7e996c19592b2ea94 582 kind=1
-module fn.6 fn.6.wasm sha256:9da763b25a6a9ddc2117985729bf211a32ab2f38f782346de33c28dcee39f87a 582 kind=1
-module fn.7 fn.7.wasm sha256:e09e92cd865b47b9b5bf31599f7028c0baba521163f8e86ae515bdf3c52092da 541 kind=1
-module fn.8 fn.8.wasm sha256:d38b07b430e10acdfb60c720dc5293c0f64a80bfbfae37073384afcd5a52ccae 568 kind=1
-module fn.9 fn.9.wasm sha256:b464b43ff8ca5c51de7623bf56c708844d4dca7c68356317d9c206ef2a17dcb4 511 kind=1
-module fn.10 fn.10.wasm sha256:b1912164e8a081a9bbab84f7bbb2390b7d613b667e4a25dd1eb8edc36a6f6308 568 kind=1
-module fn.11 fn.11.wasm sha256:413330fe081e02c01552527e0f39d18a41f8df036cfbdc3238310409ebd09977 605 kind=1
+module clo-fde6e42a44f86e78 clo-fde6e42a44f86e78.wasm sha256:51bc99db94aa0c44bd555ff5d98940848fd164e73570c936dfd4b1854e928c66 502 kind=1 cid=clo-fde6e42a44f86e78 capc=0 argc=0 arity=64
+module clo-1eae6ae7afad63db clo-1eae6ae7afad63db.wasm sha256:6ff3d65c125b7e9c82f422b1f9a296857ac15be02f89b58ba9dd6df384ac3932 453 kind=1 cid=clo-1eae6ae7afad63db capc=0 argc=0 arity=64
+module fn fn.wasm sha256:dea5b6e1a8b63f37981fea2ae56424d1116b59a63a65a8e16f1e3cabfbb69e3b 31679 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
+module fn.2 fn.2.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
+module fn.3 fn.3.wasm sha256:e09e92cd865b47b9b5bf31599f7028c0baba521163f8e86ae515bdf3c52092da 541 kind=1 arity=66
+module fn.4 fn.4.wasm sha256:de43a094cc7397d946881fe7e514c0fe6055b568c7bbdde354e1676421d9f326 639 kind=1 arity=67
+module fn.5 fn.5.wasm sha256:a610b7691d0dad848ffbf51b6dca93ec1f09d45e9a9609d7e996c19592b2ea94 582 kind=1 arity=67
+module fn.6 fn.6.wasm sha256:9da763b25a6a9ddc2117985729bf211a32ab2f38f782346de33c28dcee39f87a 582 kind=1 arity=67
+module fn.7 fn.7.wasm sha256:e09e92cd865b47b9b5bf31599f7028c0baba521163f8e86ae515bdf3c52092da 541 kind=1 arity=66
+module fn.8 fn.8.wasm sha256:d38b07b430e10acdfb60c720dc5293c0f64a80bfbfae37073384afcd5a52ccae 568 kind=1 arity=66
+module fn.9 fn.9.wasm sha256:b464b43ff8ca5c51de7623bf56c708844d4dca7c68356317d9c206ef2a17dcb4 511 kind=1 arity=67
+module fn.10 fn.10.wasm sha256:b1912164e8a081a9bbab84f7bbb2390b7d613b667e4a25dd1eb8edc36a6f6308 568 kind=1 arity=66
+module fn.11 fn.11.wasm sha256:413330fe081e02c01552527e0f39d18a41f8df036cfbdc3238310409ebd09977 605 kind=1 arity=67
 leaf value 0 "eve.deftype-proto.alloc/process-heap-ctx"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "clo-fde6e42a44f86e78"

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/ba-copy-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:de0eb00c14407d75a922deee9f5f6cb7920bd46313c108c75c6f3e067dc23cd2 240
-module fn fn.wasm sha256:1bd5f77baa00c3312c2985c12e71d01a48c3f5f73e2af2c1f29d5784a3f63e42 1776 kind=1
+module fn fn.wasm sha256:1bd5f77baa00c3312c2985c12e71d01a48c3f5f73e2af2c1f29d5784a3f63e42 1776 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-int"
 leaf fn 2 "byte-array"

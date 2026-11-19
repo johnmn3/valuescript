@@ -2,7 +2,7 @@ vs-record 1
 name vaeve.host/locking
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:9b38bf8efb9053cf0add5e5423f53b12828deb316708c0771ec90529ee8aa447 267
-module fn fn.wasm sha256:80c3ae246f2d3247788215b4cfbd358632176b5044a7c55a558fba46fc646bea 742 kind=1
+module fn fn.wasm sha256:80c3ae246f2d3247788215b4cfbd358632176b5044a7c55a558fba46fc646bea 742 kind=1 arity=68
 leaf fn 0 "lock"
 leaf fn 1 "gensym"
 leaf fn 2 "\x01let"

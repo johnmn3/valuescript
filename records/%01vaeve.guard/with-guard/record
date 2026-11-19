@@ -2,7 +2,7 @@ vs-record 1
 name vaeve.guard/with-guard
 source vendor/eve/src/eve/guard.clj
 span sha256:1b4f9e18d5cd047ad15744e3d3b72c9cad6635da13f92d23de2534e97fb96eae 100
-module fn fn.wasm sha256:ecd983df979681dddc79edbb7e209ec1fb147688115af2c8d474beb56bcf4c00 652 kind=1
+module fn fn.wasm sha256:ecd983df979681dddc79edbb7e209ec1fb147688115af2c8d474beb56bcf4c00 652 kind=1 arity=67
 leaf fn 0 "\x01eve.guard\x00guard*"
 leaf fn 1 "list"
 leaf fn 2 "\x01clojure.core\x00fn"

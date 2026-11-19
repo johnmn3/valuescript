@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/grow-heap-class!
 source vendor/eve/src/eve/vec.cljc
 span sha256:08e2b60f5ec4ff4886f3243b286b17cb210b3b832b10963effb2f6acaa47d7eb 66
-module fn fn.wasm sha256:c74130f9e5697477e1e8ea7f44df5912c63a82990f7eae5da3c6746ea1dfeded 9008 kind=1
+module fn fn.wasm sha256:c74130f9e5697477e1e8ea7f44df5912c63a82990f7eae5da3c6746ea1dfeded 9008 kind=1 arity=66
 leaf fn 0 "\x02:vs-lay--613944556"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:regions"

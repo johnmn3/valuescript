@@ -6,7 +6,7 @@ module meta meta.wasm sha256:261c26380105abcb2da5970bd2f481af416b3a438309d06113b
 module meta.1 meta.1.wasm sha256:e46071d7eb2e77f065b0b1059a1d746c406241d51ee6363675466f3d6ced7a0b 759 kind=0
 module meta.2 meta.2.wasm sha256:261c26380105abcb2da5970bd2f481af416b3a438309d06113bdc15390c7ea74 539 kind=0
 module meta.3 meta.3.wasm sha256:9ee62addf1d422b9c039a9b0704e2da1578fb28ed4928c798c26506a7fcef736 450 kind=0
-module fn fn.wasm sha256:a472fca0f2b7effe193a86e25edb095dee1c1fe7c04fd1e2583f1e41d8c4fa38 523 kind=1
+module fn fn.wasm sha256:a472fca0f2b7effe193a86e25edb095dee1c1fe7c04fd1e2583f1e41d8c4fa38 523 kind=1 arity=67
 leaf meta 0 "\x01vaeve.host/floats"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"

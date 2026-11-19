@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/sync-jvm-touched-classes!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
-module fn fn.wasm sha256:969429f8c721e9baaa49cde6b16c4c691722a306df009e7540a06d9edc225f4d 8641 kind=1
+module fn fn.wasm sha256:969429f8c721e9baaa49cde6b16c4c691722a306df009e7540a06d9edc225f4d 8641 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "eve.slab-io/domains"
 leaf fn 2 "lookup-value"

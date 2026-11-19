@@ -6,7 +6,7 @@ module meta meta.wasm sha256:a167349b4d2c0f3489f5e9c0c1ef8a0defde4ba46d57035f8ce
 module meta.1 meta.1.wasm sha256:90eab07d12c5075fbccebec0977e464e97e73888e024f175c9b1c29b46335e53 776 kind=0
 module meta.2 meta.2.wasm sha256:a167349b4d2c0f3489f5e9c0c1ef8a0defde4ba46d57035f8cee34136d85d0ab 541 kind=0
 module meta.3 meta.3.wasm sha256:0b4666dabd85e08dd44152d80ad8bf61aafbb647bdc0de6de0cf6af6f6446d3c 452 kind=0
-module fn fn.wasm sha256:a14b6bba3d254a6b2b69cda3bab8dd18d863f93a60cc4a082fe4c49a90ff9f18 642 kind=1
+module fn fn.wasm sha256:a14b6bba3d254a6b2b69cda3bab8dd18d863f93a60cc4a082fe4c49a90ff9f18 642 kind=1 arity=68
 leaf meta 0 "\x01vaeve.host/defdelay"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.net.bytes/__form17
 source src/vs/net/bytes.vs
 span sha256:4b9baee5dcdb933b5ea2034b534bd0fc7f374dae29022d95e15aefc01d5aa919 104
-module clo-22e7428860bbd8bf clo-22e7428860bbd8bf.wasm sha256:044f9a1732a92cdb8b170c72f4673947c8b6be2758a5ebade061275fa681f19c 463 kind=1 cid=clo-22e7428860bbd8bf capc=0 argc=1
+module clo-22e7428860bbd8bf clo-22e7428860bbd8bf.wasm sha256:044f9a1732a92cdb8b170c72f4673947c8b6be2758a5ebade061275fa681f19c 463 kind=1 cid=clo-22e7428860bbd8bf capc=0 argc=1 arity=65
 leaf clo-22e7428860bbd8bf 0 "0123456789ABCDEF"
 leaf clo-22e7428860bbd8bf 1 "charCodeAt"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member

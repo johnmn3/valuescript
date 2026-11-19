@@ -6,7 +6,7 @@ module meta meta.wasm sha256:4d02098547b3597c5482440a11e61e60e2d3343a196ebffabe0
 module meta.1 meta.1.wasm sha256:39b38fd2376d6be0cd3bfa6b33d219165cf27842f6c040977ef49487651e6e73 776 kind=0
 module meta.2 meta.2.wasm sha256:4d02098547b3597c5482440a11e61e60e2d3343a196ebffabe0f3b6349099840 549 kind=0
 module meta.3 meta.3.wasm sha256:d50c26563a3123226333bfd9c2631ec1c88a4a262fa18bd931eb95edeefc3f9d 457 kind=0
-module fn fn.wasm sha256:afa41276962d0eb68fcd27a089a1c7dad1e31e8c323ab062267d45c2514e2f49 533 kind=1
+module fn fn.wasm sha256:afa41276962d0eb68fcd27a089a1c7dad1e31e8c323ab062267d45c2514e2f49 533 kind=1 arity=67
 leaf meta 0 "\x01vaeve.host/compare-and-set!"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"

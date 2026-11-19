@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.serialize/__form84
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:322354daf63bcb7a25cfd2ed0ef10249ed1d00db5edc5d9424b5a00046b70551 33
-module clo-a06c1fcad04d8cd3 clo-a06c1fcad04d8cd3.wasm sha256:dbe4f03af994bf7fc09f7dc73557194219ac08f9d567fe5676a098ba64a0dd5e 459 kind=1 cid=clo-a06c1fcad04d8cd3 capc=0 argc=0
+module clo-a06c1fcad04d8cd3 clo-a06c1fcad04d8cd3.wasm sha256:dbe4f03af994bf7fc09f7dc73557194219ac08f9d567fe5676a098ba64a0dd5e 459 kind=1 cid=clo-a06c1fcad04d8cd3 capc=0 argc=0 arity=64
 leaf clo-a06c1fcad04d8cd3 0 "vs.core/rt-kvmap-own"
 leaf clo-a06c1fcad04d8cd3 1 "atom"
 layout value

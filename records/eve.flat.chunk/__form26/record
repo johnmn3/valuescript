@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/__form26
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b49da94e0c1273bd6a4c8160f1543e95147f5d4a1d8698ff76673d22cd80bbed 52
-module clo-3aa1a7bb4aa5b3bc clo-3aa1a7bb4aa5b3bc.wasm sha256:4089f5e5ee4f19dcbbf9eac7b54bd7ff318cb6503b5613ed04cb011f84624f1a 413 kind=1 cid=clo-3aa1a7bb4aa5b3bc capc=0 argc=0
+module clo-3aa1a7bb4aa5b3bc clo-3aa1a7bb4aa5b3bc.wasm sha256:4089f5e5ee4f19dcbbf9eac7b54bd7ff318cb6503b5613ed04cb011f84624f1a 413 kind=1 cid=clo-3aa1a7bb4aa5b3bc capc=0 argc=0 arity=64
 leaf clo-3aa1a7bb4aa5b3bc 0 "atom"
 layout value
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

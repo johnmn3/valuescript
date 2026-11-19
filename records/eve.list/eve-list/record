@@ -3,8 +3,8 @@ name eve.list/eve-list
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
 module meta meta.wasm sha256:cca9993fbfdd908d5c75a56e99a54590cd83f6dc77e951c050419e960da9f9ee 782 kind=0
-module fn fn.wasm sha256:6e60bad2992e781cd5161689ee4037fbd2194d45698bc5c7bebb8380bde5cc51 806 kind=1
-module fn.1 fn.1.wasm sha256:808edf6d032393f58340540dd8cbc69b2fae6a012dd6ee1b7163d9a54d679385 792 kind=1
+module fn fn.wasm sha256:6e60bad2992e781cd5161689ee4037fbd2194d45698bc5c7bebb8380bde5cc51 806 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:808edf6d032393f58340540dd8cbc69b2fae6a012dd6ee1b7163d9a54d679385 792 kind=1 arity=66
 leaf meta 0 "eve.list/eve-list"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

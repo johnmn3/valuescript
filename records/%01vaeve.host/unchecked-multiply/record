@@ -6,7 +6,7 @@ module meta meta.wasm sha256:27a682f7c878c549304c09622a41757f54c974eb745258c8837
 module meta.1 meta.1.wasm sha256:49e11f76036add5097e1dce071d2a27c1acb1a2cca8f6e97b851d3d4476971d4 783 kind=0
 module meta.2 meta.2.wasm sha256:27a682f7c878c549304c09622a41757f54c974eb745258c88370aa4129c3d58f 551 kind=0
 module meta.3 meta.3.wasm sha256:1092289c63e3596710ded817444aee3ec7e5d18b6b6eb2a3f2a755a3c043fc66 462 kind=0
-module fn fn.wasm sha256:e0c041e48661e6096a0c3305fd5fa9e37a64261bd170aef8c167e8dc3866240e 535 kind=1
+module fn fn.wasm sha256:e0c041e48661e6096a0c3305fd5fa9e37a64261bd170aef8c167e8dc3866240e 535 kind=1 arity=67
 leaf meta 0 "\x01vaeve.host/unchecked-multiply"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"

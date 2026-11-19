@@ -2,8 +2,8 @@ vs-record 1
 name java.nio.charset.Charset/__form2
 source src/java/nio/charset/Charset.vs
 span sha256:47e994b40d0eb27b5506f460e03e6b652c910396c5cce4295b9ded8700a36551 102
-module clo-781a4de28318f8b5 clo-781a4de28318f8b5.wasm sha256:ab09939563149dcee190fb6c6c88f838c7fa9915ef6ef57a6f9c0e53999aa61c 571 kind=1 cid=clo-781a4de28318f8b5 capc=0 argc=2
-module clo-dc40bbc46d298b29 clo-dc40bbc46d298b29.wasm sha256:a353e3e6e77710302ef9159e34f4c1ba1e3def6d094e76af556a97a876121ce2 515 kind=1 cid=clo-dc40bbc46d298b29 capc=1 argc=2
+module clo-781a4de28318f8b5 clo-781a4de28318f8b5.wasm sha256:ab09939563149dcee190fb6c6c88f838c7fa9915ef6ef57a6f9c0e53999aa61c 571 kind=1 cid=clo-781a4de28318f8b5 capc=0 argc=2 arity=66
+module clo-dc40bbc46d298b29 clo-dc40bbc46d298b29.wasm sha256:a353e3e6e77710302ef9159e34f4c1ba1e3def6d094e76af556a97a876121ce2 515 kind=1 cid=clo-dc40bbc46d298b29 capc=1 argc=2 arity=67
 leaf clo-781a4de28318f8b5 0 "clo-dc40bbc46d298b29"
 leaf clo-781a4de28318f8b5 1 "second"
 leaf clo-781a4de28318f8b5 2 "reduce"

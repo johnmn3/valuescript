@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/__form41
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:b38abe9691bebf01629e1b041c4d224c6bddda100912908a9880daaff7cafda5 261
-module clo-341f1d095ebfe962 clo-341f1d095ebfe962.wasm sha256:f7ecffd9def35e378f9bf9f5c8ec43e9cefbb151b2800033e6190913a60a69c8 1710 kind=1 cid=clo-341f1d095ebfe962 capc=0 argc=1
+module clo-341f1d095ebfe962 clo-341f1d095ebfe962.wasm sha256:f7ecffd9def35e378f9bf9f5c8ec43e9cefbb151b2800033e6190913a60a69c8 1710 kind=1 cid=clo-341f1d095ebfe962 capc=0 argc=1 arity=65
 leaf clo-341f1d095ebfe962 0 "byte-array"
 leaf clo-341f1d095ebfe962 1 "eve.codec/MAGIC-0"
 leaf clo-341f1d095ebfe962 2 "lookup-value"

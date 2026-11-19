@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/ctx-free!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
-module fn fn.wasm sha256:c216602b14dec489f98f2c7a303a9d3fb2cf7a3c5896ce5c760d5f986116b5fa 10287 kind=1
+module fn fn.wasm sha256:c216602b14dec489f98f2c7a303a9d3fb2cf7a3c5896ce5c760d5f986116b5fa 10287 kind=1 arity=66
 leaf fn 0 "\x02:vs-lay--613944556"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:regions"

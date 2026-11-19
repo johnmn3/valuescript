@@ -2,9 +2,9 @@ vs-record 1
 name eve.obj.impl/create-schema
 source vendor/eve/src/eve/obj.cljc
 span sha256:8af94c52e40244a48e54501a14ef1ab0f53dbe835471a6e12b1e18aba1efba38 38
-module fn fn.wasm sha256:49e028c5f68e0c8a644121f78da0bb3f3cbd08bade10e4c3b4844272c37234a3 658 kind=1
-module fn.1 fn.1.wasm sha256:ca0c976248d9cf5b9a2c217e686be595458e392133d626d53ec5e891111b7b1a 1530 kind=1
-module clo-992204f843b2df55 clo-992204f843b2df55.wasm sha256:466c4f0c1f04798c7167b3aac9a08acca2b3e4afd2f9c826ee9ed19b249b99ad 606 kind=1 cid=clo-992204f843b2df55 capc=0 argc=1
+module fn fn.wasm sha256:49e028c5f68e0c8a644121f78da0bb3f3cbd08bade10e4c3b4844272c37234a3 658 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:ca0c976248d9cf5b9a2c217e686be595458e392133d626d53ec5e891111b7b1a 1530 kind=1 arity=65
+module clo-992204f843b2df55 clo-992204f843b2df55.wasm sha256:466c4f0c1f04798c7167b3aac9a08acca2b3e4afd2f9c826ee9ed19b249b99ad 606 kind=1 cid=clo-992204f843b2df55 capc=0 argc=1 arity=65
 leaf fn 0 "eve.obj.impl/compute-layout"
 leaf fn 1 "\x02:field-map"
 leaf fn 2 "\x02:layout"

@@ -4,8 +4,8 @@ source vendor/eve/src/eve/atom.cljc
 span sha256:ca722d2f55f5bee933908c5287d4f268e49d9ad6d9dd08e34c1f61af2886fe36 3328
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
 module meta.1 meta.1.wasm sha256:0d31b22e71ebdc7d23b69ae107ea96409bcc3d945aa4122510925ea19ca23eea 1279 kind=0
-module fn fn.wasm sha256:54ab39a4ebbbea6b6d35f27e08436caaf41b7b5800d70fe3431fbe9563b70190 880 kind=1
-module fn.1 fn.1.wasm sha256:8743f4c219e4b607e956d176ee524f107c4085c5379ae4f373ed065ad238b9a7 18232 kind=1
+module fn fn.wasm sha256:54ab39a4ebbbea6b6d35f27e08436caaf41b7b5800d70fe3431fbe9563b70190 880 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:8743f4c219e4b607e956d176ee524f107c4085c5379ae4f373ed065ad238b9a7 18232 kind=1 arity=68
 leaf meta.1 0 "eve.atom"
 leaf meta.1 1 "enc eve.encoding i32 eve.int32 proc eve.process jf eve.journal-file rr eve.read-region guard eve.guard d eve.deftype-proto.data slab eve.slab-io alloc eve.deftype-proto.alloc ser eve.deftype-proto.serialize region eve.region mem eve.mem hu eve.hamt-util eve-map eve.map eve-set eve.set eve-vec eve.vec eve-list eve.list retire eve.retire tally eve.tally ecore eve.core edt eve.deftype arr eve.array eve eve.deftype-proto.macros"
 leaf meta.1 2 "alength aget locking class persistent! transient bytes vswap! volatile! long atom conj!"

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/buf
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:de0eb00c14407d75a922deee9f5f6cb7920bd46313c108c75c6f3e067dc23cd2 240
-module fn fn.wasm sha256:50240c841e16e9481215b75ac32b77b8d966bc8c1007d92dbc362630b302fbbd 659 kind=1
+module fn fn.wasm sha256:50240c841e16e9481215b75ac32b77b8d966bc8c1007d92dbc362630b302fbbd 659 kind=1 arity=65
 leaf fn 0 "byte-array"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "eve.flat-io/Buf"

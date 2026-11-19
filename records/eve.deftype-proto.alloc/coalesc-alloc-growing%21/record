@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/coalesc-alloc-growing!
 source vendor/eve/src/eve/vec.cljc
 span sha256:08e2b60f5ec4ff4886f3243b286b17cb210b3b832b10963effb2f6acaa47d7eb 66
-module fn fn.wasm sha256:a7fbfa1e7e9bb474ce7c8c9bc9f8015a7afac52c772f04ba8f973f5645fb89f0 6951 kind=1
+module fn fn.wasm sha256:a7fbfa1e7e9bb474ce7c8c9bc9f8015a7afac52c772f04ba8f973f5645fb89f0 6951 kind=1 arity=66
 leaf fn 0 "\x02:vs-lay--613944556"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:regions"

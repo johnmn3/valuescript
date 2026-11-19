@@ -6,7 +6,7 @@ module meta meta.wasm sha256:5643f3494f2bc1090dcf544f7719c480f1974682aa703ad814c
 module meta.1 meta.1.wasm sha256:3323ee4b3a9dff55a4e3dc3104eaa8b6d3c67d160069e1a8ad472e1b948e6fe3 756 kind=0
 module meta.2 meta.2.wasm sha256:5643f3494f2bc1090dcf544f7719c480f1974682aa703ad814c26753aad04d83 539 kind=0
 module meta.3 meta.3.wasm sha256:f664bdc9f959281beb36bccc5b6842e52609777578b492e1f5de1a74634e7465 447 kind=0
-module fn fn.wasm sha256:5d58cdb7bc1e7aaf31677f250cbf6edeb198b61be0a7b1c3f0a73c90417e1322 523 kind=1
+module fn fn.wasm sha256:5d58cdb7bc1e7aaf31677f250cbf6edeb198b61be0a7b1c3f0a73c90417e1322 523 kind=1 arity=67
 leaf meta 0 "\x01vaeve.host/aclone"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"

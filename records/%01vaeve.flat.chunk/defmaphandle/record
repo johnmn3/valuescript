@@ -6,9 +6,9 @@ module meta meta.wasm sha256:09bcc0b6947ed18df7cace6b5848575fd3dbb41cde6d11da540
 module meta.1 meta.1.wasm sha256:6be750b84baf0719082040e2fec110f3735b0c194c3f1d23ca39fd2ff3558ee9 2482 kind=0
 module meta.2 meta.2.wasm sha256:09bcc0b6947ed18df7cace6b5848575fd3dbb41cde6d11da540ebb9782f3814e 551 kind=0
 module meta.3 meta.3.wasm sha256:8668e6cbfc918915fc3720047846a712e5f0550f92eaafe86fe19de1e78bcc73 462 kind=0
-module fn fn.wasm sha256:97c9d1d9fe5d3787544410b360f8e4c25e07998026d6bd44b023ff8c272156af 12297 kind=1
-module clo-47d3bd3dde5263e2 clo-47d3bd3dde5263e2.wasm sha256:728a9bef62ab4664dc8767abc5a8363061840e47c7465a136dad6fcd2244a96a 690 kind=1 cid=clo-47d3bd3dde5263e2 capc=0 argc=1
-module clo-06f2fd8aa659fffe clo-06f2fd8aa659fffe.wasm sha256:9470ac94d5aaacfc7def7c6f09759bf4205a683a8228ed83a3238b4198a0de95 579 kind=1 cid=clo-06f2fd8aa659fffe capc=0 argc=1
+module fn fn.wasm sha256:97c9d1d9fe5d3787544410b360f8e4c25e07998026d6bd44b023ff8c272156af 12297 kind=1 arity=71
+module clo-47d3bd3dde5263e2 clo-47d3bd3dde5263e2.wasm sha256:728a9bef62ab4664dc8767abc5a8363061840e47c7465a136dad6fcd2244a96a 690 kind=1 cid=clo-47d3bd3dde5263e2 capc=0 argc=1 arity=65
+module clo-06f2fd8aa659fffe clo-06f2fd8aa659fffe.wasm sha256:9470ac94d5aaacfc7def7c6f09759bf4205a683a8228ed83a3238b4198a0de95 579 kind=1 cid=clo-06f2fd8aa659fffe capc=0 argc=1 arity=65
 leaf meta 0 "\x01vaeve.flat.chunk/defmaphandle"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"

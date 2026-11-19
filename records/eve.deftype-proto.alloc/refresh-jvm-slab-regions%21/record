@@ -2,9 +2,9 @@ vs-record 1
 name eve.deftype-proto.alloc/refresh-jvm-slab-regions!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
-module fn fn.wasm sha256:615e9721f7a2e4f35a68c0177e7af2569e29cf062c6ead3eecd43a8038eeb407 13604 kind=1
-module clo-227f0d5074830e2e clo-227f0d5074830e2e.wasm sha256:4ac2f891f28fddc8bbebe1031445a021f67f1ac228d24212a14b95a33504e759 9092 kind=1 cid=clo-227f0d5074830e2e capc=1 argc=0
-module clo-06048606993c5915 clo-06048606993c5915.wasm sha256:0ed7921b7ae27f609bfe919032d13297e45a4fcf49386c899df6b55b41ca3c89 1542 kind=1 cid=clo-06048606993c5915 capc=1 argc=0
+module fn fn.wasm sha256:615e9721f7a2e4f35a68c0177e7af2569e29cf062c6ead3eecd43a8038eeb407 13604 kind=1 arity=65
+module clo-227f0d5074830e2e clo-227f0d5074830e2e.wasm sha256:4ac2f891f28fddc8bbebe1031445a021f67f1ac228d24212a14b95a33504e759 9092 kind=1 cid=clo-227f0d5074830e2e capc=1 argc=0 arity=65
+module clo-06048606993c5915 clo-06048606993c5915.wasm sha256:0ed7921b7ae27f609bfe919032d13297e45a4fcf49386c899df6b55b41ca3c89 1542 kind=1 cid=clo-06048606993c5915 capc=1 argc=0 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "eve.slab-io/domains"
 leaf fn 2 "lookup-value"

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/init-jvm-heap-slab!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7f7a26b7a1419e83f496e7b579491d7464929201def9a347991dcf65fcc18c3c 173
-module fn fn.wasm sha256:2c6ffd940deb0ab2611ca6617f1d962f5a3e7adc34500cce1be62b8bd6099a50 3690 kind=1
+module fn fn.wasm sha256:2c6ffd940deb0ab2611ca6617f1d962f5a3e7adc34500cce1be62b8bd6099a50 3690 kind=1 arity=66
 leaf fn 0 "seq"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "seq?"
