@@ -2224,7 +2224,7 @@ compile_windowed() {
   total=$(( pb + $(wc -c < "$file") ))
   lk="$(mktemp -d "${TMPDIR:-/tmp}/vs-windows.XXXXXX")" || die "compile: no scratch directory for the windows" 1
   WINDOWS_TMP="$lk"                                   # global: the traps fire after this function's locals are gone
-  trap 'rm -rf "$WINDOWS_TMP"' EXIT
+  if [ "${VS_WINDOWS_KEEP:-0}" = 1 ]; then echo "vs: compile: windows kept in $lk" >&2; trap - EXIT; else trap 'rm -rf "$WINDOWS_TMP"' EXIT; fi
   trap 'rm -rf "$WINDOWS_TMP"; exit 143' TERM INT
   # the windows [S, E): cut at form starts (form_starts counts forms as the reader does, so E of the last window is
   # the form count; its run is open-ended — the artifact clamps a window to the file)
