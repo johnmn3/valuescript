@@ -702,6 +702,7 @@ def cmd_write(sdir, out, root, pairs):
     skipped = []
     for src, us in units.items():
         produced = set()
+        stmt_named(src, us, recs, reqbytes)
         for u in us:
             srcbytes = reqbytes.get(u.get('req'))
             if u['name'] is None:
@@ -725,6 +726,39 @@ def cmd_write(sdir, out, root, pairs):
     for n in changed: print(f'RECORDS-CHANGED {n}')
     for src, nr, kinds in skipped:
         print(f'RECORDS-SKIPPED {src}: an unnamed unit of {nr} records, kinds {kinds} — no directory (the layout\'s rule)')
+
+STMT_SOURCES = ('vendor/eve/',)   # the sources whose top-level statements are records (EVE-IN-LANDING-PLAN E3)
+
+def stmt_named(src, us, recs, reqbytes):
+    """THE STATEMENT'S DIRECTORY (EVE-IN-LANDING-PLAN E3): a top-level form of a STMT_SOURCES file that defines nothing
+    — `extend-type`, a type macro's registration, `(register-…! …)`, its `ns` — is a unit with no def name, which `write`
+    gave no directory, so vendored eve lost its type and protocol wiring. Such a unit is named `<ns>/__form<i>` (i: its
+    position among the source's top-level forms, split_forms) and given that form's span, so `linkstream` (which orders
+    a source's records by their form's position and refuses a record whose span matches no form) places it in source
+    order. The session numbers forms by request; the offset to split_forms' index is read off the named units, whose
+    K rows carry their byte span — every one must agree, else the statements are left unnamed (skipped, as before)."""
+    if not src.startswith(STMT_SOURCES): return
+    todo = [u for u in us if u['name'] is None]
+    if not todo: return
+    srcbytes = next((reqbytes.get(u.get('req')) for u in us if reqbytes.get(u.get('req')) is not None), None)
+    if srcbytes is None: return
+    forms = split_forms(srcbytes)
+    starts = []; p = 0
+    for f in forms:
+        p = srcbytes.find(f, p); starts.append(p); p += len(f)
+    by_start = {s: j for j, s in enumerate(starts)}
+    deltas = {recs[u['r0']]['form'] - by_start[u['s']] for u in us
+              if u['name'] is not None and u.get('s') is not None and u['s'] in by_start}
+    if len(deltas) != 1:
+        print(f'RECORDS-STATEMENTS {src}: the form offset is not one value ({sorted(deltas)}) — statements left unnamed')
+        return
+    delta = deltas.pop()
+    m = re.search(rb'\(ns\s+([^\s()\[\]{}]+)', srcbytes)
+    ns = m.group(1).decode('latin1') if m else os.path.splitext(os.path.basename(src))[0]
+    for u in todo:
+        j = recs[u['r0']]['form'] - delta
+        if not 0 <= j < len(forms): continue
+        u['name'] = f'{ns}/__form{j}'; u['s'] = starts[j]; u['e'] = starts[j] + len(forms[j])
 
 def cmd_stamps(root):
     """the final pass: every definition's built/ stamps against the whole tree's current records"""
