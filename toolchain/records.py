@@ -885,13 +885,13 @@ def template_names(root):
             if line.startswith('inline '): t.add(line.rstrip('\n').split(' ', 1)[1])
     return t
 
-def cmd_bundle(root, outp, names, templates=False):
+def cmd_bundle(root, outp, names, templates=False, keep_order=False):
     """templates: after a definition's cache entry (tag 8), tag 9 · namelen · name when the tree inlines it, so THE
     SESSION's cache hit on its source stores its template (boot.vs ses_tmpl); only for a builder whose boot reads tag 9
     (session-start.py asks its .names sidecar for program/iltmpl — an older boot answers an unknown tag with an E row)"""
     b = bytearray(b'VSRB\x01'); nrec = nleaf = 0; nent = 0; ntpl = 0
     tset = template_names(root) if templates else set()
-    for form, n in enumerate(order_defs(root, names)):
+    for form, n in enumerate(names if keep_order else order_defs(root, names)):
         d = def_dir(root, n); r = read_record(d)
         if r['link'] == 'drop-hc': continue   # the template's member serves it (drophc.vs's rule)
         mods = def_modules(d, r)
@@ -1503,9 +1503,9 @@ if __name__ == '__main__':
     if a[0] == 'write': cmd_write(a[1], a[2], a[3], a[4:])
     elif a[0] == 'stamps': cmd_stamps(a[1])
     elif a[0] == 'bundle':
-        tp = '--templates' in a; a = [x for x in a if x != '--templates']
+        tp = '--templates' in a; ko = '--keep-order' in a; a = [x for x in a if x not in ('--templates', '--keep-order')]
         cmd_bundle(a[1], a[2], a[3:] if a[3:] and not a[3].startswith('@') else
-                   [l.strip() for l in open(a[3][1:])] if a[3:] else [], templates=tp)
+                   [l.strip() for l in open(a[3][1:]) if l.strip()] if a[3:] else [], templates=tp, keep_order=ko)
     elif a[0] == 'stream':
         ex = None; rest = a[3:]
         if rest and rest[0].startswith('--session='): ex = rest[0].split('=', 1)[1]; rest = rest[1:]

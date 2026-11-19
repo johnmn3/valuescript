@@ -61,7 +61,7 @@
 
 #define WASM_STACK (64u << 20)            /* the CLI's -W max-wasm-stack=67108864 */
 #define THREAD_STACK (512u << 20)         /* wasm runs on the host thread's stack: it must hold WASM_STACK */
-#define MAXREC 4096
+#define MAXREC 16384   /* a session's records: eve's vendored closure installed (6,180) and a program's own (EVE-IN-LANDING-PLAN E4); the session's inclusion bitset (boot.vs ses_exec, 2,048 B) holds 16,384 */
 #define MAXTHR 16
 #define MAXARG 16
 

@@ -542,3 +542,33 @@ remaining E4 work, in order:
    THE SESSION so its macros are published through their Vars, and stage none of eve's sources.
 3. **The measurements** (E4's list): an eve program's compile time with eve served from records (scoreboard 1), the
    speed gate, mxp / mxp2 / at rows, rc 75 for a user eve.* require.
+
+### E4 — the landing of `b283ff2b7` stopped; its change list was not complete (2026-11-19, 8:19–9:2x AM ET)
+
+**Charged (rule 22, foreseeable):** the landing of `b283ff2b7` (the compiler re-minted + the session/link fixes) was
+started before E4 step 2 was designed; step 2 turned out to need a kernel change, so that landing could never have been
+the unit's last. Its link (439 s) and land (386 s) are lost time. The operator caught it ("Why not fix everything
+first?").
+**What it measured:** the builder `ef795c03056d218b` linked VALID (unresolved CLEAN, arm check CLEAN, the core's walk,
+both SYMTAB-VERIFY OK); the SPEED GATE read STOP, 13.16 s against 12.46 s, ratio 1.06. Not a regression: the two probe
+modules are the same code (function order, five unreachable stubs, data addresses +592 B), and five alternating runs
+each, the box idle, read fastest 12.43 s new against 12.61 s previous (ratio 0.99; every digest checked). The gate's
+three runs fell on a box still settling after the link.
+**E4 step 1 done** (`5e2dbbc24`): THE SERVED STREAM is eve's vendored records (records.py evestream, 3.8 s), on by default.
+Records fix on the way: 62 eve macro records had been written under their var leaf's name (`records/%01va<ns>/`);
+records.py `unit_name` strips the marker, the directories moved.
+**E4 step 2 — measured, then designed:** `inst` of eve's records into THE SESSION does NOT make its macros live: with and
+without the install, `(eve.host/locking o 1)` compiled to a call of `eve.host/locking` (dump of `t1/f`: one leaf,
+`eve.host/locking`). `inst` fills the compile cache and runs nothing; and its leaves are interned as strings, so a
+record run as installed would key a Var's meta by `"\x02:macro"`. The change list, all in ONE landing with the above:
+1. boot.vs `ses_install`: under THE MACROS POSTURE a `0x02` / `0x04` leaf is interned by `program/leg!intern` (the
+   canonical keyword / char block a linked `_start` makes); `dump` writes it back as the same marked leaf (`$lk_note`).
+   A new import shifts boot's function indices: every boot defn re-encoded (ndefn --all).
+2. boot.vs `inst`: under THE MACROS POSTURE the installed records are RUN — `ses_exec` from the install's first record
+   (its forms in bundle order, the fn definitions they reach held), as a defmacro's load is.
+3. term/hosts/c/vs-embed.c: MAXREC 4096 → 16384 (eve alone installs 6,180 records; the session's inclusion bitset holds
+   16,384).
+4. served-stream `records` also writes `eve.vsrb` (records.py bundle --keep-order); scripts/vs-wasm-leg: a program that
+   defines a macro or calls an eve macro goes through THE SESSION with `inst eve.vsrb` first and none of eve's sources.
+Proof before the landing: a probe image with 1–2, the two-arm test above (expected: `t1/f` no longer calls
+`eve.host/locking`), then mxp / mxp2 / at through the CLI.

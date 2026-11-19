@@ -19,7 +19,8 @@ A stream directory holds
   served-stream records <records root> <stream dir> <tree root>
                                                               the stream from eve's VENDORED RECORDS (records.py
                                                               evestream: toolchain/eve-closure.txt's sources, nothing
-                                                              compiled), then files.sha256 and namespaces
+                                                              compiled), then files.sha256, namespaces and eve.vsrb
+                                                              (the same records as THE SESSION's install bundle)
   served-stream calls-macro <stream dir> <file>...            rc 0 when a file's code calls a served macro through an
                                                               alias or a refer of its namespace (the files named on
                                                               stdout), rc 1 when none does
@@ -122,6 +123,10 @@ def cmd_records(rroot, sdir, root):
                 if n not in nss:
                     nss.append(n)
     open(os.path.join(sdir, 'namespaces'), 'w', encoding='utf-8').write(''.join(n + '\n' for n in nss))
+    # THE SESSION's input for a program that expands an eve macro: the same records as an install bundle (records.py
+    # bundle, the stream's load order kept), `inst`-ed first under THE MACROS POSTURE, which runs them (boot.vs inst)
+    names = [l.rstrip('\n') for l in open(os.path.join(sdir, 'names'), encoding='latin1') if l.strip()]
+    R.cmd_bundle(rroot, os.path.join(sdir, 'eve.vsrb'), names, keep_order=True)
     print(f'SERVED-STREAM: {sdir} · from records · files {len(R.EVE_ORDER)} · namespaces {len(nss)}')
     return 0
 

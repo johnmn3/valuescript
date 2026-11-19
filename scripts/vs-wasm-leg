@@ -873,7 +873,7 @@ eve_stream_mint() {
 eve_stream_decide() {
   local file="$1" d t l rest=()
   [ "${VS_EVE_STREAM_FOR:-}" = "$file" ] && return 0
-  export VS_EVE_STREAM_FOR="$file" VS_EVE_STREAM_USE=""
+  export VS_EVE_STREAM_FOR="$file" VS_EVE_STREAM_USE="" VS_EVE_STREAM_SESSION=""
   [ -f "$file" ] || return 0
   eve_stream_dir > /dev/null || return 0
   if ! d="$(eve_stream_ready)"; then
@@ -886,10 +886,15 @@ eve_stream_decide() {
   while IFS= read -r l; do [ -n "$l" ] && rest+=("$l"); done < <(VS_EVE_STREAM_USE="$d" EVE_STREAM_PROBE="$t" lib_chain "$file" 2>/dev/null)
   if [ ! -s "$t" ]; then rm -f "$t"; return 0; fi   # its chain reaches no served eve.* namespace: not an eve program
   rm -f "$t"
-  # a macro of its own, or a served macro called: the expansion needs THE SESSION and eve's sources in it
-  grep -qE '(^|[^"])\(defmacro([[:space:]]|$)' "$file" "${rest[@]}" 2>/dev/null && return 0
-  python3 "$VSROOT/toolchain/served-stream" calls-macro "$d" "$file" "${rest[@]}" > /dev/null 2>&1 && return 0
   export VS_EVE_STREAM_USE="$d"
+  # a macro of its own, or a served macro called: the expansion needs the macro's fn in the running compiler — THE
+  # SESSION, with eve's records INSTALLED there (its eve.vsrb, `inst`: under THE MACROS POSTURE the install runs them, so
+  # eve's defmacros publish their Vars), never eve's sources compiled. compile_session reads VS_EVE_STREAM_SESSION
+  if grep -qE '(^|[^"])\(defmacro([[:space:]]|$)' "$file" "${rest[@]}" 2>/dev/null \
+     || python3 "$VSROOT/toolchain/served-stream" calls-macro "$d" "$file" "${rest[@]}" > /dev/null 2>&1; then
+    [ -s "$d/eve.vsrb" ] || { export VS_EVE_STREAM_USE=""; return 0; }
+    export VS_EVE_STREAM_SESSION=1
+  fi
 }
 eve_stream_has_ns() {   # <ns> -> rc 0 when the compile in hand is served and the stream carries <ns>
   [ -n "${VS_EVE_STREAM_USE:-}" ] && grep -qxF -- "$1" "$VS_EVE_STREAM_USE/namespaces" 2>/dev/null || return 1
@@ -2410,6 +2415,7 @@ macro_source() {
 }
 session_route() {
   [ "${VS_CLI_HOST:-}" = embed ] && [ "${VS_CLI_COMPILE:-}" = session ] && return 0
+  [ -n "${VS_EVE_STREAM_SESSION:-}" ] && [ -n "${VS_EVE_STREAM_USE:-}" ] && return 0   # an eve macro expanded (eve_stream_decide)
   macro_source "$1"
 }
 # macro_image — the image THE SESSION of a compile runs in: a `:redef` link of the tree's records with its .symtab beside
@@ -2510,7 +2516,18 @@ compile_session() {
   [ -f "$img" ] || die "VS_CLI_SESSION_IMAGE: no such image: $img" 3
   cli_embed_cwasm > /dev/null; cw="${XDG_CACHE_HOME:-$HOME/.cache}/vs-hosts/vs-embed/$(sha256sum < "$img" | cut -c1-16).cwasm"
   n=$(printf '%s' "$stem.vs" | wc -c)
-  { [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
+  # EVE INSTALLED, NOT COMPILED (EVE-IN-LANDING-PLAN E4): a compile the served stream serves takes eve's records as the
+  # session's first request — `inst` of the stream's bundle, which THE MACROS POSTURE runs (boot.vs: its forms in load
+  # order, the fn definitions they reach held), so eve's macros expand in every later request; compose_argv composed none
+  # of eve's sources. The dump then holds eve's records ahead of the program's, as the stream's run 0 would be
+  local ib=""
+  if [ -n "${VS_EVE_STREAM_USE:-}" ] && [ -s "$VS_EVE_STREAM_USE/eve.vsrb" ]; then
+    ln "$VS_EVE_STREAM_USE/eve.vsrb" "$ses/eve.vsrb" 2>/dev/null || cp "$VS_EVE_STREAM_USE/eve.vsrb" "$ses/eve.vsrb" \
+      || die "compile: cannot stage eve's bundle" 1
+    ib=eve.vsrb
+  fi
+  { [ -z "$ib" ] || printf 'inst 6 %d\n%s' "${#ib}" "$ib"
+    [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
     printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
     | "$e" --exec-load abi --cwasm "$cw" --dir "$ses::/" "$img" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
   # The dump's record stream is p.rec (boot.vs $pair_dump, written by the session's `dump` request); the

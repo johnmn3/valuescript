@@ -189,6 +189,7 @@
      (wasm/import compiler/vs.jit-wasm/intern-closure-cid [:i32])
      (wasm/import program/clolift [:i32 :i32])
      (wasm/import program/leg!sintern [:i32 :i32])   ;; pairlink: a record's name / leaf bytes -> this process's leaf (never the keyword mark: UP1 A1)
+     (wasm/import program/leg!intern [:i32 :i32])   ;; THE INSTALL under THE MACROS POSTURE: a marked keyword / char leaf -> its canonical block (ses_install)
      ;; f1's per-def pass over one form's IR roots just before that form emits (the IR
      ;; transforms: wide / rest-param reframing, the defmulti rename; its mark calls re-set
      ;; the def-index's marks to the same values). The whole-file $premark is uncalled
@@ -15839,7 +15840,15 @@
                    (wasm/br-if pk (wasm/>=u li nleaf))
                    (wasm/set! ll (lk_rdu lv lp))
                    (wasm/set! lp (wasm/i32-load lv :offset 88))
-                   (wasm/set! lf (kernel/string_intern lp ll))
+                   ;; under THE MACROS POSTURE the installed records are RUN (the `inst` op, ses_exec), so a keyword or char
+                   ;; literal's marked leaf (0x02 / 0x04, jit_wasm.vs -w1istr) is the canonical block a linked `_start` makes of
+                   ;; it (leg!intern) — the record's code needs the value; `dump` writes the block back as the same marked leaf
+                   ;; ($lk_note's 'kwlf' / 'chlf'). Every other leaf (a name, a string, 0x03's escaped string) as it stands
+                   (wasm/set! lf 0)
+                   (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load ss :offset 1504) 0) (wasm/>u ll 1))
+                     (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load8-u lp) 2) (wasm/= (wasm/i32-load8-u lp) 4))
+                       (wasm/set! lf (program/leg!intern lp ll))))
+                   (wasm/when (wasm/zero? lf) (wasm/set! lf (kernel/string_intern lp ll)))
                    (wasm/set! nlv (wasm/+ nlv 1))
                    (wasm/set! ns (lk_rdu lv (wasm/+ lp ll)))
                    (wasm/set! lp (wasm/i32-load lv :offset 88))
@@ -16139,7 +16148,16 @@
                    (wasm/when (wasi_snapshot_preview1/fd_filestat_get fd (wasm/+ stg 128)) (die 72))
                    (wasm/set! p (ses_src stg ss fd (wasm/i32-wrap-i64 (wasm/i64-load (wasm/+ stg 160)))))
                    (wasm/drop (wasi_snapshot_preview1/fd_close fd))
-                   (ses_install stg ss id p)))
+                   (wasm/set! r (ses_nrec stg))
+                   (ses_install stg ss id p)
+                   ;; THE MACROS POSTURE RUNS WHAT IT INSTALLS (EVE-IN-LANDING-PLAN E4): a bundle of a library's records (eve's,
+                   ;; vendored) is loaded into the running image as a macro's load is — its forms run in the bundle's order, the
+                   ;; fn definitions they reach held (ses_exec's lazy install) — so its defmacros publish their Vars and every
+                   ;; later request expands them with nothing of the library compiled
+                   (wasm/when (wasm/i32-load ss :offset 1504)
+                     (ses_exm stg ss 1)
+                     (ses_exec stg ss id r)
+                     (ses_exm stg ss 0))))
                (ses_pub stg ss)
                (wasm/br L))
              ;; "stat": forms · errors · records · pages · modules — after, in the units posture, a U row: the scopes'
