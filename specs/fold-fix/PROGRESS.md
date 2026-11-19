@@ -639,3 +639,14 @@ The cell stands at pair 18/20 = 1.00x/1.06x on heron; the cedar 1.31x
 reading is comparator-bound (bench_stream 13 ms there vs 16-19 on
 heron). The floor's remainder is thread machinery + format (race
 lane's fixed-cost aspect).
+
+## 2026-11-19 ~08:58 ET — KB10 VEHICLE A/B: DEAD (coordinator seat, Lane A)
+
+Candidate: shrink the fold's first-try slot table 2^12 -> 2^10 (128 KB
+-> 32 KB per window) at 407 stations, packing the working set tighter.
+Result (interleaved, fresh copies, store off, all 22 runs HASH-OK):
+m5 @1w fold median base 308 ms vs kb10 371 (+20%); m5 @4w 176 vs 193
+(+10%); v500k @4w 39 vs 35 (noise-level, wrong lane). Verdict: DEAD at
+the scale that matters — at 1024 slots the probe chains lengthen
+(load 0.4 vs 0.1) and the extra probes per row cost more than the
+smaller footprint saves. Table size at 2^12 is not the lever.
