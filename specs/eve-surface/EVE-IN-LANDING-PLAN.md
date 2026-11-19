@@ -481,3 +481,10 @@ digest — so `linkstream` (which orders each source's records by their form's p
 refuses a record with no matching span) places it in source order; then confirm the builder link runs kind-0
 records at init in that order; then the corpus lists (`CORPUS_ORDER`, byform-land `CORPUS`, docs) take eve's closure
 after `vs.core`.
+**E3, step 2 — the per-file mint is the wrong tool for eve (measured 11:09–11:24 PM ET):** `mint-records --serial`
+over the closure (specs/eve-surface/eve-closure.txt, 128 sources) minted the first 64 with 0 E rows (853 s) and stopped
+at `eve/host.vs` (`macroexpand: the macro eve.host/defcore is not loaded`); 13 files' sessions held E rows — every one a
+macro from ANOTHER file not loaded in a one-file session (`Unable to resolve symbol: EveHashMap` after `eve/deftype`,
+`eve.flat.chunk/defseqhandle` not loaded). The tool is THE SESSION's harvest (procedure §1 step 5): the 128 files
+loaded in closure order into ONE session, each file's macros live for the next — the posture the whole-prelude compile
+already ran with 0 E rows. Running it into a scratch copy of the records tree first.
