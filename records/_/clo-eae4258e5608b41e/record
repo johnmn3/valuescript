@@ -1,0 +1,16 @@
+vs-record 1
+name clo-eae4258e5608b41e
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:22c9313cf51c7f45321f6d7827dec4df45ba0dee0e33c152558d690662383efa 183
+order 1011015
+module clo-eae4258e5608b41e clo-eae4258e5608b41e.wasm sha256:4052db6ddc7effe407b9df08cfece9b74dbce2c520cb16a435d4245605a871b6 556 kind=1 cid=clo-eae4258e5608b41e capc=1 argc=0 arity=65
+leaf clo-eae4258e5608b41e 0 "eve.flat-io/buf"
+leaf clo-eae4258e5608b41e 1 "eve.flat.chunk/emit-flat-any!"
+leaf clo-eae4258e5608b41e 2 "wPos"
+leaf clo-eae4258e5608b41e 3 "vs.interop/invoke"
+leaf clo-eae4258e5608b41e 4 "wRaw"
+leaf clo-eae4258e5608b41e 5 "eve.flat-io/ba-copy-of"
+leaf clo-eae4258e5608b41e 6 "eve.flat-io/chunk-bytes"
+leaf clo-eae4258e5608b41e 7 "eve.flat.chunk/sha-vec"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

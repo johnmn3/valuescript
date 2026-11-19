@@ -1,0 +1,19 @@
+vs-record 1
+name clo-c821daf433653eb4
+source vendor/eve/src/eve/map.cljc
+span sha256:cf1b3eb721eb2c6e9a3424ea09bb8521de000392713719d3cc183924bd78663a 5505
+order 1011109
+module clo-c821daf433653eb4 clo-c821daf433653eb4.wasm sha256:a48cbeb754327c2bfa4bd68c6aa6ff1d78e88d858569126149295a8cafac8b50 3011 kind=1 cid=clo-c821daf433653eb4 capc=4 argc=2 arity=70
+leaf clo-c821daf433653eb4 0 "vs.core/rt-lng-bits"
+leaf clo-c821daf433653eb4 1 "vs.core/num-mul"
+leaf clo-c821daf433653eb4 2 "vs.core/num-add"
+leaf clo-c821daf433653eb4 3 "number?"
+leaf clo-c821daf433653eb4 4 "mmap/i32"
+leaf clo-c821daf433653eb4 5 "vs.core/num-band"
+leaf clo-c821daf433653eb4 6 "vs.core/num-zero?"
+leaf clo-c821daf433653eb4 7 "mmap/load-i32"
+leaf clo-c821daf433653eb4 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-c821daf433653eb4 9 "vs.core/num-not-equals"
+leaf clo-c821daf433653eb4 10 "vs.core/num-ushr"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

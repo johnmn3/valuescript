@@ -1,0 +1,12 @@
+vs-record 1
+name clo-4b6e37b2d81c7e12
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
+order 1010832
+module clo-4b6e37b2d81c7e12 clo-4b6e37b2d81c7e12.wasm sha256:18d0f21824f4a8607944fbcc7f5cfadbd787bf8f50ee9d3b9c3acc070dc23bd3 386 kind=1 cid=clo-4b6e37b2d81c7e12 capc=0 argc=0 arity=64
+leaf clo-4b6e37b2d81c7e12 0 "\x01length"
+leaf clo-4b6e37b2d81c7e12 1 "\x01this"
+leaf clo-4b6e37b2d81c7e12 2 "\x01.count"
+leaf clo-4b6e37b2d81c7e12 3 "list"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,17 @@
+vs-record 1
+name clo-addf9f793bec966c
+source src/clojure/lang/APersistentVector.vs
+span sha256:17422b5b435b9e7f95e12a79945d6217d3114b4cf97f7733985171d79e156430 1982
+order 1000583
+module clo-addf9f793bec966c clo-addf9f793bec966c.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1 arity=65
+module clo-addf9f793bec966c.1 clo-addf9f793bec966c.1.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1 arity=65
+module clo-addf9f793bec966c.2 clo-addf9f793bec966c.2.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1 arity=65
+module clo-addf9f793bec966c.3 clo-addf9f793bec966c.3.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1 arity=65
+module clo-addf9f793bec966c.4 clo-addf9f793bec966c.4.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-addf9f793bec966c capc=0 argc=1 arity=65
+leaf clo-addf9f793bec966c 0 "meta"
+leaf clo-addf9f793bec966c.1 0 "meta"
+leaf clo-addf9f793bec966c.2 0 "meta"
+leaf clo-addf9f793bec966c.3 0 "meta"
+leaf clo-addf9f793bec966c.4 0 "meta"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

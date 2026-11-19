@@ -1,0 +1,49 @@
+vs-record 1
+name clo-6ac74cbd56223f86
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 39
+module clo-6ac74cbd56223f86 clo-6ac74cbd56223f86.wasm sha256:5ddc0cd2ab5e4f24f1a51c48d388156d2379feccfd1a26a091e4d52eb91ad0bf 1866 kind=1 cid=clo-6ac74cbd56223f86 capc=1 argc=1 arity=66
+module clo-6ac74cbd56223f86.1 clo-6ac74cbd56223f86.1.wasm sha256:5ddc0cd2ab5e4f24f1a51c48d388156d2379feccfd1a26a091e4d52eb91ad0bf 1866 kind=1 cid=clo-6ac74cbd56223f86 capc=1 argc=1 arity=66
+leaf clo-6ac74cbd56223f86 0 "count"
+leaf clo-6ac74cbd56223f86 1 "nth"
+leaf clo-6ac74cbd56223f86 2 "vs.interop/class-name-of"
+leaf clo-6ac74cbd56223f86 3 "#"
+leaf clo-6ac74cbd56223f86 4 "equals"
+leaf clo-6ac74cbd56223f86 5 "str"
+leaf clo-6ac74cbd56223f86 6 "vs.interop/-methods"
+leaf clo-6ac74cbd56223f86 7 "lookup-value"
+leaf clo-6ac74cbd56223f86 8 "deref"
+leaf clo-6ac74cbd56223f86 9 "contains?"
+leaf clo-6ac74cbd56223f86 10 "get"
+leaf clo-6ac74cbd56223f86 11 "vs.interop/find-method*"
+leaf clo-6ac74cbd56223f86 12 "vs.core/rt-win-open"
+leaf clo-6ac74cbd56223f86 13 "vs.core/rt-win-q1"
+leaf clo-6ac74cbd56223f86 14 "vs.core/rt-win-q2"
+leaf clo-6ac74cbd56223f86 15 "assoc"
+leaf clo-6ac74cbd56223f86 16 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-6ac74cbd56223f86 17 "values-equal"
+leaf clo-6ac74cbd56223f86 18 "true?"
+leaf clo-6ac74cbd56223f86 19 "greater-or-equal"
+leaf clo-6ac74cbd56223f86.1 0 "count"
+leaf clo-6ac74cbd56223f86.1 1 "nth"
+leaf clo-6ac74cbd56223f86.1 2 "vs.interop/class-name-of"
+leaf clo-6ac74cbd56223f86.1 3 "#"
+leaf clo-6ac74cbd56223f86.1 4 "equals"
+leaf clo-6ac74cbd56223f86.1 5 "str"
+leaf clo-6ac74cbd56223f86.1 6 "vs.interop/-methods"
+leaf clo-6ac74cbd56223f86.1 7 "lookup-value"
+leaf clo-6ac74cbd56223f86.1 8 "deref"
+leaf clo-6ac74cbd56223f86.1 9 "contains?"
+leaf clo-6ac74cbd56223f86.1 10 "get"
+leaf clo-6ac74cbd56223f86.1 11 "vs.interop/find-method*"
+leaf clo-6ac74cbd56223f86.1 12 "vs.core/rt-win-open"
+leaf clo-6ac74cbd56223f86.1 13 "vs.core/rt-win-q1"
+leaf clo-6ac74cbd56223f86.1 14 "vs.core/rt-win-q2"
+leaf clo-6ac74cbd56223f86.1 15 "assoc"
+leaf clo-6ac74cbd56223f86.1 16 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-6ac74cbd56223f86.1 17 "values-equal"
+leaf clo-6ac74cbd56223f86.1 18 "true?"
+leaf clo-6ac74cbd56223f86.1 19 "greater-or-equal"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

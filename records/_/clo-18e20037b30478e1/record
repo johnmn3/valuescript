@@ -1,0 +1,13 @@
+vs-record 1
+name clo-18e20037b30478e1
+source src/vs/net/bytes.vs
+span sha256:85144c7cfd8ebb230a607f5915e401616c36a52761d2dd300688ed32f9e7c855 562
+order 1010935
+module clo-18e20037b30478e1 clo-18e20037b30478e1.wasm sha256:00fc5cdac3f280d6b3374d607435e8fd742418717cd021bd6ed020caf2a26931 557 kind=1 cid=clo-18e20037b30478e1 capc=2 argc=1 arity=67
+leaf clo-18e20037b30478e1 0 "vs.net.bytes/ENC-SLICE"
+leaf clo-18e20037b30478e1 1 "lookup-value"
+leaf clo-18e20037b30478e1 2 "min"
+leaf clo-18e20037b30478e1 3 "vs.core/rt-ssub"
+leaf clo-18e20037b30478e1 4 "vs.net.bytes/slice-b64"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

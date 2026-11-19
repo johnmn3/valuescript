@@ -1,0 +1,9 @@
+vs-record 1
+name clo-9ecb04fc55f64293
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+order 1011100
+module clo-9ecb04fc55f64293 clo-9ecb04fc55f64293.wasm sha256:db6ba72732c40647c4c0ea89c44ef57327af984ac3cf0234c98aacb159142a9a 355 kind=1 cid=clo-9ecb04fc55f64293 capc=2 argc=1 arity=67
+leaf clo-9ecb04fc55f64293 0 "eve.core/assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

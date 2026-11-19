@@ -1,0 +1,11 @@
+vs-record 1
+name clo-488f8e8adb1f958e
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:8294eb540e31d195e8f66ddb8f8ed9a4cb4879489de450ba10391933e09d284c 1803
+order 1011072
+module clo-488f8e8adb1f958e clo-488f8e8adb1f958e.wasm sha256:5fc4e328903fddbefec96fac56409f58cf5557678610bac67a102de87a1251a7 417 kind=1 cid=clo-488f8e8adb1f958e capc=2 argc=1 arity=67
+leaf clo-488f8e8adb1f958e 0 "eve.flat.chunk/child-offsets-of"
+leaf clo-488f8e8adb1f958e 1 "nth"
+leaf clo-488f8e8adb1f958e 2 "eve.flat.chunk/materialize"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-bc24a9c1a008874a
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:a31fc850dbea3815ffb74628a6c822c65f4d6e179ff3b64e2cc82578458d3959 445
+order 1011299
+module clo-bc24a9c1a008874a clo-bc24a9c1a008874a.wasm sha256:4dcbad09b6874e8303f321435fd550fe3e6e3179805f83ae02379da6707002f9 595 kind=1 cid=clo-bc24a9c1a008874a capc=3 argc=0 arity=67
+leaf clo-bc24a9c1a008874a 0 "eve.thread-host/*self*"
+leaf clo-bc24a9c1a008874a 1 "vs.core/rt-var-of"
+leaf clo-bc24a9c1a008874a 2 "hash-map"
+leaf clo-bc24a9c1a008874a 3 "push-thread-bindings"
+leaf clo-bc24a9c1a008874a 4 "clo-1c54fde2c697e734"
+leaf clo-bc24a9c1a008874a 5 "clo-162e40408396c845"
+leaf clo-bc24a9c1a008874a 6 "try-runtime"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

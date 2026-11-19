@@ -1,0 +1,12 @@
+vs-record 1
+name clo-f1a22167f279bc58
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+order 3
+module clo-f1a22167f279bc58 clo-f1a22167f279bc58.wasm sha256:d2e7b4c2994a5ea28a9ea3d3ecac2f7eb7f67199958d1e0fea3a2bb18373d889 478 kind=1 cid=clo-f1a22167f279bc58 capc=0 argc=1 arity=65
+leaf clo-f1a22167f279bc58 0 "\x02:state"
+leaf clo-f1a22167f279bc58 1 "get"
+leaf clo-f1a22167f279bc58 2 "deref"
+leaf clo-f1a22167f279bc58 3 "empty?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

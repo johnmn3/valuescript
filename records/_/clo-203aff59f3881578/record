@@ -1,0 +1,11 @@
+vs-record 1
+name clo-203aff59f3881578
+source src/java/util/Collections.vs
+span sha256:887f9adf900dcf71c2ada4eb3bf7db3b17e555a1e9d2d0e5de5bf08d6f102255 585
+order 1011256
+module clo-203aff59f3881578 clo-203aff59f3881578.wasm sha256:4bff4cfcaa3fe068786ee93cb0d2a7a76b177d46bd3d742e401203cb7174a806 388 kind=1 cid=clo-203aff59f3881578 capc=1 argc=5 arity=70
+leaf clo-203aff59f3881578 0 "\x02:backing"
+leaf clo-203aff59f3881578 1 "get"
+leaf clo-203aff59f3881578 2 "vs.interop/invoke"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

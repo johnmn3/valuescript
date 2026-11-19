@@ -1,0 +1,8 @@
+vs-record 1
+name clo-3de9c2400ba103d8
+source vendor/eve/src/eve/set.cljc
+span sha256:6933f510b54fd3c24e74b8d62627e45055110ea2a37137add69a07a41f9a821d 418
+order 1011165
+module clo-3de9c2400ba103d8 clo-3de9c2400ba103d8.wasm sha256:89b5f59653ce669c125bbd369159df74dc87cd53625eccf60b28aa518bf6b42d 353 kind=1 cid=clo-3de9c2400ba103d8 capc=1 argc=1 arity=66
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

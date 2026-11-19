@@ -1,0 +1,12 @@
+vs-record 1
+name clo-a352628ffee57b54
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:e3e0f1b6d804941ab432be2aeec13bad55f9a9b303543260ef58d9dc9960f431 282
+order 1010907
+module clo-a352628ffee57b54 clo-a352628ffee57b54.wasm sha256:8193564177b5f0ddebb98b4b20c8680fd58537218e90b3db24cafb9f0e3ab9f4 1159 kind=1 cid=clo-a352628ffee57b54 capc=2 argc=1 arity=67
+leaf clo-a352628ffee57b54 0 "vs.core/rt-lng-bits"
+leaf clo-a352628ffee57b54 1 "vs.core/num-mul"
+leaf clo-a352628ffee57b54 2 "vs.core/num-add"
+leaf clo-a352628ffee57b54 3 "nth"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

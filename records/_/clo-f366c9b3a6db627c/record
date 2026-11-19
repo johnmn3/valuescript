@@ -1,0 +1,17 @@
+vs-record 1
+name clo-f366c9b3a6db627c
+source src/clojure/lang/APersistentVector.vs
+span sha256:17422b5b435b9e7f95e12a79945d6217d3114b4cf97f7733985171d79e156430 1982
+order 1000588
+module clo-f366c9b3a6db627c clo-f366c9b3a6db627c.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2 arity=66
+module clo-f366c9b3a6db627c.1 clo-f366c9b3a6db627c.1.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2 arity=66
+module clo-f366c9b3a6db627c.2 clo-f366c9b3a6db627c.2.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2 arity=66
+module clo-f366c9b3a6db627c.3 clo-f366c9b3a6db627c.3.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2 arity=66
+module clo-f366c9b3a6db627c.4 clo-f366c9b3a6db627c.4.wasm sha256:1b515d706ee4159a42445cd301fcd2487deaf8ac6d9415dd6483559936ce029f 467 kind=1 cid=clo-f366c9b3a6db627c capc=0 argc=2 arity=66
+leaf clo-f366c9b3a6db627c 0 "with-meta"
+leaf clo-f366c9b3a6db627c.1 0 "with-meta"
+leaf clo-f366c9b3a6db627c.2 0 "with-meta"
+leaf clo-f366c9b3a6db627c.3 0 "with-meta"
+leaf clo-f366c9b3a6db627c.4 0 "with-meta"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

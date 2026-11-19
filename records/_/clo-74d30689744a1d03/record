@@ -1,0 +1,45 @@
+vs-record 1
+name clo-74d30689744a1d03
+source vendor/eve/src/eve/set.cljc
+span sha256:269389eebcd28651ee59eb2190ca6e064c346d4451db684ba7cc87d38d31b885 1297
+order 1011172
+module clo-74d30689744a1d03 clo-74d30689744a1d03.wasm sha256:3c12c7d4e59d42dd1adc1c704cc5ba24c7d80923b213865740f19caa007aaa51 9779 kind=1 cid=clo-74d30689744a1d03 capc=1 argc=4 arity=69
+leaf clo-74d30689744a1d03 0 "eve.set/NODE_HEADER_SIZE"
+leaf clo-74d30689744a1d03 1 "lookup-value"
+leaf clo-74d30689744a1d03 2 "vs.core/char-count"
+leaf clo-74d30689744a1d03 3 "vs.core/num-mul"
+leaf clo-74d30689744a1d03 4 "clo-50f012e5204b7172"
+leaf clo-74d30689744a1d03 5 "reduce"
+leaf clo-74d30689744a1d03 6 "vs.core/num-add"
+leaf clo-74d30689744a1d03 7 "number?"
+leaf clo-74d30689744a1d03 8 "eve.slab-io/domains"
+leaf clo-74d30689744a1d03 9 "deref"
+leaf clo-74d30689744a1d03 10 "mmap/i32"
+leaf clo-74d30689744a1d03 11 "nth"
+leaf clo-74d30689744a1d03 12 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf clo-74d30689744a1d03 13 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf clo-74d30689744a1d03 14 "identity"
+leaf clo-74d30689744a1d03 15 "eve.set/NODE_TYPE_BITMAP"
+leaf clo-74d30689744a1d03 16 "vs.core/rt-lng-bits"
+leaf clo-74d30689744a1d03 17 "vs.core/num-band"
+leaf clo-74d30689744a1d03 18 "vs.core/num-ushr"
+leaf clo-74d30689744a1d03 19 "mmap/u8!"
+leaf clo-74d30689744a1d03 20 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf clo-74d30689744a1d03 21 "mmap/u16!"
+leaf clo-74d30689744a1d03 22 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf clo-74d30689744a1d03 23 "vs.core/num-zero?"
+leaf clo-74d30689744a1d03 24 "vs.core/num-uint"
+leaf clo-74d30689744a1d03 25 "mmap/store-i32!"
+leaf clo-74d30689744a1d03 26 "mmap/i32!"
+leaf clo-74d30689744a1d03 27 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-74d30689744a1d03 28 "vector"
+leaf clo-74d30689744a1d03 29 "map-indexed"
+leaf clo-74d30689744a1d03 30 "seq"
+leaf clo-74d30689744a1d03 31 "first"
+leaf clo-74d30689744a1d03 32 "next"
+leaf clo-74d30689744a1d03 33 "clo-db031915f9cd5a0b"
+leaf clo-74d30689744a1d03 34 "vs.core/num-sub"
+leaf clo-74d30689744a1d03 35 "vs.core/num-ulong"
+leaf clo-74d30689744a1d03 36 "vs.core/num-long"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

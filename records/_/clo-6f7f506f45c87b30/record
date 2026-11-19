@@ -1,0 +1,15 @@
+vs-record 1
+name clo-6f7f506f45c87b30
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+order 6
+module clo-6f7f506f45c87b30 clo-6f7f506f45c87b30.wasm sha256:1d89c1f39795e0883e5788e410ade968bd23c5b372e8a2011940ccc3dccbb694 650 kind=1 cid=clo-6f7f506f45c87b30 capc=0 argc=2 arity=66
+leaf clo-6f7f506f45c87b30 0 "clo-221d252f8c4fb67b"
+leaf clo-6f7f506f45c87b30 1 "\x02:state"
+leaf clo-6f7f506f45c87b30 2 "get"
+leaf clo-6f7f506f45c87b30 3 "deref"
+leaf clo-6f7f506f45c87b30 4 "java.util.AbstractMap/-entries"
+leaf clo-6f7f506f45c87b30 5 "some"
+leaf clo-6f7f506f45c87b30 6 "true?"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

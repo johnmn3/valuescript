@@ -1,0 +1,44 @@
+vs-record 1
+name clo-1e7d11efdcebcb28
+source vendor/eve/src/eve/map.cljc
+span sha256:e392a4396295f13a9f91fb80cbe027640e46c1f6bbcda6605499db5ac55d2cec 2271
+order 1011141
+module clo-1e7d11efdcebcb28 clo-1e7d11efdcebcb28.wasm sha256:a9e6be683883c8f4086ecc00f20a31822abb45e8dc37b3ce4dfd3703b140f5a7 15150 kind=1 cid=clo-1e7d11efdcebcb28 capc=1 argc=2 arity=67
+leaf clo-1e7d11efdcebcb28 0 "eve.map/NIL_OFFSET"
+leaf clo-1e7d11efdcebcb28 1 "lookup-value"
+leaf clo-1e7d11efdcebcb28 2 "vs.core/num-not-equals"
+leaf clo-1e7d11efdcebcb28 3 "number?"
+leaf clo-1e7d11efdcebcb28 4 "vs.core/rt-lng-bits"
+leaf clo-1e7d11efdcebcb28 5 "vs.core/num-mul"
+leaf clo-1e7d11efdcebcb28 6 "vs.core/num-add"
+leaf clo-1e7d11efdcebcb28 7 "mmap/i32"
+leaf clo-1e7d11efdcebcb28 8 "vs.core/num-band"
+leaf clo-1e7d11efdcebcb28 9 "mmap/u8"
+leaf clo-1e7d11efdcebcb28 10 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-1e7d11efdcebcb28 11 "eve.map/NODE_TYPE_BITMAP"
+leaf clo-1e7d11efdcebcb28 12 "=="
+leaf clo-1e7d11efdcebcb28 13 "vs.core/num-zero?"
+leaf clo-1e7d11efdcebcb28 14 "mmap/load-i32"
+leaf clo-1e7d11efdcebcb28 15 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-1e7d11efdcebcb28 16 "transient"
+leaf clo-1e7d11efdcebcb28 17 "persistent!"
+leaf clo-1e7d11efdcebcb28 18 "vs.core/num-sub"
+leaf clo-1e7d11efdcebcb28 19 "eve.map/NODE_HEADER_SIZE"
+leaf clo-1e7d11efdcebcb28 20 "vs.core/num-long"
+leaf clo-1e7d11efdcebcb28 21 "vs.core/num-dec"
+leaf clo-1e7d11efdcebcb28 22 "vs.core/num-ushr"
+leaf clo-1e7d11efdcebcb28 23 "vs.core/num-ulong"
+leaf clo-1e7d11efdcebcb28 24 "vs.core/num-inc"
+leaf clo-1e7d11efdcebcb28 25 "conj!"
+leaf clo-1e7d11efdcebcb28 26 "identity"
+leaf clo-1e7d11efdcebcb28 27 "eve.slab-io/domains"
+leaf clo-1e7d11efdcebcb28 28 "deref"
+leaf clo-1e7d11efdcebcb28 29 "nth"
+leaf clo-1e7d11efdcebcb28 30 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-1e7d11efdcebcb28 31 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-1e7d11efdcebcb28 32 "seq"
+leaf clo-1e7d11efdcebcb28 33 "first"
+leaf clo-1e7d11efdcebcb28 34 "clo-1e7d11efdcebcb28"
+leaf clo-1e7d11efdcebcb28 35 "next"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

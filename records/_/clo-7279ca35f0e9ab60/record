@@ -1,0 +1,17 @@
+vs-record 1
+name clo-7279ca35f0e9ab60
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+order 1011285
+module clo-7279ca35f0e9ab60 clo-7279ca35f0e9ab60.wasm sha256:048b8a5b1014146f5db3ed66ec6e4dfb92fd94b863c8dbe2668e1e46a315a98a 634 kind=1 cid=clo-7279ca35f0e9ab60 capc=2 argc=1 arity=67
+leaf clo-7279ca35f0e9ab60 0 "\x02:name"
+leaf clo-7279ca35f0e9ab60 1 "\x02:class"
+leaf clo-7279ca35f0e9ab60 2 "vs.core/prog-h-fieldable?"
+leaf clo-7279ca35f0e9ab60 3 "\x02:fields"
+leaf clo-7279ca35f0e9ab60 4 "vs.core/prog-h-dot-get"
+leaf clo-7279ca35f0e9ab60 5 "fields"
+leaf clo-7279ca35f0e9ab60 6 "get"
+leaf clo-7279ca35f0e9ab60 7 "eve.flat.chunk/field-class"
+leaf clo-7279ca35f0e9ab60 8 "vs.core/rt-kvmap-own"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

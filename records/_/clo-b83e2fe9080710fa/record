@@ -1,0 +1,15 @@
+vs-record 1
+name clo-b83e2fe9080710fa
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+order 14
+module clo-b83e2fe9080710fa clo-b83e2fe9080710fa.wasm sha256:f814e2394b9e6102ba93fc71e1d0739bb2b9a3257c96b7d7ad3b8bc04dd71d9d 578 kind=1 cid=clo-b83e2fe9080710fa capc=0 argc=2 arity=66
+leaf clo-b83e2fe9080710fa 0 "first"
+leaf clo-b83e2fe9080710fa 1 "lookup-value"
+leaf clo-b83e2fe9080710fa 2 "\x02:state"
+leaf clo-b83e2fe9080710fa 3 "get"
+leaf clo-b83e2fe9080710fa 4 "deref"
+leaf clo-b83e2fe9080710fa 5 "java.util.AbstractMap/-entries"
+leaf clo-b83e2fe9080710fa 6 "mapv"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

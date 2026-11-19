@@ -1,0 +1,13 @@
+vs-record 1
+name clo-be2b3b008aa1df37
+source vendor/eve/src/eve/vec.cljc
+span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+order 1011306
+module clo-be2b3b008aa1df37 clo-be2b3b008aa1df37.wasm sha256:9cd0f48b16f8e56f2b3ffb6bb741e26e3f72767f51237022b7de0442e00dd797 483 kind=1 cid=clo-be2b3b008aa1df37 capc=2 argc=0 arity=66
+leaf clo-be2b3b008aa1df37 0 "nth"
+leaf clo-be2b3b008aa1df37 1 "eve.vec/nth-impl"
+leaf clo-be2b3b008aa1df37 2 "vs.core/num-inc"
+leaf clo-be2b3b008aa1df37 3 "clo-c8049cff94357b67"
+leaf clo-be2b3b008aa1df37 4 "cons"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

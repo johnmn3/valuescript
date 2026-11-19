@@ -496,7 +496,7 @@ def units_of(sdir, out, reqsrc, every=False):
         if f[0] == 'V' and f[7].startswith("#'"): vdef[f[7][2:]] = int(f[1])
     late = {}   # definer request -> [(name, [record indices], deps)]: the records no K row covers go by their names —
     # `emit` writes no K row, nor does a load request for a pending defn its form reached (lazy frames it there)
-    kcov = set(); walked = set()
+    kcov = set(); walked = set(); orphan_clo = []
     # a name no V row gives (a deftype's generated ->T, a defprotocol's method bodies — the forms' V rows name the type
     # or the protocol): its definer is the FIRST mapped request whose records hold the name as a leaf — the statement or
     # meta that introduced it, ahead of every caller. MEASURED before: ->FlatRow and -sio-cas-i32!, framed by `emit`,
@@ -508,7 +508,7 @@ def units_of(sdir, out, reqsrc, every=False):
         for i in range(lo, hi):
             for _, lb in recs[i]['leaves']:
                 t = lb.decode('latin1')
-                if '/' in t[1:] and t not in firstleaf: firstleaf[t] = rid
+                if ('/' in t[1:] or t.startswith('clo-')) and t not in firstleaf: firstleaf[t] = rid
     for r0, k in kinfo.items(): kcov.update(range(r0, r0 + k['nr']))
     for rid, (lo, hi) in starts.items():
         cur = None
@@ -529,6 +529,37 @@ def units_of(sdir, out, reqsrc, every=False):
                 late[curdr][-1][1].append(i); kcov.add(i); walked.add(i)
             else:
                 cur = None
+                # a lifted closure no definition of its own form precedes (`emit` framed it, its minter a statement of a
+                # load request): its own unit, in the request whose records first name its cid — its minter's. MEASURED
+                # before: clo-8591bbddc1ea34d3 (a deftype's protocol extension) was dropped and at.vs tripped on its name
+                if r['name'].startswith('clo-') and i not in kcov: orphan_clo.append(i)
+    # a lifted closure no definition of its own form precedes: its home is its MINTER's — the first record that names its
+    # cid as a leaf, followed up (a closure minted by a closure, a body `emit` framed) to the definition it belongs to and
+    # that definition's request. MEASURED before: clo-8591bbddc1ea34d3 (a deftype's protocol extension) was dropped and
+    # at.vs tripped on its name; then 497 closures minted inside emitted bodies
+    import bisect
+    owner = {}
+    for i, r in enumerate(recs):
+        for _, lb in r['leaves']:
+            if lb.startswith(b'clo-'):
+                t = lb.decode('latin1')
+                if t not in owner and t != r['name']: owner[t] = i
+    wlo = sorted((lo, rid) for rid, (lo, hi) in starts.items())
+    def win(i):
+        j = bisect.bisect_right([x[0] for x in wlo], i) - 1
+        return wlo[j][1] if j >= 0 else None
+    def home(i, depth=0):
+        r = recs[i]; nm = r['name']
+        if r['kind'] in (1, 2, 3, 4) and not nm.startswith('clo-') and nm:
+            dr = vdef.get(nm) or (vdef.get(nm[3:]) if nm.startswith('\x01va') else None) or firstleaf.get(nm)
+            if dr in reqsrc: return dr
+        if nm.startswith('clo-') and depth < 12 and nm in owner: return home(owner[nm], depth + 1)
+        w = win(i)
+        return w if w in reqsrc else None
+    for i in orphan_clo:
+        h = home(i)
+        if h is not None:
+            late.setdefault(h, []).append((recs[i]['name'], [i], None)); kcov.add(i); walked.add(i)
     # … and a defn a LATER request reached (lazy frames it there, its K row in that request's window): it joins its
     # definer's unit too. MEASURED before (eve-mint lazy + emit): `(defn interface! …)` framed by the next form's call
     # `(interface! "clojure.lang.Seqable" [])` was written under that 38-byte statement with no module

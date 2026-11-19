@@ -7,8 +7,6 @@ module meta.1 meta.1.wasm sha256:6655aa4d8a7550d4bf314b44bdf2e6b1b42c83bfb741b83
 module meta.2 meta.2.wasm sha256:7808e35e76ed074584d59517b303f9b081cc503eaa4cb9b6588945c388335950 551 kind=0
 module meta.3 meta.3.wasm sha256:ec743f8746f478132cdc2f32cb1b13e913f652e97f8d2862cc2b8035dd1d22aa 462 kind=0
 module fn fn.wasm sha256:53ce471c9f3625d0f9baa162205d5b34160fc2ad1760a9d41d323272a3c4765d 9811 kind=1 arity=71
-module clo-ee7c05230a54a1a3 clo-ee7c05230a54a1a3.wasm sha256:cb102136c7a4aadec488902498f706d4f6e2f04692d65bbdb1ed961e12e3cd7f 755 kind=1 cid=clo-ee7c05230a54a1a3 capc=0 argc=1 arity=65
-module clo-6c32b699ccc66248 clo-6c32b699ccc66248.wasm sha256:728a9bef62ab4664dc8767abc5a8363061840e47c7465a136dad6fcd2244a96a 690 kind=1 cid=clo-6c32b699ccc66248 capc=0 argc=1 arity=65
 leaf meta 0 "\x01vaeve.flat.chunk/defseqhandle"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"
@@ -195,14 +193,5 @@ leaf fn 143 "ow (UnsupportedOperationException.))) (indexOf [this o] (int (loop 
 leaf fn 144 "else (recur (dec i#)))))) (listIterator [this] (.listIterator (java.util.Collections/unmodifiableList (java.util.ArrayList. (seq this))))) (listIterator [this i] (.listIterator (java.util.Collections/unmodifiableList (java.util.ArrayList. (seq this))) i)) "
 leaf fn 145 "(subList [this s e] (java.util.Collections/unmodifiableList (java.util.ArrayList. (map (fn [i#] (nth this i#)) (range s e)))))]"
 leaf fn 146 "vs--readq"
-leaf clo-ee7c05230a54a1a3 0 "\x01mm"
-leaf clo-ee7c05230a54a1a3 1 "vs.core/num-equals"
-leaf clo-ee7c05230a54a1a3 2 "\x01m"
-leaf clo-6c32b699ccc66248 0 "\x01_h"
-leaf clo-6c32b699ccc66248 1 "\x01_d"
-leaf clo-6c32b699ccc66248 2 "vs.core/rt-setof-own"
-leaf clo-6c32b699ccc66248 3 "\x02:unsynchronized-mutable"
-leaf clo-6c32b699ccc66248 4 "zipmap"
-leaf clo-6c32b699ccc66248 5 "with-meta"
 layout value collection
 minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

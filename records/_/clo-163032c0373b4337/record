@@ -1,0 +1,11 @@
+vs-record 1
+name clo-163032c0373b4337
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+order 1011098
+module clo-163032c0373b4337 clo-163032c0373b4337.wasm sha256:dbbb7cd4136a7c8f28496b097a1c0c8adbd626ed3c1e924b302f9ef7ee2ca8d1 355 kind=1 cid=clo-163032c0373b4337 capc=2 argc=1 arity=67
+module clo-163032c0373b4337.1 clo-163032c0373b4337.1.wasm sha256:dbbb7cd4136a7c8f28496b097a1c0c8adbd626ed3c1e924b302f9ef7ee2ca8d1 355 kind=1 cid=clo-163032c0373b4337 capc=2 argc=1 arity=67
+leaf clo-163032c0373b4337 0 "eve.core/assoc"
+leaf clo-163032c0373b4337.1 0 "eve.core/assoc"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

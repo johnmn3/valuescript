@@ -1,0 +1,26 @@
+vs-record 1
+name clo-9e462607bab152ba
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+order 1010956
+module clo-9e462607bab152ba clo-9e462607bab152ba.wasm sha256:9e14647803365cda97fae552c01e0fc34b6b32deb0f7455115c8523007b40bfa 1181 kind=1 cid=clo-9e462607bab152ba capc=2 argc=1 arity=67
+leaf clo-9e462607bab152ba 0 "vs.core/rt-map?"
+leaf clo-9e462607bab152ba 1 "\x02:vs-type"
+leaf clo-9e462607bab152ba 2 "get"
+leaf clo-9e462607bab152ba 3 "vs.core/rt-var?"
+leaf clo-9e462607bab152ba 4 "\x02:key"
+leaf clo-9e462607bab152ba 5 "\x02:fp"
+leaf clo-9e462607bab152ba 6 "vs.interop/invoke"
+leaf clo-9e462607bab152ba 7 "coll?"
+leaf clo-9e462607bab152ba 8 "identity"
+leaf clo-9e462607bab152ba 9 "\x02:fields"
+leaf clo-9e462607bab152ba 10 "clo-7279ca35f0e9ab60"
+leaf clo-9e462607bab152ba 11 "vs.core/prog-h-fieldable?"
+leaf clo-9e462607bab152ba 12 "vs.core/prog-h-dot-get"
+leaf clo-9e462607bab152ba 13 "fields"
+leaf clo-9e462607bab152ba 14 "keys"
+leaf clo-9e462607bab152ba 15 "eve.flat.chunk/sort-by-key-bytes"
+leaf clo-9e462607bab152ba 16 "mapv"
+leaf clo-9e462607bab152ba 17 "assoc"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

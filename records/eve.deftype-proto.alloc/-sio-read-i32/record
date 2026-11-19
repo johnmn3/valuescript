@@ -2,22 +2,11 @@ vs-record 1
 name eve.deftype-proto.alloc/-sio-read-i32
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:4216097bc36922169b937630d8f6df8b605843bb8fbeaa6ff98238d30c75ee34 378
-order 2
-module clo-96341c0d399626bd clo-96341c0d399626bd.wasm sha256:6da500cbdb8d322f2c08ff9b0998ce519c7435b73defe16e5e62960db4ee3f49 544 kind=1 cid=clo-96341c0d399626bd capc=0 argc=0 arity=64
-module clo-9b9bc87ce59a8372 clo-9b9bc87ce59a8372.wasm sha256:3ca7b9f9a86201c04f72c578223f94101ef71ea3614d34b02846bcda015aa215 923 kind=1 cid=clo-9b9bc87ce59a8372 capc=0 argc=0 arity=64
+order 18
 module fn fn.wasm sha256:a17367794f9ea9c6ef03505a99ff51a3c1c1205861484a0437fa37529005ab88 597 kind=1 arity=67
 module fn.1 fn.1.wasm sha256:b6d2afbf6ac586257b366c6d1499a8a631e3e9f365e3135890ea382938197ccc 699 kind=1 arity=68 fname=eve.deftype-proto.alloc%2f-sio-read-bytes
 module fn.2 fn.2.wasm sha256:94891b02173d1281a0b2e42ffa82bb2dd96d8f0f9e17932b36fc89215f53bc2d 596 kind=1 arity=67 fname=eve.deftype-proto.alloc%2f-sio-read-u8
 module fn.3 fn.3.wasm sha256:1e17fc9d04ee80f8dc1372218c6ec01290d355e72e736370ab665fa4cf3278cf 597 kind=1 arity=67 fname=eve.deftype-proto.alloc%2f-sio-read-u16
-leaf clo-96341c0d399626bd 0 "clo-9b9bc87ce59a8372"
-leaf clo-96341c0d399626bd 1 "delay*"
-leaf clo-9b9bc87ce59a8372 0 "\x01register-rep-converter!"
-leaf clo-9b9bc87ce59a8372 1 "eve.flat.sister/chunk-var"
-leaf clo-9b9bc87ce59a8372 2 "eve.flat.sister/instance->typed-rep"
-leaf clo-9b9bc87ce59a8372 3 "make-fn-value"
-leaf clo-9b9bc87ce59a8372 4 "\x01register-nominal-rep-converter!"
-leaf clo-9b9bc87ce59a8372 5 "eve.flat.sister/record->typed-rep"
-leaf clo-9b9bc87ce59a8372 6 "eve.flat.sister/own-type->typed-rep"
 leaf fn 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-i32"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call3"

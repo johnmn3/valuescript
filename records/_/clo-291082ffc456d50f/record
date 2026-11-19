@@ -1,0 +1,18 @@
+vs-record 1
+name clo-291082ffc456d50f
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:26dea0652dd44c29c7052b6bea424d51fc31b83db1eb79d5d2bb1538f3e4ab37 1736
+order 1010811
+module clo-291082ffc456d50f clo-291082ffc456d50f.wasm sha256:539c6a764a5bb3465febd82e16ecf1dd4c1bf5f553597687a6d25be113fa55b9 972 kind=1 cid=clo-291082ffc456d50f capc=1 argc=1 arity=66
+leaf clo-291082ffc456d50f 0 "seq?"
+leaf clo-291082ffc456d50f 1 "first"
+leaf clo-291082ffc456d50f 2 "symbol?"
+leaf clo-291082ffc456d50f 3 "name"
+leaf clo-291082ffc456d50f 4 "."
+leaf clo-291082ffc456d50f 5 "vs.core/char-starts-with?"
+leaf clo-291082ffc456d50f 6 ".-"
+leaf clo-291082ffc456d50f 7 "vs.core/char-subs"
+leaf clo-291082ffc456d50f 8 "symbol"
+leaf clo-291082ffc456d50f 9 "get"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

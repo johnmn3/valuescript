@@ -1,0 +1,11 @@
+vs-record 1
+name clo-ab3d27a8533ae326
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:8f2020cd01f0412ef2c36cf629a3977d99e401db270339ecd471b04000c49021 666
+order 1011282
+module clo-ab3d27a8533ae326 clo-ab3d27a8533ae326.wasm sha256:c2394f120ec82f8b659922d965e3096c0f7ce058516eeded70b625e0e563fd97 442 kind=1 cid=clo-ab3d27a8533ae326 capc=2 argc=2 arity=68
+leaf clo-ab3d27a8533ae326 0 "vs.core/num-mul"
+leaf clo-ab3d27a8533ae326 1 "vs.core/num-add"
+leaf clo-ab3d27a8533ae326 2 "eve.net.xxh3/accumulate-512"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-e1a3bdedae965830
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+order 1005194
+module clo-e1a3bdedae965830 clo-e1a3bdedae965830.wasm sha256:0ed7921b7ae27f609bfe919032d13297e45a4fcf49386c899df6b55b41ca3c89 1542 kind=1 cid=clo-e1a3bdedae965830 capc=1 argc=0 arity=65
+leaf clo-e1a3bdedae965830 0 "vs.core/rt-lng-bits"
+leaf clo-e1a3bdedae965830 1 "vs.core/num-add"
+leaf clo-e1a3bdedae965830 2 "vs.core/num-dec"
+leaf clo-e1a3bdedae965830 3 "mmap/notify!"
+leaf clo-e1a3bdedae965830 4 "mmap/i32"
+leaf clo-e1a3bdedae965830 5 "mmap/i32!"
+leaf clo-e1a3bdedae965830 6 "mmap/store-i32!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-2b23ffaec2294c88
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+order 15
+module clo-2b23ffaec2294c88 clo-2b23ffaec2294c88.wasm sha256:54388e880bbf33683c44edde1d9b99c60033ee740b73f87080d6d5fa64c18071 551 kind=1 cid=clo-2b23ffaec2294c88 capc=0 argc=1 arity=65
+leaf clo-2b23ffaec2294c88 0 "first"
+leaf clo-2b23ffaec2294c88 1 "lookup-value"
+leaf clo-2b23ffaec2294c88 2 "\x02:state"
+leaf clo-2b23ffaec2294c88 3 "get"
+leaf clo-2b23ffaec2294c88 4 "deref"
+leaf clo-2b23ffaec2294c88 5 "java.util.AbstractMap/-entries"
+leaf clo-2b23ffaec2294c88 6 "mapv"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

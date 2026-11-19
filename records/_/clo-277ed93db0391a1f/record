@@ -1,0 +1,18 @@
+vs-record 1
+name clo-277ed93db0391a1f
+source vendor/eve/src/eve/atom.cljc
+span sha256:da527c61bed1aea15ed4e48be6a6ebb0a0cb111812502fcde23dfc7e5030cd7b 152
+order 1011249
+module clo-277ed93db0391a1f clo-277ed93db0391a1f.wasm sha256:7831d06444b67a7f2f619c56ebf32f9c3ff2c56e6b98ea6546a1452a3b27abea 840 kind=1 cid=clo-277ed93db0391a1f capc=2 argc=0 arity=66
+leaf clo-277ed93db0391a1f 0 "\x02:root-r"
+leaf clo-277ed93db0391a1f 1 "get"
+leaf clo-277ed93db0391a1f 2 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf clo-277ed93db0391a1f 3 "lookup-value"
+leaf clo-277ed93db0391a1f 4 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf clo-277ed93db0391a1f 5 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf clo-277ed93db0391a1f 6 "vs.core/num-mul"
+leaf clo-277ed93db0391a1f 7 "vs.core/num-add"
+leaf clo-277ed93db0391a1f 8 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf clo-277ed93db0391a1f 9 "vs.core/rt-ptab-call3"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

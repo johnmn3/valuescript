@@ -1,0 +1,22 @@
+vs-record 1
+name clo-dcff9525e8a2ced9
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:d001c848919f8887ea5779f89ae1771953c79e7eadcf4ebd3a82f0b7cc90cf54 1098
+order 1010997
+module clo-dcff9525e8a2ced9 clo-dcff9525e8a2ced9.wasm sha256:d61527131ba28e8cf22cac4f4ae4c9a7d2c9af02fdcc2bd5952c1e142499ba83 2234 kind=1 cid=clo-dcff9525e8a2ced9 capc=4 argc=1 arity=69
+leaf clo-dcff9525e8a2ced9 0 "nth"
+leaf clo-dcff9525e8a2ced9 1 "\x02:vs-lay--1075100881"
+leaf clo-dcff9525e8a2ced9 2 "vs.core/rt-slot-ref"
+leaf clo-dcff9525e8a2ced9 3 "\x02:b"
+leaf clo-dcff9525e8a2ced9 4 "vs.core/rt-field"
+leaf clo-dcff9525e8a2ced9 5 "vs.core/rt-lng-bits"
+leaf clo-dcff9525e8a2ced9 6 "vs.core/num-mul"
+leaf clo-dcff9525e8a2ced9 7 "vs.core/num-add"
+leaf clo-dcff9525e8a2ced9 8 "\x02:wide?"
+leaf clo-dcff9525e8a2ced9 9 "eve.flat-io/u32"
+leaf clo-dcff9525e8a2ced9 10 "eve.flat-io/u16"
+leaf clo-dcff9525e8a2ced9 11 "vs.core/num-ulong"
+leaf clo-dcff9525e8a2ced9 12 "eve.flat.chunk/read-value"
+leaf clo-dcff9525e8a2ced9 13 "vs.core/num-long"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

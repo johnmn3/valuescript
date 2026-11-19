@@ -5002,11 +5002,16 @@
          (wasm/when (wasm/zero? c) (wasm/set! c (lk_canon L k)))
          ;; A VALUE DEF CALLED (EVE-IN-LANDING-PLAN E4): in a PROGRAM link a leaf the program defines as a value def and as
          ;; no fn — a var holding a value, Clojure's `(def slot nil)` then `(if slot (slot x) …)` — is called as Clojure calls
-         ;; a var, through what it holds at run time: the by-name dispatcher (dispatch-<n>), never an unresolved callee.
-         ;; MEASURED before (at.vs over eve's records): eve.encoding's codec slots bytes->b64 / b64->bytes / bytes->hex /
-         ;; hex->bytes, `(def … nil)` in eve's VS adapter, linked as 8 unresolved callees in eve.net.bytes
+         ;; a var, through what it holds at run time: the Var route's member ($lk_dredef at i < 0: `v = redef-var(name);
+         ;; v ? apply-value-n(v, a…) : dispatch-<n>(a…)`, one per n, the name the site's last arg), so a slot set to a fn
+         ;; is called and a nil one is Clojure's error; a template without the route's legs, the by-name dispatcher. Never
+         ;; an unresolved callee. MEASURED before (at.vs over eve's records): eve.encoding's codec slots bytes->b64 /
+         ;; b64->bytes / bytes->hex / hex->bytes, `(def … nil)` in eve's VS adapter, linked as 8 unresolved callees
          (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 676))
                       (wasm/bit-and (lk_progdef L k) (wasm/zero? (lk_progfn L k 1))))
+           (lk_dvcache L)
+           (wasm/set! e (lk_dredef L -1 n))
+           (wasm/when (wasm/>= e 0) (wasm/return e))
            (wasm/return (lk_dadapt L 1 n -1)))
          ;; F18b: resolved nowhere, no `arm` row (S, n) for the dispatcher, and the name's declared arity set excludes n — a
          ;; core name called at an arity Clojure does not have: the arity error. A declared count nothing serves keeps its trip
