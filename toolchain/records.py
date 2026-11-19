@@ -186,7 +186,14 @@ def calls_to(module, names):
 # be priced by family). A C3 change to a family re-emits exactly the records tagged with it (`family`).
 # Provenance lines say how a record was produced, not what it links: `record_digest` — the digest a `built/` stamp
 # and a seal name — leaves them out, so adding or changing one moves no dependent's stamp.
-LAYOUT_VALUE = (0, 4, 16, 24, 28)
+# EVE-IN-LANDING-PLAN E3 (2026-11-19): eve's closure, minted as records, bakes value-representation words the
+# 2026-10-29 census never met in the compiler's thirteen — the closure block's cid word (+20: the session mint's
+# `(i32.load +20 (h.V cid))`, backend.vs d-emit-mkclo) and a call pack's argument slots past the second ('pak ':
+# args from +24, four bytes each, up to eight: +32 … +52; +32 is also the collection family's SHA field) — and a LONG
+# box's mark words (+8 'UPA2', +12, its long at +24: backend.vs d-lng-of / jit_wasm.vs w5-emit-lng-of). MEASURED: 250 of
+# eve's records were `other=` (8 · 12 · 20 · 36 · 40 · 44 · 48) and none of the thirteen's 5,973 bakes any of them, so no
+# existing tag moves.
+LAYOUT_VALUE = (0, 4, 8, 12, 16, 20, 24, 28, 36, 40, 44, 48, 52)
 LAYOUT_COLLECTION = (256, 325, 32)
 PROVENANCE = ('layout ', 'minter ')
 
