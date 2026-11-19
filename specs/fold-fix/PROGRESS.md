@@ -621,3 +621,21 @@ alone on the Bar 2 cell and the Bar 3 cold cells.
   take-once small win (in pair 18), right-size neutral, serial convicted.
   Remaining named suspects for the cell: per-unit file re-opens, thread
   spawn cost, cheaper units (less memory traffic per row).
+
+## 2026-11-19 ~08:22 ET — SHARED-FD VEHICLE A/B: DEAD (coordinator seat, Lane B)
+
+Candidate: each __row-unit re-opens the file (fr-open-stamped) while
+__row-try's head already holds an fd. Variant (p17-sharefd.vs on the
+headtime vehicle): units pread from the head's one fd, keep their
+restamp, do not close. Result (interleaved, fresh copies, store off,
+hashes checked): at v500k @4w the variant produced NO output in any
+round (base correct every round, fold median 43 ms local) — the shared
+fd does not survive the host's thread boundary in this shape; at @1w it
+ran correct but SLOWER (52 vs 41 ms median). Verdict: per-unit re-open
+is NOT the fixed cost in this form; candidate dead, not stacked. Lane
+B's candidate list is now exhausted: take-once in pair 18 (small win),
+right-size neutral (#560), serial convicted (#558), shared-fd dead.
+The cell stands at pair 18/20 = 1.00x/1.06x on heron; the cedar 1.31x
+reading is comparator-bound (bench_stream 13 ms there vs 16-19 on
+heron). The floor's remainder is thread machinery + format (race
+lane's fixed-cost aspect).
