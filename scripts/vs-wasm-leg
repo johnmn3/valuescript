@@ -2431,18 +2431,25 @@ session_prelude_filter() {
   # pieces stayed — each `(def TYPE (i/class-for …))` is a value def THE MACROS POSTURE loads at compile time, and each
   # load trapped `thrown … text=vs.interop/class-for` (six `E 5 … vs.interop/class-for` rows; any E row fails the
   # compile, rc 1). VS_SESSION_PRELUDE=whole, which drops nothing, compiled the same file with 0 E rows.
-  local keep=" " pf
+  # A worklist: each staying piece's DIRECT requires (requires_of + lib_path, as lib_chain resolves them); a dropped
+  # one is taken off the drop list and walked in its turn — only what is rescued is expanded (a lib_chain per staying
+  # piece took ~105 s for at.vs's 58 pieces under load).
+  local work=() pf ns p dl
   for lab in "${labels[@]}"; do
     [ "$lab" = "<prelude>" ] && continue
     case "$lab" in /*) pf="$lab" ;; *) pf="$VSROOT/$lab" ;; esac
-    case "$drops" in *" $pf "*) continue ;; esac
-    while IFS= read -r l; do [ -n "$l" ] && keep="$keep$l "; done < <(lib_chain "$pf")
+    case "$drops" in *" $pf "*) ;; *) work+=("$pf") ;; esac
   done
-  if [ "$keep" != " " ]; then
-    local d2=" "
-    for l in $drops; do case "$keep" in *" $l "*) ;; *) d2="$d2$l " ;; esac; done
-    drops="$d2"
-  fi
+  while [ ${#work[@]} -gt 0 ]; do
+    pf="${work[0]}"; work=("${work[@]:1}")
+    [ -f "$pf" ] || continue
+    dl="$(file_dialect "$pf")"
+    for ns in $(requires_of "$pf"); do
+      p="$(lib_path "$ns" "$dl" "$pf")"
+      [ -n "$p" ] || continue
+      case "$drops" in *" $p "*) drops="${drops/" $p "/ }"; work+=("$p") ;; esac
+    done
+  done
   local total; total=$(wc -l < "$pre")
   : > "$out" || return 1
   local n=${#starts[@]} i a b f fl first l1 cnt d1 kept=0
