@@ -2173,7 +2173,12 @@ attach_begin() {
   [ -n "${VS_SOURCEMAP_FILE:-}" ] && args+=(--file "$VS_SOURCEMAP_FILE")
   [ -n "${VS_SOURCEMAP_CONTENT:-}" ] && args+=(--content "$VS_SOURCEMAP_CONTENT")
   [ -n "$pre" ] && [ -f "${pre%.vs}.map" ] && args+=(--prelude-map "${pre%.vs}.map")
-  for ((i = 0; ; i++)); do [ -d "$lk/r$i" ] || break; args+=("$lk/r$i"); done
+  # THE SERVED STREAM's run 0 (eve's records: no position marks — a record keeps none) is not walked: the tool matches
+  # each run's functions by label from the program's end backward, so the program's own runs map exactly without it.
+  # MEASURED before (at.vs served from records, 2026-11-19): with r0 among the windows the tool trapped `unreachable`
+  # and the compile failed after its link
+  i=0; [ -n "${VS_EVE_STREAM_USE:-}" ] && [ -f "$lk/r0/names" ] && i=1
+  for ((; ; i++)); do [ -d "$lk/r$i" ] || break; args+=("$lk/r$i"); done
   mkfifo "$lk/attach.go" || { echo "vs: compile: the source map's tool has no FIFO in $lk" >&2; return 1; }
   exec {ATTACH_GO}<>"$lk/attach.go"   # read-write: this open does not block, and the FIFO's pipe exists from here
   # the job opens the read end before anything else, so the pipe — and a `go` written while the tool is still being
