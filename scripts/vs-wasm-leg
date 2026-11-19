@@ -2425,6 +2425,24 @@ session_prelude_filter() {
   local starts=() labels=() s lab
   while IFS=$'\t' read -r s lab; do [ -n "$s" ] && { starts+=("$s"); labels+=("$lab"); }; done < "$map"
   [ ${#starts[@]} -gt 0 ] || return 1
+  # a piece that STAYS keeps what it requires: a library its own require chain names is not dropped, whoever else
+  # names it. MEASURED before (EVE-IN-LANDING-PLAN session 3, builder 625e97625ced596e): at.vs's chain names vs.interop,
+  # so the filter dropped it, while the spelling-driven java.lang.Character / Boolean / Double / Float / Integer / Long
+  # pieces stayed — each `(def TYPE (i/class-for …))` is a value def THE MACROS POSTURE loads at compile time, and each
+  # load trapped `thrown … text=vs.interop/class-for` (six `E 5 … vs.interop/class-for` rows; any E row fails the
+  # compile, rc 1). VS_SESSION_PRELUDE=whole, which drops nothing, compiled the same file with 0 E rows.
+  local keep=" " pf
+  for lab in "${labels[@]}"; do
+    [ "$lab" = "<prelude>" ] && continue
+    case "$lab" in /*) pf="$lab" ;; *) pf="$VSROOT/$lab" ;; esac
+    case "$drops" in *" $pf "*) continue ;; esac
+    while IFS= read -r l; do [ -n "$l" ] && keep="$keep$l "; done < <(lib_chain "$pf")
+  done
+  if [ "$keep" != " " ]; then
+    local d2=" "
+    for l in $drops; do case "$keep" in *" $l "*) ;; *) d2="$d2$l " ;; esac; done
+    drops="$d2"
+  fi
   local total; total=$(wc -l < "$pre")
   : > "$out" || return 1
   local n=${#starts[@]} i a b f fl first l1 cnt d1 kept=0
