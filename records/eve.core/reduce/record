@@ -1,0 +1,23 @@
+vs-record 1
+name eve.core/reduce
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:6e62d20f0af14489947ff29552edfc1438df2d4def10082d2cdc315f7d2235de 79
+module meta meta.wasm sha256:1acb051f948131a04ce81cc884f12cf7158ef524c499f50a05053f2360febb1d 685 kind=0
+leaf meta 0 "eve.core/reduce"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01coll"
+leaf meta 11 "\x01init"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.core/-reduce
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

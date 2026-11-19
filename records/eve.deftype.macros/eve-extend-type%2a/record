@@ -1,0 +1,28 @@
+vs-record 1
+name eve.deftype.macros/eve-extend-type*
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:f32f88d9da5a5e4f2b5cb3d9d4e0cead6c8747678c86fcc88eaad715c4b2b621 1028
+module meta meta.wasm sha256:2557e9638bab2b27bf1ede7d8cc4a7d377b2b371a862269a156b2dfb0cf32d0b 1048 kind=0
+leaf meta 0 "eve.deftype.macros/eve-extend-type*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-extend-type*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The expansion of eve.deftype/eve-extend-type (env: the macro's &env).\x0a\x0a   Extend protocols to an existing eve-deftype. Field names from the type's\x0a   declaration are available as local bindings in method bodies. set! and cas!\x0a   on declared fields are rewritten to slab operations."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01type-name"
+leaf meta 13 "\x01body"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto/parse-protocol-impls
+inline eve.deftype.registry/lookup-type
+inline eve.types/extend-eve-type
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

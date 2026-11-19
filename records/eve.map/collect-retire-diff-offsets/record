@@ -1,0 +1,28 @@
+vs-record 1
+name eve.map/collect-retire-diff-offsets
+source vendor/eve/src/eve/map.cljc
+span sha256:35d09f1ca8509b1da0ea2f4aebdbd781d2c7b498216794915e8a87940ee2a2b5 1819
+module meta meta.wasm sha256:de499711e42c88e0a2623d476fe2645379dee32a0b50689f26c538585ddf2ce1 936 kind=0
+leaf meta 0 "eve.map/collect-retire-diff-offsets"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-retire-diff-offsets"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Collect all slab offsets that would be freed by -sab-retire-diff!.\x0a   Includes both HAMT tree nodes and the header block.\x0a   Returns a vector of offsets to free when the epoch is safe."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01old-map"
+leaf meta 12 "\x01new-value"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.map/eve-hash-map?
+inline eve.slab-io/read-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

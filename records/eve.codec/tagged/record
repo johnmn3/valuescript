@@ -1,0 +1,25 @@
+vs-record 1
+name eve.codec/tagged
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:8854d3bfcf3215d9fce439b1cdcfd1c30a17cdb9640f52eb4a9ef34b70ce3361 205
+module meta meta.wasm sha256:58cf22ae782dcde75a2e3d557b1414f75f27b4d26334d7b11f6fbbf2bc20a282 801 kind=0
+leaf meta 0 "eve.codec/tagged"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tagged"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A fresh byte array of n bytes led by [0xEE 0xDB tag]."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01tag"
+leaf meta 12 "\x01n"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

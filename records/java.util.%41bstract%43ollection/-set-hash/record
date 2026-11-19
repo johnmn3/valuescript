@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.AbstractCollection/-set-hash
+source src/java/util/AbstractCollection.vs
+span sha256:ac258fad08de86f4a9cd13b981c53bcbb5151717af2cf128373f14492707fd17 139
+inline java.util.AbstractCollection/-contains?
+inline java.util.AbstractCollection/-fn1
+inline java.util.AbstractCollection/-items
+inline java.util.Iterator/-over
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

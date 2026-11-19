@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Boolean/getBoolean
+source src/java/lang/Boolean.vs
+span sha256:1b99b3071970cca6c717b15e911c40c25d99586b412b6460f71f695da7b2cc7e 171
+inline java.lang.Boolean/compare-booleans
+inline java.lang.Boolean/hashCode
+inline java.lang.Boolean/parseBoolean
+inline java.lang.Boolean/toString
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

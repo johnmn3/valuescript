@@ -1,0 +1,6 @@
+vs-record 1
+name clojure.lang.Murmur3/hasheq*
+source src/clojure/lang/Murmur3.vs
+span sha256:e91f4e1d113a3f5e895751216995b3cddd2fc8f6c06b82fa62403e4be92cb074 85
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

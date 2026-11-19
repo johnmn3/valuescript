@@ -1,0 +1,29 @@
+vs-record 1
+name eve.flat.chunk/col-at
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:0c7e7ba89f8e72703d349f30a663fa0a78913a188d73cb4aa719a1d705cbf23c 2318
+module meta meta.wasm sha256:93bfbfd115b6801a51d9ec3c241e471b88ee84cf8669d8f8dcf989cff054db7f 1088 kind=0
+leaf meta 0 "eve.flat.chunk/col-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01col-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Row i of a parsed column: a scalar, or a handle for kinds 20/21.\x0a   The column's fields are bound once in the let: the repeated\x0a   (long (:data col)) shape in every case arm trips a jank codegen\x0a   defect (an undeclared temporary in the generated C++ for this\x0a   function, measured at the multichunk smoke row)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01col"
+leaf meta 13 "\x01i"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/u8
+inline eve.flat.chunk/col-at-run
+inline eve.flat.chunk/off-at
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

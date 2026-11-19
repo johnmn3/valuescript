@@ -1,0 +1,17 @@
+vs-record 1
+name clojure.lang.AFn/__form3
+source src/clojure/lang/AFn.vs
+span sha256:b7ab656aca78e1128eb8f91f484a1244452525db6e661f0b83805b7d7a50f87c 119
+module meta meta.wasm sha256:836024cea0b2dc0d73e6c5be1a5a673481f777a1d05afbdbec4ad659cdb9ec52 584 kind=0
+leaf meta 0 "clojure.lang.AFn"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "clojure.lang.IFn"
+leaf meta 5 "\x02:methods"
+leaf meta 6 "clojure.lang.AFn/fn-methods"
+leaf meta 7 "lookup-value"
+leaf meta 8 "vs.core/rt-kvmap-own"
+leaf meta 9 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

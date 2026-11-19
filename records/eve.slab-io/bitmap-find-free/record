@@ -1,0 +1,27 @@
+vs-record 1
+name eve.slab-io/bitmap-find-free
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:85cb9f2b906417bed8b624ff39f7ca1bb9992b7dbfc80c76868de810ff9351e3 797
+module meta meta.wasm sha256:ed479b14b1239bf6d5bfcb0b0385e1bcbaae422480ef24490c0edcd59a7b39a3 891 kind=0
+leaf meta 0 "eve.slab-io/bitmap-find-free"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bitmap-find-free"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The first clear bit at or after start-bit of the total-bits bitmap at bm-off in r, or -1: one scan over its words."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "\x01bm-off"
+leaf meta 13 "\x01total-bits"
+leaf meta 14 "\x01start-bit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/low-bit
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

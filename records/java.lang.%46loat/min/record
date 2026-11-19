@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Float/min
+source src/java/lang/Float.vs
+span sha256:44ae9406a46a5dee93815a63a244b15387762f478c9fa973ffb60cb7fb2894ec 28
+inline java.lang.Float/float-cast!
+inline java.lang.Float/parseFloat
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

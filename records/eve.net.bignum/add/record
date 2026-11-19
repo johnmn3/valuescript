@@ -1,0 +1,22 @@
+vs-record 1
+name eve.net.bignum/add
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:1a5b7331ce8c69fdefc21de8d0750f574c49cf9b0c9d5d56a7e13d6ef57d8a4f 345
+module meta meta.wasm sha256:a485e0eaa273aea0fb9a1d67df0b1497658a244f8510d8b840b8f93103c5d875 648 kind=0
+leaf meta 0 "eve.net.bignum/add"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bignum"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01add"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline eve.net.bignum/norm
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

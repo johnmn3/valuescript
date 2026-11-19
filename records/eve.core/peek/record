@@ -1,0 +1,14 @@
+vs-record 1
+name eve.core/peek
+source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
+span sha256:8564e569069028485d87b398421b5c9c70babfd8b2e8fff7bae604acf37d79a9 26
+module fn fn.wasm sha256:4f21b3ece5600f9d57bbe674e4293566b9edc7f3ddf3ea9fb4c7dc76ca93a435 507 kind=1
+module fn.1 fn.1.wasm sha256:14bfc678d3c55b71b5fe6ad7bf39c096fdebb4ec44b421a8714dd994da6d8681 506 kind=1
+leaf fn 0 "eve.core/IStack--vs-t--peek"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn.1 0 "eve.core/IStack--vs-t--pop"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-call1"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

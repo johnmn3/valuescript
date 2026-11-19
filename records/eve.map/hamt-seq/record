@@ -1,0 +1,25 @@
+vs-record 1
+name eve.map/hamt-seq
+source vendor/eve/src/eve/map.cljc
+span sha256:286ab957094bbfd6793ddd7d53e52aeb7a27a55b4e11c26c4ca8e21da9ce86f2 359
+module meta meta.wasm sha256:1880d4a05e2328f664ce81093d53a5147675ed16e54f17a7a549fe7ffadefcc5 806 kind=0
+leaf meta 0 "eve.map/hamt-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hamt-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Build a lazy seq of [k v] MapEntry pairs from HAMT."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01root-off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

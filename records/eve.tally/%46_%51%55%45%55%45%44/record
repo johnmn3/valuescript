@@ -1,0 +1,22 @@
+vs-record 1
+name eve.tally/F_QUEUED
+source vendor/eve/src/eve/tally.cljc
+span sha256:871c9f814bf3ab1f8c9bd5236194dad755427af4a935615d834e597de185189c 24
+module value value.wasm sha256:abcaf69765196d5db9728e712067dd6585f4de1770cddf5716f0e9ce974b01ce 456 kind=2
+module meta meta.wasm sha256:b430643aa365ae0f065bcf8df625e5c2fc7b3d32d84a5a2710405ad9bb09b088 682 kind=0
+leaf value 0 "eve.tally/F_QUEUED"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.tally/F_QUEUED"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01F_QUEUED"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

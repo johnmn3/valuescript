@@ -1,0 +1,113 @@
+vs-record 1
+name eve.mem/IPlainLoad
+source vendor/eve/src/eve/mem.cljc
+span sha256:9709b9fa939ee4c35f36f0002a29d4a83fe31ec771405b305c4bda77bd2466eb 307
+module value value.wasm sha256:65165d38b81862e83b8a6ddd93c3cb045a938f5ba694db4e5a7d217976ecca2c 406 kind=2
+module meta meta.wasm sha256:882965f3a0787db52b0b3da9634640d6d8e3dd2ca057aaa297221d1026a63c05 405 kind=0
+module meta.1 meta.1.wasm sha256:f859a8ca11febf9e76bf582a6c8ecebb95bc0e20bf8f255247c32ac4d554b6e8 667 kind=0
+module meta.2 meta.2.wasm sha256:2bf23c9dc65402f1aeb66b27faa9e1691dfcaa4102eb471422936b806d9cb315 653 kind=0
+module value.1 value.1.wasm sha256:5e15b43d919cbc3ab177cbf6e6ff676b03f8e8118c38039754aebc0731b4f590 423 kind=2
+module meta.3 meta.3.wasm sha256:7f11a5e868e6c88a6325e92893bbe9f104e21fc75793a67d87a58f7d59250c59 427 kind=0
+module meta.4 meta.4.wasm sha256:08de49a55735ba82b929d0b0694792dc33ae589be19f9a5ba1625e793c7da59d 500 kind=0
+module meta.5 meta.5.wasm sha256:5d25bbc75601a7afdb68f05617b17cd09011cc72e701374eb3e62ae5828813fb 476 kind=0
+module meta.6 meta.6.wasm sha256:dfb9487d8c0b3c7b563d019f56d9ae77c515a7b406cafd17f2c406539bdf8266 664 kind=0
+module value.2 value.2.wasm sha256:b27d1119fb0f67082755d9046c36edb507afa71f5a9814aa63051c3e34e0e484 422 kind=2
+module meta.7 meta.7.wasm sha256:5e8afd6a16e755e04c9c5cd7b9313d32085049dd440e163971ab1c8dc3864f43 426 kind=0
+module meta.8 meta.8.wasm sha256:892f387bf841b1e92887cfc947adea762fef96a41640d4e78b3691b84c55049c 499 kind=0
+module meta.9 meta.9.wasm sha256:9d6ec17c798217845696b47641cb76bbb0ac54558a801f614e24a108c38f051a 474 kind=0
+module meta.10 meta.10.wasm sha256:784dc59a05e6b40fa1e905d2c79b2c3f5d8221fc6c74965e8ba8416739f34bfe 662 kind=0
+leaf value 0 "eve.mem/IPlainLoad"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.mem/IPlainLoad"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.mem/IPlainLoad--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.mem"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IPlainLoad--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.mem/IPlainLoad--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.mem"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IPlainLoad--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.3 0 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 2 "vs.core/prog-h-def-var!"
+leaf meta.4 0 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
+leaf meta.4 1 "lookup-value"
+leaf meta.4 2 "clo-cc5918316f7a7fba"
+leaf meta.4 3 "aset"
+leaf meta.5 0 "eve.mem/IPlainLoad"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "-plain-load-i32"
+leaf meta.5 3 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
+leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.6 0 "eve.mem/-plain-load-i32"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.mem"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01-plain-load-i32"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01this"
+leaf meta.6 10 "\x01a1__"
+leaf meta.6 11 "list"
+leaf meta.6 12 "merge"
+leaf meta.6 13 "vs.core/prog-h-def-meta!"
+leaf value.2 0 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
+leaf value.2 1 "object-array"
+leaf value.2 2 "vs.core/rt-def-set!"
+leaf meta.7 0 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
+leaf meta.7 1 "vs.core/rt-var-of"
+leaf meta.7 2 "vs.core/prog-h-def-var!"
+leaf meta.8 0 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
+leaf meta.8 1 "lookup-value"
+leaf meta.8 2 "clo-13383e40b8aec764"
+leaf meta.8 3 "aset"
+leaf meta.9 0 "eve.mem/IPlainLoad"
+leaf meta.9 1 "lookup-value"
+leaf meta.9 2 "-plain-load-u8"
+leaf meta.9 3 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
+leaf meta.9 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.10 0 "eve.mem/-plain-load-u8"
+leaf meta.10 1 "vs.core/rt-var-of-fn"
+leaf meta.10 2 "\x02:ns"
+leaf meta.10 3 "eve.mem"
+leaf meta.10 4 "vs.core/rt-ns-of"
+leaf meta.10 5 "\x02:name"
+leaf meta.10 6 "\x01-plain-load-u8"
+leaf meta.10 7 "vs.core/rt-kvmap-own"
+leaf meta.10 8 "\x02:arglists"
+leaf meta.10 9 "\x01this"
+leaf meta.10 10 "\x01a1__"
+leaf meta.10 11 "list"
+leaf meta.10 12 "merge"
+leaf meta.10 13 "vs.core/prog-h-def-meta!"
+inline eve.mem/IPlainLoad--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

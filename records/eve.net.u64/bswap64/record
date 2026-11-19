@@ -1,0 +1,25 @@
+vs-record 1
+name eve.net.u64/bswap64
+source vendor/eve/src/eve/net/u64.cljc
+span sha256:97d0c874c291c7944350c97f95891d57bdcd7849c2b041e619a9341467906ed0 77
+module meta meta.wasm sha256:15b831a68af29ad985b4ccfc9990be24d0dafcb8877272b7aafaa7383535bba9 739 kind=0
+leaf meta 0 "eve.net.u64/bswap64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.u64"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bswap64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[hi lo]'s 8 bytes reversed"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01h"
+leaf meta 12 "\x01l"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.net.u64/bswap32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

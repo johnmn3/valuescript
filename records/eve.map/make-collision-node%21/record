@@ -1,0 +1,30 @@
+vs-record 1
+name eve.map/make-collision-node!
+source vendor/eve/src/eve/map.cljc
+span sha256:8e11a2cb8e9903bd49e31127ff5bb07c1f971c79ebe139fbb35a6f8160080238 608
+module meta meta.wasm sha256:83ec386d09b4fc17d10ead911a5a3e1a7d6cfd40bd2669a5816f917591250a3b 848 kind=0
+leaf meta 0 "eve.map/make-collision-node!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-collision-node!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Create collision node from entries: [[kh kb vb] ...]."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01kh"
+leaf meta 13 "\x01entries"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/alloc!
+inline eve.slab-io/write-i32!
+inline eve.slab-io/write-u16!
+inline eve.slab-io/write-u8!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,25 @@
+vs-record 1
+name eve.deftype-proto.vocab/flat-method-body
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:5d8d607b79b559bfb490c6b5bae978e6780ddc56b605f99b07f147f3d29df35d 1394
+module meta meta.wasm sha256:75fc0282c731e913ec220111fea91f44a1b9eefe96c02608e558696b3d3bf091 1555 kind=0
+leaf meta 0 "eve.deftype-proto.vocab/flat-method-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.vocab"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-method-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A method body of a type's generated flat sister, on every host that\x0a   realizes one: the live fields the body names bound as locals at the\x0a   method's entry, each read from the sister's field source\x0a   (eve.flat.source/-field on src__, the row's column[row] \xe2\x80\x94 FORMAT-V1\x0a   \xc2\xa76) instead of from a slab block; a set!/cas! on a field a throw.\x0a   Only the fields the body names are read (flat lanes U4a): a field\x0a   read is one column read at the row, not one per field of the type\x0a   \xe2\x80\x94 a body naming one of four fields reads one. The names are found\x0a   over the body's forms, so the set is a superset of what the body\x0a   reads (a local shadowing a field still binds it, harmlessly); the\x0a   persistent kind binds every live field, and no body can tell the\x0a   difference."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01body"
+leaf meta 12 "\x01live-fields"
+leaf meta 13 "\x01field-map"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

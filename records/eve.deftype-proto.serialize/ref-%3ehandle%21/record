@@ -1,0 +1,25 @@
+vs-record 1
+name eve.deftype-proto.serialize/ref->handle!
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:85dbef9eef7f0cb777df92ba0c5a0fceac5a92dc78a10c4640b6fde062b792c2 674
+module meta meta.wasm sha256:ad1bcf91e4059cb78de90126c592337105099bdf947726942edc07023cbedf1c 867 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/ref->handle!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ref->handle!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The handle of v in this process's reference table (u32), issued the first\x0a   time. Throws inside a shared-domain write (*shared-write*)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.serialize/refuse-reference!
+inline eve.process/identity-hash
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

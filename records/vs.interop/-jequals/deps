@@ -1,0 +1,7 @@
+boolean
+nil?
+vs.interop/-iface-method
+vs.interop/-own-method
+vs.interop/class-name-of
+vs.macros/defn-core
+vs.macros/or-core

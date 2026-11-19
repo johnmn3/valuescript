@@ -1,0 +1,28 @@
+vs-record 1
+name eve.flat.chunk/to-rep
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:05eabceeb380ad25413c369a26f9dcb4033edc10094e0b1da174843a1328fb48 761
+module meta meta.wasm sha256:7533f3c01970ee35a2b0ea6dbabae6e6e13048d2550d8319994f63bbfce05041 739 kind=0
+leaf meta 0 "eve.flat.chunk/to-rep"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01to-rep"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A plain value (or a flat handle) as a rep tree."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/-rep
+inline eve.flat.chunk/BytesVal--vs-new
+inline eve.flat.chunk/MetaVal--vs-new
+inline eve.flat.chunk/host-bytes?
+inline vs.interop/instance-of?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

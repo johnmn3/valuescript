@@ -1,0 +1,26 @@
+vs-record 1
+name eve.mem/scan-free
+source vendor/eve/src/eve/mem.cljc
+span sha256:d2f7ec939b23dc5d12fd759d6c8f49aa8669dbde52c5dd35c85252d6d1159263 1245
+module meta meta.wasm sha256:8023885c29dd661774638917930ed799b0f58b7a8e1d2b54eb0c6cff2db8b2dc 905 kind=0
+leaf meta 0 "eve.mem/scan-free"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.mem"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scan-free"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The first 0 bit at or after start-bit among total-bits, word i of the\x0a   bitmap being (word i); -1 when every bit is set."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01word"
+leaf meta 12 "\x01total-bits"
+leaf meta 13 "\x01start-bit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

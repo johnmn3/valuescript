@@ -1,0 +1,30 @@
+vs-record 1
+name eve.net.xxh3/len9to16
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:bd78f2ab7de73edc39cdd255eb9d0c148e240de12ced606d95f1bc93f09afbc1 544
+module meta meta.wasm sha256:e2c24020cec6cc3a38ca5493672e9509c0fd017516ab367757d495653c49ba07 716 kind=0
+leaf meta 0 "eve.net.xxh3/len9to16"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.xxh3"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01len9to16"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bs"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.net.u64/add
+inline eve.net.u64/bswap64
+inline eve.net.u64/from-int
+inline eve.net.u64/shl
+inline eve.net.u64/xor
+inline eve.net.xxh3/r64
+inline eve.net.xxh3/s64
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

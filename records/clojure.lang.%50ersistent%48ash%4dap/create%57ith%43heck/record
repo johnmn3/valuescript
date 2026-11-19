@@ -1,0 +1,6 @@
+vs-record 1
+name clojure.lang.PersistentHashMap/createWithCheck
+source src/clojure/lang/PersistentHashMap.vs
+span sha256:5bdbd0a98cefeacf73ce664092293a1cfb943cef6aa0516f05e66c2c27878046 53
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

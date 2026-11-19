@@ -1,0 +1,26 @@
+vs-record 1
+name eve.codec/write-collection!
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:a3d385e5d0a5c48bda1ccbbf2d0e323b458b56b718fc0dba62ad445ee1c6732a 397
+module meta meta.wasm sha256:abe9306382115a17dae44c6d0da44441cb9a91d91c5315d88931b863aaf698f8 894 kind=0
+leaf meta 0 "eve.codec/write-collection!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-collection!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Serialize a Clojure collection to slab via the registered writer.\x0a   Returns the slab-qualified header offset.\x0a   tag \xe2\x80\x94 :map, :set, :vec, or :list."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01tag"
+leaf meta 12 "\x01sio"
+leaf meta 13 "\x01coll"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.serialize/get-coll-writer
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

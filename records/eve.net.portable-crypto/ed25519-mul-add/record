@@ -1,0 +1,27 @@
+vs-record 1
+name eve.net.portable-crypto/ed25519-mul-add
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:f7fb454276157ba97af59560632ca065f377083c1d6fc3145d01329c95629728 83
+module meta meta.wasm sha256:fdffce46c781a086d6dfba7385ad100315dd4f182888fa4b560e792cd7ca8feb 804 kind=0
+leaf meta 0 "eve.net.portable-crypto/ed25519-mul-add"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.portable-crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ed25519-mul-add"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the encoding of [a]P + [b]Q"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01p"
+leaf meta 13 "\x01b"
+leaf meta 14 "\x01q"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.net.ed25519/mul-add
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

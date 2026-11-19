@@ -1,0 +1,6 @@
+vs-record 1
+name clojure.lang.Util/identical
+source src/clojure/lang/Util.vs
+span sha256:0c57668fbd15b81a0747d344e3ca90cee021f5a4a38c2d9b86d8571c92348b09 39
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

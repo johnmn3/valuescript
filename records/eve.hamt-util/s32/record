@@ -1,0 +1,23 @@
+vs-record 1
+name eve.hamt-util/s32
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:6ab86099fb7ef370d80d63e19c1de40c0c4b46572dbe44aed2606f6e962a0256 48
+module meta meta.wasm sha256:eef879063c47a4ea9f64c095a6f3b7c5b58d13635f9c1188e80230dcb6770dfe 691 kind=0
+leaf meta 0 "eve.hamt-util/s32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01s32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01off"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/read-u32le
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,30 +1,27 @@
 == fn
 vs-pos 1 relative
-337 2 -83 93 -83 101
-339 0 0 0 0 0
 341 2 2 12 2 33 vs.jit-wasm/call-self-slot
-357 2 -24 65 -24 85 vs.jit-wasm/ir-local-slot
-375 2 -16 7 -15 95 and
-380 2 -15 96 -15 108
-387 2 -146 31 -144 39
-404 2 -24 65 -24 85 vs.jit-wasm/ir-local-slot
-407 2 -77 35 -77 55
-425 2 2 12 2 33 vs.jit-wasm/call-self-slot
-448 2 -36 7 -36 48 and
-460 2 2 12 2 33 vs.jit-wasm/call-self-slot
-504 2 -24 12 -24 29
+357 2 -15 96 -15 108
+424 2 -24 65 -24 85 vs.jit-wasm/ir-local-slot
+425 2 -155 33 -155 51 vs.jit-wasm/forms-count
+430 2 -36 7 -36 48 and
+432 2 -16 7 -15 95 and
+442 2 -36 7 -36 48 and
+443 2 -155 33 -155 51 vs.jit-wasm/forms-count
+504 2 -24 7 -24 48 and
 520 2 -8 81 -8 101
-564 2 2 12 2 33 vs.jit-wasm/call-self-slot
+550 2 -24 49 -24 86
+553 2 -8 81 -8 101
+564 2 -155 33 -155 51 vs.jit-wasm/forms-count
 570 2 2 3 13 45
 572 2 3 9 3 17
 606 2 3 5 13 44
 608 2 10 7 10 26
 619 2 3 5 13 44
 620 2 -37 52 -37 69 vs.jit-wasm/call-core-name
-629 2 -24 49 -24 86
-631 2 -24 7 -24 48 and
-640 2 -24 49 -24 86
+629 2 11 7 13 43
+631 2 11 43 11 55
+640 2 11 7 13 43
 642 2 13 9 13 42
 657 2 3 5 13 44
-658 2 -155 33 -155 51 vs.jit-wasm/forms-count
-662 0 0 0 0 0
+658 0 0 0 0 0

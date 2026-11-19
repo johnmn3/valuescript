@@ -1,0 +1,23 @@
+vs-record 1
+name eve.obj.impl/obj-type-kw->code
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:4f6f0ae776502dd2449741cb65911e934aa7e5d115edd350e96a44aa147d10fc 246
+module meta meta.wasm sha256:a50b7e013958e7117ee6e8835a5fd9d4a3ccd7077dc3e99a305043d1ee6c6b20 716 kind=0
+leaf meta 0 "eve.obj.impl/obj-type-kw->code"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01obj-type-kw->code"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01kw"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.encoding/illegal-argument
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

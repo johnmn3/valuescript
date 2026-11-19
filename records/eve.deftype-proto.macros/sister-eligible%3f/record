@@ -1,0 +1,25 @@
+vs-record 1
+name eve.deftype-proto.macros/sister-eligible?
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:2237efabfa882e2c4bcad95f8eda3f999c32b6541748d3769525b12403f31d2e 1319
+module meta meta.wasm sha256:76db1850565e00b96cf5a45f1caa476a5f6c23a1f30591d82b28c5338b2f80dd 1469 kind=0
+leaf meta 0 "eve.deftype-proto.macros/sister-eligible?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sister-eligible?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Whether a proto type's body (residence groups already set aside)\x0a   can be expanded against a field source (plan \xc2\xa74, slice M2): no\x0a   method body may speak of the residence \xe2\x80\x94 the bare sio__/offset__\x0a   locals or (.-sio__ this)/(.-offset__ this) \xe2\x80\x94 reach a written\x0a   field by instance access ((.-f this): on a sister the written\x0a   fields are source values, not instance fields), or name the\x0a   sister's own generated locals (src__, sister-hash__). A body\x0a   that does registers layout-only (nil factory) until its content\x0a   route (plan \xc2\xa74, M5) \xe2\x80\x94 the five collections are the standing\x0a   example: EveVector's methods read sio__ throughout."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01parsed-protos"
+leaf meta 12 "\x01written-fields"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

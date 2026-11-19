@@ -1,0 +1,29 @@
+vs-record 1
+name eve.map/edit
+source vendor/eve/src/eve/map.cljc
+span sha256:6b0b7ef47ad38dd12352e04ec20735f7e0d6eb37f1763ea00cdea3f02fa96f5c 725
+module meta meta.wasm sha256:fce6c0747b48a30cc28ce774d7ac66e9e571fef7f99cb0dc5f131e2d2f588037 1224 kind=0
+leaf meta 0 "eve.map/edit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01edit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "(f m), m read through sio (a transient's allocation log), and the blocks of\x0a   m it superseded that sio made freed \xe2\x80\x94 by (walk m m'), the full walk unless\x0a   given one \xe2\x80\x94 the walk between two versions only the transient holds, never\x0a   a block of the map it began from (the operator's\x0a   ruling of 2026-10-21 ET). A value an op replaces that is a collection\x0a   stays: a value read out of the transient may be in use."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01m"
+leaf meta 13 "\x01f"
+leaf meta 14 "\x01walk"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/free-owned!
+inline eve.deftype-proto.data/-root-header-off
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

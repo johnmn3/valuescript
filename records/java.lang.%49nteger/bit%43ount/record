@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.Integer/bitCount
+source src/java/lang/Integer.vs
+span sha256:0327776769a771227a1ac679984299a9d08920dfb602cf705edfd14bef11f1aa 175
+inline java.lang.Integer/parseInt
+inline java.lang.Number/number-arg!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

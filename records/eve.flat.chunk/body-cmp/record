@@ -1,0 +1,31 @@
+vs-record 1
+name eve.flat.chunk/body-cmp
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:9405c10e0c5dd2e23e471812531d2faf00320317fc05c9d17dba48affc54f53b 779
+module meta meta.wasm sha256:937d47a2b8ab933a56a817e58b8035808090e551f444f334058d421d25da6139 1246 kind=0
+leaf meta 0 "eve.flat.chunk/body-cmp"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01body-cmp"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "-1 / 0 / 1: the scalar body stored at [s, s+n) of chunk b against key k, in\x0a   key-byte order (FORMAT-V1 \xc2\xa73: a scalar's stored bytes are its key bytes\x0a   without the magic). A string k against a stored string: fio/key-cmp over\x0a   its utf-8, in place; against any other body, by tag (a string's 0x05 / 0x06\x0a   sorts below a keyword's or symbol's tag, above a number's). Any other k:\x0a   the stored bytes against kb, k's encode-key bytes."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01s"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01k"
+leaf meta 15 "\x01kb"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/bytes-cmp
+inline eve.flat-io/u8
+inline eve.flat.chunk/byte-len
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

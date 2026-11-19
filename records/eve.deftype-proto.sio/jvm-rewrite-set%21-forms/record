@@ -1,0 +1,27 @@
+vs-record 1
+name eve.deftype-proto.sio/jvm-rewrite-set!-forms
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:89e19569a5ecb2cbc4045c33da49ea2b33693899486e437dce463f7176284dbc 3644
+module meta meta.wasm sha256:ef8cf487dcc669af0e4fd8ece8fd517ed94c3d918b3116560e5541aabb5b8732 898 kind=0
+leaf meta 0 "eve.deftype-proto.sio/jvm-rewrite-set!-forms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.sio"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jvm-rewrite-set!-forms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Rewrite (set! field val) to JVM ISlabIO write operations."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x01field-map"
+leaf meta 13 "\x01slab-off-expr"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.vocab/ref-kind
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

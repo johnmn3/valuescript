@@ -1,0 +1,13 @@
+vs-record 1
+name eve.obj.impl/__form28
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+module meta meta.wasm sha256:c21b38209ffb986d513d0c03a57e4257271d883f25caefd42a5461907de8ea91 486 kind=0
+leaf meta 0 "eve.obj.impl/ObjArray"
+leaf meta 1 "lookup-value"
+leaf meta 2 "\x02:storage"
+leaf meta 3 "\x02:process-local"
+leaf meta 4 "zipmap"
+leaf meta 5 "eve.deftype.registry/register-host-type!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,22 @@
+vs-record 1
+name eve.vec/make-vec-impl
+source vendor/eve/src/eve/vec.cljc
+span sha256:9906e69b1282a17497726e690acc412c3e11dbe91d5b8eafc5fb31d68b65050b 23
+module value value.wasm sha256:728c6e7b90f8fddfc42c84dd2ae0e26170ee161d2f4aea80886351502131dfff 395 kind=2
+module meta meta.wasm sha256:a00c1dc529640a66abc8aea5ebf2fdcd8ad9bf9c4bff5b8ece58214502c978d1 616 kind=0
+leaf value 0 "eve.vec/make-vec-impl"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.vec/make-vec-impl"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-vec-impl"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

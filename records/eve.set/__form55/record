@@ -1,0 +1,29 @@
+vs-record 1
+name eve.set/__form55
+source vendor/eve/src/eve/set.cljc
+span sha256:3db287554bc0ad678ccbcaec6f07d88caf7e9738a1ca0df7f7aa87f4d469dffa 633
+module meta meta.wasm sha256:c8d3c0b01b565e0e84682bd55be683ac4b49c20a5e23dcd6bdd05dfe2cf50432 502 kind=0
+module meta.1 meta.1.wasm sha256:c5c67ad40cfa6de264107d9f87c3863d557cec52a7dac16d025d7f1ec8dff4ca 783 kind=0
+leaf meta 0 "eve.deftype-proto.data/ISabRetirable"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.set/EveHashSet"
+leaf meta 3 "vs.core/prog-h-type-key"
+leaf meta 4 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "eve.set/EveHashSet"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "vs.core/prog-h-type-key"
+leaf meta.1 3 "identity"
+leaf meta.1 4 "clo-bbb66f902bd1a5ff"
+leaf meta.1 5 "vs.core/rt-win-open"
+leaf meta.1 6 "vs.core/rt-win-q1"
+leaf meta.1 7 "vs.core/rt-win-q2"
+leaf meta.1 8 "eve.deftype-proto.data/ISabRetirable"
+leaf meta.1 9 "clo-ef1767d71faf9307"
+leaf meta.1 10 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 11 "-sab-retire-diff!"
+leaf meta.1 12 "vs.core/prog-h-ptab-put!"
+inline eve.deftype-proto.data/-root-header-off
+inline eve.slab-io/free!
+inline eve.slab-io/read-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

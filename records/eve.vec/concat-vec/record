@@ -1,0 +1,26 @@
+vs-record 1
+name eve.vec/concat-vec
+source vendor/eve/src/eve/vec.cljc
+span sha256:aef51b01cc10d3f36496f2b2a7b4f5c865d24ef2287b06fc25b1c1cc7003a694 237
+module meta meta.wasm sha256:28835525156bc98385502028243e833267a411b20ce269bb0ef33f41459e75be 828 kind=0
+leaf meta 0 "eve.vec/concat-vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01concat-vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A new EveVector: v's elements followed by w's, sharing both\x0a   vectors' element blocks. v and w must live in the same domain."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x01w"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.vec/build-vec
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

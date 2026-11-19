@@ -1,0 +1,14 @@
+vs-record 1
+name eve.deftype-proto/__form0
+source vendor/eve/src/eve/deftype_proto.cljc
+span sha256:229bbe6700b0dd346fb0ae248552201d2cddbd27ed56719ed1044873732cd2b7 857
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:567b36d900214418ea0c9370e7ad76567d0627bdd33d489a26f5aa7a0d516d3e 566 kind=0
+leaf meta.1 0 "eve.deftype-proto"
+leaf meta.1 1 "str clojure.string"
+leaf meta.1 2 "aset volatile?"
+leaf meta.1 3 "aset eve.host/aset volatile? eve.host/volatile?"
+leaf meta.1 4 ""
+leaf meta.1 5 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

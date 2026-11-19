@@ -1,0 +1,26 @@
+vs-record 1
+name eve.atom/set-validator*
+source vendor/eve/src/eve/atom.cljc
+span sha256:bbc1bc477bdcb428ae437480e785932af1dc564d04e759eeee5d2a71cb79f793 740
+module meta meta.wasm sha256:0592df7f42de9e61e3c8330d8932565c7cbd34be32a3259f8ae84b8c8c84e745 1278 kind=0
+leaf meta 0 "eve.atom/set-validator*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-validator*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Set an Eve atom's validator (spec clause 6): a fn of the new value,\x0a   run pre-commit on every swap!/reset!/compare-and-set!* \xe2\x80\x94 false or an\x0a   exception aborts the swap and nothing notifies. The validator sees\x0a   the new value in the form swap functions traffic in (the Eve value f\x0a   returned, or the value reset! was given). Setting one validates the\x0a   atom's current value first (read raw under a pin, STM's shape): a\x0a   current value it rejects throws and nothing is installed. nil clears\x0a   the validator. Returns nil (clojure.core/set-validator!'s shape)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01f"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.atom/-atom-slot-idx
+inline eve.atom/atom-domain-state
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

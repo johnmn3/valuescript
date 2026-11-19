@@ -1,0 +1,28 @@
+vs-record 1
+name eve.mem/imr-bitmap-find-free
+source vendor/eve/src/eve/mem.cljc
+span sha256:d565630fb862155dece3d3b21d58e4425fab85502e48784b1cf917ef77e1c50e 761
+module meta meta.wasm sha256:3b7df5c3f4d82934d4c84d0343b59e032f05799ee8f71bb3d2a1e1cebfda024b 1305 kind=0
+leaf meta 0 "eve.mem/imr-bitmap-find-free"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.mem"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01imr-bitmap-find-free"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Scan bitmap for the first free bit (0-bit) starting from start-bit.\x0a   bm-byte-offset is the byte offset of the bitmap within the IMemRegion.\x0a   Returns the block index (absolute bit position), or -1 if bitmap is full.\x0a   total-bits is clamped to what region actually holds past bm-byte-offset:\x0a   a caller holding a torn snapshot from a concurrent remap (the new total\x0a   with the old, shorter region) scans only the mapped words \xe2\x80\x94 the unmapped\x0a   remainder reads as full \xe2\x80\x94 instead of loading past the buffer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01region"
+leaf meta 12 "\x01bm-byte-offset"
+leaf meta 13 "\x01total-bits"
+leaf meta 14 "\x01start-bit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.mem/bitmap-bits-in-region
+inline eve.mem/scan-free
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

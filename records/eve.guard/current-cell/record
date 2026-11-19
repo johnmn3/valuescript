@@ -1,0 +1,19 @@
+vs-record 1
+name eve.guard/current-cell
+source vendor/eve/src/eve/guard.clj
+span sha256:86250dd4153b257056efcc8088de890e13f8c02927e731a74c0c897a51bfe911 46
+module meta meta.wasm sha256:523e0f0999616215dc09e8fc6f1d94d6069b23791fdbd5e327381ea0b773d74e 624 kind=0
+leaf meta 0 "eve.guard/current-cell"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.guard"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01current-cell"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "list"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

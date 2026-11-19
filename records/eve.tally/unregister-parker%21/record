@@ -1,0 +1,24 @@
+vs-record 1
+name eve.tally/unregister-parker!
+source vendor/eve/src/eve/tally.cljc
+span sha256:c2f8a299298f8f4274eb7b639397cc9a139e8e19a6f82a7d86fe7f096588e76c 214
+module meta meta.wasm sha256:bbfd0e84047db235bae645e8194a97802476c15e7ffb4cf95262ce062fd66791 757 kind=0
+leaf meta 0 "eve.tally/unregister-parker!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unregister-parker!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Domain sio's park! forgotten (the domain closed)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/domain-root
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

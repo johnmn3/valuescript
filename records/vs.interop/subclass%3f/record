@@ -1,0 +1,6 @@
+vs-record 1
+name vs.interop/subclass?
+source src/vs/interop.vs
+span sha256:30dddb00885d4eab8846ec995e44b3f09e8faddeff34e1bf9a02822c834332a8 47
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

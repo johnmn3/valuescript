@@ -1,0 +1,78 @@
+vs-record 1
+name eve.core/IEmptyableCollection
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:d068a12d08e94b30b4644d3c20604bd5cfe0dc9a284ac6d811d490bf6ac1a783 50
+module value value.wasm sha256:be9a0501fee663a3be2324d7c95c747faa1771b59a72b9e4c42317ed6aec53cc 417 kind=2
+module meta meta.wasm sha256:483cdade88dadac9891e91a6b140a748e69d4717eaa0cd44087c7a6028598b04 416 kind=0
+module meta.1 meta.1.wasm sha256:c01c9ddf078d4a60f940a19125ae22b56a330e7cdd9c7b08646e8fbed1f88813 689 kind=0
+module meta.2 meta.2.wasm sha256:dc79322bdcc7741a3a3066774a9110411d632af07e4a80a3e690e80494f43dc9 675 kind=0
+module value.1 value.1.wasm sha256:1694e7eb63289d4d4257b3e9ec29b7730692501fcd5ab09ba7480f7f976d921e 425 kind=2
+module meta.3 meta.3.wasm sha256:424353aafafe89aece35e1f73d54871a65ea80d437771a7b70261b61bad41b82 429 kind=0
+module meta.4 meta.4.wasm sha256:4387a966cf6c0975b77de7041ded24512d2fe700bc210edf5dbe90802093b43f 502 kind=0
+module meta.5 meta.5.wasm sha256:6e189b3818271726117e19f9a6e13578b5d9af38c5aaeab40cdfa5a7eb4fccae 480 kind=0
+module meta.6 meta.6.wasm sha256:fe6f1baf6761e9ebcdc1d54be000eb1d46f4e8f282aee4810d7e8c10fdb72aa2 629 kind=0
+leaf value 0 "eve.core/IEmptyableCollection"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/IEmptyableCollection"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/IEmptyableCollection--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IEmptyableCollection--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.core/IEmptyableCollection--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.core"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IEmptyableCollection--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.core/IEmptyableCollection--vs-t--empty"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.3 0 "eve.core/IEmptyableCollection--vs-t--empty"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 2 "vs.core/prog-h-def-var!"
+leaf meta.4 0 "eve.core/IEmptyableCollection--vs-t--empty"
+leaf meta.4 1 "lookup-value"
+leaf meta.4 2 "clo-180db91188066168"
+leaf meta.4 3 "aset"
+leaf meta.5 0 "eve.core/IEmptyableCollection"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "-empty"
+leaf meta.5 3 "eve.core/IEmptyableCollection--vs-t--empty"
+leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.6 0 "eve.core/-empty"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.core"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01-empty"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01this"
+leaf meta.6 10 "list"
+leaf meta.6 11 "merge"
+leaf meta.6 12 "vs.core/prog-h-def-meta!"
+inline eve.core/IEmptyableCollection--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

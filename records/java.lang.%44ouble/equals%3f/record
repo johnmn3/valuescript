@@ -1,0 +1,16 @@
+vs-record 1
+name java.lang.Double/equals?
+source src/java/lang/Double.vs
+span sha256:9ad32b55f876830dc51ea4a2109f4d0c1652aba843cdb7a7d3e40827a7905079 201
+inline java.lang.Double/compare-doubles
+inline java.lang.Double/equals?
+inline java.lang.Double/hashCode
+inline java.lang.Double/isInfinite
+inline java.lang.Double/parseDouble
+inline java.lang.Double/toPrecision
+inline java.lang.Number/->double
+inline java.lang.Number/d2i
+inline java.lang.Number/number-arg!
+inline java.lang.Number/wrap-bits
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

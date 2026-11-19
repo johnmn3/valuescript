@@ -1,0 +1,22 @@
+vs-record 1
+name eve.core/conj!
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8ce3dd8440274ee09649418b8cf8917393ed86275d34ac6c1d0114129d4b8b48 39
+module meta meta.wasm sha256:c37093f387f05c0af606651662c42992110fad695c756fb16a5cb603bfe0dd60 641 kind=0
+leaf meta 0 "eve.core/conj!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conj!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tcoll"
+leaf meta 10 "\x01x"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline eve.core/-conj!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,14 @@
+vs-record 1
+name java.nio.charset.Charset/-by-alias
+source src/java/nio/charset/Charset.vs
+span sha256:47e994b40d0eb27b5506f460e03e6b652c910396c5cce4295b9ded8700a36551 102
+module value value.wasm sha256:d58839f170fa00241f3f96cc04b134fbd3c44a5d6cbae84c3ffde5ecb7dd9496 682 kind=2
+leaf value 0 "java.nio.charset.Charset/-by-alias"
+leaf value 1 "clo-781a4de28318f8b5"
+leaf value 2 "vs.core/rt-kvmap-own"
+leaf value 3 "java.nio.charset.Charset/-names"
+leaf value 4 "lookup-value"
+leaf value 5 "reduce"
+leaf value 6 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

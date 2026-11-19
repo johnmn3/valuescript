@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.macros.registry/align-offset
+source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
+span sha256:b91c26b16e2e213d4744c3600d57a4842b31a0767cbf371dc66489c3b2a80340 133
+module meta meta.wasm sha256:c8adfb4ec84e7ffdbfb4b75721fe26c59ba2cfb65c9a140aac35a9648cf0e3a8 778 kind=0
+leaf meta 0 "eve.deftype-proto.macros.registry/align-offset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.macros.registry"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01align-offset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01offset"
+leaf meta 10 "\x01alignment"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

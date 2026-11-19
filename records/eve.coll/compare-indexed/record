@@ -1,0 +1,28 @@
+vs-record 1
+name eve.coll/compare-indexed
+source vendor/eve/src/eve/coll.cljc
+span sha256:72bbaf32ca04e9e81c21ccb356c1ee3b62ef7246ab570b0fcd196837e93fc208 411
+module meta meta.wasm sha256:88c219a32b5319249f32fd55dc4a45384fba2e453fcfbc7d707c5550225ead7b 838 kind=0
+leaf meta 0 "eve.coll/compare-indexed"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.coll"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compare-indexed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Compares indexed collections: by length, then element by element."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01xs"
+leaf meta 12 "\x01ys"
+leaf meta 13 "\x01len"
+leaf meta 14 "\x01n"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.core/count
+inline eve.core/nth
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

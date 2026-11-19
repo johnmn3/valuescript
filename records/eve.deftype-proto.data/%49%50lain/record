@@ -1,0 +1,78 @@
+vs-record 1
+name eve.deftype-proto.data/IPlain
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:41ec7ebe07ed988a35d1f5d0079c7b2cffc88b31842de63d7bb7261eae63a55f 241
+module value value.wasm sha256:2d7cbc69f38b5dbf6b705a673ef6e04bf3ca7365c7221ea81362871e3291ed27 417 kind=2
+module meta meta.wasm sha256:34cad7c714d6d199e97801959cc9d4a4a1cca4f1c4d8064b064bdd861b86e7c0 416 kind=0
+module meta.1 meta.1.wasm sha256:b7766f47f3d5d5e9d93cec6620bb3b43eb23c120f612b3efd838e4b35e106d6a 689 kind=0
+module meta.2 meta.2.wasm sha256:060b9fa0f3c5d06c4926130e6775e58b6e167414533bebda2bafb63179262060 675 kind=0
+module value.1 value.1.wasm sha256:5320f0b4ad38267573bbd895e33c7619a4c176990a835ebfb4c67505b32c7ac5 425 kind=2
+module meta.3 meta.3.wasm sha256:870c3facdf029639e57f3016256fdaa26602f5afaa5b8bb2399d8fac10186102 429 kind=0
+module meta.4 meta.4.wasm sha256:df0d1a9ab988feb62e23a1e5dc7729597fe08e615c6f25a5ae3b182ef8e4d465 502 kind=0
+module meta.5 meta.5.wasm sha256:4889538503e68f1741a7a2b10ff30f25b91d70fd5ffa2e8aaf2f103674459e28 480 kind=0
+module meta.6 meta.6.wasm sha256:1b1753266ea893e1e6cf98a6890d5fa24ac7468a1ef97600dafedc55c61cde46 657 kind=0
+leaf value 0 "eve.deftype-proto.data/IPlain"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/IPlain"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.deftype-proto.data/IPlain--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype-proto.data"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IPlain--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.deftype-proto.data/IPlain--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.deftype-proto.data"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IPlain--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.deftype-proto.data/IPlain--vs-t--plain"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.3 0 "eve.deftype-proto.data/IPlain--vs-t--plain"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 2 "vs.core/prog-h-def-var!"
+leaf meta.4 0 "eve.deftype-proto.data/IPlain--vs-t--plain"
+leaf meta.4 1 "lookup-value"
+leaf meta.4 2 "clo-90b8c78efb626b4f"
+leaf meta.4 3 "aset"
+leaf meta.5 0 "eve.deftype-proto.data/IPlain"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "-plain"
+leaf meta.5 3 "eve.deftype-proto.data/IPlain--vs-t--plain"
+leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.6 0 "eve.deftype-proto.data/-plain"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.deftype-proto.data"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01-plain"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01this"
+leaf meta.6 10 "list"
+leaf meta.6 11 "merge"
+leaf meta.6 12 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/IPlain--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

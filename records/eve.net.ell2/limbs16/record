@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.ell2/limbs16
+source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
+span sha256:f5472f1200ad183d847491892a3e5dbe111bd128d374ed0d9d53451d12eb7e37 93
+module meta meta.wasm sha256:e46390956fc6be6d6904a44dbb8513f695c07c42d2487f4d6bf0c19dd7baf40e 766 kind=0
+leaf meta 0 "eve.net.ell2/limbs16"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ell2"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01limbs16"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "16 limbs of a bignum below p"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

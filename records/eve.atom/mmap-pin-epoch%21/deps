@@ -1,0 +1,10 @@
+clojure.core/merge
+eve.atom/worker-slot-offset
+eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH
+eve.mem/-store-i32!
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

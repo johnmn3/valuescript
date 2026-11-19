@@ -1,0 +1,28 @@
+vs-record 1
+name eve.tally/placed-counts
+source vendor/eve/src/eve/tally.cljc
+span sha256:e59ce2cb084be68368857e3ec1e11f07b53fa674a3f066b43de2af91c718a37b 1001
+module meta meta.wasm sha256:6b311edc43d583da35a58eff9bfecd0dbd315b9e3c575636dc4d2b0ee9bc3de2 1230 kind=0
+leaf meta 0 "eve.tally/placed-counts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01placed-counts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The counts the walk would write over a freshly placed tree, computed\x0a   from its tables: {off count}. The propagation is hold!'s own shape,\x0a   minus the CASes: from the root (the slot's hold) each arrival at a\x0a   block raises its count once, and a block's edges are followed once,\x0a   when it is first reached -- and only when the block is read here (a\x0a   block held as a leaf is counted and not descended, as in hold!)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01root-off"
+leaf meta 13 "\x01blocks"
+leaf meta 14 "\x01edges"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.tally/readable?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

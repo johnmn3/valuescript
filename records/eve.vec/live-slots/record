@@ -1,0 +1,26 @@
+vs-record 1
+name eve.vec/live-slots
+source vendor/eve/src/eve/vec.cljc
+span sha256:f625ad7c2313a2f5ca41950fe0f885a3cc7c3d015c01e411317fbda42c392f72 303
+module meta meta.wasm sha256:bd48645ef4c1a827ca8725985531251e88f8afde8e67dace30e6ce1d7c8606bd 899 kind=0
+leaf meta 0 "eve.vec/live-slots"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01live-slots"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "How many slots of the trie node at shift sh, covering the elements from base,\x0a   hold live entries of a trie of toff elements."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01toff"
+leaf meta 12 "\x01base"
+leaf meta 13 "\x01sh"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

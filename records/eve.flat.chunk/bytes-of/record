@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.chunk/bytes-of
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:33eda3e8a06d7fcd6d4c2e6251fcd207f709a39c7b1f9831eadf3a00a7fad427 112
+module meta meta.wasm sha256:59240dc69b1cf380018dff90b067fec5de9c9928f9a7d7387f0837aa99c234aa 757 kind=0
+leaf meta 0 "eve.flat.chunk/bytes-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bytes-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The bytes of a flat handle (alias kept for the eve.flat API)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01h"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/chunk-bytes
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

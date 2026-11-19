@@ -1,0 +1,28 @@
+vs-record 1
+name eve.deftype-proto.alloc/node-view
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:f3ffe32dacf0f5886ba7ceeab6b3333064bb368c47b870db0c45afa0e5ab6f01 395
+module meta meta.wasm sha256:fcca5a27c396687342525943991cacca1c538c3094558e2ff901c7cabe34927f 908 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/node-view"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01node-view"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Resolve the published node at slab-off to its view, or nil when sio\x0a   is not a JvmSlabCtx under its wrappers (a foreign sio: the caller\x0a   keeps the per-word path)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/node-at
+inline eve.deftype-proto.alloc/node-ctx*
+inline eve.deftype-proto.alloc/node-heap-bytes
+inline eve.deftype-proto.alloc/node-region
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

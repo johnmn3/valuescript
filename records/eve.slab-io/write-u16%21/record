@@ -1,0 +1,24 @@
+vs-record 1
+name eve.slab-io/write-u16!
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:0fbe21f702477eb72a0c4f4a75932527fae5a6f8f7328b04c1beba31c60238a6 163
+module meta meta.wasm sha256:fa72a18f6bfbd5c15bc6ecae040b5d3416291cc4bef1eaa096566c0566cb1faf 691 kind=0
+leaf meta 0 "eve.slab-io/write-u16!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-u16!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01v"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/addr
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

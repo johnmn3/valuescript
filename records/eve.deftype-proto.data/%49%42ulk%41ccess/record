@@ -1,0 +1,111 @@
+vs-record 1
+name eve.deftype-proto.data/IBulkAccess
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:27cb080b7682cfea79b31260a7d61d14e968e136a6b0abd8e0a9ad5fc54ddf8e 435
+module value value.wasm sha256:0883999fe837719d298f49e69de43020b734505ffe7a98a608845064356006a8 422 kind=2
+module meta meta.wasm sha256:8c28c72d579fabeba196bf878a3d7a388ef0bfc9ee804d28bb9d221229389170 421 kind=0
+module meta.1 meta.1.wasm sha256:206645036ca271fc807d05a42fd31f7c02b90d0715c2eae8df85de5d67c46bd8 699 kind=0
+module meta.2 meta.2.wasm sha256:e100cdb3e3380c48d0ef222dda9596a258d58d431ddae5672e7ac7c71059404e 685 kind=0
+module value.1 value.1.wasm sha256:b415818290de36070f5684ab98244fe95656123d3473a005e8aafb46db04e72f 440 kind=2
+module meta.3 meta.3.wasm sha256:cea05d4216a108d2c06b18c079d9c652cd1ee8494ed7b2e0a326ea9fce4f3398 444 kind=0
+module meta.4 meta.4.wasm sha256:3cc9f19f48ca72c8c371259e391b0e05ff04de59804ed90640ac6f5991237d29 517 kind=0
+module meta.5 meta.5.wasm sha256:4db4a68a033803f09709930feea6aee83b7d2f69abd36007c385bec1d377c6af 510 kind=0
+module meta.6 meta.6.wasm sha256:2376f7a5bd1dd34400f14237a6b9117dff4a6b6b5956d4316eaa5695324e6491 677 kind=0
+module value.2 value.2.wasm sha256:92ef91c783a5674de0fc2c0ed1051d946a1f4f24e25ed0ab2361afb94e2d2f4b 437 kind=2
+module meta.7 meta.7.wasm sha256:94ddc5f7bdb75fc954fc09c177c533c954b14279a22e6f2aaae988ffc4bdd1db 441 kind=0
+module meta.8 meta.8.wasm sha256:7f69dbb134b5a9d038da24a1325b557afbd45b1c10a8b8221cacbc4236c112e8 514 kind=0
+module meta.9 meta.9.wasm sha256:7156008c71b8108d18059aa6139ced360019cbe13b79dc69a0dff28030243885 504 kind=0
+module meta.10 meta.10.wasm sha256:98bba910b9642b2eb0e1d20c6e2e5c6a13b2c854e10d51b1454ae2503e47f452 671 kind=0
+leaf value 0 "eve.deftype-proto.data/IBulkAccess"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/IBulkAccess"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.deftype-proto.data/IBulkAccess--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype-proto.data"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IBulkAccess--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.deftype-proto.data/IBulkAccess--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.deftype-proto.data"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IBulkAccess--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-double-array"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.3 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-double-array"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 2 "vs.core/prog-h-def-var!"
+leaf meta.4 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-double-array"
+leaf meta.4 1 "lookup-value"
+leaf meta.4 2 "clo-a9d144a9027cfda8"
+leaf meta.4 3 "aset"
+leaf meta.5 0 "eve.deftype-proto.data/IBulkAccess"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "-as-double-array"
+leaf meta.5 3 "eve.deftype-proto.data/IBulkAccess--vs-t--as-double-array"
+leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.6 0 "eve.deftype-proto.data/-as-double-array"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.deftype-proto.data"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01-as-double-array"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01this"
+leaf meta.6 10 "list"
+leaf meta.6 11 "merge"
+leaf meta.6 12 "vs.core/prog-h-def-meta!"
+leaf value.2 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-int-array"
+leaf value.2 1 "object-array"
+leaf value.2 2 "vs.core/rt-def-set!"
+leaf meta.7 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-int-array"
+leaf meta.7 1 "vs.core/rt-var-of"
+leaf meta.7 2 "vs.core/prog-h-def-var!"
+leaf meta.8 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-int-array"
+leaf meta.8 1 "lookup-value"
+leaf meta.8 2 "clo-44bbf8657530d6c3"
+leaf meta.8 3 "aset"
+leaf meta.9 0 "eve.deftype-proto.data/IBulkAccess"
+leaf meta.9 1 "lookup-value"
+leaf meta.9 2 "-as-int-array"
+leaf meta.9 3 "eve.deftype-proto.data/IBulkAccess--vs-t--as-int-array"
+leaf meta.9 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.10 0 "eve.deftype-proto.data/-as-int-array"
+leaf meta.10 1 "vs.core/rt-var-of-fn"
+leaf meta.10 2 "\x02:ns"
+leaf meta.10 3 "eve.deftype-proto.data"
+leaf meta.10 4 "vs.core/rt-ns-of"
+leaf meta.10 5 "\x02:name"
+leaf meta.10 6 "\x01-as-int-array"
+leaf meta.10 7 "vs.core/rt-kvmap-own"
+leaf meta.10 8 "\x02:arglists"
+leaf meta.10 9 "\x01this"
+leaf meta.10 10 "list"
+leaf meta.10 11 "merge"
+leaf meta.10 12 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/IBulkAccess--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

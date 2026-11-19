@@ -1,0 +1,25 @@
+vs-record 1
+name eve.retire/reach
+source vendor/eve/src/eve/retire.cljc
+span sha256:f2fa776bcd81da7379e66d7d72ebbe336d6ab83c0a984962918202c232c78293 516
+module meta meta.wasm sha256:505b6b24de6a6cfa4c25055225cf53033c77a51a2f5b04fdff2c1708e1ec4f8b 765 kind=0
+leaf meta 0 "eve.retire/reach"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.retire"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reach"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Every block the value at ptr holds, each once (eve.atom/seal)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01ptr"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.retire/u32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,22 @@
+vs-record 1
+name eve.encoding/pow10
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:dcc3b604bf35a119900a867ca95f6528e12f7dba5ac3ec0fe0fe2add227d339c 84
+module meta meta.wasm sha256:0029394055173abccf6ef468095e88f6eb3c40a669be229c14937923a7f257af 691 kind=0
+leaf meta 0 "eve.encoding/pow10"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pow10"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,33 @@
+vs-record 1
+name eve.obj.impl/write-field!
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:16af62317c44387107fb36585e97c3a187482ee25d59b421454d748b8319e824 543
+module meta meta.wasm sha256:3898a45c654700bc1b125373b15dff4bac3d45bacc4772c332333a65cfde5482 845 kind=0
+leaf meta 0 "eve.obj.impl/write-field!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-field!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Write v as a field of type t at fld-off of the block at slab-off."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "\x01fld-off"
+leaf meta 14 "\x01t"
+leaf meta 15 "\x01v"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.encoding/f32-le-bytes
+inline eve.encoding/f64-le-bytes
+inline eve.slab-io/write-bytes!
+inline eve.slab-io/write-i32!
+inline eve.slab-io/write-u16!
+inline eve.slab-io/write-u8!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

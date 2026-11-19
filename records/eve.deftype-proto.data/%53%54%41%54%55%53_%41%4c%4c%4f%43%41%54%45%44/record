@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/STATUS_ALLOCATED
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:60abae423091ba19af59b62bd0ded3e68bb300840ee19138c9ea061d8ed8a7d1 32
+module value value.wasm sha256:0d4819fcd78658b7a52461f08532b15230140c58e695b2b747f30af5ad48f602 477 kind=2
+module meta meta.wasm sha256:19b449d4484d76bfbc6ceaec90d30d4921d9407527af76312758394a592abdba 724 kind=0
+leaf value 0 "eve.deftype-proto.data/STATUS_ALLOCATED"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/STATUS_ALLOCATED"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01STATUS_ALLOCATED"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

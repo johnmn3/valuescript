@@ -1,0 +1,28 @@
+vs-record 1
+name eve.atom/persistent-atom
+source vendor/eve/src/eve/atom.cljc
+span sha256:0deaae8b4969de6b97f756bd0167a0d238106dbfc635a57a101ae947c9f46d8d 431
+module meta meta.wasm sha256:7b2fb67758aa90a8740be9cdc84e16738e41802a48bb35f63980707711eb0d88 926 kind=0
+leaf meta 0 "eve.atom/persistent-atom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01persistent-atom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Create or look up a named persistent atom in an mmap domain.\x0a     (persistent-atom ::counter 0)\x0a     (persistent-atom {:id ::counter :persistent \"./my-db\"} 0)\x0a     (persistent-atom 0)\x0a   Returns an MmapAtom."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01args"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.atom/atom-name
+inline eve.atom/lookup-or-create-mmap-atom!
+inline eve.atom/parse-persistent-atom-args
+inline eve.atom/resolve-domain
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,7 @@
+vs-record 1
+name eve.flat-io/chunk
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:4216097bc36922169b937630d8f6df8b605843bb8fbeaa6ff98238d30c75ee34 378
+module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

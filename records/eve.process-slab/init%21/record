@@ -1,0 +1,24 @@
+vs-record 1
+name eve.process-slab/init!
+source vendor/eve/adapters/slab/heap/src/eve/process_slab.cljc
+span sha256:47123bf48d800f39c5cc0910a4f789c9131eecf55b1c55153a5b812a7f376398 177
+module meta meta.wasm sha256:638e1a38a71431fb2467cfcf96a33222797728beeb94f84be7a006f8f771e7e7 858 kind=0
+leaf meta 0 "eve.process-slab/init!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.process-slab"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01init!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Ready this process's slab: alloc's heap domain needs nothing (the module\x0a   slab's init! answers a promise of its WASM upgrades). Answers nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01_opts"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

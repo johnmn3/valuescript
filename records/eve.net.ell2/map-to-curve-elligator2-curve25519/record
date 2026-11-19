@@ -1,0 +1,31 @@
+vs-record 1
+name eve.net.ell2/map-to-curve-elligator2-curve25519
+source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
+span sha256:8f247faec6f9aee1d59a010d727c4d6ce41bdd17fee9abc5d42b5cc67ec9f263 1207
+module meta meta.wasm sha256:5a16e505dd0c34b39bd1bb1373370446329e5a2ec2cedd3c224a28eb052a5453 809 kind=0
+leaf meta 0 "eve.net.ell2/map-to-curve-elligator2-curve25519"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ell2"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01map-to-curve-elligator2-curve25519"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Appendix G.2.1: (xn xd yn yd) on curve25519"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01modpow"
+leaf meta 12 "\x01u"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.net.ed25519/fadd
+inline eve.net.ed25519/fsq
+inline eve.net.ell2/cmov
+inline eve.net.ell2/fe=
+inline eve.net.ell2/fneg
+inline eve.net.ell2/fpow2523
+inline eve.net.ell2/sgn0
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,41 @@
+vs-record 1
+name eve.atom/open-mmap-domain!
+source vendor/eve/src/eve/atom.cljc
+span sha256:f3e528c8022f954bca553dabc67b0aa34ae8c0c41e1d55ca78fa3207b5bc4163 3077
+module meta meta.wasm sha256:0d34dc257c376384a88ca23da1b096931586940b6a6fdb14b8dc019af47afd80 1235 kind=0
+leaf meta 0 "eve.atom/open-mmap-domain!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01open-mmap-domain!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Create (create? true) or join the mmap domain at base-path. Returns the\x0a   domain state. The process's slabs are this domain's from here on (CLJS\x0a   slabs are module state: one mmap domain per process). A creator writes the\x0a   slabs, then the root, its magic last; a joiner opens the slabs only once\x0a   the magic is there."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01base-path"
+leaf meta 12 "\x02:keys"
+leaf meta 13 "\x02:as"
+leaf meta 14 "\x01capacities"
+leaf meta 15 "\x01lustre?"
+leaf meta 16 "\x01create?"
+leaf meta 17 "\x01opts"
+leaf meta 18 "zipmap"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+inline eve.atom/await-domain-root!
+inline eve.atom/init-domain-root!
+inline eve.atom/make-domain-state
+inline eve.atom/now-ms
+inline eve.atom/write-heartbeat!
+inline eve.deftype-proto.alloc/mmap-domain-sio!
+inline eve.journal-file/open-journal
+inline eve.process/ensure-parent-dir!
+inline eve.process/on-process-exit!
+inline eve.process/start-timer!
+inline eve.region/open-mmap-region
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

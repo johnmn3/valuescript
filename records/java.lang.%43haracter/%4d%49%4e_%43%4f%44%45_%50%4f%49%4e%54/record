@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Character/MIN_CODE_POINT
+source src/java/lang/Character.vs
+span sha256:120f5b9bb257d98dd62f7434813591b35f98854e1da16853967c38aa39818b31 22
+module value value.wasm sha256:c735b67f59cf356902053b8087d57210031f7799dcd2d4f27d9fdde479f16bcf 472 kind=2
+leaf value 0 "java.lang.Character/MIN_CODE_POINT"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,28 @@
+vs-record 1
+name eve.atom/pin-epoch!
+source vendor/eve/src/eve/atom.cljc
+span sha256:dcf5d958cd0fceb88f189b35255d756d0d75d58561d4e8a9754b2cdbc3cad9dd 379
+module meta meta.wasm sha256:8a268fc4e61eb2245fcfa1f0acccabeeafda20347c98eaaa4ab50c88bf821425 833 kind=0
+leaf meta 0 "eve.atom/pin-epoch!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pin-epoch!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:keys"
+leaf meta 10 "\x01root-r"
+leaf meta 11 "\x01slot-idx"
+leaf meta 12 "\x01pins"
+leaf meta 13 "\x01pin-lock"
+leaf meta 14 "zipmap"
+leaf meta 15 "\x01epoch"
+leaf meta 16 "\x02:private"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.host/lock!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

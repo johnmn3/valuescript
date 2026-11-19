@@ -1,0 +1,23 @@
+vs-record 1
+name eve.obj.impl/obj-hash
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:4eeea032a02b92ae73a08049d9c07fbc93091ec986c58e28a7c6f1404007de5a 153
+module meta meta.wasm sha256:916d0c809ba0cc54961ea0fd5921395041ffb5bb4a155181cb0a9a3f1ff3eb99 697 kind=0
+leaf meta 0 "eve.obj.impl/obj-hash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01obj-hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01o"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.obj.impl/-obj-parts
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

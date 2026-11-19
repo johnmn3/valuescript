@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/ATOM_SLOT_SIZE
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:9ec753b39c03d7adebd104010d84c0c6cecf77920f477ee59456352172d8c8a3 30
+module value value.wasm sha256:aa0b919261ac33bd3db06f594e517577af4ad967997ebe3796a0515e10c90aae 475 kind=2
+module meta meta.wasm sha256:09554c3b5fea35d711fc9d22bd663e00b5282bdc18f4ea7448ae401182430377 720 kind=0
+leaf value 0 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ATOM_SLOT_SIZE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

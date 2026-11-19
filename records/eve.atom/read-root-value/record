@@ -1,0 +1,29 @@
+vs-record 1
+name eve.atom/read-root-value
+source vendor/eve/src/eve/atom.cljc
+span sha256:cbf220491c1a1b07bba460a9ecd2ed9394b89203339b6d576df2749a1dffb4f1 482
+module meta meta.wasm sha256:03aac314106acc8d432d0159cadbd13b4a265d770e9129ad099bebfdb5656485 830 kind=0
+leaf meta 0 "eve.atom/read-root-value"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-root-value"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The slab-backed value at ptr, read through sio. The caller pins."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01ptr"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.atom/live-ptr?
+inline eve.deftype-proto.alloc/read-header-tag
+inline eve.deftype-proto.alloc/scalar-block->value
+inline eve.deftype-proto.serialize/get-header-constructor
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

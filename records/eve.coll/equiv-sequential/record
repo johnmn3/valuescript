@@ -1,0 +1,30 @@
+vs-record 1
+name eve.coll/equiv-sequential
+source vendor/eve/src/eve/coll.cljc
+span sha256:7a89442c16789127105c5018b7d2fe274307642130aaed1665e45f6cbb105e6a 444
+module meta meta.wasm sha256:5960d93078320e0b2b2a21dd2fb83df30baf1bae344b9f9d1ad55c93945d31c7 786 kind=0
+leaf meta 0 "eve.coll/equiv-sequential"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.coll"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01equiv-sequential"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Assumes x is sequential. Returns true if x equals y, otherwise false."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01y"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.core/count
+inline eve.core/counted?
+inline eve.core/first
+inline eve.core/next
+inline eve.core/seq
+inline eve.core/sequential?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

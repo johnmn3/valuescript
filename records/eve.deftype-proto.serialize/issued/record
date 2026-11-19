@@ -1,0 +1,24 @@
+vs-record 1
+name eve.deftype-proto.serialize/issued
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:77345e942ff407729ce17e0324ecb6d308fd56b1aa8d3fd8216c85a135dd0b14 92
+module meta meta.wasm sha256:9318ccaa50eeeff9b486c2586aa05ce8fc5a7e31322306a690743d0293178d52 758 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/issued"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01issued"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01ih"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,31 @@
+vs-record 1
+name eve.atom/plain-deref
+source vendor/eve/src/eve/atom.cljc
+span sha256:01b508cbbcfaf933d7b83cf817a32b2cfa66b7f0fa3743487baa3dd4df942759 1518
+module meta meta.wasm sha256:0680a9ffccfd7746e02ec808eae8afb3cfe3fc12238b82a944bd3d8a2345a155 1864 kind=0
+leaf meta 0 "eve.atom/plain-deref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01plain-deref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The atom's value as plain data (d/eve->clj), read under a pinned epoch.\x0a   Slab-backed wrappers must not escape: the epoch is unpinned on return.\x0a   The freeze load is ensured BEFORE the pin, in flat-deref's order:\x0a   a value embedding frozen subtrees decodes through the serialize\x0a   registry, whose 0x20 constructor eve.flat.freeze registers at\x0a   load, and inside the pin that load cannot run on every host \xe2\x80\x94\x0a   measured on bb-source, where SCI's namespace load fails under\x0a   the pinned epoch / lock-only region context and the codec's own\x0a   lazy resolver answers nil there, so a freeze-less process's\x0a   plain deref threw \"no constructor registered\" even though the\x0a   identical resolve succeeds at top level and in a bare decode\x0a   (tag-32 verification narrowing, 2026-11-16). deref-deliver is\x0a   this file's existing ensure; its value is not used here \xe2\x80\x94 plain\x0a   data is this path's contract \xe2\x80\x94 and with freeze absent it caches\x0a   ::none and this path behaves exactly as before."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x02:as"
+leaf meta 13 "\x01root-r"
+leaf meta 14 "\x01sio"
+leaf meta 15 "\x01ds"
+leaf meta 16 "zipmap"
+leaf meta 17 "\x01atom-slot-idx"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline eve.atom/refresh-slabs!
+inline eve.mem/-load-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

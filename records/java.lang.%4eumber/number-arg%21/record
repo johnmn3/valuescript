@@ -1,0 +1,7 @@
+vs-record 1
+name java.lang.Number/number-arg!
+source src/java/lang/Number.vs
+span sha256:b3fe12c3886c7256c0bf04a7644e43af9ca3194cbe0efeb17c7fabd47ee2f6b4 141
+inline java.lang.Number/wrap-bits
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

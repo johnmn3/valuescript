@@ -1,0 +1,9 @@
+clojure.core/merge
+eve.crypto/modpow
+eve.net.portable-crypto/ed25519-map-to-point
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

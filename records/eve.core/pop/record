@@ -1,0 +1,21 @@
+vs-record 1
+name eve.core/pop
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:22357fd32fedbb1459aaa60a0bf8a8dc35936ee0b62cbc9635782d3b546e2046 29
+module meta meta.wasm sha256:2be94038a7b53c233f81b195e150f2c9ebc7c2ba20daec5a5af58357a311e299 620 kind=0
+leaf meta 0 "eve.core/pop"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pop"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.core/-pop
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,10 @@
+clojure.core/merge
+eve.deftype-proto.serialize/PROCESS_PRIVATE_KIND_MIN
+list
+vs.core/num-ge
+vs.core/num-int
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

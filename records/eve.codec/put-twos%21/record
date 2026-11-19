@@ -1,0 +1,27 @@
+vs-record 1
+name eve.codec/put-twos!
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:7b1ef3fbce18d69b352fb3b680e3755960c6e9b40347c2ef7ee3860d014e4308 221
+module meta meta.wasm sha256:d4ace32f39034863e33bef85a9130e33ce90fc7a32ce7152a94f592f358b363a 844 kind=0
+leaf meta 0 "eve.codec/put-twos!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01put-twos!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Write [len:u32LE][bs] (bs 0..255 each) into b at pos; the position after."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01pos"
+leaf meta 13 "\x01bs"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.codec/put-i32-le!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

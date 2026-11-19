@@ -1,0 +1,34 @@
+vs-record 1
+name eve.flat.chunk/build-chunk
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:fea92458042cccfd5fbe77fe9ab9b09ebdc6538d27a70205ecd5fe32c50f4b37 3521
+module meta meta.wasm sha256:fc78abfbafb65e5664061f0a02741328bdc38cd17cd1fed6e804a210d6e1d7c5 1676 kind=0
+leaf meta 0 "eve.flat.chunk/build-chunk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01build-chunk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "rep -> the chunk's bytes, per FORMAT-V1 \xc2\xa72. Width attempt u16, then\x0a   u32 (the WIDE flag) when the padded total passes the target.\x0a   Every chunk carries the root recipe (R12): flag bit 1 and a\x0a   40-byte slot after the header \xe2\x80\x94 [hasheq i32][digest 32 bytes]\x0a   [pad] \xe2\x80\x94 hq an explicit hasheq when a caller insists on one;\x0a   normally nil, and the slot's hasheq is latched from the\x0a   finished chunk's own walk (node-hasheq*), NEVER from the\x0a   source object's host hash: a recipe must be a function of\x0a   the chunk's content alone, or a repack of the same value in\x0a   another representation (a twin sister, a generic record)\x0a   latches a different word and byte-identity \xe2\x80\x94 and hash\x0a   equality across representations \xe2\x80\x94 breaks. The digest is\x0a   computed over the finished chunk the same way. The tables\x0a   are offset-addressed, so a reader that predates recipes\x0a   skips the slot."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01rep"
+leaf meta 13 "\x01hq"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/buf-chunk
+inline eve.flat-io/buf-patch-u32
+inline eve.flat-io/buf-pos
+inline eve.flat-io/buf-seek
+inline eve.flat-io/buf-u16
+inline eve.flat-io/buf-u32
+inline eve.flat-io/buf-u8
+inline eve.flat.chunk/write-symtab!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,25 @@
+vs-record 1
+name eve.obj.impl/column-of
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:a46ec3b976c1fccf5a4706647cf76c05de902e444e08f7b87d140683b90c24a9 125
+module meta meta.wasm sha256:8b4740d09db6df828280274058f2a41537e5c9146b2ab75930248c1c0531007b 753 kind=0
+leaf meta 0 "eve.obj.impl/column-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01column-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The eve-array column of field k, or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01k"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.obj.impl/-obj-array-parts
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

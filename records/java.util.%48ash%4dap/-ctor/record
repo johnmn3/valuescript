@@ -1,0 +1,6 @@
+vs-record 1
+name java.util.HashMap/-ctor
+source src/java/util/HashMap.vs
+span sha256:129d8cd0c771d678c1b9c225241b579ec0fe364283266dc7a4805248af130105 189
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

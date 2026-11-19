@@ -1,0 +1,9 @@
+vs-record 1
+name eve.flat.sister/__form3
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:79cb05721ce0aec776e09203fbdeddd3fc0ca39045f05681ffbf5e070d1e8b00 41
+module clo-a06c1fcad04d8cd3 clo-a06c1fcad04d8cd3.wasm sha256:dbe4f03af994bf7fc09f7dc73557194219ac08f9d567fe5676a098ba64a0dd5e 459 kind=1 cid=clo-a06c1fcad04d8cd3 capc=0 argc=0
+leaf clo-a06c1fcad04d8cd3 0 "vs.core/rt-kvmap-own"
+leaf clo-a06c1fcad04d8cd3 1 "atom"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

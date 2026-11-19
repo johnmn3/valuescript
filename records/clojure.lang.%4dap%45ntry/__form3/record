@@ -1,0 +1,15 @@
+vs-record 1
+name clojure.lang.MapEntry/__form3
+source src/clojure/lang/MapEntry.vs
+span sha256:f3984eb0589f36a949ae52566b97521a7f7b239907e4dbf9a790a829571eb89e 144
+module meta meta.wasm sha256:666b611fd847643cf651133b33ec318c802efa097f562ef0f9c624c2bf8f2ac2 574 kind=0
+leaf meta 0 "clojure.lang.MapEntry"
+leaf meta 1 "\x02:super"
+leaf meta 2 "clojure.lang.AMapEntry"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-e438b35ad5697cbc"
+leaf meta 6 "vs.core/rt-kvmap-own"
+leaf meta 7 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,21 @@
+vs-record 1
+name eve.thread-host/error-data
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:161d8b4608799254cf9c16e3adfae351259345cbc9f210f6a39c98495ea1b90c 37
+module meta meta.wasm sha256:0942dee4c5fafa50b4c7dfe5a3f2090b5be33bf312827fad8e8a65f361e1bc9c 648 kind=0
+leaf meta 0 "eve.thread-host/error-data"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01error-data"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.thread-host/error-data*
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

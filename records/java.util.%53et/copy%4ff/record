@@ -1,0 +1,6 @@
+vs-record 1
+name java.util.Set/copyOf
+source src/java/util/Set.vs
+span sha256:c32a7639c00f504396e2213296252160b10bdcf8c9e50f549fb5bcc65ff47f2f 111
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

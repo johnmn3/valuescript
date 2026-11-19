@@ -1,0 +1,23 @@
+vs-record 1
+name eve.flat.chunk/open
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c36ed42d205f076b5d6c55a706cd4a27ef30bf084b0980fbc5417d467c58b7c1 226
+module meta meta.wasm sha256:188ed7ef09a13c5b3845cdd7ac4041543dbd5794eaf4066a8b9f37aaa2d93793 815 kind=0
+leaf meta 0 "eve.flat.chunk/open"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01open"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The handle reading the packed chunk in bs \xe2\x80\x94 the trusted door of\x0a   FORMAT-V1 \xc2\xa710: the header is checked, the nodes are not."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

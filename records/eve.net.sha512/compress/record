@@ -1,0 +1,23 @@
+vs-record 1
+name eve.net.sha512/compress
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
+span sha256:716434914d310ca9c24c12016596de5cbea261baff05f3d4ba0eaf3484710fa5 612
+module meta meta.wasm sha256:00de2b1d0f246a5d468a2fa30835fb2ec11847e4decebcea51bda5762501e809 719 kind=0
+leaf meta 0 "eve.net.sha512/compress"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha512"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compress"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x01w"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

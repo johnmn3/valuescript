@@ -1,0 +1,28 @@
+vs-record 1
+name eve.set/collect-member-path-diff-offsets
+source vendor/eve/src/eve/set.cljc
+span sha256:0be367365d735298b83790b3660f1fd3530fe388a7abf6e6af68360d25066ec5 1487
+module meta meta.wasm sha256:dfe72d85177114cfa5ae6ef955b934a2fb5b8447e0f7a25d75226b38b20eb3df 1226 kind=0
+leaf meta 0 "eve.set/collect-member-path-diff-offsets"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-member-path-diff-offsets"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The blocks set old-set holds that new-set does not, when new-set is old-set\x0a   with one member written (a conj or a disj of v): a one-member write\x0a   path-copies only the nodes on that member's hash path \xe2\x80\x94 a slot split, a\x0a   collapse and a collision node all sit on it \xe2\x80\x94 so the two paths are stepped\x0a   together to the first node they share; and the old header. Depth reads,\x0a   where the full walk reads every child slot of each node on the path."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01old-set"
+leaf meta 12 "\x01new-set"
+leaf meta 13 "\x01v"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.set/serialize-val-bytes
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

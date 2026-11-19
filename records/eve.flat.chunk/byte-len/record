@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.chunk/byte-len
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:3b11c2d4350286fbbfff462f60950518480fba6312ef2de51c6bac44b0ceb8b5 462
+module meta meta.wasm sha256:bb33d874b4cc308d91eb24ec510ea06519e38eb5e7ea0acd9ad24d2e89a7eae0 1152 kind=0
+leaf meta 0 "eve.flat.chunk/byte-len"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01byte-len"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The length of a host byte array (a Uint8Array on ClojureScript, whose\x0a   alength is its .length). The ^bytes hint is load-bearing, not style:\x0a   unhinted, this call went reflective under the bb launcher's SCI\x0a   (RT.alength(byte[]) has no GraalVM registration there \xe2\x80\x94\x0a   MissingReflectionRegistrationError, measured in the\x0a   cohost-media demo, 2026-11-16). atom.cljc's digest loop hints\x0a   the same way."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

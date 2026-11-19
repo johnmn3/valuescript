@@ -1,0 +1,30 @@
+vs-record 1
+name eve.atom/read-pinned
+source vendor/eve/src/eve/atom.cljc
+span sha256:0b35bcbcf24ca5a6f97cacdd0eeb9383a7cc63c6dd7f57917e3ca2a76dfc3f0c 728
+module meta meta.wasm sha256:4b8dc848746c54fa988344593d90ed82821e7f9f6ed189305cbb37059ee0c72f 1035 kind=0
+leaf meta 0 "eve.atom/read-pinned"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-pinned"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Bounded slab-backed access to one atom: (f value & args) with the atom's\x0a   value as the lazy slab-backed Eve value, read under this thread's pinned\x0a   epoch, which is unpinned when f returns \xe2\x80\x94 f's result must not keep the\x0a   value. eve's own reads use it; a program reads with eve.alpha/$."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01&"
+leaf meta 14 "\x01args"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.atom/-atom-slot-idx
+inline eve.atom/atom-domain-state
+inline eve.atom/refresh-slabs!
+inline eve.mem/-load-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,27 @@
+vs-record 1
+name eve.obj/cas!
+source vendor/eve/src/eve/obj.cljc
+span sha256:d2ec0583f12b679c17571be6f3cc1da21f58155808ad44e3ddc22bc3002188b5 278
+module meta meta.wasm sha256:5fbb6b7ea8e5312722d76ec0927d053ec258c70ae8c336d10c6f60f73ae6c5cb 816 kind=0
+leaf meta 0 "eve.obj/cas!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cas!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Compare-and-swap on an int32/uint32/obj/array field. Returns true if successful."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01o"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01expected"
+leaf meta 14 "\x01new-val"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.obj/update-i32-field!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

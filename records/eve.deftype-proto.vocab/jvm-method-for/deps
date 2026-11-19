@@ -1,0 +1,17 @@
+clojure.core/get
+clojure.core/merge
+clojure.core/seq-to-map-for-destructuring
+clojure.core/seq?
+eve.deftype-proto.proto-map/cljs->jvm
+get
+get-in
+list
+map?
+vector?
+vs.core/char-count
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core

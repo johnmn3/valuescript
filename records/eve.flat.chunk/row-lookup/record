@@ -1,0 +1,28 @@
+vs-record 1
+name eve.flat.chunk/row-lookup
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:9889de0b865e99241926c895598462149effc2c2c68d3b1aa00da48e8c6d9e15 206
+module meta meta.wasm sha256:9c48775d90c46d9e9db840e80960ec4b68fff61c8d4a455a664f5083069bc861 779 kind=0
+leaf meta 0 "eve.flat.chunk/row-lookup"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01row-lookup"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "\x01boff"
+leaf meta 11 "\x01row"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01nf"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/batch-parts
+inline eve.flat.chunk/shape-index
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

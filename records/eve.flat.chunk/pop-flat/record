@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.chunk/pop-flat
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:f7bcc4d218f59ef83f4896ff573312a24b8079f8a669351d9b81096820954ee7 1134
+module meta meta.wasm sha256:dd72778456ac4540e43c080bceb2cafccfb06d496b580e5c634691588a034c05 642 kind=0
+leaf meta 0 "eve.flat.chunk/pop-flat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pop-flat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/handle-ctx
+inline eve.flat.chunk/handle-off
+inline eve.flat.chunk/repack
+inline eve.flat.chunk/tag-at
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

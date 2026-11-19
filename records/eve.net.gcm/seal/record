@@ -1,0 +1,29 @@
+vs-record 1
+name eve.net.gcm/seal
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:a6380f1e18b57018ac318987a06d397c38b0292b47c508f6634a2510024290be 249
+module meta meta.wasm sha256:ef584c8f0d9cb6cd656cc3c413c1addb4782e68f65641d73ca42dc9014d660c1 794 kind=0
+leaf meta 0 "eve.net.gcm/seal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.gcm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "AES-256-GCM: ciphertext \xe2\x80\x96 16-byte tag"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctr"
+leaf meta 12 "\x01key"
+leaf meta 13 "\x01iv"
+leaf meta 14 "\x01aad"
+leaf meta 15 "\x01pt"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.net.gcm/setup
+inline eve.net.gcm/tag
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

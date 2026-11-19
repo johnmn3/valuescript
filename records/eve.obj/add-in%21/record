@@ -1,0 +1,24 @@
+vs-record 1
+name eve.obj/add-in!
+source vendor/eve/src/eve/obj.cljc
+span sha256:ab777f45ccc3deed731cbc5ffbf52638f2add2d2ec1ec5a7858999f70da7971f 73
+module meta meta.wasm sha256:2f06aed463d5670030f967ec3d5afe8591e7a52e0a8595a0da0203b9063ef805 692 kind=0
+leaf meta 0 "eve.obj/add-in!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01add-in!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01arr"
+leaf meta 10 "\x01idx"
+leaf meta 11 "\x01k"
+leaf meta 12 "\x01delta"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.obj/column!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

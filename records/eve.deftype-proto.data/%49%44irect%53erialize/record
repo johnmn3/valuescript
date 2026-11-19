@@ -1,0 +1,78 @@
+vs-record 1
+name eve.deftype-proto.data/IDirectSerialize
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:9008303b9a64ce61dba41b19e9b8ce9e4aa90a825fc375c22e03ac3c75e757ec 59
+module value value.wasm sha256:c4d4d191ba2b4e76a11aeeba080bc010b84335fb093145f2b667395f58c05597 427 kind=2
+module meta meta.wasm sha256:4e7c1f36a6327bd254388e13ec713f52036b4bda1bb56d9575ed6431873814d3 426 kind=0
+module meta.1 meta.1.wasm sha256:74b2a6f501cd7c122688cef677e0bd96d896820b2b88ff7e50ae128fac5defc3 709 kind=0
+module meta.2 meta.2.wasm sha256:c855cbae7aacba70ba9c49da5a6799d49fced34a51d2820647400947022780de 695 kind=0
+module value.1 value.1.wasm sha256:f959f8551c669f103bda6d85d0073aade3b0531d5bd6f5c337c1287d9a63385b 446 kind=2
+module meta.3 meta.3.wasm sha256:0e2f2df7bc2b4aa77f5ce171b549d2c1d5b268ab8da1b544cc8af2e3f9d6f0d5 450 kind=0
+module meta.4 meta.4.wasm sha256:35268e4d7d5c1f090cf2db65588e107ab609be54e895a36463f74cb94292222b 523 kind=0
+module meta.5 meta.5.wasm sha256:f97dabbeae3fb38b944a46c3b492e55aa3fa50caf26cdf31dccfc1f8bda5e25a 522 kind=0
+module meta.6 meta.6.wasm sha256:1baac75d5422b72cb541861cd71aa086fb49b4b8a359fea58be1461c0da93789 679 kind=0
+leaf value 0 "eve.deftype-proto.data/IDirectSerialize"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/IDirectSerialize"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.deftype-proto.data/IDirectSerialize--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype-proto.data"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IDirectSerialize--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.deftype-proto.data/IDirectSerialize--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.deftype-proto.data"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IDirectSerialize--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.3 0 "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 2 "vs.core/prog-h-def-var!"
+leaf meta.4 0 "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize"
+leaf meta.4 1 "lookup-value"
+leaf meta.4 2 "clo-c6924e0573e1077f"
+leaf meta.4 3 "aset"
+leaf meta.5 0 "eve.deftype-proto.data/IDirectSerialize"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "-direct-serialize"
+leaf meta.5 3 "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize"
+leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.6 0 "eve.deftype-proto.data/-direct-serialize"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.deftype-proto.data"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01-direct-serialize"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01this"
+leaf meta.6 10 "list"
+leaf meta.6 11 "merge"
+leaf meta.6 12 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/IDirectSerialize--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

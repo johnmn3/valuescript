@@ -1,0 +1,28 @@
+vs-record 1
+name eve.retire/slots
+source vendor/eve/src/eve/retire.cljc
+span sha256:cb6a15428cc8e6254117aa66f41d5d550117211ba2fade936b90a335b807472e 269
+module meta meta.wasm sha256:d512445fd9cd7a79ae3591a10106c039ddf94cea326b017030efc91eec5df29f 852 kind=0
+leaf meta 0 "eve.retire/slots"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.retire"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slots"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Positions 0..n-1 of a 32-slot node at off, each not NIL as kind (f i)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01f"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/read-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

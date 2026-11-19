@@ -1,0 +1,26 @@
+vs-record 1
+name eve.codec/bigint->eve-bytes
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:488d1bfe5eaaceed0db500f656649da2870f4a7d7841a013dd202ab26507d4c0 224
+module meta meta.wasm sha256:054dbeca2c4407685a9b4cf4449edb680d85d635d2ef4a00b24e8e582f43785b 828 kind=0
+leaf meta 0 "eve.codec/bigint->eve-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bigint->eve-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "BIGINT: [0xEE][0xDB][0x16][len:u32LE][two's complement, big-endian, minimal]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.codec/tagged
+inline eve.encoding/integer->twos
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

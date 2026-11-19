@@ -1,0 +1,38 @@
+vs-record 1
+name eve.codec/eve-bytes->value
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:32e90941268656c9e2bcceafd53f9c56427f8fb0cca12242b214cbc9987481d2 7861
+module meta meta.wasm sha256:f68072046e68f5ba558ad931740d17b7ad5b6ef45202158d3a4302ef10dcfb4d 1414 kind=0
+leaf meta 0 "eve.codec/eve-bytes->value"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-bytes->value"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Decode an EVE-format byte array into a Clojure value.\x0a\x0a   1-arity [b]: primitives only.\x0a     Handles: nil (0-byte array), boolean, long (int32/int64), double (float64),\x0a     String, Keyword, Symbol, java.util.Date, java.util.UUID.\x0a     Throws UnsupportedOperationException for SAB pointer tags (0x10\xe2\x80\x930x13).\x0a\x0a   3-arity [b sio coll-factory]: also handles collection types.\x0a     sio          \xe2\x80\x94 ISlabIO context (e.g. JvmSlabCtx from alloc/make-jvm-slab-ctx)\x0a     coll-factory \xe2\x80\x94 (fn [tag sio slab-offset] \xe2\x86\x92 collection)\x0a                     tag 0x10 \xe2\x86\x92 EveHashMap, 0x11 \xe2\x86\x92 EveHashSet,\x0a                     0x12 \xe2\x86\x92 SabVec,        0x13 \xe2\x86\x92 SabList"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01sio"
+leaf meta 13 "\x01coll-factory"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.codec/read-f64-le
+inline eve.codec/read-i32-le
+inline eve.codec/read-i64-le
+inline eve.codec/read-u32-le
+inline eve.codec/read-u8
+inline eve.codec/read-utf8
+inline eve.deftype-proto.serialize/get-type-constructor
+inline eve.deftype-proto.serialize/handle->ref
+inline eve.deftype-proto.serialize/read-value-block
+inline eve.encoding/make-bigdec
+inline eve.encoding/make-ratio
+inline eve.encoding/ms->date
+inline eve.encoding/unsupported
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

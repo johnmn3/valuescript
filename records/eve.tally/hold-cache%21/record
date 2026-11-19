@@ -1,0 +1,27 @@
+vs-record 1
+name eve.tally/hold-cache!
+source vendor/eve/src/eve/tally.cljc
+span sha256:f3fd084ddaa9e895a3f725a93d770075402cde58798fcd8a1a196d7ea21c67db 749
+module meta meta.wasm sha256:74e62307affba01cb9ea46f6d4492f9fbc5f9626ad9896a311555614d09c42ea 1312 kind=0
+leaf meta 0 "eve.tally/hold-cache!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hold-cache!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A digest-cache side block was just stamped onto the root header at hdr\x0a   (eve.digest): when hdr is already counted (a holder took it), the root\x0a   holds its cache from now \xe2\x80\x94 one hold here. When hdr is not counted yet,\x0a   nothing is held: the publish walk that counts hdr reads its references\x0a   then, and the stamped cache is among them (refs). A stamp racing that\x0a   walk can in the worst interleaving hold the cache twice or not at all \xe2\x80\x94\x0a   a bounded 48-byte leak, never a use-after-free: a drop of an unheld\x0a   block is a no-op, and a doubly-held cache simply stays."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01hdr"
+leaf meta 13 "\x01cache-off"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/desc-of
+inline eve.tally/flags
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

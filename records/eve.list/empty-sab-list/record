@@ -1,0 +1,15 @@
+vs-record 1
+name eve.list/empty-sab-list
+source vendor/eve/src/eve/list.cljc
+span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
+module value value.wasm sha256:c5db9e3ca28fd03726e6d5bb309b57c51be7321af2bbd23e2b41d9b8b46672ae 507 kind=2
+module meta meta.wasm sha256:20cac795537546639474c8fea489c6e0a5472defe64bae7be568055f89566645 488 kind=0
+leaf value 0 "eve.list/empty-sab-list"
+leaf value 1 "eve.list/empty-list"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.list/empty-sab-list"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

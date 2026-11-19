@@ -1,0 +1,25 @@
+vs-record 1
+name eve.slab-io/sync-record!
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:8535f8a35134459f058e94468d08ced2ee0da0c64ae9fcf844a81c696d447de0 391
+module meta meta.wasm sha256:a010ffdd36ec604a4b4c545a5ccf94c9e1e6c04a2bc85b820df76158771f3cb6 825 kind=0
+leaf meta 0 "eve.slab-io/sync-record!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sync-record!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the record h from ctx's regions, data offsets and block sizes"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01h"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

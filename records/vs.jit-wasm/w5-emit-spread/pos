@@ -2,7 +2,7 @@
 vs-pos 1 relative
 345 2 2 14 2 33 vs.jit-wasm/ir-call-argc
 515 2 2 3 14 24
-517 2 -31 11 -21 26 vs.jit-wasm/w5-spread-off
+517 2 3 14 3 39 vs.jit-wasm/w5-spread-off
 653 2 2 3 14 24
 655 2 4 9 4 19
 689 2 4 5 14 23

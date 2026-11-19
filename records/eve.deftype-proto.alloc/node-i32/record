@@ -1,0 +1,32 @@
+vs-record 1
+name eve.deftype-proto.alloc/node-i32
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:018a8475887c467110de0c0f0c02338564e171ae10be069dae5de7e48cb17681 544
+module meta meta.wasm sha256:c3221791318e16ee38494dbc169f498830c8ce6e69c10b5283e207cde6b31edc 846 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/node-i32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01node-i32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The little-endian i32 at slab-off + field-off (any alignment) of a published node."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "\x01field-off"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/-sio-read-i32
+inline eve.deftype-proto.alloc/bytes-i32
+inline eve.deftype-proto.alloc/node-at
+inline eve.deftype-proto.alloc/node-ctx*
+inline eve.deftype-proto.alloc/node-heap-bytes
+inline eve.deftype-proto.alloc/node-region
+inline eve.mem/-plain-load-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

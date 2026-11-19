@@ -1,0 +1,23 @@
+vs-record 1
+name eve.atom/mark-stale-workers!
+source vendor/eve/src/eve/atom.cljc
+span sha256:a4ac1c7ef83a4d460cc0a441f266af59b65988e51df6a1602a9310def844a417 401
+module meta meta.wasm sha256:6533666b77446e2e2ecb79d47d34d4e693d447dfbcdd87b3a45add8dd961899b 654 kind=0
+leaf meta 0 "eve.atom/mark-stale-workers!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mark-stale-workers!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.atom/heartbeat-stale?
+inline eve.atom/worker-slot-offset
+inline eve.mem/-load-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

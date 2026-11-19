@@ -1,0 +1,22 @@
+vs-record 1
+name eve.set/->transient-set
+source vendor/eve/src/eve/set.cljc
+span sha256:1dcb34035d2102b7b7ee2b8c2bcd009f6269d56da47b75b530f7baa345f169df 25
+module value value.wasm sha256:8a1776d3a143b7763ba402435f0f0653f24ab36c127fbd0ed528620a92117b18 397 kind=2
+module meta meta.wasm sha256:d59e678c330844d3ebc9767c7829431a3f16f6084e2d5dd05f25e02251093307 620 kind=0
+leaf value 0 "eve.set/->transient-set"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.set/->transient-set"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01->transient-set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

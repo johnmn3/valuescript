@@ -1,0 +1,23 @@
+vs-record 1
+name eve.digest/ptr-word
+source vendor/eve/src/eve/digest.cljc
+span sha256:7be418c06085c5104db0cea21c306119f3e9245ce3ae9ff94d9b3c55dd12d20a 87
+module meta meta.wasm sha256:5ff981d814b10ffa2aea59ef5781865bbe0b8cb5e6e3dbe32a82c716a2203180 695 kind=0
+leaf meta 0 "eve.digest/ptr-word"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ptr-word"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01row"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/region-load-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

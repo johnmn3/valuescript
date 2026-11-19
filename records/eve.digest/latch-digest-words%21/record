@@ -1,0 +1,27 @@
+vs-record 1
+name eve.digest/latch-digest-words!
+source vendor/eve/src/eve/digest.cljc
+span sha256:0681cd1fa3cfb24d4a0fcc92d41e1a5675a48fa90cae7bf15ff5b1e45cee2b84 855
+module meta meta.wasm sha256:dc3d3bcab1ccd4e40cf848e2b377e604c5131d0d2c517fdaa56c888c865877d8 1207 kind=0
+leaf meta 0 "eve.digest/latch-digest-words!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01latch-digest-words!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Stamp a root's digest from words computed elsewhere \xe2\x80\x94 a stream\x0a   receiver that was shipped the sender's digest for this root. The\x0a   side block is allocated if needed and the words are latched under\x0a   the same write-once discipline as a locally computed digest.\x0a   Answers true when the root's latched digest is these words\x0a   afterwards; already-latched words are never rewritten \xe2\x80\x94 a\x0a   mismatch answers false and leaves the latched words standing."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01hdr"
+leaf meta 13 "\x01words"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.digest/latch!
+inline eve.digest/latched?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

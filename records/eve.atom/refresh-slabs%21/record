@@ -1,0 +1,25 @@
+vs-record 1
+name eve.atom/refresh-slabs!
+source vendor/eve/src/eve/atom.cljc
+span sha256:d0f7ab69bbda4a31b344e965e80588a14ff1ce9568ab3d1391584af7abf832b0 88
+module meta meta.wasm sha256:52c60c0947f98038cf32b0a997c1c83db1e271dcec69fdbc49075a0403eb5604 777 kind=0
+leaf meta 0 "eve.atom/refresh-slabs!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01refresh-slabs!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:keys"
+leaf meta 10 "\x01base-path"
+leaf meta 11 "\x01sio"
+leaf meta 12 "zipmap"
+leaf meta 13 "\x02:private"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/refresh!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

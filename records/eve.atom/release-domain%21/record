@@ -1,0 +1,27 @@
+vs-record 1
+name eve.atom/release-domain!
+source vendor/eve/src/eve/atom.cljc
+span sha256:6198ded904e22f7616898b8fbf0416831c9ff646820fa7487242e5cb8c85bd97 746
+module meta meta.wasm sha256:4a839ce10032dc31c2a4de6bc90af9bcd2a258354fb06b394a739828385ef741 704 kind=0
+leaf meta 0 "eve.atom/release-domain!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01release-domain!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ds"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.atom/journal-checkpoint!
+inline eve.atom/journal-close!
+inline eve.atom/mmap-release-slot!
+inline eve.deftype-proto.alloc/release-domain-sio!
+inline eve.process/stop-timer!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.bytes/from-b64
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:35f8b51d569bd72877aa0dde4796b77f483354fc5d7f381f2b7b6b3547e6fb57 257
+module meta meta.wasm sha256:36f43698ff1e456662667eb552f53ca49667db88b9e2e3f6d16281eb558045eb 867 kind=0
+leaf meta 0 "eve.net.bytes/from-b64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01from-b64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the bytes of base64 text (characters outside the alphabet \xe2\x80\x94 padding, line breaks \xe2\x80\x94 are skipped; the host's\x0a   eve.encoding plug when it has one, else from-b64-portable)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.net.bytes/from-b64-portable
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

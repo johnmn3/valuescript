@@ -1,0 +1,22 @@
+vs-record 1
+name eve.tally/CMAX
+source vendor/eve/src/eve/tally.cljc
+span sha256:a51f46bc56433c867fa0366fd3fa4c7c30c017a7ac78f4984e9eefc1fb0b96b5 21
+module value value.wasm sha256:e1bc136e6487b9e9dae24d1ac17da6066659c4aa3b1128fbab5f1b95418b0e94 452 kind=2
+module meta meta.wasm sha256:767aa46bdfe76d92f246096e727a58dda9d742b96e64fd68c91e637dc5d80f85 674 kind=0
+leaf value 0 "eve.tally/CMAX"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.tally/CMAX"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01CMAX"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,25 @@
+vs-record 1
+name eve.hamt-util/xxh3-avalanche
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:f4c54bb544a26b8c0404c1db17badeebbb56071d4fa0e555ef06732edf895619 130
+module meta meta.wasm sha256:acd8df1133750094c39c6825a4beb389e534a8d758efc0c52e81e8d276a5057b 711 kind=0
+leaf meta 0 "eve.hamt-util/xxh3-avalanche"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01xxh3-avalanche"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/mul64
+inline eve.hamt-util/shr64
+inline eve.hamt-util/xor64
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

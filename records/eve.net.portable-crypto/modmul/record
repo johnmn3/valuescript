@@ -1,0 +1,26 @@
+vs-record 1
+name eve.net.portable-crypto/modmul
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:ae0abc94421eb96358c632a7bf4f2a84b5c7fd3896dba4e7357c2d4ddf66ddef 120
+module meta meta.wasm sha256:afe75a681026620c61a2f9830f157e01e2415e43e33ed03355f4c7d2e83a21ec 803 kind=0
+leaf meta 0 "eve.net.portable-crypto/modmul"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.portable-crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01modmul"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a\xc2\xb7b mod n over big-endian bytes; the result is as long as n"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x01n"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.net.bignum/modmul
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

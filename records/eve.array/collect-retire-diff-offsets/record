@@ -1,0 +1,25 @@
+vs-record 1
+name eve.array/collect-retire-diff-offsets
+source vendor/eve/src/eve/array.cljc
+span sha256:a30fa5069241fcdf1b7bf15bd8024e5d22c286cfd767a0be030bff29faeec0de 408
+module meta meta.wasm sha256:c7a46503b1366d5355c587eda2422a114483313469385b35313cbe941f3874b8 823 kind=0
+leaf meta 0 "eve.array/collect-retire-diff-offsets"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-retire-diff-offsets"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Collect slab offsets for an old EveArray. Single block allocation."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01old-array"
+leaf meta 12 "\x01new-value"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-root-header-off
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

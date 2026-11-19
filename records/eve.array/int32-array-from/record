@@ -1,0 +1,23 @@
+vs-record 1
+name eve.array/int32-array-from
+source vendor/eve/src/eve/array.cljc
+span sha256:41276ea59fff8964eea408869dc9cd68c4eff8f6aac9ad6bca78df60002a5b21 138
+module meta meta.wasm sha256:9c16a2c6d6f8870c348d55b9544eeb38e347d2834e15c151de7b7d57e407705a 780 kind=0
+leaf meta 0 "eve.array/int32-array-from"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01int32-array-from"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Create an int32 array from a collection. Alias for (eve-array :int32 coll)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

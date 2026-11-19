@@ -1,0 +1,29 @@
+vs-record 1
+name eve.vec/collect-retire-diff-offsets
+source vendor/eve/src/eve/vec.cljc
+span sha256:d6b358bd485ef29657d82c5afde4988328a4296a0ee932e5efddccae39d840a0 2266
+module meta meta.wasm sha256:8d3703b797c826ce5cb02ead648134ece4e1aa5ce6b09aeb687c1993c2276edd 1216 kind=0
+leaf meta 0 "eve.vec/collect-retire-diff-offsets"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-retire-diff-offsets"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The blocks old-vec owns that new-value does not: what a swap that replaced one\x0a   with the other retires. Every read comes from the two headers' live ranges.\x0a   Same depth: a positional diff that prunes shared subtrees. A changed depth: the\x0a   old vector's live blocks less the new one's. Nodes conj and pop move between\x0a   trie and tail by reference \xe2\x80\x94 the old tail as the new trie's last leaf, the old\x0a   last leaf as the new tail \xe2\x80\x94 and stay the new vector's."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01old-vec"
+leaf meta 12 "\x01new-value"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.vec/last-leaf
+inline eve.vec/live-offsets
+inline eve.vec/node-get
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

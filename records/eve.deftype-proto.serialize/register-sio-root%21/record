@@ -1,0 +1,20 @@
+vs-record 1
+name eve.deftype-proto.serialize/register-sio-root!
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:ee8bd81e4d2375dc7408b4ea62eecb4954c94664122120bb2439f794e95eae36 52
+module meta meta.wasm sha256:f3624e8b1a428da4cad642f1e80526812bff1978641be0942944fdb4e0bd1ce8 688 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/register-sio-root!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-sio-root!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

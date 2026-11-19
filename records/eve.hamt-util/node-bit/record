@@ -1,0 +1,28 @@
+vs-record 1
+name eve.hamt-util/node-bit
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:d2d9ac24a71df5a35b4234565f741acf12f25d7337b4a941930eadd7d3d750e6 824
+module meta meta.wasm sha256:38f306db76cd091387c8419329a2945cc7e67196cd364877867d161721979baf 1256 kind=0
+leaf meta 0 "eve.hamt-util/node-bit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01node-bit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The bit key hash kh occupies in an existing bitmap node at `shift` (data\x0a   bitmap dbm, child bitmap nbm): (bitpos kh shift), except in a shift-30 node\x0a   a JVM or bb build wrote before FORMAT-DECISIONS \xc2\xa76. That build indexed a\x0a   negative hash by bits 30-34 of its sign-extended long, 28 slots above the\x0a   32-bit pattern's (30/31 for 2/3); when the pattern's slot is empty there and\x0a   that one is set, the key is read, replaced and removed where it was\x0a   written. A new key takes (bitpos kh shift)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01dbm"
+leaf meta 12 "\x01nbm"
+leaf meta 13 "\x01kh"
+leaf meta 14 "\x01shift"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/bitpos
+inline eve.hamt-util/has-bit?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,29 @@
+vs-record 1
+name eve.net.gcm/tag
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:0a68b9a70ef35c285b2020301eda531e91699809597d63ee9c79da2a0a29ecbc 182
+module meta meta.wasm sha256:2297f8a0d56930bd4c2f1443dae07d461ec469b7c1dfc482aa7ef900b29689b1 775 kind=0
+leaf meta 0 "eve.net.gcm/tag"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.gcm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tag"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctr"
+leaf meta 10 "\x01key"
+leaf meta 11 "\x01j0"
+leaf meta 12 "\x01h"
+leaf meta 13 "\x01aad"
+leaf meta 14 "\x01ct"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.net.gcm/ghash
+inline eve.net.gcm/pad16
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

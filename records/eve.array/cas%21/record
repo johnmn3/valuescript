@@ -1,0 +1,29 @@
+vs-record 1
+name eve.array/cas!
+source vendor/eve/src/eve/array.cljc
+span sha256:58b16e32b28a1a47c1883e7b869bc8015e6d311b2d91bf55d2c6f48e5ee6f0ba 272
+module meta meta.wasm sha256:e4f86fac5bbacab38f5d6367461c382e5430c3c0a44a80f202c431dfb092e6c6 821 kind=0
+leaf meta 0 "eve.array/cas!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cas!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Compare-and-swap at index. Returns true if successful.\x0a   Integer types only."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01idx"
+leaf meta 13 "\x01expected"
+leaf meta 14 "\x01new-val"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.array/-update-elem!
+inline eve.array/bounds-check!
+inline eve.array/require-atomic!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

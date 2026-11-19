@@ -1,0 +1,24 @@
+vs-record 1
+name eve.codec/MAGIC-1
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:cb59e5077113dd9f26675d4ef1e4d4bad2d370b2de94ce8c5d9ea3e3d29a4a14 53
+module value value.wasm sha256:fc6aeb1b1018b431f4ed445454afd8f23232d69c0cec796dd835ea2be7970c52 483 kind=2
+module meta meta.wasm sha256:b5348e5dcbe2c69cc6613f9e8e23f73475e0700304573090f1fb0646f55c2866 705 kind=0
+leaf value 0 "eve.codec/MAGIC-1"
+leaf value 1 "vs.core/num-ubyte"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.codec/MAGIC-1"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01MAGIC-1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

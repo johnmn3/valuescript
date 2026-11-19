@@ -1,0 +1,6 @@
+vs-record 1
+name vs.interop/-nth-method
+source src/vs/interop.vs
+span sha256:5638a9f26cff20188fe9090c3052fd0a2d95dc8d7e05c359d30519d714da6613 50
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

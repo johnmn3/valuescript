@@ -1,0 +1,24 @@
+vs-record 1
+name eve.obj/column-map!
+source vendor/eve/src/eve/obj.cljc
+span sha256:154052974e4c48952a593ecafcbc6e87b539adf62466c67e1d1c4d5bd35387da 60
+module meta meta.wasm sha256:4af2199274489d2841f2d40b897889adc869d3e37391779b24b3ccaf7b593e03 668 kind=0
+leaf meta 0 "eve.obj/column-map!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01column-map!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01arr"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.array/amap!
+inline eve.obj/column!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

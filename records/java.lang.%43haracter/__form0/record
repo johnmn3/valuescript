@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.Character/__form0
+source src/java/lang/Character.vs
+span sha256:dfd6553362b4cc888d3b9930a490f5f9ce71313ba4207372ada02948f0917d94 857
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:d3bdd3447acd75e068b1f9853353bcb53cbe7e4ee0e1036d4eab880378f6c703 489 kind=0
+leaf meta.1 0 "java.lang.Character"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

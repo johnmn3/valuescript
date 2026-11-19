@@ -1,0 +1,21 @@
+vs-record 1
+name eve.flat.chunk/digest-of
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:54d4040ec6ea4fc6906961cb17d9f83713075219cf2a0581217c4e413e836066 32
+module meta meta.wasm sha256:19668faee6f722709e1f3de6c1fa848855fa9b4cc4ee0b9ac284a95c787e8885 644 kind=0
+leaf meta 0 "eve.flat.chunk/digest-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01digest-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/-digest
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

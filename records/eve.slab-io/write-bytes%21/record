@@ -1,0 +1,24 @@
+vs-record 1
+name eve.slab-io/write-bytes!
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:8c9e46628b6dfb2f9ed5eec8e14900ca173ddbefd4e06a4713c99f700e731429 264
+module meta meta.wasm sha256:b1c9ec7f938c3948fafe699ca43edaa864ce2f91b25ca5083b23aabb19963365 697 kind=0
+leaf meta 0 "eve.slab-io/write-bytes!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-bytes!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01src"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/addr
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,25 @@
+vs-record 1
+name eve.slab-io/bitmap-free!
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:fe9223637fa9d853282be21dbfd8700cc3ce64ce258b9a48dbccfa7ea908a2f3 481
+module meta meta.wasm sha256:eaca691e209cac2932db3588ee406a2cd35f137a320ea7555dfddc86910a921c 799 kind=0
+leaf meta 0 "eve.slab-io/bitmap-free!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bitmap-free!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "bit cleared 1 -> 0: true, or false when it was clear already."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "\x01bm-off"
+leaf meta 13 "\x01bit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

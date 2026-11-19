@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.PersistentVector/__form21
+source src/clojure/lang/PersistentVector.vs
+span sha256:a2fb68abd60ca19d72913fa9d9cad9e7d6b548d31cfb765b9f34e4146f548821 64
+module meta meta.wasm sha256:efdb61df95db272345ab3c6877bb16f202af45fb4ecc9075578a752f0a2e35d6 433 kind=0
+leaf meta 0 "clojure.lang.IReduce"
+leaf meta 1 "clojure.lang.IReduceInit"
+leaf meta 2 "clojure.lang.PersistentVector/interface!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

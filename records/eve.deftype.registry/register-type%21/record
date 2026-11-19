@@ -1,0 +1,24 @@
+vs-record 1
+name eve.deftype.registry/register-type!
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:50008a95430c32aa195746fe7898352d0823b1ce1b79edbcacafa982c82e9e17 1123
+module meta meta.wasm sha256:b281330b10d4d718684b48a2834d02917c4662fecb15271cd48533d3bb0bde98 1142 kind=0
+leaf meta 0 "eve.deftype.registry/register-type!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype.registry"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-type!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register layout and/or runtime IO in the existing per-type registry.\x0a   Qualified entries are canonical; short names remain macro lookup aliases.\x0a   A newly loaded declaration owns its tag, including on namespace reload.\x0a   Specs MERGE into the short-name entry and the :type-key entry, so a\x0a   later partial registration (host realization, IO) never erases an\x0a   earlier one (layout, fields)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-name"
+leaf meta 12 "\x01spec"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

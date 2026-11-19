@@ -1,0 +1,6 @@
+vs-record 1
+name java.util.List/copyOf
+source src/java/util/List.vs
+span sha256:c8e8447d6ccceca7284975d5322818523037c9c70312db949516e70a16290e2f 144
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

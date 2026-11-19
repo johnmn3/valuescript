@@ -1,0 +1,29 @@
+vs-record 1
+name eve.deftype-proto.coalesc/row-of
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:96d23cd0634e98d9bc9f0a4823da91839e4b4a6b846540dcc6186978c6d3b9e3 754
+module meta meta.wasm sha256:6f8521cedd8a9f13f9c2bc5503ce25e9fbcc54969b9f2948d7a3c5eb121c9a7c 1022 kind=0
+leaf meta 0 "eve.deftype-proto.coalesc/row-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01row-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The tally handle of the ALLOCATED block whose DATA_OFFSET is data-off-in-region: [count-byte-offset\x0a   flags-byte-offset pointer-byte-offset] in region \xe2\x80\x94 the addresses of its COUNT, FLAGS and POINTER\x0a   column entries \xe2\x80\x94 or nil when no allocated block starts there."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01region"
+leaf meta 12 "\x01data-off-in-region"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.coalesc/desc-byte-off
+inline eve.deftype-proto.coalesc/desc-load
+inline eve.deftype-proto.coalesc/desc-table-offset
+inline eve.deftype-proto.coalesc/find-desc-by-data-offset
+inline eve.deftype-proto.coalesc/max-descs
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

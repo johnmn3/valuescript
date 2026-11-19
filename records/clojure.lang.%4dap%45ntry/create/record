@@ -1,0 +1,6 @@
+vs-record 1
+name clojure.lang.MapEntry/create
+source src/clojure/lang/MapEntry.vs
+span sha256:08fb76065303cf4c281f164b3b499ea81ff416212ea42c69bc21f326e758afef 46
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,26 @@
+vs-record 1
+name eve.atom/park-fn
+source vendor/eve/src/eve/atom.cljc
+span sha256:e5dc8146b2891c463d82dd0c52c042ae092dbf6732e66f16f84f148a908ca3fb 258
+module meta meta.wasm sha256:5d242be449aedb7c9f795f4d773967d776312d99983f52aa8f0cf857bc724cc6 898 kind=0
+leaf meta 0 "eve.atom/park-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01park-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The domain's park!: a block whose count reached 0 queued on the zero queue at the epoch now."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x01root-r"
+leaf meta 13 "\x01retire-q"
+leaf meta 14 "zipmap"
+leaf meta 15 "\x02:private"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

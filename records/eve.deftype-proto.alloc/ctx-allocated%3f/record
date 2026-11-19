@@ -1,0 +1,41 @@
+vs-record 1
+name eve.deftype-proto.alloc/ctx-allocated?
+source vendor/eve/src/eve/atom.cljc
+span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
+module fn fn.wasm sha256:285f7f80b51b45bee0977e5bd37522f1d2711423041ae0e304440dcb226d46a1 7794 kind=1
+leaf fn 0 "vs.core/num-long"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-band"
+leaf fn 3 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-ushr"
+leaf fn 6 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 9 "\x02:vs-lay--613944556"
+leaf fn 10 "vs.core/rt-slot-ref"
+leaf fn 11 "\x02:total-blocks"
+leaf fn 12 "vs.core/rt-field"
+leaf fn 13 "aget"
+leaf fn 14 "\x02:bitmap-regions"
+leaf fn 15 "\x02:bitmap-offsets"
+leaf fn 16 "vs.core/num-mul"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "number?"
+leaf fn 19 "vs.core/num-zero?"
+leaf fn 20 "mmap/load-i32"
+leaf fn 21 "mmap/i32"
+leaf fn 22 "eve.mem/-load-i32"
+leaf fn 23 "vs.core/num-shl"
+leaf fn 24 "=="
+leaf fn 25 "\x02:desc-regions"
+leaf fn 26 "\x02:desc-flags-regions"
+leaf fn 27 "\x02:desc-pointer-regions"
+leaf fn 28 "\x02:desc-offsets"
+leaf fn 29 "identical?"
+leaf fn 30 "\x02:regions"
+leaf fn 31 "eve.deftype-proto.coalesc/row-of"
+leaf fn 32 "nth"
+leaf fn 33 "some?"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

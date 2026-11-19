@@ -1,0 +1,32 @@
+vs-record 1
+name eve.tally/refs
+source vendor/eve/src/eve/tally.cljc
+span sha256:920918cd3f28f4d128559696e7b4d9b5c1abc2d41942caa4d35a5cb6a039a7fb 2436
+module meta meta.wasm sha256:c80c2857b48a91bae132c074b9ac74568c5049058cf644cbcd1d782b23bd3865 829 kind=0
+leaf meta 0 "eve.tally/refs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01refs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The [offset kind] pairs block off of kind references, one level."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01kind"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/read-i32
+inline eve.tally/live-slots
+inline eve.tally/live?
+inline eve.tally/slot-refs
+inline eve.tally/tail-offset
+inline eve.tally/type-layout
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

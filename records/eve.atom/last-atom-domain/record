@@ -1,0 +1,25 @@
+vs-record 1
+name eve.atom/last-atom-domain
+source vendor/eve/src/eve/atom.cljc
+span sha256:b4f86cb4bfdefcb368fe49c402260700bafdf12118777687cd122a7a545ae92c 60
+module value value.wasm sha256:333ac5f268475bf1e8a7a26446af82cd05a71dcb27aa4282632eae4f59b32af2 623 kind=2
+module meta meta.wasm sha256:b69adddba816dfe346491c046eeabd530e609038a632610fdd9e6e334b89103b 698 kind=0
+leaf value 0 "eve.atom/last-atom-domain"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-413984bb1c0f2815"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/last-atom-domain"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01last-atom-domain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,26 @@
+vs-record 1
+name eve.types/rewrite-body
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:3c08513fcf0b45ac987ff42bdeb38da6c32ab1f1f866caf24a36a0e073bea800 1281
+module meta meta.wasm sha256:69cc53a383d0a51c03c372f23da27fe61b85881937981ac07404eab120025861 971 kind=0
+leaf meta 0 "eve.types/rewrite-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rewrite-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "(.m this args...) \xe2\x86\x92 (eve.core/-m' this args...); (f args...) for f in core->eve-core, unqualified or\x0a   clojure.core's, and bound by no form of the method \xe2\x86\x92 (eve.core/f args...)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x01this-sym"
+leaf meta 13 "\x01bound"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

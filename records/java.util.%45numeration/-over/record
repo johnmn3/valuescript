@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.Enumeration/-over
+source src/java/util/Enumeration.vs
+span sha256:e4a9325bf2e76d90d86906f2d54b77f31ddd1e8dfdbd600ba571887ae164d7c2 96
+inline java.util.Iterator/-over
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

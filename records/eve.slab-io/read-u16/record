@@ -1,0 +1,23 @@
+vs-record 1
+name eve.slab-io/read-u16
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:e9cc335ded08b2e054e6a1bc9aa963a55a0d6f210a0cd40dd0c9c53a47dccfbe 118
+module meta meta.wasm sha256:5bad218f6782c27f4df79cff8d8140b6b8de5508c75502835ab7f0af35d0dfdc 670 kind=0
+leaf meta 0 "eve.slab-io/read-u16"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-u16"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/addr
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

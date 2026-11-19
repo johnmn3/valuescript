@@ -1,0 +1,14 @@
+vs-record 1
+name java.lang.Long/abs
+source src/java/lang/Long.vs
+span sha256:45bf5165f2e67868e8525effdd38f7d04eed788fcb9e9cf045626ae72019ffc9 37
+inline java.lang.Double/toPrecision
+inline java.lang.Long/compare-longs
+inline java.lang.Long/hashCode
+inline java.lang.Long/parseLong
+inline java.lang.Long/toString
+inline java.lang.Number/->double
+inline java.lang.Number/number-arg!
+inline java.lang.Number/wrap-bits
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

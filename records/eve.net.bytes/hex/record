@@ -1,0 +1,23 @@
+vs-record 1
+name eve.net.bytes/hex
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:5149a3227c9ac956c80018afb7eac03e37aa30411a80aad95455e4dad9e2cac0 173
+module meta meta.wasm sha256:795a9df5a29e87b4cf19c849bdbce1a8ad908961033afd97704a2289119d3f74 784 kind=0
+leaf meta 0 "eve.net.bytes/hex"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hex"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "lower-case hex of a byte sequence (the host's eve.encoding plug when it has one, else hex-portable)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

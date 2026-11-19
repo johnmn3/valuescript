@@ -1,0 +1,32 @@
+vs-record 1
+name java.nio.charset.Charset/__form33
+source src/java/nio/charset/Charset.vs
+span sha256:577c76060a13c77bb521376b45c2884b6c81839de88e4c06c08c955832aaf712 652
+module meta meta.wasm sha256:144a86728bf5130fcc2d3d6bbceb4ce120cd7b30eb3752063cf671252abfee93 1025 kind=0
+leaf meta 0 "java.nio.charset.Charset"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.lang.Comparable"
+leaf meta 6 "name"
+leaf meta 7 "clo-42af6abf7821319d"
+leaf meta 8 "displayName"
+leaf meta 9 "clo-d6fba36e7e05ae78"
+leaf meta 10 "cons"
+leaf meta 11 "make-arity-fn"
+leaf meta 12 "toString"
+leaf meta 13 "aliases"
+leaf meta 14 "clo-db288ba160ce0e38"
+leaf meta 15 "canEncode"
+leaf meta 16 "clo-66d4407855536914"
+leaf meta 17 "isRegistered"
+leaf meta 18 "equals"
+leaf meta 19 "clo-ace59c53e86c727e"
+leaf meta 20 "compareTo"
+leaf meta 21 "clo-432074b49868b66d"
+leaf meta 22 "vs.core/rt-kvmap-own"
+leaf meta 23 "zipmap"
+leaf meta 24 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

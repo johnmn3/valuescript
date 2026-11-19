@@ -1,0 +1,25 @@
+vs-record 1
+name eve.array/from-double-array
+source vendor/eve/src/eve/array.cljc
+span sha256:f55f4632f241955f1e7fb1bac1b6ae20e679a9c0e6bfc1a96bafc6347d2d350a 372
+module meta meta.wasm sha256:f7f6d5e38794c6c78f6823bdaf660f201a06f765d4864e87dee0e667947ad05b 841 kind=0
+leaf meta 0 "eve.array/from-double-array"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01from-double-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An eve :float64 array of the host double array's elements: a slab copy\x0a   in the running domain when one is bound, else the flat form."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.array/from-element-bytes
+inline eve.encoding/f64s->bytes-le
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,25 @@
+vs-record 1
+name eve.thread-host/receive!
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:ae93c1a613c86ca72d0196ebab65d192c613eb5de55a02478c1892fb601f1b07 1242
+module meta meta.wasm sha256:7d126d78591ecd0b06f10a2c8172721c378052aa136ea106dc63017fc5b901cc 645 kind=0
+leaf meta 0 "eve.thread-host/receive!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01receive!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ms"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.thread-host/futex-of
+inline eve.thread-host/mailbox-of
+inline eve.thread-host/mesh?
+inline eve.thread-host/now-ms
+inline eve.thread-host/self
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,27 @@
+vs-record 1
+name eve.core/seq-hash-ordered
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:5e52f91a5fb7c9fa1b1f51b5372d6a5a04f919cd3635daa55ecf03d20c4b9557 505
+module meta meta.wasm sha256:c9864013e6f711e07d0f1af08852519d6b7d600d21e4db4b38d7668caa95b89b 911 kind=0
+leaf meta 0 "eve.core/seq-hash-ordered"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seq-hash-ordered"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "hash-ordered-coll by walking coll's seq (Murmur3's ordered hash): the\x0a   host's needs an Iterable, which a sci type is not; each element hashed\x0a   through -hash, so an eve value nested in it answers its own."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.core/-hash
+inline eve.core/first
+inline eve.core/next
+inline eve.core/seq
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

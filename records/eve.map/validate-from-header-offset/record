@@ -1,0 +1,25 @@
+vs-record 1
+name eve.map/validate-from-header-offset
+source vendor/eve/src/eve/map.cljc
+span sha256:148dfeb56a2b23436d98c60f3c9a8ec0358ae8d6b68badc8a3310a9662615c9c 492
+module meta meta.wasm sha256:e099bdc778f5e2f0d8e57d8cc345f79635fc5fd365f43c763dddb30e77a0e406 1019 kind=0
+leaf meta 0 "eve.map/validate-from-header-offset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01validate-from-header-offset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Validate HAMT tree given an EveHashMap header slab-qualified offset.\x0a   The sio is explicit (first parameter, as everywhere in this namespace):\x0a   a diagnostic reads the slab its caller names \xe2\x80\x94 under the construction\x0a   law there is no ambient domain for it to borrow."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01header-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/read-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

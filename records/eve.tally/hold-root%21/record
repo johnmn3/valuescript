@@ -1,0 +1,26 @@
+vs-record 1
+name eve.tally/hold-root!
+source vendor/eve/src/eve/tally.cljc
+span sha256:f7076d5873106f22c5a73b4491d70324df9e09345251b7c0ab27788c8ad8f6c7 859
+module meta meta.wasm sha256:fd6699eca2988511a3c801d3c95594703e5db5f51deffdab14b81a0f67c51db4 1347 kind=0
+leaf meta 0 "eve.tally/hold-root!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hold-root!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An atom slot's hold of root value ptr, taken BEFORE the CAS that publishes it: a write that won the slot after\x0a   this one cannot drop ptr before it is counted. A lost CAS takes it back with drop-root!.\x0a\x0a   With *count-at-place* bound and a placement of ptr registered\x0a   (register-placed!), the hold is taken by writing the counts from the\x0a   placement's tables when they validate against the placed blocks; any\x0a   doubt and the walk decides, exactly as it does for every other root.\x0a   Written state is indistinguishable from walked state, so a lost CAS\x0a   and a won one are unwound and kept by the same drop and flush either\x0a   way."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01ptr"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.tally/live?
+inline eve.tally/root-kind
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

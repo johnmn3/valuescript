@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.ed25519/bit
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:a16d041e8433308c474070cae50d81593cc6a07fb4fe83ba0755f783adb5075c 109
+module meta meta.wasm sha256:2938bd6c519f75935fbd09a31dd09a9fd94795ed5d8a1653a6652f2e2fbc0f06 736 kind=0
+leaf meta 0 "eve.net.ed25519/bit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "bit i of a little-endian scalar"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x01i"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

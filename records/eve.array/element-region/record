@@ -1,0 +1,28 @@
+vs-record 1
+name eve.array/element-region
+source vendor/eve/src/eve/array.cljc
+span sha256:39b09675a1d7682d1454b578a6827104283043f14babb1e33e7bc1e69f4a7171 189
+module meta meta.wasm sha256:e8a623b25fe662604a53a4960415f147be83a05da4d4bdd74e71c8e03ec34ac2 828 kind=0
+leaf meta 0 "eve.array/element-region"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01element-region"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[region byte-off] of an :int32 element of a slab-backed array."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01idx"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.slab-io/mem-region
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

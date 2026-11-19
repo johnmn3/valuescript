@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.chunk/key-bytes
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:b1cce125e1b6a10a01f27ddff0d06b21d2d2cda5035042d3bb42fadb920ae211 156
+module meta meta.wasm sha256:fb1cdd6c6d202796c055c07418aa9b6a890ecccfd366b36df7e8b87897e15a93 844 kind=0
+leaf meta 0 "eve.flat.chunk/key-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01key-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Eve's canonical key bytes of a plain key value (ascending order is\x0a   d/compare-bytes over these)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01k"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.codec/encode-key
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

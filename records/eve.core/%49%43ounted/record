@@ -1,0 +1,78 @@
+vs-record 1
+name eve.core/ICounted
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:829e7989c3da5ee70d699aa6e5c483f6e877d69d517c0214ffb90811f8b0e473 38
+module value value.wasm sha256:3c92cc10c7cf66ebce7ea95b88ffadd1d1ad6a05e2828ddebce9003215ad1432 405 kind=2
+module meta meta.wasm sha256:2a9a51e782514b9fa1af083e6faaf30f12400c2557cfef1380020963f4fa049a 404 kind=0
+module meta.1 meta.1.wasm sha256:87fb1701543145f06395a651c93234a4d4b5676ab7cb0230884a5b423d5e88ff 665 kind=0
+module meta.2 meta.2.wasm sha256:219698b71aa80d0f2e6885c1b99d842f0f0e9c48fc2f72cd6f00f3a97bd7dc44 651 kind=0
+module value.1 value.1.wasm sha256:5e9d98eb5e5a870a7fb29cb1203d8282c2f01dc05dd769037cd9ddb5ff4dd655 413 kind=2
+module meta.3 meta.3.wasm sha256:9790327a78c87f859aa9fcea89e56334f23b3880b244d3ae5e749f1490f43ae1 417 kind=0
+module meta.4 meta.4.wasm sha256:544ca0ce4a1abe75d5cbfb1be688bcdb71f17f30e7b2d73f7ba8d6bd82ba6135 490 kind=0
+module meta.5 meta.5.wasm sha256:856a889dac7528e3494cbfc4b4b291a16bf9089445df357922ebb92a0e151cc7 456 kind=0
+module meta.6 meta.6.wasm sha256:ee8f5e629e8c10de886a4a195135e69dfe7ebab28183e11074096395f14d6887 629 kind=0
+leaf value 0 "eve.core/ICounted"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/ICounted"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/ICounted--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01ICounted--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.core/ICounted--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.core"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01ICounted--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.core/ICounted--vs-t--count"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.3 0 "eve.core/ICounted--vs-t--count"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 2 "vs.core/prog-h-def-var!"
+leaf meta.4 0 "eve.core/ICounted--vs-t--count"
+leaf meta.4 1 "lookup-value"
+leaf meta.4 2 "clo-ef12ad428cbd86ef"
+leaf meta.4 3 "aset"
+leaf meta.5 0 "eve.core/ICounted"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "-count"
+leaf meta.5 3 "eve.core/ICounted--vs-t--count"
+leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.6 0 "eve.core/-count"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.core"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01-count"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01this"
+leaf meta.6 10 "list"
+leaf meta.6 11 "merge"
+leaf meta.6 12 "vs.core/prog-h-def-meta!"
+inline eve.core/ICounted--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

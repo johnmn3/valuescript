@@ -1,0 +1,23 @@
+vs-record 1
+name eve.flat.chunk/register-rep-converter!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:3a2403a7bcaaaf0224cb26212ba360273841d24401ca99e45538c056b3bf341a 194
+module meta meta.wasm sha256:2e320e15de5808232d5fc27a9c49a32d2c401c1fedc742826f1a409973a03430 843 kind=0
+leaf meta 0 "eve.flat.chunk/register-rep-converter!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-rep-converter!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register a rep converter, consulted by to-rep (and pack) for any value\x0a   the plain branches do not claim. Answers f."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

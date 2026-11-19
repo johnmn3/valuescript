@@ -1,0 +1,11 @@
+vs-record 1
+name eve.int32/__form0
+source vendor/eve/adapters/int32/vs/src/eve/int32.vs
+span sha256:80196aa8d66fd5a6366974926f8eeaedbf9821182ba7a0f44c372883737055e8 319
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:194cc0fe78c2d9c15eaffa8b32d38daeaa88eae8ccb26c64c4a39c1a50cab63d 461 kind=0
+leaf meta.1 0 "eve.int32"
+leaf meta.1 1 ""
+leaf meta.1 2 "vs.core/prog-h-ns-load!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

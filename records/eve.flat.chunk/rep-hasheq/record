@@ -1,0 +1,23 @@
+vs-record 1
+name eve.flat.chunk/rep-hasheq
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:4b82c57e9063e8ca38559c0e5546aa4ba2b05646ff9bdc07dc20e1f4967372e1 206
+module meta meta.wasm sha256:e07f1e25bdce5560fdd3dbda3f50b664aa00c05e8630e6f8ebc94683b886f02a 705 kind=0
+leaf meta 0 "eve.flat.chunk/rep-hasheq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rep-hasheq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.interop/java-hash
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

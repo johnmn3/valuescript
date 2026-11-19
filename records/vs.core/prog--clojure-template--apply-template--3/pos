@@ -26,5 +26,5 @@ vs-pos 1 relative
 1667 2 3 5 6 12 vs.core/prog--clojure-walk--postwalk-replace
 1835 2 2 3 7 98
 1836 2 7 12 7 96 vs.core/prog-h-throwable
-1877 2 2 3 7 98
-1885 0 0 0 0 0
+1879 2 2 3 7 98
+1887 0 0 0 0 0

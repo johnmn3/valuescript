@@ -1,0 +1,29 @@
+vs-record 1
+name eve.atom/claim-atom-slot!
+source vendor/eve/src/eve/atom.cljc
+span sha256:1b5e13480d29ee2c9e0cdb980986111ca122793d3465fd77108bfb53ec8d57dd 1757
+module meta meta.wasm sha256:ebfd015f93616b1b397aa34ebf76b7b02f3d42f75f17e8ec90811c25310bd583 909 kind=0
+leaf meta 0 "eve.atom/claim-atom-slot!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim-atom-slot!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "CAS-claim the first free atom slot (from 1; 0 is the registry) with the\x0a   CLAIMED sentinel, write the name hash, return the index."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x01name-hash"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/atom-slot-offset
+inline eve.mem/-cas-i32!
+inline eve.mem/-load-i32
+inline eve.mem/-store-i32!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

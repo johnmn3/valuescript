@@ -1,0 +1,23 @@
+vs-record 1
+name eve.tally/live?
+source vendor/eve/src/eve/tally.cljc
+span sha256:93e478914099806a7214fec141059f0fedec0de8c34c2b56b72fe7cf4a0d5d1b 77
+module meta meta.wasm sha256:c01f4cd50a41af5731c63910d3a0064c8c30fc1260e733357c2079331329a595 687 kind=0
+leaf meta 0 "eve.tally/live?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01live?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01off"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/decode-class-idx
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

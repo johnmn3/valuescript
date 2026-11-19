@@ -4,7 +4,7 @@ vs-pos 1 relative
 339 0 0 0 0 0
 341 2 2 7 2 29
 358 2 -27 33 -27 40
-360 2 -634 5 -634 26 vs.macros/-val-eq
+360 2 -11 22 -11 29 vs.macros/-vec0
 362 2 -27 33 -27 40
 401 2 -13 11 -13 43
 413 2 -11 7 -8 16
@@ -13,8 +13,6 @@ vs-pos 1 relative
 429 2 2 7 2 29
 430 2 2 3 2 80
 432 2 2 52 2 74 vs.macros/-js-get
-472 2 -632 5 -632 24 vs.macros/-val-eq
-484 2 2 52 2 74 vs.macros/-js-get
 591 2 2 30 2 75 vs.macros/-obj-set
 612 2 2 3 2 80
 616 0 0 0 0 0

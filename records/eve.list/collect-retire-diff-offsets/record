@@ -1,0 +1,28 @@
+vs-record 1
+name eve.list/collect-retire-diff-offsets
+source vendor/eve/src/eve/list.cljc
+span sha256:4074968de5410fa11bc52a53bfc05f2cef67a3d4010957471ed6b19115ff9c2b 1696
+module meta meta.wasm sha256:82380af919dc2e100ee23d84d93c11bb8826d22be60955032e2ea1265ebd75e7 1372 kind=0
+leaf meta 0 "eve.list/collect-retire-diff-offsets"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-retire-diff-offsets"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The blocks old-list holds that new-value does not: its header, and the\x0a   cells of its chain before the suffix the new list shares. Two lists share a\x0a   suffix at the same distance from their ends, so the walk aligns the two\x0a   chains by their counts and steps them together to the first cell they\x0a   share (a conj shares the whole old chain, a pop all but its head). It\x0a   walked the old chain to the new list's head cell, which a conj never\x0a   reaches: every old cell was retired while the new list held it, and a list\x0a   kept in an atom read back other values' bytes once its blocks were reused\x0a   (2026-10-21 ET)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01old-list"
+leaf meta 12 "\x01new-value"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.list/read-list-header
+inline eve.list/read-node-next
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

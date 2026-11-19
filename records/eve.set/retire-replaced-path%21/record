@@ -1,0 +1,30 @@
+vs-record 1
+name eve.set/retire-replaced-path!
+source vendor/eve/src/eve/set.cljc
+span sha256:beaadda73d5d81c6a8f6f8a44482d2ef132816fc751377bf7a8498b481f4d727 1621
+module meta meta.wasm sha256:12babbeac19ae091cd3a3a59c4835226f248f43290be11f8e950ba890f17c6c3 952 kind=0
+leaf meta 0 "eve.set/retire-replaced-path!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01retire-replaced-path!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "After an atom swap that replaced old-root with new-root, free the old\x0a   path nodes that are no longer referenced by the new tree.\x0a   vh: the hash of the value that was modified"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01old-root"
+leaf meta 13 "\x01new-root"
+leaf meta 14 "\x01vh"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/popcount32
+inline eve.slab-io/free!
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u8
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

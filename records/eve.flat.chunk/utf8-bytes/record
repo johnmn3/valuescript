@@ -1,0 +1,23 @@
+vs-record 1
+name eve.flat.chunk/utf8-bytes
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:3cec9d781cba9d4de65fd600b97c2541fe40e3b16ea232081ceaec6e67543800 48
+module meta meta.wasm sha256:f714adff5c2a5e1b4d63aa1eb8c4bed20b7ddfca9fce0c1809a5dc186760eb01 705 kind=0
+leaf meta 0 "eve.flat.chunk/utf8-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01utf8-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.encoding/utf8-bytes
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

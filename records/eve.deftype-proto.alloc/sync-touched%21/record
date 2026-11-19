@@ -1,0 +1,28 @@
+vs-record 1
+name eve.deftype-proto.alloc/sync-touched!
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:641603ddd6ddc50fcfdb1eeb21abba3d3684b1ef3db1f19c663bd5de1e4b67b2 748
+module meta meta.wasm sha256:864aae6aa4f291c5e6ba4b836f3dd3d20989c8eb154a5b84663d3bf32d97127b 1201 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/sync-touched!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sync-touched!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Force only the slab classes a commit touched \xe2\x80\x94 the classes of its\x0a   logged allocations and of the descriptor rows its tally holds/drops\x0a   mutated (eve.tally/*touches*) \xe2\x80\x94 instead of the whole slab: the\x0a   commit path's durability force (eve.atom/swap-attempt!). The host\x0a   slab's :sync-touched! when it registers one; a JvmSlabCtx answers\x0a   class by class; any other seat falls back to sync-sio!, the\x0a   whole-domain force \xe2\x80\x94 never to nothing."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01offsets"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/domain-root
+inline eve.deftype-proto.alloc/host-op
+inline eve.deftype-proto.alloc/sync-sio!
+inline eve.slab-io/domain-ctx
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

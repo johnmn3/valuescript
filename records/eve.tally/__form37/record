@@ -1,0 +1,8 @@
+vs-record 1
+name eve.tally/__form37
+source vendor/eve/src/eve/tally.cljc
+span sha256:0faca7b5e57dced524ef3618f90b3f284dc7fc2ed7ec2867e52b25a333da6866 353
+module clo-3aa1a7bb4aa5b3bc clo-3aa1a7bb4aa5b3bc.wasm sha256:4089f5e5ee4f19dcbbf9eac7b54bd7ff318cb6503b5613ed04cb011f84624f1a 413 kind=1 cid=clo-3aa1a7bb4aa5b3bc capc=0 argc=0
+leaf clo-3aa1a7bb4aa5b3bc 0 "atom"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

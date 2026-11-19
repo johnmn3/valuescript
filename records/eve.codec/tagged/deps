@@ -1,0 +1,16 @@
+clojure.core/aset
+clojure.core/byte-array
+clojure.core/merge
+eve.codec/MAGIC-0
+eve.codec/MAGIC-1
+eve.host/aset
+eve.host/byte-array
+eve.host/unchecked-byte
+list
+vs.core/num-ubyte
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/doto-core

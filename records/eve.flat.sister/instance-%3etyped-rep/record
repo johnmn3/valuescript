@@ -1,0 +1,29 @@
+vs-record 1
+name eve.flat.sister/instance->typed-rep
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:95c0b5eb374beccb5277e924f8c32bc2577d094b2f773585cb175d3b199af933 980
+module meta meta.wasm sha256:a75c3e3aa160ac7e542de2824521998c834a6ed20e45cd4d9c5763961f3e6b7a 992 kind=0
+leaf meta 0 "eve.flat.sister/instance->typed-rep"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01instance->typed-rep"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A slab-backed eve-deftype instance, or a generated sister, as the\x0a      chunk writer's typed rep \xe2\x80\x94 by the type's generated sister\x0a      registration. Nil when the value is neither, or its type has no\x0a      sister registered (the writer then treats it as it does today)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-sabp-type-key
+inline eve.flat.sister/descriptor
+inline eve.flat.sister/plain-value?
+inline eve.flat.source/-field-map
+inline eve.flat.source/-sister-source
+inline eve.flat.source/-sister-type-key
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

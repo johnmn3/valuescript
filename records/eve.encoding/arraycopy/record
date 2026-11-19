@@ -1,0 +1,24 @@
+vs-record 1
+name eve.encoding/arraycopy
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:2e758ae0ae4d26b33f48771ea4cfacb155e72e6a6cf0967666b023d8dd76d895 132
+module meta meta.wasm sha256:f3cf5e9434b5e16dcb3d269dff84b7e12623655ebebe44635599fe214a3aa9db 718 kind=0
+leaf meta 0 "eve.encoding/arraycopy"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01arraycopy"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01src"
+leaf meta 10 "\x01soff"
+leaf meta 11 "\x01dst"
+leaf meta 12 "\x01doff"
+leaf meta 13 "\x01len"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

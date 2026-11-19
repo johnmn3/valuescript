@@ -1,0 +1,6 @@
+vs-record 1
+name java.nio.charset.cjk/iso2022jp-decode
+source src/java/nio/charset/cjk.vs
+span sha256:80762494b54e953d7cb032a143df199cb007289c219b792509394d3fb550161b 1082
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

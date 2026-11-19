@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.serialize/register-default-sio!
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:c6a8fa6c865f3a1e9cba620c84fa234f93c9b40304dd21cd323b220318925a82 226
+module meta meta.wasm sha256:79e64bd1b95f0fbc2fda94c868679bb335cb1d638452766ac71582a69a79edf7 908 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/register-default-sio!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-default-sio!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register (fn [] \xe2\x86\x92 ISlabIO), the slab I/O a converter uses when its caller\x0a   passes none (CLJS: the module slab; JVM/bb: none \xe2\x80\x94 callers pass their domain)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

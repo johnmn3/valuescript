@@ -1,0 +1,23 @@
+vs-record 1
+name eve.codec/read-u32-le
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:2deaf48f5909eb6699862fbdb91c10e782e4e821298ab66d589ccef432406ade 289
+module meta meta.wasm sha256:05cd4b39d5932e7663e74e5c1d95da38127b1517b2cc0690494dbb4e7f7cacc4 715 kind=0
+leaf meta 0 "eve.codec/read-u32-le"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-u32-le"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

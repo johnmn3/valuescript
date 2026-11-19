@@ -1,0 +1,26 @@
+vs-record 1
+name eve.hamt-util/fold-hash-int
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:0ad4ebff123b543729778035ede21a648dda95b0ffd8b4e8202e8c1b575d6f1e 342
+module meta meta.wasm sha256:5d9b49a8223f2cf0b87b36a05744fa58cbe77e7ee04ad63e1e50494130b215e6 889 kind=0
+leaf meta 0 "eve.hamt-util/fold-hash-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fold-hash-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The int32-shaped fold of a 16-byte wide hash: XOR of its four\x0a   big-endian u32 words, as a signed int32. This is what the\x0a   language-visible `hash` returns for wide-hashable values."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01hb"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/read-u32be
+inline eve.hamt-util/xor32
+inline eve.int32/i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

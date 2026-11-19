@@ -1,0 +1,30 @@
+vs-record 1
+name eve.set/value-matches?
+source vendor/eve/src/eve/set.cljc
+span sha256:f2f0cdb0b5eab1ce47c495510be0f353b8cdbeac29a9b901ef33be7c219da563 242
+module meta meta.wasm sha256:62b2a6c742af472f222d78c52468fa81b516e24dea29ad17762c473102d3b39d 839 kind=0
+leaf meta 0 "eve.set/value-matches?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01value-matches?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Check if value bytes at pos match vb."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01node-off"
+leaf meta 13 "\x01pos"
+leaf meta 14 "\x01vb"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.set/bytes-length
+inline eve.slab-io/bytes-equal-at?
+inline eve.slab-io/read-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

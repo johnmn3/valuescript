@@ -1,0 +1,28 @@
+vs-record 1
+name eve.deftype-proto.vocab/sio-read-expr
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:b7e435f6f6076665e63b1dd1cf8fa0343c36245b26b9c7801a8155988d2f0474 2683
+module meta meta.wasm sha256:79d9b391ef9a14773f8e64f7889d9837e70323c7791a0908917a6e74957aa8bb 1411 kind=0
+leaf meta 0 "eve.deftype-proto.vocab/sio-read-expr"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.vocab"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sio-read-expr"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "ISlabIO read expression for a field \xe2\x80\x94 the VALUE read of the\x0a   field's declared type, agreeing with\x0a   eve.deftype-proto/jvm-read-fn-for-type (and so with the flat\x0a   descriptor's reads, which are defined to answer as it does):\x0a   the signed small ints sign-extend, :uint32 masks to the\x0a   unsigned long, the floats convert from their stored bits.\x0a   (This generator previously emitted the raw storage read for\x0a   every width: a body reading its own ^:int16 field got the\x0a   unsigned value, its ^:float64 field the low word.)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x01type-hint"
+leaf meta 13 "\x01type-class"
+leaf meta 14 "\x01mutability"
+leaf meta 15 "zipmap"
+leaf meta 16 "\x01offset-sym"
+leaf meta 17 "\x01field-offset"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

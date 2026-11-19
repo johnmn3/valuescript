@@ -1,0 +1,37 @@
+vs-record 1
+name eve.atom/swap-attempt!
+source vendor/eve/src/eve/atom.cljc
+span sha256:cc23c8cb0daca447d9ef2f75fb693a7f2204e94bde62e9cbf41c1f9bd799651c 9309
+module meta meta.wasm sha256:c3da5230880ae190d6a9bc54a7d984e44f0d09fe7197245a9671e65f04a35d97 1920 kind=0
+leaf meta 0 "eve.atom/swap-attempt!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01swap-attempt!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "One CAS attempt: read the old root, apply f, write the new value, CAS the\x0a   root pointer. Returns [:ok new-val delivery] or [:retry nil ::none] \xe2\x80\x94\x0a   delivery is [old-delivered new-delivered], the deref-law deliveries of\x0a   the old and new roots computed under this attempt's pin when the atom\x0a   is watched (spec clause 6: the :ok tuple threads the old root's\x0a   delivered value through), else ::none. Runs under the\x0a   epoch pin for the whole attempt \xe2\x80\x94 the old value is lazy, and the commit's\x0a   hold reads the new tree (round 2, 0008). exclusive? is the call\x0a   convention with-domain-write hands the attempt (in the count-pages\x0a   design a plan that raised a count returned [:hold nil] and the write\x0a   ran again under the domain's hold); a descriptor count is a CAS word on\x0a   the descriptor row, safe to raise from any write, so no attempt ever\x0a   needs the hold and there is no [:hold nil] return."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x02:as"
+leaf meta 13 "\x01root-r"
+leaf meta 14 "\x01sio"
+leaf meta 15 "\x01durable-commits?"
+leaf meta 16 "\x01journal"
+leaf meta 17 "\x01ds"
+leaf meta 18 "zipmap"
+leaf meta 19 "\x01ptr-off"
+leaf meta 20 "\x01atom-slot-idx"
+leaf meta 21 "\x01f"
+leaf meta 22 "\x01args"
+leaf meta 23 "\x01exclusive?"
+leaf meta 24 "\x02:private"
+leaf meta 25 "list"
+leaf meta 26 "merge"
+leaf meta 27 "vs.core/prog-h-def-meta!"
+inline eve.atom/refresh-slabs!
+inline eve.mem/-load-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

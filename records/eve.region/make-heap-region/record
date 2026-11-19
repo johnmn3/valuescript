@@ -1,0 +1,23 @@
+vs-record 1
+name eve.region/make-heap-region
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:42964c4a10ded9f7b3dff78c21e4886b6faf9442c31e847b0255c0ba8415f943 429
+module meta meta.wasm sha256:3323faa711c9f44d760c30f9bc322961f7f149903b604c57da992dd1716ffa91 907 kind=0
+leaf meta 0 "eve.region/make-heap-region"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.region"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-heap-region"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A region of size-bytes of this program's memory: a fresh window's address (its bytes as the slab regions held them:\x0a   a fresh claim is zeroed by the wasm memory's growth, a reused one is not)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01size-bytes"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

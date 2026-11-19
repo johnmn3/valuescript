@@ -1,0 +1,14 @@
+vs-record 1
+name java.lang.Class/cast!
+source src/java/lang/Class.vs
+span sha256:1f24fda9cfae2128e5327218aff0c7bbc6a13239b24af1618beb342ed77967e6 262
+inline java.lang.Class/cast!
+inline java.lang.Class/class-name
+inline java.lang.Class/interface?
+inline java.lang.Class/simple-name
+inline java.lang.Class/superclass
+inline vs.interop/class-info
+inline vs.interop/instance-of?
+inline vs.interop/subclass?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

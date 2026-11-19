@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.Boolean/TYPE
+source src/java/lang/Boolean.vs
+span sha256:9a0d8f7ef96160705d4c26aeae5ca794431123b2c63dcac0109145948e6a5546 34
+module value value.wasm sha256:6caff999a6ac5f8794a510edbf0d9467c0b44f7fc04d3c94a5a80d27bcfca0c7 565 kind=2
+leaf value 0 "java.lang.Boolean/TYPE"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "java.lang.Class"
+leaf value 3 "\x02:name"
+leaf value 4 "boolean"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "vs.core/rt-def-set!"
+inline vs.interop/class-for
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

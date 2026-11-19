@@ -1,0 +1,30 @@
+vs-record 1
+name eve.tally/fresh-placed-block?
+source vendor/eve/src/eve/tally.cljc
+span sha256:5df19490d360d6bafe69b22880e2da7db086093569cbfa3a9cdecaa98e896844 547
+module meta meta.wasm sha256:90662e0f1f9d5e6c8f0bab049252293cb398f53f6e8fefc252951b8a825ed082 1075 kind=0
+leaf meta 0 "eve.tally/fresh-placed-block?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fresh-placed-block?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The block at off is as a placement leaves it: allocated, rowed, and\x0a   uncounted (no PUB, a zero count word). Anything else and the tables do\x0a   not describe this domain's blocks -- a block another holder has counted\x0a   fails here by construction, so written counts can never stomp a live\x0a   count."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/allocated?
+inline eve.deftype-proto.alloc/desc-of
+inline eve.tally/cnt
+inline eve.tally/flags
+inline eve.tally/live?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

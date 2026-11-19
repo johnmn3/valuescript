@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.sister/read-f64
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:d438379a3ec7a8d16c50c76eb330297624e3b2ac05f12a7a371ae27527861d38 87
+module meta meta.wasm sha256:c16d983b52425323082c1d040ff62dcd9bebfd07f23ed67e41d4846894da3656 741 kind=0
+leaf meta 0 "eve.flat.sister/read-f64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-f64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01o"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/read-bytes
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

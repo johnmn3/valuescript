@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Float/NaN
+source src/java/lang/Float.vs
+span sha256:0da93853058ba62dcfef055be759a6e7a59e3f730bcc65301ac49cf26d6b6cd6 31
+module value value.wasm sha256:788ce9ab1b01595b4cf3d7c33eef3d9b842f2c9e762776dd0b1177d5d82cc0ac 509 kind=2
+leaf value 0 "java.lang.Float/NaN"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

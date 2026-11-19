@@ -1,0 +1,26 @@
+vs-record 1
+name eve.codec/encode-eve-pointer
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:0a753d1f8f5e3dda7c1c55c7c6ecebf89bfd7d0e9f1c4a8c19104718e33f1894 489
+module meta meta.wasm sha256:6bd59a0c1e5157f446002b6eb0914954d19807e30d227e62342810cb4a098bc8 830 kind=0
+leaf meta 0 "eve.codec/encode-eve-pointer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01encode-eve-pointer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Encode a slab-backed Eve instance as its 7-byte pointer: the tag from\x0a   -sab-tag, the offset from -direct-serialize."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01eve-inst"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.codec/encode-sab-pointer
+inline eve.deftype-proto.data/-direct-serialize
+inline eve.deftype-proto.data/-sab-tag
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

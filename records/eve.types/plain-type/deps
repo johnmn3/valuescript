@@ -1,0 +1,17 @@
+clojure.core/concat
+clojure.core/list
+clojure.core/merge
+clojure.core/nth
+clojure.core/seq
+eve.deftype-proto.sio/plain-renames
+eve.deftype-proto.sio/print-method-form
+eve.deftype-proto.vocab/impls->forms
+eve.types/printed?
+eve.types/translate-protos
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core

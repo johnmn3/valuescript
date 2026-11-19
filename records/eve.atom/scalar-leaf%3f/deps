@@ -1,0 +1,11 @@
+boolean
+clojure.core/merge
+list
+vs.core/prog-h-def-meta!
+vs.core/prog-h-type-object
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.interop/instance-of?
+vs.macros/defn-core
+vs.macros/or-core

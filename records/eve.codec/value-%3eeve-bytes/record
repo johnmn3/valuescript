@@ -1,0 +1,44 @@
+vs-record 1
+name eve.codec/value->eve-bytes
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:32faf267df301a77fa2b270351b1b89db1a45fb8f50648bd470ab97db0fc92d8 7023
+module meta meta.wasm sha256:84bc191666248df8d6ad2447626e56dd37eb5189f10e2a5279a2f7c520e6ca6e 1329 kind=0
+leaf meta 0 "eve.codec/value->eve-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01value->eve-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Encode a Clojure value to EVE binary format byte[].\x0a\x0a   Supports: nil (\xe2\x86\x92 0 bytes), Boolean, Long/Integer/Short/Byte (\xe2\x86\x92 INT32 or INT64),\x0a   Double/Float (\xe2\x86\x92 FLOAT64), Character, String, Keyword, Symbol, java.util.Date,\x0a   java.util.UUID.\x0a\x0a   Maps are flat-encoded as FLAT_MAP (tag 0xED), sets as FLAT_SET (tag 0xEE);\x0a   sequential collections are flat-encoded as FLAT_VEC (tag 0xEF).  Use value+sio->eve-bytes when HAMT\x0a   allocation in a slab context is required.\x0a\x0a   Fixed-size types use manual LE byte writes (no ByteBuffer allocation).\x0a   nil, booleans, and small integers [-128,127] return cached arrays (zero alloc)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.codec/bigdec->eve-bytes
+inline eve.codec/bigint->eve-bytes
+inline eve.codec/check-symbol-len!
+inline eve.codec/put-f64-le!
+inline eve.codec/put-i32-le!
+inline eve.codec/put-i64-le!
+inline eve.codec/ratio->eve-bytes
+inline eve.codec/ref->eve-bytes
+inline eve.deftype-proto.data/-plain
+inline eve.encoding/arraycopy
+inline eve.encoding/big-integer?
+inline eve.encoding/bigdec?
+inline eve.encoding/cache-get
+inline eve.encoding/date-ms
+inline eve.encoding/date?
+inline eve.encoding/fixed-integer?
+inline eve.encoding/floating?
+inline eve.encoding/host-char?
+inline eve.encoding/ratio?
+inline eve.encoding/utf8-bytes
+inline eve.encoding/uuid->bytes!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

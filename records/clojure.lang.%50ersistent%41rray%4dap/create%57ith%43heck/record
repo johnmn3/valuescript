@@ -1,0 +1,6 @@
+vs-record 1
+name clojure.lang.PersistentArrayMap/createWithCheck
+source src/clojure/lang/PersistentArrayMap.vs
+span sha256:629e75a91f2c256fc40fdd51db127ea84070ea08e04d9a7a11457f552eb64a20 118
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

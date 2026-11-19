@@ -1,0 +1,30 @@
+vs-record 1
+name eve.array/make-eve-array-from
+source vendor/eve/src/eve/array.cljc
+span sha256:798d1b60d470b8e949102afc0d16d27f89e077ce39f64913f4cdd5f9ef0c1645 681
+module meta meta.wasm sha256:16b6def3c4545de6e97962f7fd7b2e5a63d61ee61164138c995b1781c3fbde93 758 kind=0
+leaf meta 0 "eve.array/make-eve-array-from"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-eve-array-from"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio"
+leaf meta 10 "\x01type-kw"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.array/make-eve-array-instance
+inline eve.array/type-kw->subtype
+inline eve.core/seq
+inline eve.encoding/f64s->bytes-le
+inline eve.encoding/i32s->bytes-le
+inline eve.slab-io/write-bytes!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

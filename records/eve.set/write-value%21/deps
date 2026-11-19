@@ -1,0 +1,13 @@
+clojure.core/merge
+eve.set/bytes-length
+eve.slab-io/write-bytes!
+eve.slab-io/write-i32!
+list
+vs.core/num-add
+vs.core/num-pos?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.hamt-util/xxh3-128-bytes
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:03df83f7c6c742e3c822c21f98c0d11d25cbdec7c85b35f54b52f8df75d34b15 230
+module meta meta.wasm sha256:9a1e9ea9eab11dd3e2b74eebec6669dde03398b857e59aada3bdf56fa9d5792c 835 kind=0
+leaf meta 0 "eve.hamt-util/xxh3-128-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01xxh3-128-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "eve's hash of a byte array: XXH3-128, seed 0, default secret.\x0a   Returns 16 big-endian digest bytes, identical on JVM and CLJS."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01buf"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

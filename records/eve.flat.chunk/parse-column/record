@@ -1,0 +1,29 @@
+vs-record 1
+name eve.flat.chunk/parse-column
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:cf2c6cd528d5c16bf6322b48e4af1bcf71e536109ee44c54a14a1d2533b27d20 1914
+module meta meta.wasm sha256:ede636c311dd689095d9c1cf7792ff9855ad729e2832a06c38d424cef8b8f91d 970 kind=0
+leaf meta 0 "eve.flat.chunk/parse-column"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-column"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The column at p holding n values: {:kind :n :valid off|nil :data off\x0a   :end off} plus kind extras (:base/:width, :values-col/:ends/:runs,\x0a   :batch-off for struct)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01p"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01wide?"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/u8
+inline eve.flat.chunk/off-at
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

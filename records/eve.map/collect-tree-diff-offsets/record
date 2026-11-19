@@ -1,0 +1,25 @@
+vs-record 1
+name eve.map/collect-tree-diff-offsets
+source vendor/eve/src/eve/map.cljc
+span sha256:4ab58fce36ecd8e3d93ef68a8c2fb229c608b645556ca2679b85f857581d4229 2435
+module meta meta.wasm sha256:22b0ae0a396ee7b04e65f51a782245377d31d2a800e9410be6b32880c181a0e6 921 kind=0
+leaf meta 0 "eve.map/collect-tree-diff-offsets"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-tree-diff-offsets"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Like retire-tree-diff! but COLLECTS slab-qualified offsets instead of freeing.\x0a        Returns a vector of old-tree node offsets that differ from new-tree."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01old-root"
+leaf meta 13 "\x01new-root"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

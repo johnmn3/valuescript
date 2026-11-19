@@ -1,0 +1,32 @@
+vs-record 1
+name eve.flat.chunk/finish-append
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:1cb694efff6523cf643f719bad5627860071577b8969812ced38bc627d4fcb2d 994
+module meta meta.wasm sha256:be544fd7d72056206c48ea9752911a6960f10ad75ece7e8700a4eb21ae5481d7 928 kind=0
+leaf meta 0 "eve.flat.chunk/finish-append"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01finish-append"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Pad the grown copy, patch its header length and root, and answer the\x0a   handle for new-root in a Ctx sharing the old chunk's tables."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01w"
+leaf meta 13 "\x01new-root"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/buf-chunk
+inline eve.flat-io/buf-patch-u32
+inline eve.flat-io/buf-pos
+inline eve.flat-io/buf-seek
+inline eve.flat-io/buf-u8
+inline eve.flat-io/u8
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

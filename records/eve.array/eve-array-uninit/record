@@ -1,0 +1,28 @@
+vs-record 1
+name eve.array/eve-array-uninit
+source vendor/eve/src/eve/array.cljc
+span sha256:0c999535aa95cc60ca50cc65ab75973a14273987309e47cb1fb37810b80d6d72 526
+module meta meta.wasm sha256:f9c4a7600b1c6162601b82303d9240c6d6e6cfa756027536cbe0196bd402dc17 1041 kind=0
+leaf meta 0 "eve.array/eve-array-uninit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-array-uninit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Allocate a typed array without zero-filling the data region.\x0a   Use when the caller will immediately overwrite all elements.\x0a   On CLJS, SAB memory is zero-initialized by spec, so this is safe even\x0a   if only partially written.\x0a   sio-first variant takes an explicit ISlabIO."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-kw"
+leaf meta 12 "\x01n"
+leaf meta 13 "\x01sio"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.array/default-sio
+inline eve.array/make-eve-array-instance
+inline eve.array/type-kw->subtype
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

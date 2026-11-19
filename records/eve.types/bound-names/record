@@ -1,0 +1,24 @@
+vs-record 1
+name eve.types/bound-names
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:da3aa04a40a3409d63669fdaf41e2d9b8650644d2eb64a157e506099d9fa4c33 1194
+module meta meta.wasm sha256:7411e95178ad14ee73a469ab0e7fccefaecafbfda5a0df446563f61f6a2e15b7 943 kind=0
+leaf meta 0 "eve.types/bound-names"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bound-names"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Every symbol a form binds anywhere (fn and method params, let / loop / letfn bindings, destructuring), as names \xe2\x80\x94\x0a   written in the forms VS's macro evaluator runs (no volatile, no clojure.string)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.read-region/on-exit!
+source vendor/eve/src/eve/read_region.cljc
+span sha256:cd8d349a4d963154b7c0ba982f4b25b2e3736fbdd75135407b364dfb587ead62 231
+module meta meta.wasm sha256:3c88945e9e2d276cc237ea0a167aa0f3d6121c965834a6bf7e35b5015b7a1ba6 815 kind=0
+leaf meta 0 "eve.read-region/on-exit!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.read-region"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01on-exit!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Inside a `$`: (release) run at the region's exit, with its holds; answers true. Outside one: nothing done, nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01release"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

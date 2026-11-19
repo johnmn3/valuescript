@@ -1,0 +1,39 @@
+vs-record 1
+name eve.map/hamt-get-view
+source vendor/eve/src/eve/map.cljc
+span sha256:b15a77f8138e461ba7318e10cdc282db5939ec634cacc45b8814a6268fb1b644 3328
+module meta meta.wasm sha256:59c4b9e5766bfcb6444aaa1e61b8443df09dfe3be25bc57120bdf82f91c62b05 1074 kind=0
+leaf meta 0 "eve.map/hamt-get-view"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hamt-get-view"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Find the key in the HAMT at root-off, resolving each node once\x0a   (alloc/node-view) and reading its words through the view. A node\x0a   the view cannot resolve hands off to hamt-get-words at the same\x0a   position and shift. kbkh is [kb kh shift0] (see hamt-get-words)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01root-off"
+leaf meta 13 "\x01kbkh"
+leaf meta 14 "\x01not-found"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/node-view
+inline eve.deftype-proto.alloc/parts-bytes
+inline eve.deftype-proto.alloc/parts-bytes-equal?
+inline eve.deftype-proto.alloc/parts-i32
+inline eve.deftype-proto.alloc/parts-u8
+inline eve.hamt-util/get-index
+inline eve.hamt-util/has-bit?
+inline eve.hamt-util/node-bit
+inline eve.map/bytes-length
+inline eve.map/deserialize-value-bytes
+inline eve.map/hashes-start-off
+inline eve.map/kv-data-start-off
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

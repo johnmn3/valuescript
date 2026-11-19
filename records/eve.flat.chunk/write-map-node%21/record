@@ -1,0 +1,26 @@
+vs-record 1
+name eve.flat.chunk/write-map-node!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:094e708e9fdd5fa1a404751582a6594b99ef11d35f380c8a627206a7b868e105 241
+module meta meta.wasm sha256:383e4e57e342298da29506d4fd540bea6eff7b2be7f0d84edda632b93e807511 779 kind=0
+leaf meta 0 "eve.flat.chunk/write-map-node!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-map-node!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "\x01cx"
+leaf meta 11 "\x01shape-idx"
+leaf meta 12 "\x01fields"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/write-offsets-node!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

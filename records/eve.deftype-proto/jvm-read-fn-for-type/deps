@@ -1,0 +1,16 @@
+clojure.core/get
+clojure.core/merge
+clojure.core/seq-to-map-for-destructuring
+clojure.core/seq?
+list
+str
+vs.core/num-add
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/prog-h-throwable
+vs.core/rt-kvmap-own
+vs.core/rt-lng-bits
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/case-core
+vs.macros/defn-core

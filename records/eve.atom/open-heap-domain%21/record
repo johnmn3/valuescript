@@ -1,0 +1,29 @@
+vs-record 1
+name eve.atom/open-heap-domain!
+source vendor/eve/src/eve/atom.cljc
+span sha256:74b373d54575b63bdd43ce3a04fddb6795732ba347d547ba103c63472fa0cc8a 507
+module meta meta.wasm sha256:76ddc0e2124e91732f25c66f88f90703db130092f8eea9f7533c931fe2c2a177 885 kind=0
+leaf meta 0 "eve.atom/open-heap-domain!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01open-heap-domain!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An in-process domain: heap slabs (JVM, bb) or the module SABs (CLJS), a\x0a   heap root and reader map. One participant, no heartbeat."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01opts"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.atom/init-domain-root!
+inline eve.atom/make-domain-state
+inline eve.atom/write-heartbeat!
+inline eve.deftype-proto.alloc/heap-domain-sio!
+inline eve.region/make-heap-region
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

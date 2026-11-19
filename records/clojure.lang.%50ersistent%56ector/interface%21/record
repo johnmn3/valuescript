@@ -1,0 +1,6 @@
+vs-record 1
+name clojure.lang.PersistentVector/interface!
+source src/clojure/lang/PersistentVector.vs
+span sha256:d4908d8b2f8802756bdd1e1463343ce5de73f35f43250449ab0cbb44ae0ec209 38
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

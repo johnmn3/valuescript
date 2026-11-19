@@ -1,0 +1,27 @@
+vs-record 1
+name eve.tally/register-placed!
+source vendor/eve/src/eve/tally.cljc
+span sha256:7862d9109b10ec0d722a91a75b891dff908bd0056a9dc341f43df645a23a6166 1183
+module meta meta.wasm sha256:2a00a08d219335e0b65f918249c9c83106a7c83e602b11f5a77110de273de82b 1586 kind=0
+leaf meta 0 "eve.tally/register-placed!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-placed!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A placement (eve.flat.place, inside the swap function) has laid an\x0a   image's blocks into sio's domain, unpublished. Record its tables for\x0a   hold-root!: root-off is the placed root; blocks names every placed\x0a   block once, {offset kind} with the kind the tally's reader names it by\x0a   (the root's, its root kind); edges is the image's relocation table\x0a   resolved to this domain's offsets, one [owner target] entry per\x0a   pointer, duplicates kept -- a block pointed at twice is held twice.\x0a\x0a   Answers true when the registration was taken (*count-at-place* bound);\x0a   with the flag off it records nothing and answers false. The tables are\x0a   validated by hold-root! against the domain's blocks before a single\x0a   word is written from them; a registration that does not validate is\x0a   dropped and the root is walked."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01root-off"
+leaf meta 13 "\x01blocks"
+leaf meta 14 "\x01edges"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/domain-root
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

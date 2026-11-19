@@ -1,0 +1,80 @@
+vs-record 1
+name eve.deftype-proto.alloc/ISlabRegion
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:3d7e0aa4cdde70ff8960f87a0e499b677977f671631abb6bec5e6f2c53c4d35b 313
+module value value.wasm sha256:ad933fc89b304a8d9fcf5e928063d3835aa629c02bad84aef0262954f79a2aa3 423 kind=2
+module meta meta.wasm sha256:17303b06b8c9ee11605ed58504a1017b8e3ab83a7603a643e5a2655b8c42044b 422 kind=0
+module meta.1 meta.1.wasm sha256:abfcf9d2b64c6825297d36ced9bc0008f4dea9812bf05fc96ea4e59bf16e3f18 701 kind=0
+module meta.2 meta.2.wasm sha256:9aebf9cf01631a3fab6c7cb76286ff0c442c0fae8d345ba17208e244e68ee911 687 kind=0
+module value.1 value.1.wasm sha256:d3212e7582f6e3daf77efb96843132d1ae8d617d28eaac77a9619ee68baee843 440 kind=2
+module meta.3 meta.3.wasm sha256:46ceeea523ebf86ed9c8ee2ebdc9bd84db1e3c3a7fa64a9788721018a395c859 444 kind=0
+module meta.4 meta.4.wasm sha256:0fe318cb4937136080b3aeb0edf0858f37dbca88f97d215e8d1ef8da2722e139 517 kind=0
+module meta.5 meta.5.wasm sha256:4ce12c26089bf7532546fc9e715756d02a6d7e1bf87b2b23c40c903f82b21acf 510 kind=0
+module meta.6 meta.6.wasm sha256:060c89f56bcace193d2ac43a307fd411566a0f6bfbcf638cda5b2a5f1af35976 715 kind=0
+leaf value 0 "eve.deftype-proto.alloc/ISlabRegion"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.alloc/ISlabRegion"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.deftype-proto.alloc/ISlabRegion--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype-proto.alloc"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01ISlabRegion--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.deftype-proto.alloc/ISlabRegion--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.deftype-proto.alloc"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01ISlabRegion--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.deftype-proto.alloc/ISlabRegion--vs-t--sio-mem-region"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.3 0 "eve.deftype-proto.alloc/ISlabRegion--vs-t--sio-mem-region"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 2 "vs.core/prog-h-def-var!"
+leaf meta.4 0 "eve.deftype-proto.alloc/ISlabRegion--vs-t--sio-mem-region"
+leaf meta.4 1 "lookup-value"
+leaf meta.4 2 "clo-f36998d4ff0a4275"
+leaf meta.4 3 "aset"
+leaf meta.5 0 "eve.deftype-proto.alloc/ISlabRegion"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "-sio-mem-region"
+leaf meta.5 3 "eve.deftype-proto.alloc/ISlabRegion--vs-t--sio-mem-region"
+leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.6 0 "eve.deftype-proto.alloc/-sio-mem-region"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.deftype-proto.alloc"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01-sio-mem-region"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01this"
+leaf meta.6 10 "\x01a1__"
+leaf meta.6 11 "\x01a2__"
+leaf meta.6 12 "list"
+leaf meta.6 13 "merge"
+leaf meta.6 14 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/ISlabRegion--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.chunk/vec-rep-of
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:149dea8d84ef6413cdb55721fd8444f2839fbfceaf4aed4f30f5e3da832d5d32 104
+module meta meta.wasm sha256:6c1564eff5fc5dd8e228864b859d1ad49cdb7a330cdab724af51ef09f483aac0 727 kind=0
+leaf meta 0 "eve.flat.chunk/vec-rep-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vec-rep-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/elem-count
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

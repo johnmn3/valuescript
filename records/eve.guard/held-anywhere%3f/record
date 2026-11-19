@@ -1,0 +1,23 @@
+vs-record 1
+name eve.guard/held-anywhere?
+source vendor/eve/src/eve/guard.clj
+span sha256:666b59f3fac9fcacc4b9288305f3616a8a8db8ee579769afb642eb666904d84e 174
+module meta meta.wasm sha256:86607d00d696fea6c85a28e5e432759a2faa799a260225f73af7d6e96a29467c 723 kind=0
+leaf meta 0 "eve.guard/held-anywhere?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.guard"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01held-anywhere?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ext"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

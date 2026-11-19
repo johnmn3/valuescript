@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Object/object?*
+source src/java/lang/Object.vs
+span sha256:bcf0f675415b990c0f4c5770672e310573fca1ee1e8883ae49462289702a7b77 74
+inline java.lang.Object/hex
+inline java.lang.Object/object?*
+inline vs.interop/new-object
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

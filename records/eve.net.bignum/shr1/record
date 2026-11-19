@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.bignum/shr1
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:615653fa3155477d4e54d1fee436ee1e2a4a7a9b43381a9655d7804c97de260c 149
+module meta meta.wasm sha256:dc614c18167c4d9103079f14058a7d870d788a5aef5a66aa718162cd648f114f 699 kind=0
+leaf meta 0 "eve.net.bignum/shr1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bignum"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shr1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "\xe2\x8c\x8aa / 2\xe2\x8c\x8b"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.net.bignum/norm
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

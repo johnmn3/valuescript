@@ -1,0 +1,25 @@
+vs-record 1
+name eve.hamt-util/accumulate-stripes
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:958338ef1b7b4f8e932e33924b4eb283bf15bca3b8bf65e80708ffe11ca50fdb 191
+module meta meta.wasm sha256:383e747d793e171700aee0f7c5e23277e41da1a9d0b7db7259b7dbbf3834b9a6 784 kind=0
+leaf meta 0 "eve.hamt-util/accumulate-stripes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01accumulate-stripes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01acc"
+leaf meta 10 "\x01buf"
+leaf meta 11 "\x01off"
+leaf meta 12 "\x01nb-stripes"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

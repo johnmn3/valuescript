@@ -1,0 +1,27 @@
+vs-record 1
+name eve.atom/mmap-unpin-epoch!
+source vendor/eve/src/eve/atom.cljc
+span sha256:be55a677ba3e71853c7d916db78505f7352e8dfb29440681024e8fb511b8cb9f 188
+module meta meta.wasm sha256:bf4ca56176a82a83e91aeb1894d9ff0b0e107e4a920178087ebf19ce9896eaef 831 kind=0
+leaf meta 0 "eve.atom/mmap-unpin-epoch!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mmap-unpin-epoch!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Clear the announcement. After the read, in a finally."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x01slot-idx"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.atom/worker-slot-offset
+inline eve.mem/-store-i32!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

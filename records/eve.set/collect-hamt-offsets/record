@@ -1,0 +1,28 @@
+vs-record 1
+name eve.set/collect-hamt-offsets
+source vendor/eve/src/eve/set.cljc
+span sha256:6b176fcc5da4520b1b5e863a35b41221217d0c30492ec5301f22c4d38f54c0b4 565
+module meta meta.wasm sha256:f637955572d9311729f39f98a711a98ca29c904dfceac3fe48a1e5e700b48379 810 kind=0
+leaf meta 0 "eve.set/collect-hamt-offsets"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-hamt-offsets"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Recursively collect all slab offsets in a HAMT node tree."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "\x01result"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/popcount32
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u8
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

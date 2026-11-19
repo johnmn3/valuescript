@@ -1,0 +1,16 @@
+assoc
+clojure.core/merge
+eve.deftype-proto.serialize/header-constructors
+eve.deftype-proto.serialize/type-constructors
+list
+swap!
+vs.core/num-int
+vs.core/prog-h-def-meta!
+vs.core/prog-h-state-swap-stmt4
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.core/rt-win-open
+vs.core/rt-win-q1
+vs.core/rt-win-q2
+vs.macros/defn-core

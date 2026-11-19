@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.sha256/sha256
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:6474e2e3559d219c3f46ee23f6317e26c8094b135784ece1a27601f497b73651 310
+module meta meta.wasm sha256:fa952750cdeaae105c46ada41d38457a550e20357727680bd7e71b8f3abb3fdc 747 kind=0
+leaf meta 0 "eve.net.sha256/sha256"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha256"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sha256"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the 32-byte digest of the bytes, as a vector of 0..255"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.net.sha256/pad
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,29 @@
+vs-record 1
+name eve.net.gcm/open
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:298fd86f55499bd11145e31e6e61fe8325788c026e3015a73132b13c05766e02 445
+module meta meta.wasm sha256:fa5d3fac8f92d3546019098cd75a04a1732e30eb67f8ba2f99441e6c957dcdc7 831 kind=0
+leaf meta 0 "eve.net.gcm/open"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.gcm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01open"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the plaintext of ciphertext \xe2\x80\x96 tag, or nil when the tag does not verify"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctr"
+leaf meta 12 "\x01key"
+leaf meta 13 "\x01iv"
+leaf meta 14 "\x01aad"
+leaf meta 15 "\x01sealed"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.net.gcm/setup
+inline eve.net.gcm/tag
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

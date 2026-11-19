@@ -1,0 +1,26 @@
+vs-record 1
+name eve.types/rewrite-method
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:ef641b47da6e3a436e36f5510c690fe15351b1520c3928ebb226d1189b452f19 165
+module meta meta.wasm sha256:f7f5f9b9c6cb1778c68a9b0e87c1b8eae8353073159c53e20718271590a1eb23 809 kind=0
+leaf meta 0 "eve.types/rewrite-method"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rewrite-method"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:keys"
+leaf meta 10 "\x02:as"
+leaf meta 11 "\x01args"
+leaf meta 12 "\x01body"
+leaf meta 13 "\x01m"
+leaf meta 14 "zipmap"
+leaf meta 15 "\x02:private"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

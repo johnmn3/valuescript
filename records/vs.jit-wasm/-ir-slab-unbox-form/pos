@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-341 2 -48 29 -48 48
+341 2 -5 20 -5 27
 398 2 2 7 2 28 or
 487 2 2 20 2 27
 500 2 2 7 2 28 or
@@ -10,9 +10,9 @@ vs-pos 1 relative
 677 2 5 19 5 39 vs.jit-wasm/-ir-slab-box-ref
 922 2 5 7 6 74
 924 2 6 17 6 39 vs.jit-wasm/-ir-slab-list?
-1259 2 -51 48 -51 63
+1259 2 -5 7 -5 28 or
 1348 2 6 40 6 63 vs.jit-wasm/-ir-node-block?
-1686 2 -51 48 -51 63
+1686 2 -5 7 -5 28 or
 1767 2 -2 45 -2 68 vs.jit-wasm/-ir-node-block?
 1775 2 4 5 7 9
 1779 2 -2 41 -2 77

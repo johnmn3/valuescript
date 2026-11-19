@@ -1,0 +1,21 @@
+vs-record 1
+name eve.journal-file/open-journal
+source vendor/eve/adapters/journal-file/unsupported/src/eve/journal_file.cljc
+span sha256:54f21f96e832afd6651c1e2528fa41def4ba9c8c03a42ab7df2a9f4f0b681b2c 40
+module meta meta.wasm sha256:f3132dcf8192867ea6ebf05837e5c013bd43643e44d8d018135ddefa65238bfe 657 kind=0
+leaf meta 0 "eve.journal-file/open-journal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.journal-file"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01open-journal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01path"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.journal-file/unsupported
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

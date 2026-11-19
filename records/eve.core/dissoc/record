@@ -1,0 +1,27 @@
+vs-record 1
+name eve.core/dissoc
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:f1cba6c1bcc643e5e5c61f364bd7c14abba9ff01f66dd73125440c6f5719bccc 374
+module meta meta.wasm sha256:78a9840479fe60cfb612b4ad4aded3fc6fb12f2e988af2f69c7650a5413ec0c5 1009 kind=0
+leaf meta 0 "eve.core/dissoc"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01dissoc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "As clojure.core/dissoc: zero or more keys, removed in order.\x0a   The JVM and cljs eve.core alias their host's variadic dissoc; this\x0a   surface must not be narrower \xe2\x80\x94 the same truncation the variadic\x0a   assoc fix removed, one definition down."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01&"
+leaf meta 14 "\x01ks"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.core/-dissoc
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

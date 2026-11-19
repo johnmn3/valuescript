@@ -1,0 +1,27 @@
+vs-record 1
+name eve.deftype-proto.coalesc/try-coalesc-alloc-rung!
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:5499a059acd5ca803f891cd183c82d611166518e87ee10ed391c2fdbe45a63e7 995
+module meta meta.wasm sha256:7924b7d85fd02d3f94ced0b0eb2fb094caa2e0c151ee4650ef8f267fb073ae4a 1216 kind=0
+leaf meta 0 "eve.deftype-proto.coalesc/try-coalesc-alloc-rung!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01try-coalesc-alloc-rung!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A rung block of rung-idx (0-13; (rung-idx + 2) whole 65536 chunks)\x0a   from the coalescing region: its data-region byte offset, or nil\x0a   when no rung block is free and no variable block can be carved to\x0a   exactly the rung size. Pass 1 reuses a FREE descriptor stamped\x0a   with this rung's field \xe2\x80\x94 the per-rung free list. Pass 2 carves.\x0a   The rung field is stamped under the descriptor's lock before the\x0a   block is published ALLOCATED."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01region"
+leaf meta 12 "\x01rung-idx"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.coalesc/desc-table-offset
+inline eve.deftype-proto.coalesc/max-descs
+inline eve.deftype-proto.coalesc/rung-size
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

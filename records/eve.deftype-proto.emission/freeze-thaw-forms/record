@@ -1,0 +1,24 @@
+vs-record 1
+name eve.deftype-proto.emission/freeze-thaw-forms
+source vendor/eve/src/eve/deftype_proto/emission.cljc
+span sha256:94944e0b7f2c84d592940f65071993dc7108dd44c8e96afc41fc697a8a5b5eff 1098
+module meta meta.wasm sha256:49415157734d7edffa897e0d6f6a8dd4044154844c89ca0b296af378960f0028 1204 kind=0
+leaf meta 0 "eve.deftype-proto.emission/freeze-thaw-forms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.emission"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01freeze-thaw-forms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The generated freeze/thaw method pairs (eve.flat.sister/\x0a   IFreezeThaw), as a vector of extend-type forms: the pair on the\x0a   persistent kind \xe2\x80\x94 total on it: -freeze freezes it, -thaw is its\x0a   materialization \xe2\x80\x94 and, when flat-name (a sister class was\x0a   realized), the pair on the flat kind, reversed: -thaw thaws it,\x0a   -freeze freezes the flat value into a domain. The dispatcher never\x0a   calls a method a kind does not have."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-name"
+leaf meta 12 "\x01flat-name"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

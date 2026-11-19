@@ -1,0 +1,26 @@
+vs-record 1
+name eve.deftype-proto.data/eve->clj
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:b6ede235107d927d8957df05d0d5955829b6bd67d335746963b5a928a625417d 1458
+module meta meta.wasm sha256:e1e1ee275deb39a9a982141bb922e6e15fd3f5f8fe4deec209def407867d8e63 979 kind=0
+leaf meta 0 "eve.deftype-proto.data/eve->clj"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve->clj"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Recursively materialize an Eve value into plain Clojure data.\x0a   Portable: works on JVM and (once IPlain is implemented there) CLJS.\x0a   Scalars and already-plain values pass through unchanged; Eve collections\x0a   become persistent maps/sets/vectors/lists. Idempotent."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-plain
+inline eve.deftype-proto.data/IPlain--vs-sat?
+inline eve.deftype-proto.data/IsEve--vs-sat?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

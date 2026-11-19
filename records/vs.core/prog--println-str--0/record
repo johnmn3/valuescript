@@ -8,4 +8,4 @@ leaf fn 1 "vs.core/prog-h-pr-join"
 leaf fn 2 "\x0a"
 leaf fn 3 "vs.core/rt-scat"
 layout none
-minter 4ee1dbc040cd48f618dacd168e79d6e266d8920c3a1eb46e24f67e3025a112f8
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

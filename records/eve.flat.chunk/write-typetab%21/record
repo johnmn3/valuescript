@@ -1,0 +1,29 @@
+vs-record 1
+name eve.flat.chunk/write-typetab!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:364a39521a1dcc325c6ca4a64c53c23fa9b42ca4b621fab9b62c730fd9b18b9d 583
+module meta meta.wasm sha256:46cab41f9dc16238aec077649b87c4f5e179de801a399bfd9a4fb7a3bf4efe71 732 kind=0
+leaf meta 0 "eve.flat.chunk/write-typetab!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-typetab!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "\x01cx"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.encoding/utf8-bytes
+inline eve.flat-io/buf-bytes
+inline eve.flat-io/buf-i64
+inline eve.flat-io/buf-u8
+inline eve.flat-io/buf-varint
+inline eve.flat.chunk/byte-len
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

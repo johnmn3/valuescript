@@ -1,0 +1,30 @@
+vs-record 1
+name eve.atom/notify-watchers!
+source vendor/eve/src/eve/atom.cljc
+span sha256:c78b25fa659ed42c5dd994292456b66373113d772d6031c44efb9abb0023f358 644
+module meta meta.wasm sha256:7f69bfbcec43535eeaf3b50f27e742a67fd0237f0d8befdaa6b01973dd4c2d5f 1169 kind=0
+leaf meta 0 "eve.atom/notify-watchers!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01notify-watchers!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Fire a slot's watchers with the delivered old/new (spec clauses 2\xe2\x80\x934:\x0a   (cb key atom old new)), then the registered notify listeners\x0a   (clause 5). The atom argument is the canonical handle for the slot \xe2\x80\x94\x0a   (MmapAtom. ds slot), the same object domain-lookup returns. Callback\x0a   exceptions propagate to the swapper, as in Clojure."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x01atom-slot-idx"
+leaf meta 13 "\x01old-delivered"
+leaf meta 14 "\x01new-delivered"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.atom/MmapAtom--vs-new
+inline eve.atom/fire-watches!
+inline eve.atom/watches-for
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

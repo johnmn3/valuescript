@@ -1,0 +1,28 @@
+vs-record 1
+name eve.digest/root-hash
+source vendor/eve/src/eve/digest.cljc
+span sha256:57871f2f7b309269e905847f8cfb4dde8d9260c86ae1f62aa9d6fcab730cf30a 683
+module meta meta.wasm sha256:65895e5fcecda7039e7f922202c11eb6fb40e4744508ee129afbae3da306927a 1061 kind=0
+leaf meta 0 "eve.digest/root-hash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01root-hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The root's hash word: the latched word when the cache block carries\x0a   one, else (compute) \xe2\x80\x94 a 0-arg fn answering the resident hash exactly\x0a   as the caller computes it today \xe2\x80\x94 latched on the way out. The word is\x0a   stored and served verbatim. Always answers: with no cache (no row, a\x0a   full slab) it is exactly (compute)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01hdr"
+leaf meta 13 "\x01compute"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.digest/latch!
+inline eve.digest/latched?
+inline eve.slab-io/read-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -227,6 +227,16 @@ vs-pos 1 relative
 11455 2 38 9 51 106 cond
 11457 2 40 35 40 57
 11480 2 40 24 40 58 vs.analyzer/cljs-dots
+11527 2 -12 51 -12 73 vs.analyzer/scope-local
+11532 2 40 24 40 58 vs.analyzer/cljs-dots
+11774 2 -9 78 -9 97 vs.analyzer/cljs-sym
+11796 2 40 24 40 58 vs.analyzer/cljs-dots
+11834 2 -9 109 -9 133
+11842 2 -9 112 -9 130
+11855 2 -9 109 -9 133
+11856 2 40 24 40 58 vs.analyzer/cljs-dots
+11972 2 -9 98 -9 134
+11985 2 40 24 40 58 vs.analyzer/cljs-dots
 12200 2 40 13 42 63
 12202 2 41 56 41 78 vs.analyzer/cljs-sym
 12219 2 41 41 41 114 vs.analyzer/accumulator-2

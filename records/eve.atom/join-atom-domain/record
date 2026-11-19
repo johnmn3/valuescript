@@ -1,0 +1,23 @@
+vs-record 1
+name eve.atom/join-atom-domain
+source vendor/eve/src/eve/atom.cljc
+span sha256:8dba670fc500c9d9fc5e9d12a6eff5b174f5560226fa489b1a05b07eee4a62da 153
+module meta meta.wasm sha256:79848df8eb7b90989f08dc325ad18e385c75961d4e7d20730d60385b9ac1b1d0 782 kind=0
+leaf meta 0 "eve.atom/join-atom-domain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01join-atom-domain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Join an existing mmap domain at base-path (prefer persistent-atom-domain)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01base-path"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

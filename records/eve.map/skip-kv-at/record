@@ -1,0 +1,26 @@
+vs-record 1
+name eve.map/skip-kv-at
+source vendor/eve/src/eve/map.cljc
+span sha256:7f53b716d5916f295792c8770a8809681455dc6c9064cf44594a862c28483864 284
+module meta meta.wasm sha256:27ae3554db3a20f64f1fc76d32a2b0e82d446e725bc4b1aa2785a9652940115e 838 kind=0
+leaf meta 0 "eve.map/skip-kv-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01skip-kv-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Skip a KV pair at pos within node, returning offset after it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01node-off"
+leaf meta 13 "\x01pos"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

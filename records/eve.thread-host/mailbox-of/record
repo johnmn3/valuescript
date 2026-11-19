@@ -1,0 +1,22 @@
+vs-record 1
+name eve.thread-host/mailbox-of
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:bbd018bac23fa709065da87dc3a5eef28af98c2f8c0de7f6c8d96135b160c0d4 46
+module meta meta.wasm sha256:2824a8d4913583444d22c8b1fe5a05e71c51a6a26e56c7d332ca229f9e126bf1 710 kind=0
+leaf meta 0 "eve.thread-host/mailbox-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mailbox-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01addr"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

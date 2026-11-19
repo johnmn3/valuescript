@@ -1,0 +1,8 @@
+vs-record 1
+name eve.hamt-util/__form56
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:75115f87003d2fcbffbe762fef7fd15673a3617ac5995a8a4b3359a2c85ed769 51
+module clo-413984bb1c0f2815 clo-413984bb1c0f2815.wasm sha256:9377c3bda62a45736a37216c1a0961860d340245d8a65ee4f5283eeba635c120 429 kind=1 cid=clo-413984bb1c0f2815 capc=0 argc=0
+leaf clo-413984bb1c0f2815 0 "atom"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

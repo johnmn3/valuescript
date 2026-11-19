@@ -1,0 +1,28 @@
+vs-record 1
+name eve.digest/digest-verdict
+source vendor/eve/src/eve/digest.cljc
+span sha256:1f2ca289003a606933fcc22579306d65571e78dd3b80352bdf10ba0bf77e4950 571
+module meta meta.wasm sha256:cb58f5db926362546a812e83ed44a290fb48e8edb1db016db195a27d7094ab20 1137 kind=0
+leaf meta 0 "eve.digest/digest-verdict"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01digest-verdict"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Phase 4's \xc2\xa72b verdict for two roots OF THE SAME collection type (the\x0a   caller's seam carries that partition gate): :equal when both roots'\x0a   content digests are latched-or-computed here and byte-equal, :unequal\x0a   when both are known and differ, :walk for anything else \xe2\x80\x94 a root with\x0a   no digest (by-reference content), or any doubt."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio-a"
+leaf meta 12 "\x01hdr-a"
+leaf meta 13 "\x01a"
+leaf meta 14 "\x01sio-b"
+leaf meta 15 "\x01hdr-b"
+leaf meta 16 "\x01b"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

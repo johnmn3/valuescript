@@ -1,0 +1,31 @@
+vs-record 1
+name eve.atom/flush-zero-queue!
+source vendor/eve/src/eve/atom.cljc
+span sha256:d591a9b2ca2ad177b9e08fb69ee7e66744b9a59d5a6fbd793c383e46f73e75e6 2426
+module meta meta.wasm sha256:74a495ce98e75dbf9513ee903aa22864f2c225372099e3f2bc12d67c8a0ba795 2646 kind=0
+leaf meta 0 "eve.atom/flush-zero-queue!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flush-zero-queue!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Free the zero queue's entries whose epoch no live reader pins\x0a  (eve.tally/flush!). The safe epoch is the retire path's existing\x0a  input \xe2\x80\x94 the minimum pinned reader epoch \xe2\x80\x94 with ONE added bound\x0a  (RETENTION FLOOR, fix (b), decision 2026-10-27): a journal\x0a  domain's floor epoch, the oldest epoch recovery may still install.\x0a  The journal pins that epoch the way a slow reader pins its read\x0a  epoch: blocks reachable from it are not recycled while its record\x0a  survives. The floor is per-process state set at recovery and\x0a  advanced at every flush (to the previous flush's epoch \xe2\x80\x94 the\x0a  FLUSH-ADVANCE rule below, journal-flush!) and at checkpoint, so\x0a  a stale local floor only ever makes this process's flush more\x0a  conservative.\x0a\x0a  The flush's own writes (bitmap + descriptor writes of the frees) are\x0a  NOT forced here: the classes of the blocks it may free (the queue at\x0a  entry \xe2\x80\x94 the set this flush used to force) are noted on the domain\x0a  (:unforced) and the next commit's force sweeps them with its\x0a  own (journal-flush!'s sweep, the force-ordering form's pre-CAS sweep;\x0a  a checkpoint, sync! and close force the whole domain). Every block\x0a  this flush frees is unreachable from every version recovery can\x0a  install (its epoch is below the floor), so a crash before that force\x0a  can only find a freed block still allocated, or a count above its\x0a  holders (a cascade drop never forced) \xe2\x80\x94 the leak direction, never a\x0a  use-after-free. (Measured, fix-for-release-2 E2: the flush runs on\x0a  every single-swap commit \xe2\x80\x94 its queue never falls under\x0a  FLUSH_QUEUE_THRESHOLD \xe2\x80\x94 so a force here was a second whole-class\x0a  force per commit, ~3.9 ms of an add-5 commit's 17.9 on the bench\x0a  box.)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x01root-r"
+leaf meta 13 "\x01sio"
+leaf meta 14 "\x01retire-q"
+leaf meta 15 "\x01journal"
+leaf meta 16 "\x01durable-commits?"
+leaf meta 17 "\x01base-path"
+leaf meta 18 "\x01unforced"
+leaf meta 19 "zipmap"
+leaf meta 20 "\x02:private"
+leaf meta 21 "list"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

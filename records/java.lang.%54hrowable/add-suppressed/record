@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Throwable/add-suppressed
+source src/java/lang/Throwable.vs
+span sha256:62e3bc33d5b49c42735e03bddb04bf743ac349c2c08670bda062ad45c4f29232 418
+inline java.lang.Throwable/-to-string
+inline java.lang.Throwable/cause
+inline java.lang.Throwable/init-cause
+inline java.lang.Throwable/message
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

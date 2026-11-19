@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.UUID/-time-based!
+source src/java/util/UUID.vs
+span sha256:d6670891e7d9d75484f3601df19bc453edae7039a90f279a889599718d332fe3 136
+inline java.util.UUID/-compare
+inline java.util.UUID/-long-of
+inline java.util.UUID/-nibble
+inline java.util.UUID/-time-based!
+inline java.util.UUID/-variant
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

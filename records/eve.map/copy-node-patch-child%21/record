@@ -1,0 +1,33 @@
+vs-record 1
+name eve.map/copy-node-patch-child!
+source vendor/eve/src/eve/map.cljc
+span sha256:f95bc66d99774bc62c650306cb232f097ecf75cc5b44a16aad659f997857d6f3 414
+module meta meta.wasm sha256:4ab0ac0871b389a14af126709b67a74c1578435e46e2ec44075cc56f85e68ba6 950 kind=0
+leaf meta 0 "eve.map/copy-node-patch-child!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01copy-node-patch-child!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Bulk-copy a bitmap node and patch one child pointer. Returns new offset."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01src-off"
+leaf meta 13 "\x01data-bm"
+leaf meta 14 "\x01node-bm"
+leaf meta 15 "\x01child-idx"
+leaf meta 16 "\x01new-child-off"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline eve.map/node-byte-size
+inline eve.slab-io/alloc!
+inline eve.slab-io/copy-block!
+inline eve.slab-io/write-i32!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

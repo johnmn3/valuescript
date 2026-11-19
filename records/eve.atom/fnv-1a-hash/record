@@ -1,0 +1,23 @@
+vs-record 1
+name eve.atom/fnv-1a-hash
+source vendor/eve/src/eve/atom.cljc
+span sha256:72b923a45b8fd8b845350c5e7e15177eca494b560329d810629a490bcc85a180 159
+module meta meta.wasm sha256:3095a4bc39ca5a2ed336ce07031a2fe7cb8ad2ad5a0ff8ed088ff296f8c7719a 695 kind=0
+leaf meta 0 "eve.atom/fnv-1a-hash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fnv-1a-hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.int32/i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.core/invoke
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:ffc883364ec742186cb536598dcf7710c4303565be4221a91edded48a6e7231f 113
+module meta meta.wasm sha256:704ebfb67f4d8c780e118506f7c96bdee694d183c5064deb43b39c13d182f984 742 kind=0
+leaf meta 0 "eve.core/invoke"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01invoke"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01c"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.core/-invoke
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.map/HAMT_MAX_NODES
+source vendor/eve/src/eve/map.cljc
+span sha256:0da1e84f076b7c1357064f0f34c3ddf9b58bacc2591f17aba606f9045e4a4def 46
+module value value.wasm sha256:d10fb386efd0b7fa75ad160d0e02b633c48fbca61ed634ac76fe5cd92711bfe8 465 kind=2
+module meta meta.wasm sha256:d66281b85ee575d3ba5a4d982d7c55a2ea5bd408ae4a94b9399a0e2dce8b4fa4 715 kind=0
+leaf value 0 "eve.map/HAMT_MAX_NODES"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.map/HAMT_MAX_NODES"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01HAMT_MAX_NODES"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:const"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

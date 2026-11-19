@@ -1,0 +1,12 @@
+clojure.core/merge
+contains?
+eve.deftype-proto.proto-map/cljs->jvm
+eve.deftype-proto.vocab/strip-cljs-core
+list
+symbol?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core

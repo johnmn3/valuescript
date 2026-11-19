@@ -1,0 +1,27 @@
+vs-record 1
+name eve.flat.chunk/header-ctx
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:848afe3c7877c30b68349d960dd4dd8f44d607cc0d94369910e41b14dd8a6272 2927
+module meta meta.wasm sha256:fe86c086925dacbaf962cfb9b94cfb5d7d439a554a99cd70da1e17b85830c3fc 909 kind=0
+leaf meta 0 "eve.flat.chunk/header-ctx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01header-ctx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The Ctx for chunk bytes bs. checked? enforces the \xc2\xa710 header door:\x0a   magic, version, length = the bytes given, table offsets in range."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x01checked?"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/u8
+inline eve.flat.chunk/parse-typetab
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

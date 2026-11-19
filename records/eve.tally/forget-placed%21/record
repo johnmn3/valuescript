@@ -1,0 +1,26 @@
+vs-record 1
+name eve.tally/forget-placed!
+source vendor/eve/src/eve/tally.cljc
+span sha256:95fa8163925d85aa842553c3c00607912ed06cabc08189b96aa4d6a937784ab3 471
+module meta meta.wasm sha256:73ca19f0760cd1c107863104187d88409c366d27aa9d0f031f461f14f4349824 868 kind=0
+leaf meta 0 "eve.tally/forget-placed!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01forget-placed!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Drop any registration for root-off in sio's domain without using it (a\x0a   placement rolled back by its owner). Answers whether one was present."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01root-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/domain-root
+inline eve.host/lock!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,26 @@
+vs-record 1
+name eve.atom/fire-watches!
+source vendor/eve/src/eve/atom.cljc
+span sha256:6c436810e5600daff263dcc2d79ad1dd26b81521eebfed8b711640ad1ddb8854 241
+module meta meta.wasm sha256:a491e487a0b297b41df487ab79863dec5bb4d8f71defd57bf97f990840a97578 895 kind=0
+leaf meta 0 "eve.atom/fire-watches!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fire-watches!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Fire a watches map ({key cb}) at target with old/new:\x0a   (cb key target old new), in map order, exceptions propagating\x0a   to the caller."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01watches"
+leaf meta 12 "\x01target"
+leaf meta 13 "\x01old"
+leaf meta 14 "\x01new"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

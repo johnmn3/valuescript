@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.chunk/set-elements
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:9f2bf16261207d3a5f00900669fd9e7f5c95e76cd36157ed3c243a26edc924b4 127
+module meta meta.wasm sha256:e5140e2f7f1e3f6fcce3abf4b5496ead643e571b32f77c47a8b82ef01d4aa759 731 kind=0
+leaf meta 0 "eve.flat.chunk/set-elements"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-elements"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/set-parts
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,25 @@
+vs-record 1
+name eve.slab-io/domain
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:4736d1c6ed8a6019ede20d70a62fd4a4bbe172c6ac2bf8af06dfa09cf77d2d24 269
+module meta meta.wasm sha256:eb61f6676d50079cd81fb990d1ae602dac063bf987bb4196869e68fdaa6fb228 743 kind=0
+leaf meta 0 "eve.slab-io/domain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01domain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The slab I/O of slab context ctx: its record's address."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/claim-record!
+inline eve.slab-io/sync-record!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

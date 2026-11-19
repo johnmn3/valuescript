@@ -1,0 +1,24 @@
+vs-record 1
+name eve.atom/watch-remove
+source vendor/eve/src/eve/atom.cljc
+span sha256:69ee61f5ecea5f59f06fe5731cd2d98ff262ac50cb1c01b243714d468e701bae 107
+module meta meta.wasm sha256:d0dbe1bf5fbc127fc7656b43fa1a682e1daa5024d0be03c31b6748a881201143 763 kind=0
+leaf meta 0 "eve.atom/watch-remove"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01watch-remove"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Registry op: the watches map with key k removed."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01watches"
+leaf meta 12 "\x01k"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

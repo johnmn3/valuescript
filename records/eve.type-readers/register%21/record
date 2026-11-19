@@ -1,0 +1,26 @@
+vs-record 1
+name eve.type-readers/register!
+source vendor/eve/src/eve/type_readers.cljc
+span sha256:6a230f074a333ecb3cc893216e0e09f55ad2b8eabc41f1ccb7f7cbe953d6fe33 2182
+module meta meta.wasm sha256:9dbe5ad7ec7519575b63b74b114f10f74b9636dfa30caf65d603f4c9f53f0775 993 kind=0
+leaf meta 0 "eve.type-readers/register!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.type-readers"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Install tag -> reader in the host registry (repeat loading replaces it).\x0a   clojure.edn uses default-data-readers; core read uses *data-readers*.\x0a   Updating roots preserves unrelated tags and current thread bindings."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-key"
+leaf meta 12 "\x01tag"
+leaf meta 13 "\x01read-fn"
+leaf meta 14 "\x01print-info"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

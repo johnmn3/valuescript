@@ -1,21 +1,14 @@
 == fn
 vs-pos 1 relative
-341 2 -8 3 0 13
-401 2 2 11 2 25 vs.jit-wasm/-vcount
-480 2 -29 9 -29 16
-484 2 2 11 2 25 vs.jit-wasm/-vcount
-524 2 -12 51 -12 60 vs.jit-wasm/-vempty
-549 2 -29 9 -29 16
-574 2 -12 51 -12 60 vs.jit-wasm/-vempty
-575 2 2 11 2 25 vs.jit-wasm/-vcount
-580 2 -25 7 -11 19
-584 2 2 11 2 25 vs.jit-wasm/-vcount
-605 2 -17 19 -13 23
-617 2 2 11 2 25 vs.jit-wasm/-vcount
-743 2 -24 17 -24 40
-748 2 2 11 2 25 vs.jit-wasm/-vcount
-796 2 -30 76 -30 93 vs.jit-wasm/call-arg
-801 2 2 11 2 25 vs.jit-wasm/-vcount
+341 2 2 11 2 25 vs.jit-wasm/-vcount
+424 2 -39 33 -39 115 vs.jit-wasm/-vempty
+449 2 -25 11 -21 19
+474 2 -39 33 -39 115 vs.jit-wasm/-vempty
+475 2 2 11 2 25 vs.jit-wasm/-vcount
+510 2 -18 34 -18 43 vs.jit-wasm/-vempty
+517 2 2 11 2 25 vs.jit-wasm/-vcount
+605 2 -30 76 -30 93 vs.jit-wasm/call-arg
+650 2 2 11 2 25 vs.jit-wasm/-vcount
 847 2 2 3 7 27
 849 2 4 7 7 25 when
 860 2 4 13 4 20
@@ -28,8 +21,6 @@ vs-pos 1 relative
 1338 2 6 43 6 57 vs.jit-wasm/-vnth
 1558 2 -2 103 -2 116
 1565 2 6 43 6 57 vs.jit-wasm/-vnth
-1800 2 -12 11 -12 63
-1858 2 6 43 6 57 vs.jit-wasm/-vnth
 1859 2 6 9 6 58
 1866 2 4 7 7 25 when
 1867 2 7 16 7 23

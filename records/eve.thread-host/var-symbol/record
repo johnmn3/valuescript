@@ -1,0 +1,20 @@
+vs-record 1
+name eve.thread-host/var-symbol
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:877f15c0f6587955094623aa6fbd9e8fb125421deaaf686e5433115e0fdf898f 95
+module meta meta.wasm sha256:ff13a41adc4608df7ed3303ca5a9059d274be2bdfe886b3a444f99c656ae7335 648 kind=0
+leaf meta 0 "eve.thread-host/var-symbol"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01var-symbol"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

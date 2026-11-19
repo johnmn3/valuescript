@@ -1,0 +1,29 @@
+vs-record 1
+name eve.map/write-map-header!
+source vendor/eve/src/eve/map.cljc
+span sha256:b4c8cdae625eb0b8e3a626b895253ecc6618d1eb87da9672ed3a438e1f154e20 422
+module meta meta.wasm sha256:ec95c1ffcfd3d13e2e20c1e87a8be2d1392614f98b25020c26f6d5f98db9d7a8 812 kind=0
+leaf meta 0 "eve.map/write-map-header!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-map-header!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Allocate and write a 12-byte EveHashMap header. Returns slab offset."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01cnt"
+leaf meta 13 "\x01root-off"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/alloc!
+inline eve.slab-io/write-i32!
+inline eve.slab-io/write-u16!
+inline eve.slab-io/write-u8!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,27 @@
+vs-record 1
+name eve.atom/version
+source vendor/eve/src/eve/atom.cljc
+span sha256:86bfe0bbce1d2784030fa8692ca78791c04f39711d68f781368f938b08ddce85 623
+module meta meta.wasm sha256:7afc77dcd531f11b26bfd532d830d7c5b648ae8f67933bffa7539d9e02c599e1 1085 kind=0
+leaf meta 0 "eve.atom/version"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01version"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[domain-epoch root-pointer] of atom a, read epoch first: equal readings name one value of a \xe2\x80\x94 a commit to any atom\x0a   of the domain moves the epoch after its pointer moves, and a pointer comes back only after the commit that moved\x0a   it away has moved the epoch (its block is freed past that epoch). Unequal readings say nothing (a commit elsewhere\x0a   in the domain, or the same value written again)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.atom/-atom-slot-idx
+inline eve.atom/atom-domain-state
+inline eve.deftype-proto.data/atom-slot-offset
+inline eve.mem/-load-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

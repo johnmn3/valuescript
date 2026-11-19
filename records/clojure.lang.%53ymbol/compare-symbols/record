@@ -1,0 +1,7 @@
+vs-record 1
+name clojure.lang.Symbol/compare-symbols
+source src/clojure/lang/Symbol.vs
+span sha256:1eba8722d81b8f14fae00073f93ac2e282f46a213612ae10d5673b8e7cddeefd 405
+inline clojure.lang.Symbol/compare-symbols
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

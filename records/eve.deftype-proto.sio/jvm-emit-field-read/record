@@ -1,0 +1,26 @@
+vs-record 1
+name eve.deftype-proto.sio/jvm-emit-field-read
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:17c5a9c0180877bb31198b2767d906ce9f12b6ea4a4315ed52bfee0f4b7c4f1c 863
+module meta meta.wasm sha256:3c7c90327b4c06c65083e66ad12db19e3f64ff7c4663767b673197dc1a9f7935 850 kind=0
+leaf meta 0 "eve.deftype-proto.sio/jvm-emit-field-read"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.sio"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jvm-emit-field-read"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Emit a JVM field read expression."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01field-spec"
+leaf meta 12 "\x01slab-off-expr"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto/jvm-read-fn-for-type
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

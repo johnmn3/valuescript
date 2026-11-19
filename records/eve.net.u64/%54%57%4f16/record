@@ -1,0 +1,22 @@
+vs-record 1
+name eve.net.u64/TWO16
+source vendor/eve/src/eve/net/u64.cljc
+span sha256:40170b1353661ce9d71be2c4c28fb1c176eccfc63d14d8186e971fb0d20fd0a1 25
+module value value.wasm sha256:c448731863d3d7b580d4a0ce73ceb6527d0b145dd15960ff637e8b47e2b2816b 460 kind=2
+module meta meta.wasm sha256:1dbdd28c7288af8fe644d31a491539e461e5c56231bc9f59e45e409f859b3a8c 680 kind=0
+leaf value 0 "eve.net.u64/TWO16"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.u64/TWO16"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.u64"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TWO16"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

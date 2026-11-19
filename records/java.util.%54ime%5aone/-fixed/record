@@ -1,0 +1,23 @@
+vs-record 1
+name java.util.TimeZone/-fixed
+source src/java/util/TimeZone.vs
+span sha256:5fc2d045262ba25ac40531195e5ca946ee36496b7b454cb6cfb39d779ac0ad17 359
+module value value.wasm sha256:66fba1c35bf967b254a46f8f54423053f49eb70ab2d79b3f99244d879e0de78a 1171 kind=2
+leaf value 0 "java.util.TimeZone/-fixed"
+leaf value 1 "EST"
+leaf value 2 "MST"
+leaf value 3 "HST"
+leaf value 4 "\x02:raw"
+leaf value 5 "java.util.TimeZone/-hour"
+leaf value 6 "lookup-value"
+leaf value 7 "\x02:dst"
+leaf value 8 "\x02:rule"
+leaf value 9 "\x02:names"
+leaf value 10 "Eastern Standard Time"
+leaf value 11 "vs.core/rt-kvmap-own"
+leaf value 12 "Mountain Standard Time"
+leaf value 13 "Hawaii Standard Time"
+leaf value 14 "zipmap"
+leaf value 15 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

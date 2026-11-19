@@ -1,0 +1,24 @@
+vs-record 1
+name eve.crypto/x25519
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:c7200cd9f21fe7edd19b7b1b7600cad3b95b00c0e4a5b1997db35b9587f04028 124
+module meta meta.wasm sha256:7fc454976952a353c4d5c97673ed5f7264d8b9044aa1dbde61cd38336228b5a2 784 kind=0
+leaf meta 0 "eve.crypto/x25519"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01x25519"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "X25519 (RFC 7748): the 32-byte u-coordinate of [k]u, k and u 32 little-endian bytes"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01k"
+leaf meta 12 "\x01u"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

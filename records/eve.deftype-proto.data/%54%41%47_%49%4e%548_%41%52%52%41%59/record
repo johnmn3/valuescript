@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.data/TAG_INT8_ARRAY
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:b707ad80608a6a1a6ae16b470f15319aed9afa4b3b2a631f56f512aaa05a2998 43
+module value value.wasm sha256:609d7320b32bb1dbcfbca42fb7383f086a477e5b10ad85592931207c973bae22 491 kind=2
+module meta meta.wasm sha256:821f0e042dc25359ce85410d2ee75a4238570caa1727ed3fb1b22913db5f7765 720 kind=0
+leaf value 0 "eve.deftype-proto.data/TAG_INT8_ARRAY"
+leaf value 1 "js/Int8Array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/TAG_INT8_ARRAY"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TAG_INT8_ARRAY"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

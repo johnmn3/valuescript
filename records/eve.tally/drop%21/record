@@ -1,0 +1,27 @@
+vs-record 1
+name eve.tally/drop!
+source vendor/eve/src/eve/tally.cljc
+span sha256:b50d43eab152e11ea6f48ad4686b8f9ee8402d3fa2dac1cecd6c0e44795b9f09 193
+module meta meta.wasm sha256:b22c27416c5e3bdeaf168915fe5dd6aed8a1c0118a81cec70059e330030ef297 837 kind=0
+leaf meta 0 "eve.tally/drop!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01drop!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A holder lets the block at off of kind go. park! queues a block that reached 0: (park! off kind)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01kind"
+leaf meta 14 "\x01park!"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.tally/live?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

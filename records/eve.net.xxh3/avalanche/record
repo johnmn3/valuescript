@@ -1,0 +1,26 @@
+vs-record 1
+name eve.net.xxh3/avalanche
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:fd4133528ff00fce606fc18a562901cff4cc74c78dac470732f2a7121f424fa9 117
+module meta meta.wasm sha256:2ff3f0ac9f5b08b7c62561c2c73eaadfcb2b91aacf838251f6e76dddff62f814 748 kind=0
+leaf meta 0 "eve.net.xxh3/avalanche"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.xxh3"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01avalanche"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "XXH3's"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01h"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.net.u64/shr
+inline eve.net.u64/xor
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -11,4 +11,4 @@ leaf fn 4 "vs.analyzer/accumulator-1"
 leaf fn 5 "vs.analyzer/make-list"
 leaf fn 6 "vs.analyzer/accumulator-2"
 layout none
-minter 1b6e4c3b2c51b03bd1dfb9ed4d9e9ba9a3a05935f6a95a458ced30e45a0c1d36
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

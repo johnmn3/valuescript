@@ -1,0 +1,22 @@
+vs-record 1
+name eve.hamt-util/bswap32
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:52701faab6edf2508ce8d005d93e5c13775bf222024e07877246216db91b64b8 139
+module meta meta.wasm sha256:410aebe81727cdc0dbe29ec9154c95879d183b623872d881acef3093ace3dde1 697 kind=0
+leaf meta 0 "eve.hamt-util/bswap32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bswap32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

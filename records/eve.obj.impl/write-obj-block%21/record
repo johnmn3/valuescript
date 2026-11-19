@@ -1,0 +1,30 @@
+vs-record 1
+name eve.obj.impl/write-obj-block!
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:e7a25ccbc16f9513134d1611222d8392337fde04ed8c0a63d48c1484bd235c5d 767
+module meta meta.wasm sha256:da8ad01e893071ab0bc273b0f95572d37830a4be39160cbd86e97f1a2fbc5198 897 kind=0
+leaf meta 0 "eve.obj.impl/write-obj-block!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-obj-block!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A 0x1E block in sio holding an object of schema (or a field map) with\x0a   values (fields not given are 0); answers its slab offset."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01schema-or-field-map"
+leaf meta 13 "\x01values"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.obj.impl/->schema
+inline eve.slab-io/alloc!
+inline eve.slab-io/write-bytes!
+inline eve.slab-io/write-u16!
+inline eve.slab-io/write-u8!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

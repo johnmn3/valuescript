@@ -7,4 +7,4 @@ leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"
 leaf fn 2 "\x02:ok"
 layout value
-minter 0bf7afd15f8981c7bb6a8668c399b675d38674e5b2216fea5be40d7fc64659be
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

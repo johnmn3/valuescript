@@ -1,0 +1,28 @@
+vs-record 1
+name eve.array/bor!
+source vendor/eve/src/eve/array.cljc
+span sha256:3080186f2003b53b832ba2e4a237286847f962840ef83196738710be6ae76dd5 236
+module meta meta.wasm sha256:cb266f8cb2be51f6a9cf30701776ada8f6e554e676fff561813f91cbebbbd48a 803 kind=0
+leaf meta 0 "eve.array/bor!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bor!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Atomically bitwise-OR value at index, returning the old value.\x0a   :int32 arrays only."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01idx"
+leaf meta 13 "\x01mask"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.array/-update-elem!
+inline eve.array/bounds-check!
+inline eve.array/require-int32!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,22 @@
+vs-record 1
+name eve.map/->transient-map
+source vendor/eve/src/eve/map.cljc
+span sha256:4a55cf332f598695639edc72a8a4aa56ef538b85cdf2efe78fe8aac2630e2598 25
+module value value.wasm sha256:7dfe724c17dab29161bbd0851d4f45f479519efacc4546177581f9caa1b862b9 397 kind=2
+module meta meta.wasm sha256:9d067a33f516bae4ed513ddec259c0365028953814f28bbcc9cfe583a86c86d6 620 kind=0
+leaf value 0 "eve.map/->transient-map"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.map/->transient-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01->transient-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.coalesc/rung-size
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:7afb42bf91bcb3d842fb0a39264f2c81636bf2b0bfaf7d137cfed92d9aa5acea 153
+module meta meta.wasm sha256:4db25316aa2958bd97795705df0f07e592b0b1942a03305f6e8286f2803269ad 794 kind=0
+leaf meta 0 "eve.deftype-proto.coalesc/rung-size"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rung-size"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The byte size of rung rung-idx (0-13): (rung-idx + 2) whole chunks."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01rung-idx"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,6 @@
+vs-record 1
+name java.util.Arrays/stream
+source src/java/util/Arrays.vs
+span sha256:0672acf451ad5e1658c5fb09ed691fac4b25cf678e505fc2663fe88dd88ad664 126
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

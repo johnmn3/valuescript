@@ -1,0 +1,24 @@
+vs-record 1
+name eve.deftype-proto.vocab/translate-protos
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:90b8423165206547f87d3e6e1c76034f832ed9f7a0c7e3e9b84b1fa9d80a793d 922
+module meta meta.wasm sha256:cfedae2e6d570c889dfe9e8e6e2698a7c8cebe06965bb960ac15ce51a2981d1f 1265 kind=0
+leaf meta 0 "eve.deftype-proto.vocab/translate-protos"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.vocab"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01translate-protos"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Protocol impls written with JVM names \xe2\x80\x94 [{:protocol :methods}] as\x0a   parse-protocol-impls answers them \xe2\x80\x94 as the impls of host target. :cljs goes\x0a   through the proto map (a name it does not know, a CLJS protocol or the\x0a   user's own, passes through unchanged), java.lang.Object as\x0a   cljs-object-impls says; :clj answers them as given. One entry per protocol,\x0a   :marker? for a protocol with no methods. eve.deftype's user-facing deftype\x0a   translates through this, so one body serves every host."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01parsed-protos"
+leaf meta 12 "\x01target"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

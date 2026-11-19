@@ -1,0 +1,28 @@
+vs-record 1
+name eve.digest/valid-block?
+source vendor/eve/src/eve/digest.cljc
+span sha256:0bfb80ba58aa82285af174767afddd6ed2661d7c91a3f84a1a73fac4f209e1ab 394
+module meta meta.wasm sha256:283cbe69ab2f52e57d58eec6bac1dba99d5b6860ec167a2b14d5eedd2d8c543e 930 kind=0
+leaf meta 0 "eve.digest/valid-block?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.digest"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01valid-block?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "p names root hdr's cache block: allocated, the magic, the back-pointer.\x0a   Anything else \xe2\x80\x94 0, -1, a freed block, a reused offset \xe2\x80\x94 is not served."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01hdr"
+leaf meta 13 "\x01p"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/allocated?
+inline eve.slab-io/read-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

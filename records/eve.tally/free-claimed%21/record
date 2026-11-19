@@ -1,0 +1,32 @@
+vs-record 1
+name eve.tally/free-claimed!
+source vendor/eve/src/eve/tally.cljc
+span sha256:54e620a1423dffcf1c913a2f204ad3e94079753d90e5271a6703ec9ceef0ce78 857
+module meta meta.wasm sha256:906b1dc1b03154af5f6bc411d5be5ba0964c2c98d2fa2af3da8797667cbba6fd 1241 kind=0
+leaf meta 0 "eve.tally/free-claimed!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01free-claimed!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Block off, claimed at 0 (its flags t as read before the claim, row its row): its references read, the block freed,\x0a   then its references dropped. A block held as a leaf has none read. A block whose references this process cannot\x0a   read (opaque, an eve-deftype not loaded here) and that was not held as a leaf is never freed here: its claimed\x0a   count goes back to 0, uncounted. Answers 1 freed, 0 not."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01kind"
+leaf meta 14 "\x01row"
+leaf meta 15 "\x01t"
+leaf meta 16 "\x01park!"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/free!
+inline eve.slab-io/region-store-i32!
+inline eve.tally/readable?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

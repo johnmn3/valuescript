@@ -1,0 +1,28 @@
+vs-record 1
+name eve.atom/with-root-write*
+source vendor/eve/src/eve/atom.cljc
+span sha256:35991b79488d35dd3dc9929a1cd44044b7df057b84988807848e5a1b7685fcd4 346
+module meta meta.wasm sha256:7743703ea8a01aaf6fac5e9c27b18f3c6265cee5b38595446faa5638f1cbd5e8 936 kind=0
+leaf meta 0 "eve.atom/with-root-write*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-root-write*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Run f as a write to the root region: in flight for a lock-free host,\x0a   under the exclusive hold for a lock-only one."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x01lock-only?"
+leaf meta 13 "\x01hold-value"
+leaf meta 14 "\x01f"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.atom/enter-inflight!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

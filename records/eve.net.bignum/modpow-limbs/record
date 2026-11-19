@@ -1,0 +1,28 @@
+vs-record 1
+name eve.net.bignum/modpow-limbs
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:29aa9bfb2719abb123fe99d0b753391453c0aa177652b20dd29836b3cced1e03 466
+module meta meta.wasm sha256:fcea71d0ec2ed9bf0c10c22a9a47163b237371c9cacc2288889147e0d0ffca89 790 kind=0
+leaf meta 0 "eve.net.bignum/modpow-limbs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bignum"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01modpow-limbs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "base^exp mod n for base < n (ctx = mont-ctx n)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01base"
+leaf meta 13 "\x01exp"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.net.bignum/bit-at
+inline eve.net.bignum/bit-length
+inline eve.net.bignum/mont-mul
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.emission/sister-fields
+source vendor/eve/src/eve/deftype_proto/emission.cljc
+span sha256:3b927039adfecaae8abcff7c7c860c9e5295826e953f43ad619f453e1b91d6c1 806
+module meta meta.wasm sha256:3e877c3ae34ac78361f2c88cee1dcb49bfc269dd68bb5a816d4ccbffb20846d8 1225 kind=0
+leaf meta 0 "eve.deftype-proto.emission/sister-fields"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.emission"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sister-fields"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A type's sister field descriptors: its written slab fields as data,\x0a   in declaration order \xe2\x80\x94 {:name :keyword :type-class :type-hint\x0a   :mutability :offset} per field, the shape eve.flat.sister/\x0a   register-sister! registers (the fields that are not written are not\x0a   among them \xe2\x80\x94 ^:host fields on the public side, ^:cached fields on\x0a   the proto side; the caller filters its own layout's field list\x0a   before calling, so which fields are written stays each engine's\x0a   layout truth)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01fields"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

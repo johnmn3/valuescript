@@ -14,7 +14,7 @@ vs-pos 1 relative
 2696 2 -10 25 -10 39 vs.macros/-truthy?
 2703 2 9 5 9 24 vs.macros/-val-eq
 3090 2 -10 25 -10 39 vs.macros/-truthy?
-3097 2 -383 5 -383 29 vs.macros/-val-eq
+3097 2 -34 41 -27 51 vs.macros/-val-eq
 3484 2 -10 25 -10 39 vs.macros/-truthy?
 3491 2 11 5 11 30 vs.macros/-val-eq
 3878 2 -10 25 -10 39 vs.macros/-truthy?
@@ -30,7 +30,7 @@ vs-pos 1 relative
 5454 2 -10 25 -10 39 vs.macros/-truthy?
 5456 2 -72 37 -72 67
 5460 2 -10 25 -10 39 vs.macros/-truthy?
-5461 2 -374 5 -374 23 vs.macros/-val-eq
+5461 2 16 5 16 28 vs.macros/-val-eq
 5848 2 -10 25 -10 39 vs.macros/-truthy?
 5855 2 17 5 17 27 vs.macros/-val-eq
 6242 2 -17 18 -17 40

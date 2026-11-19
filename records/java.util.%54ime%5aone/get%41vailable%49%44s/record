@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.TimeZone/getAvailableIDs
+source src/java/util/TimeZone.vs
+span sha256:31a585b335fd33e09645021f0f09a56fe6896e40fd3d270b6344236cba722291 272
+inline java.util.TimeZone/-days-from-civil
+inline java.util.TimeZone/-info
+inline java.util.TimeZone/-name
+inline java.util.TimeZone/-offset-at
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

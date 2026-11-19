@@ -1,0 +1,23 @@
+vs-record 1
+name eve.flat.sister/register-descriptor!
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:d5479b77efa78671ce5e092aea5cf7af7606964ff540f30bf422cfec4450a2c7 532
+module meta meta.wasm sha256:5376b3c61a96dbe68ce637254cf80a663218d9fe2bb7e510e15a45a072943124 979 kind=0
+leaf meta 0 "eve.flat.sister/register-descriptor!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-descriptor!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register a sister descriptor: held here, and \xe2\x80\x94 on a host with the\x0a   packed reader \xe2\x80\x94 its factory registered with eve.flat.chunk under\x0a   [type key, fingerprint], so the type's typed nodes and batch rows\x0a   read as its sister. Answers the descriptor."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01desc"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

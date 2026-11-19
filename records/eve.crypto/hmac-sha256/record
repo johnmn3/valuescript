@@ -1,0 +1,25 @@
+vs-record 1
+name eve.crypto/hmac-sha256
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:47cf7904bd46842b8b388b11f9e11e2a1481d600884e3be5c7e5b1ad9c0f78ae 551
+module meta meta.wasm sha256:6498a80d9ef10e807b8e3fca43c5bccad70ebbadf810101fcd394dcfdd64bf6a 984 kind=0
+leaf meta 0 "eve.crypto/hmac-sha256"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hmac-sha256"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "RFC 2104 over this adapter's sha256 (the kernel's): a key past the 64-byte block hashed first, then\x0a   H((K \xe2\x8a\x95 opad) \xe2\x80\x96 H((K \xe2\x8a\x95 ipad) \xe2\x80\x96 msg)) \xe2\x80\x94 MEASURED 2026-10-26, the portable HMAC (eve.net.sha256 in cljc) was 95 ms of a\x0a   chat post's client (HKDF's subkeys)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01key"
+leaf meta 12 "\x01msg"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.crypto/sha256
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

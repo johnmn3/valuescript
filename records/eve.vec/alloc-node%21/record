@@ -1,0 +1,24 @@
+vs-record 1
+name eve.vec/alloc-node!
+source vendor/eve/src/eve/vec.cljc
+span sha256:a66f851e138bcd51e9e41fe619f55dd4d5960cbeadcddd06ddca8653bc77c939 175
+module meta meta.wasm sha256:44d138bac58c36df4c3d9455a88e88a278d2e9ccdb40ad299d1ddefd938f601d 695 kind=0
+leaf meta 0 "eve.vec/alloc-node!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01alloc-node!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/alloc!
+inline eve.slab-io/write-i32!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

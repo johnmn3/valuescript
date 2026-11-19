@@ -1,0 +1,6 @@
+vs-record 1
+name vs.net.bytes/from-b64
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:5fd55fe72a575bff457208d2191cbef9ff1c66322d3f692a559178489c225aaa 521
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

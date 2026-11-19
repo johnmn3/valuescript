@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.chunk/parse-symtab
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:1fa8492f953c985fb2b825d10d38bf35e03bd3a10ff65f0c99cc57d966420e43 208
+module meta meta.wasm sha256:0be9843de925ba3dfc3f8f459e96a4daebe74bce3628c6fa875156ba62fdedd8 767 kind=0
+leaf meta 0 "eve.flat.chunk/parse-symtab"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-symtab"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01at"
+leaf meta 11 "\x01nsym"
+leaf meta 12 "\x01wide?"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

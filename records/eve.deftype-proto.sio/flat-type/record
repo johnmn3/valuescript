@@ -1,0 +1,36 @@
+vs-record 1
+name eve.deftype-proto.sio/flat-type
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:633ae3a81ae2ae8ff3b6bb1b0035cc0f1297b3359edebcdd58e342a066f3a8e4 7895
+module meta meta.wasm sha256:ad42cfccf604cc01873109f069ef05965f974d26d38763ee7a93d39ffa14a702 1877 kind=0
+leaf meta 0 "eve.deftype-proto.sio/flat-type"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.sio"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An eve-deftype's generated flat sister on a host whose types reach\x0a   eve memory through ISlabIO (eve.deftype.macros/eve-deftype* gives\x0a   ctx, the host's adapter hooks) \xe2\x80\x94 the second kind the same expansion\x0a   generates (FORMAT-V1 \xc2\xa76, lane H5).\x0a\x0a   A host deftype like the persistent kind's, with the same shape: the\x0a   cached fields as its own fields (read once, when the factory builds\x0a   it from a field source \xe2\x80\x94 as Type__from-slab reads them from the\x0a   block), the host-local fields nil, and [src__ sister-hash__] where\x0a   the persistent kind has [slab-off__ sio__]. The user's protocol\x0a   bodies are expanded against it, their live fields read from the\x0a   source. Its factory, Type__sister, is (fn [field-source] \xe2\x86\x92 sister):\x0a   the packed reader calls it for the type's records and batch rows."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x01type-name"
+leaf meta 13 "\x01inst-fields"
+leaf meta 14 "\x01live-fields"
+leaf meta 15 "\x01field-map"
+leaf meta 16 "\x01parsed-protos"
+leaf meta 17 "\x01type-key"
+leaf meta 18 "\x01provides?"
+leaf meta 19 "\x01flat-name"
+leaf meta 20 "\x01sister-name"
+leaf meta 21 "zipmap"
+leaf meta 22 "\x01normalize"
+leaf meta 23 "\x01define"
+leaf meta 24 "\x01build"
+leaf meta 25 "list"
+leaf meta 26 "merge"
+leaf meta 27 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto/parse-protocol-impls
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

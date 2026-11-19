@@ -1,0 +1,30 @@
+vs-record 1
+name eve.tally/cache+
+source vendor/eve/src/eve/tally.cljc
+span sha256:36cba94e3a443aa9d787ea2541b34d15065caff36b148214ff3341dc8f38ce71 785
+module meta meta.wasm sha256:be782069fcbe0cc85e3c39cb723ad016e7e0948e0c31ae5b263d4a4c04f0e3a8 1254 kind=0
+leaf meta 0 "eve.tally/cache+"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cache+"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "acc with block off's digest-cache side block (eve.digest: the pointer in\x0a   the POINTER column of off's descriptor \xe2\x80\x94 the desc-of handle's third pair),\x0a   when the word names a live, allocated block. The side block is held as a\x0a   leaf: it references nothing.\x0a   The word is only ever 0, -1 (no cache) or a stamped offset; a stale word\x0a   (its block freed and the offset reused) fails the allocated? check or the\x0a   reader's own validation (eve.digest re-checks magic + back-pointer)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01acc"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/allocated?
+inline eve.deftype-proto.alloc/desc-of
+inline eve.slab-io/region-load-i32
+inline eve.tally/live?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

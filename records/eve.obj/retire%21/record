@@ -1,0 +1,25 @@
+vs-record 1
+name eve.obj/retire!
+source vendor/eve/src/eve/obj.cljc
+span sha256:4ec67745df20a22567b6c658893175229275c4527fb3e3232785fab8399fd1d7 163
+module meta meta.wasm sha256:e13d40a1b06ac77943cd0e0846abb90c192c5aa59ad0fadc6fc09e3648969047 741 kind=0
+leaf meta 0 "eve.obj/retire!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01retire!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Free the object's block. Call when nothing reads it any more."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01o"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.obj.impl/-obj-parts
+inline eve.slab-io/free!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

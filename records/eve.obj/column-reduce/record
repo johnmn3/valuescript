@@ -1,0 +1,25 @@
+vs-record 1
+name eve.obj/column-reduce
+source vendor/eve/src/eve/obj.cljc
+span sha256:832089e3059999222b1449982f875930b8b3640ca6dc679c032eb063db213773 74
+module meta meta.wasm sha256:c9381130a95581f8bc9be7689c742f2847ab06945e9c669f2e7777cb36147569 692 kind=0
+leaf meta 0 "eve.obj/column-reduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01column-reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01arr"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01init"
+leaf meta 12 "\x01f"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.array/areduce
+inline eve.obj/column!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

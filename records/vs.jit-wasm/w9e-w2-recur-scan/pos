@@ -11,10 +11,8 @@ vs-pos 1 relative
 1046 2 6 17 6 35 vs.jit-wasm/w9e-w2-args-of
 1398 2 -6 15 -3 79
 1402 2 6 17 6 35 vs.jit-wasm/w9e-w2-args-of
-1403 2 -18 7 -18 37
 1405 2 -2 17 -2 43 or
-1409 2 -18 7 -18 37
-1416 2 6 17 6 35 vs.jit-wasm/w9e-w2-args-of
+1409 2 6 17 6 35 vs.jit-wasm/w9e-w2-args-of
 1508 2 6 9 13 84
 1510 2 7 15 7 23
 1647 2 7 11 13 83

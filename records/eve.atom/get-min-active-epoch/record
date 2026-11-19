@@ -1,0 +1,21 @@
+vs-record 1
+name eve.atom/get-min-active-epoch
+source vendor/eve/src/eve/atom.cljc
+span sha256:8765b7bd37382c64b37657e2c58738b0c8a4ee857cf78be36720784492bf1f04 71
+module meta meta.wasm sha256:ba715952773d4cfe924f31469a1a62eedece6e245a9131a517d326f3309f4466 656 kind=0
+leaf meta 0 "eve.atom/get-min-active-epoch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01get-min-active-epoch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.atom/mmap-min-safe-epoch
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

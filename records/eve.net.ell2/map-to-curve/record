@@ -1,0 +1,25 @@
+vs-record 1
+name eve.net.ell2/map-to-curve
+source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
+span sha256:2b7716bf37cd16f3bf8e118a5099f2a15846d04009c23639414a13d77c415641 144
+module meta meta.wasm sha256:995dfcb1e824894ff75f611a795c21f3cde857b93cd5dd70c9c741ae145b0d33 760 kind=0
+leaf meta 0 "eve.net.ell2/map-to-curve"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ell2"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01map-to-curve"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Q = map_to_curve(u), a point [X Y Z T]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01modpow"
+leaf meta 12 "\x01u"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.net.ell2/affine->point
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

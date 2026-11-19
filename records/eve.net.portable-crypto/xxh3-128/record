@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.portable-crypto/xxh3-128
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:1fed091be76c1192f0d75c7f016776b9f7caac2a365926d88b041f62327df771 120
+module meta meta.wasm sha256:73f3216cec821e0d615770588a68bc3ef3419c1d74dd578bd16cd9fdc8fccc40 791 kind=0
+leaf meta 0 "eve.net.portable-crypto/xxh3-128"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.portable-crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01xxh3-128"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the 16-byte XXH3-128 digest, big-endian hi then lo (as the kernel writes it)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.net.xxh3/xxh3-128
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

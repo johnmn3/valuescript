@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.xxh3/xxh3-128
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:ab33a0907ff76bcc13f0508b48e60b4af0cfc25942976ae8aacc175943ffc95f 200
+module meta meta.wasm sha256:674067f47f567961c8c7c2f40a1a6b0beb988706ae9652b6305afa1cd182b26e 783 kind=0
+leaf meta 0 "eve.net.xxh3/xxh3-128"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.xxh3"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01xxh3-128"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the 16-byte digest (big-endian, hi then lo, as the kernel writes it) as a vector of 0..255"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.net.xxh3/xxh3-128-words
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

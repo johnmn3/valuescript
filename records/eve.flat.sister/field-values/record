@@ -1,0 +1,26 @@
+vs-record 1
+name eve.flat.sister/field-values
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:e989e05ce2f72ef4d57cf24dca8da909b0fdf94b1bc42e6e2fa9f664eedda8ff 444
+module meta meta.wasm sha256:eed575bfe66f5cc2cd9c48c457f981d33746827ee9613e6eaf46e3e5f75fe4f6 955 kind=0
+leaf meta 0 "eve.flat.sister/field-values"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01field-values"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The field values of a slab-backed instance of a registered type, as\x0a   an array-map of field keyword \xe2\x86\x92 value in declaration order: a\x0a   primitive's number, a reference field's instance, a serialized\x0a   field's stored value."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01desc"
+leaf meta 12 "\x01inst"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

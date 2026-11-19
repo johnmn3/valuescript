@@ -9,4 +9,4 @@ leaf fn 2 "vs.core/prog-h-fmt-mag-hash"
 leaf fn 3 "vs.core/prog--bit-or--2"
 inline vs.core/prog-h-fmt-i32
 layout value
-minter ce1145cd787fa77f852e0cf264b364a173783241f4ab41b9e39e304390b47246 cutoff=b284ffc7590b8ec70f4d109f5fa90e2504bbb675895c1c08b2537126f83b0a08,8be1be9933029d11c55c91a9ea66734e7a7123eaf8e678bbb661091771a8b8d2
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

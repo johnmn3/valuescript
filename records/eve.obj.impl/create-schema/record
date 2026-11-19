@@ -1,0 +1,49 @@
+vs-record 1
+name eve.obj.impl/create-schema
+source vendor/eve/src/eve/obj.cljc
+span sha256:8af94c52e40244a48e54501a14ef1ab0f53dbe835471a6e12b1e18aba1efba38 38
+module fn fn.wasm sha256:49e028c5f68e0c8a644121f78da0bb3f3cbd08bade10e4c3b4844272c37234a3 658 kind=1
+module fn.1 fn.1.wasm sha256:ca0c976248d9cf5b9a2c217e686be595458e392133d626d53ec5e891111b7b1a 1530 kind=1
+module clo-992204f843b2df55 clo-992204f843b2df55.wasm sha256:466c4f0c1f04798c7167b3aac9a08acca2b3e4afd2f9c826ee9ed19b249b99ad 606 kind=1 cid=clo-992204f843b2df55 capc=0 argc=1
+leaf fn 0 "eve.obj.impl/compute-layout"
+leaf fn 1 "\x02:field-map"
+leaf fn 2 "\x02:layout"
+leaf fn 3 "\x02:fields"
+leaf fn 4 "get"
+leaf fn 5 "\x02:size"
+leaf fn 6 "\x02:total-size"
+leaf fn 7 "\x02:field-keys"
+leaf fn 8 "\x02:order"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn.1 0 "clo-992204f843b2df55"
+leaf fn.1 1 "sort-by"
+leaf fn.1 2 "seq"
+leaf fn.1 3 "vs.core/rt-kvmap-own"
+leaf fn.1 4 "first"
+leaf fn.1 5 "nth"
+leaf fn.1 6 "eve.obj.impl/type-sizes"
+leaf fn.1 7 "lookup-value"
+leaf fn.1 8 "get"
+leaf fn.1 9 "eve.obj.impl/type-alignments"
+leaf fn.1 10 "vs.core/num-mod"
+leaf fn.1 11 "vs.core/num-zero?"
+leaf fn.1 12 "vs.core/num-sub"
+leaf fn.1 13 "vs.core/num-add"
+leaf fn.1 14 "next"
+leaf fn.1 15 "\x02:type"
+leaf fn.1 16 "\x02:offset"
+leaf fn.1 17 "\x02:size"
+leaf fn.1 18 "assoc"
+leaf fn.1 19 "mapv"
+leaf fn.1 20 "identity"
+leaf fn.1 21 "\x02:fields"
+leaf fn.1 22 "\x02:order"
+leaf fn.1 23 "\x02:total-size"
+leaf clo-992204f843b2df55 0 "nth"
+leaf clo-992204f843b2df55 1 "eve.obj.impl/type-alignments"
+leaf clo-992204f843b2df55 2 "lookup-value"
+leaf clo-992204f843b2df55 3 "get"
+leaf clo-992204f843b2df55 4 "vs.core/num-sub"
+leaf clo-992204f843b2df55 5 "str"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

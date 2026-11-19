@@ -1,0 +1,24 @@
+vs-record 1
+name eve.core/__form61
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:05dd5eda40bfbc65ecc1b2d4117e87fbc939bef75489e02fcf8a4fb0460b20cf 80
+module meta meta.wasm sha256:5b89b005ac53f6ce9379a7a1d9f856bd2f15a0bff8248da12b58d35ded652089 434 kind=0
+module meta.1 meta.1.wasm sha256:a3db3cc7cbee63360e2d965f6f7afaeff2e6b73dd863f35f32cae0109a1f6204 692 kind=0
+leaf meta 0 "eve.core/IVector"
+leaf meta 1 "lookup-value"
+leaf meta 2 "default"
+leaf meta 3 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "default"
+leaf meta.1 1 "identity"
+leaf meta.1 2 "clo-c4474d17991eff77"
+leaf meta.1 3 "vs.core/rt-win-open"
+leaf meta.1 4 "vs.core/rt-win-q1"
+leaf meta.1 5 "vs.core/rt-win-q2"
+leaf meta.1 6 "eve.core/IVector"
+leaf meta.1 7 "lookup-value"
+leaf meta.1 8 "clo-c466e7a593aa4961"
+leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 10 "-assoc-n"
+leaf meta.1 11 "vs.core/prog-h-ptab-put!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

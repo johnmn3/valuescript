@@ -1,0 +1,26 @@
+vs-record 1
+name eve.obj.impl/read-obj-block
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:949b04b022c7d760b2814ab267c0b8c6630ab6b122a848c3d0a769a7163a3053 315
+module meta meta.wasm sha256:5f1226f6351040399dd9499c915007a9bb111f871305d6c95c43748ff0bb0b55 802 kind=0
+leaf meta 0 "eve.obj.impl/read-obj-block"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-obj-block"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The 0x1E block at slab-off as {:schema field-map :values {field value}}."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.obj.impl/-obj-parts
+inline eve.obj.impl/obj-from-offset
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

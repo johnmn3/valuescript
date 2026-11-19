@@ -1,0 +1,33 @@
+vs-record 1
+name eve.obj.impl/read-field
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b6443b49d5d2927ab5f37abcb9504c068650cbb1aac67c9729a47ed68b5edc27 752
+module meta meta.wasm sha256:00e714b0e703630ca781ba1b85be18242ec8beca21ad0a14aaddbd9ac1ff78b5 874 kind=0
+leaf meta 0 "eve.obj.impl/read-field"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-field"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The value of a field of type t at fld-off of the block at slab-off."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "\x01fld-off"
+leaf meta 14 "\x01t"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.encoding/read-f32-le
+inline eve.encoding/read-f64-le
+inline eve.slab-io/read-bytes
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u16
+inline eve.slab-io/read-u8
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.net.bytes/hex-portable
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:b4fdcde275041339d7136d46e125a1f14702747200e71f1685c326b96a6784d9 174
+module meta meta.wasm sha256:92b10c8e2fb305d7df2ece0a61ebf9b64486cef7cc1dc7886af4171173d902ae 805 kind=0
+leaf meta 0 "eve.net.bytes/hex-portable"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hex-portable"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "lower-case hex of a byte sequence \xe2\x80\x94 the portable reference eve.encoding's bytes->hex plug is held to"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

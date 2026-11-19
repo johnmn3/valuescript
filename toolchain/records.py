@@ -756,8 +756,27 @@ def stmt_form_spans(src, us, reqsrc, reqbytes):
     carries (`…_f<j>_…`, toolchain/eve-mint). Exact, with no form-number calibration (stmt_named's, for whole-file
     requests, cannot be: the session unrolls a top-level `do` and reads a reader conditional away)."""
     if src in COMPILER_CORPUS: return
+    mine = [rid for rid, (s_, _) in reqsrc.items() if s_ == src and rid in reqbytes]
+    whole = {sha(reqbytes[rid]): rid for rid in mine}
     for u in us:
-        if u.get('s') is not None or u.get('held'): continue
+        if u.get('s') is not None and not u.get('held'):
+            # a K-row span cut from the wrong request: MEASURED (eve's closure, 34 of 3,028) a definition's K row
+            # attributed to the request AFTER the one that compiled its form, so its span was that request's first
+            # bytes. The span is re-attributed to the request whose whole text it is — the one request file of this
+            # source naming the definition at that length — else left as it is (linkstream then refuses it)
+            rb = reqbytes.get(u.get('req'))
+            if rb is not None and sha(rb[u['s']:u['e']]) not in whole:
+                short = u['name'].rsplit('/', 1)[-1].encode('latin1') if u['name'] else None
+                n = u['e'] - u['s']
+                prev = u.get('req') - 1 if isinstance(u.get('req'), int) else None
+                if prev in reqbytes and len(reqbytes[prev]) == n and short and short in reqbytes[prev]:
+                    cands = [prev]   # the request before — across a source boundary too (a file's LAST form)
+                else:
+                    cands = [rid for rid in mine if len(reqbytes[rid]) == n and short and short in reqbytes[rid]]
+                if len(cands) == 1:
+                    u['req'] = cands[0]; u['s'] = 0; u['e'] = n; u['source'] = reqsrc[cands[0]][0]
+            continue
+        if u.get('held'): continue
         rb = reqbytes.get(u.get('req'))
         if rb is None: continue
         sf = reqsrc.get(u.get('req'), (None, ''))[1]

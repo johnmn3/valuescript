@@ -1,0 +1,6 @@
+vs-record 1
+name clojure.lang.RT/intCast
+source src/clojure/lang/RT.vs
+span sha256:56c3bab2774bfc70ae67ae822d4bfffc9614d44dfb1afc9c3ec7b953225eb1f5 80
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

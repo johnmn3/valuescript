@@ -1,0 +1,14 @@
+clojure.core/merge
+eve.deftype-proto.alloc/JvmSlabCtx
+eve.deftype-proto.alloc/node-ctx*
+list
+some?
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/prog-h-type-key
+vs.core/prog-h-vs-type
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core

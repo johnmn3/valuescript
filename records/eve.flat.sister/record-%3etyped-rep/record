@@ -1,0 +1,27 @@
+vs-record 1
+name eve.flat.sister/record->typed-rep
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:5babe6d2954b7b4500d25c41081ab0477028b01909f2a83546368e24e16233cf 974
+module meta meta.wasm sha256:fb708e2fc0104bd86b9af6a7da91b8246082cbfbbd0ac49ce2b495f48ec42eb0 1251 kind=0
+leaf meta 0 "eve.flat.sister/record->typed-rep"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01record->typed-rep"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A slab-backed eve.record instance as the chunk writer's typed\x0a      rep \xe2\x80\x94 the same rep instance->typed-rep builds, claimed through\x0a      the writer's NOMINAL converter instead: a record is map-shaped,\x0a      so the writer's plain map branch packs its content and loses\x0a      the nominal type before the plain converter is consulted.\x0a      Registered as a nominal converter, this claims the record for\x0a      its sister first. Nil for every non-record value, so maps,\x0a      vectors, sets and the collection types pack as they do today."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-sabp-type-key
+inline eve.flat.sister/descriptor
+inline eve.flat.sister/plain-value?
+inline eve.flat.sister/record-descriptor?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

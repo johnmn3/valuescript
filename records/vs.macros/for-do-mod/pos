@@ -101,7 +101,7 @@ vs-pos 1 relative
 10035 2 20 9 28 116
 10036 2 28 19 28 32 vs.macros/-sym
 10052 2 28 11 28 115 vs.macros/-list3
-10055 2 28 46 28 66 vs.macros/tmp-sym
+10055 2 -33 39 -33 46 vs.macros/tmp-sym
 10086 2 28 38 28 114 vs.macros/-list2
 10089 2 28 75 28 93 vs.macros/-core-sym
 10106 2 28 67 28 113 vs.macros/-list2

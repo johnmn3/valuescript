@@ -1,0 +1,28 @@
+vs-record 1
+name eve.atom/domain-lookup
+source vendor/eve/src/eve/atom.cljc
+span sha256:e695f15a71cf26452d31a139a237d05e40aaeccc3a1403b2bbeeb3177f031547 336
+module meta meta.wasm sha256:a8b25b370bb1cafdeac47a74a51e7a1c01941fe208c44aa3f3ed5c16e2abdc14 801 kind=0
+leaf meta 0 "eve.atom/domain-lookup"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01domain-lookup"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Look up an atom in a domain by keyword."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01domain"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01not-found"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.atom/-registry-cache
+inline eve.atom/MmapAtom--vs-new
+inline eve.atom/atom-domain-state
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

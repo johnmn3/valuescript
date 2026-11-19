@@ -1,0 +1,31 @@
+vs-record 1
+name eve.flat.sister/read-primitive
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:be6181f6685d368176d43431f6187be74d467a41b9250fcd94b2b6e6e0e86480 854
+module meta meta.wasm sha256:64853e8f3ac4c4023b509595bff34c1ae020a95b8fd489fbde41af19af5c4bc6 937 kind=0
+leaf meta 0 "eve.flat.sister/read-primitive"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-primitive"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A primitive field's value, read as the persistent kind's own field\x0a   read of it answers (eve.deftype-proto/jvm-read-fn-for-type, at runtime)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01f"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.flat.sister/read-f32
+inline eve.flat.sister/read-f64
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u16
+inline eve.slab-io/read-u8
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

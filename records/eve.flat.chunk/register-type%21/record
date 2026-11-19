@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.chunk/register-type!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:47bbc72e1f5e292d1d88dbbdf8da37c7ab47a0ac93473d723495697eda861427 466
+module meta meta.wasm sha256:69430bf55abd1a4dd770fc41adac32bf173c0935bf6d434f645cc23e171e8125 1076 kind=0
+leaf meta 0 "eve.flat.chunk/register-type!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-type!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register a type (its \"ns/Type\" key and layout fingerprint) as one\x0a   this reader has: its instances then read as records, not generic\x0a   records. The 3-arity also registers the type's generated sister\x0a   factory: its instances and batch rows then read as sisters.\x0a   Answers the [key fingerprint] pair."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01tkey"
+leaf meta 12 "\x01fp"
+leaf meta 13 "\x01factory"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,13 @@
+vs-record 1
+name clojure.lang.Util/__form15
+source src/clojure/lang/Util.vs
+span sha256:6726c4adaf60c3a7f8e42a0bf9e6b64ed357c5d7c41396cdf89d890b32c8415e 71
+module meta meta.wasm sha256:98dbba24baa65d4e9f221b1464e77d472117b95bbd7bdff742f69d2ee8d4759b 501 kind=0
+leaf meta 0 "clojure.lang.Symbol"
+leaf meta 1 "\x02:methods"
+leaf meta 2 "clojure.lang.Util/value-hash-methods"
+leaf meta 3 "lookup-value"
+leaf meta 4 "vs.core/rt-kvmap-own"
+leaf meta 5 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

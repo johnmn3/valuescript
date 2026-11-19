@@ -1,0 +1,29 @@
+vs-record 1
+name eve.net.bignum/modinv-odd
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:d3e77b14b17d5011d2528ae4a09074255747e570f86815d328e851c1dc282d19 594
+module meta meta.wasm sha256:0e868bce24709ef355f0127a86f8d4047ed528b5002c267952a5e6f5a5a40aa2 777 kind=0
+leaf meta 0 "eve.net.bignum/modinv-odd"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bignum"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01modinv-odd"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a^-1 mod p for odd p and gcd(a, p) = 1, else nil (HAC 14.64)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01p"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.net.bignum/cmp
+inline eve.net.bignum/half-mod
+inline eve.net.bignum/mod-limbs
+inline eve.net.bignum/odd?*
+inline eve.net.bignum/sub
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

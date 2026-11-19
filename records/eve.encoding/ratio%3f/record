@@ -1,0 +1,23 @@
+vs-record 1
+name eve.encoding/ratio?
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:e273b60133c6ae20bccc76224538e7820edc8df17076276493564bd44db787ac 60
+module meta meta.wasm sha256:23a5f95313c02762a58a9c89f2bb220a2c0365f7cbf0ff2cc462d621820c3509 701 kind=0
+leaf meta 0 "eve.encoding/ratio?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ratio?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A ratio (RATIO)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

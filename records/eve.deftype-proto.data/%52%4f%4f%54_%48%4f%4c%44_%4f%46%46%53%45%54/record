@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.data/ROOT_HOLD_OFFSET
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:f6713ad214759bb7574af6e46193cf7f090077cc78cc90aa21afac27afa0f86d 33
+module value value.wasm sha256:65a3f31cbeb975038fbe9c0f341029f2931c1f50d9b36f5ebc42d9834b5cdee1 477 kind=2
+module meta meta.wasm sha256:8f70b7b9bdfc3df2cddf3795bf142df3137e2dd4ecc3e408236c1135bfdf023d 724 kind=0
+leaf value 0 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ROOT_HOLD_OFFSET"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,26 @@
+vs-record 1
+name eve.net.gcm/gf-mul
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:6706dcf650b6ede847b623c6ca3c0cecafba9bbd95647cee751c25b85a983ca5 377
+module meta meta.wasm sha256:89463d3f720b939e9f044cc63c323b424130cd9b5ff94940b24631bd5c69f42e 786 kind=0
+leaf meta 0 "eve.net.gcm/gf-mul"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.gcm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01gf-mul"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "X \xc2\xb7 Y in GF(2^128), GCM's bit order"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01y"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.net.gcm/xor-bytes
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

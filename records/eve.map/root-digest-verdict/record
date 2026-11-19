@@ -1,0 +1,28 @@
+vs-record 1
+name eve.map/root-digest-verdict
+source vendor/eve/src/eve/map.cljc
+span sha256:2c53f5dad7354036017e5cbb5f5e050debf042fdf46f4188d2bba0963056f141 864
+module meta meta.wasm sha256:9f3bd782ca6fe224fdfa61d063fd9137eaf3a8b115c6aafb809008291224b4e1 1431 kind=0
+leaf meta 0 "eve.map/root-digest-verdict"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01root-digest-verdict"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Merkle Phase 4 (\xc2\xa72b) digest seam for equiv \xe2\x80\x94 ported from canonical eve\x0a   (commit 366e9b2); wired to\x0a   the Phase 3 eve cache (eve.digest, layout B-prime) 2026-10-25. Answers\x0a   :equal or :unequal for two EveHashMap roots whose content digests\x0a   decide, and :walk for everything else (a root of any other type, a\x0a   root whose content has no digest \xe2\x80\x94 anything held by reference \xe2\x80\x94 any\x0a   doubt). The verdict itself carries the partition gate \xe2\x80\x94 it must answer\x0a   :walk unless BOTH roots are EveHashMap roots with comparable digests \xe2\x80\x94\x0a   because this type's equiv delegates its structural check to\x0a   map-equiv?. equiv falls back to map-equiv? on :walk."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.digest/digest-verdict
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

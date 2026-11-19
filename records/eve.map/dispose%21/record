@@ -1,0 +1,27 @@
+vs-record 1
+name eve.map/dispose!
+source vendor/eve/src/eve/map.cljc
+span sha256:2a5555c0e1b4c95f569b34e801a6d6ef302e551f5f6b268baefca67cfd289dfc 408
+module meta meta.wasm sha256:92fa6f039195fa9dd8142ed1025789352f784885b625ff6adc003a4aa0840801 757 kind=0
+leaf meta 0 "eve.map/dispose!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01dispose!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Dispose an EveHashMap, freeing its entire HAMT tree and header block."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01eve-map"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.slab-io/free!
+inline eve.slab-io/read-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

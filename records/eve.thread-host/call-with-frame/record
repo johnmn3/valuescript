@@ -1,0 +1,21 @@
+vs-record 1
+name eve.thread-host/call-with-frame
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:eaef92f3ab5bc04588893e080441d696fd2a9ff7f7a4927d154d0d0eed901211 57
+module meta meta.wasm sha256:396ff476f6d1624147abb4fa6fee7cb74e758edd3922482a18344f1a8914a1e2 678 kind=0
+leaf meta 0 "eve.thread-host/call-with-frame"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.thread-host"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01call-with-frame"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01frame"
+leaf meta 10 "\x01f"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

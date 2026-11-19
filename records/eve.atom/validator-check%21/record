@@ -1,0 +1,25 @@
+vs-record 1
+name eve.atom/validator-check!
+source vendor/eve/src/eve/atom.cljc
+span sha256:3916763b070b2c9568731c6a9bbe9f124cbe9541f7f55187fdfac1700ccae56d 414
+module meta meta.wasm sha256:8a718dda9c519f53e63b7661bca2ed8905dd3076d2a56804940e53d0f54a619a 994 kind=0
+leaf meta 0 "eve.atom/validator-check!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01validator-check!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Run validator vf against the value about to be committed: a false\x0a   result throws the illegal-state abort (\"Invalid reference state\")\x0a   and nothing is installed or notified; vf's own exception propagates\x0a   the same way. A nil vf passes. Returns true when the value stands."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01vf"
+leaf meta 12 "\x01v"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.atom/illegal-state
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,21 @@
+vs-record 1
+name eve.mem/supports-watch?
+source vendor/eve/src/eve/mem.cljc
+span sha256:8e33a6d627653971c5b8332b2007b7e515588ae17e3880337faa912a2022f862 65
+module meta meta.wasm sha256:01a73191c8e1cc68fd59e89a6e00f4c69d107bed9354d900b4b176f48eea0ca1 642 kind=0
+leaf meta 0 "eve.mem/supports-watch?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.mem"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01supports-watch?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.mem/-supports-watch?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

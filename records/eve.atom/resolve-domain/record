@@ -1,0 +1,24 @@
+vs-record 1
+name eve.atom/resolve-domain
+source vendor/eve/src/eve/atom.cljc
+span sha256:043d69bb5ba6109c3720583b4ae8b0c5c0fe2507647888a126fd711c885427ee 397
+module meta meta.wasm sha256:79ea85b77f86ce2fcb8074e203c6e093df58d7aa6b706285b9650fecead9da93 855 kind=0
+leaf meta 0 "eve.atom/resolve-domain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01resolve-domain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 ":persistent as a path opens that domain; :persistent true (or any\x0a   non-path) is the default global domain."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01opts"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,13 @@
+vs-record 1
+name eve.net.ed25519/BX
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:157b65b49cf15f9a1dec5e0e8d89967d62a3b934e8fd82801d87d5abaf79b6d2 122
+module value value.wasm sha256:efbc6fc77175bde3a21f355fdffa97aba4202f31b5ea2ff6e949572266bbf6d8 584 kind=2
+module meta meta.wasm sha256:7319d3678a15c9e733c60ad1a13e3f9ad08523df089c64da8e0df60ef7b3193d 483 kind=0
+leaf value 0 "eve.net.ed25519/BX"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.ed25519/BX"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

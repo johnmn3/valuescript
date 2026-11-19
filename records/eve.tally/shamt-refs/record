@@ -1,0 +1,29 @@
+vs-record 1
+name eve.tally/shamt-refs
+source vendor/eve/src/eve/tally.cljc
+span sha256:727222f655bb9a49f56fb48f86a100b9797384b5251b63d53fe5fac3f1043f93 221
+module meta meta.wasm sha256:340479442a93b7c4bd82186be18e0f2b0e201016d9cc333a3d9767a5a7728edb 826 kind=0
+leaf meta 0 "eve.tally/shamt-refs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shamt-refs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A set's HAMT node: a bitmap node's children (its elements are flat)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/popcount32
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u8
+inline eve.tally/children
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

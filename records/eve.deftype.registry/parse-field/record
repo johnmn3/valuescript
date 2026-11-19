@@ -1,0 +1,24 @@
+vs-record 1
+name eve.deftype.registry/parse-field
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:cf80d1a125560b76a0fe364e5fad5bdcfd3c3a1ddaeef8b08277307648539670 2515
+module meta meta.wasm sha256:bf1fbd597188441e1ed4134ff20a1fa447d19e907c1a238d23df99984b7b05b5 1255 kind=0
+leaf meta 0 "eve.deftype.registry/parse-field"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype.registry"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-field"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Parse a field symbol with metadata into a field spec map.\x0a   Returns {:name sym :mutability :immutable|:mutable|:volatile-mutable\x0a            :type-hint kw-or-nil :type-class :primitive|:eve-type|:serialized\x0a            :pointer? bool :ref? bool} \xe2\x80\x94 :pointer? for an int32 field marked\x0a   ^:eve/pointer, which holds a block's offset (an int-map's children): the\x0a   retire walk follows it (eve.retire). :ref? for the same field marked ^:ref:\x0a   its value is another eve-deftype instance's offset, which eve.tally holds\x0a   and drops."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01field-sym"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.deftype.registry/primitive-type?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

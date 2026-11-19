@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.net.bytes/HEX
+mapv
+nth
+range
+str
+vs.core/num-mod
+vs.core/num-quot
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

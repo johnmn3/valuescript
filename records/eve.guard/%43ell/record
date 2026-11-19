@@ -1,0 +1,56 @@
+vs-record 1
+name eve.guard/Cell
+source vendor/eve/src/eve/guard.clj
+span sha256:4ae96bcca8bc869c31ec4cd9153814428ba977de76a2ff605bd44b09b11a2f50 29
+module value value.wasm sha256:05289c5cfe89856a67d136c0fd040d8ead3ea05d7ce0db76d7cdf67ef6c5611a 406 kind=2
+module meta meta.wasm sha256:a0b1194de204291158f37adfac0352d28d2a9014b22ad7c45d04fed7c6cfa8ef 401 kind=0
+module value.1 value.1.wasm sha256:5df153c7835e49ecfd9e0241dcd3c6ce4b378113b3e98bafba20b7ede1487baa 485 kind=2
+module meta.1 meta.1.wasm sha256:5a64b325653923542d39966b78ca6783105a459f2e0385182461bcbd79f5509b 411 kind=0
+module meta.2 meta.2.wasm sha256:c8fef17a5ad4ba0d16049c7fc25657a58ce322f7f1f906befeb282dfa840b33f 665 kind=0
+module meta.3 meta.3.wasm sha256:875fa182fd6c8bf1806f83e0cbe11b9d60a8cabd01960d5d30bca268583066f5 653 kind=0
+leaf value 0 "eve.guard/Cell"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.guard/Cell"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf value.1 0 "eve.guard/Cell--vs-shape"
+leaf value.1 1 "eve.guard/Cell"
+leaf value.1 2 "open?"
+leaf value.1 3 "parent"
+leaf value.1 4 "vs.core/prog-h-type-shape!"
+leaf value.1 5 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.guard/Cell--vs-shape"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "vs.core/prog-h-def-var!"
+leaf meta.2 0 "eve.guard/Cell--vs-new"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.guard"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01Cell--vs-new"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01open?"
+leaf meta.2 10 "\x01parent"
+leaf meta.2 11 "list"
+leaf meta.2 12 "merge"
+leaf meta.2 13 "vs.core/prog-h-def-meta!"
+leaf meta.3 0 "eve.guard/->Cell"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.guard"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01->Cell"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01open?"
+leaf meta.3 10 "\x01parent"
+leaf meta.3 11 "list"
+leaf meta.3 12 "merge"
+leaf meta.3 13 "vs.core/prog-h-def-meta!"
+inline eve.guard/Cell--vs-new
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

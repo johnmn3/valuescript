@@ -1,0 +1,8 @@
+vs-record 1
+name java.util.Iterator/-next
+source src/java/util/Iterator.vs
+span sha256:138fc93e79565baddd8880566dc68a264399ecee33c0bbfe46bb139acb9a8081 270
+inline java.util.Iterator/-next
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

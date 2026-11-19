@@ -1,0 +1,28 @@
+vs-record 1
+name eve.set/read-value-at
+source vendor/eve/src/eve/set.cljc
+span sha256:eca70c856b4074f85920172eea0ad56f50c91612763462919383f6780b5366e1 253
+module meta meta.wasm sha256:0feafdfa457e7f33ac358a8aba00eb22a9606b01dff508c0d5aada15c0cf3117 858 kind=0
+leaf meta 0 "eve.set/read-value-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-value-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Read a value [len:u32][bytes...] at pos within node. Returns [vb next-pos]."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01node-off"
+leaf meta 13 "\x01pos"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/read-bytes
+inline eve.slab-io/read-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

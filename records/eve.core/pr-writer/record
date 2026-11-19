@@ -1,0 +1,23 @@
+vs-record 1
+name eve.core/pr-writer
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:d8b4f8fb18c50bd766d7be079fa9148628c5bb00df4bed1687a45dcd1ea3b567 49
+module meta meta.wasm sha256:dacb3aa280b5f3c46331920d712378f884d0ed284002de26a075d946518121de 667 kind=0
+leaf meta 0 "eve.core/pr-writer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pr-writer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01w"
+leaf meta 11 "\x01opts"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.core/-pr-writer
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.atom/register-deref-deliver!
+source vendor/eve/src/eve/atom.cljc
+span sha256:4be88ea079b72b0a78278934a727ff85e89aa316916cc2664b95c0457c4f74e9 263
+module meta meta.wasm sha256:d72a3a6e009f375f378cb8d6d11b66a51398c78e13f03833b51d56ddea113078 905 kind=0
+leaf meta 0 "eve.atom/register-deref-deliver!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-deref-deliver!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "eve.flat.freeze's registration of the flat delivery deref uses:\x0a   a fn of one argument, the raw root value read under the pin,\x0a   answering the delivered flat object (which owns its bytes)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

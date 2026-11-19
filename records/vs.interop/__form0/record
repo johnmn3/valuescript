@@ -1,0 +1,7 @@
+vs-record 1
+name vs.interop/__form0
+source src/vs/interop.vs
+span sha256:25f92f18b710aca720d31fddebac4f1e736aed36671370f88a67d395ab2fd9b0 1700
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

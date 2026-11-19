@@ -1,0 +1,23 @@
+vs-record 1
+name eve.encoding/date?
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:19f829d562aee31781b0898e199a678ad72998e9c61860ff24d1165e7a436c40 115
+module meta meta.wasm sha256:59586380b8c6dda0bba08da6224aa5864771c5b740dde9f5759d908706008419 772 kind=0
+leaf meta 0 "eve.encoding/date?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01date?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "VS's instant (a java.util.Date, as #inst reads): the one eve's DATE tag reads back as."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

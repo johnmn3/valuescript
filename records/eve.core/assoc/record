@@ -1,0 +1,30 @@
+vs-record 1
+name eve.core/assoc
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:b009917661f56a2399300c880262b973aa975ebbaa297e6c958346d4e91e5c64 642
+module meta meta.wasm sha256:7a3d7386b52c80db5ca4648768bcad08a31818f833254ecece85a584784e079e 1052 kind=0
+leaf meta 0 "eve.core/assoc"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01assoc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "As clojure.core/assoc: one or more key/value pairs, applied in order.\x0a   The JVM and cljs eve.core alias their host's variadic assoc; this\x0a   surface must not be narrower \xe2\x80\x94 a 3-arity-only assoc left variadic\x0a   calls unresolvable under SCI (bb), where this file is eve.core."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01v"
+leaf meta 14 "\x01&"
+leaf meta 15 "\x01kvs"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.core/-assoc
+inline eve.core/first
+inline eve.core/next
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

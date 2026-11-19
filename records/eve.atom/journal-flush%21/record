@@ -1,0 +1,28 @@
+vs-record 1
+name eve.atom/journal-flush!
+source vendor/eve/src/eve/atom.cljc
+span sha256:46035826d4e98e2124885a2ea1c0c463a4d6b52ceef1264d6e99f945522ffdb6 3836
+module meta meta.wasm sha256:b3cb55348386e031cc4afc6da619a4270c82a1d8bc109fb5d22951b1d913bed6 1415 kind=0
+leaf meta 0 "eve.atom/journal-flush!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01journal-flush!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Append one flush record (the live epoch + atom table) and force the\x0a   journal \xe2\x80\x94 the commit point of a journal domain. sweep selects what\x0a   is forced before the record lands, all inside the journal lock: a\x0a   collection of slab offsets sweeps exactly those (alloc/sync-touched!\x0a   \xe2\x80\x94 the J1 per-commit form: the publishing attempt's logged\x0a   allocations and descriptor touches, its drop's writes included);\x0a   true sweeps the whole domain (the J10 batch flush and checkpoints:\x0a   a flush record's table names blocks whichever live process wrote\x0a   them, and the sweep makes them all durable before the record can\x0a   land); falsy sweeps nothing."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x01sweep"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.atom/now-ms
+inline eve.journal-file/with-journal-lock
+inline eve.mem/-load-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

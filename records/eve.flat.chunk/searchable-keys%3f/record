@@ -1,0 +1,31 @@
+vs-record 1
+name eve.flat.chunk/searchable-keys?
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c7ff8c1a984699e68e3e52b06e803c3ca2966571f656bf79cb2dbfaa3cf5556f 1291
+module meta meta.wasm sha256:afe50fbcb2c3aca242d239ea1b7e4eddf1ee3e09378ec4fb9da9733e225ebddc 1073 kind=0
+leaf meta 0 "eve.flat.chunk/searchable-keys?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01searchable-keys?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Does the KMAP keys node at ko hold scalars only, so every key has its key\x0a   bytes in place or in its column? A COL without a validity bitmap (no nil\x0a   key), or a VEC whose every element is a SYM or a scalar node (no nil, no\x0a   collection). Asked once a node: the Ctx's plans keep the answer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01ko"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/u8
+inline eve.flat.chunk/col-parts
+inline eve.flat.chunk/off-at
+inline eve.flat.chunk/seq-parts
+inline eve.flat.chunk/tag-at
+inline eve.flat.chunk/width-of
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

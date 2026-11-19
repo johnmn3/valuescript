@@ -1,0 +1,27 @@
+vs-record 1
+name eve.hamt-util/digest->bytes
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:66d64f5d210a787fa7d80621776df97c20a84b89da006c46e41028984f150745 480
+module meta meta.wasm sha256:29fc675f72d6340c797595e4a81f4ced1ac72cb03a1b3bb2fd670f2d4e83386d 837 kind=0
+leaf meta 0 "eve.hamt-util/digest->bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01digest->bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Write a [hi lo] u64 pair as 16 big-endian bytes (hi first)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01hi"
+leaf meta 12 "\x01lo"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/new-bytes
+inline eve.hamt-util/put-byte!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

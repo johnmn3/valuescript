@@ -1,0 +1,28 @@
+vs-record 1
+name eve.flat.sister/read-nested
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:7d391d767e6c4a2bb0a2e2c245f232ee8810e53058f3d21e723814306244d16e 931
+module meta meta.wasm sha256:48b7784d92505fc72bbd0bc024bd26502d9f540ed9113fcb9f7c3fa1c949de41 996 kind=0
+leaf meta 0 "eve.flat.sister/read-nested"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-nested"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A reference field's value: the referenced instance, built by the\x0a   constructor its own type registered (eve.deftype-proto.serialize),\x0a   or nil for the -1 sentinel \xe2\x80\x94 as the persistent kind's read answers."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01f"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u8
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

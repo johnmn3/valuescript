@@ -1,0 +1,23 @@
+vs-record 1
+name eve.flat.chunk/sister-value?
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5543f6d8efb3df2c3bad12bee815b21d86f2f4c3c5d3a79f3b7ffb7c339a5a4f 228
+module meta meta.wasm sha256:8e90d8c80e2a9e1a88a2a247d8901946041eabdf334204bf4854deb87afb9401 711 kind=0
+leaf meta 0 "eve.flat.chunk/sister-value?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sister-value?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.interop/instance-of?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

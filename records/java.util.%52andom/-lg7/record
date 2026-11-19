@@ -1,0 +1,15 @@
+vs-record 1
+name java.util.Random/-lg7
+source src/java/util/Random.vs
+span sha256:f79604bd0f87bb84527cc52d82d911ba2d4155513b4ff68094e3bd15cecfb55d 48
+module value value.wasm sha256:4900f5bc0e8900eb90ecf6e4568c1843752fc6f085587eecc16c6f4cf8a9db12 1177 kind=2
+leaf value 0 "java.util.Random/-lg7"
+leaf value 1 "quot"
+leaf value 2 "mod"
+leaf value 3 "java.util.Random/-p32"
+leaf value 4 "lookup-value"
+leaf value 5 "values-equal"
+leaf value 6 "vs.core/rt-def-set!"
+inline java.util.Random/-bits->double
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

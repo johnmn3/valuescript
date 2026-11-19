@@ -1,0 +1,26 @@
+vs-record 1
+name eve.flat.chunk/seq-of-node
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:6d8c1db9b293823590d772d44172200607b55ef7218e1780aaa661dca630bae5 488
+module meta meta.wasm sha256:bf1829c7cc987c1286c26b338b9b324cb1c569221faffaa69af668162fe8f02f 1124 kind=0
+leaf meta 0 "eve.flat.chunk/seq-of-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seq-of-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A lazy seq of read-value over the sequential node at off, or nil\x0a   when the node is empty. The outer seq matters on ClojureScript:\x0a   cljs.core/seq returns an ISeqable's -seq verbatim, so a raw\x0a   (map ...) \xe2\x80\x94 an empty LazySeq object, not nil \xe2\x80\x94 would walk one\x0a   phantom nil through map/reduce. (On the JVM, LazySeq.seq()\x0a   normalizes this itself.)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/elem-count
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

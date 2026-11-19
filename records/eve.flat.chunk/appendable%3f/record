@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.chunk/appendable?
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:aba16938dda4f54d3fa6496697aa668e6841319043cf7274426b1ddd3c236533 289
+module meta meta.wasm sha256:7031ed95fd9f6999b97c8ec2f8b76d4df6800dfc5f349ce52b527efda55250d0 899 kind=0
+leaf meta 0 "eve.flat.chunk/appendable?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01appendable?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Can rep's nodes be appended to ctx's chunk? Every symbol it mentions\x0a   must already be tabled, and it may not need a new shape."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01rep"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

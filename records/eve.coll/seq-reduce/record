@@ -1,0 +1,28 @@
+vs-record 1
+name eve.coll/seq-reduce
+source vendor/eve/src/eve/coll.cljc
+span sha256:211e0da1c52f6e94a34e45efc4eaca32a78bdd2851b692e689cca0d4e8ed10e8 408
+module meta meta.wasm sha256:a2bfc0f0e3ba3a540fe424a80d31a23dfaadd9792590304110103c5e3e351e8a 842 kind=0
+leaf meta 0 "eve.coll/seq-reduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.coll"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seq-reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Reduces a seq element by element (a seq type's IReduce, without going back\x0a   through reduce)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01coll"
+leaf meta 13 "\x01val"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.core/first
+inline eve.core/next
+inline eve.core/seq
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

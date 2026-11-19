@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.Arrays/-index-check
+source src/java/util/Arrays.vs
+span sha256:9456238ab95091781726f4ba54849a9e91f3d5451535f4e378321c923559c4e6 256
+inline java.util.AbstractCollection/-contains?
+inline java.util.AbstractCollection/-fn1
+inline java.util.AbstractCollection/-index-of
+inline java.util.AbstractCollection/-items
+inline java.util.Arrays/-index-check
+inline java.util.Arrays/-list-v
+inline java.util.Arrays/-sort-array
+inline java.util.Arrays/-writable!
+inline java.util.Iterator/-over
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

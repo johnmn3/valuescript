@@ -1,0 +1,23 @@
+vs-record 1
+name eve.process/random-bytes
+source vendor/eve/adapters/process/vs/src/eve/process.vs
+span sha256:e56afe71f21f4a7505b1396e2fdce168a632d8b50e51b29f36da555443ff54b6 159
+module meta meta.wasm sha256:2144cfcd272485ec1b852704c2bbaf8828db98ef2ac918004571c46614431e3e 781 kind=0
+leaf meta 0 "eve.process/random-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.process"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01random-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "n bytes of the language's generator (see the namespace doc), as a vector of 0..255."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

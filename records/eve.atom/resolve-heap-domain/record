@@ -1,0 +1,23 @@
+vs-record 1
+name eve.atom/resolve-heap-domain
+source vendor/eve/src/eve/atom.cljc
+span sha256:4ad171e3ac6f1dd615d2cc3252cba3cef1dccf9ea82c2a4107601c9254c6d1e7 202
+module meta meta.wasm sha256:907bb985adc9b31e28217705548b2b50a7006a6f0a9e51527fb632427ec1ec18 712 kind=0
+leaf meta 0 "eve.atom/resolve-heap-domain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01resolve-heap-domain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01id"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.atom/MmapAtomDomain--vs-new
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

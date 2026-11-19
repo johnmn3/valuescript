@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
 341 2 2 7 2 25 vs.core/prog-h-stream?
-551 2 2 3 4 11
-553 2 3 42 3 64 vs.core/prog-h-stream-cell
-574 2 3 28 3 65
-581 2 3 5 3 66 vs.core/prog-h-stream-closed?
-611 2 2 3 4 11
-617 0 0 0 0 0
+552 2 2 3 4 11
+554 2 3 42 3 64 vs.core/prog-h-stream-cell
+576 2 3 28 3 65
+583 2 3 5 3 66 vs.core/prog-h-stream-closed?
+614 2 2 3 4 11
+620 0 0 0 0 0

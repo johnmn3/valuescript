@@ -1,0 +1,27 @@
+vs-record 1
+name eve.array/from-element-bytes
+source vendor/eve/src/eve/array.cljc
+span sha256:5295c6ee7d3f21863954acbfc3dab3a5dff75a78882273f151430721e21663fa 195
+module meta meta.wasm sha256:2748a7e7887c6d8ba0f394d58aaf618d74da71018ca2a7b2bfb7984e143407b9 752 kind=0
+leaf meta 0 "eve.array/from-element-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01from-element-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01type-kw"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.slab-io/write-bytes!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

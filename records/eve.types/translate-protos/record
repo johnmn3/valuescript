@@ -1,0 +1,24 @@
+vs-record 1
+name eve.types/translate-protos
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:348757495d275be81c906436e8b5876b8754906c8aaceb5155d2ee24ed310fe2 2317
+module meta meta.wasm sha256:ab5e64dd794f4c0b48b019a83a69f8c3c42e4b89cc81664b9f948d342ddf74bb 1200 kind=0
+leaf meta 0 "eve.types/translate-protos"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01translate-protos"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A type's impls ([{:protocol :methods}], the JVM's or ClojureScript's names) as a VS deftype takes them: interfaces\x0a   translated onto eve.core's protocols (through the ClojureScript table; ones without an eve.core protocol dropped),\x0a   the type's own protocols as written, and Object's toString and hashCode \xe2\x80\x94 hashCode the type's -hash where it has\x0a   one, so VS's hash (which reads a registered hashCode) agrees with it. Bodies call eve.core (rewrite-body)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01parsed-protos"
+leaf meta 12 "\x01type-name"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,25 @@
+vs-record 1
+name java.lang.String/new-string
+source src/java/lang/String.vs
+span sha256:32fbf6b559e97b6b22c711cb12e2ee71842881195439ea055e223b8fdbda6970 1126
+inline java.lang.String/cast-string!
+inline java.lang.String/char-at
+inline java.lang.String/code-point-at
+inline java.lang.String/code-points
+inline java.lang.String/compareToIgnoreCase*
+inline java.lang.String/cs-arg!
+inline java.lang.String/ends-with?*
+inline java.lang.String/equalsIgnoreCase*
+inline java.lang.String/get-bytes
+inline java.lang.String/index-of-units
+inline java.lang.String/indexOf*
+inline java.lang.String/lastIndexOf*
+inline java.lang.String/npe!
+inline java.lang.String/regex-arg!
+inline java.lang.String/split*
+inline java.lang.String/starts-with?*
+inline java.lang.String/substring*
+inline java.lang.String/trim-by
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

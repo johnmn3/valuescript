@@ -1,0 +1,6 @@
+vs-record 1
+name java.nio.charset.Charset/availableCharsets
+source src/java/nio/charset/Charset.vs
+span sha256:18467b6ce0830c0098fa32c44845a2bb00a110b149d6a3e5086d33f78891a6d5 87
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

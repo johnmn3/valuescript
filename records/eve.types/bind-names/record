@@ -1,0 +1,24 @@
+vs-record 1
+name eve.types/bind-names
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:ae1938b5a2d74ea01036f34a557a944c1941f98fab01a0627b4723b090ff7736 477
+module meta meta.wasm sha256:6266915f77c1989860564f7b6bc6423813fad428f7eaa00d528f96dea750a6dc 810 kind=0
+leaf meta 0 "eve.types/bind-names"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bind-names"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the names a binding form binds (a symbol, a vector or map destructuring)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

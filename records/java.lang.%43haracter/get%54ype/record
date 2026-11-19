@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Character/getType
+source src/java/lang/Character.vs
+span sha256:01d4e459407e658d0c3012e2b20b4282334585fb0214ce4551d0e993eee31358 336
+inline java.lang.Character/compare-chars
+inline java.lang.Character/hashCode
+inline java.lang.Character/toString
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,25 @@
+vs-record 1
+name eve.tally/register-parker!
+source vendor/eve/src/eve/tally.cljc
+span sha256:fded9e8b7fcd12cd326bd8c58ded49aff91174a52f93831cf903e8db037a330c 324
+module meta meta.wasm sha256:c303d768b4892f1414e6bf318cee92ff0c1e71346952969db2a9915ed2c51e12 861 kind=0
+leaf meta 0 "eve.tally/register-parker!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-parker!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Domain sio's park!: where a store into one of its blocks queues a block that reached 0 (eve.atom registers its\x0a   domain's zero queue)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01park!"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/domain-root
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

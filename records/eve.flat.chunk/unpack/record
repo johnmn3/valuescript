@@ -1,0 +1,33 @@
+vs-record 1
+name eve.flat.chunk/unpack
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:6c68f04371f2dea0ca305ee6073cd2ae5c651d66cfb90d67060304e76826722a 1038
+module meta meta.wasm sha256:11fd1cca49c5b30c2084196177da49303f223e265bb464ce3ec5289deda0e84c 814 kind=0
+leaf meta 0 "eve.flat.chunk/unpack"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unpack"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The plain value of a flat handle (or of chunk bytes): the\x0a   whole-chunk decode C1.4's counter counts. A scalar is itself."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/u8
+inline eve.flat.chunk/-hmeta
+inline eve.flat.chunk/-row-index
+inline eve.flat.chunk/IAttachMeta--vs-sat?
+inline eve.flat.chunk/IRowHandle--vs-sat?
+inline eve.flat.chunk/handle-ctx
+inline eve.flat.chunk/handle-off
+inline eve.flat.chunk/host-bytes?
+inline eve.flat.chunk/open
+inline vs.interop/instance-of?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

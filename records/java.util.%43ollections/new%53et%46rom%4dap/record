@@ -1,0 +1,6 @@
+vs-record 1
+name java.util.Collections/newSetFromMap
+source src/java/util/Collections.vs
+span sha256:cc344d197adb047981167cc66818e19a3c95a8bae9b8568cbeea08f2341bf95a 58
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

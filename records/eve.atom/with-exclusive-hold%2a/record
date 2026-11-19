@@ -1,0 +1,27 @@
+vs-record 1
+name eve.atom/with-exclusive-hold*
+source vendor/eve/src/eve/atom.cljc
+span sha256:54d8d570bc41c22f44ad161c219129adc4ccd10ecb96e79659d88c02bdc95db9 919
+module meta meta.wasm sha256:192207e8f2d0fc417c3fbf1623c63c84a6399ecff93872c0cd3de14939d7abf6 877 kind=0
+leaf meta 0 "eve.atom/with-exclusive-hold*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-exclusive-hold*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Lock-only host: run f with the domain held \xe2\x80\x94 no other participant writes."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x01hold-value"
+leaf meta 13 "\x01f"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.mem/-with-file-lock
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

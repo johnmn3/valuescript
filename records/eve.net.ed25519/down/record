@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.ed25519/down
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:5cbd8e8b76583af73cc1f5455f260d1d05ea73d298a39f6d2b521519c86ed8d1 127
+module meta meta.wasm sha256:a0e22a4c7803d6f8ae6c252df317ddf63a07615873c75240f1834e0c68c49de0 811 kind=0
+leaf meta 0 "eve.net.ed25519/down"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01down"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "n\xe2\x88\x921, n\xe2\x88\x922, \xe2\x80\xa6 0 (not a range with a negative step: eve.net.u64/steps)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

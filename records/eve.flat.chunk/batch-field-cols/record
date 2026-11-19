@@ -1,0 +1,26 @@
+vs-record 1
+name eve.flat.chunk/batch-field-cols
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:d7ca507b0351ab54ee1955f515274a14976c3c4da5376efeb418d1f78807734d 485
+module meta meta.wasm sha256:276920789ae694d7f2faaaa67a539bff96f24ac98fc91e65762c3ae3597000d4 967 kind=0
+leaf meta 0 "eve.flat.chunk/batch-field-cols"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01batch-field-cols"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The field plan of the BATCH node at boff: its shape's keys mapped to\x0a   their parsed columns, once a batch (the Ctx's plans) \xe2\x80\x94 what a row\x0a   source reads a field through, column[row]."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01boff"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/batch-parts
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

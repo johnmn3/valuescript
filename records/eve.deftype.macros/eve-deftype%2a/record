@@ -1,0 +1,36 @@
+vs-record 1
+name eve.deftype.macros/eve-deftype*
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:df4acb4a0c01b0a9a8cf299c0636f1dfc84df916f5fd4e2178a6869735e20d0e 9511
+module meta meta.wasm sha256:ef0e78b0d21b08cdc908b22b1d080e3ea7cff539f22581247fccdc51602561ea 2173 kind=0
+leaf meta 0 "eve.deftype.macros/eve-deftype*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-deftype*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The expansion of eve.deftype/deftype (env: the macro's &env).\x0a\x0a   A type that lives in eve memory: (->T field ...) allocates its block in the\x0a   current eve domain (the running swap!'s, else the process's own) and writes\x0a   its fields there, so an instance can sit in an atom, shared across\x0a   processes and hosts. Written once, with ClojureScript's protocol names\x0a   (ICounted/-count, ...) or the JVM's (clojure.lang.Counted/count, ...).\x0a\x0a   Fields:\x0a     ^:int32, ^:uint32, ^:float32, ^:float64 \xe2\x80\x94 primitives in eve memory\x0a     ^:MyEveType \xe2\x80\x94 a reference to another eve-deftype, read when a method\x0a                   reads it\x0a     (no hint)   \xe2\x80\x94 any eve value, in eve's encoding\x0a     ^:host, or ^:mutable with no slab type \xe2\x80\x94 on the instance only, in the\x0a                   process's own memory (a cache, a transient's edit token);\x0a                   nil when an instance is read back from eve memory\x0a   An immutable field (not a ^:MyEveType reference) is read when the instance\x0a   is reached and kept on it, so (field x field) reads it on every host, as a\x0a   deftype's field.\x0a\x0a   Mutability:\x0a     (default) \xe2\x80\x94 immutable, set at construction\x0a     ^:mutable with a slab type \xe2\x80\x94 mutable via set! (single-worker)\x0a     ^:volatile-mutable \xe2\x80\x94 atomic via set!/cas! (cross-worker)\x0a\x0a   Example:\x0a     (deftype Counter [^:mutable ^:int32 count label]\x0a       ICounted\x0a       (-count [this] count))"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01type-name"
+leaf meta 13 "\x01fields"
+leaf meta 14 "\x01body"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.emission/flat-forms
+inline eve.deftype-proto.emission/freeze-thaw-forms
+inline eve.deftype-proto.emission/pred-form
+inline eve.deftype-proto.emission/register-sister-form
+inline eve.deftype-proto/parse-protocol-impls
+inline eve.deftype.registry/compute-layout
+inline eve.deftype.registry/qualified-type-key
+inline eve.deftype.registry/registration-form
+inline eve.types/eve-type
+inline eve.types/rename-fields
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,16 @@
+clojure.core/merge
+concat
+eve.deftype-proto.vocab/has-equiv-impl?
+eve.deftype-proto.vocab/user-provides-object?
+eve.deftype-proto.vocab/user-provides-protocol?
+list
+name
+not
+str
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-not-core

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.map/__form90
+source vendor/eve/src/eve/map.cljc
+span sha256:0569b78d3f080783afc970ca0fbfa9b4f173d02338bd0724c37edc606fd95e47 327
+module meta meta.wasm sha256:707231182b8808223a4996a461ebf2efb72a5e3c58a9226c96b8dcaccac3fe4c 446 kind=0
+leaf meta 0 "\x02:map"
+leaf meta 1 "eve.map/-write-map-coll!"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "eve.deftype-proto.serialize/register-coll-writer!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

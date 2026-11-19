@@ -1,0 +1,22 @@
+vs-record 1
+name eve.slab-io/region-add-i32!
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:ab81f58574fcaf85305015bbf1693ca6623b03e0c443874096fc59b894ae4f74 119
+module meta meta.wasm sha256:e45f9f946917f9b43b73f1b7462e64287c1374a9bb3cfa00960bf901cea46332 688 kind=0
+leaf meta 0 "eve.slab-io/region-add-i32!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01region-add-i32!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01delta"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

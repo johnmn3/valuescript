@@ -1,0 +1,9 @@
+clojure.core/merge
+eve.deftype-proto.data/SLAB_HDR_BITMAP_OFFSET
+eve.slab-io/region-load-i32
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

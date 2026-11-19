@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.Map/__form6
+source src/java/util/Map.vs
+span sha256:32ab52cda02b342bc2ed1854084dad86021b810b27aa3216f502be88c915fa3b 68
+module meta meta.wasm sha256:60c478ddd3db2fd05e5157e9e775756edd5607982ab53f78c4cc5afe68fe19fd 459 kind=0
+leaf meta 0 "java.util.Map"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "zipmap"
+leaf meta 4 "vs.interop/register-class!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -8,4 +8,4 @@ leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/prog-h-sr-cmp2"
 inline vs.core/prog-h-sr-chain
 layout value
-minter ce15678121eddd3fa8676e2fc2192fc210acf4641d0ebc4f87c177d19aa720f4
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.flat.chunk/digest-of
+eve.flat.chunk/eve-digest
+eve.flat.chunk/flat-handle?
+eve.flat.chunk/handle-digest
+eve.flat.chunk/node-equiv-walk
+list
+nil?
+vs.core/num-equals
+vs.core/num-long
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,21 @@
+vs-record 1
+name eve.deftype-proto.macros.registry/parse-field
+source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
+span sha256:ad4dc2e9e0df78dd1b4f2afa85e1d7998d875e1fc9e7aea937fd0edded545d0a 1245
+module meta meta.wasm sha256:531c3bd582b4a210813866be6fdaa41082723528da814ddf9069ced35985d650 694 kind=0
+leaf meta 0 "eve.deftype-proto.macros.registry/parse-field"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.macros.registry"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-field"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01field-sym"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.macros.registry/primitive-type?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

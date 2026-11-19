@@ -1,0 +1,25 @@
+vs-record 1
+name eve.hamt-util/bitpos
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:e1f91ed961125927b596f74da08a3105c301b5d07281ad42ae30a8f71eb83068 153
+module meta meta.wasm sha256:46b551dcf6b235e54d44ca96386e7df239d6539523af5223902c8155b8643593 774 kind=0
+leaf meta 0 "eve.hamt-util/bitpos"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bitpos"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Compute the bitmap position for hash at the given shift level."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01kh"
+leaf meta 12 "\x01shift"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/mask-hash
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

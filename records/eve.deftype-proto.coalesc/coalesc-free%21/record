@@ -1,0 +1,32 @@
+vs-record 1
+name eve.deftype-proto.coalesc/coalesc-free!
+source vendor/eve/src/eve/deftype_proto/coalesc.cljc
+span sha256:01001fa6324fab30a44f46be87d3997bc6774db268d0645282413ed331e4d572 1983
+module meta meta.wasm sha256:6af1ea2a7ffbf6899cb82b13f780411e734ede4e41de06c75b0a0ac7c6826faf 877 kind=0
+leaf meta 0 "eve.deftype-proto.coalesc/coalesc-free!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.coalesc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01coalesc-free!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Free a block identified by its data-region-relative byte offset.\x0a   Returns true if freed, false if not found."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01region"
+leaf meta 12 "\x01data-off-in-region"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.coalesc/desc-load
+inline eve.deftype-proto.coalesc/desc-rung-field
+inline eve.deftype-proto.coalesc/desc-store!
+inline eve.deftype-proto.coalesc/desc-table-offset
+inline eve.deftype-proto.coalesc/find-desc-by-data-offset
+inline eve.deftype-proto.coalesc/max-descs
+inline eve.deftype-proto.coalesc/spin-lock!
+inline eve.deftype-proto.coalesc/unlock!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

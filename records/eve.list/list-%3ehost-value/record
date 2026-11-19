@@ -1,0 +1,28 @@
+vs-record 1
+name eve.list/list->host-value
+source vendor/eve/src/eve/list.cljc
+span sha256:e2595b85993ad657b6e4bf1c6f621f59991e343eae6c37dfcdc11a8a61fe8755 495
+module meta meta.wasm sha256:30fc28bc57e52a73343876afc11634f5b6dd9cc2847771d6ac4d940260a3d9a9 912 kind=0
+leaf meta 0 "eve.list/list->host-value"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01list->host-value"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A list in eve memory as the host's own list: what a host whose types\x0a   cannot stand in for its collections reads (eve.types/reader-of)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01header-off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.list/read-list-header
+inline eve.list/read-node-next
+inline eve.list/read-node-value
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

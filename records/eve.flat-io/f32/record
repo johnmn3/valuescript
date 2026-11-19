@@ -1,0 +1,20 @@
+vs-record 1
+name eve.flat-io/f32
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:4216097bc36922169b937630d8f6df8b605843bb8fbeaa6ff98238d30c75ee34 378
+module fn fn.wasm sha256:974b7b2e2eadaee0f15a04344517a49d9fc95585a0f67ce504260995ecd6f5f7 2936 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-int"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "vs.core/num-band"
+leaf fn 5 "vs.core/num-ulong"
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "vs.core/num-shl"
+leaf fn 8 "vs.core/num-bor"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-uint"
+leaf fn 11 "java.lang.Float/intBitsToFloat"
+leaf fn 12 "vs.core/num-double"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

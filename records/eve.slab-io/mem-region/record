@@ -1,0 +1,23 @@
+vs-record 1
+name eve.slab-io/mem-region
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:066b8c1757ef964a53b1e72e6755c1653fbd4b28c21e8cdf03c6c058a6f5fb45 92
+module meta meta.wasm sha256:5b9bf5ee0441e44a554c6509d40cb5bfaa3784eb0d997fd806f4005d8d59a997 674 kind=0
+leaf meta 0 "eve.slab-io/mem-region"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mem-region"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/domain-ctx
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

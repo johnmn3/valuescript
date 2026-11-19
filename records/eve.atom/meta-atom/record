@@ -1,0 +1,28 @@
+vs-record 1
+name eve.atom/meta-atom
+source vendor/eve/src/eve/atom.cljc
+span sha256:5d6fe18a7c3ff533eac29babb1563779a112cdb05e5e21a3e2ed2643552b3e08 670
+module meta meta.wasm sha256:ad8cd808dd7bba896ed05ff338951dd45f156662d8d7412ed002ccee0ca05a1d 1005 kind=0
+leaf meta 0 "eve.atom/meta-atom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-atom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The meta-atom of eve atom a: the atom of a's domain registered as\x0a   (str META_ATOM_PREFIX (registered-name a)), made holding initial-value (nil by\x0a   default) the first time any process asks for it \xe2\x80\x94 of processes asking at\x0a   once exactly one makes it (create-mmap-atom!)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01initial-value"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.atom/-atom-slot-idx
+inline eve.atom/MmapAtomDomain--vs-new
+inline eve.atom/atom-domain-state
+inline eve.atom/lookup-or-create-mmap-atom!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

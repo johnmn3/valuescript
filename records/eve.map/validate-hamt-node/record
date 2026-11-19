@@ -1,0 +1,32 @@
+vs-record 1
+name eve.map/validate-hamt-node
+source vendor/eve/src/eve/map.cljc
+span sha256:8d5d762aa6cc945e9ddd34f51c110c328a2bba6a40cdcf3807a7bd99329bd354 1537
+module meta meta.wasm sha256:e910e8a933af7fe0dfaa3ad33fd82153b542cddb07b6e98ec06d9ab1f034b399 870 kind=0
+leaf meta 0 "eve.map/validate-hamt-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01validate-hamt-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Validate a single HAMT node."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "\x01depth"
+leaf meta 14 "\x01visited"
+leaf meta 15 "\x01errors-acc"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/popcount32
+inline eve.map/validate-slab-offset
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u8
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

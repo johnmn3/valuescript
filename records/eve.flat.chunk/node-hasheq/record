@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.chunk/node-hasheq
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:ce9cff00ffba0f82d6cedef59c157e490d914d9c24c204da9bba5bfacbe328ee 668
+module meta meta.wasm sha256:8878d41b6a6c4df84529cf039565f552bfcb10a3201744d892ccfebb2cd0f333 1219 kind=0
+leaf meta 0 "eve.flat.chunk/node-hasheq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01node-hasheq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "eve.platform's fold, computed over the node at off without\x0a   materializing the value: hash-ordered for sequentials,\x0a   hash-unordered of [k v] entries for maps, hash-unordered for\x0a   sets \xe2\x80\x94 as a slab value's would be. (clojure.lang.Murmur3's own\x0a   folds compute the same values, but the class is not resolvable\x0a   on every :clj host \xe2\x80\x94 bb's SCI has no Murmur3 \xe2\x80\x94 so the fold goes\x0a   through eve.platform, whose eve.core folds every host has.)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

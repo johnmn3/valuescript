@@ -1,0 +1,61 @@
+vs-record 1
+name eve.core/into
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:3f29a0d3dc6a0c8d5a989b35a2d56f9cd1d0f2ab02dafd96932a46477d1ddfa6 114
+module clo-69e4fd979f082a06 clo-69e4fd979f082a06.wasm sha256:22bdbab1848afd752aa20bbf96dc504a581a2bc1b3fd5f452928252c27700b63 496 kind=1 cid=clo-69e4fd979f082a06 capc=0 argc=2
+module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1
+module fn.1 fn.1.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1
+module fn.2 fn.2.wasm sha256:86e6f1789051e791b7bdb1316c87e1210004f67746decb64c36be1a909ad5dda 1312 kind=1
+module fn.3 fn.3.wasm sha256:44986ed98ebfcc3fc4010a6fd9964c84a21d20decaa1b743f692bb196e6295b0 1951 kind=1
+module fn.4 fn.4.wasm sha256:dbe752bdf4ccc13ceb77ca55e3f59083968d719ad20a2222395333b5e5c32e1d 595 kind=1
+module fn.5 fn.5.wasm sha256:9a266a3719bdaac5b4b7d6fd74120ddcd82427f12d11e9435162a044ae553f3b 551 kind=1
+module clo-56233e81a5c6ad79 clo-56233e81a5c6ad79.wasm sha256:ea41c53d5169ac814396c67cde85aa4a1bea47ba216e322271245a7969f3abee 528 kind=1 cid=clo-56233e81a5c6ad79 capc=1 argc=0
+module clo-6ada057e932a1de4 clo-6ada057e932a1de4.wasm sha256:7b19a2d63d9caea845d59782d9fe5f3d01c146eab6771263b62a5f7d84e1a4e0 609 kind=1 cid=clo-6ada057e932a1de4 capc=0 argc=1
+leaf clo-69e4fd979f082a06 0 "str"
+leaf clo-69e4fd979f082a06 1 "vs.core/num-mod"
+leaf fn.2 0 "coll?"
+leaf fn.2 1 "into"
+leaf fn.2 2 "eve.core/transient-of"
+leaf fn.2 3 "some?"
+leaf fn.2 4 "eve.core/-conj!"
+leaf fn.2 5 "make-fn-value"
+leaf fn.2 6 "eve.core/reduce"
+leaf fn.2 7 "eve.core/ITransientCollection--vs-t--persistent!"
+leaf fn.2 8 "lookup-value"
+leaf fn.2 9 "vs.core/rt-ptab-call1"
+leaf fn.2 10 "eve.core/IMeta--vs-t--meta"
+leaf fn.2 11 "eve.core/IWithMeta--vs-t--with-meta"
+leaf fn.2 12 "vs.core/rt-ptab-call2"
+leaf fn.2 13 "eve.core/-conj"
+leaf fn.3 0 "coll?"
+leaf fn.3 1 "into"
+leaf fn.3 2 "eve.core/transient-of"
+leaf fn.3 3 "some?"
+leaf fn.3 4 "eve.core/-conj!"
+leaf fn.3 5 "make-fn-value"
+leaf fn.3 6 "completing"
+leaf fn.3 7 "eve.core/ISeqable--vs-t--seq"
+leaf fn.3 8 "lookup-value"
+leaf fn.3 9 "vs.core/rt-ptab-call1"
+leaf fn.3 10 "seq?"
+leaf fn.3 11 "eve.core/host-seq"
+leaf fn.3 12 "transduce"
+leaf fn.3 13 "eve.core/ITransientCollection--vs-t--persistent!"
+leaf fn.3 14 "eve.core/IMeta--vs-t--meta"
+leaf fn.3 15 "eve.core/IWithMeta--vs-t--with-meta"
+leaf fn.3 16 "vs.core/rt-ptab-call2"
+leaf fn.3 17 "eve.core/-conj"
+leaf fn.4 0 "clo-56233e81a5c6ad79"
+leaf fn.4 1 "clo-6ada057e932a1de4"
+leaf fn.4 2 "try-runtime"
+leaf fn.5 0 "eve.core/ITransientCollection--vs-t--conj!"
+leaf fn.5 1 "lookup-value"
+leaf fn.5 2 "vs.core/rt-ptab-call2"
+leaf clo-56233e81a5c6ad79 0 "eve.core/IEditableCollection--vs-t--as-transient"
+leaf clo-56233e81a5c6ad79 1 "lookup-value"
+leaf clo-56233e81a5c6ad79 2 "vs.core/rt-ptab-call1"
+leaf clo-6ada057e932a1de4 0 "java.lang.Exception"
+leaf clo-6ada057e932a1de4 1 "vs.core/prog-h-catch?"
+leaf clo-6ada057e932a1de4 2 "throw-error"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

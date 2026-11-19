@@ -1,0 +1,26 @@
+vs-record 1
+name eve.vec/wrap-elem-block!
+source vendor/eve/src/eve/vec.cljc
+span sha256:9754f83104ea92517f1a363b525c5ffe67eaaeab624c947759711cb9c354b9f7 222
+module meta meta.wasm sha256:d8f52bc6c52983e9ce7d5ccade83291ebdeaa2f57e7396d313d1cce9cd54bdca 849 kind=0
+leaf meta 0 "eve.vec/wrap-elem-block!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wrap-elem-block!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The offset of a fresh value block holding x's element encoding in\x0a   sio's domain \xe2\x80\x94 the cost of one genuinely new vector element."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01x"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.codec/encode-value
+inline eve.vec/make-value-block!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

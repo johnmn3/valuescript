@@ -1,0 +1,27 @@
+vs-record 1
+name eve.deftype-proto.alloc/view-bytes-equal?
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:8b4da910759e72a11537558acc38889696f7661ae4e1186cedb5bebf0153b3c3 543
+module meta meta.wasm sha256:28184f5f93149703462db3abf519a014d80ade1b254060b6c071e92b5acf106a 848 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/view-bytes-equal?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01view-bytes-equal?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Do the (alength b) bytes at field-off of a node view equal byte array b."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01view"
+leaf meta 12 "\x01field-off"
+leaf meta 13 "\x01b"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.encoding/bytes=
+inline eve.mem/-read-bytes
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

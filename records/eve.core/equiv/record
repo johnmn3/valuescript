@@ -1,0 +1,25 @@
+vs-record 1
+name eve.core/equiv
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:b211bd5dbee8879e23d5c3d5efa761327d4f446df87ed4c802e3b943cbc27e15 187
+module meta meta.wasm sha256:11b25640db0218aa0d863968d4a9fafef827ffa5b8c619190dea3ce569dd650c 825 kind=0
+leaf meta 0 "eve.core/equiv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01equiv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x and y equal: clojure.core's = cannot see an EVE value on bb (it asks\x0a   the Clojure collection), so each side's -equiv answers."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01y"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.core/-equiv
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

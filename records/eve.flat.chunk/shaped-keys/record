@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.chunk/shaped-keys
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:93c13f690976e49bb26ede642f4689c26e8f2ad0b7de756efde958201a39c8e3 253
+module meta meta.wasm sha256:29f6f2a5daf592b2691dcfa81387d13beb4bb31597d49df4fd81975328b5ef6e 862 kind=0
+leaf meta 0 "eve.flat.chunk/shaped-keys"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shaped-keys"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The canonical key list of rep map m when every key may live in a shape\x0a   (keyword, symbol or string), else nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

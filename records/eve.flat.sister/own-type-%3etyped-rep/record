@@ -1,0 +1,25 @@
+vs-record 1
+name eve.flat.sister/own-type->typed-rep
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:1b1508593509c29baf4c45d5ecb496fd25aef9beed551f583c6ae1e4961aa0f6 481
+module meta meta.wasm sha256:05c98947142c163e39900babe3c39c5505bc957cfdffdb6df83c231f605d66ac 915 kind=0
+leaf meta 0 "eve.flat.sister/own-type->typed-rep"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01own-type->typed-rep"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A slab own-type instance (own-type-instance?) as the chunk\x0a      writer's typed rep, claimed through the NOMINAL converter so a\x0a      collection-shaped deftype keeps its type key. Nil otherwise."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-sabp-type-key
+inline eve.flat.sister/descriptor
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

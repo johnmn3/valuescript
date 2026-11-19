@@ -1,0 +1,30 @@
+vs-record 1
+name eve.vec/splice-vec
+source vendor/eve/src/eve/vec.cljc
+span sha256:a54d4273d7f43e3596d23c1303fc2866c03fa138cf8971557141452850c5fef6 683
+module meta meta.wasm sha256:dbafeef9fe70a842cb34a0f0e38383ff53297d65ea507174fd337f98e8d92da3 1163 kind=0
+leaf meta 0 "eve.vec/splice-vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01splice-vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A new EveVector: v[from, splice-from) ++ xs ++ v[splice-to, to),\x0a   built at the block level. Carried-over elements keep their value\x0a   blocks \xe2\x80\x94 no decode, no re-encode, no re-wrap; each x in xs (host\x0a   values) is wrapped once. The block population of the result is its\x0a   trie + tail + header plus one value block per x, independent of\x0a   how many elements carry over."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x01from"
+leaf meta 13 "\x01splice-from"
+leaf meta 14 "\x01splice-to"
+leaf meta 15 "\x01to"
+leaf meta 16 "\x01xs"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.vec/build-vec
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

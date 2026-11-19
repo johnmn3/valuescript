@@ -1,0 +1,24 @@
+vs-record 1
+name eve.deftype.registry/type-key-of
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:b6dfab3614b3499683b4a81ddfe7beaa6de3d107f8496ccf43918c14414c0781 488
+module meta meta.wasm sha256:fc88bd9b96ad0587b1f1dcf7b7e14480748b16a14153b9a7139cf6cc395b848f 932 kind=0
+leaf meta 0 "eve.deftype.registry/type-key-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype.registry"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01type-key-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Registered qualified name for an instance; no host class-name heuristics.\x0a   The host realization is stored on the existing per-type entry, not in a\x0a   second identity index. Unregistered native values return nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01value"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.serialize/presented-backing
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

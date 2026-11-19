@@ -1,0 +1,28 @@
+vs-record 1
+name eve.net.ed25519/sign
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
+module meta meta.wasm sha256:ee474486f322dcc0b6acd79f04592466e3f60ef0aaeb5796f238d89edfe04274 803 kind=0
+leaf meta 0 "eve.net.ed25519/sign"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sign"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the 64-byte signature R \xe2\x80\x96 S of the message under a 32-byte secret seed (RFC 8032 \xc2\xa75.1.6)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01seed"
+leaf meta 12 "\x01msg"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.net.ed25519/pack
+inline eve.net.ed25519/scalarbase
+inline eve.net.ed25519/seed-hash
+inline eve.net.sha512/sha512
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,15 @@
+clojure.core/merge
+empty?
+eve.atom/mmap-pin-epoch!
+eve.atom/mmap-unpin-epoch!
+first
+list
+map
+reduce
+vals
+vs.core/num-min
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

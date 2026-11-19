@@ -1,0 +1,9 @@
+clojure.core/merge
+eve.encoding/b64->bytes
+eve.net.bytes/from-b64-portable
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

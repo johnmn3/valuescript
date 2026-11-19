@@ -1,0 +1,25 @@
+vs-record 1
+name eve.codec/check-symbol-len!
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:3994448332ea1959463e26f1f17ac892bf22cecd7182f6c2cd6b9be855912dd5 396
+module meta meta.wasm sha256:ba70d620bc49e2dee738786b608a384eb881e3cdb63fe871bab3c8d01fe4b873 966 kind=0
+leaf meta 0 "eve.codec/check-symbol-len!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01check-symbol-len!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The symbol tags 0x0C/0x0D carry a one-byte length: a name or namespace\x0a   past 255 UTF-8 bytes has no encoding (FORMAT-DECISIONS.md \xc2\xa74). Refuse it\x0a   rather than write len mod 256 (seam map L-40)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x01n"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

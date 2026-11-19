@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.u64/u32-le
+source vendor/eve/src/eve/net/u64.cljc
+span sha256:493a62bdb41473c5664cd4228455688cd4aeaf4476d861e5fa8f7d21dda55d7e 170
+module meta meta.wasm sha256:beecec04805ab3834ee239f645dea53aafbe4444c93161bc98503321eff38aa1 752 kind=0
+leaf meta 0 "eve.net.u64/u32-le"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.u64"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01u32-le"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the u32 of the 4 little-endian bytes at offset i"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x01i"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

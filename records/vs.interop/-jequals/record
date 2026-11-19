@@ -1,0 +1,6 @@
+vs-record 1
+name vs.interop/-jequals
+source src/vs/interop.vs
+span sha256:2607840b140391eb2c3d142812a32e76cb4b8d5aa2383ccfe277befbef1487f4 103
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

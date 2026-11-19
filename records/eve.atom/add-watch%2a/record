@@ -1,0 +1,27 @@
+vs-record 1
+name eve.atom/add-watch*
+source vendor/eve/src/eve/atom.cljc
+span sha256:58d019016fe051012fbd8f0a05942f5d06a17f9fde738ec2b2afded05d71bff6 385
+module meta meta.wasm sha256:575779aab514cc907a8ad52e2a09c09d80ba502168f62cee7f74d8f4ce7aea37 928 kind=0
+leaf meta 0 "eve.atom/add-watch*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01add-watch*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Add a watcher to an Eve atom: (f key atom old new) fires on every\x0a   successful swap!/reset! (spec clauses 2\xe2\x80\x933), old/new delivered under\x0a   the deref law \xe2\x80\x94 the flat form (clause 4).\x0a   Returns the atom."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01f"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.atom/-atom-slot-idx
+inline eve.atom/atom-domain-state
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

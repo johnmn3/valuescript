@@ -1,0 +1,29 @@
+vs-record 1
+name eve.array/amap
+source vendor/eve/src/eve/array.cljc
+span sha256:ebca56a5250bd232825c39b6d1201635b152499f7f072cca35be66629bece316 371
+module meta meta.wasm sha256:41b1bde5e3ac48546708c644a5a7bb0dfa2f53916dcb962d8ce664d77ff8ddb4 841 kind=0
+leaf meta 0 "eve.array/amap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01amap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Map f over array indices, returning a new array of the same type.\x0a   f is (fn [idx current-val] ...) and must return a value of the right type."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01f"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.array/-subtype
+inline eve.array/aget
+inline eve.array/aset!
+inline eve.array/subtype->type-kw
+inline eve.core/count
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

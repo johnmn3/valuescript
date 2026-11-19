@@ -1,0 +1,25 @@
+vs-record 1
+name eve.obj.impl/compute-layout
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:0970be047a7e3bb5b939ef437b88ff6ad275ff212c428e359cededde164e62dc 1176
+module meta meta.wasm sha256:88af6c4f288becb14dd766b5fc64a512c6b17e6648f96c97617dbe5a398790d8 872 kind=0
+leaf meta 0 "eve.obj.impl/compute-layout"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compute-layout"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Compute field offsets from a schema map.\x0a   Returns {:fields {field-key {:type t :offset o :size s}} :total-size n}"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01schema"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.obj.impl/align-offset
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

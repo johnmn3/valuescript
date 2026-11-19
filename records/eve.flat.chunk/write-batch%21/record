@@ -1,0 +1,29 @@
+vs-record 1
+name eve.flat.chunk/write-batch!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
+module meta meta.wasm sha256:5992a430604d040a2d775e2209f2171227cd885a800ee45f5119fa4b6f7c8307 771 kind=0
+leaf meta 0 "eve.flat.chunk/write-batch!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-batch!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "\x01cx"
+leaf meta 11 "\x01shape-idx"
+leaf meta 12 "\x01rows"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/buf-off
+inline eve.flat-io/buf-pos
+inline eve.flat-io/buf-u8
+inline eve.flat-io/buf-varint
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

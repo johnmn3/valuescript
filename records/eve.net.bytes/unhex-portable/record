@@ -1,0 +1,23 @@
+vs-record 1
+name eve.net.bytes/unhex-portable
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:e02dfac35a111654758c6274a55ce6149307b2396bb276a50cfa7cf8624203ee 336
+module meta meta.wasm sha256:f0194f2869b9d035449e9e94f2ce353b1235e6e7ae575831e01df9642e8e2b0d 810 kind=0
+leaf meta 0 "eve.net.bytes/unhex-portable"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unhex-portable"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the bytes of hex text (even length) \xe2\x80\x94 the portable reference eve.encoding's hex->bytes plug is held to"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

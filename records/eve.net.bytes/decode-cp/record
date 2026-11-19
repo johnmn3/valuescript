@@ -1,0 +1,24 @@
+vs-record 1
+name eve.net.bytes/decode-cp
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:da2cd764933695734eb94e57046747027b6b14d41947c5b917490e0676a2c647 468
+module meta meta.wasm sha256:f11f8499db7eeef0d61917d3f378fc241f9513901c9497f6a02d96ebac1e90c3 765 kind=0
+leaf meta 0 "eve.net.bytes/decode-cp"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01decode-cp"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[code point, byte count] of the UTF-8 sequence at i"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x01i"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

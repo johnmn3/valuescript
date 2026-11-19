@@ -1,0 +1,10 @@
+vs-record 1
+name java.math.BigDecimal/max*
+source src/java/math/BigDecimal.vs
+span sha256:44f1d59918cdd9e0127fbd1c3a3d2d327bb3ce1b59b4512a87831eb891e936e0 56
+inline java.math.BigDecimal/compareTo
+inline java.math.BigDecimal/max*
+inline java.math.BigDecimal/min*
+inline java.math.BigDecimal/signum
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,20 @@
+vs-record 1
+name eve.process/thread-id
+source vendor/eve/adapters/process/vs/src/eve/process.vs
+span sha256:fca0bb0701f443a89dda229f7ed6472679ab95ccb99748816ec555e9937ac6b1 40
+module meta meta.wasm sha256:9433af13739643bab138c1f1998c5c2dbb7c62bbe38636857a198266ccdabf8f 622 kind=0
+leaf meta 0 "eve.process/thread-id"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.process"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01thread-id"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "list"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+inline vs.thread/worker-id
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,41 @@
+vs-record 1
+name eve.codec/value+sio->eve-bytes
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:ac715b9d32c0936f5944dc355e983ca98d91b83b22ae49f8ce86f4a05f965e0b 4889
+module meta meta.wasm sha256:1516a0e09cbc40706c7f61083346b64ddaae73db6a34f71d71a5e7e83c8a9a2d 1150 kind=0
+leaf meta 0 "eve.codec/value+sio->eve-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01value+sio->eve-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Serialize v to EVE bytes, allocating collection structures into sio.\x0a   Maps \xe2\x86\x92 SAB_MAP pointer (0x10), sets \xe2\x86\x92 SAB_SET (0x11),\x0a   vectors \xe2\x86\x92 SAB_VEC (0x12), lists \xe2\x86\x92 SAB_LIST (0x13).\x0a   Primitives are encoded inline via value->eve-bytes.\x0a   Collection writers must be registered via register-collection-writer!\x0a   before calling this function with collection values.\x0a   Takes an explicit sio \xe2\x80\x94 no ambient context."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01v"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.codec/encode-sab-pointer
+inline eve.codec/ref->eve-bytes
+inline eve.deftype-proto.data/-backing-array
+inline eve.deftype-proto.data/-backing-subtype
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.deftype-proto.serialize/presented-backing
+inline eve.deftype-proto.serialize/read-header-tag
+inline eve.deftype-proto.serialize/refuse-reference!
+inline eve.deftype-proto.serialize/same-domain?
+inline eve.deftype-proto.serialize/shared-domain?
+inline eve.deftype-proto.serialize/stored-piece!
+inline eve.encoding/bigdec?
+inline eve.encoding/date?
+inline eve.encoding/host-array?
+inline eve.encoding/host-char?
+inline eve.encoding/ratio?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

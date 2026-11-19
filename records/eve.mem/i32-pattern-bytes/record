@@ -1,0 +1,25 @@
+vs-record 1
+name eve.mem/i32-pattern-bytes
+source vendor/eve/src/eve/mem.cljc
+span sha256:7a901be634703567f56845629d65918597eb37be5f0aca1120ad81c566d23743 2736
+module meta meta.wasm sha256:a6622dcb389864b2cba137069cc4685315116d1af01c79cd9e88e9d8c96a8dcd 834 kind=0
+leaf meta 0 "eve.mem/i32-pattern-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.mem"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01i32-pattern-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A byte array of SLOTS i32 slots, each holding VAL little-endian."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01slots"
+leaf meta 12 "\x01val"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

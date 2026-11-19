@@ -1,0 +1,12 @@
+clojure.core/merge
+eve.flat-io/buf
+eve.flat.chunk/buf-bytes-out
+eve.flat.chunk/emit-flat-any!
+eve.flat.chunk/sha-vec
+list
+vs.core/prog-h-catch?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

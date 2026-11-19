@@ -1,0 +1,33 @@
+vs-record 1
+name eve.flat.chunk/materialize
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:8294eb540e31d195e8f66ddb8f8ed9a4cb4879489de450ba10391933e09d284c 1803
+module meta meta.wasm sha256:bf79c1f998a0ad9f397bc987cf33647310d5923cc0eb56a10789e33638742f59 951 kind=0
+leaf meta 0 "eve.flat.chunk/materialize"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01materialize"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The plain value of the node at off \xe2\x80\x94 the one whole-value decode\x0a   walk, on every host (before the trunk merge it was :clj-only and\x0a   ClojureScript ran its own decode-all copy)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/batch-parts
+inline eve.flat.chunk/col-parts
+inline eve.flat.chunk/elem-count
+inline eve.flat.chunk/off-at
+inline eve.flat.chunk/set-parts
+inline eve.flat.chunk/tag-at
+inline eve.flat.chunk/width-of
+inline vs.interop/instance-of?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

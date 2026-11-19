@@ -1,0 +1,22 @@
+vs-record 1
+name eve.tally/placed-write-count
+source vendor/eve/src/eve/tally.cljc
+span sha256:a0c77eee06963ee3d2605b2667a3500fac3d8542056911985379a995a9ee8ee7 250
+module meta meta.wasm sha256:256a4385caa1bed96bd68274bfdaaebba59e124b425601a316c1bfa511f3dd75 881 kind=0
+leaf meta 0 "eve.tally/placed-write-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01placed-write-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "How many roots have had their counts written from placement tables in\x0a   this process (the spike's instrument: the proof, in a test or a bench,\x0a   that the written path ran and not the walk)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "list"
+leaf meta 12 "zipmap"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

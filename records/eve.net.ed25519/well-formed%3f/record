@@ -1,0 +1,25 @@
+vs-record 1
+name eve.net.ed25519/well-formed?
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:3d8e97dfd554b0f67a767672accad056a0313748d55af4c53e6c37d8aa1051cd 770
+module meta meta.wasm sha256:463c0f6501ad8c080cec8fb852d1cbe0702b9537e9b864d449484b0b46a88ca9 1087 kind=0
+leaf meta 0 "eve.net.ed25519/well-formed?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01well-formed?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the refusals verify makes on the bytes alone, before any curve arithmetic: a 32-byte key and a 64-byte signature,\x0a   the key's y < p, S < L, not x = 0 with the sign bit set, and not a small-order key. A native adapter answers\x0a   (and (well-formed? pub sig) (its platform's verify)), so a platform that accepts what eve refuses cannot change\x0a   verify's answer"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01pub"
+leaf meta 12 "\x01sig"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.net.ed25519/below-l?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

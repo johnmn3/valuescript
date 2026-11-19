@@ -1,0 +1,24 @@
+vs-record 1
+name eve.core/host-seq
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:da442d0fd1ceda6bb2a29aee11076a978dc68283c5ba3c7981988a9d89811559 525
+module meta meta.wasm sha256:472182dac8ea4ff8d7037ea44115a4f5d3d35d755b4e8fee90ad6173818f2a19 847 kind=0
+leaf meta 0 "eve.core/host-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An EVE seq (a type with ISeq) as a lazy Clojure seq, element by\x0a   element; anything else through clojure.core/seq."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Number/two32
+source src/java/lang/Number.vs
+span sha256:4e63a38ff849907a04c0f1a69061c26c6b5f93224a76b23e8ef806f004be2e3b 22
+module value value.wasm sha256:b7a1f8e1611226515807499892e8b39b475171e3cd7c547beb6725d4c21d1fc4 512 kind=2
+leaf value 0 "java.lang.Number/two32"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

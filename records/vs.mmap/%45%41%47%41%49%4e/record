@@ -1,0 +1,9 @@
+vs-record 1
+name vs.mmap/EAGAIN
+source src/vs/mmap.vs
+span sha256:e65ca8b2596a3b421e91de16ec2edcdc2be4723d142746a2c7445dec19ce7d75 25
+module value value.wasm sha256:becdd4e8190e96eb406bc64c90d0a509e746cb51289b44c9946e6175fbe1733a 452 kind=2
+leaf value 0 "vs.mmap/EAGAIN"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

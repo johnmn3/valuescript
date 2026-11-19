@@ -1,0 +1,26 @@
+vs-record 1
+name eve.crypto/modpow
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:738eca62aa137f682fb35a6da85ac1d56b758c29178293410b2a24fb4ea978a1 126
+module meta meta.wasm sha256:131cf3b02bad8bbc9503c09c256f03d95133856f714b92d3c6f3be1987043c08 786 kind=0
+leaf meta 0 "eve.crypto/modpow"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01modpow"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "base^exp mod n over big-endian bytes; the result is as long as n"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01base"
+leaf meta 12 "\x01exp"
+leaf meta 13 "\x01n"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.net.bigops/modpow-bytes
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

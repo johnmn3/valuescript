@@ -1,0 +1,28 @@
+vs-record 1
+name eve.deftype.slab-runtime/slab-read-serialized
+source vendor/eve/src/eve/deftype/slab_runtime.cljc
+span sha256:61c934714b90fc1d632250e28384cf43acc8e34dd18255f435748e0c52f2956c 475
+module meta meta.wasm sha256:8826540db63b64ccf2e2cd426c2749caf3b90f1196ffc1d0c139b24cb6a566a6 972 kind=0
+leaf meta 0 "eve.deftype.slab-runtime/slab-read-serialized"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype.slab-runtime"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slab-read-serialized"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Read a serialized field from a slab-backed type instance.\x0a   sio: ISlabIO instance.\x0a   slab-off: slab offset of the type instance.\x0a   field-offset: byte offset of the field slot."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "\x01field-offset"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.codec/decode
+inline eve.slab-io/read-bytes
+inline eve.slab-io/read-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

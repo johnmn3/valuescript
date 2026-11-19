@@ -1,0 +1,21 @@
+vs-record 1
+name eve.core/rest
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:443a5052563ebb3c4f8e0875ded3b0b5b7d8f1301d2d8987ad610bc312232ee0 49
+module meta meta.wasm sha256:6fae68640783ee826b44d7fc1f7c27a34b9841275f347c1d44f937a9affc9628 622 kind=0
+leaf meta 0 "eve.core/rest"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rest"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.core/seq
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

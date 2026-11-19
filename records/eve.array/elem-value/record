@@ -1,0 +1,25 @@
+vs-record 1
+name eve.array/elem-value
+source vendor/eve/src/eve/array.cljc
+span sha256:ce9ca6588b8f2362e5a8f83cc8dfee60a12390baba9606c935b96c40489cb895 299
+module meta meta.wasm sha256:2f78aecc02ae73bef26f49850a728c6120b350f0d7b8c6bbdcbb0b5b7c79f7ef 884 kind=0
+leaf meta 0 "eve.array/elem-value"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01elem-value"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An integer element's value from its bits: x is the masked byte / u16 of a\x0a   sub-word element, the i32 word of a 4-byte one."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01subtype"
+leaf meta 12 "\x01x"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

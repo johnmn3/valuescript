@@ -1,0 +1,27 @@
+vs-record 1
+name eve.tally/readable?
+source vendor/eve/src/eve/tally.cljc
+span sha256:a90fdcf87df6335cd6aac72288cbec949c1096028ac0bd5e8d8fe8d049fe9f16 253
+module meta meta.wasm sha256:a2ac2ae76d136ea77aa5a838ab959b56269e7d573e88bc13ffd4b34c76626cd8 906 kind=0
+leaf meta 0 "eve.tally/readable?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01readable?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when this process reads what a block of kind at off references (an eve-deftype's type loaded here; never\x0a   an opaque block)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01kind"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.tally/type-layout
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

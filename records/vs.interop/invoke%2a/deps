@@ -1,0 +1,14 @@
+=
+count
+nil?
+str
+vs.core/rt-var-find
+vs.interop/-call-method
+vs.interop/-find-method-k
+vs.interop/-instance-field
+vs.interop/-no-method!
+vs.interop/class-name-of
+vs.interop/object-method
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/or-core

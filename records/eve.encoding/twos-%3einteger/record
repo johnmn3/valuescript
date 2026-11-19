@@ -1,0 +1,23 @@
+vs-record 1
+name eve.encoding/twos->integer
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:d145b4a56823a80c338212cb2c8df105bf8095eda43a3caaf8f57eacf58f53dd 330
+module meta meta.wasm sha256:91d4b6ccb7009f9465e6c1046a203119dc56cb3db6fefd5f1a33845786c6afc1 794 kind=0
+leaf meta 0 "eve.encoding/twos->integer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01twos->integer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The integer whose minimal two's-complement big-endian bytes are bs (0..255 each): a BigInt."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

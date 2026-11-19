@@ -11,5 +11,6 @@ vs-pos 1 relative
 1233 2 4 35 4 52 vs.jit-wasm/call-arg
 1290 2 4 22 4 53 vs.jit-wasm/w5-lit-i32?
 1698 2 4 9 4 54 and
-1782 2 2 3 5 18 cond
+1782 2 -17 13 -17 70
+1790 2 2 3 5 18 cond
 1792 0 0 0 0 0

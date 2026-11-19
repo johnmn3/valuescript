@@ -1,0 +1,26 @@
+vs-record 1
+name eve.flat.sister/typed-rep-of
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:5d4158dcbc940a140223da5dce35d7b57380c50741cc093665d0e5bbceb40336 608
+module meta meta.wasm sha256:0abd1fcfb2a5e390806a35c99d45ac6422e4f812c2170a19baeab7c7cde1e396 1052 kind=0
+leaf meta 0 "eve.flat.sister/typed-rep-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01typed-rep-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The chunk writer's typed rep for type key at fingerprint over field\x0a      values (an array-map of keyword \xe2\x86\x92 plain value or handle): each\x0a      value converted by the writer's own to-rep. Nil when the chunk\x0a      is not loadable on this host."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-key"
+leaf meta 12 "\x01fingerprint"
+leaf meta 13 "\x01values"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,21 @@
+vs-record 1
+name java.lang.Number/__form25
+source src/java/lang/Number.vs
+span sha256:167108d66f02844b52c081c741de6c0b8039a21f51cf64dce641462342bc7fb0 270
+module meta meta.wasm sha256:e753752eafcf157f919eb26c3ff5999e720ab7014916a5c59cb720225277ed67 689 kind=0
+leaf meta 0 "java.lang.Number"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "java.io.Serializable"
+leaf meta 6 "byteValue"
+leaf meta 7 "clo-782442bbed710160"
+leaf meta 8 "shortValue"
+leaf meta 9 "clo-7af97249acf92cb8"
+leaf meta 10 "vs.core/rt-kvmap-own"
+leaf meta 11 "zipmap"
+leaf meta 12 "vs.interop/register-class!"
+inline java.lang.Number/wrap-bits
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

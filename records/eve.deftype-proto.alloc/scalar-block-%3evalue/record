@@ -1,0 +1,28 @@
+vs-record 1
+name eve.deftype-proto.alloc/scalar-block->value
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:1091303e2f17304c4901a8dfd5574480af7532dfaf471d9fbba3c46496c1b436 266
+module meta meta.wasm sha256:3d8aabb9b07b7f8f689b42c4ca148ca52682254646699b362ef1f207abefd517 808 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/scalar-block->value"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scalar-block->value"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The primitive in the scalar block at slab-off."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.codec/decode
+inline eve.deftype-proto.alloc/decode-class-idx
+inline eve.deftype-proto.data/slab-size
+inline eve.slab-io/read-bytes
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

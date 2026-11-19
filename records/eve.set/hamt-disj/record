@@ -1,0 +1,42 @@
+vs-record 1
+name eve.set/hamt-disj
+source vendor/eve/src/eve/set.cljc
+span sha256:2b56e126afa8f4e60328650ad777d7073a5a56c58208f17d7e61b4c8081927a1 3947
+module meta meta.wasm sha256:bd7d378fd5132c192ca872314845e643ba2e2b9e66df816cc5c56f94eb5be556 770 kind=0
+leaf meta 0 "eve.set/hamt-disj"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hamt-disj"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio"
+leaf meta 10 "\x01root-off"
+leaf meta 11 "\x01vh"
+leaf meta 12 "\x01vb"
+leaf meta 13 "\x01shift"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/get-index
+inline eve.hamt-util/has-bit?
+inline eve.hamt-util/node-bit
+inline eve.hamt-util/popcount32
+inline eve.set/copy-node-patch-child!
+inline eve.set/read-value-at
+inline eve.set/skip-value-at
+inline eve.set/value-matches?
+inline eve.set/values-start-off
+inline eve.slab-io/alloc!
+inline eve.slab-io/copy-block!
+inline eve.slab-io/read-i32
+inline eve.slab-io/read-u8
+inline eve.slab-io/write-i32!
+inline eve.slab-io/write-u16!
+inline eve.slab-io/write-u8!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

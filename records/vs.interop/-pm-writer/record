@@ -1,0 +1,6 @@
+vs-record 1
+name vs.interop/-pm-writer
+source src/vs/interop.vs
+span sha256:aa4cb7e0d86bae93e0e0314ff7520507d21752a4532a43752853e411951b935e 48
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

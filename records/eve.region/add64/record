@@ -1,0 +1,23 @@
+vs-record 1
+name eve.region/add64
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:1f0917579ef828b6952fed66bbad7d598cb4a7db273a10fb9327424e6dafd4f7 108
+module meta meta.wasm sha256:c9520dac59fa382a5625b98e3494538045a6eedb57d670b05773380579e1fc9f 705 kind=0
+leaf meta 0 "eve.region/add64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.region"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01add64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01d"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

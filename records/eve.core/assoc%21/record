@@ -1,0 +1,23 @@
+vs-record 1
+name eve.core/assoc!
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:b44b8b69933298a35c567221fc60aa48d7130c5c28c302949bddfedb970179b1 45
+module meta meta.wasm sha256:8f6d1adf4a1953f3ceb9cfba2c3b3599237d81524aa09e5f859a208a1fa7b715 659 kind=0
+leaf meta 0 "eve.core/assoc!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01assoc!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tcoll"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.core/-assoc!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

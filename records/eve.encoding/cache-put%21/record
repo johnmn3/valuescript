@@ -1,0 +1,23 @@
+vs-record 1
+name eve.encoding/cache-put!
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:b1f690be9a60bda38c148fba5c33010ec27e5d7ba57263b3a8f8762504c56da3 94
+module meta meta.wasm sha256:ef9a0ed06cc5ad686c6ab62bbab8421782f30e392e4b53ccdd493a3d014c7430 693 kind=0
+leaf meta 0 "eve.encoding/cache-put!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cache-put!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x01max"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

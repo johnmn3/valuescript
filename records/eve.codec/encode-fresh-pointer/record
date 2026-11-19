@@ -1,0 +1,24 @@
+vs-record 1
+name eve.codec/encode-fresh-pointer
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:e8b2abc5257380106ac15bc900ea8fc5e8a5e6b1e5388297237929cfabd89561 272
+module meta meta.wasm sha256:1099ae5cace73dacbae182397155afe4505b0f0334e300254e39e0a5ff366ed2 913 kind=0
+leaf meta 0 "eve.codec/encode-fresh-pointer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01encode-fresh-pointer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "encode-eve-pointer, for an eve value just built from host data (this codec\x0a   reports a stored piece where it writes an existing eve value's pointer,\x0a   value+sio->eve-bytes, so the two are one)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01eve-inst"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.codec/encode-eve-pointer
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

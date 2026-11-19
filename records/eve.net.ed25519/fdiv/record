@@ -1,0 +1,25 @@
+vs-record 1
+name eve.net.ed25519/fdiv
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:2a55909a32aeef5dc9e3cba65326fde679ada6a0a30644e27bea092cba9fdda0 124
+module meta meta.wasm sha256:ce804f3c1ac0821737a97982f894cd2b18dad6dbb6adb84459debc00d6583c52 832 kind=0
+leaf meta 0 "eve.net.ed25519/fdiv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fdiv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "floor(x / d), d > 0 \xe2\x80\x94 `mod` floors on every host, so this is the same on all"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01d"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

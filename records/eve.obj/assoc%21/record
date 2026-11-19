@@ -1,0 +1,27 @@
+vs-record 1
+name eve.obj/assoc!
+source vendor/eve/src/eve/obj.cljc
+span sha256:3b86743ef1e274d18569949c6521dcd438a9acc05d73be8dca8ba99b41d2eafe 237
+module meta meta.wasm sha256:b526c89a3b3974911d7b6b09e6144374db765c4ea9802839775dc92e851cc4ed 745 kind=0
+leaf meta 0 "eve.obj/assoc!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01assoc!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Set field value in object. Returns v."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01o"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01v"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.obj.impl/-obj-parts
+inline eve.obj/field-info
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

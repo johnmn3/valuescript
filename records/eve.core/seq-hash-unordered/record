@@ -1,0 +1,27 @@
+vs-record 1
+name eve.core/seq-hash-unordered
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:fcdda0aa1d223490e4b45c194ac2cc1ff66d5d9d94b40ad8c2e814d663316f35 336
+module meta meta.wasm sha256:330bf204d92b8a94c33f4dca8109aecce9f9fca63cdee645d29b36d58f1dd829 836 kind=0
+leaf meta 0 "eve.core/seq-hash-unordered"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seq-hash-unordered"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "hash-unordered-coll by walking coll's seq (Murmur3's unordered hash: the\x0a   elements' hashes summed, then mixed with the count)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.core/-hash
+inline eve.core/first
+inline eve.core/next
+inline eve.core/seq
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

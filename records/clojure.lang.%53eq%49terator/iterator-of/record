@@ -1,0 +1,8 @@
+vs-record 1
+name clojure.lang.SeqIterator/iterator-of
+source src/clojure/lang/SeqIterator.vs
+span sha256:0a33d1d16f4880c367cb4276e77b5ad95a401a35c80de4dfda985ac37aa7a3f7 93
+inline clojure.lang.SeqIterator/iterator-of
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

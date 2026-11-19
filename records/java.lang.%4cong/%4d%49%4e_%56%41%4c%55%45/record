@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Long/MIN_VALUE
+source src/java/lang/Long.vs
+span sha256:0b594b0563f2b6aa9ec28778e44969e451d5c0b99eaf9c362913977d7eda93bf 51
+module value value.wasm sha256:a73b926edd58abf65652eb1463a457adea52d14e5bac76407175387d2df911d4 499 kind=2
+leaf value 0 "java.lang.Long/MIN_VALUE"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

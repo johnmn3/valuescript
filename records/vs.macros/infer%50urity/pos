@@ -1,32 +1,27 @@
 == fn
 vs-pos 1 relative
 345 2 2 25 2 39 vs.macros/-truthy?
-589 2 -67 7 -67 27 vs.macros/-nil-or-bool?
+589 2 -474 5 -474 27 vs.macros/-nil-or-bool?
 682 2 2 25 2 39 vs.macros/-truthy?
-689 2 -53 21 -53 65 vs.macros/-val-eq
+689 2 -353 5 -353 47 vs.macros/-val-eq
 783 2 2 25 2 39 vs.macros/-truthy?
 805 2 2 20 2 74 and
 891 2 -55 19 -55 54 vs.macros/-js-get
 1050 2 2 40 2 73 vs.macros/-truthy?
 1512 2 2 20 2 74 and
 1596 2 2 16 4 34
-1598 2 -350 5 -350 41
+1598 2 -59 15 -59 39
 1735 2 3 18 3 40 vs.macros/-js-get
 1742 2 -60 37 -60 67
 1756 2 3 18 3 40 vs.macros/-js-get
 1757 2 2 16 4 34
 1758 2 -47 23 -15 60 vs.macros/-empty-locals
-1767 2 -449 5 -449 24 vs.macros/-val-eq
-1776 2 -9 19 -9 41 vs.macros/-js-get
+1767 2 -9 19 -9 41 vs.macros/-js-get
 1966 2 -5 18 -5 40
 1975 2 -9 19 -9 41 vs.macros/-js-get
 2040 2 -7 7 -2 49
-2046 2 -371 5 -371 29
-2048 2 -364 5 -364 25
-2106 2 -371 5 -371 29
+2046 2 -22 41 -15 51
 2113 2 -9 19 -9 41 vs.macros/-js-get
-2136 2 -362 5 -362 23
-2146 2 -9 19 -9 41 vs.macros/-js-get
 2159 2 2 16 4 34
 2160 2 2 3 6 38
 2162 2 5 19 5 33 vs.macros/-truthy?

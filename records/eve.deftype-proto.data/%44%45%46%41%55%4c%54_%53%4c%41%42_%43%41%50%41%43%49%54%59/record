@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.data/DEFAULT_SLAB_CAPACITY
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:de1df23e8c86ab609352cd9b50faaa369ac21195f97e9a1f3d814c1115ffdcb5 56
+module value value.wasm sha256:a5309cd6786d425022e934432271f11612c1b77fda8f751171458204bdf2cf7c 526 kind=2
+module meta meta.wasm sha256:8b02b8893c9e4f3391ca8d624d72f763f65c60f0e4f925260b38dda7b612c3af 734 kind=0
+leaf value 0 "eve.deftype-proto.data/DEFAULT_SLAB_CAPACITY"
+leaf value 1 "vs.core/num-mul"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/DEFAULT_SLAB_CAPACITY"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01DEFAULT_SLAB_CAPACITY"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

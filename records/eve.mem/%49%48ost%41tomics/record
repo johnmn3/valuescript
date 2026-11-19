@@ -1,0 +1,113 @@
+vs-record 1
+name eve.mem/IHostAtomics
+source vendor/eve/src/eve/mem.cljc
+span sha256:fe8c20b794987afce6e6b725d6238d9067921685ef15c6486b5092e8ba39acf4 666
+module value value.wasm sha256:9e3094be743548d2061e39b54974dccfaf862a0d5d50e6b7904de4feb3233210 408 kind=2
+module meta meta.wasm sha256:2ef2774fba523b982359b2fd3283b65f64081644fa1852518499e2e16f300ce5 407 kind=0
+module meta.1 meta.1.wasm sha256:1e6388b5731a3acd3cc043f1e6e279ece8312f1014eb567ea137e9c609180e2f 671 kind=0
+module meta.2 meta.2.wasm sha256:3b85aa4f9fb4b912e50d51182bf64e5698569198ba2bbf4bf5005a8c8288e43a 657 kind=0
+module value.1 value.1.wasm sha256:d11a4557a85bbeafd75247feffc165c74848df9201757d83d4e3d85634644142 422 kind=2
+module meta.3 meta.3.wasm sha256:2d8db9e930e04b2f7089c16999c93961571063f063a38014df8602444f4e5fb2 426 kind=0
+module meta.4 meta.4.wasm sha256:1971d95d30e94ed09c6f1e17d121e89af73d17dcb3ad53e343bae317eb2c1d65 499 kind=0
+module meta.5 meta.5.wasm sha256:a52d58ac4504717129df4723d0b5be6ceffdb1d1eb63a6f5f320e311de6bac96 474 kind=0
+module meta.6 meta.6.wasm sha256:e331a847eacda45a230edc94b9409daa8b84533147079ef04db36e37b2ea8a18 639 kind=0
+module value.2 value.2.wasm sha256:8d4124b54a803e7d385dbe9d50476270fc768d7ad0167871617bead4f8fc5084 425 kind=2
+module meta.7 meta.7.wasm sha256:49c59388e58aa0acb5db08fe8a463ad7fe7db3c3d7e916a92f60d2dc59b3c452 429 kind=0
+module meta.8 meta.8.wasm sha256:815aa5510e9ed1b79a5853f467bd8ea5ba6fb5dcc4cf9118533b9f30252bde9b 502 kind=0
+module meta.9 meta.9.wasm sha256:30de77ff5ed648293abce0faea49002c772eff3c687563484afe6cbb60d401c7 480 kind=0
+module meta.10 meta.10.wasm sha256:85e69f595732c9853be390fd7147a6bf18a709f346720d172d1c7a9f584274bc 683 kind=0
+leaf value 0 "eve.mem/IHostAtomics"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.mem/IHostAtomics"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.mem/IHostAtomics--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.mem"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IHostAtomics--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.mem/IHostAtomics--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.mem"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IHostAtomics--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.mem/IHostAtomics--vs-t--atomic-rmw?"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.3 0 "eve.mem/IHostAtomics--vs-t--atomic-rmw?"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 2 "vs.core/prog-h-def-var!"
+leaf meta.4 0 "eve.mem/IHostAtomics--vs-t--atomic-rmw?"
+leaf meta.4 1 "lookup-value"
+leaf meta.4 2 "clo-d1f6f01cbb42332a"
+leaf meta.4 3 "aset"
+leaf meta.5 0 "eve.mem/IHostAtomics"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "-atomic-rmw?"
+leaf meta.5 3 "eve.mem/IHostAtomics--vs-t--atomic-rmw?"
+leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.6 0 "eve.mem/-atomic-rmw?"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.mem"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01-atomic-rmw?"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01this"
+leaf meta.6 10 "list"
+leaf meta.6 11 "merge"
+leaf meta.6 12 "vs.core/prog-h-def-meta!"
+leaf value.2 0 "eve.mem/IHostAtomics--vs-t--with-file-lock"
+leaf value.2 1 "object-array"
+leaf value.2 2 "vs.core/rt-def-set!"
+leaf meta.7 0 "eve.mem/IHostAtomics--vs-t--with-file-lock"
+leaf meta.7 1 "vs.core/rt-var-of"
+leaf meta.7 2 "vs.core/prog-h-def-var!"
+leaf meta.8 0 "eve.mem/IHostAtomics--vs-t--with-file-lock"
+leaf meta.8 1 "lookup-value"
+leaf meta.8 2 "clo-03ad52134202dfab"
+leaf meta.8 3 "aset"
+leaf meta.9 0 "eve.mem/IHostAtomics"
+leaf meta.9 1 "lookup-value"
+leaf meta.9 2 "-with-file-lock"
+leaf meta.9 3 "eve.mem/IHostAtomics--vs-t--with-file-lock"
+leaf meta.9 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.10 0 "eve.mem/-with-file-lock"
+leaf meta.10 1 "vs.core/rt-var-of-fn"
+leaf meta.10 2 "\x02:ns"
+leaf meta.10 3 "eve.mem"
+leaf meta.10 4 "vs.core/rt-ns-of"
+leaf meta.10 5 "\x02:name"
+leaf meta.10 6 "\x01-with-file-lock"
+leaf meta.10 7 "vs.core/rt-kvmap-own"
+leaf meta.10 8 "\x02:arglists"
+leaf meta.10 9 "\x01this"
+leaf meta.10 10 "\x01a1__"
+leaf meta.10 11 "\x01a2__"
+leaf meta.10 12 "list"
+leaf meta.10 13 "merge"
+leaf meta.10 14 "vs.core/prog-h-def-meta!"
+inline eve.mem/IHostAtomics--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

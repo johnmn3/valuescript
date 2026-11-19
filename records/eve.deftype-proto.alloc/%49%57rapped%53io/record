@@ -1,0 +1,78 @@
+vs-record 1
+name eve.deftype-proto.alloc/IWrappedSio
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:87458ef030d4572d09704b813646bee9aa834d3b9ab73ac919ed672ebb9a22d5 171
+module value value.wasm sha256:a0aff35e0e36761e86e766b016382b1255b4fe0920b0da52585c80d588e06a7b 423 kind=2
+module meta meta.wasm sha256:b82b727b8671ebcc0418ce1670a7469fdf940f849369b046ef8d3c79c6c1ab40 422 kind=0
+module meta.1 meta.1.wasm sha256:ae785dc1ecd075cd51061795956909dd0fd613895bc942789546db8e1977395e 701 kind=0
+module meta.2 meta.2.wasm sha256:ce43b348f0fce03a8fd01abed36083664aae82e1b6ff36ccbd32288b9f1dc732 687 kind=0
+module value.1 value.1.wasm sha256:07993377343aaad2bdb7b8a580a2c132fa02ef665a77aebf7f87aa3be401a249 437 kind=2
+module meta.3 meta.3.wasm sha256:128d636f23b24a6a158aa543d6daeb20116b0d2ee42d748d86d80798b391d42a 441 kind=0
+module meta.4 meta.4.wasm sha256:2228d07ea465cb3b7bf0d592b34784118a4deef735c8c54446b16a78467198be 514 kind=0
+module meta.5 meta.5.wasm sha256:b7ee51c158247c93d66e256fc8d35bfe61cda5168e5fe01f6e2d8fdf2e1c85cc 504 kind=0
+module meta.6 meta.6.wasm sha256:419d876727a3b521e57bbaf82452fd4a90d83b25be228e96f709643db193fa45 671 kind=0
+leaf value 0 "eve.deftype-proto.alloc/IWrappedSio"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.alloc/IWrappedSio"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.deftype-proto.alloc/IWrappedSio--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype-proto.alloc"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IWrappedSio--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.deftype-proto.alloc/IWrappedSio--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.deftype-proto.alloc"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IWrappedSio--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.3 0 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 2 "vs.core/prog-h-def-var!"
+leaf meta.4 0 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
+leaf meta.4 1 "lookup-value"
+leaf meta.4 2 "clo-1042c58c30caba0f"
+leaf meta.4 3 "aset"
+leaf meta.5 0 "eve.deftype-proto.alloc/IWrappedSio"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "-wrapped-sio"
+leaf meta.5 3 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
+leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.6 0 "eve.deftype-proto.alloc/-wrapped-sio"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.deftype-proto.alloc"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01-wrapped-sio"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01this"
+leaf meta.6 10 "list"
+leaf meta.6 11 "merge"
+leaf meta.6 12 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/IWrappedSio--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

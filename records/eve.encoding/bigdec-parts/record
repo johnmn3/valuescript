@@ -1,0 +1,23 @@
+vs-record 1
+name eve.encoding/bigdec-parts
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:5790770a8e5d69f81a2118a609a0bfd747748d200424aa0180b3560642f38e75 1099
+module meta meta.wasm sha256:530561eb798cc74a1d2cae1da661b320645c2849aa2a04bd3f03cfe10f377824 913 kind=0
+leaf meta 0 "eve.encoding/bigdec-parts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bigdec-parts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[unscaled scale] of decimal d in its canonical form: trailing zeros stripped down to scale 0 (so (= 1.5M 1.50M) has\x0a   one form), never a negative scale \xe2\x80\x94 read from d's printed digits ([-]int[.frac][E[+-]exp])."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01d"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,14 @@
+clojure.core/get
+clojure.core/merge
+clojure.core/nth
+eve.obj.impl/-obj-parts
+eve.obj.impl/read-field
+get
+list
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/expand-by-name

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.array/subtype->elem-shift
+source vendor/eve/src/eve/array.cljc
+span sha256:3a38731221d6dd72a1875c694beca6f2f916b2f2444cc1f1a29b7ac41b719749 240
+module meta meta.wasm sha256:7ea10a1c3317c161e8cd1213cb6bb3d36f5ba985b471229368968e27392d8de1 752 kind=0
+leaf meta 0 "eve.array/subtype->elem-shift"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01subtype->elem-shift"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Subtype code \xe2\x86\x92 log2(bytes-per-element)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01code"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

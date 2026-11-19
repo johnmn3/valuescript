@@ -1,0 +1,17 @@
+clojure.core/merge
+eve.atom/worker-slot-offset
+eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI
+eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO
+eve.int32/i32
+eve.mem/-store-i32!
+eve.process/now-ms
+list
+vs.core/num-mul
+vs.core/num-quot
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-lng-bits
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

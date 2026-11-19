@@ -1,0 +1,25 @@
+vs-record 1
+name eve.array/from-int-array
+source vendor/eve/src/eve/array.cljc
+span sha256:d0777c9a970351dd2458e754ee75331c2c8e99c589174339408772ccf51a12ae 304
+module meta meta.wasm sha256:e3e34963fee06efda07b461b245174a176e6a04f3503693bcd80872ae1f4bb5d 776 kind=0
+leaf meta 0 "eve.array/from-int-array"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.array"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01from-int-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An eve :int32 array of the host int array's elements (as from-double-array)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.array/from-element-bytes
+inline eve.encoding/i32s->bytes-le
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

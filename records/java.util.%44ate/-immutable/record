@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.Date/-immutable
+source src/java/util/Date.vs
+span sha256:bea44f7bff506d39c69c5c7bcf8c9e20161e144c3d3651894856b009a25fc5c6 213
+inline java.util.Date/-compare
+inline java.util.Date/-date
+inline java.util.Date/-hash
+inline java.util.Date/-local-fields
+inline java.util.Date/-local-millis
+inline java.util.Date/-millis-of
+inline java.util.TimeZone/-offset-at
+inline java.util.TimeZone/-pad
+inline java.util.TimeZone/-utc-of-local
+inline java.util.TimeZone/getDefault
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

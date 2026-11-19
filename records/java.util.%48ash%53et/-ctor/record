@@ -1,0 +1,6 @@
+vs-record 1
+name java.util.HashSet/-ctor
+source src/java/util/HashSet.vs
+span sha256:dca38713edfdb7d735908101ccbb1f9113fcfac38073c95cc43c39974fed9a9b 233
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

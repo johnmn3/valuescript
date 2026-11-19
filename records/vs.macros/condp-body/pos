@@ -6,6 +6,8 @@ vs-pos 1 relative
 446 2 2 3 16 50 cond
 447 2 4 16 4 23
 481 2 4 5 4 24 vs.macros/-val-eq
+636 2 -416 11 -416 22 vs.macros/-js-fn?
+640 2 4 5 4 24 vs.macros/-val-eq
 998 2 2 3 16 50 cond
 1000 2 4 25 4 42
 1011 2 2 3 16 50 cond

@@ -1,0 +1,27 @@
+vs-record 1
+name eve.atom/compare-and-set!*
+source vendor/eve/src/eve/atom.cljc
+span sha256:40611c6cf3892274262fd6a41a0d21d9196b0debb8831a3604281d2418815117 290
+module meta meta.wasm sha256:319314c9ca307981e69759ec3e1bed01302a81fcd63acbbfe1b657f423efc8f1 853 kind=0
+leaf meta 0 "eve.atom/compare-and-set!*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compare-and-set!*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "compare-and-set! for an Eve atom on every host (CLJS's core\x0a   compare-and-set! is for its own Atom type)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01old-val"
+leaf meta 13 "\x01new-val"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.atom/-atom-slot-idx
+inline eve.atom/atom-domain-state
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

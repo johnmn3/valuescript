@@ -1,0 +1,30 @@
+vs-record 1
+name eve.net.ell2/J
+source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
+span sha256:8564e569069028485d87b398421b5c9c70babfd8b2e8fff7bae604acf37d79a9 26
+module value value.wasm sha256:7d926b6f8ca87a153f1e595a4712325b1bf7fdbda88eb88fc09c4560fc980f7c 1328 kind=2
+module meta meta.wasm sha256:b1e20bec6943e3eda2d7d9e725e8c4450ba52604dfbf5554a4c9cb5906e93e98 479 kind=0
+leaf value 0 "eve.net.ell2/J"
+leaf value 1 "vs.core/num-zero?"
+leaf value 2 "eve.net.bignum/BASE"
+leaf value 3 "lookup-value"
+leaf value 4 "vs.core/num-quot"
+leaf value 5 "vs.core/num-mod"
+leaf value 6 "conj"
+leaf value 7 "vs.core/rt-supersede"
+leaf value 8 "vector?"
+leaf value 9 "into"
+leaf value 10 "vec"
+leaf value 11 "seq"
+leaf value 12 "peek"
+leaf value 13 "pop"
+leaf value 14 "vs.core/char-count"
+leaf value 15 "vs.core/num-sub"
+leaf value 16 "repeat"
+leaf value 17 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.ell2/J"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline eve.net.ell2/fe-of-int
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

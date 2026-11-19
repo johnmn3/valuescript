@@ -1,0 +1,26 @@
+vs-record 1
+name eve.flat.chunk/parse-shapetab
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:761112e05a46e10ac9cb5d5b2e96ebf2233ab78641d01e57ccef99e4e725ec68 557
+module meta meta.wasm sha256:507ece1cda060d3b157ad2dc52c9c193720168121505e030f34ca42a438d7fc4 792 kind=0
+leaf meta 0 "eve.flat.chunk/parse-shapetab"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-shapetab"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01at"
+leaf meta 11 "\x01nshape"
+leaf meta 12 "\x01wide?"
+leaf meta 13 "\x01syms"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

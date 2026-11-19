@@ -1,0 +1,23 @@
+vs-record 1
+name eve.types/slab-type
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:cc268bde6a59eb184da628ee1785a911ca0f384aad953575adfb7a91d0b56aa8 104
+module meta meta.wasm sha256:c78c8a4adaf5511eee115053c05c3758ec0cbd2993e7d81a8b4e6170f9ca8d13 743 kind=0
+leaf meta 0 "eve.types/slab-type"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.types"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slab-type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An eve/deftype type (eve.deftype-proto.macros/deftype)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

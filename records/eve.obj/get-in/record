@@ -1,0 +1,28 @@
+vs-record 1
+name eve.obj/get-in
+source vendor/eve/src/eve/obj.cljc
+span sha256:5222974ed9c0b0fa0eeadf7dd0d1e3e8919a07e26e0f0dee270ca1ea0b4693a7 176
+module meta meta.wasm sha256:acddff76bdc51a3eee9c8bb04963f153b91d16b7300785ae393541d7fa6d3804 830 kind=0
+leaf meta 0 "eve.obj/get-in"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01get-in"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Get field value at [idx field-key] from object array."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arr"
+leaf meta 12 "\x01path"
+leaf meta 13 "\x01idx"
+leaf meta 14 "\x01k"
+leaf meta 15 "\x01not-found"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.obj.impl/row-value
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

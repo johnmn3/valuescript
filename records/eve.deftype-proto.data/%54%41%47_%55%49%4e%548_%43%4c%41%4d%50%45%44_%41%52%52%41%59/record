@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.data/TAG_UINT8_CLAMPED_ARRAY
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:e4ee3df518499b0bede384050004a74cede27c47f5961dcffc79492a32366fbb 60
+module value value.wasm sha256:0361e2e8c31dd779b81ffb84e7881822ed602381433a7b0694a83b3f8fabbfe2 508 kind=2
+module meta meta.wasm sha256:efbad20f650227db70c9519d3e2bff52175860ae4a7a4c9eb04f3312dfe22838 738 kind=0
+leaf value 0 "eve.deftype-proto.data/TAG_UINT8_CLAMPED_ARRAY"
+leaf value 1 "js/Uint8ClampedArray"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/TAG_UINT8_CLAMPED_ARRAY"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TAG_UINT8_CLAMPED_ARRAY"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

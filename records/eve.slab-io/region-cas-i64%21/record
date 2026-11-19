@@ -1,0 +1,23 @@
+vs-record 1
+name eve.slab-io/region-cas-i64!
+source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
+span sha256:788bfb1c5530707de3e028955819d9963d2fb6bcdeea32bebeb96117bde21006 152
+module meta meta.wasm sha256:1f245d5074ca1363b57dcad39d5bf4e5dba6df56a36bba50d1d2c9ec5169bac7 714 kind=0
+leaf meta 0 "eve.slab-io/region-cas-i64!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.slab-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01region-cas-i64!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01expected"
+leaf meta 12 "\x01desired"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

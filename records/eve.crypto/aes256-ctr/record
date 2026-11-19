@@ -1,0 +1,26 @@
+vs-record 1
+name eve.crypto/aes256-ctr
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:629fcaa88f2630bf7a3e6fe8330d260518734046dfa23292db1608670ac50d79 137
+module meta meta.wasm sha256:0c5da48b31772f23ed08a15835f0ddf77f944b71da1a02f062ed28822c69b265 805 kind=0
+leaf meta 0 "eve.crypto/aes256-ctr"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01aes256-ctr"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "data XOR the AES-256-CTR keystream from the 16-byte iv under a 32-byte key"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01key"
+leaf meta 12 "\x01iv"
+leaf meta 13 "\x01data"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.net.portable-crypto/aes256-ctr
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

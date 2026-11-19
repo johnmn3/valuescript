@@ -1,0 +1,16 @@
+vs-record 1
+name eve.net.ell2/P-BE
+source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
+span sha256:5c6b63027f23d6e91d316822e89ec0c778780478c5ea4ae3ac6adcc6fa110012 53
+module value value.wasm sha256:132d1a7742fd02375c47dcdf6efda3aa6763ddfe28d8bf602101f2c690c5cf98 518 kind=2
+module meta meta.wasm sha256:14020ccfb35456f0905967b170bffabde3cd2fcc8d2754b092f59798b13cbc20 482 kind=0
+leaf value 0 "eve.net.ell2/P-BE"
+leaf value 1 "repeat"
+leaf value 2 "into"
+leaf value 3 "conj"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.ell2/P-BE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

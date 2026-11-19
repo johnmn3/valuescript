@@ -1,0 +1,24 @@
+vs-record 1
+name eve.crypto/ed25519-public-key
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:051386d8f5f97f173e0984ab008b56be43818c7654db28ca283165c8c12425c4 110
+module meta meta.wasm sha256:d2963bc1e167f037f165722136108c102d7f820313d1b6748f04b7980c70ce8c 758 kind=0
+leaf meta 0 "eve.crypto/ed25519-public-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ed25519-public-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the 32-byte public key of a 32-byte secret seed"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01seed"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.net.portable-crypto/ed25519-public-key
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

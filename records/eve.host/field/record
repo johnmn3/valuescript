@@ -1,0 +1,12 @@
+vs-record 1
+name eve.host/field
+source vendor/eve/adapters/core/vs/src/eve/host.vs
+span sha256:9175496c2d4a28ecef1bee47dff0dc8d0823e6d14201c8922ad6de27926a8b6a 213
+module fn fn.wasm sha256:3ccc02956efcb605bccf56b766414bc3fb46748630640edea2519850a8ca060d 624 kind=1
+leaf fn 0 ".-"
+leaf fn 1 "name"
+leaf fn 2 "str"
+leaf fn 3 "symbol"
+leaf fn 4 "list"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

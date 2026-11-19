@@ -6,4 +6,4 @@ module fn fn.wasm sha256:450c5e8c984f5997a29e6a887c8a652ab5aeac82a9e49f539a13815
 leaf fn 0 "value"
 leaf fn 1 "values-equal"
 layout value
-minter ca2aa188bc68f25a42d57aa2dd8ab22eab3360a35b21890b42393d41301aabac cutoff=ee761ffad561d490ae348d78c13b8948b4e61959047f41f9b1c3b66cc468334f,981a7da173dd88c5abfc59d8bcf6b943747b64742a0c07a368b1d585bf43cf36
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

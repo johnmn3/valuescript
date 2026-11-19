@@ -1,0 +1,23 @@
+vs-record 1
+name eve.list/eve-list?
+source vendor/eve/src/eve/list.cljc
+span sha256:710de6923c661df9f52b339ef107fbcf0b4324f5b695ff20b7d7e974e4520e4b 201
+module meta meta.wasm sha256:4bbfedd4c66413dd5a7d0301d904d55315f26c17c115e75316539bf83fd5bccd 837 kind=0
+leaf meta 0 "eve.list/eve-list?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-list?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True for a slab-backed EveList. On babashka a list read from eve memory is\x0a   the host's own list (eve.types/reader-of), so one read there is not one."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

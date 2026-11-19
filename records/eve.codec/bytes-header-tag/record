@@ -1,0 +1,24 @@
+vs-record 1
+name eve.codec/bytes-header-tag
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:857912312e92cf72bdf613dcd47f740c07ee21d516fbed50049c2d3ddb04ff80 283
+module meta meta.wasm sha256:e20de5b5d7ef75f4f6ecf0a4678524e94257596513793fc5a2b0cd0e87b15e84 910 kind=0
+leaf meta 0 "eve.codec/bytes-header-tag"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bytes-header-tag"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Create a 3-byte prefix [0xEE 0xDB tag]. Only used for variable-size types\x0a   that need a fresh array. Fixed-size types use cached constants or put-* helpers."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01tag"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

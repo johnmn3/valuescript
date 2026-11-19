@@ -1,0 +1,26 @@
+vs-record 1
+name eve.obj.impl/decode-obj-schema
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b0cb6ab4a2d455113ff98022c71f736e340c971bde7baeb7f2caca4a29550546 452
+module meta meta.wasm sha256:f5e41f1800eaccea00484aa6868c1e4f5f9fe03ea89bac80a12e34989d3f7c93 800 kind=0
+leaf meta 0 "eve.obj.impl/decode-obj-schema"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.obj.impl"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01decode-obj-schema"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The field map the schema bytes bs encode."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.encoding/utf8-string
+inline eve.obj.impl/obj-code->type-kw
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

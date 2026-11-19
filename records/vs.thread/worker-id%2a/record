@@ -1,0 +1,6 @@
+vs-record 1
+name vs.thread/worker-id*
+source src/vs/thread.vs
+span sha256:01e2747c660a17247333df047b8b6e58fe28dfbb8b3a8fb45abf3183eb15c6f2 22
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,22 @@
+vs-record 1
+name eve.set/make-hash-set
+source vendor/eve/src/eve/set.cljc
+span sha256:7823419ea6ad2c39d4c461b7ffde22aa92d0e5596087e0ac0e0ae72de6bbbdec 23
+module value value.wasm sha256:aed8789e551d29e94ddaba6bed8298f1fe15cc0802e002ee15f6328eb131e7c6 395 kind=2
+module meta meta.wasm sha256:0f44d9abf34348cf988a65d472a68c4ba69eafab181ce9105f8b569e21e09b6e 616 kind=0
+leaf value 0 "eve.set/make-hash-set"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.set/make-hash-set"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-hash-set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

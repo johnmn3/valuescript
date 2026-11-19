@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.sister/*own-type-seen*
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:3d3c39d151e4244cb0a0f31f34bd114c204787c7d7d19f2244c647df6aeeb140 252
+module value value.wasm sha256:5a67ea817479a9ab7e21f97031aa462b2c65bc396325ad09d3aa71f3a693b819 483 kind=2
+module meta meta.wasm sha256:58492c0f47298bb8ef63d7f194f4aba3606ebff5696d132e92ea3d74225aaea5 948 kind=0
+leaf value 0 "eve.flat.sister/*own-type-seen*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.sister/*own-type-seen*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.sister"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*own-type-seen*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "Bound by eve.flat.freeze's delivery to a volatile: the writer sets\x0a      it when it claims an own-type instance, so a delivery that packed\x0a      one nested in a collection can deliver it as its own class."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

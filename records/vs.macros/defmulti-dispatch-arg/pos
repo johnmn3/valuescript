@@ -2,8 +2,8 @@
 vs-pos 1 relative
 345 2 2 34 2 45
 358 2 2 16 2 46 vs.macros/-docstring-form?
-497 2 -39 62 -39 83 vs.macros/-sym
-502 2 2 16 2 46 vs.macros/-docstring-form?
+479 2 -39 62 -39 83 vs.macros/-sym
+492 2 2 16 2 46 vs.macros/-docstring-form?
 695 2 2 12 2 51
 703 2 2 3 4 18
 705 2 3 27 3 39

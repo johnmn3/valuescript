@@ -1,0 +1,28 @@
+vs-record 1
+name eve.hamt-util/merge-accs
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:77bb713193528b514cf71a4a311e1c2fc9286f676ffed7198e660153c7dec6fc 717
+module meta meta.wasm sha256:26a1be4b510f2866f3a33158c31207b4e225f0aab51d4f28edc6ed584cda37ff 749 kind=0
+leaf meta 0 "eve.hamt-util/merge-accs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.hamt-util"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01merge-accs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01acc"
+leaf meta 10 "\x01sec-off"
+leaf meta 11 "\x01start"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/add64
+inline eve.hamt-util/mul128-fold64
+inline eve.hamt-util/s64
+inline eve.hamt-util/xor64
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

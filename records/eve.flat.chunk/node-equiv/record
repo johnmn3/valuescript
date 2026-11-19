@@ -1,0 +1,26 @@
+vs-record 1
+name eve.flat.chunk/node-equiv
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:24cc6de0d603ca55ae7b7e54e0c34baf68ca631fcb6d145660e3af2d0a9bb3ed 488
+module meta meta.wasm sha256:2153db21e6c7663aa13e46ba4b74aea209aea19b90440488f53f905e83536779 987 kind=0
+leaf meta 0 "eve.flat.chunk/node-equiv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01node-equiv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "equiv between the node at off and any other value: digest first\x0a   when both sides have one (a plain value's digest is Eve's own\x0a   digest of it), else an element walk in the other side's own terms."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01other"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

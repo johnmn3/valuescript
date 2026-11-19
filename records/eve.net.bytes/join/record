@@ -1,0 +1,23 @@
+vs-record 1
+name eve.net.bytes/join
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:45298ce91b0af5fdc7b01f169f35b707b64f839a6d2de8f1e18398fe1b6cb72c 277
+module meta meta.wasm sha256:1b299867918bae6355653cb9f7d99532aaf7e5b4c721daf6329cf6dd8d9f74be 896 kind=0
+leaf meta 0 "eve.net.bytes/join"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01join"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the byte sequences concatenated \xe2\x80\x94 into one vector part by part (a lazy concat of them cost basilisp a seq cell a byte\x0a   through its singledispatch: b/join was 5.8 s of a seat's 37 s profile, 2026-10-26)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01parts"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

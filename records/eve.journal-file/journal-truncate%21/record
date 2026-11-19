@@ -1,0 +1,21 @@
+vs-record 1
+name eve.journal-file/journal-truncate!
+source vendor/eve/adapters/journal-file/unsupported/src/eve/journal_file.cljc
+span sha256:03167b18ceb0d98c18469070a48f419376a7fa97f85c981980697af1a39e0f6a 42
+module meta meta.wasm sha256:d90489a0cfd57b54dd24fbb3d9e09b3328554e1ebf1fef15241066aeda9ee2f0 664 kind=0
+leaf meta 0 "eve.journal-file/journal-truncate!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.journal-file"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01journal-truncate!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline eve.journal-file/unsupported
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

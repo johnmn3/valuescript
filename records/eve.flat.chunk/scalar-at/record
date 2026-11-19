@@ -1,0 +1,30 @@
+vs-record 1
+name eve.flat.chunk/scalar-at
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:1102e0b11446d5ef143abcd1f987a13d673199c27be9630e91f3d1a5529093f1 483
+module meta meta.wasm sha256:693981882c7d6fbdb54cb9bcda6f3e76877ba5e5071d54c0bc9002a62dcb3bee 813 kind=0
+leaf meta 0 "eve.flat.chunk/scalar-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scalar-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The plain value of the scalar body at i of chunk b."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01i"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.codec/decode
+inline eve.encoding/arraycopy
+inline eve.encoding/make-bytes
+inline eve.flat-io/u8
+inline eve.flat.chunk/bytes-range
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

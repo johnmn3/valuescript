@@ -1,0 +1,25 @@
+vs-record 1
+name eve.atom/set-foreign-policy!
+source vendor/eve/src/eve/atom.cljc
+span sha256:98631403dacef9ee05ceffd02777480e45bd8c53385e311c413ae740fbf74e75 405
+module meta meta.wasm sha256:800fd63f177c72b50b5bf4c4233a384d823d81d3119dc5838155e83889a3e615 991 kind=0
+leaf meta 0 "eve.atom/set-foreign-policy!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-foreign-policy!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "What swap! on a's domain does with a slab-backed value of another domain:\x0a   :throw (default), :copy (materialize it through the host and write it\x0a   here) or :zip (lane T1: detach and place it block for block, no host\x0a   collection built \xe2\x80\x94 eve.flat.transfer)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01policy"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.atom/atom-domain-state
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

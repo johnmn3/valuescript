@@ -1,0 +1,28 @@
+vs-record 1
+name eve.atom/heartbeat-stale?
+source vendor/eve/src/eve/atom.cljc
+span sha256:fd4ac9866b651634cfc203e9b54c1b6ea903a62c127ce8027fde1581e977ce02 428
+module meta meta.wasm sha256:27ffb79fc2d027f87b4b79d3ff1d0d538afeb94e0cad5b7d7dd56abd39573a32 840 kind=0
+leaf meta 0 "eve.atom/heartbeat-stale?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01heartbeat-stale?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True if slot-idx's heartbeat is older than HEARTBEAT_TIMEOUT_MS."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x01slot-idx"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.atom/worker-slot-offset
+inline eve.mem/-load-i32
+inline eve.process/now-ms
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

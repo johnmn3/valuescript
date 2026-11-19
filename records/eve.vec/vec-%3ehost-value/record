@@ -1,0 +1,25 @@
+vs-record 1
+name eve.vec/vec->host-value
+source vendor/eve/src/eve/vec.cljc
+span sha256:d839e834f5d7678c10d2025c5b8ccc87f3d1b90d08abf0f5efa07fe20b819ab3 419
+module meta meta.wasm sha256:cd0e01091394e3e84e420ee5203cd10e377be82eef07067bf5e53987f481d437 912 kind=0
+leaf meta 0 "eve.vec/vec->host-value"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vec->host-value"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A vector in eve memory as the host's own vector: what a host whose types\x0a   cannot stand in for its collections reads (eve.types/reader-of)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01header-off"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

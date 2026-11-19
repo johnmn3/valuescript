@@ -1,0 +1,33 @@
+vs-record 1
+name eve.tally/write-placed-counts!
+source vendor/eve/src/eve/tally.cljc
+span sha256:75a316c05efd4b8b68d292274da669eb5a53ab559fb342ab8925b499b1dee024 1388
+module meta meta.wasm sha256:b742e03c498eb353ccf287dcf94c574f36c27c55eedcf894cab2d62f095a99d1 1524 kind=0
+leaf meta 0 "eve.tally/write-placed-counts!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-placed-counts!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Write a freshly placed tree's counts from its registration's tables:\x0a   true when the tables validated and the counts are written. The tables\x0a   must name the root, keep every edge inside the table, and describe\x0a   blocks this domain holds fresh (fresh-placed-block?); any failure and\x0a   nothing is written -- the caller walks.\x0a\x0a   Each counted block gets the walk's words: PUB (and LEAF when the walk\x0a   would hold it as a leaf), its count stored, its row noted as touched,\x0a   so a durable commit forces exactly the rows the walk's writes would.\x0a   A block the propagation never reaches is left uncounted, as the walk\x0a   leaves what it never reaches."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01root-off"
+leaf meta 13 "\x02:keys"
+leaf meta 14 "\x01blocks"
+leaf meta 15 "\x01edges"
+leaf meta 16 "zipmap"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/desc-of
+inline eve.slab-io/region-store-i32!
+inline eve.tally/note-touch!
+inline eve.tally/readable?
+inline eve.tally/set-flag!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,13 @@
+assoc
+clojure.core/merge
+eve.encoding/utf16-units
+eve.net.bytes/B64
+nth
+range
+reduce
+repeat
+vec
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

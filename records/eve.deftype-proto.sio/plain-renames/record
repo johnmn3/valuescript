@@ -1,0 +1,25 @@
+vs-record 1
+name eve.deftype-proto.sio/plain-renames
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:cb0ab82f3da10299f28fa6d2ede6d2b75c4c0d3e7eb726dad376c903bd64a296 1044
+module meta meta.wasm sha256:ad5a5489b56cf4b1544d751fdd6ed1a0c1eaf80dc26ae6961c6ec498a8c71b86 1022 kind=0
+leaf meta 0 "eve.deftype-proto.sio/plain-renames"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.sio"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01plain-renames"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "fields and parsed impls of a plain type (eve.deftype/deftype) with the\x0a   field names the JVM reserves renamed (__hash), extra renamed in the\x0a   methods' arguments and bodies, and ClojureScript's ^:mutable as\x0a   ^:unsynchronized-mutable: [fields parsed]."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01fields"
+leaf meta 12 "\x01parsed"
+leaf meta 13 "\x01extra"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

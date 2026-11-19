@@ -1,0 +1,24 @@
+vs-record 1
+name eve.map/collect-all-tree-sab-ptrs
+source vendor/eve/src/eve/map.cljc
+span sha256:f1d196470416543425bae40fe4223b0fa6e2cf5a1ae631eedf631efca016bdb2 897
+module meta meta.wasm sha256:323b61246cf12aa4bf5fe430bcb2ba8a9fc5cc3b0f1aa0426a135d747966f83d 861 kind=0
+leaf meta 0 "eve.map/collect-all-tree-sab-ptrs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01collect-all-tree-sab-ptrs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Walk entire HAMT tree and collect all SAB pointer offsets from inline values.\x0a   Returns a set of nested-offset values."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01root-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

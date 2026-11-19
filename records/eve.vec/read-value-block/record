@@ -1,0 +1,25 @@
+vs-record 1
+name eve.vec/read-value-block
+source vendor/eve/src/eve/vec.cljc
+span sha256:3c0a378aee1c6e3f12079144c98f01d4ae3feafba4fd29423650de683e14ba3c 227
+module meta meta.wasm sha256:cbc812091ce8e6d410545b4d50b2ddb1f040229e9930756638b11bb8f81bd94d 729 kind=0
+leaf meta 0 "eve.vec/read-value-block"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-value-block"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio"
+leaf meta 10 "\x01val-off"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/read-bytes
+inline eve.vec/deserialize-element-bytes
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.atom/*global-atom-instance*
+source vendor/eve/src/eve/atom.cljc
+span sha256:ba86bead8520bebe87032496a3cc5ab7ea7c9c0f26467591d55faa3d2e2ed611 202
+module value value.wasm sha256:62dd8c626d1227c42e91563584cbfd8689d2a88d4ae3d1cf7ccbbccb743fc535 483 kind=2
+module meta meta.wasm sha256:637fd95a5544891fd0f2c9a294f20194b52c349bdb0e62899125e808fa531901 897 kind=0
+leaf value 0 "eve.atom/*global-atom-instance*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/*global-atom-instance*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*global-atom-instance*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "The global atom instance where a caller binds it (or, on ClojureScript,\x0a   set!s it); global-domain answers it, else the domain atom-domain made\x0a   last."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

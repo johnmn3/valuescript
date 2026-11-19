@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Character/space-ranges
+source src/java/lang/Character.vs
+span sha256:cfc13e96540c6040383076356f9b4d68685b58840b9a5c5eebf5fe6b1c3b94b1 96
+module value value.wasm sha256:d4b8a5e16d539a119cc61e974c43deb4936e517e7a98cc2db93710c00f013c94 590 kind=2
+leaf value 0 "java.lang.Character/space-ranges"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

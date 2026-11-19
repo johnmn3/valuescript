@@ -1,0 +1,20 @@
+vs-record 1
+name eve.core/hash-unordered-coll
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:e6b6b51a6ff499955a76346f4f768bcab23dcad144d2332e773abd2ac102b36b 59
+module meta meta.wasm sha256:771fa4069da96dfb3738fdb82dd5c0140b1fccac30a67de0a61820602312c89c 652 kind=0
+leaf meta 0 "eve.core/hash-unordered-coll"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hash-unordered-coll"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

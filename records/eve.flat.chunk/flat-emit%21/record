@@ -1,0 +1,35 @@
+vs-record 1
+name eve.flat.chunk/flat-emit!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:918195ba567365a2b5a0bc331fb4f9778316d38e0185937c2aba043338c06444 2181
+module meta meta.wasm sha256:e0e6cb83422cb2d60f0abe3784c5b6d3abb8180cc5e3e72cb991d69f3a5607ee 800 kind=0
+leaf meta 0 "eve.flat.chunk/flat-emit!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-emit!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Write the flat (eve.codec) bytes of the node at off into out."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01out"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/buf-bytes
+inline eve.flat-io/buf-u8
+inline eve.flat.chunk/batch-parts
+inline eve.flat.chunk/buf-bytes-out
+inline eve.flat.chunk/byte-len
+inline eve.flat.chunk/elem-count
+inline eve.flat.chunk/emit-magic!
+inline eve.flat.chunk/off-at
+inline eve.flat.chunk/set-parts
+inline eve.flat.chunk/tag-at
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

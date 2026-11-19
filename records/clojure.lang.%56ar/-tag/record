@@ -1,0 +1,8 @@
+vs-record 1
+name clojure.lang.Var/-tag
+source src/clojure/lang/Var.vs
+span sha256:50d68fa2afb1b516076c28eb34e3d97f64120f944cdaef1fc4c832b7c517abbc 430
+inline clojure.lang.Var/-fn
+inline clojure.lang.Var/-tag
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

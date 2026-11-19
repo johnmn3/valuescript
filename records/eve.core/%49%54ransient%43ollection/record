@@ -1,0 +1,112 @@
+vs-record 1
+name eve.core/ITransientCollection
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:e0eb77f22c22375d9ef19df5be3ba5613cf83c2e5d01b20623b769a792848a0c 78
+module value value.wasm sha256:77afedd0f0169b8d14decd377c9d9bb5efbceefaa9a3bee89a4087f2e3c85c68 417 kind=2
+module meta meta.wasm sha256:f53bf4bb807110a90e251a9d12a54eee4f2c0b0b7c1017098cbd47d125951a28 416 kind=0
+module meta.1 meta.1.wasm sha256:d318b2678c5f1c072ab482225feccf25f38678bbb6e8891e1b913016011545bc 689 kind=0
+module meta.2 meta.2.wasm sha256:e409d62a9ab6fe075401547f3788b0b2afdc2511d290af5092ec81066f70d990 675 kind=0
+module value.1 value.1.wasm sha256:78ceeb5bcc4e29bb45caa841aacdd107bf53c6a71b465ce78b1275512e101e1c 425 kind=2
+module meta.3 meta.3.wasm sha256:d29fbfaa0b74a112468362470863d912a0bec03df49b42fd12693b73f4b908ad 429 kind=0
+module meta.4 meta.4.wasm sha256:e1b9c667fe4eb59bf10961484c06d7a6ee98464c88c8f9a6307cbe21391338f2 502 kind=0
+module meta.5 meta.5.wasm sha256:f53535873f2b2c01251e83bbef23e6376d673308e6177fdca67062dcfa44d910 480 kind=0
+module meta.6 meta.6.wasm sha256:c4607a3776ff136e61a50891b9a935eb049af539ea552e229f7440a4896023c0 648 kind=0
+module value.2 value.2.wasm sha256:84f4aaba3bd82df9ca8448531e1d7268224717ee1aa92cfa35223e254e4893e7 431 kind=2
+module meta.7 meta.7.wasm sha256:74157a8382d93766b73bd703bad2ecebaa361cb8d580224212a305453c5cb224 435 kind=0
+module meta.8 meta.8.wasm sha256:95bad24c49ecde8b9511b3db5a92d46a07645b431197f8ecc03b1aafd2ad9eed 508 kind=0
+module meta.9 meta.9.wasm sha256:66d8b60c3675ce09fdb2a32a7c6a44c8a3c3953e83d86650dfd8d5f8b8d1ffd0 492 kind=0
+module meta.10 meta.10.wasm sha256:46e7be9405a81f3a0ad9809467d23a348468b5f32349ba31a9e07c57e7cfcd56 641 kind=0
+leaf value 0 "eve.core/ITransientCollection"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/ITransientCollection"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/ITransientCollection--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01ITransientCollection--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.core/ITransientCollection--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.core"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01ITransientCollection--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.core/ITransientCollection--vs-t--conj!"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.3 0 "eve.core/ITransientCollection--vs-t--conj!"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 2 "vs.core/prog-h-def-var!"
+leaf meta.4 0 "eve.core/ITransientCollection--vs-t--conj!"
+leaf meta.4 1 "lookup-value"
+leaf meta.4 2 "clo-804fb938110d68fd"
+leaf meta.4 3 "aset"
+leaf meta.5 0 "eve.core/ITransientCollection"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "-conj!"
+leaf meta.5 3 "eve.core/ITransientCollection--vs-t--conj!"
+leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.6 0 "eve.core/-conj!"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.core"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01-conj!"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01this"
+leaf meta.6 10 "\x01a1__"
+leaf meta.6 11 "list"
+leaf meta.6 12 "merge"
+leaf meta.6 13 "vs.core/prog-h-def-meta!"
+leaf value.2 0 "eve.core/ITransientCollection--vs-t--persistent!"
+leaf value.2 1 "object-array"
+leaf value.2 2 "vs.core/rt-def-set!"
+leaf meta.7 0 "eve.core/ITransientCollection--vs-t--persistent!"
+leaf meta.7 1 "vs.core/rt-var-of"
+leaf meta.7 2 "vs.core/prog-h-def-var!"
+leaf meta.8 0 "eve.core/ITransientCollection--vs-t--persistent!"
+leaf meta.8 1 "lookup-value"
+leaf meta.8 2 "clo-5e1249f6238cc1ee"
+leaf meta.8 3 "aset"
+leaf meta.9 0 "eve.core/ITransientCollection"
+leaf meta.9 1 "lookup-value"
+leaf meta.9 2 "-persistent!"
+leaf meta.9 3 "eve.core/ITransientCollection--vs-t--persistent!"
+leaf meta.9 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.10 0 "eve.core/-persistent!"
+leaf meta.10 1 "vs.core/rt-var-of-fn"
+leaf meta.10 2 "\x02:ns"
+leaf meta.10 3 "eve.core"
+leaf meta.10 4 "vs.core/rt-ns-of"
+leaf meta.10 5 "\x02:name"
+leaf meta.10 6 "\x01-persistent!"
+leaf meta.10 7 "vs.core/rt-kvmap-own"
+leaf meta.10 8 "\x02:arglists"
+leaf meta.10 9 "\x01this"
+leaf meta.10 10 "list"
+leaf meta.10 11 "merge"
+leaf meta.10 12 "vs.core/prog-h-def-meta!"
+inline eve.core/ITransientCollection--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

@@ -1,0 +1,13 @@
+clojure.core/merge
+eve.flat-io/buf
+eve.flat-io/buf-bytes
+eve.flat.chunk/buf-bytes-out
+eve.flat.chunk/byte-len
+eve.flat.chunk/emit-flat-value!
+eve.flat.chunk/emit-i32le
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

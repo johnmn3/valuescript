@@ -1,0 +1,25 @@
+vs-record 1
+name eve.map/hashes-start-off
+source vendor/eve/src/eve/map.cljc
+span sha256:6fb22cd5336f5f8f4eeaa112e5feac36315e3adbc12f1f25b4fa3577d771a7a2 169
+module meta meta.wasm sha256:5e8097e9567ae4b9f22e5007ba6b0f544eeeaa48b352844dad7ef358212edd15 817 kind=0
+leaf meta 0 "eve.map/hashes-start-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hashes-start-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Byte offset within node where hash array starts (after children)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01node-bm"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.hamt-util/popcount32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

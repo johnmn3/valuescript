@@ -1,0 +1,28 @@
+vs-record 1
+name eve.flat.chunk/equiv-any
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:a2991d5139437e46b6d694753fc37a8904bfa1b80547f001069118dba7e08090 913
+module meta meta.wasm sha256:668cf4ec252912ec7addc2cd81508f30cfdb5484ae532095dc4e828250e3e1f3 1033 kind=0
+leaf meta 0 "eve.flat.chunk/equiv-any"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01equiv-any"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "equiv between two read values (either may be a handle or plain):\x0a   digests first per the format's equality section, scalar leaves by\x0a   their Eve bytes (so the float edges follow the digest, not host\x0a   number equiv), else a walk. A sister compares by its own equality."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline eve.encoding/bytes=
+inline eve.flat.chunk/host-bytes?
+inline eve.flat.chunk/sister-value?
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

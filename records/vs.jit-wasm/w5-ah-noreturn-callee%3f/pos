@@ -2,5 +2,5 @@
 vs-pos 1 relative
 325 2 1 62 1 84 vs.jit-wasm/uni-callee-name
 346 2 -5 11 -5 28 vs.jit-wasm/call-arg
-353 2 1 37 1 100
+353 2 -8 12 -8 33 vs.jit-wasm/call-core-name
 365 0 0 0 0 0

@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.chunk/append-attempt
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:667df0cf20582ca1964624184373078373c71e602dd0f9ddc9eca2b9af48452b 342
+module meta meta.wasm sha256:a65260cf8bcc96229a2ad978fc4c2317039722cbbf175b7c7519d62e9738483a 865 kind=0
+leaf meta 0 "eve.flat.chunk/append-attempt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01append-attempt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Run an append thunk; nil when it overflowed the u16 target, in which\x0a   case the caller re-packs instead."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01thunk"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

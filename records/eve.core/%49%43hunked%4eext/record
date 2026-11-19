@@ -1,0 +1,78 @@
+vs-record 1
+name eve.core/IChunkedNext
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:bc549123ffaa8f78f118061454d878fa20b2ed3837a99a683535adb2c900f414 49
+module value value.wasm sha256:b9758c76019e58f3bd1534950318e95581135d228eadae1e7d5f0c17d46b3cec 409 kind=2
+module meta meta.wasm sha256:fcaa4fa8a66be5b41e5cdeb61ff076995fe8feb63cc2320f146e2e5c2fcf6a92 408 kind=0
+module meta.1 meta.1.wasm sha256:a684b292a2fcf7197610450b82062679a99631ae244cf009661b8ed067ddacdd 673 kind=0
+module meta.2 meta.2.wasm sha256:152674a515f75a0035aeffe7f8f9010ddde241208a14452375a68e22b6b5b7f0 659 kind=0
+module value.1 value.1.wasm sha256:f24d7cbb4355cfded2dbcb055d0976859dd9a19ae89b010e8c619aca30db84a4 424 kind=2
+module meta.3 meta.3.wasm sha256:9d5e9fa645180c48977ff58f6c2ab5d9f88ac2200589010130c67771a81201c9 428 kind=0
+module meta.4 meta.4.wasm sha256:75d6373d3f772c02d73310c91c5b913e1e4e2baf09bc0c251c491eeb8354eade 501 kind=0
+module meta.5 meta.5.wasm sha256:11d7ce67b633b12c13684d89fe2a27228fab17fc4e8d4523d4a781ba27b03c4b 478 kind=0
+module meta.6 meta.6.wasm sha256:fd510fd8b2bf29ce7a040da9419047a032a45be1d4d8c4b364a67e4e6d513fed 643 kind=0
+leaf value 0 "eve.core/IChunkedNext"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/IChunkedNext"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/IChunkedNext--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.core"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IChunkedNext--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.core/IChunkedNext--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.core"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IChunkedNext--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf value.1 0 "eve.core/IChunkedNext--vs-t--chunked-next"
+leaf value.1 1 "object-array"
+leaf value.1 2 "vs.core/rt-def-set!"
+leaf meta.3 0 "eve.core/IChunkedNext--vs-t--chunked-next"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 2 "vs.core/prog-h-def-var!"
+leaf meta.4 0 "eve.core/IChunkedNext--vs-t--chunked-next"
+leaf meta.4 1 "lookup-value"
+leaf meta.4 2 "clo-ebaaa501fb3a1b6e"
+leaf meta.4 3 "aset"
+leaf meta.5 0 "eve.core/IChunkedNext"
+leaf meta.5 1 "lookup-value"
+leaf meta.5 2 "-chunked-next"
+leaf meta.5 3 "eve.core/IChunkedNext--vs-t--chunked-next"
+leaf meta.5 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.6 0 "eve.core/-chunked-next"
+leaf meta.6 1 "vs.core/rt-var-of-fn"
+leaf meta.6 2 "\x02:ns"
+leaf meta.6 3 "eve.core"
+leaf meta.6 4 "vs.core/rt-ns-of"
+leaf meta.6 5 "\x02:name"
+leaf meta.6 6 "\x01-chunked-next"
+leaf meta.6 7 "vs.core/rt-kvmap-own"
+leaf meta.6 8 "\x02:arglists"
+leaf meta.6 9 "\x01this"
+leaf meta.6 10 "list"
+leaf meta.6 11 "merge"
+leaf meta.6 12 "vs.core/prog-h-def-meta!"
+inline eve.core/IChunkedNext--vs-fn
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

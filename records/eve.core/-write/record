@@ -1,0 +1,22 @@
+vs-record 1
+name eve.core/-write
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:436a8b8a029581517962b12de8c6993d57b842b413df824d511719bcc397d5be 36
+module meta meta.wasm sha256:01af05bc82f58a8c96299078a1e18047b282762b5195b52f266336baac7e68c3 642 kind=0
+leaf meta 0 "eve.core/-write"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-write"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "\x01s"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline eve.encoding/write!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

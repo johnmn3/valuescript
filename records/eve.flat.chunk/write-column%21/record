@@ -1,0 +1,40 @@
+vs-record 1
+name eve.flat.chunk/write-column!
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
+module meta meta.wasm sha256:cc010e3e1c271aa235ec938a9dd772afc2d585aa6ad5ed99b3155f3dded07ac8 972 kind=0
+leaf meta 0 "eve.flat.chunk/write-column!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-column!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Column bytes for plan over vals. node-offsets is required for kind 20\x0a   (the element nodes are written by the caller, children first)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01w"
+leaf meta 12 "\x01cx"
+leaf meta 13 "\x01plan"
+leaf meta 14 "\x01vals"
+leaf meta 15 "\x01node-offsets"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline eve.encoding/f32-le-bytes
+inline eve.flat-io/buf-align
+inline eve.flat-io/buf-bytes
+inline eve.flat-io/buf-f64
+inline eve.flat-io/buf-i64
+inline eve.flat-io/buf-off
+inline eve.flat-io/buf-u16
+inline eve.flat-io/buf-u32
+inline eve.flat-io/buf-u8
+inline eve.flat-io/buf-varint
+inline eve.flat.chunk/byte-len
+inline eve.flat.chunk/host-num
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

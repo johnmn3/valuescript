@@ -1,0 +1,22 @@
+vs-record 1
+name eve.vec/read-vec-header
+source vendor/eve/src/eve/vec.cljc
+span sha256:3f04c8aeb22b99682c3ebcbe3d8e3ee25fbd7ce10d36223fe5ace9bc482c1c9b 329
+module meta meta.wasm sha256:efa28d694a0db357177f37b57697cb348d0c3a6ae31e74f82118f61524b14e50 669 kind=0
+leaf meta 0 "eve.vec/read-vec-header"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-vec-header"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio"
+leaf meta 10 "\x01header-off"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline eve.slab-io/read-i32
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

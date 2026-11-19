@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.Random/-new
+source src/java/util/Random.vs
+span sha256:747aacea533911b39c2d0eb9bf6208bf2c45d6185637d084c3a85d9f3f2703cd 106
+inline java.util.Random/-new
+inline java.util.Random/-next-double!
+inline java.util.Random/-next-int-bounded!
+inline java.util.Random/-next-long!
+inline java.util.Random/-scramble
+inline vs.interop/throw!
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

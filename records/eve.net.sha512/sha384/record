@@ -1,0 +1,23 @@
+vs-record 1
+name eve.net.sha512/sha384
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
+span sha256:5577e41594c6e39a7daf94d64a9d897cc01e16477bdc481fc56a8de33d2d3193 280
+module meta meta.wasm sha256:ff7ca60abe8a821ac2ffc4b8349328073b1de0f3a01ef55bfb333d9b4a63d2be 914 kind=0
+leaf meta 0 "eve.net.sha512/sha384"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha512"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sha384"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the 48-byte SHA-384 digest of the bytes (FIPS 180-4 \xc2\xa76.5: SHA-512's compression from its own initial value, the\x0a   first six words of the result), as a vector of 0..255 \xe2\x80\x94 the hash of RFC 9474's RSABSSA-SHA384 variants"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4

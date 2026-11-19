@@ -1,0 +1,26 @@
+vs-record 1
+name eve.deftype-proto.alloc/node-heap-array
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:5bdb559f6564b36684d14b0d596ef4dc8d6c5428d887e9fd5baa8fc85aed11c8 258
+module meta meta.wasm sha256:02fb8ef6e9aeb1dc06f1070139fd405b05dc366565ac1eba46b4105052d0581e 850 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/node-heap-array"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01node-heap-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The heap byte array holding the published node at slab-off, or nil (read it with node-i32 then)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01slab-off"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.deftype-proto.alloc/node-ctx*
+inline eve.deftype-proto.alloc/node-heap-bytes
+layout none
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
