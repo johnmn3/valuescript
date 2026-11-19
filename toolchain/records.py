@@ -466,13 +466,8 @@ def parse_rows(path):
     rows = []
     for line in open(path, encoding='latin1'):
         f = line.rstrip('\n').split(' ', 7)
-        if len(f) >= 2 and len(f[0]) == 1 and f[0] in 'VCNTDKYEISRJ': rows.append(f)
+        if len(f) >= 2 and len(f[0]) == 1 and f[0] in 'VCNTDKYEISRJA': rows.append(f)
     return rows
-
-def unit_name(n):
-    """a K row's unit name: a defmacro's unit is named by its var leaf, `\x01va<ns>/<name>` (the canonical var marker)
-    — the definition's name is what follows the marker (MEASURED: 62 of eve's macros were written as records/%01va<ns>/)"""
-    return n[3:] if n.startswith('\x01va') else n
 
 def units_of(sdir, out, reqsrc, every=False):
     """the definitions a session's dump holds, by its rows: [{name, source, r0, nr, span, deps}] — for each source the
@@ -485,7 +480,7 @@ def units_of(sdir, out, reqsrc, every=False):
         if tag == 'Y': ys.setdefault(int(f[1]), []).append((f[7], int(f[2])))
         elif tag == 'J': js.setdefault(int(f[1]), []).append(f[7])   # THE TEMPLATE EDGE: a template the form inlined
         elif tag == 'K':
-            r0, nr, s, e, j, nd = map(int, f[1:7]); kinfo[r0] = dict(name=unit_name(f[7]), r0=r0, nr=nr, s=s, e=e, deps=ys.pop(r0, []))
+            r0, nr, s, e, j, nd = map(int, f[1:7]); kinfo[r0] = dict(name=f[7], r0=r0, nr=nr, s=s, e=e, deps=ys.pop(r0, []))
         elif tag == 'D': req_end[int(f[1])] = int(f[6])
         elif tag == 'C': c_by_req.setdefault(int(f[1]), []).append((int(f[4]), int(f[3]), f[7]))
     starts = {}; prev = 0
@@ -538,6 +533,7 @@ def record_text(name, source, span, mods, drop_hc, inline=()):
     if span is not None: L.append(f'span sha256:{sha(span)} {len(span)}')
     for m in mods:
         extra = f' cid={m["cid"]} capc={m["capc"]} argc={m["argc"]}' if m.get('cid') else ''
+        if m.get('arity'): extra += f' arity={m["arity"]}'
         L.append(f'module {m["role"]} {m["role"]}.wasm sha256:{sha(m["canon"])} {len(m["canon"])} kind={m["kind"]}{extra}')
     for m in mods:
         for k, lb in enumerate(m['leaves']): L.append(f'leaf {m["role"]} {k} {qbytes(lb)}')
@@ -584,6 +580,9 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
         lb = dict(r['leaves']); m = dict(role=role, kind=r['kind'], canon=canon, leaves=[lb[a] for a in order])
         if r['name'].startswith('clo-') and r['name'] in cidinfo:
             m['cid'] = r['name']; m['capc'], m['argc'] = cidinfo[r['name']]
+        # THE ARMS: a fn definition's arm count as THE SESSION named it (boot `dump`'s A rows, + 64) — `inst` names it
+        # again from the bundle (tag 10), so an installed defn joins its arms and wraps its rest arm as a compiled one does
+        if r['kind'] in (1, 3, 4) and i in ARITY: m['arity'] = ARITY[i]
         mods.append(m); poss.append((role, rel_pos(pos, form_line)))
     d = def_dir(root, name)
     if os.path.isdir(d):   # rewrite: the modules that went away go
@@ -677,7 +676,7 @@ def read_record(d):
         elif f[0] == 'module':
             m = dict(role=f[1], file=f[2], digest=f[3], bytes=int(f[4]))
             for kv in f[5:]:
-                k, v = kv.split('='); m[k] = int(v) if k in ('kind', 'capc', 'argc') else v
+                k, v = kv.split('='); m[k] = int(v) if k in ('kind', 'capc', 'argc', 'arity') else v
             r['mods'].append(m)
         elif f[0] == 'leaf':
             role, k = f[1], int(f[2]); r['leaves'].setdefault(role, []).append(unq(line.rstrip('\n').split(' ', 3)[3]))
@@ -693,6 +692,8 @@ def read_record(d):
 
 MINTER = None   # `write --minter=<sha>` (else VS_RECORDS_MINTER)
 
+ARITY = {}   # record index -> its arm count + 64, from the session's A rows (cmd_write)
+
 def cmd_write(sdir, out, root, pairs):
     """--only=@<names file>: write the named definitions and those the root already holds (a slice of a source).
     --forms: THE SESSION's per-form harvest — each mapped request is one form of its source (its text in <file>), every
@@ -707,6 +708,7 @@ def cmd_write(sdir, out, root, pairs):
     held = {read_record(d)['name'] for _, _, d in all_defs(root)} if os.path.isdir(root) else set()
     snap = snapshot(root)   # the tree before this write: mark_divergence reads it
     units, recs, clos = units_of(sdir, out, reqsrc, every=forms)
+    ARITY.clear(); ARITY.update({int(f[2]): int(f[3]) for f in parse_rows(out) if f[0] == 'A'})
     for _, (s_, _) in reqsrc.items():
         if s_ not in STMT_NS:
             sp = os.path.join(REPO, 'vs', s_)
@@ -901,6 +903,7 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False):
             for leaf, ss in zip(lv, sites):
                 b += enc_u(len(leaf)) + leaf + enc_u(len(ss)) + b''.join(enc_u(o) for o in ss)
             b += enc_u(len(mod)) + mod; nrec += 1; nleaf += len(lv)
+            if m.get('arity'): b += enc_u(10) + enc_u(m['arity'])   # THE ARMS: the arm count (+ 64), boot ses_install's tag 10
         for m, _, _, _ in mods:
             if m.get('cid'):
                 c = m['cid'].encode('latin1'); b += enc_u(2) + enc_u(len(c)) + c + enc_u(m['capc']) + enc_u(m['argc'])
@@ -1152,7 +1155,12 @@ def cmd_evestream(root, outd):
                 open(os.path.join(outd, f'm{k}.wasm'), 'wb').write(mod); k += 1
                 if m.get('cid'): clos.append((m['cid'], m['capc'], m['argc']))
             names.append(r['name'])
-            if mac and '/__form' not in r['name']: macros.append(r['name'])
+            if mac and '/__form' not in r['name']:
+                # a macro by its VAR's name: a variadic body's record is named `\x01va<ns>/<name>` (the name its
+                # make-variadic-fn looks the body up by — never renamed), a defmacro's meta unit may be `va<ns>/<name>`
+                v = r['name'][3:] if r['name'].startswith('\x01va') else r['name']
+                if v.startswith('va') and os.path.isdir(os.path.join(root, esc(split_name(v[2:])[0]))): v = v[2:]
+                if v not in macros: macros.append(v)
             form += 1
     rec += enc_u(2) + enc_u(len(clos))
     for cid, a, c in clos: x = cid.encode('latin1'); rec += enc_u(len(x)) + x + enc_u(a) + enc_u(c)

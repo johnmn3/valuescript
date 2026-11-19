@@ -87144,6 +87144,19 @@
          (wasm/i32-store e name)
          (wasm/i32-store e c :offset 4)
          c))
+     ;; THE ARMS OF AN INSTALLED RECORD (EVE-IN-LANDING-PLAN E4). $lr_publish joins a defn's arities and wraps a rest arm by
+     ;; the count THE SESSION named when it compiled the record ($rowarity, "\x01ra:"<k>: + 64, never 0). A record installed
+     ;; from a bundle (boot.vs ses_install) was never compiled here, so its count must travel with it: `dump` reads it back
+     ;; (rowarity_get -> boot's A rows, records.py writes it on the module line) and `inst` names it again (rowarity_put,
+     ;; the bundle's tag 10). MEASURED before (probe image bd801b03, `inst` of a variadic defmacro's records): the rest arm
+     ;; was published bare, and its expansion threw `Wrong number of args (5) passed to a fn`
+     (wasm/defn rowarity_get [k]
+       (wasm/let [a 0]
+         (wasm/set! a (vars/vr-find-str (lr_key 979464705 k)))   ;; "\x01ra:"
+         (wasm/if a (runtime/runtime_unbox_i32 a) 0)))
+     (wasm/defn rowarity_put [k a]
+       (wasm/drop (vars/vr-set (lr_key 979464705 k) (cbox_i32 a)))
+       0)
      ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
      )
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)

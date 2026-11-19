@@ -200,6 +200,8 @@
      (wasm/import program/leg:fn-fi [:i32 :i32])   ;; THE SESSION: does the image define a name (a member, at an arity) — ses_imgp (U2.2, D4-71 (iii)); program-runtime exports fn_fi as leg:fn-fi only
      (wasm/import program/defsetwrap [:i32 :i32])   ;; THE SESSION'S VALUE DEF (D9-58): `(vs.core/rt-def-set! "<name>" init)`
      (wasm/import program/rowarity [:i32 :i32])   ;; THE ARMS (D9-48): a session fn record's arity, from its def node
+     (wasm/import program/rowarity_get [:i32])   ;; … read back by `dump` (its A rows), so a record minted from THE SESSION carries it
+     (wasm/import program/rowarity_put [:i32 :i32])   ;; … and named again for a record `inst` installs (the bundle's tag 10)
      (wasm/import program/defvarp [:i32])   ;; THE LINK's per-var opt-out (D9-16): is a def's meta ^:dynamic / ^:redef ($def_routed)
      (wasm/import program/defshape [:i32])   ;; D10-59: … and its shape, 1 plain / 2 a packed rest last ($def_routed)
      (wasm/import program/rowname [:i32 :i32])   ;; THE SESSION: record k is the fn definition named by a leaf (producer 8)   ;; THE SESSION: the next unit stamp of the def marks, once per request
@@ -15924,6 +15926,14 @@
                (wasm/drop (vars/vr-set dk (runtime/runtime_box_i32 (wasm/+ (ses_gen dk) 1))))
                (wasm/set! nent (wasm/+ nent 1))
                (wasm/br L))
+             ;; tag 10: the record just installed is a fn definition's arm of this count (+ 64), as THE SESSION that compiled
+             ;; it named it (program-runtime $rowarity; the `dump` A row) — so its publication joins the arms and wraps a rest
+             ;; arm ($lr_publish) as a compiled one does
+             (wasm/when (wasm/= t 10)
+               (wasm/set! k (lk_rdu lv p))
+               (wasm/set! p (wasm/i32-load lv :offset 88))
+               (wasm/drop (program/rowarity_put (wasm/- (ses_nrec stg) 1) k))
+               (wasm/br L))
              ;; tag 9: the entry just installed is a TEMPLATE (THE TEMPLATE INPUT, ses_tmpl): " st <name>" set, so the
              ;; cache hit that answers its source also stores its template
              (wasm/when (wasm/= t 9)
@@ -16175,6 +16185,16 @@
              ;; "dump": the record stream, then the session ends (the dump's arena is grown past the slab's frontier)
              (wasm/when (wasm/= op 1886221668)
                (pair_dump stg (wasm/i32-load ss :offset 1424))
+               ;; THE ARMS (EVE-IN-LANDING-PLAN E4): `A <id> <k> <count + 64>` for every record whose arity THE SESSION named
+               ;; (program-runtime $rowarity), after the stream — records.py writes it on the record, the bundle carries it
+               (wasm/set! i 0)
+               (wasm/block ad
+                 (wasm/loop al
+                   (wasm/br-if ad (wasm/>=u i (ses_nrec stg)))
+                   (wasm/set! r (program/rowarity_get i))
+                   (wasm/when r (ses_row ss 65 id i r 0 0 0 0))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br al)))
                ;; the transients' persistent!: no write reaches either table after the dump (tx_own refuses it)
                (tx_freeze (wasm/i32-load stg :offset 4024))
                (tx_freeze (wasm/i32-load stg :offset 4144))

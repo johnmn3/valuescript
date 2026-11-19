@@ -1,0 +1,41 @@
+vs-record 1
+name vaeve.host/long-array
+source vendor/eve/adapters/core/vs/src/eve/host.vs
+span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+module meta meta.wasm sha256:8f7b183aad01c158ed3734bbe3229c7e3c0c97b07ccd7b065b333fdd71554581 543 kind=0
+module meta.1 meta.1.wasm sha256:9877d6a2868db7e19079b875238ed13a540cf16fab3e70fdba2a0e49162705fd 764 kind=0
+module meta.2 meta.2.wasm sha256:8f7b183aad01c158ed3734bbe3229c7e3c0c97b07ccd7b065b333fdd71554581 543 kind=0
+module meta.3 meta.3.wasm sha256:4880b8138f1c6844598fd3d7d29b593d4e0923dc82031600b860d98b1f68fddc 451 kind=0
+module fn fn.wasm sha256:2637ac5bc07fbee58b4057d894f210314c8ccf0b7097abc7652a8791f78ba6f9 527 kind=1
+leaf meta 0 "\x01vaeve.host/long-array"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.host/long-array"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.host"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01long-array"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01&"
+leaf meta.1 10 "\x01args"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "\x02:macro"
+leaf meta.1 14 "zipmap"
+leaf meta.1 15 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.host/long-array"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.host/long-array"
+leaf meta.3 1 "vs.core/rt-var-of"
+leaf fn 0 "\x01clojure.core\x00long-array"
+leaf fn 1 "cons"
+layout value collection
+minter 8bbdcdae0bea3ea7172f951ffeba3e466ffc7327886cd1643e46f86fcfc6fff4
