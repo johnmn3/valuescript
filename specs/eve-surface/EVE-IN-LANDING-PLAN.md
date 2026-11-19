@@ -526,3 +526,19 @@ then runs it and it trips at startup: `RUN-TRIP form 13 vs.core/strict-equal?` �
 BUILDER's init, in the compiler's runtime, where a name like `select-keys` binds the compiler's own vs-select-keys
 (whose `strict-equal?` is an intrinsic the builder never links by name). The design question this raises — where eve's
 top-level effects run when the builder carries eve's code — is the operator's (session 2 named it as (A)'s risk).
+**E4, the carrier corrected (2:4x AM ET):** a namespace the builder carries runs as a compiler MEMBER on the builder's
+own core (vs.compiler-utils ns doc), so eve's code cannot be builder members — the builder's start tripped running
+eve's register-class! statement. eve's vendored records are PROGRAM code, and their place is a program's link
+(`b283ff2b7`: linkstream skips toolchain/eve-closure.txt's sources; the builder is the compiler's thirteen). The
+remaining E4 work, in order:
+1. **The program's run 0 from records.** `records.py stream <root> <out> --session=<program dump> @names`
+   already writes run 0 (named records) + run 1 (the program's session dump) + all.rec for THE LINK's `program`; add
+   an order for eve's names — closure order, then form position (linkstream's), not deps-then-name — so eve's
+   statements run in load order. scripts/vs-wasm-leg's compile_session: when the file's chain requires an eve
+   namespace, link that stream (link_stream over its all.rec) instead of the session's p.rec alone.
+2. **eve's macros in the session without compiling eve.** A program's own forms expand eve's macros (eve/deftype …),
+   which today come from compiling eve's sources in the prelude (~23 min). The session's loader installs records
+   (`inst` of a records bundle — records.py bundle — is how session-start installs core): install eve's records into
+   THE SESSION so its macros are published through their Vars, and stage none of eve's sources.
+3. **The measurements** (E4's list): an eve program's compile time with eve served from records (scoreboard 1), the
+   speed gate, mxp / mxp2 / at rows, rc 75 for a user eve.* require.
