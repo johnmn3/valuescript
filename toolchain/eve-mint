@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # eve-mint <list> <out-root> [<work>] — EVE-IN-LANDING-PLAN E3: the records of eve's closure, minted through THE SESSION
 # as the CLI runs it (vs-embed `--exec-load abi`, the macro image, `session lazy macros`), ONE FILE PER REQUEST in the
-# list's order, so each file's macros are loaded when the next file expands them. NOT `lazy`: under THE DEFERRED EMIT a
-# defn is framed only when a request reaches it, so a fn the mint itself never reached was written with no module —
-# MEASURED (2026-11-19): 1,550 of eve's 2,419 definitions were meta-only records, and at.vs served from them linked 86
-# callees unresolved (eve.deftype.registry/register-host-type!, clojure.lang.PersistentVector/interface! …). The per-file mint (mint-records
+# list's order, so each file's macros are loaded when the next file expands them. `lazy` (THE DEFERRED EMIT, the CLI's
+# posture: a macro load installs the pending definitions its expansion reaches — MEASURED, the session without it failed
+# eve.flat.chunk's four defmaphandle expansions on vs.interop/java-str), then ONE `emit` before the dump frames every
+# definition nothing reached; records.py write joins each such body to the unit of the request that analyzed it.
+# MEASURED before (lazy, no emit): 1,550 of eve's 2,419 definitions were meta-only records. The per-file mint (mint-records
 # --serial) compiles each file alone and the harvest (session-start.py) runs on the builder with no macro image: both
 # stop at eve's cross-file macros (eve.host/defcore, the eve/deftype family). Then the harvest's own write step,
 # records.py write, maps each request's records to its source; stamps; check. <list>: one repo-relative source a line
@@ -42,10 +43,11 @@ for j, f in enumerate(R.split_forms(open(src, 'rb').read())):
 PY
 )
 done < "$LIST"
+id=$((id+1)); req emit "$id" ""
 id=$((id+1)); req dump "$id" ""; DUMP=$id
 echo "eve-mint: $i sources, $id requests · image $IMG · work $W · start $(TZ=America/New_York date +%T) ET" >&2
 t0=$(date +%s)
-"$VS/term/hosts/c/vs-embed" --exec-load abi "${CWA[@]}" --dir "$SES::/" "$IMG" session macros "e000.vs" \
+"$VS/term/hosts/c/vs-embed" --exec-load abi "${CWA[@]}" --dir "$SES::/" "$IMG" session lazy macros "e000.vs" \
   < "$W/reqs" > "$W/rows" 2> "$W/err"; rc=$?
 echo "eve-mint: session rc $rc · $(( $(date +%s)-t0 )) s · V $(grep -cE '^V ' "$W/rows") · E $(grep -cE '^E ' "$W/rows")" >&2
 if grep -qE '^E ' "$W/rows"; then grep -E '^E ' "$W/rows" | head -20 >&2; echo "eve-mint: REFUSED (E rows)" >&2; exit 1; fi

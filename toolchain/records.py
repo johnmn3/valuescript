@@ -487,6 +487,24 @@ def units_of(sdir, out, reqsrc, every=False):
     for rid in sorted(req_end): starts[rid] = (prev, req_end[rid]); prev = req_end[rid]
     for r0, k in kinfo.items():   # the request that compiled each entry: its source bytes give the span and form line
         k['req'] = next((rid for rid, (lo, hi) in starts.items() if lo <= r0 < hi), None)
+    # THE DEFERRED EMIT's bodies (`session lazy`, then one `emit`: toolchain/eve-mint): a defn a request analyzed but
+    # nothing reached is framed by the `emit` request, which maps to no source — its entry joins the unit of the request
+    # whose V row named the definition (its last), so the record holds the definition's meta and its body together.
+    # MEASURED before (eve-mint under lazy with no emit): 1,550 of eve's 2,419 definitions were meta-only records
+    vdef = {}
+    for f in rows:
+        if f[0] == 'V' and f[7].startswith("#'"): vdef[f[7][2:]] = int(f[1])
+    late = {}   # definer request -> [(name, [record indices])]: `emit` writes no K row, so its records go by their names
+    for rid, (lo, hi) in starts.items():
+        if rid in reqsrc: continue
+        cur = None
+        for i in range(lo, hi):
+            r = recs[i]
+            if r['kind'] in (1, 2, 3, 4) and not r['name'].startswith('clo-'):
+                cur = r['name'] if vdef.get(r['name']) in reqsrc else None
+                if cur is not None: late.setdefault(vdef[cur], []).append((cur, [i]))
+            elif cur is not None:   # a lifted closure or a statement record after its definition: the definition's
+                late[vdef[cur]][-1][1].append(i)
     # the LATEST request of each source is the one written
     latest = {}
     for rid, (src, _) in sorted(reqsrc.items()): latest[src] = rid
@@ -511,6 +529,12 @@ def units_of(sdir, out, reqsrc, every=False):
             named = [recs[i]['name'] for i in idxs if recs[i]['kind'] in (1, 2, 3, 4) and not recs[i]['name'].startswith('clo-')]
             units.append(dict(name=named[0] if named else None, r0=idxs[0], nr=len(idxs), idxs=idxs, s=None, e=None,
                               deps=None, source=src, req=rid))
+        for nm, idx in late.get(rid, []):
+            u = next((u for u in units if u['name'] == nm), None)
+            if u is None:
+                units.append(dict(name=nm, r0=idx[0], nr=len(idx), idxs=idx, s=None, e=None, deps=None, source=src,
+                                  req=rid)); continue
+            u['idxs'] = (u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr']))) + idx
         for u in units: u['inline'] = js.get(u['r0'], [])
         result.setdefault(src, []).extend(units)
     return result, recs, clos
