@@ -16,7 +16,7 @@ R16="$(git -C "$VS" rev-parse HEAD:records | cut -c1-16)"
 IMG="${VS_CLI_SESSION_IMAGE:-$HOME/.cache/vs-hosts/dev-image/$P16-$R16/byform.wasm}"
 [ -f "$IMG" ] || { echo "eve-mint: no macro image at $IMG (run any \`vs run\` of a macro-defining file once, or set VS_CLI_SESSION_IMAGE)" >&2; exit 2; }
 CW="$HOME/.cache/vs-hosts/vs-embed/$(sha256sum < "$IMG" | cut -c1-16).cwasm"
-[ -f "$CW" ] || { echo "eve-mint: no precompiled image $CW (the CLI's first session run makes it)" >&2; exit 2; }
+CWA=(); [ -f "$CW" ] && CWA=(--cwasm "$CW")   # the CLI's precompiled image when there is one; else vs-embed compiles it
 SES="$W/r0"; mkdir -p "$SES"; : > "$W/reqs"; : > "$W/rows"
 req() { local op="$1" id="$2" p="$3"; printf '%s %d %d\n%s' "$op" "$id" "$(printf '%s' "$p" | wc -c)" "$p" >> "$W/reqs"; }
 i=0; id=0; map=()
@@ -42,7 +42,7 @@ done < "$LIST"
 id=$((id+1)); req dump "$id" ""; DUMP=$id
 echo "eve-mint: $i sources, $id requests · image $IMG · work $W · start $(TZ=America/New_York date +%T) ET" >&2
 t0=$(date +%s)
-"$VS/term/hosts/c/vs-embed" --exec-load abi --cwasm "$CW" --dir "$SES::/" "$IMG" session lazy macros "e000.vs" \
+"$VS/term/hosts/c/vs-embed" --exec-load abi "${CWA[@]}" --dir "$SES::/" "$IMG" session lazy macros "e000.vs" \
   < "$W/reqs" > "$W/rows" 2> "$W/err"; rc=$?
 echo "eve-mint: session rc $rc · $(( $(date +%s)-t0 )) s · V $(grep -cE '^V ' "$W/rows") · E $(grep -cE '^E ' "$W/rows")" >&2
 if grep -qE '^E ' "$W/rows"; then grep -E '^E ' "$W/rows" | head -20 >&2; echo "eve-mint: REFUSED (E rows)" >&2; exit 1; fi
