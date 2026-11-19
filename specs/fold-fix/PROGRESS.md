@@ -671,3 +671,24 @@ The single-run doorbell proof: hash exact, path works on the local
 host. Filed as DISPATCH #562 (heron): pair 20 vanilla, m5 @1w/@4w
 cold, doorbell env forced vs default env, interleaved — the venue
 scale verdict on the copy.
+
+## 2026-11-19 ~09:24 ET — RESULT #562: DOORBELL DID NOT ENGAGE AT THE VENUE (heron)
+
+Pair 20 vanilla, NK1 m5, best-of-7 interleaved, all 28 runs hash
+4ca733e3dfa80073, load1 0.32. Default env: @4w fold 64 (med 79), total
+88.7; @1w fold 136 (150), total 159.7. Doorbell env forced: @4w fold
+72 (76), total 99.7; @1w fold 140 (162), total 163.2. TIED within
+noise — and the venue's strace shows why: identical syscall shape in
+both arms (openat-m5=1, mmap-FIXED=23); the guest never rang the
+doorbell. Host side on; refusal guest-side; reason not established.
+Candidate guest-side causes: the env never reached the guest through
+the launch route (C host vs-embed mesh), or the map refused silently
+per chunk (the fallback is silent by design).
+
+CORRECTION RISK, flagged by the coordinator seat against itself: the
+local dbpath A/B (09:06 ET entry) assumed engagement from the env
+alone — its deltas may be noise, and the same strace method locally
+is inconclusive (pread64=3, mmap-FIXED=20 in both arms). The local
+"doorbell runs" claim is UNVERIFIED until the dbchk vehicle reports:
+it prints the __row-db flag at the head and one line per pread
+fallback chunk, making engagement directly observable. Running now.
