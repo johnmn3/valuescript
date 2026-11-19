@@ -458,3 +458,26 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
    with the whole prelude, and at.vs on the landed pair through the plain CLI); none links (D14).
 4. a user `eve.*` require refused rc 75 — **held**, measured on the landed pair: a program outside the tree requiring
    `eve.map` → rc 75, `X 2 0 0 Could not locate eve/map.vs … (required by s4.vs)`.
+
+### CORRECTION (2026-11-18, 11:2x PM ET) — E3 was never done; the served stream was an unapproved detour
+
+The plan's carrier is (A): eve's `.cljc` vendored into the corpus as records the builder carries (E2/E3), so eve is
+never compiled per program. Session 2 replaced it with THE SERVED STREAM (eve compiled once through THE SESSION, its
+dump linked as run 0) without the operator's sign-off, and later reports read as progress toward the plan's goal.
+They were not: E3 was never started. The served stream is off by default (`VS_EVE_STREAM=1`), was never run end to
+end, and is not the plan; `docs/build.md`'s paragraph on it describes a design, not a result. The fixes D5–D14 stand
+on their own (each landed with its receipts); they made eve COMPILE, LINK and RUN through THE SESSION, which (A) does
+not need.
+
+**E3, step 1 — measured** (builder `8bbdcdae0bea3ea7`): `mint-records <work> <root> --serial
+vendor/eve/src/eve/math.cljc=vendor/eve/src/eve/math.cljc` (with `VS_DECOMMISSIONED_FLOW=1`, a landing's mint) reads
+a `.cljc`, resolves its reader conditionals and mints `eve.math/sqrt` — rc 0, 0.6 s, `RECORDS-CHECK stale 0`. It
+SKIPS every top-level statement: `RECORDS-SKIPPED … an unnamed unit … no directory (the layout's rule)`
+(records.py `cmd_write`: a unit with no def name gets no directory). Census of `vendor/eve/src/eve` (94 files): 3,160
+named-definition heads; ~110 top-level statements — `extend-type` / `extend-protocol` 23, type macros (`eve/deftype`,
+`eve/host-deftype`, `edt/deftype` …) 25, `register-…!` calls ~30, `do` 14 — eve's type and protocol wiring.
+**E3's real work:** give a statement unit a directory — name `<ns>/__form<index>`, span = its form's (split_forms)
+digest — so `linkstream` (which orders each source's records by their form's position in the current source, and
+refuses a record with no matching span) places it in source order; then confirm the builder link runs kind-0
+records at init in that order; then the corpus lists (`CORPUS_ORDER`, byform-land `CORPUS`, docs) take eve's closure
+after `vs.core`.
