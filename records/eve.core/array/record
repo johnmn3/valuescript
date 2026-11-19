@@ -5,7 +5,7 @@ span sha256:15f2ff383417b62fee9ee4f2a532ce0dc48ffa6b27891f57f781031eeb7bb004 37
 module meta meta.wasm sha256:e7ec59a272109be655c8ce26e188c236e4b7600ffded1a8b8fcb4efe035a8cc6 638 kind=0
 module value value.wasm sha256:446d8988d44118f4cfc027eff8847c5422c76f507cc61842fff368af1b07a3b2 388 kind=2
 module meta.1 meta.1.wasm sha256:373a4f51e5278a8cb2264df98483c214fb4879b6039a2a1ac4cab2e39cd55ba9 599 kind=0
-module fn fn.wasm sha256:e3a7127bb0bf47bc7f1043a69d432646431b8953aa064cdde038279c0b908b30 343 kind=1 arity=65
+module fn fn.wasm sha256:e3a7127bb0bf47bc7f1043a69d432646431b8953aa064cdde038279c0b908b30 343 kind=1 arity=65 rest=1
 leaf meta 0 "eve.core/array"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"

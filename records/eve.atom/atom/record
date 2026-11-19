@@ -3,7 +3,7 @@ name eve.atom/atom
 source vendor/eve/src/eve/atom.cljc
 span sha256:039ec9daf4c0e5a3a7ec6756da75a9836d2e2cda55a3057ec14b0f71a7e970f4 550
 module meta meta.wasm sha256:4947b64a897f17d0cbef0c80d2040c1e809dc577763fe473db476bb35001d45b 989 kind=0
-module fn fn.wasm sha256:241869fb8626695d61f1fe1bf38c3d787fe015a27dbe052e94ae48d56c7801ce 3301 kind=1 arity=65
+module fn fn.wasm sha256:241869fb8626695d61f1fe1bf38c3d787fe015a27dbe052e94ae48d56c7801ce 3301 kind=1 arity=65 rest=1
 leaf meta 0 "eve.atom/atom"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"

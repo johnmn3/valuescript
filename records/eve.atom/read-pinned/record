@@ -3,7 +3,7 @@ name eve.atom/read-pinned
 source vendor/eve/src/eve/atom.cljc
 span sha256:0b35bcbcf24ca5a6f97cacdd0eeb9383a7cc63c6dd7f57917e3ca2a76dfc3f0c 728
 module meta meta.wasm sha256:4b8dc848746c54fa988344593d90ed82821e7f9f6ed189305cbb37059ee0c72f 1035 kind=0
-module fn fn.wasm sha256:592becdce09d9d168f1a647c3f5d4dfbd2dfaa4934b2acc42d533ee269484146 4386 kind=1 arity=67
+module fn fn.wasm sha256:592becdce09d9d168f1a647c3f5d4dfbd2dfaa4934b2acc42d533ee269484146 4386 kind=1 arity=67 rest=1
 leaf meta 0 "eve.atom/read-pinned"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

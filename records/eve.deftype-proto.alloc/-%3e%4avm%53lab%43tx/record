@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/->JvmSlabCtx
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
 order 1008551
-module fn fn.wasm sha256:5d5564b9939ebc9c733b7a5c2dd395e45b10f2724340bb8dd8defa22fffce9ad 643 kind=1 arity=71
+module fn fn.wasm sha256:5d5564b9939ebc9c733b7a5c2dd395e45b10f2724340bb8dd8defa22fffce9ad 643 kind=1 arity=71 rest=1
 module clo-d09b335941f03456 clo-d09b335941f03456.wasm sha256:0d3b0149a5f197c00c10aaaf5abb8e675768f13a14e3b7c1d395f7397882ce63 2046 kind=1 cid=clo-d09b335941f03456 capc=0 argc=3 arity=67
 module clo-631d6068dbc7ee1c clo-631d6068dbc7ee1c.wasm sha256:c0c43b143c6f860bd92d7d6730a15ca3060cceb87ad892dfcbe06b72dad57398 2071 kind=1 cid=clo-631d6068dbc7ee1c capc=0 argc=4 arity=68
 module clo-6b24f096e64256f8 clo-6b24f096e64256f8.wasm sha256:bfa09b03dc17ac063d2f4ff2369017b5a8c8fd89ac028a1e3606ecab6a30b90c 2150 kind=1 cid=clo-6b24f096e64256f8 capc=0 argc=3 arity=67

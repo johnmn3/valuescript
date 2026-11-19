@@ -3,7 +3,7 @@ name eve.map/copy-node-add-kv!
 source vendor/eve/src/eve/map.cljc
 span sha256:ba8f01c1102a3996b027ceccde06d9d6a76455ae267b33992df489554bf15aa5 1989
 module meta meta.wasm sha256:ff60d4e31bbd734adc46e321b908f6c70572cbe053b4e3f7d9f4edf02fd6ed97 971 kind=0
-module fn fn.wasm sha256:e44992d8f2ecf47df52dbed35fb55d87adb70e88372baeef25aefad4ee0f65e6 25818 kind=1 arity=71
+module fn fn.wasm sha256:e44992d8f2ecf47df52dbed35fb55d87adb70e88372baeef25aefad4ee0f65e6 25818 kind=1 arity=71 rest=1
 leaf meta 0 "eve.map/copy-node-add-kv!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

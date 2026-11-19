@@ -3,7 +3,7 @@ name eve.net.sha256/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
 module meta meta.wasm sha256:2eae3362e88752759111628785db3f9947e2f6f4279e0c6fb6c04ad9d6a18866 710 kind=0
-module fn fn.wasm sha256:e815fc64b04599ddefe716bbf95ac02605131ff9171057b1bfca58653486f755 446 kind=1 arity=65
+module fn fn.wasm sha256:e815fc64b04599ddefe716bbf95ac02605131ff9171057b1bfca58653486f755 446 kind=1 arity=65 rest=1
 leaf meta 0 "eve.net.sha256/add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

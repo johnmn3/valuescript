@@ -3,7 +3,7 @@ name eve.vec/trie-diff!
 source vendor/eve/src/eve/vec.cljc
 span sha256:d841a61dcbee19e6d69ea4a2496100c9793e4d9ef6e9ce219df0024c1fdf0311 1026
 module meta meta.wasm sha256:3b38d1f516d6cede7b80921e6449ea338e450c0d12bda426b504bced068d0093 1257 kind=0
-module fn fn.wasm sha256:44e9545fce55e5c40b2d0f1c397b5493c226791d90c8b6298f7c8d0aa2d9bad5 2568 kind=1 arity=71
+module fn fn.wasm sha256:44e9545fce55e5c40b2d0f1c397b5493c226791d90c8b6298f7c8d0aa2d9bad5 2568 kind=1 arity=71 rest=1
 leaf meta 0 "eve.vec/trie-diff!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

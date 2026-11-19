@@ -3,7 +3,7 @@ name eve.atom/atom-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:cf099240cb350a6b45bac04c9804abf3f47eeb9ec57015c84bb7713c1123eba7 481
 module meta meta.wasm sha256:9302255ebc9156bc1199b4044412dcf75c3e3894b9a490d4e99213f424fc0627 966 kind=0
-module fn fn.wasm sha256:345ec22fec14f0515f56e62c4e7315708afe40a167a45206c6b3a8cbbb7fd295 2142 kind=1 arity=66
+module fn fn.wasm sha256:345ec22fec14f0515f56e62c4e7315708afe40a167a45206c6b3a8cbbb7fd295 2142 kind=1 arity=66 rest=1
 leaf meta 0 "eve.atom/atom-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
